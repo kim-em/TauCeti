@@ -12,72 +12,83 @@ public import TauCeti.Geometry.Symplectic.Floer.TimeIndependent.NonzeroModes
 import TauCeti.Geometry.Symplectic.Hamiltonian.Variation
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Integral.Rectangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sobolev realization of the linearized operator along a time-independent cylinder
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space whose inner product is the metric
-`ω(·, J ·)` of a constant compatible almost complex structure `J`, let `H = H_s : V → ℝ` be jointly
-`C²` Hamiltonians depending on `s ∈ ℝ` alone, such as an autonomous Hamiltonian or continuation
-data `K = H_s dt`, and `γ` a continuous curve, and let
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space whose inner product is the metric
+$`\omega(\cdot, J \cdot)` of a constant compatible almost complex structure $`J`, let
+$`H = H_s : V \to \mathbb{R}` be jointly $`C^2` Hamiltonians depending on $`s \in \mathbb{R}` alone,
+such as an autonomous Hamiltonian or continuation data $`K = H_s dt`, and $`\gamma` a continuous
+curve, and let
 
-`D ξ = ∂s ξ + J (∂t ξ - dX_H(γ(s)) ξ)`, with `dX_H(γ(s))` standing for `dX_{H_s}(γ(s))`,
+$`D \xi = \partial_s \xi + J (\partial_t \xi - dX_H(\gamma(s)) \xi)`, with $`dX_H(\gamma(s))`
+standing for $`dX_{H_s}(\gamma(s))`,
 
-be the linearized Floer operator of `K = H_s dt` along the time-independent cylinder
-`(s, t) ↦ γ(s)` (`TauCeti.SymplecticForm.floerLinearization_const_eq`), realized on the Sobolev
-space as `TauCeti.SymplecticForm.floerSobolevOperator : W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)`. Its
-coefficients do not depend on `t`. This file shows that, when `‖dX_H(γ(s))‖ ≤ a < 2π` for every
-`s`, the realization commutes with the projection onto the zero Fourier mode, that the other
-modes carry no kernel, and that on the zero mode it is the Morse operator
-`M ζ = ζ' - J dX_H(γ) ζ` on `W^{1,2}(ℝ, V)`, so that `D` and `M` have the same kernel.
+be the linearized Floer operator of $`K = H_s dt` along the time-independent cylinder
+$`(s, t) \mapsto \gamma(s)` ({name}`TauCeti.SymplecticForm.floerLinearization_const_eq`), realized
+on the Sobolev space as
+{name}`TauCeti.SymplecticForm.floerSobolevOperator`
+$`: W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)`. Its coefficients
+do not depend on $`t`. This file shows that, when $`\|dX_H(\gamma(s))\| \le a < 2\pi` for every
+$`s`, the realization commutes with the projection onto the zero Fourier mode, that the other modes
+carry no kernel, and that on the zero mode it is the Morse operator
+$`M \zeta = \zeta' - J \, dX_H(\gamma) \zeta` on $`W^{1,2}(\mathbb{R}, V)`, so that $`D` and $`M`
+have the same kernel.
 
-* **The coefficients.** For a constant `J` the coefficient field of `D` on jets is that of
-  `∂s + J ∂t - J dX_H(u)` (`TauCeti.SymplecticForm.floerJetCoeff_const_eq`). Along `γ` it does not
-  depend on `t`, and it is essentially bounded on the cylinder as soon as `dX_H` is bounded along
-  `γ` (`TauCeti.SymplecticForm.memLp_floerJetCoeff_const_comp_fst`).
-* **Commuting with the slice average.** Hence `D` commutes with the slice average, the projection
-  `TauCeti.CylinderSobolev.sliceAverageL` onto the zero mode
-  (`TauCeti.SymplecticForm.floerSobolevOperator_sliceAverageL`).
-* **The gap on the nonzero modes.** On the complement of the zero mode `D` is bounded below:
-  `(2π - a)² ‖x - P x‖² ≤ ((2π)² + 1) ‖D (x - P x)‖²` for every `x ∈ W^{1,2}` and its slice average
-  `P x`
-  (`TauCeti.SymplecticForm.mul_sq_norm_sub_sliceAverageL_le_mul_sq_norm_floerSobolevOperator`). On
-  test sections this is the estimate of Wirtinger's inequality on the slices,
-  `TauCeti.SymplecticForm.mul_setIntegral_norm_sq_le_setIntegral_norm_floerLinearization_sq`, with
-  its counterpart for the derivatives; it extends to `W^{1,2}` because the slice average maps the
-  jet of a test section `ξ` to the jet of the test section `ξbar`, and the jets of test sections are
-  dense.
-* **The kernel lies in the zero mode.** Consequently every element of the kernel of `D` on
-  `W^{1,2}` is its own slice average, a section that does not depend on `t`
-  (`TauCeti.SymplecticForm.sliceAverageL_eq_self_of_floerSobolevOperator_eq_zero`), whatever the
-  regularity of the element.
-* **The zero mode is the Morse operator.** The zero mode of `W^{1,2}(ℝ × S¹, V)` is the image of
-  `W^{1,2}(ℝ, V)` under `TauCeti.CylinderSobolev.zeroModeL`, which reads a path `ζ` as the section
-  `(s, t) ↦ ζ(s)`. For `A` the `L∞` class of `s ↦ -J dX_H(γ(s))`, `D` maps the zero mode of `ζ` to
-  the zero mode of `M ζ`, where `M = TauCeti.WeakDerivStep.trajectoryOperator A` is the Morse
-  operator (`TauCeti.SymplecticForm.floerSobolevOperator_zeroModeL`).
-* **The kernels agree.** Hence the kernel of `D` is the image of the kernel of `M` under the zero
-  mode (`TauCeti.SymplecticForm.ker_floerSobolevOperator_eq_map_zeroModeL`). So the two kernels
-  have the same dimension, and `D` is injective exactly when `M` is
-  (`finrank_ker_floerSobolevOperator_eq_finrank_ker_trajectoryOperator` and
-  `injective_floerSobolevOperator_iff_injective_trajectoryOperator`, in the namespace
-  `TauCeti.SymplecticForm`).
+* *The coefficients.* For a constant $`J` the coefficient field of $`D` on jets is that of
+  $`\partial_s + J \partial_t - J \, dX_H(u)`
+  ({name}`TauCeti.SymplecticForm.floerJetCoeff_const_eq`). Along $`\gamma` it does not depend on
+  $`t`, and it is essentially bounded on the cylinder as soon as $`dX_H` is bounded along $`\gamma`
+  ({forward}`TauCeti.SymplecticForm.memLp_floerJetCoeff_const_comp_fst`).
+* *Commuting with the slice average.* Hence $`D` commutes with the slice average, the projection
+  {name}`TauCeti.CylinderSobolev.sliceAverageL` onto the zero mode
+  ({forward}`TauCeti.SymplecticForm.floerSobolevOperator_sliceAverageL`).
+* *The gap on the nonzero modes.* On the complement of the zero mode $`D` is bounded below:
+  $`(2\pi - a)^2 \|x - P x\|^2 \le ((2\pi)^2 + 1) \|D (x - P x)\|^2` for every $`x \in W^{1,2}` and
+  its slice average $`P x`
+  ({forward}`TauCeti.SymplecticForm.mul_sq_norm_sub_sliceAverageL_le_mul_sq_norm_floerSobolevOperator`).
+  On test sections this is the estimate of Wirtinger's inequality on the slices,
+  {name}`TauCeti.SymplecticForm.mul_setIntegral_norm_sq_le_setIntegral_norm_floerLinearization_sq`,
+  with its counterpart for the derivatives; it extends to $`W^{1,2}` because the slice average maps
+  the jet of a test section $`\xi` to the jet of the test section $`\bar{\xi}`, and the jets of test
+  sections are dense.
+* *The kernel lies in the zero mode.* Consequently every element of the kernel of $`D` on $`W^{1,2}`
+  is its own slice average, a section that does not depend on $`t`
+  ({forward}`TauCeti.SymplecticForm.sliceAverageL_eq_self_of_floerSobolevOperator_eq_zero`),
+  whatever the regularity of the element.
+* *The zero mode is the Morse operator.* The zero mode of $`W^{1,2}(\mathbb{R} \times S^1, V)` is
+  the image of $`W^{1,2}(\mathbb{R}, V)` under {name}`TauCeti.CylinderSobolev.zeroModeL`, which
+  reads a path $`\zeta` as the section $`(s, t) \mapsto \zeta(s)`. For $`A` the $`L^\infty` class of
+  $`s \mapsto -J \, dX_H(\gamma(s))`, $`D` maps the zero mode of $`\zeta` to the zero mode of
+  $`M \zeta`, where $`M` = {name}`TauCeti.WeakDerivStep.trajectoryOperator` applied to $`A` is the
+  Morse operator ({forward}`TauCeti.SymplecticForm.floerSobolevOperator_zeroModeL`).
+* *The kernels agree.* Hence the kernel of $`D` is the image of the kernel of $`M` under the zero
+  mode ({forward}`TauCeti.SymplecticForm.ker_floerSobolevOperator_eq_map_zeroModeL`). So the two
+  kernels have the same dimension, and $`D` is injective exactly when $`M` is
+  ({forward (full := TauCeti.SymplecticForm.finrank_ker_floerSobolevOperator_eq_finrank_ker_trajectoryOperator)}`finrank_ker_floerSobolevOperator_eq_finrank_ker_trajectoryOperator`
+  and
+  {forward (full := TauCeti.SymplecticForm.injective_floerSobolevOperator_iff_injective_trajectoryOperator)}`injective_floerSobolevOperator_iff_injective_trajectoryOperator`,
+  in the namespace {name}`TauCeti.SymplecticForm`).
 
-The kernel statements are the `W^{1,2}` analogue of
-`TauCeti.SymplecticForm.forall_floerLinearization_comp_fst_eq_zero_iff`: kernel elements that lie in
-`W^{1,2}` do not depend on `t` and solve the Morse equation, without that theorem's hypotheses on
-the second derivative of `X_H` and on `γ'`. They do not imply it, since it covers every bounded
-periodic `C²` kernel element; bounded kernel elements that are not square integrable on the
-cylinder, such as nonzero ones that do not decay in `s`, are not treated here. The cokernels of
-`D` and `M`, and hence their Fredholm properties and indices, are compared in
-`TauCeti.Geometry.Symplectic.Floer.TimeIndependent.Index`.
+The kernel statements are the $`W^{1,2}` analogue of
+{name}`TauCeti.SymplecticForm.forall_floerLinearization_comp_fst_eq_zero_iff`: kernel elements that
+lie in $`W^{1,2}` do not depend on $`t` and solve the Morse equation, without that theorem's
+hypotheses on the second derivative of $`X_H` and on $`\gamma'`. They do not imply it, since it
+covers every bounded periodic $`C^2` kernel element; bounded kernel elements that are not square
+integrable on the cylinder, such as nonzero ones that do not decay in $`s`, are not treated here.
+The cokernels of $`D` and $`M`, and hence their Fredholm properties and indices, are compared in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.TimeIndependent.Index`.
 
 ## References
 
-* A. Floer, *Witten's complex and infinite dimensional Morse theory*, J. Differential Geom.
-  **30** (1989), 207–221.
+* A. Floer, _Witten's complex and infinite dimensional Morse theory_, J. Differential Geom.
+  *30* (1989), 207–221.
 * D. Salamon and E. Zehnder, *Morse theory for periodic solutions of Hamiltonian systems and the
-  Maslov index*, Comm. Pure Appl. Math. **45** (1992), 1303–1360, on the linearized operator at
+  Maslov index*, Comm. Pure Appl. Math. *45* (1992), 1303–1360, on the linearized operator at
   time-independent solutions of a small Hamiltonian.
 -/
 
@@ -94,8 +105,8 @@ section Coefficients
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {J : AlmostComplexStructure V} {H : ℝ → V → ℝ} {γ : ℝ → V}
 
-/-- Along a time-independent cylinder `(s, t) ↦ γ(s)` the coefficient field of the linearized
-operator does not depend on `t`. -/
+/-- Along a time-independent cylinder $`(s, t) \mapsto \gamma(s)` the coefficient field of the
+linearized operator does not depend on {lean}`t`. -/
 theorem floerJetCoeff_const_comp_fst_mk (ω : SymplecticForm V) (J : AlmostComplexStructure V)
     (H : ℝ → V → ℝ) (γ : ℝ → V) (s t : ℝ) :
     ω.floerJetCoeff (fun _ _ ↦ J.toLinearMap.toContinuousLinearMap) (fun _ _ ↦ 0) (fun z ↦ H z.1)
@@ -104,8 +115,8 @@ theorem floerJetCoeff_const_comp_fst_mk (ω : SymplecticForm V) (J : AlmostCompl
         (fun z ↦ γ z.1) (s, 0) := by
   rw [floerJetCoeff_const_eq, floerJetCoeff_const_eq]
 
-/-- Along a continuous curve `γ` on which `dX_{H_s}` is bounded, the coefficient field of the
-linearized operator of jointly `C²` Hamiltonians `H_s` is essentially bounded on the cylinder. -/
+/-- Along a continuous curve {lean}`γ` on which $`dX_{H_s}` is bounded, the coefficient field of the
+linearized operator of jointly $`C^2` Hamiltonians $`H_s` is essentially bounded on the cylinder. -/
 theorem memLp_floerJetCoeff_const_comp_fst (hH : ContDiff ℝ 2 (Function.uncurry H))
     (hγ : Continuous γ) {a : ℝ} (haγ : ∀ s, ‖fderiv ℝ (ω.hamiltonianVectorField (H s)) (γ s)‖ ≤ a) :
     MemLp (ω.floerJetCoeff (fun _ _ ↦ J.toLinearMap.toContinuousLinearMap) (fun _ _ ↦ 0)
@@ -128,9 +139,10 @@ theorem memLp_floerJetCoeff_const_comp_fst (hH : ContDiff ℝ 2 (Function.uncurr
   gcongr
   exact (opNorm_comp_le _ _).trans (mul_le_mul_of_nonneg_left (haγ z.1) (norm_nonneg _))
 
-/-- **The linearized operator commutes with the slice average.** Along a time-independent cylinder
-`(s, t) ↦ γ(s)`, the Sobolev realization of the linearized operator of Hamiltonians `H_s` depending
-on `s` for a constant `J` commutes with the projection onto the zero Fourier mode. -/
+/-- *The linearized operator commutes with the slice average.* Along a time-independent cylinder
+$`(s, t) \mapsto \gamma(s)`, the Sobolev realization of the linearized operator of Hamiltonians
+$`H_s` depending on $`s` for a constant {lean}`J` commutes with the projection onto the zero Fourier
+mode. -/
 theorem floerSobolevOperator_sliceAverageL (ω : SymplecticForm V) (J : AlmostComplexStructure V)
     (H : ℝ → V → ℝ) (γ : ℝ → V) (x : H1 V) :
     ω.floerSobolevOperator 2 (fun _ _ ↦ J.toLinearMap.toContinuousLinearMap) (fun _ _ ↦ 0)
@@ -141,12 +153,13 @@ theorem floerSobolevOperator_sliceAverageL (ω : SymplecticForm V) (J : AlmostCo
     Submodule.subtypeL_apply, Submodule.subtypeL_apply, coe_sliceAverageL,
     sliceAverageLp_jetOperator (floerJetCoeff_const_comp_fst_mk ω J H γ)]
 
-/-- **The zero mode of the linearized operator is the Morse operator.** Let `H_s` be jointly `C²`
-Hamiltonians depending on `s` and `γ` a continuous curve along which `dX_{H_s}` is bounded, and let
-`A` be the `L∞` class of `s ↦ -J dX_{H_s}(γ(s))`. The Sobolev realization of the linearized operator
-along the time-independent cylinder `(s, t) ↦ γ(s)` maps the zero mode of a path `ζ ∈ W^{1,2}(ℝ, V)`
-to the zero mode of `M ζ = ζ' - J dX_{H_s}(γ) ζ`, the trajectory operator
-`TauCeti.WeakDerivStep.trajectoryOperator A`. -/
+/-- *The zero mode of the linearized operator is the Morse operator.* Let $`H_s` be jointly $`C^2`
+Hamiltonians depending on $`s` and {lean}`γ` a continuous curve along which $`dX_{H_s}` is bounded,
+and let {lean}`A` be the $`L^\infty` class of $`s \mapsto -J \, dX_{H_s}(\gamma(s))`. The Sobolev
+realization of the linearized operator along the time-independent cylinder
+$`(s, t) \mapsto \gamma(s)` maps the zero mode of a path $`\zeta \in W^{1,2}(\mathbb{R}, V)` to the
+zero mode of $`M \zeta = \zeta' - J \, dX_{H_s}(\gamma) \zeta`, the trajectory operator
+{name}`TauCeti.WeakDerivStep.trajectoryOperator` applied to {lean}`A`. -/
 theorem floerSobolevOperator_zeroModeL
     {A : Lp (V →L[ℝ] V) ∞ (volume.restrict ((⊤ : TopologicalSpace.Opens ℝ) : Set ℝ))}
     (hH : ContDiff ℝ 2 (Function.uncurry H)) (hγ : Continuous γ) {a : ℝ}
@@ -175,8 +188,10 @@ section Gap
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {J : AlmostComplexStructure V} {H : ℝ → V → ℝ} {γ : ℝ → V}
 
-/-- On the jet of a test section `η` vanishing for `|s| ≥ R`, the squared norm of the Sobolev
-realization of `D` is the integral of `‖D η‖²` over the rectangle `[-R, R] × [0, 1]`. -/
+/-- On the jet of a test section {lean}`η` vanishing for $`|s| \ge R`, the squared norm of the
+Sobolev realization of $`D` is the integral of $`\|D \eta\|^2` over the rectangle
+$`[-R, R] \times [0, 1]`.
+-/
 private theorem sq_norm_floerSobolevOperator_jetLp_eq_setIntegral
     (hH : ContDiff ℝ 2 (Function.uncurry H)) (hγ : Continuous γ) {a : ℝ}
     (haγ : ∀ s, ‖fderiv ℝ (ω.hamiltonianVectorField (H s)) (γ s)‖ ≤ a)
@@ -235,11 +250,12 @@ private theorem mul_sq_norm_jetLp_le_of_forall_intervalIntegral_eq_zero
   have hpos : 0 ≤ (2 * π - a) ^ 2 := sq_nonneg _
   nlinarith [mul_le_mul_of_nonneg_left hJ hpos]
 
-/-- **The gap on the nonzero modes on `W^{1,2}`.** Let the inner product of `V` be the metric
-`ω(·, J ·)`, let `H_s` be jointly `C²` Hamiltonians depending on `s` and `γ` a continuous curve with
-`‖dX_{H_s}(γ(s))‖ ≤ a ≤ 2π` for every `s`. Then the Sobolev realization `D` of the linearized
-operator along `(s, t) ↦ γ(s)` satisfies `(2π - a)² ‖x - P x‖² ≤ ((2π)² + 1) ‖D (x - P x)‖²` for
-every `x ∈ W^{1,2}(ℝ × S¹, V)`, where `P x` is the slice average of `x`. -/
+/-- *The gap on the nonzero modes on $`W^{1,2}`.* Let the inner product of {lean}`V` be the metric
+$`\omega(\cdot, J \cdot)`, let $`H_s` be jointly $`C^2` Hamiltonians depending on $`s` and {lean}`γ`
+a continuous curve with $`\|dX_{H_s}(\gamma(s))\| \le a \le 2\pi` for every $`s`. Then the Sobolev
+realization $`D` of the linearized operator along $`(s, t) \mapsto \gamma(s)` satisfies
+$`(2\pi - a)^2 \|x - P x\|^2 \le ((2\pi)^2 + 1) \|D (x - P x)\|^2` for every
+$`x \in W^{1,2}(\mathbb{R} \times S^1, V)`, where $`P x` is the slice average of {lean}`x`. -/
 theorem mul_sq_norm_sub_sliceAverageL_le_mul_sq_norm_floerSobolevOperator
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hH : ContDiff ℝ 2 (Function.uncurry H)) (hγ : Continuous γ)
     {a : ℝ} (ha : a ≤ 2 * π)
@@ -272,10 +288,10 @@ theorem mul_sq_norm_sub_sliceAverageL_le_mul_sq_norm_floerSobolevOperator
   rw [← Submodule.norm_coe]
   exact mul_sq_norm_jetLp_le_of_forall_intervalIntegral_eq_zero hg hH hγ ha haγ η hmean
 
-/-- **The nonzero modes are bounded below.** Under the hypotheses of
-`TauCeti.SymplecticForm.mul_sq_norm_sub_sliceAverageL_le_mul_sq_norm_floerSobolevOperator`, an
-element `x` of `W^{1,2}(ℝ × S¹, V)` whose slice average vanishes satisfies
-`(2π - a)² ‖x‖² ≤ ((2π)² + 1) ‖D x‖²`. -/
+/-- *The nonzero modes are bounded below.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.mul_sq_norm_sub_sliceAverageL_le_mul_sq_norm_floerSobolevOperator`, an
+element {lean}`x` of $`W^{1,2}(\mathbb{R} \times S^1, V)` whose slice average vanishes satisfies
+$`(2\pi - a)^2 \|x\|^2 \le ((2\pi)^2 + 1) \|D x\|^2`. -/
 theorem mul_sq_norm_le_mul_sq_norm_floerSobolevOperator_of_sliceAverageL_eq_zero
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hH : ContDiff ℝ 2 (Function.uncurry H)) (hγ : Continuous γ)
     {a : ℝ} (ha : a ≤ 2 * π)
@@ -287,11 +303,12 @@ theorem mul_sq_norm_le_mul_sq_norm_floerSobolevOperator_of_sliceAverageL_eq_zero
   simpa [hx] using
     mul_sq_norm_sub_sliceAverageL_le_mul_sq_norm_floerSobolevOperator hg hH hγ ha haγ x
 
-/-- **The kernel lies in the zero mode.** Let the inner product of `V` be the metric `ω(·, J ·)`,
-let `H_s` be jointly `C²` Hamiltonians depending on `s` and `γ` a continuous curve with
-`‖dX_{H_s}(γ(s))‖ ≤ a < 2π` for every `s`. Every element `x` of `W^{1,2}(ℝ × S¹, V)` in the kernel
-of the Sobolev realization of the linearized operator along `(s, t) ↦ γ(s)` is its own slice
-average: it does not depend on `t`. -/
+/-- *The kernel lies in the zero mode.* Let the inner product of {lean}`V` be the metric
+$`\omega(\cdot, J \cdot)`, let $`H_s` be jointly $`C^2` Hamiltonians depending on $`s` and {lean}`γ`
+a continuous curve with $`\|dX_{H_s}(\gamma(s))\| \le a < 2\pi` for every $`s`. Every element
+{lean}`x` of $`W^{1,2}(\mathbb{R} \times S^1, V)` in the kernel of the Sobolev realization of the
+linearized operator along $`(s, t) \mapsto \gamma(s)` is its own slice average: it does not depend
+on $`t`. -/
 theorem sliceAverageL_eq_self_of_floerSobolevOperator_eq_zero (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hH : ContDiff ℝ 2 (Function.uncurry H)) (hγ : Continuous γ) {a : ℝ} (ha : a < 2 * π)
     (haγ : ∀ s, ‖fderiv ℝ (ω.hamiltonianVectorField (H s)) (γ s)‖ ≤ a) {x : H1 V}
@@ -316,12 +333,14 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {ω : SymplecticForm V} {J : AlmostComplexStructure V} {H : ℝ → V → ℝ} {γ : ℝ → V}
   {A : Lp (V →L[ℝ] V) ∞ (volume.restrict ((⊤ : TopologicalSpace.Opens ℝ) : Set ℝ))}
 
-/-- **The kernel of the linearized operator is the kernel of the Morse operator.** Let the inner
-product of `V` be the metric `ω(·, J ·)`, let `H_s` be jointly `C²` Hamiltonians depending on `s`
-and `γ` a continuous curve with `‖dX_{H_s}(γ(s))‖ ≤ a < 2π` for every `s`, and let `A` be the `L∞`
-class of `s ↦ -J dX_{H_s}(γ(s))`. The kernel of the Sobolev realization of the linearized operator
-along the time-independent cylinder `(s, t) ↦ γ(s)` on `W^{1,2}(ℝ × S¹, V)` is the image under the
-zero mode of the kernel of the Morse operator `ζ ↦ ζ' - J dX_{H_s}(γ) ζ` on `W^{1,2}(ℝ, V)`. -/
+/-- *The kernel of the linearized operator is the kernel of the Morse operator.* Let the inner
+product of {lean}`V` be the metric $`\omega(\cdot, J \cdot)`, let $`H_s` be jointly $`C^2`
+Hamiltonians depending on $`s` and {lean}`γ` a continuous curve with
+$`\|dX_{H_s}(\gamma(s))\| \le a < 2\pi` for every $`s`, and let {lean}`A` be the $`L^\infty` class
+of $`s \mapsto -J \, dX_{H_s}(\gamma(s))`. The kernel of the Sobolev realization of the linearized
+operator along the time-independent cylinder $`(s, t) \mapsto \gamma(s)` on
+$`W^{1,2}(\mathbb{R} \times S^1, V)` is the image under the zero mode of the kernel of the Morse
+operator $`\zeta \mapsto \zeta' - J \, dX_{H_s}(\gamma) \zeta` on $`W^{1,2}(\mathbb{R}, V)`. -/
 theorem ker_floerSobolevOperator_eq_map_zeroModeL (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hH : ContDiff ℝ 2 (Function.uncurry H)) (hγ : Continuous γ) {a : ℝ} (ha : a < 2 * π)
     (haγ : ∀ s, ‖fderiv ℝ (ω.hamiltonianVectorField (H s)) (γ s)‖ ≤ a)
@@ -343,9 +362,9 @@ theorem ker_floerSobolevOperator_eq_map_zeroModeL (hg : ∀ v w, ω v (J w) = �
     rw [floerSobolevOperator_zeroModeL hH hγ haγ hA, hu, map_zero]
 
 /-- Under the hypotheses of
-`TauCeti.SymplecticForm.ker_floerSobolevOperator_eq_map_zeroModeL`, the kernels of the linearized
-operator along `(s, t) ↦ γ(s)` and of the Morse operator `ζ ↦ ζ' - J dX_{H_s}(γ) ζ` have the same
-dimension. -/
+{name}`TauCeti.SymplecticForm.ker_floerSobolevOperator_eq_map_zeroModeL`, the kernels of the
+linearized operator along $`(s, t) \mapsto \gamma(s)` and of the Morse operator
+$`\zeta \mapsto \zeta' - J \, dX_{H_s}(\gamma) \zeta` have the same dimension. -/
 theorem finrank_ker_floerSobolevOperator_eq_finrank_ker_trajectoryOperator
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hH : ContDiff ℝ 2 (Function.uncurry H)) (hγ : Continuous γ) {a : ℝ} (ha : a < 2 * π)
@@ -360,9 +379,10 @@ theorem finrank_ker_floerSobolevOperator_eq_finrank_ker_trajectoryOperator
   exact (Submodule.equivMapOfInjective _ zeroModeL_injective _).finrank_eq.symm
 
 /-- Under the hypotheses of
-`TauCeti.SymplecticForm.ker_floerSobolevOperator_eq_map_zeroModeL`, the linearized operator along
-`(s, t) ↦ γ(s)` is injective on `W^{1,2}(ℝ × S¹, V)` exactly when the Morse operator
-`ζ ↦ ζ' - J dX_{H_s}(γ) ζ` is injective on `W^{1,2}(ℝ, V)`. -/
+{name}`TauCeti.SymplecticForm.ker_floerSobolevOperator_eq_map_zeroModeL`, the linearized operator
+along $`(s, t) \mapsto \gamma(s)` is injective on $`W^{1,2}(\mathbb{R} \times S^1, V)` exactly when
+the Morse operator $`\zeta \mapsto \zeta' - J \, dX_{H_s}(\gamma) \zeta` is injective on
+$`W^{1,2}(\mathbb{R}, V)`. -/
 theorem injective_floerSobolevOperator_iff_injective_trajectoryOperator
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hH : ContDiff ℝ 2 (Function.uncurry H)) (hγ : Continuous γ) {a : ℝ} (ha : a < 2 * π)

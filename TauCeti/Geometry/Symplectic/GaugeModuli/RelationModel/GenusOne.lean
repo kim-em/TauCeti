@@ -9,57 +9,71 @@ public import TauCeti.Geometry.Symplectic.GaugeModuli.RelationModel.Basic
 public import TauCeti.RepresentationTheory.SurfaceGroup.SpecialUnitary.GenusOne
 import TauCeti.LinearAlgebra.Matrix.SpecialUnitaryGroup.Center
 import TauCeti.Topology.Algebra.GroupAction.Transitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Genus-one coprime `SU(r)` moduli and orbit homeomorphism
+# Genus-one coprime $`\operatorname{SU}(r)` moduli and orbit homeomorphism
 
-Let `ζ : ℂ` be a primitive `r`-th root of unity. By
-`TauCeti.RepresentationTheory.SurfaceGroup.SpecialUnitary.GenusOne`, `TauCeti.relationSet r ζ 1`
-is nonempty (`TauCeti.nonempty_relationSet_genus_one`), and simultaneous conjugation by `SU(r)` and
-`PSU(r)` acts pretransitively on it (`TauCeti.isPretransitive_conjAct_relationSet_genus_one`,
-`TauCeti.isPretransitive_psu_relationSet_genus_one`).
+Let $`\zeta : \mathbb{C}` be a primitive $`r`-th root of unity. By
+{module}`TauCeti.RepresentationTheory.SurfaceGroup.SpecialUnitary.GenusOne`,
+{forward_lean}`TauCeti.relationSet r ζ 1` is nonempty
+({name}`TauCeti.nonempty_relationSet_genus_one`), and simultaneous conjugation by
+$`\operatorname{SU}(r)` and $`\operatorname{PSU}(r)` acts pretransitively on it
+({name}`TauCeti.isPretransitive_conjAct_relationSet_genus_one`,
+{name}`TauCeti.isPretransitive_psu_relationSet_genus_one`).
 
-Consequently, the genus-one representation model `relationModuli r ζ 1` is a single point
-(`TauCeti.GaugeModuli.nonempty_relationModuli_genus_one`,
-`TauCeti.GaugeModuli.subsingleton_relationModuli_genus_one`), hence simply connected, and the
-induced `PSU(r)` action identifies `PSU(r)` homeomorphically with `relationSet r ζ 1`
-(`TauCeti.GaugeModuli.psuOrbitHomeomorphGenusOne`).
+Consequently, the genus-one representation model
+{forward_lean (ns := TauCeti.GaugeModuli)}`relationModuli r ζ 1` is a single point
+({forward}`TauCeti.GaugeModuli.nonempty_relationModuli_genus_one`,
+{forward}`TauCeti.GaugeModuli.subsingleton_relationModuli_genus_one`), hence simply connected, and
+the induced $`\operatorname{PSU}(r)` action identifies $`\operatorname{PSU}(r)` homeomorphically
+with {forward_lean (ns := TauCeti.GaugeModuli)}`relationSet r ζ 1`
+({forward}`TauCeti.GaugeModuli.psuOrbitHomeomorphGenusOne`).
 
-As immediate consequences (still for a primitive `r`-th root of unity `ζ`), we also deduce
-nonemptiness of `relationModuli r ζ g` for every positive genus `g ≥ 1`
-(`TauCeti.GaugeModuli.nonempty_relationModuli_of_pos`), triviality of the central-twist action of
-`(Z(SU(r)) × Z(SU(r)))^1` (representing `H¹(T²; μ_r)` for `r ≥ 1`, and trivial at `r = 0`) on the
-genus-one quotient `relationModuli r ζ 1` (in contrast to its action on `relationSet r ζ 1`)
-(`TauCeti.GaugeModuli.centerTwist_smul_eq_self_relationModuli_genus_one`), and hence non-freeness
-of the central-twist action on `relationModuli r ζ 1` for every `r ≥ 2` and primitive `ζ`
-(`TauCeti.GaugeModuli.exists_ne_one_centerTwist_smul_eq_self_genus_one`). At the non-coprime
-parameter `r = 2`, `ζ = 1`, the moduli `relationModuli 2 1 1` is not a subsingleton
-(`TauCeti.GaugeModuli.not_subsingleton_relationModuli_two_one_one`).
+As immediate consequences (still for a primitive $`r`-th root of unity $`\zeta`), we also deduce
+nonemptiness of {forward_lean (ns := TauCeti.GaugeModuli)}`relationModuli r ζ g` for every positive
+genus $`g \ge 1` ({forward}`TauCeti.GaugeModuli.nonempty_relationModuli_of_pos`), triviality of the
+central-twist action of $`(Z(\operatorname{SU}(r)) \times Z(\operatorname{SU}(r)))^1` (representing
+$`H^1(T^2; \mu_r)` for $`r \ge 1`, and trivial at $`r = 0`) on the genus-one quotient
+{forward_lean (ns := TauCeti.GaugeModuli)}`relationModuli r ζ 1` (in contrast to its action on
+{forward_lean (ns := TauCeti.GaugeModuli)}`relationSet r ζ 1`)
+({forward}`TauCeti.GaugeModuli.centerTwist_smul_eq_self_relationModuli_genus_one`), and hence
+non-freeness of the central-twist action on
+{forward_lean (ns := TauCeti.GaugeModuli)}`relationModuli r ζ 1` for every $`r \ge 2` and primitive
+$`\zeta` ({forward}`TauCeti.GaugeModuli.exists_ne_one_centerTwist_smul_eq_self_genus_one`). At the
+non-coprime parameter $`r = 2`, $`\zeta = 1`, the moduli
+{forward_lean (ns := TauCeti.GaugeModuli)}`relationModuli 2 1 1` is not a subsingleton
+({forward}`TauCeti.GaugeModuli.not_subsingleton_relationModuli_two_one_one`).
 
 ## Main definitions
 
-* `TauCeti.GaugeModuli.psuOrbitHomeomorphGenusOne`: for a primitive `r`-th root of unity `ζ`
-  and any basepoint `x₀ : relationSet r ζ 1`, the orbit homeomorphism
-  `PSU(r) ≃ₜ relationSet r ζ 1`.
+* {forward}`TauCeti.GaugeModuli.psuOrbitHomeomorphGenusOne`: for a primitive $`r`-th root of unity
+  $`\zeta` and any basepoint $`x_0 : \operatorname{relationSet}(r, \zeta, 1)`, the orbit
+  homeomorphism $`\operatorname{PSU}(r) \simeq_{t} \operatorname{relationSet}(r, \zeta, 1)`.
 
 ## Main results
 
-* `TauCeti.GaugeModuli.nonempty_relationModuli_genus_one`,
-  `TauCeti.GaugeModuli.subsingleton_relationModuli_genus_one`, and
-  `TauCeti.GaugeModuli.simplyConnectedSpace_relationModuli_genus_one`: the genus-one moduli is a
-  single point, hence simply connected.
-* `TauCeti.GaugeModuli.nonempty_relationModuli_of_pos`: nonemptiness of `relationModuli r ζ g` for
-  every genus `g ≥ 1` and primitive `r`-th root of unity `ζ`.
-* `TauCeti.GaugeModuli.centerTwist_smul_eq_self_relationModuli_genus_one` and
-  `TauCeti.GaugeModuli.exists_ne_one_centerTwist_smul_eq_self_genus_one`: the central-twist action
-  on the genus-one quotient `relationModuli r ζ 1` is trivial for primitive `ζ` (rather than on
-  `relationSet r ζ 1`), hence not free for any `r ≥ 2` and primitive `ζ`.
-* `TauCeti.GaugeModuli.not_subsingleton_relationModuli_two_one_one`: explicit rank-two non-coprime
-  contrast at `ζ = 1`.
+* {forward}`TauCeti.GaugeModuli.nonempty_relationModuli_genus_one`,
+  {forward}`TauCeti.GaugeModuli.subsingleton_relationModuli_genus_one`, and
+  {forward}`TauCeti.GaugeModuli.simplyConnectedSpace_relationModuli_genus_one`: the genus-one moduli
+  is a single point, hence simply connected.
+* {forward}`TauCeti.GaugeModuli.nonempty_relationModuli_of_pos`: nonemptiness of
+  {forward_lean (ns := TauCeti.GaugeModuli)}`relationModuli r ζ g` for every genus $`g \ge 1` and
+  primitive $`r`-th root of unity $`\zeta`.
+* {forward}`TauCeti.GaugeModuli.centerTwist_smul_eq_self_relationModuli_genus_one` and
+  {forward}`TauCeti.GaugeModuli.exists_ne_one_centerTwist_smul_eq_self_genus_one`: the central-twist
+  action on the genus-one quotient {forward_lean (ns := TauCeti.GaugeModuli)}`relationModuli r ζ 1`
+  is trivial for primitive $`\zeta` (rather than on
+  {forward_lean (ns := TauCeti.GaugeModuli)}`relationSet r ζ 1`), hence not free for any $`r \ge 2`
+  and primitive $`\zeta`.
+* {forward}`TauCeti.GaugeModuli.not_subsingleton_relationModuli_two_one_one`: explicit rank-two
+  non-coprime contrast at $`\zeta = 1`.
 
 ## References
 
-* Katrin Wehrheim and Chris T. Woodward, *Floer field theory for coprime rank and degree*,
+* Katrin Wehrheim and Chris T. Woodward, _Floer field theory for coprime rank and degree_,
   arXiv:1601.04924, §3 (Theorem 3.3.3(c) and Remark 3.3.7).
 * Aliakbar Daemi, Kenji Fukaya, and Maksim Lipyanskiy, *Lagrangians, SO(3)-instantons and the
   Atiyah–Floer conjecture*, arXiv:2109.07032, Remark 2.2 and Lemma 2.43.
@@ -75,24 +89,25 @@ namespace GaugeModuli
 
 section GenusOneTheorems
 
-/-- **Genus-one representation model (existence).** For a primitive `r`-th root of unity `ζ`, the
-genus-one moduli space `relationModuli r ζ 1` is nonempty. -/
+/-- *Genus-one representation model (existence).* For a primitive {lean}`r`-th root of unity
+{lean}`ζ`, the genus-one moduli space {lean}`relationModuli r ζ 1` is nonempty. -/
 theorem nonempty_relationModuli_genus_one (r : ℕ) (ζ : ℂ) (hζ : IsPrimitiveRoot ζ r) :
     Nonempty (relationModuli r ζ 1) := by
   obtain ⟨x⟩ := nonempty_relationSet_genus_one r ζ hζ
   exact ⟨Quotient.mk _ x⟩
 
-/-- **Genus-one representation model (uniqueness).** For a primitive `r`-th root of unity `ζ`,
-any two solutions of `⁅A, B⁆ = ζ • 1` in `SU(r)` are simultaneously `SU(r)`-conjugate, so the
-genus-one moduli space `relationModuli r ζ 1` is a subsingleton. -/
+/-- *Genus-one representation model (uniqueness).* For a primitive {lean}`r`-th root of unity
+{lean}`ζ`, any two solutions of $`[A, B] = \zeta \cdot 1` in $`\operatorname{SU}(r)` are
+simultaneously $`\operatorname{SU}(r)`-conjugate, so the genus-one moduli space
+{lean}`relationModuli r ζ 1` is a subsingleton. -/
 theorem subsingleton_relationModuli_genus_one (r : ℕ) (ζ : ℂ) (hζ : IsPrimitiveRoot ζ r) :
     Subsingleton (relationModuli r ζ 1) :=
   haveI := isPretransitive_conjAct_relationSet_genus_one hζ
   (MulAction.pretransitive_iff_subsingleton_quotient
     (ConjAct (Matrix.specialUnitaryGroup (Fin r) ℂ)) (relationSet r ζ 1)).mp inferInstance
 
-/-- At genus one, for a primitive `r`-th root of unity `ζ`, `relationModuli r ζ 1` is simply
-connected. -/
+/-- At genus one, for a primitive {lean}`r`-th root of unity {lean}`ζ`, {lean}`relationModuli r ζ 1`
+is simply connected. -/
 theorem simplyConnectedSpace_relationModuli_genus_one (r : ℕ) (ζ : ℂ) (hζ : IsPrimitiveRoot ζ r) :
     SimplyConnectedSpace (relationModuli r ζ 1) := by
   -- `SimplyConnectedSpace.ofContractible` consumes both `Nonempty` and `Subsingleton` via
@@ -101,9 +116,9 @@ theorem simplyConnectedSpace_relationModuli_genus_one (r : ℕ) (ζ : ℂ) (hζ 
   have : Subsingleton (relationModuli r ζ 1) := subsingleton_relationModuli_genus_one r ζ hζ
   exact SimplyConnectedSpace.ofContractible _
 
-/-- **Genus-one orbit homeomorphism.** For a primitive `r`-th root of unity `ζ` and any basepoint
-`x₀ : relationSet r ζ 1`, the induced `PSU(r)` action induces a homeomorphism
-`PSU(r) ≃ₜ relationSet r ζ 1`. -/
+/-- *Genus-one orbit homeomorphism.* For a primitive {lean}`r`-th root of unity {lean}`ζ` and any
+basepoint {lean}`x₀ : relationSet r ζ 1`, the induced $`\operatorname{PSU}(r)` action induces a
+homeomorphism $`\operatorname{PSU}(r) \simeq_{t} \operatorname{relationSet}(r, \zeta, 1)`. -/
 noncomputable def psuOrbitHomeomorphGenusOne {r : ℕ} {ζ : ℂ} (hζ : IsPrimitiveRoot ζ r)
     (x₀ : relationSet r ζ 1) :
     (toPSL : Matrix.specialUnitaryGroup (Fin r) ℂ →*
@@ -121,7 +136,8 @@ noncomputable def psuOrbitHomeomorphGenusOne {r : ℕ} {ζ : ℂ} (hζ : IsPrimi
   (Homeomorph.quotientTrivial (QuotientGroup.leftRel (MulAction.stabilizer _ x₀)) htriv).symm.trans
     (TauCeti.quotientStabilizerHomeomorph _ x₀ (continuous_id.smul continuous_const))
 
-/-- The genus-one orbit homeomorphism evaluates to the `PSU(r)` action on `x₀`. -/
+/-- The genus-one orbit homeomorphism evaluates to the $`\operatorname{PSU}(r)` action on
+{lean}`x₀`. -/
 @[simp]
 theorem psuOrbitHomeomorphGenusOne_apply {r : ℕ} {ζ : ℂ} (hζ : IsPrimitiveRoot ζ r)
     (x₀ : relationSet r ζ 1)
@@ -133,16 +149,16 @@ theorem psuOrbitHomeomorphGenusOne_apply {r : ℕ} {ζ : ℂ} (hζ : IsPrimitive
     Homeomorph.quotientTrivial_symm_apply]
   exact TauCeti.quotientStabilizerHomeomorph_mk _ x₀ (continuous_id.smul continuous_const) p
 
-/-- For every positive genus `g ≥ 1` and primitive `r`-th root of unity `ζ`, the representation
-model `relationModuli r ζ g` is nonempty. -/
+/-- For every positive genus $`g \ge 1` and primitive {lean}`r`-th root of unity {lean}`ζ`, the
+representation model {lean}`relationModuli r ζ g` is nonempty. -/
 theorem nonempty_relationModuli_of_pos (r : ℕ) (ζ : ℂ) (hζ : IsPrimitiveRoot ζ r)
     (g : ℕ) (hg : 1 ≤ g) : Nonempty (relationModuli r ζ g) := by
   obtain ⟨x⟩ := nonempty_relationSet_of_pos r ζ hζ g hg
   exact ⟨Quotient.mk _ x⟩
 
-/-- At genus one, when `ζ` is a primitive `r`-th root of unity, the central-twist action of
-`(Z(SU(r)) × Z(SU(r)))^1` (representing `H¹(T²; μ_r)` for `r ≥ 1`, and trivial at `r = 0`) on
-`relationModuli r ζ 1` is trivial. -/
+/-- At genus one, when {lean}`ζ` is a primitive {lean}`r`-th root of unity, the central-twist action
+of $`(Z(\operatorname{SU}(r)) \times Z(\operatorname{SU}(r)))^1` (representing $`H^1(T^2; \mu_r)`
+for $`r \ge 1`, and trivial at $`r = 0`) on {lean}`relationModuli r ζ 1` is trivial. -/
 @[simp]
 theorem centerTwist_smul_eq_self_relationModuli_genus_one (r : ℕ) (ζ : ℂ)
     (hζ : IsPrimitiveRoot ζ r)
@@ -152,9 +168,9 @@ theorem centerTwist_smul_eq_self_relationModuli_genus_one (r : ℕ) (ζ : ℂ)
   have := subsingleton_relationModuli_genus_one r ζ hζ
   exact Subsingleton.elim _ _
 
-/-- For every `r ≥ 2` and primitive `r`-th root of unity `ζ`, the central-twist `H¹(T²; μ_r)`
-action on `relationModuli r ζ 1` is not free: the nontrivial twist `(ζ • 1, 1)` fixes the unique
-point of `relationModuli r ζ 1`. -/
+/-- For every $`r \ge 2` and primitive {lean}`r`-th root of unity {lean}`ζ`, the central-twist
+$`H^1(T^2; \mu_r)` action on {lean}`relationModuli r ζ 1` is not free: the nontrivial twist
+$`(\zeta \cdot 1, 1)` fixes the unique point of {lean}`relationModuli r ζ 1`. -/
 theorem exists_ne_one_centerTwist_smul_eq_self_genus_one {r : ℕ} (hr : 2 ≤ r) {ζ : ℂ}
     (hζ : IsPrimitiveRoot ζ r) :
     ∃ (ε : Fin 1 → Subgroup.center (Matrix.specialUnitaryGroup (Fin r) ℂ) ×
@@ -180,9 +196,9 @@ end GenusOneTheorems
 
 section RankTwoChecks
 
-/-- At the non-coprime parameter `r = 2`, `ζ = 1`, `g = 1`, the moduli space `relationModuli 2 1 1`
-is not a subsingleton (distinguishing the classes of `(1, 1)` and
-`(TauCeti.SU2.binaryDihedralRotation 2, 1)`). -/
+/-- At the non-coprime parameter $`r = 2`, $`\zeta = 1`, $`g = 1`, the moduli space
+{lean}`relationModuli 2 1 1` is not a subsingleton (distinguishing the classes of $`(1, 1)` and
+{lean}`(TauCeti.SU2.binaryDihedralRotation 2, 1)`). -/
 theorem not_subsingleton_relationModuli_two_one_one : ¬ Subsingleton (relationModuli 2 1 1) := by
   intro hsub
   let x₁ : relationSet 2 1 1 := ⟨1, one_mem_relationSet 2 1⟩

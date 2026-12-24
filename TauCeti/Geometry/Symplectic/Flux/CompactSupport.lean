@@ -10,136 +10,148 @@ public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Reparam
 public import TauCeti.Geometry.Diffeomorphism.FixingSubgroup.Basic
 public import TauCeti.Geometry.Manifold.DeRham.CompactSupport
 public import TauCeti.Geometry.Symplectic.Flux.Hamiltonian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compactly supported flux of a diffeotopy
 
-Let `σ` be a closed two-form on a manifold `M` and let `φ_t`, `t ∈ [0, 1]`, be a smooth
-diffeotopy of `M` whose final diffeomorphism preserves `σ`. Its flux form
-`∫₀¹ φ_t^* (ι_{X_t} σ) dt` (`TauCeti.Diffeotopy.fluxForm`) is closed, with de Rham class the flux
-`Flux(φ) ∈ H¹_dR(M)` (`TauCeti.Diffeotopy.flux`).
+Let $`\sigma` be a closed two-form on a manifold $`M` and let $`\varphi_t`, $`t \in [0, 1]`, be a
+smooth diffeotopy of $`M` whose final diffeomorphism preserves $`\sigma`. Its flux form
+$`\int_0^1 \varphi_t^* (\iota_{X_t} \sigma) \, dt` ({name}`TauCeti.Diffeotopy.fluxForm`) is closed,
+with de Rham class the flux $`\operatorname{Flux}(\varphi) \in H^1_{dR}(M)`
+({name}`TauCeti.Diffeotopy.flux`).
 
 The flux form vanishes at every point near which the whole motion is stationary, since there the
-velocity of the motion is zero (`TauCeti.Diffeotopy.fluxForm_apply_eq_zero_of_eventually`). So if
-every map `φ_t` is the identity outside one common closed set `K`, the flux form is supported in
-`K` (`TauCeti.Diffeotopy.tsupport_fluxForm_subset`), and when `K` is compact the flux form is a
-compactly supported closed form (`TauCeti.Diffeotopy.fluxForm_mem_compactlySupportedClosedForms`).
-Its class in compactly supported de Rham cohomology is the **compactly supported flux**
+velocity of the motion is zero ({forward}`TauCeti.Diffeotopy.fluxForm_apply_eq_zero_of_eventually`).
+So if every map $`\varphi_t` is the identity outside one common closed set $`K`, the flux form is
+supported in $`K` ({forward}`TauCeti.Diffeotopy.tsupport_fluxForm_subset`), and when $`K` is compact
+the flux form is a compactly supported closed form
+({forward}`TauCeti.Diffeotopy.fluxForm_mem_compactlySupportedClosedForms`). Its class in compactly
+supported de Rham cohomology is the *compactly supported flux*
 
-`Flux_c(φ) ∈ H¹_c(M)` (`TauCeti.Diffeotopy.compactFlux`).
+$`\operatorname{Flux}_c(\varphi) \in H^1_c(M)` ({forward}`TauCeti.Diffeotopy.compactFlux`).
 
-Forgetting supports, along the comparison map `H¹_c(M) → H¹_dR(M)`, carries it to the ordinary
-flux (`TauCeti.Diffeotopy.toDeRhamCohomology_compactFlux`). The comparison map need not be
-injective on noncompact manifolds, so the compactly supported flux can retain more information
-than the ordinary one: on the cylinder `ℝ × AddCircle p` a shear supported in a compact band has
-zero flux but nonzero compactly supported flux (`TauCeti.Geometry.Symplectic.Flux.Cylinder`).
-On a compact manifold every form is compactly supported and the two fluxes determine each other.
+Forgetting supports, along the comparison map $`H^1_c(M) \to H^1_{dR}(M)`, carries it to the
+ordinary flux ({forward}`TauCeti.Diffeotopy.toDeRhamCohomology_compactFlux`). The comparison map
+need not be injective on noncompact manifolds, so the compactly supported flux can retain more
+information than the ordinary one: on the cylinder $`\mathbb{R} \times \operatorname{AddCircle}(p)`
+a shear supported in a compact band has zero flux but nonzero compactly supported flux
+({module -checked}`TauCeti.Geometry.Symplectic.Flux.Cylinder`). On a compact manifold every form is
+compactly supported and the two fluxes determine each other.
 
 The compactly supported flux is a homomorphism on compactly supported diffeotopies: it is additive
 on pointwise composites and changes sign under pointwise inversion
-(`TauCeti.Diffeotopy.compactFlux_trans`, `TauCeti.Diffeotopy.compactFlux_symm`). The ordinary laws
-hold modulo exact forms; here the correction is the differential of a function vanishing at every
-point which the first diffeotopy never moves
-(`TauCeti.Diffeotopy.exists_fluxForm_trans_sub_sub_eq_mextDerivₗ`), so it is compactly supported.
-Conjugating by a diffeomorphism `f` preserving `σ` transports the compactly supported flux by the
-pullback along `f⁻¹`
-(`TauCeti.Diffeotopy.compactFlux_transDiffeomorph_of_mem_diffeomorphStabilizer`).
+({forward}`TauCeti.Diffeotopy.compactFlux_trans`, {forward}`TauCeti.Diffeotopy.compactFlux_symm`).
+The ordinary laws hold modulo exact forms; here the correction is the differential of a function
+vanishing at every point which the first diffeotopy never moves
+({name}`TauCeti.Diffeotopy.exists_fluxForm_trans_sub_sub_eq_mextDerivₗ`), so it is compactly
+supported. Conjugating by a diffeomorphism $`f` preserving $`\sigma` transports the compactly
+supported flux by the pullback along $`f^{-1}`
+({forward}`TauCeti.Diffeotopy.compactFlux_transDiffeomorph_of_mem_diffeomorphStabilizer`).
 
-For an exact two-form `σ = dθ` the primitive `θ` need not be compactly supported, but the flux
-form is still `φ₁^* θ - θ` up to the exterior derivative of a function vanishing outside `K`
-(`TauCeti.Diffeotopy.fluxForm_mextDerivₗ_sub_mem_exactCompactlySupportedForms`). Hence the
-compactly supported flux is the class of the compactly supported closed form `φ₁^* θ - θ`
-(`TauCeti.Diffeotopy.compactFlux_mextDerivₗ`), and it depends only on `φ₁`
-(`TauCeti.Diffeotopy.compactFlux_eq_of_final_eq`). In particular a compactly supported diffeotopy
-ending at the identity has zero compactly supported flux
-(`TauCeti.Diffeotopy.compactFlux_eq_zero_of_final_eq_refl`): on an exact symplectic manifold, the
-compactly supported fluxes of loops of compactly supported symplectomorphisms all vanish.
+For an exact two-form $`\sigma = d\theta` the primitive $`\theta` need not be compactly supported,
+but the flux form is still $`\varphi_1^* \theta - \theta` up to the exterior derivative of a
+function vanishing outside $`K`
+({forward}`TauCeti.Diffeotopy.fluxForm_mextDerivₗ_sub_mem_exactCompactlySupportedForms`). Hence the
+compactly supported flux is the class of the compactly supported closed form
+$`\varphi_1^* \theta - \theta` ({forward}`TauCeti.Diffeotopy.compactFlux_mextDerivₗ`), and it
+depends only on $`\varphi_1` ({forward}`TauCeti.Diffeotopy.compactFlux_eq_of_final_eq`). In
+particular a compactly supported diffeotopy ending at the identity has zero compactly supported flux
+({forward}`TauCeti.Diffeotopy.compactFlux_eq_zero_of_final_eq_refl`): on an exact symplectic
+manifold, the compactly supported fluxes of loops of compactly supported symplectomorphisms all
+vanish.
 
-For an arbitrary closed two-form, the compactly supported flux is invariant under homotopies with
-a common compact support. If a smooth homotopy `G` fixing both time ends joins the motions of two
-diffeotopies and is the identity outside one compact set `L` at every time and every stage, then
-their flux forms differ by `d g` for a function `g` vanishing outside `L`
-(`TauCeti.Diffeotopy.fluxForm_sub_fluxForm_mem_exactCompactlySupportedForms`): the primitive of the
-ordinary homotopy invariance vanishes wherever `G` is stationary
-(`TauCeti.Diffeotopy.exists_fluxForm_sub_fluxForm_eq_mextDerivₗ`). Hence the two diffeotopies have
-the same compactly supported flux (`TauCeti.Diffeotopy.compactFlux_eq_of_homotopy`,
-`TauCeti.Diffeotopy.IsHomotopy.compactFlux_eq`), and a loop contractible through such a homotopy
-has zero compactly supported flux (`TauCeti.Diffeotopy.compactFlux_eq_zero_of_homotopy_refl`).
-Such homotopies are the homotopies through the subgroup `Diffeomorph.fixingSubgroup Lᶜ` of
-diffeomorphisms fixing every point outside `L`
-(`TauCeti.Diffeotopy.HomotopicWith.compactFlux_eq`).
-In particular reparametrizing time by a map fixing both ends, whose straight-line homotopy only
+For an arbitrary closed two-form, the compactly supported flux is invariant under homotopies with a
+common compact support. If a smooth homotopy $`G` fixing both time ends joins the motions of two
+diffeotopies and is the identity outside one compact set $`L` at every time and every stage, then
+their flux forms differ by $`d g` for a function $`g` vanishing outside $`L`
+({forward}`TauCeti.Diffeotopy.fluxForm_sub_fluxForm_mem_exactCompactlySupportedForms`): the
+primitive of the ordinary homotopy invariance vanishes wherever $`G` is stationary
+({name}`TauCeti.Diffeotopy.exists_fluxForm_sub_fluxForm_eq_mextDerivₗ`). Hence the two diffeotopies
+have the same compactly supported flux ({forward}`TauCeti.Diffeotopy.compactFlux_eq_of_homotopy`,
+{forward}`TauCeti.Diffeotopy.IsHomotopy.compactFlux_eq`), and a loop contractible through such a
+homotopy has zero compactly supported flux
+({forward}`TauCeti.Diffeotopy.compactFlux_eq_zero_of_homotopy_refl`). Such homotopies are the
+homotopies through the subgroup {name}`Diffeomorph.fixingSubgroup` of $`L^c`, the diffeomorphisms
+fixing every point outside $`L` ({forward}`TauCeti.Diffeotopy.HomotopicWith.compactFlux_eq`). In
+particular reparametrizing time by a map fixing both ends, whose straight-line homotopy only
 passes through time slices of the diffeotopy, keeps the compactly supported flux
-(`TauCeti.Diffeotopy.compactFlux_reparam`).
+({forward}`TauCeti.Diffeotopy.compactFlux_reparam`).
 
-Similarly, a diffeotopy with a Hamiltonian `F`, read along the motion, has flux form `d g` for
-a smooth function `g` vanishing wherever `F (x, ·) = 0`. If `F` vanishes outside a compact set
-at every time, so does `g`, and the compactly supported flux is zero
-(`TauCeti.Diffeotopy.HasHamiltonian.compactFlux_eq_zero`). Hence a diffeotopy homotopic, through
-diffeomorphisms equal to the identity outside one compact set `L`, to a
-diffeotopy with a Hamiltonian vanishing outside `L` has zero compactly supported flux
-(`TauCeti.Diffeotopy.compactFlux_eq_zero_of_homotopicWith_hasHamiltonian`). This is the easy half
-of the path-kernel theorem with common compact support.
+Similarly, a diffeotopy with a Hamiltonian $`F`, read along the motion, has flux form $`d g` for a
+smooth function $`g` vanishing wherever $`F (x, \cdot) = 0`. If $`F` vanishes outside a compact set
+at every time, so does $`g`, and the compactly supported flux is zero
+({forward}`TauCeti.Diffeotopy.HasHamiltonian.compactFlux_eq_zero`). Hence a diffeotopy homotopic,
+through diffeomorphisms equal to the identity outside one compact set $`L`, to a diffeotopy with a
+Hamiltonian vanishing outside $`L` has zero compactly supported flux
+({forward}`TauCeti.Diffeotopy.compactFlux_eq_zero_of_homotopicWith_hasHamiltonian`). This is the
+easy half of the path-kernel theorem with common compact support.
 
-On a Hausdorff boundaryless finite-dimensional manifold with a closed nondegenerate two-form `σ`,
-compact or not, every class `[α] ∈ H¹_c(M)` is a compactly supported flux
-(`TauCeti.Diffeotopy.exists_compactFlux_eq`): the vector field `(σ♭)⁻¹ α` vanishes outside the
-support of `α`, so its flow is complete and is the identity outside that compact set, and its
-time-one flow has compactly supported flux `[α]`.
+On a Hausdorff boundaryless finite-dimensional manifold with a closed nondegenerate two-form
+$`\sigma`, compact or not, every class $`[\alpha] \in H^1_c(M)` is a compactly supported flux
+({forward}`TauCeti.Diffeotopy.exists_compactFlux_eq`): the vector field
+$`(\sigma^\flat)^{-1} \alpha` vanishes outside the support of $`\alpha`, so its flow is complete and
+is the identity outside that compact set, and its time-one flow has compactly supported flux
+$`[\alpha]`.
 
 ## Main definitions
 
-* `TauCeti.Diffeotopy.compactFlux`: the class in `H¹_c(M)` of a compactly supported flux form.
+* {forward}`TauCeti.Diffeotopy.compactFlux`: the class in $`H^1_c(M)` of a compactly supported flux
+  form.
 
 ## Main results
 
-* `TauCeti.Diffeotopy.fluxForm_apply_eq_zero_of_eventually`: the flux form vanishes where the
-  motion is stationary nearby.
-* `TauCeti.Diffeotopy.tsupport_fluxForm_subset`: a diffeotopy which is the identity outside a
-  closed set `K` has flux form supported in `K`.
-* `TauCeti.Diffeotopy.fluxForm_mem_compactlySupportedClosedForms`: for compact `K`, its flux form
-  is compactly supported and closed.
-* `TauCeti.Diffeotopy.toDeRhamCohomology_compactFlux`: forgetting supports sends the compactly
-  supported flux to the flux.
-* `TauCeti.Diffeotopy.compactFlux_transDiffeomorph_of_mem_diffeomorphStabilizer`: conjugating by
-  a diffeomorphism `f` preserving `σ` transports the compactly supported flux by `(f⁻¹)^*`.
-* `TauCeti.Diffeotopy.compactFlux_trans`, `TauCeti.Diffeotopy.compactFlux_symm`,
-  `TauCeti.Diffeotopy.compactFlux_symm_trans`: the compactly supported flux of pointwise
+* {forward}`TauCeti.Diffeotopy.fluxForm_apply_eq_zero_of_eventually`: the flux form vanishes where
+  the motion is stationary nearby.
+* {forward}`TauCeti.Diffeotopy.tsupport_fluxForm_subset`: a diffeotopy which is the identity outside
+  a closed set $`K` has flux form supported in $`K`.
+* {forward}`TauCeti.Diffeotopy.fluxForm_mem_compactlySupportedClosedForms`: for compact $`K`, its
+  flux form is compactly supported and closed.
+* {forward}`TauCeti.Diffeotopy.toDeRhamCohomology_compactFlux`: forgetting supports sends the
+  compactly supported flux to the flux.
+* {forward}`TauCeti.Diffeotopy.compactFlux_transDiffeomorph_of_mem_diffeomorphStabilizer`:
+  conjugating by a diffeomorphism $`f` preserving $`\sigma` transports the compactly supported flux
+  by $`(f^{-1})^*`.
+* {forward}`TauCeti.Diffeotopy.compactFlux_trans`, {forward}`TauCeti.Diffeotopy.compactFlux_symm`,
+  {forward}`TauCeti.Diffeotopy.compactFlux_symm_trans`: the compactly supported flux of pointwise
   composites, inverses and quotients of compactly supported diffeotopies.
-* `TauCeti.Diffeotopy.fluxForm_mextDerivₗ_sub_mem_exactCompactlySupportedForms`,
-  `TauCeti.Diffeotopy.compactFlux_mextDerivₗ`: for `σ = dθ`, the compactly supported flux is the
-  class of `φ₁^* θ - θ` in `H¹_c(M)`.
-* `TauCeti.Diffeotopy.compactFlux_eq_of_final_eq`,
-  `TauCeti.Diffeotopy.compactFlux_eq_zero_of_final_eq_refl`: for exact `σ`, the compactly
-  supported flux depends only on the final diffeomorphism, and vanishes on loops.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_symplecticVectorFields_interiorₗ_eq`: the
-  vector field `(σ♭)⁻¹ α` of a compactly supported closed one-form `α` is symplectic, complete and
-  vanishes outside the support of `α`.
-* `TauCeti.Diffeotopy.exists_compactFlux_eq`: for a closed nondegenerate two-form, every class of
-  `H¹_c(M)` is the compactly supported flux of a compactly supported symplectic flow.
-* `TauCeti.Diffeotopy.fluxForm_sub_fluxForm_mem_exactCompactlySupportedForms`: homotopy
+* {forward}`TauCeti.Diffeotopy.fluxForm_mextDerivₗ_sub_mem_exactCompactlySupportedForms`,
+  {forward}`TauCeti.Diffeotopy.compactFlux_mextDerivₗ`: for $`\sigma = d\theta`, the compactly
+  supported flux is the class of $`\varphi_1^* \theta - \theta` in $`H^1_c(M)`.
+* {forward}`TauCeti.Diffeotopy.compactFlux_eq_of_final_eq`,
+  {forward}`TauCeti.Diffeotopy.compactFlux_eq_zero_of_final_eq_refl`: for exact $`\sigma`, the
+  compactly supported flux depends only on the final diffeomorphism, and vanishes on loops.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_symplecticVectorFields_interiorₗ_eq`:
+  the vector field $`(\sigma^\flat)^{-1} \alpha` of a compactly supported closed one-form $`\alpha`
+  is symplectic, complete and vanishes outside the support of $`\alpha`.
+* {forward}`TauCeti.Diffeotopy.exists_compactFlux_eq`: for a closed nondegenerate two-form, every
+  class of $`H^1_c(M)` is the compactly supported flux of a compactly supported symplectic flow.
+* {forward}`TauCeti.Diffeotopy.fluxForm_sub_fluxForm_mem_exactCompactlySupportedForms`: homotopy
   invariance of the flux form, up to compactly supported exact forms, for homotopies which are the
   identity outside a common compact set.
-* `TauCeti.Diffeotopy.compactFlux_eq_of_homotopy`, `TauCeti.Diffeotopy.IsHomotopy.compactFlux_eq`,
-  `TauCeti.Diffeotopy.compactFlux_eq_zero_of_homotopy_refl`: diffeotopies homotopic with a common
-  compact support have the same compactly supported flux.
-* `TauCeti.Diffeotopy.HomotopicWith.compactFlux_eq`: the same for homotopies through
+* {forward}`TauCeti.Diffeotopy.compactFlux_eq_of_homotopy`,
+  {forward}`TauCeti.Diffeotopy.IsHomotopy.compactFlux_eq`,
+  {forward}`TauCeti.Diffeotopy.compactFlux_eq_zero_of_homotopy_refl`: diffeotopies homotopic with a
+  common compact support have the same compactly supported flux.
+* {forward}`TauCeti.Diffeotopy.HomotopicWith.compactFlux_eq`: the same for homotopies through
   diffeomorphisms equal to the identity outside one compact set.
-* `TauCeti.Diffeotopy.compactFlux_reparam`: reparametrizations fixing both ends of time have the
-  same compactly supported flux.
-* `TauCeti.Diffeotopy.HasHamiltonian.fluxForm_mem_exactCompactlySupportedForms`,
-  `TauCeti.Diffeotopy.HasHamiltonian.compactFlux_eq_zero`: a diffeotopy with a compactly
+* {forward}`TauCeti.Diffeotopy.compactFlux_reparam`: reparametrizations fixing both ends of time
+  have the same compactly supported flux.
+* {forward}`TauCeti.Diffeotopy.HasHamiltonian.fluxForm_mem_exactCompactlySupportedForms`,
+  {forward}`TauCeti.Diffeotopy.HasHamiltonian.compactFlux_eq_zero`: a diffeotopy with a compactly
   supported Hamiltonian has compactly supported exact flux form and zero compactly supported flux.
-* `TauCeti.Diffeotopy.compactFlux_eq_zero_of_homotopicWith_hasHamiltonian`: a diffeotopy
+* {forward}`TauCeti.Diffeotopy.compactFlux_eq_zero_of_homotopicWith_hasHamiltonian`: a diffeotopy
   homotopic with a common compact support to a compactly supported Hamiltonian diffeotopy has zero
   compactly supported flux.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 10.2 (the flux homomorphism, including its compactly supported
   version on open manifolds).
-* Augustin Banyaga, *The Structure of Classical Diffeomorphism Groups*, Kluwer, 1997,
+* Augustin Banyaga, _The Structure of Classical Diffeomorphism Groups_, Kluwer, 1997,
   Chapter 4.
 -/
 
@@ -162,9 +174,9 @@ variable [IsManifold J ∞ M]
 
 /-! ### Support of the flux form -/
 
-/-- **The flux form vanishes where the motion is stationary.** If every map of the diffeotopy
-fixes every point near `x`, the flux form vanishes at `x`: near `(x, t)` the motion is the
-projection to `M`, which has no time derivative. -/
+/-- *The flux form vanishes where the motion is stationary.* If every map of the diffeotopy fixes
+every point near {lean}`x`, the flux form vanishes at {lean}`x`: near $`(x, t)` the motion is the
+projection to {lean}`M`, which has no time derivative. -/
 theorem fluxForm_apply_eq_zero_of_eventually (σ : SmoothForm J M ℝ 2) {x : M}
     (hx : ∀ᶠ y in 𝓝 x, ∀ t, Φ (t, y) = y) : (Φ.fluxForm σ).val x = 0 := by
   rw [fluxForm_apply]
@@ -183,8 +195,8 @@ theorem fluxForm_apply_eq_zero_of_eventually (σ : SmoothForm J M ℝ 2) {x : M}
   rw [curryLeft_mfderiv_cylinderMap_apply]
   exact (σ.val _).map_coord_zero 0 h0
 
-/-- **Flux forms of supported diffeotopies are supported.** If every map of the diffeotopy is the
-identity outside a closed set `K`, the flux form is supported in `K`. -/
+/-- *Flux forms of supported diffeotopies are supported.* If every map of the diffeotopy is the
+identity outside a closed set {lean}`K`, the flux form is supported in {lean}`K`. -/
 theorem tsupport_fluxForm_subset (σ : SmoothForm J M ℝ 2) {K : Set M} (hK : IsClosed K)
     (hΦK : ∀ t, EqOn (fun x ↦ Φ (t, x)) id Kᶜ) :
     _root_.tsupport (α := E [⋀^Fin 1]→L[ℝ] ℝ) (Φ.fluxForm σ).val ⊆ K := by
@@ -202,7 +214,7 @@ theorem fluxForm_mem_compactlySupportedForms [T2Space M] (σ : SmoothForm J M �
     (Φ.tsupport_fluxForm_subset σ hK.isClosed hΦK)
 
 /-- If every map of the diffeotopy is the identity outside a compact set and the final
-diffeomorphism preserves a closed two-form `σ`, the flux form is a compactly supported closed
+diffeomorphism preserves a closed two-form {lean}`σ`, the flux form is a compactly supported closed
 form. -/
 theorem fluxForm_mem_compactlySupportedClosedForms [T2Space M] {σ : SmoothForm J M ℝ 2}
     (hσ : SmoothForm.IsClosed σ) (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer σ)
@@ -213,11 +225,11 @@ theorem fluxForm_mem_compactlySupportedClosedForms [T2Space M] {σ : SmoothForm 
 
 /-! ### The compactly supported flux -/
 
-/-- The **compactly supported flux** of a diffeotopy `φ` with respect to a closed two-form `σ`
-preserved by its final diffeomorphism, when the flux form `∫₀¹ φ_t^* (ι_{X_t} σ) dt` is compactly
-supported: the class of the flux form in `H¹_c(M)`. This is the case when every map `φ_t` is the
-identity outside one common compact set
-(`TauCeti.Diffeotopy.fluxForm_mem_compactlySupportedForms`). -/
+/-- The *compactly supported flux* of a diffeotopy $`\varphi` with respect to a closed two-form
+{lean}`σ` preserved by its final diffeomorphism, when the flux form
+$`\int_0^1 \varphi_t^* (\iota_{X_t} \sigma) \, dt` is compactly supported: the class of the flux
+form in $`H^1_c(M)`. This is the case when every map $`\varphi_t` is the identity outside one common
+compact set ({name}`TauCeti.Diffeotopy.fluxForm_mem_compactlySupportedForms`). -/
 def compactFlux (σ : closedForms J M 2) (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer σ.val)
     (hc : Φ.fluxForm σ.val ∈ compactlySupportedForms J M 1) :
     compactlySupportedDeRhamCohomology J M 1 :=
@@ -234,7 +246,7 @@ theorem compactFlux_def (σ : closedForms J M 2)
         ((SmoothForm.isClosed_def _).mpr ((mem_closedForms J σ.val).mp σ.property)) hΦ⟩⟩ :=
   (rfl)
 
-/-- **Forgetting supports gives the flux.** The comparison map `H¹_c(M) → H¹_dR(M)` sends the
+/-- *Forgetting supports gives the flux.* The comparison map $`H^1_c(M) \to H^1_{dR}(M)` sends the
 compactly supported flux of a diffeotopy to its flux. -/
 @[simp]
 theorem toDeRhamCohomology_compactFlux (σ : closedForms J M 2)
@@ -253,9 +265,9 @@ theorem compactFlux_refl (σ : closedForms J M 2)
   rw [compactFlux_def, compactlySupportedDeRhamCohomology.mk_eq_zero_iff]
   simp only [fluxForm_refl, zero_mem]
 
-/-- **Naturality of the compactly supported flux under diffeomorphisms preserving `σ`.**
-Conjugating a diffeotopy by a diffeomorphism `f` preserving `σ` transports its compactly
-supported flux by the pullback along `f⁻¹`. -/
+/-- *Naturality of the compactly supported flux under diffeomorphisms preserving {lean}`σ`.*
+Conjugating a diffeotopy by a diffeomorphism {lean}`f` preserving {lean}`σ` transports its compactly
+supported flux by the pullback along $`f^{-1}`. -/
 theorem compactFlux_transDiffeomorph_of_mem_diffeomorphStabilizer {σ : closedForms J M 2}
     {f : M ≃ₘ⟮J, J⟯ M} (hf : f ∈ SmoothForm.diffeomorphStabilizer σ.val)
     (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer σ.val)
@@ -283,10 +295,10 @@ section Trans
 
 variable (Ψ : Diffeotopy J ∞ M)
 
-/-- **The compactly supported flux homomorphism.** For a closed two-form `σ` preserved by the
-final diffeomorphisms `φ₁` and `ψ₁`, where `φ_t` is the identity outside a compact set at every
-time, the compactly supported flux of the pointwise composite `ψ_t ∘ φ_t` is the sum of the
-compactly supported fluxes of `φ` and `ψ`. -/
+/-- *The compactly supported flux homomorphism.* For a closed two-form {lean}`σ` preserved by the
+final diffeomorphisms $`\varphi_1` and $`\psi_1`, where $`\varphi_t` is the identity outside a
+compact set at every time, the compactly supported flux of the pointwise composite
+$`\psi_t \circ \varphi_t` is the sum of the compactly supported fluxes of $`\varphi` and $`\psi`. -/
 theorem compactFlux_trans [R1Space M] (σ : closedForms J M 2)
     (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer σ.val)
     (hΨ : Ψ.final ∈ SmoothForm.diffeomorphStabilizer σ.val)
@@ -308,9 +320,9 @@ theorem compactFlux_trans [R1Space M] (σ : closedForms J M 2)
     exactCompactlySupportedForms_succ]
   exact Submodule.mem_map_of_mem hgc
 
-/-- **The compactly supported flux of the reversed diffeotopy.** For a closed two-form `σ`
-preserved by `φ₁`, where `φ_t` is the identity outside a compact set at every time, the
-diffeotopy `φ_t⁻¹` has the negated compactly supported flux of `φ`. -/
+/-- *The compactly supported flux of the reversed diffeotopy.* For a closed two-form {lean}`σ`
+preserved by $`\varphi_1`, where $`\varphi_t` is the identity outside a compact set at every time,
+the diffeotopy $`\varphi_t^{-1}` has the negated compactly supported flux of $`\varphi`. -/
 theorem compactFlux_symm [T2Space M] (σ : closedForms J M 2)
     (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer σ.val)
     (h : Φ.symm.final ∈ SmoothForm.diffeomorphStabilizer σ.val)
@@ -330,9 +342,10 @@ theorem compactFlux_symm [T2Space M] (σ : closedForms J M 2)
     σ.val (hK.union hK) (eqOn_id_trans hΦK (eqOn_id_symm hΦK))),
     compactFlux_trans Φ Φ.symm σ hΦ h h' hcΦ hc _ hK hΦK]
 
-/-- **The compactly supported flux of a quotient of diffeotopies.** For a closed two-form `σ`
-preserved by `φ₁` and `ψ₁`, where `ψ_t` is the identity outside a compact set at every time, the
-diffeotopy `φ_t ∘ ψ_t⁻¹` has the compactly supported flux of `φ` minus that of `ψ`. -/
+/-- *The compactly supported flux of a quotient of diffeotopies.* For a closed two-form {lean}`σ`
+preserved by $`\varphi_1` and $`\psi_1`, where $`\psi_t` is the identity outside a compact set at
+every time, the diffeotopy $`\varphi_t \circ \psi_t^{-1}` has the compactly supported flux of
+$`\varphi` minus that of $`\psi`. -/
 theorem compactFlux_symm_trans [T2Space M] (σ : closedForms J M 2)
     (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer σ.val)
     (hΨ : Ψ.final ∈ SmoothForm.diffeomorphStabilizer σ.val)
@@ -354,10 +367,11 @@ end Trans
 
 /-! ### Exact forms -/
 
-/-- **The compactly supported flux form of an exact form.** For an exact two-form `dθ` and a
-diffeotopy which is the identity outside a compact set `K`, the flux form differs from
-`φ₁^* θ - θ` by the exterior derivative of a function vanishing outside `K`, namely of `-g` for
-the function `g` of `TauCeti.Diffeotopy.exists_fluxForm_mextDerivₗ_eq`. -/
+/-- *The compactly supported flux form of an exact form.* For an exact two-form $`d\theta` and a
+diffeotopy which is the identity outside a compact set {lean}`K`, the flux form differs from
+$`\varphi_1^* \theta - \theta` by the exterior derivative of a function vanishing outside {lean}`K`,
+namely of $`-g` for the function $`g` of {name}`TauCeti.Diffeotopy.exists_fluxForm_mextDerivₗ_eq`.
+-/
 theorem fluxForm_mextDerivₗ_sub_mem_exactCompactlySupportedForms [R1Space M]
     (θ : SmoothForm J M ℝ 1) {K : Set M} (hK : IsCompact K)
     (hΦK : ∀ t, EqOn (fun x ↦ Φ (t, x)) id Kᶜ) :
@@ -370,9 +384,9 @@ theorem fluxForm_mextDerivₗ_sub_mem_exactCompactlySupportedForms [R1Space M]
   rw [exactCompactlySupportedForms_succ]
   exact Submodule.mem_map.mpr ⟨-g, neg_mem hgc, by rw [map_neg, hg, sub_sub_cancel_left]⟩
 
-/-- For an exact two-form `dθ` and a diffeotopy which is the identity outside a compact set and
-whose final diffeomorphism `φ₁` preserves `dθ`, the closed one-form `φ₁^* θ - θ` is compactly
-supported. -/
+/-- For an exact two-form $`d\theta` and a diffeotopy which is the identity outside a compact set
+and whose final diffeomorphism $`\varphi_1` preserves $`d\theta`, the closed one-form
+$`\varphi_1^* \theta - \theta` is compactly supported. -/
 theorem mpullback_final_sub_mem_compactlySupportedClosedForms [T2Space M]
     (θ : SmoothForm J M ℝ 1)
     (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer (mextDerivₗ J 1 θ)) {K : Set M}
@@ -384,11 +398,11 @@ theorem mpullback_final_sub_mem_compactlySupportedClosedForms [T2Space M]
       (Φ.fluxForm_mextDerivₗ_sub_mem_exactCompactlySupportedForms θ hK hΦK))
   rwa [sub_sub_cancel] at h
 
-/-- **The compactly supported flux of an exact form.** For `σ = dθ` and a diffeotopy which is
-the identity outside a compact set and whose final diffeomorphism `φ₁` preserves `σ`, the
-compactly supported flux is the class in `H¹_c(M)` of the compactly supported closed form
-`φ₁^* θ - θ`. In particular it depends only on `φ₁`, although `θ` need not be compactly
-supported. -/
+/-- *The compactly supported flux of an exact form.* For $`\sigma = d\theta` and a diffeotopy which
+is the identity outside a compact set and whose final diffeomorphism $`\varphi_1` preserves
+$`\sigma`, the compactly supported flux is the class in $`H^1_c(M)` of the compactly supported
+closed form $`\varphi_1^* \theta - \theta`. In particular it depends only on $`\varphi_1`, although
+{lean}`θ` need not be compactly supported. -/
 theorem compactFlux_mextDerivₗ [T2Space M] (θ : SmoothForm J M ℝ 1)
     (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer (mextDerivₗ J 1 θ))
     (hc : Φ.fluxForm (mextDerivₗ J 1 θ) ∈ compactlySupportedForms J M 1) {K : Set M}
@@ -399,9 +413,10 @@ theorem compactFlux_mextDerivₗ [T2Space M] (θ : SmoothForm J M ℝ 1)
   rw [compactFlux_def, compactlySupportedDeRhamCohomology.mk_eq_mk_iff]
   exact Φ.fluxForm_mextDerivₗ_sub_mem_exactCompactlySupportedForms θ hK hΦK
 
-/-- **Diffeotopies with compact support act trivially on `H¹_c`.** If a diffeotopy `φ_t` is the
-identity outside a compact set at every time, then for every compactly supported closed one-form
-`β` the difference `φ₁^* β - β` is the differential of a compactly supported function. -/
+/-- *Diffeotopies with compact support act trivially on $`H^1_c`.* If a diffeotopy $`\varphi_t` is
+the identity outside a compact set at every time, then for every compactly supported closed one-form
+{lean}`β` the difference $`\varphi_1^* \beta - \beta` is the differential of a compactly supported
+function. -/
 theorem mpullback_final_sub_mem_exactCompactlySupportedForms [R1Space M] {K : Set M}
     (hK : IsCompact K) (hΦK : ∀ t, EqOn (fun x ↦ Φ (t, x)) id Kᶜ)
     (β : compactlySupportedClosedForms J M 1) :
@@ -431,7 +446,7 @@ theorem compactFlux_eq_of_final_eq [T2Space M] {Ψ : Diffeotopy J ∞ M} (σ : c
   congr 2
   rw [h]
 
-/-- **Compactly supported loops have zero compactly supported flux for an exact form.** For an
+/-- *Compactly supported loops have zero compactly supported flux for an exact form.* For an
 exact two-form, a diffeotopy which is the identity outside a compact set and whose final
 diffeomorphism is the identity has zero compactly supported flux. So the compactly supported
 fluxes of loops in the group of compactly supported symplectomorphisms of an exact symplectic
@@ -451,12 +466,12 @@ section Homotopy
 
 variable {Ψ : Diffeotopy J ∞ M} {G : (M × unitInterval) × unitInterval → M}
 
-/-- **Homotopy invariance of the compactly supported flux form.** Let `G` be a smooth homotopy from
-the motion of a diffeotopy `Φ` to the motion of a diffeotopy `Ψ` that fixes both time ends,
-`G (x, 0, s) = x` and `G (x, 1, s) = φ₁ x` for every `s`, and that is the identity outside a
-compact set `L` at every time and every stage, `G ((x, t), s) = x` for `x ∉ L`. Then for a closed
-two-form `σ` the flux forms of `Φ` and `Ψ` differ by the exterior derivative of a compactly
-supported function. -/
+/-- *Homotopy invariance of the compactly supported flux form.* Let {lean}`G` be a smooth homotopy
+from the motion of a diffeotopy {lean}`Φ` to the motion of a diffeotopy {lean}`Ψ` that fixes both
+time ends, $`G(x, 0, s) = x` and $`G (x, 1, s) = \varphi_1 x` for every $`s`, and that is the
+identity outside a compact set {lean}`L` at every time and every stage, $`G((x, t), s) = x` for
+$`x \notin L`. Then for a closed two-form {lean}`σ` the flux forms of {lean}`Φ` and {lean}`Ψ` differ
+by the exterior derivative of a compactly supported function. -/
 theorem fluxForm_sub_fluxForm_mem_exactCompactlySupportedForms [R1Space M]
     {σ : SmoothForm J M ℝ 2} (hσ : SmoothForm.IsClosed σ)
     (hG : ContMDiff ((J.prod (𝓡∂ 1)).prod (𝓡∂ 1)) J ∞ G)
@@ -469,7 +484,7 @@ theorem fluxForm_sub_fluxForm_mem_exactCompactlySupportedForms [R1Space M]
   exact Submodule.mem_map_of_mem ((mem_compactlySupportedForms J).mpr
     (HasCompactSupport.intro hL fun x hx ↦ hg0 x (hGL x hx)))
 
-/-- **Homotopy invariance of the compactly supported flux.** Diffeotopies whose motions are joined
+/-- *Homotopy invariance of the compactly supported flux.* Diffeotopies whose motions are joined
 by a smooth homotopy fixing both time ends and equal to the identity outside one compact set, at
 every time and every stage, have the same compactly supported flux with respect to every closed
 two-form preserved by their common final diffeomorphism. -/
@@ -488,11 +503,12 @@ theorem compactFlux_eq_of_homotopy [R1Space M] (σ : closedForms J M 2)
     hL hGL
 
 variable {Φ} in
-/-- **Diffeotopies homotopic with a common compact support have the same compactly supported
-flux.** If `G` is a homotopy from `Φ` to `Ψ` fixing both time ends, with an inverse `G'` in the
-space variable (`TauCeti.Diffeotopy.IsHomotopy`), and `G` is the identity outside one compact set
-at every time and every stage, then `Φ` and `Ψ` have the same compactly supported flux with
-respect to every closed two-form preserved by their common final diffeomorphism. -/
+/-- *Diffeotopies homotopic with a common compact support have the same compactly supported flux.*
+If {lean}`G` is a homotopy from {lean}`Φ` to {lean}`Ψ` fixing both time ends, with an inverse
+{lean}`G'` in the space variable ({name}`TauCeti.Diffeotopy.IsHomotopy`), and {lean}`G` is the
+identity outside one compact set at every time and every stage, then {lean}`Φ` and {lean}`Ψ` have
+the same compactly supported flux with respect to every closed two-form preserved by their common
+final diffeomorphism. -/
 theorem IsHomotopy.compactFlux_eq [R1Space M] (σ : closedForms J M 2)
     {G' : (M × unitInterval) × unitInterval → M} (h : IsHomotopy Φ Ψ G G') {L : Set M}
     (hL : IsCompact L) (hGL : ∀ x ∉ L, ∀ t s, G ((x, t), s) = x)
@@ -505,11 +521,13 @@ theorem IsHomotopy.compactFlux_eq [R1Space M] (σ : closedForms J M 2)
   exact (Φ.compactFlux_eq_of_homotopy σ hΦ hcΦ hcΨ hG hG₀ hG₁ h₀ h₁ hL hGL).symm
 
 variable {Φ} in
-/-- **Diffeotopies homotopic through maps fixing a common cocompact set have the same compactly
-supported flux.** If `Φ` and `Ψ` are homotopic relative to both time ends through diffeomorphisms
-which are the identity outside one compact set `L` (`TauCeti.Diffeotopy.HomotopicWith` for the
-subgroup `Diffeomorph.fixingSubgroup Lᶜ`), then they have the same compactly supported flux with
-respect to every closed two-form preserved by their common final diffeomorphism. -/
+/-- *Diffeotopies homotopic through maps fixing a common cocompact set have the same compactly
+supported flux.* If {lean}`Φ` and {lean}`Ψ` are homotopic relative to both time ends through
+diffeomorphisms which are the identity outside one compact set {lean}`L`
+({name}`TauCeti.Diffeotopy.HomotopicWith` for the subgroup
+{lean}`Diffeomorph.fixingSubgroup (I := J) (n := ∞) Lᶜ`), then they have the same compactly
+supported flux with respect to every closed two-form preserved by their common final
+diffeomorphism. -/
 theorem HomotopicWith.compactFlux_eq [R1Space M] (σ : closedForms J M 2) {L : Set M}
     (hL : IsCompact L) (h : HomotopicWith (Diffeomorph.fixingSubgroup Lᶜ) Φ Ψ)
     (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer σ.val)
@@ -522,7 +540,7 @@ theorem HomotopicWith.compactFlux_eq [R1Space M] (σ : closedForms J M 2) {L : S
   obtain ⟨f, hf, hfG⟩ := hGL t s
   exact (congrFun hfG x).symm.trans (Diffeomorph.mem_fixingSubgroup_iff.1 hf x hx)
 
-/-- **Loops contractible with a common compact support have zero compactly supported flux.** A
+/-- *Loops contractible with a common compact support have zero compactly supported flux.* A
 diffeotopy whose motion is joined to the constant motion by a smooth homotopy fixing both time ends
 and equal to the identity outside one compact set, at every time and every stage, has zero
 compactly supported flux with respect to every closed two-form. Its final diffeomorphism is then
@@ -545,7 +563,7 @@ theorem compactFlux_eq_zero_of_homotopy_refl [R1Space M] (σ : closedForms J M 2
     (fun x s ↦ by rw [h₁, hfinal, final_refl, Diffeomorph.coe_refl, id_eq]) hL hGL,
     compactFlux_refl]
 
-/-- **Reparametrization invariance of the compactly supported flux.** Reparametrizing a
+/-- *Reparametrization invariance of the compactly supported flux.* Reparametrizing a
 diffeotopy which is the identity outside a compact set by a smooth map of the unit interval fixing
 both of its ends does not change its compactly supported flux, for every closed two-form. -/
 theorem compactFlux_reparam [R1Space M] (σ : closedForms J M 2)
@@ -567,10 +585,10 @@ section Hamiltonian
 
 variable {Φ}
 
-/-- **The flux form of a compactly supported Hamiltonian diffeotopy is compactly supported
-exact.** If `φ_t` has a Hamiltonian `F` for `σ`, read along the motion, which vanishes at every
-time outside a compact set `K`, then the flux form of `φ_t` is the exterior derivative of a
-function supported in `K`. -/
+/-- *The flux form of a compactly supported Hamiltonian diffeotopy is compactly supported exact.* If
+$`\varphi_t` has a Hamiltonian {lean}`F` for {lean}`σ`, read along the motion, which vanishes at
+every time outside a compact set {lean}`K`, then the flux form of $`\varphi_t` is the exterior
+derivative of a function supported in {lean}`K`. -/
 theorem HasHamiltonian.fluxForm_mem_exactCompactlySupportedForms [R1Space M]
     {σ : SmoothForm J M ℝ 2} {F : M × unitInterval → ℝ} (h : Φ.HasHamiltonian σ F) {K : Set M}
     (hK : IsCompact K) (hFK : ∀ x ∉ K, ∀ t, F (x, t) = 0) :
@@ -580,9 +598,9 @@ theorem HasHamiltonian.fluxForm_mem_exactCompactlySupportedForms [R1Space M]
   exact Submodule.mem_map_of_mem ((mem_compactlySupportedForms J).mpr
     (HasCompactSupport.intro hK fun x hx ↦ hg0 x (hFK x hx)))
 
-/-- **Compactly supported Hamiltonian diffeotopies have zero compactly supported flux.** If `φ_t`
-has a Hamiltonian, read along the motion, which vanishes at every time outside a compact set,
-then its compactly supported flux vanishes. -/
+/-- *Compactly supported Hamiltonian diffeotopies have zero compactly supported flux.* If
+$`\varphi_t` has a Hamiltonian, read along the motion, which vanishes at every time outside a
+compact set, then its compactly supported flux vanishes. -/
 theorem HasHamiltonian.compactFlux_eq_zero [R1Space M] {σ : closedForms J M 2}
     {F : M × unitInterval → ℝ} (h : Φ.HasHamiltonian σ.val F) {K : Set M} (hK : IsCompact K)
     (hFK : ∀ x ∉ K, ∀ t, F (x, t) = 0)
@@ -591,11 +609,12 @@ theorem HasHamiltonian.compactFlux_eq_zero [R1Space M] {σ : closedForms J M 2}
   rw [compactFlux_def, compactlySupportedDeRhamCohomology.mk_eq_zero_iff]
   exact h.fluxForm_mem_exactCompactlySupportedForms hK hFK
 
-/-- **Diffeotopies homotopic with a common compact support to compactly supported Hamiltonian
-diffeotopies have zero compactly supported flux.** Let `σ` be a closed two-form and `L` a compact
-set. If `Φ` is homotopic relative to both time ends, through diffeomorphisms equal to the identity
-outside `L`, to a diffeotopy `Ψ` with a Hamiltonian, read along the motion, which vanishes outside
-`L` at every time, then the compactly supported flux of `Φ` vanishes. -/
+/-- *Diffeotopies homotopic with a common compact support to compactly supported Hamiltonian
+diffeotopies have zero compactly supported flux.* Let {lean}`σ` be a closed two-form and {lean}`L` a
+compact set. If {lean}`Φ` is homotopic relative to both time ends, through diffeomorphisms equal to
+the identity outside {lean}`L`, to a diffeotopy {lean}`Ψ` with a Hamiltonian, read along the motion,
+which vanishes outside {lean}`L` at every time, then the compactly supported flux of {lean}`Φ`
+vanishes. -/
 theorem compactFlux_eq_zero_of_homotopicWith_hasHamiltonian [T2Space M] {σ : closedForms J M 2}
     {L : Set M} (hL : IsCompact L) {Ψ : Diffeotopy J ∞ M} {F : M × unitInterval → ℝ}
     (hF : Ψ.HasHamiltonian σ.val F) (hFL : ∀ x ∉ L, ∀ t, F (x, t) = 0)
@@ -618,9 +637,9 @@ section Flow
 variable [FiniteDimensional ℝ E] [J.Boundaryless] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [J.Boundaryless] in
-/-- **Contractions of compactly supported symplectic vector fields.** The contraction `ι_Y σ` of a
-symplectic vector field `Y` vanishing outside a compact set is a compactly supported closed
-one-form. -/
+/-- *Contractions of compactly supported symplectic vector fields.* The contraction
+$`\iota_Y \sigma` of a symplectic vector field {lean}`Y` vanishing outside a compact set is a
+compactly supported closed one-form. -/
 theorem _root_.TauCeti.SmoothTwoForm.interiorₗ_mem_compactlySupportedClosedForms
     {σ : SmoothTwoForm J M} {Y : Cₛ^∞⟮J; E, TangentSpace J (M := M)⟯}
     (hY : Y ∈ σ.symplecticVectorFields) {L : Set M} (hL : IsCompact L)
@@ -636,10 +655,11 @@ theorem _root_.TauCeti.SmoothTwoForm.interiorₗ_mem_compactlySupportedClosedFor
   · rw [mem_closedForms, SmoothTwoForm.coe_interiorₗ]
     exact SmoothTwoForm.mem_symplecticVectorFields_iff.1 hY
 
-/-- **The symplectic vector field dual to a compactly supported closed one-form.** On a Hausdorff
-boundaryless finite-dimensional manifold with a closed nondegenerate two-form `σ`, the vector field
-`Y = (σ♭)⁻¹ α` of a compactly supported closed one-form `α` is symplectic, contracts with `σ` to
-`α`, is complete, and vanishes outside the support of `α`. -/
+/-- *The symplectic vector field dual to a compactly supported closed one-form.* On a Hausdorff
+boundaryless finite-dimensional manifold with a closed nondegenerate two-form {lean}`σ`, the vector
+field $`Y = (\sigma^\flat)^{-1} \alpha` of a compactly supported closed one-form {lean}`α` is
+symplectic, contracts with {lean}`σ` to {lean}`α`, is complete, and vanishes outside the support of
+{lean}`α`. -/
 theorem _root_.TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_symplecticVectorFields_interiorₗ_eq
     {σ : closedForms J M 2} (hσ : SmoothTwoForm.IsNondegenerate σ.val)
     (α : compactlySupportedClosedForms J M 1) :
@@ -657,12 +677,12 @@ theorem _root_.TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_symplecticVector
   rw [SmoothTwoForm.mem_symplecticVectorFields_iff, hσ.interior_interiorEquiv_symm]
   exact (mem_closedForms J _).mp hαcl
 
-/-- **Every compactly supported first de Rham class is a compactly supported flux.** On a
-Hausdorff boundaryless finite-dimensional manifold with a closed nondegenerate two-form `σ`, every
-class in `H¹_c(M)` is the compactly supported flux of a diffeotopy all of whose maps preserve `σ`
+/-- *Every compactly supported first de Rham class is a compactly supported flux.* On a Hausdorff
+boundaryless finite-dimensional manifold with a closed nondegenerate two-form {lean}`σ`, every class
+in $`H^1_c(M)` is the compactly supported flux of a diffeotopy all of whose maps preserve {lean}`σ`
 and which is the identity outside a compact set: the time-one flow of the symplectic vector field
-`(σ♭)⁻¹ α`, for a compactly supported closed representative `α` of the class, which vanishes
-outside the support of `α`. -/
+$`(\sigma^\flat)^{-1} \alpha`, for a compactly supported closed representative $`\alpha` of the
+class, which vanishes outside the support of $`\alpha`. -/
 theorem exists_compactFlux_eq (σ : closedForms J M 2)
     (hσ : SmoothTwoForm.IsNondegenerate σ.val) (c : compactlySupportedDeRhamCohomology J M 1) :
     ∃ (Φ : Diffeotopy J ∞ M) (K : Set M) (hK : IsCompact K)

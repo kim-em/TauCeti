@@ -14,56 +14,69 @@ import TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.Cylinder
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.PathOfLoops
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
 import TauCeti.Topology.Algebra.Module.ComplexSmulI
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of the weighted linearized Floer operator at possibly degenerate ends
 
-Let `F` be a finite-dimensional complex inner product space with symplectic form
-`ω = Im ⟪·, ·⟫`, and let `D_u - c(s) : W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` be the linearized
-Floer operator along a continuous map `u` of the cylinder, conjugated by an exponential weight
-`e^{κ(s)}` of slope `c = κ'` (`TauCeti.SymplecticForm.floerWeightedSobolevOperator`), for Floer data
-`(i, K_s, K_t)` cylindrical near the ends with end Hamiltonians `H₋` and `H₊`, and a continuous
-slope equal to `δ₋` near `-∞` and to `δ₊` near `∞`. Let the loops of `u` converge uniformly to
-one-periodic loops `x₋` at `-∞` and `x₊` at `∞`, and write `S±_t = dX_{H±_t}(x±(t))`. When the
-shifted fields `S±_t - δ± i` have nondegenerate return maps, that is when `δ±` are not
-eigenvalues of the asymptotic operators `A± = i (d/dt - S±)`, the operator is Fredholm
-(`TauCeti.SymplecticForm.isFredholm_floerWeightedSobolevOperator_of_cylindrical`). This file
+Let $`F` be a finite-dimensional complex inner product space with symplectic form
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, and let
+$`D_u - c(s) : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)` be the
+linearized Floer operator along a continuous map $`u` of the cylinder, conjugated by an exponential
+weight $`e^{\kappa(s)}` of slope $`c = \kappa'`
+({name}`TauCeti.SymplecticForm.floerWeightedSobolevOperator`), for Floer data $`(i, K_s, K_t)`
+cylindrical near the ends with end Hamiltonians $`H_-` and $`H_+`, and a continuous slope equal to
+$`\delta_-` near $`-\infty` and to $`\delta_+` near $`\infty`. Let the loops of $`u` converge
+uniformly to one-periodic loops $`x_-` at $`-\infty` and $`x_+` at $`\infty`, and write
+$`S^\pm_t = dX_{H^\pm_t}(x^\pm(t))`. When the shifted fields $`S^\pm_t - \delta_\pm i` have
+nondegenerate return maps, that is when $`\delta\pm` are not eigenvalues of the asymptotic operators
+$`A\pm = i (d/dt - S\pm)`, the operator is Fredholm
+({name}`TauCeti.SymplecticForm.isFredholm_floerWeightedSobolevOperator_of_cylindrical`). This file
 computes its index. The ends need not be nondegenerate: only the shifted ends need to be.
 
-* **The trajectory operator.** The index of `D_u - c(s)` is that of the trajectory operator
-  `v ↦ (ι ∘ v)' + (i (d/dt - S(s)) - λ(s) ι) v` for every continuous path of loops `S` from `S₋`
-  to `S₊` and every continuous slope `λ` from `δ₋` to `δ₊`
-  (`TauCeti.SymplecticForm.index_floerWeightedSobolevOperator_eq_familyDomainTrajectoryOperator`).
-* **The Conley–Zehnder formula.** Hence the index is `CZ(Ψ₊) - CZ(Ψ₋)`, where `Ψ±` are the
-  propagators on `[0, 1]` of `ζ' = (S±_t - δ± i) ζ`
-  (`TauCeti.SymplecticForm.index_floerWeightedSobolevOperator_eq_conleyZehnderIndex_sub`). Writing
-  `CZ(A - δ)` for `CZ(Ψ_δ)`, the index is `CZ(A₊ - δ₊) - CZ(A₋ - δ₋)`: the decay weight
-  `e^{δ |s|}` shifts the asymptotic operator to `A₊ - δ` at the positive end and to `A₋ + δ` at
-  the negative end, and the Conley–Zehnder indices are read at these shifted operators.
-* **Crossing eigenvalues.** Moving the end weights from `δ±` to `δ±'` changes the index by the
-  signed numbers of eigenvalues of `A₋` from `δ₋` to `δ₋'` and of `A₊` from `δ₊'` to `δ₊`,
-  counted with multiplicity
-  (`TauCeti.SymplecticForm.index_floerWeightedSobolevOperator_eq_add_finsum_sub_finsum`). In
-  particular, as a decay weight increases through one exceptional value `e` at either end, the
-  index decreases by the dimension of the eigenspace `ker (A± - e)` crossed
-  (`TauCeti.SymplecticForm.index_floerWeightedSobolevOperator_eq_sub_finrank_atTop`,
-  `TauCeti.SymplecticForm.index_floerWeightedSobolevOperator_eq_sub_finrank_atBot`).
+* *The trajectory operator.* The index of $`D_u - c(s)` is that of the trajectory operator
+  $`v \mapsto (\iota \circ v)' + (i (d/dt - S(s)) - \lambda(s) \iota) v` for every continuous path
+  of loops $`S` from $`S_-` to $`S_+` and every continuous slope $`\lambda` from $`\delta_-` to
+  $`\delta_+`
+  ({forward}`TauCeti.SymplecticForm.index_floerWeightedSobolevOperator_eq_familyDomainTrajectoryOperator`).
+* *The Conley–Zehnder formula.* Hence the index is
+  $`\operatorname{CZ}(\Psi_+) - \operatorname{CZ}(\Psi_-)`, where $`\Psi\pm` are the propagators on
+  $`[0, 1]` of $`\zeta' = (S^\pm_t - \delta_\pm i) \zeta`
+  ({forward}`TauCeti.SymplecticForm.index_floerWeightedSobolevOperator_eq_conleyZehnderIndex_sub`).
+  Writing $`\operatorname{CZ}(A - \delta)` for $`\operatorname{CZ}(\Psi_\delta)`, the index is
+  $`\operatorname{CZ}(A_+ - \delta_+) - \operatorname{CZ}(A_- - \delta_-)`: the decay weight
+  $`e^{\delta |s|}` shifts the asymptotic operator to $`A_+ - \delta` at the positive end and to
+  $`A_- + \delta` at the negative end, and the Conley–Zehnder indices are read at these shifted
+  operators.
+* *Crossing eigenvalues.* Moving the end weights from $`\delta\pm` to $`\delta\pm'` changes the
+  index by the signed numbers of eigenvalues of $`A_-` from $`\delta_-` to $`\delta_-'` and of
+  $`A_+` from $`\delta_+'` to $`\delta_+`, counted with multiplicity
+  ({forward}`TauCeti.SymplecticForm.index_floerWeightedSobolevOperator_eq_add_finsum_sub_finsum`).
+  In particular, as a decay weight increases through one exceptional value $`e` at either end, the
+  index decreases by the dimension of the eigenspace $`\ker (A\pm - e)` crossed
+  ({forward}`TauCeti.SymplecticForm.index_floerWeightedSobolevOperator_eq_sub_finrank_atTop`,
+  {forward}`TauCeti.SymplecticForm.index_floerWeightedSobolevOperator_eq_sub_finrank_atBot`).
 
-The proof compares `D_u - c(s)` with the cylinder operator `∂s + i (∂t - (S(s) - λ(s) i))` of the
-path of loops `S - λ i`, whose index is that of the trajectory operator by slicing
-(`TauCeti.CylinderSobolev.index_jetOperator_comp_subtypeL_eq_familyDomainTrajectoryOperator`). The
-two operators have the same principal part `∂s + i ∂t`, and far out on the ends their zeroth-order
-parts both approach `-i (S±_t - δ± i)`: for `D_u - c(s)` because `u(s, ·) → x±` uniformly, for the
-model because `S - λ i → S± - δ± i`. So their difference acts on values only and vanishes at
-infinity, which makes it compact from `W^{1,2}` to `L²` and leaves the index unchanged
-(`TauCeti.CylinderSobolev.isFredholm_and_index_eq_of_tendsto_zero`). The index of the trajectory
-operator is computed in `TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.DegenerateEnd`.
+The proof compares $`D_u - c(s)` with the cylinder operator
+$`\partial s + i (\partial t - (S(s) - \lambda(s) i))` of the path of loops $`S - \lambda i`, whose
+index is that of the trajectory operator by slicing
+({name}`TauCeti.CylinderSobolev.index_jetOperator_comp_subtypeL_eq_familyDomainTrajectoryOperator`).
+The two operators have the same principal part $`\partial s + i \partial t`, and far out on the ends
+their zeroth-order parts both approach $`-i (S^\pm_t - \delta_\pm i)`: for $`D_u - c(s)` because
+$`u(s, \cdot) \to x\pm` uniformly, for the model because $`S - \lambda i \to S_\pm - \delta_\pm i`.
+So their difference acts on values only and vanishes at infinity, which makes it compact from
+$`W^{1,2}` to $`L^2` and leaves the index unchanged
+({name}`TauCeti.CylinderSobolev.isFredholm_and_index_eq_of_tendsto_zero`). The index of the
+trajectory operator is computed in
+{module}`TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.DegenerateEnd`.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), 143–229, Lecture 2 (exponential weights at the ends).
-* R. B. Lockhart and R. C. McOwen, *Elliptic differential operators on noncompact manifolds*,
+* R. B. Lockhart and R. C. McOwen, _Elliptic differential operators on noncompact manifolds_,
   Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) 12 (1985), 409–447 (the index on weighted spaces
   changes only at the exceptional weights, by the dimension of the crossed asymptotic
   eigenspace).
@@ -100,10 +113,11 @@ local notation "J₀" =>
 local notation "K₀" =>
   ContinuousMap.const (AddCircle (1 : ℝ)) (I • ContinuousLinearMap.id ℝ F)
 
-/-- Far out on an end where the data are `(i, 0, H_t)`, the slope is `δ`, the loops of `u`
-converge uniformly to a loop `x`, and the path of loops `S'` approaches `S_x - δ i` for the
-linearized fields `S_x(t) = dX_{H_t}(x(t))`, the coefficient field of `D_u - c(s)` is uniformly
-close to that of the cylinder operator `∂s + i (∂t - S'(s, t))`. -/
+/-- Far out on an end where the data are $`(i, 0, H_t)`, the slope is {lean}`δ`, the loops of
+{lean}`u` converge uniformly to a loop {lean}`x`, and the path of loops {lean}`S'` approaches
+$`S_x - \delta i` for the linearized fields $`S_x(t) = dX_{H_t}(x(t))`, the coefficient field of
+$`D_u - c(s)` is uniformly close to that of the cylinder operator
+$`\partial s + i (\partial t - S'(s, t))`. -/
 private theorem eventually_norm_floerJetCoeff_sub_smul_fst_sub_le (ω : SymplecticForm F)
     {Ks Kt : ℝ × ℝ → F → ℝ} {u : ℝ × ℝ → F} {H : ℝ → F → ℝ} (hH : ContDiff ℝ 2 (uncurry H))
     {x : ℝ → F} (hx : Continuous x) {Sx : C(AddCircle (1 : ℝ), F →L[ℝ] F)}
@@ -150,9 +164,9 @@ private theorem eventually_norm_floerJetCoeff_sub_smul_fst_sub_le (ω : Symplect
   refine le_trans (norm_add_le (E := F × F × F →L[ℝ] F) _ _) ?_
   linarith [(h₁ t ht).le]
 
-/-- Far out on both ends, the coefficient field of `D_u - c(s)` is uniformly close to that of the
-cylinder operator `∂s + i (∂t - S'(s, t))` of a path of loops `S'` from `S₋ - δ₋ i` to
-`S₊ - δ₊ i`, where `S±_t = dX_{H±_t}(x±(t))`. -/
+/-- Far out on both ends, the coefficient field of $`D_u - c(s)` is uniformly close to that of the
+cylinder operator $`\partial s + i (\partial t - S'(s, t))` of a path of loops {lean}`S'` from
+$`S_- - \delta_- i` to $`S_+ - \delta_+ i`, where $`S^\pm_t = dX_{H^\pm_t}(x^\pm(t))`. -/
 private theorem exists_forall_ae_norm_floerJetCoeff_sub_smul_fst_sub_le (ω : SymplecticForm F)
     {Ks Kt : ℝ × ℝ → F → ℝ} {Hm Hp : ℝ → F → ℝ} {R : ℝ} {u : ℝ × ℝ → F}
     (hcyl : Floer.IsCylindricalNearEnds (fun _ _ ↦ AlmostComplexStructure.ofComplexModule F) Ks
@@ -199,18 +213,22 @@ variable (ω : SymplecticForm F) (hω : ∀ v w, ω v w = (inner ℂ v w).im) {K
 
 include hω hcyl hu hHm hHmper hxm hxmper huxm hHp hHpper hxp hxpper huxp
 
-/-- **The index of the weighted linearized Floer operator is the index of a trajectory
-operator.** Let `F` be a finite-dimensional complex inner product space whose symplectic form `ω`
-is `Im ⟪·, ·⟫`, and let the Floer data `(i, K_s, K_t)` be cylindrical near the ends, equal to
-`(i, 0, H₋_t)` for `s ≤ -R` and to `(i, 0, H₊_t)` for `s ≥ R`, with one-periodic, jointly `C³` end
-Hamiltonians `H±`. Let the loops of the continuous map `u` converge uniformly on `[0, 1]` to
-one-periodic `C¹` loops `x±` at `±∞`, let the slope `c` be continuous and equal to `δ₋` for
-`s ≤ -R` and to `δ₊` for `s ≥ R`, and let the shifted fields `S±_t - δ± i` have nondegenerate
-return maps, where `S±_t = dX_{H±_t}(x±(t))`. Then for every continuous path of loops `S` from
-`S₋` to `S₊` and every continuous slope `λ` from `δ₋` to `δ₊`, the realization
-`D_u - c(s) : W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` of the weighted linearized Floer operator has the
-index of the trajectory operator `v ↦ (ι ∘ v)' + (i (d/dt - S(s)) - λ(s) ι) v` from
-`L²(ℝ, H¹(S¹, F)) ∩ W^{1,2}(ℝ, H⁰(S¹, F))` to `L²(ℝ, H⁰(S¹, F))`. -/
+/-- *The index of the weighted linearized Floer operator is the index of a trajectory operator.* Let
+{lean}`F` be a finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let the Floer data $`(i, K_s, K_t)` be
+cylindrical near the ends, equal to $`(i, 0, {H_-}_t)` for $`s \le -R` and to $`(i, 0, {H_+}_t)` for
+$`s \ge R`, with one-periodic, jointly $`C^3` end Hamiltonians $`H\pm`. Let the loops of the
+continuous map {lean}`u` converge uniformly on $`[0, 1]` to one-periodic $`C^1` loops $`x\pm` at
+$`\pm\infty`, let the slope {lean}`c` be continuous and equal to $`\delta_-` for $`s \le -R` and to
+$`\delta_+` for $`s \ge R`, and let the shifted fields $`S^\pm_t - \delta_\pm i` have nondegenerate
+return maps, where $`S^\pm_t = dX_{H^\pm_t}(x^\pm(t))`. Then for every continuous path of loops
+{lean}`S` from $`S_-` to $`S_+` and every continuous slope $`\lambda` from $`\delta_-` to
+$`\delta_+`, the realization
+$`D_u - c(s) : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)` of the weighted
+linearized Floer operator has the index of the trajectory operator
+$`v \mapsto (\iota \circ v)' + (i (d/dt - S(s)) - \lambda(s) \iota) v` from
+$`L^2(\mathbb{R}, H^1(S^1, F)) \cap W^{1,2}(\mathbb{R}, H^0(S^1, F))` to
+$`L^2(\mathbb{R}, H^0(S^1, F))`. -/
 theorem index_floerWeightedSobolevOperator_eq_familyDomainTrajectoryOperator {c : ℝ → ℝ}
     (hc : Continuous c) {δm δp : ℝ} (hcm : ∀ s ≤ -R, c s = δm) (hcp : ∀ s, R ≤ s → c s = δp)
     (hdetm : LinearMap.det ((1 - dysonSeriesLeft (fun t ↦
@@ -278,18 +296,21 @@ theorem index_floerWeightedSobolevOperator_eq_familyDomainTrajectoryOperator {c 
     (S := fun s ↦ S s - lam s • K₀) hM₀b hM₀
     (hAL.mono fun s hs ↦ hs.trans (CircleSobolev.I_smul_loopOperator_sub_smul_const_I 1 _ _).symm)
 
-/-- **The index of the weighted linearized Floer operator is the Conley–Zehnder difference of the
-shifted ends.** Let `F` be a finite-dimensional complex inner product space whose symplectic form
-`ω` is `Im ⟪·, ·⟫`, and let the Floer data `(i, K_s, K_t)` be cylindrical near the ends, equal to
-`(i, 0, H₋_t)` for `s ≤ -R` and to `(i, 0, H₊_t)` for `s ≥ R`, with one-periodic, jointly `C³` end
-Hamiltonians `H±`. Let the loops of the continuous map `u` converge uniformly on `[0, 1]` to
-one-periodic `C¹` loops `x±` at `±∞`, and let the slope `c` be continuous and equal to `δ₋` for
-`s ≤ -R` and to `δ₊` for `s ≥ R`. Let `Ψ±` be the propagators on `[0, 1]` of
-`ζ' = (dX_{H±_t}(x±(t)) - δ± i) ζ`, and suppose that their return maps `Ψ±(1)` have no nonzero
-fixed vector. Then the realization `D_u - c(s) : W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` of the
-linearized Floer operator conjugated by the weight `e^{κ(s)}`, `κ' = c`, has index
-`CZ(Ψ₊) - CZ(Ψ₋)`. The return maps of `ζ' = dX_{H±_t}(x±(t)) ζ` themselves may have fixed
-vectors: this is the index at degenerate ends. -/
+/-- *The index of the weighted linearized Floer operator is the Conley–Zehnder difference of the
+shifted ends.* Let {lean}`F` be a finite-dimensional complex inner product space whose symplectic
+form {lean}`ω` is $`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let the Floer data
+$`(i, K_s, K_t)` be cylindrical near the ends, equal to $`(i, 0, {H_-}_t)` for $`s \le -R` and to
+$`(i, 0, {H_+}_t)` for $`s \ge R`, with one-periodic, jointly $`C^3` end Hamiltonians $`H\pm`. Let
+the loops of the continuous map {lean}`u` converge uniformly on $`[0, 1]` to one-periodic $`C^1`
+loops $`x\pm` at $`\pm\infty`, and let the slope {lean}`c` be continuous and equal to $`\delta_-`
+for $`s \le -R` and to $`\delta_+` for $`s \ge R`. Let $`\Psi\pm` be the propagators on $`[0, 1]` of
+$`\zeta' = (dX_{H^\pm_t}(x^\pm(t)) - \delta_\pm i) \zeta`, and suppose that their return maps
+$`\Psi\pm(1)` have no nonzero fixed vector. Then the realization
+$`D_u - c(s) : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)` of the
+linearized Floer operator conjugated by the weight $`e^{\kappa(s)}`, $`\kappa' = c`, has index
+$`\operatorname{CZ}(\Psi_+) - \operatorname{CZ}(\Psi_-)`. The return maps of
+$`\zeta' = dX_{H^\pm_t}(x^\pm(t)) \zeta` themselves may have fixed vectors: this is the index at
+degenerate ends. -/
 theorem index_floerWeightedSobolevOperator_eq_conleyZehnderIndex_sub {c : ℝ → ℝ}
     (hc : Continuous c) {δm δp : ℝ} (hcm : ∀ s ≤ -R, c s = δm) (hcp : ∀ s, R ≤ s → c s = δp)
     (hdetm : LinearMap.det ((1 - dysonSeriesLeft (fun t ↦
@@ -343,15 +364,16 @@ theorem index_floerWeightedSobolevOperator_eq_conleyZehnderIndex_sub {c : ℝ �
     ((Floer.isInvertible_I_smul_loopOperator_sub_smul_iff_det_ne_zero (S := Sp) δp).2 (hfp ▸ hdetp))
     hAL.coeFn_toLp Ψm Ψp hΨm hΨp (fun t ↦ by rw [hΨmf, hfm]) (fun t ↦ by rw [hΨpf, hfp])
 
-/-- **Moving the weights across the spectra of the ends.** In the setting of
-`TauCeti.SymplecticForm.index_floerWeightedSobolevOperator_eq_familyDomainTrajectoryOperator`, let
-`c` and `c'` be continuous slopes equal to `δ₋` and `δ₋'` for `s ≤ -R` and to `δ₊` and `δ₊'` for
-`s ≥ R`, and let `A± = i (d/dt - S±)` be the asymptotic operators of the loops
-`S±_t = dX_{H±_t}(x±(t))`, with `A₋ - δ₋ ι`, `A₋ - δ₋' ι`, `A₊ - δ₊ ι` and `A₊ - δ₊' ι` invertible.
-Then the index of `D_u - c'(s)` is that of `D_u - c(s)` plus the signed number of eigenvalues of
-`A₋` crossed from `δ₋` to `δ₋'` and the signed number of eigenvalues of `A₊` crossed from `δ₊'` to
-`δ₊`, counted with multiplicity. The ends may be degenerate and the crossed eigenvalues need not
-be `0`. -/
+/-- *Moving the weights across the spectra of the ends.* In the setting of
+{name}`TauCeti.SymplecticForm.index_floerWeightedSobolevOperator_eq_familyDomainTrajectoryOperator`,
+let {lean}`c` and {lean}`c'` be continuous slopes equal to $`\delta_-` and $`\delta_-'` for
+$`s \le -R` and to $`\delta_+` and $`\delta_+'` for $`s \ge R`, and let $`A\pm = i (d/dt - S\pm)` be
+the asymptotic operators of the loops $`S^\pm_t = dX_{H^\pm_t}(x^\pm(t))`, with
+$`A_- - \delta_- \iota`, $`A_- - \delta_-' \iota`, $`A_+ - \delta_+ \iota` and
+$`A_+ - \delta_+' \iota` invertible. Then the index of $`D_u - c'(s)` is that of $`D_u - c(s)` plus
+the signed number of eigenvalues of $`A_-` crossed from $`\delta_-` to $`\delta_-'` and the signed
+number of eigenvalues of $`A_+` crossed from $`\delta_+'` to $`\delta_+`, counted with multiplicity.
+The ends may be degenerate and the crossed eigenvalues need not be $`0`. -/
 theorem index_floerWeightedSobolevOperator_eq_add_finsum_sub_finsum {c c' : ℝ → ℝ}
     (hc : Continuous c) (hc' : Continuous c') {δm δp δm' δp' : ℝ} (hcm : ∀ s ≤ -R, c s = δm)
     (hcp : ∀ s, R ≤ s → c s = δp) (hcm' : ∀ s ≤ -R, c' s = δm')
@@ -411,14 +433,16 @@ theorem index_floerWeightedSobolevOperator_eq_add_finsum_sub_finsum {c c' : ℝ 
     (tendsto_smoothSegmentPath_atTop δm δp) (tendsto_smoothSegmentPath_atTop δm' δp') hm hm' hp
     hp' hAL.coeFn_toLp hAL.coeFn_toLp
 
-/-- **Raising a decay weight at `+∞` through an eigenvalue lowers the index by its
-multiplicity.** In the setting of
-`TauCeti.SymplecticForm.index_floerWeightedSobolevOperator_eq_add_finsum_sub_finsum`, let the
-slopes `c` and `c'` both equal `δ₋` for `s ≤ -R`, with `A₋ - δ₋ ι` invertible, and equal `δ₊` and
-`δ₊' > δ₊` for `s ≥ R`. If `e ∈ (δ₊, δ₊')` is the only possible eigenvalue of `A₊` in `[δ₊, δ₊']`,
-then the index of `D_u - c'(s)` is that of `D_u - c(s)` minus the dimension of the eigenspace
-`ker (A₊ - e ι)`. Since `e^{κ(s)}` with `κ' = δ₊ > 0` is a decay weight on the positive tail, this
-says that the index drops by the crossed multiplicity as the decay weight there increases. -/
+/-- *Raising a decay weight at $`+\infty` through an eigenvalue lowers the index by its
+multiplicity.* In the setting of
+{name}`TauCeti.SymplecticForm.index_floerWeightedSobolevOperator_eq_add_finsum_sub_finsum`, let the
+slopes {lean}`c` and {lean}`c'` both equal $`\delta_-` for $`s \le -R`, with $`A_- - \delta_- \iota`
+invertible, and equal $`\delta_+` and $`\delta_+' > \delta_+` for $`s \ge R`. If
+$`e \in (\delta_+, \delta_+')` is the only possible eigenvalue of $`A_+` in
+$`[\delta_+, \delta_+']`, then the index of $`D_u - c'(s)` is that of $`D_u - c(s)` minus the
+dimension of the eigenspace $`\ker(A_+ - e(\iota))`. Since $`e^{\kappa(s)}` with
+$`\kappa' = \delta_+ > 0` is a decay weight on the positive tail, this says that the index drops by
+the crossed multiplicity as the decay weight there increases. -/
 theorem index_floerWeightedSobolevOperator_eq_sub_finrank_atTop {c c' : ℝ → ℝ}
     (hc : Continuous c) (hc' : Continuous c') {δm δp δp' e : ℝ} (hcm : ∀ s ≤ -R, c s = δm)
     (hcp : ∀ s, R ≤ s → c s = δp) (hcm' : ∀ s ≤ -R, c' s = δm)
@@ -440,14 +464,16 @@ theorem index_floerWeightedSobolevOperator_eq_sub_finrank_atTop {c c' : ℝ → 
       LinearMap.ker_eq_bot.2 (hgap e' (Ioo_subset_Icc_self he') hne).injective]
   simp [sub_eq_add_neg]
 
-/-- **Lowering the slope at `-∞` through an eigenvalue lowers the index by its multiplicity.** In
-the setting of `TauCeti.SymplecticForm.index_floerWeightedSobolevOperator_eq_add_finsum_sub_finsum`,
-let the slopes `c` and `c'` both equal `δ₊` for `s ≥ R`, with `A₊ - δ₊ ι` invertible, and equal
-`δ₋` and `δ₋' < δ₋` for `s ≤ -R`. If `e ∈ (δ₋', δ₋)` is the only possible eigenvalue of `A₋` in
-`[δ₋', δ₋]`, then the index of `D_u - c'(s)` is that of `D_u - c(s)` minus the dimension of the
-eigenspace `ker (A₋ - e ι)`. Since `e^{κ(s)}` with `κ' = δ₋ < 0` is a decay weight on the negative
-tail, this says that the index drops by the crossed multiplicity as the decay weight there
-increases. -/
+/-- *Lowering the slope at $`-\infty` through an eigenvalue lowers the index by its multiplicity.*
+In the setting of
+{name}`TauCeti.SymplecticForm.index_floerWeightedSobolevOperator_eq_add_finsum_sub_finsum`, let the
+slopes {lean}`c` and {lean}`c'` both equal $`\delta_+` for $`s \ge R`, with $`A_+ - \delta_+ \iota`
+invertible, and equal $`\delta_-` and $`\delta_-' < \delta_-` for $`s \le -R`. If
+$`e \in (\delta_-', \delta_-)` is the only possible eigenvalue of $`A_-` in
+$`[\delta_-', \delta_-]`, then the index of $`D_u - c'(s)` is that of $`D_u - c(s)` minus the
+dimension of the eigenspace $`\ker(A_- - e(\iota))`. Since $`e^{\kappa(s)}` with
+$`\kappa' = \delta_- < 0` is a decay weight on the negative tail, this says that the index drops by
+the crossed multiplicity as the decay weight there increases. -/
 theorem index_floerWeightedSobolevOperator_eq_sub_finrank_atBot {c c' : ℝ → ℝ}
     (hc : Continuous c) (hc' : Continuous c') {δm δm' δp e : ℝ} (hcm : ∀ s ≤ -R, c s = δm)
     (hcp : ∀ s, R ≤ s → c s = δp) (hcm' : ∀ s ≤ -R, c' s = δm')

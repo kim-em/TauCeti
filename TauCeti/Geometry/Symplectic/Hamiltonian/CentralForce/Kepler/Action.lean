@@ -14,62 +14,68 @@ import TauCeti.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Geometry.Euclidean.Circle
 import TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Rotation
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Kepler actions generate `2π`-periodic flows
+# The Kepler actions generate $`2\pi`-periodic flows
 
-A particle of mass `m > 0` in a plane `V`, with orthonormal basis `b`, moving in the attractive
-Kepler potential `-κ / r`, `κ > 0`, has the energy `H(q, p) = ‖p‖² / (2m) - κ / ‖q‖` and the
-angular momentum `L(q, p) = q₁p₂ - q₂p₁`. On the bound phase space `{q ≠ 0, H < 0, L ≠ 0}`
-(`TauCeti.keplerBoundPhaseSpace`) its action variables are the signed angular action `I_θ = L` and
-the radial action
+A particle of mass $`m > 0` in a plane $`V`, with orthonormal basis $`b`, moving in the attractive
+Kepler potential $`-\kappa / r`, $`\kappa > 0`, has the energy
+$`H(q, p) = \|p\|^2 / (2m) - \kappa / \|q\|` and the angular momentum $`L(q, p) = q_1p_2 - q_2p_1`.
+On the bound phase space $`\{q \ne 0, H < 0, L \ne 0\}` ({name}`TauCeti.keplerBoundPhaseSpace`) its
+action variables are the signed angular action $`I_{\theta} = L` and the radial action
 
-`I_r = κ √(m / (-2H)) - |L|`
+$`I_r = \kappa \sqrt{m / (-2H)} - |L|`
 
-(`TauCeti.keplerRadialAction`). This is the radial quadrature `TauCeti.radialAction` between the
-two turning radii of the level (`TauCeti.keplerRadialAction_eq_radialAction`), and in these
-variables the energy is `H = -m κ² / (2 (I_r + |I_θ|)²)`
-(`TauCeti.keplerActionHamiltonian_keplerRadialAction`). This file shows that both are action
-variables in the sense that their Hamiltonian flows, for the standard symplectic form, are
-`2π`-periodic.
+({forward}`TauCeti.keplerRadialAction`). This is the radial quadrature {name}`TauCeti.radialAction`
+between the two turning radii of the level ({forward}`TauCeti.keplerRadialAction_eq_radialAction`),
+and in these variables the energy is $`H = -m \kappa^2 / (2 (I_r + |I_{\theta}|)^2)`
+({forward}`TauCeti.keplerActionHamiltonian_keplerRadialAction`). This file shows that both are
+action variables in the sense that their Hamiltonian flows, for the standard symplectic form, are
+$`2\pi`-periodic.
 
-* **The angular action.** For the orientation `o` of `b`, with quarter turn `J`, the Hamiltonian
-  vector field of `L` is `(J q, J p)`
-  (`TauCeti.stdSymplecticForm_hamiltonianVectorField_angularMomentum_eq_rightAngleRotation`). Its
-  flow is the rotation `(q, p) ↦ (R_t q, R_t p)` of the plane by the angle `t`, so it is
-  `2π`-periodic (`TauCeti.periodic_of_forall_hasDerivAt_angularMomentum`). These facts hold for
-  every central force and are proved in
-  `TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Rotation`.
-* **The radial action.** Off the collision set, where `H ≠ 0` and `L ≠ 0`, the differential of
-  `I_r` is `dI_r = Ω_r⁻¹ dH - sign(L) dL` (`TauCeti.hasFDerivAt_keplerRadialAction`), so its
-  Hamiltonian vector field is
+* *The angular action.* For the orientation $`o` of $`b`, with quarter turn $`J`, the Hamiltonian
+  vector field of $`L` is $`(J q, J p)`
+  ({name}`TauCeti.stdSymplecticForm_hamiltonianVectorField_angularMomentum_eq_rightAngleRotation`).
+  Its flow is the rotation $`(q, p) \mapsto (R_t q, R_t p)` of the plane by the angle $`t`, so it is
+  $`2\pi`-periodic ({name}`TauCeti.periodic_of_forall_hasDerivAt_angularMomentum`). These facts hold
+  for every central force and are proved in
+  {module}`TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Rotation`.
+* *The radial action.* Off the collision set, where $`H \ne 0` and $`L \ne 0`, the differential of
+  $`I_r` is $`dI_r = \Omega_r^{-1} dH - \operatorname{sign}(L) dL`
+  ({forward}`TauCeti.hasFDerivAt_keplerRadialAction`), so its Hamiltonian vector field is
 
-  `X_{I_r} = Ω_r⁻¹ X_H - sign(L) X_L`, with `Ω_r⁻¹ = κ √(m / (-2H)) / (-2H)`
+  $`X_{I_r} = \Omega_r^{-1} X_H - \operatorname{sign}(L) X_L`, with
+  $`\Omega_r^{-1} = \kappa \sqrt{m / (-2H)} / (-2H)`
 
-  (`TauCeti.stdSymplecticForm_hamiltonianVectorField_keplerRadialAction`). Since `H` and `L`
-  Poisson-commute, `I_r` Poisson-commutes with both
-  (`TauCeti.stdSymplecticForm_poissonBracket_centralForceHamiltonian_keplerRadialAction`,
-  `TauCeti.stdSymplecticForm_poissonBracket_angularMomentum_keplerRadialAction`), and both are
-  constant along its solutions. If `γ` solves Hamilton's equations for
-  `I_r` in the bound phase space, then rotating `γ(Ω_r τ)` back by the angle
-  `sign(L) Ω_r τ` gives a solution of Hamilton's equations for `H`, a bound Kepler motion of the
-  same energy `E`. By Kepler's third law (`TauCeti.periodic_of_forall_hasDerivAt_kepler`) it is
-  periodic, with period `2π √(m / κ) a^(3/2) = 2π / Ω_r` for `a = κ / (-2E)`. Undoing the
-  rescaling, `γ` returns after time `2π`, up to a rotation by the angle `±2π`, which is the
-  identity. So every such `γ` is `2π`-periodic
-  (`TauCeti.periodic_of_forall_hasDerivAt_keplerRadialAction`). Conversely, through every state of
-  the bound phase space there is such a solution defined for all time
-  (`TauCeti.exists_forall_hasDerivAt_keplerRadialAction`).
+  ({forward}`TauCeti.stdSymplecticForm_hamiltonianVectorField_keplerRadialAction`). Since $`H` and
+  $`L` Poisson-commute, $`I_r` Poisson-commutes with both
+  ({forward}`TauCeti.stdSymplecticForm_poissonBracket_centralForceHamiltonian_keplerRadialAction`,
+  {forward}`TauCeti.stdSymplecticForm_poissonBracket_angularMomentum_keplerRadialAction`), and both
+  are constant along its solutions. If $`\gamma` solves Hamilton's equations for $`I_r` in the bound
+  phase space, then rotating $`\gamma(\Omega_r \tau)` back by the angle
+  $`\operatorname{sign}(L) \Omega_r \tau` gives a solution of Hamilton's equations for $`H`, a bound
+  Kepler motion of the same energy $`E`. By Kepler's third law
+  ({name}`TauCeti.periodic_of_forall_hasDerivAt_kepler`) it is periodic, with period
+  $`2\pi \sqrt{m / \kappa} a^{3/2} = 2\pi / \Omega_r` for $`a = \kappa / (-2E)`. Undoing the
+  rescaling, $`\gamma` returns after time $`2\pi`, up to a rotation by the angle $`\pm2\pi`, which
+  is the identity. So every such $`\gamma` is $`2\pi`-periodic
+  ({forward}`TauCeti.periodic_of_forall_hasDerivAt_keplerRadialAction`). Conversely, through every
+  state of the bound phase space there is such a solution defined for all time
+  ({forward}`TauCeti.exists_forall_hasDerivAt_keplerRadialAction`).
 
-Together with the frequencies `∂H/∂I_r = Ω_r` and `∂H/∂I_θ = sign(I_θ) Ω_r` of
-`TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Kepler.Frequency`, these are the action
-variables of the bound Kepler problem on each of its components `L > 0` and `L < 0`.
+Together with the frequencies $`\partial H/\partial I_r = \Omega_r` and
+$`\partial H/\partial I_{\theta} = \operatorname{sign}(I_{\theta}) \Omega_r` of
+{module}`TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Kepler.Frequency`, these are the
+action variables of the bound Kepler problem on each of its components $`L > 0` and $`L < 0`.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Sections 8 and 50.
-* H. Goldstein, C. Poole, J. Safko, *Classical Mechanics*, 3rd ed., Addison-Wesley, 2002,
+* H. Goldstein, C. Poole, J. Safko, _Classical Mechanics_, 3rd ed., Addison-Wesley, 2002,
   Section 10.8.
 -/
 
@@ -85,10 +91,10 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 /-! ### The radial action -/
 
-/-- The **radial action** `κ √(m / (-2H)) - |L|` of the planar Kepler problem, as a function on
-phase space, for the energy `H(q, p) = ‖p‖² / (2m) - κ / ‖q‖` and the angular momentum
-`L = q₁p₂ - q₂p₁` in the orthonormal basis `b`. On the bound phase space it is the radial
-quadrature between the turning radii (`TauCeti.keplerRadialAction_eq_radialAction`). -/
+/-- The *radial action* $`\kappa \sqrt{m / (-2H)} - |L|` of the planar Kepler problem, as a function
+on phase space, for the energy $`H(q, p) = \|p\|^2 / (2m) - \kappa / \|q\|` and the angular momentum
+$`L = q_1p_2 - q_2p_1` in the orthonormal basis {lean}`b`. On the bound phase space it is the radial
+quadrature between the turning radii ({forward}`TauCeti.keplerRadialAction_eq_radialAction`). -/
 noncomputable def keplerRadialAction (m κ : ℝ) (x : V × V) : ℝ :=
   κ * √(m / (-2 * centralForceHamiltonian m (fun r ↦ -κ / r) x)) -
     |angularMomentum (b 0) (b 1) x|
@@ -101,7 +107,7 @@ theorem keplerRadialAction_apply (m κ : ℝ) (x : V × V) :
   (rfl)
 
 /-- The radial action of the Kepler problem is the function
-`(E, ℓ) ↦ κ √(m / (-2E)) - |ℓ|` of the energy and the angular momentum. -/
+$`(E, \ell) \mapsto \kappa \sqrt{m / (-2E)} - |\ell|` of the energy and the angular momentum. -/
 theorem keplerRadialAction_eq_comp (m κ : ℝ) :
     keplerRadialAction b m κ = (fun c : Fin 2 → ℝ ↦ κ * √(m / (-2 * c 0)) - |c 1|) ∘
       centralForceEnergyMomentumMap b m (fun r ↦ -κ / r) := by
@@ -109,7 +115,7 @@ theorem keplerRadialAction_eq_comp (m κ : ℝ) :
   simp [keplerRadialAction_apply]
 
 /-- On the bound phase space, the radial action is the radial quadrature
-`TauCeti.radialAction` of the level between its two turning radii. -/
+{name}`TauCeti.radialAction` of the level between its two turning radii. -/
 theorem keplerRadialAction_eq_radialAction (hm : 0 < m) {x : V × V}
     (hx : x ∈ keplerBoundPhaseSpace b m κ) :
     keplerRadialAction b m κ x =
@@ -123,8 +129,9 @@ theorem keplerRadialAction_eq_radialAction (hm : 0 < m) {x : V × V}
   rw [kepler_radialAction_turningRadii hm (pos_of_mem_keplerBoundPhaseSpace b hm hx) hℓ
     (centralForceHamiltonian_kepler_min_le b hm hq hℓ) hE, keplerRadialAction_apply]
 
-/-- At a state of negative energy, for `m > 0`, the energy is `-m κ² / (2 (I_r + |I_θ|)²)` in the
-radial action `I_r` and the signed angular action `I_θ = L`. -/
+/-- At a state of negative energy, for $`m > 0`, the energy is
+$`-m \kappa^2 / (2 (I_r + |I_{\theta}|)^2)` in the radial action $`I_r` and the signed angular
+action $`I_{\theta} = L`. -/
 theorem keplerActionHamiltonian_keplerRadialAction (hm : 0 < m) {x : V × V}
     (hE : centralForceHamiltonian m (fun r ↦ -κ / r) x < 0) :
     keplerActionHamiltonian m κ (keplerRadialAction b m κ x, angularMomentum (b 0) (b 1) x) =
@@ -141,9 +148,10 @@ theorem keplerActionHamiltonian_keplerRadialAction (hm : 0 < m) {x : V × V}
   rw [keplerActionHamiltonian_def, keplerRadialAction_apply, sub_add_cancel, mul_pow, hs]
   field_simp
 
-/-- **The differential of the radial action.** Off the collision set, at a state of nonzero
-energy `E` and nonzero angular momentum `ℓ`, the differential of the radial action is
-`dI_r = Ω_r⁻¹ dH - sign(ℓ) dL`, with `Ω_r⁻¹ = κ √(m / (-2E)) / (-2E)`. -/
+/-- *The differential of the radial action.* Off the collision set, at a state of nonzero energy
+$`E` and nonzero angular momentum $`\mathcal{l}`, the differential of the radial action is
+$`dI_r = \Omega_r^{-1} dH - \operatorname{sign}(\ell) dL`, with
+$`\Omega_r^{-1} = \kappa \sqrt{m / (-2E)} / (-2E)`. -/
 theorem hasFDerivAt_keplerRadialAction {x : V × V} (hq : x.1 ≠ 0)
     (hE : centralForceHamiltonian m (fun r ↦ -κ / r) x ≠ 0)
     (hℓ : angularMomentum (b 0) (b 1) x ≠ 0) :
@@ -165,10 +173,11 @@ theorem hasFDerivAt_keplerRadialAction {x : V × V} (hq : x.1 ≠ 0)
 
 variable [FiniteDimensional ℝ V]
 
-/-- **Hamilton's equations for the radial action.** Off the collision set, at a state of nonzero
+/-- *Hamilton's equations for the radial action.* Off the collision set, at a state of nonzero
 energy and nonzero angular momentum, the Hamiltonian vector field of the radial action is
-`Ω_r⁻¹ X_H - sign(L) X_L`, where `X_H` and `X_L` are those of the energy and the angular momentum
-and `Ω_r⁻¹ = κ √(m / (-2H)) / (-2H)` is the inverse of the radial frequency. -/
+$`\Omega_r^{-1} X_H - \operatorname{sign}(L) X_L`, where $`X_H` and $`X_L` are those of the energy
+and the angular momentum and $`\Omega_r^{-1} = \kappa \sqrt{m / (-2H)} / (-2H)` is the inverse of
+the radial frequency. -/
 theorem stdSymplecticForm_hamiltonianVectorField_keplerRadialAction {x : V × V} (hq : x.1 ≠ 0)
     (hE : centralForceHamiltonian m (fun r ↦ -κ / r) x ≠ 0)
     (hℓ : angularMomentum (b 0) (b 1) x ≠ 0) :
@@ -184,7 +193,7 @@ theorem stdSymplecticForm_hamiltonianVectorField_keplerRadialAction {x : V × V}
   intro v
   simp [map_sub, map_smul]
 
-/-- **The radial action is a first integral of the energy.** Off the collision set, at a state of
+/-- *The radial action is a first integral of the energy.* Off the collision set, at a state of
 nonzero energy and nonzero angular momentum, the energy Poisson-commutes with the radial action. -/
 theorem stdSymplecticForm_poissonBracket_centralForceHamiltonian_keplerRadialAction {x : V × V}
     (hq : x.1 ≠ 0) (hE : centralForceHamiltonian m (fun r ↦ -κ / r) x ≠ 0)
@@ -197,7 +206,7 @@ theorem stdSymplecticForm_poissonBracket_centralForceHamiltonian_keplerRadialAct
     ← SymplecticForm.poissonBracket_eq_fderiv,
     stdSymplecticForm_poissonBracket_centralForceHamiltonian_angularMomentum]
 
-/-- **The radial and angular actions Poisson-commute.** Off the collision set, at a state of
+/-- *The radial and angular actions Poisson-commute.* Off the collision set, at a state of
 nonzero energy and nonzero angular momentum, the angular momentum Poisson-commutes with the radial
 action. -/
 theorem stdSymplecticForm_poissonBracket_angularMomentum_keplerRadialAction {x : V × V}
@@ -249,9 +258,9 @@ private theorem energy_angularMomentum_eq_of_hasDerivAt {γ : ℝ → V × V} {a
     rw [((hL s).hasFDerivAt.comp_hasDerivAt s (hγ s)).deriv]
     simp [hLH s]
 
-/-- **Rotating and rescaling a Kepler-type motion.** If `γ` moves along `a X_H + s (J q, J p)` off
-the collision set, for constants `a` and `s`, then rotating `γ (k t)` by the angle `θ' t` gives a
-curve moving along `k a X_H + (k s + θ') (J q, J p)`. -/
+/-- *Rotating and rescaling a Kepler-type motion.* If {lean}`γ` moves along $`a X_H + s (J q, J p)`
+off the collision set, for constants {lean}`a` and {lean}`s`, then rotating $`\gamma(k t)` by the
+angle $`\theta' t` gives a curve moving along $`k a X_H + (k s + \theta') (J q, J p)`. -/
 private theorem hasDerivAt_rotation_comp_kepler [Fact (finrank ℝ V = 2)]
     (o : Orientation ℝ V (Fin 2)) {γ : ℝ → V × V} {a s k θ' : ℝ}
     (hv : ∀ t, HasDerivAt γ
@@ -280,8 +289,9 @@ private theorem hasDerivAt_rotation_comp_kepler [Fact (finrank ℝ V = 2)]
     map_add, map_smul, o.linearIsometryEquiv_comp_rightAngleRotation, o.det_rotation,
     zero_lt_one] <;> module
 
-/-- The inverse radial frequency `κ √(m / (-2E)) / (-2E)` at a negative energy `E` is
-`√(m / κ) a^(3/2)` for `a = κ / (-2E)`, so that `2π` times it is the Kepler period. -/
+/-- The inverse radial frequency $`\kappa \sqrt{m / (-2E)} / (-2E)` at a negative energy {lean}`E`
+is $`\sqrt{m / \kappa} a^{3/2}` for $`a = \kappa / (-2E)`, so that $`2\pi` times it is the Kepler
+period. -/
 theorem mul_sqrt_div_div_eq_sqrt_mul_rpow_kepler (hm : 0 < m) (hκ : 0 < κ) {E : ℝ}
     (hE : E < 0) :
     κ * √(m / (-2 * E)) / (-2 * E) = √(m / κ) * (κ / (-2 * E)) ^ (3 / 2 : ℝ) := by
@@ -295,9 +305,9 @@ theorem mul_sqrt_div_div_eq_sqrt_mul_rpow_kepler (hm : 0 < m) (hκ : 0 < κ) {E 
   rw [h32, mul_left_comm, ← sqrt_mul (div_pos hm hκ).le, hmul]
   ring
 
-/-- **The radial action is an action variable.** Let `m > 0`. Every solution `γ` of
-Hamilton's equations for the Kepler radial action `I_r = κ √(m / (-2H)) - |L|`, defined for all
-time and staying in the bound phase space `{q ≠ 0, H < 0, L ≠ 0}`, is `2π`-periodic. -/
+/-- *The radial action is an action variable.* Let $`m > 0`. Every solution {lean}`γ` of Hamilton's
+equations for the Kepler radial action $`I_r = \kappa \sqrt{m / (-2H)} - |L|`, defined for all time
+and staying in the bound phase space $`\{q \ne 0, H < 0, L \ne 0\}`, is $`2\pi`-periodic. -/
 theorem periodic_of_forall_hasDerivAt_keplerRadialAction (hm : 0 < m) {γ : ℝ → V × V}
     (hγ : ∀ t, HasDerivAt γ ((stdSymplecticForm (V := V)).hamiltonianVectorField
       (keplerRadialAction b m κ) (γ t)) t)
@@ -353,7 +363,7 @@ theorem periodic_of_forall_hasDerivAt_keplerRadialAction (hm : 0 < m) {γ : ℝ 
   intro t
   rw [hγδ, hγδ t, hσ, mul_add, mul_comm c (2 * π), hper]
 
-/-- **The flow of the radial action is global on the bound phase space.** Let `m > 0`. Through
+/-- *The flow of the radial action is global on the bound phase space.* Let $`m > 0`. Through
 every state of the bound phase space there is a solution of Hamilton's equations for the Kepler
 radial action which is defined for all time and stays in the bound phase space. -/
 theorem exists_forall_hasDerivAt_keplerRadialAction (hm : 0 < m) {x : V × V}

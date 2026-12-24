@@ -11,74 +11,88 @@ public import TauCeti.Geometry.Symplectic.Groupoid.Cotangent
 public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Basic
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LocallyFree
 import TauCeti.Geometry.Lie.FundamentalVectorField.OrbitMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian actions as actions of the cotangent groupoid
 
-Let a Lie group `G`, with Lie algebra `𝔤`, act smoothly on a manifold `P` carrying a two-form `σ`
-preserved by every element of `G`, with an equivariant moment map `μ : P → 𝔤*`,
-`d⟨μ, ξ⟩ = ι_{ξ_P} σ` and `μ (g • x) = Ad*_g (μ x)`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). This file shows that such a Hamiltonian
-`G`-space is a symplectic space for the cotangent groupoid `T*G ⇉ 𝔤*`, the action groupoid
-`G ⋉ 𝔤*` of the coadjoint action with the canonical symplectic form of `T*G`
-(`TauCeti.CotangentGroupoid.symplecticForm`).
+Let a Lie group $`G`, with Lie algebra $`\mathfrak{g}`, act smoothly on a manifold $`P` carrying a
+two-form $`\sigma` preserved by every element of $`G`, with an equivariant moment map
+$`\mu : P \to \mathfrak{g}^*`, $`d\langle\mu, \xi\rangle = \iota_{\xi_P} \sigma` and
+$`\mu(g \cdot x) = \operatorname{Ad}^*_g(\mu(x))`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). This file shows that such a Hamiltonian
+$`G`-space is a symplectic space for the cotangent groupoid
+$`T^*G \rightrightarrows \mathfrak{g}^*`, the action groupoid $`G \ltimes \mathfrak{g}^*` of the
+coadjoint action with the canonical symplectic form of $`T\cdot G`
+({name}`TauCeti.CotangentGroupoid.symplecticForm`).
 
-**The action map.** In the left trivialization `T*G ≅ G × 𝔤*` the canonical symplectic form is
-`-d⟨a, θ⟩`, for the left Maurer–Cartan form `θ` (`TauCeti.CotangentBundle.leftTrivialization`).
-The action map `A : G × P → P`, `(g, x) ↦ g • x`, satisfies
+*The action map.* In the left trivialization $`T\cdot G \cong G \times \mathfrak{g}^*` the canonical
+symplectic form is $`-d\langle a, \theta\rangle`, for the left Maurer–Cartan form $`\theta`
+({name}`TauCeti.CotangentBundle.leftTrivialization`). The action map $`A : G \times P \to P`,
+$`(g, x) \mapsto g \cdot x`, satisfies
 
-`A^* σ = (id × μ)^* (-d⟨a, θ⟩) + pr_P^* σ`
+$`A^* \sigma = (\operatorname{id} \times \mu)^* (-d\langle a, \theta\rangle) + \operatorname{pr}_P^* \sigma`
 
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_smul_eq_mpullback_prodMap_add`). At
-`(g, x)` the differential of `A` sends `(v, u)` to `g_* (ξ_P(x) + u)` with `ξ = θ_g v`
-(`TauCeti.mfderiv_smul_apply`), so by invariance of `σ` the left side pairs `(v, u)` with
-`(w, u')` to `σ(ξ_P + u, η_P + u')`, `η = θ_g w`. The moment equation turns the cross terms into
-`dμ(u')(ξ) - dμ(u)(η)`, and infinitesimal equivariance `σ(ξ_P, η_P) = μ(x) ⁅ξ, η⁆`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.momentCocycle_eq_zero`) gives the Kirillov term
-of `-d⟨μ, θ⟩`.
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_smul_eq_mpullback_prodMap_add`).
+At $`(g, x)` the differential of $`A` sends $`(v, u)` to $`g_*(\xi_P(x) + u)` with
+$`\xi = \theta_g v` ({name}`TauCeti.mfderiv_smul_apply`), so by invariance of $`\sigma` the left
+side pairs $`(v, u)` with $`(w, u')` to $`\sigma(\xi_P + u, \eta_P + u')`, $`\eta = \theta_g w`. The
+moment equation turns the cross terms into $`d\mu(u')(\xi) - d\mu(u)(\eta)`, and infinitesimal
+equivariance $`\sigma(\xi_P, \eta_P) = \mu(x)[\xi, \eta]`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.momentCocycle_eq_zero`) gives the Kirillov term
+of $`-d\langle\mu, \theta\rangle`.
 
-**The groupoid action.** The moment map, read in the coadjoint module, is an equivariant map
-`P →[G] 𝔤*` (`TauCeti.CotangentGroupoid.momentHom`), so the action groupoid `G ⋉ 𝔤*` acts on it
-(`TauCeti.GroupoidAction.instActionCategory`): the arrow `(g, μ(x))` sends `x` to `g • x`, and
-this action is smooth (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isLieGroupoidAction`). Its
-anchor fibre over a covector `c` (`TauCeti.CotangentGroupoid.objOf`) is the level `μ⁻¹(c)`
-(`TauCeti.CotangentGroupoid.anchor_eq_objOf_iff`). The
-action domain `{(a, x) | s(a) = μ(x)}` is diffeomorphic to `G × P` by `(a, x) ↦ (label a, x)`
-(`TauCeti.GroupoidAction.actionDomainEquiv`, `TauCeti.ActionGroupoid.contMDiff_actionDomainEquiv`),
-under which the action map becomes `A`, the projection to the arrows becomes `id × μ` read in
-the left trivialization, and the projection to `P` becomes `pr_P`. So the identity above is the
-multiplicativity `act^* σ = pr_Γ^* Ω + pr_P^* σ` of `σ` for the action
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isMultiplicativeAction`), and a symplectic form
-makes it a symplectic groupoid action
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isSymplecticGroupoidAction`). In particular its
-graph is a Lagrangian embedding of the action domain into `T*G × P × P` with the form
-`Ω ⊕ σ ⊕ (-σ)` (`TauCeti.SmoothTwoForm.IsSymplecticGroupoidAction.isLagrangianEmbedding_graph`).
-Neither connectedness of `G` nor compactness is used.
+*The groupoid action.* The moment map, read in the coadjoint module, is an equivariant map from $`P`
+to $`\mathfrak{g}^*` for the action of $`G` ({forward}`TauCeti.CotangentGroupoid.momentHom`), so the
+action groupoid $`G \ltimes \mathfrak{g}^*` acts on it
+({name}`TauCeti.GroupoidAction.instActionCategory`): the arrow $`(g, \mu(x))` sends $`x` to
+$`g \cdot x`, and this action is smooth
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isLieGroupoidAction`). Its anchor fibre over
+a covector $`c` ({forward}`TauCeti.CotangentGroupoid.objOf`) is the level $`\mu^{-1}(c)`
+({forward}`TauCeti.CotangentGroupoid.anchor_eq_objOf_iff`). The action domain
+$`\{(a, x) \mid s(a) = \mu(x)\}` is diffeomorphic to $`G \times P` by
+$`(a, x) \mapsto (\operatorname{label}(a), x)` ({name}`TauCeti.GroupoidAction.actionDomainEquiv`,
+{name}`TauCeti.ActionGroupoid.contMDiff_actionDomainEquiv`), under which the action map becomes
+$`A`, the projection to the arrows becomes $`id \times \mu` read in the left trivialization, and the
+projection to $`P` becomes $`pr_P`. So the identity above is the multiplicativity
+$`\operatorname{act}^* \sigma = \operatorname{pr}_\Gamma^* \Omega + \operatorname{pr}_P^* \sigma` of
+$`\sigma` for the action
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isMultiplicativeAction`), and a symplectic
+form makes it a symplectic groupoid action
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isSymplecticGroupoidAction`). In particular
+its graph is a Lagrangian embedding of the action domain into $`T\cdot G \times P \times P` with the
+form $`\Omega \oplus \sigma \oplus (-\sigma)`
+({name}`TauCeti.SmoothTwoForm.IsSymplecticGroupoidAction.isLagrangianEmbedding_graph`). Neither
+connectedness of $`G` nor compactness is used.
 
 ## Main definitions
 
-* `TauCeti.CotangentGroupoid.momentHom`: an equivariant moment map as an equivariant map to the
-  coadjoint module, the anchor of the cotangent groupoid action.
-* `TauCeti.CotangentGroupoid.objOf`: a covector `c ∈ 𝔤*` as an object of the cotangent groupoid.
+* {forward}`TauCeti.CotangentGroupoid.momentHom`: an equivariant moment map as an equivariant map to
+  the coadjoint module, the anchor of the cotangent groupoid action.
+* {forward}`TauCeti.CotangentGroupoid.objOf`: a covector $`c \in \mathfrak{g}^*` as an object of the
+  cotangent groupoid.
 
 ## Main results
 
-* `TauCeti.CotangentGroupoid.anchor_eq_objOf_iff`: the fibre of the anchor over `c` is the level
-  `μ⁻¹(c)`.
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_smul_eq_mpullback_prodMap_add`: the action
-  map pulls `σ` back to `(id × μ)^* (-d⟨a, θ⟩) + pr_P^* σ`.
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isLieGroupoidAction`: the cotangent groupoid acts
-  smoothly along the moment map.
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isMultiplicativeAction`: `σ` is multiplicative for
-  this action.
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isSymplecticGroupoidAction`: a Hamiltonian
-  `G`-space is a symplectic `T*G`-space.
+* {forward}`TauCeti.CotangentGroupoid.anchor_eq_objOf_iff`: the fibre of the anchor over $`c` is the
+  level $`\mu^{-1}(c)`.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_smul_eq_mpullback_prodMap_add`:
+  the action map pulls $`\sigma` back to
+  $`(\operatorname{id} \times \mu)^* (-d\langle a, \theta\rangle) + \operatorname{pr}_P^* \sigma`.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isLieGroupoidAction`: the cotangent
+  groupoid acts smoothly along the moment map.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isMultiplicativeAction`: $`\sigma` is
+  multiplicative for this action.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isSymplecticGroupoidAction`: a Hamiltonian
+  $`G`-space is a symplectic $`T\cdot G`-space.
 
 ## References
 
-* M. Crainic, R. L. Fernandes and I. Mărcut, *Lectures on Poisson Geometry*, Graduate Studies in
+* M. Crainic, R. L. Fernandes and I. Mărcut, _Lectures on Poisson Geometry_, Graduate Studies in
   Mathematics 217, American Mathematical Society, 2021, Example 14.40.
-* K. Mikami and A. Weinstein, *Moments and reduction for symplectic groupoids*, Publ. Res. Inst.
+* K. Mikami and A. Weinstein, _Moments and reduction for symplectic groupoids_, Publ. Res. Inst.
   Math. Sci. 24 (1988), 121–140.
 -/
 
@@ -101,9 +115,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 namespace CotangentGroupoid
 
 variable (μ) in
-/-- A coadjoint-equivariant map `μ : P → 𝔤*`, read in the coadjoint module `𝔤*` on which `G`
-acts by `Ad*`, as an equivariant map. For a moment map this is the anchor along which the
-cotangent groupoid `T*G ⇉ 𝔤*` acts. -/
+/-- A coadjoint-equivariant map $`\mu : P \to \mathfrak{g}^*`, read in the coadjoint module
+$`\mathfrak{g}^*` on which {lean}`G` acts by $`\operatorname{Ad}^*`, as an equivariant map. For a
+moment map this is the anchor along which the cotangent groupoid
+$`T^*G \rightrightarrows \mathfrak{g}^*` acts. -/
 def momentHom (hμ : ∀ (g : G) (x : P), μ (g • x) = coadjointRepresentation ℝ I G g (μ x)) :
     P →[G] CoadjointModule I G where
   toFun x := CoadjointModule.of (LinearMap.toContinuousLinearMap (μ x) : E →L[ℝ] ℝ)
@@ -127,14 +142,15 @@ theorem momentHom_apply
   (rfl)
 
 variable (I G) in
-/-- A covector `c ∈ 𝔤*`, as an object of the cotangent groupoid `T*G ⇉ 𝔤*`, the action groupoid
-of the coadjoint action on the coadjoint module. -/
+/-- A covector $`c \in \mathfrak{g}^*`, as an object of the cotangent groupoid
+$`T^*G \rightrightarrows \mathfrak{g}^*`, the action groupoid of the coadjoint action on the
+coadjoint module. -/
 abbrev objOf (c : Module.Dual ℝ (GroupLieAlgebra I G)) : ActionCategory G (CoadjointModule I G) :=
   ActionCategory.objEquiv G (CoadjointModule I G)
     (CoadjointModule.of (LinearMap.toContinuousLinearMap c : E →L[ℝ] ℝ))
 
-/-- **The fibres of the anchor are the levels of the moment map.** A point lies over the object
-`c` of the cotangent groupoid exactly when its moment is `c`. -/
+/-- *The fibres of the anchor are the levels of the moment map.* A point lies over the object
+{lean}`c` of the cotangent groupoid exactly when its moment is {lean}`c`. -/
 theorem anchor_eq_objOf_iff
     (hμ : ∀ (g : G) (x : P), μ (g • x) = coadjointRepresentation ℝ I G g (μ x)) {x : P}
     {c : Module.Dual ℝ (GroupLieAlgebra I G)} :
@@ -151,7 +167,8 @@ variable {EP HP : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP] [CompleteS
   [TopologicalSpace P] [ChartedSpace HP P] [IsManifold IP ∞ P] [ContMDiffSMul I IP ∞ G P]
   {σ : SmoothTwoForm IP P}
 
-/-- A coadjoint-equivariant moment map, read as an equivariant map to `𝔤*`, is smooth. -/
+/-- A coadjoint-equivariant moment map, read as an equivariant map to $`\mathfrak{g}^*`, is smooth.
+-/
 theorem CotangentGroupoid.contMDiff_momentHom
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G IP P) μ)
     (hμ : ∀ (g : G) (x : P), μ (g • x) = coadjointRepresentation ℝ I G g (μ x)) :
@@ -162,11 +179,13 @@ namespace SmoothTwoForm.IsEquivariantMomentMap
 
 /-! ### The action map -/
 
-/-- **The action map of a Hamiltonian `G`-space.** For an equivariant moment map `μ` of an action
-preserving `σ`, the action map `(g, x) ↦ g • x` pulls `σ` back to `(id × μ)^* ω + pr_P^* σ`,
-where `ω` is the canonical symplectic form of `T*G` read in the left trivialization `G × 𝔤*`.
-Explicitly, `σ(d(g • x)(v, u), d(g • x)(w, u'))` is
-`dμ(u')(θ v) - dμ(u)(θ w) + μ(x) ⁅θ v, θ w⁆ + σ(u, u')` for `θ = d(L_{g⁻¹})_g`. -/
+/-- *The action map of a Hamiltonian {lean}`G`-space.* For an equivariant moment map {lean}`μ` of an
+action preserving {lean}`σ`, the action map $`(g, x) \mapsto g \cdot x` pulls {lean}`σ` back to
+$`(\operatorname{id} \times \mu)^* \omega + \operatorname{pr}_P^* \sigma`, where $`\omega` is the
+canonical symplectic form of $`T\cdot G` read in the left trivialization $`G \times \mathfrak{g}^*`.
+Explicitly, $`\sigma(d(g \cdot x)(v, u), d(g \cdot x)(w, u'))` is
+$`d\mu(u')(\theta(v)) - d\mu(u)(\theta(w)) + \mu(x)[\theta(v), \theta(w)] + \sigma(u, u')` for
+$`\theta = d(L_{g^{-1}})_g`. -/
 theorem mpullback_smul_eq_mpullback_prodMap_add (h : σ.IsEquivariantMomentMap μ)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : P ↦ g • x)
       (ContMDiffSMul.contMDiff_const_smul (I := I) g) σ = σ) :
@@ -221,9 +240,10 @@ theorem mpullback_smul_eq_mpullback_prodMap_add (h : σ.IsEquivariantMomentMap �
 
 variable [I.Boundaryless] [SecondCountableTopology G] [FiniteDimensional ℝ EP] [IP.Boundaryless]
 
-/-- **The cotangent groupoid acts smoothly along an equivariant moment map.** The action groupoid
-`G ⋉ 𝔤*` of the coadjoint action, which is the cotangent groupoid `T*G ⇉ 𝔤*`, acts smoothly on `P`
-along the moment map, the arrow `(g, μ(x))` sending `x` to `g • x`. -/
+/-- *The cotangent groupoid acts smoothly along an equivariant moment map.* The action groupoid
+$`G \ltimes \mathfrak{g}^*` of the coadjoint action, which is the cotangent groupoid
+$`T^*G \rightrightarrows \mathfrak{g}^*`, acts smoothly on {lean}`P` along the moment map, the arrow
+$`(g, \mu(x))` sending $`x` to $`g \cdot x`. -/
 theorem isLieGroupoidAction (h : σ.IsEquivariantMomentMap μ) :
     IsLieGroupoidAction 𝓘(ℝ, CoadjointModule I G) (I.prod 𝓘(ℝ, CoadjointModule I G)) IP
       (fun x ↦ ActionCategory.objEquiv G (CoadjointModule I G)
@@ -232,10 +252,11 @@ theorem isLieGroupoidAction (h : σ.IsEquivariantMomentMap μ) :
     (CotangentGroupoid.momentHom μ h.apply_smul)
     (CotangentGroupoid.contMDiff_momentHom h.toIsMomentMap h.apply_smul)
 
-/-- **A Hamiltonian `G`-space is multiplicative for the cotangent groupoid.** For an equivariant
-moment map `μ` of an action preserving `σ`, the form `σ` is multiplicative for the action of the
-cotangent groupoid `T*G ⇉ 𝔤*` along `μ`: `act^* σ = pr_Γ^* Ω + pr_P^* σ` on the action domain,
-where `Ω` is the canonical symplectic form of `T*G`. -/
+/-- *A Hamiltonian {lean}`G`-space is multiplicative for the cotangent groupoid.* For an equivariant
+moment map {lean}`μ` of an action preserving {lean}`σ`, the form {lean}`σ` is multiplicative for the
+action of the cotangent groupoid $`T^*G \rightrightarrows \mathfrak{g}^*` along {lean}`μ`:
+$`\operatorname{act}^* \sigma = \operatorname{pr}_\Gamma^* \Omega + \operatorname{pr}_P^* \sigma` on
+the action domain, where $`\Omega` is the canonical symplectic form of $`T\cdot G`. -/
 theorem isMultiplicativeAction (h : σ.IsEquivariantMomentMap μ)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : P ↦ g • x)
       (ContMDiffSMul.contMDiff_const_smul (I := I) g) σ = σ) :
@@ -288,9 +309,10 @@ theorem isMultiplicativeAction (h : σ.IsEquivariantMomentMap μ)
     SmoothForm.mpullback_congr _ contMDiff_snd hsnd,
     h.mpullback_smul_eq_mpullback_prodMap_add hG, SmoothForm.mpullback_mpullback]
 
-/-- **A Hamiltonian `G`-space is a symplectic `T*G`-space.** For a symplectic form `σ` preserved by
-the action of `G` and an equivariant moment map `μ`, the cotangent groupoid `T*G ⇉ 𝔤*` acts
-symplectically on `(P, σ)` along `μ`, the arrow `(g, μ(x))` sending `x` to `g • x`. -/
+/-- *A Hamiltonian {lean}`G`-space is a symplectic $`T\cdot G`-space.* For a symplectic form
+{lean}`σ` preserved by the action of {lean}`G` and an equivariant moment map {lean}`μ`, the
+cotangent groupoid $`T^*G \rightrightarrows \mathfrak{g}^*` acts symplectically on $`(P, \sigma)`
+along {lean}`μ`, the arrow $`(g, \mu(x))` sending $`x` to $`g \cdot x`. -/
 theorem isSymplecticGroupoidAction (hσ : σ.IsSymplectic) (h : σ.IsEquivariantMomentMap μ)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : P ↦ g • x)
       (ContMDiffSMul.contMDiff_const_smul (I := I) g) σ = σ) :

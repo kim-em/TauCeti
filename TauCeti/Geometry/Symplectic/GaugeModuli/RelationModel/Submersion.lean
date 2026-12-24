@@ -10,64 +10,77 @@ public import TauCeti.RepresentationTheory.SurfaceGroup.SpecialUnitary.Lineariza
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Analysis.Calculus.FDeriv.Star
 import TauCeti.LinearAlgebra.Matrix.SpecialUnitaryGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The commutator product is a submersion along the coprime relation set
 
-The twisted relation set `TauCeti.relationSet r ζ g` is the fibre over `ζ • 1` of the commutator
-product `(A₁, B₁, …, A_g, B_g) ↦ ⁅A₁, B₁⁆ ⋯ ⁅A_g, B_g⁆` on `SU(r)^{2g}`. On unitary matrices
-`A⁻¹ = Aᴴ`, so the commutator product extends to all matrix tuples as the polynomial map
+The twisted relation set {forward_lean}`TauCeti.relationSet r ζ g` is the fibre over
+$`\zeta \cdot 1` of the commutator product
+$`(A_1, B_1, \ldots, A_g, B_g) \mapsto [A_1, B_1] \cdots [A_g, B_g]` on
+$`\operatorname{SU}(r)^{2g}`. On unitary matrices $`A^{-1} = A^{H}`, so the commutator product
+extends to all matrix tuples as the polynomial map
 
-`y ↦ ∏ⱼ Aⱼ Bⱼ Aⱼᴴ Bⱼᴴ`
+$`y \mapsto \prod_j A_j B_j A_j^{H} B_j^{H}`
 
-(`TauCeti.GaugeModuli.matrixCommutatorProduct`), which agrees with `TauCeti.commutatorProduct` on
-`SU(r)^{2g}` (`TauCeti.GaugeModuli.matrixCommutatorProduct_coe`). This file computes its Fréchet
-derivative, over `ℝ`, along the tangent space of `SU(r)^{2g}`.
+({forward}`TauCeti.GaugeModuli.matrixCommutatorProduct`), which agrees with
+{name}`TauCeti.commutatorProduct` on $`\operatorname{SU}(r)^{2g}`
+({forward}`TauCeti.GaugeModuli.matrixCommutatorProduct_coe`). This file computes its Fréchet
+derivative, over $`\mathbb{R}`, along the tangent space of $`\operatorname{SU}(r)^{2g}`.
 
-The tangent space of `SU(r)` at `A` is `A 𝔰𝔲(r)`, the left translate of the Lie algebra of
-trace-free skew-Hermitian matrices. In the direction `(Aⱼ ξⱼ, Bⱼ ηⱼ)` with `ξⱼ, ηⱼ`
-skew-Hermitian, the derivative of the commutator product at `x` is `L_x(ξ, η) P(x)`, where `L_x` is
-the linearized relation `TauCeti.commutatorProductLinearization x`
-(`TauCeti.GaugeModuli.fderiv_matrixCommutatorProduct_mul`). When the trace-free centralizer of `x`
-vanishes, `L_x` maps `𝔰𝔲(r)^{2g}` onto `𝔰𝔲(r)`
-(`TauCeti.commutatorProductLinearizationSpecialUnitary_surjective`). Hence the derivative maps the
-tangent space of `SU(r)^{2g}` at `x` onto the tangent space `𝔰𝔲(r) P(x)` of `SU(r)` at `P(x)`
-(`TauCeti.GaugeModuli.range_fderiv_matrixCommutatorProduct_mul`): the commutator product is a
-submersion at `x`. For a primitive `r`-th root of unity `ζ` and `x ∈ relationSet r ζ g` the
-hypothesis holds by Schur's lemma and `P(x) = ζ • 1`, so the commutator product is a submersion at
-every point of the coprime twisted relation set, onto the tangent space `ζ 𝔰𝔲(r)` of `SU(r)` at
-`ζ • 1` (`TauCeti.GaugeModuli.range_fderiv_matrixCommutatorProduct_mul_of_mem_relationSet`). Its
-kernel there, the space of first-order deformations of `x` inside the relation set, has real
-dimension `(2g - 1)(r² - 1)` (`TauCeti.finrank_ker_commutatorProductLinearizationSpecialUnitary`).
+The tangent space of $`\operatorname{SU}(r)` at $`A` is $`A \, \mathfrak{su}(r)`, the left translate
+of the Lie algebra of trace-free skew-Hermitian matrices. In the direction
+$`(A_j \xi_j, B_j \eta_j)` with $`\xi_j, \eta_j` skew-Hermitian, the derivative of the commutator
+product at $`x` is $`L_x(\xi, \eta) P(x)`, where $`L_x` is the linearized relation
+{forward_lean}`TauCeti.commutatorProductLinearization x`
+({forward}`TauCeti.GaugeModuli.fderiv_matrixCommutatorProduct_mul`). When the trace-free centralizer
+of $`x` vanishes, $`L_x` maps $`\mathfrak{su}(r)^{2g}` onto $`\mathfrak{su}(r)`
+({name}`TauCeti.commutatorProductLinearizationSpecialUnitary_surjective`). Hence the derivative maps
+the tangent space of $`\operatorname{SU}(r)^{2g}` at $`x` onto the tangent space
+$`\mathfrak{su}(r) \, P(x)` of $`\operatorname{SU}(r)` at $`P(x)`
+({forward}`TauCeti.GaugeModuli.range_fderiv_matrixCommutatorProduct_mul`): the commutator product is
+a submersion at $`x`. For a primitive $`r`-th root of unity $`\zeta` and
+{forward_lean (ns := TauCeti.GaugeModuli)}`x ∈ relationSet r ζ g` the hypothesis holds by Schur's
+lemma and $`P(x) = \zeta \cdot 1`, so the commutator product is a submersion at every point of the
+coprime twisted relation set, onto the tangent space $`\zeta \, \mathfrak{su}(r)` of
+$`\operatorname{SU}(r)` at $`\zeta \cdot 1`
+({forward}`TauCeti.GaugeModuli.range_fderiv_matrixCommutatorProduct_mul_of_mem_relationSet`). Its
+kernel there, the space of first-order deformations of $`x` inside the relation set, has real
+dimension $`(2g - 1)(r^2 - 1)`
+({name (scope := "TauCeti.RepresentationTheory.SurfaceGroup.SpecialUnitary.Deformation")}`TauCeti.finrank_ker_commutatorProductLinearizationSpecialUnitary`).
 
-Matrices carry the `ℓ²` operator norm, as for the smooth structure of `SU(r)` in
-`TauCeti.Geometry.Manifold.Instances.Unitary.Special`; to state or use the results,
-`open scoped Matrix.Norms.L2Operator` and enable
-`attribute [local instance] Matrix.l2OpNormedAlgebraReal`.
+Matrices carry the $`\mathcal{l}^2` operator norm, as for the smooth structure of
+$`\operatorname{SU}(r)` in {module -checked}`TauCeti.Geometry.Manifold.Instances.Unitary.Special`;
+to state or use the results, {lit}`open scoped Matrix.Norms.L2Operator` and enable
+{lit}`attribute [local instance] Matrix.l2OpNormedAlgebraReal`.
 
 ## Main definitions
 
-* `TauCeti.GaugeModuli.matrixCommutatorProduct`: the polynomial extension
-  `y ↦ ∏ⱼ Aⱼ Bⱼ Aⱼᴴ Bⱼᴴ` of the commutator product to all matrix tuples.
+* {forward}`TauCeti.GaugeModuli.matrixCommutatorProduct`: the polynomial extension
+  $`y \mapsto \prod_j A_j B_j A_j^{H} B_j^{H}` of the commutator product to all matrix tuples.
 
 ## Main results
 
-* `TauCeti.GaugeModuli.contDiff_matrixCommutatorProduct`: the matrix commutator product is smooth.
-* `TauCeti.GaugeModuli.fderiv_matrixCommutatorProduct_mul`: the derivative of the commutator
-  product along `SU(r)^{2g}` is the linearized relation, right-translated by the commutator
-  product.
-* `TauCeti.GaugeModuli.range_fderiv_matrixCommutatorProduct_mul`: at a point with vanishing
-  trace-free centralizer, the derivative maps the tangent space of `SU(r)^{2g}` onto the tangent
-  space `𝔰𝔲(r) P(x)` of `SU(r)` at the value `P(x)`.
-* `TauCeti.GaugeModuli.range_fderiv_matrixCommutatorProduct_mul_of_mem_relationSet`: at a point of
-  the coprime twisted relation set, the derivative maps the tangent space of `SU(r)^{2g}` onto the
-  tangent space `ζ 𝔰𝔲(r)` of `SU(r)` at `ζ • 1`.
+* {forward}`TauCeti.GaugeModuli.contDiff_matrixCommutatorProduct`: the matrix commutator product is
+  smooth.
+* {forward}`TauCeti.GaugeModuli.fderiv_matrixCommutatorProduct_mul`: the derivative of the
+  commutator product along $`\operatorname{SU}(r)^{2g}` is the linearized relation, right-translated
+  by the commutator product.
+* {forward}`TauCeti.GaugeModuli.range_fderiv_matrixCommutatorProduct_mul`: at a point with vanishing
+  trace-free centralizer, the derivative maps the tangent space of $`\operatorname{SU}(r)^{2g}` onto
+  the tangent space $`\mathfrak{su}(r) \, P(x)` of $`\operatorname{SU}(r)` at the value $`P(x)`.
+* {forward}`TauCeti.GaugeModuli.range_fderiv_matrixCommutatorProduct_mul_of_mem_relationSet`: at a
+  point of the coprime twisted relation set, the derivative maps the tangent space of
+  $`\operatorname{SU}(r)^{2g}` onto the tangent space $`\zeta \, \mathfrak{su}(r)` of
+  $`\operatorname{SU}(r)` at $`\zeta \cdot 1`.
 
 ## References
 
-* W. M. Goldman, *The symplectic nature of fundamental groups of surfaces*, Advances in
+* W. M. Goldman, _The symplectic nature of fundamental groups of surfaces_, Advances in
   Mathematics 54 (1984), 200–225, §3.
-* K. Wehrheim and C. T. Woodward, *Floer field theory for coprime rank and degree*,
+* K. Wehrheim and C. T. Woodward, _Floer field theory for coprime rank and degree_,
   arXiv:1601.04924, §3 (Theorem 3.3.3).
 -/
 
@@ -83,8 +96,9 @@ namespace TauCeti.GaugeModuli
 variable {r g : ℕ}
 
 /-- The commutator product extended to all tuples of complex matrices,
-`(A₁, B₁, …, A_g, B_g) ↦ ∏ⱼ Aⱼ Bⱼ Aⱼᴴ Bⱼᴴ`. On `SU(r)^{2g}`, where `Aᴴ = A⁻¹`, it is
-`TauCeti.commutatorProduct` (`TauCeti.GaugeModuli.matrixCommutatorProduct_coe`). -/
+$`(A_1, B_1, \ldots, A_g, B_g) \mapsto \prod_j A_j B_j A_j^{H} B_j^{H}`. On
+$`\operatorname{SU}(r)^{2g}`, where $`A^{H} = A^{-1}`, it is {name}`TauCeti.commutatorProduct`
+({forward}`TauCeti.GaugeModuli.matrixCommutatorProduct_coe`). -/
 def matrixCommutatorProduct (r g : ℕ)
     (y : Fin g → Matrix (Fin r) (Fin r) ℂ × Matrix (Fin r) (Fin r) ℂ) :
     Matrix (Fin r) (Fin r) ℂ :=
@@ -127,7 +141,7 @@ theorem contDiff_matrixCommutatorProduct {n : WithTop ℕ∞} :
     exact (((hA.mul hB).mul (hstar.comp hA)).mul (hstar.comp hB)).mul
       (ih.comp (contDiff_pi.mpr fun j ↦ contDiff_apply ℝ _ j.succ))
 
-/-- On `SU(r)^{2g}` the matrix commutator product is the commutator product. -/
+/-- On $`\operatorname{SU}(r)^{2g}` the matrix commutator product is the commutator product. -/
 @[simp]
 theorem matrixCommutatorProduct_coe
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ) :
@@ -146,7 +160,7 @@ private theorem coe_commutatorPrefix
   simp [commutatorPrefix_def, List.ofFn_eq_map, List.map_take,
     Function.comp_def, specialUnitaryGroup.coe_commutatorElement]
 
-/-- The derivative of a single commutator `(A, B) ↦ A B Aᴴ Bᴴ`. -/
+/-- The derivative of a single commutator $`(A, B) \mapsto A B A^{H} B^{H}`. -/
 private theorem hasFDerivAt_commutator (A B : Matrix (Fin r) (Fin r) ℂ) :
     ∃ D : (Matrix (Fin r) (Fin r) ℂ × Matrix (Fin r) (Fin r) ℂ) →L[ℝ] Matrix (Fin r) (Fin r) ℂ,
       HasFDerivAt (fun y : Matrix (Fin r) (Fin r) ℂ × Matrix (Fin r) (Fin r) ℂ ↦
@@ -159,10 +173,11 @@ private theorem hasFDerivAt_commutator (A B : Matrix (Fin r) (Fin r) ℂ) :
   simp [MulOpposite.smul_eq_mul_unop, mul_assoc]
   abel
 
-/-- The per-commutator identity behind `TauCeti.GaugeModuli.fderiv_matrixCommutatorProduct_mul`:
-for unitary `P`, `A`, `B` and skew-Hermitian `ξ`, `η`, the derivative of `A B Aᴴ Bᴴ` in the
-direction `(A ξ, B η)`, left-multiplied by `P`, is the corresponding term of the linearized
-relation right-multiplied by `P A B Aᴴ Bᴴ`. -/
+/-- The per-commutator identity behind
+{forward}`TauCeti.GaugeModuli.fderiv_matrixCommutatorProduct_mul`: for unitary {lean}`P`, {lean}`A`,
+{lean}`B` and skew-Hermitian {lean}`ξ`, {lean}`η`, the derivative of $`A B A^{H} B^{H}` in the
+direction $`(A \xi, B \eta)`, left-multiplied by {lean}`P`, is the corresponding term of the
+linearized relation right-multiplied by $`P A B A^{H} B^{H}`. -/
 private theorem conj_terms_mul (P A B ξ η : Matrix (Fin r) (Fin r) ℂ) (hP : star P * P = 1)
     (hA : star A * A = 1) (hA' : A * star A = 1) (hB : star B * B = 1)
     (hξ : star ξ = -ξ) (hη : star η = -η) :
@@ -184,10 +199,11 @@ private theorem conj_terms_mul (P A B ξ η : Matrix (Fin r) (Fin r) ℂ) (hP : 
     Matrix.mul_add, Matrix.neg_mul, Matrix.mul_neg, hP₁, hA₁, hA₂, hB₁, hB, Matrix.mul_one]
   abel
 
-/-- **The derivative of the commutator product along `SU(r)^{2g}`.** At a tuple
-`x = (A₁, B₁, …, A_g, B_g)` in `SU(r)`, in the direction `(Aⱼ ξⱼ, Bⱼ ηⱼ)` with `ξⱼ, ηⱼ`
-skew-Hermitian, the derivative of the commutator product is `L_x(ξ, η) P(x)`, where `L_x` is the
-linearized relation `TauCeti.commutatorProductLinearization x` and `P(x)` the commutator product. -/
+/-- *The derivative of the commutator product along $`\operatorname{SU}(r)^{2g}`.* At a tuple
+$`x = (A_1, B_1, \ldots, A_g, B_g)` in $`\operatorname{SU}(r)`, in the direction
+$`(A_j \xi_j, B_j \eta_j)` with $`\xi_j, \eta_j` skew-Hermitian, the derivative of the commutator
+product is $`L_x(\xi, \eta) P(x)`, where $`L_x` is the linearized relation
+{lean}`TauCeti.commutatorProductLinearization x` and $`P(x)` the commutator product. -/
 theorem fderiv_matrixCommutatorProduct_mul
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ)
     {ξ η : Fin g → Matrix (Fin r) (Fin r) ℂ} (hξ : ∀ j, star (ξ j) = -ξ j)
@@ -235,11 +251,13 @@ theorem fderiv_matrixCommutatorProduct_mul
     (specialUnitaryGroup.star_mul_self (x i).2) (hξ i) (hη i)]
   simp only [Matrix.mul_assoc]
 
-/-- **The commutator product is a submersion at a point with vanishing trace-free centralizer.**
-Let `x = (A₁, B₁, …, A_g, B_g)` be a tuple in `SU(r)` such that the only trace-free matrix
-commuting with every `Aⱼ` and `Bⱼ` is `0`. The derivative of the commutator product at `x` maps the
-tangent space `{(Aⱼ ξⱼ, Bⱼ ηⱼ) | ξⱼ, ηⱼ ∈ 𝔰𝔲(r)}` of `SU(r)^{2g}` onto the tangent space
-`𝔰𝔲(r) P(x)` of `SU(r)` at the value `P(x)`. -/
+/-- *The commutator product is a submersion at a point with vanishing trace-free centralizer.* Let
+$`x = (A_1, B_1, \ldots, A_g, B_g)` be a tuple in $`\operatorname{SU}(r)` such that the only
+trace-free matrix commuting with every $`A_j` and $`B_j` is $`0`. The derivative of the commutator
+product at {lean}`x` maps the tangent space
+$`\{(A_j \xi_j, B_j \eta_j) \mid \xi_j, \eta_j \in \mathfrak{su}(r)\}` of
+$`\operatorname{SU}(r)^{2g}` onto the tangent space $`\mathfrak{su}(r) \, P(x)` of
+$`\operatorname{SU}(r)` at the value $`P(x)`. -/
 theorem range_fderiv_matrixCommutatorProduct_mul
     {x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ}
     (hcent : ∀ Y : Matrix (Fin r) (Fin r) ℂ, (∀ j, Commute Y ((x j).1 : Matrix (Fin r) (Fin r) ℂ) ∧
@@ -266,11 +284,12 @@ theorem range_fderiv_matrixCommutatorProduct_mul
     (fun Z : specialUnitaryLieAlgebra (Fin r) ↦
       (Z : Matrix (Fin r) (Fin r) ℂ) * commutatorProduct g x)
 
-/-- **The commutator product is a submersion along the coprime relation set.** Let `ζ` be a
-primitive `r`-th root of unity and `x = (A₁, B₁, …, A_g, B_g)` a point of `relationSet r ζ g`. The
-derivative of the commutator product at `x` maps the tangent space
-`{(Aⱼ ξⱼ, Bⱼ ηⱼ) | ξⱼ, ηⱼ ∈ 𝔰𝔲(r)}` of `SU(r)^{2g}` onto the tangent space `ζ 𝔰𝔲(r)` of `SU(r)` at
-the value `ζ • 1`. -/
+/-- *The commutator product is a submersion along the coprime relation set.* Let {lean}`ζ` be a
+primitive {lean}`r`-th root of unity and $`x = (A_1, B_1, \ldots, A_g, B_g)` a point of
+{lean}`relationSet r ζ g`. The derivative of the commutator product at {lean}`x` maps the tangent
+space $`\{(A_j \xi_j, B_j \eta_j) \mid \xi_j, \eta_j \in \mathfrak{su}(r)\}` of
+$`\operatorname{SU}(r)^{2g}` onto the tangent space $`\zeta \, \mathfrak{su}(r)` of
+$`\operatorname{SU}(r)` at the value $`\zeta \cdot 1`. -/
 theorem range_fderiv_matrixCommutatorProduct_mul_of_mem_relationSet {ζ : ℂ}
     (hζ : IsPrimitiveRoot ζ r)
     {x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ}

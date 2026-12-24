@@ -8,73 +8,83 @@ module
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Stabilizer
 public import TauCeti.Geometry.Symplectic.Flux.Flow
 public import TauCeti.Geometry.Symplectic.Flux.Trans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flux group and the endpoint flux homomorphism
 
-Let `σ` be a closed two-form on a manifold `M`, for instance a symplectic form, and let
-`G_σ = TauCeti.SmoothForm.isotopyStabilizer σ` be the group of final diffeomorphisms `φ₁` of the
-smooth diffeotopies `φ_t` all of whose time slices preserve `σ`. The flux `Flux(φ) ∈ H¹_dR(M)` of
-such a diffeotopy (`TauCeti.Diffeotopy.flux`) depends on the whole path `φ_t` and not only on its
+Let $`\sigma` be a closed two-form on a manifold $`M`, for instance a symplectic form, and let
+$`G_{\sigma}` $`=` {name}`TauCeti.SmoothForm.isotopyStabilizer` of $`\sigma` be the group of final
+diffeomorphisms $`\varphi_1` of the smooth diffeotopies $`\varphi_t` all of whose time slices
+preserve $`\sigma`. The flux $`\operatorname{Flux}(\varphi) \in H^1_{dR}(M)` of such a diffeotopy
+({name}`TauCeti.Diffeotopy.flux`) depends on the whole path $`\varphi_t` and not only on its
 endpoint. This file measures that dependence and removes it.
 
-The **flux group** `Γ_σ ⊆ H¹_dR(M)` (`TauCeti.fluxGroup σ`) is the set of fluxes of `σ`-preserving
-loops, the diffeotopies preserving `σ` at every time whose final diffeomorphism is the identity. It
-is an additive subgroup because the flux is additive on pointwise composites and changes sign under
-pointwise inversion (`TauCeti.Diffeotopy.flux_trans`, `TauCeti.Diffeotopy.flux_symm`). Two
-`σ`-preserving diffeotopies `φ_t` and `ψ_t` with the same endpoint differ by the loop
-`φ_t ∘ ψ_t⁻¹`, so their fluxes differ by an element of `Γ_σ`
-(`TauCeti.flux_sub_flux_mem_fluxGroup`). Hence the flux of a path descends to a group homomorphism
+The *flux group* $`\Gamma_{\sigma} \subseteq H^1_{dR}(M)` (`TauCeti.fluxGroup σ`) is the set of
+fluxes of $`\sigma`-preserving loops, the diffeotopies preserving $`\sigma` at every time whose
+final diffeomorphism is the identity. It is an additive subgroup because the flux is additive on
+pointwise composites and changes sign under pointwise inversion
+({name}`TauCeti.Diffeotopy.flux_trans`, {name}`TauCeti.Diffeotopy.flux_symm`). Two
+$`\sigma`-preserving diffeotopies $`\varphi_t` and $`\psi_t` with the same endpoint differ by the
+loop $`\varphi_t \circ \psi_t^{-1}`, so their fluxes differ by an element of $`\Gamma_{\sigma}`
+({forward}`TauCeti.flux_sub_flux_mem_fluxGroup`). Hence the flux of a path descends to a group
+homomorphism
 
-`TauCeti.endpointFlux σ : G_σ → H¹_dR(M) / Γ_σ`,
+$`\operatorname{endpointFlux}(\sigma) : G_{\sigma} \to H^1_{dR}(M) / \Gamma_{\sigma}`,
 
-written multiplicatively, which sends `φ₁` to the class of the flux of any `σ`-preserving
-diffeotopy ending at `φ₁` (`TauCeti.endpointFlux_apply`). Its kernel consists of the endpoints of
-the `σ`-preserving diffeotopies with zero flux (`TauCeti.mem_ker_endpointFlux_iff`). On a compact
-Hausdorff boundaryless finite-dimensional manifold with a symplectic form it is surjective
-(`TauCeti.endpointFlux_surjective`): every class of `H¹_dR(M)` is the flux of the time-one flow of
-a symplectic vector field.
+written multiplicatively, which sends $`\varphi_1` to the class of the flux of any
+$`\sigma`-preserving diffeotopy ending at $`\varphi_1` ({forward}`TauCeti.endpointFlux_apply`). Its
+kernel consists of the endpoints of the $`\sigma`-preserving diffeotopies with zero flux
+({forward}`TauCeti.mem_ker_endpointFlux_iff`). On a compact Hausdorff boundaryless
+finite-dimensional manifold with a symplectic form it is surjective
+({forward}`TauCeti.endpointFlux_surjective`): every class of $`H^1_{dR}(M)` is the flux of the
+time-one flow of a symplectic vector field.
 
-Both constructions are natural under the diffeomorphisms `f` preserving `σ`. Conjugating a
-`σ`-preserving diffeotopy by such an `f` transports its flux by `(f⁻¹)^*`, so `Γ_σ` is invariant
-under `(f⁻¹)^*` (`TauCeti.map_symm_mem_fluxGroup`). Hence `(f⁻¹)^*` descends to
-`H¹_dR(M) / Γ_σ`, and the endpoint flux of `f φ f⁻¹` is the image of the endpoint flux of `φ`
-(`TauCeti.endpointFlux_mul_mul_inv`). More generally, for a diffeomorphism `f : M ≃ P` between
-two manifolds and a closed two-form `τ` on `P`, the flux group of `f^* τ` is the image of that of
-`τ` under `f^* : H¹_dR(P) → H¹_dR(M)` (`TauCeti.fluxGroup_mpullback`). For an exact form the flux
-depends only on the endpoint, so `Γ_σ = 0` (`TauCeti.fluxGroup_eq_bot_of_mem_exactForms`).
+Both constructions are natural under the diffeomorphisms $`f` preserving $`\sigma`. Conjugating a
+$`\sigma`-preserving diffeotopy by such an $`f` transports its flux by $`(f^{-1})^*`, so
+$`\Gamma_{\sigma}` is invariant under $`(f^{-1})^*` ({forward}`TauCeti.map_symm_mem_fluxGroup`).
+Hence $`(f^{-1})^*` descends to $`H^1_{dR}(M) / \Gamma_{\sigma}`, and the endpoint flux of
+$`f \varphi f^{-1}` is the image of the endpoint flux of $`\varphi`
+({forward}`TauCeti.endpointFlux_mul_mul_inv`). More generally, for a diffeomorphism
+$`f : M \simeq P` between two manifolds and a closed two-form $`\tau` on $`P`, the flux group of
+$`f^* \tau` is the image of that of $`\tau` under $`f^* : H^1_{dR}(P) \to H^1_{dR}(M)`
+({forward}`TauCeti.fluxGroup_mpullback`). For an exact form the flux depends only on the endpoint,
+so $`\Gamma_{\sigma} = 0` ({forward}`TauCeti.fluxGroup_eq_bot_of_mem_exactForms`).
 
-The diffeotopies here are those of `TauCeti.Diffeotopy`. They are not required to be constant near
-the ends of the time interval, and `G_σ` is defined by smooth isotopies, without reference to a
-topology on the diffeomorphism group.
+The diffeotopies here are those of {name}`TauCeti.Diffeotopy`. They are not required to be constant
+near the ends of the time interval, and $`G_{\sigma}` is defined by smooth isotopies, without
+reference to a topology on the diffeomorphism group.
 
 ## Main definitions
 
-* `TauCeti.fluxGroup σ`: the fluxes of `σ`-preserving loops, an additive subgroup of
-  `H¹_dR(M)`.
-* `TauCeti.endpointFlux σ`: the homomorphism `G_σ → H¹_dR(M) / Γ_σ` induced by the flux.
+* `TauCeti.fluxGroup σ`: the fluxes of $`\sigma`-preserving loops, an additive subgroup of
+  $`H^1_{dR}(M)`.
+* `TauCeti.endpointFlux σ`: the homomorphism $`G_{\sigma} \to H^1_{dR}(M) / \Gamma_{\sigma}` induced
+  by the flux.
 
 ## Main results
 
-* `TauCeti.flux_sub_flux_mem_fluxGroup`: the fluxes of two `σ`-preserving diffeotopies with the
-  same endpoint differ by an element of the flux group.
-* `TauCeti.endpointFlux_apply`: the endpoint flux of `φ₁` is the class of the flux of any
-  `σ`-preserving diffeotopy ending at `φ₁`.
-* `TauCeti.mem_ker_endpointFlux_iff`: its kernel consists of the endpoints of `σ`-preserving
-  diffeotopies with zero flux.
-* `TauCeti.endpointFlux_surjective`: on a compact Hausdorff boundaryless finite-dimensional
+* {forward}`TauCeti.flux_sub_flux_mem_fluxGroup`: the fluxes of two $`\sigma`-preserving
+  diffeotopies with the same endpoint differ by an element of the flux group.
+* {forward}`TauCeti.endpointFlux_apply`: the endpoint flux of $`\varphi_1` is the class of the flux
+  of any $`\sigma`-preserving diffeotopy ending at $`\varphi_1`.
+* {forward}`TauCeti.mem_ker_endpointFlux_iff`: its kernel consists of the endpoints of
+  $`\sigma`-preserving diffeotopies with zero flux.
+* {forward}`TauCeti.endpointFlux_surjective`: on a compact Hausdorff boundaryless finite-dimensional
   symplectic manifold it is surjective.
-* `TauCeti.map_symm_mem_fluxGroup`, `TauCeti.endpointFlux_mul_mul_inv`: naturality under
-  diffeomorphisms preserving `σ`.
-* `TauCeti.map_mem_fluxGroup_mpullback`, `TauCeti.fluxGroup_mpullback`: naturality of the flux
-  group under pullback along diffeomorphisms.
-* `TauCeti.fluxGroup_eq_bot_of_mem_exactForms`: the flux group of an exact form is trivial.
+* {forward}`TauCeti.map_symm_mem_fluxGroup`, {forward}`TauCeti.endpointFlux_mul_mul_inv`: naturality
+  under diffeomorphisms preserving $`\sigma`.
+* {forward}`TauCeti.map_mem_fluxGroup_mpullback`, {forward}`TauCeti.fluxGroup_mpullback`: naturality
+  of the flux group under pullback along diffeomorphisms.
+* {forward}`TauCeti.fluxGroup_eq_bot_of_mem_exactForms`: the flux group of an exact form is trivial.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 10.2 (the flux group and the flux homomorphism).
-* Augustin Banyaga, *The Structure of Classical Diffeomorphism Groups*, Kluwer, 1997,
+* Augustin Banyaga, _The Structure of Classical Diffeomorphism Groups_, Kluwer, 1997,
   Chapter 3.
 -/
 
@@ -95,8 +105,9 @@ variable (σ : closedForms J M 2)
 
 /-! ### The flux group -/
 
-/-- The **flux group** `Γ_σ ⊆ H¹_dR(M)` of a closed two-form `σ`: the fluxes of the diffeotopies
-preserving `σ` at every time whose final diffeomorphism is the identity. -/
+/-- The *flux group* $`\Gamma_{\sigma} \subseteq H^1_{dR}(M)` of a closed two-form {lean}`σ`: the
+fluxes of the diffeotopies preserving {lean}`σ` at every time whose final diffeomorphism is the
+identity. -/
 def fluxGroup : AddSubgroup (deRhamCohomology J M 1) where
   carrier := {c | ∃ (Φ : Diffeotopy J ∞ M) (hΦ : ∀ t, Φ.timeSlice t ∈ diffeomorphStabilizer σ.val),
     Φ.final = 1 ∧ Φ.flux σ (final_mem_diffeomorphStabilizer hΦ) = c}
@@ -116,23 +127,23 @@ def fluxGroup : AddSubgroup (deRhamCohomology J M 1) where
 
 variable {σ}
 
-/-- A class lies in the flux group exactly when it is the flux of a diffeotopy preserving `σ` at
-every time whose final diffeomorphism is the identity. -/
+/-- A class lies in the flux group exactly when it is the flux of a diffeotopy preserving {lean}`σ`
+at every time whose final diffeomorphism is the identity. -/
 theorem mem_fluxGroup {c : deRhamCohomology J M 1} :
     c ∈ fluxGroup σ ↔
       ∃ (Φ : Diffeotopy J ∞ M) (hΦ : ∀ t, Φ.timeSlice t ∈ diffeomorphStabilizer σ.val),
         Φ.final = 1 ∧ Φ.flux σ (final_mem_diffeomorphStabilizer hΦ) = c :=
   Iff.rfl
 
-/-- The flux of a loop preserving `σ` at every time lies in the flux group. -/
+/-- The flux of a loop preserving {lean}`σ` at every time lies in the flux group. -/
 theorem flux_mem_fluxGroup {Φ : Diffeotopy J ∞ M}
     (hΦ : ∀ t, Φ.timeSlice t ∈ diffeomorphStabilizer σ.val) (h : Φ.final = 1) :
     Φ.flux σ (final_mem_diffeomorphStabilizer hΦ) ∈ fluxGroup σ :=
   ⟨Φ, hΦ, h, rfl⟩
 
-/-- **Independence of the path up to the flux group.** Two diffeotopies preserving `σ` at every
+/-- *Independence of the path up to the flux group.* Two diffeotopies preserving {lean}`σ` at every
 time and having the same final diffeomorphism have fluxes differing by an element of the flux
-group: their difference is the flux of the loop `φ_t ∘ ψ_t⁻¹`. -/
+group: their difference is the flux of the loop $`\varphi_t \circ \psi_t^{-1}`. -/
 theorem flux_sub_flux_mem_fluxGroup {Φ Ψ : Diffeotopy J ∞ M}
     (hΦ : ∀ t, Φ.timeSlice t ∈ diffeomorphStabilizer σ.val)
     (hΨ : ∀ t, Ψ.timeSlice t ∈ diffeomorphStabilizer σ.val) (h : Φ.final = Ψ.final) :
@@ -143,9 +154,9 @@ theorem flux_sub_flux_mem_fluxGroup {Φ Ψ : Diffeotopy J ∞ M}
   · rw [Diffeotopy.final_symm_trans, h, mul_inv_cancel]
   · exact Φ.flux_symm_trans Ψ σ _ _ _
 
-/-- **Naturality of the flux group.** For a diffeomorphism `f` preserving `σ`, the pullback along
-`f⁻¹` maps the flux group into itself: it transports the flux of a loop `φ_t` to the flux of the
-loop `f ∘ φ_t ∘ f⁻¹`. -/
+/-- *Naturality of the flux group.* For a diffeomorphism {lean}`f` preserving {lean}`σ`, the
+pullback along $`f^{-1}` maps the flux group into itself: it transports the flux of a loop
+$`\varphi_t` to the flux of the loop $`f \circ \varphi_t \circ f^{-1}`. -/
 theorem map_symm_mem_fluxGroup {f : M ≃ₘ⟮J, J⟯ M} (hf : f ∈ diffeomorphStabilizer σ.val)
     {c : deRhamCohomology J M 1} (hc : c ∈ fluxGroup σ) :
     deRhamCohomology.map f.symm f.symm.contMDiff 1 c ∈ fluxGroup σ := by
@@ -159,9 +170,9 @@ section Pullback
 
 variable {P : Type*} [TopologicalSpace P] [ChartedSpace H P] [IsManifold J ∞ P]
 
-/-- The pullback along a diffeomorphism `f : M ≃ P` carries the flux group of a closed two-form
-`τ` on `P` into the flux group of `f^* τ`: it transports the flux of a loop `φ_t` of `P` to the
-flux of the loop `f⁻¹ ∘ φ_t ∘ f` of `M`. -/
+/-- The pullback along a diffeomorphism $`f : M \simeq P` carries the flux group of a closed
+two-form {lean}`τ` on {lean}`P` into the flux group of $`f^* \tau`: it transports the flux of a loop
+$`\varphi_t` of {lean}`P` to the flux of the loop $`f^{-1} \circ \varphi_t \circ f` of {lean}`M`. -/
 theorem map_mem_fluxGroup_mpullback (f : M ≃ₘ⟮J, J⟯ P) {τ : closedForms J P 2}
     {c : deRhamCohomology J P 1} (hc : c ∈ fluxGroup τ) :
     deRhamCohomology.map f f.contMDiff 1 c ∈
@@ -180,10 +191,10 @@ theorem map_mem_fluxGroup_mpullback (f : M ≃ₘ⟮J, J⟯ P) {τ : closedForms
     simp
   · exact Φ.flux_mpullback_of_semiconj f.contMDiff hsemi τ _ _
 
-/-- **Naturality of the flux group.** For a diffeomorphism `f : M ≃ P` and a closed two-form `τ`
-on `P`, the flux group of `f^* τ` is the image of the flux group of `τ` under the pullback
-`f^* : H¹_dR(P) → H¹_dR(M)`. So diffeomorphic symplectic manifolds have flux groups that
-correspond under the induced isomorphism of first de Rham cohomology. -/
+/-- *Naturality of the flux group.* For a diffeomorphism $`f : M \simeq P` and a closed two-form
+{lean}`τ` on {lean}`P`, the flux group of $`f^* \tau` is the image of the flux group of {lean}`τ`
+under the pullback $`f^* : H^1_{dR}(P) \to H^1_{dR}(M)`. So diffeomorphic symplectic manifolds have
+flux groups that correspond under the induced isomorphism of first de Rham cohomology. -/
 theorem fluxGroup_mpullback (f : M ≃ₘ⟮J, J⟯ P) (τ : closedForms J P 2) :
     fluxGroup (closedForms.mpullback f f.contMDiff 2 τ) =
       (fluxGroup τ).map (deRhamCohomology.map f f.contMDiff 1).toAddMonoidHom := by
@@ -200,8 +211,8 @@ theorem fluxGroup_mpullback (f : M ≃ₘ⟮J, J⟯ P) (τ : closedForms J P 2) 
 
 end Pullback
 
-/-- **The flux group of an exact form is trivial.** For `σ = dθ` the flux of a diffeotopy is the
-class of `φ₁^* θ - θ`, which vanishes for a loop. -/
+/-- *The flux group of an exact form is trivial.* For $`\sigma = d\theta` the flux of a diffeotopy
+is the class of $`\varphi_1^* \theta - \theta`, which vanishes for a loop. -/
 theorem fluxGroup_eq_bot_of_mem_exactForms (hσ : σ.val ∈ exactForms J M 2) : fluxGroup σ = ⊥ := by
   refine (AddSubgroup.eq_bot_iff_forall _).2 ?_
   rintro _ ⟨Φ, hΦ, hΦ₁, rfl⟩
@@ -210,14 +221,14 @@ theorem fluxGroup_eq_bot_of_mem_exactForms (hσ : σ.val ∈ exactForms J M 2) :
 /-! ### The endpoint flux -/
 
 variable (σ) in
-/-- The class of the flux of the chosen `σ`-preserving diffeotopy ending at `φ`. It does not depend
-on the choice (`endpointFluxFun_eq`). -/
+/-- The class of the flux of the chosen {lean}`σ`-preserving diffeotopy ending at {lean}`φ`. It does
+not depend on the choice ({forward}`TauCeti.endpointFluxFun_eq`). -/
 private def endpointFluxFun (φ : isotopyStabilizer σ.val) : deRhamCohomology J M 1 ⧸ fluxGroup σ :=
   (mem_isotopyStabilizer.1 φ.property).choose.flux σ
     (final_mem_diffeomorphStabilizer (mem_isotopyStabilizer.1 φ.property).choose_spec.1)
 
-/-- The class of the flux of any `σ`-preserving diffeotopy ending at `φ` is the class of the flux
-of the chosen one. -/
+/-- The class of the flux of any {lean}`σ`-preserving diffeotopy ending at {lean}`φ` is the class of
+the flux of the chosen one. -/
 private theorem endpointFluxFun_eq (φ : isotopyStabilizer σ.val) {Φ : Diffeotopy J ∞ M}
     (hΦ : ∀ t, Φ.timeSlice t ∈ diffeomorphStabilizer σ.val) (h : Φ.final = φ) :
     endpointFluxFun σ φ = (Φ.flux σ (final_mem_diffeomorphStabilizer hΦ) :
@@ -226,10 +237,11 @@ private theorem endpointFluxFun_eq (φ : isotopyStabilizer σ.val) {Φ : Diffeot
   exact QuotientAddGroup.eq_iff_sub_mem.2 (flux_sub_flux_mem_fluxGroup hφ.1 hΦ (hφ.2.trans h.symm))
 
 variable (σ) in
-/-- The **endpoint flux** of a closed two-form `σ`: the homomorphism from the group of final
-diffeomorphisms of diffeotopies preserving `σ` at every time to `H¹_dR(M) / Γ_σ`, written
-multiplicatively, which sends `φ₁` to the class of the flux of any `σ`-preserving diffeotopy
-ending at `φ₁` (`TauCeti.endpointFlux_apply`). -/
+/-- The *endpoint flux* of a closed two-form {lean}`σ`: the homomorphism from the group of final
+diffeomorphisms of diffeotopies preserving {lean}`σ` at every time to
+$`H^1_{dR}(M) / \Gamma_{\sigma}`, written multiplicatively, which sends $`\varphi_1` to the class of
+the flux of any {lean}`σ`-preserving diffeotopy ending at $`\varphi_1`
+({forward}`TauCeti.endpointFlux_apply`). -/
 def endpointFlux :
     isotopyStabilizer σ.val →* Multiplicative (deRhamCohomology J M 1 ⧸ fluxGroup σ) where
   toFun φ := Multiplicative.ofAdd (endpointFluxFun σ φ)
@@ -246,9 +258,9 @@ def endpointFlux :
       (final_mem_diffeomorphStabilizer hΨ) (final_mem_diffeomorphStabilizer hΦ),
       QuotientAddGroup.mk_add, ofAdd_add, mul_comm]
 
-/-- **The endpoint flux is the flux of any path.** For a diffeotopy `φ_t` preserving `σ` at every
-time and ending at `φ`, the endpoint flux of `φ` is the class of the flux of `φ_t` modulo the
-flux group. -/
+/-- *The endpoint flux is the flux of any path.* For a diffeotopy $`\varphi_t` preserving {lean}`σ`
+at every time and ending at {lean}`φ`, the endpoint flux of {lean}`φ` is the class of the flux of
+$`\varphi_t` modulo the flux group. -/
 theorem endpointFlux_apply (φ : isotopyStabilizer σ.val) {Φ : Diffeotopy J ∞ M}
     (hΦ : ∀ t, Φ.timeSlice t ∈ diffeomorphStabilizer σ.val) (h : Φ.final = φ) :
     endpointFlux σ φ =
@@ -256,9 +268,9 @@ theorem endpointFlux_apply (φ : isotopyStabilizer σ.val) {Φ : Diffeotopy J �
         deRhamCohomology J M 1 ⧸ fluxGroup σ) :=
   congrArg Multiplicative.ofAdd (endpointFluxFun_eq φ hΦ h)
 
-/-- **The kernel of the endpoint flux.** An element of the isotopy stabilizer of `σ` has trivial
-endpoint flux exactly when it is the final diffeomorphism of a diffeotopy preserving `σ` at every
-time with zero flux. -/
+/-- *The kernel of the endpoint flux.* An element of the isotopy stabilizer of {lean}`σ` has trivial
+endpoint flux exactly when it is the final diffeomorphism of a diffeotopy preserving {lean}`σ` at
+every time with zero flux. -/
 theorem mem_ker_endpointFlux_iff {φ : isotopyStabilizer σ.val} :
     φ ∈ (endpointFlux σ).ker ↔
       ∃ (Φ : Diffeotopy J ∞ M) (hΦ : ∀ t, Φ.timeSlice t ∈ diffeomorphStabilizer σ.val),
@@ -278,9 +290,10 @@ theorem mem_ker_endpointFlux_iff {φ : isotopyStabilizer σ.val} :
   · rintro ⟨Φ, hΦ, hfin, h₀⟩
     rw [MonoidHom.mem_ker, endpointFlux_apply φ hΦ hfin, h₀, QuotientAddGroup.mk_zero, ofAdd_zero]
 
-/-- **Naturality of the endpoint flux.** For a diffeomorphism `f` preserving `σ`, the endpoint
-flux of `f φ f⁻¹` is the image of the endpoint flux of `φ` under the map induced on
-`H¹_dR(M) / Γ_σ` by the pullback along `f⁻¹` (`TauCeti.map_symm_mem_fluxGroup`). -/
+/-- *Naturality of the endpoint flux.* For a diffeomorphism {lean}`f` preserving {lean}`σ`, the
+endpoint flux of $`f \varphi f^{-1}` is the image of the endpoint flux of {lean}`φ` under the map
+induced on $`H^1_{dR}(M) / \Gamma_{\sigma}` by the pullback along $`f^{-1}`
+({name}`TauCeti.map_symm_mem_fluxGroup`). -/
 theorem endpointFlux_mul_mul_inv {f : M ≃ₘ⟮J, J⟯ M} (hf : f ∈ diffeomorphStabilizer σ.val)
     (φ : isotopyStabilizer σ.val) :
     endpointFlux σ ⟨f * φ * f⁻¹, mul_mul_inv_mem_isotopyStabilizer hf φ.property⟩ =
@@ -297,8 +310,10 @@ theorem endpointFlux_mul_mul_inv {f : M ≃ₘ⟮J, J⟯ M} (hf : f ∈ diffeomo
   exact congrArg Multiplicative.ofAdd (QuotientAddGroup.map_mk (fluxGroup σ) (fluxGroup σ)
     (deRhamCohomology.map f.symm f.symm.contMDiff 1).toAddMonoidHom _ _).symm
 
-/-- **Surjectivity of the endpoint flux.** On a compact Hausdorff boundaryless finite-dimensional
-manifold with a symplectic form `σ`, the endpoint flux `G_σ → H¹_dR(M) / Γ_σ` is surjective. -/
+/-- *Surjectivity of the endpoint flux.* On a compact Hausdorff boundaryless finite-dimensional
+manifold with a symplectic form {lean}`σ`, the endpoint flux
+$`G_{\sigma} \to H^1_{dR}(M) / \Gamma_{\sigma}` is surjective.
+-/
 theorem endpointFlux_surjective [FiniteDimensional ℝ E] [J.Boundaryless] [T2Space M]
     [CompactSpace M] (hσ : SmoothTwoForm.IsNondegenerate σ.val) :
     Function.Surjective (endpointFlux σ) := by

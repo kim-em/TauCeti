@@ -15,43 +15,50 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.ContMDiff.ChartCutoff
 import TauCeti.Geometry.Manifold.IntegralCurve.GlobalFlow
 import TauCeti.Topology.OpenPartialHomeomorph.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactly supported Hamiltonian diffeomorphisms read in a symplectic chart
 
-Let `σ` be a symplectic form on a boundaryless Hausdorff manifold `M`, and let `κ` be a partial
-diffeomorphism from `M` to a finite-dimensional vector space `V` pulling a constant symplectic
-form `ω₀` back to `σ` on its source, such as a Darboux chart
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart`). A smooth compactly supported
-Hamiltonian `F` on `V` whose closed support lies in the target of `κ` gives the time maps `ψ_a`
-of its Hamiltonian flow on `(V, ω₀)` (`TauCeti.SymplecticForm.hamiltonianFlow`). This file shows
-that each of them, read through `κ`, is an element of the compactly supported Hamiltonian group
-`Ham_c(M, σ)` (`TauCeti.SmoothForm.compactHamiltonianGroup`): some `Φ ∈ Ham_c(M, σ)` is
-`κ⁻¹ ∘ ψ_a ∘ κ` on the source of `κ` and the identity outside the compact set `κ⁻¹ (supp F)`
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_mem_compactHamiltonianGroup_eq_symm_hamiltonianFlow`).
+Let $`\sigma` be a symplectic form on a boundaryless Hausdorff manifold $`M`, and let $`\kappa` be a
+partial diffeomorphism from $`M` to a finite-dimensional vector space $`V` pulling a constant
+symplectic form $`\omega_0` back to $`\sigma` on its source, such as a Darboux chart
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Darboux")}`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart`).
+A smooth compactly supported Hamiltonian $`F` on $`V` whose closed support lies in the target of
+$`\kappa` gives the time maps $`\psi_a` of its Hamiltonian flow on $`(V, \omega_0)`
+({name}`TauCeti.SymplecticForm.hamiltonianFlow`). This file shows that each of them, read through
+$`\kappa`, is an element of the compactly supported Hamiltonian group
+$`\operatorname{Ham}_c(M, \sigma)` ({name}`TauCeti.SmoothForm.compactHamiltonianGroup`): some
+$`\Phi \in \operatorname{Ham}_c(M, \sigma)` is $`\kappa^{-1} \circ \psi_a \circ \kappa` on the
+source of $`\kappa` and the identity outside the compact set $`\kappa^{-1}(\operatorname{supp}(F))`
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_mem_compactHamiltonianGroup_eq_symm_hamiltonianFlow`).
 So a local perturbation constructed on the model space by a Hamiltonian flow, such as a localized
-translation or twist, is realized on `M` by a compactly supported Hamiltonian isotopy.
+translation or twist, is realized on $`M` by a compactly supported Hamiltonian isotopy.
 
-**The construction.** The function `f = F ∘ κ` on the source of `κ`, extended by `0`, is smooth
-with compact support in `κ⁻¹ (supp F)` (`PartialDiffeomorph.contMDiff_indicator_comp`), and `Φ`
-is the time-`a` map of the flow of its Hamiltonian vector field `X_f`, which lies in `Ham_c(M, σ)`
-(`TauCeti.SmoothForm.final_globalFlowDiffeotopy_mem_compactHamiltonianGroup`). Since `κ` pulls
-`ω₀` back to `σ`, its differential carries `X_f` to the Hamiltonian vector field `X_F` of `F`
-for `ω₀` (`TauCeti.SmoothTwoForm.IsNondegenerate.mvfderiv_hamiltonianVectorField_comp`). The
-flow of `X_F` keeps the target of `κ` invariant, because it fixes every point outside the support
-of `F` (`TauCeti.SymplecticForm.mapsTo_hamiltonianFlow`), so the flow of `X_f` is read through
-`κ` as the flow of `X_F` (`PartialDiffeomorph.flowOf_eq_symm_flowOf`), which is the flow `ψ`
-(`TauCeti.SymplecticForm.flowOf_hamiltonianVectorField_constSmooth`).
+*The construction.* The function $`f = F \circ \kappa` on the source of $`\kappa`, extended by $`0`,
+is smooth with compact support in $`\kappa^{-1}(\operatorname{supp}(F))`
+({name}`PartialDiffeomorph.contMDiff_indicator_comp`), and $`\Phi` is the time-$`a` map of the flow
+of its Hamiltonian vector field $`X_f`, which lies in $`\operatorname{Ham}_c(M, \sigma)`
+({name}`TauCeti.SmoothForm.final_globalFlowDiffeotopy_mem_compactHamiltonianGroup`). Since $`\kappa`
+pulls $`\omega_0` back to $`\sigma`, its differential carries $`X_f` to the Hamiltonian vector field
+$`X_F` of $`F` for $`\omega_0`
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.mvfderiv_hamiltonianVectorField_comp`). The flow of
+$`X_F` keeps the target of $`\kappa` invariant, because it fixes every point outside the support of
+$`F` ({name}`TauCeti.SymplecticForm.mapsTo_hamiltonianFlow`), so the flow of $`X_f` is read through
+$`\kappa` as the flow of $`X_F` ({name}`PartialDiffeomorph.flowOf_eq_symm_flowOf`), which is the
+flow $`\psi` ({name}`TauCeti.SymplecticForm.flowOf_hamiltonianVectorField_constSmooth`).
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsSymplectic.exists_mem_compactHamiltonianGroup_eq_symm_hamiltonianFlow`:
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_mem_compactHamiltonianGroup_eq_symm_hamiltonianFlow`:
   the time maps of a compactly supported Hamiltonian flow in the target of a symplectic chart are
-  realized by elements of `Ham_c(M, σ)`.
+  realized by elements of $`\operatorname{Ham}_c(M, \sigma)`.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 3.2 (Darboux charts) and Section 10.2 (the Hamiltonian group).
 -/
 
@@ -73,10 +80,11 @@ variable {E H M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {F : V → ℝ}
 
 omit [T2Space M] in
-/-- **The chart carries Hamiltonian vector fields to Hamiltonian vector fields.** If `κ` pulls
-`ω₀` back to the nondegenerate form `σ`, and `f` agrees with `F ∘ κ` near a point `y` of the
-source, where `F` is differentiable at `κ y`, then the differential of `κ` at `y` carries the
-Hamiltonian vector field of `f` at `y` to the Hamiltonian vector field of `F` at `κ y`. -/
+/-- *The chart carries Hamiltonian vector fields to Hamiltonian vector fields.* If {lean}`κ` pulls
+{lean}`ω₀` back to the nondegenerate form {lean}`σ`, and {lean}`f` agrees with $`F \circ \kappa`
+near a point {lean}`y` of the source, where {lean}`F` is differentiable at {lean}`κ y`, then the
+differential of {lean}`κ` at {lean}`y` carries the Hamiltonian vector field of {lean}`f` at
+{lean}`y` to the Hamiltonian vector field of {lean}`F` at {lean}`κ y`. -/
 private theorem mfderiv_hamiltonianVectorField_eq (hσ : σ.IsNondegenerate)
     (hκσ : ∀ y ∈ κ.source, ∀ v w : TangentSpace I y,
       σ.eval₂ y v w = ω₀ (mvfderiv I κ y v) (mvfderiv I κ y w))
@@ -93,14 +101,15 @@ private theorem mfderiv_hamiltonianVectorField_eq (hσ : σ.IsNondegenerate)
   exact hσ.mvfderiv_hamiltonianVectorField_comp (κ.mdifferentiableAt (by simp) hy) hsurj
     (hκσ _ hy) hFy
 
-/-- **Compactly supported Hamiltonian flows in a symplectic chart.** Let `σ` be a symplectic form
-on a boundaryless Hausdorff manifold `M` and `κ` a partial diffeomorphism from `M` to a
-finite-dimensional vector space `V` pulling a constant symplectic form `ω₀` back to `σ` on its
-source, such as a Darboux chart. Let `F` be a smooth compactly supported Hamiltonian on `V` whose
-closed support lies in the target of `κ`, with globally Lipschitz Hamiltonian vector field. Then
-for every time `a` some element `Φ` of `Ham_c(M, σ)` is the identity outside `κ⁻¹ (supp F)` and
-is the time-`a` map `ψ_a` of the Hamiltonian flow of `F`, read through `κ`, on the source of
-`κ`: `Φ x = κ⁻¹ (ψ_a (κ x))`. -/
+/-- *Compactly supported Hamiltonian flows in a symplectic chart.* Let {lean}`σ` be a symplectic
+form on a boundaryless Hausdorff manifold {lean}`M` and {lean}`κ` a partial diffeomorphism from
+{lean}`M` to a finite-dimensional vector space {lean}`V` pulling a constant symplectic form
+{lean}`ω₀` back to {lean}`σ` on its source, such as a Darboux chart. Let {lean}`F` be a smooth
+compactly supported Hamiltonian on {lean}`V` whose closed support lies in the target of {lean}`κ`,
+with globally Lipschitz Hamiltonian vector field. Then for every time {lean}`a` some element $`\Phi`
+of $`\operatorname{Ham}_c(M, \sigma)` is the identity outside $`\kappa^{-1}(\operatorname{supp}(F))`
+and is the time-{lean}`a` map $`\psi_a` of the Hamiltonian flow of {lean}`F`, read through
+{lean}`κ`, on the source of {lean}`κ`: $`\Phi(x) = \kappa^{-1}(\psi_a(\kappa(x)))`. -/
 theorem IsSymplectic.exists_mem_compactHamiltonianGroup_eq_symm_hamiltonianFlow [I.Boundaryless]
     (hσ : σ.IsSymplectic)
     (hκσ : ∀ y ∈ κ.source, ∀ v w : TangentSpace I y,

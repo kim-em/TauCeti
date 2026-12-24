@@ -11,54 +11,64 @@ public import TauCeti.Geometry.Manifold.DeRham.Diffeotopy
 public import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 public import TauCeti.Geometry.Symplectic.Hamiltonian.SymplecticVectorField
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Velocity fields of symplectic isotopies modulo Hamiltonian vector fields
 
-Let `σ` be a two-form on a manifold `M`. A vector field `X` is Hamiltonian for `σ` when
-`ι_X σ = df` for a function `f` (`TauCeti.SmoothTwoForm.IsHamiltonianVectorField`). For a closed
-`σ` and a symplectic vector field `X`, one whose contraction `ι_X σ` is closed, this says that the
-de Rham class `[ι_X σ]` vanishes. This file computes velocity fields `X_t = (∂ₜ φ_t) ∘ φ_t⁻¹` of
-diffeotopies (`TauCeti.Diffeotopy.velocity`) modulo such fields, the computations by which an
-isotopy is corrected to a Hamiltonian isotopy in the proof that symplectic isotopies of zero flux
-are homotopic to Hamiltonian isotopies.
+Let $`\sigma` be a two-form on a manifold $`M`. A vector field $`X` is Hamiltonian for $`\sigma`
+when $`\iota_X \sigma = df` for a function $`f`
+({name}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField`). For a closed $`\sigma` and a symplectic
+vector field $`X`, one whose contraction $`\iota_X \sigma` is closed, this says that the de Rham
+class $`[\iota_X \sigma]` vanishes. This file computes velocity fields
+$`X_t = (\partial_t \varphi_t) \circ \varphi_t^{-1}` of diffeotopies
+({name}`TauCeti.Diffeotopy.velocity`) modulo such fields, the computations by which an isotopy is
+corrected to a Hamiltonian isotopy in the proof that symplectic isotopies of zero flux are homotopic
+to Hamiltonian isotopies.
 
-* **Pushforward by a diffeomorphism isotopic to the identity.** If the final diffeomorphism `φ₁`
-  of a smooth diffeotopy preserves `σ` and `Y` is a smooth symplectic vector field, then the
-  pushforward `(φ₁)_* Y` differs from `Y` by a Hamiltonian vector field of a smooth function
-  (`TauCeti.Diffeotopy.exists_eval₂_mfderiv_final_eq_add`). Indeed
-  `ι_((φ₁)_* Y) σ = (φ₁⁻¹)^* ι_Y σ`, and pullback along `φ₁⁻¹`, the final diffeomorphism of the
-  inverse diffeotopy, is the identity on de Rham cohomology
-  (`TauCeti.Diffeotopy.mpullback_final_sub_mem_exactForms`).
-* **Composites.** By the product velocity identity `X_(ψ φ) = X_ψ + (ψ_t)_* X_φ`
-  (`TauCeti.Diffeotopy.velocity_trans`), if `ψ_t` preserves `σ`, `X_φ - Z` is Hamiltonian and
-  `(ψ_t)_* Z - Z` is Hamiltonian, then so is `X_(ψ φ) - X_ψ - Z`
-  (`TauCeti.Diffeotopy.isHamiltonianVectorField_velocity_trans_sub_sub`).
-* **Corrections.** If `ψ_t` preserves `σ` and `X_φ - X_ψ` is Hamiltonian for `f`, then the
-  velocity field of the corrected isotopy `ψ_t⁻¹ ∘ φ_t` is Hamiltonian for `f ∘ ψ_t`
-  (`TauCeti.Diffeotopy.isHamiltonianVectorField_velocity_trans_symm`), since it is
-  `(ψ_t⁻¹)_* (X_φ - X_ψ)`.
+* *Pushforward by a diffeomorphism isotopic to the identity.* If the final diffeomorphism
+  $`\varphi_1` of a smooth diffeotopy preserves $`\sigma` and $`Y` is a smooth symplectic vector
+  field, then the pushforward $`(\varphi_1)_* Y` differs from $`Y` by a Hamiltonian vector field of
+  a smooth function ({forward}`TauCeti.Diffeotopy.exists_eval₂_mfderiv_final_eq_add`). Indeed
+  $`\iota_{(\varphi_1)_* Y} \sigma = (\varphi_1^{-1})^* \iota_Y \sigma`, and pullback along
+  $`\varphi_1^{-1}`, the final diffeomorphism of the inverse diffeotopy, is the identity on de Rham
+  cohomology ({name}`TauCeti.Diffeotopy.mpullback_final_sub_mem_exactForms`).
+* *Composites.* By the product velocity identity
+  $`X_{\psi \varphi} = X_{\psi} + (\psi_t)_* X_{\varphi}`
+  ({name}`TauCeti.Diffeotopy.velocity_trans`), if $`\psi_t` preserves $`\sigma`, $`X_{\varphi} - Z`
+  is Hamiltonian and $`(\psi_t)_* Z - Z` is Hamiltonian, then so is
+  $`X_{\psi \varphi} - X_{\psi} - Z`
+  ({forward}`TauCeti.Diffeotopy.isHamiltonianVectorField_velocity_trans_sub_sub`).
+* *Corrections.* If $`\psi_t` preserves $`\sigma` and $`X_{\varphi} - X_{\psi}` is Hamiltonian for
+  $`f`, then the velocity field of the corrected isotopy $`\psi_t^{-1} \circ \varphi_t` is
+  Hamiltonian for $`f \circ \psi_t`
+  ({forward}`TauCeti.Diffeotopy.isHamiltonianVectorField_velocity_trans_symm`), since it is
+  $`(\psi_t^{-1})_* (X_{\varphi} - X_{\psi})`.
 
-These statements are pointwise in the time `t`; nothing is claimed about the dependence of the
-Hamiltonians on `t`.
+These statements are pointwise in the time $`t`; nothing is claimed about the dependence of the
+Hamiltonians on $`t`.
 
 ## Main results
 
-* `TauCeti.Diffeotopy.eval₂_mfderiv_final_eq_add_of_mextDeriv_eq`: `(φ₁)_* Y - Y` is the
-  Hamiltonian vector field of every primitive of `(φ₁⁻¹)^* ι_Y σ - ι_Y σ`.
-* `TauCeti.Diffeotopy.exists_eval₂_mfderiv_final_eq_add`: `(φ₁)_* Y - Y` is Hamiltonian.
-* `TauCeti.Diffeotopy.isHamiltonianVectorField_velocity_trans_sub_sub`: velocity fields of
+* {forward}`TauCeti.Diffeotopy.eval₂_mfderiv_final_eq_add_of_mextDeriv_eq`: $`(\varphi_1)_* Y - Y`
+  is the Hamiltonian vector field of every primitive of
+  $`(\varphi_1^{-1})^* \iota_Y \sigma - \iota_Y \sigma`.
+* {forward}`TauCeti.Diffeotopy.exists_eval₂_mfderiv_final_eq_add`: $`(\varphi_1)_* Y - Y` is
+  Hamiltonian.
+* {forward}`TauCeti.Diffeotopy.isHamiltonianVectorField_velocity_trans_sub_sub`: velocity fields of
   composites modulo Hamiltonian vector fields.
-* `TauCeti.Diffeotopy.isHamiltonianVectorField_velocity_trans_symm`: the velocity field of
-  `ψ_t⁻¹ ∘ φ_t` is Hamiltonian when `X_φ - X_ψ` is.
-* `TauCeti.Diffeotopy.isHamiltonianVectorField_velocity_trans_symm_of_sub`: the same, when `X_φ`
-  and `X_ψ` differ from a common vector field by Hamiltonian vector fields.
+* {forward}`TauCeti.Diffeotopy.isHamiltonianVectorField_velocity_trans_symm`: the velocity field of
+  $`\psi_t^{-1} \circ \varphi_t` is Hamiltonian when $`X_{\varphi} - X_{\psi}` is.
+* {forward}`TauCeti.Diffeotopy.isHamiltonianVectorField_velocity_trans_symm_of_sub`: the same, when
+  $`X_{\varphi}` and $`X_{\psi}` differ from a common vector field by Hamiltonian vector fields.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 10.2 (the proof of Theorem 10.2.5).
-* Augustin Banyaga, *The Structure of Classical Diffeomorphism Groups*, Kluwer, 1997,
+* Augustin Banyaga, _The Structure of Classical Diffeomorphism Groups_, Kluwer, 1997,
   Section 3.1.
 -/
 
@@ -76,10 +86,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {σ : SmoothTwoForm I M}
 
-/-- **Pushforward by a symplectomorphism, given a primitive.** If the final diffeomorphism `φ₁` of
-a smooth diffeotopy preserves `σ`, `Y` is a smooth vector field and `df = (φ₁⁻¹)^* ι_Y σ - ι_Y σ`,
-then the pushforward `(φ₁)_* Y` differs from `Y` by the Hamiltonian vector field of `f`:
-`σ(dφ₁ (Y z), v) = σ(Y (φ₁ z), v) + df(v)` for every tangent vector `v` at `φ₁ z`. -/
+/-- *Pushforward by a symplectomorphism, given a primitive.* If the final diffeomorphism
+$`\varphi_1` of a smooth diffeotopy preserves {lean}`σ`, {lean}`Y` is a smooth vector field and
+$`df = (\varphi_1^{-1})^* \iota_Y \sigma - \iota_Y \sigma`, then the pushforward $`(\varphi_1)_* Y`
+differs from {lean}`Y` by the Hamiltonian vector field of {lean}`f`:
+$`\sigma(d\varphi_1(Y(z)), v) = \sigma(Y(\varphi_1(z)), v) + df(v)` for every tangent vector
+{lean}`v` at $`\varphi_1 z`. -/
 theorem eval₂_mfderiv_final_eq_add_of_mextDeriv_eq (Φ : Diffeotopy I ∞ M)
     (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer σ)
     {Y : Cₛ^∞⟮I; E, TangentSpace I (M := M)⟯} {f : M → ℝ}
@@ -111,10 +123,11 @@ theorem eval₂_mfderiv_final_eq_add_of_mextDeriv_eq (Φ : Diffeotopy I ∞ M)
     SmoothBundleForm.eval₂_apply, h]
   ring
 
-/-- **Pushforward by a symplectomorphism isotopic to the identity.** If the final diffeomorphism
-`φ₁` of a smooth diffeotopy preserves `σ` and `Y` is a smooth symplectic vector field, then the
-pushforward `(φ₁)_* Y` differs from `Y` by the Hamiltonian vector field of a smooth function `f`:
-`σ(dφ₁ (Y z), v) = σ(Y (φ₁ z), v) + df(v)` for every tangent vector `v` at `φ₁ z`. -/
+/-- *Pushforward by a symplectomorphism isotopic to the identity.* If the final diffeomorphism
+$`\varphi_1` of a smooth diffeotopy preserves {lean}`σ` and {lean}`Y` is a smooth symplectic vector
+field, then the pushforward $`(\varphi_1)_* Y` differs from {lean}`Y` by the Hamiltonian vector
+field of a smooth function $`f`: $`\sigma(d\varphi_1(Y(z)), v) = \sigma(Y(\varphi_1(z)), v) + df(v)`
+for every tangent vector $`v` at $`\varphi_1 z`. -/
 theorem exists_eval₂_mfderiv_final_eq_add (Φ : Diffeotopy I ∞ M)
     (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer σ)
     {Y : Cₛ^∞⟮I; E, TangentSpace I (M := M)⟯} (hY : Y ∈ σ.symplecticVectorFields) :
@@ -131,11 +144,12 @@ theorem exists_eval₂_mfderiv_final_eq_add (Φ : Diffeotopy I ∞ M)
   obtain ⟨f, hf, hdf⟩ := exists_contMDiff_mextDeriv_eq_of_mem_exactForms I hex
   exact ⟨f, hf, Φ.eval₂_mfderiv_final_eq_add_of_mextDeriv_eq hΦ hdf⟩
 
-/-- **Velocity fields of composites modulo Hamiltonian vector fields.** Let `ψ_t` preserve `σ` at
-time `t`, and let `Z` be a vector field whose pushforward `(ψ_t)_* Z` differs from `Z` by the
-Hamiltonian vector field of `g`. If `X_φ - Z` is the Hamiltonian vector field of `f` at time `t`,
-then `X_(ψ φ) - X_ψ - Z` is the Hamiltonian vector field of `f ∘ ψ_t⁻¹ + g` for the composite
-diffeotopy `ψ_t ∘ φ_t`. -/
+/-- *Velocity fields of composites modulo Hamiltonian vector fields.* Let $`\psi_t` preserve
+{lean}`σ` at time {lean}`t`, and let {lean}`Z` be a vector field whose pushforward $`(\psi_t)_* Z`
+differs from {lean}`Z` by the Hamiltonian vector field of {lean}`g`. If $`X_{\varphi} - Z` is the
+Hamiltonian vector field of {lean}`f` at time {lean}`t`, then $`X_{\psi \varphi} - X_{\psi} - Z` is
+the Hamiltonian vector field of $`f \circ \psi_t^{-1} + g` for the composite diffeotopy
+$`\psi_t \circ \varphi_t`. -/
 theorem isHamiltonianVectorField_velocity_trans_sub_sub (Φ Ψ : Diffeotopy I ∞ M) {t : unitInterval}
     (hΨ : Ψ.timeSlice t ∈ SmoothForm.diffeomorphStabilizer σ) {Z : (x : M) → TangentSpace I x}
     {f g : M → ℝ} (hf : MDifferentiable I 𝓘(ℝ) f) (hg : MDifferentiable I 𝓘(ℝ) g)
@@ -177,11 +191,12 @@ theorem isHamiltonianVectorField_velocity_trans_sub_sub (Φ Ψ : Diffeotopy I �
   have hsum := h₁.add h₂ (hf.comp ((Ψ.timeSlice t).symm.mdifferentiable (by simp))) hg
   rwa [add_sub_cancel] at hsum
 
-/-- **The velocity field of a corrected isotopy.** If `ψ_t` preserves `σ` and the difference
-`X_φ - X_ψ` of the velocity fields of two diffeotopies at time `t` is the Hamiltonian vector field
-of a differentiable function `f`, then the velocity field of the corrected diffeotopy
-`ψ_t⁻¹ ∘ φ_t` at time `t`, which is `(ψ_t⁻¹)_* (X_φ - X_ψ)`, is the Hamiltonian vector field of
-`f ∘ ψ_t`. -/
+/-- *The velocity field of a corrected isotopy.* If $`\psi_t` preserves {lean}`σ` and the difference
+$`X_{\varphi} - X_{\psi}` of the velocity fields of two diffeotopies at time {lean}`t` is the
+Hamiltonian vector field of a differentiable function {lean}`f`, then the velocity field of the
+corrected diffeotopy $`\psi_t^{-1} \circ \varphi_t` at time {lean}`t`, which is
+$`(\psi_t^{-1})_* (X_{\varphi} - X_{\psi})`, is the Hamiltonian vector field of $`f \circ \psi_t`.
+-/
 theorem isHamiltonianVectorField_velocity_trans_symm (Φ Ψ : Diffeotopy I ∞ M) {t : unitInterval}
     (hΨ : Ψ.timeSlice t ∈ SmoothForm.diffeomorphStabilizer σ) {f : M → ℝ}
     (hf : MDifferentiable I 𝓘(ℝ) f)
@@ -191,11 +206,12 @@ theorem isHamiltonianVectorField_velocity_trans_symm (Φ Ψ : Diffeotopy I ∞ M
     (Φ.mfderiv_timeSlice_velocity_trans_symm (by simp) Ψ t)
   rwa [SmoothForm.mem_diffeomorphStabilizer.1 hΨ] at h'
 
-/-- **The velocity field of a corrected isotopy, given a common reference field.** If `ψ_t`
-preserves `σ` and, at time `t`, the velocity fields `X_φ` and `X_ψ` of two diffeotopies differ
-from the same vector field `V` by the Hamiltonian vector fields of differentiable functions `f` and
-`h`, then the velocity field of the corrected diffeotopy `ψ_t⁻¹ ∘ φ_t` at time `t` is the
-Hamiltonian vector field of `(f - h) ∘ ψ_t`. -/
+/-- *The velocity field of a corrected isotopy, given a common reference field.* If $`\psi_t`
+preserves {lean}`σ` and, at time {lean}`t`, the velocity fields $`X_{\varphi}` and $`X_{\psi}` of
+two diffeotopies differ from the same vector field {lean}`V` by the Hamiltonian vector fields of
+differentiable functions {lean}`f` and {lean}`h`, then the velocity field of the corrected
+diffeotopy $`\psi_t^{-1} \circ \varphi_t` at time {lean}`t` is the Hamiltonian vector field of
+$`(f - h) \circ \psi_t`. -/
 theorem isHamiltonianVectorField_velocity_trans_symm_of_sub (Φ Ψ : Diffeotopy I ∞ M)
     {t : unitInterval} (hΨ : Ψ.timeSlice t ∈ SmoothForm.diffeomorphStabilizer σ)
     {V : (x : M) → TangentSpace I x} {f h : M → ℝ} (hf : MDifferentiable I 𝓘(ℝ) f)

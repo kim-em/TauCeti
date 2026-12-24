@@ -7,65 +7,74 @@ module
 
 public import TauCeti.Geometry.Manifold.DeRham.MappingTorus.Symm
 public import TauCeti.Geometry.Symplectic.Floer.Seamed.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflecting reference cylinders of seamed paths
 
-Let `ψ` be a homeomorphism of a manifold `M`. Reversing time, `t ↦ 1 - t`, turns `ψ`-seamed paths
-into `ψ⁻¹`-seamed paths (`TauCeti.SeamedPath.symmHomeomorph`), and lifts to a homeomorphism of the
-reference-cylinder covers (`TauCeti.Floer.referenceCylinderCoverSymm`), which intertwines the deck
-actions of the common period group by negation (`TauCeti.Floer.referenceCylinderCoverSymm_vadd`).
-This file reflects the smooth reference cylinders that measure the action on these covers, and
-shows that the action changes sign.
+Let $`\psi` be a homeomorphism of a manifold $`M`. Reversing time, $`t \mapsto 1 - t`, turns
+$`\psi`-seamed paths into $`\psi^{-1}`-seamed paths ({name}`TauCeti.SeamedPath.symmHomeomorph`), and
+lifts to a homeomorphism of the reference-cylinder covers
+({name}`TauCeti.Floer.referenceCylinderCoverSymm`), which intertwines the deck actions of the common
+period group by negation ({name}`TauCeti.Floer.referenceCylinderCoverSymm_vadd`). This file reflects
+the smooth reference cylinders that measure the action on these covers, and shows that the action
+changes sign.
 
-A smooth reference cylinder `u` from `γ` to `γ₀` (`TauCeti.Floer.IsSmoothReferenceCylinder`), with
-`u (s, t + 1) = ψ (u (s, t))`, reflects to the map `v (s, t) = u (s, 1 - t)`, which satisfies
-`v (s, t + 1) = ψ⁻¹ (v (s, t))`: it is a smooth reference cylinder from the reversed path `γ⁻` to
-the reversed path `γ₀⁻` (`TauCeti.Floer.IsSmoothReferenceCylinder.reflect`). Its path of seamed
-paths is the reversal of that of `u` (`TauCeti.Floer.IsSmoothReferenceCylinder.seamedPath_reflect`).
-So its point of the universal cover is the image of the point of `u` under reversal of the path
-components (`TauCeti.Floer.IsSmoothReferenceCylinder.toUniversalCover_reflect`), and its point of
-the reference-cylinder cover is the image of the point of `u` under the reversal of reference
-cylinders (`TauCeti.Floer.IsSmoothReferenceCylinder.coe_toReferenceCylinderCover_reflect`).
+A smooth reference cylinder $`u` from $`\gamma` to $`\gamma_0`
+({name}`TauCeti.Floer.IsSmoothReferenceCylinder`), with $`u (s, t + 1) = \psi (u (s, t))`, reflects
+to the map $`v(s, t) = u(s, 1 - t)`, which satisfies $`v (s, t + 1) = \psi^{-1} (v (s, t))`: it is a
+smooth reference cylinder from the reversed path $`\gamma^-` to the reversed path $`\gamma_0^-`
+({forward}`TauCeti.Floer.IsSmoothReferenceCylinder.reflect`). Its path of seamed paths is the
+reversal of that of $`u` ({forward}`TauCeti.Floer.IsSmoothReferenceCylinder.seamedPath_reflect`). So
+its point of the universal cover is the image of the point of $`u` under reversal of the path
+components ({forward}`TauCeti.Floer.IsSmoothReferenceCylinder.toUniversalCover_reflect`), and its
+point of the reference-cylinder cover is the image of the point of $`u` under the reversal of
+reference cylinders
+({forward}`TauCeti.Floer.IsSmoothReferenceCylinder.coe_toReferenceCylinderCover_reflect`).
 
-For the action, let `ψ = φ⁻¹` for a diffeomorphism `φ` preserving a closed two-form `σ`, so that
-`φ⁻¹` preserves `σ` as well, and the reflected cylinders are `φ`-seamed. With the reflected
-Hamiltonian `H∨ (t, x) = -H (1 - t) x`, the action of the reflected cylinder is minus the action of
-`u` (`TauCeti.cylinderAction_comp_prodMap_id_one_sub`): the area term changes sign with the
+For the action, let $`\psi = \varphi^{-1}` for a diffeomorphism $`\varphi` preserving a closed
+two-form $`\sigma`, so that $`\varphi^{-1}` preserves $`\sigma` as well, and the reflected cylinders
+are $`\varphi`-seamed. With the reflected Hamiltonian $`H\lor (t, x) = -H (1 - t) x`, the action of
+the reflected cylinder is minus the action of $`u`
+({name}`TauCeti.cylinderAction_comp_prodMap_id_one_sub`): the area term changes sign with the
 orientation of the square, and so does the Hamiltonian term. On the covers, the reversal of
-reference cylinders therefore carries the action on a fibre over `γ` to minus the action on the
-fibre over `γ⁻`
-(`IsSmoothReferenceCylinder.referenceCylinderCoverAction_reflect_referenceCylinderCoverSymm`, in
-the namespace `TauCeti.Floer`):
+reference cylinders therefore carries the action on a fibre over $`\gamma` to minus the action on
+the fibre over $`\gamma^-`
+({forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverAction_reflect_referenceCylinderCoverSymm)}`IsSmoothReferenceCylinder.referenceCylinderCoverAction_reflect_referenceCylinderCoverSymm`,
+in the namespace TauCeti.Floer):
 
-`A_{H∨}(R e) = -A_H(e)`.
+$`A_{H\lor}(R e) = -A_H(e)`.
 
-This is compatible with the two recapping laws: translating `e` by a class `g` of the period group
-lowers `A_H(e)` by the area `g.1`, while it translates `R e` by `-g`
-(`TauCeti.Floer.referenceCylinderCoverSymm_vadd`), which raises `A_{H∨}(R e)` by the same area.
+This is compatible with the two recapping laws: translating $`e` by a class $`g` of the period group
+lowers $`A_H(e)` by the area of $`g` (its first component), while it translates $`R(e)` by $`-g`
+({name}`TauCeti.Floer.referenceCylinderCoverSymm_vadd`), which raises $`A_{H\lor}(R e)` by the same
+area.
 
 The reversal of reference cylinders asks that the transgressions of the reversed side read, through
-the homeomorphism `Y_ψ ≃ₜ Y_{ψ⁻¹}` of `TauCeti.MappingTorus.symmHomeomorph`, as those of `γ₀`. For
-the area transgressions of `φ` and `φ⁻¹` this holds
-(`TauCeti.SmoothMappingTorus.areaTransgression_symm_singularHomologyMap_symmHomeomorph`); for the
-second transgression `Ic`, an arbitrary homomorphism here, it is the hypothesis `hc`.
+the homeomorphism from $`Y_\psi` to $`Y_{\psi^{-1}}` of {name}`TauCeti.MappingTorus.symmHomeomorph`,
+as those of $`\gamma_0`. For the area transgressions of $`\varphi` and $`\varphi^{-1}` this holds
+({name}`TauCeti.SmoothMappingTorus.areaTransgression_symm_singularHomologyMap_symmHomeomorph`); for
+the second transgression $`\mathit{Ic}`, an arbitrary homomorphism here, it is assumed as a
+hypothesis.
 
 ## Main results
 
-* `TauCeti.Floer.IsSmoothReferenceCylinder.reflect`: the reflection of a smooth reference cylinder
-  is a smooth reference cylinder between the reversed paths, for the inverse seam.
-* `TauCeti.Floer.IsSmoothReferenceCylinder.toUniversalCover_reflect`,
-  `TauCeti.Floer.IsSmoothReferenceCylinder.coe_toReferenceCylinderCover_reflect`: its points of the
-  covers are the reversals of the points of the original cylinder.
-* `TauCeti.Floer.IsSmoothReferenceCylinder.coe_referenceCylinderCoverSymm_vsub_reflect`: reversal
-  negates the difference of a point of a fibre from the point of the cylinder.
-* `IsSmoothReferenceCylinder.referenceCylinderCoverAction_reflect_referenceCylinderCoverSymm`, in
-  the namespace `TauCeti.Floer`: reversal of reference cylinders negates the action on the
+* {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.reflect`: the reflection of a smooth reference
+  cylinder is a smooth reference cylinder between the reversed paths, for the inverse seam.
+* {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.toUniversalCover_reflect`,
+  {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.coe_toReferenceCylinderCover_reflect`: its
+  points of the covers are the reversals of the points of the original cylinder.
+* {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.coe_referenceCylinderCoverSymm_vsub_reflect`:
+  reversal negates the difference of a point of a fibre from the point of the cylinder.
+* {forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverAction_reflect_referenceCylinderCoverSymm)}`IsSmoothReferenceCylinder.referenceCylinderCoverAction_reflect_referenceCylinderCoverSymm`,
+  in the namespace TauCeti.Floer: reversal of reference cylinders negates the action on the
   reference-cylinder covers.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. 120 (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. 120 (1989),
   575–611.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §3.2, on the action functional and the
@@ -90,10 +99,11 @@ section Reflect
 
 variable {ψ : M ≃ₜ M} {γ γ₀ : SeamedPath ψ} {u : ℝ × ℝ → M}
 
-/-- **Reflecting a reference cylinder.** If `u` is a smooth reference cylinder from the `ψ`-seamed
-path `γ` to `γ₀`, then `v (s, t) = u (s, 1 - t)` is a smooth reference cylinder from the reversed
-`ψ⁻¹`-seamed path `γ⁻` to the reversed path `γ₀⁻`: reversing time turns the seam relation
-`u (s, t + 1) = ψ (u (s, t))` into `v (s, t + 1) = ψ⁻¹ (v (s, t))`. -/
+/-- *Reflecting a reference cylinder.* If {lean}`u` is a smooth reference cylinder from the
+{lean}`ψ`-seamed path {lean}`γ` to {lean}`γ₀`, then $`v(s, t) = u(s, 1 - t)` is a smooth reference
+cylinder from the reversed $`\psi^{-1}`-seamed path $`\gamma^-` to the reversed path $`\gamma_0^-`:
+reversing time turns the seam relation $`u (s, t + 1) = \psi (u (s, t))` into
+$`v (s, t + 1) = \psi^{-1} (v (s, t))`. -/
 protected theorem reflect (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u) :
     IsSmoothReferenceCylinder I ψ.symm (SeamedPath.symmHomeomorph ψ γ)
       (SeamedPath.symmHomeomorph ψ γ₀) (u ∘ Prod.map id fun t ↦ 1 - t) where
@@ -111,16 +121,16 @@ protected theorem reflect (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u) :
     rw [SeamedPath.symmHomeomorph_apply, ← hu.apply_one, unitInterval.coe_symm_eq]
     simp only [Function.comp_apply, Prod.map_apply, id_eq]
 
-/-- **The path of seamed paths of the reflected cylinder** is the reversal of the path of seamed
-paths of `u`. -/
+/-- *The path of seamed paths of the reflected cylinder* is the reversal of the path of seamed
+paths of {lean}`u`. -/
 theorem seamedPath_reflect (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u) :
     hu.reflect.seamedPath = hu.seamedPath.map (SeamedPath.symmHomeomorph ψ).continuous := by
   refine Path.ext <| funext fun s ↦ Subtype.ext <| ContinuousMap.ext fun t ↦ ?_
   simp only [seamedPath_apply, Path.map_coe, Function.comp_apply, SeamedPath.symmHomeomorph_apply,
     unitInterval.coe_symm_eq, Prod.map_apply, id_eq]
 
-/-- At time `s`, the backwards path of the reflected cylinder is the reversal of the backwards
-path of `u`. -/
+/-- At time {lean}`s`, the backwards path of the reflected cylinder is the reversal of the backwards
+path of {lean}`u`. -/
 theorem coe_componentPath_reflect_apply (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u)
     (s : unitInterval) :
     (hu.reflect.componentPath s : SeamedPath ψ.symm) =
@@ -130,8 +140,8 @@ theorem coe_componentPath_reflect_apply (hu : IsSmoothReferenceCylinder I ψ γ 
     componentPath_apply, unitInterval.coe_symm_eq]
   simp only [Function.comp_apply, Prod.map_apply, id_eq]
 
-/-- **The point of the universal cover of the reflected cylinder** is the image of the point of
-`u` under reversal of the path components (`TauCeti.Floer.seamedPathComponentCongr`). -/
+/-- *The point of the universal cover of the reflected cylinder* is the image of the point of
+{lean}`u` under reversal of the path components ({name}`TauCeti.Floer.seamedPathComponentCongr`). -/
 theorem toUniversalCover_reflect (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u) :
     hu.reflect.toUniversalCover =
       -- `UniversalCover.map` takes a continuous map, so the base-point equation is read through
@@ -159,9 +169,9 @@ variable (Iω : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.
   (hc : ∀ A, Ic' (ContinuousMap.singularHomologyMap ℤ 2
     (MappingTorus.symmHomeomorph ψ).toContinuousMap A) = Ic A)
 
-/-- **The point of the reference-cylinder cover of the reflected cylinder** is the image of the
-point of `u` under the reversal of reference cylinders
-(`TauCeti.Floer.referenceCylinderCoverSymm`). -/
+/-- *The point of the reference-cylinder cover of the reflected cylinder* is the image of the
+point of {lean}`u` under the reversal of reference cylinders
+({name}`TauCeti.Floer.referenceCylinderCoverSymm`). -/
 theorem coe_toReferenceCylinderCover_reflect (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u) :
     (hu.reflect.toReferenceCylinderCover Iω' Ic' :
         ReferenceCylinderCover (SeamedPath.symmHomeomorph ψ γ₀) Iω' Ic') =
@@ -169,8 +179,8 @@ theorem coe_toReferenceCylinderCover_reflect (hu : IsSmoothReferenceCylinder I �
   rw [coe_toReferenceCylinderCover, coe_toReferenceCylinderCover, referenceCylinderCoverSymm_mk,
     toUniversalCover_reflect]
 
-/-- The reversal of reference cylinders maps the fibre over `γ` to the fibre over the reversed path
-`γ⁻`. -/
+/-- The reversal of reference cylinders maps the fibre over {lean}`γ` to the fibre over the reversed
+path $`\gamma^-`. -/
 theorem referenceCylinderCoverSymm_mem_fiber (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u)
     (e : referenceCylinderCoverProj γ₀ Iω Ic ⁻¹' {⟨γ, hu.mem_pathComponent⟩}) :
     referenceCylinderCoverSymm γ₀ hω hc e ∈
@@ -180,11 +190,11 @@ theorem referenceCylinderCoverSymm_mem_fiber (hu : IsSmoothReferenceCylinder I �
     e.property]
   exact Subtype.ext (coe_seamedPathComponentCongr_apply γ₀ _ _)
 
-/-- **Reversal negates differences from the reflected cylinder.** Let `e` be a point of the
-reference-cylinder cover over `γ`. Its reversal `R e` differs from the point of the reflected
-cylinder by the negative of the class by which `e` differs from the point of `u`: reversal
-intertwines the deck actions of the common period group by negation
-(`TauCeti.Floer.referenceCylinderCoverSymm_vadd`). -/
+/-- *Reversal negates differences from the reflected cylinder.* Let {lean}`e` be a point of the
+reference-cylinder cover over {lean}`γ`. Its reversal $`R(e)` differs from the point of the
+reflected cylinder by the negative of the class by which {lean}`e` differs from the point of
+{lean}`u`: reversal intertwines the deck actions of the common period group by negation
+({name}`TauCeti.Floer.referenceCylinderCoverSymm_vadd`). -/
 theorem coe_referenceCylinderCoverSymm_vsub_reflect
     [LocallyPathConnectedSpace (pathComponent γ₀)]
     [SemilocallySimplyConnectedSpace (pathComponent γ₀)]
@@ -240,11 +250,12 @@ variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [LocallyComp
   [SemilocallySimplyConnectedSpace (pathComponent (X := SeamedPath φ.symm.toHomeomorph.symm)
     (SeamedPath.symmHomeomorph φ.toHomeomorph.symm γ₀))]
 
-/-- **Reversal negates the action on the reference-cylinder covers.** Let `φ` preserve the closed
-two-form `σ`, and let `u` be a smooth reference cylinder from the `φ⁻¹`-seamed path `γ` to `γ₀`.
-For a point `e` of the reference-cylinder cover over `γ`, its reversal `R e` lies over the reversed
-`φ`-seamed path `γ⁻`, and its action for the reflected Hamiltonian `H∨ (t, x) = -H (1 - t) x`,
-measured through the reflected cylinder, is minus the action of `e`: `A_{H∨}(R e) = -A_H(e)`. -/
+/-- *Reversal negates the action on the reference-cylinder covers.* Let {lean}`φ` preserve the
+closed two-form {lean}`σ`, and let {lean}`u` be a smooth reference cylinder from the
+$`\varphi^{-1}`-seamed path {lean}`γ` to {lean}`γ₀`. For a point {lean}`e` of the reference-cylinder
+cover over {lean}`γ`, its reversal $`R(e)` lies over the reversed {lean}`φ`-seamed path $`\gamma^-`,
+and its action for the reflected Hamiltonian $`H\lor (t, x) = -H (1 - t) x`, measured through the
+reflected cylinder, is minus the action of {lean}`e`: $`A_{H\lor}(R e) = -A_H(e)`. -/
 theorem referenceCylinderCoverAction_reflect_referenceCylinderCoverSymm
     (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u) (Ham : ℝ → M → ℝ)
     (e : referenceCylinderCoverProj γ₀ (SmoothMappingTorus.areaTransgression hσ hσc) Ic ⁻¹'

@@ -13,50 +13,59 @@ import TauCeti.Geometry.Symplectic.Floer.Sobolev.UnitaryFrame
 import TauCeti.Geometry.Symplectic.Hamiltonian.ConstantOrbit
 import TauCeti.Geometry.Symplectic.Complex.InnerProductSpace
 import TauCeti.Geometry.Symplectic.Hamiltonian.Hessian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The range of the linearized operator along a time-independent cylinder
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space whose inner product is the metric
-`ω(·, J ·)` of a constant compatible almost complex structure `J` admitting a unitary frame, let
-`H = H_s : V → ℝ` be jointly `C²` Hamiltonians depending on `s ∈ ℝ` alone, such as an autonomous
-Hamiltonian or continuation data `K = H_s dt`, and `γ` a continuous curve with
-`‖dX_H(γ(s))‖ ≤ a < 2π` for every `s`, where `dX_H(γ(s))` stands for `dX_{H_s}(γ(s))`. Along the
-time-independent cylinder `(s, t) ↦ γ(s)` the Sobolev realization
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space whose inner product is the metric
+$`\omega(\cdot, J \cdot)` of a constant compatible almost complex structure $`J` admitting a unitary
+frame, let $`H = H_s : V \to \mathbb{R}` be jointly $`C^2` Hamiltonians depending on
+$`s \in \mathbb{R}` alone, such as an autonomous Hamiltonian or continuation data $`K = H_s dt`, and
+$`\gamma` a continuous curve with $`\|dX_H(\gamma(s))\| \le a < 2\pi` for every $`s`, where
+$`dX_H(\gamma(s))` stands for $`dX_{H_s}(\gamma(s))`. Along the time-independent cylinder
+$`(s, t) \mapsto \gamma(s)` the Sobolev realization
 
-`D : W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)`, `D ξ = ∂s ξ + J (∂t ξ - dX_H(γ(s)) ξ)`
+$`D : W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)`,
+$`D \xi = \partial_s \xi + J (\partial_t \xi - dX_H(\gamma(s)) \xi)`
 
 of the linearized Floer operator commutes with the slice average, the projection onto the zero
-Fourier mode in `t`, and on the zero mode it is the Morse operator `M ζ = ζ' - J dX_H(γ) ζ`
-(`TauCeti/Geometry/Symplectic/Floer/TimeIndependent/Sobolev.lean`, where the kernels of `D` and
-`M` are identified). This file describes the range of `D`.
+Fourier mode in $`t`, and on the zero mode it is the Morse operator
+$`M \zeta = \zeta' - J \, dX_H(\gamma) \zeta`
+({module}`TauCeti.Geometry.Symplectic.Floer.TimeIndependent.Sobolev`, where the kernels of $`D` and
+$`M` are identified). This file describes the range of $`D`.
 
-* **`D` is onto the nonzero modes.** Every `y ∈ L²` whose slice average vanishes is `D x` for some
-  `x ∈ W^{1,2}` whose slice average vanishes
-  (`TauCeti.SymplecticForm.exists_floerSobolevOperator_eq_of_sliceAverageLp_eq_zero`).
-* **The range of `D` is read off on the zero mode.** Consequently `y` lies in the range of `D`
-  exactly when its slice average is the zero mode `(s, t) ↦ (M ζ)(s)` of an element of the range
-  of the Morse operator (`TauCeti.SymplecticForm.mem_range_floerSobolevOperator_iff`). In
-  particular the nonzero modes contribute nothing to the cokernel of `D`.
+* *$`D` is onto the nonzero modes.* Every $`y \in L^2` whose slice average vanishes is $`D x` for
+  some $`x \in W^{1,2}` whose slice average vanishes
+  ({forward}`TauCeti.SymplecticForm.exists_floerSobolevOperator_eq_of_sliceAverageLp_eq_zero`).
+* *The range of $`D` is read off on the zero mode.* Consequently $`y` lies in the range of $`D`
+  exactly when its slice average is the zero mode $`(s, t) \mapsto (M \zeta)(s)` of an element of
+  the range of the Morse operator
+  ({forward}`TauCeti.SymplecticForm.mem_range_floerSobolevOperator_iff`). In particular the nonzero
+  modes contribute nothing to the cokernel of $`D`.
 
-On the nonzero modes `D` is bounded below with a constant depending only on `2π - a`
-(`mul_sq_norm_le_mul_sq_norm_floerSobolevOperator_of_sliceAverageL_eq_zero` in the namespace
-`TauCeti.SymplecticForm`). Onto-ness comes from the method of continuity. Join `H_s` to the
-quadratic Hamiltonian `ε ‖y‖²` by the segment `(1 - τ) ε ‖y‖² + τ H_s`: for small `ε > 0` every
-member keeps `‖dX‖ ≤ max a (1 / 2) < 2π` along `γ`, so the restrictions of the operators to the
+On the nonzero modes $`D` is bounded below with a constant depending only on $`2\pi - a`
+({name (full := TauCeti.SymplecticForm.mul_sq_norm_le_mul_sq_norm_floerSobolevOperator_of_sliceAverageL_eq_zero)}`mul_sq_norm_le_mul_sq_norm_floerSobolevOperator_of_sliceAverageL_eq_zero`
+in the namespace {name}`TauCeti.SymplecticForm`). Onto-ness comes from the method of continuity.
+Join $`H_s` to the quadratic Hamiltonian $`\varepsilon \|y\|^2` by the segment
+$`(1 - \tau) \varepsilon \|y\|^2 + \tau H_s`: for small $`\varepsilon > 0` every member keeps
+$`\|dX\| \le \max(a, 1/2) < 2\pi` along $`\gamma`, so the restrictions of the operators to the
 nonzero modes form a continuous family bounded below with one constant along the segment. At
-`τ = 0` the coefficient `-2ε J` is constant and the constant orbit at `0` is nondegenerate, so the
-operator is invertible
-(`isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt_of_compatible` in the namespace
-`TauCeti.SymplecticForm`) and its restriction is onto. Hence every restriction is onto
-(`TauCeti.CylinderSobolev.exists_eq_of_sliceAverageLp_eq_zero_of_isPreconnected`).
+$`\tau = 0` the coefficient $`-2\varepsilon J` is constant and the constant orbit at $`0` is
+nondegenerate, so the operator is invertible
+({name (full := TauCeti.SymplecticForm.isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt_of_compatible)}`isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt_of_compatible`
+in the namespace {name}`TauCeti.SymplecticForm`) and its restriction is onto. Hence every
+restriction is onto
+({name}`TauCeti.CylinderSobolev.exists_eq_of_sliceAverageLp_eq_zero_of_isPreconnected`).
 
 ## References
 
-* A. Floer, *Witten's complex and infinite dimensional Morse theory*, J. Differential Geom.
-  **30** (1989), 207–221.
+* A. Floer, _Witten's complex and infinite dimensional Morse theory_, J. Differential Geom.
+  *30* (1989), 207–221.
 * D. Salamon and E. Zehnder, *Morse theory for periodic solutions of Hamiltonian systems and the
-  Maslov index*, Comm. Pure Appl. Math. **45** (1992), 1303–1360, on the linearized operator at
+  Maslov index*, Comm. Pure Appl. Math. *45* (1992), 1303–1360, on the linearized operator at
   time-independent solutions of a small Hamiltonian.
 -/
 
@@ -71,8 +80,9 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {J : AlmostComplexStructure V} {H : ℝ → V → ℝ} {γ : ℝ → V}
 
-/-- The linearized operator of the quadratic Hamiltonian `ε ‖y‖²` has the constant coefficient
-`-2ε J`, whatever the curve; when `ε ≠ 0` and `2 |ε| ‖J‖ < log 2` it is invertible. -/
+/-- The linearized operator of the quadratic Hamiltonian $`\varepsilon \|y\|^2` has the constant
+coefficient $`-2\varepsilon J`, whatever the curve; when $`\varepsilon \ne 0` and
+$`2 |\varepsilon| \|J\| < \log 2` it is invertible. -/
 private theorem isInvertible_floerSobolevOperator_const_mul_norm_sq
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
     [FiniteDimensional ℂ F] {Φ : F ≃L[ℝ] V} (hΦ : ∀ v, Φ (Complex.I • v) = J (Φ v))
@@ -110,8 +120,9 @@ private theorem isInvertible_floerSobolevOperator_const_mul_norm_sq
   rw [floerJetCoeff_const_eq, floerJetCoeff_const_eq]
   simp only [hX, ContinuousLinearMap.fderiv]
 
-/-- Along the segment `(1 - τ) ε ‖y‖² + τ G` of Hamiltonians, the derivative of the Hamiltonian
-vector field is the affine combination `(1 - τ) (-2ε J) + τ dX_G`. -/
+/-- Along the segment $`(1 - \tau) \varepsilon \|y\|^2 + \tau G` of Hamiltonians, the derivative of
+the Hamiltonian vector field is the affine combination
+$`(1 - \tau) (-2\varepsilon J) + \tau \, dX_G`. -/
 private theorem fderiv_hamiltonianVectorField_lineMap (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     {G : V → ℝ} (hG : ContDiff ℝ 2 G) (ε τ : ℝ) (y : V) :
     fderiv ℝ (ω.hamiltonianVectorField fun y ↦ (1 - τ) * (ε * ‖y‖ ^ 2) + τ * G y) y =
@@ -145,8 +156,8 @@ private theorem norm_fderiv_hamiltonianVectorField_lineMap_le (hg : ∀ v w, ω 
   rw [norm_smul, Real.norm_eq_abs]
   exact mul_le_mul_of_nonneg_left (haγ s) (abs_nonneg τ)
 
-/-- The Sobolev realizations of the linearized operators along `(s, t) ↦ γ(s)` for the segment
-`(1 - τ) ε ‖y‖² + τ H_s` of Hamiltonians depending on `s`. -/
+/-- The Sobolev realizations of the linearized operators along $`(s, t) \mapsto \gamma(s)` for the
+segment $`(1 - \tau) \varepsilon \|y\|^2 + \tau H_s` of Hamiltonians depending on $`s`. -/
 private noncomputable def segmentOperator (ω : SymplecticForm V) (J : AlmostComplexStructure V)
     (H : ℝ → V → ℝ) (γ : ℝ → V) (ε τ : ℝ) : H1 V →L[ℝ] Lp V 2 stripMeasure :=
   ω.floerSobolevOperator 2 (fun _ _ ↦ J.toLinearMap.toContinuousLinearMap) (fun _ _ ↦ 0)
@@ -184,8 +195,8 @@ private theorem segmentOperator_eq (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     map_smul]
   module
 
-/-- On the nonzero modes, every operator of the segment for `τ ∈ [0, 1]` is bounded below with
-constants independent of `τ`. -/
+/-- On the nonzero modes, every operator of the segment for $`\tau \in [0, 1]` is bounded below with
+constants independent of {lean}`τ`. -/
 private theorem mul_norm_le_mul_norm_segmentOperator (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hH : ContDiff ℝ 2 (Function.uncurry H)) (hγ : Continuous γ) {a : ℝ} (ha : a < 2 * π)
     (haγ : ∀ s, ‖fderiv ℝ (ω.hamiltonianVectorField (H s)) (γ s)‖ ≤ a) {ε : ℝ}
@@ -239,8 +250,8 @@ private theorem segmentOperator_sliceAverageL (ω : SymplecticForm V) (J : Almos
       sliceAverageLp (segmentOperator ω J H γ ε τ x) :=
   floerSobolevOperator_sliceAverageL ω J (fun s y ↦ (1 - τ) * (ε * ‖y‖ ^ 2) + τ * H s y) γ x
 
-/-- At `τ = 0` the segment operator is invertible and commutes with the slice average, so it maps
-the nonzero modes of `W^{1,2}` onto those of `L²`. -/
+/-- At $`\tau = 0` the segment operator is invertible and commutes with the slice average, so it
+maps the nonzero modes of $`W^{1,2}` onto those of $`L^2`. -/
 private theorem exists_segmentOperator_zero_eq (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) {F : Type*}
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] {Φ : F ≃L[ℝ] V}
     (hΦ : ∀ v, Φ (Complex.I • v) = J (Φ v)) (hΦω : ∀ v w, ω (Φ v) (Φ w) = (inner ℂ v w).im)
@@ -254,13 +265,15 @@ private theorem exists_segmentOperator_zero_eq (hg : ∀ v w, ω v (J w) = ⟪v,
   refine ⟨e.symm y, e.injective ?_, hDx⟩
   rw [map_zero, ← ContinuousLinearEquiv.coe_coe, he, segmentOperator_sliceAverageL, hDx, hy]
 
-/-- **The linearized operator is onto the nonzero modes.** Let the inner product of `V` be the
-metric `ω(·, J ·)` of a structure `J` with a unitary frame `Φ : F ≃ V` from a finite-dimensional
-complex inner product space (`Φ (i v) = J (Φ v)` and `ω (Φ v) (Φ w) = Im ⟪v, w⟫`), let `H_s` be
-jointly `C²` Hamiltonians depending on `s` and `γ` a continuous curve with
-`‖dX_{H_s}(γ(s))‖ ≤ a < 2π` for every `s`. Then every `y ∈ L²(ℝ × S¹, V)` whose slice average
-vanishes is `D x` for the Sobolev realization `D` of the linearized operator along `(s, t) ↦ γ(s)`
-and some `x ∈ W^{1,2}(ℝ × S¹, V)` whose slice average vanishes. -/
+/-- *The linearized operator is onto the nonzero modes.* Let the inner product of {lean}`V` be the
+metric $`\omega(\cdot, J \cdot)` of a structure {lean}`J` with a unitary frame $`\Phi : F \simeq V`
+from a finite-dimensional complex inner product space ($`\Phi(i v) = J(\Phi(v))` and
+$`\omega(\Phi(v), \Phi(w)) = \operatorname{Im} \langle v, w \rangle`), let $`H_s` be jointly $`C^2`
+Hamiltonians depending on $`s` and {lean}`γ` a continuous curve with
+$`\|dX_{H_s}(\gamma(s))\| \le a < 2\pi` for every $`s`. Then every
+$`y \in L^2(\mathbb{R} \times S^1, V)` whose slice average vanishes is $`D x` for the Sobolev
+realization $`D` of the linearized operator along $`(s, t) \mapsto \gamma(s)` and some
+$`x \in W^{1,2}(\mathbb{R} \times S^1, V)` whose slice average vanishes. -/
 theorem exists_floerSobolevOperator_eq_of_sliceAverageLp_eq_zero
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
     [FiniteDimensional ℂ F] {Φ : F ≃L[ℝ] V} (hΦ : ∀ v, Φ (Complex.I • v) = J (Φ v))
@@ -301,12 +314,13 @@ theorem exists_floerSobolevOperator_eq_of_sliceAverageLp_eq_zero
 
 variable {A : Lp (V →L[ℝ] V) ∞ (volume.restrict ((⊤ : TopologicalSpace.Opens ℝ) : Set ℝ))}
 
-/-- **The range of the linearized operator is read off on the zero mode.** Under the hypotheses of
-`TauCeti.SymplecticForm.exists_floerSobolevOperator_eq_of_sliceAverageLp_eq_zero`, let `A` be the
-`L∞` class of `s ↦ -J dX_{H_s}(γ(s))`. An element `y` of `L²(ℝ × S¹, V)` lies in the range of the
-Sobolev realization of the linearized operator along `(s, t) ↦ γ(s)` exactly when its slice average
-is the zero mode `(s, t) ↦ (M ζ)(s)` of the image of some `ζ ∈ W^{1,2}(ℝ, V)` under the Morse
-operator `M ζ = ζ' - J dX_{H_s}(γ) ζ`. -/
+/-- *The range of the linearized operator is read off on the zero mode.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_floerSobolevOperator_eq_of_sliceAverageLp_eq_zero`, let
+{lean}`A` be the $`L^\infty` class of $`s \mapsto -J \, dX_{H_s}(\gamma(s))`. An element {lean}`y`
+of $`L^2(\mathbb{R} \times S^1, V)` lies in the range of the Sobolev realization of the linearized
+operator along $`(s, t) \mapsto \gamma(s)` exactly when its slice average is the zero mode
+$`(s, t) \mapsto (M \zeta)(s)` of the image of some $`\zeta \in W^{1,2}(\mathbb{R}, V)` under the
+Morse operator $`M \zeta = \zeta' - J \, dX_{H_s}(\gamma) \zeta`. -/
 theorem mem_range_floerSobolevOperator_iff (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) {F : Type*}
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] {Φ : F ≃L[ℝ] V}
     (hΦ : ∀ v, Φ (Complex.I • v) = J (Φ v)) (hΦω : ∀ v w, ω (Φ v) (Φ w) = (inner ℂ v w).im)

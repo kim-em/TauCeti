@@ -9,50 +9,55 @@ public import TauCeti.Geometry.Symplectic.Floer.Compactness.WeaklyExact
 public import TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Bubble
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Translation
 import TauCeti.MeasureTheory.Integral.Bochner.PeriodicStrip
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of Floer cylinders in a closed weakly exact manifold
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M` that is weakly exact, its integral over
-every sphere vanishing (`TauCeti.IsWeaklyExact`), as for the symplectic form of a closed
-symplectically aspherical manifold. Let `H` be a Hamiltonian and `J_t` almost complex structures
-tamed by `ω`, both of period one in time. A Floer cylinder is a map `u : ℝ × ℝ → M` of period one
-in `t` solving `∂ₛu + J_t(u) (∂ₜu - X_{H_t}(u)) = 0`.
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M` that is weakly exact, its
+integral over every sphere vanishing ({name}`TauCeti.IsWeaklyExact`), as for the symplectic form of
+a closed symplectically aspherical manifold. Let $`H` be a Hamiltonian and $`J_t` almost complex
+structures tamed by $`\omega`, both of period one in time. A Floer cylinder is a map
+$`u : \mathbb{R} \times \mathbb{R} \to M` of period one in $`t` solving
+$`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0`.
 
 In general a sequence of Floer cylinders of bounded energy converges, along a subsequence, off a
 finite set of bubbling points, and every bubbling point carries a pseudoholomorphic plane, the
 bubble, holomorphic for the structure frozen there, of area at least a positive quantum and at most
-the finite mass lost there. This holds more generally for Floer data `K = K_s ds + K_t dt` and
-structures `J(s, t)` of period one in `t` that depend on `s` but are independent of it for `s ≤ a`
-and for `s ≥ b`, as for the continuation cylinders between two Hamiltonians (in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_translates_of_ends`). In a
-weakly exact manifold such a plane has area zero, below the quantum
-(`TauCeti.SmoothTwoForm.IsNondegenerate.nonpos_of_ofReal_le_lintegral_eval₂_of_isWeaklyExact`), so
-no sphere bubbles off. This file draws three consequences, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`.
+the finite mass lost there. This holds more generally for Floer data $`K = K_s ds + K_t dt` and
+structures $`J(s, t)` of period one in $`t` that depend on $`s` but are independent of it for
+$`s \le a` and for $`s \ge b`, as for the continuation cylinders between two Hamiltonians (in the
+namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_translates_of_ends)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_translates_of_ends`).
+In a weakly exact manifold such a plane has area zero, below the quantum
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.nonpos_of_ofReal_le_lintegral_eval₂_of_isWeaklyExact`),
+so no sphere bubbles off. This file draws three consequences, in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
-* **No energy concentration**
-  (`not_forall_eventually_le_setIntegral_ball_of_isWeaklyExact`). Along Floer cylinders of energy
-  at most `E₀`, energy `δ > 0` does not concentrate at any point: it is not the case that every
-  disc about the point eventually carries energy at least `δ`.
-* **Compactness without bubbling for Floer data independent of `s` near the ends**
-  (`exists_tendstoLocallyUniformly_comp_subseq_of_ends_of_isWeaklyExact`). A sequence of solutions
-  of energy at most `E₀` has a subsequence whose energy densities are bounded on compact sets and
-  which converges in `C¹` on compact sets, on the whole cylinder, to a `C¹` solution `v` of energy
-  at most `E₀`.
-* **Compactness of Floer cylinders**
-  (`exists_tendstoLocallyUniformly_comp_subseq_cylindrical_of_isWeaklyExact`). The same holds for
-  Floer cylinders, the case `a = b = 0` of the previous statement.
+* *No energy concentration*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.not_forall_eventually_le_setIntegral_ball_of_isWeaklyExact)}`not_forall_eventually_le_setIntegral_ball_of_isWeaklyExact`).
+  Along Floer cylinders of energy at most $`E_0`, energy $`\delta > 0` does not concentrate at any
+  point: it is not the case that every disc about the point eventually carries energy at least
+  $`\delta`.
+* *Compactness without bubbling for Floer data independent of $`s` near the ends*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformly_comp_subseq_of_ends_of_isWeaklyExact)}`exists_tendstoLocallyUniformly_comp_subseq_of_ends_of_isWeaklyExact`).
+  A sequence of solutions of energy at most $`E_0` has a subsequence whose energy densities are
+  bounded on compact sets and which converges in $`C^1` on compact sets, on the whole cylinder, to a
+  $`C^1` solution $`v` of energy at most $`E_0`.
+* *Compactness of Floer cylinders*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformly_comp_subseq_cylindrical_of_isWeaklyExact)}`exists_tendstoLocallyUniformly_comp_subseq_cylindrical_of_isWeaklyExact`).
+  The same holds for Floer cylinders, the case $`a = b = 0` of the previous statement.
 
-The energy may still escape along the ends `s → ±∞`, where the sequence breaks at periodic
+The energy may still escape along the ends $`s \to \pm\infty`, where the sequence breaks at periodic
 orbits; the breaking of Floer cylinders on a manifold is not treated here.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611 (Floer homology of symplectically aspherical manifolds, where no sphere bubbles occur).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off at the points where energy concentrates).
 -/
 
@@ -73,26 +78,28 @@ section OfEnds
 variable {Ks Kt : ℝ × ℝ → M → ℝ}
   {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
-/-- **Compactness in a closed weakly exact manifold for Floer data independent of `s` near the
-ends.** Let `ω` be a nondegenerate two-form on a closed manifold `M` that is weakly exact, its
-integral over every sphere vanishing (`TauCeti.IsWeaklyExact`). Let `K = K_s ds + K_t dt` have `C³`
-components and let `J(z, x)` be almost complex structures tamed by `ω` and `C²` in the charts of
-`M`, all of period one in `t` and independent of `s` for `s ≤ a` and for `s ≥ b`, as for a
-continuation homotopy, with every frozen structure `J(z, ·)` a smooth almost complex structure. Let
-`e : M → F` be an injective `C¹` map into a normed space, such as the Whitney embedding. Let
-`uₖ : ℝ × ℝ → M` be smooth solutions of the Floer equation `(du - X_K)^{0,1} = 0` for `J(z, u)`,
-of period one in `t`, with integrable Floer energy density over the strip `ℝ × [0, 1)` and Floer
-energy over it at most `E₀`. Then no bubbling occurs: there are a subsequence `φ` and a map `v` of
-period one in `t` such that, along `φ`,
+/-- *Compactness in a closed weakly exact manifold for Floer data independent of $`s` near the
+ends.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M` that is weakly
+exact, its integral over every sphere vanishing ({name}`TauCeti.IsWeaklyExact`). Let
+$`K = K_s ds + K_t dt` have $`C^3` components and let $`J(z, x)` be almost complex structures tamed
+by {lean}`ω` and $`C^2` in the charts of {lean}`M`, all of period one in $`t` and independent of
+$`s` for $`s \le a` and for $`s \ge b`, as for a continuation homotopy, with every frozen structure
+$`J(z, \cdot)` a smooth almost complex structure. Let $`e : M \to F` be an injective $`C^1` map into
+a normed space, such as the Whitney embedding. Let $`u_k : \mathbb{R} \times \mathbb{R} \to M` be
+smooth solutions of the Floer equation $`(du - X_K)^{0,1} = 0` for $`J(z, u)`, of period one in
+$`t`, with integrable Floer energy density over the strip $`\mathbb{R} \times [0, 1)` and Floer
+energy over it at most {lean}`E₀`. Then no bubbling occurs: there are a subsequence $`\varphi` and a
+map $`v` of period one in $`t` such that, along $`\varphi`,
 
 * the energy densities are uniformly bounded on every compact set;
-* `v` is `C¹`, and the solutions converge to `v` locally uniformly after applying `e`, and
-  pointwise in `M`;
-* the convergence holds in `C¹`: for every `α ∈ M`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ u_{φ n}` converge to the derivative of `extChartAt I α ∘ v` locally uniformly
-  on the open set of points at which `v` lies in the source of the chart at `α`;
-* `v` solves the Floer equation for `K` and `J`, with integrable energy density over the strip and
-  energy at most `E₀`. -/
+* $`v` is $`C^1`, and the solutions converge to $`v` locally uniformly after applying {lean}`e`, and
+  pointwise in {lean}`M`;
+* the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ u_{\varphi(n)}` converge to the
+  derivative of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of
+  points at which $`v` lies in the source of the chart at $`\alpha`;
+* $`v` solves the Floer equation for $`K` and {lean}`J`, with integrable energy density over the
+  strip and energy at most {lean}`E₀`. -/
 theorem exists_tendstoLocallyUniformly_comp_subseq_of_ends_of_isWeaklyExact
     (hω : ω.IsNondegenerate) (hW : IsWeaklyExact ω.val)
     (hKs : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry Ks))
@@ -151,8 +158,8 @@ section Cylindrical
 variable {H : ℝ → M → ℝ} {J : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- The energy of a Floer cylinder `u` of period one in `t` over the disc of radius `1` about any
-point is at most twice its energy over the strip `ℝ × [0, 1)`. -/
+/-- The energy of a Floer cylinder {lean}`u` of period one in $`t` over the disc of radius $`1`
+about any point is at most twice its energy over the strip $`\mathbb{R} \times [0, 1)`. -/
 private theorem setLIntegral_ball_floerEnergyDensity_le (hω : ω.IsNondegenerate)
     (hHper : Periodic H 1) (hJt : ∀ t x, (hω.symplecticFormAt x).Tames (J t x))
     {u : ℝ × ℝ → M} (hper : ∀ s t, u (s, t + 1) = u (s, t))
@@ -184,16 +191,17 @@ private theorem setLIntegral_ball_floerEnergyDensity_le (hω : ω.IsNondegenerat
     ← Measure.volume_eq_prod] at h2
   linarith
 
-/-- **No energy concentration along Floer cylinders in a closed weakly exact manifold.** Let `ω` be
-a nondegenerate two-form on a closed manifold `M` that is weakly exact, let `H` be a `C²`
-Hamiltonian of period one in time, and let `J_t(x)` be structures on the tangent spaces of `M`,
-tamed by `ω` and `C¹` read in the chart at every point of `M`, with every frozen structure `J_t` a
-smooth almost complex structure. Let `e : M → F` be an injective `C¹` map into a normed space, such
-as the Whitney embedding. Let `uₖ : ℝ × ℝ → M` be smooth solutions of the Floer equation
-`∂ₛu + J_t(u) (∂ₜu - X_{H_t}(u)) = 0`, of period one in `t`, with integrable Floer energy density
-over the strip `ℝ × [0, 1)` and Floer energy over it at most `E₀`. Then energy `δ > 0` does not
-concentrate at any point `z₀`: it is not the case that every disc about `z₀` eventually carries
-energy at least `δ`. -/
+/-- *No energy concentration along Floer cylinders in a closed weakly exact manifold.* Let {lean}`ω`
+be a nondegenerate two-form on a closed manifold {lean}`M` that is weakly exact, let {lean}`H` be a
+$`C^2` Hamiltonian of period one in time, and let $`J_t(x)` be structures on the tangent spaces of
+{lean}`M`, tamed by {lean}`ω` and $`C^1` read in the chart at every point of {lean}`M`, with every
+frozen structure $`J_t` a smooth almost complex structure. Let $`e : M \to F` be an injective $`C^1`
+map into a normed space, such as the Whitney embedding. Let
+$`u_k : \mathbb{R} \times \mathbb{R} \to M` be smooth solutions of the Floer equation
+$`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0`, of period one in $`t`, with integrable
+Floer energy density over the strip $`\mathbb{R} \times [0, 1)` and Floer energy over it at most
+{lean}`E₀`. Then energy $`\delta > 0` does not concentrate at any point {lean}`z₀`: it is not the
+case that every disc about {lean}`z₀` eventually carries energy at least {lean}`δ`. -/
 theorem not_forall_eventually_le_setIntegral_ball_of_isWeaklyExact (hω : ω.IsNondegenerate)
     (hW : IsWeaklyExact ω.val) (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 2 (uncurry H))
     (hHper : Periodic H 1)
@@ -229,25 +237,27 @@ theorem not_forall_eventually_le_setIntegral_ball_of_isWeaklyExact (hω : ω.IsN
   exact (hκ z₀).not_ge (hω.nonpos_of_ofReal_le_lintegral_eval₂_of_isWeaklyExact hW (hJt z₀.2)
     (hJ₀ z₀.2) (hw.of_le (by simp)) hwhol hAfin.ne hκw)
 
-/-- **Compactness of Floer cylinders in a closed weakly exact manifold.** Let `ω` be a
-nondegenerate two-form on a closed manifold `M` that is weakly exact, its integral over every
-sphere vanishing (`TauCeti.IsWeaklyExact`). Let `H` be a `C³` Hamiltonian of period one in time,
-and let `J_t(x)` be almost complex structures on the tangent spaces of `M`, of period one in `t`,
-tamed by `ω` and `C²` in the charts of `M`, with every frozen structure `J_t` a smooth almost
-complex structure. Let `e : M → F` be an injective `C¹` map into a normed space, such as the
-Whitney embedding. Let `uₖ : ℝ × ℝ → M` be smooth solutions of the Floer equation
-`∂ₛu + J_t(u) (∂ₜu - X_{H_t}(u)) = 0`, of period one in `t`, with integrable Floer energy density
-over the strip `ℝ × [0, 1)` and Floer energy over it at most `E₀`. Then no bubbling occurs: there
-are a subsequence `φ` and a map `v` of period one in `t` such that, along `φ`,
+/-- *Compactness of Floer cylinders in a closed weakly exact manifold.* Let {lean}`ω` be a
+nondegenerate two-form on a closed manifold {lean}`M` that is weakly exact, its integral over every
+sphere vanishing ({name}`TauCeti.IsWeaklyExact`). Let {lean}`H` be a $`C^3` Hamiltonian of period
+one in time, and let $`J_t(x)` be almost complex structures on the tangent spaces of {lean}`M`, of
+period one in $`t`, tamed by {lean}`ω` and $`C^2` in the charts of {lean}`M`, with every frozen
+structure $`J_t` a smooth almost complex structure. Let $`e : M \to F` be an injective $`C^1` map
+into a normed space, such as the Whitney embedding. Let $`u_k : \mathbb{R} \times \mathbb{R} \to M`
+be smooth solutions of the Floer equation $`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0`,
+of period one in $`t`, with integrable Floer energy density over the strip
+$`\mathbb{R} \times [0, 1)` and Floer energy over it at most {lean}`E₀`. Then no bubbling occurs:
+there are a subsequence $`\varphi` and a map $`v` of period one in $`t` such that, along $`\varphi`,
 
 * the energy densities are uniformly bounded on every compact set;
-* `v` is `C¹`, and the solutions converge to `v` locally uniformly after applying `e`, and
-  pointwise in `M`;
-* the convergence holds in `C¹`: for every `α ∈ M`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ u_{φ n}` converge to the derivative of `extChartAt I α ∘ v` locally uniformly
-  on the open set of points at which `v` lies in the source of the chart at `α`;
-* `v` solves the Floer equation, with integrable energy density over the strip and energy at most
-  `E₀`. -/
+* $`v` is $`C^1`, and the solutions converge to $`v` locally uniformly after applying {lean}`e`, and
+  pointwise in {lean}`M`;
+* the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ u_{\varphi(n)}` converge to the
+  derivative of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of
+  points at which $`v` lies in the source of the chart at $`\alpha`;
+* $`v` solves the Floer equation, with integrable energy density over the strip and energy at most
+  {lean}`E₀`. -/
 theorem exists_tendstoLocallyUniformly_comp_subseq_cylindrical_of_isWeaklyExact
     (hω : ω.IsNondegenerate) (hW : IsWeaklyExact ω.val)
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H)) (hHper : Periodic H 1)

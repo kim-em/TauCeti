@@ -8,27 +8,32 @@ module
 public import TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.RadialAction
 public import Mathlib.Analysis.Calculus.Deriv.Abs
 public import Mathlib.Analysis.Calculus.Deriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed Kepler frequencies in action variables
 
-The energy of an attractive Kepler orbit, expressed in its radial action `I_r` and signed
-angular action `I_θ = ℓ`, is `H = -m κ² / (2 (I_r + |I_θ|)²)`. This file differentiates that
-function on the two components `I_θ ≠ 0`. Its radial derivative is
-`Ω_r = m κ² / (I_r + |I_θ|)³`, and its angular derivative is `sign(I_θ) Ω_r`.
-In particular the frequencies have equal magnitudes, with signed resonance `1 : ±1`.
+The energy of an attractive Kepler orbit, expressed in its radial action $`I_r` and signed angular
+action $`I_{\theta} = \mathcal{l}`, is $`H = -m \kappa^2 / (2 (I_r + |I_{\theta}|)^2)`. This file
+differentiates that function on the two components $`I_{\theta} \ne 0`. Its radial derivative is
+$`\Omega_r = m \kappa^2 / (I_r + |I_{\theta}|)^3`, and its angular derivative is
+$`\operatorname{sign}(I_{\theta}) \Omega_r`. In particular the frequencies have equal magnitudes,
+with signed resonance $`1 : \pm1`.
 
-The comparison with `radialAction` uses the evaluated Kepler quadrature, rather than a new
-choice of action. The derivatives also agree with `2π / radialPeriod` and
-`2 * apsidalAngle / radialPeriod`; the latter includes both halves of the radial oscillation.
-The frequency statements concern derivatives of this energy function;
-they do not construct action-angle charts on the original phase space.
+The comparison with {forward_lean (ns := TauCeti)}`radialAction` uses the evaluated Kepler
+quadrature, rather than a new choice of action. The derivatives also agree with
+$`2\pi / \operatorname{radialPeriod}` and
+{forward_lean (ns := TauCeti)}`2 * apsidalAngle / radialPeriod`; the latter includes both halves of
+the radial oscillation. The frequency statements concern derivatives of this energy function; they
+do not construct action-angle charts on the original phase space.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition, Springer,
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition, Springer,
   1989, Sections 8 and 50.
-* H. Goldstein, C. Poole, J. Safko, *Classical Mechanics*, third edition, Addison-Wesley,
+* H. Goldstein, C. Poole, J. Safko, _Classical Mechanics_, third edition, Addison-Wesley,
   2002, Section 10.8.
 -/
 
@@ -39,9 +44,9 @@ open scoped ContDiff
 
 namespace TauCeti
 
-/-- The Kepler energy as a function of the radial action and the **signed** angular action.
-Its physical action domain has `0 ≤ I.1` and `I.2 ≠ 0`; the formula extends wherever
-`I.1 + |I.2| ≠ 0`. -/
+/-- The Kepler energy as a function of the radial action and the *signed* angular action.
+Its physical action domain has {lean}`0 ≤ I.1` and {lean}`I.2 ≠ 0`; the formula extends wherever
+{lean}`I.1 + |I.2| ≠ 0`. -/
 def keplerActionHamiltonian (m κ : ℝ) (I : ℝ × ℝ) : ℝ :=
   -(m * κ ^ 2) / (2 * (I.1 + |I.2|) ^ 2)
 
@@ -57,7 +62,8 @@ theorem contDiffAt_keplerActionHamiltonian (m κ : ℝ) {I : ℝ × ℝ} {k : �
     (contDiffAt_const.mul ((contDiffAt_fst.add (contDiffAt_snd.abs hℓ)).pow 2))
     (mul_ne_zero two_ne_zero (pow_ne_zero 2 hI)) using 1
 
-/-- The radial action derivative is `m κ² / (I_r + |ℓ|)³`, including when `ℓ = 0`. -/
+/-- The radial action derivative is $`m \kappa^2 / (I_r + |\mathcal{l}|)^3`, including when
+$`\mathcal{l} = 0`. -/
 theorem hasDerivAt_keplerActionHamiltonian_fst (m κ ℓ : ℝ) {J : ℝ}
     (hJ : J + |ℓ| ≠ 0) :
     HasDerivAt (fun r ↦ keplerActionHamiltonian m κ (r, ℓ))
@@ -87,7 +93,8 @@ theorem hasFDerivAt_keplerActionHamiltonian (m κ : ℝ) {I : ℝ × ℝ}
   convert! hs.comp_hasFDerivAt I
     ((hasFDerivAt_fst).fun_add ((hasFDerivAt_snd).abs hℓ)) using 1
 
-/-- The angular action derivative is `sign(ℓ)` times the radial frequency formula. -/
+/-- The angular action derivative is $`\operatorname{sign}(\mathcal{l})` times the radial frequency
+formula. -/
 theorem hasDerivAt_keplerActionHamiltonian_snd (m κ J : ℝ) {ℓ : ℝ}
     (hℓ : ℓ ≠ 0) (hJ : J + |ℓ| ≠ 0) :
     HasDerivAt (fun l ↦ keplerActionHamiltonian m κ (J, l))
@@ -104,14 +111,14 @@ theorem deriv_keplerActionHamiltonian_fst_pos {m κ J ℓ : ℝ}
   rw [(hasDerivAt_keplerActionHamiltonian_fst m κ ℓ hJ.ne').deriv]
   positivity
 
-/-- **The radial frequency of the circular Kepler orbit.** For `ℓ ≠ 0`, the derivative of the
-Kepler energy `H = -m κ² / (2 (I_r + |ℓ|)²)` in the radial action at the circular orbit `I_r = 0`
-is `Ω_r = m κ² / |ℓ|³`. -/
+/-- *The radial frequency of the circular Kepler orbit.* For $`\mathcal{l} \ne 0`, the derivative of
+the Kepler energy $`H = -m \kappa^2 / (2 (I_r + |\mathcal{l}|)^2)` in the radial action at the
+circular orbit $`I_r = 0` is $`\Omega_r = m \kappa^2 / |\mathcal{l}|^3`. -/
 theorem deriv_keplerActionHamiltonian_fst_zero (m κ : ℝ) {ℓ : ℝ} (hℓ : ℓ ≠ 0) :
     deriv (fun r ↦ keplerActionHamiltonian m κ (r, ℓ)) 0 = m * κ ^ 2 / |ℓ| ^ 3 := by
   rw [(hasDerivAt_keplerActionHamiltonian_fst m κ ℓ (by simpa using hℓ)).deriv, zero_add]
 
-/-- The signed Kepler resonance: `Ω_θ = sign(ℓ) Ω_r`. -/
+/-- The signed Kepler resonance: $`\Omega_{\theta} = \operatorname{sign}(\mathcal{l}) \Omega_r`. -/
 theorem deriv_keplerActionHamiltonian_snd_eq_sign_mul (m κ J : ℝ) {ℓ : ℝ}
     (hℓ : ℓ ≠ 0) (hJ : J + |ℓ| ≠ 0) :
     deriv (fun l ↦ keplerActionHamiltonian m κ (J, l)) ℓ =
@@ -130,8 +137,8 @@ theorem abs_deriv_keplerActionHamiltonian_snd (m κ J : ℝ) {ℓ : ℝ}
   · simp [sign_neg h]
   · simp [sign_pos h]
 
-/-- The radial action frequency agrees with the angular frequency `2π / T_r` of the
-radial oscillation, where `T_r` is the actual Kepler period quadrature. -/
+/-- The radial action frequency agrees with the angular frequency $`2\pi / T_r` of the
+radial oscillation, where $`T_r` is the actual Kepler period quadrature. -/
 theorem deriv_keplerActionHamiltonian_fst_eq_div_radialPeriod {m κ ℓ E r₁ r₂ : ℝ}
     (hm : 0 < m) (hℓ : ℓ ≠ 0) (h₁ : 0 < r₁) (hlt : r₁ < r₂)
     (hr₁ : 2 * m * (E + κ / r₁) = ℓ ^ 2 / r₁ ^ 2)
@@ -160,7 +167,7 @@ theorem deriv_keplerActionHamiltonian_fst_eq_div_radialPeriod {m κ ℓ E r₁ r
   norm_num [rpow_natCast]
 
 /-- The signed angular action frequency is the total polar angle swept in one radial
-period divided by that period. `apsidalAngle` describes only half of the oscillation. -/
+period divided by that period. {name}`apsidalAngle` describes only half of the oscillation. -/
 theorem deriv_keplerActionHamiltonian_snd_eq_div_radialPeriod {m κ ℓ E r₁ r₂ : ℝ}
     (hm : 0 < m) (hℓ : ℓ ≠ 0) (h₁ : 0 < r₁) (hlt : r₁ < r₂)
     (hr₁ : 2 * m * (E + κ / r₁) = ℓ ^ 2 / r₁ ^ 2)

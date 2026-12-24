@@ -9,51 +9,58 @@ public import Mathlib.Topology.DiscreteSubset
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Line
 import TauCeti.Analysis.Calculus.ContDiff.Prod
 import TauCeti.Analysis.Complex.CauchyRiemann.UniqueContinuation.StdComplexLine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unique continuation for the coordinate Floer equation
 
-Let `F` be a normed space, `J : (ℝ × ℝ) × F → (F →L[ℝ] F)` a field of endomorphisms and
-`X : (ℝ × ℝ) × F → (ℝ × ℝ →L[ℝ] F)` a one-form. This file proves unique continuation for `C¹`
-solutions `v : ℝ × ℝ → F` of the coordinate Floer equation
+Let $`F` be a normed space, $`J`, a map from $`(\mathbb{R} \times \mathbb{R}) \times F` to the
+continuous $`\mathbb{R}`-linear maps from $`F` to $`F`, a field of endomorphisms and $`X`, a map
+from $`(\mathbb{R} \times \mathbb{R}) \times F` to the continuous $`\mathbb{R}`-linear maps from
+$`\mathbb{R} \times \mathbb{R}` to $`F`, a one-form. This file proves unique continuation for $`C^1`
+solutions $`v : \mathbb{R} \times \mathbb{R} \to F` of the coordinate Floer equation
 
-`∂ₜv - X(z, v) i = J(z, v) (∂ₛv - X(z, v) 1)`,
+$`\partial_t v - X(z, v)(i) = J(z, v)(\partial_s v - X(z, v)(1))`,
 
-the form taken by the Floer equation `(du - X_K)^{0,1} = 0` in a chart of a manifold (in the
-namespace `TauCeti.SmoothTwoForm`,
-`isComplexLinearMap_perturbedMFDeriv_iff_fderiv_extChartAt_comp_stdComplexLineImag_sub`), with `X`
-the Hamiltonian one-form read in the chart. That one-form is not the Hamiltonian one-form of a
-constant symplectic form, so the vector-space theorems for `TauCeti.SymplecticForm.floerOperator`
-(`TauCeti.SymplecticForm.eqOn_of_floerOperator_eq_zero_of_eqOn`) do not apply to it. Here `X` and
-`J` are arbitrary `C¹` data; the equation is the coordinate form used in the compactness theory
-(`TauCeti.Geometry.Symplectic.Floer.Compactness.Basic`):
+the form taken by the Floer equation $`(du - X_K)^{0,1} = 0` in a chart of a manifold (in the
+namespace {name (scope := "TauCeti.Geometry.Manifold.TwoForm.Basic")}`TauCeti.SmoothTwoForm`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Chart") (full := TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_iff_fderiv_extChartAt_comp_stdComplexLineImag_sub)}`isComplexLinearMap_perturbedMFDeriv_iff_fderiv_extChartAt_comp_stdComplexLineImag_sub`),
+with $`X` the Hamiltonian one-form read in the chart. That one-form is not the Hamiltonian one-form
+of a constant symplectic form, so the vector-space theorems for
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Linearization.Basic")}`TauCeti.SymplecticForm.floerOperator`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.UniqueContinuation")}`TauCeti.SymplecticForm.eqOn_of_floerOperator_eq_zero_of_eqOn`)
+do not apply to it. Here $`X` and $`J` are arbitrary $`C^1` data; the equation is the coordinate
+form used in the compactness theory
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.Compactness.Basic`):
 
-* the difference `w = u - v` of two solutions satisfies the Cauchy–Riemann inequality
-  `‖∂ₛw + J(z, u z) ∂ₜw‖ ≤ M ‖w‖` near every coincidence point
-  (`TauCeti.Floer.exists_eventually_norm_le_of_fderiv_stdComplexLineImag_sub`), by the local
-  Lipschitz bounds of `J` and `X`;
-* so, by `TauCeti.eqOn_zero_of_contDiffOn_of_eqOn_zero_of_norm_fderiv_le`, two solutions on a
+* the difference $`w = u - v` of two solutions satisfies the Cauchy–Riemann inequality
+  $`\|\partial_s w + J(z, u(z))\, \partial_t w\| \le M \|w\|` near every coincidence point
+  ({forward}`TauCeti.Floer.exists_eventually_norm_le_of_fderiv_stdComplexLineImag_sub`), by the
+  local Lipschitz bounds of $`J` and $`X`;
+* so, by {name}`TauCeti.eqOn_zero_of_contDiffOn_of_eqOn_zero_of_norm_fderiv_le`, two solutions on a
   connected open set which agree on a nonempty open subset agree everywhere
-  (`TauCeti.Floer.eqOn_of_fderiv_stdComplexLineImag_sub_of_eqOn`), and by
-  `TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_contDiffOn_of_norm_fderiv_le` two solutions
+  ({forward}`TauCeti.Floer.eqOn_of_fderiv_stdComplexLineImag_sub_of_eqOn`), and by
+  {name}`TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_contDiffOn_of_norm_fderiv_le` two solutions
   which differ somewhere agree only on a discrete set
-  (`TauCeti.Floer.setOf_ne_mem_codiscreteWithin_of_fderiv_stdComplexLineImag_sub`).
+  ({forward}`TauCeti.Floer.setOf_ne_mem_codiscreteWithin_of_fderiv_stdComplexLineImag_sub`).
 
-Only the structure `J(z, u z)` along the first solution has to square to `-1`, and the regularity
+Only the structure $`J(z, u(z))` along the first solution has to square to $`-1`, and the regularity
 of the data is only used along the graph of the first solution. The manifold versions are in
-`TauCeti.Geometry.Symplectic.Floer.UniqueContinuation.Manifold`.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.UniqueContinuation.Manifold`.
 
 ## Main results
 
-* `TauCeti.Floer.exists_eventually_norm_le_of_fderiv_stdComplexLineImag_sub`: the Cauchy–Riemann
-  inequality for the difference of two solutions of the coordinate Floer equation.
-* `TauCeti.Floer.eqOn_of_fderiv_stdComplexLineImag_sub_of_eqOn`,
-  `TauCeti.Floer.setOf_ne_mem_codiscreteWithin_of_fderiv_stdComplexLineImag_sub`: unique
+* {forward}`TauCeti.Floer.exists_eventually_norm_le_of_fderiv_stdComplexLineImag_sub`: the
+  Cauchy–Riemann inequality for the difference of two solutions of the coordinate Floer equation.
+* {forward}`TauCeti.Floer.eqOn_of_fderiv_stdComplexLineImag_sub_of_eqOn`,
+  {forward}`TauCeti.Floer.setOf_ne_mem_codiscreteWithin_of_fderiv_stdComplexLineImag_sub`: unique
   continuation and isolated coincidences for the coordinate Floer equation.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 2.3 (unique continuation) and Section 8.1 (the inhomogeneous equation).
 -/
 
@@ -67,11 +74,13 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {J : (ℝ × ℝ) × F → F →L[ℝ] F} {X : (ℝ × ℝ) × F → ℝ × ℝ →L[ℝ] F} {u v : ℝ × ℝ → F}
   {Ω : Set (ℝ × ℝ)}
 
-/-- **The difference of two solutions of the coordinate Floer equation obeys a Cauchy–Riemann
-inequality.** Let `u` and `v` be `C¹` solutions of `∂ₜu - X(z, u) i = J(z, u) (∂ₛu - X(z, u) 1)` on
-an open set `Ω ⊆ ℝ × ℝ`, with a coincidence `u z₀ = v z₀` at `z₀ ∈ Ω`, let `J` and `X` be `C¹` at
-`(z₀, u z₀)`, and let `J(z, u z)² = -1` on `Ω`. Near `z₀`, the difference `w = u - v` satisfies
-`‖∂ₛw + J(z, u z) ∂ₜw‖ ≤ M ‖w‖` for some constant `M`. -/
+/-- *The difference of two solutions of the coordinate Floer equation obeys a Cauchy–Riemann
+inequality.* Let {lean}`u` and {lean}`v` be $`C^1` solutions of
+$`\partial_t u - X(z, u)(i) = J(z, u)(\partial_s u - X(z, u)(1))` on an open set
+$`\Omega \subseteq \mathbb{R} \times \mathbb{R}`, with a coincidence {lean}`u z₀ = v z₀` at
+$`z_0 \in \Omega`, let {lean}`J` and {lean}`X` be $`C^1` at {lean}`(z₀, u z₀)`, and let
+$`J(z, u z)^2 = -1` on {lean}`Ω`. Near {lean}`z₀`, the difference $`w = u - v` satisfies
+$`\|\partial_s w + J(z, u(z))\, \partial_t w\| \le M \|w\|` for some constant $`M`. -/
 theorem exists_eventually_norm_le_of_fderiv_stdComplexLineImag_sub (hΩ : IsOpen Ω)
     {z₀ : ℝ × ℝ} (hz₀ : z₀ ∈ Ω) (hJ : ContDiffAt ℝ 1 J (z₀, u z₀))
     (hX : ContDiffAt ℝ 1 X (z₀, u z₀))
@@ -140,10 +149,11 @@ theorem exists_eventually_norm_le_of_fderiv_stdComplexLineImag_sub (hΩ : IsOpen
 
 variable [FiniteDimensional ℝ F]
 
-/-- **Unique continuation for the coordinate Floer equation.** Let `J` and `X` be `C¹` near the
-graph of `u` over a connected open set `Ω ⊆ ℝ × ℝ`, with `J(z, u z)² = -1` on `Ω`. Two `C¹`
-solutions `u`, `v` of `∂ₜu - X(z, u) i = J(z, u) (∂ₛu - X(z, u) 1)` on `Ω` that agree on a
-nonempty open subset of `Ω` agree on `Ω`. -/
+/-- *Unique continuation for the coordinate Floer equation.* Let {lean}`J` and {lean}`X` be $`C^1`
+near the graph of {lean}`u` over a connected open set
+$`\Omega \subseteq \mathbb{R} \times \mathbb{R}`, with $`J(z, u z)^2 = -1` on {lean}`Ω`. Two $`C^1`
+solutions {lean}`u`, {lean}`v` of $`\partial_t u - X(z, u)(i) = J(z, u)(\partial_s u - X(z, u)(1))`
+on {lean}`Ω` that agree on a nonempty open subset of {lean}`Ω` agree on {lean}`Ω`. -/
 theorem eqOn_of_fderiv_stdComplexLineImag_sub_of_eqOn (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω)
     (hJ : ∀ z ∈ Ω, ContDiffAt ℝ 1 J (z, u z))
     (hJJ : ∀ z ∈ Ω, J (z, u z) ∘L J (z, u z) = -ContinuousLinearMap.id ℝ F)
@@ -163,10 +173,12 @@ theorem eqOn_of_fderiv_stdComplexLineImag_sub_of_eqOn (hΩ : IsOpen Ω) (hΩc : 
       fun z hz ↦ sub_eq_zero.2 (h₀ hz)
   exact fun z hz ↦ sub_eq_zero.1 (h hz)
 
-/-- **Isolated coincidences for the coordinate Floer equation.** Let `J` and `X` be `C¹` near the
-graph of `u` over a connected open set `Ω ⊆ ℝ × ℝ`, with `J(z, u z)² = -1` on `Ω`. If two `C¹`
-solutions `u`, `v` of `∂ₜu - X(z, u) i = J(z, u) (∂ₛu - X(z, u) 1)` on `Ω` differ somewhere in
-`Ω`, the points of `Ω` where they agree form a discrete subset of `Ω`. -/
+/-- *Isolated coincidences for the coordinate Floer equation.* Let {lean}`J` and {lean}`X` be $`C^1`
+near the graph of {lean}`u` over a connected open set
+$`\Omega \subseteq \mathbb{R} \times \mathbb{R}`, with $`J(z, u z)^2 = -1` on {lean}`Ω`. If two
+$`C^1` solutions {lean}`u`, {lean}`v` of
+$`\partial_t u - X(z, u)(i) = J(z, u)(\partial_s u - X(z, u)(1))` on {lean}`Ω` differ somewhere in
+{lean}`Ω`, the points of {lean}`Ω` where they agree form a discrete subset of {lean}`Ω`. -/
 theorem setOf_ne_mem_codiscreteWithin_of_fderiv_stdComplexLineImag_sub (hΩ : IsOpen Ω)
     (hΩc : IsPreconnected Ω) (hJ : ∀ z ∈ Ω, ContDiffAt ℝ 1 J (z, u z))
     (hJJ : ∀ z ∈ Ω, J (z, u z) ∘L J (z, u z) = -ContinuousLinearMap.id ℝ F)

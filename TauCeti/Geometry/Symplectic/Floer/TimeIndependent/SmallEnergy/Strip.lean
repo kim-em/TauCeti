@@ -14,56 +14,68 @@ import TauCeti.Analysis.Calculus.TangentCone.Basic
 import TauCeti.Analysis.Normed.Operator.Prod
 import TauCeti.Geometry.Symplectic.Floer.Compactness.Basic
 import TauCeti.Geometry.Symplectic.Floer.StripAction.Isotropic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer strips of small energy for small Hamiltonians are time-independent
 
-Let `(V, ω)` be a symplectic vector space whose inner product is the metric `ω(·, J ·)` of a
-constant compatible almost complex structure `J`, let `L ⊆ V` be an isotropic subspace, for
-instance a Lagrangian one, and let `H : V → ℝ` be an autonomous `C³` Hamiltonian whose gradient
-is tangent to `L` along `L`. Let `K ⊆ V` be compact. For `ε ∈ ℝ` consider the Floer strips of
-`ε H` with boundary on `L`: maps `u : ℝ × ℝ → V` solving `∂s u + J (∂t u - ε X_H(u)) = 0` on the
-strip `ℝ × [0, 1]`, with `u(s, 0), u(s, 1) ∈ L` and image of the strip in `K`. In the cotangent
-model `V × V` with the zero section `L = V × {0}` and `H(q, p) = h(q)` these are the strips counted
-by the Floer differential of the zero section and the graph of `-ε dh`.
+Let $`(V, \omega)` be a symplectic vector space whose inner product is the metric
+$`\omega(\cdot, J \cdot)` of a constant compatible almost complex structure $`J`, let
+$`L \subseteq V` be an isotropic subspace, for instance a Lagrangian one, and let
+$`H : V \to \mathbb{R}` be an autonomous $`C^3` Hamiltonian whose gradient is tangent to $`L` along
+$`L`. Let $`K \subseteq V` be compact. For $`\varepsilon \in \mathbb{R}` consider the Floer strips
+of $`\varepsilon H` with boundary on $`L`: maps $`u : \mathbb{R} \times \mathbb{R} \to V` solving
+$`\partial s u + J (\partial t u - \varepsilon X_H(u)) = 0` on the strip
+$`\mathbb{R} \times [0, 1]`, with $`u(s, 0), u(s, 1) \in L` and image of the strip in $`K`. In the
+cotangent model $`V \times V` with the zero section $`L = V \times \{0\}` and $`H(q, p) = h(q)`
+these are the strips counted by the Floer differential of the zero section and the graph of
+$`-\varepsilon dh`.
 
-**The a priori bound.** There are `δ > 0` and `M` such that every such strip whose Floer energy
-over `ℝ × [0, 1]` is at most `δ` satisfies `‖du‖ ≤ M` on the strip, for every `ε ∈ [-1, 1]`
-(`exists_pos_forall_norm_fderiv_le_of_setLIntegral_floerEnergyDensity_le_of_isIsotropic`). On the
-strip the Floer energy density is `‖∂s u‖²`. Near the lower edge the boundary mean-value inequality
-for Floer half-discs
-(`TauCeti.Floer.exists_pos_forall_pi_mul_sq_mul_norm_fderivWithin_one_sq_le_of_small_energy`)
-bounds `∂s u` on half-discs of a fixed radius `r₀`, chosen so that their area `π r₀²` is small; the
-same half-discs, lifted off the edge, cover the lower half of the strip. The strip turned upside
-down, `(s, t) ↦ u(-s, 1 - t)`, is a strip of `-ε H` with the same energy, which treats the upper
-half. Finally `∂t u = J ∂s u + ε X_H(u)` is bounded on `K`.
+*The a priori bound.* There are $`\delta > 0` and $`M` such that every such strip whose Floer energy
+over $`\mathbb{R} \times [0, 1]` is at most $`\delta` satisfies $`\|du\| \le M` on the strip, for
+every $`\varepsilon \in [-1, 1]`
+({forward (full := TauCeti.SymplecticForm.exists_pos_forall_norm_fderiv_le_of_setLIntegral_floerEnergyDensity_le_of_isIsotropic)}`exists_pos_forall_norm_fderiv_le_of_setLIntegral_floerEnergyDensity_le_of_isIsotropic`).
+On the strip the Floer energy density is $`\|\partial s u\|^2`. Near the lower edge the boundary
+mean-value inequality for Floer half-discs
+({name}`TauCeti.Floer.exists_pos_forall_pi_mul_sq_mul_norm_fderivWithin_one_sq_le_of_small_energy`)
+bounds $`\partial s u` on half-discs of a fixed radius $`r_0`, chosen so that their area
+$`\pi r_0^2` is small; the same half-discs, lifted off the edge, cover the lower half of the strip.
+The strip turned upside down, $`(s, t) \mapsto u(-s, 1 - t)`, is a strip of $`-\varepsilon H` with
+the same energy, which treats the upper half. Finally
+$`\partial t u = J \partial s u + \varepsilon X_H(u)` is bounded on $`K`.
 
-**Time independence.** If moreover `‖dX_H‖ ≤ a` and `‖d²X_H‖ ≤ c` everywhere, there are `ε₀ > 0`
-and `δ > 0` such that for `|ε| ≤ ε₀` every such strip of energy at most `δ` is independent of `t`
-on the strip, and `γ(s) = u(s, 0)` is an upward gradient line of `ε H` in `L`
-(`exists_pos_forall_eqOn_comp_fst_of_setLIntegral_floerEnergyDensity_le_of_isIsotropic`).
-The bound `M` does not depend on `ε`, so the smallness condition `|ε| c M < 2 (π - |ε| a)²` of
-`TauCeti.SymplecticForm.eqOn_comp_fst_of_isComplexLinearMap_perturbedFDeriv_of_isIsotropic` holds
-for small `ε`.
+*Time independence.* If moreover $`\|dX_H\| \le a` and $`\|d^2X_H\| \le c` everywhere, there are
+$`\varepsilon_0 > 0` and $`\delta > 0` such that for $`|\varepsilon| \le \varepsilon_0` every such
+strip of energy at most $`\delta` is independent of $`t` on the strip, and $`\gamma(s) = u(s, 0)` is
+an upward gradient line of $`\varepsilon H` in $`L`
+({forward (full := TauCeti.SymplecticForm.exists_pos_forall_eqOn_comp_fst_of_setLIntegral_floerEnergyDensity_le_of_isIsotropic)}`exists_pos_forall_eqOn_comp_fst_of_setLIntegral_floerEnergyDensity_le_of_isIsotropic`).
+The bound $`M` does not depend on $`\varepsilon`, so the smallness condition
+$`|\varepsilon| c M < 2 (\pi - |\varepsilon| a)^2` of
+{name}`TauCeti.SymplecticForm.eqOn_comp_fst_of_isComplexLinearMap_perturbedFDeriv_of_isIsotropic`
+holds for small $`\varepsilon`.
 
-**Strips between constant chords.** A strip of `ε H` whose paths `u(s, ·)` converge in `C¹` to
-constant paths at points `p₀` and `p₁` as `s → -∞` and `s → ∞` has energy `ε (H(p₁) - H(p₀))`
-(`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_eq_of_tendstoUniformlyOn_of_isIsotropic`).
-Both points lie in `K`, so this is at most `2 |ε| sup_K |H|`, below `δ` for small `ε`. Hence for
-small `ε` every such strip is a time-independent gradient line, with no energy bound assumed
-(`exists_pos_forall_eqOn_comp_fst_of_tendstoUniformlyOn_of_isIsotropic`).
+*Strips between constant chords.* A strip of $`\varepsilon H` whose paths $`u(s, \cdot)` converge in
+$`C^1` to constant paths at points $`p_0` and $`p_1` as $`s \to -\infty` and $`s \to \infty` has
+energy $`\varepsilon (H(p_1) - H(p_0))`
+({name}`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_eq_of_tendstoUniformlyOn_of_isIsotropic`).
+Both points lie in $`K`, so this is at most $`2 |\varepsilon| \sup_K |H|`, below $`\delta` for small
+$`\varepsilon`. Hence for small $`\varepsilon` every such strip is a time-independent gradient line,
+with no energy bound assumed
+({forward (full := TauCeti.SymplecticForm.exists_pos_forall_eqOn_comp_fst_of_tendstoUniformlyOn_of_isIsotropic)}`exists_pos_forall_eqOn_comp_fst_of_tendstoUniformlyOn_of_isIsotropic`).
 
 This is the strip counterpart of
-`TauCeti.Geometry.Symplectic.Floer.TimeIndependent.SmallEnergy.Basic`, and the step of Floer's
-comparison of the Floer complex of `L` and its image under the time-one flow of a `C²`-small
-Hamiltonian with the Morse complex that identifies the strips between constant chords with
-gradient lines.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.TimeIndependent.SmallEnergy.Basic`, and the step
+of Floer's comparison of the Floer complex of $`L` and its image under the time-one flow of a
+$`C^2`-small Hamiltonian with the Morse complex that identifies the strips between constant chords
+with gradient lines.
 
 ## References
 
-* A. Floer, *Witten's complex and infinite dimensional Morse theory*, J. Differential Geom.
-  **30** (1989), 207–221.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.3
+* A. Floer, _Witten's complex and infinite dimensional Morse theory_, J. Differential Geom.
+  *30* (1989), 207–221.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.3
   (the boundary mean-value inequality).
 -/
 
@@ -77,18 +89,21 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {J : AlmostComplexStructure V} {H : V → ℝ} {L : Submodule ℝ V}
 
-/-- The closed strip `0 ≤ im y ≤ 1` of `ℂ`. -/
+/-- The closed strip $`0 \le im y \le 1` of $`\mathbb{C}`. -/
 private abbrev strip : Set ℂ := {y | y.im ∈ Icc (0 : ℝ) 1}
 
 private theorem measurableSet_strip : MeasurableSet strip :=
   measurableSet_Icc.preimage measurable_im
 
 variable (ω H) in
-/-- The Hamiltonian one-form `ζ ↦ (im ζ) X_H(x)` of `H dt` in the complex coordinate. -/
+/-- The Hamiltonian one-form $`\zeta \mapsto (im \zeta) X_H(x)` of $`H dt` in the complex
+coordinate.
+-/
 private noncomputable abbrev oneForm (x : V) : ℂ →L[ℝ] V :=
   imCLM.smulRight (ω.hamiltonianVectorField H x)
 
-/-- The Floer equation `∂s u + J (∂t u - ε X_H(u)) = 0`, solved for `∂t u`. -/
+/-- The Floer equation $`\partial s u + J (\partial t u - \varepsilon X_H(u)) = 0`, solved for
+$`\partial t u`. -/
 private theorem fderiv_stdComplexLineImag_eq {u : ℝ × ℝ → V} {ε : ℝ} {z : ℝ × ℝ}
     (hfl : IsComplexLinearMap (AlmostComplexStructure.product ℝ) J
       (ω.perturbedFDeriv (fun _ _ ↦ 0) (fun _ x ↦ ε * H x) u z : ℝ × ℝ →ₗ[ℝ] V)) :
@@ -102,9 +117,10 @@ private theorem fderiv_stdComplexLineImag_eq {u : ℝ × ℝ → V} {ε : ℝ} {
     Pi.smul_apply, zero_add, add_zero, sub_zero] at h
   rw [← h, sub_add_cancel]
 
-/-- The Floer equation `∂s u + J (∂t u - ε X_H(u)) = 0` at `equivRealProdCLM y`, in the complex
-coordinate: `∂ₜu' - ε X(u') i = J (∂ₛu' - ε X(u') 1)` for `u' = u ∘ equivRealProdCLM` and the
-one-form `X(x) ζ = (im ζ) X_H(x)`. -/
+/-- The Floer equation $`\partial s u + J (\partial t u - \varepsilon X_H(u)) = 0` at
+{lean}`equivRealProdCLM y`, in the complex coordinate:
+$`\partial_t u' - \varepsilon X(u') i = J (\partial_s u' - \varepsilon X(u') 1)` for
+{forward_lean}`u' = u ∘ equivRealProdCLM` and the one-form $`X(x) \zeta = (im \zeta) X_H(x)`. -/
 private theorem fderiv_comp_I_sub_eq {u : ℝ × ℝ → V} {ε : ℝ} {y : ℂ}
     (hfl : IsComplexLinearMap (AlmostComplexStructure.product ℝ) J
       (ω.perturbedFDeriv (fun _ _ ↦ 0) (fun _ x ↦ ε * H x) u (equivRealProdCLM y) :
@@ -117,8 +133,8 @@ private theorem fderiv_comp_I_sub_eq {u : ℝ × ℝ → V} {ε : ℝ} {y : ℂ}
   simpa [hamiltonianOneForm_apply, hamiltonianVectorField_const, hamiltonianVectorField_const_mul',
     equivRealProdCLM_apply] using h
 
-/-- On the strip the Floer energy density of a solution of `∂s u + J (∂t u - ε X_H(u)) = 0` is
-`‖∂s u‖²`. -/
+/-- On the strip the Floer energy density of a solution of
+$`\partial s u + J (\partial t u - \varepsilon X_H(u)) = 0` is $`\|\partial s u\|^2`. -/
 private theorem floerEnergyDensity_eq_norm_sq (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) {u : ℝ × ℝ → V}
     {ε : ℝ} {z : ℝ × ℝ}
     (hfl : IsComplexLinearMap (AlmostComplexStructure.product ℝ) J
@@ -129,8 +145,9 @@ private theorem floerEnergyDensity_eq_norm_sq (hg : ∀ v w, ω v (J w) = ⟪v, 
     perturbedFDeriv_apply_stdComplexLineReal, hamiltonianVectorField_const, Pi.zero_apply,
     sub_zero]
 
-/-- A Floer energy bound over `ℝ × [0, 1]` bounds the energy `∫ ‖∂ₛu'‖²` of
-`u' = u ∘ equivRealProdCLM` over the strip `0 ≤ im y ≤ 1`. -/
+/-- A Floer energy bound over $`\mathbb{R} \times [0, 1]` bounds the energy
+$`\int \|\partial_s u'\|^2` of {forward_lean}`u' = u ∘ equivRealProdCLM` over the strip
+$`0 \le im y \le 1`. -/
 private theorem lintegral_strip_le (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) {u : ℝ × ℝ → V} {ε δ : ℝ}
     (hfl : ∀ z : ℝ × ℝ, z.2 ∈ Icc (0 : ℝ) 1 →
       IsComplexLinearMap (AlmostComplexStructure.product ℝ) J
@@ -149,9 +166,9 @@ private theorem lintegral_strip_le (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) {u : 
   rw [fderiv_comp_equivRealProdCLM_one, measurableEquivRealProd_apply, ← equivRealProdCLM_apply,
     floerEnergyDensity_eq_norm_sq hg (hfl _ hy)]
 
-/-- A half-disc of radius `r₀ ≤ 1` placed at the foot of a point `y` of the lower half of the strip,
-or lifted off the edge by `im y - r₀ / 2` when `y` is further up, contains `B_{r₀/2}(y)` and lies in
-the strip. -/
+/-- A half-disc of radius $`r_0 \le 1` placed at the foot of a point {lean}`y` of the lower half of
+the strip, or lifted off the edge by {lean}`im y - r₀ / 2` when {lean}`y` is further up, contains
+$`B_{r_0/2}(y)` and lies in the strip. -/
 private theorem exists_ball_subset_ball_and_inter_ball_subset_strip {r₀ : ℝ} (hr₀ : 0 < r₀)
     (hr₀1 : r₀ ≤ 1) {y : ℂ} (hy : y.im ∈ Icc (0 : ℝ) (1 / 2)) :
     ∃ x₀ : ℂ, 0 ≤ x₀.im ∧ ball y (r₀ / 2) ⊆ ball x₀ r₀ ∧
@@ -170,9 +187,10 @@ private theorem exists_ball_subset_ball_and_inter_ball_subset_strip {r₀ : ℝ}
     have hx₀' : x₀.im ≤ 1 / 2 - r₀ / 2 := hx₀im ▸ max_le (by linarith) (by linarith [hy.2])
     exact ⟨hy'.1, by linarith⟩
 
-/-- The constant structure `J` and the one-form `oneForm` satisfy the boundary conditions of the
-boundary mean-value inequality along an isotropic `L` to which the gradient of `H` is tangent:
-`J` maps `L` into `Lᗮ`, and `X(x) i - J X(x) 1 = X_H(x) ∈ Lᗮ` for `x ∈ L`. -/
+/-- The constant structure {lean}`J` and the one-form {name}`oneForm` satisfy the boundary
+conditions of the boundary mean-value inequality along an isotropic {lean}`L` to which the gradient
+of {lean}`H` is tangent: {lean}`J` maps {lean}`L` into {lean}`Lᗮ`, and
+$`X(x) i - J X(x) 1 = X_H(x) \in L^\perp` for $`x \in L`. -/
 private theorem inner_apply_eq_zero_and_inner_oneForm_eq_zero (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hL : ω.IsIsotropic L) (hHL : ∀ x ∈ L, ∇ H x ∈ L) :
     (∀ x ∈ (L : Set V) ∩ univ, ∀ v ∈ L, ∀ w ∈ L,
@@ -187,10 +205,12 @@ private theorem inner_apply_eq_zero_and_inner_oneForm_eq_zero (hg : ∀ v w, ω 
     rw [← hg, apply_hamiltonianVectorField_eq_gradient hg]
     exact isIsotropic_iff.1 hL v hv _ (hHL x hx.1)
 
-/-- **The a priori bound on the lower half of the strip.** In the complex coordinate, there are
-`δ > 0` and `M` such that every solution `w` of `∂ₜw - ε X(w) i = J (∂ₛw - ε X(w) 1)` on the strip
-`0 ≤ im y ≤ 1`, for `|ε| ≤ 1`, with `w(y) ∈ L` on the real axis, image of the strip in `K` and
-energy `∫ ‖∂ₛw‖²` at most `δ` over the strip, satisfies `‖∂ₛw(y)‖ ≤ M` for `0 ≤ im y ≤ 1/2`. -/
+/-- *The a priori bound on the lower half of the strip.* In the complex coordinate, there are
+$`\delta > 0` and $`M` such that every solution $`w` of
+$`\partial_t w - \varepsilon X(w) i = J (\partial_s w - \varepsilon X(w) 1)` on the strip
+$`0 \le im y \le 1`, for $`|\varepsilon| \le 1`, with $`w(y) \in L` on the real axis, image of the
+strip in {lean}`K` and energy $`\int \|\partial_s w\|^2` at most $`\delta` over the strip, satisfies
+$`\|\partial_s w(y)\| \le M` for $`0 \le im y \le 1/2`. -/
 private theorem exists_pos_forall_norm_fderiv_one_le (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hL : ω.IsIsotropic L) (hH : ContDiff ℝ 3 H) (hHL : ∀ x ∈ L, ∇ H x ∈ L) {K : Set V}
     (hK : IsCompact K) :
@@ -258,10 +278,11 @@ private theorem exists_pos_forall_norm_fderiv_one_le (hg : ∀ v w, ω v (J w) =
   · exact h1.trans (le_max_left _ _)
   · exact (le_max_right _ _).trans' (by nlinarith)
 
-/-- **The strip turned upside down.** If `u'` solves `∂ₜu' - ε X(u') i = J (∂ₛu' - ε X(u') 1)` on
-the strip `0 ≤ im y ≤ 1`, with `u'(y) ∈ L` on the upper edge, image of the strip in `K` and energy
-at most `δ` over the strip, then `w(y) = u'(i - y)` solves the same equation for `-ε`, with
-`w(y) ∈ L` on the lower edge, the same image and the same energy. -/
+/-- *The strip turned upside down.* If {lean}`u'` solves
+$`\partial_t u' - \varepsilon X(u') i = J (\partial_s u' - \varepsilon X(u') 1)` on the strip
+$`0 \le im y \le 1`, with $`u'(y) \in L` on the upper edge, image of the strip in {lean}`K` and
+energy at most {lean}`δ` over the strip, then $`w(y) = u'(i - y)` solves the same equation for
+$`-\varepsilon`, with $`w(y) \in L` on the lower edge, the same image and the same energy. -/
 private theorem strip_comp_I_sub {u' : ℂ → V} {ε δ : ℝ} {K : Set V} (hu' : ContDiff ℝ 3 u')
     (hu1 : ∀ y : ℂ, y.im = 1 → u' y ∈ L)
     (hCR : ∀ y ∈ strip, fderiv ℝ u' y I - ε • oneForm ω H (u' y) I =
@@ -303,14 +324,15 @@ private theorem strip_comp_I_sub {u' : ℂ → V} {ε δ : ℝ} {K : Set V} (hu'
       measurableSet_strip hmeas]
     exact hE
 
-/-- **Floer strips of small energy for a family of small Hamiltonians have bounded derivatives.**
-Let the inner product of `V` be the metric `ω(·, J ·)` of a constant compatible almost complex
-structure `J`, let `L` be an isotropic subspace, let `H` be a `C³` autonomous Hamiltonian whose
-gradient is tangent to `L` along `L`, and let `K ⊆ V` be compact. There are `δ > 0` and `M` with
-the following property, for every `ε ∈ [-1, 1]`. Let `u` be a `C³` map which on the strip
-`ℝ × [0, 1]` solves the Floer equation `∂s u + J (∂t u - ε X_H(u)) = 0` of `ε H dt`, with
-boundary values `u(s, 0), u(s, 1) ∈ L`, image of the strip in `K` and Floer energy at most `δ`
-over the strip. Then `‖du‖ ≤ M` on the strip. -/
+/-- *Floer strips of small energy for a family of small Hamiltonians have bounded derivatives.* Let
+the inner product of {lean}`V` be the metric $`\omega(\cdot, J \cdot)` of a constant compatible
+almost complex structure {lean}`J`, let {lean}`L` be an isotropic subspace, let {lean}`H` be a
+$`C^3` autonomous Hamiltonian whose gradient is tangent to {lean}`L` along {lean}`L`, and let
+$`K \subseteq V` be compact. There are $`\delta > 0` and $`M` with the following property, for every
+$`\varepsilon \in [-1, 1]`. Let $`u` be a $`C^3` map which on the strip $`\mathbb{R} \times [0, 1]`
+solves the Floer equation $`\partial s u + J (\partial t u - \varepsilon X_H(u)) = 0` of
+$`\varepsilon H dt`, with boundary values $`u(s, 0), u(s, 1) \in L`, image of the strip in {lean}`K`
+and Floer energy at most $`\delta` over the strip. Then $`\|du\| \le M` on the strip. -/
 theorem exists_pos_forall_norm_fderiv_le_of_setLIntegral_floerEnergyDensity_le_of_isIsotropic
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hL : ω.IsIsotropic L) (hH : ContDiff ℝ 3 H)
     (hHL : ∀ x ∈ L, ∇ H x ∈ L) {K : Set V} (hK : IsCompact K) :
@@ -369,15 +391,18 @@ theorem exists_pos_forall_norm_fderiv_le_of_setLIntegral_floerEnergyDensity_le_o
   exact (fderiv ℝ u z).opNorm_le_norm_apply_one_zero_add_norm_apply_zero_one.trans
     (add_le_add hs ht)
 
-/-- **Floer strips of small energy for a small Hamiltonian are time-independent gradient lines.**
-Let the inner product of `V` be the metric `ω(·, J ·)` of a constant compatible almost complex
-structure `J`, let `L` be an isotropic subspace, let `H` be a `C³` autonomous Hamiltonian whose
-gradient is tangent to `L` along `L`, with `‖dX_H‖ ≤ a` and `‖d²X_H‖ ≤ c` everywhere, and let
-`K ⊆ V` be compact. There are `ε₀ > 0` and `δ > 0` with the following property, for every `ε`
-with `|ε| ≤ ε₀`. Let `u` be a `C³` map which on the strip `ℝ × [0, 1]` solves the Floer equation
-`∂s u + J (∂t u - ε X_H(u)) = 0` of `ε H dt`, with boundary values `u(s, 0), u(s, 1) ∈ L`, image
-of the strip in `K` and Floer energy at most `δ` over the strip. Then `u(s, t) = u(s, 0)` on the
-strip, and `γ(s) = u(s, 0)` solves `γ' = ∇(ε H)(γ)`. -/
+/-- *Floer strips of small energy for a small Hamiltonian are time-independent gradient lines.* Let
+the inner product of {lean}`V` be the metric $`\omega(\cdot, J \cdot)` of a constant compatible
+almost complex structure {lean}`J`, let {lean}`L` be an isotropic subspace, let {lean}`H` be a
+$`C^3` autonomous Hamiltonian whose gradient is tangent to {lean}`L` along {lean}`L`, with
+$`\|dX_H\| \le a` and $`\|d^2X_H\| \le c` everywhere, and let $`K \subseteq V` be compact. There are
+$`\varepsilon_0 > 0` and $`\delta > 0` with the following property, for every $`\varepsilon` with
+$`|\varepsilon| \le \varepsilon_0`. Let $`u` be a $`C^3` map which on the strip
+$`\mathbb{R} \times [0, 1]` solves the Floer equation
+$`\partial s u + J (\partial t u - \varepsilon X_H(u)) = 0` of $`\varepsilon H dt`, with boundary
+values $`u(s, 0), u(s, 1) \in L`, image of the strip in {lean}`K` and Floer energy at most $`\delta`
+over the strip. Then $`u(s, t) = u(s, 0)` on the strip, and $`\gamma(s) = u(s, 0)` solves
+$`\gamma' = \nabla(\varepsilon H)(\gamma)`. -/
 theorem exists_pos_forall_eqOn_comp_fst_of_setLIntegral_floerEnergyDensity_le_of_isIsotropic
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hL : ω.IsIsotropic L) (hH : ContDiff ℝ 3 H)
     (hHL : ∀ x ∈ L, ∇ H x ∈ L) {a c : ℝ}
@@ -436,16 +461,19 @@ theorem exists_pos_forall_eqOn_comp_fst_of_setLIntegral_floerEnergyDensity_le_of
     hasDerivAt_gradient_of_isComplexLinearMap_perturbedFDeriv_of_isIsotropic hg hL hH' hHL' ha'
       hc' hπ hsmall hu hu0 hu1 hfl hM'⟩
 
-/-- **Floer strips between constant chords for a small Hamiltonian are time-independent gradient
-lines.** Let the inner product of `V` be the metric `ω(·, J ·)` of a constant compatible almost
-complex structure `J`, let `L` be an isotropic subspace, let `H` be a `C³` autonomous Hamiltonian
-whose gradient is tangent to `L` along `L`, with `‖dX_H‖ ≤ a` and `‖d²X_H‖ ≤ c` everywhere, and let
-`K ⊆ V` be compact. There is `ε₀ > 0` with the following property, for every `ε` with
-`|ε| ≤ ε₀`. Let `u` be a `C³` map which on the strip `ℝ × [0, 1]` solves the Floer equation
-`∂s u + J (∂t u - ε X_H(u)) = 0` of `ε H dt`, with boundary values `u(s, 0), u(s, 1) ∈ L` and image
-of the strip in `K`, and whose paths `t ↦ u(s, t)` converge in `C¹` on `[0, 1]` to the constant
-paths at points `p₀` and `p₁` as `s → -∞` and `s → ∞`. Then `u(s, t) = u(s, 0)` on the strip, and
-`γ(s) = u(s, 0)` solves `γ' = ∇(ε H)(γ)`. -/
+/-- *Floer strips between constant chords for a small Hamiltonian are time-independent gradient
+lines.* Let the inner product of {lean}`V` be the metric $`\omega(\cdot, J \cdot)` of a constant
+compatible almost complex structure {lean}`J`, let {lean}`L` be an isotropic subspace, let {lean}`H`
+be a $`C^3` autonomous Hamiltonian whose gradient is tangent to {lean}`L` along {lean}`L`, with
+$`\|dX_H\| \le a` and $`\|d^2X_H\| \le c` everywhere, and let $`K \subseteq V` be compact. There is
+$`\varepsilon_0 > 0` with the following property, for every $`\varepsilon` with
+$`|\varepsilon| \le \varepsilon_0`. Let $`u` be a $`C^3` map which on the strip
+$`\mathbb{R} \times [0, 1]` solves the Floer equation
+$`\partial s u + J (\partial t u - \varepsilon X_H(u)) = 0` of $`\varepsilon H dt`, with boundary
+values $`u(s, 0), u(s, 1) \in L` and image of the strip in {lean}`K`, and whose paths
+$`t \mapsto u(s, t)` converge in $`C^1` on $`[0, 1]` to the constant paths at points $`p_0` and
+$`p_1` as $`s \to -\infty` and $`s \to \infty`. Then $`u(s, t) = u(s, 0)` on the strip, and
+$`\gamma(s) = u(s, 0)` solves $`\gamma' = \nabla(\varepsilon H)(\gamma)`. -/
 theorem exists_pos_forall_eqOn_comp_fst_of_tendstoUniformlyOn_of_isIsotropic
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hL : ω.IsIsotropic L) (hH : ContDiff ℝ 3 H)
     (hHL : ∀ x ∈ L, ∇ H x ∈ L) {a c : ℝ}

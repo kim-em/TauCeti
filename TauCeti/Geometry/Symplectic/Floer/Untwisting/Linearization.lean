@@ -8,44 +8,48 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.CovariantLinearization
 public import TauCeti.Geometry.Symplectic.Floer.Untwisting.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongCurve.Tangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized Floer operator under untwisting by the Hamiltonian flow
 
-Let `σ` be a two-form on a finite-dimensional boundaryless manifold `M`, `H : ℝ → M → ℝ` a
-time-dependent Hamiltonian whose Hamiltonian vector fields `ι_{X_{H t}} σ = d(H t)` have a complete
-suspension, and `φ_t = φ_{s, t}` its time-dependent flow from a fixed initial time `s`. Moving a map
-`v : ℝ × ℝ → M` by the flow gives `w(s', t) = φ_t (v(s', t))`, and
-`TauCeti.Geometry.Symplectic.Floer.Untwisting.Basic` shows that this turns the unperturbed
-Cauchy–Riemann equation `∂_{s'} v + J'_t ∂_t v = 0` into Floer's equation
-`∂_{s'} w + J_t (∂_t w - X_{H t}(w)) = 0`, for `J'_t` the structure `J_t` carried back along the
-differential of the flow. This file carries the same dictionary to the intrinsic Floer operator
-`TauCeti.SmoothTwoForm.floerOperator` and, at a solution, to its covariant linearization
-`TauCeti.SmoothTwoForm.floerLinearization`.
+Let $`\sigma` be a two-form on a finite-dimensional boundaryless manifold $`M`,
+$`H : \mathbb{R} \to M \to \mathbb{R}` a time-dependent Hamiltonian whose Hamiltonian vector fields
+$`\iota_{X_{H(t)}} \sigma = d(H(t))` have a complete suspension, and $`\varphi_t = \varphi_{s, t}`
+its time-dependent flow from a fixed initial time $`s`. Moving a map
+$`v : \mathbb{R} \times \mathbb{R} \to M` by the flow gives $`w(s', t) = \varphi_t (v(s', t))`, and
+{module}`TauCeti.Geometry.Symplectic.Floer.Untwisting.Basic` shows that this turns the unperturbed
+Cauchy–Riemann equation $`\partial_{s'} v + J'_t \partial_t v = 0` into Floer's equation
+$`\partial_{s'} w + J_t (\partial_t w - X_{H(t)}(w)) = 0`, for $`J'_t` the structure $`J_t` carried
+back along the differential of the flow. This file carries the same dictionary to the intrinsic
+Floer operator {name}`TauCeti.SmoothTwoForm.floerOperator` and, at a solution, to its covariant
+linearization {name}`TauCeti.SmoothTwoForm.floerLinearization`.
 
-* **The Floer operator.** If `dφ_t ∘ J'(z, y) = J(z, φ_t y) ∘ dφ_t` at `y = v z`, then the Floer
-  operator of `w` for `J` and the perturbation `K = H_t dt` is `dφ_t` applied to the unperturbed
-  Floer operator of `v` for `J'`:
+* *The Floer operator.* If $`d\varphi_t \circ J'(z, y) = J(z, \varphi_t(y)) \circ d\varphi_t` at
+  $`y = v(z)`, then the Floer operator of $`w` for $`J` and the perturbation $`K = H_t dt` is
+  $`d\varphi_t` applied to the unperturbed Floer operator of $`v` for $`J'`:
 
-  `∂_{s'} w + J (∂_t w - X_{H t}(w)) = dφ_t (∂_{s'} v + J' ∂_t v)`
+  $`\partial_{s'} w + J (\partial_t w - X_{H(t)}(w)) = d\varphi_t (\partial_{s'} v + J' \partial_t v)`
 
-  (`TauCeti.SmoothTwoForm.floerOperator_timeDependentFlowOf_comp`).
-* **The linearization at a solution.** Let `v_a` be a jointly `C²` family of maps whose member
-  `v_q` solves the unperturbed equation at `z`, put `w_a(s', t) = φ_t (v_a(s', t))`, and let `∇` be
-  any torsion-free connection on `M`. If the Hamiltonian vector field is jointly `C²` in time and
-  space, and `J'` is related to `J` as above at every point near `v_q z`, then
+  ({forward}`TauCeti.SmoothTwoForm.floerOperator_timeDependentFlowOf_comp`).
+* *The linearization at a solution.* Let $`v_a` be a jointly $`C^2` family of maps whose member
+  $`v_q` solves the unperturbed equation at $`z`, put $`w_a(s', t) = \varphi_t (v_a(s', t))`, and
+  let $`\nabla` be any torsion-free connection on $`M`. If the Hamiltonian vector field is jointly
+  $`C^2` in time and space, and $`J'` is related to $`J` as above at every point near $`v_q z`, then
 
-  `dφ_t (D'_{v_q} ξ) = D_{w_q} η`,
+  $`d\varphi_t (D'_{v_q} \xi) = D_{w_q} \eta`,
 
-  where `ξ = ∂_a v_a` and `η = ∂_a w_a` are the variation fields at `a = q`, `D'` is the
-  linearization of the unperturbed operator for `J'` and `D` that of Floer's operator for `J` and
-  `K = H_t dt` (`TauCeti.SmoothTwoForm.floerLinearization_timeDependentFlowOf_comp`). At a solution
-  each linearization is the derivative of the operator of the family read in a tangent
-  trivialization
-  (`TauCeti.SmoothTwoForm.floerLinearization_eq_deriv_sectionCoord_of_floerOperator_eq_zero`), and
-  since the unperturbed operator vanishes at `a = q`, the variation of the differentials `dφ_t`
-  between the trivializations does not contribute. The argument follows
-  `TauCeti.SmoothTwoForm.floerLinearization_comp`.
+  where $`\xi = \partial_a v_a` and $`\eta = \partial_a w_a` are the variation fields at $`a = q`,
+  $`D'` is the linearization of the unperturbed operator for $`J'` and $`D` that of Floer's operator
+  for $`J` and $`K = H_t dt`
+  ({forward}`TauCeti.SmoothTwoForm.floerLinearization_timeDependentFlowOf_comp`). At a solution each
+  linearization is the derivative of the operator of the family read in a tangent trivialization
+  ({name}`TauCeti.SmoothTwoForm.floerLinearization_eq_deriv_sectionCoord_of_floerOperator_eq_zero`),
+  and since the unperturbed operator vanishes at $`a = q`, the variation of the differentials
+  $`d\varphi_t` between the trivializations does not contribute. The argument follows
+  {name (scope := "TauCeti.Geometry.Symplectic.Floer.CovariantLinearization.Chart")}`TauCeti.SmoothTwoForm.floerLinearization_comp`.
 
 So, on the variation fields of untwisted families, the differential of the flow intertwines the
 two linearized operators. This is the pointwise identity behind the comparison of the linearized
@@ -53,9 +57,9 @@ operators of the two equations; no completion or Fredholm property is involved.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. 120 (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. 120 (1989),
   575–611.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 1 and 2.
 -/
 
@@ -73,11 +77,11 @@ variable {E H' M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDime
   [IsManifold I ∞ M] [T2Space M] [BoundarylessManifold I M] {σ : SmoothTwoForm I M}
   {H : ℝ → M → ℝ}
 
-/-- **Untwisting the Floer operator.** Let `w(s', t) = φ_t (v(s', t))` for the time-dependent
-Hamiltonian flow `φ_t = φ_{s, t}`, and let `J'` be related to `J` at `v z` by
-`dφ_t ∘ J'(z, v z) = J(z, w z) ∘ dφ_t`. Then the Floer operator of `w` for `J` and the
-perturbation `K = H_t dt` is the differential of `φ_t` applied to the unperturbed Floer operator of
-`v` for `J'`. -/
+/-- *Untwisting the Floer operator.* Let $`w(s', t) = \varphi_t (v(s', t))` for the time-dependent
+Hamiltonian flow $`\varphi_t = \varphi_{s, t}`, and let {lean}`J'` be related to {lean}`J` at
+{lean}`v z` by $`d\varphi_t \circ J'(z, v(z)) = J(z, w(z)) \circ d\varphi_t`. Then the Floer
+operator of $`w` for {lean}`J` and the perturbation $`K = H_t dt` is the differential of
+$`\varphi_t` applied to the unperturbed Floer operator of {lean}`v` for {lean}`J'`. -/
 theorem floerOperator_timeDependentFlowOf_comp
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 1
       (fun p : ℝ × M ↦ (⟨p.2, σ.hamiltonianVectorField (H p.1) p.2⟩ : TangentBundle I M)))
@@ -107,9 +111,9 @@ theorem floerOperator_timeDependentFlowOf_comp
   -- transparency `rw` and `simp` use; the identification is made by `rfl`.
   rfl
 
-/-- Near a parameter `q`, the Floer operator of the untwisted family `w_a = φ_t ∘ v_a` is `dφ_t`
-applied to the unperturbed Floer operator of `v_a`, under the hypotheses of
-`floerLinearization_timeDependentFlowOf_comp`. -/
+/-- Near a parameter {lean}`q`, the Floer operator of the untwisted family
+$`w_a = \varphi_t \circ v_a` is $`d\varphi_t` applied to the unperturbed Floer operator of $`v_a`,
+under the hypotheses of {forward}`floerLinearization_timeDependentFlowOf_comp`. -/
 private theorem eventually_floerOperator_timeDependentFlowOf_comp
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 1
       (fun p : ℝ × M ↦ (⟨p.2, σ.hamiltonianVectorField (H p.1) p.2⟩ : TangentBundle I M)))
@@ -138,15 +142,16 @@ private theorem eventually_floerOperator_timeDependentFlowOf_comp
   exact floerOperator_timeDependentFlowOf_comp hX hc J J' s
     ((hva.comp z hs).mdifferentiableAt two_ne_zero) hJa
 
-/-- **Untwisting the linearized Floer operator.** Let the Hamiltonian vector field be jointly `C²`
-in time and space with complete suspension, let `v_a` be a jointly `C²` family of maps whose member
-`v_q` solves the unperturbed Floer equation for `J'` at `z`, and let `w_a(s', t) = φ_t (v_a(s', t))`
-for the time-dependent flow `φ_t = φ_{s, t}`. Suppose that `dφ_t ∘ J'(z, y) = J(z, φ_t y) ∘ dφ_t`
-for every `y` near `v_q z`, and that `J'(z, ·)` and `J(z, ·)` are differentiable at `v_q z` and
-`w_q z`. Then for every torsion-free connection the differential of `φ_t` carries the
-linearization of the unperturbed operator at `v_q`, applied to the variation field of `v_a`, to the
-linearization of Floer's operator for `J` and `K = H_t dt` at `w_q`, applied to the variation field
-of `w_a`. -/
+/-- *Untwisting the linearized Floer operator.* Let the Hamiltonian vector field be jointly $`C^2`
+in time and space with complete suspension, let $`v_a` be a jointly $`C^2` family of maps whose
+member $`v_q` solves the unperturbed Floer equation for {lean}`J'` at {lean}`z`, and let
+$`w_a(s', t) = \varphi_t (v_a(s', t))` for the time-dependent flow $`\varphi_t = \varphi_{s, t}`.
+Suppose that $`d\varphi_t \circ J'(z, y) = J(z, \varphi_t(y)) \circ d\varphi_t` for every $`y` near
+$`v_q z`, and that $`J'(z, \cdot)` and $`J(z, \cdot)` are differentiable at $`v_q z` and $`w_q z`.
+Then for every torsion-free connection the differential of $`\varphi_t` carries the linearization of
+the unperturbed operator at $`v_q`, applied to the variation field of $`v_a`, to the linearization
+of Floer's operator for {lean}`J` and $`K = H_t dt` at $`w_q`, applied to the variation field of
+$`w_a`. -/
 theorem floerLinearization_timeDependentFlowOf_comp
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 2
       (fun p : ℝ × M ↦ (⟨p.2, σ.hamiltonianVectorField (H p.1) p.2⟩ : TangentBundle I M)))

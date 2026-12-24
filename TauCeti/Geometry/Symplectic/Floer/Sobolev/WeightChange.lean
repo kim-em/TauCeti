@@ -9,47 +9,53 @@ public import TauCeti.Analysis.Fredholm.ContinuousFamily
 public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Parametrix
 import Mathlib.Analysis.Convex.Basic
 import TauCeti.Analysis.Normed.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of the weighted linearized Floer operator under changes of weight
 
-Let `F` be a finite-dimensional complex inner product space with symplectic form
-`ω = Im ⟪·, ·⟫`, and let `D_u - c(s) : W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` be the linearized
-Floer operator along `u` conjugated by an exponential weight `e^{κ(s)}` of slope `c = κ'`
-(`TauCeti.SymplecticForm.floerWeightedSobolevOperator`), for Floer data `(i, K_s, K_t)` that are
-cylindrical near the ends and a continuous slope equal to constants `δ±` near `±∞`. It is Fredholm
-as soon as the shifted fields `dX_{H±_t}(x±(t)) - δ± i` at the asymptotic loops have nondegenerate
-return maps, that is, as soon as `δ±` avoid the spectra of the asymptotic operators at the ends
-(`TauCeti.SymplecticForm.isFredholm_floerWeightedSobolevOperator_of_cylindrical`).
+Let $`F` be a finite-dimensional complex inner product space with symplectic form
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, and let
+$`D_u - c(s) : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)` be the
+linearized Floer operator along $`u` conjugated by an exponential weight $`e^{\kappa(s)}` of slope
+$`c = \kappa'` ({name}`TauCeti.SymplecticForm.floerWeightedSobolevOperator`), for Floer data
+$`(i, K_s, K_t)` that are cylindrical near the ends and a continuous slope equal to constants
+$`\delta\pm` near $`\pm\infty`. It is Fredholm as soon as the shifted fields
+$`dX_{H^\pm_t}(x^\pm(t)) - \delta_\pm i` at the asymptotic loops have nondegenerate return maps,
+that is, as soon as $`\delta\pm` avoid the spectra of the asymptotic operators at the ends
+({name}`TauCeti.SymplecticForm.isFredholm_floerWeightedSobolevOperator_of_cylindrical`).
 
-This file shows that the index of the weighted operator does not change as long as the end
-weights do not cross the spectra of the asymptotic operators. The operator depends
-Lipschitz-continuously on the slope in operator norm
-(`TauCeti.SymplecticForm.norm_floerWeightedSobolevOperator_sub_le`), so along the straight line
-between two slopes it is a continuous family of Fredholm operators whenever the end weights stay
-off the spectra, and the index is locally constant on such families
-(`ContinuousOn.index_eq_of_isPreconnected`). Consequently the index depends only on the end
+This file shows that the index of the weighted operator does not change as long as the end weights
+do not cross the spectra of the asymptotic operators. The operator depends Lipschitz-continuously on
+the slope in operator norm
+({name}`TauCeti.SymplecticForm.norm_floerWeightedSobolevOperator_sub_le`), so along the straight
+line between two slopes it is a continuous family of Fredholm operators whenever the end weights
+stay off the spectra, and the index is locally constant on such families
+({name}`ContinuousOn.index_eq_of_isPreconnected`). Consequently the index depends only on the end
 weights and not on the profile of the slope, it agrees with the index of the unweighted operator
-`D_u` when no eigenvalue lies between `0` and `δ±`, and in particular it agrees with the index of
-`D_u` for all weights small enough, when the ends are nondegenerate orbits. Small weights are the
-ones used on the punctured domains of Floer theory, where they give the same index as the
+$`D_u` when no eigenvalue lies between $`0` and $`\delta\pm`, and in particular it agrees with the
+index of $`D_u` for all weights small enough, when the ends are nondegenerate orbits. Small weights
+are the ones used on the punctured domains of Floer theory, where they give the same index as the
 unweighted operator; how the index jumps when a weight crosses an eigenvalue is not treated here.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.index_floerWeightedSobolevOperator_eq_of_forall_mem_uIcc`: for two
-  slopes whose end weights are joined by segments free of spectrum at both ends, the two weighted
-  operators have the same index.
-* `TauCeti.SymplecticForm.index_floerWeightedSobolevOperator_eq_of_cylindrical`: the index depends
-  only on the end weights.
-* `TauCeti.SymplecticForm.index_floerWeightedSobolevOperator_eq_index_floerSobolevOperator`: if
-  no eigenvalue lies between `0` and `δ±`, the weighted operator has the index of `D_u`.
-* `TauCeti.SymplecticForm.exists_pos_forall_index_floerWeightedSobolevOperator_eq`: between
-  nondegenerate orbits, every weight small enough gives the index of `D_u`.
+* {forward}`TauCeti.SymplecticForm.index_floerWeightedSobolevOperator_eq_of_forall_mem_uIcc`: for
+  two slopes whose end weights are joined by segments free of spectrum at both ends, the two
+  weighted operators have the same index.
+* {forward}`TauCeti.SymplecticForm.index_floerWeightedSobolevOperator_eq_of_cylindrical`: the index
+  depends only on the end weights.
+* {forward}`TauCeti.SymplecticForm.index_floerWeightedSobolevOperator_eq_index_floerSobolevOperator`:
+  if no eigenvalue lies between $`0` and $`\delta\pm`, the weighted operator has the index of
+  $`D_u`.
+* {forward}`TauCeti.SymplecticForm.exists_pos_forall_index_floerWeightedSobolevOperator_eq`: between
+  nondegenerate orbits, every weight small enough gives the index of $`D_u`.
 
 ## References
 
-* R. B. Lockhart and R. C. McOwen, *Elliptic differential operators on noncompact manifolds*,
+* R. B. Lockhart and R. C. McOwen, _Elliptic differential operators on noncompact manifolds_,
   Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) 12 (1985), 409–447, on the constancy of the index on
   exponentially weighted spaces as long as the weights avoid the spectra of the asymptotic
   operators.
@@ -66,14 +72,16 @@ namespace TauCeti.SymplecticForm
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **The index of the weighted linearized Floer operator does not change while the weights
-avoid the spectra.** Let `F` be a finite-dimensional complex inner product space whose symplectic
-form `ω` is `Im ⟪·, ·⟫`, and let the Floer data `(i, K_s, K_t)` and the asymptotic loops `x±` be as
-in `TauCeti.SymplecticForm.isFredholm_floerWeightedSobolevOperator_of_cylindrical`. Let `c₀` and
-`c₁` be continuous slopes, with `cⱼ = δ±ⱼ` beyond `±R`. If for every weight `δ` between `δ-₀` and
-`δ-₁` the shifted field `dX_{H₋_t}(x₋(t)) - δ i` has a nondegenerate return map, and likewise at
-`x₊` for every weight between `δ+₀` and `δ+₁`, then the realizations `D_u - c₀(s)` and
-`D_u - c₁(s)` on `W^{1,2}(ℝ × S¹, F)` have the same index. -/
+/-- *The index of the weighted linearized Floer operator does not change while the weights avoid the
+spectra.* Let {lean}`F` be a finite-dimensional complex inner product space whose symplectic form
+{lean}`ω` is $`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let the Floer data
+$`(i, K_s, K_t)` and the asymptotic loops $`x\pm` be as in
+{name}`TauCeti.SymplecticForm.isFredholm_floerWeightedSobolevOperator_of_cylindrical`. Let
+{lean}`c₀` and {lean}`c₁` be continuous slopes, with $`c_j = \delta^\pm_j` beyond $`\pm R`. If for
+every weight $`\delta` between $`\delta^-_0` and $`\delta^-_1` the shifted field
+$`dX_{H_{-,t}}(x_-(t)) - \delta i` has a nondegenerate return map, and likewise at $`x_+` for every
+weight between $`\delta^+_0` and $`\delta^+_1`, then the realizations $`D_u - c_0(s)` and
+$`D_u - c_1(s)` on $`W^{1,2}(\mathbb{R} \times S^1, F)` have the same index. -/
 theorem index_floerWeightedSobolevOperator_eq_of_forall_mem_uIcc (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {Ks Kt : ℝ × ℝ → F → ℝ} {Hm Hp : ℝ → F → ℝ} {R : ℝ}
     {u : ℝ × ℝ → F}
@@ -144,11 +152,11 @@ theorem index_floerWeightedSobolevOperator_eq_of_forall_mem_uIcc (ω : Symplecti
   have h₁ : c 1 = c₁ := funext fun s ↦ by simp only [c, one_mul, add_sub_cancel]
   rwa [h₀, h₁] at h
 
-/-- **The index of the weighted linearized Floer operator depends only on the end weights.**
-Under the hypotheses of
-`TauCeti.SymplecticForm.isFredholm_floerWeightedSobolevOperator_of_cylindrical`, two continuous
-slopes `c₀` and `c₁` that both equal `δ₋` for `s ≤ -R` and `δ₊` for `s ≥ R` give weighted
-operators `D_u - c₀(s)` and `D_u - c₁(s)` with the same index. -/
+/-- *The index of the weighted linearized Floer operator depends only on the end weights.* Under the
+hypotheses of {name}`TauCeti.SymplecticForm.isFredholm_floerWeightedSobolevOperator_of_cylindrical`,
+two continuous slopes {lean}`c₀` and {lean}`c₁` that both equal $`\delta_-` for $`s \le -R` and
+$`\delta_+` for $`s \ge R` give weighted operators $`D_u - c_0(s)` and $`D_u - c_1(s)` with the same
+index. -/
 theorem index_floerWeightedSobolevOperator_eq_of_cylindrical (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {Ks Kt : ℝ × ℝ → F → ℝ} {Hm Hp : ℝ → F → ℝ} {R : ℝ}
     {u : ℝ × ℝ → F}
@@ -186,12 +194,13 @@ theorem index_floerWeightedSobolevOperator_eq_of_cylindrical (ω : SymplecticFor
       rw [uIcc_self, mem_singleton_iff] at hδ
       rwa [hδ]) huxp
 
-/-- **The weighted linearized Floer operator has the index of `D_u` when no eigenvalue lies
-between `0` and the weights.** Under the hypotheses of
-`TauCeti.SymplecticForm.isFredholm_floerWeightedSobolevOperator_of_cylindrical`, if for every
-weight `δ` between `0` and `δ₋` the shifted field `dX_{H₋_t}(x₋(t)) - δ i` has a nondegenerate
-return map, and likewise at `x₊` for every weight between `0` and `δ₊`, then `D_u - c(s)` has the
-same index as the realization `D_u` of the unweighted operator. -/
+/-- *The weighted linearized Floer operator has the index of $`D_u` when no eigenvalue lies between
+$`0` and the weights.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.isFredholm_floerWeightedSobolevOperator_of_cylindrical`, if for every
+weight $`\delta` between $`0` and $`\delta_-` the shifted field $`dX_{H_{-,t}}(x_-(t)) - \delta i`
+has a nondegenerate return map, and likewise at $`x_+` for every weight between $`0` and
+$`\delta_+`, then $`D_u - c(s)` has the same index as the realization $`D_u` of the unweighted
+operator. -/
 theorem index_floerWeightedSobolevOperator_eq_index_floerSobolevOperator (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {Ks Kt : ℝ × ℝ → F → ℝ} {Hm Hp : ℝ → F → ℝ} {R : ℝ}
     {u : ℝ × ℝ → F}
@@ -225,15 +234,16 @@ theorem index_floerWeightedSobolevOperator_eq_index_floerSobolevOperator (ω : S
     (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) hcm hcp hHm hHmper hxm hxmper hdetm huxm hHp hHpper hxp
     hxpper hdetp huxp).symm
 
-/-- **Small weights do not change the index of the linearized Floer operator.** Let `F` be a
-finite-dimensional complex inner product space whose symplectic form `ω` is `Im ⟪·, ·⟫`, let `H±`
-be one-periodic, jointly `C³` time-dependent Hamiltonians with globally Lipschitz suspended vector
-fields, and let `x±` be one-periodic orbits of `H±` with `x±(0)` a nondegenerate fixed point of the
-time-one map. Then there is `ε > 0`, depending only on these ends, with the following property.
-For Floer data `(i, K_s, K_t)` cylindrical near the ends with end Hamiltonians `H±`, every
-continuous map `u` whose loops converge uniformly to `x₋` at `-∞` and to `x₊` at `+∞`, and every
-continuous slope `c` equal to `δ₋` for `s ≤ -R` and to `δ₊` for `s ≥ R` with `|δ±| < ε`, the
-weighted operator `D_u - c(s)` has the same index as `D_u`. -/
+/-- *Small weights do not change the index of the linearized Floer operator.* Let {lean}`F` be a
+finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, let $`H\pm` be one-periodic, jointly $`C^3`
+time-dependent Hamiltonians with globally Lipschitz suspended vector fields, and let $`x\pm` be
+one-periodic orbits of $`H\pm` with $`x\pm(0)` a nondegenerate fixed point of the time-one map. Then
+there is $`\varepsilon > 0`, depending only on these ends, with the following property. For Floer
+data $`(i, K_s, K_t)` cylindrical near the ends with end Hamiltonians $`H\pm`, every continuous map
+$`u` whose loops converge uniformly to $`x_-` at $`-\infty` and to $`x_+` at $`+\infty`, and every
+continuous slope $`c` equal to $`\delta_-` for $`s \le -R` and to $`\delta_+` for $`s \ge R` with
+$`|\delta\pm| < \varepsilon`, the weighted operator $`D_u - c(s)` has the same index as $`D_u`. -/
 theorem exists_pos_forall_index_floerWeightedSobolevOperator_eq (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {Hm Hp : ℝ → F → ℝ}
     {Km : ℝ≥0} (hXm : LipschitzWith Km (ω.timeDependentHamiltonianSuspension Hm))

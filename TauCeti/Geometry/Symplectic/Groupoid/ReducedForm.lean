@@ -9,77 +9,87 @@ public import TauCeti.Geometry.Manifold.Groupoid.Isotropy.Quotient
 public import TauCeti.Geometry.Symplectic.Groupoid.Level
 public import TauCeti.Geometry.Symplectic.Manifold.Descent
 import TauCeti.Geometry.Symplectic.Lagrangian.Presymplectic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduced form on the isotropy quotient of a level
 
-Let `Γ ⇉ M` be a Lie groupoid with a nondegenerate multiplicative two-form `Ω` on its arrows,
-acting smoothly on a manifold `X` along the moment map `μ : X → M`, and let `σ` be a symplectic
-form on `X` which is multiplicative for the action, `act^* σ = pr_Γ^* Ω + pr_X^* σ`
-(`TauCeti.SmoothTwoForm.IsMultiplicativeAction`), as for a symplectic action of a symplectic
-groupoid (`TauCeti.SmoothTwoForm.IsSymplecticGroupoidAction`). Let `ξ` be a regular value of `μ`,
-with level `Z = μ⁻¹(ξ)` and inclusion `i : Z → X`, on which the isotropy group `Γ_ξ` of the arrows
-`ξ ⟶ ξ` acts (`TauCeti.GroupoidAction.instMulActionIsotropy`). This file proves that the
-restriction `i^* σ` descends to a symplectic form on the isotropy quotient `Z / Γ_ξ`, the
-symplectic reduction of the action at `ξ`.
+Let $`\Gamma \rightrightarrows M` be a Lie groupoid with a nondegenerate multiplicative two-form
+$`\Omega` on its arrows, acting smoothly on a manifold $`X` along the moment map $`\mu : X \to M`,
+and let $`\sigma` be a symplectic form on $`X` which is multiplicative for the action,
+$`\operatorname{act}^* \sigma = \operatorname{pr}_{\Gamma}^* \Omega + \operatorname{pr}_X^* \sigma`
+({name}`TauCeti.SmoothTwoForm.IsMultiplicativeAction`), as for a symplectic action of a symplectic
+groupoid ({name}`TauCeti.SmoothTwoForm.IsSymplecticGroupoidAction`). Let $`\xi` be a regular value
+of $`\mu`, with level $`Z = \mu^{-1}(\xi)` and inclusion $`i : Z \to X`, on which the isotropy group
+$`\Gamma_{\xi}` of the arrows $`\xi \longrightarrow \xi` acts
+({name}`TauCeti.GroupoidAction.instMulActionIsotropy`). This file proves that the restriction
+$`i^* \sigma` descends to a symplectic form on the isotropy quotient $`Z / \Gamma_{\xi}`, the
+symplectic reduction of the action at $`\xi`.
 
-* **The kernel of the restricted form.** At every `z ∈ Z`, the kernel of `i^* σ` is the tangent
-  space of the orbit `Γ_ξ · z`, the range of the differential at the unit of `h ↦ h · z`
-  (`TauCeti.SmoothTwoForm.IsMultiplicativeAction.ker_bilinFormAt_mpullback_coe_fiber`). The
+* *The kernel of the restricted form.* At every $`z \in Z`, the kernel of $`i^* \sigma` is the
+  tangent space of the orbit $`\Gamma_{\xi} \cdot z`, the range of the differential at the unit of
+  $`h \mapsto h \cdot z`
+  ({forward}`TauCeti.SmoothTwoForm.IsMultiplicativeAction.ker_bilinFormAt_mpullback_coe_fiber`). The
   differential of this orbit map is the infinitesimal action of the isotropy algebra
-  (`TauCeti.IsLieGroupoidAction.mfderiv_coe_mfderiv_smul_isotropy`), whose image in `T_z X` is
-  the kernel of `σ` restricted to `T_z Z = ker dμ_z`
-  (`TauCeti.SmoothTwoForm.IsMultiplicativeAction.ker_inf_orthogonal_ker`); the inclusion of the
-  level is injective on tangent vectors.
-* **Invariance and basicness.** Every element of `Γ_ξ` preserves `i^* σ`: along the family
-  `z ↦ (g, z)` of the action domain, which is constant in the arrow, multiplicativity reads
-  `σ(d(g ·) v, d(g ·) w) = σ(v, w)`. When `Γ_ξ` acts freely and properly on `Z`, the orbit
-  projection `q : Z → Z / Γ_ξ` is a surjective submersion whose vertical tangent space is the orbit
-  tangent space (`TauCeti.IsLieGroupoidAction.ker_mfderiv_quotientMk_isotropy`), so `i^* σ` is basic
-  for `q` (`TauCeti.SmoothTwoForm.IsMultiplicativeAction.isBasic_mpullback_coe_fiber`) and its
-  kernel is the kernel of `dq`.
-* **The reduced form.** The reduced form `ω_red` on `Z / Γ_ξ`
-  (`TauCeti.SmoothTwoForm.IsMultiplicativeAction.reducedForm`) is the descent of the closed basic
-  form `i^* σ`, the unique two-form with `q^* ω_red = i^* σ`
-  (`TauCeti.SmoothTwoForm.IsMultiplicativeAction.eq_reducedForm_iff`). It is symplectic
-  (`TauCeti.SmoothTwoForm.IsMultiplicativeAction.isSymplectic_reducedForm`), so it is the only
-  symplectic form with `q^* ω_red = i^* σ`
-  (`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`, in the namespace
-  `TauCeti.SmoothTwoForm.IsMultiplicativeAction`). The isotropy
-  quotient has dimension `dim X - dim M - dim Γ_ξ`
-  (`TauCeti.IsLieGroupoidAction.finrank_quotientModelSpace_isotropy`).
+  ({name}`TauCeti.IsLieGroupoidAction.mfderiv_coe_mfderiv_smul_isotropy`), whose image in $`T_z X`
+  is the kernel of $`\sigma` restricted to $`T_z Z = \ker d\mu_z`
+  ({name}`TauCeti.SmoothTwoForm.IsMultiplicativeAction.ker_inf_orthogonal_ker`); the inclusion of
+  the level is injective on tangent vectors.
+* *Invariance and basicness.* Every element of $`\Gamma_{\xi}` preserves $`i^* \sigma`: along the
+  family $`z \mapsto (g, z)` of the action domain, which is constant in the arrow, multiplicativity
+  reads $`\sigma(d(g \cdot) v, d(g \cdot) w) = \sigma(v, w)`. When $`\Gamma_{\xi}` acts freely and
+  properly on $`Z`, the orbit projection $`q : Z \to Z / \Gamma_{\xi}` is a surjective submersion
+  whose vertical tangent space is the orbit tangent space
+  ({name}`TauCeti.IsLieGroupoidAction.ker_mfderiv_quotientMk_isotropy`), so $`i^* \sigma` is basic
+  for $`q` ({forward}`TauCeti.SmoothTwoForm.IsMultiplicativeAction.isBasic_mpullback_coe_fiber`) and
+  its kernel is the kernel of $`dq`.
+* *The reduced form.* The reduced form $`\omega_{\mathrm{red}}` on $`Z / \Gamma_{\xi}`
+  ({forward}`TauCeti.SmoothTwoForm.IsMultiplicativeAction.reducedForm`) is the descent of the closed
+  basic form $`i^* \sigma`, the unique two-form with $`q^* \omega_{\mathrm{red}} = i^* \sigma`
+  ({forward}`TauCeti.SmoothTwoForm.IsMultiplicativeAction.eq_reducedForm_iff`). It is symplectic
+  ({forward}`TauCeti.SmoothTwoForm.IsMultiplicativeAction.isSymplectic_reducedForm`), so it is the
+  only symplectic form with $`q^* \omega_{\mathrm{red}} = i^* \sigma`
+  ({forward (full := TauCeti.SmoothTwoForm.IsMultiplicativeAction.existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback)}`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsMultiplicativeAction`). The isotropy quotient has
+  dimension $`\dim X - \dim M - \dim \Gamma_{\xi}`
+  ({name}`TauCeti.IsLieGroupoidAction.finrank_quotientModelSpace_isotropy`).
 
-For a Hamiltonian action of a Lie group `G` read as an action of the cotangent groupoid
-`T*G ⇉ 𝔤*` (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isSymplecticGroupoidAction`), the
-isotropy group at `ξ` consists of the arrows `(g, ξ)` with `g` in the coadjoint stabilizer `G_ξ`,
-and `Z / Γ_ξ` is the Marsden–Weinstein–Meyer reduced space `μ⁻¹(ξ) / G_ξ`. The two reduced forms
-correspond under this identification
-(`mpullback_isotropyQuotientDiffeomorphOrbitRelQuotient_eq_reducedForm_iff`, in the namespace
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap` and the module
-`TauCeti.Geometry.Symplectic.Groupoid.Reduction`).
+For a Hamiltonian action of a Lie group $`G` read as an action of the cotangent groupoid
+$`T^*G \rightrightarrows \mathfrak{g}^*`
+({name (scope := "TauCeti.Geometry.Symplectic.Groupoid.Hamiltonian")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isSymplecticGroupoidAction`),
+the isotropy group at $`\xi` consists of the arrows $`(g, \xi)` with $`g` in the coadjoint
+stabilizer $`G_{\xi}`, and $`Z / \Gamma_{\xi}` is the Marsden–Weinstein–Meyer reduced space
+$`\mu^{-1}(\xi) / G_{\xi}`. The two reduced forms correspond under this identification
+({name (scope := "TauCeti.Geometry.Symplectic.Groupoid.Reduction") (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_isotropyQuotientDiffeomorphOrbitRelQuotient_eq_reducedForm_iff)}`mpullback_isotropyQuotientDiffeomorphOrbitRelQuotient_eq_reducedForm_iff`,
+in the namespace
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Basic")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`
+and the module {module -checked}`TauCeti.Geometry.Symplectic.Groupoid.Reduction`).
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsMultiplicativeAction.ker_bilinFormAt_mpullback_coe_fiber`: the kernel
-  of the restricted form is the orbit tangent space of the isotropy group.
-* `TauCeti.SmoothTwoForm.IsMultiplicativeAction.isBasic_mpullback_coe_fiber`: the restricted form
-  is basic for the projection onto the isotropy quotient.
-* `TauCeti.SmoothTwoForm.IsMultiplicativeAction.reducedForm`: the reduced form on the isotropy
-  quotient, with `TauCeti.SmoothTwoForm.IsMultiplicativeAction.mpullback_quotientMk_reducedForm`,
-  `TauCeti.SmoothTwoForm.IsMultiplicativeAction.eq_reducedForm_iff` and
-  `TauCeti.SmoothTwoForm.IsMultiplicativeAction.eval₂_reducedForm_mfderiv`.
-* `TauCeti.SmoothTwoForm.IsMultiplicativeAction.isSymplectic_reducedForm`: the reduced form is
-  symplectic.
-* `existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`, in the namespace
-  `TauCeti.SmoothTwoForm.IsMultiplicativeAction`: the reduced symplectic form on the isotropy
-  quotient exists and is unique.
+* {forward}`TauCeti.SmoothTwoForm.IsMultiplicativeAction.ker_bilinFormAt_mpullback_coe_fiber`: the
+  kernel of the restricted form is the orbit tangent space of the isotropy group.
+* {forward}`TauCeti.SmoothTwoForm.IsMultiplicativeAction.isBasic_mpullback_coe_fiber`: the
+  restricted form is basic for the projection onto the isotropy quotient.
+* {forward}`TauCeti.SmoothTwoForm.IsMultiplicativeAction.reducedForm`: the reduced form on the
+  isotropy quotient, with
+  {forward}`TauCeti.SmoothTwoForm.IsMultiplicativeAction.mpullback_quotientMk_reducedForm`,
+  {forward}`TauCeti.SmoothTwoForm.IsMultiplicativeAction.eq_reducedForm_iff` and
+  {forward}`TauCeti.SmoothTwoForm.IsMultiplicativeAction.eval₂_reducedForm_mfderiv`.
+* {forward}`TauCeti.SmoothTwoForm.IsMultiplicativeAction.isSymplectic_reducedForm`: the reduced form
+  is symplectic.
+* {forward (full := TauCeti.SmoothTwoForm.IsMultiplicativeAction.existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback)}`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsMultiplicativeAction`: the reduced symplectic form
+  on the isotropy quotient exists and is unique.
 
 ## References
 
-* M. Crainic, R. L. Fernandes and I. Mărcut, *Lectures on Poisson Geometry*, Graduate Studies in
+* M. Crainic, R. L. Fernandes and I. Mărcut, _Lectures on Poisson Geometry_, Graduate Studies in
   Mathematics 217, American Mathematical Society, 2021, Section 14.4 (reduction of symplectic
   groupoid actions, item (i) on p. 391).
-* K. Mikami and A. Weinstein, *Moments and reduction for symplectic groupoids*, Publ. Res. Inst.
+* K. Mikami and A. Weinstein, _Moments and reduction for symplectic groupoids_, Publ. Res. Inst.
   Math. Sci. 24 (1988), 121–140.
 -/
 
@@ -113,9 +123,10 @@ variable {E H E' H' EX HX : Type*}
 
 /-! ### Orbit directions of the isotropy group -/
 
-/-- **Orbit directions are null.** For a form `σ` multiplicative for the action, the orbit
-directions of the isotropy group at a point `z` of a regular level `Z = μ⁻¹(ξ)` are null for the
-restriction of `σ` to `Z`: `σ(a_X(z), di w) = Ω(a, du(dμ (di w)))`, and `dμ ∘ di = 0`. -/
+/-- *Orbit directions are null.* For a form {lean}`σ` multiplicative for the action, the orbit
+directions of the isotropy group at a point {lean}`z` of a regular level $`Z = \mu^{-1}(\xi)` are
+null for the restriction of {lean}`σ` to $`Z`:
+$`\sigma(a_X(z), di(w)) = \Omega(a, du(d\mu(di(w))))`, and $`d\mu \circ di = 0`. -/
 private theorem eval₂_mfderiv_coe_mfderiv_smul_isotropy (h : σ.IsMultiplicativeAction Ω I μ)
     (hξ : IsRegularValue K I μ ξ) (z : {x : X // μ x = ξ})
     (u : letI := IsLieGroupoid.isotropyChartedSpace I J ξ
@@ -147,11 +158,12 @@ private theorem eval₂_mfderiv_coe_mfderiv_smul_isotropy (h : σ.IsMultiplicati
 
 /-! ### The kernel of the restricted form -/
 
-/-- **The kernel of the form restricted to a level.** For a nondegenerate multiplicative form `Ω`
-on the arrows and a nondegenerate form `σ` multiplicative for the action, at every point `z` of the
-level `Z = μ⁻¹(ξ)` of a regular value `ξ`, the kernel of the restriction `i^* σ` of `σ` to `Z` is
-the tangent space of the orbit `Γ_ξ · z` of the isotropy group, the range of the differential at
-the unit of `h ↦ h · z`. -/
+/-- *The kernel of the form restricted to a level.* For a nondegenerate multiplicative form
+{lean}`Ω` on the arrows and a nondegenerate form {lean}`σ` multiplicative for the action, at every
+point {lean}`z` of the level $`Z = \mu^{-1}(\xi)` of a regular value {lean}`ξ`, the kernel of the
+restriction $`i^* \sigma` of {lean}`σ` to $`Z` is the tangent space of the orbit
+$`\Gamma_{\xi} \cdot z` of the isotropy group, the range of the differential at the unit of
+$`h \mapsto h \cdot z`. -/
 theorem ker_bilinFormAt_mpullback_coe_fiber (h : σ.IsMultiplicativeAction Ω I μ)
     (hΩ : Ω.IsMultiplicative I) (hnd : Ω.IsNondegenerate) (hσ : σ.IsNondegenerate)
     (hξ : IsRegularValue K I μ ξ) (z : {x : X // μ x = ξ}) :
@@ -214,10 +226,11 @@ theorem ker_bilinFormAt_mpullback_coe_fiber (h : σ.IsMultiplicativeAction Ω I 
 
 /-! ### Invariance and descent -/
 
-/-- **The isotropy group preserves the restricted form.** For a form `σ` multiplicative for the
-action, every element `g` of the isotropy group at a regular value `ξ` preserves the restriction
-of `σ` to the level `Z = μ⁻¹(ξ)`: along the family `z ↦ (g, z)` of the action domain, constant in
-the arrow, multiplicativity reads `σ(d(g ·) v, d(g ·) w) = σ(v, w)`. -/
+/-- *The isotropy group preserves the restricted form.* For a form {lean}`σ` multiplicative for the
+action, every element {lean}`g` of the isotropy group at a regular value {lean}`ξ` preserves the
+restriction of {lean}`σ` to the level $`Z = \mu^{-1}(\xi)`: along the family $`z \mapsto (g, z)` of
+the action domain, constant in the arrow, multiplicativity reads
+$`\sigma(d(g \cdot) v, d(g \cdot) w) = \sigma(v, w)`. -/
 private theorem mpullback_smul_isotropy (h : σ.IsMultiplicativeAction Ω I μ)
     (hξ : IsRegularValue K I μ ξ) (g : Isotropy C ξ) :
     letI := IsLieGroupoidAction.fiberChartedSpace I J hξ
@@ -253,11 +266,12 @@ private theorem mpullback_smul_isotropy (h : σ.IsMultiplicativeAction Ω I μ)
   rw [SmoothForm.eval₂_mpullback, SmoothForm.eval₂_mpullback, hfun]
   exact key
 
-/-- **The restricted form is basic.** For a form `σ` multiplicative for the action and a regular
-value `ξ` at which the isotropy group acts freely and properly on the level `Z = μ⁻¹(ξ)`, the
-restriction of `σ` to `Z` is basic for the projection `q : Z → Z / Γ_ξ` onto the isotropy
-quotient: it is invariant under `Γ_ξ`, whose orbits are the fibres of `q`, and the vertical
-vectors of `q`, the orbit directions, are null for it. -/
+/-- *The restricted form is basic.* For a form {lean}`σ` multiplicative for the action and a regular
+value {lean}`ξ` at which the isotropy group acts freely and properly on the level
+$`Z = \mu^{-1}(\xi)`, the restriction of {lean}`σ` to $`Z` is basic for the projection
+$`q : Z \to Z / \Gamma_{\xi}` onto the isotropy quotient: it is invariant under $`\Gamma_{\xi}`,
+whose orbits are the fibres of $`q`, and the vertical vectors of $`q`, the orbit directions, are
+null for it. -/
 theorem isBasic_mpullback_coe_fiber (h : σ.IsMultiplicativeAction Ω I μ)
     (hξ : IsRegularValue K I μ ξ) [ProperSMul (Isotropy C ξ) {x : X // μ x = ξ}]
     [IsCancelSMul (Isotropy C ξ) {x : X // μ x = ξ}] :
@@ -296,13 +310,14 @@ theorem isBasic_mpullback_coe_fiber (h : σ.IsMultiplicativeAction Ω I μ)
 
 /-! ### The reduced form -/
 
-/-- **The reduced form of a groupoid action.** For a form `σ` multiplicative for the action and a
-regular value `ξ` at which the isotropy group `Γ_ξ` acts freely and properly on the level
-`Z = μ⁻¹(ξ)`, the reduced form `ω_red` on the isotropy quotient `Z / Γ_ξ` is the descent of the
-basic restriction `i^* σ` along the projection `q : Z → Z / Γ_ξ`, the unique two-form with
-`q^* ω_red = i^* σ` (`TauCeti.SmoothTwoForm.IsMultiplicativeAction.eq_reducedForm_iff`). It is
-symplectic when `σ` is symplectic and `Ω` is nondegenerate and multiplicative
-(`TauCeti.SmoothTwoForm.IsMultiplicativeAction.isSymplectic_reducedForm`). -/
+/-- *The reduced form of a groupoid action.* For a form {lean}`σ` multiplicative for the action and
+a regular value {lean}`ξ` at which the isotropy group $`\Gamma_{\xi}` acts freely and properly on
+the level $`Z = \mu^{-1}(\xi)`, the reduced form $`\omega_{\mathrm{red}}` on the isotropy quotient
+$`Z / \Gamma_{\xi}` is the descent of the basic restriction $`i^* \sigma` along the projection
+$`q : Z \to Z / \Gamma_{\xi}`, the unique two-form with $`q^* \omega_{\mathrm{red}} = i^* \sigma`
+({forward}`TauCeti.SmoothTwoForm.IsMultiplicativeAction.eq_reducedForm_iff`). It is symplectic when
+{lean}`σ` is symplectic and {lean}`Ω` is nondegenerate and multiplicative
+({forward}`TauCeti.SmoothTwoForm.IsMultiplicativeAction.isSymplectic_reducedForm`). -/
 def reducedForm (h : σ.IsMultiplicativeAction Ω I μ) (hξ : IsRegularValue K I μ ξ)
     [ProperSMul (Isotropy C ξ) {x : X // μ x = ξ}]
     [IsCancelSMul (Isotropy C ξ) {x : X // μ x = ξ}] :
@@ -326,8 +341,9 @@ def reducedForm (h : σ.IsMultiplicativeAction Ω I μ) (hξ : IsRegularValue K 
 variable [ProperSMul (Isotropy C ξ) {x : X // μ x = ξ}]
   [IsCancelSMul (Isotropy C ξ) {x : X // μ x = ξ}]
 
-/-- The reduced form pulls back along the projection `q : Z → Z / Γ_ξ` onto the isotropy quotient
-to the restriction of `σ` to the level `Z = μ⁻¹(ξ)`: `q^* ω_red = i^* σ`. -/
+/-- The reduced form pulls back along the projection $`q : Z \to Z / \Gamma_{\xi}` onto the isotropy
+quotient to the restriction of {lean}`σ` to the level $`Z = \mu^{-1}(\xi)`:
+$`q^* \omega_{\mathrm{red}} = i^* \sigma`. -/
 @[simp]
 theorem mpullback_quotientMk_reducedForm (h : σ.IsMultiplicativeAction Ω I μ)
     (hξ : IsRegularValue K I μ ξ) :
@@ -346,9 +362,9 @@ theorem mpullback_quotientMk_reducedForm (h : σ.IsMultiplicativeAction Ω I μ)
   have := IsLieGroupoidAction.isManifold_isotropyQuotient I J hξ
   exact SmoothForm.mpullback_descendedForm
 
-/-- **Uniqueness of the reduced form**: it is the only two-form on the isotropy quotient
-`Z / Γ_ξ` whose pullback along the projection `q : Z → Z / Γ_ξ` is the restriction of `σ` to the
-level `Z = μ⁻¹(ξ)`. -/
+/-- *Uniqueness of the reduced form*: it is the only two-form on the isotropy quotient
+$`Z / \Gamma_{\xi}` whose pullback along the projection $`q : Z \to Z / \Gamma_{\xi}` is the
+restriction of {lean}`σ` to the level $`Z = \mu^{-1}(\xi)`. -/
 theorem eq_reducedForm_iff (h : σ.IsMultiplicativeAction Ω I μ) (hξ : IsRegularValue K I μ ξ)
     {η : letI := IsLieGroupoidAction.fiberChartedSpace I J hξ
       letI := IsLieGroupoidAction.isotropyQuotientChartedSpace I J hξ
@@ -376,8 +392,8 @@ theorem eq_reducedForm_iff (h : σ.IsMultiplicativeAction Ω I μ) (hξ : IsRegu
   exact SmoothForm.eq_descendedForm_iff
 
 /-- The reduced form evaluates on images under the differential of the projection
-`q : Z → Z / Γ_ξ` as the restriction of `σ` to the level `Z = μ⁻¹(ξ)`:
-`ω_red(dq v, dq w) = σ(di v, di w)`. -/
+$`q : Z \to Z / \Gamma_{\xi}` as the restriction of {lean}`σ` to the level $`Z = \mu^{-1}(\xi)`:
+$`\omega_{\mathrm{red}}(dq(v), dq(w)) = \sigma(di(v), di(w))`. -/
 theorem eval₂_reducedForm_mfderiv (h : σ.IsMultiplicativeAction Ω I μ)
     (hξ : IsRegularValue K I μ ξ) (z : {x : X // μ x = ξ})
     (v w : letI := IsLieGroupoidAction.fiberChartedSpace I J hξ
@@ -409,10 +425,11 @@ theorem eval₂_reducedForm_mfderiv (h : σ.IsMultiplicativeAction Ω I μ)
   have := IsLieGroupoidAction.isManifold_isotropyQuotient I J hξ
   exact (SmoothTwoForm.eval₂_descendedForm_mfderiv z v w).trans (SmoothForm.eval₂_mpullback ..)
 
-/-- **The reduced form is symplectic.** For a nondegenerate multiplicative form `Ω` on the arrows
-and a symplectic form `σ` multiplicative for the action, the reduced form on the isotropy quotient
-`Z / Γ_ξ` is symplectic: the restriction of `σ` to the level is closed, and its kernel, the
-orbit tangent space of the isotropy group, is the kernel of the differential of the projection. -/
+/-- *The reduced form is symplectic.* For a nondegenerate multiplicative form {lean}`Ω` on the
+arrows and a symplectic form {lean}`σ` multiplicative for the action, the reduced form on the
+isotropy quotient $`Z / \Gamma_{\xi}` is symplectic: the restriction of {lean}`σ` to the level is
+closed, and its kernel, the orbit tangent space of the isotropy group, is the kernel of the
+differential of the projection. -/
 theorem isSymplectic_reducedForm (h : σ.IsMultiplicativeAction Ω I μ)
     (hΩ : Ω.IsMultiplicative I) (hnd : Ω.IsNondegenerate) (hσ : σ.IsSymplectic)
     (hξ : IsRegularValue K I μ ξ) :
@@ -429,13 +446,15 @@ theorem isSymplectic_reducedForm (h : σ.IsMultiplicativeAction Ω I μ)
     (h.ker_bilinFormAt_mpullback_coe_fiber hΩ hnd hσ.isNondegenerate hξ z).trans
       (IsLieGroupoidAction.ker_mfderiv_quotientMk_isotropy I J hξ z).symm⟩
 
-/-- **The reduced symplectic form of a symplectic groupoid action.** Let `Ω` be a nondegenerate
-multiplicative form on the arrows of a Lie groupoid acting on `X` along `μ`, let `σ` be a
-symplectic form on `X` multiplicative for the action, and let `ξ` be a regular value of `μ` at
-which the isotropy group `Γ_ξ` acts freely and properly on the level `Z = μ⁻¹(ξ)`. Then there is a
-unique symplectic form `ω_red` on the isotropy quotient `Z / Γ_ξ` whose pullback along the
-projection `q : Z → Z / Γ_ξ` is the restriction of `σ` to `Z`, `q^* ω_red = i^* σ`: the reduced
-form `TauCeti.SmoothTwoForm.IsMultiplicativeAction.reducedForm`. -/
+/-- *The reduced symplectic form of a symplectic groupoid action.* Let {lean}`Ω` be a nondegenerate
+multiplicative form on the arrows of a Lie groupoid acting on {lean}`X` along {lean}`μ`, let
+{lean}`σ` be a symplectic form on {lean}`X` multiplicative for the action, and let {lean}`ξ` be a
+regular value of {lean}`μ` at which the isotropy group $`\Gamma_{\xi}` acts freely and properly on
+the level $`Z = \mu^{-1}(\xi)`. Then there is a unique symplectic form $`\omega_{\mathrm{red}}` on
+the isotropy quotient $`Z / \Gamma_{\xi}` whose pullback along the projection
+$`q : Z \to Z / \Gamma_{\xi}` is the restriction of {lean}`σ` to $`Z`,
+$`q^* \omega_{\mathrm{red}} = i^* \sigma`: the reduced form
+{name}`TauCeti.SmoothTwoForm.IsMultiplicativeAction.reducedForm`. -/
 theorem existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback
     (h : σ.IsMultiplicativeAction Ω I μ) (hΩ : Ω.IsMultiplicative I) (hnd : Ω.IsNondegenerate)
     (hσ : σ.IsSymplectic) (hξ : IsRegularValue K I μ ξ) :

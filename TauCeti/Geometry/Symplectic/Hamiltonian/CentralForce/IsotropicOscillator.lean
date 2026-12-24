@@ -11,70 +11,78 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.ODE.ExistUnique
 import Mathlib.Topology.Instances.Real.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orbits of the isotropic harmonic oscillator
 
-Let `V` be a real inner product space. The isotropic harmonic oscillator of mass `m` and angular
-frequency `ν` is the central force with potential `U(r) = m ν² r² / 2`, with Hamiltonian
-`H(q, p) = ‖p‖² / (2m) + m ν² ‖q‖² / 2` on the phase space `V × V`. Unlike a general central
-force, it is smooth on the whole phase space, including the collision set `q = 0`, and Hamilton's
-equations `q' = p / m`, `p' = -m ν² q` hold everywhere
-(`TauCeti.stdSymplecticForm_hamiltonianVectorField_isotropicOscillator`).
+Let $`V` be a real inner product space. The isotropic harmonic oscillator of mass $`m` and angular
+frequency $`\nu` is the central force with potential $`U(r) = m \nu^2 r^2 / 2`, with Hamiltonian
+$`H(q, p) = \|p\|^2 / (2m) + m \nu^2 \|q\|^2 / 2` on the phase space $`V \times V`. Unlike a general
+central force, it is smooth on the whole phase space, including the collision set $`q = 0`, and
+Hamilton's equations $`q' = p / m`, $`p' = -m \nu^2 q` hold everywhere
+({forward}`TauCeti.stdSymplecticForm_hamiltonianVectorField_isotropicOscillator`).
 
-For `m ν ≠ 0` they are solved by the linear evolution
+For $`m \nu \ne 0` they are solved by the linear evolution
 
-`q(t) = cos (ν t) q + sin (ν t) / (m ν) p`,  `p(t) = -m ν sin (ν t) q + cos (ν t) p`
+$`q(t) = \cos(\nu t) q + \sin(\nu t) / (m \nu) p`,  $`p(t) = -m \nu \sin(\nu t) q + \cos(\nu t) p`
 
-(`TauCeti.isotropicOscillatorEvolution`), which is jointly smooth in time and initial point,
-satisfies the flow law, preserves the standard symplectic form, the energy and the squared angular
-momentum `ℓ² = ‖q‖² ‖p‖² - ⟪q, p⟫²`, and is the only solution: every integral curve of the
-Hamiltonian vector field defined for all times is an orbit of it
-(`TauCeti.eq_isotropicOscillatorEvolution_of_hasDerivAt`). In finite dimension it is therefore the
-generic Hamiltonian flow `TauCeti.SymplecticForm.hamiltonianFlow`
-(`TauCeti.hamiltonianFlow_isotropicOscillator`).
+({forward}`TauCeti.isotropicOscillatorEvolution`), which is jointly smooth in time and initial
+point, satisfies the flow law, preserves the standard symplectic form, the energy and the squared
+angular momentum $`\ell^2 = \|q\|^2 \|p\|^2 - \langle q, p \rangle^2`, and is the only solution:
+every integral curve of the Hamiltonian vector field defined for all times is an orbit of it
+({forward}`TauCeti.eq_isotropicOscillatorEvolution_of_hasDerivAt`). In finite dimension it is
+therefore the generic Hamiltonian flow {name}`TauCeti.SymplecticForm.hamiltonianFlow`
+({forward}`TauCeti.hamiltonianFlow_isotropicOscillator`).
 
 This describes all orbits of the isotropic oscillator. They are closed and bounded:
 
-* every orbit is periodic with period `2π / ν`, independent of the energy, and away from the
+* every orbit is periodic with period $`2\pi / \nu`, independent of the energy, and away from the
   equilibrium at the origin it returns to its starting point exactly at the integer multiples of
-  `2π / ν` (`TauCeti.isotropicOscillatorEvolution_eq_self_iff`);
-* every orbit has compact range (`TauCeti.isCompact_range_isotropicOscillatorEvolution`).
+  $`2\pi / \nu` ({forward}`TauCeti.isotropicOscillatorEvolution_eq_self_iff`);
+* every orbit has compact range ({forward}`TauCeti.isCompact_range_isotropicOscillatorEvolution`).
 
-An orbit avoids the collision set `q = 0` for all times exactly when its squared angular momentum
-`ℓ²` is nonzero, that is, when position and momentum are linearly independent
-(`TauCeti.forall_fst_isotropicOscillatorEvolution_ne_zero_iff`); when `ℓ² = 0` the orbit reaches
-the origin. Thus the orbits with nonzero angular momentum are exactly the closed bounded
-noncollision orbits. The radial quadratures of the same potential, with radial period `π / ν`,
-half the period of the orbit, are computed in
-`TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.RadialAction`.
+An orbit avoids the collision set $`q = 0` for all times exactly when its squared angular momentum
+$`\mathcal{l}^2` is nonzero, that is, when position and momentum are linearly independent
+({forward}`TauCeti.forall_fst_isotropicOscillatorEvolution_ne_zero_iff`); when $`\mathcal{l}^2 = 0`
+the orbit reaches the origin. Thus the orbits with nonzero angular momentum are exactly the closed
+bounded noncollision orbits. The radial quadratures of the same potential, with radial period
+$`\pi / \nu`, half the period of the orbit, are computed in
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.RadialAction`.
 
 ## Main declarations
 
-* `TauCeti.stdSymplecticForm_hamiltonianVectorField_isotropicOscillator`: Hamilton's equations.
-* `TauCeti.isotropicOscillatorVelocity m ν`: the Hamiltonian vector field as a continuous linear
-  map, globally Lipschitz (`TauCeti.lipschitzWith_hamiltonianVectorField_isotropicOscillator`).
-* `TauCeti.isotropicOscillatorEvolution m ν t`: the time-`t` evolution.
-* `TauCeti.hasDerivAt_isotropicOscillatorEvolution`: the evolution solves Hamilton's equations.
-* `TauCeti.eq_isotropicOscillatorEvolution_of_hasDerivAt`: every global integral curve is an orbit
-  of the evolution.
-* `TauCeti.hamiltonianFlow_isotropicOscillator`: the evolution is the Hamiltonian flow.
-* `TauCeti.isotropicOscillatorEvolution_add`: the flow law.
-* `TauCeti.stdSymplecticForm_isotropicOscillatorEvolution`: the evolution is symplectic.
-* `TauCeti.centralForceHamiltonian_isotropicOscillatorEvolution`,
-  `TauCeti.sq_sub_inner_sq_isotropicOscillatorEvolution`: conservation of energy and of `ℓ²`.
-* `TauCeti.periodic_isotropicOscillatorEvolution`,
-  `TauCeti.isotropicOscillatorEvolution_eq_self_iff`: the orbits are periodic, with period lattice
-  `(2π / ν) ℤ` away from the origin.
-* `TauCeti.isCompact_range_isotropicOscillatorEvolution`: the orbits are bounded.
-* `TauCeti.forall_fst_isotropicOscillatorEvolution_ne_zero_iff`: an orbit avoids collision exactly
-  when `ℓ² ≠ 0`.
+* {forward}`TauCeti.stdSymplecticForm_hamiltonianVectorField_isotropicOscillator`: Hamilton's
+  equations.
+* {forward_lean (ns := TauCeti)}`TauCeti.isotropicOscillatorVelocity (V := ℝ) m ν`: the Hamiltonian
+  vector field as a continuous linear map, globally Lipschitz
+  ({forward}`TauCeti.lipschitzWith_hamiltonianVectorField_isotropicOscillator`).
+* {forward_lean (ns := TauCeti)}`TauCeti.isotropicOscillatorEvolution (V := ℝ) m ν t`: the time-$`t`
+  evolution.
+* {forward}`TauCeti.hasDerivAt_isotropicOscillatorEvolution`: the evolution solves Hamilton's
+  equations.
+* {forward}`TauCeti.eq_isotropicOscillatorEvolution_of_hasDerivAt`: every global integral curve is
+  an orbit of the evolution.
+* {forward}`TauCeti.hamiltonianFlow_isotropicOscillator`: the evolution is the Hamiltonian flow.
+* {forward}`TauCeti.isotropicOscillatorEvolution_add`: the flow law.
+* {forward}`TauCeti.stdSymplecticForm_isotropicOscillatorEvolution`: the evolution is symplectic.
+* {forward}`TauCeti.centralForceHamiltonian_isotropicOscillatorEvolution`,
+  {forward}`TauCeti.sq_sub_inner_sq_isotropicOscillatorEvolution`: conservation of energy and of
+  $`\mathcal{l}^2`.
+* {forward}`TauCeti.periodic_isotropicOscillatorEvolution`,
+  {forward}`TauCeti.isotropicOscillatorEvolution_eq_self_iff`: the orbits are periodic, with period
+  lattice $`(2\pi / \nu) \mathbb{Z}` away from the origin.
+* {forward}`TauCeti.isCompact_range_isotropicOscillatorEvolution`: the orbits are bounded.
+* {forward}`TauCeti.forall_fst_isotropicOscillatorEvolution_ne_zero_iff`: an orbit avoids collision
+  exactly when $`\mathcal{l}^2 \ne 0`.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Sections 5 and 8.
-* H. Goldstein, C. Poole, J. Safko, *Classical Mechanics*, 3rd ed., Addison-Wesley, 2002,
+* H. Goldstein, C. Poole, J. Safko, _Classical Mechanics_, 3rd ed., Addison-Wesley, 2002,
   Sections 3.6 and 10.8.
 -/
 
@@ -89,9 +97,9 @@ open scoped InnerProductSpace
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {m ν : ℝ}
 
-/-- The Hamiltonian vector field `(q, p) ↦ (p / m, -m ν² q)` of the isotropic harmonic oscillator
-of mass `m` and angular frequency `ν`, a continuous linear map
-(`TauCeti.hamiltonianVectorField_isotropicOscillator`). -/
+/-- The Hamiltonian vector field $`(q, p) \mapsto (p / m, -m \nu^2 q)` of the isotropic harmonic
+oscillator of mass {lean}`m` and angular frequency {lean}`ν`, a continuous linear map
+({forward}`TauCeti.hamiltonianVectorField_isotropicOscillator`). -/
 def isotropicOscillatorVelocity (m ν : ℝ) : (V × V) →L[ℝ] V × V :=
   (m⁻¹ • ContinuousLinearMap.snd ℝ V V).prod (-((m * ν ^ 2) • ContinuousLinearMap.fst ℝ V V))
 
@@ -100,12 +108,12 @@ theorem isotropicOscillatorVelocity_apply (m ν : ℝ) (x : V × V) :
     isotropicOscillatorVelocity m ν x = (m⁻¹ • x.2, -((m * ν ^ 2) • x.1)) :=
   (rfl)
 
-/-- The time-`t` evolution of the isotropic harmonic oscillator of mass `m` and angular frequency
-`ν`, the linear map
-`(q, p) ↦ (cos (ν t) q + sin (ν t) / (m ν) p, -m ν sin (ν t) q + cos (ν t) p)`. For `m ν ≠ 0` its
-orbits are the integral curves of Hamilton's equations `q' = p / m`, `p' = -m ν² q`
-(`TauCeti.hasDerivAt_isotropicOscillatorEvolution`,
-`TauCeti.eq_isotropicOscillatorEvolution_of_hasDerivAt`). -/
+/-- The time-{lean}`t` evolution of the isotropic harmonic oscillator of mass {lean}`m` and angular
+frequency {lean}`ν`, the linear map
+$`(q, p) \mapsto (\cos(\nu t) q + \sin(\nu t) / (m \nu) p, -m \nu \sin(\nu t) q + \cos(\nu t) p)`.
+For $`m \nu \ne 0` its orbits are the integral curves of Hamilton's equations $`q' = p / m`,
+$`p' = -m \nu^2 q` ({forward}`TauCeti.hasDerivAt_isotropicOscillatorEvolution`,
+{forward}`TauCeti.eq_isotropicOscillatorEvolution_of_hasDerivAt`). -/
 def isotropicOscillatorEvolution (m ν t : ℝ) : (V × V) →L[ℝ] V × V :=
   (Real.cos (ν * t) • ContinuousLinearMap.fst ℝ V V +
       (Real.sin (ν * t) / (m * ν)) • ContinuousLinearMap.snd ℝ V V).prod
@@ -141,13 +149,13 @@ theorem contDiff_isotropicOscillatorEvolution (m ν : ℝ) {n : WithTop ℕ∞} 
   simp only [isotropicOscillatorEvolution_apply]
   fun_prop
 
-/-- Each orbit `t ↦ Φ_t(x)` of the evolution is continuous. -/
+/-- Each orbit $`t \mapsto \Phi_t(x)` of the evolution is continuous. -/
 theorem continuous_isotropicOscillatorEvolution (m ν : ℝ) (x : V × V) :
     Continuous fun t ↦ isotropicOscillatorEvolution m ν t x := by
   simp only [isotropicOscillatorEvolution_apply]
   fun_prop
 
-/-- **The flow law**: evolution for successive times is evolution for their sum. -/
+/-- *The flow law*: evolution for successive times is evolution for their sum. -/
 theorem isotropicOscillatorEvolution_add (hm : m ≠ 0) (hν : ν ≠ 0) (s t : ℝ) (x : V × V) :
     isotropicOscillatorEvolution m ν (s + t) x =
       isotropicOscillatorEvolution m ν s (isotropicOscillatorEvolution m ν t x) := by
@@ -161,14 +169,15 @@ theorem isotropicOscillatorEvolution_neg_apply (hm : m ≠ 0) (hν : ν ≠ 0) (
     isotropicOscillatorEvolution m ν (-t) (isotropicOscillatorEvolution m ν t x) = x := by
   rw [← isotropicOscillatorEvolution_add hm hν, neg_add_cancel, isotropicOscillatorEvolution_zero]
 
-/-- The coefficient matrix of the evolution has determinant `cos² (ν t) + sin² (ν t) = 1`. -/
+/-- The coefficient matrix of the evolution has determinant $`\cos^2(\nu(t)) + \sin^2(\nu(t)) = 1`.
+-/
 private theorem det_isotropicOscillatorEvolution (hm : m ≠ 0) (hν : ν ≠ 0) (t : ℝ) :
     Real.cos (ν * t) * Real.cos (ν * t) -
       Real.sin (ν * t) / (m * ν) * -(m * ν * Real.sin (ν * t)) = 1 := by
   field_simp
   linear_combination Real.cos_sq_add_sin_sq (ν * t)
 
-/-- The evolution preserves the standard symplectic form of `V × V`. -/
+/-- The evolution preserves the standard symplectic form of $`V \times V`. -/
 theorem stdSymplecticForm_isotropicOscillatorEvolution (hm : m ≠ 0) (hν : ν ≠ 0) (t : ℝ)
     (u w : V × V) :
     stdSymplecticForm (isotropicOscillatorEvolution m ν t u)
@@ -178,8 +187,9 @@ theorem stdSymplecticForm_isotropicOscillatorEvolution (hm : m ≠ 0) (hν : ν 
     inner_add_right, real_inner_smul_left, real_inner_smul_right]
   linear_combination (⟪u.1, w.2⟫_ℝ - ⟪u.2, w.1⟫_ℝ) * hdet
 
-/-- The evolution preserves the squared angular momentum `ℓ² = ‖q‖² ‖p‖² - ⟪q, p⟫²`, at every
-point of the phase space, including the collision set. -/
+/-- The evolution preserves the squared angular momentum
+$`\ell^2 = \|q\|^2 \|p\|^2 - \langle q, p \rangle^2`, at every point of the phase space, including
+the collision set. -/
 theorem sq_sub_inner_sq_isotropicOscillatorEvolution (hm : m ≠ 0) (hν : ν ≠ 0) (t : ℝ)
     (x : V × V) :
     ‖(isotropicOscillatorEvolution m ν t x).1‖ ^ 2 *
@@ -190,8 +200,8 @@ theorem sq_sub_inner_sq_isotropicOscillatorEvolution (hm : m ≠ 0) (hν : ν �
   have hdet := det_isotropicOscillatorEvolution hm hν t
   rw [isotropicOscillatorEvolution_apply, sq_sub_inner_sq_smul_add_smul, hdet, one_pow, one_mul]
 
-/-- **Conservation of energy**: the evolution preserves the Hamiltonian
-`‖p‖² / (2m) + m ν² ‖q‖² / 2` of the isotropic oscillator. -/
+/-- *Conservation of energy*: the evolution preserves the Hamiltonian
+$`\|p\|^2 / (2m) + m \nu^2 \|q\|^2 / 2` of the isotropic oscillator. -/
 theorem centralForceHamiltonian_isotropicOscillatorEvolution (hm : m ≠ 0) (hν : ν ≠ 0) (t : ℝ)
     (x : V × V) :
     centralForceHamiltonian m (fun r ↦ m * ν ^ 2 * r ^ 2 / 2)
@@ -206,17 +216,17 @@ theorem centralForceHamiltonian_isotropicOscillatorEvolution (hm : m ≠ 0) (hν
 
 /-! ### Closed orbits -/
 
-/-- Every orbit of the isotropic oscillator is periodic with period `2π / ν`, independent of the
-energy. -/
+/-- Every orbit of the isotropic oscillator is periodic with period $`2\pi / \nu`, independent of
+the energy. -/
 theorem periodic_isotropicOscillatorEvolution (hν : ν ≠ 0) (x : V × V) :
     Function.Periodic (fun t ↦ isotropicOscillatorEvolution m ν t x) (2 * π / ν) := by
   intro t
   have h : ν * (t + 2 * π / ν) = ν * t + 2 * π := by field_simp
   simp only [isotropicOscillatorEvolution_apply, h, Real.cos_add_two_pi, Real.sin_add_two_pi]
 
-/-- **The period lattice of the isotropic oscillator** is `(2π / ν) ℤ`: an orbit starting away from
-the equilibrium at the origin is back at its starting point at time `t` exactly when `t` is an
-integer multiple of `2π / ν`. -/
+/-- *The period lattice of the isotropic oscillator* is $`(2\pi / \nu) \mathbb{Z}`: an orbit
+starting away from the equilibrium at the origin is back at its starting point at time {lean}`t`
+exactly when {lean}`t` is an integer multiple of $`2\pi / \nu`. -/
 theorem isotropicOscillatorEvolution_eq_self_iff (hm : m ≠ 0) (hν : ν ≠ 0) {x : V × V}
     (hx : x ≠ 0) (t : ℝ) :
     isotropicOscillatorEvolution m ν t x = x ↔ t ∈ AddSubgroup.zmultiples (2 * π / ν) := by
@@ -258,9 +268,10 @@ theorem isCompact_range_isotropicOscillatorEvolution (hν : ν ≠ 0) (x : V × 
     (div_ne_zero (mul_ne_zero two_ne_zero Real.pi_ne_zero) hν)
     (continuous_isotropicOscillatorEvolution m ν x)
 
-/-- **Noncollision of the isotropic oscillator.** An orbit avoids the collision set `q = 0` for all
-times exactly when its squared angular momentum `ℓ² = ‖q‖² ‖p‖² - ⟪q, p⟫²` is nonzero, that is,
-when `q` and `p` are linearly independent. When `ℓ² = 0`, the orbit reaches the origin. -/
+/-- *Noncollision of the isotropic oscillator.* An orbit avoids the collision set $`q = 0` for all
+times exactly when its squared angular momentum $`\ell^2 = \|q\|^2 \|p\|^2 - \langle q, p \rangle^2`
+is nonzero, that is, when $`q` and $`p` are linearly independent. When $`\mathcal{l}^2 = 0`, the
+orbit reaches the origin. -/
 theorem forall_fst_isotropicOscillatorEvolution_ne_zero_iff (hm : m ≠ 0) (hν : ν ≠ 0)
     (x : V × V) :
     (∀ t, (isotropicOscillatorEvolution m ν t x).1 ≠ 0) ↔
@@ -292,10 +303,11 @@ theorem forall_fst_isotropicOscillatorEvolution_ne_zero_iff (hm : m ≠ 0) (hν 
 
 variable [FiniteDimensional ℝ V]
 
-/-- **Hamilton's equations of the isotropic oscillator** `H(q, p) = ‖p‖² / (2m) + m ν² ‖q‖² / 2`:
-`q' = p / m` and `p' = -m ν² q`. Unlike the general central-force formula
-`TauCeti.stdSymplecticForm_hamiltonianVectorField_centralForceHamiltonian`, this holds at every
-point, including the collision set `q = 0`. -/
+/-- *Hamilton's equations of the isotropic oscillator*
+$`H(q, p) = \|p\|^2 / (2m) + m \nu^2 \|q\|^2 / 2`: $`q' = p / m` and $`p' = -m \nu^2 q`. Unlike the
+general central-force formula
+{name}`TauCeti.stdSymplecticForm_hamiltonianVectorField_centralForceHamiltonian`, this holds at
+every point, including the collision set $`q = 0`. -/
 theorem stdSymplecticForm_hamiltonianVectorField_isotropicOscillator (m ν : ℝ) (x : V × V) :
     (stdSymplecticForm (V := V)).hamiltonianVectorField
         (centralForceHamiltonian m fun r ↦ m * ν ^ 2 * r ^ 2 / 2) x =
@@ -313,7 +325,7 @@ theorem stdSymplecticForm_hamiltonianVectorField_isotropicOscillator (m ν : ℝ
   simpa using stdSymplecticForm_hamiltonianVectorField hH
 
 /-- The Hamiltonian vector field of the isotropic oscillator is the continuous linear map
-`TauCeti.isotropicOscillatorVelocity`. -/
+{name}`TauCeti.isotropicOscillatorVelocity`. -/
 theorem hamiltonianVectorField_isotropicOscillator (m ν : ℝ) :
     (stdSymplecticForm (V := V)).hamiltonianVectorField
         (centralForceHamiltonian m fun r ↦ m * ν ^ 2 * r ^ 2 / 2) =
@@ -328,8 +340,8 @@ theorem lipschitzWith_hamiltonianVectorField_isotropicOscillator (m ν : ℝ) :
   rw [hamiltonianVectorField_isotropicOscillator]
   exact ContinuousLinearMap.lipschitzWith _
 
-/-- The evolution solves Hamilton's equations of the isotropic oscillator: `t ↦ Φ_t(x)` is an
-integral curve of its Hamiltonian vector field through `x`. -/
+/-- The evolution solves Hamilton's equations of the isotropic oscillator: $`t \mapsto \Phi_t(x)` is
+an integral curve of its Hamiltonian vector field through {lean}`x`. -/
 theorem hasDerivAt_isotropicOscillatorEvolution (hm : m ≠ 0) (hν : ν ≠ 0) (x : V × V) (t : ℝ) :
     HasDerivAt (fun s ↦ isotropicOscillatorEvolution m ν s x)
       ((stdSymplecticForm (V := V)).hamiltonianVectorField
@@ -350,9 +362,9 @@ theorem hasDerivAt_isotropicOscillatorEvolution (hm : m ≠ 0) (hν : ν ≠ 0) 
     smul_add, smul_smul]
   constructor <;> match_scalars <;> field_simp
 
-/-- **Uniqueness of the motion.** Every integral curve `γ` of the Hamiltonian vector field of the
-isotropic oscillator defined for all times is an orbit of the evolution:
-`γ t = Φ_(t - t₀)(γ t₀)` for all `t₀` and `t`. -/
+/-- *Uniqueness of the motion.* Every integral curve {lean}`γ` of the Hamiltonian vector field of
+the isotropic oscillator defined for all times is an orbit of the evolution:
+$`\gamma t = \Phi_{t - t_0}(\gamma t_0)` for all {lean}`t₀` and {lean}`t`. -/
 theorem eq_isotropicOscillatorEvolution_of_hasDerivAt (hm : m ≠ 0) (hν : ν ≠ 0) {γ : ℝ → V × V}
     (hγ : ∀ t, HasDerivAt γ ((stdSymplecticForm (V := V)).hamiltonianVectorField
       (centralForceHamiltonian m fun r ↦ m * ν ^ 2 * r ^ 2 / 2) (γ t)) t) (t₀ t : ℝ) :

@@ -18,90 +18,102 @@ import TauCeti.MeasureTheory.Measure.BubblingSet
 import TauCeti.Order.Filter.AtTopBot
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence.Congr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Breaking Floer cylinders, half-cylinders and long necks converge to chains of levels
 
-Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, such as a closed
-symplectic manifold, let `H` be a Hamiltonian of period one in time all of whose `1`-periodic
-orbits are nondegenerate, and let `J_t` be almost complex structures of period one, uniformly tame
-with respect to an injective immersion `e : M → F` into a finite-dimensional normed space, such as
-a Whitney embedding. Let `u_k` be Floer cylinders `∂ₛu + J_t(u) (∂ₜu - X_{H_t}(u)) = 0` of energy
-at most `E₀`, running from an orbit `x₀` at `s → -∞` to an orbit `x₁` at `s → ∞`.
+Let $`\omega` be a nondegenerate two-form on a compact boundaryless manifold $`M`, such as a closed
+symplectic manifold, let $`H` be a Hamiltonian of period one in time all of whose $`1`-periodic
+orbits are nondegenerate, and let $`J_t` be almost complex structures of period one, uniformly tame
+with respect to an injective immersion $`e : M \to F` into a finite-dimensional normed space, such
+as a Whitney embedding. Let $`u_k` be Floer cylinders
+$`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0` of energy at most $`E_0`, running from an
+orbit $`x_0` at $`s \to -\infty` to an orbit $`x_1` at $`s \to \infty`.
 
 This file proves that along a subsequence the cylinders converge to a chain of levels joined at
 orbits, the multi-level breaking limit up to the sphere bubbles
-(`exists_pos_forall_exists_strictMono_levels_of_floer`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`). There are finitely many heights `σ_i(n)`, `i < m`,
-drifting apart, such that:
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_of_floer)}`exists_pos_forall_exists_strictMono_levels_of_floer`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). There are finitely many heights
+$`\sigma_i(n)`, $`i < m`, drifting apart, such that:
 
-* each window `(σ_i(n), σ_i(n) + ℓ) × [0, 1]` carries energy at least `δ`, and every window of
-  length `ℓ` far from all heights carries energy less than `δ`;
-* the translates `(s, t) ↦ u_n(s + σ_i(n), t)` converge, locally uniformly after `e`, off the
-  translates `Z_i + (0, ℤ)` of a finite set `Z_i` of bubbling points of the strip, with
-  `#Z_i * κ ≤ E₀` for a quantum `κ > 0` fixed before the sequence, to a level `v_i`: a `C¹` Floer
-  cylinder off these points, of energy at most `E₀`;
-* there are orbits `x₀ = γ_0, γ_1, …, γ_m = x₁` such that each level `v_i` runs from `γ_i` at
-  `s → -∞` to `γ_(i+1)` at `s → ∞`, its loops converging pointwise in `M` and uniformly in time
-  after `e`. Without heights, `x₀ = x₁`.
+* each window $`(\sigma_i(n), \sigma_i(n) + \mathcal{l}) \times [0, 1]` carries energy at least
+  $`\delta`, and every window of length $`\mathcal{l}` far from all heights carries energy less than
+  $`\delta`;
+* the translates $`(s, t) \mapsto u_n(s + \sigma_i(n), t)` converge, locally uniformly after $`e`,
+  off the translates $`Z_i + (0, \mathbb{Z})` of a finite set $`Z_i` of bubbling points of the
+  strip, with $`\#Z_i \cdot \kappa \le E_0` for a quantum $`\kappa > 0` fixed before the sequence,
+  to a level $`v_i`: a $`C^1` Floer cylinder off these points, of energy at most $`E_0`;
+* there are orbits $`x_0 = \gamma_0, \gamma_1, \ldots, \gamma_m = x_1` such that each level $`v_i`
+  runs from $`\gamma_i` at $`s \to -\infty` to $`\gamma_{i+1}` at $`s \to \infty`, its loops
+  converging pointwise in $`M` and uniformly in time after $`e`. Without heights, $`x_0 = x_1`.
 
-No hypothesis on the topology of `M` is needed: sphere bubbles are allowed, at the points of the
-sets `Z_i`. Compare `TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Convergence`, which
-in a weakly exact manifold, where no sphere bubbles off, chooses the heights at regular action
-values.
+No hypothesis on the topology of $`M` is needed: sphere bubbles are allowed, at the points of the
+sets $`Z_i`. Compare
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Convergence`, which in a
+weakly exact manifold, where no sphere bubbles off, chooses the heights at regular action values.
 
-**Proof.** The heights are those of
-`exists_pos_forall_exists_strictMono_heights_of_floer`, where the energy concentrates. For any
-finitely many heights, the translates at each height are Floer cylinders of energy at most `E₀`
-(`TauCeti.SmoothTwoForm.isComplexLinearMap_and_integrableOn_and_setIntegral_le_comp_add_right`),
-so along a further subsequence they converge off finitely many bubbling points to a level which
-runs between two orbits
-(`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_cylindrical`), and one
-subsequence serves for all the heights (`TauCeti.extraction_forall_mem_finset`); this is
-`exists_pos_forall_exists_mem_periodicSolutions_subseq_comp_add_off_translates`. The levels
-converge at `t = 0` far out along their ends, where there are no bubbling points, so the matching
-of the heights theorem applies: the end orbit of each level is the start orbit of the next, the
-first level starts at `x₀` and the last one ends at `x₁`.
+*Proof.* The heights are those of
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_heights_of_floer)}`exists_pos_forall_exists_strictMono_heights_of_floer`,
+where the energy concentrates. For any finitely many heights, the translates at each height are
+Floer cylinders of energy at most $`E_0`
+({name}`TauCeti.SmoothTwoForm.isComplexLinearMap_and_integrableOn_and_setIntegral_le_comp_add_right`),
+so along a further subsequence they converge off finitely many bubbling points to a level which runs
+between two orbits
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_cylindrical)}`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_cylindrical`),
+and one subsequence serves for all the heights ({name}`TauCeti.extraction_forall_mem_finset`); this
+is
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_subseq_comp_add_off_translates)}`exists_pos_forall_exists_mem_periodicSolutions_subseq_comp_add_off_translates`.
+The levels converge at $`t = 0` far out along their ends, where there are no bubbling points, so the
+matching of the heights theorem applies: the end orbit of each level is the start orbit of the next,
+the first level starts at $`x_0` and the last one ends at $`x_1`.
 
 A level may be stationary, when the energy concentrating at its height goes into bubbles at the
-points of `Z_i`; the bubbles are constructed in
-`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Bubble`. The accounting of the energy of
-the necks between the levels is not treated here.
+points of $`Z_i`; the bubbles are constructed in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Bubble`. The accounting
+of the energy of the necks between the levels is not treated here.
 
-**Along an end.** The same holds along the end of Floer half-cylinders, as on the ends of
-continuation cylinders, pairs of pants and PSS planes read in end coordinates: maps `u_k`, smooth
-on a half-cylinder `s > a`, solving the Floer equation for `s ≥ b > a` with energy at most `E₀`
-there and converging at `t = 0` to an orbit `x₁` as `s → ∞`
-(`exists_pos_forall_exists_strictMono_levels_of_floer_Ioi`). The heights are now those of
-`exists_pos_forall_exists_strictMono_heights_of_floer_Ioi`, all above `b` and escaping along the
-end, and the translates at each height converge to a level by the breaking of Floer half-cylinders
-(`exists_pos_forall_exists_mem_periodicSolutions_off_translates_add_Ici`); this is
-`exists_pos_forall_exists_mem_periodicSolutions_subseq_comp_add_off_translates_Ici`. The chain of
-orbits `γ_0, …, γ_m = x₁` ends at `x₁`, and starts at the end orbit of the limit on the
-half-cylinder: whenever the `u_k` converge at `t = 0` far out along the end, along a further
-subsequence, to a map `g` whose loops at `t = 0` converge to an orbit `x`, then `γ_0 = x`.
+*Along an end.* The same holds along the end of Floer half-cylinders, as on the ends of continuation
+cylinders, pairs of pants and PSS planes read in end coordinates: maps $`u_k`, smooth on a
+half-cylinder $`s > a`, solving the Floer equation for $`s \ge b > a` with energy at most $`E_0`
+there and converging at $`t = 0` to an orbit $`x_1` as $`s \to \infty`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_of_floer_Ioi)}`exists_pos_forall_exists_strictMono_levels_of_floer_Ioi`).
+The heights are now those of
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_heights_of_floer_Ioi)}`exists_pos_forall_exists_strictMono_heights_of_floer_Ioi`,
+all above $`b` and escaping along the end, and the translates at each height converge to a level by
+the breaking of Floer half-cylinders
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_off_translates_add_Ici)}`exists_pos_forall_exists_mem_periodicSolutions_off_translates_add_Ici`);
+this is
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_subseq_comp_add_off_translates_Ici)}`exists_pos_forall_exists_mem_periodicSolutions_subseq_comp_add_off_translates_Ici`.
+The chain of orbits $`\gamma_0, \ldots, \gamma_m = x_1` ends at $`x_1`, and starts at the end orbit
+of the limit on the half-cylinder: whenever the $`u_k` converge at $`t = 0` far out along the end,
+along a further subsequence, to a map $`g` whose loops at $`t = 0` converge to an orbit $`x`, then
+$`\gamma_0 = x`.
 
-**Along a long neck.** The same holds on the long necks of a family of punctured Floer domains whose
-neck lengths tend to `∞`: maps `u_k`, smooth on bands `a < s < b_k` with `b_k → ∞`, solving the
-Floer equation there with energy at most `E₀`
-(`exists_pos_forall_exists_strictMono_levels_of_floer_Ioo`). The heights are those of
-`exists_pos_forall_exists_strictMono_heights_of_floer_Ioo`, moving away from both ends of the bands,
-and the translates at each height converge to a level
-(`exists_pos_forall_exists_mem_periodicSolutions_subseq_comp_add_off_translates_Ioo`): the `u_k`
-agree on the bands `[a + 1, b_k - 1]` with maps smooth on the whole cylinder
-(`TauCeti.exists_contMDiff_periodic_eq_of_contMDiffOn_Ioo_prod`), whose translates solve the
+*Along a long neck.* The same holds on the long necks of a family of punctured Floer domains whose
+neck lengths tend to $`\infty`: maps $`u_k`, smooth on bands $`a < s < b_k` with $`b_k \to \infty`,
+solving the Floer equation there with energy at most $`E_0`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_of_floer_Ioo)}`exists_pos_forall_exists_strictMono_levels_of_floer_Ioo`).
+The heights are those of
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_heights_of_floer_Ioo)}`exists_pos_forall_exists_strictMono_heights_of_floer_Ioo`,
+moving away from both ends of the bands, and the translates at each height converge to a level
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_subseq_comp_add_off_translates_Ioo)}`exists_pos_forall_exists_mem_periodicSolutions_subseq_comp_add_off_translates_Ioo`):
+the $`u_k` agree on the bands $`[a + 1, b_k - 1]` with maps smooth on the whole cylinder
+({name}`TauCeti.exists_contMDiff_periodic_eq_of_contMDiffOn_Ioo_prod`), whose translates solve the
 Floer equation on bands exhausting the cylinder, so that
-`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_cylindrical` applies.
-Neither end orbit of the chain is prescribed: with levels, the chain starts at the end orbit of the
-limit of the `u_k` read from the bottom of the bands and ends at that of their limit read from the
-top, along every further subsequence along which these limits exist; without levels these two
-orbits agree.
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_cylindrical)}`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_cylindrical`
+applies. Neither end orbit of the chain is prescribed: with levels, the chain starts at the end
+orbit of the limit of the $`u_k` read from the bottom of the bands and ends at that of their limit
+read from the top, along every further subsequence along which these limits exist; without levels
+these two orbits agree.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories up to breaking and bubbling.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking.
 -/
 
@@ -121,9 +133,9 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [TopologicalSpace M] [CompactSpace M]
   [NormedSpace ℝ F] [FiniteDimensional ℝ F] in
-/-- If maps converge locally uniformly after `e` to `e ∘ v` off the translates `Z + (0, ℤ)` of a
-finite set `Z`, then eventually along any filter `l` on `ℝ` that eventually avoids each point, the
-maps converge to `v` at `(s, 0)`. -/
+/-- If maps converge locally uniformly after {lean}`e` to $`e \circ v` off the translates
+$`Z + (0, \mathbb{Z})` of a finite set {lean}`Z`, then eventually along any filter {lean}`l` on
+$`\mathbb{R}` that eventually avoids each point, the maps converge to {lean}`v` at $`(s, 0)`. -/
 private theorem eventually_tendsto_of_tendstoLocallyUniformlyOn {w : ℕ → ℝ × ℝ → M}
     {σ : ℕ → ℝ} {v : ℝ × ℝ → M} {Z : Finset (ℝ × ℝ)}
     (h : TendstoLocallyUniformlyOn (fun n ↦ e ∘ fun z ↦ w n (z + (σ n, 0))) (e ∘ v) atTop
@@ -134,9 +146,9 @@ private theorem eventually_tendsto_of_tendstoLocallyUniformlyOn {w : ℕ → ℝ
     eventually_tendsto_of_forall_fract_snd_notMem (fun _ hz ↦ h.tendsto_at hz) hl
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [FiniteDimensional ℝ F] in
-/-- The translate `w ↦ u(w + (c, 0))` of a smooth Floer cylinder `u` of period one in `t`, with
-energy at most `E₀` over the strip, is a smooth Floer cylinder of period one in `t` with energy at
-most `E₀` over every band `[-r, r] × [0, 1)`. -/
+/-- The translate $`w \mapsto u(w + (c, 0))` of a smooth Floer cylinder {lean}`u` of period one in
+$`t`, with energy at most {lean}`E₀` over the strip, is a smooth Floer cylinder of period one in
+$`t` with energy at most {lean}`E₀` over every band $`[-r, r] \times [0, 1)`. -/
 private theorem translate_of_floer (hω : ω.IsNondegenerate) {c : ℝ} (hc : 0 < c)
     (hde : ∀ x, Injective (mvfderiv I e x))
     (hJc : ∀ t x v, c * ‖mvfderiv I e x v‖ ^ 2 ≤ hω.symplecticFormAt x v (J t x v))
@@ -171,9 +183,10 @@ private theorem translate_of_floer (hω : ω.IsNondegenerate) {c : ℝ} (hc : 0 
   simpa only [Prod.mk_add_mk, add_zero] using hper (s + a) t
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [FiniteDimensional ℝ F] in
-/-- The energy of a Floer solution `u` on `S × ℝ`, for a measurable `S ⊆ ℝ`, over the closed band
-`S × [0, 1]`, as a lower integral, is at most its energy `E₀` over the band `S × [0, 1)`: the two
-bands differ by a null set, and the energy density of a solution is nonnegative. -/
+/-- The energy of a Floer solution {lean}`u` on $`S \times \mathbb{R}`, for a measurable
+$`S \subseteq \mathbb{R}`, over the closed band $`S \times [0, 1]`, as a lower integral, is at most
+its energy {lean}`E₀` over the band $`S \times [0, 1)`: the two bands differ by a null set, and the
+energy density of a solution is nonnegative. -/
 private theorem lintegral_floerEnergyDensity_le_ofReal (hω : ω.IsNondegenerate) {c : ℝ}
     (hc : 0 < c) (hde : ∀ x, Injective (mvfderiv I e x))
     (hJc : ∀ t x v, c * ‖mvfderiv I e x v‖ ^ 2 ≤ hω.symplecticFormAt x v (J t x v))
@@ -195,11 +208,11 @@ private theorem lintegral_floerEnergyDensity_le_ofReal (hω : ω.IsNondegenerate
   exact ENNReal.ofReal_le_ofReal hE
 
 variable (ω H J e) in
-/-- The maps `w n` converge to a level `v` of period one in `t` between the `1`-periodic orbits
-`γs` and `γe`, off the translates `Z + (0, ℤ)` of a finite set `Z` of the strip with
-`#Z * κ ≤ E₀`: `v` is a `C¹` Floer cylinder there with energy at most `E₀`, the limit of the
-`w n` locally uniformly after `e`, and runs from `γs` to `γe`, pointwise in `M` and uniformly
-after `e`. -/
+/-- The maps $`w(n)` converge to a level {lean}`v` of period one in $`t` between the $`1`-periodic
+orbits {lean}`γs` and {lean}`γe`, off the translates $`Z + (0, \mathbb{Z})` of a finite set
+{lean}`Z` of the strip with {lean}`(Z.card : ℝ) * κ ≤ E₀`: {lean}`v` is a $`C^1` Floer cylinder
+there with energy at most {lean}`E₀`, the limit of the $`w(n)` locally uniformly after {lean}`e`,
+and runs from {lean}`γs` to {lean}`γe`, pointwise in {lean}`M` and uniformly after {lean}`e`. -/
 private def IsLevelLimit (κ E₀ : ℝ) (w : ℕ → ℝ × ℝ → M) (Z : Finset (ℝ × ℝ)) (v : ℝ × ℝ → M)
     (γs γe : ℝ → M) : Prop :=
   (Z : Set (ℝ × ℝ)) ⊆ univ ×ˢ Ico 0 1 ∧ Z.card * κ ≤ E₀ ∧
@@ -221,10 +234,11 @@ private def IsLevelLimit (κ E₀ : ℝ) (w : ℕ → ℝ × ℝ → M) (Z : Fin
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] in
-/-- If a chain of orbits `γ` ending at a `1`-periodic orbit `x₁` runs through the end orbits of
-levels `v i`, `γ i.castSucc = γs i` and `γ i.succ = γe i`, then all its orbits are `1`-periodic and
-each `v i` is a level between `γ i.castSucc` and `γ i.succ`, as in `IsLevelLimit` but without
-repeating that its end orbits are `1`-periodic. -/
+/-- If a chain of orbits {lean}`γ` ending at a $`1`-periodic orbit {lean}`x₁` runs through the end
+orbits of levels $`v(i)`, {lean}`∀ i, γ i.castSucc = γs i` and {lean}`∀ i, γ i.succ = γe i`, then
+all its orbits are $`1`-periodic and each $`v(i)` is a level between
+$`\gamma(\operatorname{castSucc}(i))` and $`\gamma(\operatorname{succ}(i))`, as in
+{name}`IsLevelLimit` but without repeating that its end orbits are $`1`-periodic. -/
 private theorem forall_mem_periodicSolutions_and_levels_of_isLevelLimit {κ E₀ : ℝ} {m : ℕ}
     {w : Fin m → ℕ → ℝ × ℝ → M} {Z : Fin m → Finset (ℝ × ℝ)} {v : Fin m → ℝ × ℝ → M}
     {γs γe : Fin m → ℝ → M} (hv : ∀ i, IsLevelLimit ω H J e κ E₀ (w i) (Z i) (v i) (γs i) (γe i))
@@ -258,13 +272,13 @@ private theorem forall_mem_periodicSolutions_and_levels_of_isLevelLimit {κ E₀
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] in
-/-- Levels `v i`, the limits of the translates of maps `u n` at heights `σ i n`, are joined into a
-chain of orbits through their end orbits by the matching of consecutive levels: the end orbit of
-each level is the start orbit of the next. Neither end of the chain is prescribed; without levels
-the chain is the single orbit `y`. With levels, along every subsequence `χ`, the chain starts at
-every orbit that the start of the translates of the lowest level identifies, and ends at every
-orbit that the end of the translates of the highest level identifies: the levels converge at
-`t = 0` far out along both ends, away from the bubbling points. -/
+/-- Levels $`v(i)`, the limits of the translates of maps $`u(n)` at heights $`\sigma i n`, are
+joined into a chain of orbits through their end orbits by the matching of consecutive levels: the
+end orbit of each level is the start orbit of the next. Neither end of the chain is prescribed;
+without levels the chain is the single orbit {lean}`y`. With levels, along every subsequence
+$`\chi`, the chain starts at every orbit that the start of the translates of the lowest level
+identifies, and ends at every orbit that the end of the translates of the highest level identifies:
+the levels converge at $`t = 0` far out along both ends, away from the bubbling points. -/
 private theorem exists_chain_of_isLevelLimit_of_next {κ E₀ : ℝ} {m : ℕ} {u : ℕ → ℝ × ℝ → M}
     {σ : ℕ → ℕ → ℝ} {Z : Fin m → Finset (ℝ × ℝ)} {v : Fin m → ℝ × ℝ → M} {γs γe : Fin m → ℝ → M}
     (hv : ∀ i : Fin m,
@@ -320,14 +334,14 @@ private theorem exists_chain_of_isLevelLimit_of_next {κ E₀ : ℝ} {m : ℕ} {
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] in
-/-- Levels `v i`, the limits of the translates of maps `u n` at heights `σ i n`, are joined into a
-chain of orbits `γ 0, …, γ m = x₁` through their end orbits by the matching clauses of the heights
-theorems: the end orbit of each level is the start orbit of the next, and the last level ends at
-`x₁`. The chain starts at every orbit `y` that the matching clauses identify as the start of the
-chain along a subsequence `χ`: `y = x₁` without levels, and otherwise every limit at `t = 0` far
-out along the start of the translates of the lowest level ends at `y`. The levels converge at
-`t = 0` far out along both ends, away from the bubbling points, which is what the matching clauses
-ask for. -/
+/-- Levels $`v(i)`, the limits of the translates of maps $`u(n)` at heights $`\sigma i n`, are
+joined into a chain of orbits $`\gamma 0, \ldots, \gamma m = x_1` through their end orbits by the
+matching clauses of the heights theorems: the end orbit of each level is the start orbit of the
+next, and the last level ends at {lean}`x₁`. The chain starts at every orbit $`y` that the matching
+clauses identify as the start of the chain along a subsequence $`\chi`: $`y = x_1` without levels,
+and otherwise every limit at $`t = 0` far out along the start of the translates of the lowest level
+ends at $`y`. The levels converge at $`t = 0` far out along both ends, away from the bubbling
+points, which is what the matching clauses ask for. -/
 private theorem exists_chain_of_isLevelLimit {κ E₀ : ℝ} {m : ℕ} {u : ℕ → ℝ × ℝ → M}
     {σ : ℕ → ℕ → ℝ} {Z : Fin m → Finset (ℝ × ℝ)} {v : Fin m → ℝ × ℝ → M} {γs γe : Fin m → ℝ → M}
     (hv : ∀ i : Fin m,
@@ -367,29 +381,32 @@ private theorem exists_chain_of_isLevelLimit {κ E₀ : ℝ} {m : ℕ} {u : ℕ 
     exact (hγ0 rfl).trans (h0 rfl).symm
   · exact (hends hχ hm).1 (hpos hm)
 
-/-- **Floer cylinders read at finitely many heights converge to levels between orbits.** Let `ω` be
-a nondegenerate two-form on a compact boundaryless manifold `M`, let `H` be a `C⁴` Hamiltonian of
-period one in time all of whose `1`-periodic orbits are nondegenerate, and let `J_t(x)` be almost
-complex structures of period one in `t`, `C³` in the charts of `M`. Let `e : M → F` be a `C¹`
-injective map with injective differential into a finite-dimensional normed space, such as a
-Whitney embedding, with the structures `J_t` uniformly tame with respect to `e`,
-`c ‖d e v‖² ≤ ω(v, J_t v)` with `c > 0`. There is a threshold `κ > 0` with the following property.
-Let `u_k` be smooth Floer cylinders of period one in `t`, with energy density integrable over the
-strip `ℝ × [0, 1)` and energy at most `E₀` there, and let `σ i k` be heights, for `i` in a finite
-type. Then along one subsequence `ψ` there are, for every `i`, a finite set `Z i` of the strip with
-`#(Z i) * κ ≤ E₀`, a level `v i` of period one in `t` and `1`-periodic orbits `γs i` and `γe i`
-such that, writing `G i` for the complement of the translates `Z i + (0, n)`:
+/-- *Floer cylinders read at finitely many heights converge to levels between orbits.* Let {lean}`ω`
+be a nondegenerate two-form on a compact boundaryless manifold {lean}`M`, let {lean}`H` be a $`C^4`
+Hamiltonian of period one in time all of whose $`1`-periodic orbits are nondegenerate, and let
+$`J_t(x)` be almost complex structures of period one in $`t`, $`C^3` in the charts of {lean}`M`. Let
+$`e : M \to F` be a $`C^1` injective map with injective differential into a finite-dimensional
+normed space, such as a Whitney embedding, with the structures $`J_t` uniformly tame with respect to
+{lean}`e`, $`c \, \|d e \, v\|^2 \le \omega(v, J_t v)` with $`c > 0`. There is a threshold
+$`\kappa > 0` with the following property. Let $`u_k` be smooth Floer cylinders of period one in
+$`t`, with energy density integrable over the strip $`\mathbb{R} \times [0, 1)` and energy at most
+$`E_0` there, and let $`\sigma i k` be heights, for $`i` in a finite type. Then along one
+subsequence $`\psi` there are, for every $`i`, a finite set $`Z(i)` of the strip with
+$`\#Z(i) \cdot \kappa \le E_0`, a level $`v(i)` of period one in $`t` and $`1`-periodic orbits
+$`\gamma_{\mathrm{s}}(i)` and $`\gamma_{\mathrm{e}}(i)` such that, writing $`G(i)` for the
+complement of the translates $`Z(i) + (0, n)`:
 
-* `v i` is `C¹` on `G i` and solves the Floer equation there;
-* the translates `z ↦ u_(ψ n)(z + (σ i (ψ n), 0))` converge to `v i` on `G i`, locally uniformly
-  after applying `e`;
-* the energy density of `v i` is integrable over the strip, with energy at most `E₀`;
-* the loops `t ↦ v i (s, t)` converge to `γs i` as `s → -∞` and to `γe i` as `s → ∞`, pointwise
-  in `M` and uniformly after applying `e`.
+* $`v(i)` is $`C^1` on $`G(i)` and solves the Floer equation there;
+* the translates $`z \mapsto u_{\psi(n)}(z + (\sigma(i, \psi(n)), 0))` converge to $`v(i)` on
+  $`G(i)`, locally uniformly after applying {lean}`e`;
+* the energy density of $`v(i)` is integrable over the strip, with energy at most $`E_0`;
+* the loops $`t \mapsto v i (s, t)` converge to $`\gamma_{\mathrm{s}}(i)` as $`s \to -\infty` and to
+  $`\gamma_{\mathrm{e}}(i)` as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying
+  {lean}`e`.
 
 The translates are Floer cylinders with the same energy, to which
-`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_cylindrical` applies,
-and one subsequence serves for the finitely many heights. -/
+{name}`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_cylindrical`
+applies, and one subsequence serves for the finitely many heights. -/
 theorem exists_pos_forall_exists_mem_periodicSolutions_subseq_comp_add_off_translates
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H))
     (hHper : Periodic H 1)
@@ -453,37 +470,41 @@ theorem exists_pos_forall_exists_mem_periodicSolutions_subseq_comp_add_off_trans
   choose Z v γs γe hv using fun i ↦ hlev i (Finset.mem_univ i)
   exact ⟨ψ, hψ, Z, v, γs, γe, hv⟩
 
-/-- **Breaking Floer cylinders in a closed manifold converge to a chain of levels.** Let `ω` be a
-nondegenerate two-form on a compact boundaryless manifold `M`, let `H` be a `C⁴` Hamiltonian of
-period one in time all of whose `1`-periodic orbits are nondegenerate, and let `J_t(x)` be almost
-complex structures of period one in `t`, `C³` in the charts of `M`. Let `e : M → F` be a `C¹`
-injective map with injective differential into a finite-dimensional normed space, such as a
-Whitney embedding, with the structures `J_t` uniformly tame with respect to `e`,
-`c ‖d e v‖² ≤ ω(v, J_t v)` with `c > 0`. There are `δ > 0`, `ℓ > 0` and `κ > 0` with the following
-property. Let `u_k` be smooth Floer cylinders of period one in `t`, with energy density integrable
-over the strip `ℝ × [0, 1)` and energy at most `E₀` there, running at `t = 0` from `x₀` at
-`s → -∞` to `x₁` at `s → ∞`, measured through `e`, for `1`-periodic orbits `x₀` and `x₁`. Then
-along a subsequence `φ` there are heights `σ i n`, `i < m`, such that:
+/-- *Breaking Floer cylinders in a closed manifold converge to a chain of levels.* Let {lean}`ω` be
+a nondegenerate two-form on a compact boundaryless manifold {lean}`M`, let {lean}`H` be a $`C^4`
+Hamiltonian of period one in time all of whose $`1`-periodic orbits are nondegenerate, and let
+$`J_t(x)` be almost complex structures of period one in $`t`, $`C^3` in the charts of {lean}`M`. Let
+$`e : M \to F` be a $`C^1` injective map with injective differential into a finite-dimensional
+normed space, such as a Whitney embedding, with the structures $`J_t` uniformly tame with respect to
+{lean}`e`, $`c \, \|d e \, v\|^2 \le \omega(v, J_t v)` with $`c > 0`. There are $`\delta > 0`,
+$`\mathcal{l} > 0` and $`\kappa > 0` with the following property. Let $`u_k` be smooth Floer
+cylinders of period one in $`t`, with energy density integrable over the strip
+$`\mathbb{R} \times [0, 1)` and energy at most $`E_0` there, running at $`t = 0` from $`x_0` at
+$`s \to -\infty` to $`x_1` at $`s \to \infty`, measured through {lean}`e`, for $`1`-periodic orbits
+$`x_0` and $`x_1`. Then along a subsequence $`\varphi` there are heights $`\sigma i n`, $`i < m`,
+such that:
 
-* the heights drift apart: `σ j n - σ i n → ∞` for `i < j`;
-* at every height the energy concentrates: the window `(σ i n, σ i n + ℓ)` of `u_(φ n)` carries
-  energy at least `δ`;
-* away from the heights no energy concentrates: for some `D`, every window `(s, s + ℓ)` of
-  `u_(φ n)` with `s` more than `D` from every height carries energy less than `δ`;
+* the heights drift apart: $`\sigma j n - \sigma i n \to \infty` for $`i < j`;
+* at every height the energy concentrates: the window $`(\sigma i n, \sigma i n + \mathcal{l})` of
+  $`u_{\varphi n}` carries energy at least $`\delta`;
+* away from the heights no energy concentrates: for some $`D`, every window $`(s, s + \mathcal{l})`
+  of $`u_{\varphi n}` with $`s` more than $`D` from every height carries energy less than $`\delta`;
 
-and there are `1`-periodic orbits `x₀ = γ 0, γ 1, …, γ m = x₁`, finite sets `Z i` of the strip
-`ℝ × [0, 1)` with `#(Z i) * κ ≤ E₀`, and levels `v i` of period one in `t` such that, writing `G i`
-for the complement of the translates `Z i + (0, n)`:
+and there are $`1`-periodic orbits $`x_0 = \gamma 0, \gamma 1, \ldots, \gamma m = x_1`, finite sets
+$`Z(i)` of the strip $`\mathbb{R} \times [0, 1)` with $`\#Z(i) \cdot \kappa \le E_0`, and levels
+$`v(i)` of period one in $`t` such that, writing $`G(i)` for the complement of the translates
+$`Z(i) + (0, n)`:
 
-* `v i` is `C¹` on `G i` and solves the Floer equation there;
-* the translates `z ↦ u_(φ n)(z + (σ i n, 0))` converge to `v i` on `G i`, locally uniformly after
-  applying `e`;
-* the energy density of `v i` is integrable over the strip, with energy at most `E₀`;
-* the loops `t ↦ v i (s, t)` converge to `γ i` as `s → -∞` and to `γ (i + 1)` as `s → ∞`,
-  pointwise in `M` and uniformly after applying `e`.
+* $`v(i)` is $`C^1` on $`G(i)` and solves the Floer equation there;
+* the translates $`z \mapsto u_{\varphi n}(z + (\sigma i n, 0))` converge to $`v(i)` on $`G(i)`,
+  locally uniformly after applying {lean}`e`;
+* the energy density of $`v(i)` is integrable over the strip, with energy at most $`E_0`;
+* the loops $`t \mapsto v i (s, t)` converge to $`\gamma i` as $`s \to -\infty` and to
+  $`\gamma (i + 1)` as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying
+  {lean}`e`.
 
-With no heights, `x₀ = γ 0 = γ m = x₁`. A level may be stationary, the energy concentrating at its
-height having gone into bubbles at the points of `Z i`. -/
+With no heights, $`x_0 = \gamma 0 = \gamma m = x_1`. A level may be stationary, the energy
+concentrating at its height having gone into bubbles at the points of $`Z(i)`. -/
 theorem exists_pos_forall_exists_strictMono_levels_of_floer (hω : ω.IsNondegenerate)
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H)) (hHper : Periodic H 1)
     (hJ : ∀ α, ContDiffOn ℝ 3 (Floer.almostComplexInChartAt I α J)
@@ -568,30 +589,32 @@ theorem exists_pos_forall_exists_strictMono_levels_of_floer (hω : ω.IsNondegen
 
 /-! ### Along the end of Floer half-cylinders -/
 
-/-- **Floer half-cylinders read at finitely many heights escaping along the end converge to levels
-between orbits.** Under the hypotheses of
-`exists_pos_forall_exists_mem_periodicSolutions_subseq_comp_add_off_translates`, with the structures
-`J_t` only assumed tamed by `ω` (uniform tameness with respect to `e` then follows from their
-periodicity in `t`), there is a threshold `κ > 0` with the following property. Let `u_k` be maps of
-period one in `t`, smooth on an open half-cylinder `s > a`, which solve the Floer equation on the
-half-cylinder `s ≥ b`, `b > a`, with energy density integrable over the half-strip `[b, ∞) × [0, 1)`
-and energy at most `E₀` there, as the ends of punctured Floer domains read in end coordinates. Let
-`σ i k → ∞` be heights, for `i` in a finite type. Then along one subsequence `ψ` there are, for
-every `i`, a finite set `Z i` of the strip with `#(Z i) * κ ≤ E₀`, a level `v i` of period one in
-`t` and `1`-periodic orbits `γs i` and `γe i` such that, writing `G i` for the complement of the
-translates `Z i + (0, n)`:
+/-- *Floer half-cylinders read at finitely many heights escaping along the end converge to levels
+between orbits.* Under the hypotheses of
+{name}`exists_pos_forall_exists_mem_periodicSolutions_subseq_comp_add_off_translates`, with the
+structures $`J_t` only assumed tamed by {lean}`ω` (uniform tameness with respect to {lean}`e` then
+follows from their periodicity in $`t`), there is a threshold $`\kappa > 0` with the following
+property. Let $`u_k` be maps of period one in $`t`, smooth on an open half-cylinder $`s > a`, which
+solve the Floer equation on the half-cylinder $`s \ge b`, $`b > a`, with energy density integrable
+over the half-strip $`[b, \infty) \times [0, 1)` and energy at most $`E_0` there, as the ends of
+punctured Floer domains read in end coordinates. Let $`\sigma i k \to \infty` be heights, for $`i`
+in a finite type. Then along one subsequence $`\psi` there are, for every $`i`, a finite set $`Z(i)`
+of the strip with $`\#Z(i) \cdot \kappa \le E_0`, a level $`v(i)` of period one in $`t` and
+$`1`-periodic orbits $`\gamma_{\mathrm{s}}(i)` and $`\gamma_{\mathrm{e}}(i)` such that, writing
+$`G(i)` for the complement of the translates $`Z(i) + (0, n)`:
 
-* `v i` is `C¹` on `G i` and solves the Floer equation there;
-* the translates `z ↦ u_(ψ n)(z + (σ i (ψ n), 0))` converge to `v i` on `G i`, locally uniformly
-  after applying `e`;
-* the energy density of `v i` is integrable over the strip, with energy at most `E₀`;
-* the loops `t ↦ v i (s, t)` converge to `γs i` as `s → -∞` and to `γe i` as `s → ∞`, pointwise
-  in `M` and uniformly after applying `e`.
+* $`v(i)` is $`C^1` on $`G(i)` and solves the Floer equation there;
+* the translates $`z \mapsto u_{\psi(n)}(z + (\sigma(i, \psi(n)), 0))` converge to $`v(i)` on
+  $`G(i)`, locally uniformly after applying {lean}`e`;
+* the energy density of $`v(i)` is integrable over the strip, with energy at most $`E_0`;
+* the loops $`t \mapsto v i (s, t)` converge to $`\gamma_{\mathrm{s}}(i)` as $`s \to -\infty` and to
+  $`\gamma_{\mathrm{e}}(i)` as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying
+  {lean}`e`.
 
 Since the heights escape along the end, the translates at each height solve the Floer equation on
 half-cylinders exhausting the cylinder, so
-`exists_pos_forall_exists_mem_periodicSolutions_off_translates_add_Ici` applies to them, and one
-subsequence serves for the finitely many heights. -/
+{name}`exists_pos_forall_exists_mem_periodicSolutions_off_translates_add_Ici` applies to them, and
+one subsequence serves for the finitely many heights. -/
 theorem exists_pos_forall_exists_mem_periodicSolutions_subseq_comp_add_off_translates_Ici
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H))
     (hHper : Periodic H 1)
@@ -653,41 +676,44 @@ theorem exists_pos_forall_exists_mem_periodicSolutions_subseq_comp_add_off_trans
   choose Z v γs γe hv using fun i ↦ hlev i (Finset.mem_univ i)
   exact ⟨ψ, hψ, Z, v, γs, γe, hv⟩
 
-/-- **Breaking Floer half-cylinders in a closed manifold converge to a chain of levels along their
-end.** Under the hypotheses of `exists_pos_forall_exists_strictMono_levels_of_floer`, with the
-structures `J_t` only assumed tamed by `ω`, there are `δ > 0`, `ℓ > 0` and `κ > 0` with the
-following property. Let `u_k` be maps of period one in `t`, smooth on an open half-cylinder `s > a`,
-which solve the Floer equation on the half-cylinder `s ≥ b`, `b > a`, with energy density integrable
-over the half-strip `[b, ∞) × [0, 1)` and energy at most `E₀` there, and which converge at `t = 0`
-to a `1`-periodic orbit `x₁` as `s → ∞`, measured through `e`; these are the ends of punctured Floer
-domains read in end coordinates. Then along a subsequence `φ` there are heights `σ i n`, `i < m`,
-such that:
+/-- *Breaking Floer half-cylinders in a closed manifold converge to a chain of levels along their
+end.* Under the hypotheses of {name}`exists_pos_forall_exists_strictMono_levels_of_floer`, with the
+structures $`J_t` only assumed tamed by {lean}`ω`, there are $`\delta > 0`, $`\mathcal{l} > 0` and
+$`\kappa > 0` with the following property. Let $`u_k` be maps of period one in $`t`, smooth on an
+open half-cylinder $`s > a`, which solve the Floer equation on the half-cylinder $`s \ge b`,
+$`b > a`, with energy density integrable over the half-strip $`[b, \infty) \times [0, 1)` and energy
+at most $`E_0` there, and which converge at $`t = 0` to a $`1`-periodic orbit $`x_1` as
+$`s \to \infty`, measured through {lean}`e`; these are the ends of punctured Floer domains read in
+end coordinates. Then along a subsequence $`\varphi` there are heights $`\sigma i n`, $`i < m`, such
+that:
 
-* the heights drift apart, `σ j n - σ i n → ∞` for `i < j`, and escape along the end, `σ i n → ∞`,
-  all of them above `b`;
-* at every height the energy concentrates: the window `(σ i n, σ i n + ℓ)` of `u_(φ n)` carries
-  energy at least `δ`;
-* away from the heights and from the base no energy concentrates: for some `D`, every window
-  `(s, s + ℓ)` of `u_(φ n)` with `s ≥ b + D` and `s` more than `D` from every height carries energy
-  less than `δ`;
+* the heights drift apart, $`\sigma j n - \sigma i n \to \infty` for $`i < j`, and escape along the
+  end, $`\sigma i n \to \infty`, all of them above $`b`;
+* at every height the energy concentrates: the window $`(\sigma i n, \sigma i n + \mathcal{l})` of
+  $`u_{\varphi n}` carries energy at least $`\delta`;
+* away from the heights and from the base no energy concentrates: for some $`D`, every window
+  $`(s, s + \mathcal{l})` of $`u_{\varphi n}` with $`s \ge b + D` and $`s` more than $`D` from every
+  height carries energy less than $`\delta`;
 
-and there are `1`-periodic orbits `γ 0, γ 1, …, γ m = x₁`, finite sets `Z i` of the strip
-`ℝ × [0, 1)` with `#(Z i) * κ ≤ E₀`, and levels `v i` of period one in `t` such that, writing `G i`
-for the complement of the translates `Z i + (0, n)`:
+and there are $`1`-periodic orbits $`\gamma 0, \gamma 1, \ldots, \gamma m = x_1`, finite sets
+$`Z(i)` of the strip $`\mathbb{R} \times [0, 1)` with $`\#Z(i) \cdot \kappa \le E_0`, and levels
+$`v(i)` of period one in $`t` such that, writing $`G(i)` for the complement of the translates
+$`Z(i) + (0, n)`:
 
-* `v i` is `C¹` on `G i` and solves the Floer equation there;
-* the translates `z ↦ u_(φ n)(z + (σ i n, 0))` converge to `v i` on `G i`, locally uniformly after
-  applying `e`;
-* the energy density of `v i` is integrable over the strip, with energy at most `E₀`;
-* the loops `t ↦ v i (s, t)` converge to `γ i` as `s → -∞` and to `γ (i + 1)` as `s → ∞`,
-  pointwise in `M` and uniformly after applying `e`;
+* $`v(i)` is $`C^1` on $`G(i)` and solves the Floer equation there;
+* the translates $`z \mapsto u_{\varphi n}(z + (\sigma i n, 0))` converge to $`v(i)` on $`G(i)`,
+  locally uniformly after applying {lean}`e`;
+* the energy density of $`v(i)` is integrable over the strip, with energy at most $`E_0`;
+* the loops $`t \mapsto v i (s, t)` converge to $`\gamma i` as $`s \to -\infty` and to
+  $`\gamma (i + 1)` as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying
+  {lean}`e`;
 * the chain starts at the end orbit of the limit on the half-cylinder: along every further
-  subsequence `χ`, if the maps `u_(φ (χ n))` converge at `t = 0`, far out along the end, to a map
-  `g` whose loops at `t = 0` converge to a `1`-periodic orbit `x` as `s → ∞`, measured through
-  `e`, then `γ 0 = x`.
+  subsequence $`\chi`, if the maps $`u_{\varphi(\chi(n))}` converge at $`t = 0`, far out along the
+  end, to a map $`g` whose loops at $`t = 0` converge to a $`1`-periodic orbit $`x` as
+  $`s \to \infty`, measured through {lean}`e`, then $`\gamma 0 = x`.
 
-With no heights, `γ 0 = x₁`. A level may be stationary, the energy concentrating at its height
-having gone into bubbles at the points of `Z i`. -/
+With no heights, $`\gamma 0 = x_1`. A level may be stationary, the energy concentrating at its
+height having gone into bubbles at the points of $`Z(i)`. -/
 theorem exists_pos_forall_exists_strictMono_levels_of_floer_Ioi (hω : ω.IsNondegenerate)
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H)) (hHper : Periodic H 1)
     (hJ : ∀ α, ContDiffOn ℝ 3 (Floer.almostComplexInChartAt I α J)
@@ -791,11 +817,12 @@ theorem exists_pos_forall_exists_strictMono_levels_of_floer_Ioi (hω : ω.IsNond
 /-! ### Along a long neck -/
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- A Floer solution `u` on the band `a < s < b`, smooth there and of period one in `t`, with
-energy at most `E₀` over `(a, b) × [0, 1)`, agrees on `[a + 1, b - 1]` with a smooth map `u'` on
-the whole cylinder of period one in `t`, every translate `w ↦ u'(w + (c, 0))` of which solves the
-Floer equation on the band `[a + 2 - c, b - 2 - c]`, with energy at most `E₀` over
-`[a + 2 - c, b - 2 - c] × [0, 1)`. -/
+/-- A Floer solution {lean}`u` on the band $`a < s < b`, smooth there and of period one in $`t`,
+with energy at most {lean}`E₀` over $`(a, b) \times [0, 1)`, agrees on $`[a + 1, b - 1]` with a
+smooth map $`u'` on the whole cylinder of period one in $`t`, every translate
+$`w \mapsto u'(w + (c, 0))` of which solves the Floer equation on the band
+$`[a + 2 - c, b - 2 - c]`, with energy at most {lean}`E₀` over
+$`[a + 2 - c, b - 2 - c] \times [0, 1)`. -/
 private theorem exists_contMDiff_floer_comp_add_of_band (hω : ω.IsNondegenerate)
     (hJt : ∀ t x, (hω.symplecticFormAt x).Tames (J t x)) {a b E₀ : ℝ} {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I (⊤ : ℕ∞) u (Ioo a b ×ˢ univ))
@@ -853,30 +880,33 @@ private theorem exists_contMDiff_floer_comp_add_of_band (hω : ω.IsNondegenerat
   simp only [mem_preimage, mem_ofPred_eq, Prod.fst_add, mem_Icc] at hz ⊢
   constructor <;> linarith [hz.1, hz.2]
 
-/-- **Floer solutions on long necks read at finitely many heights converge to levels between
-orbits.** Under the hypotheses of
-`exists_pos_forall_exists_mem_periodicSolutions_subseq_comp_add_off_translates_Ici`, there is a
-threshold `κ > 0` with the following property. Let `u_k` be maps smooth on the bands `a < s < b_k`,
-of period one in `t` there, which solve the Floer equation on these bands with energy density
-integrable over the rectangles `(a, b_k) × [0, 1)` and energy at most `E₀` there, as the necks of a
-family of punctured Floer domains read in neck coordinates. Let `σ i k` be heights, for `i` in a
-finite type, which move away from both ends of the bands: `σ i k → ∞` and `b_k - σ i k → ∞`. Then
-along one subsequence `ψ` there are, for every `i`, a finite set `Z i` of the strip with
-`#(Z i) * κ ≤ E₀`, a level `v i` of period one in `t` and `1`-periodic orbits `γs i` and `γe i`
-such that, writing `G i` for the complement of the translates `Z i + (0, n)`:
+/-- *Floer solutions on long necks read at finitely many heights converge to levels between orbits.*
+Under the hypotheses of
+{name}`exists_pos_forall_exists_mem_periodicSolutions_subseq_comp_add_off_translates_Ici`, there is
+a threshold $`\kappa > 0` with the following property. Let $`u_k` be maps smooth on the bands
+$`a < s < b_k`, of period one in $`t` there, which solve the Floer equation on these bands with
+energy density integrable over the rectangles $`(a, b_k) \times [0, 1)` and energy at most $`E_0`
+there, as the necks of a family of punctured Floer domains read in neck coordinates. Let
+$`\sigma i k` be heights, for $`i` in a finite type, which move away from both ends of the bands:
+$`\sigma i k \to \infty` and $`b_k - \sigma i k \to \infty`. Then along one subsequence $`\psi`
+there are, for every $`i`, a finite set $`Z(i)` of the strip with $`\#Z(i) \cdot \kappa \le E_0`, a
+level $`v(i)` of period one in $`t` and $`1`-periodic orbits $`\gamma_{\mathrm{s}}(i)` and
+$`\gamma_{\mathrm{e}}(i)` such that, writing $`G(i)` for the complement of the translates
+$`Z(i) + (0, n)`:
 
-* `v i` is `C¹` on `G i` and solves the Floer equation there;
-* the translates `z ↦ u_(ψ n)(z + (σ i (ψ n), 0))` converge to `v i` on `G i`, locally uniformly
-  after applying `e`;
-* the energy density of `v i` is integrable over the strip, with energy at most `E₀`;
-* the loops `t ↦ v i (s, t)` converge to `γs i` as `s → -∞` and to `γe i` as `s → ∞`, pointwise
-  in `M` and uniformly after applying `e`.
+* $`v(i)` is $`C^1` on $`G(i)` and solves the Floer equation there;
+* the translates $`z \mapsto u_{\psi(n)}(z + (\sigma(i, \psi(n)), 0))` converge to $`v(i)` on
+  $`G(i)`, locally uniformly after applying {lean}`e`;
+* the energy density of $`v(i)` is integrable over the strip, with energy at most $`E_0`;
+* the loops $`t \mapsto v i (s, t)` converge to $`\gamma_{\mathrm{s}}(i)` as $`s \to -\infty` and to
+  $`\gamma_{\mathrm{e}}(i)` as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying
+  {lean}`e`.
 
-The `u_k` agree on the bands `[a + 1, b_k - 1]` with maps smooth on the whole cylinder
-(`TauCeti.exists_contMDiff_periodic_eq_of_contMDiffOn_Ioo_prod`), whose translates solve the Floer
-equation on bands exhausting the cylinder, so
-`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_cylindrical` applies to
-them, and one subsequence serves for the finitely many heights. -/
+The $`u_k` agree on the bands $`[a + 1, b_k - 1]` with maps smooth on the whole cylinder
+({name}`TauCeti.exists_contMDiff_periodic_eq_of_contMDiffOn_Ioo_prod`), whose translates solve the
+Floer equation on bands exhausting the cylinder, so
+{name}`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_cylindrical` applies
+to them, and one subsequence serves for the finitely many heights. -/
 theorem exists_pos_forall_exists_mem_periodicSolutions_subseq_comp_add_off_translates_Ioo
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H))
     (hHper : Periodic H 1)
@@ -970,45 +1000,50 @@ theorem exists_pos_forall_exists_mem_periodicSolutions_subseq_comp_add_off_trans
   choose Z v γs γe hv using fun i ↦ hlev i (Finset.mem_univ i)
   exact ⟨ψ, hψ, Z, v, γs, γe, hv⟩
 
-/-- **Floer solutions on long necks in a closed manifold converge to a chain of levels.** Let `ω`
-be a nondegenerate two-form on a compact boundaryless manifold `M`, let `H` be a `C⁴` Hamiltonian of
-period one in time all of whose `1`-periodic orbits are nondegenerate, and let `J_t(x)` be almost
-complex structures of period one in `t`, tamed by `ω` and `C³` in the charts of `M`. Let
-`e : M → F` be a `C¹` injective map with injective differential into a finite-dimensional normed
-space, such as a Whitney embedding. There are `δ > 0`, `ℓ > 0` and `κ > 0` with the following
-property. Let `b_k → ∞`, and let `u_k` be maps smooth on the bands `a < s < b_k`, of period one in
-`t` there, which solve the Floer equation on these bands with energy density integrable over the
-rectangles `(a, b_k) × [0, 1)` and energy at most `E₀` there: the necks of a family of punctured
-Floer domains whose neck lengths tend to `∞`, read in neck coordinates. Then along a subsequence
-`φ` there are heights `σ i n`, `i < m`, such that:
+/-- *Floer solutions on long necks in a closed manifold converge to a chain of levels.* Let
+{lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold {lean}`M`, let {lean}`H` be
+a $`C^4` Hamiltonian of period one in time all of whose $`1`-periodic orbits are nondegenerate, and
+let $`J_t(x)` be almost complex structures of period one in $`t`, tamed by {lean}`ω` and $`C^3` in
+the charts of {lean}`M`. Let $`e : M \to F` be a $`C^1` injective map with injective differential
+into a finite-dimensional normed space, such as a Whitney embedding. There are $`\delta > 0`,
+$`\mathcal{l} > 0` and $`\kappa > 0` with the following property. Let $`b_k \to \infty`, and let
+$`u_k` be maps smooth on the bands $`a < s < b_k`, of period one in $`t` there, which solve the
+Floer equation on these bands with energy density integrable over the rectangles
+$`(a, b_k) \times [0, 1)` and energy at most $`E_0` there: the necks of a family of punctured Floer
+domains whose neck lengths tend to $`\infty`, read in neck coordinates. Then along a subsequence
+$`\varphi` there are heights $`\sigma i n`, $`i < m`, such that:
 
-* the heights drift apart, `σ j n - σ i n → ∞` for `i < j`, and move away from both ends of the
-  bands, `σ i n → ∞` and `b_(φ n) - σ i n → ∞`, with `a < σ i n` and `σ i n + ℓ < b_(φ n)`;
-* at every height the energy concentrates: the window `(σ i n, σ i n + ℓ)` of `u_(φ n)` carries
-  energy at least `δ`;
-* away from the heights and from both ends of the bands no energy concentrates: for some `D`,
-  every window `(s, s + ℓ)` of `u_(φ n)` with `a + D ≤ s`, `s + D ≤ b_(φ n)` and `s` more than `D`
-  from every height carries energy less than `δ`;
+* the heights drift apart, $`\sigma j n - \sigma i n \to \infty` for $`i < j`, and move away from
+  both ends of the bands, $`\sigma i n \to \infty` and $`b_{\varphi n} - \sigma i n \to \infty`,
+  with $`a < \sigma i n` and $`\sigma i n + \mathcal{l} < b_{\varphi n}`;
+* at every height the energy concentrates: the window $`(\sigma i n, \sigma i n + \mathcal{l})` of
+  $`u_{\varphi n}` carries energy at least $`\delta`;
+* away from the heights and from both ends of the bands no energy concentrates: for some $`D`, every
+  window $`(s, s + \mathcal{l})` of $`u_{\varphi n}` with $`a + D \le s`, $`s + D \le b_{\varphi n}`
+  and $`s` more than $`D` from every height carries energy less than $`\delta`;
 
-and there are orbits `γ 0, …, γ m`, finite sets `Z i` of the strip `ℝ × [0, 1)` with
-`#(Z i) * κ ≤ E₀`, and levels `v i` of period one in `t` such that, when `m > 0`, every `γ j` is a
-`1`-periodic orbit, and, writing `G i` for the complement of the translates `Z i + (0, n)`:
+and there are orbits $`\gamma 0, \ldots, \gamma m`, finite sets $`Z(i)` of the strip
+$`\mathbb{R} \times [0, 1)` with $`\#Z(i) \cdot \kappa \le E_0`, and levels $`v(i)` of period one in
+$`t` such that, when $`m > 0`, every $`\gamma j` is a $`1`-periodic orbit, and, writing $`G(i)` for
+the complement of the translates $`Z(i) + (0, n)`:
 
-* `v i` is `C¹` on `G i` and solves the Floer equation there;
-* the translates `z ↦ u_(φ n)(z + (σ i n, 0))` converge to `v i` on `G i`, locally uniformly after
-  applying `e`;
-* the energy density of `v i` is integrable over the strip, with energy at most `E₀`;
-* the loops `t ↦ v i (s, t)` converge to `γ i` as `s → -∞` and to `γ (i + 1)` as `s → ∞`,
-  pointwise in `M` and uniformly after applying `e`.
+* $`v(i)` is $`C^1` on $`G(i)` and solves the Floer equation there;
+* the translates $`z \mapsto u_{\varphi n}(z + (\sigma i n, 0))` converge to $`v(i)` on $`G(i)`,
+  locally uniformly after applying {lean}`e`;
+* the energy density of $`v(i)` is integrable over the strip, with energy at most $`E_0`;
+* the loops $`t \mapsto v i (s, t)` converge to $`\gamma i` as $`s \to -\infty` and to
+  $`\gamma (i + 1)` as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying
+  {lean}`e`.
 
-The chain runs between the limits of the solutions read from the two ends of the bands. Along
-every further subsequence `χ`, let the maps `u_(φ (χ n))` converge at `t = 0`, far out along the
-neck, to a map `g` whose loops at `t = 0` converge to a `1`-periodic orbit `x` as `s → ∞`, and let
-their translates by `(b_(φ (χ n)), 0)`, read from the top of the bands, converge at `t = 0`, far out
-along the neck, to a map `g'` whose loops at `t = 0` converge to a `1`-periodic orbit `x'` as
-`s → -∞`, both measured through `e`. Then, with levels, the chain starts at `x` and ends at `x'`;
-without levels, `x = x'`. A level may be stationary, the energy concentrating at its height having
-gone into bubbles at the points of `Z i`. -/
+The chain runs between the limits of the solutions read from the two ends of the bands. Along every
+further subsequence $`\chi`, let the maps $`u_{\varphi(\chi(n))}` converge at $`t = 0`, far out
+along the neck, to a map $`g` whose loops at $`t = 0` converge to a $`1`-periodic orbit $`x` as
+$`s \to \infty`, and let their translates by $`(b_{\varphi(\chi(n))}, 0)`, read from the top of the
+bands, converge at $`t = 0`, far out along the neck, to a map $`g'` whose loops at $`t = 0` converge
+to a $`1`-periodic orbit $`x'` as $`s \to -\infty`, both measured through {lean}`e`. Then, with
+levels, the chain starts at $`x` and ends at $`x'`; without levels, $`x = x'`. A level may be
+stationary, the energy concentrating at its height having gone into bubbles at the points of
+$`Z(i)`. -/
 theorem exists_pos_forall_exists_strictMono_levels_of_floer_Ioo (hω : ω.IsNondegenerate)
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H)) (hHper : Periodic H 1)
     (hJ : ∀ α, ContDiffOn ℝ 3 (Floer.almostComplexInChartAt I α J)

@@ -11,82 +11,95 @@ public import TauCeti.Analysis.Distribution.TestFunction.LinearEquiv
 public import TauCeti.Analysis.Sobolev.Local.Morrey.Higher
 public import TauCeti.Geometry.Symplectic.Floer.Transversality.Cokernel
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity and vanishing of weak cokernel elements of the linearized Floer operator
 
-Let `u : ℝ × ℝ → V` be a map into a finite-dimensional symplectic vector space `V`, and let
-`D_u ξ = ∂ₛξ + J(z, u) ∂ₜξ + C(z) ξ` be the linearized Floer operator at `u`
-(`TauCeti.SymplecticForm.floerLinearization`, written in this form by
-`TauCeti.SymplecticForm.floerLinearization_eq_add`). The transversality argument of
-`TauCeti.Geometry.Symplectic.Floer.Transversality.Cokernel` shows that a `C¹` covector field `η`
-annihilating the range of the universal linearized operator vanishes. A cokernel element of a
-Sobolev realization of `D_u` is a priori only an `L^q` covector field annihilating `D_u ξ` for every
-test map `ξ`, so before that argument applies it has to be shown to be regular. This file proves
-that such an `η` is as regular as the data allow, and then that weak cokernel elements of the
-universal operator vanish.
+Let $`u : \mathbb{R} \times \mathbb{R} \to V` be a map into a finite-dimensional symplectic vector
+space $`V`, and let $`D_u \xi = \partial_s \xi + J(z, u) \partial_t \xi + C(z) \xi` be the
+linearized Floer operator at $`u` ({name}`TauCeti.SymplecticForm.floerLinearization`, written in
+this form by {name}`TauCeti.SymplecticForm.floerLinearization_eq_add`). The transversality argument
+of {module}`TauCeti.Geometry.Symplectic.Floer.Transversality.Cokernel` shows that a $`C^1` covector
+field $`\eta` annihilating the range of the universal linearized operator vanishes. A cokernel
+element of a Sobolev realization of $`D_u` is a priori only an $`L^q` covector field annihilating
+$`D_u \xi` for every test map $`\xi`, so before that argument applies it has to be shown to be
+regular. This file proves that such an $`\eta` is as regular as the data allow, and then that weak
+cokernel elements of the universal operator vanish.
 
-**Regularity.** When `J` and `u` are `C^{k+1}` and the Hamiltonians `C^{k+2}`, the coefficient `C`
-is `Cᵏ` (`TauCeti.SymplecticForm.contDiffAt_floerLinearizationCoeff`), and `η` is in
-`W^{k+1,r}_loc` for every finite `r`
-(`TauCeti.SymplecticForm.memWkpLoc_succ_of_forall_integral_apply_floerLinearization_eq_zero`). By
-Morrey's embedding its precise representative is `Cᵏ`
-(`contDiffOn_preciseRepresentative_of_forall_integral_apply_floerLinearization_eq_zero`, in the
-namespace `TauCeti.SymplecticForm`), so `η` agrees almost everywhere with a covector field that is
-`Cᵏ` where the data are regular
-(`exists_contDiffOn_ae_eq_of_forall_integral_apply_floerLinearization_eq_zero`). The case `k = 1`
-gives the `C¹` regularity used by unique continuation in the transversality argument.
+*Regularity.* When $`J` and $`u` are $`C^{k+1}` and the Hamiltonians $`C^{k+2}`, the coefficient
+$`C` is $`C^k` ({name}`TauCeti.SymplecticForm.contDiffAt_floerLinearizationCoeff`), and $`\eta` is
+in $`W^{k+1,r}_{\mathrm{loc}}` for every finite $`r`
+({forward}`TauCeti.SymplecticForm.memWkpLoc_succ_of_forall_integral_apply_floerLinearization_eq_zero`).
+By Morrey's embedding its precise representative is $`C^k`
+({forward (full := TauCeti.SymplecticForm.contDiffOn_preciseRepresentative_of_forall_integral_apply_floerLinearization_eq_zero)}`contDiffOn_preciseRepresentative_of_forall_integral_apply_floerLinearization_eq_zero`,
+in the namespace {name}`TauCeti.SymplecticForm`), so $`\eta` agrees almost everywhere with a
+covector field that is $`C^k` where the data are regular
+({forward (full := TauCeti.SymplecticForm.exists_contDiffOn_ae_eq_of_forall_integral_apply_floerLinearization_eq_zero)}`exists_contDiffOn_ae_eq_of_forall_integral_apply_floerLinearization_eq_zero`).
+The case $`k = 1` gives the $`C^1` regularity used by unique continuation in the transversality
+argument.
 
-The Sobolev classes `W^{k,r}_loc` of Tau Ceti live on `ℂ`, so the regularity statements read the
-domain through `e = Complex.equivRealProdCLM : ℂ ≃L[ℝ] ℝ × ℝ`, `s + i t ↦ (s, t)`, which carries
-Lebesgue measure to Lebesgue measure: it is Mathlib's measure-preserving
-`Complex.measurableEquivRealProd` (`Complex.coe_measurableEquivRealProd_eq_equivRealProdCLM`).
-On an open set `Ω ⊆ ℂ`, a test function `φ` on `Ω` gives the test map `ξ = φ ∘ e⁻¹` on
-`ℝ × ℝ`, and `D_u ξ (e w) = ∂ₛφ(w) + J_c(w) ∂ₜφ(w) + S_c(w) φ(w)` with `J_c(w) = J(e w, u(e w))`
-and `S_c(w) = C(e w)` (`TauCeti.SymplecticForm.floerLinearization_comp_equivRealProdCLM_symm`).
-These coefficients are `C^{k+1}` and `Cᵏ`, so `η ∘ e` annihilates a real Cauchy–Riemann operator
-with such coefficients, and the regularity of its annihilators
-(`TauCeti.memWkpLoc_succ_of_forall_integral_apply_cauchyRiemann_eq_zero`) applies. No inner product
-on `V` is needed.
+The Sobolev classes $`W^{k,r}_{\mathrm{loc}}` of Tau Ceti live on $`\mathbb{C}`, so the regularity
+statements read the domain through {forward_lean}`e = (Complex.equivRealProdCLM : ℂ ≃L[ℝ] ℝ × ℝ)`,
+$`s + i t \mapsto (s, t)`, which carries Lebesgue measure to Lebesgue measure: it is Mathlib's
+measure-preserving {name}`Complex.measurableEquivRealProd`
+({name}`Complex.coe_measurableEquivRealProd_eq_equivRealProdCLM`). On an open set
+$`\Omega \subseteq \mathbb{C}`, a test function $`\varphi` on $`\Omega` gives the test map
+$`\xi = \varphi \circ e^{-1}` on $`\mathbb{R} \times \mathbb{R}`, and
+$`D_u \xi(e(w)) = \partial_s \varphi(w) + J_c(w) \partial_t \varphi(w) + S_c(w) \varphi(w)` with
+$`J_c(w) = J(e w, u(e w))` and $`S_c(w) = C(e w)`
+({forward}`TauCeti.SymplecticForm.floerLinearization_comp_equivRealProdCLM_symm`). These
+coefficients are $`C^{k+1}` and $`C^k`, so $`\eta \circ e` annihilates a real Cauchy–Riemann
+operator with such coefficients, and the regularity of its annihilators
+({name}`TauCeti.memWkpLoc_succ_of_forall_integral_apply_cauchyRiemann_eq_zero`) applies. No inner
+product on $`V` is needed.
 
-**Vanishing.** Replacing `η` by its `C¹` representative changes none of the integrals against it, so
-each of the transversality arguments of `Cokernel` applies to a locally `L^q` covector field,
-`q > 1`, once the data have one more derivative than there: Hamiltonian variations on a core
-(`ae_eq_zero_of_integral_floerLinearization_of_integral_floerOperator_add_sub`), variations of a
-frozen almost complex structure
-(`ae_eq_zero_of_integral_floerLinearization_of_integral_deriv_floerOperator`), periodic
-variations of `J_t` along a Floer trajectory
-(`ae_eq_zero_of_integral_floerLinearization_of_setIntegral_deriv_floerOperator`), and variations
-of `J_t` along a Floer strip, or any band `ℝ × T` over an open interval `T`
-(`ae_eq_zero_of_integral_floerLinearization_of_setIntegral_deriv_floerOperator_timeDependent`),
-all in the namespace `TauCeti.SymplecticForm`. In each case `η = 0` almost everywhere, on the band
-in the last case, where the annihilation of the range of `D_u` is used only for the regularity of
-`η`. The surjectivity of
-the universal operator on `L²` of the cylinder that follows from this, given closed range of finite
-codimension, is `range_floerSobolevOperator_sup_span_hamiltonianVariations_eq_top` in the namespace
-`TauCeti.SymplecticForm`, in `TauCeti.Geometry.Symplectic.Floer.Transversality.Surjective`.
+*Vanishing.* Replacing $`\eta` by its $`C^1` representative changes none of the integrals against
+it, so each of the transversality arguments of
+{module}`TauCeti.Geometry.Symplectic.Floer.Transversality.Cokernel` applies to a locally $`L^q`
+covector field, $`q > 1`, once the data have one more derivative than there: Hamiltonian variations
+on a core
+({forward (full := TauCeti.SymplecticForm.ae_eq_zero_of_integral_floerLinearization_of_integral_floerOperator_add_sub)}`ae_eq_zero_of_integral_floerLinearization_of_integral_floerOperator_add_sub`),
+variations of a frozen almost complex structure
+({forward (full := TauCeti.SymplecticForm.ae_eq_zero_of_integral_floerLinearization_of_integral_deriv_floerOperator)}`ae_eq_zero_of_integral_floerLinearization_of_integral_deriv_floerOperator`),
+periodic variations of $`J_t` along a Floer trajectory
+({forward (full := TauCeti.SymplecticForm.ae_eq_zero_of_integral_floerLinearization_of_setIntegral_deriv_floerOperator)}`ae_eq_zero_of_integral_floerLinearization_of_setIntegral_deriv_floerOperator`),
+and variations of $`J_t` along a Floer strip, or any band $`\mathbb{R} \times T` over an open
+interval $`T`
+({forward (full := TauCeti.SymplecticForm.ae_eq_zero_of_integral_floerLinearization_of_setIntegral_deriv_floerOperator_timeDependent)}`ae_eq_zero_of_integral_floerLinearization_of_setIntegral_deriv_floerOperator_timeDependent`),
+all in the namespace {name}`TauCeti.SymplecticForm`. In each case $`\eta = 0` almost everywhere, on
+the band in the last case, where the annihilation of the range of $`D_u` is used only for the
+regularity of $`\eta`. The surjectivity of the universal operator on $`L^2` of the cylinder that
+follows from this, given closed range of finite codimension, is
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Transversality.Surjective")}`TauCeti.SymplecticForm.range_floerSobolevOperator_sup_span_hamiltonianVariations_eq_top`
+in the namespace {name}`TauCeti.SymplecticForm`, in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Transversality.Surjective`.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.floerLinearization_comp_equivRealProdCLM_symm`: the linearized Floer
-  operator of `φ ∘ e⁻¹` in the coordinate of `ℂ`.
-* `TauCeti.SymplecticForm.memWkpLoc_succ_of_forall_integral_apply_floerLinearization_eq_zero`:
-  a locally `L^q` (`q > 1`) covector field annihilating `D_u` on test maps is in `W^{k+1,r}_loc`
-  for every finite `r`.
-* `contDiffOn_preciseRepresentative_of_forall_integral_apply_floerLinearization_eq_zero` and
-  `exists_contDiffOn_ae_eq_of_forall_integral_apply_floerLinearization_eq_zero`, in the namespace
-  `TauCeti.SymplecticForm`: such a covector field has a `Cᵏ` representative.
-* `ae_eq_zero_of_integral_floerLinearization_of_integral_floerOperator_add_sub`,
-  `ae_eq_zero_of_integral_floerLinearization_of_integral_deriv_floerOperator`,
-  `ae_eq_zero_of_integral_floerLinearization_of_setIntegral_deriv_floerOperator` and, along a Floer
-  strip,
-  `ae_eq_zero_of_integral_floerLinearization_of_setIntegral_deriv_floerOperator_timeDependent`, in
-  the namespace `TauCeti.SymplecticForm`: weak cokernel elements of the universal operator
+* {forward}`TauCeti.SymplecticForm.floerLinearization_comp_equivRealProdCLM_symm`: the linearized
+  Floer operator of $`\varphi \circ e^{-1}` in the coordinate of $`\mathbb{C}`.
+* {forward}`TauCeti.SymplecticForm.memWkpLoc_succ_of_forall_integral_apply_floerLinearization_eq_zero`:
+  a locally $`L^q` ($`q > 1`) covector field annihilating $`D_u` on test maps is in
+  $`W^{k+1,r}_{\mathrm{loc}}` for every finite $`r`.
+* {forward (full := TauCeti.SymplecticForm.contDiffOn_preciseRepresentative_of_forall_integral_apply_floerLinearization_eq_zero)}`contDiffOn_preciseRepresentative_of_forall_integral_apply_floerLinearization_eq_zero`
+  and
+  {forward (full := TauCeti.SymplecticForm.exists_contDiffOn_ae_eq_of_forall_integral_apply_floerLinearization_eq_zero)}`exists_contDiffOn_ae_eq_of_forall_integral_apply_floerLinearization_eq_zero`,
+  in the namespace {name}`TauCeti.SymplecticForm`: such a covector field has a $`C^k`
+  representative.
+* {forward (full := TauCeti.SymplecticForm.ae_eq_zero_of_integral_floerLinearization_of_integral_floerOperator_add_sub)}`ae_eq_zero_of_integral_floerLinearization_of_integral_floerOperator_add_sub`,
+  {forward (full := TauCeti.SymplecticForm.ae_eq_zero_of_integral_floerLinearization_of_integral_deriv_floerOperator)}`ae_eq_zero_of_integral_floerLinearization_of_integral_deriv_floerOperator`,
+  {forward (full := TauCeti.SymplecticForm.ae_eq_zero_of_integral_floerLinearization_of_setIntegral_deriv_floerOperator)}`ae_eq_zero_of_integral_floerLinearization_of_setIntegral_deriv_floerOperator`
+  and, along a Floer strip,
+  {forward (full := TauCeti.SymplecticForm.ae_eq_zero_of_integral_floerLinearization_of_setIntegral_deriv_floerOperator_timeDependent)}`ae_eq_zero_of_integral_floerLinearization_of_setIntegral_deriv_floerOperator_timeDependent`,
+  in the namespace {name}`TauCeti.SymplecticForm`: weak cokernel elements of the universal operator
   vanish.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Proposition 3.2.1 (the cokernel of the universal operator)
   and Appendix B.4 (Proposition B.4.9, elliptic regularity of weak solutions).
 * A. Floer, H. Hofer and D. Salamon, *Transversality in elliptic Morse theory for the symplectic
@@ -105,10 +118,12 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
 
-/-- **The linearized Floer operator in the coordinate of `ℂ`.** For `φ : ℂ → V` and
-`e = Complex.equivRealProdCLM`, the linearized Floer operator of `φ ∘ e⁻¹` at `e w` is the real
-Cauchy–Riemann operator `∂ₛ + J(e w, u(e w)) ∂ₜ + C(e w)` applied to `φ` at `w`, where
-`∂ₛ φ = dφ(1)`, `∂ₜ φ = dφ(i)` and `C` is `TauCeti.SymplecticForm.floerLinearizationCoeff`. -/
+/-- *The linearized Floer operator in the coordinate of $`\mathbb{C}`.* For
+$`\varphi : \mathbb{C} \to V` and {forward_lean}`e = Complex.equivRealProdCLM`, the linearized Floer
+operator of $`\varphi \circ e^{-1}` at $`e(w)` is the real Cauchy–Riemann operator
+$`\partial_s + J(e(w), u(e(w))) \partial_t + C(e(w))` applied to {lean}`φ` at {lean}`w`, where
+$`\partial_s \varphi = d\varphi(1)`, $`\partial_t \varphi = d\varphi(i)` and $`C` is
+{name}`TauCeti.SymplecticForm.floerLinearizationCoeff`. -/
 theorem floerLinearization_comp_equivRealProdCLM_symm (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) (φ : ℂ → V) (w : ℂ) :
     ω.floerLinearization J Ks Kt u (φ ∘ equivRealProdCLM.symm) (equivRealProdCLM w) =
@@ -119,12 +134,14 @@ theorem floerLinearization_comp_equivRealProdCLM_symm (ω : SymplecticForm V)
     ContinuousLinearEquiv.symm_apply_apply, comp_apply, equivRealProdCLM_symm_stdComplexLineReal,
     equivRealProdCLM_symm_stdComplexLineImag]
 
-/-- **Weak cokernel elements of the linearized Floer operator are `W^{k+1,r}_loc`.** Let `Ω ⊆ ℂ`
-be open and `e = Complex.equivRealProdCLM`. Suppose that over `e '' Ω` the map `u` is `C^{k+1}`, the
-almost complex structure `J` is `C^{k+1}` and squares to `-1` along `u`, and the Hamiltonians `Ks`,
-`Kt` are `C^{k+2}`. Let `η` be a covector field with `η ∘ e` locally `L^q` on `Ω` for some `q > 1`,
-annihilating `D_u ξ` under the pairing `∫ η(·)` for every smooth compactly supported `ξ` supported
-over `Ω`. Then `η ∘ e` is in `W^{k+1,r}_loc(Ω)` for every finite `r`. -/
+/-- *Weak cokernel elements of the linearized Floer operator are $`W^{k+1,r}_{\mathrm{loc}}`.* Let
+$`\Omega \subseteq \mathbb{C}` be open and {forward_lean}`e = Complex.equivRealProdCLM`. Suppose
+that over $`e '' \Omega` the map {lean}`u` is $`C^{k+1}`, the almost complex structure {lean}`J` is
+$`C^{k+1}` and squares to $`-1` along {lean}`u`, and the Hamiltonians {lean}`Ks`, {lean}`Kt` are
+$`C^{k+2}`. Let {lean}`η` be a covector field with $`\eta \circ e` locally $`L^q` on {lean}`Ω` for
+some $`q > 1`, annihilating $`D_u \xi` under the pairing $`\int \eta(\cdot)` for every smooth
+compactly supported $`\xi` supported over {lean}`Ω`. Then $`\eta \circ e` is in
+$`W^{k+1,r}_{\mathrm{loc}}(\Omega)` for every finite {lean}`r`. -/
 theorem memWkpLoc_succ_of_forall_integral_apply_floerLinearization_eq_zero {Ω : Opens ℂ}
     {k : ℕ}
     (hJ : ∀ w ∈ Ω, ContDiffAt ℝ (k + 1) (uncurry J) (equivRealProdCLM w, u (equivRealProdCLM w)))
@@ -165,10 +182,11 @@ theorem memWkpLoc_succ_of_forall_integral_apply_floerLinearization_eq_zero {Ω :
   exact integral_congr_ae (Filter.Eventually.of_forall fun w ↦ congrArg (η (e w))
     (floerLinearization_comp_equivRealProdCLM_symm ω J Ks Kt u _ w).symm)
 
-/-- **Weak cokernel elements of the linearized Floer operator are `Cᵏ`.** Under the hypotheses of
-`TauCeti.SymplecticForm.memWkpLoc_succ_of_forall_integral_apply_floerLinearization_eq_zero`, the
-precise representative of `η ∘ e`, which agrees with `η ∘ e` almost everywhere on `Ω`
-(`TauCeti.MemLpLoc.ae_eq_preciseRepresentative`), is `Cᵏ` on `Ω`; for `k = 0` it is continuous. -/
+/-- *Weak cokernel elements of the linearized Floer operator are $`C^k`.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.memWkpLoc_succ_of_forall_integral_apply_floerLinearization_eq_zero`,
+the precise representative of $`\eta \circ e`, which agrees with $`\eta \circ e` almost everywhere
+on {lean}`Ω` ({name}`TauCeti.MemLpLoc.ae_eq_preciseRepresentative`), is $`C^k` on {lean}`Ω`; for
+$`k = 0` it is continuous. -/
 theorem contDiffOn_preciseRepresentative_of_forall_integral_apply_floerLinearization_eq_zero
     {Ω : Opens ℂ} {k : ℕ}
     (hJ : ∀ w ∈ Ω, ContDiffAt ℝ (k + 1) (uncurry J) (equivRealProdCLM w, u (equivRealProdCLM w)))
@@ -193,12 +211,14 @@ theorem contDiffOn_preciseRepresentative_of_forall_integral_apply_floerLineariza
     ((hW.of_le le_add_self).continuousOn_preciseRepresentative h3)
     (hW.memLpLoc.ae_eq_preciseRepresentative (by norm_num))
 
-/-- **Weak cokernel elements agree almost everywhere with `Cᵏ` fields.** Let `Ω ⊆ ℝ × ℝ` be open.
-Suppose that over `Ω` the map `u` is `C^{k+1}`, the almost complex structure `J` is `C^{k+1}` and
-squares to `-1` along `u`, and the Hamiltonians `Ks`, `Kt` are `C^{k+2}`. Let `η` be a locally `L^q`
-covector field on `Ω`, `q > 1`, annihilating `D_u ξ` under the pairing `∫ η(·)` for every smooth
-compactly supported `ξ` supported in `Ω`. Then `η` agrees almost everywhere on `ℝ × ℝ` with a
-covector field that is `Cᵏ` on `Ω`. -/
+/-- *Weak cokernel elements agree almost everywhere with $`C^k` fields.* Let
+$`\Omega \subseteq \mathbb{R} \times \mathbb{R}` be open. Suppose that over {lean}`Ω` the map
+{lean}`u` is $`C^{k+1}`, the almost complex structure {lean}`J` is $`C^{k+1}` and squares to $`-1`
+along {lean}`u`, and the Hamiltonians {lean}`Ks`, {lean}`Kt` are $`C^{k+2}`. Let {lean}`η` be a
+locally $`L^q` covector field on {lean}`Ω`, $`q > 1`, annihilating $`D_u \xi` under the pairing
+$`\int \eta(\cdot)` for every smooth compactly supported $`\xi` supported in {lean}`Ω`. Then
+{lean}`η` agrees almost everywhere on $`\mathbb{R} \times \mathbb{R}` with a covector field that is
+$`C^k` on {lean}`Ω`. -/
 theorem exists_contDiffOn_ae_eq_of_forall_integral_apply_floerLinearization_eq_zero
     {Ω : Set (ℝ × ℝ)} (hΩ : IsOpen Ω) {k : ℕ}
     (hJ : ∀ z ∈ Ω, ContDiffAt ℝ (k + 1) (uncurry J) (z, u z))
@@ -240,12 +260,12 @@ section Vanishing
 
 /-! ### Weak cokernel elements of the universal operator vanish
 
-The transversality arguments of `TauCeti.Geometry.Symplectic.Floer.Transversality.Cokernel` take
-a covector field that is `C¹` on the plane, or in the strip case continuous on the band `ℝ × T` and
-`C¹` there. Applied to the `C¹` representative of a weak cokernel element, they show that a locally
-`L^q` covector field annihilating the range of the universal linearized operator vanishes almost
-everywhere, on the band in the strip case, once the data have one more derivative than the
-classical statements ask for. -/
+The transversality arguments of {module}`TauCeti.Geometry.Symplectic.Floer.Transversality.Cokernel`
+take a covector field that is $`C^1` on the plane, or in the strip case continuous on the band
+$`\mathbb{R} \times T` and $`C^1` there. Applied to the $`C^1` representative of a weak cokernel
+element, they show that a locally $`L^q` covector field annihilating the range of the universal
+linearized operator vanishes almost everywhere, on the band in the strip case, once the data have
+one more derivative than the classical statements ask for. -/
 
 variable {U : Set (ℝ × ℝ)} {η : ℝ × ℝ → V →L[ℝ] ℝ} {q : ℝ≥0∞}
 
@@ -255,19 +275,20 @@ private theorem integral_apply_congr {η' : ℝ × ℝ → V →L[ℝ] ℝ} {μ 
     (hae : η =ᵐ[μ] η') (X : ℝ × ℝ → V) : ∫ z, η' z (X z) ∂μ = ∫ z, η z (X z) ∂μ :=
   integral_congr_ae (hae.mono fun z hz ↦ congrArg (fun f : V →L[ℝ] ℝ ↦ f (X z)) hz.symm)
 
-/-- The smoothness orders `1 + 1` and `1 + 2` of the regularity results at `k = 1`. -/
+/-- The smoothness orders $`1 + 1` and $`1 + 2` of the regularity results at $`k = 1`. -/
 private theorem one_add_one_eq_two' : ((1 : ℕ) : WithTop ℕ∞) + 1 = 2 := by norm_num
 
 private theorem one_add_two_eq_three' : ((1 : ℕ) : WithTop ℕ∞) + 2 = 3 := by norm_num
 
-/-- **Hamiltonian variations on a core kill the weak cokernel of the universal operator.** Let `J`
-be `C²` and the Hamiltonians `K_s`, `K_t` be `C³` near the graph of a map `u`, `C²` over a connected
-open set `Ω`, with `J(z, u z)² = -1` on `Ω`. Let `η` be a locally `L^q` covector field on `Ω`,
-`q > 1`, annihilating `D_u ξ` for every smooth test map `ξ` compactly supported in `Ω`, and
-annihilating the change of the Floer operator under every smooth compactly supported variation `δK`
-of `K_s` supported in a neighbourhood `W` of the graph of `u` over a nonempty open set `U ⊆ Ω`. Then
-`η = 0` almost everywhere on `Ω`. This is the weak form of
-`TauCeti.SymplecticForm.eqOn_zero_of_integral_floerLinearization_of_integral_floerOperator_add_sub`.
+/-- *Hamiltonian variations on a core kill the weak cokernel of the universal operator.* Let
+{lean}`J` be $`C^2` and the Hamiltonians $`K_s`, $`K_t` be $`C^3` near the graph of a map {lean}`u`,
+$`C^2` over a connected open set {lean}`Ω`, with $`J(z, u z)^2 = -1` on {lean}`Ω`. Let {lean}`η` be
+a locally $`L^q` covector field on {lean}`Ω`, $`q > 1`, annihilating $`D_u \xi` for every smooth
+test map $`\xi` compactly supported in {lean}`Ω`, and annihilating the change of the Floer operator
+under every smooth compactly supported variation $`\delta K` of $`K_s` supported in a neighbourhood
+{lean}`W` of the graph of {lean}`u` over a nonempty open set $`U \subseteq \Omega`. Then $`\eta = 0`
+almost everywhere on {lean}`Ω`. This is the weak form of
+{name}`TauCeti.SymplecticForm.eqOn_zero_of_integral_floerLinearization_of_integral_floerOperator_add_sub`.
 -/
 theorem ae_eq_zero_of_integral_floerLinearization_of_integral_floerOperator_add_sub
     {Ω : Set (ℝ × ℝ)} (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω)
@@ -299,17 +320,19 @@ theorem ae_eq_zero_of_integral_floerLinearization_of_integral_floerOperator_add_
   filter_upwards [ae_restrict_of_ae hae, ae_restrict_mem hΩ.measurableSet] with z hz hzΩ
   rw [hz, h0 hzΩ, Pi.zero_apply]
 
-/-- **Variations of a frozen almost complex structure kill the weak cokernel of the universal
-operator.** Let `J` be a `Cⁿ` family of complex structures preserving `ω`, with `2 ≤ n`, frozen in
-the sense that it does not depend on the domain point, and let the Hamiltonians `K_s`, `K_t` be `C³`
-near the graph of a map `u`, `C²` over a connected open set `Ω`. Let `η` be a locally `L^q`
-covector field on `Ω`, `q > 1`, annihilating `D_u ξ` for every smooth test map `ξ` compactly
-supported in `Ω`. Suppose that on a nonempty open set `U ⊆ Ω`, every point `z` is an injective
-point of `u`, with `J` tamed by `ω` at `u z` and `∂ₜu - X_{K_t} ≠ 0` at `z`, and that `η`
-annihilates the derivative of the Floer operator along `J + τ Y` for every compactly supported `Cⁿ`
-field `Y` of compatible variations of `J` supported in a neighbourhood `W` of `u(U)`. Then `η = 0`
-almost everywhere on `Ω`. This is the weak form of
-`TauCeti.SymplecticForm.eqOn_zero_of_integral_floerLinearization_of_integral_deriv_floerOperator`.
+/-- *Variations of a frozen almost complex structure kill the weak cokernel of the universal
+operator.* Let {lean}`J` be a $`C^n` family of complex structures preserving {lean}`ω`, with
+$`2 \le n`, frozen in the sense that it does not depend on the domain point, and let the
+Hamiltonians $`K_s`, $`K_t` be $`C^3` near the graph of a map {lean}`u`, $`C^2` over a connected
+open set {lean}`Ω`. Let {lean}`η` be a locally $`L^q` covector field on {lean}`Ω`, $`q > 1`,
+annihilating $`D_u \xi` for every smooth test map $`\xi` compactly supported in {lean}`Ω`. Suppose
+that on a nonempty open set $`U \subseteq \Omega`, every point $`z` is an injective point of
+{lean}`u`, with {lean}`J` tamed by {lean}`ω` at $`u(z)` and $`\partial_t u - X_{K_t} \ne 0` at $`z`,
+and that {lean}`η` annihilates the derivative of the Floer operator along $`J + \tau Y` for every
+compactly supported $`C^n` field $`Y` of compatible variations of {lean}`J` supported in a
+neighbourhood {lean}`W` of $`u(U)`. Then $`\eta = 0` almost everywhere on {lean}`Ω`. This is the
+weak form of
+{name}`TauCeti.SymplecticForm.eqOn_zero_of_integral_floerLinearization_of_integral_deriv_floerOperator`.
 -/
 theorem ae_eq_zero_of_integral_floerLinearization_of_integral_deriv_floerOperator {n : ℕ∞}
     {J : V → AlmostComplexStructure V}
@@ -348,17 +371,19 @@ theorem ae_eq_zero_of_integral_floerLinearization_of_integral_deriv_floerOperato
   filter_upwards [ae_restrict_of_ae hae, ae_restrict_mem hΩ.measurableSet] with z hz hzΩ
   rw [hz, h0 hzΩ, Pi.zero_apply]
 
-/-- **Periodic variations of `J_t` kill the weak cokernel of the universal operator along a Floer
-trajectory** (Floer, Hofer and Salamon). Let `J (t, x)` be a `Cⁿ` family of complex structures
-preserving `ω`, with `2 ≤ n`, of period one in the time `t` and tamed by `ω` along `u`, and let `u`
-be a nonstationary `C²` solution of the Floer equation `∂ₛu + J_t(u)(∂ₜu - X_{H_t}(u)) = 0` for a
-`C³` Hamiltonian `H`. Suppose that `u(s, t)` tends to `xm(t₀)` and `xp(t₀)`, for continuous loops
-`xm` and `xp`, as `s → -∞` and `s → +∞` and `t → t₀`. Let `η` be a locally `L^q` covector field,
-`q > 1`, annihilating `D_u ξ` for every smooth compactly supported test map `ξ`, and annihilating,
-over the strip `ℝ × (0, 1)`, the derivative of the Floer operator along `J + τ Y` for every `Cⁿ`
-field `Y` of period one in time, vanishing for `x` outside a compact set, with `Y (t, x)` in the
-compatible tangent space of `J (t, x)`. Then `η = 0` almost everywhere. This is the weak form of
-`TauCeti.SymplecticForm.eq_zero_of_integral_floerLinearization_of_setIntegral_deriv_floerOperator`.
+/-- *Periodic variations of $`J_t` kill the weak cokernel of the universal operator along a Floer
+trajectory* (Floer, Hofer and Salamon). Let $`J(t, x)` be a $`C^n` family of complex structures
+preserving {lean}`ω`, with $`2 \le n`, of period one in the time $`t` and tamed by {lean}`ω` along
+{lean}`u`, and let {lean}`u` be a nonstationary $`C^2` solution of the Floer equation
+$`\partial_s u + J_t(u)(\partial_t u - X_{H_t}(u)) = 0` for a $`C^3` Hamiltonian {lean}`H`. Suppose
+that $`u(s, t)` tends to $`xm(t_0)` and $`xp(t_0)`, for continuous loops {lean}`xm` and {lean}`xp`,
+as $`s \to -\infty` and $`s \to +\infty` and $`t \to t_0`. Let {lean}`η` be a locally $`L^q`
+covector field, $`q > 1`, annihilating $`D_u \xi` for every smooth compactly supported test map
+$`\xi`, and annihilating, over the strip $`\mathbb{R} \times (0, 1)`, the derivative of the Floer
+operator along $`J + \tau Y` for every $`C^n` field $`Y` of period one in time, vanishing for $`x`
+outside a compact set, with $`Y(t, x)` in the compatible tangent space of $`J(t, x)`. Then
+$`\eta = 0` almost everywhere. This is the weak form of
+{name}`TauCeti.SymplecticForm.eq_zero_of_integral_floerLinearization_of_setIntegral_deriv_floerOperator`.
 -/
 theorem ae_eq_zero_of_integral_floerLinearization_of_setIntegral_deriv_floerOperator {n : ℕ∞}
     {J : ℝ × V → AlmostComplexStructure V}
@@ -402,17 +427,18 @@ theorem ae_eq_zero_of_integral_floerLinearization_of_setIntegral_deriv_floerOper
     fun Y h₁ h₂ h₃ h₄ ↦ (integral_apply_congr (ae_restrict_of_ae hae) _).trans (hY Y h₁ h₂ h₃ h₄)
   exact hae.mono fun z hz ↦ by rw [hz, h0, Pi.zero_apply]
 
-/-- **Variations of `J_t` kill the weak cokernel of the universal operator along a Floer strip.**
-Let `T ⊆ ℝ` be open and preconnected, such as the interval `(0, 1)` of a strip. Let `J (t, x)` be a
-`Cⁿ` family of complex structures preserving `ω`, with `2 ≤ n`, tamed by `ω` along `u` over the band
-`ℝ × T`, and let `u` be a map, `C²` on the band, solving the Floer equation
-`∂ₛu + J_t(u)(∂ₜu - X_{H_t}(u)) = 0` there, for a `C³` Hamiltonian `H`, and not stationary there,
-with limits `xm` and `xp` continuous on `T` along its ends. Let `η` be a locally `L^q` covector
-field on the band, `q > 1`, annihilating `D_u ξ` for every smooth test map `ξ` compactly supported
-in the band, and annihilating over the band the derivative of the Floer operator along `J + τ Y`
-for every compactly supported `Cⁿ` field `Y` supported in `T × V` and tangent to the compatible
-structures. Then `η = 0` almost everywhere on the band. This is the weak form of
-`SymplecticForm.eqOn_zero_of_setIntegral_apply_deriv_floerOperator_timeDependent_eq_zero`. -/
+/-- *Variations of $`J_t` kill the weak cokernel of the universal operator along a Floer strip.* Let
+$`T \subseteq \mathbb{R}` be open and preconnected, such as the interval $`(0, 1)` of a strip. Let
+$`J(t, x)` be a $`C^n` family of complex structures preserving {lean}`ω`, with $`2 \le n`, tamed by
+{lean}`ω` along {lean}`u` over the band $`\mathbb{R} \times T`, and let {lean}`u` be a map, $`C^2`
+on the band, solving the Floer equation $`\partial_s u + J_t(u)(\partial_t u - X_{H_t}(u)) = 0`
+there, for a $`C^3` Hamiltonian {lean}`H`, and not stationary there, with limits {lean}`xm` and
+{lean}`xp` continuous on {lean}`T` along its ends. Let {lean}`η` be a locally $`L^q` covector field
+on the band, $`q > 1`, annihilating $`D_u \xi` for every smooth test map $`\xi` compactly supported
+in the band, and annihilating over the band the derivative of the Floer operator along $`J + \tau Y`
+for every compactly supported $`C^n` field $`Y` supported in $`T \times V` and tangent to the
+compatible structures. Then $`\eta = 0` almost everywhere on the band. This is the weak form of
+{name}`SymplecticForm.eqOn_zero_of_setIntegral_apply_deriv_floerOperator_timeDependent_eq_zero`. -/
 theorem ae_eq_zero_of_integral_floerLinearization_of_setIntegral_deriv_floerOperator_timeDependent
     {n : ℕ∞} {J : ℝ × V → AlmostComplexStructure V}
     (hJ : ContDiff ℝ n fun p ↦ LinearMap.toContinuousLinearMap (J p).toLinearMap) (hn : 2 ≤ n)

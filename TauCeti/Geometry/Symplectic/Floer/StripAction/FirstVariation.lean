@@ -11,78 +11,89 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Cylinder
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Homotopy
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Variation
 import TauCeti.Geometry.Symplectic.Hamiltonian.LoopVariation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first variation of the action of paths between exact Lagrangians
 
-Let `ω = dα` be a nondegenerate exact two-form on a finite-dimensional manifold `M`, and let
-`i₀ : N₀ → M` and `i₁ : N₁ → M` be maps with `i₀^* α = d f₀` and `i₁^* α = d f₁`, for instance
-exact Lagrangian maps with primitives `f₀` and `f₁`. A path `γ` from `L₀ = i₀(N₀)` to
-`L₁ = i₁(N₁)` has the action
+Let $`\omega = d\alpha` be a nondegenerate exact two-form on a finite-dimensional manifold $`M`, and
+let $`i_0 : N_0 \to M` and $`i_1 : N_1 \to M` be maps with $`i_0^* \alpha = d f_0` and
+$`i_1^* \alpha = d f_1`, for instance exact Lagrangian maps with primitives $`f_0` and $`f_1`. A
+path $`\gamma` from $`L_0 = i_0(N_0)` to $`L_1 = i_1(N_1)` has the action
 
-`A_H(γ) = -∫_γ α - ∫₀¹ H(t, γ(t)) dt + f₁(y₁) - f₀(y₀)`
+$`A_H(\gamma) = -\int_\gamma \alpha - \int_0^1 H(t, \gamma(t))\, dt + f_1(y_1) - f_0(y_0)`
 
-of `TauCeti.lagrangianPathAction`, where `γ(0) = i₀(y₀)` and `γ(1) = i₁(y₁)`. A **variation
-through paths from `L₀` to `L₁`** is a `C²` map `w : ℝ × ℝ → M` whose paths `γ_s = w(s, ·)` start
-on `L₀` and end on `L₁`, through `C¹` lifts: `w(s, 0) = i₀(c₀(s))` and `w(s, 1) = i₁(c₁(s))`. This
-file computes the derivative in `s` of `A_H(γ_s)`, with the endpoint data `c₀(s)` and `c₁(s)`.
+of {name}`TauCeti.lagrangianPathAction`, where $`\gamma(0) = i_0(y_0)` and $`\gamma(1) = i_1(y_1)`.
+A *variation through paths from $`L_0` to $`L_1`* is a $`C^2` map
+$`w : \mathbb{R} \times \mathbb{R} \to M` whose paths $`\gamma_s = w(s, \cdot)` start on $`L_0` and
+end on $`L_1`, through $`C^1` lifts: $`w(s, 0) = i_0(c_0(s))` and $`w(s, 1) = i_1(c_1(s))`. This
+file computes the derivative in $`s` of $`A_H(\gamma_s)`, with the endpoint data $`c_0(s)` and
+$`c_1(s)`.
 
-* By Stokes' formula on the rectangle `[s₀, s] × [0, 1]`, the line integrals of `α` along the paths
-  change by the area swept by the variation plus the line integrals of `α` along the two sides.
-  The sides lie in the Lagrangians, where `α` is exact, so these are exactly the changes of `f₀`
-  and `f₁`, which the action subtracts. Hence the primitives part of the action has derivative
-  `-∫₀¹ ω(∂_s w, ∂_t w) dt`.
+* By Stokes' formula on the rectangle $`[s_0, s] \times [0, 1]`, the line integrals of $`\alpha`
+  along the paths change by the area swept by the variation plus the line integrals of $`\alpha`
+  along the two sides. The sides lie in the Lagrangians, where $`\alpha` is exact, so these are
+  exactly the changes of $`f_0` and $`f_1`, which the action subtracts. Hence the primitives part of
+  the action has derivative $`-\int_0^1 \omega(\partial_s w, \partial_t w)\, dt`.
 * Differentiating under the integral sign, the Hamiltonian term has derivative
-  `-∫₀¹ dH_t(∂_s w) dt`.
-* For Hamiltonian vector fields `ι_{X_{H_t}} ω = dH_t`, the two combine into the **first variation
-  formula**
-  `d/ds A_H(γ_s) = ∫₀¹ ω(∂_t w - X_{H_t}(w), ∂_s w) dt`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.hasDerivAt_lagrangianPathAction`).
+  $`-\int_0^1 dH_t(\partial_s w)\, dt`.
+* For Hamiltonian vector fields $`\iota_{X_{H_t}} \omega = dH_t`, the two combine into the *first
+  variation formula*
+  $`\frac{d}{ds} A_H(\gamma_s) = \int_0^1 \omega(\partial_t w - X_{H_t}(w), \partial_s w)\, dt`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.hasDerivAt_lagrangianPathAction`).
 
-For a metric `ω(·, J ·)` of an `ω`-compatible `J` the integrand is the inner product of
-`J(∂_t w - X_H)` with `∂_s w`, so `J(∂_t γ - X_H(γ))` is the gradient of the action and its
-negative gradient flow is the Floer equation `∂_s u + J(∂_t u - X_H(u)) = 0`, along which
-`TauCeti.Geometry.Symplectic.Floer.StripAction` computes the energy.
+For a metric $`\omega(\cdot, J \cdot)` of an $`\omega`-compatible $`J` the integrand is the inner
+product of $`J(\partial_t w - X_H)` with $`\partial_s w`, so $`J(\partial_t \gamma - X_H(\gamma))`
+is the gradient of the action and its negative gradient flow is the Floer equation
+$`\partial_s u + J(\partial_t u - X_H(u)) = 0`, along which
+{module}`TauCeti.Geometry.Symplectic.Floer.StripAction` computes the energy.
 
-A path is a **critical point of the action** (`TauCeti.IsLagrangianPathActionCritical`) when it is
-a `C²` path from `i₀(y₀)` to `i₁(y₁)` and the derivative at `s = 0` of `A_H(γ_s)` vanishes for every
-variation through paths from `L₀` to `L₁` starting at `γ`, with lifts starting at `y₀` and `y₁`.
-The first variation formula shows that the **Hamiltonian chords** from `L₀` to `L₁`, the paths with
-`γ'(t) = X_{H_t}(γ(t))` for `t ∈ [0, 1]`, are critical. Conversely, if `γ' ≠ X_H(γ)` at some time
-`t₀ ∈ [0, 1]`, the pairing of `γ' - X_H` with a suitable chart direction stays positive near
-`t₀`, and pushing `γ` in that direction near an interior time close to `t₀`, with the endpoints
-fixed, gives a variation along which the action has a nonzero derivative. Hence, on a manifold
-without boundary modelled on a finite-dimensional space, the critical paths are exactly the
-Hamiltonian chords (`TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianPathActionCritical_iff`).
-These are the generators of the Floer complex of the pair `(L₀, L₁)`. The converse applies the
-chart-variation argument for paths of `TauCeti.Geometry.Symplectic.Hamiltonian.LoopVariation`,
-shared with the action of seamed paths, to the chart variations
-`TauCeti.Manifold.sinChartVariation`, which fix the endpoints.
+A path is a *critical point of the action* ({forward}`TauCeti.IsLagrangianPathActionCritical`) when
+it is a $`C^2` path from $`i_0(y_0)` to $`i_1(y_1)` and the derivative at $`s = 0` of
+$`A_H(\gamma_s)` vanishes for every variation through paths from $`L_0` to $`L_1` starting at
+$`\gamma`, with lifts starting at $`y_0` and $`y_1`. The first variation formula shows that the
+*Hamiltonian chords* from $`L_0` to $`L_1`, the paths with $`\gamma'(t) = X_{H_t}(\gamma(t))` for
+$`t \in [0, 1]`, are critical. Conversely, if $`\gamma' \ne X_H(\gamma)` at some time
+$`t_0 \in [0, 1]`, the pairing of $`\gamma' - X_H` with a suitable chart direction stays positive
+near $`t_0`, and pushing $`\gamma` in that direction near an interior time close to $`t_0`, with the
+endpoints fixed, gives a variation along which the action has a nonzero derivative. Hence, on a
+manifold without boundary modelled on a finite-dimensional space, the critical paths are exactly the
+Hamiltonian chords
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianPathActionCritical_iff`). These are the
+generators of the Floer complex of the pair $`(L_0, L_1)`. The converse applies the chart-variation
+argument for paths of {module}`TauCeti.Geometry.Symplectic.Hamiltonian.LoopVariation`, shared with
+the action of seamed paths, to the chart variations {name}`TauCeti.Manifold.sinChartVariation`,
+which fix the endpoints.
 
 ## Main definitions
 
-* `TauCeti.IsLagrangianPathActionCritical`: `γ` is a critical point of the action of paths from
-  `L₀` to `L₁`.
+* {forward}`TauCeti.IsLagrangianPathActionCritical`: $`\gamma` is a critical point of the action of
+  paths from $`L_0` to $`L_1`.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `hasDerivAt_lagrangianPathAction`: the first variation formula.
-* `isLagrangianPathActionCritical`: Hamiltonian chords are critical points of the action.
-* `isLagrangianPathActionCritical_iff`: the critical points of the action are exactly the
-  Hamiltonian chords.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.hasDerivAt_lagrangianPathAction)}`hasDerivAt_lagrangianPathAction`:
+  the first variation formula.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianPathActionCritical)}`isLagrangianPathActionCritical`:
+  Hamiltonian chords are critical points of the action.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianPathActionCritical_iff)}`isLagrangianPathActionCritical_iff`:
+  the critical points of the action are exactly the Hamiltonian chords.
 
-In the namespace `TauCeti.IsLagrangianPathActionCritical`:
+In the namespace {forward}`TauCeti.IsLagrangianPathActionCritical`:
 
-* `hasMFDerivAt`: critical points of the action are Hamiltonian chords.
+* {forward (full := TauCeti.IsLagrangianPathActionCritical.hasMFDerivAt)}`hasMFDerivAt`: critical
+  points of the action are Hamiltonian chords.
 
 ## References
 
-* D. Auroux, *A beginner's introduction to Fukaya categories*, arXiv:1301.7056, §1.2 (the action
+* D. Auroux, _A beginner's introduction to Fukaya categories_, arXiv:1301.7056, §1.2 (the action
   functional on paths between exact Lagrangians, whose critical points are the chords and whose
   gradient flow lines are the Floer strips).
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, Zurich Lectures in Advanced
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, Zurich Lectures in Advanced
   Mathematics, EMS, 2008, Section 8.
 -/
 
@@ -105,20 +116,21 @@ variable {E HM M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologica
 /-! ### Critical paths of the action -/
 
 variable (I₀ I₁) in
-/-- A path `γ` is a **critical point of the action** `A_H` of paths from `L₀ = i₀(N₀)` to
-`L₁ = i₁(N₁)`, for the primitive `α` and the primitives `f₀`, `f₁` along the Lagrangians, when it
-is a `C²` path from `i₀(y₀)` to `i₁(y₁)` and, for every `C²` variation `w` through paths from `L₀`
-to `L₁` starting at `γ`, with `C¹` lifts `c₀`, `c₁` of its sides starting at `y₀` and `y₁`, the
-action `A_H(w (s, ·))` has derivative `0` at `s = 0`. -/
+/-- A path {lean}`γ` is a *critical point of the action* $`A_H` of paths from $`L_0 = i_0(N_0)` to
+$`L_1 = i_1(N_1)`, for the primitive {lean}`α` and the primitives {lean}`f₀`, {lean}`f₁` along the
+Lagrangians, when it is a $`C^2` path from $`i_0(y_0)` to $`i_1(y_1)` and, for every $`C^2`
+variation $`w` through paths from $`L_0` to $`L_1` starting at {lean}`γ`, with $`C^1` lifts $`c_0`,
+$`c_1` of its sides starting at {lean}`y₀` and {lean}`y₁`, the action $`A_H(w (s, \cdot))` has
+derivative $`0` at $`s = 0`. -/
 structure IsLagrangianPathActionCritical (α : RoughForm I M ℝ 1) (f₀ : N₀ → ℝ) (f₁ : N₁ → ℝ)
     (i₀ : N₀ → M) (i₁ : N₁ → M) (H : ℝ → M → ℝ) (γ : ℝ → M) (y₀ : N₀) (y₁ : N₁) : Prop where
-  /-- A critical path is `C²`. -/
+  /-- A critical path is $`C^2`. -/
   contMDiff : ContMDiff 𝓘(ℝ, ℝ) I 2 γ
-  /-- A critical path starts at `i₀(y₀)`. -/
+  /-- A critical path starts at $`i_0(y_0)`. -/
   apply_zero : γ 0 = i₀ y₀
-  /-- A critical path ends at `i₁(y₁)`. -/
+  /-- A critical path ends at $`i_1(y_1)`. -/
   apply_one : γ 1 = i₁ y₁
-  /-- The action is stationary along every variation through paths from `L₀` to `L₁`. -/
+  /-- The action is stationary along every variation through paths from $`L_0` to $`L_1`. -/
   hasDerivAt : ∀ ⦃w : ℝ × ℝ → M⦄ ⦃c₀ : ℝ → N₀⦄ ⦃c₁ : ℝ → N₁⦄,
     ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 w → ContMDiff 𝓘(ℝ, ℝ) I₀ 1 c₀ → ContMDiff 𝓘(ℝ, ℝ) I₁ 1 c₁ →
     (∀ s, w (s, 0) = i₀ (c₀ s)) → (∀ s, w (s, 1) = i₁ (c₁ s)) → (∀ t, w (0, t) = γ t) →
@@ -136,8 +148,8 @@ variable [IsManifold I (⊤ : ℕ∞) M] [FiniteDimensional ℝ E] {ω : SmoothT
   {f₁ : N₁ → ℝ} {c₁ : ℝ → N₁}
 
 omit [TopologicalSpace N₀] [TopologicalSpace N₁] in
-/-- The first variation formula, for any variation whose two sides have line integrals of `α`
-given by the changes of `f₀ ∘ c₀` and `f₁ ∘ c₁`. -/
+/-- The first variation formula, for any variation whose two sides have line integrals of {lean}`α`
+given by the changes of $`f_0 \circ c_0` and $`f_1 \circ c_1`. -/
 private theorem hasDerivAt_lagrangianPathAction_of_pathIntegral (hω : ω.IsNondegenerate)
     (hα : mextDeriv α.val = ω.val) (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
     (hw : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 w) {s₀ : ℝ}
@@ -172,12 +184,13 @@ private theorem hasDerivAt_lagrangianPathAction_of_pathIntegral (hω : ω.IsNond
   exact hω.hasDerivAt_sub_intervalIntegral hH hw₁
     (hg₀ ▸ (hg.integral_hasStrictDerivAt s₀ s₀).hasDerivAt.const_sub _)
 
-/-- **The first variation of the action of paths between exact Lagrangians.** Let `ω = dα` be a
-nondegenerate exact two-form on a finite-dimensional manifold, `H` a jointly `C¹` time-dependent
-Hamiltonian, and `w` a `C²` variation through paths from `L₀` to `L₁`: its sides are
-`w(s, 0) = i₀(c₀(s))` and `w(s, 1) = i₁(c₁(s))` for `C¹` curves `c₀` and `c₁`, where
-`i₀^* α = d f₀` and `i₁^* α = d f₁`. Then the action of the paths `w (s, ·)` has derivative
-`∫₀¹ ω(∂_t w - X_{H_t}(w), ∂_s w) dt` at `s₀`, with all terms taken at `(s₀, t)`. -/
+/-- *The first variation of the action of paths between exact Lagrangians.* Let $`\omega = d\alpha`
+be a nondegenerate exact two-form on a finite-dimensional manifold, {lean}`H` a jointly $`C^1`
+time-dependent Hamiltonian, and {lean}`w` a $`C^2` variation through paths from $`L_0` to $`L_1`:
+its sides are $`w(s, 0) = i_0(c_0(s))` and $`w(s, 1) = i_1(c_1(s))` for $`C^1` curves {lean}`c₀` and
+{lean}`c₁`, where $`i_0^* \alpha = d f_0` and $`i_1^* \alpha = d f_1`. Then the action of the paths
+$`w (s, \cdot)` has derivative $`\int_0^1 \omega(\partial_t w - X_{H_t}(w), \partial_s w)\, dt` at
+{lean}`s₀`, with all terms taken at $`(s_0, t)`. -/
 theorem hasDerivAt_lagrangianPathAction (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val)
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hw : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 w)
     {i₀ : N₀ → M} (hi₀ : MDifferentiable I₀ I i₀) (hf₀ : ContMDiff I₀ 𝓘(ℝ) 1 f₀)
@@ -198,10 +211,11 @@ theorem hasDerivAt_lagrangianPathAction (hω : ω.IsNondegenerate) (hα : mextDe
     (fun s ↦ (funext hw₁ : (fun s ↦ w (s, 1)) = i₁ ∘ c₁) ▸
       pathIntegral_comp_eq_sub_of_mpullback_eq hi₁ hf₁ hL₁ hc₁ s₀ s)
 
-/-- **Hamiltonian chords are critical points of the action.** For a nondegenerate exact two-form
-`ω = dα` on a finite-dimensional manifold, maps `i₀`, `i₁` with `i₀^* α = d f₀` and
-`i₁^* α = d f₁`, and a jointly `C¹` Hamiltonian, a `C²` path from `i₀(y₀)` to `i₁(y₁)` with
-`γ'(t) = X_{H_t}(γ(t))` for `t ∈ [0, 1]` is a critical point of the action. -/
+/-- *Hamiltonian chords are critical points of the action.* For a nondegenerate exact two-form
+$`\omega = d\alpha` on a finite-dimensional manifold, maps {lean}`i₀`, {lean}`i₁` with
+$`i_0^* \alpha = d f_0` and $`i_1^* \alpha = d f_1`, and a jointly $`C^1` Hamiltonian, a $`C^2` path
+from $`i_0(y_0)` to $`i_1(y_1)` with $`\gamma'(t) = X_{H_t}(\gamma(t))` for $`t \in [0, 1]` is a
+critical point of the action. -/
 theorem isLagrangianPathActionCritical (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val)
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) {i₀ : N₀ → M}
     (hi₀ : MDifferentiable I₀ I i₀) (hf₀ : ContMDiff I₀ 𝓘(ℝ) 1 f₀)
@@ -245,12 +259,13 @@ variable [IsManifold I (⊤ : ℕ∞) M] [FiniteDimensional ℝ E] [I.Boundaryle
 variable {α : SmoothForm I M ℝ 1} {f₀ : N₀ → ℝ} {f₁ : N₁ → ℝ} {i₀ : N₀ → M} {i₁ : N₁ → M}
   {y₀ : N₀} {y₁ : N₁}
 
-/-- **The chart variations of a critical path.** Let `γ` be a critical point of the action, and
-`J ⊆ (0, 1)` an open set of times on which `γ` stays in the chart at `x₀`, and `φ` a `C²` profile
-supported in `J` such that the points `ψ (γ t) + (c φ(t)) • e`, `|c| ≤ 1`, stay in the chart
-target. The chart variation fixes the endpoints, so it is a variation through paths from `L₀` to
-`L₁` with constant lifts, and the first variation formula along it gives `∫₀¹ φ g = 0` for the
-pairing `g` of `γ' - X_H` with the tangent vectors of chart coordinates `e`. -/
+/-- *The chart variations of a critical path.* Let {lean}`γ` be a critical point of the action, and
+$`J \subseteq (0, 1)` an open set of times on which {lean}`γ` stays in the chart at {lean}`x₀`, and
+{lean}`φ` a $`C^2` profile supported in {lean}`J` such that the points
+$`\psi(\gamma(t)) + (c \varphi(t)) \cdot e`, $`|c| \le 1`, stay in the chart target. The chart
+variation fixes the endpoints, so it is a variation through paths from $`L_0` to $`L_1` with
+constant lifts, and the first variation formula along it gives $`\int_0^1 \varphi g = 0` for the
+pairing $`g` of $`\gamma' - X_H` with the tangent vectors of chart coordinates {lean}`e`. -/
 private theorem _root_.TauCeti.IsLagrangianPathActionCritical.integral_mul_apply_eq_zero
     (hc : IsLagrangianPathActionCritical I₀ I₁ α.val f₀ f₁ i₀ i₁ H γ y₀ y₁)
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val)
@@ -279,10 +294,10 @@ private theorem _root_.TauCeti.IsLagrangianPathActionCritical.integral_mul_apply
   exact (intervalIntegral.integral_congr fun t _ ↦ (SmoothTwoForm.apply_mfderiv_sinChartVariation
     (σ := ω) (n := 2) (by norm_num) hJo hJ hT hφ hφJ hc.contMDiff t).symm).trans (hd.unique hd')
 
-/-- **Critical points of the action are Hamiltonian chords.** Let `ω = dα` be a nondegenerate
-exact two-form on a manifold without boundary modelled on a finite-dimensional space, and `H` a
-jointly `C¹` Hamiltonian. Then a critical point `γ` of the action of paths between two exact
-Lagrangians satisfies `γ'(t) = X_{H_t}(γ(t))` for `t ∈ [0, 1]`. -/
+/-- *Critical points of the action are Hamiltonian chords.* Let $`\omega = d\alpha` be a
+nondegenerate exact two-form on a manifold without boundary modelled on a finite-dimensional space,
+and {lean}`H` a jointly $`C^1` Hamiltonian. Then a critical point {lean}`γ` of the action of paths
+between two exact Lagrangians satisfies $`\gamma'(t) = X_{H_t}(\gamma(t))` for $`t \in [0, 1]`. -/
 theorem _root_.TauCeti.IsLagrangianPathActionCritical.hasMFDerivAt
     (hc : IsLagrangianPathActionCritical I₀ I₁ α.val f₀ f₁ i₀ i₁ H γ y₀ y₁)
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val)
@@ -295,11 +310,12 @@ theorem _root_.TauCeti.IsLagrangianPathActionCritical.hasMFDerivAt
   exact Manifold.hasMFDerivAt_curveVelocity
     ((hc.contMDiff t₀).mdifferentiableAt two_ne_zero)
 
-/-- **The critical points of the action are the Hamiltonian chords.** Let `ω = dα` be a
-nondegenerate exact two-form on a manifold without boundary modelled on a finite-dimensional
-space, `i₀`, `i₁` maps with `i₀^* α = d f₀` and `i₁^* α = d f₁`, and `H` a jointly `C¹`
-Hamiltonian. A `C²` path `γ` from `i₀(y₀)` to `i₁(y₁)` is a critical point of the action exactly
-when it is a Hamiltonian chord, `γ'(t) = X_{H_t}(γ(t))` for `t ∈ [0, 1]`. -/
+/-- *The critical points of the action are the Hamiltonian chords.* Let $`\omega = d\alpha` be a
+nondegenerate exact two-form on a manifold without boundary modelled on a finite-dimensional space,
+{lean}`i₀`, {lean}`i₁` maps with $`i_0^* \alpha = d f_0` and $`i_1^* \alpha = d f_1`, and {lean}`H`
+a jointly $`C^1` Hamiltonian. A $`C^2` path {lean}`γ` from $`i_0(y_0)` to $`i_1(y_1)` is a critical
+point of the action exactly when it is a Hamiltonian chord, $`\gamma'(t) = X_{H_t}(\gamma(t))` for
+$`t \in [0, 1]`. -/
 theorem isLagrangianPathActionCritical_iff (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val)
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
     (hi₀ : MDifferentiable I₀ I i₀) (hf₀ : ContMDiff I₀ 𝓘(ℝ) 1 f₀)

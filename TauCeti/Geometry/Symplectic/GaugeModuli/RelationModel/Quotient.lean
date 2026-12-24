@@ -13,61 +13,68 @@ import TauCeti.Geometry.Lie.Subgroup.Countable.Basic
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialUnitaryGroup.Center
 import TauCeti.Topology.Algebra.ProperAction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coprime twisted relation moduli is a smooth manifold
 
-Let `ζ` be a primitive `r`-th root of unity. The twisted relation set `TauCeti.relationSet r ζ g`
-of tuples `(A₁, B₁, …, A_g, B_g)` in `SU(r)` with `⁅A₁, B₁⁆ ⋯ ⁅A_g, B_g⁆ = ζ • 1` is a compact
-smooth manifold of dimension `(2g - 1)(r² - 1)`
-(`TauCeti.GaugeModuli.relationSetChartedSpace`). This file shows that its quotient
-`TauCeti.GaugeModuli.relationModuli r ζ g` by simultaneous conjugation is a smooth manifold of
-dimension `(2g - 2)(r² - 1)`, and that the quotient map is a smooth submersion whose vertical
-directions are the conjugation orbit directions. For `r = 2` and `ζ = -1` it is the space, of
-dimension `6g - 6`, of the representations `π₁(Σ_g ∖ pt) → SU(2)` sending the boundary loop to
-`-1` modulo conjugation. Its quotient by the finite group `(ℤ/2)^{2g}` of central sign changes is
-the representation model of the flat `SO(3)`-connections on the bundle with `w₂ ≠ 0` over a closed
-surface of genus `g`.
+Let $`\zeta` be a primitive $`r`-th root of unity. The twisted relation set
+{forward_lean}`TauCeti.relationSet r ζ g` of tuples $`(A_1, B_1, \ldots, A_g, B_g)` in
+$`\operatorname{SU}(r)` with $`[A_1, B_1] \cdots [A_g, B_g] = \zeta \cdot 1` is a compact smooth
+manifold of dimension $`(2g - 1)(r^2 - 1)` ({name}`TauCeti.GaugeModuli.relationSetChartedSpace`).
+This file shows that its quotient {forward_lean}`TauCeti.GaugeModuli.relationModuli r ζ g` by
+simultaneous conjugation is a smooth manifold of dimension $`(2g - 2)(r^2 - 1)`, and that the
+quotient map is a smooth submersion whose vertical directions are the conjugation orbit directions.
+For $`r = 2` and $`\zeta = -1` it is the space, of dimension $`6g - 6`, of the representations
+$`\pi_1(\Sigma_g \setminus pt) \to \operatorname{SU}(2)` sending the boundary loop to $`-1` modulo
+conjugation. Its quotient by the finite group $`(\mathbb{Z}/2)^{2g}` of central sign changes is the
+representation model of the flat $`\operatorname{SO}(3)`-connections on the bundle with $`w_2 \ne 0`
+over a closed surface of genus $`g`.
 
-The conjugation action of `SU(r)` is not free: the center `Z(SU(r)) ≅ μ_r` acts trivially. By the
-coprime stabilizer theorem (`TauCeti.relationSet_stabilizer_central`), it is exactly the
-stabilizer of every point (`TauCeti.stabilizer_conjAct_relationSet_eq_center`), hence the kernel
-of the action (`TauCeti.ker_toPermHom_conjAct_relationSet_eq_center`), so that the effective
-action of `PSU(r) = SU(r) ⧸ Z(SU(r))` is free. The action is smooth
-(`TauCeti.GaugeModuli.contMDiffSMul_conjAct_relationSet`), since it is the restriction of the
-coordinatewise conjugation of `SU(r)^{2g}` to an embedded submanifold, and proper, since `SU(r)` is
-compact. The orbit manifold theorem for actions with a single stabilizer
-(`ProperSMul.orbitRelQuotientChartedSpaceOfStabilizerEq`) then charts the quotient, keeping the
-ineffective kernel in the acting group. As the center is finite, its Lie algebra is zero, and the
-dimension of the quotient is `(2g - 1)(r² - 1) - (r² - 1)`.
+The conjugation action of $`\operatorname{SU}(r)` is not free: the center
+$`Z(\operatorname{SU}(r)) \cong \mu_r` acts trivially. By the coprime stabilizer theorem
+({name}`TauCeti.relationSet_stabilizer_central`), it is exactly the stabilizer of every point
+({name}`TauCeti.stabilizer_conjAct_relationSet_eq_center`), hence the kernel of the action
+({name}`TauCeti.ker_toPermHom_conjAct_relationSet_eq_center`), so that the effective action of
+$`\operatorname{PSU}(r) = \operatorname{SU}(r) / Z(\operatorname{SU}(r))` is free. The action is
+smooth ({forward}`TauCeti.GaugeModuli.contMDiffSMul_conjAct_relationSet`), since it is the
+restriction of the coordinatewise conjugation of $`\operatorname{SU}(r)^{2g}` to an embedded
+submanifold, and proper, since $`\operatorname{SU}(r)` is compact. The orbit manifold theorem for
+actions with a single stabilizer ({name}`ProperSMul.orbitRelQuotientChartedSpaceOfStabilizerEq`)
+then charts the quotient, keeping the ineffective kernel in the acting group. As the center is
+finite, its Lie algebra is zero, and the dimension of the quotient is
+$`(2g - 1)(r^2 - 1) - (r^2 - 1)`.
 
-As in `TauCeti.Geometry.Symplectic.GaugeModuli.RelationModel.Manifold`, the atlas depends on the
-primitivity hypothesis, so no global instance is installed, and matrices carry the `ℓ²` operator
-norm.
+As in {module}`TauCeti.Geometry.Symplectic.GaugeModuli.RelationModel.Manifold`, the atlas depends on
+the primitivity hypothesis, so no global instance is installed, and matrices carry the
+$`\mathcal{l}^2` operator norm.
 
 ## Main definitions
 
-* `TauCeti.GaugeModuli.relationModuliChartedSpace`: for a primitive `r`-th root of unity `ζ`, the
-  atlas of `relationModuli r ζ g` as the orbit manifold of the conjugation action on the relation
-  set.
+* {forward}`TauCeti.GaugeModuli.relationModuliChartedSpace`: for a primitive $`r`-th root of unity
+  $`\zeta`, the atlas of {forward_lean (ns := TauCeti.GaugeModuli)}`relationModuli r ζ g` as the
+  orbit manifold of the conjugation action on the relation set.
 
 ## Main results
 
-* `TauCeti.GaugeModuli.contMDiffSMul_conjAct_relationSet`: simultaneous conjugation is a smooth
-  action on the coprime relation set.
-* `TauCeti.GaugeModuli.isManifold_relationModuli`: the coprime relation moduli is a smooth
+* {forward}`TauCeti.GaugeModuli.contMDiffSMul_conjAct_relationSet`: simultaneous conjugation is a
+  smooth action on the coprime relation set.
+* {forward}`TauCeti.GaugeModuli.isManifold_relationModuli`: the coprime relation moduli is a smooth
   manifold.
-* `TauCeti.GaugeModuli.isSubmersion_relationModuli_mk`,
-  `TauCeti.GaugeModuli.ker_mfderiv_relationModuli_mk`: the quotient map is a smooth submersion,
-  whose vertical tangent vectors are the orbit directions of the conjugation action.
-* `TauCeti.GaugeModuli.finrank_quotientModelSpace_conjAct_relationSet`: when the relation set is
-  nonempty, for instance in positive genus (`TauCeti.nonempty_relationSet_of_pos`), the model of
-  the atlas has dimension `(2g - 2)(r² - 1)`.
+* {forward}`TauCeti.GaugeModuli.isSubmersion_relationModuli_mk`,
+  {forward}`TauCeti.GaugeModuli.ker_mfderiv_relationModuli_mk`: the quotient map is a smooth
+  submersion, whose vertical tangent vectors are the orbit directions of the conjugation action.
+* {forward}`TauCeti.GaugeModuli.finrank_quotientModelSpace_conjAct_relationSet`: when the relation
+  set is nonempty, for instance in positive genus
+  ({name (scope := "TauCeti.RepresentationTheory.SurfaceGroup.SpecialUnitary.GenusOne")}`TauCeti.nonempty_relationSet_of_pos`),
+  the model of the atlas has dimension $`(2g - 2)(r^2 - 1)`.
 
 ## References
 
-* K. Wehrheim and C. T. Woodward, *Floer field theory for coprime rank and degree*,
-  arXiv:1601.04924, §3 (Theorem 3.3.3: the moduli space has dimension `(2g - 2)(r² - 1)`).
+* K. Wehrheim and C. T. Woodward, _Floer field theory for coprime rank and degree_,
+  arXiv:1601.04924, §3 (Theorem 3.3.3: the moduli space has dimension $`(2g - 2)(r^2 - 1)`).
 -/
 
 public section
@@ -115,15 +122,16 @@ instance instContinuousSMulConjActRelationSet :
   -- `ConjAct (SU(r))` carries the topology of `SU(r)`, and `ConjAct.toConjAct` is the identity.
   ⟨continuous_conjAct_smul_relationSet r ζ g⟩
 
-/-- Simultaneous conjugation on the relation set is proper, since `SU(r)` is compact. -/
+/-- Simultaneous conjugation on the relation set is proper, since $`\operatorname{SU}(r)` is
+compact. -/
 instance instProperSMulConjActRelationSet :
     ProperSMul (ConjAct (specialUnitaryGroup (Fin r) ℂ)) (relationSet r ζ g) :=
   properSMul_of_compactSpace _ _
 
 variable (g) in
-/-- **Simultaneous conjugation is a smooth action on the coprime relation set**, for the atlas
-`TauCeti.GaugeModuli.relationSetChartedSpace`: it is the restriction of the coordinatewise
-conjugation of `SU(r)^{2g}` to an embedded submanifold. -/
+/-- *Simultaneous conjugation is a smooth action on the coprime relation set*, for the atlas
+{name}`TauCeti.GaugeModuli.relationSetChartedSpace`: it is the restriction of the coordinatewise
+conjugation of $`\operatorname{SU}(r)^{2g}` to an embedded submanifold. -/
 theorem contMDiffSMul_conjAct_relationSet (hζ : IsPrimitiveRoot ζ r) :
     letI := relationSetChartedSpace g hζ
     ContMDiffSMul 𝓢 𝓡 ∞ (ConjAct (specialUnitaryGroup (Fin r) ℂ)) (relationSet r ζ g) := by
@@ -141,12 +149,13 @@ theorem contMDiffSMul_conjAct_relationSet (hζ : IsPrimitiveRoot ζ r) :
 /-! ### The orbit manifold -/
 
 variable (g) in
-/-- **The smooth atlas of the coprime relation moduli.** For a primitive `r`-th root of unity `ζ`,
-every point of `relationSet r ζ g` has stabilizer the kernel of the smooth proper conjugation
-action, so the orbit space `relationModuli r ζ g` is charted by the orbit manifold theorem for
-actions with a single stabilizer (`ProperSMul.orbitRelQuotientChartedSpaceOfStabilizerEq`). The
-model has dimension `(2g - 2)(r² - 1)` when the relation set is nonempty
-(`TauCeti.GaugeModuli.finrank_quotientModelSpace_conjAct_relationSet`). -/
+/-- *The smooth atlas of the coprime relation moduli.* For a primitive {lean}`r`-th root of unity
+{lean}`ζ`, every point of {lean}`relationSet r ζ g` has stabilizer the kernel of the smooth proper
+conjugation action, so the orbit space {lean}`relationModuli r ζ g` is charted by the orbit manifold
+theorem for actions with a single stabilizer
+({name}`ProperSMul.orbitRelQuotientChartedSpaceOfStabilizerEq`). The model has dimension
+$`(2g - 2)(r^2 - 1)` when the relation set is nonempty
+({forward}`TauCeti.GaugeModuli.finrank_quotientModelSpace_conjAct_relationSet`). -/
 @[instance_reducible]
 def relationModuliChartedSpace (hζ : IsPrimitiveRoot ζ r) :
     ChartedSpace 𝓜 (relationModuli r ζ g) :=
@@ -157,8 +166,8 @@ def relationModuliChartedSpace (hζ : IsPrimitiveRoot ζ r) :
     (stabilizer_eq_ker hζ)
 
 variable (g) in
-/-- **The coprime relation moduli is a smooth manifold**, for the atlas
-`TauCeti.GaugeModuli.relationModuliChartedSpace`. -/
+/-- *The coprime relation moduli is a smooth manifold*, for the atlas
+{name}`TauCeti.GaugeModuli.relationModuliChartedSpace`. -/
 theorem isManifold_relationModuli (hζ : IsPrimitiveRoot ζ r) :
     letI := relationModuliChartedSpace g hζ
     IsManifold 𝓘(ℝ, 𝓜) ∞ (relationModuli r ζ g) :=
@@ -168,9 +177,9 @@ theorem isManifold_relationModuli (hζ : IsPrimitiveRoot ζ r) :
   ProperSMul.isManifold_orbitRelQuotientOfStabilizerEq (stabilizer_eq_ker hζ)
 
 variable (g) in
-/-- **The quotient map onto the coprime relation moduli is a smooth submersion**, for the atlases
-`TauCeti.GaugeModuli.relationSetChartedSpace` and
-`TauCeti.GaugeModuli.relationModuliChartedSpace`. -/
+/-- *The quotient map onto the coprime relation moduli is a smooth submersion*, for the atlases
+{name}`TauCeti.GaugeModuli.relationSetChartedSpace` and
+{name}`TauCeti.GaugeModuli.relationModuliChartedSpace`. -/
 theorem isSubmersion_relationModuli_mk (hζ : IsPrimitiveRoot ζ r) :
     letI := relationSetChartedSpace g hζ
     letI := relationModuliChartedSpace g hζ
@@ -180,10 +189,10 @@ theorem isSubmersion_relationModuli_mk (hζ : IsPrimitiveRoot ζ r) :
   haveI := contMDiffSMul_conjAct_relationSet g hζ
   ProperSMul.isSubmersion_orbitRelQuotientMkOfStabilizerEq (stabilizer_eq_ker hζ)
 
-/-- **The vertical tangent vectors of the quotient map are the orbit directions.** The kernel of
-the differential at `x` of the quotient map `relationSet r ζ g → relationModuli r ζ g` is the
-tangent space at `x` of its conjugation orbit, spanned by the fundamental vector fields of the
-Lie algebra `𝔰𝔲(r)`. -/
+/-- *The vertical tangent vectors of the quotient map are the orbit directions.* The kernel of the
+differential at {lean}`x` of the quotient map {lean}`relationSet r ζ g → relationModuli r ζ g` is
+the tangent space at {lean}`x` of its conjugation orbit, spanned by the fundamental vector fields of
+the Lie algebra $`\mathfrak{su}(r)`. -/
 theorem ker_mfderiv_relationModuli_mk (hζ : IsPrimitiveRoot ζ r) (x : relationSet r ζ g) :
     letI := relationSetChartedSpace g hζ
     haveI := isManifold_relationSet g hζ
@@ -198,13 +207,14 @@ theorem ker_mfderiv_relationModuli_mk (hζ : IsPrimitiveRoot ζ r) (x : relation
   ProperSMul.ker_mfderiv_orbitRelQuotientMkOfStabilizerEq (stabilizer_eq_ker hζ) x
 
 variable (r g) in
-/-- **The dimension of the coprime relation moduli.** When `ζ` is a primitive `r`-th root of unity
-and `relationSet r ζ g` is nonempty, for instance in positive genus
-(`TauCeti.nonempty_relationSet_of_pos`), the model of the atlas
-`TauCeti.GaugeModuli.relationModuliChartedSpace` has dimension `(2g - 2)(r² - 1)`: the center of
-`SU(r)`, which acts trivially, is finite and contributes no dimension, so the dimension is
-`dim relationSet r ζ g - dim SU(r) = (2g - 1)(r² - 1) - (r² - 1)`. For `r = 2` and `ζ = -1` it is
-`6g - 6`. -/
+/-- *The dimension of the coprime relation moduli.* When {lean}`ζ` is a primitive {lean}`r`-th root
+of unity and {lean}`relationSet r ζ g` is nonempty, for instance in positive genus
+({name (scope := "TauCeti.RepresentationTheory.SurfaceGroup.SpecialUnitary.GenusOne")}`TauCeti.nonempty_relationSet_of_pos`),
+the model of the atlas {name}`TauCeti.GaugeModuli.relationModuliChartedSpace` has dimension
+$`(2g - 2)(r^2 - 1)`: the center of $`\operatorname{SU}(r)`, which acts trivially, is finite and
+contributes no dimension, so the dimension is
+$`\dim \operatorname{relationSet}(r, \zeta, g) - \dim \operatorname{SU}(r) = (2g - 1)(r^2 - 1) - (r^2 - 1)`.
+For $`r = 2` and $`\zeta = -1` it is $`6g - 6`. -/
 theorem finrank_quotientModelSpace_conjAct_relationSet (hζ : IsPrimitiveRoot ζ r)
     [Nonempty (relationSet r ζ g)] :
     finrank ℝ 𝓜 = (2 * g - 2) * (r ^ 2 - 1) := by

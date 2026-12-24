@@ -12,58 +12,66 @@ import TauCeti.Analysis.Sobolev.Cylinder.Periodization
 import TauCeti.Analysis.Sobolev.Cylinder.Regularity
 import TauCeti.Analysis.Sobolev.Cylinder.WeakDeriv
 import TauCeti.Geometry.Symplectic.Hamiltonian.Variation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Regularity of Floer cylinders, and of Floer strips in the interior, in `W^{1,p}`
+# Regularity of Floer cylinders, and of Floer strips in the interior, in $`W^{1,p}`
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, `J_z` a family of almost complex
-structures on `V` and `K = Ks ds + Kt dt` a Hamiltonian perturbation, all of period one in `t`.
-The Floer equation on the cylinder `ℝ × S¹` is
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space, $`J_z` a family of almost
+complex structures on $`V` and $`K = Ks\, ds + Kt\, dt` a Hamiltonian perturbation, all of period
+one in $`t`. The Floer equation on the cylinder $`\mathbb{R} \times S^1` is
 
-`∂s u - X_Ks(u) + J(z, u) (∂t u - X_Kt(u)) = 0`,
+$`\partial_s u - X_{Ks}(u) + J(z, u)(\partial_t u - X_{Kt}(u)) = 0`,
 
-the zero set of `TauCeti.SymplecticForm.floerOperator`. In the transversality and gluing arguments
-of Floer theory its solutions are sought near a reference map `w` of the cylinder, as `u = w + ξ`
-with an increment `x = (ξ, ξ_s, ξ_t)` in the Sobolev space `W^{1,p}(ℝ × S¹, V)`, `p > 2`
-(`TauCeti.CylinderSobolev.W1p`), whose value has the continuous representative
-`TauCeti.CylinderSobolev.continuousValue p x`. Such a `u` solves the Floer equation when
+the zero set of {name}`TauCeti.SymplecticForm.floerOperator`. In the transversality and gluing
+arguments of Floer theory its solutions are sought near a reference map $`w` of the cylinder, as
+$`u = w + \xi` with an increment $`x = (\xi, \xi_s, \xi_t)` in the Sobolev space
+$`W^{1,p}(\mathbb{R} \times S^1, V)`, $`p > 2` ({name}`TauCeti.CylinderSobolev.W1p`), whose value
+has the continuous representative {name}`TauCeti.CylinderSobolev.continuousValue` applied to $`p`
+and $`x`. Such a $`u` solves the Floer equation when
 
-`∂s w + ξ_s - X_Ks(u) + J(z, u) (∂t w + ξ_t - X_Kt(u)) = 0`
+$`\partial_s w + \xi_s - X_{Ks}(u) + J(z, u)(\partial_t w + \xi_t - X_{Kt}(u)) = 0`
 
-almost everywhere on the strip `ℝ × [0, 1]`. This file shows that `u` is then as regular as the
-data: if `w`, `J` are of class `C^ℓ` and `Ks`, `Kt` of class `C^(ℓ+1)`, `ℓ ≥ 1`, then `u` is of
-class `C^ℓ` (`TauCeti.SymplecticForm.contDiff_add_continuousValue_of_ae_floer`), in particular
-smooth for smooth data, and that it then solves the Floer equation at every point
-(`TauCeti.SymplecticForm.floerOperator_add_continuousValue_eq_zero_of_ae_floer`). The Floer
-equation is the quasilinear equation `∂s u + A(z, u) ∂t u + G(z, u) = 0` with `A = J` and
-`G = -X_Ks - J X_Kt`, so this is
-`TauCeti.CylinderSobolev.contDiff_add_continuousValue_of_ae_eq_zero`.
+almost everywhere on the strip $`\mathbb{R} \times [0, 1]`. This file shows that $`u` is then as
+regular as the data: if $`w`, $`J` are of class $`C^{\mathcal{l}}` and $`Ks`, $`Kt` of class
+$`C^{\mathcal{l}+1}`, $`\mathcal{l} \ge 1`, then $`u` is of class $`C^{\mathcal{l}}`
+({forward}`TauCeti.SymplecticForm.contDiff_add_continuousValue_of_ae_floer`), in particular smooth
+for smooth data, and that it then solves the Floer equation at every point
+({forward}`TauCeti.SymplecticForm.floerOperator_add_continuousValue_eq_zero_of_ae_floer`). The Floer
+equation is the quasilinear equation $`\partial s u + A(z, u) \partial t u + G(z, u) = 0` with
+$`A = J` and $`G = -X_{Ks} - J X_{Kt}`, so this is
+{name}`TauCeti.CylinderSobolev.contDiff_add_continuousValue_of_ae_eq_zero`.
 
-Conversely, a classical solution `u'` of period one in `t` is a weak solution of this form around
-any differentiable reference map `w` of period one in `t`, as soon as `u' - w` defines an element
-of `W^{1,p}`: if `x ∈ W^{1,p}` has the jet of `u' - w` almost everywhere on the strip, its
-continuous representative is `u' - w` and `w + x` solves the Floer equation weakly
-(`TauCeti.SymplecticForm.ae_floer_add_of_floerOperator_eq_zero`). If `u' - w` is `C²` with
-`‖jet (u' - w) (s, t)‖ ≤ g s` and `g ∈ Lᵖ(ℝ)`, such an `x` exists, of norm at most `‖g‖_{Lᵖ}`
-(`TauCeti.SymplecticForm.exists_norm_le_ae_floer_add_of_floerOperator_eq_zero`). This is how
-classical Floer cylinders that are pointwise close to a reference map, such as a pre-glued map,
+Conversely, a classical solution $`u'` of period one in $`t` is a weak solution of this form around
+any differentiable reference map $`w` of period one in $`t`, as soon as $`u' - w` defines an element
+of $`W^{1,p}`: if $`x \in W^{1,p}` has the jet of $`u' - w` almost everywhere on the strip, its
+continuous representative is $`u' - w` and $`w + x` solves the Floer equation weakly
+({forward}`TauCeti.SymplecticForm.ae_floer_add_of_floerOperator_eq_zero`). If $`u' - w` is $`C^2`
+with $`\|\operatorname{jet}(u' - w)(s, t)\| \le g(s)` and $`g \in L^p(\mathbb{R})`, such an $`x`
+exists, of norm at most $`\|g\|_{L^p}`
+({forward}`TauCeti.SymplecticForm.exists_norm_le_ae_floer_add_of_floerOperator_eq_zero`). This is
+how classical Floer cylinders that are pointwise close to a reference map, such as a pre-glued map,
 enter the Newton iteration and the gluing theorems.
 
-**Floer strips.** On the strip `ℝ × [0, 1]`, increments are sought in the Sobolev space
-`W^{1,p}_F(ℝ × [0, 1], V)` with boundary values in subspaces `F₀` and `F₁`
-(`TauCeti.StripSobolev.W1p`), whose value has the continuous representative
-`TauCeti.StripSobolev.continuousValueIccExtend F₀ F₁ p x`. No periodicity in `t` is assumed here.
-A weak solution `u = w + ξ` of the Floer equation, with `J(z, u z)² = -1`, is of class `C^ℓ` on the
-open strip `ℝ × (0, 1)` when `w` and `J` are of class `C^ℓ` and `Ks`, `Kt` of class `C^(ℓ+1)` there
-(`TauCeti.SymplecticForm.contDiffOn_add_continuousValueIccExtend_of_ae_floer`). This is interior
-regularity, which does not use the boundary conditions; regularity up to the boundary is not
-claimed.
+*Floer strips.* On the strip $`\mathbb{R} \times [0, 1]`, increments are sought in the Sobolev space
+$`W^{1,p}_F(\mathbb{R} \times [0, 1], V)` with boundary values in subspaces $`F_0` and $`F_1`
+({name}`TauCeti.StripSobolev.W1p`), whose value has the continuous representative
+{name}`TauCeti.StripSobolev.continuousValueIccExtend` applied to $`F_0`, $`F_1`, $`p` and $`x`. No
+periodicity in $`t` is assumed here. A
+weak solution $`u = w + \xi` of the Floer equation, with $`J(z, u z)^2 = -1`, is of class
+$`C^{\mathcal{l}}` on the open strip $`\mathbb{R} \times (0, 1)` when $`w` and $`J` are of class
+$`C^{\mathcal{l}}` and $`Ks`, $`Kt` of class $`C^{\mathcal{l}+1}` there
+({forward}`TauCeti.SymplecticForm.contDiffOn_add_continuousValueIccExtend_of_ae_floer`). This is
+interior regularity, which does not use the boundary conditions; regularity up to the boundary is
+not claimed.
 
 ## References
 
 * A. Floer, H. Hofer and D. Salamon, *Transversality in elliptic Morse theory for the symplectic
-  action*, Duke Math. J. 80 (1995), 251–292, on the `W^{1,p}` setting of the Floer equation.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Appendix B.4,
+  action*, Duke Math. J. 80 (1995), 251–292, on the $`W^{1,p}` setting of the Floer equation.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Appendix B.4,
   on elliptic bootstrapping.
 -/
 
@@ -80,12 +88,13 @@ open StripSobolev (stripMeasure jet jet_apply)
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Floer cylinders in `W^{1,p}` are regular.** Let `2 < p < ∞` and `1 ≤ ℓ ≤ ∞`, let `w` and the
-family of complex structures `J` be of class `C^ℓ` and the Hamiltonians `Ks`, `Kt` of class
-`C^(ℓ+1)`, jointly in all variables, all of period one in `t`. If `x = (ξ, ξ_s, ξ_t) ∈ W^{1,p}` and
-`u = w + ξ`, with `ξ` its continuous representative, satisfies `J(z, u z)² = -1` and the Floer
-equation `∂s w + ξ_s - X_Ks(u) + J(z, u) (∂t w + ξ_t - X_Kt(u)) = 0` almost everywhere on the
-strip, then `u` is of class `C^ℓ` on the plane. -/
+/-- *Floer cylinders in $`W^{1,p}` are regular.* Let $`2 < p < \infty` and
+$`1 \le \mathcal{l} \le \infty`, let {lean}`w` and the family of complex structures {lean}`J` be of
+class $`C^{\mathcal{l}}` and the Hamiltonians {lean}`Ks`, {lean}`Kt` of class $`C^{\mathcal{l}+1}`,
+jointly in all variables, all of period one in $`t`. If $`x = (\xi, \xi_s, \xi_t) \in W^{1,p}` and
+$`u = w + \xi`, with $`\xi` its continuous representative, satisfies $`J(z, u z)^2 = -1` and the
+Floer equation $`\partial_s w + \xi_s - X_{Ks}(u) + J(z, u)(\partial_t w + \xi_t - X_{Kt}(u)) = 0`
+almost everywhere on the strip, then $`u` is of class $`C^{\mathcal{l}}` on the plane. -/
 theorem contDiff_add_continuousValue_of_ae_floer (ω : SymplecticForm V) (hp : 2 < p)
     (hpt : p ≠ ∞) {ℓ : ℕ∞} (hℓ : 1 ≤ ℓ) {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ}
     (hJ : ContDiff ℝ ℓ fun y : (ℝ × ℝ) × V ↦ J y.1 y.2)
@@ -112,10 +121,10 @@ theorem contDiff_add_continuousValue_of_ae_floer (ω : SymplecticForm V) (hp : 2
   rw [← hz, map_sub]
   abel
 
-/-- **Floer cylinders in `W^{1,p}` are classical solutions.** Under the hypotheses of
-`TauCeti.SymplecticForm.contDiff_add_continuousValue_of_ae_floer`, the `C^ℓ` map `u = w + ξ`
-solves the Floer equation `∂s u - X_Ks(u) + J(z, u) (∂t u - X_Kt(u)) = 0` at every point of the
-plane. -/
+/-- *Floer cylinders in $`W^{1,p}` are classical solutions.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.contDiff_add_continuousValue_of_ae_floer`, the $`C^{\mathcal{l}}` map
+$`u = w + \xi` solves the Floer equation
+$`\partial_s u - X_{Ks}(u) + J(z, u)(\partial_t u - X_{Kt}(u)) = 0` at every point of the plane. -/
 theorem floerOperator_add_continuousValue_eq_zero_of_ae_floer (ω : SymplecticForm V)
     (hp : 2 < p) (hpt : p ≠ ∞) {ℓ : ℕ∞} (hℓ : 1 ≤ ℓ) {J : ℝ × ℝ → V → V →L[ℝ] V}
     {Ks Kt : ℝ × ℝ → V → ℝ}
@@ -181,11 +190,13 @@ theorem floerOperator_add_continuousValue_eq_zero_of_ae_floer (ω : SymplecticFo
   have hvol := ae_of_ae_stripMeasure_of_periodic (fun s t ↦ by rw [hFper]) hstrip
   exact congrFun ((hFc.ae_eq_iff_eq volume continuous_const).1 hvol) z
 
-/-- **Classical Floer cylinders are weak solutions.** Let `2 < p < ∞`, let `w` and `u'` be
-differentiable maps of period one in `t`, and let `ξ ∈ W^{1,p}(ℝ × S¹, V)` have the jet of `u' - w`
-almost everywhere on the strip. If `u'` solves the Floer equation
-`∂s u' - X_{K_s}(u') + J(u') (∂t u' - X_{K_t}(u')) = 0` on the strip `ℝ × [0, 1]`, then `w + ξ`
-solves it weakly, with the continuous representative of `ξ` and its weak derivatives. -/
+/-- *Classical Floer cylinders are weak solutions.* Let $`2 < p < \infty`, let {lean}`w` and
+{lean}`u'` be differentiable maps of period one in $`t`, and let
+$`\xi \in W^{1,p}(\mathbb{R} \times S^1, V)` have the jet of $`u' - w` almost everywhere on the
+strip. If {lean}`u'` solves the Floer equation
+$`\partial s u' - X_{K_s}(u') + J(u') (\partial t u' - X_{K_t}(u')) = 0` on the strip
+$`\mathbb{R} \times [0, 1]`, then $`w + \xi` solves it weakly, with the continuous representative of
+{lean}`ξ` and its weak derivatives. -/
 theorem ae_floer_add_of_floerOperator_eq_zero (ω : SymplecticForm V) (hp : 2 < p) (hpt : p ≠ ∞)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {w u' : ℝ × ℝ → V}
     (hw : Differentiable ℝ w) (hu' : Differentiable ℝ u') (hwp : ∀ s t, w (s, t + 1) = w (s, t))
@@ -209,12 +220,13 @@ theorem ae_floer_add_of_floerOperator_eq_zero (ω : SymplecticForm V) (hp : 2 < 
   rw [hcv, hz, jet_apply, fderiv_sub (hu' z) (hw z)]
   simpa only [Pi.sub_apply, sub_apply, add_sub_cancel] using h
 
-/-- **Classical Floer cylinders within a pointwise bound are weak solutions in a `W^{1,p}` ball.**
-Let `2 < p < ∞`, let `w` and `u'` be maps of period one in `t`, with `w` differentiable and
-`u' - w` of class `C²`, and let `u'` solve the Floer equation on the strip. If the jet of `u' - w`
-is bounded by `‖jet (u' - w) (s, t)‖ ≤ g s` for `t ∈ [0, 1]`, with `g ∈ Lᵖ(ℝ)`, then `u' = w + ξ`
-for some `ξ ∈ W^{1,p}(ℝ × S¹, V)` of norm at most `‖g‖_{Lᵖ}`, whose continuous representative is
-`u' - w`, and `w + ξ` solves the Floer equation weakly. -/
+/-- *Classical Floer cylinders within a pointwise bound are weak solutions in a $`W^{1,p}` ball.*
+Let $`2 < p < \infty`, let {lean}`w` and {lean}`u'` be maps of period one in $`t`, with {lean}`w`
+differentiable and $`u' - w` of class $`C^2`, and let {lean}`u'` solve the Floer equation on the
+strip. If the jet of $`u' - w` is bounded by $`\|\operatorname{jet}(u' - w)(s, t)\| \le g(s)` for
+$`t \in [0, 1]`, with $`g \in L^p(\mathbb{R})`, then $`u' = w + \xi` for some
+$`\xi \in W^{1,p}(\mathbb{R} \times S^1, V)` of norm at most $`\|g\|_{L^p}`, whose continuous
+representative is $`u' - w`, and $`w + \xi` solves the Floer equation weakly. -/
 theorem exists_norm_le_ae_floer_add_of_floerOperator_eq_zero (ω : SymplecticForm V) (hp : 2 < p)
     (hpt : p ≠ ∞) {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {w u' : ℝ × ℝ → V}
     (hw : Differentiable ℝ w) (hd : ContDiff ℝ 2 (u' - w))
@@ -241,14 +253,15 @@ theorem exists_norm_le_ae_floer_add_of_floerOperator_eq_zero (ω : SymplecticFor
 
 /-! ### Floer strips -/
 
-/-- **Floer strips in `W^{1,p}` are regular in the interior.** Let `2 < p < ∞` and `ℓ ≤ ∞`, let
-`w` be of class `C^ℓ` on the open strip `ℝ × (0, 1)`, and let the family of complex structures `J`
-be of class `C^ℓ` and the Hamiltonians `Ks`, `Kt` of class `C^(ℓ+1)`, jointly in `(z, x)` for `z`
-in the open strip. If
-`x = (ξ, ξ_s, ξ_t) ∈ W^{1,p}_F(ℝ × [0, 1], V)` and `u = w + ξ`, with `ξ` its continuous
-representative, satisfies `J(z, u z)² = -1` and the Floer equation
-`∂s w + ξ_s - X_Ks(u) + J(z, u) (∂t w + ξ_t - X_Kt(u)) = 0` almost everywhere on the strip, then
-`u` is of class `C^ℓ` on the open strip. -/
+/-- *Floer strips in $`W^{1,p}` are regular in the interior.* Let $`2 < p < \infty` and
+$`\mathcal{l} \le \infty`, let {lean}`w` be of class $`C^{\mathcal{l}}` on the open strip
+$`\mathbb{R} \times (0, 1)`, and let the family of complex structures {lean}`J` be of class
+$`C^{\mathcal{l}}` and the Hamiltonians {lean}`Ks`, {lean}`Kt` of class $`C^{\mathcal{l}+1}`,
+jointly in $`(z, x)` for $`z` in the open strip. If
+$`x = (\xi, \xi_s, \xi_t) \in W^{1,p}_F(\mathbb{R} \times [0, 1], V)` and $`u = w + \xi`, with
+$`\xi` its continuous representative, satisfies $`J(z, u z)^2 = -1` and the Floer equation
+$`\partial_s w + \xi_s - X_{Ks}(u) + J(z, u)(\partial_t w + \xi_t - X_{Kt}(u)) = 0` almost
+everywhere on the strip, then $`u` is of class $`C^{\mathcal{l}}` on the open strip. -/
 theorem contDiffOn_add_continuousValueIccExtend_of_ae_floer (ω : SymplecticForm V) (hp : 2 < p)
     (hpt : p ≠ ∞) {ℓ : ℕ∞} {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ}
     (hJ : ContDiffOn ℝ ℓ (fun y : (ℝ × ℝ) × V ↦ J y.1 y.2) ((univ ×ˢ Ioo 0 1) ×ˢ univ))

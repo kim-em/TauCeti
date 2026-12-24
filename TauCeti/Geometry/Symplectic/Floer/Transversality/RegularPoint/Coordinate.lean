@@ -8,46 +8,53 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Transversality.RegularPoint
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import TauCeti.Analysis.Complex.CauchyRiemann.UniqueContinuation.StdComplexLine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cylindrical coordinate Floer equation: zeros of `∂ₛu` and competitors on slices
+# The cylindrical coordinate Floer equation: zeros of $`\partial_s u` and competitors on slices
 
-Let `F` be a normed space, `J : ℝ × F → (F →L[ℝ] F)` a time-dependent field of endomorphisms and
-`X : ℝ × F → F` a time-dependent vector field. This file studies solutions `u : ℝ × ℝ → F` of the
-cylindrical coordinate Floer equation
+Let $`F` be a normed space, $`J` a function from $`\mathbb{R} \times F` to the continuous
+$`\mathbb{R}`-linear maps from $`F` to $`F` a time-dependent field of endomorphisms and
+$`X : \mathbb{R} \times F \to F` a time-dependent vector field. This file studies solutions
+$`u : \mathbb{R} \times \mathbb{R} \to F` of the cylindrical coordinate Floer equation
 
-`∂ₜu - X(t, u) = J(t, u) ∂ₛu`,
+$`\partial_t u - X(t, u) = J(t, u)\, \partial_s u`,
 
-which is what the Floer equation `∂ₛu + J_t(u)(∂ₜu - X_{H_t}(u)) = 0` of a cylinder in a manifold
-becomes in a chart, with `J` and the Hamiltonian vector field read in the chart. Its data depend on
-`t` and on the point of `F`, but not on `s`. For a constant symplectic form these are the
-statements on `TauCeti.SymplecticForm.floerOperator` used for the regular points of Floer, Hofer
-and Salamon in `TauCeti.Geometry.Symplectic.Floer.Transversality.RegularPoint`; here the data are
-arbitrary `C¹` fields, as in a chart of the atlas of a manifold.
+which is what the Floer equation $`\partial_s u + J_t(u)(\partial_t u - X_{H_t}(u)) = 0` of a
+cylinder in a manifold becomes in a chart, with $`J` and the Hamiltonian vector field read in the
+chart. Its data depend on $`t` and on the point of $`F`, but not on $`s`. For a constant symplectic
+form these are the statements on {name}`TauCeti.SymplecticForm.floerOperator` used for the regular
+points of Floer, Hofer and Salamon in
+{module}`TauCeti.Geometry.Symplectic.Floer.Transversality.RegularPoint`; here the data are arbitrary
+$`C^1` fields, as in a chart of the atlas of a manifold.
 
-* **The zeros of `∂ₛu`.** Differentiating the equation along `s`, where the data are invariant, the
-  derivative `ξ = ∂ₛu` of a `C²` solution satisfies
+* *The zeros of $`\partial_s u`.* Differentiating the equation along $`s`, where the data are
+  invariant, the derivative $`\xi = \partial_s u` of a $`C^2` solution satisfies
 
-  `∂ₛξ + J(t, u) ∂ₜξ = J(t, u) (dX(t, u)(0, ξ)) + J(t, u) (dJ(t, u)(0, ξ) ξ)`
+  $`\partial_s \xi + J(t, u)\, \partial_t \xi = J(t, u) (dX(t, u)(0, \xi)) + J(t, u) (dJ(t, u)(0, \xi)\, \xi)`
 
-  (`TauCeti.Floer.fderiv_fderiv_stdComplexLineReal_add_of_fderiv_stdComplexLineImag_sub`), so that
-  `‖∂ₛξ + J(t, u) ∂ₜξ‖ ≤ M ‖ξ‖` near every point
-  (`TauCeti.Floer.exists_eventually_norm_fderiv_fderiv_stdComplexLineReal_add_le`). By unique
-  continuation for this Cauchy–Riemann inequality, on a connected open set the zeros of `∂ₛu` are
-  isolated unless `∂ₛu` vanishes identically
-  (`Floer.setOf_fderiv_apply_ne_zero_mem_codiscreteWithin_of_fderiv_stdComplexLineImag_sub`).
-* **Competitors on slices.** If `u(φ(w), w.2) = u(w)` near `z` for a function `φ` continuous at
-  `z`, with `∂ₛu(φ(z), z.2) ≠ 0`, then `φ` has derivative `(s, t) ↦ s` at `z`
-  (`TauCeti.Floer.hasFDerivAt_fst_of_fderiv_stdComplexLineImag_sub`): the equations at `z` and at
-  `(φ(z), z.2)` have the same data, since `u` takes the same value at the same time there, so the
-  differences of the partial derivatives satisfy `Δ∂ₜu = J Δ∂ₛu`, and
-  `TauCeti.Floer.hasFDerivAt_fst_of_fderiv_stdComplexLineImag_sub_eq` applies.
+  ({forward}`TauCeti.Floer.fderiv_fderiv_stdComplexLineReal_add_of_fderiv_stdComplexLineImag_sub`),
+  so that $`\|\partial_s \xi + J(t, u)\, \partial_t \xi\| \le M \|\xi\|` near every point
+  ({forward}`TauCeti.Floer.exists_eventually_norm_fderiv_fderiv_stdComplexLineReal_add_le`). By
+  unique continuation for this Cauchy–Riemann inequality, on a connected open set the zeros of
+  $`\partial_s u` are isolated unless $`\partial_s u` vanishes identically
+  ({forward (full := TauCeti.Floer.setOf_fderiv_apply_ne_zero_mem_codiscreteWithin_of_fderiv_stdComplexLineImag_sub)}`Floer.setOf_fderiv_apply_ne_zero_mem_codiscreteWithin_of_fderiv_stdComplexLineImag_sub`).
+* *Competitors on slices.* If $`u(\varphi(w), w_2) = u(w)` near $`z` for a function $`\varphi`
+  continuous at $`z`, with $`\partial_s u(\varphi(z), z_2) \ne 0`, then $`\varphi` has derivative
+  $`(s, t) \mapsto s` at $`z`
+  ({forward}`TauCeti.Floer.hasFDerivAt_fst_of_fderiv_stdComplexLineImag_sub`): the equations at $`z`
+  and at $`(\varphi(z), z_2)` have the same data, since $`u` takes the same value at the same time
+  there, so the differences of the partial derivatives satisfy
+  $`\Delta \partial_t u = J\, \Delta \partial_s u`, and
+  {name}`TauCeti.Floer.hasFDerivAt_fst_of_fderiv_stdComplexLineImag_sub_eq` applies.
 
 ## References
 
 * A. Floer, H. Hofer and D. Salamon, *Transversality in elliptic Morse theory for the symplectic
-  action*, Duke Math. J. **80** (1995), 251–292.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+  action*, Duke Math. J. *80* (1995), 251–292.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 2.3 (unique continuation).
 -/
 
@@ -60,11 +67,12 @@ namespace TauCeti.Floer
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {J : ℝ × F → F →L[ℝ] F} {X : ℝ × F → F} {u : ℝ × ℝ → F} {Ω : Set (ℝ × ℝ)}
 
-/-- **The derivative `∂ₛu` of a solution of the cylindrical coordinate Floer equation solves its
-linearization.** Let `u` be `C²` at `z` and solve `∂ₜu - X(t, u) = J(t, u) ∂ₛu` near `z`, with `J`
-and `X` differentiable at `(z.2, u z)` and `J(z.2, u z)² = -1`. Then `ξ = ∂ₛu` satisfies
-`∂ₛξ + J ∂ₜξ = J (dX(0, ξ)) + J (dJ(0, ξ) ξ)` at `z`, the data and their derivatives being taken at
-`(z.2, u z)`. -/
+/-- *The derivative $`\partial_s u` of a solution of the cylindrical coordinate Floer equation
+solves its linearization.* Let {lean}`u` be $`C^2` at {lean}`z` and solve
+$`\partial_t u - X(t, u) = J(t, u)\, \partial_s u` near {lean}`z`, with {lean}`J` and {lean}`X`
+differentiable at {lean}`(z.2, u z)` and $`J(z_2, u(z))^2 = -1`. Then $`\xi = \partial_s u`
+satisfies $`\partial_s \xi + J\, \partial_t \xi = J (dX(0, \xi)) + J (dJ(0, \xi)\, \xi)` at
+{lean}`z`, the data and their derivatives being taken at {lean}`(z.2, u z)`. -/
 theorem fderiv_fderiv_stdComplexLineReal_add_of_fderiv_stdComplexLineImag_sub {z : ℝ × ℝ}
     (hJ : DifferentiableAt ℝ J (z.2, u z)) (hX : DifferentiableAt ℝ X (z.2, u z))
     (hJJ : J (z.2, u z) ∘L J (z.2, u z) = -ContinuousLinearMap.id ℝ F) (hu : ContDiffAt ℝ 2 u z)
@@ -113,10 +121,12 @@ theorem fderiv_fderiv_stdComplexLineReal_add_of_fderiv_stdComplexLineImag_sub {z
   simp only [map_sub, map_add, hA, map_zero] at h'
   linear_combination (norm := module) h'
 
-/-- **`∂ₛu` obeys a Cauchy–Riemann inequality.** Let `u` be `C²` on an open set `Ω` and solve the
-cylindrical coordinate Floer equation `∂ₜu - X(t, u) = J(t, u) ∂ₛu` there, with `J` and `X` of class
-`C¹` near the graph `{(z.2, u z)}` and `J(z.2, u z)² = -1` on `Ω`. Near every point of `Ω`, the
-derivative `ξ = ∂ₛu` satisfies `‖∂ₛξ + J(t, u) ∂ₜξ‖ ≤ M ‖ξ‖` for some constant `M`. -/
+/-- *$`\partial_s u` obeys a Cauchy–Riemann inequality.* Let {lean}`u` be $`C^2` on an open set
+{lean}`Ω` and solve the cylindrical coordinate Floer equation
+$`\partial_t u - X(t, u) = J(t, u)\, \partial_s u` there, with {lean}`J` and {lean}`X` of class
+$`C^1` near the graph $`\{(z_2, u(z))\}` and $`J(z_2, u(z))^2 = -1` on {lean}`Ω`. Near every point
+of {lean}`Ω`, the derivative $`\xi = \partial_s u` satisfies
+$`\|\partial_s \xi + J(t, u)\, \partial_t \xi\| \le M \|\xi\|` for some constant $`M`. -/
 theorem exists_eventually_norm_fderiv_fderiv_stdComplexLineReal_add_le (hΩ : IsOpen Ω)
     (hJ : ∀ z ∈ Ω, ContDiffAt ℝ 1 J (z.2, u z)) (hX : ∀ z ∈ Ω, ContDiffAt ℝ 1 X (z.2, u z))
     (hJJ : ∀ z ∈ Ω, J (z.2, u z) ∘L J (z.2, u z) = -ContinuousLinearMap.id ℝ F)
@@ -176,10 +186,11 @@ theorem exists_eventually_norm_fderiv_fderiv_stdComplexLineReal_add_le (hΩ : Is
 
 variable [FiniteDimensional ℝ F]
 
-/-- **The zeros of `∂ₛu` are isolated.** Let `u` be `C²` on a connected open set `Ω` and solve the
-cylindrical coordinate Floer equation `∂ₜu - X(t, u) = J(t, u) ∂ₛu` there, with `J` and `X` of class
-`C¹` near the graph `{(z.2, u z)}` and `J(z.2, u z)² = -1` on `Ω`. If `∂ₛu` does not vanish
-identically on `Ω`, its zeros form a discrete subset of `Ω`. -/
+/-- *The zeros of $`\partial_s u` are isolated.* Let {lean}`u` be $`C^2` on a connected open set
+{lean}`Ω` and solve the cylindrical coordinate Floer equation
+$`\partial_t u - X(t, u) = J(t, u)\, \partial_s u` there, with {lean}`J` and {lean}`X` of class
+$`C^1` near the graph $`\{(z_2, u(z))\}` and $`J(z_2, u(z))^2 = -1` on {lean}`Ω`. If $`\partial_s u`
+does not vanish identically on {lean}`Ω`, its zeros form a discrete subset of {lean}`Ω`. -/
 theorem setOf_fderiv_apply_ne_zero_mem_codiscreteWithin_of_fderiv_stdComplexLineImag_sub
     (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω) (hJ : ∀ z ∈ Ω, ContDiffAt ℝ 1 J (z.2, u z))
     (hX : ∀ z ∈ Ω, ContDiffAt ℝ 1 X (z.2, u z))
@@ -198,11 +209,12 @@ theorem setOf_fderiv_apply_ne_zero_mem_codiscreteWithin_of_fderiv_stdComplexLine
     (fun z hz _ ↦ exists_eventually_norm_fderiv_fderiv_stdComplexLineReal_add_le hΩ hJ hX hJJ hu
       hF hz) hne
 
-/-- **A competitor on the slices of a solution is a translate to first order.** Let `u` solve the
-cylindrical coordinate Floer equation `∂ₜu - X(t, u) = J(t, u) ∂ₛu` at `z` and at `(φ(z), z.2)`,
-with `J(z.2, u z)² = -1`. Suppose that `φ` is continuous at `z`, that `u(φ(w), w.2) = u(w)` for all
-`w` near `z`, and that `∂ₛu(φ(z), z.2) ≠ 0`. Then `φ` is differentiable at `z` with derivative
-`(s, t) ↦ s`. -/
+/-- *A competitor on the slices of a solution is a translate to first order.* Let {lean}`u` solve
+the cylindrical coordinate Floer equation $`\partial_t u - X(t, u) = J(t, u)\, \partial_s u` at
+{lean}`z` and at $`(\varphi(z), z_2)`, with $`J(z_2, u(z))^2 = -1`. Suppose that {lean}`φ` is
+continuous at {lean}`z`, that $`u(\varphi(w), w_2) = u(w)` for all $`w` near {lean}`z`, and that
+$`\partial_s u(\varphi(z), z_2) \ne 0`. Then {lean}`φ` is differentiable at {lean}`z` with
+derivative $`(s, t) \mapsto s`. -/
 theorem hasFDerivAt_fst_of_fderiv_stdComplexLineImag_sub {φ : ℝ × ℝ → ℝ} {z : ℝ × ℝ}
     (hJJ : J (z.2, u z) ∘L J (z.2, u z) = -ContinuousLinearMap.id ℝ F)
     (huz : DifferentiableAt ℝ u z) (huφ : DifferentiableAt ℝ u (φ z, z.2))

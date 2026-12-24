@@ -7,61 +7,68 @@ module
 
 public import TauCeti.Geometry.Symplectic.Flux
 import TauCeti.Geometry.Manifold.Instances.Icc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flux homomorphism
 
-Let `σ` be a closed two-form on a manifold `M` and let `φ_t` and `ψ_t`, `t ∈ [0, 1]`, be smooth
-diffeotopies of `M`. Their pointwise composite `Φ.trans Ψ`, with time slices `ψ_t ∘ φ_t`
-(`TauCeti.Diffeotopy.trans`), has flux form
+Let $`\sigma` be a closed two-form on a manifold $`M` and let $`\varphi_t` and $`\psi_t`,
+$`t \in [0, 1]`, be smooth diffeotopies of $`M`. Their pointwise composite
+$`\operatorname{trans}(\Phi, \Psi)`, with time slices $`\psi_t \circ \varphi_t`
+({name}`TauCeti.Diffeotopy.trans`), has flux form
 
-`Flux(ψ ∘ φ) = Flux(ψ) + Flux_{ψ₁^* σ}(φ) + d g`
+$`\operatorname{Flux}(\psi \circ \varphi) = \operatorname{Flux}(\psi) + \operatorname{Flux}_{\psi_1^* \sigma}(\varphi) + d g`
 
-for a smooth function `g` vanishing at every point which no map `φ_t` moves
-(`TauCeti.Diffeotopy.exists_fluxForm_trans_sub_sub_eq_mextDerivₗ`), where
-`Flux_{ψ₁^* σ}(φ)` is the flux form of `φ` with respect to the pulled back form `ψ₁^* σ`. When
-`φ₁` and `ψ₁` preserve `σ` this says that the flux is additive on pointwise composites
-(`TauCeti.Diffeotopy.flux_trans`):
+for a smooth function $`g` vanishing at every point which no map $`\varphi_t` moves
+({forward}`TauCeti.Diffeotopy.exists_fluxForm_trans_sub_sub_eq_mextDerivₗ`), where
+$`\operatorname{Flux}_{\psi_1^* \sigma}(\varphi)` is the flux form of $`\varphi` with respect to the
+pulled back form $`\psi_1^* \sigma`. When $`\varphi_1` and $`\psi_1` preserve $`\sigma` this says
+that the flux is additive on pointwise composites ({forward}`TauCeti.Diffeotopy.flux_trans`):
 
-`Flux(ψ ∘ φ) = Flux(ψ) + Flux(φ)` in `H¹_dR(M)`.
+$`\operatorname{Flux}(\psi \circ \varphi) = \operatorname{Flux}(\psi) + \operatorname{Flux}(\varphi)`
+in $`H^1_{dR}(M)`.
 
-In particular reversing a diffeotopy negates its flux (`TauCeti.Diffeotopy.flux_symm`). Only the
-final diffeomorphisms are required to preserve `σ`; the intermediate diffeomorphisms of the
-diffeotopies are arbitrary, and `σ` need not be nondegenerate.
+In particular reversing a diffeotopy negates its flux ({forward}`TauCeti.Diffeotopy.flux_symm`).
+Only the final diffeomorphisms are required to preserve $`\sigma`; the intermediate diffeomorphisms
+of the diffeotopies are arbitrary, and $`\sigma` need not be nondegenerate.
 
 ## Implementation notes
 
-The motion of `Φ.trans Ψ` is the motion of `Ψ` after the level-preserving motion
-`F (x, t) = (φ_t x, t)` of the cylinder `M × [0, 1]`. The homotopy
-`G ((x, t), s) = (φ_{s t} x, t)` joins the identity of the cylinder to `F`. For the closed form
-`τ = ψ^* σ` on the cylinder and `L = h_s (G^* τ)`, the iterated homotopy-operator identity on the
-double cylinder (`TauCeti.mextDeriv_homotopyOperator_homotopyOperator`) gives
+The motion of $`\operatorname{trans}(\Phi, \Psi)` is the motion of $`\Psi` after the
+level-preserving motion $`F (x, t) = (\varphi_t x, t)` of the cylinder $`M \times [0, 1]`. The
+homotopy $`G ((x, t), s) = (\varphi_{s t} x, t)` joins the identity of the cylinder to $`F`. For the
+closed form $`\tau = \psi^* \sigma` on the cylinder and $`L = h_s(G^* \tau)`, the iterated
+homotopy-operator identity on the double cylinder
+({name}`TauCeti.mextDeriv_homotopyOperator_homotopyOperator`) gives
 
-`h_t (F^* τ) - h_t τ = ι₁^* L - ι₀^* L - d (h_t L)`.
+$`h_t(F^* \tau) - h_t \tau = \iota_1^* L - \iota_0^* L - d(h_t L)`.
 
-The two ends of `L` are flux forms: `G` restricted to `t = 1` is the motion of `φ` followed by
-the slice inclusion at time one, and `G` restricted to `t = 0` is stationary. Reading them off
-uses the naturality of the homotopy operator along slice inclusions
-(`TauCeti.homotopyOperator_mpullback_prodMap_id_of_isSmoothForm`). The primitive `g = -h_t L`
-vanishes at every point `x` which no `φ_t` moves, since there `G ((x, t), s) = (x, t)` does not
-depend on `s`, so that `L` vanishes at every `(x, t)`.
+The two ends of $`L` are flux forms: $`G` restricted to $`t = 1` is the motion of $`\varphi`
+followed by the slice inclusion at time one, and $`G` restricted to $`t = 0` is stationary. Reading
+them off uses the naturality of the homotopy operator along slice inclusions
+({name}`TauCeti.homotopyOperator_mpullback_prodMap_id_of_isSmoothForm`). The primitive $`g = -h_t L`
+vanishes at every point $`x` which no $`\varphi_t` moves, since there $`G((x, t), s) = (x, t)` does
+not depend on $`s`, so that $`L` vanishes at every $`(x, t)`.
 
 ## Main results
 
-* `TauCeti.Diffeotopy.exists_fluxForm_trans_sub_sub_eq_mextDerivₗ`,
-  `TauCeti.Diffeotopy.fluxForm_trans_sub_sub_mem_exactForms`: the flux form of a pointwise
-  composite of diffeotopies, modulo the differential of a function vanishing where `φ` is
+* {forward}`TauCeti.Diffeotopy.exists_fluxForm_trans_sub_sub_eq_mextDerivₗ`,
+  {forward}`TauCeti.Diffeotopy.fluxForm_trans_sub_sub_mem_exactForms`: the flux form of a pointwise
+  composite of diffeotopies, modulo the differential of a function vanishing where $`\varphi` is
   stationary.
-* `TauCeti.Diffeotopy.flux_trans`: the flux of a pointwise composite is the sum of the fluxes.
-* `TauCeti.Diffeotopy.flux_symm`: the flux of the reversed diffeotopy is the negated flux.
-* `TauCeti.Diffeotopy.flux_symm_trans`: the flux of `φ_t ∘ ψ_t⁻¹` is the difference of the
+* {forward}`TauCeti.Diffeotopy.flux_trans`: the flux of a pointwise composite is the sum of the
   fluxes.
+* {forward}`TauCeti.Diffeotopy.flux_symm`: the flux of the reversed diffeotopy is the negated flux.
+* {forward}`TauCeti.Diffeotopy.flux_symm_trans`: the flux of $`\varphi_t \circ \psi_t^{-1}` is the
+  difference of the fluxes.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 10.2 (the flux homomorphism).
-* Augustin Banyaga, *The Structure of Classical Diffeomorphism Groups*, Kluwer, 1997,
+* Augustin Banyaga, _The Structure of Classical Diffeomorphism Groups_, Kluwer, 1997,
   Chapter 3.
 -/
 
@@ -80,8 +87,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {J : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   (Φ Ψ : Diffeotopy J ∞ M)
 
-/-- The homotopy `((x, t), s) ↦ (φ_{s t} x, t)` of the cylinder `M × [0, 1]`, from the identity at
-`s = 0` to the level-preserving motion `(x, t) ↦ (φ_t x, t)` at `s = 1`. -/
+/-- The homotopy $`((x, t), s) \mapsto (\varphi_{s t} x, t)` of the cylinder $`M \times [0, 1]`,
+from the identity at $`s = 0` to the level-preserving motion $`(x, t) \mapsto (\varphi_t x, t)` at
+$`s = 1`. -/
 private def cylinderRescale : (M × unitInterval) × unitInterval → M × unitInterval :=
   fun q ↦ (Φ (q.2 * q.1.2, q.1.1), q.1.2)
 
@@ -91,28 +99,28 @@ private theorem contMDiff_cylinderRescale :
     (contMDiff_snd.prodMk (contMDiff_snd.comp contMDiff_fst))).prodMk
       (contMDiff_fst.comp contMDiff_fst))).prodMk (contMDiff_snd.comp contMDiff_fst)
 
-/-- At `s = 0` the homotopy is the identity of the cylinder. -/
+/-- At $`s = 0` the homotopy is the identity of the cylinder. -/
 private theorem cylinderRescale_comp_zero :
     Φ.cylinderRescale ∘ (fun p ↦ (p, (0 : unitInterval))) = id :=
   funext fun p ↦ by simp [cylinderRescale]
 
-/-- At `s = 1` the homotopy is the level-preserving motion of `Φ`. -/
+/-- At $`s = 1` the homotopy is the level-preserving motion of {lean}`Φ`. -/
 private theorem cylinderRescale_comp_one :
     Φ.cylinderRescale ∘ (fun p ↦ (p, (1 : unitInterval))) = fun p ↦ (Φ.cylinderMap p, p.2) :=
   funext fun p ↦ by simp [cylinderRescale]
 
-/-- Over the final time `t = 1` the homotopy is the motion of `Φ`, read at time one. -/
+/-- Over the final time $`t = 1` the homotopy is the motion of {lean}`Φ`, read at time one. -/
 private theorem cylinderRescale_comp_prodMap_one :
     Φ.cylinderRescale ∘ Prod.map (fun x ↦ (x, (1 : unitInterval))) id =
       (fun x ↦ (x, (1 : unitInterval))) ∘ Φ.cylinderMap :=
   funext fun p ↦ by simp [cylinderRescale]
 
-/-- Over a point which no map of `Φ` moves, the homotopy is stationary in `s`. -/
+/-- Over a point which no map of {lean}`Φ` moves, the homotopy is stationary in {lean}`s`. -/
 private theorem cylinderRescale_apply_of_forall_eq {x : M} (hx : ∀ t, Φ (t, x) = x)
     (t s : unitInterval) : Φ.cylinderRescale ((x, t), s) = (x, t) := by
   simp [cylinderRescale, hx]
 
-/-- Over the initial time `t = 0` the homotopy is stationary: it is the motion of the constant
+/-- Over the initial time $`t = 0` the homotopy is stationary: it is the motion of the constant
 diffeotopy, read at time zero. -/
 private theorem cylinderRescale_comp_prodMap_zero :
     Φ.cylinderRescale ∘ Prod.map (fun x ↦ (x, (0 : unitInterval))) id =
@@ -121,8 +129,9 @@ private theorem cylinderRescale_comp_prodMap_zero :
 
 variable [IsManifold J ∞ M]
 
-/-- The slice at time `c` of the homotopy operator in `s` of `G^* τ` is the flux form, with
-respect to the slice of `τ` at time `c`, of a diffeotopy `Θ` whose motion is `G` over time `c`. -/
+/-- The slice at time {lean}`c` of the homotopy operator in $`s` of $`G^* \tau` is the flux form,
+with respect to the slice of {lean}`τ` at time {lean}`c`, of a diffeotopy {lean}`Θ` whose motion is
+$`G` over time {lean}`c`. -/
 private theorem mpullback_homotopyOperator_mpullback_cylinderRescale (τ : SmoothForm
     (J.prod (𝓡∂ 1)) (M × unitInterval) ℝ 2) (c : unitInterval) (Θ : Diffeotopy J ∞ M)
     (hΘ : Φ.cylinderRescale ∘ Prod.map (fun x ↦ (x, c)) id =
@@ -144,11 +153,11 @@ private theorem mpullback_homotopyOperator_mpullback_cylinderRescale (τ : Smoot
     TauCeti.mpullback_comp (Θ.contMDiff_cylinderMap.mdifferentiable (by simp)) hslice,
     coe_fluxForm, SmoothForm.coe_mpullback, SmoothForm.coe_mpullback]
 
-/-- **The flux form of a pointwise composite.** For a closed two-form `σ` and diffeotopies `φ`
-and `ψ`, the flux form of the composite `ψ_t ∘ φ_t` differs from the sum of the flux form of `ψ`
-and the flux form of `φ` with respect to `ψ₁^* σ` by the differential of a smooth function `g`
-which vanishes at every point that no map `φ_t` moves. No diffeomorphism involved needs to
-preserve `σ`. -/
+/-- *The flux form of a pointwise composite.* For a closed two-form {lean}`σ` and diffeotopies
+$`\varphi` and $`\psi`, the flux form of the composite $`\psi_t \circ \varphi_t` differs from the
+sum of the flux form of $`\psi` and the flux form of $`\varphi` with respect to $`\psi_1^* \sigma`
+by the differential of a smooth function $`g` which vanishes at every point that no map $`\varphi_t`
+moves. No diffeomorphism involved needs to preserve {lean}`σ`. -/
 theorem exists_fluxForm_trans_sub_sub_eq_mextDerivₗ {σ : SmoothForm J M ℝ 2}
     (hσ : SmoothForm.IsClosed σ) :
     ∃ g : SmoothForm J M ℝ 0, (∀ x, (∀ t, Φ (t, x) = x) → g.val x = 0) ∧
@@ -207,10 +216,10 @@ theorem exists_fluxForm_trans_sub_sub_eq_mextDerivₗ {σ : SmoothForm J M ℝ 2
       key, Submodule.coe_sub, Submodule.coe_sub, coe_fluxForm, coe_fluxForm, coe_fluxForm]
     abel
 
-/-- **The flux form of a pointwise composite.** For a closed two-form `σ` and diffeotopies `φ`
-and `ψ`, the flux form of the composite `ψ_t ∘ φ_t` differs by an exact form from the sum of the
-flux form of `ψ` and the flux form of `φ` with respect to `ψ₁^* σ`. No diffeomorphism involved
-needs to preserve `σ`. -/
+/-- *The flux form of a pointwise composite.* For a closed two-form {lean}`σ` and diffeotopies
+$`\varphi` and $`\psi`, the flux form of the composite $`\psi_t \circ \varphi_t` differs by an exact
+form from the sum of the flux form of $`\psi` and the flux form of $`\varphi` with respect to
+$`\psi_1^* \sigma`. No diffeomorphism involved needs to preserve {lean}`σ`. -/
 theorem fluxForm_trans_sub_sub_mem_exactForms {σ : SmoothForm J M ℝ 2}
     (hσ : SmoothForm.IsClosed σ) :
     (Φ.trans Ψ).fluxForm σ - Ψ.fluxForm σ -
@@ -219,9 +228,9 @@ theorem fluxForm_trans_sub_sub_mem_exactForms {σ : SmoothForm J M ℝ 2}
   rw [hg, exactForms_succ]
   exact LinearMap.mem_range_self _ g
 
-/-- **The flux homomorphism.** For a closed two-form `σ` preserved by the final diffeomorphisms
-`φ₁` and `ψ₁`, the flux of the pointwise composite `ψ_t ∘ φ_t` is the sum of the fluxes of `φ`
-and `ψ`. -/
+/-- *The flux homomorphism.* For a closed two-form {lean}`σ` preserved by the final diffeomorphisms
+$`\varphi_1` and $`\psi_1`, the flux of the pointwise composite $`\psi_t \circ \varphi_t` is the sum
+of the fluxes of $`\varphi` and $`\psi`. -/
 theorem flux_trans (σ : closedForms J M 2) (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer σ.val)
     (hΨ : Ψ.final ∈ SmoothForm.diffeomorphStabilizer σ.val)
     (h : (Φ.trans Ψ).final ∈ SmoothForm.diffeomorphStabilizer σ.val) :
@@ -233,8 +242,8 @@ theorem flux_trans (σ : closedForms J M 2) (hΦ : Φ.final ∈ SmoothForm.diffe
     deRhamCohomology.mk_eq_zero_iff]
   exact key
 
-/-- **The flux of the reversed diffeotopy.** For a closed two-form `σ` preserved by `φ₁`, the
-diffeotopy `φ_t⁻¹` has the negated flux of `φ`. -/
+/-- *The flux of the reversed diffeotopy.* For a closed two-form {lean}`σ` preserved by
+$`\varphi_1`, the diffeotopy $`\varphi_t^{-1}` has the negated flux of $`\varphi`. -/
 theorem flux_symm (σ : closedForms J M 2) (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer σ.val)
     (h : Φ.symm.final ∈ SmoothForm.diffeomorphStabilizer σ.val) :
     Φ.symm.flux σ h = -Φ.flux σ hΦ := by
@@ -247,8 +256,9 @@ theorem flux_symm (σ : closedForms J M 2) (hΦ : Φ.final ∈ SmoothForm.diffeo
     exact flux_refl σ
   rw [eq_neg_iff_add_eq_zero, ← hzero (Φ.self_trans_symm ▸ hrefl), flux_trans]
 
-/-- **The flux of a quotient of diffeotopies.** For a closed two-form `σ` preserved by `φ₁` and
-`ψ₁`, the diffeotopy `φ_t ∘ ψ_t⁻¹` has the flux of `φ` minus the flux of `ψ`. -/
+/-- *The flux of a quotient of diffeotopies.* For a closed two-form {lean}`σ` preserved by
+$`\varphi_1` and $`\psi_1`, the diffeotopy $`\varphi_t \circ \psi_t^{-1}` has the flux of $`\varphi`
+minus the flux of $`\psi`. -/
 theorem flux_symm_trans (σ : closedForms J M 2)
     (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer σ.val)
     (hΨ : Ψ.final ∈ SmoothForm.diffeomorphStabilizer σ.val)

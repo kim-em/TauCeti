@@ -9,59 +9,65 @@ public import TauCeti.Geometry.Manifold.Flow.Complete
 public import TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Integrable
 public import TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Radial
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Collisions of central-force motions
 
-A particle of mass `m > 0` moving in a central potential `U` has the Hamiltonian
-`H(q, p) = ‖p‖² / (2m) + U(‖q‖)` on the phase space `V × V`. Its radial motion `(r, p_r)` solves
-the reduced Hamilton equations `r' = p_r / m`, `p_r' = -U_ℓ'(r)`, for the effective potential
-`U_ℓ(r) = ℓ² / (2 m r²) + U(r)` of the conserved squared angular momentum `ℓ²`
-(`TauCeti.hasDerivAt_radialProjection_comp`). This file shows which motions run into the
-collision set `q = 0`.
+A particle of mass $`m > 0` moving in a central potential $`U` has the Hamiltonian
+$`H(q, p) = \|p\|^2 / (2m) + U(\|q\|)` on the phase space $`V \times V`. Its radial motion
+$`(r, p_r)` solves the reduced Hamilton equations $`r' = p_r / m`, $`p_r' = -U_{\mathcal{l}}'(r)`,
+for the effective potential $`U_{\mathcal{l}}(r) = \mathcal{l}^2 / (2 m r^2) + U(r)` of the
+conserved squared angular momentum $`\mathcal{l}^2`
+({name}`TauCeti.hasDerivAt_radialProjection_comp`). This file shows which motions run into the
+collision set $`q = 0`.
 
-* **Inward motions collide.** If the effective force `-U_ℓ'(r)` is nowhere repulsive along a
-  motion, its radial momentum decreases, so once the particle moves inwards its distance to the
-  origin decreases at a definite rate and would reach `0` in finite time. Equivalently, a motion
-  that avoids collision at all later times has nonnegative radial momentum
-  (`TauCeti.snd_nonneg_of_forall_hasDerivAt_hamiltonianVectorField_effectivePotential`). By time
-  reversal, one that avoids collision at all earlier times has nonpositive radial momentum.
-* **Global motions are circular.** Hence a motion avoiding collision at all times, in an effective
+* *Inward motions collide.* If the effective force $`-U_{\mathcal{l}}'(r)` is nowhere repulsive
+  along a motion, its radial momentum decreases, so once the particle moves inwards its distance to
+  the origin decreases at a definite rate and would reach $`0` in finite time. Equivalently, a
+  motion that avoids collision at all later times has nonnegative radial momentum
+  ({forward}`TauCeti.snd_nonneg_of_forall_hasDerivAt_hamiltonianVectorField_effectivePotential`). By
+  time reversal, one that avoids collision at all earlier times has nonpositive radial momentum.
+* *Global motions are circular.* Hence a motion avoiding collision at all times, in an effective
   potential that is nowhere repulsive along it, has zero radial momentum, and the effective force
   vanishes along it: it is a circular orbit
-  (`TauCeti.radialMomentum_eq_zero_and_deriv_eq_of_forall_hasDerivAt`).
-* **Zero angular momentum means collision.** For an attractive potential, `U' > 0`, and zero
-  angular momentum, the effective force `-U'(r)` never vanishes, so no such motion avoids
+  ({forward}`TauCeti.radialMomentum_eq_zero_and_deriv_eq_of_forall_hasDerivAt`).
+* *Zero angular momentum means collision.* For an attractive potential, $`U' > 0`, and zero
+  angular momentum, the effective force $`-U'(r)` never vanishes, so no such motion avoids
   collision at all times. Every global noncollision motion therefore has nonzero angular momentum
-  (`TauCeti.sq_sub_inner_sq_ne_zero_of_hasDerivAt`).
-* **Zero angular momentum means motion on a ray.** If the conserved squared angular momentum
-  vanishes, the momentum is radial at every time, so the direction `q / ‖q‖` of the position is
-  constant: the motion stays on a fixed ray through the origin, with momentum along it
-  (`TauCeti.sameRay_fst_of_hasDerivAt`, `TauCeti.snd_eq_radialMomentum_smul_of_hasDerivAt`). This
-  holds for every central potential.
-* **Incompleteness.** For a non-repulsive potential, `U' ≥ 0`, a particle thrown straight at the
+  ({forward}`TauCeti.sq_sub_inner_sq_ne_zero_of_hasDerivAt`).
+* *Zero angular momentum means motion on a ray.* If the conserved squared angular momentum vanishes,
+  the momentum is radial at every time, so the direction $`q / \|q\|` of the position is constant:
+  the motion stays on a fixed ray through the origin, with momentum along it
+  ({forward}`TauCeti.sameRay_fst_of_hasDerivAt`,
+  {forward}`TauCeti.snd_eq_radialMomentum_smul_of_hasDerivAt`). This holds for every central
+  potential.
+* *Incompleteness.* For a non-repulsive potential, $`U' \ge 0`, a particle thrown straight at the
   centre has zero angular momentum and nonzero radial momentum, so it is not on a circular orbit
-  and cannot avoid collision at all times. As soon as `V ≠ 0` such states exist, so the
-  Hamiltonian flow on the punctured phase space `{(q, p) | q ≠ 0}` is not complete
-  (`TauCeti.not_isCompleteVectorField_hamiltonianVectorField_puncturedPhaseSpace`).
+  and cannot avoid collision at all times. As soon as $`V \ne 0` such states exist, so the
+  Hamiltonian flow on the punctured phase space {forward_lean}`{(q, p) | q ≠ 0}` is not complete
+  ({forward}`TauCeti.not_isCompleteVectorField_hamiltonianVectorField_puncturedPhaseSpace`).
 
-Central-force motions are reversible: `s ↦ (q(-s), -p(-s))` is again a motion
-(`TauCeti.hasDerivAt_reverse_hamiltonianVectorField_centralForceHamiltonian`, in
-`TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce`). Its case `V = ℝ` with the effective
-potential is the reversibility of the radial motion
-(`TauCeti.hasDerivAt_reverse_hamiltonianVectorField_effectivePotential`).
+Central-force motions are reversible: $`s \mapsto (q(-s), -p(-s))` is again a motion
+({name}`TauCeti.hasDerivAt_reverse_hamiltonianVectorField_centralForceHamiltonian`, in
+{module}`TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce`). Its case $`V = \mathbb{R}` with the
+effective potential is the reversibility of the radial motion
+({forward}`TauCeti.hasDerivAt_reverse_hamiltonianVectorField_effectivePotential`).
 
-The Kepler potential `-κ / r`, `κ > 0`, is attractive; its collision domain and collision orbits
-are treated in `TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Kepler.Collision`.
+The Kepler potential $`-\kappa / r`, $`\kappa > 0`, is attractive; its collision domain and
+collision orbits are treated in
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Kepler.Collision`.
 
-The statements about motions are made for curves in `V × V` solving Hamilton's equations
-`γ' = X_H(γ)` and avoiding the collision set, with `U` differentiable along them.
+The statements about motions are made for curves in $`V \times V` solving Hamilton's equations
+$`\gamma' = X_H(\gamma)` and avoiding the collision set, with $`U` differentiable along them.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 8.
-* H. Goldstein, C. Poole, J. Safko, *Classical Mechanics*, 3rd ed., Addison-Wesley, 2002,
+* H. Goldstein, C. Poole, J. Safko, _Classical Mechanics_, 3rd ed., Addison-Wesley, 2002,
   Section 3.3.
 -/
 
@@ -78,12 +84,13 @@ section Reduced
 
 variable {m ℓ : ℝ} {U : ℝ → ℝ}
 
-/-- **Inward radial motions in a nonrepulsive effective potential collide.** Let `m > 0`, and let
-`γ = (r, p_r)` be an integral curve of the reduced Hamiltonian vector field of
-`H_ℓ(r, p_r) = p_r² / (2m) + U_ℓ(r)` at all times `t ≥ a`, staying in the half-line `r > 0`, with
-`U` differentiable along it. If the effective force is nowhere repulsive along `γ`,
-`ℓ² / (m r³) ≤ U'(r)`, then the radial momentum at time `a` is nonnegative: a motion moving inwards
-at time `a` cannot avoid the collision `r = 0` at all later times. -/
+/-- *Inward radial motions in a nonrepulsive effective potential collide.* Let $`m > 0`, and let
+$`\gamma = (r, p_r)` be an integral curve of the reduced Hamiltonian vector field of
+$`H_{\mathcal{l}}(r, p_r) = p_r^2 / (2m) + U_{\mathcal{l}}(r)` at all times $`t \ge a`, staying in
+the half-line $`r > 0`, with {lean}`U` differentiable along it. If the effective force is nowhere
+repulsive along {lean}`γ`, $`\mathcal{l}^2 / (m r^3) \le U'(r)`, then the radial momentum at time
+{lean}`a` is nonnegative: a motion moving inwards at time {lean}`a` cannot avoid the collision
+$`r = 0` at all later times. -/
 theorem snd_nonneg_of_forall_hasDerivAt_hamiltonianVectorField_effectivePotential (hm : 0 < m)
     {γ : ℝ → ℝ × ℝ} {a : ℝ}
     (hγ : ∀ t ≥ a, HasDerivAt γ ((stdSymplecticForm (V := ℝ)).hamiltonianVectorField
@@ -124,10 +131,11 @@ theorem snd_nonneg_of_forall_hasDerivAt_hamiltonianVectorField_effectivePotentia
   simp only [hcalc] at hle
   linarith
 
-/-- **Time reversal of the radial motion.** If `γ = (r, p_r)` is an integral curve of the reduced
-Hamiltonian vector field of `H_ℓ(r, p_r) = p_r² / (2m) + U_ℓ(r)` at time `-t`, in the half-line
-`r > 0` with `U` differentiable at the radius, then the reversed motion
-`s ↦ (r(-s), -p_r(-s))` is an integral curve of the same field at time `t`. -/
+/-- *Time reversal of the radial motion.* If $`\gamma = (r, p_r)` is an integral curve of the
+reduced Hamiltonian vector field of $`H_{\mathcal{l}}(r, p_r) = p_r^2 / (2m) + U_{\mathcal{l}}(r)`
+at time $`-t`, in the half-line $`r > 0` with {lean}`U` differentiable at the radius, then the
+reversed motion $`s \mapsto (r(-s), -p_r(-s))` is an integral curve of the same field at time
+{lean}`t`. -/
 theorem hasDerivAt_reverse_hamiltonianVectorField_effectivePotential {γ : ℝ → ℝ × ℝ} {t : ℝ}
     (hγ : HasDerivAt γ ((stdSymplecticForm (V := ℝ)).hamiltonianVectorField
       (centralForceHamiltonian m (effectivePotential m ℓ U)) (γ (-t))) (-t))
@@ -140,11 +148,11 @@ theorem hasDerivAt_reverse_hamiltonianVectorField_effectivePotential {γ : ℝ �
   rw [Real.norm_of_nonneg hr.le]
   exact (hasDerivAt_effectivePotential hU.hasDerivAt hr.ne').differentiableAt
 
-/-- **Radial motions avoiding collision in the past move inwards.** Let `m > 0`, and let
-`γ = (r, p_r)` be an integral curve of the reduced Hamiltonian vector field at all times `t ≤ a`,
-staying in the half-line `r > 0`, with `U` differentiable along it. If the effective force is
-nowhere repulsive along `γ`, `ℓ² / (m r³) ≤ U'(r)`, then the radial momentum at time `a` is
-nonpositive. -/
+/-- *Radial motions avoiding collision in the past move inwards.* Let $`m > 0`, and let
+$`\gamma = (r, p_r)` be an integral curve of the reduced Hamiltonian vector field at all times
+$`t \le a`, staying in the half-line $`r > 0`, with {lean}`U` differentiable along it. If the
+effective force is nowhere repulsive along {lean}`γ`, $`\mathcal{l}^2 / (m r^3) \le U'(r)`, then the
+radial momentum at time {lean}`a` is nonpositive. -/
 theorem snd_nonpos_of_forall_hasDerivAt_hamiltonianVectorField_effectivePotential (hm : 0 < m)
     {γ : ℝ → ℝ × ℝ} {a : ℝ}
     (hγ : ∀ t ≤ a, HasDerivAt γ ((stdSymplecticForm (V := ℝ)).hamiltonianVectorField
@@ -161,11 +169,11 @@ theorem snd_nonpos_of_forall_hasDerivAt_hamiltonianVectorField_effectivePotentia
     fun t ht ↦ hforce (-t) (neg_le.1 ht)
   simpa using h
 
-/-- **Global radial motions in a nonrepulsive effective potential are circular.** Let `m > 0`, and
-let `γ = (r, p_r)` be an integral curve of the reduced Hamiltonian vector field at all times,
-staying in the half-line `r > 0`, with `U` differentiable along it. If the effective force is
-nowhere repulsive along `γ`, `ℓ² / (m r³) ≤ U'(r)`, then the radial momentum vanishes and the
-effective force vanishes, `U'(r) = ℓ² / (m r³)`, at every time. -/
+/-- *Global radial motions in a nonrepulsive effective potential are circular.* Let $`m > 0`, and
+let $`\gamma = (r, p_r)` be an integral curve of the reduced Hamiltonian vector field at all times,
+staying in the half-line $`r > 0`, with {lean}`U` differentiable along it. If the effective force is
+nowhere repulsive along {lean}`γ`, $`\mathcal{l}^2 / (m r^3) \le U'(r)`, then the radial momentum
+vanishes and the effective force vanishes, $`U'(r) = \mathcal{l}^2 / (m r^3)`, at every time. -/
 theorem snd_eq_zero_and_deriv_eq_of_forall_hasDerivAt_hamiltonianVectorField_effectivePotential
     (hm : 0 < m) {γ : ℝ → ℝ × ℝ}
     (hγ : ∀ t, HasDerivAt γ ((stdSymplecticForm (V := ℝ)).hamiltonianVectorField
@@ -194,12 +202,13 @@ section CentralForce
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {m : ℝ} {U : ℝ → ℝ}
 
-/-- **Global central-force motions in a nonrepulsive effective potential are circular.** Let
-`m > 0`, and let `γ` be a solution of Hamilton's equations for `H(q, p) = ‖p‖² / (2m) + U(‖q‖)`
-at all times, avoiding the collision set, with `U` differentiable along it. Let `ℓ²` be its
-conserved squared angular momentum `‖q‖² ‖p‖² - ⟪q, p⟫²`. If the effective force is nowhere
-repulsive along `γ`, `ℓ² / (m ‖q‖³) ≤ U'(‖q‖)`, then at every time the radial momentum vanishes and
-`U'(‖q‖) = ℓ² / (m ‖q‖³)`: the motion keeps a constant distance from the origin. -/
+/-- *Global central-force motions in a nonrepulsive effective potential are circular.* Let $`m > 0`,
+and let {lean}`γ` be a solution of Hamilton's equations for $`H(q, p) = \|p\|^2 / (2m) + U(\|q\|)`
+at all times, avoiding the collision set, with {lean}`U` differentiable along it. Let
+$`\mathcal{l}^2` be its conserved squared angular momentum
+$`\|q\|^2 \|p\|^2 - \langle q, p \rangle^2`. If the effective force is nowhere repulsive along
+{lean}`γ`, $`\ell^2 / (m \|q\|^3) \le U'(\|q\|)`, then at every time the radial momentum vanishes
+and $`U'(\|q\|) = \ell^2 / (m \|q\|^3)`: the motion keeps a constant distance from the origin. -/
 theorem radialMomentum_eq_zero_and_deriv_eq_of_forall_hasDerivAt (hm : 0 < m) {γ : ℝ → V × V}
     (hγ : ∀ t, HasDerivAt γ
       ((stdSymplecticForm (V := V)).hamiltonianVectorField (centralForceHamiltonian m U) (γ t)) t)
@@ -217,11 +226,11 @@ theorem radialMomentum_eq_zero_and_deriv_eq_of_forall_hasDerivAt (hm : 0 < m) {�
     (fun t ↦ by simpa [radialProjection_fst] using hforce t) t
   simpa [radialProjection_fst, radialProjection_snd] using h
 
-/-- **Global motions in an attractive potential have nonzero angular momentum.** Let `m > 0`, and
-let `γ` be a solution of Hamilton's equations for `H(q, p) = ‖p‖² / (2m) + U(‖q‖)` at all times,
-avoiding the collision set, with `U` differentiable along it and attractive there, `U'(‖q‖) > 0`.
-Then its squared angular momentum `‖q‖² ‖p‖² - ⟪q, p⟫²` is nonzero: a motion with zero angular
-momentum cannot avoid the collision set at all times. -/
+/-- *Global motions in an attractive potential have nonzero angular momentum.* Let $`m > 0`, and let
+{lean}`γ` be a solution of Hamilton's equations for $`H(q, p) = \|p\|^2 / (2m) + U(\|q\|)` at all
+times, avoiding the collision set, with {lean}`U` differentiable along it and attractive there,
+$`U'(\|q\|) > 0`. Then its squared angular momentum $`\|q\|^2 \|p\|^2 - \langle q, p \rangle^2` is
+nonzero: a motion with zero angular momentum cannot avoid the collision set at all times. -/
 theorem sq_sub_inner_sq_ne_zero_of_hasDerivAt (hm : 0 < m) {γ : ℝ → V × V}
     (hγ : ∀ t, HasDerivAt γ
       ((stdSymplecticForm (V := V)).hamiltonianVectorField (centralForceHamiltonian m U) (γ t)) t)
@@ -235,12 +244,13 @@ theorem sq_sub_inner_sq_ne_zero_of_hasDerivAt (hm : 0 < m) {γ : ℝ → V × V}
   simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_div] at h₀
   exact (hattr t).ne' h₀
 
-/-- **Non-repulsive central-force flows are not complete.** Let `V ≠ 0`, `m > 0`, and let `U` be
-`C²` and non-repulsive, `U' ≥ 0`, on `(0, ∞)`. On the punctured phase space `{(q, p) | q ≠ 0}`,
-with the restriction of the standard symplectic form, the Hamiltonian vector field of
-`H(q, p) = ‖p‖² / (2m) + U(‖q‖)` is not complete: a particle thrown straight at the centre, from a
-point `q ≠ 0` with momentum `-q`, has zero angular momentum and moves inwards, so it cannot avoid
-the collision set at all times. This includes the free particle `U = 0`. -/
+/-- *Non-repulsive central-force flows are not complete.* Let $`V \ne 0`, $`m > 0`, and let
+{lean}`U` be $`C^2` and non-repulsive, $`U' \ge 0`, on $`(0, \infty)`. On the punctured phase space
+{forward_lean}`{(q, p) | q ≠ 0}`, with the restriction of the standard symplectic form, the
+Hamiltonian vector field of $`H(q, p) = \|p\|^2 / (2m) + U(\|q\|)` is not complete: a particle
+thrown straight at the centre, from a point $`q \ne 0` with momentum $`-q`, has zero angular
+momentum and moves inwards, so it cannot avoid the collision set at all times. This includes the
+free particle $`U = 0`. -/
 theorem not_isCompleteVectorField_hamiltonianVectorField_puncturedPhaseSpace [Nontrivial V]
     (hm : 0 < m) (hU : ContDiffOn ℝ 2 U (Ioi 0)) (hU' : ∀ r, 0 < r → 0 ≤ deriv U r) :
     ¬ IsCompleteVectorField (SmoothTwoForm.hamiltonianVectorField
@@ -267,11 +277,11 @@ theorem not_isCompleteVectorField_hamiltonianVectorField_puncturedPhaseSpace [No
   rw [radialMomentum_eq_zero_iff, hγ₀] at h
   simp [hu] at h
 
-/-- **Motions with zero angular momentum stay on a ray.** Let `γ = (q, p)` solve Hamilton's
-equations for `H(q, p) = ‖p‖² / (2m) + U(‖q‖)` on a preconnected set `s` of times, avoiding the
-collision set, with `U` differentiable along it. If its squared angular momentum
-`‖q‖² ‖p‖² - ⟪q, p⟫²` vanishes at one time `t₀ ∈ s`, then at every time `t ∈ s` the position lies
-on the ray through `q(t₀)`. -/
+/-- *Motions with zero angular momentum stay on a ray.* Let $`\gamma = (q, p)` solve Hamilton's
+equations for $`H(q, p) = \|p\|^2 / (2m) + U(\|q\|)` on a preconnected set {lean}`s` of times,
+avoiding the collision set, with {lean}`U` differentiable along it. If its squared angular momentum
+$`\|q\|^2 \|p\|^2 - \langle q, p \rangle^2` vanishes at one time $`t_0 \in s`, then at every time
+$`t \in s` the position lies on the ray through $`q(t_0)`. -/
 theorem sameRay_fst_of_hasDerivAt {γ : ℝ → V × V} {s : Set ℝ} (hs : IsPreconnected s)
     (hγ : ∀ t ∈ s, HasDerivAt γ
       ((stdSymplecticForm (V := V)).hamiltonianVectorField (centralForceHamiltonian m U) (γ t)) t)
@@ -311,9 +321,9 @@ theorem sameRay_fst_of_hasDerivAt {γ : ℝ → V × V} {s : Set ℝ} (hs : IsPr
   rw [zero_mul, norm_le_zero_iff, sub_eq_zero] at h
   exact (sameRay_iff_inv_norm_smul_eq_of_ne (hq t₀ ht₀) (hq t ht)).2 h.symm
 
-/-- **Motions with zero angular momentum have momentum along their ray.** Under the hypotheses of
-`TauCeti.sameRay_fst_of_hasDerivAt`, at every time `t ∈ s` the momentum is the radial momentum
-times the unit vector `q(t₀) / ‖q(t₀)‖`. -/
+/-- *Motions with zero angular momentum have momentum along their ray.* Under the hypotheses of
+{name}`TauCeti.sameRay_fst_of_hasDerivAt`, at every time $`t \in s` the momentum is the radial
+momentum times the unit vector $`q(t_0) / \|q(t_0)\|`. -/
 theorem snd_eq_radialMomentum_smul_of_hasDerivAt {γ : ℝ → V × V} {s : Set ℝ}
     (hs : IsPreconnected s)
     (hγ : ∀ t ∈ s, HasDerivAt γ

@@ -15,36 +15,41 @@ import TauCeti.Geometry.Manifold.Instances.Icc
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.MFDeriv.Constancy
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diffeotopies whose velocity fields are Hamiltonian
 
-Let `σ` be a two-form on a manifold `M` and let `φ_t`, `t ∈ [0, 1]`, be a smooth diffeotopy of `M`
-with velocity field `X_t = (∂ₜ φ_t) ∘ φ_t⁻¹` (`TauCeti.Diffeotopy.velocity`). A Hamiltonian of the
-diffeotopy, read along the motion (`TauCeti.Diffeotopy.HasHamiltonian`), is a single smooth
-function `F` on the cylinder `M × [0, 1]` with `d(F_t) = φ_t^* (ι_{X_t} σ)` for every `t`. Setting
-`H_t = F_t ∘ φ_t⁻¹` it gives, at every time, a Hamiltonian function of the velocity field,
-`ι_{X_t} σ = d H_t` (`TauCeti.Diffeotopy.HasHamiltonian.isHamiltonianVectorField_velocity`).
+Let $`\sigma` be a two-form on a manifold $`M` and let $`\varphi_t`, $`t \in [0, 1]`, be a smooth
+diffeotopy of $`M` with velocity field $`X_t = (\partial_t \varphi_t) \circ \varphi_t^{-1}`
+({name}`TauCeti.Diffeotopy.velocity`). A Hamiltonian of the diffeotopy, read along the motion
+({name}`TauCeti.Diffeotopy.HasHamiltonian`), is a single smooth function $`F` on the cylinder
+$`M \times [0, 1]` with $`d(F_t) = \varphi_t^* (\iota_{X_t} \sigma)` for every $`t`. Setting
+$`H_t = F_t \circ \varphi_t^{-1}` it gives, at every time, a Hamiltonian function of the velocity
+field, $`\iota_{X_t} \sigma = d H_t`
+({forward}`TauCeti.Diffeotopy.HasHamiltonian.isHamiltonianVectorField_velocity`).
 
-This file proves the converse: if at every time `t` the velocity field `X_t` is the Hamiltonian
-vector field of some differentiable function `H_t`, with no condition at all on how `H_t` depends
-on `t`, then the diffeotopy has a Hamiltonian, which is jointly smooth in space and time
-(`TauCeti.Diffeotopy.exists_hasHamiltonian_iff`). In particular a diffeotopy through
-diffeomorphisms preserving `σ` is a Hamiltonian diffeotopy exactly when each of its velocity
+This file proves the converse: if at every time $`t` the velocity field $`X_t` is the Hamiltonian
+vector field of some differentiable function $`H_t`, with no condition at all on how $`H_t` depends
+on $`t`, then the diffeotopy has a Hamiltonian, which is jointly smooth in space and time
+({forward}`TauCeti.Diffeotopy.exists_hasHamiltonian_iff`). In particular a diffeotopy through
+diffeomorphisms preserving $`\sigma` is a Hamiltonian diffeotopy exactly when each of its velocity
 fields is a Hamiltonian vector field
-(`TauCeti.Diffeotopy.isHamiltonian_iff_forall_isHamiltonianVectorField_velocity`). Neither
-closedness nor nondegeneracy of `σ`, nor connectedness or compactness of `M`, is needed.
+({forward}`TauCeti.Diffeotopy.isHamiltonian_iff_forall_isHamiltonianVectorField_velocity`). Neither
+closedness nor nondegeneracy of $`\sigma`, nor connectedness or compactness of $`M`, is needed.
 
-The time-wise Hamiltonians are only determined up to a constant on each connected component of
-`M` at each time, and an arbitrary choice need not even be continuous in `t`. The proof instead
-reads the contraction `ι_{∂ₜ} Φ^* σ` of the pullback of `σ` along the motion
-`Φ (x, t) = φ_t x` with the unit time vector `∂ₜ` as a smooth one-form on the cylinder. Its slice
-at time `t` is `φ_t^* (ι_{X_t} σ) = d (H_t ∘ φ_t)`
-(`TauCeti.Diffeotopy.mpullback_cylinderMap_apply_eq_eval₂_velocity`), so every slice is exact,
-and the smooth selection of primitives along a smooth family of exact one-forms
-(`TauCeti.exists_contMDiff_mvfderiv_eq_of_forall_exists`) chooses the primitives jointly
+The time-wise Hamiltonians are only determined up to a constant on each connected component of $`M`
+at each time, and an arbitrary choice need not even be continuous in $`t`. The proof instead reads
+the contraction $`\iota_{\partial_t} \Phi^* \sigma` of the pullback of $`\sigma` along the motion
+$`\Phi (x, t) = \varphi_t x` with the unit time vector $`\partial_t` as a smooth one-form on the
+cylinder. Its slice at time $`t` is $`\varphi_t^* (\iota_{X_t} \sigma) = d (H_t \circ \varphi_t)`
+({forward}`TauCeti.Diffeotopy.mpullback_cylinderMap_apply_eq_eval₂_velocity`), so every slice is
+exact, and the smooth selection of primitives along a smooth family of exact one-forms
+({name}`TauCeti.exists_contMDiff_mvfderiv_eq_of_forall_exists`) chooses the primitives jointly
 smoothly. The unit time vector field is smooth on the closed interval, including at its ends
-(`TauCeti.contMDiff_one_tangentSpace_Icc`).
+({name}`TauCeti.contMDiff_one_tangentSpace_Icc`).
 
 This is the step of the proof that a symplectic isotopy of zero flux is homotopic to a
 Hamiltonian isotopy in which, after correcting the isotopy by symplectic flows so that its
@@ -53,24 +58,27 @@ one smooth Hamiltonian.
 
 ## Main results
 
-* `TauCeti.Diffeotopy.mpullback_cylinderMap_apply_eq_eval₂_velocity`: the integrand
-  `(Φ^* σ)_(x, t)(∂ₜ, v)` is `σ_{φ_t x}(X_t (φ_t x), dφ_t v)`.
-* `TauCeti.Diffeotopy.HasHamiltonian.isHamiltonianVectorField_velocity`: a Hamiltonian `F` along
-  the motion makes each velocity field `X_t` the Hamiltonian vector field of `F_t ∘ φ_t⁻¹`.
-* `TauCeti.Diffeotopy.HasHamiltonian.sub_apply_eq_sub_apply_of_isHamiltonianVectorField`: on a
-  connected manifold, a Hamiltonian along the motion is determined at each time up to a constant.
-* `TauCeti.Diffeotopy.exists_hasHamiltonian_iff`: a diffeotopy has a Hamiltonian, read along the
-  motion, exactly when each of its velocity fields is a Hamiltonian vector field.
-* `TauCeti.Diffeotopy.isHamiltonian_iff_forall_isHamiltonianVectorField_velocity`: a diffeotopy
-  is Hamiltonian exactly when it preserves `σ` and each of its velocity fields is a Hamiltonian
-  vector field.
+* {forward}`TauCeti.Diffeotopy.mpullback_cylinderMap_apply_eq_eval₂_velocity`: the integrand
+  $`(\Phi^* \sigma)_{(x, t)}(\partial_t, v)` is
+  $`\sigma_{\varphi_t(x)}(X_t(\varphi_t(x)), d\varphi_t(v))`.
+* {forward}`TauCeti.Diffeotopy.HasHamiltonian.isHamiltonianVectorField_velocity`: a Hamiltonian $`F`
+  along the motion makes each velocity field $`X_t` the Hamiltonian vector field of
+  $`F_t \circ \varphi_t^{-1}`.
+* {forward}`TauCeti.Diffeotopy.HasHamiltonian.sub_apply_eq_sub_apply_of_isHamiltonianVectorField`:
+  on a connected manifold, a Hamiltonian along the motion is determined at each time up to a
+  constant.
+* {forward}`TauCeti.Diffeotopy.exists_hasHamiltonian_iff`: a diffeotopy has a Hamiltonian, read
+  along the motion, exactly when each of its velocity fields is a Hamiltonian vector field.
+* {forward}`TauCeti.Diffeotopy.isHamiltonian_iff_forall_isHamiltonianVectorField_velocity`: a
+  diffeotopy is Hamiltonian exactly when it preserves $`\sigma` and each of its velocity fields is a
+  Hamiltonian vector field.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 10.2 (Hamiltonian isotopies, and the smooth choice of
   Hamiltonians in the proof of Theorem 10.2.5).
-* Augustin Banyaga, *The Structure of Classical Diffeomorphism Groups*, Kluwer, 1997,
+* Augustin Banyaga, _The Structure of Classical Diffeomorphism Groups_, Kluwer, 1997,
   Section 3.1.
 -/
 
@@ -88,10 +96,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {J : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold J ∞ M] {σ : SmoothTwoForm J M} {Φ : Diffeotopy J ∞ M}
 
-/-- **The flux integrand through the velocity field.** The pullback of `σ` along the motion,
-evaluated at `(x, t)` on the unit time vector `∂ₜ` and a spatial vector `v`, is
-`σ_{φ_t x}(X_t (φ_t x), dφ_t v)`, the pullback `φ_t^* (ι_{X_t} σ)` of the contraction of `σ`
-with the velocity field, evaluated at `x` on `v`. -/
+/-- *The flux integrand through the velocity field.* The pullback of {lean}`σ` along the motion,
+evaluated at $`(x, t)` on the unit time vector $`\partial_t` and a spatial vector {lean}`v`, is
+$`\sigma_{\varphi_t(x)}(X_t(\varphi_t(x)), d\varphi_t(v))`, the pullback
+$`\varphi_t^* (\iota_{X_t} \sigma)` of the contraction of {lean}`σ` with the velocity field,
+evaluated at $`x` on {lean}`v`. -/
 theorem mpullback_cylinderMap_apply_eq_eval₂_velocity (p : M × unitInterval) (v : E) :
     mpullback (J.prod (𝓡∂ 1)) J Φ.cylinderMap σ.val p
         ![((0 : E), (1 : TangentSpace (𝓡∂ 1) p.2)), (v, (0 : EuclideanSpace ℝ (Fin 1)))] =
@@ -105,21 +114,22 @@ theorem mpullback_cylinderMap_apply_eq_eval₂_velocity (p : M × unitInterval) 
   exact congrArg (σ.val (Φ.cylinderMap p)) (funext fun i : Fin 2 ↦ by fin_cases i <;> rfl)
 
 variable (σ Φ) in
-/-- The one-form `ι_{∂ₜ} Φ^* σ` on the cylinder: the contraction of the pullback of `σ` along the
-motion with the unit time vector field `∂ₜ`. -/
+/-- The one-form $`\iota_{\partial_t} \Phi^* \sigma` on the cylinder: the contraction of the
+pullback of {lean}`σ` along the motion with the unit time vector field $`\partial_t`. -/
 private def timeContraction : RoughForm (J.prod (𝓡∂ 1)) (M × unitInterval) ℝ 1 :=
   (mpullback (J.prod (𝓡∂ 1)) J Φ.cylinderMap σ.val).interior
     (verticalField J fun (_ : M) (t : unitInterval) ↦ (1 : TangentSpace (𝓡∂ 1) t))
 
-/-- The one-form `ι_{∂ₜ} Φ^* σ` on the cylinder is smooth. -/
+/-- The one-form $`\iota_{\partial_t} \Phi^* \sigma` on the cylinder is smooth. -/
 private theorem isSmoothForm_interior_mpullback_cylinderMap :
     IsSmoothForm (J.prod (𝓡∂ 1)) ∞ (timeContraction σ Φ) :=
   ((SmoothForm.isSmoothForm σ).mpullback (Φ.contMDiff_cylinderMap.of_le (by simp))).interior
     (contMDiff_verticalField (contMDiff_one_tangentSpace_Icc.comp contMDiff_snd))
 
-/-- **The velocity fields of a diffeotopy with a Hamiltonian are Hamiltonian.** If `F` is a
-Hamiltonian of `φ_t`, read along the motion, then at every time `t` the velocity field `X_t` is the
-Hamiltonian vector field of `H_t = F_t ∘ φ_t⁻¹`, that is `ι_{X_t} σ = d H_t`. -/
+/-- *The velocity fields of a diffeotopy with a Hamiltonian are Hamiltonian.* If {lean}`F` is a
+Hamiltonian of $`\varphi_t`, read along the motion, then at every time {lean}`t` the velocity field
+$`X_t` is the Hamiltonian vector field of $`H_t = F_t \circ \varphi_t^{-1}`, that is
+$`\iota_{X_t} \sigma = d H_t`. -/
 theorem HasHamiltonian.isHamiltonianVectorField_velocity {F : M × unitInterval → ℝ}
     (hF : Φ.HasHamiltonian σ F) (t : unitInterval) :
     σ.IsHamiltonianVectorField ((fun x ↦ F (x, t)) ∘ (Φ.timeSlice t).symm) (Φ.velocity t) := by
@@ -145,11 +155,11 @@ theorem HasHamiltonian.isHamiltonianVectorField_velocity {F : M × unitInterval 
   rw [h₁, ← h₂, hy]
   exact congrArg (SmoothBundleForm.eval₂ σ y (Φ.velocity t y)) hw.symm
 
-/-- **Hamiltonians are determined up to functions of time.** Let `F` be a Hamiltonian of `φ_t`,
-read along the motion, on a connected manifold. If at time `t` the velocity field `X_t` is also the
-Hamiltonian vector field of a differentiable function `G`, then `F_t - G ∘ φ_t` is constant: the
-functions `F_t ∘ φ_t⁻¹` and `G` are Hamiltonians of the same vector field, so their difference has
-zero differential. -/
+/-- *Hamiltonians are determined up to functions of time.* Let {lean}`F` be a Hamiltonian of
+$`\varphi_t`, read along the motion, on a connected manifold. If at time {lean}`t` the velocity
+field $`X_t` is also the Hamiltonian vector field of a differentiable function {lean}`G`, then
+$`F_t - G \circ \varphi_t` is constant: the functions $`F_t \circ \varphi_t^{-1}` and {lean}`G` are
+Hamiltonians of the same vector field, so their difference has zero differential. -/
 theorem HasHamiltonian.sub_apply_eq_sub_apply_of_isHamiltonianVectorField [PreconnectedSpace M]
     {F : M × unitInterval → ℝ} (hF : Φ.HasHamiltonian σ F) {t : unitInterval} {G : M → ℝ}
     (hG : MDifferentiable J 𝓘(ℝ) G) (hGX : σ.IsHamiltonianVectorField G (Φ.velocity t))
@@ -164,8 +174,9 @@ theorem HasHamiltonian.sub_apply_eq_sub_apply_of_isHamiltonianVectorField [Preco
   simpa only [Pi.sub_apply, Function.comp_apply, ← timeSlice_apply,
     Diffeomorph.symm_apply_apply] using hconst
 
-/-- If the velocity field `X_t` is the Hamiltonian vector field of `H`, then `H ∘ φ_t` is a
-primitive of the slice at time `t` of the one-form `ι_{∂ₜ} Φ^* σ` on the cylinder. -/
+/-- If the velocity field $`X_t` is the Hamiltonian vector field of {lean}`H`, then
+$`H \circ \varphi_t` is a primitive of the slice at time {lean}`t` of the one-form
+$`\iota_{\partial_t} \Phi^* \sigma` on the cylinder. -/
 private theorem mvfderiv_comp_timeSlice_eq_interior_mpullback_cylinderMap {t : unitInterval}
     {H : M → ℝ} (hX : σ.IsHamiltonianVectorField H (Φ.velocity t)) (x : M) (v : E) :
     mvfderiv J (H ∘ Φ.timeSlice t) x v =
@@ -179,10 +190,11 @@ private theorem mvfderiv_comp_timeSlice_eq_interior_mpullback_cylinderMap {t : u
   rw [timeContraction, RoughForm.interior_apply, verticalField_apply]
   exact h.symm
 
-/-- **Hamiltonians from Hamiltonian velocity fields.** A diffeotopy has a Hamiltonian, read along
-the motion, exactly when at every time `t` its velocity field `X_t` is the Hamiltonian vector field
-of a differentiable function `H_t`, that is `ι_{X_t} σ = d H_t`. No regularity of `H_t` in `t` is
-assumed, while a Hamiltonian along the motion is by definition jointly smooth on the cylinder. -/
+/-- *Hamiltonians from Hamiltonian velocity fields.* A diffeotopy has a Hamiltonian, read along the
+motion, exactly when at every time $`t` its velocity field $`X_t` is the Hamiltonian vector field of
+a differentiable function $`H_t`, that is $`\iota_{X_t} \sigma = d H_t`. No regularity of $`H_t` in
+$`t` is assumed, while a Hamiltonian along the motion is by definition jointly smooth on the
+cylinder. -/
 theorem exists_hasHamiltonian_iff :
     (∃ F, Φ.HasHamiltonian σ F) ↔ ∀ t : unitInterval, ∃ H : M → ℝ,
       MDifferentiable J 𝓘(ℝ) H ∧ σ.IsHamiltonianVectorField H (Φ.velocity t) := by
@@ -209,9 +221,9 @@ theorem exists_hasHamiltonian_iff :
   -- vector, which are equal by eta for pairs.
   rfl
 
-/-- **Hamiltonian diffeotopies by their velocity fields.** A diffeotopy is Hamiltonian exactly when
-every map `φ_t` preserves `σ` and at every time `t` its velocity field is the Hamiltonian vector
-field of a differentiable function. -/
+/-- *Hamiltonian diffeotopies by their velocity fields.* A diffeotopy is Hamiltonian exactly when
+every map $`\varphi_t` preserves {lean}`σ` and at every time $`t` its velocity field is the
+Hamiltonian vector field of a differentiable function. -/
 theorem isHamiltonian_iff_forall_isHamiltonianVectorField_velocity :
     Φ.IsHamiltonian σ ↔ (∀ t, Φ.timeSlice t ∈ SmoothForm.diffeomorphStabilizer σ) ∧
       ∀ t : unitInterval, ∃ H : M → ℝ,

@@ -11,54 +11,59 @@ public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal
 public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Realization
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized Floer operator on a punctured plane, read on the cylinder
 
-Let `Φ` be a conformal band chart of a domain `U ⊆ ℝ × ℝ` (`TauCeti.ConformalBandChart`), with
-chart `φ`, conformal scale `r` and `(a, b) = dφ(ζ)(1, 0)`, which covers `U` up to its center and
-leaves every compact subset of `U` at both ends of the cylinder, and let `ρ` be a weight on `U` with
-`r √ρ ≥ c > 0` along the chart: a plane with one puncture, such as the capped surface `ℂ ∖ {1}`,
-read through the cylinder coordinates of its puncture. Then `W^{1,2}_0(U, V)` is
-`W^{1,2}(ℝ × S¹, V)` transferred along the chart (`TauCeti.ConformalBandChart.h1Equiv`). This file
-shows that the linearized Floer operator on `U` is, through this identification, the linearized
-Floer operator on the cylinder of the data read through the chart: the structures
-`J(φ(ζ), ·)`, the pulled-back perturbation `φ^*K` (`TauCeti.Floer.perturbationPullback`) and the
-map `u ∘ φ`.
+Let $`\Phi` be a conformal band chart of a domain $`U \subseteq \mathbb{R} \times \mathbb{R}`
+({name}`TauCeti.ConformalBandChart`), with chart $`\varphi`, conformal scale $`r` and
+$`(a, b) = d\varphi(\zeta)(1, 0)`, which covers $`U` up to its center and leaves every compact
+subset of $`U` at both ends of the cylinder, and let $`\rho` be a weight on $`U` with
+$`r \sqrt{\rho} \ge c > 0` along the chart: a plane with one puncture, such as the capped surface
+$`\mathbb{C} \setminus \{1\}`, read through the cylinder coordinates of its puncture. Then
+$`W^{1,2}_0(U, V)` is $`W^{1,2}(\mathbb{R} \times S^1, V)` transferred along the chart
+({name}`TauCeti.ConformalBandChart.h1Equiv`). This file shows that the linearized Floer operator on
+$`U` is, through this identification, the linearized Floer operator on the cylinder of the data read
+through the chart: the structures $`J(\varphi(\zeta), \cdot)`, the pulled-back perturbation
+$`\varphi^*K` ({name}`TauCeti.Floer.perturbationPullback`) and the map $`u \circ \varphi`.
 
-* **Complex-linearity of the chart.** The derivative of the chart is a rotation followed by a
+* *Complex-linearity of the chart.* The derivative of the chart is a rotation followed by a
   dilation, so it is complex linear
-  (`TauCeti.ConformalBandChart.isComplexLinearMap_fderiv_chart`): `φ` is holomorphic, and the
-  laws of `TauCeti.Geometry.Symplectic.Floer.Linearization.Pullback` apply to it.
-* **The coefficient fields.** At a point `ζ` where `u` solves the Floer equation, the coefficient
-  field of the conformal realization on `U` at `φ(ζ)`, composed with the jet coefficient of the
-  transfer with the cutoff `1`, is `r⁻¹ (a + b J)` composed with the coefficient field of the
-  linearized operator on the cylinder of the read data at `ζ`
-  (`TauCeti.SymplecticForm.floerConformalJetCoeff_comp_transferCoeff`), where
-  `J = J(φ(ζ), u(φ(ζ)))`. Since `φ` is holomorphic, the linearized operator of the read data is
-  `(a - b J)` times the operator on `U` at `φ(ζ)`
-  (`TauCeti.SymplecticForm.floerLinearizationCoeff_perturbationPullback`), and
-  `(a + b J)(a - b J) = r²`.
-* **Fredholm property and index.** Multiplication by the rotation `r⁻¹ (a + b J)` of the chart
-  (`TauCeti.ConformalBandChart.rotation`) is invertible, with inverse multiplication by the rotation
-  `r⁻¹ (a - b J)` of `-J`, both bounded when `J` is bounded along `u`. So if `u` solves
-  the Floer equation on all of `U`, the realization
-  `D_u : W^{1,2}_0(U, V) → L²(U, V)` (`TauCeti.SymplecticForm.floerConformalSobolevOperator`) is
-  Fredholm exactly when the realization `W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)` of the read data
-  (`TauCeti.SymplecticForm.floerSobolevOperator`) is
-  (`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_conformalBandChart`),
+  ({forward}`TauCeti.ConformalBandChart.isComplexLinearMap_fderiv_chart`): $`\varphi` is
+  holomorphic, and the laws of {module}`TauCeti.Geometry.Symplectic.Floer.Linearization.Pullback`
+  apply to it.
+* *The coefficient fields.* At a point $`\zeta` where $`u` solves the Floer equation, the
+  coefficient field of the conformal realization on $`U` at $`\varphi(\zeta)`, composed with the jet
+  coefficient of the transfer with the cutoff $`1`, is $`r^{-1} (a + b J)` composed with the
+  coefficient field of the linearized operator on the cylinder of the read data at $`\zeta`
+  ({forward}`TauCeti.SymplecticForm.floerConformalJetCoeff_comp_transferCoeff`), where
+  $`J = J(\varphi(\zeta), u(\varphi(\zeta)))`. Since $`\varphi` is holomorphic, the linearized
+  operator of the read data is $`(a - b J)` times the operator on $`U` at $`\varphi(\zeta)`
+  ({name}`TauCeti.SymplecticForm.floerLinearizationCoeff_perturbationPullback`), and
+  $`(a + b J)(a - b J) = r^2`.
+* *Fredholm property and index.* Multiplication by the rotation $`r^{-1} (a + b J)` of the chart
+  ({forward}`TauCeti.ConformalBandChart.rotation`) is invertible, with inverse multiplication by the
+  rotation $`r^{-1} (a - b J)` of $`-J`, both bounded when $`J` is bounded along $`u`. So if $`u`
+  solves the Floer equation on all of $`U`, the realization $`D_u : W^{1,2}_0(U, V) \to L^2(U, V)`
+  ({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator`) is Fredholm exactly when the
+  realization $`W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)` of the read
+  data ({name}`TauCeti.SymplecticForm.floerSobolevOperator`) is
+  ({forward}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_conformalBandChart`),
   and then the two have the same index
-  (`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_conformalBandChart`).
+  ({forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_conformalBandChart`).
 
 So the Fredholm theory of Floer problems on a plane with one puncture is that of Floer problems on
 the cylinder, with the data read through the chart.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix C, on the linearized operator and its behaviour under reparametrizations of the
   domain.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2, on the Fredholm theory of Floer cylinders.
 -/
 
@@ -75,8 +80,9 @@ namespace ConformalBandChart
 
 variable {U : Set (ℝ × ℝ)} (Φ : ConformalBandChart U)
 
-/-- **The chart of a conformal band chart is holomorphic**: its derivative is complex linear for the
-standard complex structure of `ℝ × ℝ`, since it is a rotation followed by a dilation. -/
+/-- *The chart of a conformal band chart is holomorphic*: its derivative is complex linear for the
+standard complex structure of $`\mathbb{R} \times \mathbb{R}`, since it is a rotation followed by a
+dilation. -/
 theorem isComplexLinearMap_fderiv_chart (ζ : ℝ × ℝ) :
     IsComplexLinearMap (AlmostComplexStructure.product ℝ) (AlmostComplexStructure.product ℝ)
       (fderiv ℝ Φ.chart ζ : ℝ × ℝ →ₗ[ℝ] ℝ × ℝ) := by
@@ -85,12 +91,13 @@ theorem isComplexLinearMap_fderiv_chart (ζ : ℝ × ℝ) :
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- The **rotation of a conformal band chart** along a field `L` of almost complex structures on
-the cylinder: at `ζ`, the map `r⁻¹ (a + b L(ζ))`, where `(a, b) = dφ(ζ)(1, 0)` and `r` is the
-conformal scale of the chart. Since `a² + b² = r²`, it has norm at most `1 + ‖L(ζ)‖`
-(`TauCeti.ConformalBandChart.norm_rotation_le`) and is invertible with inverse the rotation of `-L`
-(`TauCeti.ConformalBandChart.rotation_comp_rotation_neg`,
-`TauCeti.ConformalBandChart.rotation_neg_comp_rotation`). -/
+/-- The *rotation of a conformal band chart* along a field {lean}`L` of almost complex structures on
+the cylinder: at {lean}`ζ`, the map $`r^{-1} (a + b L(\zeta))`, where
+$`(a, b) = d\varphi(\zeta)(1, 0)` and $`r` is the conformal scale of the chart. Since
+$`a^2 + b^2 = r^2`, it has norm at most $`1 + \|L(\zeta)\|`
+({forward}`TauCeti.ConformalBandChart.norm_rotation_le`) and is invertible with inverse the rotation
+of $`-L` ({forward}`TauCeti.ConformalBandChart.rotation_comp_rotation_neg`,
+{forward}`TauCeti.ConformalBandChart.rotation_neg_comp_rotation`). -/
 def rotation (L : ℝ × ℝ → AlmostComplexStructure V) (ζ : ℝ × ℝ) : V →L[ℝ] V :=
   (Φ.scale ζ)⁻¹ • ((fderiv ℝ Φ.chart ζ (1, 0)).1 • ContinuousLinearMap.id ℝ V +
     (fderiv ℝ Φ.chart ζ (1, 0)).2 • (L ζ).toLinearMap.toContinuousLinearMap)
@@ -106,8 +113,8 @@ theorem rotation_apply (L : ℝ × ℝ → AlmostComplexStructure V) (ζ : ℝ �
         ((fderiv ℝ Φ.chart ζ (1, 0)).1 • v + (fderiv ℝ Φ.chart ζ (1, 0)).2 • L ζ v) := by
   simp [rotation_def]
 
-/-- The rotation of a conformal band chart along `L` has norm at most `1 + ‖L(ζ)‖`, since
-`|a|, |b| ≤ r`. -/
+/-- The rotation of a conformal band chart along {lean}`L` has norm at most $`1 + \|L(\zeta)\|`,
+since $`|a|, |b| \le r`. -/
 theorem norm_rotation_le (L : ℝ × ℝ → AlmostComplexStructure V) (ζ : ℝ × ℝ) :
     ‖Φ.rotation L ζ‖ ≤ 1 + ‖(L ζ).toLinearMap.toContinuousLinearMap‖ := by
   have hr := Φ.scale_pos ζ
@@ -120,8 +127,8 @@ theorem norm_rotation_le (L : ℝ × ℝ → AlmostComplexStructure V) (ζ : ℝ
     (norm_nonneg (L ζ).toLinearMap.toContinuousLinearMap)
   linarith
 
-/-- The rotation `r⁻¹ (a + b L)` of a conformal band chart has the right inverse `r⁻¹ (a - b L)`,
-the rotation of `-L`, since `a² + b² = r²` and `L² = -1`. -/
+/-- The rotation $`r^{-1} (a + b L)` of a conformal band chart has the right inverse
+$`r^{-1} (a - b L)`, the rotation of $`-L`, since $`a^2 + b^2 = r^2` and $`L^2 = -1`. -/
 @[simp]
 theorem rotation_comp_rotation_neg (L : ℝ × ℝ → AlmostComplexStructure V) (ζ : ℝ × ℝ) :
     (Φ.rotation L ζ).comp (Φ.rotation (fun ζ ↦ -L ζ) ζ) = ContinuousLinearMap.id ℝ V := by
@@ -135,8 +142,8 @@ theorem rotation_comp_rotation_neg (L : ℝ × ℝ → AlmostComplexStructure V)
     linear_combination -hdet
   · ring
 
-/-- The rotation `r⁻¹ (a + b L)` of a conformal band chart has the left inverse `r⁻¹ (a - b L)`,
-the rotation of `-L`, since `a² + b² = r²` and `L² = -1`. -/
+/-- The rotation $`r^{-1} (a + b L)` of a conformal band chart has the left inverse
+$`r^{-1} (a - b L)`, the rotation of $`-L`, since $`a^2 + b^2 = r^2` and $`L^2 = -1`. -/
 @[simp]
 theorem rotation_neg_comp_rotation (L : ℝ × ℝ → AlmostComplexStructure V) (ζ : ℝ × ℝ) :
     (Φ.rotation (fun ζ ↦ -L ζ) ζ).comp (Φ.rotation L ζ) = ContinuousLinearMap.id ℝ V := by
@@ -150,8 +157,8 @@ theorem rotation_neg_comp_rotation (L : ℝ × ℝ → AlmostComplexStructure V)
     linear_combination -hdet
   · ring
 
-/-- If the field `L` is almost everywhere strongly measurable and bounded, the rotation of a
-conformal band chart along `L` is essentially bounded. -/
+/-- If the field {lean}`L` is almost everywhere strongly measurable and bounded, the rotation of a
+conformal band chart along {lean}`L` is essentially bounded. -/
 theorem memLp_rotation {μ : Measure (ℝ × ℝ)} {L : ℝ × ℝ → AlmostComplexStructure V}
     (hL : AEStronglyMeasurable (fun ζ ↦ (L ζ).toLinearMap.toContinuousLinearMap) μ) {B : ℝ}
     (hB : ∀ ζ, ‖(L ζ).toLinearMap.toContinuousLinearMap‖ ≤ B) :
@@ -175,15 +182,16 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   (ω : SymplecticForm V) {U : Set (ℝ × ℝ)} (Φ : ConformalBandChart U) {ρ : ℝ × ℝ → ℝ}
   {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
 
-/-- **The linearized Floer operator on a domain read along a conformal band chart.** Let `u`
-solve the Floer equation at the point `w = φ(ζ)` of the chart, with Hamiltonians differentiable
-near `u(w)` and Hamiltonian vector fields differentiable at `u(w)`, and let `ρ(w) > 0`. Then the
-coefficient field on conformal jets at `w`, composed with the jet coefficient of the transfer with
-the cutoff `1`, is the rotation `r⁻¹ (a + b J)` of the chart
-(`TauCeti.ConformalBandChart.rotation`) composed with the coefficient field on jets at `ζ` of the
-linearized operator along `u ∘ φ` of the data read through the chart: the structures
-`J(φ(·), ·)` and the pulled-back perturbation `φ^*K`. Here `J = J(w, u(w))`,
-`(a, b) = dφ(ζ)(1, 0)` and `r` is the conformal scale of the chart. -/
+/-- *The linearized Floer operator on a domain read along a conformal band chart.* Let {lean}`u`
+solve the Floer equation at the point $`w = \varphi(\zeta)` of the chart, with Hamiltonians
+differentiable near $`u(w)` and Hamiltonian vector fields differentiable at $`u(w)`, and let
+$`\rho(w) > 0`. Then the coefficient field on conformal jets at $`w`, composed with the jet
+coefficient of the transfer with the cutoff $`1`, is the rotation $`r^{-1} (a + b J)` of the chart
+({name}`TauCeti.ConformalBandChart.rotation`) composed with the coefficient field on jets at
+{lean}`ζ` of the linearized operator along $`u \circ \varphi` of the data read through the chart:
+the structures $`J(\varphi(\cdot), \cdot)` and the pulled-back perturbation $`\varphi^*K`. Here
+$`J = J(w, u(w))`, $`(a, b) = d\varphi(\zeta)(1, 0)` and $`r` is the conformal scale of the chart.
+-/
 theorem floerConformalJetCoeff_comp_transferCoeff {ζ : ℝ × ℝ}
     (hρ : 0 < ρ (Φ.chart ζ)) (hu : DifferentiableAt ℝ u (Φ.chart ζ))
     (hKs : ∀ᶠ y in 𝓝 (u (Φ.chart ζ)), DifferentiableAt ℝ (Ks (Φ.chart ζ)) y)
@@ -224,11 +232,11 @@ theorem floerConformalJetCoeff_comp_transferCoeff {ζ : ℝ × ℝ}
   · linear_combination hdet
   · ring
 
-/-- **Read along a conformal band chart, the coefficient field does not depend on the weight.**
-The weight `ρ` enters the coefficient field on conformal jets only through the factor
-`ρ^(-1/2)` of its zeroth-order part, and the jet coefficient of the transfer only through the
-factor `√ρ` of the value of a jet. So at a point `φ(ζ)` of the chart where two weights are
-positive, the coefficient fields of any Floer data for the two weights, composed with the jet
+/-- *Read along a conformal band chart, the coefficient field does not depend on the weight.* The
+weight $`\rho` enters the coefficient field on conformal jets only through the factor $`\rho^{-1/2}`
+of its zeroth-order part, and the jet coefficient of the transfer only through the factor
+$`\sqrt{\rho}` of the value of a jet. So at a point $`\varphi(\zeta)` of the chart where two weights
+are positive, the coefficient fields of any Floer data for the two weights, composed with the jet
 coefficients of the transfer for the same weights and the same cutoff, agree. -/
 theorem floerConformalJetCoeff_comp_transferCoeff_eq_of_pos {ρ₁ ρ₂ : ℝ × ℝ → ℝ}
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) (β : ℝ × ℝ → ℝ)
@@ -262,7 +270,7 @@ variable
 
 include hc hrc hKs hKt hu hF in
 /-- Along a solution of the Floer equation, the coefficient field of the conformal realization
-read along the chart is the rotation `r⁻¹ (a + b J)` of the chart applied after the coefficient
+read along the chart is the rotation $`r^{-1} (a + b J)` of the chart applied after the coefficient
 field of the read data, at every point of the cylinder. -/
 private theorem floerConformalJetCoeff_comp_transferCoeff_eq :
     (fun ζ ↦ (ω.floerConformalJetCoeff ρ (fun z y ↦ (J z y).toLinearMap.toContinuousLinearMap) Ks
@@ -281,8 +289,8 @@ private theorem floerConformalJetCoeff_comp_transferCoeff_eq :
     ((ω.contDiff_hamiltonianVectorField (n := 1) (hKt _)).differentiable one_ne_zero _) (hF ζ)
 
 include hJm hJB in
-/-- If `J` is bounded along `u ∘ φ`, the inverse rotation `r⁻¹ (a - b J)` of the chart is
-essentially bounded on the cylinder. -/
+/-- If {lean}`J` is bounded along $`u \circ \varphi`, the inverse rotation $`r^{-1} (a - b J)` of
+the chart is essentially bounded on the cylinder. -/
 private theorem memLp_rotation_neg :
     MemLp (Φ.rotation fun ζ ↦ -J (Φ.chart ζ) (u (Φ.chart ζ))) ∞ StripSobolev.stripMeasure :=
   Φ.memLp_rotation (B := B)
@@ -311,7 +319,7 @@ include hψ hU hN hρ hφ hend hc hrc hM hJm hJB hKs hKt hu hF in
 /-- The Fredholm property and the index of the linearized Floer operator on a punctured plane are
 those of the operator of the data read on the cylinder: the conformal realization is conjugate,
 through the isomorphism of the chart, to the cylinder realization of the read data followed by the
-invertible rotation `r⁻¹ (a + b J)` of the chart. -/
+invertible rotation $`r^{-1} (a + b J)` of the chart. -/
 private theorem isFredholm_iff_and_index_eq :
     ((ω.floerConformalSobolevOperator U ρ (fun z y ↦ (J z y).toLinearMap.toContinuousLinearMap) Ks
         Kt u).IsFredholm ↔
@@ -342,16 +350,17 @@ private theorem isFredholm_iff_and_index_eq :
   rw [← ContinuousLinearMap.comp_assoc, rotation_neg_comp_rotation, ContinuousLinearMap.id_comp]
 
 include hψ hU hN hρ hφ hend hc hrc hM hJm hJB hKs hKt hu hF in
-/-- **The linearized Floer operator on a punctured plane is Fredholm exactly when the operator of
-the data read on the cylinder is.** Let `Φ` be a conformal band chart of `U` satisfying the
-hypotheses of `TauCeti.ConformalBandChart.h1Equiv` for the weight `ρ`, so that `U` is a plane with
-one puncture read through the cylinder coordinates of the puncture. Let `u` solve the Floer
-equation at every point of the chart, for structures `J` bounded along `u` and Hamiltonians `C²` in
-the target point at every point of the chart, with an essentially bounded coefficient field on
-conformal jets. Then the realization
-`D_u : W^{1,2}_0(U, V) → L²(U, V)` is Fredholm exactly when the realization
-`W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)` of the linearized operator along `u ∘ φ` of the data read
-through the chart, the structures `J(φ(·), ·)` and the pulled-back perturbation `φ^*K`, is. -/
+/-- *The linearized Floer operator on a punctured plane is Fredholm exactly when the operator of the
+data read on the cylinder is.* Let {lean}`Φ` be a conformal band chart of {lean}`U` satisfying the
+hypotheses of {name}`TauCeti.ConformalBandChart.h1Equiv` for the weight {lean}`ρ`, so that {lean}`U`
+is a plane with one puncture read through the cylinder coordinates of the puncture. Let {lean}`u`
+solve the Floer equation at every point of the chart, for structures {lean}`J` bounded along
+{lean}`u` and Hamiltonians $`C^2` in the target point at every point of the chart, with an
+essentially bounded coefficient field on conformal jets. Then the realization
+$`D_u : W^{1,2}_0(U, V) \to L^2(U, V)` is Fredholm exactly when the realization
+$`W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)` of the linearized operator
+along $`u \circ \varphi` of the data read through the chart, the structures
+$`J(\varphi(\cdot), \cdot)` and the pulled-back perturbation $`\varphi^*K`, is. -/
 theorem isFredholm_floerConformalSobolevOperator_iff_of_conformalBandChart :
     (ω.floerConformalSobolevOperator U ρ (fun z y ↦ (J z y).toLinearMap.toContinuousLinearMap) Ks
         Kt u).IsFredholm ↔
@@ -361,12 +370,12 @@ theorem isFredholm_floerConformalSobolevOperator_iff_of_conformalBandChart :
   (isFredholm_iff_and_index_eq ω Φ hψ hU hN hρ hφ hend hc hrc hM hJm hJB hKs hKt hu hF).1
 
 include hψ hU hN hρ hφ hend hc hrc hM hJm hJB hKs hKt hu hF in
-/-- **The index of the linearized Floer operator on a punctured plane is the index of the operator
-of the data read on the cylinder.** Under the hypotheses of
-`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_conformalBandChart`, the
-realization `D_u : W^{1,2}_0(U, V) → L²(U, V)` has the index of the realization
-`W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)` of the linearized operator along `u ∘ φ` of the data read
-through the chart. -/
+/-- *The index of the linearized Floer operator on a punctured plane is the index of the operator of
+the data read on the cylinder.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_conformalBandChart`,
+the realization $`D_u : W^{1,2}_0(U, V) \to L^2(U, V)` has the index of the realization
+$`W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)` of the linearized operator
+along $`u \circ \varphi` of the data read through the chart. -/
 theorem index_floerConformalSobolevOperator_eq_of_conformalBandChart :
     (ω.floerConformalSobolevOperator U ρ (fun z y ↦ (J z y).toLinearMap.toContinuousLinearMap) Ks
         Kt u).index =

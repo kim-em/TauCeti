@@ -14,94 +14,103 @@ import TauCeti.Geometry.Symplectic.Floer.Transversality.Conformal.Cover
 import TauCeti.Geometry.Symplectic.Floer.Transversality.Surjective
 import TauCeti.Geometry.Symplectic.Hamiltonian.Variation.CompactSupport
 import TauCeti.Topology.UniformSpace.Equicontinuity.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One finite family of Hamiltonian variations for a compact set of Floer cylinders
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, `(J, K_s, K_t)` Floer data and `w` a
-reference map. The Floer cylinders near `w` are the zeros of the Floer section `S` around `w`
-(`TauCeti.SymplecticForm.floerSection`), on a complete space `X` of increments such as
-`W^{1,p}(ℝ × S¹, V)`. Transversality perturbs `K_s` by finitely many variations `δK₁, …, δK_N`,
-with classes `dᵢ`, and studies the parametric Floer section
-`(x, c) ↦ S_c(x) + ∑ cᵢ dᵢ` (`TauCeti.SymplecticForm.perturbedFloerSection`). Its zeros at the
-weights `c` in a set `U` where its derivative, the universal operator, is onto are regular for
-residually many `c`
-(`mem_residual_setOf_forall_surjective_fderiv_floerSection_of_contDiff`, in the namespace
-`TauCeti.SymplecticForm`). Finitely many variations make the universal operator onto only near
-one zero. This file chooses one finite family that works near a whole compact set of zeros.
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space, $`(J, K_s, K_t)` Floer data and
+$`w` a reference map. The Floer cylinders near $`w` are the zeros of the Floer section $`S` around
+$`w` ({name}`TauCeti.SymplecticForm.floerSection`), on a complete space $`X` of increments such as
+$`W^{1,p}(\mathbb{R} \times S^1, V)`. Transversality perturbs $`K_s` by finitely many variations
+$`\delta K_1, \dots, \delta K_N`, with classes $`d_i`, and studies the parametric Floer section
+$`(x, c) \mapsto S_c(x) + \sum_i c_i d_i` ({name}`TauCeti.SymplecticForm.perturbedFloerSection`).
+Its zeros at the weights $`c` in a set $`U` where its derivative, the universal operator, is onto
+are regular for residually many $`c`
+({name (full := TauCeti.SymplecticForm.mem_residual_setOf_forall_surjective_fderiv_floerSection_of_contDiff)}`mem_residual_setOf_forall_surjective_fderiv_floerSection_of_contDiff`,
+in the namespace {name}`TauCeti.SymplecticForm`). Finitely many variations make the universal
+operator onto only near one zero. This file chooses one finite family that works near a whole
+compact set of zeros.
 
-At an increment `x` and the weights `0`, the universal operator is
-`(h, k) ↦ D_x h + ∑ kᵢ (Sᵢ(x) - S(x) + dᵢ)`, where `D_x` is the derivative of `S` at `x` and `Sᵢ`
-is the Floer section of `(J, K_s + δKᵢ, K_t)` around `w`; it is onto exactly when the directions
-`Sᵢ(x) - S(x) + dᵢ` span `Lᵖ` together with the range of `D_x`
-(`TauCeti.SymplecticForm.surjective_fderiv_perturbedFloerSection_iff`). Let `𝒱` be a set of
-admissible variations `δ`, each with a class `d(δ)`, whose Floer sections are `C¹`. The directions
-`S_δ(x) - S(x) + d(δ)` then depend continuously on `x`, and so does `D_x`.
+At an increment $`x` and the weights $`0`, the universal operator is
+$`(h, k) \mapsto D_x h + \sum_i k_i (S_i(x) - S(x) + d_i)`, where $`D_x` is the derivative of $`S`
+at $`x` and $`S_i` is the Floer section of $`(J, K_s + \delta K_i, K_t)` around $`w`; it is onto
+exactly when the directions $`S_i(x) - S(x) + d_i` span $`L^p` together with the range of $`D_x`
+({name}`TauCeti.SymplecticForm.surjective_fderiv_perturbedFloerSection_iff`). Let $`\mathcal{V}` be
+a set of admissible variations $`\delta`, each with a class $`d(\delta)`, whose Floer sections are
+$`C^1`. The directions $`S_{\delta}(x) - S(x) + d(\delta)` then depend continuously on $`x`, and so
+does $`D_x`.
 
-* **One family over a compact set.** Let `Z` be a compact set of increments such that at each
-  `x ∈ Z` finitely many variations in `𝒱` make the universal operator at `(x, 0)` onto. Then one
-  finite family `δK₁, …, δK_N` in `𝒱` makes the universal operator onto at every `(x, c)` near
-  `Z × {0}`
-  (`TauCeti.SymplecticForm.exists_eventually_nhdsSet_surjective_fderiv_perturbedFloerSection`).
-  Near each point of `Z` the family of that point works, since surjectivity between Banach spaces
-  is an open condition; finitely many of these neighbourhoods cover `Z`, and the union of their
-  families works near all of `Z`
-  (`ContinuousLinearMap.exists_finset_eventually_nhdsSet_range_sup_span_eq_top`). This is the case
-  `ρ = 1` of the statement for conformal Floer sections on surfaces with cylindrical ends
-  (`exists_eventually_nhdsSet_surjective_fderiv_perturbedFloerConformalSection`, in the namespace
-  `TauCeti.SymplecticForm`).
-* **Cokernel detection along the cylinders near `w`.** On `W^{1,p}` of the cylinder,
-  `2 < p < ∞`, let `x = (ξ, ξ_s, ξ_t)` be an increment at which `u = w + ξ` is a `C²` map whose
-  linearized Floer operator `D_u` has closed range of finite codimension, as a Fredholm operator
-  does. The derivative of `S` at `x` is `D_u`
-  (`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_floerSobolevOperator`). If `d(δ)` is
-  the class of the change `F(J, K_s + δ, K_t)(w) - F(J, K_s, K_t)(w) = -X_δ(w)` of the Floer
-  operator at `w`, the direction `S_δ(x) - S(x) + d(δ)` of a variation `δ` is `-X_δ(u)`
-  (`TauCeti.SymplecticForm.floerSection_sub_floerSection_add_ae_eq`), the change of the Floer
-  operator at `u`, and finitely many smooth variations of compact support detect the cokernel of
-  `D_u` in this way
-  (`exists_finset_subset_hamiltonianVariations_range_floerSobolevOperator_sup_span_eq_top`, in the
-  namespace `TauCeti.SymplecticForm`). So at `x` finitely many smooth variations of compact
-  support, in any neighbourhood of the graph of `u` over a nonempty open subset of the open strip
-  `ℝ × (0, 1)`, make the universal operator at `(x, 0)` onto
-  (`TauCeti.SymplecticForm.exists_finset_range_fderiv_floerSection_sup_span_eq_top`).
-* **One family of Hamiltonian variations over a compact set.** Hence, if every point of a compact
-  set `Z` of increments is of this kind, one finite family of smooth variations `δKᵢ` of compact
-  support, with `dᵢ` the classes of the changes `F(J, K_s + δKᵢ, K_t)(w) - F(J, K_s, K_t)(w)` of
-  the Floer operator at `w`, makes the universal operator onto near `Z × {0}`
-  (`exists_hamiltonianVariations_eventually_nhdsSet_surjective_fderiv_perturbedFloerSection`, in
-  the namespace `TauCeti.SymplecticForm`). The variations are chosen from the data alone: the
-  hypotheses that the first result asks of the admissible variations hold for smooth variations
+* *One family over a compact set.* Let $`Z` be a compact set of increments such that at each
+  $`x \in Z` finitely many variations in $`\mathcal{V}` make the universal operator at $`(x, 0)`
+  onto. Then one finite family $`\delta K_1, \dots, \delta K_N` in $`\mathcal{V}` makes the
+  universal operator onto at every $`(x, c)` near $`Z \times \{0\}`
+  ({forward}`TauCeti.SymplecticForm.exists_eventually_nhdsSet_surjective_fderiv_perturbedFloerSection`).
+  Near each point of $`Z` the family of that point works, since surjectivity between Banach spaces
+  is an open condition; finitely many of these neighbourhoods cover $`Z`, and the union of their
+  families works near all of $`Z`
+  ({name (scope := "TauCeti.Analysis.Fredholm.Stabilization.Compact")}`ContinuousLinearMap.exists_finset_eventually_nhdsSet_range_sup_span_eq_top`).
+  This is the case $`\rho = 1` of the statement for conformal Floer sections on surfaces with
+  cylindrical ends
+  ({name (full := TauCeti.SymplecticForm.exists_eventually_nhdsSet_surjective_fderiv_perturbedFloerConformalSection)}`exists_eventually_nhdsSet_surjective_fderiv_perturbedFloerConformalSection`,
+  in the namespace {name}`TauCeti.SymplecticForm`).
+* *Cokernel detection along the cylinders near $`w`.* On $`W^{1,p}` of the cylinder,
+  $`2 < p < \infty`, let $`x = (\xi, \xi_s, \xi_t)` be an increment at which $`u = w + \xi` is a
+  $`C^2` map whose linearized Floer operator $`D_u` has closed range of finite codimension, as a
+  Fredholm operator does. The derivative of $`S` at $`x` is $`D_u`
+  ({name}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_floerSobolevOperator`). If
+  $`d(\delta)` is the class of the change
+  $`F(J, K_s + \delta, K_t)(w) - F(J, K_s, K_t)(w) = -X_{\delta}(w)` of the Floer operator at $`w`,
+  the direction $`S_{\delta}(x) - S(x) + d(\delta)` of a variation $`\delta` is $`-X_{\delta}(u)`
+  ({name}`TauCeti.SymplecticForm.floerSection_sub_floerSection_add_ae_eq`), the change of the Floer
+  operator at $`u`, and finitely many smooth variations of compact support detect the cokernel of
+  $`D_u` in this way
+  ({name (full := TauCeti.SymplecticForm.exists_finset_subset_hamiltonianVariations_range_floerSobolevOperator_sup_span_eq_top)}`exists_finset_subset_hamiltonianVariations_range_floerSobolevOperator_sup_span_eq_top`,
+  in the namespace {name}`TauCeti.SymplecticForm`). So at $`x` finitely many smooth variations of
+  compact support, in any neighbourhood of the graph of $`u` over a nonempty open subset of the open
+  strip $`\mathbb{R} \times (0, 1)`, make the universal operator at $`(x, 0)` onto
+  ({forward}`TauCeti.SymplecticForm.exists_finset_range_fderiv_floerSection_sup_span_eq_top`).
+* *One family of Hamiltonian variations over a compact set.* Hence, if every point of a compact set
+  $`Z` of increments is of this kind, one finite family of smooth variations $`\delta K_i` of
+  compact support, with $`d_i` the classes of the changes
+  $`F(J, K_s + \delta K_i, K_t)(w) - F(J, K_s, K_t)(w)` of the Floer operator at $`w`, makes the
+  universal operator onto near $`Z \times \{0\}`
+  ({forward (full := TauCeti.SymplecticForm.exists_hamiltonianVariations_eventually_nhdsSet_surjective_fderiv_perturbedFloerSection)}`exists_hamiltonianVariations_eventually_nhdsSet_surjective_fderiv_perturbedFloerSection`,
+  in the namespace {name}`TauCeti.SymplecticForm`). The variations are chosen from the data alone:
+  the hypotheses that the first result asks of the admissible variations hold for smooth variations
   of compact support.
 
-With `Z` a compact moduli space of Floer cylinders, this neighbourhood is a set `U` meeting the
-surjectivity hypothesis `htotal` of the residual theorem
-(`mem_residual_setOf_forall_surjective_fderiv_floerSection_of_contDiff`, in the namespace
-`TauCeti.SymplecticForm`). Its other hypotheses are not supplied here and remain to be checked:
-`X` second countable, the Floer sections of class `Cⁿ` with `n` above the index of `D_x` at the
-zeros in `U`, `D_x` Fredholm at those zeros, and the bounds on the derivatives of `J` and of the
-zeroth-order terms. Once they hold, for residually many small weights every perturbed cylinder near
-`Z` is regular. The compactness of the moduli space, and the regularity of `u` and the closed
-range of finite codimension of `D_u` at each of its points, are hypotheses.
+With $`Z` a compact moduli space of Floer cylinders, this neighbourhood is a set $`U` meeting the
+surjectivity hypothesis htotal of the residual theorem
+({name (full := TauCeti.SymplecticForm.mem_residual_setOf_forall_surjective_fderiv_floerSection_of_contDiff)}`mem_residual_setOf_forall_surjective_fderiv_floerSection_of_contDiff`,
+in the namespace {name}`TauCeti.SymplecticForm`). Its other hypotheses are not supplied here and
+remain to be checked: $`X` second countable, the Floer sections of class $`C^n` with $`n` above the
+index of $`D_x` at the zeros in $`U`, $`D_x` Fredholm at those zeros, and the bounds on the
+derivatives of $`J` and of the zeroth-order terms. Once they hold, for residually many small weights
+every perturbed cylinder near $`Z` is regular. The compactness of the moduli space, and the
+regularity of $`u` and the closed range of finite codimension of $`D_u` at each of its points, are
+hypotheses.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.exists_eventually_nhdsSet_surjective_fderiv_perturbedFloerSection`: one
-  finite family of variations makes the universal operator onto near a compact set of increments
+* {forward}`TauCeti.SymplecticForm.exists_eventually_nhdsSet_surjective_fderiv_perturbedFloerSection`:
+  one finite family of variations makes the universal operator onto near a compact set of increments
   at which finitely many variations do so pointwise.
-* `TauCeti.SymplecticForm.exists_finset_range_fderiv_floerSection_sup_span_eq_top`: at an
-  increment where `w + ξ` is a `C²` map whose linearized operator has closed range of finite
+* {forward}`TauCeti.SymplecticForm.exists_finset_range_fderiv_floerSection_sup_span_eq_top`: at an
+  increment where $`w + \xi` is a $`C^2` map whose linearized operator has closed range of finite
   codimension, finitely many smooth compactly supported variations make the universal operator
   onto.
-* `exists_hamiltonianVariations_eventually_nhdsSet_surjective_fderiv_perturbedFloerSection`, in
-  the namespace `TauCeti.SymplecticForm`: one finite family of smooth compactly supported
+* {forward (full := TauCeti.SymplecticForm.exists_hamiltonianVariations_eventually_nhdsSet_surjective_fderiv_perturbedFloerSection)}`exists_hamiltonianVariations_eventually_nhdsSet_surjective_fderiv_perturbedFloerSection`,
+  in the namespace {name}`TauCeti.SymplecticForm`: one finite family of smooth compactly supported
   variations makes the universal operator onto near a compact set of such increments.
 
 ## References
 
 * A. Floer, H. Hofer and D. Salamon, *Transversality in elliptic Morse theory for the symplectic
   action*, Duke Math. J. 80 (1995), 251–292.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 3.2 (the universal moduli space and the choice of
   finitely many perturbations over a compact moduli space).
 -/
@@ -118,18 +127,20 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {ω : SymplecticForm V} {e : X →L[ℝ] (ℝ × ℝ →ᵇ V)} {J : ℝ × ℝ → V → V →L[ℝ] V}
   {Ks Kt : ℝ × ℝ → V → ℝ} {w : ℝ × ℝ → V}
 
-/-- **One finite family of variations for a compact set of Floer cylinders.** Let `X` be complete,
-as `W^{1,p}` of the cylinder is, and let the data `(J, K_s, K_t)` satisfy the hypotheses of
-`TauCeti.SymplecticForm.perturbedFloerSection_eq_add_sum`, with a `C¹` Floer section `S` around
-`w`. Let `𝒱` be a set of variations `δ` of `K_s`, each differentiable in the target, with
-zeroth-order term continuous and Lipschitz in the target, a `C¹` Floer section `S_δ` of
-`(J, K_s + δ, K_t)` around `w`, and a class `d(δ)`. Let `Z` be a compact set of increments such
-that at each `x ∈ Z` the range of the derivative of `S` at `x` and the directions
-`S_δ(x) - S(x) + d(δ)` of finitely many `δ ∈ 𝒱` together span `Lᵖ`.
+/-- *One finite family of variations for a compact set of Floer cylinders.* Let {lean}`X` be
+complete, as $`W^{1,p}` of the cylinder is, and let the data $`(J, K_s, K_t)` satisfy the hypotheses
+of {name}`TauCeti.SymplecticForm.perturbedFloerSection_eq_add_sum`, with a $`C^1` Floer section $`S`
+around {lean}`w`. Let {lean}`𝒱` be a set of variations $`\delta` of $`K_s`, each differentiable in
+the target, with zeroth-order term continuous and Lipschitz in the target, a $`C^1` Floer section
+$`S_{\delta}` of $`(J, K_s + \delta, K_t)` around {lean}`w`, and a class $`d(\delta)`. Let {lean}`Z`
+be a compact set of increments such that at each $`x \in Z` the range of the derivative of $`S` at
+$`x` and the directions $`S_{\delta}(x) - S(x) + d(\delta)` of finitely many
+$`\delta \in \mathcal{V}` together span $`L^p`.
 
-Then there are finitely many variations `δK₁, …, δK_N` in `𝒱` such that at every increment and
-weights `(x, c)` near `Z × {0}` the universal operator of the family, the derivative of the
-parametric Floer section `(x, c) ↦ S_c(x) + ∑ cᵢ d(δKᵢ)`, is onto. -/
+Then there are finitely many variations $`\delta K_1, \dots, \delta K_N` in {lean}`𝒱` such that at
+every increment and weights $`(x, c)` near $`Z \times \{0\}` the universal operator of the family,
+the derivative of the parametric Floer section $`(x, c) \mapsto S_c(x) + \sum_i c_i d(\delta K_i)`,
+is onto. -/
 theorem exists_eventually_nhdsSet_surjective_fderiv_perturbedFloerSection [CompleteSpace X]
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hJc : Continuous (uncurry J)) (hGc : Continuous (uncurry (ω.floerZerothOrder J Ks Kt)))
@@ -168,10 +179,10 @@ section Cylinder
 open CylinderSobolev (W1p continuousValue fst_ae_eq_continuousValue)
 open StripSobolev (stripMeasure)
 
-/-- At an increment `x = (ξ, ξ_s, ξ_t)` of `W^{1,p}` of the cylinder, the direction
-`S_δ(x) - S(x) + d` of a jointly `C²` variation `δK` of compact support, with `d` the class of the
-change `F(J, K_s + δK, K_t)(w) - F(J, K_s, K_t)(w)` of the Floer operator at `w`, is the class of
-its change at `u = w + ξ`. -/
+/-- At an increment $`x = (\xi, \xi_s, \xi_t)` of $`W^{1,p}` of the cylinder, the direction
+$`S_{\delta}(x) - S(x) + d` of a jointly $`C^2` variation {lean}`δK` of compact support, with
+{lean}`d` the class of the change $`F(J, K_s + \delta K, K_t)(w) - F(J, K_s, K_t)(w)` of the Floer
+operator at {lean}`w`, is the class of its change at $`u = w + \xi`. -/
 private theorem floerSection_sub_floerSection_add_eq (hp : 2 < p) (hpt : p ≠ ∞)
     {G' : ℝ × ℝ → V → V →L[ℝ] V} (hJc : Continuous (uncurry J))
     (hGc : Continuous (uncurry (ω.floerZerothOrder J Ks Kt)))
@@ -204,26 +215,29 @@ private theorem floerSection_sub_floerSection_add_eq (hp : 2 < p) (hpt : p ≠ �
   filter_upwards [hg] with z hz
   rw [hz, hF]
 
-/-- **Hamiltonian variations detect the cokernel at a regular cylinder near `w`.** Let
-`2 < p < ∞`, let `V` be uniformly convex, and let the Floer data `(J, K_s, K_t)` and the reference
-map `w` satisfy the hypotheses of
-`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_floerSobolevOperator`, with `K_s(z)`
-differentiable. Let `x = (ξ, ξ_s, ξ_t)` be an increment in `W^{1,p}` of the cylinder
-at which `u = w + ξ` has `∂t u = ∂t w + ξ_t` almost everywhere, essentially bounded, and along which
-over the open strip `ℝ × (0, 1)` the map `u` and `J` are `C²`, `J² = -1`, and `K_s`, `K_t` are
-`C³`. Suppose that the linearized Floer operator `D_u` on `W^{1,p}` has closed range of finite
-codimension, as it does when `D_u` is Fredholm. Let `W` be a
-neighbourhood of the graph of `u` over a nonempty open subset `O` of the open strip, and let
-`d(δK)` be the class of the change `F(J, K_s + δK, K_t)(w) - F(J, K_s, K_t)(w)` of the Floer
-operator at `w`, for every smooth variation `δK` of compact support over `O`.
+/-- *Hamiltonian variations detect the cokernel at a regular cylinder near {lean}`w`.* Let
+$`2 < p < \infty`, let {lean}`V` be uniformly convex, and let the Floer data $`(J, K_s, K_t)` and
+the reference map {lean}`w` satisfy the hypotheses of
+{name}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_floerSobolevOperator`, with $`K_s(z)`
+differentiable. Let $`x = (\xi, \xi_s, \xi_t)` be an increment in $`W^{1,p}` of the cylinder at
+which $`u = w + \xi` has $`\partial t u = \partial t w + \xi_t` almost everywhere, essentially
+bounded, and along which over the open strip $`\mathbb{R} \times (0, 1)` the map $`u` and {lean}`J`
+are $`C^2`, $`J^2 = -1`, and $`K_s`, $`K_t` are $`C^3`. Suppose that the linearized Floer operator
+$`D_u` on $`W^{1,p}` has closed range of finite codimension, as it does when $`D_u` is Fredholm. Let
+{lean}`W` be a neighbourhood of the graph of $`u` over a nonempty open subset {lean}`O` of the open
+strip, and let $`d(\delta K)` be the class of the change
+$`F(J, K_s + \delta K, K_t)(w) - F(J, K_s, K_t)(w)` of the Floer operator at {lean}`w`, for every
+smooth variation $`\delta K` of compact support over {lean}`O`.
 
-Then finitely many smooth variations `δK` of `K_s`, of compact support in `W` over `O`, make the
-derivative at `x` of the Floer section `S` around `w` onto together with their directions
-`S_δ(x) - S(x) + d(δK)`, where `S_δ` is the Floer section of `(J, K_s + δK, K_t)` around `w`. The
-derivative at `x` is `D_u`, and these directions are the changes `-X_{δK}(u)` of the Floer operator
-at `u`, so this is the detection of the cokernel of `D_u` by Hamiltonian variations along `u`
-(`exists_finset_subset_hamiltonianVariations_range_floerSobolevOperator_sup_span_eq_top`, in the
-namespace `TauCeti.SymplecticForm`), read in the universal operator of the variations around `w`. -/
+Then finitely many smooth variations $`\delta K` of $`K_s`, of compact support in {lean}`W` over
+{lean}`O`, make the derivative at {lean}`x` of the Floer section $`S` around {lean}`w` onto together
+with their directions $`S_{\delta}(x) - S(x) + d(\delta K)`, where $`S_{\delta}` is the Floer
+section of $`(J, K_s + \delta K, K_t)` around {lean}`w`. The derivative at {lean}`x` is $`D_u`, and
+these directions are the changes $`-X_{\delta K}(u)` of the Floer operator at $`u`, so this is the
+detection of the cokernel of $`D_u` by Hamiltonian variations along $`u`
+({name}`exists_finset_subset_hamiltonianVariations_range_floerSobolevOperator_sup_span_eq_top`, in
+the namespace {name}`TauCeti.SymplecticForm`), read in the universal operator of the variations
+around {lean}`w`. -/
 theorem exists_finset_range_fderiv_floerSection_sup_span_eq_top [UniformConvexSpace V]
     (hp : 2 < p) (hpt : p ≠ ∞) {J' : ℝ × ℝ → V → V →L[ℝ] V →L[ℝ] V}
     {G' : ℝ × ℝ → V → V →L[ℝ] V}
@@ -304,24 +318,27 @@ theorem exists_finset_range_fderiv_floerSection_sup_span_eq_top [UniformConvexSp
     refine sup_le_sup_left (Submodule.span_le.2 fun g hg ↦ Submodule.subset_span ?_) _
     exact ⟨δK ⟨g, hg⟩, Finset.mem_image_of_mem _ (Finset.mem_attach _ _), hdir _⟩
 
-/-- **One finite family of Hamiltonian variations for a compact set of Floer cylinders.** Let
-`2 < p < ∞`, let `V` be uniformly convex, and let the Floer data `(J, K_s, K_t)` and the reference
-map `w` satisfy the hypotheses of `TauCeti.SymplecticForm.contDiff_floerSection`, with `K_s(z)`
-differentiable. Let `Z` be a compact set of increments in `W^{1,p}` of the cylinder, such as a
-compact moduli space of Floer cylinders near `w`, at each point `x = (ξ, ξ_s, ξ_t)` of which the
-map `u = w + ξ` satisfies the hypotheses of
-`TauCeti.SymplecticForm.exists_finset_range_fderiv_floerSection_sup_span_eq_top`: the Hamiltonian
-vector fields are differentiable along `u`, `∂t u = ∂t w + ξ_t` almost everywhere and is
-essentially bounded, over the open strip `ℝ × (0, 1)` the map `u` and `J` are `C²` along `u` with
-`J² = -1` and `K_s`, `K_t` are `C³` along `u`, and the linearized Floer operator `D_u` on `W^{1,p}`
-has closed range of finite codimension, as it does when `D_u` is Fredholm. Let `W` be a
-neighbourhood of the graphs of all these maps `u` over a nonempty open subset `O` of the open
-strip.
+/-- *One finite family of Hamiltonian variations for a compact set of Floer cylinders.* Let
+$`2 < p < \infty`, let {lean}`V` be uniformly convex, and let the Floer data $`(J, K_s, K_t)` and
+the reference map {lean}`w` satisfy the hypotheses of
+{name}`TauCeti.SymplecticForm.contDiff_floerSection`, with $`K_s(z)` differentiable. Let {lean}`Z`
+be a compact set of increments in $`W^{1,p}` of the cylinder, such as a compact moduli space of
+Floer cylinders near {lean}`w`, at each point $`x = (\xi, \xi_s, \xi_t)` of which the map
+$`u = w + \xi` satisfies the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_finset_range_fderiv_floerSection_sup_span_eq_top`: the
+Hamiltonian vector fields are differentiable along $`u`, $`\partial t u = \partial t w + \xi_t`
+almost everywhere and is essentially bounded, over the open strip $`\mathbb{R} \times (0, 1)` the
+map $`u` and {lean}`J` are $`C^2` along $`u` with $`J^2 = -1` and $`K_s`, $`K_t` are $`C^3` along
+$`u`, and the linearized Floer operator $`D_u` on $`W^{1,p}` has closed range of finite codimension,
+as it does when $`D_u` is Fredholm. Let {lean}`W` be a neighbourhood of the graphs of all these maps
+$`u` over a nonempty open subset {lean}`O` of the open strip.
 
-Then there are finitely many smooth variations `δKᵢ` of `K_s`, of compact support in `W`, with
-classes `dᵢ` of the changes `F(J, K_s + δKᵢ, K_t)(w) - F(J, K_s, K_t)(w)` of the Floer operator,
-such that at every increment and weights `(x, c)` near `Z × {0}` the universal operator of the
-family, the derivative of the parametric Floer section `(x, c) ↦ S_c(x) + ∑ cᵢ dᵢ`, is onto. -/
+Then there are finitely many smooth variations $`\delta K_i` of $`K_s`, of compact support in
+{lean}`W`, with classes $`d_i` of the changes $`F(J, K_s + \delta K_i, K_t)(w) - F(J, K_s, K_t)(w)`
+of the Floer operator, such that at every increment and weights $`(x, c)` near $`Z \times \{0\}` the
+universal operator of the family, the derivative of the parametric Floer section
+$`(x, c) \mapsto S_c(x) + \sum_i c_i d_i`, is onto.
+-/
 theorem exists_hamiltonianVariations_eventually_nhdsSet_surjective_fderiv_perturbedFloerSection
     [UniformConvexSpace V] (hp : 2 < p) (hpt : p ≠ ∞) {J' : ℝ × ℝ → V → V →L[ℝ] V →L[ℝ] V}
     {G' : ℝ × ℝ → V → V →L[ℝ] V}

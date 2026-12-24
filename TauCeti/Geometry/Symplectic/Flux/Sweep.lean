@@ -11,71 +11,80 @@ public import TauCeti.Geometry.Manifold.DeRham.Period
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Homotopy
 public import TauCeti.Geometry.Manifold.DeRham.HomologyPeriod
 import TauCeti.Geometry.Manifold.Instances.Icc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flux pairs with a cycle as the area of the cylinder it sweeps
 
-Let `σ` be a two-form on a manifold `M` and let `φ_t`, `t ∈ [0, 1]`, be a smooth diffeotopy of
-`M`, with flux form `Flux φ = ∫₀¹ φ_t^* (ι_{X_t} σ) dt` (`TauCeti.Diffeotopy.fluxForm`). A curve
-`γ : [a, b] → M` sweeps out the two-chain
+Let $`\sigma` be a two-form on a manifold $`M` and let $`\varphi_t`, $`t \in [0, 1]`, be a smooth
+diffeotopy of $`M`, with flux form
+$`\operatorname{Flux}(\varphi) = \int_0^1 \varphi_t^* (\iota_{X_t} \sigma)\, dt`
+({name}`TauCeti.Diffeotopy.fluxForm`). A curve $`\gamma : [a, b] \to M` sweeps out the two-chain
 
-`(t, s) ↦ φ_t (γ s)`,  `(t, s) ∈ [0, 1] × [a, b]`,
+$`(t, s) \mapsto \varphi_t(\gamma(s))`,  $`(t, s) \in [0, 1] \times [a, b]`,
 
-under the motion. This file proves that the line integral of the flux form along `γ` is the
-integral of `σ` over this swept chain, oriented by `dt` followed by the orientation of `γ`
-(`TauCeti.Diffeotopy.pathIntegral_fluxForm`):
+under the motion. This file proves that the line integral of the flux form along $`\gamma` is the
+integral of $`\sigma` over this swept chain, oriented by $`dt` followed by the orientation of
+$`\gamma` ({forward}`TauCeti.Diffeotopy.pathIntegral_fluxForm`):
 
-`∫_γ Flux φ = ∫_a^b ∫₀¹ σ(∂ₜ φ_t (γ s), ∂_s φ_t (γ s)) dt ds`.
+$`\int_\gamma \operatorname{Flux}(\varphi) = \int_a^b \int_0^1 \sigma(\partial_t \varphi_t(\gamma(s)), \partial_s \varphi_t(\gamma(s)))\, dt\, ds`.
 
-In the convention of `TauCeti.rectangleIntegral`, which orders the coordinates `(s, t)`, the right
-side is minus the integral over `(s, t) ↦ φ_t (γ s)`. No closedness of `σ` and no symplectic
-condition on the diffeotopy is used, and `M` need not be compact.
+In the convention of {name}`TauCeti.rectangleIntegral`, which orders the coordinates $`(s, t)`, the
+right side is minus the integral over $`(s, t) \mapsto \varphi_t(\gamma(s))`. No closedness of
+$`\sigma` and no symplectic condition on the diffeotopy is used, and $`M` need not be compact.
 
-For a closed `σ` preserved by the final map `φ₁`, the flux form is closed and its periods are
-defined on `H₁(M; ℤ)` (`TauCeti.homologyPeriodHom`). The period of the flux form on the class of a
-`C¹` loop is then the `σ`-area of the cylinder swept by the loop
-(`TauCeti.Diffeotopy.homologyPeriodHom_fluxForm_loopClass`). This is the pairing of the flux
-`Flux(φ) ∈ H¹_dR(M)` with integral one-cycles: when `φ` is a loop of symplectomorphisms the swept
-cylinder closes up to a torus, and its area computes the flux pairing.
+For a closed $`\sigma` preserved by the final map $`\varphi_1`, the flux form is closed and its
+periods are defined on $`H_1(M; \mathbb{Z})` ({name}`TauCeti.homologyPeriodHom`). The period of the
+flux form on the class of a $`C^1` loop is then the $`\sigma`-area of the cylinder swept by the loop
+({forward}`TauCeti.Diffeotopy.homologyPeriodHom_fluxForm_loopClass`). This is the pairing of the
+flux $`\operatorname{Flux}(\varphi) \in H^1_{dR}(M)` with integral one-cycles: when $`\varphi` is a
+loop of symplectomorphisms the swept cylinder closes up to a torus, and its area computes the flux
+pairing.
 
-The swept chain is also packaged as a map `TauCeti.Diffeotopy.sweep`, `(t, s) ↦ φ_t (γ s)` with
-the time clamped to `[0, 1]`, so that its coordinates come in the order `(t, s)` of the chain's
-orientation. In that order, the line integral of the flux form along a `C¹` curve is the rectangle
-integral of `σ` over `sweep` itself, with no sign
-(`TauCeti.Diffeotopy.pathIntegral_fluxForm_eq_rectangleIntegral`). The swept map is not
+The swept chain is also packaged as a map {forward}`TauCeti.Diffeotopy.sweep`,
+$`(t, s) \mapsto \varphi_t(\gamma(s))` with the time clamped to $`[0, 1]`, so that its coordinates
+come in the order $`(t, s)` of the chain's orientation. In that order, the line integral of the flux
+form along a $`C^1` curve is the rectangle integral of $`\sigma` over
+{forward (full := TauCeti.Diffeotopy.sweep)}`sweep` itself, with no sign
+({forward}`TauCeti.Diffeotopy.pathIntegral_fluxForm_eq_rectangleIntegral`). The swept map is not
 differentiable across the time ends, where the time is clamped, so this comparison uses its
-derivatives within the strip `[0, 1] × ℝ`, which extend the partial derivatives continuously up to
-the ends. Consequently the period of the flux class `TauCeti.Diffeotopy.flux` on a `C¹` loop is the
-swept area (`TauCeti.Diffeotopy.period_flux_ofMul_eq_rectangleIntegral`), and a Hamiltonian isotopy
-sweeps zero area along every `C¹` loop
-(`TauCeti.Diffeotopy.IsHamiltonian.rectangleIntegral_sweep_eq_zero`).
+derivatives within the strip $`[0, 1] \times \mathbb{R}`, which extend the partial derivatives
+continuously up to the ends. Consequently the period of the flux class
+{name}`TauCeti.Diffeotopy.flux` on a $`C^1` loop is the swept area
+({forward}`TauCeti.Diffeotopy.period_flux_ofMul_eq_rectangleIntegral`), and a Hamiltonian isotopy
+sweeps zero area along every $`C^1` loop
+({forward}`TauCeti.Diffeotopy.IsHamiltonian.rectangleIntegral_sweep_eq_zero`).
 
 The general statement behind this is the line integral of a homotopy operator
-(`TauCeti.pathIntegral_homotopyOperator`): the flux form is the homotopy operator of the pullback
-of `σ` along the motion `(x, t) ↦ φ_t x`.
+({name}`TauCeti.pathIntegral_homotopyOperator`): the flux form is the homotopy operator of the
+pullback of $`\sigma` along the motion $`(x, t) \mapsto \varphi_t x`.
 
 ## Main definitions
 
-* `TauCeti.Diffeotopy.sweep`: the map `(t, s) ↦ φ_t (γ s)` sweeping a curve along a diffeotopy.
+* {forward}`TauCeti.Diffeotopy.sweep`: the map $`(t, s) \mapsto \varphi_t(\gamma(s))` sweeping a
+  curve along a diffeotopy.
 
 ## Main results
 
-* `TauCeti.Diffeotopy.pathIntegral_fluxForm`: the line integral of the flux form along a curve is
-  the integral of `σ` over the swept chain.
-* `TauCeti.Diffeotopy.homologyPeriodHom_fluxForm_loopClass`: the period of the flux form on the
-  class of a loop is the `σ`-area of the swept cylinder.
-* `TauCeti.Diffeotopy.pathIntegral_fluxForm_eq_rectangleIntegral`: the line integral of the flux
-  form along a `C¹` curve is the integral of the form over `TauCeti.Diffeotopy.sweep`.
-* `TauCeti.Diffeotopy.period_flux_ofMul_eq_rectangleIntegral`: the period of the flux on the class
-  of a `C¹` loop is the area swept by the loop.
-* `TauCeti.Diffeotopy.IsHamiltonian.rectangleIntegral_sweep_eq_zero`: a Hamiltonian isotopy sweeps
-  zero area along every `C¹` loop.
+* {forward}`TauCeti.Diffeotopy.pathIntegral_fluxForm`: the line integral of the flux form along a
+  curve is the integral of $`\sigma` over the swept chain.
+* {forward}`TauCeti.Diffeotopy.homologyPeriodHom_fluxForm_loopClass`: the period of the flux form on
+  the class of a loop is the $`\sigma`-area of the swept cylinder.
+* {forward}`TauCeti.Diffeotopy.pathIntegral_fluxForm_eq_rectangleIntegral`: the line integral of the
+  flux form along a $`C^1` curve is the integral of the form over
+  {forward}`TauCeti.Diffeotopy.sweep`.
+* {forward}`TauCeti.Diffeotopy.period_flux_ofMul_eq_rectangleIntegral`: the period of the flux on
+  the class of a $`C^1` loop is the area swept by the loop.
+* {forward}`TauCeti.Diffeotopy.IsHamiltonian.rectangleIntegral_sweep_eq_zero`: a Hamiltonian isotopy
+  sweeps zero area along every $`C^1` loop.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 10.2 (the flux homomorphism and its pairing with loops).
-* Augustin Banyaga, *The Structure of Classical Diffeomorphism Groups*, Kluwer, 1997,
+* Augustin Banyaga, _The Structure of Classical Diffeomorphism Groups_, Kluwer, 1997,
   Chapter 3.
 -/
 
@@ -96,11 +105,12 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {J : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold J ∞ M] (Φ : Diffeotopy J ∞ M)
 
-/-- **The flux form along a curve is the area of the swept chain.** For a smooth diffeotopy `φ_t`
-and a two-form `σ`, the line integral of the flux form along a curve `γ` differentiable on
-`[a, b]` is the integral of `σ` over the chain `(t, s) ↦ φ_t (γ s)` swept by `γ` under the
-motion, oriented by `dt` followed by `ds`. Since `TauCeti.rectangleIntegral` orders the
-coordinates `(s, t)`, this is minus the integral over `(s, t) ↦ φ_t (γ s)`. -/
+/-- *The flux form along a curve is the area of the swept chain.* For a smooth diffeotopy
+$`\varphi_t` and a two-form {lean}`σ`, the line integral of the flux form along a curve {lean}`γ`
+differentiable on $`[a, b]` is the integral of {lean}`σ` over the chain
+$`(t, s) \mapsto \varphi_t(\gamma(s))` swept by {lean}`γ` under the motion, oriented by $`dt`
+followed by $`ds`. Since {name}`TauCeti.rectangleIntegral` orders the coordinates $`(s, t)`, this is
+minus the integral over $`(s, t) \mapsto \varphi_t(\gamma(s))`. -/
 theorem pathIntegral_fluxForm (σ : SmoothForm J M ℝ 2) {γ : ℝ → M} {a b : ℝ}
     (hγ : ∀ s ∈ [[a, b]], MDifferentiableAt 𝓘(ℝ) J γ s) :
     pathIntegral (Φ.fluxForm σ).val γ a b =
@@ -124,11 +134,12 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace H] {J : ModelWithCorners ℝ E H} {M : Type} [TopologicalSpace M]
   [ChartedSpace H M] [T2Space M] [IsManifold J ∞ M] (Φ : Diffeotopy J ∞ M)
 
-/-- **The flux pairs with a loop as the area of the swept cylinder.** Let `σ` be a closed
-two-form preserved by the final map of a smooth diffeotopy `φ_t`, so that the flux form is closed.
-For a `C¹` loop `c`, read on `[0, 1]` as the loop `γ` in `M`, the period of the flux form on the
-class of `γ` in `H₁(M; ℤ)` is the integral of `σ` over the cylinder `(t, s) ↦ φ_t (c s)` swept by
-the loop, oriented by `dt` followed by `ds`. -/
+/-- *The flux pairs with a loop as the area of the swept cylinder.* Let {lean}`σ` be a closed
+two-form preserved by the final map of a smooth diffeotopy $`\varphi_t`, so that the flux form is
+closed. For a $`C^1` loop {lean}`c`, read on $`[0, 1]` as the loop {lean}`γ` in {lean}`M`, the
+period of the flux form on the class of {lean}`γ` in $`H_1(M; \mathbb{Z})` is the integral of
+{lean}`σ` over the cylinder $`(t, s) \mapsto \varphi_t(c(s))` swept by the loop, oriented by $`dt`
+followed by $`ds`. -/
 theorem homologyPeriodHom_fluxForm_loopClass (σ : closedForms J M 2)
     (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer σ.val) {c : ℝ → M}
     (hc : ContMDiff 𝓘(ℝ) J 1 c) {x : M} {γ : Path x x} (hγ : ∀ t : unitInterval, γ t = c t) :
@@ -158,13 +169,14 @@ section Sweep
 
 variable {n : WithTop ℕ∞} (Φ : Diffeotopy J n M)
 
-/-- The map `(t, s) ↦ φ_t (γ s)` sweeping the curve `γ` along the diffeotopy `φ`, with the time `t`
-clamped to `[0, 1]`. On the rectangle `[0, 1] × [a, b]` it is the two-chain swept out by the arc of
-`γ` over `[a, b]` during the isotopy, oriented by the time followed by the curve parameter. -/
+/-- The map $`(t, s) \mapsto \varphi_t(\gamma(s))` sweeping the curve {lean}`γ` along the diffeotopy
+$`\varphi`, with the time $`t` clamped to $`[0, 1]`. On the rectangle $`[0, 1] \times [a, b]` it is
+the two-chain swept out by the arc of {lean}`γ` over $`[a, b]` during the isotopy, oriented by the
+time followed by the curve parameter. -/
 def sweep (γ : ℝ → M) (z : ℝ × ℝ) : M :=
   Φ.cylinderMap (γ z.2, projIcc 0 1 zero_le_one z.1)
 
-/-- The swept map sends `(t, s)` to `φ_t (γ s)`, with `t` clamped to `[0, 1]`. -/
+/-- The swept map sends $`(t, s)` to $`\varphi_t(\gamma(s))`, with $`t` clamped to $`[0, 1]`. -/
 @[simp]
 theorem sweep_apply (γ : ℝ → M) (z : ℝ × ℝ) :
     Φ.sweep γ z = Φ (projIcc 0 1 zero_le_one z.1, γ z.2) :=
@@ -178,8 +190,8 @@ theorem sweep_zero (γ : ℝ → M) (s : ℝ) : Φ.sweep γ (0, s) = γ s := by
 theorem sweep_one (γ : ℝ → M) (s : ℝ) : Φ.sweep γ (1, s) = Φ.final (γ s) := by
   rw [sweep_apply, projIcc_right, Set.Icc.mk_one, Φ.final_apply]
 
-/-- The swept map along a `C^m` curve, for a `C^n` diffeotopy with `m ≤ n`, is `C^m` on the strip
-`[0, 1] × ℝ`. -/
+/-- The swept map along a $`C^m` curve, for a $`C^n` diffeotopy with $`m \le n`, is $`C^m` on the
+strip $`[0, 1] \times \mathbb{R}`. -/
 theorem contMDiffOn_sweep {m : WithTop ℕ∞} (hm : m ≤ n) {γ : ℝ → M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) J m γ) :
     ContMDiffOn 𝓘(ℝ, ℝ × ℝ) J m (Φ.sweep γ) (Icc 0 1 ×ˢ univ) := by
@@ -195,14 +207,16 @@ end Sweep
 
 variable (Φ : Diffeotopy J ∞ M)
 
-/-- The strip `[0, 1] × ℝ` has unique derivatives. -/
+/-- The strip $`[0, 1] \times \mathbb{R}` has unique derivatives. -/
 private theorem uniqueMDiffOn_strip :
     UniqueMDiffOn 𝓘(ℝ, ℝ × ℝ) (Icc (0 : ℝ) 1 ×ˢ (univ : Set ℝ)) :=
   ((uniqueDiffOn_Icc zero_lt_one).prod uniqueDiffOn_univ).uniqueMDiffOn
 
-/-- On the strip `[0, 1] × ℝ`, the derivative within the strip of the swept map at `(t, s)` sends
-`(a, b)` to the derivative of the motion `(x, t) ↦ φ_t x` at `(γ s, t)` applied to
-`(b γ'(s), a ∂ₜ)`: the chain rule for `sweep = cylinderMap ∘ (γ ∘ snd, projIcc ∘ fst)`. -/
+/-- On the strip $`[0, 1] \times \mathbb{R}`, the derivative within the strip of the swept map at
+$`(t, s)` sends $`(a, b)` to the derivative of the motion $`(x, t) \mapsto \varphi_t x` at
+$`(\gamma s, t)` applied to $`(b\, \gamma'(s), a\, \partial_t)`: the chain rule for
+$`\operatorname{sweep} = \operatorname{cylinderMap} \circ (\gamma \circ \operatorname{snd}, \operatorname{projIcc} \circ \operatorname{fst})`.
+-/
 private theorem hasMFDerivWithinAt_sweep {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) J 1 γ)
     {z : ℝ × ℝ} (hz : z.1 ∈ Icc (0 : ℝ) 1) :
     HasMFDerivWithinAt 𝓘(ℝ, ℝ × ℝ) J (Φ.sweep γ) (Icc 0 1 ×ˢ univ) z
@@ -223,9 +237,9 @@ private theorem hasMFDerivWithinAt_sweep {γ : ℝ → M} (hγ : ContMDiff 𝓘(
     (Φ.contMDiff_cylinderMap _).mdifferentiableAt (by simp)
   exact hcyl.hasMFDerivAt.comp_hasMFDerivWithinAt z (hγz.hasMFDerivWithinAt.prodMk hproj)
 
-/-- On the strip `[0, 1] × ℝ`, the derivative within the strip of the swept map at `(t, s)` sends
-`v` to the derivative of the motion `(x, t) ↦ φ_t x` at `(γ s, t)` applied to
-`(dγ v.2, d(projIcc) v.1)`. -/
+/-- On the strip $`[0, 1] \times \mathbb{R}`, the derivative within the strip of the swept map at
+$`(t, s)` sends {lean}`v` to the derivative of the motion $`(x, t) \mapsto \varphi_t x` at
+$`(\gamma s, t)` applied to $`(d\gamma(v_2), d(\operatorname{projIcc})(v_1))`. -/
 private theorem mfderivWithin_sweep_apply {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) J 1 γ)
     {z : ℝ × ℝ} (hz : z.1 ∈ Icc (0 : ℝ) 1) (v : ℝ × ℝ) :
     mfderivWithin 𝓘(ℝ, ℝ × ℝ) J (Φ.sweep γ) (Icc 0 1 ×ˢ univ) z v =
@@ -238,8 +252,8 @@ private theorem mfderivWithin_sweep_apply {γ : ℝ → M} (hγ : ContMDiff 𝓘
   -- synonym of `ℝ`, so the composite only typechecks up to unfolding that synonym.
   rfl
 
-/-- On the strip `[0, 1] × ℝ`, the time derivative of the swept map at `(t, s)` is the time
-derivative `∂ₜ φ_t (γ s)` of the motion. -/
+/-- On the strip $`[0, 1] \times \mathbb{R}`, the time derivative of the swept map at $`(t, s)` is
+the time derivative $`\partial_t \varphi_t(\gamma(s))` of the motion. -/
 private theorem mfderivWithin_sweep_fst {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) J 1 γ)
     {z : ℝ × ℝ} (hz : z.1 ∈ Icc (0 : ℝ) 1) :
     mfderivWithin 𝓘(ℝ, ℝ × ℝ) J (Φ.sweep γ) (Icc 0 1 ×ˢ univ) z (1, 0) =
@@ -249,8 +263,8 @@ private theorem mfderivWithin_sweep_fst {γ : ℝ → M} (hγ : ContMDiff 𝓘(�
     congrArg (mfderiv (J.prod (𝓡∂ 1)) J Φ.cylinderMap (γ z.2, projIcc 0 1 zero_le_one z.1))
       (congrArg₂ Prod.mk (map_zero _) (mfderivWithin_projIcc_one hz))
 
-/-- On the strip `[0, 1] × ℝ`, the derivative of the swept map along the curve at `(t, s)` is the
-image `dφ_t (γ' s)` of the velocity of the curve. -/
+/-- On the strip $`[0, 1] \times \mathbb{R}`, the derivative of the swept map along the curve at
+$`(t, s)` is the image $`d\varphi_t(\gamma'(s))` of the velocity of the curve. -/
 private theorem mfderivWithin_sweep_snd {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) J 1 γ)
     {z : ℝ × ℝ} (hz : z.1 ∈ Icc (0 : ℝ) 1) :
     mfderivWithin 𝓘(ℝ, ℝ × ℝ) J (Φ.sweep γ) (Icc 0 1 ×ˢ univ) z (0, 1) =
@@ -262,8 +276,9 @@ private theorem mfderivWithin_sweep_snd {γ : ℝ → M} (hγ : ContMDiff 𝓘(�
 
 variable [IsManifold J ∞ M]
 
-/-- The pullback of `σ` along the swept map, taken with the derivatives within the strip
-`[0, 1] × ℝ`, evaluated on the coordinate vectors `∂ₜ, ∂ₛ`, is continuous on the strip. -/
+/-- The pullback of {lean}`σ` along the swept map, taken with the derivatives within the strip
+$`[0, 1] \times \mathbb{R}`, evaluated on the coordinate vectors $`\partial_t, \partial_s`, is
+continuous on the strip. -/
 private theorem continuousOn_sweep_integrand (σ : SmoothForm J M ℝ 2) {γ : ℝ → M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) J 1 γ) :
     ContinuousOn (fun z ↦ mpullbackWithin 𝓘(ℝ, ℝ × ℝ) J (Φ.sweep γ)
@@ -284,10 +299,11 @@ private theorem continuousOn_sweep_integrand (σ : SmoothForm J M ℝ 2) {γ : �
 
 /-! ### The flux form along a curve -/
 
-/-- **The flux form integrates along a curve to the area it sweeps.** For a `C¹` curve `γ`, the
-line integral of the flux form `∫₀¹ φ_t^* (ι_{X_t} σ) dt` along `γ` from `a` to `b` is the integral
-of `σ` over the two-chain `(t, s) ↦ φ_t (γ s)` on `[0, 1] × [a, b]`, oriented by the time followed
-by the curve parameter. -/
+/-- *The flux form integrates along a curve to the area it sweeps.* For a $`C^1` curve {lean}`γ`,
+the line integral of the flux form $`\int_0^1 \varphi_t^* (\iota_{X_t} \sigma)\, dt` along {lean}`γ`
+from {lean}`a` to {lean}`b` is the integral of {lean}`σ` over the two-chain
+$`(t, s) \mapsto \varphi_t(\gamma(s))` on $`[0, 1] \times [a, b]`, oriented by the time followed by
+the curve parameter. -/
 theorem pathIntegral_fluxForm_eq_rectangleIntegral (σ : SmoothForm J M ℝ 2) {γ : ℝ → M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) J 1 γ) (a b : ℝ) :
     pathIntegral (Φ.fluxForm σ).val γ a b = rectangleIntegral σ.val (Φ.sweep γ) (0, a) (1, b) := by
@@ -342,10 +358,11 @@ theorem pathIntegral_fluxForm_eq_rectangleIntegral (σ : SmoothForm J M ℝ 2) {
 
 /-! ### Periods of the flux -/
 
-/-- **The flux on a loop is the swept area.** Let `σ` be a closed two-form preserved by the final
-diffeomorphism of `φ`. The period of the flux of `φ` on the class of a `C¹` loop `c` at `x`,
-parametrized by `[0, 1]`, is the integral of `σ` over the cylinder `(t, s) ↦ φ_t (c s)`,
-`(t, s) ∈ [0, 1] × [0, 1]`, swept out by the loop during the isotopy. -/
+/-- *The flux on a loop is the swept area.* Let {lean}`σ` be a closed two-form preserved by the
+final diffeomorphism of $`\varphi`. The period of the flux of $`\varphi` on the class of a $`C^1`
+loop {lean}`c` at {lean}`x`, parametrized by $`[0, 1]`, is the integral of {lean}`σ` over the
+cylinder $`(t, s) \mapsto \varphi_t(c(s))`, $`(t, s) \in [0, 1] \times [0, 1]`, swept out by the
+loop during the isotopy. -/
 theorem period_flux_ofMul_eq_rectangleIntegral [FiniteDimensional ℝ E] [T2Space M]
     (σ : closedForms J M 2) (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer σ.val) {c : ℝ → M}
     (hc : ContMDiff 𝓘(ℝ, ℝ) J 1 c) {x : M} {γ : Path x x} (hγ : ∀ t : unitInterval, γ t = c t) :
@@ -357,9 +374,9 @@ theorem period_flux_ofMul_eq_rectangleIntegral [FiniteDimensional ℝ E] [T2Spac
     ((Φ.fluxForm σ.val).isSmoothForm.of_le (by simp)) ((mem_closedForms J _).mp hcl) hc hγ,
     pathIntegral_fluxForm_eq_rectangleIntegral Φ σ.val hc]
 
-/-- **Hamiltonian isotopies sweep zero area along loops.** If `φ` is a Hamiltonian isotopy for
-`σ`, then for every `C¹` curve `c` with `c a = c b`, the integral of `σ` over the two-chain
-`(t, s) ↦ φ_t (c s)` on `[0, 1] × [a, b]` vanishes. -/
+/-- *Hamiltonian isotopies sweep zero area along loops.* If $`\varphi` is a Hamiltonian isotopy for
+{lean}`σ`, then for every $`C^1` curve {lean}`c` with {lean}`c a = c b`, the integral of {lean}`σ`
+over the two-chain $`(t, s) \mapsto \varphi_t(c(s))` on $`[0, 1] \times [a, b]` vanishes. -/
 theorem IsHamiltonian.rectangleIntegral_sweep_eq_zero {σ : SmoothForm J M ℝ 2}
     (hΦ : Φ.IsHamiltonian σ) {c : ℝ → M} (hc : ContMDiff 𝓘(ℝ, ℝ) J 1 c) {a b : ℝ}
     (hab : c a = c b) : rectangleIntegral σ.val (Φ.sweep c) (0, a) (1, b) = 0 := by

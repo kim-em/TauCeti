@@ -8,49 +8,57 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Sphere
 import TauCeti.Analysis.Calculus.BumpFunction.LogarithmicCutoff
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel and the index of the linearized operator of constant data on the Riemann sphere
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space and `J₀` an `ω`-compatible complex
-structure. On the Riemann sphere, read in the coordinate `w ∈ ℂ ≅ ℝ × ℝ`, the linearized Floer
-operator of the constant data `J₀` and the zero perturbation is the Cauchy–Riemann operator
-`∂s + J₀ ∂t`, along every map `u`. Its realization `D_u : W^{1,2} → L²` on the Sobolev space of the
-round metric (`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the weight
-`ρ(w) = (1 + |w|²)⁻²`, `TauCeti.Floer.sphereWeight`) is Fredholm along smooth maps
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_sphereWeight_of_eq_base`). This
-file identifies its kernel along every map: it consists of the constant sections, so it has
-dimension `dim V` (`TauCeti.SymplecticForm.ker_floerConformalSobolevOperator_sphereWeight_const`,
-`TauCeti.SymplecticForm.finrank_ker_floerConformalSobolevOperator_sphereWeight_const`). This is
-the kernel predicted by Riemann–Roch for the trivial bundle `S² × V`, whose holomorphic sections
-are the constants. The operator is onto
-(`TauCeti.SymplecticForm.range_floerConformalSobolevOperator_sphereWeight_const`), so its index is
-`dim V` (`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_sphereWeight_const`). Since
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space and $`J_0` an
+$`\omega`-compatible complex structure. On the Riemann sphere, read in the coordinate
+$`w \in \mathbb{C} \cong \mathbb{R} \times \mathbb{R}`, the linearized Floer operator of the
+constant data $`J_0` and the zero perturbation is the Cauchy–Riemann operator
+$`\partial s + J_0 \partial t`, along every map $`u`. Its realization $`D_u : W^{1,2} \to L^2` on
+the Sobolev space of the round metric ({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator`
+for the weight $`\rho(w) = (1 + |w|^2)^{-2}`, {name}`TauCeti.Floer.sphereWeight`) is Fredholm along
+smooth maps
+({name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_sphereWeight_of_eq_base`).
+This file identifies its kernel along every map: it consists of the constant sections, so it has
+dimension $`\dim V`
+({forward}`TauCeti.SymplecticForm.ker_floerConformalSobolevOperator_sphereWeight_const`,
+{forward}`TauCeti.SymplecticForm.finrank_ker_floerConformalSobolevOperator_sphereWeight_const`).
+This is the kernel predicted by Riemann–Roch for the trivial bundle $`S^2 \times V`, whose
+holomorphic sections are the constants. The operator is onto
+({name}`TauCeti.SymplecticForm.range_floerConformalSobolevOperator_sphereWeight_const`), so its
+index is $`\dim V`
+({forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_sphereWeight_const`). Since
 the index on the sphere does not depend on the data
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_sphereWeight_eq_const`), the same
+({name}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_sphereWeight_eq_const`), the same
 holds for all data that are the constant data near the point at infinity
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_sphereWeight_eq_finrank`).
+({forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_sphereWeight_eq_finrank`).
 
-* **The constants lie in `W^{1,2}` of the sphere.** The sphere has finite area
-  (`TauCeti.Floer.integrable_sphereWeight`), so the jet `(√ρ v, 0, 0)` of a constant `v` is square
-  integrable. A point has capacity zero in the plane: there are cutoffs `χ_n`, equal to `1` on
-  discs exhausting the plane, whose Dirichlet energies tend to `0`
-  (`TauCeti.exists_seq_contDiff_cutoff_tendsto_integral_sq_norm_fderiv`). So the test sections
-  `χ_n v` converge to `(√ρ v, 0, 0)` in `W^{1,2}`
-  (`TauCeti.Floer.toLp_jet_sphereWeight_const_mem_H1`), and the constant sections form a copy of
-  `V` in `W^{1,2}` (`TauCeti.Floer.sphereConstL`).
-* **The kernel consists of constants.** For an element `(√ρ ξ, ξ_s, ξ_t)` of the kernel,
-  `ξ_s = -J₀ ξ_t`, so `ω(ξ_s, ξ_t) = ω(ξ_t, J₀ ξ_t)` is the energy density of `ξ_t` for the metric
-  `ω(·, J₀ ·)`. The symplectic area `∫ ω(ξ_s, ξ_t)` of every element of `W^{1,2}` vanishes
-  (`TauCeti.ConformalSobolev.integral_bilinForm_eq_zero_of_mem_H1`), so `ξ_t = 0` and `ξ_s = 0`,
-  and an element of `W^{1,2}` of the plane with vanishing derivatives is a constant
-  (`TauCeti.ConformalSobolev.exists_ae_fst_eq_sqrt_smul_of_mem_H1`).
+* *The constants lie in $`W^{1,2}` of the sphere.* The sphere has finite area
+  ({name}`TauCeti.Floer.integrable_sphereWeight`), so the jet $`(\sqrt{\rho} v, 0, 0)` of a constant
+  $`v` is square integrable. A point has capacity zero in the plane: there are cutoffs $`\chi_n`,
+  equal to $`1` on discs exhausting the plane, whose Dirichlet energies tend to $`0`
+  ({name}`TauCeti.exists_seq_contDiff_cutoff_tendsto_integral_sq_norm_fderiv`). So the test sections
+  $`\chi_n v` converge to $`(\sqrt{\rho} v, 0, 0)` in $`W^{1,2}`
+  ({forward}`TauCeti.Floer.toLp_jet_sphereWeight_const_mem_H1`), and the constant sections form a
+  copy of $`V` in $`W^{1,2}` ({forward}`TauCeti.Floer.sphereConstL`).
+* *The kernel consists of constants.* For an element $`(\sqrt{\rho} \xi, \xi_s, \xi_t)` of the
+  kernel, $`\xi_s = -J_0 \xi_t`, so $`\omega(\xi_s, \xi_t) = \omega(\xi_t, J_0 \xi_t)` is the energy
+  density of $`\xi_t` for the metric $`\omega(\cdot, J_0 \cdot)`. The symplectic area
+  $`\int \omega(\xi_s, \xi_t)` of every element of $`W^{1,2}` vanishes
+  ({name}`TauCeti.ConformalSobolev.integral_bilinForm_eq_zero_of_mem_H1`), so $`\xi_t = 0` and
+  $`\xi_s = 0`, and an element of $`W^{1,2}` of the plane with vanishing derivatives is a constant
+  ({name}`TauCeti.ConformalSobolev.exists_ae_fst_eq_sqrt_smul_of_mem_H1`).
 
 The target is a symplectic vector space.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Appendix C (Riemann–Roch for real Cauchy–Riemann operators on
   closed surfaces).
 -/
@@ -67,8 +75,8 @@ namespace Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The jet `(√ρ v, 0, 0)` of a constant section `v` of the sphere is square integrable, since the
-sphere has finite area. -/
+/-- The jet $`(\sqrt{\rho} v, 0, 0)` of a constant section {lean}`v` of the sphere is square
+integrable, since the sphere has finite area. -/
 theorem memLp_jet_sphereWeight_const (v : V) :
     MemLp (jet sphereWeight fun _ ↦ v) 2 (volume.restrict univ) := by
   rw [Measure.restrict_univ, jet_const]
@@ -79,8 +87,8 @@ theorem memLp_jet_sphereWeight_const (v : V) :
       (Real.sqrt_nonneg _), max_eq_left (by positivity)]
   simp only [h, mul_pow, Real.sq_sqrt (sphereWeight_nonneg z)]
 
-/-- For `χ` with values in `[0, 1]`, the function `ρ (χ - 1)²` is dominated by the weight `ρ` of
-the sphere. -/
+/-- For {lean}`χ` with values in $`[0, 1]`, the function $`\rho (\chi - 1)^2` is dominated by the
+weight $`\rho` of the sphere. -/
 private theorem norm_sphereWeight_mul_sq_sub_one_le {χ : ℝ × ℝ → ℝ}
     (hχI : ∀ z, χ z ∈ Icc (0 : ℝ) 1) (z : ℝ × ℝ) :
     ‖sphereWeight z * (χ z - 1) ^ 2‖ ≤ sphereWeight z := by
@@ -89,8 +97,8 @@ private theorem norm_sphereWeight_mul_sq_sub_one_le {χ : ℝ × ℝ → ℝ}
   rw [Real.norm_of_nonneg (by positivity)]
   exact mul_le_of_le_one_right hρ (by nlinarith)
 
-/-- For continuous cutoffs `χ_n` with values in `[0, 1]`, eventually `1` at every point, the
-weighted `L²` distance `∫ ρ (χ_n - 1)²` from `χ_n` to `1` tends to zero. -/
+/-- For continuous cutoffs $`\chi_n` with values in $`[0, 1]`, eventually $`1` at every point, the
+weighted $`L^2` distance $`\int \rho (\chi_n - 1)^2` from $`\chi_n` to $`1` tends to zero. -/
 private theorem tendsto_integral_sphereWeight_mul_sq_sub_one {χ : ℕ → ℝ × ℝ → ℝ}
     (hχc : ∀ n, Continuous (χ n)) (hχI : ∀ n z, χ n z ∈ Icc (0 : ℝ) 1)
     (hχ1 : ∀ z, ∀ᶠ n in atTop, χ n z = 1) :
@@ -106,8 +114,8 @@ private theorem tendsto_integral_sphereWeight_mul_sq_sub_one {χ : ℕ → ℝ �
   rw [hn, sub_self]
   simp
 
-/-- The jet of a cut-off constant section `χ v` differs from that of `v` by at most
-`‖v‖² (ρ (χ - 1)² + 2 ‖dχ‖²)` in squared norm. -/
+/-- The jet of a cut-off constant section $`\chi v` differs from that of {lean}`v` by at most
+$`\|v\|^2 (\rho (\chi - 1)^2 + 2 \|d\chi\|^2)` in squared norm. -/
 private theorem sq_norm_jet_smul_sub_jet_const_le {χ : ℝ × ℝ → ℝ} (hd : Differentiable ℝ χ)
     (v : V) (z : ℝ × ℝ) :
     ‖jet sphereWeight (fun z ↦ χ z • v) z - jet sphereWeight (fun _ ↦ v) z‖ ^ 2 ≤
@@ -132,11 +140,12 @@ private theorem sq_norm_jet_smul_sub_jet_const_le {χ : ℝ × ℝ → ℝ} (hd 
   rw [h₀]
   nlinarith
 
-/-- **Constant sections lie in `W^{1,2}` of the sphere.** For every `v : V`, the jet `(√ρ v, 0, 0)`
-of the constant section `v` lies in `H1 V univ ρ` for the weight `ρ` of the round metric. For
-cutoffs `χ_n` equal to `1` on discs exhausting the plane with Dirichlet energies tending to `0`
-(`TauCeti.exists_seq_contDiff_cutoff_tendsto_integral_sq_norm_fderiv`: a point has capacity zero
-in dimension two), the test sections `χ_n v` converge to it in `W^{1,2}`. -/
+/-- *Constant sections lie in $`W^{1,2}` of the sphere.* For every $`v : V`, the jet
+$`(\sqrt{\rho} v, 0, 0)` of the constant section {lean}`v` lies in
+$`\operatorname{H1}(V, \operatorname{univ}, \rho)` for the weight $`\rho` of the round metric. For
+cutoffs $`\chi_n` equal to $`1` on discs exhausting the plane with Dirichlet energies tending to
+$`0` ({name}`TauCeti.exists_seq_contDiff_cutoff_tendsto_integral_sq_norm_fderiv`: a point has
+capacity zero in dimension two), the test sections $`\chi_n v` converge to it in $`W^{1,2}`. -/
 theorem toLp_jet_sphereWeight_const_mem_H1 (v : V) :
     (memLp_jet_sphereWeight_const v).toLp _ ∈ H1 V univ sphereWeight := by
   have := Measure.prod.instIsAddHaarMeasure (volume : Measure ℝ) (volume : Measure ℝ)
@@ -178,9 +187,10 @@ theorem toLp_jet_sphereWeight_const_mem_H1 (v : V) :
 
 variable [FiniteDimensional ℝ V]
 
-/-- **The constant sections of the Riemann sphere** in `W^{1,2}`: the map `v ↦ (√ρ v, 0, 0)` from
-`V` to `H1 V univ ρ`, for the weight `ρ` of the round metric
-(`TauCeti.Floer.toLp_jet_sphereWeight_const_mem_H1`). -/
+/-- *The constant sections of the Riemann sphere* in $`W^{1,2}`: the map
+$`v \mapsto (\sqrt{\rho} v, 0, 0)` from {lean}`V` to
+$`\operatorname{H1}(V, \operatorname{univ}, \rho)`, for the weight $`\rho` of the round metric
+({name}`TauCeti.Floer.toLp_jet_sphereWeight_const_mem_H1`). -/
 def sphereConstL : V →L[ℝ] H1 V univ sphereWeight :=
   LinearMap.toContinuousLinearMap
     { toFun v := ⟨(memLp_jet_sphereWeight_const v).toLp _, toLp_jet_sphereWeight_const_mem_H1 v⟩
@@ -193,7 +203,7 @@ def sphereConstL : V →L[ℝ] H1 V univ sphereWeight :=
         (Eventually.of_forall fun z ↦ by simp [smul_comm c])).trans
           (MemLp.toLp_const_smul c (memLp_jet_sphereWeight_const v)) }
 
-/-- The constant section `v` of the sphere is the `L²` jet `(√ρ v, 0, 0)`. -/
+/-- The constant section {lean}`v` of the sphere is the $`L^2` jet $`(\sqrt{\rho} v, 0, 0)`. -/
 theorem coeFn_sphereConstL (v : V) :
     ((sphereConstL v : H1 V univ sphereWeight) : Lp (V × V × V) 2 (volume.restrict univ))
       =ᵐ[volume.restrict univ] fun z ↦ (√(sphereWeight z) • v, 0, 0) := by
@@ -221,11 +231,11 @@ open Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The kernel of the linearized operator of constant data on the sphere is the constants.** Let
-`J₀` be an `ω`-compatible structure. Along every map `u`, the realization
-`D_u : W^{1,2} → L²` on the Riemann sphere of the linearized Floer operator of the data `J₀`, `0`,
-which is the Cauchy–Riemann operator `∂s + J₀ ∂t`, has as kernel exactly the constant sections
-(`TauCeti.Floer.sphereConstL`). -/
+/-- *The kernel of the linearized operator of constant data on the sphere is the constants.* Let
+{lean}`J₀` be an {lean}`ω`-compatible structure. Along every map {lean}`u`, the realization
+$`D_u : W^{1,2} \to L^2` on the Riemann sphere of the linearized Floer operator of the data
+{lean}`J₀`, $`0`, which is the Cauchy–Riemann operator $`\partial s + J_0 \partial t`, has as kernel
+exactly the constant sections ({name}`TauCeti.Floer.sphereConstL`). -/
 theorem ker_floerConformalSobolevOperator_sphereWeight_const (ω : SymplecticForm V)
     {J₀ : AlmostComplexStructure V} (h₀ : ω.Compatible J₀) (u : ℝ × ℝ → V) :
     (ω.floerConformalSobolevOperator univ sphereWeight
@@ -258,10 +268,11 @@ theorem ker_floerConformalSobolevOperator_sphereWeight_const (ω : SymplecticFor
     rw [h₁, h₂, h₃]
     simp
 
-/-- **The kernel of the linearized operator of constant data on the sphere has dimension
-`dim V`.** For an `ω`-compatible `J₀`, along every map `u`, the kernel of the realization on the
-Riemann sphere of the linearized Floer operator of the data `J₀`, `0` is the space of constant
-sections (`ker_floerConformalSobolevOperator_sphereWeight_const`), a copy of `V`. -/
+/-- *The kernel of the linearized operator of constant data on the sphere has dimension $`\dim V`.*
+For an {lean}`ω`-compatible {lean}`J₀`, along every map {lean}`u`, the kernel of the realization on
+the Riemann sphere of the linearized Floer operator of the data {lean}`J₀`, $`0` is the space of
+constant sections ({name}`ker_floerConformalSobolevOperator_sphereWeight_const`), a copy of
+{lean}`V`. -/
 theorem finrank_ker_floerConformalSobolevOperator_sphereWeight_const (ω : SymplecticForm V)
     {J₀ : AlmostComplexStructure V} (h₀ : ω.Compatible J₀) (u : ℝ × ℝ → V) :
     Module.finrank ℝ (ω.floerConformalSobolevOperator univ sphereWeight
@@ -281,13 +292,13 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {J₀ : AlmostComplexStructure V}
 
-/-- **The index of the linearized operator of constant data on the sphere is `dim V`.** For an
-`ω`-compatible `J₀`, along every map `u`, the realization `D_u : W^{1,2} → L²` on the Riemann
-sphere of the linearized Floer operator of the data `J₀`, `0` is onto
-(`range_floerConformalSobolevOperator_sphereWeight_const`) and its kernel is the space of constant
-sections (`finrank_ker_floerConformalSobolevOperator_sphereWeight_const`), so its index is
-`dim V`. This is the Riemann–Roch index of the trivial bundle `S² × V`, whose first Chern number
-vanishes. -/
+/-- *The index of the linearized operator of constant data on the sphere is $`\dim V`.* For an
+{lean}`ω`-compatible {lean}`J₀`, along every map {lean}`u`, the realization $`D_u : W^{1,2} \to L^2`
+on the Riemann sphere of the linearized Floer operator of the data {lean}`J₀`, $`0` is onto
+({name}`range_floerConformalSobolevOperator_sphereWeight_const`) and its kernel is the space of
+constant sections ({name}`finrank_ker_floerConformalSobolevOperator_sphereWeight_const`), so its
+index is $`\dim V`. This is the Riemann–Roch index of the trivial bundle $`S^2 \times V`, whose
+first Chern number vanishes. -/
 theorem index_floerConformalSobolevOperator_sphereWeight_const (ω : SymplecticForm V)
     (h₀ : ω.Compatible J₀) (u : ℝ × ℝ → V) :
     (ω.floerConformalSobolevOperator univ sphereWeight
@@ -297,14 +308,15 @@ theorem index_floerConformalSobolevOperator_sphereWeight_const (ω : SymplecticF
     (LinearMap.range_eq_top.1 (range_floerConformalSobolevOperator_sphereWeight_const ω h₀ u)),
     finrank_ker_floerConformalSobolevOperator_sphereWeight_const ω h₀ u]
 
-/-- **The index of the linearized operator on the sphere is `dim V`.** Let the Floer data `J`,
-`K_s`, `K_t` on the plane `ℝ × ℝ ≅ ℂ` be the fixed structure `J₀` and the zero perturbation on
-`‖w‖ ≥ T`, a neighbourhood of the point at infinity of the sphere. Let `J` tame `ω` everywhere, be
-`C³` at the points `(z, u z)` along a `C³` map `u` and compatible with `ω` there, and let the
-Hamiltonians be `C⁴` there. Then the realization of `D_u` from `W^{1,2}` of the sphere to `L²`
-has index `dim V`: it has the index of the operator of the constant data `J₀`, `0`
-(`index_floerConformalSobolevOperator_sphereWeight_eq_const`), which is `dim V`
-(`index_floerConformalSobolevOperator_sphereWeight_const`). -/
+/-- *The index of the linearized operator on the sphere is $`\dim V`.* Let the Floer data {lean}`J`,
+$`K_s`, $`K_t` on the plane $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` be the fixed structure
+{lean}`J₀` and the zero perturbation on $`\|w\| \ge T`, a neighbourhood of the point at infinity of
+the sphere. Let {lean}`J` tame {lean}`ω` everywhere, be $`C^3` at the points $`(z, u(z))` along a
+$`C^3` map {lean}`u` and compatible with {lean}`ω` there, and let the Hamiltonians be $`C^4` there.
+Then the realization of $`D_u` from $`W^{1,2}` of the sphere to $`L^2` has index $`\dim V`: it has
+the index of the operator of the constant data {lean}`J₀`, $`0`
+({name}`index_floerConformalSobolevOperator_sphereWeight_eq_const`), which is $`\dim V`
+({name}`index_floerConformalSobolevOperator_sphereWeight_const`). -/
 theorem index_floerConformalSobolevOperator_sphereWeight_eq_finrank (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ} {T : ℝ}
     {u : ℝ × ℝ → V} (hJ₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, J z y = J₀)

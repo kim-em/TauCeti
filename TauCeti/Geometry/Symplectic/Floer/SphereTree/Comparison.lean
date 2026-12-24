@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Symplectic.Floer.SphereTree
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sphere-tree strata of the PSS comparison family
@@ -16,8 +19,8 @@ import TauCeti.Algebra.BigOperators.Fin
 Multiplicative PSS compares the pair-of-pants product with the Morse quantum product through a
 one-parameter family of closed genus-zero curves. Attaching two negative PSS planes to the input
 ends of the pair of pants and one positive PSS plane to its output end gives a sphere with three
-poles, at which the curves meet the unstable manifolds `W^u(a₁)`, `W^u(a₂)` and the stable
-manifold `W^s(a₀)` of critical points of a Morse function on the target. At one end of the family
+poles, at which the curves meet the unstable manifolds $`W^u(a_1)`, $`W^u(a_2)` and the stable
+manifold $`W^s(a_0)` of critical points of a Morse function on the target. At one end of the family
 the Hamiltonian perturbation is switched off, giving the three-point Gromov–Witten problem with
 Morse incidence conditions; at the other end the three necks become infinitely long and the curves
 break into the pair of pants and the three planes. This file computes the expected dimensions of
@@ -26,101 +29,101 @@ multiply covered cores, at the end without perturbation, and states which of the
 expected dimension when sphere trees are attached, on the
 classical branch where every simple sphere has nonnegative first Chern number. The conventions,
 the reduction to simple spheres and the count for pairs of pants are those of
-`TauCeti.Geometry.Symplectic.Floer.SphereTree`.
+{module}`TauCeti.Geometry.Symplectic.Floer.SphereTree`.
 
-**Morse trajectories.** At a pole the curves may lose energy along the gradient flow: a chain of
-`k` Morse trajectories breaks off, from a critical point of Morse index `h 0` down to one of Morse
-index `h k`. Each trajectory is taken modulo its `ℝ`-translation, so the chain has expected
-dimension `h 0 - h k - k` (`TauCeti.Floer.morseChainDimension`,
-`TauCeti.Floer.morseChainDimension_eq`).
+*Morse trajectories.* At a pole the curves may lose energy along the gradient flow: a chain of $`k`
+Morse trajectories breaks off, from a critical point of Morse index $`h(0)` down to one of Morse
+index $`h(k)`. Each trajectory is taken modulo its $`\mathbb{R}`-translation, so the chain has
+expected dimension $`h(0) - h(k) - k` ({forward}`TauCeti.Floer.morseChainDimension`,
+{forward}`TauCeti.Floer.morseChainDimension_eq`).
 
-**The PSS planes.** A negative PSS plane runs from its Morse pole to a capped orbit of grading `μ`
-at its negative end. Unconstrained, such planes in class `A` relative to the cap have expected
-dimension `n - μ + 2 c₁(A)` in a target of real dimension `2n`, and meeting the unstable manifold
-of a critical point of Morse index `i` at the pole is a condition of codimension `2n - i`. With a
-chain of Morse trajectories broken off before the pole, from a critical point of Morse index
-`h 0`, the expected dimension is `h 0 - n - μ + 2 c₁(A) - k`
-(`TauCeti.Floer.negativePlaneDimension_eq`); a rigid plane at `A = 0` sends a critical point of
-Morse index `i` to a capped orbit of grading `i - n`, the degree of the PSS map. Dually a positive
-PSS plane runs from a capped orbit of grading `μ` to the stable manifold of a critical point, of
-codimension equal to its Morse index, and with a Morse chain broken off after the pole it has
-expected dimension `μ + n - h k + 2 c₁(A) - k` (`TauCeti.Floer.positivePlaneDimension_eq`).
+*The PSS planes.* A negative PSS plane runs from its Morse pole to a capped orbit of grading $`\mu`
+at its negative end. Unconstrained, such planes in class $`A` relative to the cap have expected
+dimension $`n - \mu + 2 c_1(A)` in a target of real dimension $`2n`, and meeting the unstable
+manifold of a critical point of Morse index $`i` at the pole is a condition of codimension
+$`2n - i`. With a chain of Morse trajectories broken off before the pole, from a critical point of
+Morse index $`h(0)`, the expected dimension is $`h 0 - n - \mu + 2 c_1(A) - k`
+({forward}`TauCeti.Floer.negativePlaneDimension_eq`); a rigid plane at $`A = 0` sends a critical
+point of Morse index $`i` to a capped orbit of grading $`i - n`, the degree of the PSS map. Dually a
+positive PSS plane runs from a capped orbit of grading $`\mu` to the stable manifold of a critical
+point, of codimension equal to its Morse index, and with a Morse chain broken off after the pole it
+has expected dimension $`\mu + n - h k + 2 c_1(A) - k`
+({forward}`TauCeti.Floer.positivePlaneDimension_eq`).
 
-**The core of the family.** At a parameter where the necks are finite, the curves are maps from a
-fixed sphere with three poles, solving an equation perturbed by a Hamiltonian one-form. In class `A`
-they have expected dimension `2n + 2 c₁(A)`, and the three incidence conditions cut this down to
-`i₁ + i₂ - i₀ - 2n + 2 c₁(A)` for Morse indices `i₁`, `i₂`, `i₀` of the critical points at the
-poles. With Morse chains broken off at the poles, starting at the input critical points `a₁`, `a₂`
-and ending at the output critical point `a₀`, the expected dimension is
-`ind a₁ + ind a₂ - ind a₀ - 2n + 2 c₁(A) - (k₁ + k₂ + k₀)`
-(`TauCeti.Floer.comparisonCoreDimension_eq`). Since the PSS planes shift degrees by `-n` and `+n`,
-this is the index `μ₁ + μ₂ - μ₀ - n + 2 c₁(A)` of the pair of pants for the gradings
-`μ_j = ind a_j - n` of the PSS images, as it must be for the two ends of the family to be counts of
-the same degree. Over a face of dimension `p` of the parameter space (`p = 1` for the interior
-parameters) the stratum has dimension `p` more.
+*The core of the family.* At a parameter where the necks are finite, the curves are maps from a
+fixed sphere with three poles, solving an equation perturbed by a Hamiltonian one-form. In class
+$`A` they have expected dimension $`2n + 2 c_1(A)`, and the three incidence conditions cut this down
+to $`i_1 + i_2 - i_0 - 2n + 2 c_1(A)` for Morse indices $`i_1`, $`i_2`, $`i_0` of the critical
+points at the poles. With Morse chains broken off at the poles, starting at the input critical
+points $`a_1`, $`a_2` and ending at the output critical point $`a_0`, the expected dimension is
+$`\operatorname{ind}(a_1) + \operatorname{ind}(a_2) - \operatorname{ind}(a_0) - 2n + 2 c_1(A) - (k_1 + k_2 + k_0)`
+({forward}`TauCeti.Floer.comparisonCoreDimension_eq`). Since the PSS planes shift degrees by $`-n`
+and $`+n`, this is the index $`\mu_1 + \mu_2 - \mu_0 - n + 2 c_1(A)` of the pair of pants for the
+gradings $`\mu_j = \operatorname{ind}(a_j) - n` of the PSS images, as it must be for the two ends of
+the family to be counts of the same degree. Over a face of dimension $`p` of the parameter space
+($`p = 1` for the interior parameters) the stratum has dimension $`p` more.
 
-**The long-neck end.** At the long-neck end the limit is a broken configuration: the two negative
+*The long-neck end.* At the long-neck end the limit is a broken configuration: the two negative
 planes, with Floer cylinders breaking off between them and the inputs of the pair of pants, the
 pair of pants itself, and the positive plane, with Floer cylinders between the output of the pair
 of pants and the plane, and Morse chains at the three poles. The gradings of the capped orbits at
 which the pieces meet cancel, so its expected dimension is that of the core in the total class,
 minus one for each Floer cylinder that has broken off
-(`TauCeti.Floer.comparisonNeckDimension_eq_comparisonCoreDimension`).
+({forward}`TauCeti.Floer.comparisonNeckDimension_eq_comparisonCoreDimension`).
 
-**The surviving strata.** On a target where every simple sphere has nonnegative first Chern number
-(the positively spherically monotone and spherically `c₁`-zero branches), a stratum with a tree of
+*The surviving strata.* On a target where every simple sphere has nonnegative first Chern number
+(the positively spherically monotone and spherically $`c_1`-zero branches), a stratum with a tree of
 simple spheres attached has expected dimension at most two less for each simple sphere
-(`TauCeti.Floer.sphereTreeDimension_comparisonCoreDimension_add_le`,
-`TauCeti.Floer.sphereTreeDimension_comparisonNeckDimension_le`). So in a problem of expected
-dimension at most one, a stratum has nonnegative expected dimension exactly when it carries no
-nonconstant sphere bubble and has at most as many broken-off trajectories as the expected dimension
-of the problem
-(`TauCeti.Floer.sphereTreeDimension_comparisonCoreDimension_add_nonneg_iff`,
-`TauCeti.Floer.sphereTreeDimension_comparisonNeckDimension_nonneg_iff`). For the comparison
-homotopy, of degree `-1`, the rigid problem over the interior parameters has expected dimension
-`0`, and the one-dimensional problem behind its boundary identity has expected dimension `1`:
-its surviving strata are the unbroken cores over the interior, those with a single broken-off Morse
-trajectory, and at the long-neck end the unbroken configurations of planes and a pair of pants.
-None carries a bubble.
+({forward}`TauCeti.Floer.sphereTreeDimension_comparisonCoreDimension_add_le`,
+{forward}`TauCeti.Floer.sphereTreeDimension_comparisonNeckDimension_le`). So in a problem of
+expected dimension at most one, a stratum has nonnegative expected dimension exactly when it carries
+no nonconstant sphere bubble and has at most as many broken-off trajectories as the expected
+dimension of the problem
+({forward}`TauCeti.Floer.sphereTreeDimension_comparisonCoreDimension_add_nonneg_iff`,
+{forward}`TauCeti.Floer.sphereTreeDimension_comparisonNeckDimension_nonneg_iff`). For the comparison
+homotopy, of degree $`-1`, the rigid problem over the interior parameters has expected dimension
+$`0`, and the one-dimensional problem behind its boundary identity has expected dimension $`1`: its
+surviving strata are the unbroken cores over the interior, those with a single broken-off Morse
+trajectory, and at the long-neck end the unbroken configurations of planes and a pair of pants. None
+carries a bubble.
 
-**The end without perturbation.** Where the Hamiltonian perturbation is switched off, the core
-solves the unperturbed Cauchy–Riemann equation of a domain-independent almost complex structure,
-with no domain-dependent perturbation left to make it regular. It may be constant, or a multiple
-cover `v ∘ φ` of a simple sphere `v` of class `B` by a branched cover `φ` of the three-pole sphere.
-The reduction to simple spheres merges it with the components of the limit that have the same image
-`v`, which together cover `v` with a total multiplicity `m` and have class `m B`, and replaces them
-by the unparametrized simple sphere `v`, marked at the images under `φ` of the three poles, of
-which `j ≤ 3` are distinct. With the
-incidence conditions and Morse chains at the poles, its expected dimension is that of the problem
-in the class `m B`, minus `2 (m - 1) c₁(B)`, minus two for each marked point lost to a coincidence
-of the images of the poles
-(`TauCeti.Floer.comparisonCoveredCoreDimension_eq_comparisonCoreDimension_sub`). With distinct
-marked points, `j = 3`, it is the expected dimension of the problem in the class `B`
-(`TauCeti.Floer.comparisonCoveredCoreDimension_three`), as for a core that is not multiply covered,
-which is its own reduction, and for a constant core; the strata over such cores are those of
-`TauCeti.Floer.sphereTreeDimension_comparisonCoreDimension_add_nonneg_iff`. With a tree of simple
-spheres attached to a multiply covered core, the stratum loses two more for each simple sphere when
-every simple sphere has nonnegative first Chern number
-(`TauCeti.Floer.sphereTreeDimension_comparisonCoveredCoreDimension_add_le`). In a problem of
-expected dimension at most one, a stratum then has nonnegative expected dimension exactly when it
-has no nonconstant bubble, `(m - 1) c₁(B) = 0`, its marked points are distinct, and few enough
+*The end without perturbation.* Where the Hamiltonian perturbation is switched off, the core solves
+the unperturbed Cauchy–Riemann equation of a domain-independent almost complex structure, with no
+domain-dependent perturbation left to make it regular. It may be constant, or a multiple cover
+$`v \circ \varphi` of a simple sphere $`v` of class $`B` by a branched cover $`\varphi` of the
+three-pole sphere. The reduction to simple spheres merges it with the components of the limit that
+have the same image $`v`, which together cover $`v` with a total multiplicity $`m` and have class
+$`m B`, and replaces them by the unparametrized simple sphere $`v`, marked at the images under
+$`\varphi` of the three poles, of which $`j \le 3` are distinct. With the incidence conditions and
+Morse chains at the poles, its expected dimension is that of the problem in the class $`m B`, minus
+$`2 (m - 1) c_1(B)`, minus two for each marked point lost to a coincidence of the images of the
+poles ({forward}`TauCeti.Floer.comparisonCoveredCoreDimension_eq_comparisonCoreDimension_sub`). With
+distinct marked points, $`j = 3`, it is the expected dimension of the problem in the class $`B`
+({forward}`TauCeti.Floer.comparisonCoveredCoreDimension_three`), as for a core that is not multiply
+covered, which is its own reduction, and for a constant core; the strata over such cores are those
+of {forward}`TauCeti.Floer.sphereTreeDimension_comparisonCoreDimension_add_nonneg_iff`. With a tree
+of simple spheres attached to a multiply covered core, the stratum loses two more for each simple
+sphere when every simple sphere has nonnegative first Chern number
+({forward}`TauCeti.Floer.sphereTreeDimension_comparisonCoveredCoreDimension_add_le`). In a problem
+of expected dimension at most one, a stratum then has nonnegative expected dimension exactly when it
+has no nonconstant bubble, $`(m - 1) c_1(B) = 0`, its marked points are distinct, and few enough
 Morse trajectories have broken off
-(`TauCeti.Floer.sphereTreeDimension_comparisonCoveredCoreDimension_add_nonneg_iff`), so which
-strata survive depends on the Chern number of `v`.
+({forward}`TauCeti.Floer.sphereTreeDimension_comparisonCoveredCoreDimension_add_nonneg_iff`), so
+which strata survive depends on the Chern number of $`v`.
 
-* If `c₁(B) ≥ 1`, as for every nonconstant simple sphere of a positively monotone target, a stratum
-  has nonnegative expected dimension exactly when it has no nonconstant bubble, its core covers `v`
-  once, its marked points are distinct, and at most as many Morse trajectories have broken off as
-  the expected dimension of the problem (in the namespace `TauCeti.Floer`,
-  `sphereTreeDimension_comparisonCoveredCoreDimension_add_nonneg_iff_of_one_le_chern`).
-* If `c₁(B) = 0`, as on a spherically `c₁`-zero target, the multiple covers are not excluded: a
-  core covering `v` any number `m` of times, with distinct marked points, has the full expected
-  dimension of the problem in its class `m B`
-  (`TauCeti.Floer.comparisonCoveredCoreDimension_three_eq_comparisonCoreDimension_nsmul`), and a
-  stratum has nonnegative expected dimension exactly when it has no nonconstant bubble, its marked
-  points are distinct and few enough Morse trajectories have broken off, whatever `m` (in the
-  namespace `TauCeti.Floer`,
-  `sphereTreeDimension_comparisonCoveredCoreDimension_add_nonneg_iff_of_chern_eq_zero`).
+* If $`c_1(B) \ge 1`, as for every nonconstant simple sphere of a positively monotone target, a
+  stratum has nonnegative expected dimension exactly when it has no nonconstant bubble, its core
+  covers $`v` once, its marked points are distinct, and at most as many Morse trajectories have
+  broken off as the expected dimension of the problem (in the namespace TauCeti.Floer,
+  {forward (full := TauCeti.Floer.sphereTreeDimension_comparisonCoveredCoreDimension_add_nonneg_iff_of_one_le_chern)}`sphereTreeDimension_comparisonCoveredCoreDimension_add_nonneg_iff_of_one_le_chern`).
+* If $`c_1(B) = 0`, as on a spherically $`c_1`-zero target, the multiple covers are not excluded: a
+  core covering $`v` any number $`m` of times, with distinct marked points, has the full expected
+  dimension of the problem in its class $`m B`
+  ({forward}`TauCeti.Floer.comparisonCoveredCoreDimension_three_eq_comparisonCoreDimension_nsmul`),
+  and a stratum has nonnegative expected dimension exactly when it has no nonconstant bubble, its
+  marked points are distinct and few enough Morse trajectories have broken off, whatever $`m` (in
+  the namespace TauCeti.Floer,
+  {forward (full := TauCeti.Floer.sphereTreeDimension_comparisonCoveredCoreDimension_add_nonneg_iff_of_chern_eq_zero)}`sphereTreeDimension_comparisonCoveredCoreDimension_add_nonneg_iff_of_chern_eq_zero`).
 
 So at this end, unlike over the interior of the family, the dimension count does not remove the
 multiple covers of spheres of Chern number zero. These are statements about expected dimensions;
@@ -129,9 +132,9 @@ that strata of negative expected dimension are empty for generic data is not pro
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   PSS maps and the comparison of the pair-of-pants product with the quantum product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 6.1 (simple stable maps and the reduction of a stable
   map) and Theorem 6.6.1 (semipositive targets).
 -/
@@ -144,10 +147,11 @@ namespace TauCeti.Floer
 
 /-! ### Morse chains and PSS planes -/
 
-/-- The expected dimension of a chain of `k` Morse trajectories, each taken modulo its
-`ℝ`-translation. The trajectory `j` runs from a critical point of Morse index `h j.castSucc` to
-one of Morse index `h j.succ`, and these trajectories modulo translation have expected dimension
-`h j.castSucc - h j.succ - 1`. -/
+/-- The expected dimension of a chain of {lean}`k` Morse trajectories, each taken modulo its
+$`\mathbb{R}`-translation. The trajectory $`j` runs from a critical point of Morse index
+$`h(\operatorname{castSucc}(j))` to one of Morse index $`h(\operatorname{succ}(j))`, and these
+trajectories modulo translation have expected dimension
+$`h(\operatorname{castSucc}(j)) - h(\operatorname{succ}(j)) - 1`. -/
 def morseChainDimension {k : ℕ} (h : Fin (k + 1) → ℤ) : ℤ :=
   ∑ j : Fin k, (h j.castSucc - h j.succ - 1)
 
@@ -156,8 +160,8 @@ theorem morseChainDimension_def {k : ℕ} (h : Fin (k + 1) → ℤ) :
   rw [morseChainDimension]
 
 /-- The Morse indices along a chain of Morse trajectories telescope: the chain has the expected
-dimension `h 0 - h k` of the trajectories from its first to its last critical point, minus one
-for each of its `k` trajectories. -/
+dimension $`h(0) - h(k)` of the trajectories from its first to its last critical point, minus one
+for each of its {lean}`k` trajectories. -/
 theorem morseChainDimension_eq {k : ℕ} (h : Fin (k + 1) → ℤ) :
     morseChainDimension h = h 0 - h (Fin.last k) - k := by
   rw [morseChainDimension, ← Fin.sum_univ_castSucc_sub_succ h]
@@ -166,12 +170,12 @@ theorem morseChainDimension_eq {k : ℕ} (h : Fin (k + 1) → ℤ) :
 variable {G : Type*} [AddCommMonoid G]
 
 /-- The expected dimension of a broken limit of negative PSS planes, in a target of real dimension
-`2n`. The plane meets at its pole the unstable manifold of a critical point of Morse index
-`h (last k)` and has its negative end at a capped orbit of grading `μ`, in the class `A` relative
-to its cap. The unconstrained planes have expected dimension `n - μ + 2 c₁(A)` and the incidence
-condition has codimension `2n - h (last k)`. Before the pole a chain of `k` Morse trajectories has
-broken off, running from a critical point of Morse index `h 0`
-(`TauCeti.Floer.morseChainDimension`). -/
+$`2n`. The plane meets at its pole the unstable manifold of a critical point of Morse index
+$`h(\operatorname{last}(k))` and has its negative end at a capped orbit of grading {lean}`μ`, in the
+class {lean}`A` relative to its cap. The unconstrained planes have expected dimension
+$`n - \mu + 2 c_1(A)` and the incidence condition has codimension $`2n - h(\operatorname{last}(k))`.
+Before the pole a chain of {lean}`k` Morse trajectories has broken off, running from a critical
+point of Morse index {lean}`h 0` ({name}`TauCeti.Floer.morseChainDimension`). -/
 def negativePlaneDimension (n : ℤ) (c : G →+ ℤ) {k : ℕ} (h : Fin (k + 1) → ℤ) (μ : ℤ) (A : G) :
     ℤ :=
   n - μ + 2 * c A - (2 * n - h (Fin.last k)) + morseChainDimension h
@@ -182,10 +186,10 @@ theorem negativePlaneDimension_def (n : ℤ) (c : G →+ ℤ) {k : ℕ} (h : Fin
       n - μ + 2 * c A - (2 * n - h (Fin.last k)) + morseChainDimension h := by
   rw [negativePlaneDimension]
 
-/-- **The index of a negative PSS plane.** A broken limit of negative PSS planes from a critical
-point of Morse index `h 0` to a capped orbit of grading `μ`, in the class `A`, has the expected
-dimension `h 0 - n - μ + 2 c₁(A)` of the unbroken problem, minus one for each of the `k` Morse
-trajectories that have broken off. -/
+/-- *The index of a negative PSS plane.* A broken limit of negative PSS planes from a critical point
+of Morse index {lean}`h 0` to a capped orbit of grading {lean}`μ`, in the class {lean}`A`, has the
+expected dimension $`h 0 - n - \mu + 2 c_1(A)` of the unbroken problem, minus one for each of the
+{lean}`k` Morse trajectories that have broken off. -/
 theorem negativePlaneDimension_eq (n : ℤ) (c : G →+ ℤ) {k : ℕ} (h : Fin (k + 1) → ℤ) (μ : ℤ)
     (A : G) :
     negativePlaneDimension n c h μ A = h 0 - n - μ + 2 * c A - k := by
@@ -193,11 +197,12 @@ theorem negativePlaneDimension_eq (n : ℤ) (c : G →+ ℤ) {k : ℕ} (h : Fin 
   ring
 
 /-- The expected dimension of a broken limit of positive PSS planes, in a target of real dimension
-`2n`. The plane has its positive end at a capped orbit of grading `μ` and meets at its pole the
-stable manifold of a critical point of Morse index `h 0`, in the class `A` relative to its cap.
-The unconstrained planes have expected dimension `n + μ + 2 c₁(A)` and the incidence condition
-has codimension `h 0`. After the pole a chain of `k` Morse trajectories has broken off, running to
-a critical point of Morse index `h (last k)` (`TauCeti.Floer.morseChainDimension`). -/
+$`2n`. The plane has its positive end at a capped orbit of grading {lean}`μ` and meets at its pole
+the stable manifold of a critical point of Morse index {lean}`h 0`, in the class {lean}`A` relative
+to its cap. The unconstrained planes have expected dimension $`n + \mu + 2 c_1(A)` and the incidence
+condition has codimension {lean}`h 0`. After the pole a chain of {lean}`k` Morse trajectories has
+broken off, running to a critical point of Morse index $`h(\operatorname{last}(k))`
+({name}`TauCeti.Floer.morseChainDimension`). -/
 def positivePlaneDimension (n : ℤ) (c : G →+ ℤ) (μ : ℤ) {k : ℕ} (h : Fin (k + 1) → ℤ) (A : G) :
     ℤ :=
   n + μ + 2 * c A - h 0 + morseChainDimension h
@@ -207,10 +212,10 @@ theorem positivePlaneDimension_def (n : ℤ) (c : G →+ ℤ) (μ : ℤ) {k : �
     positivePlaneDimension n c μ h A = n + μ + 2 * c A - h 0 + morseChainDimension h := by
   rw [positivePlaneDimension]
 
-/-- **The index of a positive PSS plane.** A broken limit of positive PSS planes from a capped
-orbit of grading `μ` to a critical point of Morse index `h (last k)`, in the class `A`, has the
-expected dimension `μ + n - h (last k) + 2 c₁(A)` of the unbroken problem, minus one for each of
-the `k` Morse trajectories that have broken off. -/
+/-- *The index of a positive PSS plane.* A broken limit of positive PSS planes from a capped orbit
+of grading {lean}`μ` to a critical point of Morse index $`h(\operatorname{last}(k))`, in the class
+{lean}`A`, has the expected dimension $`\mu + n - h(\operatorname{last}(k)) + 2 c_1(A)` of the
+unbroken problem, minus one for each of the {lean}`k` Morse trajectories that have broken off. -/
 theorem positivePlaneDimension_eq (n : ℤ) (c : G →+ ℤ) (μ : ℤ) {k : ℕ} (h : Fin (k + 1) → ℤ)
     (A : G) :
     positivePlaneDimension n c μ h A = μ + n - h (Fin.last k) + 2 * c A - k := by
@@ -220,15 +225,16 @@ theorem positivePlaneDimension_eq (n : ℤ) (c : G →+ ℤ) (μ : ℤ) {k : ℕ
 /-! ### The comparison family -/
 
 /-- The expected dimension of a broken limit of the curves of the PSS comparison family at a fixed
-parameter with finite necks, in a target of real dimension `2n`. The curves are maps of class `A`
-from a fixed sphere with three poles, whose unconstrained moduli space has expected dimension
-`2n + 2 c₁(A)`. At the two input poles they meet the unstable manifolds of critical points of
-Morse indices `h₁ (last k₁)` and `h₂ (last k₂)`, conditions of codimensions `2n - h₁ (last k₁)`
-and `2n - h₂ (last k₂)`, and at the output pole the stable manifold of a critical point of Morse
-index `h₀ 0`, a condition of codimension `h₀ 0`. Chains of Morse trajectories have broken off at
-the poles (`TauCeti.Floer.morseChainDimension`): before the input poles, from critical points of
-Morse indices `h₁ 0` and `h₂ 0`, and after the output pole, to a critical point of Morse index
-`h₀ (last k₀)`. -/
+parameter with finite necks, in a target of real dimension $`2n`. The curves are maps of class
+{lean}`A` from a fixed sphere with three poles, whose unconstrained moduli space has expected
+dimension $`2n + 2 c_1(A)`. At the two input poles they meet the unstable manifolds of critical
+points of Morse indices $`h_1(\operatorname{last}(k_1))` and $`h_2(\operatorname{last}(k_2))`,
+conditions of codimensions $`2n - h_1(\operatorname{last}(k_1))` and
+$`2n - h_2(\operatorname{last}(k_2))`, and at the output pole the stable manifold of a critical
+point of Morse index {lean}`h₀ 0`, a condition of codimension {lean}`h₀ 0`. Chains of Morse
+trajectories have broken off at the poles ({name}`TauCeti.Floer.morseChainDimension`): before the
+input poles, from critical points of Morse indices {lean}`h₁ 0` and {lean}`h₂ 0`, and after the
+output pole, to a critical point of Morse index $`h_0(\operatorname{last}(k_0))`. -/
 def comparisonCoreDimension (n : ℤ) (c : G →+ ℤ) {k₁ k₂ k₀ : ℕ} (h₁ : Fin (k₁ + 1) → ℤ)
     (h₂ : Fin (k₂ + 1) → ℤ) (h₀ : Fin (k₀ + 1) → ℤ) (A : G) : ℤ :=
   2 * n + 2 * c A - (2 * n - h₁ (Fin.last k₁)) - (2 * n - h₂ (Fin.last k₂)) - h₀ 0 +
@@ -241,11 +247,11 @@ theorem comparisonCoreDimension_def (n : ℤ) (c : G →+ ℤ) {k₁ k₂ k₀ :
         morseChainDimension h₁ + morseChainDimension h₂ + morseChainDimension h₀ := by
   rw [comparisonCoreDimension]
 
-/-- **The index of the comparison family.** A broken limit of the curves of the PSS comparison
-family at a fixed parameter, between critical points of Morse indices `i₁ = h₁ 0` and `i₂ = h₂ 0`
-at the inputs and `i₀ = h₀ (last k₀)` at the output, in the class `A`, has the expected dimension
-`i₁ + i₂ - i₀ - 2n + 2 c₁(A)` of the unbroken problem, minus one for each of the
-`k₁ + k₂ + k₀` Morse trajectories that have broken off. -/
+/-- *The index of the comparison family.* A broken limit of the curves of the PSS comparison family
+at a fixed parameter, between critical points of Morse indices $`i_1 = h_1 0` and $`i_2 = h_2 0` at
+the inputs and $`i_0 = h_0(\operatorname{last}(k_0))` at the output, in the class {lean}`A`, has the
+expected dimension $`i_1 + i_2 - i_0 - 2n + 2 c_1(A)` of the unbroken problem, minus one for each of
+the $`k_1 + k_2 + k_0` Morse trajectories that have broken off. -/
 theorem comparisonCoreDimension_eq (n : ℤ) (c : G →+ ℤ) {k₁ k₂ k₀ : ℕ} (h₁ : Fin (k₁ + 1) → ℤ)
     (h₂ : Fin (k₂ + 1) → ℤ) (h₀ : Fin (k₀ + 1) → ℤ) (A : G) :
     comparisonCoreDimension n c h₁ h₂ h₀ A =
@@ -254,16 +260,17 @@ theorem comparisonCoreDimension_eq (n : ℤ) (c : G →+ ℤ) {k₁ k₂ k₀ : 
     morseChainDimension_eq]
   ring
 
-/-- The expected dimension of a broken limit of the PSS comparison family at its long-neck end, in
-a target of real dimension `2n`. It consists of two negative PSS planes
-(`TauCeti.Floer.negativePlaneDimension`), with Morse chains `h₁` and `h₂` at their poles and
-classes `A₁` and `A₂`, a broken pair of pants (`TauCeti.Floer.brokenPantsDimension`) in class `A`,
-with the chains of Floer cylinders `C₁`, `C₂` at its inputs and `C₀` at its output, and a positive
-PSS plane (`TauCeti.Floer.positivePlaneDimension`) with the Morse chain `h₀` and class `A₀`. The
-first negative plane ends at the capped orbit of grading `g₁ 0` at which the chain of cylinders at
-the first input starts, and likewise for the second, and the positive plane starts at the capped
-orbit of grading `g₀ (last l₀)` at which the chain of cylinders at the output ends. The pieces
-meet at nondegenerate orbits, so the expected dimensions add. -/
+/-- The expected dimension of a broken limit of the PSS comparison family at its long-neck end, in a
+target of real dimension $`2n`. It consists of two negative PSS planes
+({name}`TauCeti.Floer.negativePlaneDimension`), with Morse chains {lean}`h₁` and {lean}`h₂` at their
+poles and classes {lean}`A₁` and {lean}`A₂`, a broken pair of pants
+({name}`TauCeti.Floer.brokenPantsDimension`) in class {lean}`A`, with the chains of Floer cylinders
+{lean}`C₁`, {lean}`C₂` at its inputs and {lean}`C₀` at its output, and a positive PSS plane
+({name}`TauCeti.Floer.positivePlaneDimension`) with the Morse chain {lean}`h₀` and class {lean}`A₀`.
+The first negative plane ends at the capped orbit of grading {lean}`g₁ 0` at which the chain of
+cylinders at the first input starts, and likewise for the second, and the positive plane starts at
+the capped orbit of grading $`g_0(\operatorname{last}(l_0))` at which the chain of cylinders at the
+output ends. The pieces meet at nondegenerate orbits, so the expected dimensions add. -/
 def comparisonNeckDimension (n : ℤ) (c : G →+ ℤ) {k₁ k₂ k₀ l₁ l₂ l₀ : ℕ}
     (h₁ : Fin (k₁ + 1) → ℤ) (h₂ : Fin (k₂ + 1) → ℤ) (h₀ : Fin (k₀ + 1) → ℤ)
     (g₁ : Fin (l₁ + 1) → ℤ) (g₂ : Fin (l₂ + 1) → ℤ) (g₀ : Fin (l₀ + 1) → ℤ) (C₁ : Fin l₁ → G)
@@ -282,11 +289,11 @@ theorem comparisonNeckDimension_def (n : ℤ) (c : G →+ ℤ) {k₁ k₂ k₀ l
           positivePlaneDimension n c (g₀ (Fin.last l₀)) h₀ A₀ := by
   rw [comparisonNeckDimension]
 
-/-- **The long-neck end of the comparison family.** The gradings of the capped orbits at which the
+/-- *The long-neck end of the comparison family.* The gradings of the capped orbits at which the
 planes, the Floer cylinders and the pair of pants meet cancel, so a broken limit at the long-neck
 end has the expected dimension of a broken limit at a parameter with finite necks with the same
-Morse chains, in the total class `A' = A + ∑ C₁ + ∑ C₂ + ∑ C₀ + A₁ + A₂ + A₀`, minus one for each
-of the `l₁ + l₂ + l₀` Floer cylinders that have broken off. -/
+Morse chains, in the total class $`A' = A + \sum C_1 + \sum C_2 + \sum C_0 + A_1 + A_2 + A_0`, minus
+one for each of the $`l_1 + l_2 + l_0` Floer cylinders that have broken off. -/
 theorem comparisonNeckDimension_eq_comparisonCoreDimension (n : ℤ) (c : G →+ ℤ)
     {k₁ k₂ k₀ l₁ l₂ l₀ : ℕ} (h₁ : Fin (k₁ + 1) → ℤ) (h₂ : Fin (k₂ + 1) → ℤ)
     (h₀ : Fin (k₀ + 1) → ℤ) (g₁ : Fin (l₁ + 1) → ℤ) (g₂ : Fin (l₂ + 1) → ℤ)
@@ -304,12 +311,13 @@ theorem comparisonNeckDimension_eq_comparisonCoreDimension (n : ℤ) (c : G →+
 
 variable {κ P : Type*} [Fintype κ] [DecidableEq κ] [DecidableEq P] {ι : Type*} [Fintype ι]
 
-/-- **Sphere trees on the comparison family.** On a target where every simple sphere has
-nonnegative first Chern number, a stratum of limits of the PSS comparison family over a face of
-dimension `p` of the parameter space with finite necks, consisting of a broken limit with
-`k₁ + k₂ + k₀` Morse trajectories broken off at its poles and a tree of simple spheres attached to
-it, has expected dimension at most `i₁ + i₂ - i₀ - 2n + 2 c₁(A') + p - (k₁ + k₂ + k₀) - 2 #κ`,
-where `A'` is the total class of the limit, including its bubbles. -/
+/-- *Sphere trees on the comparison family.* On a target where every simple sphere has nonnegative
+first Chern number, a stratum of limits of the PSS comparison family over a face of dimension
+{lean}`p` of the parameter space with finite necks, consisting of a broken limit with
+$`k_1 + k_2 + k_0` Morse trajectories broken off at its poles and a tree of simple spheres attached
+to it, has expected dimension at most
+$`i_1 + i_2 - i_0 - 2n + 2 c_1(A') + p - (k_1 + k_2 + k_0) - 2 \#\kappa`, where $`A'` is the total
+class of the limit, including its bubbles. -/
 theorem sphereTreeDimension_comparisonCoreDimension_add_le (n : ℤ) (c : G →+ ℤ) {k₁ k₂ k₀ : ℕ}
     (h₁ : Fin (k₁ + 1) → ℤ) (h₂ : Fin (k₂ + 1) → ℤ) (h₀ : Fin (k₀ + 1) → ℤ) (A : G) (p : ℤ)
     {B : ι → G} {B' : κ → G} {m : ι → ℕ} {ρ : ι → κ} (hB : ∀ v, B v = m v • B' (ρ v))
@@ -324,15 +332,15 @@ theorem sphereTreeDimension_comparisonCoreDimension_add_le (n : ℤ) (c : G →+
     (ind := fun A' => h₁ 0 + h₂ 0 - h₀ (Fin.last k₀) - 2 * n + 2 * c A' - (k₁ + k₂ + k₀) + p)
     (fun _ _ => by rw [map_add]; ring) A hB hm hρ hc parent node root
 
-/-- **The strata of the comparison family over the parameters with finite necks.** On a target
-where every simple sphere has nonnegative first Chern number, consider the limits of the PSS
-comparison family over a face of dimension `p` of the parameter space with finite necks, between
-critical points of Morse indices `i₁ = h₁ 0`, `i₂ = h₂ 0` and `i₀ = h₀ (last k₀)`, in a total class
-`A'` for which the stratum with `k₁ + k₂ + k₀` broken-off Morse trajectories has expected dimension
-at most one, for instance because the problem has expected dimension
-`i₁ + i₂ - i₀ - 2n + 2 c₁(A') + p` at most one. Such a stratum with a tree of simple spheres
-attached has nonnegative expected dimension exactly when it has no nonconstant sphere bubble and
-at most `i₁ + i₂ - i₀ - 2n + 2 c₁(A') + p` Morse trajectories have broken off. -/
+/-- *The strata of the comparison family over the parameters with finite necks.* On a target where
+every simple sphere has nonnegative first Chern number, consider the limits of the PSS comparison
+family over a face of dimension {lean}`p` of the parameter space with finite necks, between critical
+points of Morse indices $`i_1 = h_1 0`, $`i_2 = h_2 0` and $`i_0 = h_0(\operatorname{last}(k_0))`,
+in a total class $`A'` for which the stratum with $`k_1 + k_2 + k_0` broken-off Morse trajectories
+has expected dimension at most one, for instance because the problem has expected dimension
+$`i_1 + i_2 - i_0 - 2n + 2 c_1(A') + p` at most one. Such a stratum with a tree of simple spheres
+attached has nonnegative expected dimension exactly when it has no nonconstant sphere bubble and at
+most $`i_1 + i_2 - i_0 - 2n + 2 c_1(A') + p` Morse trajectories have broken off. -/
 theorem sphereTreeDimension_comparisonCoreDimension_add_nonneg_iff (n : ℤ) (c : G →+ ℤ)
     {k₁ k₂ k₀ : ℕ} (h₁ : Fin (k₁ + 1) → ℤ) (h₂ : Fin (k₂ + 1) → ℤ) (h₀ : Fin (k₀ + 1) → ℤ)
     (A : G) (p : ℤ) {B : ι → G} {B' : κ → G} {m : ι → ℕ} {ρ : ι → κ}
@@ -353,13 +361,13 @@ theorem sphereTreeDimension_comparisonCoreDimension_add_nonneg_iff (n : ℤ) (c 
     (and_congr_right fun _ => ?_)
   constructor <;> intro h <;> linarith
 
-/-- **Sphere trees at the long-neck end.** On a target where every simple sphere has nonnegative
-first Chern number, a stratum of limits of the PSS comparison family at its long-neck end,
-consisting of two negative planes, a broken pair of pants and a positive plane, with
-`k₁ + k₂ + k₀` Morse trajectories and `l₁ + l₂ + l₀` Floer cylinders broken off, and a tree of
-simple spheres attached to any of these pieces, has expected dimension at most
-`i₁ + i₂ - i₀ - 2n + 2 c₁(A') - (k₁ + k₂ + k₀) - (l₁ + l₂ + l₀) - 2 #κ`, where `A'` is the total
-class of the limit, including its bubbles. -/
+/-- *Sphere trees at the long-neck end.* On a target where every simple sphere has nonnegative first
+Chern number, a stratum of limits of the PSS comparison family at its long-neck end, consisting of
+two negative planes, a broken pair of pants and a positive plane, with $`k_1 + k_2 + k_0` Morse
+trajectories and $`l_1 + l_2 + l_0` Floer cylinders broken off, and a tree of simple spheres
+attached to any of these pieces, has expected dimension at most
+$`i_1 + i_2 - i_0 - 2n + 2 c_1(A') - (k_1 + k_2 + k_0) - (l_1 + l_2 + l_0) - 2 \#\kappa`, where
+$`A'` is the total class of the limit, including its bubbles. -/
 theorem sphereTreeDimension_comparisonNeckDimension_le (n : ℤ) (c : G →+ ℤ)
     {k₁ k₂ k₀ l₁ l₂ l₀ : ℕ} (h₁ : Fin (k₁ + 1) → ℤ) (h₂ : Fin (k₂ + 1) → ℤ)
     (h₀ : Fin (k₀ + 1) → ℤ) (g₁ : Fin (l₁ + 1) → ℤ) (g₂ : Fin (l₂ + 1) → ℤ)
@@ -378,16 +386,16 @@ theorem sphereTreeDimension_comparisonNeckDimension_le (n : ℤ) (c : G →+ ℤ
     node root).trans_eq ?_
   ring
 
-/-- **The strata of the comparison family at its long-neck end.** On a target where every simple
+/-- *The strata of the comparison family at its long-neck end.* On a target where every simple
 sphere has nonnegative first Chern number, consider the limits of the PSS comparison family at its
-long-neck end between critical points of Morse indices `i₁ = h₁ 0`, `i₂ = h₂ 0` and
-`i₀ = h₀ (last k₀)`, in a total class `A'` for which the stratum with `k₁ + k₂ + k₀` broken-off
-Morse trajectories and `l₁ + l₂ + l₀` broken-off Floer cylinders has expected dimension at most
-one, for instance because `i₁ + i₂ - i₀ - 2n + 2 c₁(A')` is at most one. Such a stratum with a
-tree of simple spheres attached has nonnegative expected dimension exactly when it has no
-nonconstant sphere bubble and at most `i₁ + i₂ - i₀ - 2n + 2 c₁(A')` trajectories and cylinders
-have broken off in total. So in a problem of expected dimension zero only the unbroken
-configurations of two negative planes, a pair of pants and a positive plane remain. -/
+long-neck end between critical points of Morse indices $`i_1 = h_1 0`, $`i_2 = h_2 0` and
+$`i_0 = h_0(\operatorname{last}(k_0))`, in a total class $`A'` for which the stratum with
+$`k_1 + k_2 + k_0` broken-off Morse trajectories and $`l_1 + l_2 + l_0` broken-off Floer cylinders
+has expected dimension at most one, for instance because $`i_1 + i_2 - i_0 - 2n + 2 c_1(A')` is at
+most one. Such a stratum with a tree of simple spheres attached has nonnegative expected dimension
+exactly when it has no nonconstant sphere bubble and at most $`i_1 + i_2 - i_0 - 2n + 2 c_1(A')`
+trajectories and cylinders have broken off in total. So in a problem of expected dimension zero only
+the unbroken configurations of two negative planes, a pair of pants and a positive plane remain. -/
 theorem sphereTreeDimension_comparisonNeckDimension_nonneg_iff (n : ℤ) (c : G →+ ℤ)
     {k₁ k₂ k₀ l₁ l₂ l₀ : ℕ} (h₁ : Fin (k₁ + 1) → ℤ) (h₂ : Fin (k₂ + 1) → ℤ)
     (h₀ : Fin (k₀ + 1) → ℤ) (g₁ : Fin (l₁ + 1) → ℤ) (g₂ : Fin (l₂ + 1) → ℤ)
@@ -412,13 +420,13 @@ theorem sphereTreeDimension_comparisonNeckDimension_nonneg_iff (n : ℤ) (c : G 
 /-! ### The end without perturbation -/
 
 /-- The expected dimension of the reduced stratum of a multiply covered core at the end of the PSS
-comparison family where the Hamiltonian perturbation vanishes, in a target of real dimension `2n`.
-There the core may be a cover `v ∘ φ` of a simple sphere `v` of class `B` by a branched cover `φ`
-of the three-pole sphere. Its reduction is the unparametrized simple sphere `v`, of expected
-dimension `2(n - 3) + 2 c₁(B)` (`TauCeti.unmarkedVirtualDimension`), marked at the images under
-`φ` of the three poles, of which `j` are distinct, each marked point adding two. The incidence
-conditions and the Morse chains at the poles are those of
-`TauCeti.Floer.comparisonCoreDimension`. -/
+comparison family where the Hamiltonian perturbation vanishes, in a target of real dimension $`2n`.
+There the core may be a cover $`v \circ \varphi` of a simple sphere $`v` of class {lean}`B` by a
+branched cover $`\varphi` of the three-pole sphere. Its reduction is the unparametrized simple
+sphere $`v`, of expected dimension $`2(n - 3) + 2 c_1(B)`
+({name}`TauCeti.unmarkedVirtualDimension`), marked at the images under $`\varphi` of the three
+poles, of which {lean}`j` are distinct, each marked point adding two. The incidence conditions and
+the Morse chains at the poles are those of {name}`TauCeti.Floer.comparisonCoreDimension`. -/
 def comparisonCoveredCoreDimension (n : ℤ) (c : G →+ ℤ) {k₁ k₂ k₀ : ℕ} (h₁ : Fin (k₁ + 1) → ℤ)
     (h₂ : Fin (k₂ + 1) → ℤ) (h₀ : Fin (k₀ + 1) → ℤ) (B : G) (j : ℕ) : ℤ :=
   unmarkedVirtualDimension n 0 (c B) + 2 * j - (2 * n - h₁ (Fin.last k₁)) -
@@ -433,10 +441,11 @@ theorem comparisonCoveredCoreDimension_def (n : ℤ) (c : G →+ ℤ) {k₁ k₂
           morseChainDimension h₀ := by
   rw [comparisonCoveredCoreDimension]
 
-/-- The reduced stratum of a core covering a simple sphere of class `B`, between critical points of
-Morse indices `i₁ = h₁ 0`, `i₂ = h₂ 0` and `i₀ = h₀ (last k₀)`, with `j` distinct marked points,
-has expected dimension `i₁ + i₂ - i₀ - 2n + 2 c₁(B)`, minus one for each of the `k₁ + k₂ + k₀`
-Morse trajectories that have broken off, minus two for each marked point lost to a coincidence. -/
+/-- The reduced stratum of a core covering a simple sphere of class {lean}`B`, between critical
+points of Morse indices $`i_1 = h_1 0`, $`i_2 = h_2 0` and $`i_0 = h_0(\operatorname{last}(k_0))`,
+with {lean}`j` distinct marked points, has expected dimension $`i_1 + i_2 - i_0 - 2n + 2 c_1(B)`,
+minus one for each of the $`k_1 + k_2 + k_0` Morse trajectories that have broken off, minus two for
+each marked point lost to a coincidence. -/
 theorem comparisonCoveredCoreDimension_eq (n : ℤ) (c : G →+ ℤ) {k₁ k₂ k₀ : ℕ}
     (h₁ : Fin (k₁ + 1) → ℤ) (h₂ : Fin (k₂ + 1) → ℤ) (h₀ : Fin (k₀ + 1) → ℤ) (B : G) (j : ℕ) :
     comparisonCoveredCoreDimension n c h₁ h₂ h₀ B j =
@@ -445,10 +454,10 @@ theorem comparisonCoveredCoreDimension_eq (n : ℤ) (c : G →+ ℤ) {k₁ k₂ 
     morseChainDimension_eq, morseChainDimension_eq]
   ring
 
-/-- **Multiply covered cores.** The reduced stratum of a core covering a simple sphere of class `B`
-`m` times, with `j` distinct marked points, has the expected dimension of the problem in the class
-`m B` of the core, minus `2 (m - 1) c₁(B)` and minus two for each marked point lost to a
-coincidence. -/
+/-- *Multiply covered cores.* The reduced stratum of a core covering a simple sphere of class
+{lean}`B` {lean}`m` times, with {lean}`j` distinct marked points, has the expected dimension of the
+problem in the class $`m B` of the core, minus $`2 (m - 1) c_1(B)` and minus two for each marked
+point lost to a coincidence. -/
 theorem comparisonCoveredCoreDimension_eq_comparisonCoreDimension_sub (n : ℤ) (c : G →+ ℤ)
     {k₁ k₂ k₀ : ℕ} (h₁ : Fin (k₁ + 1) → ℤ) (h₂ : Fin (k₂ + 1) → ℤ) (h₀ : Fin (k₀ + 1) → ℤ)
     (B : G) (m j : ℕ) :
@@ -458,16 +467,17 @@ theorem comparisonCoveredCoreDimension_eq_comparisonCoreDimension_sub (n : ℤ) 
   ring
 
 /-- With three distinct marked points the reduced stratum has the expected dimension of the problem
-in the class `B` of the simple sphere, which is that of a core that is not multiply covered. -/
+in the class {lean}`B` of the simple sphere, which is that of a core that is not multiply covered.
+-/
 theorem comparisonCoveredCoreDimension_three (n : ℤ) (c : G →+ ℤ) {k₁ k₂ k₀ : ℕ}
     (h₁ : Fin (k₁ + 1) → ℤ) (h₂ : Fin (k₂ + 1) → ℤ) (h₀ : Fin (k₀ + 1) → ℤ) (B : G) :
     comparisonCoveredCoreDimension n c h₁ h₂ h₀ B 3 = comparisonCoreDimension n c h₁ h₂ h₀ B := by
   rw [comparisonCoveredCoreDimension_eq_comparisonCoreDimension_sub n c h₁ h₂ h₀ B 1, one_smul]
   ring
 
-/-- **Multiple covers of spheres of Chern number zero.** A core covering a simple sphere of first
-Chern number zero any number `m` of times, with three distinct marked points, has the full expected
-dimension of the problem in its class `m B`: the dimension count does not exclude it. -/
+/-- *Multiple covers of spheres of Chern number zero.* A core covering a simple sphere of first
+Chern number zero any number {lean}`m` of times, with three distinct marked points, has the full
+expected dimension of the problem in its class $`m B`: the dimension count does not exclude it. -/
 theorem comparisonCoveredCoreDimension_three_eq_comparisonCoreDimension_nsmul (n : ℤ)
     (c : G →+ ℤ) {k₁ k₂ k₀ : ℕ} (h₁ : Fin (k₁ + 1) → ℤ) (h₂ : Fin (k₂ + 1) → ℤ)
     (h₀ : Fin (k₀ + 1) → ℤ) {B : G} (hB : c B = 0) (m : ℕ) :
@@ -476,13 +486,13 @@ theorem comparisonCoveredCoreDimension_three_eq_comparisonCoreDimension_nsmul (n
   rw [comparisonCoveredCoreDimension_eq_comparisonCoreDimension_sub n c h₁ h₂ h₀ B m, hB]
   ring
 
-/-- **Sphere trees on a multiply covered core.** On a target where every simple sphere has
-nonnegative first Chern number, a stratum of limits of the PSS comparison family at the end without
-perturbation, over a face of dimension `p` of the parameter space, whose core covers a simple
-sphere of class `B₀` `m` times with `j` distinct marked points and carries a tree of simple
-spheres, has expected dimension at most
-`i₁ + i₂ - i₀ - 2n + 2 c₁(A') + p - (k₁ + k₂ + k₀) - 2 #κ - 2 (m - 1) c₁(B₀) - 2 (3 - j)`, where
-`A' = m B₀ + ∑ v, B v` is the total class of the limit, including its bubbles. -/
+/-- *Sphere trees on a multiply covered core.* On a target where every simple sphere has nonnegative
+first Chern number, a stratum of limits of the PSS comparison family at the end without
+perturbation, over a face of dimension {lean}`p` of the parameter space, whose core covers a simple
+sphere of class {lean}`B₀` {lean}`m` times with {lean}`j` distinct marked points and carries a tree
+of simple spheres, has expected dimension at most
+$`i_1 + i_2 - i_0 - 2n + 2 c_1(A') + p - (k_1 + k_2 + k_0) - 2 \#\kappa - 2 (m - 1) c_1(B_0) - 2 (3 - j)`,
+where $`A' = m B_0 + \sum_v B(v)` is the total class of the limit, including its bubbles. -/
 theorem sphereTreeDimension_comparisonCoveredCoreDimension_add_le (n : ℤ) (c : G →+ ℤ)
     {k₁ k₂ k₀ : ℕ} (h₁ : Fin (k₁ + 1) → ℤ) (h₂ : Fin (k₂ + 1) → ℤ) (h₀ : Fin (k₀ + 1) → ℤ)
     (B₀ : G) (m j : ℕ) (p : ℤ) {B : ι → G} {B' : κ → G} {mv : ι → ℕ} {ρ : ι → κ}
@@ -500,15 +510,15 @@ theorem sphereTreeDimension_comparisonCoveredCoreDimension_add_le (n : ℤ) (c :
   exact (sphereTreeDimension_comparisonCoreDimension_add_le n c h₁ h₂ h₀ (m • B₀) _ hB hm hρ hc
     parent node root).trans_eq (by ring)
 
-/-- **The strata at the end without perturbation.** On a target where every simple sphere has
+/-- *The strata at the end without perturbation.* On a target where every simple sphere has
 nonnegative first Chern number, consider the limits of the PSS comparison family at the end without
-perturbation, over a face of dimension `p` of the parameter space, whose core covers a simple
-sphere of class `B₀` `m ≥ 1` times, with `j ≤ 3` distinct marked points, in a total class `A'` for
-which the stratum with `k₁ + k₂ + k₀` broken-off Morse trajectories has expected dimension at most
-one. Such a stratum with a tree of simple spheres attached has nonnegative expected dimension
-exactly when it has no nonconstant sphere bubble, its multiple-cover loss `(m - 1) c₁(B₀)`
-vanishes, its marked points are distinct and at most `i₁ + i₂ - i₀ - 2n + 2 c₁(A') + p` Morse
-trajectories have broken off. -/
+perturbation, over a face of dimension {lean}`p` of the parameter space, whose core covers a simple
+sphere of class {lean}`B₀` $`m \ge 1` times, with $`j \le 3` distinct marked points, in a total
+class $`A'` for which the stratum with $`k_1 + k_2 + k_0` broken-off Morse trajectories has expected
+dimension at most one. Such a stratum with a tree of simple spheres attached has nonnegative
+expected dimension exactly when it has no nonconstant sphere bubble, its multiple-cover loss
+$`(m - 1) c_1(B_0)` vanishes, its marked points are distinct and at most
+$`i_1 + i_2 - i_0 - 2n + 2 c_1(A') + p` Morse trajectories have broken off. -/
 theorem sphereTreeDimension_comparisonCoveredCoreDimension_add_nonneg_iff (n : ℤ) (c : G →+ ℤ)
     {k₁ k₂ k₀ : ℕ} (h₁ : Fin (k₁ + 1) → ℤ) (h₂ : Fin (k₂ + 1) → ℤ) (h₀ : Fin (k₀ + 1) → ℤ)
     {B₀ : G} {m j : ℕ} (p : ℤ) {B : ι → G} {B' : κ → G} {mv : ι → ℕ} {ρ : ι → κ}
@@ -532,16 +542,16 @@ theorem sphereTreeDimension_comparisonCoveredCoreDimension_add_nonneg_iff (n : �
     ring
   · omega
 
-/-- **The strata at the end without perturbation, for spheres of positive Chern number.** On a
-target where every simple sphere has nonnegative first Chern number, consider the limits of the PSS
-comparison family at the end without perturbation, over a face of dimension `p` of the parameter
-space, whose core covers a simple sphere of class `B₀` with `c₁(B₀) ≥ 1` `m` times, with `j ≤ 3`
-distinct marked points, in a total class `A'` for which the stratum with `k₁ + k₂ + k₀` broken-off
-Morse trajectories has expected dimension at most one. Such a stratum with a tree of simple spheres
-attached has nonnegative expected dimension exactly when it has no nonconstant sphere bubble, its
-core is not multiply covered, its marked points are distinct and at most
-`i₁ + i₂ - i₀ - 2n + 2 c₁(A') + p` Morse trajectories have broken off. Every nonconstant simple
-sphere of a positively monotone target has `c₁ ≥ 1`. -/
+/-- *The strata at the end without perturbation, for spheres of positive Chern number.* On a target
+where every simple sphere has nonnegative first Chern number, consider the limits of the PSS
+comparison family at the end without perturbation, over a face of dimension {lean}`p` of the
+parameter space, whose core covers a simple sphere of class {lean}`B₀` with $`c_1(B_0) \ge 1`
+{lean}`m` times, with $`j \le 3` distinct marked points, in a total class $`A'` for which the
+stratum with $`k_1 + k_2 + k_0` broken-off Morse trajectories has expected dimension at most one.
+Such a stratum with a tree of simple spheres attached has nonnegative expected dimension exactly
+when it has no nonconstant sphere bubble, its core is not multiply covered, its marked points are
+distinct and at most $`i_1 + i_2 - i_0 - 2n + 2 c_1(A') + p` Morse trajectories have broken off.
+Every nonconstant simple sphere of a positively monotone target has $`c_1 \ge 1`. -/
 theorem sphereTreeDimension_comparisonCoveredCoreDimension_add_nonneg_iff_of_one_le_chern
     (n : ℤ) (c : G →+ ℤ) {k₁ k₂ k₀ : ℕ} (h₁ : Fin (k₁ + 1) → ℤ) (h₂ : Fin (k₂ + 1) → ℤ)
     (h₀ : Fin (k₀ + 1) → ℤ) {B₀ : G} {m j : ℕ} (p : ℤ) {B : ι → G} {B' : κ → G} {mv : ι → ℕ}
@@ -560,16 +570,17 @@ theorem sphereTreeDimension_comparisonCoveredCoreDimension_add_nonneg_iff_of_one
     hρ hc (by omega) hm₀ hj hA parent node root).trans (and_congr_right fun _ => ?_)
   rw [mul_eq_zero, or_iff_left (by omega : c B₀ ≠ 0), sub_eq_zero, Nat.cast_eq_one]
 
-/-- **The strata at the end without perturbation, for spheres of Chern number zero.** On a target
+/-- *The strata at the end without perturbation, for spheres of Chern number zero.* On a target
 where every simple sphere has nonnegative first Chern number, consider the limits of the PSS
-comparison family at the end without perturbation, over a face of dimension `p` of the parameter
-space, whose core covers a simple sphere of class `B₀` with `c₁(B₀) = 0` `m` times, with `j ≤ 3`
-distinct marked points, in a total class `A'` for which the stratum with `k₁ + k₂ + k₀` broken-off
-Morse trajectories has expected dimension at most one. Such a stratum with a tree of simple spheres
-attached has nonnegative expected dimension exactly when it has no nonconstant sphere bubble, its
-marked points are distinct and at most `i₁ + i₂ - i₀ - 2n + 2 c₁(A') + p` Morse trajectories have
-broken off, whatever the multiplicity `m`: the multiple covers survive the dimension count. On a
-spherically `c₁`-zero target every simple sphere has `c₁ = 0`. -/
+comparison family at the end without perturbation, over a face of dimension {lean}`p` of the
+parameter space, whose core covers a simple sphere of class {lean}`B₀` with $`c_1(B_0) = 0`
+{lean}`m` times, with $`j \le 3` distinct marked points, in a total class $`A'` for which the
+stratum with $`k_1 + k_2 + k_0` broken-off Morse trajectories has expected dimension at most one.
+Such a stratum with a tree of simple spheres attached has nonnegative expected dimension exactly
+when it has no nonconstant sphere bubble, its marked points are distinct and at most
+$`i_1 + i_2 - i_0 - 2n + 2 c_1(A') + p` Morse trajectories have broken off, whatever the
+multiplicity {lean}`m`: the multiple covers survive the dimension count. On a spherically
+$`c_1`-zero target every simple sphere has $`c_1 = 0`. -/
 theorem sphereTreeDimension_comparisonCoveredCoreDimension_add_nonneg_iff_of_chern_eq_zero
     (n : ℤ) (c : G →+ ℤ) {k₁ k₂ k₀ : ℕ} (h₁ : Fin (k₁ + 1) → ℤ) (h₂ : Fin (k₂ + 1) → ℤ)
     (h₀ : Fin (k₀ + 1) → ℤ) {B₀ : G} {m j : ℕ} (p : ℤ) {B : ι → G} {B' : κ → G} {mv : ι → ℕ}

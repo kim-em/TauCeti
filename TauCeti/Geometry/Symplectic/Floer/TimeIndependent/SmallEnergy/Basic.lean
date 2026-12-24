@@ -7,56 +7,65 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Compactness.SmallEnergy
 public import TauCeti.Geometry.Symplectic.Floer.TimeIndependent.SmallHamiltonian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer cylinders of small energy for small Hamiltonians are time-independent
 
-Let `(V, ω)` be a symplectic vector space, `J` a constant almost complex structure tamed by `ω`,
-`H : V → ℝ` an autonomous `C³` Hamiltonian and `K ⊆ V` compact. For `ε ∈ [0, 1]` consider the
-Floer cylinders of `ε H`: maps `u : ℝ × ℝ → V` of period one in `t` solving
-`∂s u + J (∂t u - ε X_H(u)) = 0`, with image in `K`.
+Let $`(V, \omega)` be a symplectic vector space, $`J` a constant almost complex structure tamed by
+$`\omega`, $`H : V \to \mathbb{R}` an autonomous $`C^3` Hamiltonian and $`K \subseteq V` compact.
+For $`\varepsilon \in [0, 1]` consider the Floer cylinders of $`\varepsilon H`: maps
+$`u : \mathbb{R} \times \mathbb{R} \to V` of period one in $`t` solving
+$`\partial s u + J (\partial t u - \varepsilon X_H(u)) = 0`, with image in $`K`.
 
-**The a priori bound.** There are `δ > 0` and `M` such that every such cylinder whose Floer energy
-over the strip `ℝ × [0, 1]` is at most `δ` satisfies `‖du‖ ≤ M` everywhere, for every
-`ε ∈ [0, 1]`
-(`exists_pos_forall_norm_fderiv_le_of_setLIntegral_floerEnergyDensity_const_mul_le`). This is the
-case `Hs ε t = ε H`, `Js ε t = J`, `C = [0, 1]` of the same bound for a compact family of
+*The a priori bound.* There are $`\delta > 0` and $`M` such that every such cylinder whose Floer
+energy over the strip $`\mathbb{R} \times [0, 1]` is at most $`\delta` satisfies $`\|du\| \le M`
+everywhere, for every $`\varepsilon \in [0, 1]`
+({forward (full := TauCeti.SymplecticForm.exists_pos_forall_norm_fderiv_le_of_setLIntegral_floerEnergyDensity_const_mul_le)}`exists_pos_forall_norm_fderiv_le_of_setLIntegral_floerEnergyDensity_const_mul_le`).
+This is the case $`\operatorname{Hs}(\varepsilon, t) = \varepsilon H`,
+$`\operatorname{Js}(\varepsilon, t) = J`, $`C = [0, 1]` of the same bound for a compact family of
 Hamiltonians and almost complex structures
-(`exists_pos_forall_norm_fderiv_le_of_mem_of_setLIntegral_floerEnergyDensity_le`, in
-`TauCeti.Geometry.Symplectic.Floer.Compactness.SmallEnergy`): the point is that `δ` and `M` do
-not depend on `ε`.
+({name (full := TauCeti.SymplecticForm.exists_pos_forall_norm_fderiv_le_of_mem_of_setLIntegral_floerEnergyDensity_le)}`exists_pos_forall_norm_fderiv_le_of_mem_of_setLIntegral_floerEnergyDensity_le`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.Compactness.SmallEnergy`): the point is that $`\delta`
+and $`M` do not depend on $`\varepsilon`.
 
-**Time independence.** If moreover the derivatives of `X_H` are bounded everywhere,
-`‖dX_H‖ ≤ a` and `‖d²X_H‖ ≤ c`, and the inner product of `V` is the metric `ω(·, J ·)`, then there
-is `ε₀ > 0` such that for `0 ≤ ε ≤ ε₀` every such cylinder of energy at most `δ` is independent of
-`t`, and `s ↦ u(s, 0)` is an upward gradient line of `ε H`
-(`exists_pos_forall_eq_comp_fst_of_setLIntegral_floerEnergyDensity_const_mul_le`).
-Indeed `X_{ε H} = ε X_H`, so `‖dX_{ε H}‖ ≤ ε a` and `‖d²X_{ε H}‖ ≤ ε c`, while the a priori
-bound `M` does not depend on `ε`. For small `ε` the smallness condition `ε c M < 2 (2π - ε a)²` of
-`TauCeti.SymplecticForm.eq_comp_fst_of_isComplexLinearMap_perturbedFDeriv` holds.
+*Time independence.* If moreover the derivatives of $`X_H` are bounded everywhere, $`\|dX_H\| \le a`
+and $`\|d^2X_H\| \le c`, and the inner product of $`V` is the metric $`\omega(\cdot, J \cdot)`, then
+there is $`\varepsilon_0 > 0` such that for $`0 \le \varepsilon \le \varepsilon_0` every such
+cylinder of energy at most $`\delta` is independent of $`t`, and $`s \mapsto u(s, 0)` is an upward
+gradient line of $`\varepsilon H`
+({forward (full := TauCeti.SymplecticForm.exists_pos_forall_eq_comp_fst_of_setLIntegral_floerEnergyDensity_const_mul_le)}`exists_pos_forall_eq_comp_fst_of_setLIntegral_floerEnergyDensity_const_mul_le`).
+Indeed $`X_{\varepsilon H} = \varepsilon X_H`, so $`\|dX_{\varepsilon H}\| \le \varepsilon a` and
+$`\|d^2X_{\varepsilon H}\| \le \varepsilon c`, while the a priori bound $`M` does not depend on
+$`\varepsilon`. For small $`\varepsilon` the smallness condition
+$`\varepsilon c M < 2 (2\pi - \varepsilon a)^2` of
+{name}`TauCeti.SymplecticForm.eq_comp_fst_of_isComplexLinearMap_perturbedFDeriv` holds.
 
-This is the step of Floer's comparison of the Floer complex of a `C²`-small Morse Hamiltonian
-with its Morse complex that bounds the derivative of the Floer cylinders in terms of the
-Hamiltonian. A cylinder of `ε H` between two constant orbits has energy `ε` times the difference
-of the values of `H` at them, so for small `ε` its energy is below `δ`; that energy identity is not
-used here. The bounds on `X_H` hold for a Hamiltonian with compact support, and for a Hamiltonian
-invariant under a lattice `Λ ⊆ V`, the lift of a Hamiltonian on the flat torus `V / Λ`.
+This is the step of Floer's comparison of the Floer complex of a $`C^2`-small Morse Hamiltonian with
+its Morse complex that bounds the derivative of the Floer cylinders in terms of the Hamiltonian. A
+cylinder of $`\varepsilon H` between two constant orbits has energy $`\varepsilon` times the
+difference of the values of $`H` at them, so for small $`\varepsilon` its energy is below $`\delta`;
+that energy identity is not used here. The bounds on $`X_H` hold for a Hamiltonian with compact
+support, and for a Hamiltonian invariant under a lattice $`\Lambda \subseteq V`, the lift of a
+Hamiltonian on the flat torus $`V / \Lambda`.
 
 ## Main results
 
-* `exists_pos_forall_norm_fderiv_le_of_setLIntegral_floerEnergyDensity_const_mul_le`:
-  Floer cylinders of `ε H`, `ε ∈ [0, 1]`, in a compact set and of small energy have uniformly
-  bounded derivatives.
-* `exists_pos_forall_eq_comp_fst_of_setLIntegral_floerEnergyDensity_const_mul_le`:
-  for small `ε` they are independent of `t`, and are gradient lines of `ε H`.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_forall_norm_fderiv_le_of_setLIntegral_floerEnergyDensity_const_mul_le)}`exists_pos_forall_norm_fderiv_le_of_setLIntegral_floerEnergyDensity_const_mul_le`:
+  Floer cylinders of $`\varepsilon H`, $`\varepsilon \in [0, 1]`, in a compact set and of small
+  energy have uniformly bounded derivatives.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_forall_eq_comp_fst_of_setLIntegral_floerEnergyDensity_const_mul_le)}`exists_pos_forall_eq_comp_fst_of_setLIntegral_floerEnergyDensity_const_mul_le`:
+  for small $`\varepsilon` they are independent of $`t`, and are gradient lines of $`\varepsilon H`.
 
 ## References
 
-* A. Floer, *Witten's complex and infinite dimensional Morse theory*, J. Differential Geom.
-  **30** (1989), 207–221.
+* A. Floer, _Witten's complex and infinite dimensional Morse theory_, J. Differential Geom.
+  *30* (1989), 207–221.
 * D. Salamon and E. Zehnder, *Morse theory for periodic solutions of Hamiltonian systems and the
-  Maslov index*, Comm. Pure Appl. Math. **45** (1992), 1303–1360.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+  Maslov index*, Comm. Pure Appl. Math. *45* (1992), 1303–1360.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Section 8.1 (inhomogeneous equations).
 -/
 
@@ -70,13 +79,16 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {J : AlmostComplexStructure V} {H : V → ℝ}
 
-/-- **Floer cylinders of small energy for a family of small Hamiltonians have bounded
-derivatives.** Let `J` be a constant almost complex structure tamed by `ω`, `H` a `C³` autonomous
-Hamiltonian and `K ⊆ V` compact. There are `δ > 0` and `M` with the following property, for every
-`ε ∈ [0, 1]`. Let `u` be a `C³` solution of the Floer equation `∂s u + J (∂t u - ε X_H(u)) = 0`
-of `ε H dt`, of period one in `t`, with image in `K` and Floer energy at most `δ` over the strip
-`ℝ × [0, 1]`. Then `‖du‖ ≤ M` everywhere. This is the case `Hs ε t = ε H`, `Js ε t = J`,
-`C = [0, 1]` of `exists_pos_forall_norm_fderiv_le_of_mem_of_setLIntegral_floerEnergyDensity_le`. -/
+/-- *Floer cylinders of small energy for a family of small Hamiltonians have bounded derivatives.*
+Let {lean}`J` be a constant almost complex structure tamed by {lean}`ω`, {lean}`H` a $`C^3`
+autonomous Hamiltonian and $`K \subseteq V` compact. There are $`\delta > 0` and $`M` with the
+following property, for every $`\varepsilon \in [0, 1]`. Let $`u` be a $`C^3` solution of the Floer
+equation $`\partial s u + J (\partial t u - \varepsilon X_H(u)) = 0` of $`\varepsilon H dt`, of
+period one in $`t`, with image in {lean}`K` and Floer energy at most $`\delta` over the strip
+$`\mathbb{R} \times [0, 1]`. Then $`\|du\| \le M` everywhere. This is the case
+$`\operatorname{Hs}(\varepsilon, t) = \varepsilon H`, $`\operatorname{Js}(\varepsilon, t) = J`,
+$`C = [0, 1]` of
+{name}`exists_pos_forall_norm_fderiv_le_of_mem_of_setLIntegral_floerEnergyDensity_le`. -/
 theorem exists_pos_forall_norm_fderiv_le_of_setLIntegral_floerEnergyDensity_const_mul_le
     (hJ : ω.Tames J) (hH : ContDiff ℝ 3 H) {K : Set V} (hK : IsCompact K) :
     ∃ δ > 0, ∃ M, ∀ ⦃ε : ℝ⦄ ⦃u : ℝ × ℝ → V⦄, ε ∈ Icc (0 : ℝ) 1 → ContDiff ℝ 3 u →
@@ -93,8 +105,9 @@ theorem exists_pos_forall_norm_fderiv_le_of_setLIntegral_floerEnergyDensity_cons
     (contDiff_fst.mul (hH.comp (contDiff_snd.comp contDiff_snd))) (fun _ _ _ ↦ rfl)
     contDiff_const isCompact_Icc hK fun _ _ _ _ _ ↦ hJ
 
-/-- The smallness conditions `ε a < 2π` and `ε b < 2 (2π - ε a)²` hold for
-`ε ≤ min (π / (a + 1)) (π² / (b + 1))`. -/
+/-- The smallness conditions $`\varepsilon a < 2\pi` and
+$`\varepsilon b < 2 (2\pi - \varepsilon a)^2` hold for
+$`\varepsilon \le \min (\pi / (a + 1)) (\pi^2 / (b + 1))`. -/
 private theorem mul_lt_two_mul_pi_and_mul_lt_of_le_div {ε a b : ℝ} (ha0 : 0 ≤ a) (hb0 : 0 ≤ b)
     (hεa : ε ≤ π / (a + 1)) (hεb : ε ≤ π ^ 2 / (b + 1)) :
     ε * a < 2 * π ∧ ε * b < 2 * (2 * π - ε * a) ^ 2 := by
@@ -110,14 +123,16 @@ private theorem mul_lt_two_mul_pi_and_mul_lt_of_le_div {ε a b : ℝ} (ha0 : 0 �
     exact (mul_le_mul_of_nonneg_right hεb hb0).trans_lt h
   exact ⟨by linarith [pi_pos], by nlinarith [pi_pos]⟩
 
-/-- **Floer cylinders of small energy for a small Hamiltonian are time-independent gradient
-lines.** Let the inner product of `V` be the metric `ω(·, J ·)` of a constant compatible almost
-complex structure `J`, let `H` be a `C³` autonomous Hamiltonian with `‖dX_H‖ ≤ a` and
-`‖d²X_H‖ ≤ c` everywhere, and let `K ⊆ V` be compact. There are `ε₀ > 0` and `δ > 0` with the
-following property, for every `ε ∈ [0, ε₀]`. Let `u` be a `C³` solution of the Floer equation
-`∂s u + J (∂t u - ε X_H(u)) = 0` of `ε H dt`, of period one in `t`, with image in `K` and Floer
-energy at most `δ` over the strip `ℝ × [0, 1]`. Then `u(s, t) = u(s, 0)`, and `γ(s) = u(s, 0)`
-solves `γ' = ∇(ε H)(γ)`. -/
+/-- *Floer cylinders of small energy for a small Hamiltonian are time-independent gradient lines.*
+Let the inner product of {lean}`V` be the metric $`\omega(\cdot, J \cdot)` of a constant compatible
+almost complex structure {lean}`J`, let {lean}`H` be a $`C^3` autonomous Hamiltonian with
+$`\|dX_H\| \le a` and $`\|d^2X_H\| \le c` everywhere, and let $`K \subseteq V` be compact. There are
+$`\varepsilon_0 > 0` and $`\delta > 0` with the following property, for every
+$`\varepsilon \in [0, \varepsilon_0]`. Let $`u` be a $`C^3` solution of the Floer equation
+$`\partial s u + J (\partial t u - \varepsilon X_H(u)) = 0` of $`\varepsilon H dt`, of period one in
+$`t`, with image in {lean}`K` and Floer energy at most $`\delta` over the strip
+$`\mathbb{R} \times [0, 1]`. Then $`u(s, t) = u(s, 0)`, and $`\gamma(s) = u(s, 0)` solves
+$`\gamma' = \nabla(\varepsilon H)(\gamma)`. -/
 theorem exists_pos_forall_eq_comp_fst_of_setLIntegral_floerEnergyDensity_const_mul_le
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hH : ContDiff ℝ 3 H) {a c : ℝ}
     (ha : ∀ x, ‖fderiv ℝ (ω.hamiltonianVectorField H) x‖ ≤ a)

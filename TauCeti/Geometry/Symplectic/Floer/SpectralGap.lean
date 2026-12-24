@@ -10,75 +10,83 @@ import TauCeti.Geometry.Symplectic.CompatibleMetric
 import TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.Estimate
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.MeasureTheory.Integral.Rectangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stationary cylinder estimate on the whole cylinder
 
-Let `(V, ω)` be a symplectic vector space, `J_t` a continuous family of almost complex structures
-and `S_t` a continuous family of endomorphisms, with associated forms `g_t = ω(·, J_t ·)`. The
-stationary cylinder operator `D ξ = ∂s ξ + J_t (∂t ξ - S_t ξ)` of
-`TauCeti.Floer.stationaryCylinderOperator` describes the linearized Floer equation on a cylindrical
-end asymptotic to an orbit with linearized Hamiltonian vector field `S_t`. The file
-`TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.Estimate` bounds `D` below in `L²` on finite
-strips `[a, b] × [0, 1]`, for maps vanishing on the two boundary slices. This file proves the
-estimate on the whole cylinder for maps decaying as `|s| → ∞`, and for the weighted operators
-`D - δ` with `δ` close to `0`.
+Let $`(V, \omega)` be a symplectic vector space, $`J_t` a continuous family of almost complex
+structures and $`S_t` a continuous family of endomorphisms, with associated forms
+$`g_t = \omega(\cdot, J_t \cdot)`. The stationary cylinder operator
+$`D \xi = \partial s \xi + J_t (\partial t \xi - S_t \xi)` of
+{name}`TauCeti.Floer.stationaryCylinderOperator` describes the linearized Floer equation on a
+cylindrical end asymptotic to an orbit with linearized Hamiltonian vector field $`S_t`. The file
+{module}`TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.Estimate` bounds $`D` below in $`L^2`
+on finite strips $`[a, b] \times [0, 1]`, for maps vanishing on the two boundary slices. This file
+proves the estimate on the whole cylinder for maps decaying as $`|s| \to \infty`, and for the
+weighted operators $`D - \delta` with $`\delta` close to $`0`.
 
-**The spectral gap.** If the return map `Ψ(1)` of `ζ' = S_t ζ` satisfies `det (1 - Ψ(1)) ≠ 0`
-and every `J_t` is `ω`-tame, there is a constant `C` with
+*The spectral gap.* If the return map $`\Psi(1)` of $`\zeta' = S_t \zeta` satisfies
+$`\det (1 - \Psi(1)) \ne 0` and every $`J_t` is $`\omega`-tame, there is a constant $`C` with
 
-`∫₀¹ g_t(ζ, ζ) dt ≤ C ∫₀¹ g_t(A ζ, A ζ) dt`
+$`\int_0^1 g_t(\zeta, \zeta)\, dt \le C \int_0^1 g_t(A \zeta, A \zeta)\, dt`
 
-for every `C¹` loop `ζ` with `ζ 1 = ζ 0`, where `A ζ = J_t (ζ' - S_t ζ)` is the asymptotic
-operator
-(`TauCeti.Floer.exists_forall_integral_associatedBilinForm_le_mul_integral_asymptoticOperator`).
-For compatible `J_t` and infinitesimally symplectic `S_t`, `A` is symmetric for the pairing
-`∫₀¹ g_t` (`TauCeti.Floer.integral_associatedBilinForm_asymptoticOperator_comm`), and the estimate
-bounds `A` away from `0` in this norm: a loop with `A ζ = λ ζ` and `C λ² < 1` has
-`∫₀¹ g_t(ζ, ζ) = 0`.
+for every $`C^1` loop $`\zeta` with $`\zeta 1 = \zeta 0`, where
+$`A \zeta = J_t (\zeta' - S_t \zeta)` is the asymptotic operator
+({name}`TauCeti.Floer.exists_forall_integral_associatedBilinForm_le_mul_integral_asymptoticOperator`).
+For compatible $`J_t` and infinitesimally symplectic $`S_t`, $`A` is symmetric for the pairing
+$`\int_0^1 g_t` ({name}`TauCeti.Floer.integral_associatedBilinForm_asymptoticOperator_comm`), and
+the estimate bounds $`A` away from $`0` in this norm: a loop with $`A \zeta = \lambda \zeta` and
+$`C \lambda^2 < 1` has $`\int_0^1 g_t(\zeta, \zeta) = 0`.
 
-**The stationary cylinder estimate.** Let every `J_t` be `ω`-compatible and every `S_t`
-infinitesimally symplectic, and let `ξ` be a `C²` map of the cylinder, of period one in `t`, which
-tends to zero together with `∂t ξ` as `|s| → ∞`, uniformly in `t`, and whose image `D ξ` is
-square integrable on `ℝ × [0, 1]`. Letting the strip `[a, b] × [0, 1]` exhaust the cylinder in
-the energy identity `TauCeti.Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator`,
-whose boundary terms vanish in the limit, gives
+*The stationary cylinder estimate.* Let every $`J_t` be $`\omega`-compatible and every $`S_t`
+infinitesimally symplectic, and let $`\xi` be a $`C^2` map of the cylinder, of period one in $`t`,
+which tends to zero together with $`\partial t \xi` as $`|s| \to \infty`, uniformly in $`t`, and
+whose image $`D \xi` is square integrable on $`\mathbb{R} \times [0, 1]`. Letting the strip
+$`[a, b] \times [0, 1]` exhaust the cylinder in the energy identity
+{name}`TauCeti.Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator`, whose boundary
+terms vanish in the limit, gives
 
-`∫ (g(∂s ξ, ∂s ξ) + g(∂t ξ - S ξ, ∂t ξ - S ξ)) ≤ ∫ g(D ξ, D ξ)`
+$`\int (g(\partial s \xi, \partial s \xi) + g(\partial t \xi - S \xi, \partial t \xi - S \xi)) \le \int g(D \xi, D \xi)`
 
 with both sides finite
-(`TauCeti.Floer.integrableOn_and_setIntegral_le_setIntegral_stationaryCylinderOperator`). If
-moreover `det (1 - Ψ(1)) ≠ 0`, the spectral gap on each slice `s = const` bounds
-`∫₀¹ g(ξ, ξ)` by `C ∫₀¹ g(∂t ξ - S ξ, ∂t ξ - S ξ)`, and hence
+({forward}`TauCeti.Floer.integrableOn_and_setIntegral_le_setIntegral_stationaryCylinderOperator`).
+If moreover $`\det (1 - \Psi(1)) \ne 0`, the spectral gap on each slice $`s = \operatorname{const}`
+bounds $`\int_0^1 g(\xi, \xi)` by $`C \int_0^1 g(\partial t \xi - S \xi, \partial t \xi - S \xi)`,
+and hence
 
-`∫ g(ξ, ξ) ≤ C ∫ g(D ξ, D ξ)`
+$`\int g(\xi, \xi) \le C \int g(D \xi, D \xi)`
 
-over the cylinder, with a constant `C` independent of `ξ`
-(`TauCeti.Floer.exists_setIntegral_le_mul_setIntegral_stationaryCylinderOperator`). Together these
-control `ξ`, `∂s ξ` and `∂t ξ - S ξ` in `L²` by `D ξ`. This is the a priori estimate which, on the
-Sobolev completion, makes `D` injective with closed range at a nondegenerate orbit.
+over the cylinder, with a constant $`C` independent of $`\xi`
+({forward}`TauCeti.Floer.exists_setIntegral_le_mul_setIntegral_stationaryCylinderOperator`).
+Together these control $`\xi`, $`\partial s \xi` and $`\partial t \xi - S \xi` in $`L^2` by
+$`D \xi`. This is the a priori estimate which, on the Sobolev completion, makes $`D` injective with
+closed range at a nondegenerate orbit.
 
-**The weighted operator.** Conjugating `D` by the weight `e^{δ s}` gives `D - δ`, the stationary
-cylinder operator of `S_t - δ J_t` (`TauCeti.Floer.stationaryCylinderOperator_exp_smul`). For
-compatible `J_t` the family `S_t - δ J_t` is again infinitesimally symplectic, and if
-`det (1 - Ψ(1)) ≠ 0` its return map stays nondegenerate for all small `δ`
-(`TauCeti.Floer.eventually_det_one_sub_dysonSeriesLeft_sub_smul_ne_zero`). So the estimate
-holds for `D - δ` for every weight `δ` close to `0`
-(`Floer.eventually_exists_setIntegral_le_mul_setIntegral_stationaryCylinderOperator_sub_smul`),
+*The weighted operator.* Conjugating $`D` by the weight $`e^{\delta s}` gives $`D - \delta`, the
+stationary cylinder operator of $`S_t - \delta J_t`
+({name}`TauCeti.Floer.stationaryCylinderOperator_exp_smul`). For compatible $`J_t` the family
+$`S_t - \delta J_t` is again infinitesimally symplectic, and if $`\det (1 - \Psi(1)) \ne 0` its
+return map stays nondegenerate for all small $`\delta`
+({name}`TauCeti.Floer.eventually_det_one_sub_dysonSeriesLeft_sub_smul_ne_zero`). So the estimate
+holds for $`D - \delta` for every weight $`\delta` close to $`0`
+({forward (full := TauCeti.Floer.eventually_exists_setIntegral_le_mul_setIntegral_stationaryCylinderOperator_sub_smul)}`Floer.eventually_exists_setIntegral_le_mul_setIntegral_stationaryCylinderOperator_sub_smul`),
 in particular at a nondegenerate orbit of a Hamiltonian (the theorem of the same name in
-`TauCeti.SymplecticForm`): this is the estimate for the linearized operator on the weighted
-spaces of maps decaying like `e^{-δ s}`.
+{name}`TauCeti.SymplecticForm`): this is the estimate for the linearized operator on the weighted
+spaces of maps decaying like $`e^{-\delta s}`.
 
-The Sobolev realizations of `A` and `D`, their surjectivity and the Fredholm theory of the
+The Sobolev realizations of $`A` and $`D`, their surjectivity and the Fredholm theory of the
 linearized operator on a punctured domain are not treated here.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the operator `∂s + A` at a nondegenerate orbit.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the operator $`\partial s + A` at a nondegenerate orbit.
 * D. Salamon and E. Zehnder, *Morse theory for periodic solutions of Hamiltonian systems and the
   Maslov index*, Comm. Pure Appl. Math. 45 (1992), 1303–1360.
-* A. Floer, *The unregularized gradient flow of the symplectic action*, Comm. Pure Appl. Math. 41
+* A. Floer, _The unregularized gradient flow of the symplectic action_, Comm. Pure Appl. Math. 41
   (1988), 775–813.
 -/
 
@@ -98,12 +106,14 @@ section Cylinder
 
 variable {ξ : ℝ × ℝ → V}
 
-/-- **The energy estimate of the stationary cylinder operator.** Let each `J_t` be
-`ω`-compatible and depend continuously on `t`, and let each `S_t` be infinitesimally symplectic.
-Let `ξ` be a `C²` map of period one in `t` which tends to zero together with `∂t ξ` as
-`|s| → ∞`, uniformly in `t`, and such that `g(D ξ, D ξ)` is integrable on `ℝ × [0, 1]`, where
-`g_t = ω(·, J_t ·)`. Then `g(∂s ξ, ∂s ξ) + g(∂t ξ - S ξ, ∂t ξ - S ξ)` is integrable on
-`ℝ × [0, 1]`, with integral at most that of `g(D ξ, D ξ)`. No nondegeneracy is needed. -/
+/-- *The energy estimate of the stationary cylinder operator.* Let each $`J_t` be
+{lean}`ω`-compatible and depend continuously on $`t`, and let each $`S_t` be infinitesimally
+symplectic. Let {lean}`ξ` be a $`C^2` map of period one in $`t` which tends to zero together with
+$`\partial t \xi` as $`|s| \to \infty`, uniformly in $`t`, and such that $`g(D \xi, D \xi)` is
+integrable on $`\mathbb{R} \times [0, 1]`, where $`g_t = \omega(\cdot, J_t \cdot)`. Then
+$`g(\partial s \xi, \partial s \xi) + g(\partial t \xi - S \xi, \partial t \xi - S \xi)` is
+integrable on $`\mathbb{R} \times [0, 1]`, with integral at most that of $`g(D \xi, D \xi)`. No
+nondegeneracy is needed. -/
 theorem integrableOn_and_setIntegral_le_setIntegral_stationaryCylinderOperator
     (hJ : ∀ t, ω.Compatible (J t)) (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2)
     (hS : ∀ t v w, ω (S t v) w + ω v (S t w) = 0) (hSc : Continuous S) (hξ : ContDiff ℝ 2 ξ)
@@ -149,13 +159,14 @@ theorem integrableOn_and_setIntegral_le_setIntegral_stationaryCylinderOperator
   simp only [Φ] at h ⊢
   linarith
 
-/-- **The estimate of the stationary cylinder operator at a nondegenerate orbit.** Let each
-`J_t` be `ω`-compatible and depend continuously on `t`, let each `S_t` be infinitesimally
-symplectic, and suppose that `det (1 - Ψ(1)) ≠ 0` for the return map `Ψ(1)` of `ζ' = S_t ζ`. Then
-there is a constant `C ≥ 0` with the following property. For every `C²` map `ξ` of period one in
-`t` which tends to zero together with `∂t ξ` as `|s| → ∞`, uniformly in `t`, and such that
-`g(D ξ, D ξ)` is integrable on `ℝ × [0, 1]`, where `g_t = ω(·, J_t ·)`, the function `g(ξ, ξ)` is
-integrable on `ℝ × [0, 1]` and `∫ g(ξ, ξ) ≤ C ∫ g(D ξ, D ξ)`. -/
+/-- *The estimate of the stationary cylinder operator at a nondegenerate orbit.* Let each $`J_t` be
+{lean}`ω`-compatible and depend continuously on $`t`, let each $`S_t` be infinitesimally symplectic,
+and suppose that $`\det (1 - \Psi(1)) \ne 0` for the return map $`\Psi(1)` of $`\zeta' = S_t \zeta`.
+Then there is a constant $`C \ge 0` with the following property. For every $`C^2` map $`\xi` of
+period one in $`t` which tends to zero together with $`\partial t \xi` as $`|s| \to \infty`,
+uniformly in $`t`, and such that $`g(D \xi, D \xi)` is integrable on $`\mathbb{R} \times [0, 1]`,
+where $`g_t = \omega(\cdot, J_t \cdot)`, the function $`g(\xi, \xi)` is integrable on
+$`\mathbb{R} \times [0, 1]` and $`\int g(\xi, \xi) \le C \int g(D \xi, D \xi)`. -/
 theorem exists_setIntegral_le_mul_setIntegral_stationaryCylinderOperator
     (hJ : ∀ t, ω.Compatible (J t)) (hJc : Continuous fun p : ℝ × V ↦ J p.1 p.2)
     (hS : ∀ t v w, ω (S t v) w + ω v (S t w) = 0) (hSc : Continuous S)
@@ -224,15 +235,18 @@ theorem exists_setIntegral_le_mul_setIntegral_stationaryCylinderOperator
   rw [integral_const_mul]
   exact mul_le_mul_of_nonneg_left hEle hC
 
-/-- **The weighted estimate on the whole cylinder.** Let each `J_t` be `ω`-compatible and depend
-continuously on `t`, let each `S_t` be infinitesimally symplectic, and suppose that
-`det (1 - Ψ(1)) ≠ 0` for the return map `Ψ(1)` of `ζ' = S_t ζ`. Then for every weight `δ` close
-enough to `0` there is a constant `C ≥ 0` such that every `C²` map `ξ` of period one in `t`, which
-tends to zero together with `∂t ξ` as `|s| → ∞` and for which `g((D - δ) ξ, (D - δ) ξ)` is
-integrable on `ℝ × [0, 1]`, satisfies `∫ g(ξ, ξ) ≤ C ∫ g((D - δ) ξ, (D - δ) ξ)` there, for
-`g_t = ω(·, J_t ·)`. The weighted operator `D - δ` is the stationary cylinder operator of
-`S_t - δ J_t` (`stationaryCylinderOperator_sub_smul`), whose return map stays nondegenerate for
-small `δ` (`eventually_det_one_sub_dysonSeriesLeft_sub_smul_ne_zero`). -/
+/-- *The weighted estimate on the whole cylinder.* Let each $`J_t` be {lean}`ω`-compatible and
+depend continuously on $`t`, let each $`S_t` be infinitesimally symplectic, and suppose that
+$`\det (1 - \Psi(1)) \ne 0` for the return map $`\Psi(1)` of $`\zeta' = S_t \zeta`. Then for every
+weight $`\delta` close enough to $`0` there is a constant $`C \ge 0` such that every $`C^2` map
+$`\xi` of period one in $`t`, which tends to zero together with $`\partial t \xi` as
+$`|s| \to \infty` and for which $`g((D - \delta) \xi, (D - \delta) \xi)` is integrable on
+$`\mathbb{R} \times [0, 1]`, satisfies
+$`\int g(\xi, \xi) \le C \int g((D - \delta) \xi, (D - \delta) \xi)` there, for
+$`g_t = \omega(\cdot, J_t \cdot)`. The weighted operator $`D - \delta` is the stationary cylinder
+operator of $`S_t - \delta J_t` ({name}`stationaryCylinderOperator_sub_smul`), whose return map
+stays nondegenerate for small $`\delta`
+({name}`eventually_det_one_sub_dysonSeriesLeft_sub_smul_ne_zero`). -/
 theorem eventually_exists_setIntegral_le_mul_setIntegral_stationaryCylinderOperator_sub_smul
     (hJ : ∀ t, ω.Compatible (J t)) (hJc : Continuous J)
     (hS : ∀ t v w, ω (S t v) w + ω v (S t w) = 0) (hSc : Continuous S)
@@ -271,16 +285,17 @@ namespace SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
 open Floer in
-/-- **The weighted stationary cylinder estimate at a nondegenerate orbit.** Let `x` be an orbit
-of a jointly `C²` time-dependent Hamiltonian `H` whose suspended vector field is globally
-Lipschitz, with `x(0)` a nondegenerate fixed point of the time-one map, let `J_t` be a continuous
-family of `ω`-compatible structures, and let `D = ∂s + J_t (∂t - S_t)` be the stationary cylinder
-operator along `x`, with `S_t = dX_{H_t}(x(t))`. Then for every weight `δ` close enough to `0`
-there is a constant `C ≥ 0` such that every `C²` map `ξ` of period one in `t`, which tends to zero
-together with `∂t ξ` as `|s| → ∞` and for which `g((D - δ) ξ, (D - δ) ξ)` is integrable on
-`ℝ × [0, 1]`, satisfies `∫ g(ξ, ξ) ≤ C ∫ g((D - δ) ξ, (D - δ) ξ)` there, for
-`g_t = ω(·, J_t ·)`. By `TauCeti.Floer.stationaryCylinderOperator_exp_smul`, `D - δ` is `D`
-conjugated by the weight `e^{δ s}`. -/
+/-- *The weighted stationary cylinder estimate at a nondegenerate orbit.* Let {lean}`x` be an orbit
+of a jointly $`C^2` time-dependent Hamiltonian {lean}`H` whose suspended vector field is globally
+Lipschitz, with $`x(0)` a nondegenerate fixed point of the time-one map, let $`J_t` be a continuous
+family of {lean}`ω`-compatible structures, and let $`D = \partial s + J_t (\partial t - S_t)` be the
+stationary cylinder operator along {lean}`x`, with $`S_t = dX_{H_t}(x(t))`. Then for every weight
+$`\delta` close enough to $`0` there is a constant $`C \ge 0` such that every $`C^2` map $`\xi` of
+period one in $`t`, which tends to zero together with $`\partial t \xi` as $`|s| \to \infty` and for
+which $`g((D - \delta) \xi, (D - \delta) \xi)` is integrable on $`\mathbb{R} \times [0, 1]`,
+satisfies $`\int g(\xi, \xi) \le C \int g((D - \delta) \xi, (D - \delta) \xi)` there, for
+$`g_t = \omega(\cdot, J_t \cdot)`. By {name}`TauCeti.Floer.stationaryCylinderOperator_exp_smul`,
+$`D - \delta` is $`D` conjugated by the weight $`e^{\delta s}`. -/
 theorem eventually_exists_setIntegral_le_mul_setIntegral_stationaryCylinderOperator_sub_smul
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} {K : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))

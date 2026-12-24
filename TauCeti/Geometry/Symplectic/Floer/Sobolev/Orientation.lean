@@ -11,100 +11,108 @@ import TauCeti.Analysis.Calculus.ContDiff.Prod
 import TauCeti.Geometry.Symplectic.Complex.InnerProductSpace
 public import TauCeti.Geometry.Symplectic.Floer.Continuation.Path
 import TauCeti.Geometry.Symplectic.Floer.Continuation.SemiFredholm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation transport for the linearized Floer operator along paths of data and maps
 
-Let `D_u : W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` be the Sobolev realization
-(`TauCeti.SymplecticForm.floerSobolevOperator`) of the linearized Floer operator along a map `u`
-of the cylinder into a finite-dimensional complex inner product space `F` with `ω = Im ⟪·, ·⟫`,
-asymptotic to nondegenerate one-periodic orbits `x₋` and `x₊` of fixed end Hamiltonians `H₋` and
-`H₊`. For Floer data `(J, K_s, K_t)` with compatible almost complex structures, cylindrical near
-the ends with these end Hamiltonians, `D_u` is Fredholm
-(`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`), so it has a
-determinant line `det (ker D_u) ⊗ (det (coker D_u))^*`. Orienting the moduli spaces of Floer
-trajectories starts from orientations of these lines, and they must be compared for different
-choices of the data.
+Let $`D_u : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)` be the Sobolev
+realization ({name}`TauCeti.SymplecticForm.floerSobolevOperator`) of the linearized Floer operator
+along a map $`u` of the cylinder into a finite-dimensional complex inner product space $`F` with
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, asymptotic to nondegenerate one-periodic
+orbits $`x_-` and $`x_+` of fixed end Hamiltonians $`H_-` and $`H_+`. For Floer data
+$`(J, K_s, K_t)` with compatible almost complex structures, cylindrical near the ends with these end
+Hamiltonians, $`D_u` is Fredholm
+({name}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`), so it
+has a determinant line $`\det(\ker D_u) \otimes (\det(\operatorname{coker} D_u))^*`. Orienting the
+moduli spaces of Floer trajectories starts from orientations of these lines, and they must be
+compared for different choices of the data.
 
-Along a path `μ ↦ (J_μ, K_{s,μ}, K_{t,μ})` of such data, jointly `C¹` in the parameter (with `C²`
-Hamiltonians), the operators `D_u` depend continuously on `μ` in the operator norm
-(`TauCeti.SymplecticForm.continuousOn_floerSobolevOperator_family`), so orientations of their
-determinant lines are transported along the path (`TauCeti.detLineOrientationTransport`). This
-file proves that the transport depends only on the endpoints of the path
-(`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_congr`): for two paths of
-data with the same end Hamiltonians, defined on `[[a, b]]` and agreeing at `a` and at `b`, the
-transports from `a` to `b` along the two paths agree, once the determinant lines of the equal
-operators at `a` and at `b` are identified. The almost complex structures of the ends may move
-along the paths. So for two choices of data joined by a path of such data (compatible,
-cylindrical near the ends with the same end Hamiltonians, along the same map `u`), the induced
-identification of orientations of the determinant lines of `D_u` does not depend on the path. In
+Along a path $`\mu \mapsto (J_{\mu}, K_{s,\mu}, K_{t,\mu})` of such data, jointly $`C^1` in the
+parameter (with $`C^2` Hamiltonians), the operators $`D_u` depend continuously on $`\mu` in the
+operator norm ({name}`TauCeti.SymplecticForm.continuousOn_floerSobolevOperator_family`), so
+orientations of their determinant lines are transported along the path
+({name}`TauCeti.detLineOrientationTransport`). This file proves that the transport depends only on
+the endpoints of the path
+({forward}`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_congr`): for two
+paths of data with the same end Hamiltonians, defined on $`[[a, b]]` and agreeing at $`a` and at
+$`b`, the transports from $`a` to $`b` along the two paths agree, once the determinant lines of the
+equal operators at $`a` and at $`b` are identified. The almost complex structures of the ends may
+move along the paths. So for two choices of data joined by a path of such data (compatible,
+cylindrical near the ends with the same end Hamiltonians, along the same map $`u`), the induced
+identification of orientations of the determinant lines of $`D_u` does not depend on the path. In
 particular, transport around a loop of data is trivial
-(`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_eq_map`), so the
-determinant lines are orientable over every loop of Floer data with fixed end Hamiltonians.
-For two paths of data with no condition at the endpoints, transport along the first path followed
-by the segment of data to the second path at the final parameter agrees with the segment at the
-initial parameter followed by transport along the second path
-(`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_pathAlmostComplex_comm`):
-the homotopy of data between the two paths is a square, and orientation transport around it
-commutes (`TauCeti.detLineOrientationTransport_comm`). With the second path constant, this
-compares the determinant lines of the members of a path with that of one fixed datum, compatibly
-with transport along the path.
+({forward}`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_eq_map`), so the
+determinant lines are orientable over every loop of Floer data with fixed end Hamiltonians. For two
+paths of data with no condition at the endpoints, transport along the first path followed by the
+segment of data to the second path at the final parameter agrees with the segment at the initial
+parameter followed by transport along the second path
+({forward}`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_pathAlmostComplex_comm`):
+the homotopy of data between the two paths is a square, and orientation transport around it commutes
+({name}`TauCeti.detLineOrientationTransport_comm`). With the second path constant, this compares the
+determinant lines of the members of a path with that of one fixed datum, compatibly with transport
+along the path.
 
 The proof joins the two paths by a homotopy of data relative to the endpoints: the path of data
-`TauCeti.Floer.pathAlmostComplex`, `TauCeti.Floer.pathHamiltonian` between them, on the domain
-`ℝ × (ℝ × ℝ)` of the parameter `μ` and the point of the cylinder. Its Hamiltonians run along the
-segment between those of the two paths, and its almost complex structures along the continuation
-homotopy `TauCeti.Floer.continuationAlmostComplex`, whose Cayley coordinates relative to the
-complex structure of `F` run along the segment between those of the two paths, so that they stay
-compatible. The homotopy of data is cylindrical near the ends with the same end Hamiltonians
-(`TauCeti.Floer.isCylindricalNearEnds_path`) and is `C¹` in both parameters, so its operators are
-Fredholm and continuous on the parameter rectangle, and orientation transport is invariant under it
-(`TauCeti.detLineOrientationTransport_eq_of_homotopy_of_eq`).
+{name}`TauCeti.Floer.pathAlmostComplex`, {name}`TauCeti.Floer.pathHamiltonian` between them, on the
+domain $`\mathbb{R} \times (\mathbb{R} \times \mathbb{R})` of the parameter $`\mu` and the point of
+the cylinder. Its Hamiltonians run along the segment between those of the two paths, and its almost
+complex structures along the continuation homotopy {name}`TauCeti.Floer.continuationAlmostComplex`,
+whose Cayley coordinates relative to the complex structure of $`F` run along the segment between
+those of the two paths, so that they stay compatible. The homotopy of data is cylindrical near the
+ends with the same end Hamiltonians ({name}`TauCeti.Floer.isCylindricalNearEnds_path`) and is $`C^1`
+in both parameters, so its operators are Fredholm and continuous on the parameter rectangle, and
+orientation transport is invariant under it
+({name}`TauCeti.detLineOrientationTransport_eq_of_homotopy_of_eq`).
 
 A moduli space of Floer trajectories varies the map as well as the data, so orientations of the
-determinant lines must also be compared along paths of maps. The maps here are `u + d(μ, ·)` for a
-`C³` path `d` vanishing for `|s| ≥ R_d`: they agree with `u` near the ends, so they have the same
-asymptotic orbits, and they need not solve the Floer equation. Moving the map is moving the data
-(`TauCeti.SymplecticForm.floerSobolevOperator_fun_add_eq_comp_add_right`): along `u + d(μ, ·)` the
-operator is that along `u` of the data read at the target point moved by `d(μ, ·)`, with `K_t`
-corrected by the linear function `-ω(∂t d(μ, ·), ·)`. The moved data are again compatible, `C¹`
-with `C²` Hamiltonians, and cylindrical near the ends with the same end data, so the statements
-for paths of data apply to them. Hence orientation transport along paths of data and maps with
-fixed ends depends only on the endpoints
-(`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_fun_add_congr`), it
-is trivial around loops of data and maps
-(`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_fun_add_eq_map`), and
-transport along two paths of data with the same path of maps commutes with the segments of data
+determinant lines must also be compared along paths of maps. The maps here are $`u + d(\mu, \cdot)`
+for a $`C^3` path $`d` vanishing for $`|s| \ge R_d`: they agree with $`u` near the ends, so they
+have the same asymptotic orbits, and they need not solve the Floer equation. Moving the map is
+moving the data ({name}`TauCeti.SymplecticForm.floerSobolevOperator_fun_add_eq_comp_add_right`):
+along $`u + d(\mu, \cdot)` the operator is that along $`u` of the data read at the target point
+moved by $`d(\mu, \cdot)`, with $`K_t` corrected by the linear function
+$`-\omega(\partial t d(\mu, \cdot), \cdot)`. The moved data are again compatible, $`C^1` with $`C^2`
+Hamiltonians, and cylindrical near the ends with the same end data, so the statements for paths of
+data apply to them. Hence orientation transport along paths of data and maps with fixed ends depends
+only on the endpoints
+({forward}`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_fun_add_congr`),
+it is trivial around loops of data and maps
+({forward}`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_fun_add_eq_map`),
+and transport along two paths of data with the same path of maps commutes with the segments of data
 between them at the endpoints, taken along the maps there
-(`detLineOrientationTransport_floerSobolevOperator_pathAlmostComplex_fun_add_comm` in the namespace
-`TauCeti.SymplecticForm`).
-The segments of the moved data are the moved segments of data
-(`TauCeti.Floer.pathAlmostComplex_comp_target`, `TauCeti.Floer.pathHamiltonian_comp_target`).
+({forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_pathAlmostComplex_fun_add_comm)}`detLineOrientationTransport_floerSobolevOperator_pathAlmostComplex_fun_add_comm`
+in the namespace {name}`TauCeti.SymplecticForm`). The segments of the moved data are the moved
+segments of data ({name}`TauCeti.Floer.pathAlmostComplex_comp_target`,
+{name}`TauCeti.Floer.pathHamiltonian_comp_target`).
 
 ## Main results
 
-* `TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_congr`: orientation
-  transport of the determinant lines of `D_u` along a path of Floer data with fixed end
+* {forward}`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_congr`:
+  orientation transport of the determinant lines of $`D_u` along a path of Floer data with fixed end
   Hamiltonians depends only on the data at the endpoints.
-* `TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_eq_map`: orientation
-  transport around a loop of Floer data with fixed end Hamiltonians is trivial.
-* `TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_pathAlmostComplex_comm`:
+* {forward}`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_eq_map`:
+  orientation transport around a loop of Floer data with fixed end Hamiltonians is trivial.
+* {forward}`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_pathAlmostComplex_comm`:
   orientation transport along two paths of Floer data commutes with the segments of data between
   them at the endpoints.
-* `TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_fun_add_congr`,
-  `TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_fun_add_eq_map` and
-  `detLineOrientationTransport_floerSobolevOperator_pathAlmostComplex_fun_add_comm` (in the
-  namespace `TauCeti.SymplecticForm`): the same along paths of Floer data and maps `u + d(μ, ·)`
-  agreeing with `u` near the ends.
+* {forward}`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_fun_add_congr`,
+  {forward}`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_fun_add_eq_map`
+  and
+  {forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_pathAlmostComplex_fun_add_comm)}`detLineOrientationTransport_floerSobolevOperator_pathAlmostComplex_fun_add_comm`
+  (in the namespace {name}`TauCeti.SymplecticForm`): the same along paths of Floer data and maps
+  $`u + d(\mu, \cdot)` agreeing with $`u` near the ends.
 
 ## References
 
 * A. Floer and H. Hofer, *Coherent orientations for periodic orbit problems in symplectic
   geometry*, Math. Z. 212 (1993), 13–38, on orienting the determinant lines of the linearized
   Floer operators through the contractibility of the spaces of data with fixed asymptotics.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Section 2.5, on the
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Section 2.5, on the
   Cayley transform and the convexity of the space of compatible structures.
 -/
 
@@ -123,10 +131,10 @@ section Transport
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- The square of data between two paths of Floer data, whose member at `(σ, μ)` is the member `σ`
-of the segment of data from the first path at `μ` to the second, has operators `D_u` continuous
-and Fredholm on `[[0, 1]] ×ˢ [[a, b]]`, when both paths are compatible and cylindrical near the
-ends with the same end Hamiltonians. -/
+/-- The square of data between two paths of Floer data, whose member at $`(\sigma, \mu)` is the
+member $`\sigma` of the segment of data from the first path at $`\mu` to the second, has operators
+$`D_u` continuous and Fredholm on {lean}`[[0, 1]] ×ˢ [[a, b]]`, when both paths are compatible and
+cylindrical near the ends with the same end Hamiltonians. -/
 private theorem
     continuousOn_and_isFredholm_floerSobolevOperator_pathAlmostComplex
     (ω : SymplecticForm F) (hω : ∀ v w, ω v w = (inner ℂ v w).im)
@@ -202,25 +210,26 @@ private theorem
       (fun _ y ↦ Floer.compatible_pathAlmostComplex h₀ (hJc₁ _ y) (hJc₂ _ y)) hu hXm hHm hHmper hxm
       hxmper hndm huxm hδm hXp hHp hHpper hxp hxpper hndp huxp hδp⟩
 
-/-- **Orientation transport for the linearized Floer operator depends only on the endpoints of
-the path of data.** Let `F` be a finite-dimensional complex inner product space whose symplectic
-form `ω` is `Im ⟪·, ·⟫`, let `H±` be one-periodic, jointly `C³` time-dependent Hamiltonians whose
-suspended vector fields are globally Lipschitz, with one-periodic orbits `x±` whose initial points
-are nondegenerate fixed points of the time-one map, and let `u` be a `C¹` map whose loops converge
-uniformly to `x₋` at `-∞` and to `x₊` at `+∞`, with slice defects `∂t u - X_{H±_t}(u)` tending
-uniformly to zero at the ends. Let `μ ↦ (J_{i,μ}, K_{s,i,μ}, K_{t,i,μ})`, `i = 1, 2`, be two
-paths of Floer data, jointly `C¹` in the parameter, the point of the cylinder and the target point
-(with `C²` Hamiltonians), with `ω`-compatible almost complex structures, cylindrical near the ends
-with end Hamiltonians `H±` for `μ ∈ [[a, b]]`, and with the same data at `μ = a` and at `μ = b`.
-Then
-transporting an orientation of the determinant line of `D_u` for the data at `a` to `b` along the
-first path, and along the second path, gives the same orientation of the determinant line of
-`D_u` for the data at `b`, once the determinant lines of the equal operators of the two paths at
-`a` and at `b` are identified by `LinearMap.detLineCongrOfEq`.
+/-- *Orientation transport for the linearized Floer operator depends only on the endpoints of the
+path of data.* Let {lean}`F` be a finite-dimensional complex inner product space whose symplectic
+form {lean}`ω` is $`\operatorname{Im} \langle \cdot, \cdot \rangle`, let $`H\pm` be one-periodic,
+jointly $`C^3` time-dependent Hamiltonians whose suspended vector fields are globally Lipschitz,
+with one-periodic orbits $`x\pm` whose initial points are nondegenerate fixed points of the time-one
+map, and let {lean}`u` be a $`C^1` map whose loops converge uniformly to $`x_-` at $`-\infty` and to
+$`x_+` at $`+\infty`, with slice defects $`\partial_t u - X_{H^\pm_t}(u)` tending uniformly to zero
+at the ends. Let $`\mu \mapsto (J_{i,\mu}, K_{s,i,\mu}, K_{t,i,\mu})`, $`i = 1, 2`, be two paths of
+Floer data, jointly $`C^1` in the parameter, the point of the cylinder and the target point (with
+$`C^2` Hamiltonians), with {lean}`ω`-compatible almost complex structures, cylindrical near the ends
+with end Hamiltonians $`H\pm` for $`\mu \in [[a, b]]`, and with the same data at $`\mu = a` and at
+$`\mu = b`. Then transporting an orientation of the determinant line of $`D_u` for the data at
+{lean}`a` to {lean}`b` along the first path, and along the second path, gives the same orientation
+of the determinant line of $`D_u` for the data at {lean}`b`, once the determinant lines of the equal
+operators of the two paths at {lean}`a` and at {lean}`b` are identified by
+{name}`LinearMap.detLineCongrOfEq`.
 
 The continuity and the Fredholm property of the two paths of operators, which orientation
-transport needs, hold by `TauCeti.SymplecticForm.continuousOn_floerSobolevOperator_family` and
-`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`. -/
+transport needs, hold by {name}`TauCeti.SymplecticForm.continuousOn_floerSobolevOperator_family` and
+{name}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`. -/
 theorem detLineOrientationTransport_floerSobolevOperator_congr (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im)
     {J₁ J₂ : ℝ × (ℝ × ℝ) → F → AlmostComplexStructure F} {Ks₁ Kt₁ Ks₂ Kt₂ : ℝ × (ℝ × ℝ) → F → ℝ}
@@ -290,13 +299,13 @@ theorem detLineOrientationTransport_floerSobolevOperator_congr (ω : SymplecticF
       simp only [Floer.pathAlmostComplex_of_eq h₀ _ (congrFun (hJb _) _),
         Floer.pathHamiltonian_of_eq _ (hKsb _), Floer.pathHamiltonian_of_eq _ (hKtb _)]
 
-/-- **Orientation transport around a loop of Floer data is trivial.** Under the hypotheses of
-`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_congr` on a single path
-`μ ↦ (J_μ, K_{s,μ}, K_{t,μ})` of Floer data with the same data at `μ = a` and at `μ = b`,
-transporting an orientation of the determinant line of `D_u` from `a` to `b` along the path is the
-identification of the determinant lines of the equal operators at `a` and at `b`. So the
-determinant lines of `D_u` are orientable over every loop of Floer data with fixed end
-Hamiltonians. -/
+/-- *Orientation transport around a loop of Floer data is trivial.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_congr` on a single
+path $`\mu \mapsto (J_{\mu}, K_{s,\mu}, K_{t,\mu})` of Floer data with the same data at $`\mu = a`
+and at $`\mu = b`, transporting an orientation of the determinant line of $`D_u` from {lean}`a` to
+{lean}`b` along the path is the identification of the determinant lines of the equal operators at
+{lean}`a` and at {lean}`b`. So the determinant lines of $`D_u` are orientable over every loop of
+Floer data with fixed end Hamiltonians. -/
 theorem detLineOrientationTransport_floerSobolevOperator_eq_map (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im)
     {J : ℝ × (ℝ × ℝ) → F → AlmostComplexStructure F} {Ks Kt : ℝ × (ℝ × ℝ) → F → ℝ}
@@ -356,22 +365,24 @@ theorem detLineOrientationTransport_floerSobolevOperator_eq_map (ω : Symplectic
   exact detLineOrientationTransport_eq_map_of_comp_eq_of_forall_eq hT _ _ _
     (fun μ _ ↦ (hconst μ).trans (hconst a).symm) _ _ key o
 
-/-- **Orientation transport commutes with the segments between two paths of Floer data.** Let
-`F`, `ω`, the end Hamiltonians `H±`, their nondegenerate orbits `x±` and the map `u` be as in
-`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_congr`, and let
-`μ ↦ (J_{i,μ}, K_{s,i,μ}, K_{t,i,μ})`, `i = 1, 2`, be two paths of Floer data as there, but with
-no condition at the endpoints. For a structure `J₀` compatible with `ω`, let `S_μ` be the segment
-of data from the data of the first path at `μ` to those of the second
-(`TauCeti.Floer.pathAlmostComplex` relative to `J₀`, `TauCeti.Floer.pathHamiltonian`), with
-parameter `σ ∈ [0, 1]`. Then transporting an orientation of the determinant line of `D_u` for the
-data of the first path at `a` along the first path to `b` and then along `S_b` gives the same
-orientation as transporting it along `S_a` and then along the second path, once the determinant
-lines of the equal operators at the corners are identified by `LinearMap.detLineCongrOfEq`.
+/-- *Orientation transport commutes with the segments between two paths of Floer data.* Let
+{lean}`F`, {lean}`ω`, the end Hamiltonians $`H\pm`, their nondegenerate orbits $`x\pm` and the map
+{lean}`u` be as in
+{name}`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_congr`, and let
+$`\mu \mapsto (J_{i,\mu}, K_{s,i,\mu}, K_{t,i,\mu})`, $`i = 1, 2`, be two paths of Floer data as
+there, but with no condition at the endpoints. For a structure {lean}`J₀` compatible with {lean}`ω`,
+let $`S_{\mu}` be the segment of data from the data of the first path at $`\mu` to those of the
+second ({name}`TauCeti.Floer.pathAlmostComplex` relative to {lean}`J₀`,
+{name}`TauCeti.Floer.pathHamiltonian`), with parameter $`\sigma \in [0, 1]`. Then transporting an
+orientation of the determinant line of $`D_u` for the data of the first path at {lean}`a` along the
+first path to {lean}`b` and then along $`S_b` gives the same orientation as transporting it along
+$`S_a` and then along the second path, once the determinant lines of the equal operators at the
+corners are identified by {name}`LinearMap.detLineCongrOfEq`.
 
 The continuity and the Fredholm property along the four sides are assumed; they hold by
-`TauCeti.SymplecticForm.continuousOn_floerSobolevOperator_family` and
-`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`. When the
-second path is constant this compares, compatibly with transport along the first path, the
+{name}`TauCeti.SymplecticForm.continuousOn_floerSobolevOperator_family` and
+{name}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`. When
+the second path is constant this compares, compatibly with transport along the first path, the
 determinant lines of its members with that of one fixed datum. -/
 theorem detLineOrientationTransport_floerSobolevOperator_pathAlmostComplex_comm
     (ω : SymplecticForm F) (hω : ∀ v w, ω v w = (inner ℂ v w).im)
@@ -493,11 +504,11 @@ section Map
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- Floer data cylindrical near the ends with radius `R` along some map, read at the target point
-moved by a map `d` vanishing for `|s| ≥ R_d`, with `K_t` corrected by `-ω(∂t d, ·)`, are
-cylindrical near the ends with the same end data and radius `max R (R_d + 1)` along `u`, given
-the regularity of the moved data along `u`: beyond `|s| = R_d` the moved data are the original
-ones. -/
+/-- Floer data cylindrical near the ends with radius {lean}`R` along some map, read at the target
+point moved by a map {lean}`d` vanishing for $`|s| \ge R_d`, with $`K_t` corrected by
+$`-\omega(\partial t d, \cdot)`, are cylindrical near the ends with the same end data and radius
+$`\max R (R_d + 1)` along {lean}`u`, given the regularity of the moved data along {lean}`u`: beyond
+$`|s| = R_d` the moved data are the original ones. -/
 private theorem isCylindricalNearEnds_comp_add_right (ω : SymplecticForm F)
     {J : ℝ × ℝ → F → AlmostComplexStructure F} {Ks Kt : ℝ × ℝ → F → ℝ}
     {Jm Jp : ℝ → F → AlmostComplexStructure F} {Hm Hp : ℝ → F → ℝ} {R Rd : ℝ}
@@ -536,9 +547,9 @@ private theorem isCylindricalNearEnds_comp_add_right (ω : SymplecticForm F)
   · exact (hmoved z (hRd z (.inl hz))).2.2.trans (hc.hamiltonianT_eq_of_le_neg z hz)
   · exact (hmoved z (hRd z (.inr hz))).2.2.trans (hc.hamiltonianT_eq_of_le z hz)
 
-/-- The data of a path of Floer data, read at the target point moved by a `C³` path of maps `d`,
-with `K_t` corrected by `-ω(∂t d, ·)`, are `C¹`, with `C²` Hamiltonians, when the original data
-are. -/
+/-- The data of a path of Floer data, read at the target point moved by a $`C^3` path of maps
+{lean}`d`, with $`K_t` corrected by $`-\omega(\partial t d, \cdot)`, are $`C^1`, with $`C^2`
+Hamiltonians, when the original data are. -/
 private theorem contDiff_comp_add_right (ω : SymplecticForm F)
     {J : ℝ × (ℝ × ℝ) → F → AlmostComplexStructure F} {Ks Kt : ℝ × (ℝ × ℝ) → F → ℝ}
     {d : ℝ × (ℝ × ℝ) → F}
@@ -560,11 +571,12 @@ private theorem contDiff_comp_add_right (ω : SymplecticForm F)
   · exact (hKt.contDiffAt.comp_prodMk_add (hd.of_le (by norm_num)).contDiffAt).sub
       (ω.contDiffAt_apply_comp (hc.comp contDiff_fst).contDiffAt contDiffAt_snd)
 
-/-- The member at `μ` of a path of Floer data, cylindrical near the ends along the map
-`u + d(μ, ·)` for a path of maps `d` vanishing for `|s| ≥ R_d`, read at the target point moved by
-`d(μ, ·)` with `K_t` corrected by `-ω(∂t d(μ, ·), ·)`, is cylindrical near the ends along `u`
-(`isCylindricalNearEnds_comp_add_right`), given the regularity of the moved path of data
-(`contDiff_comp_add_right`). -/
+/-- The member at {lean}`μ` of a path of Floer data, cylindrical near the ends along the map
+$`u + d(\mu, \cdot)` for a path of maps {lean}`d` vanishing for $`|s| \ge R_d`, read at the target
+point moved by $`d(\mu, \cdot)` with $`K_t` corrected by
+$`-\omega(\partial t d(\mu, \cdot), \cdot)`, is cylindrical near the ends along {lean}`u`
+({name}`isCylindricalNearEnds_comp_add_right`), given the regularity of the moved path of data
+({name}`contDiff_comp_add_right`). -/
 private theorem isCylindricalNearEnds_path_comp_add_right (ω : SymplecticForm F) {μ : ℝ}
     {J : ℝ × (ℝ × ℝ) → F → AlmostComplexStructure F} {Ks Kt : ℝ × (ℝ × ℝ) → F → ℝ}
     {Jm Jp : ℝ → F → AlmostComplexStructure F} {Hm Hp : ℝ → F → ℝ} {R Rd : ℝ}
@@ -587,9 +599,10 @@ private theorem isCylindricalNearEnds_path_comp_add_right (ω : SymplecticForm F
     (fun _ ↦ hKs'.contDiffAt.comp_prodMap_prodMk_right)
     (fun _ ↦ hKt'.contDiffAt.comp_prodMap_prodMk_right)
 
-/-- Along the map `u + d(μ, ·)`, the operator of a path of Floer data at `μ` is the operator along
-`u` of the data read at the target point moved by `d(μ, ·)`, with `K_t` corrected by
-`-ω(∂t d(μ, ·), ·)` (`TauCeti.SymplecticForm.floerSobolevOperator_fun_add_eq_comp_add_right`). -/
+/-- Along the map $`u + d(\mu, \cdot)`, the operator of a path of Floer data at {lean}`μ` is the
+operator along {lean}`u` of the data read at the target point moved by $`d(\mu, \cdot)`, with $`K_t`
+corrected by $`-\omega(\partial t d(\mu, \cdot), \cdot)`
+({name}`TauCeti.SymplecticForm.floerSobolevOperator_fun_add_eq_comp_add_right`). -/
 private theorem floerSobolevOperator_fun_add_path (ω : SymplecticForm F)
     (J : ℝ × (ℝ × ℝ) → F → AlmostComplexStructure F) (Ks : ℝ × (ℝ × ℝ) → F → ℝ)
     {Kt : ℝ × (ℝ × ℝ) → F → ℝ} {u : ℝ × ℝ → F} {d : ℝ × (ℝ × ℝ) → F}
@@ -606,23 +619,25 @@ private theorem floerSobolevOperator_fun_add_path (ω : SymplecticForm F)
       Eventually.of_forall fun y ↦
         ((hKt.comp (contDiff_prodMk_right (μ, z))).differentiable (by norm_num)) y
 
-/-- **Orientation transport for the linearized Floer operator along paths of data and maps
-depends only on the endpoints.** Let `F`, `ω`, the end Hamiltonians `H±`, their nondegenerate
-orbits `x±` and the map `u` asymptotic to them be as in
-`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_congr`. Let
-`μ ↦ (J_{i,μ}, K_{s,i,μ}, K_{t,i,μ})`, `i = 1, 2`, be two paths of Floer data as there, except that
-the data of the `i`-th path at `μ` are cylindrical near the ends along the map `u + d_i(μ, ·)`, and
-let `d_i` be `C³` and vanish for `|s| ≥ R_d`, so that the maps `u + d_i(μ, ·)` agree with `u` near
-the ends; they need not solve the Floer equation. Suppose the two paths have the same data and the
-same maps at `μ = a` and at `μ = b`. Then transporting an orientation of the determinant line of
-`D_{u + d_1(a, ·)}` to `b` along the first path of data and maps, and along the second, gives the
-same orientation of the determinant line at `b`, once the determinant lines of the equal operators
-of the two paths at `a` and at `b` are identified by `LinearMap.detLineCongrOfEq`.
+/-- *Orientation transport for the linearized Floer operator along paths of data and maps depends
+only on the endpoints.* Let {lean}`F`, {lean}`ω`, the end Hamiltonians $`H\pm`, their nondegenerate
+orbits $`x\pm` and the map {lean}`u` asymptotic to them be as in
+{name}`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_congr`. Let
+$`\mu \mapsto (J_{i,\mu}, K_{s,i,\mu}, K_{t,i,\mu})`, $`i = 1, 2`, be two paths of Floer data as
+there, except that the data of the $`i`-th path at $`\mu` are cylindrical near the ends along the
+map $`u + d_i(\mu, \cdot)`, and let $`d_i` be $`C^3` and vanish for $`|s| \ge R_d`, so that the maps
+$`u + d_i(\mu, \cdot)` agree with {lean}`u` near the ends; they need not solve the Floer equation.
+Suppose the two paths have the same data and the same maps at $`\mu = a` and at $`\mu = b`. Then
+transporting an orientation of the determinant line of $`D_{u + d_1(a, \cdot)}` to {lean}`b` along
+the first path of data and maps, and along the second, gives the same orientation of the determinant
+line at {lean}`b`, once the determinant lines of the equal operators of the two paths at {lean}`a`
+and at {lean}`b` are identified by {name}`LinearMap.detLineCongrOfEq`.
 
-The continuity and the Fredholm property of the two paths of operators (`hT_i`, `hF_i`) can be
-discharged by rewriting with `TauCeti.SymplecticForm.floerSobolevOperator_fun_add_eq_comp_add_right`
-and applying `TauCeti.SymplecticForm.continuousOn_floerSobolevOperator_family` and
-`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`. -/
+The continuity and the Fredholm property of the two paths of operators (the continuity hypotheses on
+the two paths, the Fredholm hypotheses on the two paths) can be discharged by rewriting with
+{name}`TauCeti.SymplecticForm.floerSobolevOperator_fun_add_eq_comp_add_right` and applying
+{name}`TauCeti.SymplecticForm.continuousOn_floerSobolevOperator_family` and
+{name}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`. -/
 theorem detLineOrientationTransport_floerSobolevOperator_fun_add_congr (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im)
     {J₁ J₂ : ℝ × (ℝ × ℝ) → F → AlmostComplexStructure F} {Ks₁ Kt₁ Ks₂ Kt₂ : ℝ × (ℝ × ℝ) → F → ℝ}
@@ -705,15 +720,15 @@ theorem detLineOrientationTransport_floerSobolevOperator_fun_add_congr (ω : Sym
   -- Transport along the original paths is transport along the paths of moved data.
   exact detLineOrientationTransport_comp_map_eq_map_comp_of_forall_eq hop₁ hop₂ key
 
-/-- **Orientation transport around a loop of Floer data and maps is trivial.** Under the
-hypotheses of
-`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_fun_add_congr` on a single
-path `μ ↦ (J_μ, K_{s,μ}, K_{t,μ})` of Floer data and a single path `μ ↦ u + d(μ, ·)` of maps, with
-the same data and the same map at `μ = a` and at `μ = b`, transporting an orientation of the
-determinant line of `D_{u + d(a, ·)}` from `a` to `b` along the path is the identification of the
-determinant lines of the equal operators at `a` and at `b`. So the determinant lines of the
-linearized Floer operator are orientable over every loop of Floer data with fixed end Hamiltonians
-and of maps `u + d(μ, ·)` with `d` vanishing for `|s| ≥ R_d`. -/
+/-- *Orientation transport around a loop of Floer data and maps is trivial.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_fun_add_congr` on a
+single path $`\mu \mapsto (J_{\mu}, K_{s,\mu}, K_{t,\mu})` of Floer data and a single path
+$`\mu \mapsto u + d(\mu, \cdot)` of maps, with the same data and the same map at $`\mu = a` and at
+$`\mu = b`, transporting an orientation of the determinant line of $`D_{u + d(a, \cdot)}` from
+{lean}`a` to {lean}`b` along the path is the identification of the determinant lines of the equal
+operators at {lean}`a` and at {lean}`b`. So the determinant lines of the linearized Floer operator
+are orientable over every loop of Floer data with fixed end Hamiltonians and of maps
+$`u + d(\mu, \cdot)` with {lean}`d` vanishing for $`|s| \ge R_d`. -/
 theorem detLineOrientationTransport_floerSobolevOperator_fun_add_eq_map (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im)
     {J : ℝ × (ℝ × ℝ) → F → AlmostComplexStructure F} {Ks Kt : ℝ × (ℝ × ℝ) → F → ℝ}
@@ -777,9 +792,10 @@ theorem detLineOrientationTransport_floerSobolevOperator_fun_add_eq_map (ω : Sy
   exact detLineOrientationTransport_eq_map_of_comp_eq_of_forall_eq hT _ _ _
     (fun μ _ ↦ (hconst μ).trans (hconst a).symm) _ _ key o
 
-/-- Along the map `u + d(μ, ·)`, the operator of the segment of data at `μ` between two paths of
-Floer data is the operator along `u` of the segment between the two paths of data read at the
-target point moved by `d(μ, ·)`, with `K_t` corrected by `-ω(∂t d(μ, ·), ·)`. -/
+/-- Along the map $`u + d(\mu, \cdot)`, the operator of the segment of data at {lean}`μ` between two
+paths of Floer data is the operator along {lean}`u` of the segment between the two paths of data
+read at the target point moved by $`d(\mu, \cdot)`, with $`K_t` corrected by
+$`-\omega(\partial t d(\mu, \cdot), \cdot)`. -/
 private theorem floerSobolevOperator_pathAlmostComplex_fun_add (ω : SymplecticForm F)
     {J₀ : AlmostComplexStructure F} (h₀ : ω.Compatible J₀)
     {J₁ J₂ : ℝ × (ℝ × ℝ) → F → AlmostComplexStructure F} {Ks₁ Kt₁ Ks₂ Kt₂ : ℝ × (ℝ × ℝ) → F → ℝ}
@@ -827,21 +843,23 @@ private theorem floerSobolevOperator_pathAlmostComplex_fun_add (ω : SymplecticF
     rw [hK]
     exact h₁.add ((h₂.sub h₁).const_mul σ)
 
-/-- **Orientation transport along paths of data and maps commutes with the segments between two
-paths of Floer data.** Let `F`, `ω`, the end Hamiltonians `H±`, their nondegenerate orbits `x±` and
-the map `u` asymptotic to them be as in
-`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_congr`. Let
-`μ ↦ (J_{i,μ}, K_{s,i,μ}, K_{t,i,μ})`, `i = 1, 2`, be two paths of Floer data as there, with no
-condition at the endpoints, except that the data of both paths at `μ` are cylindrical near the ends
-along the map `u + d(μ, ·)`, for a `C³` path `d` vanishing for `|s| ≥ R_d`. For a structure `J₀`
-compatible with `ω`, let `S_μ` be the segment of data from the data of the first path at `μ` to
-those of the second (`TauCeti.Floer.pathAlmostComplex` relative to `J₀`,
-`TauCeti.Floer.pathHamiltonian`), with parameter `σ ∈ [0, 1]`, along the map `u + d(μ, ·)`. Then
-transporting an orientation of the determinant line of `D_{u + d(a, ·)}` for the data of the first
-path at `a` along the first path and the maps `u + d(μ, ·)` to `b` and then along `S_b` gives the
-same orientation as transporting it along `S_a` and then along the second path and the maps
-`u + d(μ, ·)`, once the determinant lines of the equal operators at the corners are identified by
-`LinearMap.detLineCongrOfEq`.
+/-- *Orientation transport along paths of data and maps commutes with the segments between two paths
+of Floer data.* Let {lean}`F`, {lean}`ω`, the end Hamiltonians $`H\pm`, their nondegenerate orbits
+$`x\pm` and the map {lean}`u` asymptotic to them be as in
+{name}`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_congr`. Let
+$`\mu \mapsto (J_{i,\mu}, K_{s,i,\mu}, K_{t,i,\mu})`, $`i = 1, 2`, be two paths of Floer data as
+there, with no condition at the endpoints, except that the data of both paths at $`\mu` are
+cylindrical near the ends along the map $`u + d(\mu, \cdot)`, for a $`C^3` path {lean}`d` vanishing
+for $`|s| \ge R_d`. For a structure {lean}`J₀` compatible with {lean}`ω`, let $`S_{\mu}` be the
+segment of data from the data of the first path at $`\mu` to those of the second
+({name}`TauCeti.Floer.pathAlmostComplex` relative to {lean}`J₀`,
+{name}`TauCeti.Floer.pathHamiltonian`), with parameter $`\sigma \in [0, 1]`, along the map
+$`u + d(\mu, \cdot)`. Then transporting an orientation of the determinant line of
+$`D_{u + d(a, \cdot)}` for the data of the first path at {lean}`a` along the first path and the maps
+$`u + d(\mu, \cdot)` to {lean}`b` and then along $`S_b` gives the same orientation as transporting
+it along $`S_a` and then along the second path and the maps $`u + d(\mu, \cdot)`, once the
+determinant lines of the equal operators at the corners are identified by
+{name}`LinearMap.detLineCongrOfEq`.
 
 The continuity and the Fredholm property along the four sides are assumed. With the second path
 constant this compares, compatibly with transport along the first path and the maps, the

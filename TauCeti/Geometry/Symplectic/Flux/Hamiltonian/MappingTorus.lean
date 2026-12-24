@@ -12,46 +12,55 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 import TauCeti.Geometry.Manifold.Instances.MappingTorus.Lift
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Manifold.Riemannian.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibre forms of mapping tori along a Hamiltonian isotopy of the monodromy
 
-Let `φ, ψ : M ≃ₘ⟮I, I⟯ M` preserve a two-form `σ`, and let `Φ` be a Hamiltonian diffeotopy of
-`(M, σ)` (`TauCeti.Diffeotopy.IsHamiltonian`) with `ψ ∘ Φ₁ = φ`. It induces a diffeomorphism
-`G : Y_φ ≃ Y_ψ`, `[t, x] ↦ [t, g_t x]`, of the mapping tori over the circle
-(`TauCeti.SmoothMappingTorus.congrDiffeotopy`), built from the equivariant family
-`g_t = ψ ^ (-⌊t⌋) ∘ Φ_(c (t - ⌊t⌋)) ∘ φ ^ ⌊t⌋`, where `c` is the collared smooth transition
-`TauCeti.collaredSmoothTransitionUnit`. The two-form `G^* σ_v` restricts to `σ` on every fibre of
-`Y_φ`, like the fiber form `σ_v` of `σ` on `Y_φ`, but in general differs from it by terms
-containing `dt`. This file shows that the difference is exact
-(`TauCeti.SmoothMappingTorus.mpullback_congrDiffeotopy_fiberForm_sub_mem_exactForms`).
+Let diffeomorphisms $`\varphi, \psi` of $`M` preserve a two-form $`\sigma`, and let $`\Phi` be a
+Hamiltonian diffeotopy of $`(M, \sigma)` ({name}`TauCeti.Diffeotopy.IsHamiltonian`) with
+$`\psi \circ \Phi_1 = \varphi`. It induces a diffeomorphism $`G : Y_{\varphi} \simeq Y_{\psi}`,
+$`[t, x] \mapsto [t, g_t x]`, of the mapping tori over the circle
+({name}`TauCeti.SmoothMappingTorus.congrDiffeotopy`), built from the equivariant family
+$`g_t = \psi^{-\lfloor t \rfloor} \circ \Phi_{c (t - \lfloor t \rfloor)} \circ \varphi^{\lfloor t \rfloor}`,
+where $`c` is the collared smooth transition {name}`TauCeti.collaredSmoothTransitionUnit`. The
+two-form $`G^* \sigma_v` restricts to $`\sigma` on every fibre of $`Y_{\varphi}`, like the fiber
+form $`\sigma_v` of $`\sigma` on $`Y_{\varphi}`, but in general differs from it by terms containing
+$`dt`. This file shows that the difference is exact
+({forward}`TauCeti.SmoothMappingTorus.mpullback_congrDiffeotopy_fiberForm_sub_mem_exactForms`).
 
-**On the cover `ℝ × M`.** Let `F` be a Hamiltonian of `Φ`, read along its motion. On the strip
-`(k - 1/4, k + 1) × M` the family is `g_t = ψ ^ (-k) ∘ Φ_(c (t - k)) ∘ φ ^ k`
-(`TauCeti.SmoothMappingTorus.diffeotopyFamily_eq_of_mem_Ioo`), the motion of `Φ` read through
-`(t, x) ↦ (φ ^ k x, c (t - k))`. Since `ψ` and `φ` preserve `σ`, the pullback of `σ` along the
-motion (`TauCeti.Diffeotopy.HasHamiltonian.eval₂_mpullback_cylinderMap`) shows that
-`(t, x) ↦ g_t x` pulls `σ` back to `pr₂^* σ + dt ∧ dh` for the lifted Hamiltonian
+*On the cover $`\mathbb{R} \times M`.* Let $`F` be a Hamiltonian of $`\Phi`, read along its motion.
+On the strip $`(k - 1/4, k + 1) \times M` the family is
+$`g_t = \psi^{-k} \circ \Phi_{c (t - k)} \circ \varphi^k`
+({name}`TauCeti.SmoothMappingTorus.diffeotopyFamily_eq_of_mem_Ioo`), the motion of $`\Phi` read
+through $`(t, x) \mapsto (\varphi^k x, c (t - k))`. Since $`\psi` and $`\varphi` preserve $`\sigma`,
+the pullback of $`\sigma` along the motion
+({name}`TauCeti.Diffeotopy.HasHamiltonian.eval₂_mpullback_cylinderMap`) shows that
+$`(t, x) \mapsto g_t x` pulls $`\sigma` back to $`\operatorname{pr}_2^* \sigma + dt \wedge dh` for
+the lifted Hamiltonian
 
-`h (t, x) = c'(t - ⌊t⌋) F (φ ^ ⌊t⌋ x, c (t - ⌊t⌋))`,
+$`h(t, x) = c'(t - \lfloor t \rfloor) F(\varphi^{\lfloor t \rfloor} x, c(t - \lfloor t \rfloor))`,
 
-which is smooth because `c'` vanishes near the integers.
+which is smooth because $`c'` vanishes near the integers.
 
-**On `Y_φ`.** The function `h` satisfies `h (t + 1, x) = h (t, φ x)`, so it descends to a smooth
-function on `Y_φ` (`TauCeti.SmoothMappingTorus.lift`), and `h dt` is its product with the time form
-`TauCeti.SmoothMappingTorus.timeForm`, which pulls back to `dt` on `ℝ × M`. There
-`G^* σ_v - σ_v = dt ∧ dh = d(-h dt)`. For the symplectic suspensions of `φ` and `ψ` this means that
-a Hamiltonian perturbation of the monodromy moves the suspension form within its de Rham class
-(`TauCeti.SmoothMappingTorus.suspensionIsotopyForm_sub_suspensionIsotopyForm_mem_exactForms`).
+*On $`Y_{\varphi}`.* The function $`h` satisfies $`h(t + 1, x) = h(t, \varphi(x))`, so it descends
+to a smooth function on $`Y_{\varphi}` ({name}`TauCeti.SmoothMappingTorus.lift`), and $`h \, dt` is
+its product with the time form {name}`TauCeti.SmoothMappingTorus.timeForm`, which pulls back to
+$`dt` on $`\mathbb{R} \times M`. There $`G^* \sigma_v - \sigma_v = dt \wedge dh = d(-h \, dt)`. For
+the symplectic suspensions of $`\varphi` and $`\psi` this means that a Hamiltonian perturbation of
+the monodromy moves the suspension form within its de Rham class
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Suspension.Isotopy")}`TauCeti.SmoothMappingTorus.suspensionIsotopyForm_sub_suspensionIsotopyForm_mem_exactForms`).
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.mpullback_congrDiffeotopy_fiberForm_sub_mem_exactForms`: along a
-  Hamiltonian isotopy of the monodromy, `G^* σ_v - σ_v` is exact.
+* {forward}`TauCeti.SmoothMappingTorus.mpullback_congrDiffeotopy_fiberForm_sub_mem_exactForms`:
+  along a Hamiltonian isotopy of the monodromy, $`G^* \sigma_v - \sigma_v` is exact.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Sections 6.3 (symplectic mapping tori) and 10.2 (Hamiltonian isotopies
   and the flux).
 -/
@@ -69,11 +78,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {φ ψ : M ≃ₘ⟮I, I⟯ M} {F : M × unitInterval → ℝ}
 
-/-! ### The lifted Hamiltonian on `ℝ × M` -/
+/-! ### The lifted Hamiltonian on $`\mathbb{R} \times M` -/
 
 variable (φ) in
-/-- Near the integer time `k`, the map `(t, x) ↦ (φ ^ k x, c (t - k))` to the cylinder
-`M × [0, 1]`, along which the family `g_t` is read as the motion of the diffeotopy. -/
+/-- Near the integer time {lean}`k`, the map $`(t, x) \mapsto (\varphi^k x, c (t - k))` to the
+cylinder $`M \times [0, 1]`, along which the family $`g_t` is read as the motion of the diffeotopy.
+-/
 private def stripCoord (k : ℤ) (q : ℝ × M) : M × unitInterval :=
   ((φ ^ k) q.2, collaredSmoothTransitionUnit (q.1 - k))
 
@@ -89,15 +99,18 @@ private theorem contMDiff_stripCoord (k : ℤ) :
       ((contDiff_id.sub contDiff_const).contMDiff.comp contMDiff_fst))
 
 variable (φ F) in
-/-- The Hamiltonian of the family `g_t = ψ ^ (-⌊t⌋) ∘ Φ_(c (t - ⌊t⌋)) ∘ φ ^ ⌊t⌋` built from a
-diffeotopy `Φ` with Hamiltonian `F`, read along the family on `ℝ × M`:
-`(t, x) ↦ c'(t - ⌊t⌋) F (φ ^ ⌊t⌋ x, c (t - ⌊t⌋))`. -/
+/-- The Hamiltonian of the family
+$`g_t = \psi^{-\lfloor t \rfloor} \circ \Phi_{c (t - \lfloor t \rfloor)} \circ \varphi^{\lfloor t \rfloor}`
+built from a diffeotopy $`\Phi` with Hamiltonian {lean}`F`, read along the family on
+$`\mathbb{R} \times M`:
+$`(t, x) \mapsto c'(t - \lfloor t \rfloor) F(\varphi^{\lfloor t \rfloor} x, c(t - \lfloor t \rfloor))`.
+-/
 private def liftedHamiltonian (p : ℝ × M) : ℝ :=
   deriv (fun s ↦ (collaredSmoothTransitionUnit s : ℝ)) (Int.fract p.1) *
     F ((φ ^ ⌊p.1⌋) p.2, collaredSmoothTransitionUnit (Int.fract p.1))
 
-/-- Near the integer time `k`, on `(k - 1/4, k + 1)`, the lifted Hamiltonian is
-`c'(t - k) F (φ ^ k x, c (t - k))`: on `(k - 1/4, k)` both expressions vanish. -/
+/-- Near the integer time {lean}`k`, on $`(k - 1/4, k + 1)`, the lifted Hamiltonian is
+$`c'(t - k) F (\varphi^k x, c (t - k))`: on $`(k - 1/4, k)` both expressions vanish. -/
 private theorem liftedHamiltonian_eq_of_mem_Ioo (k : ℤ) {p : ℝ × M}
     (hp : p.1 ∈ Ioo ((k : ℝ) - 1 / 4) (k + 1)) :
     liftedHamiltonian φ F p =
@@ -111,8 +124,8 @@ private theorem liftedHamiltonian_eq_of_mem_Ioo (k : ℤ) {p : ℝ × M}
   · have hfl : ⌊p.1⌋ = k := Int.floor_eq_iff.2 ⟨hk, hp.2⟩
     rw [liftedHamiltonian, stripCoord, ← Int.self_sub_floor, hfl]
 
-/-- The strip `(⌊t⌋ - 1/4, ⌊t⌋ + 1) × M`, on which the local formulas for the family hold, is a
-neighbourhood of `(t, x)`. -/
+/-- The strip $`(\lfloor t\rfloor - 1/4, \lfloor t\rfloor + 1) \times M`, on which the local
+formulas for the family hold, is a neighbourhood of $`(t, x)`. -/
 private theorem strip_mem_nhds (p : ℝ × M) :
     Ioo ((⌊p.1⌋ : ℝ) - 1 / 4) (⌊p.1⌋ + 1) ×ˢ (univ : Set M) ∈ 𝓝 p :=
   prod_mem_nhds (Ioo_mem_nhds (by linarith [Int.floor_le p.1]) (Int.lt_floor_add_one p.1)) univ_mem
@@ -130,7 +143,8 @@ private theorem contMDiff_liftedHamiltonian (hF : ContMDiff (I.prod (𝓡∂ 1))
   exact (hG p).congr_of_eventuallyEq <| eventually_of_mem (strip_mem_nhds p) fun q hq ↦
     liftedHamiltonian_eq_of_mem_Ioo k hq.1
 
-/-- The lifted Hamiltonian is compatible with the gluing `(t + 1, x) ∼ (t, φ x)` of `Y_φ`. -/
+/-- The lifted Hamiltonian is compatible with the gluing $`(t + 1, x) \sim (t, \varphi x)` of
+$`Y_{\varphi}`. -/
 private theorem liftedHamiltonian_add_one (t : ℝ) (x : M) :
     liftedHamiltonian φ F (t + 1, x) = liftedHamiltonian φ F (t, φ x) := by
   simp only [liftedHamiltonian, Int.fract_add_one, Int.floor_add_one]
@@ -138,9 +152,9 @@ private theorem liftedHamiltonian_add_one (t : ℝ) (x : M) :
 
 /-! ### The family read in the coordinates of the cylinder -/
 
-/-- The derivative of `(t, x) ↦ (φ ^ k x, c (t - k))` on a tangent vector `w`: its spatial part is
-`dφ ^ k` of the spatial part of `w`, and its time part, read in `ℝ`, is `c'(t - k)` times the time
-part of `w`. -/
+/-- The derivative of $`(t, x) \mapsto (\varphi^k x, c (t - k))` on a tangent vector {lean}`w`: its
+spatial part is $`d(\varphi^k)` of the spatial part of {lean}`w`, and its time part, read in
+$`\mathbb{R}`, is $`c'(t - k)` times the time part of {lean}`w`. -/
 private theorem mfderiv_stripCoord (k : ℤ) (p : ℝ × M) (w : TangentSpace (𝓘(ℝ).prod I) p) :
     (mfderiv (𝓘(ℝ).prod I) (I.prod (𝓡∂ 1)) (stripCoord φ k) p w).1 =
         mfderiv I I (φ ^ k) p.2 w.2 ∧
@@ -173,8 +187,8 @@ private theorem mfderiv_stripCoord (k : ℤ) (p : ℝ × M) (w : TangentSpace (�
     rw [deriv_comp_sub_const (fun s : ℝ ↦ (collaredSmoothTransitionUnit s : ℝ)), smul_eq_mul,
       mul_comm]
 
-/-- The derivative of the lifted Hamiltonian near the integer time `k`, where it is
-`c'(t - k) F (φ ^ k x, c (t - k))`. -/
+/-- The derivative of the lifted Hamiltonian near the integer time {lean}`k`, where it is
+$`c'(t - k) F (\varphi^k x, c (t - k))`. -/
 private theorem mvfderiv_deriv_mul_comp_stripCoord (hF : ContMDiff (I.prod (𝓡∂ 1)) 𝓘(ℝ) ∞ F)
     (k : ℤ) (p : ℝ × M) (u : TangentSpace (𝓘(ℝ).prod I) p) :
     mvfderiv (𝓘(ℝ).prod I)
@@ -216,12 +230,14 @@ private theorem mvfderiv_deriv_mul_comp_stripCoord (hF : ContMDiff (I.prod (𝓡
     h1, h2]
   simp only [smul_eq_mul]
 
-/-! ### The pullback of `σ` along the family -/
+/-! ### The pullback of $`\sigma` along the family -/
 
 variable [IsManifold I ∞ M] {Φ : Diffeotopy I ∞ M} {σ : SmoothForm I M ℝ 2}
 
 omit [IsManifold I ∞ M] in
-/-- Near `(t, x)`, the family `g_t` is `ψ ^ (-⌊t⌋) ∘ Φ ∘ stripCoord φ ⌊t⌋`. -/
+/-- Near $`(t, x)`, the family $`g_t` is
+$`\psi^{-\lfloor t\rfloor} \circ \Phi \circ \operatorname{stripCoord}(\varphi, \lfloor t\rfloor)`.
+-/
 private theorem diffeotopyFamily_eventuallyEq (hΦ : ψ * Φ.final = φ) (p : ℝ × M) :
     (fun q : ℝ × M ↦ diffeotopyFamily φ ψ Φ q.1 q.2) =ᶠ[𝓝 p]
       (ψ ^ (-⌊p.1⌋)) ∘ Φ.cylinderMap ∘ stripCoord φ ⌊p.1⌋ :=
@@ -230,9 +246,10 @@ private theorem diffeotopyFamily_eventuallyEq (hΦ : ψ * Φ.final = φ) (p : �
     rw [diffeotopyFamily_eq_of_mem_Ioo hΦ _ hq.1, Diffeomorph.mul_apply, Diffeomorph.mul_apply,
       Diffeotopy.timeSlice_apply, Diffeotopy.cylinderMap_apply]
 
-/-- **The pullback of `σ` along the family, near `(t, x)`.** Since `ψ` preserves `σ`, the pullback
-of `σ` along `(t, x) ↦ g_t x` agrees at `(t, x)` with the pullback along `stripCoord φ ⌊t⌋` of the
-pullback of `σ` along the motion of `Φ`. -/
+/-- *The pullback of {lean}`σ` along the family, near $`(t, x)`.* Since {lean}`ψ` preserves
+{lean}`σ`, the pullback of {lean}`σ` along $`(t, x) \mapsto g_t x` agrees at $`(t, x)` with the
+pullback along {name}`stripCoord` applied to {lean}`φ` and $`\lfloor t \rfloor` of the pullback of
+{lean}`σ` along the motion of {lean}`Φ`. -/
 private theorem coe_mpullback_diffeotopyFamily_apply (hΦ : ψ * Φ.final = φ)
     (hψ : SmoothForm.mpullback ψ ψ.contMDiff σ = σ) (p : ℝ × M) :
     (SmoothForm.mpullback (fun q : ℝ × M ↦ diffeotopyFamily φ ψ Φ q.1 q.2)
@@ -247,11 +264,12 @@ private theorem coe_mpullback_diffeotopyFamily_apply (hΦ : ψ * Φ.final = φ)
     SmoothForm.mpullback_comp _ _ hB Φ.contMDiff_cylinderMap]
   simp only [LinearMap.comp_apply, SmoothForm.mpullback_zpow_eq_self hψ]
 
-/-- **The pullback of `σ` along the family, read on `ℝ × M`.** Let `ψ` and every `Φ_t` preserve
-`σ`, let `F` be a Hamiltonian of `Φ` read along its motion, and let `g_t` be the family built from
-`Φ` with `ψ ∘ Φ₁ = φ`. Then the pullback of `σ` along `(t, x) ↦ g_t x` evaluates on tangent vectors
-`w = (a, v)` and `w' = (a', v')` of `ℝ × M` as `σ(v, v') + (a dh(w') - a' dh(w))`, where `h` is the
-lifted Hamiltonian: the pullback is `pr₂^* σ + dt ∧ dh`. -/
+/-- *The pullback of {lean}`σ` along the family, read on $`\mathbb{R} \times M`.* Let {lean}`ψ` and
+every $`\Phi_t` preserve {lean}`σ`, let {lean}`F` be a Hamiltonian of {lean}`Φ` read along its
+motion, and let $`g_t` be the family built from {lean}`Φ` with $`\psi \circ \Phi_1 = \varphi`. Then
+the pullback of {lean}`σ` along $`(t, x) \mapsto g_t x` evaluates on tangent vectors $`w = (a, v)`
+and $`w' = (a', v')` of $`\mathbb{R} \times M` as $`\sigma(v, v') + (a dh(w') - a' dh(w))`, where
+$`h` is the lifted Hamiltonian: the pullback is $`\operatorname{pr}_2^* \sigma + dt \wedge dh`. -/
 private theorem eval₂_mpullback_diffeotopyFamily (hΦ : ψ * Φ.final = φ)
     (hφ : SmoothForm.mpullback φ φ.contMDiff σ = σ) (hψ : SmoothForm.mpullback ψ ψ.contMDiff σ = σ)
     (hΦσ : ∀ t, Φ.timeSlice t ∈ SmoothForm.diffeomorphStabilizer σ) (hF : Φ.HasHamiltonian σ F)
@@ -286,13 +304,14 @@ private theorem eval₂_mpullback_diffeotopyFamily (hΦ : ψ * Φ.final = φ)
 variable [T2Space M] [LocallyCompactSpace M]
 
 variable (φ) in
-/-- The lifted Hamiltonian `h`, descended to the mapping torus: `[t, x] ↦ h (t, x)`. -/
+/-- The lifted Hamiltonian $`h`, descended to the mapping torus: $`[t, x] \mapsto h (t, x)`. -/
 private def mappingTorusHamiltonian (hF : ContMDiff (I.prod (𝓡∂ 1)) 𝓘(ℝ) ∞ F) :
     C^∞⟮𝓘(ℝ).prod I, SmoothMappingTorus φ; ℝ⟯ :=
   ⟨lift φ (fun t x ↦ liftedHamiltonian φ F (t, x)) liftedHamiltonian_add_one,
     (contMDiff_lift_iff φ liftedHamiltonian_add_one le_rfl).2 (contMDiff_liftedHamiltonian hF)⟩
 
-/-- On `ℝ × M`, the one-form `h dt` on `Y_φ` is `h` times the pullback of the time form. -/
+/-- On $`\mathbb{R} \times M`, the one-form $`h \, dt` on $`Y_{\varphi}` is $`h` times the pullback
+of the time form. -/
 private theorem coe_mpullback_uncurry_mk_funSMulₗ_timeForm
     (hF : ContMDiff (I.prod (𝓡∂ 1)) 𝓘(ℝ) ∞ F) :
     (SmoothForm.mpullback (uncurry (mk φ)) (contMDiff_uncurry_mk φ)
@@ -304,7 +323,7 @@ private theorem coe_mpullback_uncurry_mk_funSMulₗ_timeForm
   funext p
   rw [mappingTorusHamiltonian, ContMDiffMap.coeFn_mk, uncurry_apply_pair, lift_mk]
 
-/-- The exterior derivative of `h dt`, read on `ℝ × M`, is `dh ∧ dt`. -/
+/-- The exterior derivative of $`h \, dt`, read on $`\mathbb{R} \times M`, is $`dh \land dt`. -/
 private theorem eval₂_mextDerivₗ_mpullback_uncurry_mk_funSMulₗ_timeForm
     (hF : ContMDiff (I.prod (𝓡∂ 1)) 𝓘(ℝ) ∞ F) (p : ℝ × M)
     (w w' : TangentSpace (𝓘(ℝ).prod I) p) :
@@ -322,8 +341,8 @@ private theorem eval₂_mextDerivₗ_mpullback_uncurry_mk_funSMulₗ_timeForm
   rw [hT, mpullback_uncurry_mk_timeForm_apply, mpullback_uncurry_mk_timeForm_apply]
   simp
 
-/-- On `ℝ × M`, the pullback of the fiber form of `σ` on `Y_ψ` along `G` is the pullback of `σ`
-along the family `(t, x) ↦ g_t x`. -/
+/-- On $`\mathbb{R} \times M`, the pullback of the fiber form of {lean}`σ` on $`Y_{\psi}` along $`G`
+is the pullback of {lean}`σ` along the family $`(t, x) \mapsto g_t x`. -/
 private theorem mpullback_uncurry_mk_mpullback_congrDiffeotopy (hΦ : ψ * Φ.final = φ)
     (hψ : SmoothForm.mpullback ψ ψ.contMDiff σ = σ) :
     SmoothForm.mpullback (uncurry (mk φ)) (contMDiff_uncurry_mk φ)
@@ -345,11 +364,13 @@ private theorem mpullback_uncurry_mk_mpullback_congrDiffeotopy (hΦ : ψ * Φ.fi
   -- `SmoothForm.mpullback` does not depend on the smoothness proof.
   rfl
 
-/-- **A Hamiltonian isotopy of the monodromy changes the fibre form by an exact form.** Let
-`φ, ψ : M ≃ₘ⟮I, I⟯ M` preserve a two-form `σ`, and let `Φ` be a Hamiltonian diffeotopy of
-`(M, σ)` with `ψ ∘ Φ₁ = φ`, inducing `G : Y_φ ≃ Y_ψ`, `[t, x] ↦ [t, g_t x]`
-(`TauCeti.SmoothMappingTorus.congrDiffeotopy`). Then `G^* σ_v - σ_v` is exact on `Y_φ`, where
-`σ_v` denotes the fiber forms of `σ` on `Y_ψ` and on `Y_φ`. -/
+/-- *A Hamiltonian isotopy of the monodromy changes the fibre form by an exact form.* Let
+diffeomorphisms $`\varphi, \psi` of $`M` preserve a two-form {lean}`σ`, and let {lean}`Φ` be a
+Hamiltonian diffeotopy of $`(M, \sigma)` with $`\psi \circ \Phi_1 = \varphi`, inducing
+$`G : Y_{\varphi} \simeq Y_{\psi}`, $`[t, x] \mapsto [t, g_t x]`
+({name}`TauCeti.SmoothMappingTorus.congrDiffeotopy`). Then $`G^* \sigma_v - \sigma_v` is exact on
+$`Y_{\varphi}`, where $`\sigma_v` denotes the fiber forms of {lean}`σ` on $`Y_{\psi}` and on
+$`Y_{\varphi}`. -/
 theorem mpullback_congrDiffeotopy_fiberForm_sub_mem_exactForms (hΦ : ψ * Φ.final = φ)
     (hH : Φ.IsHamiltonian σ) (hφ : SmoothForm.mpullback φ φ.contMDiff σ = σ)
     (hψ : SmoothForm.mpullback ψ ψ.contMDiff σ = σ) :

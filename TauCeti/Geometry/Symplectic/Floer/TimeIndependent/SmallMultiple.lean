@@ -13,66 +13,71 @@ import TauCeti.Geometry.Symplectic.Floer.Compactness.Basic
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Translation
 import TauCeti.Geometry.Symplectic.Floer.Trajectory
 import TauCeti.MeasureTheory.Integral.Lebesgue.Strip
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer cylinders of small multiples of an autonomous Hamiltonian
 
-Let `(V, ω)` be a symplectic vector space whose inner product is the metric `ω(·, J ·)` of a
-constant compatible almost complex structure `J`, let `H : V → ℝ` be a `C³` Hamiltonian and let
-`K ⊆ V` be compact.
-This file shows that there is `ε₀ > 0` such that for `|ε| < ε₀` every finite-energy Floer cylinder
-of `εH` with image in `K`, that is every solution `u` of period one in `t` of
+Let $`(V, \omega)` be a symplectic vector space whose inner product is the metric
+$`\omega(\cdot, J \cdot)` of a constant compatible almost complex structure $`J`, let
+$`H : V \to \mathbb{R}` be a $`C^3` Hamiltonian and let $`K \subseteq V` be compact. This file shows
+that there is $`\varepsilon_0 > 0` such that for $`|\varepsilon| < \varepsilon_0` every
+finite-energy Floer cylinder of $`\varepsilon H` with image in $`K`, that is every solution $`u` of
+period one in $`t` of
 
-`∂s u + J (∂t u - ε X_H(u)) = 0`,
+$`\partial s u + J (\partial t u - \varepsilon X_H(u)) = 0`,
 
-is independent of `t`
-(`TauCeti.SymplecticForm.exists_pos_forall_eq_comp_fst_of_isComplexLinearMap`) and so is an
-upward gradient line of `εH`
-(`TauCeti.SymplecticForm.exists_pos_forall_hasDerivAt_gradient_of_isComplexLinearMap`). The
-threshold `ε₀` depends on `ω`, `J`, `H` and `K` only, not on the cylinder. This is one half of
-Floer's identification, on a flat target, of the Floer cylinders of a small autonomous Hamiltonian
-with its gradient lines: for a fixed `H`, the cylinders of `εH` in `K` are gradient lines. It
-gives no threshold in terms of a `C²` norm, and it does not show that every gradient line is a
-cylinder.
+is independent of $`t`
+({forward}`TauCeti.SymplecticForm.exists_pos_forall_eq_comp_fst_of_isComplexLinearMap`) and so is an
+upward gradient line of $`\varepsilon H`
+({forward}`TauCeti.SymplecticForm.exists_pos_forall_hasDerivAt_gradient_of_isComplexLinearMap`). The
+threshold $`\varepsilon_0` depends on $`\omega`, $`J`, $`H` and $`K` only, not on the cylinder. This
+is one half of Floer's identification, on a flat target, of the Floer cylinders of a small
+autonomous Hamiltonian with its gradient lines: for a fixed $`H`, the cylinders of $`\varepsilon H`
+in $`K` are gradient lines. It gives no threshold in terms of a $`C^2` norm, and it does not show
+that every gradient line is a cylinder.
 
-The analytic core is `TauCeti.SymplecticForm.eq_comp_fst_of_isComplexLinearMap_perturbedFDeriv`:
-a cylinder of `εH` whose derivative is bounded by `M` is independent of `t` as soon as
-`|ε| ‖d²X_H‖ M` is small compared with `(2π - |ε| ‖dX_H‖)²`. This file supplies the bound `M`,
-uniformly in `ε` and in the cylinder. Since the cylinders lie in `K`, `H` may first be replaced by
-a compactly supported `C³` Hamiltonian equal to `H` near `K`, whose Hamiltonian vector field has
-bounded first and second derivatives
-(`TauCeti.SymplecticForm.exists_forall_norm_fderiv_hamiltonianVectorField_le`); this changes neither
-the equation, nor the energy, nor the gradient along such a cylinder.
+The analytic core is
+{name}`TauCeti.SymplecticForm.eq_comp_fst_of_isComplexLinearMap_perturbedFDeriv`: a cylinder of
+$`\varepsilon H` whose derivative is bounded by $`M` is independent of $`t` as soon as
+$`|\varepsilon| \|d^2X_H\| M` is small compared with $`(2\pi - |\varepsilon| \|dX_H\|)^2`. This file
+supplies the bound $`M`, uniformly in $`\varepsilon` and in the cylinder. Since the cylinders lie in
+$`K`, $`H` may first be replaced by a compactly supported $`C^3` Hamiltonian equal to $`H` near
+$`K`, whose Hamiltonian vector field has bounded first and second derivatives
+({name}`TauCeti.SymplecticForm.exists_forall_norm_fderiv_hamiltonianVectorField_le`); this changes
+neither the equation, nor the energy, nor the gradient along such a cylinder.
 
-* **The ends are critical points.** By Yorke's theorem
-  (`Function.Periodic.eq_const_of_hasDerivAt_of_lipschitzOnWith`) the one-periodic orbits of the
-  vector field `ε X_H`, which is `|ε| ‖dX_H‖`-Lipschitz, are constant once `|ε| ‖dX_H‖ < 2π`. The
-  ends of a finite-energy cylinder are such orbits
-  (`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_lintegral_floerEnergyDensity_eq`), so its
-  energy is the difference `εH(p₁) - εH(p₀)` of the values of `εH` at two points of `K`, which is
-  at most `2 |ε| sup_K |H|`.
-* **Small energy bounds the derivative.** By Gromov–Floer compactness over the compact window
-  `ε ∈ [-1, 1]`
-  (`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`),
-  there are `δ > 0` and `M` such that every solution on the square `|s|, |t| < 1/2` with image
-  in `K` and energy at most `δ` there has derivative at most `M` at the centre: otherwise a
-  sequence of solutions with unbounded derivative at the centre would have to bubble, at the cost
-  of energy at least `2δ`. Translating a cylinder, every such square lies in a horizontal strip
-  of width one, over which the energy of the cylinder is its total energy
-  (`TauCeti.setLIntegral_univ_prod_Icc_add_eq_of_periodic`).
+* *The ends are critical points.* By Yorke's theorem
+  ({name}`Function.Periodic.eq_const_of_hasDerivAt_of_lipschitzOnWith`) the one-periodic orbits of
+  the vector field $`\varepsilon X_H`, which is $`|\varepsilon| \|dX_H\|`-Lipschitz, are constant
+  once $`|\varepsilon| \|dX_H\| < 2\pi`. The ends of a finite-energy cylinder are such orbits
+  ({name}`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_lintegral_floerEnergyDensity_eq`), so
+  its energy is the difference $`\varepsilon H(p_1) - \varepsilon H(p_0)` of the values of
+  $`\varepsilon H` at two points of $`K`, which is at most $`2 |\varepsilon| \sup_K |H|`.
+* *Small energy bounds the derivative.* By Gromov–Floer compactness over the compact window
+  $`\varepsilon \in [-1, 1]`
+  ({name}`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`),
+  there are $`\delta > 0` and $`M` such that every solution on the square $`|s|, |t| < 1/2` with
+  image in $`K` and energy at most $`\delta` there has derivative at most $`M` at the centre:
+  otherwise a sequence of solutions with unbounded derivative at the centre would have to bubble, at
+  the cost of energy at least $`2\delta`. Translating a cylinder, every such square lies in a
+  horizontal strip of width one, over which the energy of the cylinder is its total energy
+  ({name}`TauCeti.setLIntegral_univ_prod_Icc_add_eq_of_periodic`).
 
-So for `|ε|` small the energy of every cylinder of `εH` in `K` is below `δ`, its derivative is
-bounded by `M` everywhere, and the slice-energy argument applies.
+So for $`|\varepsilon|` small the energy of every cylinder of $`\varepsilon H` in $`K` is below
+$`\delta`, its derivative is bounded by $`M` everywhere, and the slice-energy argument applies.
 
 ## References
 
-* A. Floer, *Witten's complex and infinite dimensional Morse theory*, J. Differential Geom.
-  **30** (1989), 207–221.
+* A. Floer, _Witten's complex and infinite dimensional Morse theory_, J. Differential Geom.
+  *30* (1989), 207–221.
 * D. Salamon and E. Zehnder, *Morse theory for periodic solutions of Hamiltonian systems and the
-  Maslov index*, Comm. Pure Appl. Math. **45** (1992), 1303–1360, on the Floer cylinders of
-  `C²`-small Hamiltonians.
-* J. A. Yorke, *Periods of periodic solutions and the Lipschitz constant*, Proc. Amer. Math. Soc.
-  **22** (1969), 509–512.
+  Maslov index*, Comm. Pure Appl. Math. *45* (1992), 1303–1360, on the Floer cylinders of
+  $`C^2`-small Hamiltonians.
+* J. A. Yorke, _Periods of periodic solutions and the Lipschitz constant_, Proc. Amer. Math. Soc.
+  *22* (1969), 509–512.
 -/
 
 public section
@@ -85,26 +90,28 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {J : AlmostComplexStructure V} {H : V → ℝ} {K : Set V} {a c : ℝ}
 
-/-! ### The Hamiltonian vector field of `εH` -/
+/-! ### The Hamiltonian vector field of $`\varepsilon H` -/
 
 section Scaling
 
 omit [FiniteDimensional ℝ V] in
-/-- The perturbation `εH dt`, as a function of the domain point and the target point, is `C¹`. -/
+/-- The perturbation $`\varepsilon H \, dt`, as a function of the domain point and the target point,
+is $`C^1`. -/
 private theorem contDiff_const_mul_comp_snd {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
     (hH : ContDiff ℝ 3 H) (ε : ℝ) : ContDiff ℝ 1 (uncurry fun (_ : W) (y : V) ↦ ε * H y) :=
   contDiff_const.mul ((hH.of_le (by norm_num)).comp contDiff_snd)
 
 end Scaling
 
-/-! ### The energy of a cylinder of `εH` -/
+/-! ### The energy of a cylinder of $`\varepsilon H` -/
 
 section Energy
 
-/-- **The energy of a cylinder of `εH`.** If `|ε| a < 2π`, where `a` bounds `dX_H`, the one-periodic
-orbits of `εH` are constant, so a finite-energy Floer cylinder of `εH` with image in `K` has energy
-`εH(p₁) - εH(p₀)` for two points `p₀, p₁ ∈ K`, which is at most `2 |ε| B` for a bound `B` of `|H|`
-on `K`. -/
+/-- *The energy of a cylinder of $`\varepsilon H`.* If $`|\varepsilon| a < 2\pi`, where {lean}`a`
+bounds $`dX_H`, the one-periodic orbits of $`\varepsilon H` are constant, so a finite-energy Floer
+cylinder of $`\varepsilon H` with image in {lean}`K` has energy
+$`\varepsilon H(p_1) - \varepsilon H(p_0)` for two points $`p_0, p_1 \in K`, which is at most
+$`2 |\varepsilon| B` for a bound {lean}`B` of $`|H|` on {lean}`K`. -/
 private theorem lintegral_floerEnergyDensity_le (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hH : ContDiff ℝ 3 H) (ha : ∀ x, ‖fderiv ℝ (ω.hamiltonianVectorField H) x‖ ≤ a)
     (hK : IsCompact K) {B : ℝ} (hB : ∀ x ∈ K, |H x| ≤ B) {ε : ℝ} (hε : |ε| * a < 2 * π)
@@ -162,9 +169,10 @@ end Energy
 
 section Derivative
 
-/-- **Small energy bounds the derivative at the centre.** There are `δ > 0` and `M` such that for
-every `ε ∈ [-1, 1]`, every `C³` solution `u` of the Floer equation of `εH` with image in `K` and
-energy at most `δ` over the open square `|s|, |t| < 1/2` has `‖du(0)‖ ≤ M`. -/
+/-- *Small energy bounds the derivative at the centre.* There are $`\delta > 0` and $`M` such that
+for every $`\varepsilon \in [-1, 1]`, every $`C^3` solution $`u` of the Floer equation of
+$`\varepsilon H` with image in {lean}`K` and energy at most $`\delta` over the open square
+$`|s|, |t| < 1/2` has $`\|du(0)\| \le M`. -/
 private theorem exists_pos_forall_norm_fderiv_zero_le (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hH : ContDiff ℝ 3 H) (hK : IsCompact K) :
     ∃ δ > 0, ∃ M, ∀ ⦃ε : ℝ⦄ ⦃u : ℝ × ℝ → V⦄, ε ∈ Icc (-1) 1 → ContDiff ℝ 3 u →
@@ -218,12 +226,12 @@ private theorem exists_pos_forall_norm_fderiv_zero_le (hg : ∀ v w, ω v (J w) 
 
 end Derivative
 
-/-! ### Floer cylinders of `εH` -/
+/-! ### Floer cylinders of $`\varepsilon H` -/
 
 section Main
 
 /-- The energy of a cylinder over the square of side one centred at any point is at most its energy
-over the strip `ℝ × [0, 1]`. -/
+over the strip $`\mathbb{R} \times [0, 1]`. -/
 private theorem setLIntegral_ball_floerEnergyDensity_le (hH : ContDiff ℝ 3 H) {ε : ℝ}
     {u : ℝ × ℝ → V} (hu : ContDiff ℝ 3 u) (hper : ∀ s t, u (s, t + 1) = u (s, t))
     (z₀ : ℝ × ℝ) :
@@ -260,10 +268,12 @@ private theorem setLIntegral_ball_floerEnergyDensity_le (hH : ContDiff ℝ 3 H) 
     (by simpa only [Measure.volume_eq_prod] using
       setLIntegral_univ_prod_Icc_add_eq_of_periodic one_pos hmeas hdper _)
 
-/-- **A uniform bound on the derivative.** There are `ε₀ > 0` and `M` such that for `|ε| < ε₀`
-every finite-energy Floer cylinder `u` of `εH` with image in `K` has `‖du‖ ≤ M` everywhere, and
-`|ε| a` and `|ε| c M` satisfy the smallness conditions of
-`TauCeti.SymplecticForm.eq_comp_fst_of_isComplexLinearMap_perturbedFDeriv` for `εH`. -/
+/-- *A uniform bound on the derivative.* There are $`\varepsilon_0 > 0` and $`M` such that for
+$`|\varepsilon| < \varepsilon_0` every finite-energy Floer cylinder $`u` of $`\varepsilon H` with
+image in {lean}`K` has $`\|du\| \le M` everywhere, and $`|\varepsilon| a` and $`|\varepsilon| c M`
+satisfy the smallness conditions of
+{name}`TauCeti.SymplecticForm.eq_comp_fst_of_isComplexLinearMap_perturbedFDeriv` for
+$`\varepsilon H`. -/
 private theorem exists_pos_forall_norm_fderiv_le (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hH : ContDiff ℝ 3 H) (ha : ∀ x, ‖fderiv ℝ (ω.hamiltonianVectorField H) x‖ ≤ a)
     (hc : ∀ x, ‖fderiv ℝ (fderiv ℝ (ω.hamiltonianVectorField H)) x‖ ≤ c) (hK : IsCompact K) :
@@ -309,11 +319,13 @@ private theorem exists_pos_forall_norm_fderiv_le (hg : ∀ v w, ω v (J w) = ⟪
   rw [fderiv_comp_add_right, zero_add] at h
   exact h.trans (le_abs_self M)
 
-/-- **Floer cylinders of small multiples of an autonomous Hamiltonian.** There is `ε₀ > 0` such
-that for `|ε| < ε₀` every finite-energy Floer cylinder `u` of `εH` with image in `K` is independent
-of `t`, and `γ(s) = u(s, 0)` is an upward gradient line of `εH`. The derivative bounds needed by
-`TauCeti.SymplecticForm.eq_comp_fst_of_isComplexLinearMap_perturbedFDeriv` hold for a compactly
-supported Hamiltonian `H'` equal to `H` near `K`, and `u` is also a cylinder of `εH'`. -/
+/-- *Floer cylinders of small multiples of an autonomous Hamiltonian.* There is $`\varepsilon_0 > 0`
+such that for $`|\varepsilon| < \varepsilon_0` every finite-energy Floer cylinder $`u` of
+$`\varepsilon H` with image in {lean}`K` is independent of $`t`, and $`\gamma(s) = u(s, 0)` is an
+upward gradient line of $`\varepsilon H`. The derivative bounds needed by
+{name}`TauCeti.SymplecticForm.eq_comp_fst_of_isComplexLinearMap_perturbedFDeriv` hold for a
+compactly supported Hamiltonian $`H'` equal to {lean}`H` near {lean}`K`, and $`u` is also a cylinder
+of $`\varepsilon H'`. -/
 private theorem exists_pos_forall_eq_comp_fst_and_hasDerivAt_gradient
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hH : ContDiff ℝ 3 H) (hK : IsCompact K) :
     ∃ ε₀ > 0, ∀ ⦃ε : ℝ⦄ ⦃u : ℝ × ℝ → V⦄, |ε| < ε₀ → ContDiff ℝ 3 u →
@@ -350,11 +362,12 @@ private theorem exists_pos_forall_eq_comp_fst_and_hasDerivAt_gradient
   exact hasDerivAt_gradient_of_isComplexLinearMap_perturbedFDeriv hg (contDiff_const.mul hH') ha hc
     ha' hcM hu hper hfl' hM s
 
-/-- **Floer cylinders of small multiples of an autonomous Hamiltonian are time-independent.** Let
-the inner product of `V` be the metric `ω(·, J ·)` of a constant compatible structure `J`, let `H`
-be a `C³` Hamiltonian, and let `K ⊆ V` be compact. There is `ε₀ > 0` such that for `|ε| < ε₀`
-every `C³` solution `u` of `∂s u + J (∂t u - ε X_H(u)) = 0` of period one in `t`, with image in `K`
-and finite energy, is independent of `t`: `u(s, t) = u(s, 0)`. -/
+/-- *Floer cylinders of small multiples of an autonomous Hamiltonian are time-independent.* Let the
+inner product of {lean}`V` be the metric $`\omega(\cdot, J \cdot)` of a constant compatible
+structure {lean}`J`, let {lean}`H` be a $`C^3` Hamiltonian, and let $`K \subseteq V` be compact.
+There is $`\varepsilon_0 > 0` such that for $`|\varepsilon| < \varepsilon_0` every $`C^3` solution
+$`u` of $`\partial s u + J (\partial t u - \varepsilon X_H(u)) = 0` of period one in $`t`, with
+image in {lean}`K` and finite energy, is independent of $`t`: $`u(s, t) = u(s, 0)`. -/
 theorem exists_pos_forall_eq_comp_fst_of_isComplexLinearMap (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hH : ContDiff ℝ 3 H) (hK : IsCompact K) :
     ∃ ε₀ > 0, ∀ ⦃ε : ℝ⦄ ⦃u : ℝ × ℝ → V⦄, |ε| < ε₀ → ContDiff ℝ 3 u →
@@ -367,10 +380,12 @@ theorem exists_pos_forall_eq_comp_fst_of_isComplexLinearMap (hg : ∀ v w, ω v 
   obtain ⟨ε₀, hε₀, h⟩ := exists_pos_forall_eq_comp_fst_and_hasDerivAt_gradient hg hH hK
   exact ⟨ε₀, hε₀, fun ε u hε hu hper huK hfl hE ↦ (h hε hu hper huK hfl hE).1⟩
 
-/-- **Floer cylinders of small multiples of an autonomous Hamiltonian are gradient lines.** Under
-the hypotheses of `TauCeti.SymplecticForm.exists_pos_forall_eq_comp_fst_of_isComplexLinearMap`,
-there is `ε₀ > 0` such that for `|ε| < ε₀` the curve `γ(s) = u(s, 0)` of every such cylinder `u`
-of `εH` is an upward gradient line of `εH`, `γ' = ∇(εH)(γ)`, for the metric `ω(·, J ·)`. -/
+/-- *Floer cylinders of small multiples of an autonomous Hamiltonian are gradient lines.* Under the
+hypotheses of {name}`TauCeti.SymplecticForm.exists_pos_forall_eq_comp_fst_of_isComplexLinearMap`,
+there is $`\varepsilon_0 > 0` such that for $`|\varepsilon| < \varepsilon_0` the curve
+$`\gamma(s) = u(s, 0)` of every such cylinder $`u` of $`\varepsilon H` is an upward gradient line of
+$`\varepsilon H`, $`\gamma' = \nabla(\varepsilon H)(\gamma)`, for the metric
+$`\omega(\cdot, J \cdot)`. -/
 theorem exists_pos_forall_hasDerivAt_gradient_of_isComplexLinearMap
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hH : ContDiff ℝ 3 H) (hK : IsCompact K) :
     ∃ ε₀ > 0, ∀ ⦃ε : ℝ⦄ ⦃u : ℝ × ℝ → V⦄, |ε| < ε₀ → ContDiff ℝ 3 u →

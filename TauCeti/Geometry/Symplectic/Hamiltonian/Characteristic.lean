@@ -10,51 +10,55 @@ public import TauCeti.Geometry.Manifold.RegularValue
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold
 public import TauCeti.Geometry.Symplectic.Lagrangian.Basic
 import TauCeti.Geometry.Manifold.RegularValue.Level.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic foliations of regular hypersurfaces
 
-Let `σ` be a nondegenerate two-form on a manifold `M` modelled on a finite-dimensional space, and
-let `S = f⁻¹(c)` be a regular level of a function `f : M → ℝ`, a hypersurface whose tangent space
-at `x` is `ker df_x` (`TauCeti.range_mfderiv_coe_regularLevel`). The restriction of `σ` to
-`T_x S` has a one-dimensional kernel `T_x S ∩ (T_x S)^σ`, the **characteristic line** of `S` at
-`x`; these lines form the characteristic foliation of `S`. With the convention `ι_{X_f} σ = df`:
+Let $`\sigma` be a nondegenerate two-form on a manifold $`M` modelled on a finite-dimensional space,
+and let $`S = f^{-1}(c)` be a regular level of a function $`f : M \to \mathbb{R}`, a hypersurface
+whose tangent space at $`x` is $`\ker df_x` ({name}`TauCeti.range_mfderiv_coe_regularLevel`). The
+restriction of $`\sigma` to $`T_x S` has a one-dimensional kernel $`T_x S \cap (T_x S)^{\sigma}`,
+the *characteristic line* of $`S` at $`x`; these lines form the characteristic foliation of $`S`.
+With the convention $`\iota_{X_f} \sigma = df`:
 
-* the symplectic complement of `ker df_x` is the line spanned by the Hamiltonian vector `X_f(x)`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.orthogonal_ker_mfderiv_eq_span_singleton`), and since
-  `df(X_f) = 0` this is also the characteristic line
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.ker_mfderiv_inf_orthogonal_eq_span_singleton`);
-* at a regular point `X_f(x) ≠ 0`, so the line is indeed a line;
-* if `S` lies in a level `g⁻¹(c')` of a second function, then `ker dg = ker df` at the regular
-  points of `g` on `S` (`TauCeti.ker_mfderiv_eq_of_forall_eq_imp`), and `X_g` is a nonzero
-  multiple of `X_f` there
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.exists_hamiltonianVectorField_eq_smul`).
+* the symplectic complement of $`\ker df_x` is the line spanned by the Hamiltonian vector $`X_f(x)`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.orthogonal_ker_mfderiv_eq_span_singleton`), and
+  since $`df(X_f) = 0` this is also the characteristic line
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.ker_mfderiv_inf_orthogonal_eq_span_singleton`);
+* at a regular point $`X_f(x) \ne 0`, so the line is indeed a line;
+* if $`S` lies in a level $`g^{-1}(c')` of a second function, then `ker dg = ker df` at the regular
+  points of $`g` on $`S` ({name}`TauCeti.ker_mfderiv_eq_of_forall_eq_imp`), and $`X_g` is a nonzero
+  multiple of $`X_f` there
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_hamiltonianVectorField_eq_smul`).
 
-A **closed characteristic** of `S` is a closed leaf of the characteristic foliation, an embedded
-circle in `S` tangent to the characteristic lines. Traced by a nonconstant periodic orbit of the
-Hamiltonian flow of a defining function `f`, it is traced by a periodic orbit of every other
-defining function `g`, after a change of time and with a new period
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_homeomorph_isMIntegralCurve_comp`).
+A *closed characteristic* of $`S` is a closed leaf of the characteristic foliation, an embedded
+circle in $`S` tangent to the characteristic lines. Traced by a nonconstant periodic orbit of the
+Hamiltonian flow of a defining function $`f`, it is traced by a periodic orbit of every other
+defining function $`g`, after a change of time and with a new period
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_homeomorph_isMIntegralCurve_comp`).
 So closed characteristics correspond to periodic orbits of any defining Hamiltonian, up to
 reparametrization; this is the form in which periodic orbits on a fixed energy level, such as
 those produced by almost existence, are statements about the hypersurface alone.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.ker_mfderiv_inf_orthogonal_eq_span_singleton`: the
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.ker_mfderiv_inf_orthogonal_eq_span_singleton`: the
   characteristic line of a level is spanned by the Hamiltonian vector field.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.exists_hamiltonianVectorField_eq_smul`: two defining
-  functions of a regular hypersurface have proportional Hamiltonian vector fields along it.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.exists_homeomorph_isMIntegralCurve_comp`:
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_hamiltonianVectorField_eq_smul`: two
+  defining functions of a regular hypersurface have proportional Hamiltonian vector fields along it.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_homeomorph_isMIntegralCurve_comp`:
   periodic orbits on the hypersurface do not depend on the defining function, up to
   reparametrization.
 
 ## References
 
-* H. Hofer, E. Zehnder, *Symplectic Invariants and Hamiltonian Dynamics*, Birkhäuser, 1994,
+* H. Hofer, E. Zehnder, _Symplectic Invariants and Hamiltonian Dynamics_, Birkhäuser, 1994,
   Section 1.1 (the characteristic line bundle of an energy surface and its closed
   characteristics).
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 1.1 and Chapter 12 (closed characteristics).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §1.2.
@@ -80,9 +84,9 @@ include hσ
 
 /-! ### The characteristic line at a point -/
 
-/-- **The symplectic complement of `ker df_x`** is the line spanned by the Hamiltonian vector
-`X_f(x)`. This is the scalar case of `orthogonal_ker_mfderiv`, and needs no differentiability: at a
-point where `f` is not differentiable both sides are `0`. -/
+/-- *The symplectic complement of $`\ker df_x`* is the line spanned by the Hamiltonian vector
+$`X_f(x)`. This is the scalar case of `orthogonal_ker_mfderiv`, and needs no differentiability: at a
+point where {lean}`f` is not differentiable both sides are $`0`. -/
 theorem orthogonal_ker_mfderiv_eq_span_singleton :
     (hσ.symplecticFormAt x).orthogonal (mfderiv I 𝓘(ℝ) f x).ker =
       ℝ ∙ σ.hamiltonianVectorField f x := by
@@ -95,9 +99,10 @@ theorem orthogonal_ker_mfderiv_eq_span_singleton :
   -- The two zeros are those of `ℝ` and of its tangent space at `f x`, which is `ℝ`.
   rfl
 
-/-- **The characteristic line of a level.** The kernel of `σ` restricted to `ker df_x` is the line
-spanned by the Hamiltonian vector `X_f(x)`. At a regular point `x`, `ker df_x` is the tangent space
-of the level of `f` through `x`, and `X_f(x) ≠ 0` (`hamiltonianVectorField_ne_zero`). -/
+/-- *The characteristic line of a level.* The kernel of {lean}`σ` restricted to $`\ker df_x` is the
+line spanned by the Hamiltonian vector $`X_f(x)`. At a regular point {lean}`x`, $`\ker df_x` is the
+tangent space of the level of {lean}`f` through {lean}`x`, and $`X_f(x) \ne 0`
+({forward}`hamiltonianVectorField_ne_zero`). -/
 theorem ker_mfderiv_inf_orthogonal_eq_span_singleton :
     (mfderiv I 𝓘(ℝ) f x).ker ⊓ (hσ.symplecticFormAt x).orthogonal (mfderiv I 𝓘(ℝ) f x).ker =
       ℝ ∙ σ.hamiltonianVectorField f x := by
@@ -114,10 +119,10 @@ theorem hamiltonianVectorField_ne_zero (hx : IsRegularPoint I 𝓘(ℝ) f x) :
 
 /-! ### Two defining functions of one hypersurface -/
 
-/-- **Two defining functions have proportional Hamiltonian vector fields.** If the regular level
-`f⁻¹(c)` of a function `C¹` near the level lies in the level `g⁻¹(c')` of a second function, then
-at each of its points `x` which is a regular point of `g`, `X_g(x)` is a nonzero multiple of
-`X_f(x)`: both span the characteristic line. -/
+/-- *Two defining functions have proportional Hamiltonian vector fields.* If the regular level
+$`f^{-1}(c)` of a function $`C^1` near the level lies in the level $`g^{-1}(c')` of a second
+function, then at each of its points {lean}`x` which is a regular point of {lean}`g`, $`X_g(x)` is a
+nonzero multiple of $`X_f(x)`: both span the characteristic line. -/
 theorem exists_hamiltonianVectorField_eq_smul [I.Boundaryless]
     (hf : ∀ x, f x = c → ContMDiffAt I 𝓘(ℝ) 1 f x) (hfc : IsRegularValue I 𝓘(ℝ) f c)
     (hfg : ∀ x, f x = c → g x = c') (hx : f x = c) (hgx : IsRegularPoint I 𝓘(ℝ) g x) :
@@ -134,12 +139,12 @@ theorem exists_hamiltonianVectorField_eq_smul [I.Boundaryless]
 
 /-! ### Closed characteristics -/
 
-/-- **Closed characteristics do not depend on the defining Hamiltonian.** Let the regular level
-`S = f⁻¹(c)` of a `C¹` function lie in the level `g⁻¹(c')` of a second `C¹` function which is
-regular along `S`, for instance as the same regular hypersurface. A periodic orbit `γ`, of nonzero
-period, of the Hamiltonian vector field of `f` starting on `S` is, after a change of time by a
-homeomorphism `ψ` of `ℝ` fixing `0`, a periodic orbit of nonzero period of the Hamiltonian vector
-field of `g`. -/
+/-- *Closed characteristics do not depend on the defining Hamiltonian.* Let the regular level
+$`S = f^{-1}(c)` of a $`C^1` function lie in the level $`g^{-1}(c')` of a second $`C^1` function
+which is regular along $`S`, for instance as the same regular hypersurface. A periodic orbit
+{lean}`γ`, of nonzero period, of the Hamiltonian vector field of {lean}`f` starting on $`S` is,
+after a change of time by a homeomorphism $`\psi` of $`\mathbb{R}` fixing $`0`, a periodic orbit of
+nonzero period of the Hamiltonian vector field of {lean}`g`. -/
 theorem exists_homeomorph_isMIntegralCurve_comp [I.Boundaryless]
     (hf : ContMDiff I 𝓘(ℝ) 1 f) (hg : ContMDiff I 𝓘(ℝ) 1 g) (hfc : IsRegularValue I 𝓘(ℝ) f c)
     (hfg : ∀ x, f x = c → g x = c') (hgS : ∀ x, f x = c → IsRegularPoint I 𝓘(ℝ) g x) {γ : ℝ → M}

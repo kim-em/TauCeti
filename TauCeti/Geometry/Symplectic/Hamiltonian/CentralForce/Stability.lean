@@ -9,56 +9,67 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Radial
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Stability
 public import TauCeti.Analysis.Calculus.DerivativeTest
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of the circular orbits of a central force
 
-A particle of mass `m` with angular momentum `ℓ` in a central potential `U` moves radially
-according to the reduced Hamiltonian
+A particle of mass $`m` with angular momentum $`\mathcal{l}` in a central potential $`U` moves
+radially according to the reduced Hamiltonian
 
-`H_ℓ(r, p_r) = p_r² / (2m) + U_ℓ(r)`, with `U_ℓ(r) = ℓ² / (2 m r²) + U(r)`,
+$`H_{\mathcal{l}}(r, p_r) = p_r^2 / (2m) + U_{\mathcal{l}}(r)`, with
+$`U_{\mathcal{l}}(r) = \mathcal{l}^2 / (2 m r^2) + U(r)`,
 
-on the half-plane `r > 0` of `ℝ × ℝ` with its standard symplectic form
-(`TauCeti.centralForceHamiltonian m (TauCeti.effectivePotential m ℓ U)`). Its equilibria are the
-points `(r₀, 0)` with `r₀` a critical point of the effective potential `U_ℓ`
-(`stdSymplecticForm_hamiltonianVectorField_centralForceHamiltonian_effectivePotential_eq_zero_iff`):
-the circular orbits of radius `r₀`. This file classifies them at the extrema of `U_ℓ`.
+on the half-plane $`r > 0` of $`\mathbb{R} \times \mathbb{R}` with its standard symplectic form
+($`\operatorname{centralForceHamiltonian}(m, \operatorname{effectivePotential}(m, \mathcal{l}, U))`).
+Its equilibria are the points $`(r_0, 0)` with $`r_0` a critical point of the effective potential
+$`U_{\mathcal{l}}`
+({name (full := TauCeti.stdSymplecticForm_hamiltonianVectorField_centralForceHamiltonian_effectivePotential_eq_zero_iff)}`stdSymplecticForm_hamiltonianVectorField_centralForceHamiltonian_effectivePotential_eq_zero_iff`):
+the circular orbits of radius $`r_0`. This file classifies them at the extrema of
+$`U_{\mathcal{l}}`.
 
-* **Minima are Lyapunov stable.** For `m > 0`, a strict local minimum `r₀ > 0` of `U_ℓ` makes
-  `(r₀, 0)` a strict local minimum of the conserved energy `H_ℓ`
-  (`TauCeti.eventually_centralForceHamiltonian_effectivePotential_lt`). If moreover `U` is
-  continuous near `r₀`, radial motions along which `U` is differentiable and which start near
-  `(r₀, 0)` stay near it at all times at which they are defined
-  (`TauCeti.eventually_forall_mem_of_strictLocalMin_effectivePotential`). This holds in particular
-  at a nondegenerate minimum, `U_ℓ'(r₀) = 0 < U_ℓ''(r₀)`, with `U` differentiable near `r₀`
-  (`TauCeti.eventually_forall_mem_of_deriv_effectivePotential_eq_zero_of_pos`).
-* **The linearization.** Let `r₀ > 0`, with `U` differentiable near `r₀` and `U_ℓ'` differentiable
-  at `r₀`. At every point `(r₀, p_r)`, the derivative of the reduced Hamiltonian vector field
-  `X(r, p_r) = (p_r / m, -U_ℓ'(r))` is `A(δr, δp) = (δp / m, -U_ℓ''(r₀) δr)`
-  (`TauCeti.hasFDerivAt_hamiltonianVectorField_centralForceHamiltonian_effectivePotential`),
-  and `A² = -(U_ℓ''(r₀) / m)`.
-* **Minima are elliptic.** If `U_ℓ''(r₀) / m = ν² > 0`, as at a nondegenerate minimum for
-  `m > 0`, then `A² = -ν²` and `A` has no real eigenvalue: its complex eigenvalues are `± i ν`.
-* **Maxima are hyperbolic.** If `U_ℓ''(r₀) / m = -κ² < 0`, as at a nondegenerate maximum for
-  `m > 0`, then `A` has the real eigenvalues `κ` and `-κ`, with eigenvectors `(1, ± m κ)`.
+* *Minima are Lyapunov stable.* For $`m > 0`, a strict local minimum $`r_0 > 0` of
+  $`U_{\mathcal{l}}` makes $`(r_0, 0)` a strict local minimum of the conserved energy
+  $`H_{\mathcal{l}}` ({forward}`TauCeti.eventually_centralForceHamiltonian_effectivePotential_lt`).
+  If moreover $`U` is continuous near $`r_0`, radial motions along which $`U` is differentiable and
+  which start near $`(r_0, 0)` stay near it at all times at which they are defined
+  ({forward}`TauCeti.eventually_forall_mem_of_strictLocalMin_effectivePotential`). This holds in
+  particular at a nondegenerate minimum, $`U_{\mathcal{l}}'(r_0) = 0 < U_{\mathcal{l}}''(r_0)`, with
+  $`U` differentiable near $`r_0`
+  ({forward}`TauCeti.eventually_forall_mem_of_deriv_effectivePotential_eq_zero_of_pos`).
+* *The linearization.* Let $`r_0 > 0`, with $`U` differentiable near $`r_0` and $`U_{\mathcal{l}}'`
+  differentiable at $`r_0`. At every point $`(r_0, p_r)`, the derivative of the reduced Hamiltonian
+  vector field $`X(r, p_r) = (p_r / m, -U_{\mathcal{l}}'(r))` is
+  $`A(\delta r, \delta p) = (\delta p / m, -U_{\mathcal{l}}''(r_0) \, \delta r)`
+  ({forward}`TauCeti.hasFDerivAt_hamiltonianVectorField_centralForceHamiltonian_effectivePotential`),
+  and $`A^2 = -(U_{\mathcal{l}}''(r_0) / m)`.
+* *Minima are elliptic.* If $`U_{\mathcal{l}}''(r_0) / m = \nu^2 > 0`, as at a nondegenerate minimum
+  for $`m > 0`, then $`A^2 = -\nu^2` and $`A` has no real eigenvalue: its complex eigenvalues are
+  $`\pm i \nu`.
+* *Maxima are hyperbolic.* If $`U_{\mathcal{l}}''(r_0) / m = -\kappa^2 < 0`, as at a nondegenerate
+  maximum for $`m > 0`, then $`A` has the real eigenvalues $`\kappa` and $`-\kappa`, with
+  eigenvectors $`(1, \pm m \kappa)`.
 
 ## Main results
 
-* `TauCeti.eventually_forall_mem_of_strictLocalMin_effectivePotential`: Lyapunov stability of the
-  circular orbit at a strict minimum of the effective potential.
-* `TauCeti.eventually_forall_mem_of_deriv_effectivePotential_eq_zero_of_pos`: the same at a
+* {forward}`TauCeti.eventually_forall_mem_of_strictLocalMin_effectivePotential`: Lyapunov stability
+  of the circular orbit at a strict minimum of the effective potential.
+* {forward}`TauCeti.eventually_forall_mem_of_deriv_effectivePotential_eq_zero_of_pos`: the same at a
   nondegenerate minimum.
-* `not_hasEigenvalue_fderiv_hamiltonianVectorField_centralForceHamiltonian_effectivePotential`:
+* {forward (full := TauCeti.not_hasEigenvalue_fderiv_hamiltonianVectorField_centralForceHamiltonian_effectivePotential)}`not_hasEigenvalue_fderiv_hamiltonianVectorField_centralForceHamiltonian_effectivePotential`:
   at a nondegenerate minimum the linearization has no real eigenvalue.
-* `hasEigenvector_fderiv_hamiltonianVectorField_centralForceHamiltonian_effectivePotential`:
-  every `κ` with `κ² = -U_ℓ''(r₀) / m` is an eigenvalue of the linearization, so at a
-  nondegenerate maximum it has the real eigenvalues `± √(-U_ℓ''(r₀) / m)`.
+* {forward (full := TauCeti.hasEigenvector_fderiv_hamiltonianVectorField_centralForceHamiltonian_effectivePotential)}`hasEigenvector_fderiv_hamiltonianVectorField_centralForceHamiltonian_effectivePotential`:
+  every $`\kappa` with $`\kappa^2 = -U_{\mathcal{l}}''(r_0) / m` is an eigenvalue of the
+  linearization, so at a nondegenerate maximum it has the real eigenvalues
+  $`\pm \sqrt{-U_{\mathcal{l}}''(r_0) / m}`.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Sections 8 and 25.
-* H. Goldstein, C. Poole, J. Safko, *Classical Mechanics*, 3rd ed., Addison-Wesley, 2002,
+* H. Goldstein, C. Poole, J. Safko, _Classical Mechanics_, 3rd ed., Addison-Wesley, 2002,
   Section 3.6 (stability of circular orbits).
 -/
 
@@ -72,9 +83,10 @@ variable {m ℓ : ℝ} {U : ℝ → ℝ}
 
 /-! ### The energy near a minimum of the effective potential -/
 
-/-- **The energy at a minimum of the effective potential.** For a positive mass, if `r₀ > 0` is a
-strict local minimum of the effective potential `U_ℓ`, then `(r₀, 0)` is a strict local minimum of
-the reduced Hamiltonian `H_ℓ(r, p_r) = p_r² / (2m) + U_ℓ(r)`. -/
+/-- *The energy at a minimum of the effective potential.* For a positive mass, if $`r_0 > 0` is a
+strict local minimum of the effective potential $`U_{\mathcal{l}}`, then $`(r_0, 0)` is a strict
+local minimum of the reduced Hamiltonian
+$`H_{\mathcal{l}}(r, p_r) = p_r^2 / (2m) + U_{\mathcal{l}}(r)`. -/
 theorem eventually_centralForceHamiltonian_effectivePotential_lt (hm : 0 < m) {r₀ : ℝ}
     (hr₀ : 0 < r₀)
     (hmin : ∀ᶠ r in 𝓝[≠] r₀, effectivePotential m ℓ U r₀ < effectivePotential m ℓ U r) :
@@ -100,12 +112,13 @@ theorem eventually_centralForceHamiltonian_effectivePotential_lt (hm : 0 < m) {r
 
 /-! ### Lyapunov stability of the circular orbits at minima -/
 
-/-- **Circular orbits at a minimum of the effective potential are stable.** Let `m > 0`, and let
-`r₀ > 0` be a strict local minimum of the effective potential `U_ℓ`, with `U` continuous near `r₀`.
-For every neighbourhood `W` of the equilibrium `(r₀, 0)` of the reduced system, every radial
-motion `γ` passing close enough to `(r₀, 0)` stays in `W` at all times of its open preconnected
-time interval `T`. The radial motions are the integral curves in the half-plane `r > 0` of the
-reduced Hamiltonian vector field, along which `U` is differentiable. -/
+/-- *Circular orbits at a minimum of the effective potential are stable.* Let $`m > 0`, and let
+$`r_0 > 0` be a strict local minimum of the effective potential $`U_{\mathcal{l}}`, with {lean}`U`
+continuous near {lean}`r₀`. For every neighbourhood {lean}`W` of the equilibrium $`(r_0, 0)` of the
+reduced system, every radial motion $`\gamma` passing close enough to $`(r_0, 0)` stays in {lean}`W`
+at all times of its open preconnected time interval $`T`. The radial motions are the integral curves
+in the half-plane $`r > 0` of the reduced Hamiltonian vector field, along which {lean}`U` is
+differentiable. -/
 theorem eventually_forall_mem_of_strictLocalMin_effectivePotential (hm : 0 < m) {r₀ : ℝ}
     (hr₀ : 0 < r₀) (hU : ∀ᶠ r in 𝓝 r₀, ContinuousAt U r)
     (hmin : ∀ᶠ r in 𝓝[≠] r₀, effectivePotential m ℓ U r₀ < effectivePotential m ℓ U r)
@@ -130,10 +143,11 @@ theorem eventually_forall_mem_of_strictLocalMin_effectivePotential (hm : 0 < m) 
   exact hy γ T hT hT' hγ fun t ht ↦
     differentiableAt_centralForceHamiltonian_effectivePotential (hpos t ht) (hUγ t ht) (γ t).2
 
-/-- **Circular orbits at a nondegenerate minimum of the effective potential are stable.** Let
-`m > 0`, `r₀ > 0`, and let `U` be differentiable near `r₀`, with `U_ℓ'(r₀) = 0` and
-`U_ℓ''(r₀) = a > 0`. For every neighbourhood `W` of the equilibrium `(r₀, 0)` of the reduced
-system, every radial motion passing close enough to `(r₀, 0)` stays in `W` at all times. -/
+/-- *Circular orbits at a nondegenerate minimum of the effective potential are stable.* Let
+$`m > 0`, $`r_0 > 0`, and let {lean}`U` be differentiable near {lean}`r₀`, with
+$`U_{\mathcal{l}}'(r_0) = 0` and $`U_{\mathcal{l}}''(r_0) = a > 0`. For every neighbourhood
+{lean}`W` of the equilibrium $`(r_0, 0)` of the reduced system, every radial motion passing close
+enough to $`(r_0, 0)` stays in {lean}`W` at all times. -/
 theorem eventually_forall_mem_of_deriv_effectivePotential_eq_zero_of_pos (hm : 0 < m) {r₀ a : ℝ}
     (hr₀ : 0 < r₀) (hU : ∀ᶠ r in 𝓝 r₀, DifferentiableAt ℝ U r)
     (hd : deriv (effectivePotential m ℓ U) r₀ = 0)
@@ -152,10 +166,11 @@ theorem eventually_forall_mem_of_deriv_effectivePotential_eq_zero_of_pos (hm : 0
 
 /-! ### The linearization at the circular orbits -/
 
-/-- **The linearized radial equations.** Let `r₀ > 0`, with `U` differentiable near `r₀` and
-`U_ℓ'` differentiable at `r₀` with derivative `a = U_ℓ''(r₀)`. At every point `(r₀, p_r)`, the
-reduced Hamiltonian vector field `X(r, p_r) = (p_r / m, -U_ℓ'(r))` has derivative
-`(δr, δp) ↦ (δp / m, -a δr)`. -/
+/-- *The linearized radial equations.* Let $`r_0 > 0`, with {lean}`U` differentiable near {lean}`r₀`
+and $`U_{\mathcal{l}}'` differentiable at {lean}`r₀` with derivative $`a = U_{\mathcal{l}}''(r_0)`.
+At every point $`(r_0, p_r)`, the reduced Hamiltonian vector field
+$`X(r, p_r) = (p_r / m, -U_{\mathcal{l}}'(r))` has derivative
+$`(\delta r, \delta p) \mapsto (\delta p / m, -a \, \delta r)`. -/
 theorem hasFDerivAt_hamiltonianVectorField_centralForceHamiltonian_effectivePotential
     {r₀ a : ℝ} (hr₀ : 0 < r₀) (hU : ∀ᶠ r in 𝓝 r₀, DifferentiableAt ℝ U r)
     (ha : HasDerivAt (deriv (effectivePotential m ℓ U)) a r₀) (p_r : ℝ) :
@@ -179,8 +194,8 @@ theorem hasFDerivAt_hamiltonianVectorField_centralForceHamiltonian_effectivePote
   · simp [div_eq_inv_mul]
   · simp
 
-/-- At a point `(r₀, p_r)` with `r₀ > 0`, the derivative `A` of the reduced Hamiltonian vector
-field satisfies `A² = -(U_ℓ''(r₀) / m)`. -/
+/-- At a point $`(r_0, p_r)` with $`r_0 > 0`, the derivative $`A` of the reduced Hamiltonian vector
+field satisfies $`A^2 = -(U_{\mathcal{l}}''(r_0) / m)`. -/
 theorem fderiv_hamiltonianVectorField_centralForceHamiltonian_effectivePotential_comp_self
     {r₀ a : ℝ} (hr₀ : 0 < r₀) (hU : ∀ᶠ r in 𝓝 r₀, DifferentiableAt ℝ U r)
     (ha : HasDerivAt (deriv (effectivePotential m ℓ U)) a r₀) (p_r : ℝ) :
@@ -193,11 +208,12 @@ theorem fderiv_hamiltonianVectorField_centralForceHamiltonian_effectivePotential
     hr₀ hU ha p_r).fderiv]
   ext <;> simp <;> ring
 
-/-- **Circular orbits at a nondegenerate minimum are elliptic.** If `U_ℓ''(r₀) / m > 0`, the
-linearization of the reduced Hamiltonian vector field at `(r₀, p_r)` has no real eigenvalue. Its
-square is `-(U_ℓ''(r₀) / m)`, so its complex eigenvalues are `± i √(U_ℓ''(r₀) / m)`. When `r₀` is
-a critical point of `U_ℓ`, `(r₀, 0)` is an equilibrium of the reduced system, and this says that
-it is an elliptic equilibrium. -/
+/-- *Circular orbits at a nondegenerate minimum are elliptic.* If $`U_{\mathcal{l}}''(r_0) / m > 0`,
+the linearization of the reduced Hamiltonian vector field at $`(r_0, p_r)` has no real eigenvalue.
+Its square is $`-(U_{\mathcal{l}}''(r_0) / m)`, so its complex eigenvalues are
+$`\pm i \sqrt{U_{\mathcal{l}}''(r_0) / m}`. When {lean}`r₀` is a critical point of
+$`U_{\mathcal{l}}`, $`(r_0, 0)` is an equilibrium of the reduced system, and this says that it is an
+elliptic equilibrium. -/
 theorem not_hasEigenvalue_fderiv_hamiltonianVectorField_centralForceHamiltonian_effectivePotential
     {r₀ a : ℝ} (hr₀ : 0 < r₀) (hU : ∀ᶠ r in 𝓝 r₀, DifferentiableAt ℝ U r)
     (ha : HasDerivAt (deriv (effectivePotential m ℓ U)) a r₀) (ham : 0 < a / m) (p_r μ : ℝ) :
@@ -216,12 +232,14 @@ theorem not_hasEigenvalue_fderiv_hamiltonianVectorField_centralForceHamiltonian_
   have hμ2 : μ ^ 2 = -(a / m) := smul_left_injective ℝ hv.2 (by simpa [sq, smul_smul] using h)
   nlinarith [sq_nonneg μ]
 
-/-- **Circular orbits at a nondegenerate maximum are hyperbolic.** For a nonzero mass, every real
-`κ` with `κ² = -(U_ℓ''(r₀) / m)` is an eigenvalue of the linearization of the reduced Hamiltonian
-vector field at `(r₀, p_r)`, with eigenvector `(1, m κ)`. If `U_ℓ''(r₀) / m < 0`, this applies to
-`κ = √(-U_ℓ''(r₀) / m)` and to `-κ`, so the linearization has the two real eigenvalues `± κ`, with
-eigenvectors `(1, ± m κ)`. When `r₀` is a critical point of `U_ℓ`, `(r₀, 0)` is an equilibrium of
-the reduced system, and this says that it is a hyperbolic equilibrium. -/
+/-- *Circular orbits at a nondegenerate maximum are hyperbolic.* For a nonzero mass, every real
+{lean}`κ` with $`\kappa^2 = -(U_{\mathcal{l}}''(r_0) / m)` is an eigenvalue of the linearization of
+the reduced Hamiltonian vector field at $`(r_0, p_r)`, with eigenvector $`(1, m \kappa)`. If
+$`U_{\mathcal{l}}''(r_0) / m < 0`, this applies to $`\kappa = \sqrt{-U_{\mathcal{l}}''(r_0) / m}`
+and to $`-\kappa`, so the linearization has the two real eigenvalues $`\pm \kappa`, with
+eigenvectors $`(1, \pm m \kappa)`. When {lean}`r₀` is a critical point of $`U_{\mathcal{l}}`,
+$`(r_0, 0)` is an equilibrium of the reduced system, and this says that it is a hyperbolic
+equilibrium. -/
 theorem hasEigenvector_fderiv_hamiltonianVectorField_centralForceHamiltonian_effectivePotential
     {r₀ a : ℝ} (hr₀ : 0 < r₀) (hU : ∀ᶠ r in 𝓝 r₀, DifferentiableAt ℝ U r)
     (ha : HasDerivAt (deriv (effectivePotential m ℓ U)) a r₀) (hm : m ≠ 0) (p_r : ℝ)

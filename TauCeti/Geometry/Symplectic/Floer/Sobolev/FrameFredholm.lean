@@ -16,102 +16,116 @@ import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Analysis.Calculus.ContDiff.Prod
 import TauCeti.Analysis.ODE.PeriodicOrbitLimit
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized Floer operator in unitary frames: every compatible structure
 
-Let `F` be a finite-dimensional complex inner product space with symplectic form
-`ω = Im ⟪·, ·⟫`, and let `D_u - c(s) : W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` be the realization
-(`TauCeti.SymplecticForm.floerWeightedSobolevOperator`) of the linearized Floer operator along a
-map `u` of the cylinder, conjugated by an exponential weight `e^{κ(s)}` with slope `c = κ'` equal to
-constants `δ±` near `±∞`. This file proves that `D_u - c(s)` is Fredholm for Floer data
-`(J, K_s, K_t)` cylindrical near the ends with any `ω`-compatible almost complex structures,
-as soon as the shifted fields `dX_{H±_t}(x±(t)) - δ± J±_t(x±(t))` at the asymptotic orbits have
-nondegenerate return maps, that is, as soon as `δ±` are not eigenvalues of the asymptotic operators
-(`TauCeti.SymplecticForm.isFredholm_floerWeightedSobolevOperator_of_cylindrical_of_compatible`).
-For the complex structure `i` this is
-`TauCeti.SymplecticForm.isFredholm_floerWeightedSobolevOperator_of_cylindrical`.
+Let $`F` be a finite-dimensional complex inner product space with symplectic form
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, and let
+$`D_u - c(s) : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)` be the
+realization ({name}`TauCeti.SymplecticForm.floerWeightedSobolevOperator`) of the linearized Floer
+operator along a map $`u` of the cylinder, conjugated by an exponential weight $`e^{\kappa(s)}` with
+slope $`c = \kappa'` equal to constants $`\delta\pm` near $`\pm\infty`. This file proves that
+$`D_u - c(s)` is Fredholm for Floer data $`(J, K_s, K_t)` cylindrical near the ends with any
+$`\omega`-compatible almost complex structures, as soon as the shifted fields
+$`dX_{{H\pm}_t}(x\pm(t)) - \delta\pm {J\pm}_t(x\pm(t))` at the asymptotic orbits have nondegenerate
+return maps, that is, as soon as $`\delta\pm` are not eigenvalues of the asymptotic operators
+({forward}`TauCeti.SymplecticForm.isFredholm_floerWeightedSobolevOperator_of_cylindrical_of_compatible`).
+For the complex structure $`i` this is
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Parametrix")}`TauCeti.SymplecticForm.isFredholm_floerWeightedSobolevOperator_of_cylindrical`.
 
-For the unweighted operator on `W^{1,2}`, deforming the structures from `i` to `J` keeps the
+For the unweighted operator on $`W^{1,2}`, deforming the structures from $`i` to $`J` keeps the
 operator Fredholm
-(`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`). With a
-weight this argument does not apply: the spectrum of the asymptotic operator `J±_t (∂t - S±_t)`
-moves with `J±`, so an eigenvalue may cross `δ±` along the deformation, where the semi-Fredholm
-estimate fails. Instead the operator is read in unitary frames.
+({name}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`). With
+a weight this argument does not apply: the spectrum of the asymptotic operator
+$`{J\pm}_t (\partial t - {S\pm}_t)` moves with $`J\pm`, so an eigenvalue may cross $`\delta\pm`
+along the deformation, where the semi-Fredholm estimate fails. Instead the operator is read in
+unitary frames.
 
-* **Reduction to a map stationary near the ends.** The Fredholm property of `D_u - c(s)` depends
-  only on the asymptotic orbits of `u`
-  (`TauCeti.SymplecticForm.isFredholm_floerWeightedSobolevOperator_iff_of_cylindrical`), so `u` may
-  be replaced by a map equal to `x₋` for `s ≤ -a` and to `x₊` for `s ≥ a`.
-* **Unitary frames.** Along such a map the canonical unitary frames
-  (`TauCeti.SymplecticForm.unitaryFrame`) of the structures `J(z, u z)` form a `C²` frame `Φ` of
-  the cylinder, of period one in `t`, carrying `i` to `J(z, u z)`, and independent of `s` far out.
-  Read in this frame (`TauCeti.CylinderSobolev.isFredholm_jetOperator_firstOrderJetCoeff_frame_iff`)
-  the operator `∂s + J ∂t + (A - c)` becomes an operator with principal part `∂s + i ∂t`.
-* **The ends.** Far out it is the stationary cylinder operator `∂s + J±_t (∂t - (S±_t - δ± J±_t))`
-  read in the loop of frames of `J±_t(x±(t))`
-  (`TauCeti.CylinderSobolev.firstOrderJetCoeff_frame_loop_eq`), that is `∂s + i (∂t - T±_t)` for the
-  trivialized loop `T±`. Its return map is conjugate to that of `S±_t - δ± J±_t`
-  (`TauCeti.SymplecticForm.exists_loop_eq_trivializedCoeff`), so this model is invertible
-  (`TauCeti.SymplecticForm.exists_loop_isInvertible_jetOperator_stationaryJetCoeff`). The
+* *Reduction to a map stationary near the ends.* The Fredholm property of $`D_u - c(s)` depends only
+  on the asymptotic orbits of $`u`
+  ({name}`TauCeti.SymplecticForm.isFredholm_floerWeightedSobolevOperator_iff_of_cylindrical`), so
+  $`u` may be replaced by a map equal to $`x_-` for $`s \le -a` and to $`x_+` for $`s \ge a`.
+* *Unitary frames.* Along such a map the canonical unitary frames
+  ({name (scope := "TauCeti.Geometry.Symplectic.AlmostComplex.Frame")}`TauCeti.SymplecticForm.unitaryFrame`)
+  of the structures $`J(z, u(z))` form a $`C^2` frame $`\Phi` of the cylinder, of period one in
+  $`t`, carrying $`i` to $`J(z, u(z))`, and independent of $`s` far out. Read in this frame
+  ({name}`TauCeti.CylinderSobolev.isFredholm_jetOperator_firstOrderJetCoeff_frame_iff`) the operator
+  $`\partial s + J \partial t + (A - c)` becomes an operator with principal part
+  $`\partial s + i \partial t`.
+* *The ends.* Far out it is the stationary cylinder operator
+  $`\partial s + {J\pm}_t (\partial t - ({S\pm}_t - \delta\pm {J\pm}_t))` read in the loop of frames
+  of $`{J\pm}_t(x\pm(t))` ({name}`TauCeti.CylinderSobolev.firstOrderJetCoeff_frame_loop_eq`), that
+  is $`\partial s + i (\partial t - {T\pm}_t)` for the trivialized loop $`T\pm`. Its return map is
+  conjugate to that of $`{S\pm}_t - \delta\pm {J\pm}_t`
+  ({name (scope := "TauCeti.Geometry.Symplectic.FrameTrivialization")}`TauCeti.SymplecticForm.exists_loop_eq_trivializedCoeff`),
+  so this model is invertible
+  ({name}`TauCeti.SymplecticForm.exists_loop_isInvertible_jetOperator_stationaryJetCoeff`). The
   parametrix of the cylinder
-  (`TauCeti.CylinderSobolev.isFredholm_jetOperator_comp_subtypeL_of_isInvertible`) then makes the
-  operator read in the frame Fredholm.
+  ({name}`TauCeti.CylinderSobolev.isFredholm_jetOperator_comp_subtypeL_of_isInvertible`) then makes
+  the operator read in the frame Fredholm.
 
-The frame is built from `J` along the map, so `J` is taken `C²` and of period one in `t`, as frames
-of the cylinder are.
+The frame is built from $`J` along the map, so $`J` is taken $`C^2` and of period one in $`t`, as
+frames of the cylinder are.
 
-## The unweighted operator on `W^{1,p}`
+## The unweighted operator on $`W^{1,p}`
 
 The nonlinear Floer section and the Sard–Smale selection of regular almost complex structures are
-formed on `W^{1,p}`, `p > 2`. The deformation theorem above is stated on `W^{1,2}`; on
-`W^{1,p}` the same frames give the Fredholm property directly. Let `u` be a `C²` map of period
-one in `t` whose loops converge uniformly to nondegenerate orbits `x±` at the ends, and whose
-derivative converges uniformly to the derivative `(a, b) ↦ b x±'(t)` of the stationary cylinders,
-as a Floer trajectory does. Then for every `2 ≤ p < ∞` the realization
-`D_u : W^{1,p}(ℝ × S¹, F) → Lᵖ(ℝ × S¹, F)` is Fredholm
-(`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_tendstoUniformlyOn_fderiv`). The
-same holds when `∂s u` and the slice defects `∂t u - X_{H±_t}(u)` tend uniformly to zero at the
-ends
-(`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible_of_periodic`;
-along a Floer trajectory with data `(J_t, 0, H_t)`,
-`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_compatible_of_periodic`), since then
-the derivatives of `u` converge in this way (`TauCeti.tendstoUniformlyOn_fderiv_of_sliceDefect`).
+formed on $`W^{1,p}`, $`p > 2`. The deformation theorem above is stated on $`W^{1,2}`; on $`W^{1,p}`
+the same frames give the Fredholm property directly. Let $`u` be a $`C^2` map of period one in $`t`
+whose loops converge uniformly to nondegenerate orbits $`x\pm` at the ends, and whose derivative
+converges uniformly to the derivative $`(a, b) \mapsto b x\pm'(t)` of the stationary cylinders, as a
+Floer trajectory does. Then for every $`2 \le p < \infty` the realization
+$`D_u : W^{1,p}(\mathbb{R} \times S^1, F) \to L^p(\mathbb{R} \times S^1, F)` is Fredholm
+({forward}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_tendstoUniformlyOn_fderiv`).
+The same holds when $`\partial s u` and the slice defects $`\partial t u - X_{{H\pm}_t}(u)` tend
+uniformly to zero at the ends
+({forward}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible_of_periodic`;
+along a Floer trajectory with data $`(J_t, 0, H_t)`,
+{forward}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_compatible_of_periodic`), since
+then the derivatives of $`u` converge in this way
+({name}`TauCeti.tendstoUniformlyOn_fderiv_of_sliceDefect`).
 
-* **The ends.** Far out on an end, the frames are `G(t, u(s, t))` for the unitary frames `G(t, y)`
-  of the end structures `J±_t(y)`, and the operator read in them is a continuous function of
-  `(t, u(s, t), du(s, t))`. As `s → ±∞` it converges uniformly on the strip to its value along the
-  stationary cylinder over `x±`, the stationary operator `∂s + i (∂t - T±_t)` read in the loop of
-  frames, which is invertible on `W^{1,p}`
-  (`TauCeti.Floer.isInvertible_jetOperator_stationaryJetCoeff_comp_subtypeL`).
-* **The frames.** For the same reason the frames, their derivatives and their inverses converge
+* *The ends.* Far out on an end, the frames are $`G(t, u(s, t))` for the unitary frames $`G(t, y)`
+  of the end structures $`{J\pm}_t(y)`, and the operator read in them is a continuous function of
+  $`(t, u(s, t), \operatorname{du}(s, t))`. As $`s \to \pm\infty` it converges uniformly on the
+  strip to its value along the stationary cylinder over $`x\pm`, the stationary operator
+  $`\partial s + i (\partial t - {T\pm}_t)` read in the loop of frames, which is invertible on
+  $`W^{1,p}` ({name}`TauCeti.Floer.isInvertible_jetOperator_stationaryJetCoeff_comp_subtypeL`).
+* *The frames.* For the same reason the frames, their derivatives and their inverses converge
   uniformly at the ends, so they are bounded on the cylinder
-  (`TauCeti.CylinderSobolev.exists_forall_norm_le_of_tendstoUniformlyOn_fderiv`), as reading in a
-  frame requires (`TauCeti.CylinderSobolev.isFredholm_jetOperator_firstOrderJetCoeff_frame_iff`).
-* **The parametrix.** Read in the frames, the operator has the principal part `∂s + i ∂t` of its
-  models and converges to them at the ends, so the parametrix of the cylinder on `W^{1,p}`
-  (`TauCeti.CylinderSobolev.isFredholm_jetOperator_comp_subtypeL_of_isInvertible`) makes it
+  ({name}`TauCeti.CylinderSobolev.exists_forall_norm_le_of_tendstoUniformlyOn_fderiv`), as reading
+  in a frame requires
+  ({name}`TauCeti.CylinderSobolev.isFredholm_jetOperator_firstOrderJetCoeff_frame_iff`).
+* *The parametrix.* Read in the frames, the operator has the principal part
+  $`\partial s + i \partial t` of its models and converges to them at the ends, so the parametrix of
+  the cylinder on $`W^{1,p}`
+  ({name}`TauCeti.CylinderSobolev.isFredholm_jetOperator_comp_subtypeL_of_isInvertible`) makes it
   Fredholm.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.isFredholm_floerWeightedSobolevOperator_of_cylindrical_of_compatible`:
-  the weighted operator `D_u - c(s)` on `W^{1,2}` is Fredholm for every compatible structure.
-* `TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_tendstoUniformlyOn_fderiv`:
-  the operator `D_u` on `W^{1,p}`, `2 ≤ p < ∞`, is Fredholm for every compatible structure along
-  maps whose loops and derivatives converge uniformly to those of the stationary cylinders.
-* `TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_compatible_of_periodic`: the same
-  along a map with vanishing slice defects at the ends, for `s`-independent data `(J_t, 0, H_t)`.
+* {forward}`TauCeti.SymplecticForm.isFredholm_floerWeightedSobolevOperator_of_cylindrical_of_compatible`:
+  the weighted operator $`D_u - c(s)` on $`W^{1,2}` is Fredholm for every compatible structure.
+* {forward}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_tendstoUniformlyOn_fderiv`:
+  the operator $`D_u` on $`W^{1,p}`, $`2 \le p < \infty`, is Fredholm for every compatible structure
+  along maps whose loops and derivatives converge uniformly to those of the stationary cylinders.
+* {forward}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_compatible_of_periodic`: the
+  same along a map with vanishing slice defects at the ends, for $`s`-independent data
+  $`(J_t, 0, H_t)`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix C, on real Cauchy–Riemann operators in unitary trivializations and their Fredholm
   theory.
-* R. B. Lockhart and R. C. McOwen, *Elliptic differential operators on noncompact manifolds*,
+* R. B. Lockhart and R. C. McOwen, _Elliptic differential operators on noncompact manifolds_,
   Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) 12 (1985), 409–447, on the Fredholm property on
   exponentially weighted spaces when the weights avoid the spectra of the asymptotic operators.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2.
 -/
 
@@ -133,10 +147,11 @@ universe u
 
 variable {F : Type u} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **Unitary frames along a map.** For `C²` compatible structures `J(z, y)` of period one in `t`
-and a `C²` map `u` of period one in `t`, the unitary frames `Φ z = G(J(z, u z))` of
-`TauCeti.SymplecticForm.exists_unitaryFrame` form a `C²` frame `Φ` of the cylinder, of period one
-in `t`, invertible, symplectic from `Im ⟪·, ·⟫` to `ω` and carrying `i` to `J(z, u z)`. -/
+/-- *Unitary frames along a map.* For $`C^2` compatible structures $`J(z, y)` of period one in $`t`
+and a $`C^2` map {lean}`u` of period one in $`t`, the unitary frames $`\Phi z = G(J(z, u z))` of
+{name}`TauCeti.SymplecticForm.exists_unitaryFrame` form a $`C^2` frame $`\Phi` of the cylinder, of
+period one in $`t`, invertible, symplectic from $`\operatorname{Im} \langle \cdot, \cdot \rangle` to
+{lean}`ω` and carrying $`i` to $`J(z, u(z))`. -/
 private theorem exists_unitaryFrame_along (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {J : ℝ × ℝ → F → AlmostComplexStructure F}
     (hJ : ContDiff ℝ 2 fun p : (ℝ × ℝ) × F ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -158,12 +173,14 @@ private theorem exists_unitaryFrame_along (ω : SymplecticForm F)
     fun s t ↦ by simp only [hJper, hup], fun z ↦ (hG _ (hJc z (u z))).1,
     fun z ↦ (hG _ (hJc z (u z))).2.1, fun z ↦ (hG _ (hJc z (u z))).2.2⟩
 
-/-- **Fredholm operators read in a unitary frame.** Let `Φ` be a `C²` frame on the cylinder of
-period one in `t`, bounded with its derivative and its inverses, carrying `i` to the coefficients
-`A(z)` of `∂t` in `∂s + A ∂t + C`. If, read in the frame, the operator is asymptotic on the strip to
-the stationary cylinder operators `∂s + i (∂t - T±_t)` as `s → ±∞`, with models invertible on
-`W^{1,p}`, `p < ∞`, then `∂s + A ∂t + C` is Fredholm on `W^{1,p}`: read in the frame, its principal
-part is `∂s + i ∂t`, that of its models, so the parametrix of the cylinder applies. -/
+/-- *Fredholm operators read in a unitary frame.* Let {lean}`Φ` be a $`C^2` frame on the cylinder of
+period one in $`t`, bounded with its derivative and its inverses, carrying $`i` to the coefficients
+$`A(z)` of $`\partial t` in $`\partial s + A \partial t + C`. If, read in the frame, the operator is
+asymptotic on the strip to the stationary cylinder operators
+$`\partial s + i (\partial t - {T\pm}_t)` as $`s \to \pm\infty`, with models invertible on
+$`W^{1,p}`, $`p < \infty`, then $`\partial s + A \partial t + C` is Fredholm on $`W^{1,p}`: read in
+the frame, its principal part is $`\partial s + i \partial t`, that of its models, so the parametrix
+of the cylinder applies. -/
 private theorem isFredholm_jetOperator_firstOrderJetCoeff_of_frame {Φ : ℝ × ℝ → F →L[ℝ] F}
     (hΦ : ContDiff ℝ 2 Φ) (hΦp : ∀ s t, Φ (s, t + 1) = Φ (s, t)) (hΦi : ∀ z, (Φ z).IsInvertible)
     {B B' D : ℝ} (hB : ∀ z, ‖Φ z‖ ≤ B) (hB' : ∀ z, ‖fderiv ℝ Φ z‖ ≤ B')
@@ -226,12 +243,13 @@ private theorem isFredholm_jetOperator_firstOrderJetCoeff_of_frame {Φ : ℝ × 
     (fun ε hε ↦ (hm ε hε).imp fun R hR ↦ hstrip (P := fun s ↦ s < -R) hR)
     (fun ε hε ↦ (hp ε hε).imp fun R hR ↦ hstrip (P := fun s ↦ R < s) hR)
 
-/-- **The weighted operator at a map that is stationary near the ends is Fredholm.** For `C²`
-Floer data `(J, K_s, K_t)` of period one in `t`, cylindrical near the ends, and a `C²` map `u` of
-period one in `t` which equals the orbit `x₋` for `s ≤ -R` and the orbit `x₊` for `s ≥ R`, read
-`D_u - c(s)` in the unitary frames `Φ(z)` of the structures `J(z, u z)`. The result has principal
-part `∂s + i ∂t` and, for `|s| > R`, is the stationary cylinder operator of the end, read in the
-loop of frames there, which is invertible; the parametrix of the cylinder makes it Fredholm. -/
+/-- *The weighted operator at a map that is stationary near the ends is Fredholm.* For $`C^2` Floer
+data $`(J, K_s, K_t)` of period one in $`t`, cylindrical near the ends, and a $`C^2` map {lean}`u`
+of period one in $`t` which equals the orbit $`x_-` for $`s \le -R` and the orbit $`x_+` for
+$`s \ge R`, read $`D_u - c(s)` in the unitary frames $`\Phi(z)` of the structures $`J(z, u(z))`. The
+result has principal part $`\partial s + i \partial t` and, for $`|s| > R`, is the stationary
+cylinder operator of the end, read in the loop of frames there, which is invertible; the parametrix
+of the cylinder makes it Fredholm. -/
 private theorem isFredholm_floerWeightedSobolevOperator_of_eq_comp_snd (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {J : ℝ × ℝ → F → AlmostComplexStructure F}
     {Ks Kt : ℝ × ℝ → F → ℝ} {Hm Hp : ℝ → F → ℝ} {Jm Jp : ℝ → F → AlmostComplexStructure F}
@@ -315,18 +333,20 @@ section Compatible
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **The weighted linearized Floer operator on the cylinder is Fredholm for every compatible
-almost complex structure.** Let `F` be a finite-dimensional complex inner product space whose
-symplectic form `ω` is `Im ⟪·, ·⟫`, and let the Floer data `(J, K_s, K_t)`, of class `C²` and with
-`J` of period one in `t` and compatible with `ω`, be cylindrical near the ends: equal to
-`(J₋_t, 0, H₋_t)` for `s ≤ -R` and to `(J₊_t, 0, H₊_t)` for `s ≥ R`. Let `H±` be one-periodic,
-jointly `C³` Hamiltonians with one-periodic orbits `x±`, and let the slope `c` of the weight be
-continuous and equal to `δ₋` for `s ≤ -R` and to `δ₊` for `s ≥ R`, where the shifted fields
-`dX_{H±_t}(x±(t)) - δ± J±_t(x±(t))` have nondegenerate return maps: `δ±` is not an eigenvalue of
-the asymptotic operator at `x±`. If `u` is a `C¹` map whose loops converge uniformly to `x₋` at
-`-∞` and to `x₊` at `+∞`, with slice defects `∂t u - X_{H±_t}(u)` tending uniformly to zero there,
-then the realization `D_u - c(s) : W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` of the linearized Floer
-operator conjugated by the weight `e^{κ(s)}`, `κ' = c`, is Fredholm. -/
+/-- *The weighted linearized Floer operator on the cylinder is Fredholm for every compatible almost
+complex structure.* Let {lean}`F` be a finite-dimensional complex inner product space whose
+symplectic form {lean}`ω` is $`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let the Floer
+data $`(J, K_s, K_t)`, of class $`C^2` and with {lean}`J` of period one in $`t` and compatible with
+{lean}`ω`, be cylindrical near the ends: equal to $`({J_-}_t, 0, {H_-}_t)` for $`s \le -R` and to
+$`({J_+}_t, 0, {H_+}_t)` for $`s \ge R`. Let $`H\pm` be one-periodic, jointly $`C^3` Hamiltonians
+with one-periodic orbits $`x\pm`, and let the slope {lean}`c` of the weight be continuous and equal
+to $`\delta_-` for $`s \le -R` and to $`\delta_+` for $`s \ge R`, where the shifted fields
+$`dX_{{H\pm}_t}(x\pm(t)) - \delta\pm {J\pm}_t(x\pm(t))` have nondegenerate return maps: $`\delta\pm`
+is not an eigenvalue of the asymptotic operator at $`x\pm`. If {lean}`u` is a $`C^1` map whose loops
+converge uniformly to $`x_-` at $`-\infty` and to $`x_+` at $`+\infty`, with slice defects
+$`\partial t u - X_{{H\pm}_t}(u)` tending uniformly to zero there, then the realization
+$`D_u - c(s) : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)` of the
+linearized Floer operator conjugated by the weight $`e^{\kappa(s)}`, $`\kappa' = c`, is Fredholm. -/
 theorem isFredholm_floerWeightedSobolevOperator_of_cylindrical_of_compatible
     (ω : SymplecticForm F) (hω : ∀ v w, ω v w = (inner ℂ v w).im)
     {J : ℝ × ℝ → F → AlmostComplexStructure F} {Ks Kt : ℝ × ℝ → F → ℝ} {Hm Hp : ℝ → F → ℝ}
@@ -396,10 +416,12 @@ section EndJet
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- On an end with data `(J_e, 0, H_e)`, the coefficient field
-`∂s + (Ψ A Φ) ∂t + Ψ (C Φ + ∂s Φ + A ∂t Φ)`, `Ψ = Φ⁻¹`, of the linearized Floer operator
-`∂s + A ∂t + C` read in the frames `Φ(s, t) = G(t, u(s, t))`, as a function of `t`, of the value
-`y = u(s, t)` and of the derivative `L = du(s, t)` of the map. -/
+/-- On an end with data $`(J_e, 0, H_e)`, the coefficient field
+$`\partial s + (\Psi A \Phi) \partial t + \Psi (C \Phi + \partial s \Phi + A \partial t \Phi)`,
+$`\Psi = \Phi^{-1}`, of the linearized Floer operator $`\partial s + A \partial t + C` read in the
+frames $`\Phi(s, t) = G(t, u(s, t))`, as a function of $`t`, of the value $`y = u(s, t)` and of the
+derivative $`L = \operatorname{du}(s, t)` of the map.
+-/
 private def endFrameJetCoeff (ω : SymplecticForm F) (G : ℝ × F → F →L[ℝ] F)
     (Je : ℝ → F → AlmostComplexStructure F) (He : ℝ → F → ℝ)
     (q : ℝ × F × (ℝ × ℝ →L[ℝ] F)) : F × F × F →L[ℝ] F :=
@@ -414,10 +436,10 @@ private def endFrameJetCoeff (ω : SymplecticForm F) (G : ℝ × F → F →L[�
         (Je q.1 q.2.1).toLinearMap.toContinuousLinearMap.comp
           (fderiv ℝ G (q.1, q.2.1) (1, q.2.2 (0, 1))))))
 
-/-- **The operator read in the frame on an end.** At a point `z` near which the frames are
-`Φ(w) = G(w.2, u w)`, and where the Floer data are those `(J_e, 0, H_e)` of the end, the linearized
-Floer operator read in the frames has the coefficient field `endFrameJetCoeff` at
-`(t, u z, du(z))`. -/
+/-- *The operator read in the frame on an end.* At a point {lean}`z` near which the frames are
+$`\Phi(w) = G(w_2, u(w))`, and where the Floer data are those $`(J_e, 0, H_e)` of the end, the
+linearized Floer operator read in the frames has the coefficient field {name}`endFrameJetCoeff` at
+$`(t, u(z), \operatorname{du}(z))`. -/
 private theorem frame_floerJetCoeff_eq_endFrameJetCoeff (ω : SymplecticForm F)
     {J : ℝ × ℝ → F → AlmostComplexStructure F} {Ks Kt : ℝ × ℝ → F → ℝ} {u : ℝ × ℝ → F}
     {Φ : ℝ × ℝ → F →L[ℝ] F} {G : ℝ × F → F →L[ℝ] F} {Je : ℝ → F → AlmostComplexStructure F}
@@ -447,8 +469,9 @@ private theorem frame_floerJetCoeff_eq_endFrameJetCoeff (ω : SymplecticForm F)
   rw [hΦz, hΦ.fderiv_eq, fderiv_comp_snd_prodMk hG hu, hcoeff, hJz, endFrameJetCoeff]
   simp
 
-/-- **Continuity of the coefficient field on an end.** For `C¹` frames `G` of invertible maps,
-`C¹` end structures `J_e` and `C²` end Hamiltonians `H_e`, `endFrameJetCoeff` is continuous. -/
+/-- *Continuity of the coefficient field on an end.* For $`C^1` frames {lean}`G` of invertible maps,
+$`C^1` end structures $`J_e` and $`C^2` end Hamiltonians $`H_e`, {name}`endFrameJetCoeff` is
+continuous. -/
 private theorem continuous_endFrameJetCoeff (ω : SymplecticForm F) {G : ℝ × F → F →L[ℝ] F}
     (hG : ContDiff ℝ 1 G) (hGi : ∀ q, (G q).IsInvertible)
     {Je : ℝ → F → AlmostComplexStructure F}
@@ -487,13 +510,13 @@ section CompatibleW1p
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **One end of a map whose derivative converges.** Let `G(t, y)` be `C²` frames of the end
-structures, carrying `i` to `J_e(t, y)`, and let the frames `Φ` of a map `u` be `G(t, u)` near the
-points of the end, where the Floer data are `(J_e, 0, H_e)`. If the loops of `u` and its derivative
-converge uniformly to a nondegenerate orbit `x` of `H_e` and to the derivative of the stationary
-cylinder over it, then the operator read in the frames converges uniformly on the strip to a
-stationary cylinder operator `∂s + i (∂t - T_t)`, which is invertible on `W^{1,p}` for
-`2 ≤ p < ∞`. -/
+/-- *One end of a map whose derivative converges.* Let $`G(t, y)` be $`C^2` frames of the end
+structures, carrying $`i` to $`J_e(t, y)`, and let the frames {lean}`Φ` of a map {lean}`u` be
+$`G(t, u)` near the points of the end, where the Floer data are $`(J_e, 0, H_e)`. If the loops of
+{lean}`u` and its derivative converge uniformly to a nondegenerate orbit {lean}`x` of $`H_e` and to
+the derivative of the stationary cylinder over it, then the operator read in the frames converges
+uniformly on the strip to a stationary cylinder operator $`\partial s + i (\partial t - T_t)`, which
+is invertible on $`W^{1,p}` for $`2 \le p < \infty`. -/
 private theorem exists_loop_tendstoUniformlyOn_frame_floerJetCoeff (ω : SymplecticForm F)
     {J : ℝ × ℝ → F → AlmostComplexStructure F} {Ks Kt : ℝ × ℝ → F → ℝ} {u : ℝ × ℝ → F}
     (hu : ContDiff ℝ 1 u) {Φ : ℝ × ℝ → F →L[ℝ] F} {G : ℝ × F → F →L[ℝ] F} (hG : ContDiff ℝ 2 G)
@@ -561,7 +584,7 @@ private theorem exists_loop_tendstoUniformlyOn_frame_floerJetCoeff (ω : Symplec
     ((hs t).mono fun w hw ↦ hw.2.2.2) (hG.differentiable (by norm_num) _)
     (hu.differentiable one_ne_zero _)).symm
 
-/-- Uniform convergence on `[0, 1]` to a stationary cylinder coefficient field gives the
+/-- Uniform convergence on $`[0, 1]` to a stationary cylinder coefficient field gives the
 asymptotics on the strip that the parametrix of the cylinder needs. -/
 private theorem eventually_norm_sub_stationaryJetCoeff_le {l : Filter ℝ}
     {T : C(AddCircle (1 : ℝ), F →L[ℝ] F)} {M : ℝ → ℝ → F × F × F →L[ℝ] F}
@@ -576,19 +599,21 @@ private theorem eventually_norm_sub_stationaryJetCoeff_le {l : Filter ℝ}
       ← dist_eq_norm' (E := F × F × F →L[ℝ] F)]
     exact (hs t ht).le
 
-/-- **The linearized Floer operator on `W^{1,p}` is Fredholm for every compatible almost complex
-structure.** Let `F` be a finite-dimensional complex inner product space whose symplectic form `ω`
-is `Im ⟪·, ·⟫`, and let the Floer data `(J, K_s, K_t)`, with `J` of class `C²`, of period one in `t`
-and compatible with `ω`, be cylindrical near the ends: equal to `(J₋_t, 0, H₋_t)` for `s ≤ -R` and
-to `(J₊_t, 0, H₊_t)` for `s ≥ R`. Let `H±` be one-periodic, jointly `C³` Hamiltonians with
-one-periodic orbits `x±` whose linearized return maps have no fixed vector. Let `u` be a `C²` map
-of period one in `t` whose loops converge uniformly on `[0, 1]` to `x₋` as `s → -∞` and to `x₊` as
-`s → +∞`, and whose derivative converges uniformly there to the derivative `(a, b) ↦ b x±'(t)` of
-the stationary cylinder over `x±`, as a Floer trajectory between nondegenerate orbits does. Then for
-every `2 ≤ p < ∞` the realization `D_u : W^{1,p}(ℝ × S¹, F) → Lᵖ(ℝ × S¹, F)` of the linearized
-Floer operator is Fredholm. For the complex structure `i`,
-`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical` gives this for every
-`2 ≤ p < ∞` under weaker hypotheses on `u`. -/
+/-- *The linearized Floer operator on $`W^{1,p}` is Fredholm for every compatible almost complex
+structure.* Let {lean}`F` be a finite-dimensional complex inner product space whose symplectic form
+{lean}`ω` is $`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let the Floer data
+$`(J, K_s, K_t)`, with {lean}`J` of class $`C^2`, of period one in $`t` and compatible with
+{lean}`ω`, be cylindrical near the ends: equal to $`({J_-}_t, 0, {H_-}_t)` for $`s \le -R` and to
+$`({J_+}_t, 0, {H_+}_t)` for $`s \ge R`. Let $`H\pm` be one-periodic, jointly $`C^3` Hamiltonians
+with one-periodic orbits $`x\pm` whose linearized return maps have no fixed vector. Let {lean}`u` be
+a $`C^2` map of period one in $`t` whose loops converge uniformly on $`[0, 1]` to $`x_-` as
+$`s \to -\infty` and to $`x_+` as $`s \to +\infty`, and whose derivative converges uniformly there
+to the derivative $`(a, b) \mapsto b x\pm'(t)` of the stationary cylinder over $`x\pm`, as a Floer
+trajectory between nondegenerate orbits does. Then for every $`2 \le p < \infty` the realization
+$`D_u : W^{1,p}(\mathbb{R} \times S^1, F) \to L^p(\mathbb{R} \times S^1, F)` of the linearized Floer
+operator is Fredholm. For the complex structure $`i`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Parametrix")}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical`
+gives this for every $`2 \le p < \infty` under weaker hypotheses on {lean}`u`. -/
 theorem isFredholm_floerSobolevOperator_of_tendstoUniformlyOn_fderiv
     (ω : SymplecticForm F) (hω : ∀ v w, ω v w = (inner ℂ v w).im)
     {J : ℝ × ℝ → F → AlmostComplexStructure F} {Ks Kt : ℝ × ℝ → F → ℝ} {Hm Hp : ℝ → F → ℝ}
@@ -684,19 +709,21 @@ theorem isFredholm_floerSobolevOperator_of_tendstoUniformlyOn_fderiv
   · obtain ⟨S, hS⟩ := eventually_atTop.1 (eventually_norm_sub_stationaryJetCoeff_le hlimp hε)
     exact ⟨S, fun z hz ht ↦ hS z.1 hz.le z.2 ht⟩
 
-/-- **The linearized Floer operator on `W^{1,p}` is Fredholm for every compatible almost complex
-structure, along maps with vanishing slice defects at the ends.** Let `F` be a finite-dimensional
-complex inner product space whose symplectic form `ω` is `Im ⟪·, ·⟫`, and let the Floer data
-`(J, K_s, K_t)`, with `J` of class `C²`, of period one in `t` and compatible with `ω`, be
-cylindrical near the ends: equal to `(J₋_t, 0, H₋_t)` for `s ≤ -R` and to `(J₊_t, 0, H₊_t)` for
-`s ≥ R`. Let `H±` be one-periodic, jointly `C³` time-dependent Hamiltonians whose suspended vector
-fields are globally Lipschitz, and let `x±` be one-periodic orbits of `H±` with `x±(0)` a
-nondegenerate fixed point of the time-one map. If `u` is a `C²` map of period one in `t` whose
-loops converge uniformly to `x₋` at `-∞` and to `x₊` at `+∞`, with `∂s u` and the slice defects
-`∂t u - X_{H±_t}(u)` tending uniformly to zero at the corresponding end, then for every
-`2 ≤ p < ∞` the realization `D_u : W^{1,p}(ℝ × S¹, F) → Lᵖ(ℝ × S¹, F)` of the linearized Floer
-operator is Fredholm. This is `isFredholm_floerSobolevOperator_of_tendstoUniformlyOn_fderiv`, whose
-hypotheses on `u` these imply. -/
+/-- *The linearized Floer operator on $`W^{1,p}` is Fredholm for every compatible almost complex
+structure, along maps with vanishing slice defects at the ends.* Let {lean}`F` be a
+finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let the Floer data $`(J, K_s, K_t)`, with
+{lean}`J` of class $`C^2`, of period one in $`t` and compatible with {lean}`ω`, be cylindrical near
+the ends: equal to $`({J_-}_t, 0, {H_-}_t)` for $`s \le -R` and to $`({J_+}_t, 0, {H_+}_t)` for
+$`s \ge R`. Let $`H\pm` be one-periodic, jointly $`C^3` time-dependent Hamiltonians whose suspended
+vector fields are globally Lipschitz, and let $`x\pm` be one-periodic orbits of $`H\pm` with
+$`x\pm(0)` a nondegenerate fixed point of the time-one map. If {lean}`u` is a $`C^2` map of period
+one in $`t` whose loops converge uniformly to $`x_-` at $`-\infty` and to $`x_+` at $`+\infty`, with
+$`\partial s u` and the slice defects $`\partial t u - X_{{H\pm}_t}(u)` tending uniformly to zero at
+the corresponding end, then for every $`2 \le p < \infty` the realization
+$`D_u : W^{1,p}(\mathbb{R} \times S^1, F) \to L^p(\mathbb{R} \times S^1, F)` of the linearized Floer
+operator is Fredholm. This is {name}`isFredholm_floerSobolevOperator_of_tendstoUniformlyOn_fderiv`,
+whose hypotheses on {lean}`u` these imply. -/
 theorem isFredholm_floerSobolevOperator_of_cylindrical_of_compatible_of_periodic
     (ω : SymplecticForm F) (hω : ∀ v w, ω v w = (inner ℂ v w).im)
     {J : ℝ × ℝ → F → AlmostComplexStructure F} {Ks Kt : ℝ × ℝ → F → ℝ} {Hm Hp : ℝ → F → ℝ}
@@ -739,17 +766,18 @@ theorem isFredholm_floerSobolevOperator_of_cylindrical_of_compatible_of_periodic
       (ω.contDiff_hamiltonianVectorField_uncurry (n := 1) (K := Hp)
         (hHp.of_le (by norm_num))).continuous hxp huxp husp hδp) hp hpt
 
-/-- **The linearized Floer operator along a Floer trajectory is Fredholm on `W^{1,p}` for every
-compatible almost complex structure.** Let `F` be a finite-dimensional complex inner product space
-whose symplectic form `ω` is `Im ⟪·, ·⟫`, let `J_t(y)` be a `C²` family of `ω`-compatible almost
-complex structures of period one in `t`, and let `H` be a one-periodic, jointly `C³` time-dependent
-Hamiltonian whose suspended vector field is globally Lipschitz, with one-periodic orbits `x₋` and
-`x₊` whose initial points are nondegenerate fixed points of the time-one map. For the
-`s`-independent Floer data `(J_t, 0, H_t)` and a `C²` map `u` of period one in `t` whose loops
-converge uniformly to `x₋` at `-∞` and to `x₊` at `+∞`, with `∂s u` and the slice defect
-`∂t u - X_{H_t}(u)` tending uniformly to zero at both ends, the realization
-`D_u : W^{1,p}(ℝ × S¹, F) → Lᵖ(ℝ × S¹, F)` of the linearized Floer operator is Fredholm for every
-`2 ≤ p < ∞`. -/
+/-- *The linearized Floer operator along a Floer trajectory is Fredholm on $`W^{1,p}` for every
+compatible almost complex structure.* Let {lean}`F` be a finite-dimensional complex inner product
+space whose symplectic form {lean}`ω` is $`\operatorname{Im} \langle \cdot, \cdot \rangle`, let
+$`J_t(y)` be a $`C^2` family of {lean}`ω`-compatible almost complex structures of period one in
+$`t`, and let {lean}`H` be a one-periodic, jointly $`C^3` time-dependent Hamiltonian whose suspended
+vector field is globally Lipschitz, with one-periodic orbits $`x_-` and $`x_+` whose initial points
+are nondegenerate fixed points of the time-one map. For the $`s`-independent Floer data
+$`(J_t, 0, H_t)` and a $`C^2` map {lean}`u` of period one in $`t` whose loops converge uniformly to
+$`x_-` at $`-\infty` and to $`x_+` at $`+\infty`, with $`\partial s u` and the slice defect
+$`\partial t u - X_{H_t}(u)` tending uniformly to zero at both ends, the realization
+$`D_u : W^{1,p}(\mathbb{R} \times S^1, F) \to L^p(\mathbb{R} \times S^1, F)` of the linearized Floer
+operator is Fredholm for every $`2 \le p < \infty`. -/
 theorem isFredholm_floerSobolevOperator_of_compatible_of_periodic (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {J : ℝ → F → AlmostComplexStructure F}
     (hJ : ContDiff ℝ 2 fun p : ℝ × F ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap)

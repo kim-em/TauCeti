@@ -7,30 +7,37 @@ module
 
 public import TauCeti.Analysis.Sobolev.Conformal.BandChart
 public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized Floer operator read through a conformal band chart
 
-Let `Φ` be a conformal band chart (`TauCeti.ConformalBandChart`) with chart `φ` and conformal
-scale `r`, and write `(a, b) = dφ(ζ)(1, 0)`, so that `a² + b² = r²`. Transferring sections along
-`φ` turns the linearized Floer operator on the conformal jets `(√ρ ξ, ∂s ξ, ∂t ξ)` of a weight `ρ`
-(`TauCeti.SymplecticForm.floerConformalJetCoeff`) into the first-order operator whose coefficient
-field at `ζ` is its coefficient field at `φ(ζ)` composed with the jet coefficient of the transfer
-(`TauCeti.ConformalBandChart.transferCoeff`). This file compares that coefficient field with the
-coefficient field on jets (`TauCeti.SymplecticForm.floerJetCoeff`) of Floer data on the cylinder
-along `u ∘ φ` followed by the rotation `r⁻¹ (a + b J)`, when the zeroth-order parts of the two
-operators are related as the pullback along the holomorphic map `φ` relates them
-(`TauCeti.SymplecticForm.floerLinearizationCoeff_perturbationPullback_eq_sub`):
-`C_end = a C - b J C - b (dJ(·)) F`, with `F` the Floer operator at `φ(ζ)`. Then the two differ by
-`r⁻¹ b (a + b J) (dJ(·) F)`, since `(a + b J) (a - b J) = r²`, and so by at most
-`(1 + ‖J‖)² ‖dJ‖ ‖F_end‖` once `r ‖F‖ ≤ (1 + ‖J‖) ‖F_end‖`.
+Let $`\Phi` be a conformal band chart ({name}`TauCeti.ConformalBandChart`) with chart $`\varphi` and
+conformal scale $`r`, and write $`(a, b) = d\varphi(\zeta)(1, 0)`, so that $`a^2 + b^2 = r^2`.
+Transferring sections along $`\varphi` turns the linearized Floer operator on the conformal jets
+$`(\sqrt{\rho} \xi, \partial s \xi, \partial t \xi)` of a weight $`\rho`
+({name}`TauCeti.SymplecticForm.floerConformalJetCoeff`) into the first-order operator whose
+coefficient field at $`\zeta` is its coefficient field at $`\varphi(\zeta)` composed with the jet
+coefficient of the transfer ({name}`TauCeti.ConformalBandChart.transferCoeff`). This file compares
+that coefficient field with the coefficient field on jets
+({name}`TauCeti.SymplecticForm.floerJetCoeff`) of Floer data on the cylinder along
+$`u \circ \varphi` followed by the rotation $`r^{-1} (a + b J)`, when the zeroth-order parts of the
+two operators are related as the pullback along the holomorphic map $`\varphi` relates them
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Linearization.Pullback")}`TauCeti.SymplecticForm.floerLinearizationCoeff_perturbationPullback_eq_sub`):
+$`C_{\mathrm{end}} = a C - b J C - b (\operatorname{dJ}(\cdot)) F`, with $`F` the Floer operator at
+$`\varphi(\zeta)`. Then the two differ by $`r^{-1} b (a + b J) (\operatorname{dJ}(\cdot) F)`, since
+$`(a + b J) (a - b J) = r^2`, and so by at most
+$`(1 + \|J\|)^2 \|\operatorname{dJ}\| \|F_{\mathrm{end}}\|` once
+$`r \|F\| \le (1 + \|J\|) \|F_{\mathrm{end}}\|`.
 
 The ends of the pair of pants, read in their end charts, and the end of a PSS plane, read in its
 end lift, are the two instances.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.norm_floerConformalJetCoeff_chart_comp_transferCoeff_sub_le`: the
+* {forward}`TauCeti.SymplecticForm.norm_floerConformalJetCoeff_chart_comp_transferCoeff_sub_le`: the
   linearized operator read through a conformal band chart is the rotated operator of the cylinder
   data, up to the Floer operator.
 -/
@@ -46,9 +53,9 @@ open ContinuousLinearMap
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {U : Set (ℝ × ℝ)}
 
-/-- For an almost complex structure `J` and `|a|, |b| ≤ r` with `r > 0`, the vector
-`r⁻¹ b (a X + b J X)` has norm at most `(1 + ‖J‖) r ‖X‖`: `|r⁻¹ b| ≤ 1` and
-`‖(a + b J) X‖ ≤ r (1 + ‖J‖) ‖X‖`. -/
+/-- For an almost complex structure {lean}`J` and $`|a|, |b| \le r` with $`r > 0`, the vector
+{lean}`(r⁻¹ * b) • (a • X + b • J X)` has norm at most $`(1 + \|J\|) r \|X\|`: $`|r^{-1} b| \le 1`
+and $`\|(a + b J) X\| \le r (1 + \|J\|) \|X\|`. -/
 private theorem norm_inv_mul_smul_smul_add_smul_le (J : AlmostComplexStructure V) {a b r : ℝ}
     (hr : 0 < r) (ha : |a| ≤ r) (hb : |b| ≤ r) (X : V) :
     ‖(r⁻¹ * b) • (a • X + b • J X)‖ ≤ (1 + ‖J.toLinearMap.toContinuousLinearMap‖) * (r * ‖X‖) := by
@@ -62,17 +69,20 @@ private theorem norm_inv_mul_smul_smul_add_smul_le (J : AlmostComplexStructure V
           exact J.toLinearMap.toContinuousLinearMap.le_opNorm _
     _ = _ := by ring
 
-/-- **The linearized operator read through a conformal band chart.** Let `Φ` be a conformal band
-chart with chart `φ` and conformal scale `r`, let `(a, b) = dφ(ζ)(1, 0)`, let the weight `ρ` be
-positive at `φ(ζ)`, and let the structures `J_e` of Floer data `(J_e, K_s', K_t')` on the cylinder
-be `J(φ(ζ))` at `ζ`. Suppose the zeroth-order part of the linearized operator of these data along
-`f ∘ φ` at `ζ` is `a C - b J C - b (dJ(·)) F`, where `C` and `F` are the zeroth-order part and the
-Floer operator of the data `(J, K_s, K_t)` along `f` at `φ(ζ)`, `J = J(φ(ζ), f(φ(ζ)))` and `dJ` is
-the target derivative of `J(φ(ζ), ·)`, and that `r ‖F‖ ≤ (1 + ‖J‖) ‖F_end‖`, where `F_end` is the
-Floer operator of the cylinder data along `f ∘ φ` at `ζ`. Then the coefficient field on conformal
-jets at `φ(ζ)`, composed with the jet coefficient of the transfer along `φ` with the cutoff `1`,
-differs from `r⁻¹ (a + b J)` composed with the coefficient field on jets of the cylinder data along
-`f ∘ φ` at `ζ` by at most `(1 + ‖J‖)² ‖dJ‖ ‖F_end‖`. -/
+/-- *The linearized operator read through a conformal band chart.* Let {lean}`Φ` be a conformal band
+chart with chart $`\varphi` and conformal scale $`r`, let $`(a, b) = d\varphi(\zeta)(1, 0)`, let the
+weight {lean}`ρ` be positive at $`\varphi(\zeta)`, and let the structures $`J_e` of Floer data
+$`(J_e, K_s', K_t')` on the cylinder be $`J(\varphi(\zeta))` at {lean}`ζ`. Suppose the zeroth-order
+part of the linearized operator of these data along $`f \circ \varphi` at {lean}`ζ` is
+$`a(C) - b(J, C) - b(\operatorname{dJ}(\cdot), F)`, where $`C` and $`F` are the zeroth-order part
+and the Floer operator of the data $`(J, K_s, K_t)` along {lean}`f` at $`\varphi(\zeta)`,
+$`J = J(\varphi(\zeta), f(\varphi(\zeta)))` and $`\operatorname{dJ}` is the target derivative of
+$`J(\varphi(\zeta), \cdot)`, and that $`r \|F\| \le (1 + \|J\|) \|F_{\mathrm{end}}\|`, where
+$`F_{\mathrm{end}}` is the Floer operator of the cylinder data along $`f \circ \varphi` at
+{lean}`ζ`. Then the coefficient field on conformal jets at $`\varphi(\zeta)`, composed with the jet
+coefficient of the transfer along $`\varphi` with the cutoff $`1`, differs from $`r^{-1} (a + b J)`
+composed with the coefficient field on jets of the cylinder data along $`f \circ \varphi` at
+{lean}`ζ` by at most $`(1 + \|J\|)^2 \|\operatorname{dJ}\| \|F_{\mathrm{end}}\|`. -/
 theorem norm_floerConformalJetCoeff_chart_comp_transferCoeff_sub_le (ω : SymplecticForm V)
     (Φ : ConformalBandChart U) {ρ : ℝ × ℝ → ℝ} {J Je : ℝ × ℝ → V → AlmostComplexStructure V}
     {Ks Kt Ks' Kt' : ℝ × ℝ → V → ℝ} {f : ℝ × ℝ → V} {ζ : ℝ × ℝ} (hρ : 0 < ρ (Φ.chart ζ))

@@ -10,64 +10,72 @@ public import TauCeti.Geometry.Symplectic.Floer.CovariantLinearization
 public import TauCeti.Geometry.Symplectic.Floer.Linearization.Basic
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Variation
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `J`-variations of the Floer operator detect cokernel elements at injective points
+# $`J`-variations of the Floer operator detect cokernel elements at injective points
 
 On a sphere component of a Floer configuration the almost complex structure is frozen: it is a
-target structure `J(x)` that does not depend on the domain point. Free Hamiltonian directions
-`δK` are not available there, so transversality for such components uses variations `Y` of `J`
-alone. Along the line `J + q Y` the coordinate Floer operator `∂s u - X_Ks + J(u)(∂t u - X_Kt)`
-has derivative `Y(u)(∂t u - X_Kt)` (`SymplecticForm.hasDerivAt_floerOperator_add_smul`).
+target structure $`J(x)` that does not depend on the domain point. Free Hamiltonian directions
+$`\delta K` are not available there, so transversality for such components uses variations $`Y` of
+$`J` alone. Along the line $`J + q Y` the coordinate Floer operator
+$`\partial_s u - X_{K_s} + J(u)(\partial_t u - X_{K_t})` has derivative
+$`Y(u)(\partial_t u - X_{K_t})`
+({name (full := TauCeti.SymplecticForm.hasDerivAt_floerOperator_add_smul)}`SymplecticForm.hasDerivAt_floerOperator_add_smul`).
 
 The pairing of such terms with a covector field is
-`SymplecticForm.eq_zero_of_forall_mem_compatibleTangentSpace_integral_eq_zero`, applied to the
-vector field `w = ∂t u - X_Kt`. This file states the result for the Floer operator itself
-(`SymplecticForm.eq_zero_of_integral_apply_deriv_floerOperator_eq_zero`): a continuous covector
-field annihilating the `J`-direction derivatives of the Floer operator for every compactly
-supported variation of compatible structures vanishes at every injective point of `u` where
-`∂t u - X_Kt` is nonzero.
+{name (full := TauCeti.SymplecticForm.eq_zero_of_forall_mem_compatibleTangentSpace_integral_eq_zero)}`SymplecticForm.eq_zero_of_forall_mem_compatibleTangentSpace_integral_eq_zero`,
+applied to the vector field $`w = \partial_t u - X_{K_t}`. This file states the result for the Floer
+operator itself
+({forward (full := TauCeti.SymplecticForm.eq_zero_of_integral_apply_deriv_floerOperator_eq_zero)}`SymplecticForm.eq_zero_of_integral_apply_deriv_floerOperator_eq_zero`):
+a continuous covector field annihilating the $`J`-direction derivatives of the Floer operator for
+every compactly supported variation of compatible structures vanishes at every injective point of
+$`u` where $`\partial_t u - X_{K_t}` is nonzero.
 
 The same holds for the intrinsic Floer operator of a map into a manifold with a fiberwise
-nondegenerate two-form `σ` preserved by a smooth almost complex structure `J`
-(`SmoothTwoForm.IsNondegenerate.eq_zero_of_integral_apply_deriv_floerOperator_eq_zero`). The
-variations `Y` are then smooth sections of `End(TM)` in the compatible tangent space of `J`, the
-derivative along `J + q Y` is `SmoothTwoForm.hasDerivAt_floerOperator_add_smul`, and the pairing
-statement is
-`SmoothTwoForm.IsNondegenerate.eq_zero_of_forall_mem_compatibleTangentSpace_integral_eq_zero`.
+nondegenerate two-form $`\sigma` preserved by a smooth almost complex structure $`J`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.eq_zero_of_integral_apply_deriv_floerOperator_eq_zero)}`SmoothTwoForm.IsNondegenerate.eq_zero_of_integral_apply_deriv_floerOperator_eq_zero`).
+The variations $`Y` are then smooth sections of $`\operatorname{End}(TM)` in the compatible tangent
+space of $`J`, the derivative along $`J + q Y` is
+{name (full := TauCeti.SmoothTwoForm.hasDerivAt_floerOperator_add_smul)}`SmoothTwoForm.hasDerivAt_floerOperator_add_smul`,
+and the pairing statement is
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.eq_zero_of_forall_mem_compatibleTangentSpace_integral_eq_zero)}`SmoothTwoForm.IsNondegenerate.eq_zero_of_forall_mem_compatibleTangentSpace_integral_eq_zero`.
 
-On a Floer cylinder the almost complex structure `J_t` depends on the time `t`, and transversality
-of the cylinders for a generic periodic `J_t` uses variations `Y_t` depending on the time as well.
-Such a variation is a function of `(t, u(s, t))`, so it is localized near `(t₀, u(z₀))` and the
-relevant points `z₀ = (s₀, t₀)` are the injective points of `(s, t) ↦ (t, u(s, t))`, which need
-not be injective points of `u`. In general, let the structure at the domain point `z` be
-`J (π z, ·)` for a parameter map `π` from the domain to a finite-dimensional space `P`, and vary it
-by fields `Y` on `P × V`. A covector field annihilating the derivatives of the Floer operator along
-all such compatible variations supported near `(π z₀, u z₀)` vanishes at every injective point `z₀`
-of `z ↦ (π z, u z)` where `∂t u - X_Kt` is nonzero
-(`SymplecticForm.eq_zero_of_integral_apply_deriv_floerOperator_parametric_eq_zero`). This is the
-pairing statement of `TauCeti.Geometry.Symplectic.AlmostComplex.Variation` for the map
-`z ↦ (π z, u z)` into `P × V`. Its two cases are:
+On a Floer cylinder the almost complex structure $`J_t` depends on the time $`t`, and transversality
+of the cylinders for a generic periodic $`J_t` uses variations $`Y_t` depending on the time as well.
+Such a variation is a function of $`(t, u(s, t))`, so it is localized near $`(t_0, u(z_0))` and the
+relevant points $`z_0 = (s_0, t_0)` are the injective points of $`(s, t) \mapsto (t, u(s, t))`,
+which need not be injective points of $`u`. In general, let the structure at the domain point $`z`
+be $`J(\pi z, \cdot)` for a parameter map $`\pi` from the domain to a finite-dimensional space $`P`,
+and vary it by fields $`Y` on $`P \times V`. A covector field annihilating the derivatives of the
+Floer operator along all such compatible variations supported near $`(\pi z_0, u z_0)` vanishes at
+every injective point $`z_0` of $`z \mapsto (\pi z, u z)` where $`\partial_t u - X_{K_t}` is nonzero
+({forward (full := TauCeti.SymplecticForm.eq_zero_of_integral_apply_deriv_floerOperator_parametric_eq_zero)}`SymplecticForm.eq_zero_of_integral_apply_deriv_floerOperator_parametric_eq_zero`).
+This is the pairing statement of {module}`TauCeti.Geometry.Symplectic.AlmostComplex.Variation` for
+the map $`z \mapsto (\pi z, u z)` into $`P \times V`. Its two cases are:
 
-* time-dependent structures, `π z = z.2`
-  (`SymplecticForm.eq_zero_of_integral_apply_deriv_floerOperator_timeDependent_eq_zero`), with
-  variations compactly supported in time and target, and the periodic form
-  (`SymplecticForm.eq_zero_of_setIntegral_apply_deriv_floerOperator_periodic_eq_zero`), for
-  structures and variations of period one in time and compactly supported in the target, paired
-  with `η` over the strip `ℝ × (0, 1)`. The periodic form follows from the compactly supported
-  one: a variation supported in `(0, 1) × V` extends to a variation of period one in time
-  (`TauCeti.exists_contDiff_periodic_eventuallyEq`) which agrees with it on the strip;
-* domain-dependent structures, `π z = z`
-  (`SymplecticForm.eq_zero_of_integral_apply_deriv_floerOperator_domainDependent_eq_zero`). Then
-  every point is an injective point of `z ↦ (z, u z)`, so the conclusion holds wherever
-  `∂t u - X_Kt` is nonzero.
+* time-dependent structures, $`\pi(z) = z_2`, the second coordinate of $`z`
+  ({forward (full := TauCeti.SymplecticForm.eq_zero_of_integral_apply_deriv_floerOperator_timeDependent_eq_zero)}`SymplecticForm.eq_zero_of_integral_apply_deriv_floerOperator_timeDependent_eq_zero`),
+  with variations compactly supported in time and target, and the periodic form
+  ({forward (full := TauCeti.SymplecticForm.eq_zero_of_setIntegral_apply_deriv_floerOperator_periodic_eq_zero)}`SymplecticForm.eq_zero_of_setIntegral_apply_deriv_floerOperator_periodic_eq_zero`),
+  for structures and variations of period one in time and compactly supported in the target, paired
+  with $`\eta` over the strip $`\mathbb{R} \times (0, 1)`. The periodic form follows from the
+  compactly supported one: a variation supported in $`(0, 1) \times V` extends to a variation of
+  period one in time ({name}`TauCeti.exists_contDiff_periodic_eventuallyEq`) which agrees with it on
+  the strip;
+* domain-dependent structures, $`\pi z = z`
+  ({forward (full := TauCeti.SymplecticForm.eq_zero_of_integral_apply_deriv_floerOperator_domainDependent_eq_zero)}`SymplecticForm.eq_zero_of_integral_apply_deriv_floerOperator_domainDependent_eq_zero`).
+  Then every point is an injective point of $`z \mapsto (z, u z)`, so the conclusion holds wherever
+  $`\partial_t u - X_{K_t}` is nonzero.
 
 These are statements about one cokernel pairing. They do not assert that simple curves have a
 dense set of injective points, nor any Sobolev or Fredholm surjectivity of the universal operator.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Proposition 3.2.1 and Lemma 3.2.2.
 * A. Floer, H. Hofer and D. Salamon, *Transversality in elliptic Morse theory for the symplectic
   action*, Duke Math. J. 80 (1995), 251–292.
@@ -83,13 +91,14 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {ω : SymplecticForm V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
   {μ : Measure (ℝ × ℝ)} [μ.IsOpenPosMeasure] [IsFiniteMeasureOnCompacts μ]
 
-/-- **`J`-variations of the Floer operator detect cokernel elements at injective points.** Let
-`J` be a frozen `Cⁿ` family of complex structures preserving `ω`, tamed by `ω` at `u z₀`.
-Suppose a covector field `η` annihilates the derivative of the coordinate Floer operator along
-`J + q Y` for every compactly supported `Cⁿ` field `Y` supported in a neighbourhood `W` of
-`u z₀`, with `Y x` in the compatible tangent space of `J x`. Then `η` vanishes at every injective
-point `z₀` of `u` where `∂t u - X_Kt` is nonzero, provided `u`, `∂t u - X_Kt` and `η` are
-continuous near `z₀`. -/
+/-- *{lean}`J`-variations of the Floer operator detect cokernel elements at injective points.* Let
+{lean}`J` be a frozen $`C^n` family of complex structures preserving {lean}`ω`, tamed by {lean}`ω`
+at {lean}`u z₀`. Suppose a covector field {lean}`η` annihilates the derivative of the coordinate
+Floer operator along $`J + q Y` for every compactly supported $`C^n` field $`Y` supported in a
+neighbourhood {lean}`W` of {lean}`u z₀`, with $`Y(x)` in the compatible tangent space of $`J(x)`.
+Then {lean}`η` vanishes at every injective point {lean}`z₀` of {lean}`u` where
+$`\partial_t u - X_{K_t}` is nonzero, provided {lean}`u`, $`\partial_t u - X_{K_t}` and {lean}`η`
+are continuous near {lean}`z₀`. -/
 theorem eq_zero_of_integral_apply_deriv_floerOperator_eq_zero {n : ℕ∞}
     {J : V → AlmostComplexStructure V}
     (hJ : ContDiff ℝ n fun x ↦ LinearMap.toContinuousLinearMap (J x).toLinearMap)
@@ -111,16 +120,17 @@ theorem eq_zero_of_integral_apply_deriv_floerOperator_eq_zero {n : ℕ∞}
       simpa only [(hasDerivAt_floerOperator_add_smul ω _ (fun _ ↦ Y) Ks Kt u _ 0).deriv] using
         h Y hY hYc hYW hYm
 
-/-- **Parametrized `J`-variations of the Floer operator detect cokernel elements.** Let
-`J (p, x)` be a `Cⁿ` family of complex structures preserving `ω`, depending on a parameter `p` in
-a finite-dimensional space `P` as well as on the target point `x`, and tamed by `ω` at
-`(π z₀, u z₀)`, and let the Floer operator use the structure `J (π z, ·)` at the domain point `z`,
-for a map `π` from the domain to `P`. Suppose a covector field `η` annihilates the derivative of
-the Floer operator along `J + q Y` for every compactly supported `Cⁿ` field `Y` on `P × V`
-supported in a neighbourhood `W` of `(π z₀, u z₀)`, with `Y (p, x)` in the compatible tangent
-space of `J (p, x)`. Then `η` vanishes at every point `z₀` where `∂t u - X_Kt` is nonzero and
-which is an injective point of `z ↦ (π z, u z)`, provided `π`, `u`, `∂t u - X_Kt` and `η` are
-continuous near `z₀`. -/
+/-- *Parametrized {lean}`J`-variations of the Floer operator detect cokernel elements.* Let
+$`J(p, x)` be a $`C^n` family of complex structures preserving {lean}`ω`, depending on a parameter
+$`p` in a finite-dimensional space {lean}`P` as well as on the target point $`x`, and tamed by
+{lean}`ω` at {lean}`(π z₀, u z₀)`, and let the Floer operator use the structure $`J(\pi z, \cdot)`
+at the domain point $`z`, for a map {lean}`π` from the domain to {lean}`P`. Suppose a covector field
+{lean}`η` annihilates the derivative of the Floer operator along $`J + q Y` for every compactly
+supported $`C^n` field $`Y` on $`P \times V` supported in a neighbourhood {lean}`W` of
+{lean}`(π z₀, u z₀)`, with $`Y(p, x)` in the compatible tangent space of $`J(p, x)`. Then {lean}`η`
+vanishes at every point {lean}`z₀` where $`\partial_t u - X_{K_t}` is nonzero and which is an
+injective point of $`z \mapsto (\pi z, u z)`, provided {lean}`π`, {lean}`u`,
+$`\partial_t u - X_{K_t}` and {lean}`η` are continuous near {lean}`z₀`. -/
 theorem eq_zero_of_integral_apply_deriv_floerOperator_parametric_eq_zero {n : ℕ∞}
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     {J : P × V → AlmostComplexStructure V}
@@ -145,16 +155,16 @@ theorem eq_zero_of_integral_apply_deriv_floerOperator_parametric_eq_zero {n : �
       simpa only [(hasDerivAt_floerOperator_add_smul ω _ (fun z x ↦ Y (π z, x)) Ks Kt u _ 0).deriv]
         using h Y hY hYc hYW hYm
 
-/-- **Time-dependent `J`-variations of the Floer operator detect cokernel elements at
-slice-injective points.** Let `J (t, x)` be a `Cⁿ` family of complex structures preserving `ω`,
-depending on the time `t` as well as on the target point `x`, tamed by `ω` at
-`(z₀.2, u z₀)`, and let the Floer operator use the structure `J (t, ·)` at the domain point
-`(s, t)`. Suppose a covector field `η` annihilates the derivative of the Floer operator along
-`J + q Y` for every compactly supported `Cⁿ` time-dependent field `Y` supported in a
-neighbourhood `W` of `(z₀.2, u z₀)`, with `Y (t, x)` in the compatible tangent space of
-`J (t, x)`. Then `η` vanishes at every point `z₀` where `∂t u - X_Kt` is nonzero and which is an
-injective point of `(s, t) ↦ (t, u(s, t))`, provided `u`, `∂t u - X_Kt` and `η` are continuous
-near `z₀`. -/
+/-- *Time-dependent {lean}`J`-variations of the Floer operator detect cokernel elements at
+slice-injective points.* Let $`J(t, x)` be a $`C^n` family of complex structures preserving
+{lean}`ω`, depending on the time $`t` as well as on the target point $`x`, tamed by {lean}`ω` at
+{lean}`(z₀.2, u z₀)`, and let the Floer operator use the structure $`J (t, \cdot)` at the domain
+point $`(s, t)`. Suppose a covector field {lean}`η` annihilates the derivative of the Floer operator
+along $`J + q Y` for every compactly supported $`C^n` time-dependent field $`Y` supported in a
+neighbourhood {lean}`W` of {lean}`(z₀.2, u z₀)`, with $`Y(t, x)` in the compatible tangent space of
+$`J(t, x)`. Then {lean}`η` vanishes at every point {lean}`z₀` where $`\partial_t u - X_{K_t}` is
+nonzero and which is an injective point of $`(s, t) \mapsto (t, u(s, t))`, provided {lean}`u`,
+$`\partial_t u - X_{K_t}` and {lean}`η` are continuous near {lean}`z₀`. -/
 theorem eq_zero_of_integral_apply_deriv_floerOperator_timeDependent_eq_zero {n : ℕ∞}
     {J : ℝ × V → AlmostComplexStructure V}
     (hJ : ContDiff ℝ n fun p ↦ LinearMap.toContinuousLinearMap (J p).toLinearMap)
@@ -175,14 +185,15 @@ theorem eq_zero_of_integral_apply_deriv_floerOperator_timeDependent_eq_zero {n :
   eq_zero_of_integral_apply_deriv_floerOperator_parametric_eq_zero (μ := μ) hJ hJω hJ₀
     (Eventually.of_forall fun _ ↦ continuousAt_snd) hu hξ hη hinj hξ₀ hW h
 
-/-- **Domain-dependent `J`-variations of the Floer operator detect cokernel elements.** Let
-`J (z, x)` be a `Cⁿ` family of complex structures preserving `ω`, depending on the domain point
-`z` as well as on the target point `x`, tamed by `ω` at `(z₀, u z₀)`. Suppose a covector field
-`η` annihilates the derivative of the Floer operator along `J + q Y` for every compactly supported
-`Cⁿ` domain-dependent field `Y` supported in a neighbourhood `W` of `(z₀, u z₀)`, with `Y (z, x)`
-in the compatible tangent space of `J (z, x)`. Then `η` vanishes at every point `z₀` where
-`∂t u - X_Kt` is nonzero, provided `u`, `∂t u - X_Kt` and `η` are continuous near `z₀`. Since
-such variations can be localized in the domain, no injectivity of `u` is needed. -/
+/-- *Domain-dependent {lean}`J`-variations of the Floer operator detect cokernel elements.* Let
+$`J(z, x)` be a $`C^n` family of complex structures preserving {lean}`ω`, depending on the domain
+point $`z` as well as on the target point $`x`, tamed by {lean}`ω` at {lean}`(z₀, u z₀)`. Suppose a
+covector field {lean}`η` annihilates the derivative of the Floer operator along $`J + q Y` for every
+compactly supported $`C^n` domain-dependent field $`Y` supported in a neighbourhood {lean}`W` of
+{lean}`(z₀, u z₀)`, with $`Y(z, x)` in the compatible tangent space of $`J(z, x)`. Then {lean}`η`
+vanishes at every point {lean}`z₀` where $`\partial_t u - X_{K_t}` is nonzero, provided {lean}`u`,
+$`\partial_t u - X_{K_t}` and {lean}`η` are continuous near {lean}`z₀`. Since such variations can be
+localized in the domain, no injectivity of {lean}`u` is needed. -/
 theorem eq_zero_of_integral_apply_deriv_floerOperator_domainDependent_eq_zero {n : ℕ∞}
     {J : (ℝ × ℝ) × V → AlmostComplexStructure V}
     (hJ : ContDiff ℝ n fun p ↦ LinearMap.toContinuousLinearMap (J p).toLinearMap)
@@ -205,15 +216,16 @@ theorem eq_zero_of_integral_apply_deriv_floerOperator_domainDependent_eq_zero {n
       rw [nhds_prod_eq, comap_prod]
       exact inf_le_left.trans_eq comap_id) hξ₀ hW h
 
-/-- **Periodic time-dependent `J`-variations of the Floer operator detect cokernel elements at
-slice-injective points.** Let `J (t, x)` be a `Cⁿ` family of complex structures preserving `ω`, of
-period one in the time `t`, tamed by `ω` at `(z₀.2, u z₀)`, and let the Floer operator use the
-structure `J (t, ·)` at the domain point `(s, t)`. Suppose a covector field `η` annihilates, over
-the strip `ℝ × (0, 1)`, the derivative of the Floer operator along `J + q Y` for every `Cⁿ` field
-`Y` of period one in time which vanishes for `x` outside a compact set, with `Y (t, x)` in the
-compatible tangent space of `J (t, x)`. Then `η` vanishes at every point `z₀` of the strip where
-`∂t u - X_Kt` is nonzero and which is an injective point of `(s, t) ↦ (t, u(s, t))`, provided `u`,
-`∂t u - X_Kt` and `η` are continuous near `z₀`. -/
+/-- *Periodic time-dependent {lean}`J`-variations of the Floer operator detect cokernel elements at
+slice-injective points.* Let $`J(t, x)` be a $`C^n` family of complex structures preserving
+{lean}`ω`, of period one in the time $`t`, tamed by {lean}`ω` at {lean}`(z₀.2, u z₀)`, and let the
+Floer operator use the structure $`J (t, \cdot)` at the domain point $`(s, t)`. Suppose a covector
+field {lean}`η` annihilates, over the strip $`\mathbb{R} \times (0, 1)`, the derivative of the Floer
+operator along $`J + q Y` for every $`C^n` field $`Y` of period one in time which vanishes for $`x`
+outside a compact set, with $`Y(t, x)` in the compatible tangent space of $`J(t, x)`. Then {lean}`η`
+vanishes at every point {lean}`z₀` of the strip where $`\partial_t u - X_{K_t}` is nonzero and which
+is an injective point of $`(s, t) \mapsto (t, u(s, t))`, provided {lean}`u`,
+$`\partial_t u - X_{K_t}` and {lean}`η` are continuous near {lean}`z₀`. -/
 theorem eq_zero_of_setIntegral_apply_deriv_floerOperator_periodic_eq_zero {n : ℕ∞}
     {J : ℝ × V → AlmostComplexStructure V}
     (hJ : ContDiff ℝ n fun p ↦ LinearMap.toContinuousLinearMap (J p).toLinearMap)
@@ -290,13 +302,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {u : ℝ × ℝ → M} {η : ∀ z, TangentSpace I (u z) →L[ℝ] ℝ}
   {μ : Measure (ℝ × ℝ)} [μ.IsOpenPosMeasure] [IsFiniteMeasureOnCompacts μ]
 
-/-- **`J`-variations of the intrinsic Floer operator detect cokernel elements at injective
-points.** Let `σ` be fiberwise nondegenerate and preserved by the frozen smooth structure `J`,
-tame at `u z₀`. Suppose a covector field `η` along `u` annihilates the derivative of the Floer
-operator along `J + q Y` for every smooth section `Y` of `End(TM)` with compact support in a
-neighbourhood `W` of `u z₀`, with `Y x` in the compatible tangent space of `J x`. Then `η`
-vanishes at every injective point `z₀` of `u` where `∂t u - X_Kt` is nonzero, provided
-`∂t u - X_Kt` and `η` are continuous near `z₀` as maps into the tangent and cotangent bundles. -/
+/-- *{lean}`J`-variations of the intrinsic Floer operator detect cokernel elements at injective
+points.* Let {lean}`σ` be fiberwise nondegenerate and preserved by the frozen smooth structure
+{lean}`J`, tame at {lean}`u z₀`. Suppose a covector field {lean}`η` along {lean}`u` annihilates the
+derivative of the Floer operator along $`J + q Y` for every smooth section $`Y` of
+$`\operatorname{End}(TM)` with compact support in a neighbourhood {lean}`W` of {lean}`u z₀`, with
+$`Y(x)` in the compatible tangent space of $`J(x)`. Then {lean}`η` vanishes at every injective point
+{lean}`z₀` of {lean}`u` where $`\partial_t u - X_{K_t}` is nonzero, provided
+$`\partial_t u - X_{K_t}` and {lean}`η` are continuous near {lean}`z₀` as maps into the tangent and
+cotangent bundles. -/
 theorem IsNondegenerate.eq_zero_of_integral_apply_deriv_floerOperator_eq_zero
     (hσ : σ.IsNondegenerate) (hJ : σ.Invariant J) {z₀ : ℝ × ℝ}
     (hJ₀ : (hσ.symplecticFormAt (u z₀)).Tames (J.almostComplexStructureAt (u z₀)))

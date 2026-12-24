@@ -8,77 +8,86 @@ module
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.ActionCover.Connected
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.ActionCover.OrbitDecomposition
 public import TauCeti.Geometry.Symplectic.Floer.Seamed.CyclicCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adapted cyclic covers for a nonprimitive integral homomorphism
 
-Let `C` be the path component of a `φ`-seamed path `γ₀`, `H` the group of classes of the tori swept
-out by loops of seamed paths at `γ₀` (`TauCeti.Floer.seamedTorusClassGroup`), `ν : H → ℤ` an
-integral homomorphism and `m` a modulus. The connected cover `TauCeti.Floer.CyclicTorusClassCover`
-attached to the cyclic torus class `π_m ∘ ν ∘ im` has degree the order of the image of `ν` in
-`ℤ/m`, which is `m` only when that reduction is onto. This file treats the other covers with the
-same monodromy, and the nonprimitive `ν`.
+Let $`C` be the path component of a $`\varphi`-seamed path $`\gamma_0`, $`H` the group of classes of
+the tori swept out by loops of seamed paths at $`\gamma_0`
+({name}`TauCeti.Floer.seamedTorusClassGroup`), $`\nu : H \to \mathbb{Z}` an integral homomorphism
+and $`m` a modulus. The connected cover {name}`TauCeti.Floer.CyclicTorusClassCover` attached to the
+cyclic torus class $`\pi_m \circ \nu \circ im` has degree the order of the image of $`\nu` in
+$`\mathbb{Z}/m`, which is $`m` only when that reduction is onto. This file treats the other covers
+with the same monodromy, and the nonprimitive $`\nu`.
 
-**The adapted cover.** The finite cyclic cover with monodromy `π_m ∘ ν ∘ im` in the sense of the
-self-slide argument has fibre all of `ℤ/m`: it is the cover attached to the residues modulo `m`
-(`TauCeti.Floer.CyclicTorusClassLabel`), on which a loop of seamed paths acts by adding its cyclic
-torus class (`TauCeti.Floer.CyclicTorusClassLabel.toZMod_smul`). This **adapted cyclic cover**
-(`TauCeti.Floer.AdaptedCyclicCover`) is a covering space of `C` whose fibre over `γ₀` is `ℤ/m`
-(`TauCeti.Floer.adaptedCyclicCoverFiberEquiv`, `TauCeti.Floer.card_adaptedCyclicCoverProj_fiber`),
-with monodromy the cyclic torus class
-(`TauCeti.Floer.monodromy_adaptedCyclicCoverFiberEquiv`). It is path connected exactly when the
-image of `ν` in `ℤ/m` is all of `ℤ/m` (`TauCeti.Floer.pathConnectedSpace_adaptedCyclicCover_iff`),
-so a nonsurjective monodromy gives a disconnected cover, never a connected one of degree `m`. In
-general its components are indexed by the cosets of that image
-(`TauCeti.Floer.cyclicTorusClassLabelOrbitEquiv`), so there are as many as its index
-(`TauCeti.Floer.card_orbitRel_quotient_cyclicTorusClassLabel`), and every component is the
-connected cyclic torus-class cover, over `C`
-(`TauCeti.Floer.exists_homeomorph_cyclicTorusClassCover_of_orbit`): the stabilizer of every label
-is the subgroup of that cover (`TauCeti.Floer.stabilizer_cyclicTorusClassLabel`).
+*The adapted cover.* The finite cyclic cover with monodromy $`\pi_m \circ \nu \circ im` in the sense
+of the self-slide argument has fibre all of $`\mathbb{Z}/m`: it is the cover attached to the
+residues modulo $`m` ({forward}`TauCeti.Floer.CyclicTorusClassLabel`), on which a loop of seamed
+paths acts by adding its cyclic torus class
+({forward}`TauCeti.Floer.CyclicTorusClassLabel.toZMod_smul`). This *adapted cyclic cover*
+({forward}`TauCeti.Floer.AdaptedCyclicCover`) is a covering space of $`C` whose fibre over
+$`\gamma_0` is $`\mathbb{Z}/m` ({forward}`TauCeti.Floer.adaptedCyclicCoverFiberEquiv`,
+{forward}`TauCeti.Floer.card_adaptedCyclicCoverProj_fiber`), with monodromy the cyclic torus class
+({forward}`TauCeti.Floer.monodromy_adaptedCyclicCoverFiberEquiv`). It is path connected exactly when
+the image of $`\nu` in $`\mathbb{Z}/m` is all of $`\mathbb{Z}/m`
+({forward}`TauCeti.Floer.pathConnectedSpace_adaptedCyclicCover_iff`), so a nonsurjective monodromy
+gives a disconnected cover, never a connected one of degree $`m`. In general its components are
+indexed by the cosets of that image ({forward}`TauCeti.Floer.cyclicTorusClassLabelOrbitEquiv`), so
+there are as many as its index
+({forward}`TauCeti.Floer.card_orbitRel_quotient_cyclicTorusClassLabel`), and every component is the
+connected cyclic torus-class cover, over $`C`
+({forward}`TauCeti.Floer.exists_homeomorph_cyclicTorusClassCover_of_orbit`): the stabilizer of every
+label is the subgroup of that cover ({forward}`TauCeti.Floer.stabilizer_cyclicTorusClassLabel`).
 
-**Nonprimitive homomorphisms.** For `d ≠ 0`, the loops whose cyclic torus class for `d • ν` and `m`
-vanishes are those whose class for `ν` and `m' = m / gcd(m, d)` vanishes
-(`TauCeti.Floer.cyclicTorusClassCoverSubgroup_nsmul`, from `AddMonoidHom.ker_castZMod_nsmul`): the
-connected cover of `d • ν` and `m` is the cover of `ν` and `m'`. Its deck group is relabelled
-accordingly (`TauCeti.Floer.cyclicTorusClassGroupNsmulEquiv`), carrying the class of a loop for `ν`
-and `m'` to its class for `d • ν` and `m`. When `ν` reduced modulo `m'` is onto, for instance when
-`ν` is onto `ℤ` as for the slide-breaking homomorphisms of
-`TauCeti.Floer.exists_cyclicTorusClassCover_of_notMem_torsion`, the image of the cyclic torus class
-of `d • ν` and `m` is the subgroup generated by `d` (`TauCeti.Floer.cyclicTorusClassGroup_nsmul`).
-So the connected cover of `d • ν` and `m` has degree `m'`
-(`TauCeti.Floer.card_cyclicTorusClassCoverProj_fiber_nsmul`), the adapted cover of `d • ν` and `m`
-has `gcd(m, d)` components
-(`TauCeti.Floer.card_orbitRel_quotient_cyclicTorusClassLabel_nsmul`), and it is connected exactly
-when `m` and `d` are coprime (`TauCeti.Floer.pathConnectedSpace_adaptedCyclicCover_nsmul_iff`). For
-`ν` onto `ℤ`, `d = 4` and `m = 2`, the adapted cover has two components, each mapping
-homeomorphically onto `C`.
+*Nonprimitive homomorphisms.* For $`d \ne 0`, the loops whose cyclic torus class for $`d \cdot \nu`
+and $`m` vanishes are those whose class for $`\nu` and $`m' = m / \gcd(m, d)` vanishes
+({forward}`TauCeti.Floer.cyclicTorusClassCoverSubgroup_nsmul`, from
+{name}`AddMonoidHom.ker_castZMod_nsmul`): the connected cover of $`d \cdot \nu` and $`m` is the
+cover of $`\nu` and $`m'`. Its deck group is relabelled accordingly
+({forward}`TauCeti.Floer.cyclicTorusClassGroupNsmulEquiv`), carrying the class of a loop for $`\nu`
+and $`m'` to its class for $`d \cdot \nu` and $`m`. When $`\nu` reduced modulo $`m'` is onto, for
+instance when $`\nu` is onto $`\mathbb{Z}` as for the slide-breaking homomorphisms of
+{name}`TauCeti.Floer.exists_cyclicTorusClassCover_of_notMem_torsion`, the image of the cyclic torus
+class of $`d \cdot \nu` and $`m` is the subgroup generated by $`d`
+({forward}`TauCeti.Floer.cyclicTorusClassGroup_nsmul`). So the connected cover of $`d \cdot \nu` and
+$`m` has degree $`m'` ({forward}`TauCeti.Floer.card_cyclicTorusClassCoverProj_fiber_nsmul`), the
+adapted cover of $`d \cdot \nu` and $`m` has $`\gcd(m, d)` components
+({forward}`TauCeti.Floer.card_orbitRel_quotient_cyclicTorusClassLabel_nsmul`), and it is connected
+exactly when $`m` and $`d` are coprime
+({forward}`TauCeti.Floer.pathConnectedSpace_adaptedCyclicCover_nsmul_iff`). For $`\nu` onto
+$`\mathbb{Z}`, $`d = 4` and $`m = 2`, the adapted cover has two components, each mapping
+homeomorphically onto $`C`.
 
 ## Main definitions
 
-* `TauCeti.Floer.CyclicTorusClassLabel γ₀ ν m`: the residues modulo `m`, acted on by the loops of
-  seamed paths through their cyclic torus class.
-* `TauCeti.Floer.AdaptedCyclicCover γ₀ ν m`, `TauCeti.Floer.adaptedCyclicCoverProj`: the cover of
-  `C` attached to these labels.
-* `TauCeti.Floer.cyclicTorusClassLabelOrbitEquiv`: its components are the cosets of the image of
-  the cyclic torus class.
-* `TauCeti.Floer.cyclicTorusClassGroupNsmulEquiv`: the deck group of the cover of `d • ν` and `m`
-  is that of `ν` and `m / gcd(m, d)`.
+* {forward_lean}`TauCeti.Floer.CyclicTorusClassLabel γ₀ ν m`: the residues modulo $`m`, acted
+  on by the loops of seamed paths through their cyclic torus class.
+* {forward_lean}`TauCeti.Floer.AdaptedCyclicCover γ₀ ν m`,
+  {forward}`TauCeti.Floer.adaptedCyclicCoverProj`: the cover of $`C` attached to these labels.
+* {forward}`TauCeti.Floer.cyclicTorusClassLabelOrbitEquiv`: its components are the cosets of the
+  image of the cyclic torus class.
+* {forward}`TauCeti.Floer.cyclicTorusClassGroupNsmulEquiv`: the deck group of the cover of
+  $`d \cdot \nu` and $`m` is that of $`\nu` and $`m / \gcd(m, d)`.
 
 ## Main results
 
-* `TauCeti.Floer.pathConnectedSpace_adaptedCyclicCover_iff`: the adapted cover is connected exactly
-  when the cyclic torus class is onto `ℤ/m`.
-* `TauCeti.Floer.exists_homeomorph_cyclicTorusClassCover_of_orbit`: each component of the adapted
-  cover is the connected cyclic torus-class cover.
-* `TauCeti.Floer.cyclicTorusClassCoverSubgroup_nsmul`: the cover of `d • ν` and `m` is that of `ν`
-  and `m / gcd(m, d)`.
-* `TauCeti.Floer.card_orbitRel_quotient_cyclicTorusClassLabel_nsmul`,
-  `TauCeti.Floer.pathConnectedSpace_adaptedCyclicCover_nsmul_iff`: the adapted cover of `d • ν` and
-  `m` has `gcd(m, d)` components, and is connected exactly when `m` and `d` are coprime.
+* {forward}`TauCeti.Floer.pathConnectedSpace_adaptedCyclicCover_iff`: the adapted cover is connected
+  exactly when the cyclic torus class is onto $`\mathbb{Z}/m`.
+* {forward}`TauCeti.Floer.exists_homeomorph_cyclicTorusClassCover_of_orbit`: each component of the
+  adapted cover is the connected cyclic torus-class cover.
+* {forward}`TauCeti.Floer.cyclicTorusClassCoverSubgroup_nsmul`: the cover of $`d \cdot \nu` and $`m`
+  is that of $`\nu` and $`m / \gcd(m, d)`.
+* {forward}`TauCeti.Floer.card_orbitRel_quotient_cyclicTorusClassLabel_nsmul`,
+  {forward}`TauCeti.Floer.pathConnectedSpace_adaptedCyclicCover_nsmul_iff`: the adapted cover of
+  $`d \cdot \nu` and $`m` has $`\gcd(m, d)` components, and is connected exactly when $`m` and $`d`
+  are coprime.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002), §3,
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002), §3,
   on the finite cyclic covers in the self-slide argument.
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori,
   II*, J. Symplectic Geom. 3 (2005), 385–480, on the covers of the space of sections adapted to a
@@ -103,15 +112,16 @@ variable (γ₀ : SeamedPath φ) (ν : seamedTorusClassGroup γ₀ →+ ℤ) (m 
 
 include hd
 
-/-- **The cyclic torus class of `d • ν` modulo `m` has the kernel of that of `ν` modulo
-`m / gcd(m, d)`.** -/
+/-- *The cyclic torus class of $`d \cdot \nu` modulo {lean}`m` has the kernel of that of {lean}`ν`
+modulo $`m / \gcd(m, d)`.* -/
 theorem ker_cyclicTorusClassHom_nsmul :
     (cyclicTorusClassHom γ₀ (d • ν) m).ker = (cyclicTorusClassHom γ₀ ν (m / m.gcd d)).ker := by
   rw [cyclicTorusClassHom_eq_comp, cyclicTorusClassHom_eq_comp, ← AddMonoidHom.comap_ker,
     ← AddMonoidHom.comap_ker, AddMonoidHom.ker_castZMod_nsmul ν hd]
 
-/-- **The cyclic torus-class cover of `d • ν` and `m` is that of `ν` and `m / gcd(m, d)`**: a loop
-of seamed paths lifts to a loop of one exactly when it lifts to a loop of the other. -/
+/-- *The cyclic torus-class cover of $`d \cdot \nu` and {lean}`m` is that of {lean}`ν` and
+$`m / \gcd(m, d)`*: a loop of seamed paths lifts to a loop of one exactly when it lifts to a loop of
+the other. -/
 theorem cyclicTorusClassCoverSubgroup_nsmul :
     cyclicTorusClassCoverSubgroup γ₀ (d • ν) m =
       cyclicTorusClassCoverSubgroup γ₀ ν (m / m.gcd d) := by
@@ -120,10 +130,11 @@ theorem cyclicTorusClassCoverSubgroup_nsmul :
     ← cyclicTorusClassHom_eq_zero_iff, ← cyclicTorusClassHom_eq_zero_iff,
     ← AddMonoidHom.mem_ker, ← AddMonoidHom.mem_ker, ker_cyclicTorusClassHom_nsmul γ₀ ν m hd]
 
-/-- **The deck group of the cyclic torus-class cover of `d • ν` and `m` is that of `ν` and
-`m / gcd(m, d)`**, relabelled so that the class of a loop for `ν` and `m / gcd(m, d)` goes to its
-class for `d • ν` and `m` (`TauCeti.Floer.cyclicTorusClassGroupNsmulEquiv_cyclicTorusClass`). Both
-are the fundamental group of the path component of `γ₀` modulo the same subgroup. -/
+/-- *The deck group of the cyclic torus-class cover of $`d \cdot \nu` and {lean}`m` is that of
+{lean}`ν` and $`m / \gcd(m, d)`*, relabelled so that the class of a loop for {lean}`ν` and
+$`m / \gcd(m, d)` goes to its class for $`d \cdot \nu` and {lean}`m`
+({forward}`TauCeti.Floer.cyclicTorusClassGroupNsmulEquiv_cyclicTorusClass`). Both are the
+fundamental group of the path component of {lean}`γ₀` modulo the same subgroup. -/
 def cyclicTorusClassGroupNsmulEquiv :
     cyclicTorusClassGroup γ₀ ν (m / m.gcd d) ≃+ cyclicTorusClassGroup γ₀ (d • ν) m :=
   ((QuotientAddGroup.quotientKerEquivOfSurjective _
@@ -133,8 +144,8 @@ def cyclicTorusClassGroupNsmulEquiv :
         ker_cyclicTorusClassHom_nsmul γ₀ ν m hd]))).trans
     (QuotientAddGroup.quotientKerEquivOfSurjective _ (cyclicTorusClass_surjective γ₀ (d • ν) m))
 
-/-- The relabelling of deck groups carries the cyclic torus class of a loop for `ν` and
-`m / gcd(m, d)` to its cyclic torus class for `d • ν` and `m`. -/
+/-- The relabelling of deck groups carries the cyclic torus class of a loop for {lean}`ν` and
+$`m / \gcd(m, d)` to its cyclic torus class for $`d \cdot \nu` and {lean}`m`. -/
 @[simp]
 theorem cyclicTorusClassGroupNsmulEquiv_cyclicTorusClass
     (a : Additive (HomotopyGroup (Fin 1) (pathComponent γ₀) (pathComponentSelf γ₀))) :
@@ -148,16 +159,17 @@ theorem cyclicTorusClassGroupNsmulEquiv_cyclicTorusClass
     QuotientAddGroup.quotientAddEquivOfEq_mk,
     QuotientAddGroup.quotientKerEquivOfSurjective_apply_mk]
 
-/-- The deck groups of the cyclic torus-class covers of `d • ν` and `m` and of `ν` and
-`m / gcd(m, d)` have the same order. -/
+/-- The deck groups of the cyclic torus-class covers of $`d \cdot \nu` and {lean}`m` and of
+{lean}`ν` and $`m / \gcd(m, d)` have the same order. -/
 theorem card_cyclicTorusClassGroup_nsmul :
     Nat.card (cyclicTorusClassGroup γ₀ (d • ν) m) =
       Nat.card (cyclicTorusClassGroup γ₀ ν (m / m.gcd d)) :=
   (Nat.card_congr (cyclicTorusClassGroupNsmulEquiv γ₀ ν m hd).toEquiv).symm
 
-/-- **The degree of the cyclic torus-class cover of a nonprimitive homomorphism.** If `ν` reduced
-modulo `m / gcd(m, d)` is onto, for instance if `ν` is onto `ℤ`, the fibres of the connected cover
-of `d • ν` and `m` have `Nat.card` equal to `m / gcd(m, d)`, not `m`. -/
+/-- *The degree of the cyclic torus-class cover of a nonprimitive homomorphism.* If {lean}`ν`
+reduced modulo $`m / \gcd(m, d)` is onto, for instance if {lean}`ν` is onto $`\mathbb{Z}`, the
+fibres of the connected cover of $`d \cdot \nu` and {lean}`m` have {name}`Nat.card` equal to
+$`m / \gcd(m, d)`, not {lean}`m`. -/
 theorem card_cyclicTorusClassCoverProj_fiber_nsmul [LocallyPathConnectedSpace (pathComponent γ₀)]
     [SemilocallySimplyConnectedSpace (pathComponent γ₀)]
     (hν : Function.Surjective (ν.castZMod (m / m.gcd d))) (γ : pathComponent γ₀) :
@@ -170,15 +182,15 @@ end Nonprimitive
 
 /-! ### The labels of the adapted cover -/
 
-/-- **The labels of the adapted cyclic cover**: the residues modulo `m`, on which a loop of seamed
-paths at `γ₀` acts by adding its cyclic torus class `π_m ∘ ν ∘ im`
-(`TauCeti.Floer.CyclicTorusClassLabel.toZMod_smul`). -/
+/-- *The labels of the adapted cyclic cover*: the residues modulo {lean}`m`, on which a loop of
+seamed paths at {lean}`γ₀` acts by adding its cyclic torus class $`\pi_m \circ \nu \circ im`
+({forward}`TauCeti.Floer.CyclicTorusClassLabel.toZMod_smul`). -/
 @[ext]
 structure CyclicTorusClassLabel (γ₀ : SeamedPath φ) (ν : seamedTorusClassGroup γ₀ →+ ℤ) (m : ℕ) :
     Type where
-  /-- The label of a residue modulo `m`. -/
+  /-- The label of a residue modulo {lean}`m`. -/
   ofZMod ::
-  /-- The residue modulo `m` of a label. -/
+  /-- The residue modulo {lean}`m` of a label. -/
   toZMod : ZMod m
 
 namespace CyclicTorusClassLabel
@@ -186,7 +198,7 @@ namespace CyclicTorusClassLabel
 variable {γ₀ : SeamedPath φ} {ν : seamedTorusClassGroup γ₀ →+ ℤ} {m : ℕ}
 
 variable (γ₀ ν m) in
-/-- The labels of the adapted cyclic cover are the residues modulo `m`. -/
+/-- The labels of the adapted cyclic cover are the residues modulo {lean}`m`. -/
 def toZModEquiv : CyclicTorusClassLabel γ₀ ν m ≃ ZMod m where
   toFun := toZMod
   invFun := ofZMod
@@ -212,13 +224,13 @@ instance : TopologicalSpace (CyclicTorusClassLabel γ₀ ν m) :=
 instance : DiscreteTopology (CyclicTorusClassLabel γ₀ ν m) :=
   ⟨rfl⟩
 
-/-- A loop of seamed paths at `γ₀` acts on the labels by adding its cyclic torus class. -/
+/-- A loop of seamed paths at {lean}`γ₀` acts on the labels by adding its cyclic torus class. -/
 instance : SMul (FundamentalGroup (pathComponent γ₀) (pathComponentSelf γ₀))
     (CyclicTorusClassLabel γ₀ ν m) where
   smul g x := ofZMod (x.toZMod + (ν (seamedTorusClass γ₀
     (Additive.ofMul (HomotopyGroup.pi1MulEquivFundamentalGroup.symm g))) : ZMod m))
 
-/-- **A loop of seamed paths moves a label by its cyclic torus class.** -/
+/-- *A loop of seamed paths moves a label by its cyclic torus class.* -/
 @[simp]
 theorem toZMod_smul (g : FundamentalGroup (pathComponent γ₀) (pathComponentSelf γ₀))
     (x : CyclicTorusClassLabel γ₀ ν m) :
@@ -251,8 +263,9 @@ open CyclicTorusClassLabel
 
 variable (γ₀ : SeamedPath φ) (ν : seamedTorusClassGroup γ₀ →+ ℤ) (m : ℕ)
 
-/-- **The stabilizer of every label is the subgroup of the cyclic torus-class cover**: a loop of
-seamed paths fixes a label exactly when `m` divides the value of `ν` on the torus it sweeps out. -/
+/-- *The stabilizer of every label is the subgroup of the cyclic torus-class cover*: a loop of
+seamed paths fixes a label exactly when {lean}`m` divides the value of {lean}`ν` on the torus it
+sweeps out. -/
 theorem stabilizer_cyclicTorusClassLabel (x : CyclicTorusClassLabel γ₀ ν m) :
     MulAction.stabilizer (FundamentalGroup (pathComponent γ₀) (pathComponentSelf γ₀)) x =
       cyclicTorusClassCoverSubgroup γ₀ ν m := by
@@ -276,7 +289,7 @@ theorem mem_orbit_cyclicTorusClassLabel_iff {x y : CyclicTorusClassLabel γ₀ �
     rw [toZMod_smul, MulEquiv.symm_apply_apply, ofMul_toMul, hA, add_sub_cancel]
 
 /-- The action on the labels is transitive exactly when the image of the cyclic torus class is all
-of `ℤ/m`. -/
+of $`\mathbb{Z}/m`. -/
 theorem isPretransitive_cyclicTorusClassLabel_iff :
     MulAction.IsPretransitive (FundamentalGroup (pathComponent γ₀) (pathComponentSelf γ₀))
         (CyclicTorusClassLabel γ₀ ν m) ↔
@@ -292,7 +305,8 @@ theorem isPretransitive_cyclicTorusClassLabel_iff :
   · intro h x y
     exact (mem_orbit_cyclicTorusClassLabel_iff γ₀ ν m).2 (h trivial)
 
-/-- **The orbits of the labels are the cosets of the image of the cyclic torus class** in `ℤ/m`. -/
+/-- *The orbits of the labels are the cosets of the image of the cyclic torus class* in
+$`\mathbb{Z}/m`. -/
 def cyclicTorusClassLabelOrbitEquiv :
     MulAction.orbitRel.Quotient (FundamentalGroup (pathComponent γ₀) (pathComponentSelf γ₀))
         (CyclicTorusClassLabel γ₀ ν m) ≃ ZMod m ⧸ cyclicTorusClassGroup γ₀ ν m :=
@@ -308,7 +322,7 @@ theorem cyclicTorusClassLabelOrbitEquiv_mk (x : CyclicTorusClassLabel γ₀ ν m
   (rfl)
 
 /-- The number of orbits of the labels is the index of the image of the cyclic torus class in
-`ℤ/m`. -/
+$`\mathbb{Z}/m`. -/
 theorem card_orbitRel_quotient_cyclicTorusClassLabel :
     Nat.card (MulAction.orbitRel.Quotient
         (FundamentalGroup (pathComponent γ₀) (pathComponentSelf γ₀))
@@ -320,18 +334,20 @@ section Nonprimitive
 
 variable {d : ℕ}
 
-/-- **The image of the cyclic torus class of a nonprimitive homomorphism.** If `ν` reduced modulo
-`m / gcd(m, d)` is onto, for instance if `ν` is onto `ℤ`, the image of the cyclic torus class of
-`d • ν` and `m` is the subgroup of `ℤ/m` generated by `d`. -/
+/-- *The image of the cyclic torus class of a nonprimitive homomorphism.* If {lean}`ν` reduced
+modulo $`m / \gcd(m, d)` is onto, for instance if {lean}`ν` is onto $`\mathbb{Z}`, the image of the
+cyclic torus class of $`d \cdot \nu` and {lean}`m` is the subgroup of $`\mathbb{Z}/m` generated by
+{lean}`d`. -/
 theorem cyclicTorusClassGroup_nsmul (hν : Function.Surjective (ν.castZMod (m / m.gcd d))) :
     cyclicTorusClassGroup γ₀ (d • ν) m = AddSubgroup.zmultiples (d : ZMod m) := by
   rw [cyclicTorusClassGroup_eq_map_range, AddMonoidHom.map_range, ← AddMonoidHom.castZMod_eq_comp,
     AddMonoidHom.range_castZMod_nsmul ν hν]
 
-/-- **The number of components of the adapted cyclic cover of a nonprimitive homomorphism.** If
-`ν` reduced modulo `m / gcd(m, d)` is onto, for instance if `ν` is onto `ℤ`, the labels of the
-adapted cover of `d • ν` and `m` fall into `gcd(m, d)` orbits: the adapted cover has `gcd(m, d)`
-components, each the connected cover of `d • ν` and `m`. -/
+/-- *The number of components of the adapted cyclic cover of a nonprimitive homomorphism.* If
+{lean}`ν` reduced modulo $`m / \gcd(m, d)` is onto, for instance if {lean}`ν` is onto $`\mathbb{Z}`,
+the labels of the adapted cover of $`d \cdot \nu` and {lean}`m` fall into $`\gcd(m, d)` orbits: the
+adapted cover has $`\gcd(m, d)` components, each the connected cover of $`d \cdot \nu` and
+{lean}`m`. -/
 theorem card_orbitRel_quotient_cyclicTorusClassLabel_nsmul
     (hν : Function.Surjective (ν.castZMod (m / m.gcd d))) :
     Nat.card (MulAction.orbitRel.Quotient
@@ -350,30 +366,31 @@ end Nonprimitive
 
 /-! ### The adapted cover -/
 
-/-- **The adapted cyclic cover** of the path component of `γ₀`: the cover attached to the residues
-modulo `m`, acted on through the cyclic torus class `π_m ∘ ν ∘ im`. Its fibre is all of `ℤ/m`, and
-it is disconnected as soon as the reduction of `ν` modulo `m` is not onto. -/
+/-- *The adapted cyclic cover* of the path component of {lean}`γ₀`: the cover attached to the
+residues modulo {lean}`m`, acted on through the cyclic torus class $`\pi_m \circ \nu \circ im`. Its
+fibre is all of $`\mathbb{Z}/m`, and it is disconnected as soon as the reduction of {lean}`ν` modulo
+{lean}`m` is not onto. -/
 abbrev AdaptedCyclicCover : Type :=
   ActionCover (pathComponentSelf γ₀) (CyclicTorusClassLabel γ₀ ν m)
 
-/-- The projection of the adapted cyclic cover to the path component of `γ₀`. -/
+/-- The projection of the adapted cyclic cover to the path component of {lean}`γ₀`. -/
 abbrev adaptedCyclicCoverProj : AdaptedCyclicCover γ₀ ν m → pathComponent γ₀ :=
   actionCoverProj (pathComponentSelf γ₀) (CyclicTorusClassLabel γ₀ ν m)
 
-/-- The fibre of the adapted cyclic cover over `γ₀` is `ℤ/m`. -/
+/-- The fibre of the adapted cyclic cover over {lean}`γ₀` is $`\mathbb{Z}/m`. -/
 def adaptedCyclicCoverFiberEquiv :
     ZMod m ≃ adaptedCyclicCoverProj γ₀ ν m ⁻¹' {pathComponentSelf γ₀} :=
   (toZModEquiv γ₀ ν m).symm.trans (actionCoverFiberEquiv _ _)
 
-/-- The point of the fibre over `γ₀` labelled `z` is the class of the constant path with the label
-`z`. -/
+/-- The point of the fibre over {lean}`γ₀` labelled {lean}`z` is the class of the constant path with
+the label {lean}`z`. -/
 theorem adaptedCyclicCoverFiberEquiv_apply (z : ZMod m) :
     adaptedCyclicCoverFiberEquiv γ₀ ν m z = actionCoverFiberEquiv _ _ (ofZMod z) :=
   (rfl)
 
-/-- **The fibre of the adapted cyclic cover has `Nat.card` equal to `m`.** For `0 < m` the cover
-has `m` sheets; for `m = 0`, where `ℤ/0 = ℤ`, the fibre is infinite and has `Nat.card` zero only by
-convention. -/
+/-- *The fibre of the adapted cyclic cover has {name}`Nat.card` equal to {lean}`m`.* For $`0 < m`
+the cover has {lean}`m` sheets; for $`m = 0`, where $`\mathbb{Z}/0 = \mathbb{Z}`, the fibre is
+infinite and has {name}`Nat.card` zero only by convention. -/
 theorem card_adaptedCyclicCoverProj_fiber :
     Nat.card (adaptedCyclicCoverProj γ₀ ν m ⁻¹' {pathComponentSelf γ₀}) = m := by
   rw [← Nat.card_congr (adaptedCyclicCoverFiberEquiv γ₀ ν m), Nat.card_zmod]
@@ -381,13 +398,13 @@ theorem card_adaptedCyclicCoverProj_fiber :
 variable [LocallyPathConnectedSpace (pathComponent γ₀)]
   [SemilocallySimplyConnectedSpace (pathComponent γ₀)]
 
-/-- **The adapted cyclic cover is a covering space** of the path component of `γ₀`. -/
+/-- *The adapted cyclic cover is a covering space* of the path component of {lean}`γ₀`. -/
 theorem isCoveringMap_adaptedCyclicCoverProj : IsCoveringMap (adaptedCyclicCoverProj γ₀ ν m) :=
   isCoveringMap_actionCoverProj _ _
 
-/-- **The monodromy of the adapted cyclic cover is the cyclic torus class**: transporting the point
-of the fibre over `γ₀` labelled `z` around a loop of seamed paths gives the point labelled `z` plus
-the cyclic torus class of the loop. -/
+/-- *The monodromy of the adapted cyclic cover is the cyclic torus class*: transporting the point of
+the fibre over {lean}`γ₀` labelled {lean}`z` around a loop of seamed paths gives the point labelled
+{lean}`z` plus the cyclic torus class of the loop. -/
 @[simp]
 theorem monodromy_adaptedCyclicCoverFiberEquiv
     (g : FundamentalGroup (pathComponent γ₀) (pathComponentSelf γ₀)) (z : ZMod m) :
@@ -398,21 +415,22 @@ theorem monodromy_adaptedCyclicCoverFiberEquiv
   rw [adaptedCyclicCoverFiberEquiv_apply, adaptedCyclicCoverFiberEquiv_apply,
     monodromy_actionCoverFiberEquiv, smul_ofZMod]
 
-/-- **The adapted cyclic cover is connected exactly when the cyclic torus class is onto `ℤ/m`.**
-Otherwise it is a disconnected cover whose fibre over `γ₀` is all of `ℤ/m` (infinite when
-`m = 0`). -/
+/-- *The adapted cyclic cover is connected exactly when the cyclic torus class is onto
+$`\mathbb{Z}/m`.* Otherwise it is a disconnected cover whose fibre over {lean}`γ₀` is all of
+$`\mathbb{Z}/m` (infinite when $`m = 0`). -/
 theorem pathConnectedSpace_adaptedCyclicCover_iff :
     PathConnectedSpace (AdaptedCyclicCover γ₀ ν m) ↔ cyclicTorusClassGroup γ₀ ν m = ⊤ := by
   rw [pathConnectedSpace_actionCover_iff, isPretransitive_cyclicTorusClassLabel_iff]
   exact and_iff_right inferInstance
 
-/-- **Each component of the adapted cyclic cover is the connected cyclic torus-class cover**: the
-part of the adapted cover over the labels of one orbit is homeomorphic over the path component of
-`γ₀` to `TauCeti.Floer.CyclicTorusClassCover γ₀ ν m`, since the stabilizer of each label is that
-cover's subgroup
-(`TauCeti.UniversalCover.exists_homeomorph_subgroupQuotient_of_stabilizer_eq`). With
-`TauCeti.UniversalCover.actionCoverProj_orbitHomeomorph`, this identifies the adapted cover over
-`C` with one copy of the connected cover for each coset of the image of the cyclic torus class. -/
+/-- *Each component of the adapted cyclic cover is the connected cyclic torus-class cover*: the part
+of the adapted cover over the labels of one orbit is homeomorphic over the path component of
+{lean}`γ₀` to {lean}`TauCeti.Floer.CyclicTorusClassCover γ₀ ν m`, since the stabilizer of each label
+is that cover's subgroup
+({name}`TauCeti.UniversalCover.exists_homeomorph_subgroupQuotient_of_stabilizer_eq`). With
+{name}`TauCeti.UniversalCover.actionCoverProj_orbitHomeomorph`, this identifies the adapted cover
+over $`C` with one copy of the connected cover for each coset of the image of the cyclic torus
+class. -/
 theorem exists_homeomorph_cyclicTorusClassCover_of_orbit
     (o : MulAction.orbitRel.Quotient (FundamentalGroup (pathComponent γ₀) (pathComponentSelf γ₀))
       (CyclicTorusClassLabel γ₀ ν m)) :
@@ -427,9 +445,9 @@ theorem exists_homeomorph_cyclicTorusClassCover_of_orbit
         stabilizer_cyclicTorusClassLabel]
   exact ⟨h, hh⟩
 
-/-- **The adapted cyclic cover of a nonprimitive homomorphism is connected exactly when `m` and
-`d` are coprime**, when `ν` reduced modulo `m / gcd(m, d)` is onto, for instance when `ν` is onto
-`ℤ`. -/
+/-- *The adapted cyclic cover of a nonprimitive homomorphism is connected exactly when {lean}`m` and
+{lean}`d` are coprime*, when {lean}`ν` reduced modulo $`m / \gcd(m, d)` is onto, for instance when
+{lean}`ν` is onto $`\mathbb{Z}`. -/
 theorem pathConnectedSpace_adaptedCyclicCover_nsmul_iff {d : ℕ}
     (hν : Function.Surjective (ν.castZMod (m / m.gcd d))) :
     PathConnectedSpace (AdaptedCyclicCover γ₀ (d • ν) m) ↔ m.Coprime d := by

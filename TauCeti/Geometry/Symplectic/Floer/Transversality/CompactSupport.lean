@@ -10,67 +10,71 @@ public import TauCeti.Geometry.Symplectic.Floer.Transversality.Surjective
 import TauCeti.Geometry.Symplectic.Hamiltonian.Variation.CompactSupport
 import TauCeti.LinearAlgebra.Submodule.Quotient
 import TauCeti.Topology.UniformSpace.Equicontinuity.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local parametric transversality for compactly supported Hamiltonian variations
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, `(J, K_s, K_t)` Floer data on the
-cylinder and `w` a reference map. Local parametric transversality for Floer cylinders
-(`TauCeti.SymplecticForm.exists_mem_nhds_isNowhereDense_forall_surjective_fderiv_floerSection`)
-perturbs `K_s` by finitely many variations `δK₁, …, δK_N` and asks, besides the hypotheses on the
-data `(J, K_s, K_t)` themselves, that the zeroth-order term `G_i = -X_{K_s + δK_i} - J X_{K_t}` of
-each perturbed Floer operator have a derivative `G_i'` in the target which is continuous, bounded
-and uniformly equicontinuous. This file derives these hypotheses for the variations actually used
-to achieve transversality: smooth variations of compact support in `(z, y)`, the Hamiltonian
-variations `TauCeti.SymplecticForm.hamiltonianVariations`.
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space, $`(J, K_s, K_t)` Floer data on
+the cylinder and $`w` a reference map. Local parametric transversality for Floer cylinders
+({name}`TauCeti.SymplecticForm.exists_mem_nhds_isNowhereDense_forall_surjective_fderiv_floerSection`)
+perturbs $`K_s` by finitely many variations $`\delta K_1, \dots, \delta K_N` and asks, besides the
+hypotheses on the data $`(J, K_s, K_t)` themselves, that the zeroth-order term
+$`G_i = -X_{K_s + \delta K_i} - J X_{K_t}` of each perturbed Floer operator have a derivative
+$`G_i'` in the target which is continuous, bounded and uniformly equicontinuous. This file derives
+these hypotheses for the variations actually used to achieve transversality: smooth variations of
+compact support in $`(z, y)`, the Hamiltonian variations
+{name}`TauCeti.SymplecticForm.hamiltonianVariations`.
 
-* **The zeroth-order term of a variation.** Where `K_s(z)` and `δK(z)` are differentiable, the
-  zeroth-order term of `(J, K_s + δK, K_t)` is that of `(J, K_s, K_t)` minus the Hamiltonian
-  vector field of `δK(z)` (`TauCeti.SymplecticForm.floerZerothOrder_add_apply`). So it is
-  continuous in `(z, y)` when that of `(J, K_s, K_t)` is
-  (`TauCeti.SymplecticForm.continuous_floerZerothOrder_add`), and its target derivative is
-  `G' - dX_{δK}` (`TauCeti.SymplecticForm.hasFDerivAt_floerZerothOrder_add`, all three in
-  `TauCeti.Geometry.Symplectic.Floer.Linearization.Basic`).
-* **Compactly supported variations.** For a jointly `C²` family `δK` of compact support, the target
-  derivatives `dX_{δK(z)}(y)` of the Hamiltonian vector fields are continuous with compact support
-  in `(z, y)`, so they are bounded
-  (`TauCeti.SymplecticForm.exists_bound_fderiv_hamiltonianVectorField`), and uniformly
-  equicontinuous in `y` over all `z`
-  (`TauCeti.SymplecticForm.uniformEquicontinuous_fderiv_hamiltonianVectorField`, both in
-  `TauCeti.Geometry.Symplectic.Hamiltonian.Variation.CompactSupport`). So
-  `G_i' = G' - dX_{δK_i}` inherits from the derivative `G'` of the zeroth-order term of
-  `(J, K_s, K_t)` all the properties local parametric transversality asks of it.
-* **Local transversality for compactly supported variations.** Hence, for `2 < p < ∞`, if `D_w`
-  is Fredholm of index at most `0` on `W^{1,p}` and its range together with the classes `dᵢ`
-  spans `Lᵖ`, then for jointly `C²` variations `δKᵢ` of compact support there are a neighbourhood
-  `U` of `(0, 0)` and a nowhere dense set `N` of weights such that for every `c ∉ N` every zero of
-  the perturbed Floer section in `U` is regular
-  (`exists_mem_nhds_isNowhereDense_forall_surjective_fderiv_floerSection_of_hasCompactSupport`, in
-  the namespace `TauCeti.SymplecticForm`). The variations enter only through their smoothness and
-  compact support.
-* **Selection of the variations.** The Hamiltonian variations supported in a neighbourhood `W` of
-  the graph of `w` over a nonempty open subset of the open strip `ℝ × (0, 1)` detect the whole
-  cokernel of `D_w`
-  (`TauCeti.SymplecticForm.range_floerSobolevOperator_sup_span_hamiltonianVariations_eq_top`), and
-  since `D_w` is Fredholm finitely many of them suffice. Taking these as the `δKᵢ`, with
-  `dᵢ` the classes of the changes `F(J, K_s + δKᵢ, K_t)(w) - F(J, K_s, K_t)(w)` of the Floer
-  operator, gives local parametric transversality with smooth variations of compact support in
-  `W`, chosen from the data alone
-  (`exists_hamiltonianVariations_isNowhereDense_forall_surjective_fderiv_floerSection`,
-  in the namespace `TauCeti.SymplecticForm`). When `w` is a Floer cylinder, the zeros of the
-  perturbed Floer section at `c` are then the weak Floer cylinders of
-  `(J, K_s + ∑ cᵢ δKᵢ, K_t)` near `w`
-  (`TauCeti.SymplecticForm.perturbedFloerSection_eq_zero_iff`).
+* *The zeroth-order term of a variation.* Where $`K_s(z)` and $`\delta K(z)` are differentiable, the
+  zeroth-order term of $`(J, K_s + \delta K, K_t)` is that of $`(J, K_s, K_t)` minus the Hamiltonian
+  vector field of $`\delta K(z)` ({name}`TauCeti.SymplecticForm.floerZerothOrder_add_apply`). So it
+  is continuous in $`(z, y)` when that of $`(J, K_s, K_t)` is
+  ({name}`TauCeti.SymplecticForm.continuous_floerZerothOrder_add`), and its target derivative is
+  $`G' - dX_{\delta K}` ({name}`TauCeti.SymplecticForm.hasFDerivAt_floerZerothOrder_add`, all three
+  in {module}`TauCeti.Geometry.Symplectic.Floer.Linearization.Basic`).
+* *Compactly supported variations.* For a jointly $`C^2` family $`\delta K` of compact support, the
+  target derivatives $`dX_{\delta K(z)}(y)` of the Hamiltonian vector fields are continuous with
+  compact support in $`(z, y)`, so they are bounded
+  ({name}`TauCeti.SymplecticForm.exists_bound_fderiv_hamiltonianVectorField`), and uniformly
+  equicontinuous in $`y` over all $`z`
+  ({name}`TauCeti.SymplecticForm.uniformEquicontinuous_fderiv_hamiltonianVectorField`, both in
+  {module}`TauCeti.Geometry.Symplectic.Hamiltonian.Variation.CompactSupport`). So
+  $`G_i' = G' - dX_{\delta K_i}` inherits from the derivative $`G'` of the zeroth-order term of
+  $`(J, K_s, K_t)` all the properties local parametric transversality asks of it.
+* *Local transversality for compactly supported variations.* Hence, for $`2 < p < \infty`, if $`D_w`
+  is Fredholm of index at most $`0` on $`W^{1,p}` and its range together with the classes $`d_i`
+  spans $`L^p`, then for jointly $`C^2` variations $`\delta K_i` of compact support there are a
+  neighbourhood $`U` of $`(0, 0)` and a nowhere dense set $`N` of weights such that for every
+  $`c \notin N` every zero of the perturbed Floer section in $`U` is regular
+  ({forward (full := TauCeti.SymplecticForm.exists_mem_nhds_isNowhereDense_forall_surjective_fderiv_floerSection_of_hasCompactSupport)}`exists_mem_nhds_isNowhereDense_forall_surjective_fderiv_floerSection_of_hasCompactSupport`,
+  in the namespace {name}`TauCeti.SymplecticForm`). The variations enter only through their
+  smoothness and compact support.
+* *Selection of the variations.* The Hamiltonian variations supported in a neighbourhood $`W` of the
+  graph of $`w` over a nonempty open subset of the open strip $`\mathbb{R} \times (0, 1)` detect the
+  whole cokernel of $`D_w`
+  ({name}`TauCeti.SymplecticForm.range_floerSobolevOperator_sup_span_hamiltonianVariations_eq_top`),
+  and since $`D_w` is Fredholm finitely many of them suffice. Taking these as the $`\delta K_i`,
+  with $`d_i` the classes of the changes $`F(J, K_s + \delta K_i, K_t)(w) - F(J, K_s, K_t)(w)` of
+  the Floer operator, gives local parametric transversality with smooth variations of compact
+  support in $`W`, chosen from the data alone
+  ({forward (full := TauCeti.SymplecticForm.exists_hamiltonianVariations_isNowhereDense_forall_surjective_fderiv_floerSection)}`exists_hamiltonianVariations_isNowhereDense_forall_surjective_fderiv_floerSection`,
+  in the namespace {name}`TauCeti.SymplecticForm`). When $`w` is a Floer cylinder, the zeros of the
+  perturbed Floer section at $`c` are then the weak Floer cylinders of
+  $`(J, K_s + \sum_i c_i \delta K_i, K_t)` near $`w`
+  ({name}`TauCeti.SymplecticForm.perturbedFloerSection_eq_zero_iff`).
 
-As in `TauCeti.Geometry.Symplectic.Floer.Transversality.Parametric`, the Fredholm property of
-`D_w` on `W^{1,p}` is a hypothesis, and the index is at most `0` because the parametric section is
-only known to be `C¹`.
+As in {module}`TauCeti.Geometry.Symplectic.Floer.Transversality.Parametric`, the Fredholm property
+of $`D_w` on $`W^{1,p}` is a hypothesis, and the index is at most $`0` because the parametric
+section is only known to be $`C^1`.
 
 ## References
 
 * A. Floer, H. Hofer and D. Salamon, *Transversality in elliptic Morse theory for the symplectic
   action*, Duke Math. J. 80 (1995), 251–292.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 3.2 and Appendix A.5 (the Sard–Smale theorem).
 -/
 
@@ -94,19 +98,19 @@ variable {ι : Type*} [Fintype ι] {p : ℝ≥0∞} [Fact (1 ≤ p)] {ω : Sympl
   {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {δK : ι → ℝ × ℝ → V → ℝ}
   {w : ℝ × ℝ → V} {d : ι → Lp V p stripMeasure}
 
-/-- **Local parametric transversality for compactly supported variations.** Let `2 < p < ∞`, and
-let the Floer data `(J, K_s, K_t)` and the reference map `w` satisfy the hypotheses of
-`TauCeti.SymplecticForm.exists_mem_nhds_isNowhereDense_forall_surjective_fderiv_floerSection`
-that concern them: `J` is continuous and bounded, the zeroth-order term
-`G = -X_{K_s} - J X_{K_t}` is continuous, their target derivatives `J'` and `G'` are continuous,
-bounded and uniformly equicontinuous, `∂t w` is bounded, and the Hamiltonian vector fields are
-differentiable along `w`. Let `δKᵢ` be finitely many jointly `C²` variations of `K_s` with compact
-support in `(z, y)`. If the linearized
-Floer operator `D_w` on `W^{1,p}` of the cylinder is Fredholm of index at most `0` and its range
-together with the classes `dᵢ` spans `Lᵖ`, then there are a neighbourhood `U` of `(0, 0)` and a
-nowhere dense set `N` of weights such that for every `c ∉ N`, every zero `x` of the perturbed Floer
-section at `c` with `(x, c) ∈ U` is regular: the derivative at `x` of the Floer section around `w`
-of the perturbed data `(J, K_s + ∑ cᵢ δKᵢ, K_t)` is onto. -/
+/-- *Local parametric transversality for compactly supported variations.* Let $`2 < p < \infty`, and
+let the Floer data $`(J, K_s, K_t)` and the reference map {lean}`w` satisfy the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_mem_nhds_isNowhereDense_forall_surjective_fderiv_floerSection`
+that concern them: {lean}`J` is continuous and bounded, the zeroth-order term
+$`G = -X_{K_s} - J X_{K_t}` is continuous, their target derivatives {lean}`J'` and {lean}`G'` are
+continuous, bounded and uniformly equicontinuous, $`\partial t w` is bounded, and the Hamiltonian
+vector fields are differentiable along {lean}`w`. Let $`\delta K_i` be finitely many jointly $`C^2`
+variations of $`K_s` with compact support in $`(z, y)`. If the linearized Floer operator $`D_w` on
+$`W^{1,p}` of the cylinder is Fredholm of index at most $`0` and its range together with the classes
+$`d_i` spans $`L^p`, then there are a neighbourhood $`U` of $`(0, 0)` and a nowhere dense set $`N`
+of weights such that for every $`c \notin N`, every zero $`x` of the perturbed Floer section at $`c`
+with $`(x, c) \in U` is regular: the derivative at $`x` of the Floer section around {lean}`w` of the
+perturbed data $`(J, K_s + \sum_i c_i \delta K_i, K_t)` is onto. -/
 theorem exists_mem_nhds_isNowhereDense_forall_surjective_fderiv_floerSection_of_hasCompactSupport
     (hp : 2 < p) (hpt : p ≠ ∞) {J' : ℝ × ℝ → V → V →L[ℝ] V →L[ℝ] V}
     {G' : ℝ × ℝ → V → V →L[ℝ] V}
@@ -145,19 +149,21 @@ theorem exists_mem_nhds_isNowhereDense_forall_surjective_fderiv_floerSection_of_
     (fun i ↦ hG'u.sub (ω.uniformEquicontinuous_fderiv_hamiltonianVectorField (hδK i) (hδKc i)))
     hKs hδKd hXs hXt hFred hind hd
 
-/-- **Local parametric transversality with Hamiltonian variations.** Let `2 < p < ∞`, let `V` be
-uniformly convex, and let the Floer data `(J, K_s, K_t)` and the reference map `w` satisfy the
-hypotheses of local parametric transversality for compactly supported variations on them, and, along
-`w` over the open strip `ℝ × (0, 1)`, those under which finitely many Hamiltonian variations make
-`D_w` onto: `J` is `C²` with `J² = -1`, `K_s` and `K_t` are `C³`, `w` is `C²`, and the coefficient
-field of `D_w` is essentially bounded. Suppose that the linearized Floer operator `D_w` on `W^{1,p}`
-of the cylinder is Fredholm of index at most `0`. Let `W` be a neighbourhood of the graph of `w`
-over a nonempty open subset of the open strip. Then there are finitely many smooth variations `δKᵢ`
-of `K_s`, of compact support in `W`, with classes `dᵢ` of the changes
-`F(J, K_s + δKᵢ, K_t)(w) - F(J, K_s, K_t)(w)` of the Floer operator, a neighbourhood `U` of
-`(0, 0)` and a nowhere dense set `N` of weights such that for every `c ∉ N`, every zero `x` of the
-perturbed Floer section at `c` with `(x, c) ∈ U` is regular: the derivative at `x` of the Floer
-section around `w` of the perturbed data `(J, K_s + ∑ cᵢ δKᵢ, K_t)` is onto. -/
+/-- *Local parametric transversality with Hamiltonian variations.* Let $`2 < p < \infty`, let
+{lean}`V` be uniformly convex, and let the Floer data $`(J, K_s, K_t)` and the reference map
+{lean}`w` satisfy the hypotheses of local parametric transversality for compactly supported
+variations on them, and, along {lean}`w` over the open strip $`\mathbb{R} \times (0, 1)`, those
+under which finitely many Hamiltonian variations make $`D_w` onto: {lean}`J` is $`C^2` with
+$`J^2 = -1`, $`K_s` and $`K_t` are $`C^3`, {lean}`w` is $`C^2`, and the coefficient field of $`D_w`
+is essentially bounded. Suppose that the linearized Floer operator $`D_w` on $`W^{1,p}` of the
+cylinder is Fredholm of index at most $`0`. Let {lean}`W` be a neighbourhood of the graph of
+{lean}`w` over a nonempty open subset of the open strip. Then there are finitely many smooth
+variations $`\delta K_i` of $`K_s`, of compact support in {lean}`W`, with classes $`d_i` of the
+changes $`F(J, K_s + \delta K_i, K_t)(w) - F(J, K_s, K_t)(w)` of the Floer operator, a neighbourhood
+$`U` of $`(0, 0)` and a nowhere dense set $`N` of weights such that for every $`c \notin N`, every
+zero $`x` of the perturbed Floer section at $`c` with $`(x, c) \in U` is regular: the derivative at
+$`x` of the Floer section around {lean}`w` of the perturbed data
+$`(J, K_s + \sum_i c_i \delta K_i, K_t)` is onto. -/
 theorem exists_hamiltonianVariations_isNowhereDense_forall_surjective_fderiv_floerSection
     [UniformConvexSpace V] (hp : 2 < p) (hpt : p ≠ ∞) {J' : ℝ × ℝ → V → V →L[ℝ] V →L[ℝ] V}
     {G' : ℝ × ℝ → V → V →L[ℝ] V}

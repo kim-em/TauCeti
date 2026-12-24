@@ -14,86 +14,93 @@ public import TauCeti.Geometry.Symplectic.Flux.Trans
 public import TauCeti.Geometry.Symplectic.Flux.Velocity
 
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flux of ordered symplectic flows
 
-Let `σ` be a closed two-form on a boundaryless finite-dimensional manifold `M`, for instance a
-symplectic form, and let `Y₀, …, Y_(k-1)` be complete smooth symplectic vector fields, those whose
-contractions `ι_(Y i) σ` are closed (`TauCeti.SmoothTwoForm.symplecticVectorFields`). For smooth
-time functions `A i : ℝ → ℝ` with `A i 0 = 0`, the **ordered symplectic flow**
+Let $`\sigma` be a closed two-form on a boundaryless finite-dimensional manifold $`M`, for instance
+a symplectic form, and let $`Y_0, \ldots, Y_{k-1}` be complete smooth symplectic vector fields,
+those whose contractions $`\iota_{Y i} \sigma` are closed
+({name}`TauCeti.SmoothTwoForm.symplecticVectorFields`). For smooth time functions
+$`A i : \mathbb{R} \to \mathbb{R}` with $`A i 0 = 0`, the *ordered symplectic flow*
 
-`ψ_t = ψ^(Y 0)_(A 0 t) ∘ ⋯ ∘ ψ^(Y (k-1))_(A (k-1) t)`
+$`\psi_t = \psi^{Y 0}_{A 0 t} \circ \cdots \circ \psi^{Y (k-1)}_{A (k-1) t}`
 
-(`TauCeti.orderedGlobalFlowDiffeotopy`) is a diffeotopy all of whose maps preserve `σ`
-(`TauCeti.Diffeotopy.timeSlice_orderedGlobalFlowDiffeotopy_mem_diffeomorphStabilizer`). Its flux
-is
+({name}`TauCeti.orderedGlobalFlowDiffeotopy`) is a diffeotopy all of whose maps preserve $`\sigma`
+({forward}`TauCeti.Diffeotopy.timeSlice_orderedGlobalFlowDiffeotopy_mem_diffeomorphStabilizer`). Its
+flux is
 
-`Flux(ψ) = ∑ i, A i 1 [ι_(Y i) σ]`
+$`\operatorname{Flux}(\psi) = \sum_i A i 1 [\iota_{Y i} \sigma]`
 
-(`TauCeti.Diffeotopy.flux_orderedGlobalFlowDiffeotopy`): each factor running `Y i` along `A i` has
-flux `A i 1 [ι_(Y i) σ]` (`TauCeti.Diffeotopy.flux_globalFlowDiffeotopyAlong`), whatever the
-time function in between, and the flux is additive on pointwise composites
-(`TauCeti.Diffeotopy.flux_trans`).
+({forward}`TauCeti.Diffeotopy.flux_orderedGlobalFlowDiffeotopy`): each factor running $`Y i` along
+$`A i` has flux $`A i 1 [\iota_{Y i} \sigma]`
+({name}`TauCeti.Diffeotopy.flux_globalFlowDiffeotopyAlong`), whatever the time function in between,
+and the flux is additive on pointwise composites ({name}`TauCeti.Diffeotopy.flux_trans`).
 
 The instantaneous contraction classes of an ordered symplectic flow are those of its generators,
-weighted by the derivatives of the time functions: at every time `t` the velocity field `X_t` of
-`ψ` differs from `∑ i, A i'(t) Y i` by the Hamiltonian vector field of a smooth function, so
-`[ι_(X_t) σ] = ∑ i, A i'(t) [ι_(Y i) σ]`
-(`TauCeti.Diffeotopy.exists_isHamiltonianVectorField_velocity_orderedGlobalFlowDiffeotopy_sub`).
-By induction on the number of fields, the velocity field of `ψ^(Y 0)_(A 0 t) ∘ ψ'_t` is
-`A 0'(t) Y 0 + (ψ^(Y 0)_(A 0 t))_* X'_t`, and pushing a symplectic vector field forward by a
+weighted by the derivatives of the time functions: at every time $`t` the velocity field $`X_t` of
+$`\psi` differs from $`\sum_i A i'(t) Y i` by the Hamiltonian vector field of a smooth function, so
+$`[\iota_{X_t} \sigma] = \sum_i A i'(t) [\iota_{Y i} \sigma]`
+({forward}`TauCeti.Diffeotopy.exists_isHamiltonianVectorField_velocity_orderedGlobalFlowDiffeotopy_sub`).
+By induction on the number of fields, the velocity field of $`\psi^{Y 0}_{A 0 t} \circ \psi'_t` is
+$`A 0'(t) Y 0 + (\psi^{Y 0}_{A 0 t})_* X'_t`, and pushing a symplectic vector field forward by a
 symplectomorphism isotopic to the identity changes it by a Hamiltonian vector field
-(`TauCeti.Diffeotopy.exists_eval₂_mfderiv_final_eq_add`). The same induction keeps the Hamiltonians
-in any class of functions containing `0`, stable under sums and under composition with
+({name}`TauCeti.Diffeotopy.exists_eval₂_mfderiv_final_eq_add`). The same induction keeps the
+Hamiltonians in any class of functions containing $`0`, stable under sums and under composition with
 diffeomorphisms, and respected by these pushforwards
-(`exists_isHamiltonianVectorField_velocity_orderedGlobalFlowDiffeotopy_sub_of_eval₂`); this is how
-the compactly supported version is obtained.
+({forward (full := TauCeti.Diffeotopy.exists_isHamiltonianVectorField_velocity_orderedGlobalFlowDiffeotopy_sub_of_eval₂)}`exists_isHamiltonianVectorField_velocity_orderedGlobalFlowDiffeotopy_sub_of_eval₂`);
+this is how the compactly supported version is obtained.
 
-These are the flows that correct a symplectic isotopy `φ_t` whose instantaneous contraction
-classes are `[ι_(X_t) σ] = ∑ i, a i t [ι_(Y i) σ]`: with `A i t = ∫₀ᵗ a i`, the velocity field of
-the corrected isotopy `ψ_t⁻¹ ∘ φ_t` is at every time the Hamiltonian vector field of a smooth
-function
-(`Diffeotopy.exists_isHamiltonianVectorField_velocity_trans_symm_orderedGlobalFlowDiffeotopy`).
-If the flux of `φ` vanishes and the classes
-`[ι_(Y i) σ]` are linearly independent, every total time `A i 1` vanishes
-(`TauCeti.Diffeotopy.apply_one_eq_zero_of_flux_orderedGlobalFlowDiffeotopy_eq_zero`). Then `ψ` is a
-loop, and it contracts to the constant diffeotopy relative to both time ends through maps preserving
-`σ`, by scaling all the time functions by `1 - r` at the homotopy parameter `r`
-(`TauCeti.Diffeotopy.homotopicWith_orderedGlobalFlowDiffeotopy_refl`). The ordered flows fix every
-common zero of the fields, so when all the `Y i` vanish on a set `s` this contraction runs through
-maps fixing every point of `s`
-(`TauCeti.Diffeotopy.homotopicWith_inf_fixingSubgroup_orderedGlobalFlowDiffeotopy_refl`, and
-`TauCeti.Diffeotopy.homotopicWith_inf_fixingSubgroup_globalFlowDiffeotopyAlong_refl` for a single
-field). For fields vanishing outside a compact set this is a contraction with common compact
-support.
+These are the flows that correct a symplectic isotopy $`\varphi_t` whose instantaneous contraction
+classes are $`[\iota_{X_t} \sigma] = \sum_i a i t [\iota_{Y i} \sigma]`: with
+$`A i t = \int_0^t a i`, the velocity field of the corrected isotopy $`\psi_t^{-1} \circ \varphi_t`
+is at every time the Hamiltonian vector field of a smooth function
+({forward (full := TauCeti.Diffeotopy.exists_isHamiltonianVectorField_velocity_trans_symm_orderedGlobalFlowDiffeotopy)}`Diffeotopy.exists_isHamiltonianVectorField_velocity_trans_symm_orderedGlobalFlowDiffeotopy`).
+If the flux of $`\varphi` vanishes and the classes $`[\iota_{Y i} \sigma]` are linearly independent,
+every total time $`A i 1` vanishes
+({forward}`TauCeti.Diffeotopy.apply_one_eq_zero_of_flux_orderedGlobalFlowDiffeotopy_eq_zero`). Then
+$`\psi` is a loop, and it contracts to the constant diffeotopy relative to both time ends through
+maps preserving $`\sigma`, by scaling all the time functions by $`1 - r` at the homotopy parameter
+$`r` ({forward}`TauCeti.Diffeotopy.homotopicWith_orderedGlobalFlowDiffeotopy_refl`). The ordered
+flows fix every common zero of the fields, so when all the $`Y i` vanish on a set $`s` this
+contraction runs through maps fixing every point of $`s`
+({forward}`TauCeti.Diffeotopy.homotopicWith_inf_fixingSubgroup_orderedGlobalFlowDiffeotopy_refl`,
+and {forward}`TauCeti.Diffeotopy.homotopicWith_inf_fixingSubgroup_globalFlowDiffeotopyAlong_refl`
+for a single field). For fields vanishing outside a compact set this is a contraction with common
+compact support.
 
 ## Main results
 
-* `TauCeti.Diffeotopy.timeSlice_orderedGlobalFlowDiffeotopy_mem_diffeomorphStabilizer`: ordered
-  symplectic flows are symplectic isotopies.
-* `TauCeti.exists_mem_diffeomorphStabilizer_coe_eq_orderedFlowOf`: every ordered flow
-  of complete symplectic fields preserves `σ`.
-* `TauCeti.Diffeotopy.flux_orderedGlobalFlowDiffeotopy`: the flux of an ordered symplectic flow.
-* `TauCeti.Diffeotopy.apply_one_eq_zero_of_flux_orderedGlobalFlowDiffeotopy_eq_zero`: an ordered
-  flow of fields with linearly independent classes and zero flux has vanishing total times.
-* `TauCeti.Diffeotopy.homotopicWith_orderedGlobalFlowDiffeotopy_refl`: an ordered symplectic flow
-  with vanishing total times contracts relative to both time ends through maps preserving `σ`.
-* `TauCeti.Diffeotopy.homotopicWith_inf_fixingSubgroup_orderedGlobalFlowDiffeotopy_refl`: the
-  contraction fixes every common zero of the fields.
-* `TauCeti.Diffeotopy.exists_isHamiltonianVectorField_velocity_orderedGlobalFlowDiffeotopy_sub`:
+* {forward}`TauCeti.Diffeotopy.timeSlice_orderedGlobalFlowDiffeotopy_mem_diffeomorphStabilizer`:
+  ordered symplectic flows are symplectic isotopies.
+* {forward}`TauCeti.exists_mem_diffeomorphStabilizer_coe_eq_orderedFlowOf`: every ordered flow
+  of complete symplectic fields preserves $`\sigma`.
+* {forward}`TauCeti.Diffeotopy.flux_orderedGlobalFlowDiffeotopy`: the flux of an ordered symplectic
+  flow.
+* {forward}`TauCeti.Diffeotopy.apply_one_eq_zero_of_flux_orderedGlobalFlowDiffeotopy_eq_zero`: an
+  ordered flow of fields with linearly independent classes and zero flux has vanishing total times.
+* {forward}`TauCeti.Diffeotopy.homotopicWith_orderedGlobalFlowDiffeotopy_refl`: an ordered
+  symplectic flow with vanishing total times contracts relative to both time ends through maps
+  preserving $`\sigma`.
+* {forward}`TauCeti.Diffeotopy.homotopicWith_inf_fixingSubgroup_orderedGlobalFlowDiffeotopy_refl`:
+  the contraction fixes every common zero of the fields.
+* {forward}`TauCeti.Diffeotopy.exists_isHamiltonianVectorField_velocity_orderedGlobalFlowDiffeotopy_sub`:
   the instantaneous contraction classes of an ordered symplectic flow.
-* `exists_isHamiltonianVectorField_velocity_orderedGlobalFlowDiffeotopy_sub_of_eval₂`, in the
-  namespace `TauCeti.Diffeotopy`: the same, with Hamiltonians in any class of functions that the
-  pushforwards by the individual flows respect, such as compactly supported functions.
-* `Diffeotopy.exists_isHamiltonianVectorField_velocity_trans_symm_orderedGlobalFlowDiffeotopy`:
-  the corrected isotopy `ψ_t⁻¹ ∘ φ_t` is generated at every time by a Hamiltonian vector field.
+* {forward (full := TauCeti.Diffeotopy.exists_isHamiltonianVectorField_velocity_orderedGlobalFlowDiffeotopy_sub_of_eval₂)}`exists_isHamiltonianVectorField_velocity_orderedGlobalFlowDiffeotopy_sub_of_eval₂`,
+  in the namespace {name}`TauCeti.Diffeotopy`: the same, with Hamiltonians in any class of functions
+  that the pushforwards by the individual flows respect, such as compactly supported functions.
+* {forward (full := TauCeti.Diffeotopy.exists_isHamiltonianVectorField_velocity_trans_symm_orderedGlobalFlowDiffeotopy)}`Diffeotopy.exists_isHamiltonianVectorField_velocity_trans_symm_orderedGlobalFlowDiffeotopy`:
+  the corrected isotopy $`\psi_t^{-1} \circ \varphi_t` is generated at every time by a Hamiltonian
+  vector field.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 10.2 (the proof of Theorem 10.2.5).
-* Augustin Banyaga, *The Structure of Classical Diffeomorphism Groups*, Kluwer, 1997,
+* Augustin Banyaga, _The Structure of Classical Diffeomorphism Groups_, Kluwer, 1997,
   Section 3.1.
 -/
 
@@ -111,9 +118,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 namespace Diffeotopy
 
-/-- **Ordered symplectic flows are symplectic isotopies.** For a closed two-form `σ` and complete
-smooth vector fields `Y i` with closed contractions `ι_(Y i) σ`, every map of the ordered flow
-`ψ^(Y 0)_(A 0 t) ∘ ⋯ ∘ ψ^(Y (k-1))_(A (k-1) t)` preserves `σ`. -/
+/-- *Ordered symplectic flows are symplectic isotopies.* For a closed two-form {lean}`σ` and
+complete smooth vector fields $`Y i` with closed contractions $`\iota_{Y i} \sigma`, every map of
+the ordered flow $`\psi^{Y 0}_{A 0 t} \circ \cdots \circ \psi^{Y (k-1)}_{A (k-1) t}` preserves
+{lean}`σ`. -/
 theorem timeSlice_orderedGlobalFlowDiffeotopy_mem_diffeomorphStabilizer {σ : SmoothTwoForm I M}
     (hσ : σ.IsClosed) {Y : Fin k → Cₛ^∞⟮I; E, TangentSpace I (M := M)⟯}
     (hY : ∀ i, Y i ∈ σ.symplecticVectorFields) (hc : ∀ i, IsCompleteVectorField (Y i))
@@ -132,9 +140,10 @@ theorem timeSlice_orderedGlobalFlowDiffeotopy_mem_diffeomorphStabilizer {σ : Sm
 
 end Diffeotopy
 
-/-- **Ordered symplectic flows preserve the form.** For a closed two-form `σ`, complete smooth
-vector fields `Y i` with closed contractions `ι_(Y i) σ` and any times `s i`, the ordered flow
-`ψ^(Y 0)_(s 0) ∘ ⋯ ∘ ψ^(Y (k-1))_(s (k-1))` is a diffeomorphism preserving `σ`. -/
+/-- *Ordered symplectic flows preserve the form.* For a closed two-form {lean}`σ`, complete smooth
+vector fields $`Y i` with closed contractions $`\iota_{Y i} \sigma` and any times $`s i`, the
+ordered flow $`\psi^{Y 0}_{s 0} \circ \cdots \circ \psi^{Y (k-1)}_{s (k-1)}` is a diffeomorphism
+preserving {lean}`σ`. -/
 theorem exists_mem_diffeomorphStabilizer_coe_eq_orderedFlowOf {σ : SmoothTwoForm I M}
     (hσ : σ.IsClosed) {Y : Fin k → Cₛ^∞⟮I; E, TangentSpace I (M := M)⟯}
     (hY : ∀ i, Y i ∈ σ.symplecticVectorFields) (hc : ∀ i, IsCompleteVectorField (Y i))
@@ -153,9 +162,10 @@ theorem exists_mem_diffeomorphStabilizer_coe_eq_orderedFlowOf {σ : SmoothTwoFor
 
 namespace Diffeotopy
 
-/-- **The flux of an ordered symplectic flow.** For a closed two-form `σ`, complete smooth
-symplectic vector fields `Y i` and smooth time functions `A i` with `A i 0 = 0`, the ordered flow
-`ψ_t = ψ^(Y 0)_(A 0 t) ∘ ⋯ ∘ ψ^(Y (k-1))_(A (k-1) t)` has flux `∑ i, A i 1 [ι_(Y i) σ]`. -/
+/-- *The flux of an ordered symplectic flow.* For a closed two-form {lean}`σ`, complete smooth
+symplectic vector fields $`Y i` and smooth time functions $`A i` with $`A i 0 = 0`, the ordered flow
+$`\psi_t = \psi^{Y 0}_{A 0 t} \circ \cdots \circ \psi^{Y (k-1)}_{A (k-1) t}` has flux
+$`\sum_i A i 1 [\iota_{Y i} \sigma]`. -/
 theorem flux_orderedGlobalFlowDiffeotopy (σ : closedForms I M 2)
     {Y : Fin k → Cₛ^∞⟮I; E, TangentSpace I (M := M)⟯}
     (hY : ∀ i, Y i ∈ SmoothTwoForm.symplecticVectorFields σ.val)
@@ -183,11 +193,12 @@ theorem flux_orderedGlobalFlowDiffeotopy (σ : closedForms I M 2)
         (timeSlice_globalFlowDiffeotopyAlong_mem_diffeomorphStabilizer hσ (hY 0) (hc 0) _ _ _)),
       flux_globalFlowDiffeotopyAlong, ih (Y := fun i ↦ Y i.succ) (fun i ↦ hY i.succ)]
 
-/-- **Ordered symplectic flows of zero flux have vanishing total times.** For a closed two-form
-`σ`, complete smooth symplectic vector fields `Y i` whose classes `[ι_(Y i) σ]` are linearly
-independent, and smooth time functions `A i` with `A i 0 = 0`, if the ordered flow
-`ψ_t = ψ^(Y 0)_(A 0 t) ∘ ⋯ ∘ ψ^(Y (k-1))_(A (k-1) t)` has zero flux, then every total time `A i 1`
-vanishes. -/
+/-- *Ordered symplectic flows of zero flux have vanishing total times.* For a closed two-form
+{lean}`σ`, complete smooth symplectic vector fields {lean}`Y i` whose classes
+$`[\iota_{Y i} \sigma]` are linearly independent, and smooth time functions {lean}`A i` with
+{lean}`A i 0 = 0`, if the ordered flow
+$`\psi_t = \psi^{Y 0}_{A 0 t} \circ \cdots \circ \psi^{Y (k-1)}_{A (k-1) t}` has zero flux, then
+every total time {lean}`A i 1` vanishes. -/
 theorem apply_one_eq_zero_of_flux_orderedGlobalFlowDiffeotopy_eq_zero (σ : closedForms I M 2)
     {Y : Fin k → Cₛ^∞⟮I; E, TangentSpace I (M := M)⟯}
     (hY : ∀ i, Y i ∈ SmoothTwoForm.symplecticVectorFields σ.val)
@@ -202,13 +213,13 @@ theorem apply_one_eq_zero_of_flux_orderedGlobalFlowDiffeotopy_eq_zero (σ : clos
   Fintype.linearIndependent_iff.1 hli _
     ((flux_orderedGlobalFlowDiffeotopy σ hY hc A hA hA₀ hΦ).symm.trans h) i
 
-/-- **Ordered symplectic flows with vanishing total times contract symplectically, with support.**
-For a closed two-form `σ`, complete smooth symplectic vector fields `Y i` vanishing on a set `s`
-and smooth time functions `A i` with `A i 0 = 0 = A i 1`, the ordered flow
-`ψ_t = ψ^(Y 0)_(A 0 t) ∘ ⋯ ∘ ψ^(Y (k-1))_(A (k-1) t)` is a loop, and it is homotopic to the
-constant diffeotopy relative to both time ends through maps preserving `σ` and fixing every point
-of `s`: the intermediate maps are the ordered flows for the scaled times `(1 - r) A i t`, where `r`
-is the homotopy parameter. -/
+/-- *Ordered symplectic flows with vanishing total times contract symplectically, with support.* For
+a closed two-form {lean}`σ`, complete smooth symplectic vector fields $`Y i` vanishing on a set
+{lean}`s` and smooth time functions $`A i` with $`A i 0 = 0 = A i 1`, the ordered flow
+$`\psi_t = \psi^{Y 0}_{A 0 t} \circ \cdots \circ \psi^{Y (k-1)}_{A (k-1) t}` is a loop, and it is
+homotopic to the constant diffeotopy relative to both time ends through maps preserving {lean}`σ`
+and fixing every point of {lean}`s`: the intermediate maps are the ordered flows for the scaled
+times $`(1 - r) A i t`, where $`r` is the homotopy parameter. -/
 theorem homotopicWith_inf_fixingSubgroup_orderedGlobalFlowDiffeotopy_refl
     {σ : SmoothTwoForm I M} (hσ : σ.IsClosed) {Y : Fin k → Cₛ^∞⟮I; E, TangentSpace I (M := M)⟯}
     (hY : ∀ i, Y i ∈ σ.symplecticVectorFields) (hc : ∀ i, IsCompleteVectorField (Y i))
@@ -226,11 +237,12 @@ theorem homotopicWith_inf_fixingSubgroup_orderedGlobalFlowDiffeotopy_refl
   exact orderedFlowOf_eq_self_of_forall_eq_zero (fun i ↦ (Y i).contMDiff.of_le (by simp))
     (hs x hx) _
 
-/-- **Ordered symplectic flows with vanishing total times contract symplectically.** For a closed
-two-form `σ`, complete smooth symplectic vector fields `Y i` and smooth time functions `A i` with
-`A i 0 = 0 = A i 1`, the ordered flow `ψ_t = ψ^(Y 0)_(A 0 t) ∘ ⋯ ∘ ψ^(Y (k-1))_(A (k-1) t)` is a
-loop, and it is homotopic to the constant diffeotopy relative to both time ends through maps
-preserving `σ`: the intermediate maps are the ordered flows for the scaled times `(1 - s) A i t`. -/
+/-- *Ordered symplectic flows with vanishing total times contract symplectically.* For a closed
+two-form {lean}`σ`, complete smooth symplectic vector fields $`Y i` and smooth time functions $`A i`
+with $`A i 0 = 0 = A i 1`, the ordered flow
+$`\psi_t = \psi^{Y 0}_{A 0 t} \circ \cdots \circ \psi^{Y (k-1)}_{A (k-1) t}` is a loop, and it is
+homotopic to the constant diffeotopy relative to both time ends through maps preserving {lean}`σ`:
+the intermediate maps are the ordered flows for the scaled times $`(1 - s) A i t`. -/
 theorem homotopicWith_orderedGlobalFlowDiffeotopy_refl
     {σ : SmoothTwoForm I M} (hσ : σ.IsClosed) {Y : Fin k → Cₛ^∞⟮I; E, TangentSpace I (M := M)⟯}
     (hY : ∀ i, Y i ∈ σ.symplecticVectorFields) (hc : ∀ i, IsCompleteVectorField (Y i))
@@ -242,12 +254,12 @@ theorem homotopicWith_orderedGlobalFlowDiffeotopy_refl
   (homotopicWith_inf_fixingSubgroup_orderedGlobalFlowDiffeotopy_refl hσ hY hc A hA hA₀ h₁
     (s := ∅) fun _ hx ↦ hx.elim).mono inf_le_left
 
-/-- **Symplectic flows with vanishing total time contract symplectically, with support.** For a
-closed two-form `σ`, a complete smooth symplectic vector field `Y` vanishing on a set `s` and a
-smooth time function `A` with `A 0 = 0 = A 1`, the flow `ψ_t = ψ^Y_(A t)` is homotopic to the
-constant diffeotopy relative to both time ends through maps preserving `σ` and fixing every point
-of `s`: the intermediate maps are the flows `ψ^Y_((1 - r) A t)`, where `r` is the homotopy
-parameter. -/
+/-- *Symplectic flows with vanishing total time contract symplectically, with support.* For a closed
+two-form {lean}`σ`, a complete smooth symplectic vector field {lean}`Y` vanishing on a set {lean}`s`
+and a smooth time function {lean}`A` with $`A 0 = 0 = A 1`, the flow $`\psi_t = \psi^Y_{A t}` is
+homotopic to the constant diffeotopy relative to both time ends through maps preserving {lean}`σ`
+and fixing every point of {lean}`s`: the intermediate maps are the flows $`\psi^Y_{(1 - r) A t}`,
+where $`r` is the homotopy parameter. -/
 theorem homotopicWith_inf_fixingSubgroup_globalFlowDiffeotopyAlong_refl
     {σ : SmoothTwoForm I M} (hσ : σ.IsClosed) {Y : Cₛ^∞⟮I; E, TangentSpace I (M := M)⟯}
     (hY : Y ∈ σ.symplecticVectorFields) (hc : IsCompleteVectorField Y) {A : ℝ → ℝ}
@@ -260,15 +272,16 @@ theorem homotopicWith_inf_fixingSubgroup_globalFlowDiffeotopyAlong_refl
     (fun _ ↦ h₁) fun x hx _ ↦ hs x hx
   rwa [orderedGlobalFlowDiffeotopy_succ, orderedGlobalFlowDiffeotopy_of_fin_zero, refl_trans] at h
 
-/-- **The velocity field of an ordered symplectic flow, with Hamiltonians in a class.** Let `σ` be
-a closed two-form, `Y i` complete smooth symplectic vector fields and `A i` smooth time functions
-with `A i 0 = 0`, with ordered flow `ψ_t = ψ^(Y 0)_(A 0 t) ∘ ⋯ ∘ ψ^(Y (k-1))_(A (k-1) t)`. Let `P`
-be a property of functions that holds for `0` and is stable under sums and under composition with
-diffeomorphisms. Suppose that whenever a time-`s` map of the flow of some `Y i` preserves `σ`, it
-changes every symplectic vector field vanishing at the common zeros of the `Y j` by the Hamiltonian
-vector field of a smooth function with property `P`. Then the velocity field `X_t` of `ψ` differs
-at each time `t` from `∑ i, A i'(t) Y i` by the Hamiltonian vector field of a smooth function with
-property `P`. -/
+/-- *The velocity field of an ordered symplectic flow, with Hamiltonians in a class.* Let {lean}`σ`
+be a closed two-form, $`Y i` complete smooth symplectic vector fields and $`A i` smooth time
+functions with $`A i 0 = 0`, with ordered flow
+$`\psi_t = \psi^{Y 0}_{A 0 t} \circ \cdots \circ \psi^{Y (k-1)}_{A (k-1) t}`. Let {lean}`P` be a
+property of functions that holds for $`0` and is stable under sums and under composition with
+diffeomorphisms. Suppose that whenever a time-$`s` map of the flow of some $`Y i` preserves
+{lean}`σ`, it changes every symplectic vector field vanishing at the common zeros of the $`Y j` by
+the Hamiltonian vector field of a smooth function with property {lean}`P`. Then the velocity field
+$`X_t` of $`\psi` differs at each time {lean}`t` from $`\sum_i A i'(t) Y i` by the Hamiltonian
+vector field of a smooth function with property {lean}`P`. -/
 theorem exists_isHamiltonianVectorField_velocity_orderedGlobalFlowDiffeotopy_sub_of_eval₂
     {σ : SmoothTwoForm I M} (hσ : σ.IsClosed) {Y : Fin k → Cₛ^∞⟮I; E, TangentSpace I (M := M)⟯}
     (hY : ∀ i, Y i ∈ σ.symplecticVectorFields) (hc : ∀ i, IsCompleteVectorField (Y i))
@@ -325,11 +338,12 @@ theorem exists_isHamiltonianVectorField_velocity_orderedGlobalFlowDiffeotopy_sub
     rw [velocity_globalFlowDiffeotopyAlong, Fin.sum_univ_succ, hZx]
     abel
 
-/-- **The velocity field of an ordered symplectic flow.** For a closed two-form `σ`, complete
-smooth symplectic vector fields `Y i` and smooth time functions `A i` with `A i 0 = 0`, the
-velocity field `X_t` of the ordered flow `ψ_t = ψ^(Y 0)_(A 0 t) ∘ ⋯ ∘ ψ^(Y (k-1))_(A (k-1) t)`
-differs at each time `t` from `∑ i, A i'(t) Y i` by the Hamiltonian vector field of a smooth
-function. In cohomology, `[ι_(X_t) σ] = ∑ i, A i'(t) [ι_(Y i) σ]`. -/
+/-- *The velocity field of an ordered symplectic flow.* For a closed two-form {lean}`σ`, complete
+smooth symplectic vector fields $`Y i` and smooth time functions $`A i` with $`A i 0 = 0`, the
+velocity field $`X_t` of the ordered flow
+$`\psi_t = \psi^{Y 0}_{A 0 t} \circ \cdots \circ \psi^{Y (k-1)}_{A (k-1) t}` differs at each time
+{lean}`t` from $`\sum_i A i'(t) Y i` by the Hamiltonian vector field of a smooth function. In
+cohomology, $`[\iota_{X_t} \sigma] = \sum_i A i'(t) [\iota_{Y i} \sigma]`. -/
 theorem exists_isHamiltonianVectorField_velocity_orderedGlobalFlowDiffeotopy_sub
     {σ : SmoothTwoForm I M} (hσ : σ.IsClosed) {Y : Fin k → Cₛ^∞⟮I; E, TangentSpace I (M := M)⟯}
     (hY : ∀ i, Y i ∈ σ.symplecticVectorFields) (hc : ∀ i, IsCompleteVectorField (Y i))
@@ -344,13 +358,14 @@ theorem exists_isHamiltonianVectorField_velocity_orderedGlobalFlowDiffeotopy_sub
         (exists_eval₂_mfderiv_final_eq_add _ hΦ hZ).imp fun _ h ↦ ⟨h.1, trivial, h.2⟩
   exact ⟨f, hf, hfX⟩
 
-/-- **Correcting an isotopy by an ordered symplectic flow.** Let `σ` be a closed two-form, `Y i`
-complete smooth symplectic vector fields and `A i` smooth time functions with `A i 0 = 0`, with
-ordered flow `ψ_t = ψ^(Y 0)_(A 0 t) ∘ ⋯ ∘ ψ^(Y (k-1))_(A (k-1) t)`. If the velocity field of a
-diffeotopy `φ_t` at time `t` differs from `∑ i, A i'(t) Y i` by the Hamiltonian vector field of a
-smooth function, that is `[ι_(X_t) σ] = ∑ i, A i'(t) [ι_(Y i) σ]`, then the velocity field of the
-corrected diffeotopy `ψ_t⁻¹ ∘ φ_t` at time `t` is the Hamiltonian vector field of a smooth
-function. -/
+/-- *Correcting an isotopy by an ordered symplectic flow.* Let {lean}`σ` be a closed two-form,
+$`Y i` complete smooth symplectic vector fields and $`A i` smooth time functions with $`A i 0 = 0`,
+with ordered flow $`\psi_t = \psi^{Y 0}_{A 0 t} \circ \cdots \circ \psi^{Y (k-1)}_{A (k-1) t}`. If
+the velocity field of a diffeotopy $`\varphi_t` at time {lean}`t` differs from $`\sum_i A i'(t) Y i`
+by the Hamiltonian vector field of a smooth function, that is
+$`[\iota_{X_t} \sigma] = \sum_i A i'(t) [\iota_{Y i} \sigma]`, then the velocity field of the
+corrected diffeotopy $`\psi_t^{-1} \circ \varphi_t` at time {lean}`t` is the Hamiltonian vector
+field of a smooth function. -/
 theorem exists_isHamiltonianVectorField_velocity_trans_symm_orderedGlobalFlowDiffeotopy
     {σ : SmoothTwoForm I M} (hσ : σ.IsClosed) {Y : Fin k → Cₛ^∞⟮I; E, TangentSpace I (M := M)⟯}
     (hY : ∀ i, Y i ∈ σ.symplecticVectorFields) (hc : ∀ i, IsCompleteVectorField (Y i))

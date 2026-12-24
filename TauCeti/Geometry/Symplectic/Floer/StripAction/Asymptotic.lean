@@ -10,81 +10,92 @@ import TauCeti.Geometry.Symplectic.Floer.Continuation.Homotopy
 import TauCeti.Geometry.Symplectic.Floer.CylinderAction.Exact
 import TauCeti.Geometry.Symplectic.Floer.Stationary
 import TauCeti.MeasureTheory.Integral.Lebesgue.Strip
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of a Floer strip between its asymptotic paths
 
-Let `ω = dα` be a nondegenerate exact two-form on a finite-dimensional manifold `M`, and let
-`i₀ : N₀ → M` and `i₁ : N₁ → M` be maps with `i₀^* α = d f₀` and `i₁^* α = d f₁`, for instance
-exact Lagrangian maps with primitives `f₀` and `f₁`. A path `γ` from `L₀ = i₀(N₀)` to
-`L₁ = i₁(N₁)` has the action
+Let $`\omega = d\alpha` be a nondegenerate exact two-form on a finite-dimensional manifold $`M`, and
+let $`i_0 : N_0 \to M` and $`i_1 : N_1 \to M` be maps with $`i_0^* \alpha = d f_0` and
+$`i_1^* \alpha = d f_1`, for instance exact Lagrangian maps with primitives $`f_0` and $`f_1`. A
+path $`\gamma` from $`L_0 = i_0(N_0)` to $`L_1 = i_1(N_1)` has the action
 
-`A_H(γ) = -∫_γ α - ∫₀¹ H(t, γ(t)) dt + f₁(y₁) - f₀(y₀)`
+$`A_H(\gamma) = -\int_\gamma \alpha - \int_0^1 H(t, \gamma(t))\, dt + f_1(y_1) - f_0(y_0)`
 
-of `TauCeti.lagrangianPathAction`, where `γ(0) = i₀(y₀)` and `γ(1) = i₁(y₁)`. For a Floer strip
-`u : ℝ × [0, 1] → M`, solving `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` with `u(s, 0) = i₀(c₀(s))` and
-`u(s, 1) = i₁(c₁(s))`, `TauCeti.Geometry.Symplectic.Floer.StripAction` writes the energy as the
-difference of the limits of the actions of the paths `u(s, ·)` at the two ends, assuming these
-limits exist. The strips counted by the Floer differential converge at their ends to Hamiltonian
-chords. This file computes the limits of the actions from that convergence, which gives the energy
-identity in terms of the chords themselves.
+of {name}`TauCeti.lagrangianPathAction`, where $`\gamma(0) = i_0(y_0)` and $`\gamma(1) = i_1(y_1)`.
+For a Floer strip $`u : \mathbb{R} \times [0, 1] \to M`, solving
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` with $`u(s, 0) = i_0(c_0(s))` and
+$`u(s, 1) = i_1(c_1(s))`, {module}`TauCeti.Geometry.Symplectic.Floer.StripAction` writes the energy
+as the difference of the limits of the actions of the paths $`u(s, \cdot)` at the two ends, assuming
+these limits exist. The strips counted by the Floer differential converge at their ends to
+Hamiltonian chords. This file computes the limits of the actions from that convergence, which gives
+the energy identity in terms of the chords themselves.
 
-* **Convergence of the actions.** If the paths `u(s, ·)` converge in `C¹` to a path `x`, in the
-  sense that the point `u(s, t)` with the velocity `∂_t u(s, t)` tends to `x(t₀)` with the
-  velocity `x'(t₀)` in the tangent bundle as `s` tends along a filter and `t` tends to `t₀`
-  within `[0, 1]`, and the lifts `c₀(s)` and `c₁(s)` of their endpoints converge to points `y₀`
-  and `y₁`, then the actions `A_H(u(s, ·))` tend to `A_H(x)` computed with the lifts `y₀` and `y₁`
-  (`TauCeti.tendsto_lagrangianPathAction`). The lifts are part of the data, as in
-  `TauCeti.lagrangianPathAction`, so that immersed Lagrangians are allowed.
-* **The energy identity.** So a Floer strip whose paths converge in `C¹` to `x₀` as `s → -∞` and
-  to `x₁` as `s → ∞` has energy `E(u) = A_H(x₀) - A_H(x₁)`
-  (`IsNondegenerate.lintegral_floerEnergyDensity_eq_lagrangianPathAction_sub`, in the namespace
-  `TauCeti.SmoothTwoForm` as are the results below), and `A_H(x₁) ≤ A_H(x₀)`
-  (`IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_of_tendsto`).
-  For a continuation strip, whose Hamiltonians `H(s, ·)` are `H₀` for `s ≤ a` and `H₁` for
-  `s ≥ b`, the energy is `A_{H₀}(x₀) - A_{H₁}(x₁) - ∫∫_{[a, b] × [0, 1]} (∂_s H)(s, t, u(s, t))`
-  (`IsNondegenerate.lintegral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral`),
-  and `A_{H₁}(x₁)` is at most `A_{H₀}(x₀)` minus the same integral
-  (`IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_sub_integral_of_tendsto`).
-  Outside `[a, b]` the Hamiltonians do not depend on `s`, so `∂_s H` vanishes there. For a homotopy
-  monotone in `s` the integral is nonnegative and `A_{H₁}(x₁) ≤ A_{H₀}(x₀)`
-  (`IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_of_monotone`):
+* *Convergence of the actions.* If the paths $`u(s, \cdot)` converge in $`C^1` to a path $`x`, in
+  the sense that the point $`u(s, t)` with the velocity $`\partial_t u(s, t)` tends to $`x(t_0)`
+  with the velocity $`x'(t_0)` in the tangent bundle as $`s` tends along a filter and $`t` tends to
+  $`t_0` within $`[0, 1]`, and the lifts $`c_0(s)` and $`c_1(s)` of their endpoints converge to
+  points $`y_0` and $`y_1`, then the actions $`A_H(u(s, \cdot))` tend to $`A_H(x)` computed with the
+  lifts $`y_0` and $`y_1` ({forward}`TauCeti.tendsto_lagrangianPathAction`). The lifts are part of
+  the data, as in {name}`TauCeti.lagrangianPathAction`, so that immersed Lagrangians are allowed.
+* *The energy identity.* So a Floer strip whose paths converge in $`C^1` to $`x_0` as
+  $`s \to -\infty` and to $`x_1` as $`s \to \infty` has energy $`E(u) = A_H(x_0) - A_H(x_1)`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_lagrangianPathAction_sub)}`IsNondegenerate.lintegral_floerEnergyDensity_eq_lagrangianPathAction_sub`,
+  in the namespace {name}`TauCeti.SmoothTwoForm` as are the results below), and
+  $`A_H(x_1) \le A_H(x_0)`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_of_tendsto)}`IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_of_tendsto`).
+  For a continuation strip, whose Hamiltonians $`H(s, \cdot)` are $`H_0` for $`s \le a` and $`H_1`
+  for $`s \ge b`, the energy is
+  $`A_{H_0}(x_0) - A_{H_1}(x_1) - \iint_{[a, b] \times [0, 1]} (\partial_s H)(s, t, u(s, t))`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral)}`IsNondegenerate.lintegral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral`),
+  and $`A_{H_1}(x_1)` is at most $`A_{H_0}(x_0)` minus the same integral
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_sub_integral_of_tendsto)}`IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_sub_integral_of_tendsto`).
+  Outside $`[a, b]` the Hamiltonians do not depend on $`s`, so $`\partial_s H` vanishes there. For a
+  homotopy monotone in $`s` the integral is nonnegative and $`A_{H_1}(x_1) \le A_{H_0}(x_0)`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_of_monotone)}`IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_of_monotone`):
   continuation strips along monotone homotopies preserve the action filtration.
-* **Strict decrease.** The energy of a Floer strip vanishes exactly when the strip is stationary,
-  `u(s, t) = u(0, t)`. So `A_H(x₀) ≤ A_H(x₁)` holds exactly when `u` is stationary
-  (`IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_iff`), and
-  in a Hausdorff manifold a Floer strip whose asymptotic paths differ strictly decreases the
-  action: `A_H(x₁) < A_H(x₀)`
-  (`IsNondegenerate.lagrangianPathAction_lt_lagrangianPathAction`).
+* *Strict decrease.* The energy of a Floer strip vanishes exactly when the strip is stationary,
+  $`u(s, t) = u(0, t)`. So $`A_H(x_0) \le A_H(x_1)` holds exactly when $`u` is stationary
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_iff)}`IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_iff`),
+  and in a Hausdorff manifold a Floer strip whose asymptotic paths differ strictly decreases the
+  action: $`A_H(x_1) < A_H(x_0)`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lagrangianPathAction_lt_lagrangianPathAction)}`IsNondegenerate.lagrangianPathAction_lt_lagrangianPathAction`).
 
 These are the counterparts, for strips between exact Lagrangians, of the energy identities and
-action estimates of `TauCeti.Geometry.Symplectic.Floer.CylinderAction.Exact` and
-`TauCeti.Geometry.Symplectic.Floer.Continuation.Exact` for Floer and continuation cylinders.
+action estimates of {module}`TauCeti.Geometry.Symplectic.Floer.CylinderAction.Exact` and
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Continuation.Exact` for Floer and continuation
+cylinders.
 
 ## Main results
 
-* `TauCeti.tendsto_lagrangianPathAction`: the actions of paths converging in `C¹`, with
+* {forward}`TauCeti.tendsto_lagrangianPathAction`: the actions of paths converging in $`C^1`, with
   converging lifts of their endpoints, converge to the action of the limit path.
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `lintegral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral` and
-  `lagrangianPathAction_le_lagrangianPathAction_sub_integral_of_tendsto`: the energy identity and
-  the action estimate of a continuation strip between its asymptotic paths.
-* `lagrangianPathAction_le_lagrangianPathAction_of_monotone`: continuation strips along monotone
-  homotopies do not increase the action.
-* `lintegral_floerEnergyDensity_eq_lagrangianPathAction_sub` and
-  `lagrangianPathAction_le_lagrangianPathAction_of_tendsto`: the energy identity and the action
-  estimate of a Floer strip between its asymptotic paths.
-* `lagrangianPathAction_le_lagrangianPathAction_iff` and
-  `lagrangianPathAction_lt_lagrangianPathAction`: the action of the asymptotic paths of a Floer
-  strip decreases strictly unless the strip is stationary.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral)}`lintegral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_sub_integral_of_tendsto)}`lagrangianPathAction_le_lagrangianPathAction_sub_integral_of_tendsto`:
+  the energy identity and the action estimate of a continuation strip between its asymptotic paths.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_of_monotone)}`lagrangianPathAction_le_lagrangianPathAction_of_monotone`:
+  continuation strips along monotone homotopies do not increase the action.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_lagrangianPathAction_sub)}`lintegral_floerEnergyDensity_eq_lagrangianPathAction_sub`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_of_tendsto)}`lagrangianPathAction_le_lagrangianPathAction_of_tendsto`:
+  the energy identity and the action estimate of a Floer strip between its asymptotic paths.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_iff)}`lagrangianPathAction_le_lagrangianPathAction_iff`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lagrangianPathAction_lt_lagrangianPathAction)}`lagrangianPathAction_lt_lagrangianPathAction`:
+  the action of the asymptotic paths of a Floer strip decreases strictly unless the strip is
+  stationary.
 
 ## References
 
-* D. Auroux, *A beginner's introduction to Fukaya categories*, arXiv:1301.7056, §1.2 (the energy
+* D. Auroux, _A beginner's introduction to Fukaya categories_, arXiv:1301.7056, §1.2 (the energy
   of a strip between two chords is the difference of their actions).
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, Zurich Lectures in Advanced
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, Zurich Lectures in Advanced
   Mathematics, EMS, 2008, Section 8 (action and energy for exact Lagrangian Floer theory).
 -/
 
@@ -103,14 +114,15 @@ variable {E HM M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologica
   {α : RoughForm I M ℝ 1} {f₀ : N₀ → ℝ} {f₁ : N₁ → ℝ} {H : ℝ → M → ℝ} {u : ℝ × ℝ → M}
   {c₀ : ℝ → N₀} {c₁ : ℝ → N₁}
 
-/-- **The actions of paths converging in `C¹`.** Let `α` be a continuous `1`-form, `f₀` and `f₁`
-continuous primitives along the two Lagrangians, `H` a continuous time-dependent Hamiltonian and
-`u` a map whose paths `u(s, ·)` are eventually `C¹` along `l`. If these paths converge in `C¹` to
-a path `x` as `s` tends along `l`, in the sense that, for every `t₀ ∈ [0, 1]`, the point `u(s, t)`
-with the velocity `∂_t u(s, t)` tends to `x(t₀)` with the velocity `x'(t₀)` in the tangent bundle
-as `s` tends along `l` and `t` tends to `t₀` within `[0, 1]`, and the lifts `c₀(s)` and `c₁(s)` of
-the endpoints tend to `y₀` and `y₁`, then the actions `A_H(u(s, ·))` tend to `A_H(x)`, computed
-with the lifts `y₀` and `y₁`. -/
+/-- *The actions of paths converging in $`C^1`.* Let {lean}`α` be a continuous $`1`-form, {lean}`f₀`
+and {lean}`f₁` continuous primitives along the two Lagrangians, {lean}`H` a continuous
+time-dependent Hamiltonian and {lean}`u` a map whose paths $`u(s, \cdot)` are eventually $`C^1`
+along {lean}`l`. If these paths converge in $`C^1` to a path {lean}`x` as $`s` tends along
+{lean}`l`, in the sense that, for every $`t_0 \in [0, 1]`, the point $`u(s, t)` with the velocity
+$`\partial_t u(s, t)` tends to $`x(t_0)` with the velocity $`x'(t_0)` in the tangent bundle as $`s`
+tends along {lean}`l` and $`t` tends to $`t_0` within $`[0, 1]`, and the lifts $`c_0(s)` and
+$`c_1(s)` of the endpoints tend to {lean}`y₀` and {lean}`y₁`, then the actions $`A_H(u(s, \cdot))`
+tend to $`A_H(x)`, computed with the lifts {lean}`y₀` and {lean}`y₁`. -/
 theorem tendsto_lagrangianPathAction (hα : IsSmoothForm I 0 α) (hf₀ : Continuous f₀)
     (hf₁ : Continuous f₁) (hH : Continuous (uncurry H)) {l : Filter ℝ} [l.IsCountablyGenerated]
     (hu : ∀ᶠ s in l, ContMDiff 𝓘(ℝ, ℝ) I 1 fun t ↦ u (s, t)) {x : ℝ → M}
@@ -140,9 +152,9 @@ variable {E HM M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologica
   {x₀ x₁ : ℝ → M} {p₀ q₀ : N₀} {p₁ q₁ : N₁}
 
 omit [FiniteDimensional ℝ E] in
-/-- The actions `A_{H(s, ·)}(u(s, ·))` of the paths of a `C²` map converge to `A_{H'}(x)` along
-a filter `l` on which `H(s, ·) = H'` eventually, when the paths converge in `C¹` to `x` and the
-lifts of their endpoints converge. -/
+/-- The actions $`A_{H(s, \cdot)}(u(s, \cdot))` of the paths of a $`C^2` map converge to
+$`A_{H'}(x)` along a filter {lean}`l` on which $`H(s, \cdot) = H'` eventually, when the paths
+converge in $`C^1` to {lean}`x` and the lifts of their endpoints converge. -/
 private theorem tendsto_lagrangianPathAction_of_eventually_eq (hf₀ : ContMDiff I₀ 𝓘(ℝ) 1 f₀)
     (hf₁ : ContMDiff I₁ 𝓘(ℝ) 1 f₁) {H : ℝ × ℝ → M → ℝ}
     (hH : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u)
@@ -168,17 +180,19 @@ private theorem tendsto_lagrangianPathAction_of_eventually_eq (hf₀ : ContMDiff
   filter_upwards [hH'] with s hs
   simp [hs]
 
-/-- **The energy identity of a continuation strip.** Let `ω = dα` be a nondegenerate exact
-two-form on a finite-dimensional manifold, `H` a `C¹` family of Hamiltonians `H(s, t, x)` with
-`H(s, ·) = H₀` for `s ≤ a` and `H(s, ·) = H₁` for `s ≥ b`, and `u` a `C²` map whose sides
-`s ↦ u(s, 0)` and `s ↦ u(s, 1)` are `i₀ ∘ c₀` and `i₁ ∘ c₁` for `C¹` curves `c₀` and `c₁`, where
-`i₀^* α = d f₀` and `i₁^* α = d f₁`. Suppose that `u` solves the Floer equation
-`∂_s u + J_z (∂_t u - X_{H_z}(u)) = 0` on `ℝ × [0, 1]` for almost complex structures `J_z` tamed by
-`ω`, and that its paths `u(s, ·)` converge in `C¹` to `x₀` as `s → -∞` and to `x₁` as `s → ∞`,
-with the lifts of their endpoints converging to `p₀`, `p₁` and to `q₀`, `q₁`. Then the energy of
-`u` is
+/-- *The energy identity of a continuation strip.* Let $`\omega = d\alpha` be a nondegenerate exact
+two-form on a finite-dimensional manifold, {lean}`H` a $`C^1` family of Hamiltonians $`H(s, t, x)`
+with $`H(s, \cdot) = H_0` for $`s \le a` and $`H(s, \cdot) = H_1` for $`s \ge b`, and {lean}`u` a
+$`C^2` map whose sides $`s \mapsto u(s, 0)` and $`s \mapsto u(s, 1)` are $`i_0 \circ c_0` and
+$`i_1 \circ c_1` for $`C^1` curves {lean}`c₀` and {lean}`c₁`, where $`i_0^* \alpha = d f_0` and
+$`i_1^* \alpha = d f_1`. Suppose that {lean}`u` solves the Floer equation
+$`\partial_s u + J_z (\partial_t u - X_{H_z}(u)) = 0` on $`\mathbb{R} \times [0, 1]` for almost
+complex structures $`J_z` tamed by {lean}`ω`, and that its paths $`u(s, \cdot)` converge in $`C^1`
+to {lean}`x₀` as $`s \to -\infty` and to {lean}`x₁` as $`s \to \infty`, with the lifts of their
+endpoints converging to {lean}`p₀`, {lean}`p₁` and to {lean}`q₀`, {lean}`q₁`. Then the energy of
+{lean}`u` is
 
-`E(u) = A_{H₀}(x₀) - A_{H₁}(x₁) - ∫∫_{[a, b] × [0, 1]} (∂_s H)(s, t, u(s, t))`,
+$`E(u) = A_{H_0}(x_0) - A_{H_1}(x_1) - \iint_{[a, b] \times [0, 1]} (\partial_s H)(s, t, u(s, t))`,
 
 the actions being computed with these lifts. -/
 theorem IsNondegenerate.lintegral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral
@@ -219,11 +233,12 @@ theorem IsNondegenerate.lintegral_floerEnergyDensity_eq_lagrangianPathAction_sub
     (tendsto_lagrangianPathAction_of_eventually_eq hf₀ hf₁ hH hu
       (hH₁ b le_rfl) (eventually_ge_atTop b |>.mono hH₁) hlim₁ hq₀ hq₁)
 
-/-- **The action estimate along a continuation strip between its asymptotic paths.** Under the
+/-- *The action estimate along a continuation strip between its asymptotic paths.* Under the
 hypotheses of
-`IsNondegenerate.lintegral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral`, the action
-`A_{H₁}(x₁)` of the asymptotic path at `s = ∞` is at most the action `A_{H₀}(x₀)` of the
-asymptotic path at `s = -∞` minus the integral of `∂_s H` along `u` over `[a, b] × [0, 1]`. -/
+{name}`IsNondegenerate.lintegral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral`, the
+action $`A_{H_1}(x_1)` of the asymptotic path at $`s = \infty` is at most the action $`A_{H_0}(x_0)`
+of the asymptotic path at $`s = -\infty` minus the integral of $`\partial_s H` along {lean}`u` over
+$`[a, b] \times [0, 1]`. -/
 theorem IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_sub_integral_of_tendsto
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val) {H : ℝ × ℝ → M → ℝ}
     (hH : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) {H₀ H₁ : ℝ → M → ℝ} {a b : ℝ}
@@ -267,11 +282,10 @@ theorem IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_sub_integra
     hf₁ hL₁ hc₁ (neg_le_self n.cast_nonneg) (fun s _ ↦ hu₀ s) (fun s _ ↦ hu₁ s) J
     (fun z hz ↦ hJ z (hsub n hz)) fun z hz ↦ hfloer z (hsub n hz)
 
-/-- **Monotone homotopies do not increase the action of the asymptotic paths.** Under the
-hypotheses of
-`IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_sub_integral_of_tendsto`, if every
-`s ↦ H_{(s, t)}(x)` is monotone, then `A_{H₁}(x₁) ≤ A_{H₀}(x₀)`. So continuation strips along
-monotone homotopies preserve the action filtration. -/
+/-- *Monotone homotopies do not increase the action of the asymptotic paths.* Under the hypotheses
+of {name}`IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_sub_integral_of_tendsto`, if
+every $`s \mapsto H_{(s, t)}(x)` is monotone, then $`A_{H_1}(x_1) \le A_{H_0}(x_0)`. So continuation
+strips along monotone homotopies preserve the action filtration. -/
 theorem IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_of_monotone
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val) {H : ℝ × ℝ → M → ℝ}
     (hH : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
@@ -307,15 +321,17 @@ theorem IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_of_monotone
   simp only [integral_zero] at hc
   linarith
 
-/-- **The energy identity of a Floer strip.** Let `ω = dα` be a nondegenerate exact two-form on a
-finite-dimensional manifold, `H` a `C¹` time-dependent Hamiltonian, and `u` a `C²` map whose sides
-`s ↦ u(s, 0)` and `s ↦ u(s, 1)` are `i₀ ∘ c₀` and `i₁ ∘ c₁` for `C¹` curves `c₀` and `c₁`, where
-`i₀^* α = d f₀` and `i₁^* α = d f₁`. Suppose that `u` solves the Floer equation
-`∂_s u + J_z (∂_t u - X_{H_t}(u)) = 0` on `ℝ × [0, 1]` for almost complex structures `J_z` tamed by
-`ω`, and that its paths `u(s, ·)` converge in `C¹` to `x₀` as `s → -∞` and to `x₁` as `s → ∞`,
-with the lifts of their endpoints converging to `p₀`, `p₁` and to `q₀`, `q₁`. Then the energy of
-`u` is the drop of the action, `E(u) = A_H(x₀) - A_H(x₁)`, the actions being computed with these
-lifts. -/
+/-- *The energy identity of a Floer strip.* Let $`\omega = d\alpha` be a nondegenerate exact
+two-form on a finite-dimensional manifold, {lean}`H` a $`C^1` time-dependent Hamiltonian, and
+{lean}`u` a $`C^2` map whose sides $`s \mapsto u(s, 0)` and $`s \mapsto u(s, 1)` are
+$`i_0 \circ c_0` and $`i_1 \circ c_1` for $`C^1` curves {lean}`c₀` and {lean}`c₁`, where
+$`i_0^* \alpha = d f_0` and $`i_1^* \alpha = d f_1`. Suppose that {lean}`u` solves the Floer
+equation $`\partial_s u + J_z (\partial_t u - X_{H_t}(u)) = 0` on $`\mathbb{R} \times [0, 1]` for
+almost complex structures $`J_z` tamed by {lean}`ω`, and that its paths $`u(s, \cdot)` converge in
+$`C^1` to {lean}`x₀` as $`s \to -\infty` and to {lean}`x₁` as $`s \to \infty`, with the lifts of
+their endpoints converging to {lean}`p₀`, {lean}`p₁` and to {lean}`q₀`, {lean}`q₁`. Then the energy
+of {lean}`u` is the drop of the action, $`E(u) = A_H(x_0) - A_H(x_1)`, the actions being computed
+with these lifts. -/
 theorem IsNondegenerate.lintegral_floerEnergyDensity_eq_lagrangianPathAction_sub
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val) {H : ℝ → M → ℝ}
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u)
@@ -351,10 +367,10 @@ theorem IsNondegenerate.lintegral_floerEnergyDensity_eq_lagrangianPathAction_sub
       hH.continuous (.of_forall fun _ ↦
         (hu.of_le one_le_two).comp (contDiff_const.prodMk contDiff_id).contMDiff) hlim₁ hq₀ hq₁)
 
-/-- **The action decreases along a Floer strip between its asymptotic paths.** Under the
-hypotheses of `IsNondegenerate.lintegral_floerEnergyDensity_eq_lagrangianPathAction_sub`, the
-action `A_H(x₁)` of the asymptotic path at `s = ∞` is at most the action `A_H(x₀)` of the
-asymptotic path at `s = -∞`. -/
+/-- *The action decreases along a Floer strip between its asymptotic paths.* Under the
+hypotheses of {name}`IsNondegenerate.lintegral_floerEnergyDensity_eq_lagrangianPathAction_sub`, the
+action $`A_H(x_1)` of the asymptotic path at $`s = \infty` is at most the action $`A_H(x_0)` of the
+asymptotic path at $`s = -\infty`. -/
 theorem IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_of_tendsto
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val) {H : ℝ → M → ℝ}
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u)
@@ -386,11 +402,11 @@ theorem IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_of_tendsto
       (a := 0) (b := 0) (fun _ _ _ ↦ rfl) (fun _ _ _ ↦ rfl) hu hi₀ hf₀ hL₀ hc₀ hi₁ hf₁ hL₁ hc₁
       hu₀ hu₁ J hJ hfloer hlim₀ hlim₁ hp₀ hp₁ hq₀ hq₁
 
-/-- **The action of a Floer strip drops unless the strip is stationary.** Under the hypotheses of
-`IsNondegenerate.lintegral_floerEnergyDensity_eq_lagrangianPathAction_sub`, the action `A_H(x₀)`
-of the asymptotic path at `s = -∞` is at most the action `A_H(x₁)` of the asymptotic path at
-`s = ∞`, and then equal to it, exactly when `u` is stationary on the strip: `u(s, t) = u(0, t)`
-for every `s` and every `t ∈ [0, 1]`. -/
+/-- *The action of a Floer strip drops unless the strip is stationary.* Under the hypotheses of
+{name}`IsNondegenerate.lintegral_floerEnergyDensity_eq_lagrangianPathAction_sub`, the action
+$`A_H(x_0)` of the asymptotic path at $`s = -\infty` is at most the action $`A_H(x_1)` of the
+asymptotic path at $`s = \infty`, and then equal to it, exactly when {lean}`u` is stationary on the
+strip: $`u(s, t) = u(0, t)` for every $`s` and every $`t \in [0, 1]`. -/
 theorem IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_iff
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val) {H : ℝ → M → ℝ}
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u)
@@ -421,10 +437,10 @@ theorem IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_iff
       hL₁ hc₁ hu₀ hu₁ J hJ hfloer hlim₀ hlim₁ hp₀ hp₁ hq₀ hq₁,
     ENNReal.ofReal_eq_zero, sub_nonpos]
 
-/-- **A Floer strip between distinct asymptotic paths strictly decreases the action.** Under the
-hypotheses of `IsNondegenerate.lintegral_floerEnergyDensity_eq_lagrangianPathAction_sub`, in a
-Hausdorff manifold, if the asymptotic paths `x₀` and `x₁` differ at some `t ∈ [0, 1]`, then
-`A_H(x₁) < A_H(x₀)`. -/
+/-- *A Floer strip between distinct asymptotic paths strictly decreases the action.* Under the
+hypotheses of {name}`IsNondegenerate.lintegral_floerEnergyDensity_eq_lagrangianPathAction_sub`, in a
+Hausdorff manifold, if the asymptotic paths {lean}`x₀` and {lean}`x₁` differ at some
+$`t \in [0, 1]`, then $`A_H(x_1) < A_H(x_0)`. -/
 theorem IsNondegenerate.lagrangianPathAction_lt_lagrangianPathAction [T2Space M]
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val) {H : ℝ → M → ℝ}
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u)

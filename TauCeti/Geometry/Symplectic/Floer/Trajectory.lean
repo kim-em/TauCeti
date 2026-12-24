@@ -9,69 +9,75 @@ public import TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Basic
 import TauCeti.Algebra.Order.ToIntervalMod
 import TauCeti.Geometry.Symplectic.AlmostComplex.Topology
 import TauCeti.Geometry.Symplectic.Floer.Translation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ends and the energy gap of finite-energy Floer trajectories
 
-Let `(V, ω)` be a symplectic vector space and `H : ℝ → V → ℝ` a `C¹` Hamiltonian, `1`-periodic in
-time. A *Floer trajectory* is a solution `u : ℝ × ℝ → V` of the Floer equation
-`∂_s u + J (∂_t u - X_{H_t}(u)) = 0` for the cylindrical perturbation `K = H_t dt`, with
-`1`-periodic loops `t ↦ u(s, t)`, for almost complex structures `J z` which may depend on the
-domain point and are uniformly tame, `c ‖v‖² ≤ ω(v, J z v)` and `‖J z v‖ ≤ M ‖v‖` with `c > 0`.
-Such trajectories are the cylinders counted by the Floer differential and inserted at the ends of a
-pair of pants when it breaks.
+Let $`(V, \omega)` be a symplectic vector space and $`H : \mathbb{R} \to V \to \mathbb{R}` a $`C^1`
+Hamiltonian, $`1`-periodic in time. A _Floer trajectory_ is a solution
+$`u : \mathbb{R} \times \mathbb{R} \to V` of the Floer equation
+$`\partial_s u + J(\partial_t u - X_{H_t}(u)) = 0` for the cylindrical perturbation $`K = H_t dt`,
+with $`1`-periodic loops $`t \mapsto u(s, t)`, for almost complex structures $`J(z)` which may
+depend on the domain point and are uniformly tame, $`c \|v\|^2 \le \omega(v, J(z) v)` and
+$`\|J z v\| \le M \|v\|` with $`c > 0`. Such trajectories are the cylinders counted by the Floer
+differential and inserted at the ends of a pair of pants when it breaks.
 
-If a `C²` Floer trajectory has finite energy and its loops stay in a compact set `K`, then the
-limiting action at each of its two ends is realized by a `1`-periodic orbit of the Hamiltonian
-vector field: there are orbits `x₀` and `x₁` in `K` such that the actions `A_H(u(s, ·))` tend to
-`A_H(x₀)` as `s → -∞` and to `A_H(x₁)` as `s → ∞`, and the energy of `u` is `A_H(x₁) - A_H(x₀)`
-(`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_lintegral_floerEnergyDensity_eq`). The end at
-`+∞` is `TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendsto_hamiltonianAction_of_floer`,
-the end at `-∞` is its reflection
-`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendsto_hamiltonianAction_atBot_of_floer`, and
-the energy identity is
-`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_eq_of_tendsto_hamiltonianAction`. Only the
-actions are asserted to converge: the half-cylinder results give uniform convergence of the loops
-to these orbits along some sequences `s_n → ±∞`, and no convergence of the loops `u(s, ·)` as
-`s → ±∞` is claimed here.
+If a $`C^2` Floer trajectory has finite energy and its loops stay in a compact set $`K`, then the
+limiting action at each of its two ends is realized by a $`1`-periodic orbit of the Hamiltonian
+vector field: there are orbits $`x_0` and $`x_1` in $`K` such that the actions $`A_H(u(s, \cdot))`
+tend to $`A_H(x_0)` as $`s \to -\infty` and to $`A_H(x_1)` as $`s \to \infty`, and the energy of
+$`u` is $`A_H(x_1) - A_H(x_0)`
+({forward}`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_lintegral_floerEnergyDensity_eq`). The
+end at $`+\infty` is
+{name}`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendsto_hamiltonianAction_of_floer`, the
+end at $`-\infty` is its reflection
+{name}`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendsto_hamiltonianAction_atBot_of_floer`,
+and the energy identity is
+{name}`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_eq_of_tendsto_hamiltonianAction`. Only
+the actions are asserted to converge: the half-cylinder results give uniform convergence of the
+loops to these orbits along some sequences $`s_n \to \pm\infty`, and no convergence of the loops
+$`u(s, \cdot)` as $`s \to \pm\infty` is claimed here.
 
-Consequently the energy of a trajectory in `K` only takes values in the set of action differences
-of the orbits in `K`. A trajectory of zero energy is stationary,
-`u(s, t) = u(0, t)` (`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_eq_zero_iff`). Hence, if
-the `1`-periodic orbits in `K` have only finitely many actions, for instance because there are
-only finitely many of them, as happens when they are all nondegenerate, there is an **energy gap**:
-a constant `δ > 0`, depending only on `ω`, `H` and `K`, such that every Floer trajectory in `K`
-which is not stationary has energy at least `δ`
-(`TauCeti.SymplecticForm.exists_pos_forall_ofReal_le_lintegral_floerEnergyDensity`). No bound on
-the derivative of `u` is assumed. In the compactness theory of Floer trajectories and of pairs of
-pants, this lower bound on the energy of each nonstationary cylinder bounds the number of
-cylinders that can break off at an end by the total energy divided by `δ`. For a nonstationary
+Consequently the energy of a trajectory in $`K` only takes values in the set of action differences
+of the orbits in $`K`. A trajectory of zero energy is stationary, $`u(s, t) = u(0, t)`
+({name}`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_eq_zero_iff`). Hence, if the
+$`1`-periodic orbits in $`K` have only finitely many actions, for instance because there are only
+finitely many of them, as happens when they are all nondegenerate, there is an *energy gap*: a
+constant $`\delta > 0`, depending only on $`\omega`, $`H` and $`K`, such that every Floer trajectory
+in $`K` which is not stationary has energy at least $`\delta`
+({forward}`TauCeti.SymplecticForm.exists_pos_forall_ofReal_le_lintegral_floerEnergyDensity`). No
+bound on the derivative of $`u` is assumed. In the compactness theory of Floer trajectories and of
+pairs of pants, this lower bound on the energy of each nonstationary cylinder bounds the number of
+cylinders that can break off at an end by the total energy divided by $`\delta`. For a nonstationary
 trajectory with a Lipschitz bound, the energy is finite without being assumed, since the actions of
-its loops are bounded, and its ends have actions `a₀ < a₁`
-(`TauCeti.SymplecticForm.exists_lt_tendsto_hamiltonianAction_of_floer`). Every value strictly
-between the limiting actions at the two ends is the action of one of the loops
-(`TauCeti.SymplecticForm.exists_hamiltonianAction_slice_eq_of_tendsto`).
+its loops are bounded, and its ends have actions $`a_0 < a_1`
+({forward}`TauCeti.SymplecticForm.exists_lt_tendsto_hamiltonianAction_of_floer`). Every value
+strictly between the limiting actions at the two ends is the action of one of the loops
+({forward}`TauCeti.SymplecticForm.exists_hamiltonianAction_slice_eq_of_tendsto`).
 
 ## Main results
 
-* `TauCeti.SymplecticForm.exists_periodic_hasDerivAt_lintegral_floerEnergyDensity_eq`: periodic
-  orbits realizing the limiting actions at the two ends of a finite-energy Floer trajectory, and
-  its energy as the difference of their actions.
-* `TauCeti.SymplecticForm.exists_pos_forall_ofReal_le_lintegral_floerEnergyDensity`: the energy
-  gap for Floer trajectories in a compact set whose `1`-periodic orbits have finitely many
+* {forward}`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_lintegral_floerEnergyDensity_eq`:
+  periodic orbits realizing the limiting actions at the two ends of a finite-energy Floer
+  trajectory, and its energy as the difference of their actions.
+* {forward}`TauCeti.SymplecticForm.exists_pos_forall_ofReal_le_lintegral_floerEnergyDensity`: the
+  energy gap for Floer trajectories in a compact set whose $`1`-periodic orbits have finitely many
   actions.
-* `TauCeti.SymplecticForm.exists_lt_tendsto_hamiltonianAction_of_floer`: the ends of a
-  nonstationary Lipschitz Floer trajectory in such a set have actions `a₀ < a₁`, without an
+* {forward}`TauCeti.SymplecticForm.exists_lt_tendsto_hamiltonianAction_of_floer`: the ends of a
+  nonstationary Lipschitz Floer trajectory in such a set have actions $`a_0 < a_1`, without an
   energy bound.
-* `TauCeti.SymplecticForm.exists_hamiltonianAction_slice_eq_of_tendsto`: every value between the
-  limiting actions at the two ends is the action of a loop.
+* {forward}`TauCeti.SymplecticForm.exists_hamiltonianAction_slice_eq_of_tendsto`: every value
+  between the limiting actions at the two ends is the action of a loop.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on the energy of finite-energy Floer trajectories and their
   limits.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, the chapter on Floer
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, the chapter on Floer
   homology.
 -/
 
@@ -86,12 +92,13 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {ω : SymplecticForm V} {H : ℝ → V → ℝ} {u : ℝ × ℝ → V} {J : ℝ × ℝ → AlmostComplexStructure V}
   {c M : ℝ} {K : Set V}
 
-/-- **The ends of a finite-energy Floer trajectory.** Let `u` be a `C²` solution of the Floer
-equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on `ℝ × [0, 1]` for a `C¹` Hamiltonian `H`,
-`1`-periodic in time, with `1`-periodic loops in a compact set `K`, uniformly tame almost complex
-structures and finite energy. Then there are `1`-periodic orbits `x₀` and `x₁` of the Hamiltonian
-vector field, with values in `K`, such that the actions `A_H(u(s, ·))` tend to `A_H(x₀)` as
-`s → -∞` and to `A_H(x₁)` as `s → ∞`, and the energy of `u` is `A_H(x₁) - A_H(x₀)`. -/
+/-- *The ends of a finite-energy Floer trajectory.* Let {lean}`u` be a $`C^2` solution of the Floer
+equation $`\partial_s u + J(\partial_t u - X_{H_t}(u)) = 0` on $`\mathbb{R} \times [0, 1]` for a
+$`C^1` Hamiltonian {lean}`H`, $`1`-periodic in time, with $`1`-periodic loops in a compact set
+{lean}`K`, uniformly tame almost complex structures and finite energy. Then there are $`1`-periodic
+orbits $`x_0` and $`x_1` of the Hamiltonian vector field, with values in {lean}`K`, such that the
+actions $`A_H(u(s, \cdot))` tend to $`A_H(x_0)` as $`s \to -\infty` and to $`A_H(x_1)` as
+$`s \to \infty`, and the energy of {lean}`u` is $`A_H(x_1) - A_H(x_0)`. -/
 theorem exists_periodic_hasDerivAt_lintegral_floerEnergyDensity_eq
     (hH : ContDiff ℝ 1 (uncurry H)) (hHper : Periodic H 1) (hu : ContDiff ℝ 2 u)
     (hper : ∀ s, Periodic (fun t ↦ u (s, t)) 1) (hK : IsCompact K) (huK : ∀ s t, u (s, t) ∈ K)
@@ -141,13 +148,13 @@ theorem exists_periodic_hasDerivAt_lintegral_floerEnergyDensity_eq
       simpa using (ω.isComplexLinearMap_perturbedFDeriv_iff _ _ _ u z).1 (hfloer z hz))
     hbot htop
 
-/-- **The energy gap of Floer trajectories.** Let `H` be a `C¹` Hamiltonian, `1`-periodic in time,
-and `K` a compact set such that the `1`-periodic orbits of its Hamiltonian vector field with values
-in `K` have only finitely many actions, for instance because there are only finitely many of them,
-as happens when they are all nondegenerate. Then there is `δ > 0` such that every
-`C²` Floer trajectory `u` with `1`-periodic loops in `K` and uniformly tame almost complex
-structures which is not stationary, that is, `u(s, t) ≠ u(0, t)` for some `s` and `t`, has energy
-at least `δ`. -/
+/-- *The energy gap of Floer trajectories.* Let {lean}`H` be a $`C^1` Hamiltonian, $`1`-periodic in
+time, and {lean}`K` a compact set such that the $`1`-periodic orbits of its Hamiltonian vector field
+with values in {lean}`K` have only finitely many actions, for instance because there are only
+finitely many of them, as happens when they are all nondegenerate. Then there is $`\delta > 0` such
+that every $`C^2` Floer trajectory $`u` with $`1`-periodic loops in {lean}`K` and uniformly tame
+almost complex structures which is not stationary, that is, $`u(s, t) \ne u(0, t)` for some $`s` and
+$`t`, has energy at least $`\delta`. -/
 theorem exists_pos_forall_ofReal_le_lintegral_floerEnergyDensity
     (hH : ContDiff ℝ 1 (uncurry H)) (hHper : Periodic H 1) (hK : IsCompact K)
     (hfin : (ω.hamiltonianAction H '' {x : ℝ → V | Periodic x 1 ∧
@@ -199,13 +206,14 @@ theorem exists_pos_forall_ofReal_le_lintegral_floerEnergyDensity
   exact ENNReal.ofReal_le_ofReal
     (hδ _ (Or.inl ⟨(A x₀, A x₁), ⟨⟨mem_image_of_mem A hx₀, mem_image_of_mem A hx₁⟩, hlt⟩, rfl⟩))
 
-/-- **The ends of a nonstationary Lipschitz Floer trajectory.** Let `H` be a `C¹` Hamiltonian,
-`1`-periodic in time, and `K` a compact set such that the `1`-periodic orbits of its Hamiltonian
-vector field with values in `K` have only finitely many actions. Let `u` be an `L`-Lipschitz `C²`
-Floer trajectory with `1`-periodic loops in `K` and uniformly tame almost complex structures which
-is not stationary. Then the actions of the loops of `u` tend to actions `a₀ < a₁` of orbits in `K`
-as `s → -∞` and `s → ∞`. No energy bound is needed: the actions of the loops are bounded
-(`TauCeti.SymplecticForm.exists_forall_abs_hamiltonianAction_le`) and increase along the
+/-- *The ends of a nonstationary Lipschitz Floer trajectory.* Let {lean}`H` be a $`C^1` Hamiltonian,
+$`1`-periodic in time, and {lean}`K` a compact set such that the $`1`-periodic orbits of its
+Hamiltonian vector field with values in {lean}`K` have only finitely many actions. Let {lean}`u` be
+an {lean}`L`-Lipschitz $`C^2` Floer trajectory with $`1`-periodic loops in {lean}`K` and uniformly
+tame almost complex structures which is not stationary. Then the actions of the loops of {lean}`u`
+tend to actions $`a_0 < a_1` of orbits in {lean}`K` as $`s \to -\infty` and $`s \to \infty`. No
+energy bound is needed: the actions of the loops are bounded
+({name}`TauCeti.SymplecticForm.exists_forall_abs_hamiltonianAction_le`) and increase along the
 trajectory, so its energy is finite. -/
 theorem exists_lt_tendsto_hamiltonianAction_of_floer (hH : ContDiff ℝ 1 (uncurry H))
     (hHper : Periodic H 1) (hK : IsCompact K)
@@ -251,9 +259,10 @@ theorem exists_lt_tendsto_hamiltonianAction_of_floer (hH : ContDiff ℝ 1 (uncur
   refine ⟨_, mem_image_of_mem _ hx₀, _, mem_image_of_mem _ hx₁, ?_, hbot, htop⟩
   rcases hle with hle | hle <;> linarith
 
-/-- **Every action between the two ends is attained.** For a continuous Hamiltonian `H` and a `C¹`
-map `u` whose loop actions `A_H(u(s, ·))` tend to `a₀` as `s → -∞` and to `a₁` as `s → ∞`, every
-value `b ∈ (a₀, a₁)` is the action `A_H(u(σ, ·))` of some loop. -/
+/-- *Every action between the two ends is attained.* For a continuous Hamiltonian {lean}`H` and a
+$`C^1` map {lean}`u` whose loop actions $`A_H(u(s, \cdot))` tend to {lean}`a₀` as $`s \to -\infty`
+and to {lean}`a₁` as $`s \to \infty`, every value $`b \in (a_0, a_1)` is the action
+$`A_H(u(\sigma, \cdot))` of some loop. -/
 theorem exists_hamiltonianAction_slice_eq_of_tendsto (hH : Continuous (uncurry H))
     (hu : ContDiff ℝ 1 u) {a₀ a₁ b : ℝ}
     (hbot : Tendsto (fun s ↦ ω.hamiltonianAction H (fun t ↦ u (s, t))) atBot (𝓝 a₀))

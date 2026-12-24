@@ -9,52 +9,61 @@ public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Flow
 public import TauCeti.Geometry.Symplectic.Flux
 public import TauCeti.Geometry.Symplectic.Hamiltonian.SymplecticVectorField
 import TauCeti.Geometry.Manifold.DifferentialForm.Flow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flux of the flow of a symplectic vector field
 
-Let `σ` be a two-form on a boundaryless finite-dimensional manifold `M` and let `X` be a complete
-smooth vector field whose contraction `ι_X σ` is closed, a symplectic vector field
-(`TauCeti.SmoothTwoForm.symplecticVectorFields`). Running the flow `ψ` of `X` along a smooth time
-function `A : ℝ → ℝ` with `A 0 = 0` gives the diffeotopy `φ_t = ψ_(A t)`, `t ∈ [0, 1]`
-(`TauCeti.globalFlowDiffeotopyAlong`); for `A t = a t` it runs the flow for a duration `a`
-(`TauCeti.globalFlowDiffeotopy`). This file computes its flux.
+Let $`\sigma` be a two-form on a boundaryless finite-dimensional manifold $`M` and let $`X` be a
+complete smooth vector field whose contraction $`\iota_X \sigma` is closed, a symplectic vector
+field ({name}`TauCeti.SmoothTwoForm.symplecticVectorFields`). Running the flow $`\psi` of $`X` along
+a smooth time function $`A : \mathbb{R} \to \mathbb{R}` with $`A(0) = 0` gives the diffeotopy
+$`\varphi_t = \psi_{A t}`, $`t \in [0, 1]` ({name}`TauCeti.globalFlowDiffeotopyAlong`); for
+$`A(t) = a t` it runs the flow for a duration $`a` ({name}`TauCeti.globalFlowDiffeotopy`). This file
+computes its flux.
 
-The motion `(x, t) ↦ ψ_(A t) x` has velocity `A'(t) X`
-(`TauCeti.Diffeotopy.mfderiv_cylinderMap_globalFlowDiffeotopyAlong_time`), so the flux form
-`∫₀¹ φ_t^* (ι_(A'(t) X) σ) dt` is the integral of the pullbacks `ψ_(A t)^* (A'(t) ι_X σ)`. The
-one-form `ι_X σ` is invariant under the flow of `X`: it is closed by assumption, and its
-contraction `σ(X, X)` with `X` vanishes, so Cartan's formula gives `L_X (ι_X σ) = 0`. Hence the
-flux form is exactly `(A 1 - A 0) ι_X σ = A 1 ι_X σ`
-(`TauCeti.Diffeotopy.fluxForm_globalFlowDiffeotopyAlong`), and `a ι_X σ` for the duration `a`
-(`TauCeti.Diffeotopy.fluxForm_globalFlowDiffeotopy`). No closedness or nondegeneracy of `σ` is
-needed for this, and `M` need not be compact.
+The motion $`(x, t) \mapsto \psi_{A t} x` has velocity $`A'(t) X`
+({name}`TauCeti.Diffeotopy.mfderiv_cylinderMap_globalFlowDiffeotopyAlong_time`), so the flux form
+$`\int_0^1 \varphi_t^* (\iota_{A'(t) X} \sigma) \, dt` is the integral of the pullbacks
+$`\psi_{A t}^* (A'(t) \iota_X \sigma)`. The one-form $`\iota_X \sigma` is invariant under the flow
+of $`X`: it is closed by assumption, and its contraction $`\sigma(X, X)` with $`X` vanishes, so
+Cartan's formula gives $`L_X (\iota_X \sigma) = 0`. Hence the flux form is exactly
+$`(A 1 - A 0) \iota_X \sigma = A 1 \iota_X \sigma`
+({forward}`TauCeti.Diffeotopy.fluxForm_globalFlowDiffeotopyAlong`), and $`a \iota_X \sigma` for the
+duration $`a` ({forward}`TauCeti.Diffeotopy.fluxForm_globalFlowDiffeotopy`). No closedness or
+nondegeneracy of $`\sigma` is needed for this, and $`M` need not be compact.
 
-For a closed `σ` the same Cartan argument shows that the flow preserves `σ`, so every map of the
-diffeotopy preserves `σ`
-(`TauCeti.Diffeotopy.timeSlice_globalFlowDiffeotopyAlong_mem_diffeomorphStabilizer`), and the
-flux is the class `A 1 [ι_X σ]` (`TauCeti.Diffeotopy.flux_globalFlowDiffeotopyAlong`).
+For a closed $`\sigma` the same Cartan argument shows that the flow preserves $`\sigma`, so every
+map of the diffeotopy preserves $`\sigma`
+({forward}`TauCeti.Diffeotopy.timeSlice_globalFlowDiffeotopyAlong_mem_diffeomorphStabilizer`), and
+the flux is the class $`A 1 [\iota_X \sigma]`
+({forward}`TauCeti.Diffeotopy.flux_globalFlowDiffeotopyAlong`).
 
-On a compact manifold every smooth vector field is complete. If moreover `σ` is closed and
-nondegenerate, every closed one-form `α` is the contraction of the symplectic vector field
-`(σ♭)⁻¹ α`, so every class in `H¹_dR(M)` is the flux of a diffeotopy all of whose maps preserve
-`σ`, namely of the time-one flow of such a field (`TauCeti.Diffeotopy.exists_flux_eq`).
+On a compact manifold every smooth vector field is complete. If moreover $`\sigma` is closed and
+nondegenerate, every closed one-form $`\alpha` is the contraction of the symplectic vector field
+$`(\sigma^\flat)^{-1} \alpha`, so every class in $`H^1_{dR}(M)` is the flux of a diffeotopy all of
+whose maps preserve $`\sigma`, namely of the time-one flow of such a field
+({forward}`TauCeti.Diffeotopy.exists_flux_eq`).
 
 ## Main results
 
-* `TauCeti.Diffeotopy.fluxForm_globalFlowDiffeotopyAlong`: the flux form of the flow of a
-  symplectic vector field `X` along a time function `A` is `A 1 ι_X σ`;
-  `TauCeti.Diffeotopy.fluxForm_globalFlowDiffeotopy`: for duration `a` it is `a ι_X σ`.
-* `TauCeti.Diffeotopy.timeSlice_globalFlowDiffeotopyAlong_mem_diffeomorphStabilizer`: for closed
-  `σ`, every map of that diffeotopy preserves `σ`.
-* `TauCeti.Diffeotopy.flux_globalFlowDiffeotopyAlong`: its flux is `A 1 [ι_X σ]`;
-  `TauCeti.Diffeotopy.flux_globalFlowDiffeotopy`: for duration `a` it is `a [ι_X σ]`.
-* `TauCeti.Diffeotopy.exists_flux_eq`: on a compact manifold with a closed nondegenerate
-  two-form, every class in `H¹_dR(M)` is the flux of a symplectic isotopy.
+* {forward}`TauCeti.Diffeotopy.fluxForm_globalFlowDiffeotopyAlong`: the flux form of the flow of a
+  symplectic vector field $`X` along a time function $`A` is $`A 1 \iota_X \sigma`;
+  {forward}`TauCeti.Diffeotopy.fluxForm_globalFlowDiffeotopy`: for duration $`a` it is
+  $`a \iota_X \sigma`.
+* {forward}`TauCeti.Diffeotopy.timeSlice_globalFlowDiffeotopyAlong_mem_diffeomorphStabilizer`: for
+  closed $`\sigma`, every map of that diffeotopy preserves $`\sigma`.
+* {forward}`TauCeti.Diffeotopy.flux_globalFlowDiffeotopyAlong`: its flux is $`A 1 [\iota_X \sigma]`;
+  {forward}`TauCeti.Diffeotopy.flux_globalFlowDiffeotopy`: for duration $`a` it is
+  $`a [\iota_X \sigma]`.
+* {forward}`TauCeti.Diffeotopy.exists_flux_eq`: on a compact manifold with a closed nondegenerate
+  two-form, every class in $`H^1_{dR}(M)` is the flux of a symplectic isotopy.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 10.2 (the flux homomorphism, and the flux of the flow of a
   symplectic vector field).
 -/
@@ -76,9 +85,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 /-! ### The flux form -/
 
-/-- The integrand of the flux form of the flow of a symplectic vector field `X`, at time `s` of the
-flow: `σ(a X, dψ_s ·)` at `ψ_s x` is `a ι_X σ` at `x`, because the flow preserves the closed form
-`ι_X σ`, whose contraction `σ(X, X)` with `X` vanishes. -/
+/-- The integrand of the flux form of the flow of a symplectic vector field {lean}`X`, at time
+{lean}`s` of the flow: $`\sigma(a X, d\psi_s \cdot)` at $`\psi_s x` is $`a \iota_X \sigma` at
+{lean}`x`, because the flow preserves the closed form $`\iota_X \sigma`, whose contraction
+$`\sigma(X, X)` with {lean}`X` vanishes. -/
 theorem apply_vecCons_smul_mfderiv_flowOf {σ : SmoothTwoForm I M}
     (hX : X ∈ σ.symplecticVectorFields) (hc : IsCompleteVectorField X) (a s : ℝ) (x : M)
     (v : Fin 1 → TangentSpace I x) :
@@ -94,11 +104,11 @@ theorem apply_vecCons_smul_mfderiv_flowOf {σ : SmoothTwoForm I M}
   refine ((σ.val _).vecCons_smul _ a _).trans (congrArg (a • ·) ?_)
   rw [← hinv, mpullback_apply, SmoothTwoForm.coe_interiorₗ, RoughForm.interior_apply]
 
-/-- **The flux form of a symplectic flow along a time function.** Let `X` be a complete smooth
-vector field whose contraction `ι_X σ` with a two-form `σ` is closed. The diffeotopy which runs the
-flow of `X` along a smooth time function `A` with `A 0 = 0` has flux form `A 1 ι_X σ`: the flux
-form only sees the total time `A 1` of the flow. Neither closedness nor nondegeneracy of `σ` is
-needed. -/
+/-- *The flux form of a symplectic flow along a time function.* Let {lean}`X` be a complete smooth
+vector field whose contraction $`\iota_X \sigma` with a two-form {lean}`σ` is closed. The diffeotopy
+which runs the flow of {lean}`X` along a smooth time function {lean}`A` with {lean}`A 0 = 0` has
+flux form $`A 1 \iota_X \sigma`: the flux form only sees the total time {lean}`A 1` of the flow.
+Neither closedness nor nondegeneracy of {lean}`σ` is needed. -/
 theorem fluxForm_globalFlowDiffeotopyAlong {σ : SmoothTwoForm I M}
     (hX : X ∈ σ.symplecticVectorFields) (hc : IsCompleteVectorField X) (A : ℝ → ℝ)
     (hA : ContDiff ℝ ∞ A) (hA₀ : A 0 = 0) :
@@ -126,9 +136,10 @@ theorem fluxForm_globalFlowDiffeotopyAlong {σ : SmoothTwoForm I M}
       hA₀, sub_zero, hc']
     exact (congrFun (Submodule.coe_smul (A 1) (σ.interiorₗ X)) x).symm
 
-/-- **The flux form of a symplectic flow.** Let `X` be a complete smooth vector field whose
-contraction `ι_X σ` with a two-form `σ` is closed. The diffeotopy which runs the flow of `X` for
-duration `a` has flux form `a ι_X σ`. Neither closedness nor nondegeneracy of `σ` is needed. -/
+/-- *The flux form of a symplectic flow.* Let {lean}`X` be a complete smooth vector field whose
+contraction $`\iota_X \sigma` with a two-form {lean}`σ` is closed. The diffeotopy which runs the
+flow of {lean}`X` for duration {lean}`a` has flux form $`a \iota_X \sigma`. Neither closedness nor
+nondegeneracy of {lean}`σ` is needed. -/
 theorem fluxForm_globalFlowDiffeotopy {σ : SmoothTwoForm I M}
     (hX : X ∈ σ.symplecticVectorFields) (hc : IsCompleteVectorField X) (a : ℝ) :
     (globalFlowDiffeotopy le_top X.contMDiff hc a).fluxForm σ = a • σ.interiorₗ X := by
@@ -137,9 +148,10 @@ theorem fluxForm_globalFlowDiffeotopy {σ : SmoothTwoForm I M}
 
 /-! ### The flux -/
 
-/-- **Symplectic flows are symplectic isotopies.** For a closed two-form `σ` and a complete smooth
-vector field `X` with closed contraction `ι_X σ`, every map of the diffeotopy which runs the flow
-of `X` along a smooth time function `A` with `A 0 = 0` preserves `σ`. -/
+/-- *Symplectic flows are symplectic isotopies.* For a closed two-form {lean}`σ` and a complete
+smooth vector field {lean}`X` with closed contraction $`\iota_X \sigma`, every map of the diffeotopy
+which runs the flow of {lean}`X` along a smooth time function {lean}`A` with {lean}`A 0 = 0`
+preserves {lean}`σ`. -/
 theorem timeSlice_globalFlowDiffeotopyAlong_mem_diffeomorphStabilizer {σ : SmoothTwoForm I M}
     (hσ : σ.IsClosed) (hX : X ∈ σ.symplecticVectorFields) (hc : IsCompleteVectorField X)
     (A : ℝ → ℝ) (hA : ContDiff ℝ ∞ A) (hA₀ : A 0 = 0) (t : unitInterval) :
@@ -150,9 +162,9 @@ theorem timeSlice_globalFlowDiffeotopyAlong_mem_diffeomorphStabilizer {σ : Smoo
     (X.contMDiff.of_le (by simp)) hσ (SmoothTwoForm.mem_symplecticVectorFields_iff.1 hX)
     (hc.mem_flowDomain _ x)
 
-/-- **Symplectic flows are symplectic isotopies.** For a closed two-form `σ` and a complete smooth
-vector field `X` with closed contraction `ι_X σ`, every map of the diffeotopy which runs the flow
-of `X` for duration `a` preserves `σ`. -/
+/-- *Symplectic flows are symplectic isotopies.* For a closed two-form {lean}`σ` and a complete
+smooth vector field {lean}`X` with closed contraction $`\iota_X \sigma`, every map of the diffeotopy
+which runs the flow of {lean}`X` for duration {lean}`a` preserves {lean}`σ`. -/
 theorem timeSlice_globalFlowDiffeotopy_mem_diffeomorphStabilizer {σ : SmoothTwoForm I M}
     (hσ : σ.IsClosed) (hX : X ∈ σ.symplecticVectorFields) (hc : IsCompleteVectorField X)
     (a : ℝ) (t : unitInterval) :
@@ -161,9 +173,9 @@ theorem timeSlice_globalFlowDiffeotopy_mem_diffeomorphStabilizer {σ : SmoothTwo
   rw [globalFlowDiffeotopy_eq_globalFlowDiffeotopyAlong]
   exact timeSlice_globalFlowDiffeotopyAlong_mem_diffeomorphStabilizer hσ hX hc _ _ _ t
 
-/-- **The flux of a symplectic flow along a time function.** For a closed two-form `σ` and a
-complete symplectic vector field `X`, the diffeotopy which runs the flow of `X` along a smooth time
-function `A` with `A 0 = 0` has flux `A 1 [ι_X σ]`. -/
+/-- *The flux of a symplectic flow along a time function.* For a closed two-form {lean}`σ` and a
+complete symplectic vector field {lean}`X`, the diffeotopy which runs the flow of {lean}`X` along a
+smooth time function {lean}`A` with {lean}`A 0 = 0` has flux $`A 1 [\iota_X \sigma]`. -/
 theorem flux_globalFlowDiffeotopyAlong (σ : closedForms I M 2)
     (hX : X ∈ SmoothTwoForm.symplecticVectorFields σ.val) (hc : IsCompleteVectorField X) (A : ℝ → ℝ)
     (hA : ContDiff ℝ ∞ A) (hA₀ : A 0 = 0)
@@ -175,8 +187,9 @@ theorem flux_globalFlowDiffeotopyAlong (σ : closedForms I M 2)
   congr 1
   exact Subtype.ext (fluxForm_globalFlowDiffeotopyAlong hX hc A hA hA₀)
 
-/-- **The flux of a symplectic flow.** For a closed two-form `σ` and a complete symplectic vector
-field `X`, the diffeotopy which runs the flow of `X` for duration `a` has flux `a [ι_X σ]`. -/
+/-- *The flux of a symplectic flow.* For a closed two-form {lean}`σ` and a complete symplectic
+vector field {lean}`X`, the diffeotopy which runs the flow of {lean}`X` for duration {lean}`a` has
+flux $`a [\iota_X \sigma]`. -/
 theorem flux_globalFlowDiffeotopy (σ : closedForms I M 2)
     (hX : X ∈ SmoothTwoForm.symplecticVectorFields σ.val) (hc : IsCompleteVectorField X) (a : ℝ)
     (hΦ : (globalFlowDiffeotopy le_top X.contMDiff hc a).final ∈
@@ -187,10 +200,10 @@ theorem flux_globalFlowDiffeotopy (σ : closedForms I M 2)
   congr 1
   exact Subtype.ext (fluxForm_globalFlowDiffeotopy hX hc a)
 
-/-- **Every first de Rham class is a flux.** On a compact manifold with a closed nondegenerate
-two-form `σ`, every class in `H¹_dR(M)` is the flux of a diffeotopy all of whose maps preserve
-`σ`: the time-one flow of the symplectic vector field `(σ♭)⁻¹ α`, for a closed representative
-`α` of the class. -/
+/-- *Every first de Rham class is a flux.* On a compact manifold with a closed nondegenerate
+two-form {lean}`σ`, every class in $`H^1_{dR}(M)` is the flux of a diffeotopy all of whose maps
+preserve {lean}`σ`: the time-one flow of the symplectic vector field $`(\sigma^\flat)^{-1} \alpha`,
+for a closed representative $`\alpha` of the class. -/
 theorem exists_flux_eq [CompactSpace M] (σ : closedForms I M 2)
     (hσ : SmoothTwoForm.IsNondegenerate σ.val) (c : deRhamCohomology I M 1) :
     ∃ (Φ : Diffeotopy I ∞ M) (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer σ.val),

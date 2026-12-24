@@ -11,75 +11,82 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Collision
 import TauCeti.Geometry.Symplectic.Hamiltonian.Complete
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
 import TauCeti.Geometry.Symplectic.Manifold.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kepler collision domain
 
-A particle of mass `m > 0` in a finite-dimensional inner product space `V`, moving in the
-attractive Kepler potential `U(r) = -κ / r`, `κ > 0`, has the energy
-`H(q, p) = ‖p‖² / (2m) - κ / ‖q‖` on the punctured phase space `q ≠ 0`
-(`TauCeti.puncturedPhaseSpace`). This file determines which motions are defined for all time:
+A particle of mass $`m > 0` in a finite-dimensional inner product space $`V`, moving in the
+attractive Kepler potential $`U(r) = -\kappa / r`, $`\kappa > 0`, has the energy
+$`H(q, p) = \|p\|^2 / (2m) - \kappa / \|q\|` on the punctured phase space $`q \ne 0`
+({name}`TauCeti.puncturedPhaseSpace`). This file determines which motions are defined for all time:
 exactly those with nonzero angular momentum. The squared angular momentum is
-`ℓ² = ‖q‖² ‖p‖² - ⟪q, p⟫²`, the squared length of the bivector `q ∧ p`; in the plane it is the
-square of `L = q₁p₂ - q₂p₁` (`TauCeti.sq_angularMomentum`).
+$`\ell^2 = \|q\|^2 \|p\|^2 - \langle q, p \rangle^2`, the squared length of the bivector
+$`q \land p`; in the plane it is the square of $`L = q_1p_2 - q_2p_1`
+({name}`TauCeti.sq_angularMomentum`).
 
-* **Radial motions are not global.** A motion with `ℓ = 0` cannot be defined for all time while
-  avoiding the collision set, by the result for attractive central potentials
-  (`TauCeti.sq_sub_inner_sq_ne_zero_of_hasDerivAt`). So it leaves the punctured phase space in
+* *Radial motions are not global.* A motion with $`\mathcal{l} = 0` cannot be defined for all time
+  while avoiding the collision set, by the result for attractive central potentials
+  ({name}`TauCeti.sq_sub_inner_sq_ne_zero_of_hasDerivAt`). So it leaves the punctured phase space in
   finite time: its maximal interval of existence is bounded above or below.
-* **Nonradial Kepler motions never collide.** For `ℓ ≠ 0`, the perihelion bound
-  `ℓ² ≤ ‖q‖ (m κ + ‖A‖)` (`TauCeti.sq_sub_inner_sq_le_norm_fst_mul_add_norm_rungeLenz`), for the
-  Runge–Lenz vector `A`, keeps `‖q‖` away from zero, since `ℓ²` and
-  `‖A‖² = (m κ)² + 2 m H ℓ²` are conserved (`TauCeti.norm_rungeLenz_eq_of_hasDerivAt_kepler`,
-  `TauCeti.sq_sub_inner_sq_div_le_norm_fst_of_hasDerivAt_kepler`). Energy conservation then
-  bounds the momentum, so the position moves at bounded speed, and over every bounded time
-  interval the motion stays in a compact subset of the punctured phase space. By the escape lemma
-  for maximal integral curves (`maximalIntegralCurveInterval_eq_univ_of_forall_isCompact_mapsTo`)
-  the motion is defined for all time. This holds at every energy, including the unbounded
-  parabolic and hyperbolic motions with `H ≥ 0`. So through every noncollision state with
-  `ℓ ≠ 0` passes a global solution of Hamilton's equations in `V × V`
-  (`TauCeti.exists_hasDerivAt_kepler_of_sq_sub_inner_sq_ne_zero`).
+* *Nonradial Kepler motions never collide.* For $`\mathcal{l} \ne 0`, the perihelion bound
+  $`\mathcal{l}^2 \le \|q\| (m \kappa + \|A\|)`
+  ({name}`TauCeti.sq_sub_inner_sq_le_norm_fst_mul_add_norm_rungeLenz`), for the Runge–Lenz vector
+  $`A`, keeps $`\|q\|` away from zero, since $`\mathcal{l}^2` and
+  $`\|A\|^2 = (m \kappa)^2 + 2 m H \mathcal{l}^2` are conserved
+  ({name}`TauCeti.norm_rungeLenz_eq_of_hasDerivAt_kepler`,
+  {name}`TauCeti.sq_sub_inner_sq_div_le_norm_fst_of_hasDerivAt_kepler`). Energy conservation then
+  bounds the momentum, so the position moves at bounded speed, and over every bounded time interval
+  the motion stays in a compact subset of the punctured phase space. By the escape lemma for maximal
+  integral curves ({name}`maximalIntegralCurveInterval_eq_univ_of_forall_isCompact_mapsTo`) the
+  motion is defined for all time. This holds at every energy, including the unbounded parabolic and
+  hyperbolic motions with $`H \ge 0`. So through every noncollision state with $`\mathcal{l} \ne 0`
+  passes a global solution of Hamilton's equations in $`V \times V`
+  ({forward}`TauCeti.exists_hasDerivAt_kepler_of_sq_sub_inner_sq_ne_zero`).
 
-Together these identify the **collision domain**: the maximal integral curve of the Kepler
-Hamiltonian vector field on the punctured phase space through a state is defined for all time
-exactly when its angular momentum is nonzero
-(`TauCeti.maximalIntegralCurveInterval_hamiltonianVectorField_kepler_eq_univ_iff`, and
-`TauCeti.maximalIntegralCurveInterval_hamiltonianVectorField_kepler_eq_univ_iff_angularMomentum`
-in the plane). In particular, as soon as `V` is nontrivial, the Kepler flow on the punctured phase
-space is not complete
-(`TauCeti.not_isCompleteVectorField_hamiltonianVectorField_kepler`), unlike its restriction to
-the bound phase space
-(`TauCeti.isCompleteVectorField_hamiltonianVectorField_keplerBoundPhaseSpace`).
+Together these identify the *collision domain*: the maximal integral curve of the Kepler Hamiltonian
+vector field on the punctured phase space through a state is defined for all time exactly when its
+angular momentum is nonzero
+({forward}`TauCeti.maximalIntegralCurveInterval_hamiltonianVectorField_kepler_eq_univ_iff`, and
+{forward}`TauCeti.maximalIntegralCurveInterval_hamiltonianVectorField_kepler_eq_univ_iff_angularMomentum`
+in the plane). In particular, as soon as $`V` is nontrivial, the Kepler flow on the punctured phase
+space is not complete ({forward}`TauCeti.not_isCompleteVectorField_hamiltonianVectorField_kepler`),
+unlike its restriction to the bound phase space
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Kepler.Torus")}`TauCeti.isCompleteVectorField_hamiltonianVectorField_keplerBoundPhaseSpace`).
 
-**Bound radial motions collide in the future.** A Kepler motion with zero angular momentum and
-negative energy `E` stays in the ball `‖q‖ ≤ κ / (-E)`, where the attraction `κ / ‖q‖²` is at
-least `E² / κ`. So its radial momentum decreases at a definite rate and eventually becomes
-negative, after which the motion cannot avoid collision
-(`TauCeti.snd_nonneg_of_forall_hasDerivAt_hamiltonianVectorField_effectivePotential`). Hence a
+*Bound radial motions collide in the future.* A Kepler motion with zero angular momentum and
+negative energy $`E` stays in the ball $`\|q\| \le \kappa / (-E)`, where the attraction
+$`\kappa / \|q\|^2` is at least $`E^2 / \kappa`. So its radial momentum decreases at a definite rate
+and eventually becomes negative, after which the motion cannot avoid collision
+({name}`TauCeti.snd_nonneg_of_forall_hasDerivAt_hamiltonianVectorField_effectivePotential`). Hence a
 Kepler motion with zero angular momentum that avoids collision at all later times has nonnegative
-energy (`TauCeti.centralForceHamiltonian_kepler_nonneg_of_forall_hasDerivAt`, and its reduced form
-`TauCeti.centralForceHamiltonian_effectivePotential_kepler_nonneg_of_forall_hasDerivAt`).
+energy ({forward}`TauCeti.centralForceHamiltonian_kepler_nonneg_of_forall_hasDerivAt`, and its
+reduced form
+{forward}`TauCeti.centralForceHamiltonian_effectivePotential_kepler_nonneg_of_forall_hasDerivAt`).
 
-**Radial motions reach the collision set in finite time.** A Kepler motion with zero angular
-momentum moves on a fixed ray through the origin (`TauCeti.sameRay_fst_of_hasDerivAt`), and its
-maximal interval of existence is bounded above or below. At a finite end the position tends to
-the collision point `0` (`TauCeti.tendsto_fst_maximalIntegralCurve_kepler_nhdsLT`,
-`TauCeti.tendsto_fst_maximalIntegralCurve_kepler_nhdsGT`), so the motion reaches the collision set
-forwards or backwards in time (`TauCeti.exists_tendsto_fst_maximalIntegralCurve_kepler`). Indeed
-its radial momentum decreases, so its distance to the origin first increases and then decreases,
-and stays bounded over the finite time interval. If the distance did not tend to `0`, it would
-stay in a band `[δ, R]` with `δ > 0` near the end, where energy conservation bounds the momentum;
-the motion would then stay in a compact subset of the punctured phase space, which the escape
-lemma `eventually_notMem_nhdsLT_maximalIntegralCurve` rules out at a finite end. The backward
+*Radial motions reach the collision set in finite time.* A Kepler motion with zero angular momentum
+moves on a fixed ray through the origin ({name}`TauCeti.sameRay_fst_of_hasDerivAt`), and its maximal
+interval of existence is bounded above or below. At a finite end the position tends to the collision
+point $`0` ({forward}`TauCeti.tendsto_fst_maximalIntegralCurve_kepler_nhdsLT`,
+{forward}`TauCeti.tendsto_fst_maximalIntegralCurve_kepler_nhdsGT`), so the motion reaches the
+collision set forwards or backwards in time
+({forward}`TauCeti.exists_tendsto_fst_maximalIntegralCurve_kepler`). Indeed its radial momentum
+decreases, so its distance to the origin first increases and then decreases, and stays bounded over
+the finite time interval. If the distance did not tend to $`0`, it would stay in a band
+$`[\delta, R]` with $`\delta > 0` near the end, where energy conservation bounds the momentum; the
+motion would then stay in a compact subset of the punctured phase space, which the escape lemma
+{name}`eventually_notMem_nhdsLT_maximalIntegralCurve` rules out at a finite end. The backward
 statement follows by reversing time. A motion of negative energy collides in both directions of
 time: its maximal interval of existence is bounded
-(`TauCeti.bddAbove_and_bddBelow_maximalIntegralCurveInterval_kepler`).
+({forward}`TauCeti.bddAbove_and_bddBelow_maximalIntegralCurveInterval_kepler`).
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 8.
-* H. Goldstein, C. Poole, J. Safko, *Classical Mechanics*, 3rd ed., Addison-Wesley, 2002,
+* H. Goldstein, C. Poole, J. Safko, _Classical Mechanics_, 3rd ed., Addison-Wesley, 2002,
   Sections 3.7 and 3.9.
 -/
 
@@ -111,7 +118,7 @@ private theorem isNondegenerate_puncturedPhaseSpace :
       (stdSymplecticForm (V := V)).constSmooth) :=
   (SymplecticForm.isNondegenerate_constSmooth _).mpullback_subtype_val _
 
-/-- The Kepler Hamiltonian vector field on the punctured phase space is `C¹`. -/
+/-- The Kepler Hamiltonian vector field on the punctured phase space is $`C^1`. -/
 private theorem contMDiff_hamiltonianVectorField_kepler :
     ContMDiff 𝓘(ℝ, V × V) 𝓘(ℝ, V × V).tangent 1
       (fun y ↦ (⟨y, SmoothTwoForm.hamiltonianVectorField
@@ -123,9 +130,10 @@ private theorem contMDiff_hamiltonianVectorField_kepler :
     contMDiff_centralForceHamiltonian_kepler_comp_subtypeVal
 
 omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] in
-/-- **Energy bounds the Kepler momentum away from the collision set.** For `m > 0` and `κ ≥ 0`,
-a state at distance at least `r₀ > 0` from the origin has momentum `‖p‖ ≤ √(2m (E + κ / r₀))`,
-where `E = ‖p‖² / (2m) - κ / ‖q‖` is its energy. -/
+/-- *Energy bounds the Kepler momentum away from the collision set.* For $`m > 0` and
+$`\kappa \ge 0`, a state at distance at least $`r_0 > 0` from the origin has momentum
+$`\|p\| \le \sqrt{2m (E + \kappa / r_0)}`, where $`E = \|p\|^2 / (2m) - \kappa / \|q\|` is its
+energy. -/
 private theorem norm_snd_le_sqrt_kepler (hm : 0 < m) (hκ : 0 ≤ κ) {r₀ : ℝ} (hr₀ : 0 < r₀)
     {y : V × V} (hy : r₀ ≤ ‖y.1‖) :
     ‖y.2‖ ≤ √(2 * m * (centralForceHamiltonian m (fun r ↦ -κ / r) y + κ / r₀)) := by
@@ -138,12 +146,12 @@ private theorem norm_snd_le_sqrt_kepler (hm : 0 < m) (hκ : 0 ≤ κ) {r₀ : �
   rw [hp2]
   gcongr
 
-/-- **Nonradial Kepler motions stay away from the collision set with bounded momentum.** Let `η`
-be an integral curve of the Kepler Hamiltonian vector field on a preconnected set `J` of times
-containing `0`, avoiding the collision set, with nonzero angular momentum at time `0`. Then on `J`
-the distance `‖q‖` to the origin is bounded below by a positive constant `r₀`, by the perihelion
-bound `TauCeti.sq_sub_inner_sq_div_le_norm_fst_of_hasDerivAt_kepler`, and the momentum `‖p‖` is
-bounded, by energy conservation. -/
+/-- *Nonradial Kepler motions stay away from the collision set with bounded momentum.* Let {lean}`η`
+be an integral curve of the Kepler Hamiltonian vector field on a preconnected set {lean}`J` of times
+containing $`0`, avoiding the collision set, with nonzero angular momentum at time $`0`. Then on
+{lean}`J` the distance $`\|q\|` to the origin is bounded below by a positive constant $`r_0`, by the
+perihelion bound {name}`TauCeti.sq_sub_inner_sq_div_le_norm_fst_of_hasDerivAt_kepler`, and the
+momentum $`\|p\|` is bounded, by energy conservation. -/
 private theorem exists_pos_forall_le_norm_fst_and_norm_snd_le_kepler (hm : 0 < m) (hκ : 0 < κ)
     {J : Set ℝ} (hJ : IsPreconnected J) (h0 : (0 : ℝ) ∈ J) {η : ℝ → V × V}
     (hη : ∀ t ∈ J, HasDerivAt η ((stdSymplecticForm (V := V)).hamiltonianVectorField
@@ -166,9 +174,9 @@ private theorem exists_pos_forall_le_norm_fst_and_norm_snd_le_kepler (hm : 0 < m
   rw [← hH]
   exact norm_snd_le_sqrt_kepler hm hκ.le hr₀ (hr t ht)
 
-/-- **Nonradial Kepler motions stay in compact sets off the collision set.** Under the hypotheses
-of `exists_pos_forall_le_norm_fst_and_norm_snd_le_kepler`, over each bounded time interval
-`[-T, T]` the curve stays in a compact set off the collision set, since its position moves at
+/-- *Nonradial Kepler motions stay in compact sets off the collision set.* Under the hypotheses
+of {name}`exists_pos_forall_le_norm_fst_and_norm_snd_le_kepler`, over each bounded time interval
+$`[-T, T]` the curve stays in a compact set off the collision set, since its position moves at
 bounded speed. -/
 private theorem exists_isCompact_forall_mem_of_hasDerivAt_kepler (hm : 0 < m) (hκ : 0 < κ)
     {J : Set ℝ} (hJ : IsPreconnected J) (h0 : (0 : ℝ) ∈ J) {η : ℝ → V × V}
@@ -207,7 +215,7 @@ private theorem exists_isCompact_forall_mem_of_hasDerivAt_kepler (hm : 0 < m) (h
       exact hmv.trans (mul_le_mul_of_nonneg_left htT hP)
 
 /-- Along the maximal integral curve of the Kepler Hamiltonian vector field on the punctured phase
-space, positions and momenta solve Hamilton's equations in `V × V`. -/
+space, positions and momenta solve Hamilton's equations in $`V \times V`. -/
 private theorem hasDerivAt_coe_maximalIntegralCurve_kepler (x : puncturedPhaseSpace V) {t : ℝ}
     (ht : t ∈ maximalIntegralCurveInterval (SmoothTwoForm.hamiltonianVectorField
       (SmoothForm.mpullback (Subtype.val : puncturedPhaseSpace V → V × V) contMDiff_subtypeVal
@@ -235,7 +243,7 @@ private theorem hasDerivAt_coe_maximalIntegralCurve_kepler (x : puncturedPhaseSp
   exact h
 
 /-- The maximal integral curve of the Kepler Hamiltonian vector field on the punctured phase space
-avoids the collision set `q = 0`. -/
+avoids the collision set $`q = 0`. -/
 private theorem fst_maximalIntegralCurve_kepler_ne_zero (x : puncturedPhaseSpace V) (t : ℝ) :
     ((maximalIntegralCurve (SmoothTwoForm.hamiltonianVectorField
       (SmoothForm.mpullback (Subtype.val : puncturedPhaseSpace V → V × V) contMDiff_subtypeVal
@@ -245,7 +253,7 @@ private theorem fst_maximalIntegralCurve_kepler_ne_zero (x : puncturedPhaseSpace
   mem_puncturedPhaseSpace.1 (maximalIntegralCurve _ x t).property
 
 /-- Along the maximal integral curve of the Kepler Hamiltonian vector field on the punctured phase
-space, the Kepler potential `-κ / r` is differentiable at the distance to the origin. -/
+space, the Kepler potential $`-\kappa / r` is differentiable at the distance to the origin. -/
 private theorem differentiableAt_kepler_potential_maximalIntegralCurve (x : puncturedPhaseSpace V)
     (t : ℝ) :
     DifferentiableAt ℝ (fun r ↦ -κ / r) ‖((maximalIntegralCurve
@@ -257,9 +265,10 @@ private theorem differentiableAt_kepler_potential_maximalIntegralCurve (x : punc
   (hasDerivAt_kepler_potential κ
     (norm_ne_zero_iff.2 (fst_maximalIntegralCurve_kepler_ne_zero x t))).differentiableAt
 
-/-- **Nonradial Kepler motions never collide.** For `m, κ > 0`, the maximal integral curve of the
-Kepler Hamiltonian vector field on the punctured phase space through a state with nonzero angular
-momentum, `‖q‖² ‖p‖² - ⟪q, p⟫² ≠ 0`, is defined for all time. This holds at every energy. -/
+/-- *Nonradial Kepler motions never collide.* For $`m, \kappa > 0`, the maximal integral curve of
+the Kepler Hamiltonian vector field on the punctured phase space through a state with nonzero
+angular momentum, $`\|q\|^2 \|p\|^2 - \langle q, p \rangle^2 \ne 0`, is defined for all time. This
+holds at every energy. -/
 theorem maximalIntegralCurveInterval_hamiltonianVectorField_kepler_eq_univ (hm : 0 < m)
     (hκ : 0 < κ) (x : puncturedPhaseSpace V)
     (hx : ‖(x : V × V).1‖ ^ 2 * ‖(x : V × V).2‖ ^ 2 - ⟪(x : V × V).1, (x : V × V).2⟫_ℝ ^ 2 ≠ 0) :
@@ -279,10 +288,10 @@ theorem maximalIntegralCurveInterval_hamiltonianVectorField_kepler_eq_univ (hm :
   rwa [Subtype.isCompact_iff, image_preimage_eq_of_subset fun y hy ↦
     ⟨⟨y, mem_puncturedPhaseSpace.2 (hK0 y hy)⟩, rfl⟩]
 
-/-- **Global nonradial Kepler motions.** For `m, κ > 0`, through every state `x` with nonzero
-angular momentum, `‖q‖² ‖p‖² - ⟪q, p⟫² ≠ 0` (such a state is not a collision), passes a solution
-of Hamilton's equations for the Kepler Hamiltonian which is defined for all time and never
-collides. -/
+/-- *Global nonradial Kepler motions.* For $`m, \kappa > 0`, through every state {lean}`x` with
+nonzero angular momentum, $`\|q\|^2 \|p\|^2 - \langle q, p \rangle^2 \ne 0` (such a state is not a
+collision), passes a solution of Hamilton's equations for the Kepler Hamiltonian which is defined
+for all time and never collides. -/
 theorem exists_hasDerivAt_kepler_of_sq_sub_inner_sq_ne_zero (hm : 0 < m) (hκ : 0 < κ)
     {x : V × V} (hx : ‖x.1‖ ^ 2 * ‖x.2‖ ^ 2 - ⟪x.1, x.2⟫_ℝ ^ 2 ≠ 0) :
     ∃ γ : ℝ → V × V, γ 0 = x ∧ (∀ t, HasDerivAt γ
@@ -301,11 +310,12 @@ theorem exists_hasDerivAt_kepler_of_sq_sub_inner_sq_ne_zero (hm : 0 < m) (hκ : 
     fun t ↦ hasDerivAt_coe_maximalIntegralCurve_kepler x' (huniv ▸ mem_univ t),
     fun t ↦ mem_puncturedPhaseSpace.1 (maximalIntegralCurve _ x' t).property⟩
 
-/-- **The collision domain of the Kepler problem.** For `m, κ > 0`, the maximal integral curve of
-the Kepler Hamiltonian vector field on the punctured phase space through a state is defined for
+/-- *The collision domain of the Kepler problem.* For $`m, \kappa > 0`, the maximal integral curve
+of the Kepler Hamiltonian vector field on the punctured phase space through a state is defined for
 all time exactly when the angular momentum of the state is nonzero,
-`‖q‖² ‖p‖² - ⟪q, p⟫² ≠ 0`. Every motion with zero angular momentum leaves the punctured phase
-space in finite time: its maximal interval of existence is bounded above or below. -/
+$`\|q\|^2 \|p\|^2 - \langle q, p \rangle^2 \ne 0`. Every motion with zero angular momentum leaves
+the punctured phase space in finite time: its maximal interval of existence is bounded above or
+below. -/
 theorem maximalIntegralCurveInterval_hamiltonianVectorField_kepler_eq_univ_iff (hm : 0 < m)
     (hκ : 0 < κ) (x : puncturedPhaseSpace V) :
     maximalIntegralCurveInterval (SmoothTwoForm.hamiltonianVectorField
@@ -328,10 +338,10 @@ theorem maximalIntegralCurveInterval_hamiltonianVectorField_kepler_eq_univ_iff (
     (fun t ↦ (hU _).differentiableAt) (fun t ↦ hU' _) 0
   rwa [maximalIntegralCurve_zero] at h'
 
-/-- **The collision domain of the planar Kepler problem.** In the plane, with angular momentum
-`L = q₁p₂ - q₂p₁` in an orthonormal basis `b`, the maximal integral curve of the Kepler Hamiltonian
-vector field on the punctured phase space through a state is defined for all time exactly when
-`L ≠ 0`. -/
+/-- *The collision domain of the planar Kepler problem.* In the plane, with angular momentum
+$`L = q_1p_2 - q_2p_1` in an orthonormal basis {lean}`b`, the maximal integral curve of the Kepler
+Hamiltonian vector field on the punctured phase space through a state is defined for all time
+exactly when $`L \ne 0`. -/
 theorem maximalIntegralCurveInterval_hamiltonianVectorField_kepler_eq_univ_iff_angularMomentum
     (b : OrthonormalBasis (Fin 2) ℝ V) (hm : 0 < m) (hκ : 0 < κ) (x : puncturedPhaseSpace V) :
     maximalIntegralCurveInterval (SmoothTwoForm.hamiltonianVectorField
@@ -342,9 +352,9 @@ theorem maximalIntegralCurveInterval_hamiltonianVectorField_kepler_eq_univ_iff_a
   rw [maximalIntegralCurveInterval_hamiltonianVectorField_kepler_eq_univ_iff hm hκ,
     ← sq_angularMomentum b, pow_ne_zero_iff two_ne_zero]
 
-/-- **The Kepler flow is not complete.** For `m, κ > 0` and a nontrivial space `V`, the Kepler
-Hamiltonian vector field on the punctured phase space is not complete: the motion of a particle
-released at rest is not defined for all time. -/
+/-- *The Kepler flow is not complete.* For $`m, \kappa > 0` and a nontrivial space {lean}`V`, the
+Kepler Hamiltonian vector field on the punctured phase space is not complete: the motion of a
+particle released at rest is not defined for all time. -/
 theorem not_isCompleteVectorField_hamiltonianVectorField_kepler [Nontrivial V] (hm : 0 < m)
     (hκ : 0 < κ) :
     ¬ IsCompleteVectorField (SmoothTwoForm.hamiltonianVectorField
@@ -359,10 +369,11 @@ theorem not_isCompleteVectorField_hamiltonianVectorField_kepler [Nontrivial V] (
 
 /-! ### Bound radial motions collide in the future -/
 
-/-- **Radial Kepler motions of negative energy are bounded.** Let `m, κ > 0`, and let
-`ρ = (r, p_r)` be an integral curve, on the times between `a` and `t`, of the reduced Hamiltonian
-vector field of `H_0(r, p_r) = p_r² / (2m) - κ / r`, staying in the half-line `r > 0`. If its
-energy `E = H_0(ρ(a))` is negative, then `r(t) ≤ κ / (-E)`. -/
+/-- *Radial Kepler motions of negative energy are bounded.* Let $`m, \kappa > 0`, and let
+$`\rho = (r, p_r)` be an integral curve, on the times between {lean}`a` and {lean}`t`, of the
+reduced Hamiltonian vector field of $`H_0(r, p_r) = p_r^2 / (2m) - \kappa / r`, staying in the
+half-line $`r > 0`. If its energy $`E = H_0(\rho(a))` is negative, then $`r(t) \le \kappa / (-E)`.
+-/
 private theorem fst_le_div_neg_of_hasDerivAt_kepler (hm : 0 < m) {ρ : ℝ → ℝ × ℝ} {a t : ℝ}
     (hρ : ∀ s ∈ Icc a t, HasDerivAt ρ ((stdSymplecticForm (V := ℝ)).hamiltonianVectorField
       (centralForceHamiltonian m (effectivePotential m 0 fun r ↦ -κ / r)) (ρ s)) s)
@@ -384,10 +395,10 @@ private theorem fst_le_div_neg_of_hasDerivAt_kepler (hm : 0 < m) {ρ : ℝ → �
   rw [le_div_iff₀ (neg_pos.2 hE)]
   linarith
 
-/-- **Bound radial Kepler motions collide, reduced form.** Let `m, κ > 0`, and let
-`ρ = (r, p_r)` be an integral curve, at all times `t ≥ a`, of the reduced Hamiltonian vector field
-of the Kepler motion with zero angular momentum, `H_0(r, p_r) = p_r² / (2m) - κ / r`, staying in
-the half-line `r > 0`. Then its energy is nonnegative. -/
+/-- *Bound radial Kepler motions collide, reduced form.* Let $`m, \kappa > 0`, and let
+$`\rho = (r, p_r)` be an integral curve, at all times $`t \ge a`, of the reduced Hamiltonian vector
+field of the Kepler motion with zero angular momentum, $`H_0(r, p_r) = p_r^2 / (2m) - \kappa / r`,
+staying in the half-line $`r > 0`. Then its energy is nonnegative. -/
 theorem centralForceHamiltonian_effectivePotential_kepler_nonneg_of_forall_hasDerivAt
     (hm : 0 < m) (hκ : 0 < κ) {ρ : ℝ → ℝ × ℝ} {a : ℝ}
     (hρ : ∀ t ∈ Ici a, HasDerivAt ρ ((stdSymplecticForm (V := ℝ)).hamiltonianVectorField
@@ -431,11 +442,12 @@ theorem centralForceHamiltonian_effectivePotential_kepler_nonneg_of_forall_hasDe
     field_simp
   linarith [le_abs_self (ρ a).2]
 
-/-- **Bound radial Kepler motions collide.** Let `m, κ > 0`, and let `γ` be a solution of
-Hamilton's equations for the Kepler Hamiltonian `H(q, p) = ‖p‖² / (2m) - κ / ‖q‖` at all times
-`t ≥ a`, avoiding the collision set, with zero angular momentum `‖q‖² ‖p‖² - ⟪q, p⟫² = 0` at time
-`a`. Then its energy is nonnegative: a Kepler motion with zero angular momentum and negative energy
-cannot avoid the collision set at all later times. -/
+/-- *Bound radial Kepler motions collide.* Let $`m, \kappa > 0`, and let {lean}`γ` be a solution of
+Hamilton's equations for the Kepler Hamiltonian $`H(q, p) = \|p\|^2 / (2m) - \kappa / \|q\|` at all
+times $`t \ge a`, avoiding the collision set, with zero angular momentum
+$`\|q\|^2 \|p\|^2 - \langle q, p \rangle^2 = 0` at time {lean}`a`. Then its energy is nonnegative: a
+Kepler motion with zero angular momentum and negative energy cannot avoid the collision set at all
+later times. -/
 theorem centralForceHamiltonian_kepler_nonneg_of_forall_hasDerivAt (hm : 0 < m) (hκ : 0 < κ)
     {γ : ℝ → V × V} {a : ℝ}
     (hγ : ∀ t ∈ Ici a, HasDerivAt γ ((stdSymplecticForm (V := V)).hamiltonianVectorField
@@ -454,10 +466,11 @@ theorem centralForceHamiltonian_kepler_nonneg_of_forall_hasDerivAt (hm : 0 < m) 
 
 /-! ### Motions with zero angular momentum reach the collision set -/
 
-/-- **The radial momentum of a radial Kepler motion decreases.** Let `κ > 0`, and let
-`ρ = (r, p_r)` be an integral curve, on the times of `[a, b)`, of the reduced Hamiltonian vector
-field of `H_0(r, p_r) = p_r² / (2m) - κ / r`, staying in the half-line `r > 0`. Then `r' = p_r / m`,
-and the radial momentum is strictly decreasing, since `p_r' = -κ / r² < 0`. -/
+/-- *The radial momentum of a radial Kepler motion decreases.* Let $`\kappa > 0`, and let
+$`\rho = (r, p_r)` be an integral curve, on the times of $`[a, b)`, of the reduced Hamiltonian
+vector field of $`H_0(r, p_r) = p_r^2 / (2m) - \kappa / r`, staying in the half-line $`r > 0`. Then
+$`r' = p_r / m`, and the radial momentum is strictly decreasing, since $`p_r' = -\kappa / r^2 < 0`.
+-/
 private theorem hasDerivAt_fst_and_strictAntiOn_snd_kepler (hκ : 0 < κ) {ρ : ℝ → ℝ × ℝ}
     {a b : ℝ}
     (hρ : ∀ t ∈ Ico a b, HasDerivAt ρ ((stdSymplecticForm (V := ℝ)).hamiltonianVectorField
@@ -478,12 +491,13 @@ private theorem hasDerivAt_fst_and_strictAntiOn_snd_kepler (hκ : 0 < κ) {ρ : 
       rw [(hp' t (interior_subset ht)).deriv, neg_lt_zero]
       exact div_pos hκ (pow_pos (hr t (interior_subset ht)) 2)
 
-/-- **Radial Kepler motions stay in a band near a finite end of their time interval.** Let
-`m, κ > 0`, and let `ρ = (r, p_r)` be an integral curve, on the times `[a, b)`, of the reduced
-Hamiltonian vector field of `H_0(r, p_r) = p_r² / (2m) - κ / r`, staying in the half-line `r > 0`.
-If `r ≥ ε > 0` at times arbitrarily close to `b`, then on some interval `[t₀, b)` the radius stays
-in a band `[δ, R]` with `δ > 0`. The radial momentum decreases, so the radius first increases and
-then decreases, and it grows at most at its initial rate. -/
+/-- *Radial Kepler motions stay in a band near a finite end of their time interval.* Let
+$`m, \kappa > 0`, and let $`\rho = (r, p_r)` be an integral curve, on the times $`[a, b)`, of the
+reduced Hamiltonian vector field of $`H_0(r, p_r) = p_r^2 / (2m) - \kappa / r`, staying in the
+half-line $`r > 0`. If $`r \ge \varepsilon > 0` at times arbitrarily close to {lean}`b`, then on
+some interval $`[t_0, b)` the radius stays in a band $`[\delta, R]` with $`\delta > 0`. The radial
+momentum decreases, so the radius first increases and then decreases, and it grows at most at its
+initial rate. -/
 private theorem exists_forall_mem_Icc_of_frequently_le_kepler (hm : 0 < m) (hκ : 0 < κ)
     {ρ : ℝ → ℝ × ℝ} {a b : ℝ} (hab : a < b)
     (hρ : ∀ t ∈ Ico a b, HasDerivAt ρ ((stdSymplecticForm (V := ℝ)).hamiltonianVectorField
@@ -532,10 +546,10 @@ private theorem exists_forall_mem_Icc_of_frequently_le_kepler (hm : 0 < m) (hκ 
     obtain ⟨s, hεs, hs⟩ := (hfreq.and_eventually (Ioo_mem_nhdsLT ht.2)).exists
     exact hεs.trans (hanti' ht ⟨ht.1.trans hs.1.le, hs.2⟩ hs.1.le)
 
-/-- **Kepler motions in a band of radii stay in a compact set.** For `m, κ > 0`, if the maximal
+/-- *Kepler motions in a band of radii stay in a compact set.* For $`m, \kappa > 0`, if the maximal
 integral curve of the Kepler Hamiltonian vector field on the punctured phase space keeps its
-distance to the origin in a band `[δ, R]`, `δ > 0`, at the times of a set `S` in its maximal
-interval, then at these times it stays in a compact set: energy conservation bounds the
+distance to the origin in a band $`[\delta, R]`, $`\delta > 0`, at the times of a set {lean}`S` in
+its maximal interval, then at these times it stays in a compact set: energy conservation bounds the
 momentum. -/
 private theorem exists_isCompact_forall_maximalIntegralCurve_mem_kepler (hm : 0 < m)
     (hκ : 0 < κ) (x : puncturedPhaseSpace V) {S : Set ℝ}
@@ -576,11 +590,11 @@ private theorem exists_isCompact_forall_maximalIntegralCurve_mem_kepler (hm : 0 
   have hp := norm_snd_le_sqrt_kepler hm hκ.le hδ (hband t ht).1
   rwa [hH] at hp
 
-/-- **The radial motion of a Kepler motion with a finite end.** For `m, κ > 0`, if the interval
+/-- *The radial motion of a Kepler motion with a finite end.* For $`m, \kappa > 0`, if the interval
 of existence of the maximal integral curve of the Kepler Hamiltonian vector field on the punctured
-phase space through `x` is not all of `ℝ`, then the angular momentum of `x` vanishes, so the radial
-projection `(‖q‖, p_r)` of the curve is an integral curve, on that interval, of the reduced
-Hamiltonian vector field of `H_0(r, p_r) = p_r² / (2m) - κ / r`. -/
+phase space through {lean}`x` is not all of $`\mathbb{R}`, then the angular momentum of {lean}`x`
+vanishes, so the radial projection $`(\|q\|, p_r)` of the curve is an integral curve, on that
+interval, of the reduced Hamiltonian vector field of $`H_0(r, p_r) = p_r^2 / (2m) - \kappa / r`. -/
 private theorem hasDerivAt_radialProjection_maximalIntegralCurve_kepler (hm : 0 < m)
     (hκ : 0 < κ) (x : puncturedPhaseSpace V)
     (hI : maximalIntegralCurveInterval (SmoothTwoForm.hamiltonianVectorField
@@ -616,11 +630,12 @@ private theorem hasDerivAt_radialProjection_maximalIntegralCurve_kepler (hm : 0 
     (fun t _ ↦ differentiableAt_kepler_potential_maximalIntegralCurve x t) h0
     (ℓ := 0) (by rw [maximalIntegralCurve_zero, hℓ]; ring)
 
-/-- **Kepler motions collide at a finite end of their time interval, forwards in time.** For
-`m, κ > 0`, if the maximal integral curve of the Kepler Hamiltonian vector field on the punctured
-phase space through `x` has a finite least upper bound `b` of its interval of existence, then its
-position tends to the collision point `0` as `t → b⁻`. Such a finite end occurs only for zero
-angular momentum (`TauCeti.maximalIntegralCurveInterval_hamiltonianVectorField_kepler_eq_univ_iff`).
+/-- *Kepler motions collide at a finite end of their time interval, forwards in time.* For
+$`m, \kappa > 0`, if the maximal integral curve of the Kepler Hamiltonian vector field on the
+punctured phase space through {lean}`x` has a finite least upper bound {lean}`b` of its interval of
+existence, then its position tends to the collision point $`0` as $`t \to b^-`. Such a finite end
+occurs only for zero angular momentum
+({name}`TauCeti.maximalIntegralCurveInterval_hamiltonianVectorField_kepler_eq_univ_iff`).
 -/
 theorem tendsto_fst_maximalIntegralCurve_kepler_nhdsLT (hm : 0 < m) (hκ : 0 < κ)
     (x : puncturedPhaseSpace V) {b : ℝ}
@@ -659,10 +674,10 @@ theorem tendsto_fst_maximalIntegralCurve_kepler_nhdsLT (hm : 0 < m) (hκ : 0 < �
     (eventually_notMem_nhdsLT_maximalIntegralCurve hv hb hK)).exists
   exact htK (hmem t ht)
 
-/-- **Kepler motions collide at a finite end of their time interval, backwards in time.** For
-`m, κ > 0`, if the maximal integral curve of the Kepler Hamiltonian vector field on the punctured
-phase space through `x` has a finite greatest lower bound `a` of its interval of existence, then
-its position tends to the collision point `0` as `t → a⁺`. -/
+/-- *Kepler motions collide at a finite end of their time interval, backwards in time.* For
+$`m, \kappa > 0`, if the maximal integral curve of the Kepler Hamiltonian vector field on the
+punctured phase space through {lean}`x` has a finite greatest lower bound {lean}`a` of its interval
+of existence, then its position tends to the collision point $`0` as $`t \to a^+`. -/
 theorem tendsto_fst_maximalIntegralCurve_kepler_nhdsGT (hm : 0 < m) (hκ : 0 < κ)
     (x : puncturedPhaseSpace V) {a : ℝ}
     (ha : IsGLB (maximalIntegralCurveInterval (SmoothTwoForm.hamiltonianVectorField
@@ -711,11 +726,12 @@ theorem tendsto_fst_maximalIntegralCurve_kepler_nhdsGT (hm : 0 < m) (hκ : 0 < �
     (eventually_notMem_nhdsGT_maximalIntegralCurve hv ha hK)).exists
   exact htK (hmem t ht)
 
-/-- **Motions with zero angular momentum collide in finite time.** For `m, κ > 0`, the maximal
-integral curve of the Kepler Hamiltonian vector field on the punctured phase space through a
-state of zero angular momentum, `‖q‖² ‖p‖² - ⟪q, p⟫² = 0`, reaches the collision set forwards or
-backwards in time: its interval of existence has a finite least upper bound `b` with `q → 0` as
-`t → b⁻`, or a finite greatest lower bound `a` with `q → 0` as `t → a⁺`. -/
+/-- *Motions with zero angular momentum collide in finite time.* For $`m, \kappa > 0`, the maximal
+integral curve of the Kepler Hamiltonian vector field on the punctured phase space through a state
+of zero angular momentum, $`\|q\|^2 \|p\|^2 - \langle q, p \rangle^2 = 0`, reaches the collision set
+forwards or backwards in time: its interval of existence has a finite least upper bound $`b` with
+$`q \to 0` as $`t \to b^-`, or a finite greatest lower bound $`a` with $`q \to 0` as $`t \to a^+`.
+-/
 theorem exists_tendsto_fst_maximalIntegralCurve_kepler (hm : 0 < m) (hκ : 0 < κ)
     (x : puncturedPhaseSpace V)
     (hℓ : ‖(x : V × V).1‖ ^ 2 * ‖(x : V × V).2‖ ^ 2 - ⟪(x : V × V).1, (x : V × V).2⟫_ℝ ^ 2 = 0) :
@@ -754,12 +770,12 @@ theorem exists_tendsto_fst_maximalIntegralCurve_kepler (hm : 0 < m) (hκ : 0 < �
     exact Or.inr ⟨_, isGLB_csInf ⟨0, h0⟩ hlow,
       tendsto_fst_maximalIntegralCurve_kepler_nhdsGT hm hκ x (isGLB_csInf ⟨0, h0⟩ hlow)⟩
 
-/-- **Bound motions with zero angular momentum collide in both directions of time.** For
-`m, κ > 0`, the maximal integral curve of the Kepler Hamiltonian vector field on the punctured
+/-- *Bound motions with zero angular momentum collide in both directions of time.* For
+$`m, \kappa > 0`, the maximal integral curve of the Kepler Hamiltonian vector field on the punctured
 phase space through a state of zero angular momentum and negative energy is defined only on a
-bounded interval of times. By `TauCeti.tendsto_fst_maximalIntegralCurve_kepler_nhdsLT` and
-`TauCeti.tendsto_fst_maximalIntegralCurve_kepler_nhdsGT`, the motion comes out of the collision
-set and falls back into it. -/
+bounded interval of times. By {name}`TauCeti.tendsto_fst_maximalIntegralCurve_kepler_nhdsLT` and
+{name}`TauCeti.tendsto_fst_maximalIntegralCurve_kepler_nhdsGT`, the motion comes out of the
+collision set and falls back into it. -/
 theorem bddAbove_and_bddBelow_maximalIntegralCurveInterval_kepler (hm : 0 < m) (hκ : 0 < κ)
     (x : puncturedPhaseSpace V)
     (hℓ : ‖(x : V × V).1‖ ^ 2 * ‖(x : V × V).2‖ ^ 2 - ⟪(x : V × V).1, (x : V × V).2⟫_ℝ ^ 2 = 0)

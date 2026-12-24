@@ -16,67 +16,82 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth global polar canonical coordinates
 
-Let `b` be an orthonormal basis of a real inner product plane `V`. The polar canonical
-parametrization `(r, p_r, θ, L) ↦ (r e_r, p_r e_r + (L / r) e_θ)` of
-`TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Polar` is `2π`-periodic in `θ`, so it
-descends to the actual circle of angles `AddCircle (2 * π)`, with its quotient smooth structure:
+Let $`b` be an orthonormal basis of a real inner product plane $`V`. The polar canonical
+parametrization $`(r, p_r, \theta, L) \mapsto (r e_r, p_r e_r + (L / r) e_{\theta})` of
+{module}`TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Polar` is $`2\pi`-periodic in
+$`\theta`, so it descends to the actual circle of angles $`\operatorname{AddCircle}(2\pi)`, with its
+quotient smooth structure:
 
-`(ℝ × ℝ) × (AddCircle (2 * π) × ℝ) → V × V` (`TauCeti.polarCylinderMap`).
+$`(\mathbb{R} \times \mathbb{R}) \times (\operatorname{AddCircle}(2\pi) \times \mathbb{R}) \to V \times V`
+({forward}`TauCeti.polarCylinderMap`).
 
-On the open set `r > 0` (`TauCeti.polarCanonicalCylinder`) this map is a diffeomorphism onto the
-punctured phase space `{(q, p) | q ≠ 0}` (`TauCeti.polarCanonicalDiffeomorph`), whose inverse sends
-`(q, p)` to its length `‖q‖`, its radial momentum `⟪q, p⟫ / ‖q‖`, the circle-valued polar angle of
-`q` and its angular momentum. These are global canonical coordinates, including across the angle
-seam: the diffeomorphism pulls the standard symplectic form `ω₀ = Σ dqᵢ ∧ dpᵢ` back to the product
-form `dr ∧ dp_r + dθ ∧ dL`, where `dθ` is the time form of the period-`2π` circle
-(`TauCeti.mpullback_polarCanonicalDiffeomorph`), and the Liouville form `⟪p, dq⟫` back to
-`p_r dr + L dθ` (`TauCeti.inner_snd_polarCanonicalDiffeomorph_mfderiv_fst`). In them a central-force
-Hamiltonian is `p_r² / (2m) + U_L(r)`, with the effective potential `U_L`
-(`TauCeti.centralForceHamiltonian_polarCanonicalDiffeomorph`).
+On the open set $`r > 0` ({forward}`TauCeti.polarCanonicalCylinder`) this map is a diffeomorphism
+onto the punctured phase space {forward_lean}`{(q, p) | q ≠ 0}`
+({forward}`TauCeti.polarCanonicalDiffeomorph`), whose inverse sends $`(q, p)` to its length
+$`\|q\|`, its radial momentum $`\langle q, p \rangle / \|q\|`, the circle-valued polar angle of $`q`
+and its angular momentum. These are global canonical coordinates, including across the angle seam:
+the diffeomorphism pulls the standard symplectic form $`\omega_0 = \Sigma dq_i \land dp_i` back to
+the product form $`dr \land dp_r + d\theta \land dL`, where $`d\theta` is the time form of the
+period-$`2\pi` circle ({forward}`TauCeti.mpullback_polarCanonicalDiffeomorph`), and the Liouville
+form $`\langle p, dq \rangle` back to $`p_r\, dr + L\, d\theta`
+({forward}`TauCeti.inner_snd_polarCanonicalDiffeomorph_mfderiv_fst`). In them a central-force
+Hamiltonian is $`p_r^2 / (2m) + U_L(r)`, with the effective potential $`U_L`
+({forward}`TauCeti.centralForceHamiltonian_polarCanonicalDiffeomorph`).
 
-The position component of these coordinates only involves `(r, θ)`: it is the diffeomorphism
-`(r, θ) ↦ r e_r` of the half-cylinder `(0, ∞) × (ℝ / 2πℤ)` onto the punctured plane `V ∖ {0}`
-(`TauCeti.polarPlaneDiffeomorph`, `TauCeti.fst_polarCanonicalDiffeomorph`), with inverse
-`q ↦ (‖q‖, θ(q))`. Together with the pullback of the Liouville form, this says that `p_r` and `L`
-are the momenta conjugate to `r` and `θ`: the values of the covector `p` on the coordinate vectors
-`∂_r q` and `∂_θ q`.
+The position component of these coordinates only involves $`(r, \theta)`: it is the diffeomorphism
+$`(r, \theta) \mapsto r e_r` of the half-cylinder
+$`(0, \infty) \times (\mathbb{R} / 2\pi\mathbb{Z})` onto the punctured plane $`V \setminus \{0\}`
+({forward}`TauCeti.polarPlaneDiffeomorph`, {forward}`TauCeti.fst_polarCanonicalDiffeomorph`), with
+inverse $`q \mapsto (\|q\|, \theta(q))`. Together with the pullback of the Liouville form, this says
+that $`p_r` and $`L` are the momenta conjugate to $`r` and $`\theta`: the values of the covector
+$`p` on the coordinate vectors $`\partial_r q` and $`\partial_\theta q`.
 
 ## Main definitions
 
-* `TauCeti.polarCylinderMap u w`: the polar canonical parametrization on the circle of angles.
-* `TauCeti.polarCanonicalCylinder`: its domain `r > 0`, an open subset of
-  `(ℝ × ℝ) × (AddCircle (2 * π) × ℝ)`.
-* `TauCeti.polarCanonicalDiffeomorph b`: global smooth polar canonical coordinates, a
-  diffeomorphism from `polarCanonicalCylinder` onto the punctured phase space.
-* `TauCeti.polarPlaneDiffeomorph b`: smooth polar coordinates `(r, θ) ↦ r e_r` from the
-  half-cylinder `TauCeti.polarHalfCylinder` onto the punctured plane.
+* {forward}`TauCeti.polarCylinderMap` $`u` $`w`: the polar canonical parametrization on the circle
+  of angles.
+* {forward}`TauCeti.polarCanonicalCylinder`: its domain $`r > 0`, an open subset of
+  $`(\mathbb{R} \times \mathbb{R}) \times (\operatorname{AddCircle}(2\pi) \times \mathbb{R})`.
+* {forward}`TauCeti.polarCanonicalDiffeomorph` $`b`: global smooth polar canonical coordinates, a
+  diffeomorphism from {forward (full := TauCeti.polarCanonicalCylinder)}`polarCanonicalCylinder`
+  onto the punctured phase space.
+* {forward}`TauCeti.polarPlaneDiffeomorph` $`b`: smooth polar coordinates
+  $`(r, \theta) \mapsto r e_r` from the half-cylinder {forward}`TauCeti.polarHalfCylinder` onto the
+  punctured plane.
 
 ## Main results
 
-* `TauCeti.contMDiffOn_polarCylinderMap`, `TauCeti.isLocalDiffeomorphAt_polarCylinderMap`: the
-  parametrization is smooth on `r ≠ 0` and a local diffeomorphism there.
-* `TauCeti.coe_polarCanonicalDiffeomorph_symm_apply`: the inverse coordinates.
-* `TauCeti.mpullback_polarCanonicalDiffeomorph`: `ω₀ = dr ∧ dp_r + dθ ∧ dL`.
-* `TauCeti.mpullback_stdSymplecticForm_of_angularMomentum_eq`: on a level of the angular momentum,
-  `ω₀` pulls back to `dr ∧ dp_r` along the radial projection.
-* `TauCeti.inner_snd_polarCanonicalDiffeomorph_mfderiv_fst`: `⟪p, dq⟫ = p_r dr + L dθ`.
-* `TauCeti.centralForceHamiltonian_polarCanonicalDiffeomorph`: `H = p_r² / (2m) + U_L(r)`.
-* `TauCeti.fst_polarCanonicalDiffeomorph`: the coordinates cover the polar coordinates of the
-  plane.
-* `TauCeti.isLocalDiffeomorphAt_smul_polarRadialUnit`: polar coordinates `(r, θ) ↦ r e_r` with a
-  real angle are a local diffeomorphism on `r > 0`.
+* {forward}`TauCeti.contMDiffOn_polarCylinderMap`,
+  {forward}`TauCeti.isLocalDiffeomorphAt_polarCylinderMap`: the parametrization is smooth on
+  $`r \ne 0` and a local diffeomorphism there.
+* {forward}`TauCeti.coe_polarCanonicalDiffeomorph_symm_apply`: the inverse coordinates.
+* {forward}`TauCeti.mpullback_polarCanonicalDiffeomorph`:
+  $`\omega_0 = dr \land dp_r + d\theta \land dL`.
+* {forward}`TauCeti.mpullback_stdSymplecticForm_of_angularMomentum_eq`: on a level of the angular
+  momentum, $`\omega_0` pulls back to $`dr \land dp_r` along the radial projection.
+* {forward}`TauCeti.inner_snd_polarCanonicalDiffeomorph_mfderiv_fst`:
+  $`\langle p, dq \rangle = p_r\, dr + L\, d\theta`.
+* {forward}`TauCeti.centralForceHamiltonian_polarCanonicalDiffeomorph`:
+  $`H = p_r^2 / (2m) + U_L(r)`.
+* {forward}`TauCeti.fst_polarCanonicalDiffeomorph`: the coordinates cover the polar coordinates of
+  the plane.
+* {forward}`TauCeti.isLocalDiffeomorphAt_smul_polarRadialUnit`: polar coordinates
+  $`(r, \theta) \mapsto r e_r` with a real angle are a local diffeomorphism on $`r > 0`.
 
-The descent along the quotient map `ℝ → AddCircle (2 * π)` and the passage from a bijective local
-diffeomorphism to a global diffeomorphism follow the oscillator action-angle coordinates of
-`TauCeti.Geometry.Symplectic.Hamiltonian.Oscillator.Coordinates`.
+The descent along the quotient map $`\mathbb{R} \to \operatorname{AddCircle}(2\pi)` and the passage
+from a bijective local diffeomorphism to a global diffeomorphism follow the oscillator action-angle
+coordinates of {module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.Oscillator.Coordinates`.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 8 (motion in a central field, in polar coordinates).
 -/
 
@@ -93,14 +108,15 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 /-! ### The parametrization on the circle of angles -/
 
-/-- The polar canonical parametrization is `2π`-periodic in the angle. -/
+/-- The polar canonical parametrization is $`2\pi`-periodic in the angle. -/
 theorem periodic_polarCanonical (u w : V) (rp : ℝ × ℝ) (L : ℝ) :
     Periodic (fun θ ↦ polarCanonical u w (rp, (θ, L))) (2 * π) := fun θ ↦
   polarCanonical_eq_of_coe_eq u w (by rw [Real.Angle.coe_add, Real.Angle.coe_two_pi, add_zero])
     rp.1 rp.2 L
 
-/-- The **polar canonical parametrization on the circle of angles** `AddCircle (2 * π)`: the
-descent of `(r, p_r, θ, L) ↦ (r e_r, p_r e_r + (L / r) e_θ)` along `θ ↦ θ mod 2π`. -/
+/-- The *polar canonical parametrization on the circle of angles* {lean}`AddCircle (2 * π)`: the
+descent of $`(r, p_r, \theta, L) \mapsto (r e_r, p_r e_r + (L / r) e_{\theta})` along
+$`\theta \mapsto \theta \bmod 2\pi`. -/
 def polarCylinderMap (u w : V) (x : (ℝ × ℝ) × (AddCircle (2 * π) × ℝ)) : V × V :=
   (periodic_polarCanonical u w x.1 x.2.2).lift x.2.1
 
@@ -111,8 +127,8 @@ theorem polarCylinderMap_coe (u w : V) (rp : ℝ × ℝ) (θ L : ℝ) :
     polarCylinderMap u w (rp, ((θ : AddCircle (2 * π)), L)) = polarCanonical u w (rp, (θ, L)) :=
   (periodic_polarCanonical u w rp L).lift_coe θ
 
-/-- The domain `r > 0` of global polar canonical coordinates, an open subset of
-`(ℝ × ℝ) × (AddCircle (2 * π) × ℝ)` with coordinates `((r, p_r), (θ, L))`. -/
+/-- The domain $`r > 0` of global polar canonical coordinates, an open subset of
+{lean}`(ℝ × ℝ) × (AddCircle (2 * π) × ℝ)` with coordinates $`((r, p_r), (\theta, L))`. -/
 def polarCanonicalCylinder : Opens ((ℝ × ℝ) × (AddCircle (2 * π) × ℝ)) :=
   ⟨{x | 0 < x.1.1}, isOpen_lt continuous_const (continuous_fst.comp continuous_fst)⟩
 
@@ -121,7 +137,8 @@ theorem mem_polarCanonicalCylinder {x : (ℝ × ℝ) × (AddCircle (2 * π) × �
     x ∈ polarCanonicalCylinder ↔ 0 < x.1.1 :=
   Iff.rfl
 
-/-- The quotient map `((r, p_r), (θ, L)) ↦ ((r, p_r), (θ mod 2π, L))` onto the cylinder. -/
+/-- The quotient map $`((r, p_r), (\theta, L)) \mapsto ((r, p_r), (\theta \bmod 2\pi, L))` onto the
+cylinder. -/
 private def polarCover : (ℝ × ℝ) × (ℝ × ℝ) → (ℝ × ℝ) × (AddCircle (2 * π) × ℝ) :=
   Prod.map id (Prod.map ((↑) : ℝ → AddCircle (2 * π)) id)
 
@@ -149,7 +166,7 @@ private theorem mfderiv_polarCover (x : (ℝ × ℝ) × (ℝ × ℝ)) :
   -- The product tangent model is `(ℝ × ℝ) × (ℝ × ℝ)`; both factor derivatives are identities.
   rfl
 
-/-- The parametrization on the circle of angles is smooth at every point with `r ≠ 0`. -/
+/-- The parametrization on the circle of angles is smooth at every point with $`r \ne 0`. -/
 theorem contMDiffAt_polarCylinderMap (u w : V) {x : (ℝ × ℝ) × (AddCircle (2 * π) × ℝ)}
     (hr : x.1.1 ≠ 0) :
     ContMDiffAt (𝓘(ℝ, ℝ × ℝ).prod (𝓘(ℝ).prod 𝓘(ℝ))) 𝓘(ℝ, V × V) ∞ (polarCylinderMap u w) x := by
@@ -159,7 +176,7 @@ theorem contMDiffAt_polarCylinderMap (u w : V) {x : (ℝ × ℝ) × (AddCircle (
   exact ((isLocalDiffeomorph_polarCover (rp, (θ, L))).contMDiffAt_comp_iff le_rfl).1
     (by rw [polarCylinderMap_comp_polarCover]; exact hs.contMDiffAt)
 
-/-- The parametrization on the circle of angles is smooth on `r ≠ 0`. -/
+/-- The parametrization on the circle of angles is smooth on $`r \ne 0`. -/
 theorem contMDiffOn_polarCylinderMap (u w : V) :
     ContMDiffOn (𝓘(ℝ, ℝ × ℝ).prod (𝓘(ℝ).prod 𝓘(ℝ))) 𝓘(ℝ, V × V) ∞ (polarCylinderMap u w)
       {x | x.1.1 ≠ 0} :=
@@ -187,7 +204,7 @@ section Basis
 
 variable (b : OrthonormalBasis (Fin 2) ℝ V)
 
-/-- At a point with `r ≠ 0`, the polar canonical parametrization over a plane is a local
+/-- At a point with $`r \ne 0`, the polar canonical parametrization over a plane is a local
 diffeomorphism. -/
 theorem isLocalDiffeomorphAt_polarCanonical {x : (ℝ × ℝ) × (ℝ × ℝ)} (hr : x.1.1 ≠ 0) :
     IsLocalDiffeomorphAt 𝓘(ℝ, (ℝ × ℝ) × (ℝ × ℝ)) 𝓘(ℝ, V × V) ∞ (polarCanonical (b 0) (b 1)) x := by
@@ -204,7 +221,7 @@ theorem isLocalDiffeomorphAt_polarCanonical {x : (ℝ × ℝ) × (ℝ × ℝ)} (
   -- The self-model tangent equivalences act as identities; `ofBijective` retains the derivative.
   rfl
 
-/-- On `r ≠ 0`, the parametrization on the circle of angles is a local diffeomorphism, including
+/-- On $`r \ne 0`, the parametrization on the circle of angles is a local diffeomorphism, including
 across the angle seam. -/
 theorem isLocalDiffeomorphAt_polarCylinderMap {y : (ℝ × ℝ) × (AddCircle (2 * π) × ℝ)}
     (hy : y.1.1 ≠ 0) :
@@ -216,8 +233,9 @@ theorem isLocalDiffeomorphAt_polarCylinderMap {y : (ℝ × ℝ) × (AddCircle (2
   rw [← polarCylinderMap_comp_polarCover] at hf
   exact hf.of_comp_right (isLocalDiffeomorph_polarCover (rp, (θ, L)))
 
-/-- The polar canonical coordinates `((‖q‖, p_r), (θ, L))` of a phase point `(q, p)`, with the
-radial momentum `p_r`, the circle-valued polar angle `θ` and the angular momentum `L`. -/
+/-- The polar canonical coordinates $`((\|q\|, p_r), (\theta, L))` of a phase point $`(q, p)`, with
+the radial momentum $`p_r`, the circle-valued polar angle $`\theta` and the angular momentum $`L`.
+-/
 private def polarCanonicalCoords (x : V × V) : (ℝ × ℝ) × (AddCircle (2 * π) × ℝ) :=
   ((‖x.1‖, radialMomentum x),
     (((polarAngle (b 0) (b 1) x.1).toReal : ℝ), angularMomentum (b 0) (b 1) x))
@@ -243,13 +261,13 @@ private theorem polarCylinderMap_polarCanonicalCoords {x : V × V} (hx : x.1 ≠
   rw [polarCanonicalCoords, polarCylinderMap_coe]
   exact polarCanonical_polarAngle b x.2 hx (Real.Angle.coe_toReal _)
 
-/-- The position of the point with polar canonical coordinates `((r, p_r), (θ, L))`, `r > 0`, has
-length `r`. -/
+/-- The position of the point with polar canonical coordinates $`((r, p_r), (\theta, L))`, $`r > 0`,
+has length $`r`. -/
 theorem norm_fst_polarCylinderMap {y : (ℝ × ℝ) × (AddCircle (2 * π) × ℝ)}
     (hy : y ∈ polarCanonicalCylinder) : ‖(polarCylinderMap (b 0) (b 1) y).1‖ = y.1.1 :=
   congrArg (fun z ↦ z.1.1) (polarCanonicalCoords_polarCylinderMap b hy)
 
-/-- The parametrization on the circle of angles, from the cylinder `r > 0` to the punctured phase
+/-- The parametrization on the circle of angles, from the cylinder $`r > 0` to the punctured phase
 space. -/
 private def polarCanonicalCoordinates (y : polarCanonicalCylinder) : puncturedPhaseSpace V :=
   ⟨polarCylinderMap (b 0) (b 1) y, by
@@ -276,10 +294,11 @@ private theorem isLocalDiffeomorph_polarCanonicalCoordinates :
   exact hf.of_comp_left (isLocalDiffeomorph_subtype_val (U := puncturedPhaseSpace V) _)
     ((Topology.IsInducing.subtypeVal.continuousAt_iff).mpr hf.contMDiffAt.continuousAt)
 
-/-- **Global smooth polar canonical coordinates.** For an orthonormal basis `b` of a plane `V`, the
-polar canonical parametrization `((r, p_r), (θ, L)) ↦ (r e_r, p_r e_r + (L / r) e_θ)`, with the
-angle `θ` in the circle `AddCircle (2 * π)`, is a diffeomorphism from the cylinder `r > 0` onto the
-punctured phase space `{(q, p) | q ≠ 0}`. -/
+/-- *Global smooth polar canonical coordinates.* For an orthonormal basis {lean}`b` of a plane
+{lean}`V`, the polar canonical parametrization
+$`((r, p_r), (\theta, L)) \mapsto (r e_r, p_r e_r + (L / r) e_{\theta})`, with the angle $`\theta`
+in the circle {lean}`AddCircle (2 * π)`, is a diffeomorphism from the cylinder $`r > 0` onto the
+punctured phase space {forward_lean}`{(q, p) | q ≠ 0}`. -/
 def polarCanonicalDiffeomorph :
     polarCanonicalCylinder ≃ₘ⟮𝓘(ℝ, ℝ × ℝ).prod (𝓘(ℝ).prod 𝓘(ℝ)), 𝓘(ℝ, V × V)⟯
       puncturedPhaseSpace V :=
@@ -292,9 +311,9 @@ theorem coe_polarCanonicalDiffeomorph_apply (y : polarCanonicalCylinder) :
     (polarCanonicalDiffeomorph b y : V × V) = polarCylinderMap (b 0) (b 1) y := by
   simp [polarCanonicalDiffeomorph, polarCanonicalCoordinates]
 
-/-- **The inverse polar canonical coordinates.** The coordinates of `(q, p)`, `q ≠ 0`, are its
-length `‖q‖`, its radial momentum `⟪q, p⟫ / ‖q‖`, its polar angle modulo `2π` and its angular
-momentum `q₁ p₂ - q₂ p₁` in the basis `b`. -/
+/-- *The inverse polar canonical coordinates.* The coordinates of $`(q, p)`, $`q \ne 0`, are its
+length $`\|q\|`, its radial momentum $`\langle q, p \rangle / \|q\|`, its polar angle modulo $`2\pi`
+and its angular momentum $`q_1 p_2 - q_2 p_1` in the basis {lean}`b`. -/
 @[simp]
 theorem coe_polarCanonicalDiffeomorph_symm_apply (x : puncturedPhaseSpace V) :
     ((polarCanonicalDiffeomorph b).symm x : (ℝ × ℝ) × (AddCircle (2 * π) × ℝ)) =
@@ -307,7 +326,7 @@ theorem coe_polarCanonicalDiffeomorph_symm_apply (x : puncturedPhaseSpace V) :
 
 /-! ### The canonical structures in global polar coordinates -/
 
-/-- The differential of the parametrization on the cylinder `r > 0`, read at a real lift of the
+/-- The differential of the parametrization on the cylinder $`r > 0`, read at a real lift of the
 angle, is the derivative of the polar canonical parametrization. -/
 private theorem mfderiv_polarCylinderMap_subtype_apply {rp : ℝ × ℝ} (θ L : ℝ)
     (hr : (rp, ((θ : AddCircle (2 * π)), L)) ∈ polarCanonicalCylinder)
@@ -325,9 +344,10 @@ private theorem mfderiv_polarCylinderMap_subtype_apply {rp : ℝ × ℝ} (θ L :
   exact (Manifold.mfderiv_comp_subtype_val_apply v).trans
     (DFunLike.congr_fun (mfderiv_polarCylinderMap_coe (b 0) (b 1) θ L hr') v)
 
-/-- **The Liouville form in global polar coordinates is `p_r dr + L dθ`.** The polar canonical
-diffeomorphism pulls the Liouville form `⟪p, dq⟫` of `V × V` back to the one-form sending a tangent
-vector `((δr, δp_r), (δθ, δL))` at `((r, p_r), (θ, L))` to `p_r δr + L δθ`. -/
+/-- *The Liouville form in global polar coordinates is $`p_r\, dr + L\, d\theta`.* The polar
+canonical diffeomorphism pulls the Liouville form $`\langle p, dq \rangle` of $`V \times V` back to
+the one-form sending a tangent vector $`((\delta r, \delta p_r), (\delta\theta, \delta L))` at
+$`((r, p_r), (\theta, L))` to $`p_r\, \delta r + L\, \delta\theta`. -/
 theorem inner_snd_polarCanonicalDiffeomorph_mfderiv_fst (y : polarCanonicalCylinder)
     (v : TangentSpace (𝓘(ℝ, ℝ × ℝ).prod (𝓘(ℝ).prod 𝓘(ℝ))) y) :
     ⟪(polarCanonicalDiffeomorph b y : V × V).2,
@@ -342,9 +362,9 @@ theorem inner_snd_polarCanonicalDiffeomorph_mfderiv_fst (y : polarCanonicalCylin
   exact inner_snd_polarCanonical_fderiv_fst (b.norm_eq_one 0) (b.norm_eq_one 1)
     (b.inner_eq_zero (by decide)) (x := (rp, (θ, L))) (mem_polarCanonicalCylinder.1 hr).ne' v
 
-/-- **The central-force Hamiltonian in global polar coordinates.** At the point with coordinates
-`((r, p_r), (θ, L))`, the energy `‖p‖² / (2m) + U(‖q‖)` is `p_r² / (2m) + U_L(r)`, with the
-effective potential `U_L(r) = L² / (2 m r²) + U(r)`. -/
+/-- *The central-force Hamiltonian in global polar coordinates.* At the point with coordinates
+$`((r, p_r), (\theta, L))`, the energy $`\|p\|^2 / (2m) + U(\|q\|)` is $`p_r^2 / (2m) + U_L(r)`,
+with the effective potential $`U_L(r) = L^2 / (2 m r^2) + U(r)`. -/
 theorem centralForceHamiltonian_polarCanonicalDiffeomorph (m : ℝ) (U : ℝ → ℝ)
     (y : polarCanonicalCylinder) :
     centralForceHamiltonian m U (polarCanonicalDiffeomorph b y : V × V) =
@@ -357,8 +377,8 @@ theorem centralForceHamiltonian_polarCanonicalDiffeomorph (m : ℝ) (U : ℝ →
   exact centralForceHamiltonian_polarCanonical (b.norm_eq_one 0) (b.norm_eq_one 1)
     (b.inner_eq_zero (by decide)) m U (x := (rp, (θ, L))) (mem_polarCanonicalCylinder.1 hr)
 
-/-- The radial projection `(q, p) ↦ (‖q‖, ⟪q, p⟫ / ‖q‖)` is smooth on the punctured phase space
-`{(q, p) | q ≠ 0}`. -/
+/-- The radial projection $`(q, p) \mapsto (\|q\|, \langle q, p \rangle / \|q\|)` is smooth on the
+punctured phase space {forward_lean}`{(q, p) | q ≠ 0}`. -/
 theorem contMDiff_radialProjection_comp_subtypeVal :
     ContMDiff 𝓘(ℝ, V × V) 𝓘(ℝ, ℝ × ℝ) ∞
       (radialProjection ∘ Subtype.val : puncturedPhaseSpace V → ℝ × ℝ) := by
@@ -374,10 +394,11 @@ theorem contMDiff_radialProjection_comp_subtypeVal :
 
 variable [FiniteDimensional ℝ V]
 
-/-- **Global polar canonical coordinates are symplectic.** The polar canonical diffeomorphism pulls
-the standard symplectic form `ω₀ = Σ dqᵢ ∧ dpᵢ` of the punctured phase space back to the product
-form `dr ∧ dp_r + dθ ∧ dL` on the cylinder `r > 0`, where `dθ` is the time form of the circle
-`AddCircle (2 * π)` and `dL` the coordinate form of the real line. -/
+/-- *Global polar canonical coordinates are symplectic.* The polar canonical diffeomorphism pulls
+the standard symplectic form $`\omega_0 = \Sigma dq_i \land dp_i` of the punctured phase space back
+to the product form $`dr \land dp_r + d\theta \land dL` on the cylinder $`r > 0`, where $`d\theta`
+is the time form of the circle {lean}`AddCircle (2 * π)` and $`dL` the coordinate form of the real
+line. -/
 theorem mpullback_polarCanonicalDiffeomorph :
     SmoothForm.mpullback (polarCanonicalDiffeomorph b) (polarCanonicalDiffeomorph b).contMDiff
         (SmoothForm.mpullback (Subtype.val : puncturedPhaseSpace V → V × V) contMDiff_subtypeVal
@@ -412,11 +433,13 @@ theorem mpullback_polarCanonicalDiffeomorph :
   simp only [stdSymplecticForm_apply, RCLike.inner_apply, conj_trivial]
   ring
 
-/-- **On a level of the angular momentum, the standard form is `dr ∧ dp_r`.** Let `b` be an
-orthonormal basis of a plane `V` and `f` a smooth map into the punctured phase space
-`{(q, p) | q ≠ 0}` along which the angular momentum `q₁ p₂ - q₂ p₁` in the basis `b` is constant.
-Then `f` pulls the standard symplectic form `ω₀ = Σ dqᵢ ∧ dpᵢ` back to the pullback of the area
-form `dr ∧ dp_r` of `ℝ × ℝ` along the radius and radial momentum `(‖q‖, ⟪q, p⟫ / ‖q‖)` of `f`. -/
+/-- *On a level of the angular momentum, the standard form is $`dr \land dp_r`.* Let {lean}`b` be an
+orthonormal basis of a plane {lean}`V` and {lean}`f` a smooth map into the punctured phase space
+{forward_lean}`{(q, p) | q ≠ 0}` along which the angular momentum $`q_1 p_2 - q_2 p_1` in the basis
+{lean}`b` is constant. Then {lean}`f` pulls the standard symplectic form
+$`\omega_0 = \Sigma dq_i \land dp_i` back to the pullback of the area form $`dr \land dp_r` of
+$`\mathbb{R} \times \mathbb{R}` along the radius and radial momentum
+$`(\|q\|, \langle q, p \rangle / \|q\|)` of {lean}`f`. -/
 theorem mpullback_stdSymplecticForm_of_angularMomentum_eq {EZ HZ Z : Type*}
     [NormedAddCommGroup EZ] [NormedSpace ℝ EZ] [TopologicalSpace HZ]
     {IZ : ModelWithCorners ℝ EZ HZ} [TopologicalSpace Z] [ChartedSpace HZ Z] [IsManifold IZ ∞ Z]
@@ -453,34 +476,34 @@ end Basis
 
 /-! ### Polar coordinates of the plane -/
 
-/-- The position `r e_r` of polar coordinates is `2π`-periodic in the angle. -/
+/-- The position $`r e_r` of polar coordinates is $`2\pi`-periodic in the angle. -/
 theorem periodic_smul_polarRadialUnit (u w : V) (r : ℝ) :
     Periodic (fun θ ↦ r • polarRadialUnit u w θ) (2 * π) := fun θ ↦ by
   simp only [polarRadialUnit_eq_of_coe_eq u w
     (show ((θ + 2 * π : ℝ) : Real.Angle) = θ by
       rw [Real.Angle.coe_add, Real.Angle.coe_two_pi, add_zero])]
 
-/-- **Polar coordinates of the plane** on the circle of angles: `(r, θ) ↦ r e_r`, with
-`e_r = cos θ u + sin θ w` and `θ ∈ AddCircle (2 * π)`. -/
+/-- *Polar coordinates of the plane* on the circle of angles: $`(r, \theta) \mapsto r e_r`, with
+$`e_r = \cos \theta u + \sin \theta w` and $`\theta \in \operatorname{AddCircle}(2\pi)`. -/
 def polarPlaneMap (u w : V) (y : ℝ × AddCircle (2 * π)) : V :=
   (periodic_smul_polarRadialUnit u w y.1).lift y.2
 
-/-- On a real lift of the angle, polar coordinates of the plane are `(r, θ) ↦ r e_r`. -/
+/-- On a real lift of the angle, polar coordinates of the plane are $`(r, \theta) \mapsto r e_r`. -/
 @[simp]
 theorem polarPlaneMap_coe (u w : V) (r θ : ℝ) :
     polarPlaneMap u w (r, (θ : AddCircle (2 * π))) = r • polarRadialUnit u w θ :=
   (periodic_smul_polarRadialUnit u w r).lift_coe θ
 
-/-- The position of the point with polar canonical coordinates `((r, p_r), (θ, L))` has polar
-coordinates `(r, θ)`. -/
+/-- The position of the point with polar canonical coordinates $`((r, p_r), (\theta, L))` has polar
+coordinates $`(r, \theta)`. -/
 theorem fst_polarCylinderMap (u w : V) (x : (ℝ × ℝ) × (AddCircle (2 * π) × ℝ)) :
     (polarCylinderMap u w x).1 = polarPlaneMap u w (x.1.1, x.2.1) := by
   obtain ⟨⟨r, pᵣ⟩, a, L⟩ := x
   obtain ⟨θ, rfl⟩ := QuotientAddGroup.mk_surjective a
   rw [polarCylinderMap_coe, polarPlaneMap_coe, polarCanonical_apply]
 
-/-- The half-cylinder `r > 0` in `ℝ × AddCircle (2 * π)`, the domain of polar coordinates of the
-plane. -/
+/-- The half-cylinder $`r > 0` in {lean}`ℝ × AddCircle (2 * π)`, the domain of polar coordinates of
+the plane. -/
 def polarHalfCylinder : Opens (ℝ × AddCircle (2 * π)) :=
   ⟨{y | 0 < y.1}, isOpen_lt continuous_const continuous_fst⟩
 
@@ -503,15 +526,15 @@ section Basis
 
 variable (b : OrthonormalBasis (Fin 2) ℝ V)
 
-/-- The position of the point with polar coordinates `(r, θ)`, `r > 0`, has length `r`. -/
+/-- The position of the point with polar coordinates $`(r, \theta)`, $`r > 0`, has length $`r`. -/
 theorem norm_polarPlaneMap {y : ℝ × AddCircle (2 * π)} (hy : y ∈ polarHalfCylinder) :
     ‖polarPlaneMap (b 0) (b 1) y‖ = y.1 := by
   have h := norm_fst_polarCylinderMap b (y := ((y.1, 0), (y.2, 0)))
     (mem_polarCanonicalCylinder.2 (mem_polarHalfCylinder.1 hy))
   rwa [fst_polarCylinderMap] at h
 
-/-- The radius and angle components of the inverse polar canonical coordinates of `(q, p)`, `q ≠ 0`,
-are the length and the polar angle modulo `2π` of `q`. -/
+/-- The radius and angle components of the inverse polar canonical coordinates of $`(q, p)`,
+$`q \ne 0`, are the length and the polar angle modulo $`2\pi` of $`q`. -/
 private theorem radius_angle_polarCanonicalDiffeomorph_symm (x : puncturedPhaseSpace V) :
     ((((polarCanonicalDiffeomorph b).symm x : (ℝ × ℝ) × (AddCircle (2 * π) × ℝ)).1.1,
         ((polarCanonicalDiffeomorph b).symm x : (ℝ × ℝ) × (AddCircle (2 * π) × ℝ)).2.1) :
@@ -519,9 +542,10 @@ private theorem radius_angle_polarCanonicalDiffeomorph_symm (x : puncturedPhaseS
       (‖x.val.1‖, (((polarAngle (b 0) (b 1) x.val.1).toReal : ℝ) : AddCircle (2 * π))) := by
   rw [coe_polarCanonicalDiffeomorph_symm_apply]
 
-/-- **Smooth polar coordinates of the plane.** For an orthonormal basis `b` of a plane `V`, the map
-`(r, θ) ↦ r (cos θ b₀ + sin θ b₁)`, with `θ ∈ AddCircle (2 * π)`, is a diffeomorphism from the
-half-cylinder `r > 0` onto the punctured plane `V ∖ {0}`, with inverse `q ↦ (‖q‖, θ(q))`. -/
+/-- *Smooth polar coordinates of the plane.* For an orthonormal basis {lean}`b` of a plane
+{lean}`V`, the map $`(r, \theta) \mapsto r (\cos \theta\, b_0 + \sin \theta\, b_1)`, with
+$`\theta \in \operatorname{AddCircle}(2\pi)`, is a diffeomorphism from the half-cylinder $`r > 0`
+onto the punctured plane $`V \setminus \{0\}`, with inverse $`q \mapsto (\|q\|, \theta(q))`. -/
 def polarPlaneDiffeomorph :
     polarHalfCylinder ≃ₘ⟮𝓘(ℝ).prod 𝓘(ℝ), 𝓘(ℝ, V)⟯ puncturedSpace V where
   toFun y := ⟨polarPlaneMap (b 0) (b 1) y, by
@@ -567,17 +591,18 @@ theorem coe_polarPlaneDiffeomorph_apply (y : polarHalfCylinder) :
     (polarPlaneDiffeomorph b y : V) = polarPlaneMap (b 0) (b 1) y :=
   (rfl)
 
-/-- The inverse polar coordinates of `q ≠ 0` are its length and its polar angle modulo `2π`. -/
+/-- The inverse polar coordinates of $`q \ne 0` are its length and its polar angle modulo $`2\pi`.
+-/
 @[simp]
 theorem coe_polarPlaneDiffeomorph_symm_apply (q : puncturedSpace V) :
     ((polarPlaneDiffeomorph b).symm q : ℝ × AddCircle (2 * π)) =
       (‖(q : V)‖, (((polarAngle (b 0) (b 1) q).toReal : ℝ) : AddCircle (2 * π))) :=
   (rfl)
 
-/-- **Polar coordinates with a real angle are a local diffeomorphism off the origin.** At
-`(r, θ)` with `r > 0`, the map `(r, θ) ↦ r e_r` from `ℝ × ℝ` to the plane is a local
-diffeomorphism: it is the quotient map `θ ↦ θ mod 2π` followed by
-`TauCeti.polarPlaneDiffeomorph`. -/
+/-- *Polar coordinates with a real angle are a local diffeomorphism off the origin.* At
+$`(r, \theta)` with $`r > 0`, the map $`(r, \theta) \mapsto r e_r` from
+$`\mathbb{R} \times \mathbb{R}` to the plane is a local diffeomorphism: it is the quotient map
+$`\theta \mapsto \theta \bmod 2\pi` followed by {name}`TauCeti.polarPlaneDiffeomorph`. -/
 theorem isLocalDiffeomorphAt_smul_polarRadialUnit {x : ℝ × ℝ} (hr : 0 < x.1) :
     IsLocalDiffeomorphAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, V) ∞
       (fun x : ℝ × ℝ ↦ x.1 • polarRadialUnit (b 0) (b 1) x.2) x := by
@@ -597,9 +622,9 @@ theorem isLocalDiffeomorphAt_smul_polarRadialUnit {x : ℝ × ℝ} (hr : 0 < x.1
   exact IsLocalDiffeomorphAt.comp (hf := AddCircle.isLocalDiffeomorph_prodMap_id_coe (2 * π) ∞ x)
     (hg := hP)
 
-/-- **Global polar canonical coordinates lie over polar coordinates of the plane.** The position of
-the point with polar canonical coordinates `((r, p_r), (θ, L))` is the point with polar coordinates
-`(r, θ)`. -/
+/-- *Global polar canonical coordinates lie over polar coordinates of the plane.* The position of
+the point with polar canonical coordinates $`((r, p_r), (\theta, L))` is the point with polar
+coordinates $`(r, \theta)`. -/
 theorem fst_polarCanonicalDiffeomorph (y : polarCanonicalCylinder) :
     (polarCanonicalDiffeomorph b y : V × V).1 =
       polarPlaneDiffeomorph b ⟨((y : (ℝ × ℝ) × (AddCircle (2 * π) × ℝ)).1.1,

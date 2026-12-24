@@ -11,88 +11,98 @@ import TauCeti.AlgebraicTopology.UniversalCover.Classification.Existence
 import TauCeti.AlgebraicTopology.UniversalCover.Deck.Fiber.Monodromy
 import TauCeti.Geometry.Symplectic.Floer.Continuation.Homotopy
 import TauCeti.Geometry.Symplectic.Floer.Continuation.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport along seamed strips and the energy identity on the reference-cylinder cover
 
-Let `ψ` be a homeomorphism of a manifold `M`, `γ₀` a `ψ`-seamed path and `C` its path component.
-The Floer theory of a symplectomorphism lifts generators to the reference-cylinder cover
-`TauCeti.Floer.ReferenceCylinderCover γ₀ Iω Ic` of `C`, on whose fibres the action of a
-Hamiltonian is a function (`TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverAction`).
-A Floer strip runs from an input path `γ` to an output path `γ'`. This file lifts it to the cover:
-a lift of the output end determines the lift of the input end, and their actions differ by the
-energy of the strip.
+Let $`\psi` be a homeomorphism of a manifold $`M`, $`\gamma_0` a $`\psi`-seamed path and $`C` its
+path component. The Floer theory of a symplectomorphism lifts generators to the reference-cylinder
+cover $`\operatorname{ReferenceCylinderCover}(\gamma_0, I_\omega, I_c)` of $`C`, on whose fibres the
+action of a Hamiltonian is a function
+({name}`TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverAction`). A Floer strip runs
+from an input path $`\gamma` to an output path $`\gamma'`. This file lifts it to the cover: a lift
+of the output end determines the lift of the input end, and their actions differ by the energy of
+the strip.
 
-A smooth reference cylinder `v` from `γ` to `γ'` is a path of seamed paths. Run backwards, from
-`γ'` to `γ`, it transports the fibre of the cover over `γ'` to the fibre over `γ` by monodromy
-(`TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverTransport`). On the point of a
-reference cylinder `w` from `γ'` to `γ₀` this transport is the point of the glued reference
-cylinder from `γ` that runs through `v` and then through `w`
-(`referenceCylinderCoverTransport_toReferenceCylinderCover`). The transport along two glued
-reference cylinders is the composite of their transports
-(`referenceCylinderCoverTransport_rectangleTrans`), and it commutes with the deck action of the
-period group (`referenceCylinderCoverTransport_vadd`).
+A smooth reference cylinder $`v` from $`\gamma` to $`\gamma'` is a path of seamed paths. Run
+backwards, from $`\gamma'` to $`\gamma`, it transports the fibre of the cover over $`\gamma'` to the
+fibre over $`\gamma` by monodromy
+({forward}`TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverTransport`). On the point
+of a reference cylinder $`w` from $`\gamma'` to $`\gamma_0` this transport is the point of the glued
+reference cylinder from $`\gamma` that runs through $`v` and then through $`w`
+({forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverTransport_toReferenceCylinderCover)}`referenceCylinderCoverTransport_toReferenceCylinderCover`).
+The transport along two glued reference cylinders is the composite of their transports
+({forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverTransport_rectangleTrans)}`referenceCylinderCoverTransport_rectangleTrans`),
+and it commutes with the deck action of the period group
+({forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverTransport_vadd)}`referenceCylinderCoverTransport_vadd`).
 
-Let `v` be the rescaled restriction to `[a, b] × ℝ` of a smooth seamed strip `u`. A point `e` of
-the fibre over the output path `γ' = u(b, ·)` is a lift of the output end, and its transport `T e`
-along `v` is the lift of the input end `γ = u(a, ·)` that follows the strip. For a nondegenerate
-closed two-form `σ` preserved by `φ`, with `ψ = φ⁻¹`, and an `s`-dependent family of Hamiltonians
-`G_z`, the energy identity reads
+Let $`v` be the rescaled restriction to $`[a, b] \times \mathbb{R}` of a smooth seamed strip $`u`. A
+point $`e` of the fibre over the output path $`\gamma' = u(b, \cdot)` is a lift of the output end,
+and its transport $`T(e)` along $`v` is the lift of the input end $`\gamma = u(a, \cdot)` that
+follows the strip. For a nondegenerate closed two-form $`\sigma` preserved by $`\varphi`, with
+$`\psi = \varphi^{-1}`, and an $`s`-dependent family of Hamiltonians $`G_z`, the energy identity
+reads
 
-`E(u) = A_{G(a, ·)}(T e) - A_{G(b, ·)}(e) - ∫∫ ∂_s G(s, t, u(s, t))`
+$`E(u) = A_{G(a, \cdot)}(T(e)) - A_{G(b, \cdot)}(e) - \iint \partial_s G(s, t, u(s, t))`
 
-(`integral_floerEnergyDensity_eq_referenceCylinderCoverAction_sub_sub_integral`), for the action
-`A_H(γ, w) = ∫_w σ - ∫₀¹ H(t, γ(t)) dt` on the fibres of the cover. No vanishing of `σ` on seamed
-tori is assumed: the area of a torus swept out by a loop of seamed paths is recorded by the deck
-group of the cover, through the recapping law
-(`TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverAction_vadd`).
+({forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.integral_floerEnergyDensity_eq_referenceCylinderCoverAction_sub_sub_integral)}`integral_floerEnergyDensity_eq_referenceCylinderCoverAction_sub_sub_integral`),
+for the action $`A_H(\gamma, w) = \int_w \sigma - \int_0^1 H(t, \gamma(t))\, dt` on the fibres of
+the cover. No vanishing of $`\sigma` on seamed tori is assumed: the area of a torus swept out by a
+loop of seamed paths is recorded by the deck group of the cover, through the recapping law
+({name}`TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverAction_vadd`).
 
-For a solution of the Floer equation and almost complex structures tamed by `σ` the energy density
-is nonnegative, so:
+For a solution of the Floer equation and almost complex structures tamed by $`\sigma` the energy
+density is nonnegative, so:
 
 * the action on the cover decreases along a seamed Floer strip, from the lift of the input end to
-  that of the output end (`referenceCylinderCoverAction_le_referenceCylinderCoverAction`);
+  that of the output end
+  ({forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverAction_le_referenceCylinderCoverAction)}`referenceCylinderCoverAction_le_referenceCylinderCoverAction`);
 * monotone homotopies preserve the action filtration on the cover
-  (`referenceCylinderCoverAction_le_referenceCylinderCoverAction_of_monotone`);
-* a seamed continuation strip from `H₀` to `H₁` shifts it by at most `∫₀¹ h` when
-  `H₀ - H₁ ≤ h`
-  (`referenceCylinderCoverAction_le_referenceCylinderCoverAction_add_of_continuationHomotopy`).
+  ({forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverAction_le_referenceCylinderCoverAction_of_monotone)}`referenceCylinderCoverAction_le_referenceCylinderCoverAction_of_monotone`);
+* a seamed continuation strip from $`H_0` to $`H_1` shifts it by at most $`\int_0^1 h` when
+  $`H_0 - H_1 \le h`
+  ({forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverAction_le_referenceCylinderCoverAction_add_of_continuationHomotopy)}`referenceCylinderCoverAction_le_referenceCylinderCoverAction_add_of_continuationHomotopy`).
 
-These are the reference-cylinder-cover forms of the energy identities of seamed strips relative
-to a reference path in `TauCeti.Geometry.Symplectic.Floer.CylinderAction`, which assume that `σ`
-vanishes on seamed tori.
+These are the reference-cylinder-cover forms of the energy identities of seamed strips relative to a
+reference path in {module}`TauCeti.Geometry.Symplectic.Floer.CylinderAction`, which assume that
+$`\sigma` vanishes on seamed tori.
 
 ## Main definitions
 
-* `TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverTransport`: the transport of the
-  reference-cylinder cover along a reference cylinder, from the fibre over its final path to the
-  fibre over its initial path.
+* {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverTransport`: the transport
+  of the reference-cylinder cover along a reference cylinder, from the fibre over its final path to
+  the fibre over its initial path.
 
 ## Main results
 
-* `referenceCylinderCoverTransport_toReferenceCylinderCover`: the transport of the point of a
-  reference cylinder is the point of the glued cylinder.
-* `referenceCylinderCoverTransport_rectangleTrans`: the transport along glued reference cylinders
-  is the composite of their transports.
-* `TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverTransport_vadd`: the transport
-  commutes with the deck action of the period group.
-* `referenceCylinderCoverAction_referenceCylinderCoverTransport_sub`: the action shift of the
-  transport along a reference cylinder is the shift of the actions measured against reference
-  cylinders, which reduces the estimates below to those of `TauCeti.cylinderAction`.
-* `integral_floerEnergyDensity_eq_referenceCylinderCoverAction_sub_sub_integral`,
-  `integral_floerEnergyDensity_eq_referenceCylinderCoverAction_sub`: the energy of a seamed strip
-  is the drop of the action on the cover, minus the integrated curvature.
-* `referenceCylinderCoverAction_le_referenceCylinderCoverAction`: the action on the cover
-  decreases along seamed Floer strips.
-* `referenceCylinderCoverAction_le_referenceCylinderCoverAction_of_monotone`,
-  `referenceCylinderCoverAction_le_referenceCylinderCoverAction_add_of_continuationHomotopy`: the
-  action filtration on the cover under monotone homotopies and continuation strips.
+* {forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverTransport_toReferenceCylinderCover)}`referenceCylinderCoverTransport_toReferenceCylinderCover`:
+  the transport of the point of a reference cylinder is the point of the glued cylinder.
+* {forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverTransport_rectangleTrans)}`referenceCylinderCoverTransport_rectangleTrans`:
+  the transport along glued reference cylinders is the composite of their transports.
+* {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverTransport_vadd`: the
+  transport commutes with the deck action of the period group.
+* {forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverAction_referenceCylinderCoverTransport_sub)}`referenceCylinderCoverAction_referenceCylinderCoverTransport_sub`:
+  the action shift of the transport along a reference cylinder is the shift of the actions measured
+  against reference cylinders, which reduces the estimates below to those of
+  {name}`TauCeti.cylinderAction`.
+* {forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.integral_floerEnergyDensity_eq_referenceCylinderCoverAction_sub_sub_integral)}`integral_floerEnergyDensity_eq_referenceCylinderCoverAction_sub_sub_integral`,
+  {forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.integral_floerEnergyDensity_eq_referenceCylinderCoverAction_sub)}`integral_floerEnergyDensity_eq_referenceCylinderCoverAction_sub`:
+  the energy of a seamed strip is the drop of the action on the cover, minus the integrated
+  curvature.
+* {forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverAction_le_referenceCylinderCoverAction)}`referenceCylinderCoverAction_le_referenceCylinderCoverAction`:
+  the action on the cover decreases along seamed Floer strips.
+* {forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverAction_le_referenceCylinderCoverAction_of_monotone)}`referenceCylinderCoverAction_le_referenceCylinderCoverAction_of_monotone`,
+  {forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverAction_le_referenceCylinderCoverAction_add_of_continuationHomotopy)}`referenceCylinderCoverAction_le_referenceCylinderCoverAction_add_of_continuationHomotopy`:
+  the action filtration on the cover under monotone homotopies and continuation strips.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. 120 (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. 120 (1989),
   575–611, on the action and energy of strips through paths seamed by a symplectomorphism.
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in *The Floer memorial
   volume*, Progr. Math. 133 (1995), 483–524, on the energy identity on the covering space of
   the loop space.
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori,
@@ -113,9 +123,9 @@ namespace IsSmoothReferenceCylinder
 variable {E HM M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace HM]
   {I : ModelWithCorners ℝ E HM} [TopologicalSpace M] [ChartedSpace HM M]
 
-/-- For a seamed strip `u` from `γ = u (a, ·)` to `γ' = u (b, ·)` and a reference cylinder `r'`
-from `γ'`, the start of `r'` is the end `u (b, ·)` of the strip for all times `t`: both are the
-seamed extension of `γ'`. -/
+/-- For a seamed strip {lean}`u` from $`\gamma = u (a, \cdot)` to $`\gamma' = u (b, \cdot)` and a
+reference cylinder {lean}`r'` from {lean}`γ'`, the start of {lean}`r'` is the end $`u (b, \cdot)` of
+the strip for all times {lean}`t`: both are the seamed extension of {lean}`γ'`. -/
 private theorem apply_zero_eq_of_comp_prodMap_affine {ψ : M ≃ₜ M} {γ γ' γ₀ : SeamedPath ψ}
     {u r' : ℝ × ℝ → M} {a b : ℝ} (hr' : IsSmoothReferenceCylinder I ψ γ' γ₀ r')
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u) (hseam : ∀ s t, u (s, t + 1) = ψ (u (s, t)))
@@ -138,11 +148,12 @@ variable {ψ : M ≃ₜ M} {γ γ' γ₀ : SeamedPath ψ} {v w : ℝ × ℝ → 
   (Ic : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
     (TopCat.of (MappingTorus ψ)) →+ ℤ)
 
-/-- **Transport of the reference-cylinder cover along a reference cylinder.** For a smooth
-reference cylinder `v` from `γ` to `γ'`, with `γ'` in the path component of `γ₀`, the monodromy of
-the reference-cylinder cover along the path of seamed paths of `v`, run backwards from `γ'` to
-`γ`: it carries the fibre over `γ'` to the fibre over `γ`. When `v` is a rescaled Floer strip, it
-carries a lift of the output end of the strip to the lift of its input end. -/
+/-- *Transport of the reference-cylinder cover along a reference cylinder.* For a smooth reference
+cylinder {lean}`v` from {lean}`γ` to {lean}`γ'`, with {lean}`γ'` in the path component of
+{lean}`γ₀`, the monodromy of the reference-cylinder cover along the path of seamed paths of
+{lean}`v`, run backwards from {lean}`γ'` to {lean}`γ`: it carries the fibre over {lean}`γ'` to the
+fibre over {lean}`γ`. When {lean}`v` is a rescaled Floer strip, it carries a lift of the output end
+of the strip to the lift of its input end. -/
 def referenceCylinderCoverTransport (hv : IsSmoothReferenceCylinder I ψ γ γ' v)
     (hγ' : γ' ∈ pathComponent γ₀) :
     referenceCylinderCoverProj γ₀ Iω Ic ⁻¹' {⟨γ', hγ'⟩} → referenceCylinderCoverProj γ₀ Iω Ic ⁻¹'
@@ -159,10 +170,10 @@ theorem referenceCylinderCoverTransport_def (hv : IsSmoothReferenceCylinder I ψ
         (Path.Homotopic.Quotient.mk (hv.componentPathOfMem hγ')) :=
   (rfl)
 
-/-- **The transport of the point of a reference cylinder is the point of the glued cylinder.**
-Transporting the point of a reference cylinder `w` from `γ'` to `γ₀` along a reference cylinder
-`v` from `γ` to `γ'` gives the point of the glued reference cylinder from `γ` that runs through `v`
-and then through `w`. -/
+/-- *The transport of the point of a reference cylinder is the point of the glued cylinder.*
+Transporting the point of a reference cylinder {lean}`w` from {lean}`γ'` to {lean}`γ₀` along a
+reference cylinder {lean}`v` from {lean}`γ` to {lean}`γ'` gives the point of the glued reference
+cylinder from {lean}`γ` that runs through {lean}`v` and then through {lean}`w`. -/
 @[simp]
 theorem referenceCylinderCoverTransport_toReferenceCylinderCover
     (hv : IsSmoothReferenceCylinder I ψ γ γ' v) (hw : IsSmoothReferenceCylinder I ψ γ' γ₀ w) :
@@ -179,9 +190,10 @@ theorem referenceCylinderCoverTransport_toReferenceCylinderCover
     coe_toReferenceCylinderCover, toUniversalCover_rectangleTrans hv hw,
     Path.Homotopic.Quotient.mk_trans]
 
-/-- **Transport along glued reference cylinders.** The transport along the concatenation of a
-reference cylinder `v` from `γ` to `γ'` and a reference cylinder `v'` from `γ'` to `γ''` is the
-transport along `v'`, followed by the transport along `v`. -/
+/-- *Transport along glued reference cylinders.* The transport along the concatenation of a
+reference cylinder {lean}`v` from {lean}`γ` to {lean}`γ'` and a reference cylinder {lean}`v'` from
+{lean}`γ'` to {lean}`γ''` is the transport along {lean}`v'`, followed by the transport along
+{lean}`v`. -/
 theorem referenceCylinderCoverTransport_rectangleTrans {γ'' : SeamedPath ψ} {v' : ℝ × ℝ → M}
     (hv : IsSmoothReferenceCylinder I ψ γ γ' v) (hv' : IsSmoothReferenceCylinder I ψ γ' γ'' v')
     (hγ'' : γ'' ∈ pathComponent γ₀) (e : referenceCylinderCoverProj γ₀ Iω Ic ⁻¹' {⟨γ'', hγ''⟩}) :
@@ -192,9 +204,9 @@ theorem referenceCylinderCoverTransport_rectangleTrans {γ'' : SeamedPath ψ} {v
     Path.Homotopic.Quotient.mk_trans]
   exact IsCoveringMap.monodromy_trans_apply _ _ _ e
 
-/-- **The transport commutes with the deck action of the period group**: transporting the
-translate of a point by a class `g` of the period group gives the translate by `g` of its
-transport. -/
+/-- *The transport commutes with the deck action of the period group*: transporting the translate of
+a point by a class {lean}`g` of the period group gives the translate by {lean}`g` of its transport.
+-/
 @[simp]
 theorem referenceCylinderCoverTransport_vadd (hv : IsSmoothReferenceCylinder I ψ γ γ' v)
     (hγ' : γ' ∈ pathComponent γ₀) (g : seamedPeriodGroup γ₀ Iω Ic)
@@ -223,11 +235,12 @@ variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [LocallyComp
   (Ic : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
     (TopCat.of (MappingTorus φ.toHomeomorph.symm)) →+ ℤ)
 
-/-- **The action shift of the transport along a reference cylinder.** Let `v` be a smooth reference
-cylinder from `γ` to `γ'`, and `r`, `r'` smooth reference cylinders from `γ` and `γ'` to `γ₀`. For
-every point `e` of the fibre over `γ'` and Hamiltonians `H` and `H'`, the action `A_H` of the
-transport `T e` along `v` minus the action `A_{H'}(e)` is the action `A_H` measured against the
-glued cylinder `v # r'` minus the action `A_{H'}` measured against `r'`. -/
+/-- *The action shift of the transport along a reference cylinder.* Let {lean}`v` be a smooth
+reference cylinder from {lean}`γ` to {lean}`γ'`, and {lean}`r`, {lean}`r'` smooth reference
+cylinders from {lean}`γ` and {lean}`γ'` to {lean}`γ₀`. For every point {lean}`e` of the fibre over
+{lean}`γ'` and Hamiltonians {lean}`H` and {lean}`H'`, the action $`A_H` of the transport $`T(e)`
+along {lean}`v` minus the action $`A_{H'}(e)` is the action $`A_H` measured against the glued
+cylinder $`v \# r'` minus the action $`A_{H'}` measured against {lean}`r'`. -/
 theorem referenceCylinderCoverAction_referenceCylinderCoverTransport_sub
     {v : ℝ × ℝ → M} (hv : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ' v)
     (hr : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ r)
@@ -247,15 +260,17 @@ theorem referenceCylinderCoverAction_referenceCylinderCoverTransport_sub
     referenceCylinderCoverAction_toReferenceCylinderCover]
   ring
 
-/-- **The energy of a seamed strip on the reference-cylinder cover.** Let `σ` be a nondegenerate
-closed two-form preserved by `φ`, `G_z`, `z = (s, t)`, a `C¹` family of Hamiltonians, and
-`u : ℝ × ℝ → M` smooth with the seam relation `u (s, t + 1) = φ⁻¹ (u (s, t))`, running from the
-seamed path `γ = u (a, ·)` to `γ' = u (b, ·)`. Let `T` be the transport of the reference-cylinder
-cover along `u` restricted to `[a, b] × ℝ`, from the fibre over `γ'` to the fibre over `γ`. Then
-for every point `e` of the fibre over `γ'`, the Floer energy of `u` over `[a, b] × [0, 1]` for the
-perturbation `K = G_z dt` is `A_{G(a, ·)}(T e) - A_{G(b, ·)}(e)` minus the integral of the
-curvature `∂_s G` along `u`, for the actions on the fibres over `γ` and over `γ'`, defined from any
-smooth reference cylinders `r` and `r'` to `γ₀`. -/
+/-- *The energy of a seamed strip on the reference-cylinder cover.* Let {lean}`σ` be a nondegenerate
+closed two-form preserved by {lean}`φ`, $`G_z`, $`z = (s, t)`, a $`C^1` family of Hamiltonians, and
+$`u : \mathbb{R} \times \mathbb{R} \to M` smooth with the seam relation
+$`u (s, t + 1) = \varphi^{-1} (u (s, t))`, running from the seamed path $`\gamma = u (a, \cdot)` to
+$`\gamma' = u (b, \cdot)`. Let $`T` be the transport of the reference-cylinder cover along {lean}`u`
+restricted to $`[a, b] \times \mathbb{R}`, from the fibre over {lean}`γ'` to the fibre over
+{lean}`γ`. Then for every point {lean}`e` of the fibre over {lean}`γ'`, the Floer energy of
+{lean}`u` over $`[a, b] \times [0, 1]` for the perturbation $`K = G_z dt` is
+$`A_{G(a, \cdot)}(T e) - A_{G(b, \cdot)}(e)` minus the integral of the curvature $`\partial_s G`
+along {lean}`u`, for the actions on the fibres over {lean}`γ` and over {lean}`γ'`, defined from any
+smooth reference cylinders {lean}`r` and {lean}`r'` to {lean}`γ₀`. -/
 theorem integral_floerEnergyDensity_eq_referenceCylinderCoverAction_sub_sub_integral
     (hω : σ.IsNondegenerate) {G : ℝ × ℝ → M → ℝ}
     (hG : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry G)) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u)
@@ -278,12 +293,12 @@ theorem integral_floerEnergyDensity_eq_referenceCylinderCoverAction_sub_sub_inte
       (hr'.apply_zero_eq_of_comp_prodMap_affine hu hseam h₀ h₁),
     ← referenceCylinderCoverAction_referenceCylinderCoverTransport_sub hσ hσc Ic hv hr hr']
 
-/-- **The energy of a seamed strip is the drop of the action on the reference-cylinder cover.**
-Under the hypotheses of
-`integral_floerEnergyDensity_eq_referenceCylinderCoverAction_sub_sub_integral`,
-for a `C¹` time-dependent Hamiltonian `H` and the cylindrical perturbation `K = H_t dt`, the Floer
-energy of `u` over `[a, b] × [0, 1]` is `A_H(T e) - A_H(e)` for every point `e` of the fibre over
-the output path `γ'`. -/
+/-- *The energy of a seamed strip is the drop of the action on the reference-cylinder cover.* Under
+the hypotheses of
+{name}`integral_floerEnergyDensity_eq_referenceCylinderCoverAction_sub_sub_integral`, for a $`C^1`
+time-dependent Hamiltonian {lean}`H` and the cylindrical perturbation $`K = H_t dt`, the Floer
+energy of {lean}`u` over $`[a, b] \times [0, 1]` is $`A_H(T e) - A_H(e)` for every point {lean}`e`
+of the fibre over the output path {lean}`γ'`. -/
 theorem integral_floerEnergyDensity_eq_referenceCylinderCoverAction_sub
     (hω : σ.IsNondegenerate) {H : ℝ → M → ℝ} (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u)
@@ -303,13 +318,14 @@ theorem integral_floerEnergyDensity_eq_referenceCylinderCoverAction_sub
     (Floer.contMDiff_uncurry_comp_snd hH) hu hseam hab h₀ h₁ hr hr' e]
   simp [fderiv_cylindrical_apply_stdComplexLineReal]
 
-/-- **The action estimate on the reference-cylinder cover along a seamed Floer strip for an
-`s`-dependent perturbation.** Under the hypotheses of
-`integral_floerEnergyDensity_eq_referenceCylinderCoverAction_sub_sub_integral`,
-if `u` solves the Floer equation `∂_s u + J (∂_t u - X_{G_z}(u)) = 0` on `[a, b] × [0, 1]` for
-almost complex structures `J z` on `T_{u z} M` tamed by `σ`, then the action `A_{G(b, ·)}(e)` of a
-lift `e` of the output end is at most the action `A_{G(a, ·)}(T e)` of the lift of the input end
-minus the integral of `∂_s G` along `u`. -/
+/-- *The action estimate on the reference-cylinder cover along a seamed Floer strip for an
+$`s`-dependent perturbation.* Under the hypotheses of
+{name}`integral_floerEnergyDensity_eq_referenceCylinderCoverAction_sub_sub_integral`, if {lean}`u`
+solves the Floer equation $`\partial_s u + J (\partial_t u - X_{G_z}(u)) = 0` on
+$`[a, b] \times [0, 1]` for almost complex structures $`J(z)` on $`T_{u z} M` tamed by {lean}`σ`,
+then the action $`A_{G(b, \cdot)}(e)` of a lift {lean}`e` of the output end is at most the action
+$`A_{G(a, \cdot)}(T e)` of the lift of the input end minus the integral of $`\partial_s G` along
+{lean}`u`. -/
 theorem referenceCylinderCoverAction_le_referenceCylinderCoverAction_sub_integral
     (hω : σ.IsNondegenerate) {G : ℝ × ℝ → M → ℝ}
     (hG : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry G)) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u)
@@ -338,12 +354,12 @@ theorem referenceCylinderCoverAction_le_referenceCylinderCoverAction_sub_integra
     J hJ hfloer
   linarith
 
-/-- **The action on the reference-cylinder cover decreases along seamed Floer strips.** Under the
-hypotheses of
-`integral_floerEnergyDensity_eq_referenceCylinderCoverAction_sub`, if
-`u` solves the Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on `[a, b] × [0, 1]` for almost
-complex structures `J z` on `T_{u z} M` tamed by `σ`, then the action `A_H(e)` of a lift `e` of
-the output end is at most the action `A_H(T e)` of the lift of the input end. -/
+/-- *The action on the reference-cylinder cover decreases along seamed Floer strips.* Under the
+hypotheses of {name}`integral_floerEnergyDensity_eq_referenceCylinderCoverAction_sub`, if {lean}`u`
+solves the Floer equation $`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` on
+$`[a, b] \times [0, 1]` for almost complex structures $`J(z)` on $`T_{u z} M` tamed by {lean}`σ`,
+then the action $`A_H(e)` of a lift {lean}`e` of the output end is at most the action $`A_H(T e)` of
+the lift of the input end. -/
 theorem referenceCylinderCoverAction_le_referenceCylinderCoverAction (hω : σ.IsNondegenerate)
     {H : ℝ → M → ℝ} (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u)
@@ -371,11 +387,11 @@ theorem referenceCylinderCoverAction_le_referenceCylinderCoverAction (hω : σ.I
     J hJ hfloer
   linarith
 
-/-- **Monotone homotopies preserve the action filtration on the reference-cylinder cover.** Under
-the hypotheses of
-`referenceCylinderCoverAction_le_referenceCylinderCoverAction_sub_integral`,
-if every `s ↦ G_{(s, t)}(x)` is monotone, then the action `A_{G(b, ·)}(e)` of a lift `e` of the
-output end is at most the action `A_{G(a, ·)}(T e)` of the lift of the input end. -/
+/-- *Monotone homotopies preserve the action filtration on the reference-cylinder cover.* Under the
+hypotheses of {name}`referenceCylinderCoverAction_le_referenceCylinderCoverAction_sub_integral`, if
+every $`s \mapsto G_{(s, t)}(x)` is monotone, then the action $`A_{G(b, \cdot)}(e)` of a lift
+{lean}`e` of the output end is at most the action $`A_{G(a, \cdot)}(T e)` of the lift of the input
+end. -/
 theorem referenceCylinderCoverAction_le_referenceCylinderCoverAction_of_monotone
     (hω : σ.IsNondegenerate) {G : ℝ × ℝ → M → ℝ}
     (hG : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry G))
@@ -404,14 +420,14 @@ theorem referenceCylinderCoverAction_le_referenceCylinderCoverAction_of_monotone
     J hJ hfloer
   linarith
 
-/-- **The action shift of a seamed continuation strip on the reference-cylinder cover.** Let
-`H₀` and `H₁` be `C¹` time-dependent Hamiltonians with `H₀ - H₁ ≤ h` on `[0, 1]`, uniformly on the
-manifold, for a function `h` integrable on `[0, 1]`. Under the hypotheses of
-`referenceCylinderCoverAction_le_referenceCylinderCoverAction_sub_integral`
-for the continuation homotopy `G` from `H₀` to `H₁`, with `a ≤ 0` and `1 ≤ b`, the action
-`A_{H₁}(e)` of a lift `e` of the output end is at most the action `A_{H₀}(T e)` of the lift of the
-input end plus `∫₀¹ h`. When `H₀ ≤ H₁`, taking `h = 0` shows that seamed continuation strips
-preserve the action filtration on the cover. -/
+/-- *The action shift of a seamed continuation strip on the reference-cylinder cover.* Let
+{lean}`H₀` and {lean}`H₁` be $`C^1` time-dependent Hamiltonians with $`H_0 - H_1 \le h` on
+$`[0, 1]`, uniformly on the manifold, for a function {lean}`h` integrable on $`[0, 1]`. Under the
+hypotheses of {name}`referenceCylinderCoverAction_le_referenceCylinderCoverAction_sub_integral` for
+the continuation homotopy $`G` from {lean}`H₀` to {lean}`H₁`, with $`a \le 0` and $`1 \le b`, the
+action $`A_{H_1}(e)` of a lift {lean}`e` of the output end is at most the action $`A_{H_0}(T e)` of
+the lift of the input end plus $`\int_0^1 h`. When $`H_0 \le H_1`, taking $`h = 0` shows that seamed
+continuation strips preserve the action filtration on the cover. -/
 theorem
     referenceCylinderCoverAction_le_referenceCylinderCoverAction_add_of_continuationHomotopy
     (hω : σ.IsNondegenerate) {H₀ H₁ : ℝ → M → ℝ} (hH₀ : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H₀))

@@ -14,72 +14,83 @@ import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.IntervalIntegral.Slice
 import TauCeti.Analysis.Calculus.ParametricIntegral.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized Floer operator along a time-independent cylinder
 
-Let `(V, ω)` be a symplectic vector space whose inner product is the metric `g = ω(·, J ·)` of a
-constant compatible almost complex structure `J`, and let `H : V → ℝ` be an autonomous
-Hamiltonian. A map `(s, t) ↦ γ(s)` solves the Floer equation of `K = H dt` exactly when
-`γ' = J X_H(γ)`, that is, when `γ` is a gradient line of `H`
-(`TauCeti.SymplecticForm.Invariant.isComplexLinearMap_perturbedFDeriv_comp_fst_iff`). Conversely,
-if `H` is `C³` with `‖dX_H‖ ≤ a < 2π` and `‖d²X_H‖ ≤ c`, then a `C³` Floer cylinder `u` of period
-one in `t` with `‖du‖ ≤ M`, where `c M < 2 (2π - a)²`, is of this form
-(`TauCeti.SymplecticForm.eq_comp_fst_of_isComplexLinearMap_perturbedFDeriv`). This file studies the
-linearized Floer operator along such a time-independent cylinder `u(s, t) = γ(s)`,
+Let $`(V, \omega)` be a symplectic vector space whose inner product is the metric
+$`g = \omega(\cdot, J \cdot)` of a constant compatible almost complex structure $`J`, and let
+$`H : V \to \mathbb{R}` be an autonomous Hamiltonian. A map $`(s, t) \mapsto \gamma(s)` solves the
+Floer equation of $`K = H \, dt` exactly when $`\gamma' = J X_H(\gamma)`, that is, when $`\gamma` is
+a gradient line of $`H`
+({name}`TauCeti.SymplecticForm.Invariant.isComplexLinearMap_perturbedFDeriv_comp_fst_iff`).
+Conversely, if $`H` is $`C^3` with $`\|dX_H\| \le a < 2\pi` and $`\|d^2X_H\| \le c`, then a $`C^3`
+Floer cylinder $`u` of period one in $`t` with $`\|du\| \le M`, where $`c M < 2 (2\pi - a)^2`, is of
+this form ({name}`TauCeti.SymplecticForm.eq_comp_fst_of_isComplexLinearMap_perturbedFDeriv`). This
+file studies the linearized Floer operator along such a time-independent cylinder
+$`u(s, t) = \gamma(s)`,
 
-`D ξ = ∂s ξ + J (∂t ξ - dX_H(γ(s)) ξ)`
+$`D \xi = \partial_s \xi + J (\partial_t \xi - dX_H(\gamma(s)) \xi)`
 
-(`TauCeti.SymplecticForm.floerLinearization_const_eq`), and compares it with the linearization
-`ζ ↦ ζ' - J dX_H(γ) ζ` of the ordinary differential equation `γ' = J X_H(γ)` of the gradient lines,
-the Morse operator along `γ`. The coefficients of `D` do not depend on `t`, so `D` preserves the
-splitting of a map `ξ` of period one in `t` into its slice average and the rest.
+({name}`TauCeti.SymplecticForm.floerLinearization_const_eq`), and compares it with the linearization
+$`\zeta \mapsto \zeta' - J \, dX_H(\gamma) \zeta` of the ordinary differential equation
+$`\gamma' = J X_H(\gamma)` of the gradient lines, the Morse operator along $`\gamma`. The
+coefficients of $`D` do not depend on $`t`, so $`D` preserves the splitting of a map $`\xi` of
+period one in $`t` into its slice average and the rest.
 
-* **The zero Fourier mode.** For a `C¹` map `ξ` of period one in `t`, the slice average of `D ξ`
-  is the Morse operator applied to the slice average `ξbar(s) = ∫₀¹ ξ(s, t) dt`:
-  `∫₀¹ D ξ(s, t) dt = ξbar'(s) - J dX_H(γ(s)) ξbar(s)`
-  (`TauCeti.SymplecticForm.intervalIntegral_floerLinearization_comp_fst`).
-* **Maps that do not depend on `t`.** On the map `(s, t) ↦ ζ(s)` of a curve, `D` is the Morse
-  operator: `D ζ = ζ' - J dX_H(γ) ζ` (`TauCeti.SymplecticForm.floerLinearization_comp_fst`, along
-  any map). So on the mean-zero part,
-  `D (ξ - ξbar) = D ξ - (ξbar' - J dX_H(γ) ξbar)`
-  (`TauCeti.SymplecticForm.floerLinearization_sub_intervalIntegral`).
+* *The zero Fourier mode.* For a $`C^1` map $`\xi` of period one in $`t`, the slice average of
+  $`D \xi` is the Morse operator applied to the slice average
+  $`\bar{\xi}(s) = \int_0^1 \xi(s, t) \, dt`:
+  $`\int_0^1 D \xi(s, t) \, dt = \bar{\xi}'(s) - J \, dX_H(\gamma(s)) \bar{\xi}(s)`
+  ({forward}`TauCeti.SymplecticForm.intervalIntegral_floerLinearization_comp_fst`).
+* *Maps that do not depend on $`t`.* On the map $`(s, t) \mapsto \zeta(s)` of a curve, $`D` is the
+  Morse operator: $`D \zeta = \zeta' - J \, dX_H(\gamma) \zeta`
+  ({name}`TauCeti.SymplecticForm.floerLinearization_comp_fst`, along any map). So on the mean-zero
+  part, $`D (\xi - \bar{\xi}) = D \xi - (\bar{\xi}' - J \, dX_H(\gamma) \bar{\xi})`
+  ({forward}`TauCeti.SymplecticForm.floerLinearization_sub_intervalIntegral`).
 
-  These two statements hold more generally for Hamiltonians `H_s` depending on `s`, as for
-  continuation data `K = H_s dt`, with `dX_{H_s}(γ(s))` in place of `dX_H(γ(s))`.
-* **The kernel.** Let `H` be `C³` with `‖dX_H‖ ≤ a < 2π` and `‖d²X_H‖ ≤ c`, and let `γ` be `C¹`
-  with `‖γ'‖ ≤ M`, where `c M < 2 (2π - a)²`. Let `ξ` be a `C²` map of period one in `t` whose
-  mean-zero part `ξ - ξbar` is bounded; `ξ` itself may grow as `s → ±∞`, and a bound on `∂t ξ` or
-  on `ξ` suffices. If `D ξ = 0`, then `ξ` does not depend on `t`
-  (`TauCeti.SymplecticForm.eq_comp_fst_of_floerLinearization_eq_zero`): for each `r`, the
-  difference `ξ(s, t + r) - ξ(s, t)` is again a bounded solution of `D η = 0` of period one in `t`
-  whose slices have mean zero, since the coefficients of `D` do not depend on `t`, and it vanishes
-  by the slice-energy argument with Wirtinger's inequality
-  (`TauCeti.SymplecticForm.eq_zero_of_floerLinearization_eq_zero`). So the remaining modes carry no
-  kernel: `D ξ = 0` exactly when `ξ` does not depend on `t` and `ζ(s) = ξ(s, 0)` solves the
-  linearized gradient equation `ζ' = d(∇H)(γ) ζ`, where `J dX_H = d(∇H)` is the Hessian operator
-  of `H` (`TauCeti.SymplecticForm.forall_floerLinearization_eq_zero_iff`). For bounded `ξ` this
-  reads `ζ' = J dX_H(γ) ζ`
-  (`TauCeti.SymplecticForm.forall_floerLinearization_comp_fst_eq_zero_iff`).
-* **The adjoint equation.** Under the same hypotheses, a bounded `C²` map `η` of period one in `t`
-  solves the formal adjoint equation `-∂s η + J (∂t η - dX_H(γ(s)) η) = 0` exactly when it does not
-  depend on `t` and `ζ(s) = η(s, 0)` solves `ζ' = -J dX_H(γ) ζ`
-  (`TauCeti.SymplecticForm.forall_neg_fderiv_add_eq_zero_iff`). The reflection `s ↦ -s` turns
-  the adjoint equation along `γ` into the equation `D η = 0` along `s ↦ γ(-s)`.
+  These two statements hold more generally for Hamiltonians $`H_s` depending on $`s`, as for
+  continuation data $`K = H_s dt`, with $`dX_{H_s}(\gamma(s))` in place of $`dX_H(\gamma(s))`.
+* *The kernel.* Let $`H` be $`C^3` with $`\|dX_H\| \le a < 2\pi` and $`\|d^2X_H\| \le c`, and let
+  $`\gamma` be $`C^1` with $`\|\gamma'\| \le M`, where $`c M < 2 (2\pi - a)^2`. Let $`\xi` be a
+  $`C^2` map of period one in $`t` whose mean-zero part $`\xi - \bar{\xi}` is bounded; $`\xi` itself
+  may grow as $`s \to \pm\infty`, and a bound on $`\partial t \xi` or on $`\xi` suffices. If
+  $`D \xi = 0`, then $`\xi` does not depend on $`t`
+  ({forward}`TauCeti.SymplecticForm.eq_comp_fst_of_floerLinearization_eq_zero`): for each $`r`, the
+  difference $`\xi(s, t + r) - \xi(s, t)` is again a bounded solution of $`D \eta = 0` of period one
+  in $`t` whose slices have mean zero, since the coefficients of $`D` do not depend on $`t`, and it
+  vanishes by the slice-energy argument with Wirtinger's inequality
+  ({name}`TauCeti.SymplecticForm.eq_zero_of_floerLinearization_eq_zero`). So the remaining modes
+  carry no kernel: $`D \xi = 0` exactly when $`\xi` does not depend on $`t` and
+  $`\zeta(s) = \xi(s, 0)` solves the linearized gradient equation
+  $`\zeta' = d(\nabla H)(\gamma) \zeta`, where $`J \, dX_H = d(\nabla H)` is the Hessian operator of
+  $`H` ({forward}`TauCeti.SymplecticForm.forall_floerLinearization_eq_zero_iff`). For bounded $`\xi`
+  this reads $`\zeta' = J \, dX_H(\gamma) \zeta`
+  ({forward}`TauCeti.SymplecticForm.forall_floerLinearization_comp_fst_eq_zero_iff`).
+* *The adjoint equation.* Under the same hypotheses, a bounded $`C^2` map $`\eta` of period one in
+  $`t` solves the formal adjoint equation
+  $`-\partial_s \eta + J (\partial_t \eta - dX_H(\gamma(s)) \eta) = 0` exactly when it does not
+  depend on $`t` and $`\zeta(s) = \eta(s, 0)` solves $`\zeta' = -J \, dX_H(\gamma) \zeta`
+  ({forward}`TauCeti.SymplecticForm.forall_neg_fderiv_add_eq_zero_iff`). The reflection
+  $`s \mapsto -s` turns the adjoint equation along $`\gamma` into the equation $`D \eta = 0` along
+  $`s \mapsto \gamma(-s)`.
 
-So the bounded kernels of `D` and of its formal adjoint along a time-independent cylinder are
-those of the Morse operator `∂s - J dX_H(γ)` and of its adjoint `-∂s - J dX_H(γ)`, embedded as
-functions of `s` alone: the nonzero Fourier modes contribute nothing, because a loop `ζ` of mean
-zero has `‖ζ'‖ ≥ 2π ‖ζ‖` in `L²` by Wirtinger's inequality. These are statements about classical
-solutions; the Sobolev realization of `D`, its Fredholm index and the transversality of the
-cylinder are not treated here.
+So the bounded kernels of $`D` and of its formal adjoint along a time-independent cylinder are those
+of the Morse operator $`\partial_s - J \, dX_H(\gamma)` and of its adjoint
+$`-\partial_s - J \, dX_H(\gamma)`, embedded as functions of $`s` alone: the nonzero Fourier modes
+contribute nothing, because a loop $`\zeta` of mean zero has $`\|\zeta'\| \ge 2\pi \|\zeta\|` in
+$`L^2` by Wirtinger's inequality. These are statements about classical solutions; the Sobolev
+realization of $`D`, its Fredholm index and the transversality of the cylinder are not treated here.
 
 ## References
 
-* A. Floer, *Witten's complex and infinite dimensional Morse theory*, J. Differential Geom.
-  **30** (1989), 207–221.
+* A. Floer, _Witten's complex and infinite dimensional Morse theory_, J. Differential Geom.
+  *30* (1989), 207–221.
 * D. Salamon and E. Zehnder, *Morse theory for periodic solutions of Hamiltonian systems and the
-  Maslov index*, Comm. Pure Appl. Math. **45** (1992), 1303–1360, on the linearized operator at
+  Maslov index*, Comm. Pure Appl. Math. *45* (1992), 1303–1360, on the linearized operator at
   time-independent solutions of a small Hamiltonian.
 -/
 
@@ -95,11 +106,13 @@ section ZeroMode
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {J : AlmostComplexStructure V} {H : ℝ → V → ℝ}
 
-/-- **The zero Fourier mode of the linearized operator is the Morse operator.** Along a
-time-independent cylinder `u(s, t) = γ(s)` and for Hamiltonians `H_s` depending on `s` alone, the
-slice average of the linearized Floer operator `D ξ = ∂s ξ + J (∂t ξ - dX_{H_s}(γ(s)) ξ)` applied
-to a `C¹` map `ξ` of period one in `t` is the operator `ζ ↦ ζ' - J dX_{H_s}(γ) ζ` applied to the
-slice average `ξbar(s) = ∫₀¹ ξ(s, t) dt`. -/
+/-- *The zero Fourier mode of the linearized operator is the Morse operator.* Along a
+time-independent cylinder $`u(s, t) = \gamma(s)` and for Hamiltonians $`H_s` depending on {lean}`s`
+alone, the slice average of the linearized Floer operator
+$`D \xi = \partial_s \xi + J (\partial_t \xi - dX_{H_s}(\gamma(s)) \xi)` applied to a $`C^1` map
+{lean}`ξ` of period one in $`t` is the operator
+$`\zeta \mapsto \zeta' - J \, dX_{H_s}(\gamma) \zeta` applied to the slice average
+$`\bar{\xi}(s) = \int_0^1 \xi(s, t) \, dt`. -/
 theorem intervalIntegral_floerLinearization_comp_fst (γ : ℝ → V) {ξ : ℝ × ℝ → V}
     (hξ : ContDiff ℝ 1 ξ) (hper : ∀ s t, ξ (s, t + 1) = ξ (s, t)) (s : ℝ) :
     ∫ t in (0 : ℝ)..1, ω.floerLinearization (fun _ _ ↦ J.toLinearMap.toContinuousLinearMap)
@@ -141,10 +154,11 @@ theorem intervalIntegral_floerLinearization_comp_fst (γ : ℝ → V) {ξ : ℝ 
     L.intervalIntegral_comp_comm (hξc.intervalIntegrable 0 1), hderiv]
   simp only [L, Jc, coe_comp, Function.comp_apply, LinearMap.coe_toContinuousLinearMap']
 
-/-- **The linearized operator on the mean-zero part.** Along a time-independent cylinder
-`u(s, t) = γ(s)` and for Hamiltonians `H_s` depending on `s` alone, the linearized Floer operator
-`D` of the mean-zero part `ξ - ξbar` of a `C¹` map `ξ` is `D ξ` minus the Morse operator
-`ξbar' - J dX_{H_s}(γ) ξbar` of the slice average `ξbar(s) = ∫₀¹ ξ(s, t) dt`. -/
+/-- *The linearized operator on the mean-zero part.* Along a time-independent cylinder
+$`u(s, t) = \gamma(s)` and for Hamiltonians $`H_s` depending on $`s` alone, the linearized Floer
+operator $`D` of the mean-zero part $`\xi - \bar{\xi}` of a $`C^1` map {lean}`ξ` is $`D \xi` minus
+the Morse operator $`\bar{\xi}' - J \, dX_{H_s}(\gamma) \bar{\xi}` of the slice average
+$`\bar{\xi}(s) = \int_0^1 \xi(s, t) \, dt`. -/
 theorem floerLinearization_sub_intervalIntegral (γ : ℝ → V) {ξ : ℝ × ℝ → V}
     (hξ : ContDiff ℝ 1 ξ) (z : ℝ × ℝ) :
     ω.floerLinearization (fun _ _ ↦ J.toLinearMap.toContinuousLinearMap) (fun _ _ ↦ 0)
@@ -168,13 +182,15 @@ section Kernel
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {J : AlmostComplexStructure V} {H : V → ℝ} {γ : ℝ → V} {a c M B : ℝ}
 
-/-- **Kernel elements along a time-independent cylinder are time-independent.** Let the inner
-product of `V` be the metric `ω(·, J ·)` of a constant compatible almost complex structure `J`,
-let `H` be a `C³` autonomous Hamiltonian with `‖dX_H‖ ≤ a < 2π` and `‖d²X_H‖ ≤ c`, and let `γ` be
-a `C¹` curve with `‖γ'‖ ≤ M`, where `c M < 2 (2π - a)²`. Let `ξ` be a `C²` map of period one in
-`t` whose mean-zero part `ξ(s, t) - ∫₀¹ ξ(s, r) dr` is bounded, for instance a bounded map or a map
-with bounded `∂t ξ`. If `ξ` lies in the kernel of the linearized Floer operator
-`D ξ = ∂s ξ + J (∂t ξ - dX_H(γ(s)) ξ)` along `(s, t) ↦ γ(s)`, then it does not depend on `t`. -/
+/-- *Kernel elements along a time-independent cylinder are time-independent.* Let the inner product
+of {lean}`V` be the metric $`\omega(\cdot, J \cdot)` of a constant compatible almost complex
+structure {lean}`J`, let {lean}`H` be a $`C^3` autonomous Hamiltonian with $`\|dX_H\| \le a < 2\pi`
+and $`\|d^2X_H\| \le c`, and let {lean}`γ` be a $`C^1` curve with $`\|\gamma'\| \le M`, where
+$`c M < 2 (2\pi - a)^2`. Let {lean}`ξ` be a $`C^2` map of period one in {lean}`t` whose mean-zero
+part $`\xi(s, t) - \int_0^1 \xi(s, r) \, dr` is bounded, for instance a bounded map or a map with
+bounded $`\partial t \xi`. If {lean}`ξ` lies in the kernel of the linearized Floer operator
+$`D \xi = \partial_s \xi + J (\partial_t \xi - dX_H(\gamma(s)) \xi)` along
+$`(s, t) \mapsto \gamma(s)`, then it does not depend on {lean}`t`. -/
 theorem eq_comp_fst_of_floerLinearization_eq_zero (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hH : ContDiff ℝ 3 H) (ha : ∀ x, ‖fderiv ℝ (ω.hamiltonianVectorField H) x‖ ≤ a)
     (hc : ∀ x, ‖fderiv ℝ (fderiv ℝ (ω.hamiltonianVectorField H)) x‖ ≤ c)
@@ -219,13 +235,15 @@ theorem eq_comp_fst_of_floerLinearization_eq_zero (hg : ∀ v w, ω v (J w) = �
       exact (norm_sub_le _ _).trans (add_le_add h (hB z))
   simpa [sub_eq_zero] using congrFun (hshift t) (s, 0)
 
-/-- **The kernel of the linearized operator along a gradient line.** Under the hypotheses of
-`TauCeti.SymplecticForm.eq_comp_fst_of_floerLinearization_eq_zero`, a `C²` map `ξ` of period one
-in `t` with bounded mean-zero part lies in the kernel of the linearized Floer operator along
-`(s, t) ↦ γ(s)` exactly when it does not depend on `t` and `ζ(s) = ξ(s, 0)` solves the linearized
-gradient equation `ζ' = d(∇H)(γ) ζ`, written with the Hessian operator
-`TauCeti.hessianOperator H = d(∇H)`. These are the solutions that describe the kernel of the
-linearized Morse operator `ζ ↦ ζ' - d(∇H)(γ) ζ` of a gradient line `γ`. -/
+/-- *The kernel of the linearized operator along a gradient line.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.eq_comp_fst_of_floerLinearization_eq_zero`, a $`C^2` map {lean}`ξ` of
+period one in $`t` with bounded mean-zero part lies in the kernel of the linearized Floer operator
+along $`(s, t) \mapsto \gamma(s)` exactly when it does not depend on $`t` and
+$`\zeta(s) = \xi(s, 0)` solves the linearized gradient equation
+$`\zeta' = d(\nabla H)(\gamma) \zeta`, written with the Hessian operator
+{lean}`TauCeti.hessianOperator H`, that is $`d(\nabla H)`. These are the solutions that describe the
+kernel of the linearized Morse operator $`\zeta \mapsto \zeta' - d(\nabla H)(\gamma) \zeta` of a
+gradient line {lean}`γ`. -/
 theorem forall_floerLinearization_eq_zero_iff (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hH : ContDiff ℝ 3 H) (ha : ∀ x, ‖fderiv ℝ (ω.hamiltonianVectorField H) x‖ ≤ a)
     (hc : ∀ x, ‖fderiv ℝ (fderiv ℝ (ω.hamiltonianVectorField H)) x‖ ≤ c)
@@ -255,14 +273,16 @@ theorem forall_floerLinearization_eq_zero_iff (hg : ∀ v w, ω v (J w) = ⟪v, 
   · rintro ⟨ht, hd⟩ z
     rw [show ξ = fun z ↦ ξ (z.1, 0) from funext fun z ↦ ht z.1 z.2, hDζ, (hd z.1).deriv, sub_self]
 
-/-- **The bounded kernel of the linearized operator along a time-independent cylinder.** Let the
-inner product of `V` be the metric `ω(·, J ·)` of a constant compatible almost complex structure
-`J`, let `H` be a `C³` autonomous Hamiltonian with `‖dX_H‖ ≤ a < 2π` and `‖d²X_H‖ ≤ c`, and let `γ`
-be a `C¹` curve with `‖γ'‖ ≤ M`, where `c M < 2 (2π - a)²`. A bounded `C²` map `ξ` of period one in
-`t` lies in the kernel of the linearized Floer operator `D ξ = ∂s ξ + J (∂t ξ - dX_H(γ(s)) ξ)`
-along `(s, t) ↦ γ(s)` exactly when it does not depend on `t` and `ζ(s) = ξ(s, 0)` solves the
-linearized gradient equation `ζ' = J dX_H(γ) ζ`. This is the case of bounded `ξ` of
-`TauCeti.SymplecticForm.forall_floerLinearization_eq_zero_iff`. -/
+/-- *The bounded kernel of the linearized operator along a time-independent cylinder.* Let the inner
+product of {lean}`V` be the metric $`\omega(\cdot, J \cdot)` of a constant compatible almost complex
+structure {lean}`J`, let {lean}`H` be a $`C^3` autonomous Hamiltonian with $`\|dX_H\| \le a < 2\pi`
+and $`\|d^2X_H\| \le c`, and let {lean}`γ` be a $`C^1` curve with $`\|\gamma'\| \le M`, where
+$`c M < 2 (2\pi - a)^2`. A bounded $`C^2` map {lean}`ξ` of period one in $`t` lies in the kernel of
+the linearized Floer operator $`D \xi = \partial_s \xi + J (\partial_t \xi - dX_H(\gamma(s)) \xi)`
+along $`(s, t) \mapsto \gamma(s)` exactly when it does not depend on $`t` and
+$`\zeta(s) = \xi(s, 0)` solves the linearized gradient equation $`\zeta' = J \, dX_H(\gamma) \zeta`.
+This is the case of bounded {lean}`ξ` of
+{name}`TauCeti.SymplecticForm.forall_floerLinearization_eq_zero_iff`. -/
 theorem forall_floerLinearization_comp_fst_eq_zero_iff (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hH : ContDiff ℝ 3 H) (ha : ∀ x, ‖fderiv ℝ (ω.hamiltonianVectorField H) x‖ ≤ a)
     (hc : ∀ x, ‖fderiv ℝ (fderiv ℝ (ω.hamiltonianVectorField H)) x‖ ≤ c)
@@ -282,11 +302,12 @@ theorem forall_floerLinearization_comp_fst_eq_zero_iff (hg : ∀ v w, ω v (J w)
   rw [forall_floerLinearization_eq_zero_iff hg hH ha hc ha2π hcM hγ hM hξ hper hB']
   simp only [apply_fderiv_hamiltonianVectorField_eq_hessianOperator hg]
 
-/-- **The adjoint equation along a time-independent cylinder.** Under the hypotheses of
-`TauCeti.SymplecticForm.forall_floerLinearization_comp_fst_eq_zero_iff`, a bounded `C²` map `η`
-of period one in `t` solves the formal adjoint equation
-`-∂s η + J (∂t η - dX_H(γ(s)) η) = 0` of the linearized Floer operator along `(s, t) ↦ γ(s)`
-exactly when it does not depend on `t` and `ζ(s) = η(s, 0)` solves `ζ' = -J dX_H(γ) ζ`. -/
+/-- *The adjoint equation along a time-independent cylinder.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.forall_floerLinearization_comp_fst_eq_zero_iff`, a bounded $`C^2` map
+{lean}`η` of period one in $`t` solves the formal adjoint equation
+$`-\partial_s \eta + J (\partial_t \eta - dX_H(\gamma(s)) \eta) = 0` of the linearized Floer
+operator along $`(s, t) \mapsto \gamma(s)` exactly when it does not depend on $`t` and
+$`\zeta(s) = \eta(s, 0)` solves $`\zeta' = -J \, dX_H(\gamma) \zeta`. -/
 theorem forall_neg_fderiv_add_eq_zero_iff (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hH : ContDiff ℝ 3 H) (ha : ∀ x, ‖fderiv ℝ (ω.hamiltonianVectorField H) x‖ ≤ a)
     (hc : ∀ x, ‖fderiv ℝ (fderiv ℝ (ω.hamiltonianVectorField H)) x‖ ≤ c)

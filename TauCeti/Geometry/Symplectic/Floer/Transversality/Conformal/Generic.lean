@@ -10,103 +10,111 @@ import Mathlib.Topology.MetricSpace.UniformConvergence
 import TauCeti.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Fredholm.SmallPerturbation
 import TauCeti.Topology.UniformSpace.Equicontinuity.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generic regularity of conformal Floer solutions near a compact set
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, `U ⊆ ℝ × ℝ` a connected open set
-with a conformal weight `ρ` of bounded geometry, such as the pair of pants `ℂ ∖ {0, 1}` with its
-cylindrical weight, `(J, K_s, K_t)` Floer data and `w` a reference map on `U`. The Floer solutions
-near `w` are the zeros of the conformal Floer section `S` around `w`
-(`TauCeti.SymplecticForm.floerConformalSection`) on `W^{1,p}_0(U, V)`, `2 < p < ∞`, and the
-derivative of `S` at a zero `x = (ξ, ξ_s, ξ_t)` is the linearized Floer operator `D_u` along
-`u = w + ξ` (`hasStrictFDerivAt_floerConformalSection_floerConformalW1pOperator`, in the namespace
-`TauCeti.SymplecticForm`).
-Transversality perturbs `K_s` by finitely many Hamiltonian variations `δK₁, …, δK_N` with weights
-`c ∈ ℝᴺ`; the solutions of the perturbed data `(J, K_s + ∑ cᵢ δKᵢ, K_t)` near `w` are the zeros at
-`c` of the perturbed conformal Floer section
-(`TauCeti.SymplecticForm.perturbedFloerConformalSection`,
-`TauCeti.SymplecticForm.perturbedFloerConformalSection_eq_zero_iff`).
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space,
+$`U \subseteq \mathbb{R} \times \mathbb{R}` a connected open set with a conformal weight $`\rho` of
+bounded geometry, such as the pair of pants $`\mathbb{C} \setminus \{0, 1\}` with its cylindrical
+weight, $`(J, K_s, K_t)` Floer data and $`w` a reference map on $`U`. The Floer solutions near $`w`
+are the zeros of the conformal Floer section $`S` around $`w`
+({name}`TauCeti.SymplecticForm.floerConformalSection`) on $`W^{1,p}_0(U, V)`, $`2 < p < \infty`, and
+the derivative of $`S` at a zero $`x = (\xi, \xi_s, \xi_t)` is the linearized Floer operator $`D_u`
+along $`u = w + \xi`
+({name (full := TauCeti.SymplecticForm.hasStrictFDerivAt_floerConformalSection_floerConformalW1pOperator)}`hasStrictFDerivAt_floerConformalSection_floerConformalW1pOperator`,
+in the namespace {name}`TauCeti.SymplecticForm`). Transversality perturbs $`K_s` by finitely many
+Hamiltonian variations $`\delta K_1, \ldots, \delta K_N` with weights $`c \in \mathbb{R}^N`; the
+solutions of the perturbed data $`(J, K_s + \sum_i c_i \delta K_i, K_t)` near $`w` are the zeros at
+$`c` of the perturbed conformal Floer section
+({name}`TauCeti.SymplecticForm.perturbedFloerConformalSection`,
+{name}`TauCeti.SymplecticForm.perturbedFloerConformalSection_eq_zero_iff`).
 
-This file proves generic regularity for a compact set `Z` of solutions at which the operator
-`D_u` is Fredholm of index at most `0` or at most `1`, together with the hypotheses under which
-Hamiltonian variations detect its cokernel. Then there are finitely many smooth variations `δKᵢ`
-of compact support in any prescribed neighbourhood of the graphs of these solutions over a
-nonempty open subset of `U`, and a neighbourhood `U'` of `Z × {0}` in the increments and weights,
-such that for all weights `c` in a residual, hence dense, subset of `ℝᴺ` every perturbed solution
-`(x, c) ∈ U'` is regular: the linearized operator of the perturbed data at `x` is onto. For index
-at most `0`, as for the rigid pairs of pants counted by the pair-of-pants product, it is then
-bijective
-(`exists_hamiltonianVariations_mem_residual_forall_bijective_fderiv_floerConformalSection`, in the
-namespace `TauCeti.SymplecticForm`). For index at most `1`, as for the one-dimensional moduli spaces
-whose broken ends give the Leibniz rule and the homotopies of the product, it is onto and Fredholm
-of index at most `1`, so its kernel, the expected tangent space, has dimension at most `1`
-(`exists_hamiltonianVariations_mem_residual_forall_surjective_fderiv_floerConformalSection`, in the
-same namespace). The Sard–Smale theorem asks the Fredholm section to be `C^k` with `k` larger than
-the index, so index `1` needs the conformal Floer section to be `C²`, which it is when the data
-have bounded and uniformly continuous second derivatives in the value
-(`TauCeti.SymplecticForm.contDiff_two_floerConformalSection`).
+This file proves generic regularity for a compact set $`Z` of solutions at which the operator $`D_u`
+is Fredholm of index at most $`0` or at most $`1`, together with the hypotheses under which
+Hamiltonian variations detect its cokernel. Then there are finitely many smooth variations
+$`\delta K_i` of compact support in any prescribed neighbourhood of the graphs of these solutions
+over a nonempty open subset of $`U`, and a neighbourhood $`U'` of $`Z \times \{0\}` in the
+increments and weights, such that for all weights $`c` in a residual, hence dense, subset of
+$`\mathbb{R}^N` every perturbed solution $`(x, c) \in U'` is regular: the linearized operator of the
+perturbed data at $`x` is onto. For index at most $`0`, as for the rigid pairs of pants counted by
+the pair-of-pants product, it is then bijective
+({forward (full := TauCeti.SymplecticForm.exists_hamiltonianVariations_mem_residual_forall_bijective_fderiv_floerConformalSection)}`exists_hamiltonianVariations_mem_residual_forall_bijective_fderiv_floerConformalSection`,
+in the namespace {name}`TauCeti.SymplecticForm`). For index at most $`1`, as for the one-dimensional
+moduli spaces whose broken ends give the Leibniz rule and the homotopies of the product, it is onto
+and Fredholm of index at most $`1`, so its kernel, the expected tangent space, has dimension at most
+$`1`
+({forward (full := TauCeti.SymplecticForm.exists_hamiltonianVariations_mem_residual_forall_surjective_fderiv_floerConformalSection)}`exists_hamiltonianVariations_mem_residual_forall_surjective_fderiv_floerConformalSection`,
+in the same namespace). The Sard–Smale theorem asks the Fredholm section to be $`C^k` with $`k`
+larger than the index, so index $`1` needs the conformal Floer section to be $`C^2`, which it is
+when the data have bounded and uniformly continuous second derivatives in the value
+({name}`TauCeti.SymplecticForm.contDiff_two_floerConformalSection`).
 
-* **Regular zeros near zeros of bounded index.** For any finite family of variations satisfying
-  the controls under which the perturbed section is as regular as the conformal Floer sections
-  (`TauCeti.SymplecticForm.contDiff_perturbedFloerConformalSection_of_contDiff`), on any complete
-  and second countable space of increments: if the conformal Floer sections are `C^(n+1)`, the
-  universal operator, the derivative of the perturbed section in the increment and the weights, is
-  onto near `Z × {0}`, and the derivative of `S` is Fredholm of index at most `n` at every point of
-  `Z`, then for residually many weights every zero near `Z × {0}` is regular, with a derivative
-  Fredholm of index at most `n`
-  (`exists_mem_nhdsSet_mem_residual_forall_surjective_fderiv_floerConformalSection`, in the
-  namespace `TauCeti.SymplecticForm`). The derivative in the increment is the derivative of the
-  conformal Floer section of the perturbed data
-  (`TauCeti.SymplecticForm.fderiv_perturbedFloerConformalSection_comp_inl`); it depends
-  continuously on the increment and the weights, so it stays Fredholm of index at most `n` near
-  `Z × {0}` (`TauCeti.eventually_nhdsSet_isFredholm_and_index`). There the Sard–Smale theorem for
-  the perturbed section
-  (`mem_residual_setOf_forall_surjective_fderiv_floerConformalSection_of_contDiff`, in the
-  namespace `TauCeti.SymplecticForm`) makes every zero regular for residually many weights.
-* **Nondegenerate zeros near rigid zeros.** The conformal Floer sections are `C¹`
-  (`TauCeti.SymplecticForm.contDiff_floerConformalSection`), so the case `n = 0` applies with no
-  further regularity, and a surjective operator of index at most `0` with finite-dimensional kernel
-  is bijective, its index being the dimension of its kernel
-  (`ContinuousLinearMap.index_of_surjective`)
-  (`exists_mem_nhdsSet_mem_residual_forall_bijective_fderiv_floerConformalSection`, in the
-  namespace `TauCeti.SymplecticForm`).
-* **Hamiltonian variations.** On `W^{1,p}_0(U, V)`, which is second countable for `p < ∞`, smooth
-  variations of compact support over `U` satisfy these controls, and finitely many of them make
-  the universal operator onto near `Z × {0}` as soon as each `D_u`, `x ∈ Z`, has closed range of
-  finite codimension, as a Fredholm operator has: the last of the main results of
-  `TauCeti.Geometry.Symplectic.Floer.Transversality.Conformal.Cover`. With `D_u` Fredholm of index
-  at most `0` on `Z`, the case `n = 0` applies
-  (`exists_hamiltonianVariations_mem_residual_forall_bijective_fderiv_floerConformalSection`). The
-  variations are smooth, so they also keep the controls on second derivatives under which the
-  conformal Floer sections of the varied data are `C²`
-  (`TauCeti.SymplecticForm.contDiff_two_floerConformalSection_add`); with `D_u` Fredholm of index
-  at most `1` on `Z`, the case `n = 1` applies
-  (`exists_hamiltonianVariations_mem_residual_forall_surjective_fderiv_floerConformalSection`).
+* *Regular zeros near zeros of bounded index.* For any finite family of variations satisfying the
+  controls under which the perturbed section is as regular as the conformal Floer sections
+  ({name}`TauCeti.SymplecticForm.contDiff_perturbedFloerConformalSection_of_contDiff`), on any
+  complete and second countable space of increments: if the conformal Floer sections are $`C^{n+1}`,
+  the universal operator, the derivative of the perturbed section in the increment and the weights,
+  is onto near $`Z \times \{0\}`, and the derivative of $`S` is Fredholm of index at most $`n` at
+  every point of $`Z`, then for residually many weights every zero near $`Z \times \{0\}` is
+  regular, with a derivative Fredholm of index at most $`n`
+  ({forward (full := TauCeti.SymplecticForm.exists_mem_nhdsSet_mem_residual_forall_surjective_fderiv_floerConformalSection)}`exists_mem_nhdsSet_mem_residual_forall_surjective_fderiv_floerConformalSection`,
+  in the namespace {name}`TauCeti.SymplecticForm`). The derivative in the increment is the
+  derivative of the conformal Floer section of the perturbed data
+  ({name}`TauCeti.SymplecticForm.fderiv_perturbedFloerConformalSection_comp_inl`); it depends
+  continuously on the increment and the weights, so it stays Fredholm of index at most $`n` near
+  $`Z \times \{0\}` ({name}`TauCeti.eventually_nhdsSet_isFredholm_and_index`). There the Sard–Smale
+  theorem for the perturbed section
+  ({name (full := TauCeti.SymplecticForm.mem_residual_setOf_forall_surjective_fderiv_floerConformalSection_of_contDiff)}`mem_residual_setOf_forall_surjective_fderiv_floerConformalSection_of_contDiff`,
+  in the namespace {name}`TauCeti.SymplecticForm`) makes every zero regular for residually many
+  weights.
+* *Nondegenerate zeros near rigid zeros.* The conformal Floer sections are $`C^1`
+  ({name}`TauCeti.SymplecticForm.contDiff_floerConformalSection`), so the case $`n = 0` applies with
+  no further regularity, and a surjective operator of index at most $`0` with finite-dimensional
+  kernel is bijective, its index being the dimension of its kernel
+  ({name}`ContinuousLinearMap.index_of_surjective`)
+  ({forward (full := TauCeti.SymplecticForm.exists_mem_nhdsSet_mem_residual_forall_bijective_fderiv_floerConformalSection)}`exists_mem_nhdsSet_mem_residual_forall_bijective_fderiv_floerConformalSection`,
+  in the namespace {name}`TauCeti.SymplecticForm`).
+* *Hamiltonian variations.* On $`W^{1,p}_0(U, V)`, which is second countable for $`p < \infty`,
+  smooth variations of compact support over $`U` satisfy these controls, and finitely many of them
+  make the universal operator onto near $`Z \times \{0\}` as soon as each $`D_u`, $`x \in Z`, has
+  closed range of finite codimension, as a Fredholm operator has: the last of the main results of
+  {module}`TauCeti.Geometry.Symplectic.Floer.Transversality.Conformal.Cover`. With $`D_u` Fredholm
+  of index at most $`0` on $`Z`, the case $`n = 0` applies
+  ({forward (full := TauCeti.SymplecticForm.exists_hamiltonianVariations_mem_residual_forall_bijective_fderiv_floerConformalSection)}`exists_hamiltonianVariations_mem_residual_forall_bijective_fderiv_floerConformalSection`).
+  The variations are smooth, so they also keep the controls on second derivatives under which the
+  conformal Floer sections of the varied data are $`C^2`
+  ({name}`TauCeti.SymplecticForm.contDiff_two_floerConformalSection_add`); with $`D_u` Fredholm of
+  index at most $`1` on $`Z`, the case $`n = 1` applies
+  ({forward (full := TauCeti.SymplecticForm.exists_hamiltonianVariations_mem_residual_forall_surjective_fderiv_floerConformalSection)}`exists_hamiltonianVariations_mem_residual_forall_surjective_fderiv_floerConformalSection`).
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `exists_mem_nhdsSet_mem_residual_forall_surjective_fderiv_floerConformalSection`: for any finite
-  family of variations whose universal operator is onto near `Z × {0}`, `C^(n+1)` conformal Floer
-  sections and Fredholm derivatives of index at most `n` on `Z`, the zeros near `Z × {0}` are
-  regular for residually many weights.
-* `exists_mem_nhdsSet_mem_residual_forall_bijective_fderiv_floerConformalSection`: the same for
-  index at most `0`, where the zeros are nondegenerate.
-* `exists_hamiltonianVariations_mem_residual_forall_bijective_fderiv_floerConformalSection`: for a
-  compact set of rigid conformal Floer solutions, finitely many Hamiltonian variations of compact
-  support make every perturbed solution near it nondegenerate, for weights in a residual set.
-* `exists_hamiltonianVariations_mem_residual_forall_surjective_fderiv_floerConformalSection`: for a
-  compact set of conformal Floer solutions of index at most `1` and data with bounded, uniformly
-  continuous second derivatives, finitely many Hamiltonian variations of compact support make
-  every perturbed solution near it regular, for weights in a residual set.
+* {forward (full := TauCeti.SymplecticForm.exists_mem_nhdsSet_mem_residual_forall_surjective_fderiv_floerConformalSection)}`exists_mem_nhdsSet_mem_residual_forall_surjective_fderiv_floerConformalSection`:
+  for any finite family of variations whose universal operator is onto near $`Z \times \{0\}`,
+  $`C^{n+1}` conformal Floer sections and Fredholm derivatives of index at most $`n` on $`Z`, the
+  zeros near $`Z \times \{0\}` are regular for residually many weights.
+* {forward (full := TauCeti.SymplecticForm.exists_mem_nhdsSet_mem_residual_forall_bijective_fderiv_floerConformalSection)}`exists_mem_nhdsSet_mem_residual_forall_bijective_fderiv_floerConformalSection`:
+  the same for index at most $`0`, where the zeros are nondegenerate.
+* {forward (full := TauCeti.SymplecticForm.exists_hamiltonianVariations_mem_residual_forall_bijective_fderiv_floerConformalSection)}`exists_hamiltonianVariations_mem_residual_forall_bijective_fderiv_floerConformalSection`:
+  for a compact set of rigid conformal Floer solutions, finitely many Hamiltonian variations of
+  compact support make every perturbed solution near it nondegenerate, for weights in a residual
+  set.
+* {forward (full := TauCeti.SymplecticForm.exists_hamiltonianVariations_mem_residual_forall_surjective_fderiv_floerConformalSection)}`exists_hamiltonianVariations_mem_residual_forall_surjective_fderiv_floerConformalSection`:
+  for a compact set of conformal Floer solutions of index at most $`1` and data with bounded,
+  uniformly continuous second derivatives, finitely many Hamiltonian variations of compact support
+  make every perturbed solution near it regular, for weights in a residual set.
 
 ## References
 
 * A. Floer, H. Hofer and D. Salamon, *Transversality in elliptic Morse theory for the symplectic
   action*, Duke Math. J. 80 (1995), 251–292.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 3.2 (the universal moduli space and the choice of
   finitely many perturbations over a compact moduli space), Section 8.1 (perturbed
   pseudoholomorphic curves) and Appendix A.5 (the Sard–Smale theorem).
@@ -130,17 +138,19 @@ variable {ι : Type*} [Fintype ι] {p : ℝ≥0∞} [Fact (1 ≤ p)] {μ : Measu
   {ρ : ℝ × ℝ → ℝ} {e : X →L[ℝ] (ℝ × ℝ →ᵇ V)} {J : ℝ × ℝ → V → V →L[ℝ] V}
   {Ks Kt : ℝ × ℝ → V → ℝ} {δK : ι → ℝ × ℝ → V → ℝ} {w : ℝ × ℝ → V} {d : ι → Lp V p μ}
 
-/-- **Regular zeros near a set of zeros of bounded index.** Let `X` be complete and second
-countable, as `W^{1,p}_0(U, V)` is for `p < ∞`, let the data satisfy the hypotheses of
-`TauCeti.SymplecticForm.contDiff_perturbedFloerConformalSection_of_contDiff`, and let the conformal
-Floer sections `S` of `(J, K_s, K_t)` and `Sᵢ` of `(J, K_s + δKᵢ, K_t)` around `w` be `C^(n+1)`.
-Let `Z` be a set of increments such that near `Z × {0}` the universal operator, the derivative of
-the perturbed conformal Floer section `(x, c) ↦ S_c(x) + ∑ cᵢ dᵢ`, is onto, and at every `x ∈ Z` the
-derivative of `S` is Fredholm of index at most `n`.
+/-- *Regular zeros near a set of zeros of bounded index.* Let {lean}`X` be complete and second
+countable, as $`W^{1,p}_0(U, V)` is for $`p < \infty`, let the data satisfy the hypotheses of
+{name}`TauCeti.SymplecticForm.contDiff_perturbedFloerConformalSection_of_contDiff`, and let the
+conformal Floer sections $`S` of $`(J, K_s, K_t)` and $`S_i` of $`(J, K_s + \delta K_i, K_t)` around
+{lean}`w` be $`C^{n+1}`. Let {lean}`Z` be a set of increments such that near $`Z \times \{0\}` the
+universal operator, the derivative of the perturbed conformal Floer section
+$`(x, c) \mapsto S_c(x) + \sum_i c_i d_i`, is onto, and at every $`x \in Z` the derivative of $`S`
+is Fredholm of index at most {lean}`n`.
 
-Then there is a neighbourhood `U'` of `Z × {0}` such that for all weights `c` in a residual subset
-of `ℝᴺ` every zero `(x, c) ∈ U'` is regular: the derivative at `x` of the conformal Floer section of
-the perturbed data `(J, K_s + ∑ cᵢ δKᵢ, K_t)` is onto, and it is Fredholm of index at most `n`. -/
+Then there is a neighbourhood $`U'` of $`Z \times \{0\}` such that for all weights $`c` in a
+residual subset of $`\mathbb{R}^N` every zero $`(x, c) \in U'` is regular: the derivative at $`x` of
+the conformal Floer section of the perturbed data $`(J, K_s + \sum_i c_i \delta K_i, K_t)` is onto,
+and it is Fredholm of index at most {lean}`n`. -/
 theorem exists_mem_nhdsSet_mem_residual_forall_surjective_fderiv_floerConformalSection
     [CompleteSpace X] [SecondCountableTopology X]
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
@@ -214,16 +224,18 @@ theorem exists_mem_nhdsSet_mem_residual_forall_surjective_fderiv_floerConformalS
   rw [hDf] at hF hle
   exact ⟨hs, hF, hle⟩
 
-/-- **Nondegenerate zeros near a compact set of rigid zeros.** Let `X` be complete and second
-countable, as `W^{1,p}_0(U, V)` is for `p < ∞`, and let the data satisfy the hypotheses of
-`TauCeti.SymplecticForm.contDiff_perturbedFloerConformalSection`. Let `Z` be a set of increments
-such that near `Z × {0}` the universal operator, the derivative of the perturbed conformal Floer
-section `(x, c) ↦ S_c(x) + ∑ cᵢ dᵢ`, is onto, and at every `x ∈ Z` the derivative of the conformal
-Floer section `S` of `(J, K_s, K_t)` is Fredholm of index at most `0`.
+/-- *Nondegenerate zeros near a compact set of rigid zeros.* Let {lean}`X` be complete and second
+countable, as $`W^{1,p}_0(U, V)` is for $`p < \infty`, and let the data satisfy the hypotheses of
+{name}`TauCeti.SymplecticForm.contDiff_perturbedFloerConformalSection`. Let {lean}`Z` be a set of
+increments such that near $`Z \times \{0\}` the universal operator, the derivative of the perturbed
+conformal Floer section $`(x, c) \mapsto S_c(x) + \sum_i c_i d_i`, is onto, and at every $`x \in Z`
+the derivative of the conformal Floer section $`S` of $`(J, K_s, K_t)` is Fredholm of index at most
+$`0`.
 
-Then there is a neighbourhood `U'` of `Z × {0}` such that for all weights `c` in a residual subset
-of `ℝᴺ` every zero `(x, c) ∈ U'` is nondegenerate: the derivative at `x` of the conformal Floer
-section of the perturbed data `(J, K_s + ∑ cᵢ δKᵢ, K_t)` is bijective. -/
+Then there is a neighbourhood $`U'` of $`Z \times \{0\}` such that for all weights $`c` in a
+residual subset of $`\mathbb{R}^N` every zero $`(x, c) \in U'` is nondegenerate: the derivative at
+$`x` of the conformal Floer section of the perturbed data $`(J, K_s + \sum_i c_i \delta K_i, K_t)`
+is bijective. -/
 theorem exists_mem_nhdsSet_mem_residual_forall_bijective_fderiv_floerConformalSection
     [CompleteSpace X] [SecondCountableTopology X]
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
@@ -290,10 +302,10 @@ variable {U : Set (ℝ × ℝ)} {ρ : ℝ × ℝ → ℝ} {p : ℝ≥0∞} [Fact
   {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {w : ℝ × ℝ → V}
 
 /-- The common first step of the generic regularity theorems below: one finite family of smooth
-variations `δKᵢ` of compact support in `W` over `O`, whose universal operator is onto near
-`Z × {0}`, together with the bounds `L + Mᵢ` on the derivatives in the value of the zeroth-order
-terms of the varied data and, at every `x ∈ Z`, the identification of the derivative of the
-conformal Floer section with the linearized operator `D_u`. -/
+variations $`\delta K_i` of compact support in {lean}`W` over {lean}`O`, whose universal operator is
+onto near $`Z \times \{0\}`, together with the bounds $`L + M_i` on the derivatives in the value of
+the zeroth-order terms of the varied data and, at every $`x \in Z`, the identification of the
+derivative of the conformal Floer section with the linearized operator $`D_u`. -/
 private theorem exists_hamiltonianVariations_forall_norm_le_and_fderiv_eq_floerConformalW1pOperator
     [UniformConvexSpace V] (hρ : HasBoundedGeometry U ρ) (hUc : IsPreconnected U) (hp : 2 < p)
     (hpt : p ≠ ∞) {J' : ℝ × ℝ → V → V →L[ℝ] V →L[ℝ] V} {G' : ℝ × ℝ → V → V →L[ℝ] V}
@@ -362,23 +374,26 @@ private theorem exists_hamiltonianVariations_forall_norm_le_and_fderiv_eq_floerC
     hG'c hw hwB hJC hJ hJ'K hJ'u hG hG'K hG'u x (hXs x hxZ) (hXt x hxZ) (hx x hxZ)
     hB').hasFDerivAt.fderiv
 
-/-- **Generic regularity of rigid conformal Floer solutions near a compact set.** Let `2 < p < ∞`,
-let `V` be uniformly convex, let `U` be connected with a weight `ρ` of bounded geometry, and let the
-Floer data `(J, K_s, K_t)` and the reference map `w` satisfy the hypotheses of
-`TauCeti.SymplecticForm.contDiff_floerConformalSection`, with `K_s(z)` differentiable. Let `Z` be a
-compact set of increments in `W^{1,p}_0(U, V)`, such as a compact moduli space of Floer solutions
-near `w`, at each point `x = (ξ, ξ_s, ξ_t)` of which the map `u = w + ξ` satisfies the hypotheses
-of `TauCeti.SymplecticForm.exists_finset_range_fderiv_floerConformalSection_sup_span_eq_top`, except
-that the linearized Floer operator `D_u` on `W^{1,p}_0(U, V)` is now asked to be Fredholm of index
-at most `0`. Let `W` be a neighbourhood of the graphs of all these maps `u` over a nonempty open
-subset `O` of `U`.
+/-- *Generic regularity of rigid conformal Floer solutions near a compact set.* Let
+$`2 < p < \infty`, let {lean}`V` be uniformly convex, let {lean}`U` be connected with a weight
+{lean}`ρ` of bounded geometry, and let the Floer data $`(J, K_s, K_t)` and the reference map
+{lean}`w` satisfy the hypotheses of {name}`TauCeti.SymplecticForm.contDiff_floerConformalSection`,
+with $`K_s(z)` differentiable. Let {lean}`Z` be a compact set of increments in $`W^{1,p}_0(U, V)`,
+such as a compact moduli space of Floer solutions near {lean}`w`, at each point
+$`x = (\xi, \xi_s, \xi_t)` of which the map $`u = w + \xi` satisfies the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_finset_range_fderiv_floerConformalSection_sup_span_eq_top`,
+except that the linearized Floer operator $`D_u` on $`W^{1,p}_0(U, V)` is now asked to be Fredholm
+of index at most $`0`. Let {lean}`W` be a neighbourhood of the graphs of all these maps $`u` over a
+nonempty open subset {lean}`O` of {lean}`U`.
 
-Then there are finitely many smooth variations `δKᵢ` of `K_s`, of compact support in `W` over `O`,
-with classes `dᵢ` of the changes `ρ^(-1/2) (F(J, K_s + δKᵢ, K_t)(w) - F(J, K_s, K_t)(w))` of the
-Floer operator in the orthonormal frame, and a neighbourhood `U'` of `Z × {0}`, such that for all
-weights `c` in a residual subset of `ℝᴺ` every zero `(x, c) ∈ U'` of the perturbed conformal Floer
-section `(x, c) ↦ S_c(x) + ∑ cᵢ dᵢ` is nondegenerate: the derivative at `x` of the conformal Floer
-section of the perturbed data `(J, K_s + ∑ cᵢ δKᵢ, K_t)` is bijective. -/
+Then there are finitely many smooth variations $`\delta K_i` of $`K_s`, of compact support in
+{lean}`W` over {lean}`O`, with classes $`d_i` of the changes
+$`\rho^{-1/2} (F(J, K_s + \delta K_i, K_t)(w) - F(J, K_s, K_t)(w))` of the Floer operator in the
+orthonormal frame, and a neighbourhood $`U'` of $`Z \times \{0\}`, such that for all weights $`c` in
+a residual subset of $`\mathbb{R}^N` every zero $`(x, c) \in U'` of the perturbed conformal Floer
+section $`(x, c) \mapsto S_c(x) + \sum_i c_i d_i` is nondegenerate: the derivative at $`x` of the
+conformal Floer section of the perturbed data $`(J, K_s + \sum_i c_i \delta K_i, K_t)` is bijective.
+-/
 theorem exists_hamiltonianVariations_mem_residual_forall_bijective_fderiv_floerConformalSection
     [UniformConvexSpace V] (hρ : HasBoundedGeometry U ρ) (hUc : IsPreconnected U) (hp : 2 < p)
     (hpt : p ≠ ∞) {J' : ℝ × ℝ → V → V →L[ℝ] V →L[ℝ] V} {G' : ℝ × ℝ → V → V →L[ℝ] V}
@@ -449,25 +464,27 @@ theorem exists_hamiltonianVariations_mem_residual_forall_bijective_fderiv_floerC
   rw [hfd x hxZ]
   exact ⟨hD x hxZ, hind x hxZ⟩
 
-/-- **Generic regularity of conformal Floer solutions of index at most one near a compact set.**
-Let `2 < p < ∞`, let `V` be uniformly convex, let `U` be connected with a weight `ρ` of bounded
-geometry, and let the Floer data `(J, K_s, K_t)` and the reference map `w` satisfy the hypotheses of
-`TauCeti.SymplecticForm.contDiff_two_floerConformalSection`, with `K_s(z)` differentiable, so that
-the conformal Floer section around `w` is `C²`. Let `Z` be a compact set of increments in
-`W^{1,p}_0(U, V)`, such as a compact moduli space of Floer solutions near `w`, at each point
-`x = (ξ, ξ_s, ξ_t)` of which the map `u = w + ξ` satisfies the hypotheses of
-`TauCeti.SymplecticForm.exists_finset_range_fderiv_floerConformalSection_sup_span_eq_top`, except
-that the linearized Floer operator `D_u` on `W^{1,p}_0(U, V)` is now asked to be Fredholm of index
-at most `1`. Let `W` be a neighbourhood of the graphs of all these maps `u` over a nonempty open
-subset `O` of `U`.
+/-- *Generic regularity of conformal Floer solutions of index at most one near a compact set.* Let
+$`2 < p < \infty`, let {lean}`V` be uniformly convex, let {lean}`U` be connected with a weight
+{lean}`ρ` of bounded geometry, and let the Floer data $`(J, K_s, K_t)` and the reference map
+{lean}`w` satisfy the hypotheses of
+{name}`TauCeti.SymplecticForm.contDiff_two_floerConformalSection`, with $`K_s(z)` differentiable, so
+that the conformal Floer section around {lean}`w` is $`C^2`. Let {lean}`Z` be a compact set of
+increments in $`W^{1,p}_0(U, V)`, such as a compact moduli space of Floer solutions near {lean}`w`,
+at each point $`x = (\xi, \xi_s, \xi_t)` of which the map $`u = w + \xi` satisfies the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_finset_range_fderiv_floerConformalSection_sup_span_eq_top`,
+except that the linearized Floer operator $`D_u` on $`W^{1,p}_0(U, V)` is now asked to be Fredholm
+of index at most $`1`. Let {lean}`W` be a neighbourhood of the graphs of all these maps $`u` over a
+nonempty open subset {lean}`O` of {lean}`U`.
 
-Then there are finitely many smooth variations `δKᵢ` of `K_s`, of compact support in `W` over `O`,
-with classes `dᵢ` of the changes `ρ^(-1/2) (F(J, K_s + δKᵢ, K_t)(w) - F(J, K_s, K_t)(w))` of the
-Floer operator in the orthonormal frame, and a neighbourhood `U'` of `Z × {0}`, such that for all
-weights `c` in a residual subset of `ℝᴺ` every zero `(x, c) ∈ U'` of the perturbed conformal Floer
-section `(x, c) ↦ S_c(x) + ∑ cᵢ dᵢ` is regular: the derivative at `x` of the conformal Floer
-section of the perturbed data `(J, K_s + ∑ cᵢ δKᵢ, K_t)` is onto, and it is Fredholm of index at
-most `1`. -/
+Then there are finitely many smooth variations $`\delta K_i` of $`K_s`, of compact support in
+{lean}`W` over {lean}`O`, with classes $`d_i` of the changes
+$`\rho^{-1/2} (F(J, K_s + \delta K_i, K_t)(w) - F(J, K_s, K_t)(w))` of the Floer operator in the
+orthonormal frame, and a neighbourhood $`U'` of $`Z \times \{0\}`, such that for all weights $`c` in
+a residual subset of $`\mathbb{R}^N` every zero $`(x, c) \in U'` of the perturbed conformal Floer
+section $`(x, c) \mapsto S_c(x) + \sum_i c_i d_i` is regular: the derivative at $`x` of the
+conformal Floer section of the perturbed data $`(J, K_s + \sum_i c_i \delta K_i, K_t)` is onto, and
+it is Fredholm of index at most $`1`. -/
 theorem exists_hamiltonianVariations_mem_residual_forall_surjective_fderiv_floerConformalSection
     [UniformConvexSpace V] (hρ : HasBoundedGeometry U ρ) (hUc : IsPreconnected U) (hp : 2 < p)
     (hpt : p ≠ ∞) {J' : ℝ × ℝ → V → V →L[ℝ] V →L[ℝ] V} {G' : ℝ × ℝ → V → V →L[ℝ] V}

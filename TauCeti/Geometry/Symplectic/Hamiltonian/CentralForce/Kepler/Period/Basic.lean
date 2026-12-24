@@ -13,65 +13,74 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic.Module
 import TauCeti.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kepler's equation and the period of bound Kepler motions
 
-A particle of mass `m > 0` in a finite-dimensional real inner product space `V`, moving in the
-attractive Kepler potential `-κ / r`, `κ > 0`, follows Hamilton's equations `q' = p / m`,
-`p' = -(κ / ‖q‖³) q` for the energy `H(q, p) = ‖p‖² / (2m) - κ / ‖q‖`. This file shows that every
-motion of negative energy `H = -κ / (2a)`, `a > 0`, which is defined for all time without
-colliding with the centre, is periodic with period
+A particle of mass $`m > 0` in a finite-dimensional real inner product space $`V`, moving in the
+attractive Kepler potential $`-\kappa / r`, $`\kappa > 0`, follows Hamilton's equations
+$`q' = p / m`, $`p' = -(\kappa / \|q\|^3) q` for the energy
+$`H(q, p) = \|p\|^2 / (2m) - \kappa / \|q\|`. This file shows that every motion of negative energy
+$`H = -\kappa / (2a)`, $`a > 0`, which is defined for all time without colliding with the centre, is
+periodic with period
 
-`T = 2π √(m / κ) a^(3/2)`
+$`T = 2\pi \sqrt{m / \kappa} a^{3/2}`
 
-(`TauCeti.periodic_of_forall_hasDerivAt_kepler`). This is Kepler's third law for the actual
-motion: the quadrature `TauCeti.kepler_radialPeriod` computes the same number as an integral
-between turning radii, whereas here the motion itself returns to its initial state. By
-`TauCeti.maximalIntegralCurveInterval_hamiltonianVectorField_kepler_eq_univ_iff`, the motions
+({forward}`TauCeti.periodic_of_forall_hasDerivAt_kepler`). This is Kepler's third law for the actual
+motion: the quadrature
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.RadialAction")}`TauCeti.kepler_radialPeriod`
+computes the same number as an integral between turning radii, whereas here the motion itself
+returns to its initial state. By
+{name}`TauCeti.maximalIntegralCurveInterval_hamiltonianVectorField_kepler_eq_univ_iff`, the motions
 defined for all time are exactly those of nonzero angular momentum.
 
-The proof constructs the **eccentric anomaly** `ψ` of the motion. With `r = ‖q‖`, `s = ⟪q, p⟫`
-and `c = √(m κ a)`, the complex number `z = (a - r) + i a s / c` satisfies, by Hamilton's equations
-and conservation of energy, the linear equation `z' = i (c / (m a r)) z`. So
-`z(t) = ρ e^(i ψ(t))` for the angle `ψ` with `ψ' = c / (m a r)`, where `ρ = |z(0)|`. Writing
-`e = ρ / a`, this says
+The proof constructs the *eccentric anomaly* $`\psi` of the motion. With $`r = \|q\|`,
+$`s = \langle q, p \rangle` and $`c = \sqrt{m \kappa a}`, the complex number
+$`z = (a - r) + i a s / c` satisfies, by Hamilton's equations and conservation of energy, the linear
+equation $`z' = i (c / (m a r)) z`. So $`z(t) = \rho e^{i \psi(t)}` for the angle $`\psi` with
+$`\psi' = c / (m a r)`, where $`\rho = |z(0)|`. Writing $`e = \rho / a`, this says
 
-`r = a (1 - e cos ψ)`,  `⟪q, p⟫ = c e sin ψ`.
+$`r = a (1 - e \cos \psi)`,  $`\langle q, p \rangle = c e \sin \psi`.
 
-The number `e` is the eccentricity `‖A‖ / (m κ)` of the orbit, for the Runge–Lenz vector `A`; it
-is less than one because a global noncolliding motion in the attractive Kepler potential has
-nonzero angular momentum (`TauCeti.sq_sub_inner_sq_ne_zero_of_hasDerivAt`). Differentiating gives
-**Kepler's equation**
+The number $`e` is the eccentricity $`\|A\| / (m \kappa)` of the orbit, for the Runge–Lenz vector
+$`A`; it is less than one because a global noncolliding motion in the attractive Kepler potential
+has nonzero angular momentum ({name}`TauCeti.sq_sub_inner_sq_ne_zero_of_hasDerivAt`).
+Differentiating gives *Kepler's equation*
 
-`ψ - e sin ψ = n t + c₀`, with mean motion `n = √(κ / (m a³))`.
+$`\psi - e \sin \psi = n t + c_0`, with mean motion $`n = \sqrt{\kappa / (m a^3)}`.
 
-The vectors `P = (a / r) cos ψ q - sin ψ p / (m n)` and
-`Q = (a / r) sin ψ q + (cos ψ - e) p / (m n)` are constant along the motion, and recover it:
+The vectors $`P = (a / r) \cos \psi q - \sin \psi p / (m n)` and
+$`Q = (a / r) \sin \psi q + (\cos \psi - e) p / (m n)` are constant along the motion, and recover
+it:
 
-`q = (cos ψ - e) P + sin ψ Q`,  `p = (m n / (1 - e cos ψ)) (cos ψ Q - sin ψ P)`
+$`q = (\cos \psi - e) P + \sin \psi Q`, $`p = (m n / (1 - e \cos \psi)) (\cos \psi Q - \sin \psi P)`
 
-(`TauCeti.exists_eccentricAnomaly_of_forall_hasDerivAt_kepler`). The map `x ↦ x - e sin x` is
-strictly increasing and commutes with the translation by `2π`, so Kepler's equation forces
-`ψ(t + 2π / n) = ψ(t) + 2π`, and the motion has period `2π / n = 2π √(m / κ) a^(3/2)`. When
-`e > 0`, that is, for a noncircular motion, `‖q‖` and `⟪q, p⟫` determine `ψ` modulo `2π`, so
-`2π / n` is the least period (`TauCeti.exists_int_eq_mul_of_forall_hasDerivAt_kepler`). Nothing
-here uses a plane or polar coordinates: the motion is periodic in every dimension.
+({forward}`TauCeti.exists_eccentricAnomaly_of_forall_hasDerivAt_kepler`). The map
+$`x \mapsto x - e \sin x` is strictly increasing and commutes with the translation by $`2\pi`, so
+Kepler's equation forces $`\psi(t + 2\pi / n) = \psi(t) + 2\pi`, and the motion has period
+$`2\pi / n = 2\pi \sqrt{m / \kappa} a^{3/2}`. When $`e > 0`, that is, for a noncircular motion,
+$`\|q\|` and $`\langle q, p \rangle` determine $`\psi` modulo $`2\pi`, so $`2\pi / n` is the least
+period ({forward}`TauCeti.exists_int_eq_mul_of_forall_hasDerivAt_kepler`). Nothing here uses a plane
+or polar coordinates: the motion is periodic in every dimension.
 
 ## Main results
 
-* `TauCeti.exists_eccentricAnomaly_of_forall_hasDerivAt_kepler`: the eccentric anomaly, Kepler's
-  equation and the parametrization of a bound Kepler motion by it.
-* `TauCeti.periodic_of_forall_hasDerivAt_kepler`: bound noncolliding Kepler motions are periodic,
-  with period `2π √(m / κ) a^(3/2)` for the energy `-κ / (2a)`.
-* `TauCeti.exists_int_eq_mul_of_forall_hasDerivAt_kepler`: a noncircular such motion returns to
-  its initial distance `‖q‖` and pairing `⟪q, p⟫` only after whole periods.
+* {forward}`TauCeti.exists_eccentricAnomaly_of_forall_hasDerivAt_kepler`: the eccentric anomaly,
+  Kepler's equation and the parametrization of a bound Kepler motion by it.
+* {forward}`TauCeti.periodic_of_forall_hasDerivAt_kepler`: bound noncolliding Kepler motions are
+  periodic, with period $`2\pi \sqrt{m / \kappa} a^{3/2}` for the energy $`-\kappa / (2a)`.
+* {forward}`TauCeti.exists_int_eq_mul_of_forall_hasDerivAt_kepler`: a noncircular such motion
+  returns to its initial distance $`\|q\|` and pairing $`\langle q, p \rangle` only after whole
+  periods.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 8.
-* H. Goldstein, C. Poole, J. Safko, *Classical Mechanics*, 3rd ed., Addison-Wesley, 2002,
+* H. Goldstein, C. Poole, J. Safko, _Classical Mechanics_, 3rd ed., Addison-Wesley, 2002,
   Section 3.8 (Kepler's equation and the eccentric anomaly).
 -/
 
@@ -92,7 +101,8 @@ section Newton
 
 variable {q p : ℝ → V}
 
-/-- Along a Kepler motion the distance to the centre has derivative `r' = ⟪q, p⟫ / (m r)`. -/
+/-- Along a Kepler motion the distance to the centre has derivative
+$`r' = \langle q, p \rangle / (m r)`. -/
 private theorem hasDerivAt_norm_kepler (hq' : ∀ t, HasDerivAt q (m⁻¹ • p t) t)
     (h0 : ∀ t, q t ≠ 0) (t : ℝ) :
     HasDerivAt (fun t ↦ ‖q t‖) (⟪q t, p t⟫_ℝ / (m * ‖q t‖)) t := by
@@ -101,7 +111,8 @@ private theorem hasDerivAt_norm_kepler (hq' : ∀ t, HasDerivAt q (m⁻¹ • p 
     smul_eq_mul]
   field_simp
 
-/-- Along a Kepler motion the pairing `⟪q, p⟫` has derivative `‖p‖² / m - κ / r`. -/
+/-- Along a Kepler motion the pairing $`\langle q, p \rangle` has derivative
+$`\|p\|^2 / m - \kappa / r`. -/
 private theorem hasDerivAt_inner_kepler (hq' : ∀ t, HasDerivAt q (m⁻¹ • p t) t)
     (hp' : ∀ t, HasDerivAt p (-((κ / ‖q t‖ ^ 2 / ‖q t‖) • q t)) t) (h0 : ∀ t, q t ≠ 0)
     (t : ℝ) :
@@ -113,7 +124,7 @@ private theorem hasDerivAt_inner_kepler (hq' : ∀ t, HasDerivAt q (m⁻¹ • p
   field_simp
   ring
 
-/-- The energy equation `‖p‖² / (2m) - κ / r = -κ / (2a)`, solved for `‖p‖²`. -/
+/-- The energy equation $`\|p\|^2 / (2m) - \kappa / r = -\kappa / (2a)`, solved for $`\|p\|^2`. -/
 private theorem eq_of_kepler_energy {X r : ℝ} (hm : m ≠ 0)
     (h : X / (2 * m) - κ / r = -κ / (2 * a)) : X = m * (2 * κ / r - κ / a) := by
   have h' : X / (2 * m) = κ / r - κ / (2 * a) := by linear_combination h
@@ -129,8 +140,8 @@ section Anomaly
 
 variable {q p : ℝ → V} {c : ℝ}
 
-/-- The complex number `z = (a - r) + i a ⟪q, p⟫ / c` of a Kepler motion of energy `-κ / (2a)`
-satisfies `z' = i (c / (m a r)) z` when `c² = m κ a`. -/
+/-- The complex number $`z = (a - r) + i a \langle q, p \rangle / c` of a Kepler motion of energy
+$`-\kappa / (2a)` satisfies $`z' = i (c / (m a r)) z` when $`c^2 = m \kappa a`. -/
 private theorem hasDerivAt_phasor_kepler (hm : 0 < m) (ha : 0 < a) (hc0 : 0 < c)
     (hc : c ^ 2 = m * κ * a) (hq' : ∀ t, HasDerivAt q (m⁻¹ • p t) t)
     (hp' : ∀ t, HasDerivAt p (-((κ / ‖q t‖ ^ 2 / ‖q t‖) • q t)) t) (h0 : ∀ t, q t ≠ 0)
@@ -155,9 +166,10 @@ private theorem hasDerivAt_phasor_kepler (hm : 0 < m) (ha : 0 < a) (hc0 : 0 < c)
     field_simp
     linear_combination (‖q t‖ - a) * hc
 
-/-- **The eccentric anomaly of a Kepler motion.** Along a Kepler motion of energy `-κ / (2a)`
-defined for all time, there are `ρ ≥ 0` and an angle `ψ` with `ψ' = c / (m a r)` such that
-`a - r = ρ cos ψ` and `a ⟪q, p⟫ / c = ρ sin ψ`, where `c² = m κ a`. -/
+/-- *The eccentric anomaly of a Kepler motion.* Along a Kepler motion of energy $`-\kappa / (2a)`
+defined for all time, there are $`\rho \ge 0` and an angle $`\psi` with $`\psi' = c / (m a r)` such
+that $`a - r = \rho \cos \psi` and $`a \langle q, p \rangle / c = \rho \sin \psi`, where
+$`c^2 = m \kappa a`. -/
 private theorem exists_anomaly_kepler (hm : 0 < m) (ha : 0 < a) (hc0 : 0 < c)
     (hc : c ^ 2 = m * κ * a) (hq' : ∀ t, HasDerivAt q (m⁻¹ • p t) t)
     (hp' : ∀ t, HasDerivAt p (-((κ / ‖q t‖ ^ 2 / ‖q t‖) • q t)) t) (h0 : ∀ t, q t ≠ 0)
@@ -199,8 +211,8 @@ private theorem exists_anomaly_kepler (hm : 0 < m) (ha : 0 < a) (hc0 : 0 < c)
 
 variable {ρ : ℝ} {ψ : ℝ → ℝ}
 
-/-- The vector `P = (a / r) cos ψ q - (a² / c) sin ψ p` is constant along a Kepler motion with
-eccentric anomaly `ψ`, where `κ = c² / (m a)`. -/
+/-- The vector $`P = (a / r) \cos \psi q - (a^2 / c) \sin \psi p` is constant along a Kepler motion
+with eccentric anomaly {lean}`ψ`, where $`\kappa = c^2 / (m a)`. -/
 private theorem hasDerivAt_frame_fst_kepler (hm : 0 < m) (ha : 0 < a) (hc0 : 0 < c)
     (hκ : κ = c ^ 2 / (m * a)) (hq' : ∀ t, HasDerivAt q (m⁻¹ • p t) t)
     (hp' : ∀ t, HasDerivAt p (-((κ / ‖q t‖ ^ 2 / ‖q t‖) • q t)) t) (h0 : ∀ t, q t ≠ 0)
@@ -223,8 +235,8 @@ private theorem hasDerivAt_frame_fst_kepler (hm : 0 < m) (ha : 0 < a) (hc0 : 0 <
     field_simp
     ring
 
-/-- The vector `Q = (a / r) sin ψ q + (a² / c) (cos ψ - ρ / a) p` is constant along a Kepler
-motion with eccentric anomaly `ψ`, where `κ = c² / (m a)`. -/
+/-- The vector $`Q = (a / r) \sin \psi q + (a^2 / c) (\cos \psi - \rho / a) p` is constant along a
+Kepler motion with eccentric anomaly {lean}`ψ`, where $`\kappa = c^2 / (m a)`. -/
 private theorem hasDerivAt_frame_snd_kepler (hm : 0 < m) (ha : 0 < a) (hc0 : 0 < c)
     (hκ : κ = c ^ 2 / (m * a)) (hq' : ∀ t, HasDerivAt q (m⁻¹ • p t) t)
     (hp' : ∀ t, HasDerivAt p (-((κ / ‖q t‖ ^ 2 / ‖q t‖) • q t)) t) (h0 : ∀ t, q t ≠ 0)
@@ -249,8 +261,9 @@ private theorem hasDerivAt_frame_snd_kepler (hm : 0 < m) (ha : 0 < a) (hc0 : 0 <
     linear_combination (-(c * ρ)) * sin_sq_add_cos_sq (ψ t)
 
 omit [InnerProductSpace ℝ V] in
-/-- **Kepler's equation.** Along a Kepler motion with eccentric anomaly `ψ`, the function
-`ψ - (ρ / a) sin ψ` has the constant derivative `c / (m a²)`, so it is affine in time. -/
+/-- *Kepler's equation.* Along a Kepler motion with eccentric anomaly {lean}`ψ`, the function
+$`\psi - (\rho / a) \sin \psi` has the constant derivative $`c / (m a^2)`, so it is affine in time.
+-/
 private theorem keplerEquation_kepler (hm : 0 < m) (ha : 0 < a) (h0 : ∀ t, q t ≠ 0)
     (hψ : ∀ t, HasDerivAt ψ (c / (m * a * ‖q t‖)) t) (hr : ∀ t, ‖q t‖ = a - ρ * cos (ψ t))
     (t : ℝ) :
@@ -267,9 +280,10 @@ private theorem keplerEquation_kepler (hm : 0 < m) (ha : 0 < a) (h0 : ∀ t, q t
   simp only [mul_zero, sub_zero] at this
   linarith
 
-/-- **The eccentricity.** If `a - r = ρ cos ψ` and `a ⟪q, p⟫ / c = ρ sin ψ` at time `0`, for
-`c² = m κ a` and energy `-κ / (2a)`, then `(ρ / a)² = 1 - ℓ² / (m κ a)` for the squared angular
-momentum `ℓ² = ‖q‖² ‖p‖² - ⟪q, p⟫²`. -/
+/-- *The eccentricity.* If $`a - r = \rho \cos \psi` and
+$`a \langle q, p \rangle / c = \rho \sin \psi` at time $`0`, for $`c^2 = m \kappa a` and energy
+$`-\kappa / (2a)`, then $`(\rho / a)^2 = 1 - \mathcal{l}^2 / (m \kappa a)` for the squared angular
+momentum $`\ell^2 = \|q\|^2 \|p\|^2 - \langle q, p \rangle^2`. -/
 private theorem sq_div_eq_kepler (hm : 0 < m) (hκ : 0 < κ) (ha : 0 < a) (hc0 : 0 < c)
     (hc : c ^ 2 = m * κ * a) (h0 : q 0 ≠ 0)
     (hE : ‖p 0‖ ^ 2 / (2 * m) - κ / ‖q 0‖ = -κ / (2 * a))
@@ -285,9 +299,10 @@ private theorem sq_div_eq_kepler (hm : 0 < m) (hκ : 0 < κ) (ha : 0 < a) (hc0 :
   field_simp
   linear_combination (-(a * ⟪q 0, p 0⟫_ℝ ^ 2)) * hc
 
-/-- **The motion in terms of its eccentric anomaly.** Along a Kepler motion with eccentric
-anomaly `ψ`, there are constant vectors `P` and `Q` with `q = (cos ψ - ρ / a) P + sin ψ Q` and
-`p = (c / (a² (1 - (ρ / a) cos ψ))) (cos ψ Q - sin ψ P)`. -/
+/-- *The motion in terms of its eccentric anomaly.* Along a Kepler motion with eccentric anomaly
+{lean}`ψ`, there are constant vectors $`P` and $`Q` with
+$`q = (\cos \psi - \rho / a) P + \sin \psi Q` and
+$`p = (c / (a^2 (1 - (\rho / a) \cos \psi))) (\cos \psi Q - \sin \psi P)`. -/
 private theorem exists_eq_smul_add_smul_kepler (hm : 0 < m) (ha : 0 < a) (hc0 : 0 < c)
     (hκ : κ = c ^ 2 / (m * a)) (hq' : ∀ t, HasDerivAt q (m⁻¹ • p t) t)
     (hp' : ∀ t, HasDerivAt p (-((κ / ‖q t‖ ^ 2 / ‖q t‖) • q t)) t) (h0 : ∀ t, q t ≠ 0)
@@ -323,11 +338,12 @@ section Bound
 
 variable {q p : ℝ → V}
 
-/-- **The eccentric anomaly in Newtonian form.** Let `(q, p)` solve Newton's equations
-`q' = p / m`, `p' = -(κ / r³) q` of the Kepler problem, avoiding the centre, with energy
-`-κ / (2a)` and nonzero angular momentum at time `0`. Then there are `0 ≤ e < 1` with
-`e² = 1 - ℓ² / (m κ a)`, an angle `ψ`, constants `c₀`, `P`, `Q` such that Kepler's equation
-`ψ - e sin ψ = n t + c₀` holds with `n = √(κ / (m a³))`, and the motion is parametrized by `ψ`. -/
+/-- *The eccentric anomaly in Newtonian form.* Let $`(q, p)` solve Newton's equations $`q' = p / m`,
+$`p' = -(\kappa / r^3) q` of the Kepler problem, avoiding the centre, with energy $`-\kappa / (2a)`
+and nonzero angular momentum at time $`0`. Then there are $`0 \le e < 1` with
+$`e^2 = 1 - \mathcal{l}^2 / (m \kappa a)`, an angle $`\psi`, constants $`c_0`, $`P`, $`Q` such that
+Kepler's equation $`\psi - e \sin \psi = n t + c_0` holds with $`n = \sqrt{\kappa / (m a^3)}`, and
+the motion is parametrized by $`\psi`. -/
 private theorem exists_eccentricAnomaly_kepler (hm : 0 < m) (hκ : 0 < κ) (ha : 0 < a)
     (hq' : ∀ t, HasDerivAt q (m⁻¹ • p t) t)
     (hp' : ∀ t, HasDerivAt p (-((κ / ‖q t‖ ^ 2 / ‖q t‖) • q t)) t) (h0 : ∀ t, q t ≠ 0)
@@ -384,8 +400,8 @@ section Hamiltonian
 
 variable [FiniteDimensional ℝ V] {γ : ℝ → V × V}
 
-/-- A Kepler motion of energy `-κ / (2a)` which is defined for all time and avoids the
-centre solves Newton's equations `q' = p / m`, `p' = -(κ / r³) q`, conserves its energy, and has
+/-- A Kepler motion of energy $`-\kappa / (2a)` which is defined for all time and avoids the centre
+solves Newton's equations $`q' = p / m`, $`p' = -(\kappa / r^3) q`, conserves its energy, and has
 nonzero angular momentum. -/
 private theorem kepler_newton (hm : 0 < m) (hκ : 0 < κ)
     (hγ : ∀ t, HasDerivAt γ ((stdSymplecticForm (V := V)).hamiltonianVectorField
@@ -415,17 +431,18 @@ private theorem kepler_newton (hm : 0 < m) (hκ : 0 < κ)
   exact (sq_sub_inner_sq_nonneg (γ 0)).lt_of_ne (sq_sub_inner_sq_ne_zero_of_hasDerivAt hm hγ hq
     (fun t ↦ (hU t).differentiableAt) hattr 0).symm
 
-/-- **Kepler's equation.** Let `m, κ, a > 0` and let `γ = (q, p)` be a motion of the Kepler
-problem, a solution of Hamilton's equations for `H(q, p) = ‖p‖² / (2m) - κ / ‖q‖` defined for all
-time and avoiding the centre, with energy `-κ / (2a)`. Let `e = ‖A‖ / (m κ)` be its eccentricity,
-for the Runge–Lenz vector `A` of `γ 0`, and let `n = √(κ / (m a³))` be its mean motion. Then
-`0 ≤ e < 1`, and there are an **eccentric anomaly** `ψ : ℝ → ℝ`, a constant `c₀` and vectors
-`P`, `Q` such that at every time `t`:
+/-- *Kepler's equation.* Let $`m, \kappa, a > 0` and let $`\gamma = (q, p)` be a motion of the
+Kepler problem, a solution of Hamilton's equations for $`H(q, p) = \|p\|^2 / (2m) - \kappa / \|q\|`
+defined for all time and avoiding the centre, with energy $`-\kappa / (2a)`. Let
+$`e = \|A\| / (m \kappa)` be its eccentricity, for the Runge–Lenz vector $`A` of {lean}`γ 0`, and
+let $`n = \sqrt{\kappa / (m a^3)}` be its mean motion. Then $`0 \le e < 1`, and there are an
+*eccentric anomaly* $`\psi : \mathbb{R} \to \mathbb{R}`, a constant $`c_0` and vectors $`P`, $`Q`
+such that at every time $`t`:
 
-* `ψ - e sin ψ = n t + c₀`;
-* `‖q‖ = a (1 - e cos ψ)`;
-* `q = (cos ψ - e) P + sin ψ Q`;
-* `p = (m n / (1 - e cos ψ)) (cos ψ Q - sin ψ P)`. -/
+* $`\psi - e \sin \psi = n t + c_0`;
+* $`\|q\| = a (1 - e \cos \psi)`;
+* $`q = (\cos \psi - e) P + \sin \psi Q`;
+* $`p = (m n / (1 - e \cos \psi)) (\cos \psi Q - \sin \psi P)`. -/
 theorem exists_eccentricAnomaly_of_forall_hasDerivAt_kepler (hm : 0 < m) (hκ : 0 < κ)
     (ha : 0 < a)
     (hγ : ∀ t, HasDerivAt γ ((stdSymplecticForm (V := V)).hamiltonianVectorField
@@ -460,7 +477,9 @@ theorem exists_eccentricAnomaly_of_forall_hasDerivAt_kepler (hm : 0 < m) (hκ : 
   subst hee
   exact ⟨he0, he'1, h⟩
 
-/-- The mean motion `√(κ / (m a³))` times the period `2π √(m / κ) a^(3/2)` is `2π`. -/
+/-- The mean motion $`\sqrt{\kappa / (m a^3)}` times the period $`2\pi \sqrt{m / \kappa} a^{3/2}` is
+$`2\pi`.
+-/
 private theorem sqrt_mul_period_kepler (hm : 0 < m) (hκ : 0 < κ) (ha : 0 < a) :
     √(κ / (m * a ^ 3)) * (2 * π * √(m / κ) * a ^ (3 / 2 : ℝ)) = 2 * π := by
   have h32 : a ^ (3 / 2 : ℝ) = √(a ^ 3) := by
@@ -471,10 +490,11 @@ private theorem sqrt_mul_period_kepler (hm : 0 < m) (hκ : 0 < κ) (ha : 0 < a) 
     field_simp
   linear_combination (2 * π) * hT
 
-/-- **Bound Kepler motions are periodic (Kepler's third law).** Let `m, κ, a > 0` and let `γ` be a
-motion of the Kepler problem, a solution of Hamilton's equations for
-`H(q, p) = ‖p‖² / (2m) - κ / ‖q‖` defined for all time and avoiding the centre, with energy
-`-κ / (2a)`. Then `γ` is periodic with period `2π √(m / κ) a^(3/2)`. -/
+/-- *Bound Kepler motions are periodic (Kepler's third law).* Let $`m, \kappa, a > 0` and let
+{lean}`γ` be a motion of the Kepler problem, a solution of Hamilton's equations for
+$`H(q, p) = \|p\|^2 / (2m) - \kappa / \|q\|` defined for all time and avoiding the centre, with
+energy $`-\kappa / (2a)`. Then {lean}`γ` is periodic with period $`2\pi \sqrt{m / \kappa} a^{3/2}`.
+-/
 theorem periodic_of_forall_hasDerivAt_kepler (hm : 0 < m) (hκ : 0 < κ) (ha : 0 < a)
     (hγ : ∀ t, HasDerivAt γ ((stdSymplecticForm (V := V)).hamiltonianVectorField
       (centralForceHamiltonian m fun r ↦ -κ / r) (γ t)) t)
@@ -504,13 +524,14 @@ theorem periodic_of_forall_hasDerivAt_kepler (hm : 0 < m) (hκ : 0 < κ) (ha : 0
   · rw [(h (t + T)).2.2.1, (h t).2.2.1, hψ, cos_add_two_pi, sin_add_two_pi]
   · rw [(h (t + T)).2.2.2, (h t).2.2.2, hψ, cos_add_two_pi, sin_add_two_pi]
 
-/-- **Noncircular bound Kepler motions return only after whole periods.** Let `m, κ, a > 0` and
-let `γ = (q, p)` be a motion of the Kepler problem, a solution of Hamilton's equations for
-`H(q, p) = ‖p‖² / (2m) - κ / ‖q‖` defined for all time and avoiding the centre, with energy
-`-κ / (2a)` and nonzero Runge–Lenz vector, that is, not a circular motion. If at time `s` the
-distance `‖q‖` to the centre and the pairing `⟪q, p⟫` take their values at time `0` again, in
-particular if `γ s = γ 0`, then `s` is a whole multiple of the period `2π √(m / κ) a^(3/2)`.
-For a circular motion both quantities are constant, and the conclusion fails. -/
+/-- *Noncircular bound Kepler motions return only after whole periods.* Let $`m, \kappa, a > 0` and
+let $`\gamma = (q, p)` be a motion of the Kepler problem, a solution of Hamilton's equations for
+$`H(q, p) = \|p\|^2 / (2m) - \kappa / \|q\|` defined for all time and avoiding the centre, with
+energy $`-\kappa / (2a)` and nonzero Runge–Lenz vector, that is, not a circular motion. If at time
+{lean}`s` the distance $`\|q\|` to the centre and the pairing $`\langle q, p \rangle` take their
+values at time $`0` again, in particular if {lean}`γ s = γ 0`, then {lean}`s` is a whole multiple of
+the period $`2\pi \sqrt{m / \kappa} a^{3/2}`. For a circular motion both quantities are constant,
+and the conclusion fails. -/
 theorem exists_int_eq_mul_of_forall_hasDerivAt_kepler (hm : 0 < m) (hκ : 0 < κ) (ha : 0 < a)
     (hγ : ∀ t, HasDerivAt γ ((stdSymplecticForm (V := V)).hamiltonianVectorField
       (centralForceHamiltonian m fun r ↦ -κ / r) (γ t)) t)

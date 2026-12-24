@@ -9,58 +9,67 @@ public import TauCeti.Analysis.Calculus.Morse.FlowExistence
 public import TauCeti.Dynamics.Flow.Stable
 public import TauCeti.Geometry.Symplectic.Floer.Energy
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Standard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time-independent Floer solutions are gradient lines
 
-Let `(V, ω)` be a symplectic vector space, `J` an almost complex structure and `H : V → ℝ` an
-autonomous Hamiltonian. For the cylindrical perturbation `K = H dt`, the Floer equation for a
-map `u` of the strip `(s, t)` reads `∂_s u + J (∂_t u - X_H(u)) = 0`. A solution that does not
-depend on `t`, `u(s, t) = γ(s)`, therefore solves the ordinary differential equation
-`γ' = J X_H(γ)`. When `ω` is `J`-invariant, `J X_H` is the gradient of `H` for the bilinear form
-`g = ω(·, J ·)`, so the time-independent Floer solutions are exactly the gradient lines of `H`
-for `g`, and their Floer energy density is `dH(γ(s)) γ'(s)`.
+Let $`(V, \omega)` be a symplectic vector space, $`J` an almost complex structure and
+$`H : V \to \mathbb{R}` an autonomous Hamiltonian. For the cylindrical perturbation $`K = H\,dt`,
+the Floer equation for a map $`u` of the strip $`(s, t)` reads
+$`\partial_s u + J(\partial_t u - X_H(u)) = 0`. A solution that does not depend on $`t`,
+$`u(s, t) = \gamma(s)`, therefore solves the ordinary differential equation
+$`\gamma' = J X_H(\gamma)`. When $`\omega` is $`J`-invariant, $`J X_H` is the gradient of $`H` for
+the bilinear form $`g = \omega(\cdot, J \cdot)`, so the time-independent Floer solutions are exactly
+the gradient lines of $`H` for $`g`, and their Floer energy density is $`dH(\gamma(s))\,\gamma'(s)`.
 
-In the cotangent model `V × V` of a Euclidean space `V`, with its standard symplectic form
-`ω₀ = Σ dqᵢ ∧ dpᵢ` and complex structure `J(q, p) = (-p, q)`, take `H(q, p) = h(q)`. Then
-`J X_H(q, p) = (∇h(q), 0)`. A map `γ = (q, p)` is a time-independent Floer solution with boundary
-on the zero section `p = 0` exactly when `q` is an upward gradient line of `h`, that is, when
-`q(s) = φ₋ₛ(q(0))` for the negative gradient flow `φ` of `h`. Such a solution runs from `(a, 0)`
-at `s → -∞` to `(b, 0)` at `s → +∞` exactly when `q(0)` lies in the stable set of `a` and the
-unstable set of `b` for `φ`. So the time-independent Floer strips between the zero section and
-itself, perturbed by `h`, are parametrized by the Morse trajectory spaces of `h`. Their energy
-density is `‖∇h(q)‖²`.
+In the cotangent model $`V \times V` of a Euclidean space $`V`, with its standard symplectic form
+$`\omega_0 = \Sigma dq_i \land dp_i` and complex structure $`J(q, p) = (-p, q)`, take
+$`H(q, p) = h(q)`. Then $`J X_H(q, p) = (\nabla h(q), 0)`. A map $`\gamma = (q, p)` is a
+time-independent Floer solution with boundary on the zero section $`p = 0` exactly when $`q` is an
+upward gradient line of $`h`, that is, when $`q(s) = \varphi_{-s}(q(0))` for the negative gradient
+flow $`\varphi` of $`h`. Such a solution runs from $`(a, 0)` at $`s \to -\infty` to $`(b, 0)` at
+$`s \to +\infty` exactly when $`q(0)` lies in the stable set of $`a` and the unstable set of $`b`
+for $`\varphi`. So the time-independent Floer strips between the zero section and itself, perturbed
+by $`h`, are parametrized by the Morse trajectory spaces of $`h`. Their energy density is
+$`\|\nabla h(q)\|^2`.
 
 This is the elementary half of Floer's comparison of the Floer complex of the zero section and its
-Hamiltonian image, the graph of `-dh`, with the Morse complex of `h`. The other half, that for
-`C²`-small `h` every finite-energy Floer strip is time-independent, is not proved here, and neither
-is the passage from the perturbed equation to holomorphic strips between the two Lagrangians.
+Hamiltonian image, the graph of $`-dh`, with the Morse complex of $`h`. The other half, that for
+$`C^2`-small $`h` every finite-energy Floer strip is time-independent, is not proved here, and
+neither is the passage from the perturbed equation to holomorphic strips between the two
+Lagrangians.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_fst_iff`: a time-independent
-  map solves the Floer equation for `K = H dt` exactly when `γ' = J X_H(γ)`.
-* `TauCeti.SymplecticForm.Invariant.isComplexLinearMap_perturbedFDeriv_comp_fst_iff`: for a
-  `J`-invariant form, exactly when `γ'` is the gradient of `H` for `g = ω(·, J ·)`.
-* `TauCeti.SymplecticForm.floerEnergyDensity_comp_fst`: the energy density of a time-independent
-  map is `dH(γ(s)) γ'(s)`.
-* `TauCeti.isComplexLinearMap_perturbedFDeriv_comp_fst_iff_hasDerivAt`: in the cotangent model,
-  a time-independent map solves the Floer equation exactly when `γ' = (∇h(q), 0)`.
-* `TauCeti.floerEnergyDensity_comp_fst_eq_norm_gradient_sq`: in the cotangent model, the energy
-  density of a time-independent solution is `‖∇h(q)‖²`.
-* `TauCeti.isComplexLinearMap_perturbedFDeriv_comp_fst_and_snd_eq_zero_iff`: time-independent
-  Floer solutions with boundary on the zero section are the reversed negative gradient
-  trajectories.
-* `TauCeti.tendsto_atBot_and_tendsto_atTop_iff_mem_stableSet_inter_unstableSet`: their limits
-  at the two ends are read off from the stable and unstable sets of the gradient flow.
+* {forward}`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_fst_iff`: a
+  time-independent map solves the Floer equation for $`K = H\,dt` exactly when
+  $`\gamma' = J X_H(\gamma)`.
+* {forward}`TauCeti.SymplecticForm.Invariant.isComplexLinearMap_perturbedFDeriv_comp_fst_iff`: for a
+  $`J`-invariant form, exactly when $`\gamma'` is the gradient of $`H` for
+  $`g = \omega(\cdot, J \cdot)`.
+* {forward}`TauCeti.SymplecticForm.floerEnergyDensity_comp_fst`: the energy density of a
+  time-independent map is $`dH(\gamma(s))\,\gamma'(s)`.
+* {forward}`TauCeti.isComplexLinearMap_perturbedFDeriv_comp_fst_iff_hasDerivAt`: in the cotangent
+  model, a time-independent map solves the Floer equation exactly when
+  $`\gamma' = (\nabla h(q), 0)`.
+* {forward}`TauCeti.floerEnergyDensity_comp_fst_eq_norm_gradient_sq`: in the cotangent model, the
+  energy density of a time-independent solution is $`\|\nabla h(q)\|^2`.
+* {forward}`TauCeti.isComplexLinearMap_perturbedFDeriv_comp_fst_and_snd_eq_zero_iff`:
+  time-independent Floer solutions with boundary on the zero section are the reversed negative
+  gradient trajectories.
+* {forward}`TauCeti.tendsto_atBot_and_tendsto_atTop_iff_mem_stableSet_inter_unstableSet`: their
+  limits at the two ends are read off from the stable and unstable sets of the gradient flow.
 
 ## References
 
-* A. Floer, *Witten's complex and infinite dimensional Morse theory*, J. Differential Geom.
-  **30** (1989), 207–221 (time-independent solutions of the Floer equation and the comparison
+* A. Floer, _Witten's complex and infinite dimensional Morse theory_, J. Differential Geom.
+  *30* (1989), 207–221 (time-independent solutions of the Floer equation and the comparison
   with the Morse complex).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
-  Chapter 10 (solutions of the Floer equation independent of `t` are gradient trajectories).
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
+  Chapter 10 (solutions of the Floer equation independent of $`t` are gradient trajectories).
 -/
 
 public section
@@ -75,8 +84,8 @@ namespace SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {J : AlmostComplexStructure V} {H : V → ℝ} {γ : ℝ → V} {z : ℝ × ℝ}
 
-/-- The perturbed derivative of a time-independent map `(s, t) ↦ γ(s)` for `K = H dt` sends
-`(a, b)` to `a γ'(s) - b X_H(γ(s))`. -/
+/-- The perturbed derivative of a time-independent map $`(s, t) \mapsto \gamma(s)` for $`K = H\,dt`
+sends $`(a, b)` to $`a \gamma'(s) - b X_H(\gamma(s))`. -/
 private theorem perturbedFDeriv_comp_fst_apply (hγ : DifferentiableAt ℝ γ z.1) (v : ℝ × ℝ) :
     ω.perturbedFDeriv (fun _ _ ↦ 0) (fun _ ↦ H) (fun w ↦ γ w.1) z v =
       v.1 • deriv γ z.1 - v.2 • ω.hamiltonianVectorField H (γ z.1) := by
@@ -88,9 +97,9 @@ private theorem perturbedFDeriv_comp_fst_apply (hγ : DifferentiableAt ℝ γ z.
     hamiltonianVectorField_const]
   simp
 
-/-- **Time-independent Floer solutions.** For the cylindrical perturbation `K = H dt` of an
-autonomous Hamiltonian, the map `(s, t) ↦ γ(s)` solves the Floer equation at `z` exactly when
-`γ'(s) = J X_H(γ(s))`, where `s = z.1`. -/
+/-- *Time-independent Floer solutions.* For the cylindrical perturbation $`K = H\,dt` of an
+autonomous Hamiltonian, the map $`(s, t) \mapsto \gamma(s)` solves the Floer equation at {lean}`z`
+exactly when $`\gamma'(s) = J X_H(\gamma(s))`, where $`s` equals {lean}`z.1`. -/
 theorem isComplexLinearMap_perturbedFDeriv_comp_fst_iff (hγ : DifferentiableAt ℝ γ z.1) :
     IsComplexLinearMap (AlmostComplexStructure.product ℝ) J
         (ω.perturbedFDeriv (fun _ _ ↦ 0) (fun _ ↦ H) (fun w ↦ γ w.1) z : ℝ × ℝ →ₗ[ℝ] V) ↔
@@ -108,9 +117,10 @@ theorem isComplexLinearMap_perturbedFDeriv_comp_fst_iff (hγ : DifferentiableAt 
   · intro h
     rw [h, AlmostComplexStructure.apply_apply]
 
-/-- **Time-independent Floer solutions are gradient lines.** For a `J`-invariant symplectic form
-and the perturbation `K = H dt`, the map `(s, t) ↦ γ(s)` solves the Floer equation at `z` exactly
-when `γ'(s)` is the gradient of `H` at `γ(s)` for the bilinear form `g = ω(·, J ·)`. -/
+/-- *Time-independent Floer solutions are gradient lines.* For a {lean}`J`-invariant symplectic form
+and the perturbation $`K = H\,dt`, the map $`(s, t) \mapsto \gamma(s)` solves the Floer equation at
+{lean}`z` exactly when $`\gamma'(s)` is the gradient of {lean}`H` at $`\gamma(s)` for the bilinear
+form $`g = \omega(\cdot, J \cdot)`. -/
 theorem Invariant.isComplexLinearMap_perturbedFDeriv_comp_fst_iff (hJ : ω.Invariant J)
     (hγ : DifferentiableAt ℝ γ z.1) :
     IsComplexLinearMap (AlmostComplexStructure.product ℝ) J
@@ -123,9 +133,10 @@ theorem Invariant.isComplexLinearMap_perturbedFDeriv_comp_fst_iff (hJ : ω.Invar
   refine (ω.associatedBilinForm_nondegenerate J).1 _ fun w ↦ ?_
   rw [map_sub, LinearMap.sub_apply, h, hJ.associatedBilinForm_hamiltonianVectorField, sub_self]
 
-/-- **The energy density of a time-independent map.** For the perturbation `K = H dt`, the Floer
-energy density of `(s, t) ↦ γ(s)` at `z` is `fderiv ℝ H (γ(s)) (γ'(s))`. When `H` is
-differentiable at `γ(s)`, this is the derivative of `H ∘ γ` at `s`. -/
+/-- *The energy density of a time-independent map.* For the perturbation $`K = H\,dt`, the Floer
+energy density of $`(s, t) \mapsto \gamma(s)` at {lean}`z` is
+$`\operatorname{fderiv}(\mathbb{R}, H, \gamma(s), \gamma'(s))`. When {lean}`H` is differentiable at
+$`\gamma(s)`, this is the derivative of $`H \circ \gamma` at $`s`. -/
 theorem floerEnergyDensity_comp_fst (hγ : DifferentiableAt ℝ γ z.1) :
     ω.floerEnergyDensity (fun _ _ ↦ 0) (fun _ ↦ H) (fun w ↦ γ w.1) z =
       fderiv ℝ H (γ z.1) (deriv γ z.1) := by
@@ -143,10 +154,11 @@ open SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {h : V → ℝ}
 
-/-- **Time-independent Floer solutions in the cotangent model.** For `H(q, p) = h(q)` on `V × V`
-with the standard symplectic and complex structures, the map `(s, t) ↦ γ(s)` solves the Floer
-equation for `K = H dt` at `z` exactly when `γ'(s) = (∇h(q(s)), 0)`, where `γ(s) = (q(s), p(s))`
-and `s = z.1`. -/
+/-- *Time-independent Floer solutions in the cotangent model.* For $`H(q, p) = h(q)` on
+$`V \times V` with the standard symplectic and complex structures, the map
+$`(s, t) \mapsto \gamma(s)` solves the Floer equation for $`K = H\,dt` at {lean}`z` exactly when
+$`\gamma'(s) = (\nabla h(q(s)), 0)`, where $`\gamma(s) = (q(s), p(s))` and $`s` equals {lean}`z.1`.
+-/
 theorem isComplexLinearMap_perturbedFDeriv_comp_fst_iff_hasDerivAt {γ : ℝ → V × V} {z : ℝ × ℝ}
     (hγ : DifferentiableAt ℝ γ z.1) :
     IsComplexLinearMap (AlmostComplexStructure.product ℝ) (AlmostComplexStructure.product V)
@@ -159,9 +171,9 @@ theorem isComplexLinearMap_perturbedFDeriv_comp_fst_iff_hasDerivAt {γ : ℝ →
   · simpa [hd] using hγ.hasDerivAt
   · simp [hd.deriv]
 
-/-- **The energy density of a time-independent solution in the cotangent model.** If
-`γ'(s) = (∇h(q(s)), 0)`, then the Floer energy density of `(s, t) ↦ γ(s)` for `H(q, p) = h(q)`
-is `‖∇h(q(s))‖²`. -/
+/-- *The energy density of a time-independent solution in the cotangent model.* If
+$`\gamma'(s) = (\nabla h(q(s)), 0)`, then the Floer energy density of $`(s, t) \mapsto \gamma(s)`
+for $`H(q, p) = h(q)` is $`\|\nabla h(q(s))\|^2`. -/
 theorem floerEnergyDensity_comp_fst_eq_norm_gradient_sq {γ : ℝ → V × V} {z : ℝ × ℝ}
     (hγ : HasDerivAt γ (∇ h (γ z.1).1, 0) z.1) (hh : DifferentiableAt ℝ h (γ z.1).1) :
     (stdSymplecticForm (V := V)).floerEnergyDensity (fun _ _ ↦ 0) (fun _ y ↦ h y.1)
@@ -173,11 +185,12 @@ theorem floerEnergyDensity_comp_fst_eq_norm_gradient_sq {γ : ℝ → V × V} {z
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_fst', ← inner_gradient_left,
     real_inner_self_eq_norm_sq]
 
-/-- **Time-independent Floer strips on the zero section are gradient lines.** Let `h` have
-globally Lipschitz gradient, and let `φ` be its negative gradient flow. For
-`H(q, p) = h(q)` on `V × V`, a map `(s, t) ↦ γ(s)` is a differentiable solution of the Floer
-equation for `K = H dt` with boundary on the zero section `p = 0` exactly when
-`γ(s) = (φ₋ₛ(q₀), 0)` for every `s`, where `q₀` is the position of `γ(0)`. -/
+/-- *Time-independent Floer strips on the zero section are gradient lines.* Let {lean}`h` have
+globally Lipschitz gradient, and let $`\varphi` be its negative gradient flow. For $`H(q, p) = h(q)`
+on $`V \times V`, a map $`(s, t) \mapsto \gamma(s)` is a differentiable solution of the Floer
+equation for $`K = H\,dt` with boundary on the zero section $`p = 0` exactly when
+$`\gamma(s) = (\varphi_{-s}(q_0), 0)` for every $`s`, where $`q_0` is the position of $`\gamma(0)`.
+-/
 theorem isComplexLinearMap_perturbedFDeriv_comp_fst_and_snd_eq_zero_iff
     {K : ℝ≥0} (hf : LipschitzWith K (∇ h)) {γ : ℝ → V × V} :
     (Differentiable ℝ γ ∧
@@ -213,11 +226,12 @@ theorem isComplexLinearMap_perturbedFDeriv_comp_fst_and_snd_eq_zero_iff
     exact (isComplexLinearMap_perturbedFDeriv_comp_fst_iff_hasDerivAt
       (hderiv z.1).differentiableAt).mpr (hderiv z.1)
 
-/-- **The ends of a time-independent Floer strip on the zero section.** A time-independent
-Floer strip `γ(s) = (φ₋ₛ(q₀), 0)` converges to `(a, 0)` as `s → -∞` and to `(b, 0)` as
-`s → +∞` exactly when `q₀` lies in the stable set of `a` and the unstable set of `b` for the
-negative gradient flow `φ` of `h`. So these strips from `a` to `b` are parametrized by the
-Morse trajectories of `h` from `b` down to `a`. -/
+/-- *The ends of a time-independent Floer strip on the zero section.* A time-independent Floer strip
+$`\gamma(s) = (\varphi_{-s}(q_0), 0)` converges to $`(a, 0)` as $`s \to -\infty` and to $`(b, 0)` as
+$`s \to +\infty` exactly when $`q_0` lies in the stable set of {lean}`a` and the unstable set of
+{lean}`b` for the negative gradient flow $`\varphi` of {lean}`h`. So these strips from {lean}`a` to
+{lean}`b` are parametrized by the Morse trajectories of {lean}`h` from {lean}`b` down to {lean}`a`.
+-/
 theorem tendsto_atBot_and_tendsto_atTop_iff_mem_stableSet_inter_unstableSet {K : ℝ≥0}
     (hf : LipschitzWith K (∇ h)) {γ : ℝ → V × V}
     (hγ : ∀ s, γ s = (negativeGradientFlow h hf (-s) (γ 0).1, 0)) (a b : V) :

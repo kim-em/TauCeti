@@ -9,83 +9,92 @@ public import TauCeti.Geometry.Symplectic.Floer.CylinderAction.Flux
 public import TauCeti.Geometry.Symplectic.Floer.Seamed.Action
 import TauCeti.Geometry.Symplectic.Hamiltonian.Action.Flux
 import TauCeti.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of seamed Floer cylinders
 
-Let `φ` be a diffeomorphism of a manifold `M` preserving a closed two-form `σ`, and `X_t` a
-time-dependent vector field whose one-forms `θ_t = ι_(X_t) σ` are closed, as for a symplectic
-vector field when `σ` is symplectic. The Floer theory of `φ` perturbed by `X` studies maps
-`u : ℝ × ℝ → M` with the seam relation `u (s, t + 1) = φ⁻¹ (u (s, t))`, solving
+Let $`\varphi` be a diffeomorphism of a manifold $`M` preserving a closed two-form $`\sigma`, and
+$`X_t` a time-dependent vector field whose one-forms $`\theta_t = \iota_{X_t} \sigma` are closed, as
+for a symplectic vector field when $`\sigma` is symplectic. The Floer theory of $`\varphi` perturbed
+by $`X` studies maps $`u : \mathbb{R} \times \mathbb{R} \to M` with the seam relation
+$`u (s, t + 1) = \varphi^{-1} (u (s, t))`, solving
 
-`∂_s u + J (∂_t u - X_t(u)) = 0`
+$`\partial_s u + J (\partial_t u - X_t(u)) = 0`
 
-for almost complex structures `J` for which `σ(J ·, ·)` is a metric: these are the flow lines of
-the formal negative gradient of the closed action one-form `Y_X` on the space of `φ⁻¹`-seamed
-paths. Its periods are the period character `P_X` of the swept tori, so in general `Y_X` has no
-primitive on the space of seamed paths, only on the torus-class cover
-`TauCeti.Floer.TorusClassCover γ₀` of the path component of a seamed path `γ₀`. There the action
-with a flux term `TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverFluxAction` is a function
-on each fibre, the action `∫ σ + ∫₀¹ ∫₀¹ θ_t(∂_s w) ds dt` of any smooth reference cylinder `w` to
-`γ₀` at the point of `w`. Measured against cylinders to `γ₀`, it is a primitive of `-Y_X`.
+for almost complex structures $`J` for which $`\sigma(J \cdot, \cdot)` is a metric: these are the
+flow lines of the formal negative gradient of the closed action one-form $`Y_X` on the space of
+$`\varphi^{-1}`-seamed paths. Its periods are the period character $`P_X` of the swept tori, so in
+general $`Y_X` has no primitive on the space of seamed paths, only on the torus-class cover
+{name}`TauCeti.Floer.TorusClassCover` of the path component of a seamed path $`\gamma_0`. There the
+action with a flux term {name}`TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverFluxAction` is
+a function on each fibre, the action
+$`\int \sigma + \int_0^1 \int_0^1 \theta_t(\partial_s w) \, ds \, dt` of any smooth reference
+cylinder $`w` to $`\gamma_0` at the point of $`w`. Measured against cylinders to $`\gamma_0`, it is
+a primitive of $`-Y_X`.
 
-This file proves the energy identity of a Floer cylinder in this form. Let `u` restricted to
-`[s₀, s₁] × [0, 1]` run from the seamed path `γ = u (s₀, ·)` to `γ' = u (s₁, ·)`, and let `e₊`
-be the point of a smooth reference cylinder `w` from `γ'` to `γ₀`. Gluing the rescaled restriction
-of `u` in front of `w` gives a reference cylinder from `γ` to `γ₀`
-(`TauCeti.Floer.IsSmoothReferenceCylinder.rectangleTrans`), whose point `e₋` is obtained from
-`e₊` by continuing along the flow line backwards
-(`TauCeti.Floer.IsSmoothReferenceCylinder.toUniversalCover_rectangleTrans`): `e₋` and `e₊` are
-the lifts of the ends of the flow line through the cover. Then
+This file proves the energy identity of a Floer cylinder in this form. Let $`u` restricted to
+$`[s_0, s_1] \times [0, 1]` run from the seamed path $`\gamma = u (s_0, \cdot)` to
+$`\gamma' = u (s_1, \cdot)`, and let $`e_+` be the point of a smooth reference cylinder $`w` from
+$`\gamma'` to $`\gamma_0`. Gluing the rescaled restriction of $`u` in front of $`w` gives a
+reference cylinder from $`\gamma` to $`\gamma_0`
+({name}`TauCeti.Floer.IsSmoothReferenceCylinder.rectangleTrans`), whose point $`e_-` is obtained
+from $`e_+` by continuing along the flow line backwards
+({name}`TauCeti.Floer.IsSmoothReferenceCylinder.toUniversalCover_rectangleTrans`): $`e_-` and $`e_+`
+are the lifts of the ends of the flow line through the cover. Then
 
-`∫_{[s₀, s₁] × [0, 1]} σ(J ∂_s u, ∂_s u) = A_X(e₊) - A_X(e₋)`
+$`\int_{[s_0, s_1] \times [0, 1]} \sigma(J \partial_s u, \partial_s u) = A_X(e_+) - A_X(e_-)`
 
-(`TauCeti.Floer.setIntegral_apply_apply_self_eq_torusClassCoverFluxAction_sub`). For the
-primitive `-A_X` of `Y_X` this is the energy identity `E = (-A_X)(e₋) - (-A_X)(e₊)` of the formal
-negative gradient flow, from the input end to the output end. When `σ(J ·, ·)` is nonnegative the
-action therefore does not decrease from the input to the output
-(`TauCeti.Floer.torusClassCoverFluxAction_le_torusClassCoverFluxAction`).
+({forward}`TauCeti.Floer.setIntegral_apply_apply_self_eq_torusClassCoverFluxAction_sub`). For the
+primitive $`-A_X` of $`Y_X` this is the energy identity $`E = (-A_X)(e_-) - (-A_X)(e_+)` of the
+formal negative gradient flow, from the input end to the output end. When $`\sigma(J \cdot, \cdot)`
+is nonnegative the action therefore does not decrease from the input to the output
+({forward}`TauCeti.Floer.torusClassCoverFluxAction_le_torusClassCoverFluxAction`).
 
-A Floer cylinder that is periodic in `s`, `u (s + T, t) = u (s, t)` for a period `T ≥ 0`, is a
-closed formal flow line: its paths `u (s, ·)` form a loop of seamed paths, with a torus class `A`
-in the second homology of the mapping torus of `φ⁻¹`. No reference cylinder is needed to measure
-its energy: over one period, `[0, T] × [0, 1]`, it is
+A Floer cylinder that is periodic in $`s`, $`u(s + T, t) = u(s, t)` for a period $`T \ge 0`, is a
+closed formal flow line: its paths $`u (s, \cdot)` form a loop of seamed paths, with a torus class
+$`A` in the second homology of the mapping torus of $`\varphi^{-1}`. No reference cylinder is needed
+to measure its energy: over one period, $`[0, T] \times [0, 1]`, it is
 
-`∫ σ(J ∂_s u, ∂_s u) = -P_X(A) = N_X(A)`
+$`\int \sigma(J \partial_s u, \partial_s u) = -P_X(A) = N_X(A)`
 
-(`TauCeti.Floer.setIntegral_apply_apply_self_eq_neg_periodCharacter`), for the period character
-`P_X` of the time average `θ_X = ∫₀¹ θ_t dt` (`TauCeti.SmoothMappingTorus.periodCharacter`) and
-the Novikov character `N_X = -P_X`. When `σ(J ·, ·)` is nonnegative, `N_X(A) ≥ 0`
-(`TauCeti.Floer.periodCharacter_torusClassHom_nonpos`). When it is positive definite and the flow
-line is not stationary, `N_X(A) > 0` (`TauCeti.Floer.periodCharacter_torusClassHom_neg`); so a
-periodic Floer cylinder whose class has `N_X(A) ≤ 0`, for instance when `N_X` vanishes on the
-classes considered, has `∂_s u = 0` on `[0, T] × [0, 1]`
-(`TauCeti.Floer.mfderiv_apply_eq_zero_of_periodCharacter_nonneg`).
-More precisely, `N_X(A)` then vanishes exactly when `u` does not depend on `s`
-(`TauCeti.Floer.periodCharacter_torusClassHom_eq_zero_iff`), so every periodic Floer cylinder that
-depends on `s` has `N_X(A) > 0`
-(`TauCeti.Floer.periodCharacter_torusClassHom_neg_of_apply_ne`). Such a loop of seamed paths
-always exists (`TauCeti.SeamedPath.exists_genLoop_apply_eq_of_apply_add`).
+({forward}`TauCeti.Floer.setIntegral_apply_apply_self_eq_neg_periodCharacter`), for the period
+character $`P_X` of the time average $`\theta_X = \int_0^1 \theta_t \, dt`
+({name}`TauCeti.SmoothMappingTorus.periodCharacter`) and the Novikov character $`N_X = -P_X`. When
+$`\sigma(J \cdot, \cdot)` is nonnegative, $`N_X(A) \ge 0`
+({forward}`TauCeti.Floer.periodCharacter_torusClassHom_nonpos`). When it is positive definite and
+the flow line is not stationary, $`N_X(A) > 0`
+({forward}`TauCeti.Floer.periodCharacter_torusClassHom_neg`); so a periodic Floer cylinder whose
+class has $`N_X(A) \le 0`, for instance when $`N_X` vanishes on the classes considered, has
+$`\partial_s u = 0` on $`[0, T] \times [0, 1]`
+({forward}`TauCeti.Floer.mfderiv_apply_eq_zero_of_periodCharacter_nonneg`). More precisely,
+$`N_X(A)` then vanishes exactly when $`u` does not depend on $`s`
+({forward}`TauCeti.Floer.periodCharacter_torusClassHom_eq_zero_iff`), so every periodic Floer
+cylinder that depends on $`s` has $`N_X(A) > 0`
+({forward}`TauCeti.Floer.periodCharacter_torusClassHom_neg_of_apply_ne`). Such a loop of seamed
+paths always exists ({name}`TauCeti.SeamedPath.exists_genLoop_apply_eq_of_apply_add`).
 
 ## Main results
 
-* `TauCeti.Floer.setIntegral_apply_apply_self_eq_torusClassCoverFluxAction_sub`: the energy of a
-  seamed Floer cylinder over a strip is the difference of the actions with a flux term of the lifts
-  of its ends to the torus-class cover.
-* `TauCeti.Floer.torusClassCoverFluxAction_le_torusClassCoverFluxAction`: for nonnegative energy
-  density, the action of the lift of the input end is at most that of the output end.
-* `TauCeti.Floer.setIntegral_apply_apply_self_eq_neg_periodCharacter`: the energy of a periodic
-  seamed Floer cylinder over one period is minus the period character of its torus class.
-* `TauCeti.Floer.periodCharacter_torusClassHom_nonpos`,
-  `TauCeti.Floer.periodCharacter_torusClassHom_neg`: for nonnegative, respectively positive
+* {forward}`TauCeti.Floer.setIntegral_apply_apply_self_eq_torusClassCoverFluxAction_sub`: the energy
+  of a seamed Floer cylinder over a strip is the difference of the actions with a flux term of the
+  lifts of its ends to the torus-class cover.
+* {forward}`TauCeti.Floer.torusClassCoverFluxAction_le_torusClassCoverFluxAction`: for nonnegative
+  energy density, the action of the lift of the input end is at most that of the output end.
+* {forward}`TauCeti.Floer.setIntegral_apply_apply_self_eq_neg_periodCharacter`: the energy of a
+  periodic seamed Floer cylinder over one period is minus the period character of its torus class.
+* {forward}`TauCeti.Floer.periodCharacter_torusClassHom_nonpos`,
+  {forward}`TauCeti.Floer.periodCharacter_torusClassHom_neg`: for nonnegative, respectively positive
   definite, energy density the period character of that class is nonpositive, respectively
-  negative unless `∂_s u` vanishes on `[0, T] × [0, 1]`.
-* `TauCeti.Floer.mfderiv_apply_eq_zero_of_periodCharacter_nonneg`: if that class has nonnegative
-  period character, then `∂_s u` vanishes on `[0, T] × [0, 1]`.
-* `TauCeti.Floer.periodCharacter_torusClassHom_eq_zero_iff`: for positive definite energy density,
-  the period character of that class vanishes exactly when `u` does not depend on `s`.
-* `TauCeti.Floer.periodCharacter_torusClassHom_neg_of_apply_ne`: a periodic seamed Floer cylinder
-  that depends on `s` has negative period character.
+  negative unless $`\partial_s u` vanishes on $`[0, T] \times [0, 1]`.
+* {forward}`TauCeti.Floer.mfderiv_apply_eq_zero_of_periodCharacter_nonneg`: if that class has
+  nonnegative period character, then $`\partial_s u` vanishes on $`[0, T] \times [0, 1]`.
+* {forward}`TauCeti.Floer.periodCharacter_torusClassHom_eq_zero_iff`: for positive definite energy
+  density, the period character of that class vanishes exactly when $`u` does not depend on $`s`.
+* {forward}`TauCeti.Floer.periodCharacter_torusClassHom_neg_of_apply_ne`: a periodic seamed Floer
+  cylinder that depends on $`s` has negative period character.
 
 ## References
 
@@ -113,17 +122,19 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   [SemilocallySimplyConnectedSpace (pathComponent γ₀)]
   {X : ℝ → (x : M) → TangentSpace I x} {u w r r' : ℝ × ℝ → M} {s₀ s₁ : ℝ}
 
-/-- **The energy of a seamed Floer cylinder on the torus-class cover.** Let `σ` be a closed
-two-form preserved by `φ`, and `X_t` a time-dependent vector field whose one-forms
-`θ_t = ι_(X_t) σ` are closed and jointly `C¹` in the time `t ∈ [0, 1]` and the point. Let
-`u : ℝ × ℝ → M` be smooth with the seam relation `u (s, t + 1) = φ⁻¹ (u (s, t))`, running from the
-seamed path `γ = u (s₀, ·)` to `γ' = u (s₁, ·)`, and solving the Floer equation
-`∂_s u + J (∂_t u - X_t(u)) = 0` on `[s₀, s₁] × [0, 1]`. Let `w` be a smooth reference cylinder
-from `γ'` to `γ₀`, with point `e₊` on the torus-class cover, and `e₋` the point of the glued
-reference cylinder from `γ` that runs through `u` and then through `w`, the lift of `γ` along the
-flow line. Then the energy `∫ σ(J ∂_s u, ∂_s u)` over `[s₀, s₁] × [0, 1]` is `A_X(e₊) - A_X(e₋)`,
-for the action with a flux term `A_X` on the fibres over `γ'` and over `γ`, defined from any smooth
-reference cylinders `r'` and `r`. -/
+/-- *The energy of a seamed Floer cylinder on the torus-class cover.* Let {lean}`σ` be a closed
+two-form preserved by {lean}`φ`, and $`X_t` a time-dependent vector field whose one-forms
+$`\theta_t = \iota_{X_t} \sigma` are closed and jointly $`C^1` in the time $`t \in [0, 1]` and the
+point. Let $`u : \mathbb{R} \times \mathbb{R} \to M` be smooth with the seam relation
+$`u (s, t + 1) = \varphi^{-1} (u (s, t))`, running from the seamed path $`\gamma = u (s_0, \cdot)`
+to $`\gamma' = u (s_1, \cdot)`, and solving the Floer equation
+$`\partial_s u + J (\partial_t u - X_t(u)) = 0` on $`[s_0, s_1] \times [0, 1]`. Let {lean}`w` be a
+smooth reference cylinder from {lean}`γ'` to {lean}`γ₀`, with point $`e_+` on the torus-class cover,
+and $`e_-` the point of the glued reference cylinder from {lean}`γ` that runs through {lean}`u` and
+then through {lean}`w`, the lift of {lean}`γ` along the flow line. Then the energy
+$`\int \sigma(J \partial_s u, \partial_s u)` over $`[s_0, s_1] \times [0, 1]` is
+$`A_X(e_+) - A_X(e_-)`, for the action with a flux term $`A_X` on the fibres over {lean}`γ'` and
+over {lean}`γ`, defined from any smooth reference cylinders {lean}`r'` and {lean}`r`. -/
 theorem setIntegral_apply_apply_self_eq_torusClassCoverFluxAction_sub
     (hX : ∀ x, ∀ t ∈ Icc (0 : ℝ) 1,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) 1
@@ -159,11 +170,12 @@ theorem setIntegral_apply_apply_self_eq_torusClassCoverFluxAction_sub
       (hw.contMDiff.of_le (by simp)) (hv.apply_one_eq_apply_zero hw)]
   ring
 
-/-- **The action increases along a seamed Floer cylinder.** Under the hypotheses of
-`TauCeti.Floer.setIntegral_apply_apply_self_eq_torusClassCoverFluxAction_sub`, if moreover
-`σ(J z v, v) ≥ 0` for every tangent vector `v` at `u z` and every `z` in the strip, as for
-structures `J` for which `σ(J ·, ·)` is a metric, then the action with a flux term of the lift `e₋`
-of the input end is at most that of the lift `e₊` of the output end. -/
+/-- *The action increases along a seamed Floer cylinder.* Under the hypotheses of
+{name}`TauCeti.Floer.setIntegral_apply_apply_self_eq_torusClassCoverFluxAction_sub`, if moreover
+$`\sigma(J z v, v) \ge 0` for every tangent vector $`v` at $`u(z)` and every $`z` in the strip, as
+for structures {lean}`J` for which $`\sigma(J \cdot, \cdot)` is a metric, then the action with a
+flux term of the lift $`e_-` of the input end is at most that of the lift $`e_+` of the output end.
+-/
 theorem torusClassCoverFluxAction_le_torusClassCoverFluxAction
     (hX : ∀ x, ∀ t ∈ Icc (0 : ℝ) 1,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) 1
@@ -199,15 +211,16 @@ section Periodic
 
 variable {T : ℝ} {p : Ω^ (Fin 1) (SeamedPath φ.toHomeomorph.symm) γ}
 
-/-- **The energy of a periodic seamed Floer cylinder is minus its period character.** Let `σ` be a
-closed two-form preserved by `φ`, and `X_t` a time-dependent vector field whose one-forms
-`θ_t = ι_(X_t) σ` are closed and jointly `C¹` in the time `t ∈ [0, 1]` and the point. Let
-`u : ℝ × ℝ → M` be smooth with the seam relation `u (s, t + 1) = φ⁻¹ (u (s, t))`, periodic of
-period `T ≥ 0` in `s`, and solving the Floer equation `∂_s u + J (∂_t u - X_t(u)) = 0` on
-`[0, T] × [0, 1]`. Its paths `u (s, ·)` form a loop `p` of `φ⁻¹`-seamed paths, traced at the
-speed `T`, whose torus class `A` lies in the second homology of the mapping torus. Then the energy
-`∫ σ(J ∂_s u, ∂_s u)` over `[0, T] × [0, 1]` is `-P_X(A) = N_X(A)`, for the period character `P_X`
-of the time average `θ_X = ∫₀¹ θ_t dt`. -/
+/-- *The energy of a periodic seamed Floer cylinder is minus its period character.* Let {lean}`σ` be
+a closed two-form preserved by {lean}`φ`, and $`X_t` a time-dependent vector field whose one-forms
+$`\theta_t = \iota_{X_t} \sigma` are closed and jointly $`C^1` in the time $`t \in [0, 1]` and the
+point. Let $`u : \mathbb{R} \times \mathbb{R} \to M` be smooth with the seam relation
+$`u (s, t + 1) = \varphi^{-1} (u (s, t))`, periodic of period $`T \ge 0` in $`s`, and solving the
+Floer equation $`\partial_s u + J (\partial_t u - X_t(u)) = 0` on $`[0, T] \times [0, 1]`. Its paths
+$`u (s, \cdot)` form a loop {lean}`p` of $`\varphi^{-1}`-seamed paths, traced at the speed
+{lean}`T`, whose torus class $`A` lies in the second homology of the mapping torus. Then the energy
+$`\int \sigma(J \partial_s u, \partial_s u)` over $`[0, T] \times [0, 1]` is $`-P_X(A) = N_X(A)`,
+for the period character $`P_X` of the time average $`\theta_X = \int_0^1 \theta_t \, dt`. -/
 theorem setIntegral_apply_apply_self_eq_neg_periodCharacter
     (hX : ∀ x, ∀ t ∈ Icc (0 : ℝ) 1,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) 1
@@ -239,11 +252,12 @@ theorem setIntegral_apply_apply_self_eq_neg_periodCharacter
     cylinderFluxAction_def]
   simp only [pathIntegral_def]
 
-/-- **The period character is nonpositive on a periodic seamed Floer cylinder.** Under the
-hypotheses of `TauCeti.Floer.setIntegral_apply_apply_self_eq_neg_periodCharacter`, if moreover
-`σ(J z v, v) ≥ 0` for every tangent vector `v` at `u z` and every `z` in `[0, T] × [0, 1]`, as for
-structures `J` for which `σ(J ·, ·)` is a metric, then the period character of the torus class of
-the loop of paths of `u` is nonpositive: `N_X(A) ≥ 0`. -/
+/-- *The period character is nonpositive on a periodic seamed Floer cylinder.* Under the hypotheses
+of {name}`TauCeti.Floer.setIntegral_apply_apply_self_eq_neg_periodCharacter`, if moreover
+$`\sigma(J z v, v) \ge 0` for every tangent vector $`v` at $`u(z)` and every $`z` in
+$`[0, T] \times [0, 1]`, as for structures {lean}`J` for which $`\sigma(J \cdot, \cdot)` is a
+metric, then the period character of the torus class of the loop of paths of {lean}`u` is
+nonpositive: $`N_X(A) \ge 0`. -/
 theorem periodCharacter_torusClassHom_nonpos
     (hX : ∀ x, ∀ t ∈ Icc (0 : ℝ) 1,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) 1
@@ -270,12 +284,13 @@ theorem periodCharacter_torusClassHom_nonpos
     setIntegral_nonneg measurableSet_Icc fun z hz ↦ hpos z hz _
   linarith
 
-/-- **The period character is negative on a nonstationary periodic seamed Floer cylinder.** Under
-the hypotheses of `TauCeti.Floer.setIntegral_apply_apply_self_eq_neg_periodCharacter`, with a
-positive period `T`, if moreover `σ(J z v, v) > 0` for every nonzero tangent vector `v` at `u z`
-and every `z` in `[0, T] × [0, 1]`, as for structures `J` for which `σ(J ·, ·)` is a metric, and
-`∂_s u` does not vanish at some point of `[0, T] × [0, 1]`, then the period character of the torus
-class `A` of the loop of paths of `u` is negative: the energy `N_X(A)` is positive. -/
+/-- *The period character is negative on a nonstationary periodic seamed Floer cylinder.* Under the
+hypotheses of {name}`TauCeti.Floer.setIntegral_apply_apply_self_eq_neg_periodCharacter`, with a
+positive period {lean}`T`, if moreover $`\sigma(J z v, v) > 0` for every nonzero tangent vector $`v`
+at $`u(z)` and every $`z` in $`[0, T] \times [0, 1]`, as for structures {lean}`J` for which
+$`\sigma(J \cdot, \cdot)` is a metric, and $`\partial_s u` does not vanish at some point of
+$`[0, T] \times [0, 1]`, then the period character of the torus class $`A` of the loop of paths of
+{lean}`u` is negative: the energy $`N_X(A)` is positive. -/
 theorem periodCharacter_torusClassHom_neg
     (hX : ∀ x, ∀ t ∈ Icc (0 : ℝ) 1,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) 1
@@ -318,10 +333,10 @@ theorem periodCharacter_torusClassHom_neg
     (ae_restrict_of_forall_mem measurableSet_Icc hnn) hz₀ hcl (hpos z₀ hz₀ _ hu₀)
   linarith
 
-/-- **A periodic seamed Floer cylinder of nonnegative period character has `∂_s u = 0`.** Under the
-hypotheses of `TauCeti.Floer.periodCharacter_torusClassHom_neg`, if the period character of the
-torus class of the loop of paths of `u` is nonnegative, for instance if `N_X` vanishes on it, then
-`∂_s u = 0` throughout `[0, T] × [0, 1]`. -/
+/-- *A periodic seamed Floer cylinder of nonnegative period character has $`\partial_s u = 0`.*
+Under the hypotheses of {name}`TauCeti.Floer.periodCharacter_torusClassHom_neg`, if the period
+character of the torus class of the loop of paths of {lean}`u` is nonnegative, for instance if
+$`N_X` vanishes on it, then $`\partial_s u = 0` throughout $`[0, T] \times [0, 1]`. -/
 theorem mfderiv_apply_eq_zero_of_periodCharacter_nonneg
     (hX : ∀ x, ∀ t ∈ Icc (0 : ℝ) 1,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) 1
@@ -347,12 +362,12 @@ theorem mfderiv_apply_eq_zero_of_periodCharacter_nonneg
   exact (periodCharacter_torusClassHom_neg hσ hσc hX hXc hu hseam hT hper hp J hJ hpos hz
     h).not_ge hA
 
-/-- **A periodic seamed Floer cylinder has zero energy exactly when it is stationary.** Under the
-hypotheses of `TauCeti.Floer.setIntegral_apply_apply_self_eq_neg_periodCharacter`, with period
-`T > 0` and `σ(J z v, v) > 0` for every nonzero tangent vector `v` at `u z` and every `z` in
-`[0, T] × [0, 1]`, as for structures `J` for which `σ(J ·, ·)` is a metric, the period character
-`P_X(A)` of the torus class of the loop of paths of `u` vanishes exactly when `u` does not depend
-on `s`. -/
+/-- *A periodic seamed Floer cylinder has zero energy exactly when it is stationary.* Under the
+hypotheses of {name}`TauCeti.Floer.setIntegral_apply_apply_self_eq_neg_periodCharacter`, with period
+$`T > 0` and $`\sigma(J z v, v) > 0` for every nonzero tangent vector $`v` at $`u(z)` and every $`z`
+in $`[0, T] \times [0, 1]`, as for structures {lean}`J` for which $`\sigma(J \cdot, \cdot)` is a
+metric, the period character $`P_X(A)` of the torus class of the loop of paths of {lean}`u` vanishes
+exactly when {lean}`u` does not depend on $`s`. -/
 theorem periodCharacter_torusClassHom_eq_zero_iff
     (hX : ∀ x, ∀ t ∈ Icc (0 : ℝ) 1,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) 1
@@ -403,10 +418,10 @@ theorem periodCharacter_torusClassHom_eq_zero_iff
     simp only [h0, integral_zero] at hE
     linarith
 
-/-- **The period character is negative on a periodic seamed Floer cylinder that is not
-stationary.** Under the hypotheses of `TauCeti.Floer.periodCharacter_torusClassHom_eq_zero_iff`,
-if `u` depends on `s`, then `P_X(A) < 0` for the torus class `A` of its loop: its energy
-`N_X(A) = -P_X(A)` is positive. -/
+/-- *The period character is negative on a periodic seamed Floer cylinder that is not stationary.*
+Under the hypotheses of {name}`TauCeti.Floer.periodCharacter_torusClassHom_eq_zero_iff`, if
+{lean}`u` depends on $`s`, then $`P_X(A) < 0` for the torus class $`A` of its loop: its energy
+$`N_X(A) = -P_X(A)` is positive. -/
 theorem periodCharacter_torusClassHom_neg_of_apply_ne
     (hX : ∀ x, ∀ t ∈ Icc (0 : ℝ) 1,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) 1

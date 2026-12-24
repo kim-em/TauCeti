@@ -11,71 +11,82 @@ public import TauCeti.Geometry.Symplectic.Complex.ImInner.Basic
 public import TauCeti.Geometry.Symplectic.Floer.TimeIndependent.Index
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel and cokernel cancellation on a neck, for Cauchy–Riemann operators on the cylinder
 
-For a real coefficient `c : ℝ → ℝ` and a finite-dimensional complex inner product space `F`, this
-file studies the real Cauchy–Riemann operator
+For a real coefficient $`c : \mathbb{R} \to \mathbb{R}` and a finite-dimensional complex inner
+product space $`F`, this file studies the real Cauchy–Riemann operator
 
-`∂s + i ∂t - c(s) : W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)`
+$`\partial s + i \partial t - c(s) : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)`
 
-(`TauCeti.CylinderSobolev.scalarCauchyRiemannOperator`), and realizes on it the cancellation of a
-kernel against a cokernel that the linear gluing of Cauchy–Riemann operators has to account for.
+({forward}`TauCeti.CylinderSobolev.scalarCauchyRiemannOperator`), and realizes on it the
+cancellation of a kernel against a cokernel that the linear gluing of Cauchy–Riemann operators has
+to account for.
 
-* **A linearized Floer operator.** `∂s + i ∂t - c(s)` is the Sobolev realization of the linearized
-  Floer operator of the Hamiltonians `H_s(y) = (c(s) / 2) ‖y‖²` for the symplectic form
-  `Im ⟪·, ·⟫` and the complex structure `i`, along any map of the cylinder
-  (`TauCeti.CylinderSobolev.floerSobolevOperator_div_two_mul_norm_sq`). The comparison of the
-  linearized operator along a time-independent cylinder with its zero Fourier mode
-  (`TauCeti.Geometry.Symplectic.Floer.TimeIndependent.Index`) therefore applies.
-* **The zero mode.** When `c` is `C²` with `|c| ≤ a < 2π`, the nonzero Fourier modes have the
-  uniform gap `(2π - a)² ‖x‖² ≤ ((2π)² + 1) ‖(∂s + i ∂t - c) x‖²` and contribute neither kernel
-  nor cokernel. On the zero mode `(s, t) ↦ ζ(s)` the operator is `ζ ↦ ζ' - c ζ` on
-  `W^{1,2}(ℝ, F)`, and the two operators have the same kernel, are onto together, are Fredholm
-  together and have the same index.
-* **The tanh pieces.** Hence `∂s + i ∂t + tanh s` is onto, with a kernel of real dimension
-  `2 dim_ℂ F` and index `2 dim_ℂ F`, and `∂s + i ∂t - tanh s` is injective, with a cokernel of real
-  dimension `2 dim_ℂ F` and index `-2 dim_ℂ F`; on the line these are the operators
-  `d/ds ± tanh s` of `TauCeti.Analysis.ODE.TrajectoryOperator.Tanh`, complexified. For `F = ℂ`
-  the piece spaces have real dimension `2`.
-* **The glued operator.** Gluing the positive end of the first piece to the negative end of the
-  second along a neck of length `2R` gives `∂s + i ∂t - a_R(s)` with
-  `a_R(s) = 1 - tanh (s + R) + tanh (s - R)` (`TauCeti.neckCoeff`). It is bijective, so its index
-  `0 = 2 dim_ℂ F + (-2 dim_ℂ F)` is the sum of the indices of the pieces while its kernel and
-  cokernel are not the sums of theirs. Its inverse is not uniformly bounded, not even on values:
-  every bound `‖x‖_{L²} ≤ C ‖(∂s + i ∂t - a_R) x‖` has `C ≥ exp (2 R) / 2`, and so does every bound
-  `‖x‖ ≤ C ‖(∂s + i ∂t - a_R) x‖`. For `R ≥ 0` one has `|a_R| ≤ 1`, so the
-  gap on the nonzero Fourier modes is uniform in `R` and this growth is carried by the zero mode
-  alone.
+* *A linearized Floer operator.* $`\partial s + i \partial t - c(s)` is the Sobolev realization of
+  the linearized Floer operator of the Hamiltonians $`H_s(y) = (c(s) / 2) \|y\|^2` for the
+  symplectic form $`\operatorname{Im} \langle \cdot, \cdot \rangle` and the complex structure $`i`,
+  along any map of the cylinder
+  ({forward}`TauCeti.CylinderSobolev.floerSobolevOperator_div_two_mul_norm_sq`). The comparison of
+  the linearized operator along a time-independent cylinder with its zero Fourier mode
+  ({module}`TauCeti.Geometry.Symplectic.Floer.TimeIndependent.Index`) therefore applies.
+* *The zero mode.* When $`c` is $`C^2` with $`|c| \le a < 2\pi`, the nonzero Fourier modes have the
+  uniform gap $`(2\pi - a)^2 \|x\|^2 \le ((2\pi)^2 + 1) \|(\partial s + i \partial t - c) x\|^2` and
+  contribute neither kernel nor cokernel. On the zero mode $`(s, t) \mapsto \zeta(s)` the operator
+  is $`\zeta \mapsto \zeta' - c \zeta` on $`W^{1,2}(\mathbb{R}, F)`, and the two operators have the
+  same kernel, are onto together, are Fredholm together and have the same index.
+* *The tanh pieces.* Hence $`\partial s + i \partial t + \operatorname{tanh}(s)` is onto, with a
+  kernel of real dimension $`2 \dim_{\mathbb{C}} F` and index $`2 \dim_{\mathbb{C}} F`, and
+  $`\partial s + i \partial t - \operatorname{tanh}(s)` is injective, with a cokernel of real
+  dimension $`2 \dim_{\mathbb{C}} F` and index $`-2 \dim_{\mathbb{C}} F`; on the line these are the
+  operators $`d/ds \pm \operatorname{tanh}(s)` of
+  {module}`TauCeti.Analysis.ODE.TrajectoryOperator.Tanh`, complexified. For $`F = \mathbb{C}` the
+  piece spaces have real dimension $`2`.
+* *The glued operator.* Gluing the positive end of the first piece to the negative end of the second
+  along a neck of length $`2R` gives $`\partial s + i \partial t - a_R(s)` with
+  $`a_R(s) = 1 - \operatorname{tanh}(s + R) + \operatorname{tanh}(s - R)`
+  ({name}`TauCeti.neckCoeff`). It is bijective, so its index
+  $`0 = 2 \dim_{\mathbb{C}} F + (-2 \dim_{\mathbb{C}} F)` is the sum of the indices of the pieces
+  while its kernel and cokernel are not the sums of theirs. Its inverse is not uniformly bounded,
+  not even on values: every bound $`\|x\|_{L^2} \le C \|(\partial s + i \partial t - a_R) x\|` has
+  $`C \ge \exp (2 R) / 2`, and so does every bound
+  $`\|x\| \le C \|(\partial s + i \partial t - a_R) x\|`. For $`R \ge 0` one has $`|a_R| \le 1`, so
+  the gap on the nonzero Fourier modes is uniform in $`R` and this growth is carried by the zero
+  mode alone.
 
 ## Main declarations
 
-* `TauCeti.CylinderSobolev.scalarCauchyRiemannOperator`: the operator `∂s + i ∂t - c(s)`, with
-  `TauCeti.CylinderSobolev.coeFn_scalarCauchyRiemannOperator` computing it on jets.
-* `TauCeti.CylinderSobolev.ker_scalarCauchyRiemannOperator_eq_map_zeroModeL`,
-  `surjective_scalarCauchyRiemannOperator_iff_surjective_trajectoryOperator`,
-  `isFredholm_scalarCauchyRiemannOperator_iff_isFredholm_trajectoryOperator` and
-  `index_scalarCauchyRiemannOperator_eq_index_trajectoryOperator`: the comparison with
-  `d/ds - c(s)`.
-* `TauCeti.CylinderSobolev.finrank_ker_scalarCauchyRiemannOperator_neg_tanh` and
-  `TauCeti.CylinderSobolev.finrank_quotient_range_scalarCauchyRiemannOperator_tanh`: the piece
-  kernel and the piece cokernel have real dimension `2 dim_ℂ F`.
-* `TauCeti.CylinderSobolev.bijective_scalarCauchyRiemannOperator_neckCoeff` and
-  `TauCeti.CylinderSobolev.index_scalarCauchyRiemannOperator_neckCoeff_eq_add`: the glued
+* {forward}`TauCeti.CylinderSobolev.scalarCauchyRiemannOperator`: the operator
+  $`\partial s + i \partial t - c(s)`, with
+  {forward}`TauCeti.CylinderSobolev.coeFn_scalarCauchyRiemannOperator` computing it on jets.
+* {forward}`TauCeti.CylinderSobolev.ker_scalarCauchyRiemannOperator_eq_map_zeroModeL`,
+  {forward (full := TauCeti.CylinderSobolev.surjective_scalarCauchyRiemannOperator_iff_surjective_trajectoryOperator)}`surjective_scalarCauchyRiemannOperator_iff_surjective_trajectoryOperator`,
+  {forward (full := TauCeti.CylinderSobolev.isFredholm_scalarCauchyRiemannOperator_iff_isFredholm_trajectoryOperator)}`isFredholm_scalarCauchyRiemannOperator_iff_isFredholm_trajectoryOperator`
+  and
+  {forward (full := TauCeti.CylinderSobolev.index_scalarCauchyRiemannOperator_eq_index_trajectoryOperator)}`index_scalarCauchyRiemannOperator_eq_index_trajectoryOperator`:
+  the comparison with $`d/ds - c(s)`.
+* {forward}`TauCeti.CylinderSobolev.finrank_ker_scalarCauchyRiemannOperator_neg_tanh` and
+  {forward}`TauCeti.CylinderSobolev.finrank_quotient_range_scalarCauchyRiemannOperator_tanh`: the
+  piece kernel and the piece cokernel have real dimension $`2 \dim_{\mathbb{C}} F`.
+* {forward}`TauCeti.CylinderSobolev.bijective_scalarCauchyRiemannOperator_neckCoeff` and
+  {forward}`TauCeti.CylinderSobolev.index_scalarCauchyRiemannOperator_neckCoeff_eq_add`: the glued
   operator is invertible, and the index is additive.
-* `exp_div_two_le_of_forall_norm_valueL_le_mul_norm_scalarCauchyRiemannOperator_neckCoeff`:
-  the values of its inverse are not bounded uniformly in `R`.
+* {forward (full := TauCeti.CylinderSobolev.exp_div_two_le_of_forall_norm_valueL_le_mul_norm_scalarCauchyRiemannOperator_neckCoeff)}`exp_div_two_le_of_forall_norm_valueL_le_mul_norm_scalarCauchyRiemannOperator_neckCoeff`:
+  the values of its inverse are not bounded uniformly in $`R`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Chapter 10 (linear gluing of Cauchy–Riemann operators on
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Chapter 10 (linear gluing of Cauchy–Riemann operators on
   cylindrical ends).
-* M. Schwarz, *Morse Homology*, Birkhäuser, 1993, Chapter 2 (the additivity of the index of
+* M. Schwarz, _Morse Homology_, Birkhäuser, 1993, Chapter 2 (the additivity of the index of
   trajectory operators under gluing).
-* A. Floer, *Witten's complex and infinite dimensional Morse theory*, J. Differential Geom.
-  **30** (1989), 207–221 (the linearized operator along a time-independent cylinder).
+* A. Floer, _Witten's complex and infinite dimensional Morse theory_, J. Differential Geom.
+  *30* (1989), 207–221 (the linearized operator along a time-independent cylinder).
 -/
 
 public section
@@ -89,33 +100,34 @@ open scoped ENNReal
 
 namespace TauCeti.CylinderSobolev
 
-/-! ### The operator `∂s + i ∂t - c(s)` -/
+/-! ### The operator $`\partial s + i \partial t - c(s)` -/
 
 section NormedSpace
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
 
 variable (F) in
-/-- **The Cauchy–Riemann operator `∂s + i ∂t - c(s)` on the cylinder.** For a real coefficient
-`c : ℝ → ℝ` and a finite-dimensional complex normed space `F`, the operator
-`ξ ↦ ∂s ξ + i ∂t ξ - c(s) ξ` from `W^{1,2}(ℝ × S¹, F)` to `L²(ℝ × S¹, F)`, the first-order
-operator (`TauCeti.jetOperator`) of the coefficient field `(v, v_s, v_t) ↦ v_s + i v_t - c(s) v` on
-jets. It is `0` by convention when `c` is not essentially bounded. -/
+/-- *The Cauchy–Riemann operator $`\partial s + i \partial t - c(s)` on the cylinder.* For a real
+coefficient $`c : \mathbb{R} \to \mathbb{R}` and a finite-dimensional complex normed space
+{lean}`F`, the operator $`\xi \mapsto \partial s \xi + i \partial t \xi - c(s) \xi` from
+$`W^{1,2}(\mathbb{R} \times S^1, F)` to $`L^2(\mathbb{R} \times S^1, F)`, the first-order operator
+({name}`TauCeti.jetOperator`) of the coefficient field $`(v, v_s, v_t) \mapsto v_s + i v_t - c(s) v`
+on jets. It is $`0` by convention when {lean}`c` is not essentially bounded. -/
 def scalarCauchyRiemannOperator (c : ℝ → ℝ) : H1 F →L[ℝ] Lp F 2 stripMeasure :=
   (jetOperator 2 stripMeasure fun z ↦ firstOrderJetCoeff
     (AlmostComplexStructure.ofComplexModule F).toLinearMap.toContinuousLinearMap
       (-c z.1 • ContinuousLinearMap.id ℝ F)).comp (H1 F).subtypeL
 
-/-- The definition of `∂s + i ∂t - c(s)`: the first-order operator of its coefficient field on
-jets, restricted to `W^{1,2}(ℝ × S¹, F)`. -/
+/-- The definition of $`\partial s + i \partial t - c(s)`: the first-order operator of its
+coefficient field on jets, restricted to $`W^{1,2}(\mathbb{R} \times S^1, F)`. -/
 theorem scalarCauchyRiemannOperator_def (c : ℝ → ℝ) :
     scalarCauchyRiemannOperator F c = (jetOperator 2 stripMeasure fun z ↦ firstOrderJetCoeff
       (AlmostComplexStructure.ofComplexModule F).toLinearMap.toContinuousLinearMap
         (-c z.1 • ContinuousLinearMap.id ℝ F)).comp (H1 F).subtypeL :=
   (rfl)
 
-/-- For a continuous bounded `c`, the coefficient field of `∂s + i ∂t - c(s)` is essentially
-bounded on the cylinder. -/
+/-- For a continuous bounded {lean}`c`, the coefficient field of $`\partial s + i \partial t - c(s)`
+is essentially bounded on the cylinder. -/
 private theorem memLp_scalarCauchyRiemannJetCoeff {c : ℝ → ℝ} (hc : Continuous c) {a : ℝ}
     (hca : ∀ s, |c s| ≤ a) :
     MemLp (fun z : ℝ × ℝ ↦ firstOrderJetCoeff
@@ -137,9 +149,10 @@ private theorem memLp_scalarCauchyRiemannJetCoeff {c : ℝ → ℝ} (hc : Contin
   gcongr
   exact (mul_le_of_le_one_right (abs_nonneg _) norm_id_le).trans (hca z.1)
 
-/-- **The operator `∂s + i ∂t - c(s)` on jets.** For a continuous bounded `c`, the operator
-`TauCeti.CylinderSobolev.scalarCauchyRiemannOperator` sends an element `x` of
-`W^{1,2}(ℝ × S¹, F)` with `L²` jet `(ξ, ξ_s, ξ_t)` to `ξ_s + i ξ_t - c(s) ξ`. -/
+/-- *The operator $`\partial s + i \partial t - c(s)` on jets.* For a continuous bounded {lean}`c`,
+the operator {name}`TauCeti.CylinderSobolev.scalarCauchyRiemannOperator` sends an element {lean}`x`
+of $`W^{1,2}(\mathbb{R} \times S^1, F)` with $`L^2` jet $`(\xi, \xi_s, \xi_t)` to
+$`\xi_s + i \xi_t - c(s) \xi`. -/
 theorem coeFn_scalarCauchyRiemannOperator {c : ℝ → ℝ} (hc : Continuous c) {a : ℝ}
     (hca : ∀ s, |c s| ≤ a) (x : H1 F) :
     scalarCauchyRiemannOperator F c x =ᵐ[stripMeasure] fun z ↦
@@ -156,8 +169,9 @@ end NormedSpace
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- The linearized Hamiltonian vector field of the quadratic Hamiltonian `y ↦ (c / 2) ‖y‖²` for
-`Im ⟪·, ·⟫`, composed with `-i`, is `-c`. -/
+/-- The linearized Hamiltonian vector field of the quadratic Hamiltonian
+$`y \mapsto (c / 2) \|y\|^2` for $`\operatorname{Im} \langle \cdot, \cdot \rangle`, composed with
+$`-i`, is $`-c`. -/
 private theorem neg_comp_fderiv_hamiltonianVectorField_div_two_mul_norm_sq (c : ℝ) (y : F) :
     -((AlmostComplexStructure.ofComplexModule F).toLinearMap.toContinuousLinearMap.comp
       (fderiv ℝ ((imInnerSymplecticForm F).hamiltonianVectorField fun y ↦ c / 2 * ‖y‖ ^ 2) y)) =
@@ -168,10 +182,11 @@ private theorem neg_comp_fderiv_hamiltonianVectorField_div_two_mul_norm_sq (c : 
   ext v
   simp [AlmostComplexStructure.ofComplexModule_apply, smul_smul]
 
-/-- **The coefficient field of `∂s + i ∂t - c(s)` on jets.** For the symplectic form `Im ⟪·, ·⟫`,
-the complex structure `i` and the Hamiltonians `H_s(y) = (c(s) / 2) ‖y‖²`, the coefficient field of
-the linearized Floer operator on jets, along any map `u` of the cylinder, is that of
-`∂s + i ∂t - c(s)`, whatever `u` is. -/
+/-- *The coefficient field of $`\partial s + i \partial t - c(s)` on jets.* For the symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, the complex structure $`i` and the Hamiltonians
+$`H_s(y) = (c(s) / 2) \|y\|^2`, the coefficient field of the linearized Floer operator on jets,
+along any map {lean}`u` of the cylinder, is that of $`\partial s + i \partial t - c(s)`, whatever
+{lean}`u` is. -/
 theorem floerJetCoeff_div_two_mul_norm_sq (c : ℝ → ℝ) (u : ℝ × ℝ → F) (z : ℝ × ℝ) :
     (imInnerSymplecticForm F).floerJetCoeff
         (fun _ _ ↦ (AlmostComplexStructure.ofComplexModule F).toLinearMap.toContinuousLinearMap)
@@ -182,11 +197,11 @@ theorem floerJetCoeff_div_two_mul_norm_sq (c : ℝ → ℝ) (u : ℝ × ℝ → 
   rw [SymplecticForm.floerJetCoeff_const_eq,
     neg_comp_fderiv_hamiltonianVectorField_div_two_mul_norm_sq]
 
-/-- **`∂s + i ∂t - c(s)` is a linearized Floer operator.** The Sobolev realization of the
-linearized Floer operator of the Hamiltonians `H_s(y) = (c(s) / 2) ‖y‖²` for the symplectic form
-`Im ⟪·, ·⟫` and the complex structure `i`, along any map `u` of the cylinder, is
-`∂s + i ∂t - c(s)`: the Hamiltonian vector field of `H_s` is `-c(s) i`, whose linearization does not
-depend on the point. -/
+/-- *$`\partial s + i \partial t - c(s)` is a linearized Floer operator.* The Sobolev realization of
+the linearized Floer operator of the Hamiltonians $`H_s(y) = (c(s) / 2) \|y\|^2` for the symplectic
+form $`\operatorname{Im} \langle \cdot, \cdot \rangle` and the complex structure $`i`, along any map
+{lean}`u` of the cylinder, is $`\partial s + i \partial t - c(s)`: the Hamiltonian vector field of
+$`H_s` is $`-c(s) i`, whose linearization does not depend on the point. -/
 theorem floerSobolevOperator_div_two_mul_norm_sq (c : ℝ → ℝ) (u : ℝ × ℝ → F) :
     (imInnerSymplecticForm F).floerSobolevOperator 2
         (fun _ _ ↦ (AlmostComplexStructure.ofComplexModule F).toLinearMap.toContinuousLinearMap)
@@ -199,8 +214,9 @@ theorem floerSobolevOperator_div_two_mul_norm_sq (c : ℝ → ℝ) (u : ℝ × �
 
 /-! ### Comparison with the zero mode -/
 
-/-- The `L∞` class of `s ↦ -c(s) • id` is the coefficient `s ↦ -i dX_{H_s}(0)` of the Morse
-operator of the quadratic Hamiltonians `H_s(y) = (c(s) / 2) ‖y‖²`. -/
+/-- The $`L^\infty` class of $`s \mapsto -c(s) \cdot id` is the coefficient
+$`s \mapsto -i \, dX_{H_s}(0)` of the Morse operator of the quadratic Hamiltonians
+$`H_s(y) = (c(s) / 2) \|y\|^2`. -/
 private theorem ae_eq_neg_comp_fderiv_hamiltonianVectorField {c : ℝ → ℝ}
     {AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
@@ -212,8 +228,9 @@ private theorem ae_eq_neg_comp_fderiv_hamiltonianVectorField {c : ℝ → ℝ}
   filter_upwards [hAL] with s hs
   rw [hs, neg_comp_fderiv_hamiltonianVectorField_div_two_mul_norm_sq]
 
-/-- If `|c(s)| ≤ a`, the linearized Hamiltonian vector fields of the quadratic Hamiltonians
-`H_s(y) = (c(s) / 2) ‖y‖²` for `Im ⟪·, ·⟫` have norm at most `a`. -/
+/-- If $`|c(s)| \le a`, the linearized Hamiltonian vector fields of the quadratic Hamiltonians
+$`H_s(y) = (c(s) / 2) \|y\|^2` for $`\operatorname{Im} \langle \cdot, \cdot \rangle` have norm at
+most {lean}`a`. -/
 private theorem norm_fderiv_hamiltonianVectorField_div_two_mul_norm_sq_le_of_abs_le {c : ℝ → ℝ}
     {a : ℝ} (hca : ∀ s, |c s| ≤ a) (s : ℝ) (y : F) :
     ‖fderiv ℝ ((imInnerSymplecticForm F).hamiltonianVectorField fun y ↦ c s / 2 * ‖y‖ ^ 2) y‖ ≤
@@ -225,11 +242,12 @@ private theorem norm_fderiv_hamiltonianVectorField_div_two_mul_norm_sq_le_of_abs
 variable {c : ℝ → ℝ} {a : ℝ}
   {AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
 
-/-- **The kernel of `∂s + i ∂t - c(s)` is that of `d/ds - c(s)`.** Let `c` be `C²` with
-`|c(s)| ≤ a < 2π`, and let `AL` be the `L∞` class of `s ↦ -c(s) • id`. The kernel of
-`∂s + i ∂t - c(s)` on `W^{1,2}(ℝ × S¹, F)` is the image under the zero mode of the kernel of the
-trajectory operator `u ↦ u' - c u` on `W^{1,2}(ℝ, F)`: the nonzero Fourier modes carry no
-kernel. -/
+/-- *The kernel of $`\partial s + i \partial t - c(s)` is that of $`d/ds - c(s)`.* Let {lean}`c` be
+$`C^2` with $`|c(s)| \le a < 2\pi`, and let {lean}`AL` be the $`L^\infty` class of
+$`s \mapsto -c(s) \cdot id`. The kernel of $`\partial s + i \partial t - c(s)` on
+$`W^{1,2}(\mathbb{R} \times S^1, F)` is the image under the zero mode of the kernel of the
+trajectory operator $`u \mapsto u' - c u` on $`W^{1,2}(\mathbb{R}, F)`: the nonzero Fourier modes
+carry no kernel. -/
 theorem ker_scalarCauchyRiemannOperator_eq_map_zeroModeL (hc : ContDiff ℝ 2 c) (ha : a < 2 * π)
     (hca : ∀ s, |c s| ≤ a)
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
@@ -245,9 +263,10 @@ theorem ker_scalarCauchyRiemannOperator_eq_map_zeroModeL (hc : ContDiff ℝ 2 c)
     (norm_fderiv_hamiltonianVectorField_div_two_mul_norm_sq_le_of_abs_le hca · _)
     (ae_eq_neg_comp_fderiv_hamiltonianVectorField hAL)
 
-/-- **`∂s + i ∂t - c(s)` on the zero mode is `d/ds - c(s)`.** Let `c` be `C²` and bounded, and
-let `AL` be the `L∞` class of `s ↦ -c(s) • id`. On the zero mode `(s, t) ↦ ζ(s)` of a path
-`ζ ∈ W^{1,2}(ℝ, F)` the operator `∂s + i ∂t - c(s)` is the zero mode of `ζ' - c ζ`. -/
+/-- *$`\partial s + i \partial t - c(s)` on the zero mode is $`d/ds - c(s)`.* Let {lean}`c` be
+$`C^2` and bounded, and let {lean}`AL` be the $`L^\infty` class of $`s \mapsto -c(s) \cdot id`. On
+the zero mode $`(s, t) \mapsto \zeta(s)` of a path $`\zeta \in W^{1,2}(\mathbb{R}, F)` the operator
+$`\partial s + i \partial t - c(s)` is the zero mode of $`\zeta' - c \zeta`. -/
 theorem scalarCauchyRiemannOperator_zeroModeL (hc : ContDiff ℝ 2 c) (hca : ∀ s, |c s| ≤ a)
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
       fun s ↦ -c s • ContinuousLinearMap.id ℝ F)
@@ -262,10 +281,12 @@ theorem scalarCauchyRiemannOperator_zeroModeL (hc : ContDiff ℝ 2 c) (hca : ∀
     (norm_fderiv_hamiltonianVectorField_div_two_mul_norm_sq_le_of_abs_le hca · _)
     (ae_eq_neg_comp_fderiv_hamiltonianVectorField hAL) u
 
-/-- **Surjectivity of `∂s + i ∂t - c(s)` is that of `d/ds - c(s)`.** Let `c` be `C²` with
-`|c(s)| ≤ a < 2π`, and let `AL` be the `L∞` class of `s ↦ -c(s) • id`. Then `∂s + i ∂t - c(s)`
-maps `W^{1,2}(ℝ × S¹, F)` onto `L²(ℝ × S¹, F)` exactly when `u ↦ u' - c u` maps `W^{1,2}(ℝ, F)`
-onto `L²(ℝ, F)`: the nonzero Fourier modes lie in the range. -/
+/-- *Surjectivity of $`\partial s + i \partial t - c(s)` is that of $`d/ds - c(s)`.* Let {lean}`c`
+be $`C^2` with $`|c(s)| \le a < 2\pi`, and let {lean}`AL` be the $`L^\infty` class of
+$`s \mapsto -c(s) \cdot id`. Then $`\partial s + i \partial t - c(s)` maps
+$`W^{1,2}(\mathbb{R} \times S^1, F)` onto $`L^2(\mathbb{R} \times S^1, F)` exactly when
+$`u \mapsto u' - c u` maps $`W^{1,2}(\mathbb{R}, F)` onto $`L^2(\mathbb{R}, F)`: the nonzero Fourier
+modes lie in the range. -/
 theorem surjective_scalarCauchyRiemannOperator_iff_surjective_trajectoryOperator
     (hc : ContDiff ℝ 2 c) (ha : a < 2 * π) (hca : ∀ s, |c s| ≤ a)
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
@@ -280,9 +301,11 @@ theorem surjective_scalarCauchyRiemannOperator_iff_surjective_trajectoryOperator
     (norm_fderiv_hamiltonianVectorField_div_two_mul_norm_sq_le_of_abs_le hca · _)
     (ae_eq_neg_comp_fderiv_hamiltonianVectorField hAL)
 
-/-- **`∂s + i ∂t - c(s)` is Fredholm exactly when `d/ds - c(s)` is.** Let `c` be `C²` with
-`|c(s)| ≤ a < 2π`, and let `AL` be the `L∞` class of `s ↦ -c(s) • id`. Then `∂s + i ∂t - c(s)` on
-`W^{1,2}(ℝ × S¹, F)` is Fredholm exactly when `u ↦ u' - c u` on `W^{1,2}(ℝ, F)` is. -/
+/-- *$`\partial s + i \partial t - c(s)` is Fredholm exactly when $`d/ds - c(s)` is.* Let {lean}`c`
+be $`C^2` with $`|c(s)| \le a < 2\pi`, and let {lean}`AL` be the $`L^\infty` class of
+$`s \mapsto -c(s) \cdot id`. Then $`\partial s + i \partial t - c(s)` on
+$`W^{1,2}(\mathbb{R} \times S^1, F)` is Fredholm exactly when $`u \mapsto u' - c u` on
+$`W^{1,2}(\mathbb{R}, F)` is. -/
 theorem isFredholm_scalarCauchyRiemannOperator_iff_isFredholm_trajectoryOperator
     (hc : ContDiff ℝ 2 c) (ha : a < 2 * π) (hca : ∀ s, |c s| ≤ a)
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
@@ -297,9 +320,11 @@ theorem isFredholm_scalarCauchyRiemannOperator_iff_isFredholm_trajectoryOperator
     (norm_fderiv_hamiltonianVectorField_div_two_mul_norm_sq_le_of_abs_le hca · _)
     (ae_eq_neg_comp_fderiv_hamiltonianVectorField hAL)
 
-/-- **The index of `∂s + i ∂t - c(s)` is that of `d/ds - c(s)`.** Let `c` be `C²` with
-`|c(s)| ≤ a < 2π`, and let `AL` be the `L∞` class of `s ↦ -c(s) • id`. Then `∂s + i ∂t - c(s)` on
-`W^{1,2}(ℝ × S¹, F)` and `u ↦ u' - c u` on `W^{1,2}(ℝ, F)` have the same index. -/
+/-- *The index of $`\partial s + i \partial t - c(s)` is that of $`d/ds - c(s)`.* Let {lean}`c` be
+$`C^2` with $`|c(s)| \le a < 2\pi`, and let {lean}`AL` be the $`L^\infty` class of
+$`s \mapsto -c(s) \cdot id`. Then $`\partial s + i \partial t - c(s)` on
+$`W^{1,2}(\mathbb{R} \times S^1, F)` and $`u \mapsto u' - c u` on $`W^{1,2}(\mathbb{R}, F)` have the
+same index. -/
 theorem index_scalarCauchyRiemannOperator_eq_index_trajectoryOperator
     (hc : ContDiff ℝ 2 c) (ha : a < 2 * π) (hca : ∀ s, |c s| ≤ a)
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
@@ -314,11 +339,13 @@ theorem index_scalarCauchyRiemannOperator_eq_index_trajectoryOperator
     (norm_fderiv_hamiltonianVectorField_div_two_mul_norm_sq_le_of_abs_le hca · _)
     (ae_eq_neg_comp_fderiv_hamiltonianVectorField hAL)
 
-/-- **The nonzero Fourier modes are bounded below.** Let `c` be `C²` with `|c(s)| ≤ a ≤ 2π`.
-Every element `x` of `W^{1,2}(ℝ × S¹, F)` whose slice average vanishes satisfies
-`(2π - a)² ‖x‖² ≤ ((2π)² + 1) ‖(∂s + i ∂t - c(s)) x‖²`. The constant depends on `c` only through
-the bound `a`; for the neck coefficient `a_R`, `R ≥ 0`, one can take `a = 1`
-(`TauCeti.abs_neckCoeff_le_one`), uniformly in the length of the neck. -/
+/-- *The nonzero Fourier modes are bounded below.* Let {lean}`c` be $`C^2` with
+$`|c(s)| \le a \le 2\pi`. Every element {lean}`x` of $`W^{1,2}(\mathbb{R} \times S^1, F)` whose
+slice average vanishes satisfies
+$`(2\pi - a)^2 \|x\|^2 \le ((2\pi)^2 + 1) \|(\partial s + i \partial t - c(s)) x\|^2`. The constant
+depends on {lean}`c` only through the bound {lean}`a`; for the neck coefficient $`a_R`, $`R \ge 0`,
+one can take $`a = 1` ({name}`TauCeti.abs_neckCoeff_le_one`), uniformly in the length of the neck.
+-/
 theorem mul_sq_norm_le_mul_sq_norm_scalarCauchyRiemannOperator_of_sliceAverageL_eq_zero
     (hc : ContDiff ℝ 2 c) (ha : a ≤ 2 * π) (hca : ∀ s, |c s| ≤ a) {x : H1 F}
     (hx : sliceAverageL x = 0) :
@@ -334,24 +361,25 @@ theorem mul_sq_norm_le_mul_sq_norm_scalarCauchyRiemannOperator_of_sliceAverageL_
 
 /-! ### The tanh pieces -/
 
-/-- `1 < 2π`, the spectral gap bound used for coefficients bounded by `1`. -/
+/-- $`1 < 2\pi`, the spectral gap bound used for coefficients bounded by $`1`. -/
 private theorem one_lt_two_mul_pi : (1 : ℝ) < 2 * π := by linarith [two_le_pi]
 
-/-- The coefficient `tanh` is bounded by `1`. -/
+/-- The coefficient {name}`tanh` is bounded by $`1`. -/
 private theorem abs_tanh_le_one (s : ℝ) : |tanh s| ≤ 1 :=
   (abs_tanh_lt_one s).le
 
-/-- The coefficient `-tanh` is bounded by `1`. -/
+/-- The coefficient {lean}`-tanh` is bounded by $`1`. -/
 private theorem abs_neg_tanh_le_one (s : ℝ) : |-tanh s| ≤ 1 := by
   rw [abs_neg]
   exact abs_tanh_le_one s
 
-/-- `3 < 2π`, the spectral gap bound used for coefficients bounded by `3`. -/
+/-- $`3 < 2\pi`, the spectral gap bound used for coefficients bounded by $`3`. -/
 private theorem three_lt_two_mul_pi : (3 : ℝ) < 2 * π := by linarith [two_le_pi]
 
 omit [FiniteDimensional ℂ F] in
-/-- The coefficient `-tanh` of `∂s + i ∂t + tanh s` has an `L∞` class of `s ↦ tanh(s) • id`, which
-is also the class of `s ↦ -(-tanh s) • id`. -/
+/-- The coefficient {lean}`-tanh` of $`\partial s + i \partial t + \operatorname{tanh}(s)` has an
+$`L^\infty` class of {lean}`fun s : ℝ ↦ Real.tanh s • ContinuousLinearMap.id ℝ F`, which is also the
+class of {lean}`fun s : ℝ ↦ -(-Real.tanh s) • ContinuousLinearMap.id ℝ F`. -/
 private theorem exists_ae_eq_tanh_smul_id :
     ∃ AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)),
       (AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
@@ -365,18 +393,22 @@ private theorem exists_ae_eq_tanh_smul_id :
   rw [hs, neg_neg]
 
 omit [FiniteDimensional ℂ F] in
-/-- The coefficient `tanh` of `∂s + i ∂t - tanh s` has an `L∞` class of `s ↦ -tanh(s) • id`. -/
+/-- The coefficient {name}`tanh` of $`\partial s + i \partial t - \operatorname{tanh}(s)` has an
+$`L^\infty` class of {lean}`fun s : ℝ ↦ -Real.tanh s • ContinuousLinearMap.id ℝ F`. -/
 private theorem exists_ae_eq_neg_tanh_smul_id :
     ∃ AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)),
       AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
         fun s ↦ -tanh s • ContinuousLinearMap.id ℝ F :=
   exists_ae_eq_neg_smul_id continuous_tanh abs_tanh_le_one
 
-/-- **The kernel of `∂s + i ∂t + tanh s`.** The cylinder operator `∂s + i ∂t + tanh s` has a
-kernel of real dimension `2 dim_ℂ F`: it consists of the zero modes of the kernel of `d/ds + tanh s`
-on `W^{1,2}(ℝ, F)`, the paths `(cosh s)⁻¹ • x`, `x ∈ F`
-(`TauCeti.WeakDerivStep.mem_ker_trajectoryOperator_tanh_smul_id_iff`). For `F = ℂ` it is the
-complexification of the line spanned by `sech s`, of real dimension `2`. -/
+/-- *The kernel of $`\partial s + i \partial t + \operatorname{tanh}(s)`.* The cylinder operator
+$`\partial s + i \partial t + \operatorname{tanh}(s)` has a kernel of real dimension
+$`2 \dim_{\mathbb{C}} F`: it consists of the zero modes of the kernel of
+$`d/ds + \operatorname{tanh}(s)` on $`W^{1,2}(\mathbb{R}, F)`, the paths
+$`(\operatorname{cosh}(s))^{-1} \cdot x`, $`x \in F`
+({name}`TauCeti.WeakDerivStep.mem_ker_trajectoryOperator_tanh_smul_id_iff`). For $`F = \mathbb{C}`
+it is the complexification of the line spanned by $`\operatorname{sech}(s)`, of real dimension $`2`.
+-/
 theorem finrank_ker_scalarCauchyRiemannOperator_neg_tanh :
     Module.finrank ℝ (scalarCauchyRiemannOperator F fun s ↦ -tanh s).ker =
       2 * Module.finrank ℂ F := by
@@ -387,7 +419,7 @@ theorem finrank_ker_scalarCauchyRiemannOperator_neg_tanh :
     (Submodule.equivMapOfInjective _ zeroModeL_injective _).finrank_eq.symm,
     WeakDerivStep.finrank_ker_trajectoryOperator_tanh_smul_id hAL', finrank_real_of_complex]
 
-/-- **`∂s + i ∂t + tanh s` is onto.** Its cokernel is zero. -/
+/-- *$`\partial s + i \partial t + \operatorname{tanh}(s)` is onto.* Its cokernel is zero. -/
 theorem surjective_scalarCauchyRiemannOperator_neg_tanh :
     Function.Surjective (scalarCauchyRiemannOperator F fun s ↦ -tanh s) := by
   let _ : InnerProductSpace ℝ F := InnerProductSpace.complexToReal
@@ -396,7 +428,7 @@ theorem surjective_scalarCauchyRiemannOperator_neg_tanh :
     one_lt_two_mul_pi abs_neg_tanh_le_one hAL).2
       (LinearMap.range_eq_top.1 (WeakDerivStep.range_trajectoryOperator_tanh_smul_id hAL'))
 
-/-- **`∂s + i ∂t + tanh s` is Fredholm.** -/
+/-- *$`\partial s + i \partial t + \operatorname{tanh}(s)` is Fredholm.* -/
 theorem isFredholm_scalarCauchyRiemannOperator_neg_tanh :
     (scalarCauchyRiemannOperator F fun s ↦ -tanh s).IsFredholm := by
   let _ : InnerProductSpace ℝ F := InnerProductSpace.complexToReal
@@ -405,14 +437,15 @@ theorem isFredholm_scalarCauchyRiemannOperator_neg_tanh :
     one_lt_two_mul_pi abs_neg_tanh_le_one hAL).2
       (WeakDerivStep.isFredholm_trajectoryOperator_tanh_smul_id hAL')
 
-/-- **The index of `∂s + i ∂t + tanh s` is `2 dim_ℂ F`.** For `F = ℂ` it is `2`. -/
+/-- *The index of $`\partial s + i \partial t + \operatorname{tanh}(s)` is
+$`2 \dim_{\mathbb{C}} F`.* For $`F = \mathbb{C}` it is $`2`. -/
 theorem index_scalarCauchyRiemannOperator_neg_tanh :
     (scalarCauchyRiemannOperator F fun s ↦ -tanh s).index = 2 * Module.finrank ℂ F := by
   rw [index_of_surjective _ surjective_scalarCauchyRiemannOperator_neg_tanh,
     finrank_ker_scalarCauchyRiemannOperator_neg_tanh]
   norm_cast
 
-/-- **The kernel of `∂s + i ∂t - tanh s` is zero.** -/
+/-- *The kernel of $`\partial s + i \partial t - \operatorname{tanh}(s)` is zero.* -/
 theorem ker_scalarCauchyRiemannOperator_tanh :
     (scalarCauchyRiemannOperator F tanh).ker = ⊥ := by
   let _ : InnerProductSpace ℝ F := InnerProductSpace.complexToReal
@@ -421,7 +454,7 @@ theorem ker_scalarCauchyRiemannOperator_tanh :
     abs_tanh_le_one hAL,
     WeakDerivStep.ker_trajectoryOperator_neg_tanh_smul_id hAL, Submodule.map_bot]
 
-/-- **`∂s + i ∂t - tanh s` is Fredholm.** -/
+/-- *$`\partial s + i \partial t - \operatorname{tanh}(s)` is Fredholm.* -/
 theorem isFredholm_scalarCauchyRiemannOperator_tanh :
     (scalarCauchyRiemannOperator F tanh).IsFredholm := by
   let _ : InnerProductSpace ℝ F := InnerProductSpace.complexToReal
@@ -430,7 +463,8 @@ theorem isFredholm_scalarCauchyRiemannOperator_tanh :
     one_lt_two_mul_pi abs_tanh_le_one hAL).2
     (WeakDerivStep.isFredholm_trajectoryOperator_neg_tanh_smul_id hAL)
 
-/-- **The index of `∂s + i ∂t - tanh s` is `-2 dim_ℂ F`.** For `F = ℂ` it is `-2`. -/
+/-- *The index of $`\partial s + i \partial t - \operatorname{tanh}(s)` is
+$`-2 \dim_{\mathbb{C}} F`.* For $`F = \mathbb{C}` it is $`-2`. -/
 theorem index_scalarCauchyRiemannOperator_tanh :
     (scalarCauchyRiemannOperator F tanh).index = -(2 * Module.finrank ℂ F : ℤ) := by
   let _ : InnerProductSpace ℝ F := InnerProductSpace.complexToReal
@@ -440,9 +474,10 @@ theorem index_scalarCauchyRiemannOperator_tanh :
     WeakDerivStep.index_trajectoryOperator_neg_tanh_smul_id hAL, finrank_real_of_complex]
   norm_cast
 
-/-- **The cokernel of `∂s + i ∂t - tanh s`.** It has real dimension `2 dim_ℂ F`, that of the
-cokernel of `d/ds - tanh s` on the line, which is spanned by the paths `(cosh s)⁻¹ • x`, `x ∈ F`.
-For `F = ℂ` its real dimension is `2`. -/
+/-- *The cokernel of $`\partial s + i \partial t - \operatorname{tanh}(s)`.* It has real dimension
+$`2 \dim_{\mathbb{C}} F`, that of the cokernel of $`d/ds - \operatorname{tanh}(s)` on the line,
+which is spanned by the paths $`(\operatorname{cosh}(s))^{-1} \cdot x`, $`x \in F`. For
+$`F = \mathbb{C}` its real dimension is $`2`. -/
 theorem finrank_quotient_range_scalarCauchyRiemannOperator_tanh :
     Module.finrank ℝ (Lp F 2 stripMeasure ⧸ (scalarCauchyRiemannOperator F tanh).range) =
       2 * Module.finrank ℂ F := by
@@ -453,10 +488,13 @@ theorem finrank_quotient_range_scalarCauchyRiemannOperator_tanh :
 
 /-! ### The glued operator -/
 
-/-- **The glued cylinder operator is invertible.** The cylinder operator `∂s + i ∂t - a_R(s)`
-obtained by gluing `∂s + i ∂t + tanh s` to `∂s + i ∂t - tanh s` along a neck of length `2R`
-(`TauCeti.neckCoeff`) is a bijection from `W^{1,2}(ℝ × S¹, F)` onto `L²(ℝ × S¹, F)`: the kernel of
-the first piece has cancelled against the cokernel of the second. -/
+/-- *The glued cylinder operator is invertible.* The cylinder operator
+$`\partial s + i \partial t - a_R(s)` obtained by gluing
+$`\partial s + i \partial t + \operatorname{tanh}(s)` to
+$`\partial s + i \partial t - \operatorname{tanh}(s)` along a neck of length $`2R`
+({name}`TauCeti.neckCoeff`) is a bijection from $`W^{1,2}(\mathbb{R} \times S^1, F)` onto
+$`L^2(\mathbb{R} \times S^1, F)`: the kernel of the first piece has cancelled against the cokernel
+of the second. -/
 theorem bijective_scalarCauchyRiemannOperator_neckCoeff (R : ℝ) :
     Function.Bijective (scalarCauchyRiemannOperator F (neckCoeff R)) := by
   let _ : InnerProductSpace ℝ F := InnerProductSpace.complexToReal
@@ -471,10 +509,11 @@ theorem bijective_scalarCauchyRiemannOperator_neckCoeff (R : ℝ) :
     (abs_neckCoeff_le_three R) hAL,
     WeakDerivStep.ker_trajectoryOperator_neg_neckCoeff_smul_id R AL hAL, Submodule.map_bot]
 
-/-- **The index is additive under gluing.** The index `0` of the glued operator
-`∂s + i ∂t - a_R(s)` is the sum of the indices `2 dim_ℂ F` of `∂s + i ∂t + tanh s` and
-`-2 dim_ℂ F` of `∂s + i ∂t - tanh s`, while its kernel and cokernel are zero: the kernels and the
-cokernels are not separately additive. -/
+/-- *The index is additive under gluing.* The index $`0` of the glued operator
+$`\partial s + i \partial t - a_R(s)` is the sum of the indices $`2 \dim_{\mathbb{C}} F` of
+$`\partial s + i \partial t + \operatorname{tanh}(s)` and $`-2 \dim_{\mathbb{C}} F` of
+$`\partial s + i \partial t - \operatorname{tanh}(s)`, while its kernel and cokernel are zero: the
+kernels and the cokernels are not separately additive. -/
 theorem index_scalarCauchyRiemannOperator_neckCoeff_eq_add (R : ℝ) :
     (scalarCauchyRiemannOperator F (neckCoeff R)).index =
       (scalarCauchyRiemannOperator F fun s ↦ -tanh s).index +
@@ -483,11 +522,11 @@ theorem index_scalarCauchyRiemannOperator_neckCoeff_eq_add (R : ℝ) :
     index_scalarCauchyRiemannOperator_neg_tanh, index_scalarCauchyRiemannOperator_tanh,
     add_neg_cancel]
 
-/-- **The values of the inverse of the glued cylinder operator are not uniformly bounded.** If
-`‖x‖_{L²} ≤ C ‖(∂s + i ∂t - a_R(s)) x‖` for the value `x ↦ ξ` of every
-`x ∈ W^{1,2}(ℝ × S¹, F)`, with `F ≠ 0`, then `C ≥ exp (2 R) / 2`. The test element is the zero mode
-of the path `sech (s + R) • e`, the kernel element of the first piece moved to the left end of the
-neck. -/
+/-- *The values of the inverse of the glued cylinder operator are not uniformly bounded.* If
+$`\|x\|_{L^2} \le C \|(\partial s + i \partial t - a_R(s)) x\|` for the value $`x \mapsto \xi` of
+every $`x \in W^{1,2}(\mathbb{R} \times S^1, F)`, with $`F \ne 0`, then $`C \ge \exp (2 R) / 2`. The
+test element is the zero mode of the path $`\operatorname{sech}(s + R) \cdot e`, the kernel element
+of the first piece moved to the left end of the neck. -/
 theorem exp_div_two_le_of_forall_norm_valueL_le_mul_norm_scalarCauchyRiemannOperator_neckCoeff
     [Nontrivial F] (R : ℝ) {C : ℝ}
     (hC : ∀ x, ‖valueL 2 x‖ ≤ C * ‖scalarCauchyRiemannOperator F (neckCoeff R) x‖) :
@@ -501,9 +540,9 @@ theorem exp_div_two_le_of_forall_norm_valueL_le_mul_norm_scalarCauchyRiemannOper
     ← scalarCauchyRiemannOperator_zeroModeL (contDiff_neckCoeff R) (abs_neckCoeff_le_three R) hAL]
   exact hC _
 
-/-- **The inverse of the glued cylinder operator is not uniformly bounded.** If
-`‖x‖ ≤ C ‖(∂s + i ∂t - a_R(s)) x‖` for every `x ∈ W^{1,2}(ℝ × S¹, F)`, with `F ≠ 0`, then
-`C ≥ exp (2 R) / 2`. -/
+/-- *The inverse of the glued cylinder operator is not uniformly bounded.* If
+$`\|x\| \le C \|(\partial s + i \partial t - a_R(s)) x\|` for every
+$`x \in W^{1,2}(\mathbb{R} \times S^1, F)`, with $`F \ne 0`, then $`C \ge \exp (2 R) / 2`. -/
 theorem exp_div_two_le_of_forall_norm_le_mul_norm_scalarCauchyRiemannOperator_neckCoeff
     [Nontrivial F] (R : ℝ) {C : ℝ}
     (hC : ∀ x, ‖x‖ ≤ C * ‖scalarCauchyRiemannOperator F (neckCoeff R) x‖) :

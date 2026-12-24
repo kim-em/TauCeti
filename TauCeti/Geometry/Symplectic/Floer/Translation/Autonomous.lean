@@ -9,62 +9,68 @@ public import TauCeti.Geometry.Symplectic.Floer.Rotation
 public import TauCeti.Geometry.Symplectic.Floer.Translation.Sobolev
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index
 import TauCeti.Analysis.Calculus.PeriodicDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time rotations of autonomous Floer cylinders and the index of the linearized operator
 
-Let `u` be a Floer cylinder of an *autonomous* datum: a Hamiltonian `H` on a symplectic vector
-space `V` and almost complex structures `J(y)` depending only on the target point, so that `u`
-solves `∂s u + J(u)(∂t u - X_H(u)) = 0`. The data depend neither on `s` nor on `t`, so both the
-translations `u(· + a, ·)` and the time rotations `u(·, · + θ)` of `u` are Floer cylinders, and
-both infinitesimal generators solve the linearized equation: besides the translation generator
-`∂s u`, the rotation generator `∂t u` satisfies `D_u (∂t u) = 0`. If `∂t u` is square integrable
-on the cylinder, it is therefore the value of an element of the kernel of the realization
-`D_u : W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)`
-(`TauCeti.SymplecticForm.exists_mem_ker_floerSobolevOperator_valueL_eq_fderiv_zero_one`).
+Let $`u` be a Floer cylinder of an _autonomous_ datum: a Hamiltonian $`H` on a symplectic vector
+space $`V` and almost complex structures $`J(y)` depending only on the target point, so that $`u`
+solves $`\partial s u + J(u)(\partial t u - X_H(u)) = 0`. The data depend neither on $`s` nor on
+$`t`, so both the translations $`u(\cdot + a, \cdot)` and the time rotations
+$`u(\cdot, \cdot + \theta)` of $`u` are Floer cylinders, and both infinitesimal generators solve the
+linearized equation: besides the translation generator $`\partial s u`, the rotation generator
+$`\partial t u` satisfies $`D_u(\partial t u) = 0`. If $`\partial t u` is square integrable on the
+cylinder, it is therefore the value of an element of the kernel of the realization
+$`D_u : W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)`
+({forward}`TauCeti.SymplecticForm.exists_mem_ker_floerSobolevOperator_valueL_eq_fderiv_zero_one`).
 
-Suppose moreover that `u` converges at `-∞`, uniformly in `t`, to a constant orbit `x`, a zero of
-`X_H`, and that `u` is not fixed by every time rotation. Then `∂s u` and `∂t u` are linearly
-independent: a vanishing combination `a ∂s u + b ∂t u` is the derivative of `u` in the direction
-`(a, b)`, it vanishes almost everywhere and hence everywhere, and such a direction is zero
-(`MDifferentiable.eq_zero_of_forall_mfderiv_apply_eq_zero_of_tendsto_atBot`). Hence the kernel of
-`D_u`, which is finite-dimensional
-(`TauCeti.SymplecticForm.finiteDimensional_ker_floerSobolevOperator`), has dimension at least two
-(`TauCeti.SymplecticForm.two_le_finrank_ker_floerSobolevOperator_of_autonomous`), and when `D_u`
-is surjective, that is when `u` is regular, its Fredholm index is at least two
-(`TauCeti.SymplecticForm.two_le_index_floerSobolevOperator_of_autonomous`). So a regular
-autonomous Floer cylinder of index at most one, with a constant end, is fixed by every time
-rotation (`TauCeti.SymplecticForm.forall_periodic_of_index_floerSobolevOperator_le_one`). It is
-then time-independent, `∂t u = 0`, and the Floer equation reduces to the gradient equation
-`∂s u = J X_H(u)`, as for manifold targets in
-`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_autonomous_iff`.
+Suppose moreover that $`u` converges at $`-\infty`, uniformly in $`t`, to a constant orbit $`x`, a
+zero of $`X_H`, and that $`u` is not fixed by every time rotation. Then $`\partial s u` and
+$`\partial t u` are linearly independent: a vanishing combination $`a \partial s u + b \partial t u`
+is the derivative of $`u` in the direction $`(a, b)`, it vanishes almost everywhere and hence
+everywhere, and such a direction is zero
+({name}`MDifferentiable.eq_zero_of_forall_mfderiv_apply_eq_zero_of_tendsto_atBot`). Hence the kernel
+of $`D_u`, which is finite-dimensional
+({name}`TauCeti.SymplecticForm.finiteDimensional_ker_floerSobolevOperator`), has dimension at least
+two ({forward}`TauCeti.SymplecticForm.two_le_finrank_ker_floerSobolevOperator_of_autonomous`), and
+when $`D_u` is surjective, that is when $`u` is regular, its Fredholm index is at least two
+({forward}`TauCeti.SymplecticForm.two_le_index_floerSobolevOperator_of_autonomous`). So a regular
+autonomous Floer cylinder of index at most one, with a constant end, is fixed by every time rotation
+({forward}`TauCeti.SymplecticForm.forall_periodic_of_index_floerSobolevOperator_le_one`). It is then
+time-independent, $`\partial t u = 0`, and the Floer equation reduces to the gradient equation
+$`\partial s u = J X_H(u)`, as for manifold targets in
+{name}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_autonomous_iff`.
 
 This is the dimension count of the autonomous Floer cylinders that are not time-invariant in the
-proof of Barraud, Damian, Humilière and Oancea, for a `C²`-small autonomous Hamiltonian: their
+proof of Barraud, Damian, Humilière and Oancea, for a $`C^2`-small autonomous Hamiltonian: their
 orbits under the translations and time rotations are two-dimensional, so a regular one has
 Fredholm index at least two, and the regular index-one cylinders are time-independent.
 
-As in `TauCeti.Geometry.Symplectic.Floer.Translation.Sobolev`, the target is a symplectic vector
-space and the statements concern a classical solution `u`; regularity is the hypothesis that the
-realization of `D_u` is surjective.
+As in {module}`TauCeti.Geometry.Symplectic.Floer.Translation.Sobolev`, the target is a symplectic
+vector space and the statements concern a classical solution $`u`; regularity is the hypothesis that
+the realization of $`D_u` is surjective.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.exists_mem_ker_floerSobolevOperator_valueL_eq_fderiv_zero_one`: for
-  autonomous data, the time rotation generator `∂t u` lies in the Sobolev kernel of `D_u`.
-* `TauCeti.SymplecticForm.two_le_finrank_ker_floerSobolevOperator_of_autonomous`: for an
+* {forward}`TauCeti.SymplecticForm.exists_mem_ker_floerSobolevOperator_valueL_eq_fderiv_zero_one`:
+  for autonomous data, the time rotation generator $`\partial t u` lies in the Sobolev kernel of
+  $`D_u`.
+* {forward}`TauCeti.SymplecticForm.two_le_finrank_ker_floerSobolevOperator_of_autonomous`: for an
   autonomous cylinder with a constant end that is not fixed by every time rotation, the kernel of
-  `D_u` has dimension at least two.
-* `TauCeti.SymplecticForm.two_le_index_floerSobolevOperator_of_autonomous`: if moreover `D_u` is
-  surjective, its index is at least two.
-* `TauCeti.SymplecticForm.forall_periodic_of_index_floerSobolevOperator_le_one`: a regular
+  $`D_u` has dimension at least two.
+* {forward}`TauCeti.SymplecticForm.two_le_index_floerSobolevOperator_of_autonomous`: if moreover
+  $`D_u` is surjective, its index is at least two.
+* {forward}`TauCeti.SymplecticForm.forall_periodic_of_index_floerSobolevOperator_le_one`: a regular
   autonomous cylinder with a constant end and index at most one is fixed by every time rotation.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §3.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1 and §3.5, on time-independent solutions for autonomous
   Hamiltonians.
 -/
@@ -81,8 +87,8 @@ open StripSobolev (jet stripMeasure)
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- Along a `C²` solution of the autonomous Floer equation, the time rotation generator `∂t u`
-solves the linearized equation on its jet: `D_u (∂t u) = 0`. -/
+/-- Along a $`C^2` solution of the autonomous Floer equation, the time rotation generator
+$`\partial t u` solves the linearized equation on its jet: $`D_u(\partial t u) = 0`. -/
 private theorem floerJetCoeff_jet_fderiv_zero_one_eq_zero (ω : SymplecticForm V) {H : V → ℝ}
     (hH : ContDiff ℝ 2 H) {J : V → AlmostComplexStructure V}
     (hJ : ContDiff ℝ 1 fun y ↦ (J y).toLinearMap.toContinuousLinearMap)
@@ -96,13 +102,13 @@ private theorem floerJetCoeff_jet_fderiv_zero_one_eq_zero (ω : SymplecticForm V
     (.of_forall fun _ ↦ rfl) (.of_forall fun _ ↦ rfl) ((hJ.differentiable one_ne_zero) _)
     contDiffAt_const hH.contDiffAt hu.contDiffAt (.of_forall hF)
 
-/-- **The time rotation generator lies in the Sobolev kernel of the linearized Floer operator.**
-Let `u` be a `C³` Floer cylinder of an autonomous Hamiltonian `H` and almost complex structures
-`J(y)` depending only on the target point, of period one in `t`, between nondegenerate
-one-periodic orbits `xm` and `xp`, under the hypotheses of the semi-Fredholm estimate
-`TauCeti.SymplecticForm.exists_hasSemiFredholmEstimate_floerJetCoeff`. If `∂t u` is square
-integrable on the strip, it is the value of an element of the kernel of the realization
-`D_u : W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)`. -/
+/-- *The time rotation generator lies in the Sobolev kernel of the linearized Floer operator.* Let
+{lean}`u` be a $`C^3` Floer cylinder of an autonomous Hamiltonian {lean}`H` and almost complex
+structures $`J(y)` depending only on the target point, of period one in $`t`, between nondegenerate
+one-periodic orbits {lean}`xm` and {lean}`xp`, under the hypotheses of the semi-Fredholm estimate
+{name}`TauCeti.SymplecticForm.exists_hasSemiFredholmEstimate_floerJetCoeff`. If $`\partial t u` is
+square integrable on the strip, it is the value of an element of the kernel of the realization
+$`D_u : W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)`. -/
 theorem exists_mem_ker_floerSobolevOperator_valueL_eq_fderiv_zero_one (ω : SymplecticForm V)
     {H : V → ℝ} {K : ℝ≥0} (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension fun _ ↦ H))
     (hH : ContDiff ℝ 2 H) {xm xp : ℝ → V}
@@ -136,14 +142,16 @@ theorem exists_mem_ker_floerSobolevOperator_valueL_eq_fderiv_zero_one (ω : Symp
     (fun s t ↦ by rw [fderiv_add_snd_of_periodic_snd hper s t])
     (floerJetCoeff_jet_fderiv_zero_one_eq_zero ω hH hJ (hu.of_le (by norm_num)) hF) hξ
 
-/-- **The kernel of the linearized operator along an autonomous cylinder that is not
-time-invariant has dimension at least two.** Let `u` be a `C³` Floer cylinder of an autonomous
-datum `(H, J)`, of period one in `t`, converging at `-∞`, uniformly in `t`, to a nondegenerate
-constant orbit `x` and at `+∞` to a nondegenerate one-periodic orbit `xp`, under the hypotheses
-of the semi-Fredholm estimate, with `∂s u` and `∂t u` square integrable on the strip. If `u` is not
-fixed by every time rotation, the infinitesimal translation `∂s u` and the infinitesimal time
-rotation `∂t u` give linearly independent elements of the kernel of the realization
-`D_u : W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)`, so this kernel has dimension at least two. -/
+/-- *The kernel of the linearized operator along an autonomous cylinder that is not time-invariant
+has dimension at least two.* Let {lean}`u` be a $`C^3` Floer cylinder of an autonomous datum
+$`(H, J)`, of period one in $`t`, converging at $`-\infty`, uniformly in $`t`, to a nondegenerate
+constant orbit {lean}`x` and at $`+\infty` to a nondegenerate one-periodic orbit {lean}`xp`, under
+the hypotheses of the semi-Fredholm estimate, with $`\partial s u` and $`\partial t u` square
+integrable on the strip. If {lean}`u` is not fixed by every time rotation, the infinitesimal
+translation $`\partial s u` and the infinitesimal time rotation $`\partial t u` give linearly
+independent elements of the kernel of the realization
+$`D_u : W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)`, so this kernel has
+dimension at least two. -/
 theorem two_le_finrank_ker_floerSobolevOperator_of_autonomous (ω : SymplecticForm V)
     {H : V → ℝ} {K : ℝ≥0} (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension fun _ ↦ H))
     (hH : ContDiff ℝ 2 H) {x : V} {xp : ℝ → V} (hx : ω.hamiltonianVectorField H x = 0)
@@ -218,10 +226,10 @@ theorem two_le_finrank_ker_floerSobolevOperator_of_autonomous (ω : SymplecticFo
     fin_cases i <;> simp [hvs, hvt]
   simpa using hli'.fintype_card_le_finrank
 
-/-- **A regular autonomous cylinder that is not time-invariant has index at least two.** Under the
-hypotheses of `TauCeti.SymplecticForm.two_le_finrank_ker_floerSobolevOperator_of_autonomous`, if
-the realization `D_u : W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)` of the linearized operator is
-surjective, its Fredholm index is at least two. -/
+/-- *A regular autonomous cylinder that is not time-invariant has index at least two.* Under the
+hypotheses of {name}`TauCeti.SymplecticForm.two_le_finrank_ker_floerSobolevOperator_of_autonomous`,
+if the realization $`D_u : W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)` of
+the linearized operator is surjective, its Fredholm index is at least two. -/
 theorem two_le_index_floerSobolevOperator_of_autonomous (ω : SymplecticForm V)
     {H : V → ℝ} {K : ℝ≥0} (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension fun _ ↦ H))
     (hH : ContDiff ℝ 2 H) {x : V} {xp : ℝ → V} (hx : ω.hamiltonianVectorField H x = 0)
@@ -253,10 +261,10 @@ theorem two_le_index_floerSobolevOperator_of_autonomous (ω : SymplecticForm V)
   exact_mod_cast ω.two_le_finrank_ker_floerSobolevOperator_of_autonomous hX hH hx hndm hxp hndp hJ
     hJx hJxp hu hJu hper hF hux huxp hδm hδp hξs hξt hθ
 
-/-- **Regular autonomous cylinders of index at most one are time-independent.** Under the
-hypotheses of `TauCeti.SymplecticForm.two_le_index_floerSobolevOperator_of_autonomous`, without
-the assumption on time rotations, if the surjective realization of the linearized operator has
-index at most one, then `u` is fixed by every time rotation `(s, t) ↦ (s, t + θ)`. -/
+/-- *Regular autonomous cylinders of index at most one are time-independent.* Under the hypotheses
+of {name}`TauCeti.SymplecticForm.two_le_index_floerSobolevOperator_of_autonomous`, without the
+assumption on time rotations, if the surjective realization of the linearized operator has index at
+most one, then {lean}`u` is fixed by every time rotation $`(s, t) \mapsto (s, t + \theta)`. -/
 theorem forall_periodic_of_index_floerSobolevOperator_le_one (ω : SymplecticForm V)
     {H : V → ℝ} {K : ℝ≥0} (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension fun _ ↦ H))
     (hH : ContDiff ℝ 2 H) {x : V} {xp : ℝ → V} (hx : ω.hamiltonianVectorField H x = 0)

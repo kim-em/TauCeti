@@ -14,83 +14,92 @@ import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Slice
 import TauCeti.Topology.Codiscrete
 import TauCeti.Topology.Connected.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular points of Floer cylinders in a manifold
 
-Let `M` be a boundaryless manifold with a two-form `ω`, such as a closed symplectic manifold, and
-let `u : ℝ × ℝ → M` be a Floer cylinder: a solution of `∂ₛu + J_t(u)(∂ₜu - X_{H_t}(u)) = 0` for a
-time-dependent family `J_t` of almost complex structures and a time-dependent Hamiltonian `H_t`,
-with `u(s, t) → xm(t)` as `s → -∞` and `u(s, t) → xp(t)` as `s → +∞`. Its *regular points*, in the
-sense of Floer, Hofer and Salamon, are the points `(s, t)` with
+Let $`M` be a boundaryless manifold with a two-form $`\omega`, such as a closed symplectic manifold,
+and let $`u : \mathbb{R} \times \mathbb{R} \to M` be a Floer cylinder: a solution of
+$`\partial_s u + J_t(u)(\partial_t u - X_{H_t}(u)) = 0` for a time-dependent family $`J_t` of almost
+complex structures and a time-dependent Hamiltonian $`H_t`, with $`u(s, t) \to xm(t)` as
+$`s \to -\infty` and $`u(s, t) \to xp(t)` as $`s \to +\infty`. Its _regular points_, in the sense of
+Floer, Hofer and Salamon, are the points $`(s, t)` with
 
-* `∂ₛu(s, t) ≠ 0`,
-* `u(s, t) ≠ xm(t)` and `u(s, t) ≠ xp(t)`, and
-* `u(s', t) ≠ u(s, t)` for every `s' ≠ s`
+* $`\partial_s u(s, t) \ne 0`,
+* $`u(s, t) \ne xm(t)` and $`u(s, t) \ne xp(t)`, and
+* $`u(s', t) \ne u(s, t)` for every $`s' \ne s`
 
-(`TauCeti.Floer.mregularPoints`). Transversality for the moduli spaces of Floer cylinders, with
-respect to variations of `J_t`, is proved at these points, and rests on the theorem that the
-regular points of a nonstationary cylinder form an open dense set. This file proves it for
-cylinders in a manifold; `TauCeti.Floer.isOpen_regularPoints` and
-`TauCeti.Floer.dense_regularPoints` are the statements for a symplectic vector space.
+({forward}`TauCeti.Floer.mregularPoints`). Transversality for the moduli spaces of Floer cylinders,
+with respect to variations of $`J_t`, is proved at these points, and rests on the theorem that the
+regular points of a nonstationary cylinder form an open dense set. This file proves it for cylinders
+in a manifold; {name}`TauCeti.Floer.isOpen_regularPoints` and
+{name}`TauCeti.Floer.dense_regularPoints` are the statements for a symplectic vector space.
 
-* **Openness** (`TauCeti.Floer.isOpen_mregularPoints`). For a `C¹` map `u` whose ends converge
-  locally uniformly in `t`, in the sense that `u(s, t') → xm(t)` as `s → -∞` and `t' → t`, and
-  similarly at `+∞`, the regular points form an open set. This is the topological argument of
-  `TauCeti.eventually_forall_slice_eq_imp_eq_of_tendsto`, which needs only a Hausdorff target; the
-  local injectivity of `(s, t) ↦ (u(s, t), t)` near a point where `∂ₛu ≠ 0` is read in a chart.
-* **The zeros of `∂ₛu`** (`TauCeti.Floer.setOf_mfderiv_apply_ne_zero_mem_codiscrete`). In the
-  chart at a point of `M`, the coordinate expression of `u` solves the cylindrical coordinate
-  Floer equation `∂ₜv - X(t, v) = J(t, v) ∂ₛv`, whose data are `J` and the Hamiltonian vector field
-  read in the chart; its derivative `∂ₛv` obeys a Cauchy–Riemann inequality, so its zeros are
-  isolated unless it vanishes identically near the point
-  (`Floer.setOf_fderiv_apply_ne_zero_mem_codiscreteWithin_of_fderiv_stdComplexLineImag_sub`).
-  On the connected plane, `∂ₛu` therefore vanishes identically as soon as it vanishes near one
-  point (`TauCeti.eq_zero_of_eventually_eq_zero_of_forall_eventually`). So if `u` is not
-  stationary, the zeros of `∂ₛu` are isolated in the plane.
-* **Density** (`TauCeti.Floer.dense_mregularPoints`). The argument of Floer, Hofer and Salamon, as
-  for `TauCeti.Floer.dense_regularPoints`. If an open set contains no regular point, Baire's
-  theorem chooses the competitors `s'` continuously, as a function `φ(s, t)`, on a smaller open set
-  where `∂ₛu ≠ 0` (`TauCeti.exists_continuousOn_slice_eq_of_forall_exists_ne`). Read in the chart
-  at the common value `u(φ(s, t), t) = u(s, t)`, the Floer equation at the two points has the same
-  data, so `φ(s, t) = s + c` (`TauCeti.Floer.hasFDerivAt_fst_of_fderiv_stdComplexLineImag_sub`,
-  `TauCeti.exists_eventually_eq_add_of_hasFDerivAt`).
-  Then `u` agrees with its translate by `c` on an open set, hence everywhere by unique continuation
-  (`TauCeti.SmoothTwoForm.periodic_of_isComplexLinearMap_perturbedMFDeriv_of_eqOn`), and a periodic
-  slice with limits at both ends only takes the values of the asymptotic orbits.
+* *Openness* ({forward}`TauCeti.Floer.isOpen_mregularPoints`). For a $`C^1` map $`u` whose ends
+  converge locally uniformly in $`t`, in the sense that $`u(s, t') \to xm(t)` as $`s \to -\infty`
+  and $`t' \to t`, and similarly at $`+\infty`, the regular points form an open set. This is the
+  topological argument of {name}`TauCeti.eventually_forall_slice_eq_imp_eq_of_tendsto`, which needs
+  only a Hausdorff target; the local injectivity of $`(s, t) \mapsto (u(s, t), t)` near a point
+  where $`\partial_s u \ne 0` is read in a chart.
+* *The zeros of $`\partial_s u`*
+  ({forward}`TauCeti.Floer.setOf_mfderiv_apply_ne_zero_mem_codiscrete`). In the chart at a point of
+  $`M`, the coordinate expression of $`u` solves the cylindrical coordinate Floer equation
+  $`\partial_t v - X(t, v) = J(t, v) \partial_s v`, whose data are $`J` and the Hamiltonian vector
+  field read in the chart; its derivative $`\partial_s v` obeys a Cauchy–Riemann inequality, so its
+  zeros are isolated unless it vanishes identically near the point
+  ({name (full := TauCeti.Floer.setOf_fderiv_apply_ne_zero_mem_codiscreteWithin_of_fderiv_stdComplexLineImag_sub)}`Floer.setOf_fderiv_apply_ne_zero_mem_codiscreteWithin_of_fderiv_stdComplexLineImag_sub`).
+  On the connected plane, $`\partial_s u` therefore vanishes identically as soon as it vanishes near
+  one point ({name}`TauCeti.eq_zero_of_eventually_eq_zero_of_forall_eventually`). So if $`u` is not
+  stationary, the zeros of $`\partial_s u` are isolated in the plane.
+* *Density* ({forward}`TauCeti.Floer.dense_mregularPoints`). The argument of Floer, Hofer and
+  Salamon, as for {name}`TauCeti.Floer.dense_regularPoints`. If an open set contains no regular
+  point, Baire's theorem chooses the competitors $`s'` continuously, as a function $`\varphi(s, t)`,
+  on a smaller open set where $`\partial_s u \ne 0`
+  ({name}`TauCeti.exists_continuousOn_slice_eq_of_forall_exists_ne`). Read in the chart at the
+  common value $`u(\varphi(s, t), t) = u(s, t)`, the Floer equation at the two points has the same
+  data, so $`\varphi(s, t) = s + c`
+  ({name}`TauCeti.Floer.hasFDerivAt_fst_of_fderiv_stdComplexLineImag_sub`,
+  {name}`TauCeti.exists_eventually_eq_add_of_hasFDerivAt`). Then $`u` agrees with its translate by
+  $`c` on an open set, hence everywhere by unique continuation
+  ({name}`TauCeti.SmoothTwoForm.periodic_of_isComplexLinearMap_perturbedMFDeriv_of_eqOn`), and a
+  periodic slice with limits at both ends only takes the values of the asymptotic orbits.
 
-The regularity of the data is stated in the charts of `M`: the family `J_t` and the Hamiltonian
-vector field of `H_t`, read in the chart at every point
-(`TauCeti.Floer.almostComplexInChartAt`, `TauCeti.SmoothTwoForm.hamiltonianVectorFieldInChartAt`),
-are `C¹` in `t` and the chart coordinate, as for the unique continuation theorem
-`TauCeti.SmoothTwoForm.eqOn_of_isComplexLinearMap_perturbedMFDeriv_of_eqOn`. No closedness or
-nondegeneracy of `ω` is used.
+The regularity of the data is stated in the charts of $`M`: the family $`J_t` and the Hamiltonian
+vector field of $`H_t`, read in the chart at every point
+({name}`TauCeti.Floer.almostComplexInChartAt`,
+{name}`TauCeti.SmoothTwoForm.hamiltonianVectorFieldInChartAt`), are $`C^1` in $`t` and the chart
+coordinate, as for the unique continuation theorem
+{name}`TauCeti.SmoothTwoForm.eqOn_of_isComplexLinearMap_perturbedMFDeriv_of_eqOn`. No closedness or
+nondegeneracy of $`\omega` is used.
 
 ## Main definitions
 
-* `TauCeti.Floer.mregularPoints`: the regular points of a map `u : ℝ × ℝ → M` relative to two
-  loops.
+* {forward}`TauCeti.Floer.mregularPoints`: the regular points of a map
+  $`u : \mathbb{R} \times \mathbb{R} \to M` relative to two loops.
 
 ## Main results
 
-* `TauCeti.Floer.isOpen_mregularPoints`: the regular points of a `C¹` map with converging ends form
-  an open set.
-* `TauCeti.Floer.interior_setOf_eq_subset_setOf_mfderiv_apply_eq_zero`: `∂ₛu` vanishes where `u`
-  follows a loop.
-* `TauCeti.Floer.setOf_mfderiv_apply_ne_zero_mem_codiscrete`: the zeros of `∂ₛu` of a nonstationary
-  Floer cylinder in a manifold are isolated.
-* `TauCeti.Floer.eq_or_eq_of_eqOn_comp_add_of_isComplexLinearMap_perturbedMFDeriv`: a Floer
+* {forward}`TauCeti.Floer.isOpen_mregularPoints`: the regular points of a $`C^1` map with converging
+  ends form an open set.
+* {forward}`TauCeti.Floer.interior_setOf_eq_subset_setOf_mfderiv_apply_eq_zero`: $`\partial_s u`
+  vanishes where $`u` follows a loop.
+* {forward}`TauCeti.Floer.setOf_mfderiv_apply_ne_zero_mem_codiscrete`: the zeros of $`\partial_s u`
+  of a nonstationary Floer cylinder in a manifold are isolated.
+* {forward}`TauCeti.Floer.eq_or_eq_of_eqOn_comp_add_of_isComplexLinearMap_perturbedMFDeriv`: a Floer
   cylinder agreeing with a translate on an open set takes only the values of its asymptotic orbits.
-* `TauCeti.Floer.dense_mregularPoints`: the regular points of a nonstationary Floer cylinder in a
-  manifold are dense.
+* {forward}`TauCeti.Floer.dense_mregularPoints`: the regular points of a nonstationary Floer
+  cylinder in a manifold are dense.
 
 ## References
 
 * A. Floer, H. Hofer and D. Salamon, *Transversality in elliptic Morse theory for the symplectic
-  action*, Duke Math. J. **80** (1995), 251–292 (the regular points of a Floer trajectory and the
+  action*, Duke Math. J. *80* (1995), 251–292 (the regular points of a Floer trajectory and the
   proof of their density followed here).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7** (1999), 143–229.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7* (1999), 143–229.
 -/
 
 public section
@@ -105,11 +114,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {xm xp : ℝ → M}
 
 variable (I) in
-/-- The regular points of Floer, Hofer and Salamon of a map `u : ℝ × ℝ → M` into a manifold,
-relative to loops `xm` and `xp`: the points `(s, t)` with `∂ₛu(s, t) ≠ 0`, `u(s, t) ≠ xm(t)`,
-`u(s, t) ≠ xp(t)` and `u(s', t) ≠ u(s, t)` for all `s' ≠ s`. For a Floer cylinder, `xm` and `xp` are
-its asymptotic orbits. For a map into a normed space this is `TauCeti.Floer.regularPoints`
-(`TauCeti.Floer.mregularPoints_modelWithCornersSelf`). -/
+/-- The regular points of Floer, Hofer and Salamon of a map
+$`u : \mathbb{R} \times \mathbb{R} \to M` into a manifold, relative to loops {lean}`xm` and
+{lean}`xp`: the points $`(s, t)` with $`\partial_s u(s, t) \ne 0`, $`u(s, t) \ne xm(t)`,
+$`u(s, t) \ne xp(t)` and $`u(s', t) \ne u(s, t)` for all $`s' \ne s`. For a Floer cylinder,
+{lean}`xm` and {lean}`xp` are its asymptotic orbits. For a map into a normed space this is
+{name}`TauCeti.Floer.regularPoints` ({forward}`TauCeti.Floer.mregularPoints_modelWithCornersSelf`).
+-/
 def mregularPoints (u : ℝ × ℝ → M) (xm xp : ℝ → M) : Set (ℝ × ℝ) :=
   {z | mfderiv 𝓘(ℝ, ℝ × ℝ) I u z stdComplexLineReal ≠ 0 ∧ u z ≠ xm z.2 ∧ u z ≠ xp z.2 ∧
     ∀ s, u (s, z.2) = u z → s = z.1}
@@ -121,7 +132,7 @@ theorem mem_mregularPoints {z : ℝ × ℝ} :
   Iff.rfl
 
 /-- For a map into a normed space, the regular points are those of
-`TauCeti.Floer.regularPoints`. -/
+{name}`TauCeti.Floer.regularPoints`. -/
 @[simp]
 theorem mregularPoints_modelWithCornersSelf {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (u : ℝ × ℝ → V) (xm xp : ℝ → V) :
@@ -135,15 +146,15 @@ theorem mregularPoints_modelWithCornersSelf {V : Type*} [NormedAddCommGroup V] [
   -- Only the type of `0` differs: the tangent space of `V` at `u z` is `V` itself.
   exact Iff.rfl
 
-/-! ### Reading `∂ₛu` in a chart -/
+/-! ### Reading $`\partial_s u` in a chart -/
 
 section Openness
 
 variable [IsManifold I 1 M]
 
-/-- **A nonvanishing `∂ₛu` makes `(s, t) ↦ (u(s, t), t)` injective nearby.** If `u` is `C¹` with
-`∂ₛu(z) ≠ 0`, then two points near `z` on one horizontal line `t = const` have different images
-under `u`. -/
+/-- *A nonvanishing $`\partial_s u` makes $`(s, t) \mapsto (u(s, t), t)` injective nearby.* If
+{lean}`u` is $`C^1` with $`\partial_s u(z) \ne 0`, then two points near {lean}`z` on one horizontal
+line {forward_lean}`t = const` have different images under {lean}`u`. -/
 theorem exists_mem_nhds_injOn_of_mfderiv_apply_ne_zero
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 u) {z : ℝ × ℝ}
     (h : mfderiv 𝓘(ℝ, ℝ × ℝ) I u z stdComplexLineReal ≠ 0) :
@@ -161,10 +172,11 @@ theorem exists_mem_nhds_injOn_of_mfderiv_apply_ne_zero
 
 /-! ### Openness -/
 
-/-- **The regular points form an open set.** Let `u : ℝ × ℝ → M` be a `C¹` map into a Hausdorff
-manifold, and `xm`, `xp` continuous loops such that `u(s, t') → xm(t)` as `s → -∞` and `t' → t`,
-and `u(s, t') → xp(t)` as `s → +∞` and `t' → t`, for every `t`. Then the regular points of `u`
-form an open subset of `ℝ × ℝ`. -/
+/-- *The regular points form an open set.* Let $`u : \mathbb{R} \times \mathbb{R} \to M` be a $`C^1`
+map into a Hausdorff manifold, and {lean}`xm`, {lean}`xp` continuous loops such that
+$`u(s, t') \to xm(t)` as $`s \to -\infty` and $`t' \to t`, and $`u(s, t') \to xp(t)` as
+$`s \to +\infty` and $`t' \to t`, for every $`t`. Then the regular points of {lean}`u` form an open
+subset of $`\mathbb{R} \times \mathbb{R}`. -/
 theorem isOpen_mregularPoints [T2Space M] (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 u)
     (hxm : Continuous xm) (hxp : Continuous xp)
     (hm : ∀ t, Tendsto u (atBot ×ˢ 𝓝 t) (𝓝 (xm t)))
@@ -183,8 +195,8 @@ theorem isOpen_mregularPoints [T2Space M] (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) 
 
 end Openness
 
-/-- **`∂ₛu` vanishes where `u` follows a loop.** On the interior of the set of points where
-`u(s, t) = x(t)`, the map `u` does not depend on `s`, so `∂ₛu = 0` there. -/
+/-- *$`\partial_s u` vanishes where {lean}`u` follows a loop.* On the interior of the set of points
+where $`u(s, t) = x(t)`, the map {lean}`u` does not depend on $`s`, so $`\partial_s u = 0` there. -/
 theorem interior_setOf_eq_subset_setOf_mfderiv_apply_eq_zero {x : ℝ → M} :
     interior {z : ℝ × ℝ | u z = x z.2} ⊆
       {z | mfderiv 𝓘(ℝ, ℝ × ℝ) I u z stdComplexLineReal = 0} := by
@@ -214,11 +226,11 @@ variable [IsManifold I (⊤ : ℕ∞) M] [FiniteDimensional ℝ E]
 
 variable {ω : SmoothTwoForm I M} {Hm : ℝ → M → ℝ}
 
-/-- **A Floer cylinder in a chart.** At a point `z` with `u z` in the source of the chart at `α`,
-the coordinate expression `v = extChartAt I α ∘ u` of a solution of the Floer equation
-`∂ₛu + J_t(u)(∂ₜu - X_{H_t}(u)) = 0` solves the cylindrical coordinate Floer equation
-`∂ₜv - X(t, v) = J(t, v) ∂ₛv` at `z`, for `J` and the Hamiltonian vector field read in the
-chart. -/
+/-- *A Floer cylinder in a chart.* At a point {lean}`z` with {lean}`u z` in the source of the chart
+at {lean}`α`, the coordinate expression $`v = \operatorname{extChartAt}(I, \alpha) \circ u` of a
+solution of the Floer equation $`\partial_s u + J_t(u)(\partial_t u - X_{H_t}(u)) = 0` solves the
+cylindrical coordinate Floer equation $`\partial_t v - X(t, v) = J(t, v) \partial_s v` at {lean}`z`,
+for {lean}`J` and the Hamiltonian vector field read in the chart. -/
 private theorem fderiv_extChartAt_comp_stdComplexLineImag_sub {z : ℝ × ℝ}
     (hu : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I u z)
     (hF : IsComplexLinearMap (AlmostComplexStructure.product ℝ) (J z.2 (u z))
@@ -234,10 +246,12 @@ private theorem fderiv_extChartAt_comp_stdComplexLineImag_sub {z : ℝ × ℝ}
   rwa [SmoothTwoForm.hamiltonianVectorFieldInChartAt_comp ω α Hm Prod.snd,
     almostComplexInChartAt_comp Prod.snd] at h
 
-/-- **A continuous competitor on the slices of a Floer cylinder is a translate to first order.**
-Let `u` be a `C¹` solution of the Floer equation `∂ₛu + J_t(u)(∂ₜu - X_{H_t}(u)) = 0`, and let `φ`
-be continuous on an open set `W`, with `u(φ(w), w.2) = u(w)` for `w ∈ W`. At a point `z ∈ W` with
-`∂ₛu(φ(z), z.2) ≠ 0`, the function `φ` has derivative `(s, t) ↦ s`. -/
+/-- *A continuous competitor on the slices of a Floer cylinder is a translate to first order.* Let
+{lean}`u` be a $`C^1` solution of the Floer equation
+$`\partial_s u + J_t(u)(\partial_t u - X_{H_t}(u)) = 0`, and let {lean}`φ` be continuous on an open
+set {lean}`W`, with $`u(\varphi(w), w_2) = u(w)` for $`w \in W`. At a point $`z \in W` with
+$`\partial_s u(\varphi(z), z_2) \ne 0`, the function {lean}`φ` has derivative $`(s, t) \mapsto s`.
+-/
 private theorem hasFDerivAt_fst_of_forall_slice_eq (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 u)
     (hF : ∀ z, IsComplexLinearMap (AlmostComplexStructure.product ℝ) (J z.2 (u z))
       (ω.perturbedMFDeriv (fun _ _ ↦ 0) (fun z ↦ Hm z.2) u z).toLinearMap)
@@ -267,12 +281,13 @@ private theorem hasFDerivAt_fst_of_forall_slice_eq (hu : ContMDiff 𝓘(ℝ, ℝ
 
 variable [I.Boundaryless]
 
-/-- **A Floer cylinder agreeing with a translate takes only asymptotic values.** Let `u` be a `C¹`
-solution of the Floer equation `∂ₛu + J_t(u)(∂ₜu - X_{H_t}(u)) = 0` in a boundaryless Hausdorff
-manifold, where `J_t` and the Hamiltonian vector field of `H_t`, read in every chart, are `C¹` in
-`t` and the chart coordinate, with `u(s, t) → xm(t)` as `s → -∞` and `u(s, t) → xp(t)` as
-`s → +∞` for every `t`. If `u(s + c, t) = u(s, t)` on a nonempty open set, for some `c ≠ 0`, then
-`u(s, t)` is `xm(t)` or `xp(t)` at every point. -/
+/-- *A Floer cylinder agreeing with a translate takes only asymptotic values.* Let {lean}`u` be a
+$`C^1` solution of the Floer equation $`\partial_s u + J_t(u)(\partial_t u - X_{H_t}(u)) = 0` in a
+boundaryless Hausdorff manifold, where $`J_t` and the Hamiltonian vector field of $`H_t`, read in
+every chart, are $`C^1` in $`t` and the chart coordinate, with $`u(s, t) \to xm(t)` as
+$`s \to -\infty` and $`u(s, t) \to xp(t)` as $`s \to +\infty` for every $`t`. If
+$`u(s + c, t) = u(s, t)` on a nonempty open set, for some $`c \ne 0`, then $`u(s, t)` is
+$`\operatorname{xm}(t)` or $`\operatorname{xp}(t)` at every point. -/
 theorem eq_or_eq_of_eqOn_comp_add_of_isComplexLinearMap_perturbedMFDeriv [T2Space M]
     (hJ : ∀ α, ContDiffOn ℝ 1 (almostComplexInChartAt I α J) (univ ×ˢ (extChartAt I α).target))
     (hH : ∀ α, ContDiffOn ℝ 1 (ω.hamiltonianVectorFieldInChartAt α Hm)
@@ -311,8 +326,8 @@ variable
 
 include hJ hH hu hF
 
-/-- **The local alternative for `∂ₛu`.** Around every point there is a disc on which `∂ₛu` either
-vanishes identically or has isolated zeros. -/
+/-- *The local alternative for $`\partial_s u`.* Around every point there is a disc on which
+$`\partial_s u` either vanishes identically or has isolated zeros. -/
 private theorem exists_forall_mfderiv_eq_zero_or_mem_codiscreteWithin (z₀ : ℝ × ℝ) :
     ∃ r > 0, (∀ w ∈ Metric.ball z₀ r, mfderiv 𝓘(ℝ, ℝ × ℝ) I u w stdComplexLineReal = 0) ∨
       {w | mfderiv 𝓘(ℝ, ℝ × ℝ) I u w stdComplexLineReal ≠ 0} ∈
@@ -344,11 +359,12 @@ private theorem exists_forall_mfderiv_eq_zero_or_mem_codiscreteWithin (z₀ : �
     exact .inl fun w hw ↦
       (hu.continuous.continuousAt.fderiv_extChartAt_comp_apply_eq_zero_iff (hrU hw) _).1 (hne w hw)
 
-/-- **The zeros of `∂ₛu` are isolated.** Let `u : ℝ × ℝ → M` be a `C²` solution of the Floer
-equation `∂ₛu + J_t(u)(∂ₜu - X_{H_t}(u)) = 0` in a boundaryless manifold, where `J_t` and the
-Hamiltonian vector field of `H_t`, read in every chart, are `C¹` in `t` and the chart coordinate.
-If `u` is not stationary, that is `∂ₛu` does not vanish identically, then its zeros form a discrete
-subset of `ℝ × ℝ`. -/
+/-- *The zeros of $`\partial_s u` are isolated.* Let $`u : \mathbb{R} \times \mathbb{R} \to M` be a
+$`C^2` solution of the Floer equation $`\partial_s u + J_t(u)(\partial_t u - X_{H_t}(u)) = 0` in a
+boundaryless manifold, where $`J_t` and the Hamiltonian vector field of $`H_t`, read in every chart,
+are $`C^1` in $`t` and the chart coordinate. If {lean}`u` is not stationary, that is $`\partial_s u`
+does not vanish identically, then its zeros form a discrete subset of
+$`\mathbb{R} \times \mathbb{R}`. -/
 theorem setOf_mfderiv_apply_ne_zero_mem_codiscrete
     (hne : ∃ z, mfderiv 𝓘(ℝ, ℝ × ℝ) I u z stdComplexLineReal ≠ 0) :
     {z | mfderiv 𝓘(ℝ, ℝ × ℝ) I u z stdComplexLineReal ≠ 0} ∈ codiscrete (ℝ × ℝ) := by
@@ -367,13 +383,15 @@ theorem setOf_mfderiv_apply_ne_zero_mem_codiscrete
   exact congrFun (eq_zero_of_eventually_eq_zero_of_forall_eventually
     (s := fun w ↦ mfderiv 𝓘(ℝ, ℝ × ℝ) I u w stdComplexLineReal) hdich h) z
 
-/-- **The regular points of a nonstationary Floer cylinder in a manifold are dense** (Floer, Hofer
-and Salamon). Let `M` be a boundaryless Hausdorff manifold with a two-form `ω`, and let
-`u : ℝ × ℝ → M` be a `C²` solution of the Floer equation `∂ₛu + J_t(u)(∂ₜu - X_{H_t}(u)) = 0`,
-where `J_t` and the Hamiltonian vector field of `H_t`, read in every chart, are `C¹` in `t` and the
-chart coordinate. Suppose `u(s, t)` tends to `xm(t)` as `s → -∞` and to `xp(t)` as `s → +∞`, for
-continuous loops `xm` and `xp`. If `u` is not stationary, that is `∂ₛu` does not vanish
-identically, then its regular points are dense in `ℝ × ℝ`. -/
+/-- *The regular points of a nonstationary Floer cylinder in a manifold are dense* (Floer, Hofer and
+Salamon). Let {lean}`M` be a boundaryless Hausdorff manifold with a two-form {lean}`ω`, and let
+$`u : \mathbb{R} \times \mathbb{R} \to M` be a $`C^2` solution of the Floer equation
+$`\partial_s u + J_t(u)(\partial_t u - X_{H_t}(u)) = 0`, where $`J_t` and the Hamiltonian vector
+field of $`H_t`, read in every chart, are $`C^1` in {lean}`t` and the chart coordinate. Suppose
+$`u(s, t)` tends to $`\operatorname{xm}(t)` as $`s \to -\infty` and to $`\operatorname{xp}(t)` as
+$`s \to +\infty`, for continuous loops {lean}`xm` and {lean}`xp`. If {lean}`u` is not stationary,
+that is $`\partial_s u` does not vanish identically, then its regular points are dense in
+$`\mathbb{R} \times \mathbb{R}`. -/
 theorem dense_mregularPoints [T2Space M]
     (hne : ∃ z, mfderiv 𝓘(ℝ, ℝ × ℝ) I u z stdComplexLineReal ≠ 0) (hxm : Continuous xm)
     (hxp : Continuous xp) (hm : ∀ t, Tendsto (fun s ↦ u (s, t)) atBot (𝓝 (xm t)))

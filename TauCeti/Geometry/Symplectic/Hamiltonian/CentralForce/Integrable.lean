@@ -12,62 +12,72 @@ import Mathlib.Analysis.InnerProductSpace.Dual
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Sum
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Planar central forces are completely integrable
 
-A particle of mass `m ≠ 0` in the plane, moving in a central potential `U`, has the energy
-`H(q, p) = ‖p‖² / (2m) + U(‖q‖)` and the angular momentum `L(q, p) = q₁p₂ - q₂p₁`, written in an
-orthonormal basis `b` of the plane `V`. Their **energy–momentum map** is
-`F = (H, L) : V × V → ℝ²` (`TauCeti.centralForceEnergyMomentumMap`), the energy–momentum map
-`TauCeti.energyMomentumMap` of `H` and `L`. This file determines where `H` and `L` are functionally
-independent, and concludes that `F` is a completely integrable system.
+A particle of mass $`m \ne 0` in the plane, moving in a central potential $`U`, has the energy
+$`H(q, p) = \|p\|^2 / (2m) + U(\|q\|)` and the angular momentum $`L(q, p) = q_1p_2 - q_2p_1`,
+written in an orthonormal basis $`b` of the plane $`V`. Their *energy–momentum map* is
+$`F = (H, L) : V \times V \to \mathbb{R}^2` ({forward}`TauCeti.centralForceEnergyMomentumMap`), the
+energy–momentum map {name}`TauCeti.energyMomentumMap` of $`H` and $`L`. This file determines where
+$`H` and $`L` are functionally independent, and concludes that $`F` is a completely integrable
+system.
 
-Off the collision set `q = 0`, the point `(q, p)` is a critical point of `F` exactly when the
-radial momentum vanishes, `⟪q, p⟫ = 0`, and `U'(‖q‖) = L² / (m ‖q‖³)`
-(`TauCeti.isRegularPoint_centralForceEnergyMomentumMap_iff`). In terms of the effective potential
-`U_ℓ(r) = ℓ² / (2 m r²) + U(r)` of the reduced radial motion, these are the points with `p_r = 0`
-and `U_ℓ'(‖q‖) = 0` for `ℓ = L(q, p)`: the points of the circular orbits. At such a point the
-Hamiltonian vector field of `H` is `L / (m ‖q‖²)` times that of `L`
-(`TauCeti.stdSymplecticForm_hamiltonianVectorField_centralForceHamiltonian_eq_smul`), so circular
-orbits are relative equilibria of the rotational symmetry; equivalently `dH = (L / (m ‖q‖²)) dL`
-there (`TauCeti.fderiv_centralForceHamiltonian_eq_smul`), so the differential of `F` has rank one,
-with image the line spanned by `(L / (m ‖q‖²), 1)`
-(`TauCeti.range_fderiv_centralForceEnergyMomentumMap`). The critical values of `F` are the
-pairs `(U_ℓ(r), ℓ)` with `r > 0` a critical point of `U_ℓ`
-(`TauCeti.image_centralForceEnergyMomentumMap_setOf_not_isRegularPoint`).
+Off the collision set $`q = 0`, the point $`(q, p)` is a critical point of $`F` exactly when the
+radial momentum vanishes, $`\langle q, p \rangle = 0`, and $`U'(\|q\|) = L^2 / (m \|q\|^3)`
+({forward}`TauCeti.isRegularPoint_centralForceEnergyMomentumMap_iff`). In terms of the effective
+potential $`U_{\mathcal{l}}(r) = \mathcal{l}^2 / (2 m r^2) + U(r)` of the reduced radial motion,
+these are the points with $`p_r = 0` and $`U_{\mathcal{l}}'(\|q\|) = 0` for
+$`\mathcal{l} = L(q, p)`: the points of the circular orbits. At such a point the Hamiltonian vector
+field of $`H` is $`L / (m \|q\|^2)` times that of $`L`
+({forward}`TauCeti.stdSymplecticForm_hamiltonianVectorField_centralForceHamiltonian_eq_smul`), so
+circular orbits are relative equilibria of the rotational symmetry; equivalently
+$`dH = (L / (m \|q\|^2)) \, dL` there ({forward}`TauCeti.fderiv_centralForceHamiltonian_eq_smul`),
+so the differential of $`F` has rank one, with image the line spanned by $`(L / (m \|q\|^2), 1)`
+({forward}`TauCeti.range_fderiv_centralForceEnergyMomentumMap`). The critical values of $`F` are the
+pairs $`(U_{\mathcal{l}}(r), \mathcal{l})` with $`r > 0` a critical point of $`U_{\mathcal{l}}`
+({forward}`TauCeti.image_centralForceEnergyMomentumMap_setOf_not_isRegularPoint`).
 
-On the punctured phase space `{(q, p) | q ≠ 0}` (`TauCeti.puncturedPhaseSpace`), the cotangent
-bundle of the punctured plane, `H` and `L` Poisson-commute, and the points with `⟪q, p⟫ ≠ 0` are
-dense and regular. So for every potential smooth on `(0, ∞)`, such as the Kepler potential, `F` is a
-completely integrable system there (`TauCeti.isIntegrableSystem_centralForceEnergyMomentumMap`).
+On the punctured phase space {forward_lean}`{(q, p) | q ≠ 0}`
+({forward}`TauCeti.puncturedPhaseSpace`), the cotangent bundle of the punctured plane, $`H` and $`L`
+Poisson-commute, and the points with $`\langle q, p \rangle \ne 0` are dense and regular. So for
+every potential smooth on $`(0, \infty)`, such as the Kepler potential, $`F` is a completely
+integrable system there ({forward}`TauCeti.isIntegrableSystem_centralForceEnergyMomentumMap`).
 
 ## Main declarations
 
-* `TauCeti.centralForceEnergyMomentumMap`: the energy–momentum map `(H, L)`.
-* `TauCeti.isRegularPoint_centralForceEnergyMomentumMap_iff`: `H` and `L` are independent at
-  `(q, p)` with `q ≠ 0` unless `⟪q, p⟫ = 0` and `U'(‖q‖) = L² / (m ‖q‖³)`.
-* `TauCeti.stdSymplecticForm_hamiltonianVectorField_centralForceHamiltonian_eq_smul`: on circular
-  orbits `X_H = (L / (m ‖q‖²)) X_L`.
-* `TauCeti.fderiv_centralForceHamiltonian_eq_smul`: on circular orbits `dH = (L / (m ‖q‖²)) dL`.
-* `TauCeti.range_fderiv_centralForceEnergyMomentumMap`: at the critical points off the collision
-  set the differential of `(H, L)` has image the line spanned by `(L / (m ‖q‖²), 1)`.
-* `TauCeti.image_centralForceEnergyMomentumMap_setOf_not_isRegularPoint`: the critical values.
-* `TauCeti.puncturedPhaseSpace`: the open set `{(q, p) | q ≠ 0}`.
-* `TauCeti.contMDiff_centralForceHamiltonian_comp_subtypeVal`: a central-force Hamiltonian is as
-  smooth on the punctured phase space as its potential is on `r > 0`.
-* `TauCeti.coe_smul_puncturedPhaseSpace`: a group acting linearly on `V` acts on the punctured
-  phase space by acting on positions and momenta alike, smoothly if it acts smoothly on `V`.
-* `TauCeti.stdSymplecticForm_poissonBracket_comp_centralForceEnergyMomentumMap`: the functions
-  `ℓ ∘ (H, L)` pairwise Poisson-commute.
-* `TauCeti.poissonBracket_centralForceEnergyMomentumMap_comp_subtypeVal`: `H` and `L`
+* {forward}`TauCeti.centralForceEnergyMomentumMap`: the energy–momentum map $`(H, L)`.
+* {forward}`TauCeti.isRegularPoint_centralForceEnergyMomentumMap_iff`: $`H` and $`L` are independent
+  at $`(q, p)` with $`q \ne 0` unless $`\langle q, p \rangle = 0` and
+  $`U'(\|q\|) = L^2 / (m \|q\|^3)`.
+* {forward}`TauCeti.stdSymplecticForm_hamiltonianVectorField_centralForceHamiltonian_eq_smul`: on
+  circular orbits $`X_H = (L / (m \|q\|^2)) X_L`.
+* {forward}`TauCeti.fderiv_centralForceHamiltonian_eq_smul`: on circular orbits
+  $`dH = (L / (m \|q\|^2)) \, dL`.
+* {forward}`TauCeti.range_fderiv_centralForceEnergyMomentumMap`: at the critical points off the
+  collision set the differential of $`(H, L)` has image the line spanned by $`(L / (m \|q\|^2), 1)`.
+* {forward}`TauCeti.image_centralForceEnergyMomentumMap_setOf_not_isRegularPoint`: the critical
+  values.
+* {forward}`TauCeti.puncturedPhaseSpace`: the open set {forward_lean}`{(q, p) | q ≠ 0}`.
+* {forward}`TauCeti.contMDiff_centralForceHamiltonian_comp_subtypeVal`: a central-force Hamiltonian
+  is as smooth on the punctured phase space as its potential is on $`r > 0`.
+* {forward}`TauCeti.coe_smul_puncturedPhaseSpace`: a group acting linearly on $`V` acts on the
+  punctured phase space by acting on positions and momenta alike, smoothly if it acts smoothly on
+  $`V`.
+* {forward}`TauCeti.stdSymplecticForm_poissonBracket_comp_centralForceEnergyMomentumMap`: the
+  functions $`\mathcal{l} \circ (H, L)` pairwise Poisson-commute.
+* {forward}`TauCeti.poissonBracket_centralForceEnergyMomentumMap_comp_subtypeVal`: $`H` and $`L`
   Poisson-commute on every open set avoiding the collision set.
-* `TauCeti.isIntegrableSystem_centralForceEnergyMomentumMap`: `(H, L)` is a completely integrable
-  system on the punctured phase space.
+* {forward}`TauCeti.isIntegrableSystem_centralForceEnergyMomentumMap`: $`(H, L)` is a completely
+  integrable system on the punctured phase space.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Sections 8 and 49.
 -/
 
@@ -83,9 +93,10 @@ variable {V : Type*} [NormedAddCommGroup V]
 /-! ### The punctured phase space -/
 
 variable (V) in
-/-- The phase space `{(q, p) | q ≠ 0}` of a particle kept away from the centre of force: the
-cotangent bundle `(V \ {0}) × V` of the punctured configuration space, as an open subset of
-`V × V`. Singular central potentials such as the Kepler potential `-κ / ‖q‖` are smooth there. -/
+/-- The phase space {forward_lean}`{(q, p) | q ≠ 0}` of a particle kept away from the centre of
+force: the cotangent bundle $`(V \setminus \{0\}) \times V` of the punctured configuration space, as
+an open subset of $`V \times V`. Singular central potentials such as the Kepler potential
+$`-\kappa / \|q\|` are smooth there. -/
 def puncturedPhaseSpace : TopologicalSpace.Opens (V × V) :=
   ⟨{x | x.1 ≠ 0}, isOpen_ne_fun continuous_fst continuous_const⟩
 
@@ -99,9 +110,9 @@ section PuncturedPhaseSpace
 
 variable {G : Type*} [Group G] [DistribMulAction G V]
 
-/-- A group acting linearly on `V` acts on the punctured phase space `{(q, p) | q ≠ 0}` by acting
-on positions and momenta alike: for instance, a rotation keeps the particle away from the centre
-of force. -/
+/-- A group acting linearly on {lean}`V` acts on the punctured phase space
+{forward_lean}`{(q, p) | q ≠ 0}` by acting on positions and momenta alike: for instance, a rotation
+keeps the particle away from the centre of force. -/
 instance : MulAction G (puncturedPhaseSpace V) where
   smul g x := ⟨g • (x : V × V), mem_puncturedPhaseSpace.2 <| by
     simpa [smul_ne_zero_iff_ne] using mem_puncturedPhaseSpace.1 x.property⟩
@@ -113,7 +124,7 @@ theorem coe_smul_puncturedPhaseSpace (g : G) (x : puncturedPhaseSpace V) :
     ((g • x : puncturedPhaseSpace V) : V × V) = g • (x : V × V) :=
   (rfl)
 
-/-- A group acting continuously and linearly on `V` acts continuously on the punctured phase
+/-- A group acting continuously and linearly on {lean}`V` acts continuously on the punctured phase
 space. -/
 instance [TopologicalSpace G] [ContinuousSMul G V] : ContinuousSMul G (puncturedPhaseSpace V) :=
   ⟨(continuous_fst.smul (continuous_subtypeVal.comp continuous_snd)).subtype_mk _⟩
@@ -122,7 +133,7 @@ variable [NormedSpace ℝ V] {E H : Type*} [NormedAddCommGroup E] [NormedSpace �
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace G] [ChartedSpace H G]
   {n : ℕ∞ω}
 
-/-- A group acting smoothly and linearly on `V` acts smoothly on the punctured phase space. -/
+/-- A group acting smoothly and linearly on {lean}`V` acts smoothly on the punctured phase space. -/
 instance [ContMDiffSMul I 𝓘(ℝ, V) n G V] :
     ContMDiffSMul I 𝓘(ℝ, V × V) n G (puncturedPhaseSpace V) where
   contMDiff_smul := by
@@ -136,7 +147,7 @@ instance [ContMDiffSMul I 𝓘(ℝ, V) n G V] :
       (hsmul.comp (contMDiff_fst.prodMk (hfst.comp hx))).prodMk_space
         (hsmul.comp (contMDiff_fst.prodMk (hsnd.comp hx)))
 
-/-- Each element of a group acting smoothly and linearly on `V` acts smoothly on the punctured
+/-- Each element of a group acting smoothly and linearly on {lean}`V` acts smoothly on the punctured
 phase space. -/
 instance [ContMDiffConstSMul 𝓘(ℝ, V) n G V] :
     ContMDiffConstSMul 𝓘(ℝ, V × V) n G (puncturedPhaseSpace V) := by
@@ -151,14 +162,15 @@ end PuncturedPhaseSpace
 
 variable [InnerProductSpace ℝ V] (b : OrthonormalBasis (Fin 2) ℝ V)
 
-/-- The **energy–momentum map** `(H, L)` of a particle of mass `m` in the central potential `U`
-in the plane, where `H(q, p) = ‖p‖² / (2m) + U(‖q‖)` is the energy and `L = q₁p₂ - q₂p₁` is the
-angular momentum in the coordinates of the orthonormal basis `b`. -/
+/-- The *energy–momentum map* $`(H, L)` of a particle of mass {lean}`m` in the central potential
+{lean}`U` in the plane, where $`H(q, p) = \|p\|^2 / (2m) + U(\|q\|)` is the energy and
+$`L = q_1p_2 - q_2p_1` is the angular momentum in the coordinates of the orthonormal basis
+{lean}`b`. -/
 noncomputable def centralForceEnergyMomentumMap (m : ℝ) (U : ℝ → ℝ) : V × V → Fin 2 → ℝ :=
   energyMomentumMap (centralForceHamiltonian m U) (angularMomentum (b 0) (b 1))
 
 /-- The energy–momentum map of a planar central force is the energy–momentum map
-`TauCeti.energyMomentumMap` of the energy and the angular momentum. -/
+{name}`TauCeti.energyMomentumMap` of the energy and the angular momentum. -/
 theorem centralForceEnergyMomentumMap_def (m : ℝ) (U : ℝ → ℝ) :
     centralForceEnergyMomentumMap b m U =
       energyMomentumMap (centralForceHamiltonian m U) (angularMomentum (b 0) (b 1)) :=
@@ -184,7 +196,8 @@ theorem centralForceEnergyMomentumMap_eq_iff {m : ℝ} {U : ℝ → ℝ} {x y : 
     energyMomentumMap_one]
 
 /-- Away from the collision set, the derivative of the energy–momentum map has the two rows
-`dH = ((U'(‖q‖) / ‖q‖) q, p / m)` and `dL = (⟪p, b₁⟫ b₀ - ⟪p, b₀⟫ b₁, ⟪q, b₀⟫ b₁ - ⟪q, b₁⟫ b₀)`,
+$`dH = ((U'(\|q\|) / \|q\|) q, p / m)` and
+$`dL = (\langle p, b_1 \rangle b_0 - \langle p, b_0 \rangle b_1, \langle q, b_0 \rangle b_1 - \langle q, b_1 \rangle b_0)`,
 written as pairs of partial gradients. -/
 theorem hasFDerivAt_centralForceEnergyMomentumMap {m : ℝ} {U : ℝ → ℝ} {U' : ℝ} {x : V × V}
     (hU : HasDerivAt U U' ‖x.1‖) (hq : x.1 ≠ 0) :
@@ -197,8 +210,9 @@ theorem hasFDerivAt_centralForceEnergyMomentumMap {m : ℝ} {U : ℝ → ℝ} {U
   exact hasFDerivAt_energyMomentumMap (hasFDerivAt_centralForceHamiltonian hU hq)
     (hasFDerivAt_angularMomentum (b 0) (b 1) x)
 
-/-- On a circular orbit, where `⟪q, p⟫ = 0` and `U' = L² / (m ‖q‖³)`, the partial gradients of the
-energy are those of the angular momentum multiplied by the angular velocity `L / (m ‖q‖²)`. -/
+/-- On a circular orbit, where $`\langle q, p \rangle = 0` and $`U' = L^2 / (m \|q\|^3)`, the
+partial gradients of the energy are those of the angular momentum multiplied by the angular velocity
+$`L / (m \|q\|^2)`. -/
 private theorem smul_eq_smul_of_circular {m U' : ℝ} {q p : V} (hq : q ≠ 0)
     (h0 : ⟪q, p⟫_ℝ = 0) (hU' : U' = angularMomentum (b 0) (b 1) (q, p) ^ 2 / (m * ‖q‖ ^ 3)) :
     (U' / ‖q‖) • q = (angularMomentum (b 0) (b 1) (q, p) / (m * ‖q‖ ^ 2)) •
@@ -225,9 +239,9 @@ private theorem smul_eq_smul_of_circular {m U' : ℝ} {q p : V} (hq : q ≠ 0)
   · linear_combination m⁻¹ * hp₀
   · linear_combination m⁻¹ * hp₁
 
-/-- The reverse direction of `isRegularPoint_centralForceEnergyMomentumMap_iff`: off the collision
-set, a vanishing combination `s dH + t dL` forces `s = t = 0` unless `⟪q, p⟫ = 0` and
-`U' = L² / (m ‖q‖³)`. -/
+/-- The reverse direction of {forward}`isRegularPoint_centralForceEnergyMomentumMap_iff`: off the
+collision set, a vanishing combination $`s \, dH + t \, dL` forces $`s = t = 0` unless
+$`\langle q, p \rangle = 0` and $`U' = L^2 / (m \|q\|^3)`. -/
 private theorem eq_zero_of_smul_add_smul_eq_zero {m U' : ℝ} (hm : m ≠ 0) {q p : V} (hq : q ≠ 0)
     (hnc : ¬(⟪q, p⟫_ℝ = 0 ∧ U' = angularMomentum (b 0) (b 1) (q, p) ^ 2 / (m * ‖q‖ ^ 3)))
     {s t : ℝ}
@@ -281,12 +295,12 @@ private theorem eq_zero_of_smul_add_smul_eq_zero {m U' : ℝ} (hm : m ≠ 0) {q 
         linear_combination m * r ^ 2 * s * hA - s * L * hB
       exact sub_eq_zero.1 ((mul_eq_zero.1 h).resolve_left (pow_ne_zero 2 hs))
 
-/-- **The critical points of a planar central force.** At a point `(q, p)` off the collision set
-`q = 0`, the differentials of the energy `H` and of the angular momentum `L` are linearly dependent
-exactly when the radial momentum `⟪q, p⟫ / ‖q‖` vanishes and `U'(‖q‖) = L² / (m ‖q‖³)`. With the
-effective potential `U_L(r) = L² / (2 m r²) + U(r)`, the second condition says that `‖q‖` is a
-critical point of `U_L`: the point lies on a circular orbit, or is a rest point when `L = 0`.
-Everywhere else `(H, L)` is a submersion. -/
+/-- *The critical points of a planar central force.* At a point $`(q, p)` off the collision set
+$`q = 0`, the differentials of the energy $`H` and of the angular momentum $`L` are linearly
+dependent exactly when the radial momentum $`\langle q, p \rangle / \|q\|` vanishes and
+$`U'(\|q\|) = L^2 / (m \|q\|^3)`. With the effective potential $`U_L(r) = L^2 / (2 m r^2) + U(r)`,
+the second condition says that $`\|q\|` is a critical point of $`U_L`: the point lies on a circular
+orbit, or is a rest point when $`L = 0`. Everywhere else $`(H, L)` is a submersion. -/
 theorem isRegularPoint_centralForceEnergyMomentumMap_iff {m : ℝ} (hm : m ≠ 0) {U : ℝ → ℝ}
     {U' : ℝ} {x : V × V} (hU : HasDerivAt U U' ‖x.1‖) (hq : x.1 ≠ 0) :
     IsRegularPoint 𝓘(ℝ, V × V) 𝓘(ℝ, Fin 2 → ℝ) (centralForceEnergyMomentumMap b m U) x ↔
@@ -307,11 +321,11 @@ theorem isRegularPoint_centralForceEnergyMomentumMap_iff {m : ℝ} (hm : m ≠ 0
     exact one_ne_zero h1
   · exact eq_zero_of_smul_add_smul_eq_zero b hm hq hnc hst
 
-/-- **Circular orbits are relative equilibria.** At a point `(q, p)` with `⟪q, p⟫ = 0` and
-`U'(‖q‖) = L² / (m ‖q‖³)`, the Hamiltonian vector field of the energy is the Hamiltonian vector
-field of the angular momentum, the infinitesimal rotation of the plane, multiplied by the angular
-velocity `L / (m ‖q‖²)`: there the motion is tangent to the rotation of the circle of radius
-`‖q‖`. -/
+/-- *Circular orbits are relative equilibria.* At a point $`(q, p)` with $`\langle q, p \rangle = 0`
+and $`U'(\|q\|) = L^2 / (m \|q\|^3)`, the Hamiltonian vector field of the energy is the Hamiltonian
+vector field of the angular momentum, the infinitesimal rotation of the plane, multiplied by the
+angular velocity $`L / (m \|q\|^2)`: there the motion is tangent to the rotation of the circle of
+radius $`\|q\|`. -/
 theorem stdSymplecticForm_hamiltonianVectorField_centralForceHamiltonian_eq_smul
     [FiniteDimensional ℝ V] {m : ℝ} {U : ℝ → ℝ} {U' : ℝ} {x : V × V}
     (hU : HasDerivAt U U' ‖x.1‖) (hq : x.1 ≠ 0) (h0 : ⟪x.1, x.2⟫_ℝ = 0)
@@ -326,9 +340,10 @@ theorem stdSymplecticForm_hamiltonianVectorField_centralForceHamiltonian_eq_smul
   dsimp only
   rw [hvq, hvp, Prod.smul_mk, ← smul_neg, neg_sub]
 
-/-- **On circular orbits the energy is critical along the rotation.** At a point `(q, p)` with
-`⟪q, p⟫ = 0` and `U'(‖q‖) = L² / (m ‖q‖³)`, the differential of the energy is the angular velocity
-`Ω = L / (m ‖q‖²)` times the differential of the angular momentum, `dH = Ω dL`. -/
+/-- *On circular orbits the energy is critical along the rotation.* At a point $`(q, p)` with
+$`\langle q, p \rangle = 0` and $`U'(\|q\|) = L^2 / (m \|q\|^3)`, the differential of the energy is
+the angular velocity $`\Omega = L / (m \|q\|^2)` times the differential of the angular momentum,
+$`dH = \Omega \, dL`. -/
 theorem fderiv_centralForceHamiltonian_eq_smul [FiniteDimensional ℝ V] {m : ℝ} {U : ℝ → ℝ}
     {U' : ℝ} {x : V × V} (hU : HasDerivAt U U' ‖x.1‖) (hq : x.1 ≠ 0) (h0 : ⟪x.1, x.2⟫_ℝ = 0)
     (hU' : U' = angularMomentum (b 0) (b 1) x ^ 2 / (m * ‖x.1‖ ^ 3)) :
@@ -342,7 +357,7 @@ theorem fderiv_centralForceHamiltonian_eq_smul [FiniteDimensional ℝ V] {m : �
   simp
 
 /-- Away from the collision set, the differential of the energy–momentum map has the components
-`dH` and `dL`. -/
+$`dH` and $`dL`. -/
 theorem fderiv_centralForceEnergyMomentumMap_apply {m : ℝ} {U : ℝ → ℝ} {U' : ℝ} {x : V × V}
     (hU : HasDerivAt U U' ‖x.1‖) (hq : x.1 ≠ 0) (v : V × V) :
     fderiv ℝ (centralForceEnergyMomentumMap b m U) x v =
@@ -353,8 +368,8 @@ theorem fderiv_centralForceEnergyMomentumMap_apply {m : ℝ} {U : ℝ → ℝ} {
   ext i
   fin_cases i <;> simp
 
-/-- On a circular orbit, the differential of the energy–momentum map sends `v` to
-`dL(v) (Ω, 1)`, for the angular velocity `Ω = L / (m ‖q‖²)`. -/
+/-- On a circular orbit, the differential of the energy–momentum map sends {lean}`v` to
+$`dL(v) (\Omega, 1)`, for the angular velocity $`\Omega = L / (m \|q\|^2)`. -/
 theorem fderiv_centralForceEnergyMomentumMap_apply_eq_smul [FiniteDimensional ℝ V] {m : ℝ}
     {U : ℝ → ℝ} {U' : ℝ} {x : V × V} (hU : HasDerivAt U U' ‖x.1‖) (hq : x.1 ≠ 0)
     (h0 : ⟪x.1, x.2⟫_ℝ = 0) (hU' : U' = angularMomentum (b 0) (b 1) x ^ 2 / (m * ‖x.1‖ ^ 3))
@@ -367,8 +382,8 @@ theorem fderiv_centralForceEnergyMomentumMap_apply_eq_smul [FiniteDimensional �
   ext i
   fin_cases i <;> simp [mul_comm]
 
-/-- The angular momentum changes at the rate `‖q‖²` when the momentum moves along the rotated
-position `⟪q, b₀⟫ b₁ - ⟪q, b₁⟫ b₀`. -/
+/-- The angular momentum changes at the rate $`\|q\|^2` when the momentum moves along the rotated
+position $`\langle q, b_0 \rangle b_1 - \langle q, b_1 \rangle b_0`. -/
 private theorem fderiv_angularMomentum_apply_rotation (x : V × V) :
     fderiv ℝ (angularMomentum (b 0) (b 1)) x
         (0, ⟪x.1, b 0⟫_ℝ • b 1 - ⟪x.1, b 1⟫_ℝ • b 0) = ‖x.1‖ ^ 2 := by
@@ -377,9 +392,10 @@ private theorem fderiv_angularMomentum_apply_rotation (x : V × V) :
   simp [fderiv_angularMomentum_apply, angularMomentum_apply, inner_sub_right, inner_smul_right, hb,
     real_inner_comm]
 
-/-- **The image of the differential on a circular orbit.** At a point `(q, p)` with
-`⟪q, p⟫ = 0` and `U'(‖q‖) = L² / (m ‖q‖³)`, the differential of the energy–momentum map has image
-the line spanned by `(Ω, 1)`, for the angular velocity `Ω = L / (m ‖q‖²)`. -/
+/-- *The image of the differential on a circular orbit.* At a point $`(q, p)` with
+$`\langle q, p \rangle = 0` and $`U'(\|q\|) = L^2 / (m \|q\|^3)`, the differential of the
+energy–momentum map has image the line spanned by $`(\Omega, 1)`, for the angular velocity
+$`\Omega = L / (m \|q\|^2)`. -/
 theorem range_fderiv_centralForceEnergyMomentumMap [FiniteDimensional ℝ V] {m : ℝ} {U : ℝ → ℝ}
     {U' : ℝ} {x : V × V} (hU : HasDerivAt U U' ‖x.1‖) (hq : x.1 ≠ 0) (h0 : ⟪x.1, x.2⟫_ℝ = 0)
     (hU' : U' = angularMomentum (b 0) (b 1) x ^ 2 / (m * ‖x.1‖ ^ 3)) :
@@ -394,10 +410,11 @@ theorem range_fderiv_centralForceEnergyMomentumMap [FiniteDimensional ℝ V] {m 
     rw [ContinuousLinearMap.coe_coe, hT, map_smul, fderiv_angularMomentum_apply_rotation,
       smul_eq_mul, inv_mul_cancel₀ (pow_ne_zero 2 (norm_ne_zero_iff.2 hq)), one_smul]
 
-/-- **The critical values of a planar central force.** The images under the energy–momentum map
-of the critical points off the collision set are the pairs `(U_ℓ(r), ℓ)` of an effective energy
-`U_ℓ(r) = ℓ² / (2 m r²) + U(r)` and an angular momentum `ℓ` such that `r > 0` is a critical point
-of the effective potential, `U'(r) = ℓ² / (m r³)`. -/
+/-- *The critical values of a planar central force.* The images under the energy–momentum map of the
+critical points off the collision set are the pairs $`(U_{\mathcal{l}}(r), \mathcal{l})` of an
+effective energy $`U_{\mathcal{l}}(r) = \mathcal{l}^2 / (2 m r^2) + U(r)` and an angular momentum
+$`\mathcal{l}` such that $`r > 0` is a critical point of the effective potential,
+$`U'(r) = \mathcal{l}^2 / (m r^3)`. -/
 theorem image_centralForceEnergyMomentumMap_setOf_not_isRegularPoint {m : ℝ} (hm : m ≠ 0)
     {U : ℝ → ℝ} (hU : DifferentiableOn ℝ U (Ioi 0)) :
     centralForceEnergyMomentumMap b m U '' {x | x.1 ≠ 0 ∧
@@ -443,8 +460,8 @@ theorem image_centralForceEnergyMomentumMap_setOf_not_isRegularPoint {m : ℝ} (
         field_simp
       · simpa using hL
 
-/-- Away from the collision set, the energy–momentum map is `C^n` at `(q, p)` when the potential
-is `C^n` at `‖q‖`. -/
+/-- Away from the collision set, the energy–momentum map is $`C^n` at $`(q, p)` when the potential
+is $`C^n` at $`\|q\|`. -/
 theorem contDiffAt_centralForceEnergyMomentumMap {m : ℝ} {U : ℝ → ℝ} {n : WithTop ℕ∞} {x : V × V}
     (hU : ContDiffAt ℝ n U ‖x.1‖) (hq : x.1 ≠ 0) :
     ContDiffAt ℝ n (centralForceEnergyMomentumMap b m U) x := by
@@ -452,8 +469,8 @@ theorem contDiffAt_centralForceEnergyMomentumMap {m : ℝ} {U : ℝ → ℝ} {n 
   exact contDiffAt_energyMomentumMap_iff.2
     ⟨contDiffAt_centralForceHamiltonian hU hq, (contDiff_angularMomentum (b 0) (b 1)).contDiffAt⟩
 
-/-- A central-force Hamiltonian `‖p‖² / (2m) + U(‖q‖)` is `C^n` on the punctured phase space when
-the potential `U` is `C^n` on `r > 0`. -/
+/-- A central-force Hamiltonian $`\|p\|^2 / (2m) + U(\|q\|)` is $`C^n` on the punctured phase space
+when the potential {lean}`U` is $`C^n` on $`r > 0`. -/
 theorem contMDiff_centralForceHamiltonian_comp_subtypeVal {m : ℝ} {U : ℝ → ℝ} {n : WithTop ℕ∞}
     (hU : ∀ r, 0 < r → ContDiffAt ℝ n U r) :
     ContMDiff 𝓘(ℝ, V × V) 𝓘(ℝ) n
@@ -462,8 +479,8 @@ theorem contMDiff_centralForceHamiltonian_comp_subtypeVal {m : ℝ} {U : ℝ →
   (contDiffAt_centralForceHamiltonian (hU _ (norm_pos_iff.2 hq)) hq).contMDiffAt.comp x
     (contMDiff_subtypeVal x)
 
-/-- The points of the punctured phase space with nonzero radial momentum, `⟪q, p⟫ ≠ 0`, are
-dense. -/
+/-- The points of the punctured phase space with nonzero radial momentum,
+$`\langle q, p \rangle \ne 0`, are dense. -/
 theorem dense_setOf_inner_ne_zero :
     Dense {x : puncturedPhaseSpace V | ⟪(x : V × V).1, (x : V × V).2⟫_ℝ ≠ 0} := by
   rintro ⟨⟨q, p⟩, hq⟩
@@ -480,8 +497,9 @@ theorem dense_setOf_inner_ne_zero :
   filter_upwards [self_mem_nhdsWithin] with ε hε
   simpa [g, inner_add_right, inner_smul_right, h, hq'] using hε
 
-/-- **The energy–momentum map is involutive.** For any two linear functionals `ℓ, ℓ'` on `ℝ²`,
-the functions `ℓ ∘ (H, L)` and `ℓ' ∘ (H, L)` Poisson-commute at every point, since `{H, L} = 0`. -/
+/-- *The energy–momentum map is involutive.* For any two linear functionals
+$`\mathcal{l}, \mathcal{l}'` on $`\mathbb{R}^2`, the functions $`\mathcal{l} \circ (H, L)` and
+$`\mathcal{l}' \circ (H, L)` Poisson-commute at every point, since $`\{H, L\} = 0`. -/
 theorem stdSymplecticForm_poissonBracket_comp_centralForceEnergyMomentumMap
     [FiniteDimensional ℝ V] (m : ℝ) (U : ℝ → ℝ) (ℓ ℓ' : (Fin 2 → ℝ) →L[ℝ] ℝ) (x : V × V) :
     (stdSymplecticForm (V := V)).poissonBracket (ℓ ∘ centralForceEnergyMomentumMap b m U)
@@ -490,7 +508,7 @@ theorem stdSymplecticForm_poissonBracket_comp_centralForceEnergyMomentumMap
     SymplecticForm.poissonBracket_comb,
     stdSymplecticForm_poissonBracket_centralForceHamiltonian_angularMomentum, mul_zero]
 
-/-- The energy and the angular momentum Poisson-commute on every open set of `V × V`, with the
+/-- The energy and the angular momentum Poisson-commute on every open set of $`V \times V`, with the
 restriction of the standard symplectic form. -/
 private theorem poissonBracket_centralForceHamiltonian_angularMomentum_comp_subtypeVal
     [FiniteDimensional ℝ V] {m : ℝ} {U : ℝ → ℝ} {W : TopologicalSpace.Opens (V × V)} (x : W) :
@@ -502,8 +520,8 @@ private theorem poissonBracket_centralForceHamiltonian_angularMomentum_comp_subt
   rw [SmoothTwoForm.poissonBracket_comp_subtype_val, SymplecticForm.poissonBracket_constSmooth]
   exact stdSymplecticForm_poissonBracket_centralForceHamiltonian_angularMomentum (b 0) (b 1)
 
-/-- **The energy and the angular momentum Poisson-commute on open sets.** On every open set of
-`V × V`, with the restriction of the standard symplectic form, the components of the
+/-- *The energy and the angular momentum Poisson-commute on open sets.* On every open set of
+$`V \times V`, with the restriction of the standard symplectic form, the components of the
 energy–momentum map Poisson-commute. -/
 theorem poissonBracket_centralForceEnergyMomentumMap_comp_subtypeVal [FiniteDimensional ℝ V]
     {m : ℝ} {U : ℝ → ℝ} {W : TopologicalSpace.Opens (V × V)} (i j : Fin 2) (x : W) :
@@ -516,11 +534,11 @@ theorem poissonBracket_centralForceEnergyMomentumMap_comp_subtypeVal [FiniteDime
   exact SmoothTwoForm.poissonBracket_energyMomentumMap_eq_zero
     (poissonBracket_centralForceHamiltonian_angularMomentum_comp_subtypeVal b x) i j
 
-/-- **Planar central forces are completely integrable.** On the punctured phase space
-`{(q, p) | q ≠ 0}` of the plane, with the restriction of the standard symplectic form, the energy
-`H = ‖p‖² / (2m) + U(‖q‖)` of a potential `U` smooth on `(0, ∞)` and the angular momentum
-`L = q₁p₂ - q₂p₁` form a completely integrable system. They Poisson-commute, and they are
-independent away from the circular orbits, a nowhere dense set. -/
+/-- *Planar central forces are completely integrable.* On the punctured phase space
+{forward_lean}`{(q, p) | q ≠ 0}` of the plane, with the restriction of the standard symplectic form,
+the energy $`H = \|p\|^2 / (2m) + U(\|q\|)` of a potential {lean}`U` smooth on $`(0, \infty)` and
+the angular momentum $`L = q_1p_2 - q_2p_1` form a completely integrable system. They
+Poisson-commute, and they are independent away from the circular orbits, a nowhere dense set. -/
 theorem isIntegrableSystem_centralForceEnergyMomentumMap [FiniteDimensional ℝ V] {m : ℝ}
     (hm : m ≠ 0) {U : ℝ → ℝ} (hU : ContDiffOn ℝ ∞ U (Ioi 0)) :
     SmoothTwoForm.IsIntegrableSystem

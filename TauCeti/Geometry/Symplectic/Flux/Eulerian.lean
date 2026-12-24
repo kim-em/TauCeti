@@ -9,51 +9,59 @@ public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Stabilizer
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Flow
 public import TauCeti.Geometry.Manifold.DifferentialForm.Interior
 public import TauCeti.Geometry.Symplectic.Flux.Trans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flux as the integral of the velocity contractions
 
-Let `σ` be a two-form on a manifold `M` and let `φ_t`, `t ∈ [0, 1]`, be a smooth diffeotopy of `M`
-with velocity field `X_t = (∂ₜ φ_t) ∘ φ_t⁻¹` (`TauCeti.Diffeotopy.velocity`). The **Eulerian flux
-form** is the time integral of the contractions `α_t = ι_{X_t} σ`,
+Let $`\sigma` be a two-form on a manifold $`M` and let $`\varphi_t`, $`t \in [0, 1]`, be a smooth
+diffeotopy of $`M` with velocity field $`X_t = (\partial_t \varphi_t) \circ \varphi_t^{-1}`
+({name}`TauCeti.Diffeotopy.velocity`). The *Eulerian flux form* is the time integral of the
+contractions $`\alpha_t = \iota_{X_t} \sigma`,
 
-`x ↦ ∫₀¹ σ_x(X_t x, ·) dt`
+$`x \mapsto \int_0^1 \sigma_x(X_t x, \cdot)\, dt`
 
-(`TauCeti.Diffeotopy.eulerianFluxForm`). The flux form of `TauCeti.Diffeotopy.fluxForm` is instead
-the integral `∫₀¹ φ_t^* α_t dt` of the pulled back contractions. For a closed two-form `σ` and a
-symplectic isotopy, one whose every time slice `φ_t` preserves `σ`, the two integrals have the same
-de Rham class: both represent the flux (`TauCeti.Diffeotopy.flux_eq_mk_eulerianFluxForm`).
+({forward}`TauCeti.Diffeotopy.eulerianFluxForm`). The flux form of
+{name}`TauCeti.Diffeotopy.fluxForm` is instead the integral $`\int_0^1 \varphi_t^* \alpha_t\, dt` of
+the pulled back contractions. For a closed two-form $`\sigma` and a symplectic isotopy, one whose
+every time slice $`\varphi_t` preserves $`\sigma`, the two integrals have the same de Rham class:
+both represent the flux ({forward}`TauCeti.Diffeotopy.flux_eq_mk_eulerianFluxForm`).
 
-The comparison is through the inverse diffeotopy `φ_t⁻¹`. The time derivative of `φ_t⁻¹ x` is
-`-(dφ_t)⁻¹ (X_t x)` (`TauCeti.Diffeotopy.mfderiv_timeSlice_mfderiv_cylinderMap_symm`), and the
-spatial derivative of `φ_t⁻¹` at `x` is `(dφ_t)⁻¹`. Since `φ_t` preserves `σ`, the integrand
-`σ(∂ₜ (φ_t⁻¹ x), d(φ_t⁻¹) v)` of the flux form of `φ_t⁻¹` at time `t` is therefore
-`-σ_x(X_t x, v)` (`TauCeti.Diffeotopy.apply_vecCons_mfderiv_cylinderMap_symm`, which holds for
-forms of every degree). So the Eulerian flux form of `φ` is minus the flux form of `φ⁻¹`
-(`TauCeti.Diffeotopy.eulerianFluxForm_eq_neg_fluxForm_symm`). In particular it is a smooth form,
-closed when `σ` is closed, and since reversing a diffeotopy negates its flux
-(`TauCeti.Diffeotopy.flux_symm`) its class is the flux of `φ`.
+The comparison is through the inverse diffeotopy $`\varphi_t^{-1}`. The time derivative of
+$`\varphi_t^{-1} x` is $`-(d\varphi_t)^{-1} (X_t x)`
+({name}`TauCeti.Diffeotopy.mfderiv_timeSlice_mfderiv_cylinderMap_symm`), and the spatial derivative
+of $`\varphi_t^{-1}` at $`x` is $`(d\varphi_t)^{-1}`. Since $`\varphi_t` preserves $`\sigma`, the
+integrand $`\sigma(\partial_t (\varphi_t^{-1} x), d(\varphi_t^{-1}) v)` of the flux form of
+$`\varphi_t^{-1}` at time $`t` is therefore $`-\sigma_x(X_t x, v)`
+({forward}`TauCeti.Diffeotopy.apply_vecCons_mfderiv_cylinderMap_symm`, which holds for forms of
+every degree). So the Eulerian flux form of $`\varphi` is minus the flux form of $`\varphi^{-1}`
+({forward}`TauCeti.Diffeotopy.eulerianFluxForm_eq_neg_fluxForm_symm`). In particular it is a smooth
+form, closed when $`\sigma` is closed, and since reversing a diffeotopy negates its flux
+({name}`TauCeti.Diffeotopy.flux_symm`) its class is the flux of $`\varphi`.
 
 ## Main definitions
 
-* `TauCeti.Diffeotopy.eulerianFluxForm`: the one-form `∫₀¹ ι_{X_t} σ dt`.
+* {forward}`TauCeti.Diffeotopy.eulerianFluxForm`: the one-form $`\int_0^1 \iota_{X_t} \sigma\, dt`.
 
 ## Main results
 
-* `TauCeti.Diffeotopy.eulerianFluxForm_eq_neg_fluxForm_symm`: for a symplectic isotopy, the
+* {forward}`TauCeti.Diffeotopy.eulerianFluxForm_eq_neg_fluxForm_symm`: for a symplectic isotopy, the
   Eulerian flux form is minus the flux form of the inverse diffeotopy.
-* `TauCeti.Diffeotopy.isSmoothForm_eulerianFluxForm`,
-  `TauCeti.Diffeotopy.mextDeriv_eulerianFluxForm_eq_zero`: it is smooth, and closed for closed `σ`.
-* `TauCeti.Diffeotopy.flux_eq_mk_eulerianFluxForm`: the flux of a symplectic isotopy is the
+* {forward}`TauCeti.Diffeotopy.isSmoothForm_eulerianFluxForm`,
+  {forward}`TauCeti.Diffeotopy.mextDeriv_eulerianFluxForm_eq_zero`: it is smooth, and closed for
+  closed $`\sigma`.
+* {forward}`TauCeti.Diffeotopy.flux_eq_mk_eulerianFluxForm`: the flux of a symplectic isotopy is the
   de Rham class of its Eulerian flux form.
-* `TauCeti.Diffeotopy.eulerianFluxForm_globalFlowDiffeotopy`: running a complete vector field `v`
-  for duration `a` has Eulerian flux form `a ι_v σ`.
+* {forward}`TauCeti.Diffeotopy.eulerianFluxForm_globalFlowDiffeotopy`: running a complete vector
+  field $`v` for duration $`a` has Eulerian flux form $`a \iota_v \sigma`.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
-  University Press, 2017, Section 10.2 (the flux homomorphism, defined by `∫₀¹ ι_{X_t} ω dt`).
-* Augustin Banyaga, *The Structure of Classical Diffeomorphism Groups*, Kluwer, 1997,
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University
+  Press, 2017, Section 10.2 (the flux homomorphism, defined by $`\int_0^1 \iota_{X_t} \omega\, dt`).
+* Augustin Banyaga, _The Structure of Classical Diffeomorphism Groups_, Kluwer, 1997,
   Chapter 3.
 -/
 
@@ -72,17 +80,18 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {J : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold J ∞ M] (Φ : Diffeotopy J ∞ M)
 
-/-- The **Eulerian flux form** `x ↦ ∫₀¹ σ_x(X_t x, ·) dt` of a diffeotopy with respect to a
-two-form `σ`: the time integral of the contractions `ι_{X_t} σ` of `σ` with the velocity field
-`X_t = (∂ₜ φ_t) ∘ φ_t⁻¹`. For an isotopy whose time slices preserve `σ` it is smooth; when `σ` is
-moreover closed it is closed and represents the flux
-(`TauCeti.Diffeotopy.flux_eq_mk_eulerianFluxForm`). -/
+/-- The *Eulerian flux form* $`x \mapsto \int_0^1 \sigma_x(X_t x, \cdot)\, dt` of a diffeotopy with
+respect to a two-form {lean}`σ`: the time integral of the contractions $`\iota_{X_t} \sigma` of
+{lean}`σ` with the velocity field $`X_t = (\partial_t \varphi_t) \circ \varphi_t^{-1}`. For an
+isotopy whose time slices preserve {lean}`σ` it is smooth; when {lean}`σ` is moreover closed it is
+closed and represents the flux ({forward}`TauCeti.Diffeotopy.flux_eq_mk_eulerianFluxForm`). -/
 def eulerianFluxForm (σ : SmoothForm J M ℝ 2) : RoughForm J M ℝ 1 :=
   fun x ↦ intervalIntegral (E := E [⋀^Fin 1]→L[ℝ] ℝ)
     (fun t ↦ RoughForm.interior (Φ.velocity (projIcc 0 1 zero_le_one t)) σ.val x)
     0 1 MeasureTheory.volume
 
-/-- The Eulerian flux form at `x` is the time integral of the contractions `ι_{X_t} σ` at `x`. -/
+/-- The Eulerian flux form at {lean}`x` is the time integral of the contractions
+$`\iota_{X_t} \sigma` at {lean}`x`. -/
 theorem eulerianFluxForm_apply (σ : SmoothForm J M ℝ 2) (x : M) :
     Φ.eulerianFluxForm σ x = intervalIntegral (E := E [⋀^Fin 1]→L[ℝ] ℝ)
       (fun t ↦ RoughForm.interior (Φ.velocity (projIcc 0 1 zero_le_one t)) σ.val x)
@@ -101,10 +110,11 @@ theorem eulerianFluxForm_refl (σ : SmoothForm J M ℝ 2) :
   -- The two zeros differ only in reading the form's values over `TangentSpace J x` or over `E`.
   rfl
 
-/-- **The homotopy-operator integrand of the inverse diffeotopy.** If every time slice `φ_t`
-preserves a form `σ`, then `σ` at `φ_t⁻¹ x`, evaluated on the time derivative `∂ₜ (φ_t⁻¹ x)`
-followed by the spatial derivatives `d(φ_t⁻¹) v`, is `-σ_x(X_t x, v)`. For a two-form this is the
-integrand of the flux form of `φ_t⁻¹` at `(x, t)`. -/
+/-- *The homotopy-operator integrand of the inverse diffeotopy.* If every time slice $`\varphi_t`
+preserves a form {lean}`σ`, then {lean}`σ` at $`\varphi_t^{-1} x`, evaluated on the time derivative
+$`\partial_t (\varphi_t^{-1} x)` followed by the spatial derivatives $`d(\varphi_t^{-1}) v`, is
+$`-\sigma_x(X_t x, v)`. For a two-form this is the integrand of the flux form of $`\varphi_t^{-1}`
+at $`(x, t)`. -/
 theorem apply_vecCons_mfderiv_cylinderMap_symm {k : ℕ} {σ : SmoothForm J M ℝ (k + 1)}
     (hΦ : ∀ t, Φ.timeSlice t ∈ SmoothForm.diffeomorphStabilizer σ) (p : M × unitInterval)
     (v : Fin k → E) :
@@ -140,9 +150,10 @@ theorem apply_vecCons_mfderiv_cylinderMap_symm {k : ℕ} {σ : SmoothForm J M �
   | zero => exact htime.trans (neg_one_smul ℝ (Φ.velocity t x : E)).symm
   | succ i => exact hspace (v i)
 
-/-- **The Eulerian flux form is minus the flux form of the inverse.** If every time slice `φ_t` of
-a diffeotopy preserves `σ`, then `∫₀¹ ι_{X_t} σ dt` is minus the flux form
-`∫₀¹ ψ_t^* (ι_{Y_t} σ) dt` of the inverse diffeotopy `ψ_t = φ_t⁻¹`, with velocity field `Y_t`. -/
+/-- *The Eulerian flux form is minus the flux form of the inverse.* If every time slice $`\varphi_t`
+of a diffeotopy preserves {lean}`σ`, then $`\int_0^1 \iota_{X_t} \sigma\, dt` is minus the flux form
+$`\int_0^1 \psi_t^* (\iota_{Y_t} \sigma)\, dt` of the inverse diffeotopy $`\psi_t = \varphi_t^{-1}`,
+with velocity field $`Y_t`. -/
 theorem eulerianFluxForm_eq_neg_fluxForm_symm {σ : SmoothForm J M ℝ 2}
     (hΦ : ∀ t, Φ.timeSlice t ∈ SmoothForm.diffeomorphStabilizer σ) :
     Φ.eulerianFluxForm σ = -(Φ.symm.fluxForm σ).val := by
@@ -161,7 +172,7 @@ theorem isSmoothForm_eulerianFluxForm {σ : SmoothForm J M ℝ 2}
   rw [Φ.eulerianFluxForm_eq_neg_fluxForm_symm hΦ, ← Submodule.coe_neg]
   exact (-Φ.symm.fluxForm σ).isSmoothForm
 
-/-- For a closed two-form `σ` and a symplectic isotopy, the Eulerian flux form is closed. -/
+/-- For a closed two-form {lean}`σ` and a symplectic isotopy, the Eulerian flux form is closed. -/
 theorem mextDeriv_eulerianFluxForm_eq_zero {σ : SmoothForm J M ℝ 2} (hσ : σ.IsClosed)
     (hΦ : ∀ t, Φ.timeSlice t ∈ SmoothForm.diffeomorphStabilizer σ) :
     mextDeriv (Φ.eulerianFluxForm σ) = 0 := by
@@ -171,9 +182,10 @@ theorem mextDeriv_eulerianFluxForm_eq_zero {σ : SmoothForm J M ℝ 2} (hσ : σ
   rw [Φ.eulerianFluxForm_eq_neg_fluxForm_symm hΦ, ← Submodule.coe_neg]
   exact (mem_closedForms J _).1 (neg_mem hclosed)
 
-/-- **The flux is the class of the Eulerian flux form.** For a closed two-form `σ` and a diffeotopy
-`φ_t` every time slice of which preserves `σ`, the flux `[∫₀¹ φ_t^* (ι_{X_t} σ) dt]` is also the
-de Rham class of `∫₀¹ ι_{X_t} σ dt`. -/
+/-- *The flux is the class of the Eulerian flux form.* For a closed two-form {lean}`σ` and a
+diffeotopy $`\varphi_t` every time slice of which preserves {lean}`σ`, the flux
+$`[\int_0^1 \varphi_t^* (\iota_{X_t} \sigma)\, dt]` is also the de Rham class of
+$`\int_0^1 \iota_{X_t} \sigma\, dt`. -/
 theorem flux_eq_mk_eulerianFluxForm (σ : closedForms J M 2)
     (hΦ : ∀ t, Φ.timeSlice t ∈ SmoothForm.diffeomorphStabilizer σ.val) :
     Φ.flux σ (SmoothForm.final_mem_diffeomorphStabilizer hΦ) =
@@ -195,10 +207,13 @@ section Flow
 variable [FiniteDimensional ℝ E] [T2Space M] [BoundarylessManifold J M]
   {v : (x : M) → TangentSpace J x}
 
-/-- **The Eulerian flux form of a flow.** The diffeotopy which runs a complete smooth vector field
-`v` for duration `a` has Eulerian flux form `a ι_v σ`, since its velocity field is the
-time-independent field `a v`. Unlike the corresponding formula for the flux form
-(`TauCeti.Diffeotopy.fluxForm_globalFlowDiffeotopy`), no condition on `ι_v σ` is needed. -/
+/-- *The Eulerian flux form of a flow.* The diffeotopy which runs a complete smooth vector field
+{lean}`v` for duration {lean}`a` has Eulerian flux form $`a \iota_v \sigma`, since its velocity
+field is the time-independent field {lean}`a • v`. Unlike the corresponding formula for the flux
+form
+({name (scope := "TauCeti.Geometry.Symplectic.Flux.Flow")}`TauCeti.Diffeotopy.fluxForm_globalFlowDiffeotopy`),
+no condition on $`\iota_v \sigma` is needed.
+-/
 theorem eulerianFluxForm_globalFlowDiffeotopy
     (hv : CMDiff ∞ (fun y ↦ (⟨y, v y⟩ : TangentBundle J M))) (hc : IsCompleteVectorField v)
     (a : ℝ) (σ : SmoothForm J M ℝ 2) :

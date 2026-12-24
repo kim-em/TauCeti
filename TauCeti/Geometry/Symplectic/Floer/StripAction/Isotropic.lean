@@ -8,62 +8,70 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Action
 public import TauCeti.Geometry.Symplectic.Lagrangian.Basic
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of Floer strips with boundary on isotropic subspaces
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space and `L₀, L₁ ⊆ V` isotropic subspaces,
-for instance Lagrangian ones. A strip `u : ℝ × [0, 1] → V` with `u(s, 0) ∈ L₀` and `u(s, 1) ∈ L₁`
-has paths `γ_s = u(s, ·)` from `L₀` to `L₁`, and the action of such a path for a time-dependent
-Hamiltonian `H` is `A_H(γ) = ½ ∫₀¹ ω(γ, γ') dt + ∫₀¹ H(t, γ(t)) dt`
-(`TauCeti.SymplecticForm.hamiltonianAction`). The primitive `λₓ(v) = ½ ω(x, v)` of `ω` vanishes
-on `L₀ × L₀` and on `L₁ × L₁`, so along the two horizontal sides of a rectangle
-`[a, b] × [0, 1]`, where `u` and `∂_s u` lie in `L₀` or in `L₁`, Green's formula for `λ` has no
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space and $`L_0, L_1 \subseteq V`
+isotropic subspaces, for instance Lagrangian ones. A strip $`u : \mathbb{R} \times [0, 1] \to V`
+with $`u(s, 0) \in L_0` and $`u(s, 1) \in L_1` has paths $`\gamma_s = u(s, \cdot)` from $`L_0` to
+$`L_1`, and the action of such a path for a time-dependent Hamiltonian $`H` is
+$`A_H(\gamma) = \frac{1}{2} \int_0^1 \omega(\gamma, \gamma') \, dt + \int_0^1 H(t, \gamma(t)) \, dt`
+({name}`TauCeti.SymplecticForm.hamiltonianAction`). The primitive
+$`\lambda_x(v) = \frac{1}{2} \omega(x, v)` of $`\omega` vanishes on $`L_0 \times L_0` and on
+$`L_1 \times L_1`, so along the two horizontal sides of a rectangle $`[a, b] \times [0, 1]`, where
+$`u` and $`\partial_s u` lie in $`L_0` or in $`L_1`, Green's formula for $`\lambda` has no
 contribution. This is the linear model of the exact Lagrangian boundary conditions of
-`TauCeti.Geometry.Symplectic.Floer.StripAction`, with primitives `0` on `L₀` and `L₁`; it is the
-strip counterpart of the cylinder statements of `TauCeti.Geometry.Symplectic.Floer.Action`, where
-the horizontal sides cancel instead because they are glued.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.StripAction`, with primitives $`0` on $`L_0` and
+$`L_1`; it is the strip counterpart of the cylinder statements of
+{module}`TauCeti.Geometry.Symplectic.Floer.Action`, where the horizontal sides cancel instead
+because they are glued.
 
-* The symplectic area of `u` over `[a, b] × [0, 1]` is `a(γ_b) - a(γ_a)` for the path areas
-  `a(γ) = ½ ∫₀¹ ω(γ, γ') dt`
-  (`TauCeti.SymplecticForm.integral_symplecticForm_fderiv_eq_loopArea_sub_of_isIsotropic`).
-* The energy identities of `TauCeti.Geometry.Symplectic.Floer.Action` that only ask the two
+* The symplectic area of $`u` over $`[a, b] \times [0, 1]` is $`a(\gamma_b) - a(\gamma_a)` for the
+  path areas $`a(\gamma) = \frac{1}{2} \int_0^1 \omega(\gamma, \gamma') \, dt`
+  ({forward}`TauCeti.SymplecticForm.integral_symplecticForm_fderiv_eq_loopArea_sub_of_isIsotropic`).
+* The energy identities of {module}`TauCeti.Geometry.Symplectic.Floer.Action` that only ask the two
   horizontal sides to contribute equally to the area therefore apply to such strips. For the
-  perturbation `K = H_{(s, t)} dt`, the Floer energy of `u` over the rectangle is
-  `A_{H(b, ·)}(γ_b) - A_{H(a, ·)}(γ_a) - ∫ (∂_s H)(u)`
-  (`integral_floerEnergyDensity_eq_hamiltonianAction_sub_sub_integral_of_integral_eq`).
-  Over the whole strip, for a solution of the Floer equation `∂_s u + J (∂_t u - X_H(u)) = 0`
-  with tame `J` whose actions converge at the two ends, the energy is the difference of the
-  limiting actions
-  (`SymplecticForm.lintegral_floerEnergyDensity_eq_of_tendsto_hamiltonianAction_of_integral_eq`).
-* A constant chord `p` of `X_H` is the constant path at a point `p ∈ L₀ ∩ L₁` with
-  `X_{H_t}(p) = 0`, for instance, when `L₀ = L₁ = L`, a critical point on `L` of an autonomous
-  `H` whose gradient is tangent to `L`. If
-  the paths `γ_s` converge in `C¹` to constant paths `p₀` and `p₁` as `s → -∞` and `s → ∞`, the
-  energy of the strip is `∫₀¹ H(t, p₁) dt - ∫₀¹ H(t, p₀) dt`
-  (`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_eq_of_tendstoUniformlyOn_of_isIsotropic`).
-  For the autonomous Hamiltonian `ε H` this is `ε (H(p₁) - H(p₀))`, at most `|ε|` times the
-  oscillation of `H` over the image of the strip, which is how the strips counted by the Floer
-  complex of a `C²`-small Hamiltonian deformation are shown to have small energy.
-* The integrals of the primitive `ω(γ, γ')` along the two horizontal sides of such a strip both
-  vanish (`TauCeti.SymplecticForm.integral_symplecticForm_deriv_eq_of_isIsotropic`). This is the
-  hypothesis of the statements of `TauCeti.Geometry.Symplectic.Floer.Action` for maps whose
+  perturbation $`K = H_{(s, t)} dt`, the Floer energy of $`u` over the rectangle is
+  $`A_{H(b, \cdot)}(\gamma_b) - A_{H(a, \cdot)}(\gamma_a) - \int (\partial_s H)(u)`
+  ({name (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_eq_hamiltonianAction_sub_sub_integral_of_integral_eq)}`integral_floerEnergyDensity_eq_hamiltonianAction_sub_sub_integral_of_integral_eq`).
+  Over the whole strip, for a solution of the Floer equation
+  $`\partial_s u + J (\partial_t u - X_H(u)) = 0` with tame $`J` whose actions converge at the two
+  ends, the energy is the difference of the limiting actions
+  ({name (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_eq_of_tendsto_hamiltonianAction_of_integral_eq)}`SymplecticForm.lintegral_floerEnergyDensity_eq_of_tendsto_hamiltonianAction_of_integral_eq`).
+* A constant chord $`p` of $`X_H` is the constant path at a point $`p \in L_0 \cap L_1` with
+  $`X_{H_t}(p) = 0`, for instance, when $`L_0 = L_1 = L`, a critical point on $`L` of an autonomous
+  $`H` whose gradient is tangent to $`L`. If the paths $`\gamma_s` converge in $`C^1` to constant
+  paths $`p_0` and $`p_1` as $`s \to -\infty` and $`s \to \infty`, the energy of the strip is
+  $`\int_0^1 H(t, p_1) \, dt - \int_0^1 H(t, p_0) \, dt`
+  ({forward}`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_eq_of_tendstoUniformlyOn_of_isIsotropic`).
+  For the autonomous Hamiltonian $`\varepsilon H` this is $`\varepsilon (H(p_1) - H(p_0))`, at most
+  $`|\varepsilon|` times the oscillation of $`H` over the image of the strip, which is how the
+  strips counted by the Floer complex of a $`C^2`-small Hamiltonian deformation are shown to have
+  small energy.
+* The integrals of the primitive $`\omega(\gamma, \gamma')` along the two horizontal sides of such a
+  strip both vanish
+  ({forward}`TauCeti.SymplecticForm.integral_symplecticForm_deriv_eq_of_isIsotropic`). This is the
+  hypothesis of the statements of {module}`TauCeti.Geometry.Symplectic.Floer.Action` for maps whose
   horizontal sides contribute equally to the area, of which the cylinder statements are the cases
-  for loops. With it, for the cylindrical perturbation `K = H_t dt`, the energy of a strip over a
-  rectangle `[a, b] × [0, 1]` is the increase `A_H(γ_b) - A_H(γ_a)` of the action
-  (`SymplecticForm.integral_floerEnergyDensity_eq_hamiltonianAction_sub_of_integral_eq`), the action
-  increases along a Floer strip
-  (`TauCeti.SymplecticForm.monotoneOn_hamiltonianAction_of_floer_of_integral_eq`), and the energy
-  of a half-strip `[b, ∞) × [0, 1]` is the increase of the action up to its limit
-  (`setLIntegral_floerEnergyDensity_Ici_eq_of_tendsto_hamiltonianAction_of_integral_eq`).
+  for loops. With it, for the cylindrical perturbation $`K = H_t dt`, the energy of a strip over a
+  rectangle $`[a, b] \times [0, 1]` is the increase $`A_H(\gamma_b) - A_H(\gamma_a)` of the action
+  ({name (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_eq_hamiltonianAction_sub_of_integral_eq)}`SymplecticForm.integral_floerEnergyDensity_eq_hamiltonianAction_sub_of_integral_eq`),
+  the action increases along a Floer strip
+  ({name}`TauCeti.SymplecticForm.monotoneOn_hamiltonianAction_of_floer_of_integral_eq`), and the
+  energy of a half-strip $`[b, \infty) \times [0, 1]` is the increase of the action up to its limit
+  ({name (full := TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_Ici_eq_of_tendsto_hamiltonianAction_of_integral_eq)}`setLIntegral_floerEnergyDensity_Ici_eq_of_tendsto_hamiltonianAction_of_integral_eq`).
 
 ## References
 
-* A. Floer, *Morse theory for Lagrangian intersections*, J. Differential Geom. **28** (1988),
+* A. Floer, _Morse theory for Lagrangian intersections_, J. Differential Geom. *28* (1988),
   §2 (the action functional of a pair of Lagrangians and the energy of connecting strips).
-* D. Auroux, *A beginner's introduction to Fukaya categories*, arXiv:1301.7056, §1.2 (the action
+* D. Auroux, _A beginner's introduction to Fukaya categories_, arXiv:1301.7056, §1.2 (the action
   of chords between exact Lagrangians and the energy of strips).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 8.1
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 8.1
   (Hamiltonian perturbations, their curvature and the energy identity).
 -/
 
@@ -78,11 +86,12 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 section Area
 
-/-- **The symplectic area of a strip with isotropic boundary.** Let `u` be `C²` near
-`[a, b] × [0, 1]`, with `u(s, 0)` in an isotropic subspace `L₀` and `u(s, 1)` in an isotropic
-subspace `L₁` for `s ∈ [a, b]`, so that each `t ↦ u(s, t)` is a path from `L₀` to `L₁`. Then the
-symplectic area of `u` over the rectangle is the area `½ ∫₀¹ ω(γ, γ') dt` of the path
-`γ = u(b, ·)` minus that of `u(a, ·)`. -/
+/-- *The symplectic area of a strip with isotropic boundary.* Let {lean}`u` be $`C^2` near
+$`[a, b] \times [0, 1]`, with $`u(s, 0)` in an isotropic subspace {lean}`L₀` and $`u(s, 1)` in an
+isotropic subspace {lean}`L₁` for $`s \in [a, b]`, so that each $`t \mapsto u(s, t)` is a path from
+{lean}`L₀` to {lean}`L₁`. Then the symplectic area of {lean}`u` over the rectangle is the area
+$`\frac{1}{2} \int_0^1 \omega(\gamma, \gamma') \, dt` of the path $`\gamma = u(b, \cdot)` minus that
+of $`u(a, \cdot)`. -/
 theorem integral_symplecticForm_fderiv_eq_loopArea_sub_of_isIsotropic (hL₀ : ω.IsIsotropic L₀)
     (hL₁ : ω.IsIsotropic L₁) (hab : a ≤ b) (hu : ∀ z ∈ Icc a b ×ˢ Icc 0 1, ContDiffAt ℝ 2 u z)
     (hu0 : ∀ s ∈ Icc a b, u (s, 0) ∈ L₀) (hu1 : ∀ s ∈ Icc a b, u (s, 1) ∈ L₁) :
@@ -101,12 +110,12 @@ section Energy
 
 variable {H : ℝ → V → ℝ}
 
-/-- **The horizontal sides of a strip with isotropic boundary.** Along horizontal sides
-`s ↦ u(s, 0)` in an isotropic subspace `L₀` and `s ↦ u(s, 1)` in an isotropic subspace `L₁`, the
-primitive `ω(γ, γ')` has vanishing integral, so its integrals along the two sides agree. This is the
-hypothesis of the energy identities with matching horizontal sides of
-`TauCeti.Geometry.Symplectic.Floer.Action`, supplied for loops by
-`TauCeti.SymplecticForm.integral_symplecticForm_deriv_eq_of_eqOn`. -/
+/-- *The horizontal sides of a strip with isotropic boundary.* Along horizontal sides
+$`s \mapsto u(s, 0)` in an isotropic subspace {lean}`L₀` and $`s \mapsto u(s, 1)` in an isotropic
+subspace {lean}`L₁`, the primitive $`\omega(\gamma, \gamma')` has vanishing integral, so its
+integrals along the two sides agree. This is the hypothesis of the energy identities with matching
+horizontal sides of {module}`TauCeti.Geometry.Symplectic.Floer.Action`, supplied for loops by
+{name}`TauCeti.SymplecticForm.integral_symplecticForm_deriv_eq_of_eqOn`. -/
 theorem integral_symplecticForm_deriv_eq_of_isIsotropic (hL₀ : ω.IsIsotropic L₀)
     (hL₁ : ω.IsIsotropic L₁) (hab : a ≤ b) (hu0 : ∀ s ∈ Icc a b, u (s, 0) ∈ L₀)
     (hu1 : ∀ s ∈ Icc a b, u (s, 1) ∈ L₁) :
@@ -115,14 +124,16 @@ theorem integral_symplecticForm_deriv_eq_of_isIsotropic (hL₀ : ω.IsIsotropic 
   rw [ω.integral_symplecticForm_deriv_eq_zero_of_mem (isIsotropic_iff.1 hL₁) hab hu1,
     ω.integral_symplecticForm_deriv_eq_zero_of_mem (isIsotropic_iff.1 hL₀) hab hu0]
 
-/-- **The energy of a Floer strip between two constant chords.** Let `H` be a `C¹` time-dependent
-Hamiltonian and let `u` be `C²` on an open neighbourhood `U` of `ℝ × [0, 1]`, with `u(s, 0)` and
-`u(s, 1)` in isotropic subspaces `L₀` and `L₁` for all `s`, solving the Floer equation
-`∂_s u + J_z (∂_t u - X_{H_t}(u)) = 0` there for almost complex structures `J_z` tamed by `ω`.
-Suppose that the paths `t ↦ u(s, t)` converge in `C¹` on `[0, 1]` to the constant path at `p₀` as
-`s → -∞` and to the constant path at `p₁` as `s → ∞`: they converge uniformly on `[0, 1]`, and
-their derivatives converge uniformly on `[0, 1]` to `0`. Then the energy of `u` is
-`∫₀¹ H(t, p₁) dt - ∫₀¹ H(t, p₀) dt`. -/
+/-- *The energy of a Floer strip between two constant chords.* Let {lean}`H` be a $`C^1`
+time-dependent Hamiltonian and let {lean}`u` be $`C^2` on an open neighbourhood {lean}`U` of
+$`\mathbb{R} \times [0, 1]`, with $`u(s, 0)` and $`u(s, 1)` in isotropic subspaces {lean}`L₀` and
+{lean}`L₁` for all $`s`, solving the Floer equation
+$`\partial_s u + J_z (\partial_t u - X_{H_t}(u)) = 0` there for almost complex structures $`J_z`
+tamed by {lean}`ω`. Suppose that the paths $`t \mapsto u(s, t)` converge in $`C^1` on $`[0, 1]` to
+the constant path at {lean}`p₀` as $`s \to -\infty` and to the constant path at {lean}`p₁` as
+$`s \to \infty`: they converge uniformly on $`[0, 1]`, and their derivatives converge uniformly on
+$`[0, 1]` to $`0`. Then the energy of {lean}`u` is
+$`\int_0^1 H(t, p_1) \, dt - \int_0^1 H(t, p_0) \, dt`. -/
 theorem lintegral_floerEnergyDensity_eq_of_tendstoUniformlyOn_of_isIsotropic
     {J : ℝ × ℝ → AlmostComplexStructure V}
     (hJ : ∀ z ∈ (univ : Set ℝ) ×ˢ Icc 0 1, ω.Tames (J z)) (hL₀ : ω.IsIsotropic L₀)

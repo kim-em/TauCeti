@@ -8,54 +8,62 @@ module
 public import TauCeti.Geometry.Manifold.Flow.Periodic
 public import TauCeti.Geometry.Symplectic.Floer.Manifold
 public import TauCeti.Geometry.Symplectic.Hamiltonian.CommutingFlow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Untwisting Floer cylinders by the Hamiltonian flow
 
-Let `σ` be a two-form on a finite-dimensional boundaryless manifold `M`, `H : ℝ → M → ℝ` a
-time-dependent Hamiltonian with Hamiltonian vector fields `X_H(t) = X_{H t}`,
-`ι_{X_{H t}} σ = d(H t)`, and `φ_t = timeDependentFlowOf X_H s t` its time-dependent flow from a
-fixed initial time `s`, assumed defined for all times. For a map `v : ℝ × ℝ → M` put
+Let $`\sigma` be a two-form on a finite-dimensional boundaryless manifold $`M`,
+$`H : \mathbb{R} \to M \to \mathbb{R}` a time-dependent Hamiltonian with Hamiltonian vector fields
+$`X_H(t) = X_{H t}`, $`\iota_{X_{H t}} \sigma = d(H t)`, and
+$`\varphi_t = \operatorname{timeDependentFlowOf}(X_H, s, t)` its time-dependent flow from a fixed
+initial time $`s`, assumed defined for all times. For a map
+$`v : \mathbb{R} \times \mathbb{R} \to M` put
 
-`w(s', t) = φ_t (v(s', t))`.
+$`w(s', t) = \varphi_t (v(s', t))`.
 
-Moving `v` by the flow turns the unperturbed derivative of `v` into the Hamiltonian-perturbed
-derivative of `w`: `∂_{s'} w = dφ_t (∂_{s'} v)` and `∂_t w - X_{H t}(w) = dφ_t (∂_t v)`, that is,
-`dw - X_H dt = dφ_t ∘ dv`
-(`TauCeti.SmoothTwoForm.perturbedMFDeriv_timeDependentFlowOf`). Consequently:
+Moving $`v` by the flow turns the unperturbed derivative of $`v` into the Hamiltonian-perturbed
+derivative of $`w`: $`\partial_{s'} w = d\varphi_t (\partial_{s'} v)` and
+$`\partial_t w - X_{H t}(w) = d\varphi_t (\partial_t v)`, that is,
+$`dw - X_H \, dt = d\varphi_t \circ dv`
+({forward}`TauCeti.SmoothTwoForm.perturbedMFDeriv_timeDependentFlowOf`). Consequently:
 
-* **Floer's equation.** `w` solves `∂_{s'} w + J_t (∂_t w - X_{H t}(w)) = 0` exactly when `v` solves
-  the unperturbed equation `∂_{s'} v + J'_t ∂_t v = 0`, where `J'_t = (dφ_t)⁻¹ J_t dφ_t` is `J_t`
-  carried back along the differential of the flow
-  (`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_timeDependentFlowOf_iff`).
-* **Symplectic data.** If `σ` is symplectic, every differential `dφ_t` is a linear
+* *Floer's equation.* $`w` solves $`\partial_{s'} w + J_t (\partial_t w - X_{H t}(w)) = 0` exactly
+  when $`v` solves the unperturbed equation $`\partial_{s'} v + J'_t \partial_t v = 0`, where
+  $`J'_t = (d\varphi_t)^{-1} J_t \, d\varphi_t` is $`J_t` carried back along the differential of the
+  flow
+  ({forward}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_timeDependentFlowOf_iff`).
+* *Symplectic data.* If $`\sigma` is symplectic, every differential $`d\varphi_t` is a linear
   symplectomorphism
-  (`TauCeti.SmoothTwoForm.IsSymplectic.isSymplectomorphism_timeDependentFlowMFDerivEquiv`), so
-  `J'_t` is tamed by, or compatible with, `σ` whenever `J_t` is
-  (`TauCeti.SmoothTwoForm.IsSymplectic.tames_transport_timeDependentFlowMFDerivEquiv_symm` and
-  `TauCeti.SmoothTwoForm.IsSymplectic.compatible_transport_timeDependentFlowMFDerivEquiv_symm`),
-  and the Floer energy density of `w` is the symplectic area density `σ(∂_{s'} v, ∂_t v)` of `v`
-  (`TauCeti.SmoothTwoForm.IsSymplectic.floerEnergyDensity_timeDependentFlowOf`).
-* **Seam and periodicity.** If `H` is `1`-periodic in time, `φ_{t+1} = φ_t ∘ ψ` for the return map
-  `ψ = φ_{s+1}`, so `w` is `1`-periodic in `t` exactly when `v` satisfies the seam condition
-  `v(s', t + 1) = ψ⁻¹(v(s', t))`
-  (`TauCeti.SmoothTwoForm.forall_timeDependentFlowOf_add_one_eq_iff`).
+  ({name}`TauCeti.SmoothTwoForm.IsSymplectic.isSymplectomorphism_timeDependentFlowMFDerivEquiv`), so
+  $`J'_t` is tamed by, or compatible with, $`\sigma` whenever $`J_t` is
+  ({name}`TauCeti.SmoothTwoForm.IsSymplectic.tames_transport_timeDependentFlowMFDerivEquiv_symm` and
+  {name}`TauCeti.SmoothTwoForm.IsSymplectic.compatible_transport_timeDependentFlowMFDerivEquiv_symm`),
+  and the Floer energy density of $`w` is the symplectic area density
+  $`\sigma(\partial_{s'} v, \partial_t v)` of $`v`
+  ({forward}`TauCeti.SmoothTwoForm.IsSymplectic.floerEnergyDensity_timeDependentFlowOf`).
+* *Seam and periodicity.* If $`H` is $`1`-periodic in time, $`\varphi_{t+1} = \varphi_t \circ \psi`
+  for the return map $`\psi = \varphi_{s+1}`, so $`w` is $`1`-periodic in $`t` exactly when $`v`
+  satisfies the seam condition $`v(s', t + 1) = \psi^{-1}(v(s', t))`
+  ({forward}`TauCeti.SmoothTwoForm.forall_timeDependentFlowOf_add_one_eq_iff`).
 
-So Floer cylinders of `H`, which are `1`-periodic in `t`, correspond to solutions of the
-unperturbed Cauchy–Riemann equation for the twisted structures `J'_t` with the `ψ⁻¹` seam. This is
-the dictionary between Floer cylinders of the Hamiltonian `H` and of the symplectomorphism
-`ψ = φ_H^1`, under which the `1`-periodic orbits of `H` correspond to the fixed points of `ψ`
-(`TauCeti.periodicSolutionsEquivFixedPoints`), which are the constant maps `v` with the seam
-condition.
+So Floer cylinders of $`H`, which are $`1`-periodic in $`t`, correspond to solutions of the
+unperturbed Cauchy–Riemann equation for the twisted structures $`J'_t` with the $`\psi^{-1}` seam.
+This is the dictionary between Floer cylinders of the Hamiltonian $`H` and of the symplectomorphism
+$`\psi = \varphi_H^1`, under which the $`1`-periodic orbits of $`H` correspond to the fixed points
+of $`\psi` ({name}`TauCeti.periodicSolutionsEquivFixedPoints`), which are the constant maps $`v`
+with the seam condition.
 
 These are pointwise statements about classical maps; no completion, compactness or transversality
 is involved.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. 120 (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. 120 (1989),
   575–611.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1.
 -/
 
@@ -81,10 +89,11 @@ variable (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 1
     (timeDependentSuspensionField fun t ↦ σ.hamiltonianVectorField (H t)))
 include hX hc
 
-/-- **Untwisting the perturbed derivative.** Moving a differentiable map `v : ℝ × ℝ → M` by the
-time-dependent Hamiltonian flow, `w(s', t) = φ_t (v(s', t))` with `φ_t = φ_{s, t}`, turns its
-derivative into the Hamiltonian-perturbed derivative of `w` for the cylindrical perturbation
-`K = H_t dt`: `dw - X_{H t} dt = dφ_t ∘ dv`. -/
+/-- *Untwisting the perturbed derivative.* Moving a differentiable map
+$`v : \mathbb{R} \times \mathbb{R} \to M` by the time-dependent Hamiltonian flow,
+$`w(s', t) = \varphi_t (v(s', t))` with $`\varphi_t = \varphi_{s, t}`, turns its derivative into the
+Hamiltonian-perturbed derivative of $`w` for the cylindrical perturbation $`K = H_t dt`:
+$`dw - X_{H t} \, dt = d\varphi_t \circ dv`. -/
 theorem perturbedMFDeriv_timeDependentFlowOf (s : ℝ) {v : ℝ × ℝ → M} {z : ℝ × ℝ}
     (hv : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I v z) :
     σ.perturbedMFDeriv (fun _ _ ↦ 0) (fun w ↦ H w.2)
@@ -100,11 +109,12 @@ theorem perturbedMFDeriv_timeDependentFlowOf (s : ℝ) {v : ℝ × ℝ → M} {z
   -- The value of the sum of maps at `a` is the sum of the values, and `snd a = a.2`.
   exact add_sub_cancel_right _ _
 
-/-- **Untwisting Floer's equation.** For a map `v : ℝ × ℝ → M` differentiable at `z` and
-`w(s', t) = φ_t (v(s', t))` as in `TauCeti.SmoothTwoForm.perturbedMFDeriv_timeDependentFlowOf`, `w`
-solves Floer's equation `∂_{s'} w + J (∂_t w - X_{H t}(w)) = 0` at `z` exactly when `v` solves the
-unperturbed equation `∂_{s'} v + J' ∂_t v = 0` there, for the structure `J' = (dφ_t)⁻¹ J dφ_t`
-carried back along the differential of the flow. -/
+/-- *Untwisting Floer's equation.* For a map $`v : \mathbb{R} \times \mathbb{R} \to M`
+differentiable at {lean}`z` and $`w(s', t) = \varphi_t (v(s', t))` as in
+{name}`TauCeti.SmoothTwoForm.perturbedMFDeriv_timeDependentFlowOf`, $`w` solves Floer's equation
+$`\partial_{s'} w + J (\partial_t w - X_{H t}(w)) = 0` at {lean}`z` exactly when {lean}`v` solves
+the unperturbed equation $`\partial_{s'} v + J' \partial_t v = 0` there, for the structure
+$`J' = (d\varphi_t)^{-1} J \, d\varphi_t` carried back along the differential of the flow. -/
 theorem isComplexLinearMap_perturbedMFDeriv_timeDependentFlowOf_iff (s : ℝ) {v : ℝ × ℝ → M}
     {z : ℝ × ℝ} (hv : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I v z)
     (J : AlmostComplexStructure (TangentSpace I
@@ -125,10 +135,10 @@ theorem isComplexLinearMap_perturbedMFDeriv_timeDependentFlowOf_iff (s : ℝ) {v
     (timeDependentFlowMFDerivEquiv_apply hc le_rfl hX s z.2 (v z) _).symm
 
 omit [FiniteDimensional ℝ E] in
-/-- **The seam condition.** If `H` is `1`-periodic in time, the map `w(s', t) = φ_t (v(s', t))`,
-with `φ_t = φ_{s, t}`, is `1`-periodic in `t` exactly when `v` satisfies the seam condition
-`v(s', t + 1) = ψ⁻¹ (v(s', t))` for the return map `ψ = φ_{s, s + 1}`, whose inverse is the flow
-`φ_{s + 1, s}`. -/
+/-- *The seam condition.* If {lean}`H` is $`1`-periodic in time, the map
+$`w(s', t) = \varphi_t (v(s', t))`, with $`\varphi_t = \varphi_{s, t}`, is $`1`-periodic in $`t`
+exactly when {lean}`v` satisfies the seam condition $`v(s', t + 1) = \psi^{-1} (v(s', t))` for the
+return map $`\psi = \varphi_{s, s + 1}`, whose inverse is the flow $`\varphi_{s + 1, s}`. -/
 theorem forall_timeDependentFlowOf_add_one_eq_iff (hP : Periodic H 1) (s : ℝ)
     (v : ℝ × ℝ → M) :
     (∀ z : ℝ × ℝ, timeDependentFlowOf (fun t ↦ σ.hamiltonianVectorField (H t)) s (z.2 + 1)
@@ -150,9 +160,12 @@ variable [I.Boundaryless] (hσ : σ.IsSymplectic) (hH : ∀ t, ContMDiff I 𝓘(
     (fun p : ℝ × M ↦ (⟨p.2, σ.hamiltonianVectorField (H p.1) p.2⟩ : TangentBundle I M)))
 include hσ hH hc hX
 
-/-- **Energy of an untwisted cylinder.** For a symplectic form `σ` and `w(s', t) = φ_t (v(s', t))`
-as in `TauCeti.SmoothTwoForm.perturbedMFDeriv_timeDependentFlowOf`, the Floer energy density of
-`w` for the perturbation `K = H_t dt` is the symplectic area density `σ(∂_{s'} v, ∂_t v)` of `v`. -/
+/-- *Energy of an untwisted cylinder.* For a symplectic form {lean}`σ` and
+$`w(s', t) = \varphi_t (v(s', t))` as in
+{name}`TauCeti.SmoothTwoForm.perturbedMFDeriv_timeDependentFlowOf`, the Floer energy density of $`w`
+for the perturbation $`K = H_t dt` is the symplectic area density
+$`\sigma(\partial_{s'} v, \partial_t v)` of {lean}`v`.
+-/
 theorem floerEnergyDensity_timeDependentFlowOf (s : ℝ) {v : ℝ × ℝ → M} {z : ℝ × ℝ}
     (hv : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I v z) :
     σ.floerEnergyDensity (fun _ _ ↦ 0) (fun w ↦ H w.2)

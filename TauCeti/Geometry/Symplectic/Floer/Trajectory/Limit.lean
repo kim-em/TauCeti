@@ -10,61 +10,65 @@ public import TauCeti.Geometry.Symplectic.Floer.Compactness.Limit
 import TauCeti.Geometry.Symplectic.Floer.CylindricalEnd
 import TauCeti.MeasureTheory.Integral.Lebesgue.Strip
 import TauCeti.MeasureTheory.Integral.Bochner.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of Floer trajectories are Floer trajectories
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, `H` a `C²` Hamiltonian and `J_t(x)` a
-`C¹` family of almost complex structures, both `1`-periodic in time. Let `u_k` be smooth Floer
-trajectories, solutions of `∂_s u + J_t(u) (∂_t u - X_{H_t}(u)) = 0` with `1`-periodic loops, whose
-derivatives are bounded on compact sets uniformly in `k`. When a breaking sequence of
-trajectories converges, its translates converge locally uniformly to the *levels* of the broken
-limit (`TauCeti.Geometry.Symplectic.Floer.Trajectory.Breaking`,
-`TauCeti.Geometry.Symplectic.Floer.Trajectory.BrokenLimit`). There the trajectories need only be
-`C²` or `C³`, and the levels are only continuous limits. This file shows that a locally uniform
-limit `g` of *smooth* Floer trajectories as above is again a Floer trajectory, and computes its
-energy; so it applies to the levels of a breaking sequence of smooth trajectories.
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space, $`H` a $`C^2` Hamiltonian and
+$`J_t(x)` a $`C^1` family of almost complex structures, both $`1`-periodic in time. Let $`u_k` be
+smooth Floer trajectories, solutions of $`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0`
+with $`1`-periodic loops, whose derivatives are bounded on compact sets uniformly in $`k`. When a
+breaking sequence of trajectories converges, its translates converge locally uniformly to the
+_levels_ of the broken limit
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Breaking`,
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Trajectory.BrokenLimit`). There the trajectories
+need only be $`C^2` or $`C^3`, and the levels are only continuous limits. This file shows that a
+locally uniform limit $`g` of _smooth_ Floer trajectories as above is again a Floer trajectory, and
+computes its energy; so it applies to the levels of a breaking sequence of smooth trajectories.
 
-* **Regularity.** By periodicity the Floer equation of a trajectory on the fundamental strip
-  `ℝ × [0, 1]` holds on the whole plane
-  (`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_of_periodic`), and the convergence
-  of the derivatives of Floer solutions
-  (`TauCeti.SymplecticForm.tendstoLocallyUniformlyOn_fderiv_of_floer`) shows that `g` is
-  `C¹`, that `du_k → dg` locally uniformly, and that `g` solves the Floer equation
-  (`TauCeti.SymplecticForm.tendstoLocallyUniformly_fderiv_of_floer_of_periodic`).
-* **Energy of windows.** The loops of the `u_k` converge in `C¹` to those of `g`, so their actions
-  converge (`TauCeti.SymplecticForm.tendsto_hamiltonianAction` and
-  `TauCeti.SymplecticForm.tendsto_hamiltonianAction_slice_of_tendstoLocallyUniformly`), and the
-  energy densities converge uniformly on compact windows. Passing to the limit in the energy
-  identity of the `u_k` gives the energy identity
-  `∫_{[a, b] × [0, 1]} E(g) = A_H(g(b, ·)) - A_H(g(a, ·))` for `g`, although `g` is only known to
-  be `C¹`
-  (`TauCeti.SymplecticForm.integral_floerEnergyDensity_eq_hamiltonianAction_sub_of_tendsto`).
-* **Energy of a level.** If the `u_k` are moreover `L`-Lipschitz, then `g` has closed loops and
-  `‖dg‖ ≤ L`
-  (`contDiff_and_floer_and_periodic_and_norm_fderiv_le_of_tendstoLocallyUniformly`), and if the
-  loops of `g` converge uniformly to closed `C¹` loops `x₀` as `s → -∞` and `x₁` as `s → ∞`, such
-  as the orbits at which consecutive levels of a broken limit meet, then the actions of the loops
-  of `g` converge to `A_H(x₀)` and `A_H(x₁)`
-  (`TauCeti.SymplecticForm.tendsto_hamiltonianAction_slice_of_tendstoUniformly`, from
-  `TauCeti.SymplecticForm.tendsto_hamiltonianAction_sub_hamiltonianAction`). If moreover `J` is
-  tamed by `ω` along `g`, so that the energy density of `g` is nonnegative, then the energy of `g`
-  is `A_H(x₁) - A_H(x₀)`
-  (`setLIntegral_floerEnergyDensity_eq_ofReal_hamiltonianAction_sub_of_tendstoUniformly`).
+* *Regularity.* By periodicity the Floer equation of a trajectory on the fundamental strip
+  $`\mathbb{R} \times [0, 1]` holds on the whole plane
+  ({name}`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_of_periodic`), and the
+  convergence of the derivatives of Floer solutions
+  ({name}`TauCeti.SymplecticForm.tendstoLocallyUniformlyOn_fderiv_of_floer`) shows that $`g` is
+  $`C^1`, that $`du_k \to dg` locally uniformly, and that $`g` solves the Floer equation
+  ({forward}`TauCeti.SymplecticForm.tendstoLocallyUniformly_fderiv_of_floer_of_periodic`).
+* *Energy of windows.* The loops of the $`u_k` converge in $`C^1` to those of $`g`, so their actions
+  converge ({name}`TauCeti.SymplecticForm.tendsto_hamiltonianAction` and
+  {name}`TauCeti.SymplecticForm.tendsto_hamiltonianAction_slice_of_tendstoLocallyUniformly`), and
+  the energy densities converge uniformly on compact windows. Passing to the limit in the energy
+  identity of the $`u_k` gives the energy identity
+  $`\int_{[a, b] \times [0, 1]} E(g) = A_H(g(b, \cdot)) - A_H(g(a, \cdot))` for $`g`, although $`g`
+  is only known to be $`C^1`
+  ({forward}`TauCeti.SymplecticForm.integral_floerEnergyDensity_eq_hamiltonianAction_sub_of_tendsto`).
+* *Energy of a level.* If the $`u_k` are moreover $`L`-Lipschitz, then $`g` has closed loops and
+  $`\|dg\| \le L`
+  ({forward (full := TauCeti.SymplecticForm.contDiff_and_floer_and_periodic_and_norm_fderiv_le_of_tendstoLocallyUniformly)}`contDiff_and_floer_and_periodic_and_norm_fderiv_le_of_tendstoLocallyUniformly`),
+  and if the loops of $`g` converge uniformly to closed $`C^1` loops $`x_0` as $`s \to -\infty` and
+  $`x_1` as $`s \to \infty`, such as the orbits at which consecutive levels of a broken limit meet,
+  then the actions of the loops of $`g` converge to $`A_H(x_0)` and $`A_H(x_1)`
+  ({name}`TauCeti.SymplecticForm.tendsto_hamiltonianAction_slice_of_tendstoUniformly`, from
+  {name}`TauCeti.SymplecticForm.tendsto_hamiltonianAction_sub_hamiltonianAction`). If moreover $`J`
+  is tamed by $`\omega` along $`g`, so that the energy density of $`g` is nonnegative, then the
+  energy of $`g` is $`A_H(x_1) - A_H(x_0)`
+  ({forward (full := TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_eq_ofReal_hamiltonianAction_sub_of_tendstoUniformly)}`setLIntegral_floerEnergyDensity_eq_ofReal_hamiltonianAction_sub_of_tendstoUniformly`).
 
 The results here do not sum the energies of the levels of a broken limit. Showing that no energy
 is lost along the necks, i.e. that these energies add up to the energy of each trajectory, would
-in addition need taming of `J` along every level, `C¹` neck orbits, uniform end convergence of
-the first and last levels, the energy identity for the `u_k` themselves, and consecutive levels
+in addition need taming of $`J` along every level, $`C^1` neck orbits, uniform end convergence of
+the first and last levels, the energy identity for the $`u_k` themselves, and consecutive levels
 meeting at an orbit rather than being translates of each other; this is not formalized here.
 
 ## References
 
-* A. Floer, *Morse theory for Lagrangian intersections*, J. Differential Geom. **28** (1988),
+* A. Floer, _Morse theory for Lagrangian intersections_, J. Differential Geom. *28* (1988),
   513–547, on the convergence of sequences of trajectories to broken trajectories.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking.
-* M. Audin and M. Damian, *Morse theory and Floer homology*, Springer Universitext (2014),
+* M. Audin and M. Damian, _Morse theory and Floer homology_, Springer Universitext (2014),
   Chapter 9, on the compactness of spaces of Floer trajectories.
 -/
 
@@ -79,13 +83,14 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {ω : SymplecticForm V} {H : ℝ → V → ℝ} {J : ℝ → V → AlmostComplexStructure V}
   {W : Set (ℝ × V)} {u : ℕ → ℝ × ℝ → V} {g : ℝ × ℝ → V}
 
-/-- **Limits of Floer trajectories are Floer trajectories.** Let `H` be a `C²` Hamiltonian and
-`J_t(x)` a family of almost complex structures, `C¹` on an open set `W ⊆ ℝ × V`, both `1`-periodic
-in time. Let `u_k` be smooth solutions of the Floer equation
-`∂_s u + J_t(u) (∂_t u - X_{H_t}(u)) = 0` on the strip `ℝ × [0, 1]` with `1`-periodic loops, whose
-derivatives are bounded on each compact set uniformly in `k`, and which converge pointwise to a map
-`g` with `(t, g(s, t)) ∈ W`. Then `g` is `C¹`, the derivatives of the `u_k` converge locally
-uniformly to that of `g`, and `g` solves the Floer equation at every point. -/
+/-- *Limits of Floer trajectories are Floer trajectories.* Let {lean}`H` be a $`C^2` Hamiltonian and
+$`J_t(x)` a family of almost complex structures, $`C^1` on an open set
+$`W \subseteq \mathbb{R} \times V`, both $`1`-periodic in time. Let $`u_k` be smooth solutions of
+the Floer equation $`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0` on the strip
+$`\mathbb{R} \times [0, 1]` with $`1`-periodic loops, whose derivatives are bounded on each compact
+set uniformly in $`k`, and which converge pointwise to a map {lean}`g` with $`(t, g(s, t)) \in W`.
+Then {lean}`g` is $`C^1`, the derivatives of the $`u_k` converge locally uniformly to that of
+{lean}`g`, and {lean}`g` solves the Floer equation at every point. -/
 theorem tendstoLocallyUniformly_fderiv_of_floer_of_periodic (hH : ContDiff ℝ 2 (uncurry H))
     (hHper : Periodic H 1) (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 1 (fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap) W)
@@ -111,10 +116,11 @@ theorem tendstoLocallyUniformly_fderiv_of_floer_of_periodic (hH : ContDiff ℝ 2
     (fun C hC _ ↦ hbd C hC) fun z _ ↦ hlim z
   exact ⟨contDiffOn_univ.1 hg, tendstoLocallyUniformlyOn_univ.1 hconv, fun z ↦ heq z (mem_univ z)⟩
 
-/-- **Limits of Lipschitz Floer trajectories.** In the situation of
-`TauCeti.SymplecticForm.tendstoLocallyUniformly_fderiv_of_floer_of_periodic`, let the `u_k` be
-`L`-Lipschitz and converge to `g` locally uniformly. Then `g` is a `C¹` solution of the Floer
-equation with closed loops, `g(s, 1) = g(s, 0)`, and its derivative is bounded by `L`. -/
+/-- *Limits of Lipschitz Floer trajectories.* In the situation of
+{name}`TauCeti.SymplecticForm.tendstoLocallyUniformly_fderiv_of_floer_of_periodic`, let the $`u_k`
+be {lean}`L`-Lipschitz and converge to {lean}`g` locally uniformly. Then {lean}`g` is a $`C^1`
+solution of the Floer equation with closed loops, $`g(s, 1) = g(s, 0)`, and its derivative is
+bounded by {lean}`L`. -/
 theorem contDiff_and_floer_and_periodic_and_norm_fderiv_le_of_tendstoLocallyUniformly
     (hH : ContDiff ℝ 2 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 1 (fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap) W)
@@ -139,11 +145,11 @@ theorem contDiff_and_floer_and_periodic_and_norm_fderiv_le_of_tendstoLocallyUnif
   exact le_of_tendsto (hdlim.tendstoLocallyUniformlyOn.tendsto_at (mem_univ z)).norm
     (.of_forall fun k ↦ norm_fderiv_le_of_lipschitz ℝ (hL k))
 
-/-- **The energy identity for limits of Floer trajectories.** In the situation of
-`TauCeti.SymplecticForm.tendstoLocallyUniformly_fderiv_of_floer_of_periodic`, suppose that the
-`u_k` converge to `g` locally uniformly. Then for `a ≤ b` the Floer energy of the `C¹` limit `g`
-over the rectangle `[a, b] × [0, 1]` is the change `A_H(g(b, ·)) - A_H(g(a, ·))` of the action of
-its loops. -/
+/-- *The energy identity for limits of Floer trajectories.* In the situation of
+{name}`TauCeti.SymplecticForm.tendstoLocallyUniformly_fderiv_of_floer_of_periodic`, suppose that the
+$`u_k` converge to {lean}`g` locally uniformly. Then for $`a \le b` the Floer energy of the $`C^1`
+limit {lean}`g` over the rectangle $`[a, b] \times [0, 1]` is the change
+$`A_H(g(b, \cdot)) - A_H(g(a, \cdot))` of the action of its loops. -/
 theorem integral_floerEnergyDensity_eq_hamiltonianAction_sub_of_tendsto
     (hH : ContDiff ℝ 2 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 1 (fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap) W)
@@ -186,12 +192,13 @@ theorem integral_floerEnergyDensity_eq_hamiltonianAction_sub_of_tendsto
   exact (ω.integral_floerEnergyDensity_eq_hamiltonianAction_sub hH1 isOpen_univ
     (hu1 k).contDiffOn hab (subset_univ _) fun s _ ↦ by simpa using hper k s 0).symm
 
-/-- **The energy of a limit of Floer trajectories.** In the situation of
-`TauCeti.SymplecticForm.integral_floerEnergyDensity_eq_hamiltonianAction_sub_of_tendsto`, let the
-`u_k` be `L`-Lipschitz and let `J` be tamed by `ω` along the limit `g`. If the loops `g(s, ·)`
-converge uniformly to closed `C¹` loops `x₀` as `s → -∞` and `x₁` as `s → ∞`, such as the orbits
-at which a level of a broken limit begins and ends, then the Floer energy of `g` over the strip
-`ℝ × [0, 1]` is `A_H(x₁) - A_H(x₀)`. -/
+/-- *The energy of a limit of Floer trajectories.* In the situation of
+{name}`TauCeti.SymplecticForm.integral_floerEnergyDensity_eq_hamiltonianAction_sub_of_tendsto`, let
+the $`u_k` be {lean}`L`-Lipschitz and let {lean}`J` be tamed by {lean}`ω` along the limit {lean}`g`.
+If the loops $`g(s, \cdot)` converge uniformly to closed $`C^1` loops {lean}`x₀` as $`s \to -\infty`
+and {lean}`x₁` as $`s \to \infty`, such as the orbits at which a level of a broken limit begins and
+ends, then the Floer energy of {lean}`g` over the strip $`\mathbb{R} \times [0, 1]` is
+$`A_H(x_1) - A_H(x_0)`. -/
 theorem setLIntegral_floerEnergyDensity_eq_ofReal_hamiltonianAction_sub_of_tendstoUniformly
     (hH : ContDiff ℝ 2 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 1 (fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap) W)

@@ -11,145 +11,159 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Action.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.Fract
 import TauCeti.Geometry.Manifold.Instances.Icc.CollaredSmoothTransition
 import TauCeti.Topology.PathSpace.CollaredTrans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of reference cylinders on the covers of seamed paths
 
-Let `ψ` be a homeomorphism of a manifold `M` and `γ₀` a `ψ`-seamed path, `γ₀ 1 = ψ (γ₀ 0)`
-(`TauCeti.SeamedPath`). In the Floer theory of a symplectomorphism the generators are lifted to the
-covers of the path component `C` of `γ₀` built from homotopy classes of paths from `γ₀`: the
-torus-class cover (`TauCeti.Floer.TorusClassCover`) and the reference-cylinder cover of a pair of
-transgressions (`TauCeti.Floer.ReferenceCylinderCover`). The action of a seamed path `γ` is measured
-against a cylinder from `γ` to `γ₀`. This file shows that the action is a function on these covers
-with the expected recapping law.
+Let $`\psi` be a homeomorphism of a manifold $`M` and $`\gamma_0` a $`\psi`-seamed path,
+$`\gamma_0 1 = \psi (\gamma_0 0)` ({name}`TauCeti.SeamedPath`). In the Floer theory of a
+symplectomorphism the generators are lifted to the covers of the path component $`C` of $`\gamma_0`
+built from homotopy classes of paths from $`\gamma_0`: the torus-class cover
+({name}`TauCeti.Floer.TorusClassCover`) and the reference-cylinder cover of a pair of transgressions
+({name}`TauCeti.Floer.ReferenceCylinderCover`). The action of a seamed path $`\gamma` is measured
+against a cylinder from $`\gamma` to $`\gamma_0`. This file shows that the action is a function on
+these covers with the expected recapping law.
 
-A **smooth reference cylinder** from `γ` to `γ₀` (`TauCeti.Floer.IsSmoothReferenceCylinder`) is a
-smooth map `u : ℝ × ℝ → M` running along `γ` at `s = 0` and along `γ₀` at `s = 1`, with
-`u (s, t + 1) = ψ (u (s, t))` for all `s` and `t`. The seam relation on all of `ℝ × ℝ`, not only at
-`t = 1`, is what makes the torus swept out by two such cylinders smooth in the mapping torus. The
-paths `u (s, ·)` form a path of seamed paths from `γ` to `γ₀`
-(`TauCeti.Floer.IsSmoothReferenceCylinder.seamedPath`). Run backwards, it is a path in `C` from
-`γ₀` to `γ`, whose class is a point of each cover over `γ`
-(`TauCeti.Floer.IsSmoothReferenceCylinder.toTorusClassCover`,
-`TauCeti.Floer.IsSmoothReferenceCylinder.toReferenceCylinderCover`).
+A *smooth reference cylinder* from $`\gamma` to $`\gamma_0`
+({forward}`TauCeti.Floer.IsSmoothReferenceCylinder`) is a smooth map
+$`u : \mathbb{R} \times \mathbb{R} \to M` running along $`\gamma` at $`s = 0` and along $`\gamma_0`
+at $`s = 1`, with $`u (s, t + 1) = \psi (u (s, t))` for all $`s` and $`t`. The seam relation on all
+of $`\mathbb{R} \times \mathbb{R}`, not only at $`t = 1`, is what makes the torus swept out by two
+such cylinders smooth in the mapping torus. The paths $`u (s, \cdot)` form a path of seamed paths
+from $`\gamma` to $`\gamma_0` ({forward}`TauCeti.Floer.IsSmoothReferenceCylinder.seamedPath`). Run
+backwards, it is a path in $`C` from $`\gamma_0` to $`\gamma`, whose class is a point of each cover
+over $`\gamma` ({forward}`TauCeti.Floer.IsSmoothReferenceCylinder.toTorusClassCover`,
+{forward}`TauCeti.Floer.IsSmoothReferenceCylinder.toReferenceCylinderCover`).
 
-Reference cylinders glue: a reference cylinder `u` from `γ` to `γ'` followed by a reference
-cylinder `w` from `γ'` to `γ₀` is a reference cylinder from `γ` to `γ₀`
-(`TauCeti.Floer.IsSmoothReferenceCylinder.rectangleTrans`), whose point is that of `w` continued
-backwards along the path of seamed paths of `u`
-(`TauCeti.Floer.IsSmoothReferenceCylinder.toUniversalCover_rectangleTrans`). The restriction of a
-smooth seamed strip to `[s₀, s₁] × ℝ`, rescaled, is a reference cylinder between its edges
-(`TauCeti.Floer.isSmoothReferenceCylinder_comp_prodMap_affine`); this is how a Floer cylinder
-transports points of the covers from its output end to its input end.
+Reference cylinders glue: a reference cylinder $`u` from $`\gamma` to $`\gamma'` followed by a
+reference cylinder $`w` from $`\gamma'` to $`\gamma_0` is a reference cylinder from $`\gamma` to
+$`\gamma_0` ({forward}`TauCeti.Floer.IsSmoothReferenceCylinder.rectangleTrans`), whose point is that
+of $`w` continued backwards along the path of seamed paths of $`u`
+({forward}`TauCeti.Floer.IsSmoothReferenceCylinder.toUniversalCover_rectangleTrans`). The
+restriction of a smooth seamed strip to $`[s_0, s_1] \times \mathbb{R}`, rescaled, is a reference
+cylinder between its edges ({forward}`TauCeti.Floer.isSmoothReferenceCylinder_comp_prodMap_affine`);
+this is how a Floer cylinder transports points of the covers from its output end to its input end.
 
-Two reference cylinders `u` and `u'` from `γ` to `γ₀` give points related by the loop of seamed
-paths that runs backwards through `u` and forwards through `u'`
-(`TauCeti.Floer.IsSmoothReferenceCylinder.toUniversalCover_eq_smul`), so the difference of their
-points in the fibre is the class of the torus this loop sweeps out
-(`TauCeti.Floer.IsSmoothReferenceCylinder.toTorusClassCover_vsub_toTorusClassCover`). Glued with
-a smooth reparametrization that rests at the seams (`TauCeti.rectangleTrans`), this loop is traced
-by a smooth map, periodic in `s`, with the seam relation in `t`. Its area transgression, the period
-of the vertical two-form induced by a closed `φ`-invariant two-form `σ`, for `ψ = φ⁻¹`, is
-therefore the area it sweeps out
-(`TauCeti.SmoothMappingTorus.areaTransgression_torusClassHom`):
+Two reference cylinders $`u` and $`u'` from $`\gamma` to $`\gamma_0` give points related by the loop
+of seamed paths that runs backwards through $`u` and forwards through $`u'`
+({forward}`TauCeti.Floer.IsSmoothReferenceCylinder.toUniversalCover_eq_smul`), so the difference of
+their points in the fibre is the class of the torus this loop sweeps out
+({forward}`TauCeti.Floer.IsSmoothReferenceCylinder.toTorusClassCover_vsub_toTorusClassCover`). Glued
+with a smooth reparametrization that rests at the seams ({name}`TauCeti.rectangleTrans`), this loop
+is traced by a smooth map, periodic in $`s`, with the seam relation in $`t`. Its area transgression,
+the period of the vertical two-form induced by a closed $`\varphi`-invariant two-form $`\sigma`, for
+$`\psi = \varphi^{-1}`, is therefore the area it sweeps out
+({name}`TauCeti.SmoothMappingTorus.areaTransgression_torusClassHom`):
 
-`I_ω([u'] -ᵥ [u]) = ∫_u σ - ∫_{u'} σ`
+$`I_{\omega}([u'] -_{v} [u]) = \int_u \sigma - \int_{u'} \sigma`
 
-(`IsSmoothReferenceCylinder.areaTransgression_toTorusClassCover_vsub_toTorusClassCover`). The two
-cylinders start along the same path, so the Hamiltonian terms of their actions
-`A_H(γ, u) = ∫_u σ - ∫₀¹ H(t, γ(t)) dt` (`TauCeti.cylinderAction`) agree, and
+({forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.areaTransgression_toTorusClassCover_vsub_toTorusClassCover)}`IsSmoothReferenceCylinder.areaTransgression_toTorusClassCover_vsub_toTorusClassCover`).
+The two cylinders start along the same path, so the Hamiltonian terms of their actions
+$`A_H(\gamma, u) = \int_u \sigma - \int_0^1 H(t, \gamma(t))\, dt` ({name}`TauCeti.cylinderAction`)
+agree, and
 
-`A_H(γ, u') - A_H(γ, u) = -I_ω([u'] -ᵥ [u])`
+$`A_H(\gamma, u') - A_H(\gamma, u) = -I_{\omega}([u'] -_{v} [u])`
 
-(`IsSmoothReferenceCylinder.cylinderAction_sub_cylinderAction_eq_neg_areaTransgression`). On the
-reference-cylinder cover of the area transgression `I_ω` and any `I_c`, the difference of the two
-points is a class `g` of the period group `Γ ⊆ ℝ × ℤ`, and the actions differ by `-g.1`
-(`TauCeti.Floer.IsSmoothReferenceCylinder.cylinderAction_sub_cylinderAction_eq_neg_fst`).
+({forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.cylinderAction_sub_cylinderAction_eq_neg_areaTransgression)}`IsSmoothReferenceCylinder.cylinderAction_sub_cylinderAction_eq_neg_areaTransgression`).
+On the reference-cylinder cover of the area transgression $`I_{\omega}` and any $`I_c`, the
+difference of the two points is a class $`g` of the period group
+$`\Gamma \subseteq \mathbb{R} \times \mathbb{Z}`, and the actions differ by $`-g_1`, minus the real
+component of $`g`
+({forward}`TauCeti.Floer.IsSmoothReferenceCylinder.cylinderAction_sub_cylinderAction_eq_neg_fst`).
 
-Consequently, once `γ` has one smooth reference cylinder `u₀`, the action descends to a function on
-the fibre over `γ` of each cover (`TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverAction`,
-`TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverAction`): it is `A_H(γ, u)` at the
-point of every smooth reference cylinder `u`, it does not depend on `u₀`, and it obeys the
-recapping law
+Consequently, once $`\gamma` has one smooth reference cylinder $`u_0`, the action descends to a
+function on the fibre over $`\gamma` of each cover
+({forward}`TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverAction`,
+{forward}`TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverAction`): it is
+$`A_H(\gamma, u)` at the point of every smooth reference cylinder $`u`, it does not depend on
+$`u_0`, and it obeys the recapping law
 
-`A(g +ᵥ e) = A(e) - I_ω(g)`,
+$`A(g +_{v} e) = A(e) - I_{\omega}(g)`,
 
-that is, it is an equivariant potential for the Novikov valuation `ν = -I_ω` of the period group.
-That every point of a fibre is the point of a smooth reference cylinder is shown in
-`TauCeti/Geometry/Symplectic/Floer/Seamed/Smoothing.lean`
-(`TauCeti.Floer.IsSmoothReferenceCylinder.exists_toTorusClassCover_eq`,
-`TauCeti.Floer.IsSmoothReferenceCylinder.exists_toReferenceCylinderCover_eq`).
+that is, it is an equivariant potential for the Novikov valuation $`\nu = -I_{\omega}` of the period
+group. That every point of a fibre is the point of a smooth reference cylinder is shown in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Seamed.Smoothing`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Seamed.Smoothing")}`TauCeti.Floer.IsSmoothReferenceCylinder.exists_toTorusClassCover_eq`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Seamed.Smoothing")}`TauCeti.Floer.IsSmoothReferenceCylinder.exists_toReferenceCylinderCover_eq`).
 
-For a symplectic vector field `X_t` that need not be Hamiltonian, the Hamiltonian term gives way to
-a flux term. Let `θ_t` be a family of closed one-forms, jointly `C¹` in the time and the point, such
-as the forms `θ_(X,t) = ι_(X_t) σ`. The action of `γ` measured against `u` is then
+For a symplectic vector field $`X_t` that need not be Hamiltonian, the Hamiltonian term gives way to
+a flux term. Let $`\theta_t` be a family of closed one-forms, jointly $`C^1` in the time and the
+point, such as the forms $`\theta_{X,t} = \iota_{X_t} \sigma`. The action of $`\gamma` measured
+against $`u` is then
 
-`A_X(γ, u) = ∫_u σ + ∫₀¹ ∫₀¹ θ_t(∂_s u(s, t)) ds dt`
+$`A_X(\gamma, u) = \int_u \sigma + \int_0^1 \int_0^1 \theta_t(\partial_s u(s, t))\, ds\, dt`
 
-(`TauCeti.cylinderFluxAction`), the integral along the path of seamed paths `u (s, ·)` of the
-closed action one-form `γ ↦ -∫₀¹ σ(∂_t γ, ·) dt + ∫₀¹ θ_t(·) dt`. At each time `t`, the glued
-torus runs backwards along `s ↦ u (s, t)` and then forwards along `s ↦ u' (s, t)`, so the line
-integral of `θ_t` along it is the one along `s ↦ u' (s, t)` minus the one along `s ↦ u (s, t)`
-(`TauCeti.pathIntegral_rectangleTrans_comp_prodMap_one_sub`).
-So the period character of the torus for the time average `θ_X = ∫₀¹ θ_t dt`, the swept integral of
-the action one-form (`TauCeti.SmoothMappingTorus.periodCharacter_parametricIntegral_torusClassHom`),
-is the difference of the actions:
+({name}`TauCeti.cylinderFluxAction`), the integral along the path of seamed paths $`u (s, \cdot)` of
+the closed action one-form
+$`\gamma \mapsto -\int_0^1 \sigma(\partial_t \gamma, \cdot)\, dt + \int_0^1 \theta_t(\cdot)\, dt`.
+At each time $`t`, the glued torus runs backwards along $`s \mapsto u (s, t)` and then forwards
+along $`s \mapsto u' (s, t)`, so the line integral of $`\theta_t` along it is the one along
+$`s \mapsto u' (s, t)` minus the one along $`s \mapsto u (s, t)`
+({name}`TauCeti.pathIntegral_rectangleTrans_comp_prodMap_one_sub`). So the period character of the
+torus for the time average $`\theta_X = \int_0^1 \theta_t\, dt`, the swept integral of the action
+one-form ({name}`TauCeti.SmoothMappingTorus.periodCharacter_parametricIntegral_torusClassHom`), is
+the difference of the actions:
 
-`P_X([u'] -ᵥ [u]) = A_X(γ, u') - A_X(γ, u)`
+$`P_X([u'] -_{v} [u]) = A_X(\gamma, u') - A_X(\gamma, u)`
 
-(`IsSmoothReferenceCylinder.cylinderFluxAction_sub_cylinderFluxAction_eq_periodCharacter`). The
-action with a flux term therefore descends to a function on the fibre over `γ` of the torus-class
-cover (`TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverFluxAction`), which is `A_X(γ, u)`
-at the point of every smooth reference cylinder `u`, does not depend on the cylinder used to define
-it, and obeys the deck law
+({forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.cylinderFluxAction_sub_cylinderFluxAction_eq_periodCharacter)}`IsSmoothReferenceCylinder.cylinderFluxAction_sub_cylinderFluxAction_eq_periodCharacter`).
+The action with a flux term therefore descends to a function on the fibre over $`\gamma` of the
+torus-class cover ({forward}`TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverFluxAction`),
+which is $`A_X(\gamma, u)` at the point of every smooth reference cylinder $`u`, does not depend on
+the cylinder used to define it, and obeys the deck law
 
-`A_X(g +ᵥ e) = A_X(e) + P_X(g)`
+$`A_X(g +_{v} e) = A_X(e) + P_X(g)`
 
-(`TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverFluxAction_vadd`). For `θ_t = 0` the action
-with a flux term is the action `A_0(γ, u) = ∫_u σ` and the period character is `-I_ω`
-(`TauCeti.SmoothMappingTorus.periodCharacter_zero`), so the deck law is the recapping law above.
+({forward}`TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverFluxAction_vadd`). For
+$`\theta_t = 0` the action with a flux term is the action $`A_0(\gamma, u) = \int_u \sigma` and the
+period character is $`-I_{\omega}` ({name}`TauCeti.SmoothMappingTorus.periodCharacter_zero`), so the
+deck law is the recapping law above.
 
 ## Main definitions
 
-* `TauCeti.Floer.IsSmoothReferenceCylinder`: smooth reference cylinders from `γ` to `γ₀`.
-* `TauCeti.Floer.IsSmoothReferenceCylinder.seamedPath`: the path of seamed paths of a reference
-  cylinder.
-* `TauCeti.Floer.IsSmoothReferenceCylinder.toTorusClassCover`,
-  `TauCeti.Floer.IsSmoothReferenceCylinder.toReferenceCylinderCover`: the points of the covers of
-  a reference cylinder.
-* `TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverAction`,
-  `TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverAction`: the action on a fibre of
-  each cover.
-* `TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverFluxAction`: the action with a flux
-  term on a fibre of the torus-class cover.
+* {forward}`TauCeti.Floer.IsSmoothReferenceCylinder`: smooth reference cylinders from $`\gamma` to
+  $`\gamma_0`.
+* {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.seamedPath`: the path of seamed paths of a
+  reference cylinder.
+* {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.toTorusClassCover`,
+  {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.toReferenceCylinderCover`: the points of the
+  covers of a reference cylinder.
+* {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverAction`,
+  {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverAction`: the action on a
+  fibre of each cover.
+* {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverFluxAction`: the action with a
+  flux term on a fibre of the torus-class cover.
 
 ## Main results
 
-* `TauCeti.Floer.isSmoothReferenceCylinder_comp_prodMap_affine`,
-  `TauCeti.Floer.IsSmoothReferenceCylinder.rectangleTrans`: rescaled seamed strips and glued
-  reference cylinders are reference cylinders.
-* `TauCeti.Floer.IsSmoothReferenceCylinder.toUniversalCover_rectangleTrans`: the point of two glued
-  reference cylinders is the point of the second continued along the first.
-* `TauCeti.Floer.IsSmoothReferenceCylinder.toTorusClassCover_vsub_toTorusClassCover`: the points
-  of two reference cylinders differ by the torus class of the loop they bound.
-* `IsSmoothReferenceCylinder.areaTransgression_toTorusClassCover_vsub_toTorusClassCover`: the area
-  transgression of that difference is the difference of the areas of the two cylinders.
-* `IsSmoothReferenceCylinder.cylinderAction_sub_cylinderAction_eq_neg_areaTransgression`,
-  `TauCeti.Floer.IsSmoothReferenceCylinder.cylinderAction_sub_cylinderAction_eq_neg_fst`: the
-  recapping law of the action of reference cylinders on both covers.
-* `TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverAction_vadd`,
-  `TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverAction_vadd`: the recapping law of
-  the action on a fibre.
-* `TauCeti.Floer.IsSmoothReferenceCylinder.periodCharacter_seamedTorusClassHom`,
-  `IsSmoothReferenceCylinder.cylinderFluxAction_sub_cylinderFluxAction_eq_periodCharacter`: the
-  period character of the loop bounded by two reference cylinders is the difference of their
+* {forward}`TauCeti.Floer.isSmoothReferenceCylinder_comp_prodMap_affine`,
+  {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.rectangleTrans`: rescaled seamed strips and
+  glued reference cylinders are reference cylinders.
+* {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.toUniversalCover_rectangleTrans`: the point of
+  two glued reference cylinders is the point of the second continued along the first.
+* {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.toTorusClassCover_vsub_toTorusClassCover`: the
+  points of two reference cylinders differ by the torus class of the loop they bound.
+* {forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.areaTransgression_toTorusClassCover_vsub_toTorusClassCover)}`IsSmoothReferenceCylinder.areaTransgression_toTorusClassCover_vsub_toTorusClassCover`:
+  the area transgression of that difference is the difference of the areas of the two cylinders.
+* {forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.cylinderAction_sub_cylinderAction_eq_neg_areaTransgression)}`IsSmoothReferenceCylinder.cylinderAction_sub_cylinderAction_eq_neg_areaTransgression`,
+  {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.cylinderAction_sub_cylinderAction_eq_neg_fst`:
+  the recapping law of the action of reference cylinders on both covers.
+* {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverAction_vadd`,
+  {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverAction_vadd`: the
+  recapping law of the action on a fibre.
+* {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.periodCharacter_seamedTorusClassHom`,
+  {forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.cylinderFluxAction_sub_cylinderFluxAction_eq_periodCharacter)}`IsSmoothReferenceCylinder.cylinderFluxAction_sub_cylinderFluxAction_eq_periodCharacter`:
+  the period character of the loop bounded by two reference cylinders is the difference of their
   actions with a flux term.
-* `TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverFluxAction_vadd`: the deck law of the
-  action with a flux term on a fibre.
+* {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverFluxAction_vadd`: the deck law of
+  the action with a flux term on a fibre.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. 120 (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. 120 (1989),
   575–611, on the action of a symplectomorphism on the space of seamed paths.
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori,
   I*, J. Symplectic Geom. 3 (2005), 221–311, §3.1, on the action on the covering space of the space
@@ -169,12 +183,14 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
 variable (I) in
-/-- A **smooth reference cylinder** from the `ψ`-seamed path `γ` to the `ψ`-seamed path `γ₀`: a
-smooth map `u : ℝ × ℝ → M` running along `γ` at `s = 0` and along `γ₀` at `s = 1`, both over
-`t ∈ [0, 1]`, with `u (s, t + 1) = ψ (u (s, t))` for all `s` and `t`. Every `u (s, ·)` is then a
-`ψ`-seamed path. The seam relation is asked on all of `ℝ × ℝ`, so that the torus swept out by two
-such cylinders is smooth across the seam; at `t = 1` and for `s ∈ [0, 1]` it is the seam condition
-of the smooth seamed cylinders `TauCeti.IsSmoothSeamedCylinder`. -/
+/-- A *smooth reference cylinder* from the {lean}`ψ`-seamed path {lean}`γ` to the {lean}`ψ`-seamed
+path {lean}`γ₀`: a smooth map $`u : \mathbb{R} \times \mathbb{R} \to M` running along {lean}`γ` at
+$`s = 0` and along {lean}`γ₀` at $`s = 1`, both over $`t \in [0, 1]`, with
+$`u (s, t + 1) = \psi (u (s, t))` for all $`s` and $`t`. Every $`u (s, \cdot)` is then a
+{lean}`ψ`-seamed path. The seam relation is asked on all of $`\mathbb{R} \times \mathbb{R}`, so that
+the torus swept out by two such cylinders is smooth across the seam; at $`t = 1` and for
+$`s \in [0, 1]` it is the seam condition of the smooth seamed cylinders
+{name}`TauCeti.IsSmoothSeamedCylinder`. -/
 structure IsSmoothReferenceCylinder (ψ : M ≃ₜ M) (γ γ₀ : SeamedPath ψ) (u : ℝ × ℝ → M) :
     Prop where
   contMDiff : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u
@@ -182,10 +198,10 @@ structure IsSmoothReferenceCylinder (ψ : M ≃ₜ M) (γ γ₀ : SeamedPath ψ)
   apply_zero (t : unitInterval) : u (0, t) = γ.val t
   apply_one (t : unitInterval) : u (1, t) = γ₀.val t
 
-/-- **A seamed strip is a reference cylinder between its edges.** If a smooth map `u` satisfies the
-seam relation `u (s, t + 1) = ψ (u (s, t))` for all `s` and `t`, its restriction to
-`[s₀, s₁] × ℝ`, rescaled to `[0, 1] × ℝ`, is a smooth reference cylinder from the seamed path
-`u (s₀, ·)` to the seamed path `u (s₁, ·)`. -/
+/-- *A seamed strip is a reference cylinder between its edges.* If a smooth map {lean}`u` satisfies
+the seam relation $`u (s, t + 1) = \psi (u (s, t))` for all $`s` and $`t`, its restriction to
+$`[s_0, s_1] \times \mathbb{R}`, rescaled to $`[0, 1] \times \mathbb{R}`, is a smooth reference
+cylinder from the seamed path $`u (s_0, \cdot)` to the seamed path $`u (s_1, \cdot)`. -/
 theorem isSmoothReferenceCylinder_comp_prodMap_affine {ψ : M ≃ₜ M} {γ γ' : SeamedPath ψ}
     {u : ℝ × ℝ → M} (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u)
     (hseam : ∀ s t, u (s, t + 1) = ψ (u (s, t))) {s₀ s₁ : ℝ}
@@ -200,27 +216,27 @@ namespace IsSmoothReferenceCylinder
 
 variable {ψ : M ≃ₜ M} {γ γ₀ : SeamedPath ψ} {u u' : ℝ × ℝ → M}
 
-/-- Two reference cylinders from `γ` agree along `s = 0` for all times `t`. -/
+/-- Two reference cylinders from {lean}`γ` agree along $`s = 0` for all times {lean}`t`. -/
 theorem apply_zero_eq_apply_zero (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u)
     (hu' : IsSmoothReferenceCylinder I ψ γ γ₀ u') (t : ℝ) : u (0, t) = u' (0, t) :=
   ψ.injective.eq_of_apply_add_one (g₁ := fun t ↦ u (0, t)) (g₂ := fun t ↦ u' (0, t))
     (fun t ↦ hu.apply_add_one 0 t) (fun t ↦ hu'.apply_add_one 0 t)
     (fun t ↦ (hu.apply_zero t).trans (hu'.apply_zero t).symm) t
 
-/-- Two reference cylinders to `γ₀` agree along `s = 1` for all times `t`. -/
+/-- Two reference cylinders to {lean}`γ₀` agree along $`s = 1` for all times {lean}`t`. -/
 theorem apply_one_eq_apply_one (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u)
     (hu' : IsSmoothReferenceCylinder I ψ γ γ₀ u') (t : ℝ) : u (1, t) = u' (1, t) :=
   ψ.injective.eq_of_apply_add_one (g₁ := fun t ↦ u (1, t)) (g₂ := fun t ↦ u' (1, t))
     (fun t ↦ hu.apply_add_one 1 t) (fun t ↦ hu'.apply_add_one 1 t)
     (fun t ↦ (hu.apply_one t).trans (hu'.apply_one t).symm) t
 
-/-- Every curve `u (s, ·)` of a reference cylinder is `ψ`-seamed. -/
+/-- Every curve $`u (s, \cdot)` of a reference cylinder is {lean}`ψ`-seamed. -/
 theorem seam (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u) (s : ℝ) :
     u (s, 1) = ψ (u (s, 0)) := by
   simpa using hu.apply_add_one s 0
 
-/-- A smooth reference cylinder is a smooth `ψ`-seamed cylinder from its initial curve to its final
-curve. -/
+/-- A smooth reference cylinder is a smooth {lean}`ψ`-seamed cylinder from its initial curve to its
+final curve. -/
 theorem isSmoothSeamedCylinder (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u) :
     IsSmoothSeamedCylinder I ψ (fun t ↦ u (0, t)) (fun t ↦ u (1, t)) u :=
   ⟨hu.contMDiff, fun _ ↦ rfl, fun _ _ ↦ rfl, fun s _ ↦ hu.seam s⟩
@@ -230,13 +246,13 @@ private theorem continuous_uncurry (hu : IsSmoothReferenceCylinder I ψ γ γ₀
     Continuous fun p : unitInterval × unitInterval ↦ u (p.1, p.2) :=
   hu.contMDiff.continuous.comp (by fun_prop)
 
-/-- **The path of seamed paths of a reference cylinder**: the seamed paths `u (s, ·)`, for
-`s ∈ [0, 1]`, form a path from `γ` to `γ₀` in the space of `ψ`-seamed paths. -/
+/-- *The path of seamed paths of a reference cylinder*: the seamed paths $`u (s, \cdot)`, for
+$`s \in [0, 1]`, form a path from {lean}`γ` to {lean}`γ₀` in the space of {lean}`ψ`-seamed paths. -/
 def seamedPath (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u) : Path γ γ₀ :=
   SeamedPath.ofContinuousFamily (fun p ↦ u (p.1, p.2)) hu.continuous_uncurry (fun s ↦ hu.seam s)
     hu.apply_zero hu.apply_one
 
-/-- At time `s`, the path of seamed paths of a reference cylinder is `u (s, ·)`. -/
+/-- At time {lean}`s`, the path of seamed paths of a reference cylinder is $`u (s, \cdot)`. -/
 @[simp]
 theorem seamedPath_apply (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u) (s t : unitInterval) :
     (hu.seamedPath s).val t = u (s, t) :=
@@ -250,22 +266,22 @@ section OfMem
 
 variable {γ' : SeamedPath ψ}
 
-/-- The initial path of a reference cylinder to a path of the component of `γ₀` lies in that
+/-- The initial path of a reference cylinder to a path of the component of {lean}`γ₀` lies in that
 component. -/
 theorem mem_pathComponent_of_mem_pathComponent (hu : IsSmoothReferenceCylinder I ψ γ γ' u)
     (hγ' : γ' ∈ pathComponent γ₀) : γ ∈ pathComponent γ₀ :=
   (pathComponent_congr hγ').subset hu.mem_pathComponent
 
-/-- The path of seamed paths of a reference cylinder from `γ` to `γ'`, run backwards from `γ'` to
-`γ` inside the path component of `γ₀` containing `γ'`. -/
+/-- The path of seamed paths of a reference cylinder from {lean}`γ` to {lean}`γ'`, run backwards
+from {lean}`γ'` to {lean}`γ` inside the path component of {lean}`γ₀` containing {lean}`γ'`. -/
 def componentPathOfMem (hu : IsSmoothReferenceCylinder I ψ γ γ' u)
     (hγ' : γ' ∈ pathComponent γ₀) :
     Path (⟨γ', hγ'⟩ : pathComponent γ₀) ⟨γ, hu.mem_pathComponent_of_mem_pathComponent hγ'⟩ :=
   (Path.subtypeHomeomorphOfPathComponentSubset (pathComponent_congr hγ').subset).symm
     hu.seamedPath.symm
 
-/-- At time `s`, the backwards path of a reference cylinder inside the component of `γ₀` is
-`u (1 - s, ·)`. -/
+/-- At time {lean}`s`, the backwards path of a reference cylinder inside the component of {lean}`γ₀`
+is $`u (1 - s, \cdot)`. -/
 @[simp]
 theorem componentPathOfMem_apply (hu : IsSmoothReferenceCylinder I ψ γ γ' u)
     (hγ' : γ' ∈ pathComponent γ₀) (s t : unitInterval) :
@@ -274,7 +290,7 @@ theorem componentPathOfMem_apply (hu : IsSmoothReferenceCylinder I ψ γ γ' u)
     Path.symm_apply, Function.comp_apply, seamedPath_apply, unitInterval.coe_symm_eq]
 
 /-- In the space of seamed paths, the backwards path of a reference cylinder inside the component
-of `γ₀` is its path of seamed paths, run backwards. -/
+of {lean}`γ₀` is its path of seamed paths, run backwards. -/
 @[simp]
 theorem map_componentPathOfMem (hu : IsSmoothReferenceCylinder I ψ γ γ' u)
     (hγ' : γ' ∈ pathComponent γ₀) :
@@ -283,20 +299,20 @@ theorem map_componentPathOfMem (hu : IsSmoothReferenceCylinder I ψ γ γ' u)
 
 end OfMem
 
-/-- The path of seamed paths of a reference cylinder, run backwards from `γ₀` to `γ` inside the
-path component of `γ₀`. -/
+/-- The path of seamed paths of a reference cylinder, run backwards from {lean}`γ₀` to {lean}`γ`
+inside the path component of {lean}`γ₀`. -/
 def componentPath (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u) :
     Path (pathComponentSelf γ₀) (⟨γ, hu.mem_pathComponent⟩ : pathComponent γ₀) :=
   hu.componentPathOfMem (mem_pathComponent_self γ₀)
 
-/-- For a reference cylinder to `γ₀` itself, the backwards path inside the component of `γ₀` is
-`TauCeti.Floer.IsSmoothReferenceCylinder.componentPath`. -/
+/-- For a reference cylinder to {lean}`γ₀` itself, the backwards path inside the component of
+{lean}`γ₀` is {name}`TauCeti.Floer.IsSmoothReferenceCylinder.componentPath`. -/
 @[simp]
 theorem componentPathOfMem_self (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u) :
     hu.componentPathOfMem (mem_pathComponent_self γ₀) = hu.componentPath :=
   (rfl)
 
-/-- At time `s`, the backwards path of a reference cylinder is `u (1 - s, ·)`. -/
+/-- At time {lean}`s`, the backwards path of a reference cylinder is $`u (1 - s, \cdot)`. -/
 @[simp]
 theorem componentPath_apply (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u) (s t : unitInterval) :
     ((hu.componentPath s : SeamedPath ψ)).val t = u (1 - s, t) :=
@@ -309,8 +325,8 @@ theorem map_componentPath (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u) :
     hu.componentPath.map continuous_subtypeVal = hu.seamedPath.symm :=
   hu.map_componentPathOfMem _
 
-/-- **The point of the universal cover of a reference cylinder**: the class of its path of seamed
-paths, run backwards from `γ₀` to `γ` in the path component of `γ₀`. -/
+/-- *The point of the universal cover of a reference cylinder*: the class of its path of seamed
+paths, run backwards from {lean}`γ₀` to {lean}`γ` in the path component of {lean}`γ₀`. -/
 def toUniversalCover (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u) :
     UniversalCover (pathComponentSelf γ₀) :=
   UniversalCover.mk ⟨γ, hu.mem_pathComponent⟩ (Path.Homotopic.Quotient.mk hu.componentPath)
@@ -322,15 +338,16 @@ theorem toUniversalCover_def (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u) :
       UniversalCover.mk ⟨γ, hu.mem_pathComponent⟩ (Path.Homotopic.Quotient.mk hu.componentPath) :=
   (rfl)
 
-/-- The point of the universal cover of a reference cylinder from `γ` lies over `γ`. -/
+/-- The point of the universal cover of a reference cylinder from {lean}`γ` lies over {lean}`γ`. -/
 @[simp]
 theorem proj_toUniversalCover (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u) :
     hu.toUniversalCover.proj = ⟨γ, hu.mem_pathComponent⟩ :=
   (rfl)
 
-/-- **Two reference cylinders differ by the loop they bound.** The point of `u'` is obtained from
-the point of `u` by the action of the loop of seamed paths that runs from `γ₀` backwards through `u`
-to `γ`, and then forwards through `u'` back to `γ₀`. -/
+/-- *Two reference cylinders differ by the loop they bound.* The point of {lean}`u'` is obtained
+from the point of {lean}`u` by the action of the loop of seamed paths that runs from {lean}`γ₀`
+backwards through {lean}`u` to {lean}`γ`, and then forwards through {lean}`u'` back to {lean}`γ₀`.
+-/
 theorem toUniversalCover_eq_smul (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u)
     (hu' : IsSmoothReferenceCylinder I ψ γ γ₀ u') :
     hu'.toUniversalCover = FundamentalGroup.fromPath
@@ -349,17 +366,17 @@ section Glue
 
 variable {γ' : SeamedPath ψ} {w : ℝ × ℝ → M}
 
-/-- A reference cylinder to `γ'` and a reference cylinder from `γ'` agree along their common edge
-for all times `t`. -/
+/-- A reference cylinder to {lean}`γ'` and a reference cylinder from {lean}`γ'` agree along their
+common edge for all times {lean}`t`. -/
 theorem apply_one_eq_apply_zero (hu : IsSmoothReferenceCylinder I ψ γ γ' u)
     (hw : IsSmoothReferenceCylinder I ψ γ' γ₀ w) (t : ℝ) : u (1, t) = w (0, t) :=
   ψ.injective.eq_of_apply_add_one (g₁ := fun t ↦ u (1, t)) (g₂ := fun t ↦ w (0, t))
     (fun t ↦ hu.apply_add_one 1 t) (fun t ↦ hw.apply_add_one 0 t)
     (fun t ↦ (hu.apply_one t).trans (hw.apply_zero t).symm) t
 
-/-- **Gluing reference cylinders.** The concatenation `TauCeti.rectangleTrans u w` of a smooth
-reference cylinder `u` from `γ` to `γ'` and a smooth reference cylinder `w` from `γ'` to `γ₀` is a
-smooth reference cylinder from `γ` to `γ₀`. -/
+/-- *Gluing reference cylinders.* The concatenation {lean}`TauCeti.rectangleTrans u w` of a smooth
+reference cylinder {lean}`u` from {lean}`γ` to {lean}`γ'` and a smooth reference cylinder {lean}`w`
+from {lean}`γ'` to {lean}`γ₀` is a smooth reference cylinder from {lean}`γ` to {lean}`γ₀`. -/
 protected theorem rectangleTrans (hu : IsSmoothReferenceCylinder I ψ γ γ' u)
     (hw : IsSmoothReferenceCylinder I ψ γ' γ₀ w) :
     IsSmoothReferenceCylinder I ψ γ γ₀ (rectangleTrans u w) where
@@ -376,8 +393,8 @@ protected theorem rectangleTrans (hu : IsSmoothReferenceCylinder I ψ γ γ' u)
   apply_one t := by rw [rectangleTrans_apply_one, hw.apply_one]
 
 /-- The path of seamed paths of two glued reference cylinders is the concatenation of their paths
-of seamed paths, reparametrized by `Path.transReparam id id`, at the speeds of
-`TauCeti.rectangleTrans`. -/
+of seamed paths, reparametrized by {lean}`Path.transReparam id id`, at the speeds of
+{name}`TauCeti.rectangleTrans`. -/
 private theorem seamedPath_rectangleTrans (hu : IsSmoothReferenceCylinder I ψ γ γ' u)
     (hw : IsSmoothReferenceCylinder I ψ γ' γ₀ w) :
     (hu.rectangleTrans hw).seamedPath = (hu.seamedPath.trans hw.seamedPath).reparam
@@ -388,10 +405,10 @@ private theorem seamedPath_rectangleTrans (hu : IsSmoothReferenceCylinder I ψ �
     Path.coe_reparam, Function.comp_apply, Path.trans_apply]
   split_ifs <;> rw [seamedPath_apply]
 
-/-- **The backwards path of two glued reference cylinders.** Inside the path component of `γ₀`,
-the backwards path of the concatenation of a reference cylinder `u` from `γ` to `γ'` and a
-reference cylinder `w` from `γ'` to `γ''` is homotopic to the backwards path of `w`, followed by
-the backwards path of `u`. -/
+/-- *The backwards path of two glued reference cylinders.* Inside the path component of {lean}`γ₀`,
+the backwards path of the concatenation of a reference cylinder {lean}`u` from {lean}`γ` to
+{lean}`γ'` and a reference cylinder {lean}`w` from {lean}`γ'` to {lean}`γ''` is homotopic to the
+backwards path of {lean}`w`, followed by the backwards path of {lean}`u`. -/
 theorem mk_componentPathOfMem_rectangleTrans {γ'' : SeamedPath ψ}
     (hu : IsSmoothReferenceCylinder I ψ γ γ' u) (hw : IsSmoothReferenceCylinder I ψ γ' γ'' w)
     (hγ'' : γ'' ∈ pathComponent γ₀) :
@@ -405,11 +422,12 @@ theorem mk_componentPathOfMem_rectangleTrans {γ'' : SeamedPath ψ}
     ← Path.trans_symm, seamedPath_rectangleTrans hu hw]
   exact ⟨(Path.Homotopy.reparam _ _ _ _ _).symm₂.symm⟩
 
-/-- **The point of two glued reference cylinders is a transport.** The point of the universal cover
-of the concatenation of a reference cylinder `u` from `γ` to `γ'` and a reference cylinder `w` from
-`γ'` to `γ₀` is the class of the path that runs from `γ₀` backwards through `w` to `γ'`, and then
-backwards through `u` to `γ`: it is obtained from the point of `w` by continuing along the path of
-seamed paths of `u`, run backwards. -/
+/-- *The point of two glued reference cylinders is a transport.* The point of the universal cover of
+the concatenation of a reference cylinder {lean}`u` from {lean}`γ` to {lean}`γ'` and a reference
+cylinder {lean}`w` from {lean}`γ'` to {lean}`γ₀` is the class of the path that runs from {lean}`γ₀`
+backwards through {lean}`w` to {lean}`γ'`, and then backwards through {lean}`u` to {lean}`γ`: it is
+obtained from the point of {lean}`w` by continuing along the path of seamed paths of {lean}`u`, run
+backwards. -/
 theorem toUniversalCover_rectangleTrans (hu : IsSmoothReferenceCylinder I ψ γ γ' u)
     (hw : IsSmoothReferenceCylinder I ψ γ' γ₀ w) :
     (hu.rectangleTrans hw).toUniversalCover =
@@ -422,8 +440,8 @@ end Glue
 
 /-! ### The points of the covers -/
 
-/-- **The point of the torus-class cover of a reference cylinder**, in the fibre over `γ`: the
-class of its path of seamed paths, run backwards from `γ₀` to `γ`. -/
+/-- *The point of the torus-class cover of a reference cylinder*, in the fibre over {lean}`γ`: the
+class of its path of seamed paths, run backwards from {lean}`γ₀` to {lean}`γ`. -/
 def toTorusClassCover (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u) :
     torusClassCoverProj γ₀ ⁻¹' {⟨γ, hu.mem_pathComponent⟩} :=
   ⟨Quotient.mk'' hu.toUniversalCover, subgroupQuotientProj_mk _ _ _⟩
@@ -439,8 +457,8 @@ variable (Iω : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.
   (Ic : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
     (TopCat.of (MappingTorus ψ)) →+ ℤ)
 
-/-- **The point of the reference-cylinder cover of a reference cylinder**, in the fibre over `γ`:
-the class of its path of seamed paths, run backwards from `γ₀` to `γ`. -/
+/-- *The point of the reference-cylinder cover of a reference cylinder*, in the fibre over
+{lean}`γ`: the class of its path of seamed paths, run backwards from {lean}`γ₀` to {lean}`γ`. -/
 def toReferenceCylinderCover (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u) :
     referenceCylinderCoverProj γ₀ Iω Ic ⁻¹' {⟨γ, hu.mem_pathComponent⟩} :=
   ⟨Quotient.mk'' hu.toUniversalCover, subgroupQuotientProj_mk _ _ _⟩
@@ -464,9 +482,9 @@ section Fiber
 variable [LocallyPathConnectedSpace (pathComponent γ₀)]
   [SemilocallySimplyConnectedSpace (pathComponent γ₀)]
 
-/-- **The points of two reference cylinders differ by the torus class of the loop they bound**:
-the loop of seamed paths that runs from `γ₀` backwards through `u` to `γ`, and forwards through
-`u'` back to `γ₀`. -/
+/-- *The points of two reference cylinders differ by the torus class of the loop they bound*: the
+loop of seamed paths that runs from {lean}`γ₀` backwards through {lean}`u` to {lean}`γ`, and
+forwards through {lean}`u'` back to {lean}`γ₀`. -/
 theorem toTorusClassCover_vsub_toTorusClassCover (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u)
     (hu' : IsSmoothReferenceCylinder I ψ γ γ₀ u') :
     hu'.toTorusClassCover -ᵥ hu.toTorusClassCover =
@@ -476,9 +494,9 @@ theorem toTorusClassCover_vsub_toTorusClassCover (hu : IsSmoothReferenceCylinder
   TorusClassCover.vsub_mk_of_eq_smul γ₀ _
     (by rw [MulEquiv.apply_symm_apply]; exact toUniversalCover_eq_smul hu hu') _ _
 
-/-- **The points of two reference cylinders differ by the period class of the loop they bound**:
-the loop of seamed paths that runs from `γ₀` backwards through `u` to `γ`, and forwards through
-`u'` back to `γ₀`. -/
+/-- *The points of two reference cylinders differ by the period class of the loop they bound*: the
+loop of seamed paths that runs from {lean}`γ₀` backwards through {lean}`u` to {lean}`γ`, and
+forwards through {lean}`u'` back to {lean}`γ₀`. -/
 theorem toReferenceCylinderCover_vsub_toReferenceCylinderCover
     (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u) (hu' : IsSmoothReferenceCylinder I ψ γ γ₀ u') :
     hu'.toReferenceCylinderCover Iω Ic -ᵥ hu.toReferenceCylinderCover Iω Ic =
@@ -496,17 +514,18 @@ end IsSmoothReferenceCylinder
 
 section Glue
 
-/-- The loop glued from two maps `u` and `u'` starting along the same curve: for `s ∈ [0, 1]` it
-runs backwards through `u` and then forwards through `u'`, reparametrized by the collared smooth
-transition `TauCeti.collaredSmoothTransition` so that it rests at the seams, and it is continued
-`1`-periodically in `s`. -/
+/-- The loop glued from two maps {lean}`u` and {lean}`u'` starting along the same curve: for
+$`s \in [0, 1]` it runs backwards through {lean}`u` and then forwards through {lean}`u'`,
+reparametrized by the collared smooth transition {name}`TauCeti.collaredSmoothTransition` so that it
+rests at the seams, and it is continued $`1`-periodically in $`s`. -/
 private def glueTorus (u u' : ℝ × ℝ → M) (z : ℝ × ℝ) : M :=
   rectangleTrans (u ∘ Prod.map (fun s ↦ 1 - s) id) u'
     (collaredSmoothTransition (Int.fract z.1), z.2)
 
-/-- The parameter of the concatenated path `(u backwards) * u'` at which the glued loop is at time
-`s`: the reparametrization `Path.transReparam id id`, under which a concatenation runs at the speeds
-of `TauCeti.rectangleTrans`, after the collared smooth transition. -/
+/-- The parameter of the concatenated path $`(u \text{ backwards}) * u'` at which the glued loop is
+at time {lean}`s`: the reparametrization {lean}`Path.transReparam id id`, under which a
+concatenation runs at the speeds of {name}`TauCeti.rectangleTrans`, after the collared smooth
+transition. -/
 private def loopParamI (s : unitInterval) : unitInterval :=
   Path.transReparam id id (collaredSmoothTransitionUnit s)
 
@@ -587,8 +606,8 @@ private theorem glueTorus_eq (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u)
       rectangleTrans_apply_one]
     simpa using apply_one_eq_apply_one hu hu' t
 
-/-- The concatenation of the backwards path of `u` with the path of `u'` runs through `u` on
-`[0, 1/2]` and through `u'` on `[1/2, 1]`. -/
+/-- The concatenation of the backwards path of {lean}`u` with the path of {lean}`u'` runs through
+{lean}`u` on $`[0, 1/2]` and through {lean}`u'` on $`[1/2, 1]`. -/
 private theorem trans_componentPath_apply (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u)
     (hu' : IsSmoothReferenceCylinder I ψ γ γ₀ u') (x t : unitInterval) :
     (((hu.componentPath.trans hu'.componentPath.symm) x : SeamedPath ψ)).val t =
@@ -599,8 +618,9 @@ private theorem trans_componentPath_apply (hu : IsSmoothReferenceCylinder I ψ �
   · rw [Path.symm_apply, Function.comp_apply, componentPath_apply, unitInterval.coe_symm_eq,
       sub_sub_cancel]
 
-/-- At the parameter `Path.transReparam id id c`, the concatenation of the backwards path of `u`
-with the path of `u'` is the curve of `rectangleTrans (u ∘ (1 - ·)) u'` at `c`. -/
+/-- At the parameter {lean}`Path.transReparam id id c`, the concatenation of the backwards path of
+{lean}`u` with the path of {lean}`u'` is the curve of {lean}`rectangleTrans (u ∘ (1 - ·)) u'` at
+{lean}`c`. -/
 theorem trans_componentPath_transReparam_apply (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u)
     (hu' : IsSmoothReferenceCylinder I ψ γ γ₀ u') (c t : unitInterval) :
     (((hu.componentPath.trans hu'.componentPath.symm) (Path.transReparam id id c) :
@@ -608,7 +628,7 @@ theorem trans_componentPath_transReparam_apply (hu : IsSmoothReferenceCylinder I
   rw [trans_componentPath_apply, rectangleTrans_apply_eq_ite (glue_edge hu hu')]
   simp only [Function.comp_apply, Prod.map_apply, id_eq]
 
-/-- The concatenation at the parameter `loopParamI s` is the glued map at time `s`. -/
+/-- The concatenation at the parameter {lean}`loopParamI s` is the glued map at time {lean}`s`. -/
 private theorem trans_componentPath_loopParamI (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u)
     (hu' : IsSmoothReferenceCylinder I ψ γ γ₀ u') (s t : unitInterval) :
     (((hu.componentPath.trans hu'.componentPath.symm) (loopParamI s) : SeamedPath ψ)).val t =
@@ -616,16 +636,17 @@ private theorem trans_componentPath_loopParamI (hu : IsSmoothReferenceCylinder I
   rw [loopParamI, trans_componentPath_transReparam_apply, glueTorus_eq hu hu' s.property,
     coe_collaredSmoothTransitionUnit_eq]
 
-/-- The loop of seamed paths bounded by two reference cylinders, which runs from `γ₀` backwards
-through `u` to `γ` and forwards through `u'` back to `γ₀`, reparametrized by `f`. -/
+/-- The loop of seamed paths bounded by two reference cylinders, which runs from {lean}`γ₀`
+backwards through {lean}`u` to {lean}`γ` and forwards through {lean}`u'` back to {lean}`γ₀`,
+reparametrized by {lean}`f`. -/
 def transLoop (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u)
     (hu' : IsSmoothReferenceCylinder I ψ γ γ₀ u') (f : unitInterval → unitInterval)
     (hf : Continuous f) (hf₀ : f 0 = 0) (hf₁ : f 1 = 1) : Ω^ (Fin 1) (SeamedPath ψ) γ₀ :=
   GenLoop.map ⟨Subtype.val, continuous_subtypeVal⟩ rfl ((genLoopEquivOfUnique (Fin 1)).symm
     ((hu.componentPath.trans hu'.componentPath.symm).reparam f hf hf₀ hf₁))
 
-/-- At time `s`, the loop bounded by two reference cylinders, reparametrized by `f`, is the
-concatenation of their paths at `f s`. -/
+/-- At time {lean}`s`, the loop bounded by two reference cylinders, reparametrized by {lean}`f`, is
+the concatenation of their paths at {lean}`f s`. -/
 theorem transLoop_apply (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u)
     (hu' : IsSmoothReferenceCylinder I ψ γ γ₀ u') {f : unitInterval → unitInterval}
     (hf : Continuous f) (hf₀ : f 0 = 0) (hf₁ : f 1 = 1) (s : unitInterval) :
@@ -635,8 +656,8 @@ theorem transLoop_apply (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u)
     Path.coe_reparam, Function.comp_apply]
 
 /-- The class of the loop of seamed paths bounded by two reference cylinders, under any
-reparametrization, is the image of the class of the loop `(u backwards) * u'` in the path component
-of `γ₀`. -/
+reparametrization, is the image of the class of the loop $`(u \text{ backwards}) * u'` in the path
+component of {lean}`γ₀`. -/
 theorem mk_transLoop (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u)
     (hu' : IsSmoothReferenceCylinder I ψ γ γ₀ u') {f : unitInterval → unitInterval}
     (hf : Continuous f) (hf₀ : f 0 = 0) (hf₁ : f 1 = 1) :
@@ -654,13 +675,14 @@ theorem mk_transLoop (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u)
   -- `GenLoop.Homotopic.setoid` and the left one through `HomotopyGroup`.
   rfl
 
-/-- The loop of seamed paths bounded by two reference cylinders, reparametrized by `loopParamI` so
-that it is traced by the glued map. -/
+/-- The loop of seamed paths bounded by two reference cylinders, reparametrized by
+{name}`loopParamI` so that it is traced by the glued map. -/
 private def glueLoop (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u)
     (hu' : IsSmoothReferenceCylinder I ψ γ γ₀ u') : Ω^ (Fin 1) (SeamedPath ψ) γ₀ :=
   transLoop hu hu' loopParamI continuous_loopParamI loopParamI_zero loopParamI_one
 
-/-- At time `s`, the loop bounded by two reference cylinders is the glued map at time `s`. -/
+/-- At time {lean}`s`, the loop bounded by two reference cylinders is the glued map at time
+{lean}`s`. -/
 private theorem glueLoop_apply (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u)
     (hu' : IsSmoothReferenceCylinder I ψ γ γ₀ u') (s t : unitInterval) :
     ((glueLoop hu hu' fun _ ↦ s : SeamedPath ψ)).val t = glueTorus u u' (s, t) := by
@@ -677,7 +699,7 @@ private theorem seamedTorusClassHom_eq_torusClassHom_glueLoop
       SeamedPath.torusClassHom ψ γ₀ (Additive.ofMul ⟦glueLoop hu hu'⟧) := by
   rw [seamedTorusClassHom_apply, toMul_ofMul, glueLoop, mk_transLoop]
 
-/-- Two reference cylinders from `γ` give the same Hamiltonian term of the action. -/
+/-- Two reference cylinders from {lean}`γ` give the same Hamiltonian term of the action. -/
 private theorem cylinderAction_sub_cylinderAction_eq_rectangleIntegral_sub
     (hu : IsSmoothReferenceCylinder I ψ γ γ₀ u)
     (hu' : IsSmoothReferenceCylinder I ψ γ γ₀ u') (σ : RoughForm I M ℝ 2) (Ham : ℝ → M → ℝ) :
@@ -720,10 +742,11 @@ private theorem rectangleIntegral_glueTorus
 
 variable (hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ) (hσc : σ.IsClosed)
 
-/-- **The area transgression of the loop bounded by two reference cylinders is the difference of
-their areas.** For a closed two-form `σ` preserved by `φ`, the loop of `φ⁻¹`-seamed paths that runs
-from `γ₀` backwards through `u` to `γ` and forwards through `u'` back to `γ₀` sweeps out a torus in
-the mapping torus whose area transgression is `∫_u σ - ∫_{u'} σ`. -/
+/-- *The area transgression of the loop bounded by two reference cylinders is the difference of
+their areas.* For a closed two-form {lean}`σ` preserved by {lean}`φ`, the loop of
+$`\varphi^{-1}`-seamed paths that runs from {lean}`γ₀` backwards through {lean}`u` to {lean}`γ` and
+forwards through {lean}`u'` back to {lean}`γ₀` sweeps out a torus in the mapping torus whose area
+transgression is $`\int_u \sigma - \int_{u'} \sigma`. -/
 theorem areaTransgression_seamedTorusClassHom
     (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u)
     (hu' : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u') :
@@ -742,7 +765,7 @@ section Fiber
 variable [LocallyPathConnectedSpace (pathComponent γ₀)]
   [SemilocallySimplyConnectedSpace (pathComponent γ₀)]
 
-/-- **The area transgression of the difference of the points of two reference cylinders** on the
+/-- *The area transgression of the difference of the points of two reference cylinders* on the
 torus-class cover is the area of the first minus the area of the second. -/
 theorem areaTransgression_toTorusClassCover_vsub_toTorusClassCover
     (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u)
@@ -753,9 +776,11 @@ theorem areaTransgression_toTorusClassCover_vsub_toTorusClassCover
   rw [toTorusClassCover_vsub_toTorusClassCover, coe_seamedTorusClass,
     areaTransgression_seamedTorusClassHom]
 
-/-- **The recapping law of the action on the torus-class cover.** The actions
-`A_H(γ, u) = ∫_u σ - ∫₀¹ H(t, γ(t)) dt` of two reference cylinders from `γ` to `γ₀` differ by minus
-the area transgression of the difference of their points on the torus-class cover. -/
+/-- *The recapping law of the action on the torus-class cover.* The actions
+$`A_H(\gamma, u) = \int_u \sigma - \int_0^1 H(t, \gamma(t))\, dt` of two reference cylinders from
+{lean}`γ` to {lean}`γ₀` differ by minus the area transgression of the difference of their points on
+the torus-class cover.
+-/
 theorem cylinderAction_sub_cylinderAction_eq_neg_areaTransgression
     (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u)
     (hu' : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u') (Ham : ℝ → M → ℝ) :
@@ -765,10 +790,11 @@ theorem cylinderAction_sub_cylinderAction_eq_neg_areaTransgression
   rw [cylinderAction_sub_cylinderAction_eq_rectangleIntegral_sub hu hu' σ.val,
     areaTransgression_toTorusClassCover_vsub_toTorusClassCover, neg_sub]
 
-/-- **The recapping law of the action on the reference-cylinder cover.** On the reference-cylinder
-cover of the area transgression and any `Ic`, the actions `A_H(γ, u) = ∫_u σ - ∫₀¹ H(t, γ(t)) dt`
-of two reference cylinders from `γ` to `γ₀` differ by minus the area of the class of the period
-group by which their points differ. -/
+/-- *The recapping law of the action on the reference-cylinder cover.* On the reference-cylinder
+cover of the area transgression and any {lean}`Ic`, the actions
+$`A_H(\gamma, u) = \int_u \sigma - \int_0^1 H(t, \gamma(t))\, dt` of two reference cylinders from
+{lean}`γ` to {lean}`γ₀` differ by minus the area of the class of the period group by which their
+points differ. -/
 theorem cylinderAction_sub_cylinderAction_eq_neg_fst
     (Ic : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
       (TopCat.of (MappingTorus φ.toHomeomorph.symm)) →+ ℤ)
@@ -785,13 +811,14 @@ theorem cylinderAction_sub_cylinderAction_eq_neg_fst
 
 /-! #### The action on a fibre of the torus-class cover -/
 
-/-- **The action on a fibre of the torus-class cover.** Given one smooth reference cylinder `u`
-from `γ` to `γ₀`, the action of a point `e` of the fibre over `γ` is `A_H(γ, u)` minus the area
-transgression of the class by which `e` differs from the point of `u`. It is `A_H(γ, u')` at the
-point of every smooth reference cylinder `u'`
-(`TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverAction_toTorusClassCover`), and it does
-not depend on `u`
-(`TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverAction_eq_torusClassCoverAction`). -/
+/-- *The action on a fibre of the torus-class cover.* Given one smooth reference cylinder {lean}`u`
+from {lean}`γ` to {lean}`γ₀`, the action of a point {lean}`e` of the fibre over {lean}`γ` is
+$`A_H(\gamma, u)` minus the area transgression of the class by which {lean}`e` differs from the
+point of {lean}`u`. It is $`A_H(\gamma, u')` at the point of every smooth reference cylinder $`u'`
+({forward}`TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverAction_toTorusClassCover`), and it
+does not depend on {lean}`u`
+({forward}`TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverAction_eq_torusClassCoverAction`).
+-/
 def torusClassCoverAction (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u)
     (Ham : ℝ → M → ℝ) (e : torusClassCoverProj γ₀ ⁻¹' {⟨γ, hu.mem_pathComponent⟩}) : ℝ :=
   cylinderAction σ.val Ham u -
@@ -817,8 +844,8 @@ theorem torusClassCoverAction_toTorusClassCover
   rw [torusClassCoverAction_def]
   linarith
 
-/-- **The recapping law of the action on a fibre of the torus-class cover**: translating a point by
-a class `g` of the deck group lowers its action by the area transgression of `g`. -/
+/-- *The recapping law of the action on a fibre of the torus-class cover*: translating a point by
+a class {lean}`g` of the deck group lowers its action by the area transgression of {lean}`g`. -/
 theorem torusClassCoverAction_vadd (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u)
     (Ham : ℝ → M → ℝ) (g : seamedTorusClassGroup γ₀)
     (e : torusClassCoverProj γ₀ ⁻¹' {⟨γ, hu.mem_pathComponent⟩}) :
@@ -846,14 +873,15 @@ theorem torusClassCoverAction_eq_torusClassCoverAction
 variable (Ic : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
   (TopCat.of (MappingTorus φ.toHomeomorph.symm)) →+ ℤ)
 
-/-- **The action on a fibre of the reference-cylinder cover** of the area transgression and a
-homomorphism `Ic`. Given one smooth reference cylinder `u` from `γ` to `γ₀`, the action of a point
-`e` of the fibre over `γ` is `A_H(γ, u)` minus the area of the class of the period group by which
-`e` differs from the point of `u`. It is `A_H(γ, u')` at the point of every smooth reference
-cylinder `u'`
-(`TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverAction_toReferenceCylinderCover`),
-and it does not depend on `u`
-(`IsSmoothReferenceCylinder.referenceCylinderCoverAction_eq_referenceCylinderCoverAction`). -/
+/-- *The action on a fibre of the reference-cylinder cover* of the area transgression and a
+homomorphism {lean}`Ic`. Given one smooth reference cylinder {lean}`u` from {lean}`γ` to {lean}`γ₀`,
+the action of a point {lean}`e` of the fibre over {lean}`γ` is $`A_H(\gamma, u)` minus the area of
+the class of the period group by which {lean}`e` differs from the point of {lean}`u`. It is
+$`A_H(\gamma, u')` at the point of every smooth reference cylinder $`u'`
+({forward}`TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverAction_toReferenceCylinderCover`),
+and it does not depend on {lean}`u`
+({forward}`IsSmoothReferenceCylinder.referenceCylinderCoverAction_eq_referenceCylinderCoverAction`).
+-/
 def referenceCylinderCoverAction (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u)
     (Ham : ℝ → M → ℝ)
     (e : referenceCylinderCoverProj γ₀ (SmoothMappingTorus.areaTransgression hσ hσc) Ic ⁻¹'
@@ -882,8 +910,9 @@ theorem referenceCylinderCoverAction_toReferenceCylinderCover
   rw [referenceCylinderCoverAction_def]
   linarith
 
-/-- **The recapping law of the action on a fibre of the reference-cylinder cover**: translating a
-point by a class `g` of the period group lowers its action by the area `g.1` of `g`. -/
+/-- *The recapping law of the action on a fibre of the reference-cylinder cover*: translating a
+point by a class {lean}`g` of the period group lowers its action by the area {lean}`g.1` of
+{lean}`g`. -/
 theorem referenceCylinderCoverAction_vadd
     (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u) (Ham : ℝ → M → ℝ)
     (g : seamedPeriodGroup γ₀ (SmoothMappingTorus.areaTransgression hσ hσc) Ic)
@@ -919,8 +948,8 @@ variable {θ : ℝ → RoughForm I M ℝ 1}
 
 omit [FiniteDimensional ℝ E] [T2Space M] [LocallyCompactSpace M] [SigmaCompactSpace M] in
 /-- The line integral of a continuous one-form across the map glued from two reference cylinders,
-along the curve `s ↦ glueTorus u u' (s, t)`, is the line integral along `s ↦ u' (s, t)` minus the
-line integral along `s ↦ u (s, t)`. -/
+along the curve {lean}`fun s ↦ glueTorus u u' (s, t)`, is the line integral along
+$`s \mapsto u' (s, t)` minus the line integral along $`s \mapsto u (s, t)`. -/
 private theorem pathIntegral_glueTorus
     (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u)
     (hu' : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u') {α : RoughForm I M ℝ 1}
@@ -944,14 +973,16 @@ private theorem pathIntegral_glueTorus
   exact pathIntegral_rectangleTrans_comp_prodMap_one_sub hα (hu.contMDiff.of_le (by simp))
     (hu'.contMDiff.of_le (by simp)) (apply_zero_eq_apply_zero hu hu') t
 
-/-- **The period character of the loop bounded by two reference cylinders is the difference of
-their actions with a flux term.** Let `θ_t` be a family of closed one-forms, jointly `C¹` in the
-time `t ∈ [0, 1]` and the point, such as the forms `θ_(X,t) = ι_(X_t) σ` of a smooth time-dependent
-symplectic vector field, and `θ_X = ∫₀¹ θ_t dt` its time average. For a closed two-form `σ`
-preserved by `φ`, the loop of `φ⁻¹`-seamed paths that runs from `γ₀` backwards through `u` to `γ`
-and forwards through `u'` back to `γ₀` sweeps out a torus in the mapping torus whose period
-character for `θ_X` is `A_X(γ, u') - A_X(γ, u)`, for the actions
-`A_X(γ, u) = ∫_u σ + ∫₀¹ ∫₀¹ θ_t(∂_s u(s, t)) ds dt` (`TauCeti.cylinderFluxAction`). -/
+/-- *The period character of the loop bounded by two reference cylinders is the difference of their
+actions with a flux term.* Let $`\theta_t` be a family of closed one-forms, jointly $`C^1` in the
+time $`t \in [0, 1]` and the point, such as the forms $`\theta_{X,t} = \iota_{X_t} \sigma` of a
+smooth time-dependent symplectic vector field, and $`\theta_X = \int_0^1 \theta_t\, dt` its time
+average. For a closed two-form {lean}`σ` preserved by {lean}`φ`, the loop of $`\varphi^{-1}`-seamed
+paths that runs from {lean}`γ₀` backwards through {lean}`u` to {lean}`γ` and forwards through
+{lean}`u'` back to {lean}`γ₀` sweeps out a torus in the mapping torus whose period character for
+$`\theta_X` is $`A_X(\gamma, u') - A_X(\gamma, u)`, for the actions
+$`A_X(\gamma, u) = \int_u \sigma + \int_0^1 \int_0^1 \theta_t(\partial_s u(s, t))\, ds\, dt`
+({name}`TauCeti.cylinderFluxAction`). -/
 theorem periodCharacter_seamedTorusClassHom [I.Boundaryless]
     (hθ : ∀ x, ∀ t ∈ Icc (0 : ℝ) 1,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) 1
@@ -995,10 +1026,11 @@ section Fiber
 variable [LocallyPathConnectedSpace (pathComponent γ₀)]
   [SemilocallySimplyConnectedSpace (pathComponent γ₀)]
 
-/-- **The recapping law of the action with a flux term on the torus-class cover.** The actions
-`A_X(γ, u) = ∫_u σ + ∫₀¹ ∫₀¹ θ_t(∂_s u(s, t)) ds dt` of two reference cylinders from `γ` to `γ₀`
-differ by the period character, for the time average `θ_X = ∫₀¹ θ_t dt`, of the difference of their
-points on the torus-class cover. -/
+/-- *The recapping law of the action with a flux term on the torus-class cover.* The actions
+$`A_X(\gamma, u) = \int_u \sigma + \int_0^1 \int_0^1 \theta_t(\partial_s u(s, t))\, ds\, dt` of two
+reference cylinders from {lean}`γ` to {lean}`γ₀` differ by the period character, for the time
+average $`\theta_X = \int_0^1 \theta_t\, dt`, of the difference of their points on the torus-class
+cover. -/
 theorem cylinderFluxAction_sub_cylinderFluxAction_eq_periodCharacter [I.Boundaryless]
     (hθ : ∀ x, ∀ t ∈ Icc (0 : ℝ) 1,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) 1
@@ -1015,15 +1047,17 @@ theorem cylinderFluxAction_sub_cylinderFluxAction_eq_periodCharacter [I.Boundary
   rw [toTorusClassCover_vsub_toTorusClassCover, coe_seamedTorusClass,
     periodCharacter_seamedTorusClassHom hσ hσc hθ hθc]
 
-/-- **The action with a flux term on a fibre of the torus-class cover.** Given one smooth reference
-cylinder `u` from `γ` to `γ₀`, the action of a point `e` of the fibre over `γ` is
-`A_X(γ, u) = ∫_u σ + ∫₀¹ ∫₀¹ θ_t(∂_s u(s, t)) ds dt` plus the period character, for the time
-average `θ_X = ∫₀¹ θ_t dt`, of the class by which `e` differs from the point of `u`. For a family of
-closed one-forms jointly `C¹` in the time and the point, it is `A_X(γ, u')` at the point of every
-smooth reference cylinder `u'`
-(`TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverFluxAction_toTorusClassCover`), and it
-does not depend on `u`
-(`IsSmoothReferenceCylinder.torusClassCoverFluxAction_eq_torusClassCoverFluxAction`). -/
+/-- *The action with a flux term on a fibre of the torus-class cover.* Given one smooth reference
+cylinder {lean}`u` from {lean}`γ` to {lean}`γ₀`, the action of a point {lean}`e` of the fibre over
+{lean}`γ` is
+$`A_X(\gamma, u) = \int_u \sigma + \int_0^1 \int_0^1 \theta_t(\partial_s u(s, t))\, ds\, dt` plus
+the period character, for the time average $`\theta_X = \int_0^1 \theta_t\, dt`, of the class by
+which {lean}`e` differs from the point of {lean}`u`. For a family of closed one-forms jointly $`C^1`
+in the time and the point, it is $`A_X(\gamma, u')` at the point of every smooth reference cylinder
+$`u'`
+({forward}`TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverFluxAction_toTorusClassCover`),
+and it does not depend on {lean}`u`
+({forward}`IsSmoothReferenceCylinder.torusClassCoverFluxAction_eq_torusClassCoverFluxAction`). -/
 def torusClassCoverFluxAction (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u)
     (θ : ℝ → RoughForm I M ℝ 1) (e : torusClassCoverProj γ₀ ⁻¹' {⟨γ, hu.mem_pathComponent⟩}) :
     ℝ :=
@@ -1059,9 +1093,9 @@ theorem torusClassCoverFluxAction_toTorusClassCover [I.Boundaryless]
   rw [torusClassCoverFluxAction_def]
   linarith
 
-/-- **The deck law of the action with a flux term on a fibre of the torus-class cover**: translating
-a point by a class `g` of the deck group raises its action by the period character of `g` for the
-time average `θ_X = ∫₀¹ θ_t dt`. -/
+/-- *The deck law of the action with a flux term on a fibre of the torus-class cover*: translating a
+point by a class {lean}`g` of the deck group raises its action by the period character of {lean}`g`
+for the time average $`\theta_X = \int_0^1 \theta_t\, dt`. -/
 theorem torusClassCoverFluxAction_vadd
     (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u) (θ : ℝ → RoughForm I M ℝ 1)
     (g : seamedTorusClassGroup γ₀) (e : torusClassCoverProj γ₀ ⁻¹' {⟨γ, hu.mem_pathComponent⟩}) :

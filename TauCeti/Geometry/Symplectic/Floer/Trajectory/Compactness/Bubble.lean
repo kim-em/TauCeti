@@ -11,78 +11,84 @@ public import TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Regularit
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Translation
 import TauCeti.MeasureTheory.Integral.Bochner.PeriodicStrip
 import TauCeti.MeasureTheory.Integral.EnergyConcentration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bubbles at the bubbling points of Floer cylinders in a closed manifold
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, such as a closed symplectic manifold,
-let `H` be a Hamiltonian and let `J_t(x)` be almost complex structures on the tangent spaces of
-`M` tamed by `ω`. A Floer cylinder is a map `u : ℝ × ℝ → M` of period one in `t` solving
-`∂ₛu + J_t(u) (∂ₜu - X_{H_t}(u)) = 0`, the Floer equation for the cylindrical perturbation
-`K = H_t dt`. Floer cylinders are counted by the Floer differential, and they are the levels that
-break off along the ends of pairs of pants and of PSS planes. Gromov–Floer compactness for Floer
-cylinders of bounded energy gives a subsequence converging off the translates `Z + (0, n)` of a
-finite set `Z` of bubbling points in the strip `ℝ × [0, 1)`, at each of which energy at least a
-fixed `δ > 0` concentrates and a mass `m z ≥ δ` is lost (in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_translates_cylindrical`,
-in `TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Regularity`). This file proves that
-every bubbling point carries a bubble: a smooth plane in `M`, holomorphic for the structure `J_t`
-frozen at the time `t` of the bubbling point, whose area is at least a quantum fixed before the
-sequence and at most the mass lost at the bubbling point.
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M`, such as a closed symplectic
+manifold, let $`H` be a Hamiltonian and let $`J_t(x)` be almost complex structures on the tangent
+spaces of $`M` tamed by $`\omega`. A Floer cylinder is a map
+$`u : \mathbb{R} \times \mathbb{R} \to M` of period one in $`t` solving
+$`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0`, the Floer equation for the cylindrical
+perturbation $`K = H_t dt`. Floer cylinders are counted by the Floer differential, and they are the
+levels that break off along the ends of pairs of pants and of PSS planes. Gromov–Floer compactness
+for Floer cylinders of bounded energy gives a subsequence converging off the translates
+$`Z + (0, n)` of a finite set $`Z` of bubbling points in the strip $`\mathbb{R} \times [0, 1)`, at
+each of which energy at least a fixed $`\delta > 0` concentrates and a mass $`m z \ge \delta` is
+lost (in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_translates_cylindrical)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_translates_cylindrical`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Regularity`). This file proves
+that every bubbling point carries a bubble: a smooth plane in $`M`, holomorphic for the structure
+$`J_t` frozen at the time $`t` of the bubbling point, whose area is at least a quantum fixed before
+the sequence and at most the mass lost at the bubbling point.
 
-* **A bubble at every energy concentration point** (in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`,
-  `exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_cylindrical`).
-  Where energy at least `δ > 0` concentrates at a point `z₀ = (s₀, t₀)` along smooth Floer
-  cylinders, a subsequence rescaled at points `cₙ → z₀` by factors `εₙ → 0` converges, after
-  applying an injective `C¹` map `e : M → F` such as the Whitney embedding, locally uniformly to a
-  smooth plane `w`, holomorphic for `J_{t₀}`, of area at least `κ z₀ > 0` and, for every `r > 0`,
-  at most the lower limit of the energies of the solutions over the disc of radius `r` about `z₀`.
-  It is the bubble for Floer data on the whole plane (in the same namespace,
-  `exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂`, in
-  `TauCeti.Geometry.Symplectic.Floer.Rescaling.Closed`) for the data `H_t dt` and `J_t`, which do
-  not depend on `s`.
-* **Compactness with bubbles** (in the same namespace,
-  `exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_translates_of_ends`).
-  The same holds for Floer data `K = K_s ds + K_t dt` and `J(z, x)` of period one in `t` and
-  independent of `s` for `s ≤ a` and for `s ≥ b`, as for a continuation homotopy: in the
+* *A bubble at every energy concentration point* (in the namespace
+  {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_cylindrical)}`exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_cylindrical`).
+  Where energy at least $`\delta > 0` concentrates at a point $`z_0 = (s_0, t_0)` along smooth Floer
+  cylinders, a subsequence rescaled at points $`c_n \to z_0` by factors $`\varepsilon_n \to 0`
+  converges, after applying an injective $`C^1` map $`e : M \to F` such as the Whitney embedding,
+  locally uniformly to a smooth plane $`w`, holomorphic for $`J_{t_0}`, of area at least
+  $`\kappa z_0 > 0` and, for every $`r > 0`, at most the lower limit of the energies of the
+  solutions over the disc of radius $`r` about $`z_0`. It is the bubble for Floer data on the whole
+  plane (in the same namespace,
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂)}`exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂`,
+  in {module}`TauCeti.Geometry.Symplectic.Floer.Rescaling.Closed`) for the data $`H_t dt` and
+  $`J_t`, which do not depend on $`s`.
+* *Compactness with bubbles* (in the same namespace,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_translates_of_ends)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_translates_of_ends`).
+  The same holds for Floer data $`K = K_s ds + K_t dt` and $`J(z, x)` of period one in $`t` and
+  independent of $`s` for $`s \le a` and for $`s \ge b`, as for a continuation homotopy: in the
   compactness theorem with masses for such data (in the same namespace,
-  `exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_translates_of_ends`),
-  every bubbling point `z ∈ Z` carries a bubble along a further subsequence, holomorphic for the
-  structure `J(z, ·)` frozen at `z`, whose area is at most the mass `m z`. The energies of the
-  solutions over small discs about `z` converge to `m z` plus the energy of the limit on the
-  punctured disc, which tends to `0` with the radius, so the lower limits bounding the area tend
-  to `m z` (`TauCeti.le_ofReal_of_tendsto_setIntegral_ball`). The energy densities are integrable
-  on a disc about `z` because they have period one in `t` and are integrable on the strip. For
-  Floer cylinders, with the data `H_t dt` and `J_t`, this is
-  `exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_translates_cylindrical`;
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_translates_of_ends)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_translates_of_ends`),
+  every bubbling point $`z \in Z` carries a bubble along a further subsequence, holomorphic for the
+  structure $`J(z, \cdot)` frozen at $`z`, whose area is at most the mass $`m z`. The energies of
+  the solutions over small discs about $`z` converge to $`m z` plus the energy of the limit on the
+  punctured disc, which tends to $`0` with the radius, so the lower limits bounding the area tend to
+  $`m z` ({name}`TauCeti.le_ofReal_of_tendsto_setIntegral_ball`). The energy densities are
+  integrable on a disc about $`z` because they have period one in $`t` and are integrable on the
+  strip. For Floer cylinders, with the data $`H_t dt` and $`J_t`, this is
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_translates_cylindrical)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_translates_cylindrical`;
   for continuation cylinders it is in
-  `TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Bubble`.
+  {module -checked}`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Bubble`.
 
-* **Compactness with sphere bubbles** (in the same namespace,
-  `exists_pos_forall_exists_sphereIntegral_mem_Icc_subseq_off_finset_translates_of_ends`).
-  When `ω` is closed and `M` Hausdorff, each bubble extends, by the removal of the singularity at
-  infinity, to a smooth map `b` of the Riemann sphere, pseudoholomorphic for the frozen structure
-  `J(z, ·)` (in the namespace `TauCeti.SmoothTwoForm`,
-  `IsNondegenerate.exists_ofReal_sphereIntegral_eq_lintegral_eval₂`, in
-  `TauCeti.Geometry.Symplectic.Floer.Compactness.Sphere`), and the symplectic area `ω(B)` of its
-  class `B = b_*[S²] ∈ π₂(M)` is the area of the bubble. So every bubbling point `z` carries a
-  pseudoholomorphic sphere whose class has area between the quantum `κ z` and the mass `m z`
-  (`IsNondegenerate.exists_isPseudoholomorphic_onePoint_sphereIntegral_mem_Icc`), so positive.
-  For Floer cylinders this is
-  `exists_pos_forall_exists_sphereIntegral_mem_Icc_subseq_off_finset_translates_cylindrical`; for
-  continuation cylinders it is in
-  `TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Bubble`.
+* *Compactness with sphere bubbles* (in the same namespace,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_sphereIntegral_mem_Icc_subseq_off_finset_translates_of_ends)}`exists_pos_forall_exists_sphereIntegral_mem_Icc_subseq_off_finset_translates_of_ends`).
+  When $`\omega` is closed and $`M` Hausdorff, each bubble extends, by the removal of the
+  singularity at infinity, to a smooth map $`b` of the Riemann sphere, pseudoholomorphic for the
+  frozen structure $`J(z, \cdot)` (in the namespace {name}`TauCeti.SmoothTwoForm`,
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_ofReal_sphereIntegral_eq_lintegral_eval₂)}`IsNondegenerate.exists_ofReal_sphereIntegral_eq_lintegral_eval₂`,
+  in {module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Sphere`), and the symplectic area
+  $`\omega(B)` of its class $`B = b_*[S^2] \in \pi_2(M)` is the area of the bubble. So every
+  bubbling point $`z` carries a pseudoholomorphic sphere whose class has area between the quantum
+  $`\kappa z` and the mass $`m z`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_isPseudoholomorphic_onePoint_sphereIntegral_mem_Icc)}`IsNondegenerate.exists_isPseudoholomorphic_onePoint_sphereIntegral_mem_Icc`),
+  so positive. For Floer cylinders this is
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_sphereIntegral_mem_Icc_subseq_off_finset_translates_cylindrical)}`exists_pos_forall_exists_sphereIntegral_mem_Icc_subseq_off_finset_translates_cylindrical`;
+  for continuation cylinders it is in
+  {module -checked}`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Bubble`.
 
 The iteration of bubbling to sphere trees and the breaking of Floer cylinders along the ends are
 not treated here.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off at the points where energy concentrates) and Section 8.1 (bubbles of
   inhomogeneous equations for the frozen structure).
 -/
@@ -104,25 +110,28 @@ section OfEnds
 variable {Ks Kt : ℝ × ℝ → M → ℝ}
   {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
-/-- **Gromov–Floer compactness in a closed manifold for Floer data independent of `s` near the
-ends, with a bubble at every bubbling point.** Let `ω` be a nondegenerate two-form on a compact
-boundaryless manifold `M`. Let `K = K_s ds + K_t dt` have `C³` components and let `J(z, x)` be
-almost complex structures tamed by `ω` and `C²` in the charts of `M`, all of period one in `t` and
-independent of `s` for `s ≤ a` and for `s ≥ b`, as for a continuation homotopy, with every frozen
-structure `J(z, ·)` a smooth almost complex structure. Let `e : M → F` be an injective `C¹` map
-into a normed space, such as the Whitney embedding. There are a threshold `δ > 0` and quanta
-`κ z > 0` with the following property. Let `uₖ : ℝ × ℝ → M` be smooth solutions of the Floer
-equation `(du - X_K)^{0,1} = 0` for `J(z, u)`, of period one in `t`, with integrable Floer energy
-density over the strip `ℝ × [0, 1)` and Floer energy over it at most `E₀`. Then the subsequence
-`φ`, the finite set `Z` of bubbling points in the strip, the limit `v` and the masses `m` of the
-compactness theorem with masses for such data (in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_translates_of_ends`)
-can be chosen so that, besides its conclusions, every bubbling point `z ∈ Z` carries a bubble:
-there are a further subsequence `ψ`, centres `cₙ → z`, scales `εₙ > 0` with `εₙ → 0` and a smooth
-plane `w : ℝ × ℝ → M`, holomorphic for the frozen structure `J(z, ·)`, such that the rescaled maps
-`y ↦ u_{φ (ψ n)}(cₙ + εₙ y)` converge to `w` locally uniformly through `e`, and the area
-`∫ ω(∂ₛw, ∂ₜw)` of `w` lies between `κ z` and the mass `m z` lost at `z`. -/
+/-- *Gromov–Floer compactness in a closed manifold for Floer data independent of $`s` near the ends,
+with a bubble at every bubbling point.* Let {lean}`ω` be a nondegenerate two-form on a compact
+boundaryless manifold {lean}`M`. Let $`K = K_s ds + K_t dt` have $`C^3` components and let
+$`J(z, x)` be almost complex structures tamed by {lean}`ω` and $`C^2` in the charts of {lean}`M`,
+all of period one in $`t` and independent of $`s` for $`s \le a` and for $`s \ge b`, as for a
+continuation homotopy, with every frozen structure $`J(z, \cdot)` a smooth almost complex structure.
+Let $`e : M \to F` be an injective $`C^1` map into a normed space, such as the Whitney embedding.
+There are a threshold $`\delta > 0` and quanta $`\kappa z > 0` with the following property. Let
+$`u_k : \mathbb{R} \times \mathbb{R} \to M` be smooth solutions of the Floer equation
+$`(du - X_K)^{0,1} = 0` for $`J(z, u)`, of period one in $`t`, with integrable Floer energy density
+over the strip $`\mathbb{R} \times [0, 1)` and Floer energy over it at most $`E_0`. Then the
+subsequence $`\varphi`, the finite set $`Z` of bubbling points in the strip, the limit $`v` and the
+masses $`m` of the compactness theorem with masses for such data (in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_translates_of_ends`)
+can be chosen so that, besides its conclusions, every bubbling point $`z \in Z` carries a bubble:
+there are a further subsequence $`\psi`, centres $`c_n \to z`, scales $`\varepsilon_n > 0` with
+$`\varepsilon_n \to 0` and a smooth plane $`w : \mathbb{R} \times \mathbb{R} \to M`, holomorphic for
+the frozen structure $`J(z, \cdot)`, such that the rescaled maps
+$`y \mapsto u_{\varphi (\psi n)}(c_n + \varepsilon_n y)` converge to $`w` locally uniformly through
+{lean}`e`, and the area $`\int \omega(\partial_s w, \partial_t w)` of $`w` lies between $`\kappa z`
+and the mass $`m z` lost at $`z`. -/
 theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_translates_of_ends
     (hω : ω.IsNondegenerate) (hKs : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry Ks))
     (hKt : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry Kt))
@@ -211,15 +220,17 @@ theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_
     (fun n y _ ↦ floerEnergyDensity_nonneg hω (hJt _ _) (hfl _ y))
     ((hm z hz).mono fun ρ h ↦ h.comp hψ.tendsto_atTop) hwle
 
-/-- **Gromov–Floer compactness in a closed manifold for Floer data independent of `s` near the
-ends, with a pseudoholomorphic sphere at every bubbling point.** Under the hypotheses of
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_translates_of_ends`, with
-`ω` moreover closed and `M` Hausdorff, its conclusions hold with spheres in place of planes: every
-bubbling point `z ∈ Z` carries a smooth map `b` of the Riemann sphere, pseudoholomorphic for the
-frozen structure `J(z, ·)`, to which the rescaled maps `y ↦ u_{φ (ψ n)}(cₙ + εₙ y)` converge
-locally uniformly through `e` on the plane, read in the real coordinates `y = (Re ζ, Im ζ)`, and
-the symplectic area `ω(B)` of its class `B = b_*[S²] ∈ π₂(M, b ∞)` lies between the quantum `κ z`
-and the mass `m z` lost at `z`. In particular `B` has positive area. -/
+/-- *Gromov–Floer compactness in a closed manifold for Floer data independent of $`s` near the ends,
+with a pseudoholomorphic sphere at every bubbling point.* Under the hypotheses of
+{name}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_translates_of_ends`,
+with {lean}`ω` moreover closed and {lean}`M` Hausdorff, its conclusions hold with spheres in place
+of planes: every bubbling point $`z \in Z` carries a smooth map {lean}`b` of the Riemann sphere,
+pseudoholomorphic for the frozen structure $`J(z, \cdot)`, to which the rescaled maps
+$`y \mapsto u_{\varphi (\psi n)}(c_n + \varepsilon_n y)` converge locally uniformly through
+{lean}`e` on the plane, read in the real coordinates
+$`y = (\operatorname{Re} \zeta, \operatorname{Im} \zeta)`, and the symplectic area $`\omega(B)` of
+its class $`B = b_*[S^2] \in \pi_2(M, b(\infty))` lies between the quantum $`\kappa z` and the mass
+$`m z` lost at $`z`. In particular $`B` has positive area. -/
 theorem exists_pos_forall_exists_sphereIntegral_mem_Icc_subseq_off_finset_translates_of_ends
     [T2Space M] (hω : ω.IsNondegenerate) (hωc : ω.IsClosed)
     (hKs : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry Ks))
@@ -292,19 +303,22 @@ section Cylindrical
 
 variable {H : ℝ → M → ℝ} {J : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
-/-- **A bubble at every energy concentration point of Floer cylinders in a closed manifold.** Let
-`ω` be a nondegenerate two-form on a closed manifold `M`, let `H` be a `C²` Hamiltonian, and let
-`J_t(x)` be structures on the tangent spaces of `M`, tamed by `ω` and `C¹` read in the chart at
-every point of `M`, with every frozen structure `J_t` a smooth almost complex structure. Let
-`e : M → F` be an injective `C¹` map into a normed space, such as the Whitney embedding. There are
-quanta `κ z > 0` with the following property. Let `uₙ : ℝ × ℝ → M` be smooth solutions of the
-Floer equation `∂ₛu + J_t(u) (∂ₜu - X_{H_t}(u)) = 0`, and suppose that energy at least `δ > 0`
-concentrates at a point `z₀ = (s₀, t₀)`: every disc about `z₀` eventually carries energy at least
-`δ`. Then there are a subsequence `φ`, centres `cₙ → z₀`, scales `εₙ > 0` with `εₙ → 0`, and a
-smooth plane `w : ℝ × ℝ → M`, holomorphic for `J_{t₀}`, such that the rescaled maps
-`y ↦ u_{φ n}(cₙ + εₙ y)` converge to `w` locally uniformly through `e`, and the area
-`∫ ω(∂ₛw, ∂ₜw)` of `w` is at least `κ z₀` and, for every `r > 0`, at most the lower limit of the
-energies of the `u_{φ n}` over the disc of radius `r` about `z₀`. -/
+/-- *A bubble at every energy concentration point of Floer cylinders in a closed manifold.* Let
+{lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`H` be a $`C^2`
+Hamiltonian, and let $`J_t(x)` be structures on the tangent spaces of {lean}`M`, tamed by {lean}`ω`
+and $`C^1` read in the chart at every point of {lean}`M`, with every frozen structure $`J_t` a
+smooth almost complex structure. Let $`e : M \to F` be an injective $`C^1` map into a normed space,
+such as the Whitney embedding. There are quanta $`\kappa z > 0` with the following property. Let
+$`u_n : \mathbb{R} \times \mathbb{R} \to M` be smooth solutions of the Floer equation
+$`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0`, and suppose that energy at least
+$`\delta > 0` concentrates at a point $`z_0 = (s_0, t_0)`: every disc about $`z_0` eventually
+carries energy at least $`\delta`. Then there are a subsequence $`\varphi`, centres $`c_n \to z_0`,
+scales $`\varepsilon_n > 0` with $`\varepsilon_n \to 0`, and a smooth plane
+$`w : \mathbb{R} \times \mathbb{R} \to M`, holomorphic for $`J_{t_0}`, such that the rescaled maps
+$`y \mapsto u_{\varphi n}(c_n + \varepsilon_n y)` converge to $`w` locally uniformly through
+{lean}`e`, and the area $`\int \omega(\partial_s w, \partial_t w)` of $`w` is at least $`\kappa z_0`
+and, for every $`r > 0`, at most the lower limit of the energies of the $`u_{\varphi n}` over the
+disc of radius $`r` about $`z_0`. -/
 theorem exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_cylindrical
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 2 (uncurry H))
     (hJ : ∀ α, ContDiffOn ℝ 1 (Floer.almostComplexInChartAt I α J)
@@ -340,24 +354,27 @@ theorem exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_cyli
       (n := 1) hH hJ α).1)
     (fun z ↦ hJt z.2) (fun z ↦ hJ₀ z.2) he he_inj
 
-/-- **Gromov–Floer compactness for Floer cylinders in a closed manifold, with a bubble at every
-bubbling point.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `H` be a `C³`
-Hamiltonian of period one in time, and let `J_t(x)` be almost complex structures on the tangent
-spaces of `M`, of period one in `t`, tamed by `ω` and `C²` in the charts of `M`, with every frozen
-structure `J_t` a smooth almost complex structure. Let `e : M → F` be an injective `C¹` map into a
-normed space, such as the Whitney embedding. There are a threshold `δ > 0` and quanta `κ z > 0`
-with the following property. Let `uₖ : ℝ × ℝ → M` be smooth solutions of the Floer equation
-`∂ₛu + J_t(u) (∂ₜu - X_{H_t}(u)) = 0`, of period one in `t`, with integrable Floer energy density
-over the strip `ℝ × [0, 1)` and Floer energy over it at most `E₀`. Then the subsequence `φ`, the
-finite set `Z` of bubbling points in the strip, the limit `v` and the masses `m` of the
-compactness theorem with masses for Floer cylinders (in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_translates_cylindrical`)
-can be chosen so that, besides its conclusions, every bubbling point `z = (s, t) ∈ Z` carries a
-bubble: there are a further subsequence `ψ`, centres `cₙ → z`, scales `εₙ > 0` with `εₙ → 0` and
-a smooth plane `w : ℝ × ℝ → M`, holomorphic for the frozen structure `J_t`, such that the rescaled
-maps `y ↦ u_{φ (ψ n)}(cₙ + εₙ y)` converge to `w` locally uniformly through `e`, and the area
-`∫ ω(∂ₛw, ∂ₜw)` of `w` lies between `κ z` and the mass `m z` lost at `z`. -/
+/-- *Gromov–Floer compactness for Floer cylinders in a closed manifold, with a bubble at every
+bubbling point.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let
+{lean}`H` be a $`C^3` Hamiltonian of period one in time, and let $`J_t(x)` be almost complex
+structures on the tangent spaces of {lean}`M`, of period one in $`t`, tamed by {lean}`ω` and $`C^2`
+in the charts of {lean}`M`, with every frozen structure $`J_t` a smooth almost complex structure.
+Let $`e : M \to F` be an injective $`C^1` map into a normed space, such as the Whitney embedding.
+There are a threshold $`\delta > 0` and quanta $`\kappa z > 0` with the following property. Let
+$`u_k : \mathbb{R} \times \mathbb{R} \to M` be smooth solutions of the Floer equation
+$`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0`, of period one in $`t`, with integrable
+Floer energy density over the strip $`\mathbb{R} \times [0, 1)` and Floer energy over it at most
+$`E_0`. Then the subsequence $`\varphi`, the finite set $`Z` of bubbling points in the strip, the
+limit $`v` and the masses $`m` of the compactness theorem with masses for Floer cylinders (in the
+namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_translates_cylindrical`)
+can be chosen so that, besides its conclusions, every bubbling point $`z = (s, t) \in Z` carries a
+bubble: there are a further subsequence $`\psi`, centres $`c_n \to z`, scales $`\varepsilon_n > 0`
+with $`\varepsilon_n \to 0` and a smooth plane $`w : \mathbb{R} \times \mathbb{R} \to M`,
+holomorphic for the frozen structure $`J_t`, such that the rescaled maps
+$`y \mapsto u_{\varphi (\psi n)}(c_n + \varepsilon_n y)` converge to $`w` locally uniformly through
+{lean}`e`, and the area $`\int \omega(\partial_s w, \partial_t w)` of $`w` lies between $`\kappa z`
+and the mass $`m z` lost at $`z`. -/
 theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_translates_cylindrical
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H))
     (hHper : Periodic H 1)
@@ -423,21 +440,22 @@ theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_
     (fun _ t ↦ hJper t) (a := 0) (b := 0) (fun _ _ _ ↦ rfl) (fun _ _ _ ↦ rfl) (fun _ _ _ ↦ rfl)
     (fun _ _ _ ↦ rfl) (fun _ _ _ ↦ rfl) (fun _ _ _ ↦ rfl) he he_inj
 
-/-- **Gromov–Floer compactness for Floer cylinders in a closed manifold, with a pseudoholomorphic
-sphere at every bubbling point.** Let `ω` be a closed nondegenerate two-form on a closed Hausdorff
-manifold `M`, such as the symplectic form of a closed symplectic manifold, let `H` be a `C³`
-Hamiltonian of period one in time, and let `J_t(x)` be almost complex structures on the tangent
-spaces of `M`, of period one in `t`, tamed by `ω` and `C²` in the charts of `M`, with every frozen
-structure `J_t` a smooth almost complex structure. Let `e : M → F` be an injective `C¹` map into a
-normed space, such as the Whitney embedding. There are a threshold `δ > 0` and quanta `κ z > 0`
-such that the conclusions of
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_translates_cylindrical`
-hold with spheres in place of planes: every bubbling point `z = (s, t) ∈ Z` carries a smooth map
-`b` of the Riemann sphere, pseudoholomorphic for the frozen structure `J_t`, to which the rescaled
-maps `y ↦ u_{φ (ψ n)}(cₙ + εₙ y)` converge locally uniformly through `e` on the plane, read in the
-real coordinates `y = (Re ζ, Im ζ)`, and the symplectic area `ω(B)` of its class
-`B = b_*[S²] ∈ π₂(M, b ∞)` lies between `κ z` and the mass `m z` lost at `z`. In particular `B` has
-positive area. -/
+/-- *Gromov–Floer compactness for Floer cylinders in a closed manifold, with a pseudoholomorphic
+sphere at every bubbling point.* Let {lean}`ω` be a closed nondegenerate two-form on a closed
+Hausdorff manifold {lean}`M`, such as the symplectic form of a closed symplectic manifold, let
+{lean}`H` be a $`C^3` Hamiltonian of period one in time, and let $`J_t(x)` be almost complex
+structures on the tangent spaces of {lean}`M`, of period one in $`t`, tamed by {lean}`ω` and $`C^2`
+in the charts of {lean}`M`, with every frozen structure $`J_t` a smooth almost complex structure.
+Let $`e : M \to F` be an injective $`C^1` map into a normed space, such as the Whitney embedding.
+There are a threshold $`\delta > 0` and quanta $`\kappa z > 0` such that the conclusions of
+{name}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_translates_cylindrical`
+hold with spheres in place of planes: every bubbling point $`z = (s, t) \in Z` carries a smooth map
+$`b` of the Riemann sphere, pseudoholomorphic for the frozen structure $`J_t`, to which the rescaled
+maps $`y \mapsto u_{\varphi (\psi n)}(c_n + \varepsilon_n y)` converge locally uniformly through
+{lean}`e` on the plane, read in the real coordinates
+$`y = (\operatorname{Re} \zeta, \operatorname{Im} \zeta)`, and the symplectic area $`\omega(B)` of
+its class $`B = b_*[S^2] \in \pi_2(M, b(\infty))` lies between $`\kappa z` and the mass $`m z` lost
+at $`z`. In particular $`B` has positive area. -/
 theorem exists_pos_forall_exists_sphereIntegral_mem_Icc_subseq_off_finset_translates_cylindrical
     [T2Space M]
     (hω : ω.IsNondegenerate) (hωc : ω.IsClosed)

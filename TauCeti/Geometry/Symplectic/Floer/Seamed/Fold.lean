@@ -9,75 +9,83 @@ public import TauCeti.Geometry.Symplectic.Floer.Manifold
 public import TauCeti.Geometry.Symplectic.Manifold.TwistedProd
 import TauCeti.Geometry.Symplectic.JHolomorphic.Conj
 import TauCeti.MeasureTheory.Function.Jacobian.Plane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Folding seamed Floer cylinders into strips
 
-The Floer theory of a symplectomorphism of `(M, σ)` counts seamed cylinders: maps
-`v : ℝ × ℝ → M` with the seam condition `v(s, t + 1) = φ(v(s, t))` for a symplectomorphism `φ`,
-so that each slice `v(s, ·)` restricts to a `φ`-seamed path (`TauCeti.SeamedPath`), solving the
-Cauchy–Riemann equation `∂_s v + J_t ∂_t v = 0` for a family `J_t` of almost complex structures.
-Folding such a cylinder
-along the line `t = 0` turns it into a strip in the product `M × M` with Lagrangian boundary
-conditions on the diagonal and on a graph. Its **fold** is
+The Floer theory of a symplectomorphism of $`(M, \sigma)` counts seamed cylinders: maps
+$`v : \mathbb{R} \times \mathbb{R} \to M` with the seam condition $`v(s, t + 1) = \varphi(v(s, t))`
+for a symplectomorphism $`\varphi`, so that each slice $`v(s, \cdot)` restricts to a
+$`\varphi`-seamed path
+({name (scope := "TauCeti.Topology.PathSpace.Seamed.Basic")}`TauCeti.SeamedPath`), solving the
+Cauchy–Riemann equation $`\partial_s v + J_t \partial_t v = 0` for a family $`J_t` of almost complex
+structures. Folding such a cylinder along the line $`t = 0` turns it into a strip in the product
+$`M \times M` with Lagrangian boundary conditions on the diagonal and on a graph. Its *fold* is
 
-`w(s, t) = (v(s / 2, t / 2), v(s / 2, -t / 2))` (`TauCeti.Floer.fold`),
+$`w(s, t) = (v(s / 2, t / 2), v(s / 2, -t / 2))` ({forward}`TauCeti.Floer.fold`),
 
-on the strip `ℝ × [0, 1]`, so that both the `s`- and the `t`-coordinate are rescaled by `1 / 2`.
-The two halves `ℝ × [0, 1/2]` and `ℝ × [-1/2, 0]` of one period of the cylinder become the two
-components of the fold; the second is reflected in `t`.
+on the strip $`\mathbb{R} \times [0, 1]`, so that both the $`s`- and the $`t`-coordinate are
+rescaled by $`1 / 2`. The two halves $`\mathbb{R} \times [0, 1/2]` and
+$`\mathbb{R} \times [-1/2, 0]` of one period of the cylinder become the two components of the fold;
+the second is reflected in $`t`.
 
-* **Boundary conditions.** On the line `t = 0` the fold lies on the diagonal
-  (`TauCeti.Floer.fold_apply_zero`). On the line `t = 1` the seam condition gives
-  `w(s, 1) = (φ y, y)` with `y = v(s / 2, -1/2)` (`TauCeti.Floer.fold_apply_one`). For a
-  diffeomorphism `φ` this is the graph `{(x, φ⁻¹ x)}` of `φ⁻¹`. For the twisted product form
-  `pr₁^* σ - pr₂^* σ` the diagonal and the graph of `φ⁻¹` are Lagrangian when `φ` preserves `σ`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianEmbedding_diagonal` and
-  `TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianEmbedding_graph_iff`).
-* **The equation.** The differential of the fold is
-  `dw(a, b) = (½ dv(a, b), ½ dv(a, -b))`, the two components taken at the two points of the
-  cylinder (`TauCeti.Floer.tangentSpaceProdEquiv_mfderiv_fold_apply`). The reflection
-  `(a, b) ↦ (a, -b)` is antiholomorphic, so `w` is holomorphic for the structure
-  `J_{t/2} ⊕ (-J_{-t/2})` exactly when `v` is holomorphic for `J_{t/2}` at `(s / 2, t / 2)` and for
-  `J_{-t/2}` at `(s / 2, -t / 2)` (`TauCeti.Floer.isComplexLinearMap_mfderiv_fold_iff`). So the
-  fold of `v` solves the Cauchy–Riemann equation on the strip `ℝ × [0, 1]` exactly when `v`
-  solves it on `ℝ × [-1/2, 1/2]`
-  (`TauCeti.Floer.forall_isComplexLinearMap_mfderiv_fold_iff`, for structures that may depend on
-  the domain point). The folded structure is compatible with, or tamed by, the twisted product
-  form whenever the `J_t` are with `σ`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.compatible_symplecticFormAt_twistedProd` and
-  `TauCeti.SmoothTwoForm.IsNondegenerate.tames_symplecticFormAt_twistedProd`).
-* **Energy.** The symplectic area density of the fold for the twisted product form is
-  `¼ (σ(∂_s v, ∂_t v)(s / 2, t / 2) + σ(∂_s v, ∂_t v)(s / 2, -t / 2))`
-  (`TauCeti.SmoothTwoForm.floerEnergyDensity_twistedProd_fold`): the reflection reverses the
-  orientation and the sign of the second form at once. By the change of variables formula the
-  energy of the fold on the strip `ℝ × [0, 1]` is the energy of `v` on one period
-  `ℝ × [-1/2, 1/2]` of the cylinder
-  (`TauCeti.SmoothTwoForm.integral_floerEnergyDensity_twistedProd_fold`).
+* *Boundary conditions.* On the line $`t = 0` the fold lies on the diagonal
+  ({forward}`TauCeti.Floer.fold_apply_zero`). On the line $`t = 1` the seam condition gives
+  $`w(s, 1) = (\varphi y, y)` with $`y = v(s / 2, -1/2)` ({forward}`TauCeti.Floer.fold_apply_one`).
+  For a diffeomorphism $`\varphi` this is the graph $`\{(x, \varphi^{-1} x)\}` of $`\varphi^{-1}`.
+  For the twisted product form $`\operatorname{pr}_1^* \sigma - \operatorname{pr}_2^* \sigma` the
+  diagonal and the graph of $`\varphi^{-1}` are Lagrangian when $`\varphi` preserves $`\sigma`
+  ({name (scope := "TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Graph")}`TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianEmbedding_diagonal`
+  and
+  {name (scope := "TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Graph")}`TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianEmbedding_graph_iff`).
+* *The equation.* The differential of the fold is
+  $`dw(a, b) = (\tfrac{1}{2} dv(a, b), \tfrac{1}{2} dv(a, -b))`, the two components taken at the two
+  points of the cylinder ({forward}`TauCeti.Floer.tangentSpaceProdEquiv_mfderiv_fold_apply`). The
+  reflection $`(a, b) \mapsto (a, -b)` is antiholomorphic, so $`w` is holomorphic for the structure
+  $`J_{t/2} \oplus (-J_{-t/2})` exactly when $`v` is holomorphic for $`J_{t/2}` at $`(s / 2, t / 2)`
+  and for $`J_{-t/2}` at $`(s / 2, -t / 2)`
+  ({forward}`TauCeti.Floer.isComplexLinearMap_mfderiv_fold_iff`). So the fold of $`v` solves the
+  Cauchy–Riemann equation on the strip $`\mathbb{R} \times [0, 1]` exactly when $`v` solves it on
+  $`\mathbb{R} \times [-1/2, 1/2]`
+  ({forward}`TauCeti.Floer.forall_isComplexLinearMap_mfderiv_fold_iff`, for structures that may
+  depend on the domain point). The folded structure is compatible with, or tamed by, the twisted
+  product form whenever the $`J_t` are with $`\sigma`
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.compatible_symplecticFormAt_twistedProd` and
+  {name}`TauCeti.SmoothTwoForm.IsNondegenerate.tames_symplecticFormAt_twistedProd`).
+* *Energy.* The symplectic area density of the fold for the twisted product form is
+  $`\tfrac{1}{4} (\sigma(\partial_s v, \partial_t v)(s / 2, t / 2) + \sigma(\partial_s v, \partial_t v)(s / 2, -t / 2))`
+  ({forward}`TauCeti.SmoothTwoForm.floerEnergyDensity_twistedProd_fold`): the reflection reverses
+  the orientation and the sign of the second form at once. By the change of variables formula the
+  energy of the fold on the strip $`\mathbb{R} \times [0, 1]` is the energy of $`v` on one period
+  $`\mathbb{R} \times [-1/2, 1/2]` of the cylinder
+  ({forward}`TauCeti.SmoothTwoForm.integral_floerEnergyDensity_twistedProd_fold`).
 
 These are pointwise and integral identities for classical maps; no completion, compactness or
 transversality is involved.
 
 ## Main declarations
 
-* `TauCeti.Floer.fold`: the fold `(s, t) ↦ (v(s / 2, t / 2), v(s / 2, -t / 2))` of a map
-  `v : ℝ × ℝ → M`.
-* `TauCeti.Floer.fold_apply_zero`, `TauCeti.Floer.fold_apply_one`: the diagonal and graph boundary
-  conditions.
-* `TauCeti.Floer.isComplexLinearMap_mfderiv_fold_iff`,
-  `TauCeti.Floer.forall_isComplexLinearMap_mfderiv_fold_iff`: the fold is holomorphic exactly when
-  the cylinder is.
-* `TauCeti.SmoothTwoForm.floerEnergyDensity_twistedProd_fold`,
-  `TauCeti.SmoothTwoForm.integral_floerEnergyDensity_twistedProd_fold`: the energy density of the
-  fold and the equality of energies.
+* {forward}`TauCeti.Floer.fold`: the fold $`(s, t) \mapsto (v(s / 2, t / 2), v(s / 2, -t / 2))` of a
+  map $`v : \mathbb{R} \times \mathbb{R} \to M`.
+* {forward}`TauCeti.Floer.fold_apply_zero`, {forward}`TauCeti.Floer.fold_apply_one`: the diagonal
+  and graph boundary conditions.
+* {forward}`TauCeti.Floer.isComplexLinearMap_mfderiv_fold_iff`,
+  {forward}`TauCeti.Floer.forall_isComplexLinearMap_mfderiv_fold_iff`: the fold is holomorphic
+  exactly when the cylinder is.
+* {forward}`TauCeti.SmoothTwoForm.floerEnergyDensity_twistedProd_fold`,
+  {forward}`TauCeti.SmoothTwoForm.integral_floerEnergyDensity_twistedProd_fold`: the energy density
+  of the fold and the equality of energies.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. 120 (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. 120 (1989),
   575–611.
-* D. McDuff, D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS Colloquium
+* D. McDuff, D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS Colloquium
   Publications 52, 2012, Section 9.1 (the graph of a symplectomorphism and the diagonal as
-  Lagrangian boundary conditions in `M × M⁻`).
+  Lagrangian boundary conditions in $`M \times M^-`).
 -/
 
 public section
@@ -91,9 +99,10 @@ namespace TauCeti.Floer
 
 variable {M : Type*} {v : ℝ × ℝ → M} {z : ℝ × ℝ}
 
-/-- **The fold of a map `v : ℝ × ℝ → M`**, the map `(s, t) ↦ (v(s / 2, t / 2), v(s / 2, -t / 2))`
-into `M × M`. On the strip `ℝ × [0, 1]` it records one period `ℝ × [-1/2, 1/2]` of `v`, the half
-with negative `t` reflected. -/
+/-- *The fold of a map $`v : \mathbb{R} \times \mathbb{R} \to M`*, the map
+$`(s, t) \mapsto (v(s / 2, t / 2), v(s / 2, -t / 2))` into $`M \times M`. On the strip
+$`\mathbb{R} \times [0, 1]` it records one period $`\mathbb{R} \times [-1/2, 1/2]` of {lean}`v`, the
+half with negative $`t` reflected. -/
 def fold (v : ℝ × ℝ → M) (z : ℝ × ℝ) : M × M :=
   (v (z.1 / 2, z.2 / 2), v (z.1 / 2, -z.2 / 2))
 
@@ -102,13 +111,13 @@ theorem fold_apply (v : ℝ × ℝ → M) (z : ℝ × ℝ) :
     fold v z = (v (z.1 / 2, z.2 / 2), v (z.1 / 2, -z.2 / 2)) :=
   (rfl)
 
-/-- **The diagonal boundary condition.** On the line `t = 0` the fold lies on the diagonal. -/
+/-- *The diagonal boundary condition.* On the line $`t = 0` the fold lies on the diagonal. -/
 theorem fold_apply_zero (v : ℝ × ℝ → M) (s : ℝ) : fold v (s, 0) = (v (s / 2, 0), v (s / 2, 0)) := by
   simp
 
-/-- **The graph boundary condition.** If `v` satisfies the seam condition
-`v(s, t + 1) = φ(v(s, t))`, then on the line `t = 1` the fold is the point `(φ y, y)`, with
-`y = v(s / 2, -1/2)`. -/
+/-- *The graph boundary condition.* If {lean}`v` satisfies the seam condition
+$`v(s, t + 1) = \varphi(v(s, t))`, then on the line $`t = 1` the fold is the point
+$`(\varphi y, y)`, with $`y = v(s / 2, -1/2)`. -/
 theorem fold_apply_one {φ : M → M} (hv : ∀ z : ℝ × ℝ, v (z.1, z.2 + 1) = φ (v z)) (s : ℝ) :
     fold v (s, 1) = (φ (v (s / 2, -1 / 2)), v (s / 2, -1 / 2)) := by
   rw [fold_apply, ← hv]
@@ -119,11 +128,11 @@ theorem fold_apply_one {φ : M → M} (hv : ∀ z : ℝ × ℝ, v (z.1, z.2 + 1)
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The linear map `(s, t) ↦ (s / 2, t / 2)` giving the first component of the fold. -/
+/-- The linear map $`(s, t) \mapsto (s / 2, t / 2)` giving the first component of the fold. -/
 private def foldUpper : ℝ × ℝ →L[ℝ] ℝ × ℝ :=
   ((2⁻¹ : ℝ) • ContinuousLinearMap.id ℝ ℝ).prodMap ((2⁻¹ : ℝ) • ContinuousLinearMap.id ℝ ℝ)
 
-/-- The linear map `(s, t) ↦ (s / 2, -t / 2)` giving the second component of the fold. -/
+/-- The linear map $`(s, t) \mapsto (s / 2, -t / 2)` giving the second component of the fold. -/
 private def foldLower : ℝ × ℝ →L[ℝ] ℝ × ℝ :=
   ((2⁻¹ : ℝ) • ContinuousLinearMap.id ℝ ℝ).prodMap ((-2⁻¹ : ℝ) • ContinuousLinearMap.id ℝ ℝ)
 
@@ -151,7 +160,8 @@ private theorem injective_foldLower : Injective foldLower := fun x y h ↦ by
   simp only [foldLower_apply, Prod.mk.injEq] at h
   ext <;> linarith [h.1, h.2]
 
-/-- The first half of the fold carries the strip `ℝ × [0, 1]` onto `ℝ × [0, 1/2]`. -/
+/-- The first half of the fold carries the strip $`\mathbb{R} \times [0, 1]` onto
+$`\mathbb{R} \times [0, 1/2]`. -/
 private theorem image_foldUpper :
     foldUpper '' ((univ : Set ℝ) ×ˢ Icc 0 1) = (univ : Set ℝ) ×ˢ Icc 0 (1 / 2) := by
   ext ⟨a, b⟩
@@ -163,7 +173,8 @@ private theorem image_foldUpper :
   · rintro ⟨hb₀, hb₁⟩
     exact ⟨2 * a, 2 * b, ⟨by linarith, by linarith⟩, by ring, by ring⟩
 
-/-- The second half of the fold carries the strip `ℝ × [0, 1]` onto `ℝ × [-1/2, 0]`. -/
+/-- The second half of the fold carries the strip $`\mathbb{R} \times [0, 1]` onto
+$`\mathbb{R} \times [-1/2, 0]`. -/
 private theorem image_foldLower :
     foldLower '' ((univ : Set ℝ) ×ˢ Icc 0 1) = (univ : Set ℝ) ×ˢ Icc (-(1 / 2)) 0 := by
   ext ⟨a, b⟩
@@ -185,21 +196,22 @@ private theorem lower_mem_period (hz : z ∈ (univ : Set ℝ) ×ˢ Icc 0 1) :
   simp only [mem_prod, mem_univ, mem_Icc, true_and] at hz ⊢
   constructor <;> linarith [hz.1, hz.2]
 
-/-- The reflection `(a, b) ↦ (a, -b)` negates the imaginary unit `(0, 1)` of the plane:
-`stdComplexLineConj_apply_imag` with the conjugation written out, as it occurs in the fold. -/
+/-- The reflection $`(a, b) \mapsto (a, -b)` negates the imaginary unit $`(0, 1)` of the plane:
+{name}`stdComplexLineConj_apply_imag` with the conjugation written out, as it occurs in the fold. -/
 private theorem reflect_stdComplexLineImag :
     ((stdComplexLineImag : ℝ × ℝ).1, -(stdComplexLineImag : ℝ × ℝ).2) = -stdComplexLineImag :=
   (stdComplexLineConj_apply _).symm.trans stdComplexLineConj_apply_imag
 
-/-- The reflection `(a, b) ↦ (a, -b)` fixes the real unit `(1, 0)` of the plane:
-`stdComplexLineConj_apply_real` with the conjugation written out, as it occurs in the fold. -/
+/-- The reflection $`(a, b) \mapsto (a, -b)` fixes the real unit $`(1, 0)` of the plane:
+{name}`stdComplexLineConj_apply_real` with the conjugation written out, as it occurs in the fold. -/
 private theorem reflect_stdComplexLineReal :
     ((stdComplexLineReal : ℝ × ℝ).1, -(stdComplexLineReal : ℝ × ℝ).2) = stdComplexLineReal :=
   (stdComplexLineConj_apply _).symm.trans stdComplexLineConj_apply_real
 
 /-- The linear algebra behind the Cauchy–Riemann equation of the fold: a map
-`a ↦ (½ A a, ½ B (a.1, -a.2))` is complex linear for `J₁ ⊕ (-J₂)` exactly when `A` is complex
-linear for `J₁` and `B` for `J₂`, since the reflection `(a, b) ↦ (a, -b)` is antiholomorphic. -/
+$`a \mapsto (\tfrac{1}{2} A(a), \tfrac{1}{2} B(a_1, -a_2))` is complex linear for
+$`J_1 \oplus (-J_2)` exactly when {lean}`A` is complex linear for {lean}`J₁` and {lean}`B` for
+{lean}`J₂`, since the reflection $`(a, b) \mapsto (a, -b)` is antiholomorphic. -/
 private theorem isComplexLinearMap_of_apply_eq_smul_iff {V W : Type*} [AddCommGroup V]
     [Module ℝ V] [AddCommGroup W] [Module ℝ W] {J₁ : AlmostComplexStructure V}
     {J₂ : AlmostComplexStructure W} {A : ℝ × ℝ →ₗ[ℝ] V} {B : ℝ × ℝ →ₗ[ℝ] W}
@@ -217,10 +229,10 @@ private theorem isComplexLinearMap_of_apply_eq_smul_iff {V W : Type*} [AddCommGr
 
 /-! ### The differential of the fold and the Cauchy–Riemann equation -/
 
-/-- **The differential of the fold.** If `v` is differentiable at the two points
-`(s / 2, ± t / 2)`, then the differential of the fold at `(s, t)` is
-`(a, b) ↦ (½ dv(a, b), ½ dv(a, -b))`, the two components taken at `(s / 2, t / 2)` and at
-`(s / 2, -t / 2)`. -/
+/-- *The differential of the fold.* If {lean}`v` is differentiable at the two points
+$`(s / 2, \pm t / 2)`, then the differential of the fold at $`(s, t)` is
+$`(a, b) \mapsto (\tfrac{1}{2} dv(a, b), \tfrac{1}{2} dv(a, -b))`, the two components taken at
+$`(s / 2, t / 2)` and at $`(s / 2, -t / 2)`. -/
 theorem tangentSpaceProdEquiv_mfderiv_fold_apply
     (hv₁ : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I v (z.1 / 2, z.2 / 2))
     (hv₂ : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I v (z.1 / 2, -z.2 / 2)) (a : ℝ × ℝ) :
@@ -249,11 +261,11 @@ theorem tangentSpaceProdEquiv_mfderiv_fold_apply
   exact Prod.ext ((congrArg (mfderiv 𝓘(ℝ, ℝ × ℝ) I v (foldUpper z)) hU).trans (map_smul _ _ _))
     ((congrArg (mfderiv 𝓘(ℝ, ℝ × ℝ) I v (foldLower z)) hL).trans (map_smul _ _ _))
 
-/-- **The fold is holomorphic exactly when the cylinder is.** At a point `(s, t)` where `v` is
-differentiable at `(s / 2, ± t / 2)`, the fold of `v` solves the Cauchy–Riemann equation for the
-direct sum `J₁ ⊕ (-J₂)` of a structure `J₁` at `v(s / 2, t / 2)` and the negative of a structure
-`J₂` at `v(s / 2, -t / 2)` exactly when `v` solves it at `(s / 2, t / 2)` for `J₁` and at
-`(s / 2, -t / 2)` for `J₂`. -/
+/-- *The fold is holomorphic exactly when the cylinder is.* At a point $`(s, t)` where {lean}`v` is
+differentiable at $`(s / 2, \pm t / 2)`, the fold of {lean}`v` solves the Cauchy–Riemann equation
+for the direct sum $`J_1 \oplus (-J_2)` of a structure {lean}`J₁` at $`v(s / 2, t / 2)` and the
+negative of a structure {lean}`J₂` at $`v(s / 2, -t / 2)` exactly when {lean}`v` solves it at
+$`(s / 2, t / 2)` for {lean}`J₁` and at $`(s / 2, -t / 2)` for {lean}`J₂`. -/
 theorem isComplexLinearMap_mfderiv_fold_iff
     (hv₁ : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I v (z.1 / 2, z.2 / 2))
     (hv₂ : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I v (z.1 / 2, -z.2 / 2))
@@ -275,12 +287,13 @@ theorem isComplexLinearMap_mfderiv_fold_iff
   exact isComplexLinearMap_of_apply_eq_smul_iff
     (tangentSpaceProdEquiv_mfderiv_fold_apply hv₁ hv₂)
 
-/-- **The fold of a holomorphic cylinder is a holomorphic strip, and conversely.** Let
-`J_{(s, t)}` be a family of almost complex structures on the tangent spaces of `M`, parametrized by
-the points of the domain, and let `v` be differentiable on `ℝ × [-1/2, 1/2]`. The fold of `v`
-solves the Cauchy–Riemann equation on the strip `ℝ × [0, 1]` for the folded structures
-`J_{(s/2, t/2)} ⊕ (-J_{(s/2, -t/2)})` exactly when `v` solves the Cauchy–Riemann equation
-`∂_s v + J_{(s, t)} ∂_t v = 0` on `ℝ × [-1/2, 1/2]`. -/
+/-- *The fold of a holomorphic cylinder is a holomorphic strip, and conversely.* Let $`J_{(s, t)}`
+be a family of almost complex structures on the tangent spaces of {lean}`M`, parametrized by the
+points of the domain, and let {lean}`v` be differentiable on $`\mathbb{R} \times [-1/2, 1/2]`. The
+fold of {lean}`v` solves the Cauchy–Riemann equation on the strip $`\mathbb{R} \times [0, 1]` for
+the folded structures $`J_{(s/2, t/2)} \oplus (-J_{(s/2, -t/2)})` exactly when {lean}`v` solves the
+Cauchy–Riemann equation $`\partial_s v + J_{(s, t)} \partial_t v = 0` on
+$`\mathbb{R} \times [-1/2, 1/2]`. -/
 theorem forall_isComplexLinearMap_mfderiv_fold_iff
     (J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x))
     (hv : ∀ z ∈ (univ : Set ℝ) ×ˢ Icc (-(1 / 2)) (1 / 2), MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I v z) :
@@ -325,10 +338,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {v : ℝ × ℝ → M} {z : ℝ × ℝ}
 
-/-- **The energy density of the fold.** For the twisted product form `pr₁^* σ - pr₂^* σ` on
-`M × M`, the symplectic area density of the fold of `v` at `(s, t)` is a quarter of the sum of
-the area densities of `v` at `(s / 2, t / 2)` and at `(s / 2, -t / 2)`: the reflection of the
-second half reverses the orientation, and the second factor carries `-σ`. -/
+/-- *The energy density of the fold.* For the twisted product form
+$`\operatorname{pr}_1^* \sigma - \operatorname{pr}_2^* \sigma` on $`M \times M`, the symplectic area
+density of the fold of {lean}`v` at $`(s, t)` is a quarter of the sum of the area densities of
+{lean}`v` at $`(s / 2, t / 2)` and at $`(s / 2, -t / 2)`: the reflection of the second half reverses
+the orientation, and the second factor carries $`-\sigma`. -/
 theorem floerEnergyDensity_twistedProd_fold (σ : SmoothTwoForm I M)
     (hv₁ : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I v (z.1 / 2, z.2 / 2))
     (hv₂ : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I v (z.1 / 2, -z.2 / 2)) :
@@ -349,10 +363,11 @@ theorem floerEnergyDensity_twistedProd_fold (σ : SmoothTwoForm I M)
   rw [hneg, SmoothBundleForm.eval₂_neg_right]
   ring
 
-/-- **Folding preserves the energy.** If `v` is differentiable on one period `ℝ × [-1/2, 1/2]`
-of the cylinder and its symplectic area density is integrable there, then the energy of its fold
-on the strip `ℝ × [0, 1]`, for the twisted product form `pr₁^* σ - pr₂^* σ`, is the energy of `v`
-on `ℝ × [-1/2, 1/2]`. -/
+/-- *Folding preserves the energy.* If {lean}`v` is differentiable on one period
+$`\mathbb{R} \times [-1/2, 1/2]` of the cylinder and its symplectic area density is integrable
+there, then the energy of its fold on the strip $`\mathbb{R} \times [0, 1]`, for the twisted product
+form $`\operatorname{pr}_1^* \sigma - \operatorname{pr}_2^* \sigma`, is the energy of {lean}`v` on
+$`\mathbb{R} \times [-1/2, 1/2]`. -/
 theorem integral_floerEnergyDensity_twistedProd_fold (σ : SmoothTwoForm I M)
     (hv : ∀ z ∈ (univ : Set ℝ) ×ˢ Icc (-(1 / 2)) (1 / 2), MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I v z)
     (hint : IntegrableOn (σ.floerEnergyDensity (fun _ _ ↦ 0) (fun _ _ ↦ 0) v)

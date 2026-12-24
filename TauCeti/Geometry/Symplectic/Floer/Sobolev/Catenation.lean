@@ -17,60 +17,64 @@ import TauCeti.Geometry.Symplectic.Floer.Sobolev.ModelData
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.Parametrix
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.TrajectoryIndex
 import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of the linearized Floer operator is additive under catenation
 
-Let `F` be a finite-dimensional complex inner product space whose symplectic form `ω` is
-`Im ⟪·, ·⟫`, and let `x₋`, `y` and `x₊` be nondegenerate one-periodic orbits of Hamiltonians
-`H₋`, `H₀` and `H₊`. For Floer data cylindrical near the ends, with compatible almost complex
-structures, the realization `D_u : W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` of the linearized Floer
-operator along a map `u` from `x₋` to `x₊` is Fredholm, and its index depends only on the end
+Let $`F` be a finite-dimensional complex inner product space whose symplectic form $`\omega` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let $`x_-`, $`y` and $`x_+` be nondegenerate
+one-periodic orbits of Hamiltonians $`H_-`, $`H_0` and $`H_+`. For Floer data cylindrical near the
+ends, with compatible almost complex structures, the realization
+$`D_u : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)` of the linearized Floer
+operator along a map $`u` from $`x_-` to $`x_+` is Fredholm, and its index depends only on the end
 Hamiltonians and the asymptotic orbits
-(`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_of_cylindrical_data`,
-`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_of_cylindrical`). This file proves that the
-index is additive under catenation at the intermediate orbit `y`:
+({name}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_of_cylindrical_data`,
+{name}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_of_cylindrical`). This file proves that
+the index is additive under catenation at the intermediate orbit $`y`:
 
-`ind D_u = ind D_{u₁} + ind D_{u₂}`
+$`\operatorname{ind}(D_u) = \operatorname{ind}(D_{u_1}) + \operatorname{ind}(D_{u_2})`
 
-for maps `u₁` from `x₋` to `y` and `u₂` from `y` to `x₊`, with any such Floer data
-(`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_add`). Taking `x₊ = x₋`, where the index
-vanishes, the index from `y` back to `x₋` is minus the index from `x₋` to `y`
-(`TauCeti.SymplecticForm.index_floerSobolevOperator_add_eq_zero`). Together with the vanishing of
-the index from an orbit to itself, these are the catenation and inversion laws of the index of a
-Floer cylinder, the properties shared with the difference `μ(x₊) - μ(x₋)` of gradings of the
-asymptotic orbits.
+for maps $`u_1` from $`x_-` to $`y` and $`u_2` from $`y` to $`x_+`, with any such Floer data
+({forward}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_add`). Taking $`x_+ = x_-`, where
+the index vanishes, the index from $`y` back to $`x_-` is minus the index from $`x_-` to $`y`
+({forward}`TauCeti.SymplecticForm.index_floerSobolevOperator_add_eq_zero`). Together with the
+vanishing of the index from an orbit to itself, these are the catenation and inversion laws of the
+index of a Floer cylinder, the properties shared with the difference $`\mu(x_+) - \mu(x_-)` of
+gradings of the asymptotic orbits.
 
-**Proof.** The index of every such operator is that of the data `(i, 0, H_{(s, t)})` of the
-continuation homotopy `TauCeti.Floer.continuationHomotopy` between the end Hamiltonians, along the
-interpolating cylinder `x(t) + β(s) (x'(t) - x(t))` between the asymptotic orbits, with `β` the
-smooth transition from `0` on `s ≤ 0` to `1` on `s ≥ 1`. For these comparison operators, the
-coefficient field of the linearized operator at `(s, t)` only depends on the Hamiltonian and on
-the value of the map at `(s, t)`, because the complex structure `i` is constant. So the
-comparison operator of the glued Hamiltonian
-`H₋ + β(s + R) (H₀ - H₋) + β(s - R) (H₊ - H₀)` along the glued cylinder
-`x₋ + β(s + R) (y - x₋) + β(s - R) (x₊ - y)`, which runs from `x₋` to `x₊`, has exactly the glued
-coefficient field `TauCeti.gluedCoeff` of the two comparison operators from `x₋` to `y` and from `y`
-to `x₊`, for every neck length `R ≥ 1`. Their coefficient fields are constant near the glued
-ends, equal to that of the stationary cylinder over `y`. The additivity of the index under linear
-gluing on the cylinder
-(`TauCeti.StripSobolev.exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq`)
-then gives the sum of the indices for long necks.
+*Proof.* The index of every such operator is that of the data $`(i, 0, H_{(s, t)})` of the
+continuation homotopy {name}`TauCeti.Floer.continuationHomotopy` between the end Hamiltonians, along
+the interpolating cylinder $`x(t) + \beta(s) (x'(t) - x(t))` between the asymptotic orbits, with
+$`\beta` the smooth transition from $`0` on $`s \le 0` to $`1` on $`s \ge 1`. For these comparison
+operators, the coefficient field of the linearized operator at $`(s, t)` only depends on the
+Hamiltonian and on the value of the map at $`(s, t)`, because the complex structure $`i` is
+constant. So the comparison operator of the glued Hamiltonian
+$`H_- + \beta(s + R) (H_0 - H_-) + \beta(s - R) (H_+ - H_0)` along the glued cylinder
+$`x_- + \beta(s + R) (y - x_-) + \beta(s - R) (x_+ - y)`, which runs from $`x_-` to $`x_+`, has
+exactly the glued coefficient field {name}`TauCeti.gluedCoeff` of the two comparison operators from
+$`x_-` to $`y` and from $`y` to $`x_+`, for every neck length $`R \ge 1`. Their coefficient fields
+are constant near the glued ends, equal to that of the stationary cylinder over $`y`. The additivity
+of the index under linear gluing on the cylinder
+({name}`TauCeti.StripSobolev.exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq`) then
+gives the sum of the indices for long necks.
 
-**The comparison operators.** For every constant structure `J₀` in place of `i`, the coefficient
-field of the comparison operator from `x₋` to `x₊` is bounded on the whole cylinder
-(`TauCeti.SymplecticForm.`
-`exists_forall_norm_floerJetCoeff_continuationHomotopy_loopInterpolation_le`). For `J₀ = i` and
-nondegenerate orbits `x` and `x'`, the comparison operator from `x` to `x'` is moreover Fredholm,
-of index `CZ(H', x') - CZ(H, x)`
-(`TauCeti.SymplecticForm.`
-`exists_bound_and_isFredholm_and_index_floerSobolevOperator_loopInterpolation`).
+*The comparison operators.* For every constant structure $`J_0` in place of $`i`, the coefficient
+field of the comparison operator from $`x_-` to $`x_+` is bounded on the whole cylinder
+({name}`TauCeti.SymplecticForm`.
+{forward (full := TauCeti.SymplecticForm.exists_forall_norm_floerJetCoeff_continuationHomotopy_loopInterpolation_le)}`exists_forall_norm_floerJetCoeff_continuationHomotopy_loopInterpolation_le`).
+For $`J_0 = i` and nondegenerate orbits $`x` and $`x'`, the comparison operator from $`x` to $`x'`
+is moreover Fredholm, of index $`\operatorname{CZ}(H', x') - \operatorname{CZ}(H, x)`
+({name}`TauCeti.SymplecticForm`.
+{forward (full := TauCeti.SymplecticForm.exists_bound_and_isFredholm_and_index_floerSobolevOperator_loopInterpolation)}`exists_bound_and_isFredholm_and_index_floerSobolevOperator_loopInterpolation`).
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the Fredholm theory of the operators `∂s + J ∂t + S` on the
-  cylinder and the additivity of their index under gluing.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the Fredholm theory of the operators
+  $`\partial s + J \partial t + S` on the cylinder and the additivity of their index under gluing.
 -/
 
 public section
@@ -84,8 +88,9 @@ section Interpolation
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The cylinder `x₋ + β(s + R) (y - x₋) + β(s - R) (x₊ - y)` obtained by gluing the interpolating
-cylinders from `x₋` to `y` and from `y` to `x₊` along a neck of length `2 R`. -/
+/-- The cylinder $`x_- + \beta(s + R) (y - x_-) + \beta(s - R) (x_+ - y)` obtained by gluing the
+interpolating cylinders from $`x_-` to {lean}`y` and from {lean}`y` to $`x_+` along a neck of length
+$`2 R`. -/
 private noncomputable def gluedLoopInterpolation (xm y xp : ℝ → V) (R : ℝ) (z : ℝ × ℝ) : V :=
   loopInterpolation xm y (z.1 + R, z.2) + smoothTransition (z.1 - R) • (xp z.2 - y z.2)
 
@@ -97,22 +102,22 @@ private theorem contDiff_gluedLoopInterpolation {xm y xp : ℝ → V} (hxm : Con
     ((smoothTransition.contDiff.comp (contDiff_fst.sub contDiff_const)).smul
       ((hxp.comp contDiff_snd).sub (hy.comp contDiff_snd)))
 
-/-- On `s < 0`, the glued cylinder is the interpolating cylinder from `x₋` to `y`, translated by
-`R ≥ 1`. -/
+/-- On $`s < 0`, the glued cylinder is the interpolating cylinder from $`x_-` to {lean}`y`,
+translated by $`R \ge 1`. -/
 private theorem gluedLoopInterpolation_of_neg {xm y xp : ℝ → V} {R : ℝ} (hR : 1 ≤ R) {s : ℝ}
     (hs : s < 0) (t : ℝ) :
     gluedLoopInterpolation xm y xp R (s, t) = loopInterpolation xm y (s + R, t) := by
   simp [gluedLoopInterpolation, smoothTransition.zero_of_nonpos (show s - R ≤ 0 by linarith)]
 
-/-- On `s ≥ 0`, the glued cylinder is the interpolating cylinder from `y` to `x₊`, translated by
-`-R` for `R ≥ 1`. -/
+/-- On $`s \ge 0`, the glued cylinder is the interpolating cylinder from {lean}`y` to $`x_+`,
+translated by $`-R` for $`R \ge 1`. -/
 private theorem gluedLoopInterpolation_of_nonneg {xm y xp : ℝ → V} {R : ℝ} (hR : 1 ≤ R) {s : ℝ}
     (hs : 0 ≤ s) (t : ℝ) :
     gluedLoopInterpolation xm y xp R (s, t) = loopInterpolation y xp (s - R, t) := by
   simp only [gluedLoopInterpolation, loopInterpolation_apply,
     smoothSegmentPath_of_one_le _ _ (show 1 ≤ s + R by linarith), smoothSegmentPath_def]
 
-/-- The glued cylinder runs from `x₋` to `x₊`, for `R ≥ 0`. -/
+/-- The glued cylinder runs from $`x_-` to $`x_+`, for $`R \ge 0`. -/
 private theorem tendstoUniformlyOn_gluedLoopInterpolation {Xm Xp : ℝ → V → V} {xm y xp : ℝ → V}
     (hxm : ∀ t, HasDerivAt xm (Xm t (xm t)) t) (hxp : ∀ t, HasDerivAt xp (Xp t (xp t)) t)
     {R : ℝ} (hR : 0 ≤ R) :
@@ -148,8 +153,9 @@ section GluedHamiltonian
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The Hamiltonian `H₋ + β(s + R) (H₀ - H₋) + β(s - R) (H₊ - H₀)` obtained by gluing the
-continuation homotopies from `H₋` to `H₀` and from `H₀` to `H₊` along a neck of length `2 R`. -/
+/-- The Hamiltonian $`H_- + \beta(s + R) (H_0 - H_-) + \beta(s - R) (H_+ - H_0)` obtained by gluing
+the continuation homotopies from $`H_-` to {lean}`H₀` and from {lean}`H₀` to $`H_+` along a neck of
+length $`2 R`. -/
 private noncomputable def gluedContinuationHomotopy (Hm H₀ Hp : ℝ → V → ℝ) (R : ℝ) (z : ℝ × ℝ)
     (x : V) : ℝ :=
   Floer.continuationHomotopy Hm H₀ (z.1 + R, z.2) x +
@@ -168,8 +174,8 @@ private theorem contDiff_uncurry_gluedContinuationHomotopy {n : ℕ∞} {Hm H₀
       ((hHp.comp hp).sub (hH₀.comp hp)))
 
 omit [NormedAddCommGroup V] [NormedSpace ℝ V] in
-/-- On `s < 0`, the glued Hamiltonian is the continuation homotopy from `H₋` to `H₀`, translated by
-`R ≥ 1`. -/
+/-- On $`s < 0`, the glued Hamiltonian is the continuation homotopy from $`H_-` to {lean}`H₀`,
+translated by $`R \ge 1`. -/
 private theorem gluedContinuationHomotopy_of_neg {Hm H₀ Hp : ℝ → V → ℝ} {R : ℝ} (hR : 1 ≤ R)
     {s : ℝ} (hs : s < 0) (t : ℝ) :
     gluedContinuationHomotopy Hm H₀ Hp R (s, t) = Floer.continuationHomotopy Hm H₀ (s + R, t) := by
@@ -177,8 +183,8 @@ private theorem gluedContinuationHomotopy_of_neg {Hm H₀ Hp : ℝ → V → ℝ
   simp [gluedContinuationHomotopy, smoothTransition.zero_of_nonpos (show s - R ≤ 0 by linarith)]
 
 omit [NormedAddCommGroup V] [NormedSpace ℝ V] in
-/-- On `s ≥ 0`, the glued Hamiltonian is the continuation homotopy from `H₀` to `H₊`, translated
-by `-R` for `R ≥ 1`. -/
+/-- On $`s \ge 0`, the glued Hamiltonian is the continuation homotopy from {lean}`H₀` to $`H_+`,
+translated by $`-R` for $`R \ge 1`. -/
 private theorem gluedContinuationHomotopy_of_nonneg {Hm H₀ Hp : ℝ → V → ℝ} {R : ℝ} (hR : 1 ≤ R)
     {s : ℝ} (hs : 0 ≤ s) (t : ℝ) :
     gluedContinuationHomotopy Hm H₀ Hp R (s, t) = Floer.continuationHomotopy H₀ Hp (s - R, t) := by
@@ -192,12 +198,12 @@ section Coefficients
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The continuation cylinder between two loops has bounded coefficients.** For a constant
-structure `J₀`, period-one jointly `C²` Hamiltonians `H₀`, `H₁` and `C¹` loops `x₀`, `x₁` of
-period one, the coefficient field on jets of the linearized Floer operator of the continuation
-datum `H_{(s, t)} dt` from `H₀` to `H₁` along the interpolating cylinder from `x₀` to `x₁` is
-bounded on the whole cylinder: it is continuous, of period one in `t`, and constant in `s` off
-`[0, 1]`. -/
+/-- *The continuation cylinder between two loops has bounded coefficients.* For a constant structure
+{lean}`J₀`, period-one jointly $`C^2` Hamiltonians {lean}`H₀`, {lean}`H₁` and $`C^1` loops
+{lean}`x₀`, {lean}`x₁` of period one, the coefficient field on jets of the linearized Floer operator
+of the continuation datum $`H_{(s, t)} dt` from {lean}`H₀` to {lean}`H₁` along the interpolating
+cylinder from {lean}`x₀` to {lean}`x₁` is bounded on the whole cylinder: it is continuous, of period
+one in $`t`, and constant in $`s` off $`[0, 1]`. -/
 theorem exists_forall_norm_floerJetCoeff_continuationHomotopy_loopInterpolation_le
     (ω : SymplecticForm V) (J₀ : V →L[ℝ] V) {H₀ H₁ : ℝ → V → ℝ} (hH₀ : Periodic H₀ 1)
     (hH₁ : Periodic H₁ 1) (hH₀s : ContDiff ℝ 2 (uncurry H₀)) (hH₁s : ContDiff ℝ 2 (uncurry H₁))
@@ -231,8 +237,8 @@ section Unitary
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- The data `(i, 0, H_{(s, t)})` of the glued Hamiltonian are cylindrical near the ends with
-radius `R + 1`, along every map, for `R ≥ 0`. -/
+/-- The data $`(i, 0, H_{(s, t)})` of the glued Hamiltonian are cylindrical near the ends with
+radius $`R + 1`, along every map, for $`R \ge 0`. -/
 private theorem isCylindricalNearEnds_gluedContinuationHomotopy {Hm H₀ Hp : ℝ → F → ℝ}
     (hHm : ContDiff ℝ 2 (uncurry Hm)) (hH₀ : ContDiff ℝ 2 (uncurry H₀))
     (hHp : ContDiff ℝ 2 (uncurry Hp)) {R : ℝ} (hR : 0 ≤ R) (u : ℝ × ℝ → F) :
@@ -261,13 +267,13 @@ private theorem isCylindricalNearEnds_gluedContinuationHomotopy {Hm H₀ Hp : �
 
 variable (ω : SymplecticForm F)
 
-/-- **The comparison operator between two orbits.** Let `x` and `x'` be one-periodic orbits of
-one-periodic, jointly `C³` Hamiltonians `H` and `H'` with globally Lipschitz suspended vector
-fields, starting at nondegenerate fixed points of the time-one maps. Along the interpolating
-cylinder from `x` to `x'`, the coefficient field of the data `(i, 0, H_{(s, t)})` of the
-continuation homotopy from `H` to `H'` is bounded, and the realization
-`D : W^{1,2}(ℝ × S¹, F) → L²` of its linearized operator is Fredholm, of index
-`CZ(H', x') - CZ(H, x)`. -/
+/-- *The comparison operator between two orbits.* Let {lean}`x` and {lean}`x'` be one-periodic
+orbits of one-periodic, jointly $`C^3` Hamiltonians {lean}`H` and {lean}`H'` with globally Lipschitz
+suspended vector fields, starting at nondegenerate fixed points of the time-one maps. Along the
+interpolating cylinder from {lean}`x` to {lean}`x'`, the coefficient field of the data
+$`(i, 0, H_{(s, t)})` of the continuation homotopy from {lean}`H` to {lean}`H'` is bounded, and the
+realization $`D : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2` of its linearized operator is Fredholm,
+of index $`\operatorname{CZ}(H', x') - \operatorname{CZ}(H, x)`. -/
 theorem exists_bound_and_isFredholm_and_index_floerSobolevOperator_loopInterpolation
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {H H' : ℝ → F → ℝ} {K K' : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))
@@ -308,8 +314,9 @@ theorem exists_bound_and_isFredholm_and_index_floerSobolevOperator_loopInterpola
       (fun _ _ ↦ ω.compatible_ofComplexModule_of_forall_eq_im_inner hω) hu hX hH hHper hx hxper
       hnd hux hδ hX' hH' hH'per hx' hx'per hnd' hux' hδ'⟩
 
-/-- The comparison operator from `x` to `x'`, of the data `(i, 0, H_{(s, t)})` of the continuation
-homotopy along the interpolating cylinder, has essentially bounded coefficients and is Fredholm. -/
+/-- The comparison operator from {lean}`x` to {lean}`x'`, of the data $`(i, 0, H_{(s, t)})` of the
+continuation homotopy along the interpolating cylinder, has essentially bounded coefficients and is
+Fredholm. -/
 private theorem memLp_and_isFredholm_floerSobolevOperator_loopInterpolation
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {H H' : ℝ → F → ℝ} {K K' : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))
@@ -339,8 +346,9 @@ private theorem memLp_and_isFredholm_floerSobolevOperator_loopInterpolation
     (exists_bound_and_isFredholm_and_index_floerSobolevOperator_loopInterpolation ω hω hX hH hHper
       hX' hH' hH'per hx hxper hnd hx' hx'per hnd').2.1⟩
 
-/-- The coefficient field of the comparison operator from `x` to `y` converges at `+∞`, uniformly
-in time, to that of the stationary cylinder over `y` with the data `(J₀, 0, H₀)`. -/
+/-- The coefficient field of the comparison operator from {lean}`x` to {lean}`y` converges at
+$`+\infty`, uniformly in time, to that of the stationary cylinder over {lean}`y` with the data
+$`(J_0, 0, H_0)`. -/
 private theorem tendstoUniformlyOn_curry_floerJetCoeff_loopInterpolation_atTop (J₀ : F →L[ℝ] F)
     (H H₀ : ℝ → F → ℝ) (x y : ℝ → F) :
     TendstoUniformlyOn (curry (ω.floerJetCoeff (fun _ _ ↦ J₀) (fun _ _ ↦ 0)
@@ -352,8 +360,9 @@ private theorem tendstoUniformlyOn_curry_floerJetCoeff_loopInterpolation_atTop (
       (funext (Floer.continuationHomotopy_of_one_le (z := (s, t)) hs)).symm
       (loopInterpolation_of_one_le x y hs t).symm
 
-/-- The coefficient field of the comparison operator from `y` to `x'` converges at `-∞`, uniformly
-in time, to that of the stationary cylinder over `y` with the data `(J₀, 0, H₀)`. -/
+/-- The coefficient field of the comparison operator from {lean}`y` to {lean}`x'` converges at
+$`-\infty`, uniformly in time, to that of the stationary cylinder over {lean}`y` with the data
+$`(J_0, 0, H_0)`. -/
 private theorem tendstoUniformlyOn_curry_floerJetCoeff_loopInterpolation_atBot (J₀ : F →L[ℝ] F)
     (H₀ H' : ℝ → F → ℝ) (y x' : ℝ → F) :
     TendstoUniformlyOn (curry (ω.floerJetCoeff (fun _ _ ↦ J₀) (fun _ _ ↦ 0)
@@ -365,9 +374,9 @@ private theorem tendstoUniformlyOn_curry_floerJetCoeff_loopInterpolation_atBot (
       (funext (Floer.continuationHomotopy_of_nonpos (z := (s, t)) hs)).symm
       (loopInterpolation_of_nonpos y x' hs t).symm
 
-/-- **The glued coefficient field.** For `R ≥ 1`, gluing the coefficient fields of the comparison
-operators from `x₋` to `y` and from `y` to `x₊` along a neck of length `2 R` gives the coefficient
-field of the glued data along the glued cylinder. -/
+/-- *The glued coefficient field.* For $`R \ge 1`, gluing the coefficient fields of the comparison
+operators from $`x_-` to {lean}`y` and from {lean}`y` to $`x_+` along a neck of length $`2 R` gives
+the coefficient field of the glued data along the glued cylinder. -/
 private theorem uncurry_gluedCoeff_floerJetCoeff (J₀ : F →L[ℝ] F) (Hm H₀ Hp : ℝ → F → ℝ)
     (xm y xp : ℝ → F) {R : ℝ} (hR : 1 ≤ R) :
     uncurry (gluedCoeff
@@ -386,10 +395,10 @@ private theorem uncurry_gluedCoeff_floerJetCoeff (J₀ : F →L[ℝ] F) (Hm H₀
     exact floerJetCoeff_const_congr ω J₀ rfl (gluedContinuationHomotopy_of_nonneg hR hs t).symm
       (gluedLoopInterpolation_of_nonneg hR hs t).symm
 
-/-- **Catenation for the comparison operators.** The operator of the data `(i, 0, H_{(s, t)})`
-of the continuation homotopy from `H₋` to `H₊` along the interpolating cylinder from `x₋` to `x₊`
-has the sum of the indices of the corresponding operators from `x₋` to `y` and from `y` to
-`x₊`. -/
+/-- *Catenation for the comparison operators.* The operator of the data $`(i, 0, H_{(s, t)})` of the
+continuation homotopy from $`H_-` to $`H_+` along the interpolating cylinder from $`x_-` to $`x_+`
+has the sum of the indices of the corresponding operators from $`x_-` to {lean}`y` and from
+{lean}`y` to $`x_+`. -/
 private theorem index_floerSobolevOperator_loopInterpolation_eq_add
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {Hm H₀ Hp : ℝ → F → ℝ} {Km K₀ Kp : ℝ≥0}
     (hXm : LipschitzWith Km (ω.timeDependentHamiltonianSuspension Hm))
@@ -462,22 +471,25 @@ private theorem index_floerSobolevOperator_loopInterpolation_eq_add
     hXp hxp hndp hwxp hwδp hvxp hvδp hG'
   exact (hmap.trans hdata).trans hGi
 
-/-- **The index of the linearized Floer operator is additive under catenation.** Let `F` be a
-finite-dimensional complex inner product space whose symplectic form `ω` is `Im ⟪·, ·⟫`, and let
-`H₋`, `H₀` and `H₊` be one-periodic, jointly `C³` time-dependent Hamiltonians whose suspended vector
-fields are globally Lipschitz, with one-periodic orbits `x₋`, `y` and `x₊` starting at nondegenerate
-fixed points of the time-one maps. Let `(J, K_s, K_t)`, `(J₁, K_{s,1}, K_{t,1})` and
-`(J₂, K_{s,2}, K_{t,2})` be Floer data, `C¹` (with `C²` Hamiltonians) on the whole cylinder,
-compatible with `ω` and cylindrical near the ends, with end Hamiltonians `(H₋, H₊)`, `(H₋, H₀)` and
-`(H₀, H₊)` respectively. Let `u`, `u₁` and `u₂` be `C¹` maps whose loops converge uniformly to the
-corresponding asymptotic orbits, from `x₋` to `x₊`, from `x₋` to `y` and from `y` to `x₊`, with
-slice defects tending uniformly to zero at the ends. Then the realizations
-`W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` of the linearized Floer operators satisfy
+/-- *The index of the linearized Floer operator is additive under catenation.* Let {lean}`F` be a
+finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let $`H_-`, {lean}`H₀` and $`H_+` be
+one-periodic, jointly $`C^3` time-dependent Hamiltonians whose suspended vector fields are globally
+Lipschitz, with one-periodic orbits $`x_-`, {lean}`y` and $`x_+` starting at nondegenerate fixed
+points of the time-one maps. Let $`(J, K_s, K_t)`, $`(J_1, K_{s,1}, K_{t,1})` and
+$`(J_2, K_{s,2}, K_{t,2})` be Floer data, $`C^1` (with $`C^2` Hamiltonians) on the whole cylinder,
+compatible with {lean}`ω` and cylindrical near the ends, with end Hamiltonians $`(H_-, H_+)`,
+$`(H_-, H_0)` and $`(H_0, H_+)` respectively. Let {lean}`u`, {lean}`u₁` and {lean}`u₂` be $`C^1`
+maps whose loops converge uniformly to the corresponding asymptotic orbits, from $`x_-` to $`x_+`,
+from $`x_-` to {lean}`y` and from {lean}`y` to $`x_+`, with slice defects tending uniformly to zero
+at the ends. Then the realizations
+$`W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)` of the linearized Floer
+operators satisfy
 
-`ind D_u = ind D_{u₁} + ind D_{u₂}`.
+$`\operatorname{ind}(D_u) = \operatorname{ind}(D_{u_1}) + \operatorname{ind}(D_{u_2})`.
 
 All three are Fredholm by
-`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`. -/
+{name}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`. -/
 theorem index_floerSobolevOperator_eq_add
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {Hm H₀ Hp : ℝ → F → ℝ} {Km K₀ Kp : ℝ≥0}
     (hXm : LipschitzWith Km (ω.timeDependentHamiltonianSuspension Hm))
@@ -549,16 +561,17 @@ theorem index_floerSobolevOperator_eq_add
   exact index_floerSobolevOperator_loopInterpolation_eq_add ω hω hXm hHm hHmper hX₀ hH₀ hH₀per hXp
     hHp hHpper hxm hxmper hndm hy hyper hnd₀ hxp hxpper hndp
 
-/-- **The index of the reversed linearized Floer operator is the opposite.** Under the hypotheses
-of `TauCeti.SymplecticForm.index_floerSobolevOperator_eq_add`, for Floer data
-`(J₁, K_{s,1}, K_{t,1})` with end Hamiltonians `(H₋, H₀)` along a map `u₁` from `x₋` to `y`, and
-`(J₂, K_{s,2}, K_{t,2})` with end Hamiltonians `(H₀, H₋)` along a map `u₂` from `y` back to `x₋`,
-the indices of the realizations of the linearized Floer operators add up to zero:
+/-- *The index of the reversed linearized Floer operator is the opposite.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_add`, for Floer data
+$`(J_1, K_{s,1}, K_{t,1})` with end Hamiltonians $`(H_-, H_0)` along a map {lean}`u₁` from $`x_-` to
+{lean}`y`, and $`(J_2, K_{s,2}, K_{t,2})` with end Hamiltonians $`(H_0, H_-)` along a map {lean}`u₂`
+from {lean}`y` back to $`x_-`, the indices of the realizations of the linearized Floer operators add
+up to zero:
 
-`ind D_{u₁} + ind D_{u₂} = 0`.
+$`\operatorname{ind}(D_{u_1}) + \operatorname{ind}(D_{u_2}) = 0`.
 
-This is catenation into an operator from `x₋` to itself, whose index vanishes
-(`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_zero_of_isNondegenerateFixedPt`). -/
+This is catenation into an operator from $`x_-` to itself, whose index vanishes
+({name}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_zero_of_isNondegenerateFixedPt`). -/
 theorem index_floerSobolevOperator_add_eq_zero
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {Hm H₀ : ℝ → F → ℝ} {Km K₀ : ℝ≥0}
     (hXm : LipschitzWith Km (ω.timeDependentHamiltonianSuspension Hm))

@@ -9,71 +9,79 @@ public import TauCeti.Geometry.Symplectic.Floer.EndLinearization
 import TauCeti.Analysis.Calculus.ContDiff.Prod
 import TauCeti.Geometry.Symplectic.Floer.SemiFredholm.CauchyRiemann
 import TauCeti.Topology.Constructions.SumProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semi-Fredholm estimate of the linearized Floer operator on a cylinder
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space and let `D_u` be the linearized Floer
-operator (`TauCeti.SymplecticForm.floerLinearization`) along a map `u : ℝ × ℝ → V` of period one
-in `t`. The Fredholm property of `D_u` on the cylinder `ℝ × S¹` rests on the estimate
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space and let $`D_u` be the linearized
+Floer operator ({name}`TauCeti.SymplecticForm.floerLinearization`) along a map
+$`u : \mathbb{R} \times \mathbb{R} \to V` of period one in $`t`. The Fredholm property of $`D_u` on
+the cylinder $`\mathbb{R} \times S^1` rests on the estimate
 
-`‖ξ‖²_{W^{1,2}} ≤ C (‖D_u ξ‖²_{L²} + ‖ξ‖²_{L²([-T, T] × S¹)})`
+$`\|\xi\|^2_{W^{1,2}} \le C (\|D_u \xi\|^2_{L^2} + \|\xi\|^2_{L^2([-T, T] \times S^1)})`
 
-for sections `ξ` of compact support, with `C` and `T` independent of `ξ`. Since restriction to
-the compact cylinder `[-T, T] × S¹` is compact from `W^{1,2}` to `L²`, Peetre's compact-error
-estimate (`ContinuousLinearMap.finiteDimensional_ker_of_compact_estimate`) turns such an estimate
-into finite dimensional kernel and closed range of the extension of `D_u` to `W^{1,2}`.
+for sections $`\xi` of compact support, with $`C` and $`T` independent of $`\xi`. Since restriction
+to the compact cylinder $`[-T, T] \times S^1` is compact from $`W^{1,2}` to $`L^2`, Peetre's
+compact-error estimate ({name}`ContinuousLinearMap.finiteDimensional_ker_of_compact_estimate`) turns
+such an estimate into finite dimensional kernel and closed range of the extension of $`D_u` to
+$`W^{1,2}`.
 
-The operator `D_u` is the real Cauchy–Riemann operator `∂s + J(z, u z) ∂t + A(z)` with zeroth-order
-part `A = floerLinearizationCoeff` (`TauCeti.SymplecticForm.floerLinearization_eq_add`), so the
-estimate follows by patching estimates on the two ends with the interior estimate on a compact
-cylinder, as for every such operator
-(`TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_cauchyRiemann_add_of_ends`,
-in `TauCeti.Geometry.Symplectic.Floer.SemiFredholm.CauchyRiemann`). On the far parts of the ends,
-where `u` is close to a nondegenerate orbit, `D_u` controls the whole `W^{1,2}` norm
-(`TauCeti.SymplecticForm.exists_mem_forall_setIntegral_le_mul_setIntegral_floerLinearization`).
+The operator $`D_u` is the real Cauchy–Riemann operator $`\partial s + J(z, u z) \partial t + A(z)`
+with zeroth-order part $`A` = {name}`TauCeti.SymplecticForm.floerLinearizationCoeff`
+({name}`TauCeti.SymplecticForm.floerLinearization_eq_add`), so the estimate follows by patching
+estimates on the two ends with the interior estimate on a compact cylinder, as for every such
+operator
+({name}`TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_cauchyRiemann_add_of_ends`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.SemiFredholm.CauchyRiemann`). On the far parts of the
+ends, where $`u` is close to a nondegenerate orbit, $`D_u` controls the whole $`W^{1,2}` norm
+({name}`TauCeti.SymplecticForm.exists_mem_forall_setIntegral_le_mul_setIntegral_floerLinearization`).
 
-* `exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul_add_of_ends` is the
-  patching argument for `D_u - c(s)`: for any data `J`, `K_s`, `K_t` that are regular along `u`,
-  with `J` compatible along `u`, and any continuous `c`, estimates of `D_u - c(s)` on the two ends
-  imply the semi-Fredholm estimate of `D_u - c(s)`, a real Cauchy–Riemann operator with
-  zeroth-order part `A - c(s)`. The case `c = 0` is
-  `exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add_of_ends`.
-* `exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add_of_cylindrical` is the
-  semi-Fredholm estimate for Floer data that are cylindrical near the ends
-  (`TauCeti.Floer.IsCylindricalNearEnds`): the data are
-  `(J₋_t, 0, H₋_t)` for `s ≤ -R` and `(J₊_t, 0, H₊_t)` for `s ≥ R`, possibly with different
-  Hamiltonians and almost complex structures at the two ends, as for a continuation cylinder, and
-  `u` is asymptotic at `±∞` to nondegenerate one-periodic orbits of `H±`. Beyond `±R` the operator
-  `D_u` is the operator of the end data
-  (`TauCeti.SymplecticForm.floerLinearization_congr_data`), so its end estimates are those of
-  `exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sq`, in the norm of
-  `V`.
-* `exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add` is the case of a Floer
-  trajectory: `K = H_t dt` with `J_t` independent of `s`, which is cylindrical near the ends
-  (`TauCeti.Floer.isCylindricalNearEnds_comp_snd`).
-* `exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul_add_of_cylindrical`
-  is the semi-Fredholm estimate of `D_u - c(s)` for data that are cylindrical near the ends, when
-  the slope `c` equals constants `δ±` near `±∞` for which the shifted fields
-  `dX_{H±_t}(x±(t)) - δ± J±_t(x±(t))` have nondegenerate return maps; for one-periodic data this
-  says that `δ±` are not eigenvalues of the asymptotic operators at the ends. Its end estimates are
-  `exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sub_smul_sq` and its
-  case `c = 0` is
-  `exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add_of_cylindrical`. For
-  `c = κ'` it is the semi-Fredholm estimate between the Sobolev spaces with an exponential weight
-  `e^{κ(s)}`; its case of a Floer trajectory is in
-  `TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Weighted`.
+* {forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul_add_of_ends)}`exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul_add_of_ends`
+  is the patching argument for $`D_u - c(s)`: for any data $`J`, $`K_s`, $`K_t` that are regular
+  along $`u`, with $`J` compatible along $`u`, and any continuous $`c`, estimates of $`D_u - c(s)`
+  on the two ends imply the semi-Fredholm estimate of $`D_u - c(s)`, a real Cauchy–Riemann operator
+  with zeroth-order part $`A - c(s)`. The case $`c = 0` is
+  {forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add_of_ends)}`exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add_of_ends`.
+* {forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add_of_cylindrical)}`exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add_of_cylindrical`
+  is the semi-Fredholm estimate for Floer data that are cylindrical near the ends
+  ({forward}`TauCeti.Floer.IsCylindricalNearEnds`): the data are $`({J_-}_t, 0, {H_-}_t)` for
+  $`s \le -R` and $`({J_+}_t, 0, {H_+}_t)` for $`s \ge R`, possibly with different Hamiltonians and
+  almost complex structures at the two ends, as for a continuation cylinder, and $`u` is asymptotic
+  at $`\pm\infty` to nondegenerate one-periodic orbits of $`H\pm`. Beyond $`\pm R` the operator
+  $`D_u` is the operator of the end data
+  ({name}`TauCeti.SymplecticForm.floerLinearization_congr_data`), so its end estimates are those of
+  {name (full := TauCeti.SymplecticForm.exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sq)}`exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sq`,
+  in the norm of $`V`.
+* {forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add)}`exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add`
+  is the case of a Floer trajectory: $`K = H_t dt` with $`J_t` independent of $`s`, which is
+  cylindrical near the ends ({forward}`TauCeti.Floer.isCylindricalNearEnds_comp_snd`).
+* {forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul_add_of_cylindrical)}`exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul_add_of_cylindrical`
+  is the semi-Fredholm estimate of $`D_u - c(s)` for data that are cylindrical near the ends, when
+  the slope $`c` equals constants $`\delta\pm` near $`\pm\infty` for which the shifted fields
+  $`dX_{{H_\pm}_t}(x_\pm(t)) - \delta_\pm {J_\pm}_t(x_\pm(t))` have nondegenerate return maps; for
+  one-periodic data this says that $`\delta\pm` are not eigenvalues of the asymptotic operators at
+  the ends. Its end estimates are
+  {name (full := TauCeti.SymplecticForm.exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sub_smul_sq)}`exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sub_smul_sq`
+  and its case $`c = 0` is
+  {forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add_of_cylindrical)}`exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add_of_cylindrical`.
+  For $`c = \kappa'` it is the semi-Fredholm estimate between the Sobolev spaces with an exponential
+  weight $`e^{\kappa(s)}`; its case of a Floer trajectory is in
+  {module -checked}`TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Weighted`.
 
-Sections are `C²` maps `ξ : ℝ × ℝ → V` of period one in `t` that vanish outside a strip
-`(a, b) × ℝ`, and the integrals are over the fundamental domain `[a, b] × [0, 1]`. The Sobolev
-completion and the Fredholm property itself are not treated here.
+Sections are $`C^2` maps $`\xi : \mathbb{R} \times \mathbb{R} \to V` of period one in $`t` that
+vanish outside a strip $`(a, b) \times \mathbb{R}`, and the integrals are over the fundamental
+domain $`[a, b] \times [0, 1]`. The Sobolev completion and the Fredholm property itself are not
+treated here.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the Fredholm property of `∂s + J ∂t + S(s, t)` along a Floer
-  trajectory.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the Fredholm property of $`\partial s + J \partial t + S(s, t)`
+  along a Floer trajectory.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on the semi-Fredholm estimate.
 -/
 
@@ -86,36 +94,37 @@ namespace TauCeti.Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- Floer data `(J, K_s, K_t)` on the cylinder are **cylindrical near the ends along `u`**, with end
-data `(J₋, H₋)`, `(J₊, H₊)` and radius `R`, when they agree with the cylindrical data
-`(J₋_t, 0, H₋_t)` for `s ≤ -R` and with `(J₊_t, 0, H₊_t)` for `s ≥ R`, and when `J` is `C¹` and
-`K_s`, `K_t` are `C²` at the points `(z, u z)` of the graph of `u`. Floer trajectories are
-cylindrical near the ends for every radius (`TauCeti.Floer.isCylindricalNearEnds_comp_snd`), and
-continuation cylinders for `R = 1`. -/
+/-- Floer data $`(J, K_s, K_t)` on the cylinder are *cylindrical near the ends along {lean}`u`*,
+with end data $`(J_-, H_-)`, $`(J_+, H_+)` and radius {lean}`R`, when they agree with the
+cylindrical data $`({J_-}_t, 0, {H_-}_t)` for $`s \le -R` and with $`({J_+}_t, 0, {H_+}_t)` for
+$`s \ge R`, and when {lean}`J` is $`C^1` and $`K_s`, $`K_t` are $`C^2` at the points $`(z, u(z))` of
+the graph of {lean}`u`. Floer trajectories are cylindrical near the ends for every radius
+({forward}`TauCeti.Floer.isCylindricalNearEnds_comp_snd`), and continuation cylinders for $`R = 1`.
+-/
 structure IsCylindricalNearEnds (J : ℝ × ℝ → V → AlmostComplexStructure V)
     (Ks Kt : ℝ × ℝ → V → ℝ) (Jm Jp : ℝ → V → AlmostComplexStructure V) (Hm Hp : ℝ → V → ℝ)
     (R : ℝ) (u : ℝ × ℝ → V) : Prop where
-  /-- For `s ≤ -R` the almost complex structures are those of the negative end. -/
+  /-- For $`s \le -R` the almost complex structures are those of the negative end. -/
   almostComplex_eq_of_le_neg : ∀ z : ℝ × ℝ, z.1 ≤ -R → J z = Jm z.2
-  /-- For `s ≥ R` the almost complex structures are those of the positive end. -/
+  /-- For $`s \ge R` the almost complex structures are those of the positive end. -/
   almostComplex_eq_of_le : ∀ z : ℝ × ℝ, R ≤ z.1 → J z = Jp z.2
-  /-- Outside `(-R, R)` the `ds` part of the datum vanishes. -/
+  /-- Outside $`(-R, R)` the $`ds` part of the datum vanishes. -/
   hamiltonianS_eq_zero : ∀ z : ℝ × ℝ, z.1 ∉ Ioo (-R) R → Ks z = 0
-  /-- For `s ≤ -R` the `dt` part of the datum is the Hamiltonian of the negative end. -/
+  /-- For $`s \le -R` the $`dt` part of the datum is the Hamiltonian of the negative end. -/
   hamiltonianT_eq_of_le_neg : ∀ z : ℝ × ℝ, z.1 ≤ -R → Kt z = Hm z.2
-  /-- For `s ≥ R` the `dt` part of the datum is the Hamiltonian of the positive end. -/
+  /-- For $`s \ge R` the $`dt` part of the datum is the Hamiltonian of the positive end. -/
   hamiltonianT_eq_of_le : ∀ z : ℝ × ℝ, R ≤ z.1 → Kt z = Hp z.2
-  /-- The almost complex structures are `C¹` along the graph of `u`. -/
+  /-- The almost complex structures are $`C^1` along the graph of {lean}`u`. -/
   contDiffAt_almostComplex : ∀ z, ContDiffAt ℝ 1
     (fun p : (ℝ × ℝ) × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap) (z, u z)
-  /-- The `ds` part of the datum is `C²` along the graph of `u`. -/
+  /-- The $`ds` part of the datum is $`C^2` along the graph of {lean}`u`. -/
   contDiffAt_hamiltonianS : ∀ z, ContDiffAt ℝ 2 (uncurry Ks) (z, u z)
-  /-- The `dt` part of the datum is `C²` along the graph of `u`. -/
+  /-- The $`dt` part of the datum is $`C^2` along the graph of {lean}`u`. -/
   contDiffAt_hamiltonianT : ∀ z, ContDiffAt ℝ 2 (uncurry Kt) (z, u z)
 
-/-- The data `(J_t, 0, H_t)` of a Floer trajectory, for a `C¹` family `J_t(y)` of almost complex
-structures and a jointly `C²` Hamiltonian `H`, are cylindrical near the ends with any radius `R`
-and end data `(J, H)` at both ends, along any map `u`. -/
+/-- The data $`(J_t, 0, H_t)` of a Floer trajectory, for a $`C^1` family $`J_t(y)` of almost complex
+structures and a jointly $`C^2` Hamiltonian {lean}`H`, are cylindrical near the ends with any radius
+{lean}`R` and end data $`(J, H)` at both ends, along any map {lean}`u`. -/
 theorem isCylindricalNearEnds_comp_snd {J : ℝ → V → AlmostComplexStructure V}
     (hJ : ContDiff ℝ 1 fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap)
     {H : ℝ → V → ℝ} (hH : ContDiff ℝ 2 (uncurry H)) {R : ℝ} (u : ℝ × ℝ → V) :
@@ -132,7 +141,7 @@ theorem isCylindricalNearEnds_comp_snd {J : ℝ → V → AlmostComplexStructure
 variable {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
   {Jm Jp : ℝ → V → AlmostComplexStructure V} {Hm Hp : ℝ → V → ℝ} {R : ℝ} {u : ℝ × ℝ → V}
 
-/-- Data that are `C¹` on the whole cylinder (with `C²` Hamiltonians) and cylindrical near the
+/-- Data that are $`C^1` on the whole cylinder (with $`C^2` Hamiltonians) and cylindrical near the
 ends along one map are cylindrical near the ends along every map. -/
 theorem isCylindricalNearEnds_of_contDiff (hcyl : IsCylindricalNearEnds J Ks Kt Jm Jp Hm Hp R u)
     (hJ : ContDiff ℝ 1 fun p : (ℝ × ℝ) × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -143,8 +152,9 @@ theorem isCylindricalNearEnds_of_contDiff (hcyl : IsCylindricalNearEnds J Ks Kt 
     contDiffAt_hamiltonianS := fun _ ↦ hKs.contDiffAt
     contDiffAt_hamiltonianT := fun _ ↦ hKt.contDiffAt }
 
-/-- Floer data cylindrical near the ends with radius `R` take at `(s, t)` the values they take at
-the point `(projIcc (-|R|) |R| _ s, t)` of `[-|R|, |R|] × ℝ` nearest to it. -/
+/-- Floer data cylindrical near the ends with radius {lean}`R` take at $`(s, t)` the values they
+take at the point {lean}`(projIcc (-|R|) |R| _ s, t)` of $`[-|R|, |R|] \times \mathbb{R}` nearest to
+it. -/
 theorem IsCylindricalNearEnds.eq_projIcc (hcyl : IsCylindricalNearEnds J Ks Kt Jm Jp Hm Hp R u)
     (s t : ℝ) :
     J (s, t) = J (projIcc (-|R|) |R| (neg_le_self (abs_nonneg R)) s, t) ∧
@@ -174,8 +184,8 @@ theorem IsCylindricalNearEnds.eq_projIcc (hcyl : IsCylindricalNearEnds J Ks Kt J
   · rw [projIcc_of_mem _ ⟨hs.le, hs'.le⟩]
     exact ⟨rfl, rfl, rfl⟩
 
-/-- Floer data cylindrical near the ends with radius `R` are cylindrical near the ends with every
-larger radius. -/
+/-- Floer data cylindrical near the ends with radius {lean}`R` are cylindrical near the ends with
+every larger radius. -/
 theorem IsCylindricalNearEnds.mono (hcyl : IsCylindricalNearEnds J Ks Kt Jm Jp Hm Hp R u)
     {R' : ℝ} (hR : R ≤ R') : IsCylindricalNearEnds J Ks Kt Jm Jp Hm Hp R' u :=
   { hcyl with
@@ -186,8 +196,8 @@ theorem IsCylindricalNearEnds.mono (hcyl : IsCylindricalNearEnds J Ks Kt Jm Jp H
     hamiltonianT_eq_of_le_neg := fun z hz ↦ hcyl.hamiltonianT_eq_of_le_neg z (by linarith)
     hamiltonianT_eq_of_le := fun z hz ↦ hcyl.hamiltonianT_eq_of_le z (hR.trans hz) }
 
-/-- Beyond `R`, Floer data cylindrical near the ends agree near every point with the data
-`(J₊_t, 0, H₊_t)` of the positive end. -/
+/-- Beyond {lean}`R`, Floer data cylindrical near the ends agree near every point with the data
+$`({J_+}_t, 0, {H_+}_t)` of the positive end. -/
 theorem IsCylindricalNearEnds.eventually_atTop
     (hcyl : IsCylindricalNearEnds J Ks Kt Jm Jp Hm Hp R u) :
     ∀ᶠ s in atTop, ∀ t, ∀ᶠ w in 𝓝 (s, t), J w = Jp w.2 ∧ Ks w = 0 ∧ Kt w = Hp w.2 := by
@@ -197,8 +207,8 @@ theorem IsCylindricalNearEnds.eventually_atTop
   exact ⟨hcyl.almostComplex_eq_of_le w hw.le,
     hcyl.hamiltonianS_eq_zero w fun h ↦ h.2.not_ge hw.le, hcyl.hamiltonianT_eq_of_le w hw.le⟩
 
-/-- Below `-R`, Floer data cylindrical near the ends agree near every point with the data
-`(J₋_t, 0, H₋_t)` of the negative end. -/
+/-- Below $`-R`, Floer data cylindrical near the ends agree near every point with the data
+$`({J_-}_t, 0, {H_-}_t)` of the negative end. -/
 theorem IsCylindricalNearEnds.eventually_atBot
     (hcyl : IsCylindricalNearEnds J Ks Kt Jm Jp Hm Hp R u) :
     ∀ᶠ s in atBot, ∀ t, ∀ᶠ w in 𝓝 (s, t), J w = Jm w.2 ∧ Ks w = 0 ∧ Kt w = Hm w.2 := by
@@ -208,23 +218,23 @@ theorem IsCylindricalNearEnds.eventually_atBot
   exact ⟨hcyl.almostComplex_eq_of_le_neg w hw.le,
     hcyl.hamiltonianS_eq_zero w fun h ↦ h.1.not_ge hw.le, hcyl.hamiltonianT_eq_of_le_neg w hw.le⟩
 
-/-- Far out on the positive end, Floer data cylindrical near the ends are those `(0, H₊_t)` of a
+/-- Far out on the positive end, Floer data cylindrical near the ends are those $`(0, {H_+}_t)` of a
 Floer trajectory. -/
 theorem IsCylindricalNearEnds.eventually_atTop_hamiltonian_eq
     (hcyl : IsCylindricalNearEnds J Ks Kt Jm Jp Hm Hp R u) :
     ∀ᶠ s in atTop, ∀ t, Ks (s, t) = 0 ∧ Kt (s, t) = Hp t :=
   hcyl.eventually_atTop.mono fun _ hs t ↦ ((hs t).self_of_nhds).2
 
-/-- Far out on the negative end, Floer data cylindrical near the ends are those `(0, H₋_t)` of a
+/-- Far out on the negative end, Floer data cylindrical near the ends are those $`(0, {H_-}_t)` of a
 Floer trajectory. -/
 theorem IsCylindricalNearEnds.eventually_atBot_hamiltonian_eq
     (hcyl : IsCylindricalNearEnds J Ks Kt Jm Jp Hm Hp R u) :
     ∀ᶠ s in atBot, ∀ t, Ks (s, t) = 0 ∧ Kt (s, t) = Hm t :=
   hcyl.eventually_atBot.mono fun _ hs t ↦ ((hs t).self_of_nhds).2
 
-/-- The data `(J₋, H₋)` of the negative end of Floer data cylindrical near the ends are the slices
-of `(J, K_t)` at `s = -R`; so they are `Cⁿ` (with `Cᵐ` Hamiltonian) when `J` is `Cⁿ` and `K_t` is
-`Cᵐ` on the whole cylinder. -/
+/-- The data $`(J_-, H_-)` of the negative end of Floer data cylindrical near the ends are the
+slices of $`(J, K_t)` at $`s = -R`; so they are $`C^n` (with $`C^m` Hamiltonian) when {lean}`J` is
+$`C^n` and $`K_t` is $`C^m` on the whole cylinder. -/
 theorem IsCylindricalNearEnds.contDiff_endData_neg {n m : WithTop ℕ∞}
     (hcyl : IsCylindricalNearEnds J Ks Kt Jm Jp Hm Hp R u)
     (hJ : ContDiff ℝ n fun p : (ℝ × ℝ) × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -237,9 +247,9 @@ theorem IsCylindricalNearEnds.contDiff_endData_neg {n m : WithTop ℕ∞}
     funext fun t ↦ (hcyl.hamiltonianT_eq_of_le_neg (-R, t) le_rfl).symm
   exact ⟨contDiff_comp_prodMap_prodMk_right hJ (-R), contDiff_comp_prodMap_prodMk_right hKt (-R)⟩
 
-/-- The data `(J₊, H₊)` of the positive end of Floer data cylindrical near the ends are the slices
-of `(J, K_t)` at `s = R`; so they are `Cⁿ` (with `Cᵐ` Hamiltonian) when `J` is `Cⁿ` and `K_t` is
-`Cᵐ` on the whole cylinder. -/
+/-- The data $`(J_+, H_+)` of the positive end of Floer data cylindrical near the ends are the
+slices of $`(J, K_t)` at $`s = R`; so they are $`C^n` (with $`C^m` Hamiltonian) when {lean}`J` is
+$`C^n` and $`K_t` is $`C^m` on the whole cylinder. -/
 theorem IsCylindricalNearEnds.contDiff_endData_pos {n m : WithTop ℕ∞}
     (hcyl : IsCylindricalNearEnds J Ks Kt Jm Jp Hm Hp R u)
     (hJ : ContDiff ℝ n fun p : (ℝ × ℝ) × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -258,20 +268,22 @@ namespace TauCeti.SymplecticForm
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Patching end estimates into the semi-Fredholm estimate, with a zeroth-order weight term.**
-Let `J(z)` be compatible along `u`, with `J` `C¹` and `K_s`, `K_t` `C²` at the points `(z, u z)`,
-and `u` `C¹`, and let `c : ℝ → ℝ` be continuous. Consider the operator
-`P ξ = D_u ξ - c(s) ξ`; for `c = κ'` it is the linearized Floer operator `D_u` conjugated by the
-exponential weight `e^{κ(s)}`. Suppose that `P` controls the `W^{1,2}` norm on the two ends: there
-are constants `Cp`, `Cm` such that every `C²` map `ξ` of period one in `t`, vanishing on two slices
-`s = a ≤ b` with `Rp ≤ a`, respectively with `b ≤ Rm`, satisfies
-`∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ Cp ∫ ‖P ξ‖²`, respectively `≤ Cm ∫ ‖P ξ‖²`, over
-`[a, b] × [0, 1]`. Then there are `C ≥ 0` and `T` such that every `C²` map `ξ` of period one in
-`t` vanishing for `s ∉ (a, b)` satisfies
+/-- *Patching end estimates into the semi-Fredholm estimate, with a zeroth-order weight term.* Let
+$`J(z)` be compatible along {lean}`u`, with {lean}`J` $`C^1` and $`K_s`, $`K_t` $`C^2` at the points
+$`(z, u(z))`, and {lean}`u` $`C^1`, and let $`c : \mathbb{R} \to \mathbb{R}` be continuous. Consider
+the operator $`P \xi = D_u \xi - c(s) \xi`; for $`c = \kappa'` it is the linearized Floer operator
+$`D_u` conjugated by the exponential weight $`e^{\kappa(s)}`. Suppose that $`P` controls the
+$`W^{1,2}` norm on the two ends: there are constants {lean}`Cp`, {lean}`Cm` such that every $`C^2`
+map $`\xi` of period one in $`t`, vanishing on two slices $`s = a \le b` with $`\mathit{Rp} \le a`,
+respectively with $`b \le \mathit{Rm}`, satisfies
+$`\int (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2) \le \mathit{Cp} \int \|P \xi\|^2`,
+respectively $`\le \mathit{Cm} \int \|P \xi\|^2`, over $`[a, b] \times [0, 1]`. Then there are
+$`C \ge 0` and $`T` such that every $`C^2` map $`\xi` of period one in $`t` vanishing for
+$`s \notin (a, b)` satisfies
 
-`∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖P ξ‖² + ∫_{[-T, T] × [0, 1]} ‖ξ‖²)`
+$`\int (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2) \le C \left(\int \|P \xi\|^2 + \int_{[-T, T] \times [0, 1]} \|\xi\|^2\right)`
 
-over `[a, b] × [0, 1]`. -/
+over $`[a, b] \times [0, 1]`. -/
 theorem exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul_add_of_ends
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {u : ℝ × ℝ → V}
@@ -319,19 +331,21 @@ theorem exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul
   exact ω.exists_forall_setIntegral_le_mul_setIntegral_cauchyRiemann_add_of_ends
     (J := fun z ↦ J z (u z)) hc hJc hAc hp hm
 
-/-- **Patching end estimates into the semi-Fredholm estimate.** Let `J(z)` be compatible along
-`u`, with `J` `C¹` and `K_s`, `K_t` `C²` at the points `(z, u z)`, and `u` `C¹`. Suppose that the
-linearized Floer operator `D_u` controls the `W^{1,2}` norm on the two ends: there are constants
-`Cp`, `Cm` such that every `C²` map `ξ` of period one in `t`, vanishing on two slices `s = a ≤ b`
-with `Rp ≤ a`, respectively with `b ≤ Rm`, satisfies
-`∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ Cp ∫ ‖D_u ξ‖²`, respectively `≤ Cm ∫ ‖D_u ξ‖²`, over
-`[a, b] × [0, 1]`. Then there are `C ≥ 0` and
-`T` such that every `C²` map `ξ` of period one in `t` vanishing for `s ∉ (a, b)` satisfies
+/-- *Patching end estimates into the semi-Fredholm estimate.* Let $`J(z)` be compatible along
+{lean}`u`, with {lean}`J` $`C^1` and $`K_s`, $`K_t` $`C^2` at the points $`(z, u(z))`, and {lean}`u`
+$`C^1`. Suppose that the linearized Floer operator $`D_u` controls the $`W^{1,2}` norm on the two
+ends: there are constants {lean}`Cp`, {lean}`Cm` such that every $`C^2` map $`\xi` of period one in
+$`t`, vanishing on two slices $`s = a \le b` with $`\mathit{Rp} \le a`, respectively with
+$`b \le \mathit{Rm}`, satisfies
+$`\int (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2) \le \mathit{Cp} \int \|D_u \xi\|^2`,
+respectively $`\le \mathit{Cm} \int \|D_u \xi\|^2`, over $`[a, b] \times [0, 1]`. Then there are
+$`C \ge 0` and $`T` such that every $`C^2` map $`\xi` of period one in $`t` vanishing for
+$`s \notin (a, b)` satisfies
 
-`∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{[-T, T] × [0, 1]} ‖ξ‖²)`
+$`\int (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2) \le C \left(\int \|D_u \xi\|^2 + \int_{[-T, T] \times [0, 1]} \|\xi\|^2\right)`
 
-over `[a, b] × [0, 1]`. This is the case `c = 0` of
-`exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul_add_of_ends`. -/
+over $`[a, b] \times [0, 1]`. This is the case $`c = 0` of
+{name}`exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul_add_of_ends`. -/
 theorem exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add_of_ends
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {u : ℝ × ℝ → V}
@@ -367,23 +381,27 @@ theorem exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add_of_e
       (fun ξ hξ hper a b hab hb hsa hsb ↦ by
         simpa only [Pi.zero_apply, zero_smul, sub_zero] using hm hξ hper hab hb hsa hsb)
 
-/-- **The weighted semi-Fredholm estimate for Floer data that are cylindrical near the ends.**
-Let `J(z)`, `K_s`, `K_t` be Floer data on the cylinder that agree with the cylindrical data
-`(J₋_t, 0, H₋_t)` for `s ≤ -R` and with `(J₊_t, 0, H₊_t)` for `s ≥ R`, as for a continuation
-cylinder from `H₋` to `H₊`. Suppose that `J` is `C¹` and `K_s`, `K_t` are `C²` at the points
-`(z, u z)`, where `u` is a `C¹` map along which `J` is `ω`-compatible. Let `c : ℝ → ℝ` be
-continuous, equal to `δm` for `s ≤ -R` and to `δp` for `s ≥ R`. Let the end Hamiltonians `H±`
-be jointly `C²`, the end structures `J±_t(y)` be `C¹` families compatible along continuous loops
-`x±`, such that the shifted fields `dX_{H±_t}(x±(t)) - δ± J±_t(x±(t))` have nondegenerate return
-maps, and let the loops of `u` converge uniformly to `xm` at `-∞` and to `xp` at `+∞` while the
-slice defects `∂t u - X_{H±_t}(u)` tend uniformly to zero there. Then there are `C ≥ 0` and `T`
-such that every `C²` map `ξ` of period one in `t` that vanishes for `s ∉ (a, b)` satisfies
+/-- *The weighted semi-Fredholm estimate for Floer data that are cylindrical near the ends.* Let
+$`J(z)`, $`K_s`, $`K_t` be Floer data on the cylinder that agree with the cylindrical data
+$`({J_-}_t, 0, {H_-}_t)` for $`s \le -R` and with $`({J_+}_t, 0, {H_+}_t)` for $`s \ge R`, as for a
+continuation cylinder from $`H_-` to $`H_+`. Suppose that {lean}`J` is $`C^1` and $`K_s`, $`K_t` are
+$`C^2` at the points $`(z, u(z))`, where {lean}`u` is a $`C^1` map along which {lean}`J` is
+{lean}`ω`-compatible. Let $`c : \mathbb{R} \to \mathbb{R}` be continuous, equal to {lean}`δm` for
+$`s \le -R` and to {lean}`δp` for $`s \ge R`. Let the end Hamiltonians $`H\pm` be jointly $`C^2`,
+the end structures $`{J_\pm}_t(y)` be $`C^1` families compatible along continuous loops $`x\pm`,
+such that the shifted fields $`dX_{{H_\pm}_t}(x_\pm(t)) - \delta_\pm {J_\pm}_t(x_\pm(t))` have
+nondegenerate return maps, and let the loops of {lean}`u` converge uniformly to {lean}`xm` at
+$`-\infty` and to {lean}`xp` at $`+\infty` while the slice defects
+$`\partial_t u - X_{{H_\pm}_t}(u)` tend uniformly to zero there. Then there are $`C \ge 0` and $`T`
+such that every $`C^2` map $`\xi` of period one in $`t` that vanishes for $`s \notin (a, b)`
+satisfies
 
-`∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D_u ξ - c(s) ξ‖² + ∫_{[-T, T] × [0, 1]} ‖ξ‖²)`
+$`\int (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2) \le C \left(\int \|D_u \xi - c(s) \xi\|^2 + \int_{[-T, T] \times [0, 1]} \|\xi\|^2\right)`
 
-over `[a, b] × [0, 1]`, for the linearized Floer operator `D_u` of the data `(J, K_s, K_t)`. Beyond
-`±R` the operator `D_u - c(s)` is the operator `D_u - δ±` of the end data, so its end estimates are
-those of `exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sub_smul_sq`. -/
+over $`[a, b] \times [0, 1]`, for the linearized Floer operator $`D_u` of the data $`(J, K_s, K_t)`.
+Beyond $`\pm R` the operator $`D_u - c(s)` is the operator $`D_u - \delta\pm` of the end data, so
+its end estimates are those of
+{name}`exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sub_smul_sq`. -/
 theorem exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul_add_of_cylindrical
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {Hm Hp : ℝ → V → ℝ} {Jm Jp : ℝ → V → AlmostComplexStructure V} {R : ℝ} {u : ℝ × ℝ → V}
@@ -460,23 +478,25 @@ theorem exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul
         (fun z hz ↦ hcyl.almostComplex_eq_of_le_neg z (hR _ hz))
         (fun z hz ↦ hcyl.hamiltonianT_eq_of_le_neg z (hR _ hz)) (fun s hs ↦ hcm s (hR s hs)))]
 
-/-- **The semi-Fredholm estimate for Floer data that are cylindrical near the ends.** Let
-`J(z)`, `K_s`, `K_t` be Floer data on the cylinder that agree with the cylindrical data
-`(J₋_t, 0, H₋_t)` for `s ≤ -R` and with `(J₊_t, 0, H₊_t)` for `s ≥ R`, as for a continuation
-cylinder from `H₋` to `H₊`. Suppose that `J` is `C¹` and `K_s`, `K_t` are `C²` at the points
-`(z, u z)`, where `u` is a `C¹` map along which `J` is `ω`-compatible. Let the end Hamiltonians
-`H±` be jointly `C²` with globally Lipschitz suspended vector fields, the end structures `J±_t(y)`
-be `C¹` families compatible along orbits `x±` of `H±` that start at nondegenerate fixed points of
-the time-one maps, and let the loops of `u` converge uniformly to `xm` at `-∞` and to `xp` at
-`+∞` while the slice defects `∂t u - X_{H±_t}(u)` tend uniformly to zero there. Then there are
-`C ≥ 0` and `T` such that every `C²` map `ξ` of period one in `t` that vanishes for `s ∉ (a, b)`
-satisfies
+/-- *The semi-Fredholm estimate for Floer data that are cylindrical near the ends.* Let $`J(z)`,
+$`K_s`, $`K_t` be Floer data on the cylinder that agree with the cylindrical data
+$`({J_-}_t, 0, {H_-}_t)` for $`s \le -R` and with $`({J_+}_t, 0, {H_+}_t)` for $`s \ge R`, as for a
+continuation cylinder from $`H_-` to $`H_+`. Suppose that {lean}`J` is $`C^1` and $`K_s`, $`K_t` are
+$`C^2` at the points $`(z, u(z))`, where {lean}`u` is a $`C^1` map along which {lean}`J` is
+{lean}`ω`-compatible. Let the end Hamiltonians $`H\pm` be jointly $`C^2` with globally Lipschitz
+suspended vector fields, the end structures $`{J_\pm}_t(y)` be $`C^1` families compatible along
+orbits $`x\pm` of $`H\pm` that start at nondegenerate fixed points of the time-one maps, and let the
+loops of {lean}`u` converge uniformly to {lean}`xm` at $`-\infty` and to {lean}`xp` at $`+\infty`
+while the slice defects $`\partial_t u - X_{{H_\pm}_t}(u)` tend uniformly to zero there. Then there
+are $`C \ge 0` and $`T` such that every $`C^2` map $`\xi` of period one in $`t` that vanishes for
+$`s \notin (a, b)` satisfies
 
-`∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{[-T, T] × [0, 1]} ‖ξ‖²)`
+$`\int (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2) \le C \left(\int \|D_u \xi\|^2 + \int_{[-T, T] \times [0, 1]} \|\xi\|^2\right)`
 
-over `[a, b] × [0, 1]`, for the linearized Floer operator `D_u` of the data `(J, K_s, K_t)`. This
-is the case `c = 0` of
-`exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul_add_of_cylindrical`. -/
+over $`[a, b] \times [0, 1]`, for the linearized Floer operator $`D_u` of the data $`(J, K_s, K_t)`.
+This is the case $`c = 0` of
+{name}`exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul_add_of_cylindrical`.
+-/
 theorem exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add_of_cylindrical
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {Hm Hp : ℝ → V → ℝ} {Jm Jp : ℝ → V → AlmostComplexStructure V} {R : ℝ} {u : ℝ × ℝ → V}
@@ -523,19 +543,20 @@ theorem exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add_of_c
         hXp hHp hxp hndp _)
       huxp hδp
 
-/-- **The semi-Fredholm estimate along a Floer trajectory.** Let `H` be a jointly `C²`
-Hamiltonian whose suspended vector field is globally Lipschitz, and let `J_t(y)` be a `C¹` family
-of almost complex structures. Let `u : ℝ × ℝ → V` be a `C¹` map along which `J_t` is
-`ω`-compatible, whose loops converge uniformly to orbits `xm` at `-∞` and `xp` at `+∞` starting at
-nondegenerate fixed points of the time-one map, as for nondegenerate one-periodic orbits of a
-one-periodic Hamiltonian, with `J_t` compatible along them, while its slice defect
-`∂t u - X_{H_t}(u)` tends uniformly to zero at both ends, as for a Floer trajectory from `xm` to
-`xp`. Then there are `C ≥ 0` and `T` such that every `C²` map `ξ` of period one in `t` that
-vanishes for `s ∉ (a, b)` satisfies
+/-- *The semi-Fredholm estimate along a Floer trajectory.* Let {lean}`H` be a jointly $`C^2`
+Hamiltonian whose suspended vector field is globally Lipschitz, and let $`J_t(y)` be a $`C^1` family
+of almost complex structures. Let $`u : \mathbb{R} \times \mathbb{R} \to V` be a $`C^1` map along
+which $`J_t` is {lean}`ω`-compatible, whose loops converge uniformly to orbits {lean}`xm` at
+$`-\infty` and {lean}`xp` at $`+\infty` starting at nondegenerate fixed points of the time-one map,
+as for nondegenerate one-periodic orbits of a one-periodic Hamiltonian, with $`J_t` compatible along
+them, while its slice defect $`\partial t u - X_{H_t}(u)` tends uniformly to zero at both ends, as
+for a Floer trajectory from {lean}`xm` to {lean}`xp`. Then there are $`C \ge 0` and $`T` such that
+every $`C^2` map $`\xi` of period one in $`t` that vanishes for $`s \notin (a, b)` satisfies
 
-`∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{[-T, T] × [0, 1]} ‖ξ‖²)`
+$`\int (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2) \le C \left(\int \|D_u \xi\|^2 + \int_{[-T, T] \times [0, 1]} \|\xi\|^2\right)`
 
-over `[a, b] × [0, 1]`, for the linearized Floer operator `D_u` of the datum `K = H_t dt`. -/
+over $`[a, b] \times [0, 1]`, for the linearized Floer operator $`D_u` of the datum $`K = H_t dt`.
+-/
 theorem exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} {K : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))

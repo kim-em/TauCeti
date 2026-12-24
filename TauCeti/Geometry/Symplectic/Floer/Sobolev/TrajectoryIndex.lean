@@ -18,82 +18,92 @@ import TauCeti.Geometry.Symplectic.Hamiltonian.Variation
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
 import TauCeti.Topology.Algebra.Module.ComplexSmulI
 import TauCeti.Topology.Instances.AddCircle.Coe
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of the linearized Floer operator as the index of a trajectory operator
 
-Let `F` be a finite-dimensional complex inner product space with symplectic form
-`ω = Im ⟪·, ·⟫`, and let `D_u : W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` be the Sobolev realization
-(`TauCeti.SymplecticForm.floerSobolevOperator`) of the linearized Floer operator along a map `u` of
-the cylinder, for Floer data `(J, K_s, K_t)` with compatible almost complex structures, cylindrical
-near the ends with end Hamiltonians `H₋` and `H₊`, along which `u` is asymptotic to nondegenerate
-one-periodic orbits `x₋` and `x₊`. Write `S±_t = dX_{H±_t}(x±(t))` for the linearized Hamiltonian
-vector fields along the orbits, which are loops of infinitesimally symplectic maps.
+Let $`F` be a finite-dimensional complex inner product space with symplectic form
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, and let
+$`D_u : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)` be the Sobolev
+realization ({name}`TauCeti.SymplecticForm.floerSobolevOperator`) of the linearized Floer operator
+along a map $`u` of the cylinder, for Floer data $`(J, K_s, K_t)` with compatible almost complex
+structures, cylindrical near the ends with end Hamiltonians $`H_-` and $`H_+`, along which $`u` is
+asymptotic to nondegenerate one-periodic orbits $`x_-` and $`x_+`. Write
+$`S^{\pm}_t = dX_{H^{\pm}_t}(x^{\pm}(t))` for the linearized Hamiltonian vector fields along the
+orbits, which are loops of infinitesimally symplectic maps.
 
-This file shows that the index of `D_u` is the index of the trajectory operator
+This file shows that the index of $`D_u` is the index of the trajectory operator
 
-`v ↦ (ι ∘ v)' + A(s) v`,  `A(s) = i (d/dt - S(s))`,
+$`v \mapsto (\iota \circ v)' + A(s) v`,  $`A(s) = i (d/dt - S(s))`,
 
-from `L²(ℝ, H¹(S¹, F)) ∩ W^{1,2}(ℝ, H⁰(S¹, F))` to `L²(ℝ, H⁰(S¹, F))`
-(`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator`, with `ι` the inclusion of `H¹(S¹, F)` in
-`H⁰(S¹, F)` and `A(s)` the operators `i • TauCeti.CircleSobolev.loopOperator 1 (S s)`), for
-**every** continuous path `S` of loops from `S₋` at `-∞` to `S₊` at `∞`
-(`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_familyDomainTrajectoryOperator`). The
-path need not come from any map or Floer datum, nor consist of infinitesimally symplectic loops.
-So the index of the linearized Floer operator along any cylinder between `x₋` and `x₊` is
-reduced to the index of `d/ds + A(s)` along a path of asymptotic operators of one's choosing, such
-as the segment from `S₋` to `S₊`, which is the form in which the index is a spectral flow.
+from $`L^2(\mathbb{R}, H^1(S^1, F)) \cap W^{1,2}(\mathbb{R}, H^0(S^1, F))` to
+$`L^2(\mathbb{R}, H^0(S^1, F))` ({name}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator`, with
+$`\iota` the inclusion of $`H^1(S^1, F)` in $`H^0(S^1, F)` and $`A(s)` the operators $`i` times
+{name}`TauCeti.CircleSobolev.loopOperator` with parameter $`1` at $`S(s)` (Lean:
+$`i \cdot \operatorname{loopOperator}(1, S(s))`)), for *every* continuous path $`S` of loops from
+$`S_-` at $`-\infty` to $`S_+` at $`\infty`
+({forward}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_familyDomainTrajectoryOperator`).
+The path need not come from any map or Floer datum, nor consist of infinitesimally symplectic loops.
+So the index of the linearized Floer operator along any cylinder between $`x_-` and $`x_+` is
+reduced to the index of $`d/ds + A(s)` along a path of asymptotic operators of one's choosing, such
+as the segment from $`S_-` to $`S_+`, which is the form in which the index is a spectral flow.
 
 The proof passes through three operators with the same index.
 
-* **Model data.** The index of `D_u` depends on the data only through the end Hamiltonians
-  (`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_of_cylindrical_data`), and on the map only
-  through its asymptotic orbits
-  (`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_of_cylindrical`).
-  So `D_u` has the index of the operator `D₀` of the model data `(i, 0, H_{(s, t)})`, with the
-  complex structure `i` and the continuation homotopy `H` from `H₋` to `H₊`
-  (`TauCeti.Floer.continuationHomotopy`), along the model map
-  `u₀(s, t) = x₋(t) + β(s) (x₊(t) - x₋(t))` (`TauCeti.loopInterpolation`), where `β` is
-  `Real.smoothTransition`
-  (`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_loopInterpolation`).
-* **Paths of loops.** Since `u₀` and `H` have period one in `t`, the linearized vector fields
-  `S₀(s, t) = dX_{H_{(s, t)}}(u₀(s, t))` form a continuous path of loops, equal to `S₋` for `s ≤ 0`
-  and to `S₊` for `s ≥ 1`, and `D₀` is the realization of `∂s + i (∂t - S₀(s, t))`
-  (`TauCeti.SymplecticForm.floerJetCoeff_const_eq`). Slicing identifies its index with that of the
-  trajectory operator of the path `S₀`
-  (`TauCeti.CylinderSobolev.index_jetOperator_comp_subtypeL_eq_familyDomainTrajectoryOperator`).
-* **Changing the path.** The asymptotic operators `i (d/dt - S±)` are symmetric through `ι`
-  (`TauCeti.SymplecticForm.real_inner_I_smul_loopOperator_comm`) and invertible, because the orbits
-  are nondegenerate (`TauCeti.SymplecticForm.isInvertible_loopOperator_iff_isNondegenerateFixedPt`).
-  The difference `A(s) - i (d/dt - S₊) = -i (S(s) - S₊)` is a multiplication, bounded through `ι`.
-  So the index of the trajectory operator depends only on the limits `S±`
-  (`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq`), and `S₀` may be replaced by
-  any path `S` with the same limits.
+* *Model data.* The index of $`D_u` depends on the data only through the end Hamiltonians
+  ({name}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_of_cylindrical_data`), and on the map
+  only through its asymptotic orbits
+  ({name}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_of_cylindrical`). So $`D_u` has the
+  index of the operator $`D_0` of the model data $`(i, 0, H_{(s, t)})`, with the complex structure
+  $`i` and the continuation homotopy $`H` from $`H_-` to $`H_+`
+  ({name}`TauCeti.Floer.continuationHomotopy`), along the model map
+  $`u_0(s, t) = x_-(t) + \beta(s) (x_+(t) - x_-(t))` ({name}`TauCeti.loopInterpolation`), where
+  $`\beta` is {name}`Real.smoothTransition`
+  ({name}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_loopInterpolation`).
+* *Paths of loops.* Since $`u_0` and $`H` have period one in $`t`, the linearized vector fields
+  $`S_0(s, t) = dX_{H_{(s, t)}}(u_0(s, t))` form a continuous path of loops, equal to $`S_-` for
+  $`s \le 0` and to $`S_+` for $`s \ge 1`, and $`D_0` is the realization of
+  $`\partial s + i (\partial t - S_0(s, t))`
+  ({name}`TauCeti.SymplecticForm.floerJetCoeff_const_eq`). Slicing identifies its index with that of
+  the trajectory operator of the path $`S_0`
+  ({name}`TauCeti.CylinderSobolev.index_jetOperator_comp_subtypeL_eq_familyDomainTrajectoryOperator`).
+* *Changing the path.* The asymptotic operators $`i (d/dt - S\pm)` are symmetric through $`\iota`
+  ({name}`TauCeti.SymplecticForm.real_inner_I_smul_loopOperator_comm`) and invertible, because the
+  orbits are nondegenerate
+  ({name}`TauCeti.SymplecticForm.isInvertible_loopOperator_iff_isNondegenerateFixedPt`). The
+  difference $`A(s) - i (d/dt - S_+) = -i (S(s) - S_+)` is a multiplication, bounded through
+  $`\iota`. So the index of the trajectory operator depends only on the limits $`S\pm`
+  ({name}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq`), and $`S_0` may be
+  replaced by any path $`S` with the same limits.
 
-**The Conley–Zehnder difference.** The index of the trajectory operator of a path from `S₋` to
-`S₊` is `CZ(Ψ₊) - CZ(Ψ₋)`, where `Ψ±` are the propagators on `[0, 1]` of the linearized flows
-`ζ' = S±_t ζ` (`TauCeti.Floer.index_familyDomainTrajectoryOperator_eq_conleyZehnderIndex_sub`).
-So the index of `D_u` is `CZ(Ψ₊) - CZ(Ψ₋)`
-(`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_conleyZehnderIndex_sub`): this is the index
-formula for the linearized Floer operator along a cylinder, with the Conley–Zehnder indices read
-in the trivialization of the target `F`.
+*The Conley–Zehnder difference.* The index of the trajectory operator of a path from $`S_-` to
+$`S_+` is $`\operatorname{CZ}(\Psi_+) - \operatorname{CZ}(\Psi_-)`, where $`\Psi\pm` are the
+propagators on $`[0, 1]` of the linearized flows $`\zeta' = S^{\pm}_t \zeta`
+({name}`TauCeti.Floer.index_familyDomainTrajectoryOperator_eq_conleyZehnderIndex_sub`). So the index
+of $`D_u` is $`\operatorname{CZ}(\Psi_+) - \operatorname{CZ}(\Psi_-)`
+({forward}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_conleyZehnderIndex_sub`): this is
+the index formula for the linearized Floer operator along a cylinder, with the Conley–Zehnder
+indices read in the trivialization of the target $`F`.
 
-**The orbit Conley–Zehnder difference.** The propagators `Ψ±` are the linearized Hamiltonian flows
-along the orbits `x±`, whose Conley–Zehnder indices are by definition the Conley–Zehnder indices
-of the orbits (`TauCeti.SymplecticForm.orbitConleyZehnderIndex`). So the index of `D_u` is
-`CZ(H₊, x₊) - CZ(H₋, x₋)`
-(`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_orbitConleyZehnderIndex_sub`), with no loops
-of asymptotic operators or propagators among the hypotheses: the index of the linearized Floer
-operator along a cylinder depends only on the Conley–Zehnder indices of its asymptotic orbits.
+*The orbit Conley–Zehnder difference.* The propagators $`\Psi\pm` are the linearized Hamiltonian
+flows along the orbits $`x\pm`, whose Conley–Zehnder indices are by definition the Conley–Zehnder
+indices of the orbits ({name}`TauCeti.SymplecticForm.orbitConleyZehnderIndex`). So the index of
+$`D_u` is $`\operatorname{CZ}(H_+, x_+) - \operatorname{CZ}(H_-, x_-)`
+({forward}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_orbitConleyZehnderIndex_sub`), with
+no loops of asymptotic operators or propagators among the hypotheses: the index of the linearized
+Floer operator along a cylinder depends only on the Conley–Zehnder indices of its asymptotic orbits.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), 143–229, Lecture 2, on the operator `∂s + J ∂t + S` on the cylinder as the
-  operator `d/ds + A(s)` on paths of loops, and on the dependence of its index on the asymptotic
-  operators only.
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1–33.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), 143–229, Lecture 2, on the operator $`\partial s + J \partial t + S` on the
+  cylinder as the operator $`d/ds + A(s)` on paths of loops, and on the dependence of its index on
+  the asymptotic operators only.
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1–33.
 -/
 
 public section
@@ -120,11 +130,13 @@ local notation "ι" =>
 
 /-! ### The model data -/
 
-/-- **The linearized vector fields along the model data.** Let `u₀` be a continuous map of period
-one in `t` which agrees with `(s, t) ↦ x₋(t)` near every point with `s < 0` and with
-`(s, t) ↦ x₊(t)` near every point with `s > 1`, and let `H` be the continuation homotopy from `H₋`
-to `H₊`. The linearized vector fields `dX_{H_{(s, t)}}(u₀(s, t))` form a continuous path of loops
-from `S₋ = dX_{H₋}(x₋)` at `-∞` to `S₊ = dX_{H₊}(x₊)` at `∞`. -/
+/-- *The linearized vector fields along the model data.* Let {lean}`u₀` be a continuous map of
+period one in $`t` which agrees with $`(s, t) \mapsto x_-(t)` near every point with $`s < 0` and
+with $`(s, t) \mapsto x_+(t)` near every point with $`s > 1`, and let $`H` be the continuation
+homotopy from $`H_-` to $`H_+`. The linearized vector fields $`dX_{H_{(s, t)}}(u_0(s, t))` form a
+continuous path of loops from $`S_- = dX_{H_-}(x_-)` at $`-\infty` to $`S_+ = dX_{H_+}(x_+)` at
+$`\infty`.
+-/
 private theorem exists_continuous_eq_fderiv_continuationHomotopy (ω : SymplecticForm F)
     {Hm Hp : ℝ → F → ℝ} (hHm : ContDiff ℝ 2 (uncurry Hm)) (hHmper : Periodic Hm 1)
     (hHp : ContDiff ℝ 2 (uncurry Hp)) (hHpper : Periodic Hp 1) {u₀ : ℝ × ℝ → F}
@@ -154,11 +166,12 @@ private theorem exists_continuous_eq_fderiv_continuationHomotopy (ω : Symplecti
     tendsto_const_nhds.congr' ((eventually_lt_atBot 0).mono fun s hs ↦ (hS₀m s hs).symm),
     tendsto_const_nhds.congr' ((eventually_gt_atTop 1).mono fun s hs ↦ (hS₀p s hs).symm), hS₀⟩
 
-/-- **The model operator is a trajectory operator.** Let `u₀` be a `C¹` map of period one in `t`
-which agrees with `(s, t) ↦ x₋(t)` near every point with `s < 0` and with `(s, t) ↦ x₊(t)` near
-every point with `s > 1`. The operator of the model data `(i, 0, H_{(s, t)})` along `u₀` has the
-index of the trajectory operator `v ↦ (ι ∘ v)' + i (d/dt - S(s)) v` of every continuous path of
-loops `S` from `S₋` to `S₊`. -/
+/-- *The model operator is a trajectory operator.* Let {lean}`u₀` be a $`C^1` map of period one in
+$`t` which agrees with $`(s, t) \mapsto x_-(t)` near every point with $`s < 0` and with
+$`(s, t) \mapsto x_+(t)` near every point with $`s > 1`. The operator of the model data
+$`(i, 0, H_{(s, t)})` along {lean}`u₀` has the index of the trajectory operator
+$`v \mapsto (\iota \circ v)' + i (d/dt - S(s)) v` of every continuous path of loops {lean}`S` from
+$`S_-` to $`S_+`. -/
 private theorem index_continuationHomotopy_eq_familyDomainTrajectoryOperator
     (ω : SymplecticForm F) (hω : ∀ v w, ω v w = (inner ℂ v w).im) {Hm Hp : ℝ → F → ℝ}
     {u₀ : ℝ × ℝ → F} (hu₀ : ContDiff ℝ 1 u₀) (hu₀per : ∀ s t, u₀ (s, t + 1) = u₀ (s, t))
@@ -234,19 +247,22 @@ private theorem index_continuationHomotopy_eq_familyDomainTrajectoryOperator
 
 /-! ### The index of the linearized Floer operator -/
 
-/-- **The index of the linearized Floer operator is the index of a trajectory operator.** Let `F`
-be a finite-dimensional complex inner product space whose symplectic form `ω` is `Im ⟪·, ·⟫`. Let
-the Floer data `(J, K_s, K_t)` be `C¹` (with `C²` Hamiltonians) on the whole cylinder, compatible
-with `ω`, and cylindrical near the ends with end Hamiltonians `H₋` and `H₊`: one-periodic, jointly
-`C³` time-dependent Hamiltonians whose suspended vector fields are globally Lipschitz. Let `x±` be
-one-periodic orbits of `H±` with `x±(0)` a nondegenerate fixed point of the time-one map, and let
-`u` be a `C¹` map whose loops converge uniformly to `x₋` at `-∞` and to `x₊` at `+∞`, with slice
-defects `∂t u - X_{H±_t}(u)` tending uniformly to zero at the corresponding end. Let `S` be any
-continuous path of loops converging to `S₋` at `-∞` and to `S₊` at `∞`, where
-`S±_t = dX_{H±_t}(x±(t))` are the linearized Hamiltonian vector fields along the orbits. Then the
-realization `D_u : W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` of the linearized Floer operator has the
-index of the trajectory operator `v ↦ (ι ∘ v)' + i (d/dt - S(s)) v` from
-`L²(ℝ, H¹(S¹, F)) ∩ W^{1,2}(ℝ, H⁰(S¹, F))` to `L²(ℝ, H⁰(S¹, F))`. -/
+/-- *The index of the linearized Floer operator is the index of a trajectory operator.* Let
+{lean}`F` be a finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`. Let the Floer data $`(J, K_s, K_t)` be $`C^1`
+(with $`C^2` Hamiltonians) on the whole cylinder, compatible with {lean}`ω`, and cylindrical near
+the ends with end Hamiltonians $`H_-` and $`H_+`: one-periodic, jointly $`C^3` time-dependent
+Hamiltonians whose suspended vector fields are globally Lipschitz. Let $`x\pm` be one-periodic
+orbits of $`H\pm` with $`x\pm(0)` a nondegenerate fixed point of the time-one map, and let {lean}`u`
+be a $`C^1` map whose loops converge uniformly to $`x_-` at $`-\infty` and to $`x_+` at $`+\infty`,
+with slice defects $`\partial_t u - X_{H^{\pm}_t}(u)` tending uniformly to zero at the corresponding
+end. Let {lean}`S` be any continuous path of loops converging to $`S_-` at $`-\infty` and to $`S_+`
+at $`\infty`, where $`S^{\pm}_t = dX_{H^{\pm}_t}(x^{\pm}(t))` are the linearized Hamiltonian vector
+fields along the orbits. Then the realization
+$`D_u : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)` of the linearized Floer
+operator has the index of the trajectory operator $`v \mapsto (\iota \circ v)' + i (d/dt - S(s)) v`
+from $`L^2(\mathbb{R}, H^1(S^1, F)) \cap W^{1,2}(\mathbb{R}, H^0(S^1, F))` to
+$`L^2(\mathbb{R}, H^0(S^1, F))`. -/
 theorem index_floerSobolevOperator_eq_familyDomainTrajectoryOperator (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {J : ℝ × ℝ → F → AlmostComplexStructure F}
     {Ks Kt : ℝ × ℝ → F → ℝ} {Hm Hp : ℝ → F → ℝ} {Jm Jp : ℝ → F → AlmostComplexStructure F}
@@ -295,17 +311,19 @@ theorem index_floerSobolevOperator_eq_familyDomainTrajectoryOperator (ω : Sympl
 
 /-! ### The index as a Conley–Zehnder difference -/
 
-/-- **The index of the linearized Floer operator is a Conley–Zehnder difference.** Let `F` be a
-finite-dimensional complex inner product space whose symplectic form `ω` is `Im ⟪·, ·⟫`. Let the
-Floer data `(J, K_s, K_t)` be `C¹` (with `C²` Hamiltonians) on the whole cylinder, compatible with
-`ω`, and cylindrical near the ends with end Hamiltonians `H₋` and `H₊`: one-periodic, jointly `C³`
-time-dependent Hamiltonians whose suspended vector fields are globally Lipschitz. Let `x±` be
-one-periodic orbits of `H±` with `x±(0)` a nondegenerate fixed point of the time-one map, and let
-`u` be a `C¹` map whose loops converge uniformly to `x₋` at `-∞` and to `x₊` at `+∞`, with slice
-defects `∂t u - X_{H±_t}(u)` tending uniformly to zero at the corresponding end. Let `Ψ±` be the
-propagators on `[0, 1]` of the linearized flows `ζ' = S±_t ζ`, where
-`S±_t = dX_{H±_t}(x±(t))`. Then the realization `D_u : W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` of the
-linearized Floer operator has index `CZ(Ψ₊) - CZ(Ψ₋)`. -/
+/-- *The index of the linearized Floer operator is a Conley–Zehnder difference.* Let {lean}`F` be a
+finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`. Let the Floer data $`(J, K_s, K_t)` be $`C^1`
+(with $`C^2` Hamiltonians) on the whole cylinder, compatible with {lean}`ω`, and cylindrical near
+the ends with end Hamiltonians $`H_-` and $`H_+`: one-periodic, jointly $`C^3` time-dependent
+Hamiltonians whose suspended vector fields are globally Lipschitz. Let $`x\pm` be one-periodic
+orbits of $`H\pm` with $`x\pm(0)` a nondegenerate fixed point of the time-one map, and let {lean}`u`
+be a $`C^1` map whose loops converge uniformly to $`x_-` at $`-\infty` and to $`x_+` at $`+\infty`,
+with slice defects $`\partial_t u - X_{H^{\pm}_t}(u)` tending uniformly to zero at the corresponding
+end. Let $`\Psi\pm` be the propagators on $`[0, 1]` of the linearized flows
+$`\zeta' = S^{\pm}_t \zeta`, where $`S^{\pm}_t = dX_{H^{\pm}_t}(x^{\pm}(t))`. Then the realization
+$`D_u : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)` of the linearized Floer
+operator has index $`\operatorname{CZ}(\Psi_+) - \operatorname{CZ}(\Psi_-)`. -/
 theorem index_floerSobolevOperator_eq_conleyZehnderIndex_sub (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {J : ℝ × ℝ → F → AlmostComplexStructure F}
     {Ks Kt : ℝ × ℝ → F → ℝ} {Hm Hp : ℝ → F → ℝ} {Jm Jp : ℝ → F → AlmostComplexStructure F}
@@ -365,17 +383,20 @@ theorem index_floerSobolevOperator_eq_conleyZehnderIndex_sub (ω : SymplecticFor
       (hHp.of_le (by norm_num)) hHpper hxp hxpper hSp).2 hndp)
     hm.coeFn_toLp Ψm Ψp hΨm hΨp hΨmf hΨpf
 
-/-- **The index of the linearized Floer operator is a difference of orbit Conley–Zehnder
-indices.** Let `F` be a finite-dimensional complex inner product space whose symplectic form `ω` is
-`Im ⟪·, ·⟫`. Let the Floer data `(J, K_s, K_t)` be `C¹` (with `C²` Hamiltonians) on the whole
-cylinder, compatible with `ω`, and cylindrical near the ends with end Hamiltonians `H₋` and `H₊`:
-one-periodic, jointly `C³` time-dependent Hamiltonians whose suspended vector fields are globally
-Lipschitz. Let `x±` be one-periodic orbits of `H±` with `x±(0)` a nondegenerate fixed point of the
-time-one map, and let `u` be a `C¹` map whose loops converge uniformly to `x₋` at `-∞` and to `x₊`
-at `+∞`, with slice defects `∂t u - X_{H±_t}(u)` tending uniformly to zero at the corresponding
-end. Then the realization `D_u : W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` of the linearized Floer
-operator has index `CZ(H₊, x₊) - CZ(H₋, x₋)`, the difference of the Conley–Zehnder indices of the
-asymptotic orbits (`TauCeti.SymplecticForm.orbitConleyZehnderIndex`). -/
+/-- *The index of the linearized Floer operator is a difference of orbit Conley–Zehnder indices.*
+Let {lean}`F` be a finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`. Let the Floer data $`(J, K_s, K_t)` be $`C^1`
+(with $`C^2` Hamiltonians) on the whole cylinder, compatible with {lean}`ω`, and cylindrical near
+the ends with end Hamiltonians $`H_-` and $`H_+`: one-periodic, jointly $`C^3` time-dependent
+Hamiltonians whose suspended vector fields are globally Lipschitz. Let $`x\pm` be one-periodic
+orbits of $`H\pm` with $`x\pm(0)` a nondegenerate fixed point of the time-one map, and let {lean}`u`
+be a $`C^1` map whose loops converge uniformly to $`x_-` at $`-\infty` and to $`x_+` at $`+\infty`,
+with slice defects $`\partial_t u - X_{H^{\pm}_t}(u)` tending uniformly to zero at the corresponding
+end. Then the realization
+$`D_u : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)` of the linearized Floer
+operator has index $`\operatorname{CZ}(H_+, x_+) - \operatorname{CZ}(H_-, x_-)`, the difference of
+the Conley–Zehnder indices of the asymptotic orbits
+({name}`TauCeti.SymplecticForm.orbitConleyZehnderIndex`). -/
 theorem index_floerSobolevOperator_eq_orbitConleyZehnderIndex_sub (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {J : ℝ × ℝ → F → AlmostComplexStructure F}
     {Ks Kt : ℝ × ℝ → F → ℝ} {Hm Hp : ℝ → F → ℝ} {Jm Jp : ℝ → F → AlmostComplexStructure F}

@@ -10,62 +10,67 @@ public import TauCeti.Geometry.Symplectic.Floer.Chart
 import TauCeti.Geometry.Manifold.ExtChartAt.MapsTo
 import TauCeti.Geometry.Symplectic.Floer.Rotation
 import TauCeti.Geometry.Symplectic.Floer.UniqueContinuation.Coordinate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unique continuation for Floer solutions in a manifold
 
-Let `M` be a boundaryless Hausdorff manifold with a two-form `ω`, such as a closed symplectic
-manifold, and let `u, v : ℝ × ℝ → M` be `C¹` solutions of the Floer equation
-`(du - X_K)^{0,1} = 0` on a connected open set `Ω` of the domain, for a perturbation
-`K = K_s ds + K_t dt` and domain-dependent almost complex structures `J(z, x)` on the tangent
-spaces of `M`, such that `J` and the Hamiltonian vector fields of `K_s` and `K_t`, read in every
-chart of `M`, are `C¹`. If `u` and `v` agree on a nonempty open subset of `Ω`, they agree on all of
-`Ω` (`TauCeti.SmoothTwoForm.eqOn_of_isComplexLinearMap_perturbedMFDeriv_of_eqOn`); otherwise the
-points of `Ω` where they agree form a discrete subset of `Ω`
-(`TauCeti.SmoothTwoForm.setOf_ne_mem_codiscreteWithin_of_isComplexLinearMap_perturbedMFDeriv`).
+Let $`M` be a boundaryless Hausdorff manifold with a two-form $`\omega`, such as a closed symplectic
+manifold, and let $`u, v : \mathbb{R} \times \mathbb{R} \to M` be $`C^1` solutions of the Floer
+equation $`(du - X_K)^{0,1} = 0` on a connected open set $`\Omega` of the domain, for a perturbation
+$`K = K_s ds + K_t dt` and domain-dependent almost complex structures $`J(z, x)` on the tangent
+spaces of $`M`, such that $`J` and the Hamiltonian vector fields of $`K_s` and $`K_t`, read in every
+chart of $`M`, are $`C^1`. If $`u` and $`v` agree on a nonempty open subset of $`\Omega`, they agree
+on all of $`\Omega`
+({forward}`TauCeti.SmoothTwoForm.eqOn_of_isComplexLinearMap_perturbedMFDeriv_of_eqOn`); otherwise
+the points of $`\Omega` where they agree form a discrete subset of $`\Omega`
+({forward}`TauCeti.SmoothTwoForm.setOf_ne_mem_codiscreteWithin_of_isComplexLinearMap_perturbedMFDeriv`).
 
 For a symplectic vector space target and Hamiltonian data this is
-`TauCeti.SymplecticForm.eqOn_of_floerOperator_eq_zero_of_eqOn`. In a chart of the atlas of `M`,
-however, the Floer equation becomes the coordinate equation
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.UniqueContinuation")}`TauCeti.SymplecticForm.eqOn_of_floerOperator_eq_zero_of_eqOn`.
+In a chart of the atlas of $`M`, however, the Floer equation becomes the coordinate equation
 
-`∂ₜv - X(z, v) i = J(z, v) (∂ₛv - X(z, v) 1)`
+$`\partial_t v - X(z, v)(i) = J(z, v)(\partial_s v - X(z, v)(1))`
 
-(`TauCeti.SmoothTwoForm.contDiffOn_extChartAt_comp_and_fderiv_stdComplexLineImag_sub`), whose
-one-form `X` is the Hamiltonian one-form read in the chart
-(`TauCeti.SmoothTwoForm.hamiltonianOneFormInChartAt`). It is not the Hamiltonian one-form of a
+({name}`TauCeti.SmoothTwoForm.contDiffOn_extChartAt_comp_and_fderiv_stdComplexLineImag_sub`), whose
+one-form $`X` is the Hamiltonian one-form read in the chart
+({name}`TauCeti.SmoothTwoForm.hamiltonianOneFormInChartAt`). It is not the Hamiltonian one-form of a
 constant symplectic form, so the local step is the unique continuation theorem for this coordinate
-equation with an arbitrary `C¹` one-form `X` and `C¹` field `J`
-(`TauCeti.Floer.eqOn_of_fderiv_stdComplexLineImag_sub_of_eqOn` and
-`TauCeti.Floer.setOf_ne_mem_codiscreteWithin_of_fderiv_stdComplexLineImag_sub`, in
-`TauCeti.Geometry.Symplectic.Floer.UniqueContinuation.Coordinate`).
+equation with an arbitrary $`C^1` one-form $`X` and $`C^1` field $`J`
+({name}`TauCeti.Floer.eqOn_of_fderiv_stdComplexLineImag_sub_of_eqOn` and
+{name}`TauCeti.Floer.setOf_ne_mem_codiscreteWithin_of_fderiv_stdComplexLineImag_sub`, in
+{module}`TauCeti.Geometry.Symplectic.Floer.UniqueContinuation.Coordinate`).
 
-On the manifold, the points of `Ω` near which `u` and `v` agree form an open set. It is closed in
-`Ω`: at a limit point the two maps agree since `M` is Hausdorff, and on a small disc around it
-both maps take values in one chart (`TauCeti.exists_ball_subset_mapsTo_extChartAt_source`), whose
-coordinate expressions solve the coordinate equation and agree on an open subset of the disc. As
-`Ω` is connected this set is all of `Ω`. Near a coincidence of two solutions which differ somewhere
-in `Ω`, the coordinate expressions cannot agree on the whole disc, so the coincidence is isolated.
+On the manifold, the points of $`\Omega` near which $`u` and $`v` agree form an open set. It is
+closed in $`\Omega`: at a limit point the two maps agree since $`M` is Hausdorff, and on a small
+disc around it both maps take values in one chart
+({name}`TauCeti.exists_ball_subset_mapsTo_extChartAt_source`), whose coordinate expressions solve
+the coordinate equation and agree on an open subset of the disc. As $`\Omega` is connected this set
+is all of $`\Omega`. Near a coincidence of two solutions which differ somewhere in $`\Omega`, the
+coordinate expressions cannot agree on the whole disc, so the coincidence is isolated.
 
-For a cylindrical datum `K = H_t dt` and an `s`-independent `J_t`, the translate
-`(s, t) ↦ u(s + c, t)` of a Floer trajectory is again one
-(`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_add_right`). So a trajectory in
-`M` which agrees with such a translate on a nonempty open set is `(c, 0)`-periodic
-(`TauCeti.SmoothTwoForm.periodic_of_isComplexLinearMap_perturbedMFDeriv_of_eqOn`). This is the step
-of the argument of Floer, Hofer and Salamon for the density of the regular points of a
+For a cylindrical datum $`K = H_t dt` and an $`s`-independent $`J_t`, the translate
+$`(s, t) \mapsto u(s + c, t)` of a Floer trajectory is again one
+({name}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_add_right`). So a trajectory
+in $`M` which agrees with such a translate on a nonempty open set is $`(c, 0)`-periodic
+({forward}`TauCeti.SmoothTwoForm.periodic_of_isComplexLinearMap_perturbedMFDeriv_of_eqOn`). This is
+the step of the argument of Floer, Hofer and Salamon for the density of the regular points of a
 nonstationary trajectory which excludes a trajectory coinciding with one of its translates on an
 open set.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.eqOn_of_isComplexLinearMap_perturbedMFDeriv_of_eqOn`,
-  `TauCeti.SmoothTwoForm.setOf_ne_mem_codiscreteWithin_of_isComplexLinearMap_perturbedMFDeriv`:
+* {forward}`TauCeti.SmoothTwoForm.eqOn_of_isComplexLinearMap_perturbedMFDeriv_of_eqOn`,
+  {forward}`TauCeti.SmoothTwoForm.setOf_ne_mem_codiscreteWithin_of_isComplexLinearMap_perturbedMFDeriv`:
   unique continuation and isolated coincidences for Floer solutions in a manifold.
-* `TauCeti.SmoothTwoForm.periodic_of_isComplexLinearMap_perturbedMFDeriv_of_eqOn`: a Floer
+* {forward}`TauCeti.SmoothTwoForm.periodic_of_isComplexLinearMap_perturbedMFDeriv_of_eqOn`: a Floer
   trajectory in a manifold which agrees with a translate on an open set is periodic.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 2.3 (unique continuation) and Section 8.1 (the inhomogeneous equation).
 * A. Floer, H. Hofer and D. Salamon, *Transversality in elliptic Morse theory for the symplectic
   action*, Duke Math. J. 80 (1995), 251–292.
@@ -86,12 +91,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {Ks Kt : ℝ × ℝ → M → ℝ}
   {u v : ℝ × ℝ → M} {Ω : Set (ℝ × ℝ)}
 
-/-- **The coordinate equation near a coincidence.** Let `u` and `v` be `C¹` solutions of the Floer
-equation on an open set `Ω` which agree at `z₀ ∈ Ω`, and let `J` and the Hamiltonian vector fields
-of `K_s` and `K_t`, read in every chart, be `C¹` over `Ω`. On some disc `B ⊆ Ω` around `z₀` both
-maps take values in the chart at `u z₀`, and their coordinate expressions are `C¹` solutions of the
-coordinate Floer equation. The structure and the Hamiltonian one-form read in that chart are `C¹`
-along the graph over `B` of the coordinate expression of `u`, where the structure squares to `-1`.
+/-- *The coordinate equation near a coincidence.* Let {lean}`u` and {lean}`v` be $`C^1` solutions of
+the Floer equation on an open set {lean}`Ω` which agree at $`z_0 \in \Omega`, and let {lean}`J` and
+the Hamiltonian vector fields of $`K_s` and $`K_t`, read in every chart, be $`C^1` over {lean}`Ω`.
+On some disc $`B \subseteq \Omega` around {lean}`z₀` both maps take values in the chart at
+{lean}`u z₀`, and their coordinate expressions are $`C^1` solutions of the coordinate Floer
+equation. The structure and the Hamiltonian one-form read in that chart are $`C^1` along the graph
+over $`B` of the coordinate expression of {lean}`u`, where the structure squares to $`-1`.
 -/
 private theorem exists_ball_and_fderiv_extChartAt_comp_stdComplexLineImag_sub
     (ω : SmoothTwoForm I M) (hΩ : IsOpen Ω)
@@ -155,11 +161,12 @@ private theorem exists_ball_and_fderiv_extChartAt_comp_stdComplexLineImag_sub
 
 variable [T2Space M]
 
-/-- **Unique continuation for Floer solutions in a manifold.** Let `M` be a boundaryless Hausdorff
-manifold with a two-form `ω`, and let `J` and the Hamiltonian vector fields of `K_s` and `K_t`, read
-in every chart of `M`, be `C¹` over a connected open set `Ω ⊆ ℝ × ℝ`. Two `C¹` solutions `u`, `v`
-of the Floer equation `(du - X_K)^{0,1} = 0` on `Ω` which agree on a nonempty open subset of `Ω`
-agree on `Ω`. -/
+/-- *Unique continuation for Floer solutions in a manifold.* Let {lean}`M` be a boundaryless
+Hausdorff manifold with a two-form {lean}`ω`, and let {lean}`J` and the Hamiltonian vector fields of
+$`K_s` and $`K_t`, read in every chart of {lean}`M`, be $`C^1` over a connected open set
+$`\Omega \subseteq \mathbb{R} \times \mathbb{R}`. Two $`C^1` solutions {lean}`u`, {lean}`v` of the
+Floer equation $`(du - X_K)^{0,1} = 0` on {lean}`Ω` which agree on a nonempty open subset of
+{lean}`Ω` agree on {lean}`Ω`. -/
 theorem eqOn_of_isComplexLinearMap_perturbedMFDeriv_of_eqOn (hΩ : IsOpen Ω)
     (hΩc : IsPreconnected Ω)
     (hJ : ∀ α, ContDiffOn ℝ 1 (Floer.almostComplexInChartAt I α J)
@@ -206,11 +213,12 @@ theorem eqOn_of_isComplexLinearMap_perturbedMFDeriv_of_eqOn (hΩ : IsOpen Ω)
   exact Filter.mem_of_superset (Metric.ball_mem_nhds z₀ hr) fun z hz ↦
     (extChartAt I (u z₀)).injOn (huB hz) (hvB hz) (hcoord hz)
 
-/-- **Isolated coincidences of Floer solutions in a manifold.** Let `M` be a boundaryless Hausdorff
-manifold with a two-form `ω`, and let `J` and the Hamiltonian vector fields of `K_s` and `K_t`, read
-in every chart of `M`, be `C¹` over a connected open set `Ω ⊆ ℝ × ℝ`. If two `C¹` solutions `u`,
-`v` of the Floer equation `(du - X_K)^{0,1} = 0` on `Ω` differ somewhere in `Ω`, the points of `Ω`
-where they agree form a discrete subset of `Ω`. -/
+/-- *Isolated coincidences of Floer solutions in a manifold.* Let {lean}`M` be a boundaryless
+Hausdorff manifold with a two-form {lean}`ω`, and let {lean}`J` and the Hamiltonian vector fields of
+$`K_s` and $`K_t`, read in every chart of {lean}`M`, be $`C^1` over a connected open set
+$`\Omega \subseteq \mathbb{R} \times \mathbb{R}`. If two $`C^1` solutions {lean}`u`, {lean}`v` of
+the Floer equation $`(du - X_K)^{0,1} = 0` on {lean}`Ω` differ somewhere in {lean}`Ω`, the points of
+{lean}`Ω` where they agree form a discrete subset of {lean}`Ω`. -/
 theorem setOf_ne_mem_codiscreteWithin_of_isComplexLinearMap_perturbedMFDeriv (hΩ : IsOpen Ω)
     (hΩc : IsPreconnected Ω)
     (hJ : ∀ α, ContDiffOn ℝ 1 (Floer.almostComplexInChartAt I α J)
@@ -257,11 +265,12 @@ theorem setOf_ne_mem_codiscreteWithin_of_isComplexLinearMap_perturbedMFDeriv (h�
     with z hz hzB
   exact Or.inl fun h ↦ (hz.resolve_right (not_not.2 hzB)) (by simp [h])
 
-/-- **A Floer trajectory in a manifold agreeing with a translate on an open set is periodic.** Let
-`u` be a `C¹` solution on `ℝ × ℝ` of the Floer equation `(du - X_H)^{0,1} = 0` in a boundaryless
-Hausdorff manifold `M`, for the cylindrical perturbation `K = H_t dt` and an `s`-independent family
-`J_t`, both `C¹` when read in every chart. If `u(s + c, t) = u(s, t)` on a nonempty open set, then
-`u(s + c, t) = u(s, t)` everywhere. -/
+/-- *A Floer trajectory in a manifold agreeing with a translate on an open set is periodic.* Let
+{lean}`u` be a $`C^1` solution on $`\mathbb{R} \times \mathbb{R}` of the Floer equation
+$`(du - X_H)^{0,1} = 0` in a boundaryless Hausdorff manifold {lean}`M`, for the cylindrical
+perturbation $`K = H_t dt` and an $`s`-independent family $`J_t`, both $`C^1` when read in every
+chart. If $`u(s + c, t) = u(s, t)` on a nonempty open set, then $`u(s + c, t) = u(s, t)` everywhere.
+-/
 theorem periodic_of_isComplexLinearMap_perturbedMFDeriv_of_eqOn
     {J : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {H : ℝ → M → ℝ}
     (hJ : ∀ α, ContDiffOn ℝ 1 (Floer.almostComplexInChartAt I α fun z : ℝ × ℝ ↦ J z.2)

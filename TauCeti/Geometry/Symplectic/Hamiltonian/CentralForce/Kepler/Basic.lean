@@ -8,29 +8,32 @@ module
 public import TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.RadialAction
 public import TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Radial
 
+set_option doc.verso true
+
 /-!
 # Turning radii and the energy domain of the Kepler radial action
 
-For an attractive Kepler potential with mass `m > 0` and angular momentum `ℓ ≠ 0`,
-the effective potential has minimum energy `-m κ² / (2 ℓ²)`. At every negative energy
-above this minimum there are exactly two positive turning radii. This file constructs
-them, identifies the allowed radial interval, and applies the integral formula
-`kepler_radialAction` on this energy domain. At the minimum the two radii coincide
-at the circular radius `ℓ² / (m κ)` and the radial action is zero.
+For an attractive Kepler potential with mass $`m > 0` and angular momentum $`\mathcal{l} \ne 0`, the
+effective potential has minimum energy $`-m \kappa^2 / (2 \mathcal{l}^2)`. At every negative energy
+above this minimum there are exactly two positive turning radii. This file constructs them,
+identifies the allowed radial interval, and applies the integral formula
+{name (full := TauCeti.kepler_radialAction)}`kepler_radialAction` on this energy domain. At the
+minimum the two radii coincide at the circular radius $`\mathcal{l}^2 / (m \kappa)` and the radial
+action is zero.
 
 The file also computes the first two derivatives of the Kepler effective potential away from
-`r = 0`; for `κ ≠ 0` its only critical point is the circular radius, where the second
-derivative is `m³ κ⁴ / ℓ⁶`.
+$`r = 0`; for $`\kappa \ne 0` its only critical point is the circular radius, where the second
+derivative is $`m^3 \kappa^4 / \mathcal{l}^6`.
 
-The radii are `(κ ∓ √(κ² + 2 E ℓ² / m)) / (-2 E)`. Statements about turning
-points always retain positivity of the radius: the collision point is not in the
-configuration space. These are statements about the reduced energy curve and its
-action integral, not a construction of action-angle coordinates.
+The radii are $`(\kappa \mp \sqrt{\kappa^2 + 2 E \mathcal{l}^2 / m}) / (-2 E)`. Statements about
+turning points always retain positivity of the radius: the collision point is not in the
+configuration space. These are statements about the reduced energy curve and its action integral,
+not a construction of action-angle coordinates.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., §§8 and 50.
-* H. Goldstein, C. Poole, J. Safko, *Classical Mechanics*, 3rd ed., Chapter 3.
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., §§8 and 50.
+* H. Goldstein, C. Poole, J. Safko, _Classical Mechanics_, 3rd ed., Chapter 3.
 -/
 
 public section
@@ -42,12 +45,12 @@ open Real Set
 namespace TauCeti
 
 /-- The pericentre radius of a bound Kepler orbit. Its physical domain is
-`m > 0`, `κ > 0`, `ℓ ≠ 0` and `-m κ² / (2 ℓ²) ≤ E < 0`. -/
+$`m > 0`, $`\kappa > 0`, $`\mathcal{l} \ne 0` and $`-m \kappa^2 / (2 \mathcal{l}^2) \le E < 0`. -/
 def keplerPeriapsisRadius (m κ ℓ E : ℝ) : ℝ :=
   (κ - √(κ ^ 2 + 2 * E * ℓ ^ 2 / m)) / (-2 * E)
 
 /-- The apocentre radius of a bound Kepler orbit, on the same energy domain as
-`keplerPeriapsisRadius`. At the circular energy the two radii agree. -/
+{name}`keplerPeriapsisRadius`. At the circular energy the two radii agree. -/
 def keplerApoapsisRadius (m κ ℓ E : ℝ) : ℝ :=
   (κ + √(κ ^ 2 + 2 * E * ℓ ^ 2 / m)) / (-2 * E)
 
@@ -72,7 +75,7 @@ theorem effectivePotential_kepler_sub_min (hm : m ≠ 0) (hℓ : ℓ ≠ 0) (hr 
   ring
 
 /-- Every noncollision radius has effective energy at least the circular energy.
-No sign assumption on `κ` is needed for the lower bound. -/
+No sign assumption on {lean}`κ` is needed for the lower bound. -/
 theorem effectivePotential_kepler_min_le (hm : 0 < m) (hℓ : ℓ ≠ 0) (hr : r ≠ 0) :
     -(m * κ ^ 2) / (2 * ℓ ^ 2) ≤ effectivePotential m ℓ (fun r ↦ -κ / r) r := by
   have h := effectivePotential_kepler_sub_min (κ := κ) hm.ne' hℓ hr
@@ -82,15 +85,17 @@ theorem effectivePotential_kepler_min_le (hm : 0 < m) (hℓ : ℓ ≠ 0) (hr : r
 
 /-! ### Derivatives of the Kepler effective potential -/
 
-/-- Away from `r = 0`, the derivative of the Kepler effective potential
-`V_ℓ(r) = ℓ² / (2 m r²) - κ / r` is `V_ℓ'(r) = κ / r² - ℓ² / (m r³)`. -/
+/-- Away from $`r = 0`, the derivative of the Kepler effective potential
+$`V_{\mathcal{l}}(r) = \mathcal{l}^2 / (2 m r^2) - \kappa / r` is
+$`V_{\mathcal{l}}'(r) = \kappa / r^2 - \mathcal{l}^2 / (m r^3)`. -/
 theorem hasDerivAt_effectivePotential_kepler (hr : r ≠ 0) :
     HasDerivAt (effectivePotential m ℓ fun r ↦ -κ / r) (κ / r ^ 2 - ℓ ^ 2 / (m * r ^ 3)) r :=
   hasDerivAt_effectivePotential (hasDerivAt_kepler_potential κ hr) hr
 
-/-- **The critical point of the Kepler effective potential.** For `κ ≠ 0`, a radius `r ≠ 0` is a
-critical point of the effective potential exactly when it is the circular radius `ℓ² / (m κ)`.
-For `m = 0` both sides are false: the effective potential is `-κ / r`, and `ℓ² / (m κ) = 0`. -/
+/-- *The critical point of the Kepler effective potential.* For $`\kappa \ne 0`, a radius $`r \ne 0`
+is a critical point of the effective potential exactly when it is the circular radius
+$`\mathcal{l}^2 / (m \kappa)`. For $`m = 0` both sides are false: the effective potential is
+$`-\kappa / r`, and $`\mathcal{l}^2 / (m \kappa) = 0`. -/
 theorem deriv_effectivePotential_kepler_eq_zero_iff (hκ : κ ≠ 0) (hr : r ≠ 0) :
     deriv (effectivePotential m ℓ fun r ↦ -κ / r) r = 0 ↔ r = ℓ ^ 2 / (m * κ) := by
   rw [(hasDerivAt_effectivePotential_kepler hr).deriv, sub_eq_zero]
@@ -103,18 +108,18 @@ theorem deriv_effectivePotential_kepler_eq_zero_iff (hκ : κ ≠ 0) (hr : r ≠
   · field_simp
     linear_combination h
 
-/-- Away from `r = 0`, the second derivative of the Kepler effective potential is
-`V_ℓ''(r) = 3 ℓ² / (m r⁴) - 2 κ / r³`. -/
+/-- Away from $`r = 0`, the second derivative of the Kepler effective potential is
+$`V_{\mathcal{l}}''(r) = 3 \mathcal{l}^2 / (m r^4) - 2 \kappa / r^3`. -/
 theorem hasDerivAt_deriv_effectivePotential_kepler (hr : r ≠ 0) :
     HasDerivAt (deriv (effectivePotential m ℓ fun r ↦ -κ / r))
       (3 * ℓ ^ 2 / (m * r ^ 4) - 2 * κ / r ^ 3) r :=
   (hasDerivAt_deriv_effectivePotential (eventually_differentiableAt_kepler_potential κ hr)
     (hasDerivAt_deriv_kepler_potential κ hr) hr).congr_deriv (by ring)
 
-/-- **The second derivative at the circular Kepler radius.** For `m, κ, ℓ ≠ 0`, the second
-derivative of the Kepler effective potential at the circular radius `r₀ = ℓ² / (m κ)` is
-`V_ℓ''(r₀) = m³ κ⁴ / ℓ⁶`. It is positive when `m > 0`, and then `r₀` is a nondegenerate
-minimum. -/
+/-- *The second derivative at the circular Kepler radius.* For $`m, \kappa, \mathcal{l} \ne 0`, the
+second derivative of the Kepler effective potential at the circular radius
+$`r_0 = \mathcal{l}^2 / (m \kappa)` is $`V_{\mathcal{l}}''(r_0) = m^3 \kappa^4 / \mathcal{l}^6`. It
+is positive when $`m > 0`, and then $`r_0` is a nondegenerate minimum. -/
 theorem hasDerivAt_deriv_effectivePotential_kepler_circular (hm : m ≠ 0) (hκ : κ ≠ 0)
     (hℓ : ℓ ≠ 0) :
     HasDerivAt (deriv (effectivePotential m ℓ fun r ↦ -κ / r)) (m ^ 3 * κ ^ 4 / ℓ ^ 6)
@@ -124,7 +129,7 @@ theorem hasDerivAt_deriv_effectivePotential_kepler_circular (hm : m ≠ 0) (hκ 
   ring
 
 /-- The square root in the turning-radius formulas is real on the bound-energy domain
-and is strictly smaller than `κ`, excluding collision at either turning radius. -/
+and is strictly smaller than {lean}`κ`, excluding collision at either turning radius. -/
 private theorem kepler_sqrt_discriminant_bounds (hm : 0 < m) (hκ : 0 < κ) (hℓ : ℓ ≠ 0)
     (hmin : -(m * κ ^ 2) / (2 * ℓ ^ 2) ≤ E) (hE : E < 0) :
     0 ≤ κ ^ 2 + 2 * E * ℓ ^ 2 / m ∧ √(κ ^ 2 + 2 * E * ℓ ^ 2 / m) < κ := by

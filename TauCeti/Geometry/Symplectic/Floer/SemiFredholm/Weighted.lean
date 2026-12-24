@@ -7,55 +7,65 @@ module
 
 public import TauCeti.Analysis.Calculus.FDeriv.ExpSmul
 public import TauCeti.Geometry.Symplectic.Floer.SemiFredholm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weighted semi-Fredholm estimate of the linearized Floer operator on a cylinder
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space and `D_u` the linearized Floer
-operator (`TauCeti.SymplecticForm.floerLinearization`) along a map `u : ℝ × ℝ → V` of period one
-in `t`. The Fredholm theory used for gluing and for index computations works in the Sobolev
-spaces with an exponential weight `e^{κ(s)}`, where `κ` is a smooth function of the longitudinal
-coordinate with small slope, for instance `κ(s) = δ s`, or a function equal to `δ₊ s` near `+∞`
-and to `δ₋ s` near `-∞`. The weighted form of the semi-Fredholm estimate is
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space and $`D_u` the linearized Floer
+operator ({name}`TauCeti.SymplecticForm.floerLinearization`) along a map
+$`u : \mathbb{R} \times \mathbb{R} \to V` of period one in $`t`. The Fredholm theory used for gluing
+and for index computations works in the Sobolev spaces with an exponential weight $`e^{\kappa(s)}`,
+where $`\kappa` is a smooth function of the longitudinal coordinate with small slope, for instance
+$`\kappa(s) = \delta s`, or a function equal to $`\delta_+ s` near $`+\infty` and to $`\delta_- s`
+near $`-\infty`. The weighted form of the semi-Fredholm estimate is
 
-`∫ e^{2κ} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C (∫ e^{2κ} ‖D_u η‖² + ∫_{[-T, T] × S¹} e^{2κ} ‖η‖²)`
+$`\int e^{2\kappa} (\|\partial s \eta\|^2 + \|\partial t \eta\|^2 + \|\eta\|^2) \le C \left(\int e^{2\kappa} \|D_u \eta\|^2 + \int_{[-T, T] \times S^1} e^{2\kappa} \|\eta\|^2\right)`
 
-for sections `η` of compact support, with `C` and `T` independent of `η` and of the weight.
+for sections $`\eta` of compact support, with $`C` and $`T` independent of $`\eta` and of the
+weight.
 
-The weighted estimate follows from the unweighted one for every weight of small enough slope,
-with no further input on the ends. The map `ξ = e^{κ(s)} η` has
-`D_u ξ = e^{κ} D_u η + κ' ξ` (`TauCeti.SymplecticForm.floerLinearization_smul_fst`) and
-`∂s ξ = e^{κ} (∂s η + κ' η)`, `∂t ξ = e^{κ} ∂t η`. So the weighted norms of `η` and `D_u η` are
-the unweighted norms of `ξ` and of `D_u ξ - κ' ξ`, up to the bounded multiplication by `κ'`. If
-`|κ'| ≤ ε` with `C₁ ε²` small, the unweighted estimate `W(ξ) ≤ C₁ (‖D_u ξ‖² + ‖ξ‖²_{[-T, T]})`
-absorbs the error `ε² ‖ξ‖² ≤ ε² W(ξ)`.
+The weighted estimate follows from the unweighted one for every weight of small enough slope, with
+no further input on the ends. The map $`\xi = e^{\kappa(s)} \eta` has
+$`D_u \xi = e^{\kappa} D_u \eta + \kappa' \xi`
+({name}`TauCeti.SymplecticForm.floerLinearization_smul_fst`) and
+$`\partial s \xi = e^{\kappa} (\partial s \eta + \kappa' \eta)`,
+$`\partial t \xi = e^{\kappa} \partial t \eta`. So the weighted norms of $`\eta` and $`D_u \eta` are
+the unweighted norms of $`\xi` and of $`D_u \xi - \kappa' \xi`, up to the bounded multiplication by
+$`\kappa'`. If $`|\kappa'| \le \varepsilon` with $`C_1 \varepsilon^2` small, the unweighted estimate
+$`W(\xi) \le C_1 (\|D_u \xi\|^2 + \|\xi\|^2_{[-T, T]})` absorbs the error
+$`\varepsilon^2 \|\xi\|^2 \le \varepsilon^2 W(\xi)`.
 
-* `SymplecticForm.setIntegral_exp_mul_le_mul_setIntegral_floerLinearization_add` derives the
-  weighted estimate, with constant `8 C₁`, for every `C²` weight `κ` with
-  `|κ'| ≤ (2 (C₁ + 1))⁻¹`, from any unweighted semi-Fredholm estimate with constant `C₁` for data
-  `J`, `K_s`, `K_t` that are regular along `u`.
-* `SymplecticForm.exists_pos_forall_setIntegral_exp_mul_le_mul_setIntegral_floerLinearization_add`
+* {forward (full := TauCeti.SymplecticForm.setIntegral_exp_mul_le_mul_setIntegral_floerLinearization_add)}`SymplecticForm.setIntegral_exp_mul_le_mul_setIntegral_floerLinearization_add`
+  derives the weighted estimate, with constant $`8 C_1`, for every $`C^2` weight $`\kappa` with
+  $`|\kappa'| \le (2 (C_1 + 1))^{-1}`, from any unweighted semi-Fredholm estimate with constant
+  $`C_1` for data $`J`, $`K_s`, $`K_t` that are regular along $`u`.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_forall_setIntegral_exp_mul_le_mul_setIntegral_floerLinearization_add)}`SymplecticForm.exists_pos_forall_setIntegral_exp_mul_le_mul_setIntegral_floerLinearization_add`
   is the weighted estimate along a Floer trajectory between nondegenerate orbits, from the
-  unweighted estimate `exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add`.
-* `SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul_add`
-  is the weighted estimate along a Floer trajectory for weights of any slope, read as the
-  estimate of `D_u - κ'(s)` on `ξ = e^{κ} η`, when `κ'` equals constants `δ±` near `±∞` for which
-  the shifted fields `dX_{H_t}(x±(t)) - δ± J_t(x±(t))` have nondegenerate return maps; for
-  one-periodic data this says that `δ±` are not eigenvalues of the asymptotic operators at the
-  ends. It is a case of
-  `exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul_add_of_cylindrical`,
-  in `TauCeti.Geometry.Symplectic.Floer.SemiFredholm`.
+  unweighted estimate
+  {name (full := TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add)}`exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add`.
+* {forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul_add)}`SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul_add`
+  is the weighted estimate along a Floer trajectory for weights of any slope, read as the estimate
+  of $`D_u - \kappa'(s)` on $`\xi = e^{\kappa} \eta`, when $`\kappa'` equals constants $`\delta\pm`
+  near $`\pm\infty` for which the shifted fields $`dX_{H_t}(x\pm(t)) - \delta\pm J_t(x\pm(t))` have
+  nondegenerate return maps; for one-periodic data this says that $`\delta\pm` are not eigenvalues
+  of the asymptotic operators at the ends. It is a case of
+  {name (full := TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul_add_of_cylindrical)}`exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul_add_of_cylindrical`,
+  in {module}`TauCeti.Geometry.Symplectic.Floer.SemiFredholm`.
 
-Sections are `C²` maps `η : ℝ × ℝ → V` of period one in `t` that vanish outside a strip
-`(a, b) × ℝ`, and the integrals are over the fundamental domain `[a, b] × [0, 1]`. The Sobolev
-completion and the Fredholm property itself are not treated here.
+Sections are $`C^2` maps $`\eta : \mathbb{R} \times \mathbb{R} \to V` of period one in $`t` that
+vanish outside a strip $`(a, b) \times \mathbb{R}`, and the integrals are over the fundamental
+domain $`[a, b] \times [0, 1]`. The Sobolev completion and the Fredholm property itself are not
+treated here.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the Fredholm property of `∂s + J ∂t + S(s, t)` in weighted
-  Sobolev spaces.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the Fredholm property of $`\partial s + J \partial t + S(s, t)`
+  in weighted Sobolev spaces.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Chapter 10, on the semi-Fredholm estimate and exponential weights on cylindrical ends.
 -/
 
@@ -68,8 +78,9 @@ namespace TauCeti.SymplecticForm
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- Since `D_u (e^{κ} η) = e^{κ} D_u η + κ' e^{κ} η`, the square of its norm is at most
-`2 e^{2κ} ‖D_u η‖² + 2 ε² ‖e^{κ} η‖²` when `|κ'| ≤ ε`. -/
+/-- Since $`D_u (e^{\kappa} \eta) = e^{\kappa} D_u \eta + \kappa' e^{\kappa} \eta`, the square of
+its norm is at most $`2 e^{2\kappa} \|D_u \eta\|^2 + 2 \varepsilon^2 \|e^{\kappa} \eta\|^2` when
+$`|\kappa'| \le \varepsilon`. -/
 private theorem norm_floerLinearization_exp_smul_sq_le (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) {κ : ℝ → ℝ}
     {κ' ε : ℝ} {η : ℝ × ℝ → V} {z : ℝ × ℝ} (hκ : HasDerivAt κ κ' z.1)
@@ -86,9 +97,10 @@ private theorem norm_floerLinearization_exp_smul_sq_le (ω : SymplecticForm V)
   nlinarith
 
 omit [FiniteDimensional ℝ V] in
-/-- With `ξ = e^{κ(s)} η` and `|κ'| ≤ 1 / 2`, `e^{2κ}` times the `W^{1,2}` energy density of `η`
-is at most twice the energy density of `ξ`, since `e^{κ} ∂s η = ∂s ξ - κ' ξ` and
-`e^{κ} ∂t η = ∂t ξ`. -/
+/-- With $`\xi = e^{\kappa(s)} \eta` and $`|\kappa'| \le 1 / 2`, $`e^{2\kappa}` times the $`W^{1,2}`
+energy density of {lean}`η` is at most twice the energy density of $`\xi`, since
+$`e^{\kappa} \partial s \eta = \partial s \xi - \kappa' \xi` and
+$`e^{\kappa} \partial t \eta = \partial t \xi`. -/
 private theorem exp_mul_sobolev_le {κ : ℝ → ℝ} {κ' : ℝ} {η : ℝ × ℝ → V} {z : ℝ × ℝ}
     (hκ : HasDerivAt κ κ' z.1) (hη : DifferentiableAt ℝ η z) (hκ' : |κ'| ≤ 1 / 2) :
     Real.exp (2 * κ z.1) *
@@ -112,11 +124,12 @@ private theorem exp_mul_sobolev_le {κ : ℝ → ℝ} {κ' : ℝ} {η : ℝ × �
   have : 0 ≤ Real.exp (2 * κ z.1) * ‖fderiv ℝ η z stdComplexLineImag‖ ^ 2 := by positivity
   nlinarith [mul_le_mul_of_nonneg_left h₂ (Real.exp_pos (2 * κ z.1)).le]
 
-/-- **Absorption of the weight.** Under the hypotheses of
-`setIntegral_exp_mul_le_mul_setIntegral_floerLinearization_add`, the unweighted `W^{1,2}` energy
-`W` of `ξ = e^{κ(s)} η` satisfies `W ≤ 4 C₁ X + 2 C₁ Y`, where `X` and `Y` are the weighted `L²`
-norms of `D_u η` over `[a, b] × [0, 1]` and of `η` over `[-T, T] × [0, 1]`. The error
-`2 C₁ ε² W ≤ W / 2` of `D_u ξ - e^{κ} D_u η = κ' ξ` is absorbed into the left side. -/
+/-- *Absorption of the weight.* Under the hypotheses of
+{forward}`setIntegral_exp_mul_le_mul_setIntegral_floerLinearization_add`, the unweighted $`W^{1,2}`
+energy $`W` of $`\xi = e^{\kappa(s)} \eta` satisfies $`W \le 4 C_1 X + 2 C_1 Y`, where $`X` and $`Y`
+are the weighted $`L^2` norms of $`D_u \eta` over $`[a, b] \times [0, 1]` and of {lean}`η` over
+$`[-T, T] \times [0, 1]`. The error $`2 C_1 \varepsilon^2 W \le W / 2` of
+$`D_u \xi - e^{\kappa} D_u \eta = \kappa' \xi` is absorbed into the left side. -/
 private theorem setIntegral_sobolev_exp_smul_le (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
     (hJ : ∀ z, ContDiffAt ℝ 1 (uncurry J) (z, u z))
@@ -191,16 +204,17 @@ private theorem setIntegral_sobolev_exp_smul_le (ω : SymplecticForm V)
   nlinarith [mul_le_mul_of_nonneg_left hDX hC₁, mul_le_mul_of_nonneg_left hN
     (by positivity : (0 : ℝ) ≤ C₁ * (2 * ε ^ 2)), mul_le_mul_of_nonneg_right hεC hW₀]
 
-/-- **The weighted semi-Fredholm estimate from the unweighted one.** Let `J`, `K_s`, `K_t` be
-`C¹`, `C²`, `C²` at the points `(z, u z)` along a `C¹` map `u`, and suppose that the linearized
-Floer operator `D_u` satisfies the semi-Fredholm estimate
+/-- *The weighted semi-Fredholm estimate from the unweighted one.* Let {lean}`J`, $`K_s`, $`K_t` be
+$`C^1`, $`C^2`, $`C^2` at the points $`(z, u(z))` along a $`C^1` map {lean}`u`, and suppose that the
+linearized Floer operator $`D_u` satisfies the semi-Fredholm estimate
 
-`∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C₁ (∫ ‖D_u ξ‖² + ∫_{[-T, T] × [0, 1]} ‖ξ‖²)`
+$`\int (\|\partial s \xi\|^2 + \|\partial t \xi\|^2 + \|\xi\|^2) \le C_1 \left(\int \|D_u \xi\|^2 + \int_{[-T, T] \times [0, 1]} \|\xi\|^2\right)`
 
-over `[a, b] × [0, 1]` for every `C²` map `ξ` of period one in `t` vanishing for `s ∉ (a, b)`.
-Then for every `C²` weight `κ(s)` with `|κ'| ≤ (2 (C₁ + 1))⁻¹`, every such `η` satisfies
+over $`[a, b] \times [0, 1]` for every $`C^2` map $`\xi` of period one in $`t` vanishing for
+$`s \notin (a, b)`. Then for every $`C^2` weight $`\kappa(s)` with
+$`|\kappa'| \le (2 (C_1 + 1))^{-1}`, every such {lean}`η` satisfies
 
-`∫ e^{2κ} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ 8 C₁ (∫ e^{2κ} ‖D_u η‖² + ∫_{[-T, T] × [0, 1]} e^{2κ} ‖η‖²)`.
+$`\int e^{2\kappa} (\|\partial s \eta\|^2 + \|\partial t \eta\|^2 + \|\eta\|^2) \le 8 C_1 \left(\int e^{2\kappa} \|D_u \eta\|^2 + \int_{[-T, T] \times [0, 1]} e^{2\kappa} \|\eta\|^2\right)`.
 -/
 theorem setIntegral_exp_mul_le_mul_setIntegral_floerLinearization_add (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
@@ -257,18 +271,21 @@ theorem setIntegral_exp_mul_le_mul_setIntegral_floerLinearization_add (ω : Symp
         rw [integral_const_mul]
         nlinarith [mul_nonneg hC₁ hY]
 
-/-- **The weighted semi-Fredholm estimate along a Floer trajectory.** Let `H` be a jointly `C²`
-Hamiltonian whose suspended vector field is globally Lipschitz, and let `J_t(y)` be a `C¹` family
-of almost complex structures. Let `u : ℝ × ℝ → V` be a `C¹` map along which `J_t` is
-`ω`-compatible, whose loops converge uniformly to orbits `xm` at `-∞` and `xp` at `+∞` starting at
-nondegenerate fixed points of the time-one map, with `J_t` compatible along them, while its slice
-defect `∂t u - X_{H_t}(u)` tends uniformly to zero at both ends, as for a Floer trajectory from
-`xm` to `xp`. Then there are `ε > 0`, `C ≥ 0` and `T` such that for every `C²` weight `κ(s)` with
-`|κ'| ≤ ε`, every `C²` map `η` of period one in `t` that vanishes for `s ∉ (a, b)` satisfies
+/-- *The weighted semi-Fredholm estimate along a Floer trajectory.* Let {lean}`H` be a jointly
+$`C^2` Hamiltonian whose suspended vector field is globally Lipschitz, and let $`J_t(y)` be a $`C^1`
+family of almost complex structures. Let $`u : \mathbb{R} \times \mathbb{R} \to V` be a $`C^1` map
+along which $`J_t` is {lean}`ω`-compatible, whose loops converge uniformly to orbits {lean}`xm` at
+$`-\infty` and {lean}`xp` at $`+\infty` starting at nondegenerate fixed points of the time-one map,
+with $`J_t` compatible along them, while its slice defect $`\partial t u - X_{H_t}(u)` tends
+uniformly to zero at both ends, as for a Floer trajectory from {lean}`xm` to {lean}`xp`. Then there
+are $`\varepsilon > 0`, $`C \ge 0` and $`T` such that for every $`C^2` weight $`\kappa(s)` with
+$`|\kappa'| \le \varepsilon`, every $`C^2` map $`\eta` of period one in $`t` that vanishes for
+$`s \notin (a, b)` satisfies
 
-`∫ e^{2κ} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C (∫ e^{2κ} ‖D_u η‖² + ∫_{[-T, T] × [0, 1]} e^{2κ} ‖η‖²)`
+$`\int e^{2\kappa} (\|\partial s \eta\|^2 + \|\partial t \eta\|^2 + \|\eta\|^2) \le C \left(\int e^{2\kappa} \|D_u \eta\|^2 + \int_{[-T, T] \times [0, 1]} e^{2\kappa} \|\eta\|^2\right)`
 
-over `[a, b] × [0, 1]`, for the linearized Floer operator `D_u` of the datum `K = H_t dt`. -/
+over $`[a, b] \times [0, 1]`, for the linearized Floer operator $`D_u` of the datum $`K = H_t dt`.
+-/
 theorem exists_pos_forall_setIntegral_exp_mul_le_mul_setIntegral_floerLinearization_add
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} {K : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))
@@ -312,24 +329,25 @@ theorem exists_pos_forall_setIntegral_exp_mul_le_mul_setIntegral_floerLinearizat
         (fun _ ↦ (hH.comp (contDiff_fst.snd.prodMk contDiff_snd)).contDiffAt) hu hC₁ hest hκ hκ'
         hη hper hab hη₀⟩
 
-/-- **The weighted semi-Fredholm estimate along a Floer trajectory.** Let `H` be a jointly `C²`
-Hamiltonian, `J_t(y)` a `C¹` family of almost complex structures and `u : ℝ × ℝ → V` a `C¹` map
-along which `J_t` is `ω`-compatible, whose loops converge uniformly to continuous loops `xm` at
-`-∞` and `xp` at `+∞`, with `J_t` compatible along them, while its slice defect
-`∂t u - X_{H_t}(u)` tends uniformly to zero at both ends, as for a Floer trajectory from `xm` to
-`xp`. Let `c : ℝ → ℝ` be continuous, equal to `δm` for `s ≤ -R` and to `δp` for `s ≥ R`, where the
-end weights are such that `S±_t - δ± J_t(x±(t))` have nondegenerate return maps, for
-`S±_t = dX_{H_t}(x±(t))`; when `H`, `J` and `x±` are one-periodic in `t`, this says that `δ±` is
-not an eigenvalue of the asymptotic operator at `x±`. Then
-there are `C ≥ 0` and `T` such that every `C²` map `ξ` of period one in `t` that vanishes for
-`s ∉ (a, b)` satisfies
+/-- *The weighted semi-Fredholm estimate along a Floer trajectory.* Let {lean}`H` be a jointly
+$`C^2` Hamiltonian, $`J_t(y)` a $`C^1` family of almost complex structures and
+$`u : \mathbb{R} \times \mathbb{R} \to V` a $`C^1` map along which $`J_t` is {lean}`ω`-compatible,
+whose loops converge uniformly to continuous loops {lean}`xm` at $`-\infty` and {lean}`xp` at
+$`+\infty`, with $`J_t` compatible along them, while its slice defect $`\partial t u - X_{H_t}(u)`
+tends uniformly to zero at both ends, as for a Floer trajectory from {lean}`xm` to {lean}`xp`. Let
+$`c : \mathbb{R} \to \mathbb{R}` be continuous, equal to {lean}`δm` for $`s \le -R` and to
+{lean}`δp` for $`s \ge R`, where the end weights are such that $`S\pm_t - \delta\pm J_t(x\pm(t))`
+have nondegenerate return maps, for $`S\pm_t = dX_{H_t}(x\pm(t))`; when {lean}`H`, {lean}`J` and
+$`x\pm` are one-periodic in $`t`, this says that $`\delta\pm` is not an eigenvalue of the asymptotic
+operator at $`x\pm`. Then there are $`C \ge 0` and $`T` such that every $`C^2` map $`\xi` of period
+one in $`t` that vanishes for $`s \notin (a, b)` satisfies
 
-`∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D_u ξ - c(s) ξ‖² + ∫_{[-T, T] × [0, 1]} ‖ξ‖²)`
+$`\int (\|\partial s \xi\|^2 + \|\partial t \xi\|^2 + \|\xi\|^2) \le C \left(\int \|D_u \xi - c(s) \xi\|^2 + \int_{[-T, T] \times [0, 1]} \|\xi\|^2\right)`
 
-over `[a, b] × [0, 1]`, for the linearized Floer operator `D_u` of the datum `K = H_t dt`. For
-`c = κ'` the operator `D_u - κ'` is `D_u` conjugated by the weight `e^{κ(s)}`
-(`floerLinearization_exp_neg_smul`), so this is the semi-Fredholm estimate of `D_u` between the
-Sobolev spaces with weight `e^{κ(s)}`, whose slopes at the ends are `δ±`. -/
+over $`[a, b] \times [0, 1]`, for the linearized Floer operator $`D_u` of the datum $`K = H_t dt`.
+For $`c = \kappa'` the operator $`D_u - \kappa'` is $`D_u` conjugated by the weight $`e^{\kappa(s)}`
+({name}`floerLinearization_exp_neg_smul`), so this is the semi-Fredholm estimate of $`D_u` between
+the Sobolev spaces with weight $`e^{\kappa(s)}`, whose slopes at the ends are $`\delta\pm`. -/
 theorem exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul_add
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : ContDiff ℝ 2 (Function.uncurry H))
     {xm xp : ℝ → V} (hxm : Continuous xm) (hxp : Continuous xp)

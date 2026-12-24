@@ -11,49 +11,54 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import TauCeti.Analysis.Calculus.Deriv.Slope
 import TauCeti.Analysis.Calculus.Deriv.TurningPoint
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodicity of the radial motion in a potential well
 
-A particle of mass `m > 0` with angular momentum `ℓ` in a central potential `U` moves radially
-according to the reduced Hamiltonian `H_ℓ(r, p_r) = p_r² / (2m) + U_ℓ(r)`, with effective potential
-`U_ℓ(r) = ℓ² / (2 m r²) + U(r)` (`TauCeti.effectivePotential`), and Hamilton's equations
-`r' = p_r / m`, `p_r' = -U_ℓ'(r)`. Let `0 < r₁ < r₂` be *simple turning points* of energy `E`:
-`U_ℓ(r₁) = U_ℓ(r₂) = E`, `U_ℓ < E` on `(r₁, r₂)`, and `U_ℓ'(rᵢ) ≠ 0`, for a potential `U`
-differentiable near the potential well `[r₁, r₂]`. This file shows that every motion of energy `E`
-defined for all times and starting in the well is periodic, with period the radial period
+A particle of mass $`m > 0` with angular momentum $`\mathcal{l}` in a central potential $`U` moves
+radially according to the reduced Hamiltonian
+$`H_{\mathcal{l}}(r, p_r) = p_r^2 / (2m) + U_{\mathcal{l}}(r)`, with effective potential
+$`U_{\mathcal{l}}(r) = \mathcal{l}^2 / (2 m r^2) + U(r)` ({name}`TauCeti.effectivePotential`), and
+Hamilton's equations $`r' = p_r / m`, $`p_r' = -U_{\mathcal{l}}'(r)`. Let $`0 < r_1 < r_2` be
+_simple turning points_ of energy $`E`: $`U_{\mathcal{l}}(r_1) = U_{\mathcal{l}}(r_2) = E`,
+$`U_{\mathcal{l}} < E` on $`(r_1, r_2)`, and $`U_{\mathcal{l}}'(r_i) \ne 0`, for a potential $`U`
+differentiable near the potential well $`[r_1, r_2]`. This file shows that every motion of energy
+$`E` defined for all times and starting in the well is periodic, with period the radial period
 
-`T = 2 ∫_{r₁}^{r₂} m dr / |p_r| = 2 ∫_{r₁}^{r₂} dr / √((2 / m) (E - U_ℓ(r)))`
+$`T = 2 \int_{r_1}^{r_2} \frac{m \, dr}{|p_r|} = 2 \int_{r_1}^{r_2} \frac{dr}{\sqrt{(2 / m) (E - U_\ell(r))}}`
 
-(`TauCeti.radialPeriod`), twice the time quadrature between the turning points.
+({name}`TauCeti.radialPeriod`), twice the time quadrature between the turning points.
 
-* **Confinement.** Just outside the well the effective potential exceeds `E`, because the turning
-  points are simple, and the energy is conserved, so the motion never leaves `[r₁, r₂]`
-  (`TauCeti.mem_Icc_of_forall_hasDerivAt_effectivePotential`). Its radial momentum vanishes exactly
-  at the turning points.
-* **Oscillation.** While `p_r ≠ 0` the radius is monotone, so such a passage lasts at most the
-  time quadrature, which converges at simple turning points. At a turning point `p_r = 0` and
-  `p_r' = -U_ℓ'(rᵢ) ≠ 0`, so the radial momentum changes sign there. Hence, by the oscillation
-  between two turning points of `TauCeti.Analysis.Calculus.Deriv.TurningPoint`, every motion
-  reaches the inner turning point
-  (`TauCeti.exists_fst_eq_of_forall_hasDerivAt_effectivePotential`), and from there the radius
-  rises to `r₂` and falls back to `r₁` in exactly the time `T`
-  (`TauCeti.exists_mem_Ioo_fst_eq_of_forall_hasDerivAt_effectivePotential`).
-* **Periodicity.** Along a rising stretch from `r₁` the elapsed time is the quadrature
-  `∫_{r₁}^{r} m dr / |p_r|`, a strictly increasing function of the radius `r` reached, and along a
-  falling stretch to `r₁` the remaining time is the same function of `r`. So the time since the last
-  passage through `r₁` determines the state `(r, p_r)`, and the motion is `T`-periodic
-  (`TauCeti.periodic_of_forall_hasDerivAt_effectivePotential`). The potential need only be
-  differentiable near the well: no Lipschitz condition on `U'` is assumed.
-* **Precession.** If the polar angle satisfies `θ' = ℓ / (m r²)`, it advances by twice the apsidal
-  angle `TauCeti.apsidalAngle` during every radial period, starting at any time
-  (`TauCeti.sub_eq_two_mul_apsidalAngle_of_forall_hasDerivAt_effectivePotential`).
+* *Confinement.* Just outside the well the effective potential exceeds $`E`, because the turning
+  points are simple, and the energy is conserved, so the motion never leaves $`[r_1, r_2]`
+  ({forward}`TauCeti.mem_Icc_of_forall_hasDerivAt_effectivePotential`). Its radial momentum vanishes
+  exactly at the turning points.
+* *Oscillation.* While $`p_r \ne 0` the radius is monotone, so such a passage lasts at most the time
+  quadrature, which converges at simple turning points. At a turning point $`p_r = 0` and
+  $`p_r' = -U_{\mathcal{l}}'(r_i) \ne 0`, so the radial momentum changes sign there. Hence, by the
+  oscillation between two turning points of {module}`TauCeti.Analysis.Calculus.Deriv.TurningPoint`,
+  every motion reaches the inner turning point
+  ({forward}`TauCeti.exists_fst_eq_of_forall_hasDerivAt_effectivePotential`), and from there the
+  radius rises to $`r_2` and falls back to $`r_1` in exactly the time $`T`
+  ({forward}`TauCeti.exists_mem_Ioo_fst_eq_of_forall_hasDerivAt_effectivePotential`).
+* *Periodicity.* Along a rising stretch from $`r_1` the elapsed time is the quadrature
+  $`\int_{r_1}^r m dr / |p_r|`, a strictly increasing function of the radius $`r` reached, and along
+  a falling stretch to $`r_1` the remaining time is the same function of $`r`. So the time since the
+  last passage through $`r_1` determines the state $`(r, p_r)`, and the motion is $`T`-periodic
+  ({forward}`TauCeti.periodic_of_forall_hasDerivAt_effectivePotential`). The potential need only be
+  differentiable near the well: no Lipschitz condition on $`U'` is assumed.
+* *Precession.* If the polar angle satisfies $`\theta' = \mathcal{l} / (m r^2)`, it advances by
+  twice the apsidal angle {name}`TauCeti.apsidalAngle` during every radial period, starting at any
+  time ({forward}`TauCeti.sub_eq_two_mul_apsidalAngle_of_forall_hasDerivAt_effectivePotential`).
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 8.
-* L. D. Landau, E. M. Lifshitz, *Mechanics*, 3rd ed., Pergamon, 1976, Sections 11 and 14.
+* L. D. Landau, E. M. Lifshitz, _Mechanics_, 3rd ed., Pergamon, 1976, Sections 11 and 14.
 -/
 
 public section
@@ -65,14 +70,15 @@ namespace TauCeti
 
 variable {m ℓ E r₁ r₂ : ℝ} {U : ℝ → ℝ}
 
-/-- On the closed half-line `r ≥ 0`, the reduced Hamiltonian is `p_r² / (2m) + U_ℓ(r)`. -/
+/-- On the closed half-line $`r \ge 0`, the reduced Hamiltonian is
+$`p_r^2 / (2m) + U_{\mathcal{l}}(r)`. -/
 private theorem reducedHamiltonian_eq {r : ℝ} (hr : 0 ≤ r) (p : ℝ) :
     centralForceHamiltonian m (effectivePotential m ℓ U) (r, p) =
       p ^ 2 / (2 * m) + effectivePotential m ℓ U r := by
   rw [centralForceHamiltonian_effectivePotential_apply hr, effectivePotential_apply, add_assoc]
 
-/-- For `U` differentiable near `[r₁, r₂]` with `r₁ > 0`, the effective potential is
-differentiable on `[r₁, r₂]`. -/
+/-- For {lean}`U` differentiable near $`[r_1, r_2]` with $`r_1 > 0`, the effective potential is
+differentiable on $`[r_1, r_2]`. -/
 private theorem hasDerivAt_effectivePotential_of_mem_Icc (hr₁ : 0 < r₁)
     (hU : ∀ᶠ r in 𝓝ˢ (Icc r₁ r₂), DifferentiableAt ℝ U r) {r : ℝ} (hr : r ∈ Icc r₁ r₂) :
     HasDerivAt (effectivePotential m ℓ U) (deriv (effectivePotential m ℓ U) r) r :=
@@ -110,8 +116,9 @@ private theorem deriv_effectivePotential_neg : deriv (effectivePotential m ℓ U
   linarith [hlt r hr']
 
 include hr₁ h₁₂ hU hE₁ hE₂ hlt hd₁ hd₂ in
-/-- **The well is isolated.** There are radii `0 ≤ a < r₁` and `b > r₂` such that `U` is
-differentiable on `(a, b)` and the effective potential exceeds `E` on `(a, r₁)` and on `(r₂, b)`. -/
+/-- *The well is isolated.* There are radii $`0 \le a < r_1` and $`b > r_2` such that {lean}`U` is
+differentiable on $`(a, b)` and the effective potential exceeds {lean}`E` on $`(a, r_1)` and on
+$`(r_2, b)`. -/
 private theorem exists_lt_effectivePotential :
     ∃ a b, 0 ≤ a ∧ a < r₁ ∧ r₂ < b ∧ (∀ r ∈ Ioo a b, DifferentiableAt ℝ U r) ∧
       (∀ r ∈ Ioo a r₁, E < effectivePotential m ℓ U r) ∧
@@ -162,8 +169,8 @@ private theorem radialPeriod_pos_well : 0 < radialPeriod m U ℓ E r₁ r₂ :=
       (right_mem_Icc.2 h₁₂.le)).hasDerivWithinAt⟩)
 
 include hm hr₁ h₁₂ hU hlt hd₁ hd₂ in
-/-- **The time to reach a radius.** The quadrature `ρ ↦ ∫_{r₁}^{ρ} m dr / |p_r|` is strictly
-increasing on the well. -/
+/-- *The time to reach a radius.* The quadrature $`\rho \mapsto \int_{r_1}^{\rho} m dr / |p_r|` is
+strictly increasing on the well. -/
 private theorem strictMonoOn_integral_div_absRadialMomentum :
     StrictMonoOn (fun ρ ↦ ∫ r in r₁..ρ, m / absRadialMomentum m U ℓ E r) (Icc r₁ r₂) :=
   TauCeti.intervalIntegral.strictMonoOn_primitive_of_pos
@@ -174,10 +181,11 @@ private theorem strictMonoOn_integral_div_absRadialMomentum :
 
 variable {γ : ℝ → ℝ × ℝ} {t₀ : ℝ}
 
-/-- The hypotheses shared by the lemmas on motions in the well: `0 < r₁ < r₂` are simple turning
-points of energy `E` for a potential `U` differentiable near `[r₁, r₂]`, with `U_ℓ < E` in
-between, and `γ` is an integral curve of the reduced Hamiltonian vector field defined at all times,
-with energy `E` and radius in `[r₁, r₂]` at the time `t₀`. -/
+/-- The hypotheses shared by the lemmas on motions in the well: $`0 < r_1 < r_2` are simple turning
+points of energy {lean}`E` for a potential {lean}`U` differentiable near $`[r_1, r_2]`, with
+$`U_{\mathcal{l}} < E` in between, and {lean}`γ` is an integral curve of the reduced Hamiltonian
+vector field defined at all times, with energy {lean}`E` and radius in $`[r_1, r_2]` at the time
+{lean}`t₀`. -/
 private structure WellMotion (m ℓ E r₁ r₂ : ℝ) (U : ℝ → ℝ) (γ : ℝ → ℝ × ℝ) (t₀ : ℝ) : Prop where
   hm : 0 < m
   hr₁ : 0 < r₁
@@ -193,7 +201,8 @@ private structure WellMotion (m ℓ E r₁ r₂ : ℝ) (U : ℝ → ℝ) (γ : �
   h₀ : (γ t₀).1 ∈ Icc r₁ r₂
   hE : centralForceHamiltonian m (effectivePotential m ℓ U) (γ t₀) = E
 
-/-- A motion of energy `E` in the well stays in the well, with energy `E`, for times near `t`. -/
+/-- A motion of energy {lean}`E` in the well stays in the well, with energy {lean}`E`, for times
+near {lean}`t`. -/
 private theorem WellMotion.eventually_mem_Icc_and_eq (hM : WellMotion m ℓ E r₁ r₂ U γ t₀)
     {t : ℝ} (ht : (γ t).1 ∈ Icc r₁ r₂)
     (hEt : centralForceHamiltonian m (effectivePotential m ℓ U) (γ t) = E) :
@@ -228,8 +237,8 @@ private theorem WellMotion.eventually_mem_Icc_and_eq (hM : WellMotion m ℓ E r�
   · exact (hla _ ⟨hab.1, h⟩).not_ge hle
   · exact (hlb _ ⟨h, hab.2⟩).not_ge hle
 
-/-- A motion of energy `E` defined at all times and starting in the well stays in the well, with
-energy `E`. -/
+/-- A motion of energy {lean}`E` defined at all times and starting in the well stays in the well,
+with energy {lean}`E`. -/
 private theorem WellMotion.mem_Icc_and_eq (hM : WellMotion m ℓ E r₁ r₂ U γ t₀) (t : ℝ) :
     (γ t).1 ∈ Icc r₁ r₂ ∧ centralForceHamiltonian m (effectivePotential m ℓ U) (γ t) = E := by
   set S := {s | (γ s).1 ∈ Icc r₁ r₂ ∧
@@ -254,7 +263,7 @@ private theorem WellMotion.mem_Icc_and_eq (hM : WellMotion m ℓ E r₁ r₂ U �
       exact hw hwS.1
   exact ((IsClopen.eq_univ ⟨hclosed, hopen⟩ ⟨t₀, hM.h₀, hM.hE⟩).symm ▸ mem_univ t : t ∈ S)
 
-/-- A motion of energy `E` defined at all times and starting in the well stays in the well. -/
+/-- A motion of energy {lean}`E` defined at all times and starting in the well stays in the well. -/
 private theorem WellMotion.fst_mem_Icc (hM : WellMotion m ℓ E r₁ r₂ U γ t₀)
     (t : ℝ) : (γ t).1 ∈ Icc r₁ r₂ :=
   (hM.mem_Icc_and_eq t).1
@@ -268,14 +277,14 @@ private theorem WellMotion.differentiableAt (hM : WellMotion m ℓ E r₁ r₂ U
     DifferentiableAt ℝ U (γ t).1 :=
   hM.hU.self_of_nhdsSet _ (hM.fst_mem_Icc t)
 
-/-- Along the motion, the radius moves with velocity `m⁻¹ p_r`. -/
+/-- Along the motion, the radius moves with velocity $`m^{-1} p_r`. -/
 private theorem WellMotion.hasDerivAt_radius (hM : WellMotion m ℓ E r₁ r₂ U γ t₀) (t : ℝ) :
     HasDerivAt (fun s ↦ (γ s).1) (m⁻¹ * (γ t).2) t := by
   have hpos := hM.fst_pos t
   exact (hasDerivAt_fst_of_hasDerivAt_hamiltonianVectorField_effectivePotential (hM.hγ t) hpos
     (hM.differentiableAt t)).congr_deriv (div_eq_inv_mul _ _)
 
-/-- Along the motion, the radial momentum moves with velocity `-U_ℓ'(r)`. -/
+/-- Along the motion, the radial momentum moves with velocity $`-U_{\mathcal{l}}'(r)`. -/
 private theorem WellMotion.hasDerivAt_momentum (hM : WellMotion m ℓ E r₁ r₂ U γ t₀) (t : ℝ) :
     HasDerivAt (fun s ↦ (γ s).2) (-deriv (effectivePotential m ℓ U) (γ t).1) t := by
   have hpos := hM.fst_pos t
@@ -307,7 +316,7 @@ private theorem WellMotion.momentum_ne_zero_iff (hM : WellMotion m ℓ E r₁ r�
     rw [hp, zero_pow two_ne_zero, zero_div, zero_add] at hEt
     linarith [hM.hlt _ hr]
 
-/-- Along the motion, the radius stays in `(r₁, r₂)` during a rise with positive radial momentum
+/-- Along the motion, the radius stays in $`(r_1, r_2)` during a rise with positive radial momentum
 followed by a fall with negative radial momentum. -/
 private theorem WellMotion.fst_mem_Ioo (hM : WellMotion m ℓ E r₁ r₂ U γ t₀)
     {t₁ t₂ t₃ u : ℝ} (hpos : ∀ u ∈ Ioo t₁ t₂, 0 < (γ u).2)
@@ -315,15 +324,15 @@ private theorem WellMotion.fst_mem_Ioo (hM : WellMotion m ℓ E r₁ r₂ U γ t
     (γ u).1 ∈ Ioo r₁ r₂ :=
   (hM.momentum_ne_zero_iff u).1 <| hu.elim (fun hu ↦ (hpos u hu).ne') fun hu ↦ (hneg u hu).ne
 
-/-- Along the motion, the absolute radial momentum is `|p_r|(r)`. -/
+/-- Along the motion, the absolute radial momentum is $`|p_r|(r)`. -/
 private theorem WellMotion.abs_momentum (hM : WellMotion m ℓ E r₁ r₂ U γ t₀)
     (t : ℝ) : |(γ t).2| = absRadialMomentum m U ℓ E (γ t).1 := by
   obtain ⟨hmem, hEt⟩ := hM.mem_Icc_and_eq t
   rw [← Prod.mk.eta (p := γ t)] at hEt
   exact (absRadialMomentum_eq_abs hM.hm.ne' (hM.hr₁.trans_le hmem.1) hEt).symm
 
-/-- **Time along a rising stretch.** While the radial momentum is positive on `(s, t)`, the elapsed
-time is the quadrature `t - s = ∫_{r(s)}^{r(t)} m dr / |p_r|`. -/
+/-- *Time along a rising stretch.* While the radial momentum is positive on $`(s, t)`, the elapsed
+time is the quadrature $`t - s = \int_{r(s)}^{r(t)} m dr / |p_r|`. -/
 private theorem WellMotion.sub_eq_integral_of_pos (hM : WellMotion m ℓ E r₁ r₂ U γ t₀)
     {s t : ℝ} (hst : s ≤ t) (hp : ∀ u ∈ Ioo s t, 0 < (γ u).2) :
     t - s = ∫ r in (γ s).1..(γ t).1, m / absRadialMomentum m U ℓ E r := by
@@ -336,8 +345,8 @@ private theorem WellMotion.sub_eq_integral_of_pos (hM : WellMotion m ℓ E r₁ 
     (Or.inl ⟨rfl, rfl⟩) fun u hu ↦ ⟨hmono ⟨le_rfl, hst⟩ (Ioo_subset_Icc_self hu) hu.1,
       hmono (Ioo_subset_Icc_self hu) ⟨hst, le_rfl⟩ hu.2⟩
 
-/-- **Time along a falling stretch.** While the radial momentum is negative on `(s, t)`, the
-elapsed time is the quadrature `t - s = ∫_{r(t)}^{r(s)} m dr / |p_r|`. -/
+/-- *Time along a falling stretch.* While the radial momentum is negative on $`(s, t)`, the
+elapsed time is the quadrature $`t - s = \int_{r(t)}^{r(s)} m dr / |p_r|`. -/
 private theorem WellMotion.sub_eq_integral_of_neg (hM : WellMotion m ℓ E r₁ r₂ U γ t₀)
     {s t : ℝ} (hst : s ≤ t) (hp : ∀ u ∈ Ioo s t, (γ u).2 < 0) :
     t - s = ∫ r in (γ t).1..(γ s).1, m / absRadialMomentum m U ℓ E r := by
@@ -350,9 +359,9 @@ private theorem WellMotion.sub_eq_integral_of_neg (hM : WellMotion m ℓ E r₁ 
     (Or.inr ⟨rfl, rfl⟩) fun u hu ↦ ⟨hanti (Ioo_subset_Icc_self hu) ⟨hst, le_rfl⟩ hu.2,
       hanti ⟨le_rfl, hst⟩ (Ioo_subset_Icc_self hu) hu.1⟩
 
-/-- **Passages are short.** During a time interval on which the radial momentum does not vanish,
+/-- *Passages are short.* During a time interval on which the radial momentum does not vanish,
 the radius runs monotonically inside the well, so the interval lasts at most the time quadrature
-`∫_{r₁}^{r₂} m dr / |p_r|`. -/
+$`\int_{r_1}^{r_2} m dr / |p_r|`. -/
 private theorem WellMotion.sub_le_integral (hM : WellMotion m ℓ E r₁ r₂ U γ t₀)
     {s t : ℝ} (hst : s ≤ t) (hp : ∀ u ∈ Ioo s t, (γ u).2 ≠ 0) :
     t - s ≤ ∫ r in r₁..r₂, m / absRadialMomentum m U ℓ E r :=
@@ -362,7 +371,8 @@ private theorem WellMotion.sub_le_integral (hM : WellMotion m ℓ E r₁ r₂ U 
     (fun _ _ ↦ div_nonneg hM.hm.le (absRadialMomentum_nonneg _ _ _ _ _))
     (fun _ _ ↦ hM.sub_eq_integral_of_pos) (fun _ _ ↦ hM.sub_eq_integral_of_neg) hst hp
 
-/-- At the inner turning point the radial momentum has positive derivative `-U_ℓ'(r₁)`. -/
+/-- At the inner turning point the radial momentum has positive derivative
+$`-U_{\mathcal{l}}'(r_1)`. -/
 private theorem WellMotion.exists_hasDerivAt_momentum_pos (hM : WellMotion m ℓ E r₁ r₂ U γ t₀)
     {t : ℝ} (h : (γ t).1 = r₁) :
     ∃ d, 0 < d ∧ HasDerivAt (fun s ↦ (γ s).2) d t :=
@@ -371,7 +381,8 @@ private theorem WellMotion.exists_hasDerivAt_momentum_pos (hM : WellMotion m ℓ
     exact deriv_effectivePotential_neg hM.hr₁ hM.h₁₂ hM.hU hM.hE₁ hM.hlt hM.hd₁,
     hM.hasDerivAt_momentum t⟩
 
-/-- At the outer turning point the radial momentum has negative derivative `-U_ℓ'(r₂)`. -/
+/-- At the outer turning point the radial momentum has negative derivative
+$`-U_{\mathcal{l}}'(r_2)`. -/
 private theorem WellMotion.exists_hasDerivAt_momentum_neg (hM : WellMotion m ℓ E r₁ r₂ U γ t₀)
     {t : ℝ} (h : (γ t).1 = r₂) :
     ∃ d, d < 0 ∧ HasDerivAt (fun s ↦ (γ s).2) d t :=
@@ -398,21 +409,22 @@ private theorem WellMotion.exists_inner (hM : WellMotion m ℓ E r₁ r₂ U γ 
     hM.continuous_momentum hM.fst_mem_Icc hM.momentum_ne_zero_iff
     (fun _ ↦ hM.exists_hasDerivAt_momentum_neg) (fun _ _ ↦ hM.sub_le_integral) h₂
 
-/-- After any time `a`, the radius reaches the inner turning point within the time
-`1 + 2 ∫_{r₁}^{r₂} m dr / |p_r|`. -/
+/-- After any time {lean}`a`, the radius reaches the inner turning point within the time
+$`1 + 2 \int_{r_1}^{r_2} m dr / |p_r|`. -/
 private theorem WellMotion.exists_mem_Ioo_fst_eq (hM : WellMotion m ℓ E r₁ r₂ U γ t₀) (a : ℝ) :
     ∃ s ∈ Ioo a (a + 1 + 2 * ∫ r in r₁..r₂, m / absRadialMomentum m U ℓ E r), (γ s).1 = r₁ :=
   exists_mem_Ioo_eq_of_forall_hasDerivAt_mul (inv_pos.2 hM.hm) hM.hasDerivAt_radius
     hM.continuous_momentum hM.fst_mem_Icc hM.momentum_ne_zero_iff
     (fun _ ↦ hM.exists_hasDerivAt_momentum_neg) (fun _ _ ↦ hM.sub_le_integral) a
 
-/-- There is a time at which the radius is the inner turning point `r₁`. -/
+/-- There is a time at which the radius is the inner turning point {lean}`r₁`. -/
 private theorem WellMotion.exists_fst_eq (hM : WellMotion m ℓ E r₁ r₂ U γ t₀) : ∃ t, (γ t).1 = r₁ :=
   let ⟨s, _, hs⟩ := hM.exists_mem_Ioo_fst_eq 0
   ⟨s, hs⟩
 
-/-- **One radial oscillation.** If the radius is `r₁` at time `t₁`, it rises to `r₂` at a time `t₂`
-with `t₁ < t₂ < t₁ + T` and falls back to `r₁` at time `t₁ + T`, where `T` is the radial period. -/
+/-- *One radial oscillation.* If the radius is {lean}`r₁` at time {lean}`t₁`, it rises to {lean}`r₂`
+at a time $`t_2` with $`t_1 < t_2 < t_1 + T` and falls back to {lean}`r₁` at time $`t_1 + T`, where
+$`T` is the radial period. -/
 private theorem WellMotion.exists_oscillation (hM : WellMotion m ℓ E r₁ r₂ U γ t₀)
     {t₁ : ℝ} (h₁ : (γ t₁).1 = r₁) :
     ∃ t₂ ∈ Ioo t₁ (t₁ + radialPeriod m U ℓ E r₁ r₂), (γ t₂).1 = r₂ ∧
@@ -428,9 +440,10 @@ private theorem WellMotion.exists_oscillation (hM : WellMotion m ℓ E r₁ r₂
   obtain rfl : t₃ = t₁ + radialPeriod m U ℓ E r₁ r₂ := by linarith
   exact ⟨t₂, ⟨h₁₂', h₂₃⟩, h₂, h₃, hpos, hneg⟩
 
-/-- **A rising stretch from the inner turning point.** If the radius is `r₁` at time `a` and the
-radial momentum is positive on `(a, b)`, then at every time `u ∈ [a, b]` the elapsed time is the
-quadrature `u - a = ∫_{r₁}^{r(u)} m dr / |p_r|`, and the radial momentum is nonnegative. -/
+/-- *A rising stretch from the inner turning point.* If the radius is {lean}`r₁` at time {lean}`a`
+and the radial momentum is positive on $`(a, b)`, then at every time $`u \in [a, b]` the elapsed
+time is the quadrature $`u - a = \int_{r_1}^{r(u)} m dr / |p_r|`, and the radial momentum is
+nonnegative. -/
 private theorem WellMotion.sub_eq_integral_and_nonneg (hM : WellMotion m ℓ E r₁ r₂ U γ t₀)
     {a b u : ℝ} (ha : (γ a).1 = r₁)
     (hp : ∀ w ∈ Ioo a b, 0 < (γ w).2) (hu : u ∈ Icc a b) :
@@ -445,9 +458,10 @@ private theorem WellMotion.sub_eq_integral_and_nonneg (hM : WellMotion m ℓ E r
       nhdsWithin_le_nhds) (eventually_of_mem (Ioo_mem_nhdsLT h₁) fun w hw ↦ (hp w hw).le)
   · exact (hp u ⟨h₁, h₂⟩).le
 
-/-- **A falling stretch to the inner turning point.** If the radius is `r₁` at time `b` and the
-radial momentum is negative on `(a, b)`, then at every time `u ∈ [a, b]` the remaining time is the
-quadrature `b - u = ∫_{r₁}^{r(u)} m dr / |p_r|`, and the radial momentum is nonpositive. -/
+/-- *A falling stretch to the inner turning point.* If the radius is {lean}`r₁` at time {lean}`b`
+and the radial momentum is negative on $`(a, b)`, then at every time $`u \in [a, b]` the remaining
+time is the quadrature $`b - u = \int_{r_1}^{r(u)} m dr / |p_r|`, and the radial momentum is
+nonpositive. -/
 private theorem WellMotion.sub_eq_integral_and_nonpos (hM : WellMotion m ℓ E r₁ r₂ U γ t₀)
     {a b u : ℝ} (hb : (γ b).1 = r₁)
     (hp : ∀ w ∈ Ioo a b, (γ w).2 < 0) (hu : u ∈ Icc a b) :
@@ -462,7 +476,7 @@ private theorem WellMotion.sub_eq_integral_and_nonpos (hM : WellMotion m ℓ E r
       nhdsWithin_le_nhds) (eventually_of_mem (Ioo_mem_nhdsGT h₂) fun w hw ↦ (hp w hw).le)
   · exact (hp u ⟨h₁, h₂⟩).le
 
-/-- After a passage through the inner turning point at time `s`, the motion repeats itself one
+/-- After a passage through the inner turning point at time {lean}`s`, the motion repeats itself one
 radial period later, at every time of the following radial period. -/
 private theorem WellMotion.apply_add_radialPeriod_of_fst_eq (hM : WellMotion m ℓ E r₁ r₂ U γ t₀)
     {s t : ℝ} (hs : (γ s).1 = r₁)
@@ -531,8 +545,8 @@ private theorem WellMotion.periodic (hM : WellMotion m ℓ E r₁ r₂ U γ t₀
   have h₂ : t - s < (n + 1) * T := (div_lt_iff₀ hT).1 (Nat.lt_floor_add_one _)
   exact hM.apply_add_radialPeriod_of_fst_eq (hiter n) ⟨by linarith, by linarith⟩
 
-/-- If the polar angle satisfies `θ' = ℓ / (m r²)`, then during every radial period the angle
-advances by twice the apsidal angle. -/
+/-- If the polar angle satisfies $`\theta' = \mathcal{l} / (m r^2)`, then during every radial period
+the angle advances by twice the apsidal angle. -/
 private theorem WellMotion.sub_eq_two_mul_apsidalAngle (hM : WellMotion m ℓ E r₁ r₂ U γ t₀)
     {θ : ℝ → ℝ}
     (hθ : ∀ t, HasDerivAt θ (ℓ / (m * (γ t).1 ^ 2)) t) (t : ℝ) :
@@ -560,24 +574,25 @@ variable (hγ : ∀ t, HasDerivAt γ ((stdSymplecticForm (V := ℝ)).hamiltonian
 
 include hm hr₁ h₁₂ hU hE₁ hE₂ hlt hd₁ hd₂ hγ h₀ hE
 
-/-- **Confinement to the potential well.** Let `0 < r₁ < r₂` be simple turning points of energy
-`E` for a potential `U` differentiable near `[r₁, r₂]`, with `U_ℓ < E` in between. A radial motion
-of energy `E` defined at all times and with radius in `[r₁, r₂]` at one time has radius in
-`[r₁, r₂]` at all times. -/
+/-- *Confinement to the potential well.* Let $`0 < r_1 < r_2` be simple turning points of energy
+{lean}`E` for a potential {lean}`U` differentiable near $`[r_1, r_2]`, with $`U_{\mathcal{l}} < E`
+in between. A radial motion of energy {lean}`E` defined at all times and with radius in
+$`[r_1, r_2]` at one time has radius in $`[r_1, r_2]` at all times. -/
 theorem mem_Icc_of_forall_hasDerivAt_effectivePotential (t : ℝ) : (γ t).1 ∈ Icc r₁ r₂ :=
   WellMotion.fst_mem_Icc ⟨hm, hr₁, h₁₂, hU, hE₁, hE₂, hlt, hd₁, hd₂, hγ, h₀, hE⟩ t
 
-/-- **The motion reaches the inner turning point.** Under the hypotheses of
-`TauCeti.mem_Icc_of_forall_hasDerivAt_effectivePotential`, there is a time at which the radius is
-the inner turning point `r₁`. -/
+/-- *The motion reaches the inner turning point.* Under the hypotheses of
+{name}`TauCeti.mem_Icc_of_forall_hasDerivAt_effectivePotential`, there is a time at which the radius
+is the inner turning point {lean}`r₁`. -/
 theorem exists_fst_eq_of_forall_hasDerivAt_effectivePotential : ∃ t, (γ t).1 = r₁ :=
   WellMotion.exists_fst_eq ⟨hm, hr₁, h₁₂, hU, hE₁, hE₂, hlt, hd₁, hd₂, hγ, h₀, hE⟩
 
-/-- **One radial oscillation.** Under the hypotheses of
-`TauCeti.mem_Icc_of_forall_hasDerivAt_effectivePotential`, let the radius be the inner turning
-point `r₁` at time `t₁`. Then it rises to the outer turning point `r₂` at a time `t₂` with
-`t₁ < t₂ < t₁ + T`, with positive radial momentum in between, and falls back to `r₁` at time
-`t₁ + T`, with negative radial momentum in between, where `T` is the radial period. -/
+/-- *One radial oscillation.* Under the hypotheses of
+{name}`TauCeti.mem_Icc_of_forall_hasDerivAt_effectivePotential`, let the radius be the inner turning
+point {lean}`r₁` at time {lean}`t₁`. Then it rises to the outer turning point {lean}`r₂` at a time
+$`t_2` with $`t_1 < t_2 < t_1 + T`, with positive radial momentum in between, and falls back to
+{lean}`r₁` at time $`t_1 + T`, with negative radial momentum in between, where $`T` is the radial
+period. -/
 theorem exists_mem_Ioo_fst_eq_of_forall_hasDerivAt_effectivePotential {t₁ : ℝ}
     (h₁ : (γ t₁).1 = r₁) :
     ∃ t₂ ∈ Ioo t₁ (t₁ + radialPeriod m U ℓ E r₁ r₂), (γ t₂).1 = r₂ ∧
@@ -585,19 +600,20 @@ theorem exists_mem_Ioo_fst_eq_of_forall_hasDerivAt_effectivePotential {t₁ : �
       ∀ u ∈ Ioo t₂ (t₁ + radialPeriod m U ℓ E r₁ r₂), (γ u).2 < 0 :=
   WellMotion.exists_oscillation ⟨hm, hr₁, h₁₂, hU, hE₁, hE₂, hlt, hd₁, hd₂, hγ, h₀, hE⟩ h₁
 
-/-- **The radial motion in a potential well is periodic.** Let `0 < r₁ < r₂` be simple turning
-points of energy `E` for a potential `U` differentiable near `[r₁, r₂]`: `U_ℓ(r₁) = U_ℓ(r₂) = E`,
-`U_ℓ'(rᵢ) ≠ 0` and `U_ℓ < E` in between. Then every integral curve of the reduced Hamiltonian vector
-field defined at all times, with energy `E` and radius in `[r₁, r₂]` at one time, is periodic, with
-period the radial period `T = 2 ∫_{r₁}^{r₂} m dr / |p_r|`. -/
+/-- *The radial motion in a potential well is periodic.* Let $`0 < r_1 < r_2` be simple turning
+points of energy {lean}`E` for a potential {lean}`U` differentiable near $`[r_1, r_2]`:
+$`U_{\mathcal{l}}(r_1) = U_{\mathcal{l}}(r_2) = E`, $`U_{\mathcal{l}}'(r_i) \ne 0` and
+$`U_{\mathcal{l}} < E` in between. Then every integral curve of the reduced Hamiltonian vector field
+defined at all times, with energy {lean}`E` and radius in $`[r_1, r_2]` at one time, is periodic,
+with period the radial period $`T = 2 \int_{r_1}^{r_2} m dr / |p_r|`. -/
 theorem periodic_of_forall_hasDerivAt_effectivePotential :
     Periodic γ (radialPeriod m U ℓ E r₁ r₂) :=
   WellMotion.periodic ⟨hm, hr₁, h₁₂, hU, hE₁, hE₂, hlt, hd₁, hd₂, hγ, h₀, hE⟩
 
-/-- **Precession of the orbit.** Under the hypotheses of
-`TauCeti.periodic_of_forall_hasDerivAt_effectivePotential`, let the polar angle satisfy
-`θ' = ℓ / (m r²)`. Then during every radial period, starting at any time `t`, the angle advances by
-twice the apsidal angle: `θ(t + T) - θ(t) = 2 Δθ`. -/
+/-- *Precession of the orbit.* Under the hypotheses of
+{name}`TauCeti.periodic_of_forall_hasDerivAt_effectivePotential`, let the polar angle satisfy
+$`\theta' = \mathcal{l} / (m r^2)`. Then during every radial period, starting at any time {lean}`t`,
+the angle advances by twice the apsidal angle: $`\theta(t + T) - \theta(t) = 2 \Delta\theta`. -/
 theorem sub_eq_two_mul_apsidalAngle_of_forall_hasDerivAt_effectivePotential {θ : ℝ → ℝ}
     (hθ : ∀ t, HasDerivAt θ (ℓ / (m * (γ t).1 ^ 2)) t) (t : ℝ) :
     θ (t + radialPeriod m U ℓ E r₁ r₂) - θ t = 2 * apsidalAngle m U ℓ E r₁ r₂ :=

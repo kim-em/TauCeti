@@ -7,59 +7,66 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Trajectory
 import TauCeti.Geometry.Symplectic.Hamiltonian.SmallPeriodicOrbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of Floer trajectories of small autonomous Hamiltonians
 
-Let `(V, ω)` be a symplectic vector space, `F : V → ℝ` a `C²` function and `K ⊆ V` a compact
-set. For a real number `ε`, the Floer trajectories of the autonomous Hamiltonian `ε F` are the
-solutions `u : ℝ × ℝ → V` of `∂_s u + J (∂_t u - ε X_F(u)) = 0` with `1`-periodic loops, for
-uniformly tame almost complex structures `J z`. When `F` is a Morse function and `ε` is small,
-these are the cylinders whose counts are compared with the Morse trajectories of `F`.
+Let $`(V, \omega)` be a symplectic vector space, $`F : V \to \mathbb{R}` a $`C^2` function and
+$`K \subseteq V` a compact set. For a real number $`\varepsilon`, the Floer trajectories of the
+autonomous Hamiltonian $`\varepsilon F` are the solutions $`u : \mathbb{R} \times \mathbb{R} \to V`
+of $`\partial_s u + J(\partial_t u - \varepsilon X_F(u)) = 0` with $`1`-periodic loops, for
+uniformly tame almost complex structures $`J(z)`. When $`F` is a Morse function and $`\varepsilon`
+is small, these are the cylinders whose counts are compared with the Morse trajectories of $`F`.
 
-This file shows that for `ε` small, depending only on `ω`, `F` and `K`, the limiting actions at
-the two ends of every finite-energy Floer trajectory of `ε F` with loops in `K` are `ε F(x₀)` and
-`ε F(x₁)` for rest points `x₀`, `x₁ ∈ K` of the Hamiltonian vector field of `ε F`, that is,
-critical points of `F` when `ε ≠ 0`, and that its energy is
+This file shows that for $`\varepsilon` small, depending only on $`\omega`, $`F` and $`K`, the
+limiting actions at the two ends of every finite-energy Floer trajectory of $`\varepsilon F` with
+loops in $`K` are $`\varepsilon F(x_0)` and $`\varepsilon F(x_1)` for rest points $`x_0`,
+$`x_1 \in K` of the Hamiltonian vector field of $`\varepsilon F`, that is, critical points of $`F`
+when $`\varepsilon \ne 0`, and that its energy is
 
-`E(u) = ε (F(x₁) - F(x₀))`
+$`E(u) = \varepsilon (F(x_1) - F(x_0))`
 
-(`TauCeti.SymplecticForm.exists_pos_forall_lintegral_floerEnergyDensity_const_mul_eq`). In
-particular the energy of such trajectories is at most `|ε|` times the oscillation of `F` on `K`,
-so for every `δ > 0` it is at most `δ` once `ε` is small enough
-(`TauCeti.SymplecticForm.exists_pos_forall_lintegral_floerEnergyDensity_const_mul_le`). No energy
-bound is assumed beyond finiteness, and `J` may depend on the domain point.
+({forward}`TauCeti.SymplecticForm.exists_pos_forall_lintegral_floerEnergyDensity_const_mul_eq`). In
+particular the energy of such trajectories is at most $`|\varepsilon|` times the oscillation of $`F`
+on $`K`, so for every $`\delta > 0` it is at most $`\delta` once $`\varepsilon` is small enough
+({forward}`TauCeti.SymplecticForm.exists_pos_forall_lintegral_floerEnergyDensity_const_mul_le`). No
+energy bound is assumed beyond finiteness, and $`J` may depend on the domain point.
 
 Two inputs combine. The limiting actions at the two ends of a finite-energy Floer trajectory are
-realized by `1`-periodic orbits in `K`, and its energy is the difference of their actions
-(`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_lintegral_floerEnergyDensity_eq`). The
-`1`-periodic orbits of `ε F` in `K` are constant once `ε` is small
-(`TauCeti.SymplecticForm.exists_pos_forall_eq_const_of_periodic_hamiltonianVectorField_const_mul`,
-by Yorke's period bound). The action of the constant loop at `x` is `ε F(x)`
-(`TauCeti.SymplecticForm.hamiltonianAction_const`).
+realized by $`1`-periodic orbits in $`K`, and its energy is the difference of their actions
+({name}`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_lintegral_floerEnergyDensity_eq`). The
+$`1`-periodic orbits of $`\varepsilon F` in $`K` are constant once $`\varepsilon` is small
+({name}`TauCeti.SymplecticForm.exists_pos_forall_eq_const_of_periodic_hamiltonianVectorField_const_mul`,
+by Yorke's period bound). The action of the constant loop at $`x` is $`\varepsilon F(x)`
+({name}`TauCeti.SymplecticForm.hamiltonianAction_const`).
 
-On a closed manifold the corresponding statement about the `1`-periodic orbits of `ε F` is
-`exists_pos_forall_periodicSolutions_hamiltonianVectorField_smul_eq_image_criticalPoints` in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`. The statements here are for a symplectic vector
-space, the local model of a symplectic manifold.
+On a closed manifold the corresponding statement about the $`1`-periodic orbits of $`\varepsilon F`
+is
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_periodicSolutions_hamiltonianVectorField_smul_eq_image_criticalPoints`
+in the namespace
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.TwoForm")}`TauCeti.SmoothTwoForm.IsNondegenerate`.
+The statements here are for a symplectic vector space, the local model of a symplectic manifold.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.exists_pos_forall_lintegral_floerEnergyDensity_const_mul_eq`: for small
-  `ε`, the loop actions of a finite-energy Floer trajectory of `ε F` in `K` tend to `ε F(x₀)` and
-  `ε F(x₁)` for rest points `x₀`, `x₁` of the field of `ε F`, and its energy is
-  `ε (F(x₁) - F(x₀))`.
-* `TauCeti.SymplecticForm.exists_pos_forall_lintegral_floerEnergyDensity_const_mul_le`: for every
-  `δ > 0` and small `ε`, such trajectories have energy at most `δ`.
+* {forward}`TauCeti.SymplecticForm.exists_pos_forall_lintegral_floerEnergyDensity_const_mul_eq`: for
+  small $`\varepsilon`, the loop actions of a finite-energy Floer trajectory of $`\varepsilon F` in
+  $`K` tend to $`\varepsilon F(x_0)` and $`\varepsilon F(x_1)` for rest points $`x_0`, $`x_1` of the
+  field of $`\varepsilon F`, and its energy is $`\varepsilon (F(x_1) - F(x_0))`.
+* {forward}`TauCeti.SymplecticForm.exists_pos_forall_lintegral_floerEnergyDensity_const_mul_le`: for
+  every $`\delta > 0` and small $`\varepsilon`, such trajectories have energy at most $`\delta`.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
-  575–611, on the Floer trajectories of a `C²`-small Hamiltonian.
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
+  575–611, on the Floer trajectories of a $`C^2`-small Hamiltonian.
 * D. Salamon and E. Zehnder, *Morse theory for periodic solutions of Hamiltonian systems and the
-  Maslov index*, Comm. Pure Appl. Math. **45** (1992), 1303–1360.
-* J. A. Yorke, *Periods of periodic solutions and the Lipschitz constant*, Proc. Amer. Math. Soc.
-  **22** (1969), 509–512.
+  Maslov index*, Comm. Pure Appl. Math. *45* (1992), 1303–1360.
+* J. A. Yorke, _Periods of periodic solutions and the Lipschitz constant_, Proc. Amer. Math. Soc.
+  *22* (1969), 509–512.
 -/
 
 public section
@@ -72,13 +79,15 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {F : V → ℝ} {K : Set V}
 
-/-- **The energy of a Floer trajectory of a small autonomous Hamiltonian.** Let `F` be a `C²`
-function and `K` a compact set. There is `ε₀ > 0` such that for `|ε| < ε₀` the following holds.
-Let `u` be a `C²` solution of the Floer equation `∂_s u + J (∂_t u - ε X_F(u)) = 0` on
-`ℝ × [0, 1]`, with `1`-periodic loops in `K`, uniformly tame almost complex structures and finite
-energy. Then there are rest points `x₀`, `x₁ ∈ K` of the Hamiltonian vector field of `ε F` (for
-`ε ≠ 0`, critical points of `F`) such that the actions of the loops of `u` tend to `ε F(x₀)` as
-`s → -∞` and to `ε F(x₁)` as `s → ∞`, and the energy of `u` is `ε (F(x₁) - F(x₀))`. -/
+/-- *The energy of a Floer trajectory of a small autonomous Hamiltonian.* Let {lean}`F` be a $`C^2`
+function and {lean}`K` a compact set. There is $`\varepsilon_0 > 0` such that for
+$`|\varepsilon| < \varepsilon_0` the following holds. Let $`u` be a $`C^2` solution of the Floer
+equation $`\partial_s u + J(\partial_t u - \varepsilon X_F(u)) = 0` on $`\mathbb{R} \times [0, 1]`,
+with $`1`-periodic loops in {lean}`K`, uniformly tame almost complex structures and finite energy.
+Then there are rest points $`x_0`, $`x_1 \in K` of the Hamiltonian vector field of $`\varepsilon F`
+(for $`\varepsilon \ne 0`, critical points of {lean}`F`) such that the actions of the loops of $`u`
+tend to $`\varepsilon F(x_0)` as $`s \to -\infty` and to $`\varepsilon F(x_1)` as $`s \to \infty`,
+and the energy of $`u` is $`\varepsilon (F(x_1) - F(x_0))`. -/
 theorem exists_pos_forall_lintegral_floerEnergyDensity_const_mul_eq (hF : ContDiff ℝ 2 F)
     (hK : IsCompact K) :
     ∃ ε₀ > (0 : ℝ), ∀ ⦃ε : ℝ⦄, |ε| < ε₀ → ∀ ⦃u : ℝ × ℝ → V⦄
@@ -128,11 +137,12 @@ theorem exists_pos_forall_lintegral_floerEnergyDensity_const_mul_eq (hF : ContDi
   rw [haction h₀, haction h₁, ← mul_sub] at hEeq
   exact ⟨x₀ 0, hx₀K 0, x₁ 0, hx₁K 0, hzero hx₀ h₀, hzero hx₁ h₁, hbot, htop, hEeq⟩
 
-/-- **Floer trajectories of small autonomous Hamiltonians have small energy.** Let `F` be a `C²`
-function, `K` a compact set and `δ > 0`. There is `ε₀ > 0` such that for `|ε| < ε₀` every `C²`
-finite-energy solution `u` of the Floer equation `∂_s u + J (∂_t u - ε X_F(u)) = 0` on
-`ℝ × [0, 1]`, with `1`-periodic loops in `K` and uniformly tame almost complex structures, has
-energy at most `δ`. -/
+/-- *Floer trajectories of small autonomous Hamiltonians have small energy.* Let {lean}`F` be a
+$`C^2` function, {lean}`K` a compact set and $`\delta > 0`. There is $`\varepsilon_0 > 0` such that
+for $`|\varepsilon| < \varepsilon_0` every $`C^2` finite-energy solution $`u` of the Floer equation
+$`\partial_s u + J(\partial_t u - \varepsilon X_F(u)) = 0` on $`\mathbb{R} \times [0, 1]`, with
+$`1`-periodic loops in {lean}`K` and uniformly tame almost complex structures, has energy at most
+{lean}`δ`. -/
 theorem exists_pos_forall_lintegral_floerEnergyDensity_const_mul_le (hF : ContDiff ℝ 2 F)
     (hK : IsCompact K) {δ : ℝ} (hδ : 0 < δ) :
     ∃ ε₀ > (0 : ℝ), ∀ ⦃ε : ℝ⦄, |ε| < ε₀ → ∀ ⦃u : ℝ × ℝ → V⦄

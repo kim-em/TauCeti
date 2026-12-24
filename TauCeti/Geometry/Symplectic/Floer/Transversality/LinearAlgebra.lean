@@ -10,20 +10,22 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FieldSimp
 
+set_option doc.verso true
+
 /-!
 # Linear algebra for localized Floer transversality
 
-For `L = SJ - JS - a - bJ` and `L z = 0`, rotating `z` gives
-`L(J z) = 2b z - 2a Jz`. Consequently the correction
-`(α, β, ξ) ↦ (α - 2tb, β + 2ta, ξ - tJz)` preserves the expression
-`L ξ - (α + βJ)z`. When `J` preserves a symmetric bilinear form and `z` is
-nonisotropic, choose `t` to make the corrected vector orthogonal to `Jz`.
-It is then the value at `z` of a symmetric complex-linear map.
+For $`L = SJ - JS - a - bJ` and $`L z = 0`, rotating $`z` gives
+$`L(J z) = 2b z - 2a Jz`. Consequently the correction
+$`(\alpha, \beta, \xi) \mapsto (\alpha - 2tb, \beta + 2ta, \xi - tJz)` preserves the expression
+$`L \xi - (\alpha + \beta J)z`. When $`J` preserves a symmetric bilinear form and $`z` is
+nonisotropic, choose $`t` to make the corrected vector orthogonal to $`Jz`.
+It is then the value at $`z` of a symmetric complex-linear map.
 
 These are the pointwise algebraic steps in Floer--Hofer--Salamon,
-*Transversality in elliptic Morse theory for the symplectic action*,
+_Transversality in elliptic Morse theory for the symplectic action_,
 Duke Math. J. 80 (1995), 251--292. They do not assert an analytic range
-or generic-regularity theorem. Symmetry of `S` is not needed for these identities.
+or generic-regularity theorem. Symmetry of $`S` is not needed for these identities.
 -/
 
 public section

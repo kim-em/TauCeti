@@ -13,56 +13,63 @@ import TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Kepler.Period.Basic
 import TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Rotation
 import TauCeti.Geometry.Manifold.MFDeriv.Opens
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The period lattice of the bound Kepler problem
 
-A particle of mass `m > 0` in a plane `V`, with orthonormal basis `b`, moving in the attractive
-Kepler potential `-κ / r`, `κ > 0`, has the energy `H(q, p) = ‖p‖² / (2m) - κ / ‖q‖` and the
-angular momentum `L(q, p) = q₁p₂ - q₂p₁`. Over every open set `U` of regular bound values
-`(E, ℓ)`, `ℓ ≠ 0` and `-m κ² / (2 ℓ²) < E < 0`, the map `F = (H, L)` is a regular Lagrangian torus
-fibration (`TauCeti.isLagrangianTorusFibration_centralForceEnergyMomentumMap_kepler`). This file
-computes its period lattice `Λ_c ⊆ T*_c U`, the covectors at `c` whose induced flow on the fibre
-over `c` is the identity
-(`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.periodLattice`).
+A particle of mass $`m > 0` in a plane $`V`, with orthonormal basis $`b`, moving in the attractive
+Kepler potential $`-\kappa / r`, $`\kappa > 0`, has the energy
+$`H(q, p) = \|p\|^2 / (2m) - \kappa / \|q\|` and the angular momentum $`L(q, p) = q_1p_2 - q_2p_1`.
+Over every open set $`U` of regular bound values $`(E, \mathcal{l})`, $`\mathcal{l} \ne 0` and
+$`-m \kappa^2 / (2 \mathcal{l}^2) < E < 0`, the map $`F = (H, L)` is a regular Lagrangian torus
+fibration ({name}`TauCeti.isLagrangianTorusFibration_centralForceEnergyMomentumMap_kepler`). This
+file computes its period lattice $`\Lambda_c \subseteq T^*_c U`, the covectors at $`c` whose induced
+flow on the fibre over $`c` is the identity
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.periodLattice`).
 
-The covector `s dE + θ dℓ` acts on the fibre by the time-`s` map of the Kepler flow after the
-rotation of the plane by the angle `θ`, the time-`θ` map of the flow of `L`. Let `x` be a state
-over `c = (E, ℓ)`.
+The covector $`s \, dE + \theta \, d\mathcal{l}` acts on the fibre by the time-$`s` map of the
+Kepler flow after the rotation of the plane by the angle $`\theta`, the time-$`\theta` map of the
+flow of $`L`. Let $`x` be a state over $`c = (E, \mathcal{l})`.
 
-* If the motion through the rotated state returns to `x` after the time `s`, then the distance
-  `‖q‖` and the pairing `⟪q, p⟫`, which the rotation does not change, return to their values at
-  time `0`. The motion is not circular, since `E` lies above the circular energy, so its
-  Runge–Lenz vector is nonzero and `s` is a whole multiple of the Kepler period
-  `T(E) = 2π √(m / κ) a^(3/2)`, `a = κ / (-2E)`
-  (`TauCeti.exists_int_eq_mul_of_forall_hasDerivAt_kepler`). After whole periods the motion is
-  back at its start (`TauCeti.periodic_of_forall_hasDerivAt_kepler`), so the rotation by `θ`
-  fixes `q ≠ 0`, and `θ` is a whole multiple of `2π`.
-* Conversely the Kepler flow has period `T(E)` and the rotations have period `2π`.
+* If the motion through the rotated state returns to $`x` after the time $`s`, then the distance
+  $`\|q\|` and the pairing $`\langle q, p \rangle`, which the rotation does not change, return to
+  their values at time $`0`. The motion is not circular, since $`E` lies above the circular energy,
+  so its Runge–Lenz vector is nonzero and $`s` is a whole multiple of the Kepler period
+  $`T(E) = 2\pi \sqrt{m / \kappa} a^{3/2}`, $`a = \kappa / (-2E)`
+  ({name}`TauCeti.exists_int_eq_mul_of_forall_hasDerivAt_kepler`). After whole periods the motion is
+  back at its start ({name}`TauCeti.periodic_of_forall_hasDerivAt_kepler`), so the rotation by
+  $`\theta` fixes $`q \ne 0`, and $`\theta` is a whole multiple of $`2\pi`.
+* Conversely the Kepler flow has period $`T(E)` and the rotations have period $`2\pi`.
 
-So `Λ_c` consists of the covectors `j T(E) dE + k 2π dℓ`, `j, k ∈ ℤ`
-(`TauCeti.mem_periodLattice_kepler_iff`, `TauCeti.periodLattice_kepler_eq_closure`). In terms of
-the radial action `I_r(E, ℓ) = κ √(m / (-2E)) - |ℓ|`, whose composite with `F` is
-`TauCeti.keplerRadialAction` (`TauCeti.keplerRadialAction_eq_comp`), the differential is
-`dI_r = (T(E) / 2π) dE - sign(ℓ) dℓ`, so `Λ_c` is spanned by `2π dI_r` and `2π dℓ`
-(`TauCeti.periodLattice_kepler_eq_closure_fderiv`). So the radial action `I_r` and the signed
-angular action `I_θ = ℓ` are action variables of the fibration on each component `ℓ > 0`, `ℓ < 0`
-of the regular bound values: `2π dI_r` and `2π dI_θ` form a basis of every period lattice.
+So $`\Lambda_c` consists of the covectors $`j T(E) \, dE + k 2\pi \, d\mathcal{l}`,
+$`j, k \in \mathbb{Z}` ({forward}`TauCeti.mem_periodLattice_kepler_iff`,
+{forward}`TauCeti.periodLattice_kepler_eq_closure`). In terms of the radial action
+$`I_r(E, \mathcal{l}) = \kappa \sqrt{m / (-2E)} - |\mathcal{l}|`, whose composite with $`F` is
+{name}`TauCeti.keplerRadialAction` ({name}`TauCeti.keplerRadialAction_eq_comp`), the differential is
+$`dI_r = (T(E) / 2\pi) \, dE - \operatorname{sign}(\mathcal{l}) \, d\mathcal{l}`, so $`\Lambda_c` is
+spanned by $`2\pi \, dI_r` and $`2\pi \, d\mathcal{l}`
+({forward}`TauCeti.periodLattice_kepler_eq_closure_fderiv`). So the radial action $`I_r` and the
+signed angular action $`I_{\theta} = \mathcal{l}` are action variables of the fibration on each
+component $`\mathcal{l} > 0`, $`\mathcal{l} < 0` of the regular bound values: $`2\pi \, dI_r` and
+$`2\pi \, dI_{\theta}` form a basis of every period lattice.
 
 ## Main results
 
-* `TauCeti.mem_periodLattice_kepler_iff`: a covector `α` is a period exactly when `α(e₀)` is a
-  whole multiple of `T(E)` and `α(e₁)` a whole multiple of `2π`.
-* `TauCeti.periodLattice_kepler_eq_closure`: the period lattice is spanned by `T(E) dE` and
-  `2π dℓ`.
-* `TauCeti.periodLattice_kepler_eq_closure_fderiv`: the period lattice is spanned by `2π dI_r`
-  and `2π dℓ`.
+* {forward}`TauCeti.mem_periodLattice_kepler_iff`: a covector $`\alpha` is a period exactly when
+  $`\alpha(e_0)` is a whole multiple of $`T(E)` and $`\alpha(e_1)` a whole multiple of $`2\pi`.
+* {forward}`TauCeti.periodLattice_kepler_eq_closure`: the period lattice is spanned by $`T(E) \, dE`
+  and $`2\pi \, d\mathcal{l}`.
+* {forward}`TauCeti.periodLattice_kepler_eq_closure_fderiv`: the period lattice is spanned by
+  $`2\pi \, dI_r` and $`2\pi \, d\mathcal{l}`.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Sections 8 and 50.
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706.
 -/
 
@@ -78,9 +85,9 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   (b : OrthonormalBasis (Fin 2) ℝ V) {m κ : ℝ}
 
-/-- An integral curve on an open subset `W` of the punctured phase space of the Hamiltonian vector
-field of the restriction of `f`, for the restriction of the standard symplectic form, solves
-Hamilton's equations for `f` in `V × V`. -/
+/-- An integral curve on an open subset {lean}`W` of the punctured phase space of the Hamiltonian
+vector field of the restriction of {lean}`f`, for the restriction of the standard symplectic form,
+solves Hamilton's equations for {lean}`f` in $`V \times V`. -/
 private theorem hasDerivAt_coe_coe_of_isMIntegralCurve {W : Opens (puncturedPhaseSpace V)}
     {f : V × V → ℝ} {γ : ℝ → W}
     (hγ : IsMIntegralCurve γ (SmoothTwoForm.hamiltonianVectorField
@@ -95,11 +102,12 @@ private theorem hasDerivAt_coe_coe_of_isMIntegralCurve {W : Opens (puncturedPhas
       ((hγ.isMIntegralCurveOn univ).coe_of_hamiltonianVectorField_mpullback_subtype_val
         (f := f ∘ Subtype.val))) t
 
-/-- **Kepler motions through a rotated bound state.** Let `X` be a state off the collision set with
-regular bound value, and let `η` be a Kepler motion, defined for all time and avoiding the
-centre, which starts at the rotation of `X` by the angle `θ`. Then `η` reaches `X` at the time `s`
-exactly when `s` is a whole multiple of the Kepler period `2π √(m / κ) a^(3/2)` of the energy
-`E = -κ / (2a)` of `X` and `θ` is a whole multiple of `2π`. -/
+/-- *Kepler motions through a rotated bound state.* Let {lean}`X` be a state off the collision set
+with regular bound value, and let {lean}`η` be a Kepler motion, defined for all time and avoiding
+the centre, which starts at the rotation of {lean}`X` by the angle {lean}`θ`. Then {lean}`η` reaches
+{lean}`X` at the time {lean}`s` exactly when {lean}`s` is a whole multiple of the Kepler period
+$`2\pi \sqrt{m / \kappa} a^{3/2}` of the energy $`E = -\kappa / (2a)` of {lean}`X` and {lean}`θ` is
+a whole multiple of $`2\pi`. -/
 private theorem kepler_apply_eq_rotation_iff [Fact (Module.finrank ℝ V = 2)] (hm : 0 < m)
     (hκ : 0 < κ) {o : Orientation ℝ V (Fin 2)} (hb : b.toBasis.orientation = o) {η : ℝ → V × V}
     (hη : ∀ t, HasDerivAt η ((stdSymplecticForm (V := V)).hamiltonianVectorField
@@ -148,12 +156,13 @@ private theorem kepler_apply_eq_rotation_iff [Fact (Module.finrank ℝ V = 2)] (
     rw [zero_add, ← hj, hη0, hrot0] at h0
     simpa using h0
 
-/-- **The periods of the joint flow of the Kepler energy and angular momentum.** Let `W` be an
-open set of states off the collision set all of which have regular bound values, and let `x ∈ W`
-have energy `E`. The vector `v` is a period of `x` for the joint Hamiltonian flow action of
-`F = (H, L)` on `W`, that is the time-`v₀` map of the Kepler flow after the rotation by the angle
-`v₁` fixes `x`, exactly when `v₀` is a whole multiple of the Kepler period
-`2π √(m / κ) a^(3/2)`, `a = κ / (-2E)`, and `v₁` is a whole multiple of `2π`. -/
+/-- *The periods of the joint flow of the Kepler energy and angular momentum.* Let {lean}`W` be an
+open set of states off the collision set all of which have regular bound values, and let $`x \in W`
+have energy $`E`. The vector {lean}`v` is a period of {lean}`x` for the joint Hamiltonian flow
+action of $`F = (H, L)` on {lean}`W`, that is the time-$`v_0` map of the Kepler flow after the
+rotation by the angle $`v_1` fixes {lean}`x`, exactly when $`v_0` is a whole multiple of the Kepler
+period $`2\pi \sqrt{m / \kappa} a^{3/2}`, $`a = \kappa / (-2E)`, and $`v_1` is a whole multiple of
+$`2\pi`. -/
 private theorem mem_hamiltonianFlowStabilizer_kepler_iff (hm : 0 < m) (hκ : 0 < κ)
     {W : Opens (puncturedPhaseSpace V)}
     (hW : ∀ y : W, centralForceEnergyMomentumMap b m (fun r ↦ -κ / r)
@@ -219,11 +228,12 @@ private theorem mem_hamiltonianFlowStabilizer_kepler_iff (hm : 0 < m) (hκ : 0 <
   exact kepler_apply_eq_rotation_iff b hm hκ ho.symm hη hηq
     (mem_puncturedPhaseSpace.1 x.val.property) (hW x) hη0 (v 0)
 
-/-- **The period lattice of the bound Kepler problem.** Let `m, κ > 0` and let `U` be an open set
-of regular bound values. At a value `c = (E, ℓ) ∈ U`, a covector `α` lies in the period lattice
-of the Lagrangian torus fibration `(H, L)` over `U` exactly when its coefficient of `dE` is a
-whole multiple of the Kepler period `T(E) = 2π √(m / κ) a^(3/2)`, `a = κ / (-2E)`, and its
-coefficient of `dℓ` is a whole multiple of `2π`. -/
+/-- *The period lattice of the bound Kepler problem.* Let $`m, \kappa > 0` and let {lean}`U` be an
+open set of regular bound values. At a value $`c = (E, \mathcal{l}) \in U`, a covector {lean}`α`
+lies in the period lattice of the Lagrangian torus fibration $`(H, L)` over {lean}`U` exactly when
+its coefficient of $`dE` is a whole multiple of the Kepler period
+$`T(E) = 2\pi \sqrt{m / \kappa} a^{3/2}`, $`a = \kappa / (-2E)`, and its coefficient of
+$`d\mathcal{l}` is a whole multiple of $`2\pi`. -/
 theorem mem_periodLattice_kepler_iff (hm : 0 < m) (hκ : 0 < κ) {U : Opens (Fin 2 → ℝ)}
     (hU : U ≤ keplerBoundRegularValues m κ) (c : U) {α : (Fin 2 → ℝ) →L[ℝ] ℝ} :
     α ∈ (isLagrangianTorusFibration_centralForceEnergyMomentumMap_kepler b hm hκ hU).periodLattice
@@ -251,10 +261,11 @@ theorem mem_periodLattice_kepler_iff (hm : 0 < m) (hκ : 0 < κ) {U : Opens (Fin
     x v).trans ?_
   simp only [hv, centralForceEnergyMomentumMap_zero]
 
-/-- **The period lattice of the bound Kepler problem is spanned by `T dE` and `2π dℓ`.** Let
-`m, κ > 0` and let `U` be an open set of regular bound values. At `c = (E, ℓ) ∈ U` the period
-lattice of the Lagrangian torus fibration `(H, L)` over `U` is the lattice spanned by `T(E) dE`
-and `2π dℓ`, for the Kepler period `T(E) = 2π √(m / κ) a^(3/2)`, `a = κ / (-2E)`. -/
+/-- *The period lattice of the bound Kepler problem is spanned by $`T \, dE` and
+$`2\pi \, d\mathcal{l}`.* Let $`m, \kappa > 0` and let {lean}`U` be an open set of regular bound
+values. At $`c = (E, \mathcal{l}) \in U` the period lattice of the Lagrangian torus fibration
+$`(H, L)` over {lean}`U` is the lattice spanned by $`T(E) \, dE` and $`2\pi \, d\mathcal{l}`, for
+the Kepler period $`T(E) = 2\pi \sqrt{m / \kappa} a^{3/2}`, $`a = \kappa / (-2E)`. -/
 theorem periodLattice_kepler_eq_closure (hm : 0 < m) (hκ : 0 < κ) {U : Opens (Fin 2 → ℝ)}
     (hU : U ≤ keplerBoundRegularValues m κ) (c : U) :
     (isLagrangianTorusFibration_centralForceEnergyMomentumMap_kepler b hm hκ hU).periodLattice
@@ -275,13 +286,15 @@ theorem periodLattice_kepler_eq_closure (hm : 0 < m) (hκ : 0 < κ) {U : Opens (
   · rintro ⟨j, k, rfl⟩
     refine ⟨⟨j, ?_⟩, k, ?_⟩ <;> simp [zsmul_eq_mul]
 
-/-- **The period lattice of the bound Kepler problem is spanned by `2π dI_r` and `2π dℓ`.** Let
-`m, κ > 0` and let `U` be an open set of regular bound values. At `c ∈ U` the period lattice of
-the Lagrangian torus fibration `(H, L)` over `U` is the lattice spanned by `2π dI_r` and `2π dℓ`,
-where `I_r(E, ℓ) = κ √(m / (-2E)) - |ℓ|` is the radial action, so that `I_r ∘ (H, L)` is
-`TauCeti.keplerRadialAction` (`TauCeti.keplerRadialAction_eq_comp`), and `ℓ` is the signed
-angular action `I_θ`. So `I_r` and `I_θ` are action variables of the fibration: `2π` times their
-differentials form a basis of every period lattice. -/
+/-- *The period lattice of the bound Kepler problem is spanned by $`2\pi \, dI_r` and
+$`2\pi \, d\mathcal{l}`.* Let $`m, \kappa > 0` and let {lean}`U` be an open set of regular bound
+values. At $`c \in U` the period lattice of the Lagrangian torus fibration $`(H, L)` over {lean}`U`
+is the lattice spanned by $`2\pi \, dI_r` and $`2\pi \, d\mathcal{l}`, where
+$`I_r(E, \mathcal{l}) = \kappa \sqrt{m / (-2E)} - |\mathcal{l}|` is the radial action, so that
+$`I_r \circ (H, L)` is {name}`TauCeti.keplerRadialAction`
+({name}`TauCeti.keplerRadialAction_eq_comp`), and $`\mathcal{l}` is the signed angular action
+$`I_{\theta}`. So $`I_r` and $`I_{\theta}` are action variables of the fibration: $`2\pi` times
+their differentials form a basis of every period lattice. -/
 theorem periodLattice_kepler_eq_closure_fderiv (hm : 0 < m) (hκ : 0 < κ)
     {U : Opens (Fin 2 → ℝ)} (hU : U ≤ keplerBoundRegularValues m κ) (c : U) :
     (isLagrangianTorusFibration_centralForceEnergyMomentumMap_kepler b hm hκ hU).periodLattice

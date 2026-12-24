@@ -9,77 +9,88 @@ public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.ZeroSet
 import TauCeti.Analysis.Complex.CauchyRiemann.Weak.Bootstrap.RealCoordinates
 import TauCeti.Analysis.Sobolev.Conformal.Regularity
 import TauCeti.Analysis.Sobolev.Conformal.WeakDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak solutions of the Floer equation for a conformal metric are classical
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, `U ⊆ ℝ × ℝ` open with a conformal
-weight `ρ` of bounded geometry, and `(J, K_s, K_t)` Floer data on `U`, with Floer operator
-`F(u) = ∂s u - X_{K_s}(u) + J(u) (∂t u - X_{K_t}(u))`. For the pair of pants `ℂ ∖ {0, 1}` and for
-the plane, with their cylindrical weights, the solutions of `F(u) = 0` are the pairs of pants of the
-pair-of-pants product and the PSS planes. Solutions are sought as `u = w + ξ` near a reference map
-`w`, with an increment `x = (ξ, ξ_s, ξ_t)` in `W^{1,p}_0(U, V)`, `2 < p < ∞`, solving the Floer
-equation in the orthonormal frame of the metric `ρ (ds² + dt²)` almost everywhere,
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space,
+$`U \subseteq \mathbb{R} \times \mathbb{R}` open with a conformal weight $`\rho` of bounded
+geometry, and $`(J, K_s, K_t)` Floer data on $`U`, with Floer operator
+$`F(u) = \partial s u - X_{K_s}(u) + J(u) (\partial t u - X_{K_t}(u))`. For the pair of pants
+$`\mathbb{C} \setminus \{0, 1\}` and for the plane, with their cylindrical weights, the solutions of
+$`F(u) = 0` are the pairs of pants of the pair-of-pants product and the PSS planes. Solutions are
+sought as $`u = w + \xi` near a reference map $`w`, with an increment $`x = (\xi, \xi_s, \xi_t)` in
+$`W^{1,p}_0(U, V)`, $`2 < p < \infty`, solving the Floer equation in the orthonormal frame of the
+metric $`\rho (ds^2 + dt^2)` almost everywhere,
 
-`ρ^(-1/2) ∂s w + ξ_s + J(u) (ρ^(-1/2) ∂t w + ξ_t) + ρ^(-1/2) G(u) = 0`,
-`G = -X_{K_s} - J X_{K_t}`.
+$`\rho^{-1/2} \partial s w + \xi_s + J(u) (\rho^{-1/2} \partial t w + \xi_t) + \rho^{-1/2} G(u) = 0`,
+$`G = -X_{K_s} - J X_{K_t}`.
 
 This is the form in which the Newton iteration produces solutions
-(`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add`), with `w` an approximate
-solution such as a pre-glued map. When `w` is itself a solution, these are the zeros of the
-conformal Floer section `TauCeti.SymplecticForm.floerConformalSection` around `w`
-(`TauCeti.SymplecticForm.add_floerConformalSection_eq_zero_iff`). This file shows that they are
-classical solutions, as regular as the data, as `TauCeti.Geometry.Symplectic.Floer.Sobolev.ZeroSet`
-does for the Floer section of the cylinder.
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Newton")}`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add`),
+with $`w` an approximate solution such as a pre-glued map. When $`w` is itself a solution, these are
+the zeros of the conformal Floer section {name}`TauCeti.SymplecticForm.floerConformalSection` around
+$`w` ({name}`TauCeti.SymplecticForm.add_floerConformalSection_eq_zero_iff`). This file shows that
+they are classical solutions, as regular as the data, as
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Sobolev.ZeroSet` does for the Floer section of
+the cylinder.
 
-* **Regularity.** If `w` is `C¹` and `J` of class `C^ℓ` and `K_s`, `K_t` of class `C^(ℓ+1)` on
-  `U`, and `J(z, u z)² = -1`, then every such `u = w + ξ` is of class `C^ℓ` on `U`
-  (`TauCeti.SymplecticForm.contDiffOn_add_continuousValue_of_ae_floerConformal`), in particular
-  smooth for smooth data. The weak derivatives of `ξ` on `U` are `√ρ ξ_s` and `√ρ ξ_t`
-  (`TauCeti.ConformalSobolev.hasWeakFDerivOn_continuousValue`), locally in `Lᵖ`, so `u` is a weak
-  solution of the quasilinear equation `∂s u + J(z, u) ∂t u + G(z, u) = 0` on `U`, with `G` of
-  class `C^ℓ` on `U × V` (`TauCeti.SymplecticForm.contDiffOn_uncurry_floerZerothOrder`), and
-  interior elliptic bootstrapping (`TauCeti.contDiffOn_of_hasWeakFDerivOn_of_ae_add_eq_zero`)
-  applies. The data only need to be regular on `U`, not at the punctures of the domain, and `w`
-  need not solve the Floer equation: multiplying the equation by `√ρ` turns it into the weak
-  equation (`TauCeti.SymplecticForm.inv_sqrt_smul_floer_eq_zero_iff`), and only the `C¹`
-  regularity of `w` enters the weak derivative of `u`.
-* **Classical solutions.** Such a map `u` then solves the Floer equation at every point of `U`
-  (`floerOperator_add_continuousValue_eq_zero_of_ae_floerConformal`, in the namespace
-  `TauCeti.SymplecticForm`), already for `C¹` data: its classical derivative agrees almost
-  everywhere with its weak one, so the equation holds almost everywhere on `U`, and the Floer
-  operator of a `C¹` map is continuous. For a family of complex structures and an increment of
-  norm at most `ε`, this gives a classical solution within `‖ι‖ ε` of `w` at every point, `ι` the
-  continuous-representative map
-  (`exists_contDiffOn_floerOperator_eq_zero_norm_sub_le_of_ae_floerConformal`, in the namespace
-  `TauCeti.SymplecticForm`), the form in which the gluing theorems use it. Conversely, a classical
-  solution `u'` differentiable on `U` is the solution `w + ξ` in the orthonormal frame for the
-  element `x` of `W^{1,p}_0(U, V)` represented by the orthonormal jet of `u' - w`
-  (`TauCeti.SymplecticForm.ae_floerConformal_add_of_floerOperator_eq_zero`), the form in which
-  solutions near a pre-glued map are compared with the glued ones.
-* **Zeros of the conformal Floer section.** In particular, around a solution `w` the zeros of
-  `floerConformalSection`, such as those in the charts of
-  `TauCeti.SymplecticForm.exists_openPartialHomeomorph_setOf_floerConformalSection_eq_zero`, are
-  `C^ℓ` classical Floer solutions
-  (`TauCeti.SymplecticForm.contDiffOn_add_continuousValue_of_floerConformalSection_eq_zero`,
-  `floerOperator_add_continuousValue_eq_zero_of_floerConformalSection_eq_zero`), not merely weak
-  ones.
-* **The kernel of the linearized operator.** An element `x = (√ρ ξ, ξ_s, ξ_t)` of the kernel of
-  the realization `D : W^{1,2}_0(U, V) → L²(U, V)` of the linearized operator
-  (`TauCeti.SymplecticForm.floerConformalSobolevOperator`) has a `C¹` representative of `ξ` solving
-  `∂s ξ + J ∂t ξ + C ξ = 0` on `U` when `J` is `C²` and the zeroth-order part `C` is `C¹` on `U`
-  (`TauCeti.ConformalSobolev.exists_contDiffOn_ae_eq_of_ae_cauchyRiemann`), with
-  `∫_U ρ ‖ξ‖² = ‖√ρ ξ‖² < ∞`, and `x` is determined by `ξ`. So `D` is injective as soon as such
-  classical solutions vanish
-  (`TauCeti.SymplecticForm.injective_floerConformalSobolevOperator_of_eqOn_zero`); this is how the
-  kernels of model operators are computed.
+* *Regularity.* If $`w` is $`C^1` and $`J` of class $`C^{\mathcal{l}}` and $`K_s`, $`K_t` of class
+  $`C^{\mathcal{l}+1}` on $`U`, and $`J(z, u z)^2 = -1`, then every such $`u = w + \xi` is of class
+  $`C^{\mathcal{l}}` on $`U`
+  ({forward}`TauCeti.SymplecticForm.contDiffOn_add_continuousValue_of_ae_floerConformal`), in
+  particular smooth for smooth data. The weak derivatives of $`\xi` on $`U` are $`\sqrt{\rho} \xi_s`
+  and $`\sqrt{\rho} \xi_t` ({name}`TauCeti.ConformalSobolev.hasWeakFDerivOn_continuousValue`),
+  locally in $`L^p`, so $`u` is a weak solution of the quasilinear equation
+  $`\partial s u + J(z, u) \partial t u + G(z, u) = 0` on $`U`, with $`G` of class
+  $`C^{\mathcal{l}}` on $`U \times V`
+  ({name}`TauCeti.SymplecticForm.contDiffOn_uncurry_floerZerothOrder`), and interior elliptic
+  bootstrapping ({name}`TauCeti.contDiffOn_of_hasWeakFDerivOn_of_ae_add_eq_zero`) applies. The data
+  only need to be regular on $`U`, not at the punctures of the domain, and $`w` need not solve the
+  Floer equation: multiplying the equation by $`\sqrt{\rho}` turns it into the weak equation
+  ({name}`TauCeti.SymplecticForm.inv_sqrt_smul_floer_eq_zero_iff`), and only the $`C^1` regularity
+  of $`w` enters the weak derivative of $`u`.
+* *Classical solutions.* Such a map $`u` then solves the Floer equation at every point of $`U`
+  ({forward (full := TauCeti.SymplecticForm.floerOperator_add_continuousValue_eq_zero_of_ae_floerConformal)}`floerOperator_add_continuousValue_eq_zero_of_ae_floerConformal`,
+  in the namespace {name}`TauCeti.SymplecticForm`), already for $`C^1` data: its classical
+  derivative agrees almost everywhere with its weak one, so the equation holds almost everywhere on
+  $`U`, and the Floer operator of a $`C^1` map is continuous. For a family of complex structures and
+  an increment of norm at most $`\varepsilon`, this gives a classical solution within
+  $`\|\iota\| \varepsilon` of $`w` at every point, $`\iota` the continuous-representative map
+  ({forward (full := TauCeti.SymplecticForm.exists_contDiffOn_floerOperator_eq_zero_norm_sub_le_of_ae_floerConformal)}`exists_contDiffOn_floerOperator_eq_zero_norm_sub_le_of_ae_floerConformal`,
+  in the namespace {name}`TauCeti.SymplecticForm`), the form in which the gluing theorems use it.
+  Conversely, a classical solution $`u'` differentiable on $`U` is the solution $`w + \xi` in the
+  orthonormal frame for the element $`x` of $`W^{1,p}_0(U, V)` represented by the orthonormal jet of
+  $`u' - w` ({forward}`TauCeti.SymplecticForm.ae_floerConformal_add_of_floerOperator_eq_zero`), the
+  form in which solutions near a pre-glued map are compared with the glued ones.
+* *Zeros of the conformal Floer section.* In particular, around a solution $`w` the zeros of
+  {name (full := TauCeti.SymplecticForm.floerConformalSection)}`floerConformalSection`, such as
+  those in the charts of
+  {name}`TauCeti.SymplecticForm.exists_openPartialHomeomorph_setOf_floerConformalSection_eq_zero`,
+  are $`C^{\mathcal{l}}` classical Floer solutions
+  ({forward}`TauCeti.SymplecticForm.contDiffOn_add_continuousValue_of_floerConformalSection_eq_zero`,
+  {forward (full := TauCeti.SymplecticForm.floerOperator_add_continuousValue_eq_zero_of_floerConformalSection_eq_zero)}`floerOperator_add_continuousValue_eq_zero_of_floerConformalSection_eq_zero`),
+  not merely weak ones.
+* *The kernel of the linearized operator.* An element $`x = (\sqrt{\rho} \xi, \xi_s, \xi_t)` of the
+  kernel of the realization $`D : W^{1,2}_0(U, V) \to L^2(U, V)` of the linearized operator
+  ({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator`) has a $`C^1` representative of
+  $`\xi` solving $`\partial s \xi + J \partial t \xi + C \xi = 0` on $`U` when $`J` is $`C^2` and
+  the zeroth-order part $`C` is $`C^1` on $`U`
+  ({name}`TauCeti.ConformalSobolev.exists_contDiffOn_ae_eq_of_ae_cauchyRiemann`), with
+  $`\int_U \rho \|\xi\|^2 = \|\sqrt{\rho} \xi\|^2 < \infty`, and $`x` is determined by $`\xi`. So
+  $`D` is injective as soon as such classical solutions vanish
+  ({forward}`TauCeti.SymplecticForm.injective_floerConformalSobolevOperator_of_eqOn_zero`); this is
+  how the kernels of model operators are computed.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
-  and Appendix B.4, on elliptic bootstrapping for the zeros of Fredholm sections in `W^{1,p}`.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
+  and Appendix B.4, on elliptic bootstrapping for the zeros of Fredholm sections in $`W^{1,p}`.
 * A. Floer, H. Hofer and D. Salamon, *Transversality in elliptic Morse theory for the symplectic
-  action*, Duke Math. J. 80 (1995), 251–292, on the `W^{1,p}` setting of the Floer equation.
+  action*, Duke Math. J. 80 (1995), 251–292, on the $`W^{1,p}` setting of the Floer equation.
 -/
 
 public section
@@ -98,8 +109,8 @@ variable {U : Set (ℝ × ℝ)} {ρ : ℝ × ℝ → ℝ} {ω : SymplecticForm V
 /-! ### Solutions in the orthonormal frame -/
 
 /-- The Floer equation in the orthonormal frame, almost everywhere for the area measure, is the weak
-Floer equation almost everywhere on `U` for Lebesgue measure, with the weak derivatives `√ρ ξ_s`,
-`√ρ ξ_t` of the increment. -/
+Floer equation almost everywhere on {lean}`U` for Lebesgue measure, with the weak derivatives
+$`\sqrt{\rho} \xi_s`, $`\sqrt{\rho} \xi_t` of the increment. -/
 private theorem ae_floer_of_ae_floerConformal (hρ : HasBoundedGeometry U ρ)
     {x : ConformalSobolev.W1p V U ρ p}
     (h : ∀ᵐ z ∂areaMeasure U ρ,
@@ -118,14 +129,15 @@ private theorem ae_floer_of_ae_floerConformal (hρ : HasBoundedGeometry U ρ)
   rw [floerConformalZerothOrder_def, floerZerothOrder_def] at hz
   exact (inv_sqrt_smul_floer_eq_zero_iff (hρ.isWeight.pos z hzU) _ _ _ _ _ _ _).1 hz
 
-/-- **Classical solutions are solutions in the orthonormal frame.** Let `2 < p < ∞` and let `ρ`
-have bounded geometry on `U`. Let `w` and `u'` be differentiable at every point of `U`, and let `u'`
-solve the Floer equation on `U`. If `x ∈ W^{1,p}_0(U, V)` is represented by the orthonormal jet of
-`u' - w`, then `u' = w + ξ`, for `ξ` the continuous representative of `x`, solves the Floer
-equation in the orthonormal frame around `w`,
-`ρ^(-1/2) ∂s w + ξ_s + J(u') (ρ^(-1/2) ∂t w + ξ_t) + ρ^(-1/2) G(u') = 0`, almost everywhere for the
-area measure. This is the converse of
-`TauCeti.SymplecticForm.floerOperator_add_continuousValue_eq_zero_of_ae_floerConformal`. -/
+/-- *Classical solutions are solutions in the orthonormal frame.* Let $`2 < p < \infty` and let
+{lean}`ρ` have bounded geometry on {lean}`U`. Let {lean}`w` and {lean}`u'` be differentiable at
+every point of {lean}`U`, and let {lean}`u'` solve the Floer equation on {lean}`U`. If
+$`x \in W^{1,p}_0(U, V)` is represented by the orthonormal jet of $`u' - w`, then $`u' = w + \xi`,
+for $`\xi` the continuous representative of {lean}`x`, solves the Floer equation in the orthonormal
+frame around {lean}`w`,
+$`\rho^{-1/2} \partial s w + \xi_s + J(u') (\rho^{-1/2} \partial t w + \xi_t) + \rho^{-1/2} G(u') = 0`,
+almost everywhere for the area measure. This is the converse of
+{forward}`TauCeti.SymplecticForm.floerOperator_add_continuousValue_eq_zero_of_ae_floerConformal`. -/
 theorem ae_floerConformal_add_of_floerOperator_eq_zero (hρ : HasBoundedGeometry U ρ) (hp : 2 < p)
     (hpt : p ≠ ∞) {u' : ℝ × ℝ → V} (hw : ∀ z ∈ U, DifferentiableAt ℝ w z)
     (hu' : ∀ z ∈ U, DifferentiableAt ℝ u' z) (hF : ∀ z ∈ U, ω.floerOperator J Ks Kt u' z = 0)
@@ -151,16 +163,17 @@ theorem ae_floerConformal_add_of_floerOperator_eq_zero (hρ : HasBoundedGeometry
   simpa only [fderiv_sub (hu' z hzU) (hw z hzU), smul_smul, mul_inv_cancel₀ hs, one_smul,
     sub_apply, add_sub_cancel] using h
 
-/-- **Solutions in the orthonormal frame are as regular as the data.** Let `2 < p < ∞`, let `ρ`
-have bounded geometry on `U` and `ℓ ≤ ∞`. Let `w` be `C¹` on `U`, `J` of class `C^ℓ` and `K_s`,
-`K_t` of class `C^(ℓ+1)` jointly on `U × V`. If `u = w + ξ`, for
-`x = (ξ, ξ_s, ξ_t) ∈ W^{1,p}_0(U, V)` with `ξ` its continuous representative, satisfies
-`J(z, u z)² = -1` and solves the Floer equation in the orthonormal frame,
-`ρ^(-1/2) ∂s w + ξ_s + J(u) (ρ^(-1/2) ∂t w + ξ_t) + ρ^(-1/2) G(u) = 0`, almost everywhere for the
-area measure, as the solutions of the Newton iteration
-`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add` do, then `u` is of class
-`C^ℓ` on `U`. The reference map `w` need not solve the Floer equation: it is any `C¹` map, such as
-a pre-glued map. -/
+/-- *Solutions in the orthonormal frame are as regular as the data.* Let $`2 < p < \infty`, let
+{lean}`ρ` have bounded geometry on {lean}`U` and $`\mathcal{l} \le \infty`. Let {lean}`w` be $`C^1`
+on {lean}`U`, {lean}`J` of class $`C^{\mathcal{l}}` and $`K_s`, $`K_t` of class $`C^{\mathcal{l}+1}`
+jointly on $`U \times V`. If $`u = w + \xi`, for $`x = (\xi, \xi_s, \xi_t) \in W^{1,p}_0(U, V)` with
+$`\xi` its continuous representative, satisfies $`J(z, u z)^2 = -1` and solves the Floer equation in
+the orthonormal frame,
+$`\rho^{-1/2} \partial s w + \xi_s + J(u) (\rho^{-1/2} \partial t w + \xi_t) + \rho^{-1/2} G(u) = 0`,
+almost everywhere for the area measure, as the solutions of the Newton iteration
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Newton")}`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add`
+do, then $`u` is of class $`C^{\mathcal{l}}` on {lean}`U`. The reference map {lean}`w` need not
+solve the Floer equation: it is any $`C^1` map, such as a pre-glued map. -/
 theorem contDiffOn_add_continuousValue_of_ae_floerConformal
     (hρ : HasBoundedGeometry U ρ) (hp : 2 < p) (hpt : p ≠ ∞) {ℓ : ℕ∞}
     (hJ : ContDiffOn ℝ ℓ (uncurry J) (U ×ˢ Set.univ))
@@ -201,11 +214,12 @@ theorem contDiffOn_add_continuousValue_of_ae_floerConformal
     zero_add, map_add, map_sub]
   abel
 
-/-- **Solutions in the orthonormal frame are classical solutions.** Under the hypotheses of
-`TauCeti.SymplecticForm.contDiffOn_add_continuousValue_of_ae_floerConformal` for `C¹` data, that
-is `J` of class `C¹` and `K_s`, `K_t` of class `C²` jointly on `U × V`, the `C¹` map `u = w + ξ`
-solves the Floer equation `∂s u - X_{K_s}(u) + J(z, u) (∂t u - X_{K_t}(u)) = 0` at
-every point of `U`. -/
+/-- *Solutions in the orthonormal frame are classical solutions.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.contDiffOn_add_continuousValue_of_ae_floerConformal` for $`C^1` data,
+that is {lean}`J` of class $`C^1` and $`K_s`, $`K_t` of class $`C^2` jointly on $`U \times V`, the
+$`C^1` map $`u = w + \xi` solves the Floer equation
+$`\partial s u - X_{K_s}(u) + J(z, u) (\partial t u - X_{K_t}(u)) = 0` at every point of {lean}`U`.
+-/
 theorem floerOperator_add_continuousValue_eq_zero_of_ae_floerConformal
     (hρ : HasBoundedGeometry U ρ) (hp : 2 < p) (hpt : p ≠ ∞)
     (hJ : ContDiffOn ℝ 1 (uncurry J) (U ×ˢ Set.univ))
@@ -258,15 +272,17 @@ theorem floerOperator_add_continuousValue_eq_zero_of_ae_floerConformal
       fun z _ ↦ floerOperator_eq_add_floerZerothOrder ω J Ks Kt u z
   exact Measure.eqOn_open_of_ae_eq hFae hUo hFc continuousOn_const hz
 
-/-- **Small weak solutions give nearby classical solutions.** Let `2 < p < ∞`, let `ρ` have bounded
-geometry on `U` and `1 ≤ ℓ ≤ ∞`, and let `J` be a family of complex structures on `V`, of class
-`C^ℓ` jointly on `U × V` as operators, with `K_s`, `K_t` of class `C^(ℓ+1)` there. Let `w` be of
-class `C^ℓ` on `U`. If `x = (ξ, ξ_s, ξ_t) ∈ W^{1,p}_0(U, V)` has norm at most `ε` and `w + ξ`, for
-`ξ` the continuous representative, solves the Floer equation in the orthonormal frame almost
-everywhere for the area measure, then there is a map of class `C^ℓ` on `U` which solves the Floer
-equation at every point of `U` and lies within `‖ι‖ ε` of `w` at every point, where `ι` is the
-continuous-representative map `TauCeti.ConformalSobolev.continuousValue`. This is the form in which
-gluing by the Newton iteration produces classical solutions near a pre-glued map `w`. -/
+/-- *Small weak solutions give nearby classical solutions.* Let $`2 < p < \infty`, let {lean}`ρ`
+have bounded geometry on {lean}`U` and $`1 \le \mathcal{l} \le \infty`, and let {lean}`J` be a
+family of complex structures on {lean}`V`, of class $`C^{\mathcal{l}}` jointly on $`U \times V` as
+operators, with $`K_s`, $`K_t` of class $`C^{\mathcal{l}+1}` there. Let {lean}`w` be of class
+$`C^{\mathcal{l}}` on {lean}`U`. If $`x = (\xi, \xi_s, \xi_t) \in W^{1,p}_0(U, V)` has norm at most
+{lean}`ε` and $`w + \xi`, for $`\xi` the continuous representative, solves the Floer equation in the
+orthonormal frame almost everywhere for the area measure, then there is a map of class
+$`C^{\mathcal{l}}` on {lean}`U` which solves the Floer equation at every point of {lean}`U` and lies
+within $`\|\iota\| \varepsilon` of {lean}`w` at every point, where $`\iota` is the
+continuous-representative map {name}`TauCeti.ConformalSobolev.continuousValue`. This is the form in
+which gluing by the Newton iteration produces classical solutions near a pre-glued map {lean}`w`. -/
 theorem exists_contDiffOn_floerOperator_eq_zero_norm_sub_le_of_ae_floerConformal
     (hρ : HasBoundedGeometry U ρ) (hp : 2 < p) (hpt : p ≠ ∞) {ℓ : ℕ∞} (hℓ : 1 ≤ ℓ)
     {J : ℝ × ℝ → V → AlmostComplexStructure V}
@@ -303,10 +319,10 @@ theorem exists_contDiffOn_floerOperator_eq_zero_norm_sub_le_of_ae_floerConformal
 
 /-! ### Zeros of the conformal Floer section -/
 
-/-- Around a solution `w`, a zero of the conformal Floer section solves the Floer equation in the
-orthonormal frame almost everywhere for the area measure: the statement of
-`TauCeti.SymplecticForm.add_floerConformalSection_eq_zero_iff` with the zero defect, for data
-continuous on `U`. -/
+/-- Around a solution {lean}`w`, a zero of the conformal Floer section solves the Floer equation in
+the orthonormal frame almost everywhere for the area measure: the statement of
+{name}`TauCeti.SymplecticForm.add_floerConformalSection_eq_zero_iff` with the zero defect, for data
+continuous on {lean}`U`. -/
 private theorem ae_floerConformal_of_floerConformalSection_eq_zero
     (hρ : HasBoundedGeometry U ρ) (hp : 2 < p) (hpt : p ≠ ∞) {ℓ : ℕ∞}
     (hJ : ContDiffOn ℝ ℓ (uncurry J) (U ×ˢ Set.univ))
@@ -338,13 +354,15 @@ private theorem ae_floerConformal_of_floerConformalSection_eq_zero
     x).1 ?_
   rw [hx, add_zero]
 
-/-- **Zeros of the conformal Floer section are as regular as the data.** Let `2 < p < ∞`, let `ρ`
-have bounded geometry on `U` and `1 ≤ ℓ ≤ ∞`. Let `w` be of class `C^ℓ` on `U`, `J` of class `C^ℓ`
-and `K_s`, `K_t` of class `C^(ℓ+1)` jointly on `U × V`, let `ρ^(-1/2) ∂t w` and `J` be bounded,
-`J` and the zeroth-order term `ρ^(-1/2) G` in the orthonormal frame Lipschitz in `y` uniformly in
-`z`, and let `w` solve the Floer equation almost everywhere on `U`. If the conformal Floer section
-on `W^{1,p}_0(U, V)` around `w` vanishes at `x = (ξ, ξ_s, ξ_t)` and `J(z, u z)² = -1` along
-`u = w + ξ`, with `ξ` its continuous representative, then `u` is of class `C^ℓ` on `U`. -/
+/-- *Zeros of the conformal Floer section are as regular as the data.* Let $`2 < p < \infty`, let
+{lean}`ρ` have bounded geometry on {lean}`U` and $`1 \le \mathcal{l} \le \infty`. Let {lean}`w` be
+of class $`C^{\mathcal{l}}` on {lean}`U`, {lean}`J` of class $`C^{\mathcal{l}}` and $`K_s`, $`K_t`
+of class $`C^{\mathcal{l}+1}` jointly on $`U \times V`, let $`\rho^{-1/2} \partial t w` and
+{lean}`J` be bounded, {lean}`J` and the zeroth-order term $`\rho^{-1/2} G` in the orthonormal frame
+Lipschitz in $`y` uniformly in $`z`, and let {lean}`w` solve the Floer equation almost everywhere on
+{lean}`U`. If the conformal Floer section on $`W^{1,p}_0(U, V)` around {lean}`w` vanishes at
+$`x = (\xi, \xi_s, \xi_t)` and $`J(z, u z)^2 = -1` along $`u = w + \xi`, with $`\xi` its continuous
+representative, then $`u` is of class $`C^{\mathcal{l}}` on {lean}`U`. -/
 theorem contDiffOn_add_continuousValue_of_floerConformalSection_eq_zero
     (hρ : HasBoundedGeometry U ρ) (hp : 2 < p) (hpt : p ≠ ∞) {ℓ : ℕ∞} (hℓ : 1 ≤ ℓ)
     (hJ : ContDiffOn ℝ ℓ (uncurry J) (U ×ˢ Set.univ))
@@ -364,10 +382,11 @@ theorem contDiffOn_add_continuousValue_of_floerConformalSection_eq_zero
     (ae_floerConformal_of_floerConformalSection_eq_zero hρ hp hpt hJ hKs hKt hw.continuousOn hwB
       hJC hJL hGL hFw hx)
 
-/-- **Zeros of the conformal Floer section are classical solutions.** Under the hypotheses of
-`TauCeti.SymplecticForm.contDiffOn_add_continuousValue_of_floerConformalSection_eq_zero`, the
-`C^ℓ` map `u = w + ξ` solves the Floer equation
-`∂s u - X_{K_s}(u) + J(z, u) (∂t u - X_{K_t}(u)) = 0` at every point of `U`. -/
+/-- *Zeros of the conformal Floer section are classical solutions.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.contDiffOn_add_continuousValue_of_floerConformalSection_eq_zero`, the
+$`C^{\mathcal{l}}` map $`u = w + \xi` solves the Floer equation
+$`\partial s u - X_{K_s}(u) + J(z, u) (\partial t u - X_{K_t}(u)) = 0` at every point of {lean}`U`.
+-/
 theorem floerOperator_add_continuousValue_eq_zero_of_floerConformalSection_eq_zero
     (hρ : HasBoundedGeometry U ρ) (hp : 2 < p) (hpt : p ≠ ∞) {ℓ : ℕ∞} (hℓ : 1 ≤ ℓ)
     (hJ : ContDiffOn ℝ ℓ (uncurry J) (U ×ˢ Set.univ))
@@ -390,14 +409,17 @@ theorem floerOperator_add_continuousValue_eq_zero_of_floerConformalSection_eq_ze
     (ae_floerConformal_of_floerConformalSection_eq_zero hρ hp hpt hJ hKs hKt hw.continuousOn hwB
       hJC hJL hGL hFw hx) hz
 
-/-- **Injectivity of the linearized operator from the vanishing of classical solutions.** Let the
-complex structure `J(z, w z)` along `w` be `C²` on `U`, with `J² = -1`, and the zeroth-order part
-`C` of the linearized operator `C¹` on `U`, with its coefficient field on conformal jets essentially
-bounded. If every `C¹` solution `ξ` of `∂s ξ + J ∂t ξ + C ξ = 0` on `U` with `∫_U ρ ‖ξ‖² < ∞`
-vanishes on `U`, then the realization `D : W^{1,2}_0(U, V) → L²(U, V)` of the linearized operator
-along `w` is injective: a kernel element `x = (√ρ ξ, ξ_s, ξ_t)` has such a representative of `ξ`
-(`TauCeti.ConformalSobolev.exists_contDiffOn_ae_eq_of_ae_cauchyRiemann`), and `x` is determined by
-its weighted value `√ρ ξ` (`TauCeti.ConformalSobolev.weightedValueL_injective`). -/
+/-- *Injectivity of the linearized operator from the vanishing of classical solutions.* Let the
+complex structure $`J(z, w(z))` along {lean}`w` be $`C^2` on {lean}`U`, with $`J^2 = -1`, and the
+zeroth-order part $`C` of the linearized operator $`C^1` on {lean}`U`, with its coefficient field on
+conformal jets essentially bounded. If every $`C^1` solution $`\xi` of
+$`\partial s \xi + J \partial t \xi + C \xi = 0` on {lean}`U` with $`\int_U \rho \|\xi\|^2 < \infty`
+vanishes on {lean}`U`, then the realization $`D : W^{1,2}_0(U, V) \to L^2(U, V)` of the linearized
+operator along {lean}`w` is injective: a kernel element $`x = (\sqrt{\rho} \xi, \xi_s, \xi_t)` has
+such a representative of $`\xi`
+({name}`TauCeti.ConformalSobolev.exists_contDiffOn_ae_eq_of_ae_cauchyRiemann`), and $`x` is
+determined by its weighted value $`\sqrt{\rho} \xi`
+({name}`TauCeti.ConformalSobolev.weightedValueL_injective`). -/
 theorem injective_floerConformalSobolevOperator_of_eqOn_zero (hρ : IsWeight U ρ)
     (hM : MemLp (ω.floerConformalJetCoeff ρ J Ks Kt w) ∞ (volume.restrict U))
     (hJ : ContDiffOn ℝ 2 (fun z ↦ J z (w z)) U) (hJ2 : ∀ z ∈ U, J z (w z) * J z (w z) = -1)

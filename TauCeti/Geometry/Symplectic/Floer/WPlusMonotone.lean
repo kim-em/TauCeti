@@ -7,58 +7,64 @@ module
 
 public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Spherical
 public import TauCeti.Geometry.Symplectic.Floer.PeriodGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # w⁺-monotone symplectic manifolds
 
-Let `(M, ω)` be a closed symplectic manifold of dimension `2n`, with first Chern class `c₁`. It is
-**w⁺-monotone** if every spherical class `A ∈ H₂(M; ℤ)` with `0 < c₁(A) ≤ n - 2` has positive
-area `ω(A) > 0`. Since a nonconstant pseudoholomorphic sphere has positive area, on a
-w⁺-monotone manifold no class of first Chern number in `[2 - n, 0)` is represented by one.
+Let $`(M, \omega)` be a closed symplectic manifold of dimension $`2n`, with first Chern class
+$`c_1`. It is *w⁺-monotone* if every spherical class $`A \in H_2(M; \mathbb{Z})` with
+$`0 < c_1(A) \le n - 2` has positive area $`\omega(A) > 0`. Since a nonconstant pseudoholomorphic
+sphere has positive area, on a w⁺-monotone manifold no class of first Chern number in $`[2 - n, 0)`
+is represented by one.
 
 This is the strict form of the condition. Lee counts the pseudoholomorphic tori of a
 symplectomorphism and builds the Floer–Novikov torsion under a w⁺-monotonicity assumption in the
-style of Hofer–Salamon weak monotonicity, which asks only `ω(A) ≥ 0` on the same range. The strict
-form implies the weak one, and for `n ≥ 3` it is strictly stronger: it fails, for instance, when
-`ω` vanishes on spherical classes while `c₁` takes a value in `(0, n - 2]`.
+style of Hofer–Salamon weak monotonicity, which asks only $`\omega(A) \ge 0` on the same range. The
+strict form implies the weak one, and for $`n \ge 3` it is strictly stronger: it fails, for
+instance, when $`\omega` vanishes on spherical classes while $`c_1` takes a value in $`(0, n - 2]`.
 
-As for the period group `TauCeti.Floer.PeriodGroup`, the condition is stated for an arbitrary
-additive group `S` with homomorphisms `ω : S →+ ℝ` and `c : S →+ ℤ`
-(`TauCeti.Floer.IsWPlusMonotone ω c n`). For a manifold, `S` is the group of spherical classes
-(`TauCeti.sphericalClasses`), and `ω` and `c` are integration of the symplectic form and
-evaluation of the first Chern class.
+As for the period group {name}`TauCeti.Floer.PeriodGroup`, the condition is stated for an arbitrary
+additive group $`S` with homomorphisms $`\omega`, an additive homomorphism from $`S` to
+$`\mathbb{R}`, and $`c`, an additive homomorphism from $`S` to $`\mathbb{Z}`
+({forward_lean}`TauCeti.Floer.IsWPlusMonotone ω c n`). For a manifold, $`S` is the group of
+spherical classes ({name}`TauCeti.sphericalClasses`), and $`\omega` and $`c` are integration of the
+symplectic form and evaluation of the first Chern class.
 
-* Replacing `A` by `-A`, the condition says that a class of nonnegative area and Chern number at
-  least `2 - n` has nonnegative Chern number
-  (`TauCeti.Floer.isWPlusMonotone_iff_forall_chern_nonneg`): the form in which it is applied to
-  pseudoholomorphic spheres. This is stronger than semipositivity in the sense of McDuff and
-  Salamon, which asks it only for classes of positive area and first Chern number at least
-  `3 - n`.
-* The condition becomes weaker as `n` decreases (`TauCeti.Floer.IsWPlusMonotone.mono`). It holds
-  vacuously when no class has Chern number in `(0, n - 2]`, which is the case when the minimal
-  Chern number is at least `n - 1` (`TauCeti.Floer.isWPlusMonotone_of_forall_sub_one_le_chern`),
-  when `c` vanishes, as on a spherically aspherical manifold
-  (`TauCeti.Floer.isWPlusMonotone_of_chern_eq_zero`), and in dimensions `2` and `4`, where the
-  range is empty (`TauCeti.Floer.isWPlusMonotone_of_le_two`). When every first Chern number is
-  even, as on a product of spheres, it holds vacuously in dimension `6` as well
-  (`TauCeti.Floer.isWPlusMonotone_of_even_of_le_three`).
-* A positively monotone manifold, `ω = τ c` with `τ > 0`, is w⁺-monotone
-  (`TauCeti.Floer.isWPlusMonotone_of_area_eq_mul_chern`).
-* The condition pulls back along homomorphisms of class groups and descends along surjective
-  ones (`TauCeti.Floer.isWPlusMonotone_comp_iff`). In particular it only depends on the period
-  group `S ⧸ (ker ω ⊓ ker c)` with its area and first Chern number
-  (`TauCeti.Floer.PeriodGroup.isWPlusMonotone_iff`), and on a path-connected space it is a
-  condition on the Hurewicz classes of the elements of `π₂(X, x)` at a single base point
-  (`TauCeti.Floer.isWPlusMonotone_sphericalClasses_iff`).
+* Replacing $`A` by $`-A`, the condition says that a class of nonnegative area and Chern number at
+  least $`2 - n` has nonnegative Chern number
+  ({forward}`TauCeti.Floer.isWPlusMonotone_iff_forall_chern_nonneg`): the form in which it is
+  applied to pseudoholomorphic spheres. This is stronger than semipositivity in the sense of McDuff
+  and Salamon, which asks it only for classes of positive area and first Chern number at least
+  $`3 - n`.
+* The condition becomes weaker as $`n` decreases ({forward}`TauCeti.Floer.IsWPlusMonotone.mono`). It
+  holds vacuously when no class has Chern number in $`(0, n - 2]`, which is the case when the
+  minimal Chern number is at least $`n - 1`
+  ({forward}`TauCeti.Floer.isWPlusMonotone_of_forall_sub_one_le_chern`), when $`c` vanishes, as on a
+  spherically aspherical manifold ({forward}`TauCeti.Floer.isWPlusMonotone_of_chern_eq_zero`), and
+  in dimensions $`2` and $`4`, where the range is empty
+  ({forward}`TauCeti.Floer.isWPlusMonotone_of_le_two`). When every first Chern number is even, as on
+  a product of spheres, it holds vacuously in dimension $`6` as well
+  ({forward}`TauCeti.Floer.isWPlusMonotone_of_even_of_le_three`).
+* A positively monotone manifold, $`\omega = \tau c` with $`\tau > 0`, is w⁺-monotone
+  ({forward}`TauCeti.Floer.isWPlusMonotone_of_area_eq_mul_chern`).
+* The condition pulls back along homomorphisms of class groups and descends along surjective ones
+  ({forward}`TauCeti.Floer.isWPlusMonotone_comp_iff`). In particular it only depends on the period
+  group $`S / (\ker \omega \sqcap \ker c)` with its area and first Chern number
+  ({forward}`TauCeti.Floer.PeriodGroup.isWPlusMonotone_iff`), and on a path-connected space it is a
+  condition on the Hurewicz classes of the elements of $`\pi_2(X, x)` at a single base point
+  ({forward}`TauCeti.Floer.isWPlusMonotone_sphericalClasses_iff`).
 
 ## References
 
-* H. Hofer and D. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial volume*,
+* H. Hofer and D. Salamon, _Floer homology and Novikov rings_, in _The Floer memorial volume_,
   Progr. Math. 133, Birkhäuser, 1995, 483–524 (weak monotonicity).
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori,
   I*, J. Symplectic Geom. 3 (2005), 221–311, arXiv:math/0111313, the w⁺-monotonicity
   assumption.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Definition 6.4.1 (semipositivity).
 -/
 
@@ -71,9 +77,9 @@ section ClassGroup
 variable {S S' : Type*} [AddGroup S] [AddGroup S'] {ω : S →+ ℝ} {c : S →+ ℤ} {n m : ℕ}
 
 variable (ω c n) in
-/-- The class data `(ω, c)` of a symplectic manifold of dimension `2n` is **w⁺-monotone** if every
-class whose first Chern number lies in `(0, n - 2]` has positive area. This is the strict form of
-the condition; the weak form asks only for nonnegative area. -/
+/-- The class data $`(\omega, c)` of a symplectic manifold of dimension $`2n` is *w⁺-monotone* if
+every class whose first Chern number lies in $`(0, n - 2]` has positive area. This is the strict
+form of the condition; the weak form asks only for nonnegative area. -/
 def IsWPlusMonotone : Prop :=
   ∀ s, 0 < c s → c s ≤ (n : ℤ) - 2 → 0 < ω s
 
@@ -82,7 +88,7 @@ theorem isWPlusMonotone_iff :
     IsWPlusMonotone ω c n ↔ ∀ s, 0 < c s → c s ≤ (n : ℤ) - 2 → 0 < ω s :=
   Iff.rfl
 
-/-- The data are not w⁺-monotone exactly when some class with first Chern number in `(0, n - 2]`
+/-- The data are not w⁺-monotone exactly when some class with first Chern number in $`(0, n - 2]`
 has nonpositive area. -/
 theorem not_isWPlusMonotone_iff :
     ¬ IsWPlusMonotone ω c n ↔ ∃ s, 0 < c s ∧ c s ≤ (n : ℤ) - 2 ∧ ω s ≤ 0 := by
@@ -90,19 +96,19 @@ theorem not_isWPlusMonotone_iff :
 
 namespace IsWPlusMonotone
 
-/-- On w⁺-monotone data, a class with first Chern number in `(0, n - 2]` has positive area. -/
+/-- On w⁺-monotone data, a class with first Chern number in $`(0, n - 2]` has positive area. -/
 theorem area_pos (h : IsWPlusMonotone ω c n) {s : S} (hc : 0 < c s) (hcn : c s ≤ (n : ℤ) - 2) :
     0 < ω s :=
   h s hc hcn
 
-/-- On w⁺-monotone data, a class with first Chern number in `[2 - n, 0)` has negative area. -/
+/-- On w⁺-monotone data, a class with first Chern number in $`[2 - n, 0)` has negative area. -/
 theorem area_neg (h : IsWPlusMonotone ω c n) {s : S} (hcn : 2 - (n : ℤ) ≤ c s) (hc : c s < 0) :
     ω s < 0 := by
   have := h (-s) (by rw [map_neg]; omega) (by rw [map_neg]; omega)
   rwa [map_neg, neg_pos] at this
 
-/-- **The form in which w⁺-monotonicity is applied to pseudoholomorphic spheres.** On w⁺-monotone
-data, a class of nonnegative area and first Chern number at least `2 - n` has nonnegative first
+/-- *The form in which w⁺-monotonicity is applied to pseudoholomorphic spheres.* On w⁺-monotone
+data, a class of nonnegative area and first Chern number at least $`2 - n` has nonnegative first
 Chern number. -/
 theorem chern_nonneg (h : IsWPlusMonotone ω c n) {s : S} (hω : 0 ≤ ω s)
     (hcn : 2 - (n : ℤ) ≤ c s) : 0 ≤ c s := by
@@ -120,8 +126,8 @@ theorem comp (h : IsWPlusMonotone ω c n) (f : S' →+ S) :
 
 end IsWPlusMonotone
 
-/-- **w⁺-monotonicity in its semipositivity form**: the data are w⁺-monotone exactly when every
-class of nonnegative area and first Chern number at least `2 - n` has nonnegative first Chern
+/-- *w⁺-monotonicity in its semipositivity form*: the data are w⁺-monotone exactly when every
+class of nonnegative area and first Chern number at least $`2 - n` has nonnegative first Chern
 number. -/
 theorem isWPlusMonotone_iff_forall_chern_nonneg :
     IsWPlusMonotone ω c n ↔ ∀ s, 0 ≤ ω s → 2 - (n : ℤ) ≤ c s → 0 ≤ c s := by
@@ -131,8 +137,8 @@ theorem isWPlusMonotone_iff_forall_chern_nonneg :
   rw [map_neg] at this
   omega
 
-/-- w⁺-monotonicity holds when the minimal Chern number is at least `n - 1`: no class then has
-first Chern number in `(0, n - 2]`. -/
+/-- w⁺-monotonicity holds when the minimal Chern number is at least $`n - 1`: no class then has
+first Chern number in $`(0, n - 2]`. -/
 theorem isWPlusMonotone_of_forall_sub_one_le_chern (h : ∀ s, 0 < c s → (n : ℤ) - 1 ≤ c s) :
     IsWPlusMonotone ω c n :=
   fun s hc hcn ↦ absurd (h s hc) (by omega)
@@ -142,21 +148,21 @@ are w⁺-monotone. -/
 theorem isWPlusMonotone_of_chern_eq_zero (h : ∀ s, c s = 0) : IsWPlusMonotone ω c n :=
   isWPlusMonotone_of_forall_sub_one_le_chern fun s hc ↦ absurd (h s) hc.ne'
 
-/-- **In dimensions `2` and `4` every symplectic manifold is w⁺-monotone**: no integer lies in
-`(0, n - 2]` when `n ≤ 2`. -/
+/-- *In dimensions $`2` and $`4` every symplectic manifold is w⁺-monotone*: no integer lies in
+$`(0, n - 2]` when $`n \le 2`. -/
 theorem isWPlusMonotone_of_le_two (hn : n ≤ 2) : IsWPlusMonotone ω c n :=
   isWPlusMonotone_of_forall_sub_one_le_chern fun _ hc ↦ by omega
 
-/-- **Data with even first Chern numbers are w⁺-monotone in dimension at most `6`**: an even
-integer in `(0, n - 2]` needs `n ≥ 4`. -/
+/-- *Data with even first Chern numbers are w⁺-monotone in dimension at most $`6`*: an even
+integer in $`(0, n - 2]` needs $`n \ge 4`. -/
 theorem isWPlusMonotone_of_even_of_le_three (hc : ∀ s, Even (c s)) (hn : n ≤ 3) :
     IsWPlusMonotone ω c n :=
   isWPlusMonotone_of_forall_sub_one_le_chern fun s hs ↦ by
     obtain ⟨k, hk⟩ := hc s
     omega
 
-/-- **Positively monotone data are w⁺-monotone**: if `ω = τ c` with `τ > 0`, every class of
-positive first Chern number has positive area. -/
+/-- *Positively monotone data are w⁺-monotone*: if $`\omega = \tau c` with $`\tau > 0`, every class
+of positive first Chern number has positive area. -/
 theorem isWPlusMonotone_of_area_eq_mul_chern {τ : ℝ} (h : ∀ s, ω s = τ * c s) (hτ : 0 < τ) :
     IsWPlusMonotone ω c n :=
   fun s hc _ ↦ by
@@ -171,7 +177,7 @@ theorem isWPlusMonotone_comp_iff {f : S' →+ S} (hf : Function.Surjective f) :
   obtain ⟨s', rfl⟩ := hf s
   exact h s' hc hcn
 
-/-- **w⁺-monotonicity only depends on the period group**: the area and first Chern number of the
+/-- *w⁺-monotonicity only depends on the period group*: the area and first Chern number of the
 period group are w⁺-monotone exactly when the data on the class group are. -/
 theorem PeriodGroup.isWPlusMonotone_iff :
     IsWPlusMonotone (area ω c) (chern ω c) n ↔ IsWPlusMonotone ω c n := by
@@ -192,7 +198,7 @@ variable {X : Type} [TopologicalSpace X]
     (TopCat.of X) →+ ℤ} {n : ℕ}
 
 /-- On w⁺-monotone spherical classes, the Hurewicz class of a sphere with first Chern number in
-`(0, n - 2]` has positive area. -/
+$`(0, n - 2]` has positive area. -/
 theorem IsWPlusMonotone.area_hurewiczIntHom_pos
     (h : IsWPlusMonotone (ω.comp (sphericalClasses X 1).subtype)
       (c.comp (sphericalClasses X 1).subtype) n)
@@ -200,9 +206,9 @@ theorem IsWPlusMonotone.area_hurewiczIntHom_pos
     (hcn : c (hurewiczIntHom X x 1 a) ≤ (n : ℤ) - 2) : 0 < ω (hurewiczIntHom X x 1 a) :=
   h ⟨_, hurewiczIntHom_mem_sphericalClasses x a⟩ hc hcn
 
-/-- **w⁺-monotonicity of a path-connected space in terms of spheres**: on a path-connected space
-the spherical classes are w⁺-monotone exactly when every element of `π₂(X, x)`, at any single
-base point `x`, whose Hurewicz class has first Chern number in `(0, n - 2]` has a Hurewicz class
+/-- *w⁺-monotonicity of a path-connected space in terms of spheres*: on a path-connected space the
+spherical classes are w⁺-monotone exactly when every element of $`\pi_2(X, x)`, at any single base
+point {lean}`x`, whose Hurewicz class has first Chern number in $`(0, n - 2]` has a Hurewicz class
 of positive area. -/
 theorem isWPlusMonotone_sphericalClasses_iff [PathConnectedSpace X] (x : X) :
     IsWPlusMonotone (ω.comp (sphericalClasses X 1).subtype)

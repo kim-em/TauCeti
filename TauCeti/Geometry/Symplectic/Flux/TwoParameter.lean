@@ -11,45 +11,52 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 import TauCeti.Geometry.Manifold.DifferentialForm.MixedPartial
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-parameter identity for flux forms
 
-Let `σ` be a closed two-form on a manifold `M`, for instance a symplectic form, and let
-`φ_(t, u)` be a two-parameter family of diffeomorphisms of `M`, jointly smooth in
-`((t, u), x)`. Write
+Let $`\sigma` be a closed two-form on a manifold $`M`, for instance a symplectic form, and let
+$`\varphi_{t, u}` be a two-parameter family of diffeomorphisms of $`M`, jointly smooth in
+$`((t, u), x)`. Write
 
-`X = (∂_t φ) ∘ φ⁻¹`, `Y = (∂_u φ) ∘ φ⁻¹`
+$`X = (\partial_t \varphi) \circ \varphi^{-1}`, $`Y = (\partial_u \varphi) \circ \varphi^{-1}`
 
-for its Eulerian velocity fields in the two parameter directions (`TauCeti.eulerianField`), and
+for its Eulerian velocity fields in the two parameter directions ({name}`TauCeti.eulerianField`),
+and
 
-`β_t = φ^* ι_X σ`, `β_u = φ^* ι_Y σ`,
+$`\beta_t = \varphi^* \iota_X \sigma`, $`\beta_u = \varphi^* \iota_Y \sigma`,
 
-for the pulled-back contraction one-forms, so that `β_t` is the integrand `φ_t^* ι_(X_t) σ` of the
-flux form of the isotopy `t ↦ φ_(t, u)` (`TauCeti.Diffeotopy.fluxForm`). This file proves the
-**two-parameter identity**
+for the pulled-back contraction one-forms, so that $`\beta_t` is the integrand
+$`\varphi_t^* \iota_{X_t} \sigma` of the flux form of the isotopy $`t \mapsto \varphi_{t, u}`
+({name (scope := "TauCeti.Geometry.Symplectic.Flux")}`TauCeti.Diffeotopy.fluxForm`). This file
+proves the *two-parameter identity*
 
-`∂_u β_t - ∂_t β_u = d_M (σ(X, Y) ∘ φ)`
+$`\partial_u \beta_t - \partial_t \beta_u = d_M (\sigma(X, Y) \circ \varphi)`
 
-(`TauCeti.SmoothForm.IsClosed.deriv_sub_deriv_eq_mvfderiv_eulerianField`), evaluated on a tangent
-vector `v ∈ T_x M`: `(β_t)_x(v) = σ_(φ x)(X (φ x), dφ_x v)` and `(σ(X, Y) ∘ φ)(x) =
-σ_(φ x)(X (φ x), Y (φ x))`. Integrated over a square of parameters, it is the classical argument
-that the flux of an isotopy only depends on its homotopy class with fixed end points; Tau Ceti
-proves that invariance through the homotopy operator instead
-(`TauCeti.Diffeotopy.fluxForm_sub_fluxForm_mem_exactForms`). Only the closedness of `σ` is used:
-the maps `φ_(t, u)` need not preserve `σ`, `σ` need not be nondegenerate, and `M` need not be
-compact.
+({forward}`TauCeti.SmoothForm.IsClosed.deriv_sub_deriv_eq_mvfderiv_eulerianField`), evaluated on a
+tangent vector $`v \in T_x M`: $`(\beta_t)_x(v) = \sigma_{\varphi(x)}(X(\varphi(x)), d\varphi_x(v))`
+and $`(\sigma(X, Y) \circ \varphi)(x) = \sigma_{\varphi(x)}(X(\varphi(x)), Y(\varphi(x)))`.
+Integrated over a square of parameters, it is the classical argument that the flux of an isotopy
+only depends on its homotopy class with fixed end points; Tau Ceti proves that invariance through
+the homotopy operator instead
+({name (scope := "TauCeti.Geometry.Symplectic.Flux")}`TauCeti.Diffeotopy.fluxForm_sub_fluxForm_mem_exactForms`).
+Only the closedness of $`\sigma` is used: the maps $`\varphi_{t, u}` need not preserve $`\sigma`,
+$`\sigma` need not be nondegenerate, and $`M` need not be compact.
 
-The identity is the mixed-partial identity of the closed two-form `Φ^* σ` on `(ℝ × ℝ) × M`, for
-`Φ((t, u), x) = φ_(t, u) x` (`TauCeti.SmoothForm.fderiv_apply_sub_fderiv_apply_eq_mvfderiv_apply`):
-the differential of `Φ` sends `∂_t` and `∂_u` to the velocities `X ∘ φ` and `Y ∘ φ`, and a vertical
-vector `v` to `dφ_x v`.
+The identity is the mixed-partial identity of the closed two-form $`\Phi^* \sigma` on
+$`(\mathbb{R} \times \mathbb{R}) \times M`, for $`\Phi((t, u), x) = \varphi_{t, u} x`
+({name}`TauCeti.SmoothForm.fderiv_apply_sub_fderiv_apply_eq_mvfderiv_apply`): the differential of
+$`\Phi` sends $`\partial_t` and $`\partial_u` to the velocities $`X \circ \varphi` and
+$`Y \circ \varphi`, and a vertical vector $`v` to $`d\varphi_x(v)`.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 10.2 (the flux homomorphism and its homotopy invariance).
-* Augustin Banyaga, *The Structure of Classical Diffeomorphism Groups*, Kluwer, 1997,
+* Augustin Banyaga, _The Structure of Classical Diffeomorphism Groups_, Kluwer, 1997,
   Chapter 3.
 -/
 
@@ -74,8 +81,8 @@ variable {φ : ℝ × ℝ → M ≃ M}
   (hφ : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) I ∞ (fun z : (ℝ × ℝ) × M ↦ φ z.1 z.2))
 include hφ
 
-/-- The differential of the uncurried family sends `∂_t` to the Eulerian velocity of
-`t ↦ φ_(t, u)`. -/
+/-- The differential of the uncurried family sends $`\partial_t` to the Eulerian velocity of
+$`t \mapsto \varphi_{t, u}`. -/
 private theorem mfderiv_apply_one_zero (q : ℝ × ℝ) (y : M) :
     mfderiv (𝓘(ℝ, ℝ × ℝ).prod I) I (fun z : (ℝ × ℝ) × M ↦ φ z.1 z.2) (q, y) ((1, 0), 0) =
       eulerianField I (fun s ↦ φ (s, q.2)) q.1 (φ q y) :=
@@ -83,8 +90,8 @@ private theorem mfderiv_apply_one_zero (q : ℝ × ℝ) (y : M) :
     ((hφ (q, y)).mdifferentiableAt (by simp))
     ((hasDerivAt_id q.1).prodMk (hasDerivAt_const q.1 q.2))).symm
 
-/-- The differential of the uncurried family sends `∂_u` to the Eulerian velocity of
-`u ↦ φ_(t, u)`. -/
+/-- The differential of the uncurried family sends $`\partial_u` to the Eulerian velocity of
+$`u \mapsto \varphi_{t, u}`. -/
 private theorem mfderiv_apply_zero_one (q : ℝ × ℝ) (y : M) :
     mfderiv (𝓘(ℝ, ℝ × ℝ).prod I) I (fun z : (ℝ × ℝ) × M ↦ φ z.1 z.2) (q, y) ((0, 1), 0) =
       eulerianField I (fun s ↦ φ (q.1, s)) q.2 (φ q y) :=
@@ -92,7 +99,8 @@ private theorem mfderiv_apply_zero_one (q : ℝ × ℝ) (y : M) :
     ((hφ (q, y)).mdifferentiableAt (by simp))
     ((hasDerivAt_const q.2 q.1).prodMk (hasDerivAt_id q.2))).symm
 
-/-- The differential of the uncurried family sends a vertical vector `(0, w)` to `dφ_q w`. -/
+/-- The differential of the uncurried family sends a vertical vector $`(0, w)` to $`d\varphi_q(w)`.
+-/
 private theorem mfderiv_apply_zero_mk (q : ℝ × ℝ) (y : M) (w : TangentSpace I y) :
     mfderiv (𝓘(ℝ, ℝ × ℝ).prod I) I (fun z : (ℝ × ℝ) × M ↦ φ z.1 z.2) (q, y) (0, w) =
       mfderiv I I (φ q) y w :=
@@ -104,11 +112,13 @@ end Family
 
 variable [CompleteSpace E] [IsManifold I 2 M]
 
-/-- **The two-parameter identity for flux forms.** Let `σ` be a closed two-form and `φ_(t, u)` a
-jointly smooth two-parameter family of diffeomorphisms, with Eulerian velocity fields `X` in the
-direction of `t` and `Y` in the direction of `u`. The pulled-back contraction one-forms
-`β_t = φ^* ι_X σ` and `β_u = φ^* ι_Y σ` satisfy `∂_u β_t - ∂_t β_u = d (σ(X, Y) ∘ φ)`, here
-evaluated on a tangent vector `v` at `x`. -/
+/-- *The two-parameter identity for flux forms.* Let {lean}`σ` be a closed two-form and
+$`\varphi_{t, u}` a jointly smooth two-parameter family of diffeomorphisms, with Eulerian velocity
+fields $`X` in the direction of {lean}`t` and $`Y` in the direction of {lean}`u`. The pulled-back
+contraction one-forms $`\beta_t = \varphi^* \iota_X \sigma` and
+$`\beta_u = \varphi^* \iota_Y \sigma` satisfy
+$`\partial_u \beta_t - \partial_t \beta_u = d (\sigma(X, Y) \circ \varphi)`, here evaluated on a
+tangent vector {lean}`v` at {lean}`x`. -/
 theorem SmoothForm.IsClosed.deriv_sub_deriv_eq_mvfderiv_eulerianField {σ : SmoothForm I M F 2}
     (hσ : σ.IsClosed) (φ : ℝ × ℝ → M ≃ M)
     (hφ : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) I ∞ (fun z : (ℝ × ℝ) × M ↦ φ z.1 z.2))

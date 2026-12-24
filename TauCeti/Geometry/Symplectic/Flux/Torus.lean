@@ -15,163 +15,178 @@ import Mathlib.Geometry.Manifold.Algebra.Structures
 import Mathlib.Topology.Covering.AddCircle
 import TauCeti.Geometry.Manifold.Instances.AddCircle.Lift
 import TauCeti.Geometry.Manifold.DeRham.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flux of the translations and shears of a torus, and the flux group of the two-torus
 
-For a finite family of positive periods `p i`, let `Tⁿ = ∀ i, AddCircle (p i)` be the torus with
-coordinate time forms `dt_i` (`TauCeti.torusTimeForm p i`), and let `φ_t (x) = x + [t v]` be the
-translation diffeotopy along a real vector `v` (`TauCeti.torusTranslationDiffeotopy p v`). Its
-velocity is the constant field `v` and each `φ_t` has derivative the identity. So for a two-form
-`σ` with constant coefficients `β` in the product charts, each `φ_t` preserves `σ`, and the flux
-form `∫₀¹ φ_t^* (ι_v σ) dt` is the constant one-form `ι_v β = β (v, ·)`
-(`TauCeti.fluxForm_torusTranslationDiffeotopy_apply`).
+For a finite family of positive periods $`p(i)`, let $`T^n = \prod_i \operatorname{AddCircle}(p(i))`
+be the torus with coordinate time forms $`dt_i` ({name}`TauCeti.torusTimeForm`
+applied to $`p` and $`i`), and let
+$`\varphi_t (x) = x + [t v]` be the translation diffeotopy along a real vector $`v`
+({name}`TauCeti.torusTranslationDiffeotopy` applied to $`p` and $`v`). Its velocity is the constant
+field $`v` and each $`\varphi_t` has derivative the identity. So for a two-form $`\sigma` with
+constant coefficients $`\beta` in the product charts, each $`\varphi_t` preserves $`\sigma`, and the
+flux form $`\int_0^1 \varphi_t^* (\iota_v \sigma)\, dt` is the constant one-form
+$`\iota_v \beta = \beta (v, \cdot)` ({forward}`TauCeti.fluxForm_torusTranslationDiffeotopy_apply`).
 
-On the two-torus with the area form `A dt_0 ∧ dt_1` this gives
+On the two-torus with the area form $`A dt_0 \land dt_1` this gives
 
-`Flux(φ) = A (v 0 [dt_1] - v 1 [dt_0])` in `H¹_dR(T²)`
+$`\operatorname{Flux}(\varphi) = A (v(0) [dt_1] - v(1) [dt_0])` in $`H^1_{dR}(T^2)`
 
-(`TauCeti.flux_torusTranslationDiffeotopy_smul_torusVolumeForm`). With unit periods,
-coordinates `(x, y)` and `v = a ∂_x + b ∂_y`, this is `A (a [dy] - b [dx])`: the translation in the
-`x`-direction has flux `A [dy]` and that in the `y`-direction has flux `-A [dx]`. The diffeotopy is
-a loop exactly when `v` lies in the period lattice
-(`TauCeti.final_torusTranslationDiffeotopy_eq_refl_iff`), and for `A ≠ 0` its flux vanishes only
-when `v = 0`, since `[dt_0]` and `[dt_1]` are linearly independent. So for `A ≠ 0` and `v ≠ 0` it
-is not homotopic relative to both time ends to any Hamiltonian diffeotopy
-(`TauCeti.not_homotopic_torusTranslationDiffeotopy_of_isHamiltonian`), even when it is a loop at
-the identity. Integrated around the two
-coordinate circles, the flux form has periods `-A v 1 p 0` and `A v 0 p 1`
-(`TauCeti.pathIntegral_fluxForm_torusTranslationDiffeotopy_smul_torusVolumeForm_update`); for unit
-periods and integer `v` these are integer multiples of `A`. So the fluxes of the translation loops
-of the unit torus are exactly the classes `A (m [dx] + n [dy])` with `m, n ∈ ℤ`. For arbitrary
-periods, every class `A (m p_1 [dt_0] + n p_0 [dt_1])` with `m, n ∈ ℤ` is the flux of a translation
-loop all of whose maps preserve the area form
-(`TauCeti.exists_final_eq_refl_and_flux_smul_torusVolumeForm_eq`). These classes are the total area
-`A p_0 p_1` times the integer combinations of the classes `[dt_i / p_i]`, which integrate to `1`
-around the `i`-th coordinate circle and to `0` around the other.
+({forward}`TauCeti.flux_torusTranslationDiffeotopy_smul_torusVolumeForm`). With unit periods,
+coordinates $`(x, y)` and $`v = a \partial_x + b \partial_y`, this is $`A (a [dy] - b [dx])`: the
+translation in the $`x`-direction has flux $`A [dy]` and that in the $`y`-direction has flux
+$`-A [dx]`. The diffeotopy is a loop exactly when $`v` lies in the period lattice
+({name}`TauCeti.final_torusTranslationDiffeotopy_eq_refl_iff`), and for $`A \ne 0` its flux vanishes
+only when $`v = 0`, since $`[dt_0]` and $`[dt_1]` are linearly independent. So for $`A \ne 0` and
+$`v \ne 0` it is not homotopic relative to both time ends to any Hamiltonian diffeotopy
+({forward}`TauCeti.not_homotopic_torusTranslationDiffeotopy_of_isHamiltonian`), even when it is a
+loop at the identity. Integrated around the two coordinate circles, the flux form has periods
+$`-A\, v(1)\, p(0)` and $`A\, v(0)\, p(1)`
+({forward}`TauCeti.pathIntegral_fluxForm_torusTranslationDiffeotopy_smul_torusVolumeForm_update`);
+for unit periods and integer $`v` these are integer multiples of $`A`. So the fluxes of the
+translation loops of the unit torus are exactly the classes $`A (m [dx] + n [dy])` with
+$`m, n \in \mathbb{Z}`. For arbitrary periods, every class $`A (m p_1 [dt_0] + n p_0 [dt_1])` with
+$`m, n \in \mathbb{Z}` is the flux of a translation loop all of whose maps preserve the area form
+({forward}`TauCeti.exists_final_eq_refl_and_flux_smul_torusVolumeForm_eq`). These classes are the
+total area $`A p_0 p_1` times the integer combinations of the classes $`[dt_i / p_i]`, which
+integrate to $`1` around the $`i`-th coordinate circle and to $`0` around the other.
 
-Conversely, every loop of `Tⁿ` has the flux of a translation loop. Let `φ_t` be a diffeotopy with
-`φ_1 = id`. Its displacement `(t, x) ↦ φ_t x - x` is a smooth map `[0, 1] × Tⁿ → Tⁿ` vanishing at
-time zero, so it lifts to a smooth `D : [0, 1] × Tⁿ → ℝⁿ` with `D (0, x) = 0`. At time one the lift
-takes values in the period lattice, a discrete set, so on the connected torus it is a constant
-lattice vector `v`. The straight-line homotopy
+Conversely, every loop of $`T^n` has the flux of a translation loop. Let $`\varphi_t` be a
+diffeotopy with $`\varphi_1 = id`. Its displacement $`(t, x) \mapsto \varphi_t x - x` is a smooth
+map $`[0, 1] \times T^n \to T^n` vanishing at time zero, so it lifts to a smooth
+$`D : [0, 1] \times T^n \to \mathbb{R}^n` with $`D(0, x) = 0`. At time one the lift takes values in
+the period lattice, a discrete set, so on the connected torus it is a constant lattice vector $`v`.
+The straight-line homotopy
 
-`G ((x, t), s) = x + [(1 - s) D (t, x) + s t v]`
+$`G((x, t), s) = x + [(1 - s) D(t, x) + s t v]`
 
-joins the motion of `φ_t` to that of the translation loop along `v` and fixes both time ends, since
-`D (0, x) = 0` and `D (1, x) = v`. Its intermediate maps need be neither diffeomorphisms nor
-`σ`-preserving, and the flux form is invariant under such homotopies
-(`TauCeti.Diffeotopy.fluxForm_sub_fluxForm_mem_exactForms`). Hence for every closed two-form `σ` the
-flux of `φ_t` is that of the translation loop along `v`
-(`TauCeti.Diffeotopy.exists_flux_torusTranslationDiffeotopy_eq_flux`).
+joins the motion of $`\varphi_t` to that of the translation loop along $`v` and fixes both time
+ends, since $`D(0, x) = 0` and $`D(1, x) = v`. Its intermediate maps need be neither diffeomorphisms
+nor $`\sigma`-preserving, and the flux form is invariant under such homotopies
+({name}`TauCeti.Diffeotopy.fluxForm_sub_fluxForm_mem_exactForms`). Hence for every closed two-form
+$`\sigma` the flux of $`\varphi_t` is that of the translation loop along $`v`
+({forward}`TauCeti.Diffeotopy.exists_flux_torusTranslationDiffeotopy_eq_flux`).
 
-On the two-torus with the area form `A dt_0 ∧ dt_1` the two directions together compute the flux
-group, the set of fluxes of the loops preserving the area form at every time:
+On the two-torus with the area form $`A dt_0 \land dt_1` the two directions together compute the
+flux group, the set of fluxes of the loops preserving the area form at every time:
 
-`Γ = {A (m p_1 [dt_0] + n p_0 [dt_1]) | m, n ∈ ℤ}`
+$`\Gamma = \{A (m p_1 [dt_0] + n p_0 [dt_1]) \mid m, n \in \mathbb{Z}\}`
 
-(`TauCeti.mem_fluxGroup_smul_torusVolumeForm_iff`). For unit periods this is
-`A (ℤ [dx] + ℤ [dy])`, the area `A` times the integer combinations of the classes `[dx]` and `[dy]`
-dual to the two coordinate circles. The computation uses only the loops themselves, not the
-topology of the group of area-preserving diffeomorphisms.
+({forward}`TauCeti.mem_fluxGroup_smul_torusVolumeForm_iff`). For unit periods this is
+$`A (\mathbb{Z} [dx] + \mathbb{Z} [dy])`, the area $`A` times the integer combinations of the
+classes $`[dx]` and $`[dy]` dual to the two coordinate circles. The computation uses only the loops
+themselves, not the topology of the group of area-preserving diffeomorphisms.
 
-In intrinsic terms, the classes `[dt_i / p_i]` span the lattice `H¹(T²; ℤ)` of integral classes,
-those with integer periods on `H₁(T²; ℤ)`
-(`TauCeti.deRhamCohomology.integralLattice_torus_eq_span`).
-So the flux group is the total area times the integral lattice,
+In intrinsic terms, the classes $`[dt_i / p_i]` span the lattice $`H^1(T^2; \mathbb{Z})` of integral
+classes, those with integer periods on $`H_1(T^2; \mathbb{Z})`
+({name}`TauCeti.deRhamCohomology.integralLattice_torus_eq_span`). So the flux group is the total
+area times the integral lattice,
 
-`Γ = A p_0 p_1 • H¹(T²; ℤ)`
+$`\Gamma = A p_0 p_1 \cdot H^1(T^2; \mathbb{Z})`
 
-(`TauCeti.fluxGroup_smul_torusVolumeForm`), which is `A • H¹(T²; ℤ)` for unit periods. Equivalently,
-a class is a flux exactly when its periods around the coordinate circles are integer multiples of
-the total area `A p_0 p_1` (`TauCeti.mem_fluxGroup_smul_torusVolumeForm_iff_torusPeriodEquiv`). The
-flux group scales with the area: when the first period is `1`, the class `[dt_1]` is not in the
-flux group of the form `2 dt_0 ∧ dt_1`, since its period `p_1` around the second circle is not an
-integer multiple of the total area `2 p_1`
-(`TauCeti.mk_torusTimeClosedForm_one_notMem_fluxGroup_two_smul_torusVolumeForm`).
+({forward}`TauCeti.fluxGroup_smul_torusVolumeForm`), which is $`A \cdot H^1(T^2; \mathbb{Z})` for
+unit periods. Equivalently, a class is a flux exactly when its periods around the coordinate circles
+are integer multiples of the total area $`A p_0 p_1`
+({forward}`TauCeti.mem_fluxGroup_smul_torusVolumeForm_iff_torusPeriodEquiv`). The flux group scales
+with the area: when the first period is $`1`, the class $`[dt_1]` is not in the flux group of the
+form $`2 dt_0 \land dt_1`, since its period $`p_1` around the second circle is not an integer
+multiple of the total area $`2 p_1`
+({forward}`TauCeti.mk_torusTimeClosedForm_one_notMem_fluxGroup_two_smul_torusVolumeForm`).
 
-**Rescaling and angular coordinates.** The diagonal rescaling `[t_i] ↦ [t_i (p i)⁻¹ q i]` of the
-periods, a diffeomorphism from the torus of periods `p` to that of periods `q`, pulls
-`A dt_0 ∧ ⋯ ∧ dt_(n-1)` back to `A ∏ i, (p i)⁻¹ q i` times the volume form of periods `p`
-(`TauCeti.mpullback_piCongrRight_smul_torusVolumeForm`), and the pullback of de Rham classes along
-a diffeomorphism carries flux groups onto flux groups (`TauCeti.fluxGroup_mpullback`). The angular
-coordinates `θ_i = 2π t_i` of the unit two-torus are the case `p = 1`, `q = 2π`: they turn
-`A dt_0 ∧ dt_1` into `(A / 4π²) dθ_0 ∧ dθ_1` on the torus of periods `2π`
-(`TauCeti.mpullback_piCongrRight_div_smul_torusVolumeForm_two_pi`). In these coordinates the
-total area is still `A`, so the flux group of `(A / 4π²) dθ_0 ∧ dθ_1` is `A • H¹(T²; ℤ)`
-(`TauCeti.fluxGroup_div_smul_torusVolumeForm_two_pi`), and the angular coordinates carry it onto the
-flux group `A • H¹(T²; ℤ)` of `A dt_0 ∧ dt_1` on the unit torus
-(`TauCeti.fluxGroup_smul_torusVolumeForm_one_eq_map_two_pi`).
+*Rescaling and angular coordinates.* The diagonal rescaling $`[t_i] \mapsto [t_i \, p(i)^{-1} q(i)]`
+of the periods, a diffeomorphism from the torus of periods $`p` to that of periods $`q`, pulls
+$`A dt_0 \land \cdots \land dt_{n-1}` back to $`A \prod_i p(i)^{-1} q(i)` times the volume form of
+periods $`p` ({forward}`TauCeti.mpullback_piCongrRight_smul_torusVolumeForm`), and the pullback of
+de Rham classes along a diffeomorphism carries flux groups onto flux groups
+({name}`TauCeti.fluxGroup_mpullback`). The angular coordinates $`\theta_i = 2\pi t_i` of the unit
+two-torus are the case $`p = 1`, $`q = 2\pi`: they turn $`A dt_0 \land dt_1` into
+$`(A / 4\pi^2)\, d\theta_0 \land d\theta_1` on the torus of periods $`2\pi`
+({forward}`TauCeti.mpullback_piCongrRight_div_smul_torusVolumeForm_two_pi`). In these coordinates
+the total area is still $`A`, so the flux group of $`(A / 4\pi^2)\, d\theta_0 \land d\theta_1` is
+$`A \cdot H^1(T^2; \mathbb{Z})` ({forward}`TauCeti.fluxGroup_div_smul_torusVolumeForm_two_pi`), and
+the angular coordinates carry it onto the flux group $`A \cdot H^1(T^2; \mathbb{Z})` of
+$`A dt_0 \land dt_1` on the unit torus
+({forward}`TauCeti.fluxGroup_smul_torusVolumeForm_one_eq_map_two_pi`).
 
-**Shears.** Let `v` be a real vector with `v i = 0` and `g` a smooth function on the `i`-th circle,
-and let `φ_t (x) = x + [t g(x i) v]` be the shear diffeotopy (`TauCeti.torusShearDiffeotopy`).
-Its velocity is `g(x i) v` and its spatial derivative only adds multiples of `v`, so for a two-form
-`σ` with constant coefficients `β` its flux form is `g(x i) β(v, ·)`
-(`TauCeti.fluxForm_torusShearDiffeotopy_apply`). Suppose `β(v, ·) = c dt_i`. Then every `φ_t`
-preserves `σ`, its flux form is `c g(x i) dt_i`, and since a one-form `g dt` on a circle is
-cohomologous to `(⨍ g) dt` (`AddCircle.funSMulₗ_timeForm_sub_smul_timeForm_mem_exactForms`) the
+*Shears.* Let $`v` be a real vector with $`v(i) = 0` and $`g` a smooth function on the $`i`-th
+circle, and let $`\varphi_t (x) = x + [t g(x i) v]` be the shear diffeotopy
+({name}`TauCeti.torusShearDiffeotopy`). Its velocity is $`g(x(i))\, v` and its spatial derivative
+only adds multiples of $`v`, so for a two-form $`\sigma` with constant coefficients $`\beta` its
+flux form is $`g(x i) \beta(v, \cdot)` ({forward}`TauCeti.fluxForm_torusShearDiffeotopy_apply`).
+Suppose $`\beta(v, \cdot) = c dt_i`. Then every $`\varphi_t` preserves $`\sigma`, its flux form is
+$`c g(x i) dt_i`, and since a one-form $`g\, dt` on a circle is cohomologous to
+$`(\mathop{⨍} g)\, dt` ({name}`AddCircle.funSMulₗ_timeForm_sub_smul_timeForm_mem_exactForms`) the
 flux is
 
-`Flux(φ) = c (⨍ g) [dt_i]`,  `⨍ g = (p i)⁻¹ ∫₀^{p i} g`
+$`\operatorname{Flux}(\varphi) = c (\mathop{⨍} g) [dt_i]`,
+$`\mathop{⨍} g = p(i)^{-1} \int_0^{p(i)} g`
 
-(`TauCeti.flux_torusShearDiffeotopy`). When `c = 0` or `∫ g = 0`, the function `c G(x i)`, for a
-primitive `G` of `g - ⨍ g` on the circle, is a Hamiltonian of the shear, read along the motion,
-since the shear does not move the `i`-th coordinate. As `[dt_i] ≠ 0`, the shear is a Hamiltonian
-isotopy exactly when `c = 0` or `∫ g = 0` (`TauCeti.isHamiltonian_torusShearDiffeotopy_iff`). On the
-two-torus with the area form `A dt_0 ∧ dt_1`, `A ≠ 0`, the shear `(x, y) ↦ (x, y + [t g(x)])` has
-`c = -A`, so it is Hamiltonian exactly when `∫ g = 0`
-(`TauCeti.isHamiltonian_torusShearDiffeotopy_smul_torusVolumeForm_iff`).
+({forward}`TauCeti.flux_torusShearDiffeotopy`). When $`c = 0` or $`\int g = 0`, the function
+$`c\, G(x(i))`, for a primitive $`G` of $`g - \mathop{⨍} g` on the circle, is a Hamiltonian of the
+shear, read along the motion, since the shear does not move the $`i`-th coordinate. As
+$`[dt_i] \ne 0`, the shear is a Hamiltonian isotopy exactly when $`c = 0` or $`\int g = 0`
+({forward}`TauCeti.isHamiltonian_torusShearDiffeotopy_iff`). On the two-torus with the area form
+$`A dt_0 \land dt_1`, $`A \ne 0`, the shear $`(x, y) \mapsto (x, y + [t g(x)])` has $`c = -A`, so it
+is Hamiltonian exactly when $`\int g = 0`
+({forward}`TauCeti.isHamiltonian_torusShearDiffeotopy_smul_torusVolumeForm_iff`).
 
 ## Main results
 
-* `TauCeti.fluxForm_torusTranslationDiffeotopy_apply`: for a constant-coefficient two-form `β`,
-  the flux form of the translation along `v` is `β (v, ·)`.
-* `TauCeti.timeSlice_torusTranslationDiffeotopy_mem_diffeomorphStabilizer`,
-  `TauCeti.final_torusTranslationDiffeotopy_mem_diffeomorphStabilizer`: translations preserve
-  constant-coefficient two-forms.
-* `TauCeti.fluxForm_torusTranslationDiffeotopy_smul_torusVolumeForm`,
-  `TauCeti.flux_torusTranslationDiffeotopy_smul_torusVolumeForm`: the flux form and the flux of a
-  translation of the two-torus for the area form `A dt_0 ∧ dt_1`.
-* `TauCeti.flux_torusTranslationDiffeotopy_smul_torusVolumeForm_eq_zero_iff`: this flux vanishes
-  exactly when `A = 0` or `v = 0`.
-* `TauCeti.not_homotopic_torusTranslationDiffeotopy_of_isHamiltonian`: for `A ≠ 0` and `v ≠ 0`
-  the translation is not homotopic relative to both time ends to a Hamiltonian diffeotopy.
-* `TauCeti.pathIntegral_fluxForm_torusTranslationDiffeotopy_smul_torusVolumeForm_update`: its
-  periods along the coordinate circles.
-* `TauCeti.exists_final_eq_refl_and_flux_smul_torusVolumeForm_eq`: every class
-  `A (m p_1 [dt_0] + n p_0 [dt_1])` with `m n : ℤ` is the flux of a loop of area-preserving
-  diffeomorphisms based at the identity.
-* `TauCeti.Diffeotopy.exists_fluxForm_torusTranslationDiffeotopy_sub_mem_exactForms`,
-  `TauCeti.Diffeotopy.exists_flux_torusTranslationDiffeotopy_eq_flux`: every loop of `Tⁿ` has,
-  for every closed two-form, the flux of the translation loop along a lattice vector.
-* `TauCeti.mem_fluxGroup_smul_torusVolumeForm_iff`: the flux group of `A dt_0 ∧ dt_1` consists of
-  the classes `A (m p_1 [dt_0] + n p_0 [dt_1])` with `m n : ℤ`.
-* `TauCeti.fluxGroup_smul_torusVolumeForm`: the flux group of `A dt_0 ∧ dt_1` is the total area
-  `A p_0 p_1` times the integral lattice of `H¹_dR(T²)`.
-* `TauCeti.mem_fluxGroup_smul_torusVolumeForm_iff_torusPeriodEquiv`: a class is in the flux group
-  exactly when its periods around the coordinate circles are integer multiples of `A p_0 p_1`.
-* `TauCeti.mk_torusTimeClosedForm_one_notMem_fluxGroup_two_smul_torusVolumeForm`: for the form
-  `2 dt_0 ∧ dt_1` with `p_0 = 1`, the class `[dt_1]` is not in the flux group.
-* `TauCeti.mpullback_piCongrRight_smul_torusVolumeForm`: the rescaling of the periods pulls
-  `A dt_0 ∧ ⋯ ∧ dt_(n-1)` back to `A ∏ i, (p i)⁻¹ q i` times the volume form.
-* `TauCeti.mpullback_piCongrRight_div_smul_torusVolumeForm_two_pi`: in the angular coordinates
-  `θ_i = 2π t_i`, the form `A dt_0 ∧ dt_1` is `(A / 4π²) dθ_0 ∧ dθ_1`.
-* `TauCeti.fluxGroup_div_smul_torusVolumeForm_two_pi`: the flux group of
-  `(A / 4π²) dθ_0 ∧ dθ_1` is `A • H¹(T²; ℤ)`.
-* `TauCeti.fluxGroup_smul_torusVolumeForm_one_eq_map_two_pi`: the angular coordinates carry this
-  flux group onto that of `A dt_0 ∧ dt_1` on the unit torus.
-* `TauCeti.fluxForm_torusShearDiffeotopy_apply`,
-  `TauCeti.timeSlice_torusShearDiffeotopy_mem_diffeomorphStabilizer`,
-  `TauCeti.final_torusShearDiffeotopy_mem_diffeomorphStabilizer`: the flux form of a shear, and
-  the shears preserving a constant-coefficient two-form.
-* `TauCeti.flux_torusShearDiffeotopy`: the flux of a shear is `c (⨍ g) [dt_i]`.
-* `TauCeti.isHamiltonian_torusShearDiffeotopy_iff`,
-  `TauCeti.isHamiltonian_torusShearDiffeotopy_smul_torusVolumeForm_iff`: a shear is a Hamiltonian
-  isotopy exactly when `c = 0` or `∫ g = 0`.
+* {forward}`TauCeti.fluxForm_torusTranslationDiffeotopy_apply`: for a constant-coefficient two-form
+  $`\beta`, the flux form of the translation along $`v` is $`\beta (v, \cdot)`.
+* {forward}`TauCeti.timeSlice_torusTranslationDiffeotopy_mem_diffeomorphStabilizer`,
+  {forward}`TauCeti.final_torusTranslationDiffeotopy_mem_diffeomorphStabilizer`: translations
+  preserve constant-coefficient two-forms.
+* {forward}`TauCeti.fluxForm_torusTranslationDiffeotopy_smul_torusVolumeForm`,
+  {forward}`TauCeti.flux_torusTranslationDiffeotopy_smul_torusVolumeForm`: the flux form and the
+  flux of a translation of the two-torus for the area form $`A dt_0 \land dt_1`.
+* {forward}`TauCeti.flux_torusTranslationDiffeotopy_smul_torusVolumeForm_eq_zero_iff`: this flux
+  vanishes exactly when $`A = 0` or $`v = 0`.
+* {forward}`TauCeti.not_homotopic_torusTranslationDiffeotopy_of_isHamiltonian`: for $`A \ne 0` and
+  $`v \ne 0` the translation is not homotopic relative to both time ends to a Hamiltonian
+  diffeotopy.
+* {forward}`TauCeti.pathIntegral_fluxForm_torusTranslationDiffeotopy_smul_torusVolumeForm_update`:
+  its periods along the coordinate circles.
+* {forward}`TauCeti.exists_final_eq_refl_and_flux_smul_torusVolumeForm_eq`: every class
+  $`A (m p_1 [dt_0] + n p_0 [dt_1])` with $`m n : \mathbb{Z}` is the flux of a loop of
+  area-preserving diffeomorphisms based at the identity.
+* {forward}`TauCeti.Diffeotopy.exists_fluxForm_torusTranslationDiffeotopy_sub_mem_exactForms`,
+  {forward}`TauCeti.Diffeotopy.exists_flux_torusTranslationDiffeotopy_eq_flux`: every loop of $`T^n`
+  has, for every closed two-form, the flux of the translation loop along a lattice vector.
+* {forward}`TauCeti.mem_fluxGroup_smul_torusVolumeForm_iff`: the flux group of $`A dt_0 \land dt_1`
+  consists of the classes $`A (m p_1 [dt_0] + n p_0 [dt_1])` with $`m n : \mathbb{Z}`.
+* {forward}`TauCeti.fluxGroup_smul_torusVolumeForm`: the flux group of $`A dt_0 \land dt_1` is the
+  total area $`A p_0 p_1` times the integral lattice of $`H^1_{dR}(T^2)`.
+* {forward}`TauCeti.mem_fluxGroup_smul_torusVolumeForm_iff_torusPeriodEquiv`: a class is in the flux
+  group exactly when its periods around the coordinate circles are integer multiples of
+  $`A p_0 p_1`.
+* {forward}`TauCeti.mk_torusTimeClosedForm_one_notMem_fluxGroup_two_smul_torusVolumeForm`: for the
+  form $`2 dt_0 \land dt_1` with $`p_0 = 1`, the class $`[dt_1]` is not in the flux group.
+* {forward}`TauCeti.mpullback_piCongrRight_smul_torusVolumeForm`: the rescaling of the periods pulls
+  $`A dt_0 \land \cdots \land dt_{n-1}` back to $`A \prod_i p(i)^{-1} q(i)` times the volume form.
+* {forward}`TauCeti.mpullback_piCongrRight_div_smul_torusVolumeForm_two_pi`: in the angular
+  coordinates $`\theta_i = 2\pi t_i`, the form $`A dt_0 \land dt_1` is
+  $`(A / 4\pi^2)\, d\theta_0 \land d\theta_1`.
+* {forward}`TauCeti.fluxGroup_div_smul_torusVolumeForm_two_pi`: the flux group of
+  $`(A / 4\pi^2)\, d\theta_0 \land d\theta_1` is $`A \cdot H^1(T^2; \mathbb{Z})`.
+* {forward}`TauCeti.fluxGroup_smul_torusVolumeForm_one_eq_map_two_pi`: the angular coordinates carry
+  this flux group onto that of $`A dt_0 \land dt_1` on the unit torus.
+* {forward}`TauCeti.fluxForm_torusShearDiffeotopy_apply`,
+  {forward}`TauCeti.timeSlice_torusShearDiffeotopy_mem_diffeomorphStabilizer`,
+  {forward}`TauCeti.final_torusShearDiffeotopy_mem_diffeomorphStabilizer`: the flux form of a shear,
+  and the shears preserving a constant-coefficient two-form.
+* {forward}`TauCeti.flux_torusShearDiffeotopy`: the flux of a shear is $`c (\mathop{⨍} g) [dt_i]`.
+* {forward}`TauCeti.isHamiltonian_torusShearDiffeotopy_iff`,
+  {forward}`TauCeti.isHamiltonian_torusShearDiffeotopy_smul_torusVolumeForm_iff`: a shear is a
+  Hamiltonian isotopy exactly when $`c = 0` or $`\int g = 0`.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 10.2 (the flux homomorphism, and the flux of the translations of
   the torus).
 * Augustin Banyaga, *Sur la structure du groupe des difféomorphismes qui préservent une forme
@@ -194,9 +209,9 @@ section Constant
 variable {σ : SmoothForm (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (∀ i, AddCircle (p i)) ℝ 2}
   {β : (ι → ℝ) [⋀^Fin 2]→L[ℝ] ℝ}
 
-/-- **The flux form of a translation.** For a two-form `σ` on the torus with constant coefficients
-`β`, the flux form of the translation diffeotopy along `v` is the constant one-form `β (v, ·)`, the
-contraction of `β` with `v`. -/
+/-- *The flux form of a translation.* For a two-form {lean}`σ` on the torus with constant
+coefficients {lean}`β`, the flux form of the translation diffeotopy along {lean}`v` is the constant
+one-form $`\beta (v, \cdot)`, the contraction of {lean}`β` with {lean}`v`. -/
 theorem fluxForm_torusTranslationDiffeotopy_apply
     (hσ : ∀ x, (σ.val x : (ι → ℝ) [⋀^Fin 2]→L[ℝ] ℝ) = β) (x : ∀ i, AddCircle (p i)) :
     ((torusTranslationDiffeotopy p v).fluxForm σ).val x = β.curryLeft v := by
@@ -237,9 +252,9 @@ end Constant
 
 section Loop
 
-/-- The displacement `(t, x) ↦ φ_t x - x` of a loop of the torus lifts to smooth real coordinates
-`D i` vanishing at time zero, whose values at time one form a lattice vector `v` independent of the
-point. -/
+/-- The displacement $`(t, x) \mapsto \varphi_t x - x` of a loop of the torus lifts to smooth real
+coordinates $`D(i)` vanishing at time zero, whose values at time one form a lattice vector $`v`
+independent of the point. -/
 private theorem Diffeotopy.exists_torus_displacement_lift
     (Φ : Diffeotopy (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) ∞ (∀ i, AddCircle (p i)))
     (hΦ : Φ.final = 1) :
@@ -264,10 +279,11 @@ private theorem Diffeotopy.exists_torus_displacement_lift
   · rw [← hDg, add_sub_cancel]
   · rw [AddSubgroup.mem_zmultiples_iff, ← AddCircle.coe_eq_zero_iff, ← hDg, hfin, sub_self]
 
-/-- **Loops of the torus have the flux form of a translation loop.** For every diffeotopy `φ_t` of
-the torus `Tⁿ` with `φ_1 = id` there is a vector `v` of the period lattice such that, for every
-closed two-form `σ`, the flux forms of `φ_t` and of the translation loop along `v` differ by an
-exact form. The intermediate maps of `φ_t` need not preserve `σ`. -/
+/-- *Loops of the torus have the flux form of a translation loop.* For every diffeotopy $`\varphi_t`
+of the torus $`T^n` with $`\varphi_1 = id` there is a vector $`v` of the period lattice such that,
+for every closed two-form $`\sigma`, the flux forms of $`\varphi_t` and of the translation loop
+along $`v` differ by an exact form. The intermediate maps of $`\varphi_t` need not preserve
+$`\sigma`. -/
 theorem Diffeotopy.exists_fluxForm_torusTranslationDiffeotopy_sub_mem_exactForms
     (Φ : Diffeotopy (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) ∞ (∀ i, AddCircle (p i)))
     (hΦ : Φ.final = 1) :
@@ -305,9 +321,10 @@ theorem Diffeotopy.exists_fluxForm_torusTranslationDiffeotopy_sub_mem_exactForms
     push_cast
     ring
 
-/-- **Loops of the torus have the flux of a translation loop.** For every diffeotopy `φ_t` of the
-torus `Tⁿ` with `φ_1 = id` there is a vector `v` of the period lattice such that, for every closed
-two-form `σ`, the translation loop along `v` has the same flux as `φ_t`. -/
+/-- *Loops of the torus have the flux of a translation loop.* For every diffeotopy $`\varphi_t` of
+the torus $`T^n` with $`\varphi_1 = id` there is a vector $`v` of the period lattice such that, for
+every closed two-form $`\sigma`, the translation loop along $`v` has the same flux as $`\varphi_t`.
+-/
 theorem Diffeotopy.exists_flux_torusTranslationDiffeotopy_eq_flux
     (Φ : Diffeotopy (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) ∞ (∀ i, AddCircle (p i)))
     (hΦ : Φ.final = 1) :
@@ -331,8 +348,9 @@ section Shear
 variable {v} {i : ι} (hv : v i = 0) (g : C^∞⟮𝓘(ℝ), AddCircle (p i); ℝ⟯)
   {β : (ι → ℝ) [⋀^Fin 2]→L[ℝ] ℝ}
 
-/-- The integrand of the flux form of a shear: `σ` at the moving point, on the velocity
-`g(x i) v` and the image `w + (t g'(x i) w i) v` of a spatial vector `w`, is `g(x i) β(v, w)`. -/
+/-- The integrand of the flux form of a shear: {lean}`σ` at the moving point, on the velocity
+$`g(x(i))\, v` and the image $`w + (t\, g'(x(i))\, w(i))\, v` of a spatial vector {lean}`w`, is
+$`g(x i) \beta(v, w)`. -/
 private theorem apply_mfderiv_cylinderMap_torusShearDiffeotopy
     {σ : SmoothForm (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (∀ k, AddCircle (p k)) ℝ 2}
     (hσ : ∀ x, (σ.val x : (ι → ℝ) [⋀^Fin 2]→L[ℝ] ℝ) = β) (x : ∀ k, AddCircle (p k))
@@ -354,8 +372,9 @@ private theorem apply_mfderiv_cylinderMap_torusShearDiffeotopy
       β.apply_vecCons_add_smul_add_smul v 0 w a b
   exact h _ _
 
-/-- **The flux form of a shear.** For a two-form `σ` on the torus with constant coefficients `β`,
-the shear diffeotopy `x ↦ x + [t g(x i) v]` has flux form `g(x i) β(v, ·)`. -/
+/-- *The flux form of a shear.* For a two-form {lean}`σ` on the torus with constant coefficients
+{lean}`β`, the shear diffeotopy $`x \mapsto x + [t g(x i) v]` has flux form
+$`g(x i) \beta(v, \cdot)`. -/
 theorem fluxForm_torusShearDiffeotopy_apply
     {σ : SmoothForm (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (∀ k, AddCircle (p k)) ℝ 2}
     (hσ : ∀ x, (σ.val x : (ι → ℝ) [⋀^Fin 2]→L[ℝ] ℝ) = β) (x : ∀ k, AddCircle (p k)) :
@@ -374,9 +393,9 @@ theorem fluxForm_torusShearDiffeotopy_apply
     simp
   · rw [intervalIntegral.integral_const, sub_zero, one_smul]
 
-/-- **Shears preserve the two-forms they slide along.** Let `σ` be a two-form on the torus with
-constant coefficients `β` such that `β(v, ·) = c dt_i` for a constant `c`. Then every map of the
-shear diffeotopy `x ↦ x + [t g(x i) v]` preserves `σ`. -/
+/-- *Shears preserve the two-forms they slide along.* Let {lean}`σ` be a two-form on the torus with
+constant coefficients {lean}`β` such that $`\beta(v, \cdot) = c dt_i` for a constant {lean}`c`. Then
+every map of the shear diffeotopy $`x \mapsto x + [t g(x i) v]` preserves {lean}`σ`. -/
 theorem timeSlice_torusShearDiffeotopy_mem_diffeomorphStabilizer
     {σ : SmoothForm (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (∀ k, AddCircle (p k)) ℝ 2}
     (hσ : ∀ x, (σ.val x : (ι → ℝ) [⋀^Fin 2]→L[ℝ] ℝ) = β) {c : ℝ}
@@ -410,8 +429,8 @@ theorem timeSlice_torusShearDiffeotopy_mem_diffeomorphStabilizer
   linear_combination (t : ℝ) * L (u' i) * h₁ - (t : ℝ) * L (u' i) * h₂ +
     (t : ℝ) * L (u i) * h₃ + (t : ℝ) * c * h₄
 
-/-- The final diffeomorphism `x ↦ x + [g(x i) v]` of a shear diffeotopy preserves every two-form
-with constant coefficients `β` such that `β(v, ·) = c dt_i`. -/
+/-- The final diffeomorphism $`x \mapsto x + [g(x i) v]` of a shear diffeotopy preserves every
+two-form with constant coefficients {lean}`β` such that $`\beta(v, \cdot) = c dt_i`. -/
 theorem final_torusShearDiffeotopy_mem_diffeomorphStabilizer
     {σ : SmoothForm (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (∀ k, AddCircle (p k)) ℝ 2}
     (hσ : ∀ x, (σ.val x : (ι → ℝ) [⋀^Fin 2]→L[ℝ] ℝ) = β) {c : ℝ}
@@ -425,8 +444,8 @@ variable {σ : closedForms (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (∀ k
   (hβ : ∀ w, β ![v, w] = c * w i)
 include hσ hβ
 
-/-- The flux form of a shear is `c g(x i) dt_i`, the pullback of `c g dt` along the `i`-th
-coordinate projection. -/
+/-- The flux form of a shear is $`c g(x i) dt_i`, the pullback of $`c\, g\, dt` along the
+{lean}`i`-th coordinate projection. -/
 private theorem fluxForm_torusShearDiffeotopy_eq_smul_mpullback :
     (torusShearDiffeotopy p v hv g).fluxForm σ.val =
       c • SmoothForm.mpullback (fun x : ∀ k, AddCircle (p k) ↦ x i) contMDiff_apply
@@ -441,8 +460,8 @@ private theorem fluxForm_torusShearDiffeotopy_eq_smul_mpullback :
   -- `c (g(x i) (w 0) i)`, by the definitions of `curryLeft`, `proj` and scalar multiplication.
   exact (congrArg (g (x i) * ·) (hβ (w 0))).trans (mul_left_comm _ _ _)
 
-/-- A shear has the Hamiltonian `(x, t) ↦ c G(x i)`, read along the motion, for a primitive `G` of
-`(g - m) dt` on the `i`-th circle with `c m = 0`. -/
+/-- A shear has the Hamiltonian $`(x, t) \mapsto c G(x i)`, read along the motion, for a primitive
+{lean}`G` of $`(g - m)\, dt` on the {lean}`i`-th circle with {lean}`c * m = 0`. -/
 private theorem hasHamiltonian_torusShearDiffeotopy {G : AddCircle (p i) → ℝ}
     (hG : ContMDiff 𝓘(ℝ) 𝓘(ℝ, ℝ) ∞ G) {m : ℝ}
     (hdG : mextDeriv (RoughForm.ofFunction 𝓘(ℝ) G) =
@@ -480,9 +499,10 @@ private theorem hasHamiltonian_torusShearDiffeotopy {G : AddCircle (p i) → ℝ
   exact (show ∀ a b r : ℝ, c * b = 0 → a * (c * r) = c * (r * (a - b)) by
     intro a b r h; linear_combination r * h) (g (x i)) m (w i) hcm
 
-/-- **The flux of a shear.** Let `σ` be a closed two-form on the torus with constant coefficients
-`β` such that `β(v, ·) = c dt_i`. The shear diffeotopy `x ↦ x + [t g(x i) v]` has flux
-`c (⨍ g) [dt_i]` in `H¹_dR(Tⁿ)`, where `⨍ g = (p i)⁻¹ ∫₀^{p i} g` is the mean of `g`. -/
+/-- *The flux of a shear.* Let {lean}`σ` be a closed two-form on the torus with constant
+coefficients {lean}`β` such that $`\beta(v, \cdot) = c dt_i`. The shear diffeotopy
+$`x \mapsto x + [t g(x i) v]` has flux $`c (\mathop{⨍} g) [dt_i]` in $`H^1_{dR}(T^n)`, where
+$`\mathop{⨍} g = p(i)^{-1} \int_0^{p(i)} g` is the mean of {lean}`g`. -/
 theorem flux_torusShearDiffeotopy
     (h : (torusShearDiffeotopy p v hv g).final ∈ SmoothForm.diffeomorphStabilizer σ.val) :
     (torusShearDiffeotopy p v hv g).flux σ h =
@@ -505,9 +525,10 @@ theorem flux_torusShearDiffeotopy
     closedForms.coe_mpullback, fluxForm_torusShearDiffeotopy_eq_smul_mpullback p hv g hσ hβ,
     map_sub, map_smul, torusTimeForm_def, smul_sub]
 
-/-- **Hamiltonian shears.** Let `σ` be a closed two-form on the torus with constant coefficients
-`β` such that `β(v, ·) = c dt_i`. The shear diffeotopy `x ↦ x + [t g(x i) v]` is a Hamiltonian
-isotopy of `σ` exactly when `c = 0` or `g` has integral zero over a period. -/
+/-- *Hamiltonian shears.* Let {lean}`σ` be a closed two-form on the torus with constant coefficients
+{lean}`β` such that $`\beta(v, \cdot) = c dt_i`. The shear diffeotopy $`x \mapsto x + [t g(x i) v]`
+is a Hamiltonian isotopy of {lean}`σ` exactly when $`c = 0` or {lean}`g` has integral zero over a
+period. -/
 theorem isHamiltonian_torusShearDiffeotopy_iff :
     (torusShearDiffeotopy p v hv g).IsHamiltonian σ.val ↔
       c = 0 ∨ ∫ s in (0)..(p i), g s = 0 := by
@@ -536,8 +557,8 @@ section Area
 
 variable (p : Fin 2 → ℝ) [∀ i, Fact (0 < p i)] (v : Fin 2 → ℝ) (A : ℝ)
 
-/-- **The flux form of a translation of the two-torus.** For the area form `A dt_0 ∧ dt_1`, the
-translation diffeotopy along `v` has the constant flux form `A (v 0 dt_1 - v 1 dt_0)`. -/
+/-- *The flux form of a translation of the two-torus.* For the area form $`A dt_0 \land dt_1`, the
+translation diffeotopy along {lean}`v` has the constant flux form $`A (v 0 dt_1 - v 1 dt_0)`. -/
 theorem fluxForm_torusTranslationDiffeotopy_smul_torusVolumeForm :
     (torusTranslationDiffeotopy p v).fluxForm (A • torusVolumeForm p) =
       A • (v 0 • torusTimeForm p 1 - v 1 • torusTimeForm p 0) := by
@@ -556,7 +577,7 @@ theorem fluxForm_torusTranslationDiffeotopy_smul_torusVolumeForm :
   simp only [Matrix.det_fin_two, Matrix.of_apply, Matrix.cons_val, smul_eq_mul]
   ring
 
-/-- The flux form `A (v 0 dt_1 - v 1 dt_0)` as a constant-coefficient combination of the coordinate
+/-- The flux form $`A (v 0 dt_1 - v 1 dt_0)` as a constant-coefficient combination of the coordinate
 time forms. -/
 private theorem smul_sub_eq_sum_smul_torusTimeForm :
     A • (v 0 • torusTimeForm p 1 - v 1 • torusTimeForm p 0) =
@@ -564,10 +585,11 @@ private theorem smul_sub_eq_sum_smul_torusTimeForm :
   rw [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_zero]
   module
 
-/-- **The periods of the flux form along the coordinate circles.** Along the `i`-th coordinate
-circle through `x`, traversed from `[a]` to `[b]`, the flux form of the translation diffeotopy
-along `v` for the area form `A dt_0 ∧ dt_1` integrates to `-A v 1 (b - a)` for `i = 0` and to
-`A v 0 (b - a)` for `i = 1`. Over one circuit, `b - a = p i`. -/
+/-- *The periods of the flux form along the coordinate circles.* Along the {lean}`i`-th coordinate
+circle through {lean}`x`, traversed from $`[a]` to $`[b]`, the flux form of the translation
+diffeotopy along {lean}`v` for the area form $`A dt_0 \land dt_1` integrates to
+{lean}`-A * v 1 * (b - a)` for $`i = 0` and to {lean}`A * v 0 * (b - a)` for $`i = 1`. Over one
+circuit, {lean}`b - a = p i`. -/
 theorem pathIntegral_fluxForm_torusTranslationDiffeotopy_smul_torusVolumeForm_update
     (x : ∀ i, AddCircle (p i)) (i : Fin 2) (a b : ℝ) :
     pathIntegral ((torusTranslationDiffeotopy p v).fluxForm (A • torusVolumeForm p)).val
@@ -576,8 +598,9 @@ theorem pathIntegral_fluxForm_torusTranslationDiffeotopy_smul_torusVolumeForm_up
   rw [fluxForm_torusTranslationDiffeotopy_smul_torusVolumeForm,
     smul_sub_eq_sum_smul_torusTimeForm, pathIntegral_sum_smul_torusTimeForm_update]
 
-/-- **The flux of a translation of the two-torus.** For the area form `A dt_0 ∧ dt_1`, the
-translation diffeotopy along `v` has flux `A (v 0 [dt_1] - v 1 [dt_0])` in `H¹_dR(T²)`. -/
+/-- *The flux of a translation of the two-torus.* For the area form $`A dt_0 \land dt_1`, the
+translation diffeotopy along {lean}`v` has flux $`A (v 0 [dt_1] - v 1 [dt_0])` in $`H^1_{dR}(T^2)`.
+-/
 theorem flux_torusTranslationDiffeotopy_smul_torusVolumeForm
     (h : (torusTranslationDiffeotopy p v).final ∈
       SmoothForm.diffeomorphStabilizer (A • torusVolumeForm p)) :
@@ -593,8 +616,8 @@ theorem flux_torusTranslationDiffeotopy_smul_torusVolumeForm
   simp only [Submodule.coe_smul, Submodule.coe_sub, coe_torusTimeClosedForm]
   exact fluxForm_torusTranslationDiffeotopy_smul_torusVolumeForm p v A
 
-/-- **Translations have nonzero flux.** For a nonzero area form `A dt_0 ∧ dt_1`, the translation
-diffeotopy along `v` has zero flux only when `v = 0`: the classes `[dt_0]` and `[dt_1]` are
+/-- *Translations have nonzero flux.* For a nonzero area form $`A dt_0 \land dt_1`, the translation
+diffeotopy along {lean}`v` has zero flux only when $`v = 0`: the classes $`[dt_0]` and $`[dt_1]` are
 linearly independent. -/
 theorem flux_torusTranslationDiffeotopy_smul_torusVolumeForm_eq_zero_iff
     (h : (torusTranslationDiffeotopy p v).final ∈
@@ -617,12 +640,12 @@ theorem flux_torusTranslationDiffeotopy_smul_torusVolumeForm_eq_zero_iff
     · exact h₀.resolve_left hA
   · rintro (rfl | rfl) <;> ext i <;> fin_cases i <;> simp
 
-/-- **Translations of the two-torus are not homotopic to Hamiltonian isotopies.** For a nonzero
-area form `A dt_0 ∧ dt_1` and `v ≠ 0`, the translation diffeotopy along `v` is not homotopic,
-relative to both time ends, to any Hamiltonian diffeotopy of the area form: its flux is nonzero,
-while homotopic diffeotopies have the same flux and Hamiltonian ones have zero flux. This holds
-also when `v` lies in the period lattice, where the translation diffeotopy is a loop at the
-identity, itself a Hamiltonian diffeomorphism. -/
+/-- *Translations of the two-torus are not homotopic to Hamiltonian isotopies.* For a nonzero area
+form $`A dt_0 \land dt_1` and $`v \ne 0`, the translation diffeotopy along {lean}`v` is not
+homotopic, relative to both time ends, to any Hamiltonian diffeotopy of the area form: its flux is
+nonzero, while homotopic diffeotopies have the same flux and Hamiltonian ones have zero flux. This
+holds also when {lean}`v` lies in the period lattice, where the translation diffeotopy is a loop at
+the identity, itself a Hamiltonian diffeomorphism. -/
 theorem not_homotopic_torusTranslationDiffeotopy_of_isHamiltonian (hA : A ≠ 0) (hv : v ≠ 0)
     {Ψ : Diffeotopy (ModelWithCorners.pi fun _ : Fin 2 ↦ 𝓘(ℝ)) ∞ (∀ i, AddCircle (p i))}
     (hΨ : Ψ.IsHamiltonian (A • torusVolumeForm p)) :
@@ -636,11 +659,12 @@ theorem not_homotopic_torusTranslationDiffeotopy_of_isHamiltonian (hA : A ≠ 0)
   exact ((flux_torusTranslationDiffeotopy_smul_torusVolumeForm_eq_zero_iff p v A hfin).1 h0).elim
     hA hv
 
-/-- **Integral translation loops realize the area lattice as fluxes.** On the two-torus with the
-area form `A dt_0 ∧ dt_1`, for all integers `m` and `n` there is a loop of diffeomorphisms based at
-the identity, all of whose maps preserve the area form, with flux `A (m p_1 [dt_0] + n p_0 [dt_1])`:
-the translation diffeotopy along `(n p_0, -m p_1)`. These classes are the total area `A p_0 p_1`
-times the integer combinations of the classes `[dt_i / p_i]` dual to the coordinate circles. -/
+/-- *Integral translation loops realize the area lattice as fluxes.* On the two-torus with the area
+form $`A dt_0 \land dt_1`, for all integers {lean}`m` and {lean}`n` there is a loop of
+diffeomorphisms based at the identity, all of whose maps preserve the area form, with flux
+$`A (m p_1 [dt_0] + n p_0 [dt_1])`: the translation diffeotopy along $`(n p_0, -m p_1)`. These
+classes are the total area $`A p_0 p_1` times the integer combinations of the classes
+$`[dt_i / p_i]` dual to the coordinate circles. -/
 theorem exists_final_eq_refl_and_flux_smul_torusVolumeForm_eq (m n : ℤ) :
     ∃ (Φ : Diffeotopy (ModelWithCorners.pi fun _ : Fin 2 ↦ 𝓘(ℝ)) ∞ (∀ i, AddCircle (p i)))
       (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer (A • torusVolumeForm p)),
@@ -665,11 +689,11 @@ theorem exists_final_eq_refl_and_flux_smul_torusVolumeForm_eq (m n : ℤ) :
   simp only [v, Matrix.cons_val_zero, Matrix.cons_val_one, neg_smul, sub_neg_eq_add]
   rw [add_comm]
 
-/-- **The flux group of the two-torus.** For the area form `A dt_0 ∧ dt_1` on
-`T² = AddCircle (p 0) × AddCircle (p 1)`, the fluxes of the loops preserving the area form at every
-time are exactly the classes `A (m p_1 [dt_0] + n p_0 [dt_1])` with `m n : ℤ`. These are the total
-area `A p_0 p_1` times the integer combinations of the classes `[dt_i / p_i]`, which integrate to
-`1` around the `i`-th coordinate circle and to `0` around the other. -/
+/-- *The flux group of the two-torus.* For the area form $`A dt_0 \land dt_1` on $`T^2` =
+{lean}`AddCircle (p 0) × AddCircle (p 1)`, the fluxes of the loops preserving the area form at every
+time are exactly the classes $`A (m p_1 [dt_0] + n p_0 [dt_1])` with $`m n : \mathbb{Z}`. These are
+the total area $`A p_0 p_1` times the integer combinations of the classes $`[dt_i / p_i]`, which
+integrate to $`1` around the $`i`-th coordinate circle and to $`0` around the other. -/
 theorem mem_fluxGroup_smul_torusVolumeForm_iff
     {c : deRhamCohomology (ModelWithCorners.pi fun _ : Fin 2 ↦ 𝓘(ℝ)) (∀ i, AddCircle (p i)) 1} :
     c ∈ fluxGroup ⟨A • torusVolumeForm p, mem_closedForms_of_finrank_le _ (by simp) _⟩ ↔
@@ -699,9 +723,10 @@ theorem mem_fluxGroup_smul_torusVolumeForm_iff
       exists_final_eq_refl_and_flux_smul_torusVolumeForm_eq p A m n
     exact ⟨Φ, hslice, hfin, hflux⟩
 
-/-- **Hamiltonian shears of the two-torus.** For a nonzero area form `A dt_0 ∧ dt_1` on the
-two-torus, the shear diffeotopy `(x, y) ↦ (x, y + [t g(x)])` by a smooth function `g` on the first
-circle is a Hamiltonian isotopy exactly when `g` has integral zero over a period. -/
+/-- *Hamiltonian shears of the two-torus.* For a nonzero area form $`A dt_0 \land dt_1` on the
+two-torus, the shear diffeotopy $`(x, y) \mapsto (x, y + [t g(x)])` by a smooth function {lean}`g`
+on the first circle is a Hamiltonian isotopy exactly when {lean}`g` has integral zero over a period.
+-/
 theorem isHamiltonian_torusShearDiffeotopy_smul_torusVolumeForm_iff (hA : A ≠ 0)
     (g : C^∞⟮𝓘(ℝ), AddCircle (p 0); ℝ⟯) :
     (torusShearDiffeotopy p ![0, 1] rfl g).IsHamiltonian (A • torusVolumeForm p) ↔
@@ -716,8 +741,8 @@ theorem isHamiltonian_torusShearDiffeotopy_smul_torusVolumeForm_iff (hA : A ≠ 
     (smul_torusVolumeForm_apply_eq_apply_zero p A) hβ,
     neg_eq_zero, or_iff_right hA]
 
-/-- The flux `A (m p_1 [dt_0] + n p_0 [dt_1])` of a translation loop is the total area `A p_0 p_1`
-times the integral class `m (p_0)⁻¹ [dt_0] + n (p_1)⁻¹ [dt_1]`. -/
+/-- The flux $`A (m p_1 [dt_0] + n p_0 [dt_1])` of a translation loop is the total area $`A p_0 p_1`
+times the integral class $`m (p_0)^{-1} [dt_0] + n (p_1)^{-1} [dt_1]`. -/
 private theorem smul_add_eq_mul_smul_add {V : Type*} [AddCommGroup V] [Module ℝ V] (a b : V)
     (m n : ℤ) :
     A • ((m * p 1) • a + (n * p 0) • b) =
@@ -729,10 +754,11 @@ private theorem smul_add_eq_mul_smul_add {V : Type*} [AddCommGroup V] [Module �
   congr 2 <;> field_simp
 
 open scoped Pointwise in
-/-- **The flux group of the two-torus is the scaled integral lattice.** For the area form
-`A dt_0 ∧ dt_1` on `T² = AddCircle (p 0) × AddCircle (p 1)`, of total area `A p_0 p_1`, the flux
-group is the total area times the lattice `H¹(T²; ℤ)` of integral classes in `H¹_dR(T²)`
-(`TauCeti.deRhamCohomology.integralLattice`). For unit periods this is `Γ = A • H¹(T²; ℤ)`. -/
+/-- *The flux group of the two-torus is the scaled integral lattice.* For the area form
+$`A dt_0 \land dt_1` on $`T^2` = {lean}`AddCircle (p 0) × AddCircle (p 1)`, of total area
+$`A p_0 p_1`, the flux group is the total area times the lattice $`H^1(T^2; \mathbb{Z})` of integral
+classes in $`H^1_{dR}(T^2)` ({name}`TauCeti.deRhamCohomology.integralLattice`). For unit periods
+this is $`\Gamma = A \cdot H^1(T^2; \mathbb{Z})`. -/
 theorem fluxGroup_smul_torusVolumeForm :
     fluxGroup ⟨A • torusVolumeForm p, mem_closedForms_of_finrank_le _ (by simp) _⟩ =
       (A * (p 0 * p 1)) • (deRhamCohomology.integralLattice
@@ -748,9 +774,9 @@ theorem fluxGroup_smul_torusVolumeForm :
     exact ⟨k 0, k 1, smul_add_eq_mul_smul_add p A _ _ (k 0) (k 1)⟩
 
 open scoped Pointwise in
-/-- **The flux group of the two-torus, by periods.** For the area form `A dt_0 ∧ dt_1`, a class
-of `H¹_dR(T²)` is the flux of a loop preserving the area form exactly when its periods around the
-coordinate circles are integer multiples of the total area `A p_0 p_1` of the torus. -/
+/-- *The flux group of the two-torus, by periods.* For the area form $`A dt_0 \land dt_1`, a class
+of $`H^1_{dR}(T^2)` is the flux of a loop preserving the area form exactly when its periods around
+the coordinate circles are integer multiples of the total area $`A p_0 p_1` of the torus. -/
 theorem mem_fluxGroup_smul_torusVolumeForm_iff_torusPeriodEquiv
     {c : deRhamCohomology (ModelWithCorners.pi fun _ : Fin 2 ↦ 𝓘(ℝ)) (∀ i, AddCircle (p i)) 1} :
     c ∈ fluxGroup ⟨A • torusVolumeForm p, mem_closedForms_of_finrank_le _ (by simp) _⟩ ↔
@@ -773,9 +799,9 @@ theorem mem_fluxGroup_smul_torusVolumeForm_iff_torusPeriodEquiv
       obtain ⟨k, hk⟩ := h i
       exact ⟨k, by rw [map_smul, Pi.smul_apply, hk, smul_eq_mul, inv_mul_cancel_left₀ hA]⟩
 
-/-- **The flux group depends on the area.** On the two-torus whose first circle has period `1`,
-the class `[dt_1]` is not the flux of any loop preserving the area form `2 dt_0 ∧ dt_1`: its
-period `p_1` around the second circle is not an integer multiple of the total area `2 p_1`. -/
+/-- *The flux group depends on the area.* On the two-torus whose first circle has period $`1`,
+the class $`[dt_1]` is not the flux of any loop preserving the area form $`2 dt_0 \land dt_1`: its
+period $`p_1` around the second circle is not an integer multiple of the total area $`2 p_1`. -/
 theorem mk_torusTimeClosedForm_one_notMem_fluxGroup_two_smul_torusVolumeForm (hp : p 0 = 1) :
     deRhamCohomology.mk (ModelWithCorners.pi fun _ : Fin 2 ↦ 𝓘(ℝ)) 1 (torusTimeClosedForm p 1) ∉
       fluxGroup ⟨(2 : ℝ) • torusVolumeForm p, mem_closedForms_of_finrank_le _ (by simp) _⟩ := by
@@ -799,10 +825,10 @@ open Real
 
 variable (A : ℝ)
 
-/-- The diagonal rescaling of the periods, `[t_i] ↦ [t_i (p i)⁻¹ q i]` from the torus of periods
-`p` to that of periods `q`, pulls the top-degree form `A dt_0 ∧ ⋯ ∧ dt_(n-1)` back to
-`A ∏ i, (p i)⁻¹ q i` times the volume form of periods `p`: the total volume `A ∏ i, q i` is
-unchanged. -/
+/-- The diagonal rescaling of the periods, $`[t_i] \mapsto [t_i \, p(i)^{-1} q(i)]` from the torus
+of periods {lean}`p` to that of periods {lean}`q`, pulls the top-degree form
+$`A dt_0 \land \cdots \land dt_{n-1}` back to $`A \prod_i p(i)^{-1} q(i)` times the volume form of
+periods {lean}`p`: the total volume {lean}`A * ∏ i, q i` is unchanged. -/
 theorem mpullback_piCongrRight_smul_torusVolumeForm {n : ℕ} (p q : Fin n → ℝ)
     [∀ i, Fact (0 < p i)] [∀ i, Fact (0 < q i)] :
     closedForms.mpullback _
@@ -821,11 +847,12 @@ theorem mpullback_piCongrRight_smul_torusVolumeForm {n : ℕ} (p q : Fin n → �
 /-- The unit period, for the unit two-torus. -/
 local instance : Fact ((0 : ℝ) < 1) := ⟨one_pos⟩
 
-/-- The period `2π` of the angular coordinates. -/
+/-- The period $`2\pi` of the angular coordinates. -/
 local instance fluxTorusTwoPiPos : Fact (0 < 2 * π) := ⟨two_pi_pos⟩
 
-/-- The angular coordinates `θ_i = 2π t_i` of the unit two-torus pull the area form
-`(A / 4π²) dθ_0 ∧ dθ_1` of the torus of periods `2π` back to `A dt_0 ∧ dt_1`. -/
+/-- The angular coordinates $`\theta_i = 2\pi t_i` of the unit two-torus pull the area form
+$`(A / 4\pi^2)\, d\theta_0 \land d\theta_1` of the torus of periods $`2\pi` back to
+$`A dt_0 \land dt_1`. -/
 theorem mpullback_piCongrRight_div_smul_torusVolumeForm_two_pi :
     closedForms.mpullback _ (Diffeomorph.piCongrRight fun _ : Fin 2 ↦
         AddCircle.diffeomorphAddCircle 1 (2 * π) ∞).contMDiff 2
@@ -838,9 +865,10 @@ theorem mpullback_piCongrRight_div_smul_torusVolumeForm_two_pi :
   field_simp
 
 open scoped Pointwise in
-/-- **The flux group of the two-torus in angular coordinates.** On the torus of periods `2π`,
-with angular coordinates `θ_0, θ_1`, the flux group of the area form `(A / 4π²) dθ_0 ∧ dθ_1`, of
-total area `A`, is `A` times the lattice `H¹(T²; ℤ)` of integral classes. -/
+/-- *The flux group of the two-torus in angular coordinates.* On the torus of periods $`2\pi`, with
+angular coordinates $`\theta_0, \theta_1`, the flux group of the area form
+$`(A / 4\pi^2)\, d\theta_0 \land d\theta_1`, of total area {lean}`A`, is {lean}`A` times the lattice
+$`H^1(T^2; \mathbb{Z})` of integral classes. -/
 theorem fluxGroup_div_smul_torusVolumeForm_two_pi :
     fluxGroup ⟨(A / (2 * π) ^ 2) • torusVolumeForm (fun _ : Fin 2 ↦ 2 * π),
         mem_closedForms_of_finrank_le _ (by simp) _⟩ =
@@ -850,9 +878,9 @@ theorem fluxGroup_div_smul_torusVolumeForm_two_pi :
   congr 1
   field_simp
 
-/-- **The flux group of the unit two-torus through its angular coordinates.** The angular
-coordinates `θ_i = 2π t_i` carry the flux group of `(A / 4π²) dθ_0 ∧ dθ_1` on the torus of periods
-`2π` onto the flux group of `A dt_0 ∧ dt_1` on the unit torus. -/
+/-- *The flux group of the unit two-torus through its angular coordinates.* The angular coordinates
+$`\theta_i = 2\pi t_i` carry the flux group of $`(A / 4\pi^2)\, d\theta_0 \land d\theta_1` on the
+torus of periods $`2\pi` onto the flux group of $`A dt_0 \land dt_1` on the unit torus. -/
 theorem fluxGroup_smul_torusVolumeForm_one_eq_map_two_pi :
     fluxGroup ⟨A • torusVolumeForm (fun _ : Fin 2 ↦ (1 : ℝ)),
         mem_closedForms_of_finrank_le _ (by simp) _⟩ =

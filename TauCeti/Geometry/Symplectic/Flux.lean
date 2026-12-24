@@ -12,91 +12,103 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.HomotopyOperator
 public import TauCeti.Geometry.Manifold.DifferentialForm.Closed.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flux of a diffeotopy
 
-Let `σ` be a closed two-form on a manifold `M` (for instance a symplectic form) and let `φ_t`,
-`t ∈ [0, 1]`, be a smooth diffeotopy of `M`. Its **flux form** is the one-form
+Let $`\sigma` be a closed two-form on a manifold $`M` (for instance a symplectic form) and let
+$`\varphi_t`, $`t \in [0, 1]`, be a smooth diffeotopy of $`M`. Its *flux form* is the one-form
 
-`(Flux φ)ₓ(v) = ∫₀¹ σ_{φ_t x}(∂ₜ φ_t x, dφ_t v) dt`,
+$`(\operatorname{Flux} \varphi)_x(v) = \int_0^1 \sigma_{\varphi_t(x)}(\partial_t \varphi_t(x), d\varphi_t(v))\, dt`,
 
-that is, `∫₀¹ φ_t^* (ι_{X_t} σ) dt` for the velocity field `X_t = (∂ₜ φ_t) ∘ φ_t⁻¹`. It is the
-homotopy operator (`TauCeti.homotopyOperator`) of the pullback of `σ` along the motion
-`M × [0, 1] → M`, `(x, t) ↦ φ_t x`, so the cochain-homotopy identity gives
+that is, $`\int_0^1 \varphi_t^* (\iota_{X_t} \sigma)\, dt` for the velocity field
+$`X_t = (\partial_t \varphi_t) \circ \varphi_t^{-1}`. It is the homotopy operator
+({name}`TauCeti.homotopyOperator`) of the pullback of $`\sigma` along the motion
+$`M \times [0, 1] \to M`, $`(x, t) \mapsto \varphi_t x`, so the cochain-homotopy identity gives
 
-`d (Flux φ) = φ₁^* σ - σ`.
+$`d(\operatorname{Flux} \varphi) = \varphi_1^* \sigma - \sigma`.
 
-Hence the flux form is closed whenever the final diffeomorphism `φ₁` preserves `σ`, and its de Rham
-class is the **flux** `Flux(φ) ∈ H¹_dR(M)`. Only the endpoint condition is needed for this; the
-intermediate diffeomorphisms of a symplectic isotopy also preserve `σ`, but that is not used here.
+Hence the flux form is closed whenever the final diffeomorphism $`\varphi_1` preserves $`\sigma`,
+and its de Rham class is the *flux* $`\operatorname{Flux}(\varphi) \in H^1_{dR}(M)`. Only the
+endpoint condition is needed for this; the intermediate diffeomorphisms of a symplectic isotopy also
+preserve $`\sigma`, but that is not used here.
 
-For an exact form `σ = dθ` the flux form is `φ₁^* θ - θ - d g` for some smooth function `g`
-which vanishes at the points that the diffeotopy never moves
-(`TauCeti.Diffeotopy.exists_fluxForm_mextDerivₗ_eq`); the proof constructs `g` as
-`x ↦ ∫₀¹ θ(∂ₜ φ_t x) dt`. So the flux depends only on the final
-diffeomorphism: it is the class of the closed form `φ₁^* θ - θ`
-(`TauCeti.Diffeotopy.flux_mextDerivₗ`). In particular a
-diffeotopy whose final diffeomorphism is the identity has zero flux for an exact form
-(`TauCeti.Diffeotopy.flux_eq_zero_of_final_eq_refl`).
+For an exact form $`\sigma = d\theta` the flux form is $`\varphi_1^* \theta - \theta - d g` for some
+smooth function $`g` which vanishes at the points that the diffeotopy never moves
+({forward}`TauCeti.Diffeotopy.exists_fluxForm_mextDerivₗ_eq`); the proof constructs $`g` as
+$`x \mapsto \int_0^1 \theta(\partial_t \varphi_t(x))\, dt`. So the flux depends only on the final
+diffeomorphism: it is the class of the closed form $`\varphi_1^* \theta - \theta`
+({forward}`TauCeti.Diffeotopy.flux_mextDerivₗ`). In particular a diffeotopy whose final
+diffeomorphism is the identity has zero flux for an exact form
+({forward}`TauCeti.Diffeotopy.flux_eq_zero_of_final_eq_refl`).
 
-Conjugating a diffeotopy by a diffeomorphism `f` transports its flux along `f`
-(`TauCeti.Diffeotopy.flux_transDiffeomorph`); the corresponding naturality of the homotopy
-operator is `TauCeti.homotopyOperator_mpullback_prodMap_id`. More generally, if a smooth map
-`g : M' → M`, not necessarily a diffeomorphism, intertwines diffeotopies `φ'_t` of `M'` and `φ_t`
-of `M`, `g ∘ φ'_t = φ_t ∘ g`, then the flux of `φ'_t` for `g^* σ` is the pullback along `g` of the
-flux of `φ_t` for `σ` (`TauCeti.Diffeotopy.flux_mpullback_of_semiconj`).
+Conjugating a diffeotopy by a diffeomorphism $`f` transports its flux along $`f`
+({forward}`TauCeti.Diffeotopy.flux_transDiffeomorph`); the corresponding naturality of the homotopy
+operator is {name}`TauCeti.homotopyOperator_mpullback_prodMap_id`. More generally, if a smooth map
+$`g : M' \to M`, not necessarily a diffeomorphism, intertwines diffeotopies $`\varphi'_t` of $`M'`
+and $`\varphi_t` of $`M`, $`g \circ \varphi'_t = \varphi_t \circ g`, then the flux of $`\varphi'_t`
+for $`g^* \sigma` is the pullback along $`g` of the flux of $`\varphi_t` for $`\sigma`
+({forward}`TauCeti.Diffeotopy.flux_mpullback_of_semiconj`).
 
 The flux depends only on the homotopy class of the motion relative to both time ends: if a smooth
-map `G : (M × [0, 1]) × [0, 1] → M` joins the motions of two diffeotopies and satisfies
-`G (x, 0, s) = x` and `G (x, 1, s) = φ₁ x` for every `s`, their flux forms differ by an exact form
-(`TauCeti.Diffeotopy.fluxForm_sub_fluxForm_mem_exactForms`). This holds for every closed `σ`,
-without assuming that the maps of the homotopy are diffeomorphisms or preserve `σ`; it is the
-double-cylinder identity `TauCeti.mextDeriv_homotopyOperator_homotopyOperator` applied to `G^* σ`,
-whose terms at the time ends vanish because `G` is stationary in `s` there. The primitive it
-produces vanishes at every point that `G` never moves
-(`TauCeti.Diffeotopy.exists_fluxForm_sub_fluxForm_eq_mextDerivₗ`), which gives the compactly
-supported version for homotopies that are the identity outside a compact set.
+map $`G : (M \times [0, 1]) \times [0, 1] \to M` joins the motions of two diffeotopies and satisfies
+$`G(x, 0, s) = x` and $`G (x, 1, s) = \varphi_1 x` for every $`s`, their flux forms differ by an
+exact form ({forward}`TauCeti.Diffeotopy.fluxForm_sub_fluxForm_mem_exactForms`). This holds for
+every closed $`\sigma`, without assuming that the maps of the homotopy are diffeomorphisms or
+preserve $`\sigma`; it is the double-cylinder identity
+{name}`TauCeti.mextDeriv_homotopyOperator_homotopyOperator` applied to $`G^* \sigma`, whose terms at
+the time ends vanish because $`G` is stationary in $`s` there. The primitive it produces vanishes at
+every point that $`G` never moves
+({forward}`TauCeti.Diffeotopy.exists_fluxForm_sub_fluxForm_eq_mextDerivₗ`), which gives the
+compactly supported version for homotopies that are the identity outside a compact set.
 
 ## Main definitions
 
-* `TauCeti.Diffeotopy.fluxForm`: the one-form `∫₀¹ φ_t^* (ι_{X_t} σ) dt` of a smooth diffeotopy.
-* `TauCeti.Diffeotopy.flux`: its class in `H¹_dR(M)`, when `φ₁^* σ = σ` for a closed `σ`.
+* {forward}`TauCeti.Diffeotopy.fluxForm`: the one-form
+  $`\int_0^1 \varphi_t^* (\iota_{X_t} \sigma)\, dt` of a smooth diffeotopy.
+* {forward}`TauCeti.Diffeotopy.flux`: its class in $`H^1_{dR}(M)`, when
+  $`\varphi_1^* \sigma = \sigma` for a closed $`\sigma`.
 
 ## Main results
 
-* `TauCeti.Diffeotopy.fluxForm_apply`: the integral formula for the flux form.
-* `TauCeti.Diffeotopy.curryLeft_mfderiv_cylinderMap_apply`: its integrand, evaluated on tangent
-  vectors.
-* `TauCeti.Diffeotopy.mextDerivₗ_fluxForm`: `d (Flux φ) = φ₁^* σ - σ` for closed `σ`.
-* `TauCeti.Diffeotopy.flux_refl`: the constant diffeotopy has zero flux.
-* `TauCeti.Diffeotopy.exists_fluxForm_mextDerivₗ_eq`: for `σ = dθ`, the flux form is
-  `φ₁^* θ - θ - d g` for a function `g` vanishing where the diffeotopy is stationary.
-* `TauCeti.Diffeotopy.flux_mextDerivₗ`: for `σ = dθ`, the flux is the class of `φ₁^* θ - θ`.
-* `TauCeti.Diffeotopy.flux_eq_of_final_eq`: for exact `σ`, diffeotopies with the same final
-  diffeomorphism have the same flux.
-* `TauCeti.Diffeotopy.flux_transDiffeomorph`: naturality of the flux under conjugation by a
+* {forward}`TauCeti.Diffeotopy.fluxForm_apply`: the integral formula for the flux form.
+* {forward}`TauCeti.Diffeotopy.curryLeft_mfderiv_cylinderMap_apply`: its integrand, evaluated on
+  tangent vectors.
+* {forward}`TauCeti.Diffeotopy.mextDerivₗ_fluxForm`:
+  $`d(\operatorname{Flux} \varphi) = \varphi_1^* \sigma - \sigma` for closed $`\sigma`.
+* {forward}`TauCeti.Diffeotopy.flux_refl`: the constant diffeotopy has zero flux.
+* {forward}`TauCeti.Diffeotopy.exists_fluxForm_mextDerivₗ_eq`: for $`\sigma = d\theta`, the flux
+  form is $`\varphi_1^* \theta - \theta - d g` for a function $`g` vanishing where the diffeotopy is
+  stationary.
+* {forward}`TauCeti.Diffeotopy.flux_mextDerivₗ`: for $`\sigma = d\theta`, the flux is the class of
+  $`\varphi_1^* \theta - \theta`.
+* {forward}`TauCeti.Diffeotopy.flux_eq_of_final_eq`: for exact $`\sigma`, diffeotopies with the same
+  final diffeomorphism have the same flux.
+* {forward}`TauCeti.Diffeotopy.flux_transDiffeomorph`: naturality of the flux under conjugation by a
   diffeomorphism.
-* `TauCeti.Diffeotopy.flux_transDiffeomorph_of_mem_diffeomorphStabilizer`: its specialization
-  to a self-diffeomorphism preserving `σ`.
-* `TauCeti.Diffeotopy.fluxForm_mpullback_of_semiconj`,
-  `TauCeti.Diffeotopy.flux_mpullback_of_semiconj`: naturality of the flux form and of the flux
-  under smooth maps intertwining two diffeotopies.
-* `TauCeti.Diffeotopy.exists_fluxForm_sub_fluxForm_eq_mextDerivₗ`,
-  `TauCeti.Diffeotopy.fluxForm_sub_fluxForm_mem_exactForms`: homotopy invariance of the flux
-  form relative to both time ends, with a primitive vanishing where the homotopy is stationary.
-* `TauCeti.Diffeotopy.flux_eq_of_homotopy`: diffeotopies whose motions are homotopic relative to
-  both time ends have the same flux.
-* `TauCeti.Diffeotopy.Homotopic.flux_eq`: the same for homotopic diffeotopies
-  (`TauCeti.Diffeotopy.Homotopic`).
-* `TauCeti.Diffeotopy.flux_eq_zero_of_homotopy_refl`: a diffeotopy homotopic relative to both time
-  ends to the constant one has zero flux.
+* {forward}`TauCeti.Diffeotopy.flux_transDiffeomorph_of_mem_diffeomorphStabilizer`: its
+  specialization to a self-diffeomorphism preserving $`\sigma`.
+* {forward}`TauCeti.Diffeotopy.fluxForm_mpullback_of_semiconj`,
+  {forward}`TauCeti.Diffeotopy.flux_mpullback_of_semiconj`: naturality of the flux form and of the
+  flux under smooth maps intertwining two diffeotopies.
+* {forward}`TauCeti.Diffeotopy.exists_fluxForm_sub_fluxForm_eq_mextDerivₗ`,
+  {forward}`TauCeti.Diffeotopy.fluxForm_sub_fluxForm_mem_exactForms`: homotopy invariance of the
+  flux form relative to both time ends, with a primitive vanishing where the homotopy is stationary.
+* {forward}`TauCeti.Diffeotopy.flux_eq_of_homotopy`: diffeotopies whose motions are homotopic
+  relative to both time ends have the same flux.
+* {forward}`TauCeti.Diffeotopy.Homotopic.flux_eq`: the same for homotopic diffeotopies
+  ({name}`TauCeti.Diffeotopy.Homotopic`).
+* {forward}`TauCeti.Diffeotopy.flux_eq_zero_of_homotopy_refl`: a diffeotopy homotopic relative to
+  both time ends to the constant one has zero flux.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 10.2 (the flux homomorphism).
-* Augustin Banyaga, *The Structure of Classical Diffeomorphism Groups*, Kluwer, 1997,
+* Augustin Banyaga, _The Structure of Classical Diffeomorphism Groups_, Kluwer, 1997,
   Chapter 3.
 -/
 
@@ -117,17 +129,19 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
 
 variable [IsManifold J ∞ M]
 
-/-- The **flux form** of a smooth diffeotopy `φ_t` with respect to a two-form `σ`: the one-form
-`x ↦ ∫₀¹ σ_{φ_t x}(∂ₜ φ_t x, dφ_t ·) dt`, the homotopy operator of the pullback of `σ` along
-the motion `(x, t) ↦ φ_t x`. It is `∫₀¹ φ_t^* (ι_{X_t} σ) dt` for the velocity field `X_t` of the
-diffeotopy. -/
+/-- The *flux form* of a smooth diffeotopy $`\varphi_t` with respect to a two-form {lean}`σ`: the
+one-form
+$`x \mapsto \int_0^1 \sigma_{\varphi_t(x)}(\partial_t \varphi_t(x), d\varphi_t \cdot)\, dt`, the
+homotopy operator of the pullback of {lean}`σ` along the motion $`(x, t) \mapsto \varphi_t x`. It is
+$`\int_0^1 \varphi_t^* (\iota_{X_t} \sigma)\, dt` for the velocity field $`X_t` of the diffeotopy.
+-/
 def fluxForm (σ : SmoothForm J M ℝ 2) : SmoothForm J M ℝ 1 :=
   have : IsManifold J ((⊤ : ℕ∞) + 1 : WithTop ℕ∞) M := IsManifold.of_le (n := ∞) (by simp)
   ⟨homotopyOperator (SmoothForm.mpullback Φ.cylinderMap Φ.contMDiff_cylinderMap σ).val,
     (IsSmoothForm.homotopyOperator (SmoothForm.mpullback Φ.cylinderMap Φ.contMDiff_cylinderMap
       σ).isSmoothForm).mem_smoothBundleForms⟩
 
-/-- The flux form is the homotopy operator of the pullback of `σ` to the cylinder. -/
+/-- The flux form is the homotopy operator of the pullback of {lean}`σ` to the cylinder. -/
 theorem coe_fluxForm (σ : SmoothForm J M ℝ 2) :
     (Φ.fluxForm σ).val =
       homotopyOperator (SmoothForm.mpullback Φ.cylinderMap Φ.contMDiff_cylinderMap σ).val :=
@@ -156,9 +170,9 @@ theorem fluxForm_smul (c : ℝ) (σ : SmoothForm J M ℝ 2) :
   rw [coe_fluxForm, map_smul, Submodule.coe_smul, homotopyOperator_smul, Submodule.coe_smul,
     coe_fluxForm]
 
-/-- **The flux form as a time integral.** At `x`, the flux form is the integral over `t ∈ [0, 1]`
-of the contraction of `σ` with the time derivative `∂ₜ φ_t x` of the motion, composed with the
-spatial derivative of the motion. -/
+/-- *The flux form as a time integral.* At {lean}`x`, the flux form is the integral over
+$`t \in [0, 1]` of the contraction of {lean}`σ` with the time derivative $`\partial_t \varphi_t(x)`
+of the motion, composed with the spatial derivative of the motion. -/
 theorem fluxForm_apply (σ : SmoothForm J M ℝ 2) (x : M) :
     (Φ.fluxForm σ).val x = intervalIntegral (E := E [⋀^Fin 1]→L[ℝ] ℝ) (fun t ↦
       (ContinuousAlternatingMap.curryLeft (E := E)
@@ -178,9 +192,10 @@ theorem fluxForm_apply (σ : SmoothForm J M ℝ 2) (x : M) :
     (Fin.cons _ fun i ↦ ((v i : E), (0 : EuclideanSpace ℝ (Fin 1))))).trans ?_
   exact congrArg _ (funext fun i ↦ by cases i using Fin.cases <;> rfl)
 
-/-- **The integrand of the flux form, evaluated.** On spatial tangent vectors `v`, the integrand
-of `TauCeti.Diffeotopy.fluxForm_apply` at `p = (x, t)` is `σ` at the moving point applied to the
-time derivative `∂ₜ φ_t x` of the motion followed by the spatial derivatives `dφ_t (v i)`. -/
+/-- *The integrand of the flux form, evaluated.* On spatial tangent vectors {lean}`v`, the integrand
+of {name}`TauCeti.Diffeotopy.fluxForm_apply` at $`p = (x, t)` is {lean}`σ` at the moving point
+applied to the time derivative $`\partial_t \varphi_t(x)` of the motion followed by the spatial
+derivatives $`d\varphi_t(v(i))`. -/
 theorem curryLeft_mfderiv_cylinderMap_apply (σ : SmoothForm J M ℝ 2) (p : M × unitInterval)
     (v : Fin 1 → E) :
     (ContinuousAlternatingMap.curryLeft (E := E)
@@ -198,7 +213,7 @@ theorem curryLeft_mfderiv_cylinderMap_apply (σ : SmoothForm J M ℝ 2) (p : M �
   (rfl)
 
 /-- Pulling a form back to the cylinder along the motion and then restricting to the initial time
-`t = 0` gives the form itself. -/
+$`t = 0` gives the form itself. -/
 theorem mpullback_slice_zero_mpullback_cylinderMap {k : ℕ} (ψ : SmoothForm J M ℝ k) :
     SmoothForm.mpullback (fun x ↦ (x, (0 : unitInterval))) (contMDiff_id.prodMk contMDiff_const)
       (SmoothForm.mpullback Φ.cylinderMap Φ.contMDiff_cylinderMap ψ) = ψ := by
@@ -210,7 +225,7 @@ theorem mpullback_slice_zero_mpullback_cylinderMap {k : ℕ} (ψ : SmoothForm J 
     cylinderMap_comp_zero, TauCeti.mpullback_id]
 
 /-- Pulling a form back to the cylinder along the motion and then restricting to the final time
-`t = 1` gives the pullback of the form by the final diffeomorphism. -/
+$`t = 1` gives the pullback of the form by the final diffeomorphism. -/
 theorem mpullback_slice_one_mpullback_cylinderMap {k : ℕ} (ψ : SmoothForm J M ℝ k) :
     SmoothForm.mpullback (fun x ↦ (x, (1 : unitInterval))) (contMDiff_id.prodMk contMDiff_const)
       (SmoothForm.mpullback Φ.cylinderMap Φ.contMDiff_cylinderMap ψ) =
@@ -235,9 +250,9 @@ private theorem mpullback_slice_one_sub_mpullback_slice_zero {k : ℕ} (ψ : Smo
     ← SmoothForm.coe_mpullback (fun y ↦ (y, 0)) (contMDiff_id.prodMk contMDiff_const),
     mpullback_slice_one_mpullback_cylinderMap, mpullback_slice_zero_mpullback_cylinderMap]
 
-/-- **The exterior derivative of the flux form.** For a closed two-form `σ`, the flux form of a
-diffeotopy is a primitive of the difference between the pullback of `σ` by the final
-diffeomorphism and `σ`: `d (Flux φ) = φ₁^* σ - σ`. -/
+/-- *The exterior derivative of the flux form.* For a closed two-form {lean}`σ`, the flux form of a
+diffeotopy is a primitive of the difference between the pullback of {lean}`σ` by the final
+diffeomorphism and {lean}`σ`: $`d(\operatorname{Flux} \varphi) = \varphi_1^* \sigma - \sigma`. -/
 theorem mextDerivₗ_fluxForm {σ : SmoothForm J M ℝ 2} (hσ : SmoothForm.IsClosed σ) :
     mextDerivₗ J 1 (Φ.fluxForm σ) = SmoothForm.mpullback Φ.final Φ.final.contMDiff σ - σ := by
   set φ := SmoothForm.mpullback Φ.cylinderMap Φ.contMDiff_cylinderMap σ
@@ -249,17 +264,18 @@ theorem mextDerivₗ_fluxForm {σ : SmoothForm J M ℝ 2} (hσ : SmoothForm.IsCl
   rw [mextDerivₗ_apply, coe_fluxForm, mextDeriv_homotopyOperator hφ hclosed x,
     mpullback_slice_one_sub_mpullback_slice_zero, Submodule.coe_sub, Pi.sub_apply]
 
-/-- The flux form of a diffeotopy is closed when `σ` is closed and the final diffeomorphism
-preserves `σ`. -/
+/-- The flux form of a diffeotopy is closed when {lean}`σ` is closed and the final diffeomorphism
+preserves {lean}`σ`. -/
 theorem fluxForm_mem_closedForms {σ : SmoothForm J M ℝ 2} (hσ : SmoothForm.IsClosed σ)
     (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer σ) :
     Φ.fluxForm σ ∈ closedForms J M 1 := by
   rw [mem_closedForms_iff_mextDerivₗ_eq_zero, Φ.mextDerivₗ_fluxForm hσ,
     SmoothForm.mem_diffeomorphStabilizer.mp hΦ, sub_self]
 
-/-- The **flux** of a diffeotopy `φ` with respect to a closed two-form `σ` preserved by its final
-diffeomorphism: the de Rham class of the closed flux form `∫₀¹ φ_t^* (ι_{X_t} σ) dt`. For a
-symplectic form `σ` and a symplectic isotopy this is the flux of the isotopy. -/
+/-- The *flux* of a diffeotopy $`\varphi` with respect to a closed two-form {lean}`σ` preserved by
+its final diffeomorphism: the de Rham class of the closed flux form
+$`\int_0^1 \varphi_t^* (\iota_{X_t} \sigma)\, dt`. For a symplectic form {lean}`σ` and a symplectic
+isotopy this is the flux of the isotopy. -/
 def flux (σ : closedForms J M 2) (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer σ.val) :
     deRhamCohomology J M 1 :=
   deRhamCohomology.mk J 1
@@ -295,10 +311,11 @@ theorem flux_refl (σ : closedForms J M 2)
 
 /-! ### Exact forms -/
 
-/-- **The flux form of an exact form.** For an exact two-form `dθ`, the flux form is
-`φ₁^* θ - θ - d g` for some smooth function `g` vanishing at every point which no map of the
-diffeotopy moves. The proof takes `g x = ∫₀¹ θ(∂ₜ φ_t x) dt`, the homotopy operator of the
-pullback of `θ` along the motion. -/
+/-- *The flux form of an exact form.* For an exact two-form $`d\theta`, the flux form is
+$`\varphi_1^* \theta - \theta - d g` for some smooth function $`g` vanishing at every point which no
+map of the diffeotopy moves. The proof takes
+$`g(x) = \int_0^1 \theta(\partial_t \varphi_t(x))\, dt`, the homotopy operator of the pullback of
+{lean}`θ` along the motion. -/
 theorem exists_fluxForm_mextDerivₗ_eq (θ : SmoothForm J M ℝ 1) :
     ∃ g : SmoothForm J M ℝ 0, (∀ x, (∀ t, Φ (t, x) = x) → g.val x = 0) ∧
       Φ.fluxForm (mextDerivₗ J 1 θ) =
@@ -326,8 +343,9 @@ theorem exists_fluxForm_mextDerivₗ_eq (θ : SmoothForm J M ℝ 1) :
     coe_fluxForm]
   abel
 
-/-- For an exact two-form `dθ`, the flux form differs from `φ₁^* θ - θ` by an exact form, namely
-`-d g` for a smooth function `g` (`TauCeti.Diffeotopy.exists_fluxForm_mextDerivₗ_eq`). -/
+/-- For an exact two-form $`d\theta`, the flux form differs from $`\varphi_1^* \theta - \theta` by
+an exact form, namely $`-d g` for a smooth function $`g`
+({name}`TauCeti.Diffeotopy.exists_fluxForm_mextDerivₗ_eq`). -/
 theorem fluxForm_mextDerivₗ_sub_mem_exactForms (θ : SmoothForm J M ℝ 1) :
     Φ.fluxForm (mextDerivₗ J 1 θ) - (SmoothForm.mpullback Φ.final Φ.final.contMDiff θ - θ) ∈
       exactForms J M 1 := by
@@ -335,9 +353,9 @@ theorem fluxForm_mextDerivₗ_sub_mem_exactForms (θ : SmoothForm J M ℝ 1) :
   rw [exactForms_succ]
   exact ⟨-g, by rw [map_neg, hg, sub_sub_cancel_left]⟩
 
-/-- **The flux of an exact form.** For `σ = dθ`, the flux of a diffeotopy whose final
-diffeomorphism `φ₁` preserves `σ` is the class of the closed form `φ₁^* θ - θ`. In particular it
-depends only on `φ₁`. -/
+/-- *The flux of an exact form.* For $`\sigma = d\theta`, the flux of a diffeotopy whose final
+diffeomorphism $`\varphi_1` preserves $`\sigma` is the class of the closed form
+$`\varphi_1^* \theta - \theta`. In particular it depends only on $`\varphi_1`. -/
 theorem flux_mextDerivₗ (θ : SmoothForm J M ℝ 1)
     (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer (mextDerivₗ J 1 θ)) :
     Φ.flux ⟨mextDerivₗ J 1 θ, mextDerivₗ_mem_closedForms J 1 θ⟩ hΦ =
@@ -377,11 +395,12 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologic
   {J' : ModelWithCorners ℝ E' H'} {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
   [IsManifold J' ∞ M'] {Φ' : Diffeotopy J' ∞ M'} {g : M' → M}
 
-/-- **Naturality of the flux form under intertwining maps.** If a smooth map `g : M' → M`
-intertwines a diffeotopy `φ'_t` of `M'` with the diffeotopy `φ_t` of `M`, `g ∘ φ'_t = φ_t ∘ g` for
-every `t`, then the flux form of `φ'_t` for the pullback `g^* σ` is the pullback along `g` of the
-flux form of `φ_t` for `σ`. The map `g` need not be a diffeomorphism; the projections of a product
-onto its factors are the main examples. -/
+/-- *Naturality of the flux form under intertwining maps.* If a smooth map $`g : M' \to M`
+intertwines a diffeotopy $`\varphi'_t` of {lean}`M'` with the diffeotopy $`\varphi_t` of {lean}`M`,
+$`g \circ \varphi'_t = \varphi_t \circ g` for every $`t`, then the flux form of $`\varphi'_t` for
+the pullback $`g^* \sigma` is the pullback along {lean}`g` of the flux form of $`\varphi_t` for
+{lean}`σ`. The map {lean}`g` need not be a diffeomorphism; the projections of a product onto its
+factors are the main examples. -/
 theorem fluxForm_mpullback_of_semiconj (hg : ContMDiff J' J ∞ g)
     (h : ∀ t, Function.Semiconj g (Φ'.timeSlice t) (Φ.timeSlice t)) (σ : SmoothForm J M ℝ 2) :
     Φ'.fluxForm (SmoothForm.mpullback g hg σ) = SmoothForm.mpullback g hg (Φ.fluxForm σ) := by
@@ -403,9 +422,10 @@ theorem fluxForm_mpullback_of_semiconj (hg : ContMDiff J' J ∞ g)
         (by simp)),
     SmoothForm.coe_mpullback g hg, coe_fluxForm]
 
-/-- **Naturality of the flux under intertwining maps.** If a smooth map `g : M' → M` intertwines
-a diffeotopy `φ'_t` of `M'` with the diffeotopy `φ_t` of `M` at every time, then the flux of `φ'_t`
-for the closed form `g^* σ` is the pullback along `g` of the flux of `φ_t` for `σ`. -/
+/-- *Naturality of the flux under intertwining maps.* If a smooth map $`g : M' \to M` intertwines a
+diffeotopy $`\varphi'_t` of {lean}`M'` with the diffeotopy $`\varphi_t` of {lean}`M` at every time,
+then the flux of $`\varphi'_t` for the closed form $`g^* \sigma` is the pullback along {lean}`g` of
+the flux of $`\varphi_t` for {lean}`σ`. -/
 theorem flux_mpullback_of_semiconj (hg : ContMDiff J' J ∞ g)
     (h : ∀ t, Function.Semiconj g (Φ'.timeSlice t) (Φ.timeSlice t)) (σ : closedForms J M 2)
     (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer σ.val)
@@ -426,8 +446,8 @@ section Naturality
 
 variable {P : Type*} [TopologicalSpace P] [ChartedSpace H P] [IsManifold J ∞ P]
 
-/-- The final diffeomorphism of a diffeotopy conjugated by `f` preserves `σ` exactly when the
-original final diffeomorphism preserves `f^* σ`. -/
+/-- The final diffeomorphism of a diffeotopy conjugated by {lean}`f` preserves {lean}`σ` exactly
+when the original final diffeomorphism preserves $`f^* \sigma`. -/
 theorem final_transDiffeomorph_mem_diffeomorphStabilizer_iff (f : M ≃ₘ⟮J, J⟯ P)
     (σ : SmoothForm J P ℝ 2) :
     (Φ.transDiffeomorph f).final ∈ SmoothForm.diffeomorphStabilizer σ ↔
@@ -435,17 +455,17 @@ theorem final_transDiffeomorph_mem_diffeomorphStabilizer_iff (f : M ≃ₘ⟮J, 
   rw [final_transDiffeomorph, ← Diffeomorph.diffCongr_apply]
   exact Diffeomorph.diffCongr_mem_diffeomorphStabilizer_iff f rfl
 
-/-- **Naturality of the flux form.** Conjugating a diffeotopy by a diffeomorphism `f` transports
-its flux form: the flux form of `f ∘ φ_t ∘ f⁻¹` for `σ` is the pullback along `f⁻¹` of the flux
-form of `φ_t` for `f^* σ`. -/
+/-- *Naturality of the flux form.* Conjugating a diffeotopy by a diffeomorphism {lean}`f` transports
+its flux form: the flux form of $`f \circ \varphi_t \circ f^{-1}` for {lean}`σ` is the pullback
+along $`f^{-1}` of the flux form of $`\varphi_t` for $`f^* \sigma`. -/
 theorem fluxForm_transDiffeomorph (f : M ≃ₘ⟮J, J⟯ P) (σ : SmoothForm J P ℝ 2) :
     (Φ.transDiffeomorph f).fluxForm σ = SmoothForm.mpullback f.symm f.symm.contMDiff
       (Φ.fluxForm (SmoothForm.mpullback f f.contMDiff σ)) := by
   rw [← Φ.fluxForm_mpullback_of_semiconj f.symm.contMDiff
       (Φ.semiconj_symm_timeSlice_transDiffeomorph f), SmoothForm.mpullback_symm_mpullback]
 
-/-- **Naturality of the flux.** The flux of a diffeotopy conjugated by a diffeomorphism `f` is
-the pullback along `f⁻¹` of the flux of the original diffeotopy for `f^* σ`. -/
+/-- *Naturality of the flux.* The flux of a diffeotopy conjugated by a diffeomorphism {lean}`f` is
+the pullback along $`f^{-1}` of the flux of the original diffeotopy for $`f^* \sigma`. -/
 theorem flux_transDiffeomorph (f : M ≃ₘ⟮J, J⟯ P) (σ : closedForms J P 2)
     (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer (closedForms.mpullback f f.contMDiff 2 σ).val)
         :
@@ -460,8 +480,9 @@ theorem flux_transDiffeomorph (f : M ≃ₘ⟮J, J⟯ P) (σ : closedForms J P 2
   simp only [closedForms.coe_mpullback]
   exact Φ.fluxForm_transDiffeomorph f σ.val
 
-/-- **Naturality of the flux under diffeomorphisms preserving `σ`.** Conjugating a diffeotopy by
-a diffeomorphism `f` preserving `σ` transports its flux by the pullback along `f⁻¹`. -/
+/-- *Naturality of the flux under diffeomorphisms preserving {lean}`σ`.* Conjugating a diffeotopy by
+a diffeomorphism {lean}`f` preserving {lean}`σ` transports its flux by the pullback along $`f^{-1}`.
+-/
 theorem flux_transDiffeomorph_of_mem_diffeomorphStabilizer {σ : closedForms J M 2}
     {f : M ≃ₘ⟮J, J⟯ M} (hf : f ∈ SmoothForm.diffeomorphStabilizer σ.val)
     (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer σ.val)
@@ -486,13 +507,14 @@ section Homotopy
 
 variable {Ψ : Diffeotopy J ∞ M} {G : (M × unitInterval) × unitInterval → M}
 
-/-- **Homotopy invariance of the flux form, with a primitive.** Let `G` be a smooth homotopy from
-the motion of a diffeotopy `Φ` to the motion of a diffeotopy `Ψ` that fixes both time ends:
-`G (x, 0, s) = x` and `G (x, 1, s) = φ₁ x` for every `s`. Then for a closed two-form `σ` the flux
-forms of `Φ` and `Ψ` differ by `d g` for a smooth function `g` vanishing at every point `x` which
-`G` never moves, `G ((x, t), s) = x` for all `t` and `s`. The intermediate maps of `G` need not be
-diffeomorphisms, and none of the maps involved needs to preserve `σ`. The function is
-`g = -h_t (h_s (G^* σ))`, for the homotopy operators `h_s` and `h_t` in the two parameters. -/
+/-- *Homotopy invariance of the flux form, with a primitive.* Let {lean}`G` be a smooth homotopy
+from the motion of a diffeotopy {lean}`Φ` to the motion of a diffeotopy {lean}`Ψ` that fixes both
+time ends: $`G(x, 0, s) = x` and $`G (x, 1, s) = \varphi_1 x` for every $`s`. Then for a closed
+two-form {lean}`σ` the flux forms of {lean}`Φ` and {lean}`Ψ` differ by $`d g` for a smooth function
+$`g` vanishing at every point $`x` which {lean}`G` never moves, $`G((x, t), s) = x` for all $`t` and
+$`s`. The intermediate maps of {lean}`G` need not be diffeomorphisms, and none of the maps involved
+needs to preserve {lean}`σ`. The function is $`g = -h_t(h_s(G^* \sigma))`, for the homotopy
+operators $`h_s` and $`h_t` in the two parameters. -/
 theorem exists_fluxForm_sub_fluxForm_eq_mextDerivₗ {σ : SmoothForm J M ℝ 2}
     (hσ : SmoothForm.IsClosed σ) (hG : ContMDiff ((J.prod (𝓡∂ 1)).prod (𝓡∂ 1)) J ∞ G)
     (hG₀ : ∀ p, G (p, 0) = Φ.cylinderMap p) (hG₁ : ∀ p, G (p, 1) = Ψ.cylinderMap p)
@@ -540,11 +562,12 @@ theorem exists_fluxForm_sub_fluxForm_eq_mextDerivₗ {σ : SmoothForm J M ℝ 2}
   rw [map_neg, Submodule.coe_neg, mextDerivₗ_apply, Submodule.coe_sub, coe_fluxForm, coe_fluxForm]
   exact (neg_eq_iff_eq_neg.mpr key).symm
 
-/-- **Homotopy invariance of the flux form.** Let `G` be a smooth homotopy from the motion of a
-diffeotopy `Φ` to the motion of a diffeotopy `Ψ` that fixes both time ends: `G (x, 0, s) = x` and
-`G (x, 1, s) = φ₁ x` for every `s`. Then for a closed two-form `σ` the flux forms of `Φ` and `Ψ`
-differ by an exact form. The intermediate maps of `G` need not be diffeomorphisms, and none of the
-maps involved needs to preserve `σ`. -/
+/-- *Homotopy invariance of the flux form.* Let {lean}`G` be a smooth homotopy from the motion of a
+diffeotopy {lean}`Φ` to the motion of a diffeotopy {lean}`Ψ` that fixes both time ends:
+$`G(x, 0, s) = x` and $`G (x, 1, s) = \varphi_1 x` for every $`s`. Then for a closed two-form
+{lean}`σ` the flux forms of {lean}`Φ` and {lean}`Ψ` differ by an exact form. The intermediate maps
+of {lean}`G` need not be diffeomorphisms, and none of the maps involved needs to preserve {lean}`σ`.
+-/
 theorem fluxForm_sub_fluxForm_mem_exactForms {σ : SmoothForm J M ℝ 2}
     (hσ : SmoothForm.IsClosed σ) (hG : ContMDiff ((J.prod (𝓡∂ 1)).prod (𝓡∂ 1)) J ∞ G)
     (hG₀ : ∀ p, G (p, 0) = Φ.cylinderMap p) (hG₁ : ∀ p, G (p, 1) = Ψ.cylinderMap p)
@@ -554,7 +577,7 @@ theorem fluxForm_sub_fluxForm_mem_exactForms {σ : SmoothForm J M ℝ 2}
   rw [exactForms_succ]
   exact ⟨g, hg.symm⟩
 
-/-- **Homotopy invariance of the flux.** Diffeotopies whose motions are joined by a smooth homotopy
+/-- *Homotopy invariance of the flux.* Diffeotopies whose motions are joined by a smooth homotopy
 fixing both time ends have the same flux with respect to every closed two-form preserved by their
 common final diffeomorphism. -/
 theorem flux_eq_of_homotopy (σ : closedForms J M 2)
@@ -568,8 +591,8 @@ theorem flux_eq_of_homotopy (σ : closedForms J M 2)
     ((SmoothForm.isClosed_def _).mpr ((mem_closedForms J σ.val).mp σ.property)) hG hG₀ hG₁ h₀ h₁
 
 variable {Φ} in
-/-- **Homotopic diffeotopies have the same flux** (`TauCeti.Diffeotopy.Homotopic`) with respect to
-every closed two-form preserved by their common final diffeomorphism. -/
+/-- *Homotopic diffeotopies have the same flux* ({name}`TauCeti.Diffeotopy.Homotopic`) with respect
+to every closed two-form preserved by their common final diffeomorphism. -/
 theorem Homotopic.flux_eq (σ : closedForms J M 2) (h : Φ.Homotopic Ψ)
     (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer σ.val)
     (hΨ : Ψ.final ∈ SmoothForm.diffeomorphStabilizer σ.val) : Φ.flux σ hΦ = Ψ.flux σ hΨ := by

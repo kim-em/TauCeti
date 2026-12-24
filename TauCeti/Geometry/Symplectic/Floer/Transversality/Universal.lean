@@ -10,44 +10,50 @@ public import TauCeti.Geometry.Symplectic.Floer.Transversality.WeakCokernel
 import TauCeti.Analysis.Fredholm.Stabilization
 import TauCeti.Analysis.Sobolev.Cylinder.Periodization
 import TauCeti.Topology.UniformSpace.UniformConvergence.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal linearized Floer operator along a Floer trajectory is surjective
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, `J_t` a family of almost complex
-structures of period one in `t`, and `u` a nonstationary Floer trajectory of a Hamiltonian `H_t`
-of period one in `t`, `∂s u + J_t(u) (∂t u - X_{H_t}(u)) = 0`, of period one in `t` and
-asymptotic to one-periodic orbits. Its linearized operator `D_u` is realized as a bounded operator
-`W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)` (`TauCeti.SymplecticForm.floerSobolevOperator 2`). Varying the
-almost complex structure along `J + τ Y` changes the Floer operator at `u` to first order by
-`Y_t(u) (∂t u - X_{H_t}(u))`. The *universal* linearized operator adds these variations to `D_u`.
-Floer, Hofer and Salamon showed that it is onto; this is the transversality input for choosing
-almost complex structures for which every Floer trajectory is regular.
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space, $`J_t` a family of almost
+complex structures of period one in $`t`, and $`u` a nonstationary Floer trajectory of a Hamiltonian
+$`H_t` of period one in $`t`, $`\partial s u + J_t(u) (\partial t u - X_{H_t}(u)) = 0`, of period
+one in $`t` and asymptotic to one-periodic orbits. Its linearized operator $`D_u` is realized as a
+bounded operator $`W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)`
+({name}`TauCeti.SymplecticForm.floerSobolevOperator` with exponent $`2`). Varying the almost complex
+structure along $`J + \tau Y` changes the Floer operator at $`u` to first order by
+$`Y_t(u) (\partial t u - X_{H_t}(u))`. The _universal_ linearized operator adds these variations to
+$`D_u`. Floer, Hofer and Salamon showed that it is onto; this is the transversality input for
+choosing almost complex structures for which every Floer trajectory is regular.
 
-* **Cokernel.** For a real inner product on `V`, an element `η ∈ L²(ℝ × [0, 1], V)` orthogonal
-  to the range of `D_u` and to every variation `Y_t(u) (∂t u - X_{H_t}(u))`, for `Y` of period one
-  in time, compactly supported in `V` and tangent to the compatible structures, vanishes
-  (`TauCeti.SymplecticForm.eq_zero_of_forall_inner_floerSobolevOperator_eq_zero`). The periodic
-  extension of `η` is a weak cokernel element of `D_u` on the plane
-  (`TauCeti.CylinderSobolev.integral_inner_jet_eq_zero_of_forall_inner_jetOperator_eq_zero`), and
-  weak cokernel elements of the universal operator vanish
-  (`ae_eq_zero_of_integral_floerLinearization_of_setIntegral_deriv_floerOperator` in the namespace
-  `TauCeti.SymplecticForm`).
-* **Surjectivity.** For a complex inner product space `F` with `ω = Im ⟪·, ·⟫`, compatible `J`,
-  nondegenerate asymptotic orbits and finite energy, `D_u` is Fredholm
-  (`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_compatible`), so its range is closed
-  of finite codimension. Hence finitely many variations `Y₁, …, Y_N` already make
-  `(ξ, c) ↦ D_u ξ + ∑ cᵢ Yᵢ(u) (∂t u - X_H(u))` onto
-  (`TauCeti.SymplecticForm.exists_surjective_floerSobolevOperator_coprod`), by
-  `ContinuousLinearMap.IsFredholm.exists_surjective_coprod_fintypeLinearCombination_of_dense`.
-  This is the universal operator of the family `J + ∑ cᵢ Yᵢ`, in the form taken by the parametric
-  transversality theorem of `TauCeti.Analysis.Fredholm.Parametric`.
+* *Cokernel.* For a real inner product on $`V`, an element
+  $`\eta \in L^2(\mathbb{R} \times [0, 1], V)` orthogonal to the range of $`D_u` and to every
+  variation $`Y_t(u) (\partial t u - X_{H_t}(u))`, for $`Y` of period one in time, compactly
+  supported in $`V` and tangent to the compatible structures, vanishes
+  ({forward}`TauCeti.SymplecticForm.eq_zero_of_forall_inner_floerSobolevOperator_eq_zero`). The
+  periodic extension of $`\eta` is a weak cokernel element of $`D_u` on the plane
+  ({name}`TauCeti.CylinderSobolev.integral_inner_jet_eq_zero_of_forall_inner_jetOperator_eq_zero`),
+  and weak cokernel elements of the universal operator vanish
+  ({name (full := TauCeti.SymplecticForm.ae_eq_zero_of_integral_floerLinearization_of_setIntegral_deriv_floerOperator)}`ae_eq_zero_of_integral_floerLinearization_of_setIntegral_deriv_floerOperator`
+  in the namespace {name}`TauCeti.SymplecticForm`).
+* *Surjectivity.* For a complex inner product space $`F` with
+  $`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, compatible $`J`, nondegenerate
+  asymptotic orbits and finite energy, $`D_u` is Fredholm
+  ({name}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_compatible`), so its range is
+  closed of finite codimension. Hence finitely many variations $`Y_1, \ldots, Y_N` already make
+  $`(\xi, c) \mapsto D_u \xi + \sum c_i Y_i(u) (\partial t u - X_H(u))` onto
+  ({forward}`TauCeti.SymplecticForm.exists_surjective_floerSobolevOperator_coprod`), by
+  {name}`ContinuousLinearMap.IsFredholm.exists_surjective_coprod_fintypeLinearCombination_of_dense`.
+  This is the universal operator of the family $`J + \sum c_i Y_i`, in the form taken by the
+  parametric transversality theorem of {module}`TauCeti.Analysis.Fredholm.Parametric`.
 
 ## References
 
 * A. Floer, H. Hofer and D. Salamon, *Transversality in elliptic Morse theory for the symplectic
   action*, Duke Math. J. 80 (1995), 251–292.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Proposition 3.2.1 (the cokernel of the universal operator).
 -/
 
@@ -68,7 +74,7 @@ section Cokernel
 variable [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
 /-- The coefficient field on jets of the linearized Floer operator along a map of period one in
-`t`, for data `(J_t, 0, H_t dt)` of period one in `t`, has period one in `t`. -/
+{lean}`t`, for data $`(J_t, 0, H_t dt)` of period one in {lean}`t`, has period one in {lean}`t`. -/
 private lemma floerJetCoeff_add_one (ω : SymplecticForm V) {J : ℝ → V → AlmostComplexStructure V}
     (hJper : ∀ t y, J (t + 1) y = J t y) {H : ℝ → V → ℝ} (hHper : Periodic H 1)
     {u : ℝ × ℝ → V} (huper : ∀ s t, u (s, t + 1) = u (s, t)) (s t : ℝ) :
@@ -85,17 +91,18 @@ private lemma floerJetCoeff_add_one (ω : SymplecticForm V) {J : ℝ → V → A
   simp only [Prod.snd_add, add_zero, hJper, hHper _, hu, Prod.mk_add_mk] at h
   exact h.symm
 
-/-- **The cokernel of the universal linearized Floer operator along a Floer trajectory is
-trivial** (Floer, Hofer and Salamon). Let `J_t` be a `Cⁿ` family of almost complex structures
-preserving `ω`, `2 ≤ n`, of period one in `t`, and let `u` be a nonstationary `C²` Floer
-trajectory `∂s u + J_t(u) (∂t u - X_{H_t}(u)) = 0` of a `C³` Hamiltonian of period one in `t`,
-with `J_t` tamed by `ω` along `u`. Let `u` have period one in `t`, with loops converging
-uniformly to continuous one-periodic loops `x₋` and `x₊` at `∓∞` and slice defects
-`∂t u - X_{H_t}(u)` tending uniformly to zero there. If `η ∈ L²(ℝ × [0, 1], V)` is orthogonal to
-the range of the Sobolev realization `D_u : W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)` of the linearized
-operator, and to every variation `Y_t(u) (∂t u - X_{H_t}(u))` of the Floer operator along
-`J + τ Y`, for `Cⁿ` fields `Y` of period one in `t`, vanishing outside a compact set of `V` and
-tangent to the compatible structures, then `η = 0`. -/
+/-- *The cokernel of the universal linearized Floer operator along a Floer trajectory is trivial*
+(Floer, Hofer and Salamon). Let $`J_t` be a $`C^n` family of almost complex structures preserving
+{lean}`ω`, $`2 \le n`, of period one in $`t`, and let {lean}`u` be a nonstationary $`C^2` Floer
+trajectory $`\partial s u + J_t(u) (\partial t u - X_{H_t}(u)) = 0` of a $`C^3` Hamiltonian of
+period one in $`t`, with $`J_t` tamed by {lean}`ω` along {lean}`u`. Let {lean}`u` have period one in
+$`t`, with loops converging uniformly to continuous one-periodic loops $`x_-` and $`x_+` at
+$`\mp\infty` and slice defects $`\partial t u - X_{H_t}(u)` tending uniformly to zero there. If
+$`\eta \in L^2(\mathbb{R} \times [0, 1], V)` is orthogonal to the range of the Sobolev realization
+$`D_u : W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)` of the linearized
+operator, and to every variation $`Y_t(u) (\partial t u - X_{H_t}(u))` of the Floer operator along
+$`J + \tau Y`, for $`C^n` fields $`Y` of period one in $`t`, vanishing outside a compact set of
+{lean}`V` and tangent to the compatible structures, then $`\eta = 0`. -/
 theorem eq_zero_of_forall_inner_floerSobolevOperator_eq_zero (ω : SymplecticForm V) {n : ℕ∞}
     {J : ℝ → V → AlmostComplexStructure V}
     (hJ : ContDiff ℝ n fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -175,20 +182,23 @@ section Surjective
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **The universal linearized Floer operator along a Floer trajectory is onto** (Floer, Hofer
-and Salamon). Let `F` be a finite-dimensional complex inner product space whose symplectic form
-`ω` is `Im ⟪·, ·⟫`, let `J_t` be a `Cⁿ` family of `ω`-compatible almost complex structures,
-`2 ≤ n`, of period one in `t`, and let `H` be a one-periodic, jointly `C³` Hamiltonian whose
-suspended vector field is globally Lipschitz, with one-periodic orbits `x₋` and `x₊` whose initial
-points are nondegenerate fixed points of the time-one map. Let `u` be a nonstationary `C²` Floer
-trajectory of `(J_t, H_t)` of period one in `t`, whose loops converge uniformly to `x₋` and `x₊`
-at `∓∞` with slice defects `∂t u - X_{H_t}(u)` tending uniformly to zero there, and of finite
-energy: the slice defect is square integrable on the strip.
+/-- *The universal linearized Floer operator along a Floer trajectory is onto* (Floer, Hofer and
+Salamon). Let {lean}`F` be a finite-dimensional complex inner product space whose symplectic form
+{lean}`ω` is $`\operatorname{Im} \langle \cdot, \cdot \rangle`, let $`J_t` be a $`C^n` family of
+{lean}`ω`-compatible almost complex structures, $`2 \le n`, of period one in $`t`, and let {lean}`H`
+be a one-periodic, jointly $`C^3` Hamiltonian whose suspended vector field is globally Lipschitz,
+with one-periodic orbits $`x_-` and $`x_+` whose initial points are nondegenerate fixed points of
+the time-one map. Let {lean}`u` be a nonstationary $`C^2` Floer trajectory of $`(J_t, H_t)` of
+period one in $`t`, whose loops converge uniformly to $`x_-` and $`x_+` at $`\mp\infty` with slice
+defects $`\partial t u - X_{H_t}(u)` tending uniformly to zero there, and of finite energy: the
+slice defect is square integrable on the strip.
 
-Then there are finitely many `Cⁿ` fields `Y₁, …, Y_N` of period one in `t`, vanishing outside a
-compact set of `F` and tangent to the compatible structures, such that with `yᵢ` the variation
-`Yᵢ(u) (∂t u - X_{H_t}(u))` of the Floer operator along `J + τ Yᵢ`, the operator
-`(ξ, c) ↦ D_u ξ + ∑ cᵢ yᵢ` from `W^{1,2}(ℝ × S¹, F) × ℝᴺ` to `L²(ℝ × S¹, F)` is onto. -/
+Then there are finitely many $`C^n` fields $`Y_1, \ldots, Y_N` of period one in $`t`, vanishing
+outside a compact set of {lean}`F` and tangent to the compatible structures, such that with $`y_i`
+the variation $`Y_i(u) (\partial t u - X_{H_t}(u))` of the Floer operator along $`J + \tau Y_i`, the
+operator $`(\xi, c) \mapsto D_u \xi + \sum c_i y_i` from
+$`W^{1,2}(\mathbb{R} \times S^1, F) \times \mathbb{R}^N` to $`L^2(\mathbb{R} \times S^1, F)` is
+onto. -/
 theorem exists_surjective_floerSobolevOperator_coprod (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {n : ℕ∞} {J : ℝ → F → AlmostComplexStructure F}
     (hJ : ContDiff ℝ n fun p : ℝ × F ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap)

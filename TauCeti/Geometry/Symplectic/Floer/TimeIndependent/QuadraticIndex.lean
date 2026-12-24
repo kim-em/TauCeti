@@ -14,60 +14,70 @@ import TauCeti.Analysis.Normed.Operator.Rotation.Loop
 import TauCeti.Analysis.Sobolev.Cylinder.Frame
 import TauCeti.Geometry.Symplectic.Floer.TimeIndependent.MorseIndex
 import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of the Floer operator between quadratic Hamiltonians at every rate
 
-Let `F` be a finite-dimensional complex inner product space of complex dimension `n`, with the
-symplectic form `ω = Im ⟪·, ·⟫` and the complex structure `i`. For `c ∈ ℝ` the quadratic
-Hamiltonian `(c / 2) ‖y‖²` has the Hamiltonian vector field `-c i y`, whose flow turns `F` by the
-angle `-c t`. For `c ∉ 2π ℤ` its only one-periodic orbit is the constant orbit at the origin,
-which is nondegenerate, of Conley–Zehnder index `-n (2 ⌊c / 2π⌋ + 1)`
-(`TauCeti.orbitConleyZehnderIndex_mul_norm_sq`). This file computes the index of the linearized
-Floer operator between two such orbits, at every pair of non-resonant rates `c₋, c₊ ∉ 2π ℤ`:
+Let $`F` be a finite-dimensional complex inner product space of complex dimension $`n`, with the
+symplectic form $`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle` and the complex structure
+$`i`. For $`c \in \mathbb{R}` the quadratic Hamiltonian $`(c / 2) \|y\|^2` has the Hamiltonian
+vector field $`-c i y`, whose flow turns $`F` by the angle $`-c t`. For $`c \notin 2\pi \mathbb{Z}`
+its only one-periodic orbit is the constant orbit at the origin, which is nondegenerate, of
+Conley–Zehnder index $`-n (2 \lfloor c / 2\pi\rfloor + 1)`
+({name}`TauCeti.orbitConleyZehnderIndex_mul_norm_sq`). This file computes the index of the
+linearized Floer operator between two such orbits, at every pair of non-resonant rates
+$`c_-, c_+ \notin 2\pi \mathbb{Z}`:
 
-`ind D_u = 2 n (⌊c₋ / 2π⌋ - ⌊c₊ / 2π⌋) = CZ(c₊) - CZ(c₋)`
+$`\operatorname{ind} D_u = 2 n (\lfloor c_- / 2\pi\rfloor - \lfloor c_+ / 2\pi\rfloor) = \operatorname{CZ}(c_+) - \operatorname{CZ}(c_-)`
 
 for any compatible Floer data cylindrical near the ends with the end Hamiltonians
-`(c± / 2) ‖y‖²` and any map `u` asymptotic to the origin at both ends
-(`TauCeti.SymplecticForm.index_floerSobolevOperator_div_two_mul_norm_sq`).
-Equivalently, the Cauchy–Riemann operator `∂s + i ∂t - c(s)` on `W^{1,2}(ℝ × S¹, F)`, with `c`
-equal to `c₋` near `-∞` and to `c₊` near `+∞`, has index `2 n (⌊c₋ / 2π⌋ - ⌊c₊ / 2π⌋)`
-(`TauCeti.CylinderSobolev.index_scalarCauchyRiemannOperator`). The index changes by `2 n` each time
-one of the rates crosses a multiple of `2π`, and these are the normalizations of the index of the
-Floer operator along cylinders as a difference of Conley–Zehnder indices.
+$`(c_\pm / 2) \|y\|^2` and any map $`u` asymptotic to the origin at both ends
+({forward}`TauCeti.SymplecticForm.index_floerSobolevOperator_div_two_mul_norm_sq`). Equivalently,
+the Cauchy–Riemann operator $`\partial s + i \partial t - c(s)` on
+$`W^{1,2}(\mathbb{R} \times S^1, F)`, with $`c` equal to $`c_-` near $`-\infty` and to $`c_+` near
+$`+\infty`, has index $`2 n (\lfloor c_- / 2\pi\rfloor - \lfloor c_+ / 2\pi\rfloor)`
+({forward}`TauCeti.CylinderSobolev.index_scalarCauchyRiemannOperator`). The index changes by $`2 n`
+each time one of the rates crosses a multiple of $`2\pi`, and these are the normalizations of the
+index of the Floer operator along cylinders as a difference of Conley–Zehnder indices.
 
 The index is the constant-orbit case of the orbit Conley–Zehnder difference
-(`index_floerSobolevOperator_eq_orbitConleyZehnderIndex_sub_of_fderiv_eq_zero`, in the
-namespace `TauCeti.SymplecticForm`), with the Conley–Zehnder index of the origin read off from
-`TauCeti.orbitConleyZehnderIndex_mul_norm_sq`.
+({name (full := TauCeti.SymplecticForm.index_floerSobolevOperator_eq_orbitConleyZehnderIndex_sub_of_fderiv_eq_zero)}`index_floerSobolevOperator_eq_orbitConleyZehnderIndex_sub_of_fderiv_eq_zero`,
+in the namespace {name}`TauCeti.SymplecticForm`), with the Conley–Zehnder index of the origin read
+off from {name}`TauCeti.orbitConleyZehnderIndex_mul_norm_sq`.
 
-Separately, for every real coefficient `c`, the index of `∂s + i ∂t - c(s)` is invariant under
-shifting `c` by `2π k`: reading `∂s + i ∂t - c(s)` in the loop of frames `t ↦ e^{2π i k t}`
-(`TauCeti.windingRotationLoop`) gives `∂s + i ∂t - (c(s) + 2π k)`
-(`TauCeti.CylinderSobolev.index_scalarCauchyRiemannOperator_add_two_pi_mul_intCast`, from
-`TauCeti.CylinderSobolev.index_jetOperator_firstOrderJetCoeff_trivializedCoeff`).
+Separately, for every real coefficient $`c`, the index of $`\partial s + i \partial t - c(s)` is
+invariant under shifting $`c` by $`2\pi k`: reading $`\partial s + i \partial t - c(s)` in the loop
+of frames $`t \mapsto e^{2\pi i k t}` ({name}`TauCeti.windingRotationLoop`) gives
+$`\partial s + i \partial t - (c(s) + 2\pi k)`
+({forward}`TauCeti.CylinderSobolev.index_scalarCauchyRiemannOperator_add_two_pi_mul_intCast`, from
+{name}`TauCeti.CylinderSobolev.index_jetOperator_firstOrderJetCoeff_trivializedCoeff`).
 
 ## Main results
 
-* `TauCeti.CylinderSobolev.index_scalarCauchyRiemannOperator_add_two_pi_mul_intCast`: the index of
-  `∂s + i ∂t - c(s)` does not change when `c` is shifted by a multiple of `2π`.
-* `TauCeti.SymplecticForm.index_floerSobolevOperator_div_two_mul_norm_sq`: the index of the
-  linearized Floer operator between the origins of `(c₋ / 2) ‖y‖²` and `(c₊ / 2) ‖y‖²` is
-  `2 n (⌊c₋ / 2π⌋ - ⌊c₊ / 2π⌋)`.
-* `TauCeti.CylinderSobolev.index_scalarCauchyRiemannOperator`: the index of `∂s + i ∂t - c(s)`,
-  which is Fredholm (`TauCeti.CylinderSobolev.isFredholm_scalarCauchyRiemannOperator`).
-* `isFredholm_and_index_floerSobolevOperator_continuationHomotopy_div_two_mul_norm_sq`, in the
-  namespace `TauCeti.SymplecticForm`: along `0`, the continuation cylinder from `(a / 2) ‖y‖²` to
-  `(b / 2) ‖y‖²` is Fredholm of index `2 n (⌊a / 2π⌋ - ⌊b / 2π⌋)`.
+* {forward}`TauCeti.CylinderSobolev.index_scalarCauchyRiemannOperator_add_two_pi_mul_intCast`: the
+  index of $`\partial s + i \partial t - c(s)` does not change when $`c` is shifted by a multiple of
+  $`2\pi`.
+* {forward}`TauCeti.SymplecticForm.index_floerSobolevOperator_div_two_mul_norm_sq`: the index of the
+  linearized Floer operator between the origins of $`(c_- / 2) \|y\|^2` and $`(c_+ / 2) \|y\|^2` is
+  $`2 n (\lfloor c_- / 2\pi\rfloor - \lfloor c_+ / 2\pi\rfloor)`.
+* {forward}`TauCeti.CylinderSobolev.index_scalarCauchyRiemannOperator`: the index of
+  $`\partial s + i \partial t - c(s)`, which is Fredholm
+  ({forward}`TauCeti.CylinderSobolev.isFredholm_scalarCauchyRiemannOperator`).
+* {forward (full := TauCeti.SymplecticForm.isFredholm_and_index_floerSobolevOperator_continuationHomotopy_div_two_mul_norm_sq)}`isFredholm_and_index_floerSobolevOperator_continuationHomotopy_div_two_mul_norm_sq`,
+  in the namespace {name}`TauCeti.SymplecticForm`: along $`0`, the continuation cylinder from
+  $`(a / 2) \|y\|^2` to $`(b / 2) \|y\|^2` is Fredholm of index
+  $`2 n (\lfloor a / 2\pi\rfloor - \lfloor b / 2\pi\rfloor)`.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the index of the operators `∂s + J ∂t + S` on the cylinder as
-  a difference of Conley–Zehnder indices, its normalization and its catenation law.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the index of the operators $`\partial s + J \partial t + S` on
+  the cylinder as a difference of Conley–Zehnder indices, its normalization and its catenation law.
 * D. Salamon and E. Zehnder, *Morse theory for periodic solutions of Hamiltonian systems and the
-  Maslov index*, Comm. Pure Appl. Math. **45** (1992), 1303–1360.
+  Maslov index*, Comm. Pure Appl. Math. *45* (1992), 1303–1360.
 -/
 
 public section
@@ -87,23 +97,24 @@ section Rotation
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
 
 variable (F) in
-/-- Multiplication by `i`, as a real-linear map. -/
+/-- Multiplication by $`i`, as a real-linear map. -/
 private abbrev complexI : F →L[ℝ] F :=
   (AlmostComplexStructure.ofComplexModule F).toLinearMap.toContinuousLinearMap
 
 private theorem complexI_apply (v : F) : complexI F v = Complex.I • v := by
   simp [AlmostComplexStructure.ofComplexModule_apply]
 
-/-- The rotations commute with multiplication by `i`. -/
+/-- The rotations commute with multiplication by $`i`. -/
 private theorem complexI_comp_windingRotationLoop (k : ℤ) (t : ℝ) :
     (complexI F).comp (windingRotationLoop F k t) =
       (windingRotationLoop F k t).comp (complexI F) := by
   ext v
   simp only [ContinuousLinearMap.comp_apply, complexI_apply, windingRotationLoop_apply_smul]
 
-/-- **The coefficient of `∂s + i ∂t - c` in the rotating frame.** Writing `∂s + i ∂t - c` as
-`∂s + i (∂t - S)` with `S = -c i`, the trivialization of `S` along the loop of rotations
-`t ↦ e^{2π i k t}` is `-(c + 2π k) i`. -/
+/-- *The coefficient of $`\partial s + i \partial t - c` in the rotating frame.* Writing
+$`\partial s + i \partial t - c` as $`\partial s + i (\partial t - S)` with $`S = -c i`, the
+trivialization of $`S` along the loop of rotations $`t \mapsto e^{2\pi i k t}` is
+$`-(c + 2\pi k) i`. -/
 private theorem trivializedCoeff_windingRotationLoop (k : ℤ) (c t : ℝ) :
     trivializedCoeff (windingRotationLoop F k) (fun _ ↦ -c • complexI F) t =
       -(c + 2 * π * k) • complexI F := by
@@ -120,7 +131,8 @@ private theorem trivializedCoeff_windingRotationLoop (k : ℤ) (c t : ℝ) :
   push_cast at hx ⊢
   linear_combination (-(c : ℂ) * Complex.I - k * (2 * π * Complex.I)) * hx
 
-/-- The coefficient field of `∂s + i ∂t - c(s)`, written as `∂s + i (∂t - S)` with `S = -c i`. -/
+/-- The coefficient field of $`\partial s + i \partial t - c(s)`, written as
+$`\partial s + i (\partial t - S)` with $`S = -c i`. -/
 private theorem firstOrderJetCoeff_neg_comp_neg_smul (c : ℝ) :
     firstOrderJetCoeff (complexI F) (-(complexI F).comp (-c • complexI F)) =
       firstOrderJetCoeff (complexI F) (-c • ContinuousLinearMap.id ℝ F) := by
@@ -132,9 +144,9 @@ private theorem firstOrderJetCoeff_neg_comp_neg_smul (c : ℝ) :
   rw [show Complex.I * (((-c : ℝ) : ℂ) * Complex.I) = -((-c : ℝ) : ℂ) by
     linear_combination ((-c : ℝ) : ℂ) * Complex.I_sq, neg_smul, neg_neg]
 
-/-- The index of `∂s + i ∂t - c(s)` is invariant under shifting `c` by `2π k`, when the coefficient
-field of `∂s + i ∂t - c(s)` is essentially bounded: the shifted operator is the operator read in
-the loop of frames `t ↦ e^{2π i k t}`. -/
+/-- The index of $`\partial s + i \partial t - c(s)` is invariant under shifting {lean}`c` by
+$`2\pi k`, when the coefficient field of $`\partial s + i \partial t - c(s)` is essentially bounded:
+the shifted operator is the operator read in the loop of frames $`t \mapsto e^{2\pi i k t}`. -/
 private theorem index_scalarCauchyRiemannOperator_add_two_pi_mul_intCast_of_memLp {c : ℝ → ℝ}
     (hM : MemLp (fun z : ℝ × ℝ ↦ firstOrderJetCoeff (complexI F)
       (-c z.1 • ContinuousLinearMap.id ℝ F)) ∞ stripMeasure) (k : ℤ) :
@@ -149,11 +161,12 @@ private theorem index_scalarCauchyRiemannOperator_add_two_pi_mul_intCast_of_memL
   rw [scalarCauchyRiemannOperator_def, scalarCauchyRiemannOperator_def]
   exact h
 
-/-- **The index is invariant under shifting the rate by `2π k`.** For every real coefficient `c`
-and every integer `k`, the operators `∂s + i ∂t - c(s)` and `∂s + i ∂t - (c(s) + 2π k)` on
-`W^{1,2}(ℝ × S¹, F)` have the same index. When `c` is essentially bounded, the second operator is
-the first read in the loop of frames `t ↦ e^{2π i k t}`, which turns `i ∂t` into `i ∂t - 2π k`;
-otherwise both operators are `0`. -/
+/-- *The index is invariant under shifting the rate by $`2\pi k`.* For every real coefficient
+{lean}`c` and every integer {lean}`k`, the operators $`\partial s + i \partial t - c(s)` and
+$`\partial s + i \partial t - (c(s) + 2\pi k)` on $`W^{1,2}(\mathbb{R} \times S^1, F)` have the same
+index. When {lean}`c` is essentially bounded, the second operator is the first read in the loop of
+frames $`t \mapsto e^{2\pi i k t}`, which turns $`i \partial t` into $`i \partial t - 2\pi k`;
+otherwise both operators are $`0`. -/
 theorem index_scalarCauchyRiemannOperator_add_two_pi_mul_intCast (c : ℝ → ℝ) (k : ℤ) :
     (scalarCauchyRiemannOperator F fun s ↦ c s + 2 * π * k).index =
       (scalarCauchyRiemannOperator F c).index := by
@@ -184,8 +197,10 @@ section Quadratic
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- The data `(i, 0, (c(s) / 2) ‖y‖²)` of a coefficient `c` equal to `c₋` for `s ≤ -R` and to
-`c₊` for `s ≥ R` are cylindrical near the ends, with the Hamiltonians `(c± / 2) ‖y‖²`. -/
+/-- The data $`(i, 0, (c(s) / 2) \|y\|^2)` of a coefficient {lean}`c` equal to $`c_-` for
+$`s \le -R` and to $`c_+` for $`s \ge R` are cylindrical near the ends, with the Hamiltonians
+$`(c_\pm / 2) \|y\|^2`.
+-/
 private theorem isCylindricalNearEnds_div_two_mul_norm_sq {c : ℝ → ℝ} (hc : ContDiff ℝ 2 c)
     {cm cp R : ℝ} (hcm : ∀ s ≤ -R, c s = cm) (hcp : ∀ s, R ≤ s → c s = cp) (v : ℝ × ℝ → F) :
     Floer.IsCylindricalNearEnds (fun _ _ ↦ AlmostComplexStructure.ofComplexModule F)
@@ -204,7 +219,7 @@ private theorem isCylindricalNearEnds_div_two_mul_norm_sq {c : ℝ → ℝ} (hc 
     (contDiff_uncurry_div_two_mul_norm_sq ℂ (c := fun z : ℝ × ℝ ↦ c z.1)
       (hc.comp contDiff_fst)).contDiffAt
 
-/-- The constant map at the origin has vanishing slice defects for `(c / 2) ‖y‖²`. -/
+/-- The constant map at the origin has vanishing slice defects for $`(c / 2) \|y\|^2`. -/
 private theorem tendstoUniformlyOn_sliceDefect_const_zero (c : ℝ) (l : Filter ℝ) :
     TendstoUniformlyOn (fun s t ↦ sliceDefect
       (fun _ ↦ (imInnerSymplecticForm F).hamiltonianVectorField fun y ↦ c / 2 * ‖y‖ ^ 2)
@@ -214,16 +229,18 @@ private theorem tendstoUniformlyOn_sliceDefect_const_zero (c : ℝ) (l : Filter 
   simp only [h]
   exact tendstoUniformlyOn_const _ _ _
 
-/-- **The index of the linearized Floer operator between quadratic Hamiltonians.** Let `F` be a
-finite-dimensional complex inner product space of complex dimension `n`, with the symplectic form
-`Im ⟪·, ·⟫`, and let `c₋, c₊ ∉ 2π ℤ`, so that the origin is a nondegenerate constant orbit of the
-quadratic Hamiltonians `(c± / 2) ‖y‖²`. Let the Floer data `(J, K_s, K_t)` be `C¹` (with `C²`
-Hamiltonians) on the whole cylinder, compatible with `Im ⟪·, ·⟫` and cylindrical near the ends with
-the Hamiltonian `(c₋ / 2) ‖y‖²` at `-∞` and `(c₊ / 2) ‖y‖²` at `+∞`, and let `u` be a `C¹` map
-whose loops converge uniformly to the origin at both ends, with slice defects tending uniformly to
-zero there. Then the realization `D_u : W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` of the linearized
-Floer operator has index `2 n (⌊c₋ / 2π⌋ - ⌊c₊ / 2π⌋)`. It is Fredholm by
-`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`. -/
+/-- *The index of the linearized Floer operator between quadratic Hamiltonians.* Let {lean}`F` be a
+finite-dimensional complex inner product space of complex dimension $`n`, with the symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let $`c_-, c_+ \notin 2\pi \mathbb{Z}`, so
+that the origin is a nondegenerate constant orbit of the quadratic Hamiltonians
+$`(c_\pm / 2) \|y\|^2`. Let the Floer data $`(J, K_s, K_t)` be $`C^1` (with $`C^2` Hamiltonians) on
+the whole cylinder, compatible with $`\operatorname{Im} \langle \cdot, \cdot \rangle` and
+cylindrical near the ends with the Hamiltonian $`(c_- / 2) \|y\|^2` at $`-\infty` and
+$`(c_+ / 2) \|y\|^2` at $`+\infty`, and let {lean}`u` be a $`C^1` map whose loops converge uniformly
+to the origin at both ends, with slice defects tending uniformly to zero there. Then the realization
+$`D_u : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)` of the linearized Floer
+operator has index $`2 n (\lfloor c_- / 2\pi\rfloor - \lfloor c_+ / 2\pi\rfloor)`. It is Fredholm by
+{name}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`. -/
 theorem index_floerSobolevOperator_div_two_mul_norm_sq {cm cp : ℝ}
     (hcm : ∀ k : ℤ, cm ≠ 2 * π * k) (hcp : ∀ k : ℤ, cp ≠ 2 * π * k)
     {J : ℝ × ℝ → F → AlmostComplexStructure F} {Ks Kt : ℝ × ℝ → F → ℝ}
@@ -278,12 +295,15 @@ namespace TauCeti.CylinderSobolev
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **The index of `∂s + i ∂t - c(s)`.** Let `F` be a finite-dimensional complex inner product
-space of complex dimension `n`, and let `c` be a `C²` real coefficient equal to `c₋` near `-∞` and
-to `c₊` near `+∞`, with `c₋, c₊ ∉ 2π ℤ`. Then the operator `∂s + i ∂t - c(s)` from
-`W^{1,2}(ℝ × S¹, F)` to `L²(ℝ × S¹, F)` has index `2 n (⌊c₋ / 2π⌋ - ⌊c₊ / 2π⌋)`. On the Fourier
-mode `e^{2π i k t}` it is `d/ds - (c(s) + 2π k)`, which has index `2 n`, `-2 n` or `0` according as
-`c + 2π k` changes sign from positive to negative, from negative to positive, or not at all. -/
+/-- *The index of $`\partial s + i \partial t - c(s)`.* Let {lean}`F` be a finite-dimensional
+complex inner product space of complex dimension $`n`, and let {lean}`c` be a $`C^2` real
+coefficient equal to $`c_-` near $`-\infty` and to $`c_+` near $`+\infty`, with
+$`c_-, c_+ \notin 2\pi \mathbb{Z}`. Then the operator $`\partial s + i \partial t - c(s)` from
+$`W^{1,2}(\mathbb{R} \times S^1, F)` to $`L^2(\mathbb{R} \times S^1, F)` has index
+$`2 n (\lfloor c_- / 2\pi\rfloor - \lfloor c_+ / 2\pi\rfloor)`. On the Fourier mode
+$`e^{2\pi i k t}` it is $`d/ds - (c(s) + 2\pi k)`, which has index $`2 n`, $`-2 n` or $`0` according
+as $`c + 2\pi k` changes sign from positive to negative, from negative to positive, or not at all.
+-/
 theorem index_scalarCauchyRiemannOperator {c : ℝ → ℝ} (hc : ContDiff ℝ 2 c) {cm cp : ℝ}
     (hcm : ∀ᶠ s in atBot, c s = cm) (hcp : ∀ᶠ s in atTop, c s = cp)
     (hcm' : ∀ k : ℤ, cm ≠ 2 * π * k) (hcp' : ∀ k : ℤ, cp ≠ 2 * π * k) :
@@ -305,10 +325,12 @@ theorem index_scalarCauchyRiemannOperator {c : ℝ → ℝ} (hc : ContDiff ℝ 2
     (tendstoUniformlyOn_const _ _ _)
     (SymplecticForm.tendstoUniformlyOn_sliceDefect_const_zero _ _)
 
-/-- **`∂s + i ∂t - c(s)` is Fredholm.** Let `F` be a finite-dimensional complex inner product space,
-and let `c` be a `C²` real coefficient equal to `c₋` near `-∞` and to `c₊` near `+∞`, with
-`c₋, c₊ ∉ 2π ℤ`. Then the operator `∂s + i ∂t - c(s)` from `W^{1,2}(ℝ × S¹, F)` to
-`L²(ℝ × S¹, F)` is Fredholm, of the index `index_scalarCauchyRiemannOperator`. -/
+/-- *$`\partial s + i \partial t - c(s)` is Fredholm.* Let {lean}`F` be a finite-dimensional complex
+inner product space, and let {lean}`c` be a $`C^2` real coefficient equal to $`c_-` near $`-\infty`
+and to $`c_+` near $`+\infty`, with $`c_-, c_+ \notin 2\pi \mathbb{Z}`. Then the operator
+$`\partial s + i \partial t - c(s)` from $`W^{1,2}(\mathbb{R} \times S^1, F)` to
+$`L^2(\mathbb{R} \times S^1, F)` is Fredholm, of the index
+{name}`index_scalarCauchyRiemannOperator`. -/
 theorem isFredholm_scalarCauchyRiemannOperator {c : ℝ → ℝ} (hc : ContDiff ℝ 2 c) {cm cp : ℝ}
     (hcm : ∀ᶠ s in atBot, c s = cm) (hcp : ∀ᶠ s in atTop, c s = cp)
     (hcm' : ∀ k : ℤ, cm ≠ 2 * π * k) (hcp' : ∀ k : ℤ, cp ≠ 2 * π * k) :
@@ -347,10 +369,11 @@ open Floer
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **The continuation cylinder between quadratic Hamiltonians.** For `a, b ∉ 2πℤ`, the
-realization `W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` of the linearized operator of the continuation
-homotopy from `(a / 2) ‖y‖²` to `(b / 2) ‖y‖²`, along the constant map `0`, is Fredholm of index
-`2 n (⌊a / 2π⌋ - ⌊b / 2π⌋)`. -/
+/-- *The continuation cylinder between quadratic Hamiltonians.* For $`a, b \notin 2\pi\mathbb{Z}`,
+the realization $`W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)` of the
+linearized operator of the continuation homotopy from $`(a / 2) \|y\|^2` to $`(b / 2) \|y\|^2`,
+along the constant map $`0`, is Fredholm of index
+$`2 n (\lfloor a / 2\pi\rfloor - \lfloor b / 2\pi\rfloor)`. -/
 theorem isFredholm_and_index_floerSobolevOperator_continuationHomotopy_div_two_mul_norm_sq
     {a b : ℝ} (ha : ∀ k : ℤ, a ≠ 2 * π * k) (hb : ∀ k : ℤ, b ≠ 2 * π * k) :
     ((imInnerSymplecticForm F).floerSobolevOperator 2
@@ -377,7 +400,7 @@ theorem isFredholm_and_index_floerSobolevOperator_continuationHomotopy_div_two_m
   exact ⟨CylinderSobolev.isFredholm_scalarCauchyRiemannOperator hc hm hp ha hb,
     CylinderSobolev.index_scalarCauchyRiemannOperator hc hm hp ha hb⟩
 
-/-- Along the constant map `0`, the coefficient field on jets of the continuation homotopy between
+/-- Along the constant map $`0`, the coefficient field on jets of the continuation homotopy between
 quadratic Hamiltonians is bounded. -/
 theorem norm_floerJetCoeff_continuationHomotopy_div_two_mul_norm_sq_le (a b : ℝ)
     (ζ : ℝ × ℝ) :

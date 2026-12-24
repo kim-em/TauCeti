@@ -7,36 +7,42 @@ module
 
 public import TauCeti.Geometry.Symplectic.Flux.Hamiltonian
 import TauCeti.Geometry.Manifold.Riemannian.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pullback of a form along the motion of a Hamiltonian diffeotopy
 
-Let `σ` be a two-form on a manifold `M` and let `φ_t`, `t ∈ [0, 1]`, be a smooth diffeotopy of
-`M` through diffeomorphisms preserving `σ`, with motion `Φ (x, t) = φ_t x` on the cylinder
-`M × [0, 1]` and a Hamiltonian `F` read along the motion (`TauCeti.Diffeotopy.HasHamiltonian`):
-`σ_{φ_t x}(∂ₜ φ_t x, dφ_t v) = d(F_t)_x(v)`. This file computes the whole pullback `Φ^* σ`. A
-tangent vector of the cylinder at `(x, t)` is `u = (v, a ∂ₜ)`, a spatial vector `v` plus a
-multiple of the unit time vector, and
+Let $`\sigma` be a two-form on a manifold $`M` and let $`\varphi_t`, $`t \in [0, 1]`, be a smooth
+diffeotopy of $`M` through diffeomorphisms preserving $`\sigma`, with motion
+$`\Phi (x, t) = \varphi_t x` on the cylinder $`M \times [0, 1]` and a Hamiltonian $`F` read along
+the motion ({name}`TauCeti.Diffeotopy.HasHamiltonian`):
+$`\sigma_{\varphi_t x}(\partial_t \varphi_t x, d\varphi_t v) = d(F_t)_x(v)`. This file computes the
+whole pullback $`\Phi^* \sigma`. A tangent vector of the cylinder at $`(x, t)` is
+$`u = (v, a \partial_t)`, a spatial vector $`v` plus a multiple of the unit time vector, and
 
-`(Φ^* σ)(u, u') = σ(v, v') + a d(F_t)(v') - b d(F_t)(v)`
+$`(\Phi^* \sigma)(u, u') = \sigma(v, v') + a\, d(F_t)(v') - b\, d(F_t)(v)`
 
-for `u = (v, a ∂ₜ)` and `u' = (v', b ∂ₜ)`
-(`TauCeti.Diffeotopy.HasHamiltonian.eval₂_mpullback_cylinderMap`). On two spatial vectors this is
-`σ`, because `φ_t` preserves `σ`; on `∂ₜ` and a spatial vector it is the defining identity of the
-Hamiltonian; and `σ(∂ₜ φ_t x, ∂ₜ φ_t x) = 0`. The right side is the value of
-`pr^* σ - d(F dt)`, by the formula `d(F dt) = dF ∧ dt` (`TauCeti.mextDeriv_smulTimeForm_apply`),
-in which the time derivative of `F` cancels: the motion of a Hamiltonian diffeotopy changes `σ`
-by the exact form `-d(F dt)`. Reading the motion along time reparametrizations, this is how the
-fibre forms of the mapping tori of isotopic monodromies are compared.
+for $`u = (v, a \partial_t)` and $`u' = (v', b \partial_t)`
+({forward}`TauCeti.Diffeotopy.HasHamiltonian.eval₂_mpullback_cylinderMap`). On two spatial vectors
+this is $`\sigma`, because $`\varphi_t` preserves $`\sigma`; on $`\partial_t` and a spatial vector
+it is the defining identity of the Hamiltonian; and
+$`\sigma(\partial_t \varphi_t x, \partial_t \varphi_t x) = 0`. The right side is the value of
+$`\operatorname{pr}^* \sigma - d(F\, dt)`, by the formula $`d(F\, dt) = dF \wedge dt`
+({name}`TauCeti.mextDeriv_smulTimeForm_apply`), in which the time derivative of $`F` cancels: the
+motion of a Hamiltonian diffeotopy changes $`\sigma` by the exact form $`-d(F\, dt)`. Reading the
+motion along time reparametrizations, this is how the fibre forms of the mapping tori of isotopic
+monodromies are compared.
 
 ## Main results
 
-* `TauCeti.Diffeotopy.HasHamiltonian.eval₂_mpullback_cylinderMap`: the pullback of `σ` along the
-  motion, on two tangent vectors of the cylinder.
+* {forward}`TauCeti.Diffeotopy.HasHamiltonian.eval₂_mpullback_cylinderMap`: the pullback of
+  $`\sigma` along the motion, on two tangent vectors of the cylinder.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 10.2 (Hamiltonian isotopies and the flux).
 -/
 
@@ -54,12 +60,13 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {J : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold J ∞ M] {σ : SmoothForm J M ℝ 2} {Φ : Diffeotopy J ∞ M} {F : M × unitInterval → ℝ}
 
-/-- **The pullback of `σ` along the motion of a Hamiltonian diffeotopy.** If every `φ_t` preserves
-`σ` and `F` is a Hamiltonian of `φ_t`, read along the motion `Φ (x, t) = φ_t x`, then on tangent
-vectors `u = (v, a ∂ₜ)` and `u' = (v', b ∂ₜ)` of the cylinder at `(x, t)`, where `a` and `b` are
-the time components of `u` and `u'` read in `ℝ`,
+/-- *The pullback of {lean}`σ` along the motion of a Hamiltonian diffeotopy.* If every $`\varphi_t`
+preserves {lean}`σ` and {lean}`F` is a Hamiltonian of $`\varphi_t`, read along the motion
+$`\Phi (x, t) = \varphi_t x`, then on tangent vectors $`u = (v, a \partial_t)` and
+$`u' = (v', b \partial_t)` of the cylinder at $`(x, t)`, where $`a` and $`b` are the time components
+of {lean}`u` and {lean}`u'` read in $`\mathbb{R}`,
 
-`(Φ^* σ)(u, u') = σ(v, v') + (a d(F_t)(v') - b d(F_t)(v))`. -/
+$`(\Phi^* \sigma)(u, u') = \sigma(v, v') + (a\, d(F_t)(v') - b\, d(F_t)(v))`. -/
 theorem HasHamiltonian.eval₂_mpullback_cylinderMap (h : Φ.HasHamiltonian σ F)
     (hΦσ : ∀ t, Φ.timeSlice t ∈ SmoothForm.diffeomorphStabilizer σ) (p : M × unitInterval)
     (u u' : TangentSpace (J.prod (𝓡∂ 1)) p) :

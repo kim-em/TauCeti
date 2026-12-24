@@ -14,111 +14,125 @@ import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Adjoint
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Patching semi-Fredholm estimates on punctured domains
 
-The semi-Fredholm estimate of the linearized Floer operator `D_u` on a punctured domain `S` with
-cylindrical ends is patched together from estimates on the ends and an `L²` estimate on a compact
-truncation of `S`, by cutting a section off with functions that are smooth on `S`. This file
+The semi-Fredholm estimate of the linearized Floer operator $`D_u` on a punctured domain $`S` with
+cylindrical ends is patched together from estimates on the ends and an $`L^2` estimate on a compact
+truncation of $`S`, by cutting a section off with functions that are smooth on $`S`. This file
 records the steps of the patching that do not depend on the domain.
 
-* `TauCeti.Floer.setIntegral_sobolevDensity_le_setIntegral_sobolevDensity_smul`: where a cutoff
-  `f` is `1` to first order, a section `ξ` and its cut-off `f ξ` have the same energy density.
-* `TauCeti.SymplecticForm.integral_norm_floerLinearization_fun_smul_sq_le`: for a function `f`
-  smooth on an open set `S` with `|f| ≤ 1` there, whose derivative is supported in a compact set
-  `K` and bounded by `M` there, and for `‖J‖ ≤ B` along `u` on `K`, a `C²` section `ξ` with compact
-  support in `S` satisfies `∫ ‖D_u (f ξ)‖² ≤ 2 ∫ ‖D_u ξ‖² + 2 (M (1 + B))² ∫_K ‖ξ‖²`.
-* `TauCeti.Floer.exists_forall_sum_setIntegral_add_setIntegral_le_of_forall_le`: for a monotone
-  family of compact truncations `K T`, an estimate at every height `R₀` of the energy on the ends
-  beyond `R₀ + 1` plus the energy on `K R₀`, by `C' (X ξ + ∫_{K (R₀ + 1)} ‖ξ‖²)`, gives the estimate
-  at a single height `T` of the energy on the ends beyond `T` plus the energy on `K T`.
-* `TauCeti.SymplecticForm.setIntegral_sobolevDensity_le_mul_integral_floerLinearization_smul_add`:
-  the core estimate. If `D_u` satisfies an `L²` estimate on sections supported in a compact set
-  `K`, and the cutoff `f` is `1` to first order on `K₀ ⊆ K` with `f ξ` supported in `K`, the
-  energy of `ξ` on `K₀` is at most `C₀ (∫ ‖D_u (f ξ)‖² + ∫_K ‖ξ‖²) + ∫_K ‖ξ‖²`.
-* `TauCeti.Floer.sum_add_le_mul_add`: the arithmetic that sums the end and core estimates into
-  one constant times `∫ ‖D_u ξ‖² + ∫_K ‖ξ‖²`.
+* {forward}`TauCeti.Floer.setIntegral_sobolevDensity_le_setIntegral_sobolevDensity_smul`: where a
+  cutoff $`f` is $`1` to first order, a section $`\xi` and its cut-off $`f \xi` have the same energy
+  density.
+* {forward}`TauCeti.SymplecticForm.integral_norm_floerLinearization_fun_smul_sq_le`: for a function
+  $`f` smooth on an open set $`S` with $`|f| \le 1` there, whose derivative is supported in a
+  compact set $`K` and bounded by $`M` there, and for $`\|J\| \le B` along $`u` on $`K`, a $`C^2`
+  section $`\xi` with compact support in $`S` satisfies
+  $`\int \|D_u(f \xi)\|^2 \le 2 \int \|D_u \xi\|^2 + 2 (M (1 + B))^2 \int_K \|\xi\|^2`.
+* {forward}`TauCeti.Floer.exists_forall_sum_setIntegral_add_setIntegral_le_of_forall_le`: for a
+  monotone family of compact truncations $`K(T)`, an estimate at every height $`R_0` of the energy
+  on the ends beyond $`R_0 + 1` plus the energy on $`K R_0`, by
+  $`C' \left(X(\xi) + \int_{K(R_0 + 1)} \|\xi\|^2\right)`, gives the estimate at a single height
+  $`T` of the energy on the ends beyond $`T` plus the energy on $`K(T)`.
+* {forward}`TauCeti.SymplecticForm.setIntegral_sobolevDensity_le_mul_integral_floerLinearization_smul_add`:
+  the core estimate. If $`D_u` satisfies an $`L^2` estimate on sections supported in a compact set
+  $`K`, and the cutoff $`f` is $`1` to first order on $`K_0 \subseteq K` with $`f \xi` supported in
+  $`K`, the energy of $`\xi` on $`K_0` is at most
+  $`C_0 \left(\int \|D_u(f \xi)\|^2 + \int_K \|\xi\|^2\right) + \int_K \|\xi\|^2`.
+* {forward}`TauCeti.Floer.sum_add_le_mul_add`: the arithmetic that sums the end and core estimates
+  into one constant times $`\int \|D_u \xi\|^2 + \int_K \|\xi\|^2`.
 
-The semi-Fredholm estimate of the formal adjoint `D_u^*`, whose kernel is the cokernel of `D_u`, is
-patched in the same way, for covector fields `η` read on the ends as `(0, 1)`-forms
-(`TauCeti.Floer.covectorPullback`) and with the `L²` norm of `D_u^* η` weighted by a weight `w`
-that is positive on `S`.
+The semi-Fredholm estimate of the formal adjoint $`D_u^*`, whose kernel is the cokernel of $`D_u`,
+is patched in the same way, for covector fields $`\eta` read on the ends as $`(0, 1)`-forms
+({name}`TauCeti.Floer.covectorPullback`) and with the $`L^2` norm of $`D_u^* \eta` weighted by a
+weight $`w` that is positive on $`S`.
 
-* `TauCeti.Floer.continuous_sobolevDensity_covectorPullback`: the energy density of a `C¹` covector
-  field supported in `S`, read in a `C²` chart, is continuous.
-* `TauCeti.SymplecticForm.integral_mul_norm_floerLinearizationAdjoint_fun_smul_sq_le`: with `K`,
-  `M` and `B` as above, a `C¹` cutoff `f` and `w ≤ Λ` on `K`, a `C¹` covector field `η` with
-  compact support in `S` satisfies
-  `∫ w ‖D_u^* (f η)‖² ≤ 2 ∫ w ‖D_u^* η‖² + 2 (M (1 + B))² Λ ∫_K ‖η‖²`.
-* `TauCeti.SymplecticForm.norm_floerLinearizationAdjoint_fun_smul_le_add_of_mem_Icc`: for
-  `0 ≤ f ≤ 1` and `g = f` or `g = 1 - f`, pointwise `‖D_u^* (g η)‖ ≤ ‖D_u^* η‖ + ‖e‖` for the error
-  `e = D_u^* (f η) - f D_u^* η` of the cutoff.
-* `TauCeti.Floer.fderiv_apply_of_comp_eq_smoothTransition` and
-  `TauCeti.SymplecticForm.floerLinearizationAdjoint_fun_smul_sub_of_comp_eq_smoothTransition`: for
-  a chart `φ` with complex-linear derivative `a' + i b'` and a cutoff `f` with
-  `f ∘ φ = ψ((s - a) / (b - a))`, the derivative of `f` at `φ ζ` is `β' (a', b') / (a'² + b'²)`, so
-  the error of the cutoff at `φ ζ` is `-(β' / det dφ) η'(ζ)` for `η` read in the chart.
-* `TauCeti.SymplecticForm.lintegral_mul_norm_floerLinearizationAdjoint_fun_smul_sub_sq_le`: for such
-  a chart `φ`, injective on the neck `[a, b] × [0, 1)` with `0 < ρ ≤ det dφ` there, and a cutoff `f`
-  whose derivative vanishes off the image of the neck, the lintegral of `ρ ‖e‖²` for the error `e`
-  is at most `(M / (b - a))²` times the `L²` norm of `η` read in `φ` over the neck.
-* `integral_mul_norm_floerLinearizationAdjoint_fun_smul_sq_le_of_lintegral_le`, in the namespace
-  `TauCeti.SymplecticForm`: for a `C¹` cutoff `0 ≤ f ≤ 1` on `S`, `g = f` or `g = 1 - f`, and a
-  bound `E` on the lintegral of `ρ ‖e‖²` for the error `e`,
-  `∫ ρ ‖D_u^* (g η)‖² ≤ 2 ∫ ρ ‖D_u^* η‖² + 2 E`.
-* `TauCeti.SymplecticForm.mul_integral_mul_norm_floerLinearizationAdjoint_sq_le_of_le`: if
-  `0 ≤ g ≤ w` on the support of `η`, then `C ∫ g ‖D_u^* η‖² ≤ max C 0 ∫ w ‖D_u^* η‖²`; this
-  replaces the weights of the end estimates by `w`.
-* `TauCeti.SymplecticForm.mul_integral_mul_norm_floerLinearizationAdjoint_sq_le`: more generally,
-  if `0 ≤ w₁ ≤ k w₂` on the support of `η`, then
-  `C ∫ w₁ ‖D_u^* η‖² ≤ max C 0 k ∫ w₂ ‖D_u^* η‖²`.
-* `setIntegral_sobolevDensity_le_mul_integral_mul_norm_floerLinearizationAdjoint_smul_add`, in the
-  namespace `TauCeti.SymplecticForm`: the core estimate of the adjoint. If `D_u^*` satisfies an
-  `L²` estimate on covector fields supported in `K`, `1 ≤ Λ w` on `K`, and the cutoff `f` is `1` to
-  first order on `K₀ ⊆ K` with `f η` supported in `K`, the energy of `η` on `K₀` is at most
-  `C₀ (Λ ∫ w ‖D_u^* (f η)‖² + ∫_K ‖η‖²)`.
-* `TauCeti.Floer.sum_add_le_mul_add_of_weight`: the arithmetic that sums the end and core
-  estimates of the adjoint into one constant times `∫ w ‖D_u^* η‖² + ∫_K ‖η‖²`.
-* `TauCeti.Floer.le_mul_of_le_two_mul_add_two_mul`: the arithmetic that closes the patching of
-  the adjoint at a long neck, absorbing the neck term of the cut pieces into the energy.
+* {forward}`TauCeti.Floer.continuous_sobolevDensity_covectorPullback`: the energy density of a
+  $`C^1` covector field supported in $`S`, read in a $`C^2` chart, is continuous.
+* {forward}`TauCeti.SymplecticForm.integral_mul_norm_floerLinearizationAdjoint_fun_smul_sq_le`: with
+  $`K`, $`M` and $`B` as above, a $`C^1` cutoff $`f` and $`w \le \Lambda` on $`K`, a $`C^1` covector
+  field $`\eta` with compact support in $`S` satisfies
+  $`\int w \|D_u^*(f \eta)\|^2 \le 2 \int w \|D_u^* \eta\|^2 + 2 (M (1 + B))^2 \Lambda \int_K \|\eta\|^2`.
+* {forward}`TauCeti.SymplecticForm.norm_floerLinearizationAdjoint_fun_smul_le_add_of_mem_Icc`: for
+  $`0 \le f \le 1` and $`g = f` or $`g = 1 - f`, pointwise
+  $`\|D_u^*(g \eta)\| \le \|D_u^* \eta\| + \|e\|` for the error $`e = D_u^*(f \eta) - f D_u^* \eta`
+  of the cutoff.
+* {forward}`TauCeti.Floer.fderiv_apply_of_comp_eq_smoothTransition` and
+  {forward}`TauCeti.SymplecticForm.floerLinearizationAdjoint_fun_smul_sub_of_comp_eq_smoothTransition`:
+  for a chart $`\varphi` with complex-linear derivative $`a' + i b'` and a cutoff $`f` with
+  $`f \circ \varphi = \psi((s - a) / (b - a))`, the derivative of $`f` at $`\varphi \zeta` is
+  $`\beta' (a', b') / (a'^2 + b'^2)`, so the error of the cutoff at $`\varphi \zeta` is
+  $`-(\beta' / \det d\varphi) \eta'(\zeta)` for $`\eta` read in the chart.
+* {forward}`TauCeti.SymplecticForm.lintegral_mul_norm_floerLinearizationAdjoint_fun_smul_sub_sq_le`:
+  for such a chart $`\varphi`, injective on the neck $`[a, b] \times [0, 1)` with
+  $`0 < \rho \le \det d\varphi` there, and a cutoff $`f` whose derivative vanishes off the image of
+  the neck, the lintegral of $`\rho \|e\|^2` for the error $`e` is at most $`(M / (b - a))^2` times
+  the $`L^2` norm of $`\eta` read in $`\varphi` over the neck.
+* {forward (full := TauCeti.SymplecticForm.integral_mul_norm_floerLinearizationAdjoint_fun_smul_sq_le_of_lintegral_le)}`integral_mul_norm_floerLinearizationAdjoint_fun_smul_sq_le_of_lintegral_le`,
+  in the namespace {name}`TauCeti.SymplecticForm`: for a $`C^1` cutoff $`0 \le f \le 1` on $`S`,
+  $`g = f` or $`g = 1 - f`, and a bound $`E` on the lintegral of $`\rho \|e\|^2` for the error $`e`,
+  $`\int \rho \|D_u^*(g \eta)\|^2 \le 2 \int \rho \|D_u^* \eta\|^2 + 2 E`.
+* {forward}`TauCeti.SymplecticForm.mul_integral_mul_norm_floerLinearizationAdjoint_sq_le_of_le`: if
+  $`0 \le g \le w` on the support of $`\eta`, then
+  $`C \int g \|D_u^* \eta\|^2 \le \max(C, 0) \int w \|D_u^* \eta\|^2`; this replaces the weights of
+  the end estimates by $`w`.
+* {forward}`TauCeti.SymplecticForm.mul_integral_mul_norm_floerLinearizationAdjoint_sq_le`: more
+  generally, if $`0 \le w_1 \le k w_2` on the support of $`\eta`, then
+  $`C \int w_1 \|D_u^* \eta\|^2 \le \max(C, 0) k \int w_2 \|D_u^* \eta\|^2`.
+* {forward (full := TauCeti.SymplecticForm.setIntegral_sobolevDensity_le_mul_integral_mul_norm_floerLinearizationAdjoint_smul_add)}`setIntegral_sobolevDensity_le_mul_integral_mul_norm_floerLinearizationAdjoint_smul_add`,
+  in the namespace {name}`TauCeti.SymplecticForm`: the core estimate of the adjoint. If $`D_u^*`
+  satisfies an $`L^2` estimate on covector fields supported in $`K`, $`1 \le \Lambda w` on $`K`, and
+  the cutoff $`f` is $`1` to first order on $`K_0 \subseteq K` with $`f \eta` supported in $`K`, the
+  energy of $`\eta` on $`K_0` is at most
+  $`C_0 \left(\Lambda \int w \|D_u^*(f \eta)\|^2 + \int_K \|\eta\|^2\right)`.
+* {forward}`TauCeti.Floer.sum_add_le_mul_add_of_weight`: the arithmetic that sums the end and core
+  estimates of the adjoint into one constant times $`\int w \|D_u^* \eta\|^2 + \int_K \|\eta\|^2`.
+* {forward}`TauCeti.Floer.le_mul_of_le_two_mul_add_two_mul`: the arithmetic that closes the patching
+  of the adjoint at a long neck, absorbing the neck term of the cut pieces into the energy.
 
 The injectivity estimate of the adjoint along a pre-glued map is patched at a long neck for the
-energy `TauCeti.SymplecticForm.adjointEnergy` of a covector field, read in a finite family `φ` of
-end charts beyond a height `T` plus its energy on a core `K`:
+energy {forward}`TauCeti.SymplecticForm.adjointEnergy` of a covector field, read in a finite family
+$`\varphi` of end charts beyond a height $`T` plus its energy on a core $`K`:
 
-* `TauCeti.SymplecticForm.adjointEnergy_le_add`: the energy splits along a cutoff, given
+* {forward}`TauCeti.SymplecticForm.adjointEnergy_le_add`: the energy splits along a cutoff, given
   integrability of the energy densities read in the end charts.
-* `TauCeti.SymplecticForm.setIntegral_norm_covectorPullback_sq_le_adjointEnergy`: the neck
-  `[a, b] × [0, 1)` read in an end chart is part of the energy.
-* `TauCeti.SymplecticForm.setIntegral_norm_sq_le_adjointEnergy`: the `L²` norm on the core is part
-  of the energy.
-* `adjointEnergy_eq_setIntegral_of_forall_notMem_tsupport`, in the namespace
-  `TauCeti.SymplecticForm`: a covector field away from the core and from the other ends has the
-  energy of its pullback to one end.
-* `adjointEnergy_le_mul_integral_floerLinearizationAdjoint_of_eventuallyEq`, in the namespace
-  `TauCeti.SymplecticForm`: an estimate along `u` is the same estimate along a map `w` that agrees
-  with `u` near the support.
-* `adjointEnergy_le_mul_integral_floerLinearizationAdjoint_of_cutoff`, in the namespace
-  `TauCeti.SymplecticForm`: for a cutoff that rises along the neck of a holomorphic chart `ψ` with
-  `ρ ≤ det dψ`, estimates for the two cut pieces with constants `C₁` and `C₀` and a long neck give
-  the estimate with constant `8 (C₀ + C₁)`.
+* {forward}`TauCeti.SymplecticForm.setIntegral_norm_covectorPullback_sq_le_adjointEnergy`: the neck
+  $`[a, b] \times [0, 1)` read in an end chart is part of the energy.
+* {forward}`TauCeti.SymplecticForm.setIntegral_norm_sq_le_adjointEnergy`: the $`L^2` norm on the
+  core is part of the energy.
+* {forward (full := TauCeti.SymplecticForm.adjointEnergy_eq_setIntegral_of_forall_notMem_tsupport)}`adjointEnergy_eq_setIntegral_of_forall_notMem_tsupport`,
+  in the namespace {name}`TauCeti.SymplecticForm`: a covector field away from the core and from the
+  other ends has the energy of its pullback to one end.
+* {forward (full := TauCeti.SymplecticForm.adjointEnergy_le_mul_integral_floerLinearizationAdjoint_of_eventuallyEq)}`adjointEnergy_le_mul_integral_floerLinearizationAdjoint_of_eventuallyEq`,
+  in the namespace {name}`TauCeti.SymplecticForm`: an estimate along $`u` is the same estimate along
+  a map $`w` that agrees with $`u` near the support.
+* {forward (full := TauCeti.SymplecticForm.adjointEnergy_le_mul_integral_floerLinearizationAdjoint_of_cutoff)}`adjointEnergy_le_mul_integral_floerLinearizationAdjoint_of_cutoff`,
+  in the namespace {name}`TauCeti.SymplecticForm`: for a cutoff that rises along the neck of a
+  holomorphic chart $`\psi` with $`\rho \le \det d\psi`, estimates for the two cut pieces with
+  constants $`C_1` and $`C_0` and a long neck give the estimate with constant $`8 (C_0 + C_1)`.
 
 These are shared by the pair of pants
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.SemiFredholm`), the spheres with moving input ends
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Patching`) and the pair of pants
-capped at `0` (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Patching`); the
-bounds of the cut pieces and of the error of a neck cutoff, the absorption of the neck term and
-the energy are shared by the patching of the adjoint estimate along a pair of pants, the
-input-exchange family, the capped input-exchange family and a PSS plane pre-glued at an end
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Patching`,
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.Adjoint`,
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.Adjoint`,
-`TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.Patching`).
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.SemiFredholm`), the spheres with
+moving input ends
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Patching`) and the pair
+of pants capped at $`0`
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Patching`); the bounds
+of the cut pieces and of the error of a neck cutoff, the absorption of the neck term and the energy
+are shared by the patching of the adjoint estimate along a pair of pants, the input-exchange family,
+the capped input-exchange family and a PSS plane pre-glued at an end
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Patching`,
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.Adjoint`,
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.Adjoint`,
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.Patching`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on the semi-Fredholm estimate on punctured Riemann surfaces with cylindrical
   ends.
 -/
@@ -129,9 +143,9 @@ open Set MeasureTheory
 
 namespace TauCeti.Floer
 
-/-- **The core piece.** Let `f` be `1` to first order on a measurable set `K₀` contained in a
-compact set `K`. A section `ξ` agrees to first order with its cut-off `f ξ` on `K₀`, so its energy
-on `K₀` is at most the energy of `f ξ` on `K`. -/
+/-- *The core piece.* Let {lean}`f` be $`1` to first order on a measurable set {lean}`K₀` contained
+in a compact set {lean}`K`. A section {lean}`ξ` agrees to first order with its cut-off $`f \xi` on
+{lean}`K₀`, so its energy on {lean}`K₀` is at most the energy of $`f \xi` on {lean}`K`. -/
 theorem setIntegral_sobolevDensity_le_setIntegral_sobolevDensity_smul {W : Type*}
     [NormedAddCommGroup W] [NormedSpace ℝ W] {K₀ K : Set (ℝ × ℝ)} (hK₀ : MeasurableSet K₀)
     (hK : IsCompact K) (hK₀K : K₀ ⊆ K) {f : ℝ × ℝ → ℝ} (hf : ∀ z ∈ K₀, DifferentiableAt ℝ f z)
@@ -147,10 +161,11 @@ theorem setIntegral_sobolevDensity_le_setIntegral_sobolevDensity_smul {W : Type*
         ((continuous_sobolevDensity hfξ).continuousOn.integrableOn_compact hK)
         (ae_of_all _ fun z ↦ sobolevDensity_nonneg _ z) (.of_forall fun _ hz ↦ hK₀K hz)
 
-/-- **Continuity of the energy density of a pulled-back covector field.** Let `φ` be `C²`, and let
-`J` be `C¹` along `u` and `u` be `C¹` at the points of a set `S`. Then the `W^{1,2}` energy density
-of the pulled-back form `covectorPullback φ J u η` of a `C¹` covector field `η` supported in `S` is
-continuous, since the pulled-back form is `C¹` (`TauCeti.Floer.contDiff_covectorPullback`). -/
+/-- *Continuity of the energy density of a pulled-back covector field.* Let {lean}`φ` be $`C^2`, and
+let {lean}`J` be $`C^1` along {lean}`u` and {lean}`u` be $`C^1` at the points of a set {lean}`S`.
+Then the $`W^{1,2}` energy density of the pulled-back form {lean}`covectorPullback φ J u η` of a
+$`C^1` covector field {lean}`η` supported in {lean}`S` is continuous, since the pulled-back form is
+$`C^1` ({name}`TauCeti.Floer.contDiff_covectorPullback`). -/
 theorem continuous_sobolevDensity_covectorPullback {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] {φ : ℝ × ℝ → ℝ × ℝ} (hφ : ContDiff ℝ 2 φ) {J : ℝ × ℝ → V → V →L[ℝ] V}
     {u : ℝ × ℝ → V} {S : Set (ℝ × ℝ)}
@@ -160,11 +175,12 @@ theorem continuous_sobolevDensity_covectorPullback {V : Type*} [NormedAddCommGro
     Continuous (sobolevDensity (covectorPullback φ J u η)) :=
   continuous_sobolevDensity (contDiff_covectorPullback (n := 1) hφ hJ hu hη hηS)
 
-/-- **The derivative of a neck cutoff in a holomorphic chart.** Let `φ` be differentiable at `ζ`
-with complex-linear derivative of nonzero Jacobian there, multiplication by `a' + i b'` for
-`(a', b') = dφ (1, 0)`, and let `f` be differentiable at `φ ζ` with `f ∘ φ = ψ((s - a) / (b - a))`
-for the smooth transition function `ψ`. Then at `φ ζ` the derivative of `f` is
-`β' (a', b') / (a'² + b'²)`, for the derivative `β'` of `f ∘ φ` in `s`. -/
+/-- *The derivative of a neck cutoff in a holomorphic chart.* Let {lean}`φ` be differentiable at
+{lean}`ζ` with complex-linear derivative of nonzero Jacobian there, multiplication by $`a' + i b'`
+for $`(a', b') = d\varphi(1, 0)`, and let {lean}`f` be differentiable at {lean}`φ ζ` with
+$`f \circ \varphi = \psi((s - a) / (b - a))` for the smooth transition function $`\psi`. Then at
+{lean}`φ ζ` the derivative of {lean}`f` is $`\beta' (a', b') / (a'^2 + b'^2)`, for the derivative
+$`\beta'` of $`f \circ \varphi` in $`s`. -/
 theorem fderiv_apply_of_comp_eq_smoothTransition {φ : ℝ × ℝ → ℝ × ℝ} {f : ℝ × ℝ → ℝ}
     {ζ : ℝ × ℝ} {a b : ℝ} (hφ : DifferentiableAt ℝ φ ζ) (hf : DifferentiableAt ℝ f (φ ζ))
     (hfφ : f ∘ φ = fun ζ ↦ Real.smoothTransition ((ζ.1 - a) / (b - a)))
@@ -227,10 +243,12 @@ open Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The `L²` norm of the operator on a cut-off section.** Let `f` be `C²` on an open set `S`
-with `|f| ≤ 1` there, with derivative supported in a compact set `K` and bounded by `M` there, and
-let `‖J‖ ≤ B` along `u` on `K`. Then for a `C²` section `ξ` with compact support in `S`,
-`∫ ‖D (f ξ)‖² ≤ 2 ∫ ‖D ξ‖² + 2 (M (1 + B))² ∫_K ‖ξ‖²`. -/
+/-- *The $`L^2` norm of the operator on a cut-off section.* Let {lean}`f` be $`C^2` on an open set
+{lean}`S` with $`|f| \le 1` there, with derivative supported in a compact set {lean}`K` and bounded
+by {lean}`M` there, and let $`\|J\| \le B` along {lean}`u` on {lean}`K`. Then for a $`C^2` section
+{lean}`ξ` with compact support in {lean}`S`,
+$`\int \|D(f \xi)\|^2 \le 2 \int \|D \xi\|^2 + 2 (M (1 + B))^2 \int_K \|\xi\|^2`.
+-/
 theorem integral_norm_floerLinearization_fun_smul_sq_le (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V} {S : Set (ℝ × ℝ)}
     (hS : IsOpen S) (hJ : ∀ z ∈ S, ContDiffAt ℝ 1 (Function.uncurry J) (z, u z))
@@ -264,11 +282,13 @@ theorem integral_norm_floerLinearization_fun_smul_sq_le (ω : SymplecticForm V)
     (hint hξ hξc hξS)
     (hint hfξ (hξc.smul_left (f := f)) ((tsupport_smul_subset_right _ _).trans hξS))
 
-/-- **The core estimate.** Let `f` be `C²` on an open set `S`, `1` to first order on a measurable
-set `K₀`, and `|f| ≤ 1` on a compact set `K ⊆ S` containing `K₀`. If `D_u` satisfies the `L²`
-estimate `hint` on sections supported in `K`, then a `C²` section `ξ` with compact support in `S`,
-whose cut-off `f ξ` is supported in `K`, satisfies
-`∫_{K₀} (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C₀ (∫ ‖D_u (f ξ)‖² + ∫_K ‖ξ‖²) + ∫_K ‖ξ‖²`. -/
+/-- *The core estimate.* Let {lean}`f` be $`C^2` on an open set {lean}`S`, $`1` to first order on a
+measurable set {lean}`K₀`, and $`|f| \le 1` on a compact set $`K \subseteq S` containing {lean}`K₀`.
+If $`D_u` satisfies the $`L^2` estimate {lean}`hint` on sections supported in {lean}`K`, then a
+$`C^2` section {lean}`ξ` with compact support in {lean}`S`, whose cut-off $`f \xi` is supported in
+{lean}`K`, satisfies
+$`\int_{K_0} (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2) \le C_0 \left(\int \|D_u(f \xi)\|^2 + \int_K \|\xi\|^2\right) + \int_K \|\xi\|^2`.
+-/
 theorem setIntegral_sobolevDensity_le_mul_integral_floerLinearization_smul_add
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
     {S : Set (ℝ × ℝ)} (hS : IsOpen S)
@@ -321,14 +341,15 @@ theorem setIntegral_sobolevDensity_le_mul_integral_floerLinearization_smul_add
         rw [hsplit]
         exact mul_le_mul_of_nonneg_left (add_le_add hDK hξcY) hC₀
 
-/-- **The weighted `L²` norm of the formal adjoint on a cut-off covector field.** Let the data be
-regular along `u` on an open set `S`, let `f` be `C¹` on `S` with `|f| ≤ 1`, with derivative
-supported, on `S`, in a compact set `K` and bounded by `M` there, let `‖J‖ ≤ B` along `u` on `K`
-and let the weight `w ≥ 0`, continuous on `S`, satisfy `w ≤ Λ` on `K`. Then for a `C¹` covector
-field `η` with compact support in `S`,
-`∫ w ‖D^* (f η)‖² ≤ 2 ∫ w ‖D^* η‖² + 2 (M (1 + B))² Λ ∫_K ‖η‖²`. This is the adjoint counterpart of
-`integral_norm_floerLinearization_fun_smul_sq_le`, the cost of a cutoff in the patching of a
-weighted semi-Fredholm estimate of `D_u^*`. -/
+/-- *The weighted $`L^2` norm of the formal adjoint on a cut-off covector field.* Let the data be
+regular along {lean}`u` on an open set {lean}`S`, let {lean}`f` be $`C^1` on {lean}`S` with
+$`|f| \le 1`, with derivative supported, on {lean}`S`, in a compact set {lean}`K` and bounded by
+{lean}`M` there, let $`\|J\| \le B` along {lean}`u` on {lean}`K` and let the weight $`w \ge 0`,
+continuous on {lean}`S`, satisfy $`w \le \Lambda` on {lean}`K`. Then for a $`C^1` covector field
+{lean}`η` with compact support in {lean}`S`,
+$`\int w \|D^*(f \eta)\|^2 \le 2 \int w \|D^* \eta\|^2 + 2 (M (1 + B))^2 \Lambda \int_K \|\eta\|^2`.
+This is the adjoint counterpart of {name}`integral_norm_floerLinearization_fun_smul_sq_le`, the cost
+of a cutoff in the patching of a weighted semi-Fredholm estimate of $`D_u^*`. -/
 theorem integral_mul_norm_floerLinearizationAdjoint_fun_smul_sq_le
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
     {S : Set (ℝ × ℝ)} (hS : IsOpen S) (hJ : ∀ z ∈ S, ContDiffAt ℝ 1 (Function.uncurry J) (z, u z))
@@ -362,9 +383,10 @@ theorem integral_mul_norm_floerLinearizationAdjoint_fun_smul_sq_le
       (differentiableAt_id.prodMk ((hu z hzS).differentiableAt one_ne_zero)))
     (hf₁ z hzS) hM' hB'
 
-/-- **The formal adjoint on a cut piece, pointwise.** Let `0 ≤ f z ≤ 1`, and let `g = f` or
-`g = 1 - f`. At a point `z` where `η`, `f η` and `w ↦ J(w, u w)` are differentiable, the formal
-adjoint on `g η` is at most that on `η` plus the error `D^* (f η) - f D^* η` of the cutoff. -/
+/-- *The formal adjoint on a cut piece, pointwise.* Let $`0 \le f z \le 1`, and let $`g = f` or
+$`g = 1 - f`. At a point {lean}`z` where {lean}`η`, $`f \eta` and $`w \mapsto J(w, u w)` are
+differentiable, the formal adjoint on $`g \eta` is at most that on {lean}`η` plus the error
+$`D^*(f \eta) - f D^* \eta` of the cutoff. -/
 theorem norm_floerLinearizationAdjoint_fun_smul_le_add_of_mem_Icc (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
     {η : ℝ × ℝ → V →L[ℝ] ℝ} {f g : ℝ × ℝ → ℝ} {z : ℝ × ℝ} (hη : DifferentiableAt ℝ η z)
@@ -397,10 +419,12 @@ theorem norm_floerLinearizationAdjoint_fun_smul_le_add_of_mem_Icc (ω : Symplect
     rw [norm_neg]
     exact add_le_add_left (hsmul (abs_le.2 ⟨by linarith [hf.2], by linarith [hf.1]⟩) _) _
 
-/-- **The error of a neck cutoff in a holomorphic chart.** For `φ` and `f` as in
-`TauCeti.Floer.fderiv_apply_of_comp_eq_smoothTransition`, multiplying `η` by `f` changes the formal
-adjoint at `φ ζ` by `-(β' / det dφ) η'(ζ)`, where `η' = η (φ ·) ∘ (a' + b' J)` is `η` read in the
-chart (`TauCeti.Floer.covectorPullback`) and `β'` is the derivative of `f ∘ φ` in `s`. -/
+/-- *The error of a neck cutoff in a holomorphic chart.* For {lean}`φ` and {lean}`f` as in
+{name}`TauCeti.Floer.fderiv_apply_of_comp_eq_smoothTransition`, multiplying {lean}`η` by {lean}`f`
+changes the formal adjoint at {lean}`φ ζ` by $`-(\beta' / \det d\varphi) \eta'(\zeta)`, where
+$`\eta' = \eta (\varphi \cdot) \circ (a' + b' J)` is {lean}`η` read in the chart
+({name}`TauCeti.Floer.covectorPullback`) and $`\beta'` is the derivative of $`f \circ \varphi` in
+$`s`. -/
 theorem floerLinearizationAdjoint_fun_smul_sub_of_comp_eq_smoothTransition (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
     {η : ℝ × ℝ → V →L[ℝ] ℝ} {φ : ℝ × ℝ → ℝ × ℝ} {f : ℝ × ℝ → ℝ} {ζ : ℝ × ℝ} {a b : ℝ}
@@ -420,18 +444,20 @@ theorem floerLinearizationAdjoint_fun_smul_sub_of_comp_eq_smoothTransition (ω :
     h₁, h₂, covectorPullback_eq_add, stdComplexLineReal_eq]
   module
 
-/-- **The error of a cutoff along the neck of a chart, integrated.** Let `ψ` be a `C²` chart which
-is injective on the neck `[a, b] × [0, 1)` and maps it into a set `S`, holomorphic there with
-Jacobian `det dψ` at least `ρ ∘ ψ > 0` for a weight `ρ`. Let `f` be differentiable on `S`, equal
-to `β((s - a) / (b - a))` read in `ψ` for the smooth transition function `β`, and with derivative
-zero on `S` off the image of the neck. Then for a `C¹` covector field `η` with support in `S`, the
-`ρ`-weighted square norm of `D^*(f η) - f D^* η` is at most `(M / (b - a))²` times the `L²` norm
-of `η` read in `ψ` (`TauCeti.Floer.covectorPullback`) over the neck, for the supremum `M` of the
-derivative of the smooth transition function.
+/-- *The error of a cutoff along the neck of a chart, integrated.* Let {lean}`ψ` be a $`C^2` chart
+which is injective on the neck $`[a, b] \times [0, 1)` and maps it into a set {lean}`S`, holomorphic
+there with Jacobian $`\det d\psi` at least $`\rho \circ \psi > 0` for a weight {lean}`ρ`. Let
+{lean}`f` be differentiable on {lean}`S`, equal to $`\beta((s - a) / (b - a))` read in {lean}`ψ` for
+the smooth transition function $`\beta`, and with derivative zero on {lean}`S` off the image of the
+neck. Then for a $`C^1` covector field {lean}`η` with support in {lean}`S`, the {lean}`ρ`-weighted
+square norm of $`D^*(f \eta) - f D^* \eta` is at most $`(M / (b - a))^2` times the $`L^2` norm of
+{lean}`η` read in {lean}`ψ` ({name}`TauCeti.Floer.covectorPullback`) over the neck, for the supremum
+$`M` of the derivative of the smooth transition function.
 
-The error only lives on the image of the neck, where it is the derivative of the cutoff times `η`
-read in `ψ` (`floerLinearizationAdjoint_fun_smul_sub_of_comp_eq_smoothTransition`); one Jacobian of
-`ψ` goes into the change of variables, and `ρ ≤ det dψ` absorbs the other. -/
+The error only lives on the image of the neck, where it is the derivative of the cutoff times
+{lean}`η` read in {lean}`ψ`
+({name}`floerLinearizationAdjoint_fun_smul_sub_of_comp_eq_smoothTransition`); one Jacobian of
+{lean}`ψ` goes into the change of variables, and $`\rho \le \det d\psi` absorbs the other. -/
 theorem lintegral_mul_norm_floerLinearizationAdjoint_fun_smul_sub_sq_le (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {w : ℝ × ℝ → V} {S : Set (ℝ × ℝ)}
     (hJ : ∀ z ∈ S, ContDiffAt ℝ 1 (Function.uncurry J) (z, w z))
@@ -497,11 +523,12 @@ theorem lintegral_mul_norm_floerLinearizationAdjoint_fun_smul_sub_sq_le (ω : Sy
   exact Real.smoothTransition.mul_mul_norm_neg_inv_mul_deriv_smul_sq_le hab (hψd ζ hζ) (hψρ ζ hζ)
     (covectorPullback ψ J w η ζ)
 
-/-- **The weighted `L²` norm of the formal adjoint on a cut piece.** Let `f` be `C¹` on an open
-set `S` with `0 ≤ f ≤ 1` there, let `g = f` or `g = 1 - f`, and let `ρ ≥ 0` be continuous on `S`.
-If the lintegral of `ρ ‖e‖²` for the error `e = D^* (f η) - f D^* η` of the cutoff is at most
-`E ≥ 0`, then a `C¹` covector field `η` with compact support in `S` satisfies
-`∫ ρ ‖D^* (g η)‖² ≤ 2 ∫ ρ ‖D^* η‖² + 2 E`. -/
+/-- *The weighted $`L^2` norm of the formal adjoint on a cut piece.* Let {lean}`f` be $`C^1` on an
+open set {lean}`S` with $`0 \le f \le 1` there, let $`g = f` or $`g = 1 - f`, and let $`\rho \ge 0`
+be continuous on {lean}`S`. If the lintegral of $`\rho \|e\|^2` for the error
+$`e = D^*(f \eta) - f D^* \eta` of the cutoff is at most $`E \ge 0`, then a $`C^1` covector field
+{lean}`η` with compact support in {lean}`S` satisfies
+$`\int \rho \|D^*(g \eta)\|^2 \le 2 \int \rho \|D^* \eta\|^2 + 2 E`. -/
 theorem integral_mul_norm_floerLinearizationAdjoint_fun_smul_sq_le_of_lintegral_le
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {u : ℝ × ℝ → V} {S : Set (ℝ × ℝ)} (hS : IsOpen S)
@@ -550,8 +577,9 @@ theorem integral_mul_norm_floerLinearizationAdjoint_fun_smul_sq_le_of_lintegral_
       ((pow_le_pow_left₀ (norm_nonneg _) (hpt z) 2).trans add_sq_le) (hρ z)).trans_eq (by ring))
     hE0 hE
 
-/-- **Comparing weights in a weighted norm of the formal adjoint.** If `0 ≤ g ≤ w` on the support
-of `η` and `w ‖D^* η‖²` is integrable, then `C ∫ g ‖D^* η‖² ≤ max C 0 ∫ w ‖D^* η‖²`. -/
+/-- *Comparing weights in a weighted norm of the formal adjoint.* If $`0 \le g \le w` on the support
+of {lean}`η` and $`w \|D^* \eta\|^2` is integrable, then
+$`C \int g \|D^* \eta\|^2 \le \max(C, 0) \int w \|D^* \eta\|^2`. -/
 theorem mul_integral_mul_norm_floerLinearizationAdjoint_sq_le_of_le
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {u : ℝ × ℝ → V} {η : ℝ × ℝ → V →L[ℝ] ℝ} {g w : ℝ × ℝ → ℝ} (hg : ∀ z, 0 ≤ g z)
@@ -568,10 +596,11 @@ theorem mul_integral_mul_norm_floerLinearizationAdjoint_sq_le_of_le
   · exact mul_le_mul_of_nonneg_right (hgw z hz) (sq_nonneg _)
   · simp [floerLinearizationAdjoint_of_notMem_tsupport hz]
 
-/-- **Changing the weight of an estimate of the formal adjoint.** If `w₁ ≤ k w₂` on the support of
-`η`, with `w₁ ≥ 0` and `w₂ ‖D^* η‖²` integrable, then
-`C ∫ w₁ ‖D^* η‖² ≤ max C 0 k ∫ w₂ ‖D^* η‖²`. This turns an end estimate of `D_u^*` against the
-weight `w₁` of the end into one against the weight `w₂` of the domain. -/
+/-- *Changing the weight of an estimate of the formal adjoint.* If $`w_1 \le k w_2` on the support
+of {lean}`η`, with $`w_1 \ge 0` and $`w_2 \|D^* \eta\|^2` integrable, then
+$`C \int w_1 \|D^* \eta\|^2 \le \max(C, 0) k \int w_2 \|D^* \eta\|^2`. This turns an end estimate of
+$`D_u^*` against the weight {lean}`w₁` of the end into one against the weight {lean}`w₂` of the
+domain. -/
 theorem mul_integral_mul_norm_floerLinearizationAdjoint_sq_le (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
     {η : ℝ × ℝ → V →L[ℝ] ℝ} {w₁ w₂ : ℝ × ℝ → ℝ} {k : ℝ} (hw₁ : ∀ z, 0 ≤ w₁ z)
@@ -593,13 +622,15 @@ theorem mul_integral_mul_norm_floerLinearizationAdjoint_sq_le (ω : SymplecticFo
   · simp [floerLinearizationAdjoint_of_notMem_tsupport hz]
 
 
-/-- **The core estimate of the adjoint.** Let `f` be `C²` on an open set `S`, `1` to first order
-on a measurable set `K₀`, and `|f| ≤ 1` on a compact set `K ⊆ S` containing `K₀`, and let the
-weight `w ≥ 0`, continuous on `S`, satisfy `1 ≤ Λ w` on `K`. If `D_u^*` satisfies the `L²` estimate
-`hint` on covector fields supported in `K`, then a `C²` covector field `η` supported in `S`, whose
-cut-off `f η` is supported in `K`, satisfies
-`∫_{K₀} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C₀ (Λ ∫ w ‖D_u^* (f η)‖² + ∫_K ‖η‖²)`. This is the adjoint
-counterpart of `setIntegral_sobolevDensity_le_mul_integral_floerLinearization_smul_add`. -/
+/-- *The core estimate of the adjoint.* Let {lean}`f` be $`C^2` on an open set {lean}`S`, $`1` to
+first order on a measurable set {lean}`K₀`, and $`|f| \le 1` on a compact set $`K \subseteq S`
+containing {lean}`K₀`, and let the weight $`w \ge 0`, continuous on {lean}`S`, satisfy
+$`1 \le \Lambda w` on {lean}`K`. If $`D_u^*` satisfies the $`L^2` estimate {lean}`hint` on covector
+fields supported in {lean}`K`, then a $`C^2` covector field {lean}`η` supported in {lean}`S`, whose
+cut-off $`f \eta` is supported in {lean}`K`, satisfies
+$`\int_{K_0} (\|\partial_s \eta\|^2 + \|\partial_t \eta\|^2 + \|\eta\|^2) \le C_0 \left(\Lambda \int w \|D_u^*(f \eta)\|^2 + \int_K \|\eta\|^2\right)`.
+This is the adjoint counterpart of
+{name}`setIntegral_sobolevDensity_le_mul_integral_floerLinearization_smul_add`. -/
 theorem setIntegral_sobolevDensity_le_mul_integral_mul_norm_floerLinearizationAdjoint_smul_add
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
     {S : Set (ℝ × ℝ)} (hS : IsOpen S)
@@ -642,13 +673,14 @@ end TauCeti.SymplecticForm
 
 namespace TauCeti.Floer
 
-/-- **Patching at two heights.** Let `K T` be a monotone family of compact truncations of a
-domain `S`, let `G q ξ` be a field `ξ` read on the end `q`, and let `r` be a lower bound for the
-heights. Suppose that for every height `R₀ ≥ r` above the heights `R q`, the energy of `G q ξ`
-beyond `R₀ + 1` on the ends plus the energy of `ξ` on `K R₀` is at most
-`C' (X ξ + ∫_{K (R₀ + 1)} ‖ξ‖²)`. Then at a single height `T ≥ r` the ends beyond `T` and the
-truncation `K T` are bounded by `C (X ξ + ∫_{K (T + 1)} ‖ξ‖²)`: the bound at `R₀` controls the
-ends and the bound at `R₀ + 1` the truncation. -/
+/-- *Patching at two heights.* Let $`K(T)` be a monotone family of compact truncations of a domain
+{lean}`S`, let $`G q \xi` be a field $`\xi` read on the end $`q`, and let {lean}`r` be a lower bound
+for the heights. Suppose that for every height $`R_0 \ge r` above the heights $`R(q)`, the energy of
+$`G q \xi` beyond $`R_0 + 1` on the ends plus the energy of $`\xi` on $`K R_0` is at most
+$`C' \left(X(\xi) + \int_{K(R_0 + 1)} \|\xi\|^2\right)`. Then at a single height $`T \ge r` the ends
+beyond $`T` and the truncation $`K(T)` are bounded by
+$`C \left(X(\xi) + \int_{K(T + 1)} \|\xi\|^2\right)`: the bound at $`R_0` controls the ends and the
+bound at $`R_0 + 1` the truncation. -/
 theorem exists_forall_sum_setIntegral_add_setIntegral_le_of_forall_le
     {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] {ι : Type*} [Fintype ι]
     {S : Set (ℝ × ℝ)} {K : ℝ → Set (ℝ × ℝ)} (hK : ∀ T, IsCompact (K T)) (hKm : Monotone K)
@@ -687,11 +719,11 @@ theorem exists_forall_sum_setIntegral_add_setIntegral_le_of_forall_le
       fun ζ _ ↦ sobolevDensity_nonneg _ ζ
   nlinarith [mul_le_mul_of_nonneg_left hY hC₁]
 
-/-- **Summing the pieces of the patching.** If the energy `E e` on each end `e` is at most
-`C e (2 X + 2 c² Y)` with `C e ≥ 0`, and the energy `E₀` on the core is at most
-`C₀ (2 X + 2 c² Y + Y) + Y` with `C₀ ≥ 0`, where `X` and `Y` are the nonnegative `L²` norms of
-`D_u ξ` and of `ξ` on a compact part of the domain, then the total energy is at most
-`(∑_e C e (2 + 2 c²) + C₀ (3 + 2 c²) + 1) (X + Y)`. -/
+/-- *Summing the pieces of the patching.* If the energy $`E(e)` on each end $`e` is at most
+$`C(e)(2 X + 2 c^2 Y)` with $`C e \ge 0`, and the energy {lean}`E₀` on the core is at most
+$`C_0(2 X + 2 c^2 Y + Y) + Y` with $`C_0 \ge 0`, where {lean}`X` and {lean}`Y` are the nonnegative
+$`L^2` norms of $`D_u \xi` and of $`\xi` on a compact part of the domain, then the total energy is
+at most $`(\sum_e C e (2 + 2 c^2) + C_0 (3 + 2 c^2) + 1) (X + Y)`. -/
 theorem sum_add_le_mul_add {ι : Type*} [Fintype ι] {E C : ι → ℝ} {E₀ C₀ c X Y : ℝ}
     (hC : ∀ e, 0 ≤ C e) (hC₀ : 0 ≤ C₀) (hX : 0 ≤ X) (hY : 0 ≤ Y)
     (hE : ∀ e, E e ≤ C e * (2 * X + 2 * c ^ 2 * Y))
@@ -708,13 +740,14 @@ theorem sum_add_le_mul_add {ι : Type*} [Fintype ι] {E C : ι → ℝ} {E₀ C�
         · exact hE₀.trans (by gcongr; linarith)
     _ = _ := by rw [← Finset.sum_mul]; ring
 
-/-- **Summing the pieces of the patching of the adjoint.** If the energy `E e` on each end `e` is
-at most `C e (2 X + 2 c² Λ Y)` with `C e ≥ 0`, and the energy `E₀` on the core is at most
-`C₀ (Λ (2 X + 2 c² Λ Y) + Y)` with `C₀ ≥ 0`, where `X` is the nonnegative weighted `L²` norm of
-`D_u^* η`, `Y` the nonnegative `L²` norm of `η` on a compact part of the domain and `Λ ≥ 0` bounds
-the weight and its inverse there, then the total energy is at most
-`(∑_e C e (2 + 2 c² Λ) + C₀ Λ (2 + 2 c² Λ) + C₀) (X + Y)`. This is the counterpart of
-`sum_add_le_mul_add` for the formal adjoint. -/
+/-- *Summing the pieces of the patching of the adjoint.* If the energy $`E(e)` on each end $`e` is
+at most $`C(e)(2 X + 2 c^2 \Lambda Y)` with $`C e \ge 0`, and the energy {lean}`E₀` on the core is
+at most $`C_0(\Lambda(2 X + 2 c^2 \Lambda Y) + Y)` with $`C_0 \ge 0`, where {lean}`X` is the
+nonnegative weighted $`L^2` norm of $`D_u^* \eta`, {lean}`Y` the nonnegative $`L^2` norm of $`\eta`
+on a compact part of the domain and $`\Lambda \ge 0` bounds the weight and its inverse there, then
+the total energy is at most
+$`\left(\sum_e C(e)(2 + 2 c^2 \Lambda) + C_0 \Lambda (2 + 2 c^2 \Lambda) + C_0\right)(X + Y)`. This
+is the counterpart of {name}`sum_add_le_mul_add` for the formal adjoint. -/
 theorem sum_add_le_mul_add_of_weight {ι : Type*} [Fintype ι] {E C : ι → ℝ} {E₀ C₀ c Λ X Y : ℝ}
     (hC : ∀ e, 0 ≤ C e) (hC₀ : 0 ≤ C₀) (hΛ : 0 ≤ Λ) (hX : 0 ≤ X) (hY : 0 ≤ Y)
     (hE : ∀ e, E e ≤ C e * (2 * X + 2 * c ^ 2 * Λ * Y))
@@ -731,11 +764,12 @@ theorem sum_add_le_mul_add_of_weight {ι : Type*} [Fintype ι] {E C : ι → ℝ
         · exact hE₀.trans (by gcongr; linarith)
     _ = _ := by rw [← Finset.sum_mul]; ring
 
-/-- **Absorbing the neck term.** If the energy `E` of a covector field is at most `2 F + 2 G` for
-the energies `F` and `G` of its far and near pieces, which are at most `C₁ (2 X + 2 κ N)` and
-`C₀ (2 X + 2 κ N)` with `C₀, C₁ ≥ 0` and `κ = (M / (b - a))²`, where the neck term `N` is part of
-the energy, `N ≤ E`, and the neck `[a, b]` is long, `8 (C₀ + C₁) M² ≤ (b - a)²`, then
-`E ≤ 8 (C₀ + C₁) X`: the long neck absorbs the neck term. -/
+/-- *Absorbing the neck term.* If the energy {lean}`E` of a covector field is at most
+{lean}`2 * F + 2 * G` for the energies {lean}`F` and {lean}`G` of its far and near pieces, which are
+at most $`C_1(2 X + 2 \kappa N)` and $`C_0(2 X + 2 \kappa N)` with $`C_0, C_1 \ge 0` and
+$`\kappa = (M / (b - a))^2`, where the neck term {lean}`N` is part of the energy, $`N \le E`, and
+the neck $`[a, b]` is long, $`8 (C_0 + C_1) M^2 \le (b - a)^2`, then $`E \le 8 (C_0 + C_1) X`: the
+long neck absorbs the neck term. -/
 theorem le_mul_of_le_two_mul_add_two_mul {E F G N X C₀ C₁ M a b : ℝ} (hab : a < b)
     (hC₀ : 0 ≤ C₀) (hC₁ : 0 ≤ C₁) (hneck : 8 * (C₀ + C₁) * M ^ 2 ≤ (b - a) ^ 2)
     (hE : E ≤ 2 * F + 2 * G) (hF : F ≤ C₁ * (2 * X + 2 * ((M / (b - a)) ^ 2 * N)))
@@ -758,18 +792,20 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {ι : Type*} [Fi
 
 /-! ### The energy of a covector field on a domain with cylindrical ends -/
 
-/-- The energy of a covector field `η` along `w` on a domain with finitely many cylindrical ends,
-read in a family `φ` of end charts: the `W^{1,2}` energy beyond the height `T` of `η` read in the
-chart `φ i` of each end `i` (`TauCeti.Floer.covectorPullback`), plus that of `η` on a core `K`.
-It is the left side of the semi-Fredholm estimate of the adjoint and of the injectivity estimates
-patched at a long neck. -/
+/-- The energy of a covector field {lean}`η` along {lean}`w` on a domain with finitely many
+cylindrical ends, read in a family {lean}`φ` of end charts: the $`W^{1,2}` energy beyond the height
+{lean}`T` of {lean}`η` read in the chart $`\varphi i` of each end $`i`
+({name}`TauCeti.Floer.covectorPullback`), plus that of {lean}`η` on a core {lean}`K`. It is the left
+side of the semi-Fredholm estimate of the adjoint and of the injectivity estimates patched at a long
+neck. -/
 noncomputable def adjointEnergy (φ : ι → ℝ × ℝ → ℝ × ℝ) (K : Set (ℝ × ℝ))
     (J : ℝ × ℝ → V → V →L[ℝ] V) (w : ℝ × ℝ → V) (T : ℝ) (η : ℝ × ℝ → V →L[ℝ] ℝ) : ℝ :=
   (∑ i, ∫ ζ in Ioi T ×ˢ Icc (0 : ℝ) 1, sobolevDensity (covectorPullback (φ i) J w η) ζ) +
     ∫ z in K, sobolevDensity η z
 
-/-- The defining equation of `TauCeti.SymplecticForm.adjointEnergy`: the energies of `η` beyond
-the height `T` in the end charts `φ i`, plus its energy on the core `K`. -/
+/-- The defining equation of {name}`TauCeti.SymplecticForm.adjointEnergy`: the energies of {lean}`η`
+beyond the height {lean}`T` in the end charts $`\varphi i`, plus its energy on the core {lean}`K`.
+-/
 theorem adjointEnergy_def (φ : ι → ℝ × ℝ → ℝ × ℝ) (K : Set (ℝ × ℝ))
     (J : ℝ × ℝ → V → V →L[ℝ] V) (w : ℝ × ℝ → V) (T : ℝ) (η : ℝ × ℝ → V →L[ℝ] ℝ) :
     adjointEnergy φ K J w T η =
@@ -783,11 +819,12 @@ theorem adjointEnergy_nonneg (φ : ι → ℝ × ℝ → ℝ × ℝ) (K : Set (�
   add_nonneg (Finset.sum_nonneg fun _ _ ↦ integral_nonneg fun _ ↦ sobolevDensity_nonneg _ _)
     (integral_nonneg fun _ ↦ sobolevDensity_nonneg _ _)
 
-/-- **Splitting the energy.** Let `S` be open, `J` `C¹` along `w` and `w` `C¹` on `S`, let `φ` be
-a family of `C²` end charts, and let the core `K` be compact. Suppose that, read in each chart, the
-energy density beyond the height `T` of every `C¹` covector field with compact support in `S` is
-integrable. Then for a `C¹` function `f` on `S`, the energy of a `C¹` covector field `η` with
-compact support in `S` is at most twice the sum of the energies of `f η` and `(1 - f) η`. -/
+/-- *Splitting the energy.* Let {lean}`S` be open, {lean}`J` $`C^1` along {lean}`w` and {lean}`w`
+$`C^1` on {lean}`S`, let {lean}`φ` be a family of $`C^2` end charts, and let the core {lean}`K` be
+compact. Suppose that, read in each chart, the energy density beyond the height {lean}`T` of every
+$`C^1` covector field with compact support in {lean}`S` is integrable. Then for a $`C^1` function
+{lean}`f` on {lean}`S`, the energy of a $`C^1` covector field {lean}`η` with compact support in
+{lean}`S` is at most twice the sum of the energies of $`f \eta` and $`(1 - f) \eta`. -/
 theorem adjointEnergy_le_add {S : Set (ℝ × ℝ)} (hS : IsOpen S) {φ : ι → ℝ × ℝ → ℝ × ℝ}
     (hφ : ∀ i, ContDiff ℝ 2 (φ i)) {K : Set (ℝ × ℝ)} (hK : IsCompact K)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {w : ℝ × ℝ → V}
@@ -834,9 +871,9 @@ theorem adjointEnergy_le_add {S : Set (ℝ × ℝ)} (hS : IsOpen S) {φ : ι →
   simp only [adjointEnergy_def]
   linarith
 
-/-- **The neck is part of the energy.** If the energy density of `η` read in the chart `φ i` is
-integrable beyond the height `T < a`, the square norm of `η` read in `φ i` over the neck
-`[a, b] × [0, 1)` is at most the energy of `η`. -/
+/-- *The neck is part of the energy.* If the energy density of {lean}`η` read in the chart
+{lean}`φ i` is integrable beyond the height $`T < a`, the square norm of {lean}`η` read in
+{lean}`φ i` over the neck $`[a, b] \times [0, 1)` is at most the energy of {lean}`η`. -/
 theorem setIntegral_norm_covectorPullback_sq_le_adjointEnergy {φ : ι → ℝ × ℝ → ℝ × ℝ} {i : ι}
     (K : Set (ℝ × ℝ)) {J : ℝ × ℝ → V → V →L[ℝ] V} {w : ℝ × ℝ → V} {T a : ℝ} (hTa : T < a)
     (b : ℝ) {η : ℝ × ℝ → V →L[ℝ] ℝ}
@@ -859,8 +896,8 @@ theorem setIntegral_norm_covectorPullback_sq_le_adjointEnergy {φ : ι → ℝ �
           (Finset.mem_univ i)).trans
         (le_add_of_nonneg_right (integral_nonneg fun _ ↦ sobolevDensity_nonneg _ _))
 
-/-- **The core is part of the energy.** If the energy density of `η` is integrable on the core
-`K`, the square norm of `η` over `K` is at most the energy of `η`. -/
+/-- *The core is part of the energy.* If the energy density of {lean}`η` is integrable on the core
+{lean}`K`, the square norm of {lean}`η` over {lean}`K` is at most the energy of {lean}`η`. -/
 theorem setIntegral_norm_sq_le_adjointEnergy (φ : ι → ℝ × ℝ → ℝ × ℝ) {K : Set (ℝ × ℝ)}
     (J : ℝ × ℝ → V → V →L[ℝ] V) (w : ℝ × ℝ → V) (T : ℝ) {η : ℝ × ℝ → V →L[ℝ] ℝ}
     (hI : IntegrableOn (sobolevDensity η) K) :
@@ -870,10 +907,10 @@ theorem setIntegral_norm_sq_le_adjointEnergy (φ : ι → ℝ × ℝ → ℝ × 
     (le_add_of_nonneg_left (Finset.sum_nonneg fun _ _ ↦
       integral_nonneg fun _ ↦ sobolevDensity_nonneg _ _))
 
-/-- **A field away from the core and the other ends only sees one end.** If a covector field `θ`
-vanishes near every point of the core `K` and, for `T₀ ≤ T`, its support meets no point `φ i ζ`
-with `ζ.1 > T₀` of a chart `φ i` other than `φ q`, then its energy is that of its pullback to the
-chart `φ q` beyond the height `T`. -/
+/-- *A field away from the core and the other ends only sees one end.* If a covector field {lean}`θ`
+vanishes near every point of the core {lean}`K` and, for $`T_0 \le T`, its support meets no point
+$`\varphi i \zeta` with $`\zeta_1 > T_0` of a chart $`\varphi i` other than {lean}`φ q`, then its
+energy is that of its pullback to the chart {lean}`φ q` beyond the height {lean}`T`. -/
 theorem adjointEnergy_eq_setIntegral_of_forall_notMem_tsupport {φ : ι → ℝ × ℝ → ℝ × ℝ}
     {K : Set (ℝ × ℝ)} (J : ℝ × ℝ → V → V →L[ℝ] V) (w : ℝ × ℝ → V) {T₀ T : ℝ} (hT : T₀ ≤ T)
     {θ : ℝ × ℝ → V →L[ℝ] ℝ} (q : ι) (hK : ∀ z ∈ K, z ∉ tsupport θ)
@@ -900,9 +937,9 @@ theorem adjointEnergy_eq_setIntegral_of_forall_notMem_tsupport {φ : ι → ℝ 
 
 variable [FiniteDimensional ℝ V]
 
-/-- **Moving an estimate to a map that agrees near the support.** If `w = u` near every point of
-the support of a covector field `θ`, an estimate of the energy of `θ` along `u` by
-`∫ ρ ‖D^*_u θ‖²` is the same estimate along `w`. -/
+/-- *Moving an estimate to a map that agrees near the support.* If $`w = u` near every point of
+the support of a covector field {lean}`θ`, an estimate of the energy of {lean}`θ` along {lean}`u` by
+$`\int \rho \|D^*_u \theta\|^2` is the same estimate along {lean}`w`. -/
 theorem adjointEnergy_le_mul_integral_floerLinearizationAdjoint_of_eventuallyEq
     (ω : SymplecticForm V) (φ : ι → ℝ × ℝ → ℝ × ℝ) (K : Set (ℝ × ℝ))
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) {u w : ℝ × ℝ → V} (ρ : ℝ × ℝ → ℝ)
@@ -916,17 +953,19 @@ theorem adjointEnergy_le_mul_integral_floerLinearizationAdjoint_of_eventuallyEq
   rw [ω.floerLinearizationAdjoint_congr_map_of_tsupport J Ks Kt θ hwu]
   simpa only [adjointEnergy_def, hpb] using hu
 
-/-- **Patching the estimate of the formal adjoint along a cutoff at a long neck.** Let
-`(J, K_s, K_t)` be data on an open set `S` with `J` `C¹` and `K_s`, `K_t` `C²` along a map `w` that
-is `C¹` on `S`, let `ρ ≥ 0` be continuous on `S`, let `φ` be a family of `C²` end charts in which
-the energy density beyond `T` of every `C¹` covector field with compact support in `S` is
-integrable, and let the core `K` be compact. Let the chart `ψ = φ q` of the end `q` satisfy the
-hypotheses of `lintegral_mul_norm_floerLinearizationAdjoint_fun_smul_sub_sq_le` for the weight `ρ`
-on the neck `[a, b] × [0, 1)`, together with a `C¹` cutoff `f` on `S` with values in `[0, 1]`. If
-the neck is long, `8 (C₀ + C₁) M² ≤ (b - a)²` for the supremum `M` of the derivative of the smooth
-transition function, `T < a`, and the energies of the pieces `f η` and `(1 - f) η` of a `C¹`
-covector field `η` with compact support in `S` are at most `C₁` and `C₀` times
-`∫ ρ ‖D^*_w ·‖²`, then `E(η) ≤ 8 (C₀ + C₁) ∫ ρ ‖D^*_w η‖²`. -/
+/-- *Patching the estimate of the formal adjoint along a cutoff at a long neck.* Let
+$`(J, K_s, K_t)` be data on an open set {lean}`S` with {lean}`J` $`C^1` and $`K_s`, $`K_t` $`C^2`
+along a map {lean}`w` that is $`C^1` on {lean}`S`, let $`\rho \ge 0` be continuous on {lean}`S`, let
+{lean}`φ` be a family of $`C^2` end charts in which the energy density beyond {lean}`T` of every
+$`C^1` covector field with compact support in {lean}`S` is integrable, and let the core {lean}`K` be
+compact. Let the chart {lean}`ψ = φ q` of the end {lean}`q` satisfy the hypotheses of
+{name}`lintegral_mul_norm_floerLinearizationAdjoint_fun_smul_sub_sq_le` for the weight {lean}`ρ` on
+the neck $`[a, b] \times [0, 1)`, together with a $`C^1` cutoff {lean}`f` on {lean}`S` with values
+in $`[0, 1]`. If the neck is long, $`8 (C_0 + C_1) M^2 \le (b - a)^2` for the supremum $`M` of the
+derivative of the smooth transition function, $`T < a`, and the energies of the pieces $`f \eta` and
+$`(1 - f) \eta` of a $`C^1` covector field {lean}`η` with compact support in {lean}`S` are at most
+{lean}`C₁` and {lean}`C₀` times $`\int \rho \|D^*_w \cdot\|^2`, then
+$`E(\eta) \le 8 (C_0 + C_1) \int \rho \|D^*_w \eta\|^2`. -/
 theorem adjointEnergy_le_mul_integral_floerLinearizationAdjoint_of_cutoff (ω : SymplecticForm V)
     {S : Set (ℝ × ℝ)} (hS : IsOpen S) {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {w : ℝ × ℝ → V} (hJ : ∀ z ∈ S, ContDiffAt ℝ 1 (Function.uncurry J) (z, w z))

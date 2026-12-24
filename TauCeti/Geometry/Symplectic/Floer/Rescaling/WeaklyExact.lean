@@ -7,37 +7,44 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Compactness.WeaklyExact
 public import TauCeti.Geometry.Symplectic.Floer.Rescaling.Concentration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # No energy concentration on an open domain in a closed weakly exact manifold
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M` that is weakly exact, its integral over
-every sphere vanishing (`TauCeti.IsWeaklyExact`), as for the symplectic form of a closed
-symplectically aspherical manifold. Let `uₙ` be smooth solutions of the Floer equation
-`(du - X_K)^{0,1} = 0` on an open set `U` of the domain, with Floer energy at most `E₀` over `U`,
-for structures `J(z, x)` whose frozen structures `J(z, ·)` are smooth almost complex structures.
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M` that is weakly exact, its
+integral over every sphere vanishing ({name}`TauCeti.IsWeaklyExact`), as for the symplectic form of
+a closed symplectically aspherical manifold. Let $`u_n` be smooth solutions of the Floer equation
+$`(du - X_K)^{0,1} = 0` on an open set $`U` of the domain, with Floer energy at most $`E_0` over
+$`U`, for structures $`J(z, x)` whose frozen structures $`J(z, \cdot)` are smooth almost complex
+structures.
 
-If energy `δ > 0` concentrated at a point `z₀ ∈ U`, every disc about `z₀` eventually carrying
-energy at least `δ`, then rescaling at `z₀` would produce a bubble: a plane holomorphic for the
-frozen structure `J(z₀, ·)`, whose area is at least a positive quantum and at most the lower limit
-of the energies of a disc about `z₀`, hence at most `E₀` (in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_forall_closedBall_subset_forall_exists_rescale_of_concentration`). In a weakly exact
-manifold a plane of finite area has area zero
-(`TauCeti.SmoothTwoForm.IsNondegenerate.nonpos_of_ofReal_le_lintegral_eval₂_of_isWeaklyExact`).
-So energy concentrates nowhere in `U` (in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-`not_forall_eventually_le_setIntegral_ball_inter_of_isWeaklyExact`).
+If energy $`\delta > 0` concentrated at a point $`z_0 \in U`, every disc about $`z_0` eventually
+carrying energy at least $`\delta`, then rescaling at $`z_0` would produce a bubble: a plane
+holomorphic for the frozen structure $`J(z_0, \cdot)`, whose area is at least a positive quantum and
+at most the lower limit of the energies of a disc about $`z_0`, hence at most $`E_0` (in the
+namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_closedBall_subset_forall_exists_rescale_of_concentration)}`exists_forall_closedBall_subset_forall_exists_rescale_of_concentration`).
+In a weakly exact manifold a plane of finite area has area zero
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.nonpos_of_ofReal_le_lintegral_eval₂_of_isWeaklyExact`).
+So energy concentrates nowhere in $`U` (in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.not_forall_eventually_le_setIntegral_ball_inter_of_isWeaklyExact)}`not_forall_eventually_le_setIntegral_ball_inter_of_isWeaklyExact`).
 
 This is the form in which compactness theorems whose bubbling points are characterized by energy
 concentration, such as those for solutions on exhausting domains, lose their bubbling points in a
 weakly exact manifold. The same statement for Floer cylinders, with their energy over a period
-strip, is `not_forall_eventually_le_setIntegral_ball_of_isWeaklyExact`, in the same namespace.
+strip, is
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.WeaklyExact")}`TauCeti.SmoothTwoForm.IsNondegenerate.not_forall_eventually_le_setIntegral_ball_of_isWeaklyExact`,
+in the same namespace.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611 (Floer homology of symplectically aspherical manifolds, where no sphere bubbles occur).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off at the points where energy concentrates).
 -/
 
@@ -55,17 +62,18 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {e : M → F}
   {U : Set (ℝ × ℝ)}
 
-/-- **No energy concentration on an open domain in a closed weakly exact manifold.** Let `ω` be a
-nondegenerate two-form on a closed manifold `M` that is weakly exact, and let `U` be an open subset
-of the domain. Let the structures `J(z, x)` and the Hamiltonian vector fields of `K_s` and `K_t`,
-read in the chart at every point of `M`, be `C¹` on `U × (extChartAt I x).target`, with each frozen
-structure `J(z, ·)`, `z ∈ U`, a smooth almost complex structure tamed by `ω`. Let `e : M → F` be an
-injective `C¹` map, such as the Whitney embedding, for which the structures are uniformly tame and
-the pushforwards of the Hamiltonian vector fields bounded over every compact subset of `U`. Let
-`uₙ` be smooth solutions of the Floer equation `(du - X_K)^{0,1} = 0` on `U`, with Floer energy
-`∫⁻_U ρ(uₙ)` at most `E₀`. Then energy `δ > 0` does not
-concentrate at any point `z₀ ∈ U`: it is not the case that every disc about `z₀` eventually
-carries energy at least `δ` in `U`. -/
+/-- *No energy concentration on an open domain in a closed weakly exact manifold.* Let {lean}`ω` be
+a nondegenerate two-form on a closed manifold {lean}`M` that is weakly exact, and let {lean}`U` be
+an open subset of the domain. Let the structures $`J(z, x)` and the Hamiltonian vector fields of
+$`K_s` and $`K_t`, read in the chart at every point of {lean}`M`, be $`C^1` on $`U` times the target
+of {name}`extChartAt` for $`I` at $`x`, with each frozen structure $`J(z, \cdot)`, $`z \in U`, a
+smooth almost complex structure tamed by {lean}`ω`. Let $`e : M \to F` be an injective $`C^1` map,
+such as the Whitney embedding, for which the structures are uniformly tame and the pushforwards of
+the Hamiltonian vector fields bounded over every compact subset of {lean}`U`. Let $`u_n` be smooth
+solutions of the Floer equation $`(du - X_K)^{0,1} = 0` on {lean}`U`, with Floer energy
+$`\int^{-}_U \rho(u_n)` at most {lean}`E₀`. Then energy $`\delta > 0` does not concentrate at any
+point $`z_0 \in U`: it is not the case that every disc about {lean}`z₀` eventually carries energy at
+least {lean}`δ` in {lean}`U`. -/
 theorem not_forall_eventually_le_setIntegral_ball_inter_of_isWeaklyExact
     (hω : ω.IsNondegenerate) (hW : IsWeaklyExact ω.val) (hU : IsOpen U)
     (hJ : ∀ x, ContDiffOn ℝ 1 (Floer.almostComplexInChartAt I x J) (U ×ˢ (extChartAt I x).target))

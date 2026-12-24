@@ -8,64 +8,70 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.LowEnergyNeck.Basic
 public import TauCeti.Geometry.Symplectic.Floer.Trajectory.Breaking
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The levels of a breaking sequence of Floer trajectories meet at the neck orbits
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, `H` a `C³` Hamiltonian, `1`-periodic
-in time, and `J_t(x)` a `1`-periodic family of almost complex structures tamed by `ω` on a compact
-set `K`, all of whose `1`-periodic orbits are nondegenerate. Let `u_k` be Floer trajectories,
-solutions of `∂_s u + J_t(u) (∂_t u - X_{H_t}(u)) = 0` with `1`-periodic loops in `K` and a common
-Lipschitz constant. When such a sequence breaks, its translates at shifts `σ_k` that keep a fixed
-action converge to the *levels* of the limit, and between two levels the trajectories run along a
-*neck*, at whose middle shifts `τ_k` they converge to the stationary cylinder over a
-`1`-periodic orbit `x` (`TauCeti.Geometry.Symplectic.Floer.Trajectory.Breaking`). This file proves
-that the two levels on either side of a neck are joined at `x`: the lower level converges to `x` as
-`s → ∞`, and the upper level converges to `x` as `s → -∞`, uniformly in `t`. Likewise the first
-and the last level converge to the common end orbits of the `u_k`. These are the matching
-conditions of a broken limit: the end of each level is the start of the next, and the chain runs
-from the start orbit to the end orbit. Combining the end theorems with the selection of the levels,
-and showing that the levels are themselves Floer trajectories, are not done here.
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space, $`H` a $`C^3` Hamiltonian,
+$`1`-periodic in time, and $`J_t(x)` a $`1`-periodic family of almost complex structures tamed by
+$`\omega` on a compact set $`K`, all of whose $`1`-periodic orbits are nondegenerate. Let $`u_k` be
+Floer trajectories, solutions of $`\partial_s u + J_t(u)(\partial_t u - X_{H_t}(u)) = 0` with
+$`1`-periodic loops in $`K` and a common Lipschitz constant. When such a sequence breaks, its
+translates at shifts $`\sigma_k` that keep a fixed action converge to the _levels_ of the limit, and
+between two levels the trajectories run along a _neck_, at whose middle shifts $`\tau_k` they
+converge to the stationary cylinder over a $`1`-periodic orbit $`x`
+({module}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Breaking`). This file proves that the two
+levels on either side of a neck are joined at $`x`: the lower level converges to $`x` as
+$`s \to \infty`, and the upper level converges to $`x` as $`s \to -\infty`, uniformly in $`t`.
+Likewise the first and the last level converge to the common end orbits of the $`u_k`. These are the
+matching conditions of a broken limit: the end of each level is the start of the next, and the chain
+runs from the start orbit to the end orbit. Combining the end theorems with the selection of the
+levels, and showing that the levels are themselves Floer trajectories, are not done here.
 
-**Necks are close to one orbit throughout.** Suppose that the actions of the loops at `σ_k` are at
-least `b`, those at `σ'_k` at most `b'`, and that at most one orbit action `c` lies in `[b, b']`. A
-Floer trajectory spends a bounded time in a window of actions containing no orbit action
-(`TauCeti.SymplecticForm.exists_forall_sub_le_of_floer`), so a bounded time after `σ_k` the action
-is already close to `c`, and a bounded time before `σ'_k` it is still close to `c`. The energy of
-the window in between is the increase of the action across it, so it is small, and a Floer
-cylinder of small energy stays uniformly close to a single orbit
-(`TauCeti.SymplecticForm.exists_pos_forall_exists_periodic_hasDerivAt_forall_dist_lt_of_floer`).
+*Necks are close to one orbit throughout.* Suppose that the actions of the loops at $`\sigma_k` are
+at least $`b`, those at $`\sigma'_k` at most $`b'`, and that at most one orbit action $`c` lies in
+$`[b, b']`. A Floer trajectory spends a bounded time in a window of actions containing no orbit
+action ({name}`TauCeti.SymplecticForm.exists_forall_sub_le_of_floer`), so a bounded time after
+$`\sigma_k` the action is already close to $`c`, and a bounded time before $`\sigma'_k` it is still
+close to $`c`. The energy of the window in between is the increase of the action across it, so it is
+small, and a Floer cylinder of small energy stays uniformly close to a single orbit
+({name}`TauCeti.SymplecticForm.exists_pos_forall_exists_periodic_hasDerivAt_forall_dist_lt_of_floer`).
 Limits of loops in that window are therefore close to each other.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.tendstoUniformly_atTop_and_tendstoUniformly_atBot_of_tendsto_sub_atTop`:
-  if `σ'_k - σ_k → ∞`, the translates at `σ_k` and `σ'_k` converge pointwise to `g` and `g'`, and
-  the loops at shifts `τ_k` infinitely far from both converge pointwise to `x`, then `g(s, ·) → x`
-  uniformly as `s → ∞` and `g'(s, ·) → x` uniformly as `s → -∞`.
-* `TauCeti.SymplecticForm.tendstoUniformly_atTop_of_forall_tendstoUniformly_atTop` and
-  `TauCeti.SymplecticForm.tendstoUniformly_atBot_of_forall_tendstoUniformly_atBot`: if the loops of
-  every `u_k` converge uniformly to the same `x` at `s → ∞` (resp. `s → -∞`), and at most one orbit
-  action lies between the normalizing value and the supremum (resp. infimum) of the actions, then
-  the level converges to `x` at `s → ∞` (resp. `s → -∞`).
-* `SymplecticForm.exists_subseq_forall_tendstoLocallyUniformly_comp_add_and_tendstoUniformly`:
+* {forward}`TauCeti.SymplecticForm.tendstoUniformly_atTop_and_tendstoUniformly_atBot_of_tendsto_sub_atTop`:
+  if $`\sigma'_k - \sigma_k \to \infty`, the translates at $`\sigma_k` and $`\sigma'_k` converge
+  pointwise to $`g` and $`g'`, and the loops at shifts $`\tau_k` infinitely far from both converge
+  pointwise to $`x`, then $`g(s, \cdot) \to x` uniformly as $`s \to \infty` and
+  $`g'(s, \cdot) \to x` uniformly as $`s \to -\infty`.
+* {forward}`TauCeti.SymplecticForm.tendstoUniformly_atTop_of_forall_tendstoUniformly_atTop` and
+  {forward}`TauCeti.SymplecticForm.tendstoUniformly_atBot_of_forall_tendstoUniformly_atBot`: if the
+  loops of every $`u_k` converge uniformly to the same $`x` at $`s \to \infty` (resp.
+  $`s \to -\infty`), and at most one orbit action lies between the normalizing value and the
+  supremum (resp. infimum) of the actions, then the level converges to $`x` at $`s \to \infty`
+  (resp. $`s \to -\infty`).
+* {forward (full := TauCeti.SymplecticForm.exists_subseq_forall_tendstoLocallyUniformly_comp_add_and_tendstoUniformly)}`SymplecticForm.exists_subseq_forall_tendstoLocallyUniformly_comp_add_and_tendstoUniformly`:
   combined with the selection of the levels
-  (`SymplecticForm.exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_hamiltonianAction_eq`),
-  a sequence normalized at regular action values `b_0 < ⋯ < b_m` with at most one orbit action in
-  each `[b_i, b_{i+1}]` has a subsequence whose consecutive levels are either translates of each
-  other or joined at an orbit with action between `b_i` and `b_{i+1}`.
+  ({name (full := TauCeti.SymplecticForm.exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_hamiltonianAction_eq)}`SymplecticForm.exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_hamiltonianAction_eq`),
+  a sequence normalized at regular action values $`b_0 < \cdots < b_m` with at most one orbit action
+  in each $`[b_i, b_{i+1}]` has a subsequence whose consecutive levels are either translates of each
+  other or joined at an orbit with action between $`b_i` and $`b_{i+1}`.
 
 The levels are only continuous limits here; that they are themselves Floer trajectories is not
-used. As in `TauCeti.Geometry.Symplectic.Floer.Trajectory.Level`, the uniform bound on the
+used. As in {module}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Level`, the uniform bound on the
 derivatives, which excludes bubbling, is a hypothesis.
 
 ## References
 
-* A. Floer, *Morse theory for Lagrangian intersections*, J. Differential Geom. **28** (1988),
+* A. Floer, _Morse theory for Lagrangian intersections_, J. Differential Geom. *28* (1988),
   513–547, on the convergence of sequences of trajectories to broken trajectories.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking and the behaviour of necks.
-* M. Audin and M. Damian, *Morse theory and Floer homology*, Springer Universitext (2014),
+* M. Audin and M. Damian, _Morse theory and Floer homology_, Springer Universitext (2014),
   Chapter 9, on the compactness of spaces of Floer trajectories.
 -/
 
@@ -80,13 +86,13 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {ω : SymplecticForm V} {H : ℝ → V → ℝ} {J : ℝ → V → AlmostComplexStructure V}
   {W : Set (ℝ × V)} {K : Set V} {L L' : ℝ≥0} {u : ℕ → ℝ × ℝ → V}
 
-/-- **Trajectories reach a gap quickly.** Let `H` be a `C¹`, `1`-periodic Hamiltonian and `J_t(x)`
-a `1`-periodic family of almost complex structures, continuous and tamed by `ω` on `ℝ × K` for a
-compact `K`. If `b ≤ b'` and at most one orbit action lies in `[b, b']`, then there are
-`c ∈ [b, b']` and, for every `η > 0`, a time `T` with the following property. Along every
-`L`-Lipschitz `C²` Floer trajectory with `1`-periodic loops in `K`, the action exceeds `c - η` at
-time `T` after any loop of action at least `b`, and is below `c + η` at time `T` before any loop
-of action at most `b'`. -/
+/-- *Trajectories reach a gap quickly.* Let {lean}`H` be a $`C^1`, $`1`-periodic Hamiltonian and
+$`J_t(x)` a $`1`-periodic family of almost complex structures, continuous and tamed by {lean}`ω` on
+$`\mathbb{R} \times K` for a compact {lean}`K`. If $`b \le b'` and at most one orbit action lies in
+$`[b, b']`, then there are $`c \in [b, b']` and, for every $`\eta > 0`, a time $`T` with the
+following property. Along every {lean}`L`-Lipschitz $`C^2` Floer trajectory with $`1`-periodic loops
+in {lean}`K`, the action exceeds $`c - \eta` at time $`T` after any loop of action at least
+{lean}`b`, and is below $`c + \eta` at time $`T` before any loop of action at most {lean}`b'`. -/
 private theorem exists_forall_lt_hamiltonianAction_add (hH : ContDiff ℝ 1 (uncurry H))
     (hHper : Periodic H 1)
     (hJ : ContinuousOn (fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -135,13 +141,14 @@ private theorem exists_forall_lt_hamiltonianAction_add (hH : ContDiff ℝ 1 (unc
   · by_contra! h
     linarith [le_max_right T₁ T₂, hT₂ v _ hv hper hvK hc₀v hM₀v hfloer hL _ s h hs]
 
-/-- **A neck stays close to one loop.** Let `u_k` be Lipschitz Floer trajectories with loops in
-`K`, for data as in
-`TauCeti.SymplecticForm.exists_pos_forall_exists_periodic_hasDerivAt_forall_dist_lt_of_floer`, and
-let `σ_k`, `σ'_k` be shifts with `σ'_k - σ_k → ∞`, such that the actions of the loops at `σ_k` are
-at least `b`, those at `σ'_k` at most `b'`, and at most one orbit action lies in `[b, b']`. Then for
-every `ε > 0` there are `a` and `a'` such that for all large `k` the loops of `u_k` at all
-`s ∈ [σ_k + a, σ'_k - a']` are within `ε` of one loop `y`. -/
+/-- *A neck stays close to one loop.* Let $`u_k` be Lipschitz Floer trajectories with loops in
+{lean}`K`, for data as in
+{name}`TauCeti.SymplecticForm.exists_pos_forall_exists_periodic_hasDerivAt_forall_dist_lt_of_floer`,
+and let $`\sigma_k`, $`\sigma'_k` be shifts with $`\sigma'_k - \sigma_k \to \infty`, such that the
+actions of the loops at $`\sigma_k` are at least {lean}`b`, those at $`\sigma'_k` at most
+{lean}`b'`, and at most one orbit action lies in $`[b, b']`. Then for every $`\varepsilon > 0` there
+are $`a` and $`a'` such that for all large $`k` the loops of $`u_k` at all
+$`s \in [\sigma_k + a, \sigma'_k - a']` are within {lean}`ε` of one loop $`y`. -/
 private theorem exists_forall_eventually_exists_forall_dist_lt
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 2 (fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap) W)
@@ -196,9 +203,9 @@ private theorem exists_forall_eventually_exists_forall_dist_lt
     (fun s _ ↦ hper k s) (fun s _ t ↦ huK k (s, t)) (fun z hz ↦ hfloer k z ⟨mem_univ _, hz.2⟩) hE
   exact ⟨y, fun s hs t ↦ hy s ⟨by linarith [hs.1], by linarith [hs.2]⟩ t⟩
 
-/-- If, for all large `k`, the loops of `v_k` at all `s ∈ I_k` are within `ε / 3` of one loop, and
-the loops at two shifts `ς_k, ς'_k ∈ I_k` converge pointwise to `f` and `f'`, then `f` and `f'`
-are within `ε` of each other. -/
+/-- If, for all large $`k`, the loops of $`v_k` at all $`s \in I_k` are within $`\varepsilon / 3` of
+one loop, and the loops at two shifts $`\varsigma_k, \varsigma'_k \in I_k` converge pointwise to
+{lean}`f` and {lean}`f'`, then {lean}`f` and {lean}`f'` are within {lean}`ε` of each other. -/
 private theorem dist_lt_of_eventually_mem {X : Type*} [PseudoMetricSpace X] {v : ℕ → ℝ × ℝ → X}
     {ε : ℝ} (hε : 0 < ε) {I : ℕ → Set ℝ}
     (hy : ∀ᶠ k in atTop, ∃ y : ℝ → X, ∀ s ∈ I k, ∀ t, dist (v k (s, t)) (y t) < ε / 3)
@@ -212,28 +219,31 @@ private theorem dist_lt_of_eventually_mem {X : Type*} [PseudoMetricSpace X] {v :
       ≤ dist (v k (ς k, t)) (y t) + dist (v k (ς' k, t)) (y t) := dist_triangle_right _ _ _
     _ ≤ 2 * ε / 3 := by linarith [hy _ hςk t, hy _ hς'k t]
 
-/-- Shifts `τ_k` with `τ_k - σ_k → ∞` and `σ'_k - τ_k → ∞` eventually lie in
-`[σ_k + a, σ'_k - a']`. -/
+/-- Shifts $`\tau_k` with $`\tau_k - \sigma_k \to \infty` and $`\sigma'_k - \tau_k \to \infty`
+eventually lie in $`[\sigma_k + a, \sigma'_k - a']`. -/
 private theorem eventually_mem_Icc_of_tendsto_sub_atTop {σ σ' τ : ℕ → ℝ}
     (hτ : Tendsto (fun k ↦ τ k - σ k) atTop atTop) (hτ' : Tendsto (fun k ↦ σ' k - τ k) atTop atTop)
     (a a' : ℝ) : ∀ᶠ k in atTop, τ k ∈ Icc (σ k + a) (σ' k - a') := by
   filter_upwards [hτ.eventually_ge_atTop a, hτ'.eventually_ge_atTop a'] with k h₁ h₂
   exact ⟨by linarith, by linarith⟩
 
-/-- **The levels on both sides of a neck meet at the neck orbit.** Let `H` be a `C³`,
-`1`-periodic Hamiltonian and `J_t(x)` a `1`-periodic family of almost complex structures, `C²` on an
-open set `W ⊆ ℝ × V` containing `ℝ × K` for a compact `K ⊆ V`, and tamed by `ω` on `ℝ × K`. Suppose
-that the suspension of the Hamiltonian vector field is globally Lipschitz and that every
-`1`-periodic orbit in `K` is nondegenerate. Let `u_k` be `C³` Floer trajectories,
-`∂_s u + J_t(u) (∂_t u - X_{H_t}(u)) = 0`, with `1`-periodic loops in `K` and a common Lipschitz
-constant.
+/-- *The levels on both sides of a neck meet at the neck orbit.* Let {lean}`H` be a $`C^3`,
+$`1`-periodic Hamiltonian and $`J_t(x)` a $`1`-periodic family of almost complex structures, $`C^2`
+on an open set $`W \subseteq \mathbb{R} \times V` containing $`\mathbb{R} \times K` for a compact
+$`K \subseteq V`, and tamed by {lean}`ω` on $`\mathbb{R} \times K`. Suppose that the suspension of
+the Hamiltonian vector field is globally Lipschitz and that every $`1`-periodic orbit in {lean}`K`
+is nondegenerate. Let $`u_k` be $`C^3` Floer trajectories,
+$`\partial_s u + J_t(u)(\partial_t u - X_{H_t}(u)) = 0`, with $`1`-periodic loops in {lean}`K` and a
+common Lipschitz constant.
 
-Let `σ_k`, `τ_k` and `σ'_k` be shifts with `τ_k - σ_k → ∞` and `σ'_k - τ_k → ∞`, such that the
-actions of the loops at `σ_k` are at least `b`, those at `σ'_k` at most `b'`, and at most one orbit
-action lies in `[b, b']`. If the translates `(s, t) ↦ u_k(s + σ_k, t)` and
-`(s, t) ↦ u_k(s + σ'_k, t)` converge pointwise to `g` and `g'`, and the loops at `τ_k` converge
-pointwise to `x`, then `g(s, ·)` converges to `x` uniformly as `s → ∞`, and `g'(s, ·)` converges to
-`x` uniformly as `s → -∞`. -/
+Let $`\sigma_k`, $`\tau_k` and $`\sigma'_k` be shifts with $`\tau_k - \sigma_k \to \infty` and
+$`\sigma'_k - \tau_k \to \infty`, such that the actions of the loops at $`\sigma_k` are at least
+{lean}`b`, those at $`\sigma'_k` at most {lean}`b'`, and at most one orbit action lies in
+$`[b, b']`. If the translates $`(s, t) \mapsto u_k(s + \sigma_k, t)` and
+$`(s, t) \mapsto u_k(s + \sigma'_k, t)` converge pointwise to {lean}`g` and {lean}`g'`, and the
+loops at $`\tau_k` converge pointwise to {lean}`x`, then $`g(s, \cdot)` converges to {lean}`x`
+uniformly as $`s \to \infty`, and $`g'(s, \cdot)` converges to {lean}`x` uniformly as
+$`s \to -\infty`. -/
 theorem tendstoUniformly_atTop_and_tendstoUniformly_atBot_of_tendsto_sub_atTop
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 2 (fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap) W)
@@ -283,9 +293,9 @@ theorem tendstoUniformly_atTop_and_tendstoUniformly_atBot_of_tendsto_sub_atTop
     exact dist_lt_of_eventually_mem hε hy (eventually_mem_Icc_of_tendsto_sub_atTop hτ hτ' a a')
       hs' hx (fun t ↦ by simpa using hg' (s, t)) t
 
-/-- Given maps `v_k` whose loops converge uniformly to `x` as `s → ∞`, and shifts `σ_k`, there
-are shifts `σ'_k` with `σ'_k - σ_k → ∞` such that the loops of `v_k` at all `s ≥ σ'_k - k` are
-within `1 / (k + 1)` of `x`. -/
+/-- Given maps $`v_k` whose loops converge uniformly to {lean}`x` as $`s \to \infty`, and shifts
+$`\sigma_k`, there are shifts $`\sigma'_k` with $`\sigma'_k - \sigma_k \to \infty` such that the
+loops of $`v_k` at all $`s \ge \sigma'_k - k` are within $`1 / (k + 1)` of {lean}`x`. -/
 private theorem exists_tendsto_sub_atTop_forall_dist_lt {X : Type*} [PseudoMetricSpace X]
     {v : ℕ → ℝ × ℝ → X} {x : ℝ → X}
     (hv : ∀ k, TendstoUniformly (fun s t ↦ v k (s, t)) x atTop) (σ : ℕ → ℝ) :
@@ -298,9 +308,9 @@ private theorem exists_tendsto_sub_atTop_forall_dist_lt {X : Type*} [PseudoMetri
     fun k s hs ↦ hS k s (by linarith [le_max_left (S k) (σ k)])⟩
   linarith [le_max_right (S k) (σ k)]
 
-/-- Given maps `v_k` whose loops converge uniformly to `x` as `s → -∞`, and shifts `σ'_k`, there
-are shifts `σ_k` with `σ'_k - σ_k → ∞` such that the loops of `v_k` at all `s ≤ σ_k + k` are
-within `1 / (k + 1)` of `x`. -/
+/-- Given maps $`v_k` whose loops converge uniformly to {lean}`x` as $`s \to -\infty`, and shifts
+$`\sigma'_k`, there are shifts $`\sigma_k` with $`\sigma'_k - \sigma_k \to \infty` such that the
+loops of $`v_k` at all $`s \le \sigma_k + k` are within $`1 / (k + 1)` of {lean}`x`. -/
 private theorem exists_tendsto_sub_atTop_forall_dist_lt' {X : Type*} [PseudoMetricSpace X]
     {v : ℕ → ℝ × ℝ → X} {x : ℝ → X}
     (hv : ∀ k, TendstoUniformly (fun s t ↦ v k (s, t)) x atBot) (σ' : ℕ → ℝ) :
@@ -313,8 +323,8 @@ private theorem exists_tendsto_sub_atTop_forall_dist_lt' {X : Type*} [PseudoMetr
     fun k s hs ↦ hS k s (by linarith [min_le_left (S k) (σ' k)])⟩
   linarith [min_le_right (S k) (σ' k)]
 
-/-- If, for all large `k`, the loop of `v_k` at `ς_k` is within `1 / (k + 1)` of `x`, then these
-loops converge pointwise to `x`. -/
+/-- If, for all large $`k`, the loop of $`v_k` at $`\varsigma_k` is within $`1 / (k + 1)` of
+{lean}`x`, then these loops converge pointwise to {lean}`x`. -/
 private theorem tendsto_of_eventually_dist_lt {X : Type*} [PseudoMetricSpace X]
     {v : ℕ → ℝ × ℝ → X} {x : ℝ → X} {ς : ℕ → ℝ}
     (h : ∀ᶠ k in atTop, ∀ t, dist (x t) (v k (ς k, t)) < 1 / (k + 1)) (t : ℝ) :
@@ -324,13 +334,14 @@ private theorem tendsto_of_eventually_dist_lt {X : Type*} [PseudoMetricSpace X]
   filter_upwards [h] with k hk
   exact (dist_comm (v k (ς k, t)) (x t) ▸ hk t).le
 
-/-- **The last level ends at the common end orbit.** Let `H`, `J`, `K` and `u_k` be as in
-`TauCeti.SymplecticForm.tendstoUniformly_atTop_and_tendstoUniformly_atBot_of_tendsto_sub_atTop`,
-and suppose that the loops of every `u_k` converge uniformly to the same loop `x` as `s → ∞`. Let
-`σ_k` be shifts such that the actions of the loops at `σ_k` are at least `b`, the actions of all
-loops of all `u_k` are at most `b'`, and at most one orbit action lies in `[b, b']`. If the
-translates `(s, t) ↦ u_k(s + σ_k, t)` converge pointwise to `g`, then `g(s, ·)` converges to `x`
-uniformly as `s → ∞`. -/
+/-- *The last level ends at the common end orbit.* Let {lean}`H`, {lean}`J`, {lean}`K` and $`u_k` be
+as in
+{name}`TauCeti.SymplecticForm.tendstoUniformly_atTop_and_tendstoUniformly_atBot_of_tendsto_sub_atTop`,
+and suppose that the loops of every $`u_k` converge uniformly to the same loop {lean}`x` as
+$`s \to \infty`. Let $`\sigma_k` be shifts such that the actions of the loops at $`\sigma_k` are at
+least {lean}`b`, the actions of all loops of all $`u_k` are at most {lean}`b'`, and at most one
+orbit action lies in $`[b, b']`. If the translates $`(s, t) \mapsto u_k(s + \sigma_k, t)` converge
+pointwise to {lean}`g`, then $`g(s, \cdot)` converges to {lean}`x` uniformly as $`s \to \infty`. -/
 theorem tendstoUniformly_atTop_of_forall_tendstoUniformly_atTop
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 2 (fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap) W)
@@ -373,13 +384,15 @@ theorem tendstoUniformly_atTop_of_forall_tendstoUniformly_atTop
   exact dist_lt_of_eventually_mem hε hy hend hs' (tendsto_of_eventually_dist_lt hx)
     (fun t ↦ by simpa using hg (s, t)) t
 
-/-- **The first level starts at the common start orbit.** Let `H`, `J`, `K` and `u_k` be as in
-`TauCeti.SymplecticForm.tendstoUniformly_atTop_and_tendstoUniformly_atBot_of_tendsto_sub_atTop`,
-and suppose that the loops of every `u_k` converge uniformly to the same loop `x` as `s → -∞`.
-Let `σ'_k` be shifts such that the actions of the loops at `σ'_k` are at most `b'`, the actions of
-all loops of all `u_k` are at least `b`, and at most one orbit action lies in `[b, b']`. If the
-translates `(s, t) ↦ u_k(s + σ'_k, t)` converge pointwise to `g'`, then `g'(s, ·)` converges to
-`x` uniformly as `s → -∞`. -/
+/-- *The first level starts at the common start orbit.* Let {lean}`H`, {lean}`J`, {lean}`K` and
+$`u_k` be as in
+{name}`TauCeti.SymplecticForm.tendstoUniformly_atTop_and_tendstoUniformly_atBot_of_tendsto_sub_atTop`,
+and suppose that the loops of every $`u_k` converge uniformly to the same loop {lean}`x` as
+$`s \to -\infty`. Let $`\sigma'_k` be shifts such that the actions of the loops at $`\sigma'_k` are
+at most {lean}`b'`, the actions of all loops of all $`u_k` are at least {lean}`b`, and at most one
+orbit action lies in $`[b, b']`. If the translates $`(s, t) \mapsto u_k(s + \sigma'_k, t)` converge
+pointwise to {lean}`g'`, then $`g'(s, \cdot)` converges to {lean}`x` uniformly as $`s \to -\infty`.
+-/
 theorem tendstoUniformly_atBot_of_forall_tendstoUniformly_atBot
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 2 (fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap) W)
@@ -422,21 +435,22 @@ theorem tendstoUniformly_atBot_of_forall_tendstoUniformly_atBot
   exact dist_lt_of_eventually_mem hε hy hstart hs' (tendsto_of_eventually_dist_lt hx)
     (fun t ↦ by simpa using hg' (s, t)) t
 
-/-- **Consecutive levels of a breaking sequence meet at the neck orbits.** Let `H`, `J` and `K`
-be as in
-`TauCeti.SymplecticForm.tendstoUniformly_atTop_and_tendstoUniformly_atBot_of_tendsto_sub_atTop`,
-and let `u_k` be `C³` Floer trajectories with `1`-periodic loops in `K` and a common Lipschitz
-constant. Let `b 0 < b 1 < ⋯ < b m` be values none of which is the action of a `1`-periodic
-orbit in `K`, with at most one orbit action in each `[b i, b (i + 1)]`, and let `σ i k` be shifts
-with `A_H(u k (σ i k, ·)) = b i`. Then there is a subsequence `u (φ n)` such that:
+/-- *Consecutive levels of a breaking sequence meet at the neck orbits.* Let {lean}`H`, {lean}`J`
+and {lean}`K` be as in
+{name}`TauCeti.SymplecticForm.tendstoUniformly_atTop_and_tendstoUniformly_atBot_of_tendsto_sub_atTop`,
+and let $`u_k` be $`C^3` Floer trajectories with $`1`-periodic loops in {lean}`K` and a common
+Lipschitz constant. Let $`b 0 < b 1 < \cdots < b m` be values none of which is the action of a
+$`1`-periodic orbit in {lean}`K`, with at most one orbit action in each $`[b(i), b(i + 1)]`, and let
+$`\sigma i k` be shifts with $`A_H(u(k)(\sigma(i, k), \cdot)) = b(i)`. Then there is a subsequence
+$`u(\varphi(n))` such that:
 
-* for every `i`, the translates `(s, t) ↦ u (φ n) (s + σ i (φ n), t)` converge locally uniformly to
-  a map `g i` which is not stationary;
-* for every `i < m`, either the shifts `σ (i + 1) (φ n) - σ i (φ n)` converge to some `δ` and
-  `g (i + 1)` is the translate `z ↦ g i (z + (δ, 0))`, or these shifts tend to infinity and there
-  is a `1`-periodic orbit `x` in `K`, with action in `(b i, b (i + 1))`, such that `g i (s, ·)`
-  converges to `x` uniformly as `s → ∞` and `g (i + 1) (s, ·)` converges to `x` uniformly as
-  `s → -∞`. -/
+* for every $`i`, the translates $`(s, t) \mapsto u(\varphi(n))(s + \sigma(i, \varphi(n)), t)`
+  converge locally uniformly to a map $`g(i)` which is not stationary;
+* for every $`i < m`, either the shifts $`\sigma(i + 1, \varphi(n)) - \sigma(i, \varphi(n))`
+  converge to some $`\delta` and $`g(i + 1)` is the translate $`z \mapsto g i (z + (\delta, 0))`, or
+  these shifts tend to infinity and there is a $`1`-periodic orbit $`x` in {lean}`K`, with action in
+  $`(b(i), b(i + 1))`, such that $`g i (s, \cdot)` converges to $`x` uniformly as $`s \to \infty`
+  and $`g (i + 1) (s, \cdot)` converges to $`x` uniformly as $`s \to -\infty`. -/
 theorem exists_subseq_forall_tendstoLocallyUniformly_comp_add_and_tendstoUniformly
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 2 (fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap) W)

@@ -7,21 +7,26 @@ module
 
 public import TauCeti.Geometry.Symplectic.Flux.CompactSupport.Hamiltonian
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hamiltonian flows of a symplectic vector space in `Ham_c`
+# Hamiltonian flows of a symplectic vector space in $`\operatorname{Ham}_c`
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space and `H : V → ℝ` a Hamiltonian whose
-vector field `X_H`, `ω(X_H, ·) = dH` (`TauCeti.SymplecticForm.hamiltonianVectorField`), is globally
-Lipschitz, with flow `φ_t` (`TauCeti.SymplecticForm.hamiltonianFlow`). The same data read on `V` as
-a manifold modelled on itself, with the constant symplectic form `ω.constSmooth`, have the
-Hamiltonian vector field of the manifold theory
-(`TauCeti.SymplecticForm.hamiltonianVectorField_constSmooth`), whose flow is `φ_t`
-(`TauCeti.SymplecticForm.flowOf_hamiltonianVectorField_constSmooth`). This file places the
-time-`a` maps of smooth compactly supported Hamiltonians in the compactly supported Hamiltonian
-group `Ham_c(V, ω)` (`TauCeti.SmoothForm.compactHamiltonianGroup`): `φ_a` is the final
-diffeomorphism of a compactly supported Hamiltonian diffeotopy
-(`TauCeti.SymplecticForm.exists_mem_compactHamiltonianGroup_coe_eq_hamiltonianFlow`).
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space and $`H : V \to \mathbb{R}` a
+Hamiltonian whose vector field $`X_H`, $`\omega(X_H, \cdot) = dH`
+({name}`TauCeti.SymplecticForm.hamiltonianVectorField`), is globally Lipschitz, with flow
+$`\varphi_t` ({name}`TauCeti.SymplecticForm.hamiltonianFlow`). The same data read on $`V` as a
+manifold modelled on itself, with the constant symplectic form
+{name (full := TauCeti.SymplecticForm.constSmooth)}`constSmooth` of $`\omega`, have the Hamiltonian
+vector field of the manifold theory
+({name}`TauCeti.SymplecticForm.hamiltonianVectorField_constSmooth`), whose flow is $`\varphi_t`
+({name}`TauCeti.SymplecticForm.flowOf_hamiltonianVectorField_constSmooth`). This file places the
+time-$`a` maps of smooth compactly supported Hamiltonians in the compactly supported Hamiltonian
+group $`\operatorname{Ham}_c(V, \omega)` ({name}`TauCeti.SmoothForm.compactHamiltonianGroup`):
+$`\varphi_a` is the final diffeomorphism of a compactly supported Hamiltonian diffeotopy
+({forward}`TauCeti.SymplecticForm.exists_mem_compactHamiltonianGroup_coe_eq_hamiltonianFlow`).
 
 Local perturbations of area-preserving maps of the plane, such as those making periodic points
 nondegenerate, are built as composites of such flows. So they are realized by compactly supported
@@ -30,7 +35,7 @@ perturbations requires.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, §3.1 (Hamiltonian flows) and §10.2 (the group of compactly supported
   Hamiltonian symplectomorphisms).
 -/
@@ -47,10 +52,11 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   (ω : SymplecticForm V) {H : V → ℝ} {L : ℝ≥0}
 
-/-- **Compactly supported Hamiltonian flows of a symplectic vector space are in `Ham_c`.** For a
-smooth compactly supported Hamiltonian `H` on `(V, ω)` and every duration `a`, the time-`a` map of
-the Hamiltonian flow of `H` is an element of the compactly supported Hamiltonian group of the
-constant symplectic form `ω.constSmooth`. -/
+/-- *Compactly supported Hamiltonian flows of a symplectic vector space are in
+$`\operatorname{Ham}_c`.* For a smooth compactly supported Hamiltonian {lean}`H` on $`(V, \omega)`
+and every duration {lean}`a`, the time-{lean}`a` map of the Hamiltonian flow of {lean}`H` is an
+element of the compactly supported Hamiltonian group of the constant symplectic form
+{lean}`ω.constSmooth`. -/
 theorem exists_mem_compactHamiltonianGroup_coe_eq_hamiltonianFlow (hH : ContDiff ℝ (⊤ : ℕ∞) H)
     (hHc : HasCompactSupport H) (hX : LipschitzWith L (ω.hamiltonianVectorField H)) (a : ℝ) :
     ∃ Φ ∈ SmoothForm.compactHamiltonianGroup (ω.constSmooth : SmoothForm 𝓘(ℝ, V) V ℝ 2),

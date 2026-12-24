@@ -18,82 +18,96 @@ import TauCeti.Geometry.Symplectic.Floer.Transversality.Surjective
 import TauCeti.Geometry.Symplectic.Hamiltonian.Variation
 import TauCeti.Geometry.Symplectic.Hamiltonian.Variation.CompactSupport
 import TauCeti.LinearAlgebra.Submodule.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parametric Floer section over finitely many Hamiltonian variations
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space and let
-`F(u) = ∂s u - X_{K_s}(u) + J(u) (∂t u - X_{K_t}(u))` be the Floer operator of data
-`(J, K_s, K_t)` (`TauCeti.SymplecticForm.floerOperator`). The transversality theory of Floer
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space and let
+$`F(u) = \partial s u - X_{K_s}(u) + J(u) (\partial t u - X_{K_t}(u))` be the Floer operator of data
+$`(J, K_s, K_t)` ({name}`TauCeti.SymplecticForm.floerOperator`). The transversality theory of Floer
 cylinders does not perturb a single equation but a family of them: for finitely many variations
-`δK₁, …, δK_N` of the Hamiltonian `K_s` and parameters `λ ∈ ℝᴺ`, the data
-`(J, K_s + ∑ λᵢ δKᵢ, K_t)`. Varying `K_s` by `δK` changes the Floer operator by `-X_{δK}(u)`, so
-around a reference map `w` the family is the map
+$`\delta K_1, \ldots, \delta K_N` of the Hamiltonian $`K_s` and parameters
+$`\lambda \in \mathbb{R}^N`, the data $`(J, K_s + \sum \lambda_i \delta K_i, K_t)`. Varying $`K_s`
+by $`\delta K` changes the Floer operator by $`-X_{\delta K}(u)`, so around a reference map $`w` the
+family is the map
 
-`(ξ, λ) ↦ F_λ(w + ξ) - F(w) = (F(w + ξ) - F(w)) - ∑ λᵢ X_{δKᵢ}(w + ξ)`
+$`(\xi, \lambda) \mapsto F_\lambda(w + \xi) - F(w) = (F(w + \xi) - F(w)) - \sum \lambda_i X_{\delta K_i}(w + \xi)`
 
-on a space `X` of `Lᵖ` jets `x = (ξ, ξ_s, ξ_t)` whose values have continuous representatives
-`e : X →L[ℝ] (ℝ × ℝ →ᵇ V)`, such as `W^{1,p}` of the cylinder for `2 < p < ∞`. Its first part is the
-Floer section `TauCeti.SymplecticForm.floerSection` around `w`; this file adds the second.
+on a space $`X` of $`L^p` jets $`x = (\xi, \xi_s, \xi_t)` whose values have continuous
+representatives $`e`, a continuous $`\mathbb{R}`-linear map from $`X` to the bounded continuous
+functions from $`\mathbb{R} \times \mathbb{R}` to $`V`, such as $`W^{1,p}` of the cylinder for
+$`2 < p < \infty`. Its first part is the Floer section {name}`TauCeti.SymplecticForm.floerSection`
+around $`w`; this file adds the second.
 
-* **The variation term.** `TauCeti.SymplecticForm.floerVariationTerm` is the map
-  `x ↦ -X_{δK}(w + ξ)` from `X` to `Lᵖ`. When `X_{δK}` is continuous and Lipschitz in the value
-  uniformly in the domain point and `X_{δK}(w)` lies in `Lᵖ`, it is given by this formula
-  (`TauCeti.SymplecticForm.floerVariationTerm_apply_ae`). When moreover `X_{δK}` has a bounded,
-  continuous, uniformly equicontinuous derivative `X'` in the value, it is strictly differentiable,
-  with derivative `h ↦ -X'(w + ξ₀) η` at `x₀` (`η` the value of `h`;
-  `TauCeti.SymplecticForm.hasStrictFDerivAt_floerVariationTerm`), hence `C¹`
-  (`TauCeti.SymplecticForm.contDiff_floerVariationTerm`). This holds for every jointly `C²`
-  variation of compact support
-  (`TauCeti.SymplecticForm.contDiff_floerVariationTerm_of_hasCompactSupport`), and on `W^{1,p}`
-  of the cylinder its value at `0` is then the class of the change
-  `F(J, K_s + δK, K_t)(w) - F(J, K_s, K_t)(w)` of the Floer operator at `w`
-  (`TauCeti.SymplecticForm.floerVariationTerm_zero_ae_eq_floerOperator_add_sub`). When `X'` is
-  itself differentiable in the value, with a bounded, continuous, uniformly equicontinuous
-  derivative `X''`, the variation term is `C²`
-  (`TauCeti.SymplecticForm.contDiff_two_floerVariationTerm`), and so is the parametric section
-  below whenever the Floer section is. The variation term
-  differs from the quasilinear section of the zeroth-order coefficient `-X_{δK}` only by a constant
-  and a continuous linear map, so these are the strict differentiability and the `C²` regularity of
-  `TauCeti.quasilinearSection`.
-* **The parametric Floer section.** `TauCeti.SymplecticForm.parametricFloerSection` is
-  `(x, λ) ↦ S(x) + ∑ λᵢ Nᵢ(x)` on `X × ℝᴺ`, with `S` the Floer section and `Nᵢ` the variation term
-  of `δKᵢ`. Pointwise it is the Floer section minus `∑ λᵢ X_{δKᵢ}(w + ξ)`
-  (`TauCeti.SymplecticForm.parametricFloerSection_apply_ae`), which is `F_λ(w + ξ) - F(w)` with
-  `∂s w + ξ_s` and `∂t w + ξ_t` in place of `∂s u` and `∂t u` for `u = w + ξ`, wherever `K_s` and
-  the `δKᵢ` are differentiable; here `∂s w` and `∂t w` are read through `fderiv`. So for `c ∈ Lᵖ`
-  representing `F(w)` its zeros `c + P(x, λ) = 0` are exactly the `(x, λ)` for which this
-  expression of the Floer equation for `(J, K_s + ∑ λᵢ δKᵢ, K_t)` vanishes almost everywhere
-  (`TauCeti.SymplecticForm.add_parametricFloerSection_eq_zero_iff`). When `w` is differentiable
-  and the slots `ξ_s, ξ_t` are the weak derivatives of `ξ`, as on `W^{1,p}`, these are the weak
-  solutions `w + ξ` of that equation: near a Floer solution `w` they form the universal moduli
-  space of the family. At `(x₀, λ₀)` its
-  strict derivative is `(h, μ) ↦ (S' + ∑ λ₀ᵢ Nᵢ') h + ∑ μᵢ Nᵢ(x₀)`
-  (`TauCeti.SymplecticForm.hasStrictFDerivAt_parametricFloerSection`), which at `λ₀ = 0` is the
-  universal linearization `(h, μ) ↦ S' h + ∑ μᵢ Nᵢ(x₀)`
-  (`TauCeti.SymplecticForm.hasStrictFDerivAt_parametricFloerSection_mk_zero`), and it is `Cⁿ` when
-  `S` and the `Nᵢ` are (`TauCeti.SymplecticForm.contDiff_parametricFloerSection`).
-* **The derivative at a solution is onto.** On `W^{1,p}(ℝ × S¹, V)`, `2 < p < ∞`, let `w` be a map
-  of the cylinder along which the linearized operator `D_w` has closed range of finite codimension,
-  as a Fredholm operator does, and the Floer section around `w` has strict derivative `D_w` at `0`
-  (`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_zero`). Then finitely many smooth
-  compactly supported variations, supported in any prescribed neighbourhood of the graph of `w`
-  over a nonempty open subset of the open strip, have `C¹` variation terms and make the strict
-  derivative `(ξ, μ) ↦ D_w ξ - ∑ μᵢ X_{δKᵢ}(w)` of the parametric Floer section at `(0, 0)` onto
-  (`TauCeti.SymplecticForm.exists_hasStrictFDerivAt_parametricFloerSection_surjective`). This
-  combines the surjectivity of the universal operator
-  (`exists_finset_subset_hamiltonianVariations_range_floerSobolevOperator_sup_span_eq_top`, in the
-  namespace `TauCeti.SymplecticForm`) with the derivative above. Surjectivity of the total
-  derivative at a solution is the transversality hypothesis of the local parametric
-  transversality theorem `TauCeti.exists_mem_nhds_isNowhereDense_not_surjective_fderiv_comp_inl`,
-  which also asks for `D_w` to be Fredholm and for the section to be `Cᵏ` with `k` above the index
-  of `D_w`; the section here is `C¹`, which covers index at most `0`.
+* *The variation term.* {forward}`TauCeti.SymplecticForm.floerVariationTerm` is the map
+  $`x \mapsto -X_{\delta K}(w + \xi)` from $`X` to $`L^p`. When $`X_{\delta K}` is continuous and
+  Lipschitz in the value uniformly in the domain point and $`X_{\delta K}(w)` lies in $`L^p`, it is
+  given by this formula ({forward}`TauCeti.SymplecticForm.floerVariationTerm_apply_ae`). When
+  moreover $`X_{\delta K}` has a bounded, continuous, uniformly equicontinuous derivative $`X'` in
+  the value, it is strictly differentiable, with derivative $`h \mapsto -X'(w + \xi_0) \eta` at
+  $`x_0` ($`\eta` the value of $`h`;
+  {forward}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerVariationTerm`), hence $`C^1`
+  ({forward}`TauCeti.SymplecticForm.contDiff_floerVariationTerm`). This holds for every jointly
+  $`C^2` variation of compact support
+  ({forward}`TauCeti.SymplecticForm.contDiff_floerVariationTerm_of_hasCompactSupport`), and on
+  $`W^{1,p}` of the cylinder its value at $`0` is then the class of the change
+  $`F(J, K_s + \delta K, K_t)(w) - F(J, K_s, K_t)(w)` of the Floer operator at $`w`
+  ({forward}`TauCeti.SymplecticForm.floerVariationTerm_zero_ae_eq_floerOperator_add_sub`). When
+  $`X'` is itself differentiable in the value, with a bounded, continuous, uniformly equicontinuous
+  derivative $`X''`, the variation term is $`C^2`
+  ({forward}`TauCeti.SymplecticForm.contDiff_two_floerVariationTerm`), and so is the parametric
+  section below whenever the Floer section is. The variation term differs from the quasilinear
+  section of the zeroth-order coefficient $`-X_{\delta K}` only by a constant and a continuous
+  linear map, so these are the strict differentiability and the $`C^2` regularity of
+  {name}`TauCeti.quasilinearSection`.
+* *The parametric Floer section.* {forward}`TauCeti.SymplecticForm.parametricFloerSection` is
+  $`(x, \lambda) \mapsto S(x) + \sum \lambda_i N_i(x)` on $`X \times \mathbb{R}^N`, with $`S` the
+  Floer section and $`N_i` the variation term of $`\delta K_i`. Pointwise it is the Floer section
+  minus $`\sum \lambda_i X_{\delta K_i}(w + \xi)`
+  ({forward}`TauCeti.SymplecticForm.parametricFloerSection_apply_ae`), which is
+  $`F_\lambda(w + \xi) - F(w)` with $`\partial s w + \xi_s` and $`\partial t w + \xi_t` in place of
+  $`\partial s u` and $`\partial t u` for $`u = w + \xi`, wherever $`K_s` and the $`\delta K_i` are
+  differentiable; here $`\partial s w` and $`\partial t w` are read through {name}`fderiv`. So for
+  $`c \in L^p` representing $`F(w)` its zeros $`c + P(x, \lambda) = 0` are exactly the
+  $`(x, \lambda)` for which this expression of the Floer equation for
+  $`(J, K_s + \sum \lambda_i \delta K_i, K_t)` vanishes almost everywhere
+  ({forward}`TauCeti.SymplecticForm.add_parametricFloerSection_eq_zero_iff`). When $`w` is
+  differentiable and the slots $`\xi_s, \xi_t` are the weak derivatives of $`\xi`, as on $`W^{1,p}`,
+  these are the weak solutions $`w + \xi` of that equation: near a Floer solution $`w` they form the
+  universal moduli space of the family. At $`(x_0, \lambda_0)` its strict derivative is
+  $`(h, \mu) \mapsto (S' + \sum \lambda_{0,i} N_i') h + \sum \mu_i N_i(x_0)`
+  ({forward}`TauCeti.SymplecticForm.hasStrictFDerivAt_parametricFloerSection`), which at
+  $`\lambda_0 = 0` is the universal linearization $`(h, \mu) \mapsto S' h + \sum \mu_i N_i(x_0)`
+  ({forward}`TauCeti.SymplecticForm.hasStrictFDerivAt_parametricFloerSection_mk_zero`), and it is
+  $`C^n` when $`S` and the $`N_i` are
+  ({forward}`TauCeti.SymplecticForm.contDiff_parametricFloerSection`).
+* *The derivative at a solution is onto.* On $`W^{1,p}(\mathbb{R} \times S^1, V)`,
+  $`2 < p < \infty`, let $`w` be a map of the cylinder along which the linearized operator $`D_w`
+  has closed range of finite codimension, as a Fredholm operator does, and the Floer section around
+  $`w` has strict derivative $`D_w` at $`0`
+  ({name}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_zero`). Then finitely many smooth
+  compactly supported variations, supported in any prescribed neighbourhood of the graph of $`w`
+  over a nonempty open subset of the open strip, have $`C^1` variation terms and make the strict
+  derivative $`(\xi, \mu) \mapsto D_w \xi - \sum \mu_i X_{\delta K_i}(w)` of the parametric Floer
+  section at $`(0, 0)` onto
+  ({forward}`TauCeti.SymplecticForm.exists_hasStrictFDerivAt_parametricFloerSection_surjective`).
+  This combines the surjectivity of the universal operator
+  ({name (full := TauCeti.SymplecticForm.exists_finset_subset_hamiltonianVariations_range_floerSobolevOperator_sup_span_eq_top)}`exists_finset_subset_hamiltonianVariations_range_floerSobolevOperator_sup_span_eq_top`,
+  in the namespace {name}`TauCeti.SymplecticForm`) with the derivative above. Surjectivity of the
+  total derivative at a solution is the transversality hypothesis of the local parametric
+  transversality theorem
+  {name (scope := "TauCeti.Analysis.Fredholm.LevelSet.Parametric")}`TauCeti.exists_mem_nhds_isNowhereDense_not_surjective_fderiv_comp_inl`,
+  which also asks for $`D_w` to be Fredholm and for the section to be $`C^k` with $`k` above the
+  index of $`D_w`; the section here is $`C^1`, which covers index at most $`0`.
 
 ## References
 
 * A. Floer, H. Hofer and D. Salamon, *Transversality in elliptic Morse theory for the symplectic
   action*, Duke Math. J. 80 (1995), 251–292.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 3.2 and Appendix A.3 (the universal moduli space and
   parametric transversality).
 -/
@@ -113,12 +127,13 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 /-! ### The variation term -/
 
 open scoped Classical in
-/-- **The variation term** of a variation `δK` of the Hamiltonian `K_s`, around a reference map
-`w`, on a space `X` of `Lᵖ(μ)` jets whose values have the continuous representatives `e`: the map
-from `X` to `Lᵖ(μ)` sending `x = (ξ, ξ_s, ξ_t)` to the class of `-X_{δK}(w + ξ)`, with `ξ` read
-through `e x`. It is the change of the Floer operator at `w + ξ` when `K_s` is replaced by
-`K_s + δK`. The expression lies in `Lᵖ` under the hypotheses of
-`TauCeti.SymplecticForm.floerVariationTerm_apply_ae`; when it does not, the value is `0`. -/
+/-- *The variation term* of a variation {lean}`δK` of the Hamiltonian $`K_s`, around a reference map
+{lean}`w`, on a space {lean}`X` of $`L^p(\mu)` jets whose values have the continuous representatives
+{lean}`e`: the map from {lean}`X` to $`L^p(\mu)` sending $`x = (\xi, \xi_s, \xi_t)` to the class of
+$`-X_{\delta K}(w + \xi)`, with $`\xi` read through {lean}`e x`. It is the change of the Floer
+operator at $`w + \xi` when $`K_s` is replaced by $`K_s + \delta K`. The expression lies in $`L^p`
+under the hypotheses of {forward}`TauCeti.SymplecticForm.floerVariationTerm_apply_ae`; when it does
+not, the value is $`0`. -/
 def floerVariationTerm (ω : SymplecticForm V) (e : X →L[ℝ] (ℝ × ℝ →ᵇ V))
     (δK : ℝ × ℝ → V → ℝ) (w : ℝ × ℝ → V) (x : X) : Lp V p μ :=
   if h : MemLp (fun z ↦ -ω.hamiltonianVectorField (δK z) (w z + e x z)) p μ then h.toLp _ else 0
@@ -126,9 +141,9 @@ def floerVariationTerm (ω : SymplecticForm V) (e : X →L[ℝ] (ℝ × ℝ →�
 variable {ω : SymplecticForm V} {e : X →L[ℝ] (ℝ × ℝ →ᵇ V)} {δK : ℝ × ℝ → V → ℝ}
   {w : ℝ × ℝ → V} {L : ℝ≥0}
 
-/-- If `X_{δK}` is `L`-Lipschitz in the value uniformly in the domain point and `X_{δK}(w)` lies in
-`Lᵖ`, then `-X_{δK}(w + ξ)` lies in `Lᵖ` for the value `ξ` of every `x ∈ X`: its difference with
-`-X_{δK}(w)` is bounded by `L ‖ξ‖`. -/
+/-- If $`X_{\delta K}` is {lean}`L`-Lipschitz in the value uniformly in the domain point and
+$`X_{\delta K}(w)` lies in $`L^p`, then $`-X_{\delta K}(w + \xi)` lies in $`L^p` for the value
+$`\xi` of every $`x \in X`: its difference with $`-X_{\delta K}(w)` is bounded by $`L \|\xi\|`. -/
 private theorem memLp_neg_hamiltonianVectorField_add
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hXc : Continuous (uncurry fun z ↦ ω.hamiltonianVectorField (δK z)))
@@ -154,10 +169,11 @@ private theorem memLp_neg_hamiltonianVectorField_add
   filter_upwards with z
   simp
 
-/-- **The pointwise formula of the variation term.** Let `e` give continuous representatives of
-the values of the elements of `X`, let `X_{δK}` be continuous in `(z, y)` and `L`-Lipschitz in `y`
-uniformly in `z`, and let `X_{δK}(w)` lie in `Lᵖ`. Then the variation term at `x = (ξ, ξ_s, ξ_t)`
-is almost everywhere `-X_{δK}(w + ξ)`, with `ξ` read through `e x`. -/
+/-- *The pointwise formula of the variation term.* Let {lean}`e` give continuous representatives of
+the values of the elements of {lean}`X`, let $`X_{\delta K}` be continuous in $`(z, y)` and
+{lean}`L`-Lipschitz in $`y` uniformly in $`z`, and let $`X_{\delta K}(w)` lie in $`L^p`. Then the
+variation term at $`x = (\xi, \xi_s, \xi_t)` is almost everywhere $`-X_{\delta K}(w + \xi)`, with
+$`\xi` read through {lean}`e x`. -/
 theorem floerVariationTerm_apply_ae
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hXc : Continuous (uncurry fun z ↦ ω.hamiltonianVectorField (δK z)))
@@ -170,8 +186,8 @@ theorem floerVariationTerm_apply_ae
   rw [he]
   exact h.coeFn_toLp
 
-/-- The `s`-derivative slot `x = (ξ, ξ_s, ξ_t) ↦ ξ_s` of the jets in `X`, as a continuous linear
-map to `Lᵖ`. -/
+/-- The $`s`-derivative slot $`x = (\xi, \xi_s, \xi_t) \mapsto \xi_s` of the jets in {lean}`X`, as a
+continuous linear map to $`L^p`. -/
 private def sSlotL (X : Submodule ℝ (Lp (V × V × V) p μ)) : X →L[ℝ] Lp V p μ :=
   (((ContinuousLinearMap.fst ℝ V V).comp (ContinuousLinearMap.snd ℝ V (V × V))).compLpL p μ).comp
     X.subtypeL
@@ -181,8 +197,8 @@ private theorem sSlotL_apply_ae (x : X) :
     sSlotL X x =ᵐ[μ] fun z ↦ ((x : Lp (V × V × V) p μ) z).2.1 :=
   ((ContinuousLinearMap.fst ℝ V V).comp (ContinuousLinearMap.snd ℝ V (V × V))).coeFn_compLpL _
 
-/-- The variation term is the quasilinear section of the zeroth-order coefficient `-X_{δK}`, with
-no first-order part, corrected by its value at `0` and by the `s`-derivative slot. -/
+/-- The variation term is the quasilinear section of the zeroth-order coefficient $`-X_{\delta K}`,
+with no first-order part, corrected by its value at $`0` and by the $`s`-derivative slot. -/
 private theorem floerVariationTerm_eq_add_quasilinearSection
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hXc : Continuous (uncurry fun z ↦ ω.hamiltonianVectorField (δK z)))
@@ -213,7 +229,7 @@ private theorem floerVariationTerm_eq_add_quasilinearSection
 variable {X' : ℝ × ℝ → V → V →L[ℝ] V}
 
 /-- The strict derivative of the variation term, as the linearization of the quasilinear section
-of `-X_{δK}` minus the `s`-derivative slot. -/
+of $`-X_{\delta K}` minus the $`s`-derivative slot. -/
 private theorem hasStrictFDerivAt_floerVariationTerm_aux
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hXc : Continuous (uncurry fun z ↦ ω.hamiltonianVectorField (δK z)))
@@ -243,12 +259,13 @@ private theorem hasStrictFDerivAt_floerVariationTerm_aux
   rw [hf]
   exact (hq.sub (sSlotL X).hasStrictFDerivAt).const_add _
 
-/-- **The variation term is strictly differentiable.** Let `e` give continuous representatives of
-the values of the elements of `X`, let `X_{δK}` be continuous in `(z, y)` and differentiable in `y`,
-with a derivative `X'` that is continuous in `(z, y)`, bounded and uniformly continuous in `y`
-uniformly in `z`, and let `X_{δK}(w)` lie in `Lᵖ`. Then at every `x₀ = (ξ₀, ξ₀_s, ξ₀_t)` the
-variation term is strictly differentiable, with derivative the map `T` sending `h` to the class of
-`-X'(w + ξ₀) η`, `η` the value of `h`. -/
+/-- *The variation term is strictly differentiable.* Let {lean}`e` give continuous representatives
+of the values of the elements of {lean}`X`, let $`X_{\delta K}` be continuous in $`(z, y)` and
+differentiable in $`y`, with a derivative {lean}`X'` that is continuous in $`(z, y)`, bounded and
+uniformly continuous in $`y` uniformly in $`z`, and let $`X_{\delta K}(w)` lie in $`L^p`. Then at
+every $`x_0 = (\xi_0, {\xi_0}_s, {\xi_0}_t)` the variation term is strictly differentiable, with
+derivative the map {lean}`T` sending $`h` to the class of $`-X'(w + \xi_0) \eta`, $`\eta` the value
+of $`h`. -/
 theorem hasStrictFDerivAt_floerVariationTerm
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hXc : Continuous (uncurry fun z ↦ ω.hamiltonianVectorField (δK z)))
@@ -275,8 +292,8 @@ theorem hasStrictFDerivAt_floerVariationTerm
   rw [h₁, FunLike.coe_sub, Pi.sub_apply, h₂, Pi.sub_apply, h₃, h₄, h₅]
   simp
 
-/-- **The variation term is `C¹`.** Under the hypotheses of
-`TauCeti.SymplecticForm.hasStrictFDerivAt_floerVariationTerm`, the variation term is strictly
+/-- *The variation term is $`C^1`.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerVariationTerm`, the variation term is strictly
 differentiable at every point, hence continuously differentiable. -/
 theorem contDiff_floerVariationTerm
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
@@ -298,11 +315,11 @@ the first-order coefficient. -/
 attribute [local instance] instNormedAddCommGroupBilinOp instNormedSpaceBilinOp
   instNormedAddCommGroupTrilinOp instNormedSpaceTrilinOp
 
-/-- **The variation term is `C²`.** Let `e` give continuous representatives of the values of the
-elements of `X`, let `X_{δK}` be continuous in `(z, y)` and twice differentiable in `y`, with a
-bounded derivative `X'` and a second derivative `X''` that is bounded and uniformly continuous in
-`y` uniformly in `z`, both continuous in `(z, y)`, and let `X_{δK}(w)` lie in `Lᵖ`. Then the
-variation term is twice continuously differentiable. -/
+/-- *The variation term is $`C^2`.* Let {lean}`e` give continuous representatives of the values of
+the elements of {lean}`X`, let $`X_{\delta K}` be continuous in $`(z, y)` and twice differentiable
+in $`y`, with a bounded derivative {lean}`X'` and a second derivative {lean}`X''` that is bounded
+and uniformly continuous in $`y` uniformly in $`z`, both continuous in $`(z, y)`, and let
+$`X_{\delta K}(w)` lie in $`L^p`. Then the variation term is twice continuously differentiable. -/
 theorem contDiff_two_floerVariationTerm
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hXc : Continuous (uncurry fun z ↦ ω.hamiltonianVectorField (δK z)))
@@ -340,16 +357,17 @@ section Parametric
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **The parametric Floer section** around a reference map `w`, over finitely many variations
-`δKᵢ` of the Hamiltonian `K_s`, on a space `X` of `Lᵖ(μ)` jets whose values have the continuous
-representatives `e`: the map on `X × ℝᶥ` sending `(x, λ)` to `S(x) + ∑ λᵢ Nᵢ(x)`, with `S` the
-Floer section `TauCeti.SymplecticForm.floerSection` around `w` and `Nᵢ` the variation term
-`TauCeti.SymplecticForm.floerVariationTerm` of `δKᵢ`. Pointwise it is the change
-`F_λ(w + ξ) - F(w)` of the Floer operator, with `F_λ` the Floer operator of the data
-`(J, K_s + ∑ λᵢ δKᵢ, K_t)` and with `∂s w + ξ_s`, `∂t w + ξ_t` in place of the derivatives of
-`w + ξ`, wherever `K_s` and the `δKᵢ` are differentiable
-(`TauCeti.SymplecticForm.parametricFloerSection_apply_ae`,
-`TauCeti.SymplecticForm.add_parametricFloerSection_eq_zero_iff`). -/
+/-- *The parametric Floer section* around a reference map {lean}`w`, over finitely many variations
+$`\delta K_i` of the Hamiltonian $`K_s`, on a space {lean}`X` of $`L^p(\mu)` jets whose values have
+the continuous representatives {lean}`e`: the map on $`X \times \mathbb{R}^\iota` sending
+$`(x, \lambda)` to $`S(x) + \sum \lambda_i N_i(x)`, with $`S` the Floer section
+{name}`TauCeti.SymplecticForm.floerSection` around {lean}`w` and $`N_i` the variation term
+{name}`TauCeti.SymplecticForm.floerVariationTerm` of $`\delta K_i`. Pointwise it is the change
+$`F_\lambda(w + \xi) - F(w)` of the Floer operator, with $`F_\lambda` the Floer operator of the data
+$`(J, K_s + \sum \lambda_i \delta K_i, K_t)` and with $`\partial s w + \xi_s`,
+$`\partial t w + \xi_t` in place of the derivatives of $`w + \xi`, wherever $`K_s` and the
+$`\delta K_i` are differentiable ({forward}`TauCeti.SymplecticForm.parametricFloerSection_apply_ae`,
+{forward}`TauCeti.SymplecticForm.add_parametricFloerSection_eq_zero_iff`). -/
 def parametricFloerSection (ω : SymplecticForm V) (e : X →L[ℝ] (ℝ × ℝ →ᵇ V))
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (δK : ι → ℝ × ℝ → V → ℝ)
     (w : ℝ × ℝ → V) (y : X × (ι → ℝ)) : Lp V p μ :=
@@ -364,7 +382,7 @@ theorem parametricFloerSection_def (ω : SymplecticForm V) (e : X →L[ℝ] (ℝ
       fun y ↦ ω.floerSection e J Ks Kt w y.1 + ∑ i, y.2 i • ω.floerVariationTerm e (δK i) w y.1 :=
   (rfl)
 
-/-- At the parameter `0` the parametric Floer section is the Floer section. -/
+/-- At the parameter $`0` the parametric Floer section is the Floer section. -/
 @[simp]
 theorem parametricFloerSection_mk_zero (ω : SymplecticForm V) (e : X →L[ℝ] (ℝ × ℝ →ᵇ V))
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (δK : ι → ℝ × ℝ → V → ℝ)
@@ -372,7 +390,7 @@ theorem parametricFloerSection_mk_zero (ω : SymplecticForm V) (e : X →L[ℝ] 
     ω.parametricFloerSection e J Ks Kt δK w (x, 0) = ω.floerSection e J Ks Kt w x := by
   simp [parametricFloerSection_def]
 
-/-- The parametric Floer section vanishes at `(0, 0)`. -/
+/-- The parametric Floer section vanishes at $`(0, 0)`. -/
 @[simp]
 theorem parametricFloerSection_zero (ω : SymplecticForm V) (e : X →L[ℝ] (ℝ × ℝ →ᵇ V))
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (δK : ι → ℝ × ℝ → V → ℝ)
@@ -381,13 +399,15 @@ theorem parametricFloerSection_zero (ω : SymplecticForm V) (e : X →L[ℝ] (�
 
 variable {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {δK : ι → ℝ × ℝ → V → ℝ}
 
-/-- **The pointwise formula of the parametric Floer section.** Let `e` give continuous
-representatives of the values of the elements of `X`, let `∂t w` be bounded, let `J` and the
-zeroth-order term `G = -X_{K_s} - J X_{K_t}` be continuous in `(z, y)` and Lipschitz in `y`
-uniformly in `z`, with `J` bounded, and let each `X_{δKᵢ}` be continuous in `(z, y)` and
-`L`-Lipschitz in `y` uniformly in `z`, with `X_{δKᵢ}(w)` in `Lᵖ`. Then at `(x, λ)`, with
-`x = (ξ, ξ_s, ξ_t)`, the parametric Floer section is almost everywhere
-`ξ_s + J(w + ξ) (∂t w + ξ_t) - J(w) ∂t w + G(w + ξ) - G(w) - ∑ λᵢ X_{δKᵢ}(w + ξ)`. -/
+/-- *The pointwise formula of the parametric Floer section.* Let {lean}`e` give continuous
+representatives of the values of the elements of {lean}`X`, let $`\partial t w` be bounded, let
+{lean}`J` and the zeroth-order term $`G = -X_{K_s} - J X_{K_t}` be continuous in $`(z, y)` and
+Lipschitz in {lean}`y` uniformly in $`z`, with {lean}`J` bounded, and let each $`X_{\delta K_i}` be
+continuous in $`(z, y)` and {lean}`L`-Lipschitz in {lean}`y` uniformly in $`z`, with
+$`X_{\delta K_i}(w)` in $`L^p`. Then at $`(x, \lambda)`, with $`x = (\xi, \xi_s, \xi_t)`, the
+parametric Floer section is almost everywhere
+$`\xi_s + J(w + \xi) (\partial t w + \xi_t) - J(w) \partial t w + G(w + \xi) - G(w) - \sum \lambda_i X_{\delta K_i}(w + \xi)`.
+-/
 theorem parametricFloerSection_apply_ae
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hJc : Continuous (uncurry J))
@@ -420,14 +440,16 @@ theorem parametricFloerSection_apply_ae
   simp only [h₄, Finset.sum_neg_distrib]
   abel
 
-/-- **The zeros of the parametric Floer section solve the perturbed equations.** Under the
-hypotheses of `TauCeti.SymplecticForm.parametricFloerSection_apply_ae`, let `c ∈ Lᵖ` represent the
-Floer operator `F(w)` of the reference map, and let `K_s` and the `δKᵢ` be differentiable at the
-values of `u = w + ξ`. Then `c + P(x, λ) = 0` exactly when `u` solves the Floer equation of the
-data `(J, K_s + ∑ λᵢ δKᵢ, K_t)` almost everywhere, with `fderiv ℝ w z (1, 0) + ξ_s` and
-`fderiv ℝ w z (0, 1) + ξ_t` in place of `∂s u` and `∂t u`. These are the weak derivatives of `u`
-only when `w` is differentiable and the slots `ξ_s, ξ_t` are the weak derivatives of `ξ`, as on
-`W^{1,p}`; then the zeros are the weak solutions `u`. -/
+/-- *The zeros of the parametric Floer section solve the perturbed equations.* Under the hypotheses
+of {name}`TauCeti.SymplecticForm.parametricFloerSection_apply_ae`, let $`c \in L^p` represent the
+Floer operator $`F(w)` of the reference map, and let $`K_s` and the $`\delta K_i` be differentiable
+at the values of $`u = w + \xi`. Then $`c + P(x, \lambda) = 0` exactly when $`u` solves the Floer
+equation of the data $`(J, K_s + \sum \lambda_i \delta K_i, K_t)` almost everywhere, with
+$`\operatorname{fderiv}(\mathbb{R}, w, z, (1, 0)) + \xi_s` and
+$`\operatorname{fderiv}(\mathbb{R}, w, z, (0, 1)) + \xi_t` in place of $`\partial s u` and
+$`\partial t u`. These are the weak derivatives of $`u` only when {lean}`w` is differentiable and
+the slots $`\xi_s, \xi_t` are the weak derivatives of $`\xi`, as on $`W^{1,p}`; then the zeros are
+the weak solutions $`u`. -/
 theorem add_parametricFloerSection_eq_zero_iff
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hJc : Continuous (uncurry J))
@@ -474,12 +496,13 @@ theorem add_parametricFloerSection_eq_zero_iff
   exact ⟨fun h₀ ↦ by filter_upwards [h, h₀] with z h₁ h₂; rwa [← h₁],
     fun h₀ ↦ by filter_upwards [h, h₀] with z h₁ h₂; rwa [h₁]⟩
 
-/-- **The parametric Floer section is strictly differentiable.** If the Floer section is strictly
-differentiable at `x₀` with derivative `S'` and each variation term `Nᵢ` with derivative `Tᵢ`, then
-the parametric Floer section is strictly differentiable at `(x₀, λ₀)`, with derivative
-`(h, μ) ↦ (S' + ∑ λ₀ᵢ Tᵢ) h + ∑ μᵢ Nᵢ(x₀)`. The derivatives exist under the hypotheses of
-`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection` and
-`TauCeti.SymplecticForm.hasStrictFDerivAt_floerVariationTerm`. -/
+/-- *The parametric Floer section is strictly differentiable.* If the Floer section is strictly
+differentiable at {lean}`x₀` with derivative {lean}`S'` and each variation term $`N_i` with
+derivative $`T_i`, then the parametric Floer section is strictly differentiable at
+$`(x_0, \lambda_0)`, with derivative
+$`(h, \mu) \mapsto (S' + \sum \lambda_{0,i} T_i) h + \sum \mu_i N_i(x_0)`. The derivatives exist
+under the hypotheses of {name}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection` and
+{name}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerVariationTerm`. -/
 theorem hasStrictFDerivAt_parametricFloerSection {x₀ : X} {l₀ : ι → ℝ}
     {S' : X →L[ℝ] Lp V p μ} {T : ι → X →L[ℝ] Lp V p μ}
     (hS : HasStrictFDerivAt (ω.floerSection e J Ks Kt w) S' x₀)
@@ -491,10 +514,11 @@ theorem hasStrictFDerivAt_parametricFloerSection {x₀ : X} {l₀ : ι → ℝ}
   rw [parametricFloerSection_def]
   exact hS.add_sum_smul_snd l₀ hN
 
-/-- **The derivative of the parametric Floer section at the parameter `0`.** If the Floer section
-is strictly differentiable at `x₀` with derivative `S'` and each variation term `Nᵢ` is strictly
-differentiable at `x₀`, then the parametric Floer section is strictly differentiable at `(x₀, 0)`,
-with derivative `(h, μ) ↦ S' h + ∑ μᵢ Nᵢ(x₀)`: the universal linearization of the family. -/
+/-- *The derivative of the parametric Floer section at the parameter $`0`.* If the Floer section is
+strictly differentiable at {lean}`x₀` with derivative {lean}`S'` and each variation term $`N_i` is
+strictly differentiable at {lean}`x₀`, then the parametric Floer section is strictly differentiable
+at $`(x_0, 0)`, with derivative $`(h, \mu) \mapsto S' h + \sum \mu_i N_i(x_0)`: the universal
+linearization of the family. -/
 theorem hasStrictFDerivAt_parametricFloerSection_mk_zero {x₀ : X}
     {S' : X →L[ℝ] Lp V p μ} {T : ι → X →L[ℝ] Lp V p μ}
     (hS : HasStrictFDerivAt (ω.floerSection e J Ks Kt w) S' x₀)
@@ -507,9 +531,9 @@ theorem hasStrictFDerivAt_parametricFloerSection_mk_zero {x₀ : X}
     Finset.sum_eq_zero fun i _ ↦ (congrArg (· • T i) (Pi.zero_apply i)).trans (zero_smul ℝ (T i))
   rwa [h0, add_zero] at h
 
-/-- **The parametric Floer section is `Cⁿ`** when the Floer section and the variation terms are,
-for instance with `n = 1` under the hypotheses of `TauCeti.SymplecticForm.contDiff_floerSection`
-and `TauCeti.SymplecticForm.contDiff_floerVariationTerm`. -/
+/-- *The parametric Floer section is $`C^n`* when the Floer section and the variation terms are, for
+instance with $`n = 1` under the hypotheses of {name}`TauCeti.SymplecticForm.contDiff_floerSection`
+and {name}`TauCeti.SymplecticForm.contDiff_floerVariationTerm`. -/
 theorem contDiff_parametricFloerSection {n : WithTop ℕ∞}
     (hS : ContDiff ℝ n (ω.floerSection e J Ks Kt w))
     (hN : ∀ i, ContDiff ℝ n (ω.floerVariationTerm e (δK i) w)) :
@@ -525,9 +549,9 @@ section Surjective
 
 open CylinderSobolev StripSobolev
 
-/-- The Hamiltonian vector fields of a compactly supported `C²` family of Hamiltonians satisfy the
-regularity hypotheses of `TauCeti.SymplecticForm.contDiff_floerVariationTerm`: they are jointly
-continuous, and their derivatives in the value are jointly continuous, bounded and uniformly
+/-- The Hamiltonian vector fields of a compactly supported $`C^2` family of Hamiltonians satisfy the
+regularity hypotheses of {name}`TauCeti.SymplecticForm.contDiff_floerVariationTerm`: they are
+jointly continuous, and their derivatives in the value are jointly continuous, bounded and uniformly
 equicontinuous, since they are continuous with compact support. -/
 private theorem continuous_and_exists_hasFDerivAt_hamiltonianVectorField {δK : ℝ × ℝ → V → ℝ}
     (hδK : ContDiff ℝ 2 (uncurry δK)) (hc : HasCompactSupport (uncurry δK)) :
@@ -543,9 +567,10 @@ private theorem continuous_and_exists_hasFDerivAt_hamiltonianVectorField {δK : 
     fun z y ↦ (ω.differentiable_hamiltonianVectorField_of_contDiff_uncurry hδK z y).hasFDerivAt, hC,
     ω.uniformEquicontinuous_fderiv_hamiltonianVectorField hδK hc⟩
 
-/-- **The variation term of a compactly supported variation is `C¹`.** Let `e` give continuous
-representatives of the values of the elements of `X`, let `δK` be jointly `C²` with compact
-support, and let `X_{δK}(w)` lie in `Lᵖ`. Then the variation term of `δK` around `w` is `C¹`. -/
+/-- *The variation term of a compactly supported variation is $`C^1`.* Let {lean}`e` give continuous
+representatives of the values of the elements of {lean}`X`, let {lean}`δK` be jointly $`C^2` with
+compact support, and let $`X_{\delta K}(w)` lie in $`L^p`. Then the variation term of {lean}`δK`
+around {lean}`w` is $`C^1`. -/
 theorem contDiff_floerVariationTerm_of_hasCompactSupport
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hδK : ContDiff ℝ 2 (uncurry δK)) (hc : HasCompactSupport (uncurry δK))
@@ -558,9 +583,9 @@ theorem contDiff_floerVariationTerm_of_hasCompactSupport
 
 variable {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ}
 
-/-- A compactly supported `C²` variation `δK`, supported over a set `U` on which `K_s` is
-differentiable along `w`, whose Hamiltonian variation at `w` is represented by `g ∈ Lᵖ`, has a `C¹`
-variation term on `W^{1,p}`, with value `g` at `0`. -/
+/-- A compactly supported $`C^2` variation {lean}`δK`, supported over a set {lean}`U` on which
+$`K_s` is differentiable along {lean}`w`, whose Hamiltonian variation at {lean}`w` is represented by
+$`g \in L^p`, has a $`C^1` variation term on $`W^{1,p}`, with value {lean}`g` at $`0`. -/
 private theorem contDiff_floerVariationTerm_and_eq_of_ae_eq (hp : 2 < p) (hpt : p ≠ ∞)
     {δK : ℝ × ℝ → V → ℝ} {U : Set (ℝ × ℝ)} (hδK : ContDiff ℝ 2 (uncurry δK))
     (hc : HasCompactSupport (uncurry δK)) (hδKU : tsupport (uncurry δK) ⊆ U ×ˢ univ)
@@ -583,10 +608,10 @@ private theorem contDiff_floerVariationTerm_and_eq_of_ae_eq (hp : 2 < p) (hpt : 
     (fun z ↦ lipschitzWith_of_norm_hasFDerivAt_le (hX z) (hX'L z)) hw h0 0, hgX] with z h₁ h₂
   rw [h₁, h₂, map_zero, FunLike.coe_zero, Pi.zero_apply, add_zero]
 
-/-- **The variation term at the reference map.** For `2 < p < ∞`, the variation term at `0` of
-a compactly supported `C²` variation `δK`, supported over an open set `U` on which `w` is
-continuous and `K_s` is differentiable along `w`, is the class of the change
-`F(J, K_s + δK, K_t)(w) - F(J, K_s, K_t)(w)` of the Floer operator at `w`. -/
+/-- *The variation term at the reference map.* For $`2 < p < \infty`, the variation term at $`0` of
+a compactly supported $`C^2` variation {lean}`δK`, supported over an open set {lean}`U` on which
+{lean}`w` is continuous and $`K_s` is differentiable along {lean}`w`, is the class of the change
+$`F(J, K_s + \delta K, K_t)(w) - F(J, K_s, K_t)(w)` of the Floer operator at {lean}`w`. -/
 theorem floerVariationTerm_zero_ae_eq_floerOperator_add_sub (hp : 2 < p) (hpt : p ≠ ∞)
     {δK : ℝ × ℝ → V → ℝ} {U : Set (ℝ × ℝ)} (hU : IsOpen U) (hδK : ContDiff ℝ 2 (uncurry δK))
     (hc : HasCompactSupport (uncurry δK)) (hδKU : tsupport (uncurry δK) ⊆ U ×ˢ univ)
@@ -600,20 +625,21 @@ theorem floerVariationTerm_zero_ae_eq_floerOperator_add_sub (hp : 2 < p) (hpt : 
     hmem.coeFn_toLp).2]
   exact hmem.coeFn_toLp
 
-/-- **The derivative of the parametric Floer section at a solution is onto.** Let `2 < p < ∞` and
-let `w` be a map of the cylinder, with Floer data `(J, K_s, K_t)` of the regularity of
-`exists_finset_subset_hamiltonianVariations_range_floerSobolevOperator_sup_span_eq_top` along `w`
-over the open strip, along which the linearized operator `D_w` on `W^{1,p}` has closed range of
-finite codimension, as a Fredholm operator does, and the Floer section around `w` has strict
-derivative `D_w` at `0` (`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_zero`). Let `W` be
-a neighbourhood of the graph of `w` over a nonempty open subset `U` of the open strip.
+/-- *The derivative of the parametric Floer section at a solution is onto.* Let $`2 < p < \infty`
+and let {lean}`w` be a map of the cylinder, with Floer data $`(J, K_s, K_t)` of the regularity of
+{name}`exists_finset_subset_hamiltonianVariations_range_floerSobolevOperator_sup_span_eq_top` along
+{lean}`w` over the open strip, along which the linearized operator $`D_w` on $`W^{1,p}` has closed
+range of finite codimension, as a Fredholm operator does, and the Floer section around {lean}`w` has
+strict derivative $`D_w` at $`0`
+({name}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_zero`). Let {lean}`W` be a
+neighbourhood of the graph of {lean}`w` over a nonempty open subset {lean}`U` of the open strip.
 
-Then there are finitely many smooth variations `δKᵢ`, with compact support in `W`, whose variation
-terms are `C¹` and for which the parametric Floer section around `w` has at `(0, 0)` the strict
-derivative `(ξ, μ) ↦ D_w ξ + ∑ μᵢ Nᵢ(0)`, with `Nᵢ(0) = -X_{δKᵢ}(w)`, and this derivative is onto.
-When `w` is a Floer solution, `(0, 0)` is a zero of the parametric section corrected by `F(w) = 0`,
-so this is the surjectivity of the total linearization at a point of the universal moduli
-space. -/
+Then there are finitely many smooth variations $`\delta K_i`, with compact support in {lean}`W`,
+whose variation terms are $`C^1` and for which the parametric Floer section around {lean}`w` has at
+$`(0, 0)` the strict derivative $`(\xi, \mu) \mapsto D_w \xi + \sum \mu_i N_i(0)`, with
+$`N_i(0) = -X_{\delta K_i}(w)`, and this derivative is onto. When {lean}`w` is a Floer solution,
+$`(0, 0)` is a zero of the parametric section corrected by $`F(w) = 0`, so this is the surjectivity
+of the total linearization at a point of the universal moduli space. -/
 theorem exists_hasStrictFDerivAt_parametricFloerSection_surjective [UniformConvexSpace V]
     (hp : 2 < p) (hpt : p ≠ ∞) {U : Set (ℝ × ℝ)} {W : Set ((ℝ × ℝ) × V)}
     (hJ : ∀ z ∈ univ ×ˢ Ioo (0 : ℝ) 1, ContDiffAt ℝ 2 (uncurry J) (z, w z))

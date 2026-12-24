@@ -11,93 +11,102 @@ import TauCeti.Geometry.Symplectic.Floer.Manifold.Integral
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Homotopy
 import TauCeti.MeasureTheory.Integral.Lebesgue.Strip
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of Floer strips between exact Lagrangians and the action of their paths
 
-Let `ω = dα` be a nondegenerate exact two-form on a finite-dimensional manifold `M`, such as the
-symplectic form of a Liouville domain or of its completion, and let `i₀ : N₀ → M` and
-`i₁ : N₁ → M` be maps with `i₀^* α = d f₀` and `i₁^* α = d f₁`, for instance exact Lagrangian
-maps with primitives `f₀` and `f₁`. A path `γ : [0, 1] → M` from `L₀ = i₀(N₀)` to `L₁ = i₁(N₁)`,
-with `γ(0) = i₀(y₀)` and `γ(1) = i₁(y₁)`, has the **action**
+Let $`\omega = d\alpha` be a nondegenerate exact two-form on a finite-dimensional manifold $`M`,
+such as the symplectic form of a Liouville domain or of its completion, and let $`i_0 : N_0 \to M`
+and $`i_1 : N_1 \to M` be maps with $`i_0^* \alpha = d f_0` and $`i_1^* \alpha = d f_1`, for
+instance exact Lagrangian maps with primitives $`f_0` and $`f_1`. A path $`\gamma : [0, 1] \to M`
+from $`L_0 = i_0(N_0)` to $`L_1 = i_1(N_1)`, with $`\gamma(0) = i_0(y_0)` and
+$`\gamma(1) = i_1(y_1)`, has the *action*
 
-`A_H(γ) = -∫_γ α - ∫₀¹ H(t, γ(t)) dt + f₁(y₁) - f₀(y₀)`
+$`A_H(\gamma) = -\int_\gamma \alpha - \int_0^1 H(t, \gamma(t))\, dt + f_1(y_1) - f_0(y_0)`
 
-for a time-dependent Hamiltonian `H` (`TauCeti.lagrangianPathAction`). The points `y₀` and `y₁`
-over the endpoints are part of the data, so that immersed Lagrangians are allowed. Classically,
-the critical points of this functional are the Hamiltonian chords from `L₀` to `L₁`, the
-generators of the Floer complex of the pair. In the convention of
-`TauCeti.SmoothTwoForm.IsNondegenerate.IsExactLagrangianMap`, where `ω = -dθ` and `i^* θ = dh`,
-take `α = -θ` and `f = -h`.
+for a time-dependent Hamiltonian $`H` ({forward}`TauCeti.lagrangianPathAction`). The points $`y_0`
+and $`y_1` over the endpoints are part of the data, so that immersed Lagrangians are allowed.
+Classically, the critical points of this functional are the Hamiltonian chords from $`L_0` to
+$`L_1`, the generators of the Floer complex of the pair. In the convention of
+{name (scope := "TauCeti.Geometry.Symplectic.Lagrangian.Exact")}`TauCeti.SmoothTwoForm.IsNondegenerate.IsExactLagrangianMap`,
+where $`\omega = -d\theta` and $`i^* \theta = dh`, take $`\alpha = -\theta` and $`f = -h`.
 
-A Floer strip is a map `u : ℝ × [0, 1] → M` with `u(s, 0) ∈ L₀` and `u(s, 1) ∈ L₁`, solving
-`∂_s u + J (∂_t u - X_{H_t}(u)) = 0` with the convention `ι_{X_H} ω = dH`. Its paths
-`γ_s = u(s, ·)` run from `L₀` to `L₁`. The manifold energy identity
-(`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity`) writes the energy of `u`
-over a rectangle `[a, b] × [0, 1]` as the symplectic area plus Hamiltonian boundary terms. By
-Stokes' formula the area is the integral of `α` around the boundary of the rectangle. Along the
-two horizontal sides `u` stays in a Lagrangian on which `α` is exact, so these sides contribute
-only the values of `f₀` and `f₁` at the corners
-(`TauCeti.pathIntegral_comp_eq_sub_of_mpullback_eq`). Together:
+A Floer strip is a map $`u : \mathbb{R} \times [0, 1] \to M` with $`u(s, 0) \in L_0` and
+$`u(s, 1) \in L_1`, solving $`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` with the convention
+$`\iota_{X_H} \omega = dH`. Its paths $`\gamma_s = u(s, \cdot)` run from $`L_0` to $`L_1`. The
+manifold energy identity ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity`)
+writes the energy of $`u` over a rectangle $`[a, b] \times [0, 1]` as the symplectic area plus
+Hamiltonian boundary terms. By Stokes' formula the area is the integral of $`\alpha` around the
+boundary of the rectangle. Along the two horizontal sides $`u` stays in a Lagrangian on which
+$`\alpha` is exact, so these sides contribute only the values of $`f_0` and $`f_1` at the corners
+({name}`TauCeti.pathIntegral_comp_eq_sub_of_mpullback_eq`). Together:
 
-* for an `s`-dependent family of Hamiltonians `H(s, t, x)`, the energy over `[a, b] × [0, 1]` is
-  `A_{H(a, ·)}(γ_a) - A_{H(b, ·)}(γ_b) - ∫ (∂_s H)(s, t, u(s, t))`, the energy identity of a
-  continuation strip;
-* for an `s`-independent Hamiltonian the energy is `A_H(γ_a) - A_H(γ_b)`, so the action
-  decreases along Floer strips, and the energy of a Floer strip on all of `ℝ × [0, 1]` is the
-  difference of the limits of the actions at its two ends.
+* for an $`s`-dependent family of Hamiltonians $`H(s, t, x)`, the energy over
+  $`[a, b] \times [0, 1]` is
+  $`A_{H(a, \cdot)}(\gamma_a) - A_{H(b, \cdot)}(\gamma_b) - \int (\partial_s H)(s, t, u(s, t))`, the
+  energy identity of a continuation strip;
+* for an $`s`-independent Hamiltonian the energy is $`A_H(\gamma_a) - A_H(\gamma_b)`, so the action
+  decreases along Floer strips, and the energy of a Floer strip on all of
+  $`\mathbb{R} \times [0, 1]` is the difference of the limits of the actions at its two ends.
 
-**Moving Lagrangian boundary.** The boundary Lagrangians may also move with `s`, as along a
-Lagrangian isotopy: `u(s, 0) ∈ i₀ s (N₀)` and `u(s, 1) ∈ i₁ s (N₁)` for families of maps with
-`(i₀ s)^* α = d (f₀ s)` and `(i₁ s)^* α = d (f₁ s)`. The action of `γ_s` is then taken with the
-primitives `f₀ s` and `f₁ s`, and the horizontal sides contribute, besides the change of these
-moving primitives, the integrals of the moving-primitive terms
-`TauCeti.movingPrimitiveTerm α i f s y = α(∂_s i(s, y)) - ∂_s f(s, y)` along them
-(`TauCeti.pathIntegral_eq_sub_add_integral_movingPrimitiveTerm`). The energy over
-`[a, b] × [0, 1]` becomes
+*Moving Lagrangian boundary.* The boundary Lagrangians may also move with $`s`, as along a
+Lagrangian isotopy: $`u(s, 0) \in i_0 s (N_0)` and $`u(s, 1) \in i_1 s (N_1)` for families of maps
+with $`(i_0(s))^* \alpha = d (f_0(s))` and $`(i_1(s))^* \alpha = d (f_1(s))`. The action of
+$`\gamma_s` is then taken with the primitives $`f_0 s` and $`f_1 s`, and the horizontal sides
+contribute, besides the change of these moving primitives, the integrals of the moving-primitive
+terms
+$`\operatorname{movingPrimitiveTerm}(\alpha, i, f, s, y) = \alpha(\partial_s i(s, y)) - \partial_s f(s, y)`
+along them ({name}`TauCeti.pathIntegral_eq_sub_add_integral_movingPrimitiveTerm`). The energy over
+$`[a, b] \times [0, 1]` becomes
 
-`A_{H(a, ·)}(γ_a) - A_{H(b, ·)}(γ_b) - ∫ (∂_s H)(s, t, u(s, t)) + ∫ₐᵇ K₀ - ∫ₐᵇ K₁`,
+$`A_{H(a, \cdot)}(\gamma_a) - A_{H(b, \cdot)}(\gamma_b) - \int (\partial_s H)(s, t, u(s, t)) + \int_a^b K_0 - \int_a^b K_1`,
 
-where `K₀` and `K₁` are the moving-primitive terms along the two sides. For fixed Lagrangians
-`K₀ = K₁ = 0` (`TauCeti.movingPrimitiveTerm_const`), and the theorems for fixed boundary
+where $`K_0` and $`K_1` are the moving-primitive terms along the two sides. For fixed Lagrangians
+$`K_0 = K_1 = 0` ({name}`TauCeti.movingPrimitiveTerm_const`), and the theorems for fixed boundary
 conditions are derived from those for moving ones.
 
-The map `u` is assumed `C²` on all of `ℝ × ℝ`, as in the integration by parts behind Stokes'
-formula; only its values on the strip enter the statements. The boundary conditions are required
-only along the rectangle in question, through `C¹` lifts `c₀` and `c₁` of the boundary paths to
-`N₀` and `N₁`. These are the manifold versions of the statements of
-`TauCeti.Geometry.Symplectic.Cotangent.HamiltonianAction` for two exact graphs in a linear
-cotangent space.
+The map $`u` is assumed $`C^2` on all of $`\mathbb{R} \times \mathbb{R}`, as in the integration by
+parts behind Stokes' formula; only its values on the strip enter the statements. The boundary
+conditions are required only along the rectangle in question, through $`C^1` lifts $`c_0` and $`c_1`
+of the boundary paths to $`N_0` and $`N_1`. These are the manifold versions of the statements of
+{module -checked}`TauCeti.Geometry.Symplectic.Cotangent.HamiltonianAction` for two exact graphs in a
+linear cotangent space.
 
 ## Main declarations
 
-* `TauCeti.lagrangianPathAction`: the action of a path between two exact Lagrangians.
+* {forward}`TauCeti.lagrangianPathAction`: the action of a path between two exact Lagrangians.
 
-In the namespace `TauCeti.SmoothTwoForm`:
+In the namespace {name}`TauCeti.SmoothTwoForm`:
 
 * The energy identity over a rectangle, the action estimate and the energy of a whole strip for a
   continuation strip with moving Lagrangian boundary, in this order
-  `IsNondegenerate.integral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral_add`,
-  `IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_sub_integral_add` and
-  `IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_lagrangianPathAction_sub_integral_add`
-* `IsNondegenerate.integral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral`: the
-  energy identity of a continuation strip over a rectangle.
-* `IsNondegenerate.integral_floerEnergyDensity_eq_lagrangianPathAction_sub`: the energy identity
-  of a Floer strip over a rectangle.
-* `IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_sub_integral` and
-  `IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction`: the action estimates along
-  continuation strips and Floer strips.
-* `IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_lagrangianPathAction_sub_integral`
-  and `IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_lagrangianPathAction`: the
-  energy of a whole continuation strip and of a whole Floer strip.
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral_add)}`IsNondegenerate.integral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral_add`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_sub_integral_add)}`IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_sub_integral_add`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_lagrangianPathAction_sub_integral_add)}`IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_lagrangianPathAction_sub_integral_add`
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral)}`IsNondegenerate.integral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral`:
+  the energy identity of a continuation strip over a rectangle.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_eq_lagrangianPathAction_sub)}`IsNondegenerate.integral_floerEnergyDensity_eq_lagrangianPathAction_sub`:
+  the energy identity of a Floer strip over a rectangle.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_sub_integral)}`IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_sub_integral`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction)}`IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction`:
+  the action estimates along continuation strips and Floer strips.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_lagrangianPathAction_sub_integral)}`IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_lagrangianPathAction_sub_integral`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_lagrangianPathAction)}`IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_lagrangianPathAction`:
+  the energy of a whole continuation strip and of a whole Floer strip.
 
 ## References
 
-* D. Auroux, *A beginner's introduction to Fukaya categories*, arXiv:1301.7056, §1.2 (the action
+* D. Auroux, _A beginner's introduction to Fukaya categories_, arXiv:1301.7056, §1.2 (the action
   of chords between exact Lagrangians and the energy of strips).
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, Zurich Lectures in Advanced
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, Zurich Lectures in Advanced
   Mathematics, EMS, 2008, Section 8 (action and energy for exact Lagrangian Floer theory).
-* M. Abouzaid and P. Seidel, *An open string analogue of Viterbo functoriality*, Geom. Topol. 14
+* M. Abouzaid and P. Seidel, _An open string analogue of Viterbo functoriality_, Geom. Topol. 14
   (2010), Section 7 (energy of strips with Lagrangian boundary in Liouville domains).
 -/
 
@@ -113,14 +122,16 @@ variable {E HM M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologica
 
 /-! ### The action of a path between exact Lagrangians -/
 
-/-- The **action** of a path `γ` from `L₀` to `L₁`, for a primitive `α` of the symplectic form,
-primitives `f₀` and `f₁` of `α` along the two Lagrangians, a time-dependent Hamiltonian `H` and
-points `y₀` and `y₁` of the Lagrangians over the endpoints `γ 0` and `γ 1`:
+/-- The *action* of a path {lean}`γ` from $`L_0` to $`L_1`, for a primitive {lean}`α` of the
+symplectic form, primitives {lean}`f₀` and {lean}`f₁` of {lean}`α` along the two Lagrangians, a
+time-dependent Hamiltonian {lean}`H` and points {lean}`y₀` and {lean}`y₁` of the Lagrangians over
+the endpoints {lean}`γ 0` and {lean}`γ 1`:
 
-`A_H(γ) = -∫_γ α - ∫₀¹ H(t, γ(t)) dt + f₁(y₁) - f₀(y₀)`.
+$`A_H(\gamma) = -\int_\gamma \alpha - \int_0^1 H(t, \gamma(t))\, dt + f_1(y_1) - f_0(y_0)`.
 
 With this sign the action decreases along solutions of the Floer equation
-`∂_s u + J (∂_t u - X_{H_t}(u)) = 0` for `ω = dα` and `ι_{X_H} ω = dH`. -/
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` for $`\omega = d\alpha` and
+$`\iota_{X_H} \omega = dH`. -/
 def lagrangianPathAction (α : RoughForm I M ℝ 1) (f₀ : N₀ → ℝ) (f₁ : N₁ → ℝ) (H : ℝ → M → ℝ)
     (γ : ℝ → M) (y₀ : N₀) (y₁ : N₁) : ℝ :=
   -pathIntegral α γ 0 1 - (∫ t in 0..1, H t (γ t)) + f₁ y₁ - f₀ y₀
@@ -131,7 +142,7 @@ theorem lagrangianPathAction_def (α : RoughForm I M ℝ 1) (f₀ : N₀ → ℝ
       -pathIntegral α γ 0 1 - (∫ t in 0..1, H t (γ t)) + f₁ y₁ - f₀ y₀ :=
   (rfl)
 
-/-- Without Hamiltonian, the action of a path is minus the line integral of `α` plus the
+/-- Without Hamiltonian, the action of a path is minus the line integral of {lean}`α` plus the
 difference of the primitives at its endpoints. -/
 @[simp]
 theorem lagrangianPathAction_zero (α : RoughForm I M ℝ 1) (f₀ : N₀ → ℝ) (f₁ : N₁ → ℝ)
@@ -139,8 +150,8 @@ theorem lagrangianPathAction_zero (α : RoughForm I M ℝ 1) (f₀ : N₀ → �
     lagrangianPathAction α f₀ f₁ (fun _ _ ↦ 0) γ y₀ y₁ = -pathIntegral α γ 0 1 + f₁ y₁ - f₀ y₀ := by
   simp [lagrangianPathAction_def]
 
-/-- The action of a constant path, at a point `x = i₀(y₀) = i₁(y₁)` of `L₀ ∩ L₁`, is
-`f₁(y₁) - f₀(y₀)` minus the time average of the Hamiltonian at `x`. -/
+/-- The action of a constant path, at a point $`x = i_0(y_0) = i_1(y_1)` of $`L_0 \cap L_1`, is
+$`f_1(y_1) - f_0(y_0)` minus the time average of the Hamiltonian at {lean}`x`. -/
 @[simp]
 theorem lagrangianPathAction_const (α : RoughForm I M ℝ 1) (f₀ : N₀ → ℝ) (f₁ : N₁ → ℝ)
     (H : ℝ → M → ℝ) (x : M) (y₀ : N₀) (y₁ : N₁) :
@@ -165,9 +176,9 @@ variable {E HM M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologica
   {i₀ : N₀ → M} {f₀ : N₀ → ℝ} {c₀ : ℝ → N₀} {i₁ : N₁ → M} {f₁ : N₁ → ℝ} {c₁ : ℝ → N₁}
 
 omit [FiniteDimensional ℝ E] in
-/-- Along a horizontal side of a rectangle on which `u` stays in a moving family of maps with exact
-pullbacks of `α`, the line integral of `α` is the change of the moving primitive plus the integral
-of the moving-primitive term. -/
+/-- Along a horizontal side of a rectangle on which {lean}`u` stays in a moving family of maps with
+exact pullbacks of {lean}`α`, the line integral of {lean}`α` is the change of the moving primitive
+plus the integral of the moving-primitive term. -/
 private theorem pathIntegral_side_eq_sub_add {i : ℝ → N₀ → M} {f : ℝ → N₀ → ℝ} {t : ℝ}
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 u)
     (hi : MDifferentiable (𝓘(ℝ, ℝ).prod I₀) I (uncurry i))
@@ -186,19 +197,21 @@ private theorem pathIntegral_side_eq_sub_add {i : ℝ → N₀ → M} {f : ℝ �
   exact (α.isSmoothForm.of_le (by simp)).intervalIntegrable_apply_curveVelocity
     (hu.comp (contDiff_id.prodMk contDiff_const).contMDiff) a b
 
-/-- **The energy identity of a continuation strip with moving Lagrangian boundary.** Let `ω = dα`
-be a nondegenerate exact two-form on a finite-dimensional manifold, `H` a `C¹` family of
-Hamiltonians `H(s, t, x)`, and `u` a `C²` map. Let `i₀ s : N₀ → M` and `i₁ s : N₁ → M` be families
-of maps, differentiable jointly in `(s, y)`, with `(i₀ s)^* α = d (f₀ s)` and
-`(i₁ s)^* α = d (f₁ s)` for jointly `C¹` primitives `f₀` and `f₁`, such as Lagrangian isotopies
-through exact Lagrangians. Suppose that the sides `s ↦ u(s, 0)` and `s ↦ u(s, 1)`, for
-`s ∈ [a, b]`, are `s ↦ i₀ s (c₀ s)` and `s ↦ i₁ s (c₁ s)` for `C¹` curves `c₀` and `c₁`. For the
-perturbation `K = H_{(s, t)} dt`, the Floer energy of `u` over `[a, b] × [0, 1]` is the action of
-the path at `s = a` for `H(a, ·)` and the primitives `f₀ a`, `f₁ a`, minus the action of the path at
-`s = b` for `H(b, ·)` and the primitives `f₀ b`, `f₁ b`, minus the integral of `∂_s H` along `u`,
-plus the integrals along the two sides of the moving-primitive terms
-`TauCeti.movingPrimitiveTerm α i f s y = α(∂_s i(s, y)) - ∂_s f(s, y)`, counted positively along
-`L₀` and negatively along `L₁`. -/
+/-- *The energy identity of a continuation strip with moving Lagrangian boundary.* Let
+$`\omega = d\alpha` be a nondegenerate exact two-form on a finite-dimensional manifold, {lean}`H` a
+$`C^1` family of Hamiltonians $`H(s, t, x)`, and {lean}`u` a $`C^2` map. Let $`i_0 s : N_0 \to M`
+and $`i_1 s : N_1 \to M` be families of maps, differentiable jointly in $`(s, y)`, with
+$`(i_0(s))^* \alpha = d (f_0(s))` and $`(i_1(s))^* \alpha = d (f_1(s))` for jointly $`C^1`
+primitives {lean}`f₀` and {lean}`f₁`, such as Lagrangian isotopies through exact Lagrangians.
+Suppose that the sides $`s \mapsto u(s, 0)` and $`s \mapsto u(s, 1)`, for $`s \in [a, b]`, are
+$`s \mapsto i_0(s)(c_0(s))` and $`s \mapsto i_1(s)(c_1(s))` for $`C^1` curves {lean}`c₀` and
+{lean}`c₁`. For the perturbation $`K = H_{(s, t)} dt`, the Floer energy of {lean}`u` over
+$`[a, b] \times [0, 1]` is the action of the path at $`s = a` for $`H(a, \cdot)` and the primitives
+{lean}`f₀ a`, {lean}`f₁ a`, minus the action of the path at $`s = b` for $`H(b, \cdot)` and the
+primitives {lean}`f₀ b`, {lean}`f₁ b`, minus the integral of $`\partial_s H` along {lean}`u`, plus
+the integrals along the two sides of the moving-primitive terms
+$`\operatorname{movingPrimitiveTerm}(\alpha, i, f, s, y) = \alpha(\partial_s i(s, y)) - \partial_s f(s, y)`,
+counted positively along $`L_0` and negatively along $`L_1`. -/
 theorem IsNondegenerate.integral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral_add
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val) {H : ℝ × ℝ → M → ℝ}
     (hH : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u)
@@ -251,13 +264,14 @@ theorem IsNondegenerate.integral_floerEnergyDensity_eq_lagrangianPathAction_sub_
   rw [harea, lagrangianPathAction_def, lagrangianPathAction_def]
   ring
 
-/-- **The energy identity of a continuation strip.** Let `ω = dα` be a nondegenerate exact
-two-form on a finite-dimensional manifold, `H` a `C¹` family of Hamiltonians `H(s, t, x)`, and `u`
-a `C²` map whose sides `s ↦ u(s, 0)` and `s ↦ u(s, 1)`, for `s ∈ [a, b]`, are `i₀ ∘ c₀` and
-`i₁ ∘ c₁` for `C¹` curves `c₀` and `c₁`, where `i₀^* α = d f₀` and `i₁^* α = d f₁`. For the
-perturbation `K = H_{(s, t)} dt`, the Floer energy of `u` over `[a, b] × [0, 1]` is the action of
-the path at `s = a` for `H(a, ·)`, minus the action of the path at `s = b` for `H(b, ·)`, minus
-the integral of `∂_s H` along `u`. -/
+/-- *The energy identity of a continuation strip.* Let $`\omega = d\alpha` be a nondegenerate exact
+two-form on a finite-dimensional manifold, {lean}`H` a $`C^1` family of Hamiltonians $`H(s, t, x)`,
+and {lean}`u` a $`C^2` map whose sides $`s \mapsto u(s, 0)` and $`s \mapsto u(s, 1)`, for
+$`s \in [a, b]`, are $`i_0 \circ c_0` and $`i_1 \circ c_1` for $`C^1` curves {lean}`c₀` and
+{lean}`c₁`, where $`i_0^* \alpha = d f_0` and $`i_1^* \alpha = d f_1`. For the perturbation
+$`K = H_{(s, t)} dt`, the Floer energy of {lean}`u` over $`[a, b] \times [0, 1]` is the action of
+the path at $`s = a` for $`H(a, \cdot)`, minus the action of the path at $`s = b` for
+$`H(b, \cdot)`, minus the integral of $`\partial_s H` along {lean}`u`. -/
 theorem IsNondegenerate.integral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val) {H : ℝ × ℝ → M → ℝ}
     (hH : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u)
@@ -278,12 +292,14 @@ theorem IsNondegenerate.integral_floerEnergyDensity_eq_lagrangianPathAction_sub_
     (hi₀.comp mdifferentiable_snd) (hf₀.comp contMDiff_snd) (fun _ ↦ hL₀) hc₀
     (hi₁.comp mdifferentiable_snd) (hf₁.comp contMDiff_snd) (fun _ ↦ hL₁) hc₁ hab hu₀ hu₁
 
-/-- **The energy identity of a Floer strip.** Let `ω = dα` be a nondegenerate exact two-form on a
-finite-dimensional manifold, `H` a `C¹` time-dependent Hamiltonian, and `u` a `C²` map whose sides
-`s ↦ u(s, 0)` and `s ↦ u(s, 1)`, for `s ∈ [a, b]`, are `i₀ ∘ c₀` and `i₁ ∘ c₁` for `C¹` curves
-`c₀` and `c₁`, where `i₀^* α = d f₀` and `i₁^* α = d f₁`. For the perturbation `K = H_t dt`, the
-Floer energy of `u` over `[a, b] × [0, 1]` is `A_H(γ_a) - A_H(γ_b)`, for the paths
-`γ_s = u(s, ·)` and their action `TauCeti.lagrangianPathAction`. -/
+/-- *The energy identity of a Floer strip.* Let $`\omega = d\alpha` be a nondegenerate exact
+two-form on a finite-dimensional manifold, {lean}`H` a $`C^1` time-dependent Hamiltonian, and
+{lean}`u` a $`C^2` map whose sides $`s \mapsto u(s, 0)` and $`s \mapsto u(s, 1)`, for
+$`s \in [a, b]`, are $`i_0 \circ c_0` and $`i_1 \circ c_1` for $`C^1` curves {lean}`c₀` and
+{lean}`c₁`, where $`i_0^* \alpha = d f_0` and $`i_1^* \alpha = d f_1`. For the perturbation
+$`K = H_t dt`, the Floer energy of {lean}`u` over $`[a, b] \times [0, 1]` is
+$`A_H(\gamma_a) - A_H(\gamma_b)`, for the paths $`\gamma_s = u(s, \cdot)` and their action
+{name}`TauCeti.lagrangianPathAction`. -/
 theorem IsNondegenerate.integral_floerEnergyDensity_eq_lagrangianPathAction_sub
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val) {H : ℝ → M → ℝ}
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u)
@@ -304,13 +320,14 @@ theorem IsNondegenerate.integral_floerEnergyDensity_eq_lagrangianPathAction_sub
     hω.integral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral hα hH' hu hi₀ hf₀ hL₀
       hc₀ hi₁ hf₁ hL₁ hc₁ hab hu₀ hu₁
 
-/-- **The action estimate along a continuation strip with moving Lagrangian boundary.** Under the
+/-- *The action estimate along a continuation strip with moving Lagrangian boundary.* Under the
 hypotheses of
-`IsNondegenerate.integral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral_add`, if `u`
-solves the Floer equation `∂_s u + J_z (∂_t u - X_{H_z}(u)) = 0` on `[a, b] × [0, 1]` for
-almost complex structures `J_z` on `T_{u z} M` tamed by `ω`, then the action of the path at
-`s = b` is at most the action of the path at `s = a`, minus the integral of `∂_s H` along `u`, plus
-the integrals of the moving-primitive terms along `L₀` minus those along `L₁`. -/
+{name}`IsNondegenerate.integral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral_add`, if
+{lean}`u` solves the Floer equation $`\partial_s u + J_z (\partial_t u - X_{H_z}(u)) = 0` on
+$`[a, b] \times [0, 1]` for almost complex structures $`J_z` on $`T_{u z} M` tamed by {lean}`ω`,
+then the action of the path at $`s = b` is at most the action of the path at $`s = a`, minus the
+integral of $`\partial_s H` along {lean}`u`, plus the integrals of the moving-primitive terms along
+$`L_0` minus those along $`L_1`. -/
 theorem IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_sub_integral_add
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val) {H : ℝ × ℝ → M → ℝ}
     (hH : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u)
@@ -342,12 +359,12 @@ theorem IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_sub_integra
     fun z hz ↦ hω.floerEnergyDensity_zero_left_nonneg (hJ z hz) (hfloer z hz)
   linarith
 
-/-- **The action estimate along a continuation strip.** Under the hypotheses of
-`IsNondegenerate.integral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral`, if `u`
-solves the Floer equation `∂_s u + J_z (∂_t u - X_{H_z}(u)) = 0` on `[a, b] × [0, 1]` for
-almost complex structures `J_z` on `T_{u z} M` tamed by `ω`, then the action of the path at
-`s = b` for `H(b, ·)` is at most the action of the path at `s = a` for `H(a, ·)` minus the
-integral of `∂_s H` along `u`. -/
+/-- *The action estimate along a continuation strip.* Under the hypotheses of
+{name}`IsNondegenerate.integral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral`, if
+{lean}`u` solves the Floer equation $`\partial_s u + J_z (\partial_t u - X_{H_z}(u)) = 0` on
+$`[a, b] \times [0, 1]` for almost complex structures $`J_z` on $`T_{u z} M` tamed by {lean}`ω`,
+then the action of the path at $`s = b` for $`H(b, \cdot)` is at most the action of the path at
+$`s = a` for $`H(a, \cdot)` minus the integral of $`\partial_s H` along {lean}`u`. -/
 theorem IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_sub_integral
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val) {H : ℝ × ℝ → M → ℝ}
     (hH : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u)
@@ -373,11 +390,11 @@ theorem IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_sub_integra
     (hi₁.comp mdifferentiable_snd) (hf₁.comp contMDiff_snd) (fun _ ↦ hL₁) hc₁ hab hu₀ hu₁ J hJ
     hfloer
 
-/-- **The action decreases along Floer strips.** Under the hypotheses of
-`IsNondegenerate.integral_floerEnergyDensity_eq_lagrangianPathAction_sub`, if `u` solves the
-Floer equation `∂_s u + J_z (∂_t u - X_{H_t}(u)) = 0` on `[a, b] × [0, 1]` for almost complex
-structures `J_z` on `T_{u z} M` tamed by `ω`, then the action of the path at `s = b` is at most
-that of the path at `s = a`. -/
+/-- *The action decreases along Floer strips.* Under the hypotheses of
+{name}`IsNondegenerate.integral_floerEnergyDensity_eq_lagrangianPathAction_sub`, if {lean}`u` solves
+the Floer equation $`\partial_s u + J_z (\partial_t u - X_{H_t}(u)) = 0` on $`[a, b] \times [0, 1]`
+for almost complex structures $`J_z` on $`T_{u z} M` tamed by {lean}`ω`, then the action of the path
+at $`s = b` is at most that of the path at $`s = a`. -/
 theorem IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val) {H : ℝ → M → ℝ}
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u)
@@ -402,18 +419,21 @@ theorem IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction
     hω.lagrangianPathAction_le_lagrangianPathAction_sub_integral hα hH' hu hi₀ hf₀ hL₀ hc₀ hi₁ hf₁
       hL₁ hc₁ hab hu₀ hu₁ J hJ hfloer
 
-/-- **The energy of a continuation strip with moving Lagrangian boundary.** Let `ω = dα` be a
-nondegenerate exact two-form on a finite-dimensional manifold, `H` a `C¹` family of Hamiltonians
-`H(s, t, x)`, and `u` a `C²` map. Let `i₀ s : N₀ → M` and `i₁ s : N₁ → M` be families of maps,
-differentiable jointly in `(s, y)`, with `(i₀ s)^* α = d (f₀ s)` and `(i₁ s)^* α = d (f₁ s)` for
-jointly `C¹` primitives `f₀` and `f₁`, and suppose that the sides of `u` are
-`s ↦ u(s, 0) = i₀ s (c₀ s)` and `s ↦ u(s, 1) = i₁ s (c₁ s)` for `C¹` curves `c₀` and `c₁`. Suppose
-that `u` solves the Floer equation `∂_s u + J_z (∂_t u - X_{H_z}(u)) = 0` on `ℝ × [0, 1]` for
-almost complex structures `J_z` tamed by `ω`, that `∂_s H` is integrable along `u`, that the
-moving-primitive terms `TauCeti.movingPrimitiveTerm` are integrable along the two sides, and that
-the actions `A_{H(s, ·)}(u(s, ·))`, for the primitives `f₀ s` and `f₁ s`, tend to `A₁` as
-`s → -∞` and to `A₂` as `s → ∞`. Then the energy of `u` is `A₁ - A₂`, minus the integral of
-`∂_s H` along `u`, plus the integral of the moving-primitive term along `L₀` minus that along `L₁`.
+/-- *The energy of a continuation strip with moving Lagrangian boundary.* Let $`\omega = d\alpha` be
+a nondegenerate exact two-form on a finite-dimensional manifold, {lean}`H` a $`C^1` family of
+Hamiltonians $`H(s, t, x)`, and {lean}`u` a $`C^2` map. Let $`i_0 s : N_0 \to M` and
+$`i_1 s : N_1 \to M` be families of maps, differentiable jointly in $`(s, y)`, with
+$`(i_0(s))^* \alpha = d (f_0(s))` and $`(i_1(s))^* \alpha = d (f_1(s))` for jointly $`C^1`
+primitives {lean}`f₀` and {lean}`f₁`, and suppose that the sides of {lean}`u` are
+$`s \mapsto u(s, 0) = i_0(s)(c_0(s))` and $`s \mapsto u(s, 1) = i_1(s)(c_1(s))` for $`C^1` curves
+{lean}`c₀` and {lean}`c₁`. Suppose that {lean}`u` solves the Floer equation
+$`\partial_s u + J_z (\partial_t u - X_{H_z}(u)) = 0` on $`\mathbb{R} \times [0, 1]` for almost
+complex structures $`J_z` tamed by {lean}`ω`, that $`\partial_s H` is integrable along {lean}`u`,
+that the moving-primitive terms {name}`TauCeti.movingPrimitiveTerm` are integrable along the two
+sides, and that the actions $`A_{H(s, \cdot)}(u(s, \cdot))`, for the primitives $`f_0 s` and
+$`f_1 s`, tend to {lean}`A₁` as $`s \to -\infty` and to {lean}`A₂` as $`s \to \infty`. Then the
+energy of {lean}`u` is $`A_1 - A_2`, minus the integral of $`\partial_s H` along {lean}`u`, plus the
+integral of the moving-primitive term along $`L_0` minus that along $`L_1`.
 -/
 theorem
     IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_lagrangianPathAction_sub_integral_add
@@ -487,14 +507,16 @@ theorem
   congr 1
   ring
 
-/-- **The energy of a continuation strip.** Let `ω = dα` be a nondegenerate exact two-form on a
-finite-dimensional manifold, `H` a `C¹` family of Hamiltonians `H(s, t, x)`, and `u` a `C²` map
-whose sides `s ↦ u(s, 0)` and `s ↦ u(s, 1)` are `i₀ ∘ c₀` and `i₁ ∘ c₁` for `C¹` curves `c₀` and
-`c₁`, where `i₀^* α = d f₀` and `i₁^* α = d f₁`. Suppose that `u` solves the Floer equation
-`∂_s u + J_z (∂_t u - X_{H_z}(u)) = 0` on `ℝ × [0, 1]` for almost complex structures `J_z` tamed by
-`ω`, that `∂_s H` is integrable along `u`, and that the actions `A_{H(s, ·)}(u(s, ·))` tend to `A₁`
-as `s → -∞` and to `A₂` as `s → ∞`. Then the energy of `u` is `A₁ - A₂` minus the integral of
-`∂_s H` along `u`. -/
+/-- *The energy of a continuation strip.* Let $`\omega = d\alpha` be a nondegenerate exact two-form
+on a finite-dimensional manifold, {lean}`H` a $`C^1` family of Hamiltonians $`H(s, t, x)`, and
+{lean}`u` a $`C^2` map whose sides $`s \mapsto u(s, 0)` and $`s \mapsto u(s, 1)` are
+$`i_0 \circ c_0` and $`i_1 \circ c_1` for $`C^1` curves {lean}`c₀` and {lean}`c₁`, where
+$`i_0^* \alpha = d f_0` and $`i_1^* \alpha = d f_1`. Suppose that {lean}`u` solves the Floer
+equation $`\partial_s u + J_z (\partial_t u - X_{H_z}(u)) = 0` on $`\mathbb{R} \times [0, 1]` for
+almost complex structures $`J_z` tamed by {lean}`ω`, that $`\partial_s H` is integrable along
+{lean}`u`, and that the actions $`A_{H(s, \cdot)}(u(s, \cdot))` tend to {lean}`A₁` as
+$`s \to -\infty` and to {lean}`A₂` as $`s \to \infty`. Then the energy of {lean}`u` is $`A_1 - A_2`
+minus the integral of $`\partial_s H` along {lean}`u`. -/
 theorem IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_lagrangianPathAction_sub_integral
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val) {H : ℝ × ℝ → M → ℝ}
     (hH : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u)
@@ -528,13 +550,15 @@ theorem IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_lagrangianPat
       (hi₁.comp mdifferentiable_snd) (hf₁.comp contMDiff_snd) (fun _ ↦ hL₁) hc₁ hu₀ hu₁ J hJ
       hfloer hint (by simp) (by simp) hbot htop
 
-/-- **The energy of a Floer strip.** Let `ω = dα` be a nondegenerate exact two-form on a
-finite-dimensional manifold, `H` a `C¹` time-dependent Hamiltonian, and `u` a `C²` map whose
-sides `s ↦ u(s, 0)` and `s ↦ u(s, 1)` are `i₀ ∘ c₀` and `i₁ ∘ c₁` for `C¹` curves `c₀` and `c₁`,
-where `i₀^* α = d f₀` and `i₁^* α = d f₁`. Suppose that `u` solves the Floer equation
-`∂_s u + J_z (∂_t u - X_{H_t}(u)) = 0` on `ℝ × [0, 1]` for almost complex structures `J_z` tamed by
-`ω`. If the actions `A_H(u(s, ·))` tend to `A₁` as `s → -∞` and to `A₂` as `s → ∞`, then the
-energy of `u` is `A₁ - A₂`. -/
+/-- *The energy of a Floer strip.* Let $`\omega = d\alpha` be a nondegenerate exact two-form on a
+finite-dimensional manifold, {lean}`H` a $`C^1` time-dependent Hamiltonian, and {lean}`u` a $`C^2`
+map whose sides $`s \mapsto u(s, 0)` and $`s \mapsto u(s, 1)` are $`i_0 \circ c_0` and
+$`i_1 \circ c_1` for $`C^1` curves {lean}`c₀` and {lean}`c₁`, where $`i_0^* \alpha = d f_0` and
+$`i_1^* \alpha = d f_1`. Suppose that {lean}`u` solves the Floer equation
+$`\partial_s u + J_z (\partial_t u - X_{H_t}(u)) = 0` on $`\mathbb{R} \times [0, 1]` for almost
+complex structures $`J_z` tamed by {lean}`ω`. If the actions $`A_H(u(s, \cdot))` tend to {lean}`A₁`
+as $`s \to -\infty` and to {lean}`A₂` as $`s \to \infty`, then the energy of {lean}`u` is
+$`A_1 - A_2`. -/
 theorem IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_lagrangianPathAction
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val) {H : ℝ → M → ℝ}
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u)

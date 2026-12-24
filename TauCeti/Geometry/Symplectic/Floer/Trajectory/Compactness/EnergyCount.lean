@@ -15,96 +15,108 @@ import TauCeti.Geometry.Symplectic.Floer.HalfCylinder.EnergyCount
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Translation
 import TauCeti.Geometry.Symplectic.Floer.Rotation
 import TauCeti.Geometry.Symplectic.Floer.Stationary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # No energy is lost between the levels of Floer cylinders in a weakly exact manifold
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M` that is weakly exact, its integral over
-every sphere vanishing (`TauCeti.IsWeaklyExact`), as for the symplectic form of a closed
-symplectically aspherical manifold, and let `H` be a Hamiltonian of period one in time. The action
-`A_H` of contractible loops (`TauCeti.contractibleLoopAction`) decreases along a Floer cylinder
-`∂ₛu + J_t(u) (∂ₜu - X_{H_t}(u)) = 0`, and the energy over `[a, b] × [0, 1]` is the drop
-`A_H(u(a, ·)) - A_H(u(b, ·))`
-(`setLIntegral_Icc_prod_floerEnergyDensity_eq_contractibleLoopAction_sub`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`).
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M` that is weakly exact, its
+integral over every sphere vanishing ({name}`TauCeti.IsWeaklyExact`), as for the symplectic form of
+a closed symplectically aspherical manifold, and let $`H` be a Hamiltonian of period one in time.
+The action $`A_H` of contractible loops ({name}`TauCeti.contractibleLoopAction`) decreases along a
+Floer cylinder $`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0`, and the energy over
+$`[a, b] \times [0, 1]` is the drop $`A_H(u(a, \cdot)) - A_H(u(b, \cdot))`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.setLIntegral_Icc_prod_floerEnergyDensity_eq_contractibleLoopAction_sub)}`setLIntegral_Icc_prod_floerEnergyDensity_eq_contractibleLoopAction_sub`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`).
 
-A breaking sequence of Floer cylinders `u_k` converges to a broken trajectory, a chain of levels
-joined at periodic orbits. The levels are selected at regular action values `b`, values that are
-not the action of a periodic orbit with a cap: the translates of `u_k` by shifts `σ_k` at which the
-loop has action `b` converge to a nonstationary Floer cylinder
-(`exists_tendstoLocallyUniformly_comp_subseq_translates_of_isWeaklyExact`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`). Two consecutive levels meet at a periodic orbit when no
-energy is lost along the neck between them, and the extreme levels reach the end orbits of the
-cylinders when no energy is lost beyond them
-(`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking`). This file supplies these
-energy counts, from the action: for two levels whose regular values enclose at most one critical
-value, and for a level whose regular value is separated from the common start or end action of the
-cylinders by no other critical value. All results are in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`.
+A breaking sequence of Floer cylinders $`u_k` converges to a broken trajectory, a chain of levels
+joined at periodic orbits. The levels are selected at regular action values $`b`, values that are
+not the action of a periodic orbit with a cap: the translates of $`u_k` by shifts $`\sigma_k` at
+which the loop has action $`b` converge to a nonstationary Floer cylinder
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformly_comp_subseq_translates_of_isWeaklyExact)}`exists_tendstoLocallyUniformly_comp_subseq_translates_of_isWeaklyExact`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). Two consecutive levels meet at a
+periodic orbit when no energy is lost along the neck between them, and the extreme levels reach the
+end orbits of the cylinders when no energy is lost beyond them
+({module}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking`). This file supplies
+these energy counts, from the action: for two levels whose regular values enclose at most one
+critical value, and for a level whose regular value is separated from the common start or end action
+of the cylinders by no other critical value. All results are in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
-* **The end actions of a Floer cylinder are critical values.** For a smooth Floer cylinder `g` of
-  finite energy, the actions `A_H(g(s, ·))` converge as `s → ±∞` to actions of one-periodic orbits
-  with caps (`exists_tendsto_contractibleLoopAction_atTop_of_isWeaklyExact`,
-  `exists_tendsto_contractibleLoopAction_atBot_of_isWeaklyExact`). The action is antitone
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.antitone_contractibleLoopAction`), and the translates
-  `g(· + s_k, ·)` converge along a subsequence
-  (`exists_tendstoLocallyUniformly_comp_add_subseq_of_isWeaklyExact`). Their limit has zero
-  energy, since the energy of `g` escapes beyond `s_k`
-  (`TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_eq_zero_of_tendsto_mfderiv_comp_add`), so it
-  is stationary (`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_zero_iff`)
-  and lies over a periodic orbit, to whose action the actions of the loops `g(s_k, ·)` converge.
-* **The energy of a neck is the gap of the actions of its levels.** If the translates of `u_k` at
-  shifts `σ_k` and `σ'_k`, with `σ'_k - σ_k → ∞`, converge to levels `g` and `g'`, the energy of
-  `u_k` over `(σ_k + R, σ'_k - R) × [0, 1]` is `A_H(u_k(σ_k + R, ·)) - A_H(u_k(σ'_k - R, ·))`. As
-  `k → ∞` it tends to `A_H(g(R, ·)) - A_H(g'(-R, ·))`, and as `R → ∞` to the difference of the
-  action of `g` at `s = ∞` and of `g'` at `s = -∞`. When this difference is not positive, no energy
-  is lost along the neck
-  (`forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_tendsto_contractibleLoopAction`).
-  This is the statement for the ends of Floer half-cylinders
-  (`forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_contMDiffOn`), applied to the
-  translates `u_k(· + σ_k - k, ·)`, whose levels sit at the heights `k → ∞` and `k + σ'_k - σ_k`.
-* **Consecutive levels meet.** Let the loops of `u_k` at `σ_k` and `σ'_k` have the actions `b` and
-  `b'`, and suppose that at most one critical value lies in `[b', b]`. The end action of `g` and
-  the start action of `g'` are critical values, and both lie in `[b', b]`: below `b'` the loops of
-  `u_k` beyond `σ_k` would pass the level `b'` before `σ'_k`. So they agree
-  (`exists_tendsto_contractibleLoopAction_atTop_and_tendsto_atBot_of_isWeaklyExact`), no
+* *The end actions of a Floer cylinder are critical values.* For a smooth Floer cylinder $`g` of
+  finite energy, the actions $`A_H(g(s, \cdot))` converge as $`s \to \pm\infty` to actions of
+  one-periodic orbits with caps
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendsto_contractibleLoopAction_atTop_of_isWeaklyExact)}`exists_tendsto_contractibleLoopAction_atTop_of_isWeaklyExact`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendsto_contractibleLoopAction_atBot_of_isWeaklyExact)}`exists_tendsto_contractibleLoopAction_atBot_of_isWeaklyExact`).
+  The action is antitone
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.antitone_contractibleLoopAction`), and the
+  translates $`g(\cdot + s_k, \cdot)` converge along a subsequence
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformly_comp_add_subseq_of_isWeaklyExact)}`exists_tendstoLocallyUniformly_comp_add_subseq_of_isWeaklyExact`).
+  Their limit has zero energy, since the energy of $`g` escapes beyond $`s_k`
+  ({name}`TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_eq_zero_of_tendsto_mfderiv_comp_add`),
+  so it is stationary
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_zero_iff`) and lies
+  over a periodic orbit, to whose action the actions of the loops $`g(s_k, \cdot)` converge.
+* *The energy of a neck is the gap of the actions of its levels.* If the translates of $`u_k` at
+  shifts $`\sigma_k` and $`\sigma'_k`, with $`\sigma'_k - \sigma_k \to \infty`, converge to levels
+  $`g` and $`g'`, the energy of $`u_k` over $`(\sigma_k + R, \sigma'_k - R) \times [0, 1]` is
+  $`A_H(u_k(\sigma_k + R, \cdot)) - A_H(u_k(\sigma'_k - R, \cdot))`. As $`k \to \infty` it tends to
+  $`A_H(g(R, \cdot)) - A_H(g'(-R, \cdot))`, and as $`R \to \infty` to the difference of the action
+  of $`g` at $`s = \infty` and of $`g'` at $`s = -\infty`. When this difference is not positive, no
   energy is lost along the neck
-  (`forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_isWeaklyExact`), and
-  the end of `g` is the start of `g'`
-  (`exists_tendstoUniformlyOn_atTop_and_tendstoUniformlyOn_atBot_of_isWeaklyExact`).
-* **No energy is lost beyond a level whose end action is that of the cylinders.** Suppose that
-  the actions of all `u_k` tend to `a₀` as `s → -∞`. The energy of `u_k` below `σ_k - R` is
-  `a₀ - A_H(u_k(σ_k - R, ·))`, by
-  `setLIntegral_floerEnergyDensity_Iic_eq_of_tendsto_contractibleLoopAction`, which tends to
-  `a₀ - A_H(g(-R, ·))` as `k → ∞`, and to the difference of `a₀` and the start action of `g` as
-  `R → ∞`. When this difference is not positive, no energy is lost below the
-  shifts, by
-  `forall_exists_eventually_lintegral_floerEnergyDensity_Iio_lt_of_tendsto_contractibleLoopAction`,
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_tendsto_contractibleLoopAction)}`forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_tendsto_contractibleLoopAction`).
+  This is the statement for the ends of Floer half-cylinders
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_contMDiffOn)}`forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_contMDiffOn`),
+  applied to the translates $`u_k(\cdot + \sigma_k - k, \cdot)`, whose levels sit at the heights
+  $`k \to \infty` and $`k + \sigma'_k - \sigma_k`.
+* *Consecutive levels meet.* Let the loops of $`u_k` at $`\sigma_k` and $`\sigma'_k` have the
+  actions $`b` and $`b'`, and suppose that at most one critical value lies in $`[b', b]`. The end
+  action of $`g` and the start action of $`g'` are critical values, and both lie in $`[b', b]`:
+  below $`b'` the loops of $`u_k` beyond $`\sigma_k` would pass the level $`b'` before $`\sigma'_k`.
+  So they agree
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendsto_contractibleLoopAction_atTop_and_tendsto_atBot_of_isWeaklyExact)}`exists_tendsto_contractibleLoopAction_atTop_and_tendsto_atBot_of_isWeaklyExact`),
+  no energy is lost along the neck
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_isWeaklyExact)}`forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_isWeaklyExact`),
+  and the end of $`g` is the start of $`g'`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoUniformlyOn_atTop_and_tendstoUniformlyOn_atBot_of_isWeaklyExact)}`exists_tendstoUniformlyOn_atTop_and_tendstoUniformlyOn_atBot_of_isWeaklyExact`).
+* *No energy is lost beyond a level whose end action is that of the cylinders.* Suppose that the
+  actions of all $`u_k` tend to $`a_0` as $`s \to -\infty`. The energy of $`u_k` below
+  $`\sigma_k - R` is $`a_0 - A_H(u_k(\sigma_k - R, \cdot))`, by
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.setLIntegral_floerEnergyDensity_Iic_eq_of_tendsto_contractibleLoopAction)}`setLIntegral_floerEnergyDensity_Iic_eq_of_tendsto_contractibleLoopAction`,
+  which tends to $`a_0 - A_H(g(-R, \cdot))` as $`k \to \infty`, and to the difference of $`a_0` and
+  the start action of $`g` as $`R \to \infty`. When this difference is not positive, no energy is
+  lost below the shifts, by
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.forall_exists_eventually_lintegral_floerEnergyDensity_Iio_lt_of_tendsto_contractibleLoopAction)}`forall_exists_eventually_lintegral_floerEnergyDensity_Iio_lt_of_tendsto_contractibleLoopAction`,
   and likewise above them for the end action, by
-  `forall_exists_eventually_lintegral_floerEnergyDensity_Ioi_lt_of_tendsto_contractibleLoopAction`.
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.forall_exists_eventually_lintegral_floerEnergyDensity_Ioi_lt_of_tendsto_contractibleLoopAction)}`forall_exists_eventually_lintegral_floerEnergyDensity_Ioi_lt_of_tendsto_contractibleLoopAction`.
   The latter is the statement for the ends of Floer half-cylinders
-  (`forall_exists_eventually_lintegral_floerEnergyDensity_Ioi_add_lt_of_contMDiffOn`), applied to
-  the translates `u_k(· + σ_k - k, ·)`, whose level sits at the heights `k → ∞`.
-* **The extreme levels reach the end orbits.** Let the loops of `u_k` at `σ_k` have the action `b`,
-  and suppose that no critical value other than `a₀` lies in `[b, a₀]`. The start action of `g` is
-  a critical value in `[b, a₀]`, since the actions of the `u_k` are at most `a₀`. So it is `a₀`
-  (`tendsto_contractibleLoopAction_atBot_of_isWeaklyExact`), and no energy is lost below the shifts
-  (`forall_exists_eventually_lintegral_floerEnergyDensity_Iio_lt_of_isWeaklyExact`). If the loops
-  of all `u_k` converge to `x₀` as `s → -∞`, so do those of `g`
-  (`tendstoUniformlyOn_atBot_of_isWeaklyExact`). Symmetrically, the highest level ends at the
-  common end action and end loop of the cylinders
-  (`tendsto_contractibleLoopAction_atTop_of_isWeaklyExact`,
-  `forall_exists_eventually_lintegral_floerEnergyDensity_Ioi_lt_of_isWeaklyExact`,
-  `tendstoUniformlyOn_atTop_of_isWeaklyExact`).
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.forall_exists_eventually_lintegral_floerEnergyDensity_Ioi_add_lt_of_contMDiffOn)}`forall_exists_eventually_lintegral_floerEnergyDensity_Ioi_add_lt_of_contMDiffOn`),
+  applied to the translates $`u_k(\cdot + \sigma_k - k, \cdot)`, whose level sits at the heights
+  $`k \to \infty`.
+* *The extreme levels reach the end orbits.* Let the loops of $`u_k` at $`\sigma_k` have the action
+  $`b`, and suppose that no critical value other than $`a_0` lies in $`[b, a_0]`. The start action
+  of $`g` is a critical value in $`[b, a_0]`, since the actions of the $`u_k` are at most $`a_0`. So
+  it is $`a_0`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendsto_contractibleLoopAction_atBot_of_isWeaklyExact)}`tendsto_contractibleLoopAction_atBot_of_isWeaklyExact`),
+  and no energy is lost below the shifts
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.forall_exists_eventually_lintegral_floerEnergyDensity_Iio_lt_of_isWeaklyExact)}`forall_exists_eventually_lintegral_floerEnergyDensity_Iio_lt_of_isWeaklyExact`).
+  If the loops of all $`u_k` converge to $`x_0` as $`s \to -\infty`, so do those of $`g`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atBot_of_isWeaklyExact)}`tendstoUniformlyOn_atBot_of_isWeaklyExact`).
+  Symmetrically, the highest level ends at the common end action and end loop of the cylinders
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendsto_contractibleLoopAction_atTop_of_isWeaklyExact)}`tendsto_contractibleLoopAction_atTop_of_isWeaklyExact`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.forall_exists_eventually_lintegral_floerEnergyDensity_Ioi_lt_of_isWeaklyExact)}`forall_exists_eventually_lintegral_floerEnergyDensity_Ioi_lt_of_isWeaklyExact`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_of_isWeaklyExact)}`tendstoUniformlyOn_atTop_of_isWeaklyExact`).
 
 The assembly of the levels at all regular values between the end actions into a broken trajectory
 is not treated here.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories up to breaking.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 1 and 3, on the convergence of Floer trajectories to broken
   trajectories and the energy of the necks.
 -/
@@ -126,9 +138,9 @@ variable [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M]
 /-! ### The actions at the ends of a Floer cylinder -/
 
 omit [I.Boundaryless] [T2Space M] in
-/-- A limit `h` of the translates `g(· + s_k, ·)` of a Floer cylinder `g` of finite energy, with
-`|s_k| → ∞` and convergence in `C¹` in every extended chart, is stationary: the energy of `g`
-escapes beyond `s_k`, so `h` has zero energy. -/
+/-- A limit {lean}`h` of the translates $`g(\cdot + s_k, \cdot)` of a Floer cylinder {lean}`g` of
+finite energy, with $`|s_k| \to \infty` and convergence in $`C^1` in every extended chart, is
+stationary: the energy of {lean}`g` escapes beyond $`s_k`, so {lean}`h` has zero energy. -/
 private theorem forall_apply_eq_of_tendsto_comp_add (hω : ω.IsNondegenerate)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
     (hJt : ∀ t x, (hω.symplecticFormAt x).Tames (J t x)) {g : ℝ × ℝ → M}
@@ -171,10 +183,11 @@ private theorem forall_apply_eq_of_tendsto_comp_add (hω : ω.IsNondegenerate)
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {e : M → F}
 
-/-- Along a subsequence of any sequence of heights `s_k` with `|s_k| → ∞`, the actions of the
-loops `g(s_k, ·)` of a smooth Floer cylinder `g` of finite energy, one loop of which has a cap,
-converge to the action of a one-periodic orbit with a cap. The translates `g(· + s_k, ·)` converge,
-along a subsequence, to a stationary Floer cylinder, which lies over that orbit. -/
+/-- Along a subsequence of any sequence of heights $`s_k` with $`|s_k| \to \infty`, the actions of
+the loops $`g(s_k, \cdot)` of a smooth Floer cylinder {lean}`g` of finite energy, one loop of which
+has a cap, converge to the action of a one-periodic orbit with a cap. The translates
+$`g(\cdot + s_k, \cdot)` converge, along a subsequence, to a stationary Floer cylinder, which lies
+over that orbit. -/
 private theorem exists_subseq_tendsto_contractibleLoopAction [CompactSpace M]
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H)) (hHper : Periodic H 1)
@@ -212,14 +225,14 @@ private theorem exists_subseq_tendsto_contractibleLoopAction [CompactSpace M]
     (fun n a t ↦ by simpa using hgper (a + s (φ n)) t) hcapv hh hhper hconv hd
   exact ⟨φ, hφ, _, ⟨_, ⟨horb, w, hw⟩, rfl⟩, by simpa only [hloop] using hA⟩
 
-/-- **The action at the positive end of a Floer cylinder is a critical value.** Let `ω` be a
-nondegenerate weakly exact two-form on a closed manifold `M`, `H` a `C³` Hamiltonian of period one
-in time, and `J_t` almost complex structures as in the compactness theorem
-(`exists_tendstoLocallyUniformly_comp_subseq_cylindrical_of_isWeaklyExact`, in this namespace),
-with `e : M → F` an injective `C¹` map into a normed space. Let `g` be a smooth Floer cylinder of
-period one in `t`, with integrable energy density over the strip `ℝ × [0, 1)`, one loop of which
-has a cap. Then as `s → ∞` the actions of the loops `g(s, ·)` converge to the action of a
-one-periodic orbit of `X_H` with a cap. -/
+/-- *The action at the positive end of a Floer cylinder is a critical value.* Let {lean}`ω` be a
+nondegenerate weakly exact two-form on a closed manifold {lean}`M`, {lean}`H` a $`C^3` Hamiltonian
+of period one in time, and $`J_t` almost complex structures as in the compactness theorem
+({name}`exists_tendstoLocallyUniformly_comp_subseq_cylindrical_of_isWeaklyExact`, in this
+namespace), with $`e : M \to F` an injective $`C^1` map into a normed space. Let {lean}`g` be a
+smooth Floer cylinder of period one in $`t`, with integrable energy density over the strip
+$`\mathbb{R} \times [0, 1)`, one loop of which has a cap. Then as $`s \to \infty` the actions of the
+loops $`g(s, \cdot)` converge to the action of a one-periodic orbit of $`X_H` with a cap. -/
 theorem exists_tendsto_contractibleLoopAction_atTop_of_isWeaklyExact [CompactSpace M]
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H)) (hHper : Periodic H 1)
@@ -246,9 +259,9 @@ theorem exists_tendsto_contractibleLoopAction_atTop_of_isWeaklyExact [CompactSpa
   exact ⟨L, hL, (tendsto_iff_tendsto_subseq_of_antitone hanti
     (tendsto_natCast_atTop_atTop.comp hφ.tendsto_atTop)).2 hA⟩
 
-/-- **The action at the negative end of a Floer cylinder is a critical value.** Under the
-hypotheses of `exists_tendsto_contractibleLoopAction_atTop_of_isWeaklyExact`, as `s → -∞` the
-actions of the loops `g(s, ·)` converge to the action of a one-periodic orbit of `X_H` with a
+/-- *The action at the negative end of a Floer cylinder is a critical value.* Under the hypotheses
+of {name}`exists_tendsto_contractibleLoopAction_atTop_of_isWeaklyExact`, as $`s \to -\infty` the
+actions of the loops $`g(s, \cdot)` converge to the action of a one-periodic orbit of $`X_H` with a
 cap. -/
 theorem exists_tendsto_contractibleLoopAction_atBot_of_isWeaklyExact [CompactSpace M]
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
@@ -283,10 +296,10 @@ theorem exists_tendsto_contractibleLoopAction_atBot_of_isWeaklyExact [CompactSpa
 section Neck
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-/-- The translate `u(· + c, ·)` of a `C²` Floer cylinder `u` of period one in `t`, one loop of
-which has a cap, is a Floer half-cylinder beyond `0` in the form taken by the statements for
-half-cylinders: smooth on `(0, ∞) × ℝ`, of period one in `t`, solving the Floer equation, and with
-a capped loop at a positive height. -/
+/-- The translate $`u(\cdot + c, \cdot)` of a $`C^2` Floer cylinder {lean}`u` of period one in $`t`,
+one loop of which has a cap, is a Floer half-cylinder beyond $`0` in the form taken by the
+statements for half-cylinders: smooth on $`(0, \infty) \times \mathbb{R}`, of period one in $`t`,
+solving the Floer equation, and with a capped loop at a positive height. -/
 private theorem contMDiffOn_and_isComplexLinearMap_and_isCap_comp_add
     {u : ℝ × ℝ → M} (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u) (hper : ∀ s t, u (s, t + 1) = u (s, t))
     (hfl : ∀ z, IsComplexLinearMap (AlmostComplexStructure.product ℝ) (J z.2 (u z))
@@ -306,16 +319,16 @@ private theorem contMDiffOn_and_isComplexLinearMap_and_isCap_comp_add
   rw [Prod.snd_add, add_zero] at h
   exact isComplexLinearMap_perturbedMFDeriv_comp_add_right ω rfl (by simp) h
 
-/-- Two translations along `s` of a map on the cylinder compose to one. -/
+/-- Two translations along $`s` of a map on the cylinder compose to one. -/
 private theorem comp_add_add_eq {X : Type*} (u : ℝ × ℝ → X) {c d c' : ℝ} (h : c + d = c') :
     (fun z ↦ u (z + (c, 0) + (d, 0))) = fun z ↦ u (z + (c', 0)) :=
   funext fun z ↦ by
     rw [add_assoc, show ((c, 0) + (d, 0) : ℝ × ℝ) = (c', 0) by rw [Prod.mk_add_mk, h, add_zero]]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-/-- Translation along `s` preserves the energy over a product `A × [0, 1]`: the energy of the
-translate `u(· + c, ·)` over `B × [0, 1]`, for `B` the translate of `A` by `-c`, is the energy of
-`u` over `A × [0, 1]`. -/
+/-- Translation along $`s` preserves the energy over a product $`A \times [0, 1]`: the energy of the
+translate $`u(\cdot + c, \cdot)` over $`B \times [0, 1]`, for {lean}`B` the translate of {lean}`A`
+by $`-c`, is the energy of {lean}`u` over $`A \times [0, 1]`. -/
 private theorem setLIntegral_prod_Icc_floerEnergyDensity_comp_add (u : ℝ × ℝ → M) (c : ℝ)
     {A B : Set ℝ} (hAB : (· + c) ⁻¹' A = B) :
     ∫⁻ z in B ×ˢ Icc 0 1, ENNReal.ofReal
@@ -331,18 +344,20 @@ private theorem setLIntegral_prod_Icc_floerEnergyDensity_comp_add (u : ℝ × �
 
 variable {F : Type*} [UniformSpace F] [T2Space F] {e : M → F}
 
-/-- **No energy is lost along a neck whose action gap closes.** Let `ω` be a nondegenerate weakly
-exact two-form on a closed manifold `M`, `H` a `C¹` Hamiltonian and `J_t` almost complex structures
-tamed by `ω`. Let `u_k` be `C²` Floer cylinders of period one in `t`, one loop of each having a
-cap, and let `σ_k`, `σ'_k` be shifts with `σ'_k - σ_k → ∞`. Suppose that the translates
-`u_k(· + σ_k, ·)` and `u_k(· + σ'_k, ·)` converge to `C²` maps `g` and `g'`, of period one in `t`,
-in the form given by the compactness theorem
-(`exists_tendstoLocallyUniformly_comp_add_subseq_of_isWeaklyExact`, in this namespace): locally
-uniformly after an injective continuous map `e` into a Hausdorff uniform space, with their
-derivatives converging locally uniformly in every extended chart. If the actions of the loops of
-`g` tend to `a` as `s → ∞`, those of `g'` tend to `a'` as `s → -∞`, and `a ≤ a'`, then no energy
-is lost along the neck: for every `δ > 0` there is `R` such that the energy of `u_k` over
-`(σ_k + R, σ'_k - R) × [0, 1]` is less than `δ` for all large `k`. -/
+/-- *No energy is lost along a neck whose action gap closes.* Let {lean}`ω` be a nondegenerate
+weakly exact two-form on a closed manifold {lean}`M`, {lean}`H` a $`C^1` Hamiltonian and $`J_t`
+almost complex structures tamed by {lean}`ω`. Let $`u_k` be $`C^2` Floer cylinders of period one in
+$`t`, one loop of each having a cap, and let $`\sigma_k`, $`\sigma'_k` be shifts with
+$`\sigma'_k - \sigma_k \to \infty`. Suppose that the translates $`u_k(\cdot + \sigma_k, \cdot)` and
+$`u_k(\cdot + \sigma'_k, \cdot)` converge to $`C^2` maps {lean}`g` and {lean}`g'`, of period one in
+$`t`, in the form given by the compactness theorem
+({name}`exists_tendstoLocallyUniformly_comp_add_subseq_of_isWeaklyExact`, in this namespace):
+locally uniformly after an injective continuous map {lean}`e` into a Hausdorff uniform space, with
+their derivatives converging locally uniformly in every extended chart. If the actions of the loops
+of {lean}`g` tend to {lean}`a` as $`s \to \infty`, those of {lean}`g'` tend to {lean}`a'` as
+$`s \to -\infty`, and $`a \le a'`, then no energy is lost along the neck: for every $`\delta > 0`
+there is $`R` such that the energy of $`u_k` over $`(\sigma_k + R, \sigma'_k - R) \times [0, 1]` is
+less than {lean}`δ` for all large $`k`. -/
 theorem forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_tendsto_contractibleLoopAction
     [CompactSpace M] (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
@@ -392,16 +407,17 @@ theorem forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_tendsto_cont
     (B := Ioo (k + R) (k + (σ' k - σ k) - R))
     (by rw [preimage_add_const_Ioo]; congr 1 <;> ring)]
 
-/-- **No energy is lost below a level whose start action is the start action of the cylinders.**
-Let `ω` be a nondegenerate weakly exact two-form on a closed manifold `M`, `H` a `C¹` Hamiltonian
-and `J_t` almost complex structures tamed by `ω`. Let `u_k` be `C²` Floer cylinders of period one
-in `t`, one loop of each having a cap, whose actions all tend to `a₀` as `s → -∞`, and let `σ_k` be
-shifts. Suppose that the translates `u_k(· + σ_k, ·)` converge to a `C²` map `g`, of period one in
-`t`, in the form given by the compactness theorem
-(`exists_tendstoLocallyUniformly_comp_add_subseq_of_isWeaklyExact`, in this namespace). If the
-actions of the loops of `g` tend to `a` as `s → -∞` and `a₀ ≤ a`, then no energy is lost below the
-shifts: for every `δ > 0` there is `R` such that the energy of `u_k` over
-`(-∞, σ_k - R) × [0, 1]` is less than `δ` for all large `k`. -/
+/-- *No energy is lost below a level whose start action is the start action of the cylinders.* Let
+{lean}`ω` be a nondegenerate weakly exact two-form on a closed manifold {lean}`M`, {lean}`H` a
+$`C^1` Hamiltonian and $`J_t` almost complex structures tamed by {lean}`ω`. Let $`u_k` be $`C^2`
+Floer cylinders of period one in $`t`, one loop of each having a cap, whose actions all tend to
+{lean}`a₀` as $`s \to -\infty`, and let $`\sigma_k` be shifts. Suppose that the translates
+$`u_k(\cdot + \sigma_k, \cdot)` converge to a $`C^2` map {lean}`g`, of period one in $`t`, in the
+form given by the compactness theorem
+({name}`exists_tendstoLocallyUniformly_comp_add_subseq_of_isWeaklyExact`, in this namespace). If the
+actions of the loops of {lean}`g` tend to {lean}`a` as $`s \to -\infty` and $`a_0 \le a`, then no
+energy is lost below the shifts: for every $`\delta > 0` there is $`R` such that the energy of
+$`u_k` over $`(-\infty, \sigma_k - R) \times [0, 1]` is less than {lean}`δ` for all large $`k`. -/
 theorem
     forall_exists_eventually_lintegral_floerEnergyDensity_Iio_lt_of_tendsto_contractibleLoopAction
     [CompactSpace M] (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
@@ -444,13 +460,13 @@ theorem
           (hu₀ k)
     _ < ENNReal.ofReal δ := (ENNReal.ofReal_lt_ofReal_iff hδ).2 (by linarith)
 
-/-- **No energy is lost above a level whose end action is the end action of the cylinders.**
-Under the hypotheses of
-`forall_exists_eventually_lintegral_floerEnergyDensity_Iio_lt_of_tendsto_contractibleLoopAction`,
-with the actions of all `u_k` tending to `a₁` as `s → ∞` instead, if the actions of the loops of `g`
-tend to `a` as `s → ∞` and `a ≤ a₁`, then no energy is lost above the shifts: for every `δ > 0`
-there is `R` such that the energy of `u_k` over `(σ_k + R, ∞) × [0, 1]` is less than `δ` for all
-large `k`. -/
+/-- *No energy is lost above a level whose end action is the end action of the cylinders.* Under the
+hypotheses of
+{name}`forall_exists_eventually_lintegral_floerEnergyDensity_Iio_lt_of_tendsto_contractibleLoopAction`,
+with the actions of all $`u_k` tending to {lean}`a₁` as $`s \to \infty` instead, if the actions of
+the loops of {lean}`g` tend to {lean}`a` as $`s \to \infty` and $`a \le a_1`, then no energy is lost
+above the shifts: for every $`\delta > 0` there is $`R` such that the energy of $`u_k` over
+$`(\sigma_k + R, \infty) \times [0, 1]` is less than {lean}`δ` for all large $`k`. -/
 theorem
     forall_exists_eventually_lintegral_floerEnergyDensity_Ioi_lt_of_tendsto_contractibleLoopAction
     [CompactSpace M] (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
@@ -498,9 +514,9 @@ end Neck
 
 /-! ### Consecutive levels at regular action values -/
 
-/-- The end action of a level `g` of Floer cylinders `u_k`, the limit of the translates
-`u_k(· + σ_k, ·)` at shifts `σ_k` at which the loops of `u_k` have the action `b`, is the action of
-a one-periodic orbit with a cap, and is at most `b`. -/
+/-- The end action of a level {lean}`g` of Floer cylinders $`u_k`, the limit of the translates
+$`u_k(\cdot + \sigma_k, \cdot)` at shifts $`\sigma_k` at which the loops of $`u_k` have the action
+{lean}`b`, is the action of a one-periodic orbit with a cap, and is at most {lean}`b`. -/
 private theorem exists_tendsto_contractibleLoopAction_atTop_le_of_level
     [CompactSpace M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {e : M → F}
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
@@ -540,9 +556,9 @@ private theorem exists_tendsto_contractibleLoopAction_atTop_le_of_level
   exact ⟨a, ha, hga, hg0 ▸ (hω.antitone_contractibleLoopAction hωe (hH.of_le (by norm_num)) hJt hg
     hgper hgfl ⟨0, (hlev 0).1⟩).le_of_tendsto hga 0⟩
 
-/-- The start action of a level `g` of Floer cylinders `u_k`, the limit of the translates
-`u_k(· + σ_k, ·)` at shifts `σ_k` at which the loops of `u_k` have the action `b`, is the action of
-a one-periodic orbit with a cap, and is at least `b`. -/
+/-- The start action of a level {lean}`g` of Floer cylinders $`u_k`, the limit of the translates
+$`u_k(\cdot + \sigma_k, \cdot)` at shifts $`\sigma_k` at which the loops of $`u_k` have the action
+{lean}`b`, is the action of a one-periodic orbit with a cap, and is at least {lean}`b`. -/
 private theorem exists_tendsto_contractibleLoopAction_atBot_ge_of_level
     [CompactSpace M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {e : M → F}
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
@@ -582,11 +598,12 @@ private theorem exists_tendsto_contractibleLoopAction_atBot_ge_of_level
   exact ⟨a, ha, hga, hg0 ▸ (hω.antitone_contractibleLoopAction hωe (hH.of_le (by norm_num)) hJt hg
     hgper hgfl ⟨0, (hlev 0).1⟩).ge_of_tendsto hga 0⟩
 
-/-- **Consecutive levels at regular action values share their facing critical value.** Under the
-hypotheses of `forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_isWeaklyExact`, the
-actions of the loops of the lower level `g` and of the upper level `g'` converge, as `s → ∞` along
-`g` and as `s → -∞` along `g'`, to the same action `a` of a one-periodic orbit with a cap: both
-limits are critical values in `[b', b]`, which contains at most one. -/
+/-- *Consecutive levels at regular action values share their facing critical value.* Under the
+hypotheses of {forward}`forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_isWeaklyExact`,
+the actions of the loops of the lower level {lean}`g` and of the upper level {lean}`g'` converge, as
+$`s \to \infty` along {lean}`g` and as $`s \to -\infty` along {lean}`g'`, to the same action $`a` of
+a one-periodic orbit with a cap: both limits are critical values in $`[b', b]`, which contains at
+most one. -/
 theorem exists_tendsto_contractibleLoopAction_atTop_and_tendsto_atBot_of_isWeaklyExact
     [CompactSpace M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {e : M → F}
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
@@ -658,22 +675,23 @@ theorem exists_tendsto_contractibleLoopAction_atTop_and_tendsto_atBot_of_isWeakl
     exact (hb k ▸ hk).not_ge (hanti k (by linarith))
   exact ⟨a, ha, hga, (hspec ⟨ha, hb'a, hab⟩ ⟨ha', hb'a', ha'b⟩) ▸ hga'⟩
 
-/-- **No energy is lost between consecutive levels at regular action values.** Let `ω` be a
-nondegenerate weakly exact two-form on a closed manifold `M`, `H` a smooth Hamiltonian of period
-one in time, and `J_t` almost complex structures of period one in `t`, tamed by `ω` and smooth in
-the charts of `M`, with every frozen structure `J_t` a smooth almost complex structure, and let
-`e : M → F` be an injective `C¹` map into a normed space.
+/-- *No energy is lost between consecutive levels at regular action values.* Let {lean}`ω` be a
+nondegenerate weakly exact two-form on a closed manifold {lean}`M`, {lean}`H` a smooth Hamiltonian
+of period one in time, and $`J_t` almost complex structures of period one in $`t`, tamed by
+{lean}`ω` and smooth in the charts of {lean}`M`, with every frozen structure $`J_t` a smooth almost
+complex structure, and let $`e : M \to F` be an injective $`C^1` map into a normed space.
 
-Let `u_k` be `C²` Floer cylinders of period one in `t`, one loop of each having a cap, and
-`σ_k`, `σ'_k` shifts with `σ'_k - σ_k → ∞` at which the loops of `u_k` have the actions `b` and
-`b'`. Let the translates `u_k(· + σ_k, ·)` and `u_k(· + σ'_k, ·)` converge to `C²` Floer
-cylinders `g` and `g'` of finite energy, in the form of the compactness theorem
-(`exists_tendstoLocallyUniformly_comp_add_subseq_of_isWeaklyExact`, in this namespace), as for the
-levels selected at regular action values
-(`exists_tendstoLocallyUniformly_comp_subseq_translates_of_isWeaklyExact`). If at most one action
-of a one-periodic orbit with a cap lies in `[b', b]`, then no energy is lost along the neck: for
-every `δ > 0` there is `R` such that the energy of `u_k` over `(σ_k + R, σ'_k - R) × [0, 1]` is
-less than `δ` for all large `k`. -/
+Let $`u_k` be $`C^2` Floer cylinders of period one in $`t`, one loop of each having a cap, and
+$`\sigma_k`, $`\sigma'_k` shifts with $`\sigma'_k - \sigma_k \to \infty` at which the loops of
+$`u_k` have the actions {lean}`b` and {lean}`b'`. Let the translates $`u_k(\cdot + \sigma_k, \cdot)`
+and $`u_k(\cdot + \sigma'_k, \cdot)` converge to $`C^2` Floer cylinders {lean}`g` and {lean}`g'` of
+finite energy, in the form of the compactness theorem
+({name}`exists_tendstoLocallyUniformly_comp_add_subseq_of_isWeaklyExact`, in this namespace), as for
+the levels selected at regular action values
+({name}`exists_tendstoLocallyUniformly_comp_subseq_translates_of_isWeaklyExact`). If at most one
+action of a one-periodic orbit with a cap lies in $`[b', b]`, then no energy is lost along the neck:
+for every $`\delta > 0` there is $`R` such that the energy of $`u_k` over
+$`(\sigma_k + R, \sigma'_k - R) \times [0, 1]` is less than {lean}`δ` for all large $`k`. -/
 theorem forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_isWeaklyExact
     [CompactSpace M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {e : M → F}
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
@@ -724,13 +742,14 @@ theorem forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_isWeaklyExac
     hω hωe (hH.of_le (by norm_num)) hJt he.continuous he_inj hu hper hfl hcap hσ hg hgper hconv hd
     hg' hg'per hconv' hd' hga hga' le_rfl
 
-/-- **Consecutive levels of a breaking sequence meet.** Under the hypotheses of
-`forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_isWeaklyExact`, suppose moreover that
-the `u_k` are `C³`, that all one-periodic orbits of `H` are isolated at `t = 0`, as nondegenerate
-orbits are, that `F` is finite-dimensional, and that `e` is an immersion for which
-`c ‖d e v‖² ≤ ω(v, J_t v)`. Then the end of the lower level `g` is the start of the upper level
-`g'`: for some loop `z` of `F`, the loops `e ∘ g(s, ·)` converge uniformly to `z` as `s → ∞`, and
-the loops `e ∘ g'(s, ·)` converge uniformly to `z` as `s → -∞`. -/
+/-- *Consecutive levels of a breaking sequence meet.* Under the hypotheses of
+{name}`forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_isWeaklyExact`, suppose moreover
+that the $`u_k` are $`C^3`, that all one-periodic orbits of {lean}`H` are isolated at $`t = 0`, as
+nondegenerate orbits are, that {lean}`F` is finite-dimensional, and that {lean}`e` is an immersion
+for which $`c \|d e\, v\|^2 \le \omega(v, J_t v)`. Then the end of the lower level {lean}`g` is the
+start of the upper level {lean}`g'`: for some loop $`z` of {lean}`F`, the loops
+$`e \circ g(s, \cdot)` converge uniformly to $`z` as $`s \to \infty`, and the loops
+$`e \circ g'(s, \cdot)` converge uniformly to $`z` as $`s \to -\infty`. -/
 theorem exists_tendstoUniformlyOn_atTop_and_tendstoUniformlyOn_atBot_of_isWeaklyExact
     [CompactSpace M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {e : M → F} (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
@@ -796,11 +815,11 @@ theorem exists_tendstoUniformlyOn_atTop_and_tendstoUniformlyOn_atBot_of_isWeakly
 
 /-! ### The extreme levels at regular action values -/
 
-/-- **The lowest level at a regular action value starts at the start action of the cylinders.**
-Under the hypotheses of
-`forall_exists_eventually_lintegral_floerEnergyDensity_Iio_lt_of_isWeaklyExact`, the actions of the
-loops `g(s, ·)` of the level tend to `a₀` as `s → -∞`: the start action of `g` is a critical value
-in `[b, a₀]`, and `a₀` is the only one there. -/
+/-- *The lowest level at a regular action value starts at the start action of the cylinders.* Under
+the hypotheses of
+{forward}`forall_exists_eventually_lintegral_floerEnergyDensity_Iio_lt_of_isWeaklyExact`, the
+actions of the loops $`g(s, \cdot)` of the level tend to {lean}`a₀` as $`s \to -\infty`: the start
+action of {lean}`g` is a critical value in $`[b, a_0]`, and {lean}`a₀` is the only one there. -/
 theorem tendsto_contractibleLoopAction_atBot_of_isWeaklyExact
     [CompactSpace M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {e : M → F}
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
@@ -845,13 +864,14 @@ theorem tendsto_contractibleLoopAction_atBot_of_isWeaklyExact
   have haa₀ : a ≤ a₀ := le_of_tendsto' hga fun s ↦ le_of_tendsto' (hlev s).2 fun k ↦ hle k _
   exact mem_singleton_iff.1 (hspec ⟨ha, hba, haa₀⟩) ▸ hga
 
-/-- **No energy is lost below the lowest level at a regular action value.** Let `ω`, `H`, `J_t`,
-`e`, `u_k`, the shifts `σ_k`, the action `b` of the loops of `u_k` at `σ_k` and the level `g` be as
-in `forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_isWeaklyExact`. Suppose that the
-actions of all `u_k` tend to `a₀` as `s → -∞`, and that no action of a one-periodic orbit with a cap
-other than `a₀` lies in `[b, a₀]`. Then no energy is lost below the shifts: for every `δ > 0` there
-is `R` such that the energy of `u_k` over `(-∞, σ_k - R) × [0, 1]` is less than `δ` for all large
-`k`. -/
+/-- *No energy is lost below the lowest level at a regular action value.* Let {lean}`ω`, {lean}`H`,
+$`J_t`, {lean}`e`, $`u_k`, the shifts $`\sigma_k`, the action {lean}`b` of the loops of $`u_k` at
+$`\sigma_k` and the level {lean}`g` be as in
+{name}`forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_isWeaklyExact`. Suppose that the
+actions of all $`u_k` tend to {lean}`a₀` as $`s \to -\infty`, and that no action of a one-periodic
+orbit with a cap other than {lean}`a₀` lies in $`[b, a_0]`. Then no energy is lost below the shifts:
+for every $`\delta > 0` there is $`R` such that the energy of $`u_k` over
+$`(-\infty, \sigma_k - R) \times [0, 1]` is less than {lean}`δ` for all large $`k`. -/
 theorem forall_exists_eventually_lintegral_floerEnergyDensity_Iio_lt_of_isWeaklyExact
     [CompactSpace M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {e : M → F}
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
@@ -890,10 +910,11 @@ theorem forall_exists_eventually_lintegral_floerEnergyDensity_Iio_lt_of_isWeakly
       hd (tendsto_contractibleLoopAction_atBot_of_isWeaklyExact hω hωe hH hHper hJ hJper hJt hJ₀ he
         he_inj hu hper hfl hcap hu₀ hb hspec hg hgper hconv hd hgfl hgint) le_rfl
 
-/-- **The highest level at a regular action value ends at the end action of the cylinders.** Under
-the hypotheses of `forall_exists_eventually_lintegral_floerEnergyDensity_Ioi_lt_of_isWeaklyExact`,
-the actions of the loops `g(s, ·)` of the level tend to `a₁` as `s → ∞`: the end action of `g` is a
-critical value in `[a₁, b]`, and `a₁` is the only one there. -/
+/-- *The highest level at a regular action value ends at the end action of the cylinders.* Under the
+hypotheses of
+{forward}`forall_exists_eventually_lintegral_floerEnergyDensity_Ioi_lt_of_isWeaklyExact`, the
+actions of the loops $`g(s, \cdot)` of the level tend to {lean}`a₁` as $`s \to \infty`: the end
+action of {lean}`g` is a critical value in $`[a_1, b]`, and {lean}`a₁` is the only one there. -/
 theorem tendsto_contractibleLoopAction_atTop_of_isWeaklyExact
     [CompactSpace M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {e : M → F}
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
@@ -938,13 +959,14 @@ theorem tendsto_contractibleLoopAction_atTop_of_isWeaklyExact
   have ha₁a : a₁ ≤ a := ge_of_tendsto' hga fun s ↦ ge_of_tendsto' (hlev s).2 fun k ↦ hge k _
   exact mem_singleton_iff.1 (hspec ⟨ha, ha₁a, hab⟩) ▸ hga
 
-/-- **No energy is lost above the highest level at a regular action value.** Let `ω`, `H`, `J_t`,
-`e`, `u_k`, the shifts `σ_k`, the action `b` of the loops of `u_k` at `σ_k` and the level `g` be as
-in `forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_isWeaklyExact`. Suppose that the
-actions of all `u_k` tend to `a₁` as `s → ∞`, and that no action of a one-periodic orbit with a cap
-other than `a₁` lies in `[a₁, b]`. Then no energy is lost above the shifts: for every `δ > 0` there
-is `R` such that the energy of `u_k` over `(σ_k + R, ∞) × [0, 1]` is less than `δ` for all large
-`k`. -/
+/-- *No energy is lost above the highest level at a regular action value.* Let {lean}`ω`, {lean}`H`,
+$`J_t`, {lean}`e`, $`u_k`, the shifts $`\sigma_k`, the action {lean}`b` of the loops of $`u_k` at
+$`\sigma_k` and the level {lean}`g` be as in
+{name}`forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_isWeaklyExact`. Suppose that the
+actions of all $`u_k` tend to {lean}`a₁` as $`s \to \infty`, and that no action of a one-periodic
+orbit with a cap other than {lean}`a₁` lies in $`[a_1, b]`. Then no energy is lost above the shifts:
+for every $`\delta > 0` there is $`R` such that the energy of $`u_k` over
+$`(\sigma_k + R, \infty) \times [0, 1]` is less than {lean}`δ` for all large $`k`. -/
 theorem forall_exists_eventually_lintegral_floerEnergyDensity_Ioi_lt_of_isWeaklyExact
     [CompactSpace M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {e : M → F}
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
@@ -983,12 +1005,13 @@ theorem forall_exists_eventually_lintegral_floerEnergyDensity_Ioi_lt_of_isWeakly
       hd (tendsto_contractibleLoopAction_atTop_of_isWeaklyExact hω hωe hH hHper hJ hJper hJt hJ₀ he
         he_inj hu hper hfl hcap hu₁ hb hspec hg hgper hconv hd hgfl hgint) le_rfl
 
-/-- **The lowest level starts at the start loop of the cylinders.** Under the hypotheses of
-`forall_exists_eventually_lintegral_floerEnergyDensity_Iio_lt_of_isWeaklyExact`, suppose moreover
-that the `u_k` are `C³`, that all one-periodic orbits of `H` are isolated at `t = 0`, as
-nondegenerate orbits are, that `F` is finite-dimensional, and that `e` is an immersion for which
-`c ‖d e v‖² ≤ ω(v, J_t v)`. If the loops `e ∘ u_k(s, ·)` all converge uniformly to `e ∘ x₀` as
-`s → -∞`, then so do the loops `e ∘ g(s, ·)` of the level. -/
+/-- *The lowest level starts at the start loop of the cylinders.* Under the hypotheses of
+{name}`forall_exists_eventually_lintegral_floerEnergyDensity_Iio_lt_of_isWeaklyExact`, suppose
+moreover that the $`u_k` are $`C^3`, that all one-periodic orbits of {lean}`H` are isolated at
+$`t = 0`, as nondegenerate orbits are, that {lean}`F` is finite-dimensional, and that {lean}`e` is
+an immersion for which $`c \|d e\, v\|^2 \le \omega(v, J_t v)`. If the loops
+$`e \circ u_k(s, \cdot)` all converge uniformly to $`e \circ x_0` as $`s \to -\infty`, then so do
+the loops $`e \circ g(s, \cdot)` of the level. -/
 theorem tendstoUniformlyOn_atBot_of_isWeaklyExact
     [CompactSpace M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {e : M → F} (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
@@ -1039,12 +1062,13 @@ theorem tendstoUniformlyOn_atBot_of_isWeaklyExact
       hg hgper hconv hd hgfl hgint) hx₀ (.of_forall fun s t _ ↦ ?_)
   simpa using (tendstoLocallyUniformlyOn_univ.2 hconv).tendsto_at (mem_univ (s, t))
 
-/-- **The highest level ends at the end loop of the cylinders.** Under the hypotheses of
-`forall_exists_eventually_lintegral_floerEnergyDensity_Ioi_lt_of_isWeaklyExact`, suppose moreover
-that the `u_k` are `C³`, that all one-periodic orbits of `H` are isolated at `t = 0`, as
-nondegenerate orbits are, that `F` is finite-dimensional, and that `e` is an immersion for which
-`c ‖d e v‖² ≤ ω(v, J_t v)`. If the loops `e ∘ u_k(s, ·)` all converge uniformly to `e ∘ x₁` as
-`s → ∞`, then so do the loops `e ∘ g(s, ·)` of the level. -/
+/-- *The highest level ends at the end loop of the cylinders.* Under the hypotheses of
+{name}`forall_exists_eventually_lintegral_floerEnergyDensity_Ioi_lt_of_isWeaklyExact`, suppose
+moreover that the $`u_k` are $`C^3`, that all one-periodic orbits of {lean}`H` are isolated at
+$`t = 0`, as nondegenerate orbits are, that {lean}`F` is finite-dimensional, and that {lean}`e` is
+an immersion for which $`c \|d e\, v\|^2 \le \omega(v, J_t v)`. If the loops
+$`e \circ u_k(s, \cdot)` all converge uniformly to $`e \circ x_1` as $`s \to \infty`, then so do the
+loops $`e \circ g(s, \cdot)` of the level. -/
 theorem tendstoUniformlyOn_atTop_of_isWeaklyExact
     [CompactSpace M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {e : M → F} (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)

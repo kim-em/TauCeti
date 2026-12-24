@@ -7,47 +7,52 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Seamed.Action
 import TauCeti.Geometry.Manifold.SmoothApprox.SeamedPath
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Every point of the covers of seamed paths comes from a smooth reference cylinder
 
-Let `ψ` be a diffeomorphism of a Hausdorff boundaryless manifold `M` modelled on a
+Let $`\psi` be a diffeomorphism of a Hausdorff boundaryless manifold $`M` modelled on a
 finite-dimensional space, given as a homeomorphism which is smooth with a smooth inverse, and let
-`γ`, `γ₀` be `ψ`-seamed paths with smooth seamed extensions `g g₀ : ℝ → M`,
-`g (t + 1) = ψ (g t)`, as the generators of the Floer complex of a symplectomorphism are. The action
-of `γ` on the covers of the path component `C` of `γ₀` is defined through smooth reference
-cylinders from `γ` to `γ₀` (`TauCeti.Floer.IsSmoothReferenceCylinder`). The fibre over `γ` of
-the universal cover consists of homotopy classes of paths of seamed paths from `γ₀` to `γ`; the
-fibres of the torus-class and reference-cylinder covers consist of such classes taken modulo the
-loops at `γ₀` in the cover's subgroup of `π₁(C, γ₀)`.
+$`\gamma`, $`\gamma_0` be $`\psi`-seamed paths with smooth seamed extensions
+$`g g_0 : \mathbb{R} \to M`, $`g(t + 1) = \psi(g(t))`, as the generators of the Floer complex of a
+symplectomorphism are. The action of $`\gamma` on the covers of the path component $`C` of
+$`\gamma_0` is defined through smooth reference cylinders from $`\gamma` to $`\gamma_0`
+({name}`TauCeti.Floer.IsSmoothReferenceCylinder`). The fibre over $`\gamma` of the universal cover
+consists of homotopy classes of paths of seamed paths from $`\gamma_0` to $`\gamma`; the fibres of
+the torus-class and reference-cylinder covers consist of such classes taken modulo the loops at
+$`\gamma_0` in the cover's subgroup of $`\pi_1(C, \gamma_0)`.
 
 This file shows that every such class is the class of a smooth reference cylinder. Every path of
-seamed paths from `γ` to `γ₀` is homotopic to the path of seamed paths of a smooth reference
-cylinder (`TauCeti.Floer.IsSmoothReferenceCylinder.exists_seamedPath_homotopic`), by the smoothing
-of paths of seamed paths `TauCeti.exists_contMDiff_seamed_homotopic`. Hence a smooth reference
-cylinder exists as soon as `γ` lies in `C`
-(`TauCeti.Floer.IsSmoothReferenceCylinder.exists_of_mem_pathComponent`), and every point over `γ`
-of the universal cover of `C`, of the torus-class cover and of the reference-cylinder cover is the
-point of a smooth reference cylinder
-(`TauCeti.Floer.IsSmoothReferenceCylinder.exists_toUniversalCover_eq`,
-`TauCeti.Floer.IsSmoothReferenceCylinder.exists_toTorusClassCover_eq`,
-`TauCeti.Floer.IsSmoothReferenceCylinder.exists_toReferenceCylinderCover_eq`). So the actions on
-the fibres (`TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverAction`,
-`TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverFluxAction`), which are defined from one
-reference cylinder, exist over every smooth seamed path of `C`, and at every point of a fibre they
-are the action of a smooth reference cylinder. This is the seamed counterpart of
-`TauCeti.Floer.RawCap.exists_isSmoothBasedCap_homotopyClass_eq` for caps.
+seamed paths from $`\gamma` to $`\gamma_0` is homotopic to the path of seamed paths of a smooth
+reference cylinder ({forward}`TauCeti.Floer.IsSmoothReferenceCylinder.exists_seamedPath_homotopic`),
+by the smoothing of paths of seamed paths {name}`TauCeti.exists_contMDiff_seamed_homotopic`. Hence a
+smooth reference cylinder exists as soon as $`\gamma` lies in $`C`
+({forward}`TauCeti.Floer.IsSmoothReferenceCylinder.exists_of_mem_pathComponent`), and every point
+over $`\gamma` of the universal cover of $`C`, of the torus-class cover and of the
+reference-cylinder cover is the point of a smooth reference cylinder
+({forward}`TauCeti.Floer.IsSmoothReferenceCylinder.exists_toUniversalCover_eq`,
+{forward}`TauCeti.Floer.IsSmoothReferenceCylinder.exists_toTorusClassCover_eq`,
+{forward}`TauCeti.Floer.IsSmoothReferenceCylinder.exists_toReferenceCylinderCover_eq`). So the
+actions on the fibres ({name}`TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverAction`,
+{name}`TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverFluxAction`), which are defined from
+one reference cylinder, exist over every smooth seamed path of $`C`, and at every point of a fibre
+they are the action of a smooth reference cylinder. This is the seamed counterpart of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.Smoothing")}`TauCeti.Floer.RawCap.exists_isSmoothBasedCap_homotopyClass_eq`
+for caps.
 
 ## Main results
 
-* `TauCeti.Floer.IsSmoothReferenceCylinder.exists_seamedPath_homotopic`: every path of seamed
-  paths from `γ` to `γ₀` is homotopic to that of a smooth reference cylinder.
-* `TauCeti.Floer.IsSmoothReferenceCylinder.exists_of_mem_pathComponent`: a smooth seamed path in
-  the path component of `γ₀` has a smooth reference cylinder to `γ₀`.
-* `TauCeti.Floer.IsSmoothReferenceCylinder.exists_toUniversalCover_eq`,
-  `TauCeti.Floer.IsSmoothReferenceCylinder.exists_toTorusClassCover_eq`,
-  `TauCeti.Floer.IsSmoothReferenceCylinder.exists_toReferenceCylinderCover_eq`: every point of a
-  fibre of these covers over a smooth seamed path is the point of a smooth reference cylinder.
+* {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.exists_seamedPath_homotopic`: every path of
+  seamed paths from $`\gamma` to $`\gamma_0` is homotopic to that of a smooth reference cylinder.
+* {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.exists_of_mem_pathComponent`: a smooth seamed
+  path in the path component of $`\gamma_0` has a smooth reference cylinder to $`\gamma_0`.
+* {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.exists_toUniversalCover_eq`,
+  {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.exists_toTorusClassCover_eq`,
+  {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.exists_toReferenceCylinderCover_eq`: every point
+  of a fibre of these covers over a smooth seamed path is the point of a smooth reference cylinder.
 
 ## References
 
@@ -76,10 +81,10 @@ variable (hψ : ContMDiff I I ∞ ψ) (hψ' : ContMDiff I I ∞ ψ.symm) (hg : C
   (hγ₀ : ∀ t : unitInterval, γ₀.val t = g₀ t)
 include hψ hψ' hg hgψ hγ hg₀ hg₀ψ hγ₀
 
-/-- **Smooth reference cylinders represent every path of seamed paths.** If `ψ` is smooth with a
-smooth inverse and `γ`, `γ₀` have smooth seamed extensions, every path of seamed paths from `γ` to
-`γ₀` is homotopic, relative to its endpoints, to the path of seamed paths of a smooth reference
-cylinder from `γ` to `γ₀`. -/
+/-- *Smooth reference cylinders represent every path of seamed paths.* If {lean}`ψ` is smooth with a
+smooth inverse and {lean}`γ`, {lean}`γ₀` have smooth seamed extensions, every path of seamed paths
+from {lean}`γ` to {lean}`γ₀` is homotopic, relative to its endpoints, to the path of seamed paths of
+a smooth reference cylinder from {lean}`γ` to {lean}`γ₀`. -/
 theorem exists_seamedPath_homotopic (P : Path γ γ₀) :
     ∃ u, ∃ hu : IsSmoothReferenceCylinder I ψ γ γ₀ u, hu.seamedPath.Homotopic P := by
   obtain ⟨u, hu, hu₁, hu₀, hu₁', P', hP', hP⟩ :=
@@ -92,16 +97,16 @@ theorem exists_seamedPath_homotopic (P : Path γ γ₀) :
       (seamedPath_apply hcyl s t).trans (hP' s t).symm)
   exact ⟨u, hcyl, h ▸ hP⟩
 
-/-- **Existence of smooth reference cylinders.** If `ψ` is smooth with a smooth inverse, a seamed
-path `γ` with a smooth seamed extension in the path component of `γ₀`, which also has one, has a
-smooth reference cylinder to `γ₀`. -/
+/-- *Existence of smooth reference cylinders.* If {lean}`ψ` is smooth with a smooth inverse, a
+seamed path {lean}`γ` with a smooth seamed extension in the path component of {lean}`γ₀`, which also
+has one, has a smooth reference cylinder to {lean}`γ₀`. -/
 theorem exists_of_mem_pathComponent (h : γ ∈ pathComponent γ₀) :
     ∃ u, IsSmoothReferenceCylinder I ψ γ γ₀ u :=
   let ⟨u, hu, _⟩ := exists_seamedPath_homotopic hψ hψ' hg hgψ hγ hg₀ hg₀ψ hγ₀ h.symm.somePath
   ⟨u, hu⟩
 
-/-- **Every point of the universal cover over a smooth seamed path is the point of a smooth
-reference cylinder.** -/
+/-- *Every point of the universal cover over a smooth seamed path is the point of a smooth
+reference cylinder.* -/
 theorem exists_toUniversalCover_eq (e : UniversalCover (pathComponentSelf γ₀))
     (he : (e.proj : SeamedPath ψ) = γ) :
     ∃ u, ∃ hu : IsSmoothReferenceCylinder I ψ γ γ₀ u, hu.toUniversalCover = e := by
@@ -120,8 +125,8 @@ theorem exists_toUniversalCover_eq (e : UniversalCover (pathComponentSelf γ₀)
   rw [h]
   simpa using hP.symm₂
 
-/-- **Every point of the torus-class cover over a smooth seamed path is the point of a smooth
-reference cylinder.** -/
+/-- *Every point of the torus-class cover over a smooth seamed path is the point of a smooth
+reference cylinder.* -/
 theorem exists_toTorusClassCover_eq (e : TorusClassCover γ₀)
     (he : (torusClassCoverProj γ₀ e : SeamedPath ψ) = γ) :
     ∃ u, ∃ hu : IsSmoothReferenceCylinder I ψ γ γ₀ u,
@@ -136,8 +141,8 @@ variable (Iω : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.
   (Ic : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
     (TopCat.of (MappingTorus ψ)) →+ ℤ)
 
-/-- **Every point of the reference-cylinder cover over a smooth seamed path is the point of a
-smooth reference cylinder.** -/
+/-- *Every point of the reference-cylinder cover over a smooth seamed path is the point of a
+smooth reference cylinder.* -/
 theorem exists_toReferenceCylinderCover_eq (e : ReferenceCylinderCover γ₀ Iω Ic)
     (he : (referenceCylinderCoverProj γ₀ Iω Ic e : SeamedPath ψ) = γ) :
     ∃ u, ∃ hu : IsSmoothReferenceCylinder I ψ γ γ₀ u,

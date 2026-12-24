@@ -7,66 +7,72 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.UniqueContinuation
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Infinitesimal translations of Floer solutions and the zeros of `∂ₛu`
+# Infinitesimal translations of Floer solutions and the zeros of $`\partial_s u`
 
-Let `u : ℝ × ℝ → V` solve the coordinate Floer equation
-`∂ₛu - X_{K_s}(u) + J(z, u)(∂ₜu - X_{K_t}(u)) = 0` (`TauCeti.SymplecticForm.floerOperator`) on an
-open set `Ω`, and suppose that at each point `z` of `Ω` the data `J`, `K_s` and `K_t` are
-invariant under the small translations `z ↦ z + c v` in a direction `v`. Then for small `c` the
-translate `y ↦ u(y + c v)` solves the same equation at `z`, and differentiating this family at
-`c = 0` shows that the infinitesimal translation `∂ᵥu = du(v)` lies in the kernel of the
-linearized operator:
+Let $`u : \mathbb{R} \times \mathbb{R} \to V` solve the coordinate Floer equation
+$`\partial_s u - X_{K_s}(u) + J(z, u)(\partial_t u - X_{K_t}(u)) = 0`
+({name}`TauCeti.SymplecticForm.floerOperator`) on an open set $`\Omega`, and suppose that at each
+point $`z` of $`\Omega` the data $`J`, $`K_s` and $`K_t` are invariant under the small translations
+$`z \mapsto z + c v` in a direction $`v`. Then for small $`c` the translate $`y \mapsto u(y + c v)`
+solves the same equation at $`z`, and differentiating this family at $`c = 0` shows that the
+infinitesimal translation $`\partial_v u = du(v)` lies in the kernel of the linearized operator:
 
-`D_u (∂ᵥu) = 0`
+$`D_u (\partial_v u) = 0`
 
-(`TauCeti.SymplecticForm.floerLinearization_fderiv_apply_eq_zero`). This is read off the universal
-variation formula `TauCeti.SymplecticForm.fderiv_floerOperator_apply`, in which the variations of
-`J` and `K` vanish for this family.
+({forward}`TauCeti.SymplecticForm.floerLinearization_fderiv_apply_eq_zero`). This is read off the
+universal variation formula {name}`TauCeti.SymplecticForm.fderiv_floerOperator_apply`, in which the
+variations of $`J` and $`K` vanish for this family.
 
-The main case is the Floer equation `∂ₛu + J_t(u)(∂ₜu - X_{H_t}(u)) = 0` for a time-dependent
-Hamiltonian `H` and almost complex structures `J_t`, that is `K_s = 0` and `K_t(s, t) = H_t`,
-whose data do not depend on `s`, with `v = (1, 0)`: the derivative `∂ₛu` of a Floer trajectory
-solves the linearized equation along `u`
-(`TauCeti.SymplecticForm.floerLinearization_fderiv_stdComplexLineReal_eq_zero`). It is the
-infinitesimal generator of the translation action of `ℝ` on Floer cylinders, along which their
-moduli spaces are divided out.
+The main case is the Floer equation $`\partial_s u + J_t(u)(\partial_t u - X_{H_t}(u)) = 0` for a
+time-dependent Hamiltonian $`H` and almost complex structures $`J_t`, that is $`K_s = 0` and
+$`K_t(s, t) = H_t`, whose data do not depend on $`s`, with $`v = (1, 0)`: the derivative
+$`\partial_s u` of a Floer trajectory solves the linearized equation along $`u`
+({forward}`TauCeti.SymplecticForm.floerLinearization_fderiv_stdComplexLineReal_eq_zero`). It is the
+infinitesimal generator of the translation action of $`\mathbb{R}` on Floer cylinders, along which
+their moduli spaces are divided out.
 
-The kernel element `∂ₛu` is not zero away from the stationary cylinders: a map differentiable at
-every point of the strip `ℝ × [0, 1]` has `∂ₛu = 0` there exactly when `u(s, t) = u(0, t)`
-(`TauCeti.fderiv_fst_eqOn_zero_iff`, since `∂ₛu` is `du` applied to `(1, 0)`).
+The kernel element $`\partial_s u` is not zero away from the stationary cylinders: a map
+differentiable at every point of the strip $`\mathbb{R} \times [0, 1]` has $`\partial_s u = 0` there
+exactly when $`u(s, t) = u(0, t)` ({name}`TauCeti.fderiv_fst_eqOn_zero_iff`, since $`\partial_s u`
+is $`du` applied to $`(1, 0)`).
 
 Unique continuation for the linearized operator
-(`TauCeti.SymplecticForm.setOf_ne_zero_mem_codiscreteWithin_of_floerLinearization_eq_zero`)
-then shows that on a connected open set `Ω` the zeros of `∂ᵥu` are isolated unless `∂ᵥu`
-vanishes identically on `Ω`
-(`TauCeti.SymplecticForm.setOf_fderiv_apply_ne_zero_mem_codiscreteWithin_of_floerOperator_eq_zero`),
-so that a compact subset of `Ω` contains only finitely many of them
-(`TauCeti.SymplecticForm.finite_inter_setOf_fderiv_apply_eq_zero_of_floerOperator_eq_zero`). For
-Floer trajectories `∂ₛu = 0` is one of the conditions excluded from the regular points of
-Floer, Hofer and Salamon, whose density is the basis of the transversality argument for the
+({name}`TauCeti.SymplecticForm.setOf_ne_zero_mem_codiscreteWithin_of_floerLinearization_eq_zero`)
+then shows that on a connected open set $`\Omega` the zeros of $`\partial_v u` are isolated unless
+$`\partial_v u` vanishes identically on $`\Omega`
+({forward}`TauCeti.SymplecticForm.setOf_fderiv_apply_ne_zero_mem_codiscreteWithin_of_floerOperator_eq_zero`),
+so that a compact subset of $`\Omega` contains only finitely many of them
+({forward}`TauCeti.SymplecticForm.finite_inter_setOf_fderiv_apply_eq_zero_of_floerOperator_eq_zero`).
+For Floer trajectories $`\partial_s u = 0` is one of the conditions excluded from the regular points
+of Floer, Hofer and Salamon, whose density is the basis of the transversality argument for the
 moduli spaces of Floer trajectories.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.floerLinearization_fderiv_apply_eq_zero`: the infinitesimal translation
-  `du(v)` of a solution solves the linearized equation.
-* `TauCeti.SymplecticForm.floerLinearization_fderiv_stdComplexLineReal_eq_zero`: for data that do
-  not depend on `s`, the derivative `∂ₛu` of a solution solves the linearized equation.
-* `TauCeti.SymplecticForm.setOf_fderiv_apply_ne_zero_mem_codiscreteWithin_of_floerOperator_eq_zero`:
-  the zeros of `du(v)` are isolated in a connected domain unless `du(v)` vanishes identically.
-* `TauCeti.SymplecticForm.finite_inter_setOf_fderiv_apply_eq_zero_of_floerOperator_eq_zero`: a
-  compact subset of the domain meets them in a finite set.
+* {forward}`TauCeti.SymplecticForm.floerLinearization_fderiv_apply_eq_zero`: the infinitesimal
+  translation $`\operatorname{du}(v)` of a solution solves the linearized equation.
+* {forward}`TauCeti.SymplecticForm.floerLinearization_fderiv_stdComplexLineReal_eq_zero`: for data
+  that do not depend on $`s`, the derivative $`\partial_s u` of a solution solves the linearized
+  equation.
+* {forward}`TauCeti.SymplecticForm.setOf_fderiv_apply_ne_zero_mem_codiscreteWithin_of_floerOperator_eq_zero`:
+  the zeros of $`\operatorname{du}(v)` are isolated in a connected domain unless
+  $`\operatorname{du}(v)` vanishes identically.
+* {forward}`TauCeti.SymplecticForm.finite_inter_setOf_fderiv_apply_eq_zero_of_floerOperator_eq_zero`:
+  a compact subset of the domain meets them in a finite set.
 
 ## References
 
 * A. Floer, H. Hofer and D. Salamon, *Transversality in elliptic Morse theory for the symplectic
-  action*, Duke Math. J. **80** (1995), 251–292 (the regular points of a Floer trajectory, and the
-  zeros of `∂ₛu` through unique continuation for the linearized equation it solves).
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+  action*, Duke Math. J. *80* (1995), 251–292 (the regular points of a Floer trajectory, and the
+  zeros of $`\partial_s u` through unique continuation for the linearized equation it solves).
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the translation action on connecting trajectories.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 1 and 2, on the translation action and the linearized operator.
 -/
 
@@ -80,11 +86,13 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {ω : SymplecticForm V} {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ}
   {u : ℝ × ℝ → V} {v : ℝ × ℝ}
 
-/-- **Infinitesimal translations solve the linearized Floer equation.** Let `u` be `C²` at `z`
-and solve the Floer equation `∂ₛu - X_{K_s}(u) + J(u)(∂ₜu - X_{K_t}(u)) = 0` near `z`, where `J`
-and the Hamiltonians `K_s`, `K_t` are invariant under the translations of `z` by small multiples
-of `v`, `J z` is differentiable and `K_s z`, `K_t z` are `C²` at `u z`. Then the derivative
-`du(v)` of `u` in the direction `v` solves the linearized equation `D_u (du(v)) = 0` at `z`. -/
+/-- *Infinitesimal translations solve the linearized Floer equation.* Let {lean}`u` be $`C^2` at
+{lean}`z` and solve the Floer equation
+$`\partial_s u - X_{K_s}(u) + J(u)(\partial_t u - X_{K_t}(u)) = 0` near {lean}`z`, where {lean}`J`
+and the Hamiltonians $`K_s`, $`K_t` are invariant under the translations of {lean}`z` by small
+multiples of {lean}`v`, {lean}`J z` is differentiable and $`K_s z`, $`K_t z` are $`C^2` at
+{lean}`u z`. Then the derivative $`\operatorname{du}(v)` of {lean}`u` in the direction {lean}`v`
+solves the linearized equation $`D_u (du(v)) = 0` at {lean}`z`. -/
 theorem floerLinearization_fderiv_apply_eq_zero {z : ℝ × ℝ}
     (hJv : ∀ᶠ c : ℝ in 𝓝 0, J (z + c • v) = J z)
     (hKsv : ∀ᶠ c : ℝ in 𝓝 0, Ks (z + c • v) = Ks z)
@@ -127,10 +135,10 @@ theorem floerLinearization_fderiv_apply_eq_zero {z : ℝ × ℝ}
   rw [← ω.floerLinearization_congr_of_eventuallyEq J Ks Kt u hdir]
   exact h.symm
 
-/-- **The translation generator is in the kernel of the linearized operator.** For data
-`J_t(y)` and `K = K_{s,t} ds + K_{t,t} dt` that do not depend on `s`, as for Floer cylinders, the
-`s`-derivative `∂ₛu` of a solution of the Floer equation near `z` that is `C²` at `z` solves the
-linearized equation `D_u (∂ₛu) = 0` at `z`. -/
+/-- *The translation generator is in the kernel of the linearized operator.* For data $`J_t(y)` and
+$`K = K_{s,t} ds + K_{t,t} dt` that do not depend on $`s`, as for Floer cylinders, the
+$`s`-derivative $`\partial_s u` of a solution of the Floer equation near {lean}`z` that is $`C^2` at
+{lean}`z` solves the linearized equation $`D_u (\partial_s u) = 0` at {lean}`z`. -/
 theorem floerLinearization_fderiv_stdComplexLineReal_eq_zero {J : ℝ → V → V →L[ℝ] V}
     {Ks Kt : ℝ → V → ℝ} {z : ℝ × ℝ} (hJ : DifferentiableAt ℝ (J z.2) (u z))
     (hKs : ContDiffAt ℝ 2 (Ks z.2) (u z)) (hKt : ContDiffAt ℝ 2 (Kt z.2) (u z))
@@ -143,9 +151,9 @@ theorem floerLinearization_fderiv_stdComplexLineReal_eq_zero {J : ℝ → V → 
     (.of_forall fun c ↦ by simp [stdComplexLineReal_eq])
     (.of_forall fun c ↦ by simp [stdComplexLineReal_eq]) hJ hKs hKt hu hF
 
-/-- Under the hypotheses of the unique continuation theorems for the linearized Floer operator,
-with `u` of class `C²` on `Ω`, the infinitesimal translation `du(v)` solves the linearized
-equation on `Ω` and is of class `C¹` there. -/
+/-- Under the hypotheses of the unique continuation theorems for the linearized Floer operator, with
+{lean}`u` of class $`C^2` on {lean}`Ω`, the infinitesimal translation $`\operatorname{du}(v)` solves
+the linearized equation on {lean}`Ω` and is of class $`C^1` there. -/
 private theorem floerLinearization_fderiv_apply_eq_zero_on {Ω : Set (ℝ × ℝ)} (hΩ : IsOpen Ω)
     (hJv : ∀ z ∈ Ω, ∀ᶠ c : ℝ in 𝓝 0, J (z + c • v) = J z)
     (hKsv : ∀ z ∈ Ω, ∀ᶠ c : ℝ in 𝓝 0, Ks (z + c • v) = Ks z)
@@ -166,12 +174,13 @@ private theorem floerLinearization_fderiv_apply_eq_zero_on {Ω : Set (ℝ × ℝ
     (hu.contDiffAt (hΩ.mem_nhds hz))
     (eventually_of_mem (hΩ.mem_nhds hz) hF)
 
-/-- **Isolated zeros of the infinitesimal translations of a Floer solution.** Let `u` be `C²` on
-a connected open set `Ω ⊆ ℝ × ℝ` and solve the Floer equation
-`∂ₛu - X_{K_s}(u) + J(u)(∂ₜu - X_{K_t}(u)) = 0` there, where `J` is `C¹` and the Hamiltonians
-`K_s`, `K_t` are `C²` near the graph of `u`, `J(z, u z)² = -1` on `Ω`, and the data are invariant
-under the translations of each point of `Ω` by small multiples of `v`. If `du(v)` does not vanish
-identically on `Ω`, its zeros form a discrete subset of `Ω`. -/
+/-- *Isolated zeros of the infinitesimal translations of a Floer solution.* Let {lean}`u` be $`C^2`
+on a connected open set $`\Omega \subseteq \mathbb{R} \times \mathbb{R}` and solve the Floer
+equation $`\partial_s u - X_{K_s}(u) + J(u)(\partial_t u - X_{K_t}(u)) = 0` there, where {lean}`J`
+is $`C^1` and the Hamiltonians $`K_s`, $`K_t` are $`C^2` near the graph of {lean}`u`,
+$`J(z, u z)^2 = -1` on {lean}`Ω`, and the data are invariant under the translations of each point of
+{lean}`Ω` by small multiples of {lean}`v`. If $`\operatorname{du}(v)` does not vanish identically on
+{lean}`Ω`, its zeros form a discrete subset of {lean}`Ω`. -/
 theorem setOf_fderiv_apply_ne_zero_mem_codiscreteWithin_of_floerOperator_eq_zero
     {Ω : Set (ℝ × ℝ)} (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω)
     (hJv : ∀ z ∈ Ω, ∀ᶠ c : ℝ in 𝓝 0, J (z + c • v) = J z)
@@ -188,9 +197,9 @@ theorem setOf_fderiv_apply_ne_zero_mem_codiscreteWithin_of_floerOperator_eq_zero
   exact setOf_ne_zero_mem_codiscreteWithin_of_floerLinearization_eq_zero hΩ hΩc hJ hJJ hKs hKt
     (hu.of_le (by norm_num)) hξ hD hne
 
-/-- **Finitely many zeros of `du(v)` on a compact set.** Under the hypotheses of
-`TauCeti.SymplecticForm.setOf_fderiv_apply_ne_zero_mem_codiscreteWithin_of_floerOperator_eq_zero`,
-a compact subset of `Ω` contains only finitely many zeros of `du(v)`. -/
+/-- *Finitely many zeros of $`\operatorname{du}(v)` on a compact set.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.setOf_fderiv_apply_ne_zero_mem_codiscreteWithin_of_floerOperator_eq_zero`,
+a compact subset of {lean}`Ω` contains only finitely many zeros of $`\operatorname{du}(v)`. -/
 theorem finite_inter_setOf_fderiv_apply_eq_zero_of_floerOperator_eq_zero
     {Ω : Set (ℝ × ℝ)} (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω)
     (hJv : ∀ z ∈ Ω, ∀ᶠ c : ℝ in 𝓝 0, J (z + c • v) = J z)

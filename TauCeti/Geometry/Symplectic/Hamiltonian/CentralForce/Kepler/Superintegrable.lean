@@ -7,46 +7,51 @@ module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.RungeLenz
 public import TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Kepler.Torus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Superintegrability of the planar Kepler problem
 
-A particle of mass `m` in the plane `V`, moving in the Kepler potential `-κ / r`, has four first
-integrals off the collision set `q = 0`: the energy `H(q, p) = ‖p‖² / (2m) - κ / ‖q‖`, the angular
-momentum `L = q₁p₂ - q₂p₁` and the two components `A₁, A₂` of the Runge–Lenz vector `A`, written
-in an orthonormal basis `b` of `V`. Together they form the map
+A particle of mass $`m` in the plane $`V`, moving in the Kepler potential $`-\kappa / r`, has four
+first integrals off the collision set $`q = 0`: the energy
+$`H(q, p) = \|p\|^2 / (2m) - \kappa / \|q\|`, the angular momentum $`L = q_1p_2 - q_2p_1` and the
+two components $`A_1, A_2` of the Runge–Lenz vector $`A`, written in an orthonormal basis $`b` of
+$`V`. Together they form the map
 
-`(H, L, A₁, A₂) : V × V → ℝ⁴` (`TauCeti.keplerFirstIntegrals`).
+$`(H, L, A_1, A_2) : V \times V \to \mathbb{R}^4` ({forward}`TauCeti.keplerFirstIntegrals`).
 
-Each of them Poisson-commutes with `H`
-(`TauCeti.stdSymplecticForm_poissonBracket_keplerFirstIntegrals`). On the four-dimensional phase
-space they cannot all be independent: they satisfy the length identity
+Each of them Poisson-commutes with $`H`
+({forward}`TauCeti.stdSymplecticForm_poissonBracket_keplerFirstIntegrals`). On the four-dimensional
+phase space they cannot all be independent: they satisfy the length identity
 
-`A₁² + A₂² = (m κ)² + 2 m H L²`
+$`A_1^2 + A_2^2 = (m \kappa)^2 + 2 m H L^2`
 
-(`TauCeti.keplerFirstIntegrals_two_sq_add_three_sq`), and differentiating it gives the linear
-relation `A₁ dA₁ + A₂ dA₂ = m L² dH + 2 m H L dL` between their differentials
-(`TauCeti.keplerFirstIntegrals_two_mul_fderiv_add_three_mul_fderiv`). This is the only relation:
+({forward}`TauCeti.keplerFirstIntegrals_two_sq_add_three_sq`), and differentiating it gives the
+linear relation $`A_1\, dA_1 + A_2\, dA_2 = m L^2\, dH + 2 m H L\, dL` between their differentials
+({forward}`TauCeti.keplerFirstIntegrals_two_mul_fderiv_add_three_mul_fderiv`). This is the only
+relation:
 
-* for `m, κ ≠ 0`, the differential of `(H, L, A₁, A₂)` has rank at most three at every
-  noncollision point, since the coefficients `(-m L², -2 m H L, A₁, A₂)` of the relation never all
-  vanish there (`TauCeti.finrank_range_fderiv_keplerFirstIntegrals_le_three`);
+* for $`m, \kappa \ne 0`, the differential of $`(H, L, A_1, A_2)` has rank at most three at every
+  noncollision point, since the coefficients $`(-m L^2, -2 m H L, A_1, A_2)` of the relation never
+  all vanish there ({forward}`TauCeti.finrank_range_fderiv_keplerFirstIntegrals_le_three`);
 * its rank is exactly three wherever the Runge–Lenz vector is nonzero
-  (`TauCeti.finrank_range_fderiv_keplerFirstIntegrals_eq_three`).
+  ({forward}`TauCeti.finrank_range_fderiv_keplerFirstIntegrals_eq_three`).
 
-For `m > 0` and nonzero angular momentum, the Runge–Lenz vector is nonzero exactly when the energy
-exceeds `-m κ² / (2 L²)` (`TauCeti.rungeLenz_ne_zero_iff_lt_centralForceHamiltonian`); for `κ > 0`
-this is the energy of the circular orbit with angular momentum `L`. The states of the bound phase
-space `{q ≠ 0, H < 0, L ≠ 0}` (`TauCeti.keplerBoundPhaseSpace`) with nonzero Runge–Lenz vector form
-a dense open subset of it, on which `(H, L, A₁, A₂)` has rank exactly three
-(`TauCeti.exists_isOpen_finrank_range_fderiv_keplerFirstIntegrals_eq_three`): the
-bound Kepler problem is superintegrable.
+For $`m > 0` and nonzero angular momentum, the Runge–Lenz vector is nonzero exactly when the energy
+exceeds $`-m \kappa^2 / (2 L^2)` ({name}`TauCeti.rungeLenz_ne_zero_iff_lt_centralForceHamiltonian`);
+for $`\kappa > 0` this is the energy of the circular orbit with angular momentum $`L`. The states of
+the bound phase space $`\{q \ne 0,\ H < 0,\ L \ne 0\}` ({name}`TauCeti.keplerBoundPhaseSpace`) with
+nonzero Runge–Lenz vector form a dense open subset of it, on which $`(H, L, A_1, A_2)` has rank
+exactly three ({forward}`TauCeti.exists_isOpen_finrank_range_fderiv_keplerFirstIntegrals_eq_three`):
+the bound Kepler problem is superintegrable.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Sections 8 and 49.
-* H. Goldstein, C. Poole, J. Safko, *Classical Mechanics*, 3rd ed., Section 3.9.
+* H. Goldstein, C. Poole, J. Safko, _Classical Mechanics_, 3rd ed., Section 3.9.
 -/
 
 public noncomputable section
@@ -59,9 +64,9 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   (b : OrthonormalBasis (Fin 2) ℝ V) {m κ : ℝ}
 
-/-- The four first integrals `(H, L, A₁, A₂)` of the planar Kepler problem with mass `m` and
-potential `-κ / r`: the energy, the angular momentum and the two components of the Runge–Lenz
-vector in the orthonormal basis `b`. -/
+/-- The four first integrals $`(H, L, A_1, A_2)` of the planar Kepler problem with mass {lean}`m`
+and potential $`-\kappa / r`: the energy, the angular momentum and the two components of the
+Runge–Lenz vector in the orthonormal basis {lean}`b`. -/
 def keplerFirstIntegrals (m κ : ℝ) (x : V × V) : Fin 4 → ℝ :=
   ![centralForceHamiltonian m (fun r ↦ -κ / r) x, angularMomentum (b 0) (b 1) x,
     ⟪rungeLenz m κ x, b 0⟫_ℝ, ⟪rungeLenz m κ x, b 1⟫_ℝ]
@@ -86,8 +91,8 @@ theorem keplerFirstIntegrals_three (m κ : ℝ) (x : V × V) :
     keplerFirstIntegrals b m κ x 3 = ⟪rungeLenz m κ x, b 1⟫_ℝ :=
   (rfl)
 
-/-- **The length identity.** Off the collision set, the four first integrals of the planar Kepler
-problem satisfy `A₁² + A₂² = (m κ)² + 2 m H L²`. -/
+/-- *The length identity.* Off the collision set, the four first integrals of the planar Kepler
+problem satisfy $`A_1^2 + A_2^2 = (m \kappa)^2 + 2 m H L^2`. -/
 theorem keplerFirstIntegrals_two_sq_add_three_sq (hm : m ≠ 0) {x : V × V} (hq : x.1 ≠ 0) :
     keplerFirstIntegrals b m κ x 2 ^ 2 + keplerFirstIntegrals b m κ x 3 ^ 2 =
       (m * κ) ^ 2 +
@@ -109,9 +114,9 @@ theorem differentiableAt_keplerFirstIntegrals {x : V × V} (hq : x.1 ≠ 0) :
   · exact (hasFDerivAt_inner_rungeLenz m κ (b 0) hq).differentiableAt
   · exact (hasFDerivAt_inner_rungeLenz m κ (b 1) hq).differentiableAt
 
-/-- **The relation between the differentials.** Off the collision set, differentiating the length
-identity gives `A₁ dA₁ + A₂ dA₂ = m L² dH + 2 m H L dL` for the differential of the four first
-integrals `(H, L, A₁, A₂)` of the planar Kepler problem. -/
+/-- *The relation between the differentials.* Off the collision set, differentiating the length
+identity gives $`A_1\, dA_1 + A_2\, dA_2 = m L^2\, dH + 2 m H L\, dL` for the differential of the
+four first integrals $`(H, L, A_1, A_2)` of the planar Kepler problem. -/
 theorem keplerFirstIntegrals_two_mul_fderiv_add_three_mul_fderiv (hm : m ≠ 0) {x : V × V}
     (hq : x.1 ≠ 0) (v : V × V) :
     keplerFirstIntegrals b m κ x 2 * fderiv ℝ (keplerFirstIntegrals b m κ) x v 2 +
@@ -139,7 +144,7 @@ theorem keplerFirstIntegrals_two_mul_fderiv_add_three_mul_fderiv (hm : m ≠ 0) 
     ContinuousLinearMap.proj_apply, zero_apply, smul_eq_mul] at h
   linear_combination h / 2
 
-/-- A nonzero coefficient vector `(-m L², -2 m H L, A₁, A₂)` of the relation between the
+/-- A nonzero coefficient vector $`(-m L^2, -2 m H L, A_1, A_2)` of the relation between the
 differentials forces the differential of the first integrals to be nonsurjective, of rank at most
 three. -/
 private theorem finrank_range_fderiv_keplerFirstIntegrals_le_three_of_ne_zero (hm : m ≠ 0)
@@ -168,8 +173,8 @@ private theorem finrank_range_fderiv_keplerFirstIntegrals_le_three_of_ne_zero (h
   rw [finrank_fin_fun] at hlt
   omega
 
-/-- **At most three of the four Kepler integrals are independent.** For nonzero mass and coupling,
-the differential of `(H, L, A₁, A₂)` has rank at most three at every noncollision point. -/
+/-- *At most three of the four Kepler integrals are independent.* For nonzero mass and coupling,
+the differential of $`(H, L, A_1, A_2)` has rank at most three at every noncollision point. -/
 theorem finrank_range_fderiv_keplerFirstIntegrals_le_three (hm : m ≠ 0) (hκ : κ ≠ 0) {x : V × V}
     (hq : x.1 ≠ 0) :
     finrank ℝ (LinearMap.range (fderiv ℝ (keplerFirstIntegrals b m κ) x).toLinearMap) ≤ 3 := by
@@ -180,8 +185,8 @@ theorem finrank_range_fderiv_keplerFirstIntegrals_le_three (hm : m ≠ 0) (hκ :
   rw [h.1, h.2.1, h.2.2] at hrel
   exact mul_ne_zero hm hκ (pow_eq_zero_iff two_ne_zero |>.1 (by linear_combination -hrel))
 
-/-- **Three of the four Kepler integrals are independent where the Runge–Lenz vector is nonzero.**
-At every noncollision point with nonzero Runge–Lenz vector, the differential of `(H, L, A₁, A₂)`
+/-- *Three of the four Kepler integrals are independent where the Runge–Lenz vector is nonzero.*
+At every noncollision point with nonzero Runge–Lenz vector, the differential of $`(H, L, A_1, A_2)`
 has rank exactly three. -/
 theorem finrank_range_fderiv_keplerFirstIntegrals_eq_three (hm : m ≠ 0) {x : V × V}
     (hq : x.1 ≠ 0) (hA : rungeLenz m κ x ≠ 0) :
@@ -257,9 +262,9 @@ theorem keplerBoundPhaseSpace_subset_closure_setOf_rungeLenz_ne_zero (hm : m ≠
   rintro _ ⟨y, ⟨hy, hyA⟩, rfl⟩
   exact ⟨hy, hyA⟩
 
-/-- **Superintegrability of the bound Kepler problem.** For nonzero mass and coupling, the four
-first integrals `(H, L, A₁, A₂)` have rank exactly three on a dense open subset of the bound phase
-space `{q ≠ 0, H < 0, L ≠ 0}`: the noncircular bound states. -/
+/-- *Superintegrability of the bound Kepler problem.* For nonzero mass and coupling, the four first
+integrals $`(H, L, A_1, A_2)` have rank exactly three on a dense open subset of the bound phase
+space $`\{q \ne 0,\ H < 0,\ L \ne 0\}`: the noncircular bound states. -/
 theorem exists_isOpen_finrank_range_fderiv_keplerFirstIntegrals_eq_three (hm : m ≠ 0)
     (hκ : κ ≠ 0) :
     ∃ U : Set (V × V), IsOpen U ∧ U ⊆ keplerBoundPhaseSpace b m κ ∧
@@ -272,8 +277,8 @@ theorem exists_isOpen_finrank_range_fderiv_keplerFirstIntegrals_eq_three (hm : m
 
 variable [FiniteDimensional ℝ V]
 
-/-- **The four Kepler integrals are first integrals.** Off the collision set, each component of
-`(H, L, A₁, A₂)` Poisson-commutes with the Kepler Hamiltonian `H`. -/
+/-- *The four Kepler integrals are first integrals.* Off the collision set, each component of
+$`(H, L, A_1, A_2)` Poisson-commutes with the Kepler Hamiltonian $`H`. -/
 theorem stdSymplecticForm_poissonBracket_keplerFirstIntegrals (hm : m ≠ 0) {x : V × V}
     (hq : x.1 ≠ 0) (i : Fin 4) :
     (stdSymplecticForm (V := V)).poissonBracket (fun y ↦ keplerFirstIntegrals b m κ y i)

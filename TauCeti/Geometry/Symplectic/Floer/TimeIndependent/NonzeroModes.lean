@@ -16,67 +16,78 @@ import TauCeti.Analysis.InnerProductSpace.CompleteSquare
 import TauCeti.Geometry.Symplectic.CompatibleMetric
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Integral.Rectangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nonzero Fourier modes of the linearized operator along a time-independent cylinder
 
-Let `(V, ω)` be a symplectic vector space whose inner product is the metric `g = ω(·, J ·)` of a
-constant compatible almost complex structure `J`. Along a time-independent cylinder
-`u(s, t) = γ(s)`, for Hamiltonians `H = H_s` depending on `s` alone, as for an autonomous
-Hamiltonian or for continuation data `K = H_s dt`, the linearized Floer operator is
+Let $`(V, \omega)` be a symplectic vector space whose inner product is the metric
+$`g = \omega(\cdot, J \cdot)` of a constant compatible almost complex structure $`J`. Along a
+time-independent cylinder $`u(s, t) = \gamma(s)`, for Hamiltonians $`H = H_s` depending on $`s`
+alone, as for an autonomous Hamiltonian or for continuation data $`K = H_s dt`, the linearized Floer
+operator is
 
-`D ξ = ∂s ξ + J (∂t ξ - dX_H(γ(s)) ξ)`
+$`D \xi = \partial s \xi + J (\partial t \xi - dX_H(\gamma(s)) \xi)`
 
-(`TauCeti.SymplecticForm.floerLinearization_const_eq`), and its slice average is the Morse operator
-`M ζ = ζ' - J dX_H(γ) ζ` applied to the slice average `ξbar(s) = ∫₀¹ ξ(s, t) dt`
-(`TauCeti.SymplecticForm.intervalIntegral_floerLinearization_comp_fst`): the zero Fourier mode of
-`D` is `M`. This file proves the matching statement for the other modes, as an `L²` estimate over
-rectangles `[s₀, s₁] × [0, 1]` for maps of period one in `t` that vanish on the two boundary slices
-`s = s₀` and `s = s₁`. If `‖dX_H(γ(s))‖ ≤ a ≤ 2π`, the nonzero modes have the spectral gap `2π`
-of `J ∂t` minus `a`, and the whole estimate for `D` reduces to the estimate for `M`.
+({name}`TauCeti.SymplecticForm.floerLinearization_const_eq`), and its slice average is the Morse
+operator $`M \zeta = \zeta' - J \, dX_H(\gamma) \zeta` applied to the slice average
+$`\bar{\xi}(s) = \int_0^1 \xi(s, t) \, dt`
+({name}`TauCeti.SymplecticForm.intervalIntegral_floerLinearization_comp_fst`): the zero Fourier mode
+of $`D` is $`M`. This file proves the matching statement for the other modes, as an $`L^2` estimate
+over rectangles $`[s_0, s_1] \times [0, 1]` for maps of period one in $`t` that vanish on the two
+boundary slices $`s = s_0` and $`s = s_1`. If $`\|dX_H(\gamma(s))\| \le a \le 2\pi`, the nonzero
+modes have the spectral gap $`2\pi` of $`J \partial t` minus $`a`, and the whole estimate for $`D`
+reduces to the estimate for $`M`.
 
-* **The Cauchy–Riemann operator.** For such a map,
-  `∫ ‖∂s ξ + J ∂t ξ‖² = ∫ (‖∂s ξ‖² + ‖∂t ξ‖²)`
-  (`TauCeti.SymplecticForm.setIntegral_norm_fderiv_add_apply_fderiv_sq`): the cross term
+* *The Cauchy–Riemann operator.* For such a map,
+  $`\int \|\partial s \xi + J \partial t \xi\|^2 = \int (\|\partial s \xi\|^2 + \|\partial t \xi\|^2)`
+  ({forward}`TauCeti.SymplecticForm.setIntegral_norm_fderiv_add_apply_fderiv_sq`): the cross term
   integrates to zero. This is the energy identity of the stationary cylinder operator
-  (`TauCeti.Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator`) for `S = 0`.
-* **The gap on the nonzero modes.** If moreover every slice `t ↦ ξ(s, t)` has mean zero, and
-  `f` is any square-integrable map with `‖∂s ξ + J ∂t ξ - f‖ ≤ a ‖ξ‖` for some `0 ≤ a ≤ 2π`, then
-  `(2π - a)² ∫ ‖ξ‖² ≤ ∫ ‖f‖²` and `(2π - a)² ∫ (‖∂s ξ‖² + ‖∂t ξ‖²) ≤ (2π)² ∫ ‖f‖²`
-  (`TauCeti.SymplecticForm.mul_setIntegral_norm_sq_le_of_norm_sub_le`,
-  `TauCeti.SymplecticForm.mul_setIntegral_norm_fderiv_sq_add_le_of_norm_sub_le`). Wirtinger's
-  inequality on the mean-zero slices gives `(2π)² ∫ ‖ξ‖² ≤ ∫ ‖∂t ξ‖²`
-  (`TauCeti.mul_setIntegral_norm_sq_le_setIntegral_norm_fderiv_sq`), and the zeroth-order term
-  costs at most `a`. Applied to `f = D ξ` this is the estimate of `D` on the nonzero modes
-  (`TauCeti.SymplecticForm.mul_setIntegral_norm_sq_le_setIntegral_norm_floerLinearization_sq`, and
-  `mul_setIntegral_norm_fderiv_sq_add_le_setIntegral_norm_floerLinearization_sq` in the same
-  namespace for the derivatives).
-  No bound on the second derivative of `X_H` or on `γ'` is needed, and `γ` need only be continuous.
-* **Splitting off the zero mode.** For a `C¹` map `ξ` of period one in `t` and jointly `C²`
-  Hamiltonians, `∫ ‖D ξ‖² = ∫ₛ ‖M ξbar‖² + ∫ ‖D (ξ - ξbar)‖²`
-  (`TauCeti.SymplecticForm.setIntegral_norm_floerLinearization_sq_eq`), since the slice average of
-  `D ξ` is `M ξbar` and `D (ξ - ξbar) = D ξ - M ξbar` has mean-zero slices
-  (`TauCeti.setIntegral_norm_add_sq_eq`). Consequently, if `a < 2π`, an `L²` estimate
-  `∫ ‖ζ‖² ≤ K ∫ ‖M ζ‖²` for the Morse operator on curves vanishing at `s₀` and `s₁` gives
-  `∫ ‖ξ‖² ≤ max K (2π - a)⁻² ∫ ‖D ξ‖²` for the linearized Floer operator on maps vanishing on the
-  two boundary slices
-  (`TauCeti.SymplecticForm.setIntegral_norm_sq_le_max_mul_setIntegral_norm_floerLinearization_sq`).
-  Conversely an estimate for `D` restricts to the same estimate for `M` on maps that do not depend
-  on `t` (`TauCeti.SymplecticForm.setIntegral_norm_sq_le_mul_setIntegral_norm_deriv_sub_sq`), so `D`
-  satisfies an `L²` estimate on such a rectangle exactly when `M` does.
+  ({name}`TauCeti.Floer.setIntegral_associatedBilinForm_stationaryCylinderOperator`) for $`S = 0`.
+* *The gap on the nonzero modes.* If moreover every slice $`t \mapsto \xi(s, t)` has mean zero, and
+  $`f` is any square-integrable map with $`\|\partial s \xi + J \partial t \xi - f\| \le a \|\xi\|`
+  for some $`0 \le a \le 2\pi`, then $`(2\pi - a)^2 \int \|\xi\|^2 \le \int \|f\|^2` and
+  $`(2\pi - a)^2 \int (\|\partial s \xi\|^2 + \|\partial t \xi\|^2) \le (2\pi)^2 \int \|f\|^2`
+  ({forward}`TauCeti.SymplecticForm.mul_setIntegral_norm_sq_le_of_norm_sub_le`,
+  {forward}`TauCeti.SymplecticForm.mul_setIntegral_norm_fderiv_sq_add_le_of_norm_sub_le`).
+  Wirtinger's inequality on the mean-zero slices gives
+  $`(2\pi)^2 \int \|\xi\|^2 \le \int \|\partial t \xi\|^2`
+  ({name}`TauCeti.mul_setIntegral_norm_sq_le_setIntegral_norm_fderiv_sq`), and the zeroth-order term
+  costs at most $`a`. Applied to $`f = D \xi` this is the estimate of $`D` on the nonzero modes
+  ({forward}`TauCeti.SymplecticForm.mul_setIntegral_norm_sq_le_setIntegral_norm_floerLinearization_sq`,
+  and
+  {forward (full := TauCeti.SymplecticForm.mul_setIntegral_norm_fderiv_sq_add_le_setIntegral_norm_floerLinearization_sq)}`mul_setIntegral_norm_fderiv_sq_add_le_setIntegral_norm_floerLinearization_sq`
+  in the same namespace for the derivatives). No bound on the second derivative of $`X_H` or on
+  $`\gamma'` is needed, and $`\gamma` need only be continuous.
+* *Splitting off the zero mode.* For a $`C^1` map $`\xi` of period one in $`t` and jointly $`C^2`
+  Hamiltonians, $`\int \|D \xi\|^2 = \int_s \|M \bar{\xi}\|^2 + \int \|D (\xi - \bar{\xi})\|^2`
+  ({forward}`TauCeti.SymplecticForm.setIntegral_norm_floerLinearization_sq_eq`), since the slice
+  average of $`D \xi` is $`M \bar{\xi}` and $`D (\xi - \bar{\xi}) = D \xi - M \bar{\xi}` has
+  mean-zero slices ({name}`TauCeti.setIntegral_norm_add_sq_eq`). Consequently, if $`a < 2\pi`, an
+  $`L^2` estimate $`\int \|\zeta\|^2 \le K \int \|M \zeta\|^2` for the Morse operator on curves
+  vanishing at $`s_0` and $`s_1` gives
+  $`\int \|\xi\|^2 \le \max(K, (2\pi - a)^{-2}) \int \|D \xi\|^2` for the linearized Floer operator
+  on maps vanishing on the two boundary slices
+  ({forward}`TauCeti.SymplecticForm.setIntegral_norm_sq_le_max_mul_setIntegral_norm_floerLinearization_sq`).
+  Conversely an estimate for $`D` restricts to the same estimate for $`M` on maps that do not depend
+  on $`t`
+  ({forward}`TauCeti.SymplecticForm.setIntegral_norm_sq_le_mul_setIntegral_norm_deriv_sub_sq`), so
+  $`D` satisfies an $`L^2` estimate on such a rectangle exactly when $`M` does.
 
 These are the a priori estimates which, on the Sobolev completion, reduce the injectivity and closed
-range of `D` along a time-independent cylinder to those of the Morse operator, the step of the
+range of $`D` along a time-independent cylinder to those of the Morse operator, the step of the
 identification of the Floer cylinders of a small Morse Hamiltonian with its gradient lines that
-concerns the linearized operator. The Sobolev realization itself and the surjectivity of `D` are not
-treated here.
+concerns the linearized operator. The Sobolev realization itself and the surjectivity of $`D` are
+not treated here.
 
 ## References
 
-* A. Floer, *Witten's complex and infinite dimensional Morse theory*, J. Differential Geom.
-  **30** (1989), 207–221.
+* A. Floer, _Witten's complex and infinite dimensional Morse theory_, J. Differential Geom.
+  *30* (1989), 207–221.
 * D. Salamon and E. Zehnder, *Morse theory for periodic solutions of Hamiltonian systems and the
-  Maslov index*, Comm. Pure Appl. Math. **45** (1992), 1303–1360, on the linearized operator at
+  Maslov index*, Comm. Pure Appl. Math. *45* (1992), 1303–1360, on the linearized operator at
   time-independent solutions of a small Hamiltonian.
 -/
 
@@ -92,9 +103,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 section CauchyRiemann
 
-/-- **The Cauchy–Riemann energy identity.** If the inner product of `V` is the metric `ω(·, J ·)`
-and `ξ` is a `C²` map of period one in `t` vanishing on the slices `s = s₀` and `s = s₁`, then
-`∫ ‖∂s ξ + J ∂t ξ‖² = ∫ (‖∂s ξ‖² + ‖∂t ξ‖²)` over `[s₀, s₁] × [0, 1]`. -/
+/-- *The Cauchy–Riemann energy identity.* If the inner product of {lean}`V` is the metric
+$`\omega(\cdot, J \cdot)` and {lean}`ξ` is a $`C^2` map of period one in $`t` vanishing on the
+slices $`s = s_0` and $`s = s_1`, then
+$`\int \|\partial s \xi + J \partial t \xi\|^2 = \int (\|\partial s \xi\|^2 + \|\partial t \xi\|^2)`
+over $`[s_0, s_1] \times [0, 1]`. -/
 theorem setIntegral_norm_fderiv_add_apply_fderiv_sq (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hξ : ContDiff ℝ 2 ξ) (hper : ∀ s t, ξ (s, t + 1) = ξ (s, t)) (hs : s₀ ≤ s₁)
     (h₀ : ∀ t, ξ (s₀, t) = 0) (h₁ : ∀ t, ξ (s₁, t) = 0) :
@@ -110,8 +123,9 @@ theorem setIntegral_norm_fderiv_add_apply_fderiv_sq (hg : ∀ v w, ω v (J w) = 
     using hid
 
 /-- The three integrated inequalities behind the estimate on the nonzero modes: for
-`p = ∂s ξ + J ∂t ξ`, the integrals `X = ∫ ‖ξ‖²`, `Z = ∫ ‖p‖²` and `Y = ∫ ‖f‖²` satisfy
-`(1 - a / 2π) Z - (2π - a) a X ≤ Y`, `(2π)² X ≤ Z` and `0 ≤ X`. -/
+$`p = \partial s \xi + J \partial t \xi`, the integrals $`X = \int \|\xi\|^2`, $`Z = \int \|p\|^2`
+and $`Y = \int \|f\|^2` satisfy $`(1 - a / 2\pi) Z - (2\pi - a) a X \le Y`, $`(2\pi)^2 X \le Z` and
+$`0 \le X`. -/
 private theorem setIntegral_le_of_norm_sub_le (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) {a : ℝ}
     (ha0 : 0 ≤ a) (ha : a ≤ 2 * π) (hξ : ContDiff ℝ 2 ξ) (hper : ∀ s t, ξ (s, t + 1) = ξ (s, t))
     (hmean : ∀ s, ∫ t in (0 : ℝ)..1, ξ (s, t) = 0) (hs : s₀ ≤ s₁) (h₀ : ∀ t, ξ (s₀, t) = 0)
@@ -160,11 +174,12 @@ private theorem setIntegral_le_of_norm_sub_le (hg : ∀ v w, ω v (J w) = ⟪v, 
   exact le_add_of_nonneg_left (setIntegral_nonneg (measurableSet_Icc.prod measurableSet_Icc)
     fun _ _ ↦ by positivity)
 
-/-- **The `L²` gap on the nonzero Fourier modes.** Let the inner product of `V` be the metric
-`ω(·, J ·)`, and let `ξ` be a `C²` map of period one in `t`, vanishing on the slices `s = s₀` and
-`s = s₁`, whose slices `t ↦ ξ(s, t)` all have mean zero. If `f` is square integrable on
-`[s₀, s₁] × [0, 1]` and differs from `∂s ξ + J ∂t ξ` by at most `a ‖ξ‖` there, with
-`0 ≤ a ≤ 2π`, then `(2π - a)² ∫ ‖ξ‖² ≤ ∫ ‖f‖²`. -/
+/-- *The $`L^2` gap on the nonzero Fourier modes.* Let the inner product of {lean}`V` be the metric
+$`\omega(\cdot, J \cdot)`, and let {lean}`ξ` be a $`C^2` map of period one in $`t`, vanishing on the
+slices $`s = s_0` and $`s = s_1`, whose slices $`t \mapsto \xi(s, t)` all have mean zero. If
+{lean}`f` is square integrable on $`[s_0, s_1] \times [0, 1]` and differs from
+$`\partial s \xi + J \partial t \xi` by at most $`a \|\xi\|` there, with $`0 \le a \le 2\pi`, then
+$`(2\pi - a)^2 \int \|\xi\|^2 \le \int \|f\|^2`. -/
 theorem mul_setIntegral_norm_sq_le_of_norm_sub_le (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) {a : ℝ}
     (ha0 : 0 ≤ a) (ha : a ≤ 2 * π) (hξ : ContDiff ℝ 2 ξ) (hper : ∀ s t, ξ (s, t + 1) = ξ (s, t))
     (hmean : ∀ s, ∫ t in (0 : ℝ)..1, ξ (s, t) = 0) (hs : s₀ ≤ s₁) (h₀ : ∀ t, ξ (s₀, t) = 0)
@@ -185,9 +200,10 @@ theorem mul_setIntegral_norm_sq_le_of_norm_sub_le (hg : ∀ v w, ω v (J w) = �
     field_simp
   nlinarith
 
-/-- **The `W^{1,2}` gap on the nonzero Fourier modes.** Under the hypotheses of
-`TauCeti.SymplecticForm.mul_setIntegral_norm_sq_le_of_norm_sub_le`, the derivatives of `ξ` are
-controlled as well: `(2π - a)² ∫ (‖∂s ξ‖² + ‖∂t ξ‖²) ≤ (2π)² ∫ ‖f‖²`. -/
+/-- *The $`W^{1,2}` gap on the nonzero Fourier modes.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.mul_setIntegral_norm_sq_le_of_norm_sub_le`, the derivatives of
+{lean}`ξ` are controlled as well:
+$`(2\pi - a)^2 \int (\|\partial s \xi\|^2 + \|\partial t \xi\|^2) \le (2\pi)^2 \int \|f\|^2`. -/
 theorem mul_setIntegral_norm_fderiv_sq_add_le_of_norm_sub_le (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     {a : ℝ} (ha0 : 0 ≤ a) (ha : a ≤ 2 * π) (hξ : ContDiff ℝ 2 ξ)
     (hper : ∀ s t, ξ (s, t + 1) = ξ (s, t)) (hmean : ∀ s, ∫ t in (0 : ℝ)..1, ξ (s, t) = 0)
@@ -220,8 +236,8 @@ section TimeIndependent
 
 variable {H : ℝ → V → ℝ} {γ : ℝ → V}
 
-/-- Along a continuous curve `γ`, the linearized operator of jointly `C²` Hamiltonians `H_s`
-depending on `s` maps `C¹` maps to continuous maps. -/
+/-- Along a continuous curve {lean}`γ`, the linearized operator of jointly $`C^2` Hamiltonians
+$`H_s` depending on $`s` maps $`C^1` maps to continuous maps. -/
 private theorem continuous_floerLinearization_comp_fst (hH : ContDiff ℝ 2 (Function.uncurry H))
     (hγ : Continuous γ) (hξ : ContDiff ℝ 1 ξ) :
     Continuous (ω.floerLinearization (fun _ _ ↦ J.toLinearMap.toContinuousLinearMap)
@@ -236,16 +252,18 @@ private theorem continuous_floerLinearization_comp_fst (hH : ContDiff ℝ 2 (Fun
   convert h using 1
   exact funext fun z ↦ floerLinearization_const_eq ω J (fun z ↦ H z.1) _ ξ z
 
-/-- Along a continuous curve `γ`, the Morse operator `ζ ↦ ζ' - J dX_{H_s}(γ) ζ` of jointly `C²`
-Hamiltonians `H_s` maps `C¹` curves to continuous curves. -/
+/-- Along a continuous curve {lean}`γ`, the Morse operator
+$`\zeta \mapsto \zeta' - J \, dX_{H_s}(\gamma) \zeta` of jointly $`C^2` Hamiltonians $`H_s` maps
+$`C^1` curves to continuous curves. -/
 private theorem continuous_deriv_sub_fderiv_hamiltonianVectorField
     (hH : ContDiff ℝ 2 (Function.uncurry H)) (hγ : Continuous γ) {ζ : ℝ → V} (hζ : ContDiff ℝ 1 ζ) :
     Continuous fun s ↦ deriv ζ s - J (fderiv ℝ (ω.hamiltonianVectorField (H s)) (γ s) (ζ s)) :=
   (hζ.continuous_deriv le_rfl).sub (J.toLinearMap.toContinuousLinearMap.continuous.comp
     ((ω.continuous_fderiv_hamiltonianVectorField_comp hH hγ).clm_apply hζ.continuous))
 
-/-- The linearized operator along `(s, t) ↦ γ(s)` differs from `∂s ξ + J ∂t ξ` by
-`J dX_{H_s}(γ(s)) ξ`, of norm at most `a ‖ξ‖` where `‖dX_{H_s}(γ(s))‖ ≤ a`. -/
+/-- The linearized operator along $`(s, t) \mapsto \gamma(s)` differs from
+$`\partial s \xi + J \partial t \xi` by $`J \, dX_{H_s}(\gamma(s)) \xi`, of norm at most
+$`a \|\xi\|` where $`\|dX_{H_s}(\gamma(s))\| \le a`. -/
 private theorem norm_sub_floerLinearization_le (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) {a : ℝ}
     (haγ : ∀ s ∈ Icc s₀ s₁, ‖fderiv ℝ (ω.hamiltonianVectorField (H s)) (γ s)‖ ≤ a) :
     ∀ z ∈ Icc s₀ s₁ ×ˢ Icc 0 1, ‖fderiv ℝ ξ z (1, 0) + J (fderiv ℝ ξ z (0, 1)) -
@@ -257,13 +275,14 @@ private theorem norm_sub_floerLinearization_le (hg : ∀ v w, ω v (J w) = ⟪v,
   exact ((fderiv ℝ (ω.hamiltonianVectorField (H z.1)) (γ z.1)).le_opNorm _).trans
     (mul_le_mul_of_nonneg_right (haγ z.1 hz.1) (norm_nonneg _))
 
-/-- **The gap on the nonzero modes along a time-independent cylinder.** Let the inner product of
-`V` be the metric `ω(·, J ·)`, let `H_s` be jointly `C²` Hamiltonians depending on `s` and `γ` a
-continuous curve with `‖dX_{H_s}(γ(s))‖ ≤ a ≤ 2π` for `s ∈ [s₀, s₁]`. If `ξ` is a `C²` map of
-period one in `t`, vanishing on the slices `s = s₀` and `s = s₁`, whose slices all have mean zero,
-then the linearized Floer operator `D ξ = ∂s ξ + J (∂t ξ - dX_{H_s}(γ(s)) ξ)` along
-`(s, t) ↦ γ(s)` satisfies
-`(2π - a)² ∫ ‖ξ‖² ≤ ∫ ‖D ξ‖²` over `[s₀, s₁] × [0, 1]`. -/
+/-- *The gap on the nonzero modes along a time-independent cylinder.* Let the inner product of
+{lean}`V` be the metric $`\omega(\cdot, J \cdot)`, let $`H_s` be jointly $`C^2` Hamiltonians
+depending on $`s` and {lean}`γ` a continuous curve with $`\|dX_{H_s}(\gamma(s))\| \le a \le 2\pi`
+for $`s \in [s_0, s_1]`. If {lean}`ξ` is a $`C^2` map of period one in $`t`, vanishing on the slices
+$`s = s_0` and $`s = s_1`, whose slices all have mean zero, then the linearized Floer operator
+$`D \xi = \partial s \xi + J (\partial t \xi - dX_{H_s}(\gamma(s)) \xi)` along
+$`(s, t) \mapsto \gamma(s)` satisfies $`(2\pi - a)^2 \int \|\xi\|^2 \le \int \|D \xi\|^2` over
+$`[s_0, s_1] \times [0, 1]`. -/
 theorem mul_setIntegral_norm_sq_le_setIntegral_norm_floerLinearization_sq
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hH : ContDiff ℝ 2 (Function.uncurry H)) (hγ : Continuous γ)
     {a : ℝ}
@@ -282,11 +301,11 @@ theorem mul_setIntegral_norm_sq_le_setIntegral_norm_floerLinearization_sq
       |>.integrableOn_Icc_prod_Icc)
     (norm_sub_floerLinearization_le hg haγ)
 
-/-- **The `W^{1,2}` gap on the nonzero modes along a time-independent cylinder.** Under the
+/-- *The $`W^{1,2}` gap on the nonzero modes along a time-independent cylinder.* Under the
 hypotheses of
-`TauCeti.SymplecticForm.mul_setIntegral_norm_sq_le_setIntegral_norm_floerLinearization_sq`, the
-derivatives of `ξ` are controlled as well:
-`(2π - a)² ∫ (‖∂s ξ‖² + ‖∂t ξ‖²) ≤ (2π)² ∫ ‖D ξ‖²`. -/
+{name}`TauCeti.SymplecticForm.mul_setIntegral_norm_sq_le_setIntegral_norm_floerLinearization_sq`,
+the derivatives of {lean}`ξ` are controlled as well:
+$`(2\pi - a)^2 \int (\|\partial s \xi\|^2 + \|\partial t \xi\|^2) \le (2\pi)^2 \int \|D \xi\|^2`. -/
 theorem mul_setIntegral_norm_fderiv_sq_add_le_setIntegral_norm_floerLinearization_sq
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hH : ContDiff ℝ 2 (Function.uncurry H)) (hγ : Continuous γ)
     {a : ℝ}
@@ -306,12 +325,14 @@ theorem mul_setIntegral_norm_fderiv_sq_add_le_setIntegral_norm_floerLinearizatio
       |>.integrableOn_Icc_prod_Icc)
     (norm_sub_floerLinearization_le hg haγ)
 
-/-- **Splitting off the zero mode.** Let `H_s` be jointly `C²` Hamiltonians depending on `s` and
-`γ` a continuous curve, and let `ξ` be a `C¹` map of period one in `t`, with slice average
-`ξbar(s) = ∫₀¹ ξ(s, t) dt`. Over `[s₀, s₁] × [0, 1]` the squared `L²` norm of the linearized Floer
-operator `D ξ = ∂s ξ + J (∂t ξ - dX_{H_s}(γ(s)) ξ)` along `(s, t) ↦ γ(s)` is the sum of the
-squared norm of the Morse operator `ξbar' - J dX_{H_s}(γ) ξbar` on the zero mode and that of `D` on
-the mean-zero part `ξ - ξbar`. -/
+/-- *Splitting off the zero mode.* Let $`H_s` be jointly $`C^2` Hamiltonians depending on $`s` and
+{lean}`γ` a continuous curve, and let {lean}`ξ` be a $`C^1` map of period one in $`t`, with slice
+average $`\bar{\xi}(s) = \int_0^1 \xi(s, t) \, dt`. Over $`[s_0, s_1] \times [0, 1]` the squared
+$`L^2` norm of the linearized Floer operator
+$`D \xi = \partial s \xi + J (\partial t \xi - dX_{H_s}(\gamma(s)) \xi)` along
+$`(s, t) \mapsto \gamma(s)` is the sum of the squared norm of the Morse operator
+$`\bar{\xi}' - J \, dX_{H_s}(\gamma) \bar{\xi}` on the zero mode and that of $`D` on the mean-zero
+part $`\xi - \bar{\xi}`. -/
 theorem setIntegral_norm_floerLinearization_sq_eq (hH : ContDiff ℝ 2 (Function.uncurry H))
     (hγ : Continuous γ) (hξ : ContDiff ℝ 1 ξ) (hper : ∀ s t, ξ (s, t + 1) = ξ (s, t)) :
     ∫ z in Icc s₀ s₁ ×ˢ Icc 0 1, ‖ω.floerLinearization
@@ -349,13 +370,16 @@ theorem setIntegral_norm_floerLinearization_sq_eq (hH : ContDiff ℝ 2 (Function
   simp_rw [hsplit]
   simpa only [sub_zero, one_mul] using setIntegral_norm_add_sq_eq zero_le_one hm hw hw0
 
-/-- **The estimate of the linearized operator reduces to the Morse operator.** Let the inner
-product of `V` be the metric `ω(·, J ·)`, let `H_s` be jointly `C²` Hamiltonians depending on `s`
-and `γ` a continuous curve with `‖dX_{H_s}(γ(s))‖ ≤ a < 2π` for `s ∈ [s₀, s₁]`, and suppose that
-the Morse operator `M ζ = ζ' - J dX_{H_s}(γ) ζ` satisfies `∫ ‖ζ‖² ≤ K ∫ ‖M ζ‖²` over `[s₀, s₁]`
-for every `C²` curve `ζ` vanishing at `s₀` and `s₁`. Then every `C²` map `ξ` of period one in `t`
-vanishing on the slices `s = s₀` and `s = s₁` satisfies `∫ ‖ξ‖² ≤ max K (2π - a)⁻² ∫ ‖D ξ‖²` over
-`[s₀, s₁] × [0, 1]`, for the linearized Floer operator `D` along `(s, t) ↦ γ(s)`. -/
+/-- *The estimate of the linearized operator reduces to the Morse operator.* Let the inner product
+of {lean}`V` be the metric $`\omega(\cdot, J \cdot)`, let $`H_s` be jointly $`C^2` Hamiltonians
+depending on $`s` and {lean}`γ` a continuous curve with $`\|dX_{H_s}(\gamma(s))\| \le a < 2\pi` for
+$`s \in [s_0, s_1]`, and suppose that the Morse operator
+$`M \zeta = \zeta' - J \, dX_{H_s}(\gamma) \zeta` satisfies
+$`\int \|\zeta\|^2 \le K \int \|M \zeta\|^2` over $`[s_0, s_1]` for every $`C^2` curve $`\zeta`
+vanishing at {lean}`s₀` and {lean}`s₁`. Then every $`C^2` map {lean}`ξ` of period one in $`t`
+vanishing on the slices $`s = s_0` and $`s = s_1` satisfies
+$`\int \|\xi\|^2 \le \max(K, (2\pi - a)^{-2}) \int \|D \xi\|^2` over $`[s_0, s_1] \times [0, 1]`,
+for the linearized Floer operator $`D` along $`(s, t) \mapsto \gamma(s)`. -/
 theorem setIntegral_norm_sq_le_max_mul_setIntegral_norm_floerLinearization_sq
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hH : ContDiff ℝ 2 (Function.uncurry H)) (hγ : Continuous γ)
     {a K : ℝ}
@@ -414,13 +438,14 @@ theorem setIntegral_norm_sq_le_max_mul_setIntegral_norm_floerLinearization_sq
   exact add_le_add (hmorse.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hA))
     (hX.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hB))
 
-/-- **The estimate of the Morse operator from that of the linearized operator.** Conversely to
-`TauCeti.SymplecticForm.setIntegral_norm_sq_le_max_mul_setIntegral_norm_floerLinearization_sq`,
-if the linearized Floer operator `D` along `(s, t) ↦ γ(s)` satisfies `∫ ‖ξ‖² ≤ C ∫ ‖D ξ‖²` over
-`[s₀, s₁] × [0, 1]` for every `C²` map `ξ` of period one in `t` vanishing on the slices `s = s₀`
-and `s = s₁`, then the Morse operator `M ζ = ζ' - J dX_{H_s}(γ) ζ` satisfies
-`∫ ‖ζ‖² ≤ C ∫ ‖M ζ‖²` over `[s₀, s₁]` for every `C²` curve `ζ` vanishing at `s₀` and `s₁`: on maps
-that do not depend on `t`, `D` is `M`. -/
+/-- *The estimate of the Morse operator from that of the linearized operator.* Conversely to
+{name}`TauCeti.SymplecticForm.setIntegral_norm_sq_le_max_mul_setIntegral_norm_floerLinearization_sq`,
+if the linearized Floer operator $`D` along $`(s, t) \mapsto \gamma(s)` satisfies
+$`\int \|\xi\|^2 \le C \int \|D \xi\|^2` over $`[s_0, s_1] \times [0, 1]` for every $`C^2` map
+$`\xi` of period one in $`t` vanishing on the slices $`s = s_0` and $`s = s_1`, then the Morse
+operator $`M \zeta = \zeta' - J \, dX_{H_s}(\gamma) \zeta` satisfies
+$`\int \|\zeta\|^2 \le C \int \|M \zeta\|^2` over $`[s_0, s_1]` for every $`C^2` curve {lean}`ζ`
+vanishing at {lean}`s₀` and {lean}`s₁`: on maps that do not depend on $`t`, $`D` is $`M`. -/
 theorem setIntegral_norm_sq_le_mul_setIntegral_norm_deriv_sub_sq {C : ℝ}
     (hD : ∀ ξ : ℝ × ℝ → V, ContDiff ℝ 2 ξ → (∀ s t, ξ (s, t + 1) = ξ (s, t)) →
       (∀ t, ξ (s₀, t) = 0) → (∀ t, ξ (s₁, t) = 0) →

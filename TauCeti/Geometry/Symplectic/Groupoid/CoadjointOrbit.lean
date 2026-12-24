@@ -9,81 +9,91 @@ public import TauCeti.CategoryTheory.Groupoid.ActionCategory.Map
 public import TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Orbit
 public import TauCeti.Geometry.Manifold.Groupoid.Functor
 public import TauCeti.Geometry.Symplectic.Groupoid.Hamiltonian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The restriction of the cotangent groupoid to a coadjoint orbit
 
-Let `G` be a real Lie group with Lie algebra `𝔤`, and let `T*G ⇉ 𝔤*` be its cotangent groupoid,
-the action groupoid `G ⋉ 𝔤*` of the coadjoint action
-(`TauCeti.CotangentGroupoid.arrowDiffeomorph`). Fix `ν ∈ 𝔤*` and let `O = G ⧸ G_ν` be its
-coadjoint orbit, with its homogeneous smooth structure, on which `G` acts by left multiplication.
-Its points are cosets, not covectors, and the orbit map `ι_O([g]) = Ad*_g ν` need not be an
-embedding. This file identifies the action groupoid `G ⋉ O` with the restriction `(T*G)|_O` of the
-cotangent groupoid to the orbit, in intrinsic coordinates: `(T*G)|_O = G × O`, with source
-`s(g, o) = o` and target `t(g, o) = g · o`.
+Let $`G` be a real Lie group with Lie algebra $`\mathfrak{g}`, and let
+$`T^*G \rightrightarrows \mathfrak{g}^*` be its cotangent groupoid, the action groupoid
+$`G \ltimes \mathfrak{g}^*` of the coadjoint action
+({name}`TauCeti.CotangentGroupoid.arrowDiffeomorph`). Fix $`\nu \in \mathfrak{g}^*` and let
+$`O = G / G_{\nu}` be its coadjoint orbit, with its homogeneous smooth structure, on which $`G` acts
+by left multiplication. Its points are cosets, not covectors, and the orbit map
+$`\iota_O([g]) = \operatorname{Ad}^*_g \nu` need not be an embedding. This file identifies the
+action groupoid $`G \ltimes O` with the restriction $`(T\cdot G)|_O` of the cotangent groupoid to
+the orbit, in intrinsic coordinates: $`(T\cdot G)|_O = G \times O`, with source $`s(g, o) = o` and
+target $`t(g, o) = g \cdot o`.
 
 The orbit map is an injective equivariant map into the coadjoint module
-(`TauCeti.CotangentGroupoid.orbitHom`, `TauCeti.CotangentGroupoid.orbitHom_injective`), and it is
-smooth (`TauCeti.CotangentGroupoid.contMDiff_orbitHom`): composed with the projection
-`G → O`, it is the smooth map `g ↦ Ad*_g ν`, and the projection is a submersion. It induces the
-functor `ι_O : G ⋉ O ⥤ T*G` (`TauCeti.CotangentGroupoid.orbitFunctor`), which keeps the label of
-every arrow and moves its source by `ι_O`.
+({forward}`TauCeti.CotangentGroupoid.orbitHom`,
+{forward}`TauCeti.CotangentGroupoid.orbitHom_injective`), and it is smooth
+({forward}`TauCeti.CotangentGroupoid.contMDiff_orbitHom`): composed with the projection $`G \to O`,
+it is the smooth map $`g \mapsto \operatorname{Ad}^*_g \nu`, and the projection is a submersion. It
+induces the functor $`\iota_O : G \ltimes O \to T^*G`
+({forward}`TauCeti.CotangentGroupoid.orbitFunctor`), which keeps the label of every arrow and moves
+its source by $`\iota_O`.
 
-* The functor is fully faithful (`TauCeti.CotangentGroupoid.instFullOrbitFunctor`,
-  `TauCeti.CotangentGroupoid.instFaithfulOrbitFunctor`) and injective on objects
-  (`TauCeti.CotangentGroupoid.orbitFunctor_obj_injective`), so it identifies `G ⋉ O` with the
-  full subgroupoid of `T*G` on the covectors of the orbit of `ν`
-  (`TauCeti.CotangentGroupoid.range_orbitFunctor_obj`). Its arrows are exactly the arrows of
-  `T*G` whose source lies in the orbit (`TauCeti.CotangentGroupoid.range_mapTotal_orbitFunctor`);
-  the target `Ad*_g a` of such an arrow is then in the orbit too. This is the invariant
-  restriction `s⁻¹(O) ∩ t⁻¹(O)`.
+* The functor is fully faithful ({forward}`TauCeti.CotangentGroupoid.instFullOrbitFunctor`,
+  {forward}`TauCeti.CotangentGroupoid.instFaithfulOrbitFunctor`) and injective on objects
+  ({forward}`TauCeti.CotangentGroupoid.orbitFunctor_obj_injective`), so it identifies $`G \ltimes O`
+  with the full subgroupoid of $`T\cdot G` on the covectors of the orbit of $`\nu`
+  ({forward}`TauCeti.CotangentGroupoid.range_orbitFunctor_obj`). Its arrows are exactly the arrows
+  of $`T\cdot G` whose source lies in the orbit
+  ({forward}`TauCeti.CotangentGroupoid.range_mapTotal_orbitFunctor`); the target
+  $`\operatorname{Ad}^*_g a` of such an arrow is then in the orbit too. This is the invariant
+  restriction $`s^{-1}(O) \cap t^{-1}(O)`.
 * The functor is smooth, on objects and on arrows, for the product atlases of label and source
-  (`TauCeti.CotangentGroupoid.isContMDiff_orbitFunctor`), and its arrow map is injective
-  (`TauCeti.CotangentGroupoid.mapTotal_orbitFunctor_injective`).
-* The isotropy group of `G ⋉ O` at `o` is the stabilizer `G_o` of `o`
-  (`CategoryTheory.ActionCategory.isotropyMulEquivStabilizer`). Since `ι_O` is injective and
-  equivariant, `G_o` is the coadjoint stabilizer of the covector `ι_O(o)`
-  (`TauCeti.MulAction.stabilizer_eq_of_injective`), the isotropy group of `T*G` there; at the coset
-  of `g` it is the stabilizer of `Ad*_g ν`, the conjugate `g G_ν g⁻¹`.
-* The orbits of `T*G` itself are the coadjoint orbits: there is an arrow from `c` to `c'` exactly
-  when `c' = Ad*_g c` for some `g` (`TauCeti.CotangentGroupoid.nonempty_hom_objOf_iff`), since `g`
-  acts on the object `c` as `Ad*_g` (`TauCeti.CotangentGroupoid.smul_back_objOf`). The stabilizer
-  of the object `c`, the isotropy group of `T*G` at `c`, is the coadjoint stabilizer `G_c`
-  (`TauCeti.CotangentGroupoid.stabilizer_back_objOf`).
-* `G` acts transitively on `O`, so `G ⋉ O` is connected (Mathlib's instance
-  `CategoryTheory.ActionCategory.instIsConnectedOfIsPretransitiveOfNonempty`): the coadjoint orbit
-  is a single orbit of its action groupoid.
+  ({forward}`TauCeti.CotangentGroupoid.isContMDiff_orbitFunctor`), and its arrow map is injective
+  ({forward}`TauCeti.CotangentGroupoid.mapTotal_orbitFunctor_injective`).
+* The isotropy group of $`G \ltimes O` at $`o` is the stabilizer $`G_o` of $`o`
+  ({name}`CategoryTheory.ActionCategory.isotropyMulEquivStabilizer`). Since $`\iota_O` is injective
+  and equivariant, $`G_o` is the coadjoint stabilizer of the covector $`\iota_O(o)`
+  ({name (scope := "TauCeti.GroupTheory.GroupAction.Hom")}`TauCeti.MulAction.stabilizer_eq_of_injective`),
+  the isotropy group of $`T\cdot G` there; at the coset of $`g` it is the stabilizer of
+  $`\operatorname{Ad}^*_g \nu`, the conjugate $`g G_{\nu} g^{-1}`.
+* The orbits of $`T\cdot G` itself are the coadjoint orbits: there is an arrow from $`c` to $`c'`
+  exactly when $`c' = \operatorname{Ad}^*_g c` for some $`g`
+  ({forward}`TauCeti.CotangentGroupoid.nonempty_hom_objOf_iff`), since $`g` acts on the object $`c`
+  as $`\operatorname{Ad}^*_g` ({forward}`TauCeti.CotangentGroupoid.smul_back_objOf`). The stabilizer
+  of the object $`c`, the isotropy group of $`T\cdot G` at $`c`, is the coadjoint stabilizer $`G_c`
+  ({forward}`TauCeti.CotangentGroupoid.stabilizer_back_objOf`).
+* $`G` acts transitively on $`O`, so $`G \ltimes O` is connected (Mathlib's instance
+  {name}`CategoryTheory.ActionCategory.instIsConnectedOfIsPretransitiveOfNonempty`): the coadjoint
+  orbit is a single orbit of its action groupoid.
 
-No embedding of `O` in `𝔤*` and no symplectic structure on the restricted groupoid is used. The
-orbit model `W_O`, its identification with `G ×_{G_ν} μ⁻¹(ν)` and the comparison of reduced forms
-belong to the reduction theory that consumes this description.
+No embedding of $`O` in $`\mathfrak{g}^*` and no symplectic structure on the restricted groupoid is
+used. The orbit model $`W_O`, its identification with $`G \times_{G_{\nu}} \mu^{-1}(\nu)` and the
+comparison of reduced forms belong to the reduction theory that consumes this description.
 
 ## Main definitions
 
-* `TauCeti.CotangentGroupoid.orbitHom`: the orbit map `[g] ↦ Ad*_g ν` as an equivariant map to
-  the coadjoint module.
-* `TauCeti.CotangentGroupoid.orbitFunctor`: the induced functor `G ⋉ O ⥤ T*G`.
+* {forward}`TauCeti.CotangentGroupoid.orbitHom`: the orbit map
+  $`[g] \mapsto \operatorname{Ad}^*_g \nu` as an equivariant map to the coadjoint module.
+* {forward}`TauCeti.CotangentGroupoid.orbitFunctor`: the induced functor $`G \ltimes O \to T^*G`.
 
 ## Main results
 
-* `TauCeti.CotangentGroupoid.instFullOrbitFunctor`,
-  `TauCeti.CotangentGroupoid.instFaithfulOrbitFunctor`,
-  `TauCeti.CotangentGroupoid.orbitFunctor_obj_injective`: the functor is fully faithful and
+* {forward}`TauCeti.CotangentGroupoid.instFullOrbitFunctor`,
+  {forward}`TauCeti.CotangentGroupoid.instFaithfulOrbitFunctor`,
+  {forward}`TauCeti.CotangentGroupoid.orbitFunctor_obj_injective`: the functor is fully faithful and
   injective on objects.
-* `TauCeti.CotangentGroupoid.range_orbitFunctor_obj`,
-  `TauCeti.CotangentGroupoid.range_mapTotal_orbitFunctor`: its objects are the covectors of the
-  orbit, and its arrows the arrows with source in the orbit.
-* `TauCeti.CotangentGroupoid.isContMDiff_orbitFunctor`: it is a smooth functor.
-* `TauCeti.CotangentGroupoid.nonempty_hom_objOf_iff`,
-  `TauCeti.CotangentGroupoid.stabilizer_back_objOf`: the orbits of the cotangent groupoid are the
-  coadjoint orbits, and its isotropy groups are the coadjoint stabilizers.
+* {forward}`TauCeti.CotangentGroupoid.range_orbitFunctor_obj`,
+  {forward}`TauCeti.CotangentGroupoid.range_mapTotal_orbitFunctor`: its objects are the covectors of
+  the orbit, and its arrows the arrows with source in the orbit.
+* {forward}`TauCeti.CotangentGroupoid.isContMDiff_orbitFunctor`: it is a smooth functor.
+* {forward}`TauCeti.CotangentGroupoid.nonempty_hom_objOf_iff`,
+  {forward}`TauCeti.CotangentGroupoid.stabilizer_back_objOf`: the orbits of the cotangent groupoid
+  are the coadjoint orbits, and its isotropy groups are the coadjoint stabilizers.
 
 ## References
 
-* M. Crainic, R. L. Fernandes and I. Mărcut, *Lectures on Poisson Geometry*, Graduate Studies in
+* M. Crainic, R. L. Fernandes and I. Mărcut, _Lectures on Poisson Geometry_, Graduate Studies in
   Mathematics 217, American Mathematical Society, 2021, Example 14.40 (the cotangent groupoid and
   its restriction to a coadjoint orbit).
-* K. Mikami and A. Weinstein, *Moments and reduction for symplectic groupoids*, Publ. Res. Inst.
+* K. Mikami and A. Weinstein, _Moments and reduction for symplectic groupoids_, Publ. Res. Inst.
   Math. Sci. 24 (1988), 121–140.
 -/
 
@@ -105,13 +115,15 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 /-! ### The orbit map -/
 
-/-- The orbit map `[g] ↦ Ad*_g ν` of the coadjoint orbit `G ⧸ G_ν`, read in the coadjoint module
-on which the cotangent groupoid `T*G ⇉ 𝔤*` has its objects, as a `G`-equivariant map. -/
+/-- The orbit map $`[g] \mapsto \operatorname{Ad}^*_g \nu` of the coadjoint orbit $`G / G_{\nu}`,
+read in the coadjoint module on which the cotangent groupoid
+$`T^*G \rightrightarrows \mathfrak{g}^*` has its objects, as a {lean}`G`-equivariant map.
+-/
 def orbitHom : G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν →[G] CoadjointModule I G :=
   momentHom ((coadjointRepresentation ℝ I G).orbitMap ν)
     ((coadjointRepresentation ℝ I G).orbitMap_smul ν)
 
-/-- The orbit map sends the coset of `g` to the covector `Ad*_g ν`. -/
+/-- The orbit map sends the coset of {lean}`g` to the covector $`\operatorname{Ad}^*_g \nu`. -/
 @[simp]
 theorem orbitHom_mk (g : G) :
     orbitHom ν (g : G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν) =
@@ -119,14 +131,15 @@ theorem orbitHom_mk (g : G) :
         (LinearMap.toContinuousLinearMap (coadjointRepresentation ℝ I G g ν) : E →L[ℝ] ℝ) := by
   rw [orbitHom, momentHom_apply, Representation.orbitMap_mk]
 
-/-- The orbit map sends the base point, the coset of `1`, to `ν`. -/
+/-- The orbit map sends the base point, the coset of $`1`, to {lean}`ν`. -/
 theorem orbitHom_mk_one :
     orbitHom ν ((1 : G) : G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν) =
       (objOf I G ν).back := by
   rw [orbitHom_mk, map_one, one_apply_eq_self]
   exact ((ActionCategory.objEquiv G _).symm_apply_apply _).symm
 
-/-- The orbit map sends the coset of `g` to `g` acting on the image of the base point. -/
+/-- The orbit map sends the coset of {lean}`g` to {lean}`g` acting on the image of the base point.
+-/
 theorem orbitHom_mk_eq_smul (g : G) :
     orbitHom ν (g : G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν) =
       g • orbitHom ν ((1 : G) : G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν) := by
@@ -144,7 +157,7 @@ theorem orbitHom_injective : Function.Injective (orbitHom ν) := by
   rw [orbitHom, momentHom_apply, momentHom_apply] at hxy
   exact (coadjointRepresentation ℝ I G).orbitMap_injective ν (back_objOf_injective hxy)
 
-/-- The image of the orbit map is the orbit of `ν` in the coadjoint module. -/
+/-- The image of the orbit map is the orbit of {lean}`ν` in the coadjoint module. -/
 theorem range_orbitHom :
     Set.range (orbitHom ν) = orbit G ((objOf I G ν).back) := by
   rw [← orbitHom_mk_one]
@@ -156,8 +169,8 @@ theorem range_orbitHom :
   · rintro ⟨g, rfl⟩
     exact ⟨_, map_smul _ g _⟩
 
-/-- **The orbit map is smooth.** Composed with the projection `G → G ⧸ G_ν`, a submersion, it is
-the smooth map `g ↦ Ad*_g ν` into the coadjoint module. -/
+/-- *The orbit map is smooth.* Composed with the projection $`G \to G / G_{\nu}`, a submersion, it
+is the smooth map $`g \mapsto \operatorname{Ad}^*_g \nu` into the coadjoint module. -/
 theorem contMDiff_orbitHom [I.Boundaryless] :
     ContMDiff 𝓘(ℝ, Subgroup.QuotientModelSpace I ((coadjointRepresentation ℝ I G).stabilizer ν))
       𝓘(ℝ, CoadjointModule I G) ∞ (orbitHom ν) := by
@@ -168,25 +181,27 @@ theorem contMDiff_orbitHom [I.Boundaryless] :
 
 /-! ### Orbits and isotropy of the cotangent groupoid -/
 
-/-- **The coadjoint module carries the coadjoint action**: `g` sends the object `c` of the
-cotangent groupoid to the object `Ad*_g c`. -/
+/-- *The coadjoint module carries the coadjoint action*: {lean}`g` sends the object {lean}`c` of the
+cotangent groupoid to the object $`\operatorname{Ad}^*_g c`. -/
 theorem smul_back_objOf (g : G) (c : Module.Dual ℝ (GroupLieAlgebra I G)) :
     g • (objOf I G c).back = (objOf I G (coadjointRepresentation ℝ I G g c)).back := by
   rw [← orbitHom_mk_one, ← orbitHom_mk_eq_smul, orbitHom_mk]
   exact ((ActionCategory.objEquiv G _).symm_apply_apply _).symm
 
-/-- **The orbits of the cotangent groupoid are the coadjoint orbits**: there is an arrow of
-`T*G ⇉ 𝔤*` from `c` to `c'` exactly when `c' = Ad*_g c` for some `g ∈ G`. -/
+/-- *The orbits of the cotangent groupoid are the coadjoint orbits*: there is an arrow of
+$`T^*G \rightrightarrows \mathfrak{g}^*` from {lean}`c` to {lean}`c'` exactly when
+$`c' = \operatorname{Ad}^*_g c` for some $`g \in G`. -/
 theorem nonempty_hom_objOf_iff {c c' : Module.Dual ℝ (GroupLieAlgebra I G)} :
     Nonempty (objOf I G c ⟶ objOf I G c') ↔ ∃ g : G, coadjointRepresentation ℝ I G g c = c' :=
   ActionCategory.nonempty_hom_iff.trans <| exists_congr fun g ↦
     ⟨fun h ↦ back_objOf_injective ((smul_back_objOf g c).symm.trans h),
       fun h ↦ (smul_back_objOf g c).trans (congrArg (fun c ↦ (objOf I G c).back) h)⟩
 
-/-- **The isotropy of the cotangent groupoid is the coadjoint stabilizer**: the stabilizer of the
-object `c` in the coadjoint module, which is the isotropy group of `T*G ⇉ 𝔤*` at `c`
-(`TauCeti.ActionGroupoid.isotropyContinuousMulEquivStabilizer`), is the coadjoint stabilizer
-`G_c`. -/
+/-- *The isotropy of the cotangent groupoid is the coadjoint stabilizer*: the stabilizer of the
+object {lean}`c` in the coadjoint module, which is the isotropy group of
+$`T^*G \rightrightarrows \mathfrak{g}^*` at {lean}`c`
+({name (scope := "TauCeti.Topology.CategoryTheory.ActionGroupoid.Isotropy")}`TauCeti.ActionGroupoid.isotropyContinuousMulEquivStabilizer`),
+is the coadjoint stabilizer $`G_c`. -/
 theorem stabilizer_back_objOf (c : Module.Dual ℝ (GroupLieAlgebra I G)) :
     stabilizer G (objOf I G c).back = (coadjointRepresentation ℝ I G).stabilizer c := by
   ext g
@@ -195,9 +210,9 @@ theorem stabilizer_back_objOf (c : Module.Dual ℝ (GroupLieAlgebra I G)) :
 
 /-! ### The orbit functor -/
 
-/-- The functor `G ⋉ O ⥤ T*G` from the action groupoid of the coadjoint orbit `O = G ⧸ G_ν` to the
-cotangent groupoid, induced by the orbit map: it sends the coset of `g` to the covector
-`Ad*_g ν` and keeps the label of every arrow. -/
+/-- The functor $`G \ltimes O \to T^*G` from the action groupoid of the coadjoint orbit
+$`O = G / G_{\nu}` to the cotangent groupoid, induced by the orbit map: it sends the coset of $`g`
+to the covector $`\operatorname{Ad}^*_g \nu` and keeps the label of every arrow. -/
 def orbitFunctor :
     ActionCategory G (G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν) ⥤
       ActionCategory G (CoadjointModule I G) :=
@@ -226,8 +241,8 @@ theorem orbitFunctor_map_hom
 instance instFaithfulOrbitFunctor : (orbitFunctor ν).Faithful :=
   ActionCategory.faithful_map _ _ injective_id
 
-/-- The orbit functor is full: an arrow of `T*G` between two covectors of the orbit comes from an
-arrow of `G ⋉ O`, because the orbit map is injective. -/
+/-- The orbit functor is full: an arrow of $`T\cdot G` between two covectors of the orbit comes from
+an arrow of $`G \ltimes O`, because the orbit map is injective. -/
 instance instFullOrbitFunctor : (orbitFunctor ν).Full :=
   ActionCategory.full_map_of_injective _ (orbitHom_injective ν)
 
@@ -235,15 +250,16 @@ instance instFullOrbitFunctor : (orbitFunctor ν).Full :=
 theorem orbitFunctor_obj_injective : Function.Injective (orbitFunctor ν).obj :=
   ActionCategory.map_obj_injective _ _ (orbitHom_injective ν)
 
-/-- **The objects of the restriction.** The objects of `T*G` in the image of the orbit functor are
-the covectors of the orbit of `ν`. -/
+/-- *The objects of the restriction.* The objects of $`T\cdot G` in the image of the orbit functor
+are the covectors of the orbit of {lean}`ν`. -/
 theorem range_orbitFunctor_obj :
     Set.range (orbitFunctor ν).obj = {c | c.back ∈ orbit G ((objOf I G ν).back)} := by
   rw [orbitFunctor_eq_map, ActionCategory.range_map_obj, range_orbitHom]
 
-/-- **The arrows of the restriction.** The arrows of `T*G` in the image of the orbit functor are
-exactly the arrows whose source lies in the orbit of `ν`; their target `Ad*_g a` then lies in
-the orbit as well. In label-source coordinates this is `(T*G)|_O = G × O`. -/
+/-- *The arrows of the restriction.* The arrows of $`T\cdot G` in the image of the orbit functor are
+exactly the arrows whose source lies in the orbit of {lean}`ν`; their target
+$`\operatorname{Ad}^*_g a` then lies in the orbit as well. In label-source coordinates this is
+$`(T\cdot G)|_O = G \times O`. -/
 theorem range_mapTotal_orbitFunctor :
     Set.range (orbitFunctor ν).toPrefunctor.mapTotal =
       {f | f.left.back ∈ orbit G ((objOf I G ν).back)} := by
@@ -256,7 +272,7 @@ theorem mapTotal_orbitFunctor_injective :
     Function.Injective (orbitFunctor ν).toPrefunctor.mapTotal :=
   ActionCategory.mapTotal_map_injective _ _ injective_id (orbitHom_injective ν)
 
-/-- **The orbit functor is smooth**, on objects and on arrows with the product atlases of label
+/-- *The orbit functor is smooth*, on objects and on arrows with the product atlases of label
 and source. -/
 theorem isContMDiff_orbitFunctor [I.Boundaryless] :
     (orbitFunctor ν).IsContMDiff

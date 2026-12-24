@@ -8,83 +8,88 @@ module
 public import TauCeti.Analysis.Fredholm.LevelSet.Manifold
 public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Regularity
 public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero set of the Floer section near a regular Floer cylinder
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space and `w` a Floer cylinder for Floer
-data `(J, K_s, K_t)`: `F(w) = ∂s w - X_{K_s}(w) + J(w) (∂t w - X_{K_t}(w)) = 0`. The Floer cylinders
-near `w` are sought as `u = w + ξ` with an increment `x = (ξ, ξ_s, ξ_t)` in `W^{1,p}(ℝ × S¹, V)`,
-`2 < p < ∞`, and they are the zeros of the Floer section
-`TauCeti.SymplecticForm.floerSection` around `w`, the map to which the implicit function theorem
-applies. This file describes that zero set.
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space and $`w` a Floer cylinder for
+Floer data $`(J, K_s, K_t)`:
+$`F(w) = \partial s w - X_{K_s}(w) + J(w) (\partial t w - X_{K_t}(w)) = 0`. The Floer cylinders near
+$`w` are sought as $`u = w + \xi` with an increment $`x = (\xi, \xi_s, \xi_t)` in
+$`W^{1,p}(\mathbb{R} \times S^1, V)`, $`2 < p < \infty`, and they are the zeros of the Floer section
+{name}`TauCeti.SymplecticForm.floerSection` around $`w`, the map to which the implicit function
+theorem applies. This file describes that zero set.
 
-**Zeros are Floer cylinders.** Since `F(w) = 0`, the Floer section vanishes at `x` exactly when
-`u = w + ξ` solves the Floer equation weakly,
+*Zeros are Floer cylinders.* Since $`F(w) = 0`, the Floer section vanishes at $`x` exactly when
+$`u = w + \xi` solves the Floer equation weakly,
 
-`∂s w + ξ_s - X_{K_s}(u) + J(u) (∂t w + ξ_t - X_{K_t}(u)) = 0`
+$`\partial s w + \xi_s - X_{K_s}(u) + J(u) (\partial t w + \xi_t - X_{K_t}(u)) = 0`
 
-almost everywhere, with the weak derivatives `ξ_s`, `ξ_t` of `ξ` in place of its classical ones
-(`TauCeti.SymplecticForm.floerSection_eq_zero_iff`). This holds on any space of `Lᵖ` jets with
-continuous representatives. On the cylinder, elliptic regularity then makes every zero as regular
-as the data: for `w`, `J` of class `C^ℓ` and `K_s`, `K_t` of class `C^(ℓ+1)`, `ℓ ≥ 1`, the map
-`u = w + ξ` is of class `C^ℓ`
-(`TauCeti.SymplecticForm.contDiff_add_continuousValue_of_floerSection_eq_zero`).
+almost everywhere, with the weak derivatives $`\xi_s`, $`\xi_t` of $`\xi` in place of its classical
+ones ({forward}`TauCeti.SymplecticForm.floerSection_eq_zero_iff`). This holds on any space of $`L^p`
+jets with continuous representatives. On the cylinder, elliptic regularity then makes every zero as
+regular as the data: for $`w`, $`J` of class $`C^{\mathcal{l}}` and $`K_s`, $`K_t` of class
+$`C^{\mathcal{l}+1}`, $`\mathcal{l} \ge 1`, the map $`u = w + \xi` is of class $`C^{\mathcal{l}}`
+({forward}`TauCeti.SymplecticForm.contDiff_add_continuousValue_of_floerSection_eq_zero`).
 
-**The local model at a regular cylinder.** The derivative of the Floer section at `0` is the
-Sobolev realization `D_w : W^{1,p} → Lᵖ` of the linearized Floer operator along `w`
-(`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_zero`). If `D_w` is Fredholm and onto, of
-index `n`, the implicit function theorem
-(`TauCeti.levelSetChartModel`) gives a chart of a neighbourhood of `w` in the space of these
-solutions onto an open subset of `ℝⁿ`, sending `w` to `0`
-(`TauCeti.SymplecticForm.exists_openPartialHomeomorph_setOf_ae_floer`). So near a regular
-cylinder the weak solutions `w + ξ`, `ξ ∈ W^{1,p}`, are parametrized by `ℝⁿ`, `n` the index. If
-instead `D_w` is injective with closed range, in particular if it is onto of index zero with
-finite-dimensional kernel, `w` is isolated among these weak solutions
-(`TauCeti.SymplecticForm.not_accPt_setOf_floerSection_eq_zero_of_injective`,
-`TauCeti.SymplecticForm.not_accPt_setOf_floerSection_eq_zero_of_index_eq_zero`). For data
-invariant under translation in `s`, a nonstationary cylinder has the nonzero element `∂s w` in the
-kernel of `D_w`, so isolation concerns stationary cylinders and the rigid cylinders of
-`s`-dependent data, such as continuation cylinders.
+*The local model at a regular cylinder.* The derivative of the Floer section at $`0` is the Sobolev
+realization $`D_w : W^{1,p} \to L^p` of the linearized Floer operator along $`w`
+({name}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_zero`). If $`D_w` is Fredholm and
+onto, of index $`n`, the implicit function theorem ({name}`TauCeti.levelSetChartModel`) gives a
+chart of a neighbourhood of $`w` in the space of these solutions onto an open subset of
+$`\mathbb{R}^n`, sending $`w` to $`0`
+({forward}`TauCeti.SymplecticForm.exists_openPartialHomeomorph_setOf_ae_floer`). So near a regular
+cylinder the weak solutions $`w + \xi`, $`\xi \in W^{1,p}`, are parametrized by $`\mathbb{R}^n`,
+$`n` the index. If instead $`D_w` is injective with closed range, in particular if it is onto of
+index zero with finite-dimensional kernel, $`w` is isolated among these weak solutions
+({forward}`TauCeti.SymplecticForm.not_accPt_setOf_floerSection_eq_zero_of_injective`,
+{forward}`TauCeti.SymplecticForm.not_accPt_setOf_floerSection_eq_zero_of_index_eq_zero`). For data
+invariant under translation in $`s`, a nonstationary cylinder has the nonzero element
+$`\partial s w` in the kernel of $`D_w`, so isolation concerns stationary cylinders and the rigid
+cylinders of $`s`-dependent data, such as continuation cylinders.
 
-**Regular zero sets.** The Floer section is `C¹` (`TauCeti.SymplecticForm.contDiff_floerSection`),
-with derivative at `x` the linearization `TauCeti.quasilinearLinearization` of the Floer
-coefficients. On `W^{1,p}`, `2 < p < ∞`, this is `D_{w + ξ}` under the hypotheses of
-`TauCeti.SymplecticForm.quasilinearLinearization_eq_floerSobolevOperator`: there the classical
-`t`-derivative of `w + ξ` agrees almost everywhere with `∂t w + ξ_t` and is essentially bounded,
-and the Hamiltonian vector fields are differentiable along `w + ξ`. If this linearization is
-Fredholm and onto of index `n` at every zero, the zero set is a `C¹` manifold of dimension `n`
-(`TauCeti.SymplecticForm.isManifold_setOf_floerSection_eq_zero`), by
-`TauCeti.isManifold_levelSet`. If it is injective with closed range at every zero in a set `K` on
-which the zero set is compact, only finitely many zeros lie in `K`
-(`TauCeti.SymplecticForm.finite_setOf_floerSection_eq_zero_inter`): a compact family of rigid
-regular cylinders is finite, which is what a count of rigid cylinders needs once compactness has
-placed them in such a set.
+*Regular zero sets.* The Floer section is $`C^1`
+({name}`TauCeti.SymplecticForm.contDiff_floerSection`), with derivative at $`x` the linearization
+{name}`TauCeti.quasilinearLinearization` of the Floer coefficients. On $`W^{1,p}`,
+$`2 < p < \infty`, this is $`D_{w + \xi}` under the hypotheses of
+{name}`TauCeti.SymplecticForm.quasilinearLinearization_eq_floerSobolevOperator`: there the classical
+$`t`-derivative of $`w + \xi` agrees almost everywhere with $`\partial t w + \xi_t` and is
+essentially bounded, and the Hamiltonian vector fields are differentiable along $`w + \xi`. If this
+linearization is Fredholm and onto of index $`n` at every zero, the zero set is a $`C^1` manifold of
+dimension $`n` ({forward}`TauCeti.SymplecticForm.isManifold_setOf_floerSection_eq_zero`), by
+{name}`TauCeti.isManifold_levelSet`. If it is injective with closed range at every zero in a set
+$`K` on which the zero set is compact, only finitely many zeros lie in $`K`
+({forward}`TauCeti.SymplecticForm.finite_setOf_floerSection_eq_zero_inter`): a compact family of
+rigid regular cylinders is finite, which is what a count of rigid cylinders needs once compactness
+has placed them in such a set.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.floerSection_eq_zero_iff`: the zeros of the Floer section around a Floer
-  cylinder are the weak solutions of the Floer equation.
-* `TauCeti.SymplecticForm.contDiff_add_continuousValue_of_floerSection_eq_zero`: on the cylinder
-  they are as regular as the data.
-* `TauCeti.SymplecticForm.exists_openPartialHomeomorph_setOf_floerSection_eq_zero` and
-  `TauCeti.SymplecticForm.exists_openPartialHomeomorph_setOf_ae_floer`: near a regular cylinder
-  they are parametrized by `ℝⁿ`, `n` the index.
-* `TauCeti.SymplecticForm.not_accPt_setOf_floerSection_eq_zero_of_injective` and
-  `TauCeti.SymplecticForm.not_accPt_setOf_floerSection_eq_zero_of_index_eq_zero`: a cylinder
-  whose linearization is injective with closed range is isolated.
-* `TauCeti.SymplecticForm.isManifold_setOf_floerSection_eq_zero`: a regular zero set of constant
-  index `n` is a `C¹` manifold of dimension `n`.
-* `TauCeti.SymplecticForm.finite_setOf_floerSection_eq_zero_inter`: a compact piece of the zero set
-  along which the linearization is injective with closed range is finite.
+* {forward}`TauCeti.SymplecticForm.floerSection_eq_zero_iff`: the zeros of the Floer section around
+  a Floer cylinder are the weak solutions of the Floer equation.
+* {forward}`TauCeti.SymplecticForm.contDiff_add_continuousValue_of_floerSection_eq_zero`: on the
+  cylinder they are as regular as the data.
+* {forward}`TauCeti.SymplecticForm.exists_openPartialHomeomorph_setOf_floerSection_eq_zero` and
+  {forward}`TauCeti.SymplecticForm.exists_openPartialHomeomorph_setOf_ae_floer`: near a regular
+  cylinder they are parametrized by $`\mathbb{R}^n`, $`n` the index.
+* {forward}`TauCeti.SymplecticForm.not_accPt_setOf_floerSection_eq_zero_of_injective` and
+  {forward}`TauCeti.SymplecticForm.not_accPt_setOf_floerSection_eq_zero_of_index_eq_zero`: a
+  cylinder whose linearization is injective with closed range is isolated.
+* {forward}`TauCeti.SymplecticForm.isManifold_setOf_floerSection_eq_zero`: a regular zero set of
+  constant index $`n` is a $`C^1` manifold of dimension $`n`.
+* {forward}`TauCeti.SymplecticForm.finite_setOf_floerSection_eq_zero_inter`: a compact piece of the
+  zero set along which the linearization is injective with closed range is finite.
 
 ## References
 
 * A. Floer, H. Hofer and D. Salamon, *Transversality in elliptic Morse theory for the symplectic
   action*, Duke Math. J. 80 (1995), 251–292.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix A.3.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), 143–229, Section 2.
 -/
 
@@ -108,8 +113,8 @@ variable {μ : Measure (ℝ × ℝ)} {X : Submodule ℝ (Lp (V × V × V) p μ)}
   {ω : SymplecticForm V} {e : X →L[ℝ] (ℝ × ℝ →ᵇ V)} {J : ℝ × ℝ → V → V →L[ℝ] V}
   {Ks Kt : ℝ × ℝ → V → ℝ} {w : ℝ × ℝ → V}
 
-/-- The weak Floer expression of `w + ξ` is the pointwise formula of the Floer section plus the
-Floer operator of `w`. -/
+/-- The weak Floer expression of $`w + \xi` is the pointwise formula of the Floer section plus the
+Floer operator of {lean}`w`. -/
 private theorem weakFloer_eq_add_floerOperator (ω : SymplecticForm V) (J : ℝ × ℝ → V → V →L[ℝ] V)
     (Ks Kt : ℝ × ℝ → V → ℝ) (w : ℝ × ℝ → V) (z : ℝ × ℝ) (v a b : V) :
     fderiv ℝ w z (1, 0) + a - ω.hamiltonianVectorField (Ks z) (w z + v) +
@@ -121,13 +126,14 @@ private theorem weakFloer_eq_add_floerOperator (ω : SymplecticForm V) (J : ℝ 
     map_sub]
   abel
 
-/-- **The zeros of the Floer section are the weak Floer cylinders.** Let `e` give continuous
-representatives of the values of the elements of `X`, let `∂t w` be bounded, and let `J` and the
-zeroth-order term `G = -X_{K_s} - J X_{K_t}` be continuous in `(z, y)` and Lipschitz in `y`
-uniformly in `z`, with `J` bounded. If `w` solves the Floer equation almost everywhere, then the
-Floer section around `w` vanishes at `x = (ξ, ξ_s, ξ_t)` exactly when `u = w + ξ`, with `ξ` read
-through `e x`, solves the Floer equation weakly:
-`∂s w + ξ_s - X_{K_s}(u) + J(u) (∂t w + ξ_t - X_{K_t}(u)) = 0` almost everywhere. -/
+/-- *The zeros of the Floer section are the weak Floer cylinders.* Let {lean}`e` give continuous
+representatives of the values of the elements of {lean}`X`, let $`\partial t w` be bounded, and let
+{lean}`J` and the zeroth-order term $`G = -X_{K_s} - J X_{K_t}` be continuous in $`(z, y)` and
+Lipschitz in $`y` uniformly in $`z`, with {lean}`J` bounded. If {lean}`w` solves the Floer equation
+almost everywhere, then the Floer section around {lean}`w` vanishes at $`x = (\xi, \xi_s, \xi_t)`
+exactly when $`u = w + \xi`, with $`\xi` read through {lean}`e x`, solves the Floer equation weakly:
+$`\partial s w + \xi_s - X_{K_s}(u) + J(u) (\partial t w + \xi_t - X_{K_t}(u)) = 0` almost
+everywhere. -/
 theorem floerSection_eq_zero_iff
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hJc : Continuous (Function.uncurry J))
@@ -159,13 +165,14 @@ open StripSobolev (stripMeasure)
 variable {ω : SymplecticForm V} {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ}
   {w : ℝ × ℝ → V}
 
-/-- **Zeros of the Floer section on the cylinder are as regular as the data.** Let `2 < p < ∞` and
-`1 ≤ ℓ ≤ ∞`, let `w` and `J` be of class `C^ℓ` and `K_s`, `K_t` of class `C^(ℓ+1)`, jointly in all
-variables and of period one in `t`. Let `∂t w` and `J` be bounded, and `J` and the zeroth-order
-term `G = -X_{K_s} - J X_{K_t}` Lipschitz in `y` uniformly in `z`, and let `w` solve the Floer
-equation almost everywhere on the strip. If the Floer section on `W^{1,p}(ℝ × S¹, V)` around `w`
-vanishes at `x = (ξ, ξ_s, ξ_t)` and `J(z, u z)² = -1` along `u = w + ξ`, then `u` is of class
-`C^ℓ`. -/
+/-- *Zeros of the Floer section on the cylinder are as regular as the data.* Let $`2 < p < \infty`
+and $`1 \le \mathcal{l} \le \infty`, let {lean}`w` and {lean}`J` be of class $`C^{\mathcal{l}}` and
+$`K_s`, $`K_t` of class $`C^{\mathcal{l}+1}`, jointly in all variables and of period one in $`t`.
+Let $`\partial t w` and {lean}`J` be bounded, and {lean}`J` and the zeroth-order term
+$`G = -X_{K_s} - J X_{K_t}` Lipschitz in $`y` uniformly in $`z`, and let {lean}`w` solve the Floer
+equation almost everywhere on the strip. If the Floer section on
+$`W^{1,p}(\mathbb{R} \times S^1, V)` around {lean}`w` vanishes at $`x = (\xi, \xi_s, \xi_t)` and
+$`J(z, u z)^2 = -1` along $`u = w + \xi`, then $`u` is of class $`C^{\mathcal{l}}`. -/
 theorem contDiff_add_continuousValue_of_floerSection_eq_zero (hp : 2 < p) (hpt : p ≠ ∞)
     {ℓ : ℕ∞} (hℓ : 1 ≤ ℓ) (hJ : ContDiff ℝ ℓ fun y : (ℝ × ℝ) × V ↦ J y.1 y.2)
     (hKs : ContDiff ℝ (ℓ + 1) (Function.uncurry Ks))
@@ -196,14 +203,15 @@ section LocalModel
 
 variable {J' : ℝ × ℝ → V → V →L[ℝ] V →L[ℝ] V} {G' : ℝ × ℝ → V → V →L[ℝ] V}
 
-/-- **Near a regular cylinder, the zeros of the Floer section are parametrized by `ℝⁿ`.** Let
-`2 < p < ∞`, and let the data satisfy the hypotheses of
-`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_zero`: `∂t w` and `J` bounded, `J` and the
-zeroth-order term `G = -X_{K_s} - J X_{K_t}` continuous and differentiable in `y` with bounded,
-continuous, uniformly equicontinuous derivatives `J'` and `G'`, and the Hamiltonian vector fields
-differentiable along `w`. If the linearized operator `D_w : W^{1,p}(ℝ × S¹, V) → Lᵖ` is Fredholm
-and onto, of index `n`, then a neighbourhood of `0` in the zero set of the Floer section around
-`w` is homeomorphic to an open subset of `ℝⁿ`, by a chart sending `0` to `0`. -/
+/-- *Near a regular cylinder, the zeros of the Floer section are parametrized by $`\mathbb{R}^n`.*
+Let $`2 < p < \infty`, and let the data satisfy the hypotheses of
+{name}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_zero`: $`\partial t w` and {lean}`J`
+bounded, {lean}`J` and the zeroth-order term $`G = -X_{K_s} - J X_{K_t}` continuous and
+differentiable in $`y` with bounded, continuous, uniformly equicontinuous derivatives {lean}`J'` and
+{lean}`G'`, and the Hamiltonian vector fields differentiable along {lean}`w`. If the linearized
+operator $`D_w : W^{1,p}(\mathbb{R} \times S^1, V) \to L^p` is Fredholm and onto, of index
+{lean}`n`, then a neighbourhood of $`0` in the zero set of the Floer section around {lean}`w` is
+homeomorphic to an open subset of $`\mathbb{R}^n`, by a chart sending $`0` to $`0`. -/
 theorem exists_openPartialHomeomorph_setOf_floerSection_eq_zero (hp : 2 < p) (hpt : p ≠ ∞)
     (hJc : Continuous (Function.uncurry J))
     (hGc : Continuous (Function.uncurry (ω.floerZerothOrder J Ks Kt)))
@@ -230,13 +238,16 @@ theorem exists_openPartialHomeomorph_setOf_floerSection_eq_zero (hp : 2 < p) (hp
       hFred.finite_ker hk (floerSection_zero ..),
     mem_levelSetChartModel_source .., levelSetChartModel_apply_self ..⟩
 
-/-- **Near a regular Floer cylinder, the Floer cylinders are parametrized by `ℝⁿ`.** Under the
-hypotheses of `TauCeti.SymplecticForm.exists_openPartialHomeomorph_setOf_floerSection_eq_zero`,
-let `w` be a Floer cylinder whose linearized operator `D_w : W^{1,p}(ℝ × S¹, V) → Lᵖ` is Fredholm
-and onto, of index `n`. Then a neighbourhood of `0` in the set of increments
-`x = (ξ, ξ_s, ξ_t) ∈ W^{1,p}` for which `u = w + ξ` solves the Floer equation weakly,
-`∂s w + ξ_s - X_{K_s}(u) + J(u) (∂t w + ξ_t - X_{K_t}(u)) = 0` almost everywhere, is homeomorphic
-to an open subset of `ℝⁿ`, by a chart sending `0`, the cylinder `w` itself, to `0`. -/
+/-- *Near a regular Floer cylinder, the Floer cylinders are parametrized by $`\mathbb{R}^n`.* Under
+the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_openPartialHomeomorph_setOf_floerSection_eq_zero`, let
+{lean}`w` be a Floer cylinder whose linearized operator
+$`D_w : W^{1,p}(\mathbb{R} \times S^1, V) \to L^p` is Fredholm and onto, of index {lean}`n`. Then a
+neighbourhood of $`0` in the set of increments $`x = (\xi, \xi_s, \xi_t) \in W^{1,p}` for which
+$`u = w + \xi` solves the Floer equation weakly,
+$`\partial s w + \xi_s - X_{K_s}(u) + J(u) (\partial t w + \xi_t - X_{K_t}(u)) = 0` almost
+everywhere, is homeomorphic to an open subset of $`\mathbb{R}^n`, by a chart sending $`0`, the
+cylinder {lean}`w` itself, to $`0`. -/
 theorem exists_openPartialHomeomorph_setOf_ae_floer (hp : 2 < p) (hpt : p ≠ ∞)
     (hJc : Continuous (Function.uncurry J))
     (hGc : Continuous (Function.uncurry (ω.floerZerothOrder J Ks Kt)))
@@ -283,11 +294,11 @@ theorem exists_openPartialHomeomorph_setOf_ae_floer (hp : 2 < p) (hpt : p ≠ �
     convert hφ0 using 2
     exact Subtype.ext rfl
 
-/-- **A cylinder whose linearization is injective with closed range is isolated.** Under the
-hypotheses of `TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_zero`, if the linearized
-operator `D_w : W^{1,p}(ℝ × S¹, V) → Lᵖ` along `w` is injective with closed range, then `0` is not
-an accumulation point of the zero set of the Floer section around `w`: no other zero lies in some
-neighbourhood of `0` in `W^{1,p}`. -/
+/-- *A cylinder whose linearization is injective with closed range is isolated.* Under the
+hypotheses of {name}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_zero`, if the linearized
+operator $`D_w : W^{1,p}(\mathbb{R} \times S^1, V) \to L^p` along {lean}`w` is injective with closed
+range, then $`0` is not an accumulation point of the zero set of the Floer section around {lean}`w`:
+no other zero lies in some neighbourhood of $`0` in $`W^{1,p}`. -/
 theorem not_accPt_setOf_floerSection_eq_zero_of_injective (hp : 2 < p) (hpt : p ≠ ∞)
     (hJc : Continuous (Function.uncurry J))
     (hGc : Continuous (Function.uncurry (ω.floerZerothOrder J Ks Kt)))
@@ -308,10 +319,11 @@ theorem not_accPt_setOf_floerSection_eq_zero_of_injective (hp : 2 < p) (hpt : p 
     (hasStrictFDerivAt_floerSection_zero hp hpt hJc hGc hJ'c hG'c hw hwB hJC hJ hJ'K hJ'u hG
       hG'K hG'u hKs hKt).hasFDerivAt hinj hclosed
 
-/-- **A rigid regular cylinder is isolated.** Under the hypotheses of
-`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_zero`, if the linearized operator
-`D_w : W^{1,p}(ℝ × S¹, V) → Lᵖ` along `w` is onto, of index `0`, with finite-dimensional kernel,
-then `0` is not an accumulation point of the zero set of the Floer section around `w`. -/
+/-- *A rigid regular cylinder is isolated.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_zero`, if the linearized operator
+$`D_w : W^{1,p}(\mathbb{R} \times S^1, V) \to L^p` along {lean}`w` is onto, of index $`0`, with
+finite-dimensional kernel, then $`0` is not an accumulation point of the zero set of the Floer
+section around {lean}`w`. -/
 theorem not_accPt_setOf_floerSection_eq_zero_of_index_eq_zero (hp : 2 < p) (hpt : p ≠ ∞)
     (hJc : Continuous (Function.uncurry J))
     (hGc : Continuous (Function.uncurry (ω.floerZerothOrder J Ks Kt)))
@@ -342,17 +354,18 @@ section Regular
 variable {μ : Measure (ℝ × ℝ)} {X : Submodule ℝ (Lp (V × V × V) p μ)} [CompleteSpace X]
   {e : X →L[ℝ] (ℝ × ℝ →ᵇ V)} {J' : ℝ × ℝ → V → V →L[ℝ] V →L[ℝ] V} {G' : ℝ × ℝ → V → V →L[ℝ] V}
 
-/-- **A regular zero set of the Floer section is a `C¹` manifold of dimension the index.** Let `e`
-give continuous representatives of the values of the elements of a complete space `X` of `Lᵖ`
-jets, and let the data satisfy the hypotheses of
-`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection`. If at every zero `x` of the Floer section
-around `w` its derivative, the linearization `TauCeti.quasilinearLinearization` of the Floer
-coefficients at `x`, is Fredholm and onto of index `n`, then the implicit-function charts of
-`TauCeti.levelSetChartedSpace` make the zero set a `C¹` manifold modelled on `ℝⁿ`. On the
-cylinder `W^{1,p}`, `2 < p < ∞`, this linearization is the linearized Floer operator `D_{w + ξ}`
-under the hypotheses of `TauCeti.SymplecticForm.quasilinearLinearization_eq_floerSobolevOperator`:
-the classical `t`-derivative of `w + ξ` agrees almost everywhere with `∂t w + ξ_t` and is
-essentially bounded, and the Hamiltonian vector fields are differentiable along `w + ξ`. -/
+/-- *A regular zero set of the Floer section is a $`C^1` manifold of dimension the index.* Let
+{lean}`e` give continuous representatives of the values of the elements of a complete space
+{lean}`X` of $`L^p` jets, and let the data satisfy the hypotheses of
+{name}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection`. If at every zero $`x` of the Floer
+section around {lean}`w` its derivative, the linearization {name}`TauCeti.quasilinearLinearization`
+of the Floer coefficients at $`x`, is Fredholm and onto of index {lean}`n`, then the
+implicit-function charts of {name}`TauCeti.levelSetChartedSpace` make the zero set a $`C^1` manifold
+modelled on $`\mathbb{R}^n`. On the cylinder $`W^{1,p}`, $`2 < p < \infty`, this linearization is
+the linearized Floer operator $`D_{w + \xi}` under the hypotheses of
+{name}`TauCeti.SymplecticForm.quasilinearLinearization_eq_floerSobolevOperator`: the classical
+$`t`-derivative of $`w + \xi` agrees almost everywhere with $`\partial t w + \xi_t` and is
+essentially bounded, and the Hamiltonian vector fields are differentiable along $`w + \xi`. -/
 theorem isManifold_setOf_floerSection_eq_zero
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hJc : Continuous (Function.uncurry J))
@@ -376,11 +389,11 @@ theorem isManifold_setOf_floerSection_eq_zero
   isManifold_levelSet _ hFred hsurj hindex fun _ _ ↦
     (contDiff_floerSection he hJc hGc hJ'c hG'c hw hwB hJC hJ hJ'K hJ'u hG hG'K hG'u).contDiffAt
 
-/-- **A compact family of rigid regular zeros is finite.** Under the hypotheses of
-`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection`, let `S` be a set on which the zero set of
-the Floer section around `w` is compact. If at every zero in `S` the linearization
-`TauCeti.quasilinearLinearization` of the Floer coefficients is injective with closed range, then
-only finitely many zeros of the Floer section lie in `S`. -/
+/-- *A compact family of rigid regular zeros is finite.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection`, let {lean}`S` be a set on which the
+zero set of the Floer section around {lean}`w` is compact. If at every zero in {lean}`S` the
+linearization {name}`TauCeti.quasilinearLinearization` of the Floer coefficients is injective with
+closed range, then only finitely many zeros of the Floer section lie in {lean}`S`. -/
 theorem finite_setOf_floerSection_eq_zero_inter
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hJc : Continuous (Function.uncurry J))

@@ -11,101 +11,113 @@ public import TauCeti.Geometry.Manifold.DeRham.RealLine
 public import TauCeti.Geometry.Symplectic.Flux.CompactSupport.Hamiltonian
 public import TauCeti.Geometry.Symplectic.Manifold.Cylinder
 import TauCeti.Geometry.Manifold.DeRham.Cylinder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactly supported flux on the cylinder
 
-On the cylinder `ℝ × AddCircle p`, with coordinates `(r, θ)`, consider the area form
+On the cylinder $`\mathbb{R} \times \operatorname{AddCircle}(p)`, with coordinates $`(r, \theta)`,
+consider the area form
 
-`ω = dr ∧ dθ` (`TauCeti.cylinderAreaForm p`),
+$`\omega = dr \wedge d\theta` ({name}`TauCeti.cylinderAreaForm` applied to $`p`),
 
-which pairs `v` and `w` to `v₁ w₂ - w₁ v₂`. For a smooth compactly supported function
-`g : ℝ → ℝ`, the shear diffeotopy `φ_t (r, θ) = (r, θ + [t g(r)])`
-(`TauCeti.cylinderShearDiffeotopy`) is the identity outside the compact band
-`tsupport g × AddCircle p`, and each `φ_t` preserves `ω`, because its derivative is a unipotent
-shear matrix. Its velocity is the vertical field `g(r) ∂_θ`, with contraction `ι ω = -g(r) dr`,
-and since `φ_t` preserves `r` its flux form is exactly
+which pairs $`v` and $`w` to $`v_1 w_2 - w_1 v_2`. For a smooth compactly supported function
+$`g : \mathbb{R} \to \mathbb{R}`, the shear diffeotopy
+$`\varphi_t (r, \theta) = (r, \theta + [t g(r)])` ({name}`TauCeti.cylinderShearDiffeotopy`) is the
+identity outside the compact band $`\operatorname{tsupport}(g) \times \operatorname{AddCircle}(p)`,
+and each $`\varphi_t` preserves $`\omega`, because its derivative is a unipotent shear matrix. Its
+velocity is the vertical field $`g(r)\,\partial_\theta`, with contraction
+$`\iota \omega = -g(r) dr`, and since $`\varphi_t` preserves $`r` its flux form is exactly
 
-`-g(r) dr` (`TauCeti.fluxForm_cylinderShearDiffeotopy_cylinderAreaForm`),
+$`-g(r)\,dr` ({forward}`TauCeti.fluxForm_cylinderShearDiffeotopy_cylinderAreaForm`),
 
-pulled back from the line along the proper projection `pr : ℝ × AddCircle p → ℝ`. For the
-shear `(r, θ) ↦ (r, θ - t f(r - R))`, that is for `g(r) = -f(r - R)`, this is `f(r - R) dr`.
+pulled back from the line along the proper projection
+$`\operatorname{pr} : \mathbb{R} \times \operatorname{AddCircle}(p) \to \mathbb{R}`. For the shear
+$`(r, \theta) \mapsto (r, \theta - t f(r - R))`, that is for $`g(r) = -f(r - R)`, this is
+$`f(r - R)\,dr`.
 
 This example separates the two fluxes of a compactly supported symplectic isotopy:
 
-* Every closed one-form on `ℝ` is exact, so the flux form is exact and the ordinary flux
-  `Flux(φ) ∈ H¹_dR` vanishes for every `g`
-  (`TauCeti.flux_cylinderShearDiffeotopy`).
-* The compactly supported flux `Flux_c(φ) ∈ H¹_c` is minus the pullback along `pr` of the class
-  of `g dr` in `H¹_c(ℝ)` (`TauCeti.compactFlux_cylinderShearDiffeotopy`). Integration identifies
-  `H¹_c(ℝ)` with `ℝ`, and pullback along `pr` is an isomorphism `H¹_c(ℝ) ≅ H¹_c(ℝ × AddCircle p)`
-  (`TauCeti.compactlySupportedDeRhamCohomology.bijective_map_fst`). So the compactly supported
-  flux depends exactly on `∫ g`: two shears have the same compactly supported flux exactly when
-  the integrals of their functions agree (`TauCeti.compactFlux_cylinderShearDiffeotopy_eq_iff`),
-  and it vanishes exactly when `∫ g = 0`
-  (`TauCeti.compactFlux_cylinderShearDiffeotopy_eq_zero_iff`).
+* Every closed one-form on $`\mathbb{R}` is exact, so the flux form is exact and the ordinary flux
+  $`\operatorname{Flux}(\varphi) \in H^1_{dR}` vanishes for every $`g`
+  ({forward}`TauCeti.flux_cylinderShearDiffeotopy`).
+* The compactly supported flux $`\operatorname{Flux}_c(\varphi) \in H^1_c` is minus the pullback
+  along $`\operatorname{pr}` of the class of $`g\,dr` in $`H^1_c(\mathbb{R})`
+  ({forward}`TauCeti.compactFlux_cylinderShearDiffeotopy`). Integration identifies
+  $`H^1_c(\mathbb{R})` with $`\mathbb{R}`, and pullback along $`\operatorname{pr}` is an isomorphism
+  $`H^1_c(\mathbb{R}) \cong H^1_c(\mathbb{R} \times \operatorname{AddCircle}(p))`
+  ({name}`TauCeti.compactlySupportedDeRhamCohomology.bijective_map_fst`). So the compactly supported
+  flux depends exactly on $`\int g`: two shears have the same compactly supported flux exactly when
+  the integrals of their functions agree
+  ({forward}`TauCeti.compactFlux_cylinderShearDiffeotopy_eq_iff`), and it vanishes exactly when
+  $`\int g = 0` ({forward}`TauCeti.compactFlux_cylinderShearDiffeotopy_eq_zero_iff`).
 
-The same identification decides when the compactly supported flux of a diffeotopy of the
-cylinder vanishes, not only for a shear, provided its final map preserves `dr ∧ dθ` and its flux
+The same identification decides when the compactly supported flux of a diffeotopy of the cylinder
+vanishes, not only for a shear, provided its final map preserves $`dr \wedge d\theta` and its flux
 form is compactly supported: the compactly supported flux vanishes exactly when the flux form
-integrates to zero along one line `r ↦ (r, θ₀)`
-(`TauCeti.compactFlux_cylinderAreaClosedForm_eq_zero_iff_integral_fluxForm_eq_zero`).
+integrates to zero along one line $`r \mapsto (r, \theta_0)`
+({forward}`TauCeti.compactFlux_cylinderAreaClosedForm_eq_zero_iff_integral_fluxForm_eq_zero`).
 
-In particular, for `g(r) = -f(r - R)` with `∫ f = 1`, the compactly supported flux is nonzero and
-does not depend on `R`, although the band carrying the isotopy moves off to infinity as `R` grows.
-Vanishing of the ordinary flux is therefore a strictly weaker condition than vanishing of the
+In particular, for $`g(r) = -f(r - R)` with $`\int f = 1`, the compactly supported flux is nonzero
+and does not depend on $`R`, although the band carrying the isotopy moves off to infinity as $`R`
+grows. Vanishing of the ordinary flux is therefore a strictly weaker condition than vanishing of the
 compactly supported flux.
 
-On the other hand the area form is exact, `dr ∧ dθ = d(r dθ)`
-(`TauCeti.cylinderAreaForm_mem_exactForms`), so the compactly supported flux of a compactly
+On the other hand the area form is exact, $`dr \wedge d\theta = d(r\,d\theta)`
+({name}`TauCeti.cylinderAreaForm_mem_exactForms`), so the compactly supported flux of a compactly
 supported diffeotopy only depends on its final diffeomorphism. In particular every compactly
 supported diffeotopy ending at the identity has zero compactly supported flux
-(`TauCeti.compactFlux_cylinderAreaClosedForm_eq_zero_of_final_eq_refl`): the loops contribute
-nothing, and the compactly supported flux of a shear is an invariant of its final map.
+({forward}`TauCeti.compactFlux_cylinderAreaClosedForm_eq_zero_of_final_eq_refl`): the loops
+contribute nothing, and the compactly supported flux of a shear is an invariant of its final map.
 
 The exactness of the area form also makes the compactly supported flux group of the cylinder
-trivial, `Γ_(ω,c) = 0` (`TauCeti.compactFluxGroup_cylinderAreaClosedForm_eq_bot`). Since
-compactly supported Hamiltonian diffeomorphisms have trivial compactly supported endpoint flux,
-the final map of a shear with `∫ g ≠ 0` does not lie in the compactly supported Hamiltonian group
-`Ham_c` (`TauCeti.final_cylinderShearDiffeotopy_notMem_compactHamiltonianGroup`), although it is a
+trivial, $`\Gamma_{\omega,c} = 0`
+({forward}`TauCeti.compactFluxGroup_cylinderAreaClosedForm_eq_bot`). Since compactly supported
+Hamiltonian diffeomorphisms have trivial compactly supported endpoint flux, the final map of a shear
+with $`\int g \neq 0` does not lie in the compactly supported Hamiltonian group
+$`\operatorname{Ham}_c`
+({forward}`TauCeti.final_cylinderShearDiffeotopy_notMem_compactHamiltonianGroup`), although it is a
 compactly supported area-preserving diffeomorphism with zero ordinary flux.
 
 The same shears show that the compactly supported flux is not continuous in the endpoint for the
-weak Whitney `C^∞` topology of the ambient map space. As `R → ∞` the final maps of the shears
-along `r ↦ -f(r - R)` converge to the identity in that topology
-(`TauCeti.tendsto_final_cylinderShearDiffeotopy_of_apply_eq_sub`), while their compactly supported
-fluxes stay equal to one nonzero class. So, for any `T₁` topology on `H¹_c`, no function of the
-endpoint which agrees with the compactly supported flux on these shears and vanishes at the
-identity is continuous at the identity
-(`TauCeti.not_continuousWithinAt_of_eq_compactFlux_cylinderShearDiffeotopy`).
+weak Whitney $`C^{\infty}` topology of the ambient map space. As $`R \to \infty` the final maps of
+the shears along $`r \mapsto -f(r - R)` converge to the identity in that topology
+({name}`TauCeti.tendsto_final_cylinderShearDiffeotopy_of_apply_eq_sub`), while their compactly
+supported fluxes stay equal to one nonzero class. So, for any $`T_1` topology on $`H^1_c`, no
+function of the endpoint which agrees with the compactly supported flux on these shears and vanishes
+at the identity is continuous at the identity
+({forward}`TauCeti.not_continuousWithinAt_of_eq_compactFlux_cylinderShearDiffeotopy`).
 
 ## Main results
 
-* `TauCeti.fluxForm_cylinderShearDiffeotopy_cylinderAreaForm`: the flux form of the shear is
-  `-g(r) dr`.
-* `TauCeti.timeSlice_cylinderShearDiffeotopy_mem_diffeomorphStabilizer`: every map of the shear
-  preserves `dr ∧ dθ`.
-* `TauCeti.flux_cylinderShearDiffeotopy`: the flux of the shear vanishes.
-* `TauCeti.compactFlux_cylinderShearDiffeotopy`: its compactly supported flux is the pullback of
-  `-[g dr] ∈ H¹_c(ℝ)`.
-* `TauCeti.compactFlux_cylinderShearDiffeotopy_eq_iff`,
-  `TauCeti.compactFlux_cylinderShearDiffeotopy_eq_zero_iff`: the compactly supported flux is
-  determined by `∫ g`, and vanishes exactly when `∫ g = 0`.
-* `TauCeti.compactFlux_cylinderAreaClosedForm_eq_zero_iff_integral_fluxForm_eq_zero`: the
+* {forward}`TauCeti.fluxForm_cylinderShearDiffeotopy_cylinderAreaForm`: the flux form of the shear
+  is $`-g(r)\,dr`.
+* {forward}`TauCeti.timeSlice_cylinderShearDiffeotopy_mem_diffeomorphStabilizer`: every map of the
+  shear preserves $`dr \wedge d\theta`.
+* {forward}`TauCeti.flux_cylinderShearDiffeotopy`: the flux of the shear vanishes.
+* {forward}`TauCeti.compactFlux_cylinderShearDiffeotopy`: its compactly supported flux is the
+  pullback of $`-[g dr] \in H^1_c(\mathbb{R})`.
+* {forward}`TauCeti.compactFlux_cylinderShearDiffeotopy_eq_iff`,
+  {forward}`TauCeti.compactFlux_cylinderShearDiffeotopy_eq_zero_iff`: the compactly supported flux
+  is determined by $`\int g`, and vanishes exactly when $`\int g = 0`.
+* {forward}`TauCeti.compactFlux_cylinderAreaClosedForm_eq_zero_iff_integral_fluxForm_eq_zero`: the
   compactly supported flux of a diffeotopy vanishes exactly when its flux form integrates to zero
   along a line.
-* `TauCeti.compactFlux_cylinderAreaClosedForm_eq_zero_of_final_eq_refl`: compactly supported
-  diffeotopies ending at the identity have zero compactly supported flux.
-* `TauCeti.compactFluxGroup_cylinderAreaClosedForm_eq_bot`,
-  `TauCeti.final_cylinderShearDiffeotopy_notMem_compactHamiltonianGroup`: `Γ_(ω,c) = 0`, and a
-  compactly supported shear with `∫ g ≠ 0` does not lie in `Ham_c`.
-* `TauCeti.not_continuousWithinAt_of_eq_compactFlux_cylinderShearDiffeotopy`: the compactly
+* {forward}`TauCeti.compactFlux_cylinderAreaClosedForm_eq_zero_of_final_eq_refl`: compactly
+  supported diffeotopies ending at the identity have zero compactly supported flux.
+* {forward}`TauCeti.compactFluxGroup_cylinderAreaClosedForm_eq_bot`,
+  {forward}`TauCeti.final_cylinderShearDiffeotopy_notMem_compactHamiltonianGroup`:
+  $`\Gamma_{\omega,c} = 0`, and a compactly supported shear with $`\int g \neq 0` does not lie in
+  $`\operatorname{Ham}_c`.
+* {forward}`TauCeti.not_continuousWithinAt_of_eq_compactFlux_cylinderShearDiffeotopy`: the compactly
   supported flux, read as a function of the endpoint, is not continuous at the identity for the
-  weak Whitney `C^∞` topology.
+  weak Whitney $`C^{\infty}` topology.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 10.2 (the flux homomorphism on open manifolds, with compactly
   supported isotopies).
 -/
@@ -125,8 +137,9 @@ variable (p : ℝ) [Fact (0 < p)]
 
 variable (g : C^∞⟮𝓘(ℝ), ℝ; ℝ⟯)
 
-/-- **Shears are area preserving.** Every map `(r, θ) ↦ (r, θ + [t g(r)])` of the shear
-diffeotopy preserves the area form `dr ∧ dθ`: its derivative is a unipotent shear matrix. -/
+/-- *Shears are area preserving.* Every map $`(r, \theta) \mapsto (r, \theta + [t g(r)])` of the
+shear diffeotopy preserves the area form $`dr \wedge d\theta`: its derivative is a unipotent shear
+matrix. -/
 theorem timeSlice_cylinderShearDiffeotopy_mem_diffeomorphStabilizer (t : unitInterval) :
     (cylinderShearDiffeotopy p g).timeSlice t ∈
       SmoothForm.diffeomorphStabilizer (cylinderAreaForm p) := by
@@ -140,7 +153,7 @@ theorem timeSlice_cylinderShearDiffeotopy_mem_diffeomorphStabilizer (t : unitInt
     (((g.contMDiff.contDiff.differentiable (by simp)) _).const_mul _)]
   ring
 
-/-- The final map of the shear diffeotopy preserves the closed area form `dr ∧ dθ`. -/
+/-- The final map of the shear diffeotopy preserves the closed area form $`dr \wedge d\theta`. -/
 theorem final_cylinderShearDiffeotopy_mem_diffeomorphStabilizer :
     (cylinderShearDiffeotopy p g).final ∈
       SmoothForm.diffeomorphStabilizer (cylinderAreaClosedForm p).val := by
@@ -149,8 +162,9 @@ theorem final_cylinderShearDiffeotopy_mem_diffeomorphStabilizer :
 
 /-! ### The flux form of a shear -/
 
-/-- **The flux form of a shear.** For the area form `dr ∧ dθ`, the shear diffeotopy
-`(r, θ) ↦ (r, θ + [t g(r)])` has flux form `-g(r) dr`, pulled back from the line. -/
+/-- *The flux form of a shear.* For the area form $`dr \wedge d\theta`, the shear diffeotopy
+$`(r, \theta) \mapsto (r, \theta + [t g(r)])` has flux form $`-g(r)\,dr`, pulled back from the line.
+-/
 theorem fluxForm_cylinderShearDiffeotopy_cylinderAreaForm :
     (cylinderShearDiffeotopy p g).fluxForm (cylinderAreaForm p) =
       -SmoothForm.mpullback Prod.fst contMDiff_fst
@@ -186,7 +200,7 @@ theorem fluxForm_cylinderShearDiffeotopy_cylinderAreaForm :
 
 /-! ### Supports -/
 
-/-- For compactly supported `g`, the flux form of the shear is compactly supported. -/
+/-- For compactly supported {lean}`g`, the flux form of the shear is compactly supported. -/
 theorem fluxForm_cylinderShearDiffeotopy_mem_compactlySupportedForms (hgc : HasCompactSupport g) :
     (cylinderShearDiffeotopy p g).fluxForm (cylinderAreaClosedForm p).val ∈
       compactlySupportedForms (𝓘(ℝ).prod 𝓘(ℝ)) (ℝ × AddCircle p) 1 :=
@@ -195,9 +209,9 @@ theorem fluxForm_cylinderShearDiffeotopy_mem_compactlySupportedForms (hgc : HasC
 
 /-! ### The two fluxes of a shear -/
 
-/-- **The compactly supported flux of a shear.** For compactly supported `g`, the compactly
+/-- *The compactly supported flux of a shear.* For compactly supported {lean}`g`, the compactly
 supported flux of the shear diffeotopy is minus the pullback along the projection to the line of
-the class of `g dr` in `H¹_c(ℝ)`. -/
+the class of $`g\,dr` in $`H^1_c(\mathbb{R})`. -/
 theorem compactFlux_cylinderShearDiffeotopy (hgc : HasCompactSupport g) :
     (cylinderShearDiffeotopy p g).compactFlux (cylinderAreaClosedForm p)
         (final_cylinderShearDiffeotopy_mem_diffeomorphStabilizer p g)
@@ -213,9 +227,9 @@ theorem compactFlux_cylinderShearDiffeotopy (hgc : HasCompactSupport g) :
   simpa only [coe_cylinderAreaClosedForm] using
     fluxForm_cylinderShearDiffeotopy_cylinderAreaForm p g
 
-/-- **The flux of a shear vanishes.** The ordinary flux of the shear diffeotopy in
-`H¹_dR(ℝ × AddCircle p)` is zero: its flux form is pulled back from the line, on which every
-closed one-form is exact. -/
+/-- *The flux of a shear vanishes.* The ordinary flux of the shear diffeotopy in
+$`H^1_{dR}(\mathbb{R} \times \operatorname{AddCircle}(p))` is zero: its flux form is pulled back
+from the line, on which every closed one-form is exact. -/
 theorem flux_cylinderShearDiffeotopy :
     (cylinderShearDiffeotopy p g).flux (cylinderAreaClosedForm p)
       (final_cylinderShearDiffeotopy_mem_diffeomorphStabilizer p g) = 0 := by
@@ -232,9 +246,9 @@ theorem flux_cylinderShearDiffeotopy :
   simpa only [coe_cylinderAreaClosedForm, fluxForm_cylinderShearDiffeotopy_cylinderAreaForm]
     using neg_mem hpull
 
-/-- **The compactly supported flux of a shear is determined by `∫ g`.** For compactly supported
-`g` and `g'`, the shear diffeotopies along `g` and `g'` have the same compactly supported flux
-exactly when `∫ g = ∫ g'`. -/
+/-- *The compactly supported flux of a shear is determined by $`\int g`.* For compactly supported
+{lean}`g` and {lean}`g'`, the shear diffeotopies along {lean}`g` and {lean}`g'` have the same
+compactly supported flux exactly when $`\int g = \int g'`. -/
 theorem compactFlux_cylinderShearDiffeotopy_eq_iff (g' : C^∞⟮𝓘(ℝ), ℝ; ℝ⟯)
     (hgc : HasCompactSupport g) (hgc' : HasCompactSupport g') :
     (cylinderShearDiffeotopy p g).compactFlux (cylinderAreaClosedForm p)
@@ -251,9 +265,9 @@ theorem compactFlux_cylinderShearDiffeotopy_eq_iff (g' : C^∞⟮𝓘(ℝ), ℝ;
     compactlySupportedDeRhamCohomology.integral_mk_funSMulₗ_realLineCoordForm hgc,
     compactlySupportedDeRhamCohomology.integral_mk_funSMulₗ_realLineCoordForm hgc']
 
-/-- **Nonvanishing of the compactly supported flux.** For compactly supported `g`, the shear
-diffeotopy along `g` has zero compactly supported flux exactly when `∫ g = 0`, although its
-ordinary flux always vanishes (`TauCeti.flux_cylinderShearDiffeotopy`). -/
+/-- *Nonvanishing of the compactly supported flux.* For compactly supported {lean}`g`, the shear
+diffeotopy along {lean}`g` has zero compactly supported flux exactly when $`\int g = 0`, although
+its ordinary flux always vanishes ({name}`TauCeti.flux_cylinderShearDiffeotopy`). -/
 theorem compactFlux_cylinderShearDiffeotopy_eq_zero_iff (hgc : HasCompactSupport g) :
     (cylinderShearDiffeotopy p g).compactFlux (cylinderAreaClosedForm p)
         (final_cylinderShearDiffeotopy_mem_diffeomorphStabilizer p g)
@@ -267,13 +281,14 @@ theorem compactFlux_cylinderShearDiffeotopy_eq_zero_iff (hgc : HasCompactSupport
 
 /-! ### Vanishing of the compactly supported flux by a line integral -/
 
-/-- **Vanishing of the compactly supported flux of the cylinder by a line integral.** A
-diffeotopy of the cylinder whose final map preserves `dr ∧ dθ` and whose flux form is compactly
-supported has zero compactly supported flux exactly when its flux form integrates to zero along
-one line `r ↦ (r, θ₀)`. This is the identification `H¹_c(ℝ × AddCircle p) ≅ H¹_c(ℝ) ≅ ℝ` by
+/-- *Vanishing of the compactly supported flux of the cylinder by a line integral.* A diffeotopy of
+the cylinder whose final map preserves $`dr \wedge d\theta` and whose flux form is compactly
+supported has zero compactly supported flux exactly when its flux form integrates to zero along one
+line $`r \mapsto (r, \theta_0)`. This is the identification
+$`H^1_c(\mathbb{R} \times \operatorname{AddCircle}(p)) \cong H^1_c(\mathbb{R}) \cong \mathbb{R}` by
 integration at a fixed angle
-(`TauCeti.compactlySupportedDeRhamCohomology.mk_eq_zero_iff_integral_eq_zero`); for a shear it is
-`TauCeti.compactFlux_cylinderShearDiffeotopy_eq_zero_iff`. -/
+({name}`TauCeti.compactlySupportedDeRhamCohomology.mk_eq_zero_iff_integral_eq_zero`); for a shear it
+is {name}`TauCeti.compactFlux_cylinderShearDiffeotopy_eq_zero_iff`. -/
 theorem compactFlux_cylinderAreaClosedForm_eq_zero_iff_integral_fluxForm_eq_zero
     (Φ : Diffeotopy (𝓘(ℝ).prod 𝓘(ℝ)) ∞ (ℝ × AddCircle p))
     (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer (cylinderAreaClosedForm p).val)
@@ -287,12 +302,12 @@ theorem compactFlux_cylinderAreaClosedForm_eq_zero_iff_integral_fluxForm_eq_zero
 
 /-! ### Loops have zero compactly supported flux -/
 
-/-- **Compactly supported loops of the cylinder have zero compactly supported flux.** The area
-form `dr ∧ dθ = d(r dθ)` is exact, so a diffeotopy of the cylinder which is the identity outside a
-compact set and ends at the identity has zero compactly supported flux. Thus the compactly
-supported fluxes of loops of compactly supported area-preserving diffeomorphisms of the cylinder
-all vanish, while the shears along functions `g` with `∫ g ≠ 0`, which do not end at the identity,
-have nonzero compactly supported flux. -/
+/-- *Compactly supported loops of the cylinder have zero compactly supported flux.* The area form
+$`dr \wedge d\theta = d(r\,d\theta)` is exact, so a diffeotopy of the cylinder which is the identity
+outside a compact set and ends at the identity has zero compactly supported flux. Thus the compactly
+supported fluxes of loops of compactly supported area-preserving diffeomorphisms of the cylinder all
+vanish, while the shears along functions $`g` with $`\int g \neq 0`, which do not end at the
+identity, have nonzero compactly supported flux. -/
 theorem compactFlux_cylinderAreaClosedForm_eq_zero_of_final_eq_refl
     {Φ : Diffeotopy (𝓘(ℝ).prod 𝓘(ℝ)) ∞ (ℝ × AddCircle p)}
     (h : Φ.final = Diffeomorph.refl (𝓘(ℝ).prod 𝓘(ℝ)) (ℝ × AddCircle p) ∞)
@@ -308,18 +323,20 @@ theorem compactFlux_cylinderAreaClosedForm_eq_zero_of_final_eq_refl
 
 section Hamiltonian
 
-/-- **The compactly supported flux group of the cylinder is trivial**: `Γ_(σ,c) = 0` for the area
-form `σ = dr ∧ dθ = d(r dθ)` of `ℝ × AddCircle p`, which is exact. -/
+/-- *The compactly supported flux group of the cylinder is trivial*: $`\Gamma_{\sigma,c} = 0` for
+the area form $`\sigma = dr \wedge d\theta = d(r\,d\theta)` of {lean}`ℝ × AddCircle p`, which is
+exact. -/
 theorem compactFluxGroup_cylinderAreaClosedForm_eq_bot :
     compactFluxGroup (cylinderAreaClosedForm p) = ⊥ :=
   compactFluxGroup_eq_bot_of_mem_exactForms
     ((coe_cylinderAreaClosedForm p).symm ▸ cylinderAreaForm_mem_exactForms p)
 
-/-- **Compactly supported shears are not compactly supported Hamiltonian.** For a compactly
-supported `g` with `∫ g ≠ 0`, the final map of the shear diffeotopy `(r, θ) ↦ (r, θ + t g(r))` of
-the cylinder does not lie in `Ham_c(ℝ × AddCircle p, dr ∧ dθ)`, although it is the endpoint of a
-compactly supported area-preserving isotopy with zero ordinary flux
-(`TauCeti.flux_cylinderShearDiffeotopy`): its compactly supported flux is nonzero, and the
+/-- *Compactly supported shears are not compactly supported Hamiltonian.* For a compactly supported
+{lean}`g` with $`\int g \neq 0`, the final map of the shear diffeotopy
+$`(r, \theta) \mapsto (r, \theta + t g(r))` of the cylinder does not lie in
+$`\operatorname{Ham}_c(\mathbb{R} \times \operatorname{AddCircle}(p), dr \wedge d\theta)`, although
+it is the endpoint of a compactly supported area-preserving isotopy with zero ordinary flux
+({name}`TauCeti.flux_cylinderShearDiffeotopy`): its compactly supported flux is nonzero, and the
 compactly supported flux group of the cylinder is trivial. -/
 theorem final_cylinderShearDiffeotopy_notMem_compactHamiltonianGroup (g : C^∞⟮𝓘(ℝ), ℝ; ℝ⟯)
     (hgc : HasCompactSupport g) (hg : ∫ r, g r ≠ 0) :
@@ -346,15 +363,17 @@ section Discontinuity
 open Filter Topology
 open scoped TauCeti.ManifoldWeakWhitney
 
-/-- **The endpoint compactly supported flux is not weakly continuous.** Let `G i` be smooth
-compactly supported functions with the same nonzero integral `c` which eventually vanish on each
-bounded subset of `ℝ`, for instance the translates `r ↦ g (r - R)` of a compactly supported `g`
-with `∫ g ≠ 0`, as `R → ∞`. The final maps `φ_i` of the shear diffeotopies along `G i` converge to
-the identity in the weak Whitney `C^∞` topology
-(`TauCeti.tendsto_timeSlice_cylinderShearDiffeotopy`), but their compactly supported fluxes are
-all equal and nonzero. Hence, for any `T₁` topology on `H¹_c(ℝ × AddCircle p)`, a function `F` of
-the endpoint which agrees with the compactly supported flux at every `φ_i` and vanishes at the
-identity is not continuous at the identity, even within the set of the `φ_i`. -/
+/-- *The endpoint compactly supported flux is not weakly continuous.* Let $`G(i)` be smooth
+compactly supported functions with the same nonzero integral {lean}`c` which eventually vanish on
+each bounded subset of $`\mathbb{R}`, for instance the translates $`r \mapsto g (r - R)` of a
+compactly supported $`g` with $`\int g \neq 0`, as $`R \to \infty`. The final maps $`\varphi_i` of
+the shear diffeotopies along $`G(i)` converge to the identity in the weak Whitney $`C^{\infty}`
+topology ({name}`TauCeti.tendsto_timeSlice_cylinderShearDiffeotopy`), but their compactly supported
+fluxes are all equal and nonzero. Hence, for any $`T_1` topology on
+$`H^1_c(\mathbb{R} \times \operatorname{AddCircle}(p))`, a function {lean}`F` of the endpoint which
+agrees with the compactly supported flux at every $`\varphi_i` and vanishes at the identity is not
+continuous at the identity, even within the set of the $`\varphi_i`.
+-/
 theorem not_continuousWithinAt_of_eq_compactFlux_cylinderShearDiffeotopy {ι : Type*}
     {l : Filter ι} [l.NeBot] {G : ι → C^∞⟮𝓘(ℝ), ℝ; ℝ⟯} (hGc : ∀ i, HasCompactSupport (G i))
     (hG : ∀ A : Set ℝ, Bornology.IsBounded A → ∀ᶠ i in l, ∀ r ∈ A, G i r = 0) {c : ℝ}

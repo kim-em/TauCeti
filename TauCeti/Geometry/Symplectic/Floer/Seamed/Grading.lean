@@ -6,110 +6,126 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Floer.Seamed.ConleyZehnder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The recapped Conley–Zehnder index on the reference-cylinder cover of seamed paths
 
-Let `φ` be a diffeomorphism of a manifold `M` preserving a nondegenerate two-form `σ`, and `C` the
-path component of a reference `φ⁻¹`-seamed path `γ₀`. The generators of the Floer complex of `φ`
-are the points of the **reference-cylinder cover** of `C`
-(`TauCeti.Floer.ReferenceCylinderCover γ₀ Iω Ic`) lying over the fixed points of `φ`, the lifts of
-the constant seamed paths; the other points of the cover are lifts of arbitrary seamed paths. The
-cover is attached to the joint kernel of two transgressions `Iω : H₂(Y_φ; ℤ) → ℝ` and
-`Ic : H₂(Y_φ; ℤ) → ℤ` on the tori swept out by loops of seamed paths. Its fibres are torsors under
-the period group `Γ ⊆ ℝ × ℤ`, the image of the two transgressions. This file recaps the
-Conley–Zehnder index through one reference cylinder along any fibre of this cover, and grades every
-point of the fibre by it; at a nondegenerate seamed orbit the recapped index is an integer, and
-the grading is that integer.
+Let $`\varphi` be a diffeomorphism of a manifold $`M` preserving a nondegenerate two-form $`\sigma`,
+and $`C` the path component of a reference $`\varphi^{-1}`-seamed path $`\gamma_0`. The generators
+of the Floer complex of $`\varphi` are the points of the *reference-cylinder cover* of $`C`
+({name}`TauCeti.Floer.ReferenceCylinderCover` applied to γ₀, Iω and Ic) lying over the fixed points
+of $`\varphi`, the lifts of the constant seamed paths; the other points of the cover are lifts of
+arbitrary seamed paths. The cover is attached to the joint kernel of two transgressions
+$`I_\omega : H_2(Y_\varphi; \mathbb{Z}) \to \mathbb{R}` and
+$`I_c : H_2(Y_\varphi; \mathbb{Z}) \to \mathbb{Z}` on the tori swept out by loops of seamed paths.
+Its fibres are torsors under the period group $`\Gamma \subseteq \mathbb{R} \times \mathbb{Z}`, the
+image of the two transgressions. This file recaps the Conley–Zehnder index through one reference
+cylinder along any fibre of this cover, and grades every point of the fibre by it; at a
+nondegenerate seamed orbit the recapped index is an integer, and the grading is that integer.
 
-**The recapped index.** Given a smooth reference cylinder `u` from `γ` to `γ₀`, a point `e` of the
-fibre over `γ` gets the Conley–Zehnder index through `u`
-(`TauCeti.Floer.IsSmoothReferenceCylinder.conleyZehnderIndex`) plus twice the second coordinate of
-the class of `Γ` by which `e` differs from the point of `u`
-(`TauCeti.Floer.IsSmoothReferenceCylinder.recappedConleyZehnderIndex`). At the point of `u` itself
-it is the index through `u` (`recappedConleyZehnderIndex_toReferenceCylinderCover_self`), and
-translating a point by a class `g` of `Γ` raises it by `2 g.2`
-(`IsSmoothReferenceCylinder.recappedConleyZehnderIndex_vadd`).
+*The recapped index.* Given a smooth reference cylinder $`u` from $`\gamma` to $`\gamma_0`, a point
+$`e` of the fibre over $`\gamma` gets the Conley–Zehnder index through $`u`
+({name}`TauCeti.Floer.IsSmoothReferenceCylinder.conleyZehnderIndex`) plus twice the second
+coordinate of the class of $`\Gamma` by which $`e` differs from the point of $`u`
+({forward}`TauCeti.Floer.IsSmoothReferenceCylinder.recappedConleyZehnderIndex`). At the point of
+$`u` itself it is the index through $`u`
+({forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.recappedConleyZehnderIndex_toReferenceCylinderCover_self)}`recappedConleyZehnderIndex_toReferenceCylinderCover_self`),
+and translating a point by a class $`g` of $`\Gamma` raises it by $`2 g_2`
+({forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.recappedConleyZehnderIndex_vadd)}`IsSmoothReferenceCylinder.recappedConleyZehnderIndex_vadd`).
 
-For an arbitrary `Ic` the recapped index is not the Conley–Zehnder index of the points of the
-fibre, and it depends on `u`. Its discrepancy is measured exactly, with no hypothesis on `Ic`. When
-the seam map is `D = dφ⁻¹`, at the point of another reference cylinder `u'` it is the index through
-`u'` plus twice the difference between `Ic` on the torus swept out by the loop that `u` and `u'`
-bound and the Chern transgression `ψ_c` of that loop
-(`IsSmoothReferenceCylinder.recappedConleyZehnderIndex_toReferenceCylinderCover`). Likewise, at the
-image of a point of the universal cover of `C` it is the index on the universal cover
-(`IsSmoothReferenceCylinder.universalCoverConleyZehnderIndex`) plus twice the same difference for
-the deck transformation involved (`IsSmoothReferenceCylinder.recappedConleyZehnderIndex_fiberMk`).
-So the recapped index is the Conley–Zehnder index, and does not depend on `u`, exactly when `Ic`
-reads the Chern transgression on the swept tori. The vertical Chern number
-`ψ_c = TauCeti.SmoothMappingTorus.verticalChernNumberHom`, the clutching class of the vertical
-tangent bundle of `Y_φ` on `H₂`, is such a homomorphism
-(`TauCeti.Floer.seamedChernTransgression_eq_verticalChernNumberHom`). With `Ic = ψ_c` the index
-recapped from `u` at the point of `u'` is the index through `u'`
-(`IsSmoothReferenceCylinder.`
-`recappedConleyZehnderIndex_toReferenceCylinderCover_verticalChernNumberHom`),
+For an arbitrary $`I_c` the recapped index is not the Conley–Zehnder index of the points of the
+fibre, and it depends on $`u`. Its discrepancy is measured exactly, with no hypothesis on $`I_c`.
+When the seam map is $`D = d\varphi^{-1}`, at the point of another reference cylinder $`u'` it is
+the index through $`u'` plus twice the difference between $`I_c` on the torus swept out by the loop
+that $`u` and $`u'` bound and the Chern transgression $`\psi_c` of that loop
+({forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.recappedConleyZehnderIndex_toReferenceCylinderCover)}`IsSmoothReferenceCylinder.recappedConleyZehnderIndex_toReferenceCylinderCover`).
+Likewise, at the image of a point of the universal cover of $`C` it is the index on the universal
+cover
+({name (full := TauCeti.Floer.IsSmoothReferenceCylinder.universalCoverConleyZehnderIndex)}`IsSmoothReferenceCylinder.universalCoverConleyZehnderIndex`)
+plus twice the same difference for the deck transformation involved
+({forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.recappedConleyZehnderIndex_fiberMk)}`IsSmoothReferenceCylinder.recappedConleyZehnderIndex_fiberMk`).
+So the recapped index is the Conley–Zehnder index, and does not depend on $`u`, exactly when $`I_c`
+reads the Chern transgression on the swept tori. The vertical Chern number $`\psi_c` =
+{name}`TauCeti.SmoothMappingTorus.verticalChernNumberHom`, the clutching class of the vertical
+tangent bundle of $`Y_{\varphi}` on $`H_2`, is such a homomorphism
+({name}`TauCeti.Floer.seamedChernTransgression_eq_verticalChernNumberHom`). With $`I_c = \psi_c` the
+index recapped from $`u` at the point of $`u'` is the index through $`u'`
+({name (full := TauCeti.Floer.IsSmoothReferenceCylinder)}`IsSmoothReferenceCylinder`.
+{forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.recappedConleyZehnderIndex_toReferenceCylinderCover_verticalChernNumberHom)}`recappedConleyZehnderIndex_toReferenceCylinderCover_verticalChernNumberHom`),
 at the image of a point of the universal cover it is the index there
-(`IsSmoothReferenceCylinder.recappedConleyZehnderIndex_fiberMk_verticalChernNumberHom`), and the
-recapped index and the grading do not depend on the reference cylinder
-(`IsSmoothReferenceCylinder.`
-`recappedConleyZehnderIndex_verticalChernNumberHom_eq_recappedConleyZehnderIndex`,
-`IsSmoothReferenceCylinder.recappedGrading_verticalChernNumberHom_eq_recappedGrading`).
+({forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.recappedConleyZehnderIndex_fiberMk_verticalChernNumberHom)}`IsSmoothReferenceCylinder.recappedConleyZehnderIndex_fiberMk_verticalChernNumberHom`),
+and the recapped index and the grading do not depend on the reference cylinder
+({name (full := TauCeti.Floer.IsSmoothReferenceCylinder)}`IsSmoothReferenceCylinder`.
+{forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.recappedConleyZehnderIndex_verticalChernNumberHom_eq_recappedConleyZehnderIndex)}`recappedConleyZehnderIndex_verticalChernNumberHom_eq_recappedConleyZehnderIndex`,
+{forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.recappedGrading_verticalChernNumberHom_eq_recappedGrading)}`IsSmoothReferenceCylinder.recappedGrading_verticalChernNumberHom_eq_recappedGrading`).
 
-Two points of a fibre differ by a class `g ∈ Γ`; their actions differ by the area `g.1`
-(`IsSmoothReferenceCylinder.referenceCylinderCoverAction_vadd`) and their recapped indices by
-`2 g.2`. So when `Iω` is the area transgression, a point of a fibre is determined by its action and
-its recapped index (`eq_iff_referenceCylinderCoverAction_eq_and_recappedConleyZehnderIndex_eq`), as
-the joint kernel defining the cover requires.
+Two points of a fibre differ by a class $`g \in \Gamma`; their actions differ by the area $`g_1`
+({name (full := TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverAction_vadd)}`IsSmoothReferenceCylinder.referenceCylinderCoverAction_vadd`)
+and their recapped indices by $`2 g_2`. So when $`I_\omega` is the area transgression, a point of a
+fibre is determined by its action and its recapped index
+({forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.eq_iff_referenceCylinderCoverAction_eq_and_recappedConleyZehnderIndex_eq)}`eq_iff_referenceCylinderCoverAction_eq_and_recappedConleyZehnderIndex_eq`),
+as the joint kernel defining the cover requires.
 
-**The grading.** The grading of a point of the fibre (`IsSmoothReferenceCylinder.recappedGrading`)
+*The grading.* The grading of a point of the fibre
+({forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.recappedGrading)}`IsSmoothReferenceCylinder.recappedGrading`)
 is the nearest integer to its recapped index, which is that index itself at a nondegenerate seamed
-orbit (`IsSmoothReferenceCylinder.recappedGrading_eq`). Translating by `g ∈ Γ` raises it by
-`2 g.2`. So for a fixed reference cylinder `u` the grading on the fibre over `γ` is well defined
-modulo the subgroup `2 I_c(Γ) ⊆ ℤ` of index shifts (`TauCeti.Floer.seamedIndexPeriodGroup`): its
-residue in `ℤ ⧸ 2 I_c(Γ)` is the same at every point of the fibre
-(`IsSmoothReferenceCylinder.mk_recappedGrading_eq`). This residue is defined through `u`. When `Ic`
-vanishes on `Γ` the subgroup is trivial (`TauCeti.Floer.seamedIndexPeriodGroup_eq_bot_iff`), and for
-a fixed `u` the grading is the same at every point of a fibre
-(`IsSmoothReferenceCylinder.recappedGrading_eq_recappedGrading_iff`).
+orbit
+({forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.recappedGrading_eq)}`IsSmoothReferenceCylinder.recappedGrading_eq`).
+Translating by $`g \in \Gamma` raises it by $`2 g_2`. So for a fixed reference cylinder $`u` the
+grading on the fibre over $`\gamma` is well defined modulo the subgroup
+$`2 I_c(\Gamma) \subseteq \mathbb{Z}` of index shifts
+({forward}`TauCeti.Floer.seamedIndexPeriodGroup`): its residue in $`\mathbb{Z} / 2 I_c(\Gamma)` is
+the same at every point of the fibre
+({forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.mk_recappedGrading_eq)}`IsSmoothReferenceCylinder.mk_recappedGrading_eq`).
+This residue is defined through $`u`. When $`I_c` vanishes on $`\Gamma` the subgroup is trivial
+({forward}`TauCeti.Floer.seamedIndexPeriodGroup_eq_bot_iff`), and for a fixed $`u` the grading is
+the same at every point of a fibre
+({forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.recappedGrading_eq_recappedGrading_iff)}`IsSmoothReferenceCylinder.recappedGrading_eq_recappedGrading_iff`).
 
 ## Main definitions
 
-* `TauCeti.Floer.seamedIndexPeriodGroup`: the subgroup `2 I_c(Γ)` of index shifts.
-* `TauCeti.Floer.IsSmoothReferenceCylinder.recappedConleyZehnderIndex`: the Conley–Zehnder index
-  through a reference cylinder, recapped along a fibre of the reference-cylinder cover by `Ic`.
-* `TauCeti.Floer.IsSmoothReferenceCylinder.recappedGrading`: the grading of a point of a fibre of
-  the reference-cylinder cover, through a reference cylinder.
+* {forward}`TauCeti.Floer.seamedIndexPeriodGroup`: the subgroup $`2 I_c(\Gamma)` of index shifts.
+* {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.recappedConleyZehnderIndex`: the Conley–Zehnder
+  index through a reference cylinder, recapped along a fibre of the reference-cylinder cover by
+  $`I_c`.
+* {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.recappedGrading`: the grading of a point of a
+  fibre of the reference-cylinder cover, through a reference cylinder.
 
 ## Main results
 
-* `IsSmoothReferenceCylinder.recappedConleyZehnderIndex_vadd`: the recapping law
-  `CZ(g +ᵥ e) = CZ(e) + 2 g.2`.
-* `IsSmoothReferenceCylinder.recappedConleyZehnderIndex_toReferenceCylinderCover`: at the point of
-  another reference cylinder the recapped index is the index through it, up to twice the
-  discrepancy between `Ic` and the Chern transgression.
-* `IsSmoothReferenceCylinder.recappedConleyZehnderIndex_fiberMk`: at the image of a point of the
-  universal cover it is the index on the universal cover, up to the same discrepancy.
-* `IsSmoothReferenceCylinder.`
-  `recappedConleyZehnderIndex_verticalChernNumberHom_eq_recappedConleyZehnderIndex`,
-  `IsSmoothReferenceCylinder.recappedGrading_verticalChernNumberHom_eq_recappedGrading`: with the
-  vertical Chern number as `Ic`, the recapped index and the grading do not depend on the reference
-  cylinder.
-* `eq_iff_referenceCylinderCoverAction_eq_and_recappedConleyZehnderIndex_eq`:
+* {forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.recappedConleyZehnderIndex_vadd)}`IsSmoothReferenceCylinder.recappedConleyZehnderIndex_vadd`:
+  the recapping law $`\operatorname{CZ}(g +_v e) = \operatorname{CZ}(e) + 2 g_2`.
+* {forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.recappedConleyZehnderIndex_toReferenceCylinderCover)}`IsSmoothReferenceCylinder.recappedConleyZehnderIndex_toReferenceCylinderCover`:
+  at the point of another reference cylinder the recapped index is the index through it, up to twice
+  the discrepancy between $`I_c` and the Chern transgression.
+* {forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.recappedConleyZehnderIndex_fiberMk)}`IsSmoothReferenceCylinder.recappedConleyZehnderIndex_fiberMk`:
+  at the image of a point of the universal cover it is the index on the universal cover, up to the
+  same discrepancy.
+* {name (full := TauCeti.Floer.IsSmoothReferenceCylinder)}`IsSmoothReferenceCylinder`.
+  {forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.recappedConleyZehnderIndex_verticalChernNumberHom_eq_recappedConleyZehnderIndex)}`recappedConleyZehnderIndex_verticalChernNumberHom_eq_recappedConleyZehnderIndex`,
+  {forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.recappedGrading_verticalChernNumberHom_eq_recappedGrading)}`IsSmoothReferenceCylinder.recappedGrading_verticalChernNumberHom_eq_recappedGrading`:
+  with the vertical Chern number as $`I_c`, the recapped index and the grading do not depend on the
+  reference cylinder.
+* {forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.eq_iff_referenceCylinderCoverAction_eq_and_recappedConleyZehnderIndex_eq)}`eq_iff_referenceCylinderCoverAction_eq_and_recappedConleyZehnderIndex_eq`:
   a point of a fibre is determined by its action and its recapped index.
-* `IsSmoothReferenceCylinder.exists_int_recappedConleyZehnderIndex_eq`,
-  `IsSmoothReferenceCylinder.recappedGrading_eq`: at a nondegenerate seamed orbit the
-  recapped index is an integer, the grading.
-* `IsSmoothReferenceCylinder.recappedGrading_vadd`,
-  `IsSmoothReferenceCylinder.mk_recappedGrading_eq`: the recapping law of the grading
-  and its residue modulo `2 I_c(Γ)` on a fibre, for a fixed reference cylinder.
+* {forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.exists_int_recappedConleyZehnderIndex_eq)}`IsSmoothReferenceCylinder.exists_int_recappedConleyZehnderIndex_eq`,
+  {forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.recappedGrading_eq)}`IsSmoothReferenceCylinder.recappedGrading_eq`:
+  at a nondegenerate seamed orbit the recapped index is an integer, the grading.
+* {forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.recappedGrading_vadd)}`IsSmoothReferenceCylinder.recappedGrading_vadd`,
+  {forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.mk_recappedGrading_eq)}`IsSmoothReferenceCylinder.mk_recappedGrading_eq`:
+  the recapping law of the grading and its residue modulo $`2 I_c(\Gamma)` on a fibre, for a fixed
+  reference cylinder.
 
 ## References
 
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori,
-  I*, J. Symplectic Geom. **3** (2005), 221–311, §3.1 (the covers of the space of sections of the
+  I*, J. Symplectic Geom. *3* (2005), 221–311, §3.1 (the covers of the space of sections of the
   mapping torus and their grading).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7**, AMS, 1999, Lecture 2 (the Conley–Zehnder index and its change under
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7*, AMS, 1999, Lecture 2 (the Conley–Zehnder index and its change under
   recapping).
 -/
 
@@ -132,11 +148,12 @@ variable {F : Type} [TopologicalSpace F] {φ : F ≃ₜ F} (γ₀ : SeamedPath �
   (Ic : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
     (TopCat.of (MappingTorus φ)) →+ ℤ)
 
-/-- **The index shifts of the period group**, the subgroup `2 I_c(Γ) ⊆ ℤ` of twice the second
-coordinates of the classes of the period group `Γ` of the path component of `γ₀`. Translating a
-point of the reference-cylinder cover by a class `g ∈ Γ` shifts its recapped Conley–Zehnder index
-by `2 g.2` (`TauCeti.Floer.IsSmoothReferenceCylinder.recappedConleyZehnderIndex_vadd`), so on a
-fibre the grading defined through one reference cylinder is well defined modulo this subgroup. -/
+/-- *The index shifts of the period group*, the subgroup $`2 I_c(\Gamma) \subseteq \mathbb{Z}` of
+twice the second coordinates of the classes of the period group $`\Gamma` of the path component of
+{lean}`γ₀`. Translating a point of the reference-cylinder cover by a class $`g \in \Gamma` shifts
+its recapped Conley–Zehnder index by $`2 g_2`
+({forward}`TauCeti.Floer.IsSmoothReferenceCylinder.recappedConleyZehnderIndex_vadd`), so on a fibre
+the grading defined through one reference cylinder is well defined modulo this subgroup. -/
 def seamedIndexPeriodGroup : AddSubgroup ℤ :=
   (seamedPeriodGroup γ₀ Iω Ic).map (2 • AddMonoidHom.snd ℝ ℤ)
 
@@ -147,7 +164,7 @@ theorem mem_seamedIndexPeriodGroup_iff {k : ℤ} :
     k ∈ seamedIndexPeriodGroup γ₀ Iω Ic ↔ ∃ g ∈ seamedPeriodGroup γ₀ Iω Ic, 2 * g.2 = k := by
   simp [seamedIndexPeriodGroup, two_mul]
 
-/-- **The index shifts are trivial exactly when `Ic` vanishes on the period group**, the case of
+/-- *The index shifts are trivial exactly when {lean}`Ic` vanishes on the period group*, the case of
 an integer grading. -/
 theorem seamedIndexPeriodGroup_eq_bot_iff :
     seamedIndexPeriodGroup γ₀ Iω Ic = ⊥ ↔ ∀ g ∈ seamedPeriodGroup γ₀ Iω Ic, g.2 = 0 := by
@@ -191,13 +208,14 @@ variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompac
   [SemilocallySimplyConnectedSpace (pathComponent γ₀)]
 
 include h hD hDσ hφ₀ hφ₀₁ hΦ hΦσ in
-/-- **The Conley–Zehnder index through `u`, recapped along the fibre over `γ` of the
-reference-cylinder cover.** Given one reference cylinder `u` from `γ` to `γ₀`, a point `e` of the
-fibre over `γ` gets the index of `Φ` through `u` plus twice the second coordinate of the class of
-the period group by which `e` differs from the point of `u`. For an arbitrary `Ic` this depends on
-`u`. At the point of another reference cylinder `u'` it is the index of `Φ` through `u'` up to twice
-the discrepancy between `Ic` and the Chern transgression on the torus that `u` and `u'` bound
-(`IsSmoothReferenceCylinder.recappedConleyZehnderIndex_toReferenceCylinderCover`). -/
+/-- *The Conley–Zehnder index through {lean}`u`, recapped along the fibre over {lean}`γ` of the
+reference-cylinder cover.* Given one reference cylinder {lean}`u` from {lean}`γ` to {lean}`γ₀`, a
+point {lean}`e` of the fibre over {lean}`γ` gets the index of {lean}`Φ` through {lean}`u` plus twice
+the second coordinate of the class of the period group by which {lean}`e` differs from the point of
+{lean}`u`. For an arbitrary {lean}`Ic` this depends on {lean}`u`. At the point of another reference
+cylinder $`u'` it is the index of {lean}`Φ` through $`u'` up to twice the discrepancy between
+{lean}`Ic` and the Chern transgression on the torus that {lean}`u` and $`u'` bound
+({forward}`IsSmoothReferenceCylinder.recappedConleyZehnderIndex_toReferenceCylinderCover`). -/
 def recappedConleyZehnderIndex
     (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u)
     (e : referenceCylinderCoverProj γ₀ Iω Ic ⁻¹' {⟨γ, hu.mem_pathComponent⟩}) : ℝ :=
@@ -213,8 +231,8 @@ theorem recappedConleyZehnderIndex_def
         2 * ((e -ᵥ hu.toReferenceCylinderCover Iω Ic : seamedPeriodGroup γ₀ Iω Ic) : ℝ × ℤ).2 :=
   (rfl)
 
-/-- The recapped index at the point of the reference cylinder `u` used to define it is the index
-of `Φ` through `u`. -/
+/-- The recapped index at the point of the reference cylinder {lean}`u` used to define it is the
+index of {lean}`Φ` through {lean}`u`. -/
 @[simp]
 theorem recappedConleyZehnderIndex_toReferenceCylinderCover_self
     (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u) :
@@ -224,9 +242,9 @@ theorem recappedConleyZehnderIndex_toReferenceCylinderCover_self
   rw [recappedConleyZehnderIndex_def, vsub_self]
   simp
 
-/-- **The recapping law on the reference-cylinder cover.** Translating a point of a fibre by a
-class `g` of the period group raises its index by `2 g.2`, twice the second transgression of
-`g`. -/
+/-- *The recapping law on the reference-cylinder cover.* Translating a point of a fibre by a
+class {lean}`g` of the period group raises its index by $`2 g_2`, twice the second transgression of
+{lean}`g`. -/
 @[simp]
 theorem recappedConleyZehnderIndex_vadd
     (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u)
@@ -240,7 +258,7 @@ theorem recappedConleyZehnderIndex_vadd
   push_cast
   ring
 
-/-- **Two points of a fibre differ by a class of the period group**: their indices differ by twice
+/-- *Two points of a fibre differ by a class of the period group*: their indices differ by twice
 its second coordinate. -/
 theorem recappedConleyZehnderIndex_sub_recappedConleyZehnderIndex
     (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u)
@@ -263,10 +281,10 @@ theorem recappedConleyZehnderIndex_eq_recappedConleyZehnderIndex_iff
     recappedConleyZehnderIndex_sub_recappedConleyZehnderIndex]
   simp
 
-/-- **The index on the reference-cylinder cover at a nondegenerate seamed orbit is an integer.**
-If `Φ` starts at the identity and `Φ(1)` agrees with the seam map `D (γ 0)` on no nonzero vector,
-as the linearized flow along a nondegenerate seamed orbit does, the index of every point of the
-fibre over `γ` is an integer. -/
+/-- *The index on the reference-cylinder cover at a nondegenerate seamed orbit is an integer.* If
+{lean}`Φ` starts at the identity and $`\Phi(1)` agrees with the seam map $`D (\gamma 0)` on no
+nonzero vector, as the linearized flow along a nondegenerate seamed orbit does, the index of every
+point of the fibre over {lean}`γ` is an integer. -/
 theorem exists_int_recappedConleyZehnderIndex_eq
     (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u) (hΦ₀ : ∀ v, Φ 0 v = v)
     (hΦ₁ : ∀ v, Φ 1 v = D (γ.val 0) v → v = 0)
@@ -278,9 +296,9 @@ theorem exists_int_recappedConleyZehnderIndex_eq
 
 /-! ### The grading -/
 
-/-- **The grading of a point of the reference-cylinder cover through `u`**: the nearest integer to
-its recapped Conley–Zehnder index, which is that index itself at a nondegenerate seamed orbit
-(`IsSmoothReferenceCylinder.recappedGrading_eq`). -/
+/-- *The grading of a point of the reference-cylinder cover through {lean}`u`*: the nearest integer
+to its recapped Conley–Zehnder index, which is that index itself at a nondegenerate seamed orbit
+({forward}`IsSmoothReferenceCylinder.recappedGrading_eq`). -/
 def recappedGrading (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u)
     (e : referenceCylinderCoverProj γ₀ Iω Ic ⁻¹' {⟨γ, hu.mem_pathComponent⟩}) : ℤ :=
   round (hu.recappedConleyZehnderIndex h hD hDσ hφ₀ hφ₀₁ hΦ hΦσ Iω Ic e)
@@ -293,8 +311,8 @@ theorem recappedGrading_def
       round (hu.recappedConleyZehnderIndex h hD hDσ hφ₀ hφ₀₁ hΦ hΦσ Iω Ic e) :=
   (rfl)
 
-/-- The grading at the point of the reference cylinder `u` used to define it is the nearest
-integer to the index of `Φ` through `u`. -/
+/-- The grading at the point of the reference cylinder {lean}`u` used to define it is the nearest
+integer to the index of {lean}`Φ` through {lean}`u`. -/
 @[simp]
 theorem recappedGrading_toReferenceCylinderCover_self
     (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u) :
@@ -317,8 +335,8 @@ theorem recappedGrading_eq
       hΦ₁ e
   rw [recappedGrading_def, hk, round_intCast]
 
-/-- **The recapping law of the grading.** Translating a point of a fibre by a class `g` of the
-period group raises its grading by `2 g.2`. -/
+/-- *The recapping law of the grading.* Translating a point of a fibre by a class {lean}`g` of the
+period group raises its grading by $`2 g_2`. -/
 @[simp]
 theorem recappedGrading_vadd
     (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u)
@@ -330,8 +348,8 @@ theorem recappedGrading_vadd
     recappedConleyZehnderIndex_vadd, ← round_add_intCast, Int.cast_mul,
     Int.cast_ofNat]
 
-/-- **Two points of a fibre have the same grading exactly when the class of the period group by
-which they differ has second coordinate zero.** In particular, when `Ic` vanishes on the period
+/-- *Two points of a fibre have the same grading exactly when the class of the period group by
+which they differ has second coordinate zero.* In particular, when {lean}`Ic` vanishes on the period
 group the grading is the same at every point of a fibre. -/
 theorem recappedGrading_eq_recappedGrading_iff
     (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u)
@@ -342,10 +360,11 @@ theorem recappedGrading_eq_recappedGrading_iff
   conv_lhs => rw [← vsub_vadd e' e, recappedGrading_vadd]
   omega
 
-/-- **The residue grading on a fibre.** For a fixed reference cylinder `u`, the gradings of the
-points of the fibre over `γ` of the reference-cylinder cover agree modulo the index shifts
-`2 I_c(Γ)` of the period group, so they have a common residue in `ℤ ⧸ 2 I_c(Γ)`. This residue is
-defined through `u`; for an arbitrary `Ic` it may depend on `u`. -/
+/-- *The residue grading on a fibre.* For a fixed reference cylinder {lean}`u`, the gradings of the
+points of the fibre over {lean}`γ` of the reference-cylinder cover agree modulo the index shifts
+$`2 I_c(\Gamma)` of the period group, so they have a common residue in
+$`\mathbb{Z} / 2 I_c(\Gamma)`. This residue is defined through {lean}`u`; for an arbitrary
+{lean}`Ic` it may depend on {lean}`u`. -/
 theorem mk_recappedGrading_eq
     (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u)
     (e' e : referenceCylinderCoverProj γ₀ Iω Ic ⁻¹' {⟨γ, hu.mem_pathComponent⟩}) :
@@ -388,12 +407,14 @@ variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [LocallyComp
   [SemilocallySimplyConnectedSpace (pathComponent γ₀)]
 
 include hσ G in
-/-- **The recapped index at the point of another reference cylinder.** Let `D = dφ⁻¹`, and `u`,
-`u'` two reference cylinders from `γ` to `γ₀`, bounding the loop `ℓ` of seamed paths that runs from
-`γ₀` backwards through `u` to `γ` and forwards through `u'` back to `γ₀`. At the point of `u'` the
-index recapped from `u` is the Conley–Zehnder index of `Φ` through `u'` plus twice the difference
-between `Ic` on the torus swept out by `ℓ` and the Chern transgression of `ℓ`. So it is the index
-through `u'` exactly when `Ic` reads the Chern transgression on that torus. -/
+/-- *The recapped index at the point of another reference cylinder.* Let $`D = d\varphi^{-1}`, and
+{lean}`u`, {lean}`u'` two reference cylinders from {lean}`γ` to {lean}`γ₀`, bounding the loop
+$`\mathcal{l}` of seamed paths that runs from {lean}`γ₀` backwards through {lean}`u` to {lean}`γ`
+and forwards through {lean}`u'` back to {lean}`γ₀`. At the point of {lean}`u'` the index recapped
+from {lean}`u` is the Conley–Zehnder index of {lean}`Φ` through {lean}`u'` plus twice the difference
+between {lean}`Ic` on the torus swept out by $`\mathcal{l}` and the Chern transgression of
+$`\mathcal{l}`. So it is the index through {lean}`u'` exactly when {lean}`Ic` reads the Chern
+transgression on that torus. -/
 theorem recappedConleyZehnderIndex_toReferenceCylinderCover
     (hDφ : ∀ x v, D x v = mfderiv I I φ.symm x v)
     (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u)
@@ -414,12 +435,13 @@ theorem recappedConleyZehnderIndex_toReferenceCylinderCover
   simp only [AddMonoidHom.comp_apply, AddMonoidHom.prod_apply]
   ring
 
-/-- **The recapped index at the image of a point of the universal cover.** Let `e` be a point of the
-fibre over `γ` of the universal cover, the image of the point of `u` under a loop `g` of seamed
-paths at `γ₀`. At the image of `e` in the reference-cylinder cover the index recapped from `u` is
-the index on the universal cover at `e` plus twice the difference between `Ic` on the torus swept
-out by `g` and the Chern transgression of `g`. So it is the index on the universal cover exactly
-when `Ic` reads the Chern transgression on that torus. -/
+/-- *The recapped index at the image of a point of the universal cover.* Let {lean}`e` be a point of
+the fibre over {lean}`γ` of the universal cover, the image of the point of {lean}`u` under a loop
+{lean}`g` of seamed paths at {lean}`γ₀`. At the image of {lean}`e` in the reference-cylinder cover
+the index recapped from {lean}`u` is the index on the universal cover at {lean}`e` plus twice the
+difference between {lean}`Ic` on the torus swept out by {lean}`g` and the Chern transgression of
+{lean}`g`. So it is the index on the universal cover exactly when {lean}`Ic` reads the Chern
+transgression on that torus. -/
 theorem recappedConleyZehnderIndex_fiberMk
     (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u)
     (g : FundamentalGroup (pathComponent γ₀) (pathComponentSelf γ₀))
@@ -471,11 +493,11 @@ variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [LocallyComp
   [SemilocallySimplyConnectedSpace (pathComponent γ₀)]
 
 include hσ G in
-/-- **With the vertical Chern number, the index recapped from `u` at the point of `u'` is the
-index through `u'`.** Let `D = dφ⁻¹`, and take for the second transgression `Ic` of the
-reference-cylinder cover the vertical Chern number `ψ_c`. For two reference cylinders `u`, `u'`
-from `γ` to `γ₀`, the index recapped from `u` at the point of `u'` is the Conley–Zehnder index of
-`Φ` through `u'`. -/
+/-- *With the vertical Chern number, the index recapped from {lean}`u` at the point of {lean}`u'` is
+the index through {lean}`u'`.* Let $`D = d\varphi^{-1}`, and take for the second transgression
+$`I_c` of the reference-cylinder cover the vertical Chern number $`\psi_c`. For two reference
+cylinders {lean}`u`, {lean}`u'` from {lean}`γ` to {lean}`γ₀`, the index recapped from {lean}`u` at
+the point of {lean}`u'` is the Conley–Zehnder index of {lean}`Φ` through {lean}`u'`. -/
 theorem recappedConleyZehnderIndex_toReferenceCylinderCover_verticalChernNumberHom
     (hDφ : ∀ x v, D x v = mfderiv I I φ.symm x v)
     (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u)
@@ -487,9 +509,10 @@ theorem recappedConleyZehnderIndex_toReferenceCylinderCover_verticalChernNumberH
   rw [recappedConleyZehnderIndex_toReferenceCylinderCover hσ h G hD hDσ hφ₀ hφ₀₁ hΦ hΦσ hDφ hu
       hu', seamedChernTransgression_eq_verticalChernNumberHom, sub_self, mul_zero, add_zero]
 
-/-- **With the vertical Chern number, the recapped index is the index on the universal cover.**
-Taking for `Ic` the vertical Chern number `ψ_c`, the index recapped from `u` at the image of a point
-`e` of the universal cover is the Conley–Zehnder index on the universal cover at `e`. -/
+/-- *With the vertical Chern number, the recapped index is the index on the universal cover.* Taking
+for $`I_c` the vertical Chern number $`\psi_c`, the index recapped from {lean}`u` at the image of a
+point {lean}`e` of the universal cover is the Conley–Zehnder index on the universal cover at
+{lean}`e`. -/
 theorem recappedConleyZehnderIndex_fiberMk_verticalChernNumberHom
     (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u)
     (g : FundamentalGroup (pathComponent γ₀) (pathComponentSelf γ₀))
@@ -505,10 +528,11 @@ theorem recappedConleyZehnderIndex_fiberMk_verticalChernNumberHom
     seamedChernTransgression_eq_verticalChernNumberHom, sub_self, mul_zero, add_zero]
 
 include hσ G in
-/-- **With the vertical Chern number, the recapped index does not depend on the reference
-cylinder.** Let `D = dφ⁻¹` and take for `Ic` the vertical Chern number `ψ_c`. For two reference
-cylinders `u`, `u'` from `γ` to `γ₀`, the indices recapped from `u` and from `u'` agree at every
-point of the fibre over `γ` of the reference-cylinder cover. -/
+/-- *With the vertical Chern number, the recapped index does not depend on the reference cylinder.*
+Let $`D = d\varphi^{-1}` and take for $`I_c` the vertical Chern number $`\psi_c`. For two reference
+cylinders {lean}`u`, {lean}`u'` from {lean}`γ` to {lean}`γ₀`, the indices recapped from {lean}`u`
+and from {lean}`u'` agree at every point of the fibre over {lean}`γ` of the reference-cylinder
+cover. -/
 theorem recappedConleyZehnderIndex_verticalChernNumberHom_eq_recappedConleyZehnderIndex
     (hDφ : ∀ x v, D x v = mfderiv I I φ.symm x v)
     (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u)
@@ -527,10 +551,11 @@ theorem recappedConleyZehnderIndex_verticalChernNumberHom_eq_recappedConleyZehnd
     recappedConleyZehnderIndex_toReferenceCylinderCover_self]
 
 include hσ G in
-/-- **With the vertical Chern number, the grading does not depend on the reference cylinder.** Let
-`D = dφ⁻¹` and take for `Ic` the vertical Chern number `ψ_c`. For two reference cylinders `u`, `u'`
-from `γ` to `γ₀`, the gradings through `u` and through `u'` agree at every point of the fibre over
-`γ` of the reference-cylinder cover. -/
+/-- *With the vertical Chern number, the grading does not depend on the reference cylinder.* Let
+$`D = d\varphi^{-1}` and take for $`I_c` the vertical Chern number $`\psi_c`. For two reference
+cylinders {lean}`u`, {lean}`u'` from {lean}`γ` to {lean}`γ₀`, the gradings through {lean}`u` and
+through {lean}`u'` agree at every point of the fibre over {lean}`γ` of the reference-cylinder cover.
+-/
 theorem recappedGrading_verticalChernNumberHom_eq_recappedGrading
     (hDφ : ∀ x v, D x v = mfderiv I I φ.symm x v)
     (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u)
@@ -571,11 +596,11 @@ variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [LocallyComp
   [LocallyPathConnectedSpace (pathComponent γ₀)]
   [SemilocallySimplyConnectedSpace (pathComponent γ₀)]
 
-/-- **A point of a fibre of the reference-cylinder cover is determined by its action and its
-recapped Conley–Zehnder index.** For the area transgression and any `Ic`, two points of the fibre
-over `γ` differ by a class `g` of the period group, which lowers the action by `g.1` and raises the
-recapped index by `2 g.2`; so they are equal exactly when they have the same action, for any
-Hamiltonian `Ham`, and the same recapped index. -/
+/-- *A point of a fibre of the reference-cylinder cover is determined by its action and its recapped
+Conley–Zehnder index.* For the area transgression and any {lean}`Ic`, two points of the fibre over
+{lean}`γ` differ by a class $`g` of the period group, which lowers the action by $`g_1` and raises
+the recapped index by $`2 g_2`; so they are equal exactly when they have the same action, for any
+Hamiltonian {lean}`Ham`, and the same recapped index. -/
 theorem eq_iff_referenceCylinderCoverAction_eq_and_recappedConleyZehnderIndex_eq
     (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u) (Ham : ℝ → M → ℝ)
     {e' e : referenceCylinderCoverProj γ₀ (SmoothMappingTorus.areaTransgression hσ hσc) Ic ⁻¹'

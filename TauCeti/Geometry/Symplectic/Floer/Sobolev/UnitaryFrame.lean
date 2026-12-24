@@ -11,91 +11,109 @@ import TauCeti.Analysis.Sobolev.Cylinder.Frame
 import TauCeti.Geometry.Symplectic.AlmostComplex.Frame
 import TauCeti.Geometry.Symplectic.Complex.InnerProductSpace
 import TauCeti.Geometry.Symplectic.FrameTrivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized Floer operator at a nondegenerate orbit in a unitary frame
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, `x` a one-periodic orbit of a
-one-periodic Hamiltonian `H` with `x(0)` a nondegenerate fixed point of the time-one map, and
-`J_t(y)` a family of almost complex structures. At the stationary cylinder `u(s, t) = x(t)` the
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space, $`x` a one-periodic orbit of a
+one-periodic Hamiltonian $`H` with $`x(0)` a nondegenerate fixed point of the time-one map, and
+$`J_t(y)` a family of almost complex structures. At the stationary cylinder $`u(s, t) = x(t)` the
 linearized Floer operator is the translation-invariant operator
 
-`D_u = ∂s + J_t(x(t)) (∂t - S_t)`,  `S_t = dX_{H_t}(x(t))`.
+$`D_u = \partial s + J_t(x(t)) (\partial t - S_t)`,  $`S_t = dX_{H_t}(x(t))`.
 
-This file proves that for every exponent `2 ≤ p < ∞` its realization
-`D_u : W^{1,p}(ℝ × S¹, V) → Lᵖ(ℝ × S¹, V)` (`TauCeti.SymplecticForm.floerSobolevOperator p`) is an
-isomorphism of Banach spaces: the invertible block of a stationary cylinder over a nondegenerate
-orbit, for a general loop `J_t(x(t))` rather than only the constant structure `i` of a unitary
-trivialization. For `p = 2` this is the setting of the linear Fredholm theory, and for `p > 2` that
-of the nonlinear Floer section, whose elements are continuous.
+This file proves that for every exponent $`2 \le p < \infty` its realization
+$`D_u : W^{1,p}(\mathbb{R} \times S^1, V) \to L^p(\mathbb{R} \times S^1, V)`
+({name}`TauCeti.SymplecticForm.floerSobolevOperator` at exponent $`p`) is an isomorphism of Banach
+spaces: the invertible block of a stationary cylinder over a nondegenerate orbit, for a general loop
+$`J_t(x(t))` rather than only the constant structure $`i` of a unitary trivialization. For $`p = 2`
+this is the setting of the linear Fredholm theory, and for $`p > 2` that of the nonlinear Floer
+section, whose elements are continuous.
 
-The loop of structures is straightened by a **unitary frame**: a `C²` one-periodic family of
-invertible maps `Φ_t : F → V` from a finite-dimensional complex inner product space, carrying
-`Im ⟪·, ·⟫` to `ω` and `i` to `J_t(x(t))`. Such a frame makes every `J_t(x(t))` compatible with
-`ω` (`TauCeti.SymplecticForm.compatible_of_isInvertible_of_forall_eq_im_inner`).
+The loop of structures is straightened by a *unitary frame*: a $`C^2` one-periodic family of
+invertible maps $`\Phi_t : F \to V` from a finite-dimensional complex inner product space, carrying
+$`\operatorname{Im} \langle \cdot, \cdot \rangle` to $`\omega` and $`i` to $`J_t(x(t))`. Such a
+frame makes every $`J_t(x(t))` compatible with $`\omega`
+({name}`TauCeti.SymplecticForm.compatible_of_isInvertible_of_forall_eq_im_inner`).
 
-* **The loop in the frame.** Read in the frame, `S` becomes the `C¹` loop
-  `S'_t = Φ_t⁻¹ (S_t Φ_t - Φ_t')` (`TauCeti.trivializedCoeff`), infinitesimally symplectic for
-  `Im ⟪·, ·⟫`, and `det (1 - Ψ'(1)) ≠ 0` for the return map `Ψ'(1)` of `ζ' = S'_t ζ`, since the
-  return maps of `S` and `S'` are conjugate and the orbit is nondegenerate
-  (`TauCeti.SymplecticForm.exists_loop_eq_trivializedCoeff`).
-* **Conjugation.** `D_u` is the stationary cylinder operator `∂s + J_t(x(t)) (∂t - S_t)`
-  (`TauCeti.SymplecticForm.floerJetCoeff_eq_stationaryJetCoeff`). Reading sections in the frame
-  and multiplying values by `Φ⁻¹` are isomorphisms of `W^{1,p}` and of `Lᵖ`, and they carry `D_u`
-  to the stationary cylinder operator `D_F = ∂s + i (∂t - S')` on `F`
-  (`TauCeti.CylinderSobolev.isInvertible_jetOperator_firstOrderJetCoeff_trivializedCoeff_iff`).
-* **The unitary trivialization.** `D_F` is an isomorphism `W^{1,p}(F) ≃ Lᵖ(F)`
-  (`TauCeti.Floer.isInvertible_jetOperator_stationaryJetCoeff_comp_subtypeL`).
+* *The loop in the frame.* Read in the frame, $`S` becomes the $`C^1` loop
+  $`S'_t = \Phi_t^{-1} (S_t \Phi_t - \Phi_t')` ({name}`TauCeti.trivializedCoeff`), infinitesimally
+  symplectic for $`\operatorname{Im} \langle \cdot, \cdot \rangle`, and $`\det (1 - \Psi'(1)) \ne 0`
+  for the return map $`\Psi'(1)` of $`\zeta' = S'_t \zeta`, since the return maps of $`S` and $`S'`
+  are conjugate and the orbit is nondegenerate
+  ({name}`TauCeti.SymplecticForm.exists_loop_eq_trivializedCoeff`).
+* *Conjugation.* $`D_u` is the stationary cylinder operator
+  $`\partial s + J_t(x(t)) (\partial t - S_t)`
+  ({name}`TauCeti.SymplecticForm.floerJetCoeff_eq_stationaryJetCoeff`). Reading sections in the
+  frame and multiplying values by $`\Phi^{-1}` are isomorphisms of $`W^{1,p}` and of $`L^p`, and
+  they carry $`D_u` to the stationary cylinder operator $`D_F = \partial s + i (\partial t - S')` on
+  $`F`
+  ({name}`TauCeti.CylinderSobolev.isInvertible_jetOperator_firstOrderJetCoeff_trivializedCoeff_iff`).
+* *The unitary trivialization.* $`D_F` is an isomorphism $`W^{1,p}(F) \simeq L^p(F)`
+  ({name}`TauCeti.Floer.isInvertible_jetOperator_stationaryJetCoeff_comp_subtypeL`).
 
-When the inner product of `V` is the metric `ω(·, J₀ ·)` of a structure `J₀` with a frame
-`Φ : F ≃ V`, the unitary frames `Ψ_t` of a `C²` loop of compatible structures
-(`TauCeti.SymplecticForm.unitaryFrame`) give the frame `Ψ_t Φ`, so the operator is invertible
-for every such loop.
+When the inner product of $`V` is the metric $`\omega(\cdot, J_0 \cdot)` of a structure $`J_0` with
+a frame $`\Phi : F \simeq V`, the unitary frames $`\Psi_t` of a $`C^2` loop of compatible structures
+({name}`TauCeti.SymplecticForm.unitaryFrame`) give the frame $`\Psi_t \Phi`, so the operator is
+invertible for every such loop.
 
-The same frames serve away from a single orbit. In `F` with `ω = Im ⟪·, ·⟫`, every
-`ω`-compatible structure has a unitary frame depending `C²` on `C²` families, and the linearized
-Floer operator `D_u - c(s)` along a map `u` of the cylinder, read in a frame carrying `i` to
-`J(z, u z)`, is near the ends the stationary operator `∂s + i (∂t - T_t)` of a loop `T` on the
-circle. These pointwise facts are shared by the Fredholm theory on weighted spaces
-(`TauCeti.SymplecticForm.isFredholm_floerWeightedSobolevOperator_of_cylindrical_of_compatible`)
-and on `W^{1,p}`
-(`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible_of_two_le`).
+The same frames serve away from a single orbit. In $`F` with
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, every $`\omega`-compatible structure has
+a unitary frame depending $`C^2` on $`C^2` families, and the linearized Floer operator $`D_u - c(s)`
+along a map $`u` of the cylinder, read in a frame carrying $`i` to $`J(z, u(z))`, is near the ends
+the stationary operator $`\partial s + i (\partial t - T_t)` of a loop $`T` on the circle. These
+pointwise facts are shared by the Fredholm theory on weighted spaces
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.FrameFredholm")}`TauCeti.SymplecticForm.isFredholm_floerWeightedSobolevOperator_of_cylindrical_of_compatible`)
+and on $`W^{1,p}`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.W1pFredholm")}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible_of_two_le`).
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt_of_frame`: `D_u` is an isomorphism
-  `W^{1,p} ≃ Lᵖ` for every `2 ≤ p < ∞`.
-* `range_floerSobolevOperator_eq_top_of_isNondegenerateFixedPt_of_frame`: `D_u` is onto.
-* `isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt_of_compatible`: the same for a `C²`
-  one-periodic loop of compatible structures along `x`, through its unitary frames.
-* `isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt`,
-  `range_floerSobolevOperator_eq_top_of_isNondegenerateFixedPt`: the case of the identity frame, a
-  unitary trivialization with `ω = Im ⟪·, ·⟫` and `J = i`, on `W^{1,p}` for every `2 ≤ p < ∞`.
-* `isInvertible_stationarySobolevOperator_of_compatible`: in a unitary trivialization, the
-  stationary cylinder operator `∂s + J_t (∂t - S_t)` over a nondegenerate orbit is invertible on
-  `W^{1,2}` for every `C²` loop of compatible structures, which need not be the structures of a
-  Floer datum along the orbit. On a punctured surface it serves both as the model of an end and as
-  an invertible operator with a prescribed constant principal part.
-* `exists_unitaryFrame`: every `ω`-compatible structure `J` on `F`, `ω = Im ⟪·, ·⟫`, has a
-  unitary frame `G J`, invertible, symplectic from `Im ⟪·, ·⟫` to `ω` and carrying `i` to `J`,
-  depending `C^n` on `C^n` families.
-* `exists_loop_isInvertible_jetOperator_stationaryJetCoeff`: read in a loop of unitary frames,
-  `S_t - δ J_t`, `S_t = dX_{H_t}(x(t))`, becomes a loop `T` on the circle, and when its return map
-  is nondegenerate the stationary cylinder operator `∂s + i (∂t - T_t)` is an isomorphism
-  `W^{1,p} ≃ Lᵖ` for every `2 ≤ p < ∞`, with the same loop `T` for every `p`.
-* `firstOrderJetCoeff_frame_eq_stationaryJetCoeff`: where the data, the map and the weight slope
-  are those of a stationary cylinder, read in a frame equal to a loop of frames, `D_u - c(s)` is
-  the stationary cylinder operator `∂s + i (∂t - T_t)`
-  (from `TauCeti.SymplecticForm.floerLinearizationCoeff_sub_smul_eq_of_eventuallyEq`).
+* {forward (full := TauCeti.SymplecticForm.isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt_of_frame)}`isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt_of_frame`:
+  $`D_u` is an isomorphism $`W^{1,p} \simeq L^p` for every $`2 \le p < \infty`.
+* {forward (full := TauCeti.SymplecticForm.range_floerSobolevOperator_eq_top_of_isNondegenerateFixedPt_of_frame)}`range_floerSobolevOperator_eq_top_of_isNondegenerateFixedPt_of_frame`:
+  $`D_u` is onto.
+* {forward (full := TauCeti.SymplecticForm.isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt_of_compatible)}`isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt_of_compatible`:
+  the same for a $`C^2` one-periodic loop of compatible structures along $`x`, through its unitary
+  frames.
+* {forward (full := TauCeti.SymplecticForm.isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt)}`isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt`,
+  {forward (full := TauCeti.SymplecticForm.range_floerSobolevOperator_eq_top_of_isNondegenerateFixedPt)}`range_floerSobolevOperator_eq_top_of_isNondegenerateFixedPt`:
+  the case of the identity frame, a unitary trivialization with
+  $`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle` and $`J = i`, on $`W^{1,p}` for every
+  $`2 \le p < \infty`.
+* {forward (full := TauCeti.SymplecticForm.isInvertible_stationarySobolevOperator_of_compatible)}`isInvertible_stationarySobolevOperator_of_compatible`:
+  in a unitary trivialization, the stationary cylinder operator
+  $`\partial s + J_t (\partial t - S_t)` over a nondegenerate orbit is invertible on $`W^{1,2}` for
+  every $`C^2` loop of compatible structures, which need not be the structures of a Floer datum
+  along the orbit. On a punctured surface it serves both as the model of an end and as an invertible
+  operator with a prescribed constant principal part.
+* {forward (full := TauCeti.SymplecticForm.exists_unitaryFrame)}`exists_unitaryFrame`: every
+  $`\omega`-compatible structure $`J` on $`F`,
+  $`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, has a unitary frame $`G(J)`,
+  invertible, symplectic from $`\operatorname{Im} \langle \cdot, \cdot \rangle` to $`\omega` and
+  carrying $`i` to $`J`, depending $`C^n` on $`C^n` families.
+* {forward (full := TauCeti.SymplecticForm.exists_loop_isInvertible_jetOperator_stationaryJetCoeff)}`exists_loop_isInvertible_jetOperator_stationaryJetCoeff`:
+  read in a loop of unitary frames, $`S_t - \delta J_t`, $`S_t = dX_{H_t}(x(t))`, becomes a loop
+  $`T` on the circle, and when its return map is nondegenerate the stationary cylinder operator
+  $`\partial s + i (\partial t - T_t)` is an isomorphism $`W^{1,p} \simeq L^p` for every
+  $`2 \le p < \infty`, with the same loop $`T` for every $`p`.
+* {forward (full := TauCeti.SymplecticForm.firstOrderJetCoeff_frame_eq_stationaryJetCoeff)}`firstOrderJetCoeff_frame_eq_stationaryJetCoeff`:
+  where the data, the map and the weight slope are those of a stationary cylinder, read in a frame
+  equal to a loop of frames, $`D_u - c(s)` is the stationary cylinder operator
+  $`\partial s + i (\partial t - T_t)` (from
+  {name}`TauCeti.SymplecticForm.floerLinearizationCoeff_sub_smul_eq_of_eventuallyEq`).
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the invertibility of `∂s + J_t (∂t - S_t)` at a nondegenerate
-  orbit, read in a unitary trivialization along the orbit.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1,
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the invertibility of $`\partial s + J_t (\partial t - S_t)` at
+  a nondegenerate orbit, read in a unitary trivialization along the orbit.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1,
   on unitary trivializations of real Cauchy–Riemann operators.
 -/
 
@@ -127,8 +145,8 @@ variable {V F : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensi
   (hΦJ : ∀ t v, J t (x t) (Φ t v) = Φ t (Complex.I • v))
 
 include hΦ hΦi hΦJ in
-/-- A unitary frame `Φ` of the structures `J_t(x(t))` makes them continuous in `t`, since
-`J_t(x(t)) = Φ_t i Φ_t⁻¹`. -/
+/-- A unitary frame {lean}`Φ` of the structures $`J_t(x(t))` makes them continuous in $`t`, since
+$`J_t(x(t)) = \Phi_t i \Phi_t^{-1}`. -/
 theorem continuous_toContinuousLinearMap_of_frame :
     Continuous fun t ↦ (J t (x t)).toLinearMap.toContinuousLinearMap := by
   refine (hΦ.continuous.clm_comp ((continuous_const (y := (AlmostComplexStructure.ofComplexModule
@@ -138,10 +156,10 @@ theorem continuous_toContinuousLinearMap_of_frame :
   simp [hΦJ, AlmostComplexStructure.ofComplexModule_apply]
 
 include hH hHp hx hxp hΦ hΦp hΦi hΦω in
-/-- The linearized Hamiltonian vector field `S_t = dX_{H_t}(x(t))` along a nondegenerate orbit,
-read in a unitary frame `Φ`, is a `C¹` loop `S'_t = Φ_t⁻¹ (S_t Φ_t - Φ_t')` on the circle that is
-infinitesimally symplectic for `Im ⟪·, ·⟫` and with `det (1 - Ψ(1)) ≠ 0` for the return map
-`Ψ(1)` of `ζ' = S'_t ζ`. -/
+/-- The linearized Hamiltonian vector field $`S_t = dX_{H_t}(x(t))` along a nondegenerate orbit,
+read in a unitary frame {lean}`Φ`, is a $`C^1` loop $`S'_t = \Phi_t^{-1} (S_t \Phi_t - \Phi_t')` on
+the circle that is infinitesimally symplectic for $`\operatorname{Im} \langle \cdot, \cdot \rangle`
+and with $`\det (1 - \Psi(1)) \ne 0` for the return map $`\Psi(1)` of $`\zeta' = S'_t \zeta`. -/
 private theorem exists_loop_eq_trivializedCoeff_of_isNondegenerateFixedPt
     (hnd : IsNondegenerateFixedPt 𝓘(ℝ, V) (ω.timeDependentHamiltonianFlow H hX 0 1) (x 0)) :
     ∃ S : C(AddCircle (1 : ℝ), F →L[ℝ] F), (fun t : ℝ ↦ S t) =
@@ -160,15 +178,16 @@ private theorem exists_loop_eq_trivializedCoeff_of_isNondegenerateFixedPt
     (ω.det_one_sub_dysonSeriesLeft_ne_zero_of_isNondegenerateFixedPt hX hH₂ hx hnd)
 
 include hH hHp hx hxp hΦ hΦp hΦi hΦω hΦJ in
-/-- **The linearized Floer operator at a nondegenerate orbit is invertible.** Let `x` be a
-one-periodic orbit of a one-periodic, jointly `C³` time-dependent Hamiltonian `H` whose suspended
-vector field is globally Lipschitz, with `x(0)` a nondegenerate fixed point of the time-one map,
-and let `J_t(y)` be a family of almost complex structures. Suppose that along `x` the structures
-`J_t(x(t))` have a unitary frame: a `C²` one-periodic family of invertible maps `Φ_t : F → V` from
-a finite-dimensional complex inner product space, carrying `Im ⟪·, ·⟫` to `ω` and `i` to
-`J_t(x(t))`. Then for every `2 ≤ p < ∞`, at the stationary cylinder `u(s, t) = x(t)`, the
-realization `D_u : W^{1,p}(ℝ × S¹, V) → Lᵖ(ℝ × S¹, V)` of the linearized Floer operator is an
-isomorphism of Banach spaces. -/
+/-- *The linearized Floer operator at a nondegenerate orbit is invertible.* Let {lean}`x` be a
+one-periodic orbit of a one-periodic, jointly $`C^3` time-dependent Hamiltonian {lean}`H` whose
+suspended vector field is globally Lipschitz, with $`x(0)` a nondegenerate fixed point of the
+time-one map, and let $`J_t(y)` be a family of almost complex structures. Suppose that along
+{lean}`x` the structures $`J_t(x(t))` have a unitary frame: a $`C^2` one-periodic family of
+invertible maps $`\Phi_t : F \to V` from a finite-dimensional complex inner product space, carrying
+$`\operatorname{Im} \langle \cdot, \cdot \rangle` to {lean}`ω` and $`i` to $`J_t(x(t))`. Then for
+every $`2 \le p < \infty`, at the stationary cylinder $`u(s, t) = x(t)`, the realization
+$`D_u : W^{1,p}(\mathbb{R} \times S^1, V) \to L^p(\mathbb{R} \times S^1, V)` of the linearized Floer
+operator is an isomorphism of Banach spaces. -/
 theorem isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt_of_frame
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 2 ≤ p) (hpt : p ≠ ∞)
     (hnd : IsNondegenerateFixedPt 𝓘(ℝ, V) (ω.timeDependentHamiltonianFlow H hX 0 1) (x 0)) :
@@ -196,10 +215,11 @@ theorem isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt_of_frame
     (S := fun z ↦ fderiv ℝ (ω.hamiltonianVectorField (H z.2)) (x z.2)) hM).1 hF
 
 include hH hHp hx hxp hΦ hΦp hΦi hΦω hΦJ in
-/-- **The linearized Floer operator at a nondegenerate orbit is onto.** Under the hypotheses of
-`TauCeti.SymplecticForm.isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt_of_frame`, for
-every `2 ≤ p < ∞` the realization `D_u : W^{1,p}(ℝ × S¹, V) → Lᵖ(ℝ × S¹, V)` of the linearized
-Floer operator at the stationary cylinder `u(s, t) = x(t)` is onto. -/
+/-- *The linearized Floer operator at a nondegenerate orbit is onto.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt_of_frame`,
+for every $`2 \le p < \infty` the realization
+$`D_u : W^{1,p}(\mathbb{R} \times S^1, V) \to L^p(\mathbb{R} \times S^1, V)` of the linearized Floer
+operator at the stationary cylinder $`u(s, t) = x(t)` is onto. -/
 theorem range_floerSobolevOperator_eq_top_of_isNondegenerateFixedPt_of_frame
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 2 ≤ p) (hpt : p ≠ ∞)
     (hnd : IsNondegenerateFixedPt 𝓘(ℝ, V) (ω.timeDependentHamiltonianFlow H hX 0 1) (x 0)) :
@@ -221,15 +241,17 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDim
   (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hxp : Periodic x 1)
 
 include hH hHp hx hxp in
-/-- **The linearized Floer operator at a nondegenerate orbit is invertible in a unitary
-trivialization.** Let `F` be a finite-dimensional complex inner product space whose symplectic
-form `ω` is `Im ⟪·, ·⟫`, and let `x` be a one-periodic orbit of a one-periodic, jointly `C³`
-time-dependent Hamiltonian `H` whose suspended vector field is globally Lipschitz, with `x(0)` a
-nondegenerate fixed point of the time-one map. At the stationary cylinder `u(s, t) = x(t)`, with
-the complex structure `i`, the realization `D_u : W^{1,p}(ℝ × S¹, F) → Lᵖ(ℝ × S¹, F)` of the
-linearized Floer operator is an isomorphism of Banach spaces for every `2 ≤ p < ∞`. This is the
-case of the identity frame of
-`TauCeti.SymplecticForm.isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt_of_frame`. -/
+/-- *The linearized Floer operator at a nondegenerate orbit is invertible in a unitary
+trivialization.* Let {lean}`F` be a finite-dimensional complex inner product space whose symplectic
+form {lean}`ω` is $`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let {lean}`x` be a
+one-periodic orbit of a one-periodic, jointly $`C^3` time-dependent Hamiltonian {lean}`H` whose
+suspended vector field is globally Lipschitz, with $`x(0)` a nondegenerate fixed point of the
+time-one map. At the stationary cylinder $`u(s, t) = x(t)`, with the complex structure $`i`, the
+realization $`D_u : W^{1,p}(\mathbb{R} \times S^1, F) \to L^p(\mathbb{R} \times S^1, F)` of the
+linearized Floer operator is an isomorphism of Banach spaces for every $`2 \le p < \infty`. This is
+the case of the identity frame of
+{name}`TauCeti.SymplecticForm.isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt_of_frame`.
+-/
 theorem isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt
     (hω : ∀ v w, ω v w = (inner ℂ v w).im)
     (hnd : IsNondegenerateFixedPt 𝓘(ℝ, F) (ω.timeDependentHamiltonianFlow H hX 0 1) (x 0))
@@ -244,12 +266,12 @@ theorem isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt
     (fun _ v ↦ AlmostComplexStructure.ofComplexModule_apply v) hp hpt hnd
 
 include hH hHp hx hxp in
-/-- **The linearized Floer operator at a nondegenerate orbit is onto in a unitary trivialization.**
+/-- *The linearized Floer operator at a nondegenerate orbit is onto in a unitary trivialization.*
 Under the hypotheses of
-`TauCeti.SymplecticForm.isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt`, the
-realization `D_u : W^{1,p}(ℝ × S¹, F) → Lᵖ(ℝ × S¹, F)` of the linearized Floer operator at the
-stationary cylinder `u(s, t) = x(t)`, with the complex structure `i`, is onto for every
-`2 ≤ p < ∞`. -/
+{name}`TauCeti.SymplecticForm.isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt`, the
+realization $`D_u : W^{1,p}(\mathbb{R} \times S^1, F) \to L^p(\mathbb{R} \times S^1, F)` of the
+linearized Floer operator at the stationary cylinder $`u(s, t) = x(t)`, with the complex structure
+$`i`, is onto for every $`2 \le p < \infty`. -/
 theorem range_floerSobolevOperator_eq_top_of_isNondegenerateFixedPt
     (hω : ∀ v w, ω v w = (inner ℂ v w).im)
     (hnd : IsNondegenerateFixedPt 𝓘(ℝ, F) (ω.timeDependentHamiltonianFlow H hX 0 1) (x 0))
@@ -275,16 +297,18 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   {J : ℝ → E → AlmostComplexStructure E}
 
 include hH hHp hx hxp in
-/-- **The linearized Floer operator at a nondegenerate orbit is invertible for a loop of compatible
-structures.** Let the inner product of `E` be the metric `ω(·, J₀ ·)` of a structure `J₀` with a
-frame `Φ : F ≃ E` from a finite-dimensional complex inner product space: `Φ (i v) = J₀ (Φ v)` and
-`ω (Φ v) (Φ w) = Im ⟪v, w⟫`. Let `x` be a one-periodic orbit of a one-periodic, jointly `C³`
-time-dependent Hamiltonian `H` whose suspended vector field is globally Lipschitz, with `x(0)` a
-nondegenerate fixed point of the time-one map, and let `J_t(y)` be a family of almost complex
-structures such that along `x` the structures `J_t(x(t))` are `ω`-compatible, one-periodic and `C²`
-in `t`. Then for every `2 ≤ p < ∞`, at the stationary cylinder `u(s, t) = x(t)`, the realization
-`D_u : W^{1,p}(ℝ × S¹, E) → Lᵖ(ℝ × S¹, E)` of the linearized Floer operator is an isomorphism of
-Banach spaces. -/
+/-- *The linearized Floer operator at a nondegenerate orbit is invertible for a loop of compatible
+structures.* Let the inner product of {lean}`E` be the metric $`\omega(\cdot, J_0 \cdot)` of a
+structure {lean}`J₀` with a frame $`\Phi : F \simeq E` from a finite-dimensional complex inner
+product space: $`\Phi(i v) = J_0(\Phi(v))` and
+$`\omega(\Phi(v), \Phi(w)) = \operatorname{Im} \langle v, w \rangle`. Let {lean}`x` be a
+one-periodic orbit of a one-periodic, jointly $`C^3` time-dependent Hamiltonian {lean}`H` whose
+suspended vector field is globally Lipschitz, with $`x(0)` a nondegenerate fixed point of the
+time-one map, and let $`J_t(y)` be a family of almost complex structures such that along {lean}`x`
+the structures $`J_t(x(t))` are {lean}`ω`-compatible, one-periodic and $`C^2` in $`t`. Then for
+every $`2 \le p < \infty`, at the stationary cylinder $`u(s, t) = x(t)`, the realization
+$`D_u : W^{1,p}(\mathbb{R} \times S^1, E) \to L^p(\mathbb{R} \times S^1, E)` of the linearized Floer
+operator is an isomorphism of Banach spaces. -/
 theorem isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt_of_compatible
     {J₀ : AlmostComplexStructure E} (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w) {Φ : F ≃L[ℝ] E}
     (hΦ : ∀ v, Φ (Complex.I • v) = J₀ (Φ v)) (hΦω : ∀ v w, ω (Φ v) (Φ w) = (inner ℂ v w).im)
@@ -312,9 +336,10 @@ section CompatibleLoopUnitary
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- In a unitary trivialization, the stationary cylinder operator `∂s + J_t (∂t - S_t)` at a
-nondegenerate one-periodic orbit, `S_t = dX_{H_t}(x(t))`, is invertible on `W^{1,2}` for every
-`C²` one-periodic loop `J_t` of `ω`-compatible structures. -/
+/-- In a unitary trivialization, the stationary cylinder operator
+$`\partial s + J_t (\partial t - S_t)` at a nondegenerate one-periodic orbit,
+$`S_t = dX_{H_t}(x(t))`, is invertible on $`W^{1,2}` for every $`C^2` one-periodic loop $`J_t` of
+{lean}`ω`-compatible structures. -/
 theorem isInvertible_stationarySobolevOperator_of_compatible (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {H : ℝ → F → ℝ} {K : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))
@@ -343,11 +368,13 @@ section UnitaryFrame
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **Unitary frames in a complex inner product space.** When `ω = Im ⟪·, ·⟫`, every
-`ω`-compatible structure `J` has a frame `G J`, invertible, symplectic from `Im ⟪·, ·⟫` to `ω` and
-carrying `i` to `J`, which depends `C^n` on `J` along `C^n` families of compatible structures over
-any real normed space (`TauCeti.SymplecticForm.unitaryFrame` for the inner product
-`Re ⟪·, ·⟫`). -/
+/-- *Unitary frames in a complex inner product space.* When
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, every {lean}`ω`-compatible structure
+$`J` has a frame $`G(J)`, invertible, symplectic from
+$`\operatorname{Im} \langle \cdot, \cdot \rangle` to {lean}`ω` and carrying $`i` to $`J`, which
+depends $`C^n` on $`J` along $`C^n` families of compatible structures over any real normed space
+({name}`TauCeti.SymplecticForm.unitaryFrame` for the inner product
+$`\operatorname{Re} \langle \cdot, \cdot \rangle`). -/
 theorem exists_unitaryFrame (ω : SymplecticForm F) (hω : ∀ v w, ω v w = (inner ℂ v w).im) :
     ∃ G : AlmostComplexStructure F → F →L[ℝ] F,
       (∀ {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] {n : WithTop ℕ∞}
@@ -372,12 +399,14 @@ section EndModel
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **The end model in a unitary frame.** Let `x` be a one-periodic orbit of a one-periodic,
-jointly `C³` Hamiltonian `H`, let `Φ_t` be a `C²` one-periodic loop of invertible maps of `F`
-carrying `Im ⟪·, ·⟫` to `ω` and `i` to `J_t`, and let `δ` be such that `S_t - δ J_t`,
-`S_t = dX_{H_t}(x(t))`, has a nondegenerate return map. Read in the frame, `S - δ J` becomes a loop
-`T` on the circle, and the stationary cylinder operator `∂s + i (∂t - T_t)` is an isomorphism
-`W^{1,p}(ℝ × S¹, F) ≃ Lᵖ(ℝ × S¹, F)` for every `2 ≤ p < ∞`. -/
+/-- *The end model in a unitary frame.* Let {lean}`x` be a one-periodic orbit of a one-periodic,
+jointly $`C^3` Hamiltonian {lean}`H`, let $`\Phi_t` be a $`C^2` one-periodic loop of invertible maps
+of {lean}`F` carrying $`\operatorname{Im} \langle \cdot, \cdot \rangle` to {lean}`ω` and $`i` to
+$`J_t`, and let {lean}`δ` be such that $`S_t - \delta J_t`, $`S_t = dX_{H_t}(x(t))`, has a
+nondegenerate return map. Read in the frame, $`S - \delta J` becomes a loop $`T` on the circle, and
+the stationary cylinder operator $`\partial s + i (\partial t - T_t)` is an isomorphism
+$`W^{1,p}(\mathbb{R} \times S^1, F) \simeq L^p(\mathbb{R} \times S^1, F)` for every
+$`2 \le p < \infty`. -/
 theorem exists_loop_isInvertible_jetOperator_stationaryJetCoeff (ω : SymplecticForm F)
     {H : ℝ → F → ℝ} (hH : ContDiff ℝ 3 (uncurry H)) (hHp : Periodic H 1) {x : ℝ → F}
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hxp : Periodic x 1)
@@ -439,12 +468,12 @@ section FramePoint
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **The operator in the frame at a stationary point.** At a point where the Floer data, the map,
-the weight slope and the frame `Φ` are those of the stationary cylinder over an orbit `x` of an end
-Hamiltonian `H`, with structures `J_t`, slope `δ` and a loop of frames `Φ_t` carrying `i` to
-`J_t(x(t))`, the operator `D_u - c(s)` read in the frame `Φ` has the coefficient field of the
-stationary cylinder operator `∂s + i (∂t - T_t)`, where `T` is `S_t - δ J_t(x(t))` read in the loop
-of frames, `S_t = dX_{H_t}(x(t))`. -/
+/-- *The operator in the frame at a stationary point.* At a point where the Floer data, the map, the
+weight slope and the frame {lean}`Φ` are those of the stationary cylinder over an orbit $`x` of an
+end Hamiltonian $`H`, with structures $`J_t`, slope {lean}`δ` and a loop of frames $`\Phi_t`
+carrying $`i` to $`J_t(x(t))`, the operator $`D_u - c(s)` read in the frame {lean}`Φ` has the
+coefficient field of the stationary cylinder operator $`\partial s + i (\partial t - T_t)`, where
+$`T` is $`S_t - \delta J_t(x(t))` read in the loop of frames, $`S_t = dX_{H_t}(x(t))`. -/
 theorem firstOrderJetCoeff_frame_eq_stationaryJetCoeff (ω : SymplecticForm F)
     {J : ℝ × ℝ → F → AlmostComplexStructure F} {Ks Kt : ℝ × ℝ → F → ℝ} {u : ℝ × ℝ → F}
     {c : ℝ → ℝ} {Φ : ℝ × ℝ → F →L[ℝ] F} {Je : ℝ → F → AlmostComplexStructure F}

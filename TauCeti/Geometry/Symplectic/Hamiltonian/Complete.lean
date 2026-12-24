@@ -7,58 +7,61 @@ module
 
 public import TauCeti.Geometry.Manifold.Flow.Complete
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completeness of Hamiltonian vector fields with proper first integrals
 
-Let `σ` be a nondegenerate two-form on a finite-dimensional boundaryless manifold `M`, with the
-conventions `ι_{X_f} σ = df` and `{f, g} = σ(X_f, X_g) = df(X_g)`. A first integral `g` of a `C²`
-Hamiltonian `f` is constant along the whole maximal integral curve of the Hamiltonian vector field
-`X_f` through each point.
+Let $`\sigma` be a nondegenerate two-form on a finite-dimensional boundaryless manifold $`M`, with
+the conventions $`\iota_{X_f} \sigma = df` and `{f, g} = σ(X_f, X_g) = df(X_g)`. A first integral
+$`g` of a $`C^2` Hamiltonian $`f` is constant along the whole maximal integral curve of the
+Hamiltonian vector field $`X_f` through each point.
 
-Consequently, if a family `G : M → (ι → ℝ)` of first integrals of `f` has compact fibres, for
-instance if it is a proper map, every maximal integral curve of `X_f` stays in a compact fibre of
-`G`, and the extension criterion for integral curves makes `X_f` complete. No regularity of the
-fibres is needed, so critical levels are allowed. Two cases are singled out: a proper `C²`
-Hamiltonian has a complete Hamiltonian vector field, by conservation of energy; and if a
-completely integrable system `F : M → (ι → ℝ)` is a proper map, the Hamiltonian vector field of
-each of its integrals `F_i` is complete. The compact-fibre criterion is also what makes commuting
-Hamiltonian flows complete on a neighbourhood of a compact component of a level
+Consequently, if a family $`G : M \to (\iota \to \mathbb{R})` of first integrals of $`f` has compact
+fibres, for instance if it is a proper map, every maximal integral curve of $`X_f` stays in a
+compact fibre of $`G`, and the extension criterion for integral curves makes $`X_f` complete. No
+regularity of the fibres is needed, so critical levels are allowed. Two cases are singled out: a
+proper $`C^2` Hamiltonian has a complete Hamiltonian vector field, by conservation of energy; and if
+a completely integrable system $`F : M \to (\iota \to \mathbb{R})` is a proper map, the Hamiltonian
+vector field of each of its integrals $`F_i` is complete. The compact-fibre criterion is also what
+makes commuting Hamiltonian flows complete on a neighbourhood of a compact component of a level
 (`IsNondegenerate.exists_opens_isCompleteVectorField_hamiltonianVectorField`), while the proper
 version gives completeness on the whole manifold, for instance for the harmonic oscillator on the
 plane.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm`:
+In the namespace {name}`TauCeti.SmoothTwoForm`:
 
-* `IsHamiltonianVectorField.apply_eq_zero_of_notMem_tsupport`: a Hamiltonian vector field vanishes
-  outside the support of its Hamiltonian.
-* `IsFirstIntegral.apply_maximalIntegralCurve`: conservation of a first integral along a maximal
-  integral curve of a Hamiltonian vector field.
-* `IsNondegenerate.isCompleteVectorField_hamiltonianVectorField_of_isCompact_preimage_singleton`,
-  `IsNondegenerate.isCompleteVectorField_hamiltonianVectorField_of_isProperMap`: a Hamiltonian
-  vector field with a family of first integrals whose fibres are compact, for instance a proper
-  family, is complete.
-* `IsNondegenerate.isCompleteVectorField_hamiltonianVectorField_of_isProperMap_self`: the
-  Hamiltonian vector field of a proper Hamiltonian is complete.
-* `IsNondegenerate.isCompleteVectorField_hamiltonianVectorField_of_hasCompactSupport`: the
-  Hamiltonian vector field of a compactly supported Hamiltonian is complete.
-* `IsIntegrableSystem.isCompleteVectorField_hamiltonianVectorField_of_isProperMap`: the
-  Hamiltonian vector fields of the integrals of a proper integrable system are complete.
+* {forward (full := TauCeti.SmoothTwoForm.IsHamiltonianVectorField.apply_eq_zero_of_notMem_tsupport)}`IsHamiltonianVectorField.apply_eq_zero_of_notMem_tsupport`:
+  a Hamiltonian vector field vanishes outside the support of its Hamiltonian.
+* {forward (full := TauCeti.SmoothTwoForm.IsFirstIntegral.apply_maximalIntegralCurve)}`IsFirstIntegral.apply_maximalIntegralCurve`:
+  conservation of a first integral along a maximal integral curve of a Hamiltonian vector field.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.isCompleteVectorField_hamiltonianVectorField_of_isCompact_preimage_singleton)}`IsNondegenerate.isCompleteVectorField_hamiltonianVectorField_of_isCompact_preimage_singleton`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.isCompleteVectorField_hamiltonianVectorField_of_isProperMap)}`IsNondegenerate.isCompleteVectorField_hamiltonianVectorField_of_isProperMap`:
+  a Hamiltonian vector field with a family of first integrals whose fibres are compact, for instance
+  a proper family, is complete.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.isCompleteVectorField_hamiltonianVectorField_of_isProperMap_self)}`IsNondegenerate.isCompleteVectorField_hamiltonianVectorField_of_isProperMap_self`:
+  the Hamiltonian vector field of a proper Hamiltonian is complete.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.isCompleteVectorField_hamiltonianVectorField_of_hasCompactSupport)}`IsNondegenerate.isCompleteVectorField_hamiltonianVectorField_of_hasCompactSupport`:
+  the Hamiltonian vector field of a compactly supported Hamiltonian is complete.
+* {forward (full := TauCeti.SmoothTwoForm.IsIntegrableSystem.isCompleteVectorField_hamiltonianVectorField_of_isProperMap)}`IsIntegrableSystem.isCompleteVectorField_hamiltonianVectorField_of_isProperMap`:
+  the Hamiltonian vector fields of the integrals of a proper integrable system are complete.
 
 In the namespace `TauCeti`:
 
-* `isCompleteVectorField_hamiltonianVectorField_harmonicOscillator`: the harmonic oscillator
-  flow is complete.
+* {forward (full := TauCeti.isCompleteVectorField_hamiltonianVectorField_harmonicOscillator)}`isCompleteVectorField_hamiltonianVectorField_harmonicOscillator`:
+  the harmonic oscillator flow is complete.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 49.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 18.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2012, Theorem 9.16 and
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2012, Theorem 9.16 and
   Lemma 9.19.
 -/
 
@@ -76,9 +79,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [BoundarylessManifold I M]
   {σ : SmoothTwoForm I M} {f g : M → ℝ} {x : M} {t : ℝ}
 
-/-- **Conservation of first integrals along maximal integral curves.** A differentiable first
-integral `g` of a `C²` Hamiltonian `f` takes the same value at every point of the maximal integral
-curve of the Hamiltonian vector field of `f` through `x` as at `x`. -/
+/-- *Conservation of first integrals along maximal integral curves.* A differentiable first integral
+{lean}`g` of a $`C^2` Hamiltonian {lean}`f` takes the same value at every point of the maximal
+integral curve of the Hamiltonian vector field of {lean}`f` through {lean}`x` as at {lean}`x`. -/
 theorem IsFirstIntegral.apply_maximalIntegralCurve (hg : σ.IsFirstIntegral f g)
     (hσ : σ.IsNondegenerate) (hf : ContMDiff I 𝓘(ℝ) 2 f) (hg' : MDifferentiable I 𝓘(ℝ) g)
     (ht : t ∈ maximalIntegralCurveInterval (σ.hamiltonianVectorField f) x) :
@@ -91,8 +94,8 @@ theorem IsFirstIntegral.apply_maximalIntegralCurve (hg : σ.IsFirstIntegral f g)
     (fun _ _ ↦ hg' _) h0 ht, maximalIntegralCurve_zero]
 
 omit [FiniteDimensional ℝ E] [T2Space M] [BoundarylessManifold I M] in
-/-- For a fiberwise nondegenerate form, a Hamiltonian vector field of `f` vanishes outside the
-support of `f`, where `df = 0`. -/
+/-- For a fiberwise nondegenerate form, a Hamiltonian vector field of {lean}`f` vanishes outside the
+support of {lean}`f`, where `df = 0`. -/
 theorem IsHamiltonianVectorField.apply_eq_zero_of_notMem_tsupport (hσ : σ.IsNondegenerate)
     {X : (x : M) → TangentSpace I x} (hX : σ.IsHamiltonianVectorField f X) (hx : x ∉ tsupport f) :
     X x = 0 :=
@@ -104,10 +107,11 @@ namespace IsNondegenerate
 variable (hσ : σ.IsNondegenerate)
 include hσ
 
-/-- **A Hamiltonian vector field with first integrals with compact levels is complete.** If the
-functions `G_i = G (·) i` are differentiable first integrals of a `C²` Hamiltonian `f` and the
-fibre of `G : M → (ι → ℝ)` through each point is compact, then every maximal integral curve of the
-Hamiltonian vector field of `f` stays in a compact fibre of `G`, so the field is complete. -/
+/-- *A Hamiltonian vector field with first integrals with compact levels is complete.* If the
+functions $`G_i = G (\cdot) i` are differentiable first integrals of a $`C^2` Hamiltonian {lean}`f`
+and the fibre of $`G : M \to (\iota \to \mathbb{R})` through each point is compact, then every
+maximal integral curve of the Hamiltonian vector field of {lean}`f` stays in a compact fibre of
+{lean}`G`, so the field is complete. -/
 theorem isCompleteVectorField_hamiltonianVectorField_of_isCompact_preimage_singleton
     (hf : ContMDiff I 𝓘(ℝ) 2 f) {ι : Type*} {G : M → ι → ℝ}
     (hG : ∀ x, IsCompact (G ⁻¹' {G x}))
@@ -117,10 +121,11 @@ theorem isCompleteVectorField_hamiltonianVectorField_of_isCompact_preimage_singl
     (hσ.contMDiff_hamiltonianVectorField (n := 1) (by simp) (by rwa [one_add_one_eq_two])) hG
     fun _ _ ht ↦ funext fun i ↦ (hGf i).apply_maximalIntegralCurve hσ hf (hG' i) ht
 
-/-- **A Hamiltonian vector field with a proper family of first integrals is complete.** If the
-functions `G_i = G (·) i` are differentiable first integrals of a `C²` Hamiltonian `f` and
-`G : M → (ι → ℝ)` is a proper map, then every maximal integral curve of the Hamiltonian vector
-field of `f` stays in a compact fibre of `G`, so the field is complete. -/
+/-- *A Hamiltonian vector field with a proper family of first integrals is complete.* If the
+functions $`G_i = G (\cdot) i` are differentiable first integrals of a $`C^2` Hamiltonian {lean}`f`
+and $`G : M \to (\iota \to \mathbb{R})` is a proper map, then every maximal integral curve of the
+Hamiltonian vector field of {lean}`f` stays in a compact fibre of {lean}`G`, so the field is
+complete. -/
 theorem isCompleteVectorField_hamiltonianVectorField_of_isProperMap (hf : ContMDiff I 𝓘(ℝ) 2 f)
     {ι : Type*} {G : M → ι → ℝ} (hG : IsProperMap G) (hGf : ∀ i, σ.IsFirstIntegral f (G · i))
     (hG' : ∀ i, MDifferentiable I 𝓘(ℝ) (G · i)) :
@@ -128,9 +133,9 @@ theorem isCompleteVectorField_hamiltonianVectorField_of_isProperMap (hf : ContMD
   hσ.isCompleteVectorField_hamiltonianVectorField_of_isCompact_preimage_singleton hf
     (fun _ ↦ hG.isCompact_preimage isCompact_singleton) hGf hG'
 
-/-- **A proper Hamiltonian has a complete Hamiltonian vector field.** By conservation of energy,
-each maximal integral curve of the Hamiltonian vector field of a proper `C²` Hamiltonian `f`
-stays in a compact level set of `f`. -/
+/-- *A proper Hamiltonian has a complete Hamiltonian vector field.* By conservation of energy,
+each maximal integral curve of the Hamiltonian vector field of a proper $`C^2` Hamiltonian {lean}`f`
+stays in a compact level set of {lean}`f`. -/
 theorem isCompleteVectorField_hamiltonianVectorField_of_isProperMap_self
     (hf : ContMDiff I 𝓘(ℝ) 2 f) (hfp : IsProperMap f) :
     IsCompleteVectorField (σ.hamiltonianVectorField f) :=
@@ -139,8 +144,8 @@ theorem isCompleteVectorField_hamiltonianVectorField_of_isProperMap_self
     fun _ _ ht ↦ (isFirstIntegral_self f).apply_maximalIntegralCurve hσ hf
       (hf.mdifferentiable (by simp)) ht
 
-/-- **A compactly supported Hamiltonian has a complete Hamiltonian vector field.** The Hamiltonian
-vector field of a `C²` function vanishes outside the support of the function, which is compact,
+/-- *A compactly supported Hamiltonian has a complete Hamiltonian vector field.* The Hamiltonian
+vector field of a $`C^2` function vanishes outside the support of the function, which is compact,
 so its maximal integral curves are defined for all times. -/
 theorem isCompleteVectorField_hamiltonianVectorField_of_hasCompactSupport
     (hf : ContMDiff I 𝓘(ℝ) 2 f) (hfc : HasCompactSupport f) :
@@ -152,10 +157,10 @@ theorem isCompleteVectorField_hamiltonianVectorField_of_hasCompactSupport
 
 end IsNondegenerate
 
-/-- **The Hamiltonian flows of a proper integrable system are complete.** If a completely
-integrable system `F : M → (ι → ℝ)` is a proper map, then the Hamiltonian vector field of each
-integral `F_i` is complete: its integral curves stay in the compact common levels of `F`, which
-may be critical. -/
+/-- *The Hamiltonian flows of a proper integrable system are complete.* If a completely integrable
+system $`F : M \to (\iota \to \mathbb{R})` is a proper map, then the Hamiltonian vector field of
+each integral $`F_i` is complete: its integral curves stay in the compact common levels of
+{lean}`F`, which may be critical. -/
 theorem IsIntegrableSystem.isCompleteVectorField_hamiltonianVectorField_of_isProperMap
     {ι : Type*} [Fintype ι] {F : M → ι → ℝ} (h : σ.IsIntegrableSystem F) (hσ : σ.IsNondegenerate)
     (hF : IsProperMap F) (i : ι) : IsCompleteVectorField (σ.hamiltonianVectorField (F · i)) :=
@@ -165,9 +170,9 @@ theorem IsIntegrableSystem.isCompleteVectorField_hamiltonianVectorField_of_isPro
 
 end SmoothTwoForm
 
-/-- **The harmonic oscillator flow is complete.** The Hamiltonian vector field of the energy
-`(q² + p²) / 2` on the plane, with its standard symplectic form, is complete, because the energy
-is a proper integrable system (`TauCeti.isProperMap_harmonicOscillator`). -/
+/-- *The harmonic oscillator flow is complete.* The Hamiltonian vector field of the energy
+$`(q^2 + p^2) / 2` on the plane, with its standard symplectic form, is complete, because the energy
+is a proper integrable system ({name}`TauCeti.isProperMap_harmonicOscillator`). -/
 theorem isCompleteVectorField_hamiltonianVectorField_harmonicOscillator :
     IsCompleteVectorField ((stdSymplecticForm (V := ℝ)).constSmooth.hamiltonianVectorField
       fun z : ℝ × ℝ ↦ (z.1 ^ 2 + z.2 ^ 2) / 2) :=

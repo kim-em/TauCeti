@@ -15,104 +15,116 @@ import TauCeti.Geometry.Symplectic.AlmostComplex.Topology
 import TauCeti.Geometry.Symplectic.Floer.Breaking.Basic
 import TauCeti.Topology.ContinuousMap.Ascoli
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonstationary levels of sequences of Floer trajectories
 
-Let `(V, ω)` be a symplectic vector space, `H : ℝ → V → ℝ` a `C¹` Hamiltonian, `1`-periodic in
-time, and `K ⊆ V` a compact set. A sequence of Floer trajectories `u_k`, solutions of
-`∂_s u + J (∂_t u - X_{H_t}(u)) = 0` with `1`-periodic loops in `K`, can break: its energy may
-split into several pieces which drift apart in `s`, so that no translates of the `u_k` converge to
-a single trajectory carrying all of it. Their limit is a broken trajectory, a chain of
-nonstationary trajectories, its *levels*, joined at `1`-periodic orbits. Translated along a neck
-between two levels, the trajectories converge to the stationary cylinder over an orbit
-(`exists_subseq_periodic_hasDerivAt_tendstoLocallyUniformly_of_tendsto_setLIntegral` in the
-namespace `TauCeti.SymplecticForm`), and loops far apart along the trajectories are joined by such
-necks (`TauCeti.Geometry.Symplectic.Floer.Trajectory.Neck`). This file finds nonstationary
-levels.
+Let $`(V, \omega)` be a symplectic vector space, $`H : \mathbb{R} \to V \to \mathbb{R}` a $`C^1`
+Hamiltonian, $`1`-periodic in time, and $`K \subseteq V` a compact set. A sequence of Floer
+trajectories $`u_k`, solutions of $`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` with
+$`1`-periodic loops in $`K`, can break: its energy may split into several pieces which drift apart
+in $`s`, so that no translates of the $`u_k` converge to a single trajectory carrying all of it.
+Their limit is a broken trajectory, a chain of nonstationary trajectories, its _levels_, joined at
+$`1`-periodic orbits. Translated along a neck between two levels, the trajectories converge to the
+stationary cylinder over an orbit
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.CylindricalEnd")}`TauCeti.SymplecticForm.exists_subseq_periodic_hasDerivAt_tendstoLocallyUniformly_of_tendsto_setLIntegral`
+in the namespace {name}`TauCeti.SymplecticForm`), and loops far apart along the trajectories are
+joined by such necks ({module -checked}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Neck`). This
+file finds nonstationary levels.
 
-The levels are located by the action `A_H`. Along a Floer trajectory `u` the action
-`A_H(u(s, ·))` of the loop at `s` increases from the action of the orbit at `-∞` to the action of
-the orbit at `+∞`. Call `a` a *regular action value* if it is not the action of any `1`-periodic
-orbit in `K`.
+The levels are located by the action $`A_H`. Along a Floer trajectory $`u` the action
+$`A_H(u(s, \cdot))` of the loop at $`s` increases from the action of the orbit at $`-\infty` to the
+action of the orbit at $`+\infty`. Call $`a` a _regular action value_ if it is not the action of any
+$`1`-periodic orbit in $`K`.
 
-* **A level at each regular action value.** If the loops `u_k(0, ·)` have actions tending to a
-  regular action value `a`, the derivatives of the `u_k` are uniformly bounded, and the `u_k`
-  converge locally uniformly to `g`, then `g` is not stationary: `g(s, t) ≠ g(0, t)` for some `s`
-  and `t` (`SymplecticForm.exists_apply_ne_apply_zero_of_tendstoLocallyUniformly`). Otherwise
-  the energy of the `u_k` over every window `[α, β] × [0, 1]`, the difference of the actions of
-  its two boundary loops, would tend to zero, so `x(t) = g(0, t)` would be a `1`-periodic orbit
-  (`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_of_tendsto_setLIntegral_comp_add`), and the
-  actions of the loops `u_k(0, ·)` would tend to the action of `x`, which is not `a`
-  (`SymplecticForm.tendsto_hamiltonianAction_sub_hamiltonianAction_of_tendstoLocallyUniformly`).
-* **Every sequence of nonstationary trajectories has a nonstationary level.** Suppose that the
-  `1`-periodic orbits in `K` have only finitely many actions, as happens when they are all
-  nondegenerate, and that the trajectories `u_k` are nonstationary with uniformly bounded
-  derivatives. Then there are a subsequence `u_(φ n)` and shifts `σ_n` such that the translates
-  `(s, t) ↦ u_(φ n)(s + σ_n, t)` converge locally uniformly to a map `g` which is not stationary
-  (`SymplecticForm.exists_subseq_tendstoLocallyUniformly_comp_add_of_floer`). The ends of
-  each `u_k` are orbits whose actions `a₀ < a₁` lie in the finite set of orbit actions
-  (`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_lintegral_floerEnergyDensity_eq`), and they
-  differ by the energy gap
-  (`TauCeti.SymplecticForm.exists_pos_forall_ofReal_le_lintegral_floerEnergyDensity`). Choosing a
-  regular action value `b` between them, the shift `σ` puts the loop of action `b` at `s = 0`, by
-  the continuity of the action along the trajectory
-  (`TauCeti.SymplecticForm.exists_hamiltonianAction_slice_eq_of_tendsto`). The chosen values range
-  over a finite set, so along a subsequence they converge to a regular action value, and the
+* *A level at each regular action value.* If the loops $`u_k(0, \cdot)` have actions tending to a
+  regular action value $`a`, the derivatives of the $`u_k` are uniformly bounded, and the $`u_k`
+  converge locally uniformly to $`g`, then $`g` is not stationary: $`g(s, t) \ne g(0, t)` for some
+  $`s` and $`t`
+  ({forward (full := TauCeti.SymplecticForm.exists_apply_ne_apply_zero_of_tendstoLocallyUniformly)}`SymplecticForm.exists_apply_ne_apply_zero_of_tendstoLocallyUniformly`).
+  Otherwise the energy of the $`u_k` over every window $`[\alpha, \beta] \times [0, 1]`, the
+  difference of the actions of its two boundary loops, would tend to zero, so $`x(t) = g(0, t)`
+  would be a $`1`-periodic orbit
+  ({name}`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_of_tendsto_setLIntegral_comp_add`), and
+  the actions of the loops $`u_k(0, \cdot)` would tend to the action of $`x`, which is not $`a`
+  ({name (full := TauCeti.SymplecticForm.tendsto_hamiltonianAction_sub_hamiltonianAction_of_tendstoLocallyUniformly)}`SymplecticForm.tendsto_hamiltonianAction_sub_hamiltonianAction_of_tendstoLocallyUniformly`).
+* *Every sequence of nonstationary trajectories has a nonstationary level.* Suppose that the
+  $`1`-periodic orbits in $`K` have only finitely many actions, as happens when they are all
+  nondegenerate, and that the trajectories $`u_k` are nonstationary with uniformly bounded
+  derivatives. Then there are a subsequence $`u_{\varphi n}` and shifts $`\sigma_n` such that the
+  translates $`(s, t) \mapsto u_{\varphi n}(s + \sigma_n, t)` converge locally uniformly to a map
+  $`g` which is not stationary
+  ({forward (full := TauCeti.SymplecticForm.exists_subseq_tendstoLocallyUniformly_comp_add_of_floer)}`SymplecticForm.exists_subseq_tendstoLocallyUniformly_comp_add_of_floer`).
+  The ends of each $`u_k` are orbits whose actions $`a_0 < a_1` lie in the finite set of orbit
+  actions
+  ({name}`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_lintegral_floerEnergyDensity_eq`), and
+  they differ by the energy gap
+  ({name}`TauCeti.SymplecticForm.exists_pos_forall_ofReal_le_lintegral_floerEnergyDensity`).
+  Choosing a regular action value $`b` between them, the shift $`\sigma` puts the loop of action
+  $`b` at $`s = 0`, by the continuity of the action along the trajectory
+  ({name}`TauCeti.SymplecticForm.exists_hamiltonianAction_slice_eq_of_tendsto`). The chosen values
+  range over a finite set, so along a subsequence they converge to a regular action value, and the
   Arzelà–Ascoli theorem for translates
-  (`TauCeti.exists_subseq_tendstoLocallyUniformly_comp_add_of_lipschitzWith`) gives a convergent
-  subsequence of the translates. No energy bound is assumed: the actions of loops in `K` of
-  bounded speed are bounded
-  (`TauCeti.SymplecticForm.exists_forall_abs_hamiltonianAction_le`), so each trajectory has finite
-  energy and its ends have actions `a₀ < a₁`
-  (`TauCeti.SymplecticForm.exists_lt_tendsto_hamiltonianAction_of_floer`).
-* **Trajectories spend a bounded time in a regular action window.** If an interval `[a, b]`
-  contains no action of a `1`-periodic orbit in `K`, there is a time `T`, depending only on `ω`,
-  `H`, `K`, `[a, b]`, the tameness constants and the Lipschitz constant, such that the loops of
-  every Floer trajectory with actions in `[a, b]` lie within an interval of `s`-values of length at
-  most `T` (`SymplecticForm.exists_forall_sub_le_of_floer`). Otherwise, windows of length tending
-  to infinity in which the action stays in `[a, b]` would contain windows of vanishing energy, and
-  the translates centred there would converge to a stationary cylinder over an orbit whose action
-  lies in `[a, b]`.
-* **Translates in a common regular action window have the same limit up to translation.**
-  Consequently, if the loops of a sequence of trajectories at shifts `σ k` and `σ' k` have
-  actions in a common interval `[a, b]` containing no orbit action, for every `k`, then the limits
-  of the translates at `σ k` and at `σ' k` are translates of each other
-  (`SymplecticForm.exists_eq_comp_add_of_tendstoLocallyUniformly`). When the orbit actions in `K`
-  form a finite set, every regular action value lies in such an interval, so after passing to a
-  tail of the sequence, normalizing at regular action values gives, up to translation, at most one
-  level for each gap between consecutive orbit actions; this consequence is not stated here.
+  ({name}`TauCeti.exists_subseq_tendstoLocallyUniformly_comp_add_of_lipschitzWith`) gives a
+  convergent subsequence of the translates. No energy bound is assumed: the actions of loops in $`K`
+  of bounded speed are bounded
+  ({name}`TauCeti.SymplecticForm.exists_forall_abs_hamiltonianAction_le`), so each trajectory has
+  finite energy and its ends have actions $`a_0 < a_1`
+  ({name}`TauCeti.SymplecticForm.exists_lt_tendsto_hamiltonianAction_of_floer`).
+* *Trajectories spend a bounded time in a regular action window.* If an interval $`[a, b]` contains
+  no action of a $`1`-periodic orbit in $`K`, there is a time $`T`, depending only on $`\omega`,
+  $`H`, $`K`, $`[a, b]`, the tameness constants and the Lipschitz constant, such that the loops of
+  every Floer trajectory with actions in $`[a, b]` lie within an interval of $`s`-values of length
+  at most $`T`
+  ({forward (full := TauCeti.SymplecticForm.exists_forall_sub_le_of_floer)}`SymplecticForm.exists_forall_sub_le_of_floer`).
+  Otherwise, windows of length tending to infinity in which the action stays in $`[a, b]` would
+  contain windows of vanishing energy, and the translates centred there would converge to a
+  stationary cylinder over an orbit whose action lies in $`[a, b]`.
+* *Translates in a common regular action window have the same limit up to translation.*
+  Consequently, if the loops of a sequence of trajectories at shifts $`\sigma k` and $`\sigma' k`
+  have actions in a common interval $`[a, b]` containing no orbit action, for every $`k`, then the
+  limits of the translates at $`\sigma k` and at $`\sigma' k` are translates of each other
+  ({forward (full := TauCeti.SymplecticForm.exists_eq_comp_add_of_tendstoLocallyUniformly)}`SymplecticForm.exists_eq_comp_add_of_tendstoLocallyUniformly`).
+  When the orbit actions in $`K` form a finite set, every regular action value lies in such an
+  interval, so after passing to a tail of the sequence, normalizing at regular action values gives,
+  up to translation, at most one level for each gap between consecutive orbit actions; this
+  consequence is not stated here.
 
-The uniform bound on the derivatives excludes bubbling. It is a hypothesis here, for almost
-complex structures that may vary with `k` and with the point `(s, t)`. It holds when the
-structures come from one `C²` family `J_t(x)`, tamed by `ω` on `K`, and `H` is `C²`: smooth
-trajectories with values in `K` and energy at most a common `E` are then uniformly Lipschitz, by
-`TauCeti.SymplecticForm.exists_lipschitzWith_of_setLIntegral_floerEnergyDensity_le`. The limit `g`
-is only shown to be continuous here; its regularity is not treated. For smooth solutions with
-bounded derivatives, read in the complex coordinate `z = s + i t`, it is the subject of
-`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_floer`.
+The uniform bound on the derivatives excludes bubbling. It is a hypothesis here, for almost complex
+structures that may vary with $`k` and with the point $`(s, t)`. It holds when the structures come
+from one $`C^2` family $`J_t(x)`, tamed by $`\omega` on $`K`, and $`H` is $`C^2`: smooth
+trajectories with values in $`K` and energy at most a common $`E` are then uniformly Lipschitz, by
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Compactness.NoBubbling")}`TauCeti.SymplecticForm.exists_lipschitzWith_of_setLIntegral_floerEnergyDensity_le`.
+The limit $`g` is only shown to be continuous here; its regularity is not treated. For smooth
+solutions with bounded derivatives, read in the complex coordinate $`z = s + i t`, it is the subject
+of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.DerivativeConvergence")}`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_floer`.
 
 ## Main results
 
-* `SymplecticForm.exists_apply_ne_apply_zero_of_tendstoLocallyUniformly`: a limit of Floer
-  trajectories normalized at a regular action value is not stationary.
-* `SymplecticForm.exists_apply_ne_apply_zero_of_tendstoLocallyUniformly_comp_add`: the same for
-  translates normalized at a regular action value.
-* `SymplecticForm.exists_subseq_tendstoLocallyUniformly_comp_add_of_floer`: a sequence of
-  nonstationary Floer trajectories with bounded derivatives has translates converging to a
-  nonstationary limit.
-* `SymplecticForm.exists_forall_sub_le_of_floer`: Floer trajectories spend a uniformly bounded time
-  in a regular action window.
-* `SymplecticForm.exists_eq_comp_add_of_tendstoLocallyUniformly`: limits of translates at shifts
-  whose loops have actions in a common regular action window are translates of each other.
+* {forward (full := TauCeti.SymplecticForm.exists_apply_ne_apply_zero_of_tendstoLocallyUniformly)}`SymplecticForm.exists_apply_ne_apply_zero_of_tendstoLocallyUniformly`:
+  a limit of Floer trajectories normalized at a regular action value is not stationary.
+* {forward (full := TauCeti.SymplecticForm.exists_apply_ne_apply_zero_of_tendstoLocallyUniformly_comp_add)}`SymplecticForm.exists_apply_ne_apply_zero_of_tendstoLocallyUniformly_comp_add`:
+  the same for translates normalized at a regular action value.
+* {forward (full := TauCeti.SymplecticForm.exists_subseq_tendstoLocallyUniformly_comp_add_of_floer)}`SymplecticForm.exists_subseq_tendstoLocallyUniformly_comp_add_of_floer`:
+  a sequence of nonstationary Floer trajectories with bounded derivatives has translates converging
+  to a nonstationary limit.
+* {forward (full := TauCeti.SymplecticForm.exists_forall_sub_le_of_floer)}`SymplecticForm.exists_forall_sub_le_of_floer`:
+  Floer trajectories spend a uniformly bounded time in a regular action window.
+* {forward (full := TauCeti.SymplecticForm.exists_eq_comp_add_of_tendstoLocallyUniformly)}`SymplecticForm.exists_eq_comp_add_of_tendstoLocallyUniformly`:
+  limits of translates at shifts whose loops have actions in a common regular action window are
+  translates of each other.
 
 ## References
 
-* A. Floer, *Morse theory for Lagrangian intersections*, J. Differential Geom. **28** (1988),
+* A. Floer, _Morse theory for Lagrangian intersections_, J. Differential Geom. *28* (1988),
   513–547, on the convergence of sequences of trajectories to broken trajectories.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking.
-* M. Audin and M. Damian, *Morse theory and Floer homology*, Springer Universitext (2014),
+* M. Audin and M. Damian, _Morse theory and Floer homology_, Springer Universitext (2014),
   Chapter 9, on the compactness of spaces of Floer trajectories.
 -/
 
@@ -127,9 +139,9 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {ω : SymplecticForm V} {H : ℝ → V → ℝ} {K : Set V} {J : ℕ → ℝ × ℝ → AlmostComplexStructure V}
   {c M : ℝ} {L : ℝ≥0}
 
-/-- The Floer energy over a window `[α, β] × [0, 1]` of a `C²` solution of the Floer equation for
-tame almost complex structures is the integral of its energy density, which is continuous and
-nonnegative there. -/
+/-- The Floer energy over a window $`[\alpha, \beta] \times [0, 1]` of a $`C^2` solution of the
+Floer equation for tame almost complex structures is the integral of its energy density, which is
+continuous and nonnegative there. -/
 private theorem setLIntegral_ofReal_floerEnergyDensity (hH : ContDiff ℝ 1 (uncurry H))
     {u : ℝ × ℝ → V} {J : ℝ × ℝ → AlmostComplexStructure V} (hu : ContDiff ℝ 2 u) (hc : 0 < c)
     (hJc : ∀ z ∈ (univ : Set ℝ) ×ˢ Icc 0 1, ∀ v, c * ‖v‖ ^ 2 ≤ ω v (J z v))
@@ -152,8 +164,8 @@ private theorem setLIntegral_ofReal_floerEnergyDensity (hH : ContDiff ℝ 1 (unc
         (hfloer z (hsub hz)))).symm
 
 /-- Along Floer trajectories converging to a stationary limit, the energy over every window
-`[α, β] × [0, 1]` tends to zero: it is the difference of the actions of the two boundary loops,
-which converge uniformly to the same loop. -/
+$`[\alpha, \beta] \times [0, 1]` tends to zero: it is the difference of the actions of the two
+boundary loops, which converge uniformly to the same loop. -/
 private theorem tendsto_setLIntegral_floerEnergyDensity_of_forall_eq
     (hH : ContDiff ℝ 1 (uncurry H)) {f : ℕ → ℝ × ℝ → V} (hf : ∀ k, ContDiff ℝ 2 (f k))
     (hper : ∀ k s, Periodic (fun t ↦ f k (s, t)) 1) (hc : 0 < c)
@@ -182,8 +194,9 @@ private theorem tendsto_setLIntegral_floerEnergyDensity_of_forall_eq
     (setLIntegral_ofReal_floerEnergyDensity hH (hf k) hc (hJc k) (hfloer k) α β).symm
 
 /-- A stationary limit of Floer trajectories with uniformly bounded derivatives is the stationary
-cylinder over a `1`-periodic orbit: `t ↦ g(0, t)` is a `1`-periodic orbit of the Hamiltonian
-vector field, with values in `K` when the trajectories have values in the closed set `K`. -/
+cylinder over a $`1`-periodic orbit: $`t \mapsto g(0, t)` is a $`1`-periodic orbit of the
+Hamiltonian vector field, with values in {lean}`K` when the trajectories have values in the closed
+set {lean}`K`. -/
 private theorem periodic_hasDerivAt_of_forall_eq
     (hH : ContDiff ℝ 1 (uncurry H)) (hHper : Periodic H 1) (hK : IsClosed K)
     {f : ℕ → ℝ × ℝ → V} (hf : ∀ k, ContDiff ℝ 2 (f k))
@@ -209,14 +222,15 @@ private theorem periodic_hasDerivAt_of_forall_eq
           hL hg hst α β) (by simpa [Prod.mk_zero_zero] using hg)
   exact ⟨hxper, hxd, hxK⟩
 
-/-- **A limit of Floer trajectories normalized at a regular action value is not stationary.**
-Let `H` be a `C¹` Hamiltonian, `1`-periodic in time, and `K` a closed set. Let `f k` be `C²`
-solutions of the Floer equation `∂_s u + J_k (∂_t u - X_{H_t}(u)) = 0` on `ℝ × [0, 1]`, with
-`1`-periodic loops in `K`, uniformly tame almost complex structures, `c ‖v‖² ≤ ω(v, J_k z v)` and
-`‖J_k z v‖ ≤ M ‖v‖` with `c > 0`, and a common Lipschitz constant `L`. Suppose that the actions of
-the loops `f k (0, ·)` tend to a value `a` which is not the action of any `1`-periodic orbit of
-the Hamiltonian vector field with values in `K`. If the `f k` converge locally uniformly to `g`,
-then `g` is not stationary: `g(s, t) ≠ g(0, t)` for some `s` and `t`. -/
+/-- *A limit of Floer trajectories normalized at a regular action value is not stationary.* Let
+{lean}`H` be a $`C^1` Hamiltonian, $`1`-periodic in time, and {lean}`K` a closed set. Let $`f k` be
+$`C^2` solutions of the Floer equation $`\partial_s u + J_k (\partial_t u - X_{H_t}(u)) = 0` on
+$`\mathbb{R} \times [0, 1]`, with $`1`-periodic loops in {lean}`K`, uniformly tame almost complex
+structures, $`c \|v\|^2 \le \omega(v, J_k z v)` and $`\|J_k z v\| \le M \|v\|` with $`c > 0`, and a
+common Lipschitz constant {lean}`L`. Suppose that the actions of the loops $`f k (0, \cdot)` tend to
+a value {lean}`a` which is not the action of any $`1`-periodic orbit of the Hamiltonian vector field
+with values in {lean}`K`. If the $`f k` converge locally uniformly to {lean}`g`, then {lean}`g` is
+not stationary: $`g(s, t) \ne g(0, t)` for some $`s` and $`t`. -/
 theorem exists_apply_ne_apply_zero_of_tendstoLocallyUniformly
     (hH : ContDiff ℝ 1 (uncurry H)) (hHper : Periodic H 1) (hK : IsClosed K)
     {f : ℕ → ℝ × ℝ → V} (hf : ∀ k, ContDiff ℝ 2 (f k))
@@ -246,12 +260,12 @@ theorem exists_apply_ne_apply_zero_of_tendstoLocallyUniformly
     linarith
   exact ha ⟨x, ⟨hxper, hxd, hxK⟩, hxa⟩
 
-/-- **A limit of translates normalized at a regular action value is not stationary.** Under the
-hypotheses of `TauCeti.SymplecticForm.exists_apply_ne_apply_zero_of_tendstoLocallyUniformly`, let
-`σ k` be shifts such that the actions of the loops `u k (σ k, ·)` tend to a value `a` which is not
-the action of any `1`-periodic orbit with values in `K`. If the translates
-`(s, t) ↦ u k (s + σ k, t)` converge locally uniformly to `g`, then `g` is not stationary:
-`g(s, t) ≠ g(0, t)` for some `s` and `t`. -/
+/-- *A limit of translates normalized at a regular action value is not stationary.* Under the
+hypotheses of {name}`TauCeti.SymplecticForm.exists_apply_ne_apply_zero_of_tendstoLocallyUniformly`,
+let $`\sigma k` be shifts such that the actions of the loops $`u k (\sigma k, \cdot)` tend to a
+value {lean}`a` which is not the action of any $`1`-periodic orbit with values in {lean}`K`. If the
+translates $`(s, t) \mapsto u k (s + \sigma k, t)` converge locally uniformly to {lean}`g`, then
+{lean}`g` is not stationary: $`g(s, t) \ne g(0, t)` for some $`s` and $`t`. -/
 theorem exists_apply_ne_apply_zero_of_tendstoLocallyUniformly_comp_add
     (hH : ContDiff ℝ 1 (uncurry H)) (hHper : Periodic H 1) (hK : IsClosed K)
     {u : ℕ → ℝ × ℝ → V} (hu : ∀ k, ContDiff ℝ 2 (u k))
@@ -284,16 +298,17 @@ theorem exists_apply_ne_apply_zero_of_tendstoLocallyUniformly_comp_add
   · exact ((hL k).comp (IsometryEquiv.addRight ((σ k, 0) : ℝ × ℝ)).isometry.lipschitzWith).weaken
       (mul_one L).le
 
-/-- **A sequence of nonstationary Floer trajectories has a nonstationary level.** Let `H` be a
-`C¹` Hamiltonian, `1`-periodic in time, and `K` a compact set such that the `1`-periodic orbits of
-the Hamiltonian vector field with values in `K` have only finitely many actions, for instance
-because they are all nondegenerate. Let `u k` be `C²` solutions of the Floer equation
-`∂_s u + J_k (∂_t u - X_{H_t}(u)) = 0` on `ℝ × [0, 1]`, with `1`-periodic loops in `K`, uniformly
-tame almost complex structures, `c ‖v‖² ≤ ω(v, J_k z v)` and `‖J_k z v‖ ≤ M ‖v‖` with `c > 0`, and
-a common Lipschitz constant `L`. If no `u k` is stationary, then there are a subsequence
-`u (φ n)` and shifts `σ n` such that the translates `(s, t) ↦ u (φ n) (s + σ n, t)` converge
-locally uniformly to a map `g` which is not stationary: `g(s, t) ≠ g(0, t)` for some `s` and
-`t`. -/
+/-- *A sequence of nonstationary Floer trajectories has a nonstationary level.* Let {lean}`H` be a
+$`C^1` Hamiltonian, $`1`-periodic in time, and {lean}`K` a compact set such that the $`1`-periodic
+orbits of the Hamiltonian vector field with values in {lean}`K` have only finitely many actions, for
+instance because they are all nondegenerate. Let $`u k` be $`C^2` solutions of the Floer equation
+$`\partial_s u + J_k (\partial_t u - X_{H_t}(u)) = 0` on $`\mathbb{R} \times [0, 1]`, with
+$`1`-periodic loops in {lean}`K`, uniformly tame almost complex structures,
+$`c \|v\|^2 \le \omega(v, J_k z v)` and $`\|J_k z v\| \le M \|v\|` with $`c > 0`, and a common
+Lipschitz constant {lean}`L`. If no $`u k` is stationary, then there are a subsequence
+$`u (\varphi n)` and shifts $`\sigma n` such that the translates
+$`(s, t) \mapsto u (\varphi n) (s + \sigma n, t)` converge locally uniformly to a map $`g` which is
+not stationary: $`g(s, t) \ne g(0, t)` for some $`s` and $`t`. -/
 theorem exists_subseq_tendstoLocallyUniformly_comp_add_of_floer
     (hH : ContDiff ℝ 1 (uncurry H)) (hHper : Periodic H 1) (hK : IsCompact K)
     (hfin : (ω.hamiltonianAction H '' {x : ℝ → V | Periodic x 1 ∧
@@ -337,9 +352,10 @@ theorem exists_subseq_tendstoLocallyUniformly_comp_add_of_floer
     (fun _ ↦ hfloer _) (fun _ ↦ hL _) (hmC p hp)
     ((hbb'.comp hφ₂.tendsto_atTop).congr fun n ↦ by simp [hσ]) hg
 
-/-- If a monotone function `A` runs from at least `a` at `s₀` to at most `b` at `s₁`, with
-`s₁ - s₀ > 2 (n + 1)²`, then there is a centre `σ` with `A σ ∈ [a, b]` around which `A` increases
-by at most `(b - a) / (n + 1)` over the window `[σ - (n + 1), σ + (n + 1)]`. -/
+/-- If a monotone function {lean}`A` runs from at least {lean}`a` at {lean}`s₀` to at most {lean}`b`
+at {lean}`s₁`, with $`s_1 - s_0 > 2 (n + 1)^2`, then there is a centre $`\sigma` with
+$`A \sigma \in [a, b]` around which {lean}`A` increases by at most $`(b - a) / (n + 1)` over the
+window $`[\sigma - (n + 1), \sigma + (n + 1)]`. -/
 private theorem exists_mem_Icc_sub_le_div {A : ℝ → ℝ} (hA : Monotone A) {s₀ s₁ a b : ℝ} (n : ℕ)
     (hlt : 2 * ((n : ℝ) + 1) ^ 2 < s₁ - s₀) (ha : a ≤ A s₀) (hb : A s₁ ≤ b) :
     ∃ σ, A σ ∈ Icc a b ∧ A (σ + (n + 1)) - A (σ - (n + 1)) ≤ (b - a) / (n + 1) := by
@@ -363,11 +379,12 @@ private theorem exists_mem_Icc_sub_le_div {A : ℝ → ℝ} (hA : Monotone A) {s
     refine hjle.trans (div_le_div_of_nonneg_right ?_ (by positivity))
     linarith [hA hend]
 
-/-- **Translates centred in windows of vanishing energy have stationary limits.** Let `u k` be
-`C²` Floer trajectories with `1`-periodic loops and uniformly tame almost complex structures, and
-let `σ k` and `r k → ∞` be such that the action of `u k` increases by an amount tending to zero
-over `[σ k - r k, σ k + r k]`. If the translates `(s, t) ↦ u k (s + σ k, t)` converge locally
-uniformly to `g`, then `g` does not depend on `s`. -/
+/-- *Translates centred in windows of vanishing energy have stationary limits.* Let $`u k` be $`C^2`
+Floer trajectories with $`1`-periodic loops and uniformly tame almost complex structures, and let
+$`\sigma k` and $`r k \to \infty` be such that the action of $`u k` increases by an amount tending
+to zero over $`[\sigma k - r k, \sigma k + r k]`. If the translates
+$`(s, t) \mapsto u k (s + \sigma k, t)` converge locally uniformly to {lean}`g`, then {lean}`g` does
+not depend on {lean}`s`. -/
 private theorem forall_apply_eq_apply_zero_of_tendsto_sub (hH : ContDiff ℝ 1 (uncurry H))
     {u : ℕ → ℝ × ℝ → V} (hu : ∀ k, ContDiff ℝ 2 (u k))
     (hper : ∀ k s, Periodic (fun t ↦ u k (s, t)) 1) (hc : 0 < c)
@@ -412,15 +429,16 @@ private theorem forall_apply_eq_apply_zero_of_tendsto_sub (hH : ContDiff ℝ 1 (
   rw [zero_add] at ht
   exact hstat s t (Ico_subset_Icc_self ht)
 
-/-- **Floer trajectories spend a bounded time in a regular action window.** Let `H` be a `C¹`
-Hamiltonian, `1`-periodic in time, `K` a compact set, and `[a, b]` an interval containing no
-action of a `1`-periodic orbit of the Hamiltonian vector field with values in `K`. Fix tameness
-constants `0 < c` and `M` and a Lipschitz constant `L`. Then there is a time `T` such that every
-`L`-Lipschitz `C²` solution `u` of the Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` with
-`1`-periodic loops in `K` and almost complex structures satisfying `c ‖v‖² ≤ ω(v, J z v)` and
-`‖J z v‖ ≤ M ‖v‖` satisfies `s₁ - s₀ ≤ T` whenever `a ≤ A_H(u(s₀, ·))` and `A_H(u(s₁, ·)) ≤ b`.
-Since the action increases along `u`, this says that the loops of `u` with actions in `[a, b]`
-form an interval of `s`-values of length at most `T`, uniformly in `u`. -/
+/-- *Floer trajectories spend a bounded time in a regular action window.* Let {lean}`H` be a $`C^1`
+Hamiltonian, $`1`-periodic in time, {lean}`K` a compact set, and $`[a, b]` an interval containing no
+action of a $`1`-periodic orbit of the Hamiltonian vector field with values in {lean}`K`. Fix
+tameness constants $`0 < c` and {lean}`M` and a Lipschitz constant {lean}`L`. Then there is a time
+$`T` such that every {lean}`L`-Lipschitz $`C^2` solution $`u` of the Floer equation
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` with $`1`-periodic loops in {lean}`K` and almost
+complex structures satisfying $`c \|v\|^2 \le \omega(v, J z v)` and $`\|J z v\| \le M \|v\|`
+satisfies $`s_1 - s_0 \le T` whenever $`a \le A_H(u(s_0, \cdot))` and $`A_H(u(s_1, \cdot)) \le b`.
+Since the action increases along $`u`, this says that the loops of $`u` with actions in $`[a, b]`
+form an interval of $`s`-values of length at most $`T`, uniformly in $`u`. -/
 theorem exists_forall_sub_le_of_floer (hH : ContDiff ℝ 1 (uncurry H)) (hHper : Periodic H 1)
     (hK : IsCompact K) (hc : 0 < c) {a b : ℝ}
     (hreg : Disjoint (Icc a b) (ω.hamiltonianAction H '' {x : ℝ → V | Periodic x 1 ∧
@@ -468,12 +486,13 @@ theorem exists_forall_sub_le_of_floer (hH : ContDiff ℝ 1 (uncurry H)) (hHper :
     exact h.congr fun n ↦ (div_eq_mul_one_div _ _).symm
   refine squeeze_zero (fun n ↦ sub_nonneg.2 (hmono _ (by linarith))) (fun n ↦ hwin (ψ n)) hdiv
 
-/-- **Levels at regular action values of a common regular interval are translates of each other.**
-Under the hypotheses of `TauCeti.SymplecticForm.exists_forall_sub_le_of_floer`, let `u k` be Floer
-trajectories, and let `σ k` and `σ' k` be shifts at which the loops of `u k` have actions in an
-interval `[a, b]` containing no action of a `1`-periodic orbit in `K`. If the translates
-`(s, t) ↦ u k (s + σ k, t)` converge locally uniformly to `g` and the translates
-`(s, t) ↦ u k (s + σ' k, t)` to `g'`, then `g'` is a translate of `g` in `s`. -/
+/-- *Levels at regular action values of a common regular interval are translates of each other.*
+Under the hypotheses of {name}`TauCeti.SymplecticForm.exists_forall_sub_le_of_floer`, let $`u k` be
+Floer trajectories, and let $`\sigma k` and $`\sigma' k` be shifts at which the loops of $`u k` have
+actions in an interval $`[a, b]` containing no action of a $`1`-periodic orbit in {lean}`K`. If the
+translates $`(s, t) \mapsto u k (s + \sigma k, t)` converge locally uniformly to {lean}`g` and the
+translates $`(s, t) \mapsto u k (s + \sigma' k, t)` to {lean}`g'`, then {lean}`g'` is a translate of
+{lean}`g` in $`s`. -/
 theorem exists_eq_comp_add_of_tendstoLocallyUniformly (hH : ContDiff ℝ 1 (uncurry H))
     (hHper : Periodic H 1) (hK : IsCompact K) {a b : ℝ}
     (hreg : Disjoint (Icc a b) (ω.hamiltonianAction H '' {x : ℝ → V | Periodic x 1 ∧

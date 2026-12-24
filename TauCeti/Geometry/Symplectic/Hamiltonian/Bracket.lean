@@ -10,63 +10,67 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.PoissonBracket
 public import TauCeti.Geometry.Symplectic.Hamiltonian.SymplecticVectorField
 import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lie brackets of Hamiltonian vector fields
 
-Let `σ` be a closed two-form on a manifold `M`, with the convention `ι_X σ = df` for a Hamiltonian
-vector field `X` of `f`. If `X` and `Y` are differentiable Hamiltonian vector fields of `C²`
-functions `f` and `g`, then
+Let $`\sigma` be a closed two-form on a manifold $`M`, with the convention $`\iota_X \sigma = df`
+for a Hamiltonian vector field $`X` of $`f`. If $`X` and $`Y` are differentiable Hamiltonian vector
+fields of $`C^2` functions $`f` and $`g`, then
 
-`d(σ(X, Y)) = -ι_{[X, Y]} σ`,
+$`d(\sigma(X, Y)) = -\iota_{[X, Y]} \sigma`,
 
-so the Lie bracket `[X, Y]` is a Hamiltonian vector field of `-σ(X, Y)`, and `-[X, Y]` one of
-`σ(X, Y)` (`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.mvfderiv_eval₂`,
-`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.mlieBracket` and
-`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.neg_mlieBracket`). No nondegeneracy is needed, and
-the model space may be any Banach space. Two consequences hold in the same generality:
+so the Lie bracket $`[X, Y]` is a Hamiltonian vector field of $`-\sigma(X, Y)`, and $`-[X, Y]` one
+of $`\sigma(X, Y)` ({forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.mvfderiv_eval₂`,
+{forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.mlieBracket` and
+{forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.neg_mlieBracket`). No nondegeneracy is
+needed, and the model space may be any Banach space. Two consequences hold in the same generality:
 
-* the **Jacobi identity** `σ([X, Y], Z) + σ([Y, Z], X) + σ([Z, X], Y) = 0` for differentiable
-  Hamiltonian vector fields `X`, `Y`, `Z` of `C²` functions
-  (`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.eval₂_mlieBracket_jacobi`);
-* **Poisson's theorem**: if `f` and `g` are stationary along a Hamiltonian vector field `Z`, then
-  so is `σ(X, Y)` (`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.mvfderiv_eval₂_apply_eq_zero`).
+* the *Jacobi identity* $`\sigma([X, Y], Z) + \sigma([Y, Z], X) + \sigma([Z, X], Y) = 0` for
+  differentiable Hamiltonian vector fields $`X`, $`Y`, $`Z` of $`C^2` functions
+  ({forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.eval₂_mlieBracket_jacobi`);
+* *Poisson's theorem*: if $`f` and $`g` are stationary along a Hamiltonian vector field $`Z`, then
+  so is $`\sigma(X, Y)`
+  ({forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.mvfderiv_eval₂_apply_eq_zero`).
 
-More generally, the Lie bracket of two symplectic vector fields `X` and `Y`, that is smooth vector
-fields with closed contractions `ι_X σ` and `ι_Y σ`, is a Hamiltonian vector field of `σ(Y, X)`
-(`TauCeti.SmoothTwoForm.isHamiltonianVectorField_mlieBracket`), although `X` and `Y` themselves
-need not be Hamiltonian.
+More generally, the Lie bracket of two symplectic vector fields $`X` and $`Y`, that is smooth vector
+fields with closed contractions $`\iota_X \sigma` and $`\iota_Y \sigma`, is a Hamiltonian vector
+field of $`\sigma(Y, X)` ({forward}`TauCeti.SmoothTwoForm.isHamiltonianVectorField_mlieBracket`),
+although $`X` and $`Y` themselves need not be Hamiltonian.
 
-Suppose moreover that the model space is complete and that every flat map `v ↦ σ(v, ·)` is
-invertible, as for a strongly nondegenerate form on a Banach manifold or for any nondegenerate form
-in finite dimension. Then every `C²` function `f` has the Hamiltonian vector field
-`X_f = (σ♭)⁻¹ df`, the Poisson bracket is `{f, g} = σ(X_f, X_g) = df(X_g)`, and the identity above
-says
+Suppose moreover that the model space is complete and that every flat map
+$`v \mapsto \sigma(v, \cdot)` is invertible, as for a strongly nondegenerate form on a Banach
+manifold or for any nondegenerate form in finite dimension. Then every $`C^2` function $`f` has the
+Hamiltonian vector field $`X_f = (\sigma^\flat)^{-1} df`, the Poisson bracket is
+$`\{f, g\} = \sigma(X_f, X_g) = df(X_g)`, and the identity above says
 
-`X_{{f, g}} = -[X_f, X_g]`
+$`X_{\{f, g\}} = -[X_f, X_g]`
 
-(`TauCeti.SmoothTwoForm.hamiltonianVectorField_poissonBracket_of_isInvertible`): the map
-`f ↦ -X_f` takes Poisson brackets to Lie brackets of vector fields. It gives the identity
-`{f, {g, k}} = {{f, g}, k} - {{f, k}, g}` and the **Jacobi identity**
-`{f, {g, k}} + {g, {k, f}} + {k, {f, g}} = 0` for `C²` functions
-(`TauCeti.SmoothTwoForm.poissonBracket_poissonBracket_of_isInvertible` and
-`TauCeti.SmoothTwoForm.poissonBracket_jacobi_of_isInvertible`). The same identity shows that
-the Hamiltonian vector fields of two functions commute at every point near which the functions
+({forward}`TauCeti.SmoothTwoForm.hamiltonianVectorField_poissonBracket_of_isInvertible`): the map
+$`f \mapsto -X_f` takes Poisson brackets to Lie brackets of vector fields. It gives the identity
+$`\{f, \{g, k\}\} = \{\{f, g\}, k\} - \{\{f, k\}, g\}` and the *Jacobi identity*
+$`\{f, \{g, k\}\} + \{g, \{k, f\}\} + \{k, \{f, g\}\} = 0` for $`C^2` functions
+({forward}`TauCeti.SmoothTwoForm.poissonBracket_poissonBracket_of_isInvertible` and
+{forward}`TauCeti.SmoothTwoForm.poissonBracket_jacobi_of_isInvertible`). The same identity shows
+that the Hamiltonian vector fields of two functions commute at every point near which the functions
 Poisson-commute
-(`TauCeti.SmoothTwoForm.mlieBracket_hamiltonianVectorField_eq_zero_of_isInvertible`). For a
+({forward}`TauCeti.SmoothTwoForm.mlieBracket_hamiltonianVectorField_eq_zero_of_isInvertible`). For a
 nondegenerate form on a finite-dimensional manifold the flat maps are invertible, which gives the
-forms `TauCeti.SmoothTwoForm.IsNondegenerate.hamiltonianVectorField_poissonBracket`,
-`TauCeti.SmoothTwoForm.IsNondegenerate.poissonBracket_poissonBracket`,
-`TauCeti.SmoothTwoForm.IsNondegenerate.poissonBracket_jacobi` and
-`TauCeti.SmoothTwoForm.IsNondegenerate.mlieBracket_hamiltonianVectorField_eq_zero`.
+forms {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.hamiltonianVectorField_poissonBracket`,
+{forward}`TauCeti.SmoothTwoForm.IsNondegenerate.poissonBracket_poissonBracket`,
+{forward}`TauCeti.SmoothTwoForm.IsNondegenerate.poissonBracket_jacobi` and
+{forward}`TauCeti.SmoothTwoForm.IsNondegenerate.mlieBracket_hamiltonianVectorField_eq_zero`.
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.1 (Lie brackets of symplectic and Hamiltonian vector fields, and the Poisson bracket).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 18.3 (the Poisson bracket and its Jacobi identity).
-* R. Abraham, J. E. Marsden, *Foundations of Mechanics*, 2nd ed., Benjamin/Cummings, 1978,
+* R. Abraham, J. E. Marsden, _Foundations of Mechanics_, 2nd ed., Benjamin/Cummings, 1978,
   Section 3.3 (Poisson brackets and the Jacobi identity on strongly symplectic Banach manifolds).
 -/
 
@@ -89,9 +93,9 @@ namespace IsHamiltonianVectorField
 
 variable [CompleteSpace E]
 
-/-- For a closed form `σ` and Hamiltonian vector fields `X` of `f` and `Y` of `g`, with `f` and `g`
-of class `C²` and `X`, `Y` differentiable at `x`, the differential of `σ(X, Y)` at `x` is
-`-ι_{[X, Y]} σ`. -/
+/-- For a closed form {lean}`σ` and Hamiltonian vector fields {lean}`X` of {lean}`f` and {lean}`Y`
+of {lean}`g`, with {lean}`f` and {lean}`g` of class $`C^2` and {lean}`X`, {lean}`Y` differentiable
+at {lean}`x`, the differential of $`\sigma(X, Y)` at {lean}`x` is $`-\iota_{[X, Y]} \sigma`. -/
 theorem mvfderiv_eval₂ (hσ : σ.IsClosed) (hX : σ.IsHamiltonianVectorField f X)
     (hY : σ.IsHamiltonianVectorField g Y) (hf : ContMDiffAt I 𝓘(ℝ) 2 f x)
     (hg : ContMDiffAt I 𝓘(ℝ) 2 g x)
@@ -131,9 +135,10 @@ theorem mvfderiv_eval₂ (hσ : σ.IsClosed) (hX : σ.IsHamiltonianVectorField f
     SmoothBundleForm.eval₂_apply] at h ⊢
   linear_combination h
 
-/-- **The Lie bracket of Hamiltonian vector fields is Hamiltonian.** For a closed form `σ` and
-differentiable Hamiltonian vector fields `X` of `f` and `Y` of `g`, with `f` and `g` of class `C²`,
-the bracket `[X, Y]` is a Hamiltonian vector field of `-σ(X, Y)`. -/
+/-- *The Lie bracket of Hamiltonian vector fields is Hamiltonian.* For a closed form {lean}`σ` and
+differentiable Hamiltonian vector fields {lean}`X` of {lean}`f` and {lean}`Y` of {lean}`g`, with
+{lean}`f` and {lean}`g` of class $`C^2`, the bracket $`[X, Y]` is a Hamiltonian vector field of
+$`-\sigma(X, Y)`. -/
 theorem mlieBracket (hσ : σ.IsClosed) (hX : σ.IsHamiltonianVectorField f X)
     (hY : σ.IsHamiltonianVectorField g Y) (hf : ContMDiff I 𝓘(ℝ) 2 f)
     (hg : ContMDiff I 𝓘(ℝ) 2 g)
@@ -145,9 +150,10 @@ theorem mlieBracket (hσ : σ.IsClosed) (hX : σ.IsHamiltonianVectorField f X)
     rw [mvfderiv_fun_neg, neg_apply,
       hX.mvfderiv_eval₂ hσ hY (hf x) (hg x) (hX' x) (hY' x), neg_neg]
 
-/-- **The pairing of two Hamiltonian vector fields is Hamiltonian.** For a closed form `σ` and
-differentiable Hamiltonian vector fields `X` of `f` and `Y` of `g`, with `f` and `g` of class `C²`,
-the function `σ(X, Y)` has the Hamiltonian vector field `-[X, Y]`. -/
+/-- *The pairing of two Hamiltonian vector fields is Hamiltonian.* For a closed form {lean}`σ` and
+differentiable Hamiltonian vector fields {lean}`X` of {lean}`f` and {lean}`Y` of {lean}`g`, with
+{lean}`f` and {lean}`g` of class $`C^2`, the function $`\sigma(X, Y)` has the Hamiltonian vector
+field $`-[X, Y]`. -/
 theorem neg_mlieBracket (hσ : σ.IsClosed) (hX : σ.IsHamiltonianVectorField f X)
     (hY : σ.IsHamiltonianVectorField g Y) (hf : ContMDiff I 𝓘(ℝ) 2 f)
     (hg : ContMDiff I 𝓘(ℝ) 2 g)
@@ -159,9 +165,10 @@ theorem neg_mlieBracket (hσ : σ.IsClosed) (hX : σ.IsHamiltonianVectorField f 
     rw [hX.mvfderiv_eval₂ hσ hY (hf x) (hg x) (hX' x) (hY' x), Pi.neg_apply,
       SmoothBundleForm.eval₂_neg_left]
 
-/-- **The Jacobi identity for Hamiltonian vector fields.** For a closed form `σ` and Hamiltonian
-vector fields `X`, `Y`, `Z` of functions `f`, `g`, `k` of class `C²` at `x`, with the three fields
-differentiable at `x`, `σ([X, Y], Z) + σ([Y, Z], X) + σ([Z, X], Y) = 0` at `x`. No nondegeneracy is
+/-- *The Jacobi identity for Hamiltonian vector fields.* For a closed form {lean}`σ` and Hamiltonian
+vector fields {lean}`X`, {lean}`Y`, {lean}`Z` of functions {lean}`f`, {lean}`g`, {lean}`k` of class
+$`C^2` at {lean}`x`, with the three fields differentiable at {lean}`x`,
+$`\sigma([X, Y], Z) + \sigma([Y, Z], X) + \sigma([Z, X], Y) = 0` at {lean}`x`. No nondegeneracy is
 needed. -/
 theorem eval₂_mlieBracket_jacobi (hσ : σ.IsClosed) {k : M → ℝ} {Z : (x : M) → TangentSpace I x}
     (hX : σ.IsHamiltonianVectorField f X) (hY : σ.IsHamiltonianVectorField g Y)
@@ -186,11 +193,12 @@ theorem eval₂_mlieBracket_jacobi (hσ : σ.IsClosed) {k : M → ℝ} {Z : (x :
     SmoothBundleForm.eval₂_neg_left]
   ring
 
-/-- **Poisson's theorem.** Let `σ` be a closed form and `X`, `Y`, `Z` Hamiltonian vector fields of
-`f`, `g`, `k`, with `f`, `g`, `k` of class `C²` at `x` and `X`, `Y` differentiable at `x`. If `f`
-and `g` are stationary along `Z` near `x`, then so is `σ(X, Y)` at `x`. No nondegeneracy is needed:
-for a nondegenerate form this says that the first integrals of `k` are closed under the bracket
-`(f, g) ↦ σ(X_f, X_g)`. -/
+/-- *Poisson's theorem.* Let {lean}`σ` be a closed form and {lean}`X`, {lean}`Y`, {lean}`Z`
+Hamiltonian vector fields of {lean}`f`, {lean}`g`, {lean}`k`, with {lean}`f`, {lean}`g`, {lean}`k`
+of class $`C^2` at {lean}`x` and {lean}`X`, {lean}`Y` differentiable at {lean}`x`. If {lean}`f` and
+{lean}`g` are stationary along {lean}`Z` near {lean}`x`, then so is $`\sigma(X, Y)` at {lean}`x`. No
+nondegeneracy is needed: for a nondegenerate form this says that the first integrals of {lean}`k`
+are closed under the bracket $`(f, g) \mapsto \sigma(X_f, X_g)`. -/
 theorem mvfderiv_eval₂_apply_eq_zero (hσ : σ.IsClosed) {k : M → ℝ}
     {Z : (x : M) → TangentSpace I x} (hX : σ.IsHamiltonianVectorField f X)
     (hY : σ.IsHamiltonianVectorField g Y) (hZ : σ.IsHamiltonianVectorField k Z)
@@ -217,9 +225,9 @@ theorem mvfderiv_eval₂_apply_eq_zero (hσ : σ.IsClosed) {k : M → ℝ}
 
 end IsHamiltonianVectorField
 
-/-- **The bracket of symplectic vector fields is Hamiltonian.** For a closed two-form `σ` and
-smooth vector fields `X`, `Y` with closed contractions, `[X, Y]` is a Hamiltonian vector field of
-`σ(Y, X)`: `ι_{[X, Y]} σ = d(σ(Y, X))`. -/
+/-- *The bracket of symplectic vector fields is Hamiltonian.* For a closed two-form {lean}`σ` and
+smooth vector fields {lean}`X`, {lean}`Y` with closed contractions, $`[X, Y]` is a Hamiltonian
+vector field of $`\sigma(Y, X)`: $`\iota_{[X, Y]} \sigma = d(\sigma(Y, X))`. -/
 theorem isHamiltonianVectorField_mlieBracket (hσ : σ.IsClosed)
     {X Y : Cₛ^∞⟮I; E, TangentSpace I (M := M)⟯} (hX : X ∈ σ.symplecticVectorFields)
     (hY : Y ∈ σ.symplecticVectorFields) :
@@ -269,8 +277,9 @@ section IsInvertible
 variable [CompleteSpace E] (hflat : ∀ x, (σ.flat x).IsInvertible)
 include hflat
 
-/-- On a Banach manifold, if `σ` is closed and every flat map of `σ` is invertible, the Hamiltonian
-vector field of the Poisson bracket of two `C²` functions is `X_{{f, g}} = -[X_f, X_g]`. -/
+/-- On a Banach manifold, if {lean}`σ` is closed and every flat map of {lean}`σ` is invertible, the
+Hamiltonian vector field of the Poisson bracket of two $`C^2` functions is
+$`X_{\{f, g\}} = -[X_f, X_g]`. -/
 theorem hamiltonianVectorField_poissonBracket_of_isInvertible (hσ : σ.IsClosed)
     (hf : ContMDiff I 𝓘(ℝ) 2 f) (hg : ContMDiff I 𝓘(ℝ) 2 g) :
     σ.hamiltonianVectorField (σ.poissonBracket f g) =
@@ -282,9 +291,10 @@ theorem hamiltonianVectorField_poissonBracket_of_isInvertible (hσ : σ.IsClosed
     (mdifferentiable_hamiltonianVectorField_of_isInvertible hflat hf)
     (mdifferentiable_hamiltonianVectorField_of_isInvertible hflat hg)
 
-/-- **Locally Poisson-commuting functions have commuting Hamiltonian vector fields.** On a Banach
-manifold, if `σ` is closed and every flat map of `σ` is invertible, and the Poisson bracket of the
-`C²` functions `f` and `g` vanishes near `x`, then the Lie bracket `[X_f, X_g]` vanishes at `x`. -/
+/-- *Locally Poisson-commuting functions have commuting Hamiltonian vector fields.* On a Banach
+manifold, if {lean}`σ` is closed and every flat map of {lean}`σ` is invertible, and the Poisson
+bracket of the $`C^2` functions {lean}`f` and {lean}`g` vanishes near {lean}`x`, then the Lie
+bracket $`[X_f, X_g]` vanishes at {lean}`x`. -/
 theorem mlieBracket_hamiltonianVectorField_eq_zero_of_isInvertible (hσ : σ.IsClosed)
     (hf : ContMDiff I 𝓘(ℝ) 2 f) (hg : ContMDiff I 𝓘(ℝ) 2 g)
     (hfg : σ.poissonBracket f g =ᶠ[𝓝 x] fun _ ↦ 0) :
@@ -293,8 +303,9 @@ theorem mlieBracket_hamiltonianVectorField_eq_zero_of_isInvertible (hσ : σ.IsC
   rwa [hamiltonianVectorField_poissonBracket_of_isInvertible hflat hσ hf hg, Pi.neg_apply,
     neg_eq_zero] at h0
 
-/-- On a Banach manifold, if `σ` is closed and every flat map of `σ` is invertible, the Poisson
-bracket of `C²` functions satisfies `{f, {g, k}} = {{f, g}, k} - {{f, k}, g}`. -/
+/-- On a Banach manifold, if {lean}`σ` is closed and every flat map of {lean}`σ` is invertible, the
+Poisson bracket of $`C^2` functions satisfies
+$`\{f, \{g, k\}\} = \{\{f, g\}, k\} - \{\{f, k\}, g\}`. -/
 theorem poissonBracket_poissonBracket_of_isInvertible (hσ : σ.IsClosed) {k : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ) 2 f) (hg : ContMDiff I 𝓘(ℝ) 2 g) (hk : ContMDiff I 𝓘(ℝ) 2 k) (x : M) :
     σ.poissonBracket f (σ.poissonBracket g k) x =
@@ -319,9 +330,10 @@ theorem poissonBracket_poissonBracket_of_isInvertible (hσ : σ.IsClosed) {k : M
     SmoothBundleForm.eval₂_neg_left, SmoothBundleForm.eval₂_swap σ x (σ.hamiltonianVectorField f x)]
   linear_combination hJ
 
-/-- **The Jacobi identity for the Poisson bracket.** On a Banach manifold, if `σ` is closed and
-every flat map of `σ` is invertible, then `{f, {g, k}} + {g, {k, f}} + {k, {f, g}} = 0` for `C²`
-functions `f`, `g`, `k`. -/
+/-- *The Jacobi identity for the Poisson bracket.* On a Banach manifold, if {lean}`σ` is closed and
+every flat map of {lean}`σ` is invertible, then
+$`\{f, \{g, k\}\} + \{g, \{k, f\}\} + \{k, \{f, g\}\} = 0` for $`C^2` functions {lean}`f`,
+{lean}`g`, {lean}`k`. -/
 theorem poissonBracket_jacobi_of_isInvertible (hσ : σ.IsClosed) {k : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ) 2 f) (hg : ContMDiff I 𝓘(ℝ) 2 g) (hk : ContMDiff I 𝓘(ℝ) 2 k) (x : M) :
     σ.poissonBracket f (σ.poissonBracket g k) x + σ.poissonBracket g (σ.poissonBracket k f) x +
@@ -341,23 +353,24 @@ variable [FiniteDimensional ℝ E] (h : σ.IsNondegenerate)
 include h
 
 /-- For a nondegenerate closed form on a finite-dimensional manifold, the Hamiltonian vector field
-of the Poisson bracket of two `C²` functions is `X_{{f, g}} = -[X_f, X_g]`. -/
+of the Poisson bracket of two $`C^2` functions is $`X_{\{f, g\}} = -[X_f, X_g]`. -/
 theorem hamiltonianVectorField_poissonBracket (hσ : σ.IsClosed) (hf : ContMDiff I 𝓘(ℝ) 2 f)
     (hg : ContMDiff I 𝓘(ℝ) 2 g) :
     σ.hamiltonianVectorField (σ.poissonBracket f g) =
       -mlieBracket I (σ.hamiltonianVectorField f) (σ.hamiltonianVectorField g) :=
   hamiltonianVectorField_poissonBracket_of_isInvertible h.isInvertible_flat hσ hf hg
 
-/-- **Locally Poisson-commuting functions have commuting Hamiltonian vector fields.** For a
-nondegenerate closed form on a finite-dimensional manifold and `C²` functions `f` and `g` whose
-Poisson bracket vanishes near `x`, the Lie bracket `[X_f, X_g]` vanishes at `x`. -/
+/-- *Locally Poisson-commuting functions have commuting Hamiltonian vector fields.* For a
+nondegenerate closed form on a finite-dimensional manifold and $`C^2` functions {lean}`f` and
+{lean}`g` whose Poisson bracket vanishes near {lean}`x`, the Lie bracket $`[X_f, X_g]` vanishes at
+{lean}`x`. -/
 theorem mlieBracket_hamiltonianVectorField_eq_zero (hσ : σ.IsClosed) (hf : ContMDiff I 𝓘(ℝ) 2 f)
     (hg : ContMDiff I 𝓘(ℝ) 2 g) (hfg : σ.poissonBracket f g =ᶠ[𝓝 x] fun _ ↦ 0) :
     mlieBracket I (σ.hamiltonianVectorField f) (σ.hamiltonianVectorField g) x = 0 :=
   mlieBracket_hamiltonianVectorField_eq_zero_of_isInvertible h.isInvertible_flat hσ hf hg hfg
 
-/-- For a nondegenerate closed form on a finite-dimensional manifold, the Poisson bracket of `C²`
-functions satisfies `{f, {g, k}} = {{f, g}, k} - {{f, k}, g}`. -/
+/-- For a nondegenerate closed form on a finite-dimensional manifold, the Poisson bracket of $`C^2`
+functions satisfies $`\{f, \{g, k\}\} = \{\{f, g\}, k\} - \{\{f, k\}, g\}`. -/
 theorem poissonBracket_poissonBracket (hσ : σ.IsClosed) {k : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) 2 f)
     (hg : ContMDiff I 𝓘(ℝ) 2 g) (hk : ContMDiff I 𝓘(ℝ) 2 k) (x : M) :
     σ.poissonBracket f (σ.poissonBracket g k) x =
@@ -365,9 +378,9 @@ theorem poissonBracket_poissonBracket (hσ : σ.IsClosed) {k : M → ℝ} (hf : 
         σ.poissonBracket (σ.poissonBracket f k) g x :=
   poissonBracket_poissonBracket_of_isInvertible h.isInvertible_flat hσ hf hg hk x
 
-/-- **The Jacobi identity for the Poisson bracket.** For a nondegenerate closed form on a
-finite-dimensional manifold and `C²` functions `f`, `g`, `k`,
-`{f, {g, k}} + {g, {k, f}} + {k, {f, g}} = 0`. -/
+/-- *The Jacobi identity for the Poisson bracket.* For a nondegenerate closed form on a
+finite-dimensional manifold and $`C^2` functions {lean}`f`, {lean}`g`, {lean}`k`,
+$`\{f, \{g, k\}\} + \{g, \{k, f\}\} + \{k, \{f, g\}\} = 0`. -/
 theorem poissonBracket_jacobi (hσ : σ.IsClosed) {k : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) 2 f)
     (hg : ContMDiff I 𝓘(ℝ) 2 g) (hk : ContMDiff I 𝓘(ℝ) 2 k) (x : M) :
     σ.poissonBracket f (σ.poissonBracket g k) x + σ.poissonBracket g (σ.poissonBracket k f) x +

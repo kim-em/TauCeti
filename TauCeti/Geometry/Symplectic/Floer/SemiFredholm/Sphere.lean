@@ -23,85 +23,94 @@ import TauCeti.Geometry.Symplectic.Rescale
 import TauCeti.MeasureTheory.Function.Jacobian.Plane
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semi-Fredholm estimate of the linearized Floer operator on the Riemann sphere
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space. Some Floer problems live on a closed
-domain: the comparison between the pair-of-pants product and the quantum product deforms Floer
-data on the sphere with three poles, read in the coordinate `w ∈ ℂ ≅ ℝ × ℝ` in which the poles are
-`0`, `1` and `∞`. Near the pole `∞` such data are unperturbed: the Hamiltonian perturbation
-vanishes and the almost complex structure is a fixed `ω`-compatible `J₀`, independent of the
-domain point and of the target point. This file proves the a priori estimate behind the Fredholm
-property of the linearized operator `D_u` (`TauCeti.SymplecticForm.floerLinearization`) of such
-data on the whole sphere.
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space. Some Floer problems live on a
+closed domain: the comparison between the pair-of-pants product and the quantum product deforms
+Floer data on the sphere with three poles, read in the coordinate
+$`w \in \mathbb{C} \cong \mathbb{R} \times \mathbb{R}` in which the poles are $`0`, $`1` and
+$`\infty`. Near the pole $`\infty` such data are unperturbed: the Hamiltonian perturbation vanishes
+and the almost complex structure is a fixed $`\omega`-compatible $`J_0`, independent of the domain
+point and of the target point. This file proves the a priori estimate behind the Fredholm property
+of the linearized operator $`D_u` ({name}`TauCeti.SymplecticForm.floerLinearization`) of such data
+on the whole sphere.
 
-The `W^{1,2}` norm of a section of the sphere, written in the coordinate `w`, is
+The $`W^{1,2}` norm of a section of the sphere, written in the coordinate $`w`, is
 
-`∫ (ρ ‖ξ‖² + ‖∂s ξ‖² + ‖∂t ξ‖²)`,  `ρ(w) = (1 + |w|²)⁻²`,
+$`\int (\rho \|\xi\|^2 + \|\partial s \xi\|^2 + \|\partial t \xi\|^2)`,
+$`\rho(w) = (1 + |w|^2)^{-2}`,
 
-because the Dirichlet energy is conformally invariant and the spherical area element is `4 ρ`
-times Lebesgue measure. If the data are `J₀` and `0` on `‖w‖ ≥ T`, and `J(w, u w)` is compatible
-and the data are regular along `u`, then there are `R` and `C` such that every compactly supported
-`C²` section `ξ` of the plane satisfies
+because the Dirichlet energy is conformally invariant and the spherical area element is $`4 \rho`
+times Lebesgue measure. If the data are $`J_0` and $`0` on $`\|w\| \ge T`, and $`J(w, u(w))` is
+compatible and the data are regular along $`u`, then there are $`R` and $`C` such that every
+compactly supported $`C^2` section $`\xi` of the plane satisfies
 
-`∫ (ρ ‖ξ‖² + ‖∂s ξ‖² + ‖∂t ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{‖w‖ ≤ R} ‖ξ‖²)`
+$`\int (\rho \|\xi\|^2 + \|\partial s \xi\|^2 + \|\partial t \xi\|^2) \le C \left(\int \|D_u \xi\|^2 + \int_{\|w\| \le R} \|\xi\|^2\right)`
 
-(`TauCeti.SymplecticForm.exists_forall_integral_le_mul_integral_floerLinearization_add_of_eq_base`).
-Here `‖w‖` is the sup norm of `ℝ × ℝ`, so `‖w‖ ≤ R` is a square. The error term is the `L²` norm
-over a compact subset of the plane, on which restriction from
-`W^{1,2}` to `L²` is compact by Rellich's theorem, so this is the estimate that Peetre's argument
-turns into finite-dimensional kernel and closed range. Compactly supported sections of the plane
-are dense in `W^{1,2}` of the sphere, since a point has capacity zero in dimension two.
+({forward}`TauCeti.SymplecticForm.exists_forall_integral_le_mul_integral_floerLinearization_add_of_eq_base`).
+Here $`\|w\|` is the sup norm of $`\mathbb{R} \times \mathbb{R}`, so $`\|w\| \le R` is a square. The
+error term is the $`L^2` norm over a compact subset of the plane, on which restriction from
+$`W^{1,2}` to $`L^2` is compact by Rellich's theorem, so this is the estimate that Peetre's argument
+turns into finite-dimensional kernel and closed range. Compactly supported sections of the plane are
+dense in $`W^{1,2}` of the sphere, since a point has capacity zero in dimension two.
 
-The proof splits the plane at a Euclidean disc `|w| ≤ 2 R + 1`.
+The proof splits the plane at a Euclidean disc $`|w| \le 2 R + 1`.
 
 * On the disc, the estimate of the linearized operator on a disc
-  (`TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_integral_floerLinearization_add_of_lt`),
-  which combines the interior estimate with the cost of a cutoff, bounds the `W^{1,2}` norm of `ξ`.
-* Off the disc, `ξ` agrees with `χ = (1 - ψ) ξ`, where the cutoff `ψ` is `1` on `|w| ≤ 2 R`, and
-  multiplying by `1 - ψ` only adds the `L²` norm of `ξ` on a disc to `∫ ‖D_u ·‖²`. Where `χ` lives,
-  `D_u χ = ∂s χ + J₀ ∂t χ` is the Cauchy–Riemann operator of `J₀`, and the energy identity for
-  compactly supported maps
-  (`TauCeti.SymplecticForm.integral_stdComplexLineEnergyDensity_eq_integral_associatedBilinForm`)
-  bounds the Dirichlet energy of `χ` by `∫ ‖D_u χ‖²`, with no error term. The weighted `L²` norm
-  of `χ` is bounded by its Dirichlet energy by the Poincaré inequality at infinity
-  (`TauCeti.integral_inv_sq_mul_norm_sq_le`).
+  ({name}`TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_integral_floerLinearization_add_of_lt`),
+  which combines the interior estimate with the cost of a cutoff, bounds the $`W^{1,2}` norm of
+  $`\xi`.
+* Off the disc, $`\xi` agrees with $`\chi = (1 - \psi) \xi`, where the cutoff $`\psi` is $`1` on
+  $`|w| \le 2 R`, and multiplying by $`1 - \psi` only adds the $`L^2` norm of $`\xi` on a disc to
+  $`\int \|D_u \cdot\|^2`. Where $`\chi` lives, $`D_u \chi = \partial s \chi + J_0 \partial t \chi`
+  is the Cauchy–Riemann operator of $`J_0`, and the energy identity for compactly supported maps
+  ({name}`TauCeti.SymplecticForm.integral_stdComplexLineEnergyDensity_eq_integral_associatedBilinForm`)
+  bounds the Dirichlet energy of $`\chi` by $`\int \|D_u \chi\|^2`, with no error term. The weighted
+  $`L^2` norm of $`\chi` is bounded by its Dirichlet energy by the Poincaré inequality at infinity
+  ({name}`TauCeti.integral_inv_sq_mul_norm_sq_le`).
 
-**The formal adjoint.** The cokernel of `D_u` is the kernel of its formal adjoint `D_u^*` on
-covector fields (`TauCeti.SymplecticForm.floerLinearizationAdjoint`), and the finiteness of the
-cokernel rests on the same kind of estimate for `D_u^*`. A covector field `η` is a `(0, 1)`-form,
-so near the point at infinity it is read in the chart `ζ = w⁻¹` of the sphere as the form
-`η' = η (ζ⁻¹) ∘ (a + b J)` (`TauCeti.Floer.covectorPullback` along the inversion, in real
-coordinates `TauCeti.Complex.realChart (·⁻¹)`). The squared `W^{1,2}` norm of `η` on the sphere is
-`∫_{|w| ≤ R} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) + ∫_{|ζ| ≤ R⁻¹} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²)`, and it
-is at most `C (∫ (1 + |w|²)² ‖D_u^* η‖² + ∫_{‖w‖ ≤ R + 1} ‖η‖²)`; this is
-`exists_forall_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_add_of_eq_base`
-below. The weight `(1 + |w|²)²` is the inverse of `ρ`, as for the dual of `W^{1,2}`.
+*The formal adjoint.* The cokernel of $`D_u` is the kernel of its formal adjoint $`D_u^*` on
+covector fields ({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint`), and the finiteness of
+the cokernel rests on the same kind of estimate for $`D_u^*`. A covector field $`\eta` is a
+$`(0, 1)`-form, so near the point at infinity it is read in the chart $`\zeta = w^{-1}` of the
+sphere as the form $`\eta' = \eta (\zeta^{-1}) \circ (a + b J)`
+({name}`TauCeti.Floer.covectorPullback` along the inversion, in real coordinates
+{lean}`TauCeti.Complex.realChart (·⁻¹)`). The squared $`W^{1,2}` norm of $`\eta` on the sphere is
+$`\int_{|w| \le R} (\|\partial s \eta\|^2 + \|\partial t \eta\|^2 + \|\eta\|^2) + \int_{|\zeta| \le R^{-1}} (\|\partial s \eta'\|^2 + \|\partial t \eta'\|^2 + \|\eta'\|^2)`,
+and it is at most
+$`C \left(\int (1 + |w|^2)^2 \|D_u^* \eta\|^2 + \int_{\|w\| \le R + 1} \|\eta\|^2\right)`; this is
+{forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_add_of_eq_base)}`exists_forall_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_add_of_eq_base`
+below. The weight $`(1 + |w|^2)^2` is the inverse of $`\rho`, as for the dual of $`W^{1,2}`.
 
-* On the disc `|w| ≤ R`, a cutoff reduces the estimate to the `L²` estimate of the adjoint on
+* On the disc $`|w| \le R`, a cutoff reduces the estimate to the $`L^2` estimate of the adjoint on
   compact sets
-  (`exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add`).
-* Near infinity the data are `J₀` and `0`, and the adjoint is `-ω♭ (∂s ξ - J₀ ∂t ξ)` for
-  `ξ = ω♭⁻¹ ∘ η` (`TauCeti.SymplecticForm.floerLinearizationAdjoint_const_eq_neg_flatEquiv`),
-  `-ω♭` of the Cauchy–Riemann operator of `-J₀`. Since `-J₀` is compatible with `-ω`
-  (`TauCeti.SymplecticForm.Compatible.rescale_neg_of_neg`), the energy estimate of the
-  Cauchy–Riemann operator of a compatible structure, used for `D_u` above with `ω` and `J₀`, applies
-  with `-ω` and `-J₀`, and bounds the Dirichlet energy by the `L²` norm of the adjoint, with no
-  lower-order term. Applied in
-  the chart `ζ`, where the field is supported in a bounded disc and the Poincaré inequality on a
-  strip controls its `L²` norm, this bounds the `W^{1,2}` norm of `η'`. The inversion multiplies
-  the adjoint by its Jacobian `|w|⁴`
-  (`TauCeti.SymplecticForm.floerLinearizationAdjoint_perturbationPullback`), and the change of
-  variables along the inversion absorbs one Jacobian, which leaves the weight `|w|⁴ ≤ (1 + |w|²)²`.
+  ({name (full := TauCeti.SymplecticForm.exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add)}`exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add`).
+* Near infinity the data are $`J_0` and $`0`, and the adjoint is
+  $`-\omega^\flat (\partial s \xi - J_0 \partial t \xi)` for $`\xi = (\omega^\flat)^{-1} \circ \eta`
+  ({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint_const_eq_neg_flatEquiv`),
+  $`-\omega^\flat` of the Cauchy–Riemann operator of $`-J_0`. Since $`-J_0` is compatible with
+  $`-\omega` ({name}`TauCeti.SymplecticForm.Compatible.rescale_neg_of_neg`), the energy estimate of
+  the Cauchy–Riemann operator of a compatible structure, used for $`D_u` above with $`\omega` and
+  $`J_0`, applies with $`-\omega` and $`-J_0`, and bounds the Dirichlet energy by the $`L^2` norm of
+  the adjoint, with no lower-order term. Applied in the chart $`\zeta`, where the field is supported
+  in a bounded disc and the Poincaré inequality on a strip controls its $`L^2` norm, this bounds the
+  $`W^{1,2}` norm of $`\eta'`. The inversion multiplies the adjoint by its Jacobian $`|w|^4`
+  ({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint_perturbationPullback`), and the change of
+  variables along the inversion absorbs one Jacobian, which leaves the weight
+  $`|w|^4 \le (1 + |w|^2)^2`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on the semi-Fredholm estimate of Cauchy–Riemann operators on closed surfaces,
   and Appendix C.1, on the formal adjoint of a real Cauchy–Riemann operator.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   Floer problems on the sphere comparing the pair-of-pants and quantum products.
 -/
 
@@ -116,8 +125,8 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {ω : SymplecticForm V} {J : ℝ × ℝ → V → AlmostComplexStructure V}
   {J₀ : AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V} {T : ℝ}
 
-/-- Where the data are `J₀` and `0`, and in particular on sections vanishing elsewhere, the
-linearized operator is the Cauchy–Riemann operator `∂s + J₀ ∂t` of `J₀`. -/
+/-- Where the data are {lean}`J₀` and $`0`, and in particular on sections vanishing elsewhere, the
+linearized operator is the Cauchy–Riemann operator $`\partial s + J_0 \partial t` of {lean}`J₀`. -/
 private theorem floerLinearization_eq_of_eq_base
     (hJ₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, J z y = J₀)
     (hKs₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, Ks z y = 0)
@@ -134,9 +143,9 @@ private theorem floerLinearization_eq_of_eq_base
       (fun y ↦ by rw [hJ₀ z hz y]) (hKs₀ z hz) (hKt₀ z hz)]
     simp [hJ₀ z hz]
 
-/-- **The Cauchy–Riemann operator of `J₀` controls the Dirichlet energy.** On compactly supported
-`C²` sections vanishing where the data differ from `J₀` and `0`, the linearized operator bounds
-the Dirichlet energy, with no lower-order term. -/
+/-- *The Cauchy–Riemann operator of {lean}`J₀` controls the Dirichlet energy.* On compactly
+supported $`C^2` sections vanishing where the data differ from {lean}`J₀` and $`0`, the linearized
+operator bounds the Dirichlet energy, with no lower-order term. -/
 private theorem exists_forall_integral_norm_fderiv_sq_le_of_eq_base (h₀ : ω.Compatible J₀)
     (hJ₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, J z y = J₀)
     (hKs₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, Ks z y = 0)
@@ -190,8 +199,8 @@ private theorem exists_forall_integral_norm_fderiv_sq_le_of_eq_base (h₀ : ω.C
   exact (hlow.trans_eq hid).trans hup
 
 omit [NormedSpace ℝ V] [FiniteDimensional ℝ V] in
-/-- Off the disc `|w| < R` the weight `|w|⁻⁴` is at most `R⁻⁴`, and it dominates the weight
-`(1 + |w|²)⁻²` of the sphere. -/
+/-- Off the disc $`|w| < R` the weight $`|w|^{-4}` is at most $`R^{-4}`, and it dominates the weight
+$`(1 + |w|^2)^{-2}` of the sphere. -/
 private theorem inv_sq_mul_norm_sq_le {χ : ℝ × ℝ → V} {R : ℝ} (hR : 0 < R)
     (hχR : ∀ z : ℝ × ℝ, z.1 ^ 2 + z.2 ^ 2 < R ^ 2 → χ z = 0) (z : ℝ × ℝ) :
     ((1 + z.1 ^ 2 + z.2 ^ 2) ^ 2)⁻¹ * ‖χ z‖ ^ 2 ≤ ((z.1 ^ 2 + z.2 ^ 2) ^ 2)⁻¹ * ‖χ z‖ ^ 2 ∧
@@ -203,8 +212,8 @@ private theorem inv_sq_mul_norm_sq_le {χ : ℝ × ℝ → V} {R : ℝ} (hR : 0 
   constructor <;> gcongr <;> nlinarith
 
 omit [FiniteDimensional ℝ V] in
-/-- **The `W^{1,2}` norm on the sphere near infinity.** A compactly supported `C¹` map `χ`
-vanishing on the disc `|w| < R` has squared `W^{1,2}` norm on the sphere at most `1 + (4 / R)²`
+/-- *The $`W^{1,2}` norm on the sphere near infinity.* A compactly supported $`C^1` map {lean}`χ`
+vanishing on the disc $`|w| < R` has squared $`W^{1,2}` norm on the sphere at most $`1 + (4 / R)^2`
 times its Dirichlet energy, by the Poincaré inequality at infinity. -/
 private theorem integral_le_mul_integral_norm_fderiv_sq {χ : ℝ × ℝ → V} {R : ℝ} (hR : 0 < R)
     (hχ : ContDiff ℝ 1 χ) (hχc : HasCompactSupport χ)
@@ -233,9 +242,9 @@ private theorem integral_le_mul_integral_norm_fderiv_sq {χ : ℝ × ℝ → V} 
     _ ≤ _ := by rw [add_mul, one_mul, add_comm]; exact add_le_add_right hP _
 
 omit [FiniteDimensional ℝ V] in
-/-- **Splitting the `W^{1,2}` norm on the sphere at a disc.** If `χ` agrees with `ξ` on `|w| > a`,
-the squared `W^{1,2}` norm of `ξ` on the sphere is at most its squared `W^{1,2}` norm on the disc
-`|w| ≤ a` plus the squared `W^{1,2}` norm of `χ` on the sphere. -/
+/-- *Splitting the $`W^{1,2}` norm on the sphere at a disc.* If {lean}`χ` agrees with {lean}`ξ` on
+$`|w| > a`, the squared $`W^{1,2}` norm of {lean}`ξ` on the sphere is at most its squared $`W^{1,2}`
+norm on the disc $`|w| \le a` plus the squared $`W^{1,2}` norm of {lean}`χ` on the sphere. -/
 private theorem integral_le_setIntegral_add_integral {ξ χ : ℝ × ℝ → V} {a : ℝ}
     (hξ : ContDiff ℝ 1 ξ) (hξc : HasCompactSupport ξ) (hχ : ContDiff ℝ 1 χ)
     (hχc : HasCompactSupport χ) (hχξ : ∀ z, a < ‖Complex.equivRealProdCLM.symm z‖ → χ z = ξ z) :
@@ -278,7 +287,7 @@ private theorem integral_le_setIntegral_add_integral {ξ χ : ℝ × ℝ → V} 
   simp only [hev.fderiv_eq, hev.eq_of_nhds]
 
 /-- The arithmetic combining the bounds of the proof of
-`exists_forall_integral_le_mul_integral_floerLinearization_add_of_eq_base`. -/
+{forward}`exists_forall_integral_le_mul_integral_floerLinearization_add_of_eq_base`. -/
 private theorem le_mul_add_of_bounds {L X Y E F ID IB IK IS C₁ C₂ M P : ℝ} (h₁ : L ≤ X + Y)
     (h₂ : X ≤ C₁ * (ID + IB)) (h₃ : Y ≤ P * E) (h₄ : E ≤ C₂ * F) (h₅ : F ≤ 2 * ID + M * IK)
     (hIB : IB ≤ IS) (hIK : IK ≤ IS) (hID : 0 ≤ ID) (hIS : 0 ≤ IS) (hC₁ : 0 ≤ C₁)
@@ -289,15 +298,17 @@ private theorem le_mul_add_of_bounds {L X Y E F ID IB IK IS C₁ C₂ M P : ℝ}
   have hY : Y ≤ P * (C₂ * ((M + 2) * (ID + IS))) := h₃.trans (by gcongr; exact h₄.trans (by gcongr))
   nlinarith
 
-/-- **The semi-Fredholm estimate on the Riemann sphere.** Let the Floer data `J`, `K_s`, `K_t` on
-the plane `ℝ × ℝ ≅ ℂ` be the fixed `ω`-compatible structure `J₀` and the zero perturbation on
-`‖w‖ ≥ T`, a neighbourhood of the point at infinity of the sphere. Let `J` be `C¹` and `K_s`, `K_t`
-be `C²` along a `C¹` map `u`, with `J(w, u w)` compatible. Then there are `R` and `C ≥ 0` such that
-every compactly supported `C²` section `ξ` satisfies
+/-- *The semi-Fredholm estimate on the Riemann sphere.* Let the Floer data {lean}`J`, $`K_s`, $`K_t`
+on the plane $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` be the fixed {lean}`ω`-compatible
+structure {lean}`J₀` and the zero perturbation on $`\|w\| \ge T`, a neighbourhood of the point at
+infinity of the sphere. Let {lean}`J` be $`C^1` and $`K_s`, $`K_t` be $`C^2` along a $`C^1` map
+{lean}`u`, with $`J(w, u(w))` compatible. Then there are $`R` and $`C \ge 0` such that every
+compactly supported $`C^2` section $`\xi` satisfies
 
-`∫ (ρ ‖ξ‖² + ‖∂s ξ‖² + ‖∂t ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{‖w‖ ≤ R} ‖ξ‖²)`,  `ρ(w) = (1 + |w|²)⁻²`,
+$`\int (\rho \|\xi\|^2 + \|\partial s \xi\|^2 + \|\partial t \xi\|^2) \le C \left(\int \|D_u \xi\|^2 + \int_{\|w\| \le R} \|\xi\|^2\right)`,
+$`\rho(w) = (1 + |w|^2)^{-2}`,
 
-where the left side is the squared `W^{1,2}` norm of `ξ` on the sphere. -/
+where the left side is the squared $`W^{1,2}` norm of $`\xi` on the sphere. -/
 theorem exists_forall_integral_le_mul_integral_floerLinearization_add_of_eq_base
     (hJ₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, J z y = J₀)
     (hKs₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, Ks z y = 0)
@@ -361,8 +372,9 @@ theorem exists_forall_integral_le_mul_integral_floerLinearization_add_of_eq_base
 
 /-! ### The formal adjoint -/
 
-/-- For data regular along `u` at every point of the plane, `w ‖D_u^* θ‖²` is integrable for a
-continuous weight `w` and a compactly supported `C¹` covector field `θ`. -/
+/-- For data regular along {lean}`u` at every point of the plane, $`w \|D_u^* \theta\|^2` is
+integrable for a continuous weight {lean}`w` and a compactly supported $`C^1` covector field
+{lean}`θ`. -/
 private theorem integrable_mul_norm_floerLinearizationAdjoint_sq_of_forall
     {L : ℝ × ℝ → V → V →L[ℝ] V} (hL : ∀ z, ContDiffAt ℝ 1 (uncurry L) (z, u z))
     (hKs : ∀ z, ContDiffAt ℝ 2 (uncurry Ks) (z, u z))
@@ -374,13 +386,14 @@ private theorem integrable_mul_norm_floerLinearizationAdjoint_sq_of_forall
     (fun z _ ↦ hKs z) (fun z _ ↦ hKt z) (fun _ _ ↦ hu.contDiffAt) hw.continuousOn hθ subset_rfl
     hθc (subset_univ _)
 
-/-- **The energy estimate for the adjoint of constant data.** For a constant `ω`-compatible
-structure `J₀` and the zero perturbation, the Dirichlet energy of a compactly supported `C²`
-covector field is controlled by the `L²` norm of its formal adjoint, with no lower-order term. The
-adjoint is `-ω♭` of the Cauchy–Riemann operator of `-J₀` on `ξ = ω♭⁻¹ ∘ η`
-(`TauCeti.SymplecticForm.floerLinearizationAdjoint_const_eq_neg_flatEquiv`), and `-J₀` is
-compatible with `-ω`, so the energy estimate of the Cauchy–Riemann operator of `-J₀` for `-ω`
-bounds the Dirichlet energy of `ξ`. -/
+/-- *The energy estimate for the adjoint of constant data.* For a constant {lean}`ω`-compatible
+structure {lean}`J₀` and the zero perturbation, the Dirichlet energy of a compactly supported $`C^2`
+covector field is controlled by the $`L^2` norm of its formal adjoint, with no lower-order term. The
+adjoint is $`-\omega^\flat` of the Cauchy–Riemann operator of $`-J_0` on
+$`\xi = (\omega^\flat)^{-1} \circ \eta`
+({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint_const_eq_neg_flatEquiv`), and $`-J_0` is
+compatible with $`-\omega`, so the energy estimate of the Cauchy–Riemann operator of $`-J_0` for
+$`-\omega` bounds the Dirichlet energy of $`\xi`. -/
 theorem exists_forall_integral_norm_fderiv_sq_le_of_const (h₀ : ω.Compatible J₀) :
     ∃ C, 0 ≤ C ∧ ∀ ⦃η : ℝ × ℝ → V →L[ℝ] ℝ⦄, ContDiff ℝ 2 η → HasCompactSupport η →
       ∫ z, (‖fderiv ℝ η z stdComplexLineReal‖ ^ 2 + ‖fderiv ℝ η z stdComplexLineImag‖ ^ 2) ≤
@@ -442,11 +455,12 @@ theorem exists_forall_integral_norm_fderiv_sq_le_of_const (h₀ : ω.Compatible 
         exact pow_le_pow_left₀ (norm_nonneg _) (hD z) 2
     _ = _ := by rw [integral_const_mul]; ring
 
-/-- **The `L²` norm of a field of the chart from its adjoint.** For a constant `ω`-compatible
-structure `J₀` and the zero perturbation, a compactly supported `C²` covector field `g` vanishing on
-`|ζ| ≥ a` satisfies `∫ ‖g‖² ≤ (2a)² C ∫ ‖D₀^* g‖²`: the Poincaré inequality on the strip
-`|Im ζ| ≤ a` bounds `∫ ‖g‖²` by the Dirichlet energy, and the energy estimate of constant data
-bounds that by the `L²` norm of the adjoint. -/
+/-- *The $`L^2` norm of a field of the chart from its adjoint.* For a constant {lean}`ω`-compatible
+structure {lean}`J₀` and the zero perturbation, a compactly supported $`C^2` covector field $`g`
+vanishing on $`|\zeta| \ge a` satisfies $`\int \|g\|^2 \le (2a)^2 C \int \|D_0^* g\|^2`: the
+Poincaré inequality on the strip $`|\operatorname{Im} \zeta| \le a` bounds $`\int \|g\|^2` by the
+Dirichlet energy, and the energy estimate of constant data bounds that by the $`L^2` norm of the
+adjoint. -/
 theorem exists_integral_norm_sq_le_mul_integral_floerLinearizationAdjoint_const
     (h₀ : ω.Compatible J₀) :
     ∃ C, 0 ≤ C ∧ ∀ ⦃a : ℝ⦄ ⦃g : ℝ × ℝ → V →L[ℝ] ℝ⦄, ContDiff ℝ 2 g → HasCompactSupport g →
@@ -472,11 +486,12 @@ theorem exists_integral_norm_sq_le_mul_integral_floerLinearizationAdjoint_const
     _ ≤ (2 * a) ^ 2 * (C * _) := mul_le_mul_of_nonneg_left (hE hg hgc) (sq_nonneg _)
     _ = _ := by ring
 
-/-- **The adjoint of constant data through the inversion.** For a constant structure `J₀` and the
-zero perturbation, read a covector field `η` in the chart `ζ = w⁻¹` of the point at infinity as the
-`(0, 1)`-form `η' = η (ζ⁻¹) ∘ (a + b J₀)` (`TauCeti.Floer.covectorPullback`). Away from `ζ = 0`, the
-formal adjoint of `η'` at `ζ` is the Jacobian `|ζ⁻¹|⁴` of the inversion times the formal adjoint of
-`η` at `ζ⁻¹`. -/
+/-- *The adjoint of constant data through the inversion.* For a constant structure {lean}`J₀` and
+the zero perturbation, read a covector field {lean}`η` in the chart $`\zeta = w^{-1}` of the point
+at infinity as the $`(0, 1)`-form $`\eta' = \eta (\zeta^{-1}) \circ (a + b J_0)`
+({name}`TauCeti.Floer.covectorPullback`). Away from $`\zeta = 0`, the formal adjoint of $`\eta'` at
+{lean}`ζ` is the Jacobian $`|\zeta^{-1}|^4` of the inversion times the formal adjoint of {lean}`η`
+at $`\zeta^{-1}`. -/
 theorem floerLinearizationAdjoint_const_covectorPullback_realChart_inv
     {η : ℝ × ℝ → V →L[ℝ] ℝ} {ζ : ℝ × ℝ} (hζ : Complex.equivRealProdCLM.symm ζ ≠ 0)
     (hη : DifferentiableAt ℝ η (TauCeti.Complex.realChart (·⁻¹) ζ)) :
@@ -498,10 +513,11 @@ theorem floerLinearizationAdjoint_const_covectorPullback_realChart_inv
   rw [← TauCeti.Complex.det_fderiv_realChart_inv hζ, ← h]
   congr 1 <;> funext w x <;> simp [Floer.perturbationPullback_apply]
 
-/-- **A covector field read through the inversion.** A compactly supported `C²` covector field
-vanishing on the disc `|w| < r`, read in the chart `ζ = w⁻¹` as the form `η (ζ⁻¹) ∘ (a + b J₀)`, is
-`C²` and vanishes on `|ζ| > r⁻¹`: near `ζ = 0`, the one point where the inversion is singular, it
-vanishes since `η` has compact support. -/
+/-- *A covector field read through the inversion.* A compactly supported $`C^2` covector field
+vanishing on the disc $`|w| < r`, read in the chart $`\zeta = w^{-1}` as the form
+$`\eta (\zeta^{-1}) \circ (a + b J_0)`, is $`C^2` and vanishes on $`|\zeta| > r^{-1}`: near
+$`\zeta = 0`, the one point where the inversion is singular, it vanishes since {lean}`η` has compact
+support. -/
 private theorem contDiff_covectorPullback_realChart_inv {η : ℝ × ℝ → V →L[ℝ] ℝ}
     (hη : ContDiff ℝ 2 η) (hc : HasCompactSupport η) {r : ℝ} (hr : 0 < r)
     (hη0 : ∀ z, ‖Complex.equivRealProdCLM.symm z‖ < r → η z = 0) :
@@ -542,10 +558,10 @@ private theorem contDiff_covectorPullback_realChart_inv {η : ℝ × ℝ → V �
     Floer.covectorPullback_eq_zero_of_apply_eq_zero _ _ _
       (TauCeti.Complex.apply_realChart_inv_eq_zero hr hη0 hζ)⟩
 
-/-- **Changing variables along the inversion.** For constant data, the `L²` norm of the adjoint of a
-compactly supported `C²` covector field read through the inversion is at most
-`∫ |w|⁴ ‖D^* η‖²`: the adjoint is multiplied by the Jacobian `|w|⁴` of the inversion, and the
-change of variables along the inversion, an involution, absorbs one Jacobian. -/
+/-- *Changing variables along the inversion.* For constant data, the $`L^2` norm of the adjoint of a
+compactly supported $`C^2` covector field read through the inversion is at most
+$`\int |w|^4 \|D^* \eta\|^2`: the adjoint is multiplied by the Jacobian $`|w|^4` of the inversion,
+and the change of variables along the inversion, an involution, absorbs one Jacobian. -/
 private theorem integral_norm_floerLinearizationAdjoint_covectorPullback_realChart_inv_sq_le
     {η : ℝ × ℝ → V →L[ℝ] ℝ} (hη : ContDiff ℝ 2 η) (hc : HasCompactSupport η) :
     ∫ ζ, ‖ω.floerLinearizationAdjoint (fun _ _ ↦ J₀.toLinearMap.toContinuousLinearMap)
@@ -589,13 +605,14 @@ private theorem integral_norm_floerLinearizationAdjoint_covectorPullback_realCha
           (integral_image_realChart_inv hU.measurableSet (fun ζ hζ ↦ hζ) g).symm
     _ ≤ ∫ z, g z := setIntegral_le_integral hg (ae_of_all _ fun z ↦ by positivity)
 
-/-- **The estimate at infinity for constant data.** For a constant `ω`-compatible structure `J₀` and
-the zero perturbation, a compactly supported `C²` covector field vanishing on the disc `|w| < r`,
-read through the inversion, has integrable `W^{1,2}` density whose integral is controlled by
-`∫ |w|⁴ ‖D^* η‖²`. In the chart `ζ = w⁻¹` the field is supported in the disc `|ζ| ≤ r⁻¹`, so the
-Poincaré inequality on a strip bounds its `L²` norm by its Dirichlet energy; the energy estimate of
-constant data bounds that by the `L²` norm of its adjoint, which is the Jacobian `|w|⁴` times the
-adjoint of `η`, and the change of variables along the inversion absorbs one Jacobian. -/
+/-- *The estimate at infinity for constant data.* For a constant {lean}`ω`-compatible structure
+{lean}`J₀` and the zero perturbation, a compactly supported $`C^2` covector field vanishing on the
+disc $`|w| < r`, read through the inversion, has integrable $`W^{1,2}` density whose integral is
+controlled by $`\int |w|^4 \|D^* \eta\|^2`. In the chart $`\zeta = w^{-1}` the field is supported in
+the disc $`|\zeta| \le r^{-1}`, so the Poincaré inequality on a strip bounds its $`L^2` norm by its
+Dirichlet energy; the energy estimate of constant data bounds that by the $`L^2` norm of its
+adjoint, which is the Jacobian $`|w|^4` times the adjoint of $`\eta`, and the change of variables
+along the inversion absorbs one Jacobian. -/
 private theorem exists_forall_integral_sobolevDensity_covectorPullback_realChart_inv_le
     (h₀ : ω.Compatible J₀) {r : ℝ} (hr : 0 < r) :
     ∃ C, 0 ≤ C ∧ ∀ ⦃η : ℝ × ℝ → V →L[ℝ] ℝ⦄, ContDiff ℝ 2 η → HasCompactSupport η →
@@ -637,7 +654,8 @@ private theorem exists_forall_integral_sobolevDensity_covectorPullback_realChart
     _ ≤ _ := mul_le_mul_of_nonneg_left hcv (by positivity)
 
 /-- The arithmetic closing the estimates of the formal adjoint on a disc and near infinity:
-`C (p X' + q Y') ≤ C (p + q) (X + Y)` when `X' ≤ X` and `Y' ≤ Y`, all terms nonnegative. -/
+{lean}`C * (p * X' + q * Y') ≤ C * (p + q) * (X + Y)` when $`X' \le X` and $`Y' \le Y`, all terms
+nonnegative. -/
 private theorem mul_add_mul_le_mul_add {C p q X X' Y Y' : ℝ} (hC : 0 ≤ C) (hp : 0 ≤ p)
     (hq : 0 ≤ q) (hX : X' ≤ X) (hY : Y' ≤ Y) (hX0 : 0 ≤ X) (hY0 : 0 ≤ Y) :
     C * (p * X' + q * Y') ≤ C * (p + q) * (X + Y) := by
@@ -645,9 +663,9 @@ private theorem mul_add_mul_le_mul_add {C p q X X' Y Y' : ℝ} (hC : 0 ≤ C) (h
   refine mul_le_mul_of_nonneg_left ?_ hC
   nlinarith [mul_le_mul_of_nonneg_left hX hp, mul_le_mul_of_nonneg_left hY hq]
 
-/-- **The estimate of the formal adjoint on a disc.** The `W^{1,2}` norm of a compactly supported
-covector field on the disc `|w| ≤ a` is controlled by the `L²` norm of `D_u^* η` and the `L²` norm
-of `η` on the square `‖w‖ ≤ a + 1`. -/
+/-- *The estimate of the formal adjoint on a disc.* The $`W^{1,2}` norm of a compactly supported
+covector field on the disc $`|w| \le a` is controlled by the $`L^2` norm of $`D_u^* \eta` and the
+$`L^2` norm of $`\eta` on the square $`\|w\| \le a + 1`. -/
 private theorem
     exists_forall_setIntegral_sobolevDensity_le_mul_integral_floerLinearizationAdjoint_add
     (hJ : ∀ z, ContDiffAt ℝ 1
@@ -731,7 +749,7 @@ private theorem
         (integral_nonneg fun _ ↦ sq_nonneg _)
         (setIntegral_nonneg measurableSet_closedBall fun _ _ ↦ sq_nonneg _)
 
-/-- Where `2 T < |w|`, so that `T < ‖w‖`, the structures are `J₀` near `w`. -/
+/-- Where $`2 T < |w|`, so that $`T < \|w\|`, the structures are {lean}`J₀` near {lean}`w`. -/
 private theorem eventuallyEq_const_of_eq_base (hJ₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, J z y = J₀)
     {w : ℝ × ℝ} (hw : 2 * T < ‖Complex.equivRealProdCLM.symm w‖) :
     (fun w y ↦ (J w y).toLinearMap.toContinuousLinearMap) =ᶠ[𝓝 w]
@@ -741,9 +759,10 @@ private theorem eventuallyEq_const_of_eq_base (hJ₀ : ∀ z : ℝ × ℝ, T ≤
   funext y
   simp [hJ₀ z hz.le y]
 
-/-- **The formal adjoint near infinity is that of the constant data.** Let the data be `J₀` and
-`0` on `‖w‖ ≥ T`. At every point with `2 T < |w|`, the formal adjoint of the data along `u` is
-that of the constant data `J₀`, `0` along the zero map, on every covector field. -/
+/-- *The formal adjoint near infinity is that of the constant data.* Let the data be {lean}`J₀` and
+$`0` on $`\|w\| \ge T`. At every point with $`2 T < |w|`, the formal adjoint of the data along
+{lean}`u` is that of the constant data {lean}`J₀`, $`0` along the zero map, on every covector field.
+-/
 theorem floerLinearizationAdjoint_eq_const_of_eq_base
     (hJ₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, J z y = J₀)
     (hKs₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, Ks z y = 0)
@@ -762,9 +781,9 @@ theorem floerLinearizationAdjoint_eq_const_of_eq_base
       (J := fun _ _ ↦ J₀.toLinearMap.toContinuousLinearMap) (Ks := fun _ _ ↦ 0)
       (Kt := fun _ _ ↦ 0) _ (fun _ ↦ rfl) (fun _ ↦ rfl) (fun _ ↦ rfl)]
 
-/-- Let the data be `J₀` and `0` on `‖w‖ ≥ T`. For a covector field `η₂` vanishing on the disc
-`|w| < a`, with `2 T < a`, the formal adjoint of the data along `u` is that of the constant data
-`J₀`, `0` along the zero map. -/
+/-- Let the data be {lean}`J₀` and $`0` on $`\|w\| \ge T`. For a covector field {lean}`η₂` vanishing
+on the disc $`|w| < a`, with {lean}`2 * T < a`, the formal adjoint of the data along {lean}`u` is
+that of the constant data {lean}`J₀`, $`0` along the zero map. -/
 private theorem floerLinearizationAdjoint_const_eq_of_eq_base
     (hJ₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, J z y = J₀)
     (hKs₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, Ks z y = 0)
@@ -784,11 +803,12 @@ private theorem floerLinearizationAdjoint_const_eq_of_eq_base
   · rw [floerLinearizationAdjoint_of_notMem_tsupport hw,
       floerLinearizationAdjoint_of_notMem_tsupport hw]
 
-/-- Let `J = J₀` on `‖w‖ ≥ T`, let `2 T < a`, and let `η₂` agree with `η` near every point of
-`|w| ≥ a + 1`. Then on the disc `|ζ| ≤ (a + 1)⁻¹`, which is the part `|w| ≥ a + 1` of the sphere,
-the form `η` read through the inversion with the structures `J` along `u` is, away from `ζ = 0`, the
-form `η₂` read with the constant structure `J₀`; so the `W^{1,2}` norm of the first on that disc is
-at most the `W^{1,2}` norm of the second on the whole chart. -/
+/-- Let $`J = J_0` on $`\|w\| \ge T`, let {lean}`2 * T < a`, and let {lean}`η₂` agree with {lean}`η`
+near every point of $`|w| \ge a + 1`. Then on the disc $`|\zeta| \le (a + 1)^{-1}`, which is the
+part $`|w| \ge a + 1` of the sphere, the form {lean}`η` read through the inversion with the
+structures {lean}`J` along {lean}`u` is, away from $`\zeta = 0`, the form {lean}`η₂` read with the
+constant structure {lean}`J₀`; so the $`W^{1,2}` norm of the first on that disc is at most the
+$`W^{1,2}` norm of the second on the whole chart. -/
 private theorem setIntegral_sobolevDensity_covectorPullback_le_of_eventuallyEq
     (hJ₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, J z y = J₀) {a : ℝ} (ha : 0 < a) (haT : 2 * T < a)
     {η η₂ : ℝ × ℝ → V →L[ℝ] ℝ}
@@ -828,17 +848,18 @@ private theorem setIntegral_sobolevDensity_covectorPullback_le_of_eventuallyEq
     simp only [Floer.covectorPullback_apply, hηζ', hJ']
   simp only [Floer.sobolevDensity_apply, hev.fderiv_eq, hev.eq_of_nhds]
 
-/-- **The weight at infinity.** The weight `|w|⁴` is at most `(1 + |w|²)²`. -/
+/-- *The weight at infinity.* The weight $`|w|^4` is at most $`(1 + |w|^2)^2`. -/
 private theorem norm_equivRealProdCLM_symm_pow_four_le (w : ℝ × ℝ) :
     ‖Complex.equivRealProdCLM.symm w‖ ^ 4 ≤ (1 + w.1 ^ 2 + w.2 ^ 2) ^ 2 := by
   have hw := sq_norm_equivRealProdCLM_symm w
   nlinarith [sq_nonneg w.1, sq_nonneg w.2]
 
-/-- **The estimate of the formal adjoint near the point at infinity.** Let the data be `J₀` and the
-zero perturbation on `‖w‖ ≥ T`, and let `a > 2 T`, so that they are `J₀` and `0` near every point
-of `|w| ≥ a`. Read through the inversion `ζ = w⁻¹`, the `W^{1,2}` norm of a compactly supported
-covector field on the disc `|ζ| ≤ (a + 1)⁻¹`, which is the part `|w| ≥ a + 1` of the sphere, is
-controlled by `∫ (1 + |w|²)² ‖D_u^* η‖²` and the `L²` norm of `η` on the square `‖w‖ ≤ a + 1`. -/
+/-- *The estimate of the formal adjoint near the point at infinity.* Let the data be {lean}`J₀` and
+the zero perturbation on $`\|w\| \ge T`, and let $`a > 2 T`, so that they are {lean}`J₀` and $`0`
+near every point of $`|w| \ge a`. Read through the inversion $`\zeta = w^{-1}`, the $`W^{1,2}` norm
+of a compactly supported covector field on the disc $`|\zeta| \le (a + 1)^{-1}`, which is the part
+$`|w| \ge a + 1` of the sphere, is controlled by $`\int (1 + |w|^2)^2 \|D_u^* \eta\|^2` and the
+$`L^2` norm of $`\eta` on the square $`\|w\| \le a + 1`. -/
 private theorem
     exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_add
     (hJ₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, J z y = J₀)
@@ -915,22 +936,24 @@ private theorem
         (integral_nonneg fun _ ↦ by positivity)
         (setIntegral_nonneg measurableSet_closedBall fun _ _ ↦ sq_nonneg _)
 
-/-- **The semi-Fredholm estimate of the formal adjoint on the Riemann sphere.** Let the Floer data
-`J`, `K_s`, `K_t` on the plane `ℝ × ℝ ≅ ℂ` be the fixed `ω`-compatible structure `J₀` and the zero
-perturbation on `‖w‖ ≥ T`, a neighbourhood of the point at infinity of the sphere. Let `J` be `C¹`
-and `K_s`, `K_t` be `C²` along a `C¹` map `u`, with `J(w, u w)` compatible. Then there are `R > 0`
-and `C ≥ 0` such that every compactly supported `C²` covector field `η` satisfies
+/-- *The semi-Fredholm estimate of the formal adjoint on the Riemann sphere.* Let the Floer data
+{lean}`J`, $`K_s`, $`K_t` on the plane $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` be the fixed
+{lean}`ω`-compatible structure {lean}`J₀` and the zero perturbation on $`\|w\| \ge T`, a
+neighbourhood of the point at infinity of the sphere. Let {lean}`J` be $`C^1` and $`K_s`, $`K_t` be
+$`C^2` along a $`C^1` map {lean}`u`, with $`J(w, u(w))` compatible. Then there are $`R > 0` and
+$`C \ge 0` such that every compactly supported $`C^2` covector field $`\eta` satisfies
 
-`∫_{|w| ≤ R} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) + ∫_{|ζ| ≤ R⁻¹} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²)`
-`  ≤ C (∫ (1 + |w|²)² ‖D_u^* η‖² + ∫_{‖w‖ ≤ R + 1} ‖η‖²)`
+$`\int_{|w| \le R} (\|\partial s \eta\|^2 + \|\partial t \eta\|^2 + \|\eta\|^2) + \int_{|\zeta| \le R^{-1}} (\|\partial s \eta'\|^2 + \|\partial t \eta'\|^2 + \|\eta'\|^2)`
+$`\le C \left(\int (1 + |w|^2)^2 \|D_u^* \eta\|^2 + \int_{\|w\| \le R + 1} \|\eta\|^2\right)`
 
-for the formal adjoint `D_u^*` of the linearized Floer operator, where
-`η' = η (ζ⁻¹) ∘ (a + b J)` is `η` read as a `(0, 1)`-form in the chart `ζ = w⁻¹` of the point at
-infinity (`TauCeti.Floer.covectorPullback`). The left side is the squared `W^{1,2}` norm of `η` on
-the sphere, in the chart `w` on the disc `|w| ≤ R` and in the chart `ζ` on the rest of the sphere.
-The weight `(1 + |w|²)²` is the inverse of the weight `(1 + |w|²)⁻²` of the `L²` part of `W^{1,2}`
-of the sphere, as for the dual of `W^{1,2}`. This is the estimate for `D_u^*` that
-`exists_forall_integral_le_mul_integral_floerLinearization_add_of_eq_base` is for `D_u`. -/
+for the formal adjoint $`D_u^*` of the linearized Floer operator, where
+$`\eta' = \eta (\zeta^{-1}) \circ (a + b J)` is $`\eta` read as a $`(0, 1)`-form in the chart
+$`\zeta = w^{-1}` of the point at infinity ({name}`TauCeti.Floer.covectorPullback`). The left side
+is the squared $`W^{1,2}` norm of $`\eta` on the sphere, in the chart $`w` on the disc $`|w| \le R`
+and in the chart $`\zeta` on the rest of the sphere. The weight $`(1 + |w|^2)^2` is the inverse of
+the weight $`(1 + |w|^2)^{-2}` of the $`L^2` part of $`W^{1,2}` of the sphere, as for the dual of
+$`W^{1,2}`. This is the estimate for $`D_u^*` that
+{name}`exists_forall_integral_le_mul_integral_floerLinearization_add_of_eq_base` is for $`D_u`. -/
 theorem
   exists_forall_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_add_of_eq_base
     (hJ₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, J z y = J₀)

@@ -7,45 +7,49 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Newton
 import TauCeti.Analysis.Calculus.FDeriv.Puncture.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Newton iteration for a conformal metric off finitely many punctures
 
-The Newton iteration for the Floer equation in a conformal metric `ρ (ds² + dt²)` on an open set
-`U ⊆ ℝ × ℝ` (`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add`) requires a
-bound on `ρ^(-1/2) ∂t w` at every point of the plane. When `U` is the plane minus finitely many
-punctures, as for the pair of pants `ℂ ∖ {0, 1}`, the capped surface `ℂ ∖ {1}` or a sphere with
-moving input ends, this includes the punctures, where an approximate solution need not be
-differentiable, nor its derivative bounded. This file removes that requirement, so that the
-iteration needs the bound on `U` only, and does the same for the other statements of
-`TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Newton`: the right inverses of the derivative
-of the conformal Floer section near the reference map, the comparison of two solutions through their
-kernel components, and the solution with a prescribed kernel component.
+The Newton iteration for the Floer equation in a conformal metric $`\rho (ds^2 + dt^2)` on an open
+set $`U \subseteq \mathbb{R} \times \mathbb{R}`
+({name}`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add`) requires a bound on
+$`\rho^{-1/2} \partial t w` at every point of the plane. When $`U` is the plane minus finitely many
+punctures, as for the pair of pants $`\mathbb{C} \setminus \{0, 1\}`, the capped surface
+$`\mathbb{C} \setminus \{1\}` or a sphere with moving input ends, this includes the punctures, where
+an approximate solution need not be differentiable, nor its derivative bounded. This file removes
+that requirement, so that the iteration needs the bound on $`U` only, and does the same for the
+other statements of {module}`TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Newton`: the right
+inverses of the derivative of the conformal Floer section near the reference map, the comparison of
+two solutions through their kernel components, and the solution with a prescribed kernel component.
 
-The iteration is applied to a map equal to `w` on `U` whose derivative vanishes at the punctures
-(`TauCeti.exists_eqOn_and_fderiv_eq_zero_of_finite_compl`), obtained by changing `w` at the
-punctures one at a time. On `U` the two maps have the same germs, hence the same linearized
+The iteration is applied to a map equal to $`w` on $`U` whose derivative vanishes at the punctures
+({name}`TauCeti.exists_eqOn_and_fderiv_eq_zero_of_finite_compl`), obtained by changing $`w` at the
+punctures one at a time. On $`U` the two maps have the same germs, hence the same linearized
 operator, the same defect and the same conformal Floer section
-(`TauCeti.SymplecticForm.floerConformalSection_congr_ae`), and the area measure of the metric is
-carried by `U`.
+({name}`TauCeti.SymplecticForm.floerConformalSection_congr_ae`), and the area measure of the metric
+is carried by $`U`.
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`, for a weight `ρ` of bounded geometry on `U` with `Uᶜ`
-finite:
+In the namespace {name}`TauCeti.SymplecticForm`, for a weight $`\rho` of bounded geometry on $`U`
+with $`U^c` finite:
 
-* `exists_norm_le_ae_floerConformal_add_of_finite_compl`: the Newton iteration, for a map with the
-  bound on `ρ^(-1/2) ∂t w` on `U`.
-* `exists_rightInverse_fderiv_floerConformalSection_of_finite_compl`: near the reference map the
-  derivative of the conformal Floer section has right inverses.
-* `one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floerConformal_add_of_finite_compl`: solutions near
-  the reference map are determined by their kernel components.
-* `exists_norm_sub_le_ae_floerConformal_add_and_sub_apply_eq_of_finite_compl`: every small element
-  of the kernel is the kernel component of a solution.
+* {forward (full := TauCeti.SymplecticForm.exists_norm_le_ae_floerConformal_add_of_finite_compl)}`exists_norm_le_ae_floerConformal_add_of_finite_compl`:
+  the Newton iteration, for a map with the bound on $`\rho^{-1/2} \partial t w` on $`U`.
+* {forward (full := TauCeti.SymplecticForm.exists_rightInverse_fderiv_floerConformalSection_of_finite_compl)}`exists_rightInverse_fderiv_floerConformalSection_of_finite_compl`:
+  near the reference map the derivative of the conformal Floer section has right inverses.
+* {forward (full := TauCeti.SymplecticForm.one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floerConformal_add_of_finite_compl)}`one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floerConformal_add_of_finite_compl`:
+  solutions near the reference map are determined by their kernel components.
+* {forward (full := TauCeti.SymplecticForm.exists_norm_sub_le_ae_floerConformal_add_and_sub_apply_eq_of_finite_compl)}`exists_norm_sub_le_ae_floerConformal_add_and_sub_apply_eq_of_finite_compl`:
+  every small element of the kernel is the kernel component of a solution.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on gluing by the Newton iteration near an approximate solution.
 -/
 
@@ -65,12 +69,13 @@ variable [FiniteDimensional ℝ V] {U : Set (ℝ × ℝ)} {ρ : ℝ × ℝ → �
   {ω : SymplecticForm V} {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {w : ℝ × ℝ → V}
   {J' : ℝ × ℝ → V → V →L[ℝ] V →L[ℝ] V} {G' : ℝ × ℝ → V → V →L[ℝ] V}
 
-/-- **Removing the punctures from the reference map.** Let `ρ` have bounded geometry on `U`, with
-`Uᶜ` finite. For a map `w` of the plane, measurable for the area measure and with `ρ^(-1/2) ∂t w`
-bounded by `B` on `U`, there is a map `w'`, equal to `w` on `U`, with `ρ^(-1/2) ∂t w'` bounded by
-`max B 0` on the whole plane, which agrees with `w` together with its derivative almost everywhere
-for the area measure, and with the same linearized operator, the same defect `ρ^(-1/2) F(w)`
-almost everywhere and the same conformal Floer section as `w`. -/
+/-- *Removing the punctures from the reference map.* Let {lean}`ρ` have bounded geometry on
+{lean}`U`, with $`U^c` finite. For a map {lean}`w` of the plane, measurable for the area measure and
+with $`\rho^{-1/2} \partial t w` bounded by {lean}`B` on {lean}`U`, there is a map $`w'`, equal to
+{lean}`w` on {lean}`U`, with $`\rho^{-1/2} \partial t w'` bounded by {lean}`max B 0` on the whole
+plane, which agrees with {lean}`w` together with its derivative almost everywhere for the area
+measure, and with the same linearized operator, the same defect $`\rho^{-1/2} F(w)` almost
+everywhere and the same conformal Floer section as {lean}`w`. -/
 private theorem exists_floerConformal_eq_of_finite_compl (hρ : HasBoundedGeometry U ρ)
     (hU : Uᶜ.Finite) (hw : AEStronglyMeasurable w (areaMeasure U ρ)) {B : ℝ}
     (hwB : ∀ z ∈ U, ‖(√(ρ z))⁻¹ • fderiv ℝ w z (0, 1)‖ ≤ B) :
@@ -105,9 +110,9 @@ private theorem exists_floerConformal_eq_of_finite_compl (hρ : HasBoundedGeomet
   · exact floerConformalSection_congr_ae ω _ _ J Ks Kt (hae.mono fun z hz ↦ hz.1)
       (hae.mono fun z hz ↦ by rw [hz.2])
 
-/-- Along maps `w`, `w'` that agree together with their derivatives almost everywhere for the area
-measure, the Floer equation in jet form for the increment `ξ` holds for one exactly when it holds
-for the other. -/
+/-- Along maps {lean}`w`, {lean}`w'` that agree together with their derivatives almost everywhere
+for the area measure, the Floer equation in jet form for the increment {lean}`ξ` holds for one
+exactly when it holds for the other. -/
 private theorem ae_floerConformal_add_congr (hρ : HasBoundedGeometry U ρ) {w' : ℝ × ℝ → V}
     (h : ∀ᵐ z ∂(areaMeasure U ρ), w' z = w z ∧ fderiv ℝ w' z = fderiv ℝ w z) (ξ : W1p V U ρ p) :
     (∀ᵐ z ∂(areaMeasure U ρ),
@@ -124,17 +129,18 @@ private theorem ae_floerConformal_add_congr (hρ : HasBoundedGeometry U ρ) {w' 
         ω.floerConformalZerothOrder ρ J Ks Kt z (w z + continuousValue p hρ ξ z) = 0 :=
   Filter.eventually_congr (h.mono fun z hz ↦ by rw [hz.1, hz.2])
 
-/-- **Floer solutions near an approximate solution off finitely many punctures.** This is the
-Newton iteration `TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add` for a
-weight `ρ` of bounded geometry on an open set `U` with finite complement, with the bound `B` on
-`ρ^(-1/2) ∂t w` required only on `U`, for an almost everywhere strongly measurable map `w`, and
-the differentiability of the Hamiltonian vector fields at every target point. Let `Q` be a right
-inverse of the realization `D_w` of the linearized Floer operator on `W^{1,p}_0(U)`, `2 < p < ∞`,
-and let the defect `ρ^(-1/2) F(w)` lie in `Lᵖ(U, ρ ds dt)` with `2 ‖Q‖² Λ ‖ρ^(-1/2) F(w)‖ < 1`,
-where `Λ = ‖e‖ (2 K + M max(B, 0) + N)` with `e` the Sobolev embedding. Then some `ξ`, of norm at
-most `2 ‖Q‖ ‖ρ^(-1/2) F(w)‖`, makes `w + ξ` a solution of the Floer equation in jet form, read in
-the orthonormal frame, almost everywhere on `U`. The values of `w` at the punctures do not
-matter. -/
+/-- *Floer solutions near an approximate solution off finitely many punctures.* This is the Newton
+iteration {name}`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add` for a weight
+{lean}`ρ` of bounded geometry on an open set {lean}`U` with finite complement, with the bound
+{lean}`B` on $`\rho^{-1/2} \partial t w` required only on {lean}`U`, for an almost everywhere
+strongly measurable map {lean}`w`, and the differentiability of the Hamiltonian vector fields at
+every target point. Let {lean}`Q` be a right inverse of the realization $`D_w` of the linearized
+Floer operator on $`W^{1,p}_0(U)`, $`2 < p < \infty`, and let the defect $`\rho^{-1/2} F(w)` lie in
+$`L^p(U, \rho ds dt)` with $`2 \|Q\|^2 \Lambda \|\rho^{-1/2} F(w)\| < 1`, where
+$`\Lambda = \|e\| (2 K + M \max(B, 0) + N)` with $`e` the Sobolev embedding. Then some $`\xi`, of
+norm at most $`2 \|Q\| \|\rho^{-1/2} F(w)\|`, makes $`w + \xi` a solution of the Floer equation in
+jet form, read in the orthonormal frame, almost everywhere on {lean}`U`. The values of {lean}`w` at
+the punctures do not matter. -/
 theorem exists_norm_le_ae_floerConformal_add_of_finite_compl (hρ : HasBoundedGeometry U ρ)
     (hU : Uᶜ.Finite) (hp : 2 < p) (hpt : p ≠ ∞) (hJc : ContinuousOn (uncurry J) (U ×ˢ univ))
     (hGc : ContinuousOn (uncurry (ω.floerConformalZerothOrder ρ J Ks Kt)) (U ×ˢ univ))
@@ -172,16 +178,16 @@ theorem exists_norm_le_ae_floerConformal_add_of_finite_compl (hρ : HasBoundedGe
     (by rwa [hD]) ((memLp_congr_ae hFae).2 hF) (by rwa [eLpNorm_congr_ae hFae])
   exact ⟨ξ, by rwa [eLpNorm_congr_ae hFae] at hξn, (ae_floerConformal_add_congr hρ hae ξ).1 hξ⟩
 
-/-- **The derivative of the conformal Floer section is onto near the reference map, off finitely
-many punctures.** This is
-`TauCeti.SymplecticForm.exists_rightInverse_fderiv_floerConformalSection_of_mul_norm_le` for a
-weight `ρ` of bounded geometry on an open set `U` with finite complement, with the bound `B` on
-`ρ^(-1/2) ∂t w` required only on `U`, under the hypotheses of
-`TauCeti.SymplecticForm.exists_norm_le_ae_floerConformal_add_of_finite_compl`. Let `Q` be a right
-inverse of the realization `D_w` of the linearized Floer operator on `W^{1,p}_0(U)`. At every `x`
-with `2 ‖Q‖ Λ ‖x‖ ≤ 1`, where `Λ = ‖e‖ (2 K + M max(B, 0) + N)` with `e` the Sobolev embedding, the
-derivative of the conformal Floer section around `w` has a right inverse of norm at most
-`2 ‖Q‖`. -/
+/-- *The derivative of the conformal Floer section is onto near the reference map, off finitely many
+punctures.* This is
+{name}`TauCeti.SymplecticForm.exists_rightInverse_fderiv_floerConformalSection_of_mul_norm_le` for a
+weight {lean}`ρ` of bounded geometry on an open set {lean}`U` with finite complement, with the bound
+{lean}`B` on $`\rho^{-1/2} \partial t w` required only on {lean}`U`, under the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_norm_le_ae_floerConformal_add_of_finite_compl`. Let {lean}`Q`
+be a right inverse of the realization $`D_w` of the linearized Floer operator on $`W^{1,p}_0(U)`. At
+every {lean}`x` with $`2 \|Q\| \Lambda \|x\| \le 1`, where
+$`\Lambda = \|e\| (2 K + M \max(B, 0) + N)` with $`e` the Sobolev embedding, the derivative of the
+conformal Floer section around {lean}`w` has a right inverse of norm at most $`2 \|Q\|`. -/
 theorem exists_rightInverse_fderiv_floerConformalSection_of_finite_compl
     (hρ : HasBoundedGeometry U ρ) (hU : Uᶜ.Finite) (hp : 2 < p) (hpt : p ≠ ∞)
     (hJc : ContinuousOn (uncurry J) (U ×ˢ univ))
@@ -210,14 +216,15 @@ theorem exists_rightInverse_fderiv_floerConformalSection_of_finite_compl
     hG'c hw'm hw'B hJC hJ hJ'K hJ'L hG hG'K hG'L (fun z ↦ hKs z _) (fun z ↦ hKt z _)
     (by rwa [hD]) hx
 
-/-- **Solutions in jet form near an approximate solution off finitely many punctures are determined
-by their kernel components.** This is
-`TauCeti.SymplecticForm.one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floerConformal_add` for a
-weight `ρ` of bounded geometry on an open set `U` with finite complement, with the bound `B` on
-`ρ^(-1/2) ∂t w` required only on `U`. For any bounded linear map `Q : Lᵖ → W^{1,p}_0(U)`, typically
-a right inverse of `D_w`, if `w + ξ` and `w + η` solve the Floer equation in jet form with
-`‖ξ‖, ‖η‖ ≤ r`, then `(1 - ‖Q‖ Λ r) ‖ξ - η‖ ≤ ‖(ξ - Q (D_w ξ)) - (η - Q (D_w η))‖`, where
-`Λ = ‖e‖ (2 K + M max(B, 0) + N)`. -/
+/-- *Solutions in jet form near an approximate solution off finitely many punctures are determined
+by their kernel components.* This is
+{name}`TauCeti.SymplecticForm.one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floerConformal_add` for a
+weight {lean}`ρ` of bounded geometry on an open set {lean}`U` with finite complement, with the bound
+{lean}`B` on $`\rho^{-1/2} \partial t w` required only on {lean}`U`. For any bounded linear map
+$`Q : L^p \to W^{1,p}_0(U)`, typically a right inverse of $`D_w`, if $`w + \xi` and $`w + \eta`
+solve the Floer equation in jet form with $`\|\xi\|, \|\eta\| \le r`, then
+$`(1 - \|Q\| \Lambda r) \|\xi - \eta\| \le \|(\xi - Q (D_w \xi)) - (\eta - Q (D_w \eta))\|`, where
+$`\Lambda = \|e\| (2 K + M \max(B, 0) + N)`. -/
 theorem one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floerConformal_add_of_finite_compl
     (hρ : HasBoundedGeometry U ρ) (hU : Uᶜ.Finite) (hp : 2 < p) (hpt : p ≠ ∞)
     (hJc : ContinuousOn (uncurry J) (U ×ˢ univ))
@@ -256,15 +263,16 @@ theorem one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floerConformal_add_of_finite_
     hw'm hw'B hJC hJ hJ'K hJ'L hG hG'K hG'L (fun z ↦ hKs z _) (fun z ↦ hKt z _) Q hξ hη
     ((ae_floerConformal_add_congr hρ hae ξ).2 hξF) ((ae_floerConformal_add_congr hρ hae η).2 hηF)
 
-/-- **A solution in jet form near an approximate solution off finitely many punctures with a
-prescribed kernel component.** This is
-`TauCeti.SymplecticForm.exists_norm_sub_le_ae_floerConformal_add_and_sub_apply_eq` for a weight
-`ρ` of bounded geometry on an open set `U` with finite complement, with the bound `B` on
-`ρ^(-1/2) ∂t w` required only on `U`. Let `Q` be a right inverse of `D_w`, let
-`Λ = ‖e‖ (2 K + M max(B, 0) + N)`, and let `k` lie in the kernel of `D_w` with `‖k‖ ≤ κ`. If
-`2 ‖Q‖ Λ (κ + r) ≤ 1` and `2 ‖Q‖ ‖ρ^(-1/2) F(w)‖ + ‖Q‖ Λ κ² ≤ r`, then some `ξ ∈ W^{1,p}_0(U)`
-with `‖ξ - k‖ ≤ r` and kernel component `ξ - Q (D_w ξ) = k` makes `w + ξ` a solution of the Floer
-equation in jet form. -/
+/-- *A solution in jet form near an approximate solution off finitely many punctures with a
+prescribed kernel component.* This is
+{name}`TauCeti.SymplecticForm.exists_norm_sub_le_ae_floerConformal_add_and_sub_apply_eq` for a
+weight {lean}`ρ` of bounded geometry on an open set {lean}`U` with finite complement, with the bound
+{lean}`B` on $`\rho^{-1/2} \partial t w` required only on {lean}`U`. Let {lean}`Q` be a right
+inverse of $`D_w`, let $`\Lambda = \|e\| (2 K + M \max(B, 0) + N)`, and let {lean}`k` lie in the
+kernel of $`D_w` with $`\|k\| \le \kappa`. If $`2 \|Q\| \Lambda (\kappa + r) \le 1` and
+$`2 \|Q\| \|\rho^{-1/2} F(w)\| + \|Q\| \Lambda \kappa^2 \le r`, then some $`\xi \in W^{1,p}_0(U)`
+with $`\|\xi - k\| \le r` and kernel component $`\xi - Q(D_w \xi) = k` makes $`w + \xi` a solution
+of the Floer equation in jet form. -/
 theorem exists_norm_sub_le_ae_floerConformal_add_and_sub_apply_eq_of_finite_compl
     (hρ : HasBoundedGeometry U ρ) (hU : Uᶜ.Finite) (hp : 2 < p) (hpt : p ≠ ∞)
     (hJc : ContinuousOn (uncurry J) (U ×ˢ univ))

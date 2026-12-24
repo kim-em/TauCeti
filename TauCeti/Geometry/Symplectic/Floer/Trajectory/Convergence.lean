@@ -11,64 +11,68 @@ public import TauCeti.Geometry.Symplectic.Floer.Trajectory.Limit
 import TauCeti.Geometry.Symplectic.Floer.Breaking.Levels
 import TauCeti.Geometry.Symplectic.Floer.CylindricalEnd
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of Floer trajectories to broken trajectories
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, `H` a `C³` Hamiltonian and `J_t(x)` a
-`C²` family of almost complex structures, both `1`-periodic in time, with `J` tamed by `ω` on a
-compact set `K`. Suppose that the suspended Hamiltonian vector field is globally Lipschitz, so that
-`H` has a time-one map, and that every `1`-periodic orbit of `X_H` with values in `K` is
-nondegenerate. This file proves **Floer–Gromov compactness up to breaking** for the Floer
-trajectories between two fixed orbits `x₀` and `x₁`: smooth solutions `u_k : ℝ × ℝ → V` of
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space, $`H` a $`C^3` Hamiltonian and
+$`J_t(x)` a $`C^2` family of almost complex structures, both $`1`-periodic in time, with $`J` tamed
+by $`\omega` on a compact set $`K`. Suppose that the suspended Hamiltonian vector field is globally
+Lipschitz, so that $`H` has a time-one map, and that every $`1`-periodic orbit of $`X_H` with values
+in $`K` is nondegenerate. This file proves *Floer–Gromov compactness up to breaking* for the Floer
+trajectories between two fixed orbits $`x_0` and $`x_1`: smooth solutions
+$`u_k : \mathbb{R} \times \mathbb{R} \to V` of
 
-`∂_s u + J_t(u) (∂_t u - X_{H_t}(u)) = 0`
+$`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0`
 
-with `1`-periodic loops in `K`, energy at most `E`, not stationary, and loops converging uniformly
-to `x₀` as `s → -∞` and to `x₁` as `s → ∞`
-(`TauCeti.SymplecticForm.exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_floer`). Along
-a subsequence there are `ℓ + 1` levels `g_0, …, g_ℓ`, shifts `τ_j k` and orbits
-`x₀ = y_0, y_1, …, y_{ℓ+1} = x₁` such that:
+with $`1`-periodic loops in $`K`, energy at most $`E`, not stationary, and loops converging
+uniformly to $`x_0` as $`s \to -\infty` and to $`x_1` as $`s \to \infty`
+({forward}`TauCeti.SymplecticForm.exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_floer`).
+Along a subsequence there are $`\mathcal{l} + 1` levels $`g_0, \ldots, g_{\mathcal{l}}`, shifts
+$`\tau_j k` and orbits $`x_0 = y_0, y_1, \ldots, y_{\mathcal{l}+1} = x_1` such that:
 
-* the translates `(s, t) ↦ u_k(s + τ_j k, t)` converge locally uniformly to `g_j`, and the shifts
-  of consecutive levels drift apart, `τ_{j+1} k - τ_j k → ∞`;
-* each level `g_j` is a nonstationary `C¹` Floer trajectory running from `y_j` at `s → -∞` to
-  `y_{j+1}` at `s → ∞`, uniformly in `t`;
-* no energy is lost: the energy of `g_j` is `A_H(y_{j+1}) - A_H(y_j)`, the actions of the `y_j`
-  increase, and the energies of the levels add up to `A_H(x₁) - A_H(x₀)`, which is the energy of
-  each `u_k`.
+* the translates $`(s, t) \mapsto u_k(s + \tau_j k, t)` converge locally uniformly to $`g_j`, and
+  the shifts of consecutive levels drift apart, $`\tau_{j+1} k - \tau_j k \to \infty`;
+* each level $`g_j` is a nonstationary $`C^1` Floer trajectory running from $`y_j` at
+  $`s \to -\infty` to $`y_{j+1}` at $`s \to \infty`, uniformly in $`t`;
+* no energy is lost: the energy of $`g_j` is $`A_H(y_{j+1}) - A_H(y_j)`, the actions of the $`y_j`
+  increase, and the energies of the levels add up to $`A_H(x_1) - A_H(x_0)`, which is the energy of
+  each $`u_k`.
 
 In a symplectic vector space no sphere bubbles off, since the form is exact: the energy bound gives
 a uniform Lipschitz bound
-(`TauCeti.SymplecticForm.exists_lipschitzWith_of_setLIntegral_floerEnergyDensity_le`).
-The levels are first located at regular action values separating the finitely many orbit actions
-(`TauCeti.SymplecticForm.exists_subseq_forall_hamiltonianAction_eq_of_floer`); there are finitely
-many because nondegenerate orbits in a compact set are finite in number
-(`TauCeti.SymplecticForm.finite_setOf_periodic_hasDerivAt_of_isNondegenerateFixedPt`). Consecutive
-normalized limits are translates of one another or meet at a neck orbit
-(`exists_subseq_forall_tendstoLocallyUniformly_comp_add_and_tendstoUniformly`), and
-the first and the last ones reach the end orbits
-(`TauCeti.SymplecticForm.tendstoUniformly_atBot_of_forall_tendstoUniformly_atBot`,
-`TauCeti.SymplecticForm.tendstoUniformly_atTop_of_forall_tendstoUniformly_atTop`). Keeping one
+({name}`TauCeti.SymplecticForm.exists_lipschitzWith_of_setLIntegral_floerEnergyDensity_le`). The
+levels are first located at regular action values separating the finitely many orbit actions
+({name}`TauCeti.SymplecticForm.exists_subseq_forall_hamiltonianAction_eq_of_floer`); there are
+finitely many because nondegenerate orbits in a compact set are finite in number
+({name}`TauCeti.SymplecticForm.finite_setOf_periodic_hasDerivAt_of_isNondegenerateFixedPt`).
+Consecutive normalized limits are translates of one another or meet at a neck orbit
+({name (full := TauCeti.SymplecticForm.exists_subseq_forall_tendstoLocallyUniformly_comp_add_and_tendstoUniformly)}`exists_subseq_forall_tendstoLocallyUniformly_comp_add_and_tendstoUniformly`),
+and the first and the last ones reach the end orbits
+({name}`TauCeti.SymplecticForm.tendstoUniformly_atBot_of_forall_tendstoUniformly_atBot`,
+{name}`TauCeti.SymplecticForm.tendstoUniformly_atTop_of_forall_tendstoUniformly_atTop`). Keeping one
 limit out of each run of translates gives the levels
-(`TauCeti.Floer.exists_levels_of_translate_or_neck`). A locally uniform limit of smooth Floer
-trajectories with a Lipschitz bound is a `C¹` Floer trajectory whose energy is the difference of
+({name}`TauCeti.Floer.exists_levels_of_translate_or_neck`). A locally uniform limit of smooth Floer
+trajectories with a Lipschitz bound is a $`C^1` Floer trajectory whose energy is the difference of
 the actions at its ends
-(`setLIntegral_floerEnergyDensity_eq_ofReal_hamiltonianAction_sub_of_tendstoUniformly`).
+({name (full := TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_eq_ofReal_hamiltonianAction_sub_of_tendstoUniformly)}`setLIntegral_floerEnergyDensity_eq_ofReal_hamiltonianAction_sub_of_tendstoUniformly`).
 
 ## Main results
 
-* `TauCeti.SymplecticForm.exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_floer`: a
-  sequence of nonstationary Floer trajectories of bounded energy between fixed orbits has a
+* {forward}`TauCeti.SymplecticForm.exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_floer`:
+  a sequence of nonstationary Floer trajectories of bounded energy between fixed orbits has a
   subsequence converging to a broken trajectory, with no loss of energy.
 
 ## References
 
-* A. Floer, *Morse theory for Lagrangian intersections*, J. Differential Geom. **28** (1988),
+* A. Floer, _Morse theory for Lagrangian intersections_, J. Differential Geom. *28* (1988),
   513–547, on the convergence of sequences of trajectories to broken trajectories.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, §3.1, on compactness up to breaking.
-* M. Audin and M. Damian, *Morse theory and Floer homology*, Springer Universitext (2014),
+* M. Audin and M. Damian, _Morse theory and Floer homology_, Springer Universitext (2014),
   Chapter 9, on the compactness of spaces of Floer trajectories.
 -/
 
@@ -83,11 +87,12 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {ω : SymplecticForm V} {H : ℝ → V → ℝ} {J : ℝ → V → AlmostComplexStructure V}
   {K : Set V} {L' : ℝ≥0} {u : ℕ → ℝ × ℝ → V}
 
-/-- **A limit of translated trajectories is a level.** Let `v_n` be smooth Floer trajectories with
-`1`-periodic loops in the compact set `K`, on which `J` is tamed by `ω`, and a common Lipschitz
-constant, converging locally uniformly to `g`. If the loops of `g` converge uniformly to orbits
-`x₀` as `s → -∞` and `x₁` as `s → ∞`, then `g` is a `C¹` Floer trajectory, the action does not
-decrease from `x₀` to `x₁`, and the energy of `g` is `A_H(x₁) - A_H(x₀)`. -/
+/-- *A limit of translated trajectories is a level.* Let $`v_n` be smooth Floer trajectories with
+$`1`-periodic loops in the compact set {lean}`K`, on which {lean}`J` is tamed by {lean}`ω`, and a
+common Lipschitz constant, converging locally uniformly to {lean}`g`. If the loops of {lean}`g`
+converge uniformly to orbits {lean}`x₀` as $`s \to -\infty` and {lean}`x₁` as $`s \to \infty`, then
+{lean}`g` is a $`C^1` Floer trajectory, the action does not decrease from {lean}`x₀` to {lean}`x₁`,
+and the energy of {lean}`g` is $`A_H(x_1) - A_H(x_0)`. -/
 private theorem floer_and_energy_of_tendstoLocallyUniformly (hH : ContDiff ℝ 2 (uncurry H))
     (hHper : Periodic H 1)
     (hJ : ContDiff ℝ 1 (fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap))
@@ -146,8 +151,8 @@ private theorem floer_and_energy_of_tendstoLocallyUniformly (hH : ContDiff ℝ 2
       hH1.continuous hg hgper hgL hx₁1 (by simpa using hx₁per 0) htop) 0)
 
 /-- The levels of a sequence of Floer trajectories with a common Lipschitz bound between fixed
-orbits: the statement of `exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_floer` without
-the regularity and energy of the levels. -/
+orbits: the statement of {forward}`exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_floer`
+without the regularity and energy of the levels. -/
 private theorem exists_subseq_levels (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1)
     (hJ : ContDiff ℝ 2 (fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap))
     (hJper : Periodic J 1) (hK : IsCompact K) (hJt : ∀ t, ∀ x ∈ K, ω.Tames (J t x))
@@ -229,23 +234,25 @@ private theorem exists_subseq_levels (hH : ContDiff ℝ 3 (uncurry H)) (hHper : 
   exact ⟨φ₀ ∘ φ₁, hφ₀.comp hφ₁, ℓ, fun j n ↦ σ (r j) (φ₁ n), fun j ↦ g (r j), y, hy0, hyl, hy,
     fun j ↦ (hg (r j)).1, hdiv, fun j ↦ (hg (r j)).2, hends'⟩
 
-/-- **Floer–Gromov compactness up to breaking.** Let `H` be a `C³` Hamiltonian and `J_t(x)` a
-`C²` family of almost complex structures, both `1`-periodic in time, with `J` tamed by `ω` on a
-compact set `K`. Suppose that the suspension of the Hamiltonian vector field is globally Lipschitz
-and that every `1`-periodic orbit in `K` is nondegenerate. Let `u_k` be smooth Floer trajectories,
-`∂_s u + J_t(u) (∂_t u - X_{H_t}(u)) = 0`, with `1`-periodic loops in `K`, energy at most `E`, not
-stationary, whose loops converge uniformly to the `1`-periodic orbit `x₀` as `s → -∞` and to the
-`1`-periodic orbit `x₁` as `s → ∞`.
+/-- *Floer–Gromov compactness up to breaking.* Let {lean}`H` be a $`C^3` Hamiltonian and $`J_t(x)` a
+$`C^2` family of almost complex structures, both $`1`-periodic in time, with {lean}`J` tamed by
+{lean}`ω` on a compact set {lean}`K`. Suppose that the suspension of the Hamiltonian vector field is
+globally Lipschitz and that every $`1`-periodic orbit in {lean}`K` is nondegenerate. Let $`u_k` be
+smooth Floer trajectories, $`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0`, with
+$`1`-periodic loops in {lean}`K`, energy at most {lean}`E`, not stationary, whose loops converge
+uniformly to the $`1`-periodic orbit {lean}`x₀` as $`s \to -\infty` and to the $`1`-periodic orbit
+{lean}`x₁` as $`s \to \infty`.
 
-Then there are a subsequence `u (φ n)`, a number `ℓ + 1` of levels `g j`, shifts `τ j n` and
-`1`-periodic orbits `x₀ = y 0, y 1, …, y (ℓ + 1) = x₁` with nondecreasing actions, such that:
+Then there are a subsequence $`u(\varphi(n))`, a number $`\mathcal{l} + 1` of levels $`g(j)`, shifts
+$`\tau j n` and $`1`-periodic orbits $`x_0 = y 0, y 1, \ldots, y (\mathcal{l} + 1) = x_1` with
+nondecreasing actions, such that:
 
-* the translates `(s, t) ↦ u (φ n) (s + τ j n, t)` converge locally uniformly to `g j`, and
-  `τ (j + 1) n - τ j n → ∞`;
-* each `g j` is a nonstationary `C¹` Floer trajectory whose loops converge uniformly to `y j` as
-  `s → -∞` and to `y (j + 1)` as `s → ∞`;
-* the energy of `g j` is `A_H(y (j + 1)) - A_H(y j)`, so that the energies of the levels add up to
-  `A_H(x₁) - A_H(x₀)`, the energy of each `u_k`. -/
+* the translates $`(s, t) \mapsto u(\varphi(n))(s + \tau(j, n), t)` converge locally uniformly to
+  $`g(j)`, and $`\tau (j + 1) n - \tau j n \to \infty`;
+* each $`g(j)` is a nonstationary $`C^1` Floer trajectory whose loops converge uniformly to $`y(j)`
+  as $`s \to -\infty` and to $`y(j + 1)` as $`s \to \infty`;
+* the energy of $`g(j)` is $`A_H(y (j + 1)) - A_H(y j)`, so that the energies of the levels add up
+  to $`A_H(x_1) - A_H(x_0)`, the energy of each $`u_k`. -/
 theorem exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_floer
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1)
     (hJ : ContDiff ℝ 2 (fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap))

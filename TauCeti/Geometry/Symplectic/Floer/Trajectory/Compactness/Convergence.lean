@@ -18,105 +18,115 @@ import TauCeti.Order.Filter.AtTopBot
 import TauCeti.Order.Interval.Finite
 import TauCeti.Topology.Sequences.Basic
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer cylinders in a closed weakly exact manifold converge to broken trajectories
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M` that is weakly exact, its integral over
-every sphere vanishing (`TauCeti.IsWeaklyExact`), as for the symplectic form of a closed
-symplectically aspherical manifold. Let `H` be a smooth Hamiltonian of period one in time, all of
-whose one-periodic orbits are nondegenerate, and `J_t` almost complex structures tamed by `ω`. A
-Floer cylinder is a map `u : ℝ × ℝ → M` of period one in `t` solving
-`∂ₛu + J_t(u) (∂ₜu - X_{H_t}(u)) = 0`; along it the action `A_H` of contractible loops
-(`TauCeti.contractibleLoopAction`) decreases.
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M` that is weakly exact, its
+integral over every sphere vanishing ({name}`TauCeti.IsWeaklyExact`), as for the symplectic form of
+a closed symplectically aspherical manifold. Let $`H` be a smooth Hamiltonian of period one in time,
+all of whose one-periodic orbits are nondegenerate, and $`J_t` almost complex structures tamed by
+$`\omega`. A Floer cylinder is a map $`u : \mathbb{R} \times \mathbb{R} \to M` of period one in $`t`
+solving $`\partial_s u + J_t(u)(\partial_t u - X_{H_t}(u)) = 0`; along it the action $`A_H` of
+contractible loops ({name}`TauCeti.contractibleLoopAction`) decreases.
 
-This file proves **Floer compactness up to breaking** on such a target
-(`IsNondegenerate.exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_isWeaklyExact`, in the
-namespace `TauCeti.SmoothTwoForm`).
-Let `u_k` be Floer cylinders whose actions run from `a₀` at `s → -∞` to `a₁ < a₀` at `s → ∞`, and
-whose loops converge to the loops `x₀` and `x₁` at the two ends. Measure sizes in `M` through an
-embedding `e : M → F` into a finite-dimensional normed space, such as a Whitney embedding. Along a
-subsequence there are `ℓ + 1` levels `g_0, …, g_ℓ`, shifts `τ_j k` and loops
-`e ∘ x₀ = y_0, y_1, …, y_(ℓ+1) = e ∘ x₁` of `F` such that:
+This file proves *Floer compactness up to breaking* on such a target
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_isWeaklyExact)}`IsNondegenerate.exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_isWeaklyExact`,
+in the namespace {name}`TauCeti.SmoothTwoForm`). Let $`u_k` be Floer cylinders whose actions run
+from $`a_0` at $`s \to -\infty` to $`a_1 < a_0` at $`s \to \infty`, and whose loops converge to the
+loops $`x_0` and $`x_1` at the two ends. Measure sizes in $`M` through an embedding $`e : M \to F`
+into a finite-dimensional normed space, such as a Whitney embedding. Along a subsequence there are
+$`\mathcal{l} + 1` levels $`g_0, \ldots, g_{\mathcal{l}}`, shifts $`\tau_j k` and loops
+$`e \circ x_0 = y_0, y_1, \ldots, y_{\mathcal{l}+1} = e \circ x_1` of $`F` such that:
 
-* the translates `(s, t) ↦ u_k(s + τ_j k, t)` converge to `g_j`: locally uniformly after `e`,
-  pointwise in `M` and in `C¹` in every extended chart, and the shifts of consecutive levels drift
-  apart, `τ_(j+1) k - τ_j k → ∞`;
-* each level `g_j` is a nonstationary `C²` Floer cylinder of period one in `t`, with integrable
+* the translates $`(s, t) \mapsto u_k(s + \tau_j k, t)` converge to $`g_j`: locally uniformly after
+  $`e`, pointwise in $`M` and in $`C^1` in every extended chart, and the shifts of consecutive
+  levels drift apart, $`\tau_{j+1} k - \tau_j k \to \infty`;
+* each level $`g_j` is a nonstationary $`C^2` Floer cylinder of period one in $`t`, with integrable
   energy density;
-* the loops `e ∘ g_j(s, ·)` converge uniformly to `y_j` as `s → -∞` and to `y_(j+1)` as `s → ∞`:
-  the end of each level is the start of the next, the first level starts at `x₀` and the last one
-  ends at `x₁`;
-* **no energy is lost**: there are critical values `a₀ = c_0 > c_1 > ⋯ > c_(ℓ+1) = a₁`, actions of
-  one-periodic orbits with caps, such that the actions of the loops of `g_j` tend to `c_j` as
-  `s → -∞` and to `c_(j+1)` as `s → ∞`. So the energy of `g_j` is `c_j - c_(j+1)`, and the energies
-  of the levels add up to `a₀ - a₁`, the energy of every `u_k`.
+* the loops $`e \circ g_j(s, \cdot)` converge uniformly to $`y_j` as $`s \to -\infty` and to
+  $`y_{j+1}` as $`s \to \infty`: the end of each level is the start of the next, the first level
+  starts at $`x_0` and the last one ends at $`x_1`;
+* *no energy is lost*: there are critical values
+  $`a_0 = c_0 > c_1 > \cdots > c_{\mathcal{l}+1} = a_1`, actions of one-periodic orbits with caps,
+  such that the actions of the loops of $`g_j` tend to $`c_j` as $`s \to -\infty` and to $`c_{j+1}`
+  as $`s \to \infty`. So the energy of $`g_j` is $`c_j - c_{j+1}`, and the energies of the levels
+  add up to $`a_0 - a_1`, the energy of every $`u_k`.
 
 In a weakly exact manifold no sphere bubbles off. The proof assembles the steps proved in
-`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Level` and
-`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.EnergyCount`, as for Floer trajectories
-in a symplectic vector space (`TauCeti.Geometry.Symplectic.Floer.Trajectory.Convergence`).
+{module}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Level` and
+{module}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.EnergyCount`, as for Floer
+trajectories in a symplectic vector space
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Convergence`).
 
-* **Regular values.** The nondegenerate orbits are finite in number
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.finite_periodicSolutions_hamiltonianVectorField`), so
-  their actions are. The end actions `a₀` and `a₁` are among them
-  (`exists_mem_periodicSolutions_tendsto_contractibleLoopAction_atBot_of_isWeaklyExact`), and
-  values `b_0 > b_1 > ⋯ > b_m` that are not actions of orbits separate them: `a₀` is the only
-  orbit action in `[b_0, a₀]`, `a₁` the only one in `[a₁, b_m]`, and each `[b_(i+1), b_i]` contains
-  exactly one (`Set.Finite.exists_strictMono_notMem_inter_Icc_eq_singleton`).
-* **Normalization.** Each cylinder `u_k` has loops of action `b_i` at shifts `σ_i k`, increasing in
-  `i` (`TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_uIcc_contractibleLoopAction_eq`), and
-  along a common subsequence the translates at every `σ_i` converge to a nonstationary limit `g_i`
-  (`exists_subseq_tendstoLocallyUniformly_comp_add_of_contractibleLoopAction`). The energy bound
-  for compactness is the drop `a₀ - a₁` of the action
-  (`IsNondegenerate.setIntegral_floerEnergyDensity_eq_sub_of_tendsto_contractibleLoopAction` in
-  `TauCeti.SmoothTwoForm`).
-* **Consecutive limits.** Along a further subsequence each difference `σ_(i+1) - σ_i` converges or
-  tends to infinity. In the first case `g_(i+1)` is a translate of `g_i`; in the second, the two
-  meet across the neck between them
-  (`exists_tendstoUniformlyOn_atTop_and_tendstoUniformlyOn_atBot_of_isWeaklyExact`). The first
-  limit starts at `x₀` and the last one ends at `x₁` (`tendstoUniformlyOn_atBot_of_isWeaklyExact`,
-  `tendstoUniformlyOn_atTop_of_isWeaklyExact`).
-* **Levels.** Keeping one limit out of each run of translates gives the levels
-  (`TauCeti.Floer.exists_levels_of_translate_or_neck`), whose junctions record both the loop and
-  the action there. The first level starts at the action `a₀` and the last one ends at `a₁`
-  (`tendsto_contractibleLoopAction_atBot_of_isWeaklyExact`,
-  `tendsto_contractibleLoopAction_atTop_of_isWeaklyExact`), and two levels meeting across a neck
-  share the critical value there
-  (`exists_tendsto_contractibleLoopAction_atTop_and_tendsto_atBot_of_isWeaklyExact`).
-* **Energies.** The energy of each level is the drop of its action
-  (`IsNondegenerate.setIntegral_floerEnergyDensity_eq_sub_of_tendsto_contractibleLoopAction` in
-  `TauCeti.SmoothTwoForm`). It is positive, since a Floer cylinder of zero energy is stationary
-  (`IsNondegenerate.lt_of_tendsto_contractibleLoopAction` in `TauCeti.SmoothTwoForm`), so the
-  critical values at the junctions decrease strictly, and the energies of the levels telescope to
-  `a₀ - a₁`.
+* *Regular values.* The nondegenerate orbits are finite in number
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.finite_periodicSolutions_hamiltonianVectorField`),
+  so their actions are. The end actions $`a_0` and $`a_1` are among them
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendsto_contractibleLoopAction_atBot_of_isWeaklyExact)}`exists_mem_periodicSolutions_tendsto_contractibleLoopAction_atBot_of_isWeaklyExact`),
+  and values $`b_0 > b_1 > \cdots > b_m` that are not actions of orbits separate them: $`a_0` is the
+  only orbit action in $`[b_0, a_0]`, $`a_1` the only one in $`[a_1, b_m]`, and each
+  $`[b_{i+1}, b_i]` contains exactly one
+  ({name}`Set.Finite.exists_strictMono_notMem_inter_Icc_eq_singleton`).
+* *Normalization.* Each cylinder $`u_k` has loops of action $`b_i` at shifts $`\sigma_i k`,
+  increasing in $`i`
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_uIcc_contractibleLoopAction_eq`), and
+  along a common subsequence the translates at every $`\sigma_i` converge to a nonstationary limit
+  $`g_i`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_subseq_tendstoLocallyUniformly_comp_add_of_contractibleLoopAction)}`exists_subseq_tendstoLocallyUniformly_comp_add_of_contractibleLoopAction`).
+  The energy bound for compactness is the drop $`a_0 - a_1` of the action
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_eq_sub_of_tendsto_contractibleLoopAction)}`IsNondegenerate.setIntegral_floerEnergyDensity_eq_sub_of_tendsto_contractibleLoopAction`
+  in {name}`TauCeti.SmoothTwoForm`).
+* *Consecutive limits.* Along a further subsequence each difference $`\sigma_{i+1} - \sigma_i`
+  converges or tends to infinity. In the first case $`g_{i+1}` is a translate of $`g_i`; in the
+  second, the two meet across the neck between them
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoUniformlyOn_atTop_and_tendstoUniformlyOn_atBot_of_isWeaklyExact)}`exists_tendstoUniformlyOn_atTop_and_tendstoUniformlyOn_atBot_of_isWeaklyExact`).
+  The first limit starts at $`x_0` and the last one ends at $`x_1`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atBot_of_isWeaklyExact)}`tendstoUniformlyOn_atBot_of_isWeaklyExact`,
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_of_isWeaklyExact)}`tendstoUniformlyOn_atTop_of_isWeaklyExact`).
+* *Levels.* Keeping one limit out of each run of translates gives the levels
+  ({name}`TauCeti.Floer.exists_levels_of_translate_or_neck`), whose junctions record both the loop
+  and the action there. The first level starts at the action $`a_0` and the last one ends at $`a_1`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendsto_contractibleLoopAction_atBot_of_isWeaklyExact)}`tendsto_contractibleLoopAction_atBot_of_isWeaklyExact`,
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendsto_contractibleLoopAction_atTop_of_isWeaklyExact)}`tendsto_contractibleLoopAction_atTop_of_isWeaklyExact`),
+  and two levels meeting across a neck share the critical value there
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendsto_contractibleLoopAction_atTop_and_tendsto_atBot_of_isWeaklyExact)}`exists_tendsto_contractibleLoopAction_atTop_and_tendsto_atBot_of_isWeaklyExact`).
+* *Energies.* The energy of each level is the drop of its action
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_eq_sub_of_tendsto_contractibleLoopAction)}`IsNondegenerate.setIntegral_floerEnergyDensity_eq_sub_of_tendsto_contractibleLoopAction`
+  in {name}`TauCeti.SmoothTwoForm`). It is positive, since a Floer cylinder of zero energy is
+  stationary
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.lt_of_tendsto_contractibleLoopAction)}`IsNondegenerate.lt_of_tendsto_contractibleLoopAction`
+  in {name}`TauCeti.SmoothTwoForm`), so the critical values at the junctions decrease strictly, and
+  the energies of the levels telescope to $`a_0 - a_1`.
 
 For nonstationary cylinders between two fixed loops no end actions need be prescribed: along a
-subsequence they are common critical values `a₀ > a₁`, since there are finitely many. The end loops
-of each level are then one-periodic orbits of `M`
-(`exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_off_translates`), so the junction
-loops are `e ∘ y_j` for one-periodic orbits `x₀ = y_0, …, y_(ℓ+1) = x₁`, and the levels converge to
-them uniformly in `t`
-(`exists_subseq_forall_tendstoLocallyUniformly_comp_add_mem_periodicSolutions_of_isWeaklyExact`).
+subsequence they are common critical values $`a_0 > a_1`, since there are finitely many. The end
+loops of each level are then one-periodic orbits of $`M`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_off_translates)}`exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_off_translates`),
+so the junction loops are $`e \circ y_j` for one-periodic orbits
+$`x_0 = y_0, \ldots, y_{\mathcal{l}+1} = x_1`, and the levels converge to them uniformly in $`t`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_subseq_forall_tendstoLocallyUniformly_comp_add_mem_periodicSolutions_of_isWeaklyExact)}`exists_subseq_forall_tendstoLocallyUniformly_comp_add_mem_periodicSolutions_of_isWeaklyExact`).
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm`:
+In the namespace {name}`TauCeti.SmoothTwoForm`:
 
-* `IsNondegenerate.exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_isWeaklyExact`: a
-  sequence of Floer cylinders between fixed end loops in a closed weakly exact manifold has a
-  subsequence converging to a broken trajectory, with no energy lost: the energies of its levels
-  add up to the energy of the cylinders.
-* `exists_subseq_forall_tendstoLocallyUniformly_comp_add_mem_periodicSolutions_of_isWeaklyExact`:
-  (also in `IsNondegenerate`) a sequence of nonstationary Floer cylinders between two fixed orbits
-  has a subsequence converging to a broken trajectory whose levels are joined at one-periodic
-  orbits.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_isWeaklyExact)}`IsNondegenerate.exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_isWeaklyExact`:
+  a sequence of Floer cylinders between fixed end loops in a closed weakly exact manifold has a
+  subsequence converging to a broken trajectory, with no energy lost: the energies of its levels add
+  up to the energy of the cylinders.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_subseq_forall_tendstoLocallyUniformly_comp_add_mem_periodicSolutions_of_isWeaklyExact)}`exists_subseq_forall_tendstoLocallyUniformly_comp_add_mem_periodicSolutions_of_isWeaklyExact`:
+  (also in {name (full := TauCeti.SmoothTwoForm.IsNondegenerate)}`IsNondegenerate`) a sequence of
+  nonstationary Floer cylinders between two fixed orbits has a subsequence converging to a broken
+  trajectory whose levels are joined at one-periodic orbits.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories up to breaking.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, §3.1, on compactness up to breaking.
 -/
 
@@ -134,12 +144,13 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M]
 
-/-- **Regular values between the end actions.** Let `u_k` be Floer cylinders as in
-`exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_isWeaklyExact`, whose actions run from
-`a₀` to `a₁ < a₀`. Each has energy `a₀ - a₁`, and there are values `v 0, …, v m`, none of them
-the action of a one-periodic orbit with a cap, such that `a₀` is the only orbit action in
-`[v 0, a₀]`, `a₁` the only one in `[a₁, v m]`, and each `[v (i + 1), v i]` contains at most one,
-and shifts `σ i k`, increasing in `i`, at which the loop of `u_k` has action `v i`. -/
+/-- *Regular values between the end actions.* Let $`u_k` be Floer cylinders as in
+{forward}`exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_isWeaklyExact`, whose actions run
+from {lean}`a₀` to $`a_1 < a_0`. Each has energy $`a_0 - a_1`, and there are values
+$`v 0, \ldots, v m`, none of them the action of a one-periodic orbit with a cap, such that
+{lean}`a₀` is the only orbit action in $`[v 0, a_0]`, {lean}`a₁` the only one in $`[a_1, v m]`, and
+each $`[v(i + 1), v(i)]` contains at most one, and shifts $`\sigma i k`, increasing in $`i`, at
+which the loop of $`u_k` has action $`v(i)`. -/
 private theorem exists_forall_contractibleLoopAction_eq [CompactSpace M]
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H)) (hHper : Periodic H 1)
@@ -233,17 +244,19 @@ private theorem exists_forall_contractibleLoopAction_eq [CompactSpace M]
     exact (hb (Fin.rev_lt_rev.2 (Fin.castSucc_lt_succ (i := i)))).not_ge hanti
 
 omit [T2Space M] in
-/-- **Normalized limits and the gaps between them.** Let `u_k` be Floer cylinders as in
-`exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_isWeaklyExact`, of energy at most `E₀`,
-let `v 0, …, v m` be values none of which is the action of a one-periodic orbit with a cap, and
-let `σ i k` be shifts, increasing in `i`, at which the loop of `u_k` has action `v i`. Then along a
-subsequence `φ`:
+/-- *Normalized limits and the gaps between them.* Let $`u_k` be Floer cylinders as in
+{forward}`exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_isWeaklyExact`, of energy at most
+{lean}`E₀`, let $`v 0, \ldots, v m` be values none of which is the action of a one-periodic orbit
+with a cap, and let $`\sigma i k` be shifts, increasing in $`i`, at which the loop of $`u_k` has
+action $`v(i)`. Then along a subsequence $`\varphi`:
 
-* for every `i`, the translates of `u (φ n)` at the shifts `σ i (φ n)` converge to a nonstationary
-  `C²` Floer cylinder `g i` of period one in `t`, with integrable energy density: locally uniformly
-  after `e`, pointwise in `M` and in `C¹` in every extended chart;
-* for every `i < m`, either the differences `σ (i + 1) (φ n) - σ i (φ n)` converge to some `δ` and
-  `g (i + 1)` is the translate `z ↦ g i (z + (δ, 0))`, or they tend to infinity. -/
+* for every $`i`, the translates of $`u(\varphi(n))` at the shifts $`\sigma(i, \varphi(n))` converge
+  to a nonstationary $`C^2` Floer cylinder $`g(i)` of period one in $`t`, with integrable energy
+  density: locally uniformly after {lean}`e`, pointwise in {lean}`M` and in $`C^1` in every extended
+  chart;
+* for every $`i < m`, either the differences $`\sigma(i + 1, \varphi(n)) - \sigma(i, \varphi(n))`
+  converge to some $`\delta` and $`g(i + 1)` is the translate $`z \mapsto g i (z + (\delta, 0))`, or
+  they tend to infinity. -/
 private theorem exists_subseq_forall_translate_or_tendsto_atTop [CompactSpace M] {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {e : M → F} (hω : ω.IsNondegenerate)
     (hωe : IsWeaklyExact ω.val)
@@ -330,8 +343,9 @@ private theorem exists_subseq_forall_translate_or_tendsto_atTop [CompactSpace M]
     ((he.continuous.tendsto _).comp ((hLim _ φ₀ ψ hψ _ (hg _)).2.1 z))
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-/-- A translate `g'(s, t) = g(s + δ, t)` of a cylinder `g` starts where `g` does: its loops converge
-after `e` to the same loop, and their actions to the same value, as `s → -∞`. -/
+/-- A translate $`g'(s, t) = g(s + \delta, t)` of a cylinder {lean}`g` starts where {lean}`g` does:
+its loops converge after {lean}`e` to the same loop, and their actions to the same value, as
+$`s \to -\infty`. -/
 private theorem tendstoUniformlyOn_and_tendsto_atBot_of_eq_comp_add {F : Type*} [UniformSpace F]
     {e : M → F} {g g' : ℝ × ℝ → M} {δ : ℝ} (hg' : ∀ z, g' z = g (z + (δ, 0)))
     {y : (ℝ → F) × ℝ}
@@ -349,13 +363,14 @@ private theorem tendstoUniformlyOn_and_tendsto_atBot_of_eq_comp_add {F : Type*} 
   have hδ := tendsto_atBot_add_const_right atBot δ tendsto_id
   exact ⟨heq ▸ hy.1.comp_tendsto hδ, heqA ▸ hy.2.comp hδ⟩
 
-/-- **Levels across a neck meet at a loop and a critical value.** Let `u_k` be Floer cylinders as in
-`exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_isWeaklyExact`, and `σ_k`, `σ'_k`
-shifts with `σ'_k - σ_k → ∞` at which the loops of `u_k` have the actions `b` and `b'`, with at
-most one critical value in `[b', b]`. If the translates at `σ_k` and `σ'_k` converge to levels `g`
-and `g'`, then the end of `g` is the start of `g'`: there are a loop `y.1` of `F` and a critical
-value `y.2` such that the loops `e ∘ g(s, ·)` converge to `y.1` and their actions to `y.2` as
-`s → ∞`, and those of `g'` likewise as `s → -∞`. -/
+/-- *Levels across a neck meet at a loop and a critical value.* Let $`u_k` be Floer cylinders as in
+{forward}`exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_isWeaklyExact`, and $`\sigma_k`,
+$`\sigma'_k` shifts with $`\sigma'_k - \sigma_k \to \infty` at which the loops of $`u_k` have the
+actions {lean}`b` and {lean}`b'`, with at most one critical value in $`[b', b]`. If the translates
+at $`\sigma_k` and $`\sigma'_k` converge to levels {lean}`g` and {lean}`g'`, then the end of
+{lean}`g` is the start of {lean}`g'`: there are a loop $`y_1` of {lean}`F` and a critical value
+$`y_2` such that the loops $`e \circ g(s, \cdot)` converge to $`y_1` and their actions to $`y_2` as
+$`s \to \infty`, and those of {lean}`g'` likewise as $`s \to -\infty`. -/
 private theorem exists_junction_of_isWeaklyExact
     [CompactSpace M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {e : M → F} (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
@@ -415,15 +430,17 @@ private theorem exists_junction_of_isWeaklyExact
       hb hb' hspec hgC hgper hgU hgD hgfl hgint hg'C hg'per hg'U hg'D hg'fl hg'int
   exact ⟨(y, a), ha, ⟨hy, hga⟩, hy', hga'⟩
 
-/-- **The levels of the broken limit with their junction loops and critical values.** Let `u_k` be
-Floer cylinders as in `exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_isWeaklyExact`,
-whose actions run from `a₀` to `a₁` and whose loops converge to `x₀` and `x₁` at the two ends. Let
-`σ i k`, for `i ≤ m`, be shifts at which the loops of `u_k` have the actions `v i`, separated as in
-`exists_forall_contractibleLoopAction_eq`, and let the translates at `σ i` converge to limits
-`g i`, consecutive ones being translates of each other or separated by diverging shifts. Keeping one
-limit out of each run of translates gives levels `g (r j)` and junctions `y`, each a loop of `F`
-and a critical value, from `(e ∘ x₀, a₀)` to `(e ∘ x₁, a₁)`: the loops of each level converge after
-`e` to the loops of its two junctions, and their actions to the critical values there. -/
+/-- *The levels of the broken limit with their junction loops and critical values.* Let $`u_k` be
+Floer cylinders as in
+{forward}`exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_isWeaklyExact`, whose actions run
+from {lean}`a₀` to {lean}`a₁` and whose loops converge to {lean}`x₀` and {lean}`x₁` at the two ends.
+Let $`\sigma i k`, for $`i \le m`, be shifts at which the loops of $`u_k` have the actions $`v(i)`,
+separated as in {name}`exists_forall_contractibleLoopAction_eq`, and let the translates at
+$`\sigma i` converge to limits $`g(i)`, consecutive ones being translates of each other or separated
+by diverging shifts. Keeping one limit out of each run of translates gives levels $`g(r(j))` and
+junctions $`y`, each a loop of {lean}`F` and a critical value, from $`(e \circ x_0, a_0)` to
+$`(e \circ x_1, a_1)`: the loops of each level converge after {lean}`e` to the loops of its two
+junctions, and their actions to the critical values there. -/
 private theorem exists_levels_of_isWeaklyExact
     [CompactSpace M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {e : M → F} (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
@@ -525,30 +542,34 @@ private theorem exists_levels_of_isWeaklyExact
           (hgint _)⟩
   exact ⟨ℓ, r, y, hy0, hyl, hyΛ, hends, hdiv⟩
 
-/-- **Floer compactness up to breaking in a closed weakly exact manifold.** Let `ω` be a
-nondegenerate weakly exact two-form on a closed manifold `M`, `H` a smooth Hamiltonian of period
-one in time all of whose one-periodic orbits are nondegenerate, and `J_t` almost complex structures
-of period one in time, tamed by `ω`, each a smooth almost complex structure on `M` and smooth in
-`t` in the charts of `M`. Let `e : M → F` be an injective immersion into a finite-dimensional
-normed space for which `c ‖d e v‖² ≤ ω(v, J_t v)` with `c > 0`, such as a Whitney embedding. Let
-`u_k` be smooth Floer cylinders of period one in `t`, with integrable energy density over the strip
-`ℝ × [0, 1)` and one loop with a cap, whose actions tend to `a₀` as `s → -∞` and to `a₁ < a₀` as
-`s → ∞`, and whose loops converge uniformly after `e` to the loops `x₀` as `s → -∞` and `x₁` as
-`s → ∞`.
+/-- *Floer compactness up to breaking in a closed weakly exact manifold.* Let {lean}`ω` be a
+nondegenerate weakly exact two-form on a closed manifold {lean}`M`, {lean}`H` a smooth Hamiltonian
+of period one in time all of whose one-periodic orbits are nondegenerate, and $`J_t` almost complex
+structures of period one in time, tamed by {lean}`ω`, each a smooth almost complex structure on
+{lean}`M` and smooth in $`t` in the charts of {lean}`M`. Let $`e : M \to F` be an injective
+immersion into a finite-dimensional normed space for which $`c \|d e(v)\|^2 \le \omega(v, J_t v)`
+with $`c > 0`, such as a Whitney embedding. Let $`u_k` be smooth Floer cylinders of period one in
+$`t`, with integrable energy density over the strip $`\mathbb{R} \times [0, 1)` and one loop with a
+cap, whose actions tend to {lean}`a₀` as $`s \to -\infty` and to $`a_1 < a_0` as $`s \to \infty`,
+and whose loops converge uniformly after {lean}`e` to the loops {lean}`x₀` as $`s \to -\infty` and
+{lean}`x₁` as $`s \to \infty`.
 
-Then there are a subsequence `u (φ n)`, a number `ℓ + 1` of levels `g j`, shifts `τ j n` and
-loops `e ∘ x₀ = y 0, y 1, …, y (ℓ + 1) = e ∘ x₁` of `F` such that:
+Then there are a subsequence $`u(\varphi(n))`, a number $`\mathcal{l} + 1` of levels $`g(j)`, shifts
+$`\tau j n` and loops $`e \circ x_0 = y 0, y 1, \ldots, y (\mathcal{l} + 1) = e \circ x_1` of
+{lean}`F` such that:
 
-* the translates `(s, t) ↦ u (φ n) (s + τ j n, t)` converge to `g j`, locally uniformly after `e`,
-  pointwise in `M` and in `C¹` in every extended chart, and `τ (j + 1) n - τ j n → ∞`;
-* each `g j` is a nonstationary `C²` Floer cylinder of period one in `t` with integrable energy
+* the translates $`(s, t) \mapsto u(\varphi(n))(s + \tau(j, n), t)` converge to $`g(j)`, locally
+  uniformly after {lean}`e`, pointwise in {lean}`M` and in $`C^1` in every extended chart, and
+  $`\tau (j + 1) n - \tau j n \to \infty`;
+* each $`g(j)` is a nonstationary $`C^2` Floer cylinder of period one in $`t` with integrable energy
   density;
-* the loops `e ∘ g j (s, ·)` converge uniformly to `y j` as `s → -∞` and to `y (j + 1)` as
-  `s → ∞`;
-* there are actions `a₀ = a 0 > a 1 > ⋯ > a (ℓ + 1) = a₁` of one-periodic orbits with caps such
-  that the actions of the loops of `g j` tend to `a j` as `s → -∞` and to `a (j + 1)` as `s → ∞`;
-  the energy of `g j` over the strip `ℝ × [0, 1)` is `a j - a (j + 1)`, and the energies of the
-  levels add up to `a₀ - a₁`, the energy of every `u_k`: no energy is lost in the limit. -/
+* the loops $`e \circ g j (s, \cdot)` converge uniformly to $`y(j)` as $`s \to -\infty` and to
+  $`y(j + 1)` as $`s \to \infty`;
+* there are actions $`a_0 = a 0 > a 1 > \cdots > a (\mathcal{l} + 1) = a_1` of one-periodic orbits
+  with caps such that the actions of the loops of $`g(j)` tend to $`a(j)` as $`s \to -\infty` and to
+  $`a(j + 1)` as $`s \to \infty`; the energy of $`g(j)` over the strip $`\mathbb{R} \times [0, 1)`
+  is $`a(j) - a(j + 1)`, and the energies of the levels add up to $`a_0 - a_1`, the energy of every
+  $`u_k`: no energy is lost in the limit. -/
 theorem exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_isWeaklyExact
     [CompactSpace M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {e : M → F} (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
@@ -657,10 +678,10 @@ theorem exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_isWeaklyExact
   rw [Finset.sum_congr rfl fun j _ ↦ hE j, Fin.sum_univ_castSucc_sub_succ fun i ↦ (y i).2]
   simp [hy0, hyl]
 
-/-- **The end actions of a sequence of Floer cylinders.** Along a subsequence, the actions of the
-loops of nonstationary Floer cylinders `u_k` of finite energy all tend to the same critical value
-`a₀` at `s → -∞` and to the same critical value `a₁ < a₀` at `s → ∞`, when the critical values form
-a finite set. -/
+/-- *The end actions of a sequence of Floer cylinders.* Along a subsequence, the actions of the
+loops of nonstationary Floer cylinders $`u_k` of finite energy all tend to the same critical value
+$`a_0` at $`s \to -\infty` and to the same critical value $`a_1 < a_0` at $`s \to \infty`, when the
+critical values form a finite set. -/
 private theorem exists_subseq_tendsto_contractibleLoopAction [CompactSpace M]
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) (⊤ : ℕ∞) (uncurry H)) (hHper : Periodic H 1)
@@ -727,8 +748,9 @@ private theorem exists_subseq_tendsto_contractibleLoopAction [CompactSpace M]
     s t)
 
 omit [T2Space M] in
-/-- The loops to which a finite-energy Floer cylinder `v` converges at its two ends, uniformly after
-the injective `e`, are one-periodic orbits, when all one-periodic orbits are nondegenerate. -/
+/-- The loops to which a finite-energy Floer cylinder {lean}`v` converges at its two ends, uniformly
+after the injective {lean}`e`, are one-periodic orbits, when all one-periodic orbits are
+nondegenerate. -/
 private theorem mem_periodicSolutions_of_tendstoUniformly [CompactSpace M] {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] {e : M → F}
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) (⊤ : ℕ∞) (uncurry H))
@@ -768,23 +790,25 @@ private theorem mem_periodicSolutions_of_tendstoUniformly [CompactSpace M] {F : 
       he_inj (tendsto_nhds_unique (hx₁.tendsto_at t) (hy₁v.tendsto_at t))]
   exact ⟨hy₀, hy₁⟩
 
-/-- **Floer compactness up to breaking between two orbits of a closed weakly exact manifold.** Let
-`ω`, `H`, `J_t` and `e` be as in
-`exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_isWeaklyExact`. Let `u_k` be smooth
-Floer cylinders of period one in `t`, with integrable energy density over the strip, one loop of
-each having a cap, not stationary, whose loops converge uniformly after `e` to the loop `x₀` as
-`s → -∞` and to the loop `x₁` as `s → ∞`. No end actions are prescribed: along a subsequence they
-are common critical values.
+/-- *Floer compactness up to breaking between two orbits of a closed weakly exact manifold.* Let
+{lean}`ω`, {lean}`H`, $`J_t` and {lean}`e` be as in
+{name}`exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_isWeaklyExact`. Let $`u_k` be smooth
+Floer cylinders of period one in $`t`, with integrable energy density over the strip, one loop of
+each having a cap, not stationary, whose loops converge uniformly after {lean}`e` to the loop
+{lean}`x₀` as $`s \to -\infty` and to the loop {lean}`x₁` as $`s \to \infty`. No end actions are
+prescribed: along a subsequence they are common critical values.
 
-Then there are a subsequence `u (φ n)`, a number `ℓ + 1` of levels `g j`, shifts `τ j n` and
-one-periodic orbits `x₀ = y 0, y 1, …, y (ℓ + 1) = x₁` of `H`, such that:
+Then there are a subsequence $`u(\varphi(n))`, a number $`\mathcal{l} + 1` of levels $`g(j)`, shifts
+$`\tau j n` and one-periodic orbits $`x_0 = y 0, y 1, \ldots, y (\mathcal{l} + 1) = x_1` of
+{lean}`H`, such that:
 
-* the translates `(s, t) ↦ u (φ n) (s + τ j n, t)` converge to `g j`, locally uniformly after `e`,
-  pointwise in `M` and in `C¹` in every extended chart, and `τ (j + 1) n - τ j n → ∞`;
-* each `g j` is a nonstationary `C²` Floer cylinder: a solution of the Floer equation of period one
-  in `t`, with integrable energy density over the strip;
-* the loops of `g j` converge uniformly after `e` to `y j` as `s → -∞` and to `y (j + 1)` as
-  `s → ∞`. -/
+* the translates $`(s, t) \mapsto u(\varphi(n))(s + \tau(j, n), t)` converge to $`g(j)`, locally
+  uniformly after {lean}`e`, pointwise in {lean}`M` and in $`C^1` in every extended chart, and
+  $`\tau (j + 1) n - \tau j n \to \infty`;
+* each $`g(j)` is a nonstationary $`C^2` Floer cylinder: a solution of the Floer equation of period
+  one in $`t`, with integrable energy density over the strip;
+* the loops of $`g(j)` converge uniformly after {lean}`e` to $`y(j)` as $`s \to -\infty` and to
+  $`y(j + 1)` as $`s \to \infty`. -/
 theorem exists_subseq_forall_tendstoLocallyUniformly_comp_add_mem_periodicSolutions_of_isWeaklyExact
     [CompactSpace M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {e : M → F} (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)

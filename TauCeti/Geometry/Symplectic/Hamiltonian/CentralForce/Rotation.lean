@@ -18,90 +18,98 @@ import TauCeti.Analysis.Complex.Circle.Basic
 import TauCeti.Analysis.Complex.Inner
 import TauCeti.Analysis.InnerProductSpace.TwoDim
 import TauCeti.Geometry.Euclidean.Circle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rotational moment map of planar central forces
 
-Identify the configuration plane `ℝ²` with `ℂ`, so that the phase space of a planar particle is
-`ℂ × ℂ` with positions `q` and momenta `p`, standard symplectic form `ω₀ = dq₁ ∧ dp₁ + dq₂ ∧ dp₂`
-and angular momentum `L(q, p) = q₁ p₂ - q₂ p₁` (`TauCeti.angularMomentum 1 I`). The circle group
-`Circle ⊆ ℂ` acts on the phase space by rotating positions and momenta alike,
-`z • (q, p) = (z q, z p)`.
+Identify the configuration plane $`\mathbb{R}^2` with $`\mathbb{C}`, so that the phase space of a
+planar particle is $`\mathbb{C} \times \mathbb{C}` with positions $`q` and momenta $`p`, standard
+symplectic form $`\omega_0 = dq_1 \land dp_1 + dq_2 \land dp_2` and angular momentum
+$`L(q, p) = q_1 p_2 - q_2 p_1` ({lean}`TauCeti.angularMomentum (1 : ℂ) Complex.I`). The circle group
+$`\operatorname{Circle} \subseteq \mathbb{C}` acts on the phase space by rotating positions and
+momenta alike, $`z \cdot (q, p) = (z q, z p)`.
 
 This action is the symmetry behind the conservation of angular momentum:
 
-* every rotation is a linear symplectomorphism of `(ℂ × ℂ, ω₀)`, as is every isometry of a real
-  inner product space `V` fixing the origin, acting on `V × V` (`TauCeti.stdSymplecticForm_smul`).
-  It preserves the angular momentum (`TauCeti.angularMomentum_circle_smul`) and every
-  central-force Hamiltonian `‖p‖² / (2m) + U(‖q‖)` (`TauCeti.centralForceHamiltonian_smul`);
-* the Hamiltonian vector field of `L` at `(q, p)` is `(i q, i p)`
-  (`TauCeti.stdSymplecticForm_hamiltonianVectorField_angularMomentum_one_I`), so
-  the rotation `t ↦ exp (t i) • x` by the angle `t` is the integral curve of the Hamiltonian
-  vector field of `L` through `x`
-  (`TauCeti.hasDerivAt_circleExp_smul_hamiltonianVectorField_angularMomentum`): the Hamiltonian
-  flow of the angular momentum is the rotation of the plane, with period `2π`;
-* the angular momentum is the **rotational moment map**. For an element `ξ` of the Lie algebra of
-  the circle, with image `ι_* ξ ∈ ℂ` under the derivative of the inclusion `ι : Circle → ℂ`, the
-  quadratic moment map of the linear action is `μ(x)(ξ) = Im (ι_* ξ) L(x)`
-  (`TauCeti.stdSymplecticForm_linearActionMomentMap_circle_apply`). So `x ↦ L(x) Im (ι_* ·)` is the
-  moment map of a Hamiltonian circle action (`TauCeti.hamiltonianTorusData_angularMomentum`),
-  and its component along the generator of `t ↦ exp (t i)` is `L` itself
-  (`TauCeti.stdSymplecticForm_linearActionMomentMap_circle_apply_mfderiv_circleExp`).
-* the rotations preserve the punctured phase space `{(q, p) | q ≠ 0}`
-  (`TauCeti.puncturedPhaseSpace`), where singular central potentials are smooth, and the angular
-  momentum restricts to the moment map of a Hamiltonian circle action there
-  (`TauCeti.hamiltonianTorusData_angularMomentum_puncturedPhaseSpace`). The rotations act freely
-  (`TauCeti.stabilizer_circle_puncturedPhaseSpace_eq_bot`) and properly on it. Two of its states
-  differ by a rotation exactly when they have the same radius, radial momentum and angular
-  momentum (`TauCeti.exists_circle_smul_eq_iff`), since the rotations preserve the radius and the
-  radial momentum (`TauCeti.radialProjection_circle_smul`): `conj q * p` has real part `⟪q, p⟫`
-  and imaginary part `L`, so the rotation by `q / q'` carries `(q', p')` to `(q, p)`.
+* every rotation is a linear symplectomorphism of $`(\mathbb{C} \times \mathbb{C}, \omega_0)`, as is
+  every isometry of a real inner product space $`V` fixing the origin, acting on $`V \times V`
+  ({name}`TauCeti.stdSymplecticForm_smul`). It preserves the angular momentum
+  ({forward}`TauCeti.angularMomentum_circle_smul`) and every central-force Hamiltonian
+  $`\|p\|^2 / (2m) + U(\|q\|)` ({name}`TauCeti.centralForceHamiltonian_smul`);
+* the Hamiltonian vector field of $`L` at $`(q, p)` is $`(i q, i p)`
+  ({forward}`TauCeti.stdSymplecticForm_hamiltonianVectorField_angularMomentum_one_I`), so the
+  rotation $`t \mapsto \exp(t i) \cdot x` by the angle $`t` is the integral curve of the Hamiltonian
+  vector field of $`L` through $`x`
+  ({forward}`TauCeti.hasDerivAt_circleExp_smul_hamiltonianVectorField_angularMomentum`): the
+  Hamiltonian flow of the angular momentum is the rotation of the plane, with period $`2\pi`;
+* the angular momentum is the *rotational moment map*. For an element $`\xi` of the Lie algebra of
+  the circle, with image $`\iota_* \xi \in \mathbb{C}` under the derivative of the inclusion
+  $`\iota \colon \operatorname{Circle} \to \mathbb{C}`, the quadratic moment map of the linear
+  action is $`\mu(x)(\xi) = \operatorname{Im}(\iota_* \xi) L(x)`
+  ({forward}`TauCeti.stdSymplecticForm_linearActionMomentMap_circle_apply`). So
+  $`x \mapsto L(x) \operatorname{Im}(\iota_* \cdot)` is the moment map of a Hamiltonian circle
+  action ({forward}`TauCeti.hamiltonianTorusData_angularMomentum`), and its component along the
+  generator of $`t \mapsto \exp(t i)` is $`L` itself
+  ({forward}`TauCeti.stdSymplecticForm_linearActionMomentMap_circle_apply_mfderiv_circleExp`).
+* the rotations preserve the punctured phase space {forward_lean}`{(q, p) | q ≠ 0}`
+  ({name}`TauCeti.puncturedPhaseSpace`), where singular central potentials are smooth, and the
+  angular momentum restricts to the moment map of a Hamiltonian circle action there
+  ({forward}`TauCeti.hamiltonianTorusData_angularMomentum_puncturedPhaseSpace`). The rotations act
+  freely ({forward}`TauCeti.stabilizer_circle_puncturedPhaseSpace_eq_bot`) and properly on it. Two
+  of its states differ by a rotation exactly when they have the same radius, radial momentum and
+  angular momentum ({forward}`TauCeti.exists_circle_smul_eq_iff`), since the rotations preserve the
+  radius and the radial momentum ({forward}`TauCeti.radialProjection_circle_smul`):
+  $`\operatorname{conj}(q) \cdot p` has real part $`\langle q, p \rangle` and imaginary part $`L`,
+  so the rotation by $`q / q'` carries $`(q', p')` to $`(q, p)`.
 
-The conservation law `{H, L} = 0` for a central-force Hamiltonian `H` is
-`TauCeti.stdSymplecticForm_poissonBracket_centralForceHamiltonian_angularMomentum`.
+The conservation law $`\{H, L\} = 0` for a central-force Hamiltonian $`H` is
+{name}`TauCeti.stdSymplecticForm_poissonBracket_centralForceHamiltonian_angularMomentum`.
 
-The same holds in any real inner product plane `V`, without choosing an identification with `ℂ`.
-For a positively oriented orthonormal basis `b` of an oriented plane, with quarter turn `J` and
-rotations `R_t` (`Orientation.rotation`):
+The same holds in any real inner product plane $`V`, without choosing an identification with
+$`\mathbb{C}`. For a positively oriented orthonormal basis $`b` of an oriented plane, with quarter
+turn $`J` and rotations $`R_t` ({name}`Orientation.rotation`):
 
-* the angular momentum is the area form, `L(q, p) = ω(q, p)`
-  (`TauCeti.angularMomentum_eq_areaForm`), so the rotations preserve it
-  (`TauCeti.angularMomentum_rotation`);
-* the Hamiltonian vector field of `L` is `(J q, J p)`
-  (`TauCeti.stdSymplecticForm_hamiltonianVectorField_angularMomentum_eq_rightAngleRotation`), its
-  flow is `t ↦ (R_t q, R_t p)`
-  (`TauCeti.hasDerivAt_rotation_hamiltonianVectorField_angularMomentum`), and every solution of
-  Hamilton's equations for `L` is such a rotation of its initial state
-  (`TauCeti.eq_rotation_of_forall_hasDerivAt_angularMomentum`). So every such solution is
-  `2π`-periodic (`TauCeti.periodic_of_forall_hasDerivAt_angularMomentum`).
+* the angular momentum is the area form, $`L(q, p) = \omega(q, p)`
+  ({forward}`TauCeti.angularMomentum_eq_areaForm`), so the rotations preserve it
+  ({forward}`TauCeti.angularMomentum_rotation`);
+* the Hamiltonian vector field of $`L` is $`(J q, J p)`
+  ({forward}`TauCeti.stdSymplecticForm_hamiltonianVectorField_angularMomentum_eq_rightAngleRotation`),
+  its flow is $`t \mapsto (R_t q, R_t p)`
+  ({forward}`TauCeti.hasDerivAt_rotation_hamiltonianVectorField_angularMomentum`), and every
+  solution of Hamilton's equations for $`L` is such a rotation of its initial state
+  ({forward}`TauCeti.eq_rotation_of_forall_hasDerivAt_angularMomentum`). So every such solution is
+  $`2\pi`-periodic ({forward}`TauCeti.periodic_of_forall_hasDerivAt_angularMomentum`).
 
 ## Main results
 
-* `TauCeti.angularMomentum_circle_smul`: rotations preserve `L`.
-* `TauCeti.stdSymplecticForm_hamiltonianVectorField_angularMomentum_one_I`: the Hamiltonian
-  vector field of `L` is `(q, p) ↦ (i q, i p)`.
-* `TauCeti.hasDerivAt_circleExp_smul_hamiltonianVectorField_angularMomentum`: the Hamiltonian
-  flow of `L` is the rotation of the plane.
-* `TauCeti.eq_circleExp_smul_of_hasDerivAt_angularMomentum`: every solution of Hamilton's
-  equations for `L` is a rotation `t ↦ exp (t i) • γ 0`.
-* `TauCeti.hasDerivAt_circleExp_mul_smul_comp_mul`: the rotations commute with the Hamiltonian
-  flow of every rotation-invariant Hamiltonian, so rotating a solution adds a multiple of `X_L` to
-  its velocity.
-* `TauCeti.hamiltonianTorusData_angularMomentum`,
-  `TauCeti.hamiltonianTorusData_angularMomentum_puncturedPhaseSpace`: the rotations are a
+* {forward}`TauCeti.angularMomentum_circle_smul`: rotations preserve $`L`.
+* {forward}`TauCeti.stdSymplecticForm_hamiltonianVectorField_angularMomentum_one_I`: the Hamiltonian
+  vector field of $`L` is $`(q, p) \mapsto (i q, i p)`.
+* {forward}`TauCeti.hasDerivAt_circleExp_smul_hamiltonianVectorField_angularMomentum`: the
+  Hamiltonian flow of $`L` is the rotation of the plane.
+* {forward}`TauCeti.eq_circleExp_smul_of_hasDerivAt_angularMomentum`: every solution of Hamilton's
+  equations for $`L` is a rotation $`t \mapsto \exp(t i) \cdot \gamma(0)`.
+* {forward}`TauCeti.hasDerivAt_circleExp_mul_smul_comp_mul`: the rotations commute with the
+  Hamiltonian flow of every rotation-invariant Hamiltonian, so rotating a solution adds a multiple
+  of $`X_L` to its velocity.
+* {forward}`TauCeti.hamiltonianTorusData_angularMomentum`,
+  {forward}`TauCeti.hamiltonianTorusData_angularMomentum_puncturedPhaseSpace`: the rotations are a
   Hamiltonian circle action with moment map the angular momentum, on the phase space and on the
   punctured phase space.
-* `TauCeti.exists_circle_smul_eq_iff`: the rotation orbits of the punctured phase space are the
-  common levels of the radius, the radial momentum and the angular momentum.
-* `TauCeti.eq_rotation_of_forall_hasDerivAt_angularMomentum`,
-  `TauCeti.periodic_of_forall_hasDerivAt_angularMomentum`: in an oriented inner product plane, the
-  Hamiltonian flow of `L` is the rotation of the plane, so it is `2π`-periodic.
+* {forward}`TauCeti.exists_circle_smul_eq_iff`: the rotation orbits of the punctured phase space are
+  the common levels of the radius, the radial momentum and the angular momentum.
+* {forward}`TauCeti.eq_rotation_of_forall_hasDerivAt_angularMomentum`,
+  {forward}`TauCeti.periodic_of_forall_hasDerivAt_angularMomentum`: in an oriented inner product
+  plane, the Hamiltonian flow of $`L` is the rotation of the plane, so it is $`2\pi`-periodic.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 20 (Noether's theorem and the rotations of the plane).
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in Applied
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in Applied
   Mathematics 17, Springer, 1999, Chapter 11 (momentum maps, with the angular momentum as the
   momentum map of rotations).
 -/
@@ -115,8 +123,8 @@ open scoped Manifold InnerProductSpace ComplexConjugate ContDiff
 
 namespace TauCeti
 
-/-- The angular momentum `q₁ p₂ - q₂ p₁` of a planar particle, with the plane identified with
-`ℂ`, is the imaginary part of `conj q * p`. -/
+/-- The angular momentum $`q_1 p_2 - q_2 p_1` of a planar particle, with the plane identified with
+$`\mathbb{C}`, is the imaginary part of {lean}`conj q * p`. -/
 theorem angularMomentum_one_I (q p : ℂ) : angularMomentum 1 I (q, p) = (conj q * p).im := by
   simp only [angularMomentum_apply, Complex.inner, mul_im, mul_re, one_re, one_im, I_re, I_im,
     conj_re, conj_im]
@@ -142,17 +150,18 @@ theorem radialProjection_circle_smul (g : Circle) (x : ℂ × ℂ) :
     simpa [rotation_apply] using (rotation g).inner_map_map q p
   simp only [Circle.smul_def, Prod.smul_mk, smul_eq_mul, radialProjection_apply, hq, hqp]
 
-/-- **The planar angular momentum generates the rotations.** With the plane identified with `ℂ`,
-the Hamiltonian vector field of `L(q, p) = q₁ p₂ - q₂ p₁` at `(q, p)` is `(i q, i p)`. -/
+/-- *The planar angular momentum generates the rotations.* With the plane identified with
+$`\mathbb{C}`, the Hamiltonian vector field of $`L(q, p) = q_1 p_2 - q_2 p_1` at $`(q, p)` is
+$`(i q, i p)`. -/
 theorem stdSymplecticForm_hamiltonianVectorField_angularMomentum_one_I (x : ℂ × ℂ) :
     (stdSymplecticForm (V := ℂ)).hamiltonianVectorField (angularMomentum 1 I) x =
       (I * x.1, I * x.2) := by
   rw [stdSymplecticForm_hamiltonianVectorField_angularMomentum,
     inner_one_smul_I_sub_inner_I_smul_one, inner_one_smul_I_sub_inner_I_smul_one]
 
-/-- **The Hamiltonian flow of the angular momentum is the rotation of the plane.** The rotation
-`t ↦ exp (t i) • x` of a point of phase space by the angle `t` is the integral curve through `x` of
-the Hamiltonian vector field of the angular momentum. -/
+/-- *The Hamiltonian flow of the angular momentum is the rotation of the plane.* The rotation
+$`t \mapsto \exp(t i) \cdot x` of a point of phase space by the angle {lean}`t` is the integral
+curve through {lean}`x` of the Hamiltonian vector field of the angular momentum. -/
 theorem hasDerivAt_circleExp_smul_hamiltonianVectorField_angularMomentum (x : ℂ × ℂ) (t : ℝ) :
     HasDerivAt (fun s ↦ Circle.exp s • x)
       ((stdSymplecticForm (V := ℂ)).hamiltonianVectorField (angularMomentum 1 I)
@@ -164,12 +173,13 @@ theorem hasDerivAt_circleExp_smul_hamiltonianVectorField_angularMomentum (x : �
   obtain ⟨q, p⟩ := x
   simp only [Prod.smul_mk, smul_eq_mul, mul_assoc]
 
-/-- **Rotations and the flow of a rotation-invariant Hamiltonian.** Let `H` be invariant under the
-rotations, and let the curve `γ` move at time `b t` with velocity `α X_H + β X_L`, a fixed
-combination of the Hamiltonian vector fields of `H` and of the angular momentum `L`. Then the
-rotated and rescaled curve `s ↦ exp (a s i) • γ(b s)` moves at time `t` with velocity
-`(b α) X_H + (a + b β) X_L`: rotating by the angle `a s` adds `a X_L`, because the rotations
-commute with both fields. -/
+/-- *Rotations and the flow of a rotation-invariant Hamiltonian.* Let {lean}`H` be invariant under
+the rotations, and let the curve {lean}`γ` move at time {lean}`b * t` with velocity
+$`\alpha X_H + \beta X_L`, a fixed combination of the Hamiltonian vector fields of {lean}`H` and of
+the angular momentum $`L`. Then the rotated and rescaled curve
+$`s \mapsto \exp(a s i) \cdot \gamma(b s)` moves at time {lean}`t` with velocity
+$`(b \alpha) X_H + (a + b \beta) X_L`: rotating by the angle $`a s` adds $`a X_L`, because the
+rotations commute with both fields. -/
 theorem hasDerivAt_circleExp_mul_smul_comp_mul {H : ℂ × ℂ → ℝ}
     (hH : ∀ (z : Circle) y, H (z • y) = H y) {γ : ℝ → ℂ × ℂ} {α β a b t : ℝ}
     (hγ : HasDerivAt γ ((α • (stdSymplecticForm (V := ℂ)).hamiltonianVectorField H (γ (b * t)) +
@@ -208,8 +218,9 @@ theorem hasDerivAt_circleExp_mul_smul_comp_mul {H : ℂ × ℂ → ℝ}
   obtain ⟨X₁, X₂⟩ := X
   ext <;> simp [Circle.smul_def] <;> ring
 
-/-- **Every Hamiltonian motion of the angular momentum is a rotation.** A curve `γ` solving
-Hamilton's equations for the angular momentum `L` at all times is `t ↦ exp (t i) • γ 0`. -/
+/-- *Every Hamiltonian motion of the angular momentum is a rotation.* A curve {lean}`γ` solving
+Hamilton's equations for the angular momentum $`L` at all times is
+$`t \mapsto \exp(t i) \cdot \gamma(0)`. -/
 theorem eq_circleExp_smul_of_hasDerivAt_angularMomentum {γ : ℝ → ℂ × ℂ}
     (hγ : ∀ t, HasDerivAt γ
       ((stdSymplecticForm (V := ℂ)).hamiltonianVectorField (angularMomentum 1 I) (γ t)) t)
@@ -224,10 +235,10 @@ theorem eq_circleExp_smul_of_hasDerivAt_angularMomentum {γ : ℝ → ℂ × ℂ
   simp only [neg_one_mul, one_mul, neg_zero, Circle.exp_zero, one_smul] at hc
   rw [← hc, smul_smul, ← Circle.exp_add, add_neg_cancel, Circle.exp_zero, one_smul]
 
-/-- **The quadratic moment map of the rotations.** For an element `ξ` of the Lie algebra of the
-circle, the quadratic moment map of the rotation action on `ℂ × ℂ` is the angular momentum
-multiplied by the imaginary part of `ι_* ξ`, the image of `ξ` under the derivative of the inclusion
-`ι : Circle → ℂ`. -/
+/-- *The quadratic moment map of the rotations.* For an element {lean}`ξ` of the Lie algebra of the
+circle, the quadratic moment map of the rotation action on $`\mathbb{C} \times \mathbb{C}` is the
+angular momentum multiplied by the imaginary part of $`\iota_* \xi`, the image of {lean}`ξ` under
+the derivative of the inclusion $`\iota \colon \operatorname{Circle} \to \mathbb{C}`. -/
 theorem stdSymplecticForm_linearActionMomentMap_circle_apply (x : ℂ × ℂ)
     (ξ : GroupLieAlgebra (𝓡 1) Circle) :
     stdSymplecticForm.linearActionMomentMap (𝓡 1) Circle x ξ =
@@ -240,8 +251,8 @@ theorem stdSymplecticForm_linearActionMomentMap_circle_apply (x : ℂ × ℂ)
     conj_re, conj_im]
   ring
 
-/-- **The angular momentum generates the rotations.** Along the generator of `t ↦ exp (t i)`, the
-velocity of `Circle.exp` at `0`, the quadratic moment map of the rotations is the angular
+/-- *The angular momentum generates the rotations.* Along the generator of $`t \mapsto \exp(t i)`,
+the velocity of {name}`Circle.exp` at $`0`, the quadratic moment map of the rotations is the angular
 momentum. -/
 theorem stdSymplecticForm_linearActionMomentMap_circle_apply_mfderiv_circleExp (x : ℂ × ℂ) :
     stdSymplecticForm.linearActionMomentMap (𝓡 1) Circle x
@@ -249,9 +260,10 @@ theorem stdSymplecticForm_linearActionMomentMap_circle_apply_mfderiv_circleExp (
   refine (stdSymplecticForm_linearActionMomentMap_circle_apply x _).trans ?_
   rw [mvfderiv_coe_mfderiv_circleExp, I_im, one_mul]
 
-/-- **The rotational moment map.** The rotations of the planar phase space are a Hamiltonian
-circle action whose moment map is the angular momentum: `x ↦ L(x) Im (ι_* ·)`, where `ι_* ξ` is the
-image of `ξ` under the derivative of the inclusion `ι : Circle → ℂ` (`TauCeti.imCircleLieAlgebra`).
+/-- *The rotational moment map.* The rotations of the planar phase space are a Hamiltonian circle
+action whose moment map is the angular momentum: $`x \mapsto L(x) \operatorname{Im}(\iota_* \cdot)`,
+where $`\iota_* \xi` is the image of $`\xi` under the derivative of the inclusion
+$`\iota \colon \operatorname{Circle} \to \mathbb{C}` ({name}`TauCeti.imCircleLieAlgebra`).
 -/
 theorem hamiltonianTorusData_angularMomentum :
     (stdSymplecticForm (V := ℂ)).constSmooth.HamiltonianTorusData fun x ↦
@@ -265,11 +277,12 @@ theorem hamiltonianTorusData_angularMomentum :
   exact SymplecticForm.hamiltonianTorusData_linearActionMomentMap (I := 𝓡 1) (T := Circle)
     stdSymplecticForm fun g u w ↦ stdSymplecticForm_smul (V := ℂ) g u w
 
-/-- **The rotational moment map on the punctured phase space.** On the punctured phase space
-`{(q, p) | q ≠ 0}` of a planar particle, with the standard symplectic form restricted from `ℂ × ℂ`,
-the rotations are a Hamiltonian circle action whose moment map is the angular momentum:
-`x ↦ L(x) Im (ι_* ·)`, where `ι_* ξ` is the image of `ξ` under the derivative of the inclusion
-`ι : Circle → ℂ`. -/
+/-- *The rotational moment map on the punctured phase space.* On the punctured phase space
+{forward_lean}`{(q, p) | q ≠ 0}` of a planar particle, with the standard symplectic form restricted
+from $`\mathbb{C} \times \mathbb{C}`, the rotations are a Hamiltonian circle action whose moment map
+is the angular momentum: $`x \mapsto L(x) \operatorname{Im}(\iota_* \cdot)`, where $`\iota_* \xi` is
+the image of $`\xi` under the derivative of the inclusion
+$`\iota \colon \operatorname{Circle} \to \mathbb{C}`. -/
 theorem hamiltonianTorusData_angularMomentum_puncturedPhaseSpace :
     SmoothTwoForm.HamiltonianTorusData
       (SmoothForm.mpullback (Subtype.val : puncturedPhaseSpace ℂ → ℂ × ℂ) contMDiff_subtypeVal
@@ -296,7 +309,7 @@ theorem stabilizer_circle_puncturedPhaseSpace_eq_bot (x : puncturedPhaseSpace �
   exact (coe_smul_puncturedPhaseSpace z x).symm.trans
     (congrArg Subtype.val (MulAction.mem_stabilizer_iff.1 hz))
 
-/-- **The rotation orbits are the common levels of `(r, p_r, L)`.** Two states of the punctured
+/-- *The rotation orbits are the common levels of $`(r, p_r, L)`.* Two states of the punctured
 planar phase space differ by a rotation exactly when they have the same radius, radial momentum
 and angular momentum. -/
 theorem exists_circle_smul_eq_iff {x x' : puncturedPhaseSpace ℂ} :
@@ -347,8 +360,8 @@ variable [Fact (finrank ℝ V = 2)] {o : Orientation ℝ V (Fin 2)}
 
 attribute [local instance] FiniteDimensional.of_fact_finrank_eq_two
 
-/-- In the plane of a positively oriented orthonormal basis, the angular momentum `q₁p₂ - q₂p₁` is
-the area form `ω(q, p)`. -/
+/-- In the plane of a positively oriented orthonormal basis, the angular momentum $`q_1p_2 - q_2p_1`
+is the area form $`\omega(q, p)`. -/
 theorem angularMomentum_eq_areaForm (hb : b.toBasis.orientation = o) (x : V × V) :
     angularMomentum (b 0) (b 1) x = o.areaForm x.1 x.2 := by
   obtain ⟨q, p⟩ := x
@@ -364,9 +377,9 @@ theorem angularMomentum_rotation (hb : b.toBasis.orientation = o) (θ : Real.Ang
   simp only [angularMomentum_eq_areaForm b hb]
   exact o.areaForm_comp_linearIsometryEquiv _ (by simp [o.det_rotation]) _ _
 
-/-- **The angular momentum generates the rotations.** In the plane of a positively oriented
-orthonormal basis, the Hamiltonian vector field of the angular momentum is `(J q, J p)`, for the
-quarter turn `J`. -/
+/-- *The angular momentum generates the rotations.* In the plane of a positively oriented
+orthonormal basis, the Hamiltonian vector field of the angular momentum is $`(J q, J p)`, for the
+quarter turn $`J`. -/
 theorem stdSymplecticForm_hamiltonianVectorField_angularMomentum_eq_rightAngleRotation
     (hb : b.toBasis.orientation = o) (x : V × V) :
     (stdSymplecticForm (V := V)).hamiltonianVectorField (angularMomentum (b 0) (b 1)) x =
@@ -375,9 +388,9 @@ theorem stdSymplecticForm_hamiltonianVectorField_angularMomentum_eq_rightAngleRo
     o.rightAngleRotation_eq_inner_smul_sub_inner_smul hb,
     o.rightAngleRotation_eq_inner_smul_sub_inner_smul hb]
 
-/-- **The Hamiltonian flow of the angular momentum is the rotation of the plane.** In the plane of
-a positively oriented orthonormal basis, `t ↦ (R_t q, R_t p)` solves Hamilton's equations for the
-angular momentum. -/
+/-- *The Hamiltonian flow of the angular momentum is the rotation of the plane.* In the plane of a
+positively oriented orthonormal basis, $`t \mapsto (R_t q, R_t p)` solves Hamilton's equations for
+the angular momentum. -/
 theorem hasDerivAt_rotation_hamiltonianVectorField_angularMomentum
     (hb : b.toBasis.orientation = o) (x : V × V) (t : ℝ) :
     HasDerivAt (fun s : ℝ ↦ (o.rotation s x.1, o.rotation s x.2))
@@ -387,9 +400,9 @@ theorem hasDerivAt_rotation_hamiltonianVectorField_angularMomentum
   have h (v : V) := o.hasDerivAt_rotation (hasDerivAt_id t) (hasDerivAt_const t v)
   simpa using (h x.1).prodMk (h x.2)
 
-/-- **Every motion of the angular momentum is a rotation.** In the plane of a positively oriented
-orthonormal basis, a solution `γ` of Hamilton's equations for the angular momentum, defined for all
-time, is `γ t = (R_t q, R_t p)` for its initial state `(q, p)`. -/
+/-- *Every motion of the angular momentum is a rotation.* In the plane of a positively oriented
+orthonormal basis, a solution {lean}`γ` of Hamilton's equations for the angular momentum, defined
+for all time, is $`\gamma t = (R_t q, R_t p)` for its initial state $`(q, p)`. -/
 theorem eq_rotation_of_forall_hasDerivAt_angularMomentum
     (hb : b.toBasis.orientation = o) {γ : ℝ → V × V}
     (hγ : ∀ t, HasDerivAt γ ((stdSymplecticForm (V := V)).hamiltonianVectorField
@@ -414,8 +427,8 @@ theorem eq_rotation_of_forall_hasDerivAt_angularMomentum
 
 end Fact
 
-/-- **The angular action is an action variable.** In the plane of an orthonormal basis, every
-solution of Hamilton's equations for the angular momentum, defined for all time, is `2π`-periodic.
+/-- *The angular action is an action variable.* In the plane of an orthonormal basis, every solution
+of Hamilton's equations for the angular momentum, defined for all time, is $`2\pi`-periodic.
 -/
 theorem periodic_of_forall_hasDerivAt_angularMomentum [FiniteDimensional ℝ V] {γ : ℝ → V × V}
     (hγ : ∀ t, HasDerivAt γ ((stdSymplecticForm (V := V)).hamiltonianVectorField

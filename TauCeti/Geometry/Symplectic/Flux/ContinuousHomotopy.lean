@@ -17,60 +17,67 @@ import TauCeti.Algebra.AddCircle.Fract
 import TauCeti.Geometry.Manifold.ContMDiff.Fract
 import TauCeti.Geometry.Manifold.Instances.Icc.CollaredSmoothTransition
 import TauCeti.Geometry.Manifold.Instances.MappingTorus.Isotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flux is invariant under continuous homotopy
 
-Let `σ` be a closed two-form on a Hausdorff `σ`-compact finite-dimensional manifold `M`, and let
-`φ_t`, `t ∈ [0, 1]`, be a smooth diffeotopy whose final diffeomorphism preserves `σ`.
-Its flux `Flux(φ) ∈ H¹_dR(M)` (`TauCeti.Diffeotopy.flux`) is invariant under smooth homotopies
-fixing both time ends (`TauCeti.Diffeotopy.Homotopic.flux_eq`). This file proves that it is
-invariant under *continuous* homotopies fixing both time ends, through arbitrary continuous maps:
-if the motions `(x, t) ↦ φ_t x` and `(x, t) ↦ ψ_t x` of `φ` and `ψ` are homotopic relative to the
-time ends `t = 0` and `t = 1`, so that in particular `φ` and `ψ` end at the same diffeomorphism,
-then `Flux(φ) = Flux(ψ)` (`TauCeti.Diffeotopy.flux_eq_of_homotopicRel`). In particular two smooth
-symplectic isotopies which are homotopic, with fixed ends, as continuous paths in a group of
-diffeomorphisms whose topology makes the evaluation map continuous, such as the `C^∞` topology,
-have the same flux: the flux on smooth path classes only depends on their continuous homotopy
-classes.
+Let $`\sigma` be a closed two-form on a Hausdorff $`\sigma`-compact finite-dimensional manifold
+$`M`, and let $`\varphi_t`, $`t \in [0, 1]`, be a smooth diffeotopy whose final diffeomorphism
+preserves $`\sigma`. Its flux $`\operatorname{Flux}(\varphi) \in H^1_{dR}(M)`
+({name}`TauCeti.Diffeotopy.flux`) is invariant under smooth homotopies fixing both time ends
+({name}`TauCeti.Diffeotopy.Homotopic.flux_eq`). This file proves that it is invariant under
+_continuous_ homotopies fixing both time ends, through arbitrary continuous maps: if the motions
+$`(x, t) \mapsto \varphi_t x` and $`(x, t) \mapsto \psi_t x` of $`\varphi` and $`\psi` are homotopic
+relative to the time ends $`t = 0` and $`t = 1`, so that in particular $`\varphi` and $`\psi` end at
+the same diffeomorphism, then $`\operatorname{Flux}(\varphi) = \operatorname{Flux}(\psi)`
+({forward}`TauCeti.Diffeotopy.flux_eq_of_homotopicRel`). In particular two smooth symplectic
+isotopies which are homotopic, with fixed ends, as continuous paths in a group of diffeomorphisms
+whose topology makes the evaluation map continuous, such as the $`C^{\infty}` topology, have the
+same flux: the flux on smooth path classes only depends on their continuous homotopy classes.
 
-The pointwise quotient `φ_t ∘ ψ_t⁻¹` is a loop of flux `Flux(φ) - Flux(ψ)`
-(`TauCeti.Diffeotopy.flux_symm_trans`) whose motion is homotopic to the projection
-`(x, t) ↦ x`, so it suffices to show that such a loop has zero flux
-(`TauCeti.Diffeotopy.flux_eq_zero_of_homotopicRel`). The flux is topological: its integral along
-a loop `γ` is the integral of `σ` over the torus swept out by `γ`
-(`TauCeti.Diffeotopy.pathIntegral_fluxForm_eq_rectangleIntegral`), and that integral is the period
-of `σ` on the integral homology class of the swept torus
-(`TauCeti.closedFormHomologyPeriod_singularHomologyMap_addCircleProdFundamentalClass`). To close
-the swept square up into a smooth torus, the loop of diffeomorphisms and the loop `γ` are both
-reparametrized by the collared smooth transition `c`, which is constant near both ends of the
-interval: the reparametrization does not change the flux (`TauCeti.Diffeotopy.flux_reparam`) or
-the line integral, and `([t], [s]) ↦ φ_{c t} (γ (c s))` for `t, s ∈ [0, 1)` is then a smooth map
-of the torus `ℝ / ℤ × ℝ / ℤ`. It factors through the motion `([t], x) ↦ φ_{c t} x` of the loop
-on the circle, which the homotopy of motions joins to the projection `([t], x) ↦ x`. So the
-swept torus is homotopic to `([t], [s]) ↦ γ (c s)`, which factors through the projection to the
-second circle, and the image of the class of the torus under that projection is zero
-(`TopCat.singularHomologyMap_snd_singularHomologyCrossBilinear_eq_zero`). Hence the period
-vanishes, and the flux of the loop is zero, since a closed one-form whose integrals along all
-smooth loops vanish is exact
-(`TauCeti.deRhamCohomology.mk_eq_zero_iff_forall_loop_pathIntegral_eq_zero`).
+The pointwise quotient $`\varphi_t \circ \psi_t^{-1}` is a loop of flux
+$`\operatorname{Flux}(\varphi) - \operatorname{Flux}(\psi)`
+({name}`TauCeti.Diffeotopy.flux_symm_trans`) whose motion is homotopic to the projection
+$`(x, t) \mapsto x`, so it suffices to show that such a loop has zero flux
+({forward}`TauCeti.Diffeotopy.flux_eq_zero_of_homotopicRel`). The flux is topological: its integral
+along a loop $`\gamma` is the integral of $`\sigma` over the torus swept out by $`\gamma`
+({name}`TauCeti.Diffeotopy.pathIntegral_fluxForm_eq_rectangleIntegral`), and that integral is the
+period of $`\sigma` on the integral homology class of the swept torus
+({name}`TauCeti.closedFormHomologyPeriod_singularHomologyMap_addCircleProdFundamentalClass`). To
+close the swept square up into a smooth torus, the loop of diffeomorphisms and the loop $`\gamma`
+are both reparametrized by the collared smooth transition $`c`, which is constant near both ends of
+the interval: the reparametrization does not change the flux
+({name}`TauCeti.Diffeotopy.flux_reparam`) or the line integral, and
+$`([t], [s]) \mapsto \varphi_{c(t)}(\gamma(c(s)))` for $`t, s \in [0, 1)` is then a smooth map of
+the torus $`\mathbb{R} / \mathbb{Z} \times \mathbb{R} / \mathbb{Z}`. It factors through the motion
+$`([t], x) \mapsto \varphi_{c t} x` of the loop on the circle, which the homotopy of motions joins
+to the projection $`([t], x) \mapsto x`. So the swept torus is homotopic to
+$`([t], [s]) \mapsto \gamma(c(s))`, which factors through the projection to the second circle, and
+the image of the class of the torus under that projection is zero
+({name}`TopCat.singularHomologyMap_snd_singularHomologyCrossBilinear_eq_zero`). Hence the period
+vanishes, and the flux of the loop is zero, since a closed one-form whose integrals along all smooth
+loops vanish is exact
+({name}`TauCeti.deRhamCohomology.mk_eq_zero_iff_forall_loop_pathIntegral_eq_zero`).
 
-No nondegeneracy of `σ`, no compactness of `M` and no boundarylessness of `M` is used, and the
-homotopy need not consist of diffeomorphisms preserving `σ`, or of diffeomorphisms at all.
+No nondegeneracy of $`\sigma`, no compactness of $`M` and no boundarylessness of $`M` is used, and
+the homotopy need not consist of diffeomorphisms preserving $`\sigma`, or of diffeomorphisms at all.
 
 ## Main results
 
-* `TauCeti.Diffeotopy.flux_eq_zero_of_homotopicRel`: a diffeotopy whose motion is homotopic to
-  the projection relative to both time ends, hence a loop of diffeomorphisms, has zero flux.
-* `TauCeti.Diffeotopy.flux_eq_of_homotopicRel`: diffeotopies whose motions are homotopic relative
-  to both time ends, hence which have the same final diffeomorphism, have the same flux.
+* {forward}`TauCeti.Diffeotopy.flux_eq_zero_of_homotopicRel`: a diffeotopy whose motion is homotopic
+  to the projection relative to both time ends, hence a loop of diffeomorphisms, has zero flux.
+* {forward}`TauCeti.Diffeotopy.flux_eq_of_homotopicRel`: diffeotopies whose motions are homotopic
+  relative to both time ends, hence which have the same final diffeomorphism, have the same flux.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 10.2 (the flux homomorphism on the universal cover of the
   identity component of the symplectomorphism group).
-* Augustin Banyaga, *The Structure of Classical Diffeomorphism Groups*, Kluwer, 1997,
+* Augustin Banyaga, _The Structure of Classical Diffeomorphism Groups_, Kluwer, 1997,
   Chapter 3.
 -/
 
@@ -95,7 +102,7 @@ namespace Diffeotopy
 variable (Φ : Diffeotopy J ∞ M)
 
 /-- The motion of a loop of diffeomorphisms, read on the unit circle of times through the collared
-smooth transition, `([t], x) ↦ φ_{c t} x` for `t ∈ [0, 1)`. -/
+smooth transition, $`([t], x) \mapsto \varphi_{c t} x` for $`t \in [0, 1)`. -/
 private def circleMotion (q : UnitAddCircle × M) : M :=
   Φ (collaredSmoothTransitionUnit (AddCircle.equivIco 1 0 q.1 : ℝ), q.2)
 
@@ -122,8 +129,8 @@ private theorem contMDiff_circleMotion (hΦ : Φ.final = _root_.Diffeomorph.refl
     SmoothMappingTorus.diffeotopyFamily_apply, one_zpow, one_zpow,
     _root_.Diffeomorph.one_apply, _root_.Diffeomorph.one_apply]
 
-/-- A loop `γ` of `M`, with `γ 0 = γ 1`, read on the unit circle through the collared smooth
-transition, `[s] ↦ γ (c s)` for `s ∈ [0, 1)`. -/
+/-- A loop {lean}`γ` of {lean}`M`, with {lean}`γ 0 = γ 1`, read on the unit circle through the
+collared smooth transition, $`[s] \mapsto \gamma(c(s))` for $`s \in [0, 1)`. -/
 private def circleLoop (γ : ℝ → M) (θ : UnitAddCircle) : M :=
   γ (collaredSmoothTransitionUnit (AddCircle.equivIco 1 0 θ : ℝ))
 
@@ -145,8 +152,8 @@ private theorem contMDiff_circleLoop {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ)
     contMDiff_id)).congr fun t ↦ ?_
   simp only [Function.comp_apply, circleLoop, AddCircle.coe_equivIco_one_apply_coe, id]
 
-/-- The torus `([t], [s]) ↦ φ_{c t} (γ (c s))` swept out by the loop `γ` under the loop of
-diffeomorphisms `φ`. -/
+/-- The torus $`([t], [s]) \mapsto \varphi_{c(t)}(\gamma(c(s)))` swept out by the loop {lean}`γ`
+under the loop of diffeomorphisms $`\varphi`. -/
 private def sweptTorus (Φ : Diffeotopy J ∞ M) (γ : ℝ → M) (q : UnitAddCircle × UnitAddCircle) :
     M :=
   Φ.circleMotion (q.1, circleLoop γ q.2)
@@ -157,8 +164,8 @@ private theorem contMDiff_sweptTorus {Φ : Diffeotopy J ∞ M}
   (contMDiff_circleMotion hΦ).comp (contMDiff_fst.prodMk ((contMDiff_circleLoop hγ h01).comp
     contMDiff_snd))
 
-/-- If the motion `(x, t) ↦ φ_t x` of a diffeotopy is homotopic to a map `g` relative to both time
-ends, then its final diffeomorphism is `g` at time `1`. -/
+/-- If the motion $`(x, t) \mapsto \varphi_t x` of a diffeotopy is homotopic to a map {lean}`g`
+relative to both time ends, then its final diffeomorphism is {lean}`g` at time $`1`. -/
 private theorem final_apply_eq_of_homotopicRel {Φ : Diffeotopy J ∞ M} {g : C(M × I, M)}
     (h : (⟨Φ.cylinderMap, Φ.contMDiff_cylinderMap.continuous⟩ : C(M × I, M)).HomotopicRel g
       {p | p.2 = 0 ∨ p.2 = 1}) (x : M) :
@@ -202,9 +209,9 @@ private theorem homotopic_circleMotion {Φ : Diffeotopy J ∞ M}
   · simp [circleMotion]
   · simp
 
-/-- **The swept torus of a null-homotopic loop is null-homologous.** If the motion of a loop of
+/-- *The swept torus of a null-homotopic loop is null-homologous.* If the motion of a loop of
 diffeomorphisms is homotopic to the projection relative to both time ends, then the image of the
-class of the torus under the swept torus of any smooth loop `γ` vanishes. -/
+class of the torus under the swept torus of any smooth loop {lean}`γ` vanishes. -/
 private theorem singularHomologyMap_sweptTorus_eq_zero {Φ : Diffeotopy J ∞ M}
     (hΦ : Φ.final = _root_.Diffeomorph.refl J M ∞)
     (h : (⟨Φ.cylinderMap, Φ.contMDiff_cylinderMap.continuous⟩ : C(M × I, M)).HomotopicRel
@@ -227,8 +234,8 @@ private theorem singularHomologyMap_sweptTorus_eq_zero {Φ : Diffeotopy J ∞ M}
       (hp := one_ne_zero),
     map_zero]
 
-/-- On the open unit square, the square swept out by `γ ∘ c` under the collared loop `φ_{c t}` is
-the swept torus read on `ℝ × ℝ`. -/
+/-- On the open unit square, the square swept out by $`\gamma \circ c` under the collared loop
+$`\varphi_{c t}` is the swept torus read on $`\mathbb{R} \times \mathbb{R}`. -/
 private theorem sweep_eventuallyEq_sweptTorus_comp {Φ : Diffeotopy J ∞ M} {γ : ℝ → M} {t s : ℝ}
     (ht : t ∈ Ioo (0 : ℝ) 1) (hs : s ∈ Ioo (0 : ℝ) 1) :
     (Φ.reparam (collaredSmoothTransitionMap le_rfl)).sweep (γ ∘ collaredSmoothTransition)
@@ -245,8 +252,8 @@ private theorem sweep_eventuallyEq_sweptTorus_comp {Φ : Diffeotopy J ∞ M} {γ
 
 variable [IsManifold J ∞ M]
 
-/-- The pullback of a form along the swept torus, read on `ℝ × ℝ`, is its pullback along the swept
-torus composed with the quotient map, whose derivative is the identity. -/
+/-- The pullback of a form along the swept torus, read on $`\mathbb{R} \times \mathbb{R}`, is its
+pullback along the swept torus composed with the quotient map, whose derivative is the identity. -/
 private theorem mpullback_sweptTorus_apply_coe {Φ : Diffeotopy J ∞ M}
     (hΦ : Φ.final = _root_.Diffeomorph.refl J M ∞) {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ) J ∞ γ)
     (h01 : γ 0 = γ 1) (β : SmoothForm J M ℝ 2) (z : ℝ × ℝ) :
@@ -261,9 +268,9 @@ private theorem mpullback_sweptTorus_apply_coe {Φ : Diffeotopy J ∞ M}
     ((hT _).mdifferentiableAt (by simp))]
   exact (AddCircle.mpullback_prodMap_coe_apply _ z _).symm
 
-/-- **The swept square is the swept torus.** For a loop `φ` of diffeomorphisms and a smooth loop
-`γ`, the integral of a two-form over the square swept out by `γ ∘ c` under the collared loop
-`φ_{c t}` is its integral over the swept torus. -/
+/-- *The swept square is the swept torus.* For a loop $`\varphi` of diffeomorphisms and a smooth
+loop {lean}`γ`, the integral of a two-form over the square swept out by $`\gamma \circ c` under the
+collared loop $`\varphi_{c t}` is its integral over the swept torus. -/
 private theorem rectangleIntegral_sweep_eq_integralTopForm {Φ : Diffeotopy J ∞ M}
     (hΦ : Φ.final = _root_.Diffeomorph.refl J M ∞) {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ) J ∞ γ)
     (h01 : γ 0 = γ 1) (β : SmoothForm J M ℝ 2) :
@@ -314,11 +321,12 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace H] {J : ModelWithCorners ℝ E H} {M : Type} [TopologicalSpace M]
   [ChartedSpace H M] [T2Space M] [SigmaCompactSpace M] [IsManifold J ∞ M]
 
-/-- **A null-homotopic loop has zero flux.** Let `φ_t` be a smooth path of diffeomorphisms whose
-motion `(x, t) ↦ φ_t x` is homotopic to the projection `(x, t) ↦ x` through continuous maps fixing
-both time ends `t = 0` and `t = 1`; at `t = 1` this forces `φ₁ = id`, so `φ` is a loop. Then the
-flux of `φ` vanishes for every closed two-form `β`. The homotopy need not consist of
-diffeomorphisms preserving `β`, or of diffeomorphisms at all. -/
+/-- *A null-homotopic loop has zero flux.* Let $`\varphi_t` be a smooth path of diffeomorphisms
+whose motion $`(x, t) \mapsto \varphi_t x` is homotopic to the projection $`(x, t) \mapsto x`
+through continuous maps fixing both time ends $`t = 0` and $`t = 1`; at $`t = 1` this forces
+$`\varphi_1 = id`, so $`\varphi` is a loop. Then the flux of $`\varphi` vanishes for every closed
+two-form {lean}`β`. The homotopy need not consist of diffeomorphisms preserving {lean}`β`, or of
+diffeomorphisms at all. -/
 theorem flux_eq_zero_of_homotopicRel {Φ : Diffeotopy J ∞ M} (β : closedForms J M 2)
     (hβ : Φ.final ∈ SmoothForm.diffeomorphStabilizer β.val)
     (h : (⟨Φ.cylinderMap, Φ.contMDiff_cylinderMap.continuous⟩ : C(M × I, M)).HomotopicRel
@@ -355,13 +363,13 @@ theorem flux_eq_zero_of_homotopicRel {Φ : Diffeotopy J ∞ M} (β : closedForms
       (contMDiff_sweptTorus hΦ hγ h01) β, singularHomologyMap_sweptTorus_eq_zero hΦ h hγ h01,
     map_zero]
 
-/-- **The flux is invariant under continuous homotopy.** Let `φ_t` and `ψ_t` be smooth paths of
-diffeomorphisms from the identity whose final diffeomorphisms preserve the closed two-form `β`. If
-their motions `(x, t) ↦ φ_t x` and `(x, t) ↦ ψ_t x` are homotopic through continuous maps fixing
-both time ends, which forces `φ₁ = ψ₁`, then `φ` and `ψ` have the same flux. The homotopy need not
-consist of diffeomorphisms preserving `β`; in particular it may be any continuous path homotopy,
-fixing both ends, in a group of diffeomorphisms whose topology makes the evaluation map
-continuous. -/
+/-- *The flux is invariant under continuous homotopy.* Let $`\varphi_t` and $`\psi_t` be smooth
+paths of diffeomorphisms from the identity whose final diffeomorphisms preserve the closed two-form
+{lean}`β`. If their motions $`(x, t) \mapsto \varphi_t x` and $`(x, t) \mapsto \psi_t x` are
+homotopic through continuous maps fixing both time ends, which forces $`\varphi_1 = \psi_1`, then
+$`\varphi` and $`\psi` have the same flux. The homotopy need not consist of diffeomorphisms
+preserving {lean}`β`; in particular it may be any continuous path homotopy, fixing both ends, in a
+group of diffeomorphisms whose topology makes the evaluation map continuous. -/
 theorem flux_eq_of_homotopicRel {Φ Ψ : Diffeotopy J ∞ M} (β : closedForms J M 2)
     (hΦ : Φ.final ∈ SmoothForm.diffeomorphStabilizer β.val)
     (hΨ : Ψ.final ∈ SmoothForm.diffeomorphStabilizer β.val)

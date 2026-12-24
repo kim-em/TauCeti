@@ -10,59 +10,65 @@ import TauCeti.MeasureTheory.Group.Integral
 import TauCeti.MeasureTheory.Group.Measure
 import TauCeti.MeasureTheory.Integral.Bochner.PeriodicStrip
 import TauCeti.MeasureTheory.Measure.BubblingSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of Floer trajectories off finitely many bubbling points
 
-A Floer trajectory is a map from the cylinder `ℝ × S¹` to `V`, which we write as a map
-`u : ℝ × ℝ → V` that is `1`-periodic in `t`, solving the Floer equation
-`∂ₛu + J_t(u) (∂ₜu - X_{H_t}(u)) = 0` for the cylindrical perturbation `K = H_t dt` and almost
-complex structures `J_t`, both `1`-periodic in `t`. Its energy is the integral of the Floer energy
-density over the fundamental strip `ℝ × [0, 1)`. Such cylinders are counted by the Floer
-differential, and they break off at the ends of a pair of pants. The compactness theorem
-`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset` applies on
-one compact window `D` of the domain, with an energy threshold `δ` depending on `D`. Applying it on
-larger and larger windows gives thresholds that may tend to `0`, and hence no bound on the number of
-bubbling points over the whole cylinder. This file proves compactness on the whole cylinder with a
-single threshold, for data invariant under the translations of the domain by the integer points
-`(m, n)`. The data of a Floer trajectory are such: they do not depend on `s` and are `1`-periodic
-in `t`.
+A Floer trajectory is a map from the cylinder $`\mathbb{R} \times S^1` to $`V`, which we write as a
+map $`u : \mathbb{R} \times \mathbb{R} \to V` that is $`1`-periodic in $`t`, solving the Floer
+equation $`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0` for the cylindrical perturbation
+$`K = H_t dt` and almost complex structures $`J_t`, both $`1`-periodic in $`t`. Its energy is the
+integral of the Floer energy density over the fundamental strip $`\mathbb{R} \times [0, 1)`. Such
+cylinders are counted by the Floer differential, and they break off at the ends of a pair of pants.
+The compactness theorem
+{name}`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset` applies
+on one compact window $`D` of the domain, with an energy threshold $`\delta` depending on $`D`.
+Applying it on larger and larger windows gives thresholds that may tend to $`0`, and hence no bound
+on the number of bubbling points over the whole cylinder. This file proves compactness on the whole
+cylinder with a single threshold, for data invariant under the translations of the domain by the
+integer points $`(m, n)`. The data of a Floer trajectory are such: they do not depend on $`s` and
+are $`1`-periodic in $`t`.
 
-The translate `z ↦ u(z + (m, n))` of a solution solves the same equation
-(`TauCeti.SymplecticForm.perturbedFDeriv_comp_add_right`), and its energy over the unit disc is at
-most twice the energy over the strip (`TauCeti.setIntegral_ball_le_two_mul_of_periodic`), so the
-threshold of the closed unit disc serves for each of its integer translates, and the open unit
-discs about the integer points cover the plane. These windows are assembled into one statement on
-the cylinder by `TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_of_periodic`: a
-diagonal subsequence converges on each of the countably many discs off finitely many bubbling
-points, the set of points at which Floer energy at least `δ` concentrates is invariant under the
-period `(0, 1)`, so it is determined by its points in the fundamental strip, and there are at most
-`2E / δ` of them, so the theorems state the threshold `δ / 2`. Off their translates the limit is
-the pointwise limit, which is again `1`-periodic in `t`.
+The translate $`z \mapsto u(z + (m, n))` of a solution solves the same equation
+({name}`TauCeti.SymplecticForm.perturbedFDeriv_comp_add_right`), and its energy over the unit disc
+is at most twice the energy over the strip
+({name}`TauCeti.setIntegral_ball_le_two_mul_of_periodic`), so the threshold of the closed unit disc
+serves for each of its integer translates, and the open unit discs about the integer points cover
+the plane. These windows are assembled into one statement on the cylinder by
+{name}`TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_of_periodic`: a diagonal
+subsequence converges on each of the countably many discs off finitely many bubbling points, the set
+of points at which Floer energy at least $`\delta` concentrates is invariant under the period
+$`(0, 1)`, so it is determined by its points in the fundamental strip, and there are at most
+$`2E / \delta` of them, so the theorems state the threshold $`\delta / 2`. Off their translates the
+limit is the pointwise limit, which is again $`1`-periodic in $`t`.
 
-`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Closed` proves the same for a closed
-manifold target.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Closed` proves the same
+for a closed manifold target.
 
-The two results, in the namespace `TauCeti.SymplecticForm`, are:
+The two results, in the namespace {name}`TauCeti.SymplecticForm`, are:
 
-* `exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_of_periodic`: compactness off
-  finitely many bubbling points on the cylinder, for data invariant under integer translations.
-* `exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_translates_cylindrical`: the case
-  of Floer trajectories, `K = H_t dt` with `J_t` depending on `t` only.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_of_periodic)}`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_of_periodic`:
+  compactness off finitely many bubbling points on the cylinder, for data invariant under integer
+  translations.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_translates_cylindrical)}`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_translates_cylindrical`:
+  the case of Floer trajectories, $`K = H_t dt` with $`J_t` depending on $`t` only.
 
 For a single compact window of height at most one, the compactness of Floer cylinders, with a
 threshold depending on the window, is
-`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cylindrical`.
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness")}`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cylindrical`.
 
-The convergence is locally uniform. Energy may escape along the cylinder as `s → ±∞`, which is
-how broken trajectories arise; that, the bubbles at the points of the bubbling set, and the
+The convergence is locally uniform. Energy may escape along the cylinder as $`s \to \pm\infty`,
+which is how broken trajectories arise; that, the bubbles at the points of the bubbling set, and the
 regularity of the limit are not treated here.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points).
 -/
 
@@ -75,13 +81,14 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {Ks Kt : ℝ × ℝ → V → ℝ} {J : ℝ × ℝ → V → AlmostComplexStructure V}
 
-/-- The windows of `exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_of_periodic`:
-for data invariant under integer translations, the threshold `δ` of the closed unit disc serves for
-the open unit disc about every integer point `c = (m, n)`. Solutions with energy at most `E` over
-each of these discs have a subsequence and a finite set `Z` in the unit disc `ball 0 1` such that,
-off the translate `Z + c` of `Z`, the differentials are uniformly bounded on compact subsets of the
-disc about `c` and the solutions converge locally uniformly there, and energy at least `δ`
-concentrates at the points of `Z + c`. -/
+/-- The windows of
+{forward}`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_of_periodic`: for data
+invariant under integer translations, the threshold $`\delta` of the closed unit disc serves for the
+open unit disc about every integer point $`c = (m, n)`. Solutions with energy at most $`E` over each
+of these discs have a subsequence and a finite set $`Z` in the unit disc {lean}`ball 0 1` such that,
+off the translate $`Z + c` of $`Z`, the differentials are uniformly bounded on compact subsets of
+the disc about $`c` and the solutions converge locally uniformly there, and energy at least
+$`\delta` concentrates at the points of $`Z + c`. -/
 private lemma exists_pos_forall_subseq_ball_add_int (ω : SymplecticForm V) {K : Set V}
     (hKs : ContDiff ℝ 3 (uncurry Ks)) (hKt : ContDiff ℝ 3 (uncurry Kt))
     (hJ : ContDiff ℝ 2 (fun p : (ℝ × ℝ) × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap))
@@ -150,18 +157,21 @@ private lemma exists_pos_forall_subseq_ball_add_int (ω : SymplecticForm V) {K :
     simpa [fderiv_comp_add_right] using hM k (y - c) (mem_image_of_mem _ hy)
   · simp
 
-/-- **Floer cylinders with doubly periodic data converge off finitely many bubbling points.** Let
-`K = K_s ds + K_t dt` be `C³` and `J(z, x)` be `C²` on `(ℝ × ℝ) × V`, invariant under the
-translations of the domain by the integer points `(m, n)`, with `J(z, x)` tamed by `ω` for `x` in a
-compact set `K`. There is a threshold `δ > 0` with the following property. Let `uₖ : ℝ × ℝ → V` be
-`C³` solutions of the Floer equation `(du - X_K)^{0,1} = 0` for `J(z, u)`, `1`-periodic in `t` (that
-is, maps on the cylinder `ℝ × S¹`), with image in `K` and Floer energy
-`∫_{ℝ × [0, 1)} ω(∂ₛuₖ - X_{K_s}, ∂ₜuₖ - X_{K_t}) ≤ E`. Then there are a subsequence `φ`, a finite
-set `Z` in the strip `ℝ × [0, 1)` with `#Z * δ ≤ E`, and a continuous `v`, `1`-periodic in `t` and
-with values in `K`, off the translates `Z + (0, n)` of `Z`, such that along `φ` every disc about a
-point of `Z` eventually carries Floer energy at least `δ`, the differentials are uniformly bounded
-on every compact set disjoint from the translates of `Z`, and `u_{φ n} → v` locally uniformly off
-the translates of `Z`. -/
+/-- *Floer cylinders with doubly periodic data converge off finitely many bubbling points.* Let
+$`K = K_s ds + K_t dt` be $`C^3` and $`J(z, x)` be $`C^2` on
+$`(\mathbb{R} \times \mathbb{R}) \times V`, invariant under the translations of the domain by the
+integer points $`(m, n)`, with $`J(z, x)` tamed by {lean}`ω` for $`x` in a compact set {lean}`K`.
+There is a threshold $`\delta > 0` with the following property. Let
+$`u_k : \mathbb{R} \times \mathbb{R} \to V` be $`C^3` solutions of the Floer equation
+$`(du - X_K)^{0,1} = 0` for $`J(z, u)`, $`1`-periodic in $`t` (that is, maps on the cylinder
+$`\mathbb{R} \times S^1`), with image in {lean}`K` and Floer energy
+$`\int_{\mathbb{R} \times [0, 1)} \omega(\partial_s u_k - X_{K_s}, \partial_t u_k - X_{K_t}) \le E`.
+Then there are a subsequence $`\varphi`, a finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)`
+with $`\#Z \cdot \delta \le E`, and a continuous $`v`, $`1`-periodic in $`t` and with values in
+{lean}`K`, off the translates $`Z + (0, n)` of $`Z`, such that along $`\varphi` every disc about a
+point of $`Z` eventually carries Floer energy at least $`\delta`, the differentials are uniformly
+bounded on every compact set disjoint from the translates of $`Z`, and $`u_{\varphi n} \to v`
+locally uniformly off the translates of $`Z`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_of_periodic
     (ω : SymplecticForm V) {K : Set V}
     (hKs : ContDiff ℝ 3 (uncurry Ks)) (hKt : ContDiff ℝ 3 (uncurry Kt))
@@ -218,17 +228,19 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_of_periodi
     fun y hy ↦ hK.isClosed.mem_of_tendsto (hlim.tendsto_at hy)
       (Eventually.of_forall fun n ↦ huK _ y), hvper, hlim⟩
 
-/-- **Floer trajectories converge off finitely many bubbling points.** Let `H` be a `C³`
-Hamiltonian, `1`-periodic in time, and `J_t(x)` a `C²` family of almost complex structures,
-`1`-periodic in `t` and tamed by `ω` on a compact set `K`. There is a threshold `δ > 0` with the
-following property. Let `uₖ : ℝ × ℝ → V` be `C³` solutions of the Floer equation
-`∂ₛu + J_t(u) (∂ₜu - X_{H_t}(u)) = 0`, `1`-periodic in `t` (that is, Floer cylinders
-`ℝ × S¹ → V`), with image in `K` and Floer energy over the strip `ℝ × [0, 1)` at most `E`. Then
-there are a subsequence `φ`, a finite set `Z` in the strip `ℝ × [0, 1)` with `#Z * δ ≤ E`, and a
-continuous `v`, `1`-periodic in `t` and with values in `K`, off the translates `Z + (0, n)` of `Z`,
-such that along `φ` every disc about a point of `Z` eventually carries Floer energy at least `δ`,
-the differentials are uniformly bounded on every compact set disjoint from the translates of `Z`,
-and `u_{φ n} → v` locally uniformly off the translates of `Z`. -/
+/-- *Floer trajectories converge off finitely many bubbling points.* Let {lean}`H` be a $`C^3`
+Hamiltonian, $`1`-periodic in time, and $`J_t(x)` a $`C^2` family of almost complex structures,
+$`1`-periodic in $`t` and tamed by {lean}`ω` on a compact set {lean}`K`. There is a threshold
+$`\delta > 0` with the following property. Let $`u_k : \mathbb{R} \times \mathbb{R} \to V` be $`C^3`
+solutions of the Floer equation $`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0`,
+$`1`-periodic in $`t` (that is, Floer cylinders $`\mathbb{R} \times S^1 \to V`), with image in
+{lean}`K` and Floer energy over the strip $`\mathbb{R} \times [0, 1)` at most $`E`. Then there are a
+subsequence $`\varphi`, a finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with
+$`\#Z \cdot \delta \le E`, and a continuous $`v`, $`1`-periodic in $`t` and with values in
+{lean}`K`, off the translates $`Z + (0, n)` of $`Z`, such that along $`\varphi` every disc about a
+point of $`Z` eventually carries Floer energy at least $`\delta`, the differentials are uniformly
+bounded on every compact set disjoint from the translates of $`Z`, and $`u_{\varphi n} \to v`
+locally uniformly off the translates of $`Z`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_translates_cylindrical
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} {J : ℝ → V → AlmostComplexStructure V} {K : Set V}
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1)

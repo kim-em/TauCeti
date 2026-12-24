@@ -9,58 +9,69 @@ public import TauCeti.Analysis.Calculus.Morse.MorseSmale.Fredholm
 public import TauCeti.Geometry.Symplectic.Floer.TimeIndependent.Index
 import TauCeti.Geometry.Symplectic.Complex.InnerProductSpace
 import TauCeti.Geometry.Symplectic.Hamiltonian.Hessian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of time-independent Floer cylinders and the Morse–Smale condition
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space whose inner product is the metric
-`ω(·, J ·)` of a compatible complex structure `J`, and let `H` be a `C²` autonomous Hamiltonian.
-A map `(s, t) ↦ γ(s)` that does not depend on `t` solves the Floer equation
-`∂s u + J (∂t u - X_H(u)) = 0` exactly when `γ' = J X_H(γ) = ∇H(γ)`
-(`TauCeti.Geometry.Symplectic.Floer.TimeIndependent.Basic`), that is, when `γ` is a negative
-gradient line of `-H`; a Floer cylinder whose derivative is small relative to the Hamiltonian is of
-this form (`TauCeti.Geometry.Symplectic.Floer.TimeIndependent.SmallHamiltonian`). This file
-compares the linearized Floer operator `D : W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)`
-(`TauCeti.SymplecticForm.floerSobolevOperator 2`) along such a cylinder with the transversality of
-the gradient line in the Morse theory of `-H`, when `‖dX_H‖ ≤ a < 2π` along `γ`.
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space whose inner product is the metric
+$`\omega(\cdot, J \cdot)` of a compatible complex structure $`J`, and let $`H` be a $`C^2`
+autonomous Hamiltonian. A map $`(s, t) \mapsto \gamma(s)` that does not depend on $`t` solves the
+Floer equation $`\partial s u + J (\partial t u - X_H(u)) = 0` exactly when
+$`\gamma' = J X_H(\gamma) = \nabla H(\gamma)`
+({module}`TauCeti.Geometry.Symplectic.Floer.TimeIndependent.Basic`), that is, when $`\gamma` is a
+negative gradient line of $`-H`; a Floer cylinder whose derivative is small relative to the
+Hamiltonian is of this form
+({module}`TauCeti.Geometry.Symplectic.Floer.TimeIndependent.SmallHamiltonian`). This file compares
+the linearized Floer operator
+$`D : W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)`
+({name}`TauCeti.SymplecticForm.floerSobolevOperator` with exponent $`2`) along such a cylinder with
+the transversality of the gradient line in the Morse theory of $`-H`, when $`\|dX_H\| \le a < 2\pi`
+along $`\gamma`.
 
-On the zero Fourier mode `D` is the Morse operator `ζ ↦ ζ' - J dX_H(γ) ζ`
-(`TauCeti.Geometry.Symplectic.Floer.TimeIndependent.Sobolev`), and `J dX_H` is the Hessian of `H`
-(`TauCeti.SymplecticForm.apply_fderiv_hamiltonianVectorField_eq_hessianOperator`), so this is the
-operator `ζ ↦ ζ' + Hess (-H)(γ) ζ` of the Morse theory of `-H`
-(`TauCeti.SymplecticForm.neg_comp_fderiv_hamiltonianVectorField_eq_hessianOperator_neg`). Let
-`γ(s)` be the negative gradient flow line of `-H` through a point `y` of the unstable set of a
-nondegenerate critical point `p` and of the stable set of a nondegenerate critical point `q`.
+On the zero Fourier mode $`D` is the Morse operator $`\zeta \mapsto \zeta' - J\, dX_H(\gamma) \zeta`
+({module}`TauCeti.Geometry.Symplectic.Floer.TimeIndependent.Sobolev`), and $`J\, dX_H` is the
+Hessian of $`H`
+({name}`TauCeti.SymplecticForm.apply_fderiv_hamiltonianVectorField_eq_hessianOperator`), so this is
+the operator $`\zeta \mapsto \zeta' + \operatorname{Hess}(-H)(\gamma) \zeta` of the Morse theory of
+$`-H`
+({name}`TauCeti.SymplecticForm.neg_comp_fderiv_hamiltonianVectorField_eq_hessianOperator_neg`). Let
+$`\gamma(s)` be the negative gradient flow line of $`-H` through a point $`y` of the unstable set of
+a nondegenerate critical point $`p` and of the stable set of a nondegenerate critical point $`q`.
 
-* **The kernel.** The kernel of `D` along `(s, t) ↦ γ(s)` has the dimension of the intersection of
-  the tangent spaces at `y` of the unstable set of `p` and the stable set of `q`
-  (`TauCeti.SymplecticForm.finrank_ker_floerSobolevOperator_negativeGradientFlow`), for every
-  compatible `J`.
-* **Regularity along one cylinder.** In a unitary trivialization, where `V = F` is a complex inner
-  product space with `ω = Im ⟪·, ·⟫` and `J = i`, the operator `D` is onto exactly when the unstable
-  set of `p` and the stable set of `q` are transverse at `y`
-  (`TauCeti.SymplecticForm.surjective_floerSobolevOperator_negativeGradientFlow_iff`).
-* **The Morse–Smale condition.** In a unitary trivialization, if `‖dX_H‖ ≤ a < 2π` everywhere, the
-  negative gradient flow of `-H` is Morse–Smale exactly when every time-independent Floer cylinder
-  of `H` between nondegenerate critical points is regular
-  (`TauCeti.SymplecticForm.isMorseSmale_neg_iff_forall_surjective_floerSobolevOperator`).
+* *The kernel.* The kernel of $`D` along $`(s, t) \mapsto \gamma(s)` has the dimension of the
+  intersection of the tangent spaces at $`y` of the unstable set of $`p` and the stable set of $`q`
+  ({forward}`TauCeti.SymplecticForm.finrank_ker_floerSobolevOperator_negativeGradientFlow`), for
+  every compatible $`J`.
+* *Regularity along one cylinder.* In a unitary trivialization, where $`V = F` is a complex inner
+  product space with $`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle` and $`J = i`, the
+  operator $`D` is onto exactly when the unstable set of $`p` and the stable set of $`q` are
+  transverse at $`y`
+  ({forward}`TauCeti.SymplecticForm.surjective_floerSobolevOperator_negativeGradientFlow_iff`).
+* *The Morse–Smale condition.* In a unitary trivialization, if $`\|dX_H\| \le a < 2\pi` everywhere,
+  the negative gradient flow of $`-H` is Morse–Smale exactly when every time-independent Floer
+  cylinder of $`H` between nondegenerate critical points is regular
+  ({forward}`TauCeti.SymplecticForm.isMorseSmale_neg_iff_forall_surjective_floerSobolevOperator`).
 
 These are the Morse statements
-`TauCeti.finrank_ker_trajectoryOperator_hessianOperator_negativeGradientFlow`,
-`TauCeti.surjective_trajectoryOperator_hessianOperator_negativeGradientFlow_iff` and
-`TauCeti.isMorseSmale_iff_forall_surjective_trajectoryOperator`, transported through the
-comparison of `D` with the Morse operator
-(`TauCeti.SymplecticForm.finrank_ker_floerSobolevOperator_eq_finrank_ker_trajectoryOperator` and
-`TauCeti.SymplecticForm.surjective_floerSobolevOperator_iff_surjective_trajectoryOperator`). The
-gradient lines of `H` are the negative gradient lines of `-H`, so the unstable set of `-H` at `p`
-is the stable set of `H` at `p`, and `H` increases along `γ` from `p` to `q`.
+{name}`TauCeti.finrank_ker_trajectoryOperator_hessianOperator_negativeGradientFlow`,
+{name}`TauCeti.surjective_trajectoryOperator_hessianOperator_negativeGradientFlow_iff` and
+{name}`TauCeti.isMorseSmale_iff_forall_surjective_trajectoryOperator`, transported through the
+comparison of $`D` with the Morse operator
+({name}`TauCeti.SymplecticForm.finrank_ker_floerSobolevOperator_eq_finrank_ker_trajectoryOperator`
+and
+{name}`TauCeti.SymplecticForm.surjective_floerSobolevOperator_iff_surjective_trajectoryOperator`).
+The gradient lines of $`H` are the negative gradient lines of $`-H`, so the unstable set of $`-H` at
+$`p` is the stable set of $`H` at $`p`, and $`H` increases along $`\gamma` from $`p` to $`q`.
 
 ## References
 
 * D. Salamon and E. Zehnder, *Morse theory for periodic solutions of Hamiltonian systems and the
   Maslov index*, Comm. Pure Appl. Math. 45 (1992), 1303–1360, on the regularity of the Floer
   cylinders of a small Morse Hamiltonian and the Morse–Smale condition.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic Geometry and Topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic Geometry and Topology_, IAS/Park City
   Math. Ser. 7, 1999, Lecture 2.
 -/
 
@@ -76,14 +87,15 @@ section Compatible
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {ω : SymplecticForm E} {J : AlmostComplexStructure E}
 
-/-- **The dimension of the kernel along a time-independent Floer cylinder.** Let the inner
-product of `E` be the metric `ω(·, J ·)`, and `H` a `C²` autonomous Hamiltonian such that
-`∇(-H)` is globally Lipschitz. Let `y` lie in the unstable set of a nondegenerate critical point
-`p` and in the stable set of a nondegenerate critical point `q` for the negative gradient flow `φ`
-of `-H`, and suppose that `‖dX_H‖ ≤ a < 2π` along `γ(s) = φ(s, y)`.
-Then the kernel of the Sobolev realization of the linearized Floer operator along the Floer
-cylinder `(s, t) ↦ γ(s)`, for the data `(J, 0, H)`, has the dimension of the intersection of the
-tangent spaces at `y` of the unstable set of `p` and of the stable set of `q`. -/
+/-- *The dimension of the kernel along a time-independent Floer cylinder.* Let the inner product of
+{lean}`E` be the metric $`\omega(\cdot, J \cdot)`, and {lean}`H` a $`C^2` autonomous Hamiltonian
+such that $`\nabla(-H)` is globally Lipschitz. Let {lean}`y` lie in the unstable set of a
+nondegenerate critical point {lean}`p` and in the stable set of a nondegenerate critical point
+{lean}`q` for the negative gradient flow $`\varphi` of $`-H`, and suppose that
+$`\|dX_H\| \le a < 2\pi` along $`\gamma(s) = \varphi(s, y)`. Then the kernel of the Sobolev
+realization of the linearized Floer operator along the Floer cylinder $`(s, t) \mapsto \gamma(s)`,
+for the data $`(J, 0, H)`, has the dimension of the intersection of the tangent spaces at {lean}`y`
+of the unstable set of {lean}`p` and of the stable set of {lean}`q`. -/
 theorem finrank_ker_floerSobolevOperator_negativeGradientFlow
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) {H : E → ℝ} (hH : ContDiff ℝ 2 H) {K : ℝ≥0}
     (hf : LipschitzWith K (∇ (-H))) {p q y : E} (hp : IsNondegenerateCriticalPoint H p)
@@ -119,8 +131,9 @@ attribute [local instance] InnerProductSpace.complexToReal
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
   {ω : SymplecticForm F} {H : F → ℝ}
 
-/-- Along a curve on which `‖dX_H‖ ≤ a < 2π`, the linearized Floer operator of the
-time-independent cylinder is onto exactly when the Morse operator `ζ ↦ ζ' + Hess (-H)(γ) ζ` is. -/
+/-- Along a curve on which $`\|dX_H\| \le a < 2\pi`, the linearized Floer operator of the
+time-independent cylinder is onto exactly when the Morse operator
+$`\zeta \mapsto \zeta' + \operatorname{Hess}(-H)(\gamma) \zeta` is. -/
 private theorem surjective_floerSobolevOperator_iff_surjective_trajectoryOperator_hessianOperator
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) (hH : ContDiff ℝ 2 H) {γ : ℝ → F} (hγ : Continuous γ)
     {a : ℝ} (ha : a < 2 * π) (haγ : ∀ s, ‖fderiv ℝ (ω.hamiltonianVectorField H) (γ s)‖ ≤ a)
@@ -137,15 +150,17 @@ private theorem surjective_floerSobolevOperator_iff_surjective_trajectoryOperato
       (neg_comp_fderiv_hamiltonianVectorField_eq_hessianOperator_neg
         (ω.apply_ofComplexModule_eq_inner hω) H (γ s)).symm))
 
-/-- **A time-independent Floer cylinder is regular exactly when its gradient line is transverse.**
-Let `F` be a finite-dimensional complex inner product space whose symplectic form `ω` is
-`Im ⟪·, ·⟫`, and `H` a `C²` autonomous Hamiltonian such that `∇(-H)` is globally Lipschitz. Let
-`y` lie in the unstable set of a nondegenerate critical point `p` and in the stable set of a
-nondegenerate critical point `q` for the negative gradient flow `φ` of `-H`, and suppose that
-`‖dX_H‖ ≤ a < 2π` along `γ(s) = φ(s, y)`. Then the Sobolev realization of the linearized Floer
-operator along the Floer cylinder `(s, t) ↦ γ(s)` maps `W^{1,2}(ℝ × S¹, F)` onto
-`L²(ℝ × S¹, F)` exactly when the unstable set of `p` and the stable set of `q` are transverse at
-`y`: their tangent spaces at `y` span `F`. -/
+/-- *A time-independent Floer cylinder is regular exactly when its gradient line is transverse.* Let
+{lean}`F` be a finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, and {lean}`H` a $`C^2` autonomous Hamiltonian
+such that $`\nabla(-H)` is globally Lipschitz. Let {lean}`y` lie in the unstable set of a
+nondegenerate critical point {lean}`p` and in the stable set of a nondegenerate critical point
+{lean}`q` for the negative gradient flow $`\varphi` of $`-H`, and suppose that
+$`\|dX_H\| \le a < 2\pi` along $`\gamma(s) = \varphi(s, y)`. Then the Sobolev realization of the
+linearized Floer operator along the Floer cylinder $`(s, t) \mapsto \gamma(s)` maps
+$`W^{1,2}(\mathbb{R} \times S^1, F)` onto $`L^2(\mathbb{R} \times S^1, F)` exactly when the unstable
+set of {lean}`p` and the stable set of {lean}`q` are transverse at {lean}`y`: their tangent spaces
+at {lean}`y` span {lean}`F`. -/
 theorem surjective_floerSobolevOperator_negativeGradientFlow_iff
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) (hH : ContDiff ℝ 2 H) {K : ℝ≥0}
     (hf : LipschitzWith K (∇ (-H))) {p q y : F} (hp : IsNondegenerateCriticalPoint H p)
@@ -169,13 +184,15 @@ theorem surjective_floerSobolevOperator_negativeGradientFlow_iff
   exact surjective_trajectoryOperator_hessianOperator_negativeGradientFlow_iff hp.neg hq.neg hH'
     hf hyu hys hmem.coeFn_toLp
 
-/-- **Morse–Smale means every time-independent Floer cylinder is regular.** Let `F` be a
-finite-dimensional complex inner product space whose symplectic form `ω` is `Im ⟪·, ·⟫`, and `H` a
-`C²` autonomous Hamiltonian with `‖dX_H‖ ≤ a < 2π` everywhere and with `∇(-H)` globally Lipschitz.
-Then the negative gradient flow of `-H` is Morse–Smale exactly when, for every gradient line
-`γ' = ∇H(γ)` from a nondegenerate critical point `p` to a nondegenerate critical point `q`, the
-Sobolev realization of the linearized Floer operator along the Floer cylinder `(s, t) ↦ γ(s)` maps
-`W^{1,2}(ℝ × S¹, F)` onto `L²(ℝ × S¹, F)`. -/
+/-- *Morse–Smale means every time-independent Floer cylinder is regular.* Let {lean}`F` be a
+finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, and {lean}`H` a $`C^2` autonomous Hamiltonian
+with $`\|dX_H\| \le a < 2\pi` everywhere and with $`\nabla(-H)` globally Lipschitz. Then the
+negative gradient flow of $`-H` is Morse–Smale exactly when, for every gradient line
+$`\gamma' = \nabla H(\gamma)` from a nondegenerate critical point $`p` to a nondegenerate critical
+point $`q`, the Sobolev realization of the linearized Floer operator along the Floer cylinder
+$`(s, t) \mapsto \gamma(s)` maps $`W^{1,2}(\mathbb{R} \times S^1, F)` onto
+$`L^2(\mathbb{R} \times S^1, F)`. -/
 theorem isMorseSmale_neg_iff_forall_surjective_floerSobolevOperator
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) (hH : ContDiff ℝ 2 H) {K : ℝ≥0}
     (hf : LipschitzWith K (∇ (-H))) {a : ℝ} (ha : a < 2 * π)

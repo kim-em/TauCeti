@@ -9,62 +9,66 @@ public import TauCeti.Geometry.Symplectic.Flux.CompactSupport
 public import TauCeti.Geometry.Symplectic.Flux.OrderedFlow
 
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered flows of compactly supported symplectic vector fields
 
-Let `σ` be a closed two-form on a boundaryless finite-dimensional manifold `M`, compact or not, and
-let `Y₀, …, Y_(k-1)` be complete smooth symplectic vector fields vanishing outside a compact set
-`L`. For smooth time functions `A i` with `A i 0 = 0`, the ordered symplectic flow
+Let $`\sigma` be a closed two-form on a boundaryless finite-dimensional manifold $`M`, compact or
+not, and let $`Y_0, \ldots, Y_{k-1}` be complete smooth symplectic vector fields vanishing outside a
+compact set $`L`. For smooth time functions $`A_i` with $`A_i(0) = 0`, the ordered symplectic flow
 
-`ψ_t = ψ^(Y 0)_(A 0 t) ∘ ⋯ ∘ ψ^(Y (k-1))_(A (k-1) t)`
+$`\psi_t = \psi^{Y 0}_{A 0 t} \circ \cdots \circ \psi^{Y (k-1)}_{A (k-1) t}`
 
-(`TauCeti.orderedGlobalFlowDiffeotopy`) is the identity outside `L`
-(`TauCeti.orderedGlobalFlowDiffeotopy_apply_of_forall_eq_zero`). This file computes it modulo
+({name}`TauCeti.orderedGlobalFlowDiffeotopy`) is the identity outside $`L`
+({name}`TauCeti.orderedGlobalFlowDiffeotopy_apply_of_forall_eq_zero`). This file computes it modulo
 Hamiltonian vector fields of compactly supported functions, in compactly supported cohomology
-`H¹_c(M)`, as `TauCeti.Geometry.Symplectic.Flux.OrderedFlow` does in `H¹_dR(M)`. These are the
-corrections by which a compactly supported symplectic isotopy is made a compactly supported
-Hamiltonian isotopy.
+$`H^1_c(M)`, as {module}`TauCeti.Geometry.Symplectic.Flux.OrderedFlow` does in
+$`H^1_{\mathrm{dR}}(M)`. These are the corrections by which a compactly supported symplectic isotopy
+is made a compactly supported Hamiltonian isotopy.
 
-* **Pushforward.** A diffeotopy equal to the identity outside a compact set acts trivially on
-  `H¹_c(M)` (`TauCeti.Diffeotopy.mpullback_final_sub_mem_exactCompactlySupportedForms`). So if its
-  final diffeomorphism `φ₁` preserves `σ`, and `ι_Y σ` is compactly supported and closed, then
-  `(φ₁)_* Y` differs from `Y` by the Hamiltonian vector field of a compactly supported function
-  (`TauCeti.Diffeotopy.exists_hasCompactSupport_eval₂_mfderiv_final_eq_add`).
-* **Velocity.** At every time `t` the velocity field `X_t` of `ψ` differs from `∑ i, A i'(t) Y i`
-  by the Hamiltonian vector field of a compactly supported function, so
-  `[ι_(X_t) σ] = ∑ i, A i'(t) [ι_(Y i) σ]` in `H¹_c(M)` (`TauCeti.Diffeotopy.`
-  `exists_hasCompactSupport_isHamiltonianVectorField_velocity_orderedGlobalFlowDiffeotopy_sub`).
-  Consequently, if the velocity field of a diffeotopy `φ_t` differs from `∑ i, A i'(t) Y i` by a
-  compactly supported Hamiltonian vector field, so does the velocity field of the corrected
-  diffeotopy `ψ_t⁻¹ ∘ φ_t` from zero
-  (`TauCeti.Diffeotopy.exists_hasCompactSupport_isHamiltonianVectorField_velocity_trans_symm`).
-* **Flux.** The compactly supported flux of `ψ` is `∑ i, A i 1 [ι_(Y i) σ]`
-  (`TauCeti.Diffeotopy.compactFlux_orderedGlobalFlowDiffeotopy`).
+* *Pushforward.* A diffeotopy equal to the identity outside a compact set acts trivially on
+  $`H^1_c(M)` ({name}`TauCeti.Diffeotopy.mpullback_final_sub_mem_exactCompactlySupportedForms`). So
+  if its final diffeomorphism $`\varphi_1` preserves $`\sigma`, and $`\iota_Y \sigma` is compactly
+  supported and closed, then $`(\varphi_1)_* Y` differs from $`Y` by the Hamiltonian vector field of
+  a compactly supported function
+  ({forward}`TauCeti.Diffeotopy.exists_hasCompactSupport_eval₂_mfderiv_final_eq_add`).
+* *Velocity.* At every time $`t` the velocity field $`X_t` of $`\psi` differs from
+  $`\sum_i A_i'(t) Y_i` by the Hamiltonian vector field of a compactly supported function, so
+  $`[\iota_{X_t} \sigma] = \sum_i A_i'(t) [\iota_{Y_i} \sigma]` in $`H^1_c(M)`
+  ({forward (full := TauCeti.Diffeotopy.exists_hasCompactSupport_isHamiltonianVectorField_velocity_orderedGlobalFlowDiffeotopy_sub)}`exists_hasCompactSupport_isHamiltonianVectorField_velocity_orderedGlobalFlowDiffeotopy_sub`).
+  Consequently, if the velocity field of a diffeotopy $`\varphi_t` differs from
+  $`\sum_i A_i'(t) Y_i` by a compactly supported Hamiltonian vector field, so does the velocity
+  field of the corrected diffeotopy $`\psi_t^{-1} \circ \varphi_t` from zero
+  ({forward}`TauCeti.Diffeotopy.exists_hasCompactSupport_isHamiltonianVectorField_velocity_trans_symm`).
+* *Flux.* The compactly supported flux of $`\psi` is $`\sum_i A_i(1) [\iota_{Y_i} \sigma]`
+  ({forward}`TauCeti.Diffeotopy.compactFlux_orderedGlobalFlowDiffeotopy`).
 
 The compact support is the point: on a noncompact manifold a Hamiltonian vector field vanishing
 outside a compact set need not have a compactly supported Hamiltonian, and the obstruction is a
-class in `H¹_c(M)`. On the cylinder `ℝ × S¹`, the field `f(r) ∂_θ` with `∫ f ≠ 0` is the
-Hamiltonian vector field of a primitive of `f`, which is constant near both ends of the cylinder,
-with different constants.
+class in $`H^1_c(M)`. On the cylinder $`\mathbb{R} \times S^1`, the field $`f(r)\, \partial_\theta`
+with $`\int f \ne 0` is the Hamiltonian vector field of a primitive of $`f`, which is constant near
+both ends of the cylinder, with different constants.
 
 ## Main results
 
-* `TauCeti.Diffeotopy.exists_hasCompactSupport_eval₂_mfderiv_final_eq_add`: `(φ₁)_* Y - Y` is the
-  Hamiltonian vector field of a compactly supported function.
-* `exists_hasCompactSupport_isHamiltonianVectorField_velocity_orderedGlobalFlowDiffeotopy_sub`,
-  in the namespace `TauCeti.Diffeotopy`: the instantaneous classes in `H¹_c(M)` of an ordered
-  flow of compactly supported symplectic vector fields.
-* `TauCeti.Diffeotopy.exists_hasCompactSupport_isHamiltonianVectorField_velocity_trans_symm`: the
-  corrected isotopy `ψ_t⁻¹ ∘ φ_t` has compactly supported Hamiltonians.
-* `TauCeti.Diffeotopy.compactFlux_orderedGlobalFlowDiffeotopy`: the compactly supported flux of an
-  ordered symplectic flow.
+* {forward}`TauCeti.Diffeotopy.exists_hasCompactSupport_eval₂_mfderiv_final_eq_add`:
+  $`(\varphi_1)_* Y - Y` is the Hamiltonian vector field of a compactly supported function.
+* {forward (full := TauCeti.Diffeotopy.exists_hasCompactSupport_isHamiltonianVectorField_velocity_orderedGlobalFlowDiffeotopy_sub)}`exists_hasCompactSupport_isHamiltonianVectorField_velocity_orderedGlobalFlowDiffeotopy_sub`,
+  in the namespace {name}`TauCeti.Diffeotopy`: the instantaneous classes in $`H^1_c(M)` of an
+  ordered flow of compactly supported symplectic vector fields.
+* {forward}`TauCeti.Diffeotopy.exists_hasCompactSupport_isHamiltonianVectorField_velocity_trans_symm`:
+  the corrected isotopy $`\psi_t^{-1} \circ \varphi_t` has compactly supported Hamiltonians.
+* {forward}`TauCeti.Diffeotopy.compactFlux_orderedGlobalFlowDiffeotopy`: the compactly supported
+  flux of an ordered symplectic flow.
 
 ## References
 
-* Augustin Banyaga, *The Structure of Classical Diffeomorphism Groups*, Kluwer, 1997,
+* Augustin Banyaga, _The Structure of Classical Diffeomorphism Groups_, Kluwer, 1997,
   Chapter 4.
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 10.2.
 -/
 
@@ -88,12 +92,13 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 variable {σ : SmoothTwoForm I M}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- **Pushforward by a symplectomorphism isotopic to the identity with compact support.** If the
-final diffeomorphism `φ₁` of a diffeotopy equal to the identity outside a compact set preserves `σ`,
-and `Y` is a smooth vector field whose contraction `ι_Y σ` is compactly supported and closed, then
-the pushforward `(φ₁)_* Y` differs from `Y` by the Hamiltonian vector field of a smooth compactly
-supported function `f`: `σ(dφ₁ (Y z), v) = σ(Y (φ₁ z), v) + df(v)` for every tangent vector `v` at
-`φ₁ z`. -/
+/-- *Pushforward by a symplectomorphism isotopic to the identity with compact support.* If the final
+diffeomorphism $`\varphi_1` of a diffeotopy equal to the identity outside a compact set preserves
+{lean}`σ`, and {lean}`Y` is a smooth vector field whose contraction $`\iota_Y \sigma` is compactly
+supported and closed, then the pushforward $`(\varphi_1)_* Y` differs from {lean}`Y` by the
+Hamiltonian vector field of a smooth compactly supported function $`f`:
+$`\sigma(d\varphi_1(Y(z)), v) = \sigma(Y(\varphi_1(z)), v) + df(v)` for every tangent vector $`v` at
+$`\varphi_1 z`. -/
 theorem exists_hasCompactSupport_eval₂_mfderiv_final_eq_add {Φ : Diffeotopy I ∞ M} {K : Set M}
     (hK : IsCompact K) (hΦK : ∀ t, EqOn (fun x ↦ Φ (t, x)) id Kᶜ)
     (hΦ : Φ.final ∈ diffeomorphStabilizer σ) {Y : Cₛ^∞⟮I; E, TangentSpace I (M := M)⟯}
@@ -114,12 +119,13 @@ theorem exists_hasCompactSupport_eval₂_mfderiv_final_eq_add {Φ : Diffeotopy I
 
 variable {k : ℕ}
 
-/-- **The velocity field of an ordered flow of compactly supported symplectic vector fields.**
-For a closed two-form `σ`, complete smooth symplectic vector fields `Y i` vanishing outside a
-compact set and smooth time functions `A i` with `A i 0 = 0`, the velocity field `X_t` of the
-ordered flow `ψ_t = ψ^(Y 0)_(A 0 t) ∘ ⋯ ∘ ψ^(Y (k-1))_(A (k-1) t)` differs at each time `t` from
-`∑ i, A i'(t) Y i` by the Hamiltonian vector field of a smooth compactly supported function. In
-`H¹_c(M)`, `[ι_(X_t) σ] = ∑ i, A i'(t) [ι_(Y i) σ]`. -/
+/-- *The velocity field of an ordered flow of compactly supported symplectic vector fields.* For a
+closed two-form {lean}`σ`, complete smooth symplectic vector fields $`Y_i` vanishing outside a
+compact set and smooth time functions $`A_i` with $`A_i(0) = 0`, the velocity field $`X_t` of the
+ordered flow $`\psi_t = \psi^{Y 0}_{A 0 t} \circ \cdots \circ \psi^{Y (k-1)}_{A (k-1) t}` differs at
+each time {lean}`t` from $`\sum_i A_i'(t) Y_i` by the Hamiltonian vector field of a smooth compactly
+supported function. In $`H^1_c(M)`, $`[\iota_{X_t} \sigma] = \sum_i A_i'(t) [\iota_{Y_i} \sigma]`.
+-/
 theorem
     exists_hasCompactSupport_isHamiltonianVectorField_velocity_orderedGlobalFlowDiffeotopy_sub
     (hσ : σ.IsClosed) {Y : Fin k → Cₛ^∞⟮I; E, TangentSpace I (M := M)⟯}
@@ -138,13 +144,14 @@ theorem
         hΦ (SmoothTwoForm.interiorₗ_mem_compactlySupportedClosedForms hZ hL fun x hx ↦
           hZ0 x fun j ↦ hYL j x hx)
 
-/-- **Correcting an isotopy by an ordered flow of compactly supported symplectic vector fields.**
-Let `σ` be a closed two-form, `Y i` complete smooth symplectic vector fields vanishing outside a
-compact set and `A i` smooth time functions with `A i 0 = 0`, with ordered flow
-`ψ_t = ψ^(Y 0)_(A 0 t) ∘ ⋯ ∘ ψ^(Y (k-1))_(A (k-1) t)`. If the velocity field of a diffeotopy
-`φ_t` at time `t` differs from `∑ i, A i'(t) Y i` by the Hamiltonian vector field of a smooth
-compactly supported function, then the velocity field of the corrected diffeotopy `ψ_t⁻¹ ∘ φ_t` at
-time `t` is the Hamiltonian vector field of a smooth compactly supported function. -/
+/-- *Correcting an isotopy by an ordered flow of compactly supported symplectic vector fields.* Let
+{lean}`σ` be a closed two-form, $`Y_i` complete smooth symplectic vector fields vanishing outside a
+compact set and $`A_i` smooth time functions with $`A_i(0) = 0`, with ordered flow
+$`\psi_t = \psi^{Y 0}_{A 0 t} \circ \cdots \circ \psi^{Y (k-1)}_{A (k-1) t}`. If the velocity field
+of a diffeotopy $`\varphi_t` at time {lean}`t` differs from $`\sum_i A_i'(t) Y_i` by the Hamiltonian
+vector field of a smooth compactly supported function, then the velocity field of the corrected
+diffeotopy $`\psi_t^{-1} \circ \varphi_t` at time {lean}`t` is the Hamiltonian vector field of a
+smooth compactly supported function. -/
 theorem exists_hasCompactSupport_isHamiltonianVectorField_velocity_trans_symm
     (hσ : σ.IsClosed) {Y : Fin k → Cₛ^∞⟮I; E, TangentSpace I (M := M)⟯}
     (hY : ∀ i, Y i ∈ σ.symplecticVectorFields) (hc : ∀ i, IsCompleteVectorField (Y i))
@@ -165,11 +172,11 @@ theorem exists_hasCompactSupport_isHamiltonianVectorField_velocity_trans_symm
       (timeSlice_orderedGlobalFlowDiffeotopy_mem_diffeomorphStabilizer hσ hY hc A hA hA₀ t)
       (hf.mdifferentiable (by simp)) (hh.mdifferentiable (by simp)) hΦ hΨ⟩
 
-/-- **The compactly supported flux of an ordered symplectic flow.** For a closed two-form `σ`,
-complete smooth symplectic vector fields `Y i` vanishing outside a compact set, with contractions
-`ι_(Y i) σ = α i`, and smooth time functions `A i` with `A i 0 = 0`, the ordered flow
-`ψ_t = ψ^(Y 0)_(A 0 t) ∘ ⋯ ∘ ψ^(Y (k-1))_(A (k-1) t)` has compactly supported flux
-`∑ i, A i 1 [α i]`. -/
+/-- *The compactly supported flux of an ordered symplectic flow.* For a closed two-form {lean}`σ`,
+complete smooth symplectic vector fields $`Y_i` vanishing outside a compact set, with contractions
+$`\iota_{Y i} \sigma = \alpha i`, and smooth time functions $`A_i` with $`A_i(0) = 0`, the ordered
+flow $`\psi_t = \psi^{Y 0}_{A 0 t} \circ \cdots \circ \psi^{Y (k-1)}_{A (k-1) t}` has compactly
+supported flux $`\sum_i A_i(1) [\alpha_i]`. -/
 theorem compactFlux_orderedGlobalFlowDiffeotopy (σ : closedForms I M 2)
     {Y : Fin k → Cₛ^∞⟮I; E, TangentSpace I (M := M)⟯}
     (hY : ∀ i, Y i ∈ SmoothTwoForm.symplecticVectorFields σ.val)

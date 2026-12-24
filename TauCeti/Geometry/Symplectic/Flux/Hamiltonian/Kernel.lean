@@ -17,84 +17,94 @@ public import TauCeti.Geometry.Symplectic.Flux.Reparam
 
 import TauCeti.Analysis.Calculus.IntervalIntegral.ParametricPrimitive
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectic isotopies of zero flux are homotopic to Hamiltonian isotopies
 
-Let `σ` be a symplectic form on a compact boundaryless finite-dimensional manifold `M`,
-and let `G_σ` be the group of diffeomorphisms preserving it. A Hamiltonian diffeotopy has zero flux
-(`TauCeti.Diffeotopy.IsHamiltonian.flux_eq_zero`), and the flux is invariant under homotopy
-relative to both time ends (`TauCeti.Diffeotopy.Homotopic.flux_eq`). This file proves the converse:
-a diffeotopy `φ_t` all of whose maps preserve `σ` has zero flux exactly when it is homotopic,
-relative to both time ends and through diffeomorphisms preserving `σ`, to a Hamiltonian diffeotopy
-(`TauCeti.Diffeotopy.flux_eq_zero_iff_exists_isHamiltonian_homotopicWith`). On the group of path
-classes of symplectic isotopies (`TauCeti.Diffeotopy.PathClass G_σ`), this says that the kernel of
-the flux homomorphism (`TauCeti.pathClassFlux`) consists exactly of the classes of Hamiltonian
-diffeotopies (`TauCeti.mem_ker_pathClassFlux_iff`). The statement concerns path classes: the flux
-of a translation loop of the two-torus is nonzero, so it is not homotopic to a Hamiltonian
-diffeotopy, although it ends at the identity
-(`TauCeti.not_homotopic_torusTranslationDiffeotopy_of_isHamiltonian`). The manifold need not be
-connected: the classes in `H¹_dR(M)` are detected by line integrals along smooth loops based in any
-of its components.
+Let $`\sigma` be a symplectic form on a compact boundaryless finite-dimensional manifold $`M`, and
+let $`G_{\sigma}` be the group of diffeomorphisms preserving it. A Hamiltonian diffeotopy has zero
+flux ({name}`TauCeti.Diffeotopy.IsHamiltonian.flux_eq_zero`), and the flux is invariant under
+homotopy relative to both time ends ({name}`TauCeti.Diffeotopy.Homotopic.flux_eq`). This file proves
+the converse: a diffeotopy $`\varphi_t` all of whose maps preserve $`\sigma` has zero flux exactly
+when it is homotopic, relative to both time ends and through diffeomorphisms preserving $`\sigma`,
+to a Hamiltonian diffeotopy
+({forward}`TauCeti.Diffeotopy.flux_eq_zero_iff_exists_isHamiltonian_homotopicWith`). On the group of
+path classes of symplectic isotopies ($`\operatorname{PathClass}(G_{\sigma})`), this says that the
+kernel of the flux homomorphism ({name}`TauCeti.pathClassFlux`) consists exactly of the classes of
+Hamiltonian diffeotopies ({forward}`TauCeti.mem_ker_pathClassFlux_iff`). The statement concerns path
+classes: the flux of a translation loop of the two-torus is nonzero, so it is not homotopic to a
+Hamiltonian diffeotopy, although it ends at the identity
+({name (scope := "TauCeti.Geometry.Symplectic.Flux.Torus")}`TauCeti.not_homotopic_torusTranslationDiffeotopy_of_isHamiltonian`).
+The manifold need not be connected: the classes in $`H^1_{\mathrm{dR}}(M)` are detected by line
+integrals along smooth loops based in any of its components.
 
-On final maps, a diffeotopy preserving `σ` with zero flux ends at a Hamiltonian diffeomorphism
-(`TauCeti.Diffeotopy.final_mem_hamiltonianGroup_of_flux_eq_zero`). So the Hamiltonian group
-`Ham(M, σ)` (`TauCeti.SmoothForm.hamiltonianGroup`) is the kernel of the endpoint flux
-`G_σ → H¹_dR(M) / Γ_σ` (`TauCeti.endpointFlux`) on the group of final maps of diffeotopies
-preserving `σ` (`TauCeti.ker_endpointFlux`). Since the endpoint flux is onto
-(`TauCeti.endpointFlux_surjective`), this gives the exact sequence
+On final maps, a diffeotopy preserving $`\sigma` with zero flux ends at a Hamiltonian diffeomorphism
+({forward}`TauCeti.Diffeotopy.final_mem_hamiltonianGroup_of_flux_eq_zero`). So the Hamiltonian group
+$`\operatorname{Ham}(M, \sigma)` ({name}`TauCeti.SmoothForm.hamiltonianGroup`) is the kernel of the
+endpoint flux $`G_{\sigma} \to H^1_{\mathrm{dR}}(M) / \Gamma_{\sigma}`
+({name}`TauCeti.endpointFlux`) on the group of final maps of diffeotopies preserving $`\sigma`
+({forward}`TauCeti.ker_endpointFlux`). Since the endpoint flux is onto
+({name}`TauCeti.endpointFlux_surjective`), this gives the exact sequence
 
-`1 → Ham(M, σ) → G_σ → H¹_dR(M) / Γ_σ → 0`,
+$`1 \to \operatorname{Ham}(M, \sigma) \to G_{\sigma} \to H^1_{\mathrm{dR}}(M) / \Gamma_{\sigma} \to 0`,
 
-that is, an isomorphism `G_σ ⧸ Ham(M, σ) ≃* H¹_dR(M) / Γ_σ`
-(`TauCeti.quotientHamiltonianGroupEquiv`). In particular `Ham(M, σ) = G_σ` when
-`H¹_dR(M) = 0` (`TauCeti.hamiltonianGroup_eq_isotopyStabilizer`).
+that is, an isomorphism
+$`G_{\sigma} / \operatorname{Ham}(M, \sigma) \simeq_{*} H^1_{\mathrm{dR}}(M) / \Gamma_{\sigma}`
+({forward}`TauCeti.quotientHamiltonianGroupEquiv`). In particular
+$`\operatorname{Ham}(M, \sigma) = G_{\sigma}` when $`H^1_{\mathrm{dR}}(M) = 0`
+({forward}`TauCeti.hamiltonianGroup_eq_isotopyStabilizer`).
 
-The proof corrects `φ_t` by symplectic flows. Its velocity fields `X_t` are symplectic, and their
-classes `[ι_(X_t) σ]` are written in a basis `[ι_(Y i) σ]` of `H¹_dR(M)`, given by complete
-symplectic vector fields `Y i`, as `∑ i, a i t [ι_(Y i) σ]`. The coordinates `a i t` are smooth in
-`t` (`TauCeti.exists_contDiff_isHamiltonianVectorField_eulerianField_sub_sum`), because they are
-combinations of line integrals of `ι_(X_t) σ` along finitely many smooth loops
-(`TauCeti.deRhamCohomology.exists_apply_mk_eq_sum_loop_pathIntegral`), and these integrals are
-smooth in `t` (`TauCeti.contDiff_pathIntegral_interior_eulerianField`). To read velocity fields at
-all real times, `φ_t` is first reparametrized to be stationary near both time ends, which is a
-homotopy through its own time slices (`TauCeti.Diffeotopy.reparam_homotopicWith`). With
-`A i t = ∫₀ᵗ a i`, the ordered flow `ψ_t = ψ^(Y 0)_(A 0 t) ∘ ⋯ ∘ ψ^(Y (k-1))_(A (k-1) t)` makes
-`ψ_t⁻¹ ∘ φ_t` a Hamiltonian diffeotopy
-(`Diffeotopy.exists_isHamiltonianVectorField_velocity_trans_symm_orderedGlobalFlowDiffeotopy`). A
-Hamiltonian diffeotopy has zero flux, so the flux `∑ i, A i 1 [ι_(Y i) σ]` of `ψ` equals that of
-`φ`, which vanishes. Then every `A i 1` vanishes, and scaling the times `A i t` by `1 - s` contracts
-`ψ_t` to the constant diffeotopy through symplectic ordered flows
-(`TauCeti.Diffeotopy.homotopicWith_orderedGlobalFlowDiffeotopy_refl`). Hence
-`φ_t = ψ_t ∘ (ψ_t⁻¹ ∘ φ_t)` is homotopic through `G_σ` to the Hamiltonian diffeotopy
-`ψ_t⁻¹ ∘ φ_t`.
+The proof corrects $`\varphi_t` by symplectic flows. Its velocity fields $`X_t` are symplectic, and
+their classes $`[\iota_{X_t} \sigma]` are written in a basis $`[\iota_{Y i} \sigma]` of
+$`H^1_{\mathrm{dR}}(M)`, given by complete symplectic vector fields $`Y(i)`, as
+$`\sum_i a(i, t) [\iota_{Y(i)} \sigma]`. The coordinates $`a(i, t)` are smooth in $`t`
+({forward}`TauCeti.exists_contDiff_isHamiltonianVectorField_eulerianField_sub_sum`), because they
+are combinations of line integrals of $`\iota_{X_t} \sigma` along finitely many smooth loops
+({name}`TauCeti.deRhamCohomology.exists_apply_mk_eq_sum_loop_pathIntegral`), and these integrals are
+smooth in $`t` ({name}`TauCeti.contDiff_pathIntegral_interior_eulerianField`). To read velocity
+fields at all real times, $`\varphi_t` is first reparametrized to be stationary near both time ends,
+which is a homotopy through its own time slices ({name}`TauCeti.Diffeotopy.reparam_homotopicWith`).
+With $`A(i, t) = \int_0^t a(i)`, the ordered flow
+$`\psi_t = \psi^{Y 0}_{A 0 t} \circ \cdots \circ \psi^{Y (k-1)}_{A (k-1) t}` makes
+$`\psi_t^{-1} \circ \varphi_t` a Hamiltonian diffeotopy
+({name (full := TauCeti.Diffeotopy.exists_isHamiltonianVectorField_velocity_trans_symm_orderedGlobalFlowDiffeotopy)}`Diffeotopy.exists_isHamiltonianVectorField_velocity_trans_symm_orderedGlobalFlowDiffeotopy`).
+A Hamiltonian diffeotopy has zero flux, so the flux $`\sum_i A(i, 1) [\iota_{Y(i)} \sigma]` of
+$`\psi` equals that of $`\varphi`, which vanishes. Then every $`A(i, 1)` vanishes, and scaling the
+times $`A(i, t)` by $`1 - s` contracts $`\psi_t` to the constant diffeotopy through symplectic
+ordered flows ({name}`TauCeti.Diffeotopy.homotopicWith_orderedGlobalFlowDiffeotopy_refl`). Hence
+$`\varphi_t = \psi_t \circ (\psi_t^{-1} \circ \varphi_t)` is homotopic through $`G_{\sigma}` to the
+Hamiltonian diffeotopy $`\psi_t^{-1} \circ \varphi_t`.
 
 ## Main results
 
-* `TauCeti.exists_contDiff_isHamiltonianVectorField_eulerianField_sub_sum`: the velocity fields of
-  a smooth family of symplectomorphisms differ from `∑ i, a i t Y i` by Hamiltonian vector fields,
-  with coordinates `a i` smooth in time.
-* `TauCeti.Diffeotopy.exists_isHamiltonian_homotopicWith_of_flux_eq_zero`,
-  `TauCeti.Diffeotopy.flux_eq_zero_iff_exists_isHamiltonian_homotopicWith`: a symplectic isotopy
-  has zero flux exactly when it is homotopic, relative to both time ends and through
+* {forward}`TauCeti.exists_contDiff_isHamiltonianVectorField_eulerianField_sub_sum`: the velocity
+  fields of a smooth family of symplectomorphisms differ from $`\sum_i a(i, t) Y(i)` by Hamiltonian
+  vector fields, with coordinates $`a(i)` smooth in time.
+* {forward}`TauCeti.Diffeotopy.exists_isHamiltonian_homotopicWith_of_flux_eq_zero`,
+  {forward}`TauCeti.Diffeotopy.flux_eq_zero_iff_exists_isHamiltonian_homotopicWith`: a symplectic
+  isotopy has zero flux exactly when it is homotopic, relative to both time ends and through
   symplectomorphisms, to a Hamiltonian isotopy.
-* `TauCeti.mem_ker_pathClassFlux_iff`: the kernel of the flux on path classes consists of the
-  classes of Hamiltonian isotopies.
-* `TauCeti.Diffeotopy.final_mem_hamiltonianGroup_of_flux_eq_zero`: a diffeotopy preserving `σ` at
-  every time with zero flux ends at a Hamiltonian diffeomorphism.
-* `TauCeti.ker_endpointFlux`: the kernel of the endpoint flux is the Hamiltonian group.
-* `TauCeti.quotientHamiltonianGroupEquiv`: the endpoint flux identifies `G_σ ⧸ Ham(M, σ)` with
-  `H¹_dR(M) / Γ_σ`.
-* `TauCeti.hamiltonianGroup_eq_isotopyStabilizer`: if `H¹_dR(M) = 0`, then `Ham(M, σ) = G_σ`.
+* {forward}`TauCeti.mem_ker_pathClassFlux_iff`: the kernel of the flux on path classes consists of
+  the classes of Hamiltonian isotopies.
+* {forward}`TauCeti.Diffeotopy.final_mem_hamiltonianGroup_of_flux_eq_zero`: a diffeotopy preserving
+  $`\sigma` at every time with zero flux ends at a Hamiltonian diffeomorphism.
+* {forward}`TauCeti.ker_endpointFlux`: the kernel of the endpoint flux is the Hamiltonian group.
+* {forward}`TauCeti.quotientHamiltonianGroupEquiv`: the endpoint flux identifies
+  $`G_{\sigma} / \operatorname{Ham}(M, \sigma)` with $`H^1_{\mathrm{dR}}(M) / \Gamma_{\sigma}`.
+* {forward}`TauCeti.hamiltonianGroup_eq_isotopyStabilizer`: if $`H^1_{\mathrm{dR}}(M) = 0`, then
+  $`\operatorname{Ham}(M, \sigma) = G_{\sigma}`.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 10.2 (Theorem 10.2.5 and its proof).
 * Augustin Banyaga, *Sur la structure du groupe des difféomorphismes qui préservent une forme
   symplectique*, Commentarii Mathematici Helvetici 53 (1978), 174–227, Propositions II.3.1 and
   II.3.3.
-* Augustin Banyaga, *The Structure of Classical Diffeomorphism Groups*, Kluwer, 1997,
+* Augustin Banyaga, _The Structure of Classical Diffeomorphism Groups_, Kluwer, 1997,
   Chapter 3.
 -/
 
@@ -114,12 +124,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
   [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
 
-/-- **Period coordinates of the velocity fields of a symplectic isotopy.** Let `φ_t`, `t ∈ ℝ`, be a
-smooth family of diffeomorphisms, with smooth inverses, all preserving a closed two-form `σ` on a
-manifold, and let `Y i` be symplectic vector fields whose classes `[ι_(Y i) σ]` form a
-finite basis of `H¹_dR(M)`. Then there are smooth functions `a i` of time such that at every time
-`t` the Eulerian velocity field `X_t` differs from `∑ i, a i t Y i` by the Hamiltonian vector field
-of a smooth function: `[ι_(X_t) σ] = ∑ i, a i t [ι_(Y i) σ]`. -/
+/-- *Period coordinates of the velocity fields of a symplectic isotopy.* Let $`\varphi_t`,
+$`t \in \mathbb{R}`, be a smooth family of diffeomorphisms, with smooth inverses, all preserving a
+closed two-form {lean}`σ` on a manifold, and let $`Y(i)` be symplectic vector fields whose classes
+$`[\iota_{Y i} \sigma]` form a finite basis of $`H^1_{\mathrm{dR}}(M)`. Then there are smooth
+functions $`a(i)` of time such that at every time $`t` the Eulerian velocity field $`X_t` differs
+from $`\sum_i a(i, t) Y(i)` by the Hamiltonian vector field of a smooth function:
+$`[\iota_{X_t} \sigma] = \sum_i a(i, t) [\iota_{Y(i)} \sigma]`. -/
 theorem exists_contDiff_isHamiltonianVectorField_eulerianField_sub_sum (σ : closedForms I M 2)
     {φ : ℝ → M ≃ M} (hφ : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun p : ℝ × M ↦ φ p.1 p.2))
     (hφ' : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun p : ℝ × M ↦ (φ p.1).symm p.2))
@@ -189,10 +200,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 namespace Diffeotopy
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-/-- A diffeotopy preserving `σ` at every time is homotopic through diffeomorphisms preserving `σ`,
-relative to both time ends, to a diffeotopy whose motion on `[0, 1]` is the restriction of a smooth
-family `φ_u`, `u ∈ ℝ`, of diffeomorphisms preserving `σ`, each of which is a time slice of `Φ`.
-That diffeotopy is a reparametrization of `Φ` fixing both ends of time. -/
+/-- A diffeotopy preserving {lean}`σ` at every time is homotopic through diffeomorphisms preserving
+{lean}`σ`, relative to both time ends, to a diffeotopy whose motion on $`[0, 1]` is the restriction
+of a smooth family $`\varphi_u`, $`u \in \mathbb{R}`, of diffeomorphisms preserving {lean}`σ`, each
+of which is a time slice of {lean}`Φ`. That diffeotopy is a reparametrization of {lean}`Φ` fixing
+both ends of time. -/
 theorem exists_homotopicWith_apply_eq {σ : SmoothForm I M ℝ 2} {Φ : Diffeotopy I ∞ M}
     (hΦ : ∀ t, Φ.timeSlice t ∈ diffeomorphStabilizer σ) :
     ∃ (Φ' : Diffeotopy I ∞ M) (φ : ℝ → M ≃ M), HomotopicWith (diffeomorphStabilizer σ) Φ' Φ ∧
@@ -222,15 +234,16 @@ theorem exists_homotopicWith_apply_eq {σ : SmoothForm I M ℝ 2} {Φ : Diffeoto
 
 variable [CompactSpace M]
 
-/-- **Correcting a symplectic isotopy by a contractible ordered flow.** On a compact
-boundaryless manifold with a symplectic form `σ`, let `φ_t` be a diffeotopy preserving `σ` at every
-time and with zero flux, whose motion on `[0, 1]` is the restriction of a smooth family `φ_u`,
-`u ∈ ℝ`, of diffeomorphisms preserving `σ`. Then there is a diffeotopy `ψ_t`, contractible to the
-constant diffeotopy through diffeomorphisms preserving `σ` relative to both time ends, such that the
-corrected isotopy `ψ_t⁻¹ ∘ φ_t` is Hamiltonian. Here `ψ_t` is the ordered flow of complete
-symplectic fields `Y i`, whose classes form a basis of `H¹_dR(M)`, along the integrals `A i t` of
-the cohomology coordinates of the velocity fields of `φ_t`; zero flux makes every total time
-`A i 1` vanish. -/
+/-- *Correcting a symplectic isotopy by a contractible ordered flow.* On a compact boundaryless
+manifold with a symplectic form {lean}`σ`, let $`\varphi_t` be a diffeotopy preserving {lean}`σ` at
+every time and with zero flux, whose motion on $`[0, 1]` is the restriction of a smooth family
+$`\varphi_u`, $`u \in \mathbb{R}`, of diffeomorphisms preserving {lean}`σ`. Then there is a
+diffeotopy $`\psi_t`, contractible to the constant diffeotopy through diffeomorphisms preserving
+{lean}`σ` relative to both time ends, such that the corrected isotopy $`\psi_t^{-1} \circ \varphi_t`
+is Hamiltonian. Here $`\psi_t` is the ordered flow of complete symplectic fields $`Y(i)`, whose
+classes form a basis of $`H^1_{\mathrm{dR}}(M)`, along the integrals $`A(i, t)` of the cohomology
+coordinates of the velocity fields of $`\varphi_t`; zero flux makes every total time $`A(i, 1)`
+vanish. -/
 private theorem exists_homotopicWith_refl_isHamiltonian_trans_symm (σ : closedForms I M 2)
     (hσ : SmoothTwoForm.IsNondegenerate σ.val) {Φ : Diffeotopy I ∞ M} {φ : ℝ → M ≃ M}
     (hΦσ : ∀ t, Φ.timeSlice t ∈ diffeomorphStabilizer σ.val)
@@ -286,10 +299,10 @@ private theorem exists_homotopicWith_refl_isHamiltonian_trans_symm (σ : closedF
     (apply_one_eq_zero_of_flux_orderedGlobalFlowDiffeotopy_eq_zero σ hYmem hYc A hA hA₀
       (by simpa only [Yv, Subtype.coe_eta, hY] using b.linearIndependent) _ hΨflux), hcorr⟩
 
-/-- **Symplectic isotopies of zero flux are homotopic to Hamiltonian isotopies.** On a compact
-boundaryless manifold with a symplectic form `σ`, if every map `φ_t` of a diffeotopy
-preserves `σ` and its flux vanishes, then `φ_t` is homotopic, relative to both time ends and through
-diffeomorphisms preserving `σ`, to a Hamiltonian diffeotopy. -/
+/-- *Symplectic isotopies of zero flux are homotopic to Hamiltonian isotopies.* On a compact
+boundaryless manifold with a symplectic form {lean}`σ`, if every map $`\varphi_t` of a diffeotopy
+preserves {lean}`σ` and its flux vanishes, then $`\varphi_t` is homotopic, relative to both time
+ends and through diffeomorphisms preserving {lean}`σ`, to a Hamiltonian diffeotopy. -/
 theorem exists_isHamiltonian_homotopicWith_of_flux_eq_zero (σ : closedForms I M 2)
     (hσ : SmoothTwoForm.IsNondegenerate σ.val) {Φ : Diffeotopy I ∞ M}
     (hΦ : ∀ t, Φ.timeSlice t ∈ diffeomorphStabilizer σ.val)
@@ -305,10 +318,10 @@ theorem exists_isHamiltonian_homotopicWith_of_flux_eq_zero (σ : closedForms I M
   exact ⟨_, hcorr, hhom.symm.trans (hΨ.homotopicWith_trans_symm
     (mem_sliceSubgroup.2 hcorr.timeSlice_mem_diffeomorphStabilizer)) le_rfl⟩
 
-/-- **Flux vanishes exactly on the path classes of Hamiltonian isotopies.** On a compact
-boundaryless manifold with a symplectic form `σ`, a diffeotopy all of whose maps `φ_t` preserve `σ`
-has zero flux exactly when it is homotopic, relative to both time ends and through diffeomorphisms
-preserving `σ`, to a Hamiltonian diffeotopy. -/
+/-- *Flux vanishes exactly on the path classes of Hamiltonian isotopies.* On a compact boundaryless
+manifold with a symplectic form {lean}`σ`, a diffeotopy all of whose maps $`\varphi_t` preserve
+{lean}`σ` has zero flux exactly when it is homotopic, relative to both time ends and through
+diffeomorphisms preserving {lean}`σ`, to a Hamiltonian diffeotopy. -/
 theorem flux_eq_zero_iff_exists_isHamiltonian_homotopicWith (σ : closedForms I M 2)
     (hσ : SmoothTwoForm.IsNondegenerate σ.val) {Φ : Diffeotopy I ∞ M}
     (hΦ : ∀ t, Φ.timeSlice t ∈ diffeomorphStabilizer σ.val) :
@@ -321,9 +334,10 @@ theorem flux_eq_zero_iff_exists_isHamiltonian_homotopicWith (σ : closedForms I 
     (final_mem_diffeomorphStabilizer hΨ.timeSlice_mem_diffeomorphStabilizer)]
   exact hΨ.flux_eq_zero _
 
-/-- **Symplectic isotopies of zero flux end at Hamiltonian diffeomorphisms.** On a compact
-boundaryless manifold with a symplectic form `σ`, if every map `φ_t` of a diffeotopy
-preserves `σ` and its flux vanishes, then `φ₁` lies in the Hamiltonian group `Ham(M, σ)`. -/
+/-- *Symplectic isotopies of zero flux end at Hamiltonian diffeomorphisms.* On a compact
+boundaryless manifold with a symplectic form {lean}`σ`, if every map $`\varphi_t` of a diffeotopy
+preserves {lean}`σ` and its flux vanishes, then $`\varphi_1` lies in the Hamiltonian group
+$`\operatorname{Ham}(M, \sigma)`. -/
 theorem final_mem_hamiltonianGroup_of_flux_eq_zero (σ : closedForms I M 2)
     (hσ : SmoothTwoForm.IsNondegenerate σ.val) {Φ : Diffeotopy I ∞ M}
     (hΦ : ∀ t, Φ.timeSlice t ∈ diffeomorphStabilizer σ.val)
@@ -336,9 +350,9 @@ end Diffeotopy
 
 variable [CompactSpace M]
 
-/-- **The kernel of the endpoint flux is the Hamiltonian group.** On a compact
-boundaryless manifold with a symplectic form `σ`, an element of the group `G_σ` of final maps of
-diffeotopies preserving `σ` has trivial endpoint flux exactly when it is a Hamiltonian
+/-- *The kernel of the endpoint flux is the Hamiltonian group.* On a compact boundaryless manifold
+with a symplectic form {lean}`σ`, an element of the group $`G_{\sigma}` of final maps of
+diffeotopies preserving {lean}`σ` has trivial endpoint flux exactly when it is a Hamiltonian
 diffeomorphism. -/
 theorem ker_endpointFlux (σ : closedForms I M 2) (hσ : SmoothTwoForm.IsNondegenerate σ.val) :
     (endpointFlux σ).ker = (hamiltonianGroup σ.val).subgroupOf (isotopyStabilizer σ.val) := by
@@ -347,9 +361,9 @@ theorem ker_endpointFlux (σ : closedForms I M 2) (hσ : SmoothTwoForm.IsNondege
   exact Subgroup.mem_subgroupOf.2
     (hfin ▸ Diffeotopy.final_mem_hamiltonianGroup_of_flux_eq_zero σ hσ hΦ h0)
 
-/-- **The kernel of the flux on path classes.** On a compact boundaryless manifold with a
-symplectic form `σ`, a path class of symplectic isotopies has trivial flux exactly when it is the
-class of a Hamiltonian diffeotopy. -/
+/-- *The kernel of the flux on path classes.* On a compact boundaryless manifold with a symplectic
+form {lean}`σ`, a path class of symplectic isotopies has trivial flux exactly when it is the class
+of a Hamiltonian diffeotopy. -/
 theorem mem_ker_pathClassFlux_iff (σ : closedForms I M 2)
     (hσ : SmoothTwoForm.IsNondegenerate σ.val)
     {γ : Diffeotopy.PathClass (diffeomorphStabilizer σ.val) le_rfl} :
@@ -366,12 +380,13 @@ theorem mem_ker_pathClassFlux_iff (σ : closedForms I M 2)
   · rintro ⟨Ψ, hΨ, hmk⟩
     exact ⟨Ψ, hΨ, (Diffeotopy.PathClass.mk_eq_mk_iff.1 hmk).symm⟩
 
-/-- **The flux exact sequence.** On a compact boundaryless manifold with a symplectic
-form `σ`, the endpoint flux identifies the quotient of the group `G_σ` of final maps of
-diffeotopies preserving `σ` by the Hamiltonian group with `H¹_dR(M) / Γ_σ`. This is the exact
-sequence `1 → Ham(M, σ) → G_σ → H¹_dR(M) / Γ_σ → 0`, read through the first isomorphism theorem.
-The isomorphism sends the class of `φ` to its endpoint flux
-(`TauCeti.quotientHamiltonianGroupEquiv_mk`). -/
+/-- *The flux exact sequence.* On a compact boundaryless manifold with a symplectic form {lean}`σ`,
+the endpoint flux identifies the quotient of the group $`G_{\sigma}` of final maps of diffeotopies
+preserving {lean}`σ` by the Hamiltonian group with $`H^1_{\mathrm{dR}}(M) / \Gamma_{\sigma}`. This
+is the exact sequence
+$`1 \to \operatorname{Ham}(M, \sigma) \to G_{\sigma} \to H^1_{\mathrm{dR}}(M) / \Gamma_{\sigma} \to 0`,
+read through the first isomorphism theorem. The isomorphism sends the class of $`\varphi` to its
+endpoint flux ({forward}`TauCeti.quotientHamiltonianGroupEquiv_mk`). -/
 def quotientHamiltonianGroupEquiv (σ : closedForms I M 2)
     (hσ : SmoothTwoForm.IsNondegenerate σ.val) :
     isotopyStabilizer σ.val ⧸ (hamiltonianGroup σ.val).subgroupOf (isotopyStabilizer σ.val) ≃*
@@ -379,8 +394,9 @@ def quotientHamiltonianGroupEquiv (σ : closedForms I M 2)
   (QuotientGroup.quotientMulEquivOfEq (ker_endpointFlux σ hσ).symm).trans
     (QuotientGroup.quotientKerEquivOfSurjective _ (endpointFlux_surjective hσ))
 
-/-- The flux isomorphism `G_σ ⧸ Ham(M, σ) ≃* H¹_dR(M) / Γ_σ` sends the class of `φ` to the endpoint
-flux of `φ`. -/
+/-- The flux isomorphism
+$`G_{\sigma} / \operatorname{Ham}(M, \sigma) \simeq_{*} H^1_{\mathrm{dR}}(M) / \Gamma_{\sigma}`
+sends the class of {lean}`φ` to the endpoint flux of {lean}`φ`. -/
 @[simp]
 theorem quotientHamiltonianGroupEquiv_mk (σ : closedForms I M 2)
     (hσ : SmoothTwoForm.IsNondegenerate σ.val) (φ : isotopyStabilizer σ.val) :
@@ -389,10 +405,11 @@ theorem quotientHamiltonianGroupEquiv_mk (σ : closedForms I M 2)
     QuotientGroup.quotientMulEquivOfEq_mk]
   exact QuotientGroup.kerLift_mk _ _
 
-/-- **`Ham(M, σ) = G_σ` when `H¹_dR(M) = 0`.** On a compact
-boundaryless manifold with `H¹_dR(M) = 0` and a symplectic form `σ`, the Hamiltonian
-group `Ham(M, σ)` is the whole group `G_σ` of final maps of diffeotopies preserving `σ`: every
-flux vanishes, so every symplectic isotopy is homotopic to a Hamiltonian one. -/
+/-- *$`\operatorname{Ham}(M, \sigma) = G_{\sigma}` when $`H^1_{\mathrm{dR}}(M) = 0`.* On a compact
+boundaryless manifold with $`H^1_{\mathrm{dR}}(M) = 0` and a symplectic form {lean}`σ`, the
+Hamiltonian group $`\operatorname{Ham}(M, \sigma)` is the whole group $`G_{\sigma}` of final maps of
+diffeotopies preserving {lean}`σ`: every flux vanishes, so every symplectic isotopy is homotopic to
+a Hamiltonian one. -/
 theorem hamiltonianGroup_eq_isotopyStabilizer [Subsingleton (deRhamCohomology I M 1)]
     {σ : SmoothTwoForm I M} (hσ : σ.IsSymplectic) :
     hamiltonianGroup σ = isotopyStabilizer σ := by

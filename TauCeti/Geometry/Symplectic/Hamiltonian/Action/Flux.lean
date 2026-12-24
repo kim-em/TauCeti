@@ -7,64 +7,70 @@ module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Action.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.ParametricIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first variation of the action with a flux term
 
-Let `σ` be a two-form on a manifold `M` and `θ_t`, `t ∈ [0, 1]`, a family of one-forms, such as
-the forms `θ_(X,t) = ι_(X_t) σ` of a time-dependent symplectic vector field `X` that need not be
-Hamiltonian. The action of the path `u (0, ·)` measured against a map `u` of the plane is
+Let $`\sigma` be a two-form on a manifold $`M` and $`\theta_t`, $`t \in [0, 1]`, a family of
+one-forms, such as the forms $`\theta_{X,t} = \iota_{X_t} \sigma` of a time-dependent symplectic
+vector field $`X` that need not be Hamiltonian. The action of the path $`u (0, \cdot)` measured
+against a map $`u` of the plane is
 
-`A_X(u) = ∫ u^* σ + ∫₀¹ ∫₀¹ θ_t(∂_s u(s, t)) ds dt`
+$`A_X(u) = \int u^* \sigma + \int_0^1 \int_0^1 \theta_t(\partial_s u(s, t))\, ds\, dt`
 
-(`TauCeti.cylinderFluxAction`), the integral along the curves `u (s, ·)`, from `u (0, ·)` to
-`u (1, ·)`, of the action one-form on paths
+({name}`TauCeti.cylinderFluxAction`), the integral along the curves $`u (s, \cdot)`, from
+$`u (0, \cdot)` to $`u (1, \cdot)`, of the action one-form on paths
 
-`Y_X(γ)(ξ) = -∫₀¹ σ(γ', ξ) dt + ∫₀¹ θ_t(ξ) dt = ∫₀¹ (σ(ξ, γ') + θ_t(ξ)) dt`.
+$`Y_X(\gamma)(\xi) = -\int_0^1 \sigma(\gamma', \xi)\, dt + \int_0^1 \theta_t(\xi)\, dt = \int_0^1 (\sigma(\xi, \gamma') + \theta_t(\xi))\, dt`.
 
-This file shows that `Y_X` is the differential of this action, with the sign that its orientation
-from `u (0, ·)` to `u (1, ·)` gives.
+This file shows that $`Y_X` is the differential of this action, with the sign that its orientation
+from $`u (0, \cdot)` to $`u (1, \cdot)` gives.
 
-* **Gluing.** For a continuous two-form, a family of one-forms jointly continuous in the time
-  `t ∈ [0, 1]` and the point, and `C¹` maps `u` and `v` with `u (1, ·) = v (0, ·)`, the action of
-  their concatenation (`TauCeti.rectangleTrans`) is the sum of their actions
-  (`TauCeti.cylinderFluxAction_rectangleTrans`): both the area and the flux term add.
-* **The first variation formula.** Let `w` be a `C¹` variation of paths and `u` a `C¹` map
-  starting along the path `w (s₀, ·)`. Measured against the map that runs along `w` from
-  `w (s, ·)` to `w (s₀, ·)` and then along `u`, the action of `w (s, ·)` has derivative
+* *Gluing.* For a continuous two-form, a family of one-forms jointly continuous in the time
+  $`t \in [0, 1]` and the point, and $`C^1` maps $`u` and $`v` with $`u (1, \cdot) = v (0, \cdot)`,
+  the action of their concatenation ({name}`TauCeti.rectangleTrans`) is the sum of their actions
+  ({forward}`TauCeti.cylinderFluxAction_rectangleTrans`): both the area and the flux term add.
+* *The first variation formula.* Let $`w` be a $`C^1` variation of paths and $`u` a $`C^1` map
+  starting along the path $`w (s_0, \cdot)`. Measured against the map that runs along $`w` from
+  $`w (s, \cdot)` to $`w (s_0, \cdot)` and then along $`u`, the action of $`w (s, \cdot)` has
+  derivative
 
-  `-∫₀¹ (σ(∂_s w, ∂_t w) + θ_t(∂_s w)) dt = -Y_X(w (s₀, ·))(∂_s w)`
+  $`-\int_0^1 (\sigma(\partial_s w, \partial_t w) + \theta_t(\partial_s w))\, dt = -Y_X(w(s_0, \cdot))(\partial_s w)`
 
-  in `s` at `s₀`, all terms taken at `(s₀, t)`
-  (`TauCeti.hasDerivAt_cylinderFluxAction_rectangleTrans`). It combines the derivative
-  `TauCeti.hasDerivAt_rectangleIntegral_comp_prodMap_affine` of the area swept by `w` with its
-  counterpart `TauCeti.hasDerivAt_intervalIntegral_pathIntegral_comp_prodMap_affine` for the
-  flux term, `-∫₀¹ θ_t(∂_s w) dt`. So the action is a primitive of `-Y_X`: moving the starting
-  path along a variation changes the action by minus the action one-form evaluated on the
-  variation. For a Hamiltonian family `θ_t = d H_t` and `σ`
-  nondegenerate, `σ(X_{H_t}, ·) = d H_t`, and the derivative is the familiar
-  `∫₀¹ σ(∂_t w - X_{H_t}(w), ∂_s w) dt` of
-  `TauCeti.SmoothTwoForm.IsNondegenerate.hasDerivAt_seamedReferenceAction`.
+  in $`s` at $`s_0`, all terms taken at $`(s_0, t)`
+  ({forward}`TauCeti.hasDerivAt_cylinderFluxAction_rectangleTrans`). It combines the derivative
+  {name}`TauCeti.hasDerivAt_rectangleIntegral_comp_prodMap_affine` of the area swept by $`w` with
+  its counterpart {name}`TauCeti.hasDerivAt_intervalIntegral_pathIntegral_comp_prodMap_affine` for
+  the flux term, $`-\int_0^1 \theta_t(\partial_s w)\, dt`. So the action is a primitive of $`-Y_X`:
+  moving the starting path along a variation changes the action by minus the action one-form
+  evaluated on the variation. For a Hamiltonian family $`\theta_t = d H_t` and $`\sigma`
+  nondegenerate, $`\sigma(X_{H_t}, \cdot) = d H_t`, and the derivative is the familiar
+  $`\int_0^1 \sigma(\partial_t w - X_{H_t}(w), \partial_s w)\, dt` of
+  {name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Action.Seamed")}`TauCeti.SmoothTwoForm.IsNondegenerate.hasDerivAt_seamedReferenceAction`.
 
-No closedness of `σ` or `θ_t` is used: the variation is measured against the glued map itself,
-so the formula holds for any forms. When `w` and `u` are smooth and satisfy the seam relation
-`w (s, t + 1) = ψ (w (s, t))` of a homeomorphism `ψ` for all `s` and `t`, the glued maps are
-smooth reference cylinders (`TauCeti.Floer.IsSmoothReferenceCylinder`); for closed forms with
-`σ` invariant under the seam, their actions are the action with a flux term on the torus-class
-cover of seamed paths at their points
-(`TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverFluxAction_toTorusClassCover`).
+No closedness of $`\sigma` or $`\theta_t` is used: the variation is measured against the glued map
+itself, so the formula holds for any forms. When $`w` and $`u` are smooth and satisfy the seam
+relation $`w (s, t + 1) = \psi (w (s, t))` of a homeomorphism $`\psi` for all $`s` and $`t`, the
+glued maps are smooth reference cylinders
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Seamed.Action")}`TauCeti.Floer.IsSmoothReferenceCylinder`);
+for closed forms with $`\sigma` invariant under the seam, their actions are the action with a flux
+term on the torus-class cover of seamed paths at their points
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Seamed.Action")}`TauCeti.Floer.IsSmoothReferenceCylinder.torusClassCoverFluxAction_toTorusClassCover`).
 
 ## Main results
 
-* `TauCeti.cylinderFluxAction_rectangleTrans`: the action is additive under concatenation.
-* `TauCeti.hasDerivAt_cylinderFluxAction_rectangleTrans`: the first variation formula.
+* {forward}`TauCeti.cylinderFluxAction_rectangleTrans`: the action is additive under concatenation.
+* {forward}`TauCeti.hasDerivAt_cylinderFluxAction_rectangleTrans`: the first variation formula.
 
 ## References
 
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori,
   I*, J. Symplectic Geom. 3 (2005), 221–311, §3.1 (the closed action one-form of a symplectic
   vector field on the space of sections of a mapping torus).
-* H. V. Lê and K. Ono, *Symplectic fixed points, the Calabi invariant and Novikov homology*,
+* H. V. Lê and K. Ono, _Symplectic fixed points, the Calabi invariant and Novikov homology_,
   Topology 34 (1995), 155–176 (the action one-form of a symplectic isotopy and its flux).
 -/
 
@@ -83,9 +89,10 @@ variable {E H' M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologica
 
 variable {σ : RoughForm I M ℝ 2}
 
-/-- **Gluing.** For a continuous two-form `σ`, a family of one-forms `θ_t` jointly continuous in
-the time `t ∈ [0, 1]` and the point, and `C¹` maps `u` and `v` with `u (1, ·) = v (0, ·)`, the
-action with a flux term of the concatenation of `u` and `v` is the sum of their actions. -/
+/-- *Gluing.* For a continuous two-form {lean}`σ`, a family of one-forms $`\theta_t` jointly
+continuous in the time $`t \in [0, 1]` and the point, and $`C^1` maps {lean}`u` and {lean}`v` with
+$`u (1, \cdot) = v (0, \cdot)`, the action with a flux term of the concatenation of {lean}`u` and
+{lean}`v` is the sum of their actions. -/
 theorem cylinderFluxAction_rectangleTrans (hσ : IsSmoothForm I 0 σ)
     (hθ : ∀ x, ∀ t ∈ Icc (0 : ℝ) 1,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) 0
@@ -110,14 +117,16 @@ theorem cylinderFluxAction_rectangleTrans (hσ : IsSmoothForm I 0 σ)
       (intervalIntegrable_pathIntegral_family hθ' hv 0 1)]
   ring
 
-/-- **The first variation of the action with a flux term.** Let `σ` be a continuous two-form,
-`θ_t` a family of one-forms jointly continuous in the time `t ∈ [0, 1]` and the point, `w` a `C¹`
-variation of paths and `u` a `C¹` map starting along the path `w (s₀, ·)`. Measured against the
-map that runs along `w` from `w (s, ·)` to `w (s₀, ·)` and then along `u`, the action
-`∫ σ + ∫₀¹ ∫₀¹ θ_t(∂_s ·) ds dt` of the path `w (s, ·)` has derivative
-`-∫₀¹ (σ(∂_s w, ∂_t w) + θ_t(∂_s w)) dt` in `s` at `s₀`, all terms taken at `(s₀, t)`: minus
-the action one-form `Y_X(γ)(ξ) = ∫₀¹ (σ(ξ, γ') + θ_t(ξ)) dt` at `γ = w (s₀, ·)` on the variation
-`ξ = ∂_s w`. -/
+/-- *The first variation of the action with a flux term.* Let {lean}`σ` be a continuous two-form,
+$`\theta_t` a family of one-forms jointly continuous in the time $`t \in [0, 1]` and the point,
+{lean}`w` a $`C^1` variation of paths and {lean}`u` a $`C^1` map starting along the path
+$`w (s_0, \cdot)`. Measured against the map that runs along {lean}`w` from $`w (s, \cdot)` to
+$`w (s_0, \cdot)` and then along {lean}`u`, the action
+$`\int \sigma + \int_0^1 \int_0^1 \theta_t(\partial_s \cdot)\, ds\, dt` of the path $`w (s, \cdot)`
+has derivative $`-\int_0^1 (\sigma(\partial_s w, \partial_t w) + \theta_t(\partial_s w))\, dt` in
+$`s` at {lean}`s₀`, all terms taken at $`(s_0, t)`: minus the action one-form
+$`Y_X(\gamma)(\xi) = \int_0^1 (\sigma(\xi, \gamma') + \theta_t(\xi))\, dt` at
+$`\gamma = w (s_0, \cdot)` on the variation $`\xi = \partial_s w`. -/
 theorem hasDerivAt_cylinderFluxAction_rectangleTrans (hσ : IsSmoothForm I 0 σ)
     (hθ : ∀ x, ∀ t ∈ Icc (0 : ℝ) 1,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) 0

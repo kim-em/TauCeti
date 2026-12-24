@@ -7,80 +7,90 @@ module
 
 public import TauCeti.Geometry.Symplectic.Flux.CompactSupport
 public import TauCeti.Geometry.Symplectic.Flux.Endpoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compactly supported flux group and endpoint flux
 
-Let `σ` be a closed two-form on a manifold `M`, for instance a symplectic form on a noncompact
-manifold, and let `G_(σ,c) = TauCeti.SmoothForm.compactIsotopyStabilizer σ` be the group of final
-diffeomorphisms `φ₁` of the smooth diffeotopies `φ_t` all of whose time slices preserve `σ` and
-which are the identity outside one common compact set; for a symplectic form this is
-`Symp_(c,0)(M, ω)`. Such a diffeotopy has a compactly supported flux
-`Flux_c(φ) ∈ H¹_c(M)` (`TauCeti.Diffeotopy.compactFlux`), additive on pointwise composites and
-negated by pointwise inversion (`TauCeti.Diffeotopy.compactFlux_trans`,
-`TauCeti.Diffeotopy.compactFlux_symm`). This file shows that, exactly as for the ordinary flux in
-`TauCeti.Geometry.Symplectic.Flux.Endpoint`, it descends to a homomorphism on the endpoints:
+Let $`\sigma` be a closed two-form on a manifold $`M`, for instance a symplectic form on a
+noncompact manifold, and let $`G_{\sigma,c}` = {name}`TauCeti.SmoothForm.compactIsotopyStabilizer`
+$`\sigma` be the group of final diffeomorphisms $`\varphi_1` of the smooth diffeotopies $`\varphi_t`
+all of whose time slices preserve $`\sigma` and which are the identity outside one common compact
+set; for a symplectic form this is $`\operatorname{Symp}_{c,0}(M, \omega)`. Such a diffeotopy has a
+compactly supported flux $`\operatorname{Flux}_c(\varphi) \in H^1_c(M)`
+({name}`TauCeti.Diffeotopy.compactFlux`), additive on pointwise composites and negated by pointwise
+inversion ({name}`TauCeti.Diffeotopy.compactFlux_trans`,
+{name}`TauCeti.Diffeotopy.compactFlux_symm`). This file shows that, exactly as for the ordinary flux
+in {module}`TauCeti.Geometry.Symplectic.Flux.Endpoint`, it descends to a homomorphism on the
+endpoints:
 
-`TauCeti.compactEndpointFlux σ : G_(σ,c) → H¹_c(M) / Γ_(σ,c)`.
+$`\operatorname{compactEndpointFlux}(\sigma) : G_{\sigma,c} \to H^1_c(M) / \Gamma_{\sigma,c}`.
 
-* **The flux group.** The compactly supported fluxes of the compactly supported `σ`-preserving
-  loops form an additive subgroup `Γ_(σ,c)` of `H¹_c(M)` (`TauCeti.compactFluxGroup σ`), and two
-  compactly supported `σ`-preserving diffeotopies with the same endpoint have compactly supported
-  fluxes differing by an element of it
-  (`TauCeti.compactFlux_sub_compactFlux_mem_compactFluxGroup`).
-* **The endpoint flux.** Hence the compactly supported flux of a path descends to the group
-  homomorphism `TauCeti.compactEndpointFlux σ`, written multiplicatively
-  (`TauCeti.compactEndpointFlux_apply`). Its kernel consists of the endpoints of the compactly
-  supported `σ`-preserving diffeotopies with zero compactly supported flux
-  (`TauCeti.mem_ker_compactEndpointFlux_iff`); it contains the endpoints of the compactly
-  supported Hamiltonian isotopies (`TauCeti.mem_ker_compactEndpointFlux_of_hasHamiltonian`).
-* **Surjectivity.** On a Hausdorff boundaryless finite-dimensional manifold with a symplectic form
-  the homomorphism is surjective (`TauCeti.compactEndpointFlux_surjective`), with no compactness
-  of `M`, since every class of `H¹_c(M)` is the compactly supported flux of the time-one flow of
-  a compactly supported symplectic vector field (`TauCeti.Diffeotopy.exists_compactFlux_eq`).
-* **Forgetting supports.** The comparison map `H¹_c(M) → H¹_dR(M)` sends `Γ_(σ,c)` into the flux
-  group `Γ_σ` (`TauCeti.toDeRhamCohomology_mem_fluxGroup`), and the induced map on the quotients
-  carries the compactly supported endpoint flux to the endpoint flux
-  (`TauCeti.map_toAdd_compactEndpointFlux`).
-* **Naturality.** For a diffeomorphism `f` preserving `σ`, conjugating a compactly supported
-  `σ`-preserving diffeotopy by `f` transports its compactly supported flux by `(f⁻¹)^*`, so
-  `Γ_(σ,c)` is invariant under `(f⁻¹)^*` (`TauCeti.map_symm_mem_compactFluxGroup`), and the
-  compactly supported endpoint flux of `f φ f⁻¹` is the image of that of `φ`
-  (`TauCeti.compactEndpointFlux_mul_mul_inv`).
+* *The flux group.* The compactly supported fluxes of the compactly supported $`\sigma`-preserving
+  loops form an additive subgroup $`\Gamma_{\sigma,c}` of $`H^1_c(M)`
+  ({forward_lean}`TauCeti.compactFluxGroup σ`), and two compactly supported $`\sigma`-preserving
+  diffeotopies with the same endpoint have compactly supported fluxes differing by an element of it
+  ({forward}`TauCeti.compactFlux_sub_compactFlux_mem_compactFluxGroup`).
+* *The endpoint flux.* Hence the compactly supported flux of a path descends to the group
+  homomorphism {forward_lean}`TauCeti.compactEndpointFlux σ`, written multiplicatively
+  ({forward}`TauCeti.compactEndpointFlux_apply`). Its kernel consists of the endpoints of the
+  compactly supported $`\sigma`-preserving diffeotopies with zero compactly supported flux
+  ({forward}`TauCeti.mem_ker_compactEndpointFlux_iff`); it contains the endpoints of the compactly
+  supported Hamiltonian isotopies
+  ({forward}`TauCeti.mem_ker_compactEndpointFlux_of_hasHamiltonian`).
+* *Surjectivity.* On a Hausdorff boundaryless finite-dimensional manifold with a symplectic form the
+  homomorphism is surjective ({forward}`TauCeti.compactEndpointFlux_surjective`), with no
+  compactness of $`M`, since every class of $`H^1_c(M)` is the compactly supported flux of the
+  time-one flow of a compactly supported symplectic vector field
+  ({name}`TauCeti.Diffeotopy.exists_compactFlux_eq`).
+* *Forgetting supports.* The comparison map $`H^1_c(M) \to H^1_{dR}(M)` sends $`\Gamma_{\sigma,c}`
+  into the flux group $`\Gamma_{\sigma}` ({forward}`TauCeti.toDeRhamCohomology_mem_fluxGroup`), and
+  the induced map on the quotients carries the compactly supported endpoint flux to the endpoint
+  flux ({forward}`TauCeti.map_toAdd_compactEndpointFlux`).
+* *Naturality.* For a diffeomorphism $`f` preserving $`\sigma`, conjugating a compactly supported
+  $`\sigma`-preserving diffeotopy by $`f` transports its compactly supported flux by $`(f^{-1})^*`,
+  so $`\Gamma_{\sigma,c}` is invariant under $`(f^{-1})^*`
+  ({forward}`TauCeti.map_symm_mem_compactFluxGroup`), and the compactly supported endpoint flux of
+  $`f \varphi f^{-1}` is the image of that of $`\varphi`
+  ({forward}`TauCeti.compactEndpointFlux_mul_mul_inv`).
 
-For an exact form, the compactly supported flux depends only on the endpoint, so the flux group
-is trivial (`TauCeti.compactFluxGroup_eq_bot_of_mem_exactForms`). The flux group need not be
+For an exact form, the compactly supported flux depends only on the endpoint, so the flux group is
+trivial ({forward}`TauCeti.compactFluxGroup_eq_bot_of_mem_exactForms`). The flux group need not be
 trivial in general, and the compactly supported endpoint flux carries more information than the
-ordinary one: on the cylinder `ℝ × AddCircle p` the compactly supported shears have zero ordinary
-flux but nonzero compactly supported flux (`TauCeti.Geometry.Symplectic.Flux.Cylinder`).
+ordinary one: on the cylinder $`\mathbb{R} \times \operatorname{AddCircle}(p)` the compactly
+supported shears have zero ordinary flux but nonzero compactly supported flux
+({module -checked}`TauCeti.Geometry.Symplectic.Flux.Cylinder`).
 
 ## Main definitions
 
-* `TauCeti.compactFluxGroup σ`: the compactly supported fluxes of compactly supported
-  `σ`-preserving loops, an additive subgroup of `H¹_c(M)`.
-* `TauCeti.compactEndpointFlux σ`: the homomorphism `G_(σ,c) → H¹_c(M) / Γ_(σ,c)` induced by the
-  compactly supported flux.
+* {forward_lean}`TauCeti.compactFluxGroup σ`: the compactly supported fluxes of compactly supported
+  $`\sigma`-preserving loops, an additive subgroup of $`H^1_c(M)`.
+* {forward_lean}`TauCeti.compactEndpointFlux σ`: the homomorphism
+  $`G_{\sigma,c} \to H^1_c(M) / \Gamma_{\sigma,c}` induced by the compactly supported flux.
 
 ## Main results
 
-* `TauCeti.compactFlux_sub_compactFlux_mem_compactFluxGroup`: the compactly supported fluxes of
-  two paths with the same endpoint differ by an element of `Γ_(σ,c)`.
-* `TauCeti.compactEndpointFlux_apply`: the compactly supported endpoint flux of `φ₁` is the class
-  of the compactly supported flux of any compactly supported `σ`-preserving diffeotopy ending at
-  `φ₁`.
-* `TauCeti.mem_ker_compactEndpointFlux_iff`: its kernel.
-* `TauCeti.mem_ker_compactEndpointFlux_of_hasHamiltonian`: compactly supported Hamiltonian
+* {forward}`TauCeti.compactFlux_sub_compactFlux_mem_compactFluxGroup`: the compactly supported
+  fluxes of two paths with the same endpoint differ by an element of $`\Gamma_{\sigma,c}`.
+* {forward}`TauCeti.compactEndpointFlux_apply`: the compactly supported endpoint flux of
+  $`\varphi_1` is the class of the compactly supported flux of any compactly supported
+  $`\sigma`-preserving diffeotopy ending at $`\varphi_1`.
+* {forward}`TauCeti.mem_ker_compactEndpointFlux_iff`: its kernel.
+* {forward}`TauCeti.mem_ker_compactEndpointFlux_of_hasHamiltonian`: compactly supported Hamiltonian
   isotopies end in the kernel.
-* `TauCeti.compactEndpointFlux_surjective`: surjectivity for a symplectic form.
-* `TauCeti.map_toAdd_compactEndpointFlux`: compatibility with the endpoint flux.
-* `TauCeti.map_symm_mem_compactFluxGroup`, `TauCeti.compactEndpointFlux_mul_mul_inv`: naturality
-  under diffeomorphisms preserving `σ`.
+* {forward}`TauCeti.compactEndpointFlux_surjective`: surjectivity for a symplectic form.
+* {forward}`TauCeti.map_toAdd_compactEndpointFlux`: compatibility with the endpoint flux.
+* {forward}`TauCeti.map_symm_mem_compactFluxGroup`,
+  {forward}`TauCeti.compactEndpointFlux_mul_mul_inv`: naturality under diffeomorphisms preserving
+  $`\sigma`.
 
 ## References
 
-* Augustin Banyaga, *The Structure of Classical Diffeomorphism Groups*, Kluwer, 1997,
+* Augustin Banyaga, _The Structure of Classical Diffeomorphism Groups_, Kluwer, 1997,
   Chapter 4 (the flux homomorphism on compactly supported symplectomorphisms).
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 10.2.
 -/
 
@@ -104,9 +114,10 @@ variable [T2Space M]
 
 variable (σ : closedForms J M 2)
 
-/-- The **compactly supported flux group** `Γ_(σ,c) ⊆ H¹_c(M)` of a closed two-form `σ`: the
-compactly supported fluxes of the diffeotopies preserving `σ` at every time which are the
-identity outside a common compact set and whose final diffeomorphism is the identity. -/
+/-- The *compactly supported flux group* $`\Gamma_{\sigma,c} \subseteq H^1_c(M)` of a closed
+two-form {lean}`σ`: the compactly supported fluxes of the diffeotopies preserving {lean}`σ` at every
+time which are the identity outside a common compact set and whose final diffeomorphism is the
+identity. -/
 def compactFluxGroup : AddSubgroup (compactlySupportedDeRhamCohomology J M 1) where
   carrier := {c | ∃ (Φ : Diffeotopy J ∞ M) (K : Set M) (hK : IsCompact K)
     (hΦK : ∀ t, EqOn (fun x ↦ Φ (t, x)) id Kᶜ)
@@ -133,7 +144,7 @@ def compactFluxGroup : AddSubgroup (compactlySupportedDeRhamCohomology J M 1) wh
 variable {σ}
 
 /-- A class lies in the compactly supported flux group exactly when it is the compactly
-supported flux of a diffeotopy preserving `σ` at every time, equal to the identity outside a
+supported flux of a diffeotopy preserving {lean}`σ` at every time, equal to the identity outside a
 compact set, whose final diffeomorphism is the identity. -/
 theorem mem_compactFluxGroup {c : compactlySupportedDeRhamCohomology J M 1} :
     c ∈ compactFluxGroup σ ↔
@@ -144,8 +155,8 @@ theorem mem_compactFluxGroup {c : compactlySupportedDeRhamCohomology J M 1} :
             (Φ.fluxForm_mem_compactlySupportedForms σ.val hK hΦK) = c :=
   Iff.rfl
 
-/-- The compactly supported flux of a compactly supported loop preserving `σ` at every time lies
-in the compactly supported flux group. -/
+/-- The compactly supported flux of a compactly supported loop preserving {lean}`σ` at every time
+lies in the compactly supported flux group. -/
 theorem compactFlux_mem_compactFluxGroup {Φ : Diffeotopy J ∞ M} {K : Set M} (hK : IsCompact K)
     (hΦK : ∀ t, EqOn (fun x ↦ Φ (t, x)) id Kᶜ)
     (hΦ : ∀ t, Φ.timeSlice t ∈ diffeomorphStabilizer σ.val) (h : Φ.final = 1)
@@ -153,10 +164,10 @@ theorem compactFlux_mem_compactFluxGroup {Φ : Diffeotopy J ∞ M} {K : Set M} (
     Φ.compactFlux σ (final_mem_diffeomorphStabilizer hΦ) hc ∈ compactFluxGroup σ :=
   ⟨Φ, K, hK, hΦK, hΦ, h, rfl⟩
 
-/-- **Independence of the path up to the compactly supported flux group.** Two compactly
-supported diffeotopies preserving `σ` at every time and having the same final diffeomorphism have
+/-- *Independence of the path up to the compactly supported flux group.* Two compactly supported
+diffeotopies preserving {lean}`σ` at every time and having the same final diffeomorphism have
 compactly supported fluxes differing by an element of the compactly supported flux group: their
-difference is the compactly supported flux of the loop `φ_t ∘ ψ_t⁻¹`. -/
+difference is the compactly supported flux of the loop $`\varphi_t \circ \psi_t^{-1}`. -/
 theorem compactFlux_sub_compactFlux_mem_compactFluxGroup {Φ Ψ : Diffeotopy J ∞ M} {K L : Set M}
     (hK : IsCompact K) (hΦK : ∀ t, EqOn (fun x ↦ Φ (t, x)) id Kᶜ) (hL : IsCompact L)
     (hΨL : ∀ t, EqOn (fun x ↦ Ψ (t, x)) id Lᶜ)
@@ -173,10 +184,10 @@ theorem compactFlux_sub_compactFlux_mem_compactFluxGroup {Φ Ψ : Diffeotopy J �
   · rw [Diffeotopy.final_symm_trans, h, mul_inv_cancel]
   · exact Φ.compactFlux_symm_trans Ψ σ _ _ _ _ _ _ hL hΨL
 
-/-- **Naturality of the compactly supported flux group.** For a diffeomorphism `f` preserving
-`σ`, the pullback along `f⁻¹` maps the compactly supported flux group into itself: it transports
-the compactly supported flux of a compactly supported loop `φ_t` to that of the compactly
-supported loop `f ∘ φ_t ∘ f⁻¹`. -/
+/-- *Naturality of the compactly supported flux group.* For a diffeomorphism {lean}`f` preserving
+{lean}`σ`, the pullback along $`f^{-1}` maps the compactly supported flux group into itself: it
+transports the compactly supported flux of a compactly supported loop $`\varphi_t` to that of the
+compactly supported loop $`f \circ \varphi_t \circ f^{-1}`. -/
 theorem map_symm_mem_compactFluxGroup {f : M ≃ₘ⟮J, J⟯ M} (hf : f ∈ diffeomorphStabilizer σ.val)
     {c : compactlySupportedDeRhamCohomology J M 1} (hc : c ∈ compactFluxGroup σ) :
     compactlySupportedDeRhamCohomology.equivOfDiffeomorph f.symm 1 c ∈ compactFluxGroup σ := by
@@ -187,9 +198,9 @@ theorem map_symm_mem_compactFluxGroup {f : M ≃ₘ⟮J, J⟯ M} (hf : f ∈ dif
   · rw [Diffeotopy.final_transDiffeomorph_eq_mul_mul_inv, hΦ₁, mul_one, mul_inv_cancel]
   · exact Φ.compactFlux_transDiffeomorph_of_mem_diffeomorphStabilizer hf _ _ _ _
 
-/-- **Forgetting supports maps the compactly supported flux group into the flux group.** The
-comparison map `H¹_c(M) → H¹_dR(M)` sends the compactly supported flux of a compactly supported
-loop to its flux. -/
+/-- *Forgetting supports maps the compactly supported flux group into the flux group.* The
+comparison map $`H^1_c(M) \to H^1_{dR}(M)` sends the compactly supported flux of a compactly
+supported loop to its flux. -/
 theorem toDeRhamCohomology_mem_fluxGroup {c : compactlySupportedDeRhamCohomology J M 1}
     (hc : c ∈ compactFluxGroup σ) :
     compactlySupportedDeRhamCohomology.toDeRhamCohomology J M 1 c ∈ fluxGroup σ := by
@@ -197,9 +208,9 @@ theorem toDeRhamCohomology_mem_fluxGroup {c : compactlySupportedDeRhamCohomology
   rw [Diffeotopy.toDeRhamCohomology_compactFlux]
   exact flux_mem_fluxGroup hΦ hΦ₁
 
-/-- **The compactly supported flux group of an exact form is trivial.** For `σ = dθ` the
-compactly supported flux of a compactly supported diffeotopy is the class of `φ₁^* θ - θ`, which
-vanishes for a loop. -/
+/-- *The compactly supported flux group of an exact form is trivial.* For $`\sigma = d\theta` the
+compactly supported flux of a compactly supported diffeotopy is the class of
+$`\varphi_1^* \theta - \theta`, which vanishes for a loop. -/
 theorem compactFluxGroup_eq_bot_of_mem_exactForms (hσ : σ.val ∈ exactForms J M 2) :
     compactFluxGroup σ = ⊥ := by
   refine (AddSubgroup.eq_bot_iff_forall _).2 ?_
@@ -216,8 +227,9 @@ private theorem fluxForm_mem_compactlySupportedForms_of_exists {Φ : Diffeotopy 
   Φ.fluxForm_mem_compactlySupportedForms τ h.choose_spec.1 h.choose_spec.2
 
 variable (σ) in
-/-- The class of the compactly supported flux of the chosen compactly supported `σ`-preserving
-diffeotopy ending at `φ`. It does not depend on the choice (`compactEndpointFluxFun_eq`). -/
+/-- The class of the compactly supported flux of the chosen compactly supported {lean}`σ`-preserving
+diffeotopy ending at {lean}`φ`. It does not depend on the choice
+({forward}`TauCeti.compactEndpointFluxFun_eq`). -/
 private def compactEndpointFluxFun (φ : compactIsotopyStabilizer σ.val) :
     compactlySupportedDeRhamCohomology J M 1 ⧸ compactFluxGroup σ :=
   (mem_compactIsotopyStabilizer.1 φ.property).choose.compactFlux σ
@@ -225,8 +237,8 @@ private def compactEndpointFluxFun (φ : compactIsotopyStabilizer σ.val) :
     (fluxForm_mem_compactlySupportedForms_of_exists σ.val
       (mem_compactIsotopyStabilizer.1 φ.property).choose_spec.1)
 
-/-- The class of the compactly supported flux of any compactly supported `σ`-preserving
-diffeotopy ending at `φ` is the class of the compactly supported flux of the chosen one. -/
+/-- The class of the compactly supported flux of any compactly supported {lean}`σ`-preserving
+diffeotopy ending at {lean}`φ` is the class of the compactly supported flux of the chosen one. -/
 private theorem compactEndpointFluxFun_eq (φ : compactIsotopyStabilizer σ.val)
     {Φ : Diffeotopy J ∞ M} {K : Set M} (hK : IsCompact K)
     (hΦK : ∀ t, EqOn (fun x ↦ Φ (t, x)) id Kᶜ)
@@ -240,10 +252,11 @@ private theorem compactEndpointFluxFun_eq (φ : compactIsotopyStabilizer σ.val)
     hL hΨL hK hΦK hφ.2.1 hΦ (hφ.2.2.trans h.symm) _ _)
 
 variable (σ) in
-/-- The **compactly supported endpoint flux** of a closed two-form `σ`: the homomorphism from the
-group of final diffeomorphisms of compactly supported diffeotopies preserving `σ` at every time to
-`H¹_c(M) / Γ_(σ,c)`, written multiplicatively, which sends `φ₁` to the class of the compactly
-supported flux of any such diffeotopy ending at `φ₁` (`TauCeti.compactEndpointFlux_apply`). -/
+/-- The *compactly supported endpoint flux* of a closed two-form {lean}`σ`: the homomorphism from
+the group of final diffeomorphisms of compactly supported diffeotopies preserving {lean}`σ` at every
+time to $`H^1_c(M) / \Gamma_{\sigma,c}`, written multiplicatively, which sends $`\varphi_1` to the
+class of the compactly supported flux of any such diffeotopy ending at $`\varphi_1`
+({forward}`TauCeti.compactEndpointFlux_apply`). -/
 def compactEndpointFlux : compactIsotopyStabilizer σ.val →*
     Multiplicative (compactlySupportedDeRhamCohomology J M 1 ⧸ compactFluxGroup σ) where
   toFun φ := Multiplicative.ofAdd (compactEndpointFluxFun σ φ)
@@ -264,10 +277,10 @@ def compactEndpointFlux : compactIsotopyStabilizer σ.val →*
         (Φ.fluxForm_mem_compactlySupportedForms σ.val hK hΦK) _ hL hΨL,
       QuotientAddGroup.mk_add, ofAdd_add, mul_comm]
 
-/-- **The compactly supported endpoint flux is the compactly supported flux of any path.** For a
-diffeotopy `φ_t` preserving `σ` at every time, equal to the identity outside a compact set and
-ending at `φ`, the compactly supported endpoint flux of `φ` is the class of the compactly
-supported flux of `φ_t` modulo the compactly supported flux group. -/
+/-- *The compactly supported endpoint flux is the compactly supported flux of any path.* For a
+diffeotopy $`\varphi_t` preserving {lean}`σ` at every time, equal to the identity outside a compact
+set and ending at {lean}`φ`, the compactly supported endpoint flux of {lean}`φ` is the class of the
+compactly supported flux of $`\varphi_t` modulo the compactly supported flux group. -/
 theorem compactEndpointFlux_apply (φ : compactIsotopyStabilizer σ.val) {Φ : Diffeotopy J ∞ M}
     {K : Set M} (hK : IsCompact K) (hΦK : ∀ t, EqOn (fun x ↦ Φ (t, x)) id Kᶜ)
     (hΦ : ∀ t, Φ.timeSlice t ∈ diffeomorphStabilizer σ.val) (h : Φ.final = φ)
@@ -277,9 +290,9 @@ theorem compactEndpointFlux_apply (φ : compactIsotopyStabilizer σ.val) {Φ : D
         compactlySupportedDeRhamCohomology J M 1 ⧸ compactFluxGroup σ) :=
   congrArg Multiplicative.ofAdd (compactEndpointFluxFun_eq φ hK hΦK hΦ h)
 
-/-- **The kernel of the compactly supported endpoint flux.** An element of the compactly
-supported isotopy stabilizer of `σ` has trivial compactly supported endpoint flux exactly when it
-is the final diffeomorphism of a compactly supported diffeotopy preserving `σ` at every time with
+/-- *The kernel of the compactly supported endpoint flux.* An element of the compactly supported
+isotopy stabilizer of {lean}`σ` has trivial compactly supported endpoint flux exactly when it is the
+final diffeomorphism of a compactly supported diffeotopy preserving {lean}`σ` at every time with
 zero compactly supported flux. -/
 theorem mem_ker_compactEndpointFlux_iff {φ : compactIsotopyStabilizer σ.val} :
     φ ∈ (compactEndpointFlux σ).ker ↔
@@ -309,8 +322,8 @@ theorem mem_ker_compactEndpointFlux_iff {φ : compactIsotopyStabilizer σ.val} :
       (Φ.fluxForm_mem_compactlySupportedForms σ.val hK hΦK), h₀,
       QuotientAddGroup.mk_zero, ofAdd_zero]
 
-/-- **Compactly supported Hamiltonian isotopies end in the kernel.** If a diffeotopy `φ_t`
-preserving `σ` at every time is the identity outside a compact set and has a Hamiltonian, read
+/-- *Compactly supported Hamiltonian isotopies end in the kernel.* If a diffeotopy $`\varphi_t`
+preserving {lean}`σ` at every time is the identity outside a compact set and has a Hamiltonian, read
 along the motion, which vanishes outside a compact set at every time, then its final
 diffeomorphism has trivial compactly supported endpoint flux. -/
 theorem mem_ker_compactEndpointFlux_of_hasHamiltonian {Φ : Diffeotopy J ∞ M} {K L : Set M}
@@ -322,10 +335,10 @@ theorem mem_ker_compactEndpointFlux_of_hasHamiltonian {Φ : Diffeotopy J ∞ M} 
   mem_ker_compactEndpointFlux_iff.2
     ⟨Φ, K, hK, hΦK, hΦ, rfl, hF.compactFlux_eq_zero hL hFL _ _⟩
 
-/-- **Naturality of the compactly supported endpoint flux.** For a diffeomorphism `f` preserving
-`σ`, the compactly supported endpoint flux of `f φ f⁻¹` is the image of that of `φ` under the map
-induced on `H¹_c(M) / Γ_(σ,c)` by the pullback along `f⁻¹`
-(`TauCeti.map_symm_mem_compactFluxGroup`). -/
+/-- *Naturality of the compactly supported endpoint flux.* For a diffeomorphism {lean}`f` preserving
+{lean}`σ`, the compactly supported endpoint flux of $`f \varphi f^{-1}` is the image of that of
+{lean}`φ` under the map induced on $`H^1_c(M) / \Gamma_{\sigma,c}` by the pullback along $`f^{-1}`
+({name}`TauCeti.map_symm_mem_compactFluxGroup`). -/
 theorem compactEndpointFlux_mul_mul_inv {f : M ≃ₘ⟮J, J⟯ M} (hf : f ∈ diffeomorphStabilizer σ.val)
     (φ : compactIsotopyStabilizer σ.val) :
     compactEndpointFlux σ ⟨f * φ * f⁻¹, mul_mul_inv_mem_compactIsotopyStabilizer hf φ.property⟩ =
@@ -350,9 +363,9 @@ theorem compactEndpointFlux_mul_mul_inv {f : M ≃ₘ⟮J, J⟯ M} (hf : f ∈ d
     (compactlySupportedDeRhamCohomology.equivOfDiffeomorph f.symm 1).toLinearMap.toAddMonoidHom
     _ _).symm
 
-/-- **Forgetting supports.** The map `H¹_c(M) / Γ_(σ,c) → H¹_dR(M) / Γ_σ` induced by the
-comparison map `H¹_c(M) → H¹_dR(M)` sends the compactly supported endpoint flux of `φ` to its
-endpoint flux. -/
+/-- *Forgetting supports.* The map $`H^1_c(M) / \Gamma_{\sigma,c} \to H^1_{dR}(M) / \Gamma_{\sigma}`
+induced by the comparison map $`H^1_c(M) \to H^1_{dR}(M)` sends the compactly supported endpoint
+flux of {lean}`φ` to its endpoint flux. -/
 theorem map_toAdd_compactEndpointFlux (φ : compactIsotopyStabilizer σ.val) :
     QuotientAddGroup.map (compactFluxGroup σ) (fluxGroup σ)
         (compactlySupportedDeRhamCohomology.toDeRhamCohomology J M 1).toAddMonoidHom
@@ -374,9 +387,9 @@ section Surjective
 
 variable [FiniteDimensional ℝ E] [J.Boundaryless]
 
-/-- **Surjectivity of the compactly supported endpoint flux.** On a Hausdorff boundaryless
-finite-dimensional manifold with a closed nondegenerate two-form `σ`, compact or not, the
-compactly supported endpoint flux `G_(σ,c) → H¹_c(M) / Γ_(σ,c)` is surjective. -/
+/-- *Surjectivity of the compactly supported endpoint flux.* On a Hausdorff boundaryless
+finite-dimensional manifold with a closed nondegenerate two-form {lean}`σ`, compact or not, the
+compactly supported endpoint flux $`G_{\sigma,c} \to H^1_c(M) / \Gamma_{\sigma,c}` is surjective. -/
 theorem compactEndpointFlux_surjective (hσ : SmoothTwoForm.IsNondegenerate σ.val) :
     Function.Surjective (compactEndpointFlux σ) := by
   intro c

@@ -13,61 +13,67 @@ import TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.Estimate
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.Density
 import TauCeti.MeasureTheory.Integral.Rectangle
 import TauCeti.Topology.Instances.Real.TSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semi-Fredholm estimate of real Cauchy–Riemann operators on the cylinder
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space. A real Cauchy–Riemann operator on
-the cylinder `ℝ × S¹` with values in `V` is a first-order operator
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space. A real Cauchy–Riemann operator
+on the cylinder $`\mathbb{R} \times S^1` with values in $`V` is a first-order operator
 
-`P ξ = ∂s ξ + J(z) ∂t ξ + A(z) ξ`
+$`P \xi = \partial s \xi + J(z) \partial t \xi + A(z) \xi`
 
-with leading coefficient a family `J(z)` of `ω`-compatible complex structures and a zeroth-order
-coefficient `A(z)`, both continuous in the domain point `z = (s, t)`. The linearized Floer
-operator along a map `u` has this form, with `J(z) = J(z, u z)` and `A` its zeroth-order part
-(`TauCeti.SymplecticForm.floerLinearization_eq_add`), and so does its conjugate `D_u - δ` by an
-exponential weight (`TauCeti.SymplecticForm.floerLinearization_exp_smul`). The results here use
-only the form of `P`, not that `A` comes from a linearization. This file proves the semi-Fredholm
-estimate
+with leading coefficient a family $`J(z)` of $`\omega`-compatible complex structures and a
+zeroth-order coefficient $`A(z)`, both continuous in the domain point $`z = (s, t)`. The linearized
+Floer operator along a map $`u` has this form, with $`J(z) = J(z, u(z))` and $`A` its zeroth-order
+part ({name}`TauCeti.SymplecticForm.floerLinearization_eq_add`), and so does its conjugate
+$`D_u - \delta` by an exponential weight
+({name}`TauCeti.SymplecticForm.floerLinearization_exp_smul`). The results here use only the form of
+$`P`, not that $`A` comes from a linearization. This file proves the semi-Fredholm estimate
 
-`∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖P ξ‖² + ∫_{[-T, T] × [0, 1]} ‖ξ‖²)`
+$`\int (\|\partial s \xi\|^2 + \|\partial t \xi\|^2 + \|\xi\|^2) \le C \left(\int \|P \xi\|^2 + \int_{[-T, T] \times [0, 1]} \|\xi\|^2\right)`
 
 for every such operator whose coefficients converge, at both ends of the cylinder, to those of
-stationary cylinder operators `∂s + J_t (∂t - S_t)` (`TauCeti.Floer.stationaryCylinderOperator`)
-with nondegenerate return maps. With Rellich's theorem on the cylinder, such an estimate gives
-finite-dimensional kernel and closed range of the extension of `P` to `W^{1,2}`
-(`TauCeti.CylinderSobolev.finiteDimensional_ker_jetOperator_comp_subtypeL`).
+stationary cylinder operators $`\partial s + J_t (\partial t - S_t)`
+({name}`TauCeti.Floer.stationaryCylinderOperator`) with nondegenerate return maps. With Rellich's
+theorem on the cylinder, such an estimate gives finite-dimensional kernel and closed range of the
+extension of $`P` to $`W^{1,2}`
+({name (scope := "TauCeti.Analysis.Sobolev.Cylinder")}`TauCeti.CylinderSobolev.finiteDimensional_ker_jetOperator_comp_subtypeL`).
 
-* `exists_forall_setIntegral_le_mul_setIntegral_cauchyRiemann_add_of_ends` is the patching
-  argument: estimates of `P` on the two ends imply the semi-Fredholm estimate. Cut `ξ` into three
-  pieces with cutoffs `β(s)` near `+∞`, near `-∞` and on a compact cylinder; since `P` only
-  differentiates the cutoffs in `s`, `P (β ξ) = β P ξ + β' ξ`
-  (`TauCeti.cauchyRiemann_smul_fst`), and on the compact cylinder the
-  `L²` estimate for domain-dependent compatible structures
-  (`TauCeti.SymplecticForm.exists_forall_setIntegral_norm_fderiv_sq_le_of_periodic`) applies.
-* `exists_mem_forall_setIntegral_le_mul_setIntegral_cauchyRiemann_of_tendstoUniformlyOn` is the
-  estimate on an end: if `J(s, t) → J₀(t)` and `A(s, t) → -J₀(t) S(t)` uniformly in `t` along a
-  filter `l` of `s`, and `S` is a loop of infinitesimally symplectic maps with nondegenerate
-  return map, then `P` controls the `W^{1,2}` norm on finite cylinders far out along `l`. Far
-  out, `P` differs from the stationary cylinder operator of `(J₀, S)` by at most
-  `ε (‖∂t ξ‖ + ‖ξ‖)`, and the stationary estimate
-  (`TauCeti.Floer.exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator`)
+* {forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_cauchyRiemann_add_of_ends)}`exists_forall_setIntegral_le_mul_setIntegral_cauchyRiemann_add_of_ends`
+  is the patching argument: estimates of $`P` on the two ends imply the semi-Fredholm estimate. Cut
+  $`\xi` into three pieces with cutoffs $`\beta(s)` near $`+\infty`, near $`-\infty` and on a
+  compact cylinder; since $`P` only differentiates the cutoffs in $`s`,
+  $`P(\beta \xi) = \beta P \xi + \beta' \xi` ({name}`TauCeti.cauchyRiemann_smul_fst`), and on the
+  compact cylinder the $`L^2` estimate for domain-dependent compatible structures
+  ({name}`TauCeti.SymplecticForm.exists_forall_setIntegral_norm_fderiv_sq_le_of_periodic`) applies.
+* {forward (full := TauCeti.SymplecticForm.exists_mem_forall_setIntegral_le_mul_setIntegral_cauchyRiemann_of_tendstoUniformlyOn)}`exists_mem_forall_setIntegral_le_mul_setIntegral_cauchyRiemann_of_tendstoUniformlyOn`
+  is the estimate on an end: if $`J(s, t) \to J_0(t)` and $`A(s, t) \to -J_0(t) S(t)` uniformly in
+  $`t` along a filter $`l` of $`s`, and $`S` is a loop of infinitesimally symplectic maps with
+  nondegenerate return map, then $`P` controls the $`W^{1,2}` norm on finite cylinders far out along
+  $`l`. Far out, $`P` differs from the stationary cylinder operator of $`(J_0, S)` by at most
+  $`\varepsilon (\|\partial t \xi\| + \|\xi\|)`, and the stationary estimate
+  ({name}`TauCeti.Floer.exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator`)
   survives such perturbations
-  (`TauCeti.Floer.exists_pos_forall_setIntegral_le_mul_setIntegral_of_norm_sub_le`).
-  The passage from the norms `ω(·, J₀(t) ·)` of these estimates to the norm of `V` is
-  `TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_mul_setIntegral_norm_sq_of_le`.
-* `exists_forall_setIntegral_le_mul_setIntegral_cauchyRiemann_add_of_tendstoUniformlyOn` combines
-  the two: the semi-Fredholm estimate of `P` when its coefficients converge at `-∞` and at `+∞`.
+  ({name}`TauCeti.Floer.exists_pos_forall_setIntegral_le_mul_setIntegral_of_norm_sub_le`). The
+  passage from the norms $`\omega(\cdot, J_0(t) \cdot)` of these estimates to the norm of $`V` is
+  {name}`TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_mul_setIntegral_norm_sq_of_le`.
+* {forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_cauchyRiemann_add_of_tendstoUniformlyOn)}`exists_forall_setIntegral_le_mul_setIntegral_cauchyRiemann_add_of_tendstoUniformlyOn`
+  combines the two: the semi-Fredholm estimate of $`P` when its coefficients converge at $`-\infty`
+  and at $`+\infty`.
 
-Sections are `C²` maps `ξ : ℝ × ℝ → V` of period one in `t` that vanish outside a strip
-`(a, b) × ℝ`, and the integrals are over the fundamental domain `[a, b] × [0, 1]`.
+Sections are $`C^2` maps $`\xi : \mathbb{R} \times \mathbb{R} \to V` of period one in $`t` that
+vanish outside a strip $`(a, b) \times \mathbb{R}`, and the integrals are over the fundamental
+domain $`[a, b] \times [0, 1]`.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the Fredholm property of `∂s + J ∂t + S(s, t)` with
-  nondegenerate limits.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the Fredholm property of $`\partial s + J \partial t + S(s, t)`
+  with nondegenerate limits.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on the semi-Fredholm estimate.
 -/
 
@@ -80,8 +86,8 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
 omit [FiniteDimensional ℝ V] in
-/-- The `W^{1,2}` energy over `[a', b'] × [0, 1]` of a map vanishing for `s ∉ (a, b)` is its
-energy over `[a, b] × [0, 1]`. -/
+/-- The $`W^{1,2}` energy over $`[a', b'] \times [0, 1]` of a map vanishing for $`s \notin (a, b)`
+is its energy over $`[a, b] \times [0, 1]`. -/
 private theorem setIntegral_sobolev_eq {ξ : ℝ × ℝ → V} {a b a' b' : ℝ}
     (hξ : ∀ s t, s ∉ Ioo a b → ξ (s, t) = 0) (ha : a' ≤ a) (hb : b ≤ b') :
     ∫ z in Icc a' b' ×ˢ Icc (0 : ℝ) 1, (‖fderiv ℝ ξ z stdComplexLineReal‖ ^ 2 +
@@ -93,8 +99,8 @@ private theorem setIntegral_sobolev_eq {ξ : ℝ × ℝ → V} {a b a' b' : ℝ}
     simp [h.fderiv_eq, h.eq_of_nhds]
 
 omit [FiniteDimensional ℝ V] in
-/-- The `L²` norm of `P ξ` over `[a', b'] × [0, 1]`, for `ξ` vanishing for `s ∉ (a, b)`, is its
-norm over `[a, b] × [0, 1]`. -/
+/-- The $`L^2` norm of $`P \xi` over $`[a', b'] \times [0, 1]`, for {lean}`ξ` vanishing for
+$`s \notin (a, b)`, is its norm over $`[a, b] \times [0, 1]`. -/
 private theorem setIntegral_norm_cauchyRiemann_sq_eq {J : ℝ × ℝ → AlmostComplexStructure V}
     {A : ℝ × ℝ → V →L[ℝ] V} {ξ : ℝ × ℝ → V} {a b a' b' : ℝ}
     (hξ : ∀ s t, s ∉ Ioo a b → ξ (s, t) = 0) (ha : a' ≤ a) (hb : b ≤ b') :
@@ -106,9 +112,10 @@ private theorem setIntegral_norm_cauchyRiemann_sq_eq {J : ℝ × ℝ → AlmostC
     have h := eventuallyEq_zero_of_forall_notMem_Ioo_of_fst_notMem_Icc hξ hz
     simp [h.fderiv_eq, h.eq_of_nhds]
 
-/-- **The `L²` norm of `P` on a cut-off section.** For a cutoff `β(s)` with `|β| ≤ 1`,
-`|β'| ≤ M` and `β'` supported in `[-T, T]`, the `L²` norm of `P (β ξ) = β P ξ + β' ξ` is
-bounded by those of `P ξ` and of `ξ` over `[-T, T] × [0, 1]`. -/
+/-- *The $`L^2` norm of $`P` on a cut-off section.* For a cutoff $`\beta(s)` with $`|\beta| \le 1`,
+$`|\beta'| \le M` and {lean}`β'` supported in $`[-T, T]`, the $`L^2` norm of
+$`P(\beta \xi) = \beta P \xi + \beta' \xi` is bounded by those of $`P \xi` and of {lean}`ξ` over
+$`[-T, T] \times [0, 1]`. -/
 private theorem setIntegral_norm_cauchyRiemann_smul_sq_le {J : ℝ × ℝ → AlmostComplexStructure V}
     {A : ℝ × ℝ → V →L[ℝ] V} (hJc : Continuous fun z ↦ (J z).toLinearMap.toContinuousLinearMap)
     (hAc : Continuous A) {ξ : ℝ × ℝ → V}
@@ -175,8 +182,8 @@ private theorem setIntegral_norm_cauchyRiemann_smul_sq_le {J : ℝ × ℝ → Al
         linarith
 
 omit [FiniteDimensional ℝ V] in
-/-- **Splitting the `W^{1,2}` energy.** The energy of `ξ = ξp + ξm + ξ₀` over `[p, q] × [0, 1]` is
-at most three times the sum of the energies of the three pieces. -/
+/-- *Splitting the $`W^{1,2}` energy.* The energy of {lean}`ξ = ξp + ξm + ξ₀` over
+$`[p, q] \times [0, 1]` is at most three times the sum of the energies of the three pieces. -/
 private theorem setIntegral_sobolev_le_three_mul_add {ξ ξp ξm ξ₀ : ℝ × ℝ → V}
     (hξp : ContDiff ℝ 2 ξp) (hξm : ContDiff ℝ 2 ξm) (hξ₀ : ContDiff ℝ 2 ξ₀)
     (hsplit : ξ = fun w ↦ ξp w + ξm w + ξ₀ w) (p q : ℝ) :
@@ -238,8 +245,9 @@ private theorem setIntegral_sobolev_le_three_mul_add {ξ ξp ξm ξ₀ : ℝ × 
           (hc hξm).integrableOn_Icc_prod_Icc]
 
 omit [FiniteDimensional ℝ V] in
-/-- **The window of a piece near `+∞`.** If `ξ` vanishes for `s ∉ (a, b)` and `β` vanishes for
-`s ≤ R`, then `β(s) ξ` vanishes for `s ∉ (max a R, max b R)`. -/
+/-- *The window of a piece near $`+\infty`.* If {lean}`ξ` vanishes for $`s \notin (a, b)` and
+{lean}`β` vanishes for $`s \le R`, then $`\beta(s) \xi` vanishes for
+$`s \notin (\max a R, \max b R)`. -/
 private theorem smul_eq_zero_of_notMem_Ioo_max {ξ : ℝ × ℝ → V} {β : ℝ → ℝ} {a b R : ℝ}
     (hξ : ∀ s t, s ∉ Ioo a b → ξ (s, t) = 0) (hβ : ∀ s, s ≤ R → β s = 0) (s t : ℝ)
     (hs : s ∉ Ioo (max a R) (max b R)) : β s • ξ (s, t) = 0 := by
@@ -248,8 +256,9 @@ private theorem smul_eq_zero_of_notMem_Ioo_max {ξ : ℝ × ℝ → V} {β : ℝ
   · exact smul_eq_zero_of_right _ (hξ s t fun h ↦ hs ⟨max_lt h.1 hR, lt_max_of_lt_left h.2⟩)
 
 omit [FiniteDimensional ℝ V] in
-/-- **The window of a piece near `-∞`.** If `ξ` vanishes for `s ∉ (a, b)` and `β` vanishes for
-`R ≤ s`, then `β(s) ξ` vanishes for `s ∉ (min a R, min b R)`. -/
+/-- *The window of a piece near $`-\infty`.* If {lean}`ξ` vanishes for $`s \notin (a, b)` and
+{lean}`β` vanishes for $`R \le s`, then $`\beta(s) \xi` vanishes for
+$`s \notin (\min a R, \min b R)`. -/
 private theorem smul_eq_zero_of_notMem_Ioo_min {ξ : ℝ × ℝ → V} {β : ℝ → ℝ} {a b R : ℝ}
     (hξ : ∀ s t, s ∉ Ioo a b → ξ (s, t) = 0) (hβ : ∀ s, R ≤ s → β s = 0) (s t : ℝ)
     (hs : s ∉ Ioo (min a R) (min b R)) : β s • ξ (s, t) = 0 := by
@@ -258,10 +267,11 @@ private theorem smul_eq_zero_of_notMem_Ioo_min {ξ : ℝ × ℝ → V} {β : ℝ
   · exact smul_eq_zero_of_right _ (hξ s t fun h ↦ hs ⟨min_lt_of_left_lt h.1, lt_min h.2 hR⟩)
 
 omit [FiniteDimensional ℝ V] in
-/-- **The energy of an end piece.** Let `η` vanish for `s ∉ (c, d)`, with `[c, d] ⊆ [a', b']`. An
-estimate `∫ (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C ∫ ‖P η‖²` over `[c, d] × [0, 1]` and a bound `K` on
-`∫ ‖P η‖²` over `[a', b'] × [0, 1]` bound the energy of `η` over `[a', b'] × [0, 1]` by
-`max C 0 * K`. -/
+/-- *The energy of an end piece.* Let {lean}`η` vanish for $`s \notin (c, d)`, with
+$`[c, d] \subseteq [a', b']`. An estimate
+$`\int (\|\partial s \eta\|^2 + \|\partial t \eta\|^2 + \|\eta\|^2) \le C \int \|P \eta\|^2` over
+$`[c, d] \times [0, 1]` and a bound {lean}`K` on $`\int \|P \eta\|^2` over $`[a', b'] \times [0, 1]`
+bound the energy of {lean}`η` over $`[a', b'] \times [0, 1]` by {lean}`max C 0 * K`. -/
 private theorem setIntegral_sobolev_le_max_mul {J : ℝ × ℝ → AlmostComplexStructure V}
     {A : ℝ × ℝ → V →L[ℝ] V} {η : ℝ × ℝ → V} {c d a' b' C K : ℝ}
     (hη : ∀ s t, s ∉ Ioo c d → η (s, t) = 0) (ha : a' ≤ c) (hb : d ≤ b')
@@ -279,11 +289,12 @@ private theorem setIntegral_sobolev_le_max_mul {J : ℝ × ℝ → AlmostComplex
     (setIntegral_nonneg (measurableSet_Icc.prod measurableSet_Icc) fun _ _ ↦ sq_nonneg _)
     (le_max_right _ _))
 
-/-- **The energy of the compact piece.** Let `η` be a `C¹` map vanishing for `s ∉ (-T, T)`, with
-`[-T, T] ⊆ [a', b']`, such that `∫ (‖∂s η‖² + ‖∂t η‖²) ≤ C₀ ∫ (‖P η‖² + ‖η‖²)` over
-`[-T, T] × [0, 1]`. A bound `K` on `∫ ‖P η‖²` over `[a', b'] × [0, 1]` and a bound `Y` on
-`∫ ‖η‖²` over `[-T, T] × [0, 1]` bound the energy of `η` over `[a', b'] × [0, 1]` by
-`C₀ (K + Y) + Y`. -/
+/-- *The energy of the compact piece.* Let {lean}`η` be a $`C^1` map vanishing for
+$`s \notin (-T, T)`, with $`[-T, T] \subseteq [a', b']`, such that
+$`\int (\|\partial s \eta\|^2 + \|\partial t \eta\|^2) \le C_0 \int (\|P \eta\|^2 + \|\eta\|^2)`
+over $`[-T, T] \times [0, 1]`. A bound {lean}`K` on $`\int \|P \eta\|^2` over
+$`[a', b'] \times [0, 1]` and a bound {lean}`Y` on $`\int \|\eta\|^2` over $`[-T, T] \times [0, 1]`
+bound the energy of {lean}`η` over $`[a', b'] \times [0, 1]` by $`C_0 (K + Y) + Y`. -/
 private theorem setIntegral_sobolev_le_mul_add_add {J : ℝ × ℝ → AlmostComplexStructure V}
     {A : ℝ × ℝ → V →L[ℝ] V} (hJc : Continuous fun z ↦ (J z).toLinearMap.toContinuousLinearMap)
     (hAc : Continuous A) {η : ℝ × ℝ → V} (hη : ContDiff ℝ 1 η) {T a' b' C₀ K Y : ℝ}
@@ -310,18 +321,20 @@ private theorem setIntegral_sobolev_le_mul_add_add {J : ℝ × ℝ → AlmostCom
   rw [setIntegral_norm_cauchyRiemann_sq_eq hη₀ ha hb] at hK
   nlinarith [mul_le_mul_of_nonneg_left (add_le_add hK hY) hC₀]
 
-/-- **Patching end estimates into the semi-Fredholm estimate.** Let `J(z)` be `ω`-compatible
-complex structures and `A(z)` linear maps, both continuous in `z`, and let
-`P ξ = ∂s ξ + J(z) ∂t ξ + A(z) ξ`. Suppose that `P` controls the `W^{1,2}` norm on the two ends:
-there are constants `Cp`, `Cm` such that every `C²` map `ξ` of period one in `t`, vanishing on two
-slices `s = a ≤ b` with `Rp ≤ a`, respectively with `b ≤ Rm`, satisfies
-`∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ Cp ∫ ‖P ξ‖²`, respectively `≤ Cm ∫ ‖P ξ‖²`, over
-`[a, b] × [0, 1]`. Then there are `C ≥ 0` and `T` such that every `C²` map `ξ` of period one in `t`
-vanishing for `s ∉ (a, b)` satisfies
+/-- *Patching end estimates into the semi-Fredholm estimate.* Let $`J(z)` be {lean}`ω`-compatible
+complex structures and $`A(z)` linear maps, both continuous in $`z`, and let
+$`P \xi = \partial s \xi + J(z) \partial t \xi + A(z) \xi`. Suppose that $`P` controls the
+$`W^{1,2}` norm on the two ends: there are constants {lean}`Cp`, {lean}`Cm` such that every $`C^2`
+map $`\xi` of period one in $`t`, vanishing on two slices $`s = a \le b` with $`Rp \le a`,
+respectively with $`b \le Rm`, satisfies
+$`\int (\|\partial s \xi\|^2 + \|\partial t \xi\|^2 + \|\xi\|^2) \le Cp \int \|P \xi\|^2`,
+respectively $`\le Cm \int \|P \xi\|^2`, over $`[a, b] \times [0, 1]`. Then there are $`C \ge 0` and
+$`T` such that every $`C^2` map $`\xi` of period one in $`t` vanishing for $`s \notin (a, b)`
+satisfies
 
-`∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖P ξ‖² + ∫_{[-T, T] × [0, 1]} ‖ξ‖²)`
+$`\int (\|\partial s \xi\|^2 + \|\partial t \xi\|^2 + \|\xi\|^2) \le C \left(\int \|P \xi\|^2 + \int_{[-T, T] \times [0, 1]} \|\xi\|^2\right)`
 
-over `[a, b] × [0, 1]`. -/
+over $`[a, b] \times [0, 1]`. -/
 theorem exists_forall_setIntegral_le_mul_setIntegral_cauchyRiemann_add_of_ends
     (ω : SymplecticForm V) {J : ℝ × ℝ → AlmostComplexStructure V} {A : ℝ × ℝ → V →L[ℝ] V}
     (hJ : ∀ z, ω.Compatible (J z))
@@ -441,19 +454,20 @@ theorem exists_forall_setIntegral_le_mul_setIntegral_cauchyRiemann_add_of_ends
     _ = _ := by ring
 
 
-/-- **The estimate on an end.** Let `J₀(t)` be `ω`-compatible complex structures and `S(t)`
-infinitesimally symplectic maps, both continuous in `t`, such that the return map
-`Ψ(1) = dysonSeriesLeft S 1` of `ζ' = S_t ζ` has `det (1 - Ψ(1)) ≠ 0`. Let `J(z)` be complex
-structures and `A(z)` linear maps, both continuous in `z`, with `J(s, t) → J₀(t)` and
-`A(s, t) → -J₀(t) S(t)` uniformly for `t ∈ [0, 1]` along a filter `l` of `s`, such as `atTop` for
-a positive end or `atBot` for a negative end. Then there are a constant `C ≥ 0` and a set `U ∈ l`
-of slices such that every `C²` map `ξ` of period one in `t`, vanishing on the slices `s = a` and
-`s = b` with `[a, b] ⊆ U`, satisfies
+/-- *The estimate on an end.* Let $`J_0(t)` be {lean}`ω`-compatible complex structures and $`S(t)`
+infinitesimally symplectic maps, both continuous in $`t`, such that the return map
+$`\Psi(1) = \operatorname{dysonSeriesLeft}(S, 1)` of $`\zeta' = S_t \zeta` has
+$`\det (1 - \Psi(1)) \ne 0`. Let $`J(z)` be complex structures and $`A(z)` linear maps, both
+continuous in $`z`, with $`J(s, t) \to J_0(t)` and $`A(s, t) \to -J_0(t) S(t)` uniformly for
+$`t \in [0, 1]` along a filter {lean}`l` of $`s`, such as {name}`atTop` for a positive end or
+{name}`atBot` for a negative end. Then there are a constant $`C \ge 0` and a set $`U \in l` of
+slices such that every $`C^2` map $`\xi` of period one in $`t`, vanishing on the slices $`s = a` and
+$`s = b` with $`[a, b] \subseteq U`, satisfies
 
-`∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C ∫ ‖∂s ξ + J(z) ∂t ξ + A(z) ξ‖²`
+$`\int (\|\partial s \xi\|^2 + \|\partial t \xi\|^2 + \|\xi\|^2) \le C \int \|\partial s \xi + J(z) \partial t \xi + A(z) \xi\|^2`
 
-over `[a, b] × [0, 1]`. The limit operator is the stationary cylinder operator
-`∂s + J₀(t) (∂t - S(t))` of `(J₀, S)`. -/
+over $`[a, b] \times [0, 1]`. The limit operator is the stationary cylinder operator
+$`\partial s + J_0(t) (\partial t - S(t))` of $`(J_0, S)`. -/
 theorem exists_mem_forall_setIntegral_le_mul_setIntegral_cauchyRiemann_of_tendstoUniformlyOn
     (ω : SymplecticForm V) {J₀ : ℝ → AlmostComplexStructure V} {S : ℝ → V →L[ℝ] V}
     (hJ₀ : ∀ t, ω.Compatible (J₀ t))
@@ -517,18 +531,19 @@ theorem exists_mem_forall_setIntegral_le_mul_setIntegral_cauchyRiemann_of_tendst
         gcongr
     _ = _ := by ring
 
-/-- **The semi-Fredholm estimate of a real Cauchy–Riemann operator with nondegenerate limits.**
-Let `J(z)` be `ω`-compatible complex structures and `A(z)` linear maps, both continuous in `z`,
-and let `P ξ = ∂s ξ + J(z) ∂t ξ + A(z) ξ`. Suppose that at `-∞` and at `+∞` the coefficients
-converge uniformly in `t ∈ [0, 1]` to those of stationary cylinder operators: `J(s, t) → J±(t)` and
-`A(s, t) → -J±(t) S±(t)`, for continuous `ω`-compatible `J±` and continuous infinitesimally
-symplectic `S±` whose return maps `Ψ±(1) = dysonSeriesLeft S± 1` satisfy
-`det (1 - Ψ±(1)) ≠ 0`. Then there are `C ≥ 0` and `T` such that every `C²` map `ξ` of period one
-in `t` that vanishes for `s ∉ (a, b)` satisfies
+/-- *The semi-Fredholm estimate of a real Cauchy–Riemann operator with nondegenerate limits.* Let
+$`J(z)` be {lean}`ω`-compatible complex structures and $`A(z)` linear maps, both continuous in $`z`,
+and let $`P \xi = \partial s \xi + J(z) \partial t \xi + A(z) \xi`. Suppose that at $`-\infty` and
+at $`+\infty` the coefficients converge uniformly in $`t \in [0, 1]` to those of stationary cylinder
+operators: $`J(s, t) \to J\pm(t)` and $`A(s, t) \to -J\pm(t) S\pm(t)`, for continuous
+{lean}`ω`-compatible $`J\pm` and continuous infinitesimally symplectic $`S\pm` whose return maps
+$`\Psi\pm(1) = \operatorname{dysonSeriesLeft}(S)\pm 1` satisfy $`\det (1 - \Psi\pm(1)) \ne 0`. Then
+there are $`C \ge 0` and $`T` such that every $`C^2` map $`\xi` of period one in $`t` that vanishes
+for $`s \notin (a, b)` satisfies
 
-`∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖P ξ‖² + ∫_{[-T, T] × [0, 1]} ‖ξ‖²)`
+$`\int (\|\partial s \xi\|^2 + \|\partial t \xi\|^2 + \|\xi\|^2) \le C \left(\int \|P \xi\|^2 + \int_{[-T, T] \times [0, 1]} \|\xi\|^2\right)`
 
-over `[a, b] × [0, 1]`. -/
+over $`[a, b] \times [0, 1]`. -/
 theorem exists_forall_setIntegral_le_mul_setIntegral_cauchyRiemann_add_of_tendstoUniformlyOn
     (ω : SymplecticForm V) {J : ℝ × ℝ → AlmostComplexStructure V} {A : ℝ × ℝ → V →L[ℝ] V}
     (hJ : ∀ z, ω.Compatible (J z))

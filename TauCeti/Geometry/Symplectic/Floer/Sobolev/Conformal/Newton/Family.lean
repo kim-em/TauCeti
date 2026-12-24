@@ -10,94 +10,103 @@ import TauCeti.Analysis.Normed.Operator.ApproximateInverse
 import TauCeti.Analysis.SpecialFunctions.Exp.Limits
 import TauCeti.Analysis.Sobolev.Conformal.Exhaustion
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Newton iteration along a family of approximate solutions
 
-Gluing corrects a family of approximate solutions `w_R` of the Floer equation, indexed by a gluing
-parameter `R`, to actual solutions by the Newton iteration for a conformal metric `ρ (ds² + dt²)`
-on an open set `U ⊆ ℝ × ℝ` with finite complement, for a weight `ρ` of bounded geometry on `U`
-(`TauCeti.SymplecticForm.exists_norm_le_ae_floerConformal_add_of_finite_compl`, for `2 < p < ∞`).
-Its inputs must be uniform in `R`, for Floer data `(J, K_s^R, K_t^R)` whose Hamiltonians may depend
-on `R`:
+Gluing corrects a family of approximate solutions $`w_R` of the Floer equation, indexed by a gluing
+parameter $`R`, to actual solutions by the Newton iteration for a conformal metric
+$`\rho (ds^2 + dt^2)` on an open set $`U \subseteq \mathbb{R} \times \mathbb{R}` with finite
+complement, for a weight $`\rho` of bounded geometry on $`U`
+({name}`TauCeti.SymplecticForm.exists_norm_le_ae_floerConformal_add_of_finite_compl`, for
+$`2 < p < \infty`). Its inputs must be uniform in $`R`, for Floer data $`(J, K_s^R, K_t^R)` whose
+Hamiltonians may depend on $`R`:
 
-* **a small defect**: `ρ^(-1/2) F_R(w_R)` is `O(e^{-κ R})` in `Lᵖ(U, ρ ds dt)`;
-* **a bounded `t`-derivative in the metric**: `ρ^(-1/2) ∂t w_R` is bounded on `U` independently
-  of `R`;
-* **uniformly bounded right inverses** of the linearized operator
-  `D_{w_R} : W^{1,p}_0(U) → Lᵖ(U, ρ ds dt)`
-  (`TauCeti.SymplecticForm.floerConformalW1pOperator`).
+* *a small defect*: $`\rho^{-1/2} F_R(w_R)` is $`O(e^{-\kappa R})` in $`L^p(U, \rho ds dt)`;
+* *a bounded $`t`-derivative in the metric*: $`\rho^{-1/2} \partial t w_R` is bounded on $`U`
+  independently of $`R`;
+* *uniformly bounded right inverses* of the linearized operator
+  $`D_{w_R} : W^{1,p}_0(U) \to L^p(U, \rho ds dt)`
+  ({name}`TauCeti.SymplecticForm.floerConformalW1pOperator`).
 
-Under these hypotheses, for every large `R` some `ξ ∈ W^{1,p}_0(U)` of norm at most `C' e^{-κ R}`
-makes `w_R + ξ` a solution of the Floer equation in jet form almost everywhere on `U`. By elliptic
-regularity for the Floer equation in the orthonormal frame
-(`TauCeti.SymplecticForm.exists_contDiffOn_floerOperator_eq_zero_norm_sub_le_of_ae_floerConformal`),
-which needs no equation for the reference map `w_R`, these weak solutions are classical for data of
-class `C^ℓ`, `1 ≤ ℓ ≤ ∞`, with Hamiltonians of class `C^(ℓ+1)`, and they lie within `C'' e^{-κ R}`
-of `w_R` at every point, by the bound of the continuous representative of `ξ` by its `W^{1,p}`
-norm.
+Under these hypotheses, for every large $`R` some $`\xi \in W^{1,p}_0(U)` of norm at most
+$`C' e^{-\kappa R}` makes $`w_R + \xi` a solution of the Floer equation in jet form almost
+everywhere on $`U`. By elliptic regularity for the Floer equation in the orthonormal frame
+({name}`TauCeti.SymplecticForm.exists_contDiffOn_floerOperator_eq_zero_norm_sub_le_of_ae_floerConformal`),
+which needs no equation for the reference map $`w_R`, these weak solutions are classical for data of
+class $`C^{\mathcal{l}}`, $`1 \le \mathcal{l} \le \infty`, with Hamiltonians of class
+$`C^{\mathcal{l}+1}`, and they lie within $`C'' e^{-\kappa R}` of $`w_R` at every point, by the
+bound of the continuous representative of $`\xi` by its $`W^{1,p}` norm.
 
-The same uniform inputs make the solutions near `w_R` transversal and locally unique, with
-constants independent of `R`. There is a radius `r > 0` such that for every large `R` the derivative
-of the conformal Floer section around `w_R` (`TauCeti.SymplecticForm.floerConformalSection`) has a
-right inverse of norm at most `2 C₁` on the ball of radius `r`, which contains the Newton
-correction; and some right inverse `Q` of `D_{w_R}` of norm at most `C₁` parametrizes the solutions
-`w_R + ξ` with `‖ξ‖ ≤ r` by their kernel components `ξ - Q (D_{w_R} ξ) ∈ ker D_{w_R}`, every kernel
-element of norm at most `r / 2` being attained. These are the single-map statements, in the
-namespace `TauCeti.SymplecticForm`,
-`exists_rightInverse_fderiv_floerConformalSection_of_finite_compl`,
-`one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floerConformal_add_of_finite_compl` and
-`exists_norm_sub_le_ae_floerConformal_add_and_sub_apply_eq_of_finite_compl`, at a radius chosen
-once for the whole family.
+The same uniform inputs make the solutions near $`w_R` transversal and locally unique, with
+constants independent of $`R`. There is a radius $`r > 0` such that for every large $`R` the
+derivative of the conformal Floer section around $`w_R`
+({name}`TauCeti.SymplecticForm.floerConformalSection`) has a right inverse of norm at most $`2 C_1`
+on the ball of radius $`r`, which contains the Newton correction; and some right inverse $`Q` of
+$`D_{w_R}` of norm at most $`C_1` parametrizes the solutions $`w_R + \xi` with $`\|\xi\| \le r` by
+their kernel components $`\xi - Q (D_{w_R} \xi) \in \ker D_{w_R}`, every kernel element of norm at
+most $`r / 2` being attained. These are the single-map statements, in the namespace
+{name}`TauCeti.SymplecticForm`,
+{name (full := TauCeti.SymplecticForm.exists_rightInverse_fderiv_floerConformalSection_of_finite_compl)}`exists_rightInverse_fderiv_floerConformalSection_of_finite_compl`,
+{name (full := TauCeti.SymplecticForm.one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floerConformal_add_of_finite_compl)}`one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floerConformal_add_of_finite_compl`
+and
+{name (full := TauCeti.SymplecticForm.exists_norm_sub_le_ae_floerConformal_add_and_sub_apply_eq_of_finite_compl)}`exists_norm_sub_le_ae_floerConformal_add_and_sub_apply_eq_of_finite_compl`,
+at a radius chosen once for the whole family.
 
-Solutions converging to the family enter that graph. If `u_k` are solutions of the data at `R_k`,
-of class `C²` on `U`, with `R_k → ∞`, and the orthonormal jets of `u_k - w_{R_k}` tend to zero in
-`Lᵖ(U, ρ ds dt)`, then eventually the class `ξ_k ∈ W^{1,p}_0(U)` of that jet and its kernel
-component are as small as we like, and `ξ_k` is the only solution in the ball of radius `r` with its
-kernel component: `u_k` is the solution that the gluing construction attaches to a small kernel
-element. This is the surjectivity of the gluing construction along the family. It needs that the
-classes of these jets lie in `W^{1,p}_0(U)`, which holds on a domain exhausted by cutoffs of
-bounded gradient in the metric
-(`TauCeti.ConformalSobolev.toLp_orthonormalJet_mem_W1p_of_exhaustion`).
+Solutions converging to the family enter that graph. If $`u_k` are solutions of the data at $`R_k`,
+of class $`C^2` on $`U`, with $`R_k \to \infty`, and the orthonormal jets of $`u_k - w_{R_k}` tend
+to zero in $`L^p(U, \rho ds dt)`, then eventually the class $`\xi_k \in W^{1,p}_0(U)` of that jet
+and its kernel component are as small as we like, and $`\xi_k` is the only solution in the ball of
+radius $`r` with its kernel component: $`u_k` is the solution that the gluing construction attaches
+to a small kernel element. This is the surjectivity of the gluing construction along the family. It
+needs that the classes of these jets lie in $`W^{1,p}_0(U)`, which holds on a domain exhausted by
+cutoffs of bounded gradient in the metric
+({name}`TauCeti.ConformalSobolev.toLp_orthonormalJet_mem_W1p_of_exhaustion`).
 
-This covers the pair of pants `ℂ ∖ {0, 1}` and the capped surface `ℂ ∖ {1}`, each with its
-cylindrical weight (`TauCeti.Floer.hasBoundedGeometry_cylindricalWeight`,
-`TauCeti.Floer.hasBoundedGeometry_cappedCylindricalWeight`,
-`TauCeti.Floer.toLp_orthonormalJet_mem_W1p_thricePuncturedSphereReal`,
-`TauCeti.Floer.toLp_orthonormalJet_mem_W1p_cappedDomain`).
+This covers the pair of pants $`\mathbb{C} \setminus \{0, 1\}` and the capped surface
+$`\mathbb{C} \setminus \{1\}`, each with its cylindrical weight
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.W1p")}`TauCeti.Floer.hasBoundedGeometry_cylindricalWeight`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.W1p")}`TauCeti.Floer.hasBoundedGeometry_cappedCylindricalWeight`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Exhaustion")}`TauCeti.Floer.toLp_orthonormalJet_mem_W1p_thricePuncturedSphereReal`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Exhaustion")}`TauCeti.Floer.toLp_orthonormalJet_mem_W1p_cappedDomain`).
 
-**Varying domains.** The existence statements hold more generally along a family of domains `U_R`
-with weights `ρ_R` and almost complex structures `J_R` that depend on `R`, provided the norms of
-the Sobolev embeddings `W^{1,p}_0(U_R) → C⁰_b` are bounded independently of `R`, as they are for
-weights with common constants of bounded geometry
-(`TauCeti.ConformalSobolev.exists_forall_norm_continuousValue_le`): the smallness condition of the
-iteration and the pointwise bound on the correction only involve that norm. This covers gluing two
-pairs of pants on the plumbed sphere, whose fourth puncture moves with the neck length. The
+*Varying domains.* The existence statements hold more generally along a family of domains $`U_R`
+with weights $`\rho_R` and almost complex structures $`J_R` that depend on $`R`, provided the norms
+of the Sobolev embeddings $`W^{1,p}_0(U_R) \to C^0_b` are bounded independently of $`R`, as they are
+for weights with common constants of bounded geometry
+({name}`TauCeti.ConformalSobolev.exists_forall_norm_continuousValue_le`): the smallness condition of
+the iteration and the pointwise bound on the correction only involve that norm. This covers gluing
+two pairs of pants on the plumbed sphere, whose fourth puncture moves with the neck length. The
 statements for a fixed domain are derived from these.
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `exists_eventually_exists_norm_le_ae_floerConformal_add_of_forall_hasBoundedGeometry` and
-  `exists_eventually_exists_floerOperator_eq_zero_of_forall_hasBoundedGeometry`: the Newton
-  iteration and its classical solutions along a family of domains, weights and structures, given
-  uniformly bounded Sobolev embeddings.
-* `exists_eventually_exists_norm_le_ae_floerConformal_add`: given uniformly bounded right
-  inverses, a family of approximate solutions with a bounded `t`-derivative and an exponentially
-  small defect is within `C' e^{-κ R}` of weak solutions.
-* `exists_eventually_exists_floerOperator_eq_zero`: for `C^ℓ` data and families, it is within
-  `C' e^{-κ R}` of classical `C^ℓ` solutions at every point.
-* `exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerConformalSection`: the
-  solutions within a fixed radius of `w_R` are transversal zeros, uniformly in `R`.
-* `exists_pos_eventually_exists_rightInverse_ae_floerConformal_add_sub_apply_eq`: near `w_R` the
-  solutions form a graph over a ball in `ker D_{w_R}`, uniformly in `R`.
-* `exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub`: solutions
-  converging to the family in `W^{1,p}` are eventually glued solutions.
+* {forward (full := TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_add_of_forall_hasBoundedGeometry)}`exists_eventually_exists_norm_le_ae_floerConformal_add_of_forall_hasBoundedGeometry`
+  and
+  {forward (full := TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_of_forall_hasBoundedGeometry)}`exists_eventually_exists_floerOperator_eq_zero_of_forall_hasBoundedGeometry`:
+  the Newton iteration and its classical solutions along a family of domains, weights and
+  structures, given uniformly bounded Sobolev embeddings.
+* {forward (full := TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_add)}`exists_eventually_exists_norm_le_ae_floerConformal_add`:
+  given uniformly bounded right inverses, a family of approximate solutions with a bounded
+  $`t`-derivative and an exponentially small defect is within $`C' e^{-\kappa R}` of weak solutions.
+* {forward (full := TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero)}`exists_eventually_exists_floerOperator_eq_zero`:
+  for $`C^{\mathcal{l}}` data and families, it is within $`C' e^{-\kappa R}` of classical
+  $`C^{\mathcal{l}}` solutions at every point.
+* {forward (full := TauCeti.SymplecticForm.exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerConformalSection)}`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerConformalSection`:
+  the solutions within a fixed radius of $`w_R` are transversal zeros, uniformly in $`R`.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_floerConformal_add_sub_apply_eq)}`exists_pos_eventually_exists_rightInverse_ae_floerConformal_add_sub_apply_eq`:
+  near $`w_R` the solutions form a graph over a ball in $`\ker D_{w_R}`, uniformly in $`R`.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub)}`exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub`:
+  solutions converging to the family in $`W^{1,p}` are eventually glued solutions.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on gluing by the Newton iteration near an approximate solution and on the surjectivity of the
   gluing map.
 -/
@@ -115,23 +124,24 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ → ℝ × ℝ → V → ℝ}
   {U : Set (ℝ × ℝ)} {ρ : ℝ × ℝ → ℝ}
 
-/-- **The Newton iteration along a family of domains.** Let `U_R` be open sets of the plane with
-finite complements and `ρ_R` weights of bounded geometry on them, for `R` in a neighbourhood of `∞`,
-whose Sobolev embeddings `W^{1,p}_0(U_R) → C⁰_b` (`TauCeti.ConformalSobolev.continuousValue`) have
-norms at most a constant `E` independent of `R`, as for weights with common constants of bounded
-geometry (`TauCeti.ConformalSobolev.exists_forall_norm_continuousValue_le`). Let `w_R` be maps
-continuous on `U_R` whose `t`-derivatives in the metric `ρ_R (ds² + dt²)` are bounded on `U_R` by a
-constant `B'` independent of `R`, and whose defects `ρ_R^(-1/2) F_R(w_R)` for Floer data
-`(J_R, K_s^R, K_t^R)` lie in `Lᵖ(U_R, ρ_R ds dt)` with norm at most `CF e^{-κ R}`, `κ > 0`. Let
-`2 < p < ∞`, and let the data satisfy the bounds of the Newton iteration
-`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add` uniformly in `R`. Suppose
-that for every large `R` the linearized operator `D_{w_R} : W^{1,p}_0(U_R) → Lᵖ(U_R, ρ_R ds dt)`
-of the data at `R` has a right inverse of norm at most `C₁`. Then for every large `R` there is
-`ξ ∈ W^{1,p}_0(U_R)` of norm at most `C' e^{-κ R}` such that `w_R + ξ` solves the Floer equation of
-the data at `R` in jet form, read in the orthonormal frame of the metric, almost everywhere on
-`U_R`. The map pre-glued from two pairs of pants on the plumbed sphere, whose fourth puncture moves
-with the neck length, supplies the embedding bound, the bounded `t`-derivative and the small defect
-of such a family. -/
+/-- *The Newton iteration along a family of domains.* Let $`U_R` be open sets of the plane with
+finite complements and $`\rho_R` weights of bounded geometry on them, for $`R` in a neighbourhood of
+$`\infty`, whose Sobolev embeddings $`W^{1,p}_0(U_R) \to C^0_b`
+({name}`TauCeti.ConformalSobolev.continuousValue`) have norms at most a constant {lean}`E`
+independent of $`R`, as for weights with common constants of bounded geometry
+({name}`TauCeti.ConformalSobolev.exists_forall_norm_continuousValue_le`). Let $`w_R` be maps
+continuous on $`U_R` whose $`t`-derivatives in the metric $`\rho_R (ds^2 + dt^2)` are bounded on
+$`U_R` by a constant {lean}`B'` independent of $`R`, and whose defects $`\rho_R^{-1/2} F_R(w_R)` for
+Floer data $`(J_R, K_s^R, K_t^R)` lie in $`L^p(U_R, \rho_R ds dt)` with norm at most
+$`CF e^{-\kappa R}`, $`\kappa > 0`. Let $`2 < p < \infty`, and let the data satisfy the bounds of
+the Newton iteration {name}`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add`
+uniformly in $`R`. Suppose that for every large $`R` the linearized operator
+$`D_{w_R} : W^{1,p}_0(U_R) \to L^p(U_R, \rho_R ds dt)` of the data at $`R` has a right inverse of
+norm at most {lean}`C₁`. Then for every large $`R` there is $`\xi \in W^{1,p}_0(U_R)` of norm at
+most $`C' e^{-\kappa R}` such that $`w_R + \xi` solves the Floer equation of the data at $`R` in jet
+form, read in the orthonormal frame of the metric, almost everywhere on $`U_R`. The map pre-glued
+from two pairs of pants on the plumbed sphere, whose fourth puncture moves with the neck length,
+supplies the embedding bound, the bounded $`t`-derivative and the small defect of such a family. -/
 theorem exists_eventually_exists_norm_le_ae_floerConformal_add_of_forall_hasBoundedGeometry
     (ω : SymplecticForm V) {U : ℝ → Set (ℝ × ℝ)} {ρ : ℝ → ℝ × ℝ → ℝ}
     (hρ : ∀ R, HasBoundedGeometry (U R) (ρ R)) (hU : ∀ᶠ R in atTop, (U R)ᶜ.Finite)
@@ -213,14 +223,15 @@ theorem exists_eventually_exists_norm_le_ae_floerConformal_add_of_forall_hasBoun
   calc 2 * ‖Q‖ * _ ≤ 2 * C₁ * (CF * exp (-(κ * R))) := by gcongr
     _ = 2 * C₁ * CF * exp (-(κ * R)) := by ring
 
-/-- **Classical solutions near a family of approximate solutions on a family of domains.** Under
-the hypotheses of `TauCeti.SymplecticForm.`
-`exists_eventually_exists_norm_le_ae_floerConformal_add_of_forall_hasBoundedGeometry`, with
-`1 ≤ ℓ ≤ ∞`, let moreover, for every large `R`, the map `w_R` be of class `C^ℓ` on `U_R`, and on
-`U_R × V` the structures `J_R` of class `C^ℓ` and the Hamiltonians `K_s^R`, `K_t^R` of class
-`C^(ℓ+1)`. Then for every large `R` there is a map `w`, of class `C^ℓ` on `U_R`, which solves the
-Floer equation `∂s w - X_{K_s^R}(w) + J_R(w) (∂t w - X_{K_t^R}(w)) = 0` at every point of `U_R` and
-lies within `C' e^{-κ R}` of `w_R` at every point of the plane. -/
+/-- *Classical solutions near a family of approximate solutions on a family of domains.* Under the
+hypotheses of {name}`TauCeti.SymplecticForm`
+{name}`exists_eventually_exists_norm_le_ae_floerConformal_add_of_forall_hasBoundedGeometry`, with
+$`1 \le \mathcal{l} \le \infty`, let moreover, for every large $`R`, the map $`w_R` be of class
+$`C^{\mathcal{l}}` on $`U_R`, and on $`U_R \times V` the structures $`J_R` of class
+$`C^{\mathcal{l}}` and the Hamiltonians $`K_s^R`, $`K_t^R` of class $`C^{\mathcal{l}+1}`. Then for
+every large $`R` there is a map {lean}`w`, of class $`C^{\mathcal{l}}` on $`U_R`, which solves the
+Floer equation $`\partial s w - X_{K_s^R}(w) + J_R(w) (\partial t w - X_{K_t^R}(w)) = 0` at every
+point of $`U_R` and lies within $`C' e^{-\kappa R}` of $`w_R` at every point of the plane. -/
 theorem exists_eventually_exists_floerOperator_eq_zero_of_forall_hasBoundedGeometry
     (ω : SymplecticForm V) {U : ℝ → Set (ℝ × ℝ)} {ρ : ℝ → ℝ × ℝ → ℝ}
     (hρ : ∀ R, HasBoundedGeometry (U R) (ρ R)) (hU : ∀ᶠ R in atTop, (U R)ᶜ.Finite) {ℓ : ℕ∞}
@@ -286,22 +297,24 @@ theorem exists_eventually_exists_floerOperator_eq_zero_of_forall_hasBoundedGeome
   rw [mul_assoc]
   exact mul_le_mul_of_nonneg_right (hER.trans (le_max_left _ _)) ((norm_nonneg ξ).trans hξn)
 
-/-- **The Newton iteration along a family of approximate solutions.** Let `U` be an open set of the
-plane with finite complement and `ρ` a weight of bounded geometry on it, such as the cylindrical
-weights of the pair of pants `S` and of the capped surface `ℂ ∖ {1}`. Let `w_R`, for `R` in a
-neighbourhood of `∞`, be maps continuous on `U` whose `t`-derivatives in the metric
-`ρ (ds² + dt²)` are bounded on `U` by a constant `B'` independent of `R`, and whose defects
-`ρ^(-1/2) F_R(w_R)` for Floer data `(J, K_s^R, K_t^R)`, whose Hamiltonians may depend on `R`, lie
-in `Lᵖ(U, ρ ds dt)` with norm at most `CF e^{-κ R}`, `κ > 0`. Let `2 < p < ∞`, and let the data
-satisfy the bounds of the Newton iteration
-`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add` uniformly in `R`. Suppose
-that for every large `R` the linearized operator `D_{w_R} : W^{1,p}_0(U) → Lᵖ(U, ρ ds dt)` of the
-data at `R` has a right inverse of norm at most `C₁`. Then for every large `R` there is
-`ξ ∈ W^{1,p}_0(U)` of norm at most `C' e^{-κ R}` such that `w_R + ξ` solves the Floer equation of
-the data at `R` in jet form, read in the orthonormal frame of the metric, almost everywhere on
-`U`. The pre-glued pair of pants is such a family of approximate solutions, and so are the map
-pre-glued at the recentred output end of the input-exchange family and the capped surface
-pre-glued at its input end. -/
+/-- *The Newton iteration along a family of approximate solutions.* Let {lean}`U` be an open set of
+the plane with finite complement and {lean}`ρ` a weight of bounded geometry on it, such as the
+cylindrical weights of the pair of pants $`S` and of the capped surface
+$`\mathbb{C} \setminus \{1\}`. Let $`w_R`, for $`R` in a neighbourhood of $`\infty`, be maps
+continuous on {lean}`U` whose $`t`-derivatives in the metric $`\rho (ds^2 + dt^2)` are bounded on
+{lean}`U` by a constant {lean}`B'` independent of $`R`, and whose defects $`\rho^{-1/2} F_R(w_R)`
+for Floer data $`(J, K_s^R, K_t^R)`, whose Hamiltonians may depend on $`R`, lie in
+$`L^p(U, \rho ds dt)` with norm at most $`CF e^{-\kappa R}`, $`\kappa > 0`. Let $`2 < p < \infty`,
+and let the data satisfy the bounds of the Newton iteration
+{name}`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add` uniformly in $`R`.
+Suppose that for every large $`R` the linearized operator
+$`D_{w_R} : W^{1,p}_0(U) \to L^p(U, \rho ds dt)` of the data at $`R` has a right inverse of norm at
+most {lean}`C₁`. Then for every large $`R` there is $`\xi \in W^{1,p}_0(U)` of norm at most
+$`C' e^{-\kappa R}` such that $`w_R + \xi` solves the Floer equation of the data at $`R` in jet
+form, read in the orthonormal frame of the metric, almost everywhere on {lean}`U`. The pre-glued
+pair of pants is such a family of approximate solutions, and so are the map pre-glued at the
+recentred output end of the input-exchange family and the capped surface pre-glued at its input end.
+-/
 theorem exists_eventually_exists_norm_le_ae_floerConformal_add (ω : SymplecticForm V)
     (hρ : HasBoundedGeometry U ρ) (hU : Uᶜ.Finite) {w : ℝ → ℝ × ℝ → V} {B' CF κ : ℝ}
     (hκ : 0 < κ) (hw : ∀ᶠ R in atTop, ContinuousOn (w R) U)
@@ -352,13 +365,14 @@ theorem exists_eventually_exists_norm_le_ae_floerConformal_add (ω : SymplecticF
     (.of_forall fun _ ↦ hJ'K) (.of_forall fun _ ↦ hJ'L) (.of_forall hG) (.of_forall hG'K)
     (.of_forall hG'L) (.of_forall hKs) (.of_forall hKt) hQ
 
-/-- **Classical solutions near a family of approximate solutions.** Under the hypotheses of
-`TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_add`, with
-`1 ≤ ℓ ≤ ∞`, let moreover the maps `w_R` be of class `C^ℓ` on `U`, and on `U × V` the structures
-`J` of class `C^ℓ` and, for every `R`, the Hamiltonians `K_s^R`, `K_t^R` of class `C^(ℓ+1)`. Then
-for every large `R` there is a map `w`, of class `C^ℓ` on `U`, which solves the Floer equation
-`∂s w - X_{K_s^R}(w) + J(w) (∂t w - X_{K_t^R}(w)) = 0` at every point of `U` and lies within
-`C' e^{-κ R}` of `w_R` at every point of the plane. -/
+/-- *Classical solutions near a family of approximate solutions.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_add`, with
+$`1 \le \mathcal{l} \le \infty`, let moreover the maps $`w_R` be of class $`C^{\mathcal{l}}` on
+{lean}`U`, and on $`U \times V` the structures {lean}`J` of class $`C^{\mathcal{l}}` and, for every
+$`R`, the Hamiltonians $`K_s^R`, $`K_t^R` of class $`C^{\mathcal{l}+1}`. Then for every large $`R`
+there is a map {lean}`w`, of class $`C^{\mathcal{l}}` on {lean}`U`, which solves the Floer equation
+$`\partial s w - X_{K_s^R}(w) + J(w) (\partial t w - X_{K_t^R}(w)) = 0` at every point of {lean}`U`
+and lies within $`C' e^{-\kappa R}` of $`w_R` at every point of the plane. -/
 theorem exists_eventually_exists_floerOperator_eq_zero (ω : SymplecticForm V)
     (hρ : HasBoundedGeometry U ρ) (hU : Uᶜ.Finite) {ℓ : ℕ∞} (hℓ : 1 ≤ ℓ) {w : ℝ → ℝ × ℝ → V}
     {B' CF κ : ℝ} (hκ : 0 < κ) (hw : ∀ᶠ R in atTop, ContDiffOn ℝ ℓ (w R) U)
@@ -403,9 +417,9 @@ theorem exists_eventually_exists_floerOperator_eq_zero (ω : SymplecticForm V)
     (.of_forall fun _ ↦ hJ) (.of_forall fun _ ↦ hJ'K) (.of_forall fun _ ↦ hJ'L)
     (.of_forall hG) (.of_forall hG'K) (.of_forall hG'L) (.of_forall hKs) (.of_forall hKt) hQ
 
-/-- The radius of the Newton contraction, chosen once for a family: there is `r > 0` with
-`2 c Λ r ≤ 1` for every `c ≤ C₁`, where `Λ = ‖e‖ (2 K + M max(B', 0) + N)` with `e` the Sobolev
-embedding. -/
+/-- The radius of the Newton contraction, chosen once for a family: there is $`r > 0` with
+$`2 c \Lambda r \le 1` for every $`c \le C_1`, where $`\Lambda = \|e\| (2 K + M \max(B', 0) + N)`
+with $`e` the Sobolev embedding. -/
 private theorem exists_pos_forall_two_mul_mul_le_one (hρ : HasBoundedGeometry U ρ) (p : ℝ≥0∞)
     [Fact (1 ≤ p)] (K M N : ℝ≥0) (B' C₁ : ℝ) :
     ∃ r : ℝ, 0 < r ∧ ∀ c ≤ C₁,
@@ -420,22 +434,24 @@ private theorem exists_pos_forall_two_mul_mul_le_one (hρ : HasBoundedGeometry U
         rw [mul_one_div]
         exact div_le_one_of_le₀ (by linarith) (by positivity)
 
-/-- **Transversality along a family of approximate solutions.** Under the hypotheses of
-`TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_add`, for an open set
-`U` of the plane with finite complement and a weight `ρ` of bounded geometry on it, there are `C'`
-and `r > 0` such that for every large `R` the following hold, for the conformal Floer section `S_R`
-of the data at `R` around `w_R` (`TauCeti.SymplecticForm.floerConformalSection`):
+/-- *Transversality along a family of approximate solutions.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_add`, for an open
+set {lean}`U` of the plane with finite complement and a weight {lean}`ρ` of bounded geometry on it,
+there are $`C'` and $`r > 0` such that for every large $`R` the following hold, for the conformal
+Floer section $`S_R` of the data at $`R` around $`w_R`
+({name}`TauCeti.SymplecticForm.floerConformalSection`):
 
-* at every `y ∈ W^{1,p}_0(U)` with `‖y‖ ≤ r`, the derivative of `S_R` has a bounded linear right
-  inverse of norm at most `2 C₁`, so it is onto;
-* some `ξ ∈ W^{1,p}_0(U)` with `‖ξ‖ ≤ C' e^{-κ R}` and `‖ξ‖ ≤ r` makes `w_R + ξ` a solution of the
-  Floer equation of the data at `R` in jet form, as in
-  `TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_add`.
+* at every $`y \in W^{1,p}_0(U)` with $`\|y\| \le r`, the derivative of $`S_R` has a bounded linear
+  right inverse of norm at most $`2 C_1`, so it is onto;
+* some $`\xi \in W^{1,p}_0(U)` with $`\|\xi\| \le C' e^{-\kappa R}` and $`\|\xi\| \le r` makes
+  $`w_R + \xi` a solution of the Floer equation of the data at $`R` in jet form, as in
+  {name}`TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_add`.
 
-The solutions `w_R + y` in jet form are the zeros of `y ↦ c_R + S_R(y)`, with `c_R` the defect of
-`w_R` (`TauCeti.SymplecticForm.add_floerConformalSection_eq_zero_iff`), whose derivative is that of
-`S_R`. So the solution given by the Newton iteration is a transversal zero, and so is every zero
-within `r` of `0`; the radius `r` and the bound on the right inverses do not depend on `R`. -/
+The solutions $`w_R + y` in jet form are the zeros of $`y \mapsto c_R + S_R(y)`, with $`c_R` the
+defect of $`w_R` ({name}`TauCeti.SymplecticForm.add_floerConformalSection_eq_zero_iff`), whose
+derivative is that of $`S_R`. So the solution given by the Newton iteration is a transversal zero,
+and so is every zero within $`r` of $`0`; the radius $`r` and the bound on the right inverses do not
+depend on $`R`. -/
 theorem exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerConformalSection
     (ω : SymplecticForm V) (hρ : HasBoundedGeometry U ρ) (hU : Uᶜ.Finite) {w : ℝ → ℝ × ℝ → V}
     {B' CF κ : ℝ} (hκ : 0 < κ) (hw : ∀ᶠ R in atTop, ContinuousOn (w R) U)
@@ -506,22 +522,23 @@ theorem exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerConform
       hBR hJC hJ hJ'K hJ'L (hG R) (hG'K R) (hG'L R) (hKs R) (hKt R) hQR hsmall
   exact ⟨Q', hQ', hQ'n.trans (by gcongr)⟩
 
-/-- **Near a family of approximate solutions, the solutions form a graph over the kernel.** Under
-the hypotheses of `TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_add`,
-for an open set `U` of the plane with finite complement and a weight `ρ` of bounded geometry on it,
-there is `r > 0` such that for every large `R` the linearized operator `D_{w_R}` of the data at `R`
-has a right inverse `Q` of norm at most `C₁` for which the solutions `w_R + ξ` of the Floer
-equation of the data at `R` in jet form with `‖ξ‖ ≤ r` are parametrized by their kernel components
-`ξ - Q (D_{w_R} ξ) ∈ ker D_{w_R}`:
+/-- *Near a family of approximate solutions, the solutions form a graph over the kernel.* Under the
+hypotheses of {name}`TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_add`,
+for an open set {lean}`U` of the plane with finite complement and a weight {lean}`ρ` of bounded
+geometry on it, there is $`r > 0` such that for every large $`R` the linearized operator $`D_{w_R}`
+of the data at $`R` has a right inverse $`Q` of norm at most {lean}`C₁` for which the solutions
+$`w_R + \xi` of the Floer equation of the data at $`R` in jet form with $`\|\xi\| \le r` are
+parametrized by their kernel components $`\xi - Q (D_{w_R} \xi) \in \ker D_{w_R}`:
 
-* two such solutions `w_R + ξ` and `w_R + η` satisfy
-  `‖ξ - η‖ ≤ 2 ‖(ξ - Q (D_{w_R} ξ)) - (η - Q (D_{w_R} η))‖`, so a solution is determined by its
-  kernel component;
-* every `k ∈ ker D_{w_R}` with `‖k‖ ≤ r / 2` is the kernel component of such a solution.
+* two such solutions $`w_R + \xi` and $`w_R + \eta` satisfy
+  $`\|\xi - \eta\| \le 2 \|(\xi - Q (D_{w_R} \xi)) - (\eta - Q (D_{w_R} \eta))\|`, so a solution is
+  determined by its kernel component;
+* every $`k \in \ker D_{w_R}` with $`\|k\| \le r / 2` is the kernel component of such a solution.
 
-The radius `r` does not depend on `R`. So every solution within `r` of `w_R` whose kernel component
-has norm at most `r / 2` is reached from the solution with kernel component `0` by moving its kernel
-component in `ker D_{w_R}`: this is the local form of the surjectivity of the gluing map. -/
+The radius $`r` does not depend on $`R`. So every solution within $`r` of $`w_R` whose kernel
+component has norm at most $`r / 2` is reached from the solution with kernel component $`0` by
+moving its kernel component in $`\ker D_{w_R}`: this is the local form of the surjectivity of the
+gluing map. -/
 theorem exists_pos_eventually_exists_rightInverse_ae_floerConformal_add_sub_apply_eq
     (ω : SymplecticForm V) (hρ : HasBoundedGeometry U ρ) (hU : Uᶜ.Finite) {w : ℝ → ℝ × ℝ → V}
     {B' CF κ : ℝ} (hκ : 0 < κ) (hw : ∀ᶠ R in atTop, ContinuousOn (w R) U)
@@ -635,9 +652,9 @@ theorem exists_pos_eventually_exists_rightInverse_ae_floerConformal_add_sub_appl
       _ ≤ r := by linarith
 
 /-- The linearized operators along a family of approximate solutions are bounded uniformly in the
-gluing parameter, for Floer data `(J, K_s^R, K_t^R)` whose Hamiltonians may depend on it: their
-coefficient fields are bounded by the bounds on `J`, on the derivatives `J'` and `G'_R`, and on
-`ρ^(-1/2) ∂t w_R`. -/
+gluing parameter, for Floer data $`(J, K_s^R, K_t^R)` whose Hamiltonians may depend on it: their
+coefficient fields are bounded by the bounds on {lean}`J`, on the derivatives {lean}`J'` and
+$`G'_R`, and on $`\rho^{-1/2} \partial t w_R`. -/
 private theorem eventually_norm_floerConformalW1pOperator_apply_le (ω : SymplecticForm V)
     (hρ : IsWeight U ρ) {w : ℝ → ℝ × ℝ → V} {B' : ℝ} (hw : ∀ᶠ R in atTop, ContinuousOn (w R) U)
     (hwB : ∀ᶠ R in atTop, ∀ z ∈ U, ‖(√(ρ z))⁻¹ • fderiv ℝ (w R) z (0, 1)‖ ≤ B')
@@ -666,29 +683,33 @@ private theorem eventually_norm_floerConformalW1pOperator_apply_le (ω : Symplec
     (fun z y ↦ (hJC z y).trans (le_max_left _ _)) hJ hJ'K (hG R) (hG'K R) (hKs R) (hKt R)
     (hS.mono fun z hz ↦ (hBR z hz).trans (le_max_left _ _)) y
 
-/-- **Solutions converging to a family of approximate solutions are eventually glued solutions.**
-Let `U` be an open set of the plane with finite complement and `ρ` a weight of bounded geometry on
-it on which every map of class `C²` with an orthonormal jet in `Lᵖ(U, ρ ds dt)` has the class of
-that jet in `W^{1,p}_0(U)`, as for the cylindrical weights of the pair of pants `S`
-(`TauCeti.Floer.toLp_orthonormalJet_mem_W1p_thricePuncturedSphereReal`) and of the capped surface
-`ℂ ∖ {1}` (`TauCeti.Floer.toLp_orthonormalJet_mem_W1p_cappedDomain`). Let `2 < p < ∞`, and let
-`w_R` be a family of approximate solutions of the Floer data `(J, K_s^R, K_t^R)` on `U`, under the
-hypotheses of `exists_pos_eventually_exists_rightInverse_ae_floerConformal_add_sub_apply_eq`, with
-`w_R` of class `C²` on `U` for every large `R`. Let `u_k` be maps of class `C²` on `U` and
-`R_k → ∞` gluing parameters such that each `u_k` solves the Floer equation of the data at `R_k` on
-`U`, and the orthonormal jets of `u_k - w_{R_k}` eventually lie in `Lᵖ(U, ρ ds dt)`, with `Lᵖ`
-norms tending to zero.
+/-- *Solutions converging to a family of approximate solutions are eventually glued solutions.* Let
+{lean}`U` be an open set of the plane with finite complement and {lean}`ρ` a weight of bounded
+geometry on it on which every map of class $`C^2` with an orthonormal jet in $`L^p(U, \rho ds dt)`
+has the class of that jet in $`W^{1,p}_0(U)`, as for the cylindrical weights of the pair of pants
+$`S`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Exhaustion")}`TauCeti.Floer.toLp_orthonormalJet_mem_W1p_thricePuncturedSphereReal`)
+and of the capped surface $`\mathbb{C} \setminus \{1\}`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Exhaustion")}`TauCeti.Floer.toLp_orthonormalJet_mem_W1p_cappedDomain`).
+Let $`2 < p < \infty`, and let $`w_R` be a family of approximate solutions of the Floer data
+$`(J, K_s^R, K_t^R)` on {lean}`U`, under the hypotheses of
+{name}`exists_pos_eventually_exists_rightInverse_ae_floerConformal_add_sub_apply_eq`, with $`w_R` of
+class $`C^2` on {lean}`U` for every large {lean}`R`. Let $`u_k` be maps of class $`C^2` on {lean}`U`
+and $`R_k \to \infty` gluing parameters such that each $`u_k` solves the Floer equation of the data
+at $`R_k` on {lean}`U`, and the orthonormal jets of $`u_k - w_{R_k}` eventually lie in
+$`L^p(U, \rho ds dt)`, with $`L^p` norms tending to zero.
 
-Then there is `r > 0`, the radius of the local surjectivity of gluing, such that for every `ε > 0`
-and every large `k` the following holds for some right inverse `Q` of the linearized operator
-`D_{w_{R_k}}` of the data at `R_k`, of norm at most `C₁`. The class `ξ ∈ W^{1,p}_0(U)` of the
-orthonormal jet of `u_k - w_{R_k}` has norm at most `ε`, its kernel component
-`ξ - Q (D_{w_{R_k}} ξ)` has norm at most `ε`, `w_{R_k} + ξ` solves the Floer equation of the data at
-`R_k` in the orthonormal frame, and `ξ` is the only such solution of norm at most `r` with that
-kernel component. For `ε ≤ r / 2`, `u_k` is thus the solution that the gluing construction attaches
-to a kernel element of norm at most `r / 2`. It uses that `D_{w_R}` is bounded uniformly in `R`,
-by the bound on `ρ^(-1/2) ∂t w_R`
-(`TauCeti.SymplecticForm.norm_floerConformalW1pOperator_apply_le`). -/
+Then there is $`r > 0`, the radius of the local surjectivity of gluing, such that for every
+$`\varepsilon > 0` and every large $`k` the following holds for some right inverse $`Q` of the
+linearized operator $`D_{w_{R_k}}` of the data at $`R_k`, of norm at most {lean}`C₁`. The class
+$`\xi \in W^{1,p}_0(U)` of the orthonormal jet of $`u_k - w_{R_k}` has norm at most $`\varepsilon`,
+its kernel component $`\xi - Q(D_{w_{R_k}}(\xi))` has norm at most $`\varepsilon`, $`w_{R_k} + \xi`
+solves the Floer equation of the data at $`R_k` in the orthonormal frame, and $`\xi` is the only
+such solution of norm at most $`r` with that kernel component. For $`\varepsilon \le r / 2`, $`u_k`
+is thus the solution that the gluing construction attaches to a kernel element of norm at most
+$`r / 2`. It uses that $`D_{w_R}` is bounded uniformly in {lean}`R`, by the bound on
+$`\rho^{-1/2} \partial t w_R`
+({name}`TauCeti.SymplecticForm.norm_floerConformalW1pOperator_apply_le`). -/
 theorem exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub
     (ω : SymplecticForm V) (hρ : HasBoundedGeometry U ρ) (hU : Uᶜ.Finite) {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 2 < p) (hpt : p ≠ ∞)

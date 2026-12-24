@@ -16,91 +16,106 @@ import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.MeasureTheory.Function.Lp.Operator.LpMultiplication
 import TauCeti.Geometry.Symplectic.Lagrangian.CompatibleMetric
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Slicing `W^{1,2}` of the strip at Lagrangian boundary conditions
+# Slicing $`W^{1,2}` of the strip at Lagrangian boundary conditions
 
-Let `V` be a finite-dimensional real inner product space with a symplectic form `ω` and an almost
-complex structure `J` compatible with it, `ω(v, J w) = ⟪v, w⟫`, and let `L₀` and `L₁` be Lagrangian
-subspaces, not necessarily transverse. Slicing a section of the strip into the path of its slices
-is a continuous linear map `TauCeti.StripSobolev.sliceH1L` from the Sobolev space
-`W^{1,2}_L(ℝ × [0, 1], V)` of sections with boundary values in `L₀` and `L₁` to the space
-`L²(ℝ, H1 L₀ L₁) ∩ W^{1,2}(ℝ, L²((0, 1], V))` of paths of paths, and it is bounded below
-(`TauCeti.StripSobolev.norm_le_two_mul_norm_sliceH1L`). This file proves that it is onto
-(`TauCeti.StripSobolev.surjective_sliceH1L`), so that slicing is an isomorphism of Banach spaces,
-`TauCeti.StripSobolev.sliceH1Equiv (surjective_sliceH1L hg hL₀ hL₁)`.
+Let $`V` be a finite-dimensional real inner product space with a symplectic form $`\omega` and an
+almost complex structure $`J` compatible with it, $`\omega(v, J w) = \langle v, w \rangle`, and let
+$`L_0` and $`L_1` be Lagrangian subspaces, not necessarily transverse. Slicing a section of the
+strip into the path of its slices is a continuous linear map {name}`TauCeti.StripSobolev.sliceH1L`
+from the Sobolev space $`W^{1,2}_L(\mathbb{R} \times [0, 1], V)` of sections with boundary values in
+$`L_0` and $`L_1` to the space
+$`L^2(\mathbb{R}, H_1 L_0 L_1) \cap W^{1,2}(\mathbb{R}, L^2((0, 1], V))` of paths of paths, and it
+is bounded below ({name}`TauCeti.StripSobolev.norm_le_two_mul_norm_sliceH1L`). This file proves that
+it is onto ({forward}`TauCeti.StripSobolev.surjective_sliceH1L`), so that slicing is an isomorphism
+of Banach spaces, {forward}`TauCeti.StripSobolev.sliceH1Equiv` applied to
+{forward}`TauCeti.StripSobolev.surjective_sliceH1L` of hg, hL₀ and hL₁.
 
-Surjectivity is read off from a model operator which is an isomorphism in both realizations.
-At transverse boundary conditions the Cauchy–Riemann operator `∂s + J ∂t` is one
-(`TauCeti.StripSobolev.isInvertible_cauchyRiemann`). In general it is not: when `L₀` and `L₁` meet,
-the constant sections in `L₀ ∩ L₁` make `0` an eigenvalue of the asymptotic operator `-J ∂t`.
-Instead the model is `∂s + J ∂t - θ = ∂s + J (∂t + θ J)` for an angle `θ` at which the rotated
-subspace `R_θ L₁` is transverse to `L₀`, where `R_θ = cos θ + sin θ J`; such angles exist in every
-interval (`TauCeti.SymplecticForm.IsIsotropic.exists_mem_Ioo_disjoint_map_rotation`).
+Surjectivity is read off from a model operator which is an isomorphism in both realizations. At
+transverse boundary conditions the Cauchy–Riemann operator $`\partial s + J \partial t` is one
+({name}`TauCeti.StripSobolev.isInvertible_cauchyRiemann`). In general it is not: when $`L_0` and
+$`L_1` meet, the constant sections in $`L_0 \cap L_1` make $`0` an eigenvalue of the asymptotic
+operator $`-J \partial t`. Instead the model is
+$`\partial s + J \partial t - \theta = \partial s + J (\partial t + \theta J)` for an angle
+$`\theta` at which the rotated subspace $`R_{\theta} L_1` is transverse to $`L_0`, where
+$`R_{\theta} = \cos \theta + \sin \theta J`; such angles exist in every interval
+({name}`TauCeti.SymplecticForm.IsIsotropic.exists_mem_Ioo_disjoint_map_rotation`).
 
-* **The Sobolev realization.** In the frame `e^{-θ t J} = cos (θ t) - sin (θ t) J`, which is the
-  identity at `t = 0` and carries `R_θ L₁` to `L₁` at `t = 1`, reading sections is an isomorphism
-  `W^{1,2}(L₀, R_θ L₁) ≃ W^{1,2}(L₀, L₁)` (`TauCeti.StripSobolev.frameEquiv`). Since
-  `∂t e^{-θ t J} = -θ J e^{-θ t J}`, it carries `∂s + J ∂t` at the transverse boundary conditions
-  `L₀` and `R_θ L₁` to `∂s + J ∂t - θ` at `L₀` and `L₁`, followed by the frame. So
-  `∂s + J ∂t - θ` is an isomorphism on `W^{1,2}_L(ℝ × [0, 1], V)`
-  (`TauCeti.StripSobolev.isInvertible_jetOperator_firstOrderJetCoeff_neg_smul_id_comp_subtypeL`).
-* **The trajectory realization.** The coefficient `S₀ = -θ J` is `J`-symmetric, and the boundary
-  value problem `w' + θ J w = f`, `w 0 ∈ L₀`, `w 1 ∈ L₁` is uniquely solvable, since its solutions
-  of `w' = -θ J w` are `w t = e^{-θ t J} w 0` and `e^{-θ J} L₀` is transverse to `L₁`. So the
-  trajectory realization `u ↦ (ι ∘ u)' + J (u' - S₀ u)` is an isomorphism
-  (`TauCeti.PathSobolev.isInvertible_domainTrajectoryOperator_valueL`).
+* *The Sobolev realization.* In the frame $`e^{-\theta t J} = \cos(\theta t) - \sin(\theta t) J`,
+  which is the identity at $`t = 0` and carries $`R_{\theta} L_1` to $`L_1` at $`t = 1`, reading
+  sections is an isomorphism $`W^{1,2}(L_0, R_{\theta} L_1) \simeq W^{1,2}(L_0, L_1)`
+  ({name}`TauCeti.StripSobolev.frameEquiv`). Since
+  $`\partial t e^{-\theta t J} = -\theta J e^{-\theta t J}`, it carries $`\partial s + J \partial t`
+  at the transverse boundary conditions $`L_0` and $`R_{\theta} L_1` to
+  $`\partial s + J \partial t - \theta` at $`L_0` and $`L_1`, followed by the frame. So
+  $`\partial s + J \partial t - \theta` is an isomorphism on
+  $`W^{1,2}_L(\mathbb{R} \times [0, 1], V)`
+  ({forward}`TauCeti.StripSobolev.isInvertible_jetOperator_firstOrderJetCoeff_neg_smul_id_comp_subtypeL`).
+* *The trajectory realization.* The coefficient $`S_0 = -\theta J` is $`J`-symmetric, and the
+  boundary value problem $`w' + \theta J w = f`, $`w 0 \in L_0`, $`w 1 \in L_1` is uniquely
+  solvable, since its solutions of $`w' = -\theta J w` are $`w t = e^{-\theta t J} w 0` and
+  $`e^{-\theta J} L_0` is transverse to $`L_1`. So the trajectory realization
+  $`u \mapsto (\iota \circ u)' + J (u' - S_0 u)` is an isomorphism
+  ({name}`TauCeti.PathSobolev.isInvertible_domainTrajectoryOperator_valueL`).
 
-Slicing intertwines the two (`TauCeti.StripSobolev.sliceLpEquiv_comp_jetOperator_comp_subtypeL`).
-Given a path `u`, let `x` be the section whose image under the model operator is the section whose
-slices are the trajectory operator of `u`; then `u` and the path of slices of `x` have the same
-image under the injective trajectory operator, so they agree.
+Slicing intertwines the two
+({name}`TauCeti.StripSobolev.sliceLpEquiv_comp_jetOperator_comp_subtypeL`). Given a path $`u`, let
+$`x` be the section whose image under the model operator is the section whose slices are the
+trajectory operator of $`u`; then $`u` and the path of slices of $`x` have the same image under the
+injective trajectory operator, so they agree.
 
-**Strips between nondegenerate chords.** Since slicing is onto, the realization of
-`∂s + J (∂t - S(s, t))` on `W^{1,2}_L(ℝ × [0, 1], V)` and the trajectory operator of the operators
-`J (d/dt - S(s))` are Fredholm together, with the same index
-(`TauCeti.StripSobolev.isFredholm_jetOperator_comp_subtypeL_iff_familyDomainTrajectoryOperator`,
-`TauCeti.StripSobolev.index_jetOperator_comp_subtypeL_eq_familyDomainTrajectoryOperator`). For a
-continuous path `S` of coefficients converging to `J`-symmetric coefficients `S₋` and `S₊` whose
-boundary value problems are uniquely solvable, which are the nondegenerate chords at the two ends
-of a Floer strip, the trajectory operator is Fredholm with an index depending only on `S₋` and
-`S₊` (`TauCeti.Analysis.ODE.BoundaryValue.Strip`). Hence the realization of
-`∂s + J (∂t - S(s, t))` on `W^{1,2}_L(ℝ × [0, 1], V)` is Fredholm
-(`TauCeti.StripSobolev.isFredholm_jetOperator_comp_subtypeL_of_tendsto`), its index depends only on
-the end chords (`TauCeti.StripSobolev.index_jetOperator_comp_subtypeL_eq_of_tendsto`), and it is
-zero when every chord along the strip is nondegenerate
-(`TauCeti.StripSobolev.index_jetOperator_comp_subtypeL_eq_zero_of_forall_isInvertible`). This is
-the linearized Floer operator along a strip, read in a unitary trivialization in which the
-boundary conditions are the constant Lagrangian subspaces `L₀` and `L₁`, which need not be
+*Strips between nondegenerate chords.* Since slicing is onto, the realization of
+$`\partial s + J (\partial t - S(s, t))` on $`W^{1,2}_L(\mathbb{R} \times [0, 1], V)` and the
+trajectory operator of the operators $`J (\frac{d}{dt} - S(s))` are Fredholm together, with the same
+index
+({name}`TauCeti.StripSobolev.isFredholm_jetOperator_comp_subtypeL_iff_familyDomainTrajectoryOperator`,
+{name}`TauCeti.StripSobolev.index_jetOperator_comp_subtypeL_eq_familyDomainTrajectoryOperator`). For
+a continuous path $`S` of coefficients converging to $`J`-symmetric coefficients $`S_-` and $`S_+`
+whose boundary value problems are uniquely solvable, which are the nondegenerate chords at the two
+ends of a Floer strip, the trajectory operator is Fredholm with an index depending only on $`S_-`
+and $`S_+` ({module}`TauCeti.Analysis.ODE.BoundaryValue.Strip`). Hence the realization of
+$`\partial s + J (\partial t - S(s, t))` on $`W^{1,2}_L(\mathbb{R} \times [0, 1], V)` is Fredholm
+({forward}`TauCeti.StripSobolev.isFredholm_jetOperator_comp_subtypeL_of_tendsto`), its index depends
+only on the end chords
+({forward}`TauCeti.StripSobolev.index_jetOperator_comp_subtypeL_eq_of_tendsto`), and it is zero when
+every chord along the strip is nondegenerate
+({forward}`TauCeti.StripSobolev.index_jetOperator_comp_subtypeL_eq_zero_of_forall_isInvertible`).
+This is the linearized Floer operator along a strip, read in a unitary trivialization in which the
+boundary conditions are the constant Lagrangian subspaces $`L_0` and $`L_1`, which need not be
 transverse.
 
-This is the strip counterpart of the slicing isomorphism `TauCeti.CylinderSobolev.sliceH1Equiv` of
-the cylinder and of the Fredholm theory of cylinder operators through paths of loops in
-`TauCeti.Geometry.Symplectic.Floer.Sobolev.PathOfLoops`.
+This is the strip counterpart of the slicing isomorphism
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Slice")}`TauCeti.CylinderSobolev.sliceH1Equiv`
+of the cylinder and of the Fredholm theory of cylinder operators through paths of loops in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Sobolev.PathOfLoops`.
 
 ## Main results
 
-* `TauCeti.StripSobolev.isInvertible_jetOperator_firstOrderJetCoeff_neg_smul_id_comp_subtypeL`:
-  if `R_θ L₁` is transverse to `L₀`, then `∂s + J ∂t - θ` is an isomorphism on
-  `W^{1,2}_L(ℝ × [0, 1], V)`.
-* `TauCeti.StripSobolev.surjective_sliceH1L`: at Lagrangian boundary conditions, every path in
-  `L²(ℝ, H1 L₀ L₁) ∩ W^{1,2}(ℝ, L²((0, 1], V))` is the path of slices of a section of
-  `W^{1,2}_L(ℝ × [0, 1], V)`.
-* `TauCeti.StripSobolev.isFredholm_jetOperator_comp_subtypeL_of_tendsto`,
-  `TauCeti.StripSobolev.index_jetOperator_comp_subtypeL_eq_of_tendsto`: between nondegenerate
-  chords, `∂s + J (∂t - S(s, t))` is Fredholm on `W^{1,2}`, with an index depending only on the
-  chords.
-* `TauCeti.StripSobolev.index_jetOperator_comp_subtypeL_eq_zero_of_forall_isInvertible`: a strip
-  along nondegenerate chords has index zero.
+* {forward}`TauCeti.StripSobolev.isInvertible_jetOperator_firstOrderJetCoeff_neg_smul_id_comp_subtypeL`:
+  if $`R_{\theta} L_1` is transverse to $`L_0`, then $`\partial s + J \partial t - \theta` is an
+  isomorphism on $`W^{1,2}_L(\mathbb{R} \times [0, 1], V)`.
+* {forward}`TauCeti.StripSobolev.surjective_sliceH1L`: at Lagrangian boundary conditions, every path
+  in $`L^2(\mathbb{R}, H_1 L_0 L_1) \cap W^{1,2}(\mathbb{R}, L^2((0, 1], V))` is the path of slices
+  of a section of $`W^{1,2}_L(\mathbb{R} \times [0, 1], V)`.
+* {forward}`TauCeti.StripSobolev.isFredholm_jetOperator_comp_subtypeL_of_tendsto`,
+  {forward}`TauCeti.StripSobolev.index_jetOperator_comp_subtypeL_eq_of_tendsto`: between
+  nondegenerate chords, $`\partial s + J (\partial t - S(s, t))` is Fredholm on $`W^{1,2}`, with an
+  index depending only on the chords.
+* {forward}`TauCeti.StripSobolev.index_jetOperator_comp_subtypeL_eq_zero_of_forall_isInvertible`: a
+  strip along nondegenerate chords has index zero.
 
 ## References
 
-* A. Floer, *Morse theory for Lagrangian intersections*, J. Differential Geom. **28** (1988),
+* A. Floer, _Morse theory for Lagrangian intersections_, J. Differential Geom. *28* (1988),
   513–547 (the linearized operator on strips with Lagrangian boundary conditions).
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1–33 (the Fredholm theory of `∂s + A(s)` over a common domain, and its
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1–33 (the Fredholm theory of $`\partial s + A(s)` over a common domain, and its
   application to Cauchy–Riemann operators on strips with Lagrangian boundary conditions).
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   (real Cauchy–Riemann operators read in trivializations).
 -/
 
@@ -123,19 +138,19 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 /-- A finite-dimensional real inner product space is complete, as slicing needs. -/
 local instance instCompleteSpaceStripSlice : CompleteSpace V := FiniteDimensional.completeSpace ℝ V
 
-/-! ### Rotating the boundary condition at `t = 1` -/
+/-! ### Rotating the boundary condition at $`t = 1` -/
 
 section Gauge
 
 variable (K : AlmostComplexStructure V) (θ : ℝ)
 
-/-- The frame `(s, t) ↦ cos (θ t) + sin (θ t) K` of the strip is smooth. -/
+/-- The frame $`(s, t) \mapsto \cos(\theta t) + \sin(\theta t) K` of the strip is smooth. -/
 private theorem contDiff_rotation_cos_sin_snd :
     ContDiff ℝ 2 fun z : ℝ × ℝ ↦ K.rotation (cos (θ * z.2), sin (θ * z.2)) :=
   (K.contDiff_rotation_cos_sin θ).comp contDiff_snd
 
-/-- The derivative of the frame `(s, t) ↦ cos (θ t) + sin (θ t) K` in the direction `(a, b)` is
-`b θ K (cos (θ t) + sin (θ t) K)`. -/
+/-- The derivative of the frame $`(s, t) \mapsto \cos(\theta t) + \sin(\theta t) K` in the direction
+$`(a, b)` is $`b \theta K (\cos(\theta t) + \sin(\theta t) K)`. -/
 private theorem fderiv_rotation_cos_sin_snd_apply (z a : ℝ × ℝ) :
     fderiv ℝ (fun z : ℝ × ℝ ↦ K.rotation (cos (θ * z.2), sin (θ * z.2))) z a =
       a.2 • θ • (LinearMap.toContinuousLinearMap K.toLinearMap).comp
@@ -144,8 +159,8 @@ private theorem fderiv_rotation_cos_sin_snd_apply (z a : ℝ × ℝ) :
     fderiv_comp_snd, (K.hasDerivAt_rotation_cos_sin θ z.2).hasFDerivAt.fderiv]
   simp
 
-/-- The derivative of the frame `(s, t) ↦ cos (θ t) + sin (θ t) K` is bounded by
-`|θ| ‖K‖ (1 + ‖K‖)`. -/
+/-- The derivative of the frame $`(s, t) \mapsto \cos(\theta t) + \sin(\theta t) K` is bounded by
+$`|\theta| \|K\| (1 + \|K\|)`. -/
 private theorem norm_fderiv_rotation_cos_sin_snd_le (z : ℝ × ℝ) :
     ‖fderiv ℝ (fun z : ℝ × ℝ ↦ K.rotation (cos (θ * z.2), sin (θ * z.2))) z‖ ≤
       |θ| * (‖LinearMap.toContinuousLinearMap K.toLinearMap‖ *
@@ -154,16 +169,18 @@ private theorem norm_fderiv_rotation_cos_sin_snd_le (z : ℝ × ℝ) :
     rw [← norm_deriv_eq_norm_fderiv]
     exact K.norm_deriv_rotation_cos_sin_le θ z.2
 
-/-- The frame `(s, t) ↦ cos (θ t) + sin (θ t) K` is essentially bounded on the strip. -/
+/-- The frame $`(s, t) \mapsto \cos(\theta t) + \sin(\theta t) K` is essentially bounded on the
+strip. -/
 private theorem memLp_rotation_cos_sin_snd :
     MemLp (fun z : ℝ × ℝ ↦ K.rotation (cos (θ * z.2), sin (θ * z.2))) ∞ stripMeasure :=
   memLp_top_of_bound (contDiff_rotation_cos_sin_snd K θ).continuous.aestronglyMeasurable _
     (ae_of_all _ fun _ ↦ K.norm_rotation_le (cos_sq_add_sin_sq _))
 
 variable {K θ} in
-/-- In the frame `e^{-θ t J} = cos (θ t) - sin (θ t) J`, the operator `∂s + J ∂t - θ` reads as
-`∂s + J ∂t`: changing the frame and then applying `∂s + J ∂t - θ` is applying `∂s + J ∂t` and then
-the frame. -/
+/-- In the frame $`e^{-\theta t J} = \cos(\theta t) - \sin(\theta t) J`, the operator
+$`\partial s + J \partial t - \theta` reads as $`\partial s + J \partial t`: changing the frame and
+then applying $`\partial s + J \partial t - \theta` is applying $`\partial s + J \partial t` and
+then the frame. -/
 private theorem firstOrderJetCoeff_comp_frameJetCoeff_rotation (z : ℝ × ℝ) :
     (firstOrderJetCoeff (LinearMap.toContinuousLinearMap J.toLinearMap)
         (-θ • ContinuousLinearMap.id ℝ V)).comp
@@ -177,14 +194,16 @@ private theorem firstOrderJetCoeff_comp_frameJetCoeff_rotation (z : ℝ × ℝ) 
 
 end Gauge
 
-/-- **Rotating the boundary condition.** Let `J` be compatible with `ω` in the inner product, let
-`L₀` and `L₁` be Lagrangian subspaces, not necessarily transverse, and let `θ` be an angle at which
-the rotated subspace `R_θ L₁` is transverse to `L₀`, where `R_θ = cos θ + sin θ J`. Then the
-operator `∂s + J ∂t - θ` is an isomorphism from `W^{1,2}_L(ℝ × [0, 1], V)` onto
-`L²(ℝ × [0, 1], V)`. Reading sections in the frame `e^{-θ t J}` identifies it with the
-Cauchy–Riemann operator `∂s + J ∂t` at the transverse boundary conditions `L₀` and `R_θ L₁`,
+/-- *Rotating the boundary condition.* Let {lean}`J` be compatible with {lean}`ω` in the inner
+product, let {lean}`L₀` and {lean}`L₁` be Lagrangian subspaces, not necessarily transverse, and let
+{lean}`θ` be an angle at which the rotated subspace $`R_{\theta} L_1` is transverse to {lean}`L₀`,
+where $`R_{\theta} = \cos \theta + \sin \theta J`. Then the operator
+$`\partial s + J \partial t - \theta` is an isomorphism from
+$`W^{1,2}_L(\mathbb{R} \times [0, 1], V)` onto $`L^2(\mathbb{R} \times [0, 1], V)`. Reading sections
+in the frame $`e^{-\theta t J}` identifies it with the Cauchy–Riemann operator
+$`\partial s + J \partial t` at the transverse boundary conditions {lean}`L₀` and $`R_{\theta} L_1`,
 followed by the frame. Such angles exist in every interval
-(`TauCeti.SymplecticForm.IsIsotropic.exists_mem_Ioo_disjoint_map_rotation`). -/
+({name}`TauCeti.SymplecticForm.IsIsotropic.exists_mem_Ioo_disjoint_map_rotation`). -/
 theorem isInvertible_jetOperator_firstOrderJetCoeff_neg_smul_id_comp_subtypeL
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hL₀ : ω.IsLagrangian L₀) (hL₁ : ω.IsLagrangian L₁) {θ : ℝ}
     (hθ : Disjoint L₀ (L₁.map (J.rotation (cos θ, sin θ) : V →ₗ[ℝ] V))) :
@@ -242,10 +261,11 @@ theorem isInvertible_jetOperator_firstOrderJetCoeff_neg_smul_id_comp_subtypeL
 
 /-! ### Slicing is onto -/
 
-/-- The trajectory realization `u ↦ (ι ∘ u)' + J (u' + θ J u)` of `∂s + J ∂t - θ` is an isomorphism
-when the rotated subspace `R_θ L₁` is transverse to `L₀`: the coefficient `-θ J` is `J`-symmetric,
-and the boundary value problem `w' + θ J w = f`, `w 0 ∈ L₀`, `w 1 ∈ L₁` is uniquely solvable since
-`e^{-θ J} L₀` is transverse to `L₁`. -/
+/-- The trajectory realization $`u \mapsto (\iota \circ u)' + J (u' + \theta J u)` of
+$`\partial s + J \partial t - \theta` is an isomorphism when the rotated subspace $`R_{\theta} L_1`
+is transverse to {lean}`L₀`: the coefficient $`-\theta J` is {lean}`J`-symmetric, and the boundary
+value problem $`w' + \theta J w = f`, $`w 0 \in L_0`, $`w 1 \in L_1` is uniquely solvable since
+$`e^{-\theta J} L_0` is transverse to {lean}`L₁`. -/
 private theorem isInvertible_domainTrajectoryOperator_neg_smul (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hL₀ : ω.IsLagrangian L₀) (hL₁ : ω.IsLagrangian L₁) {θ : ℝ}
     (hθ : Disjoint L₀ (L₁.map (J.rotation (cos θ, sin θ) : V →ₗ[ℝ] V))) :
@@ -286,10 +306,10 @@ private theorem isInvertible_domainTrajectoryOperator_neg_smul (hg : ∀ v w, ω
   have h := Submodule.disjoint_map e.symm.injective hθ
   rwa [(Submodule.map_symm_eq_iff e).2 rfl] at h
 
-/-- **Slicing is onto** at Lagrangian boundary conditions: for `J` compatible with `ω` in the inner
-product and Lagrangian subspaces `L₀` and `L₁`, every path
-`u ∈ L²(ℝ, H1 L₀ L₁) ∩ W^{1,2}(ℝ, L²((0, 1], V))` is the path of slices of a section of
-`W^{1,2}_L(ℝ × [0, 1], V)`. -/
+/-- *Slicing is onto* at Lagrangian boundary conditions: for {lean}`J` compatible with {lean}`ω` in
+the inner product and Lagrangian subspaces {lean}`L₀` and {lean}`L₁`, every path
+$`u \in L^2(\mathbb{R}, H_1 L_0 L_1) \cap W^{1,2}(\mathbb{R}, L^2((0, 1], V))` is the path of slices
+of a section of $`W^{1,2}_L(\mathbb{R} \times [0, 1], V)`. -/
 theorem surjective_sliceH1L (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hL₀ : ω.IsLagrangian L₀)
     (hL₁ : ω.IsLagrangian L₁) : Function.Surjective (sliceH1L L₀ L₁) := by
   -- The model operator is `∂s + J ∂t - θ = ∂s + J (∂t - S₀)`, `S₀ = -θ J`, for an angle `θ` at
@@ -330,7 +350,8 @@ theorem surjective_sliceH1L (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hL₀ : ω.
   simp only [ContinuousLinearMap.comp_apply, Submodule.subtypeL_apply] at hx
   rw [← h, hx, LinearIsometryEquiv.apply_symm_apply]
 
-/-- The coefficient field of `∂s + J (∂t - S(s, t))`, with `J` read as a bounded operator. -/
+/-- The coefficient field of $`\partial s + J (\partial t - S(s, t))`, with {lean}`J` read as a
+bounded operator. -/
 private theorem ae_ae_apply_eq_toContinuousLinearMap {S : ℝ → Lp (V →L[ℝ] V) ∞ μ₁}
     {M : ℝ × ℝ → V × V × V →L[ℝ] V}
     (hM : ∀ᵐ s, ∀ᵐ t ∂μ₁, ∀ v, M (s, t) v = v.2.1 + J (v.2.2 - S s t v.1)) :
@@ -344,8 +365,8 @@ section Chords
 
 variable {S : ℝ → Lp (V →L[ℝ] V) ∞ μ₁} {M : ℝ × ℝ → V × V × V →L[ℝ] V}
 
-/-- The `L∞` class of the operators `J (d/dt - S(s))` along a continuous coefficient path with
-limits at `±∞`. -/
+/-- The $`L^\infty` class of the operators $`J (\frac{d}{dt} - S(s))` along a continuous coefficient
+path with limits at $`\pm\infty`. -/
 private theorem memLp_compLpL_comp_boundaryValueOperator (hS : Continuous S)
     {Sbot Stop : Lp (V →L[ℝ] V) ∞ μ₁} (hbot : Tendsto S atBot (𝓝 Sbot))
     (htop : Tendsto S atTop (𝓝 Stop)) :
@@ -356,9 +377,10 @@ private theorem memLp_compLpL_comp_boundaryValueOperator (hS : Continuous S)
   (hc.continuous.comp hS).memLp_top_of_tendsto ((hc.continuous.tendsto Sbot).comp hbot)
     ((hc.continuous.tendsto Stop).comp htop) μ₀
 
-/-- At Lagrangian boundary conditions, the realization of `∂s + J (∂t - S(s, t))` on
-`W^{1,2}_L(ℝ × [0, 1], V)` has the index of the trajectory operator of the operators
-`J (d/dt - S(s))`, for a continuous coefficient path `S` with limits at `±∞`. -/
+/-- At Lagrangian boundary conditions, the realization of $`\partial s + J (\partial t - S(s, t))`
+on $`W^{1,2}_L(\mathbb{R} \times [0, 1], V)` has the index of the trajectory operator of the
+operators $`J (\frac{d}{dt} - S(s))`, for a continuous coefficient path {lean}`S` with limits at
+$`\pm\infty`. -/
 private theorem index_jetOperator_comp_subtypeL_eq_familyDomainTrajectoryOperator_toLp
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hL₀ : ω.IsLagrangian L₀) (hL₁ : ω.IsLagrangian L₁)
     (hS : Continuous S) {Sbot Stop : Lp (V →L[ℝ] V) ∞ μ₁}
@@ -373,14 +395,16 @@ private theorem index_jetOperator_comp_subtypeL_eq_familyDomainTrajectoryOperato
     (surjective_sliceH1L hg hL₀ hL₁) hMb (ae_ae_apply_eq_toContinuousLinearMap hM)
     (memLp_compLpL_comp_boundaryValueOperator hS hbot htop).coeFn_toLp
 
-/-- **The strip operator between two nondegenerate chords is Fredholm** on `W^{1,2}`. Let `J` be
-compatible with `ω` in the inner product, and let `L₀` and `L₁` be Lagrangian subspaces, not
-necessarily transverse. Let `S(s)` be a continuous path of coefficients in
-`L∞((0, 1], V →L[ℝ] V)` converging to `J`-symmetric coefficients `S₋` at `-∞` and `S₊` at `∞`
-whose boundary value problems `w' - S± w = f`, `w 0 ∈ L₀`, `w 1 ∈ L₁` are uniquely solvable, and
-let `M` be an essentially bounded coefficient field on jets which, on almost every slice, is the
-coefficient field of `∂s + J (∂t - S(s, t))`. Then the realization of `∂s + J (∂t - S(s, t))` on
-`W^{1,2}_L(ℝ × [0, 1], V)` is Fredholm. -/
+/-- *The strip operator between two nondegenerate chords is Fredholm* on $`W^{1,2}`. Let {lean}`J`
+be compatible with {lean}`ω` in the inner product, and let {lean}`L₀` and {lean}`L₁` be Lagrangian
+subspaces, not necessarily transverse. Let $`S(s)` be a continuous path of coefficients in
+$`L^\infty((0, 1])` of continuous $`\mathbb{R}`-linear maps from $`V` to $`V` converging to
+{lean}`J`-symmetric coefficients $`S_-` at $`-\infty` and $`S_+` at $`\infty` whose boundary value
+problems $`w' - S\pm w = f`, $`w 0 \in L_0`, $`w 1 \in L_1` are uniquely solvable, and let {lean}`M`
+be an essentially bounded coefficient field on jets which, on almost every slice, is the coefficient
+field of $`\partial s + J (\partial t - S(s, t))`. Then the realization of
+$`\partial s + J (\partial t - S(s, t))` on $`W^{1,2}_L(\mathbb{R} \times [0, 1], V)` is Fredholm.
+-/
 theorem isFredholm_jetOperator_comp_subtypeL_of_tendsto (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hL₀ : ω.IsLagrangian L₀) (hL₁ : ω.IsLagrangian L₁) (hS : Continuous S)
     {Sbot Stop : Lp (V →L[ℝ] V) ∞ μ₁} (hbot : Tendsto S atBot (𝓝 Sbot))
@@ -404,10 +428,11 @@ theorem isFredholm_jetOperator_comp_subtypeL_of_tendsto (hg : ∀ v w, ω v (J w
     hS hbot htop hSymmbot hSymmtop hBbot hBtop
     hm.coeFn_toLp
 
-/-- **The index of a strip operator depends only on its end chords.** Under the hypotheses of
-`TauCeti.StripSobolev.isFredholm_jetOperator_comp_subtypeL_of_tendsto`, two continuous coefficient
-paths `S` and `S'` with the same limits `S₋` at `-∞` and `S₊` at `∞` give realizations of
-`∂s + J (∂t - S(s, t))` and `∂s + J (∂t - S'(s, t))` on `W^{1,2}_L(ℝ × [0, 1], V)` of the same
+/-- *The index of a strip operator depends only on its end chords.* Under the hypotheses of
+{name}`TauCeti.StripSobolev.isFredholm_jetOperator_comp_subtypeL_of_tendsto`, two continuous
+coefficient paths {lean}`S` and {lean}`S'` with the same limits $`S_-` at $`-\infty` and $`S_+` at
+$`\infty` give realizations of $`\partial s + J (\partial t - S(s, t))` and
+$`\partial s + J (\partial t - S'(s, t))` on $`W^{1,2}_L(\mathbb{R} \times [0, 1], V)` of the same
 Fredholm index. -/
 theorem index_jetOperator_comp_subtypeL_eq_of_tendsto (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hL₀ : ω.IsLagrangian L₀) (hL₁ : ω.IsLagrangian L₁) {Sbot Stop : Lp (V →L[ℝ] V) ∞ μ₁}
@@ -439,10 +464,11 @@ theorem index_jetOperator_comp_subtypeL_eq_of_tendsto (hg : ∀ v w, ω v (J w) 
     hSymmbot hSymmtop hBbot hBtop hS hbot htop hS'
     hbot' htop' hm.coeFn_toLp hm'.coeFn_toLp
 
-/-- **A strip along nondegenerate chords has index zero** on `W^{1,2}`. Under the hypotheses of
-`TauCeti.StripSobolev.isFredholm_jetOperator_comp_subtypeL_of_tendsto`, if moreover every
-coefficient `S(s)` is `J`-symmetric with uniquely solvable boundary value problem, then the
-realization of `∂s + J (∂t - S(s, t))` on `W^{1,2}_L(ℝ × [0, 1], V)` has index zero. -/
+/-- *A strip along nondegenerate chords has index zero* on $`W^{1,2}`. Under the hypotheses of
+{name}`TauCeti.StripSobolev.isFredholm_jetOperator_comp_subtypeL_of_tendsto`, if moreover every
+coefficient $`S(s)` is {lean}`J`-symmetric with uniquely solvable boundary value problem, then the
+realization of $`\partial s + J (\partial t - S(s, t))` on $`W^{1,2}_L(\mathbb{R} \times [0, 1], V)`
+has index zero. -/
 theorem index_jetOperator_comp_subtypeL_eq_zero_of_forall_isInvertible
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hL₀ : ω.IsLagrangian L₀) (hL₁ : ω.IsLagrangian L₁)
     (hS : Continuous S)

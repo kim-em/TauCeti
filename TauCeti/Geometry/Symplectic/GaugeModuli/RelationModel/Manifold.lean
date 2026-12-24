@@ -18,68 +18,77 @@ import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
 import TauCeti.Geometry.Symplectic.GaugeModuli.RelationModel.Submersion
 import TauCeti.LinearAlgebra.Matrix.SpecialUnitaryGroup.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialUnitaryGroup.Center
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coprime twisted relation set is a smooth manifold
 
-Let `ζ` be a primitive `r`-th root of unity. The twisted relation set
-`TauCeti.relationSet r ζ g` of tuples `(A₁, B₁, …, A_g, B_g)` in `SU(r)` with
-`⁅A₁, B₁⁆ ⋯ ⁅A_g, B_g⁆ = ζ • 1` is the fibre over the central element `ζ • 1` of the ordered
-commutator product `TauCeti.commutatorProduct g : SU(r)^{2g} → SU(r)`, which is smooth for the
-native Lie-group structure of `SU(r)` (`TauCeti.contMDiff_commutatorProduct`). This file shows
-that every point of this fibre is a regular point
-(`TauCeti.GaugeModuli.isRegularPoint_commutatorProduct_of_mem_relationSet`), so that the relation
-set is a compact embedded submanifold of `SU(r)^{2g}` of dimension `(2g - 1)(r² - 1)`.
+Let $`\zeta` be a primitive $`r`-th root of unity. The twisted relation set
+{forward_lean}`TauCeti.relationSet r ζ g` of tuples $`(A_1, B_1, \ldots, A_g, B_g)` in
+$`\operatorname{SU}(r)` with $`[A_1, B_1] \cdots [A_g, B_g] = \zeta \cdot 1` is the fibre over the
+central element $`\zeta \cdot 1` of the ordered commutator product {name}`TauCeti.commutatorProduct`
+of $`g`, a map $`\operatorname{SU}(r)^{2g} \to \operatorname{SU}(r)`, which is smooth for the native
+Lie-group structure of $`\operatorname{SU}(r)` ({name}`TauCeti.contMDiff_commutatorProduct`). This
+file shows that every point of this fibre is a regular point
+({forward}`TauCeti.GaugeModuli.isRegularPoint_commutatorProduct_of_mem_relationSet`), so that the
+relation set is a compact embedded submanifold of $`\operatorname{SU}(r)^{2g}` of dimension
+$`(2g - 1)(r^2 - 1)`.
 
-Regularity holds at every tuple `x` whose trace-free centralizer vanishes
-(`TauCeti.GaugeModuli.isRegularPoint_commutatorProduct`), which by Schur's lemma includes every
-point of the coprime relation set. It is the matrix computation of
-`TauCeti.Geometry.Symplectic.GaugeModuli.RelationModel.Submersion`, read on the manifolds. A
-tangent vector of `SU(r)` at `P` is, in the matrices, of the form `Z P` with `Z ∈ 𝔰𝔲(r)`
-(`Matrix.specialUnitaryGroup.mem_range_mfderiv_val_iff_mul_star`). The derivative of the matrix
-commutator product at `x` reaches every such vector along some direction `(Aⱼ ξⱼ, Bⱼ ηⱼ)` with
-`ξⱼ, ηⱼ ∈ 𝔰𝔲(r)` (`TauCeti.GaugeModuli.range_fderiv_matrixCommutatorProduct_mul`), which is the
-velocity at `t = 0` of the curve `t ↦ (Aⱼ exp (t ξⱼ), Bⱼ exp (t ηⱼ))ⱼ` in `SU(r)^{2g}`. The
-inclusion of `SU(r)` into the matrices being an immersion, the manifold derivative of the
-commutator product is onto.
+Regularity holds at every tuple $`x` whose trace-free centralizer vanishes
+({forward}`TauCeti.GaugeModuli.isRegularPoint_commutatorProduct`), which by Schur's lemma includes
+every point of the coprime relation set. It is the matrix computation of
+{module}`TauCeti.Geometry.Symplectic.GaugeModuli.RelationModel.Submersion`, read on the manifolds. A
+tangent vector of $`\operatorname{SU}(r)` at $`P` is, in the matrices, of the form $`Z P` with
+$`Z \in \mathfrak{su}(r)` ({name}`Matrix.specialUnitaryGroup.mem_range_mfderiv_val_iff_mul_star`).
+The derivative of the matrix commutator product at $`x` reaches every such vector along some
+direction $`(A_j \xi_j, B_j \eta_j)` with $`\xi_j, \eta_j \in \mathfrak{su}(r)`
+({name}`TauCeti.GaugeModuli.range_fderiv_matrixCommutatorProduct_mul`), which is the velocity at
+$`t = 0` of the curve $`t \mapsto (A_j \exp(t \xi_j), B_j \exp(t \eta_j))_j` in
+$`\operatorname{SU}(r)^{2g}`. The inclusion of $`\operatorname{SU}(r)` into the matrices being an
+immersion, the manifold derivative of the commutator product is onto.
 
-The atlas is the regular-fibre atlas of `TauCeti.regularFiberChartedSpace`, transported to
-`relationSet r ζ g` along the identity of points. No global instance is installed, since the
-atlas depends on the primitivity hypothesis. Its tangent space at `x` is the kernel of the
-derivative of the commutator product, the space of first-order deformations of `x` preserving the
-relation. In the holonomy description of the fixed-determinant moduli space of a surface of genus
-`g`, this is the smooth manifold of framed central-curvature connections, on which the projective
-unitary group acts freely (`TauCeti.isCancelSMul_psu_relationSet`).
+The atlas is the regular-fibre atlas of {name}`TauCeti.regularFiberChartedSpace`, transported to
+{forward_lean (ns := TauCeti.GaugeModuli)}`relationSet r ζ g` along the identity of points. No
+global instance is installed, since the atlas depends on the primitivity hypothesis. Its tangent
+space at $`x` is the kernel of the derivative of the commutator product, the space of first-order
+deformations of $`x` preserving the relation. In the holonomy description of the fixed-determinant
+moduli space of a surface of genus $`g`, this is the smooth manifold of framed central-curvature
+connections, on which the projective unitary group acts freely
+({name}`TauCeti.isCancelSMul_psu_relationSet`).
 
-As for the smooth structure of `SU(r)`, matrices carry the `ℓ²` operator norm: the statements are
-made with `open scoped Matrix.Norms.L2Operator` and the local instance
-`Matrix.l2OpNormedAlgebraReal`.
+As for the smooth structure of $`\operatorname{SU}(r)`, matrices carry the $`\mathcal{l}^2` operator
+norm: the statements are made with {lit}`open scoped Matrix.Norms.L2Operator` and the local instance
+{name}`Matrix.l2OpNormedAlgebraReal`.
 
 ## Main definitions
 
-* `TauCeti.GaugeModuli.relationSetChartedSpace`: for a primitive `r`-th root of unity `ζ`, the
-  atlas of `relationSet r ζ g` as a regular fibre of the commutator product.
+* {forward}`TauCeti.GaugeModuli.relationSetChartedSpace`: for a primitive $`r`-th root of unity
+  $`\zeta`, the atlas of {forward_lean (ns := TauCeti.GaugeModuli)}`relationSet r ζ g` as a regular
+  fibre of the commutator product.
 
 ## Main results
 
-* `TauCeti.GaugeModuli.isRegularPoint_commutatorProduct`,
-  `TauCeti.GaugeModuli.isRegularPoint_commutatorProduct_of_mem_relationSet`: the commutator
+* {forward}`TauCeti.GaugeModuli.isRegularPoint_commutatorProduct`,
+  {forward}`TauCeti.GaugeModuli.isRegularPoint_commutatorProduct_of_mem_relationSet`: the commutator
   product is a submersion at every tuple with vanishing trace-free centralizer, in particular at
   every point of the coprime twisted relation set.
-* `TauCeti.GaugeModuli.isManifold_relationSet`,
-  `TauCeti.GaugeModuli.isSmoothEmbedding_coe_relationSet`: the coprime twisted relation set is a
-  smooth manifold, smoothly embedded in `SU(r)^{2g}`.
-* `TauCeti.GaugeModuli.range_mfderiv_coe_relationSet`: its tangent space at `x` is the kernel of
-  the derivative of the commutator product at `x`.
-* `TauCeti.GaugeModuli.finrank_specialUnitaryModel`,
-  `TauCeti.GaugeModuli.finrank_sub_finrank_specialUnitary`: the model space of `SU(r)` has
-  dimension `r² - 1`, and the model of the atlas has dimension `(2g - 1)(r² - 1)`.
+* {forward}`TauCeti.GaugeModuli.isManifold_relationSet`,
+  {forward}`TauCeti.GaugeModuli.isSmoothEmbedding_coe_relationSet`: the coprime twisted relation set
+  is a smooth manifold, smoothly embedded in $`\operatorname{SU}(r)^{2g}`.
+* {forward}`TauCeti.GaugeModuli.range_mfderiv_coe_relationSet`: its tangent space at $`x` is the
+  kernel of the derivative of the commutator product at $`x`.
+* {forward}`TauCeti.GaugeModuli.finrank_specialUnitaryModel`,
+  {forward}`TauCeti.GaugeModuli.finrank_sub_finrank_specialUnitary`: the model space of
+  $`\operatorname{SU}(r)` has dimension $`r^2 - 1`, and the model of the atlas has dimension
+  $`(2g - 1)(r^2 - 1)`.
 
 ## References
 
-* W. M. Goldman, *The symplectic nature of fundamental groups of surfaces*, Advances in
+* W. M. Goldman, _The symplectic nature of fundamental groups of surfaces_, Advances in
   Mathematics 54 (1984), 200–225, §3.
-* K. Wehrheim and C. T. Woodward, *Floer field theory for coprime rank and degree*,
+* K. Wehrheim and C. T. Woodward, _Floer field theory for coprime rank and degree_,
   arXiv:1601.04924, §3 (Theorem 3.3.3 and Remark 3.3.7).
 -/
 
@@ -108,8 +117,8 @@ private theorem contMDiff_commutatorProduct_specialUnitaryGroup :
     ContMDiff 𝓢ᵍ 𝓢 ∞ (commutatorProduct (G := specialUnitaryGroup (Fin r) ℂ) g) :=
   contMDiff_commutatorProduct g
 
-/-- The curve `t ↦ (Aⱼ exp (t ξⱼ), Bⱼ exp (t ηⱼ))ⱼ` in `SU(r)^{2g}` through
-`x = (Aⱼ, Bⱼ)ⱼ`, for directions `w = (ξⱼ, ηⱼ)ⱼ` in `𝔰𝔲(r)`. -/
+/-- The curve $`t \mapsto (A_j \exp(t \xi_j), B_j \exp(t \eta_j))_j` in $`\operatorname{SU}(r)^{2g}`
+through $`x = (A_j, B_j)_j`, for directions $`w = (\xi_j, \eta_j)_j` in $`\mathfrak{su}(r)`. -/
 private def tupleExpCurve
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ)
     (w : Fin g → specialUnitaryLieAlgebra (Fin r) × specialUnitaryLieAlgebra (Fin r)) (t : ℝ) :
@@ -133,8 +142,9 @@ private theorem contMDiff_tupleExpCurve
   contMDiff_pi_iff.2 fun _ ↦ (specialUnitaryGroup.contMDiff_mulExpCurve _ _).prodMk
     (specialUnitaryGroup.contMDiff_mulExpCurve _ _)
 
-/-- Read in the matrices, the commutator product along `tupleExpCurve x w` has velocity at `t = 0`
-the derivative of the matrix commutator product in the direction `(Aⱼ ξⱼ, Bⱼ ηⱼ)ⱼ`. -/
+/-- Read in the matrices, the commutator product along {lean}`tupleExpCurve x w` has velocity at
+$`t = 0` the derivative of the matrix commutator product in the direction
+$`(A_j \xi_j, B_j \eta_j)_j`. -/
 private theorem hasDerivAt_commutatorProduct_tupleExpCurve
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ)
     (w : Fin g → specialUnitaryLieAlgebra (Fin r) × specialUnitaryLieAlgebra (Fin r)) :
@@ -159,9 +169,9 @@ private theorem hasDerivAt_commutatorProduct_tupleExpCurve
   rw [hc0] at h
   exact h.congr_of_eventuallyEq (.of_forall fun t ↦ (matrixCommutatorProduct_coe _).symm)
 
-/-- The derivative of the commutator product at `x`, read in the matrices, sends the velocity of
-`tupleExpCurve x w` to the derivative of the matrix commutator product in the direction
-`(Aⱼ ξⱼ, Bⱼ ηⱼ)ⱼ`. -/
+/-- The derivative of the commutator product at {lean}`x`, read in the matrices, sends the velocity
+of {lean}`tupleExpCurve x w` to the derivative of the matrix commutator product in the direction
+$`(A_j \xi_j, B_j \eta_j)_j`. -/
 private theorem mfderiv_val_mfderiv_commutatorProduct_tupleExpCurve
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ)
     (w : Fin g → specialUnitaryLieAlgebra (Fin r) × specialUnitaryLieAlgebra (Fin r)) :
@@ -192,10 +202,11 @@ private theorem mfderiv_val_mfderiv_commutatorProduct_tupleExpCurve
   rw [h2, mfderiv_eq_fderiv] at h1
   exact h1.symm.trans (fderiv_apply_one_eq_deriv (𝕜 := ℝ) (F := Matrix (Fin r) (Fin r) ℂ))
 
-/-- **The commutator product is a submersion at a point with vanishing trace-free centralizer.**
-Let `x = (A₁, B₁, …, A_g, B_g)` be a tuple in `SU(r)` such that the only trace-free matrix
-commuting with every `Aⱼ` and `Bⱼ` is `0`. Then the manifold derivative at `x` of the ordered
-commutator product `SU(r)^{2g} → SU(r)` is surjective. -/
+/-- *The commutator product is a submersion at a point with vanishing trace-free centralizer.* Let
+$`x = (A_1, B_1, \ldots, A_g, B_g)` be a tuple in $`\operatorname{SU}(r)` such that the only
+trace-free matrix commuting with every $`A_j` and $`B_j` is $`0`. Then the manifold derivative at
+{lean}`x` of the ordered commutator product $`\operatorname{SU}(r)^{2g} \to \operatorname{SU}(r)` is
+surjective. -/
 theorem isRegularPoint_commutatorProduct
     {x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ}
     (hcent : ∀ Y : Matrix (Fin r) (Fin r) ℂ, (∀ j, Commute Y ((x j).1 : Matrix (Fin r) (Fin r) ℂ) ∧
@@ -227,17 +238,18 @@ theorem isRegularPoint_commutatorProduct
   exact (specialUnitaryGroup.isImmersion_val.isImmersionAt P).mfderiv_injective (by simp)
     ((mfderiv_val_mfderiv_commutatorProduct_tupleExpCurve x w).trans (hw.trans hZP))
 
-/-- **The commutator product is a submersion along the coprime relation set.** For a primitive
-`r`-th root of unity `ζ`, the manifold derivative of the ordered commutator product
-`SU(r)^{2g} → SU(r)` is surjective at every point of `relationSet r ζ g`: by Schur's lemma, the
-trace-free centralizer of such a point vanishes. -/
+/-- *The commutator product is a submersion along the coprime relation set.* For a primitive
+{lean}`r`-th root of unity {lean}`ζ`, the manifold derivative of the ordered commutator product
+$`\operatorname{SU}(r)^{2g} \to \operatorname{SU}(r)` is surjective at every point of
+{lean}`relationSet r ζ g`: by Schur's lemma, the trace-free centralizer of such a point vanishes. -/
 theorem isRegularPoint_commutatorProduct_of_mem_relationSet (hζ : IsPrimitiveRoot ζ r)
     {x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ}
     (hx : x ∈ relationSet r ζ g) :
     IsRegularPoint 𝓢ᵍ 𝓢 (commutatorProduct g) x :=
   isRegularPoint_commutatorProduct (eq_zero_of_commute_relationSet_of_trace_eq_zero hζ hx)
 
-/-- The central element `ζ • 1` of `SU(r)`, for an `r`-th root of unity `ζ`. -/
+/-- The central element $`\zeta \cdot 1` of $`\operatorname{SU}(r)`, for an {lean}`r`-th root of
+unity {lean}`ζ`. -/
 private def scalarOne (hζ : IsPrimitiveRoot ζ r) : specialUnitaryGroup (Fin r) ℂ :=
   specialUnitaryGroup.scalarCenter (n := Fin r) (c := ζ)
     (by rw [Fintype.card_fin]; exact hζ.pow_eq_one)
@@ -246,7 +258,7 @@ private theorem coe_scalarOne (hζ : IsPrimitiveRoot ζ r) :
     (scalarOne hζ : Matrix (Fin r) (Fin r) ℂ) = ζ • 1 := by
   rw [scalarOne, specialUnitaryGroup.coe_scalarCenter, scalar_apply, smul_one_eq_diagonal]
 
-/-- The relation set is the fibre of the commutator product over `ζ • 1`. -/
+/-- The relation set is the fibre of the commutator product over $`\zeta \cdot 1`. -/
 private theorem mem_relationSet_iff_eq_scalarOne (hζ : IsPrimitiveRoot ζ r)
     {x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ} :
     x ∈ relationSet r ζ g ↔ commutatorProduct g x = scalarOne hζ := by
@@ -273,7 +285,7 @@ private theorem isRegularValue_commutatorProduct (hζ : IsPrimitiveRoot ζ r) :
       ((mem_relationSet_iff_eq_scalarOne hζ).2 hx)
 
 variable (g) in
-/-- The regular-fibre atlas of the commutator product over `ζ • 1`. -/
+/-- The regular-fibre atlas of the commutator product over $`\zeta \cdot 1`. -/
 @[instance_reducible]
 private def fiberChartedSpace (hζ : IsPrimitiveRoot ζ r) :
     ChartedSpace (Fin (finrank ℝ (Fin g → 𝔰𝔲ᵣ × 𝔰𝔲ᵣ) - finrank ℝ 𝔰𝔲ᵣ) → ℝ)
@@ -290,12 +302,12 @@ private theorem isManifold_fiber (hζ : IsPrimitiveRoot ζ r) :
     (BoundarylessManifold.isInteriorPoint (I := 𝓢)) (isRegularValue_commutatorProduct g hζ)
 
 variable (g) in
-/-- **The smooth atlas of the coprime twisted relation set.** For a primitive `r`-th root of unity
-`ζ`, the relation set `relationSet r ζ g` is the fibre of the commutator product
-`SU(r)^{2g} → SU(r)` over the regular value `ζ • 1`; this is its regular-fibre atlas
-(`TauCeti.regularFiberChartedSpace`), modelled on `ℝ^d` with
-`d = dim SU(r)^{2g} - dim SU(r) = (2g - 1)(r² - 1)`
-(`TauCeti.GaugeModuli.finrank_sub_finrank_specialUnitary`). -/
+/-- *The smooth atlas of the coprime twisted relation set.* For a primitive {lean}`r`-th root of
+unity {lean}`ζ`, the relation set {lean}`relationSet r ζ g` is the fibre of the commutator product
+$`\operatorname{SU}(r)^{2g} \to \operatorname{SU}(r)` over the regular value $`\zeta \cdot 1`; this
+is its regular-fibre atlas ({name}`TauCeti.regularFiberChartedSpace`), modelled on $`\mathbb{R}^d`
+with $`d = \dim \operatorname{SU}(r)^{2g} - \dim \operatorname{SU}(r) = (2g - 1)(r^2 - 1)`
+({forward}`TauCeti.GaugeModuli.finrank_sub_finrank_specialUnitary`). -/
 @[instance_reducible]
 def relationSetChartedSpace (hζ : IsPrimitiveRoot ζ r) :
     ChartedSpace (Fin (finrank ℝ (Fin g → 𝔰𝔲ᵣ × 𝔰𝔲ᵣ) - finrank ℝ 𝔰𝔲ᵣ) → ℝ)
@@ -304,8 +316,8 @@ def relationSetChartedSpace (hζ : IsPrimitiveRoot ζ r) :
   (relationSetHomeomorphFiber g hζ).pullbackChartedSpace
 
 variable (g) in
-/-- **The coprime twisted relation set is a smooth manifold**, for the atlas
-`TauCeti.GaugeModuli.relationSetChartedSpace`. -/
+/-- *The coprime twisted relation set is a smooth manifold*, for the atlas
+{name}`TauCeti.GaugeModuli.relationSetChartedSpace`. -/
 theorem isManifold_relationSet (hζ : IsPrimitiveRoot ζ r) :
     letI := relationSetChartedSpace g hζ
     IsManifold 𝓘(ℝ, Fin (finrank ℝ (Fin g → 𝔰𝔲ᵣ × 𝔰𝔲ᵣ) - finrank ℝ 𝔰𝔲ᵣ) → ℝ) ∞
@@ -315,8 +327,9 @@ theorem isManifold_relationSet (hζ : IsPrimitiveRoot ζ r) :
   (relationSetHomeomorphFiber g hζ).pullback_isManifold _ _
 
 variable (g) in
-/-- **The coprime twisted relation set is an embedded submanifold of `SU(r)^{2g}`**: for the atlas
-`TauCeti.GaugeModuli.relationSetChartedSpace`, its inclusion is a smooth embedding. -/
+/-- *The coprime twisted relation set is an embedded submanifold of $`\operatorname{SU}(r)^{2g}`*:
+for the atlas {name}`TauCeti.GaugeModuli.relationSetChartedSpace`, its inclusion is a smooth
+embedding. -/
 theorem isSmoothEmbedding_coe_relationSet (hζ : IsPrimitiveRoot ζ r) :
     letI := relationSetChartedSpace g hζ
     Manifold.IsSmoothEmbedding 𝓘(ℝ, Fin (finrank ℝ (Fin g → 𝔰𝔲ᵣ × 𝔰𝔲ᵣ) - finrank ℝ 𝔰𝔲ᵣ) → ℝ)
@@ -337,10 +350,11 @@ theorem isSmoothEmbedding_coe_relationSet (hζ : IsPrimitiveRoot ζ r) :
   funext x
   rw [Function.comp_apply, Homeomorph.coe_pullbackDiffeomorph, coe_relationSetHomeomorphFiber]
 
-/-- **The tangent spaces of the coprime twisted relation set.** For the atlas
-`TauCeti.GaugeModuli.relationSetChartedSpace`, the tangent space of `relationSet r ζ g` at `z`,
-embedded in the tangent space of `SU(r)^{2g}`, is the kernel of the derivative of the commutator
-product at `z`: the first-order deformations of `z` preserving the relation. -/
+/-- *The tangent spaces of the coprime twisted relation set.* For the atlas
+{name}`TauCeti.GaugeModuli.relationSetChartedSpace`, the tangent space of {lean}`relationSet r ζ g`
+at {lean}`z`, embedded in the tangent space of $`\operatorname{SU}(r)^{2g}`, is the kernel of the
+derivative of the commutator product at {lean}`z`: the first-order deformations of {lean}`z`
+preserving the relation. -/
 theorem range_mfderiv_coe_relationSet (hζ : IsPrimitiveRoot ζ r) (z : relationSet r ζ g) :
     letI := relationSetChartedSpace g hζ
     (mfderiv 𝓘(ℝ, Fin (finrank ℝ (Fin g → 𝔰𝔲ᵣ × 𝔰𝔲ᵣ) - finrank ℝ 𝔰𝔲ᵣ) → ℝ) 𝓢ᵍ
@@ -355,8 +369,8 @@ theorem range_mfderiv_coe_relationSet (hζ : IsPrimitiveRoot ζ r) (z : relation
   omega
 
 variable (r) in
-/-- **The dimension of `SU(r)`.** The model space of the smooth structure of `SU(r)` has dimension
-`r² - 1`. -/
+/-- *The dimension of $`\operatorname{SU}(r)`.* The model space of the smooth structure of
+$`\operatorname{SU}(r)` has dimension $`r^2 - 1`. -/
 theorem finrank_specialUnitaryModel : finrank ℝ 𝔰𝔲ᵣ = r ^ 2 - 1 := by
   have := specialUnitaryGroup.finrank_groupLieAlgebra (n := Fin r)
   rw [Fintype.card_fin, ← sq] at this
@@ -365,9 +379,9 @@ theorem finrank_specialUnitaryModel : finrank ℝ 𝔰𝔲ᵣ = r ^ 2 - 1 := by
   exact this
 
 variable (r g) in
-/-- **The dimension of the coprime twisted relation set.** The model of the atlas
-`TauCeti.GaugeModuli.relationSetChartedSpace` has dimension
-`dim SU(r)^{2g} - dim SU(r) = (2g - 1)(r² - 1)`. -/
+/-- *The dimension of the coprime twisted relation set.* The model of the atlas
+{name}`TauCeti.GaugeModuli.relationSetChartedSpace` has dimension
+$`\dim \operatorname{SU}(r)^{2g} - \dim \operatorname{SU}(r) = (2g - 1)(r^2 - 1)`. -/
 theorem finrank_sub_finrank_specialUnitary :
     finrank ℝ (Fin g → 𝔰𝔲ᵣ × 𝔰𝔲ᵣ) - finrank ℝ 𝔰𝔲ᵣ = (2 * g - 1) * (r ^ 2 - 1) := by
   -- Only the natural-number arithmetic `g (k + k) - k = (2g - 1) k`, with `k = r² - 1`, remains.

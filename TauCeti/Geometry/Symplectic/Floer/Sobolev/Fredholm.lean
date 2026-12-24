@@ -16,116 +16,127 @@ import TauCeti.Geometry.Symplectic.Floer.Sobolev.Parametrix
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.Stationary
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.UnitaryFrame
 import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of the linearized Floer operator depends only on the asymptotic data
 
-Let `D_u : W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)` be the Sobolev realization
-(`TauCeti.SymplecticForm.floerSobolevOperator 2`) of the linearized Floer operator
-`D_u ξ = ∂s ξ + J(z, u z) ∂t ξ + A(z) ξ` along a map `u : ℝ × ℝ → V` of the cylinder into a
-finite-dimensional symplectic inner product space `V`, for Floer data that are cylindrical near
-the ends (`TauCeti.Floer.IsCylindricalNearEnds`) and `C¹` on the whole cylinder (with `C²`
-Hamiltonians), with almost complex structures compatible with `ω`. This file shows that the
-Fredholm property and the index of `D_u` do not depend on `u` beyond its asymptotic orbits, nor on
-the Floer data beyond their end Hamiltonians: in particular they do not depend on the almost
-complex structures, also on the ends. In a unitary trivialization (`ω = Im ⟪·, ·⟫`) with
-one-periodic `C³` end Hamiltonians, `D_u` is Fredholm for every compatible almost complex structure
-when the asymptotic orbits are one-periodic and nondegenerate.
+Let $`D_u : W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)` be the Sobolev
+realization ({name}`TauCeti.SymplecticForm.floerSobolevOperator` with exponent $`2`) of the
+linearized Floer operator $`D_u \xi = \partial s \xi + J(z, u z) \partial t \xi + A(z) \xi` along a
+map $`u : \mathbb{R} \times \mathbb{R} \to V` of the cylinder into a finite-dimensional symplectic
+inner product space $`V`, for Floer data that are cylindrical near the ends
+({name}`TauCeti.Floer.IsCylindricalNearEnds`) and $`C^1` on the whole cylinder (with $`C^2`
+Hamiltonians), with almost complex structures compatible with $`\omega`. This file shows that the
+Fredholm property and the index of $`D_u` do not depend on $`u` beyond its asymptotic orbits, nor on
+the Floer data beyond their end Hamiltonians: in particular they do not depend on the almost complex
+structures, also on the ends. In a unitary trivialization
+($`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`) with one-periodic $`C^3` end
+Hamiltonians, $`D_u` is Fredholm for every compatible almost complex structure when the asymptotic
+orbits are one-periodic and nondegenerate.
 
-* **Invariance under the map.** Let `u` and `u'` be `C¹` maps whose loops converge uniformly to the
-  same nondegenerate one-periodic orbits `x₋` at `-∞` and `x₊` at `+∞`, with slice defects
-  `∂t u - X_{H±_t}(u)` tending uniformly to zero at the ends. Then `D_u` is Fredholm exactly when
-  `D_{u'}` is (`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_iff_of_cylindrical`), and
+* *Invariance under the map.* Let $`u` and $`u'` be $`C^1` maps whose loops converge uniformly to
+  the same nondegenerate one-periodic orbits $`x_-` at $`-\infty` and $`x_+` at $`+\infty`, with
+  slice defects $`\partial t u - X_{H\pm_t}(u)` tending uniformly to zero at the ends. Then $`D_u`
+  is Fredholm exactly when $`D_{u'}` is
+  ({forward}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_iff_of_cylindrical`), and then
+  the two have the same index
+  ({forward}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_of_cylindrical`).
+* *With a weight.* The same holds for the realization $`D_u - c(s)` of the operator conjugated by an
+  exponential weight whose slope $`c` is $`\delta\pm` near $`\pm\infty`, when the shifted fields
+  $`dX_{H\pm_t}(x\pm(t)) - \delta\pm J\pm_t(x\pm(t))` have nondegenerate return maps
+  ({forward}`TauCeti.SymplecticForm.isFredholm_floerWeightedSobolevOperator_iff_of_cylindrical`),
+  with the same index
+  ({forward}`TauCeti.SymplecticForm.index_floerWeightedSobolevOperator_eq_of_cylindrical_of_tendsto`):
+  along the segment of maps the weight does not change, so the weighted semi-Fredholm estimate holds
+  throughout. The unweighted statements are its case $`c = 0`.
+* *Invariance under the data.* Let $`(J, K_s, K_t)` and $`(J', K'_s, K'_t)` be Floer data with the
+  same end Hamiltonians $`{H_-}_t` and $`{H_+}_t`, possibly cylindrical from different radii on, and
+  with possibly different almost complex structures, also on the ends. Then along the same map $`u`
+  the operator of the first data is Fredholm exactly when that of the second data is
+  ({forward}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_iff_of_cylindrical_data`), and
   then the two have the same index
-  (`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_of_cylindrical`).
-* **With a weight.** The same holds for the realization `D_u - c(s)` of the operator conjugated by
-  an exponential weight whose slope `c` is `δ±` near `±∞`, when the shifted fields
-  `dX_{H±_t}(x±(t)) - δ± J±_t(x±(t))` have nondegenerate return maps
-  (`TauCeti.SymplecticForm.isFredholm_floerWeightedSobolevOperator_iff_of_cylindrical`), with the
-  same index
-  (`TauCeti.SymplecticForm.index_floerWeightedSobolevOperator_eq_of_cylindrical_of_tendsto`):
-  along the segment of maps the weight does not change, so the weighted semi-Fredholm estimate
-  holds throughout. The unweighted statements are its case `c = 0`.
-* **Invariance under the data.** Let `(J, K_s, K_t)` and `(J', K'_s, K'_t)` be Floer data with the
-  same end Hamiltonians `H₋_t` and `H₊_t`, possibly cylindrical from different radii on, and with
-  possibly different almost complex structures, also on the ends. Then along the same map `u` the
-  operator of the first data is Fredholm exactly when that of the second data is
-  (`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_iff_of_cylindrical_data`), and then the
-  two have the same index
-  (`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_of_cylindrical_data`). For instance, the
-  index along a continuation cylinder does not depend on the choice of the homotopy between its
-  end Hamiltonians, nor on any of the almost complex structures.
-* **Along families of data.** Along a family of data `(J_μ, K_{s,μ}, K_{t,μ})`, jointly `C¹` in
-  the parameter `μ` (with `C²` Hamiltonians) and cylindrical near the ends with end Hamiltonians
-  `H±_μ` that may move with `μ` while their suspended vector fields stay globally Lipschitz and
-  `x±` stay nondegenerate orbits of them, the Fredholm property and the index of `D_u` are
-  constant over a preconnected set of parameters
-  (`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_and_index_eq_of_family`). The slice
-  defects need only tend to zero for the end Hamiltonians at one parameter: those for two
+  ({forward}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_of_cylindrical_data`). For
+  instance, the index along a continuation cylinder does not depend on the choice of the homotopy
+  between its end Hamiltonians, nor on any of the almost complex structures.
+* *Along families of data.* Along a family of data $`(J_{\mu}, K_{s,\mu}, K_{t,\mu})`, jointly
+  $`C^1` in the parameter $`\mu` (with $`C^2` Hamiltonians) and cylindrical near the ends with end
+  Hamiltonians $`H\pm_{\mu}` that may move with $`\mu` while their suspended vector fields stay
+  globally Lipschitz and $`x\pm` stay nondegenerate orbits of them, the Fredholm property and the
+  index of $`D_u` are constant over a preconnected set of parameters
+  ({forward}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_and_index_eq_of_family`). The
+  slice defects need only tend to zero for the end Hamiltonians at one parameter: those for two
   Hamiltonians with a common orbit tend to zero together
-  (`TauCeti.SymplecticForm.tendstoUniformlyOn_sliceDefect_hamiltonianVectorField_of_hasDerivAt`,
-  in `TauCeti.Geometry.Symplectic.Floer.EndLinearization`). This gives the homotopy invariance of
-  the index in the end Hamiltonians, in `TauCeti.Geometry.Symplectic.Floer.Sobolev.Homotopy`.
-  When the end Hamiltonians are fixed, the operators `D_u` of a family of data with parameters in
-  any proper normed space depend continuously on the parameter in the operator norm
-  (`TauCeti.SymplecticForm.continuousOn_floerSobolevOperator_family`), as orientation transport
-  of their determinant lines needs.
-* **Equal ends.** In a unitary trivialization, where `V = F` is a finite-dimensional complex inner
-  product space with `ω = Im ⟪·, ·⟫`, take the `s`-independent Floer data `(i, 0, H_t)` of a
-  Hamiltonian `H`: complex structure `J = i`, `K_s = 0` and `K_t = H_t`. The linearized operator for
-  these data along any map `u` from a nondegenerate one-periodic orbit `x` of `H` to itself is
-  Fredholm
-  (`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_isNondegenerateFixedPt`) of index
-  zero (`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_zero_of_isNondegenerateFixedPt`). This
-  holds for any `C¹` map `u` whose loops converge uniformly to `x` at both ends, with slice defects
-  tending uniformly to zero there; `u` need not solve the Floer equation (it may be, for instance,
-  a pre-glued map). By the invariance under the data, the same holds for all Floer data with the
-  Hamiltonian `H` at both ends and any compatible almost complex structures, such as those of a
-  continuation cylinder from `H` to itself. For such data, the Fredholm property is the equal-ends
-  case of `TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`
+  ({name}`TauCeti.SymplecticForm.tendstoUniformlyOn_sliceDefect_hamiltonianVectorField_of_hasDerivAt`,
+  in {module}`TauCeti.Geometry.Symplectic.Floer.EndLinearization`). This gives the homotopy
+  invariance of the index in the end Hamiltonians, in
+  {module -checked}`TauCeti.Geometry.Symplectic.Floer.Sobolev.Homotopy`. When the end Hamiltonians
+  are fixed, the operators $`D_u` of a family of data with parameters in any proper normed space
+  depend continuously on the parameter in the operator norm
+  ({forward}`TauCeti.SymplecticForm.continuousOn_floerSobolevOperator_family`), as orientation
+  transport of their determinant lines needs.
+* *Equal ends.* In a unitary trivialization, where $`V = F` is a finite-dimensional complex inner
+  product space with $`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, take the
+  $`s`-independent Floer data $`(i, 0, H_t)` of a Hamiltonian $`H`: complex structure $`J = i`,
+  $`K_s = 0` and $`K_t = H_t`. The linearized operator for these data along any map $`u` from a
+  nondegenerate one-periodic orbit $`x` of $`H` to itself is Fredholm
+  ({forward}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_isNondegenerateFixedPt`) of
+  index zero
+  ({forward}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_zero_of_isNondegenerateFixedPt`).
+  This holds for any $`C^1` map $`u` whose loops converge uniformly to $`x` at both ends, with slice
+  defects tending uniformly to zero there; $`u` need not solve the Floer equation (it may be, for
+  instance, a pre-glued map). By the invariance under the data, the same holds for all Floer data
+  with the Hamiltonian $`H` at both ends and any compatible almost complex structures, such as those
+  of a continuation cylinder from $`H` to itself. For such data, the Fredholm property is the
+  equal-ends case of
+  {forward}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`
   below, and index zero is
-`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_zero_of_isNondegenerateFixedPt_of_cylindrical`
+  {forward}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_zero_of_isNondegenerateFixedPt_of_cylindrical`
   for them.
-* **Every compatible almost complex structure.** In a unitary trivialization, for Floer data
-  `(J, K_s, K_t)` with any compatible almost complex structures, along a map `u` asymptotic to
-  nondegenerate orbits `x₋` and `x₊`, which may differ, `D_u` is Fredholm
-  (`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`; along a
-  Floer trajectory with data `(J_t, 0, H_t)`,
-  `TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_compatible`), with the index of the
-  data `(i, K_s, K_t)`. For these data the parametrix of
-  `TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical` applies, since `D_u` and
-  the stationary operators at its ends share the principal part `∂s + i ∂t`; the invariance under
-  the data then passes from `i` to `J`.
+* *Every compatible almost complex structure.* In a unitary trivialization, for Floer data
+  $`(J, K_s, K_t)` with any compatible almost complex structures, along a map $`u` asymptotic to
+  nondegenerate orbits $`x_-` and $`x_+`, which may differ, $`D_u` is Fredholm
+  ({forward}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`;
+  along a Floer trajectory with data $`(J_t, 0, H_t)`,
+  {forward}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_compatible`), with the index
+  of the data $`(i, K_s, K_t)`. For these data the parametrix of
+  {name}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical` applies, since
+  $`D_u` and the stationary operators at its ends share the principal part
+  $`\partial s + i \partial t`; the invariance under the data then passes from $`i` to $`J`.
 
-The proof of the invariance under the map deforms `u` into `u'` along the segment
-`u_λ = u + λ (u' - u)`. Every `u_λ` has the same asymptotic orbits, so the semi-Fredholm estimate
-(`TauCeti.SymplecticForm.exists_hasSemiFredholmEstimate_floerJetCoeff_of_cylindrical`) holds along
-the whole segment. The coefficient field of `D_{u_λ}` at `z` is a continuous function of
-`(z, u_λ z, ∂t u_λ z)`, which only depends on `z` through a compact set because the data are
-cylindrical near the ends, and `u_λ` and `∂t u_λ` are bounded on the strip. So the coefficient
-fields depend continuously on `λ` in `L^∞`, and the Fredholm property and the index are constant
-along the segment (`TauCeti.CylinderSobolev.isFredholm_and_index_eq_of_hasSemiFredholmEstimate`).
-The proof of the invariance under the data deforms the data instead, keeping `u`: the Hamiltonians
-along the segment `K_λ = K + λ (K' - K)`, and the almost complex structures along the continuation
-homotopy `TauCeti.Floer.continuationAlmostComplex` from `J` to `J'`, whose Cayley coordinates
-relative to a fixed compatible structure run along the segment between those of `J` and `J'`, so
-that the structures stay compatible. Every `(J_λ, K_λ)` is cylindrical near the ends with the
-same end Hamiltonians, its almost complex structures on the ends are compatible, being points of
-the continuation homotopy, and the coefficient field of the data at `λ` is a continuous function
-of `(λ, z, u z, ∂t u z)`, so the same argument applies.
-At a stationary cylinder over a nondegenerate orbit, `D_u` is invertible in a unitary
+The proof of the invariance under the map deforms $`u` into $`u'` along the segment
+$`u_{\lambda} = u + \lambda (u' - u)`. Every $`u_{\lambda}` has the same asymptotic orbits, so the
+semi-Fredholm estimate
+({name}`TauCeti.SymplecticForm.exists_hasSemiFredholmEstimate_floerJetCoeff_of_cylindrical`) holds
+along the whole segment. The coefficient field of $`D_{u_{\lambda}}` at $`z` is a continuous
+function of $`(z, u_{\lambda}(z), \partial t u_{\lambda}(z))`, which only depends on $`z` through a
+compact set because the data are cylindrical near the ends, and $`u_{\lambda}` and
+$`\partial t u_{\lambda}` are bounded on the strip. So the coefficient fields depend continuously on
+$`\lambda` in $`L^{\infty}`, and the Fredholm property and the index are constant along the segment
+({name}`TauCeti.CylinderSobolev.isFredholm_and_index_eq_of_hasSemiFredholmEstimate`). The proof of
+the invariance under the data deforms the data instead, keeping $`u`: the Hamiltonians along the
+segment $`K_{\lambda} = K + \lambda (K' - K)`, and the almost complex structures along the
+continuation homotopy {name}`TauCeti.Floer.continuationAlmostComplex` from $`J` to $`J'`, whose
+Cayley coordinates relative to a fixed compatible structure run along the segment between those of
+$`J` and $`J'`, so that the structures stay compatible. Every $`(J_{\lambda}, K_{\lambda})` is
+cylindrical near the ends with the same end Hamiltonians, its almost complex structures on the ends
+are compatible, being points of the continuation homotopy, and the coefficient field of the data at
+$`\lambda` is a continuous function of $`(\lambda, z, u(z), \partial t u(z))`, so the same argument
+applies. At a stationary cylinder over a nondegenerate orbit, $`D_u` is invertible in a unitary
 trivialization
-(`TauCeti.SymplecticForm.isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt`), which
+({name}`TauCeti.SymplecticForm.isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt`), which
 gives the case of equal ends.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the Fredholm index of `∂s + J ∂t + S(s, t)`, which depends
-  only on the asymptotic operators.
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc. 27
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the Fredholm index of $`\partial s + J \partial t + S(s, t)`,
+  which depends only on the asymptotic operators.
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc. 27
   (1995), 1–33, on the homotopy invariance of the index of operators with fixed limits.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Section 2.5, on the
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Section 2.5, on the
   Cayley transform and the convexity of the space of compatible structures.
 -/
 
@@ -145,9 +156,11 @@ section Coefficient
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- The coefficient field of the linearized Floer operator at `z`, as a function of `z`, the value
-`y = u z` and the slice velocity `d = ∂t u z` of the map. The data are indexed by a parameter
-`p.1 ∈ P`: the point `z` itself, or `z` together with the parameter of a family of data. -/
+/-- The coefficient field of the linearized Floer operator at $`z`, as a function of $`z`, the value
+$`y = u(z)` and the slice velocity $`d = \partial t u z` of the map. The data are indexed by a
+parameter {lean}`p.1 ∈ (Set.univ : Set P)`: the point $`z` itself, or $`z` together with the
+parameter of a family of data.
+-/
 private def jetCoeffAt {P : Type*} (ω : SymplecticForm V) (J : P → V → V →L[ℝ] V)
     (Ks Kt : P → V → ℝ) (p : P × V × V) : V × V × V →L[ℝ] V :=
   (fst ℝ V V).comp (snd ℝ V (V × V)) +
@@ -157,16 +170,17 @@ private def jetCoeffAt {P : Type*} (ω : SymplecticForm V) (J : P → V → V �
       (J p.1 p.2.1).comp (fderiv ℝ (ω.hamiltonianVectorField (Kt p.1)) p.2.1)).comp
       (fst ℝ V (V × V))
 
-/-- The coefficient field of the linearized Floer operator along `u` at `z` is `jetCoeffAt` at
-`(z, u z, ∂t u z)`: both unfold to the same expression, `stdComplexLineImag` being `(0, 1)`. -/
+/-- The coefficient field of the linearized Floer operator along {lean}`u` at {lean}`z` is
+{name}`jetCoeffAt` at $`(z, u z, \partial t u z)`: both unfold to the same expression,
+{name}`stdComplexLineImag` being $`(0, 1)`. -/
 private theorem floerJetCoeff_eq_jetCoeffAt (ω : SymplecticForm V) (J : ℝ × ℝ → V → V →L[ℝ] V)
     (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) (z : ℝ × ℝ) :
     ω.floerJetCoeff J Ks Kt u z = jetCoeffAt ω J Ks Kt (z, u z, fderiv ℝ u z (0, 1)) := by
   refine ContinuousLinearMap.ext fun v ↦ ?_
   simp [floerJetCoeff_apply, floerLinearizationCoeff_apply, jetCoeffAt, stdComplexLineImag_eq]
 
-/-- `jetCoeffAt` is continuous when the data are `C¹` (with `C²` Hamiltonians) jointly in the
-parameter and the target point. -/
+/-- {name}`jetCoeffAt` is continuous when the data are $`C^1` (with $`C^2` Hamiltonians) jointly in
+the parameter and the target point. -/
 private theorem continuous_jetCoeffAt {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     (ω : SymplecticForm V) {J : P → V → V →L[ℝ] V} {Ks Kt : P → V → ℝ}
     (hJ : ContDiff ℝ 1 fun p : P × V ↦ J p.1 p.2)
@@ -189,8 +203,9 @@ private theorem continuous_jetCoeffAt {P : Type*} [NormedAddCommGroup P] [Normed
   exact (continuous_const.fun_add (hJp.clm_comp continuous_const)).fun_add
     (((hflip.fun_sub hXs).fun_sub (hJp.clm_comp hdXt)).clm_comp continuous_const)
 
-/-- Floer data cylindrical near the ends with radius `R` give the same coefficient field at `z`
-and at the point `(projIcc (-|R|) |R| _ z.1, z.2)` of `[-|R|, |R|] × ℝ` nearest to `z`. -/
+/-- Floer data cylindrical near the ends with radius {lean}`R` give the same coefficient field at
+{lean}`z` and at the point {lean}`(projIcc (-|R|) |R| _ z.1, z.2)` of
+$`[-|R|, |R|] \times \mathbb{R}` nearest to {lean}`z`. -/
 private theorem jetCoeffAt_projIcc (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {Hm Hp : ℝ → V → ℝ} {Jm Jp : ℝ → V → AlmostComplexStructure V} {R : ℝ} {u : ℝ × ℝ → V}
@@ -202,12 +217,12 @@ private theorem jetCoeffAt_projIcc (ω : SymplecticForm V)
   obtain ⟨hJ, hKs, hKt⟩ := hcyl.eq_projIcc s t
   simp only [jetCoeffAt, hJ, hKs, hKt]
 
-/-- **The coefficient field is a continuous function of the point, the value and the slice
-velocity.** For Floer data cylindrical near the ends with radius `R` and `C¹` (with `C²`
-Hamiltonians) on the whole cylinder, there is a continuous `g` such that along every map `v` the
-coefficient field of the linearized Floer operator at `z` is the value of `g` at the point
-`(projIcc (-|R|) |R| _ z.1, z.2)` of `[-|R|, |R|] × ℝ` nearest to `z`, the value `v z` and the
-slice velocity `∂t v z`. -/
+/-- *The coefficient field is a continuous function of the point, the value and the slice velocity.*
+For Floer data cylindrical near the ends with radius {lean}`R` and $`C^1` (with $`C^2` Hamiltonians)
+on the whole cylinder, there is a continuous $`g` such that along every map $`v` the coefficient
+field of the linearized Floer operator at $`z` is the value of $`g` at the point
+$`(\operatorname{projIcc}(-|R|, |R|, z_1), z_2)` of $`[-|R|, |R|] \times \mathbb{R}` nearest to
+$`z`, the value $`v(z)` and the slice velocity $`\partial t v z`. -/
 theorem exists_continuous_floerJetCoeff_eq (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {Hm Hp : ℝ → V → ℝ} {Jm Jp : ℝ → V → AlmostComplexStructure V} {R : ℝ} {u : ℝ × ℝ → V}
@@ -221,8 +236,8 @@ theorem exists_continuous_floerJetCoeff_eq (ω : SymplecticForm V)
   ⟨jetCoeffAt ω _ Ks Kt, continuous_jetCoeffAt ω hJ hKs hKt, fun v z ↦ by
     rw [floerJetCoeff_eq_jetCoeffAt, jetCoeffAt_projIcc ω hcyl]⟩
 
-/-- The end data of Floer data cylindrical near the ends, `C¹` on the whole cylinder (with `C²`
-Hamiltonian `K_t`) and compatible, are `C¹` (with `C²` Hamiltonians) and compatible. -/
+/-- The end data of Floer data cylindrical near the ends, $`C^1` on the whole cylinder (with $`C^2`
+Hamiltonian $`K_t`) and compatible, are $`C^1` (with $`C^2` Hamiltonians) and compatible. -/
 private theorem endData_of_cylindrical (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {Hm Hp : ℝ → V → ℝ} {Jm Jp : ℝ → V → AlmostComplexStructure V} {R : ℝ} {u : ℝ × ℝ → V}
@@ -238,11 +253,12 @@ private theorem endData_of_cylindrical (ω : SymplecticForm V)
     ⟨(hcyl.contDiff_endData_pos hJ hKt).1, (hcyl.contDiff_endData_pos hJ hKt).2,
       fun t ↦ hcyl.almostComplex_eq_of_le (R, t) le_rfl ▸ hJc (R, t)⟩⟩
 
-/-- **Uniform closeness of the coefficient fields along a segment of maps.** For data cylindrical
-near the ends and `C¹` on the whole cylinder (with `C²` Hamiltonians), and differentiable maps
-`u`, `u'` which are bounded on the strip `ℝ × [0, 1]` together with their derivatives in `t`, the
-coefficient fields of the linearized Floer operator along `u + μ (u' - u)` and `u + lam (u' - u)`
-are uniformly close on the strip for `μ` close to `lam`. -/
+/-- *Uniform closeness of the coefficient fields along a segment of maps.* For data cylindrical near
+the ends and $`C^1` on the whole cylinder (with $`C^2` Hamiltonians), and differentiable maps
+{lean}`u`, {lean}`u'` which are bounded on the strip $`\mathbb{R} \times [0, 1]` together with their
+derivatives in $`t`, the coefficient fields of the linearized Floer operator along
+$`u + \mu (u' - u)` and $`u + \operatorname{lam}(u' - u)` are uniformly close on the strip for
+$`\mu` close to {lean}`lam`. -/
 private theorem exists_pos_forall_dist_floerJetCoeff_add_smul_sub_lt (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {Hm Hp : ℝ → V → ℝ} {Jm Jp : ℝ → V → AlmostComplexStructure V} {R : ℝ} {u u' : ℝ × ℝ → V}
@@ -305,10 +321,10 @@ private theorem exists_pos_forall_dist_floerJetCoeff_add_smul_sub_lt (ω : Sympl
     fderiv_add_smul_sub_apply (hu _) (hu' _)]
   exact max_lt hδ (max_lt (hsmall h₁ h₂) (hsmall h₃ h₄))
 
-/-- **Continuity of the coefficient fields along a segment of maps in `L^∞`.** Under the
-hypotheses of `exists_pos_forall_dist_floerJetCoeff_add_smul_sub_lt`, with `u` and `u'` of class
-`C¹`, the coefficient field of the linearized Floer operator along `u + μ (u' - u)` depends
-continuously on `μ` in `L^∞` of the strip. -/
+/-- *Continuity of the coefficient fields along a segment of maps in $`L^{\infty}`.* Under the
+hypotheses of {name}`exists_pos_forall_dist_floerJetCoeff_add_smul_sub_lt`, with {lean}`u` and
+{lean}`u'` of class $`C^1`, the coefficient field of the linearized Floer operator along
+$`u + \mu (u' - u)` depends continuously on $`\mu` in $`L^{\infty}` of the strip. -/
 private theorem tendsto_eLpNorm_floerJetCoeff_add_smul_sub (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {Hm Hp : ℝ → V → ℝ} {Jm Jp : ℝ → V → AlmostComplexStructure V} {R : ℝ} {u u' : ℝ × ℝ → V}
@@ -333,8 +349,8 @@ private theorem tendsto_eLpNorm_floerJetCoeff_add_smul_sub (ω : SymplecticForm 
         (hu.differentiable one_ne_zero) (hu'.differentiable one_ne_zero) hB lam hr
       exact Metric.eventually_nhds_iff.2 ⟨η, hη, fun μ hμ ↦ h μ hμ⟩
 
-/-- The coefficient field at `z` of the data at parameter `μ` of a family of data is `jetCoeffAt`
-of the family at `((μ, z), y, d)`. -/
+/-- The coefficient field at $`z` of the data at parameter {lean}`μ` of a family of data is
+{name}`jetCoeffAt` of the family at $`((\mu, z), y, d)`. -/
 private theorem jetCoeffAt_family {E : Type*} (ω : SymplecticForm V)
     (J : E × (ℝ × ℝ) → V → V →L[ℝ] V) (Ks Kt : E × (ℝ × ℝ) → V → ℝ) (μ : E)
     (p : (ℝ × ℝ) × V × V) :
@@ -342,14 +358,15 @@ private theorem jetCoeffAt_family {E : Type*} (ω : SymplecticForm V)
       jetCoeffAt ω J Ks Kt ((μ, p.1), p.2) :=
   rfl
 
-/-- **Uniform closeness of the coefficient fields along a family of data.** Let
-`(J_μ, K_{s,μ}, K_{t,μ})` be a family of Floer data, `C¹` jointly in the parameter `μ`, the point
-of the cylinder and the target point (with `C²` Hamiltonians), cylindrical near the ends with a
-common radius for the parameters in a set `P` (the end data may depend on `μ`), and let `u` be
-bounded on the strip `ℝ × [0, 1]` together with its derivative in `t`. Then the coefficient fields
-of the linearized Floer operators of the data at `μ ∈ P` and at `lam ∈ P` along `u` are uniformly
-close on the strip for `μ` close to `lam`. The parameters lie in a proper normed space `E`, such as
-`ℝ` for a path of data or `ℝ × ℝ` for a homotopy of paths. -/
+/-- *Uniform closeness of the coefficient fields along a family of data.* Let
+$`(J_{\mu}, K_{s,\mu}, K_{t,\mu})` be a family of Floer data, $`C^1` jointly in the parameter
+$`\mu`, the point of the cylinder and the target point (with $`C^2` Hamiltonians), cylindrical near
+the ends with a common radius for the parameters in a set {lean}`P` (the end data may depend on
+$`\mu`), and let {lean}`u` be bounded on the strip $`\mathbb{R} \times [0, 1]` together with its
+derivative in $`t`. Then the coefficient fields of the linearized Floer operators of the data at
+$`\mu \in P` and at {lean}`lam ∈ P` along {lean}`u` are uniformly close on the strip for $`\mu`
+close to {lean}`lam`. The parameters lie in a proper normed space {lean}`E`, such as $`\mathbb{R}`
+for a path of data or $`\mathbb{R} \times \mathbb{R}` for a homotopy of paths. -/
 private theorem exists_pos_forall_dist_floerJetCoeff_family_lt {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [ProperSpace E] (ω : SymplecticForm V)
     {J : E × (ℝ × ℝ) → V → AlmostComplexStructure V} {Ks Kt : E × (ℝ × ℝ) → V → ℝ}
@@ -399,10 +416,10 @@ private theorem exists_pos_forall_dist_floerJetCoeff_family_lt {E : Type*} [Norm
   -- The two points differ only in the parameter.
   simpa [Prod.dist_eq] using hμ.2
 
-/-- **Continuity of the coefficient fields along a family of data in `L^∞`.** Under the
-hypotheses of `exists_pos_forall_dist_floerJetCoeff_family_lt`, with `u` of class `C¹`, the
-coefficient field of the linearized Floer operator of the data at `μ` along `u` depends
-continuously on `μ ∈ P` in `L^∞` of the strip. -/
+/-- *Continuity of the coefficient fields along a family of data in $`L^{\infty}`.* Under the
+hypotheses of {name}`exists_pos_forall_dist_floerJetCoeff_family_lt`, with {lean}`u` of class
+$`C^1`, the coefficient field of the linearized Floer operator of the data at $`\mu` along {lean}`u`
+depends continuously on $`\mu \in P` in $`L^{\infty}` of the strip. -/
 private theorem tendsto_eLpNorm_floerJetCoeff_family {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [ProperSpace E] (ω : SymplecticForm V)
     {J : E × (ℝ × ℝ) → V → AlmostComplexStructure V} {Ks Kt : E × (ℝ × ℝ) → V → ℝ}
@@ -433,15 +450,16 @@ private theorem tendsto_eLpNorm_floerJetCoeff_family {E : Type*} [NormedAddCommG
         with μ hμ hμ'
       exact h μ hμ hμ'.2
 
-/-- **Continuity of the linearized Floer operator along a family of data.** Let
-`(J_μ, K_{s,μ}, K_{t,μ})` be a family of Floer data, `C¹` jointly in a parameter `μ` of a proper
-normed space `E`, the point of the cylinder and the target point (with `C²` Hamiltonians), and,
-for `μ ∈ P`, cylindrical near the ends with a common radius and fixed end Hamiltonians `H±`; the
-almost complex structures of the ends may depend on `μ`. Let `u` be a `C¹` map whose loops
-converge uniformly to continuous loops `x₋` at `-∞` and `x₊` at `+∞`, with slice defects
-`∂t u - X_{H±_t}(u)` tending uniformly to zero there. Then the realization
-`D_u : W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)` of the linearized Floer operator of the data at `μ`
-depends continuously on `μ ∈ P` in the operator norm. -/
+/-- *Continuity of the linearized Floer operator along a family of data.* Let
+$`(J_{\mu}, K_{s,\mu}, K_{t,\mu})` be a family of Floer data, $`C^1` jointly in a parameter $`\mu`
+of a proper normed space {lean}`E`, the point of the cylinder and the target point (with $`C^2`
+Hamiltonians), and, for $`\mu \in P`, cylindrical near the ends with a common radius and fixed end
+Hamiltonians $`H\pm`; the almost complex structures of the ends may depend on $`\mu`. Let {lean}`u`
+be a $`C^1` map whose loops converge uniformly to continuous loops $`x_-` at $`-\infty` and $`x_+`
+at $`+\infty`, with slice defects $`\partial t u - X_{H\pm_t}(u)` tending uniformly to zero there.
+Then the realization $`D_u : W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)` of
+the linearized Floer operator of the data at $`\mu` depends continuously on $`\mu \in P` in the
+operator norm. -/
 theorem continuousOn_floerSobolevOperator_family {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [ProperSpace E] (ω : SymplecticForm V)
     {J : E × (ℝ × ℝ) → V → AlmostComplexStructure V} {Ks Kt : E × (ℝ × ℝ) → V → ℝ}
@@ -491,9 +509,9 @@ section Invariance
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- The Fredholm property and the index pass from `D_u - c(s)` to `D_{u'} - c(s)` along the
-segment `u + λ (u' - u)`, for a weight slope `c` equal to `δ±` near `±∞` at which the shifted
-fields of the ends have nondegenerate return maps. -/
+/-- The Fredholm property and the index pass from $`D_u - c(s)` to $`D_{u'} - c(s)` along the
+segment $`u + \lambda (u' - u)`, for a weight slope {lean}`c` equal to $`\delta\pm` near
+$`\pm\infty` at which the shifted fields of the ends have nondegenerate return maps. -/
 private theorem isFredholm_and_index_eq_of_cylindrical (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {Hm Hp : ℝ → V → ℝ} {Jm Jp : ℝ → V → AlmostComplexStructure V} {R : ℝ} {u u' : ℝ × ℝ → V}
@@ -584,8 +602,8 @@ private theorem isFredholm_and_index_eq_of_cylindrical (ω : SymplecticForm V)
   simpa only [M, zero_smul, add_zero, one_smul, add_sub_cancel, ← floerWeightedSobolevOperator_def]
     using key
 
-/-- The Fredholm property and the index pass from `D_u` to `D_{u'}`: the weight slope `0` in
-`isFredholm_and_index_eq_of_cylindrical`, at which the return maps of nondegenerate orbits are
+/-- The Fredholm property and the index pass from $`D_u` to $`D_{u'}`: the weight slope $`0` in
+{name}`isFredholm_and_index_eq_of_cylindrical`, at which the return maps of nondegenerate orbits are
 nondegenerate. -/
 private theorem isFredholm_and_index_eq_of_cylindrical_zero (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
@@ -633,13 +651,15 @@ private theorem isFredholm_and_index_eq_of_cylindrical_zero (ω : SymplecticForm
     (ω.det_one_sub_dysonSeriesLeft_sub_zero_smul_ne_zero_of_isNondegenerateFixedPt hXp hHp hxp hndp
       _) huxp hδp hu'xp hδ'p h
 
-/-- **The Fredholm property of the linearized Floer operator depends only on the asymptotic
-orbits.** Let the Floer data `(J, K_s, K_t)` be `C¹` (with `C²` Hamiltonians) on the whole
-cylinder, compatible with `ω` and cylindrical near the ends: equal to `(J₋_t, 0, H₋_t)` for
-`s ≤ -R` and to `(J₊_t, 0, H₊_t)` for `s ≥ R`. Let `u` and `u'` be `C¹` maps whose loops converge
-uniformly to the same nondegenerate one-periodic orbits `x₋` of `H₋` at `-∞` and `x₊` of `H₊` at
-`+∞`, with slice defects `∂t u - X_{H±_t}(u)` tending uniformly to zero at the corresponding end.
-Then `D_u : W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)` is Fredholm if and only if `D_{u'}` is. -/
+/-- *The Fredholm property of the linearized Floer operator depends only on the asymptotic orbits.*
+Let the Floer data $`(J, K_s, K_t)` be $`C^1` (with $`C^2` Hamiltonians) on the whole cylinder,
+compatible with {lean}`ω` and cylindrical near the ends: equal to $`({J_-}_t, 0, {H_-}_t)` for
+$`s \le -R` and to $`({J_+}_t, 0, {H_+}_t)` for $`s \ge R`. Let {lean}`u` and {lean}`u'` be $`C^1`
+maps whose loops converge uniformly to the same nondegenerate one-periodic orbits $`x_-` of $`H_-`
+at $`-\infty` and $`x_+` of $`H_+` at $`+\infty`, with slice defects $`\partial t u - X_{H\pm_t}(u)`
+tending uniformly to zero at the corresponding end. Then
+$`D_u : W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)` is Fredholm if and only
+if $`D_{u'}` is. -/
 theorem isFredholm_floerSobolevOperator_iff_of_cylindrical (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {Hm Hp : ℝ → V → ℝ} {Jm Jp : ℝ → V → AlmostComplexStructure V} {R : ℝ} {u u' : ℝ × ℝ → V}
@@ -679,9 +699,9 @@ theorem isFredholm_floerSobolevOperator_iff_of_cylindrical (ω : SymplecticForm 
       (Floer.isCylindricalNearEnds_of_contDiff hcyl hJ hKs hKt u') hJ hKs hKt hJc hu' hu hXm hxm
       hndm hu'xm hδ'm huxm hδm hXp hxp hndp hu'xp hδ'p huxp hδp h).1⟩
 
-/-- **The index of the linearized Floer operator depends only on the asymptotic orbits.** Under
-the hypotheses of `TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_iff_of_cylindrical`, if
-`D_u` is Fredholm, then `D_{u'}` has the same index as `D_u`. -/
+/-- *The index of the linearized Floer operator depends only on the asymptotic orbits.* Under the
+hypotheses of {name}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_iff_of_cylindrical`, if
+$`D_u` is Fredholm, then $`D_{u'}` has the same index as $`D_u`. -/
 theorem index_floerSobolevOperator_eq_of_cylindrical (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {Hm Hp : ℝ → V → ℝ} {Jm Jp : ℝ → V → AlmostComplexStructure V} {R : ℝ} {u u' : ℝ × ℝ → V}
@@ -720,15 +740,17 @@ theorem index_floerSobolevOperator_eq_of_cylindrical (ω : SymplecticForm V)
   (isFredholm_and_index_eq_of_cylindrical_zero ω hcyl hJ hKs hKt hJc hu hu' hXm hxm hndm huxm hδm
     hu'xm hδ'm hXp hxp hndp huxp hδp hu'xp hδ'p h).2
 
-/-- **The Fredholm property of the weighted linearized Floer operator depends only on the
-asymptotic orbits.** Let the Floer data `(J, K_s, K_t)` be `C¹` (with `C²` Hamiltonians) on the
-whole cylinder, compatible with `ω` and cylindrical near the ends: equal to `(J₋_t, 0, H₋_t)` for
-`s ≤ -R` and to `(J₊_t, 0, H₊_t)` for `s ≥ R`. Let the slope `c` of the weight be continuous and
-equal to `δ₋` for `s ≤ -R` and to `δ₊` for `s ≥ R`, where the shifted fields
-`dX_{H±_t}(x±(t)) - δ± J±_t(x±(t))` along orbits `x±` of `H±` have nondegenerate return maps. Let
-`u` and `u'` be `C¹` maps whose loops converge uniformly to `x₋` at `-∞` and `x₊` at `+∞`, with
-slice defects `∂t u - X_{H±_t}(u)` tending uniformly to zero at the corresponding end. Then
-`D_u - c(s) : W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)` is Fredholm if and only if `D_{u'} - c(s)` is. -/
+/-- *The Fredholm property of the weighted linearized Floer operator depends only on the asymptotic
+orbits.* Let the Floer data $`(J, K_s, K_t)` be $`C^1` (with $`C^2` Hamiltonians) on the whole
+cylinder, compatible with {lean}`ω` and cylindrical near the ends: equal to $`({J_-}_t, 0, {H_-}_t)`
+for $`s \le -R` and to $`({J_+}_t, 0, {H_+}_t)` for $`s \ge R`. Let the slope {lean}`c` of the
+weight be continuous and equal to $`\delta_-` for $`s \le -R` and to $`\delta_+` for $`s \ge R`,
+where the shifted fields $`dX_{H\pm_t}(x\pm(t)) - \delta\pm J\pm_t(x\pm(t))` along orbits $`x\pm` of
+$`H\pm` have nondegenerate return maps. Let {lean}`u` and {lean}`u'` be $`C^1` maps whose loops
+converge uniformly to $`x_-` at $`-\infty` and $`x_+` at $`+\infty`, with slice defects
+$`\partial t u - X_{H\pm_t}(u)` tending uniformly to zero at the corresponding end. Then
+$`D_u - c(s) : W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)` is Fredholm if
+and only if $`D_{u'} - c(s)` is. -/
 theorem isFredholm_floerWeightedSobolevOperator_iff_of_cylindrical (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {Hm Hp : ℝ → V → ℝ} {Jm Jp : ℝ → V → AlmostComplexStructure V} {R : ℝ} {u u' : ℝ × ℝ → V}
@@ -772,10 +794,10 @@ theorem isFredholm_floerWeightedSobolevOperator_iff_of_cylindrical (ω : Symplec
       (Floer.isCylindricalNearEnds_of_contDiff hcyl hJ hKs hKt u') hJ hKs hKt hJc hu' hu hc hcm
       hcp hxm hdetm hu'xm hδ'm huxm hδm hxp hdetp hu'xp hδ'p huxp hδp h).1⟩
 
-/-- **The index of the weighted linearized Floer operator depends only on the asymptotic
-orbits.** Under the hypotheses of
-`TauCeti.SymplecticForm.isFredholm_floerWeightedSobolevOperator_iff_of_cylindrical`, if
-`D_u - c(s)` is Fredholm, then `D_{u'} - c(s)` has the same index as `D_u - c(s)`. -/
+/-- *The index of the weighted linearized Floer operator depends only on the asymptotic
+orbits.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.isFredholm_floerWeightedSobolevOperator_iff_of_cylindrical`, if
+$`D_u - c(s)` is Fredholm, then $`D_{u'} - c(s)` has the same index as $`D_u - c(s)`. -/
 theorem index_floerWeightedSobolevOperator_eq_of_cylindrical_of_tendsto (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {Hm Hp : ℝ → V → ℝ} {Jm Jp : ℝ → V → AlmostComplexStructure V} {R : ℝ} {u u' : ℝ × ℝ → V}
@@ -818,17 +840,18 @@ theorem index_floerWeightedSobolevOperator_eq_of_cylindrical_of_tendsto (ω : Sy
   (isFredholm_and_index_eq_of_cylindrical ω hcyl hJ hKs hKt hJc hu hu' hc hcm hcp hxm hdetm huxm
     hδm hu'xm hδ'm hxp hdetp huxp hδp hu'xp hδ'p h).2
 
-/-- **The Fredholm property and the index along a family of data.** Let `(J_μ, K_{s,μ}, K_{t,μ})`
-be a family of Floer data, `C¹` jointly in the parameter `μ`, the point of the cylinder and the
-target point (with `C²` Hamiltonians), and, for `μ` in a preconnected set `P`, compatible with
-`ω` and cylindrical near the ends with a common radius and end Hamiltonians `H±_μ` whose suspended
-vector fields are globally Lipschitz; the end data may depend on `μ`. Let `u` be a `C¹` map whose
-loops converge uniformly to loops `x₋` at `-∞` and `x₊` at `+∞` which, for every `μ ∈ P`, are
-nondegenerate orbits of `H±_μ`, and fix `μ₀ ∈ P` such that the slice defects
-`∂t u - X_{H±_{μ₀},t}(u)` tend uniformly to zero at the corresponding end; the slice defects for
-every `H±_μ`, `μ ∈ P`, then do as well, since the vector fields `X_{H±_μ}` agree along `x±`. If the
-operator `D_u` of the data at `μ₀` is Fredholm, then so is the operator of the data at every
-`μ₁ ∈ P`, with the same index. -/
+/-- *The Fredholm property and the index along a family of data.* Let
+$`(J_{\mu}, K_{s,\mu}, K_{t,\mu})` be a family of Floer data, $`C^1` jointly in the parameter
+$`\mu`, the point of the cylinder and the target point (with $`C^2` Hamiltonians), and, for $`\mu`
+in a preconnected set {lean}`P`, compatible with {lean}`ω` and cylindrical near the ends with a
+common radius and end Hamiltonians $`H\pm_{\mu}` whose suspended vector fields are globally
+Lipschitz; the end data may depend on $`\mu`. Let {lean}`u` be a $`C^1` map whose loops converge
+uniformly to loops $`x_-` at $`-\infty` and $`x_+` at $`+\infty` which, for every $`\mu \in P`, are
+nondegenerate orbits of $`H\pm_{\mu}`, and fix $`\mu_0 \in P` such that the slice defects
+$`\partial t u - X_{H\pm_{\mu_0},t}(u)` tend uniformly to zero at the corresponding end; the slice
+defects for every $`H\pm_{\mu}`, $`\mu \in P`, then do as well, since the vector fields
+$`X_{H\pm_{\mu}}` agree along $`x\pm`. If the operator $`D_u` of the data at {lean}`μ₀` is Fredholm,
+then so is the operator of the data at every $`\mu_1 \in P`, with the same index. -/
 theorem isFredholm_floerSobolevOperator_and_index_eq_of_family (ω : SymplecticForm V)
     {J : ℝ × (ℝ × ℝ) → V → AlmostComplexStructure V} {Ks Kt : ℝ × (ℝ × ℝ) → V → ℝ}
     {Hm Hp : ℝ → ℝ → V → ℝ} {Jm Jp : ℝ → ℝ → V → AlmostComplexStructure V} {R : ℝ}
@@ -903,8 +926,8 @@ theorem isFredholm_floerSobolevOperator_and_index_eq_of_family (ω : SymplecticF
     (by simpa only [M, ← floerSobolevOperator_def] using h)
   simpa only [M, ← floerSobolevOperator_def] using key
 
-/-- The Fredholm property and the index pass from the data `(J, K_s, K_t)` to the data
-`(J', K'_s, K'_t)` with the same end Hamiltonians, along the path of data joining them. -/
+/-- The Fredholm property and the index pass from the data $`(J, K_s, K_t)` to the data
+$`(J', K'_s, K'_t)` with the same end Hamiltonians, along the path of data joining them. -/
 private theorem isFredholm_and_index_eq_of_cylindrical_data (ω : SymplecticForm V)
     {J J' : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt Ks' Kt' : ℝ × ℝ → V → ℝ}
     {Hm Hp : ℝ → V → ℝ} {Jm Jp Jm' Jp' : ℝ → V → AlmostComplexStructure V} {R R' : ℝ}
@@ -959,17 +982,18 @@ private theorem isFredholm_and_index_eq_of_cylindrical_data (ω : SymplecticForm
     (by simpa using h)
   simpa using key
 
-/-- **The Fredholm property of the linearized Floer operator depends only on the end
-Hamiltonians.** Let `(J, K_s, K_t)` and `(J', K'_s, K'_t)` be Floer data that are `C¹` (with `C²`
-Hamiltonians) on the whole cylinder, compatible with `ω`, and cylindrical near the ends with the
-same end Hamiltonians: equal to `(J₋_t, 0, H₋_t)` and `(J'₋_t, 0, H₋_t)` for `s` near `-∞` and to
-`(J₊_t, 0, H₊_t)` and `(J'₊_t, 0, H₊_t)` for `s` near `+∞`, possibly with different radii. The
-almost complex structures may differ everywhere, also on the ends. Let `u` be a `C¹` map whose
-loops converge uniformly to nondegenerate one-periodic orbits `x₋` of `H₋` at `-∞` and `x₊` of
-`H₊` at `+∞`, with slice defects `∂t u - X_{H±_t}(u)` tending uniformly to zero at the
-corresponding end. Then the realization `D_u : W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)` of the
-linearized Floer operator of the first data is Fredholm if and only if that of the second data
-is. -/
+/-- *The Fredholm property of the linearized Floer operator depends only on the end Hamiltonians.*
+Let $`(J, K_s, K_t)` and $`(J', K'_s, K'_t)` be Floer data that are $`C^1` (with $`C^2`
+Hamiltonians) on the whole cylinder, compatible with {lean}`ω`, and cylindrical near the ends with
+the same end Hamiltonians: equal to $`({J_-}_t, 0, {H_-}_t)` and $`({J'_-}_t, 0, {H_-}_t)` for $`s`
+near $`-\infty` and to $`({J_+}_t, 0, {H_+}_t)` and $`({J'_+}_t, 0, {H_+}_t)` for $`s` near
+$`+\infty`, possibly with different radii. The almost complex structures may differ everywhere, also
+on the ends. Let {lean}`u` be a $`C^1` map whose loops converge uniformly to nondegenerate
+one-periodic orbits $`x_-` of $`H_-` at $`-\infty` and $`x_+` of $`H_+` at $`+\infty`, with slice
+defects $`\partial t u - X_{H\pm_t}(u)` tending uniformly to zero at the corresponding end. Then the
+realization $`D_u : W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)` of the
+linearized Floer operator of the first data is Fredholm if and only if that of the second data is.
+-/
 theorem isFredholm_floerSobolevOperator_iff_of_cylindrical_data (ω : SymplecticForm V)
     {J J' : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt Ks' Kt' : ℝ × ℝ → V → ℝ}
     {Hm Hp : ℝ → V → ℝ} {Jm Jp Jm' Jp' : ℝ → V → AlmostComplexStructure V} {R R' : ℝ}
@@ -1005,10 +1029,11 @@ theorem isFredholm_floerSobolevOperator_iff_of_cylindrical_data (ω : Symplectic
     fun h ↦ (isFredholm_and_index_eq_of_cylindrical_data ω hcyl' hcyl hJ' hKs' hKt' hJ hKs hKt
       hJ'c hJc hu hXm hxm hndm huxm hδm hXp hxp hndp huxp hδp h).1⟩
 
-/-- **The index of the linearized Floer operator depends only on the end Hamiltonians.** Under
-the hypotheses of `TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_iff_of_cylindrical_data`,
-if the realization `D_u` of the linearized Floer operator of the first data is Fredholm, then that
-of the second data has the same index. -/
+/-- *The index of the linearized Floer operator depends only on the end Hamiltonians.* Under the
+hypotheses of
+{name}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_iff_of_cylindrical_data`, if the
+realization $`D_u` of the linearized Floer operator of the first data is Fredholm, then that of the
+second data has the same index. -/
 theorem index_floerSobolevOperator_eq_of_cylindrical_data (ω : SymplecticForm V)
     {J J' : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt Ks' Kt' : ℝ × ℝ → V → ℝ}
     {Hm Hp : ℝ → V → ℝ} {Jm Jp Jm' Jp' : ℝ → V → AlmostComplexStructure V} {R R' : ℝ}
@@ -1052,18 +1077,20 @@ section Compatible
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **The linearized Floer operator on the cylinder is Fredholm for every compatible almost complex
-structure.** Let `F` be a finite-dimensional complex inner product space whose symplectic form `ω`
-is `Im ⟪·, ·⟫`, and let the Floer data `(J, K_s, K_t)` be `C¹` (with `C²` Hamiltonians) on the
-whole cylinder, compatible with `ω`, and cylindrical near the ends: equal to `(J₋_t, 0, H₋_t)` for
-`s ≤ -R` and to `(J₊_t, 0, H₊_t)` for `s ≥ R`. Let `H±` be one-periodic, jointly `C³`
-time-dependent Hamiltonians whose suspended vector fields are globally Lipschitz, and let `x±` be
-one-periodic orbits of `H±` with `x±(0)` a nondegenerate fixed point of the time-one map. If `u` is
-a `C¹` map whose loops converge uniformly to `x₋` at `-∞` and to `x₊` at `+∞`, with slice defects
-`∂t u - X_{H±_t}(u)` tending uniformly to zero at the corresponding end, then the realization
-`D_u : W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` of the linearized Floer operator is Fredholm. By
-`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_of_cylindrical_data`, its index is that of
-the data `(i, K_s, K_t)` with the complex structure `i` of `F`. -/
+/-- *The linearized Floer operator on the cylinder is Fredholm for every compatible almost complex
+structure.* Let {lean}`F` be a finite-dimensional complex inner product space whose symplectic form
+{lean}`ω` is $`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let the Floer data
+$`(J, K_s, K_t)` be $`C^1` (with $`C^2` Hamiltonians) on the whole cylinder, compatible with
+{lean}`ω`, and cylindrical near the ends: equal to $`({J_-}_t, 0, {H_-}_t)` for $`s \le -R` and to
+$`({J_+}_t, 0, {H_+}_t)` for $`s \ge R`. Let $`H\pm` be one-periodic, jointly $`C^3` time-dependent
+Hamiltonians whose suspended vector fields are globally Lipschitz, and let $`x\pm` be one-periodic
+orbits of $`H\pm` with $`x\pm(0)` a nondegenerate fixed point of the time-one map. If {lean}`u` is a
+$`C^1` map whose loops converge uniformly to $`x_-` at $`-\infty` and to $`x_+` at $`+\infty`, with
+slice defects $`\partial t u - X_{H\pm_t}(u)` tending uniformly to zero at the corresponding end,
+then the realization $`D_u : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)` of
+the linearized Floer operator is Fredholm. By
+{name}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_of_cylindrical_data`, its index is that
+of the data $`(i, K_s, K_t)` with the complex structure $`i` of {lean}`F`. -/
 theorem isFredholm_floerSobolevOperator_of_cylindrical_of_compatible (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {J : ℝ × ℝ → F → AlmostComplexStructure F}
     {Ks Kt : ℝ × ℝ → F → ℝ} {Hm Hp : ℝ → F → ℝ} {Jm Jp : ℝ → F → AlmostComplexStructure F}
@@ -1110,15 +1137,17 @@ theorem isFredholm_floerSobolevOperator_of_cylindrical_of_compatible (ω : Sympl
     hKt hJ hKs hKt (fun _ _ ↦ ω.compatible_ofComplexModule_of_forall_eq_im_inner hω) hJc hu hXm
     hxm hndm huxm hδm hXp hxp hndp huxp hδp).1 h₀
 
-/-- **The linearized Floer operator along a Floer trajectory is Fredholm for every compatible
-almost complex structure.** Let `F` be a finite-dimensional complex inner product space whose
-symplectic form `ω` is `Im ⟪·, ·⟫`, let `J_t(y)` be a `C¹` family of `ω`-compatible almost complex
-structures, and let `H` be a one-periodic, jointly `C³` time-dependent Hamiltonian whose suspended
-vector field is globally Lipschitz, with one-periodic orbits `x₋` and `x₊` whose initial points are
-nondegenerate fixed points of the time-one map. For the `s`-independent Floer data `(J_t, 0, H_t)`
-and a `C¹` map `u` whose loops converge uniformly to `x₋` at `-∞` and to `x₊` at `+∞`, with slice
-defect `∂t u - X_{H_t}(u)` tending uniformly to zero at both ends, the realization
-`D_u : W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` of the linearized Floer operator is Fredholm. -/
+/-- *The linearized Floer operator along a Floer trajectory is Fredholm for every compatible almost
+complex structure.* Let {lean}`F` be a finite-dimensional complex inner product space whose
+symplectic form {lean}`ω` is $`\operatorname{Im} \langle \cdot, \cdot \rangle`, let $`J_t(y)` be a
+$`C^1` family of {lean}`ω`-compatible almost complex structures, and let {lean}`H` be a
+one-periodic, jointly $`C^3` time-dependent Hamiltonian whose suspended vector field is globally
+Lipschitz, with one-periodic orbits $`x_-` and $`x_+` whose initial points are nondegenerate fixed
+points of the time-one map. For the $`s`-independent Floer data $`(J_t, 0, H_t)` and a $`C^1` map
+{lean}`u` whose loops converge uniformly to $`x_-` at $`-\infty` and to $`x_+` at $`+\infty`, with
+slice defect $`\partial t u - X_{H_t}(u)` tending uniformly to zero at both ends, the realization
+$`D_u : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)` of the linearized Floer
+operator is Fredholm. -/
 theorem isFredholm_floerSobolevOperator_of_compatible (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {J : ℝ → F → AlmostComplexStructure F}
     (hJ : ContDiff ℝ 1 fun p : ℝ × F ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -1210,14 +1239,16 @@ private theorem isFredholm_floerSobolevOperator_and_index_eq_zero
   exact e.index_eq_zero
 
 include hH hHp hx hxp hu hum hδm hup hδp in
-/-- **The linearized Floer operator from a nondegenerate orbit to itself is Fredholm.** Let `F` be
-a finite-dimensional complex inner product space whose symplectic form `ω` is `Im ⟪·, ·⟫`, and let
-`x` be a one-periodic orbit of a one-periodic, jointly `C³` time-dependent Hamiltonian `H` whose
-suspended vector field is globally Lipschitz, with `x(0)` a nondegenerate fixed point of the
-time-one map. Let `u` be a `C¹` map whose loops converge uniformly to `x` at both ends, with slice
-defect `∂t u - X_{H_t}(u)` tending uniformly to zero at both ends. Then, for the `s`-independent
-Floer data `(i, 0, H_t)`, the realization `D_u : W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` of the
-linearized Floer operator is Fredholm. -/
+/-- *The linearized Floer operator from a nondegenerate orbit to itself is Fredholm.* Let {lean}`F`
+be a finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let {lean}`x` be a one-periodic orbit of a
+one-periodic, jointly $`C^3` time-dependent Hamiltonian {lean}`H` whose suspended vector field is
+globally Lipschitz, with $`x(0)` a nondegenerate fixed point of the time-one map. Let {lean}`u` be a
+$`C^1` map whose loops converge uniformly to {lean}`x` at both ends, with slice defect
+$`\partial t u - X_{H_t}(u)` tending uniformly to zero at both ends. Then, for the $`s`-independent
+Floer data $`(i, 0, H_t)`, the realization
+$`D_u : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)` of the linearized Floer
+operator is Fredholm. -/
 theorem isFredholm_floerSobolevOperator_of_isNondegenerateFixedPt
     (hω : ∀ v w, ω v w = (inner ℂ v w).im)
     (hnd : IsNondegenerateFixedPt 𝓘(ℝ, F) (ω.timeDependentHamiltonianFlow H hX 0 1) (x 0)) :
@@ -1228,11 +1259,11 @@ theorem isFredholm_floerSobolevOperator_of_isNondegenerateFixedPt
     hnd).1
 
 include hH hHp hx hxp hu hum hδm hup hδp in
-/-- **The linearized Floer operator from a nondegenerate orbit to itself has index zero.** Under
-the hypotheses of
-`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_isNondegenerateFixedPt`, the
-realization `D_u : W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` of the linearized Floer operator has
-index zero. -/
+/-- *The linearized Floer operator from a nondegenerate orbit to itself has index zero.* Under the
+hypotheses of
+{name}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_isNondegenerateFixedPt`, the
+realization $`D_u : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)` of the
+linearized Floer operator has index zero. -/
 theorem index_floerSobolevOperator_eq_zero_of_isNondegenerateFixedPt
     (hω : ∀ v w, ω v w = (inner ℂ v w).im)
     (hnd : IsNondegenerateFixedPt 𝓘(ℝ, F) (ω.timeDependentHamiltonianFlow H hX 0 1) (x 0)) :
@@ -1252,18 +1283,20 @@ variable {J : ℝ × ℝ → F → AlmostComplexStructure F} {Ks Kt : ℝ × ℝ
   (hJc : ∀ z y, ω.Compatible (J z y))
 
 include hH hHp hx hxp hu hum hδm hup hδp hcyl hJ hKs hKt hJc in
-/-- **The linearized Floer operator for data with equal ends has index zero.** Let `F` be a
-finite-dimensional complex inner product space whose symplectic form `ω` is `Im ⟪·, ·⟫`, and let
-`x` be a one-periodic orbit of a one-periodic, jointly `C³` time-dependent Hamiltonian `H` whose
-suspended vector field is globally Lipschitz, with `x(0)` a nondegenerate fixed point of the
-time-one map. Let `(J, K_s, K_t)` be Floer data, `C¹` (with `C²` Hamiltonians) on the whole
-cylinder and compatible with `ω`, which are cylindrical near the ends with the Hamiltonian `H` at
-both ends: equal to `(J₋_t, 0, H_t)` for `s` near `-∞` and to `(J₊_t, 0, H_t)` for `s` near `+∞`,
-such as the data of a continuation cylinder from `H` to itself. Let `u` be a `C¹` map whose loops
-converge uniformly to `x` at both ends, with slice defect `∂t u - X_{H_t}(u)` tending uniformly to
-zero at both ends. Then the realization `D_u : W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` of the
-linearized Floer operator of these data has index zero; it is Fredholm by
-`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`. -/
+/-- *The linearized Floer operator for data with equal ends has index zero.* Let {lean}`F` be a
+finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let {lean}`x` be a one-periodic orbit of a
+one-periodic, jointly $`C^3` time-dependent Hamiltonian {lean}`H` whose suspended vector field is
+globally Lipschitz, with $`x(0)` a nondegenerate fixed point of the time-one map. Let
+$`(J, K_s, K_t)` be Floer data, $`C^1` (with $`C^2` Hamiltonians) on the whole cylinder and
+compatible with {lean}`ω`, which are cylindrical near the ends with the Hamiltonian {lean}`H` at
+both ends: equal to $`({J_-}_t, 0, H_t)` for $`s` near $`-\infty` and to $`({J_+}_t, 0, H_t)` for
+$`s` near $`+\infty`, such as the data of a continuation cylinder from {lean}`H` to itself. Let
+{lean}`u` be a $`C^1` map whose loops converge uniformly to {lean}`x` at both ends, with slice
+defect $`\partial t u - X_{H_t}(u)` tending uniformly to zero at both ends. Then the realization
+$`D_u : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)` of the linearized Floer
+operator of these data has index zero; it is Fredholm by
+{name}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`. -/
 theorem index_floerSobolevOperator_eq_zero_of_isNondegenerateFixedPt_of_cylindrical
     (hω : ∀ v w, ω v w = (inner ℂ v w).im)
     (hnd : IsNondegenerateFixedPt 𝓘(ℝ, F) (ω.timeDependentHamiltonianFlow H hX 0 1) (x 0)) :

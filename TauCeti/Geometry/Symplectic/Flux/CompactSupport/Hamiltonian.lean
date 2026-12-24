@@ -7,90 +7,104 @@ module
 
 public import TauCeti.Geometry.Symplectic.Flux.CompactSupport.Endpoint
 import TauCeti.Geometry.Symplectic.Hamiltonian.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compactly supported Hamiltonian group
 
-Let `σ` be a two-form on a manifold `M`, for instance a symplectic form on a noncompact manifold.
-The **compactly supported Hamiltonian group** `Ham_c(M, σ)`
-(`TauCeti.SmoothForm.compactHamiltonianGroup σ`) consists of the final diffeomorphisms `φ₁` of
-the diffeotopies `φ_t` such that
+Let $`\sigma` be a two-form on a manifold $`M`, for instance a symplectic form on a noncompact
+manifold. The *compactly supported Hamiltonian group* $`\operatorname{Ham}_c(M, \sigma)`
+({forward_lean}`TauCeti.SmoothForm.compactHamiltonianGroup σ`) consists of the final
+diffeomorphisms $`\varphi_1` of the diffeotopies $`\varphi_t` such that
 
-* every `φ_t` preserves `σ`, and all of them are the identity outside one common compact set, and
-* `φ_t` has a Hamiltonian `F` (`TauCeti.Diffeotopy.HasHamiltonian`), read along the motion, which
-  vanishes outside one common compact set at every time.
+* every $`\varphi_t` preserves $`\sigma`, and all of them are the identity outside one common
+  compact set, and
+* $`\varphi_t` has a Hamiltonian $`F` ({name}`TauCeti.Diffeotopy.HasHamiltonian`), read along the
+  motion, which vanishes outside one common compact set at every time.
 
 For a symplectic form these are the time-one maps of the time-dependent Hamiltonian flows with a
 common compact support. In particular the time-one map of the flow of a time-dependent
-Hamiltonian vector field `X_t` of a Hamiltonian `K_t`, both vanishing outside one compact set,
-lies in `Ham_c(M, σ)`
-(`TauCeti.SmoothForm.final_timeDependentFlowDiffeotopy_mem_compactHamiltonianGroup`).
+Hamiltonian vector field $`X_t` of a Hamiltonian $`K_t`, both vanishing outside one compact set,
+lies in $`\operatorname{Ham}_c(M, \sigma)`
+({forward}`TauCeti.SmoothForm.final_timeDependentFlowDiffeotopy_mem_compactHamiltonianGroup`).
 
-Hamiltonians compose as `G(φ_t x, t) + F(x, t)` and invert as `-F(φ_t⁻¹ x, t)`
-(`TauCeti.Diffeotopy.HasHamiltonian.trans`, `TauCeti.Diffeotopy.HasHamiltonian.symm`). When the
-diffeotopies are the identity outside a compact set, both formulas vanish outside a compact set
-again, so `Ham_c(M, σ)` is a subgroup. It sits in the compactly supported isotopy stabilizer
-`Symp_(c,0)(M, σ)` (`TauCeti.SmoothForm.compactHamiltonianGroup_le_compactIsotopyStabilizer`) and
-in the Hamiltonian group `Ham(M, σ)`
-(`TauCeti.SmoothForm.compactHamiltonianGroup_le_hamiltonianGroup`), and it is normalized by the
-diffeomorphisms preserving `σ` (`TauCeti.SmoothForm.mul_mul_inv_mem_compactHamiltonianGroup`).
+Hamiltonians compose as $`G(\varphi_t x, t) + F(x, t)` and invert as $`-F(\varphi_t^{-1} x, t)`
+({name}`TauCeti.Diffeotopy.HasHamiltonian.trans`, {name}`TauCeti.Diffeotopy.HasHamiltonian.symm`).
+When the diffeotopies are the identity outside a compact set, both formulas vanish outside a compact
+set again, so $`\operatorname{Ham}_c(M, \sigma)` is a subgroup. It sits in the compactly supported
+isotopy stabilizer $`\operatorname{Symp}_{c,0}(M, \sigma)`
+({forward}`TauCeti.SmoothForm.compactHamiltonianGroup_le_compactIsotopyStabilizer`) and in the
+Hamiltonian group $`\operatorname{Ham}(M, \sigma)`
+({forward}`TauCeti.SmoothForm.compactHamiltonianGroup_le_hamiltonianGroup`), and it is normalized by
+the diffeomorphisms preserving $`\sigma`
+({forward}`TauCeti.SmoothForm.mul_mul_inv_mem_compactHamiltonianGroup`).
 
 For a closed form on a Hausdorff manifold, a compactly supported Hamiltonian makes the flux form
-exact with a compactly supported primitive, so `Ham_c(M, σ)` lies in the kernel of the compactly
-supported endpoint flux `Symp_(c,0)(M, σ) → H¹_c(M) / Γ_(σ,c)`
-(`TauCeti.compactHamiltonianGroup_subgroupOf_le_ker_compactEndpointFlux`). This is the left half
-of the exact sequence
+exact with a compactly supported primitive, so $`\operatorname{Ham}_c(M, \sigma)` lies in the kernel
+of the compactly supported endpoint flux
+$`\operatorname{Symp}_{c,0}(M, \sigma) \to H^1_c(M) / \Gamma_{\sigma,c}`
+({forward}`TauCeti.compactHamiltonianGroup_subgroupOf_le_ker_compactEndpointFlux`). This is the left
+half of the exact sequence
 
-`1 → Ham_c(M, σ) → Symp_(c,0)(M, σ) → H¹_c(M) / Γ_(σ,c) → 0`,
+$`1 \to \operatorname{Ham}_c(M, \sigma) \to \operatorname{Symp}_{c,0}(M, \sigma) \to H^1_c(M) / \Gamma_{\sigma,c} \to 0`,
 
-whose surjectivity, for a symplectic form `σ`, is `TauCeti.compactEndpointFlux_surjective`. The
-reverse inclusion, that a compactly supported symplectic isotopy with zero compactly supported
-flux is homotopic with common support to a compactly supported Hamiltonian isotopy, is not proved
-here. When `H¹_c(M) = 0` both groups agree
-(`TauCeti.compactHamiltonianGroup_eq_compactIsotopyStabilizer`, from the path statement
-`TauCeti.Diffeotopy.exists_hasHamiltonian_homotopicWith`, in
-`TauCeti.Geometry.Symplectic.Flux.CompactSupport.Kernel`). On every connected manifold with a
-symplectic form the path statement holds
-(`TauCeti.Diffeotopy.compactFlux_eq_zero_iff_exists_hasHamiltonian_homotopicWith`), so `Ham_c` is
-the whole kernel (`TauCeti.ker_compactEndpointFlux`, both in
-`TauCeti.Geometry.Symplectic.Flux.CompactSupport.Kernel.Symplectic`).
+whose surjectivity, for a symplectic form $`\sigma`, is
+{name}`TauCeti.compactEndpointFlux_surjective`. The reverse inclusion, that a compactly supported
+symplectic isotopy with zero compactly supported flux is homotopic with common support to a
+compactly supported Hamiltonian isotopy, is not proved here. When $`H^1_c(M) = 0` both groups agree
+({name (scope := "TauCeti.Geometry.Symplectic.Flux.CompactSupport.Kernel")}`TauCeti.compactHamiltonianGroup_eq_compactIsotopyStabilizer`,
+from the path statement
+{name (scope := "TauCeti.Geometry.Symplectic.Flux.CompactSupport.Kernel")}`TauCeti.Diffeotopy.exists_hasHamiltonian_homotopicWith`,
+in {module -checked}`TauCeti.Geometry.Symplectic.Flux.CompactSupport.Kernel`). On every connected
+manifold with a symplectic form the path statement holds
+({name (scope := "TauCeti.Geometry.Symplectic.Flux.CompactSupport.Kernel.Symplectic")}`TauCeti.Diffeotopy.compactFlux_eq_zero_iff_exists_hasHamiltonian_homotopicWith`),
+so $`\operatorname{Ham}_c` is the whole kernel
+({name (scope := "TauCeti.Geometry.Symplectic.Flux.CompactSupport.Kernel.Symplectic")}`TauCeti.ker_compactEndpointFlux`,
+both in {module -checked}`TauCeti.Geometry.Symplectic.Flux.CompactSupport.Kernel.Symplectic`).
 
 Vanishing of the ordinary flux is a weaker condition: on the cylinder, a compactly supported shear
-along `g` with `∫ g ≠ 0` has zero ordinary flux but does not lie in `Ham_c`
-(`TauCeti.Geometry.Symplectic.Flux.Cylinder`).
+along $`g` with $`\int g \ne 0` has zero ordinary flux but does not lie in $`\operatorname{Ham}_c`
+({module -checked}`TauCeti.Geometry.Symplectic.Flux.Cylinder`).
 
 ## Main definitions
 
-* `TauCeti.SmoothForm.compactHamiltonianGroup σ`: the group `Ham_c(M, σ)`.
+* {forward_lean}`TauCeti.SmoothForm.compactHamiltonianGroup σ`: the group
+  $`\operatorname{Ham}_c(M, \sigma)`.
 
 ## Main results
 
-* `TauCeti.SmoothForm.compactHamiltonianGroup_le_compactIsotopyStabilizer`,
-  `TauCeti.SmoothForm.compactHamiltonianGroup_le_hamiltonianGroup`:
-  `Ham_c(M, σ) ≤ Symp_(c,0)(M, σ)` and `Ham_c(M, σ) ≤ Ham(M, σ)`.
-* `TauCeti.SmoothForm.compactHamiltonianGroup_le_diffeomorphStabilizer`: elements of
-  `Ham_c(M, σ)` preserve `σ`.
-* `TauCeti.Diffeotopy.HomotopicWith.final_mem_compactHamiltonianGroup`: a diffeotopy homotopic,
-  with a common compact support, to a compactly supported Hamiltonian diffeotopy ends in
-  `Ham_c(M, σ)`.
-* `TauCeti.SmoothForm.mul_mul_inv_mem_compactHamiltonianGroup`: `Ham_c(M, σ)` is normalized by the
-  diffeomorphisms preserving `σ`, so it is a normal subgroup of `Symp_(c,0)(M, σ)` and of the
-  stabilizer of `σ`.
-* `TauCeti.SmoothForm.final_timeDependentFlowDiffeotopy_mem_compactHamiltonianGroup`: time-one
-  maps of compactly supported time-dependent Hamiltonian flows lie in `Ham_c(M, σ)`.
-* `TauCeti.SmoothForm.final_globalFlowDiffeotopy_mem_compactHamiltonianGroup`: the flows of the
-  Hamiltonian vector fields of compactly supported functions lie in `Ham_c(M, σ)`.
-* `TauCeti.compactHamiltonianGroup_subgroupOf_le_ker_compactEndpointFlux`: `Ham_c(M, σ)` lies in
-  the kernel of the compactly supported endpoint flux.
-* `TauCeti.Diffeotopy.compactFlux_eq_zero_of_final_mem_compactHamiltonianGroup`: for an exact
-  form `σ`, a compactly supported diffeotopy preserving `σ` and ending in `Ham_c(M, σ)` has zero
-  compactly supported flux.
+* {forward}`TauCeti.SmoothForm.compactHamiltonianGroup_le_compactIsotopyStabilizer`,
+  {forward}`TauCeti.SmoothForm.compactHamiltonianGroup_le_hamiltonianGroup`:
+  $`\operatorname{Ham}_c(M, \sigma) \le \operatorname{Symp}_{c,0}(M, \sigma)` and
+  $`\operatorname{Ham}_c(M, \sigma) \le \operatorname{Ham}(M, \sigma)`.
+* {forward}`TauCeti.SmoothForm.compactHamiltonianGroup_le_diffeomorphStabilizer`: elements of
+  $`\operatorname{Ham}_c(M, \sigma)` preserve $`\sigma`.
+* {forward}`TauCeti.Diffeotopy.HomotopicWith.final_mem_compactHamiltonianGroup`: a diffeotopy
+  homotopic, with a common compact support, to a compactly supported Hamiltonian diffeotopy ends in
+  $`\operatorname{Ham}_c(M, \sigma)`.
+* {forward}`TauCeti.SmoothForm.mul_mul_inv_mem_compactHamiltonianGroup`:
+  $`\operatorname{Ham}_c(M, \sigma)` is normalized by the diffeomorphisms preserving $`\sigma`, so
+  it is a normal subgroup of $`\operatorname{Symp}_{c,0}(M, \sigma)` and of the stabilizer of
+  $`\sigma`.
+* {forward}`TauCeti.SmoothForm.final_timeDependentFlowDiffeotopy_mem_compactHamiltonianGroup`:
+  time-one maps of compactly supported time-dependent Hamiltonian flows lie in
+  $`\operatorname{Ham}_c(M, \sigma)`.
+* {forward}`TauCeti.SmoothForm.final_globalFlowDiffeotopy_mem_compactHamiltonianGroup`: the flows of
+  the Hamiltonian vector fields of compactly supported functions lie in
+  $`\operatorname{Ham}_c(M, \sigma)`.
+* {forward}`TauCeti.compactHamiltonianGroup_subgroupOf_le_ker_compactEndpointFlux`:
+  $`\operatorname{Ham}_c(M, \sigma)` lies in the kernel of the compactly supported endpoint flux.
+* {forward}`TauCeti.Diffeotopy.compactFlux_eq_zero_of_final_mem_compactHamiltonianGroup`: for an
+  exact form $`\sigma`, a compactly supported diffeotopy preserving $`\sigma` and ending in
+  $`\operatorname{Ham}_c(M, \sigma)` has zero compactly supported flux.
 
 ## References
 
-* Augustin Banyaga, *The Structure of Classical Diffeomorphism Groups*, Kluwer, 1997,
+* Augustin Banyaga, _The Structure of Classical Diffeomorphism Groups_, Kluwer, 1997,
   Chapter 4 (the compactly supported Hamiltonian group as the kernel of the flux homomorphism).
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 10.2.
 -/
 
@@ -112,9 +126,9 @@ omit [IsManifold J ∞ M]
 
 variable {Φ : Diffeotopy J ∞ M} {F G : M × unitInterval → ℝ} {K L L' : Set M}
 
-/-- The Hamiltonian `G(φ_t x, t) + F(x, t)` of a pointwise composite vanishes outside `L ∪ K ∪ L'`
-when `F` vanishes outside `L`, `G` vanishes outside `L'` and every `φ_t` is the identity outside
-`K`. -/
+/-- The Hamiltonian $`G(\varphi_t x, t) + F(x, t)` of a pointwise composite vanishes outside
+$`L \cup K \cup L'` when {lean}`F` vanishes outside {lean}`L`, {lean}`G` vanishes outside {lean}`L'`
+and every $`\varphi_t` is the identity outside {lean}`K`. -/
 private theorem trans_hamiltonian_eq_zero (hΦK : ∀ t, EqOn (fun x ↦ Φ (t, x)) id Kᶜ)
     (hFL : ∀ x ∉ L, ∀ t, F (x, t) = 0) (hGL : ∀ x ∉ L', ∀ t, G (x, t) = 0) :
     ∀ x ∉ L ∪ K ∪ L', ∀ t, G (Φ.cylinderMap (x, t), t) + F (x, t) = 0 := by
@@ -122,8 +136,9 @@ private theorem trans_hamiltonian_eq_zero (hΦK : ∀ t, EqOn (fun x ↦ Φ (t, 
   simp only [mem_union, not_or] at hx
   rw [cylinderMap_apply, hΦK t hx.1.2, id_eq, hGL x hx.2, hFL x hx.1.1, add_zero]
 
-/-- The Hamiltonian `-F(φ_t⁻¹ x, t)` of a pointwise inverse vanishes outside `K ∪ L` when `F`
-vanishes outside `L` and every `φ_t` is the identity outside `K`. -/
+/-- The Hamiltonian $`-F(\varphi_t^{-1} x, t)` of a pointwise inverse vanishes outside $`K \cup L`
+when {lean}`F` vanishes outside {lean}`L` and every $`\varphi_t` is the identity outside {lean}`K`.
+-/
 private theorem symm_hamiltonian_eq_zero (hΦK : ∀ t, EqOn (fun x ↦ Φ (t, x)) id Kᶜ)
     (hFL : ∀ x ∉ L, ∀ t, F (x, t) = 0) :
     ∀ x ∉ K ∪ L, ∀ t, -F (Φ.symm.cylinderMap (x, t), t) = 0 := by
@@ -140,12 +155,12 @@ variable {σ : SmoothForm J M ℝ 2}
 /-! ### The compactly supported Hamiltonian group -/
 
 variable (σ) in
-/-- The **compactly supported Hamiltonian group** `Ham_c(M, σ)` of a two-form `σ`: the final
-diffeomorphisms `φ₁` of the diffeotopies `φ_t` which preserve `σ` and are the identity outside one
-common compact set at every time, and which have a Hamiltonian `F`
-(`TauCeti.Diffeotopy.HasHamiltonian`), read along the motion, vanishing outside one common compact
-set at every time. For a symplectic form these are the time-one maps of the time-dependent
-Hamiltonian flows with a common compact support. -/
+/-- The *compactly supported Hamiltonian group* $`\operatorname{Ham}_c(M, \sigma)` of a two-form
+{lean}`σ`: the final diffeomorphisms $`\varphi_1` of the diffeotopies $`\varphi_t` which preserve
+{lean}`σ` and are the identity outside one common compact set at every time, and which have a
+Hamiltonian $`F` ({name}`TauCeti.Diffeotopy.HasHamiltonian`), read along the motion, vanishing
+outside one common compact set at every time. For a symplectic form these are the time-one maps of
+the time-dependent Hamiltonian flows with a common compact support. -/
 def compactHamiltonianGroup : Subgroup (M ≃ₘ⟮J, J⟯ M) where
   carrier := {φ | ∃ Φ : Diffeotopy J ∞ M,
     (∃ K, IsCompact K ∧ ∀ t, EqOn (fun x ↦ Φ (t, x)) id Kᶜ) ∧
@@ -170,9 +185,9 @@ def compactHamiltonianGroup : Subgroup (M ≃ₘ⟮J, J⟯ M) where
       ⟨_, K ∪ L, hF.symm hΦ, hK.union hL, Diffeotopy.symm_hamiltonian_eq_zero hΦK hFL⟩,
       by rw [Diffeotopy.final_symm, Diffeomorph.inv_def]⟩
 
-/-- A diffeomorphism lies in the compactly supported Hamiltonian group of `σ` exactly when it is
-the final diffeomorphism of a diffeotopy preserving `σ`, the identity outside a compact set, with
-a Hamiltonian vanishing outside a compact set. -/
+/-- A diffeomorphism lies in the compactly supported Hamiltonian group of {lean}`σ` exactly when it
+is the final diffeomorphism of a diffeotopy preserving {lean}`σ`, the identity outside a compact
+set, with a Hamiltonian vanishing outside a compact set. -/
 theorem mem_compactHamiltonianGroup {φ : M ≃ₘ⟮J, J⟯ M} :
     φ ∈ compactHamiltonianGroup σ ↔
       ∃ Φ : Diffeotopy J ∞ M, (∃ K, IsCompact K ∧ ∀ t, EqOn (fun x ↦ Φ (t, x)) id Kᶜ) ∧
@@ -181,8 +196,8 @@ theorem mem_compactHamiltonianGroup {φ : M ≃ₘ⟮J, J⟯ M} :
           Φ.final = φ :=
   Iff.rfl
 
-/-- The final diffeomorphism of a diffeotopy preserving `σ`, the identity outside a compact set,
-with a Hamiltonian vanishing outside a compact set, lies in the compactly supported Hamiltonian
+/-- The final diffeomorphism of a diffeotopy preserving {lean}`σ`, the identity outside a compact
+set, with a Hamiltonian vanishing outside a compact set, lies in the compactly supported Hamiltonian
 group. -/
 theorem final_mem_compactHamiltonianGroup {Φ : Diffeotopy J ∞ M} {K L : Set M}
     {F : M × unitInterval → ℝ} (hK : IsCompact K) (hΦK : ∀ t, EqOn (fun x ↦ Φ (t, x)) id Kᶜ)
@@ -191,11 +206,12 @@ theorem final_mem_compactHamiltonianGroup {Φ : Diffeotopy J ∞ M} {K L : Set M
     Φ.final ∈ compactHamiltonianGroup σ :=
   ⟨Φ, ⟨K, hK, hΦK⟩, hΦ, ⟨F, L, hF, hL, hFL⟩, rfl⟩
 
-/-- **Diffeotopies homotopic with a common compact support to compactly supported Hamiltonian
-diffeotopies end in `Ham_c(M, σ)`.** If `Φ` is homotopic relative to both time ends, through
-diffeomorphisms preserving `σ` and equal to the identity outside a compact set `L`, to a diffeotopy
-`Ψ` with a Hamiltonian, read along the motion, vanishing outside `L` at every time, then the final
-diffeomorphism of `Φ` lies in `Ham_c(M, σ)`. -/
+/-- *Diffeotopies homotopic with a common compact support to compactly supported Hamiltonian
+diffeotopies end in $`\operatorname{Ham}_c(M, \sigma)`.* If {lean}`Φ` is homotopic relative to both
+time ends, through diffeomorphisms preserving {lean}`σ` and equal to the identity outside a compact
+set {lean}`L`, to a diffeotopy {lean}`Ψ` with a Hamiltonian, read along the motion, vanishing
+outside {lean}`L` at every time, then the final diffeomorphism of {lean}`Φ` lies in
+$`\operatorname{Ham}_c(M, \sigma)`. -/
 theorem _root_.TauCeti.Diffeotopy.HomotopicWith.final_mem_compactHamiltonianGroup
     {Φ Ψ : Diffeotopy J ∞ M} {L : Set M} {F : M × unitInterval → ℝ} (hL : IsCompact L)
     (h : Diffeotopy.HomotopicWith (diffeomorphStabilizer σ ⊓ Diffeomorph.fixingSubgroup Lᶜ) Φ Ψ)
@@ -209,30 +225,31 @@ theorem _root_.TauCeti.Diffeotopy.HomotopicWith.final_mem_compactHamiltonianGrou
     hF hL hFL
 
 /-- Compactly supported Hamiltonian diffeomorphisms are endpoints of compactly supported
-`σ`-preserving isotopies: `Ham_c(M, σ) ≤ Symp_(c,0)(M, σ)`. -/
+{lean}`σ`-preserving isotopies:
+$`\operatorname{Ham}_c(M, \sigma) \le \operatorname{Symp}_{c,0}(M, \sigma)`. -/
 theorem compactHamiltonianGroup_le_compactIsotopyStabilizer :
     compactHamiltonianGroup σ ≤ compactIsotopyStabilizer σ := by
   rintro _ ⟨Φ, ⟨K, hK, hΦK⟩, hΦ, -, rfl⟩
   exact final_mem_compactIsotopyStabilizer hK hΦK hΦ
 
-/-- Compactly supported Hamiltonian diffeomorphisms preserve `σ`: `Ham_c(M, σ)` lies in the
-stabilizer of `σ`. -/
+/-- Compactly supported Hamiltonian diffeomorphisms preserve {lean}`σ`:
+$`\operatorname{Ham}_c(M, \sigma)` lies in the stabilizer of {lean}`σ`. -/
 theorem compactHamiltonianGroup_le_diffeomorphStabilizer :
     compactHamiltonianGroup σ ≤ diffeomorphStabilizer σ :=
   compactHamiltonianGroup_le_compactIsotopyStabilizer.trans
     (compactIsotopyStabilizer_le_isotopyStabilizer.trans isotopyStabilizer_le_diffeomorphStabilizer)
 
 /-- Compactly supported Hamiltonian diffeomorphisms are Hamiltonian:
-`Ham_c(M, σ) ≤ Ham(M, σ)`. -/
+$`\operatorname{Ham}_c(M, \sigma) \le \operatorname{Ham}(M, \sigma)`. -/
 theorem compactHamiltonianGroup_le_hamiltonianGroup :
     compactHamiltonianGroup σ ≤ hamiltonianGroup σ := by
   rintro _ ⟨Φ, -, hΦ, ⟨F, -, hF, -⟩, rfl⟩
   exact final_mem_hamiltonianGroup (Diffeotopy.isHamiltonian_iff.2 ⟨hΦ, F, hF⟩)
 
-/-- Conjugating a compactly supported Hamiltonian diffeomorphism by a diffeomorphism `f`
-preserving `σ` gives a compactly supported Hamiltonian diffeomorphism: the conjugate isotopy
-`f ∘ φ_t ∘ f⁻¹` is the identity outside the image under `f` of the support of `φ_t`, and has the
-Hamiltonian `F(f⁻¹ x, t)`. -/
+/-- Conjugating a compactly supported Hamiltonian diffeomorphism by a diffeomorphism {lean}`f`
+preserving {lean}`σ` gives a compactly supported Hamiltonian diffeomorphism: the conjugate isotopy
+$`f \circ \varphi_t \circ f^{-1}` is the identity outside the image under {lean}`f` of the support
+of $`\varphi_t`, and has the Hamiltonian $`F(f^{-1} x, t)`. -/
 theorem mul_mul_inv_mem_compactHamiltonianGroup {f φ : M ≃ₘ⟮J, J⟯ M}
     (hf : f ∈ diffeomorphStabilizer σ) (hφ : φ ∈ compactHamiltonianGroup σ) :
     f * φ * f⁻¹ ∈ compactHamiltonianGroup σ := by
@@ -246,15 +263,15 @@ theorem mul_mul_inv_mem_compactHamiltonianGroup {f φ : M ≃ₘ⟮J, J⟯ M}
     rwa [mem_diffeomorphStabilizer.1 hf]
   · exact hFL _ (fun h ↦ hx ⟨_, h, f.apply_symm_apply x⟩) t
 
-/-- The compactly supported Hamiltonian group of `σ` is a normal subgroup of the group of
-diffeomorphisms preserving `σ`. -/
+/-- The compactly supported Hamiltonian group of {lean}`σ` is a normal subgroup of the group of
+diffeomorphisms preserving {lean}`σ`. -/
 instance normal_compactHamiltonianGroup_subgroupOf_diffeomorphStabilizer :
     ((compactHamiltonianGroup σ).subgroupOf (diffeomorphStabilizer σ)).Normal :=
   (Subgroup.normal_subgroupOf_iff compactHamiltonianGroup_le_diffeomorphStabilizer).2
     fun _ _ hφ hf ↦ mul_mul_inv_mem_compactHamiltonianGroup hf hφ
 
-/-- The compactly supported Hamiltonian group of `σ` is a normal subgroup of the compactly
-supported isotopy stabilizer `Symp_(c,0)(M, σ)`. -/
+/-- The compactly supported Hamiltonian group of {lean}`σ` is a normal subgroup of the compactly
+supported isotopy stabilizer $`\operatorname{Symp}_{c,0}(M, \sigma)`. -/
 instance normal_compactHamiltonianGroup_subgroupOf_compactIsotopyStabilizer :
     ((compactHamiltonianGroup σ).subgroupOf (compactIsotopyStabilizer σ)).Normal :=
   (Subgroup.normal_subgroupOf_iff compactHamiltonianGroup_le_compactIsotopyStabilizer).2
@@ -272,10 +289,11 @@ variable [FiniteDimensional ℝ E] [J.Boundaryless] [T2Space M] {σ : SmoothTwoF
     (fun p : ℝ × M ↦ (⟨p.2, X p.1 p.2⟩ : TangentBundle J M)))
   (hc : IsCompleteVectorField (timeDependentSuspensionField X)) {K : M × unitInterval → ℝ}
 
-/-- **Compactly supported time-dependent Hamiltonian flows are in `Ham_c`.** Let `σ` be closed,
-and let `X_t` be a time-dependent Hamiltonian vector field of a smooth `K_t = K (·, t)`,
-`ι_{X_t} σ = dK_t` for `t ∈ [0, 1]`. If `X` and `K` vanish outside one compact set `L`, then the
-time-one map of the flow of `X` lies in the compactly supported Hamiltonian group of `σ`. -/
+/-- *Compactly supported time-dependent Hamiltonian flows are in $`\operatorname{Ham}_c`.* Let
+{lean}`σ` be closed, and let $`X_t` be a time-dependent Hamiltonian vector field of a smooth
+$`K_t = K (\cdot, t)`, $`\iota_{X_t} \sigma = dK_t` for $`t \in [0, 1]`. If {lean}`X` and {lean}`K`
+vanish outside one compact set {lean}`L`, then the time-one map of the flow of {lean}`X` lies in the
+compactly supported Hamiltonian group of {lean}`σ`. -/
 theorem final_timeDependentFlowDiffeotopy_mem_compactHamiltonianGroup (hσ : σ.IsClosed)
     (hK : ContMDiff (J.prod (𝓡∂ 1)) 𝓘(ℝ) ∞ K)
     (hXK : ∀ t : unitInterval, σ.IsHamiltonianVectorField (fun y ↦ K (y, t)) (X t))
@@ -301,11 +319,12 @@ section Autonomous
 variable [FiniteDimensional ℝ E] [J.Boundaryless] [T2Space M] {σ : SmoothTwoForm J M}
   {X : Cₛ^∞⟮J; E, TangentSpace J (M := M)⟯} {f : M → ℝ}
 
-/-- **Compactly supported autonomous Hamiltonian flows are in `Ham_c`.** Let `σ` be closed and
-nondegenerate, and let `X` be a smooth Hamiltonian vector field of a smooth compactly supported
-function `f`, `ι_X σ = df`. Then running the flow of `X` for any duration `a` gives an element of
-the compactly supported Hamiltonian group of `σ`: the flow fixes every point outside the support
-of `f`, where `X` vanishes, and `(x, t) ↦ a f(x)` is a Hamiltonian of it vanishing there too. -/
+/-- *Compactly supported autonomous Hamiltonian flows are in $`\operatorname{Ham}_c`.* Let {lean}`σ`
+be closed and nondegenerate, and let {lean}`X` be a smooth Hamiltonian vector field of a smooth
+compactly supported function {lean}`f`, $`\iota_X \sigma = df`. Then running the flow of {lean}`X`
+for any duration {lean}`a` gives an element of the compactly supported Hamiltonian group of
+{lean}`σ`: the flow fixes every point outside the support of {lean}`f`, where {lean}`X` vanishes,
+and $`(x, t) \mapsto a f(x)` is a Hamiltonian of it vanishing there too. -/
 theorem final_globalFlowDiffeotopy_mem_compactHamiltonianGroup (hσ : σ.IsClosed)
     (hnd : σ.IsNondegenerate) (hf : ContMDiff J 𝓘(ℝ) ∞ f) (hfc : HasCompactSupport f)
     (hX : σ.IsHamiltonianVectorField f X) (hc : IsCompleteVectorField X) (a : ℝ) :
@@ -324,9 +343,10 @@ end SmoothForm
 
 /-! ### The compactly supported endpoint flux -/
 
-/-- **Compactly supported Hamiltonian diffeomorphisms have trivial compactly supported endpoint
-flux.** For a closed two-form `σ` on a Hausdorff manifold, `Ham_c(M, σ)` lies in the kernel of the
-compactly supported endpoint flux `Symp_(c,0)(M, σ) → H¹_c(M) / Γ_(σ,c)`. -/
+/-- *Compactly supported Hamiltonian diffeomorphisms have trivial compactly supported endpoint
+flux.* For a closed two-form {lean}`σ` on a Hausdorff manifold, $`\operatorname{Ham}_c(M, \sigma)`
+lies in the kernel of the compactly supported endpoint flux
+$`\operatorname{Symp}_{c,0}(M, \sigma) \to H^1_c(M) / \Gamma_{\sigma,c}`. -/
 theorem compactHamiltonianGroup_subgroupOf_le_ker_compactEndpointFlux [T2Space M]
     (σ : closedForms J M 2) :
     (SmoothForm.compactHamiltonianGroup σ.val).subgroupOf
@@ -337,10 +357,11 @@ theorem compactHamiltonianGroup_subgroupOf_le_ker_compactEndpointFlux [T2Space M
     SmoothForm.mem_compactHamiltonianGroup.1 (Subgroup.mem_subgroupOf.1 hφ)
   exact mem_ker_compactEndpointFlux_of_hasHamiltonian hK hΦK hΦ hF hL hFL
 
-/-- **Compactly supported isotopies ending in `Ham_c` have zero compactly supported flux, for an
-exact form.** Let `σ` be an exact two-form on a Hausdorff manifold and `φ_t` a diffeotopy
-preserving `σ` at every time and equal to the identity outside a compact set. If `φ₁` lies in
-`Ham_c(M, σ)`, then the compactly supported flux of `φ_t` vanishes. -/
+/-- *Compactly supported isotopies ending in $`\operatorname{Ham}_c` have zero compactly supported
+flux, for an exact form.* Let {lean}`σ` be an exact two-form on a Hausdorff manifold and
+$`\varphi_t` a diffeotopy preserving {lean}`σ` at every time and equal to the identity outside a
+compact set. If $`\varphi_1` lies in $`\operatorname{Ham}_c(M, \sigma)`, then the compactly
+supported flux of $`\varphi_t` vanishes. -/
 theorem Diffeotopy.compactFlux_eq_zero_of_final_mem_compactHamiltonianGroup [T2Space M]
     {σ : closedForms J M 2} (hσe : σ.val ∈ exactForms J M 2) {Φ : Diffeotopy J ∞ M} {K : Set M}
     (hK : IsCompact K) (hΦK : ∀ t, EqOn (fun x ↦ Φ (t, x)) id Kᶜ)

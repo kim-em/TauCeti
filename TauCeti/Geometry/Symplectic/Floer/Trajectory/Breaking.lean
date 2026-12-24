@@ -14,74 +14,80 @@ import TauCeti.Order.Interval.Finite
 import TauCeti.Topology.ContinuousMap.Ascoli
 import TauCeti.Topology.Sequences.Basic
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Selecting the levels of a breaking sequence of Floer trajectories
 
-Let `(V, ω)` be a symplectic vector space, `H : ℝ → V → ℝ` a `C¹` Hamiltonian, `1`-periodic in
-time, and `K ⊆ V` a compact set. Let `u_k` be Floer trajectories, solutions of
-`∂_s u + J_k (∂_t u - X_{H_t}(u)) = 0` with `1`-periodic loops in `K`, uniformly tame almost
-complex structures and a common Lipschitz constant. A *regular action value* is a real number which
-is not the action `A_H` of any `1`-periodic orbit of the Hamiltonian vector field with values in
-`K`. The action of the loop `u_k(s, ·)` increases with `s`, so normalizing the trajectories at a
-regular action value `b` means choosing shifts `σ_k` with `A_H(u_k(σ_k, ·)) = b`. A limit of the
-translates `(s, t) ↦ u_k(s + σ_k, t)` is then a nonstationary *level* of the sequence
-(`TauCeti.Geometry.Symplectic.Floer.Trajectory.Level`).
+Let $`(V, \omega)` be a symplectic vector space, $`H : \mathbb{R} \to V \to \mathbb{R}` a $`C^1`
+Hamiltonian, $`1`-periodic in time, and $`K \subseteq V` a compact set. Let $`u_k` be Floer
+trajectories, solutions of $`\partial_s u + J_k (\partial_t u - X_{H_t}(u)) = 0` with $`1`-periodic
+loops in $`K`, uniformly tame almost complex structures and a common Lipschitz constant. A _regular
+action value_ is a real number which is not the action $`A_H` of any $`1`-periodic orbit of the
+Hamiltonian vector field with values in $`K`. The action of the loop $`u_k(s, \cdot)` increases with
+$`s`, so normalizing the trajectories at a regular action value $`b` means choosing shifts
+$`\sigma_k` with $`A_H(u_k(\sigma_k, \cdot)) = b`. A limit of the translates
+$`(s, t) \mapsto u_k(s + \sigma_k, t)` is then a nonstationary _level_ of the sequence
+({module}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Level`).
 
 This file assembles finitely many such levels into the picture of a breaking sequence. Fix regular
-action values `b₀ < b₁ < ⋯ < b_m` and shifts `σ_i k` normalizing `u_k` at `b_i`. After passing to
-one subsequence, the main theorem
-`SymplecticForm.exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_hamiltonianAction_eq`
+action values $`b_0 < b_1 < \cdots < b_m` and shifts $`\sigma_i k` normalizing $`u_k` at $`b_i`.
+After passing to one subsequence, the main theorem
+{forward (full := TauCeti.SymplecticForm.exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_hamiltonianAction_eq)}`SymplecticForm.exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_hamiltonianAction_eq`
 gives:
 
-* **One level at each value.** For every `i`, the translates of the `u_k` at `σ_i` converge
-  locally uniformly to a nonstationary map `g_i`.
-* **Consecutive levels are equal or separated by a neck.** For every `i < m`, exactly as in
-  Floer's picture of a broken trajectory, one of two things happens. Either the shifts stay a
-  bounded distance apart, `σ_{i+1} k - σ_i k → δ`, and then the two levels are the same trajectory
-  up to translation, `g_{i+1}(s, t) = g_i(s + δ, t)`. Or the shifts drift apart,
-  `σ_{i+1} k - σ_i k → ∞`, and then between them there are shifts `τ_k`, infinitely far from both,
-  at which the trajectories converge to the stationary cylinder `(s, t) ↦ x(t)` over a
-  `1`-periodic orbit `x` in `K` whose action lies strictly between `b_i` and `b_{i+1}`.
+* *One level at each value.* For every $`i`, the translates of the $`u_k` at $`\sigma_i` converge
+  locally uniformly to a nonstationary map $`g_i`.
+* *Consecutive levels are equal or separated by a neck.* For every $`i < m`, exactly as in Floer's
+  picture of a broken trajectory, one of two things happens. Either the shifts stay a bounded
+  distance apart, $`\sigma_{i+1} k - \sigma_i k \to \delta`, and then the two levels are the same
+  trajectory up to translation, $`g_{i+1}(s, t) = g_i(s + \delta, t)`. Or the shifts drift apart,
+  $`\sigma_{i+1} k - \sigma_i k \to \infty`, and then between them there are shifts $`\tau_k`,
+  infinitely far from both, at which the trajectories converge to the stationary cylinder
+  $`(s, t) \mapsto x(t)` over a $`1`-periodic orbit $`x` in $`K` whose action lies strictly between
+  $`b_i` and $`b_{i+1}`.
 
-When `[b_i, b_{i+1}]` contains a single orbit action `c`, the second alternative is the breaking of
-the sequence at an orbit of action `c`, and the first says that the level `g_i` runs through the
-action `c` without breaking there.
+When $`[b_i, b_{i+1}]` contains a single orbit action $`c`, the second alternative is the breaking
+of the sequence at an orbit of action $`c`, and the first says that the level $`g_i` runs through
+the action $`c` without breaking there.
 
-Such normalizations exist for every sequence of nonstationary trajectories when the orbit actions
-in `K` form a finite set, as they do when the orbits are nondegenerate
-(`SymplecticForm.exists_subseq_forall_hamiltonianAction_eq_of_floer`). Along a subsequence the
-actions of all the trajectories run from the same orbit action `a₀` to the same `a₁ > a₀`, and
-there are values `b_0 < ⋯ < b_m`, none of them an orbit action, with exactly one orbit action in
-each `[b_i, b_{i+1}]` and none in `[a₀, b_0]` or `[b_m, a₁]` other than `a₀` and `a₁`
-(`Set.Finite.exists_strictMono_notMem_inter_Icc_eq_singleton`). With these values, at each
-orbit action strictly between `a₀` and `a₁` either the levels on its two sides coincide up to
-translation or the sequence breaks at a neck over an orbit of that action.
+Such normalizations exist for every sequence of nonstationary trajectories when the orbit actions in
+$`K` form a finite set, as they do when the orbits are nondegenerate
+({forward (full := TauCeti.SymplecticForm.exists_subseq_forall_hamiltonianAction_eq_of_floer)}`SymplecticForm.exists_subseq_forall_hamiltonianAction_eq_of_floer`).
+Along a subsequence the actions of all the trajectories run from the same orbit action $`a_0` to the
+same $`a_1 > a_0`, and there are values $`b_0 < \cdots < b_m`, none of them an orbit action, with
+exactly one orbit action in each $`[b_i, b_{i+1}]` and none in $`[a_0, b_0]` or $`[b_m, a_1]` other
+than $`a_0` and $`a_1` ({name}`Set.Finite.exists_strictMono_notMem_inter_Icc_eq_singleton`). With
+these values, at each orbit action strictly between $`a_0` and $`a_1` either the levels on its two
+sides coincide up to translation or the sequence breaks at a neck over an orbit of that action.
 
-As in `TauCeti.Geometry.Symplectic.Floer.Trajectory.Level`, the uniform bound on the derivatives,
-which excludes bubbling, is a hypothesis. That consecutive selected levels are joined at the
-neck orbits is proved in `TauCeti.Geometry.Symplectic.Floer.Trajectory.BrokenLimit`. That file also
-proves, as separate theorems not combined with the selection here, that a level converges to the
-common end orbit of trajectories converging uniformly to it at `s → ±∞`, provided at most one orbit
+As in {module}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Level`, the uniform bound on the
+derivatives, which excludes bubbling, is a hypothesis. That consecutive selected levels are joined
+at the neck orbits is proved in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Trajectory.BrokenLimit`. That file also proves,
+as separate theorems not combined with the selection here, that a level converges to the common end
+orbit of trajectories converging uniformly to it at $`s \to \pm\infty`, provided at most one orbit
 action lies between the normalizing value and the bound on all the actions.
 
 ## Main results
 
-* `SymplecticForm.exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_hamiltonianAction_eq`:
+* {forward (full := TauCeti.SymplecticForm.exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_hamiltonianAction_eq)}`SymplecticForm.exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_hamiltonianAction_eq`:
   along one subsequence, the trajectories normalized at finitely many regular action values have
-  nonstationary limits, and consecutive limits are either translates of each other or separated by
-  a neck converging to an orbit with action between the two values.
-* `SymplecticForm.exists_subseq_forall_hamiltonianAction_eq_of_floer`: a sequence of nonstationary
-  trajectories has a subsequence with common end actions `a₀ < a₁`, normalized at regular action
-  values separating the orbit actions in `[a₀, a₁]`.
+  nonstationary limits, and consecutive limits are either translates of each other or separated by a
+  neck converging to an orbit with action between the two values.
+* {forward (full := TauCeti.SymplecticForm.exists_subseq_forall_hamiltonianAction_eq_of_floer)}`SymplecticForm.exists_subseq_forall_hamiltonianAction_eq_of_floer`:
+  a sequence of nonstationary trajectories has a subsequence with common end actions $`a_0 < a_1`,
+  normalized at regular action values separating the orbit actions in $`[a_0, a_1]`.
 
 ## References
 
-* A. Floer, *Morse theory for Lagrangian intersections*, J. Differential Geom. **28** (1988),
+* A. Floer, _Morse theory for Lagrangian intersections_, J. Differential Geom. *28* (1988),
   513–547, on the convergence of sequences of trajectories to broken trajectories.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking.
-* M. Audin and M. Damian, *Morse theory and Floer homology*, Springer Universitext (2014),
+* M. Audin and M. Damian, _Morse theory and Floer homology_, Springer Universitext (2014),
   Chapter 9, on the compactness of spaces of Floer trajectories.
 -/
 
@@ -97,11 +103,11 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {c M : ℝ} {L : ℝ≥0}
 
 variable (ω H K) in
-/-- The relation between two consecutive levels of a sequence `u` normalized by shifts `σ` and
-`σ'` at action values `b` and `b'`: either the shifts `σ' n - σ n` converge, or they tend to
-infinity and between them there are shifts `τ n`, infinitely far from both, at which the
-translates of `u n` converge to the stationary cylinder over an orbit in `K` with action in
-`(b, b')`. -/
+/-- The relation between two consecutive levels of a sequence {lean}`u` normalized by shifts
+{lean}`σ` and {lean}`σ'` at action values {lean}`b` and {lean}`b'`: either the shifts
+$`\sigma' n - \sigma n` converge, or they tend to infinity and between them there are shifts
+$`\tau n`, infinitely far from both, at which the translates of $`u(n)` converge to the stationary
+cylinder over an orbit in {lean}`K` with action in $`(b, b')`. -/
 private def IsLevelGap (u : ℕ → ℝ × ℝ → V) (σ σ' : ℕ → ℝ) (b b' : ℝ) : Prop :=
   (∃ δ, Tendsto (fun n ↦ σ' n - σ n) atTop (𝓝 δ)) ∨
     (Tendsto (fun n ↦ σ' n - σ n) atTop atTop ∧
@@ -121,11 +127,11 @@ private theorem IsLevelGap.comp {u : ℕ → ℝ × ℝ → V} {σ σ' : ℕ →
   · exact Or.inr ⟨hgap.comp hψt, τ ∘ ψ, x, hxper, hxd, hxK, hxA, hτ.comp hψt, hτ'.comp hψt,
       hux.comp_tendsto hψt⟩
 
-/-- **Two levels are equal or separated by a neck.** Let `u k` be Floer trajectories as in
-`TauCeti.SymplecticForm.exists_subseq_tendstoLocallyUniformly_comp_add_of_tendsto_sub_atTop`,
-normalized by shifts `σ k ≤ σ' k` at regular action values `b` and `b'`. Along a subsequence,
-either `σ' - σ` converges or the two normalizations are separated by a neck over an orbit with
-action in `(b, b')`. -/
+/-- *Two levels are equal or separated by a neck.* Let $`u(k)` be Floer trajectories as in
+{name}`TauCeti.SymplecticForm.exists_subseq_tendstoLocallyUniformly_comp_add_of_tendsto_sub_atTop`,
+normalized by shifts $`\sigma k \le \sigma' k` at regular action values {lean}`b` and {lean}`b'`.
+Along a subsequence, either $`\sigma' - \sigma` converges or the two normalizations are separated by
+a neck over an orbit with action in $`(b, b')`. -/
 private theorem exists_subseq_isLevelGap (hH : ContDiff ℝ 1 (uncurry H)) (hHper : Periodic H 1)
     (hK : IsCompact K) {u : ℕ → ℝ × ℝ → V} (hu : ∀ k, ContDiff ℝ 2 (u k))
     (hper : ∀ k s, Periodic (fun t ↦ u k (s, t)) 1) (huK : ∀ k z, u k z ∈ K) (hc : 0 < c)
@@ -160,21 +166,27 @@ private theorem exists_subseq_isLevelGap (hH : ContDiff ℝ 1 (uncurry H)) (hHpe
       ⟨hle.lt_of_ne fun h ↦ hb (h ▸ hxΛ), hge.lt_of_ne fun h ↦ hb' (h ▸ hxΛ)⟩, hτσ, hσ'τ, hux⟩⟩
   · exact ⟨φ, hφ, Or.inl ⟨δ, hδ⟩⟩
 
-/-- **The levels of a breaking sequence of Floer trajectories.** Let `H` be a `C¹` Hamiltonian,
-`1`-periodic in time, and `K` a compact set. Let `u k` be `C²` solutions of the Floer equation
-`∂_s u + J_k (∂_t u - X_{H_t}(u)) = 0` on `ℝ × [0, 1]`, with `1`-periodic loops in `K`, uniformly
-tame almost complex structures, `c ‖v‖² ≤ ω(v, J_k z v)` and `‖J_k z v‖ ≤ M ‖v‖` with `c > 0`, and
-a common Lipschitz constant `L`. Let `b 0 < b 1 < ⋯ < b m` be values none of which is the action of
-a `1`-periodic orbit of the Hamiltonian vector field with values in `K`, and let `σ i k` be shifts
-with `A_H(u k (σ i k, ·)) = b i`. Then there is a subsequence `u (φ n)` such that:
+/-- *The levels of a breaking sequence of Floer trajectories.* Let {lean}`H` be a $`C^1`
+Hamiltonian, $`1`-periodic in time, and {lean}`K` a compact set. Let $`u(k)` be $`C^2` solutions of
+the Floer equation $`\partial_s u + J_k (\partial_t u - X_{H_t}(u)) = 0` on
+$`\mathbb{R} \times [0, 1]`, with $`1`-periodic loops in {lean}`K`, uniformly tame almost complex
+structures, $`c \|v\|^2 \le \omega(v, J_k z v)` and $`\|J_k z v\| \le M \|v\|` with $`c > 0`, and a
+common Lipschitz constant {lean}`L`. Let $`b 0 < b 1 < \cdots < b m` be values none of which is the
+action of a $`1`-periodic orbit of the Hamiltonian vector field with values in {lean}`K`, and let
+$`\sigma i k` be shifts with $`A_H(u(k)(\sigma(i)(k), \cdot)) = b(i)`. Then there is a subsequence
+$`u(\varphi(n))` such that:
 
-* for every `i`, the translates `(s, t) ↦ u (φ n) (s + σ i (φ n), t)` converge locally uniformly to
-  a map `g i` which is not stationary: `g i (s, t) ≠ g i (0, t)` for some `s` and `t`;
-* for every `i < m`, either the shifts `σ (i + 1) (φ n) - σ i (φ n)` converge to some `δ` and
-  `g (i + 1)` is the translate `z ↦ g i (z + (δ, 0))`, or these shifts tend to infinity and there
-  are shifts `τ n` with `τ n - σ i (φ n) → ∞` and `σ (i + 1) (φ n) - τ n → ∞` such that the
-  translates `(s, t) ↦ u (φ n) (s + τ n, t)` converge locally uniformly to the stationary cylinder
-  `(s, t) ↦ x(t)` over a `1`-periodic orbit `x` in `K` with action in `(b i, b (i + 1))`. -/
+* for every $`i`, the translates $`(s, t) \mapsto u(\varphi(n))(s + \sigma(i)(\varphi(n)), t)`
+  converge locally uniformly to a map $`g(i)` which is not stationary: $`g i (s, t) \ne g i (0, t)`
+  for some $`s` and $`t`;
+* for every $`i < m`, either the shifts $`\sigma(i + 1)(\varphi(n)) - \sigma(i)(\varphi(n))`
+  converge to some $`\delta` and $`g(i + 1)` is the translate $`z \mapsto g i (z + (\delta, 0))`, or
+  these shifts tend to infinity and there are shifts $`\tau n` with
+  $`\tau(n) - \sigma(i)(\varphi(n)) \to \infty` and
+  $`\sigma (i + 1) (\varphi n) - \tau n \to \infty` such that the translates
+  $`(s, t) \mapsto u(\varphi(n))(s + \tau(n), t)` converge locally uniformly to the stationary
+  cylinder $`(s, t) \mapsto x(t)` over a $`1`-periodic orbit $`x` in {lean}`K` with action in
+  $`(b(i), b(i + 1))`. -/
 theorem exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_hamiltonianAction_eq
     (hH : ContDiff ℝ 1 (uncurry H)) (hHper : Periodic H 1) (hK : IsCompact K)
     {u : ℕ → ℝ × ℝ → V} (hu : ∀ k, ContDiff ℝ 2 (u k))
@@ -243,19 +255,21 @@ theorem exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_hamiltonianActi
         ((hg _).comp_tendsto hψt).tendsto_at⟩
     · exact Or.inr hneck
 
-/-- **Normalizing a breaking sequence between consecutive orbit actions.** Let `H` be a `C¹`
-Hamiltonian, `1`-periodic in time, and `K` a compact set such that the `1`-periodic orbits of the
-Hamiltonian vector field with values in `K` have only finitely many actions. Let `u k` be
-nonstationary `C²` solutions of the Floer equation `∂_s u + J_k (∂_t u - X_{H_t}(u)) = 0` on
-`ℝ × [0, 1]`, with `1`-periodic loops in `K`, uniformly tame almost complex structures,
-`c ‖v‖² ≤ ω(v, J_k z v)` and `‖J_k z v‖ ≤ M ‖v‖` with `c > 0`, and a common Lipschitz constant
-`L`. Then there is a subsequence `u (φ n)` whose actions all run from `a₀` at `s → -∞` to
-`a₁ > a₀` at `s → ∞`, together with values `b 0 < ⋯ < b m`, none of them an orbit action, that
-separate the orbit actions in `[a₀, a₁]`: `a₀` is the only orbit action in `[a₀, b 0]`, `a₁` the
-only one in `[b m, a₁]`, and each `[b i, b (i + 1)]` contains exactly one; and there are shifts
-`σ i n` with `A_H(u (φ n) (σ i n, ·)) = b i`. These are normalizations to which
-`exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_hamiltonianAction_eq` applies, with one
-level for each gap between consecutive orbit actions in `[a₀, a₁]`. -/
+/-- *Normalizing a breaking sequence between consecutive orbit actions.* Let {lean}`H` be a $`C^1`
+Hamiltonian, $`1`-periodic in time, and {lean}`K` a compact set such that the $`1`-periodic orbits
+of the Hamiltonian vector field with values in {lean}`K` have only finitely many actions. Let
+$`u(k)` be nonstationary $`C^2` solutions of the Floer equation
+$`\partial_s u + J_k (\partial_t u - X_{H_t}(u)) = 0` on $`\mathbb{R} \times [0, 1]`, with
+$`1`-periodic loops in {lean}`K`, uniformly tame almost complex structures,
+$`c \|v\|^2 \le \omega(v, J_k z v)` and $`\|J_k z v\| \le M \|v\|` with $`c > 0`, and a common
+Lipschitz constant {lean}`L`. Then there is a subsequence $`u(\varphi(n))` whose actions all run
+from $`a_0` at $`s \to -\infty` to $`a_1 > a_0` at $`s \to \infty`, together with values
+$`b 0 < \cdots < b m`, none of them an orbit action, that separate the orbit actions in
+$`[a_0, a_1]`: $`a_0` is the only orbit action in $`[a_0, b 0]`, $`a_1` the only one in
+$`[b m, a_1]`, and each $`[b(i), b(i + 1)]` contains exactly one; and there are shifts $`\sigma i n`
+with $`A_H(u(\varphi(n))(\sigma(i)(n), \cdot)) = b(i)`. These are normalizations to which
+{name}`exists_subseq_forall_tendstoLocallyUniformly_comp_add_of_hamiltonianAction_eq` applies, with
+one level for each gap between consecutive orbit actions in $`[a_0, a_1]`. -/
 theorem exists_subseq_forall_hamiltonianAction_eq_of_floer (hH : ContDiff ℝ 1 (uncurry H))
     (hHper : Periodic H 1) (hK : IsCompact K)
     (hfin : (ω.hamiltonianAction H '' {x : ℝ → V | Periodic x 1 ∧

@@ -12,50 +12,56 @@ import TauCeti.Geometry.Symplectic.Hamiltonian.Complete
 import TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Level
 import TauCeti.Geometry.Symplectic.Manifold.Opens
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The invariant tori of the bound Kepler problem
 
-A particle of mass `m > 0` in the plane `V` moving in the attractive Kepler potential `-κ / r`,
-`κ > 0`, has the energy `H(q, p) = ‖p‖² / (2m) - κ / ‖q‖` and the angular momentum
-`L(q, p) = q₁p₂ - q₂p₁`, written in an orthonormal basis `b` of `V`. Off the collision set `q = 0`
-they form the completely integrable system `F = (H, L)`
-(`TauCeti.isIntegrableSystem_centralForceEnergyMomentumMap`). This file shows that its bound motions
-with nonzero angular momentum fill out invariant tori.
+A particle of mass $`m > 0` in the plane $`V` moving in the attractive Kepler potential
+$`-\kappa / r`, $`\kappa > 0`, has the energy $`H(q, p) = \|p\|^2 / (2m) - \kappa / \|q\|` and the
+angular momentum $`L(q, p) = q_1p_2 - q_2p_1`, written in an orthonormal basis $`b` of $`V`. Off the
+collision set $`q = 0` they form the completely integrable system $`F = (H, L)`
+({name}`TauCeti.isIntegrableSystem_centralForceEnergyMomentumMap`). This file shows that its bound
+motions with nonzero angular momentum fill out invariant tori.
 
-* **Bounded noncollision motion.** At a state with negative energy `E` and angular momentum
-  `ℓ ≠ 0`, the distance `‖q‖` lies between the pericentre and apocentre radii of `(E, ℓ)`
-  (`TauCeti.norm_fst_mem_Icc_keplerPeriapsisRadius_keplerApoapsisRadius`), and the energy is at
-  least the circular energy `-m κ² / (2 ℓ²)`
-  (`TauCeti.centralForceHamiltonian_kepler_min_le`). An energy at most `E₀ < 0` and an angular
-  momentum at least `ℓ₀ > 0` in size bound `‖q‖` on both sides and `‖p‖` from above
-  (`TauCeti.norm_fst_mem_Icc_and_norm_snd_le_kepler`). Hence the states off the collision set over
-  a compact set of values with negative energy and nonzero angular momentum form a compact set
-  (`TauCeti.isCompact_setOf_centralForceEnergyMomentumMap_kepler_mem`); in particular the common
-  level of `H = E` and `L = ℓ` off the collision set is compact
-  (`TauCeti.isCompact_setOf_centralForceHamiltonian_kepler_eq`). For `E` at least the circular
-  energy it is also connected
-  (`TauCeti.isConnected_setOf_centralForceHamiltonian_kepler_eq`): in polar coordinates it is the
-  radial level `p_r² / (2m) + U_ℓ(r) = E` times the circle of angles.
-* **Regularity.** Above the circular energy, `dH` and `dL` are independent at every state of the
-  level (`TauCeti.isRegularPoint_centralForceEnergyMomentumMap_kepler`). At the circular energy the
-  level is a single circular orbit, made of critical points.
-* **The bound phase space.** The states off the collision set with `H < 0` and `L ≠ 0` form an
-  open union of levels of `F` (`TauCeti.keplerBoundPhaseSpace`). With the restriction of the
-  standard symplectic form, the levels of `F` in it are compact
-  (`TauCeti.isCompact_keplerBoundPhaseSpace_preimage_singleton`), so the Hamiltonian vector fields
-  of `H` and `L` are complete there
-  (`TauCeti.isCompleteVectorField_hamiltonianVectorField_keplerBoundPhaseSpace`). On the whole
-  punctured phase space the Kepler flow is not complete, since motions with `L = 0` leave it in
-  finite time (`TauCeti.not_isCompleteVectorField_hamiltonianVectorField_kepler`).
-* **Liouville tori.** By the topological Liouville–Arnold theorem
-  (`TauCeti.SmoothTwoForm.IsSymplectic.nonempty_homeomorph_unitAddTorus`) and connectedness, every
-  level of `F` in the bound phase space with energy above the circular energy is homeomorphic to
-  the torus `(ℝ / ℤ)²` (`TauCeti.nonempty_homeomorph_unitAddTorus_keplerBoundPhaseSpace`).
+* *Bounded noncollision motion.* At a state with negative energy $`E` and angular momentum
+  $`\mathcal{l} \ne 0`, the distance $`\|q\|` lies between the pericentre and apocentre radii of
+  $`(E, \mathcal{l})`
+  ({forward}`TauCeti.norm_fst_mem_Icc_keplerPeriapsisRadius_keplerApoapsisRadius`), and the energy
+  is at least the circular energy $`-m \kappa^2 / (2 \mathcal{l}^2)`
+  ({forward}`TauCeti.centralForceHamiltonian_kepler_min_le`). An energy at most $`E_0 < 0` and an
+  angular momentum at least $`\mathcal{l}_0 > 0` in size bound $`\|q\|` on both sides and $`\|p\|`
+  from above ({forward}`TauCeti.norm_fst_mem_Icc_and_norm_snd_le_kepler`). Hence the states off the
+  collision set over a compact set of values with negative energy and nonzero angular momentum form
+  a compact set ({forward}`TauCeti.isCompact_setOf_centralForceEnergyMomentumMap_kepler_mem`); in
+  particular the common level of $`H = E` and $`L = \mathcal{l}` off the collision set is compact
+  ({forward}`TauCeti.isCompact_setOf_centralForceHamiltonian_kepler_eq`). For $`E` at least the
+  circular energy it is also connected
+  ({forward}`TauCeti.isConnected_setOf_centralForceHamiltonian_kepler_eq`): in polar coordinates it
+  is the radial level $`p_r^2 / (2m) + U_{\mathcal{l}}(r) = E` times the circle of angles.
+* *Regularity.* Above the circular energy, $`dH` and $`dL` are independent at every state of the
+  level ({forward}`TauCeti.isRegularPoint_centralForceEnergyMomentumMap_kepler`). At the circular
+  energy the level is a single circular orbit, made of critical points.
+* *The bound phase space.* The states off the collision set with $`H < 0` and $`L \ne 0` form an
+  open union of levels of $`F` ({forward}`TauCeti.keplerBoundPhaseSpace`). With the restriction of
+  the standard symplectic form, the levels of $`F` in it are compact
+  ({forward}`TauCeti.isCompact_keplerBoundPhaseSpace_preimage_singleton`), so the Hamiltonian vector
+  fields of $`H` and $`L` are complete there
+  ({forward}`TauCeti.isCompleteVectorField_hamiltonianVectorField_keplerBoundPhaseSpace`). On the
+  whole punctured phase space the Kepler flow is not complete, since motions with $`L = 0` leave it
+  in finite time
+  ({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Kepler.Collision")}`TauCeti.not_isCompleteVectorField_hamiltonianVectorField_kepler`).
+* *Liouville tori.* By the topological Liouville–Arnold theorem
+  ({name}`TauCeti.SmoothTwoForm.IsSymplectic.nonempty_homeomorph_unitAddTorus`) and connectedness,
+  every level of $`F` in the bound phase space with energy above the circular energy is homeomorphic
+  to the torus $`(\mathbb{R} / \mathbb{Z})^2`
+  ({forward}`TauCeti.nonempty_homeomorph_unitAddTorus_keplerBoundPhaseSpace`).
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Sections 8 and 49.
 -/
 
@@ -73,9 +79,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 /-! ### Bounded noncollision motion -/
 
-/-- **The circular energy bounds the Kepler energy from below.** Off the collision set, the energy
-of a state with nonzero angular momentum `ℓ` is at least the energy `-m κ² / (2 ℓ²)` of the
-circular orbit with angular momentum `ℓ`. -/
+/-- *The circular energy bounds the Kepler energy from below.* Off the collision set, the energy of
+a state with nonzero angular momentum $`\mathcal{l}` is at least the energy
+$`-m \kappa^2 / (2 \mathcal{l}^2)` of the circular orbit with angular momentum $`\mathcal{l}`. -/
 theorem centralForceHamiltonian_kepler_min_le (hm : 0 < m) {x : V × V} (hq : x.1 ≠ 0)
     (hℓ : angularMomentum (b 0) (b 1) x ≠ 0) :
     -(m * κ ^ 2) / (2 * angularMomentum (b 0) (b 1) x ^ 2) ≤
@@ -83,10 +89,10 @@ theorem centralForceHamiltonian_kepler_min_le (hm : 0 < m) {x : V × V} (hq : x.
   (effectivePotential_kepler_min_le hm hℓ (norm_ne_zero_iff.2 hq)).trans
     (effectivePotential_le_centralForceHamiltonian hm.le (sq_angularMomentum b x))
 
-/-- **Bound Kepler motions avoid collision and escape.** Off the collision set, at a state of
-negative energy `E` and nonzero angular momentum `ℓ`, the distance `‖q‖` lies between the
-pericentre and apocentre radii of `(E, ℓ)`. These radii are positive
-(`TauCeti.kepler_turningRadii_pos_le`). -/
+/-- *Bound Kepler motions avoid collision and escape.* Off the collision set, at a state of negative
+energy $`E` and nonzero angular momentum $`\mathcal{l}`, the distance $`\|q\|` lies between the
+pericentre and apocentre radii of $`(E, \mathcal{l})`. These radii are positive
+({name}`TauCeti.kepler_turningRadii_pos_le`). -/
 theorem norm_fst_mem_Icc_keplerPeriapsisRadius_keplerApoapsisRadius (hm : 0 < m) (hκ : 0 < κ)
     {x : V × V} (hq : x.1 ≠ 0) (hE : centralForceHamiltonian m (fun r ↦ -κ / r) x < 0)
     (hℓ : angularMomentum (b 0) (b 1) x ≠ 0) :
@@ -114,9 +120,11 @@ theorem contDiffAt_centralForceEnergyMomentumMap_kepler {n : WithTop ℕ∞} {x 
   contDiffAt_centralForceEnergyMomentumMap b
     (contDiffAt_const.div contDiffAt_id (norm_ne_zero_iff.2 hq)) hq
 
-/-- **A priori bounds for bound Kepler states.** Let `m, κ > 0`, `E₀ < 0` and `ℓ₀ > 0`. A state
-`(q, p)` off the collision set with energy at most `E₀` and angular momentum at least `ℓ₀` in size
-satisfies `ℓ₀² / (2 m κ) ≤ ‖q‖ ≤ κ / (-E₀)` and `‖p‖ ≤ 2 m κ / ℓ₀`. -/
+/-- *A priori bounds for bound Kepler states.* Let $`m, \kappa > 0`, $`E_0 < 0` and
+$`\mathcal{l}_0 > 0`. A state $`(q, p)` off the collision set with energy at most {lean}`E₀` and
+angular momentum at least {lean}`ℓ₀` in size satisfies
+$`\mathcal{l}_0^2 / (2 m \kappa) \le \|q\| \le \kappa / (-E_0)` and
+$`\|p\| \le 2 m \kappa / \mathcal{l}_0`. -/
 theorem norm_fst_mem_Icc_and_norm_snd_le_kepler (hm : 0 < m) (hκ : 0 < κ) {E₀ ℓ₀ : ℝ}
     (hE₀ : E₀ < 0) (hℓ₀ : 0 < ℓ₀) {x : V × V} (hq : x.1 ≠ 0)
     (hE : centralForceHamiltonian m (fun r ↦ -κ / r) x ≤ E₀)
@@ -170,9 +178,10 @@ theorem norm_fst_mem_Icc_and_norm_snd_le_kepler (hm : 0 < m) (hκ : 0 < κ) {E�
       _ = (2 * m * κ / ℓ₀) ^ 2 := by field_simp
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 hbound
 
-/-- **States over a compact set of bound values form a compact set.** For `m, κ > 0` and a compact
-set `K` of values `(E, ℓ)` with `E < 0` and `ℓ ≠ 0`, the states off the collision set whose energy
-and angular momentum lie in `K` form a compact set. -/
+/-- *States over a compact set of bound values form a compact set.* For $`m, \kappa > 0` and a
+compact set {lean}`K` of values $`(E, \mathcal{l})` with $`E < 0` and $`\mathcal{l} \ne 0`, the
+states off the collision set whose energy and angular momentum lie in {lean}`K` form a compact set.
+-/
 theorem isCompact_setOf_centralForceEnergyMomentumMap_kepler_mem [FiniteDimensional ℝ V]
     (hm : 0 < m) (hκ : 0 < κ) {K : Set (Fin 2 → ℝ)} (hK : IsCompact K)
     (hKb : ∀ c ∈ K, c 0 < 0 ∧ c 1 ≠ 0) :
@@ -213,9 +222,10 @@ theorem isCompact_setOf_centralForceEnergyMomentumMap_kepler_mem [FiniteDimensio
   exact hA.of_isClosed_subset (hcont.preimage_isClosed_of_isClosed hAc hK.isClosed)
     inter_subset_left
 
-/-- **Bound Kepler levels are compact.** For `m, κ > 0`, a negative energy `E` and a nonzero
-angular momentum `ℓ`, the states off the collision set with energy `E` and angular momentum `ℓ`
-form a compact set. It is empty below the circular energy `-m κ² / (2 ℓ²)`. -/
+/-- *Bound Kepler levels are compact.* For $`m, \kappa > 0`, a negative energy {lean}`E` and a
+nonzero angular momentum {lean}`ℓ`, the states off the collision set with energy {lean}`E` and
+angular momentum {lean}`ℓ` form a compact set. It is empty below the circular energy
+$`-m \kappa^2 / (2 \mathcal{l}^2)`. -/
 theorem isCompact_setOf_centralForceHamiltonian_kepler_eq [FiniteDimensional ℝ V] (hm : 0 < m)
     (hκ : 0 < κ) {E ℓ : ℝ} (hE : E < 0) (hℓ : ℓ ≠ 0) :
     IsCompact {x : V × V | x.1 ≠ 0 ∧ centralForceHamiltonian m (fun r ↦ -κ / r) x = E ∧
@@ -224,11 +234,12 @@ theorem isCompact_setOf_centralForceHamiltonian_kepler_eq [FiniteDimensional ℝ
     isCompact_setOf_centralForceEnergyMomentumMap_kepler_mem b hm hκ
       (isCompact_singleton (x := ![E, ℓ])) (fun c hc ↦ (mem_singleton_iff.1 hc) ▸ ⟨hE, hℓ⟩)
 
-/-- **Bound Kepler levels are connected.** For `m, κ > 0`, a nonzero angular momentum `ℓ` and an
-energy `E` with `-m κ² / (2 ℓ²) ≤ E < 0`, the states off the collision set with energy `E` and
-angular momentum `ℓ` form a connected set. Its radial projection is the level
-`p_r² / (2m) + U_ℓ(r) = E` over the interval between the pericentre and apocentre radii: a closed
-curve above the circular energy and a single point at it. -/
+/-- *Bound Kepler levels are connected.* For $`m, \kappa > 0`, a nonzero angular momentum {lean}`ℓ`
+and an energy {lean}`E` with $`-m \kappa^2 / (2 \mathcal{l}^2) \le E < 0`, the states off the
+collision set with energy {lean}`E` and angular momentum {lean}`ℓ` form a connected set. Its radial
+projection is the level $`p_r^2 / (2m) + U_{\mathcal{l}}(r) = E` over the interval between the
+pericentre and apocentre radii: a closed curve above the circular energy and a single point at it.
+-/
 theorem isConnected_setOf_centralForceHamiltonian_kepler_eq (hm : 0 < m) (hκ : 0 < κ) {E ℓ : ℝ}
     (hℓ : ℓ ≠ 0) (hmin : -(m * κ ^ 2) / (2 * ℓ ^ 2) ≤ E) (hE : E < 0) :
     IsConnected {x : V × V | x.1 ≠ 0 ∧ centralForceHamiltonian m (fun r ↦ -κ / r) x = E ∧
@@ -246,9 +257,10 @@ theorem isConnected_setOf_centralForceHamiltonian_kepler_eq (hm : 0 < m) (hκ : 
       ((effectivePotential_kepler_eq_iff hm hκ hℓ hmin hE hr₁).2 (Or.inl rfl))
       fun r hr ↦ effectivePotential_kepler_le_iff hm hκ hℓ hmin hE hr)
 
-/-- **Above the circular energy, Kepler states are regular.** At a state off the collision set
-with nonzero angular momentum `ℓ` and energy above the circular energy `-m κ² / (2 ℓ²)`, the
-differentials of the energy and of the angular momentum are linearly independent. -/
+/-- *Above the circular energy, Kepler states are regular.* At a state off the collision set with
+nonzero angular momentum $`\mathcal{l}` and energy above the circular energy
+$`-m \kappa^2 / (2 \mathcal{l}^2)`, the differentials of the energy and of the angular momentum are
+linearly independent. -/
 theorem isRegularPoint_centralForceEnergyMomentumMap_kepler (hm : m ≠ 0) {x : V × V} (hq : x.1 ≠ 0)
     (hℓ : angularMomentum (b 0) (b 1) x ≠ 0)
     (hE : -(m * κ ^ 2) / (2 * angularMomentum (b 0) (b 1) x ^ 2) <
@@ -272,11 +284,11 @@ theorem isRegularPoint_centralForceEnergyMomentumMap_kepler (hm : m ≠ 0) {x : 
 
 /-! ### The bound phase space -/
 
-/-- The **bound phase space** of the Kepler problem: the open set of states `(q, p)` off the
-collision set with negative energy `‖p‖² / (2m) - κ / ‖q‖` and nonzero angular momentum. It is a
-union of common levels of the energy and the angular momentum. For `m, κ > 0`, with the restriction
-of the standard symplectic form both Hamiltonian flows are complete on it
-(`TauCeti.isCompleteVectorField_hamiltonianVectorField_keplerBoundPhaseSpace`). -/
+/-- The *bound phase space* of the Kepler problem: the open set of states $`(q, p)` off the
+collision set with negative energy $`\|p\|^2 / (2m) - \kappa / \|q\|` and nonzero angular momentum.
+It is a union of common levels of the energy and the angular momentum. For $`m, \kappa > 0`, with
+the restriction of the standard symplectic form both Hamiltonian flows are complete on it
+({forward}`TauCeti.isCompleteVectorField_hamiltonianVectorField_keplerBoundPhaseSpace`). -/
 def keplerBoundPhaseSpace (m κ : ℝ) : TopologicalSpace.Opens (V × V) where
   carrier := {x | x.1 ≠ 0 ∧ centralForceHamiltonian m (fun r ↦ -κ / r) x < 0 ∧
     angularMomentum (b 0) (b 1) x ≠ 0}
@@ -295,7 +307,8 @@ theorem mem_keplerBoundPhaseSpace {x : V × V} :
       centralForceHamiltonian m (fun r ↦ -κ / r) x < 0 ∧ angularMomentum (b 0) (b 1) x ≠ 0 :=
   Iff.rfl
 
-/-- For `m > 0` the bound phase space is empty unless the potential is attractive, `κ > 0`. -/
+/-- For $`m > 0` the bound phase space is empty unless the potential is attractive, $`\kappa > 0`.
+-/
 theorem pos_of_mem_keplerBoundPhaseSpace (hm : 0 < m) {x : V × V}
     (hx : x ∈ keplerBoundPhaseSpace b m κ) : 0 < κ := by
   obtain ⟨hq, hE, -⟩ := (mem_keplerBoundPhaseSpace b).1 hx
@@ -315,7 +328,7 @@ theorem contMDiff_centralForceEnergyMomentumMap_keplerBoundPhaseSpace :
     (contMDiff_subtypeVal x)
 
 /-- A common level of the energy and the angular momentum in the bound phase space, viewed in the
-phase space `V × V`. -/
+phase space $`V \times V`. -/
 private theorem image_subtypeVal_keplerBoundPhaseSpace_preimage_singleton
     (x : keplerBoundPhaseSpace b m κ) :
     (Subtype.val : keplerBoundPhaseSpace b m κ → V × V) ''
@@ -335,7 +348,7 @@ private theorem image_subtypeVal_keplerBoundPhaseSpace_preimage_singleton
   · rintro ⟨hy, hyE, hyℓ⟩
     exact ⟨⟨y, hy, hyE ▸ hE, hyℓ ▸ hℓ⟩, (centralForceEnergyMomentumMap_eq_iff b).2 ⟨hyE, hyℓ⟩, rfl⟩
 
-/-- **The levels of the Kepler problem in its bound phase space are compact.** For `m, κ > 0`,
+/-- *The levels of the Kepler problem in its bound phase space are compact.* For $`m, \kappa > 0`,
 the states of the bound phase space sharing the energy and the angular momentum of a given one
 form a compact set. -/
 theorem isCompact_keplerBoundPhaseSpace_preimage_singleton [FiniteDimensional ℝ V] (hm : 0 < m)
@@ -356,7 +369,7 @@ private theorem poissonBracket_centralForceEnergyMomentumMap_keplerBoundPhaseSpa
       (fun y ↦ (centralForceEnergyMomentumMap b m (fun r ↦ -κ / r) ∘ Subtype.val) y j) x = 0 :=
   poissonBracket_centralForceEnergyMomentumMap_comp_subtypeVal b i j x
 
-/-- **The Kepler flows are complete on the bound phase space.** For `m, κ > 0`, with the
+/-- *The Kepler flows are complete on the bound phase space.* For $`m, \kappa > 0`, with the
 restriction of the standard symplectic form, the Hamiltonian vector fields of the energy and of the
 angular momentum are complete on the bound phase space. -/
 theorem isCompleteVectorField_hamiltonianVectorField_keplerBoundPhaseSpace
@@ -378,10 +391,10 @@ theorem isCompleteVectorField_hamiltonianVectorField_keplerBoundPhaseSpace
 
 /-! ### Liouville tori -/
 
-/-- **Bound Kepler levels are Liouville tori.** Let `m, κ > 0`, and let `x` be a state of the bound
-phase space with energy `E` and angular momentum `ℓ`, where `E` is above the circular energy
-`-m κ² / (2 ℓ²)`. Then the common level of the energy and the angular momentum through `x` is
-homeomorphic to the torus `(ℝ / ℤ)²`. -/
+/-- *Bound Kepler levels are Liouville tori.* Let $`m, \kappa > 0`, and let {lean}`x` be a state of
+the bound phase space with energy $`E` and angular momentum $`\mathcal{l}`, where $`E` is above the
+circular energy $`-m \kappa^2 / (2 \mathcal{l}^2)`. Then the common level of the energy and the
+angular momentum through {lean}`x` is homeomorphic to the torus $`(\mathbb{R} / \mathbb{Z})^2`. -/
 theorem nonempty_homeomorph_unitAddTorus_keplerBoundPhaseSpace [FiniteDimensional ℝ V]
     (hm : 0 < m) (hκ : 0 < κ) (x : keplerBoundPhaseSpace b m κ)
     (hx : -(m * κ ^ 2) / (2 * angularMomentum (b 0) (b 1) (x : V × V) ^ 2) <

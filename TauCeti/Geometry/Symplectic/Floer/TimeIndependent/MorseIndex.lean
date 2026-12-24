@@ -15,84 +15,93 @@ import TauCeti.Geometry.Symplectic.Floer.TimeIndependent.Index
 import TauCeti.Geometry.Symplectic.Hamiltonian.ConstantOrbit
 import TauCeti.Geometry.Symplectic.Hamiltonian.Hessian
 import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of the linearized Floer operator between critical points
 
-Let `F` be a finite-dimensional complex inner product space with symplectic form
-`ω = Im ⟪·, ·⟫`, and let `H₋, H₊ : F → ℝ` be autonomous Hamiltonians. A critical point `p` of a
-Hamiltonian `H` is a rest point of `X_H`, so the constant loop at `p` is a one-periodic orbit of
-`H`. This file computes the Fredholm index of the Sobolev realization
-`D_u : W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` (`TauCeti.SymplecticForm.floerSobolevOperator`) of the
-linearized Floer operator along any cylinder `u` running from the constant orbit at a critical
-point `p₋` of `H₋` to the constant orbit at a critical point `p₊` of `H₊`, for any Floer data
-`(J, K_s, K_t)` with compatible almost complex structures which equal the Floer data of `H₋` near
-`-∞` and those of `H₊` near `+∞`, such as continuation data from `H₋` to `H₊`:
+Let $`F` be a finite-dimensional complex inner product space with symplectic form
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, and let $`H_-, H_+ : F \to \mathbb{R}`
+be autonomous Hamiltonians. A critical point $`p` of a Hamiltonian $`H` is a rest point of $`X_H`,
+so the constant loop at $`p` is a one-periodic orbit of $`H`. This file computes the Fredholm index
+of the Sobolev realization
+$`D_u : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)`
+({name}`TauCeti.SymplecticForm.floerSobolevOperator`) of the linearized Floer operator along any
+cylinder $`u` running from the constant orbit at a critical point $`p_-` of $`H_-` to the constant
+orbit at a critical point $`p_+` of $`H_+`, for any Floer data $`(J, K_s, K_t)` with compatible
+almost complex structures which equal the Floer data of $`H_-` near $`-\infty` and those of $`H_+`
+near $`+\infty`, such as continuation data from $`H_-` to $`H_+`:
 
-`ind D_u = ind_{p₊}(H₊) - ind_{p₋}(H₋)`
+$`\operatorname{ind} D_u = \operatorname{ind}_{p_+}(H_+) - \operatorname{ind}_{p_-}(H_-)`
 
-(`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_morseIndex_sub_morseIndex`), where
-`ind_p(H)` is the Morse index (`TauCeti.morseIndex`). The hypotheses are that the two constant
-orbits are nondegenerate fixed points of the time-one maps, and that the Hamiltonians are small at
-their critical points: `‖dX_{H₋}(p₋)‖ < 2π` and `‖dX_{H₊}(p₊)‖ < 2π`. The cylinder `u` need not
-solve the Floer equation, and neither `u` nor the data need be independent of `s` or `t` away
-from the ends. The case `H₋ = H₊` is a cylinder of a single autonomous Hamiltonian.
+({forward}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_morseIndex_sub_morseIndex`), where
+$`\operatorname{ind}_p(H)` is the Morse index ({name}`TauCeti.morseIndex`). The hypotheses are that
+the two constant orbits are nondegenerate fixed points of the time-one maps, and that the
+Hamiltonians are small at their critical points: $`\| dX_{H_-}(p_-) \| < 2\pi` and
+$`\| dX_{H_+}(p_+) \| < 2\pi`. The cylinder $`u` need not solve the Floer equation, and neither $`u`
+nor the data need be independent of $`s` or $`t` away from the ends. The case $`H_- = H_+` is a
+cylinder of a single autonomous Hamiltonian.
 
 Without the bounds, the index is a difference of Conley–Zehnder indices:
 
-`ind D_u = CZ(p₊) - CZ(p₋)`
+$`\operatorname{ind} D_u = \operatorname{CZ}(p_+) - \operatorname{CZ}(p_-)`
 
-(`index_floerSobolevOperator_eq_orbitConleyZehnderIndex_sub_of_fderiv_eq_zero`, in the
-namespace `TauCeti.SymplecticForm`), the constant-orbit case of the orbit Conley–Zehnder
-difference `TauCeti.SymplecticForm.index_floerSobolevOperator_eq_orbitConleyZehnderIndex_sub`. It
-is the Conley–Zehnder index of `p₊` for `H₊` minus that of `p₋` for `H₋`: in the grading
-`μ = CZ` of the generators, the index is `μ(p₊) - μ(p₋)`. Under the bounds the two formulas agree:
-on a space of complex dimension `n`, the constant orbit at a nondegenerate critical point `p` of a
-Hamiltonian `H` with `‖dX_H(p)‖ < 2π` has Conley–Zehnder index `CZ(p) = ind_p(H) - n`
-(`TauCeti.SymplecticForm.orbitConleyZehnderIndex_const_eq_morseIndex_sub_finrank`), read in
-symplectic bases in which `ω` has the matrix `J`.
+({forward (full := TauCeti.SymplecticForm.index_floerSobolevOperator_eq_orbitConleyZehnderIndex_sub_of_fderiv_eq_zero)}`index_floerSobolevOperator_eq_orbitConleyZehnderIndex_sub_of_fderiv_eq_zero`,
+in the namespace {name}`TauCeti.SymplecticForm`), the constant-orbit case of the orbit
+Conley–Zehnder difference
+{name}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_orbitConleyZehnderIndex_sub`. It is the
+Conley–Zehnder index of $`p_+` for $`H_+` minus that of $`p_-` for $`H_-`: in the grading
+$`\mu = \operatorname{CZ}` of the generators, the index is $`\mu(p_+) - \mu(p_-)`. Under the bounds
+the two formulas agree: on a space of complex dimension $`n`, the constant orbit at a nondegenerate
+critical point $`p` of a Hamiltonian $`H` with $`\| dX_H(p) \| < 2\pi` has Conley–Zehnder index
+$`\operatorname{CZ}(p) = \operatorname{ind}_p(H) - n`
+({name}`TauCeti.SymplecticForm.orbitConleyZehnderIndex_const_eq_morseIndex_sub_finrank`), read in
+symplectic bases in which $`\omega` has the matrix $`J`.
 
-The proof of the Morse-index formula compares `D_u` with the operator along the time-independent
-cylinder `(s, t) ↦ γ(s)` over the path `γ(s) = p₋ + ψ(s) (p₊ - p₋)`
-(`TauCeti.smoothSegmentPath`), where `ψ` is a smooth transition from `0` to `1`, for the
-Hamiltonians
-`K_s(y) = (1 - ψ(s)) H₋(y + p₋ - γ(s)) + ψ(s) H₊(y + p₊ - γ(s))`, which are `H₋` for `s ≤ 0` and
-`H₊` for `s ≥ 1`.
+The proof of the Morse-index formula compares $`D_u` with the operator along the time-independent
+cylinder $`(s, t) \mapsto \gamma(s)` over the path $`\gamma(s) = p_- + \psi(s) (p_+ - p_-)`
+({name}`TauCeti.smoothSegmentPath`), where $`\psi` is a smooth transition from $`0` to $`1`, for the
+Hamiltonians $`K_s(y) = (1 - \psi(s)) H_-(y + p_- - \gamma(s)) + \psi(s) H_+(y + p_+ - \gamma(s))`,
+which are $`H_-` for $`s \le 0` and $`H_+` for $`s \ge 1`.
 
-* The index does not depend on the almost complex structures and the Hamiltonian terms away from
-  the ends (`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_of_cylindrical_data`), nor on the
-  map beyond its asymptotic orbits
-  (`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_of_cylindrical`), so `D_u` has the index
-  of the operator of the data `(i, 0, K)` along `(s, t) ↦ γ(s)`.
+* The index does not depend on the almost complex structures and the Hamiltonian terms away from the
+  ends ({name}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_of_cylindrical_data`), nor on
+  the map beyond its asymptotic orbits
+  ({name}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_of_cylindrical`), so $`D_u` has the
+  index of the operator of the data $`(i, 0, K)` along $`(s, t) \mapsto \gamma(s)`.
 * A translate of a Hamiltonian has the translated vector field
-  (`TauCeti.SymplecticForm.hamiltonianVectorField_comp_add_right`), so along `γ` the derivative
-  `dX_{K_s}(γ(s)) = (1 - ψ(s)) dX_{H₋}(p₋) + ψ(s) dX_{H₊}(p₊)` interpolates between the two ends
-  and has norm less than `2π`. Along a time-independent cylinder of Hamiltonians depending on `s`
-  with `‖dX_{K_s}(γ(s))‖ ≤ a < 2π`, the index is that of the Morse operator
-  `ζ ↦ ζ' - i dX_{K_s}(γ) ζ`, namely `dim E⁻(H₋, p₋) - dim E⁻(H₊, p₊)`, where `E⁻(G, p)` is the
-  sum of the eigenspaces of `-i dX_G(p)` at negative eigenvalues
-  (`index_floerSobolevOperator_eq_finrank_pointSpectralSubspace_sub_finrank`, in the namespace
-  `TauCeti.SymplecticForm`).
-* For the metric `Re ⟪·, ·⟫`, `i dX_G(p)` is the Hessian of `G` at `p`
-  (`TauCeti.SymplecticForm.apply_fderiv_hamiltonianVectorField_eq_hessianOperator`), so `E⁻(G, p)`
-  is the positive spectral subspace of the Hessian, of dimension `2n - ind_p(G)` at a
-  nondegenerate critical point
-  (`TauCeti.SymplecticForm.finrank_pointSpectralSubspace_add_morseIndex`).
-  A nondegenerate constant orbit sits at a nondegenerate critical point
-  (`TauCeti.SymplecticForm.isNondegenerateCriticalPoint_of_isNondegenerateFixedPt'`).
+  ({name}`TauCeti.SymplecticForm.hamiltonianVectorField_comp_add_right`), so along $`\gamma` the
+  derivative $`dX_{K_s}(\gamma(s)) = (1 - \psi(s))\, dX_{H_-}(p_-) + \psi(s)\, dX_{H_+}(p_+)`
+  interpolates between the two ends and has norm less than $`2\pi`. Along a time-independent
+  cylinder of Hamiltonians depending on $`s` with $`\| dX_{K_s}(\gamma(s)) \| \le a < 2\pi`, the
+  index is that of the Morse operator $`\zeta \mapsto \zeta' - i\, dX_{K_s}(\gamma)\, \zeta`, namely
+  $`\dim E^-(H_-, p_-) - \dim E^-(H_+, p_+)`, where $`E^-(G, p)` is the sum of the eigenspaces of
+  $`-i\, dX_G(p)` at negative eigenvalues
+  ({name (full := TauCeti.SymplecticForm.index_floerSobolevOperator_eq_finrank_pointSpectralSubspace_sub_finrank)}`index_floerSobolevOperator_eq_finrank_pointSpectralSubspace_sub_finrank`,
+  in the namespace {name}`TauCeti.SymplecticForm`).
+* For the metric $`\operatorname{Re} \langle \cdot, \cdot \rangle`, $`i\, dX_G(p)` is the Hessian of
+  $`G` at $`p`
+  ({name}`TauCeti.SymplecticForm.apply_fderiv_hamiltonianVectorField_eq_hessianOperator`), so
+  $`E^-(G, p)` is the positive spectral subspace of the Hessian, of dimension
+  $`2n - \operatorname{ind}_p(G)` at a nondegenerate critical point
+  ({name}`TauCeti.SymplecticForm.finrank_pointSpectralSubspace_add_morseIndex`). A nondegenerate
+  constant orbit sits at a nondegenerate critical point
+  ({name}`TauCeti.SymplecticForm.isNondegenerateCriticalPoint_of_isNondegenerateFixedPt'`).
 
 So the index of a Floer cylinder between the constant orbits of small Hamiltonians is the
 difference of the Morse indices; for a single Hamiltonian it is the expected dimension of the
-space of gradient lines of `H` from `p₋` to `p₊`: a time-independent solution satisfies
-`γ' = ∇H`, and rises from `p₋` to `p₊`.
+space of gradient lines of $`H` from $`p_-` to $`p_+`: a time-independent solution satisfies
+$`\gamma' = \nabla H`, and rises from $`p_-` to $`p_+`.
 
 ## References
 
-* A. Floer, *Witten's complex and infinite dimensional Morse theory*, J. Differential Geom.
-  **30** (1989), 207–221.
+* A. Floer, _Witten's complex and infinite dimensional Morse theory_, J. Differential Geom.
+  *30* (1989), 207–221.
 * D. Salamon and E. Zehnder, *Morse theory for periodic solutions of Hamiltonian systems and the
-  Maslov index*, Comm. Pure Appl. Math. **45** (1992), 1303–1360.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+  Maslov index*, Comm. Pure Appl. Math. *45* (1992), 1303–1360.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2.
 -/
 
@@ -107,9 +116,9 @@ section Path
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The loops of the cylinder `(s, t) ↦ γ(s)` over a path `γ` which is eventually constant along a
-filter converge uniformly to the constant loop, and their slice defects for a vector field `X`
-vanishing at the constant converge uniformly to zero. -/
+/-- The loops of the cylinder $`(s, t) \mapsto \gamma(s)` over a path {lean}`γ` which is eventually
+constant along a filter converge uniformly to the constant loop, and their slice defects for a
+vector field {lean}`X` vanishing at the constant converge uniformly to zero. -/
 private theorem tendstoUniformlyOn_comp_fst_and_sliceDefect {X : ℝ → E → E} {γ : ℝ → E}
     (hγ : ContDiff ℝ 1 γ) {l : Filter ℝ} {p : E} (hl : γ =ᶠ[l] fun _ ↦ p)
     (hX : ∀ t, X t p = 0) :
@@ -132,10 +141,10 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDim
   {ω : SymplecticForm F} {Hm Hp : F → ℝ} {pm pp : F}
 
 /-- The comparison Hamiltonians
-`K_s(y) = (1 - ψ(s)) H₋(y + p₋ - γ(s)) + ψ(s) H₊(y + p₊ - γ(s))` along the path
-`γ = smoothSegmentPath p₋ p₊`, where `ψ` is the smooth transition. They are `H₋` for `s ≤ 0` and
-`H₊` for `s ≥ 1`, and along `γ` the derivative of their vector fields interpolates linearly between
-`dX_{H₋}(p₋)` and `dX_{H₊}(p₊)`. -/
+$`K_s(y) = (1 - \psi(s)) H_-(y + p_- - \gamma(s)) + \psi(s) H_+(y + p_+ - \gamma(s))` along the path
+$`\gamma = \operatorname{smoothSegmentPath}(p_-, p_+)`, where $`\psi` is the smooth transition. They
+are $`H_-` for $`s \le 0` and $`H_+` for $`s \ge 1`, and along $`\gamma` the derivative of their
+vector fields interpolates linearly between $`dX_{H_-}(p_-)` and $`dX_{H_+}(p_+)`. -/
 private noncomputable def comparisonHamiltonian (Hm Hp : F → ℝ) (pm pp : F) (s : ℝ) (y : F) : ℝ :=
   (1 - Real.smoothTransition s) * Hm (y + (pm - smoothSegmentPath pm pp s)) +
     Real.smoothTransition s * Hp (y + (pp - smoothSegmentPath pm pp s))
@@ -164,8 +173,8 @@ private theorem comparisonHamiltonian_of_one_le {s : ℝ} (hs : 1 ≤ s) :
   simp [comparisonHamiltonian, Real.smoothTransition.one_of_one_le hs,
     smoothSegmentPath_of_one_le _ _ hs]
 
-/-- Along `γ = smoothSegmentPath p₋ p₊`, the linearized vector field of the comparison
-Hamiltonian is `(1 - ψ(s)) dX_{H₋}(p₋) + ψ(s) dX_{H₊}(p₊)`. -/
+/-- Along $`\gamma = \operatorname{smoothSegmentPath}(p_-, p_+)`, the linearized vector field of the
+comparison Hamiltonian is $`(1 - \psi(s))\, dX_{H_-}(p_-) + \psi(s)\, dX_{H_+}(p_+)`. -/
 private theorem fderiv_hamiltonianVectorField_comparisonHamiltonian (hHm : ContDiff ℝ 2 Hm)
     (hHp : ContDiff ℝ 2 Hp) (s : ℝ) :
     fderiv ℝ (ω.hamiltonianVectorField (comparisonHamiltonian Hm Hp pm pp s))
@@ -183,9 +192,10 @@ private theorem fderiv_hamiltonianVectorField_comparisonHamiltonian (hHm : ContD
     ω.hamiltonianVectorField_comp_add_right, ω.hamiltonianVectorField_comp_add_right,
     fderiv_comp_add_right, fderiv_comp_add_right, add_sub_cancel, add_sub_cancel]
 
-/-- Along the time-independent cylinder `(s, t) ↦ γ(s)` over the path `γ` from `p₋` to `p₊` along
-the segment, the operator of the data `(i, 0, K)` of the comparison Hamiltonians has index
-`ind_{p₊}(H₊) - ind_{p₋}(H₋)`, if `‖dX_{H₋}(p₋)‖ < 2π` and `‖dX_{H₊}(p₊)‖ < 2π`. -/
+/-- Along the time-independent cylinder $`(s, t) \mapsto \gamma(s)` over the path $`\gamma` from
+$`p_-` to $`p_+` along the segment, the operator of the data $`(i, 0, K)` of the comparison
+Hamiltonians has index $`\operatorname{ind}_{p_+}(H_+) - \operatorname{ind}_{p_-}(H_-)`, if
+$`\| dX_{H_-}(p_-) \| < 2\pi` and $`\| dX_{H_+}(p_+) \| < 2\pi`. -/
 private theorem index_floerSobolevOperator_comparisonHamiltonian
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) (hHm : ContDiff ℝ 2 Hm) (hHp : ContDiff ℝ 2 Hp)
     (ham : ‖fderiv ℝ (ω.hamiltonianVectorField Hm) pm‖ < 2 * Real.pi)
@@ -223,19 +233,22 @@ private theorem index_floerSobolevOperator_comparisonHamiltonian
   have hp := finrank_pointSpectralSubspace_add_morseIndex hg hpp
   omega
 
-/-- **The index of the linearized Floer operator between critical points.** Let `F` be a
-finite-dimensional complex inner product space whose symplectic form `ω` is `Im ⟪·, ·⟫`, and let
-`H₋, H₊ : F → ℝ` be `C³` autonomous Hamiltonians whose Hamiltonian vector fields are globally
-Lipschitz. Let `p₋` be a critical point of `H₋` and `p₊` one of `H₊`, whose constant orbits are
-nondegenerate fixed points of the time-one maps, and suppose that `‖dX_{H₋}(p₋)‖ < 2π` and
-`‖dX_{H₊}(p₊)‖ < 2π`. Let the Floer data `(J, K_s, K_t)` be `C¹` (with `C²` Hamiltonians) on the
-whole cylinder, compatible with `ω` and cylindrical near the ends with the Hamiltonian `H₋` at
-`-∞` and `H₊` at `+∞`, such as continuation data from `H₋` to `H₊`, and let `u` be a `C¹` map whose
-loops converge uniformly to `p₋` at `-∞` and to `p₊` at `+∞`, with slice defects
-`∂t u - X_{H±}(u)` tending uniformly to zero there. Then the realization
-`D_u : W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` of the linearized Floer operator has index
-`ind_{p₊}(H₊) - ind_{p₋}(H₋)`, a difference of Morse indices. It is Fredholm by
-`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`. -/
+/-- *The index of the linearized Floer operator between critical points.* Let {lean}`F` be a
+finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let $`H_-, H_+ : F \to \mathbb{R}` be $`C^3`
+autonomous Hamiltonians whose Hamiltonian vector fields are globally Lipschitz. Let $`p_-` be a
+critical point of $`H_-` and $`p_+` one of $`H_+`, whose constant orbits are nondegenerate fixed
+points of the time-one maps, and suppose that $`\| dX_{H_-}(p_-) \| < 2\pi` and
+$`\| dX_{H_+}(p_+) \| < 2\pi`. Let the Floer data $`(J, K_s, K_t)` be $`C^1` (with $`C^2`
+Hamiltonians) on the whole cylinder, compatible with {lean}`ω` and cylindrical near the ends with
+the Hamiltonian $`H_-` at $`-\infty` and $`H_+` at $`+\infty`, such as continuation data from $`H_-`
+to $`H_+`, and let {lean}`u` be a $`C^1` map whose loops converge uniformly to $`p_-` at $`-\infty`
+and to $`p_+` at $`+\infty`, with slice defects $`\partial t u - X_{H\pm}(u)` tending uniformly to
+zero there. Then the realization
+$`D_u : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)` of the linearized Floer
+operator has index $`\operatorname{ind}_{p_+}(H_+) - \operatorname{ind}_{p_-}(H_-)`, a difference of
+Morse indices. It is Fredholm by
+{name}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`. -/
 theorem index_floerSobolevOperator_eq_morseIndex_sub_morseIndex
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) (hHm : ContDiff ℝ 3 Hm) (hHp : ContDiff ℝ 3 Hp)
     {Km Kp : ℝ≥0} (hXm : LipschitzWith Km (ω.timeDependentHamiltonianSuspension fun _ ↦ Hm))
@@ -309,20 +322,22 @@ theorem index_floerSobolevOperator_eq_morseIndex_sub_morseIndex
     (ω.isNondegenerateCriticalPoint_of_isNondegenerateFixedPt' hHm₂ hpm hXm hndm)
     (ω.isNondegenerateCriticalPoint_of_isNondegenerateFixedPt' hHp₂ hpp hXp hndp)
 
-/-- **The index of the linearized Floer operator between critical points is a difference of
-Conley–Zehnder indices.** Let `F` be a finite-dimensional complex inner product space whose
-symplectic form `ω` is `Im ⟪·, ·⟫`, and let `H₋, H₊ : F → ℝ` be `C³` autonomous Hamiltonians whose
-Hamiltonian vector fields are globally Lipschitz. Let `p₋` be a critical point of `H₋` and `p₊` one
-of `H₊`, whose constant orbits are nondegenerate fixed points of the time-one maps. Let the Floer
-data `(J, K_s, K_t)` be `C¹` (with `C²` Hamiltonians) on the whole cylinder, compatible with `ω`
-and cylindrical near the ends with the Hamiltonian `H₋` at `-∞` and `H₊` at `+∞`, and let `u` be a
-`C¹` map whose loops converge uniformly to `p₋` at `-∞` and to `p₊` at `+∞`, with slice defects
-`∂t u - X_{H±}(u)` tending uniformly to zero there. Then the realization
-`D_u : W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` of the linearized Floer operator has index
-`CZ(p₊) - CZ(p₋)`, the Conley–Zehnder index of the constant orbit at `p₊` of `H₊` minus that of the
-constant orbit at `p₋` of `H₋`, read in symplectic bases in which `ω` has the matrix `J`. This is
-the case of constant orbits of
-`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_orbitConleyZehnderIndex_sub`. -/
+/-- *The index of the linearized Floer operator between critical points is a difference of
+Conley–Zehnder indices.* Let {lean}`F` be a finite-dimensional complex inner product space whose
+symplectic form {lean}`ω` is $`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let
+$`H_-, H_+ : F \to \mathbb{R}` be $`C^3` autonomous Hamiltonians whose Hamiltonian vector fields are
+globally Lipschitz. Let $`p_-` be a critical point of $`H_-` and $`p_+` one of $`H_+`, whose
+constant orbits are nondegenerate fixed points of the time-one maps. Let the Floer data
+$`(J, K_s, K_t)` be $`C^1` (with $`C^2` Hamiltonians) on the whole cylinder, compatible with
+{lean}`ω` and cylindrical near the ends with the Hamiltonian $`H_-` at $`-\infty` and $`H_+` at
+$`+\infty`, and let {lean}`u` be a $`C^1` map whose loops converge uniformly to $`p_-` at $`-\infty`
+and to $`p_+` at $`+\infty`, with slice defects $`\partial t u - X_{H\pm}(u)` tending uniformly to
+zero there. Then the realization
+$`D_u : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)` of the linearized Floer
+operator has index $`\operatorname{CZ}(p_+) - \operatorname{CZ}(p_-)`, the Conley–Zehnder index of
+the constant orbit at $`p_+` of $`H_+` minus that of the constant orbit at $`p_-` of $`H_-`, read in
+symplectic bases in which {lean}`ω` has the matrix {lean}`J`. This is the case of constant orbits of
+{name}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_orbitConleyZehnderIndex_sub`. -/
 theorem index_floerSobolevOperator_eq_orbitConleyZehnderIndex_sub_of_fderiv_eq_zero
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) (hHm : ContDiff ℝ 3 Hm) (hHp : ContDiff ℝ 3 Hp)
     {Km Kp : ℝ≥0} (hXm : LipschitzWith Km (ω.timeDependentHamiltonianSuspension fun _ ↦ Hm))

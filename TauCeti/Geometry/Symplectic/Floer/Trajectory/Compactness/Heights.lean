@@ -10,84 +10,94 @@ import TauCeti.MeasureTheory.Measure.HeavyWindow
 import TauCeti.MeasureTheory.Measure.Strip
 import TauCeti.Order.Filter.AtTopBot.Cluster
 import TauCeti.Topology.MetricSpace.Infsep
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The heights of the levels of breaking Floer cylinders in a closed manifold
 
-Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, such as a closed
-symplectic manifold, `H` a `C²` Hamiltonian, `1`-periodic in time, with finitely many
-`1`-periodic orbits, each isolated at `t = 0`, as for a nondegenerate Hamiltonian
-(`TauCeti.SmoothTwoForm.IsNondegenerate.finite_periodicSolutions_hamiltonianVectorField`),
-and `J_t` almost complex structures. Sizes in `M` are measured through an injective immersion
-`e : M → F` into a finite-dimensional normed space, such as a Whitney embedding, with respect to
+Let $`\omega` be a nondegenerate two-form on a compact boundaryless manifold $`M`, such as a closed
+symplectic manifold, $`H` a $`C^2` Hamiltonian, $`1`-periodic in time, with finitely many
+$`1`-periodic orbits, each isolated at $`t = 0`, as for a nondegenerate Hamiltonian
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit")}`TauCeti.SmoothTwoForm.IsNondegenerate.finite_periodicSolutions_hamiltonianVectorField`),
+and $`J_t` almost complex structures. Sizes in $`M` are measured through an injective immersion
+$`e : M \to F` into a finite-dimensional normed space, such as a Whitney embedding, with respect to
 which the structures are uniformly tame.
 
-When a sequence of Floer cylinders `u_k` breaks, the levels of the limit are read at heights
-`σ_k`, and between two consecutive levels the cylinders run along a neck. This file chooses the
-heights where the energy concentrates, so that along the necks no window of a fixed length
-carries much energy, and shows that this is enough for the levels to fit together: no bound on
-the total energy of a neck is needed. The results are in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`.
+When a sequence of Floer cylinders $`u_k` breaks, the levels of the limit are read at heights
+$`\sigma_k`, and between two consecutive levels the cylinders run along a neck. This file chooses
+the heights where the energy concentrates, so that along the necks no window of a fixed length
+carries much energy, and shows that this is enough for the levels to fit together: no bound on the
+total energy of a neck is needed. The results are in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
-* **Orbits are apart.** Distinct orbits start at distinct points of `M`, by isolation, and there
+* *Orbits are apart.* Distinct orbits start at distinct points of $`M`, by isolation, and there
   are finitely many, so their starting points are uniformly apart
-  (`Set.Finite.exists_pos_forall_eq_of_dist_lt`).
-* **A neck without concentrated energy stays near one orbit.** For every `ε > 0` there are
-  `δ > 0` and a length `ℓ > 0` such that every Floer solution `u` on a window `(a, b) × ℝ`, of
-  period one in `t`, whose energy over `(s, s + ℓ) × [0, 1]` is less than `δ` for every
-  subwindow `(s, s + ℓ)` of `(a, b)`, stays within `ε` of a single `1`-periodic orbit on
-  `[a + ℓ, b - ℓ] × ℝ`
-  (`exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_of_window`). The
-  energy over the whole window may be arbitrarily large. Each subwindow lies near an orbit by the
-  small-energy theorem
-  (`IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer`),
-  and overlapping subwindows share a loop, so their orbits are close at `t = 0`; since orbits are
+  ({name}`Set.Finite.exists_pos_forall_eq_of_dist_lt`).
+* *A neck without concentrated energy stays near one orbit.* For every $`\varepsilon > 0` there are
+  $`\delta > 0` and a length $`\mathcal{l} > 0` such that every Floer solution $`u` on a window
+  $`(a, b) \times \mathbb{R}`, of period one in $`t`, whose energy over
+  $`(s, s + \mathcal{l}) \times [0, 1]` is less than $`\delta` for every subwindow
+  $`(s, s + \mathcal{l})` of $`(a, b)`, stays within $`\varepsilon` of a single $`1`-periodic orbit
+  on $`[a + \mathcal{l}, b - \mathcal{l}] \times \mathbb{R}`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_of_window)}`exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_of_window`).
+  The energy over the whole window may be arbitrarily large. Each subwindow lies near an orbit by
+  the small-energy theorem
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer)}`IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer`),
+  and overlapping subwindows share a loop, so their orbits are close at $`t = 0`; since orbits are
   apart, the orbit cannot change along the neck.
-* **Consecutive levels meet.** Let the translates of `u_k` at heights `σ_k` and `σ'_k`, with
-  `σ'_k - σ_k → ∞`, converge to levels `g` and `g'`, and suppose that eventually no window of
-  length `ℓ` in `(σ_k + R, σ'_k - R)` carries energy `δ`. If `g` converges to an orbit `x` as
-  `s → ∞` and `g'` to an orbit `x'` as `s → -∞`, then `x = x'`.
-* **The extreme levels reach the end orbits.** If every `u_k` converges to the orbit `x₀` as
-  `s → -∞` and eventually no window of length `ℓ` below `σ_k - R` carries energy `δ`, then the
-  level at the heights `σ_k`, if it converges to an orbit as `s → -∞`, converges to `x₀`;
-  likewise at the positive end. A single `δ` and `ℓ` serve for the matching of consecutive levels
-  and of both extreme levels at once (`exists_pos_forall_eq_of_floer_of_tendsto`).
-* **Choosing the heights.** For Floer cylinders of bounded energy from `x₀` to `x₁`, along a
+* *Consecutive levels meet.* Let the translates of $`u_k` at heights $`\sigma_k` and $`\sigma'_k`,
+  with $`\sigma'_k - \sigma_k \to \infty`, converge to levels $`g` and $`g'`, and suppose that
+  eventually no window of length $`\mathcal{l}` in $`(\sigma_k + R, \sigma'_k - R)` carries energy
+  $`\delta`. If $`g` converges to an orbit $`x` as $`s \to \infty` and $`g'` to an orbit $`x'` as
+  $`s \to -\infty`, then $`x = x'`.
+* *The extreme levels reach the end orbits.* If every $`u_k` converges to the orbit $`x_0` as
+  $`s \to -\infty` and eventually no window of length $`\mathcal{l}` below $`\sigma_k - R` carries
+  energy $`\delta`, then the level at the heights $`\sigma_k`, if it converges to an orbit as
+  $`s \to -\infty`, converges to $`x_0`; likewise at the positive end. A single $`\delta` and
+  $`\mathcal{l}` serve for the matching of consecutive levels and of both extreme levels at once
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eq_of_floer_of_tendsto)}`exists_pos_forall_eq_of_floer_of_tendsto`).
+* *Choosing the heights.* For Floer cylinders of bounded energy from $`x_0` to $`x_1`, along a
   subsequence there are finitely many heights drifting apart, at each of which a window of length
-  `ℓ` carries energy at least `δ`, such that every window of length `ℓ` far from all of them
-  carries energy less than `δ`
-  (`TauCeti.exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le` applied to the energy
-  distributions `TauCeti.stripMeasure`). Along every further subsequence,
-  the levels at consecutive heights meet, the lowest starts at `x₀` and the highest ends at `x₁`,
-  and without heights `x₀ = x₁` (`exists_pos_forall_exists_strictMono_heights_of_floer`).
-* **Choosing the heights along an end.** For Floer solutions of bounded energy on a half-cylinder
-  `(a, ∞) × ℝ` converging to `x₁` as `s → ∞`, as on an end of a punctured surface read in an end
-  chart, the heights are chosen along the end: they escape to `∞`, and no window of length `ℓ`
-  far from them and from the base `a` carries energy `δ`. Along every further subsequence the
-  levels at consecutive heights meet, the highest ends at `x₁`, and the lowest starts at the end
-  orbit of the limit of the solutions themselves on the half-cylinder, which without heights is
-  `x₁` (`exists_pos_forall_exists_strictMono_heights_of_floer_Ioi`). The mirror statement for
-  half-cylinders `(-∞, a) × ℝ` converging to `x₀` as `s → -∞`, such as the negative end of a
-  continuation cylinder, is `exists_pos_forall_exists_strictMono_heights_of_floer_Iio`.
-* **Choosing the heights along a neck.** For Floer solutions of bounded energy on bands
-  `(a, b_k) × ℝ` with `b_k → ∞`, as on the long necks of a family of punctured surfaces whose
-  neck lengths tend to `∞`, the heights are chosen inside the bands: they escape from both ends,
-  and no window of length `ℓ` far from them and from both ends carries energy `δ`. Along every
-  further subsequence the levels at consecutive heights meet, the lowest starts at the end orbit
-  of the limit of the solutions read from the bottom of the band, the highest ends at the end
-  orbit of their limit read from the top, and without heights these two orbits agree
-  (`exists_pos_forall_exists_strictMono_heights_of_floer_Ioo`).
+  $`\mathcal{l}` carries energy at least $`\delta`, such that every window of length $`\mathcal{l}`
+  far from all of them carries energy less than $`\delta`
+  ({name}`TauCeti.exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le` applied to the
+  energy distributions {name}`TauCeti.stripMeasure`). Along every further subsequence, the levels at
+  consecutive heights meet, the lowest starts at $`x_0` and the highest ends at $`x_1`, and without
+  heights $`x_0 = x_1`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_heights_of_floer)}`exists_pos_forall_exists_strictMono_heights_of_floer`).
+* *Choosing the heights along an end.* For Floer solutions of bounded energy on a half-cylinder
+  $`(a, \infty) \times \mathbb{R}` converging to $`x_1` as $`s \to \infty`, as on an end of a
+  punctured surface read in an end chart, the heights are chosen along the end: they escape to
+  $`\infty`, and no window of length $`\mathcal{l}` far from them and from the base $`a` carries
+  energy $`\delta`. Along every further subsequence the levels at consecutive heights meet, the
+  highest ends at $`x_1`, and the lowest starts at the end orbit of the limit of the solutions
+  themselves on the half-cylinder, which without heights is $`x_1`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_heights_of_floer_Ioi)}`exists_pos_forall_exists_strictMono_heights_of_floer_Ioi`).
+  The mirror statement for half-cylinders $`(-\infty, a) \times \mathbb{R}` converging to $`x_0` as
+  $`s \to -\infty`, such as the negative end of a continuation cylinder, is
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_heights_of_floer_Iio)}`exists_pos_forall_exists_strictMono_heights_of_floer_Iio`.
+* *Choosing the heights along a neck.* For Floer solutions of bounded energy on bands
+  $`(a, b_k) \times \mathbb{R}` with $`b_k \to \infty`, as on the long necks of a family of
+  punctured surfaces whose neck lengths tend to $`\infty`, the heights are chosen inside the bands:
+  they escape from both ends, and no window of length $`\mathcal{l}` far from them and from both
+  ends carries energy $`\delta`. Along every further subsequence the levels at consecutive heights
+  meet, the lowest starts at the end orbit of the limit of the solutions read from the bottom of the
+  band, the highest ends at the end orbit of their limit read from the top, and without heights
+  these two orbits agree
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_heights_of_floer_Ioo)}`exists_pos_forall_exists_strictMono_heights_of_floer_Ioo`).
 
-Convergence is only used at `t = 0`, which determines an orbit. Compare
-`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking`, where the same matching is
-derived from the hypothesis that no energy at all is lost along the necks. Whether the levels
-account for all the energy of the cylinders is not treated here.
+Convergence is only used at $`t = 0`, which determines an orbit. Compare
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking`, where the same
+matching is derived from the hypothesis that no energy at all is lost along the necks. Whether the
+levels account for all the energy of the cylinders is not treated here.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories up to breaking.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking and the behaviour of necks.
 -/
 
@@ -109,8 +119,8 @@ variable {E HM M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDime
 
 omit [FiniteDimensional ℝ E] [CompactSpace M] [I.Boundaryless] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] in
-/-- Two orbits whose starting points are within `a` and `b` of a common point `p`, measured
-through `e`, agree if orbits closer than `ρ ≥ a + b` at `t = 0` agree. -/
+/-- Two orbits whose starting points are within {lean}`a` and {lean}`b` of a common point {lean}`p`,
+measured through {lean}`e`, agree if orbits closer than $`\rho \ge a + b` at $`t = 0` agree. -/
 private theorem eq_of_dist_lt_of_dist_lt {ρ a b : ℝ}
     (hsep : ∀ x ∈ periodicSolutions (fun t ↦ ω.hamiltonianVectorField (H t)) 1,
       ∀ x' ∈ periodicSolutions (fun t ↦ ω.hamiltonianVectorField (H t)) 1,
@@ -122,9 +132,9 @@ private theorem eq_of_dist_lt_of_dist_lt {ρ a b : ℝ}
 
 omit [FiniteDimensional ℝ E] [CompactSpace M] [I.Boundaryless] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] in
-/-- Two orbits whose starting points are linked, measured through `e`, by a chain
-`e (x 0), q, p, e (y 0)` of steps shorter than `a`, `b` and `c` agree if orbits closer than
-`ρ ≥ a + b + c` at `t = 0` agree. -/
+/-- Two orbits whose starting points are linked, measured through {lean}`e`, by a chain
+$`e(x(0)), q, p, e(y(0))` of steps shorter than {lean}`a`, {lean}`b` and {lean}`c` agree if orbits
+closer than $`\rho \ge a + b + c` at $`t = 0` agree. -/
 private theorem eq_of_dist_lt_of_dist_lt_of_dist_lt {ρ a b c : ℝ}
     (hsep : ∀ x ∈ periodicSolutions (fun t ↦ ω.hamiltonianVectorField (H t)) 1,
       ∀ x' ∈ periodicSolutions (fun t ↦ ω.hamiltonianVectorField (H t)) 1,
@@ -138,8 +148,8 @@ private theorem eq_of_dist_lt_of_dist_lt_of_dist_lt {ρ a b c : ℝ}
 
 omit [FiniteDimensional ℝ E] [CompactSpace M] [I.Boundaryless] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] in
-/-- Finitely many orbits, each isolated at `t = 0`, start at points that are uniformly apart,
-measured through an injective `e`: orbits closer than some `ρ > 0` at `t = 0` agree. -/
+/-- Finitely many orbits, each isolated at $`t = 0`, start at points that are uniformly apart,
+measured through an injective {lean}`e`: orbits closer than some $`\rho > 0` at $`t = 0` agree. -/
 private theorem exists_pos_forall_eq_of_dist_lt_of_injective (he_inj : Injective e)
     (hiso : ∀ x ∈ periodicSolutions (fun t ↦ ω.hamiltonianVectorField (H t)) 1,
       ∀ᶠ y in 𝓝 (x 0), ∀ x' ∈ periodicSolutions (fun t ↦ ω.hamiltonianVectorField (H t)) 1,
@@ -153,16 +163,17 @@ private theorem exists_pos_forall_eq_of_dist_lt_of_injective (he_inj : Injective
 
 /-! ### A neck without concentrated energy -/
 
-/-- **A Floer cylinder without concentrated energy stays near a single orbit.** Under the
-hypotheses of
-`IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer`, suppose
-moreover that `H` has only finitely many `1`-periodic orbits. Then for every `ε > 0` there are
-`δ > 0` and a length `ℓ > 0` with the following property. Let `u` be `C³` on a window
-`(a, b) × ℝ` with `a + ℓ ≤ b - ℓ`, of period one in `t` there, solving the Floer equation
-`∂_s u + J_t(u) (∂_t u - X_{H_t}(u)) = 0` there. If the energy of `u` over `(s, s + ℓ) × [0, 1]` is
-less than `δ` for every `s` with `a ≤ s` and `s + ℓ ≤ b`, then there is a `1`-periodic orbit `x`
-such that `e(u(s, t))` is within `ε` of `e(x(t))` for all `s ∈ [a + ℓ, b - ℓ]` and all `t`. No
-bound on the energy of `u` over the whole window is assumed. -/
+/-- *A Floer cylinder without concentrated energy stays near a single orbit.* Under the hypotheses
+of {name}`IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer`,
+suppose moreover that {lean}`H` has only finitely many $`1`-periodic orbits. Then for every
+$`\varepsilon > 0` there are $`\delta > 0` and a length $`\mathcal{l} > 0` with the following
+property. Let $`u` be $`C^3` on a window $`(a, b) \times \mathbb{R}` with
+$`a + \mathcal{l} \le b - \mathcal{l}`, of period one in $`t` there, solving the Floer equation
+$`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0` there. If the energy of $`u` over
+$`(s, s + \mathcal{l}) \times [0, 1]` is less than $`\delta` for every $`s` with $`a \le s` and
+$`s + \mathcal{l} \le b`, then there is a $`1`-periodic orbit $`x` such that $`e(u(s, t))` is within
+{lean}`ε` of $`e(x(t))` for all $`s \in [a + \mathcal{l}, b - \mathcal{l}]` and all $`t`. No bound
+on the energy of $`u` over the whole window is assumed. -/
 theorem exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_of_window
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H))
     (hHper : Periodic H 1)
@@ -238,10 +249,12 @@ theorem exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_o
 variable (ω H J e) in
 omit [FiniteDimensional ℝ E] [CompactSpace M] [I.Boundaryless] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] in
-/-- Every Floer solution on a window `(a, b) × ℝ`, of period one in `t`, none of whose
-subwindows `(s, s + ℓ) × [0, 1]` carries energy `δ`, stays within `ε` of a single `1`-periodic
-orbit on `[a + ℓ, b - ℓ] × ℝ`, measured through `e`. This is the conclusion of
-`exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_of_window`. -/
+/-- Every Floer solution on a window $`(a, b) \times \mathbb{R}`, of period one in $`t`, none of
+whose subwindows $`(s, s + \mathcal{l}) \times [0, 1]` carries energy {lean}`δ`, stays within
+{lean}`ε` of a single $`1`-periodic orbit on
+$`[a + \mathcal{l}, b - \mathcal{l}] \times \mathbb{R}`, measured through {lean}`e`. This is the
+conclusion of
+{name}`exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_of_window`. -/
 private abbrev IsNeckNearOrbit (δ ℓ ε : ℝ) : Prop :=
   ∀ ⦃u : ℝ × ℝ → M⦄ ⦃a b : ℝ⦄, a + ℓ ≤ b - ℓ →
     ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 3 u (Ioo a b ×ˢ univ) →
@@ -254,9 +267,9 @@ private abbrev IsNeckNearOrbit (δ ℓ ε : ℝ) : Prop :=
     ∃ x ∈ periodicSolutions (fun t ↦ ω.hamiltonianVectorField (H t)) 1,
       ∀ s ∈ Icc (a + ℓ) (b - ℓ), ∀ t, dist (e (u (s, t))) (e (x t)) < ε
 
-/-- The constants of the matching arguments: orbits closer than `ρ > 0` at `t = 0` agree, and for
-some `δ > 0` and `ℓ > 0` every neck none of whose windows of length `ℓ` carries energy `δ` stays
-within `ρ / 4` of a single orbit. -/
+/-- The constants of the matching arguments: orbits closer than $`\rho > 0` at $`t = 0` agree, and
+for some $`\delta > 0` and $`\mathcal{l} > 0` every neck none of whose windows of length
+$`\mathcal{l}` carries energy $`\delta` stays within $`\rho / 4` of a single orbit. -/
 private theorem exists_pos_forall_eq_of_dist_lt_and_isNeckNearOrbit
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H))
     (hHper : Periodic H 1)
@@ -284,9 +297,9 @@ private theorem exists_pos_forall_eq_of_dist_lt_and_isNeckNearOrbit
 
 omit [FiniteDimensional ℝ E] [CompactSpace M] [I.Boundaryless] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] in
-/-- The matching of consecutive levels across a neck, for a margin `ℓ` and an energy `δ` at which
-every neck without concentrated energy stays within `ρ / 4` of a single orbit, and orbits closer
-than `ρ` at `t = 0` agree. -/
+/-- The matching of consecutive levels across a neck, for a margin {lean}`ℓ` and an energy {lean}`δ`
+at which every neck without concentrated energy stays within $`\rho / 4` of a single orbit, and
+orbits closer than {lean}`ρ` at $`t = 0` agree. -/
 private theorem eq_of_window_of_tendsto_sub_atTop
     {ρ δ ℓ : ℝ} (hρ : 0 < ρ) (hℓ : 0 < ℓ)
     (hsep : ∀ x ∈ periodicSolutions (fun t ↦ ω.hamiltonianVectorField (H t)) 1,
@@ -341,7 +354,7 @@ private theorem eq_of_window_of_tendsto_sub_atTop
 omit [FiniteDimensional ℝ E] [CompactSpace M] [I.Boundaryless] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] in
 /-- The matching of the lowest level with the start orbit, under the hypotheses of
-`eq_of_window_of_tendsto_sub_atTop`. -/
+{name}`eq_of_window_of_tendsto_sub_atTop`. -/
 private theorem eq_of_window_of_tendsto_atBot
     {ρ δ ℓ : ℝ} (hρ : 0 < ρ)
     (hsep : ∀ x ∈ periodicSolutions (fun t ↦ ω.hamiltonianVectorField (H t)) 1,
@@ -392,7 +405,7 @@ private theorem eq_of_window_of_tendsto_atBot
 omit [FiniteDimensional ℝ E] [CompactSpace M] [I.Boundaryless] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] in
 /-- The matching of the highest level with the end orbit, under the hypotheses of
-`eq_of_window_of_tendsto_sub_atTop`. -/
+{name}`eq_of_window_of_tendsto_sub_atTop`. -/
 private theorem eq_of_window_of_tendsto_atTop
     {ρ δ ℓ : ℝ} (hρ : 0 < ρ)
     (hsep : ∀ x ∈ periodicSolutions (fun t ↦ ω.hamiltonianVectorField (H t)) 1,
@@ -440,30 +453,33 @@ private theorem eq_of_window_of_tendsto_atTop
     ((dist_comm _ _).trans_lt hsx) ((dist_comm _ _).trans_lt hks) h₂ (by linarith)
   rw [hxy, hx₁y]
 
-/-- **Consecutive levels meet, and the extreme levels reach the end orbits.** Under the
-hypotheses of
-`exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_of_window` there are
-`δ > 0` and `ℓ > 0` with the following three properties, for solutions on bands and on
-half-cylinders as at the ends of punctured domains.
+/-- *Consecutive levels meet, and the extreme levels reach the end orbits.* Under the hypotheses of
+{name}`exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_of_window` there are
+$`\delta > 0` and $`\mathcal{l} > 0` with the following three properties, for solutions on bands and
+on half-cylinders as at the ends of punctured domains.
 
-* **Consecutive levels meet across a neck.** Let `u_k` be `C³` Floer solutions on
-  `(σ_k, σ'_k) × ℝ`, of period one in `t` there, with `σ'_k - σ_k → ∞`, and suppose that for some
-  `R` and all large `k`, every window `(s, s + ℓ)` in `(σ_k + R, σ'_k - R)` carries energy less
-  than `δ` over `(s, s + ℓ) × [0, 1]`. Let `e(u_k(s + σ_k, 0)) → e(g(s, 0))` for all large `s`
-  and `e(u_k(s + σ'_k, 0)) → e(g'(s, 0))` for all `s` close enough to `-∞`. If `e(g(s, 0))`
-  converges to `e(x(0))` as `s → ∞` and `e(g'(s, 0))` to `e(x'(0))` as `s → -∞`, for
-  `1`-periodic orbits `x` and `x'`, then `x = x'`: the end orbit of the lower level is the start
-  orbit of the upper level.
-* **The lowest level starts at the common start orbit.** Let `u_k` be `C³` Floer solutions on
-  the half-cylinders `(-∞, σ_k) × ℝ`, of period one in `t` there, with `e(u_k(s, 0)) → e(x₀(0))`
-  as `s → -∞` for a `1`-periodic orbit `x₀`, and suppose that for some `R` and all large `k`,
-  every window `(s, s + ℓ)` below `σ_k - R` carries energy less than `δ`. Let
-  `e(u_k(s + σ_k, 0)) → e(g(s, 0))` for all `s` close enough to `-∞`. If `e(g(s, 0))` converges
-  to `e(x(0))` as `s → -∞` for a `1`-periodic orbit `x`, then `x = x₀`.
-* **The highest level ends at the common end orbit.** Symmetrically, for `C³` Floer solutions on
-  `(σ'_k, ∞) × ℝ` converging to `x₁` as `s → ∞`, with every window above `σ'_k + R` carrying
-  energy less than `δ` for all large `k`, a limit `g'` of the translates at `σ'_k` converging to
-  an orbit `x` as `s → ∞` has `x = x₁`. -/
+* *Consecutive levels meet across a neck.* Let $`u_k` be $`C^3` Floer solutions on
+  $`(\sigma_k, \sigma'_k) \times \mathbb{R}`, of period one in $`t` there, with
+  $`\sigma'_k - \sigma_k \to \infty`, and suppose that for some $`R` and all large $`k`, every
+  window $`(s, s + \mathcal{l})` in $`(\sigma_k + R, \sigma'_k - R)` carries energy less than
+  $`\delta` over $`(s, s + \mathcal{l}) \times [0, 1]`. Let
+  $`e(u_k(s + \sigma_k, 0)) \to e(g(s, 0))` for all large $`s` and
+  $`e(u_k(s + \sigma'_k, 0)) \to e(g'(s, 0))` for all $`s` close enough to $`-\infty`. If
+  $`e(g(s, 0))` converges to $`e(x(0))` as $`s \to \infty` and $`e(g'(s, 0))` to $`e(x'(0))` as
+  $`s \to -\infty`, for $`1`-periodic orbits $`x` and $`x'`, then $`x = x'`: the end orbit of the
+  lower level is the start orbit of the upper level.
+* *The lowest level starts at the common start orbit.* Let $`u_k` be $`C^3` Floer solutions on the
+  half-cylinders $`(-\infty, \sigma_k) \times \mathbb{R}`, of period one in $`t` there, with
+  $`e(u_k(s, 0)) \to e(x_0(0))` as $`s \to -\infty` for a $`1`-periodic orbit $`x_0`, and suppose
+  that for some $`R` and all large $`k`, every window $`(s, s + \mathcal{l})` below $`\sigma_k - R`
+  carries energy less than $`\delta`. Let $`e(u_k(s + \sigma_k, 0)) \to e(g(s, 0))` for all $`s`
+  close enough to $`-\infty`. If $`e(g(s, 0))` converges to $`e(x(0))` as $`s \to -\infty` for a
+  $`1`-periodic orbit $`x`, then $`x = x_0`.
+* *The highest level ends at the common end orbit.* Symmetrically, for $`C^3` Floer solutions on
+  $`(\sigma'_k, \infty) \times \mathbb{R}` converging to $`x_1` as $`s \to \infty`, with every
+  window above $`\sigma'_k + R` carrying energy less than $`\delta` for all large $`k`, a limit
+  $`g'` of the translates at $`\sigma'_k` converging to an orbit $`x` as $`s \to \infty` has
+  $`x = x_1`. -/
 theorem exists_pos_forall_eq_of_floer_of_tendsto
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H))
     (hHper : Periodic H 1)
@@ -540,9 +556,9 @@ theorem exists_pos_forall_eq_of_floer_of_tendsto
 
 omit [FiniteDimensional ℝ E] [CompactSpace M] [I.Boundaryless] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] in
-/-- A Floer cylinder from `x₀` to `x₁` none of whose windows of length `ℓ` carries energy `δ`
-stays near a single orbit, so `x₀ = x₁`, under the hypotheses of
-`eq_of_window_of_tendsto_sub_atTop`. -/
+/-- A Floer cylinder from {lean}`x₀` to {lean}`x₁` none of whose windows of length {lean}`ℓ` carries
+energy {lean}`δ` stays near a single orbit, so $`x_0 = x_1`, under the hypotheses of
+{name}`eq_of_window_of_tendsto_sub_atTop`. -/
 private theorem eq_of_window_of_tendsto_atBot_of_tendsto_atTop
     {ρ δ ℓ : ℝ} (hρ : 0 < ρ)
     (hsep : ∀ x ∈ periodicSolutions (fun t ↦ ω.hamiltonianVectorField (H t)) 1,
@@ -575,29 +591,32 @@ private theorem eq_of_window_of_tendsto_atBot_of_tendsto_atTop
 
 /-! ### Choosing the heights -/
 
-/-- **The heights of the levels of a breaking sequence of Floer cylinders.** Under the hypotheses
-of `exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_of_window` there are
-`δ > 0` and `ℓ > 0` with the following property. Let `u_k` be `C³` Floer cylinders of period one
-in `t`, of energies at most `B < ∞` over `ℝ × [0, 1]`, with `e(u_k(s, 0))` converging to
-`e(x₀(0))` as `s → -∞` and to `e(x₁(0))` as `s → ∞`, for `1`-periodic orbits `x₀` and `x₁`. Then
-along a subsequence `φ` there are finitely many heights `σ i n`, `i < m`, such that:
+/-- *The heights of the levels of a breaking sequence of Floer cylinders.* Under the hypotheses of
+{name}`exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_of_window` there are
+$`\delta > 0` and $`\mathcal{l} > 0` with the following property. Let $`u_k` be $`C^3` Floer
+cylinders of period one in $`t`, of energies at most $`B < \infty` over $`\mathbb{R} \times [0, 1]`,
+with $`e(u_k(s, 0))` converging to $`e(x_0(0))` as $`s \to -\infty` and to $`e(x_1(0))` as
+$`s \to \infty`, for $`1`-periodic orbits $`x_0` and $`x_1`. Then along a subsequence $`\varphi`
+there are finitely many heights $`\sigma i n`, $`i < m`, such that:
 
-* the heights drift apart: `σ j n - σ i n → ∞` for `i < j < m`;
-* at every height the energy concentrates: the window `(σ i n, σ i n + ℓ)` of `u_(φ n)` carries
-  energy at least `δ`;
-* away from the heights no energy concentrates: for some `D`, every window `(s, s + ℓ)` of
-  `u_(φ n)` with `s` more than `D` from every height `σ i n` carries energy less than `δ`;
-* if there is no height, then `x₀ = x₁`;
-* along every further subsequence `χ`, the levels read at the heights fit together: if the
-  translates of `u_(φ (χ n))` at the heights `σ i (χ n)` and `σ (i + 1) (χ n)` converge at `t = 0`
-  to `g` and `g'`, far up and far down respectively, and `g` converges to an orbit `x` as
-  `s → ∞` and `g'` to an orbit `x'` as `s → -∞`, then `x = x'`; the level at the lowest height
-  starts at `x₀` and the level at the highest height ends at `x₁`, in the same sense.
+* the heights drift apart: $`\sigma j n - \sigma i n \to \infty` for $`i < j < m`;
+* at every height the energy concentrates: the window $`(\sigma i n, \sigma i n + \mathcal{l})` of
+  $`u_{\varphi n}` carries energy at least $`\delta`;
+* away from the heights no energy concentrates: for some $`D`, every window $`(s, s + \mathcal{l})`
+  of $`u_{\varphi n}` with $`s` more than $`D` from every height $`\sigma i n` carries energy less
+  than $`\delta`;
+* if there is no height, then $`x_0 = x_1`;
+* along every further subsequence $`\chi`, the levels read at the heights fit together: if the
+  translates of $`u_{\varphi(\chi(n))}` at the heights $`\sigma i (\chi n)` and
+  $`\sigma (i + 1) (\chi n)` converge at $`t = 0` to $`g` and $`g'`, far up and far down
+  respectively, and $`g` converges to an orbit $`x` as $`s \to \infty` and $`g'` to an orbit $`x'`
+  as $`s \to -\infty`, then $`x = x'`; the level at the lowest height starts at $`x_0` and the level
+  at the highest height ends at $`x_1`, in the same sense.
 
 The heights are chosen where the energy concentrates
-(`TauCeti.exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le`, applied to the energy
-distributions `TauCeti.stripMeasure`), and the necks between consecutive heights, where no window
-of length `ℓ` carries energy `δ`, stay near single orbits. -/
+({name}`TauCeti.exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le`, applied to the
+energy distributions {name}`TauCeti.stripMeasure`), and the necks between consecutive heights, where
+no window of length $`\mathcal{l}` carries energy $`\delta`, stay near single orbits. -/
 theorem exists_pos_forall_exists_strictMono_heights_of_floer
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H))
     (hHper : Periodic H 1)
@@ -701,10 +720,11 @@ theorem exists_pos_forall_exists_strictMono_heights_of_floer
 /-! ### Choosing the heights along an end -/
 
 omit [FiniteDimensional ℝ E] [CompactSpace M] [I.Boundaryless] in
-/-- The heights along the end `(a, ∞)` of the energy distributions of maps `u_k` with energies at
-most `B < ∞` over `(a, ∞) × [0, 1]`: they drift apart and escape to `∞` above `a`, the window of
-length `ℓ` at each height carries energy at least `δ`, and every window of length `ℓ` starting at
-`s ≥ a + D` more than `D` from every height carries energy less than `δ`. -/
+/-- The heights along the end $`(a, \infty)` of the energy distributions of maps $`u_k` with
+energies at most $`B < \infty` over $`(a, \infty) \times [0, 1]`: they drift apart and escape to
+$`\infty` above {lean}`a`, the window of length {lean}`ℓ` at each height carries energy at least
+{lean}`δ`, and every window of length {lean}`ℓ` starting at $`s \ge a + D` more than $`D` from every
+height carries energy less than {lean}`δ`. -/
 private theorem exists_strictMono_heights_Ioi {δ ℓ : ℝ} (hδ : 0 < δ) (hℓ : 0 < ℓ) {a : ℝ}
     {u : ℕ → ℝ × ℝ → M} {B : ℝ≥0∞} (hB : B ≠ ∞)
     (hBk : ∀ k, ∫⁻ z in Ioi a ×ˢ Icc 0 1,
@@ -742,9 +762,10 @@ private theorem exists_strictMono_heights_Ioi {δ ℓ : ℝ} (hδ : 0 < δ) (h�
     fun j ⟨hj, hjD⟩ ↦ (hs j hj).not_ge (hjD.trans (le_max_left D 0))
 
 omit [FiniteDimensional ℝ E] [CompactSpace M] [I.Boundaryless] in
-/-- The heights along the end `(-∞, a)` of the energy distributions of maps `u_k` with energies at
-most `B < ∞` over `(-∞, a) × [0, 1]`: the mirror image of `exists_strictMono_heights_Ioi`, with
-heights escaping to `-∞` and windows `(s, s + ℓ)` with `s + D ≤ a`. -/
+/-- The heights along the end $`(-\infty, a)` of the energy distributions of maps $`u_k` with
+energies at most $`B < \infty` over $`(-\infty, a) \times [0, 1]`: the mirror image of
+{name}`exists_strictMono_heights_Ioi`, with heights escaping to $`-\infty` and windows
+$`(s, s + \mathcal{l})` with $`s + D \le a`. -/
 private theorem exists_strictMono_heights_Iio {δ ℓ : ℝ} (hδ : 0 < δ) (hℓ : 0 < ℓ) {a : ℝ}
     {u : ℕ → ℝ × ℝ → M} {B : ℝ≥0∞} (hB : B ≠ ∞)
     (hBk : ∀ k, ∫⁻ z in Iio a ×ˢ Icc 0 1,
@@ -782,33 +803,35 @@ private theorem exists_strictMono_heights_Iio {δ ℓ : ℝ} (hδ : 0 < δ) (h�
   exact not_le.1 fun h ↦ (hcov n s (by linarith [le_max_left D ℓ]) h).elim
     fun j ⟨hj, hjD⟩ ↦ (hs j hj).not_ge (hjD.trans (le_max_left D ℓ))
 
-/-- **The heights of the levels breaking off along the end of Floer half-cylinders.** Under the
-hypotheses of `exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_of_window`
-there are `δ > 0` and `ℓ > 0` with the following property. Let `u_k` be `C³` Floer solutions on
-the half-cylinder `(a, ∞) × ℝ`, of period one in `t` there, of energies at most `B < ∞` over
-`(a, ∞) × [0, 1]`, with `e(u_k(s, 0))` converging to `e(x₁(0))` as `s → ∞` for a `1`-periodic
-orbit `x₁`, as on an end of a punctured surface read in an end chart. Then along a subsequence
-`φ` there are finitely many heights `σ i n`, `i < m`, such that:
+/-- *The heights of the levels breaking off along the end of Floer half-cylinders.* Under the
+hypotheses of
+{name}`exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_of_window` there are
+$`\delta > 0` and $`\mathcal{l} > 0` with the following property. Let $`u_k` be $`C^3` Floer
+solutions on the half-cylinder $`(a, \infty) \times \mathbb{R}`, of period one in $`t` there, of
+energies at most $`B < \infty` over $`(a, \infty) \times [0, 1]`, with $`e(u_k(s, 0))` converging to
+$`e(x_1(0))` as $`s \to \infty` for a $`1`-periodic orbit $`x_1`, as on an end of a punctured
+surface read in an end chart. Then along a subsequence $`\varphi` there are finitely many heights
+$`\sigma i n`, $`i < m`, such that:
 
-* the heights drift apart, `σ j n - σ i n → ∞` for `i < j < m`, and escape along the end,
-  `σ i n → ∞`, all of them above `a`;
-* at every height the energy concentrates: the window `(σ i n, σ i n + ℓ)` of `u_(φ n)` carries
-  energy at least `δ`;
-* away from the heights and from the base no energy concentrates: for some `D`, every window
-  `(s, s + ℓ)` of `u_(φ n)` with `s ≥ a + D` and `s` more than `D` from every height carries
-  energy less than `δ`;
-* along every further subsequence `χ`, the levels fit together: the levels at consecutive heights
-  meet and the level at the highest height ends at `x₁`, as in
-  `exists_pos_forall_exists_strictMono_heights_of_floer`. Moreover, if the solutions
-  `u_(φ (χ n))` themselves converge at `t = 0`, far out along the end, to a map `g` which
-  converges to an orbit `x` as `s → ∞`, as the limit on the punctured surface does, then the
-  level at the lowest height starts at `x`, and without heights `x = x₁`.
+* the heights drift apart, $`\sigma j n - \sigma i n \to \infty` for $`i < j < m`, and escape along
+  the end, $`\sigma i n \to \infty`, all of them above $`a`;
+* at every height the energy concentrates: the window $`(\sigma i n, \sigma i n + \mathcal{l})` of
+  $`u_{\varphi n}` carries energy at least $`\delta`;
+* away from the heights and from the base no energy concentrates: for some $`D`, every window
+  $`(s, s + \mathcal{l})` of $`u_{\varphi n}` with $`s \ge a + D` and $`s` more than $`D` from every
+  height carries energy less than $`\delta`;
+* along every further subsequence $`\chi`, the levels fit together: the levels at consecutive
+  heights meet and the level at the highest height ends at $`x_1`, as in
+  {name}`exists_pos_forall_exists_strictMono_heights_of_floer`. Moreover, if the solutions
+  $`u_{\varphi(\chi(n))}` themselves converge at $`t = 0`, far out along the end, to a map $`g`
+  which converges to an orbit $`x` as $`s \to \infty`, as the limit on the punctured surface does,
+  then the level at the lowest height starts at $`x`, and without heights $`x = x_1`.
 
-The heights are chosen where the energy distributions restricted to `(a, ∞)` concentrate
-(`TauCeti.exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le_of_measure_Iic_eq_zero`).
-Energy concentrating at bounded heights belongs to the limit on the surface. The necks between
-the base and the lowest height, between consecutive heights and beyond the highest height, where
-no window of length `ℓ` carries energy `δ`, stay near single orbits. -/
+The heights are chosen where the energy distributions restricted to $`(a, \infty)` concentrate
+({name}`TauCeti.exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le_of_measure_Iic_eq_zero`).
+Energy concentrating at bounded heights belongs to the limit on the surface. The necks between the
+base and the lowest height, between consecutive heights and beyond the highest height, where no
+window of length $`\mathcal{l}` carries energy $`\delta`, stay near single orbits. -/
 theorem exists_pos_forall_exists_strictMono_heights_of_floer_Ioi
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H))
     (hHper : Periodic H 1)
@@ -920,25 +943,29 @@ theorem exists_pos_forall_exists_strictMono_heights_of_floer_Ioi
     exact hlight (χ n) s (by linarith [ha (m - 1) (by omega) (χ n), le_abs_self D']) fun j hj ↦
       lt_abs.2 (Or.inl (by linarith [hn j (m - 1) (by omega) (by omega), le_abs_self D']))
 
-/-- **The heights of the levels breaking off along the negative end of Floer half-cylinders.**
-This is the mirror image of `exists_pos_forall_exists_strictMono_heights_of_floer_Ioi`, for Floer
-solutions on the half-cylinder `(-∞, a) × ℝ` converging to an orbit `x₀` as `s → -∞`, such as
-the negative end of a continuation cylinder. Under the hypotheses of
-`exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_of_window` there are
-`δ > 0` and `ℓ > 0` with the following property. For `C³` Floer solutions `u_k` on
-`(-∞, a) × ℝ`, of period one in `t` there, of energies at most `B < ∞` over `(-∞, a) × [0, 1]`,
-with `e(u_k(s, 0))` converging to `e(x₀(0))` as `s → -∞`, along a subsequence `φ` there are
-finitely many heights `σ i n`, `i < m`, such that:
+/-- *The heights of the levels breaking off along the negative end of Floer half-cylinders.* This is
+the mirror image of {name}`exists_pos_forall_exists_strictMono_heights_of_floer_Ioi`, for Floer
+solutions on the half-cylinder $`(-\infty, a) \times \mathbb{R}` converging to an orbit $`x_0` as
+$`s \to -\infty`, such as the negative end of a continuation cylinder. Under the hypotheses of
+{name}`exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_of_window` there are
+$`\delta > 0` and $`\mathcal{l} > 0` with the following property. For $`C^3` Floer solutions $`u_k`
+on $`(-\infty, a) \times \mathbb{R}`, of period one in $`t` there, of energies at most $`B < \infty`
+over $`(-\infty, a) \times [0, 1]`, with $`e(u_k(s, 0))` converging to $`e(x_0(0))` as
+$`s \to -\infty`, along a subsequence $`\varphi` there are finitely many heights $`\sigma i n`,
+$`i < m`, such that:
 
-* the heights drift apart, `σ j n - σ i n → ∞` for `i < j < m`, and escape along the end,
-  `σ i n → -∞`, the windows `(σ i n, σ i n + ℓ)` all lying below `a`;
-* at every height the window `(σ i n, σ i n + ℓ)` of `u_(φ n)` carries energy at least `δ`;
-* for some `D`, every window `(s, s + ℓ)` of `u_(φ n)` with `s + D ≤ a` and `s` more than `D`
-  from every height carries energy less than `δ`;
-* along every further subsequence `χ`, the levels at consecutive heights meet, and the level at
-  the lowest height starts at `x₀`. Moreover, if the solutions `u_(φ (χ n))` converge at `t = 0`,
-  far out along the end, to a map `g` which converges to an orbit `x` as `s → -∞`, then the
-  level at the highest height ends at `x`, and without heights `x = x₀`. -/
+* the heights drift apart, $`\sigma j n - \sigma i n \to \infty` for $`i < j < m`, and escape along
+  the end, $`\sigma i n \to -\infty`, the windows $`(\sigma i n, \sigma i n + \mathcal{l})` all
+  lying below $`a`;
+* at every height the window $`(\sigma i n, \sigma i n + \mathcal{l})` of $`u_{\varphi n}` carries
+  energy at least $`\delta`;
+* for some $`D`, every window $`(s, s + \mathcal{l})` of $`u_{\varphi n}` with $`s + D \le a` and
+  $`s` more than $`D` from every height carries energy less than $`\delta`;
+* along every further subsequence $`\chi`, the levels at consecutive heights meet, and the level at
+  the lowest height starts at $`x_0`. Moreover, if the solutions $`u_{\varphi(\chi(n))}` converge at
+  $`t = 0`, far out along the end, to a map $`g` which converges to an orbit $`x` as
+  $`s \to -\infty`, then the level at the highest height ends at $`x`, and without heights
+  $`x = x_0`. -/
 theorem exists_pos_forall_exists_strictMono_heights_of_floer_Iio
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H))
     (hHper : Periodic H 1)
@@ -1052,11 +1079,11 @@ theorem exists_pos_forall_exists_strictMono_heights_of_floer_Iio
 /-! ### Choosing the heights along a neck -/
 
 omit [FiniteDimensional ℝ E] [CompactSpace M] [I.Boundaryless] in
-/-- The heights along the bands `(a, b k)` of the energy distributions of maps `u_k` with energies
-at most `B < ∞` over `(a, b k) × [0, 1]`: they drift apart and escape from both ends of the bands,
-the window of length `ℓ` at each height lies in the band and carries energy at least `δ`, and every
-window of length `ℓ` starting at `s` with `a + D ≤ s` and `s + D ≤ b (φ n)`, more than `D` from
-every height, carries energy less than `δ`. -/
+/-- The heights along the bands $`(a, b(k))` of the energy distributions of maps $`u_k` with
+energies at most $`B < \infty` over $`(a, b k) \times [0, 1]`: they drift apart and escape from both
+ends of the bands, the window of length {lean}`ℓ` at each height lies in the band and carries energy
+at least {lean}`δ`, and every window of length {lean}`ℓ` starting at $`s` with $`a + D \le s` and
+$`s + D \le b(\varphi(n))`, more than $`D` from every height, carries energy less than {lean}`δ`. -/
 private theorem exists_strictMono_heights_Ioo {δ ℓ : ℝ} (hδ : 0 < δ) (hℓ : 0 < ℓ) {a : ℝ}
     {b : ℕ → ℝ} {u : ℕ → ℝ × ℝ → M} {B : ℝ≥0∞} (hB : B ≠ ∞)
     (hBk : ∀ k, ∫⁻ z in Ioo a (b k) ×ˢ Icc 0 1,
@@ -1102,8 +1129,10 @@ private theorem exists_strictMono_heights_Ioo {δ ℓ : ℝ} (hδ : 0 < δ) (h�
 
 omit [FiniteDimensional ℝ E] [CompactSpace M] [I.Boundaryless] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] in
-/-- The matching of consecutive levels across a neck of `eq_of_window_of_tendsto_sub_atTop`, for
-necks `(σ k, σ' k)` inside bands `(a, b k)` on which the `u_k` are Floer solutions. -/
+/-- The matching of consecutive levels across a neck of {name}`eq_of_window_of_tendsto_sub_atTop`,
+for necks $`(\sigma k, \sigma' k)` inside bands $`(a, b(k))` on which the $`u_k` are Floer
+solutions.
+-/
 private theorem eq_of_window_of_tendsto_sub_atTop_of_le
     {ρ δ ℓ : ℝ} (hρ : 0 < ρ) (hℓ : 0 < ℓ)
     (hsep : ∀ x ∈ periodicSolutions (fun t ↦ ω.hamiltonianVectorField (H t)) 1,
@@ -1133,37 +1162,39 @@ private theorem eq_of_window_of_tendsto_sub_atTop_of_le
     (fun k s hs ↦ hper k s (Ioo_subset_Ioo (h₁ k) (h₂ k) hs))
     (fun k z hz ↦ hfl k z ⟨Ioo_subset_Ioo (h₁ k) (h₂ k) hz.1, trivial⟩) hσ hR hg hg' hx hx' hgx hg'x
 
-/-- **The heights of the levels breaking off along long necks.** Under the hypotheses of
-`exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_of_window` there are
-`δ > 0` and `ℓ > 0` with the following property. Let `u_k` be `C³` Floer solutions on bands
-`(a, b k) × ℝ` with `b k → ∞`, of period one in `t` there, of energies at most `B < ∞` over
-`(a, b k) × [0, 1]`, as on the necks of a family of punctured surfaces whose neck lengths tend to
-`∞`, read in an end chart. Then along a subsequence `φ` there are finitely many heights `σ i n`,
-`i < m`, such that:
+/-- *The heights of the levels breaking off along long necks.* Under the hypotheses of
+{name}`exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_of_window` there are
+$`\delta > 0` and $`\mathcal{l} > 0` with the following property. Let $`u_k` be $`C^3` Floer
+solutions on bands $`(a, b k) \times \mathbb{R}` with $`b k \to \infty`, of period one in $`t`
+there, of energies at most $`B < \infty` over $`(a, b k) \times [0, 1]`, as on the necks of a family
+of punctured surfaces whose neck lengths tend to $`\infty`, read in an end chart. Then along a
+subsequence $`\varphi` there are finitely many heights $`\sigma i n`, $`i < m`, such that:
 
-* the heights drift apart, `σ j n - σ i n → ∞` for `i < j < m`, and escape from both ends of the
-  necks, `σ i n → ∞` and `b (φ n) - σ i n → ∞`, the windows `(σ i n, σ i n + ℓ)` all lying in
-  the band `(a, b (φ n))`;
-* at every height the window `(σ i n, σ i n + ℓ)` of `u_(φ n)` carries energy at least `δ`;
-* away from the heights and from both ends of the band no energy concentrates: for some `D`, every
-  window `(s, s + ℓ)` of `u_(φ n)` with `a + D ≤ s`, `s + D ≤ b (φ n)` and `s` more than `D` from
-  every height carries energy less than `δ`;
-* along every further subsequence `χ`, the levels fit together: the levels at consecutive heights
-  meet, as in `exists_pos_forall_exists_strictMono_heights_of_floer`. Moreover, if the solutions
-  `u_(φ (χ n))` themselves converge at `t = 0`, far up from the bottom of the band, to a map `g`
-  which converges to an orbit `x` as `s → ∞`, as the limit on the piece below the necks does, then
-  the level at the lowest height starts at `x`. If they converge at `t = 0`, read from the top of
-  the band at `s + b (φ (χ n))` with `s` far down, to a map `g'` which converges to an orbit `x'`
-  as `s → -∞`, as the limit on the piece above the necks does, then the level at the highest
-  height ends at `x'`. Without heights, `x = x'`: the two pieces share their orbit.
+* the heights drift apart, $`\sigma j n - \sigma i n \to \infty` for $`i < j < m`, and escape from
+  both ends of the necks, $`\sigma i n \to \infty` and $`b(\varphi(n)) - \sigma i n \to \infty`, the
+  windows $`(\sigma i n, \sigma i n + \mathcal{l})` all lying in the band $`(a, b(\varphi(n)))`;
+* at every height the window $`(\sigma i n, \sigma i n + \mathcal{l})` of $`u_{\varphi n}` carries
+  energy at least $`\delta`;
+* away from the heights and from both ends of the band no energy concentrates: for some $`D`, every
+  window $`(s, s + \mathcal{l})` of $`u_{\varphi n}` with $`a + D \le s`, $`s + D \le b(\varphi(n))`
+  and $`s` more than $`D` from every height carries energy less than $`\delta`;
+* along every further subsequence $`\chi`, the levels fit together: the levels at consecutive
+  heights meet, as in {name}`exists_pos_forall_exists_strictMono_heights_of_floer`. Moreover, if the
+  solutions $`u_{\varphi(\chi(n))}` themselves converge at $`t = 0`, far up from the bottom of the
+  band, to a map $`g` which converges to an orbit $`x` as $`s \to \infty`, as the limit on the piece
+  below the necks does, then the level at the lowest height starts at $`x`. If they converge at
+  $`t = 0`, read from the top of the band at $`s + b(\varphi(\chi(n)))` with $`s` far down, to a map
+  $`g'` which converges to an orbit $`x'` as $`s \to -\infty`, as the limit on the piece above the
+  necks does, then the level at the highest height ends at $`x'`. Without heights, $`x = x'`: the
+  two pieces share their orbit.
 
-The heights are chosen where the energy distributions restricted to the bands `(a, b k)`
-concentrate (in the namespace `TauCeti`,
-`exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le_of_measure_Iic_Ici_eq_zero`).
+The heights are chosen where the energy distributions restricted to the bands $`(a, b(k))`
+concentrate (in the namespace TauCeti,
+{name}`exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le_of_measure_Iic_Ici_eq_zero`).
 Energy concentrating a bounded distance from either end of the band belongs to the limits on the
 pieces at the two ends. The necks between the bottom of the band and the lowest height, between
 consecutive heights, and between the highest height and the top of the band, where no window of
-length `ℓ` carries energy `δ`, stay near single orbits. -/
+length $`\mathcal{l}` carries energy $`\delta`, stay near single orbits. -/
 theorem exists_pos_forall_exists_strictMono_heights_of_floer_Ioo
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H))
     (hHper : Periodic H 1)

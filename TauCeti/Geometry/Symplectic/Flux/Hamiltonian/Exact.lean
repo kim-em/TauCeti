@@ -7,94 +7,108 @@ module
 
 public import TauCeti.Geometry.Symplectic.Flux.CompactSupport.Hamiltonian
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Velocity.Form
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian isotopies of exact symplectic manifolds are exact
 
-Let `θ` be a one-form on a manifold `M` and `σ = -dθ`, so that `(M, σ, θ)` is an exact symplectic
-manifold when `σ` is nondegenerate. If a diffeotopy `φ_t` has a Hamiltonian `F` for `σ`, read
-along the motion (`TauCeti.Diffeotopy.HasHamiltonian`), then every map `φ_t` changes `θ` by an
-exact form, with a primitive depending smoothly on the time: there is a smooth function `g` on the
-cylinder `M × [0, 1]` with
+Let $`\theta` be a one-form on a manifold $`M` and $`\sigma = -d\theta`, so that
+$`(M, \sigma, \theta)` is an exact symplectic manifold when $`\sigma` is nondegenerate. If a
+diffeotopy $`\varphi_t` has a Hamiltonian $`F` for $`\sigma`, read along the motion
+({name}`TauCeti.Diffeotopy.HasHamiltonian`), then every map $`\varphi_t` changes $`\theta` by an
+exact form, with a primitive depending smoothly on the time: there is a smooth function $`g` on the
+cylinder $`M \times [0, 1]` with
 
-`φ_t^* θ = θ + d g_t`,  `g_t = g (·, t)`,
+$`\varphi_t^* \theta = \theta + d g_t`,  $`g_t = g (\cdot, t)`,
 
-for every `t` (`TauCeti.Diffeotopy.HasHamiltonian.exists_mpullback_timeSlice_eq_add_mextDerivₗ`).
-It vanishes at time `0`, and at every time over each point which no `φ_t` moves and at which `F`
-vanishes at every time. At time `1` this says that the final diffeomorphism changes `θ` by an
-exact form (`TauCeti.Diffeotopy.HasHamiltonian.exists_mpullback_final_eq_add_mextDerivₗ`). So when
-the diffeotopy and its Hamiltonian are supported in a compact set, `φ₁^* θ - θ` is the differential
-of a compactly supported function
-(`TauCeti.Diffeotopy.HasHamiltonian.mpullback_final_sub_mem_exactCompactlySupportedForms`).
+for every $`t`
+({forward}`TauCeti.Diffeotopy.HasHamiltonian.exists_mpullback_timeSlice_eq_add_mextDerivₗ`). It
+vanishes at time $`0`, and at every time over each point which no $`\varphi_t` moves and at which
+$`F` vanishes at every time. At time $`1` this says that the final diffeomorphism changes $`\theta`
+by an exact form
+({forward}`TauCeti.Diffeotopy.HasHamiltonian.exists_mpullback_final_eq_add_mextDerivₗ`). So when the
+diffeotopy and its Hamiltonian are supported in a compact set, $`\varphi_1^* \theta - \theta` is the
+differential of a compactly supported function
+({forward}`TauCeti.Diffeotopy.HasHamiltonian.mpullback_final_sub_mem_exactCompactlySupportedForms`).
 
 The primitive is the integral along the trajectories
 
-`g (x, t) = ∫₀ᵗ (θ(X_u (φ_u x)) - F (x, u)) du`,
+$`g(x, t) = \int_0^t (\theta(X_u(\varphi_u(x))) - F(x, u)) \, du`,
 
-where `X_u` is the velocity field of the diffeotopy (`TauCeti.Diffeotopy.velocity`), so that its
-time derivative is `θ(X_t (φ_t x)) - F (x, t)`. In terms of `H_t = F_t ∘ φ_t⁻¹` this is the
-classical `d/dt (φ_t^* θ) = φ_t^* (L_{X_t} θ) = d ((θ(X_t) - H_t) ∘ φ_t)`. The one-form `θ` on
-the velocity along a trajectory is interval integrable in time
-(`TauCeti.Diffeotopy.intervalIntegrable_apply_velocity`, in
-`TauCeti.Geometry.Diffeomorphism.Diffeotopy.Velocity.Form`). A primitive smooth in the time, with
-this time derivative, is what the action of a moving exact Lagrangian `φ_t(L)` needs, for instance
-in the energy identity of continuation strips between such Lagrangians.
+where $`X_u` is the velocity field of the diffeotopy ({name}`TauCeti.Diffeotopy.velocity`), so that
+its time derivative is $`\theta(X_t(\varphi_t(x))) - F(x, t)`. In terms of
+$`H_t = F_t \circ \varphi_t^{-1}` this is the classical
+$`\frac{d}{dt} (\varphi_t^* \theta) = \varphi_t^* (L_{X_t} \theta) = d ((\theta(X_t) - H_t) \circ \varphi_t)`.
+The one-form $`\theta` on the velocity along a trajectory is interval integrable in time
+({name}`TauCeti.Diffeotopy.intervalIntegrable_apply_velocity`, in
+{module}`TauCeti.Geometry.Diffeomorphism.Diffeotopy.Velocity.Form`). A primitive smooth in the time,
+with this time derivative, is what the action of a moving exact Lagrangian $`\varphi_t(L)` needs,
+for instance in the energy identity of continuation strips between such Lagrangians.
 
-Neither closedness nor nondegeneracy of `σ` is used beyond `σ = -dθ`.
+Neither closedness nor nondegeneracy of $`\sigma` is used beyond $`\sigma = -d\theta`.
 
-Consequently every element of the Hamiltonian group `Ham(M, σ)` pulls `θ` back to `θ` plus an
-exact form (`TauCeti.SmoothForm.mpullback_sub_mem_exactForms_of_mem_hamiltonianGroup`), and every
-element of the compactly supported Hamiltonian group `Ham_c(M, σ)` to `θ` plus the differential of
-a compactly supported function
-(`SmoothForm.mpullback_sub_mem_exactCompactlySupportedForms_of_mem_compactHamiltonianGroup`, in the
-namespace `TauCeti`).
-Hamiltonian diffeomorphisms of an exact symplectic manifold are thus exact symplectomorphisms;
-this is what makes Hamiltonian images of exact Lagrangians exact
-(`TauCeti.Geometry.Symplectic.Lagrangian.Hamiltonian`), so that the actions of the generators
-`L ∩ φ(L)` of their Floer complex are defined.
+Consequently every element of the Hamiltonian group $`\operatorname{Ham}(M, \sigma)` pulls $`\theta`
+back to $`\theta` plus an exact form
+({forward}`TauCeti.SmoothForm.mpullback_sub_mem_exactForms_of_mem_hamiltonianGroup`), and every
+element of the compactly supported Hamiltonian group $`\operatorname{Ham}_c(M, \sigma)` to $`\theta`
+plus the differential of a compactly supported function
+({forward (full := TauCeti.SmoothForm.mpullback_sub_mem_exactCompactlySupportedForms_of_mem_compactHamiltonianGroup)}`SmoothForm.mpullback_sub_mem_exactCompactlySupportedForms_of_mem_compactHamiltonianGroup`,
+in the namespace TauCeti). Hamiltonian diffeomorphisms of an exact symplectic manifold are thus
+exact symplectomorphisms; this is what makes Hamiltonian images of exact Lagrangians exact
+({module -checked}`TauCeti.Geometry.Symplectic.Lagrangian.Hamiltonian`), so that the actions of the
+generators $`L \cap \varphi(L)` of their Floer complex are defined.
 
 ## Main results
 
-* `TauCeti.Diffeotopy.HasHamiltonian.exists_mpullback_timeSlice_eq_add_mextDerivₗ`:
-  `φ_t^* θ = θ + d g_t` for a smooth function `g` on `M × [0, 1]`, vanishing at time `0` and where
-  the diffeotopy and its Hamiltonian do, and given by `g (x, t) = ∫₀ᵗ (θ(X_u (φ_u x)) - F (x, u))`.
-* `TauCeti.Diffeotopy.HasHamiltonian.exists_mpullback_final_eq_add_mextDerivₗ`: `φ₁^* θ = θ + d g`
-  for a function `g` vanishing where the diffeotopy and its Hamiltonian do.
-* `TauCeti.Diffeotopy.HasHamiltonian.mpullback_final_sub_mem_exactForms`,
-  `TauCeti.Diffeotopy.HasHamiltonian.mpullback_final_sub_mem_exactCompactlySupportedForms`:
-  `φ₁^* θ - θ` is exact, and compactly supported exact for compactly supported data.
-* `TauCeti.SmoothForm.mpullback_sub_mem_exactForms_of_mem_hamiltonianGroup`,
-  `SmoothForm.mpullback_sub_mem_exactCompactlySupportedForms_of_mem_compactHamiltonianGroup`:
-  the same for the elements of `Ham(M, σ)` and `Ham_c(M, σ)`, in the namespace `TauCeti`.
+* {forward}`TauCeti.Diffeotopy.HasHamiltonian.exists_mpullback_timeSlice_eq_add_mextDerivₗ`:
+  $`\varphi_t^* \theta = \theta + d g_t` for a smooth function $`g` on $`M \times [0, 1]`, vanishing
+  at time $`0` and where the diffeotopy and its Hamiltonian do, and given by
+  $`g(x, t) = \int_0^t (\theta(X_u(\varphi_u(x))) - F(x, u))`.
+* {forward}`TauCeti.Diffeotopy.HasHamiltonian.exists_mpullback_final_eq_add_mextDerivₗ`:
+  $`\varphi_1^* \theta = \theta + d g` for a function $`g` vanishing where the diffeotopy and its
+  Hamiltonian do.
+* {forward}`TauCeti.Diffeotopy.HasHamiltonian.mpullback_final_sub_mem_exactForms`,
+  {forward}`TauCeti.Diffeotopy.HasHamiltonian.mpullback_final_sub_mem_exactCompactlySupportedForms`:
+  $`\varphi_1^* \theta - \theta` is exact, and compactly supported exact for compactly supported
+  data.
+* {forward}`TauCeti.SmoothForm.mpullback_sub_mem_exactForms_of_mem_hamiltonianGroup`,
+  {forward (full := TauCeti.SmoothForm.mpullback_sub_mem_exactCompactlySupportedForms_of_mem_compactHamiltonianGroup)}`SmoothForm.mpullback_sub_mem_exactCompactlySupportedForms_of_mem_compactHamiltonianGroup`:
+  the same for the elements of $`\operatorname{Ham}(M, \sigma)` and
+  $`\operatorname{Ham}_c(M, \sigma)`, in the namespace TauCeti.
 
 ## Implementation notes
 
-The primitive is `g = g₁ - g₂` with
+The primitive is $`g = g_1 - g_2` with
 
-`g₁ (x, t) = ∫₀¹ θ(∂ₛ φ_{s t} x) ds = ∫₀ᵗ θ(∂ᵤ φ_u x) du`,
-`g₂ (x, t) = ∫₀¹ t F (x, s t) ds = ∫₀ᵗ F (x, u) du`.
+$`g_1(x, t) = \int_0^1 \theta(\partial_s \varphi_{s t}(x)) \, ds = \int_0^t \theta(\partial_u \varphi_u(x)) \, du`,
+$`g_2(x, t) = \int_0^1 t F(x, s t) \, ds = \int_0^t F(x, u) \, du`.
 
-In terms of the velocity field `X_u` and the Hamiltonian `H_u = F_u ∘ φ_u⁻¹` with
-`ι_{X_u} σ = dH_u`, the integrand of `g` is `(θ(X_u) - H_u) ∘ φ_u`. Both `g₁` and `g₂` are homotopy
-operators (`TauCeti.homotopyOperator`) of forms on `(M × [0, 1]) × [0, 1]`, pulled back along the
-time rescaling `((x, t), s) ↦ (x, s t)`, so they are smooth on the cylinder. On the slice
-`M × {t}` they are the homotopy operators of the pullbacks of `θ` along `(x, s) ↦ φ_{s t} x` and of
-the one-form `F dt` (`TauCeti.smulTimeForm`) along `(x, s) ↦ (x, s t)`
-(`TauCeti.homotopyOperator_mpullback_prodMap_id_of_isSmoothForm`). The homotopy formula for
-`ψ (x, s) = φ_{s t} x`, whose ends are the identity and `φ_t`, gives
-`φ_t^* θ - θ = d g₁ - h (ψ^* σ)` on the slice. The defining identity of `F` makes the integrand of
-`h (ψ^* σ)` minus that of `h (c^* d (F dt))`, for `c (x, s) = (x, s t)`, and since `F dt` vanishes
-on time slices, the cochain-homotopy identity turns `h (ψ^* σ)` into `d g₂`
-(`TauCeti.Diffeotopy.HasHamiltonian.homotopyOperator_mpullback_cylinderMap_comp_eq`). The rescaling
-multiplies the unit time vector by `t`, so the substitution `u = s t` turns both homotopy operators
-into integrals over `[0, t]`, which gives the integral formula for `g`.
+In terms of the velocity field $`X_u` and the Hamiltonian $`H_u = F_u \circ \varphi_u^{-1}` with
+$`\iota_{X_u} \sigma = dH_u`, the integrand of $`g` is $`(\theta(X_u) - H_u) \circ \varphi_u`. Both
+$`g_1` and $`g_2` are homotopy operators ({name}`TauCeti.homotopyOperator`) of forms on
+$`(M \times [0, 1]) \times [0, 1]`, pulled back along the time rescaling
+$`((x, t), s) \mapsto (x, s t)`, so they are smooth on the cylinder. On the slice $`M \times \{t\}`
+they are the homotopy operators of the pullbacks of $`\theta` along
+$`(x, s) \mapsto \varphi_{s t} x` and of the one-form $`F \, dt` ({name}`TauCeti.smulTimeForm`)
+along $`(x, s) \mapsto (x, s t)`
+({name}`TauCeti.homotopyOperator_mpullback_prodMap_id_of_isSmoothForm`). The homotopy formula for
+$`\psi (x, s) = \varphi_{s t} x`, whose ends are the identity and $`\varphi_t`, gives
+$`\varphi_t^* \theta - \theta = d g_1 - h(\psi^* \sigma)` on the slice. The defining identity of
+$`F` makes the integrand of $`h(\psi^* \sigma)` minus that of $`h(c^* d (F \, dt))`, for
+$`c(x, s) = (x, s t)`, and since $`F \, dt` vanishes on time slices, the cochain-homotopy identity
+turns $`h(\psi^* \sigma)` into $`d g_2`
+({name}`TauCeti.Diffeotopy.HasHamiltonian.homotopyOperator_mpullback_cylinderMap_comp_eq`). The
+rescaling multiplies the unit time vector by $`t`, so the substitution $`u = s t` turns both
+homotopy operators into integrals over $`[0, t]`, which gives the integral formula for $`g`.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Sections 3.1 and 10.2 (Hamiltonian isotopies and the flux of an exact
   symplectic form).
-* Paul Seidel, *Fukaya categories and Picard–Lefschetz theory*, Zurich Lectures in Advanced
+* Paul Seidel, _Fukaya categories and Picard–Lefschetz theory_, Zurich Lectures in Advanced
   Mathematics, EMS, 2008, Section 7a.
 -/
 
@@ -118,16 +132,17 @@ variable {Φ : Diffeotopy J ∞ M} {F : M × unitInterval → ℝ}
 /-! ### Exactness at every time -/
 
 omit [IsManifold J ∞ M] in
-/-- The time rescaling `(x, s) ↦ (x, s t)` of the cylinder `M × [0, 1]` is smooth. -/
+/-- The time rescaling $`(x, s) \mapsto (x, s t)` of the cylinder $`M \times [0, 1]` is smooth. -/
 private theorem contMDiff_prodMap_id_mul_const (t : unitInterval) :
     ContMDiff (J.prod (𝓡∂ 1)) (J.prod (𝓡∂ 1)) ∞
       (Prod.map (id : M → M) fun s : unitInterval ↦ s * t) :=
   contMDiff_id.prodMap contMDiff_mul_right
 
-/-- **The time slices of a Hamiltonian isotopy of an exact symplectic manifold, one at a time.**
-If `σ = -dθ` and `F` is a Hamiltonian of `φ_t`, then `φ_t^* θ = θ + d g₁ - d g₂` for the homotopy
-operators `g₁` of the pullback of `θ` along `(x, s) ↦ φ_{s t} x` and `g₂` of the pullback of `F dt`
-along `(x, s) ↦ (x, s t)`. -/
+/-- *The time slices of a Hamiltonian isotopy of an exact symplectic manifold, one at a time.* If
+$`\sigma = -d\theta` and {lean}`F` is a Hamiltonian of $`\varphi_t`, then
+$`\varphi_t^* \theta = \theta + d g_1 - d g_2` for the homotopy operators $`g_1` of the pullback of
+{lean}`θ` along $`(x, s) \mapsto \varphi_{s t} x` and $`g_2` of the pullback of $`F \, dt` along
+$`(x, s) \mapsto (x, s t)`. -/
 private theorem mpullback_timeSlice_eq (hθ : σ = -mextDerivₗ J 1 θ) (h : Φ.HasHamiltonian σ F)
     (t : unitInterval) :
     (SmoothForm.mpullback (Φ.timeSlice t) (Φ.timeSlice t).contMDiff θ).val =
@@ -154,15 +169,17 @@ private theorem mpullback_timeSlice_eq (hθ : σ = -mextDerivₗ J 1 θ) (h : Φ
   rw [SmoothForm.coe_mpullback, eq_add_of_sub_eq' key.symm, sub_eq_add_neg]
 
 omit [IsManifold J ∞ M] in
-/-- The time rescaling `((x, t), s) ↦ (x, s t)` of the cylinder `M × [0, 1]` is smooth. -/
+/-- The time rescaling $`((x, t), s) \mapsto (x, s t)` of the cylinder $`M \times [0, 1]` is smooth.
+-/
 private theorem contMDiff_rescale :
     ContMDiff ((J.prod (𝓡∂ 1)).prod (𝓡∂ 1)) (J.prod (𝓡∂ 1)) ∞
       fun p : (M × unitInterval) × unitInterval ↦ (p.1.1, p.2 * p.1.2) :=
   (contMDiff_fst.comp contMDiff_fst).prodMk (contMDiff_snd.mul (contMDiff_snd.comp contMDiff_fst))
 
-/-- For a smooth one-form `β` on `M × [0, 1]`, the homotopy operator of its pullback along the time
-rescaling `((x, t), s) ↦ (x, s t)` is a smooth function `g` on `M × [0, 1]`, whose restriction to
-each slice `M × {t}` is the homotopy operator of the pullback of `β` along `(x, s) ↦ (x, s t)`. -/
+/-- For a smooth one-form {lean}`β` on $`M \times [0, 1]`, the homotopy operator of its pullback
+along the time rescaling $`((x, t), s) \mapsto (x, s t)` is a smooth function $`g` on
+$`M \times [0, 1]`, whose restriction to each slice $`M \times \{t\}` is the homotopy operator of
+the pullback of {lean}`β` along $`(x, s) \mapsto (x, s t)`. -/
 private theorem exists_homotopyOperator_mpullback_rescale
     {β : RoughForm (J.prod (𝓡∂ 1)) (M × unitInterval) ℝ 1}
     (hβ : IsSmoothForm (J.prod (𝓡∂ 1)) ∞ β) :
@@ -185,9 +202,10 @@ private theorem exists_homotopyOperator_mpullback_rescale
     ← mpullback_comp (hι.prodMap mdifferentiable_id) (hR.mdifferentiable (by simp))]
   rfl
 
-/-- The homotopy operator of the pullback of a one-form `β` on `M × [0, 1]` along the time rescaling
-`(x, s) ↦ (x, s t)` is, at `x`, the integral over `u ∈ [0, t]` of `β (x, u)` on the unit time
-vector `∂ₜ`: the rescaling multiplies `∂ₜ` by `t`, and the substitution `u = s t` absorbs it. -/
+/-- The homotopy operator of the pullback of a one-form {lean}`β` on $`M \times [0, 1]` along the
+time rescaling $`(x, s) \mapsto (x, s t)` is, at {lean}`x`, the integral over $`u \in [0, t]` of
+$`\beta (x, u)` on the unit time vector $`\partial_t`: the rescaling multiplies $`\partial_t` by
+{lean}`t`, and the substitution $`u = s t` absorbs it. -/
 private theorem homotopyOperator_mpullback_rescale_apply
     {β : RoughForm (J.prod (𝓡∂ 1)) (M × unitInterval) ℝ 1}
     (hβ : IsSmoothForm (J.prod (𝓡∂ 1)) 0 β) (x : M) (t : unitInterval) :
@@ -245,12 +263,14 @@ private theorem homotopyOperator_mpullback_rescale_apply
   rw [intervalIntegral.integral_congr key, intervalIntegral.integral_const_mul,
     intervalIntegral.mul_integral_comp_mul_right, zero_mul, one_mul]
 
-/-- **Hamiltonian isotopies of exact symplectic manifolds are exact at every time, with a primitive
-depending smoothly on time.** If `σ = -dθ` and the diffeotopy `φ_t` has a Hamiltonian `F` for `σ`,
-read along the motion, then there is a smooth function `g` on the cylinder `M × [0, 1]` with
-`φ_t^* θ = θ + d g_t` for every time `t`, where `g_t = g (·, t)`. It vanishes at time `0`, and at
-every time over each point `x` which no `φ_t` moves and at which `F (x, t) = 0` for all `t`. It is
-`g (x, t) = ∫₀ᵗ (θ(X_u (φ_u x)) - F (x, u)) du` for the velocity field `X_u` of the diffeotopy. -/
+/-- *Hamiltonian isotopies of exact symplectic manifolds are exact at every time, with a primitive
+depending smoothly on time.* If $`\sigma = -d\theta` and the diffeotopy $`\varphi_t` has a
+Hamiltonian {lean}`F` for {lean}`σ`, read along the motion, then there is a smooth function $`g` on
+the cylinder $`M \times [0, 1]` with $`\varphi_t^* \theta = \theta + d g_t` for every time $`t`,
+where $`g_t = g (\cdot, t)`. It vanishes at time $`0`, and at every time over each point $`x` which
+no $`\varphi_t` moves and at which $`F(x, t) = 0` for all $`t`. It is
+$`g(x, t) = \int_0^t (\theta(X_u(\varphi_u(x))) - F(x, u)) \, du` for the velocity field $`X_u` of
+the diffeotopy. -/
 theorem HasHamiltonian.exists_mpullback_timeSlice_eq_add_mextDerivₗ (hθ : σ = -mextDerivₗ J 1 θ)
     (h : Φ.HasHamiltonian σ F) :
     ∃ g : SmoothForm (J.prod (𝓡∂ 1)) (M × unitInterval) ℝ 0,
@@ -310,11 +330,11 @@ theorem HasHamiltonian.exists_mpullback_timeSlice_eq_add_mextDerivₗ (hθ : σ 
     ((h.contMDiff.continuous.comp (continuous_const.prodMk continuous_projIcc)).intervalIntegrable
       0 t)).symm
 
-/-- **Hamiltonian isotopies of exact symplectic manifolds are exact.** If `σ = -dθ` and the
-diffeotopy `φ_t` has a Hamiltonian `F` for `σ`, read along the motion, then `φ₁^* θ = θ + d g` for
-a smooth function `g` vanishing at every point `x` which no `φ_t` moves and at which `F (x, t) = 0`
-for all `t`. This is the time `1` case of
-`TauCeti.Diffeotopy.HasHamiltonian.exists_mpullback_timeSlice_eq_add_mextDerivₗ`. -/
+/-- *Hamiltonian isotopies of exact symplectic manifolds are exact.* If $`\sigma = -d\theta` and the
+diffeotopy $`\varphi_t` has a Hamiltonian {lean}`F` for {lean}`σ`, read along the motion, then
+$`\varphi_1^* \theta = \theta + d g` for a smooth function $`g` vanishing at every point $`x` which
+no $`\varphi_t` moves and at which $`F(x, t) = 0` for all $`t`. This is the time $`1` case of
+{name}`TauCeti.Diffeotopy.HasHamiltonian.exists_mpullback_timeSlice_eq_add_mextDerivₗ`. -/
 theorem HasHamiltonian.exists_mpullback_final_eq_add_mextDerivₗ (hθ : σ = -mextDerivₗ J 1 θ)
     (h : Φ.HasHamiltonian σ F) :
     ∃ g : SmoothForm J M ℝ 0,
@@ -327,8 +347,9 @@ theorem HasHamiltonian.exists_mpullback_final_eq_add_mextDerivₗ (hθ : σ = -m
       exact mpullback_apply_eq_zero (f := fun y : M ↦ (y, 1)) (hg0 x hΦx hFx 1),
     (SmoothForm.mpullback_congr _ _ (congrArg DFunLike.coe Φ.final_def) θ).trans (hg 1)⟩
 
-/-- **Hamiltonian isotopies of exact symplectic manifolds are exact.** If `σ = -dθ` and the
-diffeotopy `φ_t` has a Hamiltonian for `σ`, read along the motion, then `φ₁^* θ - θ` is exact. -/
+/-- *Hamiltonian isotopies of exact symplectic manifolds are exact.* If $`\sigma = -d\theta` and the
+diffeotopy $`\varphi_t` has a Hamiltonian for {lean}`σ`, read along the motion, then
+$`\varphi_1^* \theta - \theta` is exact. -/
 theorem HasHamiltonian.mpullback_final_sub_mem_exactForms (hθ : σ = -mextDerivₗ J 1 θ)
     (h : Φ.HasHamiltonian σ F) :
     SmoothForm.mpullback Φ.final Φ.final.contMDiff θ - θ ∈ exactForms J M 1 := by
@@ -336,11 +357,11 @@ theorem HasHamiltonian.mpullback_final_sub_mem_exactForms (hθ : σ = -mextDeriv
   rw [exactForms_succ, hg, add_sub_cancel_left]
   exact LinearMap.mem_range_self _ g
 
-/-- **Compactly supported Hamiltonian isotopies of exact symplectic manifolds are exact with
-compact support.** If `σ = -dθ`, every `φ_t` is the identity outside a compact set `K` and the
-diffeotopy has a Hamiltonian for `σ`, read along the motion, vanishing at every time outside a
-compact set `L`, then `φ₁^* θ - θ` is compactly supported exact, although `θ` itself need not be
-compactly supported. -/
+/-- *Compactly supported Hamiltonian isotopies of exact symplectic manifolds are exact with compact
+support.* If $`\sigma = -d\theta`, every $`\varphi_t` is the identity outside a compact set
+{lean}`K` and the diffeotopy has a Hamiltonian for {lean}`σ`, read along the motion, vanishing at
+every time outside a compact set {lean}`L`, then $`\varphi_1^* \theta - \theta` is compactly
+supported exact, although {lean}`θ` itself need not be compactly supported. -/
 theorem HasHamiltonian.mpullback_final_sub_mem_exactCompactlySupportedForms [R1Space M]
     (hθ : σ = -mextDerivₗ J 1 θ) (h : Φ.HasHamiltonian σ F) {K L : Set M} (hK : IsCompact K)
     (hΦK : ∀ t, EqOn (fun x ↦ Φ (t, x)) id Kᶜ) (hL : IsCompact L)
@@ -358,8 +379,9 @@ end Diffeotopy
 
 namespace SmoothForm
 
-/-- **Hamiltonian diffeomorphisms of exact symplectic manifolds are exact.** If `σ = -dθ`, every
-element `φ` of the Hamiltonian group `Ham(M, σ)` pulls `θ` back to `θ` plus an exact form. -/
+/-- *Hamiltonian diffeomorphisms of exact symplectic manifolds are exact.* If $`\sigma = -d\theta`,
+every element {lean}`φ` of the Hamiltonian group $`\operatorname{Ham}(M, \sigma)` pulls {lean}`θ`
+back to {lean}`θ` plus an exact form. -/
 theorem mpullback_sub_mem_exactForms_of_mem_hamiltonianGroup (hθ : σ = -mextDerivₗ J 1 θ)
     {φ : M ≃ₘ⟮J, J⟯ M} (hφ : φ ∈ hamiltonianGroup σ) :
     SmoothForm.mpullback φ φ.contMDiff θ - θ ∈ exactForms J M 1 := by
@@ -367,9 +389,10 @@ theorem mpullback_sub_mem_exactForms_of_mem_hamiltonianGroup (hθ : σ = -mextDe
   obtain ⟨F, hF⟩ := hΦ.exists_hasHamiltonian
   exact hF.mpullback_final_sub_mem_exactForms hθ
 
-/-- **Compactly supported Hamiltonian diffeomorphisms of exact symplectic manifolds are exact with
-compact support.** If `σ = -dθ`, every element `φ` of the compactly supported Hamiltonian group
-`Ham_c(M, σ)` pulls `θ` back to `θ` plus the differential of a compactly supported function. -/
+/-- *Compactly supported Hamiltonian diffeomorphisms of exact symplectic manifolds are exact with
+compact support.* If $`\sigma = -d\theta`, every element {lean}`φ` of the compactly supported
+Hamiltonian group $`\operatorname{Ham}_c(M, \sigma)` pulls {lean}`θ` back to {lean}`θ` plus the
+differential of a compactly supported function. -/
 theorem mpullback_sub_mem_exactCompactlySupportedForms_of_mem_compactHamiltonianGroup [R1Space M]
     (hθ : σ = -mextDerivₗ J 1 θ) {φ : M ≃ₘ⟮J, J⟯ M} (hφ : φ ∈ compactHamiltonianGroup σ) :
     SmoothForm.mpullback φ φ.contMDiff θ - θ ∈ exactCompactlySupportedForms J M 1 := by

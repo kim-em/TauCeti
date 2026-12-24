@@ -9,76 +9,82 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.IsotropicOsci
 public import TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit
 import TauCeti.Geometry.Manifold.VectorField.Regularity
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic orbits of the isotropic oscillator as a Hamiltonian manifold
 
-Give the phase space `V × V` of a finite-dimensional real inner product space `V` its standard
-symplectic form `ω₀`, read as a constant two-form on the manifold `V × V`
-(`TauCeti.SymplecticForm.constSmooth`), and consider the isotropic harmonic oscillator
-`H(q, p) = ‖p‖² / (2m) + m ν² ‖q‖² / 2` with `m ν ≠ 0`. This file reads the explicit evolution
-`TauCeti.isotropicOscillatorEvolution` of
-`TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.IsotropicOscillator` in the manifold
+Give the phase space $`V \times V` of a finite-dimensional real inner product space $`V` its
+standard symplectic form $`\omega_0`, read as a constant two-form on the manifold $`V \times V`
+({name}`TauCeti.SymplecticForm.constSmooth`), and consider the isotropic harmonic oscillator
+$`H(q, p) = \|p\|^2 / (2m) + m \nu^2 \|q\|^2 / 2` with $`m \nu \ne 0`. This file reads the explicit
+evolution {name}`TauCeti.isotropicOscillatorEvolution` of
+{module}`TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.IsotropicOscillator` in the manifold
 formalism of Hamiltonian Floer theory: the maximal time-dependent flow
-`TauCeti.timeDependentFlowOf`, its periodic solutions `TauCeti.periodicSolutions` and the
-nondegeneracy `TauCeti.IsNondegenerateFixedPt` of fixed points of its time-`T` maps.
+{name}`TauCeti.timeDependentFlowOf`, its periodic solutions {name}`TauCeti.periodicSolutions` and
+the nondegeneracy {name}`TauCeti.IsNondegenerateFixedPt` of fixed points of its time-$`T` maps.
 
 * The Hamiltonian vector field is jointly smooth in time and position
-  (`TauCeti.contMDiff_hamiltonianVectorField_isotropicOscillator`), and its flow from time `s` to
-  time `t` is the evolution for the time `t - s`
-  (`TauCeti.timeDependentFlowOf_hamiltonianVectorField_isotropicOscillator`).
-* A curve is a `T`-periodic solution exactly when it is the orbit of its starting point and that
-  point is the equilibrium `0` or `T` is a multiple of the period `2π / ν`
-  (`TauCeti.mem_periodicSolutions_hamiltonianVectorField_isotropicOscillator_iff`). So when `T` is
-  not a multiple of `2π / ν`, the only `T`-periodic solution is the constant one at `0`
-  (`TauCeti.periodicSolutions_hamiltonianVectorField_isotropicOscillator`).
-* The time-`T` map, a linear map, fixes `x` exactly when `x = 0` or `T` is a multiple of `2π / ν`
-  (`TauCeti.isFixedPt_timeDependentFlowOf_hamiltonianVectorField_isotropicOscillator_iff`).
-  When `T` is not such a multiple, `1` is not an eigenvalue of it, so its fixed point `0` is
+  ({forward}`TauCeti.contMDiff_hamiltonianVectorField_isotropicOscillator`), and its flow from time
+  $`s` to time $`t` is the evolution for the time $`t - s`
+  ({forward}`TauCeti.timeDependentFlowOf_hamiltonianVectorField_isotropicOscillator`).
+* A curve is a $`T`-periodic solution exactly when it is the orbit of its starting point and that
+  point is the equilibrium $`0` or $`T` is a multiple of the period $`2\pi / \nu`
+  ({forward}`TauCeti.mem_periodicSolutions_hamiltonianVectorField_isotropicOscillator_iff`). So when
+  $`T` is not a multiple of $`2\pi / \nu`, the only $`T`-periodic solution is the constant one at
+  $`0` ({forward}`TauCeti.periodicSolutions_hamiltonianVectorField_isotropicOscillator`).
+* The time-$`T` map, a linear map, fixes $`x` exactly when $`x = 0` or $`T` is a multiple of
+  $`2\pi / \nu`
+  ({forward}`TauCeti.isFixedPt_timeDependentFlowOf_hamiltonianVectorField_isotropicOscillator_iff`).
+  When $`T` is not such a multiple, $`1` is not an eigenvalue of it, so its fixed point $`0` is
   nondegenerate
-  (`TauCeti.isNondegenerateFixedPt_timeDependentFlowOf_hamiltonianVectorField_isotropicOscillator`).
+  ({forward}`TauCeti.isNondegenerateFixedPt_timeDependentFlowOf_hamiltonianVectorField_isotropicOscillator`).
 
-When `T` is a multiple of `2π / ν`, the time-`T` map is the identity and, for nontrivial `V`, no
-fixed point is nondegenerate. So for nontrivial `V`,
-`TauCeti.isNondegenerateFixedPt_timeDependentFlowOf_hamiltonianVectorField_isotropicOscillator_iff`
-says that `x` is a nondegenerate fixed point exactly when `x = 0` and `T` is not such a multiple.
+When $`T` is a multiple of $`2\pi / \nu`, the time-$`T` map is the identity and, for nontrivial
+$`V`, no fixed point is nondegenerate. So for nontrivial $`V`,
+{forward}`TauCeti.isNondegenerateFixedPt_timeDependentFlowOf_hamiltonianVectorField_isotropicOscillator_iff`
+says that $`x` is a nondegenerate fixed point exactly when $`x = 0` and $`T` is not such a multiple.
 
-For `m = ν = 1` the Hamiltonian is `(‖q‖² + ‖p‖²) / 2`
-(`TauCeti.centralForceHamiltonian_one_one`) and the flow is the rotation
-`(q, p) ↦ (cos t q + sin t p, -sin t q + cos t p)` of period `2π`. Since `1` is not a multiple of
-`2π`, its only `1`-periodic orbit is the constant orbit at `0`
-(`TauCeti.periodicSolutions_hamiltonianVectorField_unitOscillator`), and this orbit is
+For $`m = \nu = 1` the Hamiltonian is $`(\|q\|^2 + \|p\|^2) / 2`
+({forward}`TauCeti.centralForceHamiltonian_one_one`) and the flow is the rotation
+$`(q, p) \mapsto (\cos t q + \sin t p, -\sin t q + \cos t p)` of period $`2\pi`. Since $`1` is not a
+multiple of $`2\pi`, its only $`1`-periodic orbit is the constant orbit at $`0`
+({forward}`TauCeti.periodicSolutions_hamiltonianVectorField_unitOscillator`), and this orbit is
 nondegenerate
-(`TauCeti.isNondegenerateFixedPt_timeDependentFlowOf_hamiltonianVectorField_unitOscillator`).
-On the plane `V = ℝ`, in the complex coordinate `z = q + i p`, the time-`t` map is multiplication
-by `e^{-it}` (`TauCeti.timeDependentFlowOf_hamiltonianVectorField_unitOscillator_complex`): the
-time-one map, which is its own differential, is the rotation through the angle `1`, with
-eigenvalues `e^{± i}` over `ℂ`, neither of which is `1`.
+({forward}`TauCeti.isNondegenerateFixedPt_timeDependentFlowOf_hamiltonianVectorField_unitOscillator`).
+On the plane $`V = \mathbb{R}`, in the complex coordinate $`z = q + i p`, the time-$`t` map is
+multiplication by $`e^{-it}`
+({forward}`TauCeti.timeDependentFlowOf_hamiltonianVectorField_unitOscillator_complex`): the time-one
+map, which is its own differential, is the rotation through the angle $`1`, with eigenvalues
+$`e^{\pm i}` over $`\mathbb{C}`, neither of which is $`1`.
 
 ## Main results
 
-* `TauCeti.timeDependentFlowOf_hamiltonianVectorField_isotropicOscillator`: the flow is the
+* {forward}`TauCeti.timeDependentFlowOf_hamiltonianVectorField_isotropicOscillator`: the flow is the
   explicit evolution.
-* `TauCeti.mem_periodicSolutions_hamiltonianVectorField_isotropicOscillator_iff`,
-  `TauCeti.periodicSolutions_hamiltonianVectorField_isotropicOscillator`: the periodic solutions.
-* `TauCeti.isFixedPt_timeDependentFlowOf_hamiltonianVectorField_isotropicOscillator_iff`,
-  `TauCeti.isNondegenerateFixedPt_timeDependentFlowOf_hamiltonianVectorField_isotropicOscillator`:
-  fixed points of the time-`T` maps and the nondegeneracy of `0`.
-* `TauCeti.periodicSolutions_hamiltonianVectorField_unitOscillator`,
-  `TauCeti.isNondegenerateFixedPt_timeDependentFlowOf_hamiltonianVectorField_unitOscillator`,
-  `TauCeti.timeDependentFlowOf_hamiltonianVectorField_unitOscillator_complex`: the oscillator
-  `(‖q‖² + ‖p‖²) / 2` has the constant orbit at `0` as its only, nondegenerate, `1`-periodic
-  orbit, and on the plane its flow is multiplication by `e^{-it}`.
+* {forward}`TauCeti.mem_periodicSolutions_hamiltonianVectorField_isotropicOscillator_iff`,
+  {forward}`TauCeti.periodicSolutions_hamiltonianVectorField_isotropicOscillator`: the periodic
+  solutions.
+* {forward}`TauCeti.isFixedPt_timeDependentFlowOf_hamiltonianVectorField_isotropicOscillator_iff`,
+  {forward}`TauCeti.isNondegenerateFixedPt_timeDependentFlowOf_hamiltonianVectorField_isotropicOscillator`:
+  fixed points of the time-$`T` maps and the nondegeneracy of $`0`.
+* {forward}`TauCeti.periodicSolutions_hamiltonianVectorField_unitOscillator`,
+  {forward}`TauCeti.isNondegenerateFixedPt_timeDependentFlowOf_hamiltonianVectorField_unitOscillator`,
+  {forward}`TauCeti.timeDependentFlowOf_hamiltonianVectorField_unitOscillator_complex`: the
+  oscillator $`(\|q\|^2 + \|p\|^2) / 2` has the constant orbit at $`0` as its only, nondegenerate,
+  $`1`-periodic orbit, and on the plane its flow is multiplication by $`e^{-it}`.
 
-For nontrivial `V`,
-`TauCeti.isNondegenerateFixedPt_timeDependentFlowOf_hamiltonianVectorField_isotropicOscillator_iff`
-characterizes the nondegenerate fixed points of the time-`T` maps.
+For nontrivial $`V`,
+{forward}`TauCeti.isNondegenerateFixedPt_timeDependentFlowOf_hamiltonianVectorField_isotropicOscillator_iff`
+characterizes the nondegenerate fixed points of the time-$`T` maps.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1 (nondegenerate 1-periodic orbits).
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 5 (the harmonic oscillator).
 -/
 
@@ -95,7 +101,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 /-! ### The flow of the isotropic oscillator -/
 
 /-- The Hamiltonian vector field of the isotropic oscillator, for the constant standard symplectic
-form on `V × V` and read as a time-dependent field, is jointly smooth in time and position. -/
+form on $`V \times V` and read as a time-dependent field, is jointly smooth in time and position. -/
 theorem contMDiff_hamiltonianVectorField_isotropicOscillator (m ν : ℝ) {n : WithTop ℕ∞} :
     ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, V × V)) 𝓘(ℝ, V × V).tangent n
       (fun p : ℝ × (V × V) ↦ (⟨p.2, (stdSymplecticForm (V := V)).constSmooth.hamiltonianVectorField
@@ -106,8 +112,9 @@ theorem contMDiff_hamiltonianVectorField_isotropicOscillator (m ν : ℝ) {n : W
   set L := isotropicOscillatorVelocity (V := V) m ν
   exact contMDiff_tangentBundle_mk_modelSpace contMDiff_snd (L.contMDiff.comp contMDiff_snd)
 
-/-- A curve that is an orbit of the evolution of the isotropic oscillator, started at time `s`,
-solves the time-dependent equation of its Hamiltonian vector field on the manifold `V × V`. -/
+/-- A curve that is an orbit of the evolution of the isotropic oscillator, started at time
+{lean}`s`, solves the time-dependent equation of its Hamiltonian vector field on the manifold
+$`V \times V`. -/
 private theorem hasMFDerivAt_of_eq_isotropicOscillatorEvolution (hm : m ≠ 0) (hν : ν ≠ 0)
     {γ : ℝ → V × V} {s : ℝ} {x : V × V}
     (hγ : ∀ u, γ u = isotropicOscillatorEvolution m ν (u - s) x) (u : ℝ) :
@@ -120,9 +127,9 @@ private theorem hasMFDerivAt_of_eq_isotropicOscillatorEvolution (hm : m ≠ 0) (
   rw [SymplecticForm.hamiltonianVectorField_constSmooth]
   exact h.hasFDerivAt.hasMFDerivAt
 
-/-- **The flow of the isotropic oscillator.** For `m ν ≠ 0`, the maximal time-dependent flow of the
-Hamiltonian vector field of the isotropic oscillator, from time `s` to time `t`, is its explicit
-evolution for the time `t - s`. -/
+/-- *The flow of the isotropic oscillator.* For $`m \nu \ne 0`, the maximal time-dependent flow of
+the Hamiltonian vector field of the isotropic oscillator, from time {lean}`s` to time {lean}`t`, is
+its explicit evolution for the time $`t - s`. -/
 theorem timeDependentFlowOf_hamiltonianVectorField_isotropicOscillator (hm : m ≠ 0) (hν : ν ≠ 0)
     (s t : ℝ) (x : V × V) :
     timeDependentFlowOf (fun _ ↦ (stdSymplecticForm (V := V)).constSmooth.hamiltonianVectorField
@@ -134,10 +141,10 @@ theorem timeDependentFlowOf_hamiltonianVectorField_isotropicOscillator (hm : m �
 
 /-! ### Periodic solutions -/
 
-/-- **The periodic solutions of the isotropic oscillator.** For `m ν ≠ 0`, a curve `γ` is a
-`T`-periodic solution of the Hamiltonian vector field of the isotropic oscillator exactly when it
-is the orbit of its starting point `γ 0` under the evolution, and either `γ 0` is the equilibrium
-`0` or `T` is a multiple of the period `2π / ν`. -/
+/-- *The periodic solutions of the isotropic oscillator.* For $`m \nu \ne 0`, a curve {lean}`γ` is a
+{lean}`T`-periodic solution of the Hamiltonian vector field of the isotropic oscillator exactly when
+it is the orbit of its starting point {lean}`γ 0` under the evolution, and either {lean}`γ 0` is the
+equilibrium $`0` or {lean}`T` is a multiple of the period $`2\pi / \nu`. -/
 theorem mem_periodicSolutions_hamiltonianVectorField_isotropicOscillator_iff (hm : m ≠ 0)
     (hν : ν ≠ 0) {T : ℝ} {γ : ℝ → V × V} :
     γ ∈ periodicSolutions (fun _ ↦ (stdSymplecticForm (V := V)).constSmooth.hamiltonianVectorField
@@ -166,10 +173,10 @@ theorem mem_periodicSolutions_hamiltonianVectorField_isotropicOscillator_iff (hm
       · rw [← hn]
         exact (periodic_isotropicOscillatorEvolution (m := m) hν (γ 0)).zsmul n t
 
-/-- **Away from the period lattice, the only periodic orbit of the isotropic oscillator is the
-equilibrium.** For `m ν ≠ 0` and `T` not a multiple of the period `2π / ν`, the only `T`-periodic
-solution of the Hamiltonian vector field of the isotropic oscillator is the constant curve at
-`0`. -/
+/-- *Away from the period lattice, the only periodic orbit of the isotropic oscillator is the
+equilibrium.* For $`m \nu \ne 0` and {lean}`T` not a multiple of the period $`2\pi / \nu`, the only
+{lean}`T`-periodic solution of the Hamiltonian vector field of the isotropic oscillator is the
+constant curve at $`0`. -/
 theorem periodicSolutions_hamiltonianVectorField_isotropicOscillator (hm : m ≠ 0) (hν : ν ≠ 0)
     {T : ℝ} (hT : T ∉ AddSubgroup.zmultiples (2 * π / ν)) :
     periodicSolutions (fun _ ↦ (stdSymplecticForm (V := V)).constSmooth.hamiltonianVectorField
@@ -183,10 +190,10 @@ theorem periodicSolutions_hamiltonianVectorField_isotropicOscillator (hm : m ≠
   · subst hγ
     simp
 
-/-! ### Fixed points of the time-`T` maps -/
+/-! ### Fixed points of the time-$`T` maps -/
 
-/-- For `m ν ≠ 0`, the time-`T` map of the isotropic oscillator fixes `x` exactly when `x` is the
-equilibrium `0` or `T` is a multiple of the period `2π / ν`. -/
+/-- For $`m \nu \ne 0`, the time-$`T` map of the isotropic oscillator fixes {lean}`x` exactly when
+{lean}`x` is the equilibrium $`0` or $`T` is a multiple of the period $`2\pi / \nu`. -/
 theorem isFixedPt_timeDependentFlowOf_hamiltonianVectorField_isotropicOscillator_iff
     (hm : m ≠ 0) (hν : ν ≠ 0) (s t : ℝ) {x : V × V} :
     IsFixedPt (timeDependentFlowOf (fun _ ↦
@@ -198,10 +205,10 @@ theorem isFixedPt_timeDependentFlowOf_hamiltonianVectorField_isotropicOscillator
   · simp [hx]
   · rw [isotropicOscillatorEvolution_eq_self_iff hm hν hx, or_iff_right hx]
 
-/-- **The equilibrium of the isotropic oscillator is a nondegenerate fixed point.** For `m ν ≠ 0`
-and `t - s` not a multiple of the period `2π / ν`, the origin is a nondegenerate fixed point of the
-flow of the isotropic oscillator from time `s` to time `t`: this flow is a linear map without the
-eigenvalue `1`. -/
+/-- *The equilibrium of the isotropic oscillator is a nondegenerate fixed point.* For $`m \nu \ne 0`
+and $`t - s` not a multiple of the period $`2\pi / \nu`, the origin is a nondegenerate fixed point
+of the flow of the isotropic oscillator from time {lean}`s` to time {lean}`t`: this flow is a linear
+map without the eigenvalue $`1`. -/
 theorem isNondegenerateFixedPt_timeDependentFlowOf_hamiltonianVectorField_isotropicOscillator
     (hm : m ≠ 0) (hν : ν ≠ 0) {s t : ℝ} (h : t - s ∉ AddSubgroup.zmultiples (2 * π / ν)) :
     IsNondegenerateFixedPt 𝓘(ℝ, V × V) (timeDependentFlowOf (fun _ ↦
@@ -219,11 +226,11 @@ theorem isNondegenerateFixedPt_timeDependentFlowOf_hamiltonianVectorField_isotro
   rw [sub_apply, ContinuousLinearMap.id_apply, sub_eq_zero] at hv
   exact hv.symm
 
-/-- **Nondegenerate fixed points of the isotropic oscillator.** For `m ν ≠ 0` and nontrivial `V`,
-a point `x` is a nondegenerate fixed point of the flow of the isotropic oscillator from time `s` to
-time `t` exactly when `x` is the equilibrium `0` and `t - s` is not a multiple of the period
-`2π / ν`. At a multiple of the period the flow is the identity, whose fixed points are all
-degenerate. -/
+/-- *Nondegenerate fixed points of the isotropic oscillator.* For $`m \nu \ne 0` and nontrivial
+{lean}`V`, a point {lean}`x` is a nondegenerate fixed point of the flow of the isotropic oscillator
+from time {lean}`s` to time {lean}`t` exactly when {lean}`x` is the equilibrium $`0` and $`t - s` is
+not a multiple of the period $`2\pi / \nu`. At a multiple of the period the flow is the identity,
+whose fixed points are all degenerate. -/
 theorem isNondegenerateFixedPt_timeDependentFlowOf_hamiltonianVectorField_isotropicOscillator_iff
     [Nontrivial V] (hm : m ≠ 0) (hν : ν ≠ 0) {s t : ℝ} {x : V × V} :
     IsNondegenerateFixedPt 𝓘(ℝ, V × V) (timeDependentFlowOf (fun _ ↦
@@ -248,10 +255,10 @@ theorem isNondegenerateFixedPt_timeDependentFlowOf_hamiltonianVectorField_isotro
     exact ((isotropicOscillatorEvolution_eq_self_iff hm hν hv (t - s)).2 h).symm
   exact ⟨hfix.resolve_right h, h⟩
 
-/-! ### The oscillator `(‖q‖² + ‖p‖²) / 2` -/
+/-! ### The oscillator $`(\|q\|^2 + \|p\|^2) / 2` -/
 
 omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] in
-/-- The isotropic oscillator of unit mass and unit frequency is `(‖q‖² + ‖p‖²) / 2`. -/
+/-- The isotropic oscillator of unit mass and unit frequency is $`(\|q\|^2 + \|p\|^2) / 2`. -/
 theorem centralForceHamiltonian_one_one :
     (centralForceHamiltonian 1 fun r ↦ 1 * 1 ^ 2 * r ^ 2 / 2 : V × V → ℝ) =
       fun x ↦ (‖x.1‖ ^ 2 + ‖x.2‖ ^ 2) / 2 := by
@@ -259,9 +266,11 @@ theorem centralForceHamiltonian_one_one :
   simp only [centralForceHamiltonian_apply]
   ring
 
-/-- **The only `1`-periodic orbit of `(‖q‖² + ‖p‖²) / 2` is the equilibrium.** The Hamiltonian flow
-of `(‖q‖² + ‖p‖²) / 2` on `V × V`, the isotropic oscillator of unit mass and unit frequency, is the
-rotation of period `2π`, so its only `1`-periodic solution is the constant curve at `0`. -/
+/-- *The only $`1`-periodic orbit of $`(\|q\|^2 + \|p\|^2) / 2` is the equilibrium.* The Hamiltonian
+flow of $`(\|q\|^2 + \|p\|^2) / 2` on $`V \times V`, the isotropic oscillator of unit mass and unit
+frequency, is the rotation of period $`2\pi`, so its only $`1`-periodic solution is the constant
+curve at $`0`.
+-/
 theorem periodicSolutions_hamiltonianVectorField_unitOscillator :
     periodicSolutions (fun _ ↦ (stdSymplecticForm (V := V)).constSmooth.hamiltonianVectorField
         fun x ↦ (‖x.1‖ ^ 2 + ‖x.2‖ ^ 2) / 2) 1 = {fun _ ↦ 0} := by
@@ -272,9 +281,9 @@ theorem periodicSolutions_hamiltonianVectorField_unitOscillator :
   refine (cos_eq_one_iff_of_lt_of_lt (by linarith [pi_pos]) (by linarith [two_le_pi])).1 ?_
   exact (cos_eq_one_iff 1).2 ⟨n, by simpa using hn⟩
 
-/-- **The equilibrium of `(‖q‖² + ‖p‖²) / 2` is a nondegenerate `1`-periodic orbit.** The origin is
-a nondegenerate fixed point of the time-one map of the Hamiltonian flow of `(‖q‖² + ‖p‖²) / 2` on
-`V × V`, the rotation through the angle `1`. -/
+/-- *The equilibrium of $`(\|q\|^2 + \|p\|^2) / 2` is a nondegenerate $`1`-periodic orbit.* The
+origin is a nondegenerate fixed point of the time-one map of the Hamiltonian flow of
+$`(\|q\|^2 + \|p\|^2) / 2` on $`V \times V`, the rotation through the angle $`1`. -/
 theorem isNondegenerateFixedPt_timeDependentFlowOf_hamiltonianVectorField_unitOscillator :
     IsNondegenerateFixedPt 𝓘(ℝ, V × V) (timeDependentFlowOf (fun _ ↦
         (stdSymplecticForm (V := V)).constSmooth.hamiltonianVectorField
@@ -286,10 +295,10 @@ theorem isNondegenerateFixedPt_timeDependentFlowOf_hamiltonianVectorField_unitOs
   refine (cos_eq_one_iff_of_lt_of_lt (by linarith [pi_pos]) (by linarith [two_le_pi])).1 ?_
   exact (cos_eq_one_iff 1).2 ⟨n, by simpa using hn⟩
 
-/-- **The flow of `(q² + p²) / 2` on the plane is multiplication by `e^{-it}`.** In the complex
-coordinate `z = q + i p` of the plane `ℝ × ℝ`, the time-`t` map of the Hamiltonian flow of
-`(q² + p²) / 2`, the isotropic oscillator of unit mass and unit frequency, is the rotation
-`z ↦ e^{-it} z`. -/
+/-- *The flow of $`(q^2 + p^2) / 2` on the plane is multiplication by $`e^{-it}`.* In the complex
+coordinate $`z = q + i p` of the plane $`\mathbb{R} \times \mathbb{R}`, the time-{lean}`t` map of
+the Hamiltonian flow of $`(q^2 + p^2) / 2`, the isotropic oscillator of unit mass and unit
+frequency, is the rotation $`z \mapsto e^{-it} z`. -/
 theorem timeDependentFlowOf_hamiltonianVectorField_unitOscillator_complex (t : ℝ) (z : ℂ) :
     Complex.equivRealProd.symm (timeDependentFlowOf (fun _ ↦
         (stdSymplecticForm (V := ℝ)).constSmooth.hamiltonianVectorField

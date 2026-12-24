@@ -10,62 +10,71 @@ import TauCeti.Analysis.SpecificLimits.Monotone
 import TauCeti.Geometry.Symplectic.AlmostComplex.Topology
 import TauCeti.Geometry.Symplectic.Floer.Breaking.Basic
 import TauCeti.Topology.ContinuousMap.Ascoli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Necks in breaking sequences of Floer trajectories
 
-Let `(V, ω)` be a symplectic vector space, `H : ℝ → V → ℝ` a `C¹` Hamiltonian, `1`-periodic in
-time, and `K ⊆ V` a compact set. Let `u_k` be Floer trajectories, solutions of
-`∂_s u + J_k (∂_t u - X_{H_t}(u)) = 0` with `1`-periodic loops in `K`, uniformly tame almost
-complex structures and a common Lipschitz constant. When such a sequence breaks, its energy splits
-into levels which drift apart in `s`
-(`TauCeti.Geometry.Symplectic.Floer.Trajectory.Level`). This file shows that loops of the
-trajectories which drift apart in `s` are separated by necks along which the trajectories converge
-to stationary cylinders over `1`-periodic orbits, and that these orbits are located by the action;
-this is the step that separates levels. Assembling the levels themselves is not done here.
+Let $`(V, \omega)` be a symplectic vector space, $`H : \mathbb{R} \to V \to \mathbb{R}` a $`C^1`
+Hamiltonian, $`1`-periodic in time, and $`K \subseteq V` a compact set. Let $`u_k` be Floer
+trajectories, solutions of $`\partial_s u + J_k (\partial_t u - X_{H_t}(u)) = 0` with $`1`-periodic
+loops in $`K`, uniformly tame almost complex structures and a common Lipschitz constant. When such a
+sequence breaks, its energy splits into levels which drift apart in $`s`
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Level`). This file shows that loops
+of the trajectories which drift apart in $`s` are separated by necks along which the trajectories
+converge to stationary cylinders over $`1`-periodic orbits, and that these orbits are located by the
+action; this is the step that separates levels. Assembling the levels themselves is not done here.
 
-* **Necks are stationary cylinders.** If the translates `(s, t) ↦ u_k(s + σ_k, t)` converge
-  locally uniformly to `g` along windows `[a + σ_k, b + σ_k] × [0, 1]` whose energy tends to zero,
-  then `g(s, t) = x(t)` for a `1`-periodic orbit `x` of the Hamiltonian vector field with values in
-  `K` (`SymplecticForm.exists_periodic_hasDerivAt_of_tendsto_setLIntegral_comp_add`), and the
-  actions of the loops `u_k(σ_k, ·)` are asymptotic to the action of `x`
-  (`SymplecticForm.tendsto_hamiltonianAction_sub_hamiltonianAction_of_tendstoLocallyUniformly`);
-  both are in `TauCeti.Geometry.Symplectic.Floer.Breaking.Basic`.
-* **Far apart loops are joined by a neck.** If `σ'_k - σ_k → ∞`, then along a subsequence there
-  are shifts `τ_k` with `τ_k - σ_k → ∞` and `σ'_k - τ_k → ∞` such that the translates by `τ_k`
-  converge to the stationary cylinder over an orbit `x` in `K`, and the actions of the loops
-  `u_k(τ_k, ·)` are asymptotic to the action of `x`
-  (`SymplecticForm.exists_subseq_tendstoLocallyUniformly_comp_add_of_tendsto_sub_atTop`). Along
-  each trajectory the action increases, by at most a constant independent of `k` since the loops
-  have bounded speed and lie in `K`; so `[σ_k, σ'_k]` contains long windows across which the
-  action increases by an amount tending to zero
-  (`TauCeti.exists_tendsto_sub_nhds_zero_of_monotone_of_tendsto_sub_atTop`). The energy of a
+* *Necks are stationary cylinders.* If the translates $`(s, t) \mapsto u_k(s + \sigma_k, t)`
+  converge locally uniformly to $`g` along windows $`[a + \sigma_k, b + \sigma_k] \times [0, 1]`
+  whose energy tends to zero, then $`g(s, t) = x(t)` for a $`1`-periodic orbit $`x` of the
+  Hamiltonian vector field with values in $`K`
+  ({name (full := TauCeti.SymplecticForm.exists_periodic_hasDerivAt_of_tendsto_setLIntegral_comp_add)}`SymplecticForm.exists_periodic_hasDerivAt_of_tendsto_setLIntegral_comp_add`),
+  and the actions of the loops $`u_k(\sigma_k, \cdot)` are asymptotic to the action of $`x`
+  ({name (full := TauCeti.SymplecticForm.tendsto_hamiltonianAction_sub_hamiltonianAction_of_tendstoLocallyUniformly)}`SymplecticForm.tendsto_hamiltonianAction_sub_hamiltonianAction_of_tendstoLocallyUniformly`);
+  both are in {module}`TauCeti.Geometry.Symplectic.Floer.Breaking.Basic`.
+* *Far apart loops are joined by a neck.* If $`\sigma'_k - \sigma_k \to \infty`, then along a
+  subsequence there are shifts $`\tau_k` with $`\tau_k - \sigma_k \to \infty` and
+  $`\sigma'_k - \tau_k \to \infty` such that the translates by $`\tau_k` converge to the stationary
+  cylinder over an orbit $`x` in $`K`, and the actions of the loops $`u_k(\tau_k, \cdot)` are
+  asymptotic to the action of $`x`
+  ({forward (full := TauCeti.SymplecticForm.exists_subseq_tendstoLocallyUniformly_comp_add_of_tendsto_sub_atTop)}`SymplecticForm.exists_subseq_tendstoLocallyUniformly_comp_add_of_tendsto_sub_atTop`).
+  Along each trajectory the action increases, by at most a constant independent of $`k` since the
+  loops have bounded speed and lie in $`K`; so $`[\sigma_k, \sigma'_k]` contains long windows across
+  which the action increases by an amount tending to zero
+  ({name}`TauCeti.exists_tendsto_sub_nhds_zero_of_monotone_of_tendsto_sub_atTop`). The energy of a
   window is the increase of the action across it
-  (`SymplecticForm.setLIntegral_floerEnergyDensity_eq_ofReal_hamiltonianAction_sub`), so these are
-  windows of vanishing energy
-  (`SymplecticForm.tendsto_setLIntegral_floerEnergyDensity_of_tendsto_hamiltonianAction_sub`).
-* **The neck orbit lies between the two loops in action.** If moreover the actions of the loops
-  `u_k(σ_k, ·)` and `u_k(σ'_k, ·)` tend to `b` and `b'`, the orbit has action in `[b, b']`
-  (`SymplecticForm.exists_subseq_tendstoLocallyUniformly_comp_add_hamiltonianAction_mem_Icc`, and
-  `SymplecticForm.exists_hamiltonianAction_mem_Icc_of_tendsto_sub_atTop` for the orbit alone).
-* **Loops normalized at actions with no orbit between them stay together.** Consequently, if no
-  `1`-periodic orbit in `K` has its action in `[b, b']`, the shifts `σ'_k - σ_k` are bounded
-  above (`SymplecticForm.isBoundedUnder_le_sub_of_forall_hamiltonianAction_notMem_Icc`). When
-  `b ≤ b'`, the theorem with `σ` and `σ'` exchanged, whose hypothesis concerns
-  `[b', b] ⊆ [b, b']`, bounds them below, so the loops of actions near `b` and `b'` stay a bounded
-  distance apart.
+  ({name (full := TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_eq_ofReal_hamiltonianAction_sub)}`SymplecticForm.setLIntegral_floerEnergyDensity_eq_ofReal_hamiltonianAction_sub`),
+  so these are windows of vanishing energy
+  ({forward (full := TauCeti.SymplecticForm.tendsto_setLIntegral_floerEnergyDensity_of_tendsto_hamiltonianAction_sub)}`SymplecticForm.tendsto_setLIntegral_floerEnergyDensity_of_tendsto_hamiltonianAction_sub`).
+* *The neck orbit lies between the two loops in action.* If moreover the actions of the loops
+  $`u_k(\sigma_k, \cdot)` and $`u_k(\sigma'_k, \cdot)` tend to $`b` and $`b'`, the orbit has action
+  in $`[b, b']`
+  ({forward (full := TauCeti.SymplecticForm.exists_subseq_tendstoLocallyUniformly_comp_add_hamiltonianAction_mem_Icc)}`SymplecticForm.exists_subseq_tendstoLocallyUniformly_comp_add_hamiltonianAction_mem_Icc`,
+  and
+  {forward (full := TauCeti.SymplecticForm.exists_hamiltonianAction_mem_Icc_of_tendsto_sub_atTop)}`SymplecticForm.exists_hamiltonianAction_mem_Icc_of_tendsto_sub_atTop`
+  for the orbit alone).
+* *Loops normalized at actions with no orbit between them stay together.* Consequently, if no
+  $`1`-periodic orbit in $`K` has its action in $`[b, b']`, the shifts $`\sigma'_k - \sigma_k` are
+  bounded above
+  ({forward (full := TauCeti.SymplecticForm.isBoundedUnder_le_sub_of_forall_hamiltonianAction_notMem_Icc)}`SymplecticForm.isBoundedUnder_le_sub_of_forall_hamiltonianAction_notMem_Icc`).
+  When $`b \le b'`, the theorem with $`\sigma` and $`\sigma'` exchanged, whose hypothesis concerns
+  $`[b', b] \subseteq [b, b']`, bounds them below, so the loops of actions near $`b` and $`b'` stay
+  a bounded distance apart.
 
-As in `TauCeti.Geometry.Symplectic.Floer.Trajectory.Level`, the uniform bound on the derivatives,
-which excludes bubbling, is a hypothesis. The almost complex structures `J_k` may vary with
-`k`, and no convergence of the derivatives of the trajectories is used.
+As in {module -checked}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Level`, the uniform bound on
+the derivatives, which excludes bubbling, is a hypothesis. The almost complex structures $`J_k` may
+vary with $`k`, and no convergence of the derivatives of the trajectories is used.
 
 ## References
 
-* A. Floer, *Morse theory for Lagrangian intersections*, J. Differential Geom. **28** (1988),
+* A. Floer, _Morse theory for Lagrangian intersections_, J. Differential Geom. *28* (1988),
   513–547, on the convergence of sequences of trajectories to broken trajectories.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking.
-* M. Audin and M. Damian, *Morse theory and Floer homology*, Springer Universitext (2014),
+* M. Audin and M. Damian, _Morse theory and Floer homology_, Springer Universitext (2014),
   Chapter 9, on the compactness of spaces of Floer trajectories.
 -/
 
@@ -80,12 +89,13 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {ω : SymplecticForm V} {H : ℝ → V → ℝ} {K : Set V} {J : ℕ → ℝ × ℝ → AlmostComplexStructure V}
   {c M : ℝ} {L : ℝ≥0}
 
-/-- **Windows of vanishing energy.** Let `u k` be `C²` solutions of the Floer equation
-`∂_s u + J_k (∂_t u - X_{H_t}(u)) = 0` on `ℝ × [0, 1]`, with `1`-periodic loops and almost
-complex structures tamed by `ω`. If `ℓ k → ∞` and the action
-increases by an amount tending to zero from the loop at `τ k - ℓ k` to the loop at `τ k + ℓ k`, then
-for every window `[a, b]` the energy of `u k` over `[a + τ k, b + τ k] × [0, 1]` tends to zero: for
-large `k` the window lies in `[τ k - ℓ k, τ k + ℓ k]`, over which the energy is the increase of the
+/-- *Windows of vanishing energy.* Let $`u k` be $`C^2` solutions of the Floer equation
+$`\partial_s u + J_k (\partial_t u - X_{H_t}(u)) = 0` on $`\mathbb{R} \times [0, 1]`, with
+$`1`-periodic loops and almost complex structures tamed by {lean}`ω`. If $`\mathcal{l} k \to \infty`
+and the action increases by an amount tending to zero from the loop at $`\tau k - \mathcal{l} k` to
+the loop at $`\tau k + \mathcal{l} k`, then for every window $`[a, b]` the energy of $`u k` over
+$`[a + \tau k, b + \tau k] \times [0, 1]` tends to zero: for large $`k` the window lies in
+$`[\tau k - \mathcal{l} k, \tau k + \mathcal{l} k]`, over which the energy is the increase of the
 action. -/
 theorem tendsto_setLIntegral_floerEnergyDensity_of_tendsto_hamiltonianAction_sub
     (hH : ContDiff ℝ 1 (uncurry H)) {u : ℕ → ℝ × ℝ → V} (hu : ∀ k, ContDiff ℝ 2 (u k))
@@ -114,16 +124,18 @@ theorem tendsto_setLIntegral_floerEnergyDensity_of_tendsto_hamiltonianAction_sub
     (by linarith [(abs_nonneg a).trans (le_max_left |a| |b|)]) (subset_univ _)
     (fun s _ ↦ by simpa using hper k s 0) fun z hz ↦ hfloer k z ⟨mem_univ _, hz.2⟩
 
-/-- **Far apart loops of Floer trajectories are joined by a neck over an orbit.** Let `H` be a `C¹`
-Hamiltonian, `1`-periodic in time, and `K` a compact set. Let `u k` be `C²` solutions of the Floer
-equation `∂_s u + J_k (∂_t u - X_{H_t}(u)) = 0` on `ℝ × [0, 1]`, with `1`-periodic loops in `K`,
-uniformly tame almost complex structures, `c ‖v‖² ≤ ω(v, J_k z v)` and `‖J_k z v‖ ≤ M ‖v‖` with
-`c > 0`, and a common Lipschitz constant `L`. If `σ' k - σ k → ∞`, there are a subsequence
-`u (φ n)`, shifts `τ n` with `τ n - σ (φ n) → ∞` and `σ' (φ n) - τ n → ∞`, and a `1`-periodic
-orbit `x` of the Hamiltonian vector field with values in `K`, such that the translates
-`(s, t) ↦ u (φ n) (s + τ n, t)` converge locally uniformly to the stationary cylinder
-`(s, t) ↦ x(t)` and the actions of the loops `u (φ n) (τ n, ·)` are asymptotic to the action of
-`x`. -/
+/-- *Far apart loops of Floer trajectories are joined by a neck over an orbit.* Let {lean}`H` be a
+$`C^1` Hamiltonian, $`1`-periodic in time, and {lean}`K` a compact set. Let $`u k` be $`C^2`
+solutions of the Floer equation $`\partial_s u + J_k (\partial_t u - X_{H_t}(u)) = 0` on
+$`\mathbb{R} \times [0, 1]`, with $`1`-periodic loops in {lean}`K`, uniformly tame almost complex
+structures, $`c \|v\|^2 \le \omega(v, J_k z v)` and $`\|J_k z v\| \le M \|v\|` with $`c > 0`, and a
+common Lipschitz constant {lean}`L`. If $`\sigma' k - \sigma k \to \infty`, there are a subsequence
+$`u (\varphi n)`, shifts $`\tau n` with $`\tau n - \sigma (\varphi n) \to \infty` and
+$`\sigma' (\varphi n) - \tau n \to \infty`, and a $`1`-periodic orbit $`x` of the Hamiltonian vector
+field with values in {lean}`K`, such that the translates
+$`(s, t) \mapsto u (\varphi n) (s + \tau n, t)` converge locally uniformly to the stationary
+cylinder $`(s, t) \mapsto x(t)` and the actions of the loops $`u (\varphi n) (\tau n, \cdot)` are
+asymptotic to the action of $`x`. -/
 theorem exists_subseq_tendstoLocallyUniformly_comp_add_of_tendsto_sub_atTop
     (hH : ContDiff ℝ 1 (uncurry H)) (hHper : Periodic H 1) (hK : IsCompact K)
     {u : ℕ → ℝ × ℝ → V} (hu : ∀ k, ContDiff ℝ 2 (u k))
@@ -188,13 +200,15 @@ theorem exists_subseq_tendstoLocallyUniformly_comp_add_of_tendsto_sub_atTop
     (fun n s t ↦ by simpa [add_comm] using hper (φ n) (s + τ (φ n)) t) (fun n ↦ hwL (φ n))
     hxper hxd hg
 
-/-- **The orbit of a neck lies between the two loops in action.** Under the hypotheses of
-`TauCeti.SymplecticForm.exists_subseq_tendstoLocallyUniformly_comp_add_of_tendsto_sub_atTop`, if
-`σ' k - σ k → ∞` and the actions of the loops `u k (σ k, ·)` and `u k (σ' k, ·)` tend to `b` and
-`b'`, then along a subsequence `u (φ n)` there are shifts `τ n` with `τ n - σ (φ n) → ∞` and
-`σ' (φ n) - τ n → ∞` such that the translates `(s, t) ↦ u (φ n) (s + τ n, t)` converge locally
-uniformly to the stationary cylinder `(s, t) ↦ x(t)` over a `1`-periodic orbit `x` of the
-Hamiltonian vector field with values in `K` whose action lies in `[b, b']`. -/
+/-- *The orbit of a neck lies between the two loops in action.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_subseq_tendstoLocallyUniformly_comp_add_of_tendsto_sub_atTop`,
+if $`\sigma' k - \sigma k \to \infty` and the actions of the loops $`u k (\sigma k, \cdot)` and
+$`u k (\sigma' k, \cdot)` tend to {lean}`b` and {lean}`b'`, then along a subsequence
+$`u (\varphi n)` there are shifts $`\tau n` with $`\tau n - \sigma (\varphi n) \to \infty` and
+$`\sigma' (\varphi n) - \tau n \to \infty` such that the translates
+$`(s, t) \mapsto u (\varphi n) (s + \tau n, t)` converge locally uniformly to the stationary
+cylinder $`(s, t) \mapsto x(t)` over a $`1`-periodic orbit $`x` of the Hamiltonian vector field with
+values in {lean}`K` whose action lies in $`[b, b']`. -/
 theorem exists_subseq_tendstoLocallyUniformly_comp_add_hamiltonianAction_mem_Icc
     (hH : ContDiff ℝ 1 (uncurry H)) (hHper : Periodic H 1) (hK : IsCompact K)
     {u : ℕ → ℝ × ℝ → V} (hu : ∀ k, ContDiff ℝ 2 (u k))
@@ -231,11 +245,11 @@ theorem exists_subseq_tendstoLocallyUniformly_comp_add_hamiltonianAction_mem_Icc
   · filter_upwards [hσ'τ.eventually_ge_atTop 0] with n hn
     exact hmono (φ n) (by linarith)
 
-/-- **An orbit lies between two far apart loops in action.** Under the hypotheses of
-`TauCeti.SymplecticForm.exists_subseq_tendstoLocallyUniformly_comp_add_of_tendsto_sub_atTop`, if
-`σ' k - σ k → ∞` and the actions of the loops `u k (σ k, ·)` and `u k (σ' k, ·)` tend to `b` and
-`b'`, then some `1`-periodic orbit of the Hamiltonian vector field with values in `K` has its action
-in `[b, b']`. -/
+/-- *An orbit lies between two far apart loops in action.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_subseq_tendstoLocallyUniformly_comp_add_of_tendsto_sub_atTop`,
+if $`\sigma' k - \sigma k \to \infty` and the actions of the loops $`u k (\sigma k, \cdot)` and
+$`u k (\sigma' k, \cdot)` tend to {lean}`b` and {lean}`b'`, then some $`1`-periodic orbit of the
+Hamiltonian vector field with values in {lean}`K` has its action in $`[b, b']`. -/
 theorem exists_hamiltonianAction_mem_Icc_of_tendsto_sub_atTop
     (hH : ContDiff ℝ 1 (uncurry H)) (hHper : Periodic H 1) (hK : IsCompact K)
     {u : ℕ → ℝ × ℝ → V} (hu : ∀ k, ContDiff ℝ 2 (u k))
@@ -256,13 +270,14 @@ theorem exists_hamiltonianAction_mem_Icc_of_tendsto_sub_atTop
       huK hc hJc hJM hfloer hL hσ hb hb'
   exact ⟨x, hxper, hxd, hxK, hx⟩
 
-/-- **Loops normalized at actions with no orbit between them are boundedly far apart in one
-direction.** Under the hypotheses of
-`TauCeti.SymplecticForm.exists_hamiltonianAction_mem_Icc_of_tendsto_sub_atTop` without
-`σ' k - σ k → ∞`, let the actions of the loops `u k (σ k, ·)` and `u k (σ' k, ·)` tend to `b` and
-`b'`. If no `1`-periodic orbit of the Hamiltonian vector field with values in `K` has its action
-in `[b, b']`, then the shifts `σ' k - σ k` are bounded above. When `b ≤ b'`, applying this theorem
-with `σ` and `σ'` exchanged also bounds them below. -/
+/-- *Loops normalized at actions with no orbit between them are boundedly far apart in one
+direction.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_hamiltonianAction_mem_Icc_of_tendsto_sub_atTop` without
+$`\sigma' k - \sigma k \to \infty`, let the actions of the loops $`u k (\sigma k, \cdot)` and
+$`u k (\sigma' k, \cdot)` tend to {lean}`b` and {lean}`b'`. If no $`1`-periodic orbit of the
+Hamiltonian vector field with values in {lean}`K` has its action in $`[b, b']`, then the shifts
+$`\sigma' k - \sigma k` are bounded above. When $`b \le b'`, applying this theorem with {lean}`σ`
+and {lean}`σ'` exchanged also bounds them below. -/
 theorem isBoundedUnder_le_sub_of_forall_hamiltonianAction_notMem_Icc
     (hH : ContDiff ℝ 1 (uncurry H)) (hHper : Periodic H 1) (hK : IsCompact K)
     {u : ℕ → ℝ × ℝ → V} (hu : ∀ k, ContDiff ℝ 2 (u k))

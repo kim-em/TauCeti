@@ -8,51 +8,55 @@ module
 public import TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Nondegenerate
 public import TauCeti.Geometry.Symplectic.Hamiltonian.SingularPoint.Williamson
 import TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.SingularPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Williamson types of the circular orbits of a planar central force
 
-Let `F = (H, L)` be the energy–momentum map of a planar central force
-(`TauCeti.centralForceEnergyMomentumMap`), with mass `m > 0`, `H = ‖p‖² / (2m) + U(‖q‖)` and `L` the
-angular momentum. A point `x = (q, p)` of a circular orbit, `⟪q, p⟫ = 0` with `r = ‖q‖` a critical
-point of the effective potential `U_L(r) = L² / (2 m r²) + U(r)`, is a point of rank one of `F`,
-and it is a nondegenerate point exactly when `U_L''(r) ≠ 0`
-(`TauCeti.isNondegeneratePoint_centralForceEnergyMomentumMap_iff`).
+Let $`F = (H, L)` be the energy–momentum map of a planar central force
+({name}`TauCeti.centralForceEnergyMomentumMap`), with mass $`m > 0`, $`H = \|p\|^2 / (2m) + U(\|q\|)` and
+$`L` the angular momentum. A point $`x = (q, p)` of a circular orbit, $`\langle q, p \rangle = 0` with $`r = \|q\|`
+a critical point of the effective potential $`U_L(r) = L^2 / (2 m r^2) + U(r)`, is a point of rank
+one of $`F`, and it is a nondegenerate point exactly when $`U_L''(r) \ne 0`
+({name}`TauCeti.isNondegeneratePoint_centralForceEnergyMomentumMap_iff`).
 
-This file computes its Williamson type. The critical functions at `x` are the multiples of
-`H - Ω L`, `Ω = L / (m r²)`
-(`TauCeti.comp_centralForceEnergyMomentumMap_eq_smul_of_comp_fderiv_eq_zero`), so the transversal
-Hessians span the line of the transversal Hessian of `H - Ω L`, whose normal form gives the type.
+This file computes its Williamson type. The critical functions at $`x` are the multiples of
+$`H - \Omega L`, $`\Omega = L / (m r^2)`
+({name}`TauCeti.comp_centralForceEnergyMomentumMap_eq_smul_of_comp_fderiv_eq_zero`), so the
+transversal Hessians span the line of the transversal Hessian of $`H - \Omega L`, whose normal form
+gives the type.
 
-* At a nondegenerate minimum of the effective potential, `U_L''(r) > 0`, the transversal Hessian
-  of `H - Ω L` is a positive multiple of the elliptic block `(x² + y²) / 2` of a Darboux basis
-  (`exists_isDarbouxBasis_hessianQuadraticForm_centralForceHamiltonian_sub_eq_smul_elliptic`),
-  and the type is one elliptic block, `(k_e, k_h, k_f) = (1, 0, 0)`
-  (`TauCeti.hasWilliamsonTypeAt_centralForceEnergyMomentumMap_one_zero_zero`).
-* At a nondegenerate maximum, `U_L''(r) < 0`, it is a positive multiple of the hyperbolic block
-  `x y` of a Darboux basis
-  (`exists_isDarbouxBasis_hessianQuadraticForm_centralForceHamiltonian_sub_eq_smul_hyperbolic`),
-  and the type is one hyperbolic block, `(0, 1, 0)`
-  (`TauCeti.hasWilliamsonTypeAt_centralForceEnergyMomentumMap_zero_one_zero`).
+* At a nondegenerate minimum of the effective potential, $`U_L''(r) > 0`, the transversal Hessian of
+  $`H - \Omega L` is a positive multiple of the elliptic block $`(x^2 + y^2) / 2` of a Darboux basis
+  ({name (full := TauCeti.exists_isDarbouxBasis_hessianQuadraticForm_centralForceHamiltonian_sub_eq_smul_elliptic)}`exists_isDarbouxBasis_hessianQuadraticForm_centralForceHamiltonian_sub_eq_smul_elliptic`),
+  and the type is one elliptic block, $`(k_e, k_h, k_f) = (1, 0, 0)`
+  ({forward}`TauCeti.hasWilliamsonTypeAt_centralForceEnergyMomentumMap_one_zero_zero`).
+* At a nondegenerate maximum, $`U_L''(r) < 0`, it is a positive multiple of the hyperbolic block
+  $`x y` of a Darboux basis
+  ({name (full := TauCeti.exists_isDarbouxBasis_hessianQuadraticForm_centralForceHamiltonian_sub_eq_smul_hyperbolic)}`exists_isDarbouxBasis_hessianQuadraticForm_centralForceHamiltonian_sub_eq_smul_hyperbolic`),
+  and the type is one hyperbolic block, $`(0, 1, 0)`
+  ({forward}`TauCeti.hasWilliamsonTypeAt_centralForceEnergyMomentumMap_zero_one_zero`).
 
-Both match the dimension count `k_e + k_h + 2 k_f = n - r = 2 - 1`. Since the type is unique and
-only nondegenerate points have one, the type of a circular orbit is `(1, 0, 0)` exactly at a
-nondegenerate minimum and `(0, 1, 0)` exactly at a nondegenerate maximum of the effective
-potential (`TauCeti.hasWilliamsonTypeAt_centralForceEnergyMomentumMap_one_zero_zero_iff`,
-`TauCeti.hasWilliamsonTypeAt_centralForceEnergyMomentumMap_zero_one_zero_iff`). This refines the
-spectral description of the linearized radial motion in
-`TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Stability`: elliptic at minima and
-hyperbolic at maxima.
+Both match the dimension count $`k_e + k_h + 2 k_f = n - r = 2 - 1`. Since the type is unique and
+only nondegenerate points have one, the type of a circular orbit is $`(1, 0, 0)` exactly at a
+nondegenerate minimum and $`(0, 1, 0)` exactly at a nondegenerate maximum of the effective potential
+({forward}`TauCeti.hasWilliamsonTypeAt_centralForceEnergyMomentumMap_one_zero_zero_iff`,
+{forward}`TauCeti.hasWilliamsonTypeAt_centralForceEnergyMomentumMap_zero_one_zero_iff`). This
+refines the spectral description of the linearized radial motion in
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Stability`: elliptic at
+minima and hyperbolic at maxima.
 
 ## Main results
 
-* `TauCeti.hasWilliamsonTypeAt_centralForceEnergyMomentumMap_one_zero_zero`: a nondegenerate minimum
-  of the effective potential is of elliptic type.
-* `TauCeti.hasWilliamsonTypeAt_centralForceEnergyMomentumMap_zero_one_zero`: a nondegenerate maximum
-  of the effective potential is of hyperbolic type.
-* `TauCeti.hasWilliamsonTypeAt_centralForceEnergyMomentumMap_one_zero_zero_iff`,
-  `TauCeti.hasWilliamsonTypeAt_centralForceEnergyMomentumMap_zero_one_zero_iff`: the type is
-  determined by the sign of `U_L''(r)`.
+* {forward}`TauCeti.hasWilliamsonTypeAt_centralForceEnergyMomentumMap_one_zero_zero`: a
+  nondegenerate minimum of the effective potential is of elliptic type.
+* {forward}`TauCeti.hasWilliamsonTypeAt_centralForceEnergyMomentumMap_zero_one_zero`: a
+  nondegenerate maximum of the effective potential is of hyperbolic type.
+* {forward}`TauCeti.hasWilliamsonTypeAt_centralForceEnergyMomentumMap_one_zero_zero_iff`,
+  {forward}`TauCeti.hasWilliamsonTypeAt_centralForceEnergyMomentumMap_zero_one_zero_iff`: the type
+  is determined by the sign of $`U_L''(r)`.
 
 ## References
 
@@ -75,7 +79,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   (b : OrthonormalBasis (Fin 2) ℝ V) {m : ℝ} {U : ℝ → ℝ} {x : V × V}
 
 /-- At a point of a circular orbit, the energy–momentum map is nondegenerate exactly when
-`U_L''(‖q‖) ≠ 0`; here the circular-orbit condition is `U'(‖q‖) = L² / (m ‖q‖³)`. -/
+$`U_L''(\|q\|) \ne 0`; here the circular-orbit condition is $`U'(\|q\|) = L^2 / (m \|q\|^3)`. -/
 private theorem isNondegeneratePoint_centralForceEnergyMomentumMap_iff_of_deriv_eq (hm : m ≠ 0)
     (hU : ContDiffAt ℝ 2 U ‖x.1‖) (hq : x.1 ≠ 0) (h0 : ⟪x.1, x.2⟫_ℝ = 0)
     (hU' : deriv U ‖x.1‖ = angularMomentum (b 0) (b 1) x ^ 2 / (m * ‖x.1‖ ^ 3)) :
@@ -86,8 +90,9 @@ private theorem isNondegeneratePoint_centralForceEnergyMomentumMap_iff_of_deriv_
       (norm_ne_zero_iff.2 hq)).2 hU')
 
 /-- At a nondegenerate point of a circular orbit, if the transversal Hessian of the critical
-function `H - Ω L` is a nonzero multiple `ν B` of a quadratic form `B` on the transversal plane,
-then the transversal Hessians span the line of `B`, so the point has the Williamson type of `B`. -/
+function $`H - \Omega L` is a nonzero multiple $`\nu B` of a quadratic form {lean}`B` on the
+transversal plane, then the transversal Hessians span the line of {lean}`B`, so the point has the
+Williamson type of {lean}`B`. -/
 private theorem hasWilliamsonTypeAt_centralForceEnergyMomentumMap_of_forall_eq_mul (hm : m ≠ 0)
     (hU : ContDiffAt ℝ 2 U ‖x.1‖) (hq : x.1 ≠ 0) (h0 : ⟪x.1, x.2⟫_ℝ = 0)
     (hU' : deriv U ‖x.1‖ = angularMomentum (b 0) (b 1) x ^ 2 / (m * ‖x.1‖ ^ 3))
@@ -137,11 +142,11 @@ private theorem hasWilliamsonTypeAt_centralForceEnergyMomentumMap_of_forall_eq_m
       simp only [SymplecticForm.reducedQuadraticForm_mk, hcomp, smul_apply, smul_eq_mul]
       exact hH u
 
-/-- **A stable circular orbit has Williamson type `(1, 0, 0)`.** At a point `x = (q, p)` of a
-circular orbit of a planar central force with `m > 0`, `⟪q, p⟫ = 0` and
-`U'(‖q‖) = L² / (m ‖q‖³)`, at which `‖q‖` is a nondegenerate minimum of the effective potential,
-`U_L''(‖q‖) > 0`, the energy–momentum map has a nondegenerate point of Williamson type
-`(1, 0, 0)`: its transversal Hessians span the line of one elliptic block. -/
+/-- *A stable circular orbit has Williamson type $`(1, 0, 0)`.* At a point $`x = (q, p)` of a
+circular orbit of a planar central force with $`m > 0`, $`\langle q, p \rangle = 0` and
+$`U'(\|q\|) = L^2 / (m \|q\|^3)`, at which $`\|q\|` is a nondegenerate minimum of the effective potential,
+$`U_L''(\|q\|) > 0`, the energy–momentum map has a nondegenerate point of Williamson type
+$`(1, 0, 0)`: its transversal Hessians span the line of one elliptic block. -/
 theorem hasWilliamsonTypeAt_centralForceEnergyMomentumMap_one_zero_zero (hm : 0 < m)
     (hU : ContDiffAt ℝ 2 U ‖x.1‖) (hq : x.1 ≠ 0) (h0 : ⟪x.1, x.2⟫_ℝ = 0)
     (hU' : deriv U ‖x.1‖ = angularMomentum (b 0) (b 1) x ^ 2 / (m * ‖x.1‖ ^ 3))
@@ -153,11 +158,11 @@ theorem hasWilliamsonTypeAt_centralForceEnergyMomentumMap_one_zero_zero (hm : 0 
   exact hasWilliamsonTypeAt_centralForceEnergyMomentumMap_of_forall_eq_mul b hm.ne' hU hq h0 hU'
     hmin.ne' hν.ne' hH he.hasWilliamsonType_elliptic
 
-/-- **An unstable circular orbit has Williamson type `(0, 1, 0)`.** At a point `x = (q, p)` of a
-circular orbit of a planar central force with `m > 0`, `⟪q, p⟫ = 0` and
-`U'(‖q‖) = L² / (m ‖q‖³)`, at which `‖q‖` is a nondegenerate maximum of the effective potential,
-`U_L''(‖q‖) < 0`, the energy–momentum map has a nondegenerate point of Williamson type
-`(0, 1, 0)`: its transversal Hessians span the line of one hyperbolic block. -/
+/-- *An unstable circular orbit has Williamson type $`(0, 1, 0)`.* At a point $`x = (q, p)` of a
+circular orbit of a planar central force with $`m > 0`, $`\langle q, p \rangle = 0` and
+$`U'(\|q\|) = L^2 / (m \|q\|^3)`, at which $`\|q\|` is a nondegenerate maximum of the effective potential,
+$`U_L''(\|q\|) < 0`, the energy–momentum map has a nondegenerate point of Williamson type
+$`(0, 1, 0)`: its transversal Hessians span the line of one hyperbolic block. -/
 theorem hasWilliamsonTypeAt_centralForceEnergyMomentumMap_zero_one_zero (hm : 0 < m)
     (hU : ContDiffAt ℝ 2 U ‖x.1‖) (hq : x.1 ≠ 0) (h0 : ⟪x.1, x.2⟫_ℝ = 0)
     (hU' : deriv U ‖x.1‖ = angularMomentum (b 0) (b 1) x ^ 2 / (m * ‖x.1‖ ^ 3))
@@ -169,9 +174,9 @@ theorem hasWilliamsonTypeAt_centralForceEnergyMomentumMap_zero_one_zero (hm : 0 
   exact hasWilliamsonTypeAt_centralForceEnergyMomentumMap_of_forall_eq_mul b hm.ne' hU hq h0 hU'
     hmax.ne hν.ne' hH he.hasWilliamsonType_hyperbolic
 
-/-- **The Williamson type of a circular orbit is elliptic exactly at a minimum.** At a point
-`x = (q, p)` of a circular orbit of a planar central force with `m > 0`, the energy–momentum map
-has Williamson type `(1, 0, 0)` exactly when `U_L''(‖q‖) > 0`. -/
+/-- *The Williamson type of a circular orbit is elliptic exactly at a minimum.* At a point
+$`x = (q, p)` of a circular orbit of a planar central force with $`m > 0`, the energy–momentum map
+has Williamson type $`(1, 0, 0)` exactly when $`U_L''(\|q\|) > 0`. -/
 theorem hasWilliamsonTypeAt_centralForceEnergyMomentumMap_one_zero_zero_iff (hm : 0 < m)
     (hU : ContDiffAt ℝ 2 U ‖x.1‖) (hq : x.1 ≠ 0) (h0 : ⟪x.1, x.2⟫_ℝ = 0)
     (hU' : deriv U ‖x.1‖ = angularMomentum (b 0) (b 1) x ^ 2 / (m * ‖x.1‖ ^ 3)) :
@@ -188,9 +193,9 @@ theorem hasWilliamsonTypeAt_centralForceEnergyMomentumMap_one_zero_zero_iff (hm 
       hU hq h0 hU').1 h.isNondegeneratePoint)
   · exact hmin
 
-/-- **The Williamson type of a circular orbit is hyperbolic exactly at a maximum.** At a point
-`x = (q, p)` of a circular orbit of a planar central force with `m > 0`, the energy–momentum map
-has Williamson type `(0, 1, 0)` exactly when `U_L''(‖q‖) < 0`. -/
+/-- *The Williamson type of a circular orbit is hyperbolic exactly at a maximum.* At a point
+$`x = (q, p)` of a circular orbit of a planar central force with $`m > 0`, the energy–momentum map
+has Williamson type $`(0, 1, 0)` exactly when $`U_L''(\|q\|) < 0`. -/
 theorem hasWilliamsonTypeAt_centralForceEnergyMomentumMap_zero_one_zero_iff (hm : 0 < m)
     (hU : ContDiffAt ℝ 2 U ‖x.1‖) (hq : x.1 ≠ 0) (h0 : ⟪x.1, x.2⟫_ℝ = 0)
     (hU' : deriv U ‖x.1‖ = angularMomentum (b 0) (b 1) x ^ 2 / (m * ‖x.1‖ ^ 3)) :

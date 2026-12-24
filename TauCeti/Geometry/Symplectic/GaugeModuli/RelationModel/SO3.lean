@@ -8,69 +8,90 @@ module
 public import TauCeti.Geometry.Symplectic.GaugeModuli.RelationModel.Basic
 public import TauCeti.RepresentationTheory.SurfaceGroup.SO3
 import TauCeti.Topology.Algebra.GroupAction.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `SO(3)` holonomy model as a quotient of the `SU(2)` relation moduli
+# The $`\operatorname{SO}(3)` holonomy model as a quotient of the $`\operatorname{SU}(2)` relation
+moduli
 
-A flat `SO(3)`-connection on a closed oriented surface of genus `g` has holonomy a tuple
-`(a₁, b₁, …, a_g, b_g)` of `SO(3)` with `⁅a₁, b₁⁆ ⋯ ⁅a_g, b_g⁆ = 1`, determined up to simultaneous
-conjugation. Such tuples fall into the two classes `TauCeti.relationSetSO3 1 g` (`w₂ = 0`) and
-`TauCeti.relationSetSO3 (-1) g` (`w₂ ≠ 0`), the images under the double cover
-`TauCeti.toSO3Tuple` of the twisted `SU(2)` relation sets `TauCeti.relationSet 2 ζ g`. This file
-defines the **`SO(3)` holonomy model** of class `ζ`,
+A flat $`\operatorname{SO}(3)`-connection on a closed oriented surface of genus $`g` has holonomy a
+tuple $`(a_1, b_1, \ldots, a_g, b_g)` of $`\operatorname{SO}(3)` with
+$`[a_1, b_1] \cdots [a_g, b_g] = 1`, determined up to simultaneous conjugation. Such tuples fall
+into the two classes {forward_lean}`TauCeti.relationSetSO3 1 g` ($`w_2 = 0`) and
+{forward_lean}`TauCeti.relationSetSO3 (-1) g` ($`w_2 \ne 0`), the images under the double cover
+{name}`TauCeti.toSO3Tuple` of the twisted $`\operatorname{SU}(2)` relation sets
+{forward_lean}`TauCeti.relationSet 2 ζ g`. This file defines the *$`\operatorname{SO}(3)` holonomy
+model* of class $`\zeta`,
 
-`relationModuliSO3 ζ g = relationSetSO3 ζ g / SO(3)`,
+$`\operatorname{relationModuliSO3}(\zeta, g) = \operatorname{relationSetSO3}(\zeta, g) / \operatorname{SO}(3)`,
 
-with the quotient topology, and identifies it with the quotient of the `SU(2)` relation moduli
-`TauCeti.GaugeModuli.relationModuli 2 ζ g = relationSet 2 ζ g / SU(2)` by the central-twist group
-`(Z(SU(2)) × Z(SU(2)))^g ≅ (ℤ / 2)^{2g}`, which multiplies the entries by signs.
+with the quotient topology, and identifies it with the quotient of the $`\operatorname{SU}(2)`
+relation moduli {forward_lean (ns := TauCeti.GaugeModuli)}`relationModuli 2 ζ g`, that is
+$`\operatorname{relationSet}(2, \zeta, g) / \operatorname{SU}(2)`, by the central-twist group
+$`(Z(\operatorname{SU}(2)) \times Z(\operatorname{SU}(2)))^g \cong (\mathbb{Z} / 2)^{2g}`, which
+multiplies the entries by signs.
 
-* **The projection.** Sending the class of a tuple of `SU(2)` to the class of its image gives a
-  continuous surjection `relationModuliToSO3 : relationModuli 2 ζ g → relationModuliSO3 ζ g`
-  (`TauCeti.GaugeModuli.continuous_relationModuliToSO3`,
-  `TauCeti.GaugeModuli.relationModuliToSO3_surjective`). Its fibres are exactly the orbits of the
-  central twists (`TauCeti.GaugeModuli.relationModuliToSO3_eq_relationModuliToSO3_iff`): two tuples
-  of `SU(2)` have conjugate images in `SO(3)` exactly when they differ by signs followed by a
-  simultaneous conjugation (`TauCeti.GaugeModuli.mk_relationSetToSO3_eq_mk_iff`), since every
-  rotation lifts to `SU(2)` and two lifts of a tuple differ by signs.
-* **The homeomorphism.** The induced map from the twist quotient is a homeomorphism
-  (`TauCeti.GaugeModuli.relationModuliSO3EquivCenterTwistQuotient`). Indeed the double cover is a
-  continuous surjection from the compact `relationSet 2 ζ g` onto the Hausdorff
-  `relationSetSO3 ζ g`, hence a quotient map, so both spaces are quotients of `relationSet 2 ζ g`
-  by the same relation. Consequently the `SO(3)` holonomy model is Hausdorff, the twist group being
-  finite (`TauCeti.GaugeModuli.instT2SpaceRelationModuliSO3`); it is compact as a quotient of the
-  compact `relationSetSO3 ζ g` (`TauCeti.GaugeModuli.isCompact_relationSetSO3`).
-* **Stabilizers.** For `x ∈ relationSet 2 ζ g`, the central twist of a stabilizer element
-  (`TauCeti.stabilizerCenterTwist`) maps the `SO(3)`-stabilizer of the image of `x` onto the
-  stabilizer of the class of `x` under central twists
-  (`TauCeti.GaugeModuli.range_stabilizerCenterTwist`). In the class `w₂ ≠ 0` this map is
-  injective, so the two stabilizers are isomorphic
-  (`TauCeti.GaugeModuli.stabilizerCenterTwistEquiv`).
+* *The projection.* Sending the class of a tuple of $`\operatorname{SU}(2)` to the class of its
+  image gives a continuous surjection {forward}`TauCeti.GaugeModuli.relationModuliToSO3` from
+  {forward_lean (ns := TauCeti.GaugeModuli)}`relationModuli 2 ζ g` to
+  {forward_lean (ns := TauCeti.GaugeModuli)}`relationModuliSO3 ζ g`
+  ({forward}`TauCeti.GaugeModuli.continuous_relationModuliToSO3`,
+  {forward}`TauCeti.GaugeModuli.relationModuliToSO3_surjective`). Its fibres are exactly the orbits
+  of the central twists
+  ({forward}`TauCeti.GaugeModuli.relationModuliToSO3_eq_relationModuliToSO3_iff`): two tuples of
+  $`\operatorname{SU}(2)` have conjugate images in $`\operatorname{SO}(3)` exactly when they differ
+  by signs followed by a simultaneous conjugation
+  ({forward}`TauCeti.GaugeModuli.mk_relationSetToSO3_eq_mk_iff`), since every rotation lifts to
+  $`\operatorname{SU}(2)` and two lifts of a tuple differ by signs.
+* *The homeomorphism.* The induced map from the twist quotient is a homeomorphism
+  ({forward}`TauCeti.GaugeModuli.relationModuliSO3EquivCenterTwistQuotient`). Indeed the double
+  cover is a continuous surjection from the compact
+  {forward_lean (ns := TauCeti.GaugeModuli)}`relationSet 2 ζ g` onto the Hausdorff
+  {forward_lean (ns := TauCeti.GaugeModuli)}`relationSetSO3 ζ g`, hence a quotient map, so both
+  spaces are quotients of {forward_lean (ns := TauCeti.GaugeModuli)}`relationSet 2 ζ g` by the same
+  relation. Consequently the $`\operatorname{SO}(3)` holonomy model is Hausdorff, the twist group
+  being finite ({forward}`TauCeti.GaugeModuli.instT2SpaceRelationModuliSO3`); it is compact as a
+  quotient of the compact {forward_lean (ns := TauCeti.GaugeModuli)}`relationSetSO3 ζ g`
+  ({forward}`TauCeti.GaugeModuli.isCompact_relationSetSO3`).
+* *Stabilizers.* For {forward_lean (ns := TauCeti.GaugeModuli)}`x ∈ relationSet 2 ζ g`, the central
+  twist of a stabilizer element ({name}`TauCeti.stabilizerCenterTwist`) maps the
+  $`\operatorname{SO}(3)`-stabilizer of the image of $`x` onto the stabilizer of the class of $`x`
+  under central twists ({forward}`TauCeti.GaugeModuli.range_stabilizerCenterTwist`). In the class
+  $`w_2 \ne 0` this map is injective, so the two stabilizers are isomorphic
+  ({forward}`TauCeti.GaugeModuli.stabilizerCenterTwistEquiv`).
 
-Since `-1` is a primitive square root of unity, `relationModuli 2 (-1) g` is a compact smooth
-manifold (`TauCeti.GaugeModuli.isManifold_relationModuli`), of dimension
-`(2g - 2)(2² - 1) = 6g - 6` when it is nonempty
-(`TauCeti.GaugeModuli.finrank_quotientModelSpace_conjAct_relationSet`). So the holonomy model of the
-flat `SO(3)`-connections of class `w₂ ≠ 0` is the quotient of that manifold by a finite group
-acting continuously, whose stabilizer at each point is the `SO(3)`-stabilizer of the corresponding
-holonomy. These stabilizers need not be trivial: some are Klein four-groups
-(`TauCeti.exists_mem_relationSetSO3_neg_one_nonempty_stabilizer_mulEquiv`). The comparison of the
-holonomy model with flat `SO(3)`-connections modulo gauge is not treated here.
+Since $`-1` is a primitive square root of unity,
+{forward_lean (ns := TauCeti.GaugeModuli)}`relationModuli 2 (-1) g` is a compact smooth manifold
+({name (scope := "TauCeti.Geometry.Symplectic.GaugeModuli.RelationModel.Quotient")}`TauCeti.GaugeModuli.isManifold_relationModuli`),
+of dimension $`(2g - 2)(2^2 - 1) = 6g - 6` when it is nonempty
+({name (scope := "TauCeti.Geometry.Symplectic.GaugeModuli.RelationModel.Quotient")}`TauCeti.GaugeModuli.finrank_quotientModelSpace_conjAct_relationSet`).
+So the holonomy model of the flat $`\operatorname{SO}(3)`-connections of class $`w_2 \ne 0` is the
+quotient of that manifold by a finite group acting continuously, whose stabilizer at each point is
+the $`\operatorname{SO}(3)`-stabilizer of the corresponding holonomy. These stabilizers need not be
+trivial: some are Klein four-groups
+({name}`TauCeti.exists_mem_relationSetSO3_neg_one_nonempty_stabilizer_mulEquiv`). The comparison of
+the holonomy model with flat $`\operatorname{SO}(3)`-connections modulo gauge is not treated here.
 
 ## Main definitions
 
-* `TauCeti.GaugeModuli.relationModuliSO3`: the `SO(3)` holonomy model `relationSetSO3 ζ g / SO(3)`.
-* `TauCeti.GaugeModuli.relationModuliToSO3`: the projection from `relationModuli 2 ζ g`.
-* `TauCeti.GaugeModuli.relationModuliSO3EquivCenterTwistQuotient`: the homeomorphism with the
-  quotient of `relationModuli 2 ζ g` by central twists.
-* `TauCeti.GaugeModuli.stabilizerCenterTwistEquiv`: in the class `w₂ ≠ 0`, the isomorphism of the
-  `SO(3)`-stabilizer of a holonomy with the twist stabilizer of a lift.
+* {forward}`TauCeti.GaugeModuli.relationModuliSO3`: the $`\operatorname{SO}(3)` holonomy model
+  $`\operatorname{relationSetSO3}(\zeta, g) / \operatorname{SO}(3)`.
+* {forward}`TauCeti.GaugeModuli.relationModuliToSO3`: the projection from
+  {forward_lean (ns := TauCeti.GaugeModuli)}`relationModuli 2 ζ g`.
+* {forward}`TauCeti.GaugeModuli.relationModuliSO3EquivCenterTwistQuotient`: the homeomorphism with
+  the quotient of {forward_lean (ns := TauCeti.GaugeModuli)}`relationModuli 2 ζ g` by central
+  twists.
+* {forward}`TauCeti.GaugeModuli.stabilizerCenterTwistEquiv`: in the class $`w_2 \ne 0`, the
+  isomorphism of the $`\operatorname{SO}(3)`-stabilizer of a holonomy with the twist stabilizer of a
+  lift.
 
 ## References
 
-* W. M. Goldman, *Topological components of spaces of representations*, Inventiones
-  Mathematicae 93 (1988), 557–607, §2 (the obstruction class `w₂` and the lift to `SU(2)`).
-* J. Huebschmann, *Symplectic and Poisson structures of certain moduli spaces*, Duke
+* W. M. Goldman, _Topological components of spaces of representations_, Inventiones Mathematicae 93
+  (1988), 557–607, §2 (the obstruction class $`w_2` and the lift to $`\operatorname{SU}(2)`).
+* J. Huebschmann, _Symplectic and Poisson structures of certain moduli spaces_, Duke
   Mathematical Journal 80 (1995), 737–756, §§1–2.
 -/
 
@@ -89,10 +110,10 @@ local notation "CenterTwist" g:max => Fin g → Subgroup.center SU2 × Subgroup.
 
 variable {ζ : ℂ} {g : ℕ}
 
-/-! ### The `SO(3)` relation sets as topological spaces -/
+/-! ### The $`\operatorname{SO}(3)` relation sets as topological spaces -/
 
-/-- The `SO(3)` relation set of class `ζ` is compact, as the image of the compact
-`relationSet 2 ζ g` under the double cover. -/
+/-- The $`\operatorname{SO}(3)` relation set of class {lean}`ζ` is compact, as the image of the
+compact {lean}`relationSet 2 ζ g` under the double cover. -/
 theorem isCompact_relationSetSO3 (ζ : ℂ) (g : ℕ) : IsCompact (relationSetSO3 ζ g) := by
   have h : relationSetSO3 ζ g = toSO3Tuple g '' relationSet 2 ζ g :=
     Set.ext fun _ ↦ mem_relationSetSO3
@@ -101,8 +122,8 @@ theorem isCompact_relationSetSO3 (ζ : ℂ) (g : ℕ) : IsCompact (relationSetSO
 instance instCompactSpaceRelationSetSO3 (ζ : ℂ) (g : ℕ) : CompactSpace (relationSetSO3 ζ g) :=
   isCompact_iff_compactSpace.mp (isCompact_relationSetSO3 ζ g)
 
-/-- The double cover, restricted to the relation sets of class `ζ`: a tuple of
-`relationSet 2 ζ g` is sent to its image in `relationSetSO3 ζ g`. -/
+/-- The double cover, restricted to the relation sets of class {lean}`ζ`: a tuple of
+{lean}`relationSet 2 ζ g` is sent to its image in {lean}`relationSetSO3 ζ g`. -/
 noncomputable def relationSetToSO3 (ζ : ℂ) (g : ℕ) : relationSet 2 ζ g → relationSetSO3 ζ g :=
   fun x ↦ ⟨toSO3Tuple g x, toSO3Tuple_mem_relationSetSO3_iff.mpr x.property⟩
 
@@ -126,33 +147,36 @@ theorem relationSetToSO3_centerTwist_smul (ε : CenterTwist g) (x : relationSet 
   Subtype.ext (toSO3Tuple_eq_toSO3Tuple_iff.mpr
     ⟨ε, funext fun j ↦ coe_centerTwist_smul_relationSet ε x j⟩).symm
 
-/-- The double cover is continuous on the relation sets of class `ζ`. -/
+/-- The double cover is continuous on the relation sets of class {lean}`ζ`. -/
 theorem continuous_relationSetToSO3 (ζ : ℂ) (g : ℕ) : Continuous (relationSetToSO3 ζ g) :=
   ((continuous_toSO3Tuple g).comp continuous_subtypeVal).subtype_mk _
 
-/-- Every tuple of the `SO(3)` relation set of class `ζ` lifts to `relationSet 2 ζ g`. -/
+/-- Every tuple of the $`\operatorname{SO}(3)` relation set of class {lean}`ζ` lifts to
+{lean}`relationSet 2 ζ g`. -/
 theorem relationSetToSO3_surjective (ζ : ℂ) (g : ℕ) : Function.Surjective (relationSetToSO3 ζ g) :=
   fun y ↦
     let ⟨x, hx, hxy⟩ := mem_relationSetSO3.mp y.property
     ⟨⟨x, hx⟩, Subtype.ext hxy⟩
 
-/-- The double cover is a quotient map from `relationSet 2 ζ g` onto `relationSetSO3 ζ g`, being a
-continuous surjection from a compact space onto a Hausdorff space. -/
+/-- The double cover is a quotient map from {lean}`relationSet 2 ζ g` onto
+{lean}`relationSetSO3 ζ g`, being a continuous surjection from a compact space onto a Hausdorff
+space. -/
 theorem isQuotientMap_relationSetToSO3 (ζ : ℂ) (g : ℕ) : IsQuotientMap (relationSetToSO3 ζ g) :=
   .of_surjective_continuous (relationSetToSO3_surjective ζ g) (continuous_relationSetToSO3 ζ g)
 
-/-! ### The `SO(3)` holonomy model and its projection -/
+/-! ### The $`\operatorname{SO}(3)` holonomy model and its projection -/
 
-/-- **The `SO(3)` holonomy model of class `ζ`.** The orbit quotient of `relationSetSO3 ζ g` by
-simultaneous `SO(3)`-conjugation, with the quotient topology. For `ζ = -1` this is the holonomy
-model of the flat `SO(3)`-connections of class `w₂ ≠ 0` on a closed oriented surface of genus
-`g`, and for `ζ = 1` that of the class `w₂ = 0`. -/
+/-- *The $`\operatorname{SO}(3)` holonomy model of class {lean}`ζ`.* The orbit quotient of
+{lean}`relationSetSO3 ζ g` by simultaneous $`\operatorname{SO}(3)`-conjugation, with the quotient
+topology. For $`\zeta = -1` this is the holonomy model of the flat
+$`\operatorname{SO}(3)`-connections of class $`w_2 \ne 0` on a closed oriented surface of genus
+{lean}`g`, and for $`\zeta = 1` that of the class $`w_2 = 0`. -/
 abbrev relationModuliSO3 (ζ : ℂ) (g : ℕ) : Type :=
   MulAction.orbitRel.Quotient (ConjAct SO3) (relationSetSO3 ζ g)
 
-/-- **Conjugate images in `SO(3)`.** Two tuples of `relationSet 2 ζ g` have the same class in the
-`SO(3)` holonomy model exactly when one is obtained from the other by a simultaneous conjugation
-in `SU(2)` followed by a central twist. -/
+/-- *Conjugate images in $`\operatorname{SO}(3)`.* Two tuples of {lean}`relationSet 2 ζ g` have the
+same class in the $`\operatorname{SO}(3)` holonomy model exactly when one is obtained from the other
+by a simultaneous conjugation in $`\operatorname{SU}(2)` followed by a central twist. -/
 theorem mk_relationSetToSO3_eq_mk_iff {x y : relationSet 2 ζ g} :
     (Quotient.mk _ (relationSetToSO3 ζ g x) : relationModuliSO3 ζ g) =
         Quotient.mk _ (relationSetToSO3 ζ g y) ↔
@@ -173,8 +197,9 @@ theorem mk_relationSetToSO3_eq_mk_iff {x y : relationSet 2 ζ g} :
     exact ⟨ConjAct.toConjAct (SU2.toSO3 v), by
       rw [relationSetToSO3_centerTwist_smul, relationSetToSO3_conjAct_smul]⟩
 
-/-- Two tuples of `relationSet 2 ζ g` have the same class in the `SO(3)` holonomy model exactly
-when their classes in `relationModuli 2 ζ g` differ by a central twist. -/
+/-- Two tuples of {lean}`relationSet 2 ζ g` have the same class in the $`\operatorname{SO}(3)`
+holonomy model exactly when their classes in {lean}`relationModuli 2 ζ g` differ by a central twist.
+-/
 private theorem mk_relationSetToSO3_eq_mk_iff' {x y : relationSet 2 ζ g} :
     (Quotient.mk _ (relationSetToSO3 ζ g x) : relationModuliSO3 ζ g) =
         Quotient.mk _ (relationSetToSO3 ζ g y) ↔
@@ -191,9 +216,9 @@ private theorem mk_relationSetToSO3_eq_mk_iff' {x y : relationSet 2 ζ g} :
     exact ⟨ε, ConjAct.toConjAct u, Subtype.ext (by
       rw [smul_comm ε, coe_conjAct_smul_relationSet]; exact hu)⟩
 
-/-- **The projection to the `SO(3)` holonomy model.** The class of a tuple of `relationSet 2 ζ g`
-modulo `SU(2)`-conjugation is sent to the class of its image in `SO(3)` modulo
-`SO(3)`-conjugation. -/
+/-- *The projection to the $`\operatorname{SO}(3)` holonomy model.* The class of a tuple of
+{lean}`relationSet 2 ζ g` modulo $`\operatorname{SU}(2)`-conjugation is sent to the class of its
+image in $`\operatorname{SO}(3)` modulo $`\operatorname{SO}(3)`-conjugation. -/
 noncomputable def relationModuliToSO3 (ζ : ℂ) (g : ℕ) :
     relationModuli 2 ζ g → relationModuliSO3 ζ g :=
   Quotient.lift (fun x ↦ Quotient.mk _ (relationSetToSO3 ζ g x)) fun x y hxy ↦ by
@@ -205,31 +230,32 @@ theorem relationModuliToSO3_mk (x : relationSet 2 ζ g) :
     relationModuliToSO3 ζ g (Quotient.mk _ x) = Quotient.mk _ (relationSetToSO3 ζ g x) :=
   (rfl)
 
-/-- The composite of the quotient maps `relationSet 2 ζ g → relationModuli 2 ζ g →
-relationModuliSO3 ζ g` is the composite `relationSet 2 ζ g → relationSetSO3 ζ g →
-relationModuliSO3 ζ g`, which is a quotient map. -/
+/-- The composite of the quotient maps
+{lean}`relationSet 2 ζ g → relationModuli 2 ζ g → relationModuliSO3 ζ g` is the composite
+{lean}`relationSet 2 ζ g → relationSetSO3 ζ g → relationModuliSO3 ζ g`, which is a quotient map. -/
 private theorem isQuotientMap_relationModuliToSO3_comp :
     IsQuotientMap (relationModuliToSO3 ζ g ∘ Quotient.mk _) :=
   isQuotientMap_quotient_mk'.comp (isQuotientMap_relationSetToSO3 ζ g)
 
-/-- The projection to the `SO(3)` holonomy model is continuous. -/
+/-- The projection to the $`\operatorname{SO}(3)` holonomy model is continuous. -/
 theorem continuous_relationModuliToSO3 (ζ : ℂ) (g : ℕ) : Continuous (relationModuliToSO3 ζ g) :=
   continuous_quotient_mk'.comp (continuous_relationSetToSO3 ζ g) |>.quotient_lift _
 
-/-- The projection to the `SO(3)` holonomy model is surjective: every holonomy of class `ζ` lifts
-to `SU(2)`. -/
+/-- The projection to the $`\operatorname{SO}(3)` holonomy model is surjective: every holonomy of
+class {lean}`ζ` lifts to $`\operatorname{SU}(2)`. -/
 theorem relationModuliToSO3_surjective (ζ : ℂ) (g : ℕ) :
     Function.Surjective (relationModuliToSO3 ζ g) :=
   isQuotientMap_relationModuliToSO3_comp.surjective.of_comp
 
-/-- **The fibres of the projection are the orbits of the central twists.** -/
+/-- *The fibres of the projection are the orbits of the central twists.* -/
 theorem relationModuliToSO3_eq_relationModuliToSO3_iff {p q : relationModuli 2 ζ g} :
     relationModuliToSO3 ζ g p = relationModuliToSO3 ζ g q ↔ ∃ ε : CenterTwist g, ε • p = q := by
   induction p using Quotient.inductionOn
   induction q using Quotient.inductionOn
   exact mk_relationSetToSO3_eq_mk_iff'
 
-/-- The projection to the `SO(3)` holonomy model is invariant under central twists. -/
+/-- The projection to the $`\operatorname{SO}(3)` holonomy model is invariant under central twists.
+-/
 @[simp]
 theorem relationModuliToSO3_smul (ε : CenterTwist g) (p : relationModuli 2 ζ g) :
     relationModuliToSO3 ζ g (ε • p) = relationModuliToSO3 ζ g p :=
@@ -237,22 +263,23 @@ theorem relationModuliToSO3_smul (ε : CenterTwist g) (p : relationModuli 2 ζ g
 
 /-! ### The homeomorphism with the twist quotient -/
 
-/-- The projection to the `SO(3)` holonomy model is a quotient map, its composite with the
-quotient map from `relationSet 2 ζ g` being one. -/
+/-- The projection to the $`\operatorname{SO}(3)` holonomy model is a quotient map, its composite
+with the quotient map from {lean}`relationSet 2 ζ g` being one. -/
 private theorem isQuotientMap_relationModuliToSO3 : IsQuotientMap (relationModuliToSO3 ζ g) :=
   .of_comp continuous_quotient_mk' (continuous_relationModuliToSO3 ζ g)
     isQuotientMap_relationModuliToSO3_comp
 
 /-- The fibres of the projection, in the orbit form used by
-`Topology.IsQuotientMap.orbitRelQuotientHomeomorph`. -/
+{name}`Topology.IsQuotientMap.orbitRelQuotientHomeomorph`. -/
 private theorem relationModuliToSO3_eq_iff_mem_orbit (p q : relationModuli 2 ζ g) :
     relationModuliToSO3 ζ g p = relationModuliToSO3 ζ g q ↔
       p ∈ MulAction.orbit (CenterTwist g) q :=
   eq_comm.trans (relationModuliToSO3_eq_relationModuliToSO3_iff.trans MulAction.mem_orbit_iff.symm)
 
-/-- **The `SO(3)` holonomy model is the twist quotient of the `SU(2)` relation moduli.** The
-`SO(3)` holonomy model of class `ζ` is homeomorphic to the quotient of `relationModuli 2 ζ g` by
-the central twists `(Z(SU(2)) × Z(SU(2)))^g`. -/
+/-- *The $`\operatorname{SO}(3)` holonomy model is the twist quotient of the $`\operatorname{SU}(2)`
+relation moduli.* The $`\operatorname{SO}(3)` holonomy model of class {lean}`ζ` is homeomorphic to
+the quotient of {lean}`relationModuli 2 ζ g` by the central twists
+$`(Z(\operatorname{SU}(2)) \times Z(\operatorname{SU}(2)))^g`. -/
 noncomputable def relationModuliSO3EquivCenterTwistQuotient (ζ : ℂ) (g : ℕ) :
     relationModuliSO3 ζ g ≃ₜ MulAction.orbitRel.Quotient (CenterTwist g) (relationModuli 2 ζ g) :=
   (isQuotientMap_relationModuliToSO3.orbitRelQuotientHomeomorph
@@ -276,23 +303,25 @@ theorem relationModuliSO3EquivCenterTwistQuotient_mk_relationSetToSO3 (x : relat
       Quotient.mk _ (Quotient.mk _ x) :=
   relationModuliSO3EquivCenterTwistQuotient_relationModuliToSO3 (Quotient.mk _ x)
 
-/-- The quotient of `relationModuli 2 ζ g` by the central twists is Hausdorff, the twist group
+/-- The quotient of {lean}`relationModuli 2 ζ g` by the central twists is Hausdorff, the twist group
 being finite. -/
 instance instT2SpaceCenterTwistQuotientRelationModuli (ζ : ℂ) (g : ℕ) :
     T2Space (MulAction.orbitRel.Quotient (CenterTwist g) (relationModuli 2 ζ g)) :=
   have := properSMul_of_compactSpace (CenterTwist g) (relationModuli 2 ζ g)
   inferInstance
 
-/-- The `SO(3)` holonomy model is Hausdorff. -/
+/-- The $`\operatorname{SO}(3)` holonomy model is Hausdorff. -/
 instance instT2SpaceRelationModuliSO3 (ζ : ℂ) (g : ℕ) : T2Space (relationModuliSO3 ζ g) :=
   (relationModuliSO3EquivCenterTwistQuotient ζ g).isEmbedding.t2Space
 
 /-! ### Stabilizers -/
 
-/-- **`SO(3)`-stabilizers as twist stabilizers.** For `x ∈ relationSet 2 ζ g`, the central twist
-(`TauCeti.stabilizerCenterTwist`) maps the `SO(3)`-stabilizer of the image of `x` onto the
-stabilizer of the class of `x` in `relationModuli 2 ζ g` under central twists: a rotation fixing
-the image lifts to an element of `SU(2)` conjugating `x` to its twist, and conversely. -/
+/-- *$`\operatorname{SO}(3)`-stabilizers as twist stabilizers.* For
+{forward_lean}`x ∈ relationSet 2 ζ g`, the central twist ({name}`TauCeti.stabilizerCenterTwist`)
+maps the $`\operatorname{SO}(3)`-stabilizer of the image of {lean}`x` onto the stabilizer of the
+class of {lean}`x` in {lean}`relationModuli 2 ζ g` under central twists: a rotation fixing the image
+lifts to an element of $`\operatorname{SU}(2)` conjugating {lean}`x` to its twist, and conversely.
+-/
 theorem range_stabilizerCenterTwist (x : relationSet 2 ζ g) :
     (stabilizerCenterTwist x.val).range =
       MulAction.stabilizer (CenterTwist g) (Quotient.mk _ x : relationModuli 2 ζ g) := by
@@ -313,9 +342,10 @@ theorem range_stabilizerCenterTwist (x : relationSet 2 ζ g) :
     rw [← hu, conjAct_smul_eq_stabilizerCenterTwist ⟨_, hR⟩ (ConjAct.ofConjAct_toConjAct _).symm]
     exact funext fun j ↦ coe_centerTwist_smul_relationSet _ x j
 
-/-- **Stabilizers in the class `w₂ ≠ 0`.** For `x ∈ relationSet 2 (-1) g`, the `SO(3)`-stabilizer
-of the image of `x` is isomorphic, through the central twist `TauCeti.stabilizerCenterTwist`, to
-the stabilizer of the class of `x` in `relationModuli 2 (-1) g` under central twists. -/
+/-- *Stabilizers in the class $`w_2 \ne 0`.* For {forward_lean}`x ∈ relationSet 2 (-1) g`, the
+$`\operatorname{SO}(3)`-stabilizer of the image of {lean}`x` is isomorphic, through the central
+twist {name}`TauCeti.stabilizerCenterTwist`, to the stabilizer of the class of {lean}`x` in
+{lean}`relationModuli 2 (-1) g` under central twists. -/
 noncomputable def stabilizerCenterTwistEquiv (x : relationSet 2 (-1) g) :
     MulAction.stabilizer (ConjAct SO3) (toSO3Tuple g x.val) ≃*
       MulAction.stabilizer (CenterTwist g) (Quotient.mk _ x : relationModuli 2 (-1) g) :=

@@ -10,71 +10,86 @@ import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.Density
 import TauCeti.MeasureTheory.Integral.Bochner.Set
 import TauCeti.MeasureTheory.Integral.Rectangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The uniform estimate for spliced operators on a long neck
 
-Gluing two Floer cylinders `u` and `v` that meet at a nondegenerate orbit `x` along a neck of
-length about `2R` produces an approximate solution `w_R` (`TauCeti.Floer.preglue`), and the
-gluing theorem corrects it to an actual solution by a Newton iteration. The iteration needs a
-right inverse of the linearized operator `D_{w_R}` whose norm is bounded **uniformly in `R`**.
-Its analytic core is an a priori estimate for the glued operator with a constant independent of
-the neck length, which this file proves from the corresponding estimates for the two pieces. On
-the Sobolev completion, such an injectivity estimate for the formal adjoint of a Fredholm
-operator is what makes the operator onto with a uniformly bounded right inverse.
+Gluing two Floer cylinders $`u` and $`v` that meet at a nondegenerate orbit $`x` along a neck of
+length about $`2R` produces an approximate solution $`w_R`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Pregluing")}`TauCeti.Floer.preglue`), and the
+gluing theorem corrects it to an actual solution by a Newton iteration. The iteration needs a right
+inverse of the linearized operator $`D_{w_R}` whose norm is bounded *uniformly in $`R`*. Its
+analytic core is an a priori estimate for the glued operator with a constant independent of the neck
+length, which this file proves from the corresponding estimates for the two pieces. On the Sobolev
+completion, such an injectivity estimate for the formal adjoint of a Fredholm operator is what makes
+the operator onto with a uniformly bounded right inverse.
 
-**The abstract estimate.** Let `P`, `P₁` and `P₂` be operators sending maps `ξ : ℝ × ℝ → E` to maps
-`ℝ × ℝ → F` which obey the Leibniz rule `P (β ξ) = β P ξ + β' σ ξ` for cutoffs `β(s)` depending only
-on `s`, with a common symbol `σ : E →L[ℝ] F` in the `s` direction (`σ = 1` for the linearized Floer
-operator `∂s + J ∂t + C`, `σ = -1` for its formal adjoint). Suppose that
+*The abstract estimate.* Let $`P`, $`P_1` and $`P_2` be operators sending maps
+$`\xi : \mathbb{R} \times \mathbb{R} \to E` to maps $`\mathbb{R} \times \mathbb{R} \to F` which obey
+the Leibniz rule $`P (\beta \xi) = \beta P \xi + \beta' \sigma \xi` for cutoffs $`\beta(s)`
+depending only on $`s`, with a common symbol $`\sigma`, a continuous $`\mathbb{R}`-linear map from
+$`E` to $`F`, in the $`s` direction ($`\sigma = 1` for the linearized Floer operator
+$`\partial s + J \partial t + C`, $`\sigma = -1` for its formal adjoint). Suppose that
 
-* `P₁` and `P₂` satisfy the injectivity estimate `‖ξ‖²_{W^{1,2}} ≤ C ‖P_i ξ‖²_{L²}` on `C²`
-  sections of period one in `t` vanishing outside a strip `(a, b) × ℝ`;
-* for `t ∈ [0, 1]`, the operator `P` is `ε`-close to `P₁` where `s ≤ T`, and to `P₂` where
-  `s ≥ -T`, in the sense `‖P ξ - P_i ξ‖ ≤ ε (‖∂t ξ‖ + ‖ξ‖)` pointwise;
-* the neck is long and the comparison is good: `64 C ‖σ‖² ≤ T²` and `8 C ε² ≤ 1`.
+* $`P_1` and $`P_2` satisfy the injectivity estimate
+  $`\|\xi\|^2_{W^{1,2}} \le C \|P_i \xi\|^2_{L^2}` on $`C^2` sections of period one in $`t`
+  vanishing outside a strip $`(a, b) \times \mathbb{R}`;
+* for $`t \in [0, 1]`, the operator $`P` is $`\varepsilon`-close to $`P_1` where $`s \le T`, and to
+  $`P_2` where $`s \ge -T`, in the sense
+  $`\|P \xi - P_i \xi\| \le \varepsilon (\|\partial t \xi\| + \|\xi\|)` pointwise;
+* the neck is long and the comparison is good: $`64 C \|\sigma\|^2 \le T^2` and
+  $`8 C \varepsilon^2 \le 1`.
 
-Then `‖ξ‖²_{W^{1,2}} ≤ 64 C ‖P ξ‖²_{L²}` for every such section
-(`TauCeti.Floer.setIntegral_sobolev_le_mul_setIntegral_of_splice`). The constant does not depend on
-`T` or `ε`: this is the uniformity in the neck length. The proof cuts `ξ` into `β ξ` and
-`(1 - β) ξ` with a cutoff `β` dropping from `1` to `0` across the neck `[-T, T]` at slope `1 / T`
-(`TauCeti.exists_contDiff_antitone_cutoff_abs_deriv_le`). The first piece lives where `P` is
-close to `P₁` and the second where it is close to `P₂`; the comparison errors are absorbed by the
-estimates of the pieces, and the cutoff errors `β' σ ξ`, of size `‖σ‖ / T`, by the left-hand side.
-Pointwise, the Leibniz rule gives `‖P (β ξ)‖ ≤ |β| ‖P ξ‖ + m ‖σ‖ ‖ξ‖` when `|β'| ≤ m`
-(`TauCeti.Floer.norm_apply_smul_fst_le`).
+Then $`\|\xi\|^2_{W^{1,2}} \le 64 C \|P \xi\|^2_{L^2}` for every such section
+({forward}`TauCeti.Floer.setIntegral_sobolev_le_mul_setIntegral_of_splice`). The constant does not
+depend on $`T` or $`\varepsilon`: this is the uniformity in the neck length. The proof cuts $`\xi`
+into $`\beta \xi` and $`(1 - \beta) \xi` with a cutoff $`\beta` dropping from $`1` to $`0` across
+the neck $`[-T, T]` at slope $`1 / T`
+({name}`TauCeti.exists_contDiff_antitone_cutoff_abs_deriv_le`). The first piece lives where $`P` is
+close to $`P_1` and the second where it is close to $`P_2`; the comparison errors are absorbed by
+the estimates of the pieces, and the cutoff errors $`\beta' \sigma \xi`, of size $`\|\sigma\| / T`,
+by the left-hand side. Pointwise, the Leibniz rule gives
+$`\|P (\beta \xi)\| \le |\beta| \|P \xi\| + m \|\sigma\| \|\xi\|` when $`|\beta'| \le m`
+({forward}`TauCeti.Floer.norm_apply_smul_fst_le`).
 
-**The linearized Floer operator.** For the linearized Floer operators
-`D ξ = ∂s ξ + J(z, u z) ∂t ξ + C(z) ξ` (`TauCeti.SymplecticForm.floerLinearization`) of three data
-sets, the pointwise closeness follows from closeness of the coefficients `J(z, u z)` and
-`C(z) = floerLinearizationCoeff` on the two halves of the fundamental domain
-(`TauCeti.SymplecticForm.setIntegral_sobolev_le_mul_setIntegral_floerLinearization_of_splice`). The
-pieces of a glued map are translates of the two cylinders. Translating the data translates the
-operator (`TauCeti.SymplecticForm.floerLinearization_comp_add_right`), and the injectivity
-estimate is invariant under translation in `s`
-(`TauCeti.SymplecticForm.setIntegral_sobolev_le_mul_setIntegral_floerLinearization_comp_add_right`).
+*The linearized Floer operator.* For the linearized Floer operators
+$`D \xi = \partial s \xi + J(z, u z) \partial t \xi + C(z) \xi`
+({name}`TauCeti.SymplecticForm.floerLinearization`) of three data sets, the pointwise closeness
+follows from closeness of the coefficients $`J(z, u(z))` and $`C(z)`, given by
+{name}`TauCeti.SymplecticForm.floerLinearizationCoeff`, on the two halves of the fundamental domain
+({forward}`TauCeti.SymplecticForm.setIntegral_sobolev_le_mul_setIntegral_floerLinearization_of_splice`).
+The pieces of a glued map are translates of the two cylinders. Translating the data translates the
+operator ({name}`TauCeti.SymplecticForm.floerLinearization_comp_add_right`), and the injectivity
+estimate is invariant under translation in $`s`
+({forward}`TauCeti.SymplecticForm.setIntegral_sobolev_le_mul_setIntegral_floerLinearization_comp_add_right`).
 
-**The formal adjoint.** For `s`-independent data the linearized operator along a nonstationary
-trajectory has `∂s u` in its kernel, so the estimate that gluing trajectories uses is the one for
-the formal adjoint `D^* η = -(∂s η + (∂t η) ∘ J(z, u z) + η ∘ A(z))`, with `A = ∂t J - C`
-(`TauCeti.SymplecticForm.floerLinearizationAdjoint_eq_neg`), on covector fields. Its symbol in the
-`s` direction is `σ = -1`, and the same statements hold: the spliced estimate follows from
-closeness of `J(z, u z)` and `A(z)` (`TauCeti.SymplecticForm.`
-`setIntegral_sobolev_le_mul_setIntegral_floerLinearizationAdjoint_of_splice`).
-Translation invariance holds for any operator that commutes with translations in `s`
-(`TauCeti.Floer.setIntegral_sobolev_le_mul_setIntegral_of_comp_add_right`), as the adjoint does
-(`TauCeti.SymplecticForm.floerLinearizationAdjoint_comp_add_right`).
+*The formal adjoint.* For $`s`-independent data the linearized operator along a nonstationary
+trajectory has $`\partial s u` in its kernel, so the estimate that gluing trajectories uses is the
+one for the formal adjoint
+$`D^* \eta = -(\partial s \eta + (\partial t \eta) \circ J(z, u(z)) + \eta \circ A(z))`, with
+$`A = \partial t J - C` ({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint_eq_neg`), on
+covector fields. Its symbol in the $`s` direction is $`\sigma = -1`, and the same statements hold:
+the spliced estimate follows from closeness of $`J(z, u(z))` and $`A(z)`
+({name}`TauCeti.SymplecticForm`
+{forward (full := TauCeti.SymplecticForm.setIntegral_sobolev_le_mul_setIntegral_floerLinearizationAdjoint_of_splice)}`setIntegral_sobolev_le_mul_setIntegral_floerLinearizationAdjoint_of_splice`).
+Translation invariance holds for any operator that commutes with translations in $`s`
+({forward}`TauCeti.Floer.setIntegral_sobolev_le_mul_setIntegral_of_comp_add_right`), as the adjoint
+does ({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint_comp_add_right`).
 
-Sections are `C²` maps `ξ : ℝ × ℝ → E` of period one in `t` that vanish outside a strip
-`(a, b) × ℝ`, and the integrals are over the fundamental domain `[a, b] × [0, 1]`, as in
-`TauCeti.Geometry.Symplectic.Floer.SemiFredholm`. The Sobolev completion, the Fredholm property
-and the construction of the right inverse are not treated here.
+Sections are $`C^2` maps $`\xi : \mathbb{R} \times \mathbb{R} \to E` of period one in $`t` that
+vanish outside a strip $`(a, b) \times \mathbb{R}`, and the integrals are over the fundamental
+domain $`[a, b] \times [0, 1]`, as in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.SemiFredholm`. The Sobolev completion, the
+Fredholm property and the construction of the right inverse are not treated here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the uniformly bounded right inverses of glued Cauchy–Riemann operators.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), on gluing Floer trajectories.
 -/
 
@@ -90,9 +105,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
   [NormedSpace ℝ F]
 
 omit [NormedSpace ℝ F] in
-/-- **Absorbing a comparison error.** If the `W^{1,2}` energy of `η` is controlled by the `L²` norm
-of `g`, and `g` differs from `f` pointwise by at most `ε (‖∂t η‖ + ‖η‖)` with `8 C ε² ≤ 1`, then
-the `W^{1,2}` energy of `η` is controlled by the `L²` norm of `f`, with the constant `4 C`. -/
+/-- *Absorbing a comparison error.* If the $`W^{1,2}` energy of {lean}`η` is controlled by the
+$`L^2` norm of {lean}`g`, and {lean}`g` differs from {lean}`f` pointwise by at most
+$`\varepsilon (\|\partial t \eta\| + \|\eta\|)` with $`8 C \varepsilon^2 \le 1`, then the $`W^{1,2}`
+energy of {lean}`η` is controlled by the $`L^2` norm of {lean}`f`, with the constant $`4 C`. -/
 theorem setIntegral_sobolev_le_of_norm_le_add {η : ℝ × ℝ → E} (hη : ContDiff ℝ 1 η)
     {f g : ℝ × ℝ → F} (hf : Continuous f) (hg : Continuous g) {C ε a b : ℝ} (hC : 0 ≤ C)
     (hε : 8 * C * ε ^ 2 ≤ 1)
@@ -132,8 +148,9 @@ theorem setIntegral_sobolev_le_of_norm_le_add {η : ℝ × ℝ → E} (hη : Con
         (hc.const_mul _).integrableOn_Icc_prod_Icc) hrect hpt
   nlinarith [mul_le_mul_of_nonneg_left hint hC, mul_le_mul_of_nonneg_right hε hW]
 
-/-- **The Leibniz bound at a point.** If `P (β ξ) = β P ξ + β' σ ξ` at `z` and `|β'(s)| ≤ m` there,
-then `‖P (β ξ)‖ ≤ |β| ‖P ξ‖ + m ‖σ‖ ‖ξ‖` at `z`. -/
+/-- *The Leibniz bound at a point.* If $`P (\beta \xi) = \beta P \xi + \beta' \sigma \xi` at
+{lean}`z` and $`|\beta'(s)| \le m` there, then
+$`\|P (\beta \xi)\| \le |\beta| \|P \xi\| + m \|\sigma\| \|\xi\|` at {lean}`z`. -/
 theorem norm_apply_smul_fst_le {P : (ℝ × ℝ → E) → ℝ × ℝ → F} (σ : E →L[ℝ] F)
     {ξ : ℝ × ℝ → E} {β β' : ℝ → ℝ} {z : ℝ × ℝ} {m : ℝ} (hm : |β' z.1| ≤ m)
     (hPη : P (fun w ↦ β w.1 • ξ w) z = β z.1 • P ξ z + β' z.1 • σ (ξ z)) :
@@ -144,9 +161,10 @@ theorem norm_apply_smul_fst_le {P : (ℝ × ℝ → E) → ℝ × ℝ → F} (σ
   · rw [norm_smul, Real.norm_eq_abs, mul_assoc]
     exact mul_le_mul hm (σ.le_opNorm _) (norm_nonneg _) ((abs_nonneg _).trans hm)
 
-/-- **The `L²` norm of `P` on a cut-off section.** If `P (β ξ) = β P ξ + β' σ ξ` for cutoffs
-`β(s)`, then for `|β| ≤ 1` and `|β'| ≤ M` the `L²` norm of `P (β ξ)` is bounded by those of `P ξ`
-and of `ξ`. -/
+/-- *The $`L^2` norm of {lean}`P` on a cut-off section.* If
+$`P (\beta \xi) = \beta P \xi + \beta' \sigma \xi` for cutoffs $`\beta(s)`, then for
+$`|\beta| \le 1` and $`|\beta'| \le M` the $`L^2` norm of $`P (\beta \xi)` is bounded by those of
+{lean}`P ξ` and of {lean}`ξ`. -/
 private theorem setIntegral_norm_sq_smul_fst_le {P : (ℝ × ℝ → E) → ℝ × ℝ → F} (σ : E →L[ℝ] F)
     (hPc : ∀ ⦃ξ : ℝ × ℝ → E⦄, ContDiff ℝ 2 ξ → Continuous (P ξ))
     (hP : ∀ ⦃ξ : ℝ × ℝ → E⦄, ContDiff ℝ 2 ξ → ∀ ⦃β β' : ℝ → ℝ⦄, (∀ s, HasDerivAt β (β' s) s) →
@@ -172,12 +190,12 @@ private theorem setIntegral_norm_sq_smul_fst_le {P : (ℝ × ℝ → E) → ℝ 
     (Continuous.integrableOn_Icc_prod_Icc (by fun_prop))
     (Continuous.integrableOn_Icc_prod_Icc (by fun_prop)) fun z _ ↦ hpt z
 
-/-- **The estimate for one cut-off piece.** Let `β(s)` be a cutoff with `|β| ≤ 1` and `|β'| ≤ M`,
-which vanishes with its derivative off a set `U` of `s` on which `P` is `ε`-close to `P₁` for
-`t ∈ [0, 1]`. If `P₁`
-satisfies the injectivity estimate with constant `C`, and `8 C ε² ≤ 1`, then the `W^{1,2}` energy of
-`β ξ` is at most `4 C (2 ‖P ξ‖² + 2 (M ‖σ‖)² ‖ξ‖²)`, the norms being `L²` norms over the
-rectangle. -/
+/-- *The estimate for one cut-off piece.* Let $`\beta(s)` be a cutoff with $`|\beta| \le 1` and
+$`|\beta'| \le M`, which vanishes with its derivative off a set {lean}`U` of $`s` on which {lean}`P`
+is {lean}`ε`-close to {lean}`P₁` for $`t \in [0, 1]`. If {lean}`P₁` satisfies the injectivity
+estimate with constant {lean}`C`, and $`8 C \varepsilon^2 \le 1`, then the $`W^{1,2}` energy of
+$`\beta \xi` is at most $`4 C (2 \|P \xi\|^2 + 2 (M \|\sigma\|)^2 \|\xi\|^2)`, the norms being
+$`L^2` norms over the rectangle. -/
 private theorem setIntegral_sobolev_smul_fst_le {P P₁ : (ℝ × ℝ → E) → ℝ × ℝ → F}
     (σ : E →L[ℝ] F) {C ε M : ℝ} (hC : 0 ≤ C) (hε : 8 * C * ε ^ 2 ≤ 1)
     (hPc : ∀ ⦃ξ : ℝ × ℝ → E⦄, ContDiff ℝ 2 ξ → Continuous (P ξ))
@@ -229,9 +247,9 @@ private theorem setIntegral_sobolev_smul_fst_le {P P₁ : (ℝ × ℝ → E) →
         gcongr
         exact setIntegral_norm_sq_smul_fst_le σ hPc hP hξ hβc hβ₁ hM a b
 
-/-- **A cutoff across the neck.** For `T > 0` there is a `C²` cutoff `β` with `0 ≤ β ≤ 1`, equal to
-`1` for `s ≤ -T` and to `0` for `s ≥ T`, whose derivative is at most `1 / T` and vanishes outside
-`(-T, T)`. -/
+/-- *A cutoff across the neck.* For $`T > 0` there is a $`C^2` cutoff $`\beta` with
+$`0 \le \beta \le 1`, equal to $`1` for $`s \le -T` and to $`0` for $`s \ge T`, whose derivative is
+at most $`1 / T` and vanishes outside $`(-T, T)`. -/
 private theorem exists_neck_cutoff {T : ℝ} (hT : 0 < T) :
     ∃ β : ℝ → ℝ, ContDiff ℝ 2 β ∧ (∀ s, 0 ≤ β s) ∧ (∀ s, β s ≤ 1) ∧ (∀ s, T ≤ s → β s = 0) ∧
       (∀ s ≤ -T, β s = 1) ∧ (∀ s, |deriv β s| ≤ 1 / T) ∧ ∀ s ∉ Ioo (-T) T, deriv β s = 0 := by
@@ -243,8 +261,9 @@ private theorem exists_neck_cutoff {T : ℝ} (hT : 0 < T) :
   · exact (hβm s hs).le
   · exact (hβa hs).trans (hβm _ le_rfl).le
 
-/-- **Splitting the energy with a cutoff.** For a `C²` cutoff `β(s)`, the `W^{1,2}` energy of a
-`C²` map `ξ` over a rectangle is at most twice the sum of the energies of `β ξ` and `(1 - β) ξ`. -/
+/-- *Splitting the energy with a cutoff.* For a $`C^2` cutoff $`\beta(s)`, the $`W^{1,2}` energy of
+a $`C^2` map {lean}`ξ` over a rectangle is at most twice the sum of the energies of $`\beta \xi` and
+$`(1 - \beta) \xi`. -/
 private theorem setIntegral_sobolev_le_add_of_cutoff {ξ : ℝ × ℝ → E} (hξ : ContDiff ℝ 2 ξ)
     {β : ℝ → ℝ} (hβ : ContDiff ℝ 2 β) (a b : ℝ) :
     ∫ z in Icc a b ×ˢ Icc (0 : ℝ) 1, (‖fderiv ℝ ξ z stdComplexLineReal‖ ^ 2 +
@@ -270,14 +289,16 @@ private theorem setIntegral_sobolev_le_add_of_cutoff {ξ : ℝ × ℝ → E} (h�
     (hξ₁.differentiable two_ne_zero z)
   rwa [← hsum] at h
 
-/-- **The uniform estimate for a spliced operator.** Let `P`, `P₁` and `P₂` be operators on maps
-`ℝ × ℝ → E` with the Leibniz rule `P (β ξ) = β P ξ + β' σ ξ` for cutoffs `β(s)`, sending `C²` maps
-to continuous maps. Suppose that `P₁` and `P₂` satisfy the injectivity estimate
-`‖ξ‖²_{W^{1,2}} ≤ C ‖P_i ξ‖²_{L²}` on `C²` maps of period one in `t` vanishing outside a strip
-`(a, b) × ℝ`, that for `t ∈ [0, 1]` the operator `P` is `ε`-close to `P₁` where `s ≤ T` and to
-`P₂` where `s ≥ -T`, and that `64 C ‖σ‖² ≤ T²` and `8 C ε² ≤ 1`. Then `P` satisfies the
-injectivity estimate with the constant `64 C`, independent of `T` and `ε`. The norms are over the
-rectangle `[a, b] × [0, 1]`. -/
+/-- *The uniform estimate for a spliced operator.* Let {lean}`P`, {lean}`P₁` and {lean}`P₂` be
+operators on maps $`\mathbb{R} \times \mathbb{R} \to E` with the Leibniz rule
+$`P (\beta \xi) = \beta P \xi + \beta' \sigma \xi` for cutoffs $`\beta(s)`, sending $`C^2` maps to
+continuous maps. Suppose that {lean}`P₁` and {lean}`P₂` satisfy the injectivity estimate
+$`\|\xi\|^2_{W^{1,2}} \le C \|P_i \xi\|^2_{L^2}` on $`C^2` maps of period one in $`t` vanishing
+outside a strip $`(a, b) \times \mathbb{R}`, that for $`t \in [0, 1]` the operator {lean}`P` is
+{lean}`ε`-close to {lean}`P₁` where $`s \le T` and to {lean}`P₂` where $`s \ge -T`, and that
+$`64 C \|\sigma\|^2 \le T^2` and $`8 C \varepsilon^2 \le 1`. Then {lean}`P` satisfies the
+injectivity estimate with the constant $`64 C`, independent of {lean}`T` and {lean}`ε`. The norms
+are over the rectangle $`[a, b] \times [0, 1]`. -/
 theorem setIntegral_sobolev_le_mul_setIntegral_of_splice {P P₁ P₂ : (ℝ × ℝ → E) → ℝ × ℝ → F}
     (σ : E →L[ℝ] F) {C ε T : ℝ} (hC : 0 ≤ C) (hT : 0 < T) (hσ : 64 * C * ‖σ‖ ^ 2 ≤ T ^ 2)
     (hε : 8 * C * ε ^ 2 ≤ 1)
@@ -339,10 +360,11 @@ theorem setIntegral_sobolev_le_mul_setIntegral_of_splice {P P₁ P₂ : (ℝ × 
     fun _ _ ↦ sq_nonneg _) hL), mul_nonneg hC (sq_nonneg (1 / T * ‖σ‖))]
 
 omit [NormedSpace ℝ F] in
-/-- **The injectivity estimate is invariant under translation.** Let `P'` be the translate of an
-operator `P` by `(c, 0)`, in the sense `P' (ξ (· + (c, 0))) z = P ξ (z + (c, 0))`. If `P` satisfies
-the injectivity estimate `‖ξ‖²_{W^{1,2}} ≤ C ‖P ξ‖²_{L²}` on `C²` sections of period one in `t`
-vanishing outside a strip, then so does `P'`, with the same constant. -/
+/-- *The injectivity estimate is invariant under translation.* Let {lean}`P'` be the translate of an
+operator {lean}`P` by $`(c, 0)`, in the sense $`P' (\xi (\cdot + (c, 0))) z = P \xi (z + (c, 0))`.
+If {lean}`P` satisfies the injectivity estimate $`\|\xi\|^2_{W^{1,2}} \le C \|P \xi\|^2_{L^2}` on
+$`C^2` sections of period one in $`t` vanishing outside a strip, then so does {lean}`P'`, with the
+same constant. -/
 theorem setIntegral_sobolev_le_mul_setIntegral_of_comp_add_right {P P' : (ℝ × ℝ → E) → ℝ × ℝ → F}
     {C : ℝ} (c : ℝ) (hP' : ∀ ξ z, P' (fun w ↦ ξ (w + (c, 0))) z = P ξ (z + (c, 0)))
     (hest : ∀ ⦃ξ : ℝ × ℝ → E⦄, ContDiff ℝ 2 ξ → (∀ s t, ξ (s, t + 1) = ξ (s, t)) →
@@ -372,10 +394,10 @@ namespace SymplecticForm
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The injectivity estimate is invariant under translation.** If the linearized Floer operator
-of the data `(J, K_s, K_t, u)` satisfies `‖ξ‖²_{W^{1,2}} ≤ C ‖D ξ‖²_{L²}` on `C²` maps of period
-one in `t` vanishing outside a strip, then so does the linearized operator of the data translated
-by `(c, 0)`, with the same constant. -/
+/-- *The injectivity estimate is invariant under translation.* If the linearized Floer operator of
+the data $`(J, K_s, K_t, u)` satisfies $`\|\xi\|^2_{W^{1,2}} \le C \|D \xi\|^2_{L^2}` on $`C^2` maps
+of period one in $`t` vanishing outside a strip, then so does the linearized operator of the data
+translated by $`(c, 0)`, with the same constant. -/
 theorem setIntegral_sobolev_le_mul_setIntegral_floerLinearization_comp_add_right
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {u : ℝ × ℝ → V} {C : ℝ} (c : ℝ)
@@ -393,13 +415,14 @@ theorem setIntegral_sobolev_le_mul_setIntegral_floerLinearization_comp_add_right
   Floer.setIntegral_sobolev_le_mul_setIntegral_of_comp_add_right c
     (fun ξ z ↦ ω.floerLinearization_comp_add_right J Ks Kt u ξ (c, 0) z) hest hξ hper hab hξ₀
 
-/-- **The uniform estimate for spliced linearized Floer operators.** Let `D`, `D₁` and `D₂` be the
-linearized Floer operators `∂s + J(z, u z) ∂t + C(z)` of three data sets, all regular enough to send
-`C²` maps to continuous maps. Suppose that `D₁` and `D₂` satisfy the injectivity estimate
-`‖ξ‖²_{W^{1,2}} ≤ C ‖D_i ξ‖²_{L²}` on `C²` maps of period one in `t` vanishing outside a strip, and
-that for `t ∈ [0, 1]` the coefficients `J(z, u z)` and `C(z)` of `D` are `ε`-close to those of
-`D₁` where `s ≤ T` and to those of `D₂` where `s ≥ -T`. If `64 C ≤ T²` and `8 C ε² ≤ 1`, then `D`
-satisfies the injectivity estimate with the constant `64 C`, independent of `T` and `ε`. -/
+/-- *The uniform estimate for spliced linearized Floer operators.* Let $`D`, $`D_1` and $`D_2` be
+the linearized Floer operators $`\partial s + J(z, u z) \partial t + C(z)` of three data sets, all
+regular enough to send $`C^2` maps to continuous maps. Suppose that $`D_1` and $`D_2` satisfy the
+injectivity estimate $`\|\xi\|^2_{W^{1,2}} \le C \|D_i \xi\|^2_{L^2}` on $`C^2` maps of period one
+in $`t` vanishing outside a strip, and that for $`t \in [0, 1]` the coefficients $`J(z, u(z))` and
+$`C(z)` of $`D` are {lean}`ε`-close to those of $`D_1` where $`s \le T` and to those of $`D_2` where
+$`s \ge -T`. If $`64 C \le T^2` and $`8 C \varepsilon^2 \le 1`, then $`D` satisfies the injectivity
+estimate with the constant $`64 C`, independent of {lean}`T` and {lean}`ε`. -/
 theorem setIntegral_sobolev_le_mul_setIntegral_floerLinearization_of_splice
     (ω : SymplecticForm V) {J J₁ J₂ : ℝ × ℝ → V → V →L[ℝ] V}
     {Ks Kt Ks₁ Kt₁ Ks₂ Kt₂ : ℝ × ℝ → V → ℝ} {u u₁ u₂ : ℝ × ℝ → V}
@@ -462,15 +485,17 @@ theorem setIntegral_sobolev_le_mul_setIntegral_floerLinearization_of_splice
     hleib hleib hleib (fun η _ z hz ht ↦ hclose (hJε₁ z hz ht) (hCε₁ z hz ht) η)
     (fun η _ z hz ht ↦ hclose (hJε₂ z hz ht) (hCε₂ z hz ht) η) hest₁ hest₂ hξ hper hab hξ₀
 
-/-- **The uniform estimate for spliced formal adjoints.** Let `D^*`, `D₁^*` and `D₂^*` be the formal
-adjoints `-(∂s + (∂t ·) ∘ J(z, u z) + (·) ∘ A(z))` of the linearized Floer operators of three data
-sets, with `A = ∂t J - C` (`floerLinearizationAdjoint_eq_neg`), all regular enough to send `C²`
-covector fields to continuous ones. Suppose that `D₁^*` and `D₂^*` satisfy the injectivity estimate
-`‖η‖²_{W^{1,2}} ≤ C ‖D_i^* η‖²_{L²}` on `C²` covector fields of period one in `t` vanishing outside
-a strip, and that for `t ∈ [0, 1]` the coefficients `J(z, u z)` and `A(z)` of `D^*` are `ε`-close to
-those of `D₁^*` where `s ≤ T` and to those of `D₂^*` where `s ≥ -T`. If `64 C ≤ T²` and
-`8 C ε² ≤ 1`, then `D^*` satisfies the injectivity estimate with the constant `64 C`, independent of
-`T` and `ε`. On the Sobolev completion such an estimate for the adjoint makes the operator onto. -/
+/-- *The uniform estimate for spliced formal adjoints.* Let $`D^*`, $`D_1^*` and $`D_2^*` be the
+formal adjoints $`-(\partial s + (\partial t \cdot) \circ J(z, u z) + (\cdot) \circ A(z))` of the
+linearized Floer operators of three data sets, with $`A = \partial t J - C`
+({name}`floerLinearizationAdjoint_eq_neg`), all regular enough to send $`C^2` covector fields to
+continuous ones. Suppose that $`D_1^*` and $`D_2^*` satisfy the injectivity estimate
+$`\|\eta\|^2_{W^{1,2}} \le C \|D_i^* \eta\|^2_{L^2}` on $`C^2` covector fields of period one in $`t`
+vanishing outside a strip, and that for $`t \in [0, 1]` the coefficients $`J(z, u(z))` and $`A(z)`
+of $`D^*` are {lean}`ε`-close to those of $`D_1^*` where $`s \le T` and to those of $`D_2^*` where
+$`s \ge -T`. If $`64 C \le T^2` and $`8 C \varepsilon^2 \le 1`, then $`D^*` satisfies the
+injectivity estimate with the constant $`64 C`, independent of {lean}`T` and {lean}`ε`. On the
+Sobolev completion such an estimate for the adjoint makes the operator onto. -/
 theorem setIntegral_sobolev_le_mul_setIntegral_floerLinearizationAdjoint_of_splice
     (ω : SymplecticForm V) {J J₁ J₂ : ℝ × ℝ → V → V →L[ℝ] V}
     {Ks Kt Ks₁ Kt₁ Ks₂ Kt₂ : ℝ × ℝ → V → ℝ} {u u₁ u₂ : ℝ × ℝ → V}

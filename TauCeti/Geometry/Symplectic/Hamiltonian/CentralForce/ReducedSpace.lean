@@ -10,75 +10,86 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Rotation
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Naturality
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ReducedSpace
 public import TauCeti.Geometry.Symplectic.Manifold.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduced spaces of planar central forces
 
-Identify the configuration plane with `ℂ`, so that the phase space of a planar particle kept away
-from the centre of force is the punctured phase space `M = {(q, p) ∈ ℂ × ℂ | q ≠ 0}`
-(`TauCeti.puncturedPhaseSpace ℂ`) with the restriction `σ` of the standard symplectic form
-`ω₀ = dq₁ ∧ dp₁ + dq₂ ∧ dp₂`. The circle acts on it by rotating positions and momenta, and this
-action is Hamiltonian with moment map `μ(x) = L(x) ψ₀`, where `L = q₁ p₂ - q₂ p₁` is the angular
-momentum and `ψ₀(ξ) = Im (ι_* ξ)` for the inclusion `ι : Circle → ℂ` (`TauCeti.imCircleLieAlgebra`,
-`TauCeti.hamiltonianTorusData_angularMomentum_puncturedPhaseSpace`). This file computes its
+Identify the configuration plane with $`\mathbb{C}`, so that the phase space of a planar particle
+kept away from the centre of force is the punctured phase space
+$`M = \{(q, p) \in \mathbb{C} \times \mathbb{C} \mid q \ne 0\}`
+({lean}`TauCeti.puncturedPhaseSpace ℂ`) with the restriction $`\sigma` of the standard symplectic
+form $`\omega_0 = dq_1 \land dp_1 + dq_2 \land dp_2`. The circle acts on it by rotating positions
+and momenta, and this action is Hamiltonian with moment map $`\mu(x) = L(x) \psi_0`, where
+$`L = q_1 p_2 - q_2 p_1` is the angular momentum and
+$`\psi_0(\xi) = \operatorname{Im}(\iota_*(\xi))` for the inclusion
+$`\iota : \operatorname{Circle} \to \mathbb{C}` ({name}`TauCeti.imCircleLieAlgebra`,
+{name}`TauCeti.hamiltonianTorusData_angularMomentum_puncturedPhaseSpace`). This file computes its
 Marsden–Weinstein–Meyer reduced spaces.
 
-The rotations act freely and properly on `M`
-(`TauCeti.stabilizer_circle_puncturedPhaseSpace_eq_bot`), so every value of `μ` is regular
-(`TauCeti.differential_surjective_angularMomentum_puncturedPhaseSpace`), and the level of
-`ℓ ψ₀` is the level `L = ℓ` of the angular momentum
-(`TauCeti.mem_levelSubMulAction_angularMomentum_iff`). For every real `ℓ`, including `ℓ = 0`,
-the reduced space `μ⁻¹(ℓ ψ₀) / S¹` of the Marsden–Weinstein–Meyer theorem is the cotangent bundle
-`T*(0, ∞) = (0, ∞) × ℝ` of the radial half-line (`TauCeti.radialPhaseSpace`), with coordinates
-`(r, p_r)` and symplectic form `dr ∧ dp_r`:
+The rotations act freely and properly on $`M`
+({name}`TauCeti.stabilizer_circle_puncturedPhaseSpace_eq_bot`), so every value of $`\mu` is regular
+({forward}`TauCeti.differential_surjective_angularMomentum_puncturedPhaseSpace`), and the level of
+$`\mathcal{l} \psi_0` is the level $`L = \mathcal{l}` of the angular momentum
+({forward}`TauCeti.mem_levelSubMulAction_angularMomentum_iff`). For every real $`\mathcal{l}`,
+including $`\mathcal{l} = 0`, the reduced space $`\mu^{-1}(\mathcal{l} \psi_0) / S^1` of the
+Marsden–Weinstein–Meyer theorem is the cotangent bundle
+$`T\cdot(0, \infty) = (0, \infty) \times \mathbb{R}` of the radial half-line
+({forward}`TauCeti.radialPhaseSpace`), with coordinates $`(r, p_r)` and symplectic form
+$`dr \land dp_r`:
 
-* the orbit of a state `(q, p)` of angular momentum `ℓ` is sent to its radius and radial momentum
-  `(‖q‖, ⟪q, p⟫ / ‖q‖)` (`TauCeti.radialProjection`) by a diffeomorphism
-  (`TauCeti.angularMomentumReducedSpaceDiffeomorph`,
-  `TauCeti.coe_angularMomentumReducedSpaceDiffeomorph_mk`);
-* this diffeomorphism pulls `dr ∧ dp_r` back to the reduced symplectic form
-  (`TauCeti.mpullback_angularMomentumReducedSpaceDiffeomorph`);
-* a central-force Hamiltonian `H = ‖p‖² / (2m) + U(‖q‖)` descends to the reduced Hamiltonian
-  `H_ℓ(r, p_r) = p_r² / (2m) + U_ℓ(r)`, with the effective potential
-  `U_ℓ(r) = ℓ² / (2 m r²) + U(r)`
-  (`TauCeti.centralForceHamiltonian_effectivePotential_angularMomentumReducedSpaceDiffeomorph_mk`).
+* the orbit of a state $`(q, p)` of angular momentum $`\mathcal{l}` is sent to its radius and radial
+  momentum $`(\|q\|, \langle q, p \rangle / \|q\|)` ({name}`TauCeti.radialProjection`) by a
+  diffeomorphism ({forward}`TauCeti.angularMomentumReducedSpaceDiffeomorph`,
+  {forward}`TauCeti.coe_angularMomentumReducedSpaceDiffeomorph_mk`);
+* this diffeomorphism pulls $`dr \land dp_r` back to the reduced symplectic form
+  ({forward}`TauCeti.mpullback_angularMomentumReducedSpaceDiffeomorph`);
+* a central-force Hamiltonian $`H = \|p\|^2 / (2m) + U(\|q\|)` descends to the reduced Hamiltonian
+  $`H_{\mathcal{l}}(r, p_r) = p_r^2 / (2m) + U_{\mathcal{l}}(r)`, with the effective potential
+  $`U_{\mathcal{l}}(r) = \mathcal{l}^2 / (2 m r^2) + U(r)`
+  ({forward}`TauCeti.centralForceHamiltonian_effectivePotential_angularMomentumReducedSpaceDiffeomorph_mk`).
 
 The diffeomorphism is obtained from the recognition of reduced spaces
-(`TauCeti.SmoothTwoForm.exists_diffeomorph_comp_eq_and_mpullback_eq`). It has two inputs.
+({name}`TauCeti.SmoothTwoForm.exists_diffeomorph_comp_eq_and_mpullback_eq`). It has two inputs.
 
-* **The fibres.** Two states with the same radius, radial momentum and angular momentum differ by
-  a rotation, and conversely (`TauCeti.exists_circle_smul_eq_iff`): `conj q * p` has real part
-  `⟪q, p⟫` and imaginary part `L`, so the rotation by `q / q'` carries `(q', p')` to `(q, p)`.
-* **The forms.** Along any smooth map `f` into the punctured phase space of an inner product
-  plane on which the angular momentum is constant, `f^* ω₀ = (r, p_r)^* (dr ∧ dp_r)`
-  (`TauCeti.mpullback_stdSymplecticForm_of_angularMomentum_eq`): in the global polar canonical
-  coordinates `(r, p_r, θ, L)` of `TauCeti.polarCanonicalDiffeomorph`, the standard form is
-  `dr ∧ dp_r + dθ ∧ dL`, and `dL` pulls back to zero.
+* *The fibres.* Two states with the same radius, radial momentum and angular momentum differ by a
+  rotation, and conversely ({name}`TauCeti.exists_circle_smul_eq_iff`):
+  $`\operatorname{conj}(q) \cdot p` has real part $`\langle q, p \rangle` and imaginary part $`L`,
+  so the rotation by $`q / q'` carries $`(q', p')` to $`(q, p)`.
+* *The forms.* Along any smooth map $`f` into the punctured phase space of an inner product plane on
+  which the angular momentum is constant, $`f^* \omega_0 = (r, p_r)^* (dr \land dp_r)`
+  ({name}`TauCeti.mpullback_stdSymplecticForm_of_angularMomentum_eq`): in the global polar canonical
+  coordinates $`(r, p_r, \theta, L)` of {name}`TauCeti.polarCanonicalDiffeomorph`, the standard form
+  is $`dr \land dp_r + d\theta \land dL`, and $`dL` pulls back to zero.
 
-The statements take as arguments the data `h`, `hreg`, `hn` and `d` from which the
-Marsden–Weinstein–Meyer theorem builds the atlases of the level and of the reduced space; `h` and
-`hreg` hold by `TauCeti.hamiltonianTorusData_angularMomentum_puncturedPhaseSpace` and
-`TauCeti.differential_surjective_angularMomentum_puncturedPhaseSpace`.
+The statements take as arguments the data $`h`, $`\mathit{hreg}`, $`\mathit{hn}` and $`d` from which
+the Marsden–Weinstein–Meyer theorem builds the atlases of the level and of the reduced space; $`h`
+and $`\mathit{hreg}` hold by
+{name}`TauCeti.hamiltonianTorusData_angularMomentum_puncturedPhaseSpace` and
+{forward}`TauCeti.differential_surjective_angularMomentum_puncturedPhaseSpace`.
 
 ## Main definitions
 
-* `TauCeti.radialPhaseSpace`: the phase space `(0, ∞) × ℝ` of the radial motion.
-* `TauCeti.angularMomentumReducedSpaceDiffeomorph`: the diffeomorphism from the reduced space at
-  angular momentum `ℓ` onto `(0, ∞) × ℝ`.
+* {forward}`TauCeti.radialPhaseSpace`: the phase space $`(0, \infty) \times \mathbb{R}` of the
+  radial motion.
+* {forward}`TauCeti.angularMomentumReducedSpaceDiffeomorph`: the diffeomorphism from the reduced
+  space at angular momentum $`\mathcal{l}` onto $`(0, \infty) \times \mathbb{R}`.
 
 ## Main results
 
-* `TauCeti.mpullback_angularMomentumReducedSpaceDiffeomorph`: the reduced space at angular
-  momentum `ℓ` is symplectomorphic to `(T*(0, ∞), dr ∧ dp_r)`.
-* `TauCeti.centralForceHamiltonian_effectivePotential_angularMomentumReducedSpaceDiffeomorph_mk`:
-  the reduced Hamiltonian is `p_r² / (2m) + U_ℓ(r)`.
+* {forward}`TauCeti.mpullback_angularMomentumReducedSpaceDiffeomorph`: the reduced space at angular
+  momentum $`\mathcal{l}` is symplectomorphic to $`(T\cdot(0, \infty), dr \land dp_r)`.
+* {forward}`TauCeti.centralForceHamiltonian_effectivePotential_angularMomentumReducedSpaceDiffeomorph_mk`:
+  the reduced Hamiltonian is $`p_r^2 / (2m) + U_{\mathcal{l}}(r)`.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 8 (the reduction of a central field to the radial
   motion in the effective potential).
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in Applied
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in Applied
   Mathematics 17, Springer, 1999, Chapter 1.7 and Chapter 11 (the rotational momentum map and the
   reduction of planar central-force problems).
 -/
@@ -100,9 +111,10 @@ local notation "𝕄" => puncturedPhaseSpace ℂ
 
 /-! ### The phase space of the radial motion -/
 
-/-- The phase space `T*(0, ∞) = (0, ∞) × ℝ` of the radial motion, with coordinates `(r, p_r)`: an
-open subset of `ℝ × ℝ`. Its area form `dr ∧ dp_r` is the pullback of
-`stdSymplecticForm (V := ℝ)` along `Subtype.val`, in the statements that use it. -/
+/-- The phase space $`T\cdot(0, \infty) = (0, \infty) \times \mathbb{R}` of the radial motion, with
+coordinates $`(r, p_r)`: an open subset of $`\mathbb{R} \times \mathbb{R}`. Its area form
+$`dr \land dp_r` is the pullback of {lean}`stdSymplecticForm (V := ℝ)` along {name}`Subtype.val`, in
+the statements that use it. -/
 def radialPhaseSpace : TopologicalSpace.Opens (ℝ × ℝ) :=
   ⟨{x | 0 < x.1}, isOpen_lt continuous_const continuous_fst⟩
 
@@ -122,9 +134,9 @@ local notation "μL" => fun x : 𝕄 ↦ angularMomentum 1 I (x : ℂ × ℂ) �
 private theorem isSymplectic_σL : SmoothTwoForm.IsSymplectic (σL) :=
   SmoothTwoForm.IsSymplectic.mpullback_subtype_val (SymplecticForm.isSymplectic_constSmooth _) _
 
-/-- **Every value of the rotational moment map is regular.** Since the rotations act freely on the
-punctured planar phase space, the differential of the moment map `x ↦ L(x) ψ₀` is onto at every
-point. -/
+/-- *Every value of the rotational moment map is regular.* Since the rotations act freely on the
+punctured planar phase space, the differential of the moment map $`x \mapsto L(x) \psi_0` is onto at
+every point. -/
 theorem differential_surjective_angularMomentum_puncturedPhaseSpace
     (h : SmoothTwoForm.IsEquivariantMomentMap (σL) μL) (x : 𝕄) :
     Surjective (h.differential x) :=
@@ -139,9 +151,9 @@ instance (h : SmoothTwoForm.IsEquivariantMomentMap (σL) μL)
       (h.levelSubMulAction c) :=
   h.isCancelSMul_levelSubMulAction fun x _ ↦ stabilizer_circle_puncturedPhaseSpace_eq_bot x
 
-/-- **The levels of the rotational moment map are the levels of the angular momentum.** A state of
-the punctured planar phase space lies on the level of `ℓ ψ₀` exactly when its angular momentum is
-`ℓ`. -/
+/-- *The levels of the rotational moment map are the levels of the angular momentum.* A state of the
+punctured planar phase space lies on the level of $`\mathcal{l} \psi_0` exactly when its angular
+momentum is {lean}`ℓ`. -/
 theorem mem_levelSubMulAction_angularMomentum_iff
     {h : SmoothTwoForm.IsEquivariantMomentMap (σL) μL} {ℓ : ℝ} {x : 𝕄} :
     x ∈ h.levelSubMulAction (ℓ • imCircleLieAlgebra) ↔ angularMomentum 1 I (x : ℂ × ℂ) = ℓ := by
@@ -160,15 +172,15 @@ variable {ℓ : ℝ} {h : SmoothTwoForm.IsEquivariantMomentMap (σL) μL}
   (d : Lie.EmbeddedLieSubgroupData (𝓡 1)
     ((Lie.coadjointRepresentation ℝ (𝓡 1) Circle).stabilizer (ℓ • imCircleLieAlgebra)) F)
 
-/-- The radius and radial momentum of a state on the level of `ℓ ψ₀`. -/
+/-- The radius and radial momentum of a state on the level of $`\mathcal{l} \psi_0`. -/
 private def levelRadialProjection (z : h.levelSubMulAction (ℓ • imCircleLieAlgebra)) :
     radialPhaseSpace :=
   ⟨radialProjection ((z : 𝕄) : ℂ × ℂ), by
     rw [mem_radialPhaseSpace, radialProjection_fst]
     exact norm_pos_iff.2 (mem_puncturedPhaseSpace.1 (z : 𝕄).property)⟩
 
-/-- Every point `(r, p_r)` with `r > 0` is the radius and radial momentum of the state
-`(r, p_r + (ℓ / r) i)` of angular momentum `ℓ`. -/
+/-- Every point $`(r, p_r)` with $`r > 0` is the radius and radial momentum of the state
+$`(r, p_r + (\mathcal{l} / r) i)` of angular momentum {lean}`ℓ`. -/
 private theorem levelRadialProjection_surjective :
     Surjective (levelRadialProjection (ℓ := ℓ) (h := h)) := by
   rintro ⟨⟨r, s⟩, hr⟩
@@ -204,8 +216,8 @@ private theorem levelRadialProjection_eq_iff (z z' : h.levelSubMulAction (ℓ �
   exact (and_iff_left rfl).symm
 
 include hreg hn d in
-/-- The reduced space at angular momentum `ℓ` is recognized as `(T*(0, ∞), dr ∧ dp_r)` through
-the radius and the radial momentum. -/
+/-- The reduced space at angular momentum {lean}`ℓ` is recognized as
+$`(T\cdot(0, \infty), dr \land dp_r)` through the radius and the radial momentum. -/
 private theorem exists_reducedSpace_diffeomorph :
     letI := h.levelSubMulActionChartedSpace (ℓ • imCircleLieAlgebra) hreg hn
     letI := h.orbitRelQuotientChartedSpace (ℓ • imCircleLieAlgebra) hreg hn d
@@ -270,17 +282,19 @@ private theorem exists_reducedSpace_diffeomorph :
     (fun _ ↦ hp.surjective_mfderiv (by simp) _) (hη₀.trans hη.symm)
 
 variable (h) in
-/-- **The reduced space of planar central forces at angular momentum `ℓ`.** For every real `ℓ`,
-the Marsden–Weinstein–Meyer reduced space `μ⁻¹(ℓ ψ₀) / S¹` of the rotations of the punctured
-planar phase space, with the atlas of the Marsden–Weinstein–Meyer theorem, is diffeomorphic to the
-phase space `(0, ∞) × ℝ` of the radial motion. The diffeomorphism sends the orbit of a state
-`(q, p)` of angular momentum `ℓ` to its radius and radial momentum `(‖q‖, ⟪q, p⟫ / ‖q‖)`
-(`TauCeti.coe_angularMomentumReducedSpaceDiffeomorph_mk`), and it carries the reduced symplectic
-form to `dr ∧ dp_r` (`TauCeti.mpullback_angularMomentumReducedSpaceDiffeomorph`).
+/-- *The reduced space of planar central forces at angular momentum {lean}`ℓ`.* For every real
+{lean}`ℓ`, the Marsden–Weinstein–Meyer reduced space $`\mu^{-1}(\mathcal{l} \psi_0) / S^1` of the
+rotations of the punctured planar phase space, with the atlas of the Marsden–Weinstein–Meyer
+theorem, is diffeomorphic to the phase space $`(0, \infty) \times \mathbb{R}` of the radial motion.
+The diffeomorphism sends the orbit of a state $`(q, p)` of angular momentum {lean}`ℓ` to its radius
+and radial momentum $`(\|q\|, \langle q, p \rangle / \|q\|)`
+({forward}`TauCeti.coe_angularMomentumReducedSpaceDiffeomorph_mk`), and it carries the reduced
+symplectic form to $`dr \land dp_r`
+({forward}`TauCeti.mpullback_angularMomentumReducedSpaceDiffeomorph`).
 
-The hypotheses `h` and `hreg` are those of the atlas: they hold by
-`TauCeti.hamiltonianTorusData_angularMomentum_puncturedPhaseSpace` and
-`TauCeti.differential_surjective_angularMomentum_puncturedPhaseSpace`. -/
+The hypotheses {lean}`h` and {lean}`hreg` are those of the atlas: they hold by
+{name}`TauCeti.hamiltonianTorusData_angularMomentum_puncturedPhaseSpace` and
+{name}`TauCeti.differential_surjective_angularMomentum_puncturedPhaseSpace`. -/
 def angularMomentumReducedSpaceDiffeomorph :
     letI := h.orbitRelQuotientChartedSpace (ℓ • imCircleLieAlgebra) hreg hn d
     MulAction.orbitRel.Quotient
@@ -289,9 +303,10 @@ def angularMomentumReducedSpaceDiffeomorph :
         ≃ₘ⟮𝓘(ℝ, ProperSMul.QuotientModelSpace F (Fin n → ℝ)), 𝓘(ℝ, ℝ × ℝ)⟯ radialPhaseSpace :=
   (exists_reducedSpace_diffeomorph hreg hn d).choose
 
-/-- **The reduced space at angular momentum `ℓ`, in coordinates.** The diffeomorphism
-`μ⁻¹(ℓ ψ₀) / S¹ ≅ (0, ∞) × ℝ` sends the orbit of a state `(q, p)` of angular momentum `ℓ` to its
-radius and radial momentum `(‖q‖, ⟪q, p⟫ / ‖q‖)`. -/
+/-- *The reduced space at angular momentum {lean}`ℓ`, in coordinates.* The diffeomorphism
+$`\mu^{-1}(\mathcal{l} \psi_0) / S^1 \cong (0, \infty) \times \mathbb{R}` sends the orbit of a state
+$`(q, p)` of angular momentum {lean}`ℓ` to its radius and radial momentum
+$`(\|q\|, \langle q, p \rangle / \|q\|)`. -/
 theorem coe_angularMomentumReducedSpaceDiffeomorph_mk
     (z : h.levelSubMulAction (ℓ • imCircleLieAlgebra)) :
     letI := h.orbitRelQuotientChartedSpace (ℓ • imCircleLieAlgebra) hreg hn d
@@ -299,13 +314,14 @@ theorem coe_angularMomentumReducedSpaceDiffeomorph_mk
       radialProjection ((z : 𝕄) : ℂ × ℂ) :=
   congrArg Subtype.val ((exists_reducedSpace_diffeomorph hreg hn d).choose_spec.1 z)
 
-/-- **Reduction of planar central forces: the symplectic forms.** The diffeomorphism
-`μ⁻¹(ℓ ψ₀) / S¹ ≅ (0, ∞) × ℝ` pulls the area form `dr ∧ dp_r` back to the reduced symplectic form
-`η` of the Marsden–Weinstein–Meyer theorem, the form on the reduced space with `π^* η = i^* σ` for
-the orbit projection `π` and the inclusion `i` of the level into the punctured phase space
-(`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback` in
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). So the reduced space is symplectomorphic to the
-cotangent bundle `(T*(0, ∞), dr ∧ dp_r)` of the radial half-line. -/
+/-- *Reduction of planar central forces: the symplectic forms.* The diffeomorphism
+$`\mu^{-1}(\mathcal{l} \psi_0) / S^1 \cong (0, \infty) \times \mathbb{R}` pulls the area form
+$`dr \land dp_r` back to the reduced symplectic form {lean}`η` of the Marsden–Weinstein–Meyer
+theorem, the form on the reduced space with $`\pi^* \eta = i^* \sigma` for the orbit projection
+$`\pi` and the inclusion $`i` of the level into the punctured phase space
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback)}`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`
+in {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). So the reduced space is symplectomorphic
+to the cotangent bundle $`(T\cdot(0, \infty), dr \land dp_r)` of the radial half-line. -/
 theorem mpullback_angularMomentumReducedSpaceDiffeomorph :
     letI := h.levelSubMulActionChartedSpace (ℓ • imCircleLieAlgebra) hreg hn
     letI := h.orbitRelQuotientChartedSpace (ℓ • imCircleLieAlgebra) hreg hn d
@@ -325,10 +341,11 @@ theorem mpullback_angularMomentumReducedSpaceDiffeomorph :
             (SymplecticForm.constSmooth (stdSymplecticForm (V := ℝ)))) = η :=
   (exists_reducedSpace_diffeomorph hreg hn d).choose_spec.2
 
-/-- **Reduction of planar central forces: the reduced Hamiltonian.** On the level of angular
-momentum `ℓ`, a central-force Hamiltonian `H = ‖p‖² / (2m) + U(‖q‖)` is the reduced Hamiltonian
-`H_ℓ(r, p_r) = p_r² / (2m) + U_ℓ(r)` of the image of the orbit in `(0, ∞) × ℝ`, with the effective
-potential `U_ℓ(r) = ℓ² / (2 m r²) + U(r)`. -/
+/-- *Reduction of planar central forces: the reduced Hamiltonian.* On the level of angular momentum
+{lean}`ℓ`, a central-force Hamiltonian $`H = \|p\|^2 / (2m) + U(\|q\|)` is the reduced Hamiltonian
+$`H_{\mathcal{l}}(r, p_r) = p_r^2 / (2m) + U_{\mathcal{l}}(r)` of the image of the orbit in
+$`(0, \infty) \times \mathbb{R}`, with the effective potential
+$`U_{\mathcal{l}}(r) = \mathcal{l}^2 / (2 m r^2) + U(r)`. -/
 theorem centralForceHamiltonian_effectivePotential_angularMomentumReducedSpaceDiffeomorph_mk
     (m : ℝ) (U : ℝ → ℝ) (z : h.levelSubMulAction (ℓ • imCircleLieAlgebra)) :
     letI := h.orbitRelQuotientChartedSpace (ℓ • imCircleLieAlgebra) hreg hn d

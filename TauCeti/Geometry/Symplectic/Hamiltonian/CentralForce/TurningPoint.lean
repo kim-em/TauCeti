@@ -8,47 +8,55 @@ module
 public import TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Radial
 public import TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.RadialAction
 import TauCeti.MeasureTheory.Function.Jacobian.OneDim
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial motion between simple turning points
 
-A particle of mass `m > 0` with angular momentum `ℓ` in a central potential `U` moves radially
-according to the reduced Hamiltonian `H_ℓ(r, p_r) = p_r² / (2m) + U_ℓ(r)` on the half-line `r > 0`,
-with effective potential `U_ℓ(r) = ℓ² / (2 m r²) + U(r)` (`TauCeti.effectivePotential`). At energy
-`E` the absolute radial momentum is `|p_r| = √(2 m (E - U_ℓ(r)))`
-(`TauCeti.absRadialMomentum_eq_abs`), and the classical quadratures between two radii `r₁ < r₂`
-are the radial period `TauCeti.radialPeriod`, twice `∫ m dr / |p_r| = ∫ dr / √((2 / m) (E - U_ℓ))`,
-and the apsidal angle `TauCeti.apsidalAngle`, `∫ ℓ dr / (r² |p_r|)`.
+A particle of mass $`m > 0` with angular momentum $`\mathcal{l}` in a central potential $`U` moves
+radially according to the reduced Hamiltonian
+$`H_{\mathcal{l}}(r, p_r) = p_r^2 / (2m) + U_{\mathcal{l}}(r)` on the half-line $`r > 0`, with
+effective potential $`U_{\mathcal{l}}(r) = \mathcal{l}^2 / (2 m r^2) + U(r)`
+({name}`TauCeti.effectivePotential`). At energy $`E` the absolute radial momentum is
+$`|p_r| = \sqrt{2 m (E - U_{\mathcal{l}}(r))}` ({forward}`TauCeti.absRadialMomentum_eq_abs`), and
+the classical quadratures between two radii $`r_1 < r_2` are the radial period
+{name}`TauCeti.radialPeriod`, twice
+$`\int m \, dr / |p_r| = \int dr / \sqrt{(2 / m) (E - U_{\mathcal{l}})}`, and the apsidal angle
+{name}`TauCeti.apsidalAngle`, $`\int \mathcal{l} \, dr / (r^2 |p_r|)`.
 
 This file treats an arbitrary potential, rather than the closed forms for the Kepler problem and the
-isotropic oscillator in `TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.RadialAction`.
+isotropic oscillator in {module}`TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.RadialAction`.
 
-* **Convergence.** The integrands are unbounded at turning points, where `U_ℓ(rᵢ) = E`. At *simple*
-  turning points, `U_ℓ'(rᵢ) ≠ 0`, with `U_ℓ < E` in between, the radicand `2 m (E - U_ℓ)` dominates
-  a multiple of `(r - r₁) (r₂ - r)`, and both quadratures converge
-  (`TauCeti.intervalIntegrable_div_absRadialMomentum`,
-  `TauCeti.intervalIntegrable_div_sq_mul_absRadialMomentum`). The time integrand `m / |p_r|` is
-  positive where `U_ℓ < E` (`TauCeti.div_absRadialMomentum_pos`), so the radial period is positive
-  (`TauCeti.radialPeriod_pos`).
-* **Time and angle.** Along an integral curve `(r(t), p_r(t))` of the reduced Hamiltonian vector
-  field with energy `E`, suppose the radius moves from one of `r₁`, `r₂` to the other during
-  `[t₁, t₂]` and stays strictly between them meanwhile, where `U_ℓ < E`. The energy is conserved and
-  `p_r` does not vanish, so `r` is monotone and `dt = m dr / |p_r|`. Hence the elapsed time is the
-  quadrature, `t₂ - t₁ = ∫_{r₁}^{r₂} m dr / |p_r|`
-  (`TauCeti.sub_eq_integral_div_absRadialMomentum`). If moreover `θ' = ℓ / (m r²)`, the polar
-  Hamilton equation of the angle (`TauCeti.hasDerivAt_polarCanonical_comp`), the angle swept is the
-  apsidal angle (`TauCeti.sub_eq_apsidalAngle`). These identities need no hypothesis on the
-  derivative of `U_ℓ` at `r₁` and `r₂`.
-* **The radial period.** For a full radial oscillation, from one turning radius to the other and
+* *Convergence.* The integrands are unbounded at turning points, where $`U_{\mathcal{l}}(r_i) = E`.
+  At _simple_ turning points, $`U_{\mathcal{l}}'(r_i) \ne 0`, with $`U_{\mathcal{l}} < E` in
+  between, the radicand $`2 m (E - U_{\mathcal{l}})` dominates a multiple of $`(r - r_1) (r_2 - r)`,
+  and both quadratures converge ({forward}`TauCeti.intervalIntegrable_div_absRadialMomentum`,
+  {forward}`TauCeti.intervalIntegrable_div_sq_mul_absRadialMomentum`). The time integrand
+  $`m / |p_r|` is positive where $`U_{\mathcal{l}} < E`
+  ({forward}`TauCeti.div_absRadialMomentum_pos`), so the radial period is positive
+  ({forward}`TauCeti.radialPeriod_pos`).
+* *Time and angle.* Along an integral curve $`(r(t), p_r(t))` of the reduced Hamiltonian vector
+  field with energy $`E`, suppose the radius moves from one of $`r_1`, $`r_2` to the other during
+  $`[t_1, t_2]` and stays strictly between them meanwhile, where $`U_{\mathcal{l}} < E`. The energy
+  is conserved and $`p_r` does not vanish, so $`r` is monotone and $`dt = m dr / |p_r|`. Hence the
+  elapsed time is the quadrature, $`t_2 - t_1 = \int_{r_1}^{r_2} m dr / |p_r|`
+  ({forward}`TauCeti.sub_eq_integral_div_absRadialMomentum`). If moreover
+  $`\theta' = \mathcal{l} / (m r^2)`, the polar Hamilton equation of the angle
+  ({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Polar")}`TauCeti.hasDerivAt_polarCanonical_comp`),
+  the angle swept is the apsidal angle ({forward}`TauCeti.sub_eq_apsidalAngle`). These identities
+  need no hypothesis on the derivative of $`U_{\mathcal{l}}` at $`r_1` and $`r_2`.
+* *The radial period.* For a full radial oscillation, from one turning radius to the other and
   back, the elapsed time is the radial period, twice the time integral between the turning points
-  (`TauCeti.sub_eq_radialPeriod`), and the angle swept is twice the apsidal angle
-  (`TauCeti.sub_eq_two_mul_apsidalAngle`).
+  ({forward}`TauCeti.sub_eq_radialPeriod`), and the angle swept is twice the apsidal angle
+  ({forward}`TauCeti.sub_eq_two_mul_apsidalAngle`).
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Sections 4 and 8.
-* L. D. Landau, E. M. Lifshitz, *Mechanics*, 3rd ed., Pergamon, 1976, Sections 11 and 14.
+* L. D. Landau, E. M. Lifshitz, _Mechanics_, 3rd ed., Pergamon, 1976, Sections 11 and 14.
 -/
 
 public section
@@ -59,7 +67,7 @@ namespace TauCeti
 
 variable {m ℓ E r₁ r₂ : ℝ} {U : ℝ → ℝ}
 
-/-- For a nonzero mass, the absolute radial momentum is `√(2 m (E - U_ℓ(r)))`. -/
+/-- For a nonzero mass, the absolute radial momentum is $`\sqrt{2 m (E - U_{\mathcal{l}}(r))}`. -/
 theorem absRadialMomentum_eq_sqrt (hm : m ≠ 0) (r : ℝ) :
     absRadialMomentum m U ℓ E r = √(2 * m * (E - effectivePotential m ℓ U r)) := by
   rw [absRadialMomentum_def, effectivePotential_apply]
@@ -69,8 +77,8 @@ theorem absRadialMomentum_eq_sqrt (hm : m ≠ 0) (r : ℝ) :
   · field_simp
     ring
 
-/-- On the level `E` of the reduced Hamiltonian, the absolute radial momentum at a radius `r > 0`
-is `|p_r|`. -/
+/-- On the level {lean}`E` of the reduced Hamiltonian, the absolute radial momentum at a radius
+$`r > 0` is $`|p_r|`. -/
 theorem absRadialMomentum_eq_abs (hm : m ≠ 0) {r p : ℝ} (hr : 0 < r)
     (hE : centralForceHamiltonian m (effectivePotential m ℓ U) (r, p) = E) :
     absRadialMomentum m U ℓ E r = |p| := by
@@ -80,8 +88,8 @@ theorem absRadialMomentum_eq_abs (hm : m ≠ 0) {r p : ℝ} (hr : 0 < r)
   field_simp
   ring
 
-/-- Where the effective potential is below `E`, the integrand `m / |p_r|` of the time quadrature is
-positive. -/
+/-- Where the effective potential is below {lean}`E`, the integrand $`m / |p_r|` of the time
+quadrature is positive. -/
 theorem div_absRadialMomentum_pos (hm : 0 < m) {r : ℝ} (hr : effectivePotential m ℓ U r < E) :
     0 < m / absRadialMomentum m U ℓ E r := by
   rw [absRadialMomentum_eq_sqrt hm.ne']
@@ -91,11 +99,11 @@ theorem div_absRadialMomentum_pos (hm : 0 < m) {r : ℝ} (hr : effectivePotentia
 
 section Convergence
 
-/-- **The time quadrature converges at simple turning points.** Let `0 < r₁ < r₂` with
-`U_ℓ < E` in between, and suppose that each `rᵢ` that is a turning point of energy `E`,
-`U_ℓ(rᵢ) = E`, is a simple one: the effective potential has a nonzero one-sided derivative there.
-Then `r ↦ m / |p_r|` is interval integrable on `[r₁, r₂]`, although it is unbounded at a turning
-point. -/
+/-- *The time quadrature converges at simple turning points.* Let $`0 < r_1 < r_2` with
+$`U_{\mathcal{l}} < E` in between, and suppose that each $`r_i` that is a turning point of energy
+{lean}`E`, $`U_{\mathcal{l}}(r_i) = E`, is a simple one: the effective potential has a nonzero
+one-sided derivative there. Then $`r \mapsto m / |p_r|` is interval integrable on $`[r_1, r_2]`,
+although it is unbounded at a turning point. -/
 theorem intervalIntegrable_div_absRadialMomentum (hm : 0 < m) (hr₁ : 0 < r₁) (h₁₂ : r₁ < r₂)
     (hU : ContinuousOn U (Icc r₁ r₂))
     (hlt : ∀ r ∈ Ioo r₁ r₂, effectivePotential m ℓ U r < E)
@@ -123,9 +131,9 @@ theorem intervalIntegrable_div_absRadialMomentum (hm : 0 < m) (hr₁ : 0 < r₁)
   convert h.const_mul m using 2 with r
   rw [absRadialMomentum_eq_sqrt hm.ne', mul_one_div]
 
-/-- **The angle quadrature converges at simple turning points.** Under the hypotheses of
-`TauCeti.intervalIntegrable_div_absRadialMomentum`, `r ↦ ℓ / (r² |p_r|)` is interval integrable on
-`[r₁, r₂]`. -/
+/-- *The angle quadrature converges at simple turning points.* Under the hypotheses of
+{name}`TauCeti.intervalIntegrable_div_absRadialMomentum`, $`r \mapsto \mathcal{l} / (r^2 |p_r|)` is
+interval integrable on $`[r_1, r_2]`. -/
 theorem intervalIntegrable_div_sq_mul_absRadialMomentum (hm : 0 < m) (hr₁ : 0 < r₁)
     (h₁₂ : r₁ < r₂) (hU : ContinuousOn U (Icc r₁ r₂))
     (hlt : ∀ r ∈ Ioo r₁ r₂, effectivePotential m ℓ U r < E)
@@ -142,9 +150,9 @@ theorem intervalIntegrable_div_sq_mul_absRadialMomentum (hm : 0 < m) (hr₁ : 0 
   convert h using 2 with r
   rw [div_mul_div_comm, mul_assoc, mul_comm ℓ m, mul_div_mul_left _ _ hm.ne']
 
-/-- **The radial period is positive.** Under the hypotheses of
-`TauCeti.intervalIntegrable_div_absRadialMomentum`, the radial period, twice the time quadrature
-`∫_{r₁}^{r₂} m dr / |p_r|`, is positive. -/
+/-- *The radial period is positive.* Under the hypotheses of
+{name}`TauCeti.intervalIntegrable_div_absRadialMomentum`, the radial period, twice the time
+quadrature $`\int_{r_1}^{r_2} m dr / |p_r|`, is positive. -/
 theorem radialPeriod_pos (hm : 0 < m) (hr₁ : 0 < r₁) (h₁₂ : r₁ < r₂)
     (hU : ContinuousOn U (Icc r₁ r₂))
     (hlt : ∀ r ∈ Ioo r₁ r₂, effectivePotential m ℓ U r < E)
@@ -167,7 +175,7 @@ section Motion
 variable {γ : ℝ → ℝ × ℝ} {t₁ t₂ : ℝ}
 
 /-- The hypotheses shared by the time and angle formulas along one leg of the radial motion give
-the change of variables from time to radius with `|p_r| = |p_r|(r)`. -/
+the change of variables from time to radius with $`|p_r| = |p_r|(r)`. -/
 private theorem leg_data (hm : 0 < m) (ht : t₁ ≤ t₂)
     (hγ : ∀ t ∈ Icc t₁ t₂, HasDerivAt γ ((stdSymplecticForm (V := ℝ)).hamiltonianVectorField
       (centralForceHamiltonian m (effectivePotential m ℓ U)) (γ t)) t)
@@ -201,13 +209,14 @@ private theorem leg_data (hm : 0 < m) (ht : t₁ ≤ t₂)
     (fun t htI ↦ div_ne_zero (hp t htI).2 hm.ne') hends hmem g]
   simp only [smul_eq_mul, abs_div, abs_of_pos hm]
 
-/-- **The time between turning radii is the radial quadrature.** Let `(r(t), p_r(t))` be an
-integral curve on `[t₁, t₂]`, in the half-line `r > 0`, of the Hamiltonian vector field of the
-reduced Hamiltonian `H_ℓ(r, p_r) = p_r² / (2m) + U_ℓ(r)`, with energy `E`. Suppose the radius moves
-from one of `r₁`, `r₂` to the other and stays strictly between them, where `U_ℓ < E`. Then the
-elapsed time is
+/-- *The time between turning radii is the radial quadrature.* Let $`(r(t), p_r(t))` be an integral
+curve on $`[t_1, t_2]`, in the half-line $`r > 0`, of the Hamiltonian vector field of the reduced
+Hamiltonian $`H_{\mathcal{l}}(r, p_r) = p_r^2 / (2m) + U_{\mathcal{l}}(r)`, with energy {lean}`E`.
+Suppose the radius moves from one of {lean}`r₁`, {lean}`r₂` to the other and stays strictly between
+them, where $`U_{\mathcal{l}} < E`. Then the elapsed time is
 
-`t₂ - t₁ = ∫_{r₁}^{r₂} m dr / |p_r| = ∫_{r₁}^{r₂} dr / √((2 / m) (E - U_ℓ(r)))`. -/
+$`t_2 - t_1 = \int_{r_1}^{r_2} m \, dr / |p_r| = \int_{r_1}^{r_2} dr / \sqrt{(2 / m) (E - U_{\mathcal{l}}(r))}`.
+-/
 theorem sub_eq_integral_div_absRadialMomentum (hm : 0 < m) (ht : t₁ ≤ t₂)
     (hγ : ∀ t ∈ Icc t₁ t₂, HasDerivAt γ ((stdSymplecticForm (V := ℝ)).hamiltonianVectorField
       (centralForceHamiltonian m (effectivePotential m ℓ U)) (γ t)) t)
@@ -223,11 +232,12 @@ theorem sub_eq_integral_div_absRadialMomentum (hm : 0 < m) (ht : t₁ ≤ t₂)
   rw [(hp t htI).1]
   field_simp [abs_ne_zero.2 (hp t htI).2]
 
-/-- **The angle swept between turning radii is the apsidal angle.** Under the hypotheses of
-`TauCeti.sub_eq_integral_div_absRadialMomentum`, let `θ` satisfy the polar Hamilton equation
-`θ' = ℓ / (m r²)`. Then the angle swept while the radius moves between `r₁` and `r₂` is
+/-- *The angle swept between turning radii is the apsidal angle.* Under the hypotheses of
+{name}`TauCeti.sub_eq_integral_div_absRadialMomentum`, let {lean}`θ` satisfy the polar Hamilton
+equation $`\theta' = \mathcal{l} / (m r^2)`. Then the angle swept while the radius moves between
+{lean}`r₁` and {lean}`r₂` is
 
-`θ(t₂) - θ(t₁) = ∫_{r₁}^{r₂} ℓ dr / (r² |p_r|)`. -/
+$`\theta(t_2) - \theta(t_1) = \int_{r_1}^{r_2} \mathcal{l} dr / (r^2 |p_r|)`. -/
 theorem sub_eq_apsidalAngle (hm : 0 < m) (ht : t₁ ≤ t₂)
     (hγ : ∀ t ∈ Icc t₁ t₂, HasDerivAt γ ((stdSymplecticForm (V := ℝ)).hamiltonianVectorField
       (centralForceHamiltonian m (effectivePotential m ℓ U)) (γ t)) t)
@@ -250,11 +260,12 @@ theorem sub_eq_apsidalAngle (hm : 0 < m) (ht : t₁ ≤ t₂)
   rw [(hp t htI).1]
   field_simp [abs_ne_zero.2 (hp t htI).2]
 
-/-- **A full radial oscillation lasts one radial period.** Let `(r(t), p_r(t))` be an integral curve
-on `[t₁, t₃]`, in the half-line `r > 0`, of the Hamiltonian vector field of the reduced Hamiltonian,
-with energy `E`. Suppose the radius moves from one of `r₁`, `r₂` to the other during `[t₁, t₂]`
-and back during `[t₂, t₃]`, staying strictly between them, where `U_ℓ < E`, except at these
-times. Then `t₃ - t₁` is the radial period, twice the time integral between the turning radii. -/
+/-- *A full radial oscillation lasts one radial period.* Let $`(r(t), p_r(t))` be an integral curve
+on $`[t_1, t_3]`, in the half-line $`r > 0`, of the Hamiltonian vector field of the reduced
+Hamiltonian, with energy {lean}`E`. Suppose the radius moves from one of {lean}`r₁`, {lean}`r₂` to
+the other during $`[t_1, t_2]` and back during $`[t_2, t_3]`, staying strictly between them, where
+$`U_{\mathcal{l}} < E`, except at these times. Then $`t_3 - t_1` is the radial period, twice the
+time integral between the turning radii. -/
 theorem sub_eq_radialPeriod (hm : 0 < m) {t₃ : ℝ} (ht₁₂ : t₁ ≤ t₂) (ht₂₃ : t₂ ≤ t₃)
     (hγ : ∀ t ∈ Icc t₁ t₃, HasDerivAt γ ((stdSymplecticForm (V := ℝ)).hamiltonianVectorField
       (centralForceHamiltonian m (effectivePotential m ℓ U)) (γ t)) t)
@@ -277,9 +288,9 @@ theorem sub_eq_radialPeriod (hm : 0 < m) {t₃ : ℝ} (ht₁₂ : t₁ ≤ t₂)
   rw [radialPeriod_def]
   linarith
 
-/-- **The angle swept in a full radial oscillation is twice the apsidal angle.** Under the
-hypotheses of `TauCeti.sub_eq_radialPeriod`, if `θ' = ℓ / (m r²)` on `[t₁, t₃]`, then
-`θ(t₃) - θ(t₁) = 2 Δθ`, where `Δθ` is the apsidal angle. -/
+/-- *The angle swept in a full radial oscillation is twice the apsidal angle.* Under the hypotheses
+of {name}`TauCeti.sub_eq_radialPeriod`, if $`\theta' = \mathcal{l} / (m r^2)` on $`[t_1, t_3]`, then
+$`\theta(t_3) - \theta(t_1) = 2 \Delta\theta`, where $`\Delta\theta` is the apsidal angle. -/
 theorem sub_eq_two_mul_apsidalAngle (hm : 0 < m) {t₃ : ℝ} (ht₁₂ : t₁ ≤ t₂) (ht₂₃ : t₂ ≤ t₃)
     (hγ : ∀ t ∈ Icc t₁ t₃, HasDerivAt γ ((stdSymplecticForm (V := ℝ)).hamiltonianVectorField
       (centralForceHamiltonian m (effectivePotential m ℓ U)) (γ t)) t)

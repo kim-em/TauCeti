@@ -9,54 +9,61 @@ public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Fredholm
 import TauCeti.Analysis.Calculus.ContDiff.Prod
 import TauCeti.Geometry.Symplectic.Floer.Continuation
 import TauCeti.Geometry.Symplectic.Floer.Continuation.SemiFredholm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy invariance of the index of the linearized Floer operator
 
-Let `D_u : W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)` be the Sobolev realization
-(`TauCeti.SymplecticForm.floerSobolevOperator`) of the linearized Floer operator along a map
-`u : ℝ × ℝ → V` into a finite-dimensional symplectic inner product space, for Floer data
-`(J, K_s, K_t)` that are `C¹` (with `C²` Hamiltonians), compatible with `ω`, and cylindrical near
-the ends (`TauCeti.Floer.IsCylindricalNearEnds`) with end Hamiltonians `H₋` and `H₊`, along which
-`u` is asymptotic to nondegenerate one-periodic orbits `x₋` and `x₊`.
-`TauCeti.Geometry.Symplectic.Floer.Sobolev.Fredholm` shows that the Fredholm property and the index
-of `D_u` depend only on `H±` and `x±`. This file shows that they depend on the end Hamiltonians
-only through their homotopy class: if `H±_μ`, `0 ≤ μ ≤ 1`, are homotopies of end Hamiltonians,
-jointly `C²` in the parameter, the time and the point, along which `x±` stay nondegenerate
-one-periodic orbits, then the operator of data with ends `H±_0` along `u` is Fredholm exactly
-when the operator of data with ends `H±_1` along a second map `u'` asymptotic to the same orbits
-is (`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_iff_of_homotopy`), and then the two
-have the same index (`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_of_homotopy`). The
-almost complex structures, the Hamiltonians away from the ends and the maps are arbitrary on
-both sides. This is the homotopy axiom of the index: together with its catenation under gluing
-and its normalization at the constant orbits of a small Hamiltonian, it is how the index is
-identified with a difference of Conley–Zehnder indices, which satisfy the same homotopy axiom
-(`TauCeti.GLSymplectic.conleyZehnderIndex_eq_of_homotopy_of_not_hasEigenvalue_one`).
+Let $`D_u : W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)` be the Sobolev
+realization ({name}`TauCeti.SymplecticForm.floerSobolevOperator`) of the linearized Floer operator
+along a map $`u : \mathbb{R} \times \mathbb{R} \to V` into a finite-dimensional symplectic inner
+product space, for Floer data $`(J, K_s, K_t)` that are $`C^1` (with $`C^2` Hamiltonians),
+compatible with $`\omega`, and cylindrical near the ends
+({name}`TauCeti.Floer.IsCylindricalNearEnds`) with end Hamiltonians $`H_-` and $`H_+`, along which
+$`u` is asymptotic to nondegenerate one-periodic orbits $`x_-` and $`x_+`.
+{module}`TauCeti.Geometry.Symplectic.Floer.Sobolev.Fredholm` shows that the Fredholm property and
+the index of $`D_u` depend only on $`H\pm` and $`x\pm`. This file shows that they depend on the end
+Hamiltonians only through their homotopy class: if $`{H_\pm}_{\mu}`, $`0 \le \mu \le 1`, are
+homotopies of end Hamiltonians, jointly $`C^2` in the parameter, the time and the point, along which
+$`x\pm` stay nondegenerate one-periodic orbits, then the operator of data with ends $`{H_\pm}_{0}`
+along $`u` is Fredholm exactly when the operator of data with ends $`{H_\pm}_{1}` along a second map
+$`u'` asymptotic to the same orbits is
+({forward}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_iff_of_homotopy`), and then the
+two have the same index
+({forward}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_of_homotopy`). The almost complex
+structures, the Hamiltonians away from the ends and the maps are arbitrary on both sides. This is
+the homotopy axiom of the index: together with its catenation under gluing and its normalization at
+the constant orbits of a small Hamiltonian, it is how the index is identified with a difference of
+Conley–Zehnder indices, which satisfy the same homotopy axiom
+({name (scope := "TauCeti.Analysis.Matrix.SymplecticGroup.ConleyZehnder.Homotopy")}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_of_homotopy_of_not_hasEigenvalue_one`).
 
 The orbits are fixed along the homotopy. This is the case of the model operators
-`∂s + J₀ ∂t + S(s, t)` at the constant orbit `0` of Hamiltonians quadratic in the point whose
-asymptotic symmetric matrices `S±` do not depend on `t` (the suspended vector fields are required
-to be globally Lipschitz, which excludes `t`-dependent ones): these `S±` may then be deformed among
-nondegenerate constant symmetric matrices.
+$`\partial s + J_0 \partial t + S(s, t)` at the constant orbit $`0` of Hamiltonians quadratic in the
+point whose asymptotic symmetric matrices $`S\pm` do not depend on $`t` (the suspended vector fields
+are required to be globally Lipschitz, which excludes $`t`-dependent ones): these $`S\pm` may then
+be deformed among nondegenerate constant symmetric matrices.
 
-The proof joins the two operators through model data: a constant compatible almost complex
-structure `J₀`, `K_s = 0` and the continuation homotopy `K_t = H_{μ,(s, t)}` from `H₋_μ` to `H₊_μ`
-(`TauCeti.Floer.continuationHomotopy`), which are cylindrical near the ends with radius `1` and
-end Hamiltonians `H±_μ` for every `μ`. At `μ = 0` and at `μ = 1` the model data have the end
-Hamiltonians of the given data, so the invariance under the data and under the map applies there.
-Between them, the model data form a family whose end Hamiltonians move with `μ` while the orbits
-stay nondegenerate, along which the Fredholm property and the index are constant
-(`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_and_index_eq_of_family`). The slice
-defects `∂t u - X_{H±_μ,t}(u)` tend to zero at the ends for every `μ` because the vector fields
-`X_{H±_μ}` all agree along the orbits
-(`TauCeti.SymplecticForm.tendstoUniformlyOn_sliceDefect_hamiltonianVectorField_of_hasDerivAt`).
+The proof joins the two operators through model data: a constant compatible almost complex structure
+$`J_0`, $`K_s = 0` and the continuation homotopy $`K_t = H_{\mu,(s, t)}` from $`{H_-}_{\mu}` to
+$`{H_+}_{\mu}` ({name}`TauCeti.Floer.continuationHomotopy`), which are cylindrical near the ends
+with radius $`1` and end Hamiltonians $`{H_\pm}_{\mu}` for every $`\mu`. At $`\mu = 0` and at
+$`\mu = 1` the model data have the end Hamiltonians of the given data, so the invariance under the
+data and under the map applies there. Between them, the model data form a family whose end
+Hamiltonians move with $`\mu` while the orbits stay nondegenerate, along which the Fredholm property
+and the index are constant
+({name}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_and_index_eq_of_family`). The slice
+defects $`\partial_t u - X_{{H_\pm}_{\mu},t}(u)` tend to zero at the ends for every $`\mu` because
+the vector fields $`X_{{H_\pm}_{\mu}}` all agree along the orbits
+({name}`TauCeti.SymplecticForm.tendstoUniformlyOn_sliceDefect_hamiltonianVectorField_of_hasDerivAt`).
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the Fredholm index of `∂s + J ∂t + S(s, t)` and its
-  identification with the Conley–Zehnder indices of the limits.
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc. 27
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the Fredholm index of $`\partial s + J \partial t + S(s, t)`
+  and its identification with the Conley–Zehnder indices of the limits.
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc. 27
   (1995), 1–33, on the homotopy invariance of the index of operators with invertible limits.
 -/
 
@@ -72,10 +79,11 @@ namespace TauCeti.SymplecticForm
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- The model data `(J₀, 0, H_{μ,(s, t)})`, with a constant compatible almost complex structure
-and the continuation homotopy from `H₋_μ` to `H₊_μ`, are cylindrical near the ends with radius `1`
-and end Hamiltonians `H±_μ`, along every map: this is
-`TauCeti.Floer.isCylindricalNearEnds_continuationHomotopy` for the constant families `J± = J₀`. -/
+/-- The model data $`(J_0, 0, H_{\mu,(s, t)})`, with a constant compatible almost complex structure
+and the continuation homotopy from $`{H_-}_{\mu}` to $`{H_+}_{\mu}`, are cylindrical near the ends
+with radius $`1` and end Hamiltonians $`{H_\pm}_{\mu}`, along every map: this is
+{name}`TauCeti.Floer.isCylindricalNearEnds_continuationHomotopy` for the constant families
+$`J\pm = J_0`. -/
 private theorem isCylindricalNearEnds_continuationHomotopy_const {ω : SymplecticForm V}
     {J₀ : AlmostComplexStructure V} (hJ₀ : ω.Compatible J₀) {Hm Hp : ℝ → ℝ → V → ℝ}
     (hHm : ContDiff ℝ 2 fun p : ℝ × ℝ × V ↦ Hm p.1 p.2.1 p.2.2)
@@ -92,8 +100,8 @@ private theorem isCylindricalNearEnds_continuationHomotopy_const {ω : Symplecti
     funext₂ fun z x ↦ Floer.continuationAlmostComplex_self hJ₀ z x] at h
 
 /-- The Fredholm property and the index are constant along the model data
-`(J₀, 0, H_{μ,(s, t)})` of the homotopies `H±`, for `μ ∈ [0, 1]`, along a map `u` asymptotic to
-the common orbits `x±`. -/
+$`(J_0, 0, H_{\mu,(s, t)})` of the homotopies $`H\pm`, for $`\mu \in [0, 1]`, along a map {lean}`u`
+asymptotic to the common orbits $`x\pm`. -/
 private theorem isFredholm_and_index_eq_of_homotopy_model (ω : SymplecticForm V)
     {J₀ : AlmostComplexStructure V} (hJ₀ : ω.Compatible J₀) {Hm Hp : ℝ → ℝ → V → ℝ}
     {u : ℝ × ℝ → V} (hu : ContDiff ℝ 1 u) {μ₀ μ₁ : ℝ} (hμ₀ : μ₀ ∈ Icc (0 : ℝ) 1)
@@ -136,9 +144,9 @@ private theorem isFredholm_and_index_eq_of_homotopy_model (ω : SymplecticForm V
     contDiff_const (Floer.contDiff_uncurry_continuationHomotopy_family hHm hHp)
     (fun _ _ _ _ ↦ hJ₀) hu hXm hxm hndm huxm hδm hXp hxp hndp huxp hδp h
 
-/-- The Fredholm property and the index pass from the data `(J, K_s, K_t)` along `u`, with end
-Hamiltonians `H±_0`, to the data `(J', K'_s, K'_t)` along `u'`, with end Hamiltonians `H±_1`,
-through the model data of the homotopies `H±`. -/
+/-- The Fredholm property and the index pass from the data $`(J, K_s, K_t)` along {lean}`u`, with
+end Hamiltonians $`{H_\pm}_{0}`, to the data $`(J', K'_s, K'_t)` along {lean}`u'`, with end
+Hamiltonians $`{H_\pm}_{1}`, through the model data of the homotopies $`H\pm`. -/
 private theorem isFredholm_iff_and_index_eq_of_homotopy (ω : SymplecticForm V)
     {J J' : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt Ks' Kt' : ℝ × ℝ → V → ℝ}
     {Hm Hp : ℝ → ℝ → V → ℝ} {Jm Jp Jm' Jp' : ℝ → V → AlmostComplexStructure V} {R R' : ℝ}
@@ -240,16 +248,17 @@ private theorem isFredholm_iff_and_index_eq_of_homotopy (ω : SymplecticForm V)
   have hF₁ := hfam₀₁ (hdata₀.1 h)
   rw [hidx₁' (hmap₁.1 hF₁.1), hidx₁ hF₁.1, hF₁.2, hidx₀ h]
 
-/-- **The Fredholm property of the linearized Floer operator is invariant under homotopies of the
-end Hamiltonians.** Let `H±_μ`, `μ ∈ ℝ`, be homotopies of time-dependent Hamiltonians, jointly `C²`
-in the parameter, the time and the point, such that for every `μ ∈ [0, 1]` the suspended vector
-fields of `H₋_μ` and `H₊_μ` are globally Lipschitz and the loops `x₋` and `x₊` are nondegenerate
-one-periodic orbits of `H₋_μ` and `H₊_μ`. Let `(J, K_s, K_t)` and `(J', K'_s, K'_t)` be Floer
-data that are `C¹` (with `C²` Hamiltonians) on the whole cylinder, compatible with `ω`, and
-cylindrical near the ends with end Hamiltonians `H±_0` and `H±_1` respectively. Let `u` and `u'`
-be `C¹` maps whose loops converge uniformly to `x₋` at `-∞` and `x₊` at `+∞`, with slice defects
-for the end Hamiltonians of their data tending uniformly to zero there. Then `D_u` for the first
-data is Fredholm if and only if `D_{u'}` for the second data is. -/
+/-- *The Fredholm property of the linearized Floer operator is invariant under homotopies of the end
+Hamiltonians.* Let $`{H_\pm}_{\mu}`, $`\mu \in \mathbb{R}`, be homotopies of time-dependent
+Hamiltonians, jointly $`C^2` in the parameter, the time and the point, such that for every
+$`\mu \in [0, 1]` the suspended vector fields of $`{H_-}_{\mu}` and $`{H_+}_{\mu}` are globally
+Lipschitz and the loops $`x_-` and $`x_+` are nondegenerate one-periodic orbits of $`{H_-}_{\mu}`
+and $`{H_+}_{\mu}`. Let $`(J, K_s, K_t)` and $`(J', K'_s, K'_t)` be Floer data that are $`C^1` (with
+$`C^2` Hamiltonians) on the whole cylinder, compatible with {lean}`ω`, and cylindrical near the ends
+with end Hamiltonians $`{H_\pm}_{0}` and $`{H_\pm}_{1}` respectively. Let {lean}`u` and {lean}`u'`
+be $`C^1` maps whose loops converge uniformly to $`x_-` at $`-\infty` and $`x_+` at $`+\infty`, with
+slice defects for the end Hamiltonians of their data tending uniformly to zero there. Then $`D_u`
+for the first data is Fredholm if and only if $`D_{u'}` for the second data is. -/
 theorem isFredholm_floerSobolevOperator_iff_of_homotopy (ω : SymplecticForm V)
     {J J' : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt Ks' Kt' : ℝ × ℝ → V → ℝ}
     {Hm Hp : ℝ → ℝ → V → ℝ} {Jm Jp Jm' Jp' : ℝ → V → AlmostComplexStructure V} {R R' : ℝ}
@@ -299,11 +308,11 @@ theorem isFredholm_floerSobolevOperator_iff_of_homotopy (ω : SymplecticForm V)
   (isFredholm_iff_and_index_eq_of_homotopy ω hcyl hcyl' hJ hKs hKt hJ' hKs' hKt' hJc hJ'c hu hu'
     hHm hHp hXm hxm hndm huxm hδm hu'xm hδ'm hXp hxp hndp huxp hδp hu'xp hδ'p).1
 
-/-- **The index of the linearized Floer operator is invariant under homotopies of the end
-Hamiltonians.** Under the hypotheses of
-`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_iff_of_homotopy`, if `D_u` for the data
-`(J, K_s, K_t)` with end Hamiltonians `H±_0` is Fredholm, then `D_{u'}` for the data
-`(J', K'_s, K'_t)` with end Hamiltonians `H±_1` has the same index. -/
+/-- *The index of the linearized Floer operator is invariant under homotopies of the end
+Hamiltonians.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_iff_of_homotopy`, if $`D_u` for the
+data $`(J, K_s, K_t)` with end Hamiltonians $`{H_\pm}_{0}` is Fredholm, then $`D_{u'}` for the data
+$`(J', K'_s, K'_t)` with end Hamiltonians $`{H_\pm}_{1}` has the same index. -/
 theorem index_floerSobolevOperator_eq_of_homotopy (ω : SymplecticForm V)
     {J J' : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt Ks' Kt' : ℝ × ℝ → V → ℝ}
     {Hm Hp : ℝ → ℝ → V → ℝ} {Jm Jp Jm' Jp' : ℝ → V → AlmostComplexStructure V} {R R' : ℝ}

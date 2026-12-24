@@ -19,157 +19,171 @@ import TauCeti.Geometry.Manifold.IntegralCurve.Monotone
 import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian flows are symplectic, and Poisson-commuting flows commute
 
-Let `σ` be a smooth two-form on a finite-dimensional boundaryless manifold `M`, with the
-conventions `ι_{X_f} σ = df` and `{f, g} = σ(X_f, X_g) = df(X_g)`.
+Let $`\sigma` be a smooth two-form on a finite-dimensional boundaryless manifold $`M`, with the
+conventions $`\iota_{X_f} \sigma = df` and `{f, g} = σ(X_f, X_g) = df(X_g)`.
 
-If `σ` is closed, the flow `ψ` of a complete `C¹` vector field `X` with closed contraction
-`ι_X σ` preserves it, `ψₜ^* σ = σ`, because Cartan's formula gives `L_X σ = d(ι_X σ) = 0`
-(`TauCeti.mpullback_globalFlow_of_mextDeriv_interior_eq_zero`). In particular
-Hamiltonian flows are symplectic, since `d(ι_{X_f} σ) = d(df) = 0`
-(`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.mpullback_globalFlow`). Without completeness,
-the time-`t` map of the maximal flow preserves `σ` at every point through which the flow is
-defined at time `t` (`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.mpullback_flowOf_apply`).
-The same holds for the time-dependent flow `φ_{s,t}` of a family of Hamiltonian vector fields:
-`(φ_{s,t}^* σ)ₓ = σₓ` wherever the flow from `(s, x)` is defined up to time `t`
-(`TauCeti.SmoothTwoForm.mpullback_timeDependentFlowOf_apply_of_isHamiltonianVectorField`), that is
-`σ(dφ_{s,t} a, dφ_{s,t} b) = σ(a, b)` for tangent vectors `a` and `b` at `x`
-(`TauCeti.SmoothTwoForm.eval₂_mfderiv_timeDependentFlowOf_of_isHamiltonianVectorField`), and
-`φ_{s,t}^* σ = σ` when the suspension of the family is complete
-(`TauCeti.SmoothTwoForm.mpullback_timeDependentFlowOf_of_isHamiltonianVectorField`). For symplectic
-`σ` and a complete suspension, every differential of this flow is therefore a linear
-symplectomorphism
-(`TauCeti.SmoothTwoForm.IsSymplectic.isSymplectomorphism_timeDependentFlowMFDerivEquiv`), so an
-almost complex structure carried back along it stays tamed by, or compatible with, `σ`
-(`TauCeti.SmoothTwoForm.IsSymplectic.tames_transport_timeDependentFlowMFDerivEquiv_symm` and
-`TauCeti.SmoothTwoForm.IsSymplectic.compatible_transport_timeDependentFlowMFDerivEquiv_symm`).
+If $`\sigma` is closed, the flow $`\psi` of a complete $`C^1` vector field $`X` with closed
+contraction $`\iota_X \sigma` preserves it, `ψₜ^* σ = σ`, because Cartan's formula gives
+$`L_X \sigma = d(\iota_X \sigma) = 0`
+({name}`TauCeti.mpullback_globalFlow_of_mextDeriv_interior_eq_zero`). In particular Hamiltonian
+flows are symplectic, since $`d(\iota_{X_f} \sigma) = d(df) = 0`
+({forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.mpullback_globalFlow`). Without
+completeness, the time-$`t` map of the maximal flow preserves $`\sigma` at every point through which
+the flow is defined at time $`t`
+({forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.mpullback_flowOf_apply`). The same holds
+for the time-dependent flow $`\varphi_{s,t}` of a family of Hamiltonian vector fields:
+`(φ_{s,t}^* σ)ₓ = σₓ` wherever the flow from $`(s, x)` is defined up to time $`t`
+({forward}`TauCeti.SmoothTwoForm.mpullback_timeDependentFlowOf_apply_of_isHamiltonianVectorField`),
+that is `σ(dφ_{s,t} a, dφ_{s,t} b) = σ(a, b)` for tangent vectors $`a` and $`b` at $`x`
+({forward}`TauCeti.SmoothTwoForm.eval₂_mfderiv_timeDependentFlowOf_of_isHamiltonianVectorField`),
+and `φ_{s,t}^* σ = σ` when the suspension of the family is complete
+({forward}`TauCeti.SmoothTwoForm.mpullback_timeDependentFlowOf_of_isHamiltonianVectorField`). For
+symplectic $`\sigma` and a complete suspension, every differential of this flow is therefore a
+linear symplectomorphism
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.isSymplectomorphism_timeDependentFlowMFDerivEquiv`),
+so an almost complex structure carried back along it stays tamed by, or compatible with, $`\sigma`
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.tames_transport_timeDependentFlowMFDerivEquiv_symm`
+and
+{forward}`TauCeti.SmoothTwoForm.IsSymplectic.compatible_transport_timeDependentFlowMFDerivEquiv_symm`).
 
-For a nondegenerate `σ`, a smooth map `φ` that pulls `σ` back to itself and preserves a function
-`g` carries Hamiltonian vector fields of `g` to themselves, hence
-commutes with the flow of `g`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.apply_globalFlow_hamiltonianVectorField`). The same
-argument applies to the maximal flow `φ` of a function `f` with `{g, f} = 0`, which need not be
-complete: where `φₛ` is defined it preserves `σ` and `g`, so its differential carries `X_g` to `X_g`
-(`TauCeti.SmoothTwoForm.IsSymplectic.mfderiv_flowOf_apply_hamiltonianVectorField`). It therefore
-maps integral curves of `X_g` to integral curves of `X_g`, and uniqueness of integral curves shows
-that **Poisson-commuting Hamiltonian flows commute wherever their composites are defined**: if
-`φₛ (ψᵤ x)` is defined for every time `u` between `0` and `t`, where `ψ` is the maximal flow of
-`g`, then `ψₜ (φₛ x)` is defined and equals `φₛ (ψₜ x)`
-(`TauCeti.SmoothTwoForm.IsSymplectic.flowOf_flowOf_comm`). Only the points `φᵥ (ψᵤ x)` with `v`
-between `0` and `s` matter: it suffices that `{g, f}` vanish on an open set containing them
-(`TauCeti.SmoothTwoForm.IsSymplectic.flowOf_flowOf_comm_of_isOpen`), since the nearby trajectories
-of `φ` over `[0, s]` then stay in that open set, so `φₛ` still preserves `g` near each `ψᵤ x`
-(`IsSymplectic.mfderiv_flowOf_apply_hamiltonianVectorField_of_isOpen`). For complete Hamiltonian
-vector fields this says that the time maps of the two flows commute
-(`TauCeti.SmoothTwoForm.IsSymplectic.commute_globalFlowDiffeomorph`).
+For a nondegenerate $`\sigma`, a smooth map $`\varphi` that pulls $`\sigma` back to itself and
+preserves a function $`g` carries Hamiltonian vector fields of $`g` to themselves, hence commutes
+with the flow of $`g`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.apply_globalFlow_hamiltonianVectorField`). The same
+argument applies to the maximal flow $`\varphi` of a function $`f` with `{g, f} = 0`, which need not
+be complete: where $`\varphi_s` is defined it preserves $`\sigma` and $`g`, so its differential
+carries $`X_g` to $`X_g`
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.mfderiv_flowOf_apply_hamiltonianVectorField`). It
+therefore maps integral curves of $`X_g` to integral curves of $`X_g`, and uniqueness of integral
+curves shows that *Poisson-commuting Hamiltonian flows commute wherever their composites are
+defined*: if `φₛ (ψᵤ x)` is defined for every time $`u` between $`0` and $`t`, where $`\psi` is the
+maximal flow of $`g`, then `ψₜ (φₛ x)` is defined and equals `φₛ (ψₜ x)`
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.flowOf_flowOf_comm`). Only the points `φᵥ (ψᵤ x)` with
+$`v` between $`0` and $`s` matter: it suffices that `{g, f}` vanish on an open set containing them
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.flowOf_flowOf_comm_of_isOpen`), since the nearby
+trajectories of $`\varphi` over $`[0, s]` then stay in that open set, so $`\varphi_s` still
+preserves $`g` near each $`\psi_u x`
+({forward (full := TauCeti.SmoothTwoForm.IsSymplectic.mfderiv_flowOf_apply_hamiltonianVectorField_of_isOpen)}`IsSymplectic.mfderiv_flowOf_apply_hamiltonianVectorField_of_isOpen`).
+For complete Hamiltonian vector fields this says that the time maps of the two flows commute
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.commute_globalFlowDiffeomorph`).
 
-Consequently a finite family `F : M → (ι → ℝ)` of pairwise Poisson-commuting smooth functions with
-complete Hamiltonian vector fields generates an action of the vector group `ι → ℝ` on `M` by
-symplectic diffeomorphisms (`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction`): the vector
-`v` acts by the composite of the time-`vᵢ` maps of the flows of the `Fᵢ`, in any order. It
-restricts to the flow of `Fᵢ` on the `i`-th coordinate axis, preserves `σ` and preserves every
-`Fᵢ`, and it is the unique such homomorphism with these restrictions
-(`TauCeti.SmoothTwoForm.IsSymplectic.eq_hamiltonianFlowAction`). The action is jointly smooth
-(`TauCeti.SmoothTwoForm.IsSymplectic.contMDiff_hamiltonianFlowAction_uncurry`), and the orbit map
-`v ↦ v • x` has derivative `w ↦ ∑ i, wᵢ X_{Fᵢ}(v • x)`
-(`TauCeti.SmoothTwoForm.IsSymplectic.mfderiv_hamiltonianFlowAction_apply`). Along a line the action
-is itself a Hamiltonian flow: `t ↦ (t • v) • x` is the flow line through `x` of the combination
-`v ⬝ᵥ F = ∑ i, vᵢ Fᵢ`
-(`TauCeti.SmoothTwoForm.IsSymplectic.flowOf_hamiltonianVectorField_dotProduct`), so `v` acts by
-the time-one map of that flow. In particular every combination `v ⬝ᵥ F` has a complete
+Consequently a finite family $`F : M \to (\iota \to \mathbb{R})` of pairwise Poisson-commuting
+smooth functions with complete Hamiltonian vector fields generates an action of the vector group
+$`\iota \to \mathbb{R}` on $`M` by symplectic diffeomorphisms
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction`): the vector $`v` acts by the
+composite of the time-$`v_i` maps of the flows of the $`F_i`, in any order. It restricts to the flow
+of $`F_i` on the $`i`-th coordinate axis, preserves $`\sigma` and preserves every $`F_i`, and it is
+the unique such homomorphism with these restrictions
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.eq_hamiltonianFlowAction`). The action is jointly
+smooth ({forward}`TauCeti.SmoothTwoForm.IsSymplectic.contMDiff_hamiltonianFlowAction_uncurry`), and
+the orbit map $`v \mapsto v \cdot x` has derivative `w ↦ ∑ i, wᵢ X_{Fᵢ}(v • x)`
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.mfderiv_hamiltonianFlowAction_apply`). Along a line
+the action is itself a Hamiltonian flow: $`t \mapsto (t \cdot v) \cdot x` is the flow line through
+$`x` of the combination `v ⬝ᵥ F = ∑ i, vᵢ Fᵢ`
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.flowOf_hamiltonianVectorField_dotProduct`), so $`v`
+acts by the time-one map of that flow. In particular every combination `v ⬝ᵥ F` has a complete
 Hamiltonian vector field, and any two combinations Poisson-commute
-(`TauCeti.SmoothTwoForm.IsSymplectic.isCompleteVectorField_hamiltonianVectorField_dotProduct`,
-`TauCeti.SmoothTwoForm.poissonBracket_dotProduct_eq_zero`). So the flow action only
-depends on the functions through their linear combinations: if a second such family `G` satisfies
-`w ⬝ᵥ G = v ⬝ᵥ F`, then `w` acts through `G` as `v` acts through `F`, and for a linear
-recombination `G = A F` by a matrix `A` the vector `w` acts through `G` as `w A` acts through `F`
-(`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction_apply_of_eq_mulVec`). On an open
-subset `V` where the restrictions of the `Fᵢ` still
-have complete Hamiltonian vector fields, the flow action of the restricted family is the
-restriction of the flow action of `F`
-(`TauCeti.SmoothTwoForm.IsSymplectic.coe_hamiltonianFlowAction_mpullback_subtype_val_apply`). This
-needs no completeness on `M`: there `t • v` moves the points of `V` along the maximal flow of
-`v ⬝ᵥ F`
-(`IsSymplectic.flowOf_hamiltonianVectorField_dotProduct_eq_coe_mpullback_subtype_val`).
-More generally, for maps
-`h : N → (ι → ℝ)` and `g : N → M` the map `n ↦ h n • g n` pulls `σ` back to
-`g^* σ + ∑ᵢ dhᵢ ∧ d(Fᵢ ∘ g)`
-(`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_comp`), since each `h n`
-acts by a symplectomorphism preserving `F` and the `X_{Fᵢ}` are pairwise `σ`-orthogonal. For a
-section `s` of `F`, moving `s` by `h` thus changes `s^* σ` by the exact form `∑ᵢ dhᵢ ∧ dcᵢ`
-(`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_section`). For a
-completely integrable system `F` (`TauCeti.SmoothTwoForm.IsIntegrableSystem`) that is a proper
-map, the completeness hypothesis holds
-(`IsIntegrableSystem.isCompleteVectorField_hamiltonianVectorField_of_isProperMap`), and this is the
-action of `ℝⁿ` on the fibres of `F` from which the Liouville–Arnold theorem identifies a compact
-connected regular fibre with a torus.
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.isCompleteVectorField_hamiltonianVectorField_dotProduct`,
+{name}`TauCeti.SmoothTwoForm.poissonBracket_dotProduct_eq_zero`). So the flow action only depends on
+the functions through their linear combinations: if a second such family $`G` satisfies
+`w ⬝ᵥ G = v ⬝ᵥ F`, then $`w` acts through $`G` as $`v` acts through $`F`, and for a linear
+recombination `G = A F` by a matrix $`A` the vector $`w` acts through $`G` as `w A` acts through
+$`F` ({forward}`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction_apply_of_eq_mulVec`). On an
+open subset $`V` where the restrictions of the $`F_i` still have complete Hamiltonian vector fields,
+the flow action of the restricted family is the restriction of the flow action of $`F`
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.coe_hamiltonianFlowAction_mpullback_subtype_val_apply`).
+This needs no completeness on $`M`: there $`t \cdot v` moves the points of $`V` along the maximal
+flow of `v ⬝ᵥ F`
+({forward (full := TauCeti.SmoothTwoForm.IsSymplectic.flowOf_hamiltonianVectorField_dotProduct_eq_coe_mpullback_subtype_val)}`IsSymplectic.flowOf_hamiltonianVectorField_dotProduct_eq_coe_mpullback_subtype_val`).
+More generally, for maps $`h : N \to (\iota \to \mathbb{R})` and $`g : N \to M` the map
+$`n \mapsto h n \cdot g n` pulls $`\sigma` back to `g^* σ + ∑ᵢ dhᵢ ∧ d(Fᵢ ∘ g)`
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_comp`), since each
+`h n` acts by a symplectomorphism preserving $`F` and the $`X_{F_i}` are pairwise
+$`\sigma`-orthogonal. For a section $`s` of $`F`, moving $`s` by $`h` thus changes `s^* σ` by the
+exact form `∑ᵢ dhᵢ ∧ dcᵢ`
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_section`). For a
+completely integrable system $`F` ({name}`TauCeti.SmoothTwoForm.IsIntegrableSystem`) that is a
+proper map, the completeness hypothesis holds
+({name (full := TauCeti.SmoothTwoForm.IsIntegrableSystem.isCompleteVectorField_hamiltonianVectorField_of_isProperMap)}`IsIntegrableSystem.isCompleteVectorField_hamiltonianVectorField_of_isProperMap`),
+and this is the action of $`\mathbb{R}^n` on the fibres of $`F` from which the Liouville–Arnold
+theorem identifies a compact connected regular fibre with a torus.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsHamiltonianVectorField.mpullback_globalFlow`: for closed `σ`, the
-  flow of a complete Hamiltonian vector field satisfies `ψₜ^* σ = σ`.
-* `TauCeti.SmoothTwoForm.IsHamiltonianVectorField.mpullback_flowOf_apply`: for closed `σ`, the
-  maximal flow of a Hamiltonian vector field preserves `σ` wherever it is defined.
-* `TauCeti.SmoothTwoForm.mpullback_timeDependentFlowOf_apply_of_isHamiltonianVectorField` and
-  `TauCeti.SmoothTwoForm.eval₂_mfderiv_timeDependentFlowOf_of_isHamiltonianVectorField`: for closed
-  `σ`, the time-dependent flow of a family of Hamiltonian vector fields preserves `σ` wherever it
-  is defined.
-* `TauCeti.SmoothTwoForm.IsSymplectic.isSymplectomorphism_timeDependentFlowMFDerivEquiv`: for
-  symplectic `σ`, the linearized time-dependent Hamiltonian flow is a linear symplectomorphism.
-* `TauCeti.SmoothTwoForm.IsFirstIntegral.apply_globalFlow`: complete Hamiltonian flows preserve
-  first integrals.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.apply_globalFlow_hamiltonianVectorField`: symplectic maps
-  preserving `g` commute with the flow of `g`.
-* `TauCeti.SmoothTwoForm.IsSymplectic.mfderiv_flowOf_apply_hamiltonianVectorField`: if
-  `{g, f} = 0`, the maximal flow of `f` carries the Hamiltonian vector field of `g` to itself.
-* `TauCeti.SmoothTwoForm.IsSymplectic.flowOf_flowOf_comm`: if `{g, f} = 0`, the maximal flows of
-  `f` and `g` commute wherever their composites are defined along a segment of times.
-* `TauCeti.SmoothTwoForm.IsSymplectic.flowOf_flowOf_comm_of_isOpen`: the same, when `{g, f}`
-  vanishes only on an open set containing the points of the rectangle of times, and
-  `IsSymplectic.mfderiv_flowOf_apply_hamiltonianVectorField_of_isOpen` the corresponding
-  transport of the Hamiltonian vector field of `g`.
-* `TauCeti.SmoothTwoForm.IsSymplectic.commute_globalFlowDiffeomorph`: if `{g, f} = 0`, the complete
-  flows of `f` and `g` commute.
-* `TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction`: the action of `ι → ℝ` generated by
-  pairwise Poisson-commuting Hamiltonian flows, with
-  `TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction_single`,
-  `TauCeti.SmoothTwoForm.IsSymplectic.eq_hamiltonianFlowAction`,
-  `TauCeti.SmoothTwoForm.IsSymplectic.mpullback_hamiltonianFlowAction` and
-  `TauCeti.SmoothTwoForm.IsSymplectic.apply_hamiltonianFlowAction`.
-* `TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAddAction`: the same action packaged as an
-  `AddAction` of `ι → ℝ` on `M`, giving access to Mathlib's orbit and stabilizer API.
-* `TauCeti.SmoothTwoForm.IsSymplectic.contMDiff_hamiltonianFlowAction_uncurry` and
-  `TauCeti.SmoothTwoForm.IsSymplectic.mfderiv_hamiltonianFlowAction_apply`: the action is jointly
-  smooth, and the derivative of an orbit map is spanned by the Hamiltonian vector fields.
-* `TauCeti.SmoothTwoForm.IsSymplectic.isMIntegralCurve_hamiltonianFlowAction_smul` and
-  `TauCeti.SmoothTwoForm.IsSymplectic.flowOf_hamiltonianVectorField_dotProduct`: the action of
-  `t • v` is the time-`t` map of the Hamiltonian flow of `v ⬝ᵥ F`.
-* `TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction_apply_eq_of_dotProduct_eq` and
-  `TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction_apply_of_eq_mulVec`: two families with
-  a common linear combination act alike, so `w` acts through `A F` as `w A` acts through `F`.
-* `TauCeti.SmoothTwoForm.IsSymplectic.coe_hamiltonianFlowAction_mpullback_subtype_val_apply`: on
-  an open subset where the restricted flows are complete, the flow action of the restricted family
-  is the restriction of the flow action.
-* `IsSymplectic.flowOf_hamiltonianVectorField_dotProduct_eq_coe_mpullback_subtype_val`: on such
-  an open subset, with no completeness on `M`, the restricted action of `t • v` is the maximal
-  flow of `v ⬝ᵥ F` for time `t`.
-* `TauCeti.SmoothTwoForm.IsSymplectic.mfderiv_hamiltonianFlowAction_comp` and
-  `TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_comp`: the derivative of
-  a map `n ↦ h n • g n`, and its pullback `(h • g)^* σ = g^* σ + ∑ᵢ dhᵢ ∧ d(Fᵢ ∘ g)`.
-* `TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_section`: moving a
-  section `s` of `F` by `h` adds `∑ᵢ dhᵢ ∧ dcᵢ` to `s^* σ`.
+* {forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.mpullback_globalFlow`: for closed
+  $`\sigma`, the flow of a complete Hamiltonian vector field satisfies `ψₜ^* σ = σ`.
+* {forward}`TauCeti.SmoothTwoForm.IsHamiltonianVectorField.mpullback_flowOf_apply`: for closed
+  $`\sigma`, the maximal flow of a Hamiltonian vector field preserves $`\sigma` wherever it is
+  defined.
+* {forward}`TauCeti.SmoothTwoForm.mpullback_timeDependentFlowOf_apply_of_isHamiltonianVectorField`
+  and
+  {forward}`TauCeti.SmoothTwoForm.eval₂_mfderiv_timeDependentFlowOf_of_isHamiltonianVectorField`:
+  for closed $`\sigma`, the time-dependent flow of a family of Hamiltonian vector fields preserves
+  $`\sigma` wherever it is defined.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.isSymplectomorphism_timeDependentFlowMFDerivEquiv`:
+  for symplectic $`\sigma`, the linearized time-dependent Hamiltonian flow is a linear
+  symplectomorphism.
+* {forward}`TauCeti.SmoothTwoForm.IsFirstIntegral.apply_globalFlow`: complete Hamiltonian flows
+  preserve first integrals.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.apply_globalFlow_hamiltonianVectorField`:
+  symplectic maps preserving $`g` commute with the flow of $`g`.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.mfderiv_flowOf_apply_hamiltonianVectorField`: if
+  `{g, f} = 0`, the maximal flow of $`f` carries the Hamiltonian vector field of $`g` to itself.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.flowOf_flowOf_comm`: if `{g, f} = 0`, the maximal
+  flows of $`f` and $`g` commute wherever their composites are defined along a segment of times.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.flowOf_flowOf_comm_of_isOpen`: the same, when
+  `{g, f}` vanishes only on an open set containing the points of the rectangle of times, and
+  {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.mfderiv_flowOf_apply_hamiltonianVectorField_of_isOpen)}`IsSymplectic.mfderiv_flowOf_apply_hamiltonianVectorField_of_isOpen`
+  the corresponding transport of the Hamiltonian vector field of $`g`.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.commute_globalFlowDiffeomorph`: if `{g, f} = 0`, the
+  complete flows of $`f` and $`g` commute.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction`: the action of
+  $`\iota \to \mathbb{R}` generated by pairwise Poisson-commuting Hamiltonian flows, with
+  {forward}`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction_single`,
+  {forward}`TauCeti.SmoothTwoForm.IsSymplectic.eq_hamiltonianFlowAction`,
+  {forward}`TauCeti.SmoothTwoForm.IsSymplectic.mpullback_hamiltonianFlowAction` and
+  {forward}`TauCeti.SmoothTwoForm.IsSymplectic.apply_hamiltonianFlowAction`.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAddAction`: the same action packaged
+  as an {name}`AddAction` of $`\iota \to \mathbb{R}` on $`M`, giving access to Mathlib's orbit and
+  stabilizer API.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.contMDiff_hamiltonianFlowAction_uncurry` and
+  {forward}`TauCeti.SmoothTwoForm.IsSymplectic.mfderiv_hamiltonianFlowAction_apply`: the action is
+  jointly smooth, and the derivative of an orbit map is spanned by the Hamiltonian vector fields.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.isMIntegralCurve_hamiltonianFlowAction_smul` and
+  {forward}`TauCeti.SmoothTwoForm.IsSymplectic.flowOf_hamiltonianVectorField_dotProduct`: the action
+  of $`t \cdot v` is the time-$`t` map of the Hamiltonian flow of `v ⬝ᵥ F`.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction_apply_eq_of_dotProduct_eq` and
+  {forward}`TauCeti.SmoothTwoForm.IsSymplectic.hamiltonianFlowAction_apply_of_eq_mulVec`: two
+  families with a common linear combination act alike, so $`w` acts through `A F` as `w A` acts
+  through $`F`.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.coe_hamiltonianFlowAction_mpullback_subtype_val_apply`:
+  on an open subset where the restricted flows are complete, the flow action of the restricted
+  family is the restriction of the flow action.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.flowOf_hamiltonianVectorField_dotProduct_eq_coe_mpullback_subtype_val)}`IsSymplectic.flowOf_hamiltonianVectorField_dotProduct_eq_coe_mpullback_subtype_val`:
+  on such an open subset, with no completeness on $`M`, the restricted action of $`t \cdot v` is the
+  maximal flow of `v ⬝ᵥ F` for time $`t`.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.mfderiv_hamiltonianFlowAction_comp` and
+  {forward}`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_comp`: the
+  derivative of a map $`n \mapsto h n \cdot g n`, and its pullback
+  `(h • g)^* σ = g^* σ + ∑ᵢ dhᵢ ∧ d(Fᵢ ∘ g)`.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.eval₂_mfderiv_hamiltonianFlowAction_section`: moving
+  a section $`s` of $`F` by $`h` adds `∑ᵢ dhᵢ ∧ dcᵢ` to `s^* σ`.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Chapter 8 (Hamiltonian flows preserve the symplectic structure)
   and Section 49 (the action of commuting flows in the Liouville–Arnold theorem).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 18 (Hamiltonian vector fields and integrable systems).
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorem 9.44 (commuting flows, on the times where the composites are defined).
 -/
 
@@ -191,9 +205,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 /-! ### Hamiltonian flows preserve first integrals -/
 
-/-- **Complete Hamiltonian flows preserve first integrals.** A differentiable first integral `g`
-of a `C²` Hamiltonian `f` is constant along the flow of a complete Hamiltonian vector field of
-`f`. -/
+/-- *Complete Hamiltonian flows preserve first integrals.* A differentiable first integral {lean}`g`
+of a $`C^2` Hamiltonian {lean}`f` is constant along the flow of a complete Hamiltonian vector field
+of {lean}`f`. -/
 theorem IsFirstIntegral.apply_globalFlow (hg : σ.IsFirstIntegral f g) (hσ : σ.IsNondegenerate)
     (hf : ContMDiff I 𝓘(ℝ) 2 f) (hg' : MDifferentiable I 𝓘(ℝ) g)
     (hv : ContMDiff I I.tangent 1
@@ -205,10 +219,10 @@ theorem IsFirstIntegral.apply_globalFlow (hg : σ.IsFirstIntegral f g) (hσ : σ
 
 /-! ### Symplectic maps commute with Hamiltonian flows -/
 
-/-- **Symplectic maps preserving a function commute with its Hamiltonian flow.** Let `σ` be
-nondegenerate and let `φ` be a smooth map such that `φ^* σ = σ` and `g ∘ φ = g`. Then `φ` carries
-the Hamiltonian vector field of `g` to itself, and so commutes with the flow of a complete
-Hamiltonian vector field of `g`. -/
+/-- *Symplectic maps preserving a function commute with its Hamiltonian flow.* Let {lean}`σ` be
+nondegenerate and let {lean}`φ` be a smooth map such that `φ^* σ = σ` and $`g \circ \varphi = g`.
+Then {lean}`φ` carries the Hamiltonian vector field of {lean}`g` to itself, and so commutes with the
+flow of a complete Hamiltonian vector field of {lean}`g`. -/
 theorem IsNondegenerate.apply_globalFlow_hamiltonianVectorField (h : σ.IsNondegenerate)
     {φ : M → M} (hφ : ContMDiff I I ∞ φ) (hφσ : SmoothForm.mpullback φ hφ σ = σ)
     (hg : MDifferentiable I 𝓘(ℝ) g) (hgφ : g ∘ φ = g)
@@ -232,9 +246,9 @@ theorem IsNondegenerate.apply_globalFlow_hamiltonianVectorField (h : σ.IsNondeg
 
 variable [I.Boundaryless]
 
-/-- **Hamiltonian flows are symplectic.** For a closed two-form `σ`, the flow `ψ` of a complete
-`C¹` Hamiltonian vector field of a `C²` function satisfies `ψₜ^* σ = σ` for every time `t`, since
-`ι_X σ = df` is closed. No nondegeneracy is needed. -/
+/-- *Hamiltonian flows are symplectic.* For a closed two-form {lean}`σ`, the flow $`\psi` of a
+complete $`C^1` Hamiltonian vector field of a $`C^2` function satisfies `ψₜ^* σ = σ` for every time
+{lean}`t`, since $`\iota_X \sigma = df` is closed. No nondegeneracy is needed. -/
 theorem IsHamiltonianVectorField.mpullback_globalFlow (hX : σ.IsHamiltonianVectorField f X)
     (hσ : σ.IsClosed) (hf : ContMDiff I 𝓘(ℝ) 2 f) (hc : IsCompleteVectorField X)
     (hv : ContMDiff I I.tangent 1 (fun y ↦ (⟨y, X y⟩ : TangentBundle I M))) (t : ℝ) :
@@ -243,10 +257,10 @@ theorem IsHamiltonianVectorField.mpullback_globalFlow (hX : σ.IsHamiltonianVect
     (by rw [isHamiltonianVectorField_iff_interior_eq.1 hX, mextDeriv_mextDeriv_ofFunction hf]) t
 
 omit [BoundarylessManifold I M] in
-/-- **Local Hamiltonian flows are symplectic.** For a closed two-form `σ` and a `C¹` Hamiltonian
-vector field `X` of a `C²` function, the time-`t` map of the maximal flow `φ` of `X` satisfies
-`(φₜ^* σ)ₓ = σₓ` wherever the flow through `x` is defined at time `t`. Neither completeness nor
-nondegeneracy is needed. -/
+/-- *Local Hamiltonian flows are symplectic.* For a closed two-form {lean}`σ` and a $`C^1`
+Hamiltonian vector field {lean}`X` of a $`C^2` function, the time-{lean}`t` map of the maximal flow
+$`\varphi` of {lean}`X` satisfies `(φₜ^* σ)ₓ = σₓ` wherever the flow through {lean}`x` is defined at
+time {lean}`t`. Neither completeness nor nondegeneracy is needed. -/
 theorem IsHamiltonianVectorField.mpullback_flowOf_apply (hX : σ.IsHamiltonianVectorField f X)
     (hσ : σ.IsClosed) (hf : ContMDiff I 𝓘(ℝ) 2 f)
     (hv : ContMDiff I I.tangent 1 (fun y ↦ (⟨y, X y⟩ : TangentBundle I M))) {t : ℝ} {x : M}
@@ -256,11 +270,11 @@ theorem IsHamiltonianVectorField.mpullback_flowOf_apply (hX : σ.IsHamiltonianVe
     (by rw [isHamiltonianVectorField_iff_interior_eq.1 hX, mextDeriv_mextDeriv_ofFunction hf]) hx
 
 omit [BoundarylessManifold I M] in
-/-- **Time-dependent Hamiltonian flows are symplectic, where they are defined.** Let `σ` be a
-closed two-form and `X` a jointly `C¹` time-dependent vector field such that, at every time `u`
-between `s` and `t`, `X u` is a Hamiltonian vector field of a `C²` function `H u`. If the flow from
-`(s, x)` is defined up to time `t`, then `(φ_{s,t}^* σ)ₓ = σₓ`, since every `ι_{X u} σ = d(H u)` is
-closed. Neither completeness nor nondegeneracy is needed. -/
+/-- *Time-dependent Hamiltonian flows are symplectic, where they are defined.* Let {lean}`σ` be a
+closed two-form and {lean}`X` a jointly $`C^1` time-dependent vector field such that, at every time
+$`u` between {lean}`s` and {lean}`t`, `X u` is a Hamiltonian vector field of a $`C^2` function
+`H u`. If the flow from $`(s, x)` is defined up to time {lean}`t`, then `(φ_{s,t}^* σ)ₓ = σₓ`, since
+every $`\iota_{X u} \sigma = d(H u)` is closed. Neither completeness nor nondegeneracy is needed. -/
 theorem mpullback_timeDependentFlowOf_apply_of_isHamiltonianVectorField {H : ℝ → M → ℝ}
     {X : ℝ → (x : M) → TangentSpace I x} {s t : ℝ}
     (hX : ∀ u ∈ Set.uIcc s t, σ.IsHamiltonianVectorField (H u) (X u)) (hσ : σ.IsClosed)
@@ -277,11 +291,11 @@ theorem mpullback_timeDependentFlowOf_apply_of_isHamiltonianVectorField {H : ℝ
     h
 
 omit [BoundarylessManifold I M] in
-/-- **The linearized time-dependent Hamiltonian flow preserves the form, where it is defined.**
-Under the hypotheses of
-`TauCeti.SmoothTwoForm.mpullback_timeDependentFlowOf_apply_of_isHamiltonianVectorField`, the
-differential of `φ_{s,t}` at `x` satisfies `σ(dφ_{s,t} a, dφ_{s,t} b) = σ(a, b)` for all tangent
-vectors `a` and `b` at `x`. -/
+/-- *The linearized time-dependent Hamiltonian flow preserves the form, where it is defined.* Under
+the hypotheses of
+{name}`TauCeti.SmoothTwoForm.mpullback_timeDependentFlowOf_apply_of_isHamiltonianVectorField`, the
+differential of $`\varphi_{s,t}` at {lean}`x` satisfies `σ(dφ_{s,t} a, dφ_{s,t} b) = σ(a, b)` for
+all tangent vectors {lean}`a` and {lean}`b` at {lean}`x`. -/
 theorem eval₂_mfderiv_timeDependentFlowOf_of_isHamiltonianVectorField {H : ℝ → M → ℝ}
     {X : ℝ → (x : M) → TangentSpace I x} {s t : ℝ}
     (hX : ∀ u ∈ Set.uIcc s t, σ.IsHamiltonianVectorField (H u) (X u)) (hσ : σ.IsClosed)
@@ -297,11 +311,11 @@ theorem eval₂_mfderiv_timeDependentFlowOf_of_isHamiltonianVectorField {H : ℝ
   simpa only [mpullback_apply_pair, SmoothBundleForm.eval₂_apply] using h'
 
 omit [BoundarylessManifold I M] in
-/-- **Time-dependent Hamiltonian flows are symplectic.** For a closed two-form `σ` and a jointly
-`C¹` time-dependent vector field `X` with complete suspension, such that each `X t` is a
-Hamiltonian vector field of a `C²` function `H t`, the time-dependent flow satisfies
-`φ_{s,t}^* σ = σ` for all times `s` and `t`, since every `ι_{X t} σ = d(H t)` is closed. No
-nondegeneracy is needed. -/
+/-- *Time-dependent Hamiltonian flows are symplectic.* For a closed two-form {lean}`σ` and a jointly
+$`C^1` time-dependent vector field {lean}`X` with complete suspension, such that each {lean}`X t` is
+a Hamiltonian vector field of a $`C^2` function {lean}`H t`, the time-dependent flow satisfies
+`φ_{s,t}^* σ = σ` for all times {lean}`s` and {lean}`t`, since every $`\iota_{X t} \sigma = d(H t)`
+is closed. No nondegeneracy is needed. -/
 theorem mpullback_timeDependentFlowOf_of_isHamiltonianVectorField {H : ℝ → M → ℝ}
     {X : ℝ → (x : M) → TangentSpace I x} (hX : ∀ t, σ.IsHamiltonianVectorField (H t) (X t))
     (hσ : σ.IsClosed) (hH : ∀ t, ContMDiff I 𝓘(ℝ) 2 (H t))
@@ -320,8 +334,8 @@ namespace IsSymplectic
 variable (hσ : σ.IsSymplectic)
 include hσ
 
-/-- **The linearized Hamiltonian flow is symplectic.** For a symplectic form `σ` and a jointly
-`C¹` field of Hamiltonian vector fields with complete suspension, every differential
+/-- *The linearized Hamiltonian flow is symplectic.* For a symplectic form {lean}`σ` and a jointly
+$`C^1` field of Hamiltonian vector fields with complete suspension, every differential
 `dφ_{s, t}(x) : T_x M → T_{φ_{s, t} x} M` of the time-dependent flow is a linear
 symplectomorphism. -/
 theorem isSymplectomorphism_timeDependentFlowMFDerivEquiv {H : ℝ → M → ℝ}
@@ -342,9 +356,9 @@ theorem isSymplectomorphism_timeDependentFlowMFDerivEquiv {H : ℝ → M → ℝ
       (fun u _ ↦ hσ.isNondegenerate.isHamiltonianVectorField_hamiltonianVectorField (H u))
       hσ.isClosed (fun u _ ↦ hH u) hX (mem_timeDependentFlowDomain.2 (hc.mem_flowDomain _ _)) a b
 
-/-- **Twisted structures stay tame.** For a symplectic form `σ`, if `σ` tames a structure `J` at
-`φ_{s, t} x`, it tames the structure `J' = (dφ_{s, t})⁻¹ J dφ_{s, t}` carried back to `x` along the
-linearized flow. -/
+/-- *Twisted structures stay tame.* For a symplectic form {lean}`σ`, if {lean}`σ` tames a structure
+{lean}`J` at $`\varphi_{s, t} x`, it tames the structure `J' = (dφ_{s, t})⁻¹ J dφ_{s, t}` carried
+back to {lean}`x` along the linearized flow. -/
 theorem tames_transport_timeDependentFlowMFDerivEquiv_symm {H : ℝ → M → ℝ}
     (hH : ∀ t, ContMDiff I 𝓘(ℝ) 2 (H t))
     (hc : IsCompleteVectorField
@@ -360,9 +374,9 @@ theorem tames_transport_timeDependentFlowMFDerivEquiv_symm {H : ℝ → M → �
   SymplecticForm.isSymplectomorphism_iff_transport_eq.1
     (hσ.isSymplectomorphism_timeDependentFlowMFDerivEquiv hH hc hX s t x).symm ▸ hJ.transport _
 
-/-- **Twisted structures stay compatible.** For a symplectic form `σ`, if `J` is compatible with
-`σ` at `φ_{s, t} x`, so is the structure `J' = (dφ_{s, t})⁻¹ J dφ_{s, t}` carried back to `x` along
-the linearized flow. -/
+/-- *Twisted structures stay compatible.* For a symplectic form {lean}`σ`, if {lean}`J` is
+compatible with {lean}`σ` at $`\varphi_{s, t} x`, so is the structure
+`J' = (dφ_{s, t})⁻¹ J dφ_{s, t}` carried back to {lean}`x` along the linearized flow. -/
 theorem compatible_transport_timeDependentFlowMFDerivEquiv_symm {H : ℝ → M → ℝ}
     (hH : ∀ t, ContMDiff I 𝓘(ℝ) 2 (H t))
     (hc : IsCompleteVectorField
@@ -387,12 +401,12 @@ namespace IsSymplectic
 variable (hσ : σ.IsSymplectic)
 include hσ
 
-/-- **Local Hamiltonian flows carry the Hamiltonian vector fields of local first integrals to
-themselves.** Let `σ` be symplectic, let `f` be a `C³` function and let `g` be a function
-differentiable on an open set `W` on which `{g, f} = 0`. If the maximal flow `φ` of the Hamiltonian
-vector field of `f` through `x` is defined at time `s` and stays in `W` at every time between `0`
-and `s`, then the differential of `φₛ` at `x` sends `X_g(x)` to `X_g(φₛ x)`. The flow need not be
-complete. -/
+/-- *Local Hamiltonian flows carry the Hamiltonian vector fields of local first integrals to
+themselves.* Let {lean}`σ` be symplectic, let {lean}`f` be a $`C^3` function and let {lean}`g` be a
+function differentiable on an open set {lean}`W` on which `{g, f} = 0`. If the maximal flow
+$`\varphi` of the Hamiltonian vector field of {lean}`f` through {lean}`x` is defined at time
+{lean}`s` and stays in {lean}`W` at every time between $`0` and {lean}`s`, then the differential of
+$`\varphi_s` at {lean}`x` sends $`X_g(x)` to $`X_g(\varphi_s x)`. The flow need not be complete. -/
 theorem mfderiv_flowOf_apply_hamiltonianVectorField_of_isOpen (hf : ContMDiff I 𝓘(ℝ) 3 f)
     {W : Set M} (hW : IsOpen W) (hg : ∀ y ∈ W, MDifferentiableAt I 𝓘(ℝ) g y)
     (hfg : ∀ y ∈ W, σ.poissonBracket g f y = 0) {s : ℝ} {x : M}
@@ -430,11 +444,11 @@ theorem mfderiv_flowOf_apply_hamiltonianVectorField_of_isOpen (hf : ContMDiff I 
   exact hσ.isNondegenerate.map_hamiltonianVectorField_of_eval₂ hσ.isNondegenerate
     (hσ.isNondegenerate.surjective_of_eval₂_map hσφ _) hσφ hdg
 
-/-- **Local Hamiltonian flows carry the Hamiltonian vector fields of first integrals to
-themselves.** Let `σ` be symplectic, let `f` be a `C³` function and let `g` be a differentiable
-first integral of `f`. Wherever the maximal flow `φ` of the Hamiltonian vector field of `f`
-through `x` is defined at time `s`, the differential of `φₛ` at `x` sends `X_g(x)` to `X_g(φₛ x)`.
-The flow need not be complete. -/
+/-- *Local Hamiltonian flows carry the Hamiltonian vector fields of first integrals to themselves.*
+Let {lean}`σ` be symplectic, let {lean}`f` be a $`C^3` function and let {lean}`g` be a
+differentiable first integral of {lean}`f`. Wherever the maximal flow $`\varphi` of the Hamiltonian
+vector field of {lean}`f` through {lean}`x` is defined at time {lean}`s`, the differential of
+$`\varphi_s` at {lean}`x` sends $`X_g(x)` to $`X_g(\varphi_s x)`. The flow need not be complete. -/
 theorem mfderiv_flowOf_apply_hamiltonianVectorField (hf : ContMDiff I 𝓘(ℝ) 3 f)
     (hg : MDifferentiable I 𝓘(ℝ) g) (hfg : σ.IsFirstIntegral f g) {s : ℝ} {x : M}
     (hx : (s, x) ∈ flowDomain (σ.hamiltonianVectorField f)) :
@@ -443,15 +457,17 @@ theorem mfderiv_flowOf_apply_hamiltonianVectorField (hf : ContMDiff I 𝓘(ℝ) 
   hσ.mfderiv_flowOf_apply_hamiltonianVectorField_of_isOpen hf isOpen_univ (fun y _ ↦ hg y)
     (fun y _ ↦ isFirstIntegral_iff.1 hfg y) hx (Set.mapsTo_univ _ _)
 
-/-- **Locally Poisson-commuting local Hamiltonian flows commute.** Let `σ` be symplectic, let `f`
-be a `C³` function and `g` a `C²` function, and write `φ` and `ψ` for the maximal flows of their
-Hamiltonian vector fields. Let `W` be an open set on which `{g, f} = 0`. Suppose that for every time
-`u` between `0` and `t` the flow `ψ` through `x` is defined at time `u`, and `φ` through `ψᵤ x` is
-defined at time `s` and stays in `W` at every time between `0` and `s`. Then `ψ` through `φₛ x` is
-defined at time `t`, and `ψₜ (φₛ x) = φₛ (ψₜ x)`. No completeness is assumed, and the bracket only
-has to vanish on an open set containing the points `φᵥ (ψᵤ x)` of the rectangle of times. The
-hypotheses also hold for every `s'` between `0` and `s` and `t'` between `0` and `t`, so
-`ψ_{t'}` through `φ_{s'} x` is defined and commutes with `φ_{s'}` there too. -/
+/-- *Locally Poisson-commuting local Hamiltonian flows commute.* Let {lean}`σ` be symplectic, let
+{lean}`f` be a $`C^3` function and {lean}`g` a $`C^2` function, and write $`\varphi` and $`\psi` for
+the maximal flows of their Hamiltonian vector fields. Let {lean}`W` be an open set on which
+`{g, f} = 0`. Suppose that for every time $`u` between $`0` and {lean}`t` the flow $`\psi` through
+{lean}`x` is defined at time $`u`, and $`\varphi` through $`\psi_u x` is defined at time {lean}`s`
+and stays in {lean}`W` at every time between $`0` and {lean}`s`. Then $`\psi` through $`\varphi_s x`
+is defined at time {lean}`t`, and `ψₜ (φₛ x) = φₛ (ψₜ x)`. No completeness is assumed, and the
+bracket only has to vanish on an open set containing the points `φᵥ (ψᵤ x)` of the rectangle of
+times. The hypotheses also hold for every $`s'` between $`0` and {lean}`s` and $`t'` between $`0`
+and {lean}`t`, so $`\psi_{t'}` through $`\varphi_{s'} x` is defined and commutes with
+$`\varphi_{s'}` there too. -/
 theorem flowOf_flowOf_comm_of_isOpen (hf : ContMDiff I 𝓘(ℝ) 3 f) (hg : ContMDiff I 𝓘(ℝ) 2 g)
     {W : Set M} (hW : IsOpen W) (hfg : ∀ y ∈ W, σ.poissonBracket g f y = 0) {s t : ℝ} {x : M}
     (h : ∀ u ∈ Set.uIcc 0 t, (u, x) ∈ flowDomain (σ.hamiltonianVectorField g) ∧
@@ -496,21 +512,21 @@ theorem flowOf_flowOf_comm_of_isOpen (hf : ContMDiff I 𝓘(ℝ) 3 f) (hg : Cont
   rw [flowOf_apply]
   exact hγ.eqOn_maximalIntegralCurve hY h0 hγ0 ht
 
-/-- **Poisson-commuting local Hamiltonian flows commute.** Let `σ` be symplectic, let `f` be a
-`C³` function and let `g` be a `C²` first integral of `f`, `{g, f} = 0`, and write `φ` and `ψ`
-for the maximal flows of their Hamiltonian vector fields. Suppose that for every time `u` between
-`0` and `t` the flow `ψ` through `x` is defined at time `u`, and `φ` through `ψᵤ x` is defined at
-time `s`. Then `ψ` through `φₛ x` is defined at time `t`, and `ψₜ (φₛ x) = φₛ (ψₜ x)`. No
-completeness is assumed. When `{g, f}` only vanishes on an open set containing the points
-`φᵥ (ψᵤ x)` of the rectangle of times, this is
-`TauCeti.SmoothTwoForm.IsSymplectic.flowOf_flowOf_comm_of_isOpen`.
+/-- *Poisson-commuting local Hamiltonian flows commute.* Let {lean}`σ` be symplectic, let {lean}`f`
+be a $`C^3` function and let {lean}`g` be a $`C^2` first integral of {lean}`f`, `{g, f} = 0`, and
+write $`\varphi` and $`\psi` for the maximal flows of their Hamiltonian vector fields. Suppose that
+for every time $`u` between $`0` and {lean}`t` the flow $`\psi` through {lean}`x` is defined at time
+$`u`, and $`\varphi` through $`\psi_u x` is defined at time {lean}`s`. Then $`\psi` through
+$`\varphi_s x` is defined at time {lean}`t`, and `ψₜ (φₛ x) = φₛ (ψₜ x)`. No completeness is
+assumed. When `{g, f}` only vanishes on an open set containing the points `φᵥ (ψᵤ x)` of the
+rectangle of times, this is {name}`TauCeti.SmoothTwoForm.IsSymplectic.flowOf_flowOf_comm_of_isOpen`.
 
 The hypothesis on the whole segment of times cannot be weakened to the existence of the two
-composites. On the cotangent bundle of the universal cover `ζ ↦ exp ζ` of `ℝ² ∖ {0}`, the lifts
-of the momenta `p₁` and `p₂` Poisson-commute and their flows cover the translations in `q₁` and
-`q₂`, but the two composites move a point along opposite sides of a square around the puncture and
-end at different lifts of the same corner. This counterexample is formalised as
-`TauCeti.Examples.CommutingFlow.not_forall_flowOf_flowOf_comm`. -/
+composites. On the cotangent bundle of the universal cover $`\zeta \mapsto \exp \zeta` of
+`ℝ² ∖ {0}`, the lifts of the momenta $`p_1` and $`p_2` Poisson-commute and their flows cover the
+translations in $`q_1` and $`q_2`, but the two composites move a point along opposite sides of a
+square around the puncture and end at different lifts of the same corner. This counterexample is
+formalised as `TauCeti.Examples.CommutingFlow.not_forall_flowOf_flowOf_comm`. -/
 theorem flowOf_flowOf_comm (hf : ContMDiff I 𝓘(ℝ) 3 f) (hg : ContMDiff I 𝓘(ℝ) 2 g)
     (hfg : σ.IsFirstIntegral f g) {s t : ℝ} {x : M}
     (h : ∀ u ∈ Set.uIcc 0 t, (u, x) ∈ flowDomain (σ.hamiltonianVectorField g) ∧
@@ -531,9 +547,9 @@ namespace IsSymplectic
 variable (hσ : σ.IsSymplectic)
 include hσ
 
-/-- **The time-`t` maps of a Hamiltonian flow are symplectic diffeomorphisms.** For a symplectic
-form `σ` and a smooth function `f` with complete Hamiltonian vector field, every time-`t` map
-`ψₜ` of its flow satisfies `ψₜ^* σ = σ`. -/
+/-- *The time-{lean}`t` maps of a Hamiltonian flow are symplectic diffeomorphisms.* For a symplectic
+form {lean}`σ` and a smooth function {lean}`f` with complete Hamiltonian vector field, every
+time-{lean}`t` map $`\psi_t` of its flow satisfies `ψₜ^* σ = σ`. -/
 @[simp]
 theorem mpullback_globalFlowDiffeomorph (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hc : IsCompleteVectorField (σ.hamiltonianVectorField f))
@@ -549,10 +565,10 @@ theorem mpullback_globalFlowDiffeomorph (hf : ContMDiff I 𝓘(ℝ) ∞ f)
   ext x
   rw [globalFlowDiffeomorph_apply]
 
-/-- **Poisson-commuting Hamiltonian flows commute.** For a symplectic form `σ` and smooth functions
-`f` and `g` with complete Hamiltonian vector fields, if `g` is a first integral of `f`,
-`{g, f} = 0`, then the time-`s` map of the flow of `f` commutes with the time-`t` map of the flow
-of `g`. -/
+/-- *Poisson-commuting Hamiltonian flows commute.* For a symplectic form {lean}`σ` and smooth
+functions {lean}`f` and {lean}`g` with complete Hamiltonian vector fields, if {lean}`g` is a first
+integral of {lean}`f`, `{g, f} = 0`, then the time-{lean}`s` map of the flow of {lean}`f` commutes
+with the time-{lean}`t` map of the flow of {lean}`g`. -/
 theorem commute_globalFlowDiffeomorph (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hg : ContMDiff I 𝓘(ℝ) ∞ g)
     (hfg : σ.IsFirstIntegral f g) (hcf : IsCompleteVectorField (σ.hamiltonianVectorField f))
     (hcg : IsCompleteVectorField (σ.hamiltonianVectorField g))
@@ -583,12 +599,13 @@ private theorem contMDiff_hamiltonianVectorField_apply (i : ι) :
     (by simpa using contMDiff_pi_module_iff.1 hF i)
 
 include hF hcomm hc in
-/-- **The action of `ι → ℝ` generated by Poisson-commuting Hamiltonian flows.** Let `σ` be
-symplectic and let `F : M → (ι → ℝ)` be a smooth finite family of pairwise Poisson-commuting
-functions whose Hamiltonian vector fields are complete. Their flows pairwise commute, so `v : ι → ℝ`
-acts on `M` by the composite, in any order, of the time-`vᵢ` maps of the flows of the `Fᵢ`. This
-is a homomorphism to the group of smooth self-diffeomorphisms of `M`, written additively as for
-`AddAction.toPermHom`: `v + w` acts as `v` after `w`. -/
+/-- *The action of $`\iota \to \mathbb{R}` generated by Poisson-commuting Hamiltonian flows.* Let
+{lean}`σ` be symplectic and let $`F : M \to (\iota \to \mathbb{R})` be a smooth finite family of
+pairwise Poisson-commuting functions whose Hamiltonian vector fields are complete. Their flows
+pairwise commute, so $`v : \iota \to \mathbb{R}` acts on {lean}`M` by the composite, in any order,
+of the time-$`v_i` maps of the flows of the $`F_i`. This is a homomorphism to the group of smooth
+self-diffeomorphisms of {lean}`M`, written additively as for {name}`AddAction.toPermHom`: $`v + w`
+acts as $`v` after $`w`. -/
 def hamiltonianFlowAction : (ι → ℝ) →+ Additive (M ≃ₘ^∞⟮I, I⟯ M) :=
   AddMonoidHom.noncommPiCoprod
     (fun i ↦ globalFlowDiffeomorphHom (hc i) le_top
@@ -600,8 +617,8 @@ def hamiltonianFlowAction : (ι → ℝ) →+ Additive (M ≃ₘ^∞⟮I, I⟯ M
           (hc j) (contMDiff_hamiltonianVectorField_apply hσ hF i)
           (contMDiff_hamiltonianVectorField_apply hσ hF j) s t).eq
 
-/-- **The Hamiltonian flow action restricts to the flows on the coordinate axes.** The vector `t eᵢ`
-acts by the time-`t` map of the flow of `Fᵢ`. -/
+/-- *The Hamiltonian flow action restricts to the flows on the coordinate axes.* The vector $`t e_i`
+acts by the time-{lean}`t` map of the flow of $`F_i`. -/
 theorem hamiltonianFlowAction_single [DecidableEq ι] (i : ι) (t : ℝ)
     (hv : ContMDiff I I.tangent (⊤ : ℕ∞)
       (fun y ↦ (⟨y, σ.hamiltonianVectorField (F · i) y⟩ : TangentBundle I M))) :
@@ -609,7 +626,7 @@ theorem hamiltonianFlowAction_single [DecidableEq ι] (i : ι) (t : ℝ)
       globalFlowDiffeomorphHom (hc i) le_top hv t :=
   AddMonoidHom.noncommPiCoprod_single (N := fun _ ↦ ℝ) _ i t
 
-/-- The vector `t eᵢ` moves each point along the flow of `Fᵢ` for time `t`. -/
+/-- The vector $`t e_i` moves each point along the flow of $`F_i` for time {lean}`t`. -/
 theorem hamiltonianFlowAction_single_apply [DecidableEq ι] (i : ι) (t : ℝ)
     (hv : ContMDiff I I.tangent 1
       (fun y ↦ (⟨y, σ.hamiltonianVectorField (F · i) y⟩ : TangentBundle I M))) (x : M) :
@@ -619,9 +636,9 @@ theorem hamiltonianFlowAction_single_apply [DecidableEq ι] (i : ι) (t : ℝ)
     (contMDiff_hamiltonianVectorField_apply hσ hF i), toMul_globalFlowDiffeomorphHom,
     globalFlowDiffeomorph_apply]
 
-/-- **Uniqueness of the Hamiltonian flow action.** A homomorphism from `ι → ℝ` to the smooth
-self-diffeomorphisms of `M` that sends each vector `t eᵢ` to the time-`t` map of the flow of `Fᵢ`
-is the Hamiltonian flow action. -/
+/-- *Uniqueness of the Hamiltonian flow action.* A homomorphism from $`\iota \to \mathbb{R}` to the
+smooth self-diffeomorphisms of {lean}`M` that sends each vector $`t e_i` to the time-$`t` map of the
+flow of $`F_i` is the Hamiltonian flow action. -/
 theorem eq_hamiltonianFlowAction [DecidableEq ι] (Φ : (ι → ℝ) →+ Additive (M ≃ₘ^∞⟮I, I⟯ M))
     (hv : ∀ i, ContMDiff I I.tangent (⊤ : ℕ∞)
       (fun y ↦ (⟨y, σ.hamiltonianVectorField (F · i) y⟩ : TangentBundle I M)))
@@ -630,9 +647,9 @@ theorem eq_hamiltonianFlowAction [DecidableEq ι] (Φ : (ι → ℝ) →+ Additi
   -- Both are determined by their restrictions to the coordinate axes.
   AddMonoidHom.pi_ext fun i t ↦ by rw [hΦ, hσ.hamiltonianFlowAction_single hF hcomm hc i t (hv i)]
 
-/-- Every element of the range of the Hamiltonian flow action has a property `P` of
-self-diffeomorphisms that is preserved by the identity and by composition and that every time-`t`
-map of the flow of every `Fᵢ` has. -/
+/-- Every element of the range of the Hamiltonian flow action has a property {lean}`P` of
+self-diffeomorphisms that is preserved by the identity and by composition and that every time-$`t`
+map of the flow of every $`F_i` has. -/
 private theorem hamiltonianFlowAction_mem (P : (M ≃ₘ^∞⟮I, I⟯ M) → Prop) (hP₁ : P 1)
     (hPmul : ∀ a b, P a → P b → P (a * b))
     (hPflow : ∀ i t, P (globalFlowDiffeomorph (hc i) le_top
@@ -651,8 +668,8 @@ private theorem hamiltonianFlowAction_mem (P : (M ≃ₘ^∞⟮I, I⟯ M) → Pr
       exact h
   exact hle ⟨v, rfl⟩
 
-/-- **The Hamiltonian flow action is symplectic.** Every element of `ι → ℝ` acts by a diffeomorphism
-`φ` with `φ^* σ = σ`. -/
+/-- *The Hamiltonian flow action is symplectic.* Every element of $`\iota \to \mathbb{R}` acts by a
+diffeomorphism $`\varphi` with `φ^* σ = σ`. -/
 @[simp]
 theorem mpullback_hamiltonianFlowAction (v : ι → ℝ) :
     SmoothForm.mpullback (hσ.hamiltonianFlowAction hF hcomm hc v).toMul
@@ -664,8 +681,8 @@ theorem mpullback_hamiltonianFlowAction (v : ι → ℝ) :
   · simp only [Diffeomorph.coe_mul, SmoothForm.mpullback_comp _ _ b.contMDiff a.contMDiff,
       LinearMap.comp_apply, ha, hb]
 
-/-- **The Hamiltonian flow action preserves the integrals.** Every element of `ι → ℝ` moves each
-point within its common level set of the functions `Fᵢ`. -/
+/-- *The Hamiltonian flow action preserves the integrals.* Every element of $`\iota \to \mathbb{R}`
+moves each point within its common level set of the functions $`F_i`. -/
 theorem apply_hamiltonianFlowAction (v : ι → ℝ) (x : M) :
     F ((hσ.hamiltonianFlowAction hF hcomm hc v).toMul x) = F x := by
   refine congrFun (hσ.hamiltonianFlowAction_mem hF hcomm hc (fun a ↦ F ∘ a = F) rfl
@@ -679,9 +696,10 @@ theorem apply_hamiltonianFlowAction (v : ι → ℝ) (x : M) :
 /-! ### Algebraic and smoothness properties of the Hamiltonian flow action -/
 
 include hF hcomm hc in
-/-- **The Hamiltonian flow action as an additive action.** The vector `v : ι → ℝ` acts on `y : M`
-by `v +ᵥ y = (hamiltonianFlowAction v) y`. It depends on the hypotheses on `σ` and `F`, so it is
-not an instance; it makes Mathlib's orbit and stabilizer API available for this action. -/
+/-- *The Hamiltonian flow action as an additive action.* The vector $`v : \iota \to \mathbb{R}` acts
+on $`y : M` by `v +ᵥ y = (hamiltonianFlowAction v) y`. It depends on the hypotheses on {lean}`σ` and
+{lean}`F`, so it is not an instance; it makes Mathlib's orbit and stabilizer API available for this
+action. -/
 abbrev hamiltonianFlowAddAction : AddAction (ι → ℝ) M :=
   AddAction.compHom M (hσ.hamiltonianFlowAction hF hcomm hc)
 
@@ -691,7 +709,7 @@ theorem hamiltonianFlowAction_zero_apply (x : M) :
   letI := hσ.hamiltonianFlowAddAction hF hcomm hc
   zero_vadd (ι → ℝ) x
 
-/-- The action of `v + w` is the action of `v` after that of `w`. -/
+/-- The action of $`v + w` is the action of {lean}`v` after that of {lean}`w`. -/
 theorem hamiltonianFlowAction_add_apply (v w : ι → ℝ) (x : M) :
     (hσ.hamiltonianFlowAction hF hcomm hc (v + w)).toMul x =
       (hσ.hamiltonianFlowAction hF hcomm hc v).toMul
@@ -699,23 +717,23 @@ theorem hamiltonianFlowAction_add_apply (v w : ι → ℝ) (x : M) :
   letI := hσ.hamiltonianFlowAddAction hF hcomm hc
   add_vadd v w x
 
-/-- The action of `-v` undoes the action of `v`. -/
+/-- The action of $`-v` undoes the action of {lean}`v`. -/
 theorem hamiltonianFlowAction_neg_apply_apply (v : ι → ℝ) (x : M) :
     (hσ.hamiltonianFlowAction hF hcomm hc (-v)).toMul
         ((hσ.hamiltonianFlowAction hF hcomm hc v).toMul x) = x :=
   letI := hσ.hamiltonianFlowAddAction hF hcomm hc
   neg_vadd_vadd v x
 
-/-- The action of `v` undoes the action of `-v`. -/
+/-- The action of {lean}`v` undoes the action of $`-v`. -/
 theorem hamiltonianFlowAction_apply_neg_apply (v : ι → ℝ) (x : M) :
     (hσ.hamiltonianFlowAction hF hcomm hc v).toMul
         ((hσ.hamiltonianFlowAction hF hcomm hc (-v)).toMul x) = x :=
   letI := hσ.hamiltonianFlowAddAction hF hcomm hc
   vadd_neg_vadd v x
 
-/-- **The Hamiltonian flow action is jointly smooth.** The map `(v, y) ↦ v • y`, where `v : ι → ℝ`
-acts by the composite of the time-`vᵢ` maps of the flows of the `Fᵢ`, is smooth on
-`(ι → ℝ) × M`. -/
+/-- *The Hamiltonian flow action is jointly smooth.* The map $`(v, y) \mapsto v \cdot y`, where
+$`v : \iota \to \mathbb{R}` acts by the composite of the time-$`v_i` maps of the flows of the
+$`F_i`, is smooth on $`(\iota \to \mathbb{R}) \times M`. -/
 theorem contMDiff_hamiltonianFlowAction_uncurry :
     ContMDiff (𝓘(ℝ, ι → ℝ).prod I) I ∞
       fun p : (ι → ℝ) × M ↦ (hσ.hamiltonianFlowAction hF hcomm hc p.1).toMul p.2 := by
@@ -743,7 +761,7 @@ theorem contMDiff_hamiltonianFlowAction_uncurry :
           contMDiff_fst).prodMk ih)
   simpa only [Finset.univ_sum_single] using key Finset.univ
 
-/-- **The orbit maps of the Hamiltonian flow action are smooth.** -/
+/-- *The orbit maps of the Hamiltonian flow action are smooth.* -/
 theorem contMDiff_hamiltonianFlowAction_apply (x : M) :
     ContMDiff 𝓘(ℝ, ι → ℝ) I ∞ fun v ↦ (hσ.hamiltonianFlowAction hF hcomm hc v).toMul x := by
   -- Elaborating the composite before matching it against the goal avoids a slow unification of
@@ -758,8 +776,9 @@ theorem continuous_hamiltonianFlowAction_apply (x : M) :
     Continuous fun v ↦ (hσ.hamiltonianFlowAction hF hcomm hc v).toMul x :=
   (hσ.contMDiff_hamiltonianFlowAction_apply hF hcomm hc x).continuous
 
-/-- **The derivative of an orbit map of the Hamiltonian flow action.** The orbit map
-`v ↦ v • x` has derivative `w ↦ ∑ i, wᵢ X_{Fᵢ}(v • x)` at every `v : ι → ℝ`. -/
+/-- *The derivative of an orbit map of the Hamiltonian flow action.* The orbit map
+$`v \mapsto v \cdot x` has derivative `w ↦ ∑ i, wᵢ X_{Fᵢ}(v • x)` at every
+$`v : \iota \to \mathbb{R}`. -/
 theorem mfderiv_hamiltonianFlowAction_apply (x : M) (v w : ι → ℝ) :
     mfderiv 𝓘(ℝ, ι → ℝ) I (fun v ↦ (hσ.hamiltonianFlowAction hF hcomm hc v).toMul x) v w =
       ∑ i, w i •
@@ -805,9 +824,9 @@ theorem mfderiv_hamiltonianFlowAction_apply (x : M) (v w : ι → ℝ) :
     rw [← Pi.single_smul', smul_eq_mul, mul_one], map_smul]
   exact congrArg (w i • ·) (hax i)
 
-/-- **The action along a line is a Hamiltonian flow.** For `v : ι → ℝ`, the curve
-`t ↦ (t • v) • x` is an integral curve of the Hamiltonian vector field of `v ⬝ᵥ F`, the combination
-`∑ i, vᵢ Fᵢ` of the components of `F`. -/
+/-- *The action along a line is a Hamiltonian flow.* For $`v : \iota \to \mathbb{R}`, the curve
+$`t \mapsto (t \cdot v) \cdot x` is an integral curve of the Hamiltonian vector field of `v ⬝ᵥ F`,
+the combination `∑ i, vᵢ Fᵢ` of the components of {lean}`F`. -/
 theorem isMIntegralCurve_hamiltonianFlowAction_smul (v : ι → ℝ) (x : M) :
     IsMIntegralCurve (fun t : ℝ ↦ (hσ.hamiltonianFlowAction hF hcomm hc (t • v)).toMul x)
       (σ.hamiltonianVectorField fun y ↦ v ⬝ᵥ F y) := by
@@ -824,10 +843,10 @@ theorem isMIntegralCurve_hamiltonianFlowAction_smul (v : ι → ℝ) (x : M) :
   exact hvel.trans (hamiltonianVectorField_dotProduct
     (fun i ↦ (contMDiff_pi_module_iff.1 hF i).mdifferentiableAt (by simp)) v).symm
 
-/-- **The action of `v` is the time-one map of the flow of `v ⬝ᵥ F`.** For `v : ι → ℝ`, the
-maximal flow of the Hamiltonian vector field of `v ⬝ᵥ F = ∑ i, vᵢ Fᵢ` moves `x` in time `t` to
-`(t • v) • x`. In particular it is defined at all times, and its time-one map is the action of
-`v`. -/
+/-- *The action of {lean}`v` is the time-one map of the flow of `v ⬝ᵥ F`.* For
+$`v : \iota \to \mathbb{R}`, the maximal flow of the Hamiltonian vector field of
+`v ⬝ᵥ F = ∑ i, vᵢ Fᵢ` moves {lean}`x` in time {lean}`t` to $`(t \cdot v) \cdot x`. In particular it
+is defined at all times, and its time-one map is the action of {lean}`v`. -/
 theorem flowOf_hamiltonianVectorField_dotProduct (v : ι → ℝ) (t : ℝ) (x : M) :
     flowOf (σ.hamiltonianVectorField fun y ↦ v ⬝ᵥ F y) t x =
       (hσ.hamiltonianFlowAction hF hcomm hc (t • v)).toMul x := by
@@ -842,8 +861,8 @@ theorem flowOf_hamiltonianVectorField_dotProduct (v : ι → ℝ) (t : ℝ) (x :
 /-! ### Linear recombinations of the functions -/
 
 include hF hcomm hc in
-/-- **Linear combinations of the functions have complete Hamiltonian vector fields.** The
-Hamiltonian flow of `v ⬝ᵥ F` is the action of the line through `v`, defined at all times. -/
+/-- *Linear combinations of the functions have complete Hamiltonian vector fields.* The
+Hamiltonian flow of `v ⬝ᵥ F` is the action of the line through {lean}`v`, defined at all times. -/
 theorem isCompleteVectorField_hamiltonianVectorField_dotProduct (v : ι → ℝ) :
     IsCompleteVectorField (σ.hamiltonianVectorField fun y ↦ v ⬝ᵥ F y) :=
   isCompleteVectorField_of_forall_exists_isMIntegralCurve fun x ↦
@@ -854,10 +873,10 @@ variable {κ : Type*} [Fintype κ] {G : M → κ → ℝ} (hG : ContMDiff I 𝓘
   (hcommG : ∀ i j x, σ.poissonBracket (G · i) (G · j) x = 0)
   (hcG : ∀ i, IsCompleteVectorField (σ.hamiltonianVectorField (G · i)))
 
-/-- **Two families with a common linear combination.** Let `G : M → (κ → ℝ)` be a second smooth
-family of pairwise Poisson-commuting functions with complete Hamiltonian vector fields. If
-`w ⬝ᵥ G = v ⬝ᵥ F`, then `w` acts through `G` as `v` acts through `F`: both act by the time-one map
-of the Hamiltonian flow of this common function. -/
+/-- *Two families with a common linear combination.* Let $`G : M \to (\kappa \to \mathbb{R})` be a
+second smooth family of pairwise Poisson-commuting functions with complete Hamiltonian vector
+fields. If `w ⬝ᵥ G = v ⬝ᵥ F`, then {lean}`w` acts through {lean}`G` as {lean}`v` acts through
+{lean}`F`: both act by the time-one map of the Hamiltonian flow of this common function. -/
 theorem hamiltonianFlowAction_apply_eq_of_dotProduct_eq {v : ι → ℝ} {w : κ → ℝ}
     (h : ∀ y, w ⬝ᵥ G y = v ⬝ᵥ F y) (x : M) :
     (hσ.hamiltonianFlowAction hG hcommG hcG w).toMul x =
@@ -866,9 +885,9 @@ theorem hamiltonianFlowAction_apply_eq_of_dotProduct_eq {v : ι → ℝ} {w : κ
   simp only [h, hσ.flowOf_hamiltonianVectorField_dotProduct hF hcomm hc v 1 x, one_smul] at h₁
   exact h₁.symm
 
-/-- **The flow action of a linear recombination of the functions.** If `G = A F` for a matrix
-`A`, that is `Gₖ = ∑ᵢ Aₖᵢ Fᵢ`, then `w` acts through `G` as `w A`, the vector `Aᵀ w`, acts through
-`F`. -/
+/-- *The flow action of a linear recombination of the functions.* If `G = A F` for a matrix
+{lean}`A`, that is `Gₖ = ∑ᵢ Aₖᵢ Fᵢ`, then {lean}`w` acts through {lean}`G` as `w A`, the vector
+$`A^T w`, acts through {lean}`F`. -/
 theorem hamiltonianFlowAction_apply_of_eq_mulVec (A : Matrix κ ι ℝ) (hGF : ∀ y, G y = A *ᵥ F y)
     (w : κ → ℝ) (x : M) :
     (hσ.hamiltonianFlowAction hG hcommG hcG w).toMul x =
@@ -879,11 +898,12 @@ theorem hamiltonianFlowAction_apply_of_eq_mulVec (A : Matrix κ ι ℝ) (hGF : �
 /-! ### Restriction to open subsets -/
 
 include hF in
-/-- **The flow action on an open subset is a Hamiltonian flow of `M`.** Let `V` be an open subset
-of `M` on which the restrictions of the `Fᵢ` have complete Hamiltonian vector fields for the
-restriction of `σ`. The Hamiltonian vector fields of the `Fᵢ` need not be complete on `M`, but for
-`v : ι → ℝ` the maximal flow of the Hamiltonian vector field of `v ⬝ᵥ F` moves each point `y` of
-`V` in time `t` to `(t • v) • y`, for the flow action of the restricted family on `V`. -/
+/-- *The flow action on an open subset is a Hamiltonian flow of {lean}`M`.* Let {lean}`V` be an open
+subset of {lean}`M` on which the restrictions of the $`F_i` have complete Hamiltonian vector fields
+for the restriction of {lean}`σ`. The Hamiltonian vector fields of the $`F_i` need not be complete
+on {lean}`M`, but for $`v : \iota \to \mathbb{R}` the maximal flow of the Hamiltonian vector field
+of `v ⬝ᵥ F` moves each point {lean}`y` of {lean}`V` in time {lean}`t` to $`(t \cdot v) \cdot y`, for
+the flow action of the restricted family on {lean}`V`. -/
 theorem flowOf_hamiltonianVectorField_dotProduct_eq_coe_mpullback_subtype_val
     {V : TopologicalSpace.Opens M}
     (hF' : ContMDiff I 𝓘(ℝ, ι → ℝ) ∞ (F ∘ Subtype.val : V → ι → ℝ))
@@ -911,11 +931,11 @@ theorem flowOf_hamiltonianVectorField_dotProduct_eq_coe_mpullback_subtype_val
   have h := flowOf_eq_of_isMIntegralCurve hX hγ t
   rwa [zero_smul, hamiltonianFlowAction_zero_apply] at h
 
-/-- **The Hamiltonian flow action restricts to open subsets.** Let `V` be an open subset of `M`
-on which the restrictions of the `Fᵢ` have complete Hamiltonian vector fields for the restriction
-of `σ`, as when `V` is a union of level sets of `F`. Then the flow action of the restricted family
-on `V` is the restriction of the flow action of `F`: each `v : ι → ℝ` moves a point of `V` as it
-moves it in `M`. -/
+/-- *The Hamiltonian flow action restricts to open subsets.* Let {lean}`V` be an open subset of
+{lean}`M` on which the restrictions of the $`F_i` have complete Hamiltonian vector fields for the
+restriction of {lean}`σ`, as when {lean}`V` is a union of level sets of {lean}`F`. Then the flow
+action of the restricted family on {lean}`V` is the restriction of the flow action of {lean}`F`:
+each $`v : \iota \to \mathbb{R}` moves a point of {lean}`V` as it moves it in {lean}`M`. -/
 theorem coe_hamiltonianFlowAction_mpullback_subtype_val_apply {V : TopologicalSpace.Opens M}
     (hF' : ContMDiff I 𝓘(ℝ, ι → ℝ) ∞ (F ∘ Subtype.val : V → ι → ℝ))
     (hcomm' : ∀ i j x, poissonBracket (SmoothForm.mpullback (Subtype.val : V → M)
@@ -936,9 +956,10 @@ theorem coe_hamiltonianFlowAction_mpullback_subtype_val_apply {V : TopologicalSp
 variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]
 
-/-- **The derivative of a map moved by the Hamiltonian flow action.** For maps `h : N → (ι → ℝ)`
-and `g : N → M`, the map `n ↦ h n • g n` has derivative `ξ ↦ ∑ᵢ (dh ξ)ᵢ X_{Fᵢ} + dφ (dg ξ)` at `n`,
-where `φ` is the action of `h n`. -/
+/-- *The derivative of a map moved by the Hamiltonian flow action.* For maps
+$`h : N \to (\iota \to \mathbb{R})` and $`g : N \to M`, the map $`n \mapsto h n \cdot g n` has
+derivative `ξ ↦ ∑ᵢ (dh ξ)ᵢ X_{Fᵢ} + dφ (dg ξ)` at {lean}`n`, where $`\varphi` is the action of
+{lean}`h n`. -/
 theorem mfderiv_hamiltonianFlowAction_comp {h : N → ι → ℝ} {g : N → M} {n : N}
     (hh : MDifferentiableAt I' 𝓘(ℝ, ι → ℝ) h n) (hg : MDifferentiableAt I' I g n)
     (ξ : TangentSpace I' n) :
@@ -961,13 +982,13 @@ theorem mfderiv_hamiltonianFlowAction_comp {h : N → ι → ℝ} {g : N → M} 
   congr 1
   exact hσ.mfderiv_hamiltonianFlowAction_apply hF hcomm hc (g n) (h n) _
 
-/-- **Moving a map by the Hamiltonian flow action changes its pullback by an exact form.** For
-maps `h : N → (ι → ℝ)` and `g : N → M`, differentiable at `n`, the map `n ↦ h n • g n` pulls `σ`
-back to
+/-- *Moving a map by the Hamiltonian flow action changes its pullback by an exact form.* For maps
+$`h : N \to (\iota \to \mathbb{R})` and $`g : N \to M`, differentiable at {lean}`n`, the map
+$`n \mapsto h n \cdot g n` pulls {lean}`σ` back to
 
 `(h • g)^* σ = g^* σ + ∑ᵢ dhᵢ ∧ d(Fᵢ ∘ g)`.
 
-This holds because each `h n` acts by a symplectomorphism preserving `F`, while
+This holds because each {lean}`h n` acts by a symplectomorphism preserving {lean}`F`, while
 `σ(X_{Fᵢ}, X_{Fⱼ}) = {Fᵢ, Fⱼ} = 0` and `σ(X_{Fᵢ}, w) = dFᵢ(w)`. -/
 theorem eval₂_mfderiv_hamiltonianFlowAction_comp {h : N → ι → ℝ} {g : N → M} {n : N}
     (hh : MDifferentiableAt I' 𝓘(ℝ, ι → ℝ) h n) (hg : MDifferentiableAt I' I g n)
@@ -1018,10 +1039,11 @@ theorem eval₂_mfderiv_hamiltonianFlowAction_comp {h : N → ι → ℝ} {g : N
     zero_add, mul_neg, Finset.sum_neg_distrib, dotProduct]
   ring
 
-/-- **Moving a section of `F` by the Hamiltonian flow action.** Let `s` be a section of `F` near
-`c`, differentiable at `c`, and let `h : (ι → ℝ) → (ι → ℝ)` be differentiable at `c`. Then the
-map `c ↦ h c • s c`, which is again a section of `F`
-(`TauCeti.SmoothTwoForm.IsSymplectic.apply_hamiltonianFlowAction`), pulls `σ` back to
+/-- *Moving a section of {lean}`F` by the Hamiltonian flow action.* Let {lean}`s` be a section of
+{lean}`F` near {lean}`c`, differentiable at {lean}`c`, and let
+$`h : (\iota \to \mathbb{R}) \to (\iota \to \mathbb{R})` be differentiable at {lean}`c`. Then the
+map $`c \mapsto h c \cdot s c`, which is again a section of {lean}`F`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.apply_hamiltonianFlowAction`), pulls {lean}`σ` back to
 
 `(h • s)^* σ = s^* σ + ∑ᵢ dhᵢ ∧ dcᵢ`. -/
 theorem eval₂_mfderiv_hamiltonianFlowAction_section {s : (ι → ℝ) → M} {h : (ι → ℝ) → ι → ℝ}

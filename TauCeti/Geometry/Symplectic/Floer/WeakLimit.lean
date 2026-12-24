@@ -12,48 +12,52 @@ import TauCeti.Geometry.Symplectic.Floer.DerivativeConvergence
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
 import TauCeti.MeasureTheory.Integral.Bochner.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of Floer solutions solve the Floer equation almost everywhere
 
-In local coordinates `z = s + i t ∈ ℂ` on the domain and `x ∈ V` on the target, the inhomogeneous
-Cauchy–Riemann equation of Hamiltonian Floer theory reads
+In local coordinates $`z = s + i t \in \mathbb{C}` on the domain and $`x \in V` on the target, the
+inhomogeneous Cauchy–Riemann equation of Hamiltonian Floer theory reads
 
-`∂ₜu - X(z, u) i = J(z, u) (∂ₛu - X(z, u) 1)`,
+$`\partial_t u - X(z, u)(i) = J(z, u)(\partial_s u - X(z, u)(1))`,
 
-for a domain-dependent almost complex structure `J` and the Hamiltonian one-form `X`, as in
-`TauCeti.Geometry.Symplectic.Floer.Compactness.Basic`. The compactness theorem
-`TauCeti.Floer.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset` extracts from a
+for a domain-dependent almost complex structure $`J` and the Hamiltonian one-form $`X`, as in
+{module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Basic`. The compactness theorem
+{name}`TauCeti.Floer.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset` extracts from a
 sequence of solutions with bounded energy a subsequence that converges locally uniformly off a
 finite set of bubbling points, with derivatives bounded on compact subsets of the complement. It
 only asserts that the limit is continuous.
 
-This file shows that such a limit solves the equation. Let `uᵢ` be `C¹` solutions on an open set
-`Ω` with values in a compact set `K`, with derivatives eventually bounded on every compact subset
-of `Ω`, converging locally uniformly on `Ω` to `v`, and let `J` and `X` be continuous on
-`Ω ×ˢ K`. Then `v` is locally Lipschitz on `Ω`, and `fderiv ℝ v` is its weak derivative there
-(`TauCeti.locallyLipschitzOn_of_tendsto`, `LocallyLipschitzOn.hasWeakFDerivOn_fderiv`), and at
-almost every point of `Ω`, `v` is differentiable and solves the Floer equation
-(`TauCeti.Floer.ae_differentiableAt_and_fderiv_I_sub_eq_of_tendstoLocallyUniformlyOn`).
+This file shows that such a limit solves the equation. Let $`u_i` be $`C^1` solutions on an open set
+$`\Omega` with values in a compact set $`K`, with derivatives eventually bounded on every compact
+subset of $`\Omega`, converging locally uniformly on $`\Omega` to $`v`, and let $`J` and $`X` be
+continuous on {forward_lean}`Ω ×ˢ K`. Then $`v` is locally Lipschitz on $`\Omega`, and
+$`\operatorname{fderiv}(\mathbb{R}, v)` is its weak derivative there
+({name}`TauCeti.locallyLipschitzOn_of_tendsto`, {name}`LocallyLipschitzOn.hasWeakFDerivOn_fderiv`),
+and at almost every point of $`\Omega`, $`v` is differentiable and solves the Floer equation
+({forward}`TauCeti.Floer.ae_differentiableAt_and_fderiv_I_sub_eq_of_tendstoLocallyUniformlyOn`).
 
 In particular the limit produced by the compactness theorem is, off the bubbling points, a locally
 Lipschitz map solving the Floer equation almost everywhere
-(`TauCeti.Floer.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_ae`).
-For smooth solutions, `TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_floer` upgrades this to
-convergence in `C¹` to a `C¹` solution
-(`TauCeti.Floer.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset`).
+({forward}`TauCeti.Floer.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_ae`). For
+smooth solutions, {name}`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_floer` upgrades this to
+convergence in $`C^1` to a $`C^1` solution
+({forward}`TauCeti.Floer.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset`).
 
-The equation is linear in the derivative of the map, with coefficients `J(z, u)` and `X(z, u)`
+The equation is linear in the derivative of the map, with coefficients $`J(z, u)` and $`X(z, u)`
 that converge uniformly on compact sets along the sequence. The derivatives only converge weakly
-(`TauCeti.tendsto_integral_apply_fderiv_apply_of_tendstoLocallyUniformlyOn`), and that suffices to
-pass the equation, tested against smooth compactly supported functions, to the limit. The
-fundamental lemma of the calculus of variations then gives it almost everywhere. Only continuity
-of `J` and `X` is used. Smoothness of the limit, and with it the equation at every point, is
+({name}`TauCeti.tendsto_integral_apply_fderiv_apply_of_tendstoLocallyUniformlyOn`), and that
+suffices to pass the equation, tested against smooth compactly supported functions, to the limit.
+The fundamental lemma of the calculus of variations then gives it almost everywhere. Only continuity
+of $`J` and $`X` is used. Smoothness of the limit, and with it the equation at every point, is
 elliptic regularity for Lipschitz solutions, which is not treated here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (convergence away from the bubbling points) and Appendix B.4 (elliptic bootstrapping).
 -/
 
@@ -70,9 +74,9 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {K : Set V} {u : ι → ℂ → V} {v : ℂ → V}
 
 omit [FiniteDimensional ℝ V] in
-/-- Freezing the coefficient `J(z, uᵢ)` at the limit `J(z, v)` costs nothing in the limit: if
-`uᵢ → v` uniformly on the support of `φ`, with values in `K` and derivatives eventually bounded
-there, then `∫ φ • (J(z, uᵢ) - J(z, v)) (∂ₛuᵢ) → 0`. -/
+/-- Freezing the coefficient $`J(z, u_i)` at the limit $`J(z, v)` costs nothing in the limit: if
+$`u_i \to v` uniformly on the support of {lean}`φ`, with values in {lean}`K` and derivatives
+eventually bounded there, then $`\int \varphi \cdot (J(z, u_i) - J(z, v))(\partial_s u_i) \to 0`. -/
 private theorem tendsto_integral_smul_sub_apply_fderiv_one (hΩ : IsOpen Ω) (hK : IsCompact K)
     (hJ : ContinuousOn J (Ω ×ˢ K)) (hu : ∀ i, ContDiffOn ℝ 1 (u i) Ω)
     (huK : ∀ i, MapsTo (u i) Ω K) (hv : ContinuousOn v Ω) (hvK : MapsTo v Ω K) {φ : ℂ → ℝ}
@@ -108,10 +112,11 @@ private theorem tendsto_integral_smul_sub_apply_fderiv_one (hΩ : IsOpen Ω) (hK
       (((hu i).continuousOn_fderiv_of_isOpen hΩ le_rfl).clm_apply continuousOn_const)).mono
         hφΩ) hsmall
 
-/-- An equation `∂ₜu - J(z, u) ∂ₛu - Q(z, u) = 0`, tested against a continuous weight `φ` with
-compact support in `Ω`, passes to the limit: `∫ φ • (∂ₜv - J(z, v) ∂ₛv - Q(z, v)) = 0`. The
-derivative terms converge by weak convergence of the derivatives, after freezing the coefficient
-`J(z, uᵢ)` of `∂ₛuᵢ` at `J(z, v)`, and the zeroth-order term converges uniformly. -/
+/-- An equation $`\partial_t u - J(z, u) \partial_s u - Q(z, u) = 0`, tested against a continuous
+weight {lean}`φ` with compact support in {lean}`Ω`, passes to the limit:
+$`\int \varphi \cdot (\partial_t v - J(z, v) \partial_s v - Q(z, v)) = 0`. The derivative terms
+converge by weak convergence of the derivatives, after freezing the coefficient $`J(z, u_i)` of
+$`\partial_s u_i` at $`J(z, v)`, and the zeroth-order term converges uniformly. -/
 private theorem integral_smul_fderiv_I_sub_sub_eq_zero [l.NeBot] (hΩ : IsOpen Ω)
     (hK : IsCompact K) (hJ : ContinuousOn J (Ω ×ˢ K)) {Q : ℂ × V → V}
     (hQ : ContinuousOn Q (Ω ×ˢ K)) (hu : ∀ i, ContDiffOn ℝ 1 (u i) Ω)
@@ -187,13 +192,15 @@ private theorem integral_smul_fderiv_I_sub_sub_eq_zero [l.NeBot] (hΩ : IsOpen �
   rw [integral_sub ((hint (hloc I)).sub' (hint hJdv)) (hint' hQv),
     integral_sub (hint (hloc I)) (hint hJdv), hlim0]
 
-/-- **Locally uniform limits of Floer solutions solve the Floer equation almost everywhere.** Let
-`J` and `X` be continuous on `Ω ×ˢ K` for an open `Ω ⊆ ℂ` and a compact `K ⊆ V`. Let `uᵢ` be `C¹`
-solutions of `∂ₜu - X(z, u) i = J(z, u)(∂ₛu - X(z, u) 1)` on `Ω` with image in `K`, whose
-derivatives are eventually bounded on every compact subset of `Ω`, converging locally uniformly on
-`Ω` to `v`. Then at almost every point of `Ω`, `v` is differentiable and solves the same equation.
-The limit is locally Lipschitz on `Ω` by `TauCeti.locallyLipschitzOn_of_tendsto`, and `fderiv ℝ v`
-is its weak derivative there by `LocallyLipschitzOn.hasWeakFDerivOn_fderiv`. -/
+/-- *Locally uniform limits of Floer solutions solve the Floer equation almost everywhere.* Let
+{lean}`J` and {lean}`X` be continuous on {lean}`Ω ×ˢ K` for an open $`\Omega \subseteq \mathbb{C}`
+and a compact $`K \subseteq V`. Let $`u_i` be $`C^1` solutions of
+$`\partial_t u - X(z, u)(i) = J(z, u)(\partial_s u - X(z, u)(1))` on {lean}`Ω` with image in
+{lean}`K`, whose derivatives are eventually bounded on every compact subset of {lean}`Ω`, converging
+locally uniformly on {lean}`Ω` to {lean}`v`. Then at almost every point of {lean}`Ω`, {lean}`v` is
+differentiable and solves the same equation. The limit is locally Lipschitz on {lean}`Ω` by
+{name}`TauCeti.locallyLipschitzOn_of_tendsto`, and {lean}`fderiv ℝ v` is its weak derivative there
+by {name}`LocallyLipschitzOn.hasWeakFDerivOn_fderiv`. -/
 theorem ae_differentiableAt_and_fderiv_I_sub_eq_of_tendstoLocallyUniformlyOn [l.NeBot]
     (hΩ : IsOpen Ω) (hK : IsCompact K) (hJ : ContinuousOn J (Ω ×ˢ K))
     (hX : ContinuousOn X (Ω ×ˢ K)) (hu : ∀ i, ContDiffOn ℝ 1 (u i) Ω)
@@ -247,11 +254,13 @@ section Compactness
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Floer solutions converge off finitely many bubbling points to an almost-everywhere
-solution.** In the setting of the compactness theorem
-`TauCeti.Floer.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`, the limit `v` of the
-subsequence off the finite bubbling set `Z` is locally Lipschitz on `Ω \ Z`, and at almost every
-point of `Ω \ Z` it is differentiable and solves `∂ₜv - X(z, v) i = J(z, v)(∂ₛv - X(z, v) 1)`. -/
+/-- *Floer solutions converge off finitely many bubbling points to an almost-everywhere solution.*
+In the setting of the compactness theorem
+{name}`TauCeti.Floer.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`, the limit $`v`
+of the subsequence off the finite bubbling set $`Z` is locally Lipschitz on $`\Omega \setminus Z`,
+and at almost every point of $`\Omega \setminus Z` it is differentiable and solves
+$`\partial_t v - X(z, v)(i) = J(z, v)(\partial_s v - X(z, v)(1))`.
+-/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_ae
     {J : ℂ × V → V →L[ℝ] V} {X : ℂ × V → ℂ →L[ℝ] V} {W : Set (ℂ × V)} {D : Set ℂ} {K : Set V}
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hX : ContDiffOn ℝ 2 X W)
@@ -293,16 +302,19 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_ae
     (hJ.continuousOn.mono hsub) (hX.continuousOn.mono hsub) hu'
     (fun n y hy ↦ hCR (φ n) y (hΩZ hy)) (fun n ↦ (huK (φ n)).mono_left hΩZ) hbd' hlim
 
-/-- **Floer solutions converge in `C¹` off finitely many bubbling points.** Let `J` and `X` be
-`C²` on an open set `W ⊆ ℂ × V` containing `D × K` for compact `D ⊆ ℂ` and `K ⊆ V`, with
-`J(z, x)² = -1` on `D × K`, where `V` is a finite-dimensional real inner product space. There is
-a threshold `δ > 0` with the following property. Let `uₖ` be smooth solutions of
-`∂ₜu - X(z, u) i = J(z, u)(∂ₛu - X(z, u) 1)` on an open set `Ω ⊆ D`, with image in `K` and
-energy `∫_Ω ‖∂ₛuₖ‖² ≤ E`. Then there are a subsequence `φ`, a finite set `Z ⊆ Ω` with
-`#Z * δ ≤ E`, and a map `v` with values in `K` on `Ω \ Z`, such that along `φ` every disc about a
-point of `Z` eventually carries energy at least `δ`, the differentials are uniformly bounded on
-every compact subset of `Ω \ Z`, `u_{φ n} → v` and `Du_{φ n} → Dv` locally uniformly on `Ω \ Z`,
-and `v` is a `C¹` solution of the equation on `Ω \ Z`. -/
+/-- *Floer solutions converge in $`C^1` off finitely many bubbling points.* Let {lean}`J` and
+{lean}`X` be $`C^2` on an open set $`W \subseteq \mathbb{C} \times V` containing $`D \times K` for
+compact $`D \subseteq \mathbb{C}` and $`K \subseteq V`, with $`J(z, x)^2 = -1` on $`D \times K`,
+where {lean}`V` is a finite-dimensional real inner product space. There is a threshold $`\delta > 0`
+with the following property. Let $`u_k` be smooth solutions of
+$`\partial_t u - X(z, u)(i) = J(z, u)(\partial_s u - X(z, u)(1))` on an open set
+$`\Omega \subseteq D`, with image in {lean}`K` and energy $`\int_\Omega \|\partial_s u_k\|^2 \le E`.
+Then there are a subsequence $`\varphi`, a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le E`, and a map $`v` with values in {lean}`K` on $`\Omega \setminus Z`, such
+that along $`\varphi` every disc about a point of $`Z` eventually carries energy at least $`\delta`,
+the differentials are uniformly bounded on every compact subset of $`\Omega \setminus Z`,
+$`u_{\varphi n} \to v` and $`Du_{\varphi n} \to Dv` locally uniformly on $`\Omega \setminus Z`, and
+$`v` is a $`C^1` solution of the equation on $`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset
     {J : ℂ × V → V →L[ℝ] V} {X : ℂ × V → ℂ →L[ℝ] V} {W : Set (ℂ × V)} {D : Set ℂ} {K : Set V}
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hX : ContDiffOn ℝ 2 X W)

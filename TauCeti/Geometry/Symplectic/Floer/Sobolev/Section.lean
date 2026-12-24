@@ -13,159 +13,173 @@ import Mathlib.Topology.MetricSpace.UniformConvergence
 import TauCeti.Analysis.Calculus.ContDiff.Differentiable
 import TauCeti.Analysis.Calculus.FDeriv.Measurable
 import TauCeti.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Floer section on spaces of `W^{1,p}` jets
+# The Floer section on spaces of $`W^{1,p}` jets
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space. The Floer operator
-(`TauCeti.SymplecticForm.floerOperator`)
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space. The Floer operator
+({name}`TauCeti.SymplecticForm.floerOperator`)
 
-`F(u) = ∂s u - X_{K_s}(u) + J(u) (∂t u - X_{K_t}(u))`
+$`F(u) = \partial s u - X_{K_s}(u) + J(u) (\partial t u - X_{K_t}(u))`
 
-is a quasilinear first-order operator `∂s u + A(z, u) ∂t u + G(z, u)` with `A = J` and the
-zeroth-order term `G = -X_{K_s} - J X_{K_t}` (`TauCeti.SymplecticForm.floerZerothOrder`;
-`TauCeti.SymplecticForm.floerOperator_eq_add_floerZerothOrder`). The **Floer section** around a
-reference map `w`, `TauCeti.SymplecticForm.floerSection`, is therefore the quasilinear section
-`TauCeti.quasilinearSection` of these coefficients, with `b = ∂t w`. It is defined on any space `X`
-of `Lᵖ(μ)` jets `(ξ, ξ_s, ξ_t)` whose values have continuous representatives
-`e : X →L[ℝ] (ℝ × ℝ →ᵇ V)`. For `2 < p < ∞` the Sobolev embedding supplies them on
-`W^{1,p}(ℝ × S¹, V)` of the cylinder (`TauCeti.CylinderSobolev.continuousValue`) and on
-`W^{1,p}_F(ℝ × [0, 1], V)` of the strip with boundary values in subspaces `F₀`, `F₁`
-(`TauCeti.StripSobolev.continuousValueIccExtend`). For a reference map with `F(w) = 0`, the zeros of
-the section are the weak solutions of the Floer equation near `w`: cylinders, respectively strips
-with boundary on `w + F₀` and `w + F₁`, which with `K_s = 0` and `K_t = H` solve
-`∂s u + J(u) (∂t u - X_H(u)) = 0` weakly, the linear model of the strips of Lagrangian Floer
-homology.
+is a quasilinear first-order operator $`\partial s u + A(z, u) \partial t u + G(z, u)` with $`A = J`
+and the zeroth-order term $`G = -X_{K_s} - J X_{K_t}`
+({name}`TauCeti.SymplecticForm.floerZerothOrder`;
+{name}`TauCeti.SymplecticForm.floerOperator_eq_add_floerZerothOrder`). The *Floer section* around a
+reference map $`w`, {forward}`TauCeti.SymplecticForm.floerSection`, is therefore the quasilinear
+section {name}`TauCeti.quasilinearSection` of these coefficients, with $`b = \partial t w`. It is
+defined on any space $`X` of $`L^p(\mu)` jets $`(\xi, \xi_s, \xi_t)` whose values have continuous
+representatives $`e`, a continuous $`\mathbb{R}`-linear map from $`X` to the bounded continuous
+functions from $`\mathbb{R} \times \mathbb{R}` to $`V`. For $`2 < p < \infty` the Sobolev embedding
+supplies them on $`W^{1,p}(\mathbb{R} \times S^1, V)` of the cylinder
+({name}`TauCeti.CylinderSobolev.continuousValue`) and on $`W^{1,p}_F(\mathbb{R} \times [0, 1], V)`
+of the strip with boundary values in subspaces $`F_0`, $`F_1`
+({name}`TauCeti.StripSobolev.continuousValueIccExtend`). For a reference map with $`F(w) = 0`, the
+zeros of the section are the weak solutions of the Floer equation near $`w`: cylinders, respectively
+strips with boundary on $`w + F_0` and $`w + F_1`, which with $`K_s = 0` and $`K_t = H` solve
+$`\partial s u + J(u) (\partial t u - X_H(u)) = 0` weakly, the linear model of the strips of
+Lagrangian Floer homology.
 
-When `J` and `G` are continuous in `(z, y)`, `w` is differentiable, `∂t w` and `J` are bounded,
-and `J` and `G` are Lipschitz in `y` uniformly in `z`, its value at the jet of a differentiable
-section `ξ` is `F(w + ξ) - F(w)` almost everywhere
-(`TauCeti.SymplecticForm.floerSection_ae_eq_of_ae_eq_jet`).
-If moreover `J` and `G` are differentiable in `y`, with bounded, jointly continuous derivatives
-`J'`, `G'` that are uniformly equicontinuous, it is strictly differentiable, with derivative the
-linearization `TauCeti.quasilinearLinearization` of these coefficients
-(`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection`), and hence continuously differentiable
-(`TauCeti.SymplecticForm.contDiff_floerSection`). It is `C^(n+1)` when, along `w` and uniformly
-in `z`, `J` is uniformly `C^(n+1)` in `y` and `J'` (paired with `∂t w`) and `G'` are uniformly
-`C^n`, as maps into bounded continuous functions with the sup norm
-(`TauCeti.SymplecticForm.contDiff_floerSection_of_uniformContDiffOn`, from
-`TauCeti.contDiff_quasilinearSection`); the Sard–Smale theorem asks for class `C^k` with `k`
-larger than the Fredholm index. It is also `C²` when `J` and `G` are twice differentiable in `y`,
-with bounded, continuous, uniformly equicontinuous second derivatives `J''`, `G''`
-(`TauCeti.SymplecticForm.contDiff_two_floerSection`), the regularity the Sard–Smale theorem asks
-of it for problems of index one.
+When $`J` and $`G` are continuous in $`(z, y)`, $`w` is differentiable, $`\partial t w` and $`J` are
+bounded, and $`J` and $`G` are Lipschitz in $`y` uniformly in $`z`, its value at the jet of a
+differentiable section $`\xi` is $`F(w + \xi) - F(w)` almost everywhere
+({forward}`TauCeti.SymplecticForm.floerSection_ae_eq_of_ae_eq_jet`). If moreover $`J` and $`G` are
+differentiable in $`y`, with bounded, jointly continuous derivatives $`J'`, $`G'` that are uniformly
+equicontinuous, it is strictly differentiable, with derivative the linearization
+{name}`TauCeti.quasilinearLinearization` of these coefficients
+({forward}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection`), and hence continuously
+differentiable ({forward}`TauCeti.SymplecticForm.contDiff_floerSection`). It is $`C^{n+1}` when,
+along $`w` and uniformly in $`z`, $`J` is uniformly $`C^{n+1}` in $`y` and $`J'` (paired with
+$`\partial t w`) and $`G'` are uniformly $`C^n`, as maps into bounded continuous functions with the
+sup norm ({forward}`TauCeti.SymplecticForm.contDiff_floerSection_of_uniformContDiffOn`, from
+{name}`TauCeti.contDiff_quasilinearSection`); the Sard–Smale theorem asks for class $`C^k` with $`k`
+larger than the Fredholm index. It is also $`C^2` when $`J` and $`G` are twice differentiable in
+$`y`, with bounded, continuous, uniformly equicontinuous second derivatives $`J''`, $`G''`
+({forward}`TauCeti.SymplecticForm.contDiff_two_floerSection`), the regularity the Sard–Smale theorem
+asks of it for problems of index one.
 
-**The derivative is the linearized Floer operator.** The zeroth-order part of the linearized Floer
-operator along a map `u` is `η ↦ (dJ(z, u) η) ∂t u + dG(z, u) η`
-(`TauCeti.SymplecticForm.floerLinearizationCoeff_eq_flip_add_fderiv_floerZerothOrder`), and the
-linearization of the Floer coefficients at `x₀ = (ξ₀, ξ₀_s, ξ₀_t)` is
-`h ↦ h_s + J(u₀) h_t + (J'(u₀) h) (∂t w + ξ₀_t) + G'(u₀) h` with `u₀ = w + ξ₀`. On `W^{1,p}` of the
-cylinder, when the Hamiltonian vector fields are differentiable and `u₀` has the classical
-derivative `∂t u₀ = ∂t w + ξ₀_t` almost everywhere, essentially bounded, the two agree: the
-linearization is the Sobolev realization `D_{u₀}` of the linearized Floer operator
-(`TauCeti.SymplecticForm.floerSobolevOperator`;
-`TauCeti.SymplecticForm.quasilinearLinearization_eq_floerSobolevOperator`), which is therefore the
-strict derivative of the Floer section at `x₀`
-(`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_floerSobolevOperator`). At the reference
-map, `x₀ = 0`, the conditions on `x₀` hold automatically, and the derivative of the Floer section
-around `w` at `0` is `D_w` (`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_zero`). These
-are specializations of identifications on any space `X` of jets with continuous representatives
-`e`, where the linearization and the strict derivative are the first-order operator
-`TauCeti.jetOperator` of the coefficient field of `D_{u₀}` restricted to `X`
-(`TauCeti.SymplecticForm.quasilinearLinearization_eq_jetOperator_floerJetCoeff`,
-`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_jetOperator_floerJetCoeff` and their forms
-at `0`); the strip with boundary conditions is the other specialization. Through
-these identifications, properties of `D_w` such as being Fredholm or onto become properties of the
+*The derivative is the linearized Floer operator.* The zeroth-order part of the linearized Floer
+operator along a map $`u` is $`\eta \mapsto (dJ(z, u) \eta) \partial t u + dG(z, u) \eta`
+({name}`TauCeti.SymplecticForm.floerLinearizationCoeff_eq_flip_add_fderiv_floerZerothOrder`), and
+the linearization of the Floer coefficients at $`x_0 = (\xi_0, {\xi_0}_s, {\xi_0}_t)` is
+$`h \mapsto h_s + J(u_0) h_t + (J'(u_0) h) (\partial t w + {\xi_0}_t) + G'(u_0) h` with
+$`u_0 = w + \xi_0`. On $`W^{1,p}` of the cylinder, when the Hamiltonian vector fields are
+differentiable and $`u_0` has the classical derivative $`\partial t u_0 = \partial t w + {\xi_0}_t`
+almost everywhere, essentially bounded, the two agree: the linearization is the Sobolev realization
+$`D_{u_0}` of the linearized Floer operator ({name}`TauCeti.SymplecticForm.floerSobolevOperator`;
+{forward}`TauCeti.SymplecticForm.quasilinearLinearization_eq_floerSobolevOperator`), which is
+therefore the strict derivative of the Floer section at $`x_0`
+({forward}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_floerSobolevOperator`). At the
+reference map, $`x_0 = 0`, the conditions on $`x_0` hold automatically, and the derivative of the
+Floer section around $`w` at $`0` is $`D_w`
+({forward}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_zero`). These are specializations
+of identifications on any space $`X` of jets with continuous representatives $`e`, where the
+linearization and the strict derivative are the first-order operator {name}`TauCeti.jetOperator` of
+the coefficient field of $`D_{u_0}` restricted to $`X`
+({forward}`TauCeti.SymplecticForm.quasilinearLinearization_eq_jetOperator_floerJetCoeff`,
+{forward}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_jetOperator_floerJetCoeff` and their
+forms at $`0`); the strip with boundary conditions is the other specialization. Through these
+identifications, properties of $`D_w` such as being Fredholm or onto become properties of the
 derivative of the Floer section, as the implicit function and Sard–Smale theorems require.
 
-Under the hypotheses of `TauCeti.SymplecticForm.floerSection_apply_ae` (`∂t w` and `J` bounded,
-`J` and `G` Lipschitz in `y` uniformly in `z`), the Floer section is everywhere given by its
-pointwise formula; outside them it may take the junk value `0`. Under these hypotheses, with `w`
-differentiable, the zeros of the Floer section are the `x = (ξ, ξ_s, ξ_t)` in `X` for which
-`u = w + ξ` is a weak solution of `F(u) = F(w)`: the equation holds almost everywhere with the weak
-derivatives `ξ_s`, `ξ_t` of `ξ` in place of its classical derivatives. Agreement with
-`TauCeti.SymplecticForm.floerOperator` is proved only on jets of differentiable sections
-(`TauCeti.SymplecticForm.floerSection_ae_eq_of_ae_eq_jet`). When the reference map is itself a
-Floer cylinder or strip, `F(w) = 0`, these zeros are the weak solutions of the Floer equation near
-`w`. By the pointwise formula `TauCeti.SymplecticForm.floerSection_apply_ae`, such a zero
-satisfies the Floer equation for `u = w + ξ` almost everywhere. On the cylinder, for periodic `w`,
-`J` of class `C^ℓ` and `Ks`, `Kt` of class `C^(ℓ+1)`, with `J(z, u z)² = -1`, elliptic regularity
-makes `u` of class `C^ℓ` (`TauCeti.SymplecticForm.contDiff_add_continuousValue_of_ae_floer`); on
-the strip, for `w` of class `C^ℓ` on the open strip, it makes `u` of class `C^ℓ` on the open strip
-`ℝ × (0, 1)` (`TauCeti.SymplecticForm.contDiffOn_add_continuousValueIccExtend_of_ae_floer`). The
-Floer section is the map to which the implicit function theorem and the Sard–Smale theorem are
-applied in the transversality theory of Floer cylinders and strips. For a reference map with
-`F(w)` in `Lᵖ`, such as a pre-glued map, the Floer section plus the constant `F(w)` agrees with
-`ξ ↦ F(w + ξ)` on jets of differentiable sections, and has the same derivative. For any `c ∈ Lᵖ`
-representing `F(w)`, the zeros of `c + S` are exactly the `x` for which `w + ξ` is a weak solution
-of the Floer equation (`TauCeti.SymplecticForm.add_floerSection_eq_zero_iff`).
+Under the hypotheses of {forward}`TauCeti.SymplecticForm.floerSection_apply_ae` ($`\partial t w` and
+$`J` bounded, $`J` and $`G` Lipschitz in $`y` uniformly in $`z`), the Floer section is everywhere
+given by its pointwise formula; outside them it may take the junk value $`0`. Under these
+hypotheses, with $`w` differentiable, the zeros of the Floer section are the
+$`x = (\xi, \xi_s, \xi_t)` in $`X` for which $`u = w + \xi` is a weak solution of $`F(u) = F(w)`:
+the equation holds almost everywhere with the weak derivatives $`\xi_s`, $`\xi_t` of $`\xi` in place
+of its classical derivatives. Agreement with {name}`TauCeti.SymplecticForm.floerOperator` is proved
+only on jets of differentiable sections
+({forward}`TauCeti.SymplecticForm.floerSection_ae_eq_of_ae_eq_jet`). When the reference map is
+itself a Floer cylinder or strip, $`F(w) = 0`, these zeros are the weak solutions of the Floer
+equation near $`w`. By the pointwise formula
+{forward}`TauCeti.SymplecticForm.floerSection_apply_ae`, such a zero satisfies the Floer equation
+for $`u = w + \xi` almost everywhere. On the cylinder, for periodic $`w`, $`J` of class
+$`C^{\mathcal{l}}` and $`K_s`, $`K_t` of class $`C^{\mathcal{l}+1}`, with $`J(z, u z)^2 = -1`,
+elliptic regularity makes $`u` of class $`C^{\mathcal{l}}`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Regularity")}`TauCeti.SymplecticForm.contDiff_add_continuousValue_of_ae_floer`);
+on the strip, for $`w` of class $`C^{\mathcal{l}}` on the open strip, it makes $`u` of class
+$`C^{\mathcal{l}}` on the open strip $`\mathbb{R} \times (0, 1)`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Regularity")}`TauCeti.SymplecticForm.contDiffOn_add_continuousValueIccExtend_of_ae_floer`).
+The Floer section is the map to which the implicit function theorem and the Sard–Smale theorem are
+applied in the transversality theory of Floer cylinders and strips. For a reference map with $`F(w)`
+in $`L^p`, such as a pre-glued map, the Floer section plus the constant $`F(w)` agrees with
+$`\xi \mapsto F(w + \xi)` on jets of differentiable sections, and has the same derivative. For any
+$`c \in L^p` representing $`F(w)`, the zeros of $`c + S` are exactly the $`x` for which $`w + \xi`
+is a weak solution of the Floer equation
+({forward}`TauCeti.SymplecticForm.add_floerSection_eq_zero_iff`).
 
-**Zeros near an approximate solution.** On `W^{1,p}` of the cylinder, a right inverse `Q` of `D_w`
-is a right inverse of the derivative of the Floer section at `0`
-(`TauCeti.SymplecticForm.quasilinearLinearization_zero_eq_floerSobolevOperator`), so the Newton
-iteration of `TauCeti.exists_mem_range_norm_le_add_quasilinearSection_eq_zero` applies: when the
-coefficients have bounded and Lipschitz derivatives in `y` and `‖c‖` is small compared with `‖Q‖`,
-`c + S` has a zero in the range of `Q` of norm at most `2 ‖Q‖ ‖c‖`
-(`TauCeti.SymplecticForm.exists_mem_range_norm_le_add_floerSection_eq_zero`), and it is the only
-one in a ball of radius depending only on `‖Q‖` and the coefficient bounds
-(`TauCeti.SymplecticForm.eq_of_add_floerSection_eq_zero`). This is the analytic core of gluing
-Floer cylinders, where `w` is a pre-glued map and `c = F(w)` its error.
+*Zeros near an approximate solution.* On $`W^{1,p}` of the cylinder, a right inverse $`Q` of $`D_w`
+is a right inverse of the derivative of the Floer section at $`0`
+({forward}`TauCeti.SymplecticForm.quasilinearLinearization_zero_eq_floerSobolevOperator`), so the
+Newton iteration of {name}`TauCeti.exists_mem_range_norm_le_add_quasilinearSection_eq_zero` applies:
+when the coefficients have bounded and Lipschitz derivatives in $`y` and $`\|c\|` is small compared
+with $`\|Q\|`, $`c + S` has a zero in the range of $`Q` of norm at most $`2 \|Q\| \|c\|`
+({forward}`TauCeti.SymplecticForm.exists_mem_range_norm_le_add_floerSection_eq_zero`), and it is the
+only one in a ball of radius depending only on $`\|Q\|` and the coefficient bounds
+({forward}`TauCeti.SymplecticForm.eq_of_add_floerSection_eq_zero`). This is the analytic core of
+gluing Floer cylinders, where $`w` is a pre-glued map and $`c = F(w)` its error.
 
 ## Main definitions
 
-* `TauCeti.SymplecticForm.floerSection`: the quasilinear section with `A = J`,
-  `G = floerZerothOrder` and `b = ∂t w`; under the hypotheses of
-  `TauCeti.SymplecticForm.floerSection_ae_eq_of_ae_eq_jet`, on jets of differentiable sections it
-  equals `F(w + ξ) - F(w)` almost everywhere.
+* {forward}`TauCeti.SymplecticForm.floerSection`: the quasilinear section with $`A = J`, $`G` =
+  {name}`TauCeti.SymplecticForm.floerZerothOrder` and $`b = \partial t w`; under the hypotheses of
+  {forward}`TauCeti.SymplecticForm.floerSection_ae_eq_of_ae_eq_jet`, on jets of differentiable
+  sections it equals $`F(w + \xi) - F(w)` almost everywhere.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.floerSection_apply_ae`: the pointwise formula of the Floer section.
-* `TauCeti.SymplecticForm.floerSection_zero`: it vanishes at the reference map.
-* `TauCeti.SymplecticForm.floerSection_ae_eq_of_ae_eq_jet`: under bounds on the coefficients, on
-  the jet of a differentiable section `ξ` the Floer section is `F(w + ξ) - F(w)` almost everywhere.
-* `TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection`: for coefficients differentiable in `y`
-  with bounded, continuous, uniformly equicontinuous derivatives, the Floer section is strictly
-  differentiable, with derivative the linearization of the Floer coefficients.
-* `TauCeti.SymplecticForm.contDiff_floerSection`: under the same hypotheses, the Floer section is
-  `C¹`.
-* `TauCeti.SymplecticForm.contDiff_floerSection_of_uniformContDiffOn`: when `J` is uniformly
-  `C^(n+1)` and `J'` (paired with `∂t w`) and `G'` are uniformly `C^n` in `y` along `w`,
-  uniformly in `z`, the Floer section is `C^(n+1)`.
-* `TauCeti.SymplecticForm.contDiff_two_floerSection`: with bounded, uniformly equicontinuous second
-  derivatives of the coefficients, the Floer section is `C²`.
-* `TauCeti.SymplecticForm.quasilinearLinearization_eq_jetOperator_floerJetCoeff`,
-  `TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_jetOperator_floerJetCoeff`: on any space
-  of jets with continuous representatives, at a point whose value has bounded classical
-  `t`-derivative equal to its weak one, the linearization of the Floer coefficients, and so the
+* {forward}`TauCeti.SymplecticForm.floerSection_apply_ae`: the pointwise formula of the Floer
+  section.
+* {forward}`TauCeti.SymplecticForm.floerSection_zero`: it vanishes at the reference map.
+* {forward}`TauCeti.SymplecticForm.floerSection_ae_eq_of_ae_eq_jet`: under bounds on the
+  coefficients, on the jet of a differentiable section $`\xi` the Floer section is
+  $`F(w + \xi) - F(w)` almost everywhere.
+* {forward}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection`: for coefficients differentiable
+  in $`y` with bounded, continuous, uniformly equicontinuous derivatives, the Floer section is
+  strictly differentiable, with derivative the linearization of the Floer coefficients.
+* {forward}`TauCeti.SymplecticForm.contDiff_floerSection`: under the same hypotheses, the Floer
+  section is $`C^1`.
+* {forward}`TauCeti.SymplecticForm.contDiff_floerSection_of_uniformContDiffOn`: when $`J` is
+  uniformly $`C^{n+1}` and $`J'` (paired with $`\partial t w`) and $`G'` are uniformly $`C^n` in
+  $`y` along $`w`, uniformly in $`z`, the Floer section is $`C^{n+1}`.
+* {forward}`TauCeti.SymplecticForm.contDiff_two_floerSection`: with bounded, uniformly
+  equicontinuous second derivatives of the coefficients, the Floer section is $`C^2`.
+* {forward}`TauCeti.SymplecticForm.quasilinearLinearization_eq_jetOperator_floerJetCoeff`,
+  {forward}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_jetOperator_floerJetCoeff`: on any
+  space of jets with continuous representatives, at a point whose value has bounded classical
+  $`t`-derivative equal to its weak one, the linearization of the Floer coefficients, and so the
   strict derivative of the Floer section, is the first-order operator of the Floer coefficient
   field.
-* `TauCeti.SymplecticForm.quasilinearLinearization_eq_floerSobolevOperator`: at a point whose
-  value has bounded classical `t`-derivative equal to its weak one, the linearization of the Floer
-  coefficients is the Sobolev realization of the linearized Floer operator.
-* `TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_floerSobolevOperator`: the strict
-  derivative of the Floer section at such a point `x₀` is `D_{w + ξ₀}`.
-* `TauCeti.SymplecticForm.quasilinearLinearization_zero_eq_floerSobolevOperator`: the
-  linearization of the Floer coefficients at the reference map is `D_w`.
-* `TauCeti.SymplecticForm.add_floerSection_eq_zero_iff`: the zeros of the Floer section plus the
-  defect `F(w)` are the weak solutions of the Floer equation.
-* `TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_zero`: the strict derivative of the Floer
-  section at the reference map is `D_w`.
-* `TauCeti.SymplecticForm.exists_mem_range_norm_le_add_floerSection_eq_zero`,
-  `TauCeti.SymplecticForm.eq_of_add_floerSection_eq_zero`: existence and uniqueness of zeros of the
-  Floer section plus a small constant, in the range of a right inverse of `D_w`.
-* `TauCeti.SymplecticForm.exists_rightInverse_fderiv_floerSection_of_mul_norm_le`: a right
-  inverse `Q` of `D_w` gives a right inverse of norm at most `2 ‖Q‖` of the derivative of the Floer
-  section at every point of a ball around `0` whose radius depends only on `‖Q‖` and the bounds on
-  the coefficients.
+* {forward}`TauCeti.SymplecticForm.quasilinearLinearization_eq_floerSobolevOperator`: at a point
+  whose value has bounded classical $`t`-derivative equal to its weak one, the linearization of the
+  Floer coefficients is the Sobolev realization of the linearized Floer operator.
+* {forward}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_floerSobolevOperator`: the strict
+  derivative of the Floer section at such a point $`x_0` is $`D_{w + \xi_0}`.
+* {forward}`TauCeti.SymplecticForm.quasilinearLinearization_zero_eq_floerSobolevOperator`: the
+  linearization of the Floer coefficients at the reference map is $`D_w`.
+* {forward}`TauCeti.SymplecticForm.add_floerSection_eq_zero_iff`: the zeros of the Floer section
+  plus the defect $`F(w)` are the weak solutions of the Floer equation.
+* {forward}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection_zero`: the strict derivative of
+  the Floer section at the reference map is $`D_w`.
+* {forward}`TauCeti.SymplecticForm.exists_mem_range_norm_le_add_floerSection_eq_zero`,
+  {forward}`TauCeti.SymplecticForm.eq_of_add_floerSection_eq_zero`: existence and uniqueness of
+  zeros of the Floer section plus a small constant, in the range of a right inverse of $`D_w`.
+* {forward}`TauCeti.SymplecticForm.exists_rightInverse_fderiv_floerSection_of_mul_norm_le`: a right
+  inverse $`Q` of $`D_w` gives a right inverse of norm at most $`2 \|Q\|` of the derivative of the
+  Floer section at every point of a ball around $`0` whose radius depends only on $`\|Q\|` and the
+  bounds on the coefficients.
 
 ## References
 
 * A. Floer, H. Hofer and D. Salamon, *Transversality in elliptic Morse theory for the symplectic
   action*, Duke Math. J. 80 (1995), 251–292, Section 3.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Sections 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Sections 3.1
   and 3.5 (the latter on the Newton iteration near an approximate solution).
-* D. Auroux, *A beginner's introduction to Fukaya categories*, in *Contact and Symplectic
+* D. Auroux, _A beginner's introduction to Fukaya categories_, in *Contact and Symplectic
   Topology*, Bolyai Soc. Math. Stud. 26 (2014), §1.2, on Floer strips with Lagrangian boundary.
 -/
 
@@ -183,14 +197,15 @@ open StripSobolev (jet)
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {μ : Measure (ℝ × ℝ)} {X : Submodule ℝ (Lp (V × V × V) p μ)}
 
-/-- **The Floer section** around a reference map `w`, on a space `X` of `Lᵖ(μ)` jets whose values
-have the continuous representatives `e`: the quasilinear section `TauCeti.quasilinearSection` from
-`X` to `Lᵖ(μ)` of the Floer operator, with coefficients `A = J` and `G = -X_{K_s} - J X_{K_t}` and
-with `b = ∂t w`. Under the hypotheses of `TauCeti.SymplecticForm.floerSection_ae_eq_of_ae_eq_jet`
-(`J` and `G` continuous in `(z, y)`, `w` differentiable, `∂t w` and `J` bounded, `J` and `G`
-Lipschitz in `y`), on the jet of a differentiable section `ξ` it is almost everywhere
-`F(w + ξ) - F(w)`. When the pointwise expression of the section does not lie in `Lᵖ`, its value is
-`0`. -/
+/-- *The Floer section* around a reference map {lean}`w`, on a space {lean}`X` of $`L^p(\mu)` jets
+whose values have the continuous representatives {lean}`e`: the quasilinear section
+{name}`TauCeti.quasilinearSection` from {lean}`X` to $`L^p(\mu)` of the Floer operator, with
+coefficients $`A = J` and $`G = -X_{K_s} - J X_{K_t}` and with $`b = \partial t w`. Under the
+hypotheses of {forward}`TauCeti.SymplecticForm.floerSection_ae_eq_of_ae_eq_jet` ({lean}`J` and $`G`
+continuous in $`(z, y)`, {lean}`w` differentiable, $`\partial t w` and {lean}`J` bounded, {lean}`J`
+and $`G` Lipschitz in $`y`), on the jet of a differentiable section $`\xi` it is almost everywhere
+$`F(w + \xi) - F(w)`. When the pointwise expression of the section does not lie in $`L^p`, its value
+is $`0`. -/
 def floerSection (ω : SymplecticForm V) (e : X →L[ℝ] (ℝ × ℝ →ᵇ V))
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (w : ℝ × ℝ → V) (x : X) : Lp V p μ :=
   quasilinearSection e J (ω.floerZerothOrder J Ks Kt) w (fun z ↦ fderiv ℝ w z (0, 1)) x
@@ -212,11 +227,13 @@ theorem floerSection_zero (ω : SymplecticForm V) (e : X →L[ℝ] (ℝ × ℝ �
 variable {ω : SymplecticForm V} {e : X →L[ℝ] (ℝ × ℝ →ᵇ V)} {J : ℝ × ℝ → V → V →L[ℝ] V}
   {Ks Kt : ℝ × ℝ → V → ℝ} {w : ℝ × ℝ → V}
 
-/-- **The pointwise formula of the Floer section.** Let `e` give continuous representatives of the
-values of the elements of `X`, let `∂t w` be bounded, and let `J` and the zeroth-order term
-`G = -X_{K_s} - J X_{K_t}` be continuous in `(z, y)` and Lipschitz in `y` uniformly in `z`, with
-`J` bounded. Then the Floer section at `x = (ξ, ξ_s, ξ_t)` is almost everywhere
-`ξ_s + J(w + ξ) (∂t w + ξ_t) - J(w) ∂t w + G(w + ξ) - G(w)`, with `ξ` read through `e x`. -/
+/-- *The pointwise formula of the Floer section.* Let {lean}`e` give continuous representatives of
+the values of the elements of {lean}`X`, let $`\partial t w` be bounded, and let {lean}`J` and the
+zeroth-order term $`G = -X_{K_s} - J X_{K_t}` be continuous in $`(z, y)` and Lipschitz in $`y`
+uniformly in $`z`, with {lean}`J` bounded. Then the Floer section at $`x = (\xi, \xi_s, \xi_t)` is
+almost everywhere
+$`\xi_s + J(w + \xi) (\partial t w + \xi_t) - J(w) \partial t w + G(w + \xi) - G(w)`, with $`\xi`
+read through {lean}`e x`. -/
 theorem floerSection_apply_ae
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hJc : Continuous (Function.uncurry J))
@@ -234,12 +251,12 @@ theorem floerSection_apply_ae
     (aestronglyMeasurable_fderiv_apply_const ℝ w (0, 1))
     hwB hJC hJL hGL x
 
-/-- **The Floer section on jets of sections is the change of the Floer operator.** Let `e` give
-continuous representatives of the values of the elements of `X`, let `w` be differentiable with
-`∂t w` bounded, and let `J` and the zeroth-order term `G = -X_{K_s} - J X_{K_t}` be continuous in
-`(z, y)` and Lipschitz in `y` uniformly in `z`, with `J` bounded. If `x ∈ X` is almost everywhere
-the jet of a differentiable section `ξ`, the Floer section at `x` is almost everywhere
-`F(w + ξ) - F(w)`. -/
+/-- *The Floer section on jets of sections is the change of the Floer operator.* Let {lean}`e` give
+continuous representatives of the values of the elements of {lean}`X`, let {lean}`w` be
+differentiable with $`\partial t w` bounded, and let {lean}`J` and the zeroth-order term
+$`G = -X_{K_s} - J X_{K_t}` be continuous in $`(z, y)` and Lipschitz in $`y` uniformly in $`z`, with
+{lean}`J` bounded. If $`x \in X` is almost everywhere the jet of a differentiable section {lean}`ξ`,
+the Floer section at {lean}`x` is almost everywhere $`F(w + \xi) - F(w)`. -/
 theorem floerSection_ae_eq_of_ae_eq_jet
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hJc : Continuous (Function.uncurry J))
@@ -260,13 +277,15 @@ theorem floerSection_ae_eq_of_ae_eq_jet
   simp only [add_apply, map_add]
   abel
 
-/-- **The zeros of the Floer section plus the defect are the weak solutions.** Let `e` give
-continuous representatives of the values of the elements of `X`, let `∂t w` be bounded, and let `J`
-and the zeroth-order term `G = -X_{K_s} - J X_{K_t}` be continuous in `(z, y)` and Lipschitz in `y`
-uniformly in `z`, with `J` bounded. Let `c ∈ Lᵖ` represent the Floer operator `F(w)` of the
-reference map. Then `c + S x = 0` for the Floer section `S` around `w` exactly when `u = w + ξ`,
-with `ξ` the value of `x = (ξ, ξ_s, ξ_t)`, solves the Floer equation almost everywhere with the weak
-derivatives `∂s w + ξ_s` and `∂t w + ξ_t` in place of `∂s u` and `∂t u`. -/
+/-- *The zeros of the Floer section plus the defect are the weak solutions.* Let {lean}`e` give
+continuous representatives of the values of the elements of {lean}`X`, let $`\partial t w` be
+bounded, and let {lean}`J` and the zeroth-order term $`G = -X_{K_s} - J X_{K_t}` be continuous in
+$`(z, y)` and Lipschitz in $`y` uniformly in $`z`, with {lean}`J` bounded. Let $`c \in L^p`
+represent the Floer operator $`F(w)` of the reference map. Then $`c + S(x) = 0` for the Floer
+section $`S` around {lean}`w` exactly when $`u = w + \xi`, with $`\xi` the value of
+$`x = (\xi, \xi_s, \xi_t)`, solves the Floer equation almost everywhere with the weak derivatives
+$`\partial s w + \xi_s` and $`\partial t w + \xi_t` in place of $`\partial s u` and $`\partial t u`.
+-/
 theorem add_floerSection_eq_zero_iff
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hJc : Continuous (Function.uncurry J))
@@ -294,13 +313,13 @@ theorem add_floerSection_eq_zero_iff
   exact ⟨fun h₀ ↦ by filter_upwards [h, h₀] with z h₁ h₂; rwa [← h₁],
     fun h₀ ↦ by filter_upwards [h, h₀] with z h₁ h₂; rwa [h₁]⟩
 
-/-- **The Floer section is strictly differentiable.** Let `e` give continuous representatives of
-the values of the elements of `X`, and let `∂t w` be bounded. Let `J` and the zeroth-order term
-`G = -X_{K_s} - J X_{K_t}` be differentiable in `y`, with derivatives `J'` and `G'` that are
-bounded and uniformly continuous in `y` uniformly in `z`, and let `J`, `J'`, `G`, `G'` be
-continuous in `(z, y)`, with `J` bounded. Then the Floer section is strictly differentiable at
-every `x₀ ∈ X`, with derivative the linearization `TauCeti.quasilinearLinearization` of the Floer
-coefficients at `x₀`. -/
+/-- *The Floer section is strictly differentiable.* Let {lean}`e` give continuous representatives of
+the values of the elements of {lean}`X`, and let $`\partial t w` be bounded. Let {lean}`J` and the
+zeroth-order term $`G = -X_{K_s} - J X_{K_t}` be differentiable in $`y`, with derivatives {lean}`J'`
+and {lean}`G'` that are bounded and uniformly continuous in $`y` uniformly in $`z`, and let
+{lean}`J`, {lean}`J'`, $`G`, {lean}`G'` be continuous in $`(z, y)`, with {lean}`J` bounded. Then the
+Floer section is strictly differentiable at every $`x_0 \in X`, with derivative the linearization
+{name}`TauCeti.quasilinearLinearization` of the Floer coefficients at {lean}`x₀`. -/
 theorem hasStrictFDerivAt_floerSection
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     {J' : ℝ × ℝ → V → V →L[ℝ] V →L[ℝ] V} {G' : ℝ × ℝ → V → V →L[ℝ] V}
@@ -320,8 +339,8 @@ theorem hasStrictFDerivAt_floerSection
     hGc.continuousOn hJ'c.continuousOn hG'c.continuousOn hw
     (aestronglyMeasurable_fderiv_apply_const ℝ w (0, 1)) hwB hJC hJ hJ'K hJ'u hG hG'K hG'u x₀
 
-/-- **The Floer section is `C¹`.** Under the hypotheses of
-`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection`, the Floer section is strictly
+/-- *The Floer section is $`C^1`.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection`, the Floer section is strictly
 differentiable at every point, hence continuously differentiable. -/
 theorem contDiff_floerSection
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
@@ -339,15 +358,18 @@ theorem contDiff_floerSection
   contDiff_one_of_forall_hasStrictFDerivAt fun x₀ ↦ hasStrictFDerivAt_floerSection he hJc hGc
     hJ'c hG'c hw hwB hJC hJ hJ'K hJ'u hG hG'K hG'u x₀
 
-/-- **The Floer section is `C^(n+1)`.** Let `e` give continuous representatives of the values of
-the elements of `X`, and let `∂t w` be bounded and continuous. Let `J` and the zeroth-order term
-`G = -X_{K_s} - J X_{K_t}` be differentiable in `y`, with derivatives `J'` and `G'`, let `J`, `J'`,
-`G`, `G'` be continuous in `(z, y)`, and let `J` and `G'` be bounded. Suppose that, along `w`
-and uniformly in `z`, `J` is uniformly `C^(n+1)` in `y` and `(J' ·) ∂t w` and `G'` are uniformly
-`C^n`: as maps into bounded continuous functions with the sup norm, `y ↦ (z ↦ J z (w z + y))` is
-uniformly `C^(n+1)`, and `y ↦ (z ↦ (J' z (w z + y) ·) (∂t w z))` and `y ↦ (z ↦ G' z (w z + y))`
-are Lipschitz and uniformly `C^n`. Then the Floer section is `C^(n+1)`. This is the regularity
-that the Sard–Smale theorem asks of the Floer section for moduli spaces of index at most `n`. -/
+/-- *The Floer section is $`C^{n+1}`.* Let {lean}`e` give continuous representatives of the values
+of the elements of {lean}`X`, and let $`\partial t w` be bounded and continuous. Let {lean}`J` and
+the zeroth-order term $`G = -X_{K_s} - J X_{K_t}` be differentiable in $`y`, with derivatives
+{lean}`J'` and {lean}`G'`, let {lean}`J`, {lean}`J'`, $`G`, {lean}`G'` be continuous in $`(z, y)`,
+and let {lean}`J` and {lean}`G'` be bounded. Suppose that, along {lean}`w` and uniformly in $`z`,
+{lean}`J` is uniformly $`C^{n+1}` in $`y` and $`(J' \cdot) \partial t w` and {lean}`G'` are
+uniformly $`C^n`: as maps into bounded continuous functions with the sup norm,
+{lean}`fun y : V ↦ fun z ↦ J z (w z + y)` is uniformly $`C^{n+1}`, and
+$`y \mapsto (z \mapsto (J'(z, w(z) + y)\,\cdot\,)(\partial t w(z)))` and
+{lean}`fun y : V ↦ fun z ↦ G' z (w z + y)` are Lipschitz and uniformly $`C^n`. Then the Floer
+section is $`C^{n+1}`. This is the regularity that the Sard–Smale theorem asks of the Floer section
+for moduli spaces of index at most {lean}`n`. -/
 theorem contDiff_floerSection_of_uniformContDiffOn
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     {J' : ℝ × ℝ → V → V →L[ℝ] V →L[ℝ] V} {G' : ℝ × ℝ → V → V →L[ℝ] V}
@@ -378,14 +400,14 @@ the first-order coefficient. -/
 attribute [local instance] instNormedAddCommGroupBilinOp instNormedSpaceBilinOp
   instNormedAddCommGroupTrilinOp instNormedSpaceTrilinOp
 
-/-- **The Floer section is `C²`.** Let `e` give continuous representatives of the values of the
-elements of `X`, and let `∂t w` be bounded. Let `J` and the zeroth-order term
-`G = -X_{K_s} - J X_{K_t}` be twice differentiable in `y`, with `J`, its derivative `J'` and the
-derivative `G'` of `G` bounded, and with second derivatives `J''` and `G''` that are bounded and
-uniformly continuous in `y` uniformly in `z`; let `J`, `G` and their derivatives be continuous in
-`(z, y)`. Then the Floer section is twice continuously differentiable. This is the regularity the
-Sard–Smale theorem asks of the section for Fredholm problems of index one, such as the Floer
-cylinders of the differential. -/
+/-- *The Floer section is $`C^2`.* Let {lean}`e` give continuous representatives of the values of
+the elements of {lean}`X`, and let $`\partial t w` be bounded. Let {lean}`J` and the zeroth-order
+term $`G = -X_{K_s} - J X_{K_t}` be twice differentiable in $`y`, with {lean}`J`, its derivative
+{lean}`J'` and the derivative {lean}`G'` of $`G` bounded, and with second derivatives {lean}`J''`
+and {lean}`G''` that are bounded and uniformly continuous in $`y` uniformly in $`z`; let {lean}`J`,
+$`G` and their derivatives be continuous in $`(z, y)`. Then the Floer section is twice continuously
+differentiable. This is the regularity the Sard–Smale theorem asks of the section for Fredholm
+problems of index one, such as the Floer cylinders of the differential. -/
 theorem contDiff_two_floerSection
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     {J' : ℝ × ℝ → V → V →L[ℝ] V →L[ℝ] V} {G' : ℝ × ℝ → V → V →L[ℝ] V}
@@ -420,15 +442,17 @@ open StripSobolev (stripMeasure)
 
 variable {J' : ℝ × ℝ → V → V →L[ℝ] V →L[ℝ] V} {G' : ℝ × ℝ → V → V →L[ℝ] V}
 
-/-- **The linearization of the Floer coefficients is the first-order operator of the Floer
-coefficient field.** Let `e` give continuous representatives of the values of the elements of `X`,
-let `∂t w` be bounded, let `J` be bounded and continuous, and let `J'`, `G'` be bounded, continuous
-derivatives in `y` of `J` and of the zeroth-order term `G = -X_{K_s} - J X_{K_t}`, the Hamiltonian
-vector fields being differentiable. At a point `x₀ = (ξ₀, ξ₀_s, ξ₀_t)` of `X` whose continuous
-value `ξ₀` makes `u₀ = w + ξ₀` a map with `∂t u₀ = ∂t w + ξ₀_t` almost everywhere and `∂t u₀`
-essentially bounded, the linearization `TauCeti.quasilinearLinearization` of the Floer
-coefficients at `x₀` is the first-order operator `TauCeti.jetOperator` of the coefficient field
-`TauCeti.SymplecticForm.floerJetCoeff` of `D_{u₀}`, restricted to `X`. -/
+/-- *The linearization of the Floer coefficients is the first-order operator of the Floer
+coefficient field.* Let {lean}`e` give continuous representatives of the values of the elements of
+{lean}`X`, let $`\partial t w` be bounded, let {lean}`J` be bounded and continuous, and let
+{lean}`J'`, {lean}`G'` be bounded, continuous derivatives in $`y` of {lean}`J` and of the
+zeroth-order term $`G = -X_{K_s} - J X_{K_t}`, the Hamiltonian vector fields being differentiable.
+At a point $`x_0 = (\xi_0, {\xi_0}_s, {\xi_0}_t)` of {lean}`X` whose continuous value $`\xi_0` makes
+$`u_0 = w + \xi_0` a map with $`\partial t u_0 = \partial t w + {\xi_0}_t` almost everywhere and
+$`\partial t u_0` essentially bounded, the linearization {name}`TauCeti.quasilinearLinearization` of
+the Floer coefficients at {lean}`x₀` is the first-order operator {name}`TauCeti.jetOperator` of the
+coefficient field {name}`TauCeti.SymplecticForm.floerJetCoeff` of $`D_{u_0}`, restricted to
+{lean}`X`. -/
 theorem quasilinearLinearization_eq_jetOperator_floerJetCoeff
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hJc : Continuous (Function.uncurry J)) (hJ'c : Continuous (Function.uncurry J'))
@@ -460,11 +484,11 @@ theorem quasilinearLinearization_eq_jetOperator_floerJetCoeff
   simp only [u₀, Pi.add_apply, add_apply, ContinuousLinearMap.flip_apply, map_add]
   abel
 
-/-- **The linearization of the Floer coefficients at the reference map.** Under the hypotheses of
-`TauCeti.SymplecticForm.quasilinearLinearization_eq_jetOperator_floerJetCoeff`, with `J'`, `G'`
-the derivatives of `J` and `G` and the Hamiltonian vector fields differentiable at the points
-`(z, w z)`, the linearization of the Floer coefficients at `0` is the first-order operator of the
-coefficient field of `D_w`, restricted to `X`. -/
+/-- *The linearization of the Floer coefficients at the reference map.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.quasilinearLinearization_eq_jetOperator_floerJetCoeff`, with
+{lean}`J'`, {lean}`G'` the derivatives of {lean}`J` and $`G` and the Hamiltonian vector fields
+differentiable at the points $`(z, w(z))`, the linearization of the Floer coefficients at $`0` is
+the first-order operator of the coefficient field of $`D_w`, restricted to {lean}`X`. -/
 theorem quasilinearLinearization_zero_eq_jetOperator_floerJetCoeff
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hJc : Continuous (Function.uncurry J)) (hJ'c : Continuous (Function.uncurry J'))
@@ -486,12 +510,12 @@ theorem quasilinearLinearization_zero_eq_jetOperator_floerJetCoeff
     simp only [hv, Submodule.coe_zero, hz, Pi.zero_apply, Prod.snd_zero, add_zero]
   · simpa [hv] using Filter.Eventually.of_forall hwB
 
-/-- **The derivative of the Floer section is the first-order operator of the Floer coefficient
-field.** Under the hypotheses of `TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection`, with
-differentiable Hamiltonian vector fields, at a point `x₀ = (ξ₀, ξ₀_s, ξ₀_t)` of `X` for which
-`u₀ = w + ξ₀` has `∂t u₀ = ∂t w + ξ₀_t` almost everywhere and `∂t u₀` essentially bounded, the
-strict derivative of the Floer section is the first-order operator of the coefficient field of
-`D_{u₀}`, restricted to `X`. -/
+/-- *The derivative of the Floer section is the first-order operator of the Floer coefficient
+field.* Under the hypotheses of {name}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection`, with
+differentiable Hamiltonian vector fields, at a point $`x_0 = (\xi_0, {\xi_0}_s, {\xi_0}_t)` of
+{lean}`X` for which $`u_0 = w + \xi_0` has $`\partial t u_0 = \partial t w + {\xi_0}_t` almost
+everywhere and $`\partial t u_0` essentially bounded, the strict derivative of the Floer section is
+the first-order operator of the coefficient field of $`D_{u_0}`, restricted to {lean}`X`. -/
 theorem hasStrictFDerivAt_floerSection_jetOperator_floerJetCoeff
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hJc : Continuous (Function.uncurry J))
@@ -514,10 +538,10 @@ theorem hasStrictFDerivAt_floerSection_jetOperator_floerJetCoeff
     hG'K x₀ (fun z ↦ hJ z _) (fun z ↦ hG z _) hKs hKt hx₀ hx₀B]
   exact hasStrictFDerivAt_floerSection he hJc hGc hJ'c hG'c hw hwB hJC hJ hJ'K hJ'u hG hG'K hG'u x₀
 
-/-- **The derivative of the Floer section at the reference map.** Under the hypotheses of
-`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection`, with Hamiltonian vector fields
-differentiable along `w`, the strict derivative of the Floer section around `w` at `0` is the
-first-order operator of the coefficient field of `D_w`, restricted to `X`. -/
+/-- *The derivative of the Floer section at the reference map.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection`, with Hamiltonian vector fields
+differentiable along {lean}`w`, the strict derivative of the Floer section around {lean}`w` at $`0`
+is the first-order operator of the coefficient field of $`D_w`, restricted to {lean}`X`. -/
 theorem hasStrictFDerivAt_floerSection_zero_jetOperator_floerJetCoeff
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hJc : Continuous (Function.uncurry J))
@@ -537,15 +561,16 @@ theorem hasStrictFDerivAt_floerSection_zero_jetOperator_floerJetCoeff
     hJ'K hG'K (fun z ↦ hJ z _) (fun z ↦ hG z _) hKs hKt]
   exact hasStrictFDerivAt_floerSection he hJc hGc hJ'c hG'c hw hwB hJC hJ hJ'K hJ'u hG hG'K hG'u 0
 
-/-- **The linearization of the Floer coefficients is the linearized Floer operator.** Let
-`2 < p < ∞`, let `∂t w` be bounded, let `J` be bounded and continuous, and let `J'`, `G'` be
-bounded, continuous derivatives in `y` of `J` and of the zeroth-order term
-`G = -X_{K_s} - J X_{K_t}`, the Hamiltonian vector fields being differentiable. At a point
-`x₀ = (ξ₀, ξ₀_s, ξ₀_t)` of `W^{1,p}` of the cylinder whose continuous value `ξ₀` makes
-`u₀ = w + ξ₀` a map with `∂t u₀ = ∂t w + ξ₀_t` almost everywhere and `∂t u₀` essentially bounded,
-the linearization `TauCeti.quasilinearLinearization` of the Floer coefficients at `x₀` is the
-Sobolev realization `D_{u₀}` of the linearized Floer operator along `u₀`
-(`TauCeti.SymplecticForm.floerSobolevOperator`). -/
+/-- *The linearization of the Floer coefficients is the linearized Floer operator.* Let
+$`2 < p < \infty`, let $`\partial t w` be bounded, let {lean}`J` be bounded and continuous, and let
+{lean}`J'`, {lean}`G'` be bounded, continuous derivatives in $`y` of {lean}`J` and of the
+zeroth-order term $`G = -X_{K_s} - J X_{K_t}`, the Hamiltonian vector fields being differentiable.
+At a point $`x_0 = (\xi_0, {\xi_0}_s, {\xi_0}_t)` of $`W^{1,p}` of the cylinder whose continuous
+value $`\xi_0` makes $`u_0 = w + \xi_0` a map with $`\partial t u_0 = \partial t w + {\xi_0}_t`
+almost everywhere and $`\partial t u_0` essentially bounded, the linearization
+{name}`TauCeti.quasilinearLinearization` of the Floer coefficients at {lean}`x₀` is the Sobolev
+realization $`D_{u_0}` of the linearized Floer operator along $`u_0`
+({name}`TauCeti.SymplecticForm.floerSobolevOperator`). -/
 theorem quasilinearLinearization_eq_floerSobolevOperator (hp : 2 < p) (hpt : p ≠ ∞)
     (hJc : Continuous (Function.uncurry J)) (hJ'c : Continuous (Function.uncurry J'))
     (hG'c : Continuous (Function.uncurry G')) (hw : AEStronglyMeasurable w stripMeasure)
@@ -568,12 +593,12 @@ theorem quasilinearLinearization_eq_floerSobolevOperator (hp : 2 < p) (hpt : p �
   exact quasilinearLinearization_eq_jetOperator_floerJetCoeff (fst_ae_eq_continuousValue hp hpt)
     hJc hJ'c hG'c hw hwB hJC hJ'K hG'K x₀ hJ hG hKs hKt hx₀ hx₀B
 
-/-- **The derivative of the Floer section is the linearized Floer operator.** Under the hypotheses
-of `TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection`, with differentiable Hamiltonian
-vector fields, at a point `x₀ = (ξ₀, ξ₀_s, ξ₀_t)` of `W^{1,p}` of the cylinder for which
-`u₀ = w + ξ₀` has `∂t u₀ = ∂t w + ξ₀_t` almost everywhere and `∂t u₀` essentially bounded, the
-strict derivative of the Floer section is the Sobolev realization `D_{u₀}` of the linearized Floer
-operator along `u₀`. -/
+/-- *The derivative of the Floer section is the linearized Floer operator.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection`, with differentiable Hamiltonian
+vector fields, at a point $`x_0 = (\xi_0, {\xi_0}_s, {\xi_0}_t)` of $`W^{1,p}` of the cylinder for
+which $`u_0 = w + \xi_0` has $`\partial t u_0 = \partial t w + {\xi_0}_t` almost everywhere and
+$`\partial t u_0` essentially bounded, the strict derivative of the Floer section is the Sobolev
+realization $`D_{u_0}` of the linearized Floer operator along $`u_0`. -/
 theorem hasStrictFDerivAt_floerSection_floerSobolevOperator (hp : 2 < p) (hpt : p ≠ ∞)
     (hJc : Continuous (Function.uncurry J))
     (hGc : Continuous (Function.uncurry (ω.floerZerothOrder J Ks Kt)))
@@ -598,12 +623,13 @@ theorem hasStrictFDerivAt_floerSection_floerSobolevOperator (hp : 2 < p) (hpt : 
   exact hasStrictFDerivAt_floerSection_jetOperator_floerJetCoeff (fst_ae_eq_continuousValue hp hpt)
     hJc hGc hJ'c hG'c hw hwB hJC hJ hJ'K hJ'u hG hG'K hG'u x₀ hKs hKt hx₀ hx₀B
 
-/-- **The linearization of the Floer coefficients at the reference map is `D_w`.** Let
-`2 < p < ∞`, let `∂t w` be bounded, let `J` be bounded and continuous, and let `J'`, `G'` be
-bounded, continuous functions which at the points `(z, w z)` are the derivatives in `y` of `J` and
-of the zeroth-order term `G = -X_{K_s} - J X_{K_t}`, the Hamiltonian vector fields being
-differentiable there. Then the linearization `TauCeti.quasilinearLinearization` of the Floer
-coefficients at `0` is the Sobolev realization `D_w` of the linearized Floer operator along `w`. -/
+/-- *The linearization of the Floer coefficients at the reference map is $`D_w`.* Let
+$`2 < p < \infty`, let $`\partial t w` be bounded, let {lean}`J` be bounded and continuous, and let
+{lean}`J'`, {lean}`G'` be bounded, continuous functions which at the points $`(z, w(z))` are the
+derivatives in $`y` of {lean}`J` and of the zeroth-order term $`G = -X_{K_s} - J X_{K_t}`, the
+Hamiltonian vector fields being differentiable there. Then the linearization
+{name}`TauCeti.quasilinearLinearization` of the Floer coefficients at $`0` is the Sobolev
+realization $`D_w` of the linearized Floer operator along {lean}`w`. -/
 theorem quasilinearLinearization_zero_eq_floerSobolevOperator (hp : 2 < p) (hpt : p ≠ ∞)
     (hJc : Continuous (Function.uncurry J)) (hJ'c : Continuous (Function.uncurry J'))
     (hG'c : Continuous (Function.uncurry G')) (hw : AEStronglyMeasurable w stripMeasure)
@@ -619,10 +645,11 @@ theorem quasilinearLinearization_zero_eq_floerSobolevOperator (hp : 2 < p) (hpt 
   exact quasilinearLinearization_zero_eq_jetOperator_floerJetCoeff
     (fst_ae_eq_continuousValue hp hpt) hJc hJ'c hG'c hw hwB hJC hJ'K hG'K hJ hG hKs hKt
 
-/-- **The derivative of the Floer section at the reference map is `D_w`.** Under the hypotheses of
-`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection`, with differentiable Hamiltonian vector
-fields, the strict derivative of the Floer section on `W^{1,p}` of the cylinder around `w` at `0`
-is the Sobolev realization `D_w` of the linearized Floer operator along `w`. -/
+/-- *The derivative of the Floer section at the reference map is $`D_w`.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.hasStrictFDerivAt_floerSection`, with differentiable Hamiltonian
+vector fields, the strict derivative of the Floer section on $`W^{1,p}` of the cylinder around
+{lean}`w` at $`0` is the Sobolev realization $`D_w` of the linearized Floer operator along
+{lean}`w`. -/
 theorem hasStrictFDerivAt_floerSection_zero (hp : 2 < p) (hpt : p ≠ ∞)
     (hJc : Continuous (Function.uncurry J))
     (hGc : Continuous (Function.uncurry (ω.floerZerothOrder J Ks Kt)))
@@ -644,17 +671,18 @@ theorem hasStrictFDerivAt_floerSection_zero (hp : 2 < p) (hpt : p ≠ ∞)
 
 /-! ### Zeros near an approximate solution -/
 
-/-- **Zeros of the Floer section near an approximate solution.** Let `2 < p < ∞`, let `∂t w` be
-bounded by `B`, let `J` be bounded and continuous, and let `J` and the zeroth-order term
-`G = -X_{K_s} - J X_{K_t}` be differentiable in `y`, with derivatives `J'` and `G'` continuous in
-`(z, y)`, `J'` bounded by `K` and `M`-Lipschitz in `y`, `G'` bounded and `N`-Lipschitz in `y`,
-uniformly in `z`; let the Hamiltonian vector fields be differentiable at the values of `w`. Let `Q`
-be a right inverse of the Sobolev realization `D_w` of the linearized Floer operator along `w` on
-`W^{1,p}` of the cylinder, and let `c ∈ Lᵖ` satisfy `2 ‖Q‖² Λ ‖c‖ < 1`, where
-`Λ = ‖e‖ (2 K + M B + N)` with `e` the Sobolev embedding. Then `c + S` has a zero `x` in the range
-of `Q` with `‖x‖ ≤ 2 ‖Q‖ ‖c‖`, for the Floer section `S` around `w`. For `c` representing the Floer
-operator `F(w)`, such a zero is a weak solution of the Floer equation near `w`
-(`TauCeti.SymplecticForm.add_floerSection_eq_zero_iff`). -/
+/-- *Zeros of the Floer section near an approximate solution.* Let $`2 < p < \infty`, let
+$`\partial t w` be bounded by {lean}`B`, let {lean}`J` be bounded and continuous, and let {lean}`J`
+and the zeroth-order term $`G = -X_{K_s} - J X_{K_t}` be differentiable in $`y`, with derivatives
+{lean}`J'` and {lean}`G'` continuous in $`(z, y)`, {lean}`J'` bounded by {lean}`K` and
+{lean}`M`-Lipschitz in $`y`, {lean}`G'` bounded and {lean}`N`-Lipschitz in $`y`, uniformly in $`z`;
+let the Hamiltonian vector fields be differentiable at the values of {lean}`w`. Let {lean}`Q` be a
+right inverse of the Sobolev realization $`D_w` of the linearized Floer operator along {lean}`w` on
+$`W^{1,p}` of the cylinder, and let $`c \in L^p` satisfy $`2 \|Q\|^2 \Lambda \|c\| < 1`, where
+$`\Lambda = \|e\| (2 K + M B + N)` with $`e` the Sobolev embedding. Then $`c + S` has a zero $`x` in
+the range of {lean}`Q` with $`\|x\| \le 2 \|Q\| \|c\|`, for the Floer section $`S` around {lean}`w`.
+For {lean}`c` representing the Floer operator $`F(w)`, such a zero is a weak solution of the Floer
+equation near {lean}`w` ({name}`TauCeti.SymplecticForm.add_floerSection_eq_zero_iff`). -/
 theorem exists_mem_range_norm_le_add_floerSection_eq_zero (hp : 2 < p) (hpt : p ≠ ∞)
     (hJc : Continuous (Function.uncurry J))
     (hGc : Continuous (Function.uncurry (ω.floerZerothOrder J Ks Kt)))
@@ -680,10 +708,11 @@ theorem exists_mem_range_norm_le_add_floerSection_eq_zero (hp : 2 < p) (hpt : p 
     hJ'c.continuousOn hG'c.continuousOn hw
     (aestronglyMeasurable_fderiv_apply_const ℝ w (0, 1)) hwB hJC hJ hJ'K hJ'L hG hG'K hG'L hQ hc
 
-/-- **Uniqueness of the zeros of the Floer section near an approximate solution.** Under the
-hypotheses of `TauCeti.SymplecticForm.exists_mem_range_norm_le_add_floerSection_eq_zero`, without
-the smallness of `c`, two zeros of `c + S` in the range of the right inverse `Q` of `D_w`, both of
-norm at most `r` with `‖Q‖ Λ r < 1`, where `Λ = ‖e‖ (2 K + M B + N)`, coincide. -/
+/-- *Uniqueness of the zeros of the Floer section near an approximate solution.* Under the
+hypotheses of {name}`TauCeti.SymplecticForm.exists_mem_range_norm_le_add_floerSection_eq_zero`,
+without the smallness of {lean}`c`, two zeros of $`c + S` in the range of the right inverse
+{lean}`Q` of $`D_w`, both of norm at most {lean}`r` with $`\|Q\| \Lambda r < 1`, where
+$`\Lambda = \|e\| (2 K + M B + N)`, coincide. -/
 theorem eq_of_add_floerSection_eq_zero (hp : 2 < p) (hpt : p ≠ ∞)
     (hJc : Continuous (Function.uncurry J))
     (hGc : Continuous (Function.uncurry (ω.floerZerothOrder J Ks Kt)))
@@ -710,13 +739,13 @@ theorem eq_of_add_floerSection_eq_zero (hp : 2 < p) (hpt : p ≠ ∞)
     hw (aestronglyMeasurable_fderiv_apply_const ℝ w (0, 1)) hwB hJC hJ hJ'K hJ'L hG hG'K hG'L hQ hr
     hx hy hxQ hxc hyQ hyc
 
-/-- **The derivative of the Floer section is onto near the reference map.** Under the hypotheses
-of `TauCeti.SymplecticForm.exists_mem_range_norm_le_add_floerSection_eq_zero`, let `Q` be a right
-inverse of the Sobolev realization `D_w` of the linearized Floer operator along `w` on `W^{1,p}` of
-the cylinder. At every `x ∈ W^{1,p}` with `2 ‖Q‖ Λ ‖x‖ ≤ 1`, where `Λ = ‖e‖ (2 K + M B + N)` with
-`e` the Sobolev embedding, the derivative of the Floer section around `w` has a bounded linear right
-inverse of norm at most `2 ‖Q‖`. In particular every zero of the Floer section in that ball is a
-regular zero. -/
+/-- *The derivative of the Floer section is onto near the reference map.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_mem_range_norm_le_add_floerSection_eq_zero`, let {lean}`Q` be a
+right inverse of the Sobolev realization $`D_w` of the linearized Floer operator along {lean}`w` on
+$`W^{1,p}` of the cylinder. At every $`x \in W^{1,p}` with $`2 \|Q\| \Lambda \|x\| \le 1`, where
+$`\Lambda = \|e\| (2 K + M B + N)` with $`e` the Sobolev embedding, the derivative of the Floer
+section around {lean}`w` has a bounded linear right inverse of norm at most $`2 \|Q\|`. In
+particular every zero of the Floer section in that ball is a regular zero. -/
 theorem exists_rightInverse_fderiv_floerSection_of_mul_norm_le (hp : 2 < p) (hpt : p ≠ ∞)
     (hJc : Continuous (Function.uncurry J))
     (hGc : Continuous (Function.uncurry (ω.floerZerothOrder J Ks Kt)))

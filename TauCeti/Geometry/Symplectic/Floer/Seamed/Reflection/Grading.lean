@@ -7,65 +7,74 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Seamed.Grading
 public import TauCeti.Geometry.Symplectic.Floer.Seamed.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflection of the grading on the reference-cylinder covers of seamed paths
 
-Let `φ` be a diffeomorphism of a manifold `M` preserving a nondegenerate two-form `σ`. Reversing
-time, `t ↦ 1 - t`, turns `φ⁻¹`-seamed paths into `φ`-seamed paths, smooth reference cylinders
-`u` from `γ` to `γ₀` into reference cylinders `u∨ (s, t) = u (s, 1 - t)` from `γ⁻` to `γ₀⁻`
-(`TauCeti.Floer.IsSmoothReferenceCylinder.reflect`), and points `e` of the reference-cylinder
-cover of `γ₀` into points `R e` of the reference-cylinder cover of `γ₀⁻`
-(`TauCeti.Floer.referenceCylinderCoverSymm`). The action changes sign under this reversal
-(`IsSmoothReferenceCylinder.referenceCylinderCoverAction_reflect_referenceCylinderCoverSymm`). This
-file shows that so does the Conley–Zehnder index, and with it the grading of the Floer complex.
+Let $`\varphi` be a diffeomorphism of a manifold $`M` preserving a nondegenerate two-form $`\sigma`.
+Reversing time, $`t \mapsto 1 - t`, turns $`\varphi^{-1}`-seamed paths into $`\varphi`-seamed paths,
+smooth reference cylinders $`u` from $`\gamma` to $`\gamma_0` into reference cylinders
+$`u\lor (s, t) = u (s, 1 - t)` from $`\gamma^-` to $`\gamma_0^-`
+({name}`TauCeti.Floer.IsSmoothReferenceCylinder.reflect`), and points $`e` of the reference-cylinder
+cover of $`\gamma_0` into points $`R(e)` of the reference-cylinder cover of $`\gamma_0^-`
+({name}`TauCeti.Floer.referenceCylinderCoverSymm`). The action changes sign under this reversal
+({name (full := TauCeti.Floer.IsSmoothReferenceCylinder.referenceCylinderCoverAction_reflect_referenceCylinderCoverSymm)}`IsSmoothReferenceCylinder.referenceCylinderCoverAction_reflect_referenceCylinderCoverSymm`).
+This file shows that so does the Conley–Zehnder index, and with it the grading of the Floer complex.
 
-**The data of the reversed side.** The index of `φ⁻¹`-seamed paths is read through a seam map
-`D x : T_x M ≃ T_(φ⁻¹ x) M` preserving `σ`, such as `dφ⁻¹`, a seamed frame `φ₀` along `γ₀`, and a
-family `Φ` of linear maps along `γ` preserving `σ`, such as the linearized flow of a Hamiltonian
-`H` along a seamed orbit. On the reversed side these are a seam map `D'` of `φ` inverting `D`,
-`D' (φ⁻¹ x) ∘ D x = id`, such as `dφ`, the reversed frame `t ↦ φ₀ (1 - t)`, and a family `Φ'` with
-`Φ'(t) ∘ Φ(1) = Φ(1 - t)`, which is the linearized flow of the reflected Hamiltonian
-`H∨ (t, x) = -H (1 - t) x` along the reversed orbit when `Φ` starts at the identity.
+*The data of the reversed side.* The index of $`\varphi^{-1}`-seamed paths is read through a seam
+map $`D x : T_x M \simeq T_{\varphi^{-1} x} M` preserving $`\sigma`, such as $`d\varphi^{-1}`, a
+seamed frame $`\varphi_0` along $`\gamma_0`, and a family $`\Phi` of linear maps along $`\gamma`
+preserving $`\sigma`, such as the linearized flow of a Hamiltonian $`H` along a seamed orbit. On the
+reversed side these are a seam map $`D'` of $`\varphi` inverting $`D`,
+$`D'(\varphi^{-1}(x)) \circ D(x) = \operatorname{id}`, such as $`d\varphi`, the reversed frame
+$`t \mapsto \varphi_0 (1 - t)`, and a family $`\Phi'` with $`\Phi'(t) \circ \Phi(1) = \Phi(1 - t)`,
+which is the linearized flow of the reflected Hamiltonian $`H\lor (t, x) = -H (1 - t) x` along the
+reversed orbit when $`\Phi` starts at the identity.
 
-**The reflection law.** The index of `Φ'` through `u∨` is minus the index of `Φ` through `u`
-(`TauCeti.Floer.IsSmoothReferenceCylinder.conleyZehnderIndex_reflect`), by the reflection identity
-for seamed cylinders
-(`TauCeti.IsSmoothSeamedCylinder.conleyZehnderIndex_comp_prodMap_id_one_sub`). Reversal negates
-the class of the period group by which a point of a fibre differs from the point of the reference
-cylinder (`IsSmoothReferenceCylinder.coe_referenceCylinderCoverSymm_vsub_reflect`), so the recapped
-index changes sign on the covers
-(`IsSmoothReferenceCylinder.recappedConleyZehnderIndex_reflect_referenceCylinderCoverSymm`):
+*The reflection law.* The index of $`\Phi'` through $`u\lor` is minus the index of $`\Phi` through
+$`u` ({forward}`TauCeti.Floer.IsSmoothReferenceCylinder.conleyZehnderIndex_reflect`), by the
+reflection identity for seamed cylinders
+({name}`TauCeti.IsSmoothSeamedCylinder.conleyZehnderIndex_comp_prodMap_id_one_sub`). Reversal
+negates the class of the period group by which a point of a fibre differs from the point of the
+reference cylinder
+({name (full := TauCeti.Floer.IsSmoothReferenceCylinder.coe_referenceCylinderCoverSymm_vsub_reflect)}`IsSmoothReferenceCylinder.coe_referenceCylinderCoverSymm_vsub_reflect`),
+so the recapped index changes sign on the covers
+({forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.recappedConleyZehnderIndex_reflect_referenceCylinderCoverSymm)}`IsSmoothReferenceCylinder.recappedConleyZehnderIndex_reflect_referenceCylinderCoverSymm`):
 
-`CZ_{H∨}(R e) = -CZ_H(e)`.
+$`\operatorname{CZ}_{H\lor}(R(e)) = -\operatorname{CZ}_H(e)`.
 
 At a nondegenerate seamed orbit the recapped index is an integer, and the grading changes sign as
-well (`IsSmoothReferenceCylinder.recappedGrading_reflect_referenceCylinderCoverSymm`). This is
-compatible with the recapping laws: translating `e` by a class `g` of the period group raises
-`CZ_H(e)` by `2 g.2`, while it translates `R e` by `-g`, which lowers `CZ_{H∨}(R e)` by `2 g.2`.
+well
+({forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.recappedGrading_reflect_referenceCylinderCoverSymm)}`IsSmoothReferenceCylinder.recappedGrading_reflect_referenceCylinderCoverSymm`).
+This is compatible with the recapping laws: translating $`e` by a class $`g` of the period group
+raises $`\operatorname{CZ}_H(e)` by twice the second component of $`g`, while it translates $`R(e)`
+by $`-g`, which lowers $`\operatorname{CZ}_{H\lor}(R(e))` by twice the second component of $`g`.
 
-The second transgression `Ic'` of the reversed side is an arbitrary homomorphism reading `Ic`
-through the homeomorphism `Y_(φ⁻¹) ≃ₜ Y_φ` of mapping tori (the hypothesis `hc`), as in
-`TauCeti.Floer.referenceCylinderCoverSymm`.
+The second transgression $`\mathit{Ic}'` of the reversed side is an arbitrary homomorphism reading
+$`\mathit{Ic}` through the homeomorphism from $`Y_{\varphi^{-1}}` to $`Y_\varphi` of mapping tori
+(the hypothesis hc), as in {name}`TauCeti.Floer.referenceCylinderCoverSymm`.
 
 ## Main results
 
-* `TauCeti.Floer.IsSmoothReferenceCylinder.conleyZehnderIndex_reflect`: the reflected reference
-  cylinder has the opposite Conley–Zehnder index.
-* `IsSmoothReferenceCylinder.recappedConleyZehnderIndex_reflect_referenceCylinderCoverSymm`:
+* {forward}`TauCeti.Floer.IsSmoothReferenceCylinder.conleyZehnderIndex_reflect`: the reflected
+  reference cylinder has the opposite Conley–Zehnder index.
+* {forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.recappedConleyZehnderIndex_reflect_referenceCylinderCoverSymm)}`IsSmoothReferenceCylinder.recappedConleyZehnderIndex_reflect_referenceCylinderCoverSymm`:
   reversal negates the recapped index on the reference-cylinder covers.
-* `IsSmoothReferenceCylinder.recappedGrading_reflect_referenceCylinderCoverSymm`: at a
-  nondegenerate seamed orbit, reversal negates the grading.
+* {forward (full := TauCeti.Floer.IsSmoothReferenceCylinder.recappedGrading_reflect_referenceCylinderCoverSymm)}`IsSmoothReferenceCylinder.recappedGrading_reflect_referenceCylinderCoverSymm`:
+  at a nondegenerate seamed orbit, reversal negates the grading.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. 120 (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. 120 (1989),
   575–611.
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori,
-  I*, J. Symplectic Geom. **3** (2005), 221–311, §3.1 (the covers of the space of sections of the
+  I*, J. Symplectic Geom. *3* (2005), 221–311, §3.1 (the covers of the space of sections of the
   mapping torus and their grading).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7**, AMS, 1999, Lecture 2 (the Conley–Zehnder index and its change under reversal
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7*, AMS, 1999, Lecture 2 (the Conley–Zehnder index and its change under reversal
   of time).
 -/
 
@@ -122,13 +131,14 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
 /-! ### The index through the reflected reference cylinder -/
 
 include hΦ₀ hD'D hΦ'Φ in
-/-- **The reflection law for reference cylinders.** Let `u` be a smooth reference cylinder from the
-`φ⁻¹`-seamed path `γ` to `γ₀`, and `Φ` a family of linear maps along `γ` preserving `σ` which starts
-at the identity, such as the linearized flow of `H` along a seamed orbit. The reflected cylinder
-`u∨ (s, t) = u (s, 1 - t)` from the reversed `φ`-seamed path `γ⁻` to `γ₀⁻`, graded by a seam map
-`D'` inverting `D` and the reversed frame `t ↦ φ₀ (1 - t)`, gives a family `Φ'` with
-`Φ'(t) ∘ Φ(1) = Φ(1 - t)`, such as the linearized flow of `H∨` along the reversed orbit, the
-opposite Conley–Zehnder index. -/
+/-- *The reflection law for reference cylinders.* Let {lean}`u` be a smooth reference cylinder from
+the $`\varphi^{-1}`-seamed path {lean}`γ` to {lean}`γ₀`, and {lean}`Φ` a family of linear maps along
+{lean}`γ` preserving {lean}`σ` which starts at the identity, such as the linearized flow of
+{lean}`H` along a seamed orbit. The reflected cylinder $`u\lor (s, t) = u (s, 1 - t)` from the
+reversed {lean}`φ`-seamed path $`\gamma^-` to $`\gamma_0^-`, graded by a seam map {lean}`D'`
+inverting {lean}`D` and the reversed frame $`t \mapsto \varphi_0 (1 - t)`, gives a family {lean}`Φ'`
+with $`\Phi'(t) \circ \Phi(1) = \Phi(1 - t)`, such as the linearized flow of $`H\lor` along the
+reversed orbit, the opposite Conley–Zehnder index. -/
 theorem conleyZehnderIndex_reflect (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u) :
     hu.reflect.conleyZehnderIndex (φ := φ.symm) h hD' hD'σ hφ₀' hφ₀₁' hΦ' hΦ'σ =
       -hu.conleyZehnderIndex h hD hDσ hφ₀ hφ₀₁ hΦ hΦσ := by
@@ -160,10 +170,11 @@ variable
     (SeamedPath.symmHomeomorph φ.toHomeomorph.symm γ₀))]
 
 include hΦ₀ hD'D hΦ'Φ in
-/-- **Reversal negates the recapped Conley–Zehnder index on the reference-cylinder covers.** For a
-point `e` of the reference-cylinder cover over `γ`, its reversal `R e` lies over the reversed path
-`γ⁻`, and its index recapped from the reflected cylinder, for the reversed data `D'`, `φ₀ (1 - ·)`
-and `Φ'`, is minus the index of `e` recapped from `u`: `CZ_{H∨}(R e) = -CZ_H(e)`. -/
+/-- *Reversal negates the recapped Conley–Zehnder index on the reference-cylinder covers.* For a
+point {lean}`e` of the reference-cylinder cover over {lean}`γ`, its reversal $`R(e)` lies over the
+reversed path $`\gamma^-`, and its index recapped from the reflected cylinder, for the reversed data
+{lean}`D'`, $`\varphi_0 (1 - \cdot)` and {lean}`Φ'`, is minus the index of {lean}`e` recapped from
+{lean}`u`: $`\operatorname{CZ}_{H\lor}(R(e)) = -\operatorname{CZ}_H(e)`. -/
 theorem recappedConleyZehnderIndex_reflect_referenceCylinderCoverSymm
     (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u)
     (e : referenceCylinderCoverProj γ₀ Iω Ic ⁻¹' {⟨γ, hu.mem_pathComponent⟩}) :
@@ -192,11 +203,11 @@ theorem recappedConleyZehnderIndex_reflect_referenceCylinderCoverSymm
   ring
 
 include hΦ₀ hD'D hΦ'Φ in
-/-- **Reversal negates the grading at a nondegenerate seamed orbit.** If `Φ` starts at the identity
-and `Φ(1)` agrees with the seam map `D (γ 0)` on no nonzero vector, as the linearized flow along a
-nondegenerate seamed orbit does, the grading of the reversal `R e` of a point `e` of the
-reference-cylinder cover over `γ`, through the reflected cylinder and the reversed data, is minus
-the grading of `e`. -/
+/-- *Reversal negates the grading at a nondegenerate seamed orbit.* If {lean}`Φ` starts at the
+identity and $`\Phi(1)` agrees with the seam map $`D (\gamma 0)` on no nonzero vector, as the
+linearized flow along a nondegenerate seamed orbit does, the grading of the reversal $`R(e)` of a
+point {lean}`e` of the reference-cylinder cover over {lean}`γ`, through the reflected cylinder and
+the reversed data, is minus the grading of {lean}`e`. -/
 theorem recappedGrading_reflect_referenceCylinderCoverSymm
     (hu : IsSmoothReferenceCylinder I φ.toHomeomorph.symm γ γ₀ u)
     (hΦ₁ : ∀ v, Φ 1 v = D (γ.val 0) v → v = 0)

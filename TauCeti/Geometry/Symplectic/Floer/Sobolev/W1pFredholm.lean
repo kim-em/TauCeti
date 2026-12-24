@@ -13,48 +13,55 @@ import TauCeti.Geometry.Symplectic.Floer.Sobolev.UnitaryFrame
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.Topology.Constructions.SumProd
 import TauCeti.Topology.UniformSpace.UniformConvergence.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The linearized Floer operator is Fredholm on `W^{1,p}` for every compatible structure
+# The linearized Floer operator is Fredholm on $`W^{1,p}` for every compatible structure
 
-Let `F` be a finite-dimensional complex inner product space with symplectic form
-`ω = Im ⟪·, ·⟫`. This file proves that the realization
-`D_u : W^{1,p}(ℝ × S¹, F) → Lᵖ(ℝ × S¹, F)` (`TauCeti.SymplecticForm.floerSobolevOperator p`) of
-the linearized Floer operator along a map `u` of the cylinder is Fredholm for every `2 ≤ p < ∞` and
-Floer data `(J, K_s, K_t)` cylindrical near the ends with any `ω`-compatible `J`, for `C²` maps `u`
-of period one in `t` converging to nondegenerate orbits `x±`
-(`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible_of_two_le`).
-This is the exponent range of the nonlinear Floer section. For `p = 2` it is
-`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`.
+Let $`F` be a finite-dimensional complex inner product space with symplectic form
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`. This file proves that the realization
+$`D_u : W^{1,p}(\mathbb{R} \times S^1, F) \to L^p(\mathbb{R} \times S^1, F)`
+({name}`TauCeti.SymplecticForm.floerSobolevOperator` applied to $`p`) of the linearized Floer
+operator along a map $`u` of the cylinder is Fredholm for every $`2 \le p < \infty` and Floer data
+$`(J, K_s, K_t)` cylindrical near the ends with any $`\omega`-compatible $`J`, for $`C^2` maps $`u`
+of period one in $`t` converging to nondegenerate orbits $`x\pm`
+({forward}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible_of_two_le`).
+This is the exponent range of the nonlinear Floer section. For $`p = 2` it is
+{name}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`.
 
-The proof for `p = 2` does not carry over: the invariance under the map and the deformation from
-`i` to `J` rest on semi-Fredholm estimates that exist only on `W^{1,2}`. Instead `D_u` is read in
-unitary frames (`TauCeti.SymplecticForm.exists_unitaryFrame`). A frame along `u` itself need not be
-asymptotic to the loops of frames at the ends, since its `s`-derivative involves `∂s u`, on which
-there is no hypothesis, so `D_u` is read in the frames along a nearby map.
+The proof for $`p = 2` does not carry over: the invariance under the map and the deformation from
+$`i` to $`J` rest on semi-Fredholm estimates that exist only on $`W^{1,2}`. Instead $`D_u` is read
+in unitary frames ({name}`TauCeti.SymplecticForm.exists_unitaryFrame`). A frame along $`u` itself
+need not be asymptotic to the loops of frames at the ends, since its $`s`-derivative involves
+$`\partial s u`, on which there is no hypothesis, so $`D_u` is read in the frames along a nearby
+map.
 
-* **The cut-off map.** For `T` large, the map `v` equal to `u` for `|s| ≤ T`, to `x±` for
-  `±s ≥ T + 1`, and a convex combination in between (`TauCeti.cutMap`), is uniformly close to `u`
-  beyond `|s| = T`, because `u` converges to `x±` there.
-* **The frames along `v`.** Read in the unitary frames `Φ` of `J(z, v z)`, which equal the loops of
-  frames of the ends far out, `D_u` becomes `M + N`: `M` has the principal part `∂s + i ∂t` and is
-  asymptotic to the stationary models
-  (`TauCeti.SymplecticForm.firstOrderJetCoeff_frame_eq_stationaryJetCoeff`), since `u` converges to
-  `x±` with slice defects tending to zero; `N = Φ⁻¹ (J(z, u z) - J(z, v z)) Φ ∂t` is a first-order
-  term (`frameError`), small everywhere when `T` is large.
-* **The parametrix up to a small error.** The models are invertible
-  (`TauCeti.SymplecticForm.exists_loop_isInvertible_jetOperator_stationaryJetCoeff`). The
-  parametrix spliced from their inverses inverts `M` modulo compact operators, and `N` adds an
-  error of norm less than one as soon as `N` is below a bound that depends on the models alone
-  (`TauCeti.CylinderSobolev.exists_pos_forall_isFredholm_jetOperator_comp_subtypeL`). Since the
-  frames are bounded uniformly in `T` over the values that `v` takes, `T` can be chosen afterwards.
+* *The cut-off map.* For $`T` large, the map $`v` equal to $`u` for $`|s| \le T`, to $`x\pm` for
+  $`\pm s \ge T + 1`, and a convex combination in between ({name}`TauCeti.cutMap`), is uniformly
+  close to $`u` beyond $`|s| = T`, because $`u` converges to $`x\pm` there.
+* *The frames along $`v`.* Read in the unitary frames $`\Phi` of $`J(z, v(z))`, which equal the
+  loops of frames of the ends far out, $`D_u` becomes $`M + N`: $`M` has the principal part
+  $`\partial s + i \partial t` and is asymptotic to the stationary models
+  ({name}`TauCeti.SymplecticForm.firstOrderJetCoeff_frame_eq_stationaryJetCoeff`), since $`u`
+  converges to $`x\pm` with slice defects tending to zero;
+  $`N = \Phi^{-1} (J(z, u z) - J(z, v z)) \Phi \partial t` is a first-order term
+  ({name}`TauCeti.SymplecticForm.frameError`), small everywhere when $`T` is large.
+* *The parametrix up to a small error.* The models are invertible
+  ({name}`TauCeti.SymplecticForm.exists_loop_isInvertible_jetOperator_stationaryJetCoeff`). The
+  parametrix spliced from their inverses inverts $`M` modulo compact operators, and $`N` adds an
+  error of norm less than one as soon as $`N` is below a bound that depends on the models alone
+  ({name}`TauCeti.CylinderSobolev.exists_pos_forall_isFredholm_jetOperator_comp_subtypeL`). Since
+  the frames are bounded uniformly in $`T` over the values that $`v` takes, $`T` can be chosen
+  afterwards.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix C, on real Cauchy–Riemann operators in unitary trivializations and their Fredholm
   theory.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2.
 -/
 
@@ -74,9 +81,9 @@ section EndCoefficient
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- The coefficient of `∂t` and the zeroth-order part of the linearized Floer operator of the end
-data `(J_t, 0, H_t)`, as functions of the time `t`, the value `y` of the map and its slice defect
-`d = ∂t u - X_{H_t}(u)` there. -/
+/-- The coefficient of $`\partial t` and the zeroth-order part of the linearized Floer operator of
+the end data $`(J_t, 0, H_t)`, as functions of the time $`t`, the value $`y` of the map and its
+slice defect $`d = \partial t u - X_{H_t}(u)` there. -/
 private def endCoeff (ω : SymplecticForm V) (Je : ℝ → V → AlmostComplexStructure V)
     (He : ℝ → V → ℝ) (q : ℝ × V × V) : (V →L[ℝ] V) × (V →L[ℝ] V) :=
   ((Je q.1 q.2.1).toLinearMap.toContinuousLinearMap,
@@ -84,7 +91,7 @@ private def endCoeff (ω : SymplecticForm V) (Je : ℝ → V → AlmostComplexSt
       (Je q.1 q.2.1).toLinearMap.toContinuousLinearMap.comp
         (fderiv ℝ (ω.hamiltonianVectorField (He q.1)) q.2.1))
 
-/-- The end coefficients are continuous for `C¹` structures and `C²` Hamiltonians. -/
+/-- The end coefficients are continuous for $`C^1` structures and $`C^2` Hamiltonians. -/
 private theorem continuous_endCoeff (ω : SymplecticForm V) {Je : ℝ → V → AlmostComplexStructure V}
     (hJe : ContDiff ℝ 1 fun p : ℝ × V ↦ (Je p.1 p.2).toLinearMap.toContinuousLinearMap)
     {He : ℝ → V → ℝ} (hHe : ContDiff ℝ 2 (uncurry He)) : Continuous (endCoeff ω Je He) := by
@@ -99,9 +106,9 @@ private theorem continuous_endCoeff (ω : SymplecticForm V) {Je : ℝ → V → 
   exact hJp.prodMk ((((flipₗᵢ ℝ V V V).continuous.comp hdJ).clm_apply continuous_snd.snd).sub
     (hJp.clm_comp hdX))
 
-/-- Along a map `v`, the zeroth-order part of the linearized Floer operator of the end data
-`(J_t, 0, H_t)` at `z` is the end coefficient at the time, the value and the slice defect of `v`
-at `z`. -/
+/-- Along a map {lean}`v`, the zeroth-order part of the linearized Floer operator of the end data
+$`(J_t, 0, H_t)` at {lean}`z` is the end coefficient at the time, the value and the slice defect of
+{lean}`v` at {lean}`z`. -/
 private theorem floerLinearizationCoeff_eq_endCoeff (ω : SymplecticForm V)
     (Je : ℝ → V → AlmostComplexStructure V) (He : ℝ → V → ℝ) (v : ℝ × ℝ → V) (z : ℝ × ℝ) :
     ω.floerLinearizationCoeff (fun w y ↦ (Je w.2 y).toLinearMap.toContinuousLinearMap)
@@ -112,9 +119,9 @@ private theorem floerLinearizationCoeff_eq_endCoeff (ω : SymplecticForm V)
   simp [floerLinearizationCoeff_apply, endCoeff, sliceDefect_def, stdComplexLineImag_eq,
     hamiltonianVectorField_const]
 
-/-- **The end coefficients near an orbit, uniformly in time.** For a loop `x` continuous on
-`[0, 1]`, the end coefficients at points `(t, y, d)` with `y` close to `x t` and `d` small are
-uniformly close to those at `(t, x t, 0)`, the coefficients along the stationary cylinder. -/
+/-- *The end coefficients near an orbit, uniformly in time.* For a loop {lean}`x` continuous on
+$`[0, 1]`, the end coefficients at points $`(t, y, d)` with $`y` close to $`x(t)` and $`d` small are
+uniformly close to those at $`(t, x(t), 0)`, the coefficients along the stationary cylinder. -/
 private theorem exists_pos_forall_dist_endCoeff_lt (ω : SymplecticForm V)
     {Je : ℝ → V → AlmostComplexStructure V}
     (hJe : ContDiff ℝ 1 fun p : ℝ × V ↦ (Je p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -145,9 +152,10 @@ section NearbyFrame
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- The coefficient field of `D_u` read in a frame `Φ`: the operator
-`∂s + Φ⁻¹ A Φ ∂t + Φ⁻¹ (C Φ + ∂s Φ + A ∂t Φ)` for `A = J(z, u z)` and the zeroth-order part `C`
-of `D_u` (`TauCeti.StripSobolev.comp_firstOrderJetCoeff_comp_frameJetCoeff`). -/
+/-- The coefficient field of $`D_u` read in a frame {lean}`Φ`: the operator
+$`\partial s + \Phi^{-1} A \Phi \partial t + \Phi^{-1} (C \Phi + \partial s \Phi + A \partial t \Phi)`
+for $`A = J(z, u(z))` and the zeroth-order part $`C` of $`D_u`
+({name}`TauCeti.StripSobolev.comp_firstOrderJetCoeff_comp_frameJetCoeff`). -/
 private def frameCoeff (ω : SymplecticForm F) (J : ℝ × ℝ → F → AlmostComplexStructure F)
     (Ks Kt : ℝ × ℝ → F → ℝ) (u : ℝ × ℝ → F) (Φ : ℝ × ℝ → F →L[ℝ] F) (z : ℝ × ℝ) :
     F × F × F →L[ℝ] F :=
@@ -158,8 +166,9 @@ private def frameCoeff (ω : SymplecticForm F) (J : ℝ × ℝ → F → AlmostC
         fderiv ℝ Φ z (1, 0) +
       (J z (u z)).toLinearMap.toContinuousLinearMap.comp (fderiv ℝ Φ z (0, 1))))
 
-/-- The first-order term `Φ⁻¹ (J(z, u z) - J(z, v z)) Φ ∂t` by which `D_u`, read in a frame `Φ`
-carrying `i` to `J(z, v z)`, fails to have the principal part `∂s + i ∂t`. -/
+/-- The first-order term $`\Phi^{-1} (J(z, u z) - J(z, v z)) \Phi \partial t` by which $`D_u`, read
+in a frame {lean}`Φ` carrying $`i` to $`J(z, v(z))`, fails to have the principal part
+$`\partial s + i \partial t`. -/
 private def frameError (J : ℝ × ℝ → F → AlmostComplexStructure F) (u v : ℝ × ℝ → F)
     (Φ : ℝ × ℝ → F →L[ℝ] F) (z : ℝ × ℝ) : F × F × F →L[ℝ] F :=
   ((Φ z).inverse.comp (((J z (u z)).toLinearMap.toContinuousLinearMap -
@@ -167,8 +176,9 @@ private def frameError (J : ℝ × ℝ → F → AlmostComplexStructure F) (u v 
       ((snd ℝ F F).comp (snd ℝ F (F × F)))
 
 omit [FiniteDimensional ℂ F] in
-/-- Two operators `∂s + Ψ Aᵢ Φ ∂t + Ψ (Cᵢ Φ + a + Aᵢ b)` differ by `Ψ (A₁ - A₂) Φ ∂t` plus the
-zeroth-order term `Ψ ((C₁ - C₂) Φ + (A₁ - A₂) b)`. -/
+/-- Two operators $`\partial s + \Psi A_i \Phi \partial t + \Psi (C_i \Phi + a + A_i b)` differ by
+$`\Psi (A_1 - A_2) \Phi \partial t` plus the zeroth-order term
+$`\Psi ((C_1 - C_2) \Phi + (A_1 - A_2) b)`. -/
 private theorem firstOrderJetCoeff_sub_sub_firstOrderJetCoeff (Ψ Φ a b A₁ A₂ C₁ C₂ : F →L[ℝ] F) :
     firstOrderJetCoeff (Ψ.comp (A₁.comp Φ)) (Ψ.comp (C₁.comp Φ + a + A₁.comp b)) -
         (Ψ.comp ((A₁ - A₂).comp Φ)).comp ((snd ℝ F F).comp (snd ℝ F (F × F))) -
@@ -179,12 +189,13 @@ private theorem firstOrderJetCoeff_sub_sub_firstOrderJetCoeff (Ψ Φ a b A₁ A�
     map_add, map_sub, coe_snd', coe_fst']
   abel
 
-/-- **The operator along `u` read in a frame along `v`, at a point of an end.** Let the data at
-`z` be the end data `(J_t, 0, H_t)`, let `v` agree near `z` with the stationary cylinder over an
-orbit `x` of `H`, and let the frame `Φ` agree near `z` with a loop of frames `Φ_t` carrying `i` to
-`J_t(x(t))`. Then `D_u` read in `Φ`, minus the first-order term `frameError`, differs from the
-stationary model `∂s + i (∂t - T_t)` by at most `‖Φ⁻¹‖ (‖Φ‖ + ‖dΦ‖)` times the distance between the
-end coefficients along `u` and along `x`. -/
+/-- *The operator along {lean}`u` read in a frame along {lean}`v`, at a point of an end.* Let the
+data at {lean}`z` be the end data $`(J_t, 0, H_t)`, let {lean}`v` agree near {lean}`z` with the
+stationary cylinder over an orbit $`x` of $`H`, and let the frame {lean}`Φ` agree near {lean}`z`
+with a loop of frames $`\Phi_t` carrying $`i` to $`J_t(x(t))`. Then $`D_u` read in {lean}`Φ`, minus
+the first-order term {name}`frameError`, differs from the stationary model
+$`\partial s + i (\partial t - T_t)` by at most $`\|\Phi^{-1}\| (\|\Phi\| + \|d\Phi\|)` times the
+distance between the end coefficients along {lean}`u` and along $`x`. -/
 private theorem norm_frameCoeff_sub_frameError_sub_stationaryJetCoeff_le (ω : SymplecticForm F)
     {J : ℝ × ℝ → F → AlmostComplexStructure F} {Ks Kt : ℝ × ℝ → F → ℝ} {u v : ℝ × ℝ → F}
     {Φ : ℝ × ℝ → F →L[ℝ] F} {Je : ℝ → F → AlmostComplexStructure F} {He : ℝ → F → ℝ}
@@ -245,12 +256,13 @@ section NearbyFrameFredholm
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **The end asymptotics of `D_u` read in a frame along a nearby map.** Let `u` converge
-uniformly along `l` to an orbit `x` of the end Hamiltonian `H`, with slice defect tending to
-zero, and let, eventually along `l`, the data be the end data `(J_t, 0, H_t)`, `v` agree with the
-stationary cylinder over `x` and the frame `Φ`, bounded with its derivative and its inverses,
-agree with a loop of frames carrying `i` to `J_t(x(t))`. Then `D_u` read in `Φ`, minus
-`frameError`, tends along `l` to the stationary model, uniformly for `t ∈ [0, 1]`. -/
+/-- *The end asymptotics of $`D_u` read in a frame along a nearby map.* Let {lean}`u` converge
+uniformly along {lean}`l` to an orbit $`x` of the end Hamiltonian $`H`, with slice defect tending to
+zero, and let, eventually along {lean}`l`, the data be the end data $`(J_t, 0, H_t)`, {lean}`v`
+agree with the stationary cylinder over $`x` and the frame {lean}`Φ`, bounded with its derivative
+and its inverses, agree with a loop of frames carrying $`i` to $`J_t(x(t))`. Then $`D_u` read in
+{lean}`Φ`, minus {name}`frameError`, tends along {lean}`l` to the stationary model, uniformly for
+$`t \in [0, 1]`. -/
 private theorem eventually_norm_frameCoeff_sub_frameError_sub_stationaryJetCoeff_le
     (ω : SymplecticForm F) {J : ℝ × ℝ → F → AlmostComplexStructure F} {Ks Kt : ℝ × ℝ → F → ℝ}
     {u v : ℝ × ℝ → F} {Φ : ℝ × ℝ → F →L[ℝ] F} {Je : ℝ → F → AlmostComplexStructure F}
@@ -292,8 +304,8 @@ private theorem eventually_norm_frameCoeff_sub_frameError_sub_stationaryJetCoeff
         rw [mul_div_assoc', div_le_iff₀ (by positivity)]
         nlinarith [mul_nonneg hD₀ hBB]
 
-/-- The frames `G (J(z, y))` of a family of structures cylindrical near the ends are bounded, with
-their inverses, over the strip `t ∈ [0, 1]` and a ball of target points. -/
+/-- The frames $`G(J(z, y))` of a family of structures cylindrical near the ends are bounded, with
+their inverses, over the strip $`t \in [0, 1]` and a ball of target points. -/
 private theorem exists_forall_norm_frame_le {G : AlmostComplexStructure F → F →L[ℝ] F}
     {J : ℝ × ℝ → F → AlmostComplexStructure F} {Ks Kt : ℝ × ℝ → F → ℝ} {Hm Hp : ℝ → F → ℝ}
     {Jm Jp : ℝ → F → AlmostComplexStructure F} {R : ℝ} {u : ℝ × ℝ → F}
@@ -316,13 +328,13 @@ private theorem exists_forall_norm_frame_le {G : AlmostComplexStructure F → F 
   exact ⟨(hC₁ _ hmem).trans (le_max_left _ _), (hC₂ _ hmem).trans (le_max_right _ _)⟩
 
 omit [FiniteDimensional ℂ F] in
-/-- The projection of a jet `(ξ, ξ_s, ξ_t)` onto `ξ_t` has norm at most one. -/
+/-- The projection of a jet $`(\xi, \xi_s, \xi_t)` onto $`\xi_t` has norm at most one. -/
 private theorem norm_snd_comp_snd_le : ‖(snd ℝ F F).comp (snd ℝ F (F × F))‖ ≤ 1 :=
   (opNorm_comp_le _ _).trans ((mul_le_of_le_one_left (norm_nonneg _)
     (norm_snd_le ℝ F F)).trans (norm_snd_le ℝ F (F × F)))
 
-/-- Two target points close to `x t` have close structures `J_t`, by the uniform closeness of the
-end coefficients at `d = 0`. -/
+/-- Two target points close to {lean}`x t` have close structures $`J_t`, by the uniform closeness of
+the end coefficients at $`d = 0`. -/
 private theorem norm_sub_lt_of_dist_lt (ω : SymplecticForm F)
     {Je : ℝ → F → AlmostComplexStructure F} {He : ℝ → F → ℝ} {x : ℝ → F} {η ε t : ℝ}
     (hclose : ∀ y : F, dist y (x t) < η → ‖(0 : F)‖ < η →
@@ -340,11 +352,12 @@ private theorem norm_sub_lt_of_dist_lt (ω : SymplecticForm F)
     ((Je t y').toLinearMap.toContinuousLinearMap) ((Je t (x t)).toLinearMap.toContinuousLinearMap),
     hfst hy, hfst hy']
 
-/-- **Choosing the cut-off.** Let `u` converge uniformly to loops `x₋` and `x₊` at the ends. For
-every `ε > 0` there is `T ≥ |R|` such that, along the map `u` cut off to `x±` beyond `|s| = T + 1`
-(`TauCeti.cutMap`), the first-order error of `D_u` read in the frames `G (J(z, ·))` along the
-cut-off map is at most `ε` on the strip: for `|s| ≤ T` the two maps agree, and beyond both are
-close to the loops, where `J` is the structure of an end. -/
+/-- *Choosing the cut-off.* Let {lean}`u` converge uniformly to loops $`x_-` and $`x_+` at the ends.
+For every $`\varepsilon > 0` there is $`T \ge |R|` such that, along the map {lean}`u` cut off to
+$`x\pm` beyond $`|s| = T + 1` ({name}`TauCeti.cutMap`), the first-order error of $`D_u` read in the
+frames $`G (J(z, \cdot))` along the cut-off map is at most {lean}`ε` on the strip: for $`|s| \le T`
+the two maps agree, and beyond both are close to the loops, where {lean}`J` is the structure of an
+end. -/
 private theorem exists_forall_norm_frameError_cutMap_le (ω : SymplecticForm F)
     {G : AlmostComplexStructure F → F →L[ℝ] F} {J : ℝ × ℝ → F → AlmostComplexStructure F}
     {Ks Kt : ℝ × ℝ → F → ℝ} {Hm Hp : ℝ → F → ℝ} {Jm Jp : ℝ → F → AlmostComplexStructure F}
@@ -412,8 +425,8 @@ private theorem exists_forall_norm_frameError_cutMap_le (ω : SymplecticForm F)
     _ = C * C / (C * C + 1) * ε := by ring
     _ ≤ ε := mul_le_of_le_one_left hε.le ((div_le_one (by positivity)).2 (by linarith))
 
-/-- The first-order error `frameError` is essentially bounded by `ε` when the operator
-`Φ⁻¹ (J(z, u z) - J(z, v z)) Φ` is bounded by `ε` on the strip. -/
+/-- The first-order error {name}`frameError` is essentially bounded by {lean}`ε` when the operator
+$`\Phi^{-1} (J(z, u z) - J(z, v z)) \Phi` is bounded by {lean}`ε` on the strip. -/
 private theorem memLp_frameError_and_ae_norm_le {J : ℝ × ℝ → F → AlmostComplexStructure F}
     {u v : ℝ × ℝ → F} {Φ : ℝ × ℝ → F →L[ℝ] F}
     (hJ : Continuous fun p : (ℝ × ℝ) × F ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -439,8 +452,9 @@ private theorem memLp_frameError_and_ae_norm_le {J : ℝ × ℝ → F → Almost
   exact (opNorm_comp_le _ _).trans ((mul_le_of_le_one_right (norm_nonneg _)
     norm_snd_comp_snd_le).trans hz)
 
-/-- Read in a frame `Φ` carrying `i` to `J(z, v z)`, the operator `D_u` minus its first-order
-error `frameError` has the principal part `∂s + i ∂t` of every stationary model. -/
+/-- Read in a frame {lean}`Φ` carrying $`i` to $`J(z, v(z))`, the operator $`D_u` minus its
+first-order error {name}`frameError` has the principal part $`\partial s + i \partial t` of every
+stationary model. -/
 private theorem frameCoeff_sub_frameError_apply_zero (ω : SymplecticForm F)
     {J : ℝ × ℝ → F → AlmostComplexStructure F} {Ks Kt : ℝ × ℝ → F → ℝ} {u v : ℝ × ℝ → F}
     {Φ : ℝ × ℝ → F →L[ℝ] F} {z : ℝ × ℝ} (hΦi : (Φ z).IsInvertible)
@@ -456,8 +470,8 @@ private theorem frameCoeff_sub_frameError_apply_zero (ω : SymplecticForm F)
   abel
 
 omit [FiniteDimensional ℂ F] in
-/-- A uniform bound for `s` eventually along `atBot` and `t ∈ [0, 1]` is an almost everywhere
-bound on the strip far out on the negative end. -/
+/-- A uniform bound for $`s` eventually along {name}`atBot` and $`t \in [0, 1]` is an almost
+everywhere bound on the strip far out on the negative end. -/
 private theorem exists_ae_norm_le_of_eventually_atBot {M : ℝ × ℝ → F × F × F →L[ℝ] F} {ε : ℝ}
     (h : ∀ᶠ s in atBot, ∀ t ∈ Icc (0 : ℝ) 1, ‖M (s, t)‖ ≤ ε) :
     ∃ R, ∀ᵐ z ∂stripMeasure, z.1 < -R → ‖M z‖ ≤ ε := by
@@ -467,8 +481,8 @@ private theorem exists_ae_norm_le_of_eventually_atBot {M : ℝ × ℝ → F × F
   exact hS z.1 (by linarith) z.2 hz.2
 
 omit [FiniteDimensional ℂ F] in
-/-- A uniform bound for `s` eventually along `atTop` and `t ∈ [0, 1]` is an almost everywhere
-bound on the strip far out on the positive end. -/
+/-- A uniform bound for $`s` eventually along {name}`atTop` and $`t \in [0, 1]` is an almost
+everywhere bound on the strip far out on the positive end. -/
 private theorem exists_ae_norm_le_of_eventually_atTop {M : ℝ × ℝ → F × F × F →L[ℝ] F} {ε : ℝ}
     (h : ∀ᶠ s in atTop, ∀ t ∈ Icc (0 : ℝ) 1, ‖M (s, t)‖ ≤ ε) :
     ∃ R, ∀ᵐ z ∂stripMeasure, R < z.1 → ‖M z‖ ≤ ε := by
@@ -478,7 +492,7 @@ private theorem exists_ae_norm_le_of_eventually_atTop {M : ℝ × ℝ → F × F
   exact hS z.1 hzS.le z.2 hz.2
 
 /-- Far out on the negative end the data are those of the end, and a map and a frame that are
-stationary beyond `-R₁` agree near each point with their loops. -/
+stationary beyond $`-R_1` agree near each point with their loops. -/
 private theorem eventually_endData_atBot {E : Type*} {J : ℝ × ℝ → F → AlmostComplexStructure F}
     {Ks Kt : ℝ × ℝ → F → ℝ} {Hm Hp : ℝ → F → ℝ} {Jm Jp : ℝ → F → AlmostComplexStructure F}
     {R : ℝ} {u : ℝ × ℝ → F} (hcyl : Floer.IsCylindricalNearEnds J Ks Kt Jm Jp Hm Hp R u)
@@ -494,7 +508,7 @@ private theorem eventually_endData_atBot {E : Type*} {J : ℝ × ℝ → F → A
       eventuallyEq_comp_snd_of_lt hΦm (by simp only; linarith)⟩⟩
 
 /-- Far out on the positive end the data are those of the end, and a map and a frame that are
-stationary beyond `R₁` agree near each point with their loops. -/
+stationary beyond {lean}`R₁` agree near each point with their loops. -/
 private theorem eventually_endData_atTop {E : Type*} {J : ℝ × ℝ → F → AlmostComplexStructure F}
     {Ks Kt : ℝ × ℝ → F → ℝ} {Hm Hp : ℝ → F → ℝ} {Jm Jp : ℝ → F → AlmostComplexStructure F}
     {R : ℝ} {u : ℝ × ℝ → F} (hcyl : Floer.IsCylindricalNearEnds J Ks Kt Jm Jp Hm Hp R u)
@@ -509,14 +523,15 @@ private theorem eventually_endData_atTop {E : Type*} {J : ℝ × ℝ → F → A
       eventuallyEq_comp_snd_of_gt hvp (by simp only; linarith),
       eventuallyEq_comp_snd_of_gt hΦp (by simp only; linarith)⟩⟩
 
-/-- **`D_u` read in the frames along a nearby map.** Let `v` be a `C²` map of period one in `t`,
-equal to the orbit `x₋` for `s ≤ -R₁` and to `x₊` for `s ≥ R₁`, and let `Φ = G (J(z, v z))` be the
-unitary frames along it, which carry `i` to `J(z, v z)`. Read in `Φ`, the linearized operator
-`D_u` is `M + N`: an operator `M` with the principal part `∂s + i ∂t` of the stationary models at
-the ends and asymptotic to them, and the first-order error `N = frameError`. If `‖N‖ ≤ ε` on the
-strip, where `ε` is the bound of
-`TauCeti.CylinderSobolev.exists_pos_forall_isFredholm_jetOperator_comp_subtypeL` for the
-models, then `D_u` is Fredholm on `W^{1,p}`. -/
+/-- *$`D_u` read in the frames along a nearby map.* Let {lean}`v` be a $`C^2` map of period one in
+$`t`, equal to the orbit $`x_-` for $`s \le -R_1` and to $`x_+` for $`s \ge R_1`, and let
+$`\Phi = G (J(z, v z))` be the unitary frames along it, which carry $`i` to $`J(z, v(z))`. Read in
+$`\Phi`, the linearized operator $`D_u` is $`M + N`: an operator $`M` with the principal part
+$`\partial s + i \partial t` of the stationary models at the ends and asymptotic to them, and the
+first-order error $`N` = {name}`frameError`. If $`\|N\| \le \varepsilon` on the strip, where
+{lean}`ε` is the bound of
+{name}`TauCeti.CylinderSobolev.exists_pos_forall_isFredholm_jetOperator_comp_subtypeL` for the
+models, then $`D_u` is Fredholm on $`W^{1,p}`. -/
 private theorem isFredholm_floerSobolevOperator_of_norm_frameError_le (ω : SymplecticForm F)
     {J : ℝ × ℝ → F → AlmostComplexStructure F} {Ks Kt : ℝ × ℝ → F → ℝ} {Hm Hp : ℝ → F → ℝ}
     {Jm Jp : ℝ → F → AlmostComplexStructure F} {R : ℝ} {u : ℝ × ℝ → F}
@@ -625,12 +640,12 @@ section Compatible
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **The model at an end, in unitary frames.** Let the structures `J_t = J(b, t)` of an end be
-slices of a `C²` family of compatible structures of period one in `t`, with unitary frames `G`,
-and let `x` be a one-periodic orbit of the end Hamiltonian `H` with `x(0)` a nondegenerate fixed
-point of the time-one map. Then `S_t = dX_{H_t}(x(t))` read in the loop of frames
-`G (J_t(x(t)))` is a loop `T`, and `∂s + i (∂t - T_t)` is invertible on `W^{1,p}` for
-`2 ≤ p < ∞`. -/
+/-- *The model at an end, in unitary frames.* Let the structures $`J_t = J(b, t)` of an end be
+slices of a $`C^2` family of compatible structures of period one in $`t`, with unitary frames
+{lean}`G`, and let {lean}`x` be a one-periodic orbit of the end Hamiltonian {lean}`H` with $`x(0)` a
+nondegenerate fixed point of the time-one map. Then $`S_t = dX_{H_t}(x(t))` read in the loop of
+frames $`G (J_t(x(t)))` is a loop $`T`, and $`\partial s + i (\partial t - T_t)` is invertible on
+$`W^{1,p}` for $`2 \le p < \infty`. -/
 private theorem exists_loop_isInvertible_of_unitaryFrame (ω : SymplecticForm F)
     {G : AlmostComplexStructure F → F →L[ℝ] F} {J : ℝ × ℝ → F → AlmostComplexStructure F}
     (hG : ContDiff ℝ 2 fun q : (ℝ × ℝ) × F ↦ G (J q.1 q.2))
@@ -670,21 +685,24 @@ private theorem exists_loop_isInvertible_of_unitaryFrame (ω : SymplecticForm F)
       (hH.of_le (by norm_num)) hx hnd _)
   exact ⟨T, hT, hTinv p hp hpt⟩
 
-/-- **The linearized Floer operator on the cylinder is Fredholm on `W^{1,p}` for every compatible
-almost complex structure.** Let `F` be a finite-dimensional complex inner product space whose
-symplectic form `ω` is `Im ⟪·, ·⟫`, and let the Floer data `(J, K_s, K_t)` be `C²`, with `J` of
-period one in `t` and compatible with `ω`, and cylindrical near the ends: equal to
-`(J₋_t, 0, H₋_t)` for `s ≤ -R` and to `(J₊_t, 0, H₊_t)` for `s ≥ R`. Let `H±` be one-periodic,
-jointly `C³` time-dependent Hamiltonians whose suspended vector fields are globally Lipschitz, and
-let `x±` be one-periodic orbits of `H±` with `x±(0)` a nondegenerate fixed point of the time-one
-map. If `u` is a `C²` map of period one in `t` whose loops converge uniformly to `x₋` at `-∞` and
-to `x₊` at `+∞`, with slice defects `∂t u - X_{H±_t}(u)` tending uniformly to zero at the
-corresponding end, then for every `2 ≤ p < ∞` the realization
-`D_u : W^{1,p}(ℝ × S¹, F) → Lᵖ(ℝ × S¹, F)` of the linearized Floer operator is Fredholm.
+/-- *The linearized Floer operator on the cylinder is Fredholm on $`W^{1,p}` for every compatible
+almost complex structure.* Let {lean}`F` be a finite-dimensional complex inner product space whose
+symplectic form {lean}`ω` is $`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let the Floer
+data $`(J, K_s, K_t)` be $`C^2`, with {lean}`J` of period one in $`t` and compatible with {lean}`ω`,
+and cylindrical near the ends: equal to $`({J_-}_t, 0, {H_-}_t)` for $`s \le -R` and to
+$`({J_+}_t, 0, {H_+}_t)` for $`s \ge R`. Let $`H\pm` be one-periodic, jointly $`C^3` time-dependent
+Hamiltonians whose suspended vector fields are globally Lipschitz, and let $`x\pm` be one-periodic
+orbits of $`H\pm` with $`x\pm(0)` a nondegenerate fixed point of the time-one map. If {lean}`u` is a
+$`C^2` map of period one in $`t` whose loops converge uniformly to $`x_-` at $`-\infty` and to
+$`x_+` at $`+\infty`, with slice defects $`\partial t u - X_{H\pm_t}(u)` tending uniformly to zero
+at the corresponding end, then for every $`2 \le p < \infty` the realization
+$`D_u : W^{1,p}(\mathbb{R} \times S^1, F) \to L^p(\mathbb{R} \times S^1, F)` of the linearized Floer
+operator is Fredholm.
 
-For `p = 2` and `C¹` data and maps this is
-`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`; for `p > 2`
-it is the Fredholm property of the derivative of the nonlinear Floer section on `W^{1,p}`. -/
+For $`p = 2` and $`C^1` data and maps this is
+{name}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`; for
+$`p > 2` it is the Fredholm property of the derivative of the nonlinear Floer section on $`W^{1,p}`.
+-/
 theorem isFredholm_floerSobolevOperator_of_cylindrical_of_compatible_of_two_le
     (ω : SymplecticForm F) (hω : ∀ v w, ω v w = (inner ℂ v w).im)
     {J : ℝ × ℝ → F → AlmostComplexStructure F} {Ks Kt : ℝ × ℝ → F → ℝ} {Hm Hp : ℝ → F → ℝ}

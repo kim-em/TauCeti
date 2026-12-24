@@ -12,52 +12,65 @@ public import TauCeti.Topology.Algebra.Group.CommutatorProduct
 public import TauCeti.Topology.Algebra.Matrix.ProjectiveSpecialLinearGroup.SpecialUnitary
 public import TauCeti.Topology.Algebra.ProperAction.Basic
 import TauCeti.Topology.Homeomorph.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The twisted `SU(r)` representation model of surface moduli
+# The twisted $`\operatorname{SU}(r)` representation model of surface moduli
 
-Fix a rank `r : ℕ`, a complex scalar `ζ : ℂ`, and a genus `g : ℕ`. The **twisted relation set**
-`TauCeti.relationSet r ζ g` (defined in `TauCeti.RepresentationTheory.SurfaceGroup.SpecialUnitary`,
-along with the algebraic simultaneous conjugation, projective conjugation, and central-twist
-actions and stabilizer/freeness criteria) consists of the tuples `(A₁, B₁, …, A_g, B_g)` in
-`SU(r)` satisfying the punctured-surface relation
+Fix a rank $`r : \mathbb{N}`, a complex scalar $`\zeta : \mathbb{C}`, and a genus $`g : \mathbb{N}`.
+The *twisted relation set* {forward_lean}`TauCeti.relationSet r ζ g` (defined in
+{module}`TauCeti.RepresentationTheory.SurfaceGroup.SpecialUnitary`, along with the algebraic
+simultaneous conjugation, projective conjugation, and central-twist actions and stabilizer/freeness
+criteria) consists of the tuples $`(A_1, B_1, \ldots, A_g, B_g)` in $`\operatorname{SU}(r)`
+satisfying the punctured-surface relation
 
-`⁅A₁, B₁⁆ ⋯ ⁅A_g, B_g⁆ = ζ • 1`.
+$`[A_1, B_1] \cdots [A_g, B_g] = \zeta \cdot 1`.
 
-For positive rank `r ≥ 1` and a primitive `r`-th root of unity `ζ = exp(2πi d / r)`
-(corresponding to `gcd(r, d) = 1`), the quotient `TauCeti.GaugeModuli.relationModuli r ζ g` of
-`relationSet r ζ g` by simultaneous conjugation is the representation model of the
-fixed-determinant coprime `U(r)` moduli space of central-curvature connections on a closed oriented
-surface of genus `g` (Wehrheim–Woodward, *Floer field theory for coprime rank and degree*, §3).
+For positive rank $`r \ge 1` and a primitive $`r`-th root of unity $`\zeta = \exp(2\pi i d / r)`
+(corresponding to $`\gcd(r, d) = 1`), the quotient
+{forward_lean}`TauCeti.GaugeModuli.relationModuli r ζ g` of
+{forward_lean (ns := TauCeti.GaugeModuli)}`relationSet r ζ g` by simultaneous conjugation is the
+representation model of the fixed-determinant coprime $`U(r)` moduli space of central-curvature
+connections on a closed oriented surface of genus $`g` (Wehrheim–Woodward, _Floer field theory for
+coprime rank and degree_, §3).
 
 ## Main definitions
 
-* `TauCeti.GaugeModuli.relationModuli`: the orbit quotient of `TauCeti.relationSet r ζ g` by
-  simultaneous `SU(r)`-conjugation, with the quotient topology.
-* `TauCeti.GaugeModuli.relationModuliEquivPSUOrbitQuotient`: homeomorphism identifying
-  `relationModuli r ζ g` with the orbit space of the induced action of
-  `PSU(r) = (Matrix.specialUnitaryGroup.toPSL).range`.
+* {forward}`TauCeti.GaugeModuli.relationModuli`: the orbit quotient of
+  {forward_lean}`TauCeti.relationSet r ζ g` by simultaneous $`\operatorname{SU}(r)`-conjugation,
+  with the quotient topology.
+* {forward}`TauCeti.GaugeModuli.relationModuliEquivPSUOrbitQuotient`: homeomorphism identifying
+  {forward_lean (ns := TauCeti.GaugeModuli)}`relationModuli r ζ g` with the orbit space of the
+  induced action of `PSU(r) = (Matrix.specialUnitaryGroup.toPSL).range`.
 
 ## Main results
 
-* `TauCeti.GaugeModuli.relationSet_eq_preimage_commutatorProduct`,
-  `TauCeti.GaugeModuli.isClosed_relationSet`, `TauCeti.GaugeModuli.isCompact_relationSet`,
-  `TauCeti.GaugeModuli.continuous_conjAct_smul_relationSet`, and
-  `T2Space (relationModuli r ζ g)`: `relationSet r ζ g` is the coerced fiber of the continuous map
-  `TauCeti.commutatorProduct` (see `TauCeti.continuous_commutatorProduct`), the relation set is
-  compact, the simultaneous `SU(r)` conjugation map and induced `PSU(r)` action are continuous
-  (with the `PSU(r)` action proper), and the quotient `relationModuli r ζ g` is compact Hausdorff.
-* `TauCeti.GaugeModuli.isEmpty_relationModuli_zero`: the genus-zero moduli is empty for `r ≥ 2`
-  and primitive `ζ`.
-* `TauCeti.GaugeModuli.nonempty_relationModuli_rank_one` and
-  `TauCeti.GaugeModuli.simplyConnectedSpace_relationModuli_rank_one`: for `r = 1` and `ζ = 1`, the
-  moduli is a point (hence simply connected) in every genus.
-* Continuous central-twist action of `(Z(SU(r)) × Z(SU(r)))^g` (representing `H¹(X; μ_r)` for
-  `r ≥ 1`, and trivial at `r = 0`) on both `relationSet r ζ g` and `relationModuli r ζ g`.
+* {forward}`TauCeti.GaugeModuli.relationSet_eq_preimage_commutatorProduct`,
+  {forward}`TauCeti.GaugeModuli.isClosed_relationSet`,
+  {forward}`TauCeti.GaugeModuli.isCompact_relationSet`,
+  {forward}`TauCeti.GaugeModuli.continuous_conjAct_smul_relationSet`, and
+  {forward_lean (ns := TauCeti.GaugeModuli)}`T2Space (relationModuli r ζ g)`:
+  {forward_lean (ns := TauCeti.GaugeModuli)}`relationSet r ζ g` is the coerced fiber of the
+  continuous map {name}`TauCeti.commutatorProduct` (see
+  {name}`TauCeti.continuous_commutatorProduct`), the relation set is compact, the simultaneous
+  $`\operatorname{SU}(r)` conjugation map and induced $`\operatorname{PSU}(r)` action are continuous
+  (with the $`\operatorname{PSU}(r)` action proper), and the quotient
+  {forward_lean (ns := TauCeti.GaugeModuli)}`relationModuli r ζ g` is compact Hausdorff.
+* {forward}`TauCeti.GaugeModuli.isEmpty_relationModuli_zero`: the genus-zero moduli is empty for
+  $`r \ge 2` and primitive $`\zeta`.
+* {forward}`TauCeti.GaugeModuli.nonempty_relationModuli_rank_one` and
+  {forward}`TauCeti.GaugeModuli.simplyConnectedSpace_relationModuli_rank_one`: for $`r = 1` and
+  $`\zeta = 1`, the moduli is a point (hence simply connected) in every genus.
+* Continuous central-twist action of $`(Z(\operatorname{SU}(r)) \times Z(\operatorname{SU}(r)))^g`
+  (representing $`H^1(X; \mu_r)` for $`r \ge 1`, and trivial at $`r = 0`) on both
+  {forward_lean (ns := TauCeti.GaugeModuli)}`relationSet r ζ g` and
+  {forward_lean (ns := TauCeti.GaugeModuli)}`relationModuli r ζ g`.
 
 ## References
 
-* Katrin Wehrheim and Chris T. Woodward, *Floer field theory for coprime rank and degree*,
+* Katrin Wehrheim and Chris T. Woodward, _Floer field theory for coprime rank and degree_,
   arXiv:1601.04924, §3 (Theorem 3.3.3 and Remark 3.3.7).
 * Aliakbar Daemi, Kenji Fukaya, and Maksim Lipyanskiy, *Lagrangians, SO(3)-instantons and the
   Atiyah–Floer conjecture*, arXiv:2109.07032, Remark 2.2 and Lemma 2.43.
@@ -73,11 +86,12 @@ namespace GaugeModuli
 
 section Definitions
 
-/-- For arbitrary rank `r : ℕ`, scalar `ζ : ℂ`, and genus `g : ℕ`, the orbit quotient of
-`relationSet r ζ g` by simultaneous `SU(r)`-conjugation, equipped with the quotient topology.
-For positive rank `r ≥ 1` and a primitive `r`-th root of unity `ζ = exp(2πi d / r)` (coprime
-degree `d`), this is the representation model `R_g / SU(r)` of the fixed-determinant coprime `U(r)`
-moduli space of central-curvature connections on a closed oriented surface of genus `g`. -/
+/-- For arbitrary rank $`r : \mathbb{N}`, scalar $`\zeta : \mathbb{C}`, and genus $`g : \mathbb{N}`,
+the orbit quotient of {lean}`relationSet r ζ g` by simultaneous $`\operatorname{SU}(r)`-conjugation,
+equipped with the quotient topology. For positive rank $`r \ge 1` and a primitive {lean}`r`-th root
+of unity $`\zeta = \exp(2\pi i d / r)` (coprime degree $`d`), this is the representation model
+$`R_g / \operatorname{SU}(r)` of the fixed-determinant coprime $`U(r)` moduli space of
+central-curvature connections on a closed oriented surface of genus {lean}`g`. -/
 abbrev relationModuli (r : ℕ) (ζ : ℂ) (g : ℕ) : Type :=
   MulAction.orbitRel.Quotient (ConjAct (Matrix.specialUnitaryGroup (Fin r) ℂ)) (relationSet r ζ g)
 
@@ -91,8 +105,8 @@ instance instContinuousConstSMulConjActRelationSet (r : ℕ) (ζ : ℂ) (g : ℕ
     continuous_induced_rng.mpr <|
       (continuous_const_smul u).comp continuous_subtypeVal
 
-/-- Two elements of `relationSet r ζ g` have the same class in `relationModuli r ζ g` if and only
-if they are simultaneously conjugate by some `u ∈ SU(r)`. -/
+/-- Two elements of {lean}`relationSet r ζ g` have the same class in {lean}`relationModuli r ζ g` if
+and only if they are simultaneously conjugate by some $`u \in \operatorname{SU}(r)`. -/
 theorem quotient_mk_relationModuli_eq_iff {r : ℕ} {ζ : ℂ} {g : ℕ} (x y : relationSet r ζ g) :
     (Quotient.mk _ x : relationModuli r ζ g) = Quotient.mk _ y ↔
       ∃ u : Matrix.specialUnitaryGroup (Fin r) ℂ, ConjAct.toConjAct u • x.val = y.val := by
@@ -100,8 +114,8 @@ theorem quotient_mk_relationModuli_eq_iff {r : ℕ} {ζ : ℂ} {g : ℕ} (x y : 
   exact ⟨fun ⟨u, hu⟩ => ⟨ConjAct.ofConjAct u, congrArg Subtype.val hu⟩,
     fun ⟨u, hu⟩ => ⟨ConjAct.toConjAct u, Subtype.ext hu⟩⟩
 
-/-- Characterization of `relationSet r ζ g` as the coerced fiber of `commutatorProduct g` over
-`ζ • 1`. -/
+/-- Characterization of {lean}`relationSet r ζ g` as the coerced fiber of
+$`\operatorname{commutatorProduct}(g)` over $`\zeta \cdot 1`. -/
 theorem relationSet_eq_preimage_commutatorProduct (r : ℕ) (ζ : ℂ) (g : ℕ) :
     relationSet r ζ g =
       (fun x => (commutatorProduct (G := Matrix.specialUnitaryGroup (Fin r) ℂ) g x :
@@ -109,7 +123,8 @@ theorem relationSet_eq_preimage_commutatorProduct (r : ℕ) (ζ : ℂ) (g : ℕ)
   ext x
   simp
 
-/-- The twisted relation set is closed in `(SU(r) × SU(r))^g`. -/
+/-- The twisted relation set is closed in $`(\operatorname{SU}(r) \times \operatorname{SU}(r))^g`.
+-/
 theorem isClosed_relationSet (r : ℕ) (ζ : ℂ) (g : ℕ) : IsClosed (relationSet r ζ g) := by
   rw [relationSet_eq_preimage_commutatorProduct]
   exact isClosed_singleton.preimage (continuous_subtypeVal.comp (continuous_commutatorProduct g))
@@ -130,8 +145,9 @@ instance instContinuousSMulPSURelationSet (r : ℕ) (ζ : ℂ) (g : ℕ) :
       (continuous_fst.smul (continuous_subtypeVal.comp continuous_snd)).congr fun ⟨p, x⟩ =>
         (coe_psu_smul_relationSet p x).symm
 
-/-- The simultaneous conjugation map `SU(r) × relationSet r ζ g → relationSet r ζ g` is
-continuous. -/
+/-- The simultaneous conjugation map
+$`\operatorname{SU}(r) \times \operatorname{relationSet}(r, \zeta, g) \to \operatorname{relationSet}(r, \zeta, g)`
+is continuous. -/
 theorem continuous_conjAct_smul_relationSet (r : ℕ) (ζ : ℂ) (g : ℕ) :
     Continuous fun p : Matrix.specialUnitaryGroup (Fin r) ℂ × relationSet r ζ g =>
       ConjAct.toConjAct p.1 • p.2 :=
@@ -139,15 +155,15 @@ theorem continuous_conjAct_smul_relationSet (r : ℕ) (ζ : ℂ) (g : ℕ) :
     (isOpenQuotientMap_toPSL_rangeRestrict.continuous.prodMap continuous_id)).congr
       fun ⟨u, x⟩ => toPSL_rangeRestrict_smul_relationSet u x
 
-/-- The induced `PSU(r)` action on `relationSet r ζ g` is proper, since `PSU(r)` is compact
-and `relationSet r ζ g` is Hausdorff. -/
+/-- The induced $`\operatorname{PSU}(r)` action on {lean}`relationSet r ζ g` is proper, since
+$`\operatorname{PSU}(r)` is compact and {lean}`relationSet r ζ g` is Hausdorff. -/
 instance instProperSMulPSURelationSet (r : ℕ) (ζ : ℂ) (g : ℕ) :
     ProperSMul (toPSL : Matrix.specialUnitaryGroup (Fin r) ℂ →*
       ProjectiveSpecialLinearGroup (Fin r) ℂ).range (relationSet r ζ g) :=
   TauCeti.properSMul_of_compactSpace _ _
 
-/-- The moduli space `relationModuli r ζ g` is homeomorphic to the orbit space of the induced
-`PSU(r)` action on `relationSet r ζ g`. -/
+/-- The moduli space {lean}`relationModuli r ζ g` is homeomorphic to the orbit space of the induced
+$`\operatorname{PSU}(r)` action on {lean}`relationSet r ζ g`. -/
 noncomputable def relationModuliEquivPSUOrbitQuotient (r : ℕ) (ζ : ℂ) (g : ℕ) :
     relationModuli r ζ g ≃ₜ
       MulAction.orbitRel.Quotient (toPSL : Matrix.specialUnitaryGroup (Fin r) ℂ →*
@@ -175,8 +191,8 @@ theorem relationModuliEquivPSUOrbitQuotient_symm_mk {r : ℕ} {ζ : ℂ} {g : �
     (relationModuliEquivPSUOrbitQuotient r ζ g).symm (Quotient.mk'' x) = Quotient.mk _ x := by
   rw [← relationModuliEquivPSUOrbitQuotient_mk x, Homeomorph.symm_apply_apply]
 
-/-- The representation model `relationModuli r ζ g` is Hausdorff, as the orbit space of the proper
-`PSU(r)` action on `relationSet r ζ g`. -/
+/-- The representation model {lean}`relationModuli r ζ g` is Hausdorff, as the orbit space of the
+proper $`\operatorname{PSU}(r)` action on {lean}`relationSet r ζ g`. -/
 instance instT2SpaceRelationModuli (r : ℕ) (ζ : ℂ) (g : ℕ) : T2Space (relationModuli r ζ g) :=
   (relationModuliEquivPSUOrbitQuotient r ζ g).isEmbedding.t2Space
 
@@ -184,21 +200,21 @@ end ActionsAndTopology
 
 section BoundaryCases
 
-/-- For `r ≥ 2` and a primitive `r`-th root of unity `ζ`, the genus-zero (sphere) moduli is
-empty. -/
+/-- For $`r \ge 2` and a primitive {lean}`r`-th root of unity {lean}`ζ`, the genus-zero (sphere)
+moduli is empty. -/
 theorem isEmpty_relationModuli_zero {r : ℕ} (hr : 2 ≤ r) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ r) :
     IsEmpty (relationModuli r ζ 0) := by
   have : IsEmpty (relationSet r ζ 0) := isEmpty_relationSet_zero hr hζ
   infer_instance
 
-/-- At rank one with a primitive `1`-st root of unity (`ζ = 1`), the moduli space is nonempty in
-every genus (and a subsingleton by `TauCeti.instSubsingletonRelationSet`). -/
+/-- At rank one with a primitive $`1`-st root of unity ($`\zeta = 1`), the moduli space is nonempty
+in every genus (and a subsingleton by {name}`TauCeti.instSubsingletonRelationSet`). -/
 theorem nonempty_relationModuli_rank_one {ζ : ℂ} (hζ : IsPrimitiveRoot ζ 1) (g : ℕ) :
     Nonempty (relationModuli 1 ζ g) := by
   obtain ⟨x⟩ := nonempty_relationSet_rank_one hζ g
   exact ⟨Quotient.mk _ x⟩
 
-/-- At rank one with `ζ = 1`, the moduli space is simply connected in every genus. -/
+/-- At rank one with $`\zeta = 1`, the moduli space is simply connected in every genus. -/
 theorem simplyConnectedSpace_relationModuli_rank_one {ζ : ℂ} (hζ : IsPrimitiveRoot ζ 1) (g : ℕ) :
     SimplyConnectedSpace (relationModuli 1 ζ g) := by
   -- `Subsingleton` is inferred via `Quotient.instSubsingletonQuotient`; only `Nonempty` is needed.
@@ -234,8 +250,8 @@ instance instContinuousSMulCenterTwistRelationSet (r : ℕ) (ζ : ℂ) (g : ℕ)
     rintro ⟨ε, x⟩
     exact funext fun j => (coe_centerTwist_smul_relationSet ε x j).symm
 
-/-- The homeomorphism between `relationModuli r ζ g` and the `PSU(r)` orbit quotient is
-equivariant with respect to the central-twist action. -/
+/-- The homeomorphism between {lean}`relationModuli r ζ g` and the $`\operatorname{PSU}(r)` orbit
+quotient is equivariant with respect to the central-twist action. -/
 @[simp]
 theorem relationModuliEquivPSUOrbitQuotient_smul {r : ℕ} {ζ : ℂ} {g : ℕ}
     (ε : Fin g → Subgroup.center (Matrix.specialUnitaryGroup (Fin r) ℂ) ×
@@ -246,8 +262,8 @@ theorem relationModuliEquivPSUOrbitQuotient_smul {r : ℕ} {ζ : ℂ} {g : ℕ}
   Quotient.inductionOn q fun _ => by
     simp only [MulAction.orbitRel.Quotient.smul_mk, relationModuliEquivPSUOrbitQuotient_mk]
 
-/-- The inverse homeomorphism between `relationModuli r ζ g` and the `PSU(r)` orbit quotient
-is equivariant with respect to the central-twist action. -/
+/-- The inverse homeomorphism between {lean}`relationModuli r ζ g` and the $`\operatorname{PSU}(r)`
+orbit quotient is equivariant with respect to the central-twist action. -/
 @[simp]
 theorem relationModuliEquivPSUOrbitQuotient_symm_smul {r : ℕ} {ζ : ℂ} {g : ℕ}
     (ε : Fin g → Subgroup.center (Matrix.specialUnitaryGroup (Fin r) ℂ) ×
@@ -259,7 +275,7 @@ theorem relationModuliEquivPSUOrbitQuotient_symm_smul {r : ℕ} {ζ : ℂ} {g : 
   Quotient.inductionOn q fun _ => by
     simp only [MulAction.orbitRel.Quotient.smul_mk, relationModuliEquivPSUOrbitQuotient_symm_mk]
 
-/-- The central-twist action on `relationModuli r ζ g` is continuous. -/
+/-- The central-twist action on {lean}`relationModuli r ζ g` is continuous. -/
 instance instContinuousSMulCenterTwistRelationModuli (r : ℕ) (ζ : ℂ) (g : ℕ) :
     ContinuousSMul
       (Fin g → Subgroup.center (Matrix.specialUnitaryGroup (Fin r) ℂ) ×

@@ -9,62 +9,73 @@ public import TauCeti.Analysis.SpecialFunctions.Integrals.Sqrt.Quadratic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Basic.Sign.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial actions of the Kepler problem and the isotropic oscillator
 
-A particle of mass `m > 0` in a central potential `U` with angular momentum `ℓ` moves radially in
-the effective potential `U_ℓ(r) = ℓ² / (2 m r²) + U(r)`. At energy `E` its radial momentum is
-`p_r = ±√(2 m (E - U_ℓ(r)))`, and the radial motion oscillates between two **turning points**
-`0 < r₁ < r₂`, the zeros of `2 m (E - U_ℓ)`. Between them one has the classical quadratures:
+A particle of mass $`m > 0` in a central potential $`U` with angular momentum $`\mathcal{l}` moves
+radially in the effective potential $`U_{\mathcal{l}}(r) = \mathcal{l}^2 / (2 m r^2) + U(r)`. At
+energy $`E` its radial momentum is $`p_r = \pm\sqrt{2 m (E - U_{\ell}(r))}`, and the radial motion
+oscillates between two *turning points* $`0 < r_1 < r_2`, the zeros of $`2 m (E - U_{\mathcal{l}})`.
+Between them one has the classical quadratures:
 
-* the **radial action** `I_r = (1 / π) ∫_{r₁}^{r₂} √(2 m (E - U_ℓ(r))) dr`, the area enclosed by
-  the radial phase curve divided by `2π` (`TauCeti.radialAction`);
-* the **radial period** `T_r = 2 ∫_{r₁}^{r₂} m dr / √(2 m (E - U_ℓ(r)))`, twice the time from
-  pericentre to apocentre, since `dr/dt = p_r / m` (`TauCeti.radialPeriod`);
-* the **apsidal angle** `Δθ = ∫_{r₁}^{r₂} ℓ dr / (r² √(2 m (E - U_ℓ(r))))`, the polar angle swept
-  from pericentre to apocentre (`TauCeti.apsidalAngle`).
+* the *radial action* $`I_r = \frac{1}{\pi} \int_{r_1}^{r_2} \sqrt{2 m (E - U_{\ell}(r))} \, dr`,
+  the area enclosed by the radial phase curve divided by $`2\pi` ({forward}`TauCeti.radialAction`);
+* the *radial period* $`T_r = 2 \int_{r_1}^{r_2} \frac{m \, dr}{\sqrt{2 m (E - U_{\ell}(r))}}`,
+  twice the time from pericentre to apocentre, since $`dr/dt = p_r / m`
+  ({forward}`TauCeti.radialPeriod`);
+* the *apsidal angle*
+  $`\Delta\theta = \int_{r_1}^{r_2} \frac{\ell \, dr}{r^2 \sqrt{2 m (E - U_{\ell}(r))}}`, the polar
+  angle swept from pericentre to apocentre ({forward}`TauCeti.apsidalAngle`).
 
-All three are integrals of `TauCeti.absRadialMomentum`, the function
-`r ↦ √(2 m (E - U(r)) - ℓ² / r²) = √(2 m (E - U_ℓ(r)))`.
+All three are integrals of {forward}`TauCeti.absRadialMomentum`, the function
+$`r \mapsto \sqrt{2 m (E - U(r)) - \ell^2 / r^2} = \sqrt{2 m (E - U_{\ell}(r))}`.
 
 This file evaluates them in closed form for the two potentials singled out by Bertrand's theorem,
 whose bounded orbits are all closed. Each turning-point hypothesis is the equation
-`2 m (E - U(rᵢ)) = ℓ² / rᵢ²`.
+$`2 m (E - U(r_i)) = \mathcal{l}^2 / r_i^2`.
 
-* **Kepler**, `U(r) = -κ / r`: `I_r = κ √(m / (-2 E)) - |ℓ|`, hence
-  `E = -m κ² / (2 (I_r + |ℓ|)²)`; Kepler's third law `T_r = 2π √(m / κ) a^(3/2)` for the semi-major
-  axis `a = (r₁ + r₂) / 2`; and `Δθ = π sign ℓ`, so the radial and angular frequencies agree up to
-  the sign of `ℓ`.
-* **Isotropic oscillator**, `U(r) = m ν² r² / 2`: `I_r = (E / ν - |ℓ|) / 2`, `T_r = π / ν` and
-  `Δθ = (π / 2) sign ℓ`, so the radial frequency is twice the magnitude
-  of the angular one.
+* *Kepler*, $`U(r) = -\kappa / r`: $`I_r = \kappa \sqrt{m / (-2 E)} - |\ell|`, hence
+  $`E = -m \kappa^2 / (2 (I_r + |\mathcal{l}|)^2)`; Kepler's third law
+  $`T_r = 2\pi \sqrt{m / \kappa} a^{3/2}` for the semi-major axis $`a = (r_1 + r_2) / 2`; and
+  $`\Delta\theta = \pi \operatorname{sign}(\ell)`, so the radial and angular frequencies agree up to
+  the sign of $`\mathcal{l}`.
+* *Isotropic oscillator*, $`U(r) = m \nu^2 r^2 / 2`: $`I_r = (E / \nu - |\mathcal{l}|) / 2`,
+  $`T_r = \pi / \nu` and $`\Delta\theta = (\pi / 2) \operatorname{sign}(\ell)`, so the radial
+  frequency is twice the magnitude of the angular one.
 
-In both cases the turning-point equations force `2 m (E - U_ℓ(r)) = c (r - r₁) (r₂ - r) / r²`
-(in the variable `r²` for the oscillator), so every quadrature is one of the integrals of
-`TauCeti.Analysis.SpecialFunctions.Integrals.Sqrt.Quadratic`.
+In both cases the turning-point equations force
+$`2 m (E - U_{\mathcal{l}}(r)) = c (r - r_1) (r_2 - r) / r^2` (in the variable $`r^2` for the
+oscillator), so every quadrature is one of the integrals of
+{module}`TauCeti.Analysis.SpecialFunctions.Integrals.Sqrt.Quadratic`.
 
 ## Main declarations
 
-* `TauCeti.absRadialMomentum`, `TauCeti.radialAction`, `TauCeti.radialPeriod`,
-  `TauCeti.apsidalAngle`, with `TauCeti.absRadialMomentum_nonneg` and
-  `TauCeti.absRadialMomentum_eq_zero_iff` (vanishing at the turning points).
-* `TauCeti.kepler_kappa_eq`, `TauCeti.kepler_sq_eq_neg_two_mul_mul_mul` (Vieta's formulas for the
-  Kepler turning points), `TauCeti.kepler_energy_neg`, `TauCeti.kepler_kappa_pos` and
-  `TauCeti.kepler_sqrt_mul_sqrt_eq_abs`.
-* `TauCeti.kepler_radialAction`, `TauCeti.kepler_energy_eq_neg_div_sq_radialAction_add_abs`,
-  `TauCeti.kepler_radialPeriod`, `TauCeti.kepler_apsidalAngle`.
-* `TauCeti.isotropicOscillator_energy_eq`, `TauCeti.isotropicOscillator_sq_eq_sq_mul`
-  (Vieta's formulas for the oscillator turning points) and
-  `TauCeti.isotropicOscillator_abs_eq_mul`.
-* `TauCeti.isotropicOscillator_radialAction`, `TauCeti.isotropicOscillator_radialPeriod`,
-  `TauCeti.isotropicOscillator_apsidalAngle`.
+* {forward}`TauCeti.absRadialMomentum`, {forward}`TauCeti.radialAction`,
+  {forward}`TauCeti.radialPeriod`, {forward}`TauCeti.apsidalAngle`, with
+  {forward}`TauCeti.absRadialMomentum_nonneg` and {forward}`TauCeti.absRadialMomentum_eq_zero_iff`
+  (vanishing at the turning points).
+* {forward}`TauCeti.kepler_kappa_eq`, {forward}`TauCeti.kepler_sq_eq_neg_two_mul_mul_mul` (Vieta's
+  formulas for the Kepler turning points), {forward}`TauCeti.kepler_energy_neg`,
+  {forward}`TauCeti.kepler_kappa_pos` and {forward}`TauCeti.kepler_sqrt_mul_sqrt_eq_abs`.
+* {forward}`TauCeti.kepler_radialAction`,
+  {forward}`TauCeti.kepler_energy_eq_neg_div_sq_radialAction_add_abs`,
+  {forward}`TauCeti.kepler_radialPeriod`, {forward}`TauCeti.kepler_apsidalAngle`.
+* {forward}`TauCeti.isotropicOscillator_energy_eq`,
+  {forward}`TauCeti.isotropicOscillator_sq_eq_sq_mul` (Vieta's formulas for the oscillator turning
+  points) and {forward}`TauCeti.isotropicOscillator_abs_eq_mul`.
+* {forward}`TauCeti.isotropicOscillator_radialAction`,
+  {forward}`TauCeti.isotropicOscillator_radialPeriod`,
+  {forward}`TauCeti.isotropicOscillator_apsidalAngle`.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Sections 8 and 50.
-* H. Goldstein, C. Poole, J. Safko, *Classical Mechanics*, 3rd ed., Addison-Wesley, 2002,
+* H. Goldstein, C. Poole, J. Safko, _Classical Mechanics_, 3rd ed., Addison-Wesley, 2002,
   Chapter 3 and Section 10.8.
 -/
 
@@ -74,41 +85,43 @@ open Real Set intervalIntegral
 
 namespace TauCeti
 
-/-- The **absolute radial momentum** `√(2 m (E - U(r)) - ℓ² / r²)` at radius `r` of a particle of
-mass `m` with angular momentum `ℓ` and energy `E` in the central potential `U`. Where the radicand
-is nonnegative this is `|p_r|`, written as a function of `r` at fixed `ℓ` and `E` rather than as a
-phase-space coordinate; it vanishes at the turning points. -/
+/-- The *absolute radial momentum* $`\sqrt{2 m (E - U(r)) - \ell^2 / r^2}` at radius {lean}`r` of a
+particle of mass {lean}`m` with angular momentum {lean}`ℓ` and energy {lean}`E` in the central
+potential {lean}`U`. Where the radicand is nonnegative this is $`|p_r|`, written as a function of
+{lean}`r` at fixed {lean}`ℓ` and {lean}`E` rather than as a phase-space coordinate; it vanishes at
+the turning points. -/
 noncomputable def absRadialMomentum (m : ℝ) (U : ℝ → ℝ) (ℓ E r : ℝ) : ℝ :=
   √(2 * m * (E - U r) - ℓ ^ 2 / r ^ 2)
 
-/-- The **radial action** `(1 / π) ∫_{r₁}^{r₂} |p_r| dr` between the turning points `r₁` and `r₂`,
-the area enclosed by the radial phase curve divided by `2π`. -/
+/-- The *radial action* $`(1 / \pi) \int_{r_1}^{r_2} |p_r| dr` between the turning points {lean}`r₁`
+and {lean}`r₂`, the area enclosed by the radial phase curve divided by $`2\pi`. -/
 noncomputable def radialAction (m : ℝ) (U : ℝ → ℝ) (ℓ E r₁ r₂ : ℝ) : ℝ :=
   π⁻¹ * ∫ r in r₁..r₂, absRadialMomentum m U ℓ E r
 
-/-- The **radial period** `2 ∫_{r₁}^{r₂} m dr / |p_r|`: the radial velocity is `p_r / m`, so this is
-the time to travel from `r₁` to `r₂` and back. -/
+/-- The *radial period* $`2 \int_{r_1}^{r_2} m dr / |p_r|`: the radial velocity is $`p_r / m`, so
+this is the time to travel from {lean}`r₁` to {lean}`r₂` and back. -/
 noncomputable def radialPeriod (m : ℝ) (U : ℝ → ℝ) (ℓ E r₁ r₂ : ℝ) : ℝ :=
   2 * ∫ r in r₁..r₂, m / absRadialMomentum m U ℓ E r
 
-/-- The **apsidal angle** `∫_{r₁}^{r₂} ℓ dr / (r² |p_r|)`, the polar angle swept while the radius
-moves from `r₁` to `r₂`: along the orbit `dθ / dr = ℓ / (r² p_r)`. -/
+/-- The *apsidal angle* $`\int_{r_1}^{r_2} \mathcal{l} dr / (r^2 |p_r|)`, the polar angle swept
+while the radius moves from {lean}`r₁` to {lean}`r₂`: along the orbit
+$`d\theta / dr = \ell / (r^2 p_r)`. -/
 noncomputable def apsidalAngle (m : ℝ) (U : ℝ → ℝ) (ℓ E r₁ r₂ : ℝ) : ℝ :=
   ∫ r in r₁..r₂, ℓ / (r ^ 2 * absRadialMomentum m U ℓ E r)
 
-/-- Unfolds `TauCeti.absRadialMomentum`. -/
+/-- Unfolds {name}`TauCeti.absRadialMomentum`. -/
 theorem absRadialMomentum_def (m : ℝ) (U : ℝ → ℝ) (ℓ E r : ℝ) :
     absRadialMomentum m U ℓ E r = √(2 * m * (E - U r) - ℓ ^ 2 / r ^ 2) := (rfl)
 
-/-- Unfolds `TauCeti.radialAction`. -/
+/-- Unfolds {name}`TauCeti.radialAction`. -/
 theorem radialAction_def (m : ℝ) (U : ℝ → ℝ) (ℓ E r₁ r₂ : ℝ) :
     radialAction m U ℓ E r₁ r₂ = π⁻¹ * ∫ r in r₁..r₂, absRadialMomentum m U ℓ E r := (rfl)
 
-/-- Unfolds `TauCeti.radialPeriod`. -/
+/-- Unfolds {name}`TauCeti.radialPeriod`. -/
 theorem radialPeriod_def (m : ℝ) (U : ℝ → ℝ) (ℓ E r₁ r₂ : ℝ) :
     radialPeriod m U ℓ E r₁ r₂ = 2 * ∫ r in r₁..r₂, m / absRadialMomentum m U ℓ E r := (rfl)
 
-/-- Unfolds `TauCeti.apsidalAngle`. -/
+/-- Unfolds {name}`TauCeti.apsidalAngle`. -/
 theorem apsidalAngle_def (m : ℝ) (U : ℝ → ℝ) (ℓ E r₁ r₂ : ℝ) :
     apsidalAngle m U ℓ E r₁ r₂ = ∫ r in r₁..r₂, ℓ / (r ^ 2 * absRadialMomentum m U ℓ E r) := (rfl)
 
@@ -117,13 +130,14 @@ theorem absRadialMomentum_nonneg (m : ℝ) (U : ℝ → ℝ) (ℓ E r : ℝ) :
     0 ≤ absRadialMomentum m U ℓ E r :=
   sqrt_nonneg _
 
-/-- The absolute radial momentum vanishes exactly where `2 m (E - U(r)) ≤ ℓ² / r²`; in particular it
-vanishes at a turning point, where `2 m (E - U(r)) = ℓ² / r²`. -/
+/-- The absolute radial momentum vanishes exactly where $`2 m (E - U(r)) \le \mathcal{l}^2 / r^2`;
+in particular it vanishes at a turning point, where $`2 m (E - U(r)) = \mathcal{l}^2 / r^2`. -/
 theorem absRadialMomentum_eq_zero_iff {m : ℝ} {U : ℝ → ℝ} {ℓ E r : ℝ} :
     absRadialMomentum m U ℓ E r = 0 ↔ 2 * m * (E - U r) ≤ ℓ ^ 2 / r ^ 2 := by
   rw [absRadialMomentum_def, sqrt_eq_zero', sub_nonpos]
 
-/-- The absolute radial momentum is positive exactly where `ℓ² / r² < 2 m (E - U(r))`. -/
+/-- The absolute radial momentum is positive exactly where $`\mathcal{l}^2 / r^2 < 2 m (E - U(r))`.
+-/
 theorem absRadialMomentum_pos_iff {m : ℝ} {U : ℝ → ℝ} {ℓ E r : ℝ} :
     0 < absRadialMomentum m U ℓ E r ↔ ℓ ^ 2 / r ^ 2 < 2 * m * (E - U r) := by
   rw [absRadialMomentum_def, sqrt_pos, sub_pos]
@@ -132,16 +146,16 @@ variable {m κ ν ℓ E r₁ r₂ : ℝ}
 
 /-! ### The Kepler problem -/
 
-/-- A Kepler turning-point equation `2 m (E + κ / r) = ℓ² / r²` with `r ≠ 0`, with the
-denominators cleared. -/
+/-- A Kepler turning-point equation $`2 m (E + \kappa / r) = \mathcal{l}^2 / r^2` with $`r \ne 0`,
+with the denominators cleared. -/
 private theorem kepler_turningPoint_eq {r : ℝ} (hr : r ≠ 0)
     (h : 2 * m * (E + κ / r) = ℓ ^ 2 / r ^ 2) : 2 * m * E * r ^ 2 + 2 * m * κ * r = ℓ ^ 2 := by
   rw [eq_div_iff (pow_ne_zero 2 hr)] at h
   rw [← h]; field_simp
 
-/-- **Vieta's formula for the Kepler sum of turning points.** If `r₁ ≠ r₂` are nonzero turning
-points of a Kepler orbit with `m ≠ 0`, then `κ = -E (r₁ + r₂)`; equivalently, for `E ≠ 0` the
-semi-major axis `(r₁ + r₂) / 2` is `κ / (-2 E)`. -/
+/-- *Vieta's formula for the Kepler sum of turning points.* If $`r_1 \ne r_2` are nonzero turning
+points of a Kepler orbit with $`m \ne 0`, then $`\kappa = -E (r_1 + r_2)`; equivalently, for
+$`E \ne 0` the semi-major axis $`(r_1 + r_2) / 2` is $`\kappa / (-2 E)`. -/
 theorem kepler_kappa_eq (hm : m ≠ 0) (h₁ : r₁ ≠ 0) (h₂ : r₂ ≠ 0) (hne : r₁ ≠ r₂)
     (hr₁ : 2 * m * (E + κ / r₁) = ℓ ^ 2 / r₁ ^ 2)
     (hr₂ : 2 * m * (E + κ / r₂) = ℓ ^ 2 / r₂ ^ 2) :
@@ -152,8 +166,8 @@ theorem kepler_kappa_eq (hm : m ≠ 0) (h₁ : r₁ ≠ 0) (h₂ : r₂ ≠ 0) (
   · exact absurd h (mul_ne_zero (mul_ne_zero two_ne_zero hm) (sub_ne_zero.2 hne.symm))
   · linarith
 
-/-- **Vieta's formula for the Kepler product of turning points.** If `r₁ ≠ r₂` are nonzero
-turning points of a Kepler orbit, then `ℓ² = -2 m E r₁ r₂`. -/
+/-- *Vieta's formula for the Kepler product of turning points.* If $`r_1 \ne r_2` are nonzero
+turning points of a Kepler orbit, then $`\mathcal{l}^2 = -2 m E r_1 r_2`. -/
 theorem kepler_sq_eq_neg_two_mul_mul_mul (h₁ : r₁ ≠ 0) (h₂ : r₂ ≠ 0) (hne : r₁ ≠ r₂)
     (hr₁ : 2 * m * (E + κ / r₁) = ℓ ^ 2 / r₁ ^ 2)
     (hr₂ : 2 * m * (E + κ / r₂) = ℓ ^ 2 / r₂ ^ 2) :
@@ -163,8 +177,8 @@ theorem kepler_sq_eq_neg_two_mul_mul_mul (h₁ : r₁ ≠ 0) (h₂ : r₂ ≠ 0)
   · linear_combination -kepler_turningPoint_eq h₁ hr₁ +
       2 * m * r₁ * kepler_kappa_eq hm h₁ h₂ hne hr₁ hr₂
 
-/-- Two distinct positive turning points of a Kepler orbit with `m > 0` and `ℓ ≠ 0` force
-negative energy. -/
+/-- Two distinct positive turning points of a Kepler orbit with $`m > 0` and $`\mathcal{l} \ne 0`
+force negative energy. -/
 theorem kepler_energy_neg (hm : 0 < m) (hℓ : ℓ ≠ 0) (h₁ : 0 < r₁) (hlt : r₁ < r₂)
     (hr₁ : 2 * m * (E + κ / r₁) = ℓ ^ 2 / r₁ ^ 2)
     (hr₂ : 2 * m * (E + κ / r₂) = ℓ ^ 2 / r₂ ^ 2) :
@@ -175,8 +189,8 @@ theorem kepler_energy_neg (hm : 0 < m) (hℓ : ℓ ≠ 0) (h₁ : 0 < r₁) (hlt
   have : 0 < ℓ ^ 2 := by positivity
   nlinarith [mul_nonneg (not_lt.1 hE) (mul_pos hm (mul_pos h₁ h₂)).le]
 
-/-- Two distinct positive turning points of a Kepler orbit with `m > 0` and `ℓ ≠ 0` force an
-attractive potential: `κ > 0`. -/
+/-- Two distinct positive turning points of a Kepler orbit with $`m > 0` and $`\mathcal{l} \ne 0`
+force an attractive potential: $`\kappa > 0`. -/
 theorem kepler_kappa_pos (hm : 0 < m) (hℓ : ℓ ≠ 0) (h₁ : 0 < r₁) (hlt : r₁ < r₂)
     (hr₁ : 2 * m * (E + κ / r₁) = ℓ ^ 2 / r₁ ^ 2)
     (hr₂ : 2 * m * (E + κ / r₂) = ℓ ^ 2 / r₂ ^ 2) :
@@ -185,8 +199,8 @@ theorem kepler_kappa_pos (hm : 0 < m) (hℓ : ℓ ≠ 0) (h₁ : 0 < r₁) (hlt 
   rw [kepler_kappa_eq hm.ne' h₁.ne' (h₁.trans hlt).ne' hlt.ne hr₁ hr₂]
   nlinarith
 
-/-- If `0 < r₁ < r₂` are turning points of a Kepler orbit, then
-`√(-2 m E) √(r₁ r₂) = |ℓ|`. -/
+/-- If $`0 < r_1 < r_2` are turning points of a Kepler orbit, then
+$`\sqrt{-2 m E} \sqrt{r_1 r_2} = |\mathcal{l}|`. -/
 theorem kepler_sqrt_mul_sqrt_eq_abs (h₁ : 0 < r₁) (hlt : r₁ < r₂)
     (hr₁ : 2 * m * (E + κ / r₁) = ℓ ^ 2 / r₁ ^ 2)
     (hr₂ : 2 * m * (E + κ / r₂) = ℓ ^ 2 / r₂ ^ 2) :
@@ -205,8 +219,8 @@ private theorem kepler_vieta (hm : 0 < m) (hℓ : ℓ ≠ 0) (h₁ : 0 < r₁) (
     kepler_sq_eq_neg_two_mul_mul_mul h₁.ne' (h₁.trans hlt).ne' hlt.ne hr₁ hr₂,
     kepler_sqrt_mul_sqrt_eq_abs h₁ hlt hr₁ hr₂⟩
 
-/-- If `m > 0` and `0 < r₁ < r₂` are turning points of a Kepler orbit of zero angular momentum,
-then `E = 0` and `κ = 0`. -/
+/-- If $`m > 0` and $`0 < r_1 < r_2` are turning points of a Kepler orbit of zero angular momentum,
+then $`E = 0` and $`\kappa = 0`. -/
 private theorem kepler_energy_eq_zero_and_kappa_eq_zero (hm : 0 < m) (hℓ : ℓ = 0) (h₁ : 0 < r₁)
     (hlt : r₁ < r₂) (hr₁ : 2 * m * (E + κ / r₁) = ℓ ^ 2 / r₁ ^ 2)
     (hr₂ : 2 * m * (E + κ / r₂) = ℓ ^ 2 / r₂ ^ 2) :
@@ -220,7 +234,7 @@ private theorem kepler_energy_eq_zero_and_kappa_eq_zero (hm : 0 < m) (hℓ : ℓ
   exact ⟨hE, by rw [hκ, hE]; ring⟩
 
 /-- Between the turning points, the Kepler absolute radial momentum is
-`√(-2 m E) √((r - r₁) (r₂ - r)) / r`. -/
+{lean}`√(-2 * m * E) * √((r - r₁) * (r₂ - r)) / r`. -/
 private theorem kepler_absRadialMomentum_eq (hm : 0 < m) (hκ : κ = -E * (r₁ + r₂))
     (hℓ2 : ℓ ^ 2 = -2 * m * E * (r₁ * r₂)) (hE : E < 0) {r : ℝ} (hr : 0 < r) :
     absRadialMomentum m (fun r => -κ / r) ℓ E r = √(-2 * m * E) * √((r - r₁) * (r₂ - r)) / r := by
@@ -229,7 +243,7 @@ private theorem kepler_absRadialMomentum_eq (hm : 0 < m) (hκ : κ = -E * (r₁ 
   rw [absRadialMomentum_def, this, sqrt_div' _ (by positivity), sqrt_mul (by nlinarith),
     sqrt_sq hr.le]
 
-/-- `√(-2 m E) = -2 E √(m / (-2 E))` for `E < 0`. -/
+/-- {lean}`√(-2 * m * E) = -2 * E * √(m / (-2 * E))` for $`E < 0`. -/
 private theorem sqrt_neg_two_mul_mul (hm : 0 < m) (hE : E < 0) :
     √(-2 * m * E) = -2 * E * √(m / (-2 * E)) := by
   have h2E : 0 < -2 * E := by linarith
@@ -238,9 +252,10 @@ private theorem sqrt_neg_two_mul_mul (hm : 0 < m) (hE : E < 0) :
         field_simp
     _ = -2 * E * √(m / (-2 * E)) := by rw [sqrt_mul (sq_nonneg _), sqrt_sq h2E.le]
 
-/-- **The Kepler radial action.** Between two distinct turning points `0 < r₁ < r₂` of a Kepler
-orbit of mass `m > 0` and angular momentum `ℓ` in the potential `-κ / r`, the radial action
-`(1 / π) ∫_{r₁}^{r₂} √(2 m (E + κ / r) - ℓ² / r²) dr` is `κ √(m / (-2 E)) - |ℓ|`. -/
+/-- *The Kepler radial action.* Between two distinct turning points $`0 < r_1 < r_2` of a Kepler
+orbit of mass $`m > 0` and angular momentum {lean}`ℓ` in the potential $`-\kappa / r`, the radial
+action $`\frac{1}{\pi} \int_{r_1}^{r_2} \sqrt{2 m (E + \kappa / r) - \ell^2 / r^2} \, dr` is
+{lean}`κ * √(m / (-2 * E)) - |ℓ|`. -/
 theorem kepler_radialAction (hm : 0 < m) (h₁ : 0 < r₁) (hlt : r₁ < r₂)
     (hr₁ : 2 * m * (E + κ / r₁) = ℓ ^ 2 / r₁ ^ 2) (hr₂ : 2 * m * (E + κ / r₂) = ℓ ^ 2 / r₂ ^ 2) :
     radialAction m (fun r => -κ / r) ℓ E r₁ r₂ = κ * √(m / (-2 * E)) - |ℓ| := by
@@ -261,9 +276,10 @@ theorem kepler_radialAction (hm : 0 < m) (h₁ : 0 < r₁) (hlt : r₁ < r₂)
     sqrt_neg_two_mul_mul hm hE, hκ]
   ring
 
-/-- **The Kepler energy in terms of the actions.** Between two distinct turning points
-`0 < r₁ < r₂` of a Kepler orbit of mass `m > 0`, `E = -m κ² / (2 (I_r + |ℓ|)²)`, where `I_r` is
-the radial action and `|ℓ|` the angular action. -/
+/-- *The Kepler energy in terms of the actions.* Between two distinct turning points
+$`0 < r_1 < r_2` of a Kepler orbit of mass $`m > 0`,
+$`E = -m \kappa^2 / (2 (I_r + |\mathcal{l}|)^2)`, where $`I_r` is the radial action and
+$`|\mathcal{l}|` the angular action. -/
 theorem kepler_energy_eq_neg_div_sq_radialAction_add_abs (hm : 0 < m)
     (h₁ : 0 < r₁) (hlt : r₁ < r₂) (hr₁ : 2 * m * (E + κ / r₁) = ℓ ^ 2 / r₁ ^ 2)
     (hr₂ : 2 * m * (E + κ / r₂) = ℓ ^ 2 / r₂ ^ 2) :
@@ -276,11 +292,12 @@ theorem kepler_energy_eq_neg_div_sq_radialAction_add_abs (hm : 0 < m)
     sq_sqrt (div_nonneg hm.le (by linarith))]
   field_simp
 
-/-- **Kepler's third law.** For distinct turning points `0 < r₁ < r₂` of a Kepler orbit, the
-quadrature `radialPeriod` equals `2π √(m / κ) a^(3/2)` for `a = (r₁ + r₂) / 2`. For `ℓ ≠ 0` this is
-the time of a radial oscillation between `r₁` and `r₂`. For `ℓ = 0` the turning points force
-`E = κ = 0`, so there is no motion between them; both sides are then `0`, by the convention
-`x / 0 = 0` (the integrand `m / 0` and `√(m / 0)`). -/
+/-- *Kepler's third law.* For distinct turning points $`0 < r_1 < r_2` of a Kepler orbit, the
+quadrature {name}`radialPeriod` equals $`2\pi \sqrt{m / \kappa} a^{3/2}` for $`a = (r_1 + r_2) / 2`.
+For $`\mathcal{l} \ne 0` this is the time of a radial oscillation between {lean}`r₁` and {lean}`r₂`.
+For $`\mathcal{l} = 0` the turning points force $`E = \kappa = 0`, so there is no motion between
+them; both sides are then $`0`, by the convention $`x / 0 = 0` (the integrand $`m / 0` and
+$`\sqrt{m / 0}`). -/
 theorem kepler_radialPeriod (hm : 0 < m) (h₁ : 0 < r₁) (hlt : r₁ < r₂)
     (hr₁ : 2 * m * (E + κ / r₁) = ℓ ^ 2 / r₁ ^ 2) (hr₂ : 2 * m * (E + κ / r₂) = ℓ ^ 2 / r₂ ^ 2) :
     radialPeriod m (fun r => -κ / r) ℓ E r₁ r₂ =
@@ -309,11 +326,12 @@ theorem kepler_radialPeriod (hm : 0 < m) (h₁ : 0 < r₁) (hlt : r₁ < r₂)
     show (3 / 2 : ℝ) = 1 + 1 / 2 by norm_num, rpow_add ha, rpow_one, ← sqrt_eq_rpow, hm']
   ring
 
-/-- **The Kepler apsidal angle.** For distinct turning points `0 < r₁ < r₂` of a Kepler orbit, the
-quadrature `apsidalAngle` equals `π sign ℓ`. For `ℓ ≠ 0` this is the polar angle swept from
-pericentre to apocentre: the orbit closes after one radial period, with no precession of its
-apsides. For `ℓ = 0` the turning points force `E = κ = 0` and no orbit exists between them; both
-sides are `0`, the left because the integrand `ℓ / (r² |p_r|)` has numerator `0`. -/
+/-- *The Kepler apsidal angle.* For distinct turning points $`0 < r_1 < r_2` of a Kepler orbit, the
+quadrature {name}`apsidalAngle` equals {lean}`π * SignType.sign ℓ`. For $`\mathcal{l} \ne 0` this is
+the polar angle swept from pericentre to apocentre: the orbit closes after one radial period, with
+no precession of its apsides. For $`\mathcal{l} = 0` the turning points force $`E = \kappa = 0` and
+no orbit exists between them; both sides are $`0`, the left because the integrand
+$`\mathcal{l} / (r^2 |p_r|)` has numerator $`0`. -/
 theorem kepler_apsidalAngle (hm : 0 < m) (h₁ : 0 < r₁) (hlt : r₁ < r₂)
     (hr₁ : 2 * m * (E + κ / r₁) = ℓ ^ 2 / r₁ ^ 2) (hr₂ : 2 * m * (E + κ / r₂) = ℓ ^ 2 / r₂ ^ 2) :
     apsidalAngle m (fun r => -κ / r) ℓ E r₁ r₂ = π * SignType.sign ℓ := by
@@ -339,16 +357,16 @@ theorem kepler_apsidalAngle (hm : 0 < m) (h₁ : 0 < r₁) (hlt : r₁ < r₂)
 
 /-! ### The isotropic oscillator -/
 
-/-- An isotropic-oscillator turning-point equation `2 m (E - m ν² r² / 2) = ℓ² / r²` with
-`r ≠ 0`, with the denominators cleared. -/
+/-- An isotropic-oscillator turning-point equation $`2 m (E - m \nu^2 r^2 / 2) = \ell^2 / r^2` with
+$`r \ne 0`, with the denominators cleared. -/
 private theorem isotropicOscillator_turningPoint_eq {r : ℝ} (hr : r ≠ 0)
     (h : 2 * m * (E - m * ν ^ 2 * r ^ 2 / 2) = ℓ ^ 2 / r ^ 2) :
     2 * m * E * r ^ 2 - m ^ 2 * ν ^ 2 * r ^ 4 = ℓ ^ 2 := by
   rw [eq_div_iff (pow_ne_zero 2 hr)] at h
   rw [← h]; ring
 
-/-- If `m E = 0`, then a nonzero turning point of an isotropic oscillator forces `ℓ = 0` and
-`m ν = 0`. -/
+/-- If {lean}`m * E = 0`, then a nonzero turning point of an isotropic oscillator forces
+$`\mathcal{l} = 0` and $`m \nu = 0`. -/
 private theorem isotropicOscillator_eq_zero_of_mul_eq_zero {r : ℝ} (hr : r ≠ 0) (hE : m * E = 0)
     (h : 2 * m * (E - m * ν ^ 2 * r ^ 2 / 2) = ℓ ^ 2 / r ^ 2) : ℓ = 0 ∧ m * ν = 0 := by
   have _ : -(m * ν * r) ^ 2 = ℓ ^ 2 / r ^ 2 := by
@@ -362,10 +380,11 @@ private theorem isotropicOscillator_eq_zero_of_mul_eq_zero {r : ℝ} (hr : r ≠
     · exact absurd (pow_eq_zero_iff two_ne_zero |>.1 h) hr
   · exact (mul_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 h3)).resolve_right hr
 
-/-- If `r₁ = 0` is a turning point of an isotropic oscillator with `m ≠ 0` and `r₂ ≠ 0` is another,
-then `E = 0`, `ℓ = 0` and `m ν = 0`. At `r₁ = 0` the right-hand side `ℓ² / r₁²` of the
-turning-point equation is `0` by the convention `x / 0 = 0`, so the equation reduces to
-`2 m E = 0`; then the other turning point forces `ℓ = 0` and `m ν = 0`. -/
+/-- If $`r_1 = 0` is a turning point of an isotropic oscillator with $`m \ne 0` and $`r_2 \ne 0` is
+another, then $`E = 0`, $`\mathcal{l} = 0` and $`m \nu = 0`. At $`r_1 = 0` the right-hand side
+$`\mathcal{l}^2 / r_1^2` of the turning-point equation is $`0` by the convention $`x / 0 = 0`, so
+the equation reduces to {lean}`2 * m * E = 0`; then the other turning point forces
+$`\mathcal{l} = 0` and $`m \nu = 0`. -/
 private theorem isotropicOscillator_of_turningPoint_zero (hm : m ≠ 0) (h₁ : r₁ = 0) (h₂ : r₂ ≠ 0)
     (hr₁ : 2 * m * (E - m * ν ^ 2 * r₁ ^ 2 / 2) = ℓ ^ 2 / r₁ ^ 2)
     (hr₂ : 2 * m * (E - m * ν ^ 2 * r₂ ^ 2 / 2) = ℓ ^ 2 / r₂ ^ 2) :
@@ -374,9 +393,9 @@ private theorem isotropicOscillator_of_turningPoint_zero (hm : m ≠ 0) (h₁ : 
   obtain ⟨hℓ, hν⟩ := isotropicOscillator_eq_zero_of_mul_eq_zero h₂ (by rw [hE, mul_zero]) hr₂
   exact ⟨hE, hℓ, hν⟩
 
-/-- **Vieta's formula for the isotropic oscillator, sum of squared turning points.** If `r₁, r₂`
-are turning points of an isotropic oscillator with `m ≠ 0` and `r₁² ≠ r₂²`, then
-`2 E = m ν² (r₁² + r₂²)`. -/
+/-- *Vieta's formula for the isotropic oscillator, sum of squared turning points.* If $`r_1, r_2`
+are turning points of an isotropic oscillator with $`m \ne 0` and $`r_1^2 \ne r_2^2`, then
+$`2 E = m \nu^2 (r_1^2 + r_2^2)`. -/
 theorem isotropicOscillator_energy_eq (hm : m ≠ 0)
     (hne : r₁ ^ 2 ≠ r₂ ^ 2) (hr₁ : 2 * m * (E - m * ν ^ 2 * r₁ ^ 2 / 2) = ℓ ^ 2 / r₁ ^ 2)
     (hr₂ : 2 * m * (E - m * ν ^ 2 * r₂ ^ 2 / 2) = ℓ ^ 2 / r₂ ^ 2) :
@@ -395,9 +414,9 @@ theorem isotropicOscillator_energy_eq (hm : m ≠ 0)
   · exact absurd h (mul_ne_zero hm (sub_ne_zero.2 hne.symm))
   · linarith
 
-/-- **Vieta's formula for the isotropic oscillator, product of squared turning points.** If
-`r₁, r₂` are turning points of an isotropic oscillator with `r₁² ≠ r₂²`, then
-`ℓ² = (m ν r₁ r₂)²`. -/
+/-- *Vieta's formula for the isotropic oscillator, product of squared turning points.* If
+$`r_1, r_2` are turning points of an isotropic oscillator with $`r_1^2 \ne r_2^2`, then
+$`\mathcal{l}^2 = (m \nu r_1 r_2)^2`. -/
 theorem isotropicOscillator_sq_eq_sq_mul
     (hne : r₁ ^ 2 ≠ r₂ ^ 2) (hr₁ : 2 * m * (E - m * ν ^ 2 * r₁ ^ 2 / 2) = ℓ ^ 2 / r₁ ^ 2)
     (hr₂ : 2 * m * (E - m * ν ^ 2 * r₂ ^ 2 / 2) = ℓ ^ 2 / r₂ ^ 2) :
@@ -419,8 +438,8 @@ theorem isotropicOscillator_sq_eq_sq_mul
   linear_combination -isotropicOscillator_turningPoint_eq h₁ hr₁ +
     m * r₁ ^ 2 * isotropicOscillator_energy_eq hm hne hr₁ hr₂
 
-/-- If `0 < r₁ < r₂` are turning points of an isotropic oscillator with `m > 0` and `ν ≥ 0`,
-then `|ℓ| = m ν r₁ r₂`. -/
+/-- If $`0 < r_1 < r_2` are turning points of an isotropic oscillator with $`m > 0` and
+$`\nu \ge 0`, then $`|\mathcal{l}| = m \nu r_1 r_2`. -/
 theorem isotropicOscillator_abs_eq_mul (hm : 0 < m) (hν : 0 ≤ ν) (h₁ : 0 < r₁)
     (hlt : r₁ < r₂) (hr₁ : 2 * m * (E - m * ν ^ 2 * r₁ ^ 2 / 2) = ℓ ^ 2 / r₁ ^ 2)
     (hr₂ : 2 * m * (E - m * ν ^ 2 * r₂ ^ 2 / 2) = ℓ ^ 2 / r₂ ^ 2) :
@@ -441,7 +460,7 @@ private theorem isotropicOscillator_vieta (hm : 0 < m) (hν : 0 < ν) (h₁ : 0 
     isotropicOscillator_abs_eq_mul hm hν.le h₁ hlt hr₁ hr₂⟩
 
 /-- Between the turning points, the absolute radial momentum of the isotropic oscillator is
-`|m ν| √((r² - r₁²) (r₂² - r²)) / r`. -/
+$`|m \nu| \sqrt{(r^2 - r_1^2)(r_2^2 - r^2)} / r`. -/
 private theorem isotropicOscillator_absRadialMomentum_eq
     (hE : 2 * E = m * ν ^ 2 * (r₁ ^ 2 + r₂ ^ 2)) (hℓ2 : ℓ ^ 2 = (m * ν * (r₁ * r₂)) ^ 2)
     {r : ℝ} (hr : 0 < r) :
@@ -455,10 +474,11 @@ private theorem isotropicOscillator_absRadialMomentum_eq
   rw [absRadialMomentum_def, this, sqrt_div' _ (by positivity), sqrt_mul (by positivity),
     sqrt_sq_eq_abs, sqrt_sq hr.le]
 
-/-- **The radial action of the isotropic oscillator.** Between two distinct turning points
-`0 < r₁ < r₂` of a particle of mass `m > 0` in the potential `m ν² r² / 2` with `ν > 0`, the
-radial action `(1 / π) ∫_{r₁}^{r₂} √(2 m (E - m ν² r² / 2) - ℓ² / r²) dr` is
-`(E / ν - |ℓ|) / 2`. -/
+/-- *The radial action of the isotropic oscillator.* Between two distinct turning points
+$`0 < r_1 < r_2` of a particle of mass $`m > 0` in the potential $`m \nu^2 r^2 / 2` with $`\nu > 0`,
+the radial action
+$`\frac{1}{\pi} \int_{r_1}^{r_2} \sqrt{2 m (E - m \nu^2 r^2 / 2) - \ell^2 / r^2} \, dr` is
+$`(E / \nu - |\mathcal{l}|) / 2`. -/
 theorem isotropicOscillator_radialAction (hm : 0 < m) (hν : 0 < ν) (h₁ : 0 < r₁)
     (hlt : r₁ < r₂) (hr₁ : 2 * m * (E - m * ν ^ 2 * r₁ ^ 2 / 2) = ℓ ^ 2 / r₁ ^ 2)
     (hr₂ : 2 * m * (E - m * ν ^ 2 * r₂ ^ 2 / 2) = ℓ ^ 2 / r₂ ^ 2) :
@@ -482,9 +502,9 @@ theorem isotropicOscillator_radialAction (hm : 0 < m) (hν : 0 < ν) (h₁ : 0 <
     show E = m * ν ^ 2 * (r₁ ^ 2 + r₂ ^ 2) / 2 by linarith]
   field_simp
 
-/-- **The radial period of the isotropic oscillator.** Between two distinct turning points
-`0 < r₁ < r₂` in the potential `m ν² r² / 2` with `ν > 0`, the radial period is `π / ν`, half the
-period `2π / ν` of the oscillator. -/
+/-- *The radial period of the isotropic oscillator.* Between two distinct turning points
+$`0 < r_1 < r_2` in the potential $`m \nu^2 r^2 / 2` with $`\nu > 0`, the radial period is
+$`\pi / \nu`, half the period $`2\pi / \nu` of the oscillator. -/
 theorem isotropicOscillator_radialPeriod (hm : 0 < m) (hν : 0 < ν) (h₁ : 0 < r₁)
     (hlt : r₁ < r₂) (hr₁ : 2 * m * (E - m * ν ^ 2 * r₁ ^ 2 / 2) = ℓ ^ 2 / r₁ ^ 2)
     (hr₂ : 2 * m * (E - m * ν ^ 2 * r₂ ^ 2 / 2) = ℓ ^ 2 / r₂ ^ 2) :
@@ -506,11 +526,12 @@ theorem isotropicOscillator_radialPeriod (hm : 0 < m) (hν : 0 < ν) (h₁ : 0 <
     integral_one_div_sqrt_mul_sub_mul_sub (pow_lt_pow_left₀ hlt h₁.le two_ne_zero)]
   field_simp
 
-/-- **The apsidal angle of the isotropic oscillator.** For distinct turning points `0 < r₁ < r₂` in
-the potential `m ν² r² / 2`, the quadrature `apsidalAngle` equals `(π / 2) sign ℓ`. For `ℓ ≠ 0` this
-is the polar angle swept from pericentre to apocentre: the orbit closes after two radial periods.
-For `ℓ = 0` the turning points force `m ν = 0`, so there is no actual motion between them; the
-quadrature is the integral of `0` and both sides are `0`. -/
+/-- *The apsidal angle of the isotropic oscillator.* For distinct turning points $`0 < r_1 < r_2` in
+the potential $`m \nu^2 r^2 / 2`, the quadrature {name}`apsidalAngle` equals
+{lean}`(π / 2) * SignType.sign ℓ`. For $`\mathcal{l} \ne 0` this is the polar angle swept from
+pericentre to apocentre: the orbit closes after two radial periods. For $`\mathcal{l} = 0` the
+turning points force $`m \nu = 0`, so there is no actual motion between them; the quadrature is the
+integral of $`0` and both sides are $`0`. -/
 theorem isotropicOscillator_apsidalAngle (h₁ : 0 < r₁)
     (hlt : r₁ < r₂) (hr₁ : 2 * m * (E - m * ν ^ 2 * r₁ ^ 2 / 2) = ℓ ^ 2 / r₁ ^ 2)
     (hr₂ : 2 * m * (E - m * ν ^ 2 * r₂ ^ 2 / 2) = ℓ ^ 2 / r₂ ^ 2) :

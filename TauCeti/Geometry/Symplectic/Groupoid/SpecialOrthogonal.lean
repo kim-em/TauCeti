@@ -9,47 +9,53 @@ public import TauCeti.Geometry.Symplectic.Groupoid.Reduction
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Cotangent.SpecialOrthogonal
 import TauCeti.LinearAlgebra.QuadraticForm.SpecialOrthogonal.WeightedSumSquares
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Groupoid reduction of `T*ℝ³` by the rotations at a nonzero angular momentum
+# Groupoid reduction of $`T\cdot\mathbb{R}^3` by the rotations at a nonzero angular momentum
 
-The rotation group `SO(3)` acts on `T*ℝ³` by the cotangent lift of its action on `ℝ³`, with the
-angular momentum `μ(q, p) = ν_(q ⨯₃ p)` as coadjoint-equivariant moment map
-(`TauCeti.CotangentBundle.momentMap_specialOrthogonalGroup_eq`), so the cotangent groupoid
-`T*SO(3) ⇉ 𝔰𝔬(3)*`, the action groupoid of the coadjoint action, acts on `T*ℝ³` along `μ`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isLieGroupoidAction`). This file works out
-groupoid reduction of this action at a value `c = ν_ℓ` with `ℓ ≠ 0`, a value that is not fixed by
-the coadjoint action.
+The rotation group $`\operatorname{SO}(3)` acts on $`T\cdot\mathbb{R}^3` by the cotangent lift of
+its action on $`\mathbb{R}^3`, with the angular momentum $`\mu(q, p) = \nu_{q \times p}` as
+coadjoint-equivariant moment map
+({name}`TauCeti.CotangentBundle.momentMap_specialOrthogonalGroup_eq`), so the cotangent groupoid
+$`T^*\operatorname{SO}(3) \rightrightarrows \mathfrak{so}(3)^*`, the action groupoid of the
+coadjoint action, acts on $`T\cdot\mathbb{R}^3` along $`\mu`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isLieGroupoidAction`). This file works out
+groupoid reduction of this action at a value $`c = \nu_{\mathcal{l}}` with $`\mathcal{l} \ne 0`, a
+value that is not fixed by the coadjoint action.
 
-* **The isotropy is the group of rotations about `ℓ`.** The labels of the arrows of the cotangent
-  groupoid from `ν_ℓ` to itself are exactly the rotations `g` with `g ℓ = ℓ`
-  (`TauCeti.CotangentGroupoid.range_isotropy_label_objOf_specialOrthogonalThreeDualEquiv`). It is
-  this group, not `SO(3)`, that acts on the fibre of the anchor over `ν_ℓ`, the level
-  `μ⁻¹(ν_ℓ)`.
-* **The level is not invariant under the whole group.** Every level is nonempty
-  (`TauCeti.CotangentBundle.momentMap_specialOrthogonalGroup_surjective`), and every point of a
-  level of nonzero angular momentum leaves the level under some rotation
-  (`TauCeti.CotangentBundle.exists_momentMap_specialOrthogonalGroup_smul_ne`). So the naive
-  quotient of `μ⁻¹(ν_ℓ)` by `SO(3)` is not defined.
-* **The groupoid reduced space is a surface.** The groupoid reduced space `Z_c / Γ_c` is
-  diffeomorphic to the Marsden–Weinstein–Meyer reduced space `μ⁻¹(c) / G_c`
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isotropyQuotientDiffeomorphOrbitRelQuotient`),
+* *The isotropy is the group of rotations about $`\mathcal{l}`.* The labels of the arrows of the
+  cotangent groupoid from $`\nu_{\mathcal{l}}` to itself are exactly the rotations $`g` with
+  $`g \mathcal{l} = \mathcal{l}`
+  ({forward}`TauCeti.CotangentGroupoid.range_isotropy_label_objOf_specialOrthogonalThreeDualEquiv`).
+  It is this group, not $`\operatorname{SO}(3)`, that acts on the fibre of the anchor over
+  $`\nu_{\mathcal{l}}`, the level $`\mu^{-1}(\nu_{\mathcal{l}})`.
+* *The level is not invariant under the whole group.* Every level is nonempty
+  ({name}`TauCeti.CotangentBundle.momentMap_specialOrthogonalGroup_surjective`), and every point of
+  a level of nonzero angular momentum leaves the level under some rotation
+  ({forward}`TauCeti.CotangentBundle.exists_momentMap_specialOrthogonalGroup_smul_ne`). So the naive
+  quotient of $`\mu^{-1}(\nu_{\mathcal{l}})` by $`\operatorname{SO}(3)` is not defined.
+* *The groupoid reduced space is a surface.* The groupoid reduced space $`Z_c / \Gamma_c` is
+  diffeomorphic to the Marsden–Weinstein–Meyer reduced space $`\mu^{-1}(c) / G_c`
+  ({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isotropyQuotientDiffeomorphOrbitRelQuotient`),
   so their model spaces have the same dimension
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.finrank_quotientModelSpace_isotropy_eq`), and the
-  latter has dimension `6 - 3 - 1 = 2`
-  (`TauCeti.CotangentBundle.finrank_quotientModelSpace_specialOrthogonalGroup`). So the model space
-  of the groupoid reduced space has dimension `2`
-  (`TauCeti.CotangentBundle.finrank_quotientModelSpace_isotropy_specialOrthogonalGroup`), and the
-  anchor of the cotangent groupoid has rank `2` at `c`
-  (`TauCeti.CotangentBundle.anchorRank_objOf_specialOrthogonalGroup`), the dimension of the
-  coadjoint orbit of `c`, a sphere of radius `|ℓ|`
-  (`TauCeti.CotangentBundle.range_coadjointRepresentation_momentMap_specialOrthogonalGroup`).
+  ({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.finrank_quotientModelSpace_isotropy_eq`), and
+  the latter has dimension $`6 - 3 - 1 = 2`
+  ({name}`TauCeti.CotangentBundle.finrank_quotientModelSpace_specialOrthogonalGroup`). So the model
+  space of the groupoid reduced space has dimension $`2`
+  ({forward}`TauCeti.CotangentBundle.finrank_quotientModelSpace_isotropy_specialOrthogonalGroup`),
+  and the anchor of the cotangent groupoid has rank $`2` at $`c`
+  ({forward}`TauCeti.CotangentBundle.anchorRank_objOf_specialOrthogonalGroup`), the dimension of the
+  coadjoint orbit of $`c`, a sphere of radius $`|\mathcal{l}|`
+  ({name}`TauCeti.CotangentBundle.range_coadjointRepresentation_momentMap_specialOrthogonalGroup`).
 
 ## References
 
-* K. Mikami and A. Weinstein, *Moments and reduction for symplectic groupoids*, Publ. Res. Inst.
+* K. Mikami and A. Weinstein, _Moments and reduction for symplectic groupoids_, Publ. Res. Inst.
   Math. Sci. 24 (1988), 121–140.
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in Applied
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in Applied
   Mathematics 17, Springer, 1999, Sections 11.4 and 12.1 (the angular momentum as the momentum
   map of cotangent-lifted rotations).
 -/
@@ -81,9 +87,10 @@ local notation "E₃" => LieSubalgebra.toSubmodule (Lie.lieSubalgebraOfSubgroup
 
 namespace CotangentGroupoid
 
-/-- **The isotropy of the cotangent groupoid of `SO(3)` at `ν_m` is the group of rotations about
-`m`**: the labels of the arrows of `T*SO(3) ⇉ 𝔰𝔬(3)*` from `ν_m` to itself are exactly the
-rotations `g` with `g m = m`. -/
+/-- *The isotropy of the cotangent groupoid of $`\operatorname{SO}(3)` at $`\nu_m` is the group of
+rotations about {lean}`m`*: the labels of the arrows of
+$`T^*\operatorname{SO}(3) \rightrightarrows \mathfrak{so}(3)^*` from $`\nu_m` to itself are exactly
+the rotations $`g` with $`g m = m`. -/
 theorem range_isotropy_label_objOf_specialOrthogonalThreeDualEquiv (m : Fin 3 → ℝ) :
     Set.range (fun a : Isotropy (ActionCategory SO₃ (Lie.CoadjointModule I₃ SO₃))
         (objOf I₃ SO₃ (specialOrthogonalThreeDualEquiv m)) ↦ a.arrow.hom.hom) =
@@ -99,11 +106,12 @@ namespace CotangentBundle
 /-- The cotangent bundle `T*ℝ³`. -/
 local notation "T*ℝ³" => CotangentBundle 𝓘(ℝ, Fin 3 → ℝ) (Fin 3 → ℝ)
 
-/-- **A level of nonzero angular momentum is not invariant under the rotations**: every point `z`
-with `μ(z) ≠ 0` is carried off its level by some rotation. So the level `μ⁻¹(c)` of a nonzero
-value `c` is not `SO(3)`-invariant, and only the stabilizer of `c` acts on it. By coadjoint
-equivariance, a rotation keeping `z` on its level fixes `μ(z)`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mem_stabilizer_coadjointRepresentation_of_apply_eq`),
+/-- *A level of nonzero angular momentum is not invariant under the rotations*: every point
+{lean}`z` with $`\mu(z) \ne 0` is carried off its level by some rotation. So the level
+$`\mu^{-1}(c)` of a nonzero value $`c` is not $`\operatorname{SO}(3)`-invariant, and only the
+stabilizer of $`c` acts on it. By coadjoint equivariance, a rotation keeping {lean}`z` on its level
+fixes $`\mu(z)`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mem_stabilizer_coadjointRepresentation_of_apply_eq`),
 and a half-turn about an axis orthogonal to the angular momentum does not. -/
 theorem exists_momentMap_specialOrthogonalGroup_smul_ne {z : T*ℝ³} (hz : momentMap I₃ SO₃ z ≠ 0) :
     ∃ g : SO₃, momentMap I₃ SO₃ (g • z) ≠ momentMap I₃ SO₃ z := by
@@ -119,12 +127,12 @@ theorem exists_momentMap_specialOrthogonalGroup_smul_ne {z : T*ℝ³} (hz : mome
   rw [hμ, mem_stabilizer_coadjointRepresentation_specialOrthogonalThreeDualEquiv_iff, hg] at hmem
   exact hmem.symm
 
-/-- **The groupoid reduced space of a nonzero value is a surface.** For a nonzero value `c` of
-the angular momentum, the reduced space `Z_c / Γ_c` of the action of the cotangent groupoid of
-`SO(3)` on `T*ℝ³`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isManifold_isotropyQuotient`) is modelled on a
-space of dimension `2`, the dimension of the Marsden–Weinstein–Meyer reduced space
-`μ⁻¹(c) / G_c` to which it is diffeomorphic. -/
+/-- *The groupoid reduced space of a nonzero value is a surface.* For a nonzero value {lean}`c` of
+the angular momentum, the reduced space $`Z_c / \Gamma_c` of the action of the cotangent groupoid of
+$`\operatorname{SO}(3)` on $`T\cdot\mathbb{R}^3`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isManifold_isotropyQuotient`) is modelled on a
+space of dimension $`2`, the dimension of the Marsden–Weinstein–Meyer reduced space
+$`\mu^{-1}(c) / G_c` to which it is diffeomorphic. -/
 theorem finrank_quotientModelSpace_isotropy_specialOrthogonalGroup {c : Module.Dual ℝ 𝔰𝔬₃}
     (hc : c ≠ 0) :
     finrank ℝ (ProperSMul.QuotientModelSpace
@@ -149,9 +157,10 @@ theorem finrank_quotientModelSpace_isotropy_specialOrthogonalGroup {c : Module.D
   exact (h.finrank_quotientModelSpace_isotropy_eq hreg rfl d z').trans
     (finrank_quotientModelSpace_specialOrthogonalGroup h hc rfl d z')
 
-/-- **The anchor of the cotangent groupoid of `SO(3)` has rank two at a nonzero value**: the
-groupoid orbit of a nonzero `c ∈ 𝔰𝔬(3)*`, the coadjoint orbit of `c`, which is a sphere
-(`TauCeti.CotangentBundle.range_coadjointRepresentation_momentMap_specialOrthogonalGroup`), is
+/-- *The anchor of the cotangent groupoid of $`\operatorname{SO}(3)` has rank two at a nonzero
+value*: the groupoid orbit of a nonzero $`c \in \mathfrak{so}(3)^*`, the coadjoint orbit of
+{lean}`c`, which is a sphere
+({name}`TauCeti.CotangentBundle.range_coadjointRepresentation_momentMap_specialOrthogonalGroup`), is
 two-dimensional. -/
 theorem anchorRank_objOf_specialOrthogonalGroup {c : Module.Dual ℝ 𝔰𝔬₃} (hc : c ≠ 0) :
     IsLieGroupoid.anchorRank 𝓘(ℝ, Lie.CoadjointModule I₃ SO₃)

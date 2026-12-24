@@ -10,60 +10,69 @@ public import TauCeti.Geometry.Symplectic.Flux.Hamiltonian.Normalized
 import TauCeti.Geometry.Diffeomorphism.Diffeotopy.PathClass
 import TauCeti.Geometry.Manifold.Riemannian.Interval.Basic
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time reparametrizations of Hamiltonian isotopies and collared Hamiltonian paths
 
-Let `σ` be a two-form on a manifold `M`, for instance a symplectic form, and let `φ_t` be a smooth
-diffeotopy with a Hamiltonian `F` read along the motion (`TauCeti.Diffeotopy.HasHamiltonian`):
-`σ_{φ_t x}(∂ₜ φ_t x, dφ_t v) = d(F_t)_x(v)`. A smooth map `ρ` of the unit interval reparametrizes
-`φ_t` in time to `ψ_t = φ_{ρ t} ∘ φ_{ρ 0}⁻¹` (`TauCeti.Diffeotopy.reparam`). By the chain rule
-`∂ₜ ψ_t = ρ'(t) (∂_s φ_s)_{s = ρ t} ∘ φ_{ρ 0}⁻¹`, so
+Let $`\sigma` be a two-form on a manifold $`M`, for instance a symplectic form, and let $`\varphi_t`
+be a smooth diffeotopy with a Hamiltonian $`F` read along the motion
+({name}`TauCeti.Diffeotopy.HasHamiltonian`):
+$`\sigma_{\varphi_t x}(\partial_t \varphi_t x, d\varphi_t v) = d(F_t)_x(v)`. A smooth map $`\rho` of
+the unit interval reparametrizes $`\varphi_t` in time to
+$`\psi_t = \varphi_{\rho t} \circ \varphi_{\rho 0}^{-1}` ({name}`TauCeti.Diffeotopy.reparam`). By
+the chain rule
+$`\partial_t \psi_t = \rho'(t) (\partial_s \varphi_s)_{s = \rho t} \circ \varphi_{\rho 0}^{-1}`, so
 
-`(x, t) ↦ ρ'(t) F (φ_{ρ 0}⁻¹ x, ρ t)`
+$`(x, t) \mapsto \rho'(t) F(\varphi_{\rho 0}^{-1} x, \rho t)`
 
-is a Hamiltonian of `ψ_t` (`TauCeti.Diffeotopy.HasHamiltonian.reparam`). Here the speed `ρ'(t)` is
-the derivative of the real values of `ρ` along the unit tangent vector `1` of the interval, so
-that `dρ_t(1) = ρ'(t) • 1`, a smooth function of `t`. When `ρ 0 = 0` and `F` has integral zero
-over every connected component at every time, so does the new Hamiltonian
-(`TauCeti.Diffeotopy.HasNormalizedHamiltonian.reparam`). No compactness of `M` and no
-nondegeneracy or closedness of `σ` are needed for these formulas.
+is a Hamiltonian of $`\psi_t` ({forward}`TauCeti.Diffeotopy.HasHamiltonian.reparam`). Here the speed
+$`\rho'(t)` is the derivative of the real values of $`\rho` along the unit tangent vector $`1` of
+the interval, so that $`d\rho_t(1) = \rho'(t) \cdot 1`, a smooth function of $`t`. When
+$`\rho 0 = 0` and $`F` has integral zero over every connected component at every time, so does the
+new Hamiltonian ({forward}`TauCeti.Diffeotopy.HasNormalizedHamiltonian.reparam`). No compactness of
+$`M` and no nondegeneracy or closedness of $`\sigma` are needed for these formulas.
 
 Hence Hamiltonian diffeotopies are closed under reparametrization
-(`TauCeti.Diffeotopy.IsHamiltonian.reparam`), time reversal `φ_{1 - t} ∘ φ₁⁻¹`
-(`TauCeti.Diffeotopy.IsHamiltonian.reverse`) and stationary-time concatenation
-(`TauCeti.Diffeotopy.IsHamiltonian.concat`). Reparametrizing by a map fixing `0` and `1` and
-constant near both ends (`TauCeti.collaredFirstHalf`) makes any Hamiltonian diffeotopy
-*collared*, stationary near both time ends (`TauCeti.Diffeotopy.IsCollared`), without changing
-its final map or its homotopy class relative to the ends
-(`TauCeti.Diffeotopy.IsHamiltonian.exists_isCollared`).
+({forward}`TauCeti.Diffeotopy.IsHamiltonian.reparam`), time reversal
+$`\varphi_{1 - t} \circ \varphi_1^{-1}` ({forward}`TauCeti.Diffeotopy.IsHamiltonian.reverse`) and
+stationary-time concatenation ({forward}`TauCeti.Diffeotopy.IsHamiltonian.concat`). Reparametrizing
+by a map fixing $`0` and $`1` and constant near both ends ({name}`TauCeti.collaredFirstHalf`) makes
+any Hamiltonian diffeotopy _collared_, stationary near both time ends
+({name}`TauCeti.Diffeotopy.IsCollared`), without changing its final map or its homotopy class
+relative to the ends ({forward}`TauCeti.Diffeotopy.IsHamiltonian.exists_isCollared`).
 
-The Hamiltonian group `Ham(M, σ)` (`TauCeti.SmoothForm.hamiltonianGroup`) is defined through all
-Hamiltonian diffeotopies. On a compact manifold it is equally the group of time-one maps of
-smooth Hamiltonian isotopies from the identity which have time-end collars and componentwise
-normalized Hamiltonians
-(`TauCeti.SmoothForm.mem_hamiltonianGroup_iff_exists_isCollared_hasNormalizedHamiltonian`). In
-particular these collared time-one maps form a subgroup, normal in the group of diffeomorphisms
-preserving `σ` (`TauCeti.SmoothForm.normal_hamiltonianGroup_subgroupOf_diffeomorphStabilizer`).
+The Hamiltonian group $`\operatorname{Ham}(M, \sigma)` ({name}`TauCeti.SmoothForm.hamiltonianGroup`)
+is defined through all Hamiltonian diffeotopies. On a compact manifold it is equally the group of
+time-one maps of smooth Hamiltonian isotopies from the identity which have time-end collars and
+componentwise normalized Hamiltonians
+({forward}`TauCeti.SmoothForm.mem_hamiltonianGroup_iff_exists_isCollared_hasNormalizedHamiltonian`).
+In particular these collared time-one maps form a subgroup, normal in the group of diffeomorphisms
+preserving $`\sigma`
+({name}`TauCeti.SmoothForm.normal_hamiltonianGroup_subgroupOf_diffeomorphStabilizer`).
 
 ## Main results
 
-* `TauCeti.Diffeotopy.HasHamiltonian.reparam`: the Hamiltonian of a reparametrized diffeotopy.
-* `TauCeti.Diffeotopy.HasNormalizedHamiltonian.reparam`: reparametrizations fixing `0` preserve
-  the componentwise normalization.
-* `TauCeti.Diffeotopy.IsHamiltonian.reparam`, `TauCeti.Diffeotopy.IsHamiltonian.reverse`,
-  `TauCeti.Diffeotopy.IsHamiltonian.concat`: reparametrizations, reversals and concatenations of
-  Hamiltonian diffeotopies are Hamiltonian.
-* `TauCeti.Diffeotopy.IsHamiltonian.exists_isCollared`: every Hamiltonian diffeotopy is homotopic
-  relative to the ends to a collared Hamiltonian diffeotopy.
-* `TauCeti.SmoothForm.mem_hamiltonianGroup_iff_exists_isCollared_hasNormalizedHamiltonian`: the
-  Hamiltonian group through collared paths with normalized Hamiltonians.
+* {forward}`TauCeti.Diffeotopy.HasHamiltonian.reparam`: the Hamiltonian of a reparametrized
+  diffeotopy.
+* {forward}`TauCeti.Diffeotopy.HasNormalizedHamiltonian.reparam`: reparametrizations fixing $`0`
+  preserve the componentwise normalization.
+* {forward}`TauCeti.Diffeotopy.IsHamiltonian.reparam`,
+  {forward}`TauCeti.Diffeotopy.IsHamiltonian.reverse`,
+  {forward}`TauCeti.Diffeotopy.IsHamiltonian.concat`: reparametrizations, reversals and
+  concatenations of Hamiltonian diffeotopies are Hamiltonian.
+* {forward}`TauCeti.Diffeotopy.IsHamiltonian.exists_isCollared`: every Hamiltonian diffeotopy is
+  homotopic relative to the ends to a collared Hamiltonian diffeotopy.
+* {forward}`TauCeti.SmoothForm.mem_hamiltonianGroup_iff_exists_isCollared_hasNormalizedHamiltonian`:
+  the Hamiltonian group through collared paths with normalized Hamiltonians.
 
 ## References
 
-* Augustin Banyaga, *The Structure of Classical Diffeomorphism Groups*, Kluwer, 1997,
+* Augustin Banyaga, _The Structure of Classical Diffeomorphism Groups_, Kluwer, 1997,
   Section 3.1 (the group of Hamiltonian diffeomorphisms).
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   Graduate Texts in Mathematics 27, Oxford University Press, 2017, Section 10.2.
 -/
 
@@ -83,11 +92,12 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   [IsManifold J ∞ M] {σ : SmoothForm J M ℝ 2} {Φ Ψ : Diffeotopy J ∞ M}
   {F : M × unitInterval → ℝ}
 
-/-- **Hamiltonians of a reparametrized diffeotopy.** If `F` is a Hamiltonian of `φ_t`, read along
-the motion, then for every smooth map `ρ` of the unit interval the reparametrization
-`φ_{ρ t} ∘ φ_{ρ 0}⁻¹` has the Hamiltonian `(x, t) ↦ ρ'(t) F (φ_{ρ 0}⁻¹ x, ρ t)`, where
-`ρ'(t) = dρ_t(1)` is the speed of `ρ` read in `ℝ`. The map `ρ` need not fix the ends of the
-interval, nor be monotone. -/
+/-- *Hamiltonians of a reparametrized diffeotopy.* If {lean}`F` is a Hamiltonian of $`\varphi_t`,
+read along the motion, then for every smooth map {lean}`ρ` of the unit interval the
+reparametrization $`\varphi_{\rho t} \circ \varphi_{\rho 0}^{-1}` has the Hamiltonian
+$`(x, t) \mapsto \rho'(t) F(\varphi_{\rho 0}^{-1} x, \rho t)`, where $`\rho'(t) = d\rho_t(1)` is the
+speed of {lean}`ρ` read in $`\mathbb{R}`. The map {lean}`ρ` need not fix the ends of the interval,
+nor be monotone. -/
 theorem HasHamiltonian.reparam (h : Φ.HasHamiltonian σ F)
     (ρ : C^∞⟮𝓡∂ 1, unitInterval; 𝓡∂ 1, unitInterval⟯) :
     (Φ.reparam ρ).HasHamiltonian σ (fun p ↦
@@ -151,31 +161,31 @@ theorem HasHamiltonian.reparam (h : Φ.HasHamiltonian σ F)
       (congrArg (c t * ·) (mvfderiv_comp_apply x hFt hgd v))
   exact (congrArg (c t • ·) (h.mpullback_cylinderMap_apply (g x, ρ t) _)).trans hR.symm
 
-/-- **Reparametrizations of Hamiltonian diffeotopies are Hamiltonian.** -/
+/-- *Reparametrizations of Hamiltonian diffeotopies are Hamiltonian.* -/
 theorem IsHamiltonian.reparam (hΦ : Φ.IsHamiltonian σ)
     (ρ : C^∞⟮𝓡∂ 1, unitInterval; 𝓡∂ 1, unitInterval⟯) : (Φ.reparam ρ).IsHamiltonian σ := by
   obtain ⟨hΦσ, F, hF⟩ := isHamiltonian_iff.1 hΦ
   exact isHamiltonian_iff.2 ⟨mem_sliceSubgroup.1
     (reparam_mem_sliceSubgroup (mem_sliceSubgroup.2 hΦσ) ρ), _, hF.reparam ρ⟩
 
-/-- **The reversal of a Hamiltonian diffeotopy is Hamiltonian**: if `φ_t` is Hamiltonian, so is
-`φ_{1 - t} ∘ φ₁⁻¹`, which runs from the identity to `φ₁⁻¹`. -/
+/-- *The reversal of a Hamiltonian diffeotopy is Hamiltonian*: if $`\varphi_t` is Hamiltonian, so is
+$`\varphi_{1 - t} \circ \varphi_1^{-1}`, which runs from the identity to $`\varphi_1^{-1}`. -/
 theorem IsHamiltonian.reverse (hΦ : Φ.IsHamiltonian σ) : Φ.reverse.IsHamiltonian σ := by
   rw [reverse_def]
   exact hΦ.reparam _
 
-/-- **Concatenations of Hamiltonian diffeotopies are Hamiltonian**: running through `φ_t` and
-then through `ψ_t` after `φ₁`, at double speed and stationary near the seam, is a Hamiltonian
-diffeotopy from the identity to `ψ₁ ∘ φ₁`. -/
+/-- *Concatenations of Hamiltonian diffeotopies are Hamiltonian*: running through $`\varphi_t` and
+then through $`\psi_t` after $`\varphi_1`, at double speed and stationary near the seam, is a
+Hamiltonian diffeotopy from the identity to $`\psi_1 \circ \varphi_1`. -/
 theorem IsHamiltonian.concat (hΦ : Φ.IsHamiltonian σ) (hΨ : Ψ.IsHamiltonian σ) :
     (Φ.concat Ψ le_rfl).IsHamiltonian σ := by
   rw [concat_def]
   exact (hΦ.reparam _).trans (hΨ.reparam _)
 
-/-- **Hamiltonian diffeotopies can be collared.** Every Hamiltonian diffeotopy `φ_t` is homotopic
-relative to both time ends, so with the same final map, to a Hamiltonian diffeotopy which is
-stationary near both ends: its reparametrization by a map of the interval fixing `0` and `1` and
-constant near both of them. -/
+/-- *Hamiltonian diffeotopies can be collared.* Every Hamiltonian diffeotopy $`\varphi_t` is
+homotopic relative to both time ends, so with the same final map, to a Hamiltonian diffeotopy which
+is stationary near both ends: its reparametrization by a map of the interval fixing $`0` and $`1`
+and constant near both of them. -/
 theorem IsHamiltonian.exists_isCollared (hΦ : Φ.IsHamiltonian σ) :
     ∃ Ψ : Diffeotopy J ∞ M, Ψ.IsCollared ∧ Ψ.IsHamiltonian σ ∧ Ψ.Homotopic Φ := by
   have h₀ := collaredFirstHalf_zero (n := ∞) le_rfl
@@ -186,9 +196,10 @@ theorem IsHamiltonian.exists_isCollared (hΦ : Φ.IsHamiltonian σ) :
 
 variable [MeasurableSpace M] {μ : Measure M}
 
-/-- **Normalized Hamiltonians of a reparametrized diffeotopy.** If `F` is a normalized Hamiltonian
-of `φ_t` and `ρ 0 = 0`, then `(x, t) ↦ ρ'(t) F (x, ρ t)` is a normalized Hamiltonian of the
-reparametrization `φ_{ρ t}`, where `ρ'(t) = dρ_t(1)` is the speed of `ρ` read in `ℝ`. -/
+/-- *Normalized Hamiltonians of a reparametrized diffeotopy.* If {lean}`F` is a normalized
+Hamiltonian of $`\varphi_t` and {lean}`ρ 0 = 0`, then $`(x, t) \mapsto \rho'(t) F(x, \rho t)` is a
+normalized Hamiltonian of the reparametrization $`\varphi_{\rho t}`, where $`\rho'(t) = d\rho_t(1)`
+is the speed of {lean}`ρ` read in $`\mathbb{R}`. -/
 theorem HasNormalizedHamiltonian.reparam (hF : Φ.HasNormalizedHamiltonian μ σ F)
     {ρ : C^∞⟮𝓡∂ 1, unitInterval; 𝓡∂ 1, unitInterval⟯} (h₀ : ρ 0 = 0) :
     (Φ.reparam ρ).HasNormalizedHamiltonian μ σ
@@ -214,11 +225,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   [IsManifold J ∞ M] [T2Space M] [CompactSpace M] [MeasurableSpace M] [OpensMeasurableSpace M]
   (μ : Measure M) [IsFiniteMeasure μ] [μ.IsOpenPosMeasure] {σ : SmoothForm J M ℝ 2}
 
-/-- **The Hamiltonian group through collared paths with normalized Hamiltonians.** On a compact
-manifold, a diffeomorphism lies in the Hamiltonian group `Ham(M, σ)` exactly when it is the
-time-one map of a diffeotopy from the identity which is stationary near both time ends, preserves
-`σ` at every time, and has a Hamiltonian with integral zero for `μ` over every connected component
-at every time. -/
+/-- *The Hamiltonian group through collared paths with normalized Hamiltonians.* On a compact
+manifold, a diffeomorphism lies in the Hamiltonian group $`\operatorname{Ham}(M, \sigma)` exactly
+when it is the time-one map of a diffeotopy from the identity which is stationary near both time
+ends, preserves {lean}`σ` at every time, and has a Hamiltonian with integral zero for {lean}`μ` over
+every connected component at every time. -/
 theorem mem_hamiltonianGroup_iff_exists_isCollared_hasNormalizedHamiltonian
     {φ : M ≃ₘ⟮J, J⟯ M} :
     φ ∈ hamiltonianGroup σ ↔ ∃ Φ : Diffeotopy J ∞ M, Φ.IsCollared ∧

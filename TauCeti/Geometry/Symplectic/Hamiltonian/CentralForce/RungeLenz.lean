@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independent Runge–Lenz integrals
@@ -17,18 +20,19 @@ independence follows by evaluating differentials on the rotation field: this fie
 the energy and angular momentum but rotates the Runge–Lenz vector.
 
 The existing conservation theorem
-`stdSymplecticForm_poissonBracket_inner_rungeLenz` supplies the first-integral property.
-Here `exists_linearIndependent_fderiv_kepler_of_rungeLenz_ne_zero` supplies independence
-wherever the Runge–Lenz
-vector is nonzero, and `dense_setOf_exists_linearIndependent_fderiv_kepler` gives density.
-All derivatives are evaluated on the ambient phase space at noncollision points, so they
-also describe the restricted functions on the open punctured phase space. No continuation
+{name (full := TauCeti.stdSymplecticForm_poissonBracket_inner_rungeLenz)}`stdSymplecticForm_poissonBracket_inner_rungeLenz`
+supplies the first-integral property. Here
+{forward (full := TauCeti.exists_linearIndependent_fderiv_kepler_of_rungeLenz_ne_zero)}`exists_linearIndependent_fderiv_kepler_of_rungeLenz_ne_zero`
+supplies independence wherever the Runge–Lenz vector is nonzero, and
+{forward (full := TauCeti.dense_setOf_exists_linearIndependent_fderiv_kepler)}`dense_setOf_exists_linearIndependent_fderiv_kepler`
+gives density. All derivatives are evaluated on the ambient phase space at noncollision points, so
+they also describe the restricted functions on the open punctured phase space. No continuation
 through collisions or global action-angle chart is asserted.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Sections 8 and 15.
-* H. Goldstein, C. Poole, J. Safko, *Classical Mechanics*, 3rd ed., Section 3.9.
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Sections 8 and 15.
+* H. Goldstein, C. Poole, J. Safko, _Classical Mechanics_, 3rd ed., Section 3.9.
 -/
 
 public noncomputable section
@@ -76,7 +80,8 @@ theorem isRegularPoint_centralForceEnergyMomentumMap_kepler_of_rungeLenz_ne_zero
   rw [rungeLenz_apply, hqp, zero_smul, sub_zero, hp, sub_self]
 
 /-- The rotation field of the angular momentum acts on the Runge–Lenz component along
-`⟪A, b 0⟫ • b 1 - ⟪A, b 1⟫ • b 0` by `‖A‖²`, where `A` is the Runge–Lenz vector at the point. -/
+$`\langle A, b(0)\rangle \cdot b(1) - \langle A, b(1)\rangle \cdot b(0)` by $`\|A\|^2`, where $`A`
+is the Runge–Lenz vector at the point. -/
 private theorem fderiv_inner_rungeLenz_hamiltonianVectorField_angularMomentum
     [FiniteDimensional ℝ V] {m κ : ℝ} {x : V × V} :
     fderiv ℝ (fun y ↦ ⟪rungeLenz m κ y, ⟪rungeLenz m κ x, b 0⟫_ℝ • b 1 -

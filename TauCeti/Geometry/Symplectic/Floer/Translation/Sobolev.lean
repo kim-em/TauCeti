@@ -9,51 +9,57 @@ public import TauCeti.Analysis.Sobolev.Cylinder.Regularity
 public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Realization
 public import TauCeti.Geometry.Symplectic.Floer.Translation.Kernel
 import TauCeti.Analysis.Calculus.PeriodicDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The infinitesimal translation in the Sobolev kernel of the linearized Floer operator
 
-Let `u` be a Floer trajectory of `K = H_t dt` in a symplectic vector space, between nondegenerate
-one-periodic orbits, for almost complex structures `J_t` compatible along `u` and along the orbits.
-Its data do not depend on `s`, so its translates `u(· + c, ·)` are Floer trajectories as well, and
-the infinitesimal translation `∂s u` solves the linearized equation `D_u (∂s u) = 0`
-(`TauCeti.SymplecticForm.floerLinearization_fderiv_stdComplexLineReal_eq_zero`). This file shows
-that `∂s u` is an element of the kernel of the Sobolev realization
-`D_u : W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)` (`TauCeti.SymplecticForm.floerSobolevOperator 2`) as soon
-as it is square integrable on the cylinder, as it is for a trajectory of finite energy
-(`TauCeti.SymplecticForm.exists_mem_ker_floerSobolevOperator_valueL_eq`). Since `D_u` satisfies the
-semi-Fredholm estimate, the jet of `∂s u` is square integrable
-(`TauCeti.CylinderSobolev.memLp_jet_of_hasSemiFredholmEstimate`), and
-`TauCeti.CylinderSobolev.toLp_jet_mem_W1p` places it in `W^{1,2}` although `∂s u` does not vanish
-for `|s|` large. For a trajectory that is not stationary, `∂s u` does not vanish identically, so
-this element is nonzero and the kernel of `D_u` is nontrivial
-(`TauCeti.SymplecticForm.ker_floerSobolevOperator_ne_bot`).
+Let $`u` be a Floer trajectory of $`K = H_t dt` in a symplectic vector space, between nondegenerate
+one-periodic orbits, for almost complex structures $`J_t` compatible along $`u` and along the
+orbits. Its data do not depend on $`s`, so its translates $`u(\cdot + c, \cdot)` are Floer
+trajectories as well, and the infinitesimal translation $`\partial s u` solves the linearized
+equation $`D_u(\partial s u) = 0`
+({name}`TauCeti.SymplecticForm.floerLinearization_fderiv_stdComplexLineReal_eq_zero`). This file
+shows that $`\partial s u` is an element of the kernel of the Sobolev realization
+$`D_u : W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)`
+({name}`TauCeti.SymplecticForm.floerSobolevOperator` with exponent $`2`) as soon as it is square
+integrable on the cylinder, as it is for a trajectory of finite energy
+({forward}`TauCeti.SymplecticForm.exists_mem_ker_floerSobolevOperator_valueL_eq`). Since $`D_u`
+satisfies the semi-Fredholm estimate, the jet of $`\partial s u` is square integrable
+({name}`TauCeti.CylinderSobolev.memLp_jet_of_hasSemiFredholmEstimate`), and
+{name}`TauCeti.CylinderSobolev.toLp_jet_mem_W1p` places it in $`W^{1,2}` although $`\partial s u`
+does not vanish for $`|s|` large. For a trajectory that is not stationary, $`\partial s u` does not
+vanish identically, so this element is nonzero and the kernel of $`D_u` is nontrivial
+({forward}`TauCeti.SymplecticForm.ker_floerSobolevOperator_ne_bot`).
 
-This is the case `ξ = ∂s u` of
-`TauCeti.SymplecticForm.exists_mem_ker_floerSobolevOperator_valueL_eq_of_floerJetCoeff_eq_zero`,
-which places every square-integrable `C²` solution of `D_u ξ = 0` of period one in `t` in the
-kernel. For autonomous data it also places the time rotation generator `∂t u` in the kernel
-(`TauCeti.Geometry.Symplectic.Floer.Translation.Autonomous`).
+This is the case $`\xi = \partial s u` of
+{name}`TauCeti.SymplecticForm.exists_mem_ker_floerSobolevOperator_valueL_eq_of_floerJetCoeff_eq_zero`,
+which places every square-integrable $`C^2` solution of $`D_u \xi = 0` of period one in $`t` in the
+kernel. For autonomous data it also places the time rotation generator $`\partial t u` in the kernel
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.Translation.Autonomous`).
 
-On `W^{1,q}` for a finite exponent `1 ≤ q`, as used by the gluing theorem for `q > 2`, the class
-of the jet of `∂s u` lies in the kernel of `D_u : W^{1,q}(ℝ × S¹, V) → L^q(ℝ × S¹, V)` as soon as
-that jet lies in `L^q` on the strip and the coefficients of `D_u` are essentially bounded
-(`TauCeti.SymplecticForm.exists_mem_ker_floerSobolevOperator_coe_eq_toLp_jet`). If moreover `u` is
-not stationary and the kernel of `D_u` is one-dimensional, as when `D_u` is onto with index one
-along the trajectories counted by the Floer differential, that kernel is the line spanned by this
-class
-(`TauCeti.SymplecticForm.exists_ker_floerSobolevOperator_eq_span_singleton_of_finrank_eq_one`).
+On $`W^{1,q}` for a finite exponent $`1 \le q`, as used by the gluing theorem for $`q > 2`, the
+class of the jet of $`\partial s u` lies in the kernel of
+$`D_u : W^{1,q}(\mathbb{R} \times S^1, V) \to L^q(\mathbb{R} \times S^1, V)` as soon as that jet
+lies in $`L^q` on the strip and the coefficients of $`D_u` are essentially bounded
+({forward}`TauCeti.SymplecticForm.exists_mem_ker_floerSobolevOperator_coe_eq_toLp_jet`). If moreover
+$`u` is not stationary and the kernel of $`D_u` is one-dimensional, as when $`D_u` is onto with
+index one along the trajectories counted by the Floer differential, that kernel is the line spanned
+by this class
+({forward}`TauCeti.SymplecticForm.exists_ker_floerSobolevOperator_eq_span_singleton_of_finrank_eq_one`).
 
 This is the linear shadow of the translation action on Floer trajectories: the tangent line to the
-orbit of `u` under translation lies in the kernel of `D_u`, and for a regular index-one trajectory
+orbit of $`u` under translation lies in the kernel of $`D_u`, and for a regular index-one trajectory
 it is the whole kernel, so the moduli spaces of Floer trajectories are divided by this action before
 their rigid elements are counted.
 
 ## References
 
 * A. Floer, H. Hofer and D. Salamon, *Transversality in elliptic Morse theory for the symplectic
-  action*, Duke Math. J. **80** (1995), 251–292.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+  action*, Duke Math. J. *80* (1995), 251–292.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2, on the Fredholm theory of the linearized operator along Floer
   trajectories and the translation action.
 -/
@@ -70,8 +76,8 @@ open StripSobolev (jet stripMeasure)
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- Along a `C³` Floer trajectory of `K = H_t dt`, the infinitesimal translation `∂s u` solves
-the linearized equation on its jet: `D_u (∂s u) = 0`. -/
+/-- Along a $`C^3` Floer trajectory of $`K = H_t dt`, the infinitesimal translation $`\partial s u`
+solves the linearized equation on its jet: $`D_u(\partial s u) = 0`. -/
 private theorem floerJetCoeff_jet_fderiv_eq_zero (ω : SymplecticForm V) {H : ℝ → V → ℝ}
     (hH : ContDiff ℝ 2 (Function.uncurry H)) {J : ℝ → V → V →L[ℝ] V}
     (hJ : ContDiff ℝ 1 (Function.uncurry J)) {u : ℝ × ℝ → V} (hu : ContDiff ℝ 3 u)
@@ -86,12 +92,12 @@ private theorem floerJetCoeff_jet_fderiv_eq_zero (ω : SymplecticForm V) {H : �
     contDiffAt_const (hH.comp hslice).contDiffAt (hu.contDiffAt.of_le (by norm_num))
     (.of_forall hF)
 
-/-- **The infinitesimal translation lies in the Sobolev kernel of the linearized Floer
-operator.** Let `u` be a `C³` Floer trajectory of `K = H_t dt`, of period one in `t`, between
-nondegenerate one-periodic orbits `xm` and `xp`, under the hypotheses of the semi-Fredholm
-estimate `TauCeti.SymplecticForm.exists_hasSemiFredholmEstimate_floerJetCoeff`. If `∂s u` is
-square integrable on the strip, it is the value of an element of the kernel of the realization
-`D_u : W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)`. -/
+/-- *The infinitesimal translation lies in the Sobolev kernel of the linearized Floer operator.* Let
+{lean}`u` be a $`C^3` Floer trajectory of $`K = H_t dt`, of period one in $`t`, between
+nondegenerate one-periodic orbits {lean}`xm` and {lean}`xp`, under the hypotheses of the
+semi-Fredholm estimate {name}`TauCeti.SymplecticForm.exists_hasSemiFredholmEstimate_floerJetCoeff`.
+If $`\partial s u` is square integrable on the strip, it is the value of an element of the kernel of
+the realization $`D_u : W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)`. -/
 theorem exists_mem_ker_floerSobolevOperator_valueL_eq (ω : SymplecticForm V) {H : ℝ → V → ℝ}
     {K : ℝ≥0} (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))
     (hH : ContDiff ℝ 2 (Function.uncurry H)) {xm xp : ℝ → V}
@@ -125,8 +131,9 @@ theorem exists_mem_ker_floerSobolevOperator_valueL_eq (ω : SymplecticForm V) {H
       (J := fun t y ↦ (J t y).toLinearMap.toContinuousLinearMap) hJ hu hF) hξ
 
 omit [FiniteDimensional ℝ V] in
-/-- If the infinitesimal translation `∂s u` of a `C¹` map `u` of period one in `t` is nonzero
-somewhere, then it does not vanish almost everywhere on the strip `ℝ × [0, 1]`. -/
+/-- If the infinitesimal translation $`\partial s u` of a $`C^1` map {lean}`u` of period one in $`t`
+is nonzero somewhere, then it does not vanish almost everywhere on the strip
+$`\mathbb{R} \times [0, 1]`. -/
 private theorem not_fderiv_apply_ae_eq_zero {u : ℝ × ℝ → V} (hu : ContDiff ℝ 1 u)
     (hper : ∀ s t, u (s, t + 1) = u (s, t)) (hne : ∃ z, fderiv ℝ u z (1, 0) ≠ 0) :
     ¬(fun z ↦ fderiv ℝ u z (1, 0)) =ᵐ[stripMeasure] 0 := fun hae ↦ by
@@ -135,11 +142,12 @@ private theorem not_fderiv_apply_ae_eq_zero {u : ℝ × ℝ → V} (hu : ContDif
     ((hu.continuous_fderiv one_ne_zero).clm_apply continuous_const)
     (fun s t ↦ by rw [fderiv_add_snd_of_periodic_snd hper s t]) hae) z)
 
-/-- **The kernel of the linearized Floer operator along a nonstationary trajectory is
-nontrivial.** Under the hypotheses of
-`TauCeti.SymplecticForm.exists_mem_ker_floerSobolevOperator_valueL_eq`, if `∂s u` does not vanish
-identically, the realization `D_u : W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)` has a nonzero kernel,
-containing the infinitesimal translation `∂s u`. -/
+/-- *The kernel of the linearized Floer operator along a nonstationary trajectory is nontrivial.*
+Under the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_mem_ker_floerSobolevOperator_valueL_eq`, if $`\partial s u`
+does not vanish identically, the realization
+$`D_u : W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)` has a nonzero kernel,
+containing the infinitesimal translation $`\partial s u`. -/
 theorem ker_floerSobolevOperator_ne_bot (ω : SymplecticForm V) {H : ℝ → V → ℝ}
     {K : ℝ≥0} (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))
     (hH : ContDiff ℝ 2 (Function.uncurry H)) {xm xp : ℝ → V}
@@ -175,19 +183,20 @@ theorem ker_floerSobolevOperator_ne_bot (ω : SymplecticForm V) {H : ℝ → V �
   filter_upwards [hξ.coeFn_toLp, Lp.coeFn_zero V 2 stripMeasure] with z h₁ h₂
   rw [← h₁, ← hval, h₂]
 
-/-- **The infinitesimal translation in the kernel on `W^{1,q}`.** Let `u` be a `C³` Floer
-trajectory of `K = H_t dt`, for a `C²` Hamiltonian `H` and a `C¹` family `J_t(y)` of
-endomorphisms, of period one in `t`, along which the coefficients of the linearized operator are
-essentially bounded. If the jet `(∂s u, ∂s² u, ∂t ∂s u)` of the infinitesimal translation lies in
-`L^q` on the strip, for a finite exponent `1 ≤ q`, then its class is an element of the kernel of
-the realization `D_u : W^{1,q}(ℝ × S¹, V) → L^q(ℝ × S¹, V)`.
+/-- *The infinitesimal translation in the kernel on $`W^{1,q}`.* Let {lean}`u` be a $`C^3` Floer
+trajectory of $`K = H_t dt`, for a $`C^2` Hamiltonian {lean}`H` and a $`C^1` family $`J_t(y)` of
+endomorphisms, of period one in $`t`, along which the coefficients of the linearized operator are
+essentially bounded. If the jet $`(\partial s u, \partial s^2 u, \partial t \partial s u)` of the
+infinitesimal translation lies in $`L^q` on the strip, for a finite exponent $`1 \le q`, then its
+class is an element of the kernel of the realization
+$`D_u : W^{1,q}(\mathbb{R} \times S^1, V) \to L^q(\mathbb{R} \times S^1, V)`.
 
-For `q = 2` the semi-Fredholm estimate derives the hypothesis on the jet from square
-integrability of `∂s u`, for a compatible `J` and a trajectory converging uniformly to
+For $`q = 2` the semi-Fredholm estimate derives the hypothesis on the jet from square integrability
+of $`\partial s u`, for a compatible {lean}`J` and a trajectory converging uniformly to
 nondegenerate orbits at both ends
-(`TauCeti.SymplecticForm.exists_mem_ker_floerSobolevOperator_valueL_eq`). For the exponents
-`q > 2` of the gluing theorem it holds, for instance, when `∂s u` and its first derivatives decay
-exponentially along both ends. -/
+({name}`TauCeti.SymplecticForm.exists_mem_ker_floerSobolevOperator_valueL_eq`). For the exponents
+$`q > 2` of the gluing theorem it holds, for instance, when $`\partial s u` and its first
+derivatives decay exponentially along both ends. -/
 theorem exists_mem_ker_floerSobolevOperator_coe_eq_toLp_jet (ω : SymplecticForm V)
     {q : ℝ≥0∞} [Fact (1 ≤ q)] (hq : q ≠ ∞) {H : ℝ → V → ℝ}
     (hH : ContDiff ℝ 2 (Function.uncurry H)) {J : ℝ → V → V →L[ℝ] V}
@@ -210,14 +219,15 @@ theorem exists_mem_ker_floerSobolevOperator_coe_eq_toLp_jet (ω : SymplecticForm
   rw [h₁, h₃, Pi.zero_apply, h₂]
   exact floerJetCoeff_jet_fderiv_eq_zero ω hH hJ hu hF z
 
-/-- **A one-dimensional kernel is the translation line.** Under the hypotheses of
-`TauCeti.SymplecticForm.exists_mem_ker_floerSobolevOperator_coe_eq_toLp_jet`, suppose that `u` is
-not stationary, `∂s u ≠ 0` somewhere, and that the kernel of the realization
-`D_u : W^{1,q}(ℝ × S¹, V) → L^q(ℝ × S¹, V)` has dimension one. Then that kernel is the line
-spanned by the nonzero class of the jet of the infinitesimal translation `∂s u`. This applies when
-`D_u` is onto with index one (`ContinuousLinearMap.finrank_ker_eq_iff_index_eq`), as for the
-trajectories counted by the Floer differential: their moduli spaces are one-dimensional, and the
-translation action of `ℝ` accounts for the whole tangent space. -/
+/-- *A one-dimensional kernel is the translation line.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_mem_ker_floerSobolevOperator_coe_eq_toLp_jet`, suppose that
+{lean}`u` is not stationary, $`\partial s u \ne 0` somewhere, and that the kernel of the realization
+$`D_u : W^{1,q}(\mathbb{R} \times S^1, V) \to L^q(\mathbb{R} \times S^1, V)` has dimension one. Then
+that kernel is the line spanned by the nonzero class of the jet of the infinitesimal translation
+$`\partial s u`. This applies when $`D_u` is onto with index one
+({name}`ContinuousLinearMap.finrank_ker_eq_iff_index_eq`), as for the trajectories counted by the
+Floer differential: their moduli spaces are one-dimensional, and the translation action of
+$`\mathbb{R}` accounts for the whole tangent space. -/
 theorem exists_ker_floerSobolevOperator_eq_span_singleton_of_finrank_eq_one (ω : SymplecticForm V)
     {q : ℝ≥0∞} [Fact (1 ≤ q)] (hq : q ≠ ∞) {H : ℝ → V → ℝ}
     (hH : ContDiff ℝ 2 (Function.uncurry H)) {J : ℝ → V → V →L[ℝ] V}

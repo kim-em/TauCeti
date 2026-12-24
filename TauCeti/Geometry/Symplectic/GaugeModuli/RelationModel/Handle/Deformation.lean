@@ -8,23 +8,25 @@ module
 public import TauCeti.Geometry.Symplectic.GaugeModuli.RelationModel.Handle.Basic
 public import TauCeti.RepresentationTheory.SurfaceGroup.SpecialUnitary.Deformation
 
+set_option doc.verso true
+
 /-!
 # Infinitesimal restriction across a one-handle
 
-In a one-handle normal form the incoming holonomies `x` extend to the outgoing tuple
-`Fin.snoc x (C, 1)`. A deformation of the handle consists of a cocycle at `x` and an arbitrary
-variation of `C`; the variation of the last holonomy is zero. Quotienting these deformations by
+In a one-handle normal form the incoming holonomies $`x` extend to the outgoing tuple
+$`(x, (C, 1))`. A deformation of the handle consists of a cocycle at $`x` and an arbitrary
+variation of $`C`; the variation of the last holonomy is zero. Quotienting these deformations by
 infinitesimal simultaneous conjugation gives the first deformation cohomology of the handle.
 
 Restriction to the outgoing surface is injective on this cohomology. For a primitive twist its
-dimension is `(2g - 1)(r² - 1)`, half the sum of the dimensions of the first deformation
+dimension is $`(2g - 1)(r^2 - 1)`, half the sum of the dimensions of the first deformation
 cohomologies of the two ends. These are linear statements about the holonomy model; they provide
 the deformation calculation for the elementary correspondence, without asserting a smooth or
 symplectic structure on the orbit space.
 
 ## References
 
-* K. Wehrheim and C. T. Woodward, *Floer field theory for coprime rank and degree*,
+* K. Wehrheim and C. T. Woodward, _Floer field theory for coprime rank and degree_,
   arXiv:1601.04924, Lemmas 3.4.4 and 3.4.5.
 -/
 
@@ -48,7 +50,7 @@ variable {ζ : ℂ}
 abbrev HandleCocycles (x : relationSet r ζ g) :=
   surfaceCocycles x × specialUnitaryLieAlgebra (Fin r)
 
-/-- Restriction of a handle cocycle to the outgoing surface appends `(v, 0)`. -/
+/-- Restriction of a handle cocycle to the outgoing surface appends $`(v, 0)`. -/
 noncomputable def handleOutgoingCocycles (x : relationSet r ζ g)
     (C : specialUnitaryGroup (Fin r) ℂ) :
     HandleCocycles x →ₗ[ℝ] surfaceCocycles (handleExtend r ζ g (x, C)) where
@@ -223,9 +225,10 @@ theorem handleCoboundary_injective (hζ : IsPrimitiveRoot ζ r) (x : relationSet
   intro Y Z h
   exact surfaceCoboundary_injective hζ x (congrArg Prod.fst h)
 
-/-- For a primitive twist the vertical infinitesimal deformations form a copy of `𝔰𝔲(r)`.
-Together with `range_handleVerticalH1` and `handleIncomingH1_surjective`, this gives the short
-exact sequence from the core variations to handle cohomology to incoming surface cohomology. -/
+/-- For a primitive twist the vertical infinitesimal deformations form a copy of
+$`\mathfrak{su}(r)`. Together with {name}`range_handleVerticalH1` and
+{name}`handleIncomingH1_surjective`, this gives the short exact sequence from the core variations to
+handle cohomology to incoming surface cohomology. -/
 theorem handleVerticalH1_injective (hζ : IsPrimitiveRoot ζ r) (x : relationSet r ζ g)
     (C : specialUnitaryGroup (Fin r) ℂ) : Function.Injective (handleVerticalH1 x C) := by
   rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
@@ -237,7 +240,7 @@ theorem handleVerticalH1_injective (hζ : IsPrimitiveRoot ζ r) (x : relationSet
   simpa [hY0] using (congrArg Prod.snd hY).symm
 
 /-- For a primitive twist the handle deformation cohomology has dimension
-`(2g - 1)(r² - 1)`. This statement also covers rank one and every nonempty genus-zero case. -/
+$`(2g - 1)(r^2 - 1)`. This statement also covers rank one and every nonempty genus-zero case. -/
 theorem finrank_handleH1 (hζ : IsPrimitiveRoot ζ r) (x : relationSet r ζ g)
     (C : specialUnitaryGroup (Fin r) ℂ) :
     finrank ℝ (HandleH1 x C) = (2 * g - 1) * (r * r - 1) := by

@@ -11,94 +11,104 @@ public import TauCeti.Geometry.Symplectic.Lagrangian.Hamiltonian
 public import TauCeti.Geometry.Manifold.Instances.Icc.Curve.Basic
 import TauCeti.Geometry.Manifold.Instances.Icc.Curve.Integral
 import TauCeti.Geometry.Symplectic.Floer.CylinderAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuation strips with boundary on a Hamiltonian isotopy
 
-Let `σ = -dθ` be a nondegenerate exact two-form on `M`, let the diffeotopy `φ_t`, `t ∈ [0, 1]`,
-have a Hamiltonian `F` for `σ`, read along the motion (`TauCeti.Diffeotopy.HasHamiltonian`), and
-let `f : N → M` be an exact Lagrangian map with primitive `h`, `f^* θ = dh`. The moving exact
-Lagrangian maps `φ_t ∘ f` have the moving primitives
+Let $`\sigma = -d\theta` be a nondegenerate exact two-form on $`M`, let the diffeotopy $`\varphi_t`,
+$`t \in [0, 1]`, have a Hamiltonian $`F` for $`\sigma`, read along the motion
+({name}`TauCeti.Diffeotopy.HasHamiltonian`), and let $`f : N \to M` be an exact Lagrangian map with
+primitive $`h`, $`f^* \theta = dh`. The moving exact Lagrangian maps $`\varphi_t \circ f` have the
+moving primitives
 
-`k (y, t) = h y + ∫₀ᵗ (θ(X_u (φ_u (f y))) - F (f y, u)) du`
+$`k(y, t) = h(y) + \int_0^t (\theta(X_u(\varphi_u(f(y)))) - F(f(y), u))\, du`
 
-(`IsExactLagrangianMap.exists_timeSlice_comp_of_hasHamiltonian`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`, as all the theorems below), where `X_u` is the velocity
-field of the isotopy. Along a strip whose boundary moves with the isotopy, reparametrized by a time
-function `β : ℝ → [0, 1]`, the boundary contributes to the energy through the moving-primitive term
-`TauCeti.movingPrimitiveTerm` of the family `s ↦ φ_{β s} ∘ f`.
-For the primitive `-θ` of `σ` and the primitives `-k (·, β s)` it is
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsExactLagrangianMap.exists_timeSlice_comp_of_hasHamiltonian)}`IsExactLagrangianMap.exists_timeSlice_comp_of_hasHamiltonian`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, as all the theorems below), where
+$`X_u` is the velocity field of the isotopy. Along a strip whose boundary moves with the isotopy,
+reparametrized by a time function $`\beta : \mathbb{R} \to [0, 1]`, the boundary contributes to the
+energy through the moving-primitive term {name}`TauCeti.movingPrimitiveTerm` of the family
+$`s \mapsto \varphi_{\beta s} \circ f`. For the primitive $`-\theta` of $`\sigma` and the primitives
+$`-k(\cdot, \beta s)` it is
 
-`-θ(∂_s φ_{β s} (f y)) + ∂_s k (y, β s) = -β' θ(X) + β' (θ(X) - F) = -β' s F (f y, β s)`
+$`-\theta(\partial_s \varphi_{\beta s}(f(y))) + \partial_s k(y, \beta s) = -\beta' \theta(X) + \beta' (\theta(X) - F) = -\beta'(s) F(f(y), \beta s)`
 
-(`IsExactLagrangianMap.exists_movingPrimitiveTerm_eq_of_hasHamiltonian`): the `θ`-terms cancel and
-only the Hamiltonian, read along the motion at the boundary point, is left. At the parameters
-where `β` meets an end of `[0, 1]` the speed `β' s` vanishes, so the formula needs the time
-derivative of `k` only at interior times.
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsExactLagrangianMap.exists_movingPrimitiveTerm_eq_of_hasHamiltonian)}`IsExactLagrangianMap.exists_movingPrimitiveTerm_eq_of_hasHamiltonian`):
+the $`\theta`-terms cancel and only the Hamiltonian, read along the motion at the boundary point, is
+left. At the parameters where $`\beta` meets an end of $`[0, 1]` the speed $`\beta' s` vanishes, so
+the formula needs the time derivative of $`k` only at interior times.
 
 Inserted in the energy identity of continuation strips with moving Lagrangian boundary
-(`integral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral_add`), this gives the
-energy of a continuation strip from a fixed exact Lagrangian `L₀` to the moving `φ_{β s}(L₁)`:
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral_add)}`integral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral_add`),
+this gives the energy of a continuation strip from a fixed exact Lagrangian $`L_0` to the moving
+$`\varphi_{\beta s}(L_1)`:
 
-`E(u; [a, b] × [0, 1]) = A_a - A_b - ∫ ∂_s H(u) + ∫ₐᵇ β' s · F (f₁ (c₁ s), β s) ds`,
+$`E(u; [a, b] \times [0, 1]) = A_a - A_b - \int \partial_s H(u) + \int_a^b \beta'(s) \cdot F(f_1(c_1(s)), \beta s)\, ds`,
 
-where `u (s, 1) = φ_{β s} (f₁ (c₁ s))` and `A_s` is the action of the path `u (s, ·)` computed with
-the moving primitive at time `β s`. The theorem
-`integral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral_add_of_movingPrimitiveTerm`
-states this for any moving primitives `k` with these moving-primitive terms. With
-`H_t = F_t ∘ φ_t⁻¹` the Hamiltonian at the current position, the last term is
-`∫ β' s · H_{β s} (u (s, 1)) ds`, which is bounded by the oscillation of `H` when `β` is monotone.
-This is the action and energy bookkeeping of the continuation maps between the Floer complexes of
-`(L₀, L₁)` and `(L₀, φ₁(L₁))`.
+where $`u(s, 1) = \varphi_{\beta s}(f_1(c_1(s)))` and $`A_s` is the action of the path
+$`u (s, \cdot)` computed with the moving primitive at time $`\beta s`. The theorem
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral_add_of_movingPrimitiveTerm)}`integral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral_add_of_movingPrimitiveTerm`
+states this for any moving primitives $`k` with these moving-primitive terms. With
+$`H_t = F_t \circ \varphi_t^{-1}` the Hamiltonian at the current position, the last term is
+$`\int \beta'(s) \cdot H_{\beta s}(u(s, 1))\, ds`, which is bounded by the oscillation of $`H` when
+$`\beta` is monotone. This is the action and energy bookkeeping of the continuation maps between the
+Floer complexes of $`(L_0, L_1)` and $`(L_0, \varphi_1(L_1))`.
 
-**Energy bounds.** The boundary term has no sign, but it is bounded when `β` is monotone. If
-`F ≤ B` at the boundary point at the current time, `F (f₁ (c₁ s), β s) ≤ B (β s)`, then
-`β' s · F (f₁ (c₁ s), β s) ≤ β' s · B (β s)`, and substituting `t = β s` bounds the boundary term
-over `[a, b]` by `∫ B` from `β a` to `β b`. With the energy identity and the nonnegativity of the
-energy of Floer solutions this gives:
+*Energy bounds.* The boundary term has no sign, but it is bounded when $`\beta` is monotone. If
+$`F \le B` at the boundary point at the current time, $`F(f_1(c_1(s)), \beta s) \le B(\beta s)`,
+then $`\beta'(s) \cdot F(f_1(c_1(s)), \beta s) \le \beta'(s) \cdot B(\beta s)`, and substituting
+$`t = \beta s` bounds the boundary term over $`[a, b]` by $`\int B` from $`\beta a` to $`\beta b`.
+With the energy identity and the nonnegativity of the energy of Floer solutions this gives:
 
-* over a rectangle, `A_b ≤ A_a - ∫ ∂_s H(u) + ∫_{β a}^{β b} B`;
-* for a Floer strip `u` with a time-dependent Hamiltonian `H_t`, whose reparametrization moves from
-  `β = 0` on `s ≤ a` to `β = 1` on `s ≥ b` and whose paths converge in `C¹` to chords `x₀` from
-  `L₀` to `L₁` at `-∞` and `x₁` from `L₀` to `φ₁(L₁)` at `+∞`, the action shift
-  `A(x₁) ≤ A(x₀) + ∫₀¹ B` and the energy bound `E(u) ≤ A(x₀) - A(x₁) + ∫₀¹ B`.
+* over a rectangle, $`A_b \le A_a - \int \partial_s H(u) + \int_{\beta a}^{\beta b} B`;
+* for a Floer strip $`u` with a time-dependent Hamiltonian $`H_t`, whose reparametrization moves
+  from $`\beta = 0` on $`s \le a` to $`\beta = 1` on $`s \ge b` and whose paths converge in $`C^1`
+  to chords $`x_0` from $`L_0` to $`L_1` at $`-\infty` and $`x_1` from $`L_0` to $`\varphi_1(L_1)`
+  at $`+\infty`, the action shift $`A(x_1) \le A(x_0) + \int_0^1 B` and the energy bound
+  $`E(u) \le A(x_0) - A(x_1) + \int_0^1 B`.
 
-The bound `B` is tied to `u` only through the boundary points `f₁ (c₁ s)`. A choice of `B`
-independent of `u`, such as `B t = sup_y F (f₁ y, t)` over the Lagrangian when it is finite, makes
-the energy bound depend on `u` only through its chords, which is the uniform bound that the
-compactness of the moduli spaces of these strips needs. It needs no compactness of `M`: it is
-enough that `B t = sup_y F (f₁ y, t)` is finite and integrable on `[0, 1]`. This holds, for
-example, when `F` is bounded above along the Lagrangian uniformly in `t`, as when the Hamiltonian
+The bound $`B` is tied to $`u` only through the boundary points $`f_1(c_1(s))`. A choice of $`B`
+independent of $`u`, such as $`B(t) = \sup_y F(f_1(y), t)` over the Lagrangian when it is finite,
+makes the energy bound depend on $`u` only through its chords, which is the uniform bound that the
+compactness of the moduli spaces of these strips needs. It needs no compactness of $`M`: it is
+enough that $`B(t) = \sup_y F(f_1(y), t)` is finite and integrable on $`[0, 1]`. This holds, for
+example, when $`F` is bounded above along the Lagrangian uniformly in $`t`, as when the Hamiltonian
 is constant outside a compact set. On a compact manifold a coarser such choice is
-`B t = max_x F (x, t)`, over all of `M`, and the bound becomes the positive part
-`E⁺ = ∫₀¹ max_x F (x, t) dt` of the Hofer norm of the isotopy (`TauCeti.hoferPlus`).
+$`B t = \max_x F (x, t)`, over all of $`M`, and the bound becomes the positive part
+$`E^+ = \int_0^1 \max_x F(x, t)\, dt` of the Hofer norm of the isotopy ({name}`TauCeti.hoferPlus`).
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `IsExactLagrangianMap.exists_movingPrimitiveTerm_eq_of_hasHamiltonian`: the moving-primitive
-  term of `s ↦ φ_{β s} ∘ f` is `-β' s F (f y, β s)`.
-* `integral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral_add_of_movingPrimitiveTerm`:
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsExactLagrangianMap.exists_movingPrimitiveTerm_eq_of_hasHamiltonian)}`IsExactLagrangianMap.exists_movingPrimitiveTerm_eq_of_hasHamiltonian`:
+  the moving-primitive term of $`s \mapsto \varphi_{\beta s} \circ f` is
+  $`-\beta'(s) F(f(y), \beta s)`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral_add_of_movingPrimitiveTerm)}`integral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral_add_of_movingPrimitiveTerm`:
   the energy identity of a continuation strip with boundary on a Hamiltonian isotopy, for moving
   primitives with the moving-primitive terms above.
-* `lagrangianPathAction_le_lagrangianPathAction_sub_integral_add_of_movingPrimitiveTerm`: the
-  action shift over a rectangle.
-* `lagrangianPathAction_le_lagrangianPathAction_add_of_tendsto_of_movingPrimitiveTerm` and
-  `lintegral_floerEnergyDensity_le_lagrangianPathAction_sub_add_of_movingPrimitiveTerm`: the action
-  shift and the energy bound of a Floer strip between its asymptotic chords.
-* `lagrangianPathAction_le_lagrangianPathAction_add_hoferPlus_of_movingPrimitiveTerm` and
-  `lintegral_floerEnergyDensity_le_lagrangianPathAction_sub_add_hoferPlus_of_movingPrimitiveTerm`:
-  the same bounds in terms of `E⁺` on a compact manifold.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_sub_integral_add_of_movingPrimitiveTerm)}`lagrangianPathAction_le_lagrangianPathAction_sub_integral_add_of_movingPrimitiveTerm`:
+  the action shift over a rectangle.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_add_of_tendsto_of_movingPrimitiveTerm)}`lagrangianPathAction_le_lagrangianPathAction_add_of_tendsto_of_movingPrimitiveTerm`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_le_lagrangianPathAction_sub_add_of_movingPrimitiveTerm)}`lintegral_floerEnergyDensity_le_lagrangianPathAction_sub_add_of_movingPrimitiveTerm`:
+  the action shift and the energy bound of a Floer strip between its asymptotic chords.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lagrangianPathAction_le_lagrangianPathAction_add_hoferPlus_of_movingPrimitiveTerm)}`lagrangianPathAction_le_lagrangianPathAction_add_hoferPlus_of_movingPrimitiveTerm`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_le_lagrangianPathAction_sub_add_hoferPlus_of_movingPrimitiveTerm)}`lintegral_floerEnergyDensity_le_lagrangianPathAction_sub_add_hoferPlus_of_movingPrimitiveTerm`:
+  the same bounds in terms of $`E^+` on a compact manifold.
 
 ## References
 
-* D. Auroux, *A beginner's introduction to Fukaya categories*, arXiv:1301.7056, §1.2 (the action
+* D. Auroux, _A beginner's introduction to Fukaya categories_, arXiv:1301.7056, §1.2 (the action
   of chords between exact Lagrangians and the energy of strips).
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, Zurich Lectures in Advanced
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, Zurich Lectures in Advanced
   Mathematics, EMS, 2008, Section 8 (action and energy for exact Lagrangian Floer theory, with
   moving Lagrangian boundary conditions).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University
   Press, 2017, Section 9.2 (exact Lagrangians under Hamiltonian isotopies).
 -/
 
@@ -122,18 +132,21 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologic
   {σ : SmoothTwoForm I M} {hσ : σ.IsNondegenerate} {θ : SmoothForm I M ℝ 1}
   {F : M × unitInterval → ℝ}
 
-/-- **The moving-primitive term of a Hamiltonian isotopy.** Let `σ = -dθ`, let the diffeotopy
-`φ_t` have a Hamiltonian `F` for `σ`, read along the motion, and let the smooth map `f` be an
-exact Lagrangian map with primitive `h`. Then the moving primitives `k (·, t)` of the exact
-Lagrangian maps `φ_t ∘ f` can be chosen, as one smooth function on `N × [0, 1]` with
-`k (·, 0) = h`, such that for every differentiable time reparametrization `β : ℝ → [0, 1]` the
-moving-primitive term of the family `s ↦ φ_{β s} ∘ f`, for the primitive `-θ` of `σ` and the
-primitives `-k (·, β s)`, is
+/-- *The moving-primitive term of a Hamiltonian isotopy.* Let $`\sigma = -d\theta`, let the
+diffeotopy $`\varphi_t` have a Hamiltonian {lean}`F` for {lean}`σ`, read along the motion, and let
+the smooth map {lean}`f` be an exact Lagrangian map with primitive {lean}`h`. Then the moving
+primitives $`k (\cdot, t)` of the exact Lagrangian maps $`\varphi_t \circ f` can be chosen, as one
+smooth function on $`N \times [0, 1]` with $`k (\cdot, 0) = h`, such that for every differentiable
+time reparametrization $`\beta : \mathbb{R} \to [0, 1]` the moving-primitive term of the family
+$`s \mapsto \varphi_{\beta s} \circ f`, for the primitive $`-\theta` of {lean}`σ` and the primitives
+$`-k(\cdot, \beta s)`, is
 
-`TauCeti.movingPrimitiveTerm (-θ) (φ_{β s} ∘ f) (-k (·, β s)) s y = -β' s · F (f y, β s)`.
+$$`\operatorname{movingPrimitiveTerm}(-\theta, \varphi_{\beta(s)} \circ f,
+  -k(\cdot, \beta(s)))(s, y)
+= -\beta'(s) \cdot F(f(y), \beta(s)).`
 
-So the boundary contribution of a moving Lagrangian `φ_{β s}(L)` to the energy of a strip is the
-Hamiltonian, read along the motion at the boundary point, weighted by the speed of the
+So the boundary contribution of a moving Lagrangian $`\varphi_{\beta s}(L)` to the energy of a strip
+is the Hamiltonian, read along the motion at the boundary point, weighted by the speed of the
 reparametrization. -/
 theorem IsExactLagrangianMap.exists_movingPrimitiveTerm_eq_of_hasHamiltonian {f : N → M} {h : N → ℝ}
     (hL : hσ.IsExactLagrangianMap J θ f h) (hf : ContMDiff J I ∞ f) (hθ : σ = -mextDerivₗ I 1 θ)
@@ -187,22 +200,26 @@ variable [FiniteDimensional ℝ E]
   {E₀ H₀ N₀ : Type*} [NormedAddCommGroup E₀] [NormedSpace ℝ E₀] [TopologicalSpace H₀]
   {I₀ : ModelWithCorners ℝ E₀ H₀} [TopologicalSpace N₀] [ChartedSpace H₀ N₀]
 
-/-- **The energy identity of a continuation strip with boundary on a Hamiltonian isotopy.** Let
-`σ = -dθ` be nondegenerate on a finite-dimensional manifold, `H` a `C¹` family of Hamiltonians
-`H(s, t, x)` and `u` a `C²` map. Let `L₀` be the image of a differentiable map `i₀` with
-`i₀^* θ = d h₀`, and let the second boundary condition move with the diffeotopy `φ_t`:
-`u(s, 1) = φ_{β s}(f₁ (c₁ s))` for a `C¹` time reparametrization `β : ℝ → [0, 1]` and a `C¹` map
-`f₁`. Let `k` be a `C¹` function on `N × [0, 1]` with `(φ_t ∘ f₁)^* θ = d k (·, t)` for every `t`,
-such that the moving-primitive terms of `s ↦ φ_{β s} ∘ f₁`, for the primitive `-θ` of `σ` and the
-primitives `-k (·, β s)`, are `-β' s · F (f₁ y, β s)` for a function `F`. When `φ_t` has the
-Hamiltonian `F`, read along the motion, and `f₁` is an exact Lagrangian map, such a `k` is
-supplied by `IsExactLagrangianMap.exists_movingPrimitiveTerm_eq_of_hasHamiltonian`. Then the Floer
-energy of `u` over `[a, b] × [0, 1]` is
+/-- *The energy identity of a continuation strip with boundary on a Hamiltonian isotopy.* Let
+$`\sigma = -d\theta` be nondegenerate on a finite-dimensional manifold, {lean}`H` a $`C^1` family of
+Hamiltonians $`H(s, t, x)` and {lean}`u` a $`C^2` map. Let $`L_0` be the image of a differentiable
+map {lean}`i₀` with $`i_0^* \theta = d h_0`, and let the second boundary condition move with the
+diffeotopy $`\varphi_t`: $`u(s, 1) = \varphi_{\beta s}(f_1(c_1(s)))` for a $`C^1` time
+reparametrization $`\beta : \mathbb{R} \to [0, 1]` and a $`C^1` map {lean}`f₁`. Let {lean}`k` be a
+$`C^1` function on $`N \times [0, 1]` with $`(\varphi_t \circ f_1)^* \theta = d k(\cdot, t)` for
+every $`t`, such that the moving-primitive terms of $`s \mapsto \varphi_{\beta s} \circ f_1`, for
+the primitive $`-\theta` of {lean}`σ` and the primitives $`-k(\cdot, \beta s)`, are
+$`-\beta'(s) \cdot F(f_1(y), \beta s)` for a function {lean}`F`. When $`\varphi_t` has the
+Hamiltonian {lean}`F`, read along the motion, and {lean}`f₁` is an exact Lagrangian map, such a
+{lean}`k` is supplied by
+{name}`IsExactLagrangianMap.exists_movingPrimitiveTerm_eq_of_hasHamiltonian`. Then the Floer energy
+of {lean}`u` over $`[a, b] \times [0, 1]` is
 
-`A_a - A_b - ∫ ∂_s H(u) + ∫ₐᵇ β' s · F (f₁ (c₁ s), β s) ds`,
+$`A_a - A_b - \int \partial_s H(u) + \int_a^b \beta'(s) \cdot F(f_1(c_1(s)), \beta s)\, ds`,
 
-where `A_s` is the action of the path `u(s, ·)` for `H(s, ·)`, computed with the primitive `-θ` of
-`σ` and the primitives `-h₀` and `-k (·, β s)` of the two Lagrangians. -/
+where $`A_s` is the action of the path $`u(s, \cdot)` for $`H(s, \cdot)`, computed with the
+primitive $`-\theta` of {lean}`σ` and the primitives $`-h_0` and $`-k(\cdot, \beta s)` of the two
+Lagrangians. -/
 theorem
     integral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral_add_of_movingPrimitiveTerm
     (hσ : σ.IsNondegenerate) (hθ : σ = -mextDerivₗ I 1 θ) {H : ℝ × ℝ → M → ℝ}
@@ -248,10 +265,11 @@ theorem
 /-! ### Energy bounds -/
 
 omit [FiniteDimensional ℝ E] in
-/-- Along a filter on which the time reparametrization `β` is eventually `t₀`, the actions of the
-paths `u(s, ·)` from `L₀` to the moving Lagrangian `φ_{β s}(L₁)`, computed with the primitives
-`-h₀` and `-k (·, β s)`, converge to the action of the limit path for the primitives `-h₀` and
-`-k (·, t₀)` when the paths converge in `C¹` and the lifts of their endpoints converge. -/
+/-- Along a filter on which the time reparametrization {lean}`β` is eventually {lean}`t₀`, the
+actions of the paths $`u(s, \cdot)` from $`L_0` to the moving Lagrangian $`\varphi_{\beta s}(L_1)`,
+computed with the primitives $`-h_0` and $`-k(\cdot, \beta s)`, converge to the action of the limit
+path for the primitives $`-h_0` and $`-k (\cdot, t_0)` when the paths converge in $`C^1` and the
+lifts of their endpoints converge. -/
 private theorem tendsto_lagrangianPathAction_of_eventually_eq {H : ℝ → M → ℝ}
     (hH : Continuous (uncurry H)) {u : ℝ × ℝ → M} (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 u)
     {h₀ : N₀ → ℝ} (hh₀ : Continuous h₀) {k : N × unitInterval → ℝ} (hk : Continuous k)
@@ -273,15 +291,17 @@ private theorem tendsto_lagrangianPathAction_of_eventually_eq {H : ℝ → M →
   filter_upwards [hβl] with s hs
   rw [hs]
 
-/-- **The action shift of a continuation strip with boundary on a Hamiltonian isotopy.** Under the
+/-- *The action shift of a continuation strip with boundary on a Hamiltonian isotopy.* Under the
 hypotheses of
-`integral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral_add_of_movingPrimitiveTerm`,
-let the time reparametrization `β` be monotone and `F` continuous, and let `u` solve the Floer
-equation `∂_s u + J_z (∂_t u - X_{H_z}(u)) = 0` on `[a, b] × [0, 1]` for almost complex structures
-`J_z` tamed by `σ`. If the Hamiltonian at the boundary point is bounded by a function `B` of the
-current time, `F (f₁ (c₁ s), β s) ≤ B (β s)` for `s ∈ [a, b]`, with `B` integrable between `β a`
-and `β b`, then the action of the path at `s = b` is at most the action of the path at `s = a`,
-minus the integral of `∂_s H` along `u`, plus `∫ B` from `β a` to `β b`. -/
+{name}`integral_floerEnergyDensity_eq_lagrangianPathAction_sub_sub_integral_add_of_movingPrimitiveTerm`,
+let the time reparametrization {lean}`β` be monotone and {lean}`F` continuous, and let {lean}`u`
+solve the Floer equation $`\partial_s u + J_z (\partial_t u - X_{H_z}(u)) = 0` on
+$`[a, b] \times [0, 1]` for almost complex structures $`J_z` tamed by {lean}`σ`. If the Hamiltonian
+at the boundary point is bounded by a function {lean}`B` of the current time,
+$`F(f_1(c_1(s)), \beta s) \le B(\beta s)` for $`s \in [a, b]`, with {lean}`B` integrable between
+{lean}`β a` and {lean}`β b`, then the action of the path at $`s = b` is at most the action of the
+path at $`s = a`, minus the integral of $`\partial_s H` along {lean}`u`, plus $`\int B` from
+{lean}`β a` to {lean}`β b`. -/
 theorem lagrangianPathAction_le_lagrangianPathAction_sub_integral_add_of_movingPrimitiveTerm
     (hσ : σ.IsNondegenerate) (hθ : σ = -mextDerivₗ I 1 θ) {H : ℝ × ℝ → M → ℝ}
     (hH : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) {u : ℝ × ℝ → M}
@@ -321,23 +341,28 @@ theorem lagrangianPathAction_le_lagrangianPathAction_sub_integral_add_of_movingP
     (hF.comp ((hf₁.continuous.comp hc₁.continuous).prodMk hβ.continuous)) hab hB hFB
   linarith
 
-/-- **The action shift of a Floer strip with boundary on a Hamiltonian isotopy.** Let `σ = -dθ`
-be nondegenerate on a finite-dimensional manifold, `H` a `C¹` time-dependent Hamiltonian and `u` a
-`C²` map. Let `L₀` be the image of a differentiable map `i₀` with `i₀^* θ = d h₀`, and let the
-second boundary condition move with the diffeotopy `φ_t`: `u(s, 1) = φ_{β s}(f₁ (c₁ s))` for a
-monotone `C¹` time reparametrization `β : ℝ → [0, 1]` with `β = 0` on `s ≤ a` and `β = 1` on
-`s ≥ b`. Let `k` be a `C¹` function on `N × [0, 1]` with `(φ_t ∘ f₁)^* θ = d k (·, t)` for every
-`t`, such that the moving-primitive terms of `s ↦ φ_{β s} ∘ f₁` are `-β' s · F (f₁ y, β s)` for a
-continuous `F`; when `φ_t` has the Hamiltonian `F`, read along the motion, and `f₁` is an exact
-Lagrangian map, such a `k` is supplied by
-`IsExactLagrangianMap.exists_movingPrimitiveTerm_eq_of_hasHamiltonian`. Suppose that `u` solves the
-Floer equation `∂_s u + J_z (∂_t u - X_{H_t}(u)) = 0` on `ℝ × [0, 1]` for almost complex
-structures `J_z` tamed by `σ`, and that its paths `u(s, ·)` converge in `C¹` to `x₀` as `s → -∞`
-and to `x₁` as `s → ∞`, with the lifts of their endpoints converging to `p₀`, `p₁` and to `q₀`,
-`q₁`. If `F (f₁ (c₁ s), β s) ≤ B (β s)` for `s ∈ [a, b]`, with `B` integrable on `[0, 1]`, then the
-action of `x₁`, a path from `L₀` to `φ₁(L₁)`, is at most the action of `x₀`, a path from `L₀` to
-`L₁`, plus `∫₀¹ B`. The actions are computed with the primitive `-θ` of `σ` and the primitives
-`-h₀` of `L₀` and `-k (·, 0)` of `L₁`, respectively `-k (·, 1)` of `φ₁(L₁)`. -/
+/-- *The action shift of a Floer strip with boundary on a Hamiltonian isotopy.* Let
+$`\sigma = -d\theta` be nondegenerate on a finite-dimensional manifold, {lean}`H` a $`C^1`
+time-dependent Hamiltonian and {lean}`u` a $`C^2` map. Let $`L_0` be the image of a differentiable
+map {lean}`i₀` with $`i_0^* \theta = d h_0`, and let the second boundary condition move with the
+diffeotopy $`\varphi_t`: $`u(s, 1) = \varphi_{\beta s}(f_1(c_1(s)))` for a monotone $`C^1` time
+reparametrization $`\beta : \mathbb{R} \to [0, 1]` with $`\beta = 0` on $`s \le a` and $`\beta = 1`
+on $`s \ge b`. Let {lean}`k` be a $`C^1` function on $`N \times [0, 1]` with
+$`(\varphi_t \circ f_1)^* \theta = d k(\cdot, t)` for every $`t`, such that the moving-primitive
+terms of $`s \mapsto \varphi_{\beta s} \circ f_1` are $`-\beta'(s) \cdot F(f_1(y), \beta s)` for a
+continuous {lean}`F`; when $`\varphi_t` has the Hamiltonian {lean}`F`, read along the motion, and
+{lean}`f₁` is an exact Lagrangian map, such a {lean}`k` is supplied by
+{name}`IsExactLagrangianMap.exists_movingPrimitiveTerm_eq_of_hasHamiltonian`. Suppose that {lean}`u`
+solves the Floer equation $`\partial_s u + J_z (\partial_t u - X_{H_t}(u)) = 0` on
+$`\mathbb{R} \times [0, 1]` for almost complex structures $`J_z` tamed by {lean}`σ`, and that its
+paths $`u(s, \cdot)` converge in $`C^1` to {lean}`x₀` as $`s \to -\infty` and to {lean}`x₁` as
+$`s \to \infty`, with the lifts of their endpoints converging to {lean}`p₀`, {lean}`p₁` and to
+{lean}`q₀`, {lean}`q₁`. If $`F(f_1(c_1(s)), \beta s) \le B(\beta s)` for $`s \in [a, b]`, with
+{lean}`B` integrable on $`[0, 1]`, then the action of {lean}`x₁`, a path from $`L_0` to
+$`\varphi_1(L_1)`, is at most the action of {lean}`x₀`, a path from $`L_0` to $`L_1`, plus
+$`\int_0^1 B`. The actions are computed with the primitive $`-\theta` of {lean}`σ` and the
+primitives $`-h_0` of $`L_0` and $`-k (\cdot, 0)` of $`L_1`, respectively $`-k (\cdot, 1)` of
+$`\varphi_1(L_1)`. -/
 theorem lagrangianPathAction_le_lagrangianPathAction_add_of_tendsto_of_movingPrimitiveTerm
     (hσ : σ.IsNondegenerate) (hθ : σ = -mextDerivₗ I 1 θ) {H : ℝ → M → ℝ}
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) {u : ℝ × ℝ → M}
@@ -409,12 +434,11 @@ theorem lagrangianPathAction_le_lagrangianPathAction_add_of_tendsto_of_movingPri
   simp only [Function.comp_apply, hβ₀ _ (neg_le.1 hna), hβ₁ _ hnb]
   linarith
 
-/-- **The energy bound of a Floer strip with boundary on a Hamiltonian isotopy.** Under the
-hypotheses of
-`lagrangianPathAction_le_lagrangianPathAction_add_of_tendsto_of_movingPrimitiveTerm`, the energy
-of `u` is at most the action of `x₀` minus the action of `x₁` plus `∫₀¹ B`. The bound depends on
-`u` only through its asymptotic chords and the bound `B`, so all such strips between two given
-chords have uniformly bounded energy. -/
+/-- *The energy bound of a Floer strip with boundary on a Hamiltonian isotopy.* Under the hypotheses
+of {name}`lagrangianPathAction_le_lagrangianPathAction_add_of_tendsto_of_movingPrimitiveTerm`, the
+energy of {lean}`u` is at most the action of {lean}`x₀` minus the action of {lean}`x₁` plus
+$`\int_0^1 B`. The bound depends on {lean}`u` only through its asymptotic chords and the bound
+{lean}`B`, so all such strips between two given chords have uniformly bounded energy. -/
 theorem lintegral_floerEnergyDensity_le_lagrangianPathAction_sub_add_of_movingPrimitiveTerm
     (hσ : σ.IsNondegenerate) (hθ : σ = -mextDerivₗ I 1 θ) {H : ℝ → M → ℝ}
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) {u : ℝ × ℝ → M}
@@ -503,9 +527,9 @@ section Compact
 variable [CompactSpace M]
 
 omit [IsManifold I ∞ M] [FiniteDimensional ℝ E] in
-/-- On a compact manifold, the bound `B t = max_x F (x, t)` of a continuous `F`, with time extended
-constantly outside `[0, 1]`, is integrable on `[0, 1]`, bounds `F` and has integral `E⁺` over
-`[0, 1]`. -/
+/-- On a compact manifold, the bound $`B t = \max_x F (x, t)` of a continuous {lean}`F`, with time
+extended constantly outside $`[0, 1]`, is integrable on $`[0, 1]`, bounds {lean}`F` and has integral
+$`E^+` over $`[0, 1]`. -/
 private theorem intervalIntegrable_iSup_and_le_iSup_and_integral_eq_hoferPlus (hF : Continuous F) :
     IntervalIntegrable (fun t ↦ ⨆ x, F (x, projIcc 0 1 zero_le_one t)) volume 0 1 ∧
       (∀ y (t : unitInterval), F (y, t) ≤ ⨆ x, F (x, projIcc 0 1 zero_le_one t)) ∧
@@ -518,14 +542,14 @@ private theorem intervalIntegrable_iSup_and_le_iSup_and_integral_eq_hoferPlus (h
     exact (hF.comp (continuous_id.prodMk continuous_const)).le_ciSup_of_compactSpace y
   · exact (hoferPlus_eq_intervalIntegral _).symm
 
-/-- **The action shift of a Floer strip with boundary on a Hamiltonian isotopy is at most `E⁺`.**
+/-- *The action shift of a Floer strip with boundary on a Hamiltonian isotopy is at most $`E^+`.*
 Under the hypotheses of
-`lagrangianPathAction_le_lagrangianPathAction_add_of_tendsto_of_movingPrimitiveTerm` without the
-bound `B`, on a compact manifold, the action of `x₁` is at most the action of `x₀` plus
-`E⁺ = ∫₀¹ max_x F (x, t) dt` (`TauCeti.hoferPlus`, with time extended constantly outside
-`[0, 1]`). Since each `φ_t` is a bijection, `max_x F (x, t)` is also the maximum of the
-Hamiltonian `F_t ∘ φ_t⁻¹` at the current position, so `E⁺` is the positive part of the Hofer norm
-of the isotopy. -/
+{name}`lagrangianPathAction_le_lagrangianPathAction_add_of_tendsto_of_movingPrimitiveTerm` without
+the bound $`B`, on a compact manifold, the action of {lean}`x₁` is at most the action of {lean}`x₀`
+plus $`E^+ = \int_0^1 \max_x F(x, t)\, dt` ({name}`TauCeti.hoferPlus`, with time extended constantly
+outside $`[0, 1]`). Since each $`\varphi_t` is a bijection, $`\max_x F (x, t)` is also the maximum
+of the Hamiltonian $`F_t \circ \varphi_t^{-1}` at the current position, so $`E^+` is the positive
+part of the Hofer norm of the isotopy. -/
 theorem lagrangianPathAction_le_lagrangianPathAction_add_hoferPlus_of_movingPrimitiveTerm
     (hσ : σ.IsNondegenerate) (hθ : σ = -mextDerivₗ I 1 θ) {H : ℝ → M → ℝ}
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) {u : ℝ × ℝ → M}
@@ -565,11 +589,11 @@ theorem lagrangianPathAction_le_lagrangianPathAction_add_hoferPlus_of_movingPrim
     hu hi₀ hh₀ hL₀ hc₀ hf₁ hk hkL hβ hβm hβ₀ hβ₁ hK hF hc₁ hu₀ hu₁ Jz hJ hfloer hlim₀ hlim₁ hp₀ hp₁
     hq₀ hq₁ hc fun s _ ↦ hle _ _
 
-/-- **The energy bound of a Floer strip with boundary on a Hamiltonian isotopy, in terms of
-`E⁺`.** Under the hypotheses of
-`lagrangianPathAction_le_lagrangianPathAction_add_hoferPlus_of_movingPrimitiveTerm`, the energy of
-`u` is at most the action of `x₀` minus the action of `x₁` plus
-`E⁺ = ∫₀¹ max_x F (x, t) dt`. So all such strips between two given chords have uniformly
+/-- *The energy bound of a Floer strip with boundary on a Hamiltonian isotopy, in terms of $`E^+`.*
+Under the hypotheses of
+{name}`lagrangianPathAction_le_lagrangianPathAction_add_hoferPlus_of_movingPrimitiveTerm`, the
+energy of {lean}`u` is at most the action of {lean}`x₀` minus the action of {lean}`x₁` plus
+$`E^+ = \int_0^1 \max_x F(x, t)\, dt`. So all such strips between two given chords have uniformly
 bounded energy. -/
 theorem
     lintegral_floerEnergyDensity_le_lagrangianPathAction_sub_add_hoferPlus_of_movingPrimitiveTerm

@@ -6,34 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Polar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected levels of planar central forces
 
-Let `V` be a plane with an orthonormal basis `b`, and let `H(q, p) = ‖p‖² / (2m) + U(‖q‖)` be a
-central-force Hamiltonian with angular momentum `L = q₁p₂ - q₂p₁`. Fixing `L = ℓ` reduces the
-motion to the half-line `r > 0`, with the radial Hamiltonian `p_r² / (2m) + U_ℓ(r)` and the
-effective potential `U_ℓ(r) = ℓ² / (2 m r²) + U(r)`. This file compares the connectedness of the
-common level `{q ≠ 0, H = E, L = ℓ}` of the planar problem with that of the radial level
-`{r > 0, p_r² / (2m) + U_ℓ(r) = E}`.
+Let $`V` be a plane with an orthonormal basis $`b`, and let $`H(q, p) = \|p\|^2 / (2m) + U(\|q\|)`
+be a central-force Hamiltonian with angular momentum $`L = q_1p_2 - q_2p_1`. Fixing
+$`L = \mathcal{l}` reduces the motion to the half-line $`r > 0`, with the radial Hamiltonian
+$`p_r^2 / (2m) + U_{\mathcal{l}}(r)` and the effective potential
+$`U_{\mathcal{l}}(r) = \mathcal{l}^2 / (2 m r^2) + U(r)`. This file compares the connectedness of
+the common level $`\{q \ne 0,\ H = E,\ L = \mathcal{l}\}` of the planar problem with that of the
+radial level $`\{r > 0,\ p_r^2 / (2m) + U_{\mathcal{l}}(r) = E\}`.
 
 * The common level is connected exactly when the radial level is
-  (`TauCeti.isConnected_setOf_centralForceHamiltonian_eq_iff`). The polar canonical
-  parametrization `TauCeti.polarCanonical` carries the product of the radial level with the line
-  of angles onto the common level, and the radial projection `(q, p) ↦ (‖q‖, ⟪q, p⟫ / ‖q‖)`
-  carries the common level back onto the radial level.
+  ({forward}`TauCeti.isConnected_setOf_centralForceHamiltonian_eq_iff`). The polar canonical
+  parametrization {name}`TauCeti.polarCanonical` carries the product of the radial level with the
+  line of angles onto the common level, and the radial projection
+  $`(q, p) \mapsto (\|q\|, \langle q, p\rangle / \|q\|)` carries the common level back onto the
+  radial level.
 * A radial level over a potential well is connected
-  (`TauCeti.isConnected_setOf_sq_div_add_eq`): if, for `r > 0`, a potential `f` lies below `E`
-  exactly on an interval `[a, b]` with `0 < a` and `f(a) = E`, then the level
-  `{r > 0, p² / (2m) + f(r) = E}` is the union of the two graphs `p = ±√(2m (E - f(r)))` over
-  `[a, b]`, which meet at the turning point `(a, 0)`.
+  ({forward}`TauCeti.isConnected_setOf_sq_div_add_eq`): if, for $`r > 0`, a potential $`f` lies
+  below $`E` exactly on an interval $`[a, b]` with $`0 < a` and $`f(a) = E`, then the level
+  $`\{r > 0,\ p^2 / (2m) + f(r) = E\}` is the union of the two graphs $`p = \pm\sqrt{2m(E - f(r))}`
+  over $`[a, b]`, which meet at the turning point $`(a, 0)`.
 
 For the Kepler problem these combine into the connectedness of its bound levels,
-`TauCeti.isConnected_setOf_centralForceHamiltonian_kepler_eq`.
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Kepler.Torus")}`TauCeti.isConnected_setOf_centralForceHamiltonian_kepler_eq`.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Sections 4 and 8.
 -/
 
@@ -44,11 +49,11 @@ open scoped InnerProductSpace
 
 namespace TauCeti
 
-/-- **The level of a potential well is connected.** Let `m > 0`, and let `f` be a potential which,
-on the half-line `r > 0`, lies below the energy `E` exactly on an interval `[a, b]` with `0 < a`,
-is continuous there and has a turning point `f(a) = E`. Then the energy level
-`{(r, p) | r > 0, p² / (2m) + f(r) = E}` is connected: it is the union of the two graphs
-`p = ±√(2m (E - f(r)))` over `[a, b]`, which meet at `(a, 0)`. -/
+/-- *The level of a potential well is connected.* Let $`m > 0`, and let {lean}`f` be a potential
+which, on the half-line $`r > 0`, lies below the energy {lean}`E` exactly on an interval $`[a, b]`
+with $`0 < a`, is continuous there and has a turning point $`f(a) = E`. Then the energy level
+$`\{(r, p) \mid r > 0,\ p^2 / (2m) + f(r) = E\}` is connected: it is the union of the two graphs
+$`p = \pm\sqrt{2m(E - f(r))}` over $`[a, b]`, which meet at $`(a, 0)`. -/
 theorem isConnected_setOf_sq_div_add_eq {m : ℝ} (hm : 0 < m) {f : ℝ → ℝ} {a b E : ℝ}
     (ha : 0 < a) (hf : ContinuousOn f (Icc a b)) (hfa : f a = E)
     (hle : ∀ r, 0 < r → (f r ≤ E ↔ r ∈ Icc a b)) :
@@ -94,9 +99,9 @@ theorem isConnected_setOf_sq_div_add_eq {m : ℝ} (hm : 0 < m) {f : ℝ → ℝ}
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   (b : OrthonormalBasis (Fin 2) ℝ V)
 
-/-- The point with polar coordinates `(r, p_r, θ, ℓ)`, `r > 0`, lies in the common level
-`{q ≠ 0, H = E, L = ℓ}` exactly when `(r, p_r)` lies in the radial level
-`{r > 0, p_r² / (2m) + U_ℓ(r) = E}`. -/
+/-- The point with polar coordinates $`(r, p_r, \theta, \mathcal{l})`, $`r > 0`, lies in the common
+level $`\{q \ne 0,\ H = E,\ L = \mathcal{l}\}` exactly when $`(r, p_r)` lies in the radial level
+$`\{r > 0,\ p_r^2 / (2m) + U_{\mathcal{l}}(r) = E\}`. -/
 private theorem polarCanonical_mem_level_iff (m : ℝ) (U : ℝ → ℝ) {E ℓ : ℝ} {y : ℝ × ℝ}
     (hy : 0 < y.1) (θ : ℝ) :
     polarCanonical (b 0) (b 1) (y, (θ, ℓ)) ∈ {x : V × V | x.1 ≠ 0 ∧
@@ -113,8 +118,8 @@ private theorem polarCanonical_mem_level_iff (m : ℝ) (U : ℝ → ℝ) {E ℓ 
     angularMomentum_polarCanonical h0 h1 h01 (x := (y, (θ, ℓ))) hy.ne', hq, hy, ne_eq,
     not_false_eq_true, and_true, true_and]
 
-/-- The radial projection carries the common level `{q ≠ 0, H = E, L = ℓ}` onto the radial level
-`{r > 0, p_r² / (2m) + U_ℓ(r) = E}`. -/
+/-- The radial projection carries the common level $`\{q \ne 0,\ H = E,\ L = \mathcal{l}\}` onto the
+radial level $`\{r > 0,\ p_r^2 / (2m) + U_{\mathcal{l}}(r) = E\}`. -/
 private theorem image_radialProjection_level (m : ℝ) (U : ℝ → ℝ) (E ℓ : ℝ) :
     radialProjection '' {x : V × V | x.1 ≠ 0 ∧ centralForceHamiltonian m U x = E ∧
         angularMomentum (b 0) (b 1) x = ℓ} =
@@ -140,8 +145,8 @@ private theorem image_radialProjection_level (m : ℝ) (U : ℝ → ℝ) (E ℓ 
         (radialMomentum_polarCanonical h0 h1 h01 (x := (y, (0, ℓ))) hy.1)
 
 /-- The polar canonical parametrization carries the product of the radial level
-`{r > 0, p_r² / (2m) + U_ℓ(r) = E}` with the line of angles onto the common level
-`{q ≠ 0, H = E, L = ℓ}`. -/
+$`\{r > 0,\ p_r^2 / (2m) + U_{\mathcal{l}}(r) = E\}` with the line of angles onto the common level
+$`\{q \ne 0,\ H = E,\ L = \mathcal{l}\}`. -/
 private theorem image_polarCanonical_level (m : ℝ) (U : ℝ → ℝ) (E ℓ : ℝ) :
     (fun z : (ℝ × ℝ) × ℝ ↦ polarCanonical (b 0) (b 1) (z.1, (z.2, ℓ))) ''
         ({y : ℝ × ℝ | 0 < y.1 ∧ y.2 ^ 2 / (2 * m) + effectivePotential m ℓ U y.1 = E} ×ˢ univ) =
@@ -158,11 +163,11 @@ private theorem image_polarCanonical_level (m : ℝ) (U : ℝ → ℝ) (E ℓ : 
     rw [← image_radialProjection_level b m U E ℓ]
     exact mem_image_of_mem _ hx
 
-/-- **Central-force levels are connected exactly when their radial levels are.** For a central
-force with potential `U`, the common level `{q ≠ 0, H = E, L = ℓ}` of the energy and the angular
-momentum in the plane is connected if and only if the radial level
-`{r > 0, p_r² / (2m) + U_ℓ(r) = E}` of the effective potential `U_ℓ(r) = ℓ² / (2 m r²) + U(r)` is
-connected. -/
+/-- *Central-force levels are connected exactly when their radial levels are.* For a central force
+with potential {lean}`U`, the common level $`\{q \ne 0,\ H = E,\ L = \mathcal{l}\}` of the energy
+and the angular momentum in the plane is connected if and only if the radial level
+$`\{r > 0,\ p_r^2 / (2m) + U_{\mathcal{l}}(r) = E\}` of the effective potential
+$`U_{\mathcal{l}}(r) = \mathcal{l}^2 / (2 m r^2) + U(r)` is connected. -/
 theorem isConnected_setOf_centralForceHamiltonian_eq_iff (m : ℝ) (U : ℝ → ℝ) (E ℓ : ℝ) :
     IsConnected {x : V × V | x.1 ≠ 0 ∧ centralForceHamiltonian m U x = E ∧
         angularMomentum (b 0) (b 1) x = ℓ} ↔

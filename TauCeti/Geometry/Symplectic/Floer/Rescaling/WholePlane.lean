@@ -16,59 +16,65 @@ import TauCeti.MeasureTheory.Integral.Bochner.Set
 import TauCeti.MeasureTheory.Integral.ShrinkingAffineImage
 import TauCeti.Order.Filter.AtTopBot
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer solutions rescaled at a bubbling point, on the whole plane
 
-At a point `z₀` where the energy of Floer solutions `uₙ` concentrates, the next level of the bubble
-tree is the limit of the rescaled maps `u'ₙ(w) = uₙ(sₙ + εₙ w)`, for centres `sₙ → z₀` and scales
-`εₙ → 0⁺`. The solutions may belong to a family: `uₙ` solves the Floer equation for data `K_p`,
-`J_p` at parameters `pₙ → p₀`, as along the one-parameter families of Floer data whose moduli spaces
-compactness treats over a parameter window. On each disc `B_R(0)` of the rescaled plane they
-converge off finitely many points (in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_finset_parametric`), but the
-subsequence and the energy threshold depend on `R`. This file passes to the whole plane, and, for
-the centres and scales of a soft rescaling, extends the limit across infinity.
+At a point $`z_0` where the energy of Floer solutions $`u_n` concentrates, the next level of the
+bubble tree is the limit of the rescaled maps $`u'_n(w) = u_n(s_n + \varepsilon_n w)`, for centres
+$`s_n \to z_0` and scales $`\varepsilon_n \to 0^+`. The solutions may belong to a family: $`u_n`
+solves the Floer equation for data $`K_p`, $`J_p` at parameters $`p_n \to p_0`, as along the
+one-parameter families of Floer data whose moduli spaces compactness treats over a parameter window.
+On each disc $`B_R(0)` of the rescaled plane they converge off finitely many points (in the
+namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_finset_parametric)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_finset_parametric`),
+but the subsequence and the energy threshold depend on $`R`. This file passes to the whole plane,
+and, for the centres and scales of a soft rescaling, extends the limit across infinity.
 
-* **The whole plane** (in the namespace `TauCeti.SmoothTwoForm`,
-  `IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_discrete`). Along a
-  diagonal subsequence (`TauCeti.extraction_forall_of_antitone`) of the subsequences given on the
-  discs `B_(j+1)(0)`, the rescaled maps converge in `C¹` on the complement of a set `Z` which meets
-  every compact set in finitely many points, at each of which energy concentrates. The limit `v` is
-  holomorphic for the structure `J_{p₀}(z₀, ·)` frozen at the limit parameter and the bubbling
-  point, and its area on the whole
-  plane off `Z` is at most the energy bound `A`: on each disc it agrees with the limit of that disc,
-  and the areas over the exhausting discs are bounded by `A`.
-* **No concentration outside the unit disc** (in the namespace `TauCeti.SmoothTwoForm`,
-  `IsNondegenerate.exists_pos_forall_exists_pos_eventually_setIntegral_floerEnergyDensity_lt`).
-  There is a threshold `δ > 0` such that, if for every `R` the energy of `uₙ` on the annulus
-  `B_{εₙ R}(sₙ) \ B_{εₙ}(sₙ)` is eventually less than `δ`, no energy concentrates at a point `w₀`
-  of the rescaled plane with `‖w₀‖ > 1`: the energy of `uₙ` over `B_{εₙ r}(sₙ + εₙ w₀)` is
-  eventually as small as we like for small `r`. This rests on the uniform threshold of
-  `IsNondegenerate.exists_pos_forall_exists_eventually_floerEnergyDensity_rescale_le`, which bounds
-  the rescaled energy densities near such a point.
-* **The limit across infinity** (in the namespace `TauCeti.SmoothTwoForm`,
-  `IsNondegenerate.exists_pos_forall_exists_tendsto_cocompact_rescale_subseq_parametric`). For a
-  soft rescaling, which keeps the energy of these annuli below that threshold, the set `Z` lies in
-  the closed unit disc, so it is finite. When the frozen structure `J_{p₀}(z₀, ·)` is a smooth
-  almost complex structure, the limit `v` is then a finite-energy holomorphic plane, and it
-  extends across infinity
-  (`IsNondegenerate.exists_tendsto_cocompact_and_contMDiffOn_update_comp_inv`): it has a limit
-  `q` at infinity, and its expression in the chart at infinity, filled with `q` at the pole, is
-  smooth and holomorphic. So the limit is a finite-area holomorphic map of the Riemann sphere off
-  the finitely many bubbling points of `Z`. For data that do not depend on a parameter this is
-  `IsNondegenerate.exists_pos_forall_exists_tendsto_cocompact_rescale_subseq`, the case of the
-  one-point parameter space `Unit`, from which the levels of the bubble tree at a bubbling point of
-  fixed data are built.
+* *The whole plane* (in the namespace {name}`TauCeti.SmoothTwoForm`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_discrete)}`IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_discrete`).
+  Along a diagonal subsequence ({name}`TauCeti.extraction_forall_of_antitone`) of the subsequences
+  given on the discs $`B_{j+1}(0)`, the rescaled maps converge in $`C^1` on the complement of a set
+  $`Z` which meets every compact set in finitely many points, at each of which energy concentrates.
+  The limit $`v` is holomorphic for the structure $`J_{p_0}(z_0, \cdot)` frozen at the limit
+  parameter and the bubbling point, and its area on the whole plane off $`Z` is at most the energy
+  bound $`A`: on each disc it agrees with the limit of that disc, and the areas over the exhausting
+  discs are bounded by $`A`.
+* *No concentration outside the unit disc* (in the namespace {name}`TauCeti.SmoothTwoForm`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_pos_eventually_setIntegral_floerEnergyDensity_lt)}`IsNondegenerate.exists_pos_forall_exists_pos_eventually_setIntegral_floerEnergyDensity_lt`).
+  There is a threshold $`\delta > 0` such that, if for every $`R` the energy of $`u_n` on the
+  annulus $`B_{\varepsilon_n R}(s_n) \setminus B_{\varepsilon_n}(s_n)` is eventually less than
+  $`\delta`, no energy concentrates at a point $`w_0` of the rescaled plane with $`\|w_0\| > 1`: the
+  energy of $`u_n` over $`B_{\varepsilon_n r}(s_n + \varepsilon_n w_0)` is eventually as small as we
+  like for small $`r`. This rests on the uniform threshold of
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_eventually_floerEnergyDensity_rescale_le)}`IsNondegenerate.exists_pos_forall_exists_eventually_floerEnergyDensity_rescale_le`,
+  which bounds the rescaled energy densities near such a point.
+* *The limit across infinity* (in the namespace {name}`TauCeti.SmoothTwoForm`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_tendsto_cocompact_rescale_subseq_parametric)}`IsNondegenerate.exists_pos_forall_exists_tendsto_cocompact_rescale_subseq_parametric`).
+  For a soft rescaling, which keeps the energy of these annuli below that threshold, the set $`Z`
+  lies in the closed unit disc, so it is finite. When the frozen structure $`J_{p_0}(z_0, \cdot)` is
+  a smooth almost complex structure, the limit $`v` is then a finite-energy holomorphic plane, and
+  it extends across infinity
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendsto_cocompact_and_contMDiffOn_update_comp_inv)}`IsNondegenerate.exists_tendsto_cocompact_and_contMDiffOn_update_comp_inv`):
+  it has a limit $`q` at infinity, and its expression in the chart at infinity, filled with $`q` at
+  the pole, is smooth and holomorphic. So the limit is a finite-area holomorphic map of the Riemann
+  sphere off the finitely many bubbling points of $`Z`. For data that do not depend on a parameter
+  this is
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_tendsto_cocompact_rescale_subseq)}`IsNondegenerate.exists_pos_forall_exists_tendsto_cocompact_rescale_subseq`,
+  the case of the one-point parameter space {name}`Unit`, from which the levels of the bubble tree
+  at a bubbling point of fixed data are built.
 
-As elsewhere for maps of `ℝ × ℝ`, balls are taken for its sup norm, so the closed unit disc is a
-square. The removal of the singularities of the limit at the points of `Z`, and the energy lost in
-the neck between the bubble and its attachment point, are not treated here.
+As elsewhere for maps of $`\mathbb{R} \times \mathbb{R}`, balls are taken for its sup norm, so the
+closed unit disc is a square. The removal of the singularities of the limit at the points of $`Z`,
+and the energy lost in the neck between the bubble and its attachment point, are not treated here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.7 (the soft rescaling at a bubbling point) and
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.7 (the soft rescaling at a bubbling point) and
   the proof of Theorem 5.3.1 (the limit of the softly rescaled curves on the whole plane, and its
   extension to a sphere).
 -/
@@ -97,9 +103,10 @@ variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimension
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [NormedAddCommGroup P] [NormedSpace ℝ P]
   [FiniteDimensional ℝ P] in
-/-- A point `z` of the rescaled plane at which, for small `r > 0`, the energies of `uₙ` over the
-discs `B_{εₙ r}(sₙ + εₙ z)` converge to a mass `m ≥ δ > 0` plus a nonnegative amount is a point
-where energy at least `δ / 2` concentrates, at every radius. -/
+/-- A point {lean}`z` of the rescaled plane at which, for small $`r > 0`, the energies of $`u_n`
+over the discs $`B_{\varepsilon_n r}(s_n + \varepsilon_n z)` converge to a mass $`m \ge \delta > 0`
+plus a nonnegative amount is a point where energy at least $`\delta / 2` concentrates, at every
+radius. -/
 private theorem eventually_le_setIntegral_floerEnergyDensity_ball (hω : ω.IsNondegenerate)
     {z₀ : ℝ × ℝ} {ρ : ℝ} (hρ : 0 < ρ) {p : ℕ → P}
     (hJt : ∀ᶠ n in atTop, ∀ z ∈ closedBall z₀ ρ, ∀ x,
@@ -134,10 +141,10 @@ private theorem eventually_le_setIntegral_floerEnergyDensity_ball (hω : ω.IsNo
 /-! ### Convergence on a window -/
 
 omit [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P] in
-/-- The convergence of the rescaled maps `u'ₙ(w) = uₙ(sₙ + εₙ w)` of solutions for the data at
-parameters `pₙ` on the window `B_R(0)` along a filter `l` of indices, off a finite set `Z` at whose
-points energy at least `δ` concentrates, to a `C¹` map `v`, holomorphic for `J_{p₀}(z₀, ·)` and of
-area at most `A` over `B_R(0) \ Z`. -/
+/-- The convergence of the rescaled maps $`u'_n(w) = u_n(s_n + \varepsilon_n w)` of solutions for
+the data at parameters $`p_n` on the window $`B_R(0)` along a filter {lean}`l` of indices, off a
+finite set $`Z` at whose points energy at least {lean}`δ` concentrates, to a $`C^1` map $`v`,
+holomorphic for $`J_{p_0}(z_0, \cdot)` and of area at most {lean}`A` over $`B_R(0) \setminus Z`. -/
 private def IsWindowLimit (ω : SmoothTwoForm I M)
     (J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x))
     (Ks Kt : P → ℝ × ℝ → M → ℝ) (e : M → F) (p : ℕ → P) (p₀ : P) (z₀ : ℝ × ℝ)
@@ -173,13 +180,13 @@ section Compactness
 
 variable [CompactSpace M]
 
-/-- **Convergence of the rescaled maps on a window, along a further subsequence of any
-subsequence.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_finset_parametric`, in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`, for the window `B_R(0)`, with its threshold `δ`,
-every subsequence `ψ` of a sequence of rescaled Floer solutions, for data at parameters
-`pₙ → p₀`, has a further subsequence along which they converge on `B_R(0)` off finitely many
-points, at each of which energy at least `δ / 2` concentrates. -/
+/-- *Convergence of the rescaled maps on a window, along a further subsequence of any subsequence.*
+Under the hypotheses of
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_finset_parametric)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_finset_parametric`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, for the window $`B_R(0)`, with its
+threshold $`\delta`, every subsequence $`\psi` of a sequence of rescaled Floer solutions, for data
+at parameters $`p_n \to p_0`, has a further subsequence along which they converge on $`B_R(0)` off
+finitely many points, at each of which energy at least $`\delta / 2` concentrates. -/
 private theorem IsNondegenerate.exists_pos_forall_exists_isWindowLimit (hω : ω.IsNondegenerate)
     {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x) (he_inj : Injective e)
     {W : Set (P × (ℝ × ℝ))} {C : Set P} {p₀ : P} {z₀ : ℝ × ℝ} {ρ R : ℝ} (hW : IsOpen W)
@@ -240,9 +247,10 @@ private theorem IsNondegenerate.exists_pos_forall_exists_isWindowLimit (hω : ω
 /-! ### The whole plane -/
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [NormedSpace ℝ F] in
-/-- The area of the limit on the whole plane off the bubbling points, from the windows: if `v`
-agrees on each window `B_(j+1)(0) \ Zⱼ`, `Zⱼ` finite, with a holomorphic map `vⱼ` of area at most
-`A` there, then the area of `v` on the union of these sets is at most `A`. -/
+/-- The area of the limit on the whole plane off the bubbling points, from the windows: if {lean}`v`
+agrees on each window $`B_{j+1}(0) \setminus Z_j`, $`Z_j` finite, with a holomorphic map $`v_j` of
+area at most {lean}`A` there, then the area of {lean}`v` on the union of these sets is at most
+{lean}`A`. -/
 private theorem integrableOn_and_setIntegral_floerEnergyDensity_iUnion_le
     (hω : ω.IsNondegenerate) {J₀ : (x : M) → AlmostComplexStructure (TangentSpace I x)}
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀ x)) {Zw : ℕ → Finset (ℝ × ℝ)}
@@ -297,30 +305,35 @@ private theorem integrableOn_and_setIntegral_floerEnergyDensity_iUnion_le
           ((ae_restrict_iff' (hGo j).measurableSet).2 (.of_forall (hf0 j)))).symm
     _ ≤ ENNReal.ofReal A := ENNReal.ofReal_le_ofReal (hA j)
 
-/-- **Floer solutions of a family rescaled at a point converge on the whole plane off a discrete
-set.** Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, such as a closed
-symplectic manifold. Let the structures `J_p(z, x)` and the Hamiltonian vector fields of `K_{s,p}`
-and `K_{t,p}` depend on a parameter `p` of a finite-dimensional normed space `P`, and, read in the
-chart at every point, be jointly `C²` on `W × (extChartAt I α).target` for an open set
-`W ⊆ P × (ℝ × ℝ)` containing `C × closedBall z₀ ρ`, `ρ > 0`, where `C` is a neighbourhood of `p₀`,
-with `J_p(z, x)` tamed by `ω` for `p ∈ C` and `z ∈ closedBall z₀ ρ`. Let `e : M → F` be an injective
+/-- *Floer solutions of a family rescaled at a point converge on the whole plane off a discrete
+set.* Let {lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold {lean}`M`, such
+as a closed symplectic manifold. Let the structures $`J_p(z, x)` and the Hamiltonian vector fields
+of $`K_{s,p}` and $`K_{t,p}` depend on a parameter {lean}`p` of a finite-dimensional normed space
+{lean}`P`, and, read in the chart at every point, be jointly $`C^2` on $`W \times T_\alpha`, with
+$`T_\alpha` the target of the extended chart {name}`extChartAt` of $`I` at $`\alpha` for an open set
+$`W \subseteq P \times (\mathbb{R} \times \mathbb{R})` containing {lean}`C × closedBall z₀ ρ`,
+$`\rho > 0`, where {lean}`C` is a neighbourhood of {lean}`p₀`, with $`J_p(z, x)` tamed by {lean}`ω`
+for $`p \in C` and $`z \in \operatorname{closedBall}(z_0, \rho)`. Let $`e : M \to F` be an injective
 differentiable map, such as the Whitney embedding, with the structures uniformly tame with respect
-to `e`, `c ‖d e v‖² ≤ ω(v, J_p v)` with `c > 0`, and the pushforwards `d e (X_{K_{s,p}})`,
-`d e (X_{K_{t,p}})` at most `B` there.
+to {lean}`e`, $`c \|de(v)\|^2 \le \omega(v, J_p(v))` with $`c > 0`, and the pushforwards
+$`de(X_{K_{s,p}})`, $`de(X_{K_{t,p}})` at most {lean}`B` there.
 
-Let `uₙ` be smooth solutions on `B_ρ(z₀)` of the Floer equation `(du - X_{K_{pₙ}})^{0,1} = 0` for
-`J_{pₙ}`, with parameters `pₙ → p₀`, integrable energy densities of integral at most `A`, and let
-`εₙ → 0⁺` and `sₙ → z₀`. Then there are a subsequence `φ`, a set `Z` of the plane meeting every
-compact set in finitely many points and a map `v` such that, for the rescaled maps
-`u'ₙ(w) = u_{φ n}(s_{φ n} + ε_{φ n} w)`,
+Let $`u_n` be smooth solutions on $`B_{\rho}(z_0)` of the Floer equation
+$`(du - X_{K_{p_n}})^{0,1} = 0` for $`J_{p_n}`, with parameters $`p_n \to p_0`, integrable energy
+densities of integral at most {lean}`A`, and let $`\varepsilon_n \to 0^+` and $`s_n \to z_0`. Then
+there are a subsequence $`\varphi`, a set $`Z` of the plane meeting every compact set in finitely
+many points and a map $`v` such that, for the rescaled maps
+$`u'_n(w) = u_{\varphi n}(s_{\varphi n} + \varepsilon_{\varphi n} w)`,
 
-* at every point `z ∈ Z` energy concentrates: for some `δ > 0` and every `r > 0`, the energies of
-  `u_{φ n}` over the discs `B_{ε_{φ n} r}(s_{φ n} + ε_{φ n} z)` are eventually at least `δ`;
-* off `Z` the maps `u'ₙ` converge to `v` in `C¹`: locally uniformly through `e`, pointwise in
-  `M`, and with their derivatives in every chart;
-* `v` is `C¹` and holomorphic for the structure `J_{p₀}(z₀, ·)` frozen at the limit parameter and
-  at `z₀`, with no perturbation, off `Z`, and its area density is integrable there, with integral
-  at most `A`. -/
+* at every point $`z \in Z` energy concentrates: for some $`\delta > 0` and every $`r > 0`, the
+  energies of $`u_{\varphi n}` over the discs
+  $`B_{\varepsilon_{\varphi n} r}(s_{\varphi n} + \varepsilon_{\varphi n} z)` are eventually at
+  least $`\delta`;
+* off $`Z` the maps $`u'_n` converge to $`v` in $`C^1`: locally uniformly through {lean}`e`,
+  pointwise in {lean}`M`, and with their derivatives in every chart;
+* $`v` is $`C^1` and holomorphic for the structure $`J_{p_0}(z_0, \cdot)` frozen at the limit
+  parameter and at {lean}`z₀`, with no perturbation, off $`Z`, and its area density is integrable
+  there, with integral at most {lean}`A`. -/
 theorem IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_discrete
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {W : Set (P × (ℝ × ℝ))} {C : Set P} {p₀ : P} {z₀ : ℝ × ℝ} {ρ : ℝ}
@@ -412,19 +425,20 @@ theorem IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_rescale_subseq_off
 
 /-! ### No concentration outside the unit disc -/
 
-/-- **Softly rescaled Floer solutions of a family concentrate no energy outside the closed unit
-disc.** Under the hypotheses of
-`IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_discrete` there is a
-threshold `δ > 0` with the following property. Let `uₙ` be `C³` solutions on `B_ρ(z₀)` of the Floer
-equation for the data at parameters `pₙ → p₀`, with integrable energy densities, let `εₙ → 0⁺` and
-`sₙ → z₀`, and suppose that for every `R` the energy of `uₙ` on the annulus
-`B_{εₙ R}(sₙ) \ B_{εₙ}(sₙ)` is eventually less than `δ`. Then at every point `w₀` of the rescaled
-plane with `‖w₀‖ > 1` no energy concentrates: for every `δ' > 0` there is `r > 0` such that
-eventually the energy of `uₙ` over the disc `B_{εₙ r}(sₙ + εₙ w₀)` is less than `δ'`.
+/-- *Softly rescaled Floer solutions of a family concentrate no energy outside the closed unit
+disc.* Under the hypotheses of
+{name}`IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_discrete` there is a
+threshold $`\delta > 0` with the following property. Let $`u_n` be $`C^3` solutions on
+$`B_{\rho}(z_0)` of the Floer equation for the data at parameters $`p_n \to p_0`, with integrable
+energy densities, let $`\varepsilon_n \to 0^+` and $`s_n \to z_0`, and suppose that for every $`R`
+the energy of $`u_n` on the annulus $`B_{\varepsilon_n R}(s_n) \setminus B_{\varepsilon_n}(s_n)` is
+eventually less than $`\delta`. Then at every point $`w_0` of the rescaled plane with $`\|w_0\| > 1`
+no energy concentrates: for every $`\delta' > 0` there is $`r > 0` such that eventually the energy
+of $`u_n` over the disc $`B_{\varepsilon_n r}(s_n + \varepsilon_n w_0)` is less than $`\delta'`.
 
-The soft rescaling provides such centres and scales when the mass at `z₀` minus the part of it kept
-in the unit disc is less than `δ`, at a bubbling point of the solutions themselves or of an already
-rescaled sequence. -/
+The soft rescaling provides such centres and scales when the mass at {lean}`z₀` minus the part of it
+kept in the unit disc is less than $`\delta`, at a bubbling point of the solutions themselves or of
+an already rescaled sequence. -/
 theorem IsNondegenerate.exists_pos_forall_exists_pos_eventually_setIntegral_floerEnergyDensity_lt
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {W : Set (P × (ℝ × ℝ))} {C : Set P} {p₀ : P} {z₀ : ℝ × ℝ} {ρ : ℝ}
@@ -496,32 +510,35 @@ theorem IsNondegenerate.exists_pos_forall_exists_pos_eventually_setIntegral_floe
 
 /-! ### The limit across infinity -/
 
-/-- **Softly rescaled Floer solutions of a family converge to a holomorphic map extending across
-infinity.** Under the hypotheses of
-`IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_discrete`, let the
-structure `J_{p₀}(z₀, ·)` frozen at the limit parameter and at `z₀` be a smooth almost complex
-structure `J₀`. There is a threshold `δ > 0` with the following property.
+/-- *Softly rescaled Floer solutions of a family converge to a holomorphic map extending across
+infinity.* Under the hypotheses of
+{name}`IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_discrete`, let the
+structure $`J_{p_0}(z_0, \cdot)` frozen at the limit parameter and at {lean}`z₀` be a smooth almost
+complex structure {lean}`J₀`. There is a threshold $`\delta > 0` with the following property.
 
-Let `uₙ` be smooth solutions on `B_ρ(z₀)` of the Floer equation for the data at parameters
-`pₙ → p₀`, with integrable energy densities of integral at most `A`, let `εₙ → 0⁺` and `sₙ → z₀`,
-and suppose that for every `R` the energy of `uₙ` on the annulus `B_{εₙ R}(sₙ) \ B_{εₙ}(sₙ)` is
-eventually less than `δ`, as for the centres and scales of a soft rescaling at a point where the
-mass minus the part of it kept in the unit disc is less than `δ`.
-Then there are a subsequence `φ`, a finite set `Z` of the closed unit disc, a map `v` and a point
-`q ∈ M` such that, for the rescaled maps `u'ₙ(w) = u_{φ n}(s_{φ n} + ε_{φ n} w)`,
+Let $`u_n` be smooth solutions on $`B_{\rho}(z_0)` of the Floer equation for the data at parameters
+$`p_n \to p_0`, with integrable energy densities of integral at most $`A`, let
+$`\varepsilon_n \to 0^+` and $`s_n \to z_0`, and suppose that for every $`R` the energy of $`u_n` on
+the annulus $`B_{\varepsilon_n R}(s_n) \setminus B_{\varepsilon_n}(s_n)` is eventually less than
+$`\delta`, as for the centres and scales of a soft rescaling at a point where the mass minus the
+part of it kept in the unit disc is less than $`\delta`. Then there are a subsequence $`\varphi`, a
+finite set $`Z` of the closed unit disc, a map $`v` and a point $`q \in M` such that, for the
+rescaled maps $`u'_n(w) = u_{\varphi n}(s_{\varphi n} + \varepsilon_{\varphi n} w)`,
 
-* at every point `z ∈ Z` energy concentrates: for some `δ' > 0` and every `r > 0`, the energies of
-  `u_{φ n}` over the discs `B_{ε_{φ n} r}(s_{φ n} + ε_{φ n} z)` are eventually at least `δ'`;
-* off `Z` the maps `u'ₙ` converge to `v` in `C¹`: locally uniformly through `e`, pointwise in
-  `M`, and with their derivatives in every chart;
-* `v` is `C¹` and `J₀`-holomorphic off `Z`, and its area density is integrable there, with integral
-  at most `A`;
-* `v` has the limit `q` at infinity, and its expression `y ↦ v(y⁻¹)` in the chart at infinity, in
-  complex coordinates, filled with `q` at `0`, is smooth and `J₀`-holomorphic on the disc
-  `‖y‖ < 1 / 2`.
+* at every point $`z \in Z` energy concentrates: for some $`\delta' > 0` and every $`r > 0`, the
+  energies of $`u_{\varphi n}` over the discs
+  $`B_{\varepsilon_{\varphi n} r}(s_{\varphi n} + \varepsilon_{\varphi n} z)` are eventually at
+  least $`\delta'`;
+* off $`Z` the maps $`u'_n` converge to $`v` in $`C^1`: locally uniformly through {lean}`e`,
+  pointwise in {lean}`M`, and with their derivatives in every chart;
+* $`v` is $`C^1` and {lean}`J₀`-holomorphic off $`Z`, and its area density is integrable there, with
+  integral at most $`A`;
+* $`v` has the limit $`q` at infinity, and its expression $`y \mapsto v(y^{-1})` in the chart at
+  infinity, in complex coordinates, filled with $`q` at $`0`, is smooth and {lean}`J₀`-holomorphic
+  on the disc $`\|y\| < 1 / 2`.
 
-So `v` is a finite-area `J₀`-holomorphic map of the Riemann sphere off the finitely many points of
-`Z`, smooth across infinity. -/
+So $`v` is a finite-area {lean}`J₀`-holomorphic map of the Riemann sphere off the finitely many
+points of $`Z`, smooth across infinity. -/
 theorem IsNondegenerate.exists_pos_forall_exists_tendsto_cocompact_rescale_subseq_parametric
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {W : Set (P × (ℝ × ℝ))} {C : Set P} {p₀ : P} {z₀ : ℝ × ℝ} {ρ : ℝ}
@@ -619,19 +636,21 @@ section Fixed
 variable [CompactSpace M] {Ks Kt : ℝ × ℝ → M → ℝ}
   {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {U : Set (ℝ × ℝ)}
 
-/-- **Softly rescaled Floer solutions converge to a holomorphic map extending across infinity.**
-Let the data `J`, `K_s`, `K_t`, the open set `U ⊇ closedBall z₀ ρ` and the map `e : M → F` be as in
-`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_finset`, and
-let the structure `J(z₀, ·)` frozen at `z₀` be a smooth almost complex structure `J₀`. There is a
-threshold `δ > 0` such that smooth solutions `uₙ` on `B_ρ(z₀)` of energy at most `A`, rescaled at
-centres `sₙ → z₀` by scales `εₙ → 0⁺` with energy less than `δ` on every annulus
-`B_{εₙ R}(sₙ) \ B_{εₙ}(sₙ)` eventually, converge along a subsequence, off a finite set `Z` of the
-closed unit disc at whose points energy concentrates, to a `J₀`-holomorphic map `v` of area at
-most `A` with a limit `q` at infinity, smooth and `J₀`-holomorphic across infinity in the chart
-`y ↦ v(y⁻¹)` filled with `q` at `0`.
+/-- *Softly rescaled Floer solutions converge to a holomorphic map extending across infinity.* Let
+the data {lean}`J`, $`K_s`, $`K_t`, the open set {lean}`U ⊇ closedBall z₀ ρ` and the map
+$`e : M \to F` be as in
+{name}`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_finset`,
+and let the structure $`J(z_0, \cdot)` frozen at {lean}`z₀` be a smooth almost complex structure
+{lean}`J₀`. There is a threshold $`\delta > 0` such that smooth solutions $`u_n` on $`B_{\rho}(z_0)`
+of energy at most $`A`, rescaled at centres $`s_n \to z_0` by scales $`\varepsilon_n \to 0^+` with
+energy less than $`\delta` on every annulus
+$`B_{\varepsilon_n R}(s_n) \setminus B_{\varepsilon_n}(s_n)` eventually, converge along a
+subsequence, off a finite set $`Z` of the closed unit disc at whose points energy concentrates, to a
+{lean}`J₀`-holomorphic map $`v` of area at most $`A` with a limit $`q` at infinity, smooth and
+{lean}`J₀`-holomorphic across infinity in the chart $`y \mapsto v(y^{-1})` filled with $`q` at $`0`.
 
 This is the case of a one-point parameter space of
-`IsNondegenerate.exists_pos_forall_exists_tendsto_cocompact_rescale_subseq_parametric`. -/
+{name}`IsNondegenerate.exists_pos_forall_exists_tendsto_cocompact_rescale_subseq_parametric`. -/
 theorem IsNondegenerate.exists_pos_forall_exists_tendsto_cocompact_rescale_subseq
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) (hU : IsOpen U) {z₀ : ℝ × ℝ} {ρ : ℝ} (hρ : 0 < ρ)

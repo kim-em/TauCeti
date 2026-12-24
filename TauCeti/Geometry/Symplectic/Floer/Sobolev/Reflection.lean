@@ -10,45 +10,49 @@ public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal
 public import TauCeti.Analysis.Fredholm.Basic
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index
 import TauCeti.Analysis.Calculus.FDeriv.Add
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized Floer operator under a point reflection of the domain
 
-Let `U ⊆ ℝ × ℝ` be open with a conformal weight `ρ`, and let the point reflection `r(z) = c - z`
-map `U` onto itself and preserve `ρ`. Since `r` is the holomorphic map `w ↦ c - w`, with
-derivative `-1`, it pulls Floer data `(J, K_s, K_t)` back to `(J ∘ r, -K_s ∘ r, -K_t ∘ r)`: a
-perturbation one-form `K` pulls back to `-K ∘ r`. If `u` solves the Floer equation for the data,
-then `u ∘ r` solves it for the pulled-back data
-(`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_one_sub` for `c = (1, 0)`). This
-file shows that the linearized operators correspond as well.
+Let $`U \subseteq \mathbb{R} \times \mathbb{R}` be open with a conformal weight $`\rho`, and let the
+point reflection $`r(z) = c - z` map $`U` onto itself and preserve $`\rho`. Since $`r` is the
+holomorphic map $`w \mapsto c - w`, with derivative $`-1`, it pulls Floer data $`(J, K_s, K_t)` back
+to $`(J \circ r, -K_s \circ r, -K_t \circ r)`: a perturbation one-form $`K` pulls back to
+$`-K \circ r`. If $`u` solves the Floer equation for the data, then $`u \circ r` solves it for the
+pulled-back data ({name}`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_one_sub` for
+$`c = (1, 0)`). This file shows that the linearized operators correspond as well.
 
-* The zeroth-order part of the linearized operator of the pulled-back data along `u ∘ r` is minus
-  the reflected zeroth-order part, `C'(z) = -C(c - z)`
-  (`TauCeti.SymplecticForm.floerLinearizationCoeff_comp_const_sub`), so the coefficient fields on
-  conformal jets satisfy `M'(z) ∘ jetReflection = -M(c - z)`
-  (`TauCeti.SymplecticForm.floerConformalJetCoeff_comp_const_sub_jetReflection`).
-* Hence the realizations `D_u, D_{u ∘ r} : W^{1,2}_0(U, V) → L²(U, V)` of the linearized operators
-  (`TauCeti.SymplecticForm.floerConformalSobolevOperator`) are conjugate up to sign by the point
-  reflections of the Sobolev space (`TauCeti.ConformalSobolev.reflection`) and of `L²(U, V)`
-  (`MeasureTheory.Measure.reflectLp`):
-  `D_{u ∘ r} = -R ∘ D_u ∘ R⁻¹`
-  (`TauCeti.SymplecticForm.floerConformalSobolevOperator_comp_const_sub`).
-* Consequently `D_{u ∘ r}` is Fredholm exactly when `D_u` is
-  (`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_comp_const_sub_iff`), the two
-  have the same index (`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_comp_const_sub`)
-  and one is onto exactly when the other is
-  (`TauCeti.SymplecticForm.surjective_floerConformalSobolevOperator_comp_const_sub_iff`): a
-  solution `u` is regular exactly when its reflection `u ∘ r` is.
+* The zeroth-order part of the linearized operator of the pulled-back data along $`u \circ r` is
+  minus the reflected zeroth-order part, $`C'(z) = -C(c - z)`
+  ({forward}`TauCeti.SymplecticForm.floerLinearizationCoeff_comp_const_sub`), so the coefficient
+  fields on conformal jets satisfy $`M'(z) \circ \operatorname{jetReflection} = -M(c - z)`
+  ({forward}`TauCeti.SymplecticForm.floerConformalJetCoeff_comp_const_sub_jetReflection`).
+* Hence the realizations $`D_u, D_{u \circ r} : W^{1,2}_0(U, V) \to L^2(U, V)` of the linearized
+  operators ({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator`) are conjugate up to sign
+  by the point reflections of the Sobolev space ({name}`TauCeti.ConformalSobolev.reflection`) and of
+  $`L^2(U, V)` ({name}`MeasureTheory.Measure.reflectLp`):
+  $`D_{u \circ r} = -R \circ D_u \circ R^{-1}`
+  ({forward}`TauCeti.SymplecticForm.floerConformalSobolevOperator_comp_const_sub`).
+* Consequently $`D_{u \circ r}` is Fredholm exactly when $`D_u` is
+  ({forward}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_comp_const_sub_iff`),
+  the two have the same index
+  ({forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_comp_const_sub`) and one is
+  onto exactly when the other is
+  ({forward}`TauCeti.SymplecticForm.surjective_floerConformalSobolevOperator_comp_const_sub_iff`): a
+  solution $`u` is regular exactly when its reflection $`u \circ r` is.
 
-For the pair of pants `ℂ ∖ {0, 1}` and `c = (1, 0)`, `r` is the exchange `w ↦ 1 - w` of the two
-input punctures, which identifies the pair-of-pants product with exchanged inputs with the end of
-the input-exchange family.
+For the pair of pants $`\mathbb{C} \setminus \{0, 1\}` and $`c = (1, 0)`, $`r` is the exchange
+$`w \mapsto 1 - w` of the two input punctures, which identifies the pair-of-pants product with
+exchanged inputs with the end of the input-exchange family.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1,
   on the linearized operator and its behaviour under reparametrizations of the domain.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on graded commutativity of the pair-of-pants product.
 -/
 
@@ -65,10 +69,10 @@ variable (ω : SymplecticForm V) (c : ℝ × ℝ)
 
 /-! ### The coefficients of the reflected operator -/
 
-/-- **The zeroth-order part of the reflected linearized operator.** The zeroth-order part of the
-linearized operator of the data `(J ∘ r, -K_s ∘ r, -K_t ∘ r)` pulled back along the point reflection
-`r(z) = c - z`, along `u ∘ r`, is minus the zeroth-order part of the original operator at
-`c - z`. -/
+/-- *The zeroth-order part of the reflected linearized operator.* The zeroth-order part of the
+linearized operator of the data $`(J \circ r, -K_s \circ r, -K_t \circ r)` pulled back along the
+point reflection $`r(z) = c - z`, along $`u \circ r`, is minus the zeroth-order part of the original
+operator at $`c - z`. -/
 theorem floerLinearizationCoeff_comp_const_sub (J : ℝ × ℝ → V → V →L[ℝ] V)
     (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) (z : ℝ × ℝ) :
     ω.floerLinearizationCoeff (fun z ↦ J (c - z)) (fun z ↦ -Ks (c - z)) (fun z ↦ -Kt (c - z))
@@ -82,10 +86,10 @@ theorem floerLinearizationCoeff_comp_const_sub (J : ℝ × ℝ → V → V →L[
 
 variable {U : Set (ℝ × ℝ)} {ρ : ℝ × ℝ → ℝ}
 
-/-- **The coefficients of the reflected operator on conformal jets.** For a weight invariant under
-the point reflection `r(z) = c - z`, the coefficient field on conformal jets of the linearized
-operator of the pulled-back data along `u ∘ r`, applied to a reflected jet, is minus the original
-coefficient field at `c - z`. -/
+/-- *The coefficients of the reflected operator on conformal jets.* For a weight invariant under the
+point reflection $`r(z) = c - z`, the coefficient field on conformal jets of the linearized operator
+of the pulled-back data along $`u \circ r`, applied to a reflected jet, is minus the original
+coefficient field at $`c - z`. -/
 theorem floerConformalJetCoeff_comp_const_sub_jetReflection (hρc : ∀ z, ρ (c - z) = ρ z)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) (z : ℝ × ℝ)
     (x : V × V × V) :
@@ -99,11 +103,11 @@ theorem floerConformalJetCoeff_comp_const_sub_jetReflection (hρc : ∀ z, ρ (c
 
 /-! ### The reflected operator -/
 
-/-- **The linearized operator intertwines the point reflections.** For a weight invariant under the
-point reflection `r(z) = c - z` of a set `U` that `r` maps onto itself, the realization on
-`W^{1,2}_0(U, V)` of the linearized operator of the pulled-back data `(J ∘ r, -K_s ∘ r, -K_t ∘ r)`
-along `u ∘ r`, applied to the reflection of `x`, is minus the reflection of the original operator
-applied to `x`. -/
+/-- *The linearized operator intertwines the point reflections.* For a weight invariant under the
+point reflection $`r(z) = c - z` of a set {lean}`U` that $`r` maps onto itself, the realization on
+$`W^{1,2}_0(U, V)` of the linearized operator of the pulled-back data
+$`(J \circ r, -K_s \circ r, -K_t \circ r)` along $`u \circ r`, applied to the reflection of
+{lean}`x`, is minus the reflection of the original operator applied to {lean}`x`. -/
 theorem floerConformalSobolevOperator_comp_const_sub_reflection (hρ : IsWeight U ρ)
     (hU : ∀ z, c - z ∈ U ↔ z ∈ U) (hρc : ∀ z, ρ (c - z) = ρ z) (J : ℝ × ℝ → V → V →L[ℝ] V)
     (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) (x : H1 V U ρ) :
@@ -121,9 +125,10 @@ theorem floerConformalSobolevOperator_comp_const_sub_reflection (hρ : IsWeight 
     Submodule.subtypeL_apply, coe_reflection]
   rw [← h, neg_neg]
 
-/-- **The reflected linearized operator is conjugate to the original one.** Under the hypotheses of
-`floerConformalSobolevOperator_comp_const_sub_reflection`, `D_{u ∘ r} = (-R) ∘ D_u ∘ R⁻¹`, where `R`
-are the point reflections of `L²(U, V)` and of `W^{1,2}_0(U, V)`. -/
+/-- *The reflected linearized operator is conjugate to the original one.* Under the hypotheses of
+{name}`floerConformalSobolevOperator_comp_const_sub_reflection`,
+$`D_{u \circ r} = (-R) \circ D_u \circ R^{-1}`, where $`R` are the point reflections of $`L^2(U, V)`
+and of $`W^{1,2}_0(U, V)`. -/
 theorem floerConformalSobolevOperator_comp_const_sub (hρ : IsWeight U ρ)
     (hU : ∀ z, c - z ∈ U ↔ z ∈ U) (hρc : ∀ z, ρ (c - z) = ρ z) (J : ℝ × ℝ → V → V →L[ℝ] V)
     (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) :
@@ -137,9 +142,10 @@ theorem floerConformalSobolevOperator_comp_const_sub (hρ : IsWeight U ρ)
     floerConformalSobolevOperator_comp_const_sub_reflection ω c hρ hU hρc]
   simp
 
-/-- **Fredholmness is invariant under the point reflection.** Under the hypotheses of
-`floerConformalSobolevOperator_comp_const_sub_reflection`, the linearized operator of the
-pulled-back data along `u ∘ r` is Fredholm exactly when the original operator along `u` is. -/
+/-- *Fredholmness is invariant under the point reflection.* Under the hypotheses of
+{name}`floerConformalSobolevOperator_comp_const_sub_reflection`, the linearized operator of the
+pulled-back data along $`u \circ r` is Fredholm exactly when the original operator along {lean}`u`
+is. -/
 theorem isFredholm_floerConformalSobolevOperator_comp_const_sub_iff (hρ : IsWeight U ρ)
     (hU : ∀ z, c - z ∈ U ↔ z ∈ U) (hρc : ∀ z, ρ (c - z) = ρ z) (J : ℝ × ℝ → V → V →L[ℝ] V)
     (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) :
@@ -149,9 +155,9 @@ theorem isFredholm_floerConformalSobolevOperator_comp_const_sub_iff (hρ : IsWei
   rw [floerConformalSobolevOperator_comp_const_sub ω c hρ hU hρc, isFredholm_equiv_comp,
     isFredholm_comp_equiv]
 
-/-- **The index is invariant under the point reflection.** Under the hypotheses of
-`floerConformalSobolevOperator_comp_const_sub_reflection`, the linearized operator of the
-pulled-back data along `u ∘ r` has the index of the original operator along `u`. -/
+/-- *The index is invariant under the point reflection.* Under the hypotheses of
+{name}`floerConformalSobolevOperator_comp_const_sub_reflection`, the linearized operator of the
+pulled-back data along $`u \circ r` has the index of the original operator along {lean}`u`. -/
 theorem index_floerConformalSobolevOperator_comp_const_sub (hρ : IsWeight U ρ)
     (hU : ∀ z, c - z ∈ U ↔ z ∈ U) (hρc : ∀ z, ρ (c - z) = ρ z) (J : ℝ × ℝ → V → V →L[ℝ] V)
     (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) :
@@ -161,9 +167,10 @@ theorem index_floerConformalSobolevOperator_comp_const_sub (hρ : IsWeight U ρ)
   rw [floerConformalSobolevOperator_comp_const_sub ω c hρ hU hρc, index_equiv_comp,
     index_comp_equiv]
 
-/-- **Regularity is invariant under the point reflection.** Under the hypotheses of
-`floerConformalSobolevOperator_comp_const_sub_reflection`, the linearized operator of the
-pulled-back data along `u ∘ r` is onto exactly when the original operator along `u` is. -/
+/-- *Regularity is invariant under the point reflection.* Under the hypotheses of
+{name}`floerConformalSobolevOperator_comp_const_sub_reflection`, the linearized operator of the
+pulled-back data along $`u \circ r` is onto exactly when the original operator along {lean}`u` is.
+-/
 theorem surjective_floerConformalSobolevOperator_comp_const_sub_iff (hρ : IsWeight U ρ)
     (hU : ∀ z, c - z ∈ U ↔ z ∈ U) (hρc : ∀ z, ρ (c - z) = ρ z) (J : ℝ × ℝ → V → V →L[ℝ] V)
     (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) :

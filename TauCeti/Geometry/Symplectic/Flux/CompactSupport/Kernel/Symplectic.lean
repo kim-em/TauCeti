@@ -12,84 +12,92 @@ public import TauCeti.Geometry.Symplectic.Flux.CompactSupport.OrderedFlow
 import TauCeti.Analysis.Calculus.IntervalIntegral.ParametricPrimitive
 import TauCeti.Geometry.Manifold.DeRham.PoincarePairing.FiniteDimensional
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of the compactly supported flux of a symplectic form
 
-Let `σ` be a symplectic form on a connected boundaryless finite-dimensional manifold `M`, compact
-or not. Its first compactly supported de Rham cohomology `H¹_c(M)` may be infinite-dimensional,
-for instance for a surface of infinite genus. The compactly supported endpoint flux
-`Symp_(c,0)(M, σ) → H¹_c(M) / Γ_(σ,c)` (`TauCeti.compactEndpointFlux`) is onto
-(`TauCeti.compactEndpointFlux_surjective`) and vanishes on `Ham_c(M, σ)`
-(`TauCeti.compactHamiltonianGroup_subgroupOf_le_ker_compactEndpointFlux`). This file proves that
-its kernel is exactly `Ham_c(M, σ)` (`TauCeti.ker_compactEndpointFlux`), which gives the exact
-sequence
+Let $`\sigma` be a symplectic form on a connected boundaryless finite-dimensional manifold $`M`,
+compact or not. Its first compactly supported de Rham cohomology $`H^1_c(M)` may be
+infinite-dimensional, for instance for a surface of infinite genus. The compactly supported endpoint
+flux $`\operatorname{Symp}_{c,0}(M, \sigma) \to H^1_c(M) / \Gamma_{\sigma,c}`
+({name}`TauCeti.compactEndpointFlux`) is onto ({name}`TauCeti.compactEndpointFlux_surjective`) and
+vanishes on $`\operatorname{Ham}_c(M, \sigma)`
+({name}`TauCeti.compactHamiltonianGroup_subgroupOf_le_ker_compactEndpointFlux`). This file proves
+that its kernel is exactly $`\operatorname{Ham}_c(M, \sigma)`
+({forward}`TauCeti.ker_compactEndpointFlux`), which gives the exact sequence
 
-`1 → Ham_c(M, σ) → Symp_(c,0)(M, σ) → H¹_c(M) / Γ_(σ,c) → 0`
+$`1 \to \operatorname{Ham}_c(M, \sigma) \to \operatorname{Symp}_{c,0}(M, \sigma) \to H^1_c(M) / \Gamma_{\sigma,c} \to 0`
 
-(`TauCeti.quotientCompactHamiltonianGroupEquiv`). It is the path-kernel theorem with common compact
-support: a compactly supported symplectic isotopy has zero compactly supported flux exactly when,
-for some compact `L`, it is homotopic relative to both time ends, through diffeomorphisms preserving
-`σ` and equal to the identity outside `L`, to an isotopy with a Hamiltonian vanishing outside `L`
-(`TauCeti.Diffeotopy.compactFlux_eq_zero_iff_exists_hasHamiltonian_homotopicWith`). For
-symplectic `σ` this recovers the case `H¹_c(M) = 0`, which
-`TauCeti.compactHamiltonianGroup_eq_compactIsotopyStabilizer` proves for every closed `σ`, and it
-contains the case of a cylinder `ℝ × N`, where `H¹_c` is a line
-(`TauCeti.Geometry.Symplectic.Flux.CompactSupport.Kernel.Cylinder`).
+({forward}`TauCeti.quotientCompactHamiltonianGroupEquiv`). It is the path-kernel theorem with common
+compact support: a compactly supported symplectic isotopy has zero compactly supported flux exactly
+when, for some compact $`L`, it is homotopic relative to both time ends, through diffeomorphisms
+preserving $`\sigma` and equal to the identity outside $`L`, to an isotopy with a Hamiltonian
+vanishing outside $`L`
+({forward}`TauCeti.Diffeotopy.compactFlux_eq_zero_iff_exists_hasHamiltonian_homotopicWith`). For
+symplectic $`\sigma` this recovers the case $`H^1_c(M) = 0`, which
+{name}`TauCeti.compactHamiltonianGroup_eq_compactIsotopyStabilizer` proves for every closed
+$`\sigma`, and it contains the case of a cylinder $`\mathbb{R} \times N`, where $`H^1_c` is a line
+({module -checked}`TauCeti.Geometry.Symplectic.Flux.CompactSupport.Kernel.Cylinder`).
 
-The proof is that of the compact case (`TauCeti.ker_endpointFlux`), with every primitive chosen
-with compact support. Let `φ_t` be a diffeotopy preserving `σ`, equal to the identity outside a
-compact set `K`, with zero compactly supported flux.
+The proof is that of the compact case ({name}`TauCeti.ker_endpointFlux`), with every primitive
+chosen with compact support. Let $`\varphi_t` be a diffeotopy preserving $`\sigma`, equal to the
+identity outside a compact set $`K`, with zero compactly supported flux.
 
-* **Period coordinates.** After a reparametrization fixing both ends of time, the motion is a smooth
-  family `φ_u`, `u ∈ ℝ`, with velocity fields `X_u` vanishing outside `K`. The classes in `H¹_c(M)`
-  of the compactly supported closed one-forms vanishing outside `K` span a finite-dimensional
-  subspace `V` (`TauCeti.compactlySupportedDeRhamCohomology.exists_finiteDimensional_mk_mem`). Fix
-  complete symplectic vector fields `Y i`, vanishing outside a compact set, such that the classes
-  `[ι_(Y i) σ]` form a basis of `V`. The coordinates `a i u` of `[ι_(X_u) σ] ∈ V` in that basis are
-  finite linear combinations of line integrals of `ι_(X_u) σ` along smooth curves
-  (`TauCeti.compactlySupportedDeRhamCohomology.exists_apply_mk_eq_sum_pathIntegral`), so they are
-  smooth in `u`, and `X_u - ∑ i, a i u • Y i` is the Hamiltonian vector field of a compactly
-  supported function
-  (`TauCeti.exists_contDiff_hasCompactSupport_isHamiltonianVectorField_eulerianField_sub_sum`).
-* **The correction.** With `A i t = ∫₀ᵗ a i`, let `ψ_t` be the ordered flow of the `Y i` along the
-  times `A i t`. Pushing a compactly supported symplectic vector field forward by a diffeomorphism
-  isotopic to the identity with compact support changes it by the Hamiltonian vector field of a
+* *Period coordinates.* After a reparametrization fixing both ends of time, the motion is a smooth
+  family $`\varphi_u`, $`u \in \mathbb{R}`, with velocity fields $`X_u` vanishing outside $`K`. The
+  classes in $`H^1_c(M)` of the compactly supported closed one-forms vanishing outside $`K` span a
+  finite-dimensional subspace $`V`
+  ({name}`TauCeti.compactlySupportedDeRhamCohomology.exists_finiteDimensional_mk_mem`). Fix complete
+  symplectic vector fields $`Y_i`, vanishing outside a compact set, such that the classes
+  $`[\iota_{Y i} \sigma]` form a basis of $`V`. The coordinates $`a_i(u)` of
+  $`[\iota_{X_u} \sigma] \in V` in that basis are finite linear combinations of line integrals of
+  $`\iota_{X_u} \sigma` along smooth curves
+  ({name}`TauCeti.compactlySupportedDeRhamCohomology.exists_apply_mk_eq_sum_pathIntegral`), so they
+  are smooth in $`u`, and $`X_u - \sum_i a_i(u) \cdot Y_i` is the Hamiltonian vector field of a
   compactly supported function
-  (`TauCeti.Diffeotopy.exists_hasCompactSupport_eval₂_mfderiv_final_eq_add`), because such a
-  diffeomorphism acts trivially on `H¹_c(M)`
-  (`TauCeti.Diffeotopy.mpullback_final_sub_mem_exactCompactlySupportedForms`). So the velocity
-  fields of the corrected isotopy `ψ_t⁻¹ ∘ φ_t` have compactly supported Hamiltonians at every time,
-  hence one Hamiltonian vanishing outside a compact set.
-* **The total times vanish.** The compactly supported flux of `ψ_t⁻¹ ∘ φ_t` therefore vanishes, so
-  the compactly supported flux `∑ i, A i 1 [ι_(Y i) σ]` of `ψ`
-  (`TauCeti.Diffeotopy.compactFlux_orderedGlobalFlowDiffeotopy`) equals that of `φ`, which is zero,
-  and every `A i 1` vanishes. Then `ψ_t` contracts, through ordered flows of the `Y i`, which fix
-  every point where all the `Y i` vanish, so `φ_t` is homotopic to `ψ_t⁻¹ ∘ φ_t` with common
-  compact support.
+  ({forward}`TauCeti.exists_contDiff_hasCompactSupport_isHamiltonianVectorField_eulerianField_sub_sum`).
+* *The correction.* With $`A_i(t) = \int_0^t a_i`, let $`\psi_t` be the ordered flow of the $`Y_i`
+  along the times $`A_i(t)`. Pushing a compactly supported symplectic vector field forward by a
+  diffeomorphism isotopic to the identity with compact support changes it by the Hamiltonian vector
+  field of a compactly supported function
+  ({name}`TauCeti.Diffeotopy.exists_hasCompactSupport_eval₂_mfderiv_final_eq_add`), because such a
+  diffeomorphism acts trivially on $`H^1_c(M)`
+  ({name}`TauCeti.Diffeotopy.mpullback_final_sub_mem_exactCompactlySupportedForms`). So the velocity
+  fields of the corrected isotopy $`\psi_t^{-1} \circ \varphi_t` have compactly supported
+  Hamiltonians at every time, hence one Hamiltonian vanishing outside a compact set.
+* *The total times vanish.* The compactly supported flux of $`\psi_t^{-1} \circ \varphi_t` therefore
+  vanishes, so the compactly supported flux $`\sum_i A_i(1) [\iota_{Y_i} \sigma]` of $`\psi`
+  ({name}`TauCeti.Diffeotopy.compactFlux_orderedGlobalFlowDiffeotopy`) equals that of $`\varphi`,
+  which is zero, and every $`A_i(1)` vanishes. Then $`\psi_t` contracts, through ordered flows of
+  the $`Y_i`, which fix every point where all the $`Y_i` vanish, so $`\varphi_t` is homotopic to
+  $`\psi_t^{-1} \circ \varphi_t` with common compact support.
 
 ## Main results
 
-* `TauCeti.exists_contDiff_hasCompactSupport_isHamiltonianVectorField_eulerianField_sub_sum`: smooth
-  period coordinates in `H¹_c(M)` of the velocity fields of a compactly supported symplectic
-  isotopy.
-* `TauCeti.Diffeotopy.compactFlux_eq_zero_iff_exists_hasHamiltonian_homotopicWith`: the path-kernel
-  theorem with common compact support.
-* `TauCeti.Diffeotopy.final_mem_compactHamiltonianGroup_iff_compactFlux_mem_compactFluxGroup`: a
-  compactly supported symplectic isotopy ends in `Ham_c` exactly when its compactly supported flux
-  lies in `Γ_(σ,c)`.
-* `TauCeti.ker_compactEndpointFlux`: the kernel of the compactly supported endpoint flux is `Ham_c`.
-* `TauCeti.quotientCompactHamiltonianGroupEquiv`: the exact sequence, as an isomorphism
-  `Symp_(c,0) ⧸ Ham_c ≃* H¹_c / Γ_(σ,c)`.
+* {forward}`TauCeti.exists_contDiff_hasCompactSupport_isHamiltonianVectorField_eulerianField_sub_sum`:
+  smooth period coordinates in $`H^1_c(M)` of the velocity fields of a compactly supported
+  symplectic isotopy.
+* {forward}`TauCeti.Diffeotopy.compactFlux_eq_zero_iff_exists_hasHamiltonian_homotopicWith`: the
+  path-kernel theorem with common compact support.
+* {forward}`TauCeti.Diffeotopy.final_mem_compactHamiltonianGroup_iff_compactFlux_mem_compactFluxGroup`:
+  a compactly supported symplectic isotopy ends in $`\operatorname{Ham}_c` exactly when its
+  compactly supported flux lies in $`\Gamma_{\sigma,c}`.
+* {forward}`TauCeti.ker_compactEndpointFlux`: the kernel of the compactly supported endpoint flux is
+  $`\operatorname{Ham}_c`.
+* {forward}`TauCeti.quotientCompactHamiltonianGroupEquiv`: the exact sequence, as an isomorphism
+  $`\operatorname{Symp}_{c,0} / \operatorname{Ham}_c \simeq_{*} H^1_c / \Gamma_{\sigma,c}`.
 
 ## References
 
 * Augustin Banyaga, *Sur la structure du groupe des difféomorphismes qui préservent une forme
   symplectique*, Commentarii Mathematici Helvetici 53 (1978), 174–227, Proposition II.1.1 and the
   diagram on p. 191.
-* Augustin Banyaga, *The Structure of Classical Diffeomorphism Groups*, Kluwer, 1997,
+* Augustin Banyaga, _The Structure of Classical Diffeomorphism Groups_, Kluwer, 1997,
   Chapter 4 (the flux homomorphism on compactly supported symplectomorphisms and its kernel).
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 10.2.
 -/
 
@@ -111,8 +119,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 /-! ### Period coordinates of the velocity fields -/
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-/-- The contraction `ι_(X_u) σ` of the velocity field of a smooth family of diffeomorphisms
-vanishes at every point that no diffeomorphism of the family moves. -/
+/-- The contraction $`\iota_{X_u} \sigma` of the velocity field of a smooth family of
+diffeomorphisms vanishes at every point that no diffeomorphism of the family moves. -/
 private theorem interior_eulerianField_apply_eq_zero {σ : SmoothTwoForm I M} {φ : ℝ → M ≃ M}
     {x : M} (hx : ∀ u, φ u x = x) (u : ℝ) :
     RoughForm.interior (eulerianField I φ u) σ.val x = 0 := by
@@ -120,10 +128,10 @@ private theorem interior_eulerianField_apply_eq_zero {σ : SmoothTwoForm I M} {�
   rw [RoughForm.interior_apply, eulerianField_eq_zero_of_forall_apply_eq hx]
   exact (σ.val x).map_coord_zero 0 rfl
 
-/-- The coordinates in `H¹_c(M)` of the classes `[ι_(X_u) σ]` of the velocity fields `X_u` of a
-smooth family of diffeomorphisms equal to the identity outside a compact set are smooth in `u`. On
-the forms vanishing outside a suitable compact set, a linear functional on `H¹_c(M)` is a finite
-combination of line integrals, and those of `ι_(X_u) σ` are smooth in `u`. -/
+/-- The coordinates in $`H^1_c(M)` of the classes $`[\iota_{X_u} \sigma]` of the velocity fields
+$`X_u` of a smooth family of diffeomorphisms equal to the identity outside a compact set are smooth
+in $`u`. On the forms vanishing outside a suitable compact set, a linear functional on $`H^1_c(M)`
+is a finite combination of line integrals, and those of $`\iota_{X_u} \sigma` are smooth in $`u`. -/
 private theorem contDiff_apply_mk_of_eq_interior_eulerianField [PreconnectedSpace M]
     {σ : SmoothTwoForm I M} {φ : ℝ → M ≃ M}
     (hφ : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun p : ℝ × M ↦ φ p.1 p.2))
@@ -154,16 +162,18 @@ private theorem contDiff_apply_mk_of_eq_interior_eulerianField [PreconnectedSpac
   exact ContDiff.sum fun j _ ↦ contDiff_const.mul
     (contDiff_pathIntegral_interior_eulerianField (by simp) hφ hφ' σ (hγ j).1 0 1)
 
-/-- **Period coordinates in `H¹_c` of the velocity fields of a compactly supported symplectic
-isotopy.** On a connected manifold `M`, let `σ` be a closed two-form and `φ_u`, `u ∈ ℝ`, a smooth
-family of diffeomorphisms, with smooth inverses, all preserving `σ` and equal to the identity
-outside a compact set `K`. Let `V` be a subspace of `H¹_c(M)` containing the classes of the
-compactly supported closed one-forms vanishing outside `K`, and `Y i` vector fields whose
-contractions `ι_(Y i) σ` are compactly supported and closed, with classes forming a basis of `V`.
-Then there are smooth functions `a i` of time such that at every time `u` the Eulerian velocity
-field `X_u` differs from `∑ i, a i u • Y i` by the Hamiltonian vector field of a smooth compactly
-supported function: `[ι_(X_u) σ] = ∑ i, a i u [ι_(Y i) σ]` in `H¹_c(M)`. Such a finite-dimensional
-`V` exists by `TauCeti.compactlySupportedDeRhamCohomology.exists_finiteDimensional_mk_mem`. -/
+/-- *Period coordinates in $`H^1_c` of the velocity fields of a compactly supported symplectic
+isotopy.* On a connected manifold {lean}`M`, let {lean}`σ` be a closed two-form and $`\varphi_u`,
+$`u \in \mathbb{R}`, a smooth family of diffeomorphisms, with smooth inverses, all preserving
+{lean}`σ` and equal to the identity outside a compact set {lean}`K`. Let {lean}`V` be a subspace of
+$`H^1_c(M)` containing the classes of the compactly supported closed one-forms vanishing outside
+{lean}`K`, and $`Y_i` vector fields whose contractions $`\iota_{Y i} \sigma` are compactly supported
+and closed, with classes forming a basis of {lean}`V`. Then there are smooth functions $`a_i` of
+time such that at every time $`u` the Eulerian velocity field $`X_u` differs from
+$`\sum_i a_i(u) \cdot Y_i` by the Hamiltonian vector field of a smooth compactly supported function:
+$`[\iota_{X_u} \sigma] = \sum_i a_i(u) [\iota_{Y_i} \sigma]` in $`H^1_c(M)`. Such a
+finite-dimensional {lean}`V` exists by
+{name}`TauCeti.compactlySupportedDeRhamCohomology.exists_finiteDimensional_mk_mem`. -/
 theorem exists_contDiff_hasCompactSupport_isHamiltonianVectorField_eulerianField_sub_sum
     [PreconnectedSpace M] {σ : SmoothTwoForm I M} (hσ : σ.IsClosed) {φ : ℝ → M ≃ M}
     (hφ : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun p : ℝ × M ↦ φ p.1 p.2))
@@ -233,12 +243,12 @@ theorem exists_contDiff_hasCompactSupport_isHamiltonianVectorField_eulerianField
 variable [PreconnectedSpace M]
 
 omit [PreconnectedSpace M] in
-/-- **Symplectic fields dual to a basis of the classes supported in a compact set.** For a
-symplectic form `σ` and a compact set `K`, there are a finite-dimensional subspace `V` of
-`H¹_c(M)` containing the classes of the compactly supported closed one-forms vanishing outside `K`,
-and complete symplectic vector fields `Y i`, all vanishing outside one compact set, whose
-contractions `ι_(Y i) σ` are compactly supported closed one-forms with classes forming a basis of
-`V`. -/
+/-- *Symplectic fields dual to a basis of the classes supported in a compact set.* For a symplectic
+form {lean}`σ` and a compact set {lean}`K`, there are a finite-dimensional subspace $`V` of
+$`H^1_c(M)` containing the classes of the compactly supported closed one-forms vanishing outside
+{lean}`K`, and complete symplectic vector fields $`Y_i`, all vanishing outside one compact set,
+whose contractions $`\iota_{Y i} \sigma` are compactly supported closed one-forms with classes
+forming a basis of $`V`. -/
 private theorem exists_basis_symplecticVectorFields (σ : closedForms I M 2)
     (hσ : SmoothTwoForm.IsNondegenerate σ.val) {K : Set M} (hK : IsCompact K) :
     ∃ V : Submodule ℝ (compactlySupportedDeRhamCohomology I M 1),
@@ -270,12 +280,13 @@ private theorem exists_basis_symplecticVectorFields (σ : closedForms I M 2)
   rw [show (⟨_, (hYα i) ▸ (α i).property⟩ : compactlySupportedClosedForms I M 1) = α i from
     Subtype.ext (hYα i), hα i]
 
-/-- **The total times vanish.** Let `φ_t` be a compactly supported diffeotopy preserving `σ` with
-zero compactly supported flux, and `ψ_t` the ordered flow of compactly supported symplectic vector
-fields `Y i`, with linearly independent classes `[ι_(Y i) σ]` in `H¹_c`, for the times `A i t`. If
-the velocity fields of `ψ_t⁻¹ ∘ φ_t` have compactly supported Hamiltonians, then every `A i 1`
-vanishes: the compactly supported flux of `ψ_t⁻¹ ∘ φ_t` vanishes, while it is that of `φ`, which is
-zero, minus `∑ i, A i 1 [ι_(Y i) σ]`. -/
+/-- *The total times vanish.* Let $`\varphi_t` be a compactly supported diffeotopy preserving
+{lean}`σ` with zero compactly supported flux, and $`\psi_t` the ordered flow of compactly supported
+symplectic vector fields {lean}`Y i`, with linearly independent classes $`[\iota_{Y i} \sigma]` in
+$`H^1_c`, for the times $`A_i(t)`. If the velocity fields of $`\psi_t^{-1} \circ \varphi_t` have
+compactly supported Hamiltonians, then every {lean}`A i 1` vanishes: the compactly supported flux of
+$`\psi_t^{-1} \circ \varphi_t` vanishes, while it is that of $`\varphi`, which is zero, minus
+$`\sum_i A_i(1) [\iota_{Y_i} \sigma]`. -/
 private theorem apply_one_eq_zero_of_compactFlux_eq_zero (σ : closedForms I M 2)
     {Φ : Diffeotopy I ∞ M} {K : Set M} (hK : IsCompact K)
     (hΦK : ∀ t, EqOn (fun x ↦ Φ (t, x)) id Kᶜ)
@@ -315,15 +326,16 @@ private theorem apply_one_eq_zero_of_compactFlux_eq_zero (σ : closedForms I M 2
       fun _ ↦ rfl] at hker
   exact Fintype.linearIndependent_iff.1 hli _ hker i
 
-/-- **The correction, with common support.** Let `φ_t` be a compactly supported diffeotopy
-preserving `σ` with zero compactly supported flux, whose motion on `[0, 1]` is the restriction of a
-smooth family `φ_u`, `u ∈ ℝ`, of diffeomorphisms preserving `σ` and equal to the identity outside
-`K`. Correcting `φ_t` by the ordered flow `ψ_t` of fields `Y i = (σ♭)⁻¹ α i`, where the `[α i]`
-form a basis of a finite-dimensional subspace of `H¹_c(M)` containing the classes of the forms
-vanishing outside `K`, along the integrals `A i t` of the period coordinates of the velocity
-fields of `φ`, gives a diffeotopy `ψ_t⁻¹ ∘ φ_t` with a Hamiltonian vanishing outside a compact set
-`L ⊇ K`, and `φ_t` is homotopic to it through diffeomorphisms preserving `σ` and fixing `Lᶜ`:
-`ψ_t` contracts in that way because every `A i 1` vanishes. -/
+/-- *The correction, with common support.* Let $`\varphi_t` be a compactly supported diffeotopy
+preserving {lean}`σ` with zero compactly supported flux, whose motion on $`[0, 1]` is the
+restriction of a smooth family $`\varphi_u`, $`u \in \mathbb{R}`, of diffeomorphisms preserving
+{lean}`σ` and equal to the identity outside {lean}`K`. Correcting $`\varphi_t` by the ordered flow
+$`\psi_t` of fields $`Y_i = (\sigma^\flat)^{-1} \alpha_i`, where the $`[\alpha i]` form a basis of a
+finite-dimensional subspace of $`H^1_c(M)` containing the classes of the forms vanishing outside
+{lean}`K`, along the integrals $`A_i(t)` of the period coordinates of the velocity fields of
+{lean}`φ`, gives a diffeotopy $`\psi_t^{-1} \circ \varphi_t` with a Hamiltonian vanishing outside a
+compact set $`L \supseteq K`, and $`\varphi_t` is homotopic to it through diffeomorphisms preserving
+{lean}`σ` and fixing $`L^c`: $`\psi_t` contracts in that way because every $`A_i(1)` vanishes. -/
 private theorem exists_hasHamiltonian_homotopicWith_of_apply_eq
     (σ : closedForms I M 2) (hσ : SmoothTwoForm.IsNondegenerate σ.val)
     {Φ : Diffeotopy I ∞ M} {φ : ℝ → M ≃ M} {K : Set M} (hK : IsCompact K)
@@ -389,13 +401,14 @@ private theorem exists_hasHamiltonian_homotopicWith_of_apply_eq
       mem_sliceSubgroup_fixingSubgroup_iff.2 fun t ↦
         (hCK t).mono (compl_subset_compl.2 subset_union_left)⟩)⟩
 
-/-- **Compactly supported symplectic isotopies with zero compactly supported flux are homotopic with
-common support to compactly supported Hamiltonian isotopies.** Let `M` be a connected boundaryless
-finite-dimensional manifold and `σ` a symplectic form on `M`. If a diffeotopy `φ_t` preserving `σ`
-at every time and equal to the identity outside a compact set has zero compactly supported flux,
-then there are a compact set `L` and a diffeotopy `ψ_t` with a Hamiltonian, read along the motion,
-vanishing outside `L` at every time, such that `φ_t` is homotopic to `ψ_t` relative to both time
-ends through diffeomorphisms preserving `σ` and equal to the identity outside `L`. -/
+/-- *Compactly supported symplectic isotopies with zero compactly supported flux are homotopic with
+common support to compactly supported Hamiltonian isotopies.* Let {lean}`M` be a connected
+boundaryless finite-dimensional manifold and {lean}`σ` a symplectic form on {lean}`M`. If a
+diffeotopy $`\varphi_t` preserving {lean}`σ` at every time and equal to the identity outside a
+compact set has zero compactly supported flux, then there are a compact set $`L` and a diffeotopy
+$`\psi_t` with a Hamiltonian, read along the motion, vanishing outside $`L` at every time, such that
+$`\varphi_t` is homotopic to $`\psi_t` relative to both time ends through diffeomorphisms preserving
+{lean}`σ` and equal to the identity outside $`L`. -/
 theorem Diffeotopy.exists_hasHamiltonian_homotopicWith_of_compactFlux_eq_zero
     (σ : closedForms I M 2) (hσ : SmoothTwoForm.IsNondegenerate σ.val)
     {Φ : Diffeotopy I ∞ M} {K : Set M} (hK : IsCompact K)
@@ -416,12 +429,12 @@ theorem Diffeotopy.exists_hasHamiltonian_homotopicWith_of_compactFlux_eq_zero
         (Φ.fluxForm_mem_compactlySupportedForms σ.val hK hΦK) _ hK hΦK).trans h)
   exact ⟨L, Ψ, F, hL, hF, hFL, (hrep L hKL).symm.trans hhom le_rfl⟩
 
-/-- **The path-kernel theorem for the compactly supported flux.** Let `M` be a connected
-boundaryless finite-dimensional manifold and `σ` a symplectic form on `M`. A diffeotopy `φ_t`
-preserving `σ` at every time and equal to the identity outside a compact set has zero compactly
-supported flux exactly when, for some compact set `L`, it is homotopic relative to both time ends,
-through diffeomorphisms preserving `σ` and equal to the identity outside `L`, to a diffeotopy with a
-Hamiltonian, read along the motion, vanishing outside `L` at every time. -/
+/-- *The path-kernel theorem for the compactly supported flux.* Let {lean}`M` be a connected
+boundaryless finite-dimensional manifold and {lean}`σ` a symplectic form on {lean}`M`. A diffeotopy
+$`\varphi_t` preserving {lean}`σ` at every time and equal to the identity outside a compact set has
+zero compactly supported flux exactly when, for some compact set $`L`, it is homotopic relative to
+both time ends, through diffeomorphisms preserving {lean}`σ` and equal to the identity outside $`L`,
+to a diffeotopy with a Hamiltonian, read along the motion, vanishing outside $`L` at every time. -/
 theorem Diffeotopy.compactFlux_eq_zero_iff_exists_hasHamiltonian_homotopicWith
     (σ : closedForms I M 2) (hσ : SmoothTwoForm.IsNondegenerate σ.val)
     {Φ : Diffeotopy I ∞ M} {K : Set M} (hK : IsCompact K)
@@ -436,10 +449,11 @@ theorem Diffeotopy.compactFlux_eq_zero_iff_exists_hasHamiltonian_homotopicWith
     fun ⟨_, _, _, hL, hF, hFL, hhom⟩ ↦ compactFlux_eq_zero_of_homotopicWith_hasHamiltonian hL hF hFL
       (hhom.mono inf_le_right) _ _⟩
 
-/-- **Compactly supported symplectic isotopies with zero compactly supported flux end in `Ham_c`.**
-Let `M` be a connected boundaryless finite-dimensional manifold and `σ` a symplectic form on `M`. If
-a diffeotopy `φ_t` preserving `σ` at every time and equal to the identity outside a compact set has
-zero compactly supported flux, then `φ₁` lies in `Ham_c(M, σ)`. -/
+/-- *Compactly supported symplectic isotopies with zero compactly supported flux end in
+$`\operatorname{Ham}_c`.* Let {lean}`M` be a connected boundaryless finite-dimensional manifold and
+{lean}`σ` a symplectic form on {lean}`M`. If a diffeotopy $`\varphi_t` preserving {lean}`σ` at every
+time and equal to the identity outside a compact set has zero compactly supported flux, then
+$`\varphi_1` lies in $`\operatorname{Ham}_c(M, \sigma)`. -/
 theorem Diffeotopy.final_mem_compactHamiltonianGroup_of_compactFlux_eq_zero
     (σ : closedForms I M 2) (hσ : SmoothTwoForm.IsNondegenerate σ.val)
     {Φ : Diffeotopy I ∞ M} {K : Set M} (hK : IsCompact K)
@@ -452,9 +466,10 @@ theorem Diffeotopy.final_mem_compactHamiltonianGroup_of_compactFlux_eq_zero
     Φ.exists_hasHamiltonian_homotopicWith_of_compactFlux_eq_zero σ hσ hK hΦK hΦ h
   exact hhom.final_mem_compactHamiltonianGroup hL hF hFL
 
-/-- **The kernel of the compactly supported endpoint flux.** Let `M` be a connected boundaryless
-finite-dimensional manifold and `σ` a symplectic form on `M`. An element of `Symp_(c,0)(M, σ)` has
-trivial compactly supported endpoint flux exactly when it lies in `Ham_c(M, σ)`. -/
+/-- *The kernel of the compactly supported endpoint flux.* Let {lean}`M` be a connected boundaryless
+finite-dimensional manifold and {lean}`σ` a symplectic form on {lean}`M`. An element of
+$`\operatorname{Symp}_{c,0}(M, \sigma)` has trivial compactly supported endpoint flux exactly when
+it lies in $`\operatorname{Ham}_c(M, \sigma)`. -/
 theorem ker_compactEndpointFlux (σ : closedForms I M 2)
     (hσ : SmoothTwoForm.IsNondegenerate σ.val) :
     (compactEndpointFlux σ).ker =
@@ -465,12 +480,13 @@ theorem ker_compactEndpointFlux (σ : closedForms I M 2)
   exact Subgroup.mem_subgroupOf.2
     (hfin ▸ Diffeotopy.final_mem_compactHamiltonianGroup_of_compactFlux_eq_zero σ hσ hK hΦK hΦ h0)
 
-/-- **The compactly supported flux exact sequence.** Let `M` be a connected boundaryless
-finite-dimensional manifold and `σ` a symplectic form on `M`. The compactly supported endpoint flux
-identifies `Symp_(c,0)(M, σ) ⧸ Ham_c(M, σ)` with `H¹_c(M) / Γ_(σ,c)`. This is the exact sequence `1
-→ Ham_c(M, σ) → Symp_(c,0)(M, σ) → H¹_c(M) / Γ_(σ,c) → 0`, read through the first isomorphism
-theorem. The isomorphism sends the class of `φ` to its compactly supported endpoint flux
-(`TauCeti.quotientCompactHamiltonianGroupEquiv_mk`). -/
+/-- *The compactly supported flux exact sequence.* Let {lean}`M` be a connected boundaryless
+finite-dimensional manifold and {lean}`σ` a symplectic form on {lean}`M`. The compactly supported
+endpoint flux identifies $`\operatorname{Symp}_{c,0}(M, \sigma) / \operatorname{Ham}_c(M, \sigma)`
+with $`H^1_c(M) / \Gamma_{\sigma,c}`. This is the exact sequence
+$`1 \to \operatorname{Ham}_c(M, \sigma) \to \operatorname{Symp}_{c,0}(M, \sigma) \to H^1_c(M) / \Gamma_{\sigma,c} \to 0`,
+read through the first isomorphism theorem. The isomorphism sends the class of $`\varphi` to its
+compactly supported endpoint flux ({forward}`TauCeti.quotientCompactHamiltonianGroupEquiv_mk`). -/
 def quotientCompactHamiltonianGroupEquiv (σ : closedForms I M 2)
     (hσ : SmoothTwoForm.IsNondegenerate σ.val) :
     compactIsotopyStabilizer σ.val ⧸
@@ -479,8 +495,9 @@ def quotientCompactHamiltonianGroupEquiv (σ : closedForms I M 2)
   (QuotientGroup.quotientMulEquivOfEq (ker_compactEndpointFlux σ hσ).symm).trans
     (QuotientGroup.quotientKerEquivOfSurjective _ (compactEndpointFlux_surjective hσ))
 
-/-- The isomorphism `Symp_(c,0) ⧸ Ham_c ≃* H¹_c / Γ_(σ,c)` sends the class of `φ` to its compactly
-supported endpoint flux. -/
+/-- The isomorphism
+$`\operatorname{Symp}_{c,0} / \operatorname{Ham}_c \simeq_{*} H^1_c / \Gamma_{\sigma,c}` sends the
+class of {lean}`φ` to its compactly supported endpoint flux. -/
 @[simp]
 theorem quotientCompactHamiltonianGroupEquiv_mk (σ : closedForms I M 2)
     (hσ : SmoothTwoForm.IsNondegenerate σ.val) (φ : compactIsotopyStabilizer σ.val) :
@@ -489,10 +506,11 @@ theorem quotientCompactHamiltonianGroupEquiv_mk (σ : closedForms I M 2)
     QuotientGroup.quotientMulEquivOfEq_mk]
   exact QuotientGroup.kerLift_mk _ _
 
-/-- **Compactly supported Hamiltonian isotopies, by the flux group.** Let `M` be a connected
-boundaryless finite-dimensional manifold and `σ` a symplectic form on `M`. A diffeotopy preserving
-`σ` at every time and equal to the identity outside a compact set ends in `Ham_c(M, σ)` exactly when
-its compactly supported flux lies in the compactly supported flux group `Γ_(σ,c)`. -/
+/-- *Compactly supported Hamiltonian isotopies, by the flux group.* Let {lean}`M` be a connected
+boundaryless finite-dimensional manifold and {lean}`σ` a symplectic form on {lean}`M`. A diffeotopy
+preserving {lean}`σ` at every time and equal to the identity outside a compact set ends in
+$`\operatorname{Ham}_c(M, \sigma)` exactly when its compactly supported flux lies in the compactly
+supported flux group $`\Gamma_{\sigma,c}`. -/
 theorem Diffeotopy.final_mem_compactHamiltonianGroup_iff_compactFlux_mem_compactFluxGroup
     (σ : closedForms I M 2) (hσ : SmoothTwoForm.IsNondegenerate σ.val)
     {Φ : Diffeotopy I ∞ M} {K : Set M} (hK : IsCompact K)

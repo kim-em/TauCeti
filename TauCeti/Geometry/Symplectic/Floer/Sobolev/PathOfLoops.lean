@@ -16,90 +16,105 @@ import TauCeti.Geometry.Symplectic.Floer.Sobolev.Stationary
 import TauCeti.LinearAlgebra.Eigenspace.Det
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fredholm property and index of cylinder operators through paths of loops
 
-Let `F` be a finite-dimensional complex inner product space and `S : ℝ → C(S¹, F →L[ℝ] F)` a
-path of loops of real-linear maps. The linear Cauchy–Riemann operator
+Let $`F` be a finite-dimensional complex inner product space and
+$`S : \mathbb{R} \to C(S^1, F \to F)`, a continuous map from $`\mathbb{R}` to loops of continuous
+real-linear maps of $`F`, a path of loops of real-linear maps. The linear Cauchy–Riemann operator
 
-`D ξ = ∂s ξ + i (∂t ξ - S(s, t) ξ)`
+$`D \xi = \partial s \xi + i (\partial t \xi - S(s, t) \xi)`
 
 on the cylinder has two realizations. On sections, it is the first-order operator
-`TauCeti.jetOperator` of its coefficient field on jets, from the Sobolev space
-`W^{1,2}(ℝ × S¹, F)` (`TauCeti.CylinderSobolev.H1`) to `L²(ℝ × S¹, F)`; this is how the linearized
-Floer operator along a cylinder reads in a unitary trivialization. On paths of loops, it is the
-trajectory operator `u ↦ (ι ∘ u)' + A(s) u` of the asymptotic operators
-`A(s) = i (d/dt - S(s))` (`TauCeti.CircleSobolev.loopOperator`), from
-`L²(ℝ, H¹(S¹, F)) ∩ W^{1,2}(ℝ, H⁰(S¹, F))` to `L²(ℝ, H⁰(S¹, F))`
-(`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator`, with `ι` the inclusion of `H¹(S¹, F)` in
-`H⁰(S¹, F)`); this is the form in which its index is a spectral flow.
+{name}`TauCeti.jetOperator` of its coefficient field on jets, from the Sobolev space
+$`W^{1,2}(\mathbb{R} \times S^1, F)` ({name}`TauCeti.CylinderSobolev.H1`) to
+$`L^2(\mathbb{R} \times S^1, F)`; this is how the linearized Floer operator along a cylinder reads
+in a unitary trivialization. On paths of loops, it is the trajectory operator
+$`u \mapsto (\iota \circ u)' + A(s) u` of the asymptotic operators $`A(s) = i (d/dt - S(s))`
+({name}`TauCeti.CircleSobolev.loopOperator`), from
+$`L^2(\mathbb{R}, H^1(S^1, F)) \cap W^{1,2}(\mathbb{R}, H^0(S^1, F))` to
+$`L^2(\mathbb{R}, H^0(S^1, F))` ({name}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator`, with
+$`\iota` the inclusion of $`H^1(S^1, F)` in $`H^0(S^1, F)`); this is the form in which its index is
+a spectral flow.
 
 Slicing a section into the path of its slices intertwines the two realizations
-(`TauCeti.CylinderSobolev.familyDomainTrajectoryOperator_sliceH1L_ae_eq`), and it is an
-isomorphism of Banach spaces on the domains (`TauCeti.CylinderSobolev.sliceH1Equiv`) and on the
-targets (`TauCeti.CylinderSobolev.sliceLpEquiv`). So the two realizations are Fredholm together
-(`CylinderSobolev.isFredholm_jetOperator_comp_subtypeL_iff_familyDomainTrajectoryOperator`)
+({name}`TauCeti.CylinderSobolev.familyDomainTrajectoryOperator_sliceH1L_ae_eq`), and it is an
+isomorphism of Banach spaces on the domains ({name}`TauCeti.CylinderSobolev.sliceH1Equiv`) and on
+the targets ({name}`TauCeti.CylinderSobolev.sliceLpEquiv`). So the two realizations are Fredholm
+together
+({forward (full := TauCeti.CylinderSobolev.isFredholm_jetOperator_comp_subtypeL_iff_familyDomainTrajectoryOperator)}`CylinderSobolev.isFredholm_jetOperator_comp_subtypeL_iff_familyDomainTrajectoryOperator`)
 and have the same index
-(`CylinderSobolev.index_jetOperator_comp_subtypeL_eq_familyDomainTrajectoryOperator`).
+({forward (full := TauCeti.CylinderSobolev.index_jetOperator_comp_subtypeL_eq_familyDomainTrajectoryOperator)}`CylinderSobolev.index_jetOperator_comp_subtypeL_eq_familyDomainTrajectoryOperator`).
 
-**The weighted trivial cylinder.** For a loop `S` independent of `s`, the operator
-`∂s + i (∂t - S_t) - λ(s)` is the linearized Floer operator along the stationary cylinder over an
-orbit, read in a unitary trivialization, after conjugation by an exponential weight of slope `λ`
-(the operator `TauCeti.SymplecticForm.floerWeightedSobolevOperator`). Its trajectory realization is
-the path of weight shifts `A - λ(s) ι`, whose index is a Conley–Zehnder difference
-(`TauCeti.Floer.index_familyDomainTrajectoryOperator_sub_smul_eq_conleyZehnderIndex_sub`). So on
-`W^{1,2}(ℝ × S¹, F)` the operator is Fredholm when the limits `c₋`, `c₊` of `λ` are not
-eigenvalues of `A`
-(`Floer.isFredholm_jetOperator_stationaryJetCoeff_sub_smul_fst_comp_subtypeL`), with
-index `CZ(Ψ_c₊) - CZ(Ψ_c₋)` for the propagators `Ψ_c` of `ζ' = (S_t - c i) ζ`
-(`Floer.index_jetOperator_stationaryJetCoeff_sub_smul_fst_comp_subtypeL_eq_conleyZehnderIndex_sub`).
+*The weighted trivial cylinder.* For a loop $`S` independent of $`s`, the operator
+$`\partial s + i (\partial t - S_t) - \lambda(s)` is the linearized Floer operator along the
+stationary cylinder over an orbit, read in a unitary trivialization, after conjugation by an
+exponential weight of slope $`\lambda` (the operator
+{name}`TauCeti.SymplecticForm.floerWeightedSobolevOperator`). Its trajectory realization is the path
+of weight shifts $`A - \lambda(s) \iota`, whose index is a Conley–Zehnder difference
+({name}`TauCeti.Floer.index_familyDomainTrajectoryOperator_sub_smul_eq_conleyZehnderIndex_sub`). So
+on $`W^{1,2}(\mathbb{R} \times S^1, F)` the operator is Fredholm when the limits $`c_-`, $`c_+` of
+$`\lambda` are not eigenvalues of $`A`
+({forward (full := TauCeti.Floer.isFredholm_jetOperator_stationaryJetCoeff_sub_smul_fst_comp_subtypeL)}`Floer.isFredholm_jetOperator_stationaryJetCoeff_sub_smul_fst_comp_subtypeL`),
+with index $`\operatorname{CZ}(\Psi_{c_+}) - \operatorname{CZ}(\Psi_{c_-})` for the propagators
+$`\Psi_c` of $`\zeta' = (S_t - c i) \zeta`
+({forward (full := TauCeti.Floer.index_jetOperator_stationaryJetCoeff_sub_smul_fst_comp_subtypeL_eq_conleyZehnderIndex_sub)}`Floer.index_jetOperator_stationaryJetCoeff_sub_smul_fst_comp_subtypeL_eq_conleyZehnderIndex_sub`).
 
-**Paths between nondegenerate loops.** Let `S` be any continuous path of loops converging to
-`S₋` at `-∞` and to `S₊` at `∞`, where `S±` are loops of infinitesimally symplectic maps for
-`Im ⟪·, ·⟫` whose return maps have no fixed vector; the loops `S(s)` in between are arbitrary.
-This is the form a first-order operator `∂s + J ∂t + C` along a cylinder takes once it is read in
-a unitary trivialization asymptotic to loops of unitary frames at the ends, as the linearized
-Floer operator along a cylinder in a symplectic manifold is read in a unitary frame along the
-cylinder; its zeroth-order term then need not be the linearized Hamiltonian vector field along a
-map. Then `∂s + i (∂t - S(s, t))` is Fredholm on `W^{1,2}(ℝ × S¹, F)`
-(`Floer.isFredholm_jetOperator_comp_subtypeL_of_tendsto`), with index `CZ(Ψ₊) - CZ(Ψ₋)` for the
-propagators `Ψ±` of `ζ' = S±_t ζ`
-(`Floer.index_jetOperator_comp_subtypeL_eq_conleyZehnderIndex_sub`): slicing reduces both to the
-trajectory operator of the path, whose index depends only on the limits
-(`TauCeti.Floer.index_familyDomainTrajectoryOperator_eq_conleyZehnderIndex_sub`). If moreover the
-limits are `C¹`, the operator is Fredholm on `W^{1,p}(ℝ × S¹, F)` for every `2 ≤ p < ∞`
-(`Floer.isFredholm_jetOperator_comp_subtypeL_of_tendsto_of_two_le`), the exponents of the
-nonlinear Floer section: the stationary operators of `S±` are invertible on `W^{1,p}`
-(`TauCeti.Floer.isInvertible_jetOperator_stationaryJetCoeff_comp_subtypeL`), the operator has
-their principal part `∂s + i ∂t` and is uniformly close to them far out on the ends, so the
-parametrix of the cylinder applies
-(`TauCeti.CylinderSobolev.isFredholm_jetOperator_comp_subtypeL_of_isInvertible`).
+*Paths between nondegenerate loops.* Let $`S` be any continuous path of loops converging to $`S_-`
+at $`-\infty` and to $`S_+` at $`\infty`, where $`S\pm` are loops of infinitesimally symplectic maps
+for $`\operatorname{Im} \langle \cdot, \cdot \rangle` whose return maps have no fixed vector; the
+loops $`S(s)` in between are arbitrary. This is the form a first-order operator
+$`\partial s + J \partial t + C` along a cylinder takes once it is read in a unitary trivialization
+asymptotic to loops of unitary frames at the ends, as the linearized Floer operator along a cylinder
+in a symplectic manifold is read in a unitary frame along the cylinder; its zeroth-order term then
+need not be the linearized Hamiltonian vector field along a map. Then
+$`\partial s + i (\partial t - S(s, t))` is Fredholm on $`W^{1,2}(\mathbb{R} \times S^1, F)`
+({forward (full := TauCeti.Floer.isFredholm_jetOperator_comp_subtypeL_of_tendsto)}`Floer.isFredholm_jetOperator_comp_subtypeL_of_tendsto`),
+with index $`\operatorname{CZ}(\Psi_+) - \operatorname{CZ}(\Psi_-)` for the propagators $`\Psi\pm`
+of $`\zeta' = S\pm_t \zeta`
+({forward (full := TauCeti.Floer.index_jetOperator_comp_subtypeL_eq_conleyZehnderIndex_sub)}`Floer.index_jetOperator_comp_subtypeL_eq_conleyZehnderIndex_sub`):
+slicing reduces both to the trajectory operator of the path, whose index depends only on the limits
+({name}`TauCeti.Floer.index_familyDomainTrajectoryOperator_eq_conleyZehnderIndex_sub`). If moreover
+the limits are $`C^1`, the operator is Fredholm on $`W^{1,p}(\mathbb{R} \times S^1, F)` for every
+$`2 \le p < \infty`
+({forward (full := TauCeti.Floer.isFredholm_jetOperator_comp_subtypeL_of_tendsto_of_two_le)}`Floer.isFredholm_jetOperator_comp_subtypeL_of_tendsto_of_two_le`),
+the exponents of the nonlinear Floer section: the stationary operators of $`S\pm` are invertible on
+$`W^{1,p}` ({name}`TauCeti.Floer.isInvertible_jetOperator_stationaryJetCoeff_comp_subtypeL`), the
+operator has their principal part $`\partial s + i \partial t` and is uniformly close to them far
+out on the ends, so the parametrix of the cylinder applies
+({name}`TauCeti.CylinderSobolev.isFredholm_jetOperator_comp_subtypeL_of_isInvertible`).
 
 ## Main results
 
-* `CylinderSobolev.sliceLpEquiv_comp_jetOperator_comp_subtypeL`: slicing conjugates the
-  realization on `W^{1,2}(ℝ × S¹, F)` to the trajectory operator.
-* `CylinderSobolev.isFredholm_jetOperator_comp_subtypeL_iff_familyDomainTrajectoryOperator`,
-  `CylinderSobolev.index_jetOperator_comp_subtypeL_eq_familyDomainTrajectoryOperator`:
+* {forward (full := TauCeti.CylinderSobolev.sliceLpEquiv_comp_jetOperator_comp_subtypeL)}`CylinderSobolev.sliceLpEquiv_comp_jetOperator_comp_subtypeL`:
+  slicing conjugates the realization on $`W^{1,2}(\mathbb{R} \times S^1, F)` to the trajectory
+  operator.
+* {forward (full := TauCeti.CylinderSobolev.isFredholm_jetOperator_comp_subtypeL_iff_familyDomainTrajectoryOperator)}`CylinderSobolev.isFredholm_jetOperator_comp_subtypeL_iff_familyDomainTrajectoryOperator`,
+  {forward (full := TauCeti.CylinderSobolev.index_jetOperator_comp_subtypeL_eq_familyDomainTrajectoryOperator)}`CylinderSobolev.index_jetOperator_comp_subtypeL_eq_familyDomainTrajectoryOperator`:
   the two realizations are Fredholm together, with the same index.
-* `Floer.index_jetOperator_stationaryJetCoeff_sub_smul_fst_comp_subtypeL_eq_conleyZehnderIndex_sub`:
-  the index of the weighted trivial cylinder on `W^{1,2}(ℝ × S¹, F)` is the Conley–Zehnder
-  difference of its ends.
-* `Floer.isFredholm_jetOperator_comp_subtypeL_of_tendsto`,
-  `Floer.index_jetOperator_comp_subtypeL_eq_conleyZehnderIndex_sub`: along a path of loops between
-  nondegenerate loops, the cylinder operator is Fredholm on `W^{1,2}(ℝ × S¹, F)`, with index the
+* {forward (full := TauCeti.Floer.index_jetOperator_stationaryJetCoeff_sub_smul_fst_comp_subtypeL_eq_conleyZehnderIndex_sub)}`Floer.index_jetOperator_stationaryJetCoeff_sub_smul_fst_comp_subtypeL_eq_conleyZehnderIndex_sub`:
+  the index of the weighted trivial cylinder on $`W^{1,2}(\mathbb{R} \times S^1, F)` is the
   Conley–Zehnder difference of its ends.
-* `Floer.isFredholm_jetOperator_comp_subtypeL_of_tendsto_of_two_le`: the same operator is Fredholm
-  on `W^{1,p}(ℝ × S¹, F)` for every `2 ≤ p < ∞`.
+* {forward (full := TauCeti.Floer.isFredholm_jetOperator_comp_subtypeL_of_tendsto)}`Floer.isFredholm_jetOperator_comp_subtypeL_of_tendsto`,
+  {forward (full := TauCeti.Floer.index_jetOperator_comp_subtypeL_eq_conleyZehnderIndex_sub)}`Floer.index_jetOperator_comp_subtypeL_eq_conleyZehnderIndex_sub`:
+  along a path of loops between nondegenerate loops, the cylinder operator is Fredholm on
+  $`W^{1,2}(\mathbb{R} \times S^1, F)`, with index the Conley–Zehnder difference of its ends.
+* {forward (full := TauCeti.Floer.isFredholm_jetOperator_comp_subtypeL_of_tendsto_of_two_le)}`Floer.isFredholm_jetOperator_comp_subtypeL_of_tendsto_of_two_le`:
+  the same operator is Fredholm on $`W^{1,p}(\mathbb{R} \times S^1, F)` for every
+  $`2 \le p < \infty`.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), 143–229, Lecture 2, on the operator `∂s + J ∂t + S` on the cylinder as the
-  operator `d/ds + A(s)` on paths of loops, and its index as a Conley–Zehnder difference.
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1–33.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), 143–229, Lecture 2, on the operator $`\partial s + J \partial t + S` on the
+  cylinder as the operator $`d/ds + A(s)` on paths of loops, and its index as a Conley–Zehnder
+  difference.
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1–33.
 -/
 
 public section
@@ -122,12 +137,15 @@ local instance instCompleteSpacePathOfLoops : CompleteSpace F :=
 
 variable {S : ℝ → C(AddCircle (1 : ℝ), F →L[ℝ] F)} {M : ℝ × ℝ → F × F × F →L[ℝ] F}
 
-/-- **Slicing conjugates the cylinder operator to the trajectory operator.** For a path `S` of loops
-with essentially bounded coefficient field `M` of `∂s + i (∂t - S(s, t))`, its realization `D` on
-`W^{1,2}(ℝ × S¹, F)` and the trajectory operator `T : u ↦ (ι ∘ u)' + A(s) u` of the asymptotic
-operators `A(s) = i (d/dt - S(s))` satisfy `sliceLpEquiv ∘ D = T ∘ sliceH1Equiv`: the pointwise
-intertwining `TauCeti.CylinderSobolev.familyDomainTrajectoryOperator_sliceH1L_ae_eq` as an identity
-of bounded operators. -/
+/-- *Slicing conjugates the cylinder operator to the trajectory operator.* For a path {lean}`S` of
+loops with essentially bounded coefficient field {lean}`M` of
+$`\partial s + i (\partial t - S(s, t))`, its realization $`D` on
+$`W^{1,2}(\mathbb{R} \times S^1, F)` and the trajectory operator
+$`T : u \mapsto (\iota \circ u)' + A(s) u` of the asymptotic operators $`A(s) = i (d/dt - S(s))`
+satisfy {name}`TauCeti.CylinderSobolev.sliceLpEquiv` $`\circ D = T \circ`
+{name}`TauCeti.CylinderSobolev.sliceH1Equiv`: the pointwise intertwining
+{name}`TauCeti.CylinderSobolev.familyDomainTrajectoryOperator_sliceH1L_ae_eq` as an identity of
+bounded operators. -/
 theorem sliceLpEquiv_comp_jetOperator_comp_subtypeL (hMb : MemLp M ∞ stripMeasure)
     (hM : ∀ᵐ z ∂stripMeasure, ∀ v, M z v = v.2.1 + Complex.I • (v.2.2 - S z.1 z.2 v.1))
     {AL : Lp (CircleSobolev 1 F →L[ℝ] CircleSobolev 0 F) ∞ μ₀}
@@ -143,10 +161,11 @@ theorem sliceLpEquiv_comp_jetOperator_comp_subtypeL (hMb : MemLp M ∞ stripMeas
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe, coeFn_sliceLpEquiv,
     Submodule.subtypeL_apply, hs]
 
-/-- **The cylinder operator and the trajectory operator are Fredholm together.** For a path `S` of
-loops whose coefficient field on jets is essentially bounded, the realization of
-`∂s + i (∂t - S(s, t))` on `W^{1,2}(ℝ × S¹, F)` is Fredholm exactly when the trajectory operator
-`u ↦ (ι ∘ u)' + A(s) u` of the asymptotic operators `A(s) = i (d/dt - S(s))` is. -/
+/-- *The cylinder operator and the trajectory operator are Fredholm together.* For a path {lean}`S`
+of loops whose coefficient field on jets is essentially bounded, the realization of
+$`\partial s + i (\partial t - S(s, t))` on $`W^{1,2}(\mathbb{R} \times S^1, F)` is Fredholm exactly
+when the trajectory operator $`u \mapsto (\iota \circ u)' + A(s) u` of the asymptotic operators
+$`A(s) = i (d/dt - S(s))` is. -/
 theorem isFredholm_jetOperator_comp_subtypeL_iff_familyDomainTrajectoryOperator
     (hMb : MemLp M ∞ stripMeasure)
     (hM : ∀ᵐ z ∂stripMeasure, ∀ v, M z v = v.2.1 + Complex.I • (v.2.2 - S z.1 z.2 v.1))
@@ -158,11 +177,11 @@ theorem isFredholm_jetOperator_comp_subtypeL_iff_familyDomainTrajectoryOperator
   ContinuousLinearMap.isFredholm_iff_of_comp_eq (sliceH1Equiv F) (sliceLpEquiv F)
     (sliceLpEquiv_comp_jetOperator_comp_subtypeL hMb hM hAL)
 
-/-- **The cylinder operator and the trajectory operator have the same index.** For a path `S` of
+/-- *The cylinder operator and the trajectory operator have the same index.* For a path {lean}`S` of
 loops whose coefficient field on jets is essentially bounded, the realization of
-`∂s + i (∂t - S(s, t))` on `W^{1,2}(ℝ × S¹, F)` and the trajectory operator
-`u ↦ (ι ∘ u)' + A(s) u` of the asymptotic operators `A(s) = i (d/dt - S(s))` have the same
-index. -/
+$`\partial s + i (\partial t - S(s, t))` on $`W^{1,2}(\mathbb{R} \times S^1, F)` and the trajectory
+operator $`u \mapsto (\iota \circ u)' + A(s) u` of the asymptotic operators
+$`A(s) = i (d/dt - S(s))` have the same index. -/
 theorem index_jetOperator_comp_subtypeL_eq_familyDomainTrajectoryOperator
     (hMb : MemLp M ∞ stripMeasure)
     (hM : ∀ᵐ z ∂stripMeasure, ∀ v, M z v = v.2.1 + Complex.I • (v.2.2 - S z.1 z.2 v.1))
@@ -191,8 +210,9 @@ local instance instCompleteSpacePathOfLoopsFloer : CompleteSpace F :=
 
 variable {S : C(AddCircle (1 : ℝ), F →L[ℝ] F)} {lam : ℝ → ℝ} {cbot ctop : ℝ}
 
-/-- The coefficient field of the weighted trivial cylinder `∂s + i (∂t - S_t) - λ(s)` is that of
-`∂s + i (∂t - S'(s, t))` for the path of loops `S'(s) = S - λ(s) i`. -/
+/-- The coefficient field of the weighted trivial cylinder
+$`\partial s + i (\partial t - S_t) - \lambda(s)` is that of
+$`\partial s + i (\partial t - S'(s, t))` for the path of loops $`S'(s) = S - \lambda(s) i`. -/
 private theorem stationaryJetCoeff_sub_smul_fst_apply (z : ℝ × ℝ) (v : F × F × F) :
     (stationaryJetCoeff (fun _ ↦ AlmostComplexStructure.ofComplexModule F) (fun t : ℝ ↦ S t) z -
         lam z.1 • ContinuousLinearMap.fst ℝ F (F × F)) v =
@@ -206,14 +226,14 @@ private theorem stationaryJetCoeff_sub_smul_fst_apply (z : ℝ × ℝ) (v : F ×
   abel
 
 omit [FiniteDimensional ℂ F] in
-/-- The path of loops `S - λ(s) i` of the weighted trivial cylinder is continuous. -/
+/-- The path of loops $`S - \lambda(s) i` of the weighted trivial cylinder is continuous. -/
 private theorem continuous_sub_smul_const_I (hlam : Continuous lam) :
     Continuous fun s ↦ S - lam s • ContinuousMap.const (AddCircle (1 : ℝ))
       (I • ContinuousLinearMap.id ℝ F) :=
   continuous_const.sub (hlam.smul continuous_const)
 
 omit [FiniteDimensional ℂ F] in
-/-- The path of loops `S - λ(s) i` of the weighted trivial cylinder is bounded. -/
+/-- The path of loops $`S - \lambda(s) i` of the weighted trivial cylinder is bounded. -/
 private theorem exists_norm_sub_smul_const_I_apply_le (hlam : Continuous lam)
     (hbot : Tendsto lam atBot (𝓝 cbot)) (htop : Tendsto lam atTop (𝓝 ctop)) :
     ∃ K, ∀ s t, ‖(S - lam s • ContinuousMap.const (AddCircle (1 : ℝ))
@@ -226,8 +246,8 @@ private theorem exists_norm_sub_smul_const_I_apply_le (hlam : Continuous lam)
   gcongr
   exact hL s
 
-/-- The weight shifts `A - λ(s) ι` of the asymptotic operator `A = i (d/dt - S)` have an `L∞`
-class. -/
+/-- The weight shifts $`A - \lambda(s) \iota` of the asymptotic operator $`A = i (d/dt - S)` have an
+$`L^\infty` class. -/
 private theorem exists_ae_eq_I_smul_loopOperator_sub_smul (hlam : Continuous lam)
     (hbot : Tendsto lam atBot (𝓝 cbot)) (htop : Tendsto lam atTop (𝓝 ctop)) :
     ∃ AL : Lp (CircleSobolev 1 F →L[ℝ] CircleSobolev 0 F) ∞ μ₀,
@@ -240,8 +260,9 @@ private theorem exists_ae_eq_I_smul_loopOperator_sub_smul (hlam : Continuous lam
     (tendsto_const_nhds.sub (htop.smul_const _)) μ₀
   exact ⟨hm.toLp _, hm.coeFn_toLp⟩
 
-/-- The weighted trivial cylinder on `W^{1,2}(ℝ × S¹, F)` is Fredholm exactly when the trajectory
-operator of the weight shifts `A - λ(s) ι` of its asymptotic operator is, with the same index. -/
+/-- The weighted trivial cylinder on $`W^{1,2}(\mathbb{R} \times S^1, F)` is Fredholm exactly when
+the trajectory operator of the weight shifts $`A - \lambda(s) \iota` of its asymptotic operator is,
+with the same index. -/
 private theorem isFredholm_iff_and_index_eq (hlam : Continuous lam)
     (hbot : Tendsto lam atBot (𝓝 cbot)) (htop : Tendsto lam atTop (𝓝 ctop))
     {AL : Lp (CircleSobolev 1 F →L[ℝ] CircleSobolev 0 F) ∞ μ₀}
@@ -273,11 +294,12 @@ private theorem isFredholm_iff_and_index_eq (hlam : Continuous lam)
     index_jetOperator_comp_subtypeL_eq_familyDomainTrajectoryOperator
       (S := fun s ↦ S - lam s • ContinuousMap.const _ (I • ContinuousLinearMap.id ℝ F)) hMb hM hAL'⟩
 
-/-- **The weighted trivial cylinder is Fredholm on `W^{1,2}`.** Let `S` be a loop of
-infinitesimally symplectic maps for `ω₀ = Im ⟪·, ·⟫`, with asymptotic operator
-`A = i (d/dt - S)`, and let `λ` be a continuous slope with limits `c₋` at `-∞` and `c₊` at `∞`
-that are not eigenvalues of `A`. Then the operator `∂s + i (∂t - S_t) - λ(s)` is Fredholm from
-`W^{1,2}(ℝ × S¹, F)` to `L²(ℝ × S¹, F)`. -/
+/-- *The weighted trivial cylinder is Fredholm on $`W^{1,2}`.* Let {lean}`S` be a loop of
+infinitesimally symplectic maps for $`\omega_0 = \operatorname{Im} \langle \cdot, \cdot \rangle`,
+with asymptotic operator $`A = i (d/dt - S)`, and let $`\lambda` be a continuous slope with limits
+$`c_-` at $`-\infty` and $`c_+` at $`\infty` that are not eigenvalues of $`A`. Then the operator
+$`\partial s + i (\partial t - S_t) - \lambda(s)` is Fredholm from
+$`W^{1,2}(\mathbb{R} \times S^1, F)` to $`L^2(\mathbb{R} \times S^1, F)`. -/
 theorem isFredholm_jetOperator_stationaryJetCoeff_sub_smul_fst_comp_subtypeL
     (hS : ∀ t v w, (⟪S t v, w⟫_ℂ).im + (⟪v, S t w⟫_ℂ).im = 0) (hlam : Continuous lam)
     (hbot : Tendsto lam atBot (𝓝 cbot)) (htop : Tendsto lam atTop (𝓝 ctop))
@@ -294,14 +316,16 @@ theorem isFredholm_jetOperator_stationaryJetCoeff_sub_smul_fst_comp_subtypeL
       (CircleSobolev.isCompactOperator_inclusion zero_lt_one)
       (CircleSobolev.real_inner_I_smul_loopOperator_comm 1 S hS) hlam hbot htop hbot' htop' hAL)
 
-/-- **The index of the weighted trivial cylinder on `W^{1,2}` is a Conley–Zehnder difference.**
-Let `S` be a loop of infinitesimally symplectic maps for `ω₀ = Im ⟪·, ·⟫`, with asymptotic
-operator `A = i (d/dt - S)`, and let `λ` be a continuous slope with limits `c₋` at `-∞` and `c₊`
-at `∞` that are not eigenvalues of `A`. Let `Ψ₋` and `Ψ₊` be the propagators on `[0, 1]` of
-`ζ' = (S_t - c₋ i) ζ` and `ζ' = (S_t - c₊ i) ζ`. Then the operator `∂s + i (∂t - S_t) - λ(s)`
-from `W^{1,2}(ℝ × S¹, F)` to `L²(ℝ × S¹, F)`, the linearized Floer operator along the stationary
-cylinder over an orbit in a unitary trivialization after conjugation by a weight of slope `λ`, has
-index `CZ(Ψ₊) - CZ(Ψ₋)`. -/
+/-- *The index of the weighted trivial cylinder on $`W^{1,2}` is a Conley–Zehnder difference.* Let
+{lean}`S` be a loop of infinitesimally symplectic maps for
+$`\omega_0 = \operatorname{Im} \langle \cdot, \cdot \rangle`, with asymptotic operator
+$`A = i (d/dt - S)`, and let $`\lambda` be a continuous slope with limits $`c_-` at $`-\infty` and
+$`c_+` at $`\infty` that are not eigenvalues of $`A`. Let $`\Psi_-` and $`\Psi_+` be the propagators
+on $`[0, 1]` of $`\zeta' = (S_t - c_- i) \zeta` and $`\zeta' = (S_t - c_+ i) \zeta`. Then the
+operator $`\partial s + i (\partial t - S_t) - \lambda(s)` from $`W^{1,2}(\mathbb{R} \times S^1, F)`
+to $`L^2(\mathbb{R} \times S^1, F)`, the linearized Floer operator along the stationary cylinder
+over an orbit in a unitary trivialization after conjugation by a weight of slope $`\lambda`, has
+index $`\operatorname{CZ}(\Psi_+) - \operatorname{CZ}(\Psi_-)`. -/
 theorem index_jetOperator_stationaryJetCoeff_sub_smul_fst_comp_subtypeL_eq_conleyZehnderIndex_sub
     (hS : ∀ t v w, (⟪S t v, w⟫_ℂ).im + (⟪v, S t w⟫_ℂ).im = 0) (hlam : Continuous lam)
     (hbot : Tendsto lam atBot (𝓝 cbot)) (htop : Tendsto lam atTop (𝓝 ctop))
@@ -333,8 +357,8 @@ section Path
 variable {S : ℝ → C(AddCircle (1 : ℝ), F →L[ℝ] F)} {Sm Sp : C(AddCircle (1 : ℝ), F →L[ℝ] F)}
   {M : ℝ × ℝ → F × F × F →L[ℝ] F}
 
-/-- The asymptotic operators `i (d/dt - S(s))` of a continuous path of loops with limits at both
-ends have an `L∞` class. -/
+/-- The asymptotic operators $`i (d/dt - S(s))` of a continuous path of loops with limits at both
+ends have an $`L^\infty` class. -/
 private theorem exists_ae_eq_I_smul_loopOperator (hSc : Continuous S)
     (hbot : Tendsto S atBot (𝓝 Sm)) (htop : Tendsto S atTop (𝓝 Sp)) :
     ∃ AL : Lp (CircleSobolev 1 F →L[ℝ] CircleSobolev 0 F) ∞ μ₀,
@@ -345,8 +369,8 @@ private theorem exists_ae_eq_I_smul_loopOperator (hSc : Continuous S)
   exact ⟨hm.toLp _, hm.coeFn_toLp⟩
 
 omit [FiniteDimensional ℂ F] in
-/-- The coefficient field of `∂s + i (∂t - S(s, t))` along a continuous path of loops with limits
-at both ends is essentially bounded. -/
+/-- The coefficient field of $`\partial s + i (\partial t - S(s, t))` along a continuous path of
+loops with limits at both ends is essentially bounded. -/
 private theorem memLp_of_tendsto (hSc : Continuous S) (hbot : Tendsto S atBot (𝓝 Sm))
     (htop : Tendsto S atTop (𝓝 Sp))
     (hM : ∀ᵐ z ∂stripMeasure, ∀ v, M z v = v.2.1 + I • (v.2.2 - S z.1 z.2 v.1)) :
@@ -355,8 +379,9 @@ private theorem memLp_of_tendsto (hSc : Continuous S) (hbot : Tendsto S atBot (�
     htop
   exact memLp_of_ae_apply_eq hSc ⟨K, fun s t ↦ ((S s).norm_coe_le_norm t).trans (hK s)⟩ hM
 
-/-- The coefficient field of `∂s + i (∂t - S(s, t))` differs from that of the stationary operator
-`∂s + i (∂t - S'_t)` by at most the distance from the loop `S(s)` to `S'`. -/
+/-- The coefficient field of $`\partial s + i (\partial t - S(s, t))` differs from that of the
+stationary operator $`\partial s + i (\partial t - S'_t)` by at most the distance from the loop
+$`S(s)` to {lean}`S'`. -/
 private theorem norm_sub_stationaryJetCoeff_le {S' : C(AddCircle (1 : ℝ), F →L[ℝ] F)}
     {z : ℝ × ℝ} (hz : ∀ v, M z v = v.2.1 + I • (v.2.2 - S z.1 z.2 v.1)) :
     ‖M z - stationaryJetCoeff (fun _ ↦ AlmostComplexStructure.ofComplexModule F)
@@ -368,12 +393,14 @@ private theorem norm_sub_stationaryJetCoeff_le {S' : C(AddCircle (1 : ℝ), F �
   exact (norm_stationaryJetCoeff_sub_le _ _ z).trans
     (ContinuousMap.norm_coe_le_norm (S z.1 - S') z.2)
 
-/-- **The cylinder operator of a path of loops is Fredholm on `W^{1,2}`.** Let `S` be a continuous
-path of loops converging to `S₋` at `-∞` and to `S₊` at `∞`, loops of infinitesimally symplectic
-maps for `Im ⟪·, ·⟫` whose return maps have no fixed vector. Then the realization of
-`∂s + i (∂t - S(s, t))` from `W^{1,2}(ℝ × S¹, F)` to `L²(ℝ × S¹, F)`, for any coefficient field
-`M` on jets agreeing with it almost everywhere, is Fredholm. The loops `S(s)` in between need not
-be infinitesimally symplectic. -/
+/-- *The cylinder operator of a path of loops is Fredholm on $`W^{1,2}`.* Let {lean}`S` be a
+continuous path of loops converging to $`S_-` at $`-\infty` and to $`S_+` at $`\infty`, loops of
+infinitesimally symplectic maps for $`\operatorname{Im} \langle \cdot, \cdot \rangle` whose return
+maps have no fixed vector. Then the realization of $`\partial s + i (\partial t - S(s, t))` from
+$`W^{1,2}(\mathbb{R} \times S^1, F)` to $`L^2(\mathbb{R} \times S^1, F)`, for any coefficient field
+{lean}`M` on jets agreeing with it almost everywhere, is Fredholm. The loops $`S(s)` in between need
+not be infinitesimally symplectic.
+-/
 theorem isFredholm_jetOperator_comp_subtypeL_of_tendsto (hSc : Continuous S)
     (hbot : Tendsto S atBot (𝓝 Sm)) (htop : Tendsto S atTop (𝓝 Sp))
     (hSm : ∀ t v w, (⟪Sm t v, w⟫_ℂ).im + (⟪v, Sm t w⟫_ℂ).im = 0)
@@ -397,14 +424,16 @@ theorem isFredholm_jetOperator_comp_subtypeL_of_tendsto (hSc : Continuous S)
     (CircleSobolev.tendsto_I_smul_loopOperator 1 htop)
     (CircleSobolev.forall_exists_ae_norm_I_smul_loopOperator_sub_apply_le 1 hSc hbot htop Sp)
 
-/-- **The index of the cylinder operator of a path of loops is a Conley–Zehnder difference.** Let
-`S` be a continuous path of loops converging to `S₋` at `-∞` and to `S₊` at `∞`, loops of
-infinitesimally symplectic maps for `Im ⟪·, ·⟫` whose return maps have no fixed vector, and let
-`Ψ±` be the propagators on `[0, 1]` of `ζ' = S±_t ζ`. Then the realization of
-`∂s + i (∂t - S(s, t))` from `W^{1,2}(ℝ × S¹, F)` to `L²(ℝ × S¹, F)`, for any coefficient field
-`M` on jets agreeing with it almost everywhere, has index `CZ(Ψ₊) - CZ(Ψ₋)`. This is the index
-formula for an operator `∂s + J ∂t + C` on the cylinder once it is read in a unitary
-trivialization, where its zeroth-order term need not come from a Hamiltonian along a map. -/
+/-- *The index of the cylinder operator of a path of loops is a Conley–Zehnder difference.* Let
+{lean}`S` be a continuous path of loops converging to $`S_-` at $`-\infty` and to $`S_+` at
+$`\infty`, loops of infinitesimally symplectic maps for
+$`\operatorname{Im} \langle \cdot, \cdot \rangle` whose return maps have no fixed vector, and let
+$`\Psi\pm` be the propagators on $`[0, 1]` of $`\zeta' = S\pm_t \zeta`. Then the realization of
+$`\partial s + i (\partial t - S(s, t))` from $`W^{1,2}(\mathbb{R} \times S^1, F)` to
+$`L^2(\mathbb{R} \times S^1, F)`, for any coefficient field {lean}`M` on jets agreeing with it
+almost everywhere, has index $`\operatorname{CZ}(\Psi_+) - \operatorname{CZ}(\Psi_-)`. This is the
+index formula for an operator $`\partial s + J \partial t + C` on the cylinder once it is read in a
+unitary trivialization, where its zeroth-order term need not come from a Hamiltonian along a map. -/
 theorem index_jetOperator_comp_subtypeL_eq_conleyZehnderIndex_sub (hSc : Continuous S)
     (hbot : Tendsto S atBot (𝓝 Sm)) (htop : Tendsto S atTop (𝓝 Sp))
     (hSm : ∀ t v w, (⟪Sm t v, w⟫_ℂ).im + (⟪v, Sm t w⟫_ℂ).im = 0)
@@ -428,12 +457,13 @@ theorem index_jetOperator_comp_subtypeL_eq_conleyZehnderIndex_sub (hSc : Continu
   exact index_familyDomainTrajectoryOperator_eq_conleyZehnderIndex_sub hSc hbot htop hSm hSp hm hp
     hAL Ψm Ψp hΨm hΨp hΨmf hΨpf
 
-/-- **The cylinder operator of a path of loops is Fredholm on `W^{1,p}`.** Let `S` be a continuous
-path of loops converging to `S₋` at `-∞` and to `S₊` at `∞`, `C¹` loops of infinitesimally
-symplectic maps for `Im ⟪·, ·⟫` whose return maps have no fixed vector. Then for every
-`2 ≤ p < ∞` the realization of `∂s + i (∂t - S(s, t))` from `W^{1,p}(ℝ × S¹, F)` to
-`Lᵖ(ℝ × S¹, F)`, for any coefficient field `M` on jets agreeing with it almost everywhere, is
-Fredholm. This is the exponent range of the nonlinear Floer section. -/
+/-- *The cylinder operator of a path of loops is Fredholm on $`W^{1,p}`.* Let {lean}`S` be a
+continuous path of loops converging to $`S_-` at $`-\infty` and to $`S_+` at $`\infty`, $`C^1` loops
+of infinitesimally symplectic maps for $`\operatorname{Im} \langle \cdot, \cdot \rangle` whose
+return maps have no fixed vector. Then for every $`2 \le p < \infty` the realization of
+$`\partial s + i (\partial t - S(s, t))` from $`W^{1,p}(\mathbb{R} \times S^1, F)` to
+$`L^p(\mathbb{R} \times S^1, F)`, for any coefficient field {lean}`M` on jets agreeing with it
+almost everywhere, is Fredholm. This is the exponent range of the nonlinear Floer section. -/
 theorem isFredholm_jetOperator_comp_subtypeL_of_tendsto_of_two_le (hSc : Continuous S)
     (hbot : Tendsto S atBot (𝓝 Sm)) (htop : Tendsto S atTop (𝓝 Sp))
     (hSm₁ : ContDiff ℝ 1 fun t : ℝ ↦ Sm t) (hSp₁ : ContDiff ℝ 1 fun t : ℝ ↦ Sp t)

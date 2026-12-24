@@ -15,101 +15,112 @@ import TauCeti.Geometry.Symplectic.Floer.SemiFredholm.CauchyRiemann
 import TauCeti.Geometry.Symplectic.JHolomorphic.Energy.VaryingStructure
 import TauCeti.MeasureTheory.Integral.Rectangle
 import TauCeti.Topology.Compactness.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semi-Fredholm estimate of the formal adjoint of the linearized Floer operator
 
-Let `D_u` be the linearized Floer operator along a map `u : ℝ × ℝ → V` into a finite-dimensional
-symplectic vector space, and `D_u^*` its formal adjoint on covector fields
-(`TauCeti.SymplecticForm.floerLinearizationAdjoint`),
+Let $`D_u` be the linearized Floer operator along a map $`u : \mathbb{R} \times \mathbb{R} \to V`
+into a finite-dimensional symplectic vector space, and $`D_u^*` its formal adjoint on covector
+fields ({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint`),
 
-`D_u^* η = -(∂s η + (∂t η) ∘ J(z, u z) + η ∘ A(z))`,  `A = ∂t J - C`
+$`D_u^* \eta = -(\partial s \eta + (\partial t \eta) \circ J(z, u(z)) + \eta \circ A(z))`,
+$`A = \partial t J - C`
 
-(`TauCeti.SymplecticForm.floerLinearizationAdjoint_eq_neg`). The cokernel of `D_u` is the kernel
-of `D_u^*`, and the surjectivity of `D_u` behind regular moduli spaces and gluing is an
-injectivity estimate for `D_u^*`, as in
-`eventually_setIntegral_sobolev_le_mul_setIntegral_floerLinearizationAdjoint_preglue`. This file
-proves the semi-Fredholm estimate for `D_u^*` on the cylinder:
+({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint_eq_neg`). The cokernel of $`D_u` is the
+kernel of $`D_u^*`, and the surjectivity of $`D_u` behind regular moduli spaces and gluing is an
+injectivity estimate for $`D_u^*`, as in
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Pregluing.Adjoint")}`TauCeti.SymplecticForm.eventually_setIntegral_sobolev_le_mul_setIntegral_floerLinearizationAdjoint_preglue`.
+This file proves the semi-Fredholm estimate for $`D_u^*` on the cylinder:
 
-`∫ (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C (∫ ‖D_u^* η‖² + ∫_{[-T, T] × [0, 1]} ‖η‖²)`
+$`\int (\|\partial s \eta\|^2 + \|\partial t \eta\|^2 + \|\eta\|^2) \le C \left(\int \|D_u^* \eta\|^2 + \int_{[-T, T] \times [0, 1]} \|\eta\|^2\right)`
 
-for `C²` covector fields `η` of period one in `t` vanishing outside a strip `(a, b) × ℝ`, with
-the integrals over `[a, b] × [0, 1]`, whenever `u` is asymptotic at both ends to nondegenerate
-orbits. It is the estimate of `TauCeti.Geometry.Symplectic.Floer.SemiFredholm` for `D_u^*`.
+for $`C^2` covector fields $`\eta` of period one in $`t` vanishing outside a strip
+$`(a, b) \times \mathbb{R}`, with the integrals over $`[a, b] \times [0, 1]`, whenever $`u` is
+asymptotic at both ends to nondegenerate orbits. It is the estimate of
+{module}`TauCeti.Geometry.Symplectic.Floer.SemiFredholm` for $`D_u^*`.
 
-* **Reflection.** The leading term of `D_u^*` is `-∂s`. Precomposing with the reflection
-  `ρ (s, t) = (-s, t)` and writing covectors through `ω`, `η (ρ w) = ω (ζ w, ·)`, turns `D_u^*`
-  into the real Cauchy–Riemann operator `∂s ζ + J(ρ w, u (ρ w)) ∂t ζ - A(ρ w)ᵀ ζ` on vector fields,
-  where `ᵀ` is the `ω`-transpose `TauCeti.SymplecticForm.leftAdjointL` and `ω♭` is
-  `TauCeti.SymplecticForm.flatEquiv`. Its leading coefficient is again `ω`-compatible, and the
-  reflection exchanges the two ends.
-* **The limits.** At an end orbit `x`, with `j_t = J_t(x t)`, `S_t = dX_{H_t}(x t)` and
-  `j' = d/dt j_t`, the coefficient `A` converges to `j' + j S`
-  (`TauCeti.SymplecticForm.cylindricalAdjointCoeff` along `x`), so the reflected operator
-  converges to the stationary cylinder operator `∂s + j (∂t - S'')` of the rotated field
-  `S'' = j j' - j S j`. This field is infinitesimally symplectic, and `ξ ↦ j ξ` carries solutions
-  of `ξ' = S ξ` to solutions of `ξ' = S'' ξ` (`TauCeti.dysonSeriesLeft_mul_sub_mul_mul_eq`). When
-  `j` has period one, the return map of `S''` is conjugate to that of `S`
-  (`TauCeti.det_one_sub_dysonSeriesLeft_mul_sub_mul_mul`), so it fixes no nonzero vector at a
-  nondegenerate orbit.
-* **The estimate.** The semi-Fredholm estimate of real Cauchy–Riemann operators with
-  nondegenerate limits
-  (`exists_forall_setIntegral_le_mul_setIntegral_cauchyRiemann_add_of_tendstoUniformlyOn`)
-  then applies to the reflected operator, and the reflection and `ω` carry it back to `D_u^*`.
-* **One end.** The estimate on one end at a time needs only the end of `u` at `+∞`: for covector
-  fields supported far out on that end it holds without the error term, from the estimate of
-  Cauchy–Riemann operators on one end
-  (`exists_mem_forall_setIntegral_le_mul_setIntegral_cauchyRiemann_of_tendstoUniformlyOn`). There
-  `u` need only be `C¹` far out, so the reflected coefficients are evaluated at the reflected
-  point pushed into that region, which makes them continuous on the whole cylinder. This is the
-  form of the estimate that applies to the ends of a punctured domain such as the pair of pants.
+* *Reflection.* The leading term of $`D_u^*` is $`-\partial s`. Precomposing with the reflection
+  $`\rho (s, t) = (-s, t)` and writing covectors through $`\omega`,
+  $`\eta(\rho(w)) = \omega(\zeta(w), \cdot)`, turns $`D_u^*` into the real Cauchy–Riemann operator
+  $`\partial s \zeta + J(\rho w, u (\rho w)) \partial t \zeta - A(\rho w)^T \zeta` on vector fields,
+  where $`{}^T` is the $`\omega`-transpose {name}`TauCeti.SymplecticForm.leftAdjointL` and
+  $`\omega^\flat` is {name}`TauCeti.SymplecticForm.flatEquiv`. Its leading coefficient is again
+  $`\omega`-compatible, and the reflection exchanges the two ends.
+* *The limits.* At an end orbit $`x`, with $`j_t = J_t(x t)`, $`S_t = dX_{H_t}(x(t))` and
+  $`j' = d/dt j_t`, the coefficient $`A` converges to $`j' + j S`
+  ({name}`TauCeti.SymplecticForm.cylindricalAdjointCoeff` along $`x`), so the reflected operator
+  converges to the stationary cylinder operator $`\partial s + j (\partial t - S'')` of the rotated
+  field $`S'' = j j' - j S j`. This field is infinitesimally symplectic, and $`\xi \mapsto j \xi`
+  carries solutions of $`\xi' = S \xi` to solutions of $`\xi' = S'' \xi`
+  ({name}`TauCeti.dysonSeriesLeft_mul_sub_mul_mul_eq`). When $`j` has period one, the return map of
+  $`S''` is conjugate to that of $`S` ({name}`TauCeti.det_one_sub_dysonSeriesLeft_mul_sub_mul_mul`),
+  so it fixes no nonzero vector at a nondegenerate orbit.
+* *The estimate.* The semi-Fredholm estimate of real Cauchy–Riemann operators with nondegenerate
+  limits
+  ({name (full := TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_cauchyRiemann_add_of_tendstoUniformlyOn)}`exists_forall_setIntegral_le_mul_setIntegral_cauchyRiemann_add_of_tendstoUniformlyOn`)
+  then applies to the reflected operator, and the reflection and $`\omega` carry it back to
+  $`D_u^*`.
+* *One end.* The estimate on one end at a time needs only the end of $`u` at $`+\infty`: for
+  covector fields supported far out on that end it holds without the error term, from the estimate
+  of Cauchy–Riemann operators on one end
+  ({name (full := TauCeti.SymplecticForm.exists_mem_forall_setIntegral_le_mul_setIntegral_cauchyRiemann_of_tendstoUniformlyOn)}`exists_mem_forall_setIntegral_le_mul_setIntegral_cauchyRiemann_of_tendstoUniformlyOn`).
+  There $`u` need only be $`C^1` far out, so the reflected coefficients are evaluated at the
+  reflected point pushed into that region, which makes them continuous on the whole cylinder. This
+  is the form of the estimate that applies to the ends of a punctured domain such as the pair of
+  pants.
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `exists_forall_setIntegral_le_mul_setIntegral_floerLinearizationAdjoint_add_of_cylindrical`:
+* {forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_floerLinearizationAdjoint_add_of_cylindrical)}`exists_forall_setIntegral_le_mul_setIntegral_floerLinearizationAdjoint_add_of_cylindrical`:
   the estimate for Floer data that are cylindrical near the ends
-  (`TauCeti.Floer.IsCylindricalNearEnds`), such as continuation data, with end structures of period
-  one in `t`.
-* `exists_forall_setIntegral_le_mul_setIntegral_floerLinearizationAdjoint_add`:
-  the estimate along a Floer trajectory, for the datum `K = H_t dt`.
-* `exists_forall_setIntegral_le_mul_setIntegral_floerLinearizationAdjoint`: the estimate on the
-  end at `+∞` of a map asymptotic there to a nondegenerate orbit, for covector fields supported far
-  out on that end, for the datum `K = H_t dt`.
-* `exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add`: the
-  `L²` estimate `∫_K (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C ∫_K (‖D_u^* η‖² + ‖η‖²)` for covector fields
-  supported in a compact set `K` along which `J` is compatible, with no asymptotic condition. After
-  the reflection, it is the `L²` estimate of
-  `TauCeti.Geometry.Symplectic.JHolomorphic.Energy.VaryingStructure`. It is the estimate on the
-  compact part of a punctured domain, such as the pair of pants.
-* `exists_forall_setIntegral_sobolevDensity_le_mul_integral_floerLinearizationAdjoint_add_of_lt`:
-  the estimate `∫_{‖z‖ ≤ a} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C (∫ w ‖D_u^* η‖² + ∫_{‖z‖ ≤ b} ‖η‖²)`
-  on a disc, for covector fields of compact support, when `J` is compatible along `u` and the
-  continuous weight `w ≥ 0` is positive on the larger disc `‖z‖ ≤ b`. A cutoff between the discs
-  costs an `L²` norm of `η` (`exists_integral_mul_norm_floerLinearizationAdjoint_smul_sq_le`),
+  ({name}`TauCeti.Floer.IsCylindricalNearEnds`), such as continuation data, with end structures of
+  period one in $`t`.
+* {forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_floerLinearizationAdjoint_add)}`exists_forall_setIntegral_le_mul_setIntegral_floerLinearizationAdjoint_add`:
+  the estimate along a Floer trajectory, for the datum $`K = H_t dt`.
+* {forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_floerLinearizationAdjoint)}`exists_forall_setIntegral_le_mul_setIntegral_floerLinearizationAdjoint`:
+  the estimate on the end at $`+\infty` of a map asymptotic there to a nondegenerate orbit, for
+  covector fields supported far out on that end, for the datum $`K = H_t dt`.
+* {forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add)}`exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add`:
+  the $`L^2` estimate
+  $`\int_K (\|\partial s \eta\|^2 + \|\partial t \eta\|^2 + \|\eta\|^2) \le C \int_K (\|D_u^* \eta\|^2 + \|\eta\|^2)`
+  for covector fields supported in a compact set $`K` along which $`J` is compatible, with no
+  asymptotic condition. After the reflection, it is the $`L^2` estimate of
+  {module}`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.VaryingStructure`. It is the estimate on
+  the compact part of a punctured domain, such as the pair of pants.
+* {forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_sobolevDensity_le_mul_integral_floerLinearizationAdjoint_add_of_lt)}`exists_forall_setIntegral_sobolevDensity_le_mul_integral_floerLinearizationAdjoint_add_of_lt`:
+  the estimate
+  $`\int_{\|z\| \le a} (\|\partial s \eta\|^2 + \|\partial t \eta\|^2 + \|\eta\|^2) \le C \left(\int w \|D_u^* \eta\|^2 + \int_{\|z\| \le b} \|\eta\|^2\right)`
+  on a disc, for covector fields of compact support, when $`J` is compatible along $`u` and the
+  continuous weight $`w \ge 0` is positive on the larger disc $`\|z\| \le b`. A cutoff between the
+  discs costs an $`L^2` norm of $`\eta`
+  ({name (full := TauCeti.SymplecticForm.exists_integral_mul_norm_floerLinearizationAdjoint_smul_sq_le)}`exists_integral_mul_norm_floerLinearizationAdjoint_smul_sq_le`),
   and the compact-set estimate passes to the weighted norm by
-  `setIntegral_sobolevDensity_le_mul_integral_mul_norm_floerLinearizationAdjoint_add`, which the
-  core of the pair of pants shares. It is the adjoint counterpart of
-  `exists_forall_setIntegral_le_mul_integral_floerLinearization_add_of_lt`, and the estimate on
-  the compact core of a plane with one cylindrical end, such as a PSS plane.
-* `exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add_of_lt`:
+  {forward (full := TauCeti.SymplecticForm.setIntegral_sobolevDensity_le_mul_integral_mul_norm_floerLinearizationAdjoint_add)}`setIntegral_sobolevDensity_le_mul_integral_mul_norm_floerLinearizationAdjoint_add`,
+  which the core of the pair of pants shares. It is the adjoint counterpart of
+  {name (scope := "TauCeti.Geometry.Symplectic.Floer.InteriorEstimate")}`TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_integral_floerLinearization_add_of_lt`,
+  and the estimate on the compact core of a plane with one cylindrical end, such as a PSS plane.
+* {forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add_of_lt)}`exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add_of_lt`:
   the unweighted estimate
-  `∫_{‖z‖ ≤ a} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C ∫_{‖z‖ ≤ b} (‖D_u^* η‖² + ‖η‖²)` on a disc, for
-  covector fields of arbitrary support, with hypotheses only on the larger disc `‖z‖ ≤ b`, through
-  a cutoff between the two discs.
+  $`\int_{\|z\| \le a} (\|\partial s \eta\|^2 + \|\partial t \eta\|^2 + \|\eta\|^2) \le C \int_{\|z\| \le b} (\|D_u^* \eta\|^2 + \|\eta\|^2)`
+  on a disc, for covector fields of arbitrary support, with hypotheses only on the larger disc
+  $`\|z\| \le b`, through a cutoff between the two discs.
 
-The Sobolev completion of `D_u^*`, the regularity of weak `L²` cokernel elements and the Fredholm
+The Sobolev completion of $`D_u^*`, the regularity of weak $`L^2` cokernel elements and the Fredholm
 property are not treated here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix C.1, on the formal adjoint of a real Cauchy–Riemann operator, which becomes an
-  operator of the same type after the reflection `(s, t) ↦ (-s, t)`.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the Fredholm property of `∂s + J ∂t + S(s, t)` with
-  nondegenerate limits.
+  operator of the same type after the reflection $`(s, t) \mapsto (-s, t)`.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the Fredholm property of $`\partial s + J \partial t + S(s, t)`
+  with nondegenerate limits.
 -/
 
 public section
@@ -123,7 +134,7 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 /-! ### The reflected adjoint -/
 
-/-- The reflection `ρ (s, t) = (-s, t)` of the cylinder, as a linear map. -/
+/-- The reflection $`\rho (s, t) = (-s, t)` of the cylinder, as a linear map. -/
 private noncomputable def reflectL : (ℝ × ℝ) →L[ℝ] ℝ × ℝ :=
   (-ContinuousLinearMap.fst ℝ ℝ ℝ).prod (ContinuousLinearMap.snd ℝ ℝ ℝ)
 
@@ -137,7 +148,8 @@ private theorem reflectL_stdComplexLineImag :
     reflectL stdComplexLineImag = stdComplexLineImag := by
   simp [reflectL_apply, stdComplexLineImag]
 
-/-- The derivative of the reflected vector field `ω♭⁻¹ ∘ η ∘ ρ` of a covector field `η`. -/
+/-- The derivative of the reflected vector field $`(\omega^\flat)^{-1} \circ \eta \circ \rho` of a
+covector field {lean}`η`. -/
 private theorem hasFDerivAt_flatEquiv_symm_comp_reflectL (ω : SymplecticForm V)
     {η : ℝ × ℝ → V →L[ℝ] ℝ} {z : ℝ × ℝ} (hη : DifferentiableAt ℝ η (reflectL z)) :
     HasFDerivAt (fun w ↦ ω.flatEquiv.symm (η (reflectL w)))
@@ -145,15 +157,16 @@ private theorem hasFDerivAt_flatEquiv_symm_comp_reflectL (ω : SymplecticForm V)
       z :=
   ω.flatEquiv.symm.hasFDerivAt.comp z (hη.hasFDerivAt.comp z reflectL.hasFDerivAt)
 
-/-- **The reflected formal adjoint is a Cauchy–Riemann operator.** Let `J(z, u z)` preserve `ω`
-at `ρ z`, for the reflection `ρ (s, t) = (-s, t)`. Write the covector field `η` through `ω` as the
-reflected vector field `ζ (w) = ω♭⁻¹ (η (ρ w))`, where `ω♭ v = ω(v, ·)`. Then the formal adjoint
-of the linearized Floer operator at `ρ z` is `ω♭` of
+/-- *The reflected formal adjoint is a Cauchy–Riemann operator.* Let $`J(z, u(z))` preserve
+{lean}`ω` at $`\rho z`, for the reflection $`\rho (s, t) = (-s, t)`. Write the covector field
+{lean}`η` through {lean}`ω` as the reflected vector field
+$`\zeta(w) = (\omega^\flat)^{-1}(\eta(\rho(w)))`, where $`\omega^\flat(v) = \omega(v, \cdot)`. Then
+the formal adjoint of the linearized Floer operator at $`\rho z` is $`\omega^\flat` of
 
-`∂s ζ + J(ρ z, u (ρ z)) ∂t ζ - A(ρ z)ᵀ ζ`
+$`\partial s \zeta + J(\rho z, u (\rho z)) \partial t \zeta - A(\rho z)^T \zeta`
 
-at `z`, where `A = ∂t J - C` is the zeroth-order coefficient of `floerLinearizationAdjoint_eq_neg`
-and `ᵀ` is the `ω`-transpose. -/
+at {lean}`z`, where $`A = \partial t J - C` is the zeroth-order coefficient of
+{name}`floerLinearizationAdjoint_eq_neg` and $`{}^T` is the {lean}`ω`-transpose. -/
 private theorem floerLinearizationAdjoint_reflectL_eq (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
     {η : ℝ × ℝ → V →L[ℝ] ℝ} {z : ℝ × ℝ} (hη : DifferentiableAt ℝ η (reflectL z))
@@ -190,19 +203,21 @@ section EndLoop
 variable {ω : SymplecticForm V} {Je : ℝ → V → AlmostComplexStructure V} {He : ℝ → V → ℝ}
   {x : ℝ → V}
 
-/-- The loop `t ↦ J_t(x(t))` of complex structures along a curve `x`, as linear maps. -/
+/-- The loop $`t \mapsto J_t(x(t))` of complex structures along a curve {lean}`x`, as linear maps.
+-/
 private noncomputable def endLoop (Je : ℝ → V → AlmostComplexStructure V) (x : ℝ → V) (t : ℝ) :
     V →L[ℝ] V :=
   (Je t (x t)).toLinearMap.toContinuousLinearMap
 
-/-- The derivative `D = d/dt J_t(x(t))` of `endLoop` along an orbit `x` of `X_{H_t}`. -/
+/-- The derivative $`D = d/dt J_t(x(t))` of {name}`endLoop` along an orbit {lean}`x` of $`X_{H_t}`.
+-/
 private noncomputable def endLoopDeriv (ω : SymplecticForm V)
     (Je : ℝ → V → AlmostComplexStructure V) (He : ℝ → V → ℝ) (x : ℝ → V) (t : ℝ) : V →L[ℝ] V :=
   fderiv ℝ (fun p : ℝ × V ↦ (Je p.1 p.2).toLinearMap.toContinuousLinearMap) (t, x t)
     (1, ω.hamiltonianVectorField (He t) (x t))
 
-/-- The rotated linearized Hamiltonian field `J D - J S J`, for `J = endLoop`,
-`D = endLoopDeriv` and `S_t = dX_{H_t}(x(t))`: the limit of the reflected adjoint at the orbit is
+/-- The rotated linearized Hamiltonian field $`J D - J S J`, for $`J` = {name}`endLoop`, $`D` =
+{name}`endLoopDeriv` and $`S_t = dX_{H_t}(x(t))`: the limit of the reflected adjoint at the orbit is
 the stationary cylinder operator of this field. -/
 private noncomputable def rotatedField (ω : SymplecticForm V)
     (Je : ℝ → V → AlmostComplexStructure V) (He : ℝ → V → ℝ) (x : ℝ → V) (t : ℝ) : V →L[ℝ] V :=
@@ -213,13 +228,13 @@ private theorem endLoop_mul_self (t : ℝ) : endLoop Je x t * endLoop Je x t = -
   ext v
   simp [endLoop]
 
-/-- Along an orbit where `J_t` is `ω`-compatible, the loop `j` is `ω`-skew. -/
+/-- Along an orbit where $`J_t` is {lean}`ω`-compatible, the loop $`j` is {lean}`ω`-skew. -/
 private theorem apply_endLoop_apply (hJx : ∀ t, ω.Compatible (Je t (x t))) (t : ℝ) (a b : V) :
     ω (endLoop Je x t a) b = -ω a (endLoop Je x t b) := by
   simpa only [endLoop, LinearMap.coe_toContinuousLinearMap'] using
     (hJx t).invariant.apply_apply_eq_neg a b
 
-/-- The linearized Hamiltonian field `S = dX_{H_t}(y)` is `ω`-skew. -/
+/-- The linearized Hamiltonian field $`S = dX_{H_t}(y)` is {lean}`ω`-skew. -/
 private theorem apply_fderiv_hamiltonianVectorField_apply (hHe : ContDiff ℝ 2 (uncurry He))
     (t : ℝ) (y a b : V) :
     ω (fderiv ℝ (ω.hamiltonianVectorField (He t)) y a) b =
@@ -245,8 +260,8 @@ private theorem continuous_endLoopDeriv (hHe : ContDiff ℝ 2 (uncurry He))
       ((ω.contDiff_hamiltonianVectorField_uncurry (n := 1) hHe).continuous.comp
         (continuous_id.prodMk hx)))
 
-/-- The derivative `D` of a loop `j` of `ω`-compatible structures lies in the compatible tangent
-space: `D j = -j D` and `D` is `ω`-skew. -/
+/-- The derivative $`D` of a loop $`j` of {lean}`ω`-compatible structures lies in the compatible
+tangent space: $`D j = -j D` and $`D` is {lean}`ω`-skew. -/
 private theorem endLoopDeriv_endLoop_apply_and_apply_endLoopDeriv_add
     (hJe : ContDiff ℝ 1 fun p : ℝ × V ↦ (Je p.1 p.2).toLinearMap.toContinuousLinearMap)
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (He t) (x t)) t)
@@ -259,7 +274,7 @@ private theorem endLoopDeriv_endLoop_apply_and_apply_endLoopDeriv_add
     (hasDerivAt_endLoop hJe hx t).hasFDerivAt 1
   simpa [endLoop] using h
 
-/-- `rotatedField` is infinitesimally symplectic. -/
+/-- {name}`rotatedField` is infinitesimally symplectic. -/
 private theorem apply_rotatedField_add
     (hJe : ContDiff ℝ 1 fun p : ℝ × V ↦ (Je p.1 p.2).toLinearMap.toContinuousLinearMap)
     (hHe : ContDiff ℝ 2 (uncurry He))
@@ -278,8 +293,8 @@ private theorem apply_rotatedField_add
     rw [e₁, map_neg]
   linarith [hj (D v) w, hD v (j w), hj (S (j v)) w, hS (j v) (j w), hj v (S (j w))]
 
-/-- Along the orbit, `cylindricalAdjointCoeff (t, x t, X_{H_t}(x t))` is `D + j S`: its term in
-the slice defect `∂t u - X_{H_t}(u)` vanishes there. -/
+/-- Along the orbit, $`\operatorname{cylindricalAdjointCoeff}(t, x(t), X_{H_t}(x(t)))` is
+$`D + j S`: its term in the slice defect $`\partial t u - X_{H_t}(u)` vanishes there. -/
 private theorem cylindricalAdjointCoeff_eq_endLoopDeriv_add (t : ℝ) :
     ω.cylindricalAdjointCoeff (fun t y ↦ (Je t y).toLinearMap.toContinuousLinearMap) He
       (t, x t, ω.hamiltonianVectorField (He t) (x t)) =
@@ -288,8 +303,8 @@ private theorem cylindricalAdjointCoeff_eq_endLoopDeriv_add (t : ℝ) :
   rw [cylindricalAdjointCoeff_def, sub_self, map_zero, zero_sub, sub_neg_eq_add, endLoopDeriv,
     endLoop, mul_def, uncurry_def]
 
-/-- The `ω`-transpose of the limit `A(t, x t, X_{H_t}(x t)) = D + j S` of the zeroth-order
-coefficient of the formal adjoint is `j * rotatedField`. -/
+/-- The {lean}`ω`-transpose of the limit $`A(t, x t, X_{H_t}(x t)) = D + j S` of the zeroth-order
+coefficient of the formal adjoint is $`j` times {name}`rotatedField`. -/
 private theorem leftAdjointL_cylindricalAdjointCoeff
     (hJe : ContDiff ℝ 1 fun p : ℝ × V ↦ (Je p.1 p.2).toLinearMap.toContinuousLinearMap)
     (hHe : ContDiff ℝ 2 (uncurry He))
@@ -320,8 +335,8 @@ private theorem continuous_rotatedField (hHe : ContDiff ℝ 2 (uncurry He))
   exact (hj.mul (continuous_endLoopDeriv hHe hJe hx)).sub
     ((hj.mul (ω.continuous_fderiv_hamiltonianVectorField_comp hHe hx)).mul hj)
 
-/-- At a nondegenerate orbit `x`, the return map of the rotated field fixes no nonzero vector,
-for a structure `J_t` of period one. -/
+/-- At a nondegenerate orbit {lean}`x`, the return map of the rotated field fixes no nonzero vector,
+for a structure $`J_t` of period one. -/
 private theorem det_one_sub_dysonSeriesLeft_rotatedField_ne_zero {K : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension He))
     (hHe : ContDiff ℝ 2 (uncurry He))
@@ -340,10 +355,11 @@ private theorem det_one_sub_dysonSeriesLeft_rotatedField_ne_zero {K : ℝ≥0}
     (by simp [endLoop, hx1, hJe1])]
   exact ω.det_one_sub_dysonSeriesLeft_ne_zero_of_isNondegenerateFixedPt hX hHe hx hnd
 
-/-- **The coefficients of the adjoint near an orbit.** Along a filter `l` of slices on which the
-loops of `u` converge uniformly to an orbit `x` and the slice defect tends uniformly to zero,
-the structures `J_t(u)` and the coefficients `cylindricalAdjointCoeff (t, u, ∂t u)` converge
-uniformly for `t ∈ [0, 1]` to their values along `x`. -/
+/-- *The coefficients of the adjoint near an orbit.* Along a filter {lean}`l` of slices on which the
+loops of {lean}`u` converge uniformly to an orbit {lean}`x` and the slice defect tends uniformly to
+zero, the structures $`J_t(u)` and the coefficients
+$`\operatorname{cylindricalAdjointCoeff}(t, u, \partial t(u))` converge uniformly for
+$`t \in [0, 1]` to their values along {lean}`x`. -/
 private theorem eventually_norm_sub_le_of_tendstoUniformlyOn (hHe : ContDiff ℝ 2 (uncurry He))
     (hJe : ContDiff ℝ 1 fun p : ℝ × V ↦ (Je p.1 p.2).toLinearMap.toContinuousLinearMap)
     (hx : Continuous x) {l : Filter ℝ} {u : ℝ × ℝ → V}
@@ -391,16 +407,16 @@ private theorem eventually_norm_sub_le_of_tendstoUniformlyOn (hHe : ContDiff ℝ
 
 end EndLoop
 
-/-! ### Transferring the estimate through `ω` and the reflection -/
+/-! ### Transferring the estimate through $`\omega` and the reflection -/
 
-/-- The reflection `ρ` preserves integrals: the integral of `g ∘ ρ` over `ρ⁻¹ s` is the integral
-of `g` over `s`. -/
+/-- The reflection $`\rho` preserves integrals: the integral of $`g \circ \rho` over $`\rho^{-1} s`
+is the integral of {lean}`g` over {lean}`s`. -/
 private theorem setIntegral_preimage_reflectL (g : ℝ × ℝ → ℝ) (s : Set (ℝ × ℝ)) :
     ∫ w in reflectL ⁻¹' s, g (reflectL w) = ∫ z in s, g z :=
   setIntegral_preimage_prodMap_neg_id g s
 
-/-- The reflection `ρ` carries `[-b, -a] × [0, 1]` onto `[a, b] × [0, 1]`, preserving
-integrals. -/
+/-- The reflection $`\rho` carries $`[-b, -a] \times [0, 1]` onto $`[a, b] \times [0, 1]`,
+preserving integrals. -/
 private theorem setIntegral_comp_reflectL (g : ℝ × ℝ → ℝ) (a b : ℝ) :
     ∫ z in Icc (-b) (-a) ×ˢ Icc (0 : ℝ) 1, g (reflectL z) =
       ∫ z in Icc a b ×ˢ Icc (0 : ℝ) 1, g z := by
@@ -410,8 +426,9 @@ private theorem setIntegral_comp_reflectL (g : ℝ × ℝ → ℝ) (a b : ℝ) :
     tauto
   rw [← h, setIntegral_preimage_reflectL]
 
-/-- Pointwise, the `W^{1,2}` density of a covector field `η` at `ρ w` is at most `‖ω♭‖²` times
-that of the reflected vector field `ζ = ω♭⁻¹ ∘ η ∘ ρ` at `w`. -/
+/-- Pointwise, the $`W^{1,2}` density of a covector field {lean}`η` at $`\rho w` is at most
+$`\|\omega^\flat\|^2` times that of the reflected vector field
+$`\zeta = (\omega^\flat)^{-1} \circ \eta \circ \rho` at {lean}`w`. -/
 private theorem sobolev_reflectL_le (ω : SymplecticForm V) {η : ℝ × ℝ → V →L[ℝ] ℝ}
     (hη : Differentiable ℝ η) (w : ℝ × ℝ) :
     ‖fderiv ℝ η (reflectL w) stdComplexLineReal‖ ^ 2 +
@@ -425,12 +442,14 @@ private theorem sobolev_reflectL_le (ω : SymplecticForm V) {η : ℝ × ℝ →
     reflectL_stdComplexLineImag, map_neg, norm_neg, mul_add]
   gcongr <;> exact ω.norm_sq_le_norm_flatEquiv_sq_mul_norm_flatEquiv_symm_apply_sq _
 
-/-- **Transferring the estimate.** Let `P ζ = ∂s ζ + Jr ∂t ζ + Ar ζ` satisfy the semi-Fredholm
-estimate with error region `[-T, T] × [0, 1]` on the strips reflected into a set `I` of slices, and
-let `D` be an operator on covector fields such that, for every `C²` field `η`, `D η` is continuous
-over `I` and `D η (ρ z) = ω♭ (P ζ z)` wherever `ρ z` lies over `I`, for the reflected vector field
-`ζ = ω♭⁻¹ ∘ η ∘ ρ`. Then `D` satisfies the semi-Fredholm estimate with the same error region on the
-strips over `I`. -/
+/-- *Transferring the estimate.* Let
+$`P \zeta = \partial s \zeta + \mathit{Jr}\, \partial t \zeta + \mathit{Ar}\, \zeta` satisfy the
+semi-Fredholm estimate with error region $`[-T, T] \times [0, 1]` on the strips reflected into a set
+{lean}`I` of slices, and let {lean}`D` be an operator on covector fields such that, for every $`C^2`
+field $`\eta`, $`D \eta` is continuous over {lean}`I` and
+$`D \eta(\rho(z)) = \omega^\flat(P \zeta(z))` wherever $`\rho z` lies over {lean}`I`, for the
+reflected vector field $`\zeta = (\omega^\flat)^{-1} \circ \eta \circ \rho`. Then {lean}`D`
+satisfies the semi-Fredholm estimate with the same error region on the strips over {lean}`I`. -/
 private theorem exists_forall_setIntegral_le_of_flatEquiv_reflectL (ω : SymplecticForm V)
     {Jr : ℝ × ℝ → AlmostComplexStructure V} {Ar : ℝ × ℝ → V →L[ℝ] V}
     (hJr : Continuous fun z ↦ (Jr z).toLinearMap.toContinuousLinearMap) (hAr : Continuous Ar)
@@ -510,8 +529,9 @@ private theorem exists_forall_setIntegral_le_of_flatEquiv_reflectL (ω : Symplec
 
 /-! ### The coefficients of the reflected adjoint at the ends -/
 
-/-- Where the data agree near `z` with the cylindrical datum `(Je_t, 0, He_t)`, the zeroth-order
-coefficient `∂t J - C` of the formal adjoint at `z` is `cylindricalAdjointCoeff`. -/
+/-- Where the data agree near {lean}`z` with the cylindrical datum
+$`(\mathit{Je}_t, 0, \mathit{He}_t)`, the zeroth-order coefficient $`\partial t J - C` of the formal
+adjoint at {lean}`z` is {name}`cylindricalAdjointCoeff`. -/
 private theorem fderiv_sub_floerLinearizationCoeff_eq_of_eventuallyEq (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {Je : ℝ → V → AlmostComplexStructure V} {He : ℝ → V → ℝ} {u : ℝ × ℝ → V} {z : ℝ × ℝ}
@@ -536,12 +556,13 @@ private theorem fderiv_sub_floerLinearizationCoeff_eq_of_eventuallyEq (ω : Symp
   exact ω.fderiv_sub_floerLinearizationCoeff_eq_cylindricalAdjointCoeff
     (J := fun t y ↦ (Je t y).toLinearMap.toContinuousLinearMap) (H := He) hJe hu
 
-/-- **The reflected coefficients at an end.** Let the data agree, near the points `(s, t)` for `s`
-eventually along `l`, with a cylindrical datum `(Je_t, 0, He_t)`, and let the loops of `u`
-converge uniformly to an orbit `x` along `l` with vanishing slice defect. Along a filter `l'` sent
-to `l` by `s ↦ -s`, the coefficients `J(ρ z, u (ρ z))` and `-A(ρ z)ᵀ` of the reflected adjoint
-at `z = (s, t)` converge uniformly for `t ∈ [0, 1]` to `j_t = J_t(x t)` and `-j_t S''_t`, for the
-rotated field `S''`. -/
+/-- *The reflected coefficients at an end.* Let the data agree, near the points $`(s, t)` for $`s`
+eventually along {lean}`l`, with a cylindrical datum $`(\mathit{Je}_t, 0, \mathit{He}_t)`, and let
+the loops of {lean}`u` converge uniformly to an orbit {lean}`x` along {lean}`l` with vanishing slice
+defect. Along a filter {lean}`l'` sent to {lean}`l` by $`s \mapsto -s`, the coefficients
+$`J(\rho(z), u(\rho(z)))` and $`-A(\rho z)^T` of the reflected adjoint at $`z = (s, t)` converge
+uniformly for $`t \in [0, 1]` to $`j_t = J_t(x t)` and $`-j_t S''_t`, for the rotated field $`S''`.
+-/
 private theorem tendstoUniformlyOn_reflectL (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {Je : ℝ → V → AlmostComplexStructure V} {He : ℝ → V → ℝ} {x : ℝ → V} {u : ℝ × ℝ → V}
@@ -602,7 +623,7 @@ private theorem contDiff_almostComplex_of_isCylindricalNearEnds
   contDiff_iff_contDiffAt.2 fun z ↦ (hcyl.contDiffAt_almostComplex z).comp
     (f := fun w ↦ (w, u w)) z (contDiffAt_id.prodMk hu.contDiffAt)
 
-/-- The zeroth-order coefficient `A = ∂t J - C` of the formal adjoint is continuous. -/
+/-- The zeroth-order coefficient $`A = \partial t J - C` of the formal adjoint is continuous. -/
 private theorem continuous_adjointCoeff_of_isCylindricalNearEnds (ω : SymplecticForm V)
     (hcyl : Floer.IsCylindricalNearEnds J Ks Kt Jm Jp Hm Hp R u) (hu : ContDiff ℝ 1 u) :
     Continuous fun z ↦ fderiv ℝ (fun w ↦ (J w (u w)).toLinearMap.toContinuousLinearMap)
@@ -618,21 +639,23 @@ end Cylindrical
 
 /-! ### The semi-Fredholm estimate of the formal adjoint -/
 
-/-- **The semi-Fredholm estimate of the formal adjoint for Floer data that are cylindrical near
-the ends.** Let `J(z)`, `K_s`, `K_t` be Floer data on the cylinder that agree with the cylindrical
-data `(J₋_t, 0, H₋_t)` for `s ≤ -R` and with `(J₊_t, 0, H₊_t)` for `s ≥ R`, with `J` `C¹` and
-`K_s`, `K_t` `C²` at the points `(z, u z)`, where `u` is a `C¹` map along which `J` is
-`ω`-compatible. Let the end Hamiltonians `H±` be jointly `C²` with globally Lipschitz suspended
-vector fields, the end structures `J±_t(y)` be `C¹` families of period one in `t`, compatible
-along orbits `x±` of `H±` that start at nondegenerate fixed points of the time-one maps, and let
-the loops of `u` converge uniformly to `xm` at `-∞` and to `xp` at `+∞` while the slice defects
-`∂t u - X_{H±_t}(u)` tend uniformly to zero there. Then there are `C ≥ 0` and `T` such that every
-`C²` covector field `η` of period one in `t` that vanishes for `s ∉ (a, b)` satisfies
+/-- *The semi-Fredholm estimate of the formal adjoint for Floer data that are cylindrical near the
+ends.* Let $`J(z)`, $`K_s`, $`K_t` be Floer data on the cylinder that agree with the cylindrical
+data $`({J_-}_t, 0, {H_-}_t)` for $`s \le -R` and with $`({J_+}_t, 0, {H_+}_t)` for $`s \ge R`, with
+{lean}`J` $`C^1` and $`K_s`, $`K_t` $`C^2` at the points $`(z, u(z))`, where {lean}`u` is a $`C^1`
+map along which {lean}`J` is {lean}`ω`-compatible. Let the end Hamiltonians $`H\pm` be jointly
+$`C^2` with globally Lipschitz suspended vector fields, the end structures $`{J_\pm}_t(y)` be $`C^1`
+families of period one in $`t`, compatible along orbits $`x\pm` of $`H\pm` that start at
+nondegenerate fixed points of the time-one maps, and let the loops of {lean}`u` converge uniformly
+to {lean}`xm` at $`-\infty` and to {lean}`xp` at $`+\infty` while the slice defects
+$`\partial t u - X_{{H_\pm}_t}(u)` tend uniformly to zero there. Then there are $`C \ge 0` and $`T`
+such that every $`C^2` covector field $`\eta` of period one in $`t` that vanishes for
+$`s \notin (a, b)` satisfies
 
-`∫ (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C (∫ ‖D_u^* η‖² + ∫_{[-T, T] × [0, 1]} ‖η‖²)`
+$`\int (\|\partial s \eta\|^2 + \|\partial t \eta\|^2 + \|\eta\|^2) \le C \left(\int \|D_u^* \eta\|^2 + \int_{[-T, T] \times [0, 1]} \|\eta\|^2\right)`
 
-over `[a, b] × [0, 1]`, for the formal adjoint `D_u^*` of the linearized Floer operator of the data
-`(J, K_s, K_t)` along `u`. -/
+over $`[a, b] \times [0, 1]`, for the formal adjoint $`D_u^*` of the linearized Floer operator of
+the data $`(J, K_s, K_t)` along {lean}`u`. -/
 theorem exists_forall_setIntegral_le_mul_setIntegral_floerLinearizationAdjoint_add_of_cylindrical
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {Hm Hp : ℝ → V → ℝ} {Jm Jp : ℝ → V → AlmostComplexStructure V} {R : ℝ} {u : ℝ × ℝ → V}
@@ -709,19 +732,21 @@ theorem exists_forall_setIntegral_le_mul_setIntegral_floerLinearizationAdjoint_a
     hC₀ fun ξ hξ hper a b hab _ hξ₀ ↦ hest hξ hper hab hξ₀
   exact ⟨C, hC, T, fun η hη hper a b hab hη₀ ↦ h hη hper hab (subset_univ _) hη₀⟩
 
-/-- **The semi-Fredholm estimate of the formal adjoint along a Floer trajectory.** Let `H` be a
-jointly `C²` Hamiltonian whose suspended vector field is globally Lipschitz, and let `J_t(y)` be a
-`C¹` family of almost complex structures of period one in `t`. Let `u : ℝ × ℝ → V` be a `C¹` map
-along which `J_t` is `ω`-compatible, whose loops converge uniformly to orbits `xm` at `-∞` and `xp`
-at `+∞` starting at nondegenerate fixed points of the time-one map, with `J_t` compatible along
-them, while its slice defect `∂t u - X_{H_t}(u)` tends uniformly to zero at both ends, as for a
-Floer trajectory from `xm` to `xp`. Then there are `C ≥ 0` and `T` such that every `C²` covector
-field `η` of period one in `t` that vanishes for `s ∉ (a, b)` satisfies
+/-- *The semi-Fredholm estimate of the formal adjoint along a Floer trajectory.* Let {lean}`H` be a
+jointly $`C^2` Hamiltonian whose suspended vector field is globally Lipschitz, and let $`J_t(y)` be
+a $`C^1` family of almost complex structures of period one in $`t`. Let
+$`u : \mathbb{R} \times \mathbb{R} \to V` be a $`C^1` map along which $`J_t` is
+{lean}`ω`-compatible, whose loops converge uniformly to orbits {lean}`xm` at $`-\infty` and
+{lean}`xp` at $`+\infty` starting at nondegenerate fixed points of the time-one map, with $`J_t`
+compatible along them, while its slice defect $`\partial t u - X_{H_t}(u)` tends uniformly to zero
+at both ends, as for a Floer trajectory from {lean}`xm` to {lean}`xp`. Then there are $`C \ge 0` and
+$`T` such that every $`C^2` covector field $`\eta` of period one in $`t` that vanishes for
+$`s \notin (a, b)` satisfies
 
-`∫ (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C (∫ ‖D_u^* η‖² + ∫_{[-T, T] × [0, 1]} ‖η‖²)`
+$`\int (\|\partial s \eta\|^2 + \|\partial t \eta\|^2 + \|\eta\|^2) \le C \left(\int \|D_u^* \eta\|^2 + \int_{[-T, T] \times [0, 1]} \|\eta\|^2\right)`
 
-over `[a, b] × [0, 1]`, for the formal adjoint `D_u^*` of the linearized Floer operator of the
-datum `K = H_t dt`. -/
+over $`[a, b] \times [0, 1]`, for the formal adjoint $`D_u^*` of the linearized Floer operator of
+the datum $`K = H_t dt`. -/
 theorem exists_forall_setIntegral_le_mul_setIntegral_floerLinearizationAdjoint_add
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} {K : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))
@@ -754,12 +779,13 @@ theorem exists_forall_setIntegral_le_mul_setIntegral_floerLinearizationAdjoint_a
     (Floer.isCylindricalNearEnds_comp_snd hJ hH (R := 0) u) hu hJu hX hH hxm hndm hJ hJ1 hJxm huxm
     hδm hX hH hxp hndp hJ hJ1 hJxp huxp hδp
 
-/-- **The reflected coefficients on one end.** Let `u` be `C¹` near every point `(s, t)` with
-`s ≥ s₀`, with loops converging uniformly at `+∞` to an orbit `x` of `H` and vanishing slice
-defect. Then there are continuous coefficient fields `Jr`, `Ar` on the whole cylinder that agree,
-where `s ≤ -s₀`, with the coefficients `J_t(u (ρ z))` and `-A(ρ z)ᵀ` of the reflected adjoint of
-the datum `K = H_t dt`, and converge uniformly at `-∞` to `j_t` and `-j_t S''_t`. They are the
-reflected coefficients evaluated at the reflected point pushed into the end `s ≥ s₀`. -/
+/-- *The reflected coefficients on one end.* Let {lean}`u` be $`C^1` near every point $`(s, t)` with
+$`s \ge s_0`, with loops converging uniformly at $`+\infty` to an orbit {lean}`x` of {lean}`H` and
+vanishing slice defect. Then there are continuous coefficient fields $`\mathit{Jr}`, $`\mathit{Ar}`
+on the whole cylinder that agree, where $`s \le -s_0`, with the coefficients $`J_t(u(\rho(z)))` and
+$`-A(\rho z)^T` of the reflected adjoint of the datum $`K = H_t dt`, and converge uniformly at
+$`-\infty` to $`j_t` and $`-j_t S''_t`. They are the reflected coefficients evaluated at the
+reflected point pushed into the end $`s \ge s_0`. -/
 private theorem exists_continuous_reflectL_coeff (ω : SymplecticForm V) {H : ℝ → V → ℝ}
     (hH : ContDiff ℝ 2 (uncurry H)) {x : ℝ → V}
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t)
@@ -829,19 +855,20 @@ private theorem exists_continuous_reflectL_coeff (ω : SymplecticForm V) {H : �
     hAl.congr (hρs.mono fun s hs t _ ↦ (heq (z := (s, t)) hs).2.symm)⟩
   simp only [(heq (z := (s, t)) hs).1, reflectL_apply]
 
-/-- **The end estimate of the formal adjoint.** Let `H` be a jointly `C²` Hamiltonian whose
-suspended vector field is globally Lipschitz, and let `J_t(y)` be a `C¹` family of almost complex
-structures of period one in `t`. Let `u : ℝ × ℝ → V` be a map that is `C¹` near every point
-`(s, t)` with `s` large, along which `J_t` is `ω`-compatible there, whose loops converge uniformly
-at `+∞` to an orbit `x` starting at a nondegenerate fixed point of the time-one map, with `J_t`
-compatible along it, while its slice defect `∂t u - X_{H_t}(u)` tends uniformly to zero, as on the
-positive end of a Floer trajectory. Then there are `C ≥ 0` and `R` such that every `C²` covector
-field `η` of period one in `t` that vanishes for `s ∉ (a, b)`, with `R ≤ a`, satisfies
+/-- *The end estimate of the formal adjoint.* Let {lean}`H` be a jointly $`C^2` Hamiltonian whose
+suspended vector field is globally Lipschitz, and let $`J_t(y)` be a $`C^1` family of almost complex
+structures of period one in $`t`. Let $`u : \mathbb{R} \times \mathbb{R} \to V` be a map that is
+$`C^1` near every point $`(s, t)` with $`s` large, along which $`J_t` is {lean}`ω`-compatible there,
+whose loops converge uniformly at $`+\infty` to an orbit {lean}`x` starting at a nondegenerate fixed
+point of the time-one map, with $`J_t` compatible along it, while its slice defect
+$`\partial t u - X_{H_t}(u)` tends uniformly to zero, as on the positive end of a Floer trajectory.
+Then there are $`C \ge 0` and $`R` such that every $`C^2` covector field $`\eta` of period one in
+$`t` that vanishes for $`s \notin (a, b)`, with $`R \le a`, satisfies
 
-`∫ (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C ∫ ‖D_u^* η‖²`
+$`\int (\|\partial s \eta\|^2 + \|\partial t \eta\|^2 + \|\eta\|^2) \le C \int \|D_u^* \eta\|^2`
 
-over `[a, b] × [0, 1]`, for the formal adjoint `D_u^*` of the linearized Floer operator of the
-datum `K = H_t dt`. Only the end of `u` at `+∞` enters. -/
+over $`[a, b] \times [0, 1]`, for the formal adjoint $`D_u^*` of the linearized Floer operator of
+the datum $`K = H_t dt`. Only the end of {lean}`u` at $`+\infty` enters. -/
 theorem exists_forall_setIntegral_le_mul_setIntegral_floerLinearizationAdjoint
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} {K : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))
@@ -919,15 +946,15 @@ theorem exists_forall_setIntegral_le_mul_setIntegral_floerLinearizationAdjoint
 private theorem reflectL_reflectL (z : ℝ × ℝ) : reflectL (reflectL z) = z := by
   simp [reflectL_apply]
 
-/-- The reflection `ρ⁻¹ K` of a compact set is compact. -/
+/-- The reflection $`\rho^{-1} K` of a compact set is compact. -/
 private theorem isCompact_preimage_reflectL {K : Set (ℝ × ℝ)} (hK : IsCompact K) :
     IsCompact (reflectL ⁻¹' K) := by
   rw [← congrFun (image_eq_preimage_of_inverse reflectL_reflectL reflectL_reflectL) K]
   exact hK.image reflectL.continuous
 
-/-- The coefficients `J(ρ w, u (ρ w))` and `-A(ρ w)ᵀ` of the reflected formal adjoint, with
-`A = ∂t J - C`, are continuous on `ρ⁻¹ K` when `J` is `C¹` and `K_s`, `K_t` are `C²` along `u`
-on `K`, and `u` is `C¹` there. -/
+/-- The coefficients $`J(\rho(w), u(\rho(w)))` and $`-A(\rho w)^T` of the reflected formal adjoint,
+with $`A = \partial t J - C`, are continuous on $`\rho^{-1} K` when {lean}`J` is $`C^1` and $`K_s`,
+$`K_t` are $`C^2` along {lean}`u` on {lean}`K`, and {lean}`u` is $`C^1` there. -/
 private theorem continuousOn_reflectL_coeff (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
     {K : Set (ℝ × ℝ)}
@@ -958,8 +985,9 @@ private theorem continuousOn_reflectL_coeff (ω : SymplecticForm V)
     ).continuousWithinAt, (ω.leftAdjointL.continuous.comp_continuousOn
       (hA.comp reflectL.continuous.continuousOn fun _ hw ↦ hw)).neg⟩
 
-/-- An integral over `ρ⁻¹ K` of a nonnegative function bounded by `c` times `F ∘ ρ` is at most `c`
-times the integral of `F` over `K`, for `F` continuous on the compact set `K`. -/
+/-- An integral over $`\rho^{-1} K` of a nonnegative function bounded by {lean}`c` times
+$`F \circ \rho` is at most {lean}`c` times the integral of {lean}`F` over {lean}`K`, for {lean}`F`
+continuous on the compact set {lean}`K`. -/
 private theorem setIntegral_preimage_reflectL_le {K : Set (ℝ × ℝ)} (hK : IsCompact K)
     {F : ℝ × ℝ → ℝ} (hF : ContinuousOn F K) {g : ℝ × ℝ → ℝ} (hg : ∀ w, 0 ≤ g w) {c : ℝ}
     (hgF : ∀ w ∈ reflectL ⁻¹' K, g w ≤ c * F (reflectL w)) :
@@ -970,9 +998,10 @@ private theorem setIntegral_preimage_reflectL_le {K : Set (ℝ × ℝ)} (hK : Is
     (isCompact_preimage_reflectL hK)) ((ae_restrict_iff' (isCompact_preimage_reflectL hK
     ).measurableSet).2 (ae_of_all _ hgF))
 
-/-- **Reflecting the energy.** The `W^{1,2}` energy of a covector field `η` over `K` is at most
-`‖ω♭‖²` times that of the reflected vector field `ζ = ω♭⁻¹ ∘ η ∘ ρ` over `ρ⁻¹ K`, split into its
-derivative and `L²` parts. -/
+/-- *Reflecting the energy.* The $`W^{1,2}` energy of a covector field {lean}`η` over {lean}`K` is
+at most $`\|\omega^\flat\|^2` times that of the reflected vector field
+$`\zeta = (\omega^\flat)^{-1} \circ \eta \circ \rho` over $`\rho^{-1} K`, split into its derivative
+and $`L^2` parts. -/
 private theorem setIntegral_sobolevDensity_le_of_flatEquiv_reflectL (ω : SymplecticForm V)
     {K : Set (ℝ × ℝ)} (hK : IsCompact K) {η : ℝ × ℝ → V →L[ℝ] ℝ} (hη : ContDiff ℝ 2 η) :
     ∫ z in K, Floer.sobolevDensity η z ≤
@@ -996,19 +1025,20 @@ private theorem setIntegral_sobolevDensity_le_of_flatEquiv_reflectL (ω : Symple
       simpa only [Floer.sobolevDensity_apply] using
         sobolev_reflectL_le ω (hη.differentiable two_ne_zero) w)
 
-/-- **The `L²` estimate of the formal adjoint on compactly supported covector fields.** Let
-`K ⊆ ℝ × ℝ` be compact, and suppose that at every `z ∈ K` the structure `J(z, u z)` is
-`ω`-compatible, `J` is `C¹` and the Hamiltonians `K_s`, `K_t` are `C²` at `(z, u z)`, and `u` is
-`C¹` at `z`. Then there is a constant `C ≥ 0` such that every `C²` covector field `η` with support
-in `K` satisfies
+/-- *The $`L^2` estimate of the formal adjoint on compactly supported covector fields.* Let
+$`K \subseteq \mathbb{R} \times \mathbb{R}` be compact, and suppose that at every $`z \in K` the
+structure $`J(z, u(z))` is {lean}`ω`-compatible, {lean}`J` is $`C^1` and the Hamiltonians $`K_s`,
+$`K_t` are $`C^2` at $`(z, u(z))`, and {lean}`u` is $`C^1` at $`z`. Then there is a constant
+$`C \ge 0` such that every $`C^2` covector field $`\eta` with support in {lean}`K` satisfies
 
-`∫_K (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C ∫_K (‖D_u^* η‖² + ‖η‖²)`
+$`\int_K (\|\partial s \eta\|^2 + \|\partial t \eta\|^2 + \|\eta\|^2) \le C \int_K (\|D_u^* \eta\|^2 + \|\eta\|^2)`
 
-for the formal adjoint `D_u^*` of the linearized Floer operator. This is the adjoint counterpart of
-`exists_forall_setIntegral_norm_fderiv_sq_le_mul_setIntegral_floerLinearization_of_tsupport_subset`:
-after the reflection `ρ (s, t) = (-s, t)` and `ω`, `D_u^*` is a real Cauchy–Riemann operator with
-the compatible leading coefficient `J(ρ w, u (ρ w))`, to which the `L²` estimate of
-`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.VaryingStructure` applies. -/
+for the formal adjoint $`D_u^*` of the linearized Floer operator. This is the adjoint counterpart of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.InteriorEstimate")}`TauCeti.SymplecticForm.exists_forall_setIntegral_norm_fderiv_sq_le_mul_setIntegral_floerLinearization_of_tsupport_subset`:
+after the reflection $`\rho (s, t) = (-s, t)` and {lean}`ω`, $`D_u^*` is a real Cauchy–Riemann
+operator with the compatible leading coefficient $`J(\rho(w), u(\rho(w)))`, to which the $`L^2`
+estimate of
+{Lean.Doc.module}`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.VaryingStructure` applies. -/
 theorem exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {u : ℝ × ℝ → V} {K : Set (ℝ × ℝ)} (hK : IsCompact K)
@@ -1077,11 +1107,13 @@ section Disc
 
 open Floer
 
-/-- **The estimate of the adjoint on a compact set, with a weight.** Let the data be regular along
-`u` on an open set `S`, and let the weight `w ≥ 0` be continuous on `S`. If `D_u^*` satisfies the
-`L²` estimate `hcore` on covector fields supported in a compact set `K`, and `1 ≤ Λ w` on `K`, then
-a `C²` covector field `θ` of compact support in `K ∩ S` satisfies
-`∫_K (‖∂s θ‖² + ‖∂t θ‖² + ‖θ‖²) ≤ C₀ (Λ ∫ w ‖D_u^* θ‖² + ∫_K ‖θ‖²)`. -/
+/-- *The estimate of the adjoint on a compact set, with a weight.* Let the data be regular along
+{lean}`u` on an open set {lean}`S`, and let the weight $`w \ge 0` be continuous on {lean}`S`. If
+$`D_u^*` satisfies the $`L^2` estimate {lean}`hcore` on covector fields supported in a compact set
+{lean}`K`, and $`1 \le \Lambda w` on {lean}`K`, then a $`C^2` covector field {lean}`θ` of compact
+support in $`K \cap S` satisfies
+$`\int_K (\|\partial s \theta\|^2 + \|\partial t \theta\|^2 + \|\theta\|^2) \le C_0 \left(\Lambda \int w \|D_u^* \theta\|^2 + \int_K \|\theta\|^2\right)`.
+-/
 theorem setIntegral_sobolevDensity_le_mul_integral_mul_norm_floerLinearizationAdjoint_add
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
     {S : Set (ℝ × ℝ)}
@@ -1124,15 +1156,16 @@ theorem setIntegral_sobolevDensity_le_mul_integral_mul_norm_floerLinearizationAd
         exact hcore hθ hθK
     _ ≤ _ := by gcongr
 
-/-- **The estimate of the formal adjoint on a disc.** Let `a < b`, let `J(z, u z)` be
-`ω`-compatible for every `z` in the disc `‖z‖ ≤ b`, with `J` `C¹` and `K_s`, `K_t` `C²` at the
-points `(z, u z)`, and `u` `C¹`, and let `w ≥ 0` be a continuous weight, positive on that disc.
-Then there is a constant `C ≥ 0` such that every `C²` covector field `η` of compact support
-satisfies
-`∫_{‖z‖ ≤ a} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C (∫ w ‖D_u^* η‖² + ∫_{‖z‖ ≤ b} ‖η‖²)`, the discs read in
-real coordinates. A cutoff between the two discs reduces this to the estimate on compactly
-supported fields,
-`exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add`. -/
+/-- *The estimate of the formal adjoint on a disc.* Let $`a < b`, let $`J(z, u(z))` be
+{lean}`ω`-compatible for every $`z` in the disc $`\|z\| \le b`, with {lean}`J` $`C^1` and $`K_s`,
+$`K_t` $`C^2` at the points $`(z, u(z))`, and {lean}`u` $`C^1`, and let $`w \ge 0` be a continuous
+weight, positive on that disc. Then there is a constant $`C \ge 0` such that every $`C^2` covector
+field $`\eta` of compact support satisfies
+$`\int_{\|z\| \le a} (\|\partial s \eta\|^2 + \|\partial t \eta\|^2 + \|\eta\|^2) \le C \left(\int w \|D_u^* \eta\|^2 + \int_{\|z\| \le b} \|\eta\|^2\right)`,
+the discs read in real coordinates. A cutoff between the two discs reduces this to the estimate on
+compactly supported fields,
+{name}`exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add`.
+-/
 theorem exists_forall_setIntegral_sobolevDensity_le_mul_integral_floerLinearizationAdjoint_add_of_lt
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {u : ℝ × ℝ → V}
@@ -1200,9 +1233,10 @@ theorem exists_forall_setIntegral_sobolevDensity_le_mul_integral_floerLinearizat
     _ ≤ C₀ * ((m⁻¹ * (2 + C₁) + 1) * (X + Y)) := mul_le_mul_of_nonneg_left h hC₀
     _ = _ := by ring
 
-/-- **The formal adjoint and the `L²` norm on a cut-off covector field, pointwise.** If
-`0 ≤ f ≤ 1`, `‖df‖ ≤ M` and `‖J‖ ≤ B` at `z`, then
-`‖D^* (f η)‖² + ‖f η‖² ≤ (2 (M (1 + B))² + 2) (‖D^* η‖² + ‖η‖²)` at `z`. -/
+/-- *The formal adjoint and the $`L^2` norm on a cut-off covector field, pointwise.* If
+$`0 \le f \le 1`, $`\|df\| \le M` and $`\|J\| \le B` at {lean}`z`, then
+$`\|D^*(f \eta)\|^2 + \|f \eta\|^2 \le (2 (M (1 + B))^2 + 2) (\|D^* \eta\|^2 + \|\eta\|^2)` at
+{lean}`z`. -/
 private theorem norm_floerLinearizationAdjoint_fun_smul_sq_add_sq_le {ω : SymplecticForm V}
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
     {η : ℝ × ℝ → V →L[ℝ] ℝ} {f : ℝ × ℝ → ℝ} {z : ℝ × ℝ} (hf : DifferentiableAt ℝ f z)
@@ -1219,19 +1253,20 @@ private theorem norm_floerLinearizationAdjoint_fun_smul_sq_add_sq_le {ω : Sympl
   nlinarith [sq_nonneg ‖ω.floerLinearizationAdjoint J Ks Kt u η z‖,
     mul_nonneg (sq_nonneg (M * (1 + B))) (sq_nonneg ‖η z‖)]
 
-/-- **The `L²` estimate of the formal adjoint on a disc.** Let `a < b`, and suppose that at every
-`z` in the disc `‖w‖ ≤ b` the structure `J(z, u z)` is `ω`-compatible, `J` is `C¹` and the
-Hamiltonians `K_s`, `K_t` are `C²` at `(z, u z)`, and `u` is `C¹` at `z`. Then there is a constant
-`C ≥ 0` such that every `C²` covector field `η` satisfies
+/-- *The $`L^2` estimate of the formal adjoint on a disc.* Let $`a < b`, and suppose that at every
+$`z` in the disc $`\|w\| \le b` the structure $`J(z, u(z))` is {lean}`ω`-compatible, {lean}`J` is
+$`C^1` and the Hamiltonians $`K_s`, $`K_t` are $`C^2` at $`(z, u(z))`, and {lean}`u` is $`C^1` at
+$`z`. Then there is a constant $`C \ge 0` such that every $`C^2` covector field $`\eta` satisfies
 
-`∫_{‖w‖ ≤ a} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C ∫_{‖w‖ ≤ b} (‖D_u^* η‖² + ‖η‖²)`
+$`\int_{\|w\| \le a} (\|\partial s \eta\|^2 + \|\partial t \eta\|^2 + \|\eta\|^2) \le C \int_{\|w\| \le b} (\|D_u^* \eta\|^2 + \|\eta\|^2)`
 
-for the formal adjoint `D_u^*` of the linearized Floer operator, the discs read in real
+for the formal adjoint $`D_u^*` of the linearized Floer operator, the discs read in real
 coordinates. A cutoff between the two discs reduces this to the estimate on covector fields
 supported in the larger disc,
-`exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add`. This
-is the adjoint counterpart of
-`exists_forall_setIntegral_le_mul_integral_floerLinearization_add_of_lt`. -/
+{name}`exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add`.
+This is the adjoint counterpart of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.InteriorEstimate")}`TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_integral_floerLinearization_add_of_lt`.
+-/
 theorem
     exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add_of_lt
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}

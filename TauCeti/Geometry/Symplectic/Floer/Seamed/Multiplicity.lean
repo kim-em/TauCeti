@@ -8,78 +8,86 @@ module
 public import TauCeti.AlgebraicTopology.Singular.MappingTorus.Seamed.Multiplicity
 public import TauCeti.Dynamics.Flow.Translation
 public import TauCeti.Geometry.Symplectic.Floer.Seamed.Energy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multiplicity of a closed formal flow
 
-Let `φ` be a diffeomorphism of a manifold `M`. A closed formal flow line of the Floer–Novikov
-theory of `φ` is a seamed Floer cylinder `u : ℝ × ℝ → M`, `u (s, t + 1) = φ⁻¹ (u (s, t))`, that is
-periodic in `s`, `u (s + T, t) = u (s, t)` for some `T > 0`. Translation in `s` acts on such maps.
-If `u` depends on `s`, it is a periodic trajectory of this flow
-(`ContinuousMap.translationTrajectory`), so its closed orbit has a **multiplicity** `m`
-(`Flow.ClosedOrbit.multiplicity`): the periods of `u` in `s` are the multiples of `T / m`
-(`ContinuousMap.periods_translationFlow_eq_zmultiples`), and its stabilizer in the circle `ℝ ⧸ Tℤ`
-of translations is cyclic of order `m`
-(`ContinuousMap.coe_mem_reparamSubgroup_translationTrajectory_iff`,
-`Flow.ClosedOrbit.natCard_reparamSubgroup`). The flow is **simple** when `m = 1`; in general `u`
-with the period `T` is the `m`-fold cover of the simple flow `u` with the period `T / m`.
+Let $`\varphi` be a diffeomorphism of a manifold $`M`. A closed formal flow line of the
+Floer–Novikov theory of $`\varphi` is a seamed Floer cylinder
+$`u : \mathbb{R} \times \mathbb{R} \to M`, $`u (s, t + 1) = \varphi^{-1} (u (s, t))`, that is
+periodic in $`s`, $`u(s + T, t) = u(s, t)` for some $`T > 0`. Translation in $`s` acts on such maps.
+If $`u` depends on $`s`, it is a periodic trajectory of this flow
+({name}`ContinuousMap.translationTrajectory`), so its closed orbit has a *multiplicity* $`m`
+({name}`Flow.ClosedOrbit.multiplicity`): the periods of $`u` in $`s` are the multiples of $`T / m`
+({name}`ContinuousMap.periods_translationFlow_eq_zmultiples`), and its stabilizer in the circle
+$`\mathbb{R} / T\mathbb{Z}` of translations is cyclic of order $`m`
+({name}`ContinuousMap.coe_mem_reparamSubgroup_translationTrajectory_iff`,
+{name}`Flow.ClosedOrbit.natCard_reparamSubgroup`). The flow is *simple* when $`m = 1`; in general
+$`u` with the period $`T` is the $`m`-fold cover of the simple flow $`u` with the period $`T / m`.
 
 This file compares the two in Floer-theoretic terms.
 
-* **The torus class.** The loop of seamed paths `s ↦ u (T s, ·)` that `u` traces over the period
-  `T` sweeps out `m` times the torus class of the loop `s ↦ u (T s / m, ·)` of the simple flow
-  (`TauCeti.Floer.torusClassHom_ofMul_mk_eq_multiplicity_nsmul`). This is the general fact that a
-  loop traced over `n` periods is the `n`-th power of the loop over one period
-  (`TauCeti.SeamedPath.torusClassHom_ofMul_mk_eq_nsmul`), at `n = m`.
-* **The energy.** The energy of a closed formal flow over its period `T` is `m` times the energy of
-  the simple flow over the period `T / m`
-  (`TauCeti.Floer.setIntegral_apply_apply_self_eq_multiplicity_mul`). This is the general fact
-  that the energy over `n` periods is `n` times the energy over one period
-  (`TauCeti.Floer.setIntegral_apply_apply_self_eq_natCast_mul`), at `n = m`: both energies are the
-  Novikov characters `N_X = -P_X` of their torus classes
-  (`TauCeti.Floer.setIntegral_apply_apply_self_eq_neg_periodCharacter`), and `N_X` is additive.
+* *The torus class.* The loop of seamed paths $`s \mapsto u(T s, \cdot)` that $`u` traces over the
+  period $`T` sweeps out $`m` times the torus class of the loop $`s \mapsto u(T s / m, \cdot)` of
+  the simple flow ({forward}`TauCeti.Floer.torusClassHom_ofMul_mk_eq_multiplicity_nsmul`). This is
+  the general fact that a loop traced over $`n` periods is the $`n`-th power of the loop over one
+  period ({name}`TauCeti.SeamedPath.torusClassHom_ofMul_mk_eq_nsmul`), at $`n = m`.
+* *The energy.* The energy of a closed formal flow over its period $`T` is $`m` times the energy of
+  the simple flow over the period $`T / m`
+  ({forward}`TauCeti.Floer.setIntegral_apply_apply_self_eq_multiplicity_mul`). This is the general
+  fact that the energy over $`n` periods is $`n` times the energy over one period
+  ({forward}`TauCeti.Floer.setIntegral_apply_apply_self_eq_natCast_mul`), at $`n = m`: both energies
+  are the Novikov characters $`N_X = -P_X` of their torus classes
+  ({name}`TauCeti.Floer.setIntegral_apply_apply_self_eq_neg_periodCharacter`), and $`N_X` is
+  additive.
 
-So the contribution of `u` with the period `T` to a count of closed formal flows has class
-`m • A` and energy `m N_X(A)`, for the class `A` of the simple flow: this is the indexing of the
-weighted sum `Σ_u ε(u) / m(u) · e^[u]` of Hutchings and Lee by simple flows and their covers.
+So the contribution of $`u` with the period $`T` to a count of closed formal flows has class
+$`m \cdot A` and energy $`m N_X(A)`, for the class $`A` of the simple flow: this is the indexing of
+the weighted sum $`\Sigma_u \varepsilon(u) / m(u) \cdot e^u` of Hutchings and Lee by simple flows
+and their covers.
 
-The simple flow can also be read off the flow directly, through the minimal period `T₀ = T / m` of
-the translation flow at `u`.
+The simple flow can also be read off the flow directly, through the minimal period $`T_0 = T / m` of
+the translation flow at $`u`.
 
-* **Torus classes of covers.** The torus class of the loop `p` traced over the period `T` is `m`
-  times the class `A₀` of the loop `p₀` traced over `T₀`
-  (`TauCeti.SeamedPath.torusClassHom_eq_multiplicity_smul`).
-* **Energy of covers.** For a nonstationary periodic Floer cylinder with positive energy density,
-  the simple flow has negative period character, `N_X(A₀) > 0`
-  (`TauCeti.Floer.periodCharacter_torusClassHom_minimalPeriod_neg`), and the energy over the
-  period `T` is `m N_X(A₀)` (`TauCeti.Floer.setIntegral_apply_apply_self_eq_multiplicity_smul`).
-* **The period as a parameter.** Rescaling `v (r, t) = u (T r, t)` moves a solution of the Floer
-  equation on `[0, T] × [0, 1]` to the fixed square `[0, 1] × [0, 1]`, where the period becomes a
-  coefficient of the equation: `v` solves `∂_r v + T J (∂_t v - X_t(v)) = 0`, with the almost
-  complex structure `J (T r, t)` (`TauCeti.Floer.mfderiv_rescale_add_smul_eq_zero`).
+* *Torus classes of covers.* The torus class of the loop $`p` traced over the period $`T` is $`m`
+  times the class $`A_0` of the loop $`p_0` traced over $`T_0`
+  ({name}`TauCeti.SeamedPath.torusClassHom_eq_multiplicity_smul`).
+* *Energy of covers.* For a nonstationary periodic Floer cylinder with positive energy density, the
+  simple flow has negative period character, $`N_X(A_0) > 0`
+  ({forward}`TauCeti.Floer.periodCharacter_torusClassHom_minimalPeriod_neg`), and the energy over
+  the period $`T` is $`m N_X(A_0)`
+  ({forward}`TauCeti.Floer.setIntegral_apply_apply_self_eq_multiplicity_smul`).
+* *The period as a parameter.* Rescaling $`v(r, t) = u(T r, t)` moves a solution of the Floer
+  equation on $`[0, T] \times [0, 1]` to the fixed square $`[0, 1] \times [0, 1]`, where the period
+  becomes a coefficient of the equation: $`v` solves
+  $`\partial_r v + T J (\partial_t v - X_t(v)) = 0`, with the almost complex structure $`J(T r, t)`
+  ({forward}`TauCeti.Floer.mfderiv_rescale_add_smul_eq_zero`).
 
 ## Main results
 
-* `TauCeti.Floer.torusClassHom_ofMul_mk_eq_multiplicity_nsmul`: the torus class of a closed formal
-  flow over its period is its multiplicity times that of its simple flow.
-* `TauCeti.Floer.setIntegral_apply_apply_self_eq_natCast_mul`: the energy of a periodic seamed
-  Floer cylinder over `n` periods is `n` times its energy over one period.
-* `TauCeti.Floer.setIntegral_apply_apply_self_eq_multiplicity_mul`: the energy of a closed formal
-  flow over its period is its multiplicity times that of its simple flow.
-* `TauCeti.Floer.periodCharacter_torusClassHom_minimalPeriod_neg`: the simple closed formal flow
-  underlying a nonstationary periodic Floer cylinder has positive energy.
-* `TauCeti.Floer.setIntegral_apply_apply_self_eq_multiplicity_smul`: the energy of an `m`-fold
-  cover is `m` times the Novikov character of the torus class of the simple flow.
-* `TauCeti.Floer.mfderiv_rescale_add_smul_eq_zero`: the rescaled Floer equation on
-  `[0, 1] × [0, 1]`.
+* {forward}`TauCeti.Floer.torusClassHom_ofMul_mk_eq_multiplicity_nsmul`: the torus class of a closed
+  formal flow over its period is its multiplicity times that of its simple flow.
+* {forward}`TauCeti.Floer.setIntegral_apply_apply_self_eq_natCast_mul`: the energy of a periodic
+  seamed Floer cylinder over $`n` periods is $`n` times its energy over one period.
+* {forward}`TauCeti.Floer.setIntegral_apply_apply_self_eq_multiplicity_mul`: the energy of a closed
+  formal flow over its period is its multiplicity times that of its simple flow.
+* {forward}`TauCeti.Floer.periodCharacter_torusClassHom_minimalPeriod_neg`: the simple closed formal
+  flow underlying a nonstationary periodic Floer cylinder has positive energy.
+* {forward}`TauCeti.Floer.setIntegral_apply_apply_self_eq_multiplicity_smul`: the energy of an
+  $`m`-fold cover is $`m` times the Novikov character of the torus class of the simple flow.
+* {forward}`TauCeti.Floer.mfderiv_rescale_add_smul_eq_zero`: the rescaled Floer equation on
+  $`[0, 1] \times [0, 1]`.
 
 ## References
 
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori,
   I*, J. Symplectic Geom. 3 (2005), 221–311, §§3–4, on closed formal flows, their multiple covers
   and the rational counts defining the zeta function.
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
-  209–244, §7.6 (the weights `1 / m` of multiply covered closed orbits in the zeta function).
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
+  209–244, §7.6 (the weights $`1 / m` of multiply covered closed orbits in the zeta function).
 * M. Hutchings, Y.-J. Lee, *Circle-valued Morse theory, Reidemeister torsion, and Seiberg–Witten
   invariants of 3-manifolds*, Topology 38 (1999), 861–888, §2.
 -/
@@ -100,11 +108,11 @@ section TorusClass
 variable {F : Type} [TopologicalSpace F] [T1Space F] {ψ : F ≃ₜ F} {γ : SeamedPath ψ}
   {u : C(ℝ × ℝ, F)} {T : ℝ}
 
-/-- **The torus class of a multiply covered closed formal flow.** Let `u` be a continuous seamed
-map, `u (s, t + 1) = ψ (u (s, t))`, periodic of period `T > 0` in `s` and depending on `s`, and let
-`m` be the multiplicity of its closed orbit under the translation in `s`. Then the loop of seamed
-paths `p s = u (T s, ·)` that `u` traces over the period `T` has `m` times the torus class of the
-loop `q s = u (T s / m, ·)` traced over the least period `T / m`. -/
+/-- *The torus class of a multiply covered closed formal flow.* Let {lean}`u` be a continuous seamed
+map, $`u (s, t + 1) = \psi (u (s, t))`, periodic of period $`T > 0` in $`s` and depending on $`s`,
+and let $`m` be the multiplicity of its closed orbit under the translation in $`s`. Then the loop of
+seamed paths $`p(s) = u(T s, \cdot)` that {lean}`u` traces over the period {lean}`T` has $`m` times
+the torus class of the loop $`q(s) = u(T s / m, \cdot)` traced over the least period $`T / m`. -/
 theorem torusClassHom_ofMul_mk_eq_multiplicity_nsmul
     (hseam : ∀ s t, u (s, t + 1) = ψ (u (s, t))) (hT : 0 < T)
     (hper : ∀ s t, u (s + T, t) = u (s, t)) (hne : ∃ s t, u (s, t) ≠ u (0, t))
@@ -134,12 +142,13 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   (hσc : σ.IsClosed) {X : ℝ → (x : M) → TangentSpace I x} {u : C(ℝ × ℝ, M)} {T : ℝ}
 
 include hσ hσc in
-/-- **The energy over `n` periods.** Let `σ` be a closed two-form preserved by `φ`, and `X_t` a
-time-dependent vector field whose one-forms `θ_t = ι_(X_t) σ` are closed and jointly `C¹` in the
-time `t ∈ [0, 1]` and the point. Let `u` be a smooth seamed map, `u (s, t + 1) = φ⁻¹ (u (s, t))`,
-periodic of period `S ≥ 0` in `s`, solving the Floer equation `∂_s u + J (∂_t u - X_t(u)) = 0` on
-`[0, n S] × [0, 1]`. Then the energy `∫ σ(J ∂_s u, ∂_s u)` of `u` over `[0, n S] × [0, 1]` is `n`
-times its energy over `[0, S] × [0, 1]`. -/
+/-- *The energy over {lean}`n` periods.* Let {lean}`σ` be a closed two-form preserved by {lean}`φ`,
+and $`X_t` a time-dependent vector field whose one-forms $`\theta_t = \iota_{X_t} \sigma` are closed
+and jointly $`C^1` in the time $`t \in [0, 1]` and the point. Let {lean}`u` be a smooth seamed map,
+$`u (s, t + 1) = \varphi^{-1} (u (s, t))`, periodic of period $`S \ge 0` in $`s`, solving the Floer
+equation $`\partial_s u + J (\partial_t u - X_t(u)) = 0` on $`[0, n S] \times [0, 1]`. Then the
+energy $`\int \sigma(J \partial_s u, \partial_s u)` of {lean}`u` over $`[0, n S] \times [0, 1]` is
+{lean}`n` times its energy over $`[0, S] \times [0, 1]`. -/
 theorem setIntegral_apply_apply_self_eq_natCast_mul
     (hX : ∀ x, ∀ t ∈ Icc (0 : ℝ) 1,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) 1
@@ -181,14 +190,15 @@ theorem setIntegral_apply_apply_self_eq_natCast_mul
     nsmul_eq_mul, mul_neg]
 
 include hσ hσc in
-/-- **The energy of a multiply covered closed formal flow.** Let `σ` be a closed two-form preserved
-by `φ`, and `X_t` a time-dependent vector field whose one-forms `θ_t = ι_(X_t) σ` are closed and
-jointly `C¹` in the time `t ∈ [0, 1]` and the point. Let `u` be a smooth seamed map,
-`u (s, t + 1) = φ⁻¹ (u (s, t))`, periodic of period `T > 0` in `s` and depending on `s`, solving the
-Floer equation `∂_s u + J (∂_t u - X_t(u)) = 0` on `[0, T] × [0, 1]`, and let `m` be the
-multiplicity of its closed orbit under the translation in `s`. Then the energy
-`∫ σ(J ∂_s u, ∂_s u)` of `u` over `[0, T] × [0, 1]` is `m` times its energy over
-`[0, T / m] × [0, 1]`, the energy of the underlying simple flow. -/
+/-- *The energy of a multiply covered closed formal flow.* Let {lean}`σ` be a closed two-form
+preserved by {lean}`φ`, and $`X_t` a time-dependent vector field whose one-forms
+$`\theta_t = \iota_{X_t} \sigma` are closed and jointly $`C^1` in the time $`t \in [0, 1]` and the
+point. Let {lean}`u` be a smooth seamed map, $`u (s, t + 1) = \varphi^{-1} (u (s, t))`, periodic of
+period $`T > 0` in $`s` and depending on $`s`, solving the Floer equation
+$`\partial_s u + J (\partial_t u - X_t(u)) = 0` on $`[0, T] \times [0, 1]`, and let $`m` be the
+multiplicity of its closed orbit under the translation in $`s`. Then the energy
+$`\int \sigma(J \partial_s u, \partial_s u)` of {lean}`u` over $`[0, T] \times [0, 1]` is $`m` times
+its energy over $`[0, T / m] \times [0, 1]`, the energy of the underlying simple flow. -/
 theorem setIntegral_apply_apply_self_eq_multiplicity_mul
     (hX : ∀ x, ∀ t ∈ Icc (0 : ℝ) 1,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) 1
@@ -233,11 +243,11 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
 
 include hσ hσc
 
-/-- **The simple flow line underlying a nonstationary periodic Floer cylinder has positive
-energy.** Under the hypotheses of `TauCeti.Floer.periodCharacter_torusClassHom_neg_of_apply_ne`
-for a period `T > 0`, the loop `p₀` of seamed paths traced over the minimal period `T₀` of `u` in
-`s` has negative period character: the energy `N_X(A₀)` of the simple closed formal flow line is
-positive. -/
+/-- *The simple flow line underlying a nonstationary periodic Floer cylinder has positive energy.*
+Under the hypotheses of {name}`TauCeti.Floer.periodCharacter_torusClassHom_neg_of_apply_ne` for a
+period $`T > 0`, the loop {lean}`p₀` of seamed paths traced over the minimal period $`T_0` of
+{lean}`u` in $`s` has negative period character: the energy $`N_X(A_0)` of the simple closed formal
+flow line is positive. -/
 theorem periodCharacter_torusClassHom_minimalPeriod_neg
     (hX : ∀ x, ∀ t ∈ Icc (0 : ℝ) 1,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) 1
@@ -272,11 +282,11 @@ theorem periodCharacter_torusClassHom_minimalPeriod_neg
     apply_add_minimalPeriod_translationFlow_fst hp₀ J (fun z hz ↦ hJ z (hsub hz))
     (fun z hz ↦ hpos z (hsub hz)) hne
 
-/-- **The energy of a multiply covered closed formal flow line.** Under the hypotheses of
-`TauCeti.Floer.setIntegral_apply_apply_self_eq_neg_periodCharacter` for a period `T > 0`, if `u`
-depends on `s`, with multiplicity `m` and minimal period `T₀` in `s`, then the energy over the
-period `T` is `m` times the energy `N_X(A₀) = -P_X(A₀)` of the simple flow line, the period
-character of the torus class of the loop `p₀` traced over `T₀`. -/
+/-- *The energy of a multiply covered closed formal flow line.* Under the hypotheses of
+{name}`TauCeti.Floer.setIntegral_apply_apply_self_eq_neg_periodCharacter` for a period $`T > 0`, if
+{lean}`u` depends on $`s`, with multiplicity $`m` and minimal period $`T_0` in $`s`, then the energy
+over the period {lean}`T` is $`m` times the energy $`N_X(A_0) = -P_X(A_0)` of the simple flow line,
+the period character of the torus class of the loop {lean}`p₀` traced over $`T_0`. -/
 theorem setIntegral_apply_apply_self_eq_multiplicity_smul
     (hX : ∀ x, ∀ t ∈ Icc (0 : ℝ) 1,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) 1
@@ -315,11 +325,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   {X : ℝ → (x : M) → TangentSpace I x} {u : ℝ × ℝ → M} {T : ℝ}
 
-/-- **The rescaled Floer equation on the unit square.** If `u` solves the Floer equation
-`∂_s u + J (∂_t u - X_t(u)) = 0` on `[0, T] × [0, 1]` for some `T ≥ 0`, then its rescaling
-`v (r, t) = u (T r, t)` solves `∂_r v + T J (∂_t v - X_t(v)) = 0` on `[0, 1] × [0, 1]`, with the
-almost complex structure `J (T r, t)`. In this form `T` is a coefficient of an equation on a fixed
-domain. -/
+/-- *The rescaled Floer equation on the unit square.* If {lean}`u` solves the Floer equation
+$`\partial_s u + J (\partial_t u - X_t(u)) = 0` on $`[0, T] \times [0, 1]` for some $`T \ge 0`, then
+its rescaling $`v(r, t) = u(T r, t)` solves $`\partial_r v + T J (\partial_t v - X_t(v)) = 0` on
+$`[0, 1] \times [0, 1]`, with the almost complex structure $`J(T r, t)`. In this form {lean}`T` is a
+coefficient of an equation on a fixed domain. -/
 theorem mfderiv_rescale_add_smul_eq_zero (hu : MDifferentiable 𝓘(ℝ, ℝ × ℝ) I u) (hT : 0 ≤ T)
     (J : (z : ℝ × ℝ) → AlmostComplexStructure (TangentSpace I (u z)))
     (hJ : ∀ z ∈ Icc (0, 0) (T, 1), mfderiv 𝓘(ℝ, ℝ × ℝ) I u z (1, 0) +

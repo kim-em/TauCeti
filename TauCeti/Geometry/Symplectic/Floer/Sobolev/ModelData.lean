@@ -11,33 +11,37 @@ public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Fredholm
 import TauCeti.Geometry.Symplectic.Complex.InnerProductSpace
 import TauCeti.Geometry.Symplectic.Floer.Continuation.SemiFredholm
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.Parametrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized Floer operator of the model data along the interpolating cylinder
 
-Let `F` be a finite-dimensional complex inner product space whose symplectic form `ω` is
-`Im ⟪·, ·⟫`. The Fredholm property and the index of the realization
-`D_u : W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` of the linearized Floer operator depend on the Floer
-data only through the end Hamiltonians
-(`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_of_cylindrical_data`), and on the map `u`
-only through its asymptotic orbits
-(`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_of_cylindrical`). This file fixes one
+Let $`F` be a finite-dimensional complex inner product space whose symplectic form $`\omega` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`. The Fredholm property and the index of the
+realization $`D_u : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)` of the
+linearized Floer operator depend on the Floer data only through the end Hamiltonians
+({name}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_of_cylindrical_data`), and on the map
+$`u` only through its asymptotic orbits
+({name}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_of_cylindrical`). This file fixes one
 representative of each class.
 
-* `TauCeti.SymplecticForm.index_floerSobolevOperator_eq_loopInterpolation`: the operator of any
-  Floer data cylindrical near the ends, with compatible almost complex structures, along a map
-  between nondegenerate orbits `x₋` and `x₊`, has the index of the operator of the model data
-  `(i, 0, H_{(s, t)})`, with the complex structure `i` and the continuation homotopy
-  `TauCeti.Floer.continuationHomotopy` from `H₋` to `H₊`, along the interpolating cylinder
-  `TauCeti.loopInterpolation x₋ x₊`, `x₋(t) + β(s) (x₊(t) - x₋(t))` with `β` the smooth transition
-  `Real.smoothTransition` from `0` on `s ≤ 0` to `1` on `s ≥ 1`. Its asymptotic orbits are `x₋`
-  and `x₊` (`TauCeti.tendstoUniformlyOn_loopInterpolation`).
+* {forward}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_loopInterpolation`: the operator of
+  any Floer data cylindrical near the ends, with compatible almost complex structures, along a map
+  between nondegenerate orbits $`x_-` and $`x_+`, has the index of the operator of the model data
+  $`(i, 0, H_{(s, t)})`, with the complex structure $`i` and the continuation homotopy
+  {name}`TauCeti.Floer.continuationHomotopy` from $`H_-` to $`H_+`, along the interpolating cylinder
+  {name}`TauCeti.loopInterpolation` of $`x_-` and $`x_+`, $`x_-(t) + \beta(s) (x_+(t) - x_-(t))`
+  with $`\beta` the smooth transition {name}`Real.smoothTransition` from $`0` on $`s \le 0` to
+  $`1` on $`s \ge 1`. Its asymptotic orbits are $`x_-` and $`x_+`
+  ({name}`TauCeti.tendstoUniformlyOn_loopInterpolation`).
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the Fredholm theory of the operators `∂s + J ∂t + S` on the
-  cylinder.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the Fredholm theory of the operators
+  $`\partial s + J \partial t + S` on the cylinder.
 -/
 
 public section
@@ -53,10 +57,10 @@ namespace SymplecticForm
 
 variable (ω : SymplecticForm F)
 
-/-- **Reduction to the model data.** The operator of any Floer data cylindrical near the ends, with
-compatible almost complex structures, along a map from `x` to `x'` has the index of the operator of
-the data `(i, 0, H_{(s, t)})` of the continuation homotopy along the interpolating cylinder from
-`x` to `x'`. -/
+/-- *Reduction to the model data.* The operator of any Floer data cylindrical near the ends, with
+compatible almost complex structures, along a map from $`x` to $`x'` has the index of the operator
+of the data $`(i, 0, H_{(s, t)})` of the continuation homotopy along the interpolating cylinder from
+$`x` to $`x'`. -/
 theorem index_floerSobolevOperator_eq_loopInterpolation
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {Hm Hp : ℝ → F → ℝ} {Km Kp : ℝ≥0}
     (hXm : LipschitzWith Km (ω.timeDependentHamiltonianSuspension Hm))

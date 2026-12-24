@@ -10,70 +10,81 @@ public import TauCeti.Geometry.Symplectic.Groupoid
 public import TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Basic
 public import TauCeti.Geometry.Symplectic.Manifold.Prod
 public import TauCeti.Geometry.Symplectic.Manifold.TwistedProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectic actions of symplectic groupoids
 
-Let `Γ ⇉ M` be a Lie groupoid (`TauCeti.IsLieGroupoid I J C`, with objects `C` and total arrows
-`Γ = Quiver.Total C`), with source `s` and target `t`, carrying a two-form `Ω`, and let it act
-smoothly (`TauCeti.IsLieGroupoidAction I J K p`) along a smooth map `μ : X → M`, the moment map, on
-a manifold `X` with a two-form `σ`. The action map `(g, x) ↦ g · x` is defined on the action
-domain `Γ ×_{s, μ} X = {(g, x) | s(g) = μ(x)}`, a manifold
-(`TauCeti.IsLieGroupoid.actionDomainChartedSpace`). The form `σ` is **multiplicative** for the
-action (`TauCeti.SmoothTwoForm.IsMultiplicativeAction`) when
+Let $`\Gamma \rightrightarrows M` be a Lie groupoid ({name}`TauCeti.IsLieGroupoid` for $`I`, $`J`,
+$`C`, with objects $`C` and total arrows $`\Gamma` = {name}`Quiver.Total` $`C`), with source $`s`
+and target $`t`, carrying a two-form $`\Omega`, and let it act smoothly
+({name}`TauCeti.IsLieGroupoidAction` for $`I`, $`J`, $`K`, $`p`) along a smooth map
+$`\mu : X \to M`, the moment map, on a manifold $`X` with a two-form $`\sigma`. The action map
+$`(g, x) \mapsto g \cdot x` is defined on the action domain
+$`\Gamma \times_{s, \mu} X = \{(g, x) \mid s(g) = \mu(x)\}`, a manifold
+({name}`TauCeti.IsLieGroupoid.actionDomainChartedSpace`). The form $`\sigma` is *multiplicative* for
+the action ({forward}`TauCeti.SmoothTwoForm.IsMultiplicativeAction`) when
 
-`act^* σ = pr_Γ^* Ω + pr_X^* σ` on `Γ ×_{s, μ} X`,
+$`\operatorname{act}^* \sigma = \operatorname{pr}_{\Gamma}^* \Omega + \operatorname{pr}_X^* \sigma`
+on $`\Gamma \times_{s, \mu} X`,
 
-with both projections taken from the same fibre product. A **symplectic action** of a symplectic
-groupoid `(Γ, Ω)` on a symplectic manifold `(X, σ)`
-(`TauCeti.SmoothTwoForm.IsSymplecticGroupoidAction`) is a smooth action for which `σ` is
-multiplicative. This is the notion of Crainic, Fernandes and Mărcut (Definition 14.38). Its
-moment map is equivariant, `μ(g · x) = t(g)`, as for every groupoid action
-(`TauCeti.GroupoidAction.p_act`).
+with both projections taken from the same fibre product. A *symplectic action* of a symplectic
+groupoid $`(\Gamma, \Omega)` on a symplectic manifold $`(X, \sigma)`
+({forward}`TauCeti.SmoothTwoForm.IsSymplecticGroupoidAction`) is a smooth action for which $`\sigma`
+is multiplicative. This is the notion of Crainic, Fernandes and Mărcut (Definition 14.38). Its
+moment map is equivariant, $`\mu(g \cdot x) = t(g)`, as for every groupoid action
+({name}`TauCeti.GroupoidAction.p_act`).
 
-* **Pointwise and along families.** Multiplicativity says that
-  `σ(d act ξ, d act η) = Ω(d pr_Γ ξ, d pr_Γ η) + σ(d pr_X ξ, d pr_X η)` for tangent vectors `ξ`,
-  `η` of the action domain (`TauCeti.SmoothTwoForm.isMultiplicativeAction_iff`). Consequently,
-  for smooth families of arrows `a(y)` and points `x(y)` with `s(a(y)) = μ(x(y))`, the family
-  `a(y) · x(y)` pulls `σ` back to `a^* Ω + x^* σ`
-  (`TauCeti.SmoothTwoForm.IsMultiplicativeAction.eval₂_mfderiv_groupoidAct`).
-* **The graph is Lagrangian.** The graph `(g, x) ↦ (g, x, g · x)` of the action
-  (`TauCeti.GroupoidAction.graph`) is a smooth embedding of the action domain into `Γ × X × X`
-  (`TauCeti.IsLieGroupoidAction.isSmoothEmbedding_graph`), and the form
-  `Ω ⊕ σ ⊕ (-σ)` pulls back along it to `pr_Γ^* Ω + pr_X^* σ - act^* σ`
-  (`TauCeti.SmoothTwoForm.mpullback_graph_prod_twistedProd`). So `σ` is multiplicative
-  exactly when the graph is isotropic, and, for a nondegenerate multiplicative `Ω` and a
-  nondegenerate `σ`, exactly when the graph is a Lagrangian embedding
-  (`TauCeti.SmoothTwoForm.isMultiplicativeAction_iff_isLagrangianEmbedding_graph`):
-  by the dimension count `dim Γ = 2 dim M` of a symplectic groupoid, the action domain has half the
-  dimension of `Γ × X × X`.
-* **Left multiplication.** A Lie groupoid acts on its target map by composition, `g · a = a ≫ g`
-  (`TauCeti.IsLieGroupoid.isLieGroupoidAction_totalRight`). For this action, with `σ = Ω`, the
-  action map is the groupoid multiplication and the two projections are the projections of the
-  composable pairs, so `Ω` is multiplicative for the action exactly when it is a multiplicative
-  form (`TauCeti.SmoothTwoForm.isMultiplicativeAction_totalRight_iff`). Hence every symplectic
+* *Pointwise and along families.* Multiplicativity says that
+  $`\sigma(d\operatorname{act}\,\xi, d\operatorname{act}\,\eta) = \Omega(d\operatorname{pr}_{\Gamma}\,\xi, d\operatorname{pr}_{\Gamma}\,\eta) + \sigma(d\operatorname{pr}_X\,\xi, d\operatorname{pr}_X\,\eta)`
+  for tangent vectors $`\xi`, $`\eta` of the action domain
+  ({forward}`TauCeti.SmoothTwoForm.isMultiplicativeAction_iff`). Consequently, for smooth families
+  of arrows $`a(y)` and points $`x(y)` with $`s(a(y)) = \mu(x(y))`, the family $`a(y) \cdot x(y)`
+  pulls $`\sigma` back to $`a^* \Omega + x^* \sigma`
+  ({forward}`TauCeti.SmoothTwoForm.IsMultiplicativeAction.eval₂_mfderiv_groupoidAct`).
+* *The graph is Lagrangian.* The graph $`(g, x) \mapsto (g, x, g \cdot x)` of the action
+  ({name}`TauCeti.GroupoidAction.graph`) is a smooth embedding of the action domain into
+  $`\Gamma \times X \times X` ({name}`TauCeti.IsLieGroupoidAction.isSmoothEmbedding_graph`), and the
+  form $`\Omega \oplus \sigma \oplus (-\sigma)` pulls back along it to
+  $`\operatorname{pr}_{\Gamma}^* \Omega + \operatorname{pr}_X^* \sigma - \operatorname{act}^* \sigma`
+  ({forward}`TauCeti.SmoothTwoForm.mpullback_graph_prod_twistedProd`). So $`\sigma` is
+  multiplicative exactly when the graph is isotropic, and, for a nondegenerate multiplicative
+  $`\Omega` and a nondegenerate $`\sigma`, exactly when the graph is a Lagrangian embedding
+  ({forward}`TauCeti.SmoothTwoForm.isMultiplicativeAction_iff_isLagrangianEmbedding_graph`): by the
+  dimension count $`\dim \Gamma = 2 \dim M` of a symplectic groupoid, the action domain has half the
+  dimension of $`\Gamma \times X \times X`.
+* *Left multiplication.* A Lie groupoid acts on its target map by composition,
+  $`g \cdot a = a \gg g` ({name}`TauCeti.IsLieGroupoid.isLieGroupoidAction_totalRight`). For this
+  action, with $`\sigma = \Omega`, the action map is the groupoid multiplication and the two
+  projections are the projections of the composable pairs, so $`\Omega` is multiplicative for the
+  action exactly when it is a multiplicative form
+  ({forward}`TauCeti.SmoothTwoForm.isMultiplicativeAction_totalRight_iff`). Hence every symplectic
   groupoid acts symplectically on itself by left multiplication along its target map
-  (`TauCeti.SmoothTwoForm.isSymplecticGroupoidAction_totalRight_iff`).
-* **The action on the objects.** A Lie groupoid acts on its objects along the identity map, an
-  arrow sending its source to its target (`TauCeti.IsLieGroupoid.isLieGroupoidAction_id`). Every
-  two-form `σ` on the objects is multiplicative for this action and the coboundary `t^* σ - s^* σ`
-  (`TauCeti.SmoothTwoForm.isMultiplicativeAction_id_mpullback_target_sub_mpullback_source`). For
-  the pair groupoid of a symplectic manifold `(M, σ)`, whose form is this coboundary, this is a
-  symplectic action on `(M, σ)` with the identity as moment map
-  (`TauCeti.PairGroupoid.isSymplecticGroupoidAction_id`).
+  ({forward}`TauCeti.SmoothTwoForm.isSymplecticGroupoidAction_totalRight_iff`).
+* *The action on the objects.* A Lie groupoid acts on its objects along the identity map, an arrow
+  sending its source to its target ({name}`TauCeti.IsLieGroupoid.isLieGroupoidAction_id`). Every
+  two-form $`\sigma` on the objects is multiplicative for this action and the coboundary
+  $`t^* \sigma - s^* \sigma`
+  ({forward}`TauCeti.SmoothTwoForm.isMultiplicativeAction_id_mpullback_target_sub_mpullback_source`).
+  For the pair groupoid of a symplectic manifold $`(M, \sigma)`, whose form is this coboundary, this
+  is a symplectic action on $`(M, \sigma)` with the identity as moment map
+  ({forward}`TauCeti.PairGroupoid.isSymplecticGroupoidAction_id`).
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.IsMultiplicativeAction σ Ω I μ`: `act^* σ = pr_Γ^* Ω + pr_X^* σ` on the
-  action domain.
-* `TauCeti.SmoothTwoForm.IsSymplecticGroupoidAction Ω σ I μ`: a symplectic action of the
-  symplectic groupoid `(Γ, Ω)` on the symplectic manifold `(X, σ)`.
+* {forward}`TauCeti.SmoothTwoForm.IsMultiplicativeAction` σ Ω I μ:
+  $`\operatorname{act}^* \sigma = \operatorname{pr}_{\Gamma}^* \Omega + \operatorname{pr}_X^* \sigma`
+  on the action domain.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplecticGroupoidAction` Ω σ I μ: a symplectic action of the
+  symplectic groupoid $`(\Gamma, \Omega)` on the symplectic manifold $`(X, \sigma)`.
 
 ## References
 
-* M. Crainic, R. L. Fernandes and I. Mărcut, *Lectures on Poisson Geometry*, Graduate Studies in
+* M. Crainic, R. L. Fernandes and I. Mărcut, _Lectures on Poisson Geometry_, Graduate Studies in
   Mathematics 217, American Mathematical Society, 2021, Definition 14.38 and Example 14.39.
-* K. Mikami and A. Weinstein, *Moments and reduction for symplectic groupoids*, Publ. Res. Inst.
+* K. Mikami and A. Weinstein, _Moments and reduction for symplectic groupoids_, Publ. Res. Inst.
   Math. Sci. 24 (1988), 121–140.
 -/
 
@@ -103,10 +114,11 @@ variable {E H E' H' EX HX : Type*}
 
 /-! ### Multiplicative forms for an action -/
 
-/-- A two-form `σ` on `X` is **multiplicative** for a smooth action of a Lie groupoid with a
-two-form `Ω` on its arrows, along the moment map `μ : X → C`, when
-`act^* σ = pr_Γ^* Ω + pr_X^* σ` on the action domain `Γ ×_{s, μ} X`, where `act(g, x) = g · x`
-and `pr_Γ`, `pr_X` are the two projections. -/
+/-- A two-form {lean}`σ` on {lean}`X` is *multiplicative* for a smooth action of a Lie groupoid with
+a two-form {lean}`Ω` on its arrows, along the moment map $`\mu : X \to C`, when
+$`\operatorname{act}^* \sigma = \operatorname{pr}_{\Gamma}^* \Omega + \operatorname{pr}_X^* \sigma`
+on the action domain $`\Gamma \times_{s, \mu} X`, where $`\operatorname{act}(g, x) = g \cdot x` and
+$`pr_{\Gamma}`, $`pr_X` are the two projections. -/
 def IsMultiplicativeAction (σ : SmoothTwoForm K X) (Ω : SmoothTwoForm J (Quiver.Total C))
     (I : ModelWithCorners ℝ E H) [I.Boundaryless] [IsManifold I ∞ C] [IsLieGroupoid I J C]
     (μ : X → C) [GroupoidAction C μ] [IsLieGroupoidAction I J K μ] : Prop :=
@@ -126,9 +138,11 @@ def IsMultiplicativeAction (σ : SmoothTwoForm K X) (Ω : SmoothTwoForm J (Quive
         (IsLieGroupoid.isSubmersion_snd_actionDomain I J
           (IsLieGroupoidAction.contMDiff_anchor (I := I) (J := J) (K := K) (p := μ))).contMDiff σ
 
-/-- A **symplectic action** of the symplectic groupoid `(Γ, Ω)` on the symplectic manifold
-`(X, σ)`, along the moment map `μ : X → C`: a smooth action for which `σ` is multiplicative,
-`act^* σ = pr_Γ^* Ω + pr_X^* σ` on the action domain. -/
+/-- A *symplectic action* of the symplectic groupoid $`(\Gamma, \Omega)` on the symplectic manifold
+$`(X, \sigma)`, along the moment map $`\mu : X \to C`: a smooth action for which {lean}`σ` is
+multiplicative,
+$`\operatorname{act}^* \sigma = \operatorname{pr}_{\Gamma}^* \Omega + \operatorname{pr}_X^* \sigma`
+on the action domain. -/
 structure IsSymplecticGroupoidAction (Ω : SmoothTwoForm J (Quiver.Total C))
     (σ : SmoothTwoForm K X) (I : ModelWithCorners ℝ E H) [I.Boundaryless] [IsManifold I ∞ C]
     [IsLieGroupoid I J C] (μ : X → C) [GroupoidAction C μ] [IsLieGroupoidAction I J K μ] :
@@ -143,7 +157,7 @@ structure IsSymplecticGroupoidAction (Ω : SmoothTwoForm J (Quiver.Total C))
 variable {Ω : SmoothTwoForm J (Quiver.Total C)} {σ : SmoothTwoForm K X} {μ : X → C}
   [GroupoidAction C μ] [IsLieGroupoidAction I J K μ]
 
-/-- **Multiplicativity for an action, unfolded.** -/
+/-- *Multiplicativity for an action, unfolded.* -/
 theorem isMultiplicativeAction_iff_mpullback :
     letI := IsLieGroupoid.actionDomainChartedSpace I J
       (IsLieGroupoidAction.contMDiff_anchor (I := I) (J := J) (K := K) (p := μ))
@@ -164,9 +178,10 @@ theorem isMultiplicativeAction_iff_mpullback :
                 (p := μ))).contMDiff σ :=
   Iff.rfl
 
-/-- **Multiplicativity for an action, pointwise.** The form `σ` is multiplicative for the action
-exactly when `σ(d act ξ, d act η) = Ω(d pr_Γ ξ, d pr_Γ η) + σ(d pr_X ξ, d pr_X η)` for all tangent
-vectors `ξ`, `η` of the action domain. -/
+/-- *Multiplicativity for an action, pointwise.* The form {lean}`σ` is multiplicative for the action
+exactly when
+$`\sigma(d\operatorname{act}\,\xi, d\operatorname{act}\,\eta) = \Omega(d\operatorname{pr}_{\Gamma}\,\xi, d\operatorname{pr}_{\Gamma}\,\eta) + \sigma(d\operatorname{pr}_X\,\xi, d\operatorname{pr}_X\,\eta)`
+for all tangent vectors $`\xi`, $`\eta` of the action domain. -/
 theorem isMultiplicativeAction_iff :
     letI := IsLieGroupoid.actionDomainChartedSpace I J
       (IsLieGroupoidAction.contMDiff_anchor (I := I) (J := J) (K := K) (p := μ))
@@ -196,10 +211,10 @@ theorem isMultiplicativeAction_iff :
   rw [isMultiplicativeAction_iff_mpullback, SmoothBundleForm.ext_eval₂_iff]
   simp only [SmoothBundleForm.eval₂_add, SmoothForm.eval₂_mpullback]
 
-/-- **Multiplicativity for an action along families.** If `σ` is multiplicative for the action and
-`a(y)`, `x(y)` are `C¹` families of arrows and points with `s(a(y)) = μ(x(y))`, then the family
-`a(y) · x(y)` pulls `σ` back to `a^* Ω + x^* σ`:
-`σ(d(a · x) v, d(a · x) w) = Ω(da v, da w) + σ(dx v, dx w)`. -/
+/-- *Multiplicativity for an action along families.* If {lean}`σ` is multiplicative for the action
+and $`a(y)`, $`x(y)` are $`C^1` families of arrows and points with $`s(a(y)) = \mu(x(y))`, then the
+family $`a(y) \cdot x(y)` pulls {lean}`σ` back to $`a^* \Omega + x^* \sigma`:
+$`\sigma(d(a \cdot x) v, d(a \cdot x) w) = \Omega(da v, da w) + \sigma(dx v, dx w)`. -/
 theorem IsMultiplicativeAction.eval₂_mfderiv_groupoidAct (h : σ.IsMultiplicativeAction Ω I μ)
     {F G Y : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
     {L : ModelWithCorners ℝ F G} [TopologicalSpace Y] [ChartedSpace G Y]
@@ -233,9 +248,12 @@ theorem IsMultiplicativeAction.eval₂_mfderiv_groupoidAct (h : σ.IsMultiplicat
 
 /-! ### The graph of the action -/
 
-/-- **The graph pulls back `Ω ⊕ σ ⊕ (-σ)` to the defect of multiplicativity.** Along the graph
-`(g, x) ↦ (g, x, g · x)`, the form `Ω ⊕ σ ⊕ (-σ)` on `Γ × X × X`, the product of `Ω` with the
-twisted product of `σ` with itself, pulls back to `pr_Γ^* Ω + pr_X^* σ - act^* σ`. -/
+/-- *The graph pulls back $`\Omega \oplus \sigma \oplus (-\sigma)` to the defect of
+multiplicativity.* Along the graph $`(g, x) \mapsto (g, x, g \cdot x)`, the form
+$`\Omega \oplus \sigma \oplus (-\sigma)` on $`\Gamma \times X \times X`, the product of {lean}`Ω`
+with the twisted product of {lean}`σ` with itself, pulls back to
+$`\operatorname{pr}_{\Gamma}^* \Omega + \operatorname{pr}_X^* \sigma - \operatorname{act}^* \sigma`.
+-/
 theorem mpullback_graph_prod_twistedProd :
     letI := IsLieGroupoid.actionDomainChartedSpace I J
       (IsLieGroupoidAction.contMDiff_anchor (I := I) (J := J) (K := K) (p := μ))
@@ -271,8 +289,9 @@ theorem mpullback_graph_prod_twistedProd :
     e₃]
   rw [add_sub_assoc]
 
-/-- **Multiplicativity is isotropy of the graph.** The form `σ` is multiplicative for the action
-exactly when the graph `(g, x) ↦ (g, x, g · x)` pulls `Ω ⊕ σ ⊕ (-σ)` back to zero. -/
+/-- *Multiplicativity is isotropy of the graph.* The form {lean}`σ` is multiplicative for the action
+exactly when the graph $`(g, x) \mapsto (g, x, g \cdot x)` pulls
+$`\Omega \oplus \sigma \oplus (-\sigma)` back to zero. -/
 theorem isMultiplicativeAction_iff_mpullback_graph_eq_zero :
     letI := IsLieGroupoid.actionDomainChartedSpace I J
       (IsLieGroupoidAction.contMDiff_anchor (I := I) (J := J) (K := K) (p := μ))
@@ -285,10 +304,11 @@ theorem isMultiplicativeAction_iff_mpullback_graph_eq_zero :
   rw [isMultiplicativeAction_iff_mpullback, mpullback_graph_prod_twistedProd, sub_eq_zero,
     eq_comm]
 
-/-- **The graph of a symplectic action is Lagrangian.** For a nondegenerate multiplicative form
-`Ω` on the arrows and a nondegenerate form `σ` on `X`, the form `σ` is multiplicative for the
-action exactly when the graph `(g, x) ↦ (g, x, g · x)` is a Lagrangian embedding of the action
-domain into `Γ × X × X` with the form `Ω ⊕ σ ⊕ (-σ)`. -/
+/-- *The graph of a symplectic action is Lagrangian.* For a nondegenerate multiplicative form
+{lean}`Ω` on the arrows and a nondegenerate form {lean}`σ` on {lean}`X`, the form {lean}`σ` is
+multiplicative for the action exactly when the graph $`(g, x) \mapsto (g, x, g \cdot x)` is a
+Lagrangian embedding of the action domain into $`\Gamma \times X \times X` with the form
+$`\Omega \oplus \sigma \oplus (-\sigma)`. -/
 theorem isMultiplicativeAction_iff_isLagrangianEmbedding_graph
     (hΩ : Ω.IsMultiplicative I) (hΩnd : Ω.IsNondegenerate) (hσ : σ.IsNondegenerate) :
     letI := IsLieGroupoid.actionDomainChartedSpace I J
@@ -315,7 +335,8 @@ theorem isMultiplicativeAction_iff_isLagrangianEmbedding_graph
   omega
 
 /-- A symplectic action of a symplectic groupoid has a Lagrangian graph
-`(g, x) ↦ (g, x, g · x)` in `Γ × X × X` with the form `Ω ⊕ σ ⊕ (-σ)`. -/
+$`(g, x) \mapsto (g, x, g \cdot x)` in $`\Gamma \times X \times X` with the form
+$`\Omega \oplus \sigma \oplus (-\sigma)`. -/
 theorem IsSymplecticGroupoidAction.isLagrangianEmbedding_graph
     (h : IsSymplecticGroupoidAction Ω σ I μ) :
     letI := IsLieGroupoid.actionDomainChartedSpace I J
@@ -331,10 +352,10 @@ theorem IsSymplecticGroupoidAction.isLagrangianEmbedding_graph
 
 /-! ### Left multiplication -/
 
-/-- **The left action of a groupoid on itself.** For the action of a Lie groupoid on its target
-map by composition, `g · a = a ≫ g`, a two-form `Ω` on the arrows is multiplicative for the action
-exactly when it is a multiplicative form: the action map is the groupoid multiplication, read on the
-composable pairs `(a, g)`. -/
+/-- *The left action of a groupoid on itself.* For the action of a Lie groupoid on its target map by
+composition, $`g \cdot a = a \gg g`, a two-form {lean}`Ω` on the arrows is multiplicative for the
+action exactly when it is a multiplicative form: the action map is the groupoid multiplication, read
+on the composable pairs $`(a, g)`. -/
 theorem isMultiplicativeAction_totalRight_iff :
     Ω.IsMultiplicativeAction Ω I (Quiver.Total.right : Quiver.Total C → C) ↔
       Ω.IsMultiplicative I := by
@@ -367,9 +388,9 @@ theorem isMultiplicativeAction_totalRight_iff :
       (fun q ↦ (GroupoidAction.act_totalRight q.val.1 q.val.2 q.property).symm) q ξ η
     exact key.trans (add_comm _ _)
 
-/-- **Every symplectic groupoid acts symplectically on itself.** The left action of a Lie groupoid
-on its target map by composition, `g · a = a ≫ g`, with the form `Ω` on both sides, is a symplectic
-action exactly when `(Γ, Ω)` is a symplectic groupoid. -/
+/-- *Every symplectic groupoid acts symplectically on itself.* The left action of a Lie groupoid on
+its target map by composition, $`g \cdot a = a \gg g`, with the form {lean}`Ω` on both sides, is a
+symplectic action exactly when $`(\Gamma, \Omega)` is a symplectic groupoid. -/
 theorem isSymplecticGroupoidAction_totalRight_iff :
     IsSymplecticGroupoidAction Ω Ω I (Quiver.Total.right : Quiver.Total C → C) ↔
       Ω.IsSymplecticGroupoid I :=
@@ -378,10 +399,10 @@ theorem isSymplecticGroupoidAction_totalRight_iff :
 
 /-! ### The action on the objects -/
 
-/-- **The action on the objects.** For the action of a Lie groupoid on its objects along the
-identity map, an arrow sending its source to its target, every two-form `σ` on the objects is
-multiplicative for the coboundary `t^* σ - s^* σ`: on the action domain the action map is `t ∘ pr_Γ`
-and `s ∘ pr_Γ = pr_C`. -/
+/-- *The action on the objects.* For the action of a Lie groupoid on its objects along the identity
+map, an arrow sending its source to its target, every two-form {lean}`σ` on the objects is
+multiplicative for the coboundary $`t^* \sigma - s^* \sigma`: on the action domain the action map is
+$`t \circ pr_{\Gamma}` and $`s \circ pr_{\Gamma} = pr_C`. -/
 theorem isMultiplicativeAction_id_mpullback_target_sub_mpullback_source (σ : SmoothTwoForm I C) :
     σ.IsMultiplicativeAction
       (SmoothForm.mpullback Quiver.Total.right (IsLieGroupoid.contMDiff_target I J C) σ -
@@ -401,10 +422,11 @@ theorem isMultiplicativeAction_id_mpullback_target_sub_mpullback_source (σ : Sm
       (funext fun q ↦ q.property)]
   simp only [SmoothForm.mpullback_id, LinearMap.id_apply, sub_add_cancel]
 
-/-- **The pair groupoid acts symplectically on its objects.** For a symplectic form `σ` on `M`,
-the pair groupoid of `M`, a symplectic groupoid for the twisted product `pr₁^* σ - pr₂^* σ` on its
-arrows `M × M` in `(target, source)` coordinates, acts symplectically on its objects, carrying `σ`,
-along the identity map: the arrow `(y, x)` sends `x` to `y`. -/
+/-- *The pair groupoid acts symplectically on its objects.* For a symplectic form {lean}`σ` on
+{lean}`M`, the pair groupoid of {lean}`M`, a symplectic groupoid for the twisted product
+$`\operatorname{pr}_1^* \sigma - \operatorname{pr}_2^* \sigma` on its arrows $`M \times M` in
+(target, source) coordinates, acts symplectically on its objects, carrying {lean}`σ`, along the
+identity map: the arrow $`(y, x)` sends $`x` to $`y`. -/
 theorem _root_.TauCeti.PairGroupoid.isSymplecticGroupoidAction_id {M : Type*}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
     [SecondCountableTopology M] {σ : SmoothTwoForm I M} (hσ : σ.IsSymplectic) :

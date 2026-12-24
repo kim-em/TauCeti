@@ -10,64 +10,72 @@ public import TauCeti.Geometry.Manifold.GroupAction.ActionGroupoid.Lie.Basic
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.LeftTrivialization
 public import TauCeti.Geometry.Symplectic.Groupoid
 import TauCeti.Geometry.Lie.MaurerCartan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cotangent groupoid of a Lie group
 
-Let `G` be a finite-dimensional real Lie group with Lie algebra `𝔤`. Its cotangent bundle `T*G`
-is a groupoid over the dual `𝔤*`: the **cotangent groupoid** `T*G ⇉ 𝔤*`. In the left
-trivialization `T*G ≅ G × 𝔤*`, `(g, a) ↦ a ∘ d(L_{g⁻¹})_g`
-(`TauCeti.CotangentBundle.leftTrivialization`), the covector `(g, a)` is an arrow from `a` to
-`Ad*_g a`, and
+Let $`G` be a finite-dimensional real Lie group with Lie algebra $`\mathfrak{g}`. Its cotangent
+bundle $`T\cdot G` is a groupoid over the dual $`\mathfrak{g}^*`: the *cotangent groupoid*
+$`T^*G \rightrightarrows \mathfrak{g}^*`. In the left trivialization
+$`T\cdot G \cong G \times \mathfrak{g}^*`, $`(g, a) \mapsto a \circ d(L_{g^{-1}})_g`
+({name}`TauCeti.CotangentBundle.leftTrivialization`), the covector $`(g, a)` is an arrow from $`a`
+to $`\operatorname{Ad}^*_g a`, and
 
-`(g, Ad*_h a) · (h, a) = (g h, a)`.
+$`(g, \operatorname{Ad}^*_h a) \cdot (h, a) = (g h, a)`.
 
-This is the action groupoid `G ⋉ 𝔤*` of the coadjoint action
-(`TauCeti.Lie.CoadjointModule`), whose arrows are the pairs `(g, a)` of a label and a source.
-Transported through the left trivialization, the arrows of the Lie action groupoid are
-identified with `T*G` (`TauCeti.CotangentGroupoid.arrowDiffeomorph`): the arrow `f` goes to the
-covector at its label `g` which takes the value `a ξ` on the left-invariant vector field of `ξ`,
-where `a` is its source. The target of `f` is the value at this covector of the moment map of the
-cotangent lift of left multiplication (`TauCeti.CotangentGroupoid.momentMap_arrowDiffeomorph`).
+This is the action groupoid $`G \ltimes \mathfrak{g}^*` of the coadjoint action
+({name}`TauCeti.Lie.CoadjointModule`), whose arrows are the pairs $`(g, a)` of a label and a source.
+Transported through the left trivialization, the arrows of the Lie action groupoid are identified
+with $`T\cdot G` ({forward}`TauCeti.CotangentGroupoid.arrowDiffeomorph`): the arrow $`f` goes to the
+covector at its label $`g` which takes the value $`a \xi` on the left-invariant vector field of
+$`\xi`, where $`a` is its source. The target of $`f` is the value at this covector of the moment map
+of the cotangent lift of left multiplication
+({forward}`TauCeti.CotangentGroupoid.momentMap_arrowDiffeomorph`).
 
-The canonical symplectic form `ω = -dλ` of `T*G` makes this a **symplectic groupoid**
-(`TauCeti.CotangentGroupoid.isSymplecticGroupoid_symplecticForm`): its pullback to the arrows,
-`TauCeti.CotangentGroupoid.symplecticForm`, is multiplicative. The proof shows that the Liouville
-form `λ` itself is multiplicative, `m^* λ = pr₁^* λ + pr₂^* λ` on composable pairs, and applies
-`-d`. At a composable pair `((h, a), (g, Ad*_h a))`, whose product is `(g h, a)`, the Liouville
-form of a covector `(x, b)` evaluates on a tangent vector through its base component `v` as
-`b (θ_x v)`, for the left Maurer–Cartan form `θ`, and `θ` of a product is
-`θ_{g h}(dm (v, w)) = Ad(h⁻¹) (θ_g v) + θ_h w` (`TauCeti.leftMaurerCartanForm_apply_mfderiv_mul`).
-So the covector `(g h, a)` evaluates on `dm (v, w)` as `(Ad*_h a) (θ_g v) + a (θ_h w)`, the sum of
-the values of `(g, Ad*_h a)` on `v` and of `(h, a)` on `w`
-(`TauCeti.CotangentBundle.leftTrivialization_snd_mfderiv_mul`).
+The canonical symplectic form $`\omega = -d\lambda` of $`T\cdot G` makes this a *symplectic
+groupoid* ({forward}`TauCeti.CotangentGroupoid.isSymplecticGroupoid_symplecticForm`): its pullback
+to the arrows, {forward}`TauCeti.CotangentGroupoid.symplecticForm`, is multiplicative. The proof
+shows that the Liouville form $`\lambda` itself is multiplicative,
+$`m^* \lambda = \operatorname{pr}_1^* \lambda + \operatorname{pr}_2^* \lambda` on composable pairs,
+and applies $`-d`. At a composable pair $`((h, a), (g, \operatorname{Ad}^*_h a))`, whose product is
+$`(g h, a)`, the Liouville form of a covector $`(x, b)` evaluates on a tangent vector through its
+base component $`v` as $`b(\theta_x(v))`, for the left Maurer–Cartan form $`\theta`, and $`\theta`
+of a product is
+$`\theta_{g h}(\operatorname{dm}(v, w)) = \operatorname{Ad}(h^{-1})(\theta_g(v)) + \theta_h(w)`
+({name}`TauCeti.leftMaurerCartanForm_apply_mfderiv_mul`). So the covector $`(g h, a)` evaluates on
+$`\operatorname{dm}(v, w)` as $`(\operatorname{Ad}^*_h a)(\theta_g(v)) + a(\theta_h(w))`, the sum of
+the values of $`(g, \operatorname{Ad}^*_h a)` on $`v` and of $`(h, a)` on $`w`
+({forward}`TauCeti.CotangentBundle.leftTrivialization_snd_mfderiv_mul`).
 
 ## Main definitions
 
-* `TauCeti.CotangentGroupoid.arrowDiffeomorph I G`: the identification of the arrows of the
-  action groupoid `G ⋉ 𝔤*` with `T*G`.
-* `TauCeti.CotangentGroupoid.symplecticForm I G`: the canonical symplectic form of `T*G`, read on
-  these arrows.
+* {forward}`TauCeti.CotangentGroupoid.arrowDiffeomorph` applied to $`I` and $`G`: the identification
+  of the arrows of the action groupoid $`G \ltimes \mathfrak{g}^*` with $`T\cdot G`.
+* {forward}`TauCeti.CotangentGroupoid.symplecticForm` applied to $`I` and $`G`: the canonical
+  symplectic form of $`T\cdot G`, read on these arrows.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.leftTrivialization_snd_mfderiv_mul`: the left-trivialized covectors
-  compose along the differential of the multiplication of `G`.
-* `TauCeti.CotangentGroupoid.proj_arrowDiffeomorph`,
-  `TauCeti.CotangentGroupoid.leftTrivialization_symm_arrowDiffeomorph`,
-  `TauCeti.CotangentGroupoid.momentMap_arrowDiffeomorph`: the base point of the covector of an
-  arrow is its label, its left translate to the identity is its source, and its moment map is its
+* {forward}`TauCeti.CotangentBundle.leftTrivialization_snd_mfderiv_mul`: the left-trivialized
+  covectors compose along the differential of the multiplication of $`G`.
+* {forward}`TauCeti.CotangentGroupoid.proj_arrowDiffeomorph`,
+  {forward}`TauCeti.CotangentGroupoid.leftTrivialization_symm_arrowDiffeomorph`,
+  {forward}`TauCeti.CotangentGroupoid.momentMap_arrowDiffeomorph`: the base point of the covector of
+  an arrow is its label, its left translate to the identity is its source, and its moment map is its
   target.
-* `TauCeti.CotangentGroupoid.arrowDiffeomorph_comp`: the composite of `(h, a)` and `(g, h • a)`
-  is the covector `(g h, a)`.
-* `TauCeti.CotangentGroupoid.isSymplecticGroupoid_symplecticForm`: `T*G ⇉ 𝔤*` is a symplectic
-  groupoid.
+* {forward}`TauCeti.CotangentGroupoid.arrowDiffeomorph_comp`: the composite of $`(h, a)` and
+  $`(g, h \cdot a)` is the covector $`(g h, a)`.
+* {forward}`TauCeti.CotangentGroupoid.isSymplecticGroupoid_symplecticForm`:
+  $`T^*G \rightrightarrows \mathfrak{g}^*` is a symplectic groupoid.
 
 ## References
 
-* A. Coste, P. Dazord and A. Weinstein, *Groupoïdes symplectiques*, Publications du Département
+* A. Coste, P. Dazord and A. Weinstein, _Groupoïdes symplectiques_, Publications du Département
   de Mathématiques de Lyon 2A (1987), 1–62, Chapter II.
-* M. Crainic, R. L. Fernandes and I. Mărcut, *Lectures on Poisson Geometry*, Graduate Studies in
+* M. Crainic, R. L. Fernandes and I. Mărcut, _Lectures on Poisson Geometry_, Graduate Studies in
   Mathematics 217, American Mathematical Society, 2021, Examples 14.7 and 14.22.
 -/
 
@@ -86,10 +94,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
 
 namespace CotangentBundle
 
-/-- **Multiplication of covectors of a Lie group.** In the left trivialization, the covector
-`(g h, b)` takes the value at `dm (v, w)`, for the multiplication `m` of `G`, which is the sum of
-the values of `(g, Ad*_h b)` at `v` and of `(h, b)` at `w`. This is the multiplication
-`(g, Ad*_h b) · (h, b) = (g h, b)` of the cotangent groupoid `T*G ⇉ 𝔤*`. -/
+/-- *Multiplication of covectors of a Lie group.* In the left trivialization, the covector
+$`(g h, b)` takes the value at $`\operatorname{dm}(v, w)`, for the multiplication $`m` of {lean}`G`,
+which is the sum of the values of $`(g, \operatorname{Ad}^*_h b)` at {lean}`v` and of $`(h, b)` at
+{lean}`w`. This is the multiplication $`(g, \operatorname{Ad}^*_h b) \cdot (h, b) = (g h, b)` of the
+cotangent groupoid $`T^*G \rightrightarrows \mathfrak{g}^*`. -/
 theorem leftTrivialization_snd_mfderiv_mul (g h : G) (b : CoadjointModule I G)
     (v : TangentSpace I g) (w : TangentSpace I h) :
     (leftTrivialization I G (g * h, CoadjointModule.of.symm b)).snd
@@ -107,10 +116,10 @@ end CotangentBundle
 namespace CotangentGroupoid
 
 variable (I G) in
-/-- The arrows of the cotangent groupoid. The arrows of the action groupoid `G ⋉ 𝔤*` of the
-coadjoint action, which are pairs of a label `g` and a source `a`, are identified with `T*G` by
-sending `(g, a)` to the covector `a ∘ d(L_{g⁻¹})_g` at `g`
-(`CotangentBundle.leftTrivialization`). -/
+/-- The arrows of the cotangent groupoid. The arrows of the action groupoid
+$`G \ltimes \mathfrak{g}^*` of the coadjoint action, which are pairs of a label $`g` and a source
+$`a`, are identified with $`T\cdot G` by sending $`(g, a)` to the covector
+$`a \circ d(L_{g^{-1}})_g` at $`g` ({name}`CotangentBundle.leftTrivialization`). -/
 def arrowDiffeomorph :
     Quiver.Total (ActionCategory G (CoadjointModule I G)) ≃ₘ⟮I.prod 𝓘(ℝ, CoadjointModule I G),
       I.prod 𝓘(ℝ, E →L[ℝ] ℝ)⟯ CotangentBundle I G :=
@@ -130,8 +139,8 @@ theorem arrowDiffeomorph_apply (f : Quiver.Total (ActionCategory G (CoadjointMod
   -- structures on `G × CoadjointModule I G` agree with theirs only after unfolding the synonym.
   rfl
 
-/-- The arrow of a covector `z` is the arrow whose label is the base point of `z` and whose source
-is the left trivialization of `z`, its translate to the identity. -/
+/-- The arrow of a covector {lean}`z` is the arrow whose label is the base point of {lean}`z` and
+whose source is the left trivialization of {lean}`z`, its translate to the identity. -/
 theorem arrowDiffeomorph_symm_apply (z : CotangentBundle I G) :
     (arrowDiffeomorph I G).symm z =
       (ActionGroupoid.arrowDiffeomorph I 𝓘(ℝ, CoadjointModule I G) ∞ G (CoadjointModule I G)).symm
@@ -168,7 +177,7 @@ theorem proj_arrowDiffeomorph (f : Quiver.Total (ActionCategory G (CoadjointModu
   rw [arrowDiffeomorph_apply, CotangentBundle.proj_leftTrivialization]
 
 /-- The left trivialization of the covector of an arrow is the pair of its label and its source:
-the source map of the cotangent groupoid is `α_g ↦ α_g ∘ d(L_g)_1`. -/
+the source map of the cotangent groupoid is $`\alpha_g \mapsto \alpha_g \circ d(L_g)_1`. -/
 @[simp]
 theorem leftTrivialization_symm_arrowDiffeomorph
     (f : Quiver.Total (ActionCategory G (CoadjointModule I G))) :
@@ -176,8 +185,8 @@ theorem leftTrivialization_symm_arrowDiffeomorph
       (f.hom.hom, CoadjointModule.of.symm f.left.back) := by
   rw [arrowDiffeomorph_apply, Diffeomorph.symm_apply_apply]
 
-/-- **Multiplication in the left trivialization.** The composite of the arrows `(h, a)` and
-`(g, h • a)` of the cotangent groupoid is the covector `(g h, a)`. -/
+/-- *Multiplication in the left trivialization.* The composite of the arrows $`(h, a)` and
+$`(g, h \cdot a)` of the cotangent groupoid is the covector $`(g h, a)`. -/
 theorem arrowDiffeomorph_comp (a b : Quiver.Total (ActionCategory G (CoadjointModule I G)))
     (hab : a.right = b.left) :
     arrowDiffeomorph I G (a.comp b hab) =
@@ -189,8 +198,8 @@ theorem arrowDiffeomorph_comp (a b : Quiver.Total (ActionCategory G (CoadjointMo
   obtain ⟨hh, hl⟩ := Prod.mk.inj h
   rw [arrowDiffeomorph_apply, hh, hl]
 
-/-- The source of an arrow `b` composable after `a` is the coadjoint translate of the source of `a`
-by the label of `a`. -/
+/-- The source of an arrow {lean}`b` composable after {lean}`a` is the coadjoint translate of the
+source of {lean}`a` by the label of {lean}`a`. -/
 private theorem arrowDiffeomorph_eq_of_right_eq_left
     (a b : Quiver.Total (ActionCategory G (CoadjointModule I G))) (hab : a.right = b.left) :
     arrowDiffeomorph I G b = CotangentBundle.leftTrivialization I G
@@ -199,9 +208,9 @@ private theorem arrowDiffeomorph_eq_of_right_eq_left
   rw [arrowDiffeomorph_apply, hb, ActionGroupoid.right_back_eq_smul I 𝓘(ℝ, CoadjointModule I G) ∞,
     ActionGroupoid.arrowDiffeomorph_apply_fst, ActionGroupoid.arrowDiffeomorph_apply_snd]
 
-/-- **The target is the moment map.** The target of an arrow is the value at its covector of the
-moment map of the cotangent lift of left multiplication, the coadjoint translate `Ad*_g a` of its
-source `a` by its label `g`. -/
+/-- *The target is the moment map.* The target of an arrow is the value at its covector of the
+moment map of the cotangent lift of left multiplication, the coadjoint translate
+$`\operatorname{Ad}^*_g a` of its source $`a` by its label $`g`. -/
 @[simp]
 theorem momentMap_arrowDiffeomorph (f : Quiver.Total (ActionCategory G (CoadjointModule I G))) :
     CotangentBundle.momentMap I G (arrowDiffeomorph I G f) =
@@ -212,8 +221,9 @@ theorem momentMap_arrowDiffeomorph (f : Quiver.Total (ActionCategory G (Coadjoin
     CoadjointModule.coe_of_symm_smul]
 
 variable (I G) in
-/-- The symplectic form of the cotangent groupoid: the canonical symplectic form `ω = -dλ` of
-`T*G`, read on the arrows of `G ⋉ 𝔤*` through `TauCeti.CotangentGroupoid.arrowDiffeomorph`. -/
+/-- The symplectic form of the cotangent groupoid: the canonical symplectic form
+$`\omega = -d\lambda` of $`T\cdot G`, read on the arrows of $`G \ltimes \mathfrak{g}^*` through
+{name}`TauCeti.CotangentGroupoid.arrowDiffeomorph`. -/
 def symplecticForm :
     SmoothTwoForm (I.prod 𝓘(ℝ, CoadjointModule I G))
       (Quiver.Total (ActionCategory G (CoadjointModule I G))) :=
@@ -221,7 +231,7 @@ def symplecticForm :
     (CotangentBundle.symplecticForm I G)
 
 /-- The symplectic form of the cotangent groupoid is the pullback of the canonical symplectic
-form of `T*G`. -/
+form of $`T\cdot G`. -/
 theorem symplecticForm_def :
     symplecticForm I G = SmoothForm.mpullback (arrowDiffeomorph I G)
       (arrowDiffeomorph I G).contMDiff (CotangentBundle.symplecticForm I G) :=
@@ -246,8 +256,8 @@ private abbrev ComposablePairsModel : Type :=
   Fin (finrank ℝ (E × CoadjointModule I G) + finrank ℝ (E × CoadjointModule I G) -
     finrank ℝ (CoadjointModule I G)) → ℝ
 
-/-- The label of the composite of a composable pair is the product `g h` of the labels, so its
-differential factors through the differential of the multiplication of `G`. -/
+/-- The label of the composite of a composable pair is the product $`g h` of the labels, so its
+differential factors through the differential of the multiplication of {lean}`G`. -/
 private theorem mfderiv_hom_hom_mul :
     letI := IsLieGroupoid.composablePairsChartedSpace 𝓘(ℝ, CoadjointModule I G)
       (I.prod 𝓘(ℝ, CoadjointModule I G)) (ActionCategory G (CoadjointModule I G))
@@ -283,8 +293,9 @@ private theorem mfderiv_hom_hom_mul :
   exact congrArg (mfderiv (I.prod I) I (fun q : G × G ↦ q.1 * q.2) _)
     ((congrArg (· v) hpair).trans (ContinuousLinearMap.prod_apply _ _ _))
 
-/-- **The Liouville form is multiplicative.** On composable pairs of arrows of the cotangent
-groupoid, the Liouville form `λ` of `T*G` satisfies `m^* λ = pr₁^* λ + pr₂^* λ`. -/
+/-- *The Liouville form is multiplicative.* On composable pairs of arrows of the cotangent groupoid,
+the Liouville form $`\lambda` of $`T\cdot G` satisfies
+$`m^* \lambda = \operatorname{pr}_1^* \lambda + \operatorname{pr}_2^* \lambda`. -/
 private theorem mpullback_comp_mpullback_liouvilleForm :
     letI := IsLieGroupoid.composablePairsChartedSpace 𝓘(ℝ, CoadjointModule I G)
       (I.prod 𝓘(ℝ, CoadjointModule I G)) (ActionCategory G (CoadjointModule I G))
@@ -356,8 +367,8 @@ private theorem mpullback_comp_mpullback_liouvilleForm :
   rw [mfderiv_hom_hom_mul p (v 0)]
   exact (CotangentBundle.leftTrivialization_snd_mfderiv_mul _ _ _ _ _).trans (add_comm _ _)
 
-/-- **The canonical symplectic form of `T*G` is multiplicative** on the cotangent groupoid
-`T*G ⇉ 𝔤*`. -/
+/-- *The canonical symplectic form of $`T\cdot G` is multiplicative* on the cotangent groupoid
+$`T^*G \rightrightarrows \mathfrak{g}^*`. -/
 theorem isMultiplicative_symplecticForm :
     (symplecticForm I G).IsMultiplicative 𝓘(ℝ, CoadjointModule I G) := by
   -- The form is `-dλ` for the pullback `λ` of the Liouville form, which is multiplicative.
@@ -374,9 +385,9 @@ theorem isMultiplicative_symplecticForm :
     ← SmoothForm.mextDerivₗ_mpullback, ← SmoothForm.mextDerivₗ_mpullback,
     ← SmoothForm.mextDerivₗ_mpullback, mpullback_comp_mpullback_liouvilleForm, map_add, neg_add]
 
-/-- **The cotangent groupoid of a Lie group is a symplectic groupoid.** The canonical symplectic
-form of `T*G`, read on the arrows of the action groupoid `G ⋉ 𝔤*` of the coadjoint action, is
-multiplicative and symplectic. -/
+/-- *The cotangent groupoid of a Lie group is a symplectic groupoid.* The canonical symplectic form
+of $`T\cdot G`, read on the arrows of the action groupoid $`G \ltimes \mathfrak{g}^*` of the
+coadjoint action, is multiplicative and symplectic. -/
 theorem isSymplecticGroupoid_symplecticForm :
     (symplecticForm I G).IsSymplecticGroupoid 𝓘(ℝ, CoadjointModule I G) where
   isSymplectic := isSymplectic_symplecticForm

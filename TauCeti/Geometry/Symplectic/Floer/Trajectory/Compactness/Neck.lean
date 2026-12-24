@@ -8,64 +8,71 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.LimitOrbit
 public import TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Regularity
 import TauCeti.Geometry.Symplectic.Floer.Tameness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Floer cylinder breaking off along a long neck in a closed manifold
 
-When the necks of a family of Floer data on a punctured surface stretch, each neck is a long
-finite cylinder `0 ≤ s ≤ Lₖ`, `Lₖ → ∞`, carrying the cylindrical data `H_t dt` and `J_t` of a
-Hamiltonian `H` of period one in time. A solution of the family restricts to a Floer solution on the
-neck, and read at a height `Rₖ` with `Rₖ → ∞` and `Lₖ - Rₖ → ∞` it is a Floer solution on the band
-`σₖ ≤ s ≤ τₖ`, with `σₖ = -Rₖ → -∞` and `τₖ = Lₖ - Rₖ → ∞`. These are the levels of the broken limit
-that lie between the pieces of the surface. Some necks carry a continuation homotopy from one
-Hamiltonian to another instead, such as the necks on the ends of the pair-of-pants continuation
-family; read at the position of the homotopy, they are solutions on such bands of data which are
-cylindrical for `s ≤ 0` and for `s ≥ 1`.
+When the necks of a family of Floer data on a punctured surface stretch, each neck is a long finite
+cylinder $`0 \le s \le L_k`, $`L_k \to \infty`, carrying the cylindrical data $`H_t dt` and $`J_t`
+of a Hamiltonian $`H` of period one in time. A solution of the family restricts to a Floer solution
+on the neck, and read at a height $`R_k` with $`R_k \to \infty` and $`L_k - R_k \to \infty` it is a
+Floer solution on the band $`\sigma_k \le s \le \tau_k`, with $`\sigma_k = -R_k \to -\infty` and
+$`\tau_k = L_k - R_k \to \infty`. These are the levels of the broken limit that lie between the
+pieces of the surface. Some necks carry a continuation homotopy from one Hamiltonian to another
+instead, such as the necks on the ends of the pair-of-pants continuation family; read at the
+position of the homotopy, they are solutions on such bands of data which are cylindrical for
+$`s \le 0` and for $`s \ge 1`.
 
-This file shows that such solutions break off a cylinder between two orbits. Let `ω` be a
-nondegenerate two-form on a compact boundaryless manifold `M`, such as a closed symplectic
-manifold, and let `K = K_s ds + K_t dt` and `J(z, x)` be Floer data of period one in `t` which are
-the cylindrical data `H₀(t) dt`, `J₀(t)` for `s ≤ a` and `H₁(t) dt`, `J₁(t)` for `s ≥ b`. Let `uₖ`
-be smooth maps of period one in `t` solving the Floer equation `(du - X_K)^{0,1} = 0` for `J(z, u)`
-on the bands `σₖ ≤ s ≤ τₖ`, with Floer energy at most `E` over the rectangles
-`[σₖ, τₖ] × [0, 1)`. Fix an injective immersion `e : M → F` into a finite-dimensional normed space,
-such as a Whitney embedding. Then a subsequence converges, locally uniformly after applying `e`,
-off the translates `Z + (0, n)` of a finite set `Z` of bubbling points, for a threshold `δ > 0`
-depending only on the data, to a `C¹` solution `v` of the Floer equation of `K` and `J` on the
-whole cylinder off those translates, whose energy plus `#Z * δ` is at most `E`. When the
-`1`-periodic orbits of `H₀` and `H₁` are nondegenerate, `v` runs from an orbit `x₋` of `H₀` at
-`s → -∞` to an orbit `x₊` of `H₁` at `s → ∞`: the loops `t ↦ v(s, t)` converge to them, pointwise in
-`M` and uniformly after applying `e`. In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+This file shows that such solutions break off a cylinder between two orbits. Let $`\omega` be a
+nondegenerate two-form on a compact boundaryless manifold $`M`, such as a closed symplectic
+manifold, and let $`K = K_s ds + K_t dt` and $`J(z, x)` be Floer data of period one in $`t` which
+are the cylindrical data $`H_0(t) dt`, $`J_0(t)` for $`s \le a` and $`H_1(t) dt`, $`J_1(t)` for
+$`s \ge b`. Let $`u_k` be smooth maps of period one in $`t` solving the Floer equation
+$`(du - X_K)^{0,1} = 0` for $`J(z, u)` on the bands $`\sigma_k \le s \le \tau_k`, with Floer energy
+at most $`E` over the rectangles $`[\sigma_k, \tau_k] \times [0, 1)`. Fix an injective immersion
+$`e : M \to F` into a finite-dimensional normed space, such as a Whitney embedding. Then a
+subsequence converges, locally uniformly after applying $`e`, off the translates $`Z + (0, n)` of a
+finite set $`Z` of bubbling points, for a threshold $`\delta > 0` depending only on the data, to a
+$`C^1` solution $`v` of the Floer equation of $`K` and $`J` on the whole cylinder off those
+translates, whose energy plus $`\#Z \cdot \delta` is at most $`E`. When the $`1`-periodic orbits of
+$`H_0` and $`H_1` are nondegenerate, $`v` runs from an orbit $`x_-` of $`H_0` at $`s \to -\infty` to
+an orbit $`x_+` of $`H_1` at $`s \to \infty`: the loops $`t \mapsto v(s, t)` converge to them,
+pointwise in $`M` and uniformly after applying $`e`. In the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_of_ends`: the theorem
-  for data cylindrical near the two ends;
-* `exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_cylindrical`: its case
-  `a = b`, `H₀ = H₁ = H`, `J₀ = J₁`, the Floer cylinders breaking off along a neck with the data
-  `H_t dt` and `J_t`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_of_ends)}`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_of_ends`:
+  the theorem for data cylindrical near the two ends;
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_cylindrical)}`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_cylindrical`:
+  its case $`a = b`, $`H_0 = H_1 = H`, $`J_0 = J_1`, the Floer cylinders breaking off along a neck
+  with the data $`H_t dt` and $`J_t`.
 
 The case of continuation homotopies is
-`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Neck`.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Neck`.
 
 No member of the sequence need be a solution on the whole cylinder. The compactness and the energy
-of the limit come from the theorem for solutions on bands with data independent of `s` near the
-ends, and the orbits at the two ends from the limit-orbit theorems for solutions off the
-translates of a finite set with data cylindrical near an end, all in the same namespace:
-`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_translates_of_ends_Icc`,
-`exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_off_translates_of_ends` and
-`exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_off_translates_of_ends`. The end
-structures are uniformly tame with respect to `e` by periodicity in `t`
-(`exists_pos_forall_mul_norm_mvfderiv_sq_le_of_periodic`).
+of the limit come from the theorem for solutions on bands with data independent of $`s` near the
+ends, and the orbits at the two ends from the limit-orbit theorems for solutions off the translates
+of a finite set with data cylindrical near an end, all in the same namespace:
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_translates_of_ends_Icc)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_translates_of_ends_Icc`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_off_translates_of_ends)}`exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_off_translates_of_ends`
+and
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_off_translates_of_ends)}`exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_off_translates_of_ends`.
+The end structures are uniformly tame with respect to $`e` by periodicity in $`t`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_mul_norm_mvfderiv_sq_le_of_periodic)}`exists_pos_forall_mul_norm_mvfderiv_sq_le_of_periodic`).
 The limit may be stationary, when no energy is caught at the chosen heights. Choosing the heights so
-that no energy is lost between the levels, and the bubbles at the points of `Z`, are not treated
+that no energy is lost between the levels, and the bubbles at the points of $`Z`, are not treated
 here.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on Floer breaking.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points).
 -/
 
@@ -84,9 +91,9 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {J : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {e : M → F}
 
 omit [I.Boundaryless] [FiniteDimensional ℝ F] in
-/-- The restriction `J'(t) = J(a, t)` of a family of almost complex structures tamed by `ω` and of
-period one in `t` to a circle `s = a`, when it is continuous in the charts of `M`, is uniformly tame
-with respect to a `C¹` map `e : M → F`. -/
+/-- The restriction $`J'(t) = J(a, t)` of a family of almost complex structures tamed by {lean}`ω`
+and of period one in $`t` to a circle $`s = a`, when it is continuous in the charts of {lean}`M`, is
+uniformly tame with respect to a $`C^1` map $`e : M \to F`. -/
 private theorem exists_pos_forall_mul_norm_mvfderiv_sq_le_of_eq (hω : ω.IsNondegenerate)
     {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
     (hJt : ∀ z x, (hω.symplecticFormAt x).Tames (J z x)) (hJper : ∀ s t, J (s, t + 1) = J (s, t))
@@ -102,30 +109,33 @@ private theorem exists_pos_forall_mul_norm_mvfderiv_sq_le_of_eq (hω : ω.IsNond
     (fun t _ x _ ↦ hJa t ▸ hJt (a, t) x) he
   exact ⟨c, hc, fun t x ↦ hJc t x (mem_univ x)⟩
 
-/-- **Solutions on long necks with data cylindrical near the ends break off a cylinder between two
-orbits.** Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, and let
-`K = K_s ds + K_t dt` and `J(z, x)` be Floer data on the cylinder, of period one in `t`, `C³` and
-`C²` in the charts of `M`, with every `J(z, ·)` tamed by `ω`. Suppose that for `s ≤ a` they are
-the cylindrical data `H₀(t) dt` and `J₀(t)`, and for `s ≥ b` the cylindrical data `H₁(t) dt` and
-`J₁(t)`, where `H₀`, `H₁` are `C⁴` Hamiltonians all of whose `1`-periodic orbits are nondegenerate
-and `J₀`, `J₁` are `C³` in the charts of `M`. For `a = b` and `H₀ = H₁` these are the data of a
-Floer cylinder, and for the continuation homotopy, with `a = 0` and `b = 1`, those of a continuation
-cylinder. Let `e : M → F` be a `C¹` injective map with injective differential into a
-finite-dimensional normed space, such as a Whitney embedding. There is a threshold `δ > 0` with the
-following property. Let `σₖ → -∞` and `τₖ → ∞`, and let `uₖ : ℝ × ℝ → M` be smooth maps of period
-one in `t` which solve the Floer equation `(du - X_K)^{0,1} = 0` for `J(z, u)` on the bands
-`σₖ ≤ s ≤ τₖ`, with integrable Floer energy density over the rectangles `[σₖ, τₖ] × [0, 1)` and
-Floer energy over them at most `E₀`. Then there are a subsequence `φ`, a finite set `Z` in the strip
-`ℝ × [0, 1)` with `#Z * δ ≤ E₀` and a map `v` of period one in `t` such that, writing `G` for the
-complement of the translates `Z + (0, n)` of `Z`,
+/-- *Solutions on long necks with data cylindrical near the ends break off a cylinder between two
+orbits.* Let {lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold {lean}`M`, and
+let $`K = K_s ds + K_t dt` and $`J(z, x)` be Floer data on the cylinder, of period one in $`t`,
+$`C^3` and $`C^2` in the charts of {lean}`M`, with every $`J(z, \cdot)` tamed by {lean}`ω`. Suppose
+that for $`s \le a` they are the cylindrical data $`H_0(t) dt` and $`J_0(t)`, and for $`s \ge b` the
+cylindrical data $`H_1(t) dt` and $`J_1(t)`, where {lean}`H₀`, {lean}`H₁` are $`C^4` Hamiltonians
+all of whose $`1`-periodic orbits are nondegenerate and {lean}`J₀`, {lean}`J₁` are $`C^3` in the
+charts of {lean}`M`. For $`a = b` and $`H_0 = H_1` these are the data of a Floer cylinder, and for
+the continuation homotopy, with $`a = 0` and $`b = 1`, those of a continuation cylinder. Let
+$`e : M \to F` be a $`C^1` injective map with injective differential into a finite-dimensional
+normed space, such as a Whitney embedding. There is a threshold $`\delta > 0` with the following
+property. Let $`\sigma_k \to -\infty` and $`\tau_k \to \infty`, and let
+$`u_k : \mathbb{R} \times \mathbb{R} \to M` be smooth maps of period one in $`t` which solve the
+Floer equation $`(du - X_K)^{0,1} = 0` for $`J(z, u)` on the bands $`\sigma_k \le s \le \tau_k`,
+with integrable Floer energy density over the rectangles $`[\sigma_k, \tau_k] \times [0, 1)` and
+Floer energy over them at most $`E_0`. Then there are a subsequence $`\varphi`, a finite set $`Z` in
+the strip $`\mathbb{R} \times [0, 1)` with $`\#Z \cdot \delta \le E_0` and a map $`v` of period one
+in $`t` such that, writing {lean}`G` for the complement of the translates $`Z + (0, n)` of $`Z`,
 
-* `v` is `C¹` on `G` and solves the Floer equation of `K` and `J` there;
-* along `φ` the solutions converge to `v` on `G`, locally uniformly after applying `e`;
-* the energy density of `v` is integrable over the strip `ℝ × [0, 1)`, and the energy of `v` over
-  the strip plus `#Z * δ` is at most `E₀`;
-* there are a `1`-periodic orbit `x₋` of `H₀` and a `1`-periodic orbit `x₊` of `H₁` such that the
-  loops `t ↦ v(s, t)` converge to `x₋` as `s → -∞` and to `x₊` as `s → ∞`, pointwise in `M` and
-  uniformly after applying `e`. -/
+* $`v` is $`C^1` on {lean}`G` and solves the Floer equation of $`K` and {lean}`J` there;
+* along $`\varphi` the solutions converge to $`v` on {lean}`G`, locally uniformly after applying
+  {lean}`e`;
+* the energy density of $`v` is integrable over the strip $`\mathbb{R} \times [0, 1)`, and the
+  energy of $`v` over the strip plus $`\#Z \cdot \delta` is at most $`E_0`;
+* there are a $`1`-periodic orbit $`x_-` of {lean}`H₀` and a $`1`-periodic orbit $`x_+` of
+  {lean}`H₁` such that the loops $`t \mapsto v(s, t)` converge to $`x_-` as $`s \to -\infty` and to
+  $`x_+` as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_of_ends
     (hω : ω.IsNondegenerate) {Ks Kt : ℝ × ℝ → M → ℝ}
     {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -216,26 +226,31 @@ theorem exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc
           (n := 3) hH₁ hJ₁ α).1) he he_inj hde hc₁ hJc₁ hnd₁
       hKsb hKtb hJb hvC1 hvper hvfl hvint⟩
 
-/-- **Floer solutions on long necks in a closed manifold break off a Floer cylinder between two
-orbits.** Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, let `H` be a
-`C⁴` Hamiltonian of period one in time all of whose `1`-periodic orbits are nondegenerate, and let
-`J_t(x)` be almost complex structures on the tangent spaces of `M`, of period one in `t` and `C³`
-in the charts of `M`. Let `e : M → F` be a `C¹` injective map with injective differential into a
-finite-dimensional normed space, such as a Whitney embedding, with the structures `J_t` uniformly
-tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J_t v)` with `c > 0`; in particular they are tamed by
-`ω`. There is a threshold `δ > 0` with the following property. Let `σₖ → -∞` and `τₖ → ∞`, and let
-`uₖ : ℝ × ℝ → M` be smooth maps of period one in `t` which solve the Floer equation
-`∂ₛu + J_t(u) (∂ₜu - X_{H_t}(u)) = 0` on the bands `σₖ ≤ s ≤ τₖ`, with integrable Floer energy
-density over the rectangles `[σₖ, τₖ] × [0, 1)` and Floer energy over them at most `E₀`. Then there
-are a subsequence `φ`, a finite set `Z` in the strip `ℝ × [0, 1)` with `#Z * δ ≤ E₀` and a map `v`
-of period one in `t` such that, writing `G` for the complement of the translates `Z + (0, n)` of
-`Z`,
+/-- *Floer solutions on long necks in a closed manifold break off a Floer cylinder between two
+orbits.* Let {lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold {lean}`M`, let
+{lean}`H` be a $`C^4` Hamiltonian of period one in time all of whose $`1`-periodic orbits are
+nondegenerate, and let $`J_t(x)` be almost complex structures on the tangent spaces of {lean}`M`, of
+period one in $`t` and $`C^3` in the charts of {lean}`M`. Let $`e : M \to F` be a $`C^1` injective
+map with injective differential into a finite-dimensional normed space, such as a Whitney embedding,
+with the structures $`J_t` uniformly tame with respect to {lean}`e`,
+$`c \|d e\, v\|^2 \le \omega(v, J_t v)` with $`c > 0`; in particular they are tamed by {lean}`ω`.
+There is a threshold $`\delta > 0` with the following property. Let $`\sigma_k \to -\infty` and
+$`\tau_k \to \infty`, and let $`u_k : \mathbb{R} \times \mathbb{R} \to M` be smooth maps of period
+one in $`t` which solve the Floer equation $`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0`
+on the bands $`\sigma_k \le s \le \tau_k`, with integrable Floer energy density over the rectangles
+$`[\sigma_k, \tau_k] \times [0, 1)` and Floer energy over them at most $`E_0`. Then there are a
+subsequence $`\varphi`, a finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with
+$`\#Z \cdot \delta \le E_0` and a map $`v` of period one in $`t` such that, writing {lean}`G` for
+the complement of the translates $`Z + (0, n)` of $`Z`,
 
-* `v` is `C¹` on `G` and solves the Floer equation of `H_t dt` and `J_t` there;
-* along `φ` the solutions converge to `v` on `G`, locally uniformly after applying `e`;
-* the energy density of `v` is integrable over the strip `ℝ × [0, 1)`, with energy at most `E₀`;
-* there are `1`-periodic orbits `x₋` and `x₊` of `H` such that the loops `t ↦ v(s, t)` converge to
-  `x₋` as `s → -∞` and to `x₊` as `s → ∞`, pointwise in `M` and uniformly after applying `e`. -/
+* $`v` is $`C^1` on {lean}`G` and solves the Floer equation of $`H_t dt` and $`J_t` there;
+* along $`\varphi` the solutions converge to $`v` on {lean}`G`, locally uniformly after applying
+  {lean}`e`;
+* the energy density of $`v` is integrable over the strip $`\mathbb{R} \times [0, 1)`, with energy
+  at most $`E_0`;
+* there are $`1`-periodic orbits $`x_-` and $`x_+` of {lean}`H` such that the loops
+  $`t \mapsto v(s, t)` converge to $`x_-` as $`s \to -\infty` and to $`x_+` as $`s \to \infty`,
+  pointwise in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_cylindrical
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H))
     (hHper : Periodic H 1)

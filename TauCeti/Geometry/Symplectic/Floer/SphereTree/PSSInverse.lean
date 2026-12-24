@@ -13,49 +13,58 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TauCeti.Logic.Relation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sphere trees at the endpoint of the PSS inverse identity
 
-The Morse-side PSS inverse identity compares the composite of the two PSS maps with the identity
-of the Morse complex of a Morse function `f` on a closed symplectic manifold `X` of real dimension
-`2n`. At the end of its one-parameter family the Hamiltonian perturbation is switched off, and the
+The Morse-side PSS inverse identity compares the composite of the two PSS maps with the identity of
+the Morse complex of a Morse function $`f` on a closed symplectic manifold $`X` of real dimension
+$`2n`. At the end of its one-parameter family the Hamiltonian perturbation is switched off, and the
 configurations are complete pseudoholomorphic spheres with two marked points, the first on the
-unstable manifold `W^u(p)` and the second on the stable manifold `W^s(q)` of critical points `p`
-and `q`. The rigid problem has `ind q - ind p = 2 c₁(A_end)` for the total sphere class `A_end`.
-Away from the constant spheres, which give the identity, such configurations are trees of spheres,
-and this file shows by a dimension count that their reduced strata have negative expected
-dimension when the two marked values are distinct, on targets where `c₁` is nonnegative on the
-classes of nonconstant spheres: positively monotone targets and spherically `c₁`-zero targets.
+unstable manifold $`W^u(p)` and the second on the stable manifold $`W^s(q)` of critical points $`p`
+and $`q`. The rigid problem has
+$`\operatorname{ind} q - \operatorname{ind} p = 2 c_1(A_{\mathrm{end}})` for the total sphere class
+$`A_{\mathrm{end}}`. Away from the constant spheres, which give the identity, such configurations
+are trees of spheres, and this file shows by a dimension count that their reduced strata have
+negative expected dimension when the two marked values are distinct, on targets where $`c_1` is
+nonnegative on the classes of nonconstant spheres: positively monotone targets and spherically
+$`c_1`-zero targets.
 
-**Reduction to a chain.** The nonconstant components `v` of the tree have classes
-`B v = m v • B' (ρ v)`, `m v`-fold covers of simple spheres `ρ v`, as for
-`TauCeti.Floer.sphereTreeDimension`. Record which simple images pass through which points of `X`
-by a relation `R`. The tree joins the two marked values through the simple images of its
-components, so the two values are joined by a chain of steps through common simple images. This
-chain can be reduced to one in which the simple images `s₁, …, s_r` are pairwise distinct and the
-values `x₀, x₁, …, x_r` are pairwise distinct, `s_j` passing through `x_{j-1}` and `x_j`
-(`Relation.reflTransGen_iff_exists_injective_chain`). In particular each retained image passes
-through two distinct values of the chain, and `r ≥ 1` when the marked values are distinct.
+*Reduction to a chain.* The nonconstant components $`v` of the tree have classes
+$`B(v) = m(v) \cdot B'(\rho(v))`, $`m(v)`-fold covers of simple spheres $`\rho v`, as for
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.SphereTree")}`TauCeti.Floer.sphereTreeDimension`.
+Record which simple images pass through which points of $`X` by a relation $`R`. The tree joins the
+two marked values through the simple images of its components, so the two values are joined by a
+chain of steps through common simple images. This chain can be reduced to one in which the simple
+images $`s_1, \ldots, s_r` are pairwise distinct and the values $`x_0, x_1, \ldots, x_r` are
+pairwise distinct, $`s_j` passing through $`x_{j-1}` and $`x_j`
+({name}`Relation.reflTransGen_iff_exists_injective_chain`). In particular each retained image passes
+through two distinct values of the chain, and $`r \ge 1` when the marked values are distinct.
 
-**The dimension count.** The reduced stratum is cut out of the product of the moduli spaces of the
-simple spheres `s_j`, each with two marked points, by the incidences of consecutive spheres at
-`x₁, …, x_{r-1}` and the two Morse constraints at `x₀` and `x_r`. Its expected dimension is
+*The dimension count.* The reduced stratum is cut out of the product of the moduli spaces of the
+simple spheres $`s_j`, each with two marked points, by the incidences of consecutive spheres at
+$`x_1, \ldots, x_{r-1}` and the two Morse constraints at $`x_0` and $`x_r`. Its expected dimension
+is
 
-`∑ⱼ (2n + 2 c₁(s_j) - 6) + 4r - 2n(r - 1) - (2n - ind p + ind q)`
+$`\sum_j (2n + 2 c_1(s_j) - 6) + 4r - 2n(r - 1) - (2n - \operatorname{ind} p + \operatorname{ind} q)`
 
-(`TauCeti.Floer.pssInverseChainDimension`), which is
-`2 (∑ⱼ c₁(s_j) - c₁(A_end)) - 2r` when `ind q - ind p = 2 c₁(A_end)`
-(`TauCeti.Floer.pssInverseChainDimension_eq_of_sub_eq`). Each retained image is the image of a
-component of the full tree, so if every component has nonnegative Chern number then
-`∑ⱼ c₁(s_j) ≤ c₁(A_end)`, the off-chain components and the repeated images contributing
-nonnegatively to `A_end = ∑ᵥ m v • B' (ρ v)`; hence the expected dimension is at most `-2r`
-(`TauCeti.Floer.pssInverseChainDimension_le`). Together with the reduction this gives a reduced
-chain of negative expected dimension for every tree joining distinct marked values
-(`TauCeti.Floer.exists_injective_chain_pssInverseChainDimension_le`).
+({forward}`TauCeti.Floer.pssInverseChainDimension`), which is
+$`2 \left(\sum_j c_1(s_j) - c_1(A_{\mathrm{end}})\right) - 2r` when
+$`\operatorname{ind} q - \operatorname{ind} p = 2 c_1(A_{\mathrm{end}})`
+({forward}`TauCeti.Floer.pssInverseChainDimension_eq_of_sub_eq`). Each retained image is the image
+of a component of the full tree, so if every component has nonnegative Chern number then
+$`\sum_j c_1(s_j) \le c_1(A_{\mathrm{end}})`, the off-chain components and the repeated images
+contributing nonnegatively to $`A_{\mathrm{end}} = \sum_v m(v) \cdot B'(\rho(v))`; hence the
+expected dimension is at most $`-2r` ({forward}`TauCeti.Floer.pssInverseChainDimension_le`).
+Together with the reduction this gives a reduced chain of negative expected dimension for every tree
+joining distinct marked values
+({forward}`TauCeti.Floer.exists_injective_chain_pssInverseChainDimension_le`).
 
-For instance on `ℂP¹`, where `n = 1`, a chain of one simple sphere of class `L` with `c₁(L) = 2`
-and `A_end = L` has expected dimension `2 (2 - 2) - 2 = -2`.
+For instance on $`\mathbb{CP}^1`, where $`n = 1`, a chain of one simple sphere of class $`L` with
+$`c_1(L) = 2` and $`A_{\mathrm{end}} = L` has expected dimension $`2 (2 - 2) - 2 = -2`.
 
 These are statements about expected dimensions. That a stratum of negative expected dimension is
 empty for generic data is the transversality of the evaluation maps of simple spheres, which is not
@@ -64,11 +73,11 @@ the stable and unstable manifolds.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 6.1 (simple stable maps and the reduction of a stable
   map).
 * S. Piunikhin, D. Salamon, M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
 -/
 
 public section
@@ -77,14 +86,14 @@ open Finset
 
 namespace TauCeti.Floer
 
-/-- The expected dimension of a reduced endpoint stratum of the PSS inverse identity, in a target
-of real dimension `2n`: a chain of `r` simple spheres of Chern numbers `c j`, each with two marked
-points, consecutive spheres meeting at a common marked value, the first value on the unstable
-manifold of a critical point of Morse index `ip` and the last on the stable manifold of a critical
-point of Morse index `iq`. It is the sum of the dimensions `2(n - 3) + 2 c j` of the
-unparametrized spheres, plus two for each of the `2r` marked points, minus the codimension `2n` of
-each of the `r - 1` incidences between consecutive spheres, minus the codimensions `2n - ip` and
-`iq` of the two Morse constraints. -/
+/-- The expected dimension of a reduced endpoint stratum of the PSS inverse identity, in a target of
+real dimension $`2n`: a chain of {lean}`r` simple spheres of Chern numbers $`c(j)`, each with two
+marked points, consecutive spheres meeting at a common marked value, the first value on the unstable
+manifold of a critical point of Morse index {lean}`ip` and the last on the stable manifold of a
+critical point of Morse index {lean}`iq`. It is the sum of the dimensions $`2(n - 3) + 2 c(j)` of
+the unparametrized spheres, plus two for each of the $`2r` marked points, minus the codimension
+$`2n` of each of the $`r - 1` incidences between consecutive spheres, minus the codimensions
+{lean}`2 * n - ip` and {lean}`iq` of the two Morse constraints. -/
 def pssInverseChainDimension (n : ℤ) {r : ℕ} (c : Fin r → ℤ) (ip iq : ℤ) : ℤ :=
   ∑ j, unmarkedVirtualDimension n 0 (c j) + 4 * r - 2 * n * (r - 1) - (2 * n - ip + iq)
 
@@ -95,14 +104,15 @@ theorem pssInverseChainDimension_def (n : ℤ) {r : ℕ} (c : Fin r → ℤ) (ip
 
 /-- The expected dimension of a reduced endpoint stratum of the PSS inverse identity is twice the
 total Chern number of its simple spheres, minus twice their number, minus the difference
-`iq - ip` of the Morse indices. -/
+{lean}`iq - ip` of the Morse indices. -/
 theorem pssInverseChainDimension_eq (n : ℤ) {r : ℕ} (c : Fin r → ℤ) (ip iq : ℤ) :
     pssInverseChainDimension n c ip iq = 2 * ∑ j, c j - 2 * r - (iq - ip) := by
   simp [pssInverseChainDimension, unmarkedVirtualDimension_def, sum_add_distrib, ← mul_sum]
   ring
 
-/-- In the rigid problem, `iq - ip = 2 c₁(A_end)`, the expected dimension of a reduced endpoint
-stratum of the PSS inverse identity is `2 (∑ⱼ c j - c₁(A_end)) - 2r`. -/
+/-- In the rigid problem, $`\mathit{iq} - \mathit{ip} = 2 c_1(A_{\mathrm{end}})`, the expected
+dimension of a reduced endpoint stratum of the PSS inverse identity is
+$`2 \left(\sum_j c(j) - c_1(A_{\mathrm{end}})\right) - 2r`. -/
 theorem pssInverseChainDimension_eq_of_sub_eq {n : ℤ} {r : ℕ} (c : Fin r → ℤ) {ip iq cEnd : ℤ}
     (hind : iq - ip = 2 * cEnd) :
     pssInverseChainDimension n c ip iq = 2 * (∑ j, c j - cEnd) - 2 * r := by
@@ -113,12 +123,13 @@ section Reduction
 
 variable {G : Type*} [AddCommMonoid G] {ι κ : Type*} [Fintype ι]
 
-/-- **The dimension count at the endpoint of the PSS inverse identity.** Let a tree of spheres of
-total class `A_end = ∑ v, B v` consist of nonconstant components `v` of classes
-`B v = m v • B' (ρ v)`, `m v`-fold covers of the simple spheres `ρ v`, each of nonnegative Chern
-number. Let `s₁, …, s_r` be pairwise distinct simple images, each the image of some component.
-If the Morse indices satisfy the rigid equation `iq - ip = 2 c₁(A_end)`, the reduced stratum of
-the chain `s` has expected dimension at most `-2r`. -/
+/-- *The dimension count at the endpoint of the PSS inverse identity.* Let a tree of spheres of
+total class $`A_{\mathrm{end}}` = {lean}`∑ v, B v` consist of nonconstant components $`v` of classes
+$`B(v) = m(v) \cdot B'(\rho(v))`, $`m(v)`-fold covers of the simple spheres $`\rho v`, each of
+nonnegative Chern number. Let $`s_1, \ldots, s_r` be pairwise distinct simple images, each the image
+of some component. If the Morse indices satisfy the rigid equation
+$`\mathit{iq} - \mathit{ip} = 2 c_1(A_{\mathrm{end}})`, the reduced stratum of the chain {lean}`s`
+has expected dimension at most $`-2r`. -/
 theorem pssInverseChainDimension_le {n : ℤ} (c : G →+ ℤ) {B : ι → G} {B' : κ → G} {m : ι → ℕ}
     {ρ : ι → κ} (hB : ∀ v, B v = m v • B' (ρ v)) (hm : ∀ v, 0 < m v)
     (hc : ∀ v, 0 ≤ c (B' (ρ v))) {r : ℕ} {s : Fin r → κ} (hs : Function.Injective s)
@@ -141,14 +152,15 @@ theorem pssInverseChainDimension_le {n : ℤ} (c : G →+ ℤ) {B : ι → G} {B
   rw [pssInverseChainDimension_eq_of_sub_eq _ hind]
   linarith
 
-/-- **Reduced chains of negative expected dimension.** Let a tree of spheres of total class
-`A_end = ∑ v, B v` consist of nonconstant components `v` of classes `B v = m v • B' (ρ v)`,
-`m v`-fold covers of the simple spheres `ρ v`, each of nonnegative Chern number, and let `R w x`
-say that the simple image `w` passes through the point `x`. If the tree joins two distinct marked
-values `x₀ ≠ x₁` through its simple images and the Morse indices satisfy the rigid equation
-`iq - ip = 2 c₁(A_end)`, then `x₀` and `x₁` are joined by a chain of `r ≥ 1` pairwise distinct
-simple images through pairwise distinct values, whose reduced stratum has expected dimension at
-most `-2r`, hence negative. -/
+/-- *Reduced chains of negative expected dimension.* Let a tree of spheres of total class
+$`A_{\mathrm{end}}` = {lean}`∑ v, B v` consist of nonconstant components $`v` of classes
+$`B(v) = m(v) \cdot B'(\rho(v))`, $`m(v)`-fold covers of the simple spheres $`\rho v`, each of
+nonnegative Chern number, and let $`R(w, x)` say that the simple image $`w` passes through the point
+$`x`. If the tree joins two distinct marked values $`x_0 \ne x_1` through its simple images and the
+Morse indices satisfy the rigid equation $`\mathit{iq} - \mathit{ip} = 2 c_1(A_{\mathrm{end}})`,
+then {lean}`x₀` and {lean}`x₁` are joined by a chain of $`r \ge 1` pairwise distinct simple images
+through pairwise distinct values, whose reduced stratum has expected dimension at most $`-2r`, hence
+negative. -/
 theorem exists_injective_chain_pssInverseChainDimension_le {X : Type*} {n : ℤ} (c : G →+ ℤ)
     {B : ι → G} {B' : κ → G} {m : ι → ℕ} {ρ : ι → κ} (hB : ∀ v, B v = m v • B' (ρ v))
     (hm : ∀ v, 0 < m v) (hρ : Function.Surjective ρ) (hc : ∀ v, 0 ≤ c (B' (ρ v)))

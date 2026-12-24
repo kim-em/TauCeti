@@ -10,108 +10,116 @@ public import TauCeti.Geometry.Symplectic.Groupoid.Hamiltonian
 public import TauCeti.Geometry.Symplectic.Groupoid.ReducedForm
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ReducedSpace
 public import TauCeti.Topology.CategoryTheory.ActionGroupoid.Isotropy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Groupoid reduction of a Hamiltonian space
 
-Let a Lie group `G` act smoothly and properly on a symplectic manifold `(M, σ)` by
-symplectomorphisms, with coadjoint-equivariant moment map `μ : M → 𝔤*`. Then the cotangent groupoid
-`T*G ⇉ 𝔤*`, the action groupoid `G ⋉ 𝔤*` of the coadjoint action, acts on `M` along `μ`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isLieGroupoidAction`), the arrow `(g, μ x)` sending
-`x` to `g • x`. Reduction by this groupoid action at `c ∈ 𝔤*` is the orbit space `Z_c / Γ_c` of the
-isotropy group `Γ_c` of the groupoid at `c` acting on the fibre `Z_c` of the anchor over `c`
-(`TauCeti.GroupoidAction.IsotropyQuotient`), with the form descended from the restriction `i^* σ` of
-`σ` to the fibre. This file shows that it recovers the Marsden–Weinstein–Meyer reduced space
-`μ⁻¹(c) / G_c` of the coadjoint stabilizer `G_c`: the two reduced spaces are diffeomorphic
-(`isotropyQuotientDiffeomorphOrbitRelQuotient`, in the namespace
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), and the groupoid reduced space carries a unique
-symplectic form descending `i^* σ`
-(`existsUnique_isSymplectic_mpullback_quotientMk_isotropy_eq_mpullback`, in the same namespace),
-obtained from the Marsden–Weinstein–Meyer theorem
-(`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`, in the same namespace).
+Let a Lie group $`G` act smoothly and properly on a symplectic manifold $`(M, \sigma)` by
+symplectomorphisms, with coadjoint-equivariant moment map $`\mu : M \to \mathfrak{g}^*`. Then the
+cotangent groupoid $`T^*G \rightrightarrows \mathfrak{g}^*`, the action groupoid
+$`G \ltimes \mathfrak{g}^*` of the coadjoint action, acts on $`M` along $`\mu`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isLieGroupoidAction`), the arrow $`(g, \mu x)`
+sending $`x` to $`g \cdot x`. Reduction by this groupoid action at $`c \in \mathfrak{g}^*` is the
+orbit space $`Z_c / \Gamma_c` of the isotropy group $`\Gamma_c` of the groupoid at $`c` acting on
+the fibre $`Z_c` of the anchor over $`c` ({name}`TauCeti.GroupoidAction.IsotropyQuotient`), with the
+form descended from the restriction $`i^* \sigma` of $`\sigma` to the fibre. This file shows that it
+recovers the Marsden–Weinstein–Meyer reduced space $`\mu^{-1}(c) / G_c` of the coadjoint stabilizer
+$`G_c`: the two reduced spaces are diffeomorphic
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isotropyQuotientDiffeomorphOrbitRelQuotient)}`isotropyQuotientDiffeomorphOrbitRelQuotient`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), and the groupoid reduced
+space carries a unique symplectic form descending $`i^* \sigma`
+({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_isotropy_eq_mpullback)}`existsUnique_isSymplectic_mpullback_quotientMk_isotropy_eq_mpullback`,
+in the same namespace), obtained from the Marsden–Weinstein–Meyer theorem
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback)}`existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`,
+in the same namespace).
 
-* **The isotropy is the stabilizer.** The fibre of the anchor over `c` is the level `μ⁻¹(c)`
-  (`TauCeti.CotangentGroupoid.anchor_eq_objOf_iff`), and the isotropy group of `G ⋉ 𝔤*` at `c`
-  is the coadjoint stabilizer `G_c`, as a topological group
-  (`TauCeti.ActionGroupoid.isotropyContinuousMulEquivStabilizer`), acting through the labels of
-  its arrows, which are exactly the elements of `G_c`
-  (`TauCeti.CotangentGroupoid.range_isotropy_label_objOf`).
-* **Regularity, properness and freeness transfer.** If `c` is a regular value of `μ`, it is a
+* *The isotropy is the stabilizer.* The fibre of the anchor over $`c` is the level $`\mu^{-1}(c)`
+  ({name}`TauCeti.CotangentGroupoid.anchor_eq_objOf_iff`), and the isotropy group of
+  $`G \ltimes \mathfrak{g}^*` at $`c` is the coadjoint stabilizer $`G_c`, as a topological group
+  ({name}`TauCeti.ActionGroupoid.isotropyContinuousMulEquivStabilizer`), acting through the labels
+  of its arrows, which are exactly the elements of $`G_c`
+  ({forward}`TauCeti.CotangentGroupoid.range_isotropy_label_objOf`).
+* *Regularity, properness and freeness transfer.* If $`c` is a regular value of $`\mu`, it is a
   regular value of the anchor
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isRegularValue_anchor`); a proper action of `G`
-  makes the isotropy action on the fibre proper
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.properSMul_isotropy`, from the general
-  `TauCeti.ActionGroupoid.properSMul_isotropy`), and the isotropy action is free when `G_c` acts
-  freely on the level (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isCancelSMul_isotropy`, from
-  the general `TauCeti.GroupoidAction.isCancelSMul_isotropy`). So the fibre and `Z_c / Γ_c` are
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isRegularValue_anchor`); a proper action
+  of $`G` makes the isotropy action on the fibre proper
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.properSMul_isotropy`, from the general
+  {name}`TauCeti.ActionGroupoid.properSMul_isotropy`), and the isotropy action is free when $`G_c`
+  acts freely on the level
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isCancelSMul_isotropy`, from the general
+  {name}`TauCeti.GroupoidAction.isCancelSMul_isotropy`). So the fibre and $`Z_c / \Gamma_c` are
   smooth manifolds, with the atlases
-  `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.fiberChartedSpace` and
-  `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isotropyQuotientChartedSpace` of the general
-  groupoid-action results, and the orbit projection is a submersion
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isSubmersion_quotientMk_isotropy`).
-* **The reduced spaces agree.** The identity of points induces a diffeomorphism
-  `Z_c / Γ_c ≃ μ⁻¹(c) / G_c`, `[x] ↦ [x]`
-  (`isotropyQuotientDiffeomorphOrbitRelQuotient`, in the namespace
-  `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). It is the descent of the orbit projection of
-  the fibre, read on the level, which is a surjective submersion whose fibres are the orbits of
-  `G_c`.
-* **The reduced forms agree.** A two-form `η` on `Z_c / Γ_c` descends `i^* σ`, that is
-  `q^* η = i^* σ` for the orbit projection `q`, exactly when its transport to `μ⁻¹(c) / G_c`
-  descends the restriction of `σ` to the level
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_quotientMk_isotropy_eq_iff`). Hence the
-  groupoid reduced space carries a unique symplectic form descending `i^* σ`
-  (`existsUnique_isSymplectic_mpullback_quotientMk_isotropy_eq_mpullback`, in the namespace
-  `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`).
-* **The groupoid reduced form is the Marsden–Weinstein–Meyer form.** The reduced form of the
-  cotangent groupoid action, `TauCeti.SmoothTwoForm.IsMultiplicativeAction.reducedForm`, defined
-  for any multiplicative action of a Lie groupoid with a multiplicative form, is the pullback
-  along `[x] ↦ [x]` of the Marsden–Weinstein–Meyer form: a two-form `η` on `μ⁻¹(c) / G_c`
-  satisfies `π^* η = i^* σ` exactly when its pullback to `Z_c / Γ_c` is the groupoid reduced form
-  (`mpullback_isotropyQuotientDiffeomorphOrbitRelQuotient_eq_reducedForm_iff`, in the namespace
-  `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). So the diffeomorphism of reduced spaces matches
-  the two reduced forms.
+  {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.fiberChartedSpace` and
+  {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isotropyQuotientChartedSpace` of the
+  general groupoid-action results, and the orbit projection is a submersion
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isSubmersion_quotientMk_isotropy`).
+* *The reduced spaces agree.* The identity of points induces a diffeomorphism
+  $`Z_c / \Gamma_c \simeq \mu^{-1}(c) / G_c`, $`[x] \mapsto [x]`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isotropyQuotientDiffeomorphOrbitRelQuotient)}`isotropyQuotientDiffeomorphOrbitRelQuotient`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). It is the descent of the
+  orbit projection of the fibre, read on the level, which is a surjective submersion whose fibres
+  are the orbits of $`G_c`.
+* *The reduced forms agree.* A two-form $`\eta` on $`Z_c / \Gamma_c` descends $`i^* \sigma`, that is
+  $`q^* \eta = i^* \sigma` for the orbit projection $`q`, exactly when its transport to
+  $`\mu^{-1}(c) / G_c` descends the restriction of $`\sigma` to the level
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_quotientMk_isotropy_eq_iff`).
+  Hence the groupoid reduced space carries a unique symplectic form descending $`i^* \sigma`
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_isotropy_eq_mpullback)}`existsUnique_isSymplectic_mpullback_quotientMk_isotropy_eq_mpullback`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`).
+* *The groupoid reduced form is the Marsden–Weinstein–Meyer form.* The reduced form of the cotangent
+  groupoid action, {name}`TauCeti.SmoothTwoForm.IsMultiplicativeAction.reducedForm`, defined for any
+  multiplicative action of a Lie groupoid with a multiplicative form, is the pullback along
+  $`[x] \mapsto [x]` of the Marsden–Weinstein–Meyer form: a two-form $`\eta` on $`\mu^{-1}(c) / G_c`
+  satisfies $`\pi^* \eta = i^* \sigma` exactly when its pullback to $`Z_c / \Gamma_c` is the
+  groupoid reduced form
+  ({forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_isotropyQuotientDiffeomorphOrbitRelQuotient_eq_reducedForm_iff)}`mpullback_isotropyQuotientDiffeomorphOrbitRelQuotient_eq_reducedForm_iff`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`). So the diffeomorphism of
+  reduced spaces matches the two reduced forms.
 
-The naive orbit space `μ⁻¹(c) / G` is not defined when `c` is not coadjoint-invariant, since then
-`μ⁻¹(c)` is not `G`-invariant; it is the isotropy of the groupoid at `c`, not the whole group, that
-acts on the fibre.
+The naive orbit space $`\mu^{-1}(c) / G` is not defined when $`c` is not coadjoint-invariant, since
+then $`\mu^{-1}(c)` is not $`G`-invariant; it is the isotropy of the groupoid at $`c`, not the whole
+group, that acts on the fibre.
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.fiberChartedSpace`,
-  `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isotropyQuotientChartedSpace`: the atlases of the
-  fibre of the anchor over a regular value and of the groupoid reduced space.
-* `isotropyQuotientDiffeomorphOrbitRelQuotient`, in the namespace
-  `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`: the groupoid reduced space is diffeomorphic to
-  the Marsden–Weinstein–Meyer reduced space.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.fiberChartedSpace`,
+  {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isotropyQuotientChartedSpace`: the atlases
+  of the fibre of the anchor over a regular value and of the groupoid reduced space.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isotropyQuotientDiffeomorphOrbitRelQuotient)}`isotropyQuotientDiffeomorphOrbitRelQuotient`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`: the groupoid reduced space
+  is diffeomorphic to the Marsden–Weinstein–Meyer reduced space.
 
 ## Main results
 
-* `TauCeti.CotangentGroupoid.range_isotropy_label_objOf`: the labels of the isotropy arrows of
-  the cotangent groupoid at `c` are the elements of the coadjoint stabilizer `G_c`.
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isRegularValue_anchor`: a regular value of `μ`
-  is a regular value of the anchor.
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.properSMul_isotropy`,
-  `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isCancelSMul_isotropy`: the isotropy group acts
-  properly and freely on the fibre.
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.finrank_quotientModelSpace_isotropy_eq`: the
-  model spaces of the two reduced spaces have the same dimension.
-* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_quotientMk_isotropy_eq_iff`: the
+* {forward}`TauCeti.CotangentGroupoid.range_isotropy_label_objOf`: the labels of the isotropy arrows
+  of the cotangent groupoid at $`c` are the elements of the coadjoint stabilizer $`G_c`.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isRegularValue_anchor`: a regular value of
+  $`\mu` is a regular value of the anchor.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.properSMul_isotropy`,
+  {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isCancelSMul_isotropy`: the isotropy group
+  acts properly and freely on the fibre.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.finrank_quotientModelSpace_isotropy_eq`:
+  the model spaces of the two reduced spaces have the same dimension.
+* {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_quotientMk_isotropy_eq_iff`: the
   diffeomorphism matches the descent equations of the two reduced forms.
-* `existsUnique_isSymplectic_mpullback_quotientMk_isotropy_eq_mpullback`, in the namespace
-  `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`: the groupoid reduced space carries a unique
-  symplectic form descending `i^* σ`.
-* `mpullback_isotropyQuotientDiffeomorphOrbitRelQuotient_eq_reducedForm_iff`, in the namespace
-  `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`: the groupoid reduced form corresponds to the
-  Marsden–Weinstein–Meyer form.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_isotropy_eq_mpullback)}`existsUnique_isSymplectic_mpullback_quotientMk_isotropy_eq_mpullback`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`: the groupoid reduced space
+  carries a unique symplectic form descending $`i^* \sigma`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_isotropyQuotientDiffeomorphOrbitRelQuotient_eq_reducedForm_iff)}`mpullback_isotropyQuotientDiffeomorphOrbitRelQuotient_eq_reducedForm_iff`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`: the groupoid reduced form
+  corresponds to the Marsden–Weinstein–Meyer form.
 
 ## References
 
-* K. Mikami and A. Weinstein, *Moments and reduction for symplectic groupoids*, Publ. Res. Inst.
+* K. Mikami and A. Weinstein, _Moments and reduction for symplectic groupoids_, Publ. Res. Inst.
   Math. Sci. 24 (1988), 121–140 (reduction by a symplectic groupoid action, and its comparison
   with Marsden–Weinstein reduction for the cotangent groupoid).
-* M. Crainic, R. L. Fernandes and I. Mărcut, *Lectures on Poisson Geometry*, Graduate Studies in
+* M. Crainic, R. L. Fernandes and I. Mărcut, _Lectures on Poisson Geometry_, Graduate Studies in
   Mathematics 217, American Mathematical Society, 2021, Section 14.4 and Example 14.40.
-* J. Marsden, A. Weinstein, *Reduction of symplectic manifolds with symmetry*, Reports on
+* J. Marsden, A. Weinstein, _Reduction of symplectic manifolds with symmetry_, Reports on
   Mathematical Physics 5 (1974), 121–130.
 -/
 
@@ -132,9 +140,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 namespace CotangentGroupoid
 
-/-- **The isotropy of the cotangent groupoid is the coadjoint stabilizer.** The labels of the
-arrows of `T*G ⇉ 𝔤*` from a covector `c` to itself are exactly the elements of the coadjoint
-stabilizer `G_c`. -/
+/-- *The isotropy of the cotangent groupoid is the coadjoint stabilizer.* The labels of the arrows
+of $`T^*G \rightrightarrows \mathfrak{g}^*` from a covector {lean}`c` to itself are exactly the
+elements of the coadjoint stabilizer $`G_c`. -/
 theorem range_isotropy_label_objOf (c : Module.Dual ℝ (GroupLieAlgebra I G)) :
     Set.range (fun a : Isotropy (ActionCategory G (CoadjointModule I G)) (objOf I G c) ↦
       a.arrow.hom.hom) = (coadjointRepresentation ℝ I G).stabilizer c := by
@@ -156,11 +164,11 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDim
   {σ : SmoothTwoForm I' M} {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)}
   {c : Module.Dual ℝ (GroupLieAlgebra I G)}
 
-/-! ### The fibre over `c` -/
+/-! ### The fibre over $`c` -/
 
-/-- **A regular value of the moment map is a regular value of the anchor.** If `c` is a regular
-value of `μ`, then the object `c` of the cotangent groupoid is a regular value of the anchor
-`x ↦ μ x` of its action. -/
+/-- *A regular value of the moment map is a regular value of the anchor.* If {lean}`c` is a regular
+value of {lean}`μ`, then the object {lean}`c` of the cotangent groupoid is a regular value of the
+anchor $`x \mapsto \mu x` of its action. -/
 theorem isRegularValue_anchor (h : σ.IsEquivariantMomentMap μ)
     (hreg : ∀ x, μ x = c → Function.Surjective (h.differential x)) :
     IsRegularValue I' 𝓘(ℝ, CoadjointModule I G)
@@ -190,17 +198,18 @@ theorem isRegularValue_anchor (h : σ.IsEquivariantMomentMap μ)
   rw [h.toIsMomentMap.mfderiv_toContinuousLinearMap_apply, hv]
   exact (LinearMap.toContinuousLinearMap : (E →ₗ[ℝ] ℝ) ≃ₗ[ℝ] (E →L[ℝ] ℝ)).apply_symm_apply φ
 
-/-- **The isotropy group acts properly on the fibre.** If `G` acts properly on `M`, then the
-isotropy group of the cotangent groupoid at `c` acts properly on the fibre of the anchor over `c`,
-the level `μ⁻¹(c)`. This is `TauCeti.ActionGroupoid.properSMul_isotropy` for the moment map. -/
+/-- *The isotropy group acts properly on the fibre.* If {lean}`G` acts properly on {lean}`M`, then
+the isotropy group of the cotangent groupoid at {lean}`c` acts properly on the fibre of the anchor
+over {lean}`c`, the level $`\mu^{-1}(c)`. This is {name}`TauCeti.ActionGroupoid.properSMul_isotropy`
+for the moment map. -/
 theorem properSMul_isotropy [ProperSMul G M] (h : σ.IsEquivariantMomentMap μ) :
     ProperSMul (Isotropy (ActionCategory G (CoadjointModule I G)) (CotangentGroupoid.objOf I G c))
       {x : M // ActionCategory.objEquiv G (CoadjointModule I G)
         (CotangentGroupoid.momentHom μ h.apply_smul x) = CotangentGroupoid.objOf I G c} :=
   ActionGroupoid.properSMul_isotropy (CotangentGroupoid.momentHom μ h.apply_smul) _
 
-/-- **The isotropy group acts freely on the fibre** when the coadjoint stabilizer `G_c` acts freely
-on the level `μ⁻¹(c)`. -/
+/-- *The isotropy group acts freely on the fibre* when the coadjoint stabilizer $`G_c` acts freely
+on the level $`\mu^{-1}(c)`. -/
 theorem isCancelSMul_isotropy (h : σ.IsEquivariantMomentMap μ)
     [IsCancelSMul ((coadjointRepresentation ℝ I G).stabilizer c) (h.levelSubMulAction c)] :
     IsCancelSMul
@@ -228,13 +237,14 @@ variable [I.Boundaryless] [SecondCountableTopology G] [I'.Boundaryless]
   (hreg : ∀ x, μ x = c → Function.Surjective (h.differential x))
   {n : ℕ} (hn : finrank ℝ E' - finrank ℝ (GroupLieAlgebra I G) = n)
 
-/-- **The atlas of the fibre** of the anchor of the cotangent groupoid action over a regular value
-`c` of `μ`: the regular-fibre atlas `TauCeti.IsLieGroupoidAction.fiberChartedSpace` of the
-groupoid action, on the level `μ⁻¹(c)`. It is not a global instance. It is exposed so that it
-unfolds to that generic atlas, in which `TauCeti.SmoothTwoForm.IsMultiplicativeAction.reducedForm`
-and its characterization `TauCeti.SmoothTwoForm.IsMultiplicativeAction.eq_reducedForm_iff` are
-typed; the comparison theorem
-`mpullback_isotropyQuotientDiffeomorphOrbitRelQuotient_eq_reducedForm_iff` below relies on this. -/
+/-- *The atlas of the fibre* of the anchor of the cotangent groupoid action over a regular value
+{lean}`c` of {lean}`μ`: the regular-fibre atlas
+{name}`TauCeti.IsLieGroupoidAction.fiberChartedSpace` of the groupoid action, on the level
+$`\mu^{-1}(c)`. It is not a global instance. It is exposed so that it unfolds to that generic atlas,
+in which {name}`TauCeti.SmoothTwoForm.IsMultiplicativeAction.reducedForm` and its characterization
+{name}`TauCeti.SmoothTwoForm.IsMultiplicativeAction.eq_reducedForm_iff` are typed; the comparison
+theorem {forward}`mpullback_isotropyQuotientDiffeomorphOrbitRelQuotient_eq_reducedForm_iff` below
+relies on this. -/
 @[expose, instance_reducible]
 def fiberChartedSpace :
     ChartedSpace (Fin (finrank ℝ E' - finrank ℝ (CoadjointModule I G)) → ℝ)
@@ -244,8 +254,8 @@ def fiberChartedSpace :
   IsLieGroupoidAction.fiberChartedSpace 𝓘(ℝ, CoadjointModule I G)
     (I.prod 𝓘(ℝ, CoadjointModule I G)) (h.isRegularValue_anchor hreg)
 
-/-- **The fibre of the anchor over a regular value is a smooth manifold**, for the atlas
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.fiberChartedSpace`. -/
+/-- *The fibre of the anchor over a regular value is a smooth manifold*, for the atlas
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.fiberChartedSpace`. -/
 theorem isManifold_fiber :
     letI := h.fiberChartedSpace hreg
     IsManifold 𝓘(ℝ, Fin (finrank ℝ E' - finrank ℝ (CoadjointModule I G)) → ℝ) ∞
@@ -255,8 +265,8 @@ theorem isManifold_fiber :
   IsLieGroupoidAction.isManifold_fiber 𝓘(ℝ, CoadjointModule I G)
     (I.prod 𝓘(ℝ, CoadjointModule I G)) (h.isRegularValue_anchor hreg)
 
-/-- **The fibre of the anchor over a regular value is an embedded submanifold**: its inclusion
-into `M` is a smooth embedding. -/
+/-- *The fibre of the anchor over a regular value is an embedded submanifold*: its inclusion
+into {lean}`M` is a smooth embedding. -/
 theorem isSmoothEmbedding_coe_fiber :
     letI := h.fiberChartedSpace hreg
     Manifold.IsSmoothEmbedding 𝓘(ℝ, Fin (finrank ℝ E' - finrank ℝ (CoadjointModule I G)) → ℝ) I' ∞
@@ -266,8 +276,9 @@ theorem isSmoothEmbedding_coe_fiber :
   IsLieGroupoidAction.isSmoothEmbedding_coe_fiber 𝓘(ℝ, CoadjointModule I G)
     (I.prod 𝓘(ℝ, CoadjointModule I G)) (h.isRegularValue_anchor hreg)
 
-/-- The level `μ⁻¹(c)`, with its regular-level atlas, is diffeomorphic to the fibre of the anchor
-over `c`, with the regular-fibre atlas of the groupoid action, by the identity of points. -/
+/-- The level $`\mu^{-1}(c)`, with its regular-level atlas, is diffeomorphic to the fibre of the
+anchor over {lean}`c`, with the regular-fibre atlas of the groupoid action, by the identity of
+points. -/
 private def levelDiffeomorphFiber :
     letI := h.levelSubMulActionChartedSpace c hreg hn
     letI := h.fiberChartedSpace hreg
@@ -295,7 +306,7 @@ private theorem coe_comp_levelDiffeomorphFiber :
   (rfl)
 
 /-- Two points of the level lie in one orbit of the isotropy group, read on the fibre, exactly
-when they lie in one orbit of the coadjoint stabilizer `G_c`. -/
+when they lie in one orbit of the coadjoint stabilizer $`G_c`. -/
 private theorem quotientMk_levelDiffeomorphFiber_eq_iff (z z' : h.levelSubMulAction c) :
     letI := h.levelSubMulActionChartedSpace c hreg hn
     letI := h.fiberChartedSpace hreg
@@ -334,13 +345,15 @@ variable [ProperSMul G M]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   (d : EmbeddedLieSubgroupData I ((coadjointRepresentation ℝ I G).stabilizer c) F)
 
-/-- **The atlas of the groupoid reduced space** `Z_c / Γ_c`: the atlas
-`TauCeti.IsLieGroupoidAction.isotropyQuotientChartedSpace` of the quotient manifold theorem, for
-the free and proper action of the isotropy group of the cotangent groupoid at a regular value `c`
-of `μ` on the fibre of the anchor over `c`. It is not a global instance. It is exposed so that it
-unfolds to that generic atlas, in which `TauCeti.SmoothTwoForm.IsMultiplicativeAction.reducedForm`
-is typed; the statement of the comparison theorem
-`mpullback_isotropyQuotientDiffeomorphOrbitRelQuotient_eq_reducedForm_iff` below relies on this. -/
+/-- *The atlas of the groupoid reduced space* $`Z_c / \Gamma_c`: the atlas
+{name}`TauCeti.IsLieGroupoidAction.isotropyQuotientChartedSpace` of the quotient manifold theorem,
+for the free and proper action of the isotropy group of the cotangent groupoid at a regular value
+{lean}`c` of {lean}`μ` on the fibre of the anchor over {lean}`c`. It is not a global instance. It is
+exposed so that it unfolds to that generic atlas, in which
+{name}`TauCeti.SmoothTwoForm.IsMultiplicativeAction.reducedForm` is typed; the statement of the
+comparison theorem
+{forward}`mpullback_isotropyQuotientDiffeomorphOrbitRelQuotient_eq_reducedForm_iff` below relies on
+this. -/
 @[expose, instance_reducible]
 def isotropyQuotientChartedSpace :
     ChartedSpace
@@ -359,8 +372,8 @@ def isotropyQuotientChartedSpace :
   IsLieGroupoidAction.isotropyQuotientChartedSpace 𝓘(ℝ, CoadjointModule I G)
     (I.prod 𝓘(ℝ, CoadjointModule I G)) (h.isRegularValue_anchor hreg)
 
-/-- **The groupoid reduced space is a smooth manifold** `Z_c / Γ_c`, for the atlas
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isotropyQuotientChartedSpace`. -/
+/-- *The groupoid reduced space is a smooth manifold* $`Z_c / \Gamma_c`, for the atlas
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isotropyQuotientChartedSpace`. -/
 theorem isManifold_isotropyQuotient :
     letI := h.isotropyQuotientChartedSpace hreg
     IsManifold
@@ -379,7 +392,7 @@ theorem isManifold_isotropyQuotient :
   IsLieGroupoidAction.isManifold_isotropyQuotient 𝓘(ℝ, CoadjointModule I G)
     (I.prod 𝓘(ℝ, CoadjointModule I G)) (h.isRegularValue_anchor hreg)
 
-/-- **The orbit projection onto the groupoid reduced space is a smooth submersion.** -/
+/-- *The orbit projection onto the groupoid reduced space is a smooth submersion.* -/
 theorem isSubmersion_quotientMk_isotropy :
     letI := h.fiberChartedSpace hreg
     letI := h.isotropyQuotientChartedSpace hreg
@@ -427,13 +440,15 @@ private theorem isSubmersion_quotientMk_comp_levelDiffeomorphFiber :
   exact (h.isSubmersion_quotientMk_isotropy hreg).comp_diffeomorph
     (h.levelDiffeomorphFiber hreg hn) (by simp)
 
-/-- **The groupoid reduced space is the Marsden–Weinstein–Meyer reduced space.** Let `G` act
-properly with equivariant moment map `μ`, let `c` be a regular value of `μ`, and let `G_c` act
-freely on the level `μ⁻¹(c)`. Then the identity of points induces a diffeomorphism `[x] ↦ [x]`
-from the reduced space of the cotangent groupoid action at `c`, the orbit space `Z_c / Γ_c` of its
-isotropy group acting on the fibre of the anchor, onto the reduced space `μ⁻¹(c) / G_c`, with the
-Lie group structure `d` on `G_c`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isotropyQuotientDiffeomorphOrbitRelQuotient_mk`). -/
+/-- *The groupoid reduced space is the Marsden–Weinstein–Meyer reduced space.* Let {lean}`G` act
+properly with equivariant moment map {lean}`μ`, let {lean}`c` be a regular value of {lean}`μ`, and
+let $`G_c` act freely on the level $`\mu^{-1}(c)`. Then the identity of points induces a
+diffeomorphism $`[x] \mapsto [x]` from the reduced space of the cotangent groupoid action at
+{lean}`c`, the orbit space $`Z_c / \Gamma_c` of its isotropy group acting on the fibre of the
+anchor, onto the reduced space $`\mu^{-1}(c) / G_c`, with the Lie group structure {lean}`d` on
+$`G_c`
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isotropyQuotientDiffeomorphOrbitRelQuotient_mk`).
+-/
 def isotropyQuotientDiffeomorphOrbitRelQuotient :
     letI := h.isotropyQuotientChartedSpace hreg
     letI := h.orbitRelQuotientChartedSpace c hreg hn d
@@ -498,11 +513,12 @@ theorem isotropyQuotientDiffeomorphOrbitRelQuotient_symm_mk (z : h.levelSubMulAc
         (h.mem_levelSubMulAction.1 z.property)⟩).symm
 
 include hreg hn d in
-/-- **The two reduced spaces have model spaces of the same dimension.** When the level `μ⁻¹(c)`
-contains a point `z`, the model space of the groupoid reduced space `Z_c / Γ_c` has the dimension
-of the model space of the Marsden–Weinstein–Meyer reduced space `μ⁻¹(c) / G_c`: the differential
-of `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isotropyQuotientDiffeomorphOrbitRelQuotient` at
-the orbit of `z` identifies them. -/
+/-- *The two reduced spaces have model spaces of the same dimension.* When the level $`\mu^{-1}(c)`
+contains a point {lean}`z`, the model space of the groupoid reduced space $`Z_c / \Gamma_c` has the
+dimension of the model space of the Marsden–Weinstein–Meyer reduced space $`\mu^{-1}(c) / G_c`: the
+differential of
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isotropyQuotientDiffeomorphOrbitRelQuotient` at
+the orbit of {lean}`z` identifies them. -/
 theorem finrank_quotientModelSpace_isotropy_eq (z : h.levelSubMulAction c) :
     finrank ℝ (ProperSMul.QuotientModelSpace
         (Fin (finrank ℝ (Fin (finrank ℝ (E × CoadjointModule I G) -
@@ -518,11 +534,12 @@ theorem finrank_quotientModelSpace_isotropy_eq (z : h.levelSubMulAction c) :
   exact ((h.isotropyQuotientDiffeomorphOrbitRelQuotient hreg hn d).symm
     |>.mfderivToContinuousLinearEquiv (by simp) (Quotient.mk _ z)).toLinearEquiv.finrank_eq.symm
 
-/-- **The descent equations of the two reduced forms correspond.** A two-form `η` on the groupoid
-reduced space `Z_c / Γ_c` descends the restriction `i^* σ` of `σ` to the fibre of the anchor,
-`q^* η = i^* σ` for the orbit projection `q`, exactly when its transport to `μ⁻¹(c) / G_c` along
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isotropyQuotientDiffeomorphOrbitRelQuotient`
-descends the restriction of `σ` to the level `μ⁻¹(c)`. -/
+/-- *The descent equations of the two reduced forms correspond.* A two-form {lean}`η` on the
+groupoid reduced space $`Z_c / \Gamma_c` descends the restriction $`i^* \sigma` of {lean}`σ` to the
+fibre of the anchor, $`q^* \eta = i^* \sigma` for the orbit projection $`q`, exactly when its
+transport to $`\mu^{-1}(c) / G_c` along
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isotropyQuotientDiffeomorphOrbitRelQuotient`
+descends the restriction of {lean}`σ` to the level $`\mu^{-1}(c)`. -/
 theorem mpullback_quotientMk_isotropy_eq_iff
     (η : letI := h.isotropyQuotientChartedSpace hreg
       haveI := h.isManifold_isotropyQuotient hreg
@@ -574,15 +591,15 @@ theorem mpullback_quotientMk_isotropy_eq_iff
   exact (SmoothForm.mpullback_injective_of_rightInverse φ.contMDiff φ.symm.contMDiff
     φ.apply_symm_apply).eq_iff.symm
 
-/-- **Groupoid reduction recovers Marsden–Weinstein–Meyer reduction.** Let a Lie group `G` act
-smoothly and properly by symplectomorphisms on a symplectic manifold `(M, σ)`, with
-coadjoint-equivariant moment map `μ`, let `c` be a regular value of `μ`, and let the coadjoint
-stabilizer `G_c` act freely on the level `μ⁻¹(c)`. Then the reduced space `Z_c / Γ_c` of the
-cotangent groupoid action at `c`, the orbit space of the isotropy group `Γ_c` acting on the fibre
-`Z_c` of the anchor, carries a unique symplectic form `η` with `q^* η = i^* σ`, for the orbit
-projection `q` and the inclusion `i` of the fibre. Through
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_quotientMk_isotropy_eq_iff`, `η`
-corresponds to the Marsden–Weinstein–Meyer reduced form on `μ⁻¹(c) / G_c`. -/
+/-- *Groupoid reduction recovers Marsden–Weinstein–Meyer reduction.* Let a Lie group {lean}`G` act
+smoothly and properly by symplectomorphisms on a symplectic manifold $`(M, \sigma)`, with
+coadjoint-equivariant moment map {lean}`μ`, let {lean}`c` be a regular value of {lean}`μ`, and let
+the coadjoint stabilizer $`G_c` act freely on the level $`\mu^{-1}(c)`. Then the reduced space
+$`Z_c / \Gamma_c` of the cotangent groupoid action at {lean}`c`, the orbit space of the isotropy
+group $`\Gamma_c` acting on the fibre $`Z_c` of the anchor, carries a unique symplectic form $`\eta`
+with $`q^* \eta = i^* \sigma`, for the orbit projection $`q` and the inclusion $`i` of the fibre.
+Through {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_quotientMk_isotropy_eq_iff`,
+$`\eta` corresponds to the Marsden–Weinstein–Meyer reduced form on $`\mu^{-1}(c) / G_c`. -/
 theorem existsUnique_isSymplectic_mpullback_quotientMk_isotropy_eq_mpullback
     (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -634,15 +651,16 @@ theorem existsUnique_isSymplectic_mpullback_quotientMk_isotropy_eq_mpullback
 
 /-! ### The groupoid reduced form is the Marsden–Weinstein–Meyer form -/
 
-/-- **The groupoid reduced form is the Marsden–Weinstein–Meyer form.** Let `G` act properly, by
-maps preserving `σ`, with equivariant moment map `μ`, let `c` be a regular value of `μ`, and let
-`G_c` act freely on the level `μ⁻¹(c)`. A two-form `η` on the Marsden–Weinstein–Meyer reduced space
-`μ⁻¹(c) / G_c` descends the restriction of `σ` to the level, `π^* η = i^* σ`, exactly when the
-diffeomorphism `Φ : Z_c / Γ_c ≃ μ⁻¹(c) / G_c`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isotropyQuotientDiffeomorphOrbitRelQuotient`)
+/-- *The groupoid reduced form is the Marsden–Weinstein–Meyer form.* Let {lean}`G` act properly, by
+maps preserving {lean}`σ`, with equivariant moment map {lean}`μ`, let {lean}`c` be a regular value
+of {lean}`μ`, and let $`G_c` act freely on the level $`\mu^{-1}(c)`. A two-form {lean}`η` on the
+Marsden–Weinstein–Meyer reduced space $`\mu^{-1}(c) / G_c` descends the restriction of {lean}`σ` to
+the level, $`\pi^* \eta = i^* \sigma`, exactly when the diffeomorphism
+$`\Phi : Z_c / \Gamma_c \simeq \mu^{-1}(c) / G_c`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isotropyQuotientDiffeomorphOrbitRelQuotient`)
 pulls it back to the reduced form of the cotangent groupoid action
-(`TauCeti.SmoothTwoForm.IsMultiplicativeAction.reducedForm`). So `Φ` carries any form descending
-`i^* σ` to the groupoid reduced form. -/
+({name}`TauCeti.SmoothTwoForm.IsMultiplicativeAction.reducedForm`). So $`\Phi` carries any form
+descending $`i^* \sigma` to the groupoid reduced form. -/
 theorem mpullback_isotropyQuotientDiffeomorphOrbitRelQuotient_eq_reducedForm_iff
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
       (ContMDiffSMul.contMDiff_const_smul (I := I) g) σ = σ)

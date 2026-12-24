@@ -8,46 +8,51 @@ module
 public import TauCeti.Analysis.Sobolev.Cylinder.Parametrix
 public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Stationary
 import TauCeti.Geometry.Symplectic.Floer.EndLinearization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized Floer operator is asymptotic to its end models
 
-Let `D_u : W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)` be the Sobolev realization
-(`TauCeti.SymplecticForm.floerSobolevOperator 2`) of the linearized Floer operator along a map `u`
-of the cylinder, for Floer data that are cylindrical near the ends: equal to `(J₋_t, 0, H₋_t)` for
-`s ≤ -R` and to `(J₊_t, 0, H₊_t)` for `s ≥ R`, with the loops of `u` converging uniformly to
-orbits `x₋` of `H₋` at `-∞` and `x₊` of `H₊` at `+∞`, and with the slice defects
-`∂t u - X_{H±_t}(u)` tending uniformly to zero there. Floer trajectories (`K = H_t dt`) are the
-case `R = 0`, and continuation cylinders the case `R = 1`.
+Let $`D_u : W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)` be the Sobolev
+realization ({name}`TauCeti.SymplecticForm.floerSobolevOperator` with exponent $`2`) of the
+linearized Floer operator along a map $`u` of the cylinder, for Floer data that are cylindrical near
+the ends: equal to $`({J_-}_t, 0, {H_-}_t)` for $`s \le -R` and to $`({J_+}_t, 0, {H_+}_t)` for
+$`s \ge R`, with the loops of $`u` converging uniformly to orbits $`x_-` of $`H_-` at $`-\infty` and
+$`x_+` of $`H_+` at $`+\infty`, and with the slice defects $`\partial t u - X_{{H_\pm}_t}(u)`
+tending uniformly to zero there. Floer trajectories ($`K = H_t dt`) are the case $`R = 0`, and
+continuation cylinders the case $`R = 1`.
 
-Far out on each end, the coefficient field of `D_u` on jets is uniformly close to that of the
-linearization `∂s + J±_t(x±(t)) (∂t - dX_{H±_t}(x±(t)))` at the stationary cylinder
-`(s, t) ↦ x±(t)` over the asymptotic orbit
-(`TauCeti.SymplecticForm.eventually_forall_norm_floerJetCoeff_sub_lt_atBot`,
-`TauCeti.SymplecticForm.eventually_forall_norm_floerJetCoeff_sub_lt_atTop`). This is the
+Far out on each end, the coefficient field of $`D_u` on jets is uniformly close to that of the
+linearization $`\partial s + {J_\pm}_t(x_\pm(t)) (\partial t - dX_{{H_\pm}_t}(x_\pm(t)))` at the
+stationary cylinder $`(s, t) \mapsto x\pm(t)` over the asymptotic orbit
+({forward}`TauCeti.SymplecticForm.eventually_forall_norm_floerJetCoeff_sub_lt_atBot`,
+{forward}`TauCeti.SymplecticForm.eventually_forall_norm_floerJetCoeff_sub_lt_atTop`). This is the
 convergence of the linearized operator on an end to the stationary cylinder operator
-(`TauCeti.SymplecticForm.eventually_norm_floerLinearization_sub_stationaryCylinderOperator_le`),
+({name}`TauCeti.SymplecticForm.eventually_norm_floerLinearization_sub_stationaryCylinderOperator_le`),
 read on the jets of affine sections, which realize every jet. Both are instances of the statement
 for the end datum alone
-(`TauCeti.SymplecticForm.eventually_forall_norm_floerJetCoeff_sub_stationaryJetCoeff_lt`), which
-puts no condition on the data away from the end, so that it also applies to an end of a punctured
-surface read in an end chart.
+({forward}`TauCeti.SymplecticForm.eventually_forall_norm_floerJetCoeff_sub_stationaryJetCoeff_lt`),
+which puts no condition on the data away from the end, so that it also applies to an end of a
+punctured surface read in an end chart.
 
 In a unitary trivialization, where the complex structure is constant, the Fredholm property of
-`D_u` follows from a parametrix built from the invertible end models without these slice-defect
-hypotheses (`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical` in
-`TauCeti.Geometry.Symplectic.Floer.Sobolev.Parametrix`). For a general loop of compatible
-structures `J_t(y)` the principal part `∂s + J(z, u z) ∂t` of `D_u` differs from those of its end
-models, so the parametrix theorem does not apply directly; the Fredholm property for such
-structures follows instead by deforming them to `i`
-(`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible` in
-`TauCeti.Geometry.Symplectic.Floer.Sobolev.Fredholm`).
+$`D_u` follows from a parametrix built from the invertible end models without these slice-defect
+hypotheses
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Parametrix")}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical`
+in {module -checked}`TauCeti.Geometry.Symplectic.Floer.Sobolev.Parametrix`). For a general loop of
+compatible structures $`J_t(y)` the principal part $`\partial s + J(z, u z) \partial t` of $`D_u`
+differs from those of its end models, so the parametrix theorem does not apply directly; the
+Fredholm property for such structures follows instead by deforming them to $`i`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Fredholm")}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`
+in {module -checked}`TauCeti.Geometry.Symplectic.Floer.Sobolev.Fredholm`).
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the Fredholm property of `∂s + J₀ ∂t + S(s, t)` between
-  nondegenerate asymptotic operators.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the Fredholm property of
+  $`\partial s + J_0 \partial t + S(s, t)` between nondegenerate asymptotic operators.
 -/
 
 public section
@@ -66,9 +71,10 @@ section General
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- If at a point `z` the linearized operator along `u` differs from a stationary cylinder operator
-by at most `ε (‖∂t ξ‖ + ‖ξ‖)` on every section `ξ`, then their coefficient fields on jets are within
-`2 ε` at `z`: every jet at `z` is the jet of an affine section. -/
+/-- If at a point {lean}`z` the linearized operator along {lean}`u` differs from a stationary
+cylinder operator by at most $`\varepsilon (\|\partial t \xi\| + \|\xi\|)` on every section $`\xi`,
+then their coefficient fields on jets are within $`2 \varepsilon` at {lean}`z`: every jet at
+{lean}`z` is the jet of an affine section. -/
 private theorem norm_floerJetCoeff_sub_stationaryJetCoeff_le (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
     {Jx : ℝ → AlmostComplexStructure V} {S : ℝ → V →L[ℝ] V} {z : ℝ × ℝ} {ε : ℝ} (hε : 0 ≤ ε)
@@ -97,14 +103,15 @@ private theorem norm_floerJetCoeff_sub_stationaryJetCoeff_le (ω : SymplecticFor
   have h₂ : ‖v.1‖ ≤ ‖v‖ := norm_fst_le v
   nlinarith
 
-/-- **The coefficient field on an end converges to its stationary model.** Let `J_t(y)` be a `C¹`
-family of almost complex structures and `H_t(y)` a `C²` Hamiltonian, and let `x` be a loop that is
-continuous on a compact set `T` of times. If the loops of `u` converge uniformly on `T` to `x` along
-a filter `l` of `s`, and the slice defect `∂t u - X_{H_t}(u)` tends uniformly to zero there, then
-for every `ε > 0`, eventually along `l`, at every `t ∈ T`, the coefficient field on jets of the
-linearized operator along `u` of the datum `(J_t, 0, H_t)` is within `ε` of that of the stationary
-cylinder operator `∂s + J_t(x(t)) (∂t - dX_{H_t}(x(t)))`. No condition is put on the datum away
-from the end: the statement only concerns the end datum. -/
+/-- *The coefficient field on an end converges to its stationary model.* Let $`J_t(y)` be a $`C^1`
+family of almost complex structures and $`H_t(y)` a $`C^2` Hamiltonian, and let {lean}`x` be a loop
+that is continuous on a compact set {lean}`T` of times. If the loops of {lean}`u` converge uniformly
+on {lean}`T` to {lean}`x` along a filter {lean}`l` of $`s`, and the slice defect
+$`\partial t u - X_{H_t}(u)` tends uniformly to zero there, then for every $`\varepsilon > 0`,
+eventually along {lean}`l`, at every $`t \in T`, the coefficient field on jets of the linearized
+operator along {lean}`u` of the datum $`(J_t, 0, H_t)` is within {lean}`ε` of that of the stationary
+cylinder operator $`\partial s + J_t(x(t)) (\partial t - dX_{H_t}(x(t)))`. No condition is put on
+the datum away from the end: the statement only concerns the end datum. -/
 theorem eventually_forall_norm_floerJetCoeff_sub_stationaryJetCoeff_lt (ω : SymplecticForm V)
     {Je : ℝ → V → AlmostComplexStructure V} {He : ℝ → V → ℝ}
     (hJe : ContDiff ℝ 1 fun p : ℝ × V ↦ (Je p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -127,13 +134,13 @@ theorem eventually_forall_norm_floerJetCoeff_sub_stationaryJetCoeff_lt (ω : Sym
 variable {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
   {Hm Hp : ℝ → V → ℝ} {Jm Jp : ℝ → V → AlmostComplexStructure V} {R : ℝ} {u : ℝ × ℝ → V}
 
-/-- **The negative end model.** Let the Floer data be cylindrical near the ends along `u`, with
-negative end data `(J₋, H₋)` for a `C¹` family `J₋` and a jointly `C²` Hamiltonian `H₋`, and let
-`x₋` be an orbit of `X_{H₋_t}`. If the loops of `u` converge uniformly to `x₋` at `-∞` and the slice
-defect `∂t u - X_{H₋_t}(u)` tends uniformly to zero there, then for every `ε > 0` and every
-sufficiently negative `s`, the coefficient field of the linearized operator along `u` at `(s, t)`,
-`t ∈ [0, 1]`, is within `ε` of that of the linearized operator of the end data along the stationary
-cylinder `(s, t) ↦ x₋(t)`. -/
+/-- *The negative end model.* Let the Floer data be cylindrical near the ends along {lean}`u`, with
+negative end data $`(J_-, H_-)` for a $`C^1` family $`J_-` and a jointly $`C^2` Hamiltonian $`H_-`,
+and let $`x_-` be an orbit of $`X_{{H_-}_t}`. If the loops of {lean}`u` converge uniformly to $`x_-`
+at $`-\infty` and the slice defect $`\partial t u - X_{{H_-}_t}(u)` tends uniformly to zero there,
+then for every $`\varepsilon > 0` and every sufficiently negative $`s`, the coefficient field of the
+linearized operator along {lean}`u` at $`(s, t)`, $`t \in [0, 1]`, is within {lean}`ε` of that of
+the linearized operator of the end data along the stationary cylinder $`(s, t) \mapsto x_-(t)`. -/
 theorem eventually_forall_norm_floerJetCoeff_sub_lt_atBot (ω : SymplecticForm V)
     (hcyl : Floer.IsCylindricalNearEnds J Ks Kt Jm Jp Hm Hp R u)
     (hHm : ContDiff ℝ 2 (uncurry Hm))
@@ -160,11 +167,12 @@ theorem eventually_forall_norm_floerJetCoeff_sub_lt_atBot (ω : SymplecticForm V
     (hcyl.hamiltonianT_eq_of_le_neg (s, t) hsR), floerJetCoeff_eq_stationaryJetCoeff ω Jm Hm hxm]
   exact hs t ht
 
-/-- **The positive end model.** The counterpart at `+∞` of
-`TauCeti.SymplecticForm.eventually_forall_norm_floerJetCoeff_sub_lt_atBot`: for every `ε > 0` and
-every sufficiently large `s`, the coefficient field of the linearized operator along `u` at
-`(s, t)`, `t ∈ [0, 1]`, is within `ε` of that of the linearized operator of the positive end data
-`(J₊_t, 0, H₊_t)` along the stationary cylinder `(s, t) ↦ x₊(t)`. -/
+/-- *The positive end model.* The counterpart at $`+\infty` of
+{name}`TauCeti.SymplecticForm.eventually_forall_norm_floerJetCoeff_sub_lt_atBot`: for every
+$`\varepsilon > 0` and every sufficiently large $`s`, the coefficient field of the linearized
+operator along {lean}`u` at $`(s, t)`, $`t \in [0, 1]`, is within {lean}`ε` of that of the
+linearized operator of the positive end data $`({J_+}_t, 0, {H_+}_t)` along the stationary cylinder
+$`(s, t) \mapsto x_+(t)`. -/
 theorem eventually_forall_norm_floerJetCoeff_sub_lt_atTop (ω : SymplecticForm V)
     (hcyl : Floer.IsCylindricalNearEnds J Ks Kt Jm Jp Hm Hp R u)
     (hHp : ContDiff ℝ 2 (uncurry Hp))

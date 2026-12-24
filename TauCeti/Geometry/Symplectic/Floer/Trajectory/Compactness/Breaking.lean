@@ -9,69 +9,79 @@ public import TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Uniform
 import TauCeti.Geometry.Symplectic.Floer.Tameness
 import TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Closed
 import TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The levels of a breaking sequence of Floer cylinders in a closed manifold
 
-Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, such as a closed
-symplectic manifold, `H` a `C²` Hamiltonian, `1`-periodic in time, all of whose `1`-periodic orbits
-are isolated at `t = 0`, as nondegenerate orbits are, and `J_t` almost complex structures, with
-`J_t` and `X_{H_t}` `C²` in the charts of `M`. Sizes in `M` are measured through a `C¹` map
-`e : M → F` into a finite-dimensional normed space, injective and with injective differential,
-such as a Whitney embedding of `M`, with respect to which the structures are uniformly tame:
-`c ‖d e v‖² ≤ ω(v, J_t v)` with `c > 0`.
+Let $`\omega` be a nondegenerate two-form on a compact boundaryless manifold $`M`, such as a closed
+symplectic manifold, $`H` a $`C^2` Hamiltonian, $`1`-periodic in time, all of whose $`1`-periodic
+orbits are isolated at $`t = 0`, as nondegenerate orbits are, and $`J_t` almost complex structures,
+with $`J_t` and $`X_{H_t}` $`C^2` in the charts of $`M`. Sizes in $`M` are measured through a $`C^1`
+map $`e : M \to F` into a finite-dimensional normed space, injective and with injective
+differential, such as a Whitney embedding of $`M`, with respect to which the structures are
+uniformly tame: $`c \|de(v)\|^2 \le \omega(v, J_t v)` with $`c > 0`.
 
-When a sequence of Floer cylinders `u_k`, solutions of `∂_s u + J_t(u) (∂_t u - X_{H_t}(u)) = 0`,
-breaks, its translates `(s, t) ↦ u_k(s + σ_k, t)` at suitable shifts `σ_k` converge to the *levels*
-of the limit, away from their bubbling points. Between two consecutive levels, at shifts `σ_k` and
-`σ'_k` with `σ'_k - σ_k → ∞`, the cylinders run along a *neck*. This file proves, for a manifold
-target, the matching conditions of the broken limit, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`. Convergence of the translates is assumed only pointwise,
-at all heights far enough out, as for the limits of Gromov–Floer compactness off their finitely
-many bubbling points.
+When a sequence of Floer cylinders $`u_k`, solutions of
+$`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0`, breaks, its translates
+$`(s, t) \mapsto u_k(s + \sigma_k, t)` at suitable shifts $`\sigma_k` converge to the _levels_ of
+the limit, away from their bubbling points. Between two consecutive levels, at shifts $`\sigma_k`
+and $`\sigma'_k` with $`\sigma'_k - \sigma_k \to \infty`, the cylinders run along a _neck_. This
+file proves, for a manifold target, the matching conditions of the broken limit, in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`. Convergence of the translates is assumed only
+pointwise, at all heights far enough out, as for the limits of Gromov–Floer compactness off their
+finitely many bubbling points.
 
-* **Two levels meet across a neck without energy.** Suppose that no energy is lost along the
-  neck: for every `δ > 0` there is `R` such that the energy of `u_k` over
-  `(σ_k + R, σ'_k - R) × [0, 1]` is less than `δ` for all large `k`. Then far out the upper end
-  of the lower level `g` and the lower end of the upper level `g'` are uniformly close
-  (`exists_forall_dist_le_of_floer_of_tendsto_sub_atTop`): for every `ε > 0` there is `S` with
-  `e(g(s, t))` within `ε` of `e(g'(s', t))` for all `s ≥ S`, `s' ≤ -S` and `t ∈ [0, 1]`. Indeed,
-  for large `k` the window of the neck has small energy, so `u_k` stays near a single orbit along
-  it (`exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer`),
-  and both loops are loops of `u_k` on that window. Consequently the loops of `g` and of `g'`
-  converge uniformly on `[0, 1]`, as `s → ∞` and as `s → -∞` respectively, to the same limit
-  (`exists_tendstoUniformlyOn_atTop_and_tendstoUniformlyOn_atBot_of_floer_of_tendsto_sub_atTop`).
-  In particular, if one of the two levels converges at the neck to a loop `x`, such as its
+* *Two levels meet across a neck without energy.* Suppose that no energy is lost along the neck: for
+  every $`\delta > 0` there is $`R` such that the energy of $`u_k` over
+  $`(\sigma_k + R, \sigma'_k - R) \times [0, 1]` is less than $`\delta` for all large $`k`. Then far
+  out the upper end of the lower level $`g` and the lower end of the upper level $`g'` are uniformly
+  close
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_dist_le_of_floer_of_tendsto_sub_atTop)}`exists_forall_dist_le_of_floer_of_tendsto_sub_atTop`):
+  for every $`\varepsilon > 0` there is $`S` with $`e(g(s, t))` within $`\varepsilon` of
+  $`e(g'(s', t))` for all $`s \ge S`, $`s' \le -S` and $`t \in [0, 1]`. Indeed, for large $`k` the
+  window of the neck has small energy, so $`u_k` stays near a single orbit along it
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer)}`exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer`),
+  and both loops are loops of $`u_k` on that window. Consequently the loops of $`g` and of $`g'`
+  converge uniformly on $`[0, 1]`, as $`s \to \infty` and as $`s \to -\infty` respectively, to the
+  same limit
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoUniformlyOn_atTop_and_tendstoUniformlyOn_atBot_of_floer_of_tendsto_sub_atTop)}`exists_tendstoUniformlyOn_atTop_and_tendstoUniformlyOn_atBot_of_floer_of_tendsto_sub_atTop`).
+  In particular, if one of the two levels converges at the neck to a loop $`x`, such as its
   asymptotic orbit, so does the other
-  (`tendstoUniformlyOn_atBot_of_floer_of_tendsto_sub_atTop`,
-  `tendstoUniformlyOn_atTop_of_floer_of_tendsto_sub_atTop`): the end of each level is the start
-  of the next.
-* **The extreme levels reach the end orbits.** Suppose that each `u_k` converges, as `s → -∞`, to
-  the same loop `x₀`, and that no energy is lost below the shifts `σ_k`: for every `δ > 0` there is
-  `R` such that the energy of `u_k` over `(-∞, σ_k - R) × [0, 1]` is less than `δ` for all large
-  `k`. Then the level at the shifts `σ_k` converges to `x₀` as `s → -∞`
-  (`tendstoUniformlyOn_atBot_of_floer_of_forall_tendstoUniformlyOn_atBot`). Indeed, below
-  `σ_k - R` each `u_k` is a half-cylinder of small energy, so it stays near a single orbit
-  (`exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_Iio`),
-  which is close to `x₀` because `u_k` converges to `x₀`. Likewise at the positive end
-  (`tendstoUniformlyOn_atTop_of_floer_of_forall_tendstoUniformlyOn_atTop`).
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atBot_of_floer_of_tendsto_sub_atTop)}`tendstoUniformlyOn_atBot_of_floer_of_tendsto_sub_atTop`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_of_floer_of_tendsto_sub_atTop)}`tendstoUniformlyOn_atTop_of_floer_of_tendsto_sub_atTop`):
+  the end of each level is the start of the next.
+* *The extreme levels reach the end orbits.* Suppose that each $`u_k` converges, as
+  $`s \to -\infty`, to the same loop $`x_0`, and that no energy is lost below the shifts
+  $`\sigma_k`: for every $`\delta > 0` there is $`R` such that the energy of $`u_k` over
+  $`(-\infty, \sigma_k - R) \times [0, 1]` is less than $`\delta` for all large $`k`. Then the level
+  at the shifts $`\sigma_k` converges to $`x_0` as $`s \to -\infty`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atBot_of_floer_of_forall_tendstoUniformlyOn_atBot)}`tendstoUniformlyOn_atBot_of_floer_of_forall_tendstoUniformlyOn_atBot`).
+  Indeed, below $`\sigma_k - R` each $`u_k` is a half-cylinder of small energy, so it stays near a
+  single orbit
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_Iio)}`exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_Iio`),
+  which is close to $`x_0` because $`u_k` converges to $`x_0`. Likewise at the positive end
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_of_floer_of_forall_tendstoUniformlyOn_atTop)}`tendstoUniformlyOn_atTop_of_floer_of_forall_tendstoUniformlyOn_atTop`).
 
-For a `C³` Hamiltonian whose one-periodic orbits are nondegenerate and structures `J_t` of period
-one, tamed by `ω` and `C²` in the charts of `M`, the remaining hypotheses on the data hold
-(`contDiffOn_and_exists_pos_and_eventually_eq_of_isNondegenerateFixedPt`).
+For a $`C^3` Hamiltonian whose one-periodic orbits are nondegenerate and structures $`J_t` of period
+one, tamed by $`\omega` and $`C^2` in the charts of $`M`, the remaining hypotheses on the data hold
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.contDiffOn_and_exists_pos_and_eventually_eq_of_isNondegenerateFixedPt)}`contDiffOn_and_exists_pos_and_eventually_eq_of_isNondegenerateFixedPt`).
 
-Only the part of the domain between the levels matters: in the neck statements the `u_k` need
-only solve the Floer equation on `(σ_k, σ'_k) × ℝ`, and in the end statements on the half-cylinder
-beyond `σ_k`, so the statements apply as well to the ends of punctured domains read in their end
-charts. `TauCeti.Geometry.Symplectic.Floer.Trajectory.BrokenLimit` proves the corresponding
+Only the part of the domain between the levels matters: in the neck statements the $`u_k` need only
+solve the Floer equation on $`(\sigma_k, \sigma'_k) \times \mathbb{R}`, and in the end statements on
+the half-cylinder beyond $`\sigma_k`, so the statements apply as well to the ends of punctured
+domains read in their end charts.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Trajectory.BrokenLimit` proves the corresponding
 matching conditions for a symplectic vector space target, where the levels are located by the
 action.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories up to breaking.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking and the behaviour of necks.
 -/
 
@@ -92,11 +102,12 @@ variable {E HM M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDime
 /-! ### The data of nondegenerate Floer cylinders -/
 
 omit [FiniteDimensional ℝ F] in
-/-- **The data of a nondegenerate Floer cylinder.** For a `C³` Hamiltonian `H` whose one-periodic
-orbits are all nondegenerate, and structures `J_t` of period one in `t`, tamed by `ω` and `C²` in
-the charts of `M`, the data `J_t` and `H_t dt` read on the cylinder are `C²` in the charts of `M`,
-the structures are uniformly tame through a `C¹` injection `e`, and the one-periodic orbits of `H`
-are isolated at `t = 0`. These are the hypotheses on the data of the matching conditions below. -/
+/-- *The data of a nondegenerate Floer cylinder.* For a $`C^3` Hamiltonian {lean}`H` whose
+one-periodic orbits are all nondegenerate, and structures $`J_t` of period one in $`t`, tamed by
+{lean}`ω` and $`C^2` in the charts of {lean}`M`, the data $`J_t` and $`H_t dt` read on the cylinder
+are $`C^2` in the charts of {lean}`M`, the structures are uniformly tame through a $`C^1` injection
+{lean}`e`, and the one-periodic orbits of {lean}`H` are isolated at $`t = 0`. These are the
+hypotheses on the data of the matching conditions below. -/
 theorem contDiffOn_and_exists_pos_and_eventually_eq_of_isNondegenerateFixedPt
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 3 (uncurry H))
     (hJ : ∀ α, ContDiffOn ℝ 2 (Floer.almostComplexInChartAt I α J)
@@ -129,14 +140,16 @@ theorem contDiffOn_and_exists_pos_and_eventually_eq_of_isNondegenerateFixedPt
 
 /-! ### Two levels across a neck -/
 
-/-- **Two levels across a neck without energy are close far out.** Under the hypotheses of
-`exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer`,
-let `u_k` be `C³` Floer solutions on `(σ_k, σ'_k) × ℝ`, of period one in `t` there, with
-`σ'_k - σ_k → ∞`, such that no energy is lost along the neck: for every `δ > 0` there is `R` such
-that the energy of `u_k` over `(σ_k + R, σ'_k - R) × [0, 1]` is less than `δ` for all large `k`.
-Let `e(u_k(s + σ_k, t)) → e(g(s, t))` for all large `s` and `e(u_k(s + σ'_k, t)) → e(g'(s, t))`
-for all `s` close enough to `-∞`, for `t ∈ [0, 1]`. Then for every `ε > 0` there is `S` such that
-`e(g(s, t))` is within `ε` of `e(g'(s', t))` for all `s ≥ S`, `s' ≤ -S` and `t ∈ [0, 1]`. -/
+/-- *Two levels across a neck without energy are close far out.* Under the hypotheses of
+{name}`exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer`, let $`u_k` be $`C^3`
+Floer solutions on $`(\sigma_k, \sigma'_k) \times \mathbb{R}`, of period one in $`t` there, with
+$`\sigma'_k - \sigma_k \to \infty`, such that no energy is lost along the neck: for every
+$`\delta > 0` there is $`R` such that the energy of $`u_k` over
+$`(\sigma_k + R, \sigma'_k - R) \times [0, 1]` is less than $`\delta` for all large $`k`. Let
+$`e(u_k(s + \sigma_k, t)) \to e(g(s, t))` for all large $`s` and
+$`e(u_k(s + \sigma'_k, t)) \to e(g'(s, t))` for all $`s` close enough to $`-\infty`, for
+$`t \in [0, 1]`. Then for every $`\varepsilon > 0` there is $`S` such that $`e(g(s, t))` is within
+{lean}`ε` of $`e(g'(s', t))` for all $`s \ge S`, $`s' \le -S` and $`t \in [0, 1]`. -/
 theorem exists_forall_dist_le_of_floer_of_tendsto_sub_atTop
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H))
     (hHper : Periodic H 1)
@@ -202,11 +215,11 @@ theorem exists_forall_dist_le_of_floer_of_tendsto_sub_atTop
       _ = ε := add_halves ε
   exact le_of_tendsto ((hS₁ s hsS t ht).dist (hS₂ s' hs'S t ht)) (hk.mono fun _ h ↦ h.le)
 
-/-- **Two levels across a neck without energy have the same limit loop.** Under the hypotheses of
-`exists_forall_dist_le_of_floer_of_tendsto_sub_atTop`, the
-loops `t ↦ e(g(s, t))` of the lower level converge uniformly on `[0, 1]` as `s → ∞`, and the loops
-`t ↦ e(g'(s, t))` of the upper level converge uniformly on `[0, 1]` as `s → -∞`, to the same
-limit `z`. -/
+/-- *Two levels across a neck without energy have the same limit loop.* Under the hypotheses of
+{name}`exists_forall_dist_le_of_floer_of_tendsto_sub_atTop`, the loops $`t \mapsto e(g(s, t))` of
+the lower level converge uniformly on $`[0, 1]` as $`s \to \infty`, and the loops
+$`t \mapsto e(g'(s, t))` of the upper level converge uniformly on $`[0, 1]` as $`s \to -\infty`, to
+the same limit $`z`. -/
 theorem exists_tendstoUniformlyOn_atTop_and_tendstoUniformlyOn_atBot_of_floer_of_tendsto_sub_atTop
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H))
     (hHper : Periodic H 1)
@@ -271,11 +284,11 @@ theorem exists_tendstoUniformlyOn_atTop_and_tendstoUniformlyOn_atBot_of_floer_of
     _ < ε / 2 + ε / 2 := add_lt_add_of_lt_of_le h₁ h₂
     _ = ε := add_halves ε
 
-/-- **The upper level starts where the lower level ends.** Under the hypotheses of
-`exists_forall_dist_le_of_floer_of_tendsto_sub_atTop`, if
-the loops of the lower level `g` converge uniformly on `[0, 1]` to `e ∘ x` as `s → ∞`, as they do
-to its asymptotic orbit `x`, then the loops of the upper level `g'` converge uniformly on `[0, 1]`
-to `e ∘ x` as `s → -∞`. -/
+/-- *The upper level starts where the lower level ends.* Under the hypotheses of
+{name}`exists_forall_dist_le_of_floer_of_tendsto_sub_atTop`, if the loops of the lower level
+{lean}`g` converge uniformly on $`[0, 1]` to $`e \circ x` as $`s \to \infty`, as they do to its
+asymptotic orbit {lean}`x`, then the loops of the upper level {lean}`g'` converge uniformly on
+$`[0, 1]` to $`e \circ x` as $`s \to -\infty`. -/
 theorem tendstoUniformlyOn_atBot_of_floer_of_tendsto_sub_atTop
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H))
     (hHper : Periodic H 1)
@@ -312,11 +325,11 @@ theorem tendstoUniformlyOn_atBot_of_floer_of_tendsto_sub_atTop
       hH hHper hJ hX he he_inj hde hc hJc hiso hu hper hfl hσ hE hg hg'
   exact hg'z.congr_right fun t ht ↦ tendsto_nhds_unique (hgz.tendsto_at ht) (hgx.tendsto_at ht)
 
-/-- **The lower level ends where the upper level starts.** Under the hypotheses of
-`exists_forall_dist_le_of_floer_of_tendsto_sub_atTop`, if
-the loops of the upper level `g'` converge uniformly on `[0, 1]` to `e ∘ x` as `s → -∞`, as they do
-to its asymptotic orbit `x`, then the loops of the lower level `g` converge uniformly on `[0, 1]`
-to `e ∘ x` as `s → ∞`. -/
+/-- *The lower level ends where the upper level starts.* Under the hypotheses of
+{name}`exists_forall_dist_le_of_floer_of_tendsto_sub_atTop`, if the loops of the upper level
+{lean}`g'` converge uniformly on $`[0, 1]` to $`e \circ x` as $`s \to -\infty`, as they do to its
+asymptotic orbit {lean}`x`, then the loops of the lower level {lean}`g` converge uniformly on
+$`[0, 1]` to $`e \circ x` as $`s \to \infty`. -/
 theorem tendstoUniformlyOn_atTop_of_floer_of_tendsto_sub_atTop
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H))
     (hHper : Periodic H 1)
@@ -355,14 +368,16 @@ theorem tendstoUniformlyOn_atTop_of_floer_of_tendsto_sub_atTop
 
 /-! ### The extreme levels -/
 
-/-- **The lowest level starts at the common start loop.** Under the hypotheses of
-`exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_Iio`,
-let `u_k` be `C³` Floer solutions on the half-cylinders `(-∞, σ_k) × ℝ`, of period one in `t`
-there, whose loops `t ↦ e(u_k(s, t))` all converge uniformly on `[0, 1]` to `e ∘ x₀` as
-`s → -∞`, such that no energy is lost below the shifts `σ_k`: for every `δ > 0` there is `R` such
-that the energy of `u_k` over `(-∞, σ_k - R) × [0, 1]` is less than `δ` for all large `k`. If
-`e(u_k(s + σ_k, t)) → e(g(s, t))` for all `s` close enough to `-∞` and `t ∈ [0, 1]`, then the loops
-of the level `g` converge uniformly on `[0, 1]` to `e ∘ x₀` as `s → -∞`. -/
+/-- *The lowest level starts at the common start loop.* Under the hypotheses of
+{name}`exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_Iio`, let $`u_k` be
+$`C^3` Floer solutions on the half-cylinders $`(-\infty, \sigma_k) \times \mathbb{R}`, of period one
+in $`t` there, whose loops $`t \mapsto e(u_k(s, t))` all converge uniformly on $`[0, 1]` to
+$`e \circ x_0` as $`s \to -\infty`, such that no energy is lost below the shifts $`\sigma_k`: for
+every $`\delta > 0` there is $`R` such that the energy of $`u_k` over
+$`(-\infty, \sigma_k - R) \times [0, 1]` is less than $`\delta` for all large $`k`. If
+$`e(u_k(s + \sigma_k, t)) \to e(g(s, t))` for all $`s` close enough to $`-\infty` and
+$`t \in [0, 1]`, then the loops of the level {lean}`g` converge uniformly on $`[0, 1]` to
+$`e \circ x_0` as $`s \to -\infty`. -/
 theorem tendstoUniformlyOn_atBot_of_floer_of_forall_tendstoUniformlyOn_atBot
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H))
     (hHper : Periodic H 1)
@@ -424,14 +439,15 @@ theorem tendstoUniformlyOn_atBot_of_floer_of_forall_tendstoUniformlyOn_atBot
         le_of_tendsto (tendsto_const_nhds.dist (hs t ht)) (hk.mono fun _ h ↦ h.le)
     _ < ε := by linarith
 
-/-- **The highest level ends at the common end loop.** Under the hypotheses of
-`exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_Ioi`,
-let `u_k` be `C³` Floer solutions on the half-cylinders `(σ'_k, ∞) × ℝ`, of period one in `t`
-there, whose loops `t ↦ e(u_k(s, t))` all converge uniformly on `[0, 1]` to `e ∘ x₁` as `s → ∞`,
-such that no energy is lost above the shifts `σ'_k`: for every `δ > 0` there is `R` such that the
-energy of `u_k` over `(σ'_k + R, ∞) × [0, 1]` is less than `δ` for all large `k`. If
-`e(u_k(s + σ'_k, t)) → e(g'(s, t))` for all large `s` and `t ∈ [0, 1]`, then the loops of the
-level `g'` converge uniformly on `[0, 1]` to `e ∘ x₁` as `s → ∞`. -/
+/-- *The highest level ends at the common end loop.* Under the hypotheses of
+{name}`exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_Ioi`, let $`u_k` be
+$`C^3` Floer solutions on the half-cylinders $`(\sigma'_k, \infty) \times \mathbb{R}`, of period one
+in $`t` there, whose loops $`t \mapsto e(u_k(s, t))` all converge uniformly on $`[0, 1]` to
+$`e \circ x_1` as $`s \to \infty`, such that no energy is lost above the shifts $`\sigma'_k`: for
+every $`\delta > 0` there is $`R` such that the energy of $`u_k` over
+$`(\sigma'_k + R, \infty) \times [0, 1]` is less than $`\delta` for all large $`k`. If
+$`e(u_k(s + \sigma'_k, t)) \to e(g'(s, t))` for all large $`s` and $`t \in [0, 1]`, then the loops
+of the level {lean}`g'` converge uniformly on $`[0, 1]` to $`e \circ x_1` as $`s \to \infty`. -/
 theorem tendstoUniformlyOn_atTop_of_floer_of_forall_tendstoUniformlyOn_atTop
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H))
     (hHper : Periodic H 1)

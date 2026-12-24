@@ -7,59 +7,68 @@ module
 
 public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.One.HomologyLift
 public import TauCeti.Geometry.Symplectic.Floer.Seamed.TorusClassCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Loops of constant sections and the torsion of the group of swept classes
 
-For the identity of a space `F`, the seamed paths are the free loops of `F`, the mapping torus is
-`F × S¹`, and the constant path `x` at a point of `F` is a seamed path. A loop `g` of `F` at `x₀`
-therefore gives a loop `s ↦ (t ↦ g s)` of constant seamed paths at the constant path at `x₀`. It
-sweeps out the torus `(t, s) ↦ [g s, t]` in the mapping torus, whose class lies in the group
+For the identity of a space $`F`, the seamed paths are the free loops of $`F`, the mapping torus is
+$`F \times S^1`, and the constant path $`x` at a point of $`F` is a seamed path. A loop $`g` of $`F`
+at $`x_0` therefore gives a loop $`s \mapsto (t \mapsto g s)` of constant seamed paths at the
+constant path at $`x_0`. It sweeps out the torus $`(t, s) \mapsto [g s, t]` in the mapping torus,
+whose class lies in the group
 
-`H ⊆ H₂(Y_id; ℤ)`
+$`H \subseteq H_2(Y_{\mathrm{id}}; \mathbb{Z})`
 
 of classes swept out by loops of seamed paths at that constant path
-(`TauCeti.Floer.seamedTorusClassGroup`). For a path-connected `F` these classes depend only on the
-class of `g` in `H₁(F; ℤ)`, through the degree-one Hurewicz theorem, and assemble into a
-homomorphism `H₁(F; ℤ) → H` (`TauCeti.Floer.constSectionTorusClass`). The Wang boundary of the
-mapping torus sends the class swept out by `g` back to the class of its loop of start points,
-which is `g` itself (`TauCeti.SeamedPath.torusWangSign_smul_wangδ_torusClassHom_ofMul_mk`). So
-this homomorphism is split by the Wang boundary, up to the sign `torusWangSign`
-(`TauCeti.Floer.torusWangSign_smul_wangδ_constSectionTorusClass`), and in particular injective.
+({name}`TauCeti.Floer.seamedTorusClassGroup`). For a path-connected $`F` these classes depend only
+on the class of $`g` in $`H_1(F; \mathbb{Z})`, through the degree-one Hurewicz theorem, and assemble
+into a homomorphism $`H_1(F; \mathbb{Z}) \to H` ({forward}`TauCeti.Floer.constSectionTorusClass`).
+The Wang boundary of the mapping torus sends the class swept out by $`g` back to the class of its
+loop of start points, which is $`g` itself
+({name}`TauCeti.SeamedPath.torusWangSign_smul_wangδ_torusClassHom_ofMul_mk`). So this homomorphism
+is split by the Wang boundary, up to the sign
+{name (full := TauCeti.MappingTorus.torusWangSign)}`torusWangSign`
+({forward}`TauCeti.Floer.torusWangSign_smul_wangδ_constSectionTorusClass`), and in particular
+injective.
 
-Hence `H` retains the torsion of `H₁(F; ℤ)`: a class of finite order `m` in `H₁(F; ℤ)` is swept
-out, as a class of the same order `m` in `H`, by a loop of constant sections
-(`TauCeti.Floer.addOrderOf_constSectionTorusClass`). If `H₁(F; ℤ)` has a nonzero element of finite
-order, then `H` is not torsion-free
-(`TauCeti.Floer.not_isAddTorsionFree_seamedTorusClassGroup_refl`), and every homomorphism from `H`
-to `ℝ` or to `ℤ`, such as a period or an index character of Floer–Novikov theory, vanishes on
-these nonzero classes, since those groups are torsion-free. Replacing `H` by its quotient by
-torsion would lose them. For instance, for a closed four-manifold `F` with `H₁(F; ℤ) = ℤ/2`, such
-as an Enriques surface, the loop of constant sections along a loop representing the nontrivial
-class sweeps out a class of order two in `H`.
+Hence $`H` retains the torsion of $`H_1(F; \mathbb{Z})`: a class of finite order $`m` in
+$`H_1(F; \mathbb{Z})` is swept out, as a class of the same order $`m` in $`H`, by a loop of constant
+sections ({forward}`TauCeti.Floer.addOrderOf_constSectionTorusClass`). If $`H_1(F; \mathbb{Z})` has
+a nonzero element of finite order, then $`H` is not torsion-free
+({forward}`TauCeti.Floer.not_isAddTorsionFree_seamedTorusClassGroup_refl`), and every homomorphism
+from $`H` to $`\mathbb{R}` or to $`\mathbb{Z}`, such as a period or an index character of
+Floer–Novikov theory, vanishes on these nonzero classes, since those groups are torsion-free.
+Replacing $`H` by its quotient by torsion would lose them. For instance, for a closed four-manifold
+$`F` with $`H_1(F; \mathbb{Z}) = \mathbb{Z}/2`, such as an Enriques surface, the loop of constant
+sections along a loop representing the nontrivial class sweeps out a class of order two in $`H`.
 
 ## Main definitions
 
-* `TauCeti.Floer.constSectionTorusClass x₀`: the homomorphism `H₁(F; ℤ) → H` sending the class of
-  a loop `g` at `x₀` to the class of the torus swept out by the constant sections along `g`.
+* {forward}`TauCeti.Floer.constSectionTorusClass` applied to x₀: the homomorphism
+  $`H_1(F; \mathbb{Z}) \to H` sending the class of a loop $`g` at $`x_0` to the class of the torus
+  swept out by the constant sections along $`g`.
 
 ## Main results
 
-* `TauCeti.Floer.coe_constSectionTorusClass_loopClass`: the class of a loop goes to the class of
-  the torus swept out by the constant sections along it.
-* `TauCeti.Floer.torusWangSign_smul_wangδ_constSectionTorusClass`: the Wang boundary splits the
-  homomorphism, up to the sign `torusWangSign`.
-* `TauCeti.Floer.constSectionTorusClass_injective`: the homomorphism is injective.
-* `TauCeti.Floer.addOrderOf_constSectionTorusClass`: it preserves additive orders, so every
-  torsion class of `H₁(F; ℤ)` is swept out by a torsion class of `H` of the same order.
-* `TauCeti.Floer.not_isAddTorsionFree_seamedTorusClassGroup_refl`: `H` is not torsion-free when
-  `H₁(F; ℤ)` is not.
+* {forward}`TauCeti.Floer.coe_constSectionTorusClass_loopClass`: the class of a loop goes to the
+  class of the torus swept out by the constant sections along it.
+* {forward}`TauCeti.Floer.torusWangSign_smul_wangδ_constSectionTorusClass`: the Wang boundary splits
+  the homomorphism, up to the sign
+  {name (full := TauCeti.MappingTorus.torusWangSign)}`torusWangSign`.
+* {forward}`TauCeti.Floer.constSectionTorusClass_injective`: the homomorphism is injective.
+* {forward}`TauCeti.Floer.addOrderOf_constSectionTorusClass`: it preserves additive orders, so every
+  torsion class of $`H_1(F; \mathbb{Z})` is swept out by a torsion class of $`H` of the same order.
+* {forward}`TauCeti.Floer.not_isAddTorsionFree_seamedTorusClassGroup_refl`: $`H` is not torsion-free
+  when $`H_1(F; \mathbb{Z})` is not.
 
 ## References
 
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori,
   I*, J. Symplectic Geom. 3 (2005), 221–311, §3.1.
-* H.-C. Wang, *The homology groups of the fibre bundles over a sphere*, Duke Math. J. 16 (1949),
+* H.-C. Wang, _The homology groups of the fibre bundles over a sphere_, Duke Math. J. 16 (1949),
   33–38, for the Wang sequence of a fibration over a circle.
 -/
 
@@ -75,7 +84,7 @@ namespace TauCeti.Floer
 variable {F : Type} [TopologicalSpace F] [PathConnectedSpace F] (x₀ : F)
 
 /-- The constant seamed paths of the identity, as a map into the path component of the constant
-path at `x₀`, which contains all of them because `F` is path-connected. -/
+path at {lean}`x₀`, which contains all of them because {lean}`F` is path-connected. -/
 private def constSectionMap :
     C(F, pathComponent (SeamedPath.const (φ := ⇑(Homeomorph.refl F)) x₀ rfl)) :=
   let c : C(F, SeamedPath ⇑(Homeomorph.refl F)) := ⟨fun x ↦ SeamedPath.const x rfl,
@@ -85,8 +94,8 @@ private def constSectionMap :
   ⟨fun x ↦ ⟨c x, ⟨(PathConnectedSpace.somePath x₀ x).map c.continuous⟩⟩,
     c.continuous.subtype_mk _⟩
 
-/-- The torus class of the loop of constant sections along a loop of `F` at `x₀`, as a
-homomorphism on the fundamental group of `F`. -/
+/-- The torus class of the loop of constant sections along a loop of {lean}`F` at {lean}`x₀`, as a
+homomorphism on the fundamental group of {lean}`F`. -/
 private def constSectionLoopHom :
     FundamentalGroup F x₀ →*
       Multiplicative (seamedTorusClassGroup (SeamedPath.const (φ := ⇑(Homeomorph.refl F)) x₀ rfl))
@@ -96,8 +105,8 @@ private def constSectionLoopHom :
     ((HomotopyGroup.mapHom (x := x₀) (constSectionMap x₀) rfl).comp
       (HomotopyGroup.pi1MulEquivFundamentalGroup (x := x₀)).symm.toMonoidHom)
 
-/-- On the class of a loop `γ`, the homomorphism is the torus class of the loop of constant
-sections along the cube loop of `γ`. -/
+/-- On the class of a loop {lean}`γ`, the homomorphism is the torus class of the loop of constant
+sections along the cube loop of {lean}`γ`. -/
 private theorem toAdd_constSectionLoopHom_fromPath (γ : Path x₀ x₀) :
     (constSectionLoopHom x₀ (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk γ))).toAdd =
       seamedTorusClass (SeamedPath.const (φ := ⇑(Homeomorph.refl F)) x₀ rfl) (Additive.ofMul
@@ -106,20 +115,21 @@ private theorem toAdd_constSectionLoopHom_fromPath (γ : Path x₀ x₀) :
   -- (`HomotopyGroup.pi1MulEquivFundamentalGroup_symm_fromPath_mk`, `HomotopyGroup.map_mk`).
   (rfl)
 
-/-- **The swept classes of loops of constant sections.** For the identity of a path-connected
-space `F` and a point `x₀`, the homomorphism `H₁(F; ℤ) → H` to the group of classes swept out by
-loops of seamed paths at the constant path at `x₀`, sending the class of a loop `g` at `x₀` to the
-class of the torus `(t, s) ↦ [g s, t]` swept out by the constant sections along `g`
-(`TauCeti.Floer.coe_constSectionTorusClass_loopClass`). -/
+/-- *The swept classes of loops of constant sections.* For the identity of a path-connected space
+{lean}`F` and a point {lean}`x₀`, the homomorphism $`H_1(F; \mathbb{Z}) \to H` to the group of
+classes swept out by loops of seamed paths at the constant path at {lean}`x₀`, sending the class of
+a loop $`g` at {lean}`x₀` to the class of the torus $`(t, s) \mapsto [g s, t]` swept out by the
+constant sections along $`g` ({forward}`TauCeti.Floer.coe_constSectionTorusClass_loopClass`). -/
 def constSectionTorusClass :
     ((singularChains ℤ).obj (TopCat.of F)).homology 1 →+
       seamedTorusClassGroup (SeamedPath.const (φ := ⇑(Homeomorph.refl F)) x₀ rfl) :=
   homologyLift x₀ (constSectionLoopHom x₀)
 
-/-- **The class of a loop goes to the class of the torus swept out by its constant sections.** Let
-`γ` be a loop of `F` at `x₀`, and let `ℓ` be the circle of constant seamed paths along it,
-`ℓ [s] = (t ↦ γ s)`. Then the class of `γ` in `H₁(F; ℤ)` goes to the class of the torus
-`(t, s) ↦ [γ s, t]` that `ℓ` sweeps out in the mapping torus of the identity. -/
+/-- *The class of a loop goes to the class of the torus swept out by its constant sections.* Let
+{lean}`γ` be a loop of {lean}`F` at {lean}`x₀`, and let {lean}`ℓ` be the circle of constant seamed
+paths along it, $`\mathcal{l} [s] = (t \mapsto \gamma s)`. Then the class of {lean}`γ` in
+$`H_1(F; \mathbb{Z})` goes to the class of the torus $`(t, s) \mapsto [\gamma s, t]` that {lean}`ℓ`
+sweeps out in the mapping torus of the identity. -/
 theorem coe_constSectionTorusClass_loopClass (γ : Path x₀ x₀)
     (ℓ : C(UnitAddCircle, SeamedPath ⇑(Homeomorph.refl F)))
     (hℓ : ∀ s t : I, (ℓ (s : ℝ)).val t = γ s) :
@@ -140,10 +150,11 @@ theorem coe_constSectionTorusClass_loopClass (γ : Path x₀ x₀)
       rw [GenLoop.map_apply, GenLoop.map_apply, GenLoop.genLoopEquivOfUnique_symm_apply]
       exact SeamedPath.ext fun t ↦ (hℓ s t).trans (SeamedPath.const_apply _ _ t).symm
 
-/-- **The Wang boundary splits the swept classes of loops of constant sections.** For the identity
-of a path-connected space `F`, the Wang boundary `H₂(Y_id; ℤ) → H₁(F; ℤ)` of the mapping torus,
-multiplied by the sign `torusWangSign`, sends the class swept out by the constant sections along a
-loop back to the class of the loop. -/
+/-- *The Wang boundary splits the swept classes of loops of constant sections.* For the identity of
+a path-connected space {lean}`F`, the Wang boundary
+$`H_2(Y_{\mathrm{id}}; \mathbb{Z}) \to H_1(F; \mathbb{Z})` of the mapping torus, multiplied by the
+sign {name (full := TauCeti.MappingTorus.torusWangSign)}`torusWangSign`, sends the class swept out
+by the constant sections along a loop back to the class of the loop. -/
 theorem torusWangSign_smul_wangδ_constSectionTorusClass
     (x : ((singularChains ℤ).obj (TopCat.of F)).homology 1) :
     MappingTorus.torusWangSign • (MappingTorus.wangδ (Homeomorph.refl F) (ModuleCat.of ℤ ℤ) 1).hom
@@ -168,25 +179,25 @@ theorem torusWangSign_smul_wangδ_constSectionTorusClass
       fun s ↦ SeamedPath.const_apply _ _ 0]
   exact singularHomologyMap_fundamentalClass_eq_of_apply_eq γ g fun t ↦ by simpa using hg t
 
-/-- The swept classes of loops of constant sections are injective on `H₁(F; ℤ)`: the Wang boundary
-recovers the class of the loop. -/
+/-- The swept classes of loops of constant sections are injective on $`H_1(F; \mathbb{Z})`: the Wang
+boundary recovers the class of the loop. -/
 theorem constSectionTorusClass_injective : Function.Injective (constSectionTorusClass x₀) :=
   fun x y hxy ↦ by
     rw [← torusWangSign_smul_wangδ_constSectionTorusClass x₀ x,
       ← torusWangSign_smul_wangδ_constSectionTorusClass x₀ y, hxy]
 
-/-- **The group of swept classes retains the torsion of `H₁(F; ℤ)`.** For the identity of a
-path-connected space `F`, the class swept out by the constant sections along a loop has the same
-additive order as the class of the loop in `H₁(F; ℤ)`. -/
+/-- *The group of swept classes retains the torsion of $`H_1(F; \mathbb{Z})`.* For the identity of a
+path-connected space {lean}`F`, the class swept out by the constant sections along a loop has the
+same additive order as the class of the loop in $`H_1(F; \mathbb{Z})`. -/
 theorem addOrderOf_constSectionTorusClass
     (x : ((singularChains ℤ).obj (TopCat.of F)).homology 1) :
     addOrderOf (constSectionTorusClass x₀ x) = addOrderOf x :=
   addOrderOf_injective _ (constSectionTorusClass_injective x₀) x
 
-/-- **The group of swept classes is not torsion-free when `H₁(F; ℤ)` is not.** For the identity of
-a path-connected space `F` and a point `x₀`, if `H₁(F; ℤ)` has a nonzero element of finite order,
-then so does the group `H` of classes swept out by loops of seamed paths at the constant path at
-`x₀`. -/
+/-- *The group of swept classes is not torsion-free when $`H_1(F; \mathbb{Z})` is not.* For the
+identity of a path-connected space {lean}`F` and a point {lean}`x₀`, if $`H_1(F; \mathbb{Z})` has a
+nonzero element of finite order, then so does the group $`H` of classes swept out by loops of seamed
+paths at the constant path at {lean}`x₀`. -/
 theorem not_isAddTorsionFree_seamedTorusClassGroup_refl
     {x : ((singularChains ℤ).obj (TopCat.of F)).homology 1} (hx₀ : x ≠ 0)
     (hx : IsOfFinAddOrder x) :

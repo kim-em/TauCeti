@@ -8,78 +8,84 @@ module
 public import TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.RadialAction
 public import TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Radial
 public import Mathlib.Analysis.Calculus.Deriv.Abs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Turning radii and action variables of the isotropic oscillator
 
-A particle of mass `m > 0` with angular momentum `ℓ ≠ 0` in the isotropic oscillator potential
-`m ν² r² / 2`, `ν > 0`, moves radially in the effective potential
-`U_ℓ(r) = ℓ² / (2 m r²) + m ν² r² / 2`. Completing the square,
+A particle of mass $`m > 0` with angular momentum $`\mathcal{l} \ne 0` in the isotropic oscillator
+potential $`m \nu^2 r^2 / 2`, $`\nu > 0`, moves radially in the effective potential
+$`U_{\mathcal{l}}(r) = \mathcal{l}^2 / (2 m r^2) + m \nu^2 r^2 / 2`. Completing the square,
 
-`U_ℓ(r) - ν |ℓ| = (m ν r² - |ℓ|)² / (2 m r²)`,
+$`U_{\mathcal{l}}(r) - \nu |\mathcal{l}| = (m \nu r^2 - |\mathcal{l}|)^2 / (2 m r^2)`,
 
-so the minimum value of `U_ℓ` is `ν |ℓ|`, attained at the circular radius `√(|ℓ| / (m ν))`.
-At every energy `E ≥ ν |ℓ|` the turning-point equation `U_ℓ(r) = E` is a quadratic equation in
-`r²` with the two positive roots `(E ∓ √(E² - ν² ℓ²)) / (m ν²)`. This file constructs the
-corresponding turning radii (`TauCeti.isotropicOscillatorPeriapsisRadius`,
-`TauCeti.isotropicOscillatorApoapsisRadius`), shows that they are the only positive turning
+so the minimum value of $`U_{\mathcal{l}}` is $`\nu |\mathcal{l}|`, attained at the circular radius
+$`\sqrt{|\mathcal{l}| / (m \nu)}`. At every energy $`E \ge \nu |\mathcal{l}|` the turning-point
+equation $`U_{\mathcal{l}}(r) = E` is a quadratic equation in $`r^2` with the two positive roots
+$`(E \mp \sqrt{E^2 - \nu^2 \mathcal{l}^2}) / (m \nu^2)`. This file constructs the corresponding
+turning radii ({forward}`TauCeti.isotropicOscillatorPeriapsisRadius`,
+{forward}`TauCeti.isotropicOscillatorApoapsisRadius`), shows that they are the only positive turning
 points and that the allowed radii are exactly the closed interval between them, and evaluates the
 radial action on this whole energy domain:
 
-`I_r = (E / ν - |ℓ|) / 2`,
+$`I_r = (E / \nu - |\mathcal{l}|) / 2`,
 
-including the circular endpoint `E = ν |ℓ|`, where both radii agree and `I_r = 0`
-(`TauCeti.isotropicOscillator_radialAction_turningRadii`). The integral formula between given
-turning points is `TauCeti.isotropicOscillator_radialAction`.
+including the circular endpoint $`E = \nu |\mathcal{l}|`, where both radii agree and $`I_r = 0`
+({forward}`TauCeti.isotropicOscillator_radialAction_turningRadii`). The integral formula between
+given turning points is {name}`TauCeti.isotropicOscillator_radialAction`.
 
-Inverting, the energy in the radial action `I_r` and the signed angular action `I_θ = ℓ` is the
-linear function `H = ν (2 I_r + |I_θ|)` (`TauCeti.isotropicOscillatorActionHamiltonian`), which
-does not depend on the mass. On each component `I_θ ≠ 0` its frequencies are `Ω_r = 2 ν` and
-`Ω_θ = sign(I_θ) ν`, a signed resonance `2 : ±1`. They agree with the frequencies `2π / T_r`
-and `2 Δθ / T_r` computed from the radial period `T_r` and the apsidal angle `Δθ`, the polar angle
-swept in half a radial oscillation. By comparison, the Kepler frequencies in
-`TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Kepler.Frequency` are in resonance `1 : ±1`.
-As there, these are statements about the reduced energy curve and the energy function in action
-variables; no action-angle chart on the phase space is constructed here.
+Inverting, the energy in the radial action $`I_r` and the signed angular action
+$`I_{\theta} = \mathcal{l}` is the linear function $`H = \nu (2 I_r + |I_{\theta}|)`
+({forward}`TauCeti.isotropicOscillatorActionHamiltonian`), which does not depend on the mass. On
+each component $`I_{\theta} \ne 0` its frequencies are $`\Omega_r = 2 \nu` and
+$`\Omega_{\theta} = \operatorname{sign}(I_{\theta}) \nu`, a signed resonance $`2 : \pm1`. They agree
+with the frequencies $`2\pi / T_r` and $`2 \Delta\theta / T_r` computed from the radial period
+$`T_r` and the apsidal angle $`\Delta\theta`, the polar angle swept in half a radial oscillation. By
+comparison, the Kepler frequencies in
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Kepler.Frequency` are in
+resonance $`1 : \pm1`. As there, these are statements about the reduced energy curve and the energy
+function in action variables; no action-angle chart on the phase space is constructed here.
 
 ## Main results
 
-* `TauCeti.effectivePotential_isotropicOscillator_sub_min`,
-  `TauCeti.effectivePotential_isotropicOscillator_min_le`: the minimum `ν |ℓ|` of the effective
-  potential.
-* `TauCeti.isotropicOscillatorPeriapsisRadius_nonneg`,
-  `TauCeti.isotropicOscillatorApoapsisRadius_nonneg`,
-  `TauCeti.isotropicOscillatorPeriapsisRadius_zero`: the turning radii are nonnegative, and for
-  `ℓ = 0` the periapsis is the collision radius `0`.
-* `TauCeti.isotropicOscillatorPeriapsisRadius_pos`,
-  `TauCeti.isotropicOscillatorPeriapsisRadius_le_apoapsisRadius`,
-  `TauCeti.isotropicOscillatorPeriapsisRadius_lt_apoapsisRadius`: the turning radii are
-  positive for `ℓ ≠ 0`, ordered, and distinct above the circular energy.
-* `TauCeti.effectivePotential_isotropicOscillator_eq_iff`,
-  `TauCeti.effectivePotential_isotropicOscillator_le_iff`: the positive turning points and the
-  allowed radii.
-* `TauCeti.isotropicOscillator_radialAction_turningRadii`: `I_r = (E / ν - |ℓ|) / 2` on the
-  closed energy domain `E ≥ ν |ℓ|`.
-* `TauCeti.isotropicOscillatorActionHamiltonian_radialAction_turningRadii`: the energy is
-  `ν (2 I_r + |ℓ|)`.
-* `TauCeti.hasDerivAt_isotropicOscillatorActionHamiltonian_fst`,
-  `TauCeti.deriv_isotropicOscillatorActionHamiltonian_snd`: the frequencies `Ω_r = 2 ν` and
-  `Ω_θ = sign(I_θ) ν`.
-* `TauCeti.two_mul_deriv_isotropicOscillatorActionHamiltonian_snd_eq_sign_mul`: the signed
-  resonance `2 Ω_θ = sign(I_θ) Ω_r`.
-* `TauCeti.deriv_isotropicOscillatorActionHamiltonian_fst_eq_div_radialPeriod`,
-  `TauCeti.deriv_isotropicOscillatorActionHamiltonian_snd_eq_div_radialPeriod`: the frequencies
-  agree with `2π / T_r` and `2 Δθ / T_r`.
+* {forward}`TauCeti.effectivePotential_isotropicOscillator_sub_min`,
+  {forward}`TauCeti.effectivePotential_isotropicOscillator_min_le`: the minimum $`\nu |\mathcal{l}|`
+  of the effective potential.
+* {forward}`TauCeti.isotropicOscillatorPeriapsisRadius_nonneg`,
+  {forward}`TauCeti.isotropicOscillatorApoapsisRadius_nonneg`,
+  {forward}`TauCeti.isotropicOscillatorPeriapsisRadius_zero`: the turning radii are nonnegative, and
+  for $`\mathcal{l} = 0` the periapsis is the collision radius $`0`.
+* {forward}`TauCeti.isotropicOscillatorPeriapsisRadius_pos`,
+  {forward}`TauCeti.isotropicOscillatorPeriapsisRadius_le_apoapsisRadius`,
+  {forward}`TauCeti.isotropicOscillatorPeriapsisRadius_lt_apoapsisRadius`: the turning radii are
+  positive for $`\mathcal{l} \ne 0`, ordered, and distinct above the circular energy.
+* {forward}`TauCeti.effectivePotential_isotropicOscillator_eq_iff`,
+  {forward}`TauCeti.effectivePotential_isotropicOscillator_le_iff`: the positive turning points and
+  the allowed radii.
+* {forward}`TauCeti.isotropicOscillator_radialAction_turningRadii`:
+  $`I_r = (E / \nu - |\mathcal{l}|) / 2` on the closed energy domain $`E \ge \nu |\mathcal{l}|`.
+* {forward}`TauCeti.isotropicOscillatorActionHamiltonian_radialAction_turningRadii`: the energy is
+  $`\nu (2 I_r + |\mathcal{l}|)`.
+* {forward}`TauCeti.hasDerivAt_isotropicOscillatorActionHamiltonian_fst`,
+  {forward}`TauCeti.deriv_isotropicOscillatorActionHamiltonian_snd`: the frequencies
+  $`\Omega_r = 2 \nu` and $`\Omega_{\theta} = \operatorname{sign}(I_{\theta}) \nu`.
+* {forward}`TauCeti.two_mul_deriv_isotropicOscillatorActionHamiltonian_snd_eq_sign_mul`: the signed
+  resonance $`2 \Omega_{\theta} = \operatorname{sign}(I_{\theta}) \Omega_r`.
+* {forward}`TauCeti.deriv_isotropicOscillatorActionHamiltonian_fst_eq_div_radialPeriod`,
+  {forward}`TauCeti.deriv_isotropicOscillatorActionHamiltonian_snd_eq_div_radialPeriod`: the
+  frequencies agree with $`2\pi / T_r` and $`2 \Delta\theta / T_r`.
 
 The construction parallels the Kepler turning radii and frequencies of
-`TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Kepler.Basic` and
-`TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Kepler.Frequency`.
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Kepler.Basic` and
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.CentralForce.Kepler.Frequency`.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Sections 8 and 50.
-* H. Goldstein, C. Poole, J. Safko, *Classical Mechanics*, 3rd ed., Addison-Wesley, 2002,
+* H. Goldstein, C. Poole, J. Safko, _Classical Mechanics_, 3rd ed., Addison-Wesley, 2002,
   Chapter 3 and Section 10.8.
 -/
 
@@ -94,13 +100,14 @@ namespace TauCeti
 /-! ### Turning radii -/
 
 /-- The periapsis radius of an isotropic oscillator orbit, the smaller positive root of
-`U_ℓ(r) = E`. Its physical domain is `m > 0`, `ν > 0`, `ℓ ≠ 0` and `ν |ℓ| ≤ E`. -/
+$`U_{\mathcal{l}}(r) = E`. Its physical domain is $`m > 0`, $`\nu > 0`, $`\mathcal{l} \ne 0` and
+$`\nu |\mathcal{l}| \le E`. -/
 def isotropicOscillatorPeriapsisRadius (m ν ℓ E : ℝ) : ℝ :=
   √((E - √(E ^ 2 - ν ^ 2 * ℓ ^ 2)) / (m * ν ^ 2))
 
 /-- The apoapsis radius of an isotropic oscillator orbit, the larger positive root of
-`U_ℓ(r) = E`, on the same energy domain as `isotropicOscillatorPeriapsisRadius`. At the circular
-energy the two radii agree. -/
+$`U_{\mathcal{l}}(r) = E`, on the same energy domain as {name}`isotropicOscillatorPeriapsisRadius`.
+At the circular energy the two radii agree. -/
 def isotropicOscillatorApoapsisRadius (m ν ℓ E : ℝ) : ℝ :=
   √((E + √(E ^ 2 - ν ^ 2 * ℓ ^ 2)) / (m * ν ^ 2))
 
@@ -117,7 +124,7 @@ theorem isotropicOscillatorApoapsisRadius_def (m ν ℓ E : ℝ) :
 variable {m ν ℓ E r : ℝ}
 
 /-- Completing the square in the effective potential of the isotropic oscillator about its
-minimum value `ν |ℓ|`. -/
+minimum value $`\nu |\mathcal{l}|`. -/
 theorem effectivePotential_isotropicOscillator_sub_min (hm : m ≠ 0) (hr : r ≠ 0) :
     effectivePotential m ℓ (fun r ↦ m * ν ^ 2 * r ^ 2 / 2) r - ν * |ℓ| =
       (m * ν * r ^ 2 - |ℓ|) ^ 2 / (2 * m * r ^ 2) := by
@@ -125,27 +132,29 @@ theorem effectivePotential_isotropicOscillator_sub_min (hm : m ≠ 0) (hr : r �
   field_simp
   ring
 
-/-- Every noncollision radius has effective energy at least `ν |ℓ|`. -/
+/-- Every noncollision radius has effective energy at least $`\nu |\mathcal{l}|`. -/
 theorem effectivePotential_isotropicOscillator_min_le (hm : 0 < m) (hr : r ≠ 0) :
     ν * |ℓ| ≤ effectivePotential m ℓ (fun r ↦ m * ν ^ 2 * r ^ 2 / 2) r := by
   have h := effectivePotential_isotropicOscillator_sub_min (ν := ν) (ℓ := ℓ) hm.ne' hr
   have : 0 ≤ (m * ν * r ^ 2 - |ℓ|) ^ 2 / (2 * m * r ^ 2) := by positivity
   linarith
 
-/-- The discriminant in the turning-radius formulas, written with the circular energy `ν |ℓ|`. -/
+/-- The discriminant in the turning-radius formulas, written with the circular energy
+$`\nu |\mathcal{l}|`. -/
 private theorem isotropicOscillator_discriminant_eq (ν ℓ E : ℝ) :
     E ^ 2 - ν ^ 2 * ℓ ^ 2 = E ^ 2 - (ν * |ℓ|) ^ 2 := by
   rw [mul_pow, sq_abs]
 
-/-- The square root in the turning-radius formulas is real on the energy domain and at most `E`,
-so both roots in `r²` are nonnegative. -/
+/-- The square root in the turning-radius formulas is real on the energy domain and at most
+{lean}`E`, so both roots in $`r^2` are nonnegative. -/
 private theorem isotropicOscillator_sqrt_discriminant_bounds (hν : 0 < ν) (hmin : ν * |ℓ| ≤ E) :
     0 ≤ E ^ 2 - ν ^ 2 * ℓ ^ 2 ∧ √(E ^ 2 - ν ^ 2 * ℓ ^ 2) ≤ E := by
   have hνℓ : 0 ≤ ν * |ℓ| := mul_nonneg hν.le (abs_nonneg ℓ)
   rw [isotropicOscillator_discriminant_eq]
   exact ⟨by nlinarith, (sqrt_le_left (hνℓ.trans hmin)).2 (by nlinarith)⟩
 
-/-- For `ℓ ≠ 0` the square root in the turning-radius formulas is strictly less than `E`. -/
+/-- For $`\mathcal{l} \ne 0` the square root in the turning-radius formulas is strictly less than
+{lean}`E`. -/
 private theorem isotropicOscillator_sqrt_discriminant_lt (hν : 0 < ν) (hℓ : ℓ ≠ 0)
     (hmin : ν * |ℓ| ≤ E) : √(E ^ 2 - ν ^ 2 * ℓ ^ 2) < E := by
   have hνℓ : 0 < ν * |ℓ| := mul_pos hν (abs_pos.2 hℓ)
@@ -159,7 +168,8 @@ private theorem isotropicOscillator_sqrt_discriminant_pos (hν : 0 ≤ ν) (hmin
   rw [isotropicOscillator_discriminant_eq]
   exact sqrt_pos.2 (by nlinarith)
 
-/-- At the circular energy `ν |ℓ|` the discriminant in the turning-radius formulas vanishes. -/
+/-- At the circular energy $`\nu |\mathcal{l}|` the discriminant in the turning-radius formulas
+vanishes. -/
 private theorem isotropicOscillator_discriminant_circular (ν ℓ : ℝ) :
     (ν * |ℓ|) ^ 2 - ν ^ 2 * ℓ ^ 2 = 0 := by
   rw [isotropicOscillator_discriminant_eq, sub_self]
@@ -175,7 +185,7 @@ theorem isotropicOscillatorApoapsisRadius_nonneg (m ν ℓ E : ℝ) :
   sqrt_nonneg _
 
 /-- For zero angular momentum and nonnegative energy the periapsis radius is the collision
-radius `0`. -/
+radius $`0`. -/
 theorem isotropicOscillatorPeriapsisRadius_zero (m ν : ℝ) (hE : 0 ≤ E) :
     isotropicOscillatorPeriapsisRadius m ν 0 E = 0 := by
   simp [isotropicOscillatorPeriapsisRadius_def, sqrt_sq hE]
@@ -205,8 +215,8 @@ theorem isotropicOscillatorPeriapsisRadius_lt_apoapsisRadius (hm : 0 < m) (hν :
     sqrt_lt_sqrt_iff_of_pos (div_pos (by linarith) hden), div_lt_div_iff_of_pos_right hden]
   linarith
 
-/-- Vieta's formulas for the squares of the constructed turning radii, the roots in `r²` of
-`(m ν)² r⁴ - 2 m E r² + ℓ² = 0`. -/
+/-- Vieta's formulas for the squares of the constructed turning radii, the roots in $`r^2` of
+$`(m \nu)^2 r^4 - 2 m E r^2 + \mathcal{l}^2 = 0`. -/
 private theorem isotropicOscillator_turningRadii_vieta (hm : 0 < m) (hν : 0 < ν)
     (hmin : ν * |ℓ| ≤ E) :
     (isotropicOscillatorPeriapsisRadius m ν ℓ E ^ 2 +
@@ -226,8 +236,8 @@ private theorem isotropicOscillator_turningRadii_vieta (hm : 0 < m) (hν : 0 < �
   · field_simp
     linear_combination -hs2
 
-/-- Factoring the turning-point polynomial `(m ν)² r⁴ - 2 m E r² + ℓ²` by the squares of the two
-turning radii. -/
+/-- Factoring the turning-point polynomial $`(m \nu)^2 r^4 - 2 m E r^2 + \mathcal{l}^2` by the
+squares of the two turning radii. -/
 private theorem isotropicOscillator_radialPolynomial_eq (hm : 0 < m) (hν : 0 < ν)
     (hmin : ν * |ℓ| ≤ E) (r : ℝ) :
     (m * ν) ^ 2 * r ^ 4 - 2 * m * E * r ^ 2 + ℓ ^ 2 =
@@ -244,7 +254,7 @@ private theorem effectivePotential_isotropicOscillator_sub (hm : m ≠ 0) (hr : 
   field_simp
   ring
 
-/-- The effective potential minus the energy is a positive multiple of the quadratic in `r²`
+/-- The effective potential minus the energy is a positive multiple of the quadratic in $`r^2`
 factored by the squares of the turning radii. -/
 private theorem effectivePotential_isotropicOscillator_sub_eq_mul (hm : 0 < m) (hν : 0 < ν)
     (hmin : ν * |ℓ| ≤ E) (hr : r ≠ 0) :
@@ -256,8 +266,8 @@ private theorem effectivePotential_isotropicOscillator_sub_eq_mul (hm : 0 < m) (
     isotropicOscillator_radialPolynomial_eq hm hν hmin, mul_div_right_comm]
 
 /-- The only positive turning points of the isotropic oscillator are its periapsis and
-apoapsis. For `ℓ = 0` the periapsis radius is the collision radius `0`
-(`isotropicOscillatorPeriapsisRadius_zero`), so the apoapsis is then the only positive turning
+apoapsis. For $`\mathcal{l} = 0` the periapsis radius is the collision radius $`0`
+({name}`isotropicOscillatorPeriapsisRadius_zero`), so the apoapsis is then the only positive turning
 point. -/
 theorem effectivePotential_isotropicOscillator_eq_iff (hm : 0 < m) (hν : 0 < ν)
     (hmin : ν * |ℓ| ≤ E) (hr : 0 < r) :
@@ -278,8 +288,8 @@ theorem effectivePotential_isotropicOscillator_eq_iff (hm : 0 < m) (hν : 0 < ν
   rw [key, mul_eq_zero, sub_eq_zero, sub_eq_zero, pow_left_inj₀ hr.le h₁ two_ne_zero,
     pow_left_inj₀ hr.le h₂ two_ne_zero]
 
-/-- At an energy `E ≥ ν |ℓ|` the allowed positive radii of the isotropic oscillator form exactly
-the closed interval between the turning radii. -/
+/-- At an energy $`E \ge \nu |\mathcal{l}|` the allowed positive radii of the isotropic oscillator
+form exactly the closed interval between the turning radii. -/
 theorem effectivePotential_isotropicOscillator_le_iff (hm : 0 < m) (hν : 0 < ν)
     (hmin : ν * |ℓ| ≤ E) (hr : 0 < r) :
     effectivePotential m ℓ (fun r ↦ m * ν ^ 2 * r ^ 2 / 2) r ≤ E ↔
@@ -301,14 +311,16 @@ theorem effectivePotential_isotropicOscillator_le_iff (hm : 0 < m) (hν : 0 < ν
   rw [key, sub_mul_sub_nonpos_iff _ (pow_le_pow_left₀ h₁ hle 2), mem_Icc,
     pow_le_pow_iff_left₀ h₁ hr.le two_ne_zero, pow_le_pow_iff_left₀ hr.le h₂ two_ne_zero]
 
-/-- At the circular energy `ν |ℓ|` the radicand of both turning radii is `|ℓ| / (m ν)`. -/
+/-- At the circular energy $`\nu |\mathcal{l}|` the radicand of both turning radii is
+$`|\mathcal{l}| / (m \nu)`. -/
 private theorem isotropicOscillator_circular_div (m ν ℓ : ℝ) :
     ν * |ℓ| / (m * ν ^ 2) = |ℓ| / (m * ν) := by
   rcases eq_or_ne ν 0 with rfl | hν
   · simp
   · field_simp
 
-/-- At the circular energy `ν |ℓ|` the periapsis is the circular radius `√(|ℓ| / (m ν))`. -/
+/-- At the circular energy $`\nu |\mathcal{l}|` the periapsis is the circular radius
+$`\sqrt{|\mathcal{l}| / (m \nu)}`. -/
 @[simp]
 theorem isotropicOscillatorPeriapsisRadius_circular :
     isotropicOscillatorPeriapsisRadius m ν ℓ (ν * |ℓ|) = √(|ℓ| / (m * ν)) := by
@@ -322,9 +334,10 @@ theorem isotropicOscillatorApoapsisRadius_circular :
   rw [isotropicOscillatorApoapsisRadius_def, isotropicOscillator_discriminant_circular, sqrt_zero,
     add_zero, isotropicOscillator_circular_div]
 
-/-- **The radial action of the isotropic oscillator on its whole energy domain.** For `m > 0`,
-`ν > 0`, `ℓ ≠ 0` and `E ≥ ν |ℓ|`, the radial action between the constructed turning radii is
-`(E / ν - |ℓ|) / 2`. At the circular energy `E = ν |ℓ|` both sides vanish. -/
+/-- *The radial action of the isotropic oscillator on its whole energy domain.* For $`m > 0`,
+$`\nu > 0`, $`\mathcal{l} \ne 0` and $`E \ge \nu |\mathcal{l}|`, the radial action between the
+constructed turning radii is $`(E / \nu - |\mathcal{l}|) / 2`. At the circular energy
+$`E = \nu |\mathcal{l}|` both sides vanish. -/
 theorem isotropicOscillator_radialAction_turningRadii (hm : 0 < m) (hν : 0 < ν) (hℓ : ℓ ≠ 0)
     (hmin : ν * |ℓ| ≤ E) :
     radialAction m (fun r ↦ m * ν ^ 2 * r ^ 2 / 2) ℓ E
@@ -351,9 +364,9 @@ theorem isotropicOscillator_radialAction_turningRadii (hm : 0 < m) (hν : 0 < ν
 
 /-! ### The energy in action variables and its frequencies -/
 
-/-- The isotropic oscillator energy `ν (2 I_r + |I_θ|)` as a function of the radial action
-`I.1` and the **signed** angular action `I.2`. Its physical action domain has `0 ≤ I.1` and
-`I.2 ≠ 0`. -/
+/-- The isotropic oscillator energy $`\nu (2 I_r + |I_{\theta}|)` as a function of the radial action
+{lean}`I.1` and the *signed* angular action {lean}`I.2`. Its physical action domain has
+{lean}`0 ≤ I.1` and {lean}`I.2 ≠ 0`. -/
 def isotropicOscillatorActionHamiltonian (ν : ℝ) (I : ℝ × ℝ) : ℝ :=
   ν * (2 * I.1 + |I.2|)
 
@@ -361,9 +374,10 @@ def isotropicOscillatorActionHamiltonian (ν : ℝ) (I : ℝ × ℝ) : ℝ :=
 theorem isotropicOscillatorActionHamiltonian_def (ν : ℝ) (I : ℝ × ℝ) :
     isotropicOscillatorActionHamiltonian ν I = ν * (2 * I.1 + |I.2|) := (rfl)
 
-/-- **The isotropic oscillator energy in terms of the actions.** Between two distinct turning
-points `0 < r₁ < r₂` of an isotropic oscillator orbit with `m > 0` and `ν > 0`,
-`E = ν (2 I_r + |ℓ|)`, where `I_r` is the radial action and `|ℓ|` the angular action. -/
+/-- *The isotropic oscillator energy in terms of the actions.* Between two distinct turning points
+$`0 < r_1 < r_2` of an isotropic oscillator orbit with $`m > 0` and $`\nu > 0`,
+$`E = \nu (2 I_r + |\mathcal{l}|)`, where $`I_r` is the radial action and $`|\mathcal{l}|` the
+angular action. -/
 theorem isotropicOscillatorActionHamiltonian_radialAction {r₁ r₂ : ℝ} (hm : 0 < m) (hν : 0 < ν)
     (h₁ : 0 < r₁) (hlt : r₁ < r₂) (hr₁ : 2 * m * (E - m * ν ^ 2 * r₁ ^ 2 / 2) = ℓ ^ 2 / r₁ ^ 2)
     (hr₂ : 2 * m * (E - m * ν ^ 2 * r₂ ^ 2 / 2) = ℓ ^ 2 / r₂ ^ 2) :
@@ -374,8 +388,9 @@ theorem isotropicOscillatorActionHamiltonian_radialAction {r₁ r₂ : ℝ} (hm 
   field_simp
   ring
 
-/-- The energy is `ν (2 I_r + |ℓ|)` on the whole energy domain `E ≥ ν |ℓ|`, including the
-circular endpoint, with `I_r` taken between the constructed turning radii. -/
+/-- The energy is $`\nu (2 I_r + |\mathcal{l}|)` on the whole energy domain
+$`E \ge \nu |\mathcal{l}|`, including the circular endpoint, with $`I_r` taken between the
+constructed turning radii. -/
 theorem isotropicOscillatorActionHamiltonian_radialAction_turningRadii (hm : 0 < m) (hν : 0 < ν)
     (hℓ : ℓ ≠ 0) (hmin : ν * |ℓ| ≤ E) :
     isotropicOscillatorActionHamiltonian ν
@@ -401,19 +416,20 @@ theorem hasFDerivAt_isotropicOscillatorActionHamiltonian (ν : ℝ) {I : ℝ × 
   (((hasFDerivAt_fst.const_smul (2 : ℝ)).add (hasFDerivAt_snd.abs hℓ)).const_smul
     ν).congr_of_eventuallyEq (.of_forall fun _ ↦ by simp [isotropicOscillatorActionHamiltonian_def])
 
-/-- The radial frequency is `2 ν`, for every angular action. -/
+/-- The radial frequency is $`2 \nu`, for every angular action. -/
 theorem hasDerivAt_isotropicOscillatorActionHamiltonian_fst (ν ℓ J : ℝ) :
     HasDerivAt (fun r ↦ isotropicOscillatorActionHamiltonian ν (r, ℓ)) (2 * ν) J :=
   ((((hasDerivAt_id J).const_mul 2).add_const |ℓ|).const_mul ν).congr_deriv (by ring)
 
-/-- The angular frequency is `sign(ℓ) ν` on each component `ℓ ≠ 0`. -/
+/-- The angular frequency is $`\operatorname{sign}(\mathcal{l}) \nu` on each component
+$`\mathcal{l} \ne 0`. -/
 theorem hasDerivAt_isotropicOscillatorActionHamiltonian_snd (ν J : ℝ) {ℓ : ℝ} (hℓ : ℓ ≠ 0) :
     HasDerivAt (fun l ↦ isotropicOscillatorActionHamiltonian ν (J, l))
       ((SignType.sign ℓ : ℝ) * ν) ℓ :=
   (((hasDerivAt_abs hℓ).const_add (2 * J)).const_mul ν).congr_deriv (by ring)
 
-/-- The angular frequency is `sign(ℓ) ν`. At `ℓ = 0`, where the energy is not differentiable in
-the angular action, both sides are `0`. -/
+/-- The angular frequency is $`\operatorname{sign}(\mathcal{l}) \nu`. At $`\mathcal{l} = 0`, where
+the energy is not differentiable in the angular action, both sides are $`0`. -/
 theorem deriv_isotropicOscillatorActionHamiltonian_snd (ν J ℓ : ℝ) :
     deriv (fun l ↦ isotropicOscillatorActionHamiltonian ν (J, l)) ℓ =
       (SignType.sign ℓ : ℝ) * ν := by
@@ -421,7 +437,8 @@ theorem deriv_isotropicOscillatorActionHamiltonian_snd (ν J ℓ : ℝ) :
     deriv_abs]
   ring
 
-/-- **The signed isotropic oscillator resonance**: `2 Ω_θ = sign(ℓ) Ω_r`. -/
+/-- *The signed isotropic oscillator resonance*:
+$`2 \Omega_{\theta} = \operatorname{sign}(\mathcal{l}) \Omega_r`. -/
 theorem two_mul_deriv_isotropicOscillatorActionHamiltonian_snd_eq_sign_mul (ν J ℓ : ℝ) :
     2 * deriv (fun l ↦ isotropicOscillatorActionHamiltonian ν (J, l)) ℓ =
       (SignType.sign ℓ : ℝ) * deriv (fun r ↦ isotropicOscillatorActionHamiltonian ν (r, ℓ)) J := by
@@ -429,8 +446,8 @@ theorem two_mul_deriv_isotropicOscillatorActionHamiltonian_snd_eq_sign_mul (ν J
     (hasDerivAt_isotropicOscillatorActionHamiltonian_fst ν ℓ J).deriv]
   ring
 
-/-- The radial frequency agrees with the angular frequency `2π / T_r` of the radial oscillation,
-where `T_r` is the radial period quadrature. -/
+/-- The radial frequency agrees with the angular frequency $`2\pi / T_r` of the radial oscillation,
+where $`T_r` is the radial period quadrature. -/
 theorem deriv_isotropicOscillatorActionHamiltonian_fst_eq_div_radialPeriod {r₁ r₂ : ℝ}
     (hm : 0 < m) (hν : 0 < ν) (h₁ : 0 < r₁) (hlt : r₁ < r₂)
     (hr₁ : 2 * m * (E - m * ν ^ 2 * r₁ ^ 2 / 2) = ℓ ^ 2 / r₁ ^ 2)
@@ -443,7 +460,7 @@ theorem deriv_isotropicOscillatorActionHamiltonian_fst_eq_div_radialPeriod {r₁
   field_simp
 
 /-- The signed angular frequency is the total polar angle swept in one radial period divided by
-that period. `apsidalAngle` describes only half of the oscillation. -/
+that period. {name}`apsidalAngle` describes only half of the oscillation. -/
 theorem deriv_isotropicOscillatorActionHamiltonian_snd_eq_div_radialPeriod {r₁ r₂ : ℝ}
     (hm : 0 < m) (hν : 0 < ν) (h₁ : 0 < r₁) (hlt : r₁ < r₂)
     (hr₁ : 2 * m * (E - m * ν ^ 2 * r₁ ^ 2 / 2) = ℓ ^ 2 / r₁ ^ 2)

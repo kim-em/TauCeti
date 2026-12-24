@@ -19,89 +19,96 @@ import TauCeti.Analysis.Fourier.MixedWirtinger
 import TauCeti.Analysis.Fourier.Wirtinger
 import TauCeti.Analysis.InnerProductSpace.CompleteSquare
 import TauCeti.Geometry.Symplectic.CompatibleMetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer cylinders and strips of small autonomous Hamiltonians are time-independent
 
-Let `(V, ω)` be a symplectic vector space whose inner product is the metric `g = ω(·, J ·)` of a
-constant compatible almost complex structure `J`, and let `H : V → ℝ` be an autonomous
-Hamiltonian. For the cylindrical perturbation `K = H dt` the Floer equation reads
-`∂s u + J (∂t u - X_H(u)) = 0`. Its solutions that do not depend on `t` are the gradient lines of
-`H` (`TauCeti.Geometry.Symplectic.Floer.TimeIndependent.Basic`). This file proves a converse,
-both for cylinders and for strips: a solution whose derivative is small relative to the
-Hamiltonian is independent of `t`, and so is a gradient line. This is the analytic step behind
-the identification of the Floer cylinders of a small Morse Hamiltonian, and of the Floer strips
-between a Lagrangian and its image under a small Hamiltonian, with gradient trajectories.
+Let $`(V, \omega)` be a symplectic vector space whose inner product is the metric
+$`g = \omega(\cdot, J \cdot)` of a constant compatible almost complex structure $`J`, and let
+$`H : V \to \mathbb{R}` be an autonomous Hamiltonian. For the cylindrical perturbation $`K = H\,dt`
+the Floer equation reads $`\partial s u + J (\partial t u - X_H(u)) = 0`. Its solutions that do not
+depend on $`t` are the gradient lines of $`H`
+({module}`TauCeti.Geometry.Symplectic.Floer.TimeIndependent.Basic`). This file proves a converse,
+both for cylinders and for strips: a solution whose derivative is small relative to the Hamiltonian
+is independent of $`t`, and so is a gradient line. This is the analytic step behind the
+identification of the Floer cylinders of a small Morse Hamiltonian, and of the Floer strips between
+a Lagrangian and its image under a small Hamiltonian, with gradient trajectories.
 
-The smallness condition couples `H` and the solution. Let `H` be `C³` with `‖dX_H‖ ≤ a` and
-`‖d²X_H‖ ≤ c` everywhere, and let `u` be `C³` with `‖du‖ ≤ M`.
+The smallness condition couples $`H` and the solution. Let $`H` be $`C^3` with $`\|dX_H\| \le a` and
+$`\|d^2X_H\| \le c` everywhere, and let $`u` be $`C^3` with $`\|du\| \le M`.
 
-* **Cylinders.** If `u` has period one in `t`, `a < 2π` and `c M < 2 (2π - a)²`, then
-  `u(s, t) = u(s, 0)`
-  (`TauCeti.SymplecticForm.eq_comp_fst_of_isComplexLinearMap_perturbedFDeriv`), and
-  `γ(s) = u(s, 0)` solves `γ' = ∇H(γ)`
-  (`TauCeti.SymplecticForm.hasDerivAt_gradient_of_isComplexLinearMap_perturbedFDeriv`).
-* **Strips.** Let `L` be an isotropic subspace, for instance a Lagrangian one, along which the
-  gradient of `H` is tangent to `L`. If `u` solves the Floer equation on the strip `ℝ × [0, 1]`
-  with boundary values `u(s, 0), u(s, 1) ∈ L`, `a < π` and `c M < 2 (π - a)²`, then
-  `u(s, t) = u(s, 0)` on the strip
-  (`TauCeti.SymplecticForm.eqOn_comp_fst_of_isComplexLinearMap_perturbedFDeriv_of_isIsotropic`),
-  and `γ(s) = u(s, 0)` is again a gradient line in `L`
-  (`SymplecticForm.hasDerivAt_gradient_of_isComplexLinearMap_perturbedFDeriv_of_isIsotropic`).
-  In the cotangent model `V × V` with the zero section `L = V × {0}` and `H(q, p) = h(q)`, the
-  gradient `(∇h(q), 0)` is tangent to `L`. This is the setting of Floer's comparison of the Floer
-  complex of the zero section and its image under the time-one flow of `X_H`, the graph of `-dh`,
-  with the Morse complex of `h`.
+* *Cylinders.* If $`u` has period one in $`t`, $`a < 2\pi` and $`c M < 2 (2\pi - a)^2`, then
+  $`u(s, t) = u(s, 0)`
+  ({forward}`TauCeti.SymplecticForm.eq_comp_fst_of_isComplexLinearMap_perturbedFDeriv`), and
+  $`\gamma(s) = u(s, 0)` solves $`\gamma' = \nabla H(\gamma)`
+  ({forward}`TauCeti.SymplecticForm.hasDerivAt_gradient_of_isComplexLinearMap_perturbedFDeriv`).
+* *Strips.* Let $`L` be an isotropic subspace, for instance a Lagrangian one, along which the
+  gradient of $`H` is tangent to $`L`. If $`u` solves the Floer equation on the strip
+  $`\mathbb{R} \times [0, 1]` with boundary values $`u(s, 0), u(s, 1) \in L`, $`a < \pi` and
+  $`c M < 2 (\pi - a)^2`, then $`u(s, t) = u(s, 0)` on the strip
+  ({forward}`TauCeti.SymplecticForm.eqOn_comp_fst_of_isComplexLinearMap_perturbedFDeriv_of_isIsotropic`),
+  and $`\gamma(s) = u(s, 0)` is again a gradient line in $`L`
+  ({forward (full := TauCeti.SymplecticForm.hasDerivAt_gradient_of_isComplexLinearMap_perturbedFDeriv_of_isIsotropic)}`SymplecticForm.hasDerivAt_gradient_of_isComplexLinearMap_perturbedFDeriv_of_isIsotropic`).
+  In the cotangent model $`V \times V` with the zero section $`L = V \times \{0\}` and
+  $`H(q, p) = h(q)`, the gradient $`(\nabla h(q), 0)` is tangent to $`L`. This is the setting of
+  Floer's comparison of the Floer complex of the zero section and its image under the time-one flow
+  of $`X_H`, the graph of $`-dh`, with the Morse complex of $`h`.
 
 No finite energy, limits at the ends or nondegeneracy are assumed.
 
-**The argument.** Differentiating the Floer equation in `t`, the derivative `ξ = ∂t u` solves
-the linearized equation `∂s ξ = -J ∂t ξ + S ξ` with `S = J dX_H(u)`. Since `J X_H` is the
-gradient of `H`, the operator `S` is the Hessian of `H` along `u`, so it is symmetric, and `J` is
-skew-adjoint. The slice energy `f(s) = ∫₀¹ ‖ξ(s, t)‖² dt` then satisfies
+*The argument.* Differentiating the Floer equation in $`t`, the derivative $`\xi = \partial t u`
+solves the linearized equation $`\partial s \xi = -J \partial t \xi + S \xi` with $`S = J\,dX_H(u)`.
+Since $`J X_H` is the gradient of $`H`, the operator $`S` is the Hessian of $`H` along $`u`, so it
+is symmetric, and $`J` is skew-adjoint. The slice energy $`f(s) = \int_0^1 \|\xi(s, t)\|^2\,dt` then
+satisfies
 
-`f'' = 4 ∫₀¹ ‖∂s ξ‖² + 2 ∫₀¹ ⟪ξ, (∂s S) ξ⟫ + 2 [⟪J ξ, ∂s ξ⟫]₀¹`,
+$`f'' = 4 \int_0^1 \|\partial s \xi\|^2 + 2 \int_0^1 \langle \xi, (\partial s S) \xi \rangle + 2 \left[\langle J \xi, \partial s \xi \rangle\right]_0^1`,
 
-after an integration by parts in `t`. For a cylinder the boundary term cancels by periodicity, and
-each slice `t ↦ ξ(s, t)` is the derivative of a loop, so it has mean zero and Wirtinger's
-inequality for loops (`TauCeti.integral_norm_sq_le_of_integral_eq_zero`) bounds `∫₀¹ ‖∂t ξ‖²`
-below by `(2π)² f(s)`. For a strip the Floer equation puts `J ξ` and `J ∂s ξ` in `L` on the
-boundary, so the boundary term vanishes because `L` is isotropic. The boundary values of `ξ` lie
-in `Lᗮ` and the integral of each slice is `u(s, 1) - u(s, 0) ∈ L`, so the Poincaré inequality with
-mixed boundary conditions
-(`TauCeti.mul_integral_norm_sq_le_integral_norm_sq_of_mem_of_integral_mem_orthogonal`) bounds
-`∫₀¹ ‖∂t ξ‖²` below by `π² f(s)`. Writing `C` for `2π`, respectively `π`, this bounds
-`∫₀¹ ‖∂s ξ‖² = ∫₀¹ ‖∂t ξ - dX_H(u) ξ‖²` below by `(C - a)² f`, and `‖∂s S‖ ≤ c M`. Hence
-`f'' ≥ (4 (C - a)² - 2 c M) f` with a positive constant. A nonnegative bounded function with
-`f'' ≥ κ f`, `κ > 0`, is convex and bounded, hence zero
-(`TauCeti.eq_zero_of_hasDerivAt_of_mul_le_of_bddAbove`). So `ξ = 0`. This step only uses that `ξ`
-is a bounded solution of the linearized equation along `u` whose slices satisfy the Wirtinger-type
-bound `C² ∫₀¹ ‖ξ‖² ≤ ∫₀¹ ‖∂t ξ‖²` and whose boundary term `⟪J ξ, ∂s ξ⟫` takes equal values at
-`t = 0` and `t = 1`.
+after an integration by parts in $`t`. For a cylinder the boundary term cancels by periodicity, and
+each slice $`t \mapsto \xi(s, t)` is the derivative of a loop, so it has mean zero and Wirtinger's
+inequality for loops ({name}`TauCeti.integral_norm_sq_le_of_integral_eq_zero`) bounds
+$`\int_0^1 \|\partial t \xi\|^2` below by $`(2\pi)^2 f(s)`. For a strip the Floer equation puts
+$`J \xi` and $`J \partial s \xi` in $`L` on the boundary, so the boundary term vanishes because $`L`
+is isotropic. The boundary values of $`\xi` lie in $`L^\perp` and the integral of each slice is
+$`u(s, 1) - u(s, 0) \in L`, so the Poincaré inequality with mixed boundary conditions
+({name}`TauCeti.mul_integral_norm_sq_le_integral_norm_sq_of_mem_of_integral_mem_orthogonal`) bounds
+$`\int_0^1 \|\partial t \xi\|^2` below by $`\pi^2 f(s)`. Writing $`C` for $`2\pi`, respectively
+$`\pi`, this bounds $`\int_0^1 \|\partial s \xi\|^2 = \int_0^1 \|\partial t \xi - dX_H(u) \xi\|^2`
+below by $`(C - a)^2 f`, and $`\|\partial s S\| \le c M`. Hence $`f'' \ge (4 (C - a)^2 - 2 c M) f`
+with a positive constant. A nonnegative bounded function with $`f'' \ge \kappa f`, $`\kappa > 0`, is
+convex and bounded, hence zero ({name}`TauCeti.eq_zero_of_hasDerivAt_of_mul_le_of_bddAbove`). So
+$`\xi = 0`. This step only uses that $`\xi` is a bounded solution of the linearized equation along
+$`u` whose slices satisfy the Wirtinger-type bound
+$`C^2 \int_0^1 \|\xi\|^2 \le \int_0^1 \|\partial t \xi\|^2` and whose boundary term
+$`\langle J \xi, \partial s \xi \rangle` takes equal values at $`t = 0` and $`t = 1`.
 
-**The linearized operator.** That step is a statement about the linearized Floer operator
-`D_u ξ = ∂s ξ + J (∂t ξ - dX_H(u) ξ)` of `K = H dt` (`TauCeti.SymplecticForm.floerLinearization`).
-If `H` is `C³` with `‖dX_H‖ ≤ a < 2π` and `‖d²X_H‖ ≤ c`, and `u` is a `C¹` map with `‖du‖ ≤ M`,
-where `c M < 2 (2π - a)²`, then a bounded `C²` section `ξ` of period one in `t` whose slices have
-mean zero and with `D_u ξ = 0` everywhere vanishes
-(`TauCeti.SymplecticForm.eq_zero_of_floerLinearization_eq_zero`). Its consequences for the kernel of
-`D_u` along a time-independent cylinder are in
-`TauCeti.Geometry.Symplectic.Floer.TimeIndependent.Linearization`.
+*The linearized operator.* That step is a statement about the linearized Floer operator
+$`D_u \xi = \partial s \xi + J (\partial t \xi - dX_H(u) \xi)` of $`K = H\,dt`
+({name}`TauCeti.SymplecticForm.floerLinearization`). If $`H` is $`C^3` with $`\|dX_H\| \le a < 2\pi`
+and $`\|d^2X_H\| \le c`, and $`u` is a $`C^1` map with $`\|du\| \le M`, where
+$`c M < 2 (2\pi - a)^2`, then a bounded $`C^2` section $`\xi` of period one in $`t` whose slices
+have mean zero and with $`D_u \xi = 0` everywhere vanishes
+({forward}`TauCeti.SymplecticForm.eq_zero_of_floerLinearization_eq_zero`). Its consequences for the
+kernel of $`D_u` along a time-independent cylinder are in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.TimeIndependent.Linearization`.
 
-The constant structure `J` covers flat targets. On a torus `V / Λ` with a flat compatible
-structure, a Floer cylinder whose loops are contractible lifts to a solution on `V` of period one
-in `t`, for the lifted `Λ`-periodic Hamiltonian. Domain- or target-dependent structures, for which
-the linearized operator acquires derivatives of `J`, are not treated here. For a small multiple `εH`
-of `H` and cylinders of finite energy in a compact set, the bound on `du` holds uniformly, so that
-these cylinders are time-independent
-(`TauCeti.Geometry.Symplectic.Floer.TimeIndependent.SmallMultiple`).
+The constant structure $`J` covers flat targets. On a torus $`V / \Lambda` with a flat compatible
+structure, a Floer cylinder whose loops are contractible lifts to a solution on $`V` of period one
+in $`t`, for the lifted $`\Lambda`-periodic Hamiltonian. Domain- or target-dependent structures, for
+which the linearized operator acquires derivatives of $`J`, are not treated here. For a small
+multiple $`\varepsilon H` of $`H` and cylinders of finite energy in a compact set, the bound on
+$`du` holds uniformly, so that these cylinders are time-independent
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.TimeIndependent.SmallMultiple`).
 
 ## References
 
-* A. Floer, *Witten's complex and infinite dimensional Morse theory*, J. Differential Geom.
-  **30** (1989), 207–221.
+* A. Floer, _Witten's complex and infinite dimensional Morse theory_, J. Differential Geom.
+  *30* (1989), 207–221.
 * D. Salamon and E. Zehnder, *Morse theory for periodic solutions of Hamiltonian systems and the
-  Maslov index*, Comm. Pure Appl. Math. **45** (1992), 1303–1360.
+  Maslov index*, Comm. Pure Appl. Math. *45* (1992), 1303–1360.
 -/
 
 public section
@@ -116,13 +123,13 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 section Derivatives
 
-/-- Applying the constant structure `J` commutes with differentiation. -/
+/-- Applying the constant structure {lean}`J` commutes with differentiation. -/
 private theorem hasFDerivAt_apply {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
     {f : W → V} {f' : W →L[ℝ] V} {z : W} (hf : HasFDerivAt f f' z) :
     HasFDerivAt (fun y ↦ J (f y)) (J.toLinearMap.toContinuousLinearMap.comp f') z :=
   J.toLinearMap.toContinuousLinearMap.hasFDerivAt.comp z hf
 
-/-- The Floer equation of `K = H dt`, solved for `∂s u`. -/
+/-- The Floer equation of $`K = H\,dt`, solved for $`\partial s u`. -/
 private theorem fderiv_apply_real_eq {z : ℝ × ℝ}
     (hfl : IsComplexLinearMap (AlmostComplexStructure.product ℝ) J
       (ω.perturbedFDeriv (fun _ _ ↦ 0) (fun _ ↦ H) u z : ℝ × ℝ →ₗ[ℝ] V)) :
@@ -132,8 +139,9 @@ private theorem fderiv_apply_real_eq {z : ℝ × ℝ}
     stdComplexLineImag_eq, map_sub] at hfl
   linear_combination (norm := module) hfl
 
-/-- **The linearized equation of `∂t u`.** If `u` solves the Floer equation of `K = H dt` near
-`z`, the derivative `ξ = ∂t u` solves `∂s ξ + J ∂t ξ - J dX_H(u) ξ = 0` at `z`. -/
+/-- *The linearized equation of $`\partial t u`.* If {lean}`u` solves the Floer equation of
+$`K = H\,dt` near {lean}`z`, the derivative $`\xi = \partial t u` solves
+$`\partial s \xi + J \partial t \xi - J\,dX_H(u) \xi = 0` at {lean}`z`. -/
 private theorem fderiv_imag_apply_real (hH : ContDiff ℝ 2 H) (hu : ContDiff ℝ 2 u) {z : ℝ × ℝ}
     (hfl : ∀ᶠ y in 𝓝 z, IsComplexLinearMap (AlmostComplexStructure.product ℝ) J
       (ω.perturbedFDeriv (fun _ _ ↦ 0) (fun _ ↦ H) u y : ℝ × ℝ →ₗ[ℝ] V)) :
@@ -158,8 +166,10 @@ private theorem fderiv_imag_apply_real (hH : ContDiff ℝ 2 H) (hu : ContDiff �
   rw [h.fderiv]
   simp
 
-/-- **The equation of `∂s ξ`.** If `ξ` solves `∂s ξ = -J ∂t ξ + J dX_H(u) ξ` near `z`, then
-`η = ∂s ξ` solves `∂s η = -J ∂t η + J (d²X_H(u)(∂s u) ξ) + J dX_H(u) η` at `z`. -/
+/-- *The equation of $`\partial s \xi`.* If {lean}`ξ` solves
+$`\partial s \xi = -J \partial t \xi + J\,dX_H(u) \xi` near {lean}`z`, then $`\eta = \partial s \xi`
+solves $`\partial s \eta = -J \partial t \eta + J (d^2X_H(u)(\partial s u) \xi) + J\,dX_H(u) \eta`
+at {lean}`z`. -/
 private theorem fderiv_real_apply_real (hH : ContDiff ℝ 3 H) (hu : Differentiable ℝ u)
     {ξ : ℝ × ℝ → V} (hξ : ContDiff ℝ 2 ξ) {z : ℝ × ℝ}
     (hξeq : ∀ᶠ y in 𝓝 z, fderiv ℝ ξ y (1, 0) =
@@ -196,15 +206,18 @@ section Slice
 variable {ξ : ℝ × ℝ → V}
 
 omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] in
-/-- A property of the points of the open strip `ℝ × (0, 1)` holds near each of them. -/
+/-- A property of the points of the open strip $`\mathbb{R} \times (0, 1)` holds near each of them.
+-/
 private theorem eventually_nhds_of_mem_Ioo {P : ℝ × ℝ → Prop}
     (hP : ∀ y : ℝ × ℝ, y.2 ∈ Ioo (0 : ℝ) 1 → P y) {z : ℝ × ℝ} (hz : z.2 ∈ Ioo (0 : ℝ) 1) :
     ∀ᶠ y in 𝓝 z, P y :=
   Filter.mem_of_superset ((isOpen_Ioo.preimage continuous_snd).mem_nhds hz) fun y hy ↦ hP y hy
 
-/-- **The lower bound for `∂s ξ`.** Let the slice `t ↦ ξ(s, t)` satisfy the Wirtinger-type bound
-`C² ∫₀¹ ‖ξ‖² ≤ ∫₀¹ ‖∂t ξ‖²` with `0 < C`, and let `ξ` solve `∂s ξ = -J ∂t ξ + J dX_H(u) ξ` on it
-for `0 < t < 1`. If `‖dX_H‖ ≤ a ≤ C`, then `(C - a)² ∫₀¹ ‖ξ(s, t)‖² dt ≤ ∫₀¹ ‖∂s ξ(s, t)‖² dt`. -/
+/-- *The lower bound for $`\partial s \xi`.* Let the slice $`t \mapsto \xi(s, t)` satisfy the
+Wirtinger-type bound $`C^2 \int_0^1 \|\xi\|^2 \le \int_0^1 \|\partial t \xi\|^2` with $`0 < C`, and
+let {lean}`ξ` solve $`\partial s \xi = -J \partial t \xi + J\,dX_H(u) \xi` on it for $`0 < t < 1`.
+If $`\|dX_H\| \le a \le C`, then
+$`(C - a)^2 \int_0^1 \|\xi(s, t)\|^2\,dt \le \int_0^1 \|\partial s \xi(s, t)\|^2\,dt`. -/
 private theorem mul_integral_norm_sq_slice_le (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) {a C : ℝ}
     (ha0 : 0 ≤ a) (hC : 0 < C) (haC : a ≤ C)
     (ha : ∀ x, ‖fderiv ℝ (ω.hamiltonianVectorField H) x‖ ≤ a) (hξ : ContDiff ℝ 1 ξ) {s : ℝ}
@@ -245,7 +258,8 @@ private theorem mul_integral_norm_sq_slice_le (hg : ∀ v w, ω v (J w) = ⟪v, 
   rw [← mul_assoc, hid] at hmul
   linarith
 
-/-- The integrand `t ↦ ⟪ξ, J (d²X_H(u)(∂s u) ξ)⟫` of the curvature term is continuous. -/
+/-- The integrand $`t \mapsto \langle \xi, J (d^2X_H(u)(\partial s u) \xi) \rangle` of the curvature
+term is continuous. -/
 private theorem continuous_inner_apply_fderiv_fderiv_hamiltonianVectorField (hH : ContDiff ℝ 3 H)
     (hu : ContDiff ℝ 1 u) (hξ : ContDiff ℝ 1 ξ) (s : ℝ) :
     Continuous fun t ↦ ⟪ξ (s, t), J (fderiv ℝ (fderiv ℝ (ω.hamiltonianVectorField H))
@@ -258,8 +272,10 @@ private theorem continuous_inner_apply_fderiv_fderiv_hamiltonianVectorField (hH 
     (((hd2X.comp (hu.continuous.comp (.prodMk_right s))).clm_apply
       (continuous_fderiv_apply_slice_right hu s (1, 0))).clm_apply hcξ))
 
-/-- **The bound for the curvature of `dX_H` along `u`.** If `‖d²X_H‖ ≤ c` and `‖du‖ ≤ M` on the
-slice `{s} × [0, 1]`, then `-c M ∫₀¹ ‖ξ‖² ≤ ∫₀¹ ⟪ξ, J (d²X_H(u)(∂s u) ξ)⟫`. -/
+/-- *The bound for the curvature of $`dX_H` along {lean}`u`.* If $`\|d^2X_H\| \le c` and
+$`\|du\| \le M` on the slice $`\{s\} \times [0, 1]`, then
+$`-c M \int_0^1 \|\xi\|^2 \le \int_0^1 \langle \xi, J (d^2X_H(u)(\partial s u) \xi) \rangle`.
+-/
 private theorem neg_mul_integral_norm_sq_slice_le (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) {c M : ℝ}
     (hH : ContDiff ℝ 3 H)
     (hc : ∀ x, ‖fderiv ℝ (fderiv ℝ (ω.hamiltonianVectorField H)) x‖ ≤ c)
@@ -287,10 +303,12 @@ private theorem neg_mul_integral_norm_sq_slice_le (hg : ∀ v w, ω v (J w) = �
   rw [ω.norm_apply_eq_norm_of_apply_apply_self_eq_inner fun v ↦ hg v v] at hin
   nlinarith [mul_le_mul_of_nonneg_left hLξ (norm_nonneg (ξ (s, t)))]
 
-/-- **The pointwise identity behind the second variation of the slice energy.** If `ξ` solves
-`∂s ξ = -J ∂t ξ + J dX_H(u) ξ` near `z`, then, with `η = ∂s ξ`,
-`⟪ξ, ∂s η⟫ + ‖η‖² = 2 ‖η‖² + ⟪ξ, J (d²X_H(u)(∂s u) ξ)⟫ + ∂t ⟪J ξ, η⟫` at `z`. This is where the
-symmetry of `J dX_H(u)` and the skew-adjointness of `J` enter. -/
+/-- *The pointwise identity behind the second variation of the slice energy.* If {lean}`ξ` solves
+$`\partial s \xi = -J \partial t \xi + J\,dX_H(u) \xi` near {lean}`z`, then, with
+$`\eta = \partial s \xi`,
+$`\langle \xi, \partial s \eta \rangle + \|\eta\|^2 = 2 \|\eta\|^2 + \langle \xi, J (d^2X_H(u)(\partial s u) \xi) \rangle + \partial t \langle J \xi, \eta \rangle`
+at {lean}`z`. This is where the symmetry of $`J\,dX_H(u)` and the skew-adjointness of {lean}`J`
+enter. -/
 private theorem inner_fderiv_real_real_add_norm_sq_eq (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hH : ContDiff ℝ 3 H) (hu : Differentiable ℝ u) (hξ : ContDiff ℝ 2 ξ) {z : ℝ × ℝ}
     (hξeq : ∀ᶠ y in 𝓝 z, fderiv ℝ ξ y (1, 0) =
@@ -323,10 +341,11 @@ private theorem inner_fderiv_real_real_add_norm_sq_eq (hg : ∀ v w, ω v (J w) 
     at hnorm ⊢
   linarith
 
-/-- **The second variation of the slice energy.** If `ξ` solves `∂s ξ = -J ∂t ξ + J dX_H(u) ξ` on
-the open strip `ℝ × (0, 1)`, then, with `η = ∂s ξ`,
-`∫₀¹ (⟪ξ, ∂s η⟫ + ‖η‖²) = 2 ∫₀¹ ‖η‖² + ∫₀¹ ⟪ξ, J (d²X_H(u)(∂s u) ξ)⟫ + [⟪J ξ, η⟫]₀¹`. The
-difference of the integrands is the `t`-derivative of `⟪J ξ, η⟫`. -/
+/-- *The second variation of the slice energy.* If {lean}`ξ` solves
+$`\partial s \xi = -J \partial t \xi + J\,dX_H(u) \xi` on the open strip
+$`\mathbb{R} \times (0, 1)`, then, with $`\eta = \partial s \xi`,
+$`\int_0^1 (\langle \xi, \partial s \eta \rangle + \|\eta\|^2) = 2 \int_0^1 \|\eta\|^2 + \int_0^1 \langle \xi, J (d^2X_H(u)(\partial s u) \xi) \rangle + \left[\langle J \xi, \eta \rangle\right]_0^1`.
+The difference of the integrands is the $`t`-derivative of $`\langle J \xi, \eta \rangle`. -/
 private theorem integral_inner_fderiv_slice_eq (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hH : ContDiff ℝ 3 H) (hu : ContDiff ℝ 1 u) (hξ : ContDiff ℝ 2 ξ)
     (hξeq : ∀ z : ℝ × ℝ, z.2 ∈ Ioo (0 : ℝ) 1 → fderiv ℝ ξ z (1, 0) =
@@ -369,12 +388,13 @@ private theorem integral_inner_fderiv_slice_eq (hg : ∀ v w, ω v (J w) = ⟪v,
     intervalIntegral.integral_add ((hA₁.intervalIntegrable 0 1).const_mul 2)
       (hA₂.intervalIntegrable 0 1), intervalIntegral.integral_const_mul]
 
-/-- **Bounded solutions of the linearized equation vanish.** Let `ξ` be a `C²` solution of
-`∂s ξ = -J ∂t ξ + J dX_H(u) ξ` on the open strip `ℝ × (0, 1)`, bounded by `B` on the closed
-strip. Suppose that its slices satisfy the Wirtinger-type bound `C² ∫₀¹ ‖ξ‖² ≤ ∫₀¹ ‖∂t ξ‖²` and
-that the boundary term `⟪J ξ, ∂s ξ⟫` takes the same value at `t = 0` and at `t = 1`. If
-`‖dX_H‖ ≤ a < C`, `‖d²X_H‖ ≤ c`, `‖du‖ ≤ M` on the closed strip and `c M < 2 (C - a)²`, then `ξ`
-vanishes on the closed strip. -/
+/-- *Bounded solutions of the linearized equation vanish.* Let {lean}`ξ` be a $`C^2` solution of
+$`\partial s \xi = -J \partial t \xi + J\,dX_H(u) \xi` on the open strip
+$`\mathbb{R} \times (0, 1)`, bounded by {lean}`B` on the closed strip. Suppose that its slices
+satisfy the Wirtinger-type bound $`C^2 \int_0^1 \|\xi\|^2 \le \int_0^1 \|\partial t \xi\|^2` and
+that the boundary term $`\langle J \xi, \partial s \xi \rangle` takes the same value at $`t = 0` and
+at $`t = 1`. If $`\|dX_H\| \le a < C`, $`\|d^2X_H\| \le c`, $`\|du\| \le M` on the closed strip and
+$`c M < 2 (C - a)^2`, then {lean}`ξ` vanishes on the closed strip. -/
 private theorem eq_zero_of_fderiv_apply_real_eq_of_mul_integral_le
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) {a c M B C : ℝ} (hH : ContDiff ℝ 3 H)
     (ha : ∀ x, ‖fderiv ℝ (ω.hamiltonianVectorField H) x‖ ≤ a)
@@ -426,8 +446,9 @@ private theorem eq_zero_of_fderiv_apply_real_eq_of_mul_integral_le
     continuousOn_const
   simpa using hIcc ht
 
-/-- **Wirtinger's inequality on the slices of a cylinder.** If `ξ` has period one in `t` and mean
-zero on every slice, then `(2π)² ∫₀¹ ‖ξ(s, t)‖² dt ≤ ∫₀¹ ‖∂t ξ(s, t)‖² dt`. -/
+/-- *Wirtinger's inequality on the slices of a cylinder.* If {lean}`ξ` has period one in $`t` and
+mean zero on every slice, then
+$`(2\pi)^2 \int_0^1 \|\xi(s, t)\|^2\,dt \le \int_0^1 \|\partial t \xi(s, t)\|^2\,dt`. -/
 private theorem mul_integral_norm_sq_slice_le_of_periodic (hξ : ContDiff ℝ 1 ξ)
     (hper : ∀ s t, ξ (s, t + 1) = ξ (s, t)) (hmean : ∀ s, ∫ t in (0 : ℝ)..1, ξ (s, t) = 0)
     (s : ℝ) :
@@ -440,10 +461,10 @@ private theorem mul_integral_norm_sq_slice_le_of_periodic (hξ : ContDiff ℝ 1 
     le_div_iff₀ (by positivity)] at h
   linarith
 
-/-- **Bounded solutions of the linearized equation with mean-zero slices vanish.** Let `ξ` be a
-bounded `C²` solution of `∂s ξ = -J ∂t ξ + J dX_H(u) ξ`, of period one in `t`, whose slices
-`t ↦ ξ(s, t)` have mean zero. If `‖dX_H‖ ≤ a < 2π`, `‖d²X_H‖ ≤ c`, `‖du‖ ≤ M` and
-`c M < 2 (2π - a)²`, then `ξ = 0`. -/
+/-- *Bounded solutions of the linearized equation with mean-zero slices vanish.* Let {lean}`ξ` be a
+bounded $`C^2` solution of $`\partial s \xi = -J \partial t \xi + J\,dX_H(u) \xi`, of period one in
+$`t`, whose slices $`t \mapsto \xi(s, t)` have mean zero. If $`\|dX_H\| \le a < 2\pi`,
+$`\|d^2X_H\| \le c`, $`\|du\| \le M` and $`c M < 2 (2\pi - a)^2`, then $`\xi = 0`. -/
 private theorem eq_zero_of_fderiv_apply_real_eq (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) {a c M B : ℝ}
     (hH : ContDiff ℝ 3 H) (ha : ∀ x, ‖fderiv ℝ (ω.hamiltonianVectorField H) x‖ ≤ a)
     (hc : ∀ x, ‖fderiv ℝ (fderiv ℝ (ω.hamiltonianVectorField H)) x‖ ≤ c)
@@ -476,12 +497,13 @@ section Main
 
 variable {a c M : ℝ}
 
-/-- **Floer cylinders of a small autonomous Hamiltonian are time-independent.** Let the inner
-product of `V` be the metric `ω(·, J ·)` of a constant compatible almost complex structure `J`,
-and let `H` be a `C³` autonomous Hamiltonian with `‖dX_H‖ ≤ a < 2π` and `‖d²X_H‖ ≤ c`. Let `u` be
-a `C³` solution of the Floer equation `∂s u + J (∂t u - X_H(u)) = 0` of `K = H dt`, of period one
-in `t`, with `‖du‖ ≤ M`. If `c M < 2 (2π - a)²`, then `u` does not depend on `t`:
-`u(s, t) = u(s, 0)`. -/
+/-- *Floer cylinders of a small autonomous Hamiltonian are time-independent.* Let the inner product
+of {lean}`V` be the metric $`\omega(\cdot, J \cdot)` of a constant compatible almost complex
+structure {lean}`J`, and let {lean}`H` be a $`C^3` autonomous Hamiltonian with
+$`\|dX_H\| \le a < 2\pi` and $`\|d^2X_H\| \le c`. Let {lean}`u` be a $`C^3` solution of the Floer
+equation $`\partial s u + J (\partial t u - X_H(u)) = 0` of $`K = H\,dt`, of period one in $`t`,
+with $`\|du\| \le M`. If $`c M < 2 (2\pi - a)^2`, then {lean}`u` does not depend on $`t`:
+$`u(s, t) = u(s, 0)`. -/
 theorem eq_comp_fst_of_isComplexLinearMap_perturbedFDeriv (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hH : ContDiff ℝ 3 H) (ha : ∀ x, ‖fderiv ℝ (ω.hamiltonianVectorField H) x‖ ≤ a)
     (hc : ∀ x, ‖fderiv ℝ (fderiv ℝ (ω.hamiltonianVectorField H)) x‖ ≤ c)
@@ -509,10 +531,11 @@ theorem eq_comp_fst_of_isComplexLinearMap_perturbedFDeriv (hg : ∀ v w, ω v (J
     simpa [ξ, hzero (s, t)] using hasDerivAt_slice_right (hu1.differentiable one_ne_zero (s, t))
   exact is_const_of_deriv_eq_zero (fun t ↦ (hd t).differentiableAt) (fun t ↦ (hd t).deriv) t 0
 
-/-- **Floer cylinders of a small autonomous Hamiltonian are gradient lines.** Under the hypotheses
-of `TauCeti.SymplecticForm.eq_comp_fst_of_isComplexLinearMap_perturbedFDeriv`, the curve
-`γ(s) = u(s, 0)` is an upward gradient line of `H`, `γ' = ∇H(γ)`, for the metric `ω(·, J ·)`. That
-`u(s, t) = γ(s)` is `TauCeti.SymplecticForm.eq_comp_fst_of_isComplexLinearMap_perturbedFDeriv`. -/
+/-- *Floer cylinders of a small autonomous Hamiltonian are gradient lines.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.eq_comp_fst_of_isComplexLinearMap_perturbedFDeriv`, the curve
+$`\gamma(s) = u(s, 0)` is an upward gradient line of {lean}`H`, $`\gamma' = \nabla H(\gamma)`, for
+the metric $`\omega(\cdot, J \cdot)`. That $`u(s, t) = \gamma(s)` is
+{name}`TauCeti.SymplecticForm.eq_comp_fst_of_isComplexLinearMap_perturbedFDeriv`. -/
 theorem hasDerivAt_gradient_of_isComplexLinearMap_perturbedFDeriv
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hH : ContDiff ℝ 3 H)
     (ha : ∀ x, ‖fderiv ℝ (ω.hamiltonianVectorField H) x‖ ≤ a)
@@ -542,12 +565,13 @@ section Linearization
 
 variable {a c M B : ℝ} {ξ : ℝ × ℝ → V}
 
-/-- **Bounded kernel elements with mean-zero slices vanish.** Let the inner product of `V` be the
-metric `ω(·, J ·)` of a constant compatible almost complex structure `J`, let `H` be a `C³`
-autonomous Hamiltonian with `‖dX_H‖ ≤ a < 2π` and `‖d²X_H‖ ≤ c`, and let `u` be a `C¹` map with
-`‖du‖ ≤ M`, where `c M < 2 (2π - a)²`. If a bounded `C²` section `ξ` of period one in `t`, whose
-slices `t ↦ ξ(s, t)` have mean zero, is in the kernel of the linearized Floer operator
-`D_u ξ = ∂s ξ + J (∂t ξ - dX_H(u) ξ)` of `K = H dt`, then `ξ = 0`. -/
+/-- *Bounded kernel elements with mean-zero slices vanish.* Let the inner product of {lean}`V` be
+the metric $`\omega(\cdot, J \cdot)` of a constant compatible almost complex structure {lean}`J`,
+let {lean}`H` be a $`C^3` autonomous Hamiltonian with $`\|dX_H\| \le a < 2\pi` and
+$`\|d^2X_H\| \le c`, and let {lean}`u` be a $`C^1` map with $`\|du\| \le M`, where
+$`c M < 2 (2\pi - a)^2`. If a bounded $`C^2` section {lean}`ξ` of period one in $`t`, whose slices
+$`t \mapsto \xi(s, t)` have mean zero, is in the kernel of the linearized Floer operator
+$`D_u \xi = \partial s \xi + J (\partial t \xi - dX_H(u) \xi)` of $`K = H\,dt`, then $`\xi = 0`. -/
 theorem eq_zero_of_floerLinearization_eq_zero (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hH : ContDiff ℝ 3 H) (ha : ∀ x, ‖fderiv ℝ (ω.hamiltonianVectorField H) x‖ ≤ a)
     (hc : ∀ x, ‖fderiv ℝ (fderiv ℝ (ω.hamiltonianVectorField H)) x‖ ≤ c)
@@ -566,9 +590,10 @@ section Strip
 
 variable {L : Submodule ℝ V} {a c M : ℝ}
 
-/-- **The boundary condition of `∂t u`.** Let `u` map the line `ℝ × {t}` into `L`, along which
-the gradient of `H` is tangent to `L`. If `u` solves the Floer equation of `K = H dt` at `(s, t)`,
-then `J ∂t u(s, t) ∈ L`. -/
+/-- *The boundary condition of $`\partial t u`.* Let {lean}`u` map the line
+$`\mathbb{R} \times \{t\}` into {lean}`L`, along which the gradient of {lean}`H` is tangent to
+{lean}`L`. If {lean}`u` solves the Floer equation of $`K = H\,dt` at $`(s, t)`, then
+$`J \partial t u(s, t) \in L`. -/
 private theorem apply_fderiv_apply_mem (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hHL : ∀ x ∈ L, ∇ H x ∈ L) (hu : Differentiable ℝ u) {s t : ℝ} (hut : ∀ s, u (s, t) ∈ L)
     (hfl : IsComplexLinearMap (AlmostComplexStructure.product ℝ) J
@@ -584,8 +609,8 @@ private theorem apply_fderiv_apply_mem (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     ((hasDerivAt_slice_left (hu (s, t))).hasFDerivAt.apply_mem_of_eventually_sub_mem
       L.isClosed_of_finiteDimensional (.of_forall fun y ↦ L.sub_mem (hut y) (hut s)) 1)
 
-/-- **The boundary term of a strip vanishes.** If `J ξ(s, t) ∈ L` for every `s`, for an isotropic
-subspace `L`, then `⟪J ξ, ∂s ξ⟫ = 0` at `(s, t)`. -/
+/-- *The boundary term of a strip vanishes.* If $`J \xi(s, t) \in L` for every {lean}`s`, for an
+isotropic subspace {lean}`L`, then $`\langle J \xi, \partial s \xi \rangle = 0` at $`(s, t)`. -/
 private theorem inner_apply_fderiv_eq_zero (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hL : ω.IsIsotropic L) {ξ : ℝ × ℝ → V} (hξ : Differentiable ℝ ξ) {t : ℝ}
     (hξt : ∀ s, J (ξ (s, t)) ∈ L) (s : ℝ) : ⟪J (ξ (s, t)), fderiv ℝ ξ (s, t) (1, 0)⟫ = 0 := by
@@ -596,9 +621,11 @@ private theorem inner_apply_fderiv_eq_zero (hg : ∀ v w, ω v (J w) = ⟪v, w�
   rw [← hg]
   exact isIsotropic_iff.1 hL _ (hξt s) _ hη
 
-/-- **The Poincaré inequality on the slices of a strip.** Let `u` be `C²` with boundary values
-`u(s, 0), u(s, 1)` in an isotropic subspace `L`, and let `ξ = ∂t u` satisfy `J ξ(s, 0) ∈ L` and
-`J ξ(s, 1) ∈ L`. Then `π² ∫₀¹ ‖ξ(s, t)‖² dt ≤ ∫₀¹ ‖∂t ξ(s, t)‖² dt`. -/
+/-- *The Poincaré inequality on the slices of a strip.* Let {lean}`u` be $`C^2` with boundary values
+$`u(s, 0), u(s, 1)` in an isotropic subspace {lean}`L`, and let $`\xi = \partial t u` satisfy
+$`J \xi(s, 0) \in L` and $`J \xi(s, 1) \in L`. Then
+$`\pi^2 \int_0^1 \|\xi(s, t)\|^2\,dt \le \int_0^1 \|\partial t \xi(s, t)\|^2\,dt`.
+-/
 private theorem mul_integral_norm_sq_slice_le_of_isIsotropic (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hL : ω.IsIsotropic L) (hu : ContDiff ℝ 2 u) (hu0 : ∀ s, u (s, 0) ∈ L)
     (hu1 : ∀ s, u (s, 1) ∈ L) (s : ℝ) (h0 : J (fderiv ℝ u (s, 0) (0, 1)) ∈ L)
@@ -624,14 +651,15 @@ private theorem mul_integral_norm_sq_slice_le_of_isIsotropic (hg : ∀ v w, ω v
     (continuous_fderiv_apply_slice_right hξ s (0, 1)).continuousOn (hperp h0) (hperp h1) hint
   simpa using h
 
-/-- **Floer strips of a small autonomous Hamiltonian are time-independent.** Let the inner
-product of `V` be the metric `ω(·, J ·)` of a constant compatible almost complex structure `J`,
-let `L` be an isotropic subspace, for instance a Lagrangian one, and let `H` be a `C³` autonomous
-Hamiltonian whose gradient is tangent to `L` along `L`, with `‖dX_H‖ ≤ a < π` and
-`‖d²X_H‖ ≤ c`. Let `u` be a `C³` map which on the strip `ℝ × [0, 1]` solves the Floer equation
-`∂s u + J (∂t u - X_H(u)) = 0` of `K = H dt`, with `‖du‖ ≤ M` and boundary values
-`u(s, 0), u(s, 1) ∈ L`. If `c M < 2 (π - a)²`, then `u` does not depend on `t` on the strip:
-`u(s, t) = u(s, 0)`. -/
+/-- *Floer strips of a small autonomous Hamiltonian are time-independent.* Let the inner product of
+{lean}`V` be the metric $`\omega(\cdot, J \cdot)` of a constant compatible almost complex structure
+{lean}`J`, let {lean}`L` be an isotropic subspace, for instance a Lagrangian one, and let {lean}`H`
+be a $`C^3` autonomous Hamiltonian whose gradient is tangent to {lean}`L` along {lean}`L`, with
+$`\|dX_H\| \le a < \pi` and $`\|d^2X_H\| \le c`. Let {lean}`u` be a $`C^3` map which on the strip
+$`\mathbb{R} \times [0, 1]` solves the Floer equation
+$`\partial s u + J (\partial t u - X_H(u)) = 0` of $`K = H\,dt`, with $`\|du\| \le M` and boundary
+values $`u(s, 0), u(s, 1) \in L`. If $`c M < 2 (\pi - a)^2`, then {lean}`u` does not depend on $`t`
+on the strip: $`u(s, t) = u(s, 0)`. -/
 theorem eqOn_comp_fst_of_isComplexLinearMap_perturbedFDeriv_of_isIsotropic
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hL : ω.IsIsotropic L) (hH : ContDiff ℝ 3 H)
     (hHL : ∀ x ∈ L, ∇ H x ∈ L) (ha : ∀ x, ‖fderiv ℝ (ω.hamiltonianVectorField H) x‖ ≤ a)
@@ -677,10 +705,10 @@ theorem eqOn_comp_fst_of_isComplexLinearMap_perturbedFDeriv_of_isIsotropic
   rw [h0, eq_comm, sub_eq_zero] at h
   exact h
 
-/-- **Floer strips of a small autonomous Hamiltonian are gradient lines.** Under the hypotheses of
-`TauCeti.SymplecticForm.eqOn_comp_fst_of_isComplexLinearMap_perturbedFDeriv_of_isIsotropic`, the
-boundary curve `γ(s) = u(s, 0)`, which lies in `L`, is an upward gradient line of `H`,
-`γ' = ∇H(γ)`, for the metric `ω(·, J ·)`. -/
+/-- *Floer strips of a small autonomous Hamiltonian are gradient lines.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.eqOn_comp_fst_of_isComplexLinearMap_perturbedFDeriv_of_isIsotropic`,
+the boundary curve $`\gamma(s) = u(s, 0)`, which lies in {lean}`L`, is an upward gradient line of
+{lean}`H`, $`\gamma' = \nabla H(\gamma)`, for the metric $`\omega(\cdot, J \cdot)`. -/
 theorem hasDerivAt_gradient_of_isComplexLinearMap_perturbedFDeriv_of_isIsotropic
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hL : ω.IsIsotropic L) (hH : ContDiff ℝ 3 H)
     (hHL : ∀ x ∈ L, ∇ H x ∈ L) (ha : ∀ x, ‖fderiv ℝ (ω.hamiltonianVectorField H) x‖ ≤ a)

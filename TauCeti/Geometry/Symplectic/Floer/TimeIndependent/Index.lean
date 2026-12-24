@@ -17,77 +17,88 @@ import TauCeti.Analysis.Normed.Operator.MethodOfContinuity
 import TauCeti.Geometry.Symplectic.CompatibleMetric
 import TauCeti.Geometry.Symplectic.Complex.InnerProductSpace
 import TauCeti.Geometry.Symplectic.Hamiltonian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cokernel and index of the linearized operator along a time-independent cylinder
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space with a compatible complex structure
-`J`, let `H = H_s : V → ℝ` be jointly `C²` Hamiltonians depending on `s ∈ ℝ` alone, such as an
-autonomous Hamiltonian or continuation data `K = H_s dt`, and `γ` a continuous curve with
-`‖dX_H(γ(s))‖ ≤ a < 2π` for every `s`, where `dX_H(γ(s))` stands for `dX_{H_s}(γ(s))`, and let
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space with a compatible complex
+structure $`J`, let $`H = H_s : V \to \mathbb{R}` be jointly $`C^2` Hamiltonians depending on
+$`s \in \mathbb{R}` alone, such as an autonomous Hamiltonian or continuation data $`K = H_s dt`, and
+$`\gamma` a continuous curve with $`\|dX_H(\gamma(s))\| \le a < 2\pi` for every $`s`, where
+$`dX_H(\gamma(s))` stands for $`dX_{H_s}(\gamma(s))`, and let
 
-`D ξ = ∂s ξ + J (∂t ξ - dX_H(γ(s)) ξ)`
+$`D \xi = \partial_s \xi + J (\partial_t \xi - dX_H(\gamma(s)) \xi)`
 
-be the Sobolev realization `W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)` of the linearized Floer operator
-of `K = H_s dt` along the time-independent cylinder `(s, t) ↦ γ(s)`
-(`TauCeti.SymplecticForm.floerSobolevOperator`). On the zero Fourier mode `D` is the Morse operator
-`M ζ = ζ' - J dX_H(γ) ζ` on `W^{1,2}(ℝ, V)` (`TauCeti.WeakDerivStep.trajectoryOperator`), and the
-nonzero modes carry no kernel; so `D` and `M` have the same kernel
-(`TauCeti.SymplecticForm.ker_floerSobolevOperator_eq_map_zeroModeL`). This file compares their
-cokernels, so that `D` and `M` are Fredholm together and have the same index. Only the statement on
-the zero mode of the range holds for a general compatible pair `(ω, J)`; the cokernel comparison,
-the Fredholm equivalence and the equality of indices are proved in a unitary trivialization, where
-`V = F` is a complex inner product space with `ω = Im ⟪·, ·⟫` and `J = i`.
+be the Sobolev realization $`W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)` of
+the linearized Floer operator of $`K = H_s dt` along the time-independent cylinder
+$`(s, t) \mapsto \gamma(s)` ({name}`TauCeti.SymplecticForm.floerSobolevOperator`). On the zero
+Fourier mode $`D` is the Morse operator $`M \zeta = \zeta' - J \, dX_H(\gamma) \zeta` on
+$`W^{1,2}(\mathbb{R}, V)` ({name}`TauCeti.WeakDerivStep.trajectoryOperator`), and the nonzero modes
+carry no kernel; so $`D` and $`M` have the same kernel
+({name}`TauCeti.SymplecticForm.ker_floerSobolevOperator_eq_map_zeroModeL`). This file compares their
+cokernels, so that $`D` and $`M` are Fredholm together and have the same index. Only the statement
+on the zero mode of the range holds for a general compatible pair $`(\omega, J)`; the cokernel
+comparison, the Fredholm equivalence and the equality of indices are proved in a unitary
+trivialization, where $`V = F` is a complex inner product space with
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle` and $`J = i`.
 
-* **The zero mode of the range.** The zero mode of `f ∈ L²(ℝ, V)` lies in the range of `D` exactly
-  when `f` lies in the range of `M`
-  (`TauCeti.SymplecticForm.zeroModeLp_mem_range_floerSobolevOperator_iff`), because `D` commutes
-  with the slice average and maps the zero mode of a path `ζ` to the zero mode of `M ζ`.
-* **The nonzero modes lie in the range.** In a unitary trivialization, where `V = F` is a complex
-  inner product space with `ω = Im ⟪·, ·⟫` and `J = i`, every section of `L²` whose slice average
-  vanishes is `D x` for some `x`
-  (`TauCeti.SymplecticForm.ker_sliceAverageLp_le_range_floerSobolevOperator`). This is the method of
-  continuity (`ContinuousLinearMap.surjective_iff_of_forall_norm_le_lineMap`) on the nonzero modes,
-  along the segment of Hamiltonians `(1 - τ) H + τ Q` from `H` to `Q(y) = (π / 2) ‖y‖²`. Along it
-  `‖dX(γ(s))‖` stays at most `max a π < 2π`, so the gap estimate on the nonzero modes
-  (`mul_sq_norm_le_mul_sq_norm_floerSobolevOperator_of_sliceAverageL_eq_zero`) holds uniformly.
-  At `τ = 1` the operator is `∂s + i ∂t - π`, the stationary cylinder operator over the orbit `0`
-  of `Q`, whose return map `exp (-π i) = -1` has no eigenvalue `1`; it is an isomorphism
-  `W^{1,2} ≃ L²` (`TauCeti.Floer.bijective_stationarySobolevOperator_neg_pi_smul_ofComplexModule`)
-  that commutes with the slice average, so it maps the nonzero modes onto the nonzero modes.
-* **The range and the cokernel.** Hence the range of `D` is the zero mode of the range of `M` plus
-  the nonzero modes (`TauCeti.SymplecticForm.range_floerSobolevOperator_eq_map_sup_ker`), `D` is
-  onto exactly when `M` is
-  (`TauCeti.SymplecticForm.surjective_floerSobolevOperator_iff_surjective_trajectoryOperator`), and
-  the zero mode induces an isomorphism of cokernels, so that they have the same dimension
-  (`finrank_quotient_range_floerSobolevOperator_eq_finrank_quotient_range_trajectoryOperator`).
-* **Fredholm property and index.** Together with the comparison of kernels, `D` is Fredholm exactly
-  when `M` is
-  (`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_iff_isFredholm_trajectoryOperator`), and
-  the two have the same index
-  (`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_index_trajectoryOperator`).
-* **The index between nondegenerate zeros.** When `H_s` is `H₋` near `s = -∞` and `H₊` near
-  `s = +∞`, and `γ` converges at `±∞` to points `p±` where `dX_{H±}` is injective, such as
-  nondegenerate critical points of `H±`, the index of the Morse operator is a difference of Morse
-  indices (`WeakDerivStep.index_trajectoryOperator_eq_finrank_pointSpectralSubspace_sub_finrank`),
-  and so is that of `D` (`index_floerSobolevOperator_eq_finrank_pointSpectralSubspace_sub_finrank`,
-  in the namespace `TauCeti.SymplecticForm`): it is `dim E⁻(H₋, p₋) - dim E⁻(H₊, p₊)`, where
-  `E⁻(G, p)` is the sum of the eigenspaces of `-i dX_G(p)`, the negative of the Hessian of `G` at
-  `p`, at negative eigenvalues.
+* *The zero mode of the range.* The zero mode of $`f \in L^2(\mathbb{R}, V)` lies in the range of
+  $`D` exactly when $`f` lies in the range of $`M`
+  ({forward}`TauCeti.SymplecticForm.zeroModeLp_mem_range_floerSobolevOperator_iff`), because $`D`
+  commutes with the slice average and maps the zero mode of a path $`\zeta` to the zero mode of
+  $`M \zeta`.
+* *The nonzero modes lie in the range.* In a unitary trivialization, where $`V = F` is a complex
+  inner product space with $`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle` and $`J = i`,
+  every section of $`L^2` whose slice average vanishes is $`D x` for some $`x`
+  ({forward}`TauCeti.SymplecticForm.ker_sliceAverageLp_le_range_floerSobolevOperator`). This is the
+  method of continuity ({name}`ContinuousLinearMap.surjective_iff_of_forall_norm_le_lineMap`) on the
+  nonzero modes, along the segment of Hamiltonians $`(1 - \tau) H + \tau Q` from $`H` to
+  $`Q(y) = (\pi / 2) \|y\|^2`. Along it $`\|dX(\gamma(s))\|` stays at most $`\max a \pi < 2\pi`, so
+  the gap estimate on the nonzero modes
+  ({name (full := TauCeti.SymplecticForm.mul_sq_norm_le_mul_sq_norm_floerSobolevOperator_of_sliceAverageL_eq_zero)}`mul_sq_norm_le_mul_sq_norm_floerSobolevOperator_of_sliceAverageL_eq_zero`)
+  holds uniformly. At $`\tau = 1` the operator is $`\partial s + i \partial t - \pi`, the stationary
+  cylinder operator over the orbit $`0` of $`Q`, whose return map $`\exp(-\pi(i)) = -1` has no
+  eigenvalue $`1`; it is an isomorphism $`W^{1,2} \simeq L^2`
+  ({name}`TauCeti.Floer.bijective_stationarySobolevOperator_neg_pi_smul_ofComplexModule`) that
+  commutes with the slice average, so it maps the nonzero modes onto the nonzero modes.
+* *The range and the cokernel.* Hence the range of $`D` is the zero mode of the range of $`M` plus
+  the nonzero modes ({forward}`TauCeti.SymplecticForm.range_floerSobolevOperator_eq_map_sup_ker`),
+  $`D` is onto exactly when $`M` is
+  ({forward}`TauCeti.SymplecticForm.surjective_floerSobolevOperator_iff_surjective_trajectoryOperator`),
+  and the zero mode induces an isomorphism of cokernels, so that they have the same dimension
+  ({forward (full := TauCeti.SymplecticForm.finrank_quotient_range_floerSobolevOperator_eq_finrank_quotient_range_trajectoryOperator)}`finrank_quotient_range_floerSobolevOperator_eq_finrank_quotient_range_trajectoryOperator`).
+* *Fredholm property and index.* Together with the comparison of kernels, $`D` is Fredholm exactly
+  when $`M` is
+  ({forward}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_iff_isFredholm_trajectoryOperator`),
+  and the two have the same index
+  ({forward}`TauCeti.SymplecticForm.index_floerSobolevOperator_eq_index_trajectoryOperator`).
+* *The index between nondegenerate zeros.* When $`H_s` is $`H_-` near $`s = -\infty` and $`H_+` near
+  $`s = +\infty`, and $`\gamma` converges at $`\pm\infty` to points $`p\pm` where $`dX_{H\pm}` is
+  injective, such as nondegenerate critical points of $`H\pm`, the index of the Morse operator is a
+  difference of Morse indices
+  ({name (full := TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_pointSpectralSubspace_sub_finrank)}`WeakDerivStep.index_trajectoryOperator_eq_finrank_pointSpectralSubspace_sub_finrank`),
+  and so is that of $`D`
+  ({forward (full := TauCeti.SymplecticForm.index_floerSobolevOperator_eq_finrank_pointSpectralSubspace_sub_finrank)}`index_floerSobolevOperator_eq_finrank_pointSpectralSubspace_sub_finrank`,
+  in the namespace {name}`TauCeti.SymplecticForm`): it is
+  $`\dim E^-(H_-, p_-) - \dim E^-(H_+, p_+)`, where $`E^-(G, p)` is the sum of the eigenspaces of
+  $`-i \, dX_G(p)`, the negative of the Hessian of $`G` at $`p`, at negative eigenvalues.
 
-So along a time-independent Floer cylinder of a `C²`-small autonomous Hamiltonian, a gradient line,
-in a unitary trivialization (`ω = Im ⟪·, ·⟫`, `J = i`), both the Fredholm index of the linearized
-Floer operator and its surjectivity, the regularity of the Floer cylinder, are those of the
-gradient line as a Morse trajectory.
+So along a time-independent Floer cylinder of a $`C^2`-small autonomous Hamiltonian, a gradient
+line, in a unitary trivialization ($`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`,
+$`J = i`), both the Fredholm index of the linearized Floer operator and its surjectivity, the
+regularity of the Floer cylinder, are those of the gradient line as a Morse trajectory.
 
 ## References
 
-* A. Floer, *Witten's complex and infinite dimensional Morse theory*, J. Differential Geom.
-  **30** (1989), 207–221.
+* A. Floer, _Witten's complex and infinite dimensional Morse theory_, J. Differential Geom.
+  *30* (1989), 207–221.
 * D. Salamon and E. Zehnder, *Morse theory for periodic solutions of Hamiltonian systems and the
-  Maslov index*, Comm. Pure Appl. Math. **45** (1992), 1303–1360, on the linearized operator at
+  Maslov index*, Comm. Pure Appl. Math. *45* (1992), 1303–1360, on the linearized operator at
   time-independent solutions of a small Hamiltonian.
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 5.2, the method of continuity.
 -/
 
@@ -107,12 +118,13 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {ω : SymplecticForm V} {J : AlmostComplexStructure V} {H : ℝ → V → ℝ} {γ : ℝ → V}
   {A : Lp (V →L[ℝ] V) ∞ (volume.restrict ((⊤ : TopologicalSpace.Opens ℝ) : Set ℝ))}
 
-/-- **The zero mode of the range of the linearized operator.** Let `H_s` be jointly `C²`
-Hamiltonians depending on `s` and `γ` a continuous curve along which `dX_{H_s}` is bounded, and let
-`A` be the `L∞` class of `s ↦ -J dX_{H_s}(γ(s))`. The zero mode of `f ∈ L²(ℝ, V)` lies in the range
-of the Sobolev realization of the linearized operator along the time-independent cylinder
-`(s, t) ↦ γ(s)` exactly when `f` lies in the range of the Morse operator `ζ ↦ ζ' - J dX_{H_s}(γ) ζ`
-on `W^{1,2}(ℝ, V)`. -/
+/-- *The zero mode of the range of the linearized operator.* Let $`H_s` be jointly $`C^2`
+Hamiltonians depending on $`s` and {lean}`γ` a continuous curve along which $`dX_{H_s}` is bounded,
+and let {lean}`A` be the $`L^\infty` class of $`s \mapsto -J \, dX_{H_s}(\gamma(s))`. The zero mode
+of $`f \in L^2(\mathbb{R}, V)` lies in the range of the Sobolev realization of the linearized
+operator along the time-independent cylinder $`(s, t) \mapsto \gamma(s)` exactly when {lean}`f` lies
+in the range of the Morse operator $`\zeta \mapsto \zeta' - J \, dX_{H_s}(\gamma) \zeta` on
+$`W^{1,2}(\mathbb{R}, V)`. -/
 theorem zeroModeLp_mem_range_floerSobolevOperator_iff (hH : ContDiff ℝ 2 (Function.uncurry H))
     (hγ : Continuous γ) {a : ℝ} (haγ : ∀ s, ‖fderiv ℝ (ω.hamiltonianVectorField (H s)) (γ s)‖ ≤ a)
     (hA : ⇑A =ᵐ[volume.restrict ((⊤ : TopologicalSpace.Opens ℝ) : Set ℝ)]
@@ -134,9 +146,9 @@ theorem zeroModeLp_mem_range_floerSobolevOperator_iff (hH : ContDiff ℝ 2 (Func
   · rintro ⟨u, rfl⟩
     exact ⟨zeroModeL V u, floerSobolevOperator_zeroModeL hH hγ haγ hA u⟩
 
-/-- Along a segment `(1 - τ) H_s + τ G_s` of jointly `C²` Hamiltonians depending on `s`, the Sobolev
-realization of the linearized operator along `(s, t) ↦ γ(s)` is affine in `τ`, as long as `dX_{H_s}`
-and `dX_{G_s}` are bounded along `γ`. -/
+/-- Along a segment $`(1 - \tau) H_s + \tau G_s` of jointly $`C^2` Hamiltonians depending on $`s`,
+the Sobolev realization of the linearized operator along $`(s, t) \mapsto \gamma(s)` is affine in
+{lean}`τ`, as long as $`dX_{H_s}` and $`dX_{G_s}` are bounded along {lean}`γ`. -/
 private theorem floerSobolevOperator_lineMap {G : ℝ → V → ℝ}
     (hH : ContDiff ℝ 2 (Function.uncurry H)) (hG : ContDiff ℝ 2 (Function.uncurry G))
     (hγ : Continuous γ) {a b : ℝ}
@@ -176,8 +188,8 @@ private theorem floerSobolevOperator_lineMap {G : ℝ → V → ℝ}
     smul_apply, coe_comp, Function.comp_apply]
   module
 
-/-- An `L²` jet in `W^{1,2}` whose `L²` slice average vanishes has vanishing slice average in
-`W^{1,2}`. -/
+/-- An $`L^2` jet in $`W^{1,2}` whose $`L^2` slice average vanishes has vanishing slice average in
+$`W^{1,2}`. -/
 private theorem sliceAverageL_mk_eq_zero {x : Lp (V × V × V) 2 stripMeasure}
     (hx : x ∈ H1 V ⊓ (sliceAverageLp : Lp (V × V × V) 2 stripMeasure →L[ℝ] _).ker) :
     sliceAverageL (⟨x, hx.1⟩ : H1 V) = 0 :=
@@ -185,9 +197,9 @@ private theorem sliceAverageL_mk_eq_zero {x : Lp (V × V × V) 2 stripMeasure}
     rw [coe_sliceAverageL]
     exact hx.2)
 
-/-- On the nonzero modes of `W^{1,2}`, read as `L²` jets with vanishing slice average, the
-first-order operator of the coefficient field of the linearized operator along `(s, t) ↦ γ(s)`
-takes values with vanishing slice average. -/
+/-- On the nonzero modes of $`W^{1,2}`, read as $`L^2` jets with vanishing slice average, the
+first-order operator of the coefficient field of the linearized operator along
+$`(s, t) \mapsto \gamma(s)` takes values with vanishing slice average. -/
 private theorem jetOperator_floerJetCoeff_mem_ker_sliceAverageLp (G : ℝ → V → ℝ)
     {x : Lp (V × V × V) 2 stripMeasure}
     (hx : x ∈ H1 V ⊓ (sliceAverageLp : Lp (V × V × V) 2 stripMeasure →L[ℝ] _).ker) :
@@ -200,9 +212,9 @@ private theorem jetOperator_floerJetCoeff_mem_ker_sliceAverageLp (G : ℝ → V 
   rw [LinearMap.mem_ker, ContinuousLinearMap.coe_coe]
   exact h.symm
 
-/-- A bijective linearized operator along `(s, t) ↦ γ(s)` maps the nonzero modes onto the nonzero
-modes: it commutes with the slice average, so the preimage of a section with vanishing slice
-average has vanishing slice average. -/
+/-- A bijective linearized operator along $`(s, t) \mapsto \gamma(s)` maps the nonzero modes onto
+the nonzero modes: it commutes with the slice average, so the preimage of a section with vanishing
+slice average has vanishing slice average. -/
 private theorem surjective_restrict_jetOperator_floerJetCoeff_of_bijective {G : ℝ → V → ℝ}
     (hG : Function.Bijective (ω.floerSobolevOperator 2
       (fun _ _ ↦ J.toLinearMap.toContinuousLinearMap) (fun _ _ ↦ 0) (fun z ↦ G z.1)
@@ -226,10 +238,10 @@ section Quadratic
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {J : AlmostComplexStructure V}
 
-/-- **The gap on the nonzero modes, without squares.** Under the hypotheses of
-`TauCeti.SymplecticForm.mul_sq_norm_le_mul_sq_norm_floerSobolevOperator_of_sliceAverageL_eq_zero`
-with `b < 2π`, an element `x` of `W^{1,2}` whose slice average vanishes satisfies
-`‖x‖ ≤ ((2π)² + 1) / (2π - b) ‖D x‖`. -/
+/-- *The gap on the nonzero modes, without squares.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.mul_sq_norm_le_mul_sq_norm_floerSobolevOperator_of_sliceAverageL_eq_zero`
+with $`b < 2\pi`, an element {lean}`x` of $`W^{1,2}` whose slice average vanishes satisfies
+$`\|x\| \le ((2\pi)^2 + 1) / (2\pi - b) \|D x\|`. -/
 private theorem norm_le_mul_norm_floerSobolevOperator_of_sliceAverageL_eq_zero
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) {H : ℝ → V → ℝ} {γ : ℝ → V}
     (hH : ContDiff ℝ 2 (Function.uncurry H))
@@ -252,9 +264,9 @@ private theorem norm_le_mul_norm_floerSobolevOperator_of_sliceAverageL_eq_zero
   rw [div_mul_eq_mul_div, le_div_iff₀ he]
   linarith
 
-/-- Along the segment `(1 - τ) H_s + τ Q`, `τ ∈ [0, 1]`, from Hamiltonians `H_s` with
-`‖dX_{H_s}(γ(s))‖ ≤ a` to `Q(y) = (π / 2) ‖y‖²`, the linearized vector fields along `γ` have norm
-at most `max a π`. -/
+/-- Along the segment $`(1 - \tau) H_s + \tau Q`, $`\tau \in [0, 1]`, from Hamiltonians $`H_s` with
+$`\|dX_{H_s}(\gamma(s))\| \le a` to $`Q(y) = (\pi / 2) \|y\|^2`, the linearized vector fields along
+{lean}`γ` have norm at most {lean}`max a π`. -/
 private theorem norm_fderiv_hamiltonianVectorField_segment_le (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     {H : ℝ → V → ℝ} {γ : ℝ → V} (hH : ContDiff ℝ 2 (Function.uncurry H)) {a : ℝ}
     (haγ : ∀ s, ‖fderiv ℝ (ω.hamiltonianVectorField (H s)) (γ s)‖ ≤ a) {τ : ℝ}
@@ -271,13 +283,13 @@ private theorem norm_fderiv_hamiltonianVectorField_segment_le (hg : ∀ v w, ω 
   nlinarith [le_max_left a π, le_max_right a π, hτ.1, hτ.2,
     mul_le_mul_of_nonneg_left (haγ s) (sub_nonneg.2 hτ.2), mul_le_mul_of_nonneg_left hQ hτ.1]
 
-/-- **The method of continuity on the nonzero modes.** Let the inner product of `V` be the metric
-`ω(·, J ·)`, let `H_s` be jointly `C²` Hamiltonians depending on `s` and `γ` a continuous curve with
-`‖dX_{H_s}(γ(s))‖ ≤ a < 2π`. If the linearized operator of the quadratic Hamiltonian
-`Q(y) = (π / 2) ‖y‖²` along `(s, t) ↦ γ(s)` is bijective, then every section of `L²` whose slice
-average vanishes lies in the range of the linearized operator of `H_s`. Along the segment
-`(1 - τ) H + τ Q` the gap estimate on the nonzero modes is uniform, with `max a π` in place of
-`a`. -/
+/-- *The method of continuity on the nonzero modes.* Let the inner product of {lean}`V` be the
+metric $`\omega(\cdot, J \cdot)`, let $`H_s` be jointly $`C^2` Hamiltonians depending on $`s` and
+{lean}`γ` a continuous curve with $`\|dX_{H_s}(\gamma(s))\| \le a < 2\pi`. If the linearized
+operator of the quadratic Hamiltonian $`Q(y) = (\pi / 2) \|y\|^2` along $`(s, t) \mapsto \gamma(s)`
+is bijective, then every section of $`L^2` whose slice average vanishes lies in the range of the
+linearized operator of $`H_s`. Along the segment $`(1 - \tau) H + \tau Q` the gap estimate on the
+nonzero modes is uniform, with {lean}`max a π` in place of {lean}`a`. -/
 private theorem ker_sliceAverageLp_le_range_floerSobolevOperator_of_bijective
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) {H : ℝ → V → ℝ} {γ : ℝ → V}
     (hH : ContDiff ℝ 2 (Function.uncurry H))
@@ -350,10 +362,11 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDim
   {ω : SymplecticForm F} {H : ℝ → F → ℝ} {γ : ℝ → F}
   {A : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : TopologicalSpace.Opens ℝ) : Set ℝ))}
 
-/-- **The linearized operator of the quadratic Hamiltonian.** For `Q(y) = (π / 2) ‖y‖²` and any
-curve `γ`, the Sobolev realization of the linearized operator along `(s, t) ↦ γ(s)` is the
-stationary cylinder operator `∂s + i ∂t - π` over the orbit `0` of `Q`. Its return map is
-`exp (-π i) = -1`, so it is an isomorphism `W^{1,2} ≃ L²`. -/
+/-- *The linearized operator of the quadratic Hamiltonian.* For $`Q(y) = (\pi / 2) \|y\|^2` and any
+curve {lean}`γ`, the Sobolev realization of the linearized operator along
+$`(s, t) \mapsto \gamma(s)` is the stationary cylinder operator $`\partial s + i \partial t - \pi`
+over the orbit $`0` of $`Q`. Its return map is $`\exp(-\pi(i)) = -1`, so it is an isomorphism
+$`W^{1,2} \simeq L^2`. -/
 private theorem bijective_floerSobolevOperator_quadratic (hω : ∀ v w, ω v w = (inner ℂ v w).im)
     (γ : ℝ → F) :
     Function.Bijective (ω.floerSobolevOperator 2
@@ -372,12 +385,13 @@ private theorem bijective_floerSobolevOperator_quadratic (hω : ∀ v w, ω v w 
   rw [floerSobolevOperator_def, hcoeff, ← Floer.stationarySobolevOperator_def]
   exact Floer.bijective_stationarySobolevOperator_neg_pi_smul_ofComplexModule
 
-/-- **The nonzero modes lie in the range of the linearized operator.** Let `F` be a
-finite-dimensional complex inner product space whose symplectic form `ω` is `Im ⟪·, ·⟫`, let `H_s`
-be jointly `C²` Hamiltonians depending on `s` and `γ` a continuous curve with
-`‖dX_{H_s}(γ(s))‖ ≤ a < 2π` for every `s`. Then every section of `L²(ℝ × S¹, F)` whose slice average
-vanishes is `D x` for some `x`, where `D` is the Sobolev realization of the linearized operator
-along `(s, t) ↦ γ(s)` for the complex structure `i`. -/
+/-- *The nonzero modes lie in the range of the linearized operator.* Let {lean}`F` be a
+finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, let $`H_s` be jointly $`C^2` Hamiltonians
+depending on $`s` and {lean}`γ` a continuous curve with $`\|dX_{H_s}(\gamma(s))\| \le a < 2\pi` for
+every $`s`. Then every section of $`L^2(\mathbb{R} \times S^1, F)` whose slice average vanishes is
+$`D x` for some {lean}`x`, where $`D` is the Sobolev realization of the linearized operator along
+$`(s, t) \mapsto \gamma(s)` for the complex structure $`i`. -/
 theorem ker_sliceAverageLp_le_range_floerSobolevOperator (hω : ∀ v w, ω v w = (inner ℂ v w).im)
     (hH : ContDiff ℝ 2 (Function.uncurry H)) (hγ : Continuous γ) {a : ℝ} (ha : a < 2 * π)
     (haγ : ∀ s, ‖fderiv ℝ (ω.hamiltonianVectorField (H s)) (γ s)‖ ≤ a) :
@@ -391,8 +405,8 @@ theorem ker_sliceAverageLp_le_range_floerSobolevOperator (hω : ∀ v w, ω v w 
     (bijective_floerSobolevOperator_quadratic hω γ)
 
 /-- Under the hypotheses of
-`TauCeti.SymplecticForm.ker_sliceAverageLp_le_range_floerSobolevOperator`, a section of `L²` and
-its slice average differ by an element of the range of the linearized operator. -/
+{name}`TauCeti.SymplecticForm.ker_sliceAverageLp_le_range_floerSobolevOperator`, a section of $`L^2`
+and its slice average differ by an element of the range of the linearized operator. -/
 private theorem sub_sliceAverageLp_mem_range_floerSobolevOperator
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) (hH : ContDiff ℝ 2 (Function.uncurry H))
     (hγ : Continuous γ) {a : ℝ}
@@ -405,13 +419,15 @@ private theorem sub_sliceAverageLp_mem_range_floerSobolevOperator
   rw [LinearMap.mem_ker, ContinuousLinearMap.coe_coe, map_sub, sliceAverageLp_sliceAverageLp,
     sub_self]
 
-/-- **The range of the linearized operator.** Let `F` be a finite-dimensional complex inner product
-space whose symplectic form `ω` is `Im ⟪·, ·⟫`, let `H_s` be jointly `C²` Hamiltonians depending on
-`s` and `γ` a continuous curve with `‖dX_{H_s}(γ(s))‖ ≤ a < 2π` for every `s`, and let `A` be the
-`L∞` class of `s ↦ -i dX_{H_s}(γ(s))`. The range of the Sobolev realization of the linearized
-operator along `(s, t) ↦ γ(s)` consists of the sections whose slice average is the zero mode of an
-element of the range of the Morse operator `ζ ↦ ζ' - i dX_{H_s}(γ) ζ`: it is the zero mode of that
-range plus the sections whose slice average vanishes. -/
+/-- *The range of the linearized operator.* Let {lean}`F` be a finite-dimensional complex inner
+product space whose symplectic form {lean}`ω` is $`\operatorname{Im} \langle \cdot, \cdot \rangle`,
+let $`H_s` be jointly $`C^2` Hamiltonians depending on $`s` and {lean}`γ` a continuous curve with
+$`\|dX_{H_s}(\gamma(s))\| \le a < 2\pi` for every $`s`, and let {lean}`A` be the $`L^\infty` class
+of $`s \mapsto -i \, dX_{H_s}(\gamma(s))`. The range of the Sobolev realization of the linearized
+operator along $`(s, t) \mapsto \gamma(s)` consists of the sections whose slice average is the zero
+mode of an element of the range of the Morse operator
+$`\zeta \mapsto \zeta' - i \, dX_{H_s}(\gamma) \zeta`: it is the zero mode of that range plus the
+sections whose slice average vanishes. -/
 theorem range_floerSobolevOperator_eq_map_sup_ker (hω : ∀ v w, ω v w = (inner ℂ v w).im)
     (hH : ContDiff ℝ 2 (Function.uncurry H)) (hγ : Continuous γ) {a : ℝ} (ha : a < 2 * π)
     (haγ : ∀ s, ‖fderiv ℝ (ω.hamiltonianVectorField (H s)) (γ s)‖ ≤ a)
@@ -442,13 +458,15 @@ theorem range_floerSobolevOperator_eq_map_sup_ker (hω : ∀ v w, ω v w = (inne
   · rintro _ ⟨f, hf, rfl⟩
     exact (zeroModeLp_mem_range_floerSobolevOperator_iff hH hγ haγ hA f).2 hf
 
-/-- **Surjectivity of the linearized operator is that of the Morse operator.** Let `F` be a
-finite-dimensional complex inner product space whose symplectic form `ω` is `Im ⟪·, ·⟫`, let `H_s`
-be jointly `C²` Hamiltonians depending on `s` and `γ` a continuous curve with
-`‖dX_{H_s}(γ(s))‖ ≤ a < 2π` for every `s`, and let `A` be the `L∞` class of `s ↦ -i dX_{H_s}(γ(s))`.
-The Sobolev realization of the linearized operator along `(s, t) ↦ γ(s)` maps `W^{1,2}(ℝ × S¹, F)`
-onto `L²(ℝ × S¹, F)` exactly when the Morse operator `ζ ↦ ζ' - i dX_{H_s}(γ) ζ` maps `W^{1,2}(ℝ, F)`
-onto `L²(ℝ, F)`. -/
+/-- *Surjectivity of the linearized operator is that of the Morse operator.* Let {lean}`F` be a
+finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, let $`H_s` be jointly $`C^2` Hamiltonians
+depending on $`s` and {lean}`γ` a continuous curve with $`\|dX_{H_s}(\gamma(s))\| \le a < 2\pi` for
+every $`s`, and let {lean}`A` be the $`L^\infty` class of $`s \mapsto -i \, dX_{H_s}(\gamma(s))`.
+The Sobolev realization of the linearized operator along $`(s, t) \mapsto \gamma(s)` maps
+$`W^{1,2}(\mathbb{R} \times S^1, F)` onto $`L^2(\mathbb{R} \times S^1, F)` exactly when the Morse
+operator $`\zeta \mapsto \zeta' - i \, dX_{H_s}(\gamma) \zeta` maps $`W^{1,2}(\mathbb{R}, F)` onto
+$`L^2(\mathbb{R}, F)`. -/
 theorem surjective_floerSobolevOperator_iff_surjective_trajectoryOperator
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) (hH : ContDiff ℝ 2 (Function.uncurry H))
     (hγ : Continuous γ) {a : ℝ}
@@ -505,13 +523,14 @@ private theorem nonempty_linearEquiv_quotient_range (hω : ∀ v w, ω v w = (in
     exact sub_sliceAverageLp_mem_range_floerSobolevOperator hω hH hγ ha haγ g
   exact ⟨(Submodule.quotEquivOfEq _ _ hker.symm).trans (φ.quotKerEquivOfSurjective hsurj)⟩
 
-/-- **The cokernels of the linearized operator and of the Morse operator have the same dimension.**
-Let `F` be a finite-dimensional complex inner product space whose symplectic form `ω` is
-`Im ⟪·, ·⟫`, let `H_s` be jointly `C²` Hamiltonians depending on `s` and `γ` a continuous curve with
-`‖dX_{H_s}(γ(s))‖ ≤ a < 2π` for every `s`, and let `A` be the `L∞` class of `s ↦ -i dX_{H_s}(γ(s))`.
-The cokernel of the Sobolev realization of the linearized operator along `(s, t) ↦ γ(s)` and that of
-the Morse operator `ζ ↦ ζ' - i dX_{H_s}(γ) ζ` have the same dimension: the zero mode induces an
-isomorphism between them. -/
+/-- *The cokernels of the linearized operator and of the Morse operator have the same dimension.*
+Let {lean}`F` be a finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, let $`H_s` be jointly $`C^2` Hamiltonians
+depending on $`s` and {lean}`γ` a continuous curve with $`\|dX_{H_s}(\gamma(s))\| \le a < 2\pi` for
+every $`s`, and let {lean}`A` be the $`L^\infty` class of $`s \mapsto -i \, dX_{H_s}(\gamma(s))`.
+The cokernel of the Sobolev realization of the linearized operator along $`(s, t) \mapsto \gamma(s)`
+and that of the Morse operator $`\zeta \mapsto \zeta' - i \, dX_{H_s}(\gamma) \zeta` have the same
+dimension: the zero mode induces an isomorphism between them. -/
 theorem finrank_quotient_range_floerSobolevOperator_eq_finrank_quotient_range_trajectoryOperator
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) (hH : ContDiff ℝ 2 (Function.uncurry H))
     (hγ : Continuous γ) {a : ℝ}
@@ -526,13 +545,14 @@ theorem finrank_quotient_range_floerSobolevOperator_eq_finrank_quotient_range_tr
         (WeakDerivStep.trajectoryOperator (p := 2) A).range) :=
   (nonempty_linearEquiv_quotient_range hω hH hγ ha haγ hA).some.finrank_eq.symm
 
-/-- **The linearized operator is Fredholm exactly when the Morse operator is.** Let `F` be a
-finite-dimensional complex inner product space whose symplectic form `ω` is `Im ⟪·, ·⟫`, let `H_s`
-be jointly `C²` Hamiltonians depending on `s` and `γ` a continuous curve with
-`‖dX_{H_s}(γ(s))‖ ≤ a < 2π` for every `s`, and let `A` be the `L∞` class of `s ↦ -i dX_{H_s}(γ(s))`.
-The Sobolev realization `W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` of the linearized operator along
-`(s, t) ↦ γ(s)` is Fredholm exactly when the Morse operator `ζ ↦ ζ' - i dX_{H_s}(γ) ζ` on
-`W^{1,2}(ℝ, F)` is. -/
+/-- *The linearized operator is Fredholm exactly when the Morse operator is.* Let {lean}`F` be a
+finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, let $`H_s` be jointly $`C^2` Hamiltonians
+depending on $`s` and {lean}`γ` a continuous curve with $`\|dX_{H_s}(\gamma(s))\| \le a < 2\pi` for
+every $`s`, and let {lean}`A` be the $`L^\infty` class of $`s \mapsto -i \, dX_{H_s}(\gamma(s))`.
+The Sobolev realization $`W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)` of
+the linearized operator along $`(s, t) \mapsto \gamma(s)` is Fredholm exactly when the Morse
+operator $`\zeta \mapsto \zeta' - i \, dX_{H_s}(\gamma) \zeta` on $`W^{1,2}(\mathbb{R}, F)` is. -/
 theorem isFredholm_floerSobolevOperator_iff_isFredholm_trajectoryOperator
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) (hH : ContDiff ℝ 2 (Function.uncurry H))
     (hγ : Continuous γ) {a : ℝ}
@@ -562,12 +582,14 @@ theorem isFredholm_floerSobolevOperator_iff_isFredholm_trajectoryOperator
   · rintro ⟨h₁, h₂⟩
     exact ⟨Module.Finite.equiv ek, Module.Finite.equiv e⟩
 
-/-- **The index of the linearized operator is that of the Morse operator.** Let `F` be a
-finite-dimensional complex inner product space whose symplectic form `ω` is `Im ⟪·, ·⟫`, let `H_s`
-be jointly `C²` Hamiltonians depending on `s` and `γ` a continuous curve with
-`‖dX_{H_s}(γ(s))‖ ≤ a < 2π` for every `s`, and let `A` be the `L∞` class of `s ↦ -i dX_{H_s}(γ(s))`.
-The Sobolev realization of the linearized operator along `(s, t) ↦ γ(s)` and the Morse operator
-`ζ ↦ ζ' - i dX_{H_s}(γ) ζ` have the same index. -/
+/-- *The index of the linearized operator is that of the Morse operator.* Let {lean}`F` be a
+finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, let $`H_s` be jointly $`C^2` Hamiltonians
+depending on $`s` and {lean}`γ` a continuous curve with $`\|dX_{H_s}(\gamma(s))\| \le a < 2\pi` for
+every $`s`, and let {lean}`A` be the $`L^\infty` class of $`s \mapsto -i \, dX_{H_s}(\gamma(s))`.
+The Sobolev realization of the linearized operator along $`(s, t) \mapsto \gamma(s)` and the Morse
+operator $`\zeta \mapsto \zeta' - i \, dX_{H_s}(\gamma) \zeta` have the same index.
+-/
 theorem index_floerSobolevOperator_eq_index_trajectoryOperator
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) (hH : ContDiff ℝ 2 (Function.uncurry H))
     (hγ : Continuous γ) {a : ℝ}
@@ -586,8 +608,8 @@ theorem index_floerSobolevOperator_eq_index_trajectoryOperator
     finrank_quotient_range_floerSobolevOperator_eq_finrank_quotient_range_trajectoryOperator hω hH
       hγ ha haγ hA]
 
-/-- The coefficient `y ↦ -i dX_G(y)` of the Morse operator of a `C²` Hamiltonian `G` is
-continuous. -/
+/-- The coefficient $`y \mapsto -i \, dX_G(y)` of the Morse operator of a $`C^2` Hamiltonian
+{lean}`G` is continuous. -/
 theorem continuous_neg_comp_fderiv_hamiltonianVectorField {G : F → ℝ} (hG : ContDiff ℝ 2 G) :
     Continuous fun y ↦
       -((AlmostComplexStructure.ofComplexModule F).toLinearMap.toContinuousLinearMap.comp
@@ -595,8 +617,8 @@ theorem continuous_neg_comp_fderiv_hamiltonianVectorField {G : F → ℝ} (hG : 
   (continuous_const.clm_comp
     ((ω.contDiff_hamiltonianVectorField (n := 1) hG).continuous_fderiv one_ne_zero)).neg
 
-/-- Along a continuous curve `γ`, the coefficient `s ↦ -i dX_{H_s}(γ(s))` of the Morse operator of
-a jointly `C²` family `H_s` is continuous. -/
+/-- Along a continuous curve {lean}`γ`, the coefficient $`s \mapsto -i \, dX_{H_s}(\gamma(s))` of
+the Morse operator of a jointly $`C^2` family $`H_s` is continuous. -/
 theorem continuous_neg_comp_fderiv_hamiltonianVectorField_comp
     (hH : ContDiff ℝ 2 (Function.uncurry H)) (hγ : Continuous γ) :
     Continuous fun s ↦
@@ -604,9 +626,9 @@ theorem continuous_neg_comp_fderiv_hamiltonianVectorField_comp
         (fderiv ℝ (ω.hamiltonianVectorField (H s)) (γ s))) :=
   (continuous_const.clm_comp (ω.continuous_fderiv_hamiltonianVectorField_comp hH hγ)).neg
 
-/-- If a jointly `C²` family `H_s` eventually equals `G` along a nontrivial filter `l` and `γ`
-tends to `p` along `l`, then the coefficient `-i dX_{H_s}(γ(s))` tends to the asymptotic operator
-`-i dX_G(p)` along `l`. -/
+/-- If a jointly $`C^2` family $`H_s` eventually equals {lean}`G` along a nontrivial filter
+{lean}`l` and {lean}`γ` tends to {lean}`p` along {lean}`l`, then the coefficient
+$`-i \, dX_{H_s}(\gamma(s))` tends to the asymptotic operator $`-i \, dX_G(p)` along {lean}`l`. -/
 theorem tendsto_neg_comp_fderiv_hamiltonianVectorField_comp
     (hH : ContDiff ℝ 2 (Function.uncurry H)) {G : F → ℝ} {l : Filter ℝ} [l.NeBot] {p : F}
     (hl : ∀ᶠ s in l, H s = G) (hγl : Tendsto γ l (𝓝 p)) :
@@ -619,8 +641,10 @@ theorem tendsto_neg_comp_fderiv_hamiltonianVectorField_comp
     (contDiff_of_contDiff_uncurry_of_eventually_eq hH hl)).tendsto p |>.comp hγl).congr'
       (hl.mono fun s hs ↦ by simp only [Function.comp_apply, hs])
 
-/-- If `ω = Im ⟪·, ·⟫` and `G` is `C²` at `p`, then the operator `-i dX_G(p)` is symmetric for the
-real inner product `Re ⟪·, ·⟫`: it is the negative of the Hessian of `G` at `p`. -/
+/-- If $`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle` and {lean}`G` is $`C^2` at
+{lean}`p`, then the operator $`-i \, dX_G(p)` is symmetric for the real inner product
+$`\operatorname{Re} \langle \cdot, \cdot \rangle`: it is the negative of the Hessian of {lean}`G` at
+{lean}`p`. -/
 theorem isSymmetric_neg_comp_fderiv_hamiltonianVectorField
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {G : F → ℝ} {p : F} (hG : ContDiffAt ℝ 2 G p) :
     let _ : InnerProductSpace ℝ F := InnerProductSpace.complexToReal
@@ -633,16 +657,19 @@ theorem isSymmetric_neg_comp_fderiv_hamiltonianVectorField
   rw [associatedBilinForm_apply, associatedBilinForm_apply, hg, hg] at h
   simpa [inner_neg_left, inner_neg_right] using h
 
-/-- **The index along a time-independent cylinder between nondegenerate zeros.** Let `F` be a
-finite-dimensional complex inner product space whose symplectic form `ω` is `Im ⟪·, ·⟫`, let `H_s`
-be jointly `C²` Hamiltonians depending on `s`, equal to `H₋` for `s` near `-∞` and to `H₊` for `s`
-near `+∞`, and let `γ` be a continuous curve with `‖dX_{H_s}(γ(s))‖ ≤ a < 2π` for every `s`,
-converging to `p₋` at `-∞` and to `p₊` at `+∞`, where `dX_{H₋}(p₋)` and `dX_{H₊}(p₊)` are
-injective. Then the Sobolev realization of the linearized operator of `K = H_s dt` along
-`(s, t) ↦ γ(s)` has index `dim E⁻(H₋, p₋) - dim E⁻(H₊, p₊)`, where `E⁻(G, p)` is the sum of the
-eigenspaces at negative eigenvalues of `-i dX_G(p)`, the negative of the Hessian of `G` at `p` for
-the metric `Re ⟪·, ·⟫`. For an autonomous Hamiltonian, `H₋ = H₊ = H`, the cylinder is a gradient
-line of `H` when `γ' = ∇H(γ)`, but `γ` need not be one. -/
+/-- *The index along a time-independent cylinder between nondegenerate zeros.* Let {lean}`F` be a
+finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, let $`H_s` be jointly $`C^2` Hamiltonians
+depending on $`s`, equal to $`H_-` for $`s` near $`-\infty` and to $`H_+` for $`s` near $`+\infty`,
+and let {lean}`γ` be a continuous curve with $`\|dX_{H_s}(\gamma(s))\| \le a < 2\pi` for every $`s`,
+converging to $`p_-` at $`-\infty` and to $`p_+` at $`+\infty`, where $`dX_{H_-}(p_-)` and
+$`dX_{H_+}(p_+)` are injective. Then the Sobolev realization of the linearized operator of
+$`K = H_s dt` along $`(s, t) \mapsto \gamma(s)` has index
+$`\dim E^-(H_-, p_-) - \dim E^-(H_+, p_+)`, where $`E^-(G, p)` is the sum of the eigenspaces at
+negative eigenvalues of $`-i \, dX_G(p)`, the negative of the Hessian of $`G` at $`p` for the metric
+$`\operatorname{Re} \langle \cdot, \cdot \rangle`. For an autonomous Hamiltonian, $`H_- = H_+ = H`,
+the cylinder is a gradient line of {lean}`H` when $`\gamma' = \nabla H(\gamma)`, but {lean}`γ` need
+not be one. -/
 theorem index_floerSobolevOperator_eq_finrank_pointSpectralSubspace_sub_finrank
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) (hH : ContDiff ℝ 2 (Function.uncurry H))
     (hγ : Continuous γ) {a : ℝ} (ha : a < 2 * π)

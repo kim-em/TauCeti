@@ -10,90 +10,100 @@ public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Section
 public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Strip
 import TauCeti.Analysis.Calculus.FDeriv.Measurable
 import TauCeti.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer cylinders and Floer strips near an approximate solution
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space and `w` a map of the cylinder or of
-the strip that approximately solves the Floer equation
-`F(u) = ∂s u + J(z, u) ∂t u + G(z, u) = 0`, with `G = -X_{K_s} - J X_{K_t}`
-(`TauCeti.SymplecticForm.floerOperator`, `TauCeti.SymplecticForm.floerZerothOrder`): its defect
-`F(w)` is small in `Lᵖ`, `2 < p < ∞`. If the realization `D_w` of the linearized operator along `w`
-on the Sobolev space `W^{1,p}` has a bounded right inverse `Q`, the Newton iteration finds an
-actual solution nearby: there is `ξ ∈ W^{1,p}` in the range of `Q`, of norm at most
-`2 ‖Q‖ ‖F(w)‖`, such that `w + ξ` solves the Floer equation weakly, with the weak derivatives of
-`ξ`. The smallness condition is `2 ‖Q‖² Λ ‖F(w)‖ < 1`, where `Λ = ‖e‖ (2 K + M B + N)` is built
-from a bound `B` on `∂t w`, a bound `K` and a Lipschitz constant `M` of the derivative `J'` of `J`
-in the target point, a Lipschitz constant `N` of the derivative `G'` of `G`, and the norm of the
-Sobolev embedding `e : W^{1,p} → C⁰_b` giving the continuous representatives of the values.
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space and $`w` a map of the cylinder or
+of the strip that approximately solves the Floer equation
+$`F(u) = \partial s u + J(z, u) \partial t u + G(z, u) = 0`, with $`G = -X_{K_s} - J X_{K_t}`
+({name}`TauCeti.SymplecticForm.floerOperator`, {name}`TauCeti.SymplecticForm.floerZerothOrder`): its
+defect $`F(w)` is small in $`L^p`, $`2 < p < \infty`. If the realization $`D_w` of the linearized
+operator along $`w` on the Sobolev space $`W^{1,p}` has a bounded right inverse $`Q`, the Newton
+iteration finds an actual solution nearby: there is $`\xi \in W^{1,p}` in the range of $`Q`, of norm
+at most $`2 \|Q\| \|F(w)\|`, such that $`w + \xi` solves the Floer equation weakly, with the weak
+derivatives of $`\xi`. The smallness condition is $`2 \|Q\|^2 \Lambda \|F(w)\| < 1`, where
+$`\Lambda = \|e\| (2 K + M B + N)` is built from a bound $`B` on $`\partial t w`, a bound $`K` and a
+Lipschitz constant $`M` of the derivative $`J'` of $`J` in the target point, a Lipschitz constant
+$`N` of the derivative $`G'` of $`G`, and the norm of the Sobolev embedding $`e : W^{1,p} \to C^0_b`
+giving the continuous representatives of the values.
 
-The solution in the range of `Q` is one among many when `D_w` has a kernel. All weak solutions
-`w + ξ` with `ξ` small are described by their kernel components `ξ - Q (D_w ξ) ∈ ker D_w`. Two weak
-solutions `w + ξ`, `w + η` with `‖ξ‖, ‖η‖ ≤ r` satisfy
-`(1 - ‖Q‖ Λ r) ‖ξ - η‖ ≤ ‖(ξ - Q (D_w ξ)) - (η - Q (D_w η))‖`, with no smallness of the defect, and
-every `k ∈ ker D_w` with `‖k‖ ≤ κ` is the kernel component of a weak solution `w + ξ` with
-`‖ξ - k‖ ≤ ρ`, as soon as `2 ‖Q‖ Λ (κ + ρ) ≤ 1` and `2 ‖Q‖ ‖F(w)‖ + ‖Q‖ Λ κ² ≤ ρ`. Near an
-approximate solution the Floer solutions thus form a Lipschitz graph over a ball in `ker D_w`.
-Applied to pre-glued maps, these are the existence and local uniqueness halves of the gluing of
-broken Floer trajectories.
+The solution in the range of $`Q` is one among many when $`D_w` has a kernel. All weak solutions
+$`w + \xi` with $`\xi` small are described by their kernel components
+$`\xi - Q (D_w \xi) \in \ker D_w`. Two weak solutions $`w + \xi`, $`w + \eta` with
+$`\|\xi\|, \|\eta\| \le r` satisfy
+$`(1 - \|Q\| \Lambda r) \|\xi - \eta\| \le \|(\xi - Q (D_w \xi)) - (\eta - Q (D_w \eta))\|`, with no
+smallness of the defect, and every $`k \in \ker D_w` with $`\|k\| \le \kappa` is the kernel
+component of a weak solution $`w + \xi` with $`\|\xi - k\| \le \rho`, as soon as
+$`2 \|Q\| \Lambda (\kappa + \rho) \le 1` and $`2 \|Q\| \|F(w)\| + \|Q\| \Lambda \kappa^2 \le \rho`.
+Near an approximate solution the Floer solutions thus form a Lipschitz graph over a ball in
+$`\ker D_w`. Applied to pre-glued maps, these are the existence and local uniqueness halves of the
+gluing of broken Floer trajectories.
 
-**Any space of jets.** The three statements hold on every space `X` of `Lᵖ(μ)` jets
-`(ξ, ξ_s, ξ_t)` whose values have continuous representatives `e`, complete for the two existence
-statements, with `D_w` the linearization `TauCeti.quasilinearLinearization` of the Floer
-coefficients at `0`
-(`TauCeti.SymplecticForm.`
-`exists_mem_range_norm_le_ae_floer_add_of_quasilinearLinearization_eq`,
-`TauCeti.SymplecticForm.`
-`one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floer_add_of_quasilinearLinearization_eq`,
-`TauCeti.SymplecticForm.`
-`exists_norm_sub_le_ae_floer_add_and_sub_apply_eq_of_quasilinearLinearization_eq`).
-They are `TauCeti.exists_mem_range_norm_le_add_quasilinearSection_eq_zero` and its companions for
-the Floer section `TauCeti.SymplecticForm.floerSection`, with the zeros of the section unpacked
-into the weak Floer equation (`TauCeti.SymplecticForm.add_floerSection_eq_zero_iff`). The weak
-Floer equation written with `G` is equivalent to the one with the Hamiltonian vector fields inside
-the derivative terms (`TauCeti.SymplecticForm.ae_floer_add_iff`).
+*Any space of jets.* The three statements hold on every space $`X` of $`L^p(\mu)` jets
+$`(\xi, \xi_s, \xi_t)` whose values have continuous representatives $`e`, complete for the two
+existence statements, with $`D_w` the linearization {name}`TauCeti.quasilinearLinearization` of the
+Floer coefficients at $`0` ({name}`TauCeti.SymplecticForm`.
+{forward (full := TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floer_add_of_quasilinearLinearization_eq)}`exists_mem_range_norm_le_ae_floer_add_of_quasilinearLinearization_eq`,
+{name}`TauCeti.SymplecticForm`.
+{forward (full := TauCeti.SymplecticForm.one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floer_add_of_quasilinearLinearization_eq)}`one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floer_add_of_quasilinearLinearization_eq`,
+{name}`TauCeti.SymplecticForm`.
+{forward (full := TauCeti.SymplecticForm.exists_norm_sub_le_ae_floer_add_and_sub_apply_eq_of_quasilinearLinearization_eq)}`exists_norm_sub_le_ae_floer_add_and_sub_apply_eq_of_quasilinearLinearization_eq`).
+They are {name}`TauCeti.exists_mem_range_norm_le_add_quasilinearSection_eq_zero` and its companions
+for the Floer section {name}`TauCeti.SymplecticForm.floerSection`, with the zeros of the section
+unpacked into the weak Floer equation ({name}`TauCeti.SymplecticForm.add_floerSection_eq_zero_iff`).
+The weak Floer equation written with $`G` is equivalent to the one with the Hamiltonian vector
+fields inside the derivative terms ({forward}`TauCeti.SymplecticForm.ae_floer_add_iff`).
 
-**The cylinder.** On `W^{1,p}(ℝ × S¹, V)`, with `e = TauCeti.CylinderSobolev.continuousValue p`,
-the linearization at `0` is the realization `TauCeti.SymplecticForm.floerSobolevOperator` of the
-linearized Floer operator
-(`TauCeti.SymplecticForm.quasilinearLinearization_zero_eq_floerSobolevOperator`), which gives
-`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floer_add`,
-`TauCeti.SymplecticForm.one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floer_add` and
-`TauCeti.SymplecticForm.exists_norm_sub_le_ae_floer_add_and_sub_apply_eq`. The continuity and
-differentiability hypotheses of the iteration hold for data `(J, K_s, K_t)` with `J` jointly
-`C^ℓ` and `K_s`, `K_t` jointly `C^(ℓ+1)`, `ℓ ≥ 1`
-(`TauCeti.SymplecticForm.`
-`continuous_uncurry_floerData_and_differentiableAt_hamiltonianVectorField_of_contDiff`).
-When `w` and `J` are `C^ℓ`, `ℓ ≥ 1`, and `Ks`, `Kt` are `C^(ℓ+1)`, all of period one in `t`, and
-`J(z, w + ξ)² = -1` almost everywhere on the strip, the weak solution `w + ξ` is a `C^ℓ` solution
-(`TauCeti.SymplecticForm.floerOperator_add_continuousValue_eq_zero_of_ae_floer`).
+*The cylinder.* On $`W^{1,p}(\mathbb{R} \times S^1, V)`, with $`e` given by
+{name}`TauCeti.CylinderSobolev.continuousValue` at $`p`, the linearization at $`0` is the
+realization {name}`TauCeti.SymplecticForm.floerSobolevOperator` of the linearized Floer operator
+({name}`TauCeti.SymplecticForm.quasilinearLinearization_zero_eq_floerSobolevOperator`), which gives
+{forward}`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floer_add`,
+{forward}`TauCeti.SymplecticForm.one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floer_add` and
+{forward}`TauCeti.SymplecticForm.exists_norm_sub_le_ae_floer_add_and_sub_apply_eq`. The continuity
+and differentiability hypotheses of the iteration hold for data $`(J, K_s, K_t)` with $`J` jointly
+$`C^{\mathcal{l}}` and $`K_s`, $`K_t` jointly $`C^{\mathcal{l}+1}`, $`\mathcal{l} \ge 1`
+({name}`TauCeti.SymplecticForm`.
+{name (full := TauCeti.SymplecticForm.continuous_uncurry_floerData_and_differentiableAt_hamiltonianVectorField_of_contDiff)}`continuous_uncurry_floerData_and_differentiableAt_hamiltonianVectorField_of_contDiff`).
+When $`w` and $`J` are $`C^{\mathcal{l}}`, $`\mathcal{l} \ge 1`, and $`K_s`, $`K_t` are
+$`C^{\mathcal{l}+1}`, all of period one in $`t`, and $`J(z, w + \xi)^2 = -1` almost everywhere on
+the strip, the weak solution $`w + \xi` is a $`C^{\mathcal{l}}` solution
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Regularity")}`TauCeti.SymplecticForm.floerOperator_add_continuousValue_eq_zero_of_ae_floer`).
 
-**The strip.** On the Sobolev space `W^{1,p}_F(ℝ × [0, 1], V)` of sections with boundary values in
-subspaces `F₀` at `t = 0` and `F₁` at `t = 1` (`TauCeti.StripSobolev.W1p F₀ F₁ p`), with
-`e = TauCeti.StripSobolev.continuousValueIccExtend F₀ F₁ p`, the linearization at `0` is the
-realization `TauCeti.SymplecticForm.floerStripSobolevOperator` of the linearized Floer operator of
-the strip (`TauCeti.SymplecticForm.quasilinearLinearization_zero_eq_floerStripSobolevOperator`),
-which gives the same three statements for Floer strips
-(`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floer_add_continuousValueIccExtend`,
-`TauCeti.SymplecticForm.`
-`one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floer_add_continuousValueIccExtend`,
-`TauCeti.SymplecticForm.`
-`exists_norm_sub_le_ae_floer_add_continuousValueIccExtend_and_sub_apply_eq`).
-For closed `F₀`, `F₁`, the increment `ξ` takes values in `F₀` on `ℝ × {0}` and in `F₁` on
-`ℝ × {1}` (`TauCeti.StripSobolev.continuousValueIccExtend_apply_zero_mem`,
-`TauCeti.StripSobolev.continuousValueIccExtend_apply_one_mem`), so when `w` has boundary values
-in `F₀` and `F₁`, for instance two Lagrangian subspaces, so do the solutions `w + ξ`. When `w`
-and `J` are `C^ℓ` and `Ks`, `Kt` are `C^(ℓ+1)` on the open strip `ℝ × (0, 1)`, and
-`J(z, w + ξ)² = -1` almost everywhere on the strip, such a weak solution `w + ξ` is `C^ℓ` on the
-open strip (`TauCeti.SymplecticForm.contDiffOn_add_continuousValueIccExtend_of_ae_floer`).
+*The strip.* On the Sobolev space $`W^{1,p}_F(\mathbb{R} \times [0, 1], V)` of sections with
+boundary values in subspaces $`F_0` at $`t = 0` and $`F_1` at $`t = 1`
+({name}`TauCeti.StripSobolev.W1p` applied to F₀, F₁ and p), with $`e` given by
+{name}`TauCeti.StripSobolev.continuousValueIccExtend` applied to F₀, F₁ and p, the linearization at
+$`0` is the realization {name}`TauCeti.SymplecticForm.floerStripSobolevOperator` of the linearized
+Floer operator of the strip
+({name}`TauCeti.SymplecticForm.quasilinearLinearization_zero_eq_floerStripSobolevOperator`), which
+gives the same three statements for Floer strips
+({forward}`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floer_add_continuousValueIccExtend`,
+{name}`TauCeti.SymplecticForm`.
+{forward (full := TauCeti.SymplecticForm.one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floer_add_continuousValueIccExtend)}`one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floer_add_continuousValueIccExtend`,
+{name}`TauCeti.SymplecticForm`.
+{forward (full := TauCeti.SymplecticForm.exists_norm_sub_le_ae_floer_add_continuousValueIccExtend_and_sub_apply_eq)}`exists_norm_sub_le_ae_floer_add_continuousValueIccExtend_and_sub_apply_eq`).
+For closed $`F_0`, $`F_1`, the increment $`\xi` takes values in $`F_0` on $`\mathbb{R} \times \{0\}`
+and in $`F_1` on $`\mathbb{R} \times \{1\}`
+({name}`TauCeti.StripSobolev.continuousValueIccExtend_apply_zero_mem`,
+{name}`TauCeti.StripSobolev.continuousValueIccExtend_apply_one_mem`), so when $`w` has boundary
+values in $`F_0` and $`F_1`, for instance two Lagrangian subspaces, so do the solutions $`w + \xi`.
+When $`w` and $`J` are $`C^{\mathcal{l}}` and $`K_s`, $`K_t` are $`C^{\mathcal{l}+1}` on the open
+strip $`\mathbb{R} \times (0, 1)`, and $`J(z, w + \xi)^2 = -1` almost everywhere on the strip, such
+a weak solution $`w + \xi` is $`C^{\mathcal{l}}` on the open strip
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Regularity")}`TauCeti.SymplecticForm.contDiffOn_add_continuousValueIccExtend_of_ae_floer`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.5,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.5,
   on the zeros of the nonlinear Cauchy–Riemann section near an approximate solution.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), on gluing Floer trajectories.
-* D. Auroux, *A beginner's introduction to Fukaya categories*, in *Contact and Symplectic
+* D. Auroux, _A beginner's introduction to Fukaya categories_, in *Contact and Symplectic
   Topology*, Bolyai Soc. Math. Stud. 26 (2014), §1.2, on Floer strips with Lagrangian boundary.
 -/
 
@@ -118,12 +128,13 @@ section Jets
 variable {μ : Measure (ℝ × ℝ)} {X : Submodule ℝ (Lp (V × V × V) p μ)}
   {e : X →L[ℝ] (ℝ × ℝ →ᵇ V)}
 
-/-- **The two forms of the weak Floer equation.** Along `w + ξ`, with the continuous
-representative `e ξ` of the value of `ξ` and its weak derivatives `ξ_s`, `ξ_t`, the weak Floer
-equation written with the zeroth-order term `G = -X_{K_s} - J X_{K_t}`,
-`∂s w + ξ_s + J(w + ξ) (∂t w + ξ_t) + G(w + ξ) = 0`, is equivalent to the one written with the
-Hamiltonian vector fields inside the derivative terms,
-`∂s w + ξ_s - X_{K_s}(w + ξ) + J(w + ξ) (∂t w + ξ_t - X_{K_t}(w + ξ)) = 0`, almost everywhere. -/
+/-- *The two forms of the weak Floer equation.* Along $`w + \xi`, with the continuous representative
+{lean}`e ξ` of the value of {lean}`ξ` and its weak derivatives $`\xi_s`, $`\xi_t`, the weak Floer
+equation written with the zeroth-order term $`G = -X_{K_s} - J X_{K_t}`,
+$`\partial s w + \xi_s + J(w + \xi) (\partial t w + \xi_t) + G(w + \xi) = 0`, is equivalent to the
+one written with the Hamiltonian vector fields inside the derivative terms,
+$`\partial s w + \xi_s - X_{K_s}(w + \xi) + J(w + \xi) (\partial t w + \xi_t - X_{K_t}(w + \xi)) = 0`,
+almost everywhere. -/
 theorem ae_floer_add_iff (ξ : X) :
     (∀ᵐ z ∂μ,
       fderiv ℝ w z (1, 0) + ((ξ : Lp (V × V × V) p μ) z).2.1 +
@@ -139,7 +150,8 @@ theorem ae_floer_add_iff (ξ : X) :
   rw [floerZerothOrder_def, map_sub]
   constructor <;> intro h <;> rw [← h] <;> abel
 
-/-- The Floer section around `w` at a weak solution `w + ξ` of the Floer equation is `-F(w)`. -/
+/-- The Floer section around {lean}`w` at a weak solution $`w + \xi` of the Floer equation is
+$`-F(w)`. -/
 private theorem floerSection_ae_eq_neg_floerOperator_of_ae_floer
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hJc : Continuous (Function.uncurry J))
@@ -159,17 +171,19 @@ private theorem floerSection_ae_eq_neg_floerOperator_of_ae_floer
   rw [floerSection_def, h₁, floerOperator_eq_add_floerZerothOrder, ← sub_eq_zero, ← h₂]
   abel
 
-/-- **Floer solutions near an approximate solution, on any space of jets.** Let `e` give continuous
-representatives of the values of the elements of a complete space `X` of `Lᵖ(μ)` jets, let `w` be a
-measurable map with `∂t w` bounded by `B`, and let `J` be bounded and continuous, with derivative
-`J'` in the target point bounded by `K` and `M`-Lipschitz, and let the zeroth-order term
-`G = -X_{K_s} - J X_{K_t}` be continuous, with derivative `G'` in the target point bounded and
-`N`-Lipschitz, uniformly in the domain point. Let `D` be the linearization of the Floer
-coefficients at `0`, let `Q` be a right inverse of `D`, and let the defect `F(w)` lie in `Lᵖ(μ)`
-with `2 ‖Q‖² Λ ‖F(w)‖ < 1`, `Λ = ‖e‖ (2 K + M B + N)`. Then some `ξ` in the range of `Q`, of norm
-at most `2 ‖Q‖ ‖F(w)‖`, makes `w + ξ` a weak solution of the Floer equation: with the continuous
-representative `e ξ` of the value of `ξ` and its weak derivatives `ξ_s`, `ξ_t`, almost everywhere,
-`∂s w + ξ_s + J(w + ξ) (∂t w + ξ_t) + G(w + ξ) = 0`. -/
+/-- *Floer solutions near an approximate solution, on any space of jets.* Let {lean}`e` give
+continuous representatives of the values of the elements of a complete space {lean}`X` of
+$`L^p(\mu)` jets, let {lean}`w` be a measurable map with $`\partial t w` bounded by {lean}`B`, and
+let {lean}`J` be bounded and continuous, with derivative {lean}`J'` in the target point bounded by
+{lean}`K` and {lean}`M`-Lipschitz, and let the zeroth-order term $`G = -X_{K_s} - J X_{K_t}` be
+continuous, with derivative {lean}`G'` in the target point bounded and {lean}`N`-Lipschitz,
+uniformly in the domain point. Let {lean}`D` be the linearization of the Floer coefficients at $`0`,
+let {lean}`Q` be a right inverse of {lean}`D`, and let the defect $`F(w)` lie in $`L^p(\mu)` with
+$`2 \|Q\|^2 \Lambda \|F(w)\| < 1`, $`\Lambda = \|e\| (2 K + M B + N)`. Then some $`\xi` in the range
+of {lean}`Q`, of norm at most $`2 \|Q\| \|F(w)\|`, makes $`w + \xi` a weak solution of the Floer
+equation: with the continuous representative $`e \xi` of the value of $`\xi` and its weak
+derivatives $`\xi_s`, $`\xi_t`, almost everywhere,
+$`\partial s w + \xi_s + J(w + \xi) (\partial t w + \xi_t) + G(w + \xi) = 0`. -/
 theorem exists_mem_range_norm_le_ae_floer_add_of_quasilinearLinearization_eq [CompleteSpace X]
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hJc : Continuous (Function.uncurry J))
@@ -206,16 +220,17 @@ theorem exists_mem_range_norm_le_ae_floer_add_of_quasilinearLinearization_eq [Co
     ((add_floerSection_eq_zero_iff he hJc hGc hw hwB hJC hJL hGL hF.coeFn_toLp ξ).1
       (by rwa [floerSection_def]))⟩
 
-/-- **Floer solutions near an approximate solution are determined by their kernel components, on
-any space of jets.** Under the hypotheses of
-`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floer_add_of_quasilinearLinearization_eq`,
-without completeness of `X`, let `D` be the linearization of the Floer coefficients at `0`, let
-`Q` be any bounded linear map `Lᵖ(μ) → X`, typically a right inverse of `D`, and let
-`Λ = ‖e‖ (2 K + M B + N)`. If `w + ξ` and `w + η` are weak solutions of the Floer equation with
-`‖ξ‖, ‖η‖ ≤ r`, then `(1 - ‖Q‖ Λ r) ‖ξ - η‖ ≤ ‖(ξ - Q (D ξ)) - (η - Q (D η))‖`. When `Q` is a right
-inverse of `D`, `ξ - Q (D ξ)` is the component of `ξ` in the kernel of `D`, so for `‖Q‖ Λ r < 1` a
-weak solution `w + ξ` with `‖ξ‖ ≤ r` is determined by it, Lipschitz in it. No smallness of the
-defect `F(w)` is assumed. -/
+/-- *Floer solutions near an approximate solution are determined by their kernel components, on any
+space of jets.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floer_add_of_quasilinearLinearization_eq`,
+without completeness of {lean}`X`, let {lean}`D` be the linearization of the Floer coefficients at
+$`0`, let {lean}`Q` be any bounded linear map $`L^p(\mu) \to X`, typically a right inverse of
+{lean}`D`, and let $`\Lambda = \|e\| (2 K + M B + N)`. If $`w + \xi` and $`w + \eta` are weak
+solutions of the Floer equation with $`\|\xi\|, \|\eta\| \le r`, then
+$`(1 - \|Q\| \Lambda r) \|\xi - \eta\| \le \|(\xi - Q (D \xi)) - (\eta - Q (D \eta))\|`. When
+{lean}`Q` is a right inverse of {lean}`D`, {lean}`ξ - Q (D ξ)` is the component of {lean}`ξ` in the
+kernel of {lean}`D`, so for $`\|Q\| \Lambda r < 1` a weak solution $`w + \xi` with $`\|\xi\| \le r`
+is determined by it, Lipschitz in it. No smallness of the defect $`F(w)` is assumed. -/
 theorem one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floer_add_of_quasilinearLinearization_eq
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hJc : Continuous (Function.uncurry J))
@@ -254,13 +269,15 @@ theorem one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floer_add_of_quasilinearLinea
     (c := -ω.floerSection e J Ks Kt w ξ) hξ hη (by rw [← floerSection_def]; exact neg_add_cancel _)
     (by rw [← floerSection_def, hS]; exact neg_add_cancel _)
 
-/-- **A Floer solution near an approximate solution with a prescribed kernel component, on any
-space of jets.** Under the hypotheses of
-`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floer_add_of_quasilinearLinearization_eq`,
-let `D` be the linearization of the Floer coefficients at `0`, let `Q` be a right inverse of `D`,
-let `Λ = ‖e‖ (2 K + M B + N)`, and let `k` lie in the kernel of `D` with `‖k‖ ≤ κ`. If
-`2 ‖Q‖ Λ (κ + ρ) ≤ 1` and `2 ‖Q‖ ‖F(w)‖ + ‖Q‖ Λ κ² ≤ ρ`, then some `ξ ∈ X` with `‖ξ - k‖ ≤ ρ` and
-kernel component `ξ - Q (D ξ) = k` makes `w + ξ` a weak solution of the Floer equation. -/
+/-- *A Floer solution near an approximate solution with a prescribed kernel component, on any space
+of jets.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floer_add_of_quasilinearLinearization_eq`,
+let {lean}`D` be the linearization of the Floer coefficients at $`0`, let {lean}`Q` be a right
+inverse of {lean}`D`, let $`\Lambda = \|e\| (2 K + M B + N)`, and let {lean}`k` lie in the kernel of
+{lean}`D` with $`\|k\| \le \kappa`. If $`2 \|Q\| \Lambda (\kappa + \rho) \le 1` and
+$`2 \|Q\| \|F(w)\| + \|Q\| \Lambda \kappa^2 \le \rho`, then some $`\xi \in X` with
+$`\|\xi - k\| \le \rho` and kernel component $`\xi - Q (D \xi) = k` makes $`w + \xi` a weak solution
+of the Floer equation. -/
 theorem exists_norm_sub_le_ae_floer_add_and_sub_apply_eq_of_quasilinearLinearization_eq
     [CompleteSpace X] (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hJc : Continuous (Function.uncurry J))
@@ -304,16 +321,18 @@ section Cylinder
 
 open CylinderSobolev (W1p continuousValue fst_ae_eq_continuousValue)
 
-/-- **Floer cylinders near an approximate solution.** Let `2 < p < ∞`, let `w` be a measurable map
-of the cylinder with `∂t w` bounded by `B`, and let `J` be bounded and continuous, with
-derivative `J'` in the target point bounded by `K` and `M`-Lipschitz, and let the zeroth-order term
-`G = -X_{K_s} - J X_{K_t}` be continuous, with derivative `G'` in the target point bounded and
-`N`-Lipschitz, uniformly in the domain point, the Hamiltonian vector fields being differentiable
-along `w`. Let `Q` be a right inverse of `D_w : W^{1,p}(ℝ × S¹, V) → Lᵖ(ℝ × S¹, V)`, and let the
-defect `F(w)` lie in `Lᵖ` with `2 ‖Q‖² Λ ‖F(w)‖ < 1`, `Λ = ‖e‖ (2 K + M B + N)`. Then some `ξ`
-in the range of `Q`, of norm at most `2 ‖Q‖ ‖F(w)‖`, makes `w + ξ` a weak solution of the Floer
-equation: with the continuous value of `ξ` and its weak derivatives `ξ_s`, `ξ_t`, almost
-everywhere on the strip, `∂s w + ξ_s + J(w + ξ) (∂t w + ξ_t) + G(w + ξ) = 0`. -/
+/-- *Floer cylinders near an approximate solution.* Let $`2 < p < \infty`, let {lean}`w` be a
+measurable map of the cylinder with $`\partial t w` bounded by {lean}`B`, and let {lean}`J` be
+bounded and continuous, with derivative {lean}`J'` in the target point bounded by {lean}`K` and
+{lean}`M`-Lipschitz, and let the zeroth-order term $`G = -X_{K_s} - J X_{K_t}` be continuous, with
+derivative {lean}`G'` in the target point bounded and {lean}`N`-Lipschitz, uniformly in the domain
+point, the Hamiltonian vector fields being differentiable along {lean}`w`. Let {lean}`Q` be a right
+inverse of $`D_w : W^{1,p}(\mathbb{R} \times S^1, V) \to L^p(\mathbb{R} \times S^1, V)`, and let the
+defect $`F(w)` lie in $`L^p` with $`2 \|Q\|^2 \Lambda \|F(w)\| < 1`,
+$`\Lambda = \|e\| (2 K + M B + N)`. Then some $`\xi` in the range of {lean}`Q`, of norm at most
+$`2 \|Q\| \|F(w)\|`, makes $`w + \xi` a weak solution of the Floer equation: with the continuous
+value of $`\xi` and its weak derivatives $`\xi_s`, $`\xi_t`, almost everywhere on the strip,
+$`\partial s w + \xi_s + J(w + \xi) (\partial t w + \xi_t) + G(w + \xi) = 0`. -/
 theorem exists_mem_range_norm_le_ae_floer_add (hp : 2 < p) (hpt : p ≠ ∞)
     (hJc : Continuous (Function.uncurry J))
     (hGc : Continuous (Function.uncurry (ω.floerZerothOrder J Ks Kt)))
@@ -343,14 +362,15 @@ theorem exists_mem_range_norm_le_ae_floer_add (hp : 2 < p) (hpt : p ≠ ∞)
     (quasilinearLinearization_zero_eq_floerSobolevOperator hp hpt hJc hJ'c hG'c hw hwB hJC hJ'K
       hG'K (fun z ↦ hJ z _) (fun z ↦ hG z _) hKs hKt) hQ hF hsmall
 
-/-- **Floer cylinders near an approximate solution are determined by their kernel components.**
-Under the hypotheses of `TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floer_add`, let `Q` be
-any bounded linear map `Lᵖ → W^{1,p}(ℝ × S¹, V)`, typically a right inverse of `D_w`, and let
-`Λ = ‖e‖ (2 K + M B + N)`. If `w + ξ` and `w + η` are weak solutions of the Floer equation with
-`‖ξ‖, ‖η‖ ≤ r`, then `(1 - ‖Q‖ Λ r) ‖ξ - η‖ ≤ ‖(ξ - Q (D_w ξ)) - (η - Q (D_w η))‖`. When `Q` is a
-right inverse of `D_w`, `ξ - Q (D_w ξ)` is the component of `ξ` in the kernel of `D_w`, so for
-`‖Q‖ Λ r < 1` a weak solution `w + ξ` with `‖ξ‖ ≤ r` is determined by it, Lipschitz in it. No
-smallness of the defect `F(w)` is assumed. -/
+/-- *Floer cylinders near an approximate solution are determined by their kernel components.* Under
+the hypotheses of {name}`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floer_add`, let
+{lean}`Q` be any bounded linear map $`L^p \to W^{1,p}(\mathbb{R} \times S^1, V)`, typically a right
+inverse of $`D_w`, and let $`\Lambda = \|e\| (2 K + M B + N)`. If $`w + \xi` and $`w + \eta` are
+weak solutions of the Floer equation with $`\|\xi\|, \|\eta\| \le r`, then
+$`(1 - \|Q\| \Lambda r) \|\xi - \eta\| \le \|(\xi - Q (D_w \xi)) - (\eta - Q (D_w \eta))\|`. When
+{lean}`Q` is a right inverse of $`D_w`, $`\xi - Q (D_w \xi)` is the component of {lean}`ξ` in the
+kernel of $`D_w`, so for $`\|Q\| \Lambda r < 1` a weak solution $`w + \xi` with $`\|\xi\| \le r` is
+determined by it, Lipschitz in it. No smallness of the defect $`F(w)` is assumed. -/
 theorem one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floer_add (hp : 2 < p) (hpt : p ≠ ∞)
     (hJc : Continuous (Function.uncurry J))
     (hGc : Continuous (Function.uncurry (ω.floerZerothOrder J Ks Kt)))
@@ -383,11 +403,12 @@ theorem one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floer_add (hp : 2 < p) (hpt :
     (quasilinearLinearization_zero_eq_floerSobolevOperator hp hpt hJc hJ'c hG'c hw hwB hJC hJ'K
       hG'K (fun z ↦ hJ z _) (fun z ↦ hG z _) hKs hKt) Q hξ hη hξF hηF
 
-/-- **A Floer cylinder near an approximate solution with a prescribed kernel component.** Under
-the hypotheses of `TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floer_add`, let `Q` be a
-right inverse of `D_w`, let `Λ = ‖e‖ (2 K + M B + N)`, and let `k` lie in the kernel of `D_w` with
-`‖k‖ ≤ κ`. If `2 ‖Q‖ Λ (κ + ρ) ≤ 1` and `2 ‖Q‖ ‖F(w)‖ + ‖Q‖ Λ κ² ≤ ρ`, then some
-`ξ ∈ W^{1,p}` with `‖ξ - k‖ ≤ ρ` and kernel component `ξ - Q (D_w ξ) = k` makes `w + ξ` a weak
+/-- *A Floer cylinder near an approximate solution with a prescribed kernel component.* Under the
+hypotheses of {name}`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floer_add`, let {lean}`Q` be
+a right inverse of $`D_w`, let $`\Lambda = \|e\| (2 K + M B + N)`, and let {lean}`k` lie in the
+kernel of $`D_w` with $`\|k\| \le \kappa`. If $`2 \|Q\| \Lambda (\kappa + \rho) \le 1` and
+$`2 \|Q\| \|F(w)\| + \|Q\| \Lambda \kappa^2 \le \rho`, then some $`\xi \in W^{1,p}` with
+$`\|\xi - k\| \le \rho` and kernel component $`\xi - Q (D_w \xi) = k` makes $`w + \xi` a weak
 solution of the Floer equation. -/
 theorem exists_norm_sub_le_ae_floer_add_and_sub_apply_eq (hp : 2 < p) (hpt : p ≠ ∞)
     (hJc : Continuous (Function.uncurry J))
@@ -430,18 +451,21 @@ open StripSobolev (W1p continuousValueIccExtend fst_ae_eq_continuousValueIccExte
 
 variable {F₀ F₁ : Submodule ℝ V}
 
-/-- **Floer strips near an approximate solution.** Let `2 < p < ∞`, let `F₀` and `F₁` be subspaces
-of `V`, let `w` be a measurable map of the strip `ℝ × [0, 1]` with `∂t w` bounded by `B`, and let
-`J` be bounded and continuous, with derivative `J'` in the target point bounded by `K` and
-`M`-Lipschitz, and let the zeroth-order term `G = -X_{K_s} - J X_{K_t}` be continuous, with
-derivative `G'` in the target point bounded and `N`-Lipschitz, uniformly in the domain point, the
-Hamiltonian vector fields being differentiable along `w`. Let `Q` be a right inverse of the
-linearized Floer operator `D_w : W^{1,p}_F(ℝ × [0, 1], V) → Lᵖ(ℝ × [0, 1], V)` on sections with
-boundary values in `F₀` and `F₁`, and let the defect `F(w)` lie in `Lᵖ` with
-`2 ‖Q‖² Λ ‖F(w)‖ < 1`, `Λ = ‖e‖ (2 K + M B + N)` for the Sobolev embedding `e` of the strip. Then
-some `ξ` in the range of `Q`, of norm at most `2 ‖Q‖ ‖F(w)‖`, makes `w + ξ` a weak solution of the
-Floer equation: with the continuous value of `ξ` and its weak derivatives `ξ_s`, `ξ_t`, almost
-everywhere on the strip, `∂s w + ξ_s + J(w + ξ) (∂t w + ξ_t) + G(w + ξ) = 0`. -/
+/-- *Floer strips near an approximate solution.* Let $`2 < p < \infty`, let {lean}`F₀` and
+{lean}`F₁` be subspaces of {lean}`V`, let {lean}`w` be a measurable map of the strip
+$`\mathbb{R} \times [0, 1]` with $`\partial t w` bounded by {lean}`B`, and let {lean}`J` be bounded
+and continuous, with derivative {lean}`J'` in the target point bounded by {lean}`K` and
+{lean}`M`-Lipschitz, and let the zeroth-order term $`G = -X_{K_s} - J X_{K_t}` be continuous, with
+derivative {lean}`G'` in the target point bounded and {lean}`N`-Lipschitz, uniformly in the domain
+point, the Hamiltonian vector fields being differentiable along {lean}`w`. Let {lean}`Q` be a right
+inverse of the linearized Floer operator
+$`D_w : W^{1,p}_F(\mathbb{R} \times [0, 1], V) \to L^p(\mathbb{R} \times [0, 1], V)` on sections
+with boundary values in {lean}`F₀` and {lean}`F₁`, and let the defect $`F(w)` lie in $`L^p` with
+$`2 \|Q\|^2 \Lambda \|F(w)\| < 1`, $`\Lambda = \|e\| (2 K + M B + N)` for the Sobolev embedding $`e`
+of the strip. Then some $`\xi` in the range of {lean}`Q`, of norm at most $`2 \|Q\| \|F(w)\|`, makes
+$`w + \xi` a weak solution of the Floer equation: with the continuous value of $`\xi` and its weak
+derivatives $`\xi_s`, $`\xi_t`, almost everywhere on the strip,
+$`\partial s w + \xi_s + J(w + \xi) (\partial t w + \xi_t) + G(w + \xi) = 0`. -/
 theorem exists_mem_range_norm_le_ae_floer_add_continuousValueIccExtend (hp : 2 < p)
     (hpt : p ≠ ∞) (hJc : Continuous (Function.uncurry J))
     (hGc : Continuous (Function.uncurry (ω.floerZerothOrder J Ks Kt)))
@@ -471,16 +495,17 @@ theorem exists_mem_range_norm_le_ae_floer_add_continuousValueIccExtend (hp : 2 <
     hG'L (quasilinearLinearization_zero_eq_floerStripSobolevOperator hp hpt hJc hJ'c hG'c hw hwB
       hJC hJ'K hG'K (fun z ↦ hJ z _) (fun z ↦ hG z _) hKs hKt) hQ hF hsmall
 
-/-- **Floer strips near an approximate solution are determined by their kernel components.** Under
-the hypotheses of
-`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floer_add_continuousValueIccExtend`, let `Q`
-be any bounded linear map `Lᵖ → W^{1,p}_F(ℝ × [0, 1], V)`, typically a right inverse of the
-linearized Floer operator `D_w` of the strip, and let `Λ = ‖e‖ (2 K + M B + N)`. If `w + ξ` and
-`w + η` are weak solutions of the Floer equation with `‖ξ‖, ‖η‖ ≤ r`, then
-`(1 - ‖Q‖ Λ r) ‖ξ - η‖ ≤ ‖(ξ - Q (D_w ξ)) - (η - Q (D_w η))‖`. When `Q` is a right inverse of
-`D_w`, `ξ - Q (D_w ξ)` is the component of `ξ` in the kernel of `D_w`, so for `‖Q‖ Λ r < 1` a weak
-solution `w + ξ` with `‖ξ‖ ≤ r` is determined by it, Lipschitz in it. No smallness of the defect
-`F(w)` is assumed. -/
+/-- *Floer strips near an approximate solution are determined by their kernel components.* Under the
+hypotheses of
+{name}`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floer_add_continuousValueIccExtend`, let
+{lean}`Q` be any bounded linear map $`L^p \to W^{1,p}_F(\mathbb{R} \times [0, 1], V)`, typically a
+right inverse of the linearized Floer operator $`D_w` of the strip, and let
+$`\Lambda = \|e\| (2 K + M B + N)`. If $`w + \xi` and $`w + \eta` are weak solutions of the Floer
+equation with $`\|\xi\|, \|\eta\| \le r`, then
+$`(1 - \|Q\| \Lambda r) \|\xi - \eta\| \le \|(\xi - Q (D_w \xi)) - (\eta - Q (D_w \eta))\|`. When
+{lean}`Q` is a right inverse of $`D_w`, $`\xi - Q (D_w \xi)` is the component of {lean}`ξ` in the
+kernel of $`D_w`, so for $`\|Q\| \Lambda r < 1` a weak solution $`w + \xi` with $`\|\xi\| \le r` is
+determined by it, Lipschitz in it. No smallness of the defect $`F(w)` is assumed. -/
 theorem one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floer_add_continuousValueIccExtend
     (hp : 2 < p) (hpt : p ≠ ∞) (hJc : Continuous (Function.uncurry J))
     (hGc : Continuous (Function.uncurry (ω.floerZerothOrder J Ks Kt)))
@@ -513,14 +538,15 @@ theorem one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floer_add_continuousValueIccE
     hG'L (quasilinearLinearization_zero_eq_floerStripSobolevOperator hp hpt hJc hJ'c hG'c hw hwB
       hJC hJ'K hG'K (fun z ↦ hJ z _) (fun z ↦ hG z _) hKs hKt) Q hξ hη hξF hηF
 
-/-- **A Floer strip near an approximate solution with a prescribed kernel component.** Under the
+/-- *A Floer strip near an approximate solution with a prescribed kernel component.* Under the
 hypotheses of
-`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floer_add_continuousValueIccExtend`, let `Q`
-be a right inverse of the linearized Floer operator `D_w` of the strip, let
-`Λ = ‖e‖ (2 K + M B + N)`, and let `k` lie in the kernel of `D_w` with `‖k‖ ≤ κ`. If
-`2 ‖Q‖ Λ (κ + ρ) ≤ 1` and `2 ‖Q‖ ‖F(w)‖ + ‖Q‖ Λ κ² ≤ ρ`, then some `ξ ∈ W^{1,p}_F` with
-`‖ξ - k‖ ≤ ρ` and kernel component `ξ - Q (D_w ξ) = k` makes `w + ξ` a weak solution of the Floer
-equation. -/
+{name}`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floer_add_continuousValueIccExtend`, let
+{lean}`Q` be a right inverse of the linearized Floer operator $`D_w` of the strip, let
+$`\Lambda = \|e\| (2 K + M B + N)`, and let {lean}`k` lie in the kernel of $`D_w` with
+$`\|k\| \le \kappa`. If $`2 \|Q\| \Lambda (\kappa + \rho) \le 1` and
+$`2 \|Q\| \|F(w)\| + \|Q\| \Lambda \kappa^2 \le \rho`, then some $`\xi \in W^{1,p}_F` with
+$`\|\xi - k\| \le \rho` and kernel component $`\xi - Q (D_w \xi) = k` makes $`w + \xi` a weak
+solution of the Floer equation. -/
 theorem exists_norm_sub_le_ae_floer_add_continuousValueIccExtend_and_sub_apply_eq (hp : 2 < p)
     (hpt : p ≠ ∞) (hJc : Continuous (Function.uncurry J))
     (hGc : Continuous (Function.uncurry (ω.floerZerothOrder J Ks Kt)))

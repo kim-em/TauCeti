@@ -21,95 +21,109 @@ import TauCeti.MeasureTheory.Function.L2Space.InnerSL
 import TauCeti.MeasureTheory.Function.Jacobian.Plane
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The linearized Floer operator on `W^{1,2}` of the Riemann sphere
+# The linearized Floer operator on $`W^{1,2}` of the Riemann sphere
 
 Some Floer problems live on a closed domain: the comparison between the pair-of-pants product and
 the quantum product deforms Floer data on the sphere with three poles, read in the coordinate
-`w ∈ ℂ ≅ ℝ × ℝ` in which the poles are `0`, `1` and `∞`, and the data are unperturbed near `∞`.
-This file realizes the linearized Floer operator `D_u` of such data on the Sobolev space of the
-round metric of the sphere and proves that the realization is Fredholm.
+$`w \in \mathbb{C} \cong \mathbb{R} \times \mathbb{R}` in which the poles are $`0`, $`1` and
+$`\infty`, and the data are unperturbed near $`\infty`. This file realizes the linearized Floer
+operator $`D_u` of such data on the Sobolev space of the round metric of the sphere and proves that
+the realization is Fredholm.
 
-In the coordinate `w` the round metric is `4 ρ |dw|²` for the conformal weight
+In the coordinate $`w` the round metric is $`4 \rho |dw|^2` for the conformal weight
 
-`ρ(w) = (1 + |w|²)⁻²` (`TauCeti.Floer.sphereWeight`),
+$`\rho(w) = (1 + |w|^2)^{-2}` ({forward}`TauCeti.Floer.sphereWeight`),
 
-a conformal weight on the whole plane (`TauCeti.Floer.isWeight_sphereWeight`), integrable since
-the sphere has finite area (`TauCeti.Floer.integrable_sphereWeight`). The Sobolev space
-`TauCeti.ConformalSobolev.H1 V univ ρ` of `TauCeti.Analysis.Sobolev.Conformal` is the completion
-of the compactly supported sections of the plane in the norm `∫ (ρ ‖ξ‖² + ‖∂s ξ‖² + ‖∂t ξ‖²)`,
-the squared `W^{1,2}` norm of the sphere up to the constant `4` in front of `ρ`, since the
-Dirichlet energy is conformally invariant. A point of the plane has capacity zero, so these
-sections are dense in `W^{1,2}` of the sphere.
+a conformal weight on the whole plane ({forward}`TauCeti.Floer.isWeight_sphereWeight`), integrable
+since the sphere has finite area ({forward}`TauCeti.Floer.integrable_sphereWeight`). The Sobolev
+space {name}`TauCeti.ConformalSobolev.H1` for V, the whole plane {name}`Set.univ` and the weight ρ
+of {module}`TauCeti.Analysis.Sobolev.Conformal` is the completion of the compactly supported
+sections of the plane in the norm
+$`\int (\rho \|\xi\|^2 + \|\partial s \xi\|^2 + \|\partial t \xi\|^2)`, the squared $`W^{1,2}` norm
+of the sphere up to the constant $`4` in front of $`\rho`, since the Dirichlet energy is conformally
+invariant. A point of the plane has capacity zero, so these sections are dense in $`W^{1,2}` of the
+sphere.
 
-* **The coefficient field.** Suppose that on `‖w‖ ≥ T` the almost complex structures are a fixed
-  `J₀` and the Hamiltonian perturbation vanishes. There the zeroth-order part of `D_u` vanishes,
-  so the coefficient field of `D_u` on the conformal jets `(√ρ ξ, ∂s ξ, ∂t ξ)` is that of the
-  Cauchy–Riemann operator `∂s + J₀ ∂t`; on the compact square `‖w‖ ≤ T` it is continuous. Hence
-  it is essentially bounded on the plane, as for every conformal weight on the plane
-  (`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_of_eq_base`), and
-  `TauCeti.SymplecticForm.floerConformalSobolevOperator` realizes `D_u` from `W^{1,2}` to `L²`.
-* **Finite-dimensional kernel and closed range.** If moreover `J(w, u w)` is compatible with `ω`,
-  the semi-Fredholm estimate on the sphere,
-  `exists_forall_integral_le_mul_integral_floerLinearization_add_of_eq_base` in the namespace
-  `TauCeti.SymplecticForm`, bounds the norm of `W^{1,2}` by `‖D_u ξ‖_{L²}` and an `L²` norm on a
-  compact square, and Peetre's argument gives finite-dimensional kernel
-  (`finiteDimensional_ker_floerConformalSobolevOperator_sphereWeight_of_eq_base`) and closed range
-  (`isClosed_range_floerConformalSobolevOperator_sphereWeight_of_eq_base`), both in the namespace
-  `TauCeti.SymplecticForm`.
-* **Finite cokernel.** A cokernel element is represented by a square-integrable `C²` covector
-  field `η` with `D_u^* η = 0`
-  (`exists_contDiffOn_ae_eq_forall_floerLinearizationAdjoint_eq_zero`). Near the point at
-  infinity, where the data are constant, it is read in the chart `ζ = w⁻¹` as a `(0, 1)`-form
-  `η'` which extends smoothly across `ζ = 0`
-  (`exists_contDiffOn_eq_covectorPullback_inv_of_floerLinearizationAdjoint_eq_zero`).
-  A cutoff of `η'` near `ζ = 0` is a compactly supported field of the chart, to which the energy
-  estimate of the Cauchy–Riemann operator of `J₀` and the Poincaré inequality on a strip apply;
-  they bound the `L²` norm of `η'` near `ζ = 0` by its `L²` norm on an annulus. Changing
-  variables along the inversion, `∫ ‖η‖² ≤ A ∫_{|w| ≤ b} ‖η‖²` for every cokernel element, and
-  Peetre's argument
-  (`finiteDimensional_orthogonal_range_floerConformalSobolevOperator_of_setIntegral_norm_sq_le`)
+* *The coefficient field.* Suppose that on $`\|w\| \ge T` the almost complex structures are a fixed
+  $`J_0` and the Hamiltonian perturbation vanishes. There the zeroth-order part of $`D_u` vanishes,
+  so the coefficient field of $`D_u` on the conformal jets
+  $`(\sqrt{\rho} \xi, \partial s \xi, \partial t \xi)` is that of the Cauchy–Riemann operator
+  $`\partial s + J_0 \partial t`; on the compact square $`\|w\| \le T` it is continuous. Hence it is
+  essentially bounded on the plane, as for every conformal weight on the plane
+  ({name}`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_of_eq_base`), and
+  {name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` realizes $`D_u` from $`W^{1,2}` to
+  $`L^2`.
+* *Finite-dimensional kernel and closed range.* If moreover $`J(w, u(w))` is compatible with
+  $`\omega`, the semi-Fredholm estimate on the sphere,
+  {name (full := TauCeti.SymplecticForm.exists_forall_integral_le_mul_integral_floerLinearization_add_of_eq_base)}`exists_forall_integral_le_mul_integral_floerLinearization_add_of_eq_base`
+  in the namespace {name}`TauCeti.SymplecticForm`, bounds the norm of $`W^{1,2}` by
+  $`\|D_u \xi\|_{L^2}` and an $`L^2` norm on a compact square, and Peetre's argument gives
+  finite-dimensional kernel
+  ({forward (full := TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_sphereWeight_of_eq_base)}`finiteDimensional_ker_floerConformalSobolevOperator_sphereWeight_of_eq_base`)
+  and closed range
+  ({forward (full := TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_sphereWeight_of_eq_base)}`isClosed_range_floerConformalSobolevOperator_sphereWeight_of_eq_base`),
+  both in the namespace {name}`TauCeti.SymplecticForm`.
+* *Finite cokernel.* A cokernel element is represented by a square-integrable $`C^2` covector field
+  $`\eta` with $`D_u^* \eta = 0`
+  ({name (full := TauCeti.SymplecticForm.exists_contDiffOn_ae_eq_forall_floerLinearizationAdjoint_eq_zero)}`exists_contDiffOn_ae_eq_forall_floerLinearizationAdjoint_eq_zero`).
+  Near the point at infinity, where the data are constant, it is read in the chart $`\zeta = w^{-1}`
+  as a $`(0, 1)`-form $`\eta'` which extends smoothly across $`\zeta = 0`
+  ({name (full := TauCeti.SymplecticForm.exists_contDiffOn_eq_covectorPullback_inv_of_floerLinearizationAdjoint_eq_zero)}`exists_contDiffOn_eq_covectorPullback_inv_of_floerLinearizationAdjoint_eq_zero`).
+  A cutoff of $`\eta'` near $`\zeta = 0` is a compactly supported field of the chart, to which the
+  energy estimate of the Cauchy–Riemann operator of $`J_0` and the Poincaré inequality on a strip
+  apply; they bound the $`L^2` norm of $`\eta'` near $`\zeta = 0` by its $`L^2` norm on an annulus.
+  Changing variables along the inversion, $`\int \|\eta\|^2 \le A \int_{|w| \le b} \|\eta\|^2` for
+  every cokernel element, and Peetre's argument
+  ({name (full := TauCeti.SymplecticForm.finiteDimensional_orthogonal_range_floerConformalSobolevOperator_of_setIntegral_norm_sq_le)}`finiteDimensional_orthogonal_range_floerConformalSobolevOperator_of_setIntegral_norm_sq_le`)
   shows that the cokernel is finite-dimensional
-  (`finiteDimensional_orthogonal_range_floerConformalSobolevOperator_sphereWeight_of_eq_base`),
-  so that `D_u` is Fredholm (`isFredholm_floerConformalSobolevOperator_sphereWeight_of_eq_base`),
-  all in the namespace `TauCeti.SymplecticForm`.
-* **The index does not depend on the data.** Two sets of such data with the same structure `J₀`
-  at infinity, tame everywhere, are joined by the path of data whose structures run along the
-  segment between their Cayley coordinates relative to `J₀` (`TauCeti.Floer.pathAlmostComplex`)
-  and whose Hamiltonians run along the segment between them (`TauCeti.Floer.pathHamiltonian`).
+  ({forward (full := TauCeti.SymplecticForm.finiteDimensional_orthogonal_range_floerConformalSobolevOperator_sphereWeight_of_eq_base)}`finiteDimensional_orthogonal_range_floerConformalSobolevOperator_sphereWeight_of_eq_base`),
+  so that $`D_u` is Fredholm
+  ({forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_sphereWeight_of_eq_base)}`isFredholm_floerConformalSobolevOperator_sphereWeight_of_eq_base`),
+  all in the namespace {name}`TauCeti.SymplecticForm`.
+* *The index does not depend on the data.* Two sets of such data with the same structure $`J_0` at
+  infinity, tame everywhere, are joined by the path of data whose structures run along the segment
+  between their Cayley coordinates relative to $`J_0` ({name}`TauCeti.Floer.pathAlmostComplex`) and
+  whose Hamiltonians run along the segment between them ({name}`TauCeti.Floer.pathHamiltonian`).
   Every member is Fredholm, and the coefficient fields of the members agree near infinity and are
   jointly continuous in the parameter on a compact square, so the operators form a continuous path
-  (`continuousOn_floerConformalSobolevOperator_sphereWeight_family`) along which the index is
-  constant
-  (`index_floerConformalSobolevOperator_sphereWeight_eq_of_eq_base`). In particular the index is
-  that of the Cauchy–Riemann operator `∂s + J₀ ∂t` of the constant data
-  (`index_floerConformalSobolevOperator_sphereWeight_eq_const`), both in the namespace
-  `TauCeti.SymplecticForm`. The operators along a family of maps `u + d(p, ·)`, with every
-  `d(p, ·)` vanishing near infinity, are those along `u` of the data moved by `d`
-  (`TauCeti.SymplecticForm.movedAlmostComplex`), so they too depend continuously on `p`
-  (`TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_sphereWeight_fun_add_family`).
+  ({forward (full := TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_sphereWeight_family)}`continuousOn_floerConformalSobolevOperator_sphereWeight_family`)
+  along which the index is constant
+  ({forward (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_sphereWeight_eq_of_eq_base)}`index_floerConformalSobolevOperator_sphereWeight_eq_of_eq_base`).
+  In particular the index is that of the Cauchy–Riemann operator $`\partial s + J_0 \partial t` of
+  the constant data
+  ({forward (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_sphereWeight_eq_const)}`index_floerConformalSobolevOperator_sphereWeight_eq_const`),
+  both in the namespace {name}`TauCeti.SymplecticForm`. The operators along a family of maps
+  $`u + d(p, \cdot)`, with every $`d(p, \cdot)` vanishing near infinity, are those along $`u` of the
+  data moved by $`d` ({name}`TauCeti.SymplecticForm.movedAlmostComplex`), so they too depend
+  continuously on $`p`
+  ({forward}`TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_sphereWeight_fun_add_family`).
 
-* **Constant data.** If the data are an `ω`-compatible structure `J₀` and the zero perturbation on
-  the whole sphere, `D_u` is the Cauchy–Riemann operator `∂s + J₀ ∂t` along every map `u`
-  (`TauCeti.SymplecticForm.floerConformalSobolevOperator_const_eq`). Its cokernel vanishes: a
-  cokernel element is represented by a `C²` square-integrable covector field annihilated by the
+* *Constant data.* If the data are an $`\omega`-compatible structure $`J_0` and the zero
+  perturbation on the whole sphere, $`D_u` is the Cauchy–Riemann operator
+  $`\partial s + J_0 \partial t` along every map $`u`
+  ({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator_const_eq`). Its cokernel vanishes: a
+  cokernel element is represented by a $`C^2` square-integrable covector field annihilated by the
   formal adjoint, a holomorphic one-form on the sphere, which is zero
-  (`TauCeti.SymplecticForm.eq_zero_of_floerLinearizationAdjoint_const_eq_zero`). So `D_u` is
-  onto (`TauCeti.SymplecticForm.range_floerConformalSobolevOperator_sphereWeight_const`), and its
-  index is the dimension of its kernel (`ContinuousLinearMap.index_of_surjective`).
+  ({name}`TauCeti.SymplecticForm.eq_zero_of_floerLinearizationAdjoint_const_eq_zero`). So $`D_u` is
+  onto ({forward}`TauCeti.SymplecticForm.range_floerConformalSobolevOperator_sphereWeight_const`),
+  and its index is the dimension of its kernel ({name}`ContinuousLinearMap.index_of_surjective`).
 
-The target is a symplectic vector space. The kernel of `D_u` for constant data, the constant
-sections, and hence the value `dim V` of the index on the sphere are in
-`TauCeti.Geometry.Symplectic.Floer.Sobolev.ConstantData`.
+The target is a symplectic vector space. The kernel of $`D_u` for constant data, the constant
+sections, and hence the value $`\dim V` of the index on the sphere are in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Sobolev.ConstantData`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on the Sobolev realization and the semi-Fredholm estimate of real
   Cauchy–Riemann operators on closed surfaces.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   Floer problems on the sphere comparing the pair-of-pants and quantum products.
 -/
 
@@ -124,9 +138,9 @@ namespace TauCeti
 
 namespace Floer
 
-/-- The **conformal weight of the Riemann sphere** in the real coordinates `ℝ × ℝ ≃ ℂ`:
-`ρ(w) = (1 + |w|²)⁻²`. The round metric of the sphere, of area `4π`, is `4 ρ |dw|²` in the
-coordinate `w`. -/
+/-- The *conformal weight of the Riemann sphere* in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`: $`\rho(w) = (1 + |w|^2)^{-2}`. The round metric
+of the sphere, of area $`4\pi`, is $`4 \rho |dw|^2` in the coordinate $`w`. -/
 def sphereWeight (z : ℝ × ℝ) : ℝ :=
   ((1 + z.1 ^ 2 + z.2 ^ 2) ^ 2)⁻¹
 
@@ -154,7 +168,7 @@ theorem isWeight_sphereWeight : IsWeight univ sphereWeight where
     rw [sphereWeight_apply]
     positivity
 
-/-- **The Riemann sphere has finite area.** The conformal weight `ρ(w) = (1 + |w|²)⁻²` of the
+/-- *The Riemann sphere has finite area.* The conformal weight $`\rho(w) = (1 + |w|^2)^{-2}` of the
 round metric is integrable over the plane. -/
 theorem integrable_sphereWeight : Integrable sphereWeight := by
   have hC : Integrable (fun w : ℂ ↦ ((1 : ℝ) + ‖w‖ ^ 2) ^ (-(4 : ℝ) / 2)) :=
@@ -177,10 +191,11 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {J : ℝ × ℝ → V → AlmostComplexStructure V}
   {J₀ : AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V} {T : ℝ}
 
-/-- **Peetre's estimate on the sphere.** Under the hypotheses of the semi-Fredholm estimate on the
-sphere, `exists_forall_integral_le_mul_integral_floerLinearization_add_of_eq_base`, the realization
-of `D_u` on `W^{1,2}` of the sphere satisfies `‖x‖ ≤ A (‖D_u x‖ + ‖√ρ ξ‖_{L²(K)})` on the jets `x`
-of test sections, for a compact square `K`. -/
+/-- *Peetre's estimate on the sphere.* Under the hypotheses of the semi-Fredholm estimate on the
+sphere, {name}`exists_forall_integral_le_mul_integral_floerLinearization_add_of_eq_base`, the
+realization of $`D_u` on $`W^{1,2}` of the sphere satisfies
+$`\|x\| \le A (\|D_u x\| + \|\sqrt{\rho} \xi\|_{L^2(K)})` on the jets $`x` of test sections, for a
+compact square $`K`. -/
 private theorem exists_norm_le_floerConformalSobolevOperator_sphereWeight_of_eq_base
     (ω : SymplecticForm V) (hJ₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, J z y = J₀)
     (hKs₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, Ks z y = 0)
@@ -210,11 +225,12 @@ private theorem exists_norm_le_floerConformalSobolevOperator_sphereWeight_of_eq_
           stdComplexLineImag_eq] using hest hξs hξc
   exact ⟨R, A, hA⟩
 
-/-- **The linearized operator on the sphere has finite-dimensional kernel on `W^{1,2}`.** Let the
-Floer data `J`, `K_s`, `K_t` on the plane `ℝ × ℝ ≅ ℂ` be the fixed structure `J₀` and the zero
-perturbation on `‖w‖ ≥ T`, a neighbourhood of the point at infinity of the sphere. Let `J` be `C¹`
-and `K_s`, `K_t` be `C²` along a `C¹` map `u`, with `J(w, u w)` compatible. Then the realization of
-`D_u` from `W^{1,2}` of the sphere to `L²` has finite-dimensional kernel. -/
+/-- *The linearized operator on the sphere has finite-dimensional kernel on $`W^{1,2}`.* Let the
+Floer data {lean}`J`, $`K_s`, $`K_t` on the plane $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}`
+be the fixed structure {lean}`J₀` and the zero perturbation on $`\|w\| \ge T`, a neighbourhood of
+the point at infinity of the sphere. Let {lean}`J` be $`C^1` and $`K_s`, $`K_t` be $`C^2` along a
+$`C^1` map {lean}`u`, with $`J(w, u(w))` compatible. Then the realization of $`D_u` from $`W^{1,2}`
+of the sphere to $`L^2` has finite-dimensional kernel. -/
 theorem finiteDimensional_ker_floerConformalSobolevOperator_sphereWeight_of_eq_base
     (ω : SymplecticForm V)
     (hJ₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, J z y = J₀)
@@ -232,9 +248,9 @@ theorem finiteDimensional_ker_floerConformalSobolevOperator_sphereWeight_of_eq_b
   exact finiteDimensional_ker_of_estimate isWeight_sphereWeight (isCompact_closedBall 0 R)
     (subset_univ _) _ hA
 
-/-- **The linearized operator on the sphere has closed range on `W^{1,2}`.** Under the hypotheses
-of `finiteDimensional_ker_floerConformalSobolevOperator_sphereWeight_of_eq_base`, the realization
-of `D_u` from `W^{1,2}` of the sphere to `L²` has closed range. -/
+/-- *The linearized operator on the sphere has closed range on $`W^{1,2}`.* Under the hypotheses of
+{name}`finiteDimensional_ker_floerConformalSobolevOperator_sphereWeight_of_eq_base`, the realization
+of $`D_u` from $`W^{1,2}` of the sphere to $`L^2` has closed range. -/
 theorem isClosed_range_floerConformalSobolevOperator_sphereWeight_of_eq_base
     (ω : SymplecticForm V)
     (hJ₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, J z y = J₀)
@@ -267,11 +283,13 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {J : ℝ × ℝ → V → AlmostComplexStructure V}
   {J₀ : AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V} {T : ℝ}
 
-/-- **The adjoint of a cut-off field of the chart, pointwise.** Let `η₀` be smooth on the disc
-`|ζ| < ρ₀` and annihilated there, off `ζ = 0`, by the adjoint `D₀^*` of the constant data `J₀`,
-`0`. Let `χ` be a cutoff whose derivative has norm at most `M` and vanishes off the annulus
-`r ≤ |ζ| ≤ 2r`, and which vanishes on `|ζ| ≥ 2r`, with `2r < ρ₀`. Then at every `ζ ≠ 0`,
-`‖D₀^* (χ η₀)‖² ≤ (M (1 + ‖J₀‖))² ‖η₀‖²` on the annulus, and `D₀^* (χ η₀) = 0` off it. -/
+/-- *The adjoint of a cut-off field of the chart, pointwise.* Let {lean}`η₀` be smooth on the disc
+$`|\zeta| < \rho_0` and annihilated there, off $`\zeta = 0`, by the adjoint $`D_0^*` of the constant
+data {lean}`J₀`, $`0`. Let {lean}`χ` be a cutoff whose derivative has norm at most {lean}`M` and
+vanishes off the annulus $`r \le |\zeta| \le 2r`, and which vanishes on $`|\zeta| \ge 2r`, with
+$`2r < \rho_0`. Then at every $`\zeta \ne 0`,
+$`\|D_0^* (\chi \eta_0)\|^2 \le (M (1 + \|J_0\|))^2 \|\eta_0\|^2` on the annulus, and
+$`D_0^* (\chi \eta_0) = 0` off it. -/
 private theorem norm_floerLinearizationAdjoint_const_smul_sq_le_indicator (ω : SymplecticForm V)
     {r ρ₀ M : ℝ} (h2r : 2 * r < ρ₀) {η₀ : ℝ × ℝ → V →L[ℝ] ℝ}
     (hη₀ : ContDiffOn ℝ (⊤ : ℕ∞) η₀ {ζ | ‖Complex.equivRealProdCLM.symm ζ‖ < ρ₀})
@@ -329,9 +347,10 @@ private theorem norm_floerLinearizationAdjoint_const_smul_sq_le_indicator (ω : 
     simp only [norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow]
     exact mul_nonneg (sq_nonneg _) (indicator_nonneg (fun _ _ ↦ sq_nonneg _) _)
 
-/-- **The adjoint of a cut-off field of the chart.** Under the hypotheses of
-`norm_floerLinearizationAdjoint_const_smul_sq_le_indicator`,
-`∫ ‖D₀^* (χ η₀)‖² ≤ (M (1 + ‖J₀‖))² ∫_{r ≤ |ζ| ≤ 2r} ‖η₀‖²`. -/
+/-- *The adjoint of a cut-off field of the chart.* Under the hypotheses of
+{name}`norm_floerLinearizationAdjoint_const_smul_sq_le_indicator`,
+$`\int \|D_0^* (\chi \eta_0)\|^2 \le (M (1 + \|J_0\|))^2 \int_{r \le |\zeta| \le 2r} \|\eta_0\|^2`.
+-/
 private theorem integral_norm_floerLinearizationAdjoint_const_smul_sq_le (ω : SymplecticForm V)
     {r ρ₀ M : ℝ} (h2r : 2 * r < ρ₀) {η₀ : ℝ × ℝ → V →L[ℝ] ℝ}
     (hη₀ : ContDiffOn ℝ (⊤ : ℕ∞) η₀ {ζ | ‖Complex.equivRealProdCLM.symm ζ‖ < ρ₀})
@@ -364,11 +383,13 @@ private theorem integral_norm_floerLinearizationAdjoint_const_smul_sq_le (ω : S
   exact norm_floerLinearizationAdjoint_const_smul_sq_le_indicator ω h2r hη₀ hη₀D hχ hχ0 hχd0 hχd2
     hχM fun h ↦ hζ0 (Complex.equivRealProdCLM.symm.map_eq_zero_iff.1 h)
 
-/-- **The estimate in the chart at infinity.** Let `J₀` be `ω`-compatible, and let `0 < r` with
-`2r < ρ₀`. There is `c ≥ 0` such that every covector field `η₀`, smooth on the disc `|ζ| < ρ₀` and
-annihilated there, off `ζ = 0`, by the adjoint of the constant data `J₀`, `0`, satisfies
-`∫_{|ζ| ≤ r} ‖η₀‖² ≤ c ∫_{r ≤ |ζ| ≤ 2r} ‖η₀‖²`. The cutoff `χ η₀`, equal to `η₀` on `|ζ| ≤ r`, is
-a compactly supported field of the chart, and its adjoint only involves the derivative of `χ`. -/
+/-- *The estimate in the chart at infinity.* Let {lean}`J₀` be {lean}`ω`-compatible, and let
+$`0 < r` with $`2r < \rho_0`. There is $`c \ge 0` such that every covector field $`\eta_0`, smooth
+on the disc $`|\zeta| < \rho_0` and annihilated there, off $`\zeta = 0`, by the adjoint of the
+constant data {lean}`J₀`, $`0`, satisfies
+$`\int_{|\zeta| \le r} \|\eta_0\|^2 \le c \int_{r \le |\zeta| \le 2r} \|\eta_0\|^2`. The cutoff
+$`\chi \eta_0`, equal to $`\eta_0` on $`|\zeta| \le r`, is a compactly supported field of the chart,
+and its adjoint only involves the derivative of $`\chi`. -/
 private theorem exists_setIntegral_norm_sq_le_mul_setIntegral_annulus (ω : SymplecticForm V)
     (h₀ : ω.Compatible J₀) {r ρ₀ : ℝ} (hr : 0 < r) (h2r : 2 * r < ρ₀) :
     ∃ c, 0 ≤ c ∧ ∀ ⦃η₀ : ℝ × ℝ → V →L[ℝ] ℝ⦄,
@@ -415,10 +436,11 @@ private theorem exists_setIntegral_norm_sq_le_mul_setIntegral_annulus (ω : Symp
           hη₀ hη₀D (hχs.of_le (by simp)) hχ0 hχd0 hχd2 hχM) (by positivity)
     _ = _ := by ring
 
-/-- **The part of the plane near infinity, through the inversion.** Let `η₀` agree, on the
-punctured disc `0 < |ζ| < ρ₀`, with the form `η' = η (ζ⁻¹) ∘ (a + b J₀)` read through the inversion
-`ι`, and let `0 < r < ρ₀`. The part `|w| ≥ r⁻¹` of the plane is the image of the punctured disc
-`0 < |ζ| ≤ r`, and `∫_{|w| ≥ r⁻¹} ‖η‖² ≤ (1 + ‖J₀‖)² ∫_{|ζ| ≤ r} ‖η₀‖²`. -/
+/-- *The part of the plane near infinity, through the inversion.* Let {lean}`η₀` agree, on the
+punctured disc $`0 < |\zeta| < \rho_0`, with the form $`\eta' = \eta (\zeta^{-1}) \circ (a + b J_0)`
+read through the inversion $`\iota`, and let $`0 < r < \rho_0`. The part $`|w| \ge r^{-1}` of the
+plane is the image of the punctured disc $`0 < |\zeta| \le r`, and
+$`\int_{|w| \ge r^{-1}} \|\eta\|^2 \le (1 + \|J_0\|)^2 \int_{|\zeta| \le r} \|\eta_0\|^2`. -/
 private theorem setIntegral_norm_sq_le_of_eq_covectorPullback_realChart_inv
     {η η₀ : ℝ × ℝ → V →L[ℝ] ℝ} {r ρ₀ : ℝ} (hr : 0 < r) (hrρ : r < ρ₀)
     (hη₀ : ContinuousOn η₀ {ζ | ‖Complex.equivRealProdCLM.symm ζ‖ < ρ₀})
@@ -465,11 +487,12 @@ private theorem setIntegral_norm_sq_le_of_eq_covectorPullback_realChart_inv
       (fun _ _ ↦ J₀) 0 η).1
     rwa [← hη₀eq ζ (hBrU ζ hζ.2) (hS0 ζ hζ)] at h
 
-/-- **The annulus of the chart at infinity, through the inversion.** Let `η₀` agree, on the
-punctured disc `0 < |ζ| < ρ₀`, with the form `η' = η (ζ⁻¹) ∘ (a + b J₀)` read through the inversion
-`ι`, for a continuous square-integrable `η`, and let `0 < r` with `2r < ρ₀`. The image of the
-annulus `r ≤ |ζ| ≤ 2r` lies in the disc `|w| ≤ r⁻¹`, and
-`∫_{r ≤ |ζ| ≤ 2r} ‖η₀‖² ≤ (1 + ‖J₀‖)² ∫_{|w| ≤ r⁻¹} ‖η‖²`. -/
+/-- *The annulus of the chart at infinity, through the inversion.* Let {lean}`η₀` agree, on the
+punctured disc $`0 < |\zeta| < \rho_0`, with the form $`\eta' = \eta (\zeta^{-1}) \circ (a + b J_0)`
+read through the inversion $`\iota`, for a continuous square-integrable {lean}`η`, and let $`0 < r`
+with $`2r < \rho_0`. The image of the annulus $`r \le |\zeta| \le 2r` lies in the disc
+$`|w| \le r^{-1}`, and
+$`\int_{r \le |\zeta| \le 2r} \|\eta_0\|^2 \le (1 + \|J_0\|)^2 \int_{|w| \le r^{-1}} \|\eta\|^2`. -/
 private theorem setIntegral_annulus_norm_sq_le_of_eq_covectorPullback_realChart_inv
     {η η₀ : ℝ × ℝ → V →L[ℝ] ℝ} (hη : Continuous η) (hηi : Integrable fun z ↦ ‖η z‖ ^ 2)
     {r ρ₀ : ℝ} (hr : 0 < r) (h2r : 2 * r < ρ₀)
@@ -519,11 +542,12 @@ private theorem setIntegral_annulus_norm_sq_le_of_eq_covectorPullback_realChart_
     _ ≤ _ := mul_le_mul_of_nonneg_left (setIntegral_mono_set hηi.integrableOn
         (ae_of_all _ fun _ ↦ sq_nonneg _) (ae_of_all _ hιAnn)) (sq_nonneg _)
 
-/-- **Cokernel elements in the chart at infinity.** Let the Floer data be an `ω`-compatible
-structure `J₀` and the zero perturbation on `‖w‖ ≥ T`, and let `2T ≤ T₁` with `0 < T₁`. A
-square-integrable `C²` covector field `η` with `D_u^* η = 0`, read in the chart `ζ = w⁻¹` as the
-form `η' = η (ζ⁻¹) ∘ (a + b J₀)`, agrees off `ζ = 0` with a field `η₀` smooth on the disc
-`|ζ| < T₁⁻¹` and annihilated there, off `ζ = 0`, by the adjoint of the constant data `J₀`, `0`. -/
+/-- *Cokernel elements in the chart at infinity.* Let the Floer data be an {lean}`ω`-compatible
+structure {lean}`J₀` and the zero perturbation on $`\|w\| \ge T`, and let $`2T \le T_1` with
+$`0 < T_1`. A square-integrable $`C^2` covector field {lean}`η` with $`D_u^* \eta = 0`, read in the
+chart $`\zeta = w^{-1}` as the form $`\eta' = \eta (\zeta^{-1}) \circ (a + b J_0)`, agrees off
+$`\zeta = 0` with a field $`\eta_0` smooth on the disc $`|\zeta| < T_1^{-1}` and annihilated there,
+off $`\zeta = 0`, by the adjoint of the constant data {lean}`J₀`, $`0`. -/
 private theorem exists_contDiffOn_eq_covectorPullback_inv_and_floerLinearizationAdjoint_eq_zero
     (ω : SymplecticForm V) (h₀ : ω.Compatible J₀)
     (hJ₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, J z y = J₀)
@@ -572,16 +596,16 @@ private theorem exists_contDiffOn_eq_covectorPullback_inv_and_floerLinearization
   simp only [ν, ι, TauCeti.Complex.norm_equivRealProdCLM_symm_realChart_inv]
   exact (lt_inv_comm₀ (norm_pos_iff.2 hζ0) hT₁).1 hζ
 
-/-- **The `L²` norm of a cokernel element on the sphere is controlled on a disc.** Let the Floer
-data be an `ω`-compatible structure `J₀` and the zero perturbation on `‖w‖ ≥ T`. Then there are
-`A` and `b` such that every square-integrable `C²` covector field `η` with `D_u^* η = 0` satisfies
-`∫ ‖η‖² ≤ A ∫_{|w| ≤ b} ‖η‖²`.
+/-- *The $`L^2` norm of a cokernel element on the sphere is controlled on a disc.* Let the Floer
+data be an {lean}`ω`-compatible structure {lean}`J₀` and the zero perturbation on $`\|w\| \ge T`.
+Then there are $`A` and $`b` such that every square-integrable $`C^2` covector field $`\eta` with
+$`D_u^* \eta = 0` satisfies $`\int \|\eta\|^2 \le A \int_{|w| \le b} \|\eta\|^2`.
 
-Near the point at infinity `η` is read in the chart `ζ = w⁻¹` as a form which extends smoothly
-across `ζ = 0` and is annihilated there by the adjoint of the constant data. The estimate in the
-chart bounds its `L²` norm on `|ζ| ≤ r` by that on the annulus `r ≤ |ζ| ≤ 2r`, and changing
-variables along the inversion turns `|ζ| ≤ r` into `|w| ≥ r⁻¹` and the annulus into a part of the
-disc `|w| ≤ r⁻¹`. -/
+Near the point at infinity $`\eta` is read in the chart $`\zeta = w^{-1}` as a form which extends
+smoothly across $`\zeta = 0` and is annihilated there by the adjoint of the constant data. The
+estimate in the chart bounds its $`L^2` norm on $`|\zeta| \le r` by that on the annulus
+$`r \le |\zeta| \le 2r`, and changing variables along the inversion turns $`|\zeta| \le r` into
+$`|w| \ge r^{-1}` and the annulus into a part of the disc $`|w| \le r^{-1}`. -/
 private theorem exists_integral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_eq_base
     (ω : SymplecticForm V) (h₀ : ω.Compatible J₀)
     (hJ₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, J z y = J₀)
@@ -628,20 +652,21 @@ private theorem exists_integral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_
   linarith
 
 omit [FiniteDimensional ℝ V] in
-/-- The structure `J₀` at infinity is `ω`-compatible when `J` is compatible along `u`: it is
-`J(w, u w)` at a far point `w`. -/
+/-- The structure {lean}`J₀` at infinity is {lean}`ω`-compatible when {lean}`J` is compatible along
+{lean}`u`: it is $`J(w, u(w))` at a far point $`w`. -/
 theorem compatible_of_eq_base (ω : SymplecticForm V)
     (hJ₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, J z y = J₀) (hc : ∀ z, ω.Compatible (J z (u z))) :
     ω.Compatible J₀ := by
   have hfar : T ≤ ‖((T, 0) : ℝ × ℝ)‖ := by simp [le_abs_self]
   simpa [hJ₀ _ hfar] using hc (T, 0)
 
-/-- **The cokernel of the linearized operator on the sphere is finite-dimensional.** Let the Floer
-data `J`, `K_s`, `K_t` on the plane `ℝ × ℝ ≅ ℂ` be the fixed structure `J₀` and the zero
-perturbation on `‖w‖ ≥ T`, a neighbourhood of the point at infinity of the sphere. Let `J` be `C³`
-and `K_s`, `K_t` be `C⁴` at the points `(z, u z)` along a `C³` map `u`, with `J(w, u w)`
-compatible. Then the orthogonal complement of the range of the realization of `D_u` from
-`W^{1,2}` of the sphere to `L²` is finite-dimensional. -/
+/-- *The cokernel of the linearized operator on the sphere is finite-dimensional.* Let the Floer
+data {lean}`J`, $`K_s`, $`K_t` on the plane $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` be the
+fixed structure {lean}`J₀` and the zero perturbation on $`\|w\| \ge T`, a neighbourhood of the point
+at infinity of the sphere. Let {lean}`J` be $`C^3` and $`K_s`, $`K_t` be $`C^4` at the points
+$`(z, u(z))` along a $`C^3` map {lean}`u`, with $`J(w, u(w))` compatible. Then the orthogonal
+complement of the range of the realization of $`D_u` from $`W^{1,2}` of the sphere to $`L^2` is
+finite-dimensional. -/
 theorem finiteDimensional_orthogonal_range_floerConformalSobolevOperator_sphereWeight_of_eq_base
     (ω : SymplecticForm V)
     (hJ₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, J z y = J₀)
@@ -671,11 +696,12 @@ theorem finiteDimensional_orthogonal_range_floerConformalSobolevOperator_sphereW
   rw [Measure.restrict_univ]
   exact hglob (contDiffOn_univ.1 hη) (fun z ↦ hD z (mem_univ z)) (integrableOn_univ.1 hηi)
 
-/-- **The linearized operator on the sphere is Fredholm.** Let the Floer data `J`, `K_s`, `K_t` on
-the plane `ℝ × ℝ ≅ ℂ` be the fixed structure `J₀` and the zero perturbation on `‖w‖ ≥ T`, a
-neighbourhood of the point at infinity of the sphere. Let `J` be `C³` and `K_s`, `K_t` be `C⁴` at
-the points `(z, u z)` along a `C³` map `u`, with `J(w, u w)` compatible. Then the realization of
-`D_u` from `W^{1,2}` of the sphere to `L²` is Fredholm. -/
+/-- *The linearized operator on the sphere is Fredholm.* Let the Floer data {lean}`J`, $`K_s`,
+$`K_t` on the plane $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` be the fixed structure
+{lean}`J₀` and the zero perturbation on $`\|w\| \ge T`, a neighbourhood of the point at infinity of
+the sphere. Let {lean}`J` be $`C^3` and $`K_s`, $`K_t` be $`C^4` at the points $`(z, u(z))` along a
+$`C^3` map {lean}`u`, with $`J(w, u(w))` compatible. Then the realization of $`D_u` from $`W^{1,2}`
+of the sphere to $`L^2` is Fredholm. -/
 theorem isFredholm_floerConformalSobolevOperator_sphereWeight_of_eq_base
     (ω : SymplecticForm V)
     (hJ₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, J z y = J₀)
@@ -709,14 +735,15 @@ section Index
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {J₀ : AlmostComplexStructure V} {u : ℝ × ℝ → V}
 
-/-- **Continuity of the sphere operators along a family of data.** Let `(J_p, K_{s,p}, K_{t,p})`,
-for `p` in a subset `s` of a normed space `P`, be a family of Floer data on the plane, all equal to
-the fixed structure `J₀` and the zero perturbation on `‖w‖ ≥ T`, and `C¹` (with `C²` Hamiltonians)
-jointly in the parameter, the domain point and the target point along the graph of a `C¹` map `u`,
-at every parameter of `s`. Then the realizations of the linearized Floer operators of the members
-from `W^{1,2}` of the sphere to `L²` depend continuously on `p ∈ s` in the operator norm: their
-coefficient fields agree on `‖w‖ > T` and are jointly continuous in `(p, w)` on the compact square
-`‖w‖ ≤ T`, hence converge in `L^∞`. -/
+/-- *Continuity of the sphere operators along a family of data.* Let $`(J_p, K_{s,p}, K_{t,p})`, for
+$`p` in a subset {lean}`s` of a normed space {lean}`P`, be a family of Floer data on the plane, all
+equal to the fixed structure {lean}`J₀` and the zero perturbation on $`\|w\| \ge T`, and $`C^1`
+(with $`C^2` Hamiltonians) jointly in the parameter, the domain point and the target point along the
+graph of a $`C^1` map {lean}`u`, at every parameter of {lean}`s`. Then the realizations of the
+linearized Floer operators of the members from $`W^{1,2}` of the sphere to $`L^2` depend
+continuously on $`p \in s` in the operator norm: their coefficient fields agree on $`\|w\| > T` and
+are jointly continuous in $`(p, w)` on the compact square $`\|w\| \le T`, hence converge in
+$`L^{\infty}`. -/
 theorem continuousOn_floerConformalSobolevOperator_sphereWeight_family (ω : SymplecticForm V)
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] {s : Set P}
     {J : P × (ℝ × ℝ) → V → AlmostComplexStructure V} {Ks Kt : P × (ℝ × ℝ) → V → ℝ} {T : ℝ}
@@ -749,15 +776,15 @@ theorem continuousOn_floerConformalSobolevOperator_sphereWeight_family (ω : Sym
   · rw [hKs₀ p hp z hT y, hKs₀ p' hp' z hT y]
   · rw [hKt₀ p hp z hT y, hKt₀ p' hp' z hT y]
 
-/-- **Continuity of the sphere operators along a family of data and maps.** Let
-`(J_p, K_{s,p}, K_{t,p})`, for `p` in a subset `s` of a normed space `P`, be a family of Floer
-data on the plane, all equal to the fixed structure `J₀` and the zero perturbation on `‖w‖ ≥ T`,
-and let `d` be a family of maps, `C³` jointly in `(p, z)` at every parameter of `s`, with every
-`d(p, ·)` vanishing on `‖w‖ ≥ R₀`. Suppose that the data are `C¹` (with `C²` Hamiltonians)
-jointly in the parameter, the domain point and the target point along the graphs of the maps
-`u + d(p, ·)`, for a `C¹` map `u`. Then the realizations of the linearized Floer operators of the
-members along `u + d(p, ·)` from `W^{1,2}` of the sphere to `L²` depend continuously on `p ∈ s` in
-the operator norm. -/
+/-- *Continuity of the sphere operators along a family of data and maps.* Let
+$`(J_p, K_{s,p}, K_{t,p})`, for $`p` in a subset {lean}`s` of a normed space {lean}`P`, be a family
+of Floer data on the plane, all equal to the fixed structure {lean}`J₀` and the zero perturbation on
+$`\|w\| \ge T`, and let {lean}`d` be a family of maps, $`C^3` jointly in $`(p, z)` at every
+parameter of {lean}`s`, with every $`d(p, \cdot)` vanishing on $`\|w\| \ge R_0`. Suppose that the
+data are $`C^1` (with $`C^2` Hamiltonians) jointly in the parameter, the domain point and the target
+point along the graphs of the maps $`u + d(p, \cdot)`, for a $`C^1` map {lean}`u`. Then the
+realizations of the linearized Floer operators of the members along $`u + d(p, \cdot)` from
+$`W^{1,2}` of the sphere to $`L^2` depend continuously on $`p \in s` in the operator norm. -/
 theorem continuousOn_floerConformalSobolevOperator_sphereWeight_fun_add_family
     (ω : SymplecticForm V) {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] {s : Set P}
     {J : P × (ℝ × ℝ) → V → AlmostComplexStructure V} {Ks Kt : P × (ℝ × ℝ) → V → ℝ} {T : ℝ}
@@ -802,14 +829,15 @@ theorem continuousOn_floerConformalSobolevOperator_sphereWeight_fun_add_family
   · rw [movedHamiltonian_eq_of_eq_zero Ks (hfar p hp z hz).eq_of_nhds, hKs₀ p hp z (hT z hz)]
   · rw [ω.movedTimeHamiltonian_eq_of_eventuallyEq_zero Kt (hfar p hp z hz), hKt₀ p hp z (hT z hz)]
 
-/-- **The index of the linearized operator on the sphere does not depend on the data.** Let
-`(J, K_s, K_t)` and `(J', K'_s, K'_t)` be two sets of Floer data on the plane `ℝ × ℝ ≅ ℂ`, equal to
-the same structure `J₀` and the zero perturbation on `‖w‖ ≥ T` and on `‖w‖ ≥ T'` respectively, a
-neighbourhood of the point at infinity of the sphere. Let `J` and `J'` tame `ω` everywhere, be `C³`
-at the points `(z, u z)` along a `C³` map `u` and compatible with `ω` there, and let the
-Hamiltonians be `C⁴` there. Then the realizations of the linearized Floer operators of the two sets
-of data from `W^{1,2}` of the sphere to `L²`, which are Fredholm
-(`isFredholm_floerConformalSobolevOperator_sphereWeight_of_eq_base`), have the same index. -/
+/-- *The index of the linearized operator on the sphere does not depend on the data.* Let
+$`(J, K_s, K_t)` and $`(J', K'_s, K'_t)` be two sets of Floer data on the plane
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}`, equal to the same structure {lean}`J₀` and the
+zero perturbation on $`\|w\| \ge T` and on $`\|w\| \ge T'` respectively, a neighbourhood of the
+point at infinity of the sphere. Let {lean}`J` and {lean}`J'` tame {lean}`ω` everywhere, be $`C^3`
+at the points $`(z, u(z))` along a $`C^3` map {lean}`u` and compatible with {lean}`ω` there, and let
+the Hamiltonians be $`C^4` there. Then the realizations of the linearized Floer operators of the two
+sets of data from $`W^{1,2}` of the sphere to $`L^2`, which are Fredholm
+({name}`isFredholm_floerConformalSobolevOperator_sphereWeight_of_eq_base`), have the same index. -/
 theorem index_floerConformalSobolevOperator_sphereWeight_eq_of_eq_base (ω : SymplecticForm V)
     {J J' : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt Ks' Kt' : ℝ × ℝ → V → ℝ} {T T' : ℝ}
     (hJ₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, J z y = J₀)
@@ -874,11 +902,11 @@ theorem index_floerConformalSobolevOperator_sphereWeight_eq_of_eq_base (ω : Sym
     pathHamiltonian_one] using
     (continuousOn_univ.1 hcont).index_eq_of_preconnectedSpace hFred 1 0
 
-/-- **The index on the sphere is that of the Cauchy–Riemann operator of `J₀`.** Under the
-hypotheses of `isFredholm_floerConformalSobolevOperator_sphereWeight_of_eq_base`, if moreover `J`
-tames `ω` everywhere, then the realization of `D_u` from `W^{1,2}` of the sphere to `L²` has the
-index of the realization of the linearized operator `∂s + J₀ ∂t` of the constant data `J₀` and `0`
-along `u`. -/
+/-- *The index on the sphere is that of the Cauchy–Riemann operator of {lean}`J₀`.* Under the
+hypotheses of {name}`isFredholm_floerConformalSobolevOperator_sphereWeight_of_eq_base`, if moreover
+{lean}`J` tames {lean}`ω` everywhere, then the realization of $`D_u` from $`W^{1,2}` of the sphere
+to $`L^2` has the index of the realization of the linearized operator $`\partial s + J_0 \partial t`
+of the constant data {lean}`J₀` and $`0` along {lean}`u`. -/
 theorem index_floerConformalSobolevOperator_sphereWeight_eq_const (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ} {T : ℝ}
     (hJ₀ : ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y, J z y = J₀)
@@ -909,8 +937,8 @@ section ConstantData
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {J₀ : AlmostComplexStructure V}
 
-/-- For constant data, an element of `L²` orthogonal to the range of the realization of `D_u` on
-the sphere is represented by a `C²` covector field annihilated by the formal adjoint, which is
+/-- For constant data, an element of $`L^2` orthogonal to the range of the realization of $`D_u` on
+the sphere is represented by a $`C^2` covector field annihilated by the formal adjoint, which is
 square integrable on the plane and therefore vanishes. -/
 private theorem orthogonal_range_floerConformalSobolevOperator_sphereWeight_const
     (ω : SymplecticForm V) (h₀ : ω.Compatible J₀) :
@@ -934,11 +962,11 @@ private theorem orthogonal_range_floerConformalSobolevOperator_sphereWeight_cons
   rw [hη0] at hnorm
   simpa using hnorm.symm
 
-/-- **The linearized operator of constant data on the sphere is onto.** Let the Floer data on the
-whole sphere be an `ω`-compatible structure `J₀` and the zero perturbation. Then along every map
-`u` the realization of `D_u` from `W^{1,2}` of the sphere to `L²`, the Cauchy–Riemann operator
-`∂s + J₀ ∂t` of the trivial bundle with fibre `(V, J₀)`, is onto: its cokernel, which consists of
-holomorphic one-forms on the sphere, vanishes. -/
+/-- *The linearized operator of constant data on the sphere is onto.* Let the Floer data on the
+whole sphere be an {lean}`ω`-compatible structure {lean}`J₀` and the zero perturbation. Then along
+every map {lean}`u` the realization of $`D_u` from $`W^{1,2}` of the sphere to $`L^2`, the
+Cauchy–Riemann operator $`\partial s + J_0 \partial t` of the trivial bundle with fibre $`(V, J_0)`,
+is onto: its cokernel, which consists of holomorphic one-forms on the sphere, vanishes. -/
 theorem range_floerConformalSobolevOperator_sphereWeight_const (ω : SymplecticForm V)
     (h₀ : ω.Compatible J₀) (u : ℝ × ℝ → V) :
     (ω.floerConformalSobolevOperator univ sphereWeight

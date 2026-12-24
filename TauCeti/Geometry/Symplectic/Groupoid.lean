@@ -9,83 +9,94 @@ public import TauCeti.Geometry.Manifold.Groupoid.Examples
 public import TauCeti.Geometry.Manifold.Groupoid.Fibers
 public import TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Basic
 public import TauCeti.Geometry.Symplectic.Manifold.TwistedProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative two-forms and symplectic groupoids
 
-Let `Γ ⇉ M` be a Lie groupoid (`TauCeti.IsLieGroupoid I J C`, with objects `C` and total arrows
-`Γ = Quiver.Total C`), with source `s`, target `t`, unit `u` and inversion `i`, and let
-`Γ⁽²⁾ = {(a, b) | t(a) = s(b)}` be its manifold of composable pairs, with multiplication
-`m(a, b) = a ≫ b` and projections `pr₁`, `pr₂`. A two-form `Ω` on `Γ` is **multiplicative**
-(`TauCeti.SmoothTwoForm.IsMultiplicative`) when
+Let $`\Gamma \rightrightarrows M` be a Lie groupoid ({name}`TauCeti.IsLieGroupoid` for $`I`, $`J`
+and $`C`, with objects $`C` and total arrows $`\Gamma` given by {name}`Quiver.Total` of $`C`), with
+source $`s`, target $`t`, unit $`u` and inversion $`i`, and let
+$`\Gamma^{(2)} = \{(a, b) \mid t(a) = s(b)\}` be its manifold of composable pairs, with
+multiplication $`m(a, b) = a \gg b` and projections $`pr_1`, $`pr_2`. A two-form $`\Omega` on
+$`\Gamma` is *multiplicative* ({forward}`TauCeti.SmoothTwoForm.IsMultiplicative`) when
 
-`m^* Ω = pr₁^* Ω + pr₂^* Ω` on `Γ⁽²⁾` (`TauCeti.SmoothTwoForm.isMultiplicative_iff_mpullback`).
+$`m^* \Omega = pr_1^* \Omega + pr_2^* \Omega` on $`\Gamma^{(2)}`
+({forward}`TauCeti.SmoothTwoForm.isMultiplicative_iff_mpullback`).
 
-A **symplectic groupoid** (`TauCeti.SmoothTwoForm.IsSymplecticGroupoid`) is a Lie groupoid with a
-multiplicative symplectic form. The cotangent groupoids, among them the cotangent groupoid
-`T*G ⇉ 𝔤*` of a Lie group, and the pair groupoids of symplectic manifolds are the basic examples;
-symplectic groupoids integrate Poisson manifolds and act on symplectic manifolds through moment
-maps to the base.
+A *symplectic groupoid* ({forward}`TauCeti.SmoothTwoForm.IsSymplecticGroupoid`) is a Lie groupoid
+with a multiplicative symplectic form. The cotangent groupoids, among them the cotangent groupoid
+$`T^*G \rightrightarrows \mathfrak{g}^*` of a Lie group, and the pair groupoids of symplectic
+manifolds are the basic examples; symplectic groupoids integrate Poisson manifolds and act on
+symplectic manifolds through moment maps to the base.
 
 This file develops the consequences of multiplicativity that need no Poisson structure on the base.
-Pointwise, multiplicativity says that `Ω(dm ξ, dm η) = Ω(dpr₁ ξ, dpr₁ η) + Ω(dpr₂ ξ, dpr₂ η)` for
-tangent vectors `ξ`, `η` of `Γ⁽²⁾` (`TauCeti.SmoothTwoForm.isMultiplicative_iff`). Most of what
-follows is read off from smooth families of composable pairs: if `a`, `b` and `c` are smooth maps
-into `Γ` with `a(y) ≫ b(y) = c(y)`, then `c^* Ω = a^* Ω + b^* Ω`
-(`TauCeti.SmoothTwoForm.IsMultiplicative.eval₂_mfderiv_of_comp_eq`), and the same holds for two
-such families passing through a common composable pair, with one tangent vector from each
-(`TauCeti.SmoothTwoForm.IsMultiplicative.eval₂_mfderiv_of_comp_eq_of_eq`).
+Pointwise, multiplicativity says that
+$`\Omega(dm(\xi), dm(\eta)) = \Omega(dpr_1(\xi), dpr_1(\eta)) + \Omega(dpr_2(\xi), dpr_2(\eta))` for
+tangent vectors $`\xi`, $`\eta` of $`\Gamma^{(2)}`
+({forward}`TauCeti.SmoothTwoForm.isMultiplicative_iff`). Most of what follows is read off from
+smooth families of composable pairs: if $`a`, $`b` and $`c` are smooth maps into $`\Gamma` with
+$`a(y) \gg b(y) = c(y)`, then $`c^* \Omega = a^* \Omega + b^* \Omega`
+({forward}`TauCeti.SmoothTwoForm.IsMultiplicative.eval₂_mfderiv_of_comp_eq`), and the same holds for
+two such families passing through a common composable pair, with one tangent vector from each
+({forward}`TauCeti.SmoothTwoForm.IsMultiplicative.eval₂_mfderiv_of_comp_eq_of_eq`).
 
-* **Units are isotropic.** Since `1_x ≫ 1_x = 1_x`, `u^* Ω = 2 u^* Ω`, so `u^* Ω = 0`
-  (`TauCeti.SmoothTwoForm.IsMultiplicative.mpullback_unit_eq_zero`).
-* **Inversion is anti-symplectic.** Since `a ≫ a⁻¹ = 1_(s a)`, `i^* Ω = -Ω`
-  (`TauCeti.SmoothTwoForm.IsMultiplicative.mpullback_inverse_eq_neg`).
-* **Source and target fibres are `Ω`-orthogonal.** For `v ∈ ker ds_g` and `w ∈ ker dt_g`,
-  `Ω(v, w) = 0` (`TauCeti.SmoothTwoForm.IsMultiplicative.eval₂_eq_zero_of_mem_ker`). Write
-  `x = s(g)`. The source fibre through `g` is mapped into `Γ⁽²⁾` by `k ↦ (1_x, k)`, the target fibre
-  through `1_x` by `h ↦ (h, g)`, and both pass through `(1_x, g)`. Along the first family `m` is
-  the inclusion and `pr₁` is constant, along the second `m` is left translation by `g` and `pr₂` is
-  constant, so multiplicativity at `(1_x, g)` gives `Ω(v, w) = Ω(0, ·) + Ω(·, 0) = 0`, and left
-  translation is a diffeomorphism of target fibres
-  (`TauCeti.IsLieGroupoid.leftMulDiffeomorph`).
+* *Units are isotropic.* Since $`1_x \gg 1_x = 1_x`, $`u^* \Omega = 2 u^* \Omega`, so
+  $`u^* \Omega = 0` ({forward}`TauCeti.SmoothTwoForm.IsMultiplicative.mpullback_unit_eq_zero`).
+* *Inversion is anti-symplectic.* Since $`a \gg a^{-1} = 1_{s a}`, $`i^* \Omega = -\Omega`
+  ({forward}`TauCeti.SmoothTwoForm.IsMultiplicative.mpullback_inverse_eq_neg`).
+* *Source and target fibres are $`\Omega`-orthogonal.* For $`v \in \ker ds_g` and
+  $`w \in \ker dt_g`, $`\Omega(v, w) = 0`
+  ({forward}`TauCeti.SmoothTwoForm.IsMultiplicative.eval₂_eq_zero_of_mem_ker`). Write $`x = s(g)`.
+  The source fibre through $`g` is mapped into $`\Gamma^{(2)}` by $`k \mapsto (1_x, k)`, the target
+  fibre through $`1_x` by $`h \mapsto (h, g)`, and both pass through $`(1_x, g)`. Along the first
+  family $`m` is the inclusion and $`pr_1` is constant, along the second $`m` is left translation by
+  $`g` and $`pr_2` is constant, so multiplicativity at $`(1_x, g)` gives
+  $`\Omega(v, w) = \Omega(0, \cdot) + \Omega(\cdot, 0) = 0`, and left translation is a
+  diffeomorphism of target fibres ({name}`TauCeti.IsLieGroupoid.leftMulDiffeomorph`).
 
-For a nondegenerate multiplicative `Ω` on a groupoid with nonempty base these give the dimension
-count `dim Γ = 2 dim M` (`TauCeti.SmoothTwoForm.IsMultiplicative.finrank_eq_two_mul`): the unit
-section is isotropic, so `2 dim M ≤ dim Γ`, and `ker dt_g`, of dimension `dim Γ - dim M`, lies in
-the `Ω`-orthogonal of `ker ds_g`, of dimension `dim M`. Hence:
+For a nondegenerate multiplicative $`\Omega` on a groupoid with nonempty base these give the
+dimension count $`\dim \Gamma = 2 \dim M`
+({forward}`TauCeti.SmoothTwoForm.IsMultiplicative.finrank_eq_two_mul`): the unit section is
+isotropic, so $`2 \dim M \le \dim \Gamma`, and $`\ker dt_g`, of dimension $`\dim \Gamma - \dim M`,
+lies in the $`\Omega`-orthogonal of $`\ker ds_g`, of dimension $`\dim M`. Hence:
 
-* the kernels of `dt_g` and `ds_g` are each other's `Ω`-orthogonal complements, the inclusion
-  `ker dt_g ≤ (ker ds_g)^Ω` holding in every dimension
-  (`TauCeti.SmoothTwoForm.IsMultiplicative.ker_mfderiv_target_le_orthogonal`,
-  `TauCeti.SmoothTwoForm.IsMultiplicative.ker_mfderiv_target_eq_orthogonal`,
-  `TauCeti.SmoothTwoForm.IsMultiplicative.ker_mfderiv_source_eq_orthogonal`);
+* the kernels of $`dt_g` and $`ds_g` are each other's $`\Omega`-orthogonal complements, the
+  inclusion $`\ker dt_g \le (\ker ds_g)^{\Omega}` holding in every dimension
+  ({forward}`TauCeti.SmoothTwoForm.IsMultiplicative.ker_mfderiv_target_le_orthogonal`,
+  {forward}`TauCeti.SmoothTwoForm.IsMultiplicative.ker_mfderiv_target_eq_orthogonal`,
+  {forward}`TauCeti.SmoothTwoForm.IsMultiplicative.ker_mfderiv_source_eq_orthogonal`);
 * the unit section is a Lagrangian embedding
-  (`TauCeti.SmoothTwoForm.IsMultiplicative.isLagrangianEmbedding_unit`).
+  ({forward}`TauCeti.SmoothTwoForm.IsMultiplicative.isLagrangianEmbedding_unit`).
 
-For every two-form `ω` on the base, `t^* ω - s^* ω` is multiplicative
-(`TauCeti.SmoothTwoForm.isMultiplicative_mpullback_target_sub_mpullback_source`), since `m` is
-followed by `t` as `pr₂` is and by `s` as `pr₁` is, and `t ∘ pr₁ = s ∘ pr₂` on `Γ⁽²⁾`. On the pair
-groupoid of a symplectic manifold `(M, ω)`, with arrows identified with `M × M` in
-`(target, source)` coordinates, this is the twisted product `pr₁^* ω - pr₂^* ω`
-(`TauCeti.SmoothTwoForm.twistedProd`), which is symplectic: the pair groupoid of a symplectic
-manifold is a symplectic groupoid
-(`TauCeti.PairGroupoid.isSymplecticGroupoid_mpullback_arrowDiffeomorph_twistedProd`). By contrast,
-the unit groupoid of a nonempty manifold of positive dimension, whose arrows are its objects,
-carries no nondegenerate multiplicative form
-(`TauCeti.UnitGroupoid.not_isNondegenerate_of_isMultiplicative`).
+For every two-form $`\omega` on the base, $`t^* \omega - s^* \omega` is multiplicative
+({forward}`TauCeti.SmoothTwoForm.isMultiplicative_mpullback_target_sub_mpullback_source`), since
+$`m` is followed by $`t` as $`pr_2` is and by $`s` as $`pr_1` is, and $`t \circ pr_1 = s \circ pr_2`
+on $`\Gamma^{(2)}`. On the pair groupoid of a symplectic manifold $`(M, \omega)`, with arrows
+identified with $`M \times M` in $`(\operatorname{target}, \operatorname{source})` coordinates, this
+is the twisted product $`pr_1^* \omega - pr_2^* \omega` ({name}`TauCeti.SmoothTwoForm.twistedProd`),
+which is symplectic: the pair groupoid of a symplectic manifold is a symplectic groupoid
+({forward}`TauCeti.PairGroupoid.isSymplecticGroupoid_mpullback_arrowDiffeomorph_twistedProd`). By
+contrast, the unit groupoid of a nonempty manifold of positive dimension, whose arrows are its
+objects, carries no nondegenerate multiplicative form
+({forward}`TauCeti.UnitGroupoid.not_isNondegenerate_of_isMultiplicative`).
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.IsMultiplicative Ω I`: `m^* Ω = pr₁^* Ω + pr₂^* Ω` on composable pairs.
-* `TauCeti.SmoothTwoForm.IsSymplecticGroupoid Ω I`: `Ω` is a multiplicative symplectic form.
+* {forward}`TauCeti.SmoothTwoForm.IsMultiplicative` (of a form $`\Omega` with respect to a model
+  $`I`): $`m^* \Omega = pr_1^* \Omega + pr_2^* \Omega` on composable pairs.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplecticGroupoid` (of $`\Omega` and $`I`): $`\Omega` is a
+  multiplicative symplectic form.
 
 ## References
 
-* A. Coste, P. Dazord and A. Weinstein, *Groupoïdes symplectiques*, Publications du Département
+* A. Coste, P. Dazord and A. Weinstein, _Groupoïdes symplectiques_, Publications du Département
   de Mathématiques de Lyon 2A (1987), 1–62, Chapter II.
-* M. Crainic and R. L. Fernandes, *Integrability of Poisson brackets*, Journal of Differential
+* M. Crainic and R. L. Fernandes, _Integrability of Poisson brackets_, Journal of Differential
   Geometry 66 (2004), 71–137, Section 1 and Proposition 4.
-* M. Crainic, R. L. Fernandes and I. Mărcut, *Lectures on Poisson Geometry*, Graduate Studies in
+* M. Crainic, R. L. Fernandes and I. Mărcut, _Lectures on Poisson Geometry_, Graduate Studies in
   Mathematics 217, American Mathematical Society, 2021, Section 14.1.
 -/
 
@@ -108,9 +119,9 @@ variable {E H E' H' : Type*}
   [TopologicalSpace (Quiver.Total C)] [ChartedSpace H' (Quiver.Total C)]
   [IsManifold J ∞ (Quiver.Total C)]
 
-/-- A two-form `Ω` on the arrows of a Lie groupoid is **multiplicative** when
-`m^* Ω = pr₁^* Ω + pr₂^* Ω` on the manifold of composable pairs, where `m(a, b) = a ≫ b` is the
-multiplication and `pr₁`, `pr₂` are the two projections. -/
+/-- A two-form {lean}`Ω` on the arrows of a Lie groupoid is *multiplicative* when
+$`m^* \Omega = pr_1^* \Omega + pr_2^* \Omega` on the manifold of composable pairs, where
+$`m(a, b) = a \gg b` is the multiplication and $`pr_1`, $`pr_2` are the two projections. -/
 def IsMultiplicative (Ω : SmoothTwoForm J (Quiver.Total C)) (I : ModelWithCorners ℝ E H)
     [I.Boundaryless] [IsManifold I ∞ C] [IsLieGroupoid I J C] : Prop :=
   letI := IsLieGroupoid.composablePairsChartedSpace I J C
@@ -125,8 +136,8 @@ def IsMultiplicative (Ω : SmoothTwoForm J (Quiver.Total C)) (I : ModelWithCorne
         (fun p : {p : Quiver.Total C × Quiver.Total C // p.1.right = p.2.left} ↦ p.val.2)
         (IsLieGroupoid.isSubmersion_snd_composablePairs I J C).contMDiff Ω
 
-/-- A two-form `Ω` on the arrows of a Lie groupoid makes it a **symplectic groupoid** when `Ω` is
-symplectic and multiplicative. -/
+/-- A two-form {lean}`Ω` on the arrows of a Lie groupoid makes it a *symplectic groupoid* when
+{lean}`Ω` is symplectic and multiplicative. -/
 structure IsSymplecticGroupoid (Ω : SmoothTwoForm J (Quiver.Total C))
     (I : ModelWithCorners ℝ E H) [I.Boundaryless] [IsManifold I ∞ C] [IsLieGroupoid I J C] :
     Prop where
@@ -138,8 +149,8 @@ structure IsSymplecticGroupoid (Ω : SmoothTwoForm J (Quiver.Total C))
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless] [IsManifold I ∞ C] [IsLieGroupoid I J C]
   {Ω : SmoothTwoForm J (Quiver.Total C)}
 
-/-- **Multiplicativity, unfolded.** A two-form is multiplicative exactly when
-`m^* Ω = pr₁^* Ω + pr₂^* Ω` on the manifold of composable pairs. -/
+/-- *Multiplicativity, unfolded.* A two-form is multiplicative exactly when
+$`m^* \Omega = pr_1^* \Omega + pr_2^* \Omega` on the manifold of composable pairs. -/
 theorem isMultiplicative_iff_mpullback :
     letI := IsLieGroupoid.composablePairsChartedSpace I J C
     haveI := IsLieGroupoid.isManifold_composablePairs I J C
@@ -156,9 +167,9 @@ theorem isMultiplicative_iff_mpullback :
             (IsLieGroupoid.isSubmersion_snd_composablePairs I J C).contMDiff Ω :=
   Iff.rfl
 
-/-- **Multiplicativity, pointwise.** A two-form is multiplicative exactly when
-`Ω(dm ξ, dm η) = Ω(dpr₁ ξ, dpr₁ η) + Ω(dpr₂ ξ, dpr₂ η)` for all tangent vectors `ξ`, `η` of the
-manifold of composable pairs. -/
+/-- *Multiplicativity, pointwise.* A two-form is multiplicative exactly when
+$`\Omega(dm(\xi), dm(\eta)) = \Omega(dpr_1(\xi), dpr_1(\eta)) + \Omega(dpr_2(\xi), dpr_2(\eta))` for
+all tangent vectors $`\xi`, $`\eta` of the manifold of composable pairs. -/
 theorem isMultiplicative_iff :
     letI := IsLieGroupoid.composablePairsChartedSpace I J C
     Ω.IsMultiplicative I ↔
@@ -221,11 +232,11 @@ protected theorem sub (hΩ : Ω.IsMultiplicative I) (hΩ' : Ω'.IsMultiplicative
     (Ω - Ω').IsMultiplicative I := by
   simpa only [sub_eq_add_neg] using hΩ.add hΩ'.neg
 
-/-- **Multiplicativity along two families of composable pairs.** Let `a₁ ≫ b₁ = c₁` and
-`a₂ ≫ b₂ = c₂` for `C¹` maps into the arrows of a Lie groupoid, defined on two manifolds, and let
-the two families pass through the same composable pair, `a₁(x₁) = a₂(x₂)` and `b₁(x₁) = b₂(x₂)`.
-Then a multiplicative two-form satisfies
-`Ω(dc₁ v, dc₂ w) = Ω(da₁ v, da₂ w) + Ω(db₁ v, db₂ w)`. -/
+/-- *Multiplicativity along two families of composable pairs.* Let $`a_1 \gg b_1 = c_1` and
+$`a_2 \gg b_2 = c_2` for $`C^1` maps into the arrows of a Lie groupoid, defined on two manifolds,
+and let the two families pass through the same composable pair, $`a_1(x_1) = a_2(x_2)` and
+$`b_1(x_1) = b_2(x_2)`. Then a multiplicative two-form satisfies
+$`\Omega(dc_1 v, dc_2 w) = \Omega(da_1 v, da_2 w) + \Omega(db_1 v, db_2 w)`. -/
 theorem eval₂_mfderiv_of_comp_eq_of_eq (hΩ : Ω.IsMultiplicative I) {F₁ G₁ X₁ F₂ G₂ X₂ : Type*}
     [NormedAddCommGroup F₁] [NormedSpace ℝ F₁] [TopologicalSpace G₁]
     {K₁ : ModelWithCorners ℝ F₁ G₁} [TopologicalSpace X₁] [ChartedSpace G₁ X₁]
@@ -266,9 +277,9 @@ theorem eval₂_mfderiv_of_comp_eq_of_eq (hΩ : Ω.IsMultiplicative I) {F₁ G�
     ← mfderiv_comp_apply x₁ hp₁ hφ₁, ← mfderiv_comp_apply_of_eq x₂ hp₁ hφ₂ hφ,
     ← mfderiv_comp_apply x₁ hp₂ hφ₁, ← mfderiv_comp_apply_of_eq x₂ hp₂ hφ₂ hφ] at key
 
-/-- **Multiplicativity along families of composable pairs.** If `a`, `b` and `c` are `C¹` maps
-into the arrows of a Lie groupoid with `a(y) ≫ b(y) = c(y)`, then a multiplicative two-form
-satisfies `c^* Ω = a^* Ω + b^* Ω`. -/
+/-- *Multiplicativity along families of composable pairs.* If {lean}`a`, {lean}`b` and {lean}`c` are
+$`C^1` maps into the arrows of a Lie groupoid with $`a(y) \gg b(y) = c(y)`, then a multiplicative
+two-form satisfies $`c^* \Omega = a^* \Omega + b^* \Omega`. -/
 theorem eval₂_mfderiv_of_comp_eq (hΩ : Ω.IsMultiplicative I) {F G X : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G] {K : ModelWithCorners ℝ F G}
     [TopologicalSpace X] [ChartedSpace G X] {a b c : X → Quiver.Total C}
@@ -279,8 +290,8 @@ theorem eval₂_mfderiv_of_comp_eq (hΩ : Ω.IsMultiplicative I) {F G X : Type*}
         Ω.eval₂ (b x) (mfderiv K J b x v) (mfderiv K J b x w) :=
   hΩ.eval₂_mfderiv_of_comp_eq_of_eq ha hb ha hb h h hc hc rfl rfl v w
 
-/-- **The unit section is isotropic** for a multiplicative two-form:
-`Ω(du v, du w) = 0`, because `1_x ≫ 1_x = 1_x`. -/
+/-- *The unit section is isotropic* for a multiplicative two-form:
+$`\Omega(du v, du w) = 0`, because $`1_x \gg 1_x = 1_x`. -/
 theorem eval₂_mfderiv_unit_eq_zero (hΩ : Ω.IsMultiplicative I) (x : C) (v w : TangentSpace I x) :
     Ω.eval₂ ⟨x, x, 𝟙 x⟩ (mfderiv I J (fun y : C ↦ (⟨y, y, 𝟙 y⟩ : Quiver.Total C)) x v)
       (mfderiv I J (fun y : C ↦ (⟨y, y, 𝟙 y⟩ : Quiver.Total C)) x w) = 0 := by
@@ -290,7 +301,7 @@ theorem eval₂_mfderiv_unit_eq_zero (hΩ : Ω.IsMultiplicative I) (x : C) (v w 
     (fun y ↦ (⟨y, y, 𝟙 y⟩ : Quiver.Total C).unit_comp) x v w
   linarith
 
-/-- **The unit section is isotropic** for a multiplicative two-form: `u^* Ω = 0`. -/
+/-- *The unit section is isotropic* for a multiplicative two-form: $`u^* \Omega = 0`. -/
 theorem mpullback_unit_eq_zero (hΩ : Ω.IsMultiplicative I) :
     SmoothForm.mpullback (fun y : C ↦ (⟨y, y, 𝟙 y⟩ : Quiver.Total C))
       (IsLieGroupoid.contMDiff_unit (I := I) (J := J) (C := C)) Ω = 0 := by
@@ -299,8 +310,9 @@ theorem mpullback_unit_eq_zero (hΩ : Ω.IsMultiplicative I) :
   rw [SmoothForm.eval₂_mpullback, hΩ.eval₂_mfderiv_unit_eq_zero]
   simp
 
-/-- **Inversion is anti-symplectic** for a multiplicative two-form:
-`Ω(di v, di w) = -Ω(v, w)`, because `a ≫ a⁻¹ = 1_(s a)` and the unit section is isotropic. -/
+/-- *Inversion is anti-symplectic* for a multiplicative two-form:
+$`\Omega(di v, di w) = -\Omega(v, w)`, because $`a \gg a^{-1} = 1_{s a}` and the unit section is
+isotropic. -/
 theorem eval₂_mfderiv_inverse_eq_neg (hΩ : Ω.IsMultiplicative I) (a : Quiver.Total C)
     (v w : TangentSpace J a) :
     Ω.eval₂ ⟨a.right, a.left, inv a.hom⟩
@@ -326,7 +338,7 @@ theorem eval₂_mfderiv_inverse_eq_neg (hΩ : Ω.IsMultiplicative I) (a : Quiver
   simp only [mfderiv_id, ContinuousLinearMap.id_apply, id_eq] at h
   linarith
 
-/-- **Inversion is anti-symplectic** for a multiplicative two-form: `i^* Ω = -Ω`. -/
+/-- *Inversion is anti-symplectic* for a multiplicative two-form: $`i^* \Omega = -\Omega`. -/
 theorem mpullback_inverse_eq_neg (hΩ : Ω.IsMultiplicative I) :
     SmoothForm.mpullback
       (fun b : Quiver.Total C ↦ (⟨b.right, b.left, inv b.hom⟩ : Quiver.Total C))
@@ -335,8 +347,8 @@ theorem mpullback_inverse_eq_neg (hΩ : Ω.IsMultiplicative I) :
   intro a v w
   rw [SmoothForm.eval₂_mpullback, hΩ.eval₂_mfderiv_inverse_eq_neg, SmoothBundleForm.eval₂_neg]
 
-/-- **Source and target fibres are `Ω`-orthogonal** for a multiplicative two-form: if
-`ds_g v = 0` and `dt_g w = 0`, then `Ω(v, w) = 0`. -/
+/-- *Source and target fibres are {lean}`Ω`-orthogonal* for a multiplicative two-form: if
+$`ds_g v = 0` and $`dt_g w = 0`, then $`\Omega(v, w) = 0`. -/
 theorem eval₂_eq_zero_of_mem_ker (hΩ : Ω.IsMultiplicative I) (g : Quiver.Total C)
     {v w : TangentSpace J g}
     (hv : mfderiv J I (Quiver.Total.left : Quiver.Total C → C) g v = 0)
@@ -391,8 +403,8 @@ section Nondegenerate
 variable (hΩ : Ω.IsMultiplicative I) (hnd : Ω.IsNondegenerate)
 include hΩ hnd
 
-/-- For a nondegenerate multiplicative two-form, the target kernel lies in the `Ω`-orthogonal of
-the source kernel: `ker dt_g ≤ (ker ds_g)^Ω`. -/
+/-- For a nondegenerate multiplicative two-form, the target kernel lies in the {lean}`Ω`-orthogonal
+of the source kernel: $`\ker dt_g \le (\ker ds_g)^{\Omega}`. -/
 theorem ker_mfderiv_target_le_orthogonal (g : Quiver.Total C) :
     (mfderiv J I (Quiver.Total.right : Quiver.Total C → C) g).ker ≤
       (hnd.symplecticFormAt g).orthogonal
@@ -401,8 +413,9 @@ theorem ker_mfderiv_target_le_orthogonal (g : Quiver.Total C) :
     rw [IsNondegenerate.symplecticFormAt_apply]
     exact hΩ.eval₂_eq_zero_of_mem_ker g hv hw
 
-/-- The target kernel `ker dt_g`, of dimension `dim Γ - dim M`, lies in the `Ω`-orthogonal of the
-source kernel, of dimension `dim M`, so `dim Γ ≤ 2 dim M`. -/
+/-- The target kernel $`\ker dt_g`, of dimension $`\dim \Gamma - \dim M`, lies in the
+{lean}`Ω`-orthogonal of the source kernel, of dimension $`\dim M`, so $`\dim \Gamma \le 2 \dim M`.
+-/
 private theorem finrank_le_two_mul_finrank (g : Quiver.Total C) :
     finrank ℝ E' ≤ 2 * finrank ℝ E := by
   have hs := IsLieGroupoid.finrank_ker_mfderiv_source_add I J g
@@ -411,8 +424,8 @@ private theorem finrank_le_two_mul_finrank (g : Quiver.Total C) :
   rw [SymplecticForm.finrank_orthogonal, finrank_tangentSpace] at this
   omega
 
-/-- **A symplectic groupoid has twice the dimension of its base.** If a Lie groupoid over a
-nonempty base carries a nondegenerate multiplicative two-form, then `dim Γ = 2 dim M`. -/
+/-- *A symplectic groupoid has twice the dimension of its base.* If a Lie groupoid over a
+nonempty base carries a nondegenerate multiplicative two-form, then $`\dim \Gamma = 2 \dim M`. -/
 theorem finrank_eq_two_mul [Nonempty C] : finrank ℝ E' = 2 * finrank ℝ E := by
   obtain ⟨x⟩ := ‹Nonempty C›
   have hiso := (hnd.isIsotropicMap_iff_mpullback_eq_zero
@@ -424,8 +437,8 @@ theorem finrank_eq_two_mul [Nonempty C] : finrank ℝ E' = 2 * finrank ℝ E := 
   have := hΩ.finrank_le_two_mul_finrank hnd ⟨x, x, 𝟙 x⟩
   omega
 
-/-- **The target kernel is the `Ω`-orthogonal of the source kernel** for a nondegenerate
-multiplicative two-form: `ker dt_g = (ker ds_g)^Ω`. -/
+/-- *The target kernel is the {lean}`Ω`-orthogonal of the source kernel* for a nondegenerate
+multiplicative two-form: $`\ker dt_g = (\ker ds_g)^{\Omega}`. -/
 theorem ker_mfderiv_target_eq_orthogonal (g : Quiver.Total C) :
     (mfderiv J I (Quiver.Total.right : Quiver.Total C → C) g).ker =
       (hnd.symplecticFormAt g).orthogonal
@@ -438,15 +451,15 @@ theorem ker_mfderiv_target_eq_orthogonal (g : Quiver.Total C) :
   rw [SymplecticForm.finrank_orthogonal, finrank_tangentSpace]
   omega
 
-/-- **The source kernel is the `Ω`-orthogonal of the target kernel** for a nondegenerate
-multiplicative two-form: `ker ds_g = (ker dt_g)^Ω`. -/
+/-- *The source kernel is the {lean}`Ω`-orthogonal of the target kernel* for a nondegenerate
+multiplicative two-form: $`\ker ds_g = (\ker dt_g)^{\Omega}`. -/
 theorem ker_mfderiv_source_eq_orthogonal (g : Quiver.Total C) :
     (mfderiv J I (Quiver.Total.left : Quiver.Total C → C) g).ker =
       (hnd.symplecticFormAt g).orthogonal
         (mfderiv J I (Quiver.Total.right : Quiver.Total C → C) g).ker := by
   rw [hΩ.ker_mfderiv_target_eq_orthogonal hnd, SymplecticForm.orthogonal_orthogonal]
 
-/-- **The unit section of a symplectic groupoid is a Lagrangian embedding.** -/
+/-- *The unit section of a symplectic groupoid is a Lagrangian embedding.* -/
 theorem isLagrangianEmbedding_unit :
     hnd.IsLagrangianEmbedding I fun x : C ↦ (⟨x, x, 𝟙 x⟩ : Quiver.Total C) := by
   refine (IsNondegenerate.isLagrangianEmbedding_iff_of_isSmoothEmbedding
@@ -465,9 +478,9 @@ end Nondegenerate
 
 end IsMultiplicative
 
-/-- **Coboundaries are multiplicative.** For every two-form `σ` on the objects of a Lie groupoid,
-the two-form `t^* σ - s^* σ` on its arrows is multiplicative, since `t(a ≫ b) = t(b)`,
-`s(a ≫ b) = s(a)` and `t(a) = s(b)`. -/
+/-- *Coboundaries are multiplicative.* For every two-form {lean}`σ` on the objects of a Lie
+groupoid, the two-form $`t^* \sigma - s^* \sigma` on its arrows is multiplicative, since
+$`t(a \gg b) = t(b)`, $`s(a \gg b) = s(a)` and $`t(a) = s(b)`. -/
 theorem isMultiplicative_mpullback_target_sub_mpullback_source (σ : SmoothTwoForm I C) :
     IsMultiplicative
       (SmoothForm.mpullback Quiver.Total.right (IsLieGroupoid.contMDiff_target I J C) σ -
@@ -516,9 +529,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [SecondCountableTopology M]
 
-/-- **The pair groupoid of a symplectic manifold is a symplectic groupoid.** For a symplectic form
-`σ` on `M`, the twisted product `pr₁^* σ - pr₂^* σ` on the arrows `M × M`, in `(target, source)`
-coordinates, of the pair groupoid of `M` is multiplicative and symplectic. -/
+/-- *The pair groupoid of a symplectic manifold is a symplectic groupoid.* For a symplectic form
+{lean}`σ` on {lean}`M`, the twisted product $`pr_1^* \sigma - pr_2^* \sigma` on the arrows
+$`M \times M`, in $`(\operatorname{target}, \operatorname{source})` coordinates, of the pair
+groupoid of {lean}`M` is multiplicative and symplectic.
+-/
 theorem isSymplecticGroupoid_mpullback_arrowDiffeomorph_twistedProd {σ : SmoothTwoForm I M}
     (hσ : σ.IsSymplectic) :
     SmoothTwoForm.IsSymplecticGroupoid

@@ -10,68 +10,77 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.MeasureTheory.Integral.Lebesgue.Strip
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translations of Floer cylinders
 
 The Floer differential, and the cylinders inserted at the ends of a pair of pants, count solutions
-`u : ℝ × [0, 1] → V` of the Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` for the
-cylindrical perturbation `K = H_t dt` up to the translations `(s, t) ↦ (s + c, t)`. The
-perturbation does not depend on `s`, so the perturbed derivative of the translate of `u` is the
-translate of the perturbed derivative of `u` (`SymplecticForm.perturbedFDeriv_comp_add_right`).
-Hence the translate of a solution for the almost complex structures `J` solves the equation for
-the translated structures `J(· + (c, 0))`, which are `J` itself when `J` does not depend on `s`,
+$`u : \mathbb{R} \times [0, 1] \to V` of the Floer equation
+$`\partial_s u + J(\partial_t u - X_{H_t}(u)) = 0` for the cylindrical perturbation $`K = H_t dt` up
+to the translations $`(s, t) \mapsto (s + c, t)`. The perturbation does not depend on $`s`, so the
+perturbed derivative of the translate of $`u` is the translate of the perturbed derivative of $`u`
+({name (full := TauCeti.SymplecticForm.perturbedFDeriv_comp_add_right)}`SymplecticForm.perturbedFDeriv_comp_add_right`).
+Hence the translate of a solution for the almost complex structures $`J` solves the equation for the
+translated structures $`J(\cdot + (c, 0))`, which are $`J` itself when $`J` does not depend on $`s`,
 and translations translate the energy density
-(`SymplecticForm.floerEnergyDensity_cylindrical_comp_add_right`), so they preserve the energy.
-This file identifies the fixed points of this action of `ℝ` on finite-energy solutions and shows
-that it is free elsewhere, so that the quotient by translations is taken only away from the
-stationary cylinders.
+({name (full := TauCeti.SymplecticForm.floerEnergyDensity_cylindrical_comp_add_right)}`SymplecticForm.floerEnergyDensity_cylindrical_comp_add_right`),
+so they preserve the energy. This file identifies the fixed points of this action of $`\mathbb{R}`
+on finite-energy solutions and shows that it is free elsewhere, so that the quotient by translations
+is taken only away from the stationary cylinders.
 
-For this perturbation the two components of the perturbed derivative are `∂_s u` and
-`∂_t u - X_{H_t}(u)` (`SymplecticForm.perturbedFDeriv_cylindrical_apply_stdComplexLineReal` and
-`SymplecticForm.perturbedFDeriv_cylindrical_apply_stdComplexLineImag`).
+For this perturbation the two components of the perturbed derivative are $`\partial_s u` and
+$`\partial_t u - X_{H_t}(u)`
+({forward (full := TauCeti.SymplecticForm.perturbedFDeriv_cylindrical_apply_stdComplexLineReal)}`SymplecticForm.perturbedFDeriv_cylindrical_apply_stdComplexLineReal`
+and
+{forward (full := TauCeti.SymplecticForm.perturbedFDeriv_cylindrical_apply_stdComplexLineImag)}`SymplecticForm.perturbedFDeriv_cylindrical_apply_stdComplexLineImag`).
 
-The *stationary* cylinders `u(s, t) = x(t)` are fixed by every translation. The perturbed
-derivative of such a cylinder sends `(a, b)` to `b (x' - X_{H_t}(x))`
-(`SymplecticForm.perturbedFDeriv_comp_snd_apply`), so it solves the Floer equation exactly when
-`x' = X_{H_t}(x)`, that is, when `x` is a Hamiltonian orbit
-(`SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_snd_iff`), and its energy density
-vanishes (`SymplecticForm.floerEnergyDensity_comp_snd`). Conversely, for almost complex structures
-tamed by `ω`, a `C¹` solution has zero energy exactly when it is stationary
-(`SymplecticForm.lintegral_floerEnergyDensity_eq_zero_iff`): the energy density of a solution
-vanishes only where `∂_s u = 0`, and a map differentiable at every point of the closed strip is
-stationary there exactly when its `s`-derivative vanishes there
-(`TauCeti.fderiv_fst_eqOn_zero_iff`).
+The _stationary_ cylinders $`u(s, t) = x(t)` are fixed by every translation. The perturbed
+derivative of such a cylinder sends $`(a, b)` to $`b (x' - X_{H_t}(x))`
+({forward (full := TauCeti.SymplecticForm.perturbedFDeriv_comp_snd_apply)}`SymplecticForm.perturbedFDeriv_comp_snd_apply`),
+so it solves the Floer equation exactly when $`x' = X_{H_t}(x)`, that is, when $`x` is a Hamiltonian
+orbit
+({forward (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_snd_iff)}`SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_snd_iff`),
+and its energy density vanishes
+({forward (full := TauCeti.SymplecticForm.floerEnergyDensity_comp_snd)}`SymplecticForm.floerEnergyDensity_comp_snd`).
+Conversely, for almost complex structures tamed by $`\omega`, a $`C^1` solution has zero energy
+exactly when it is stationary
+({forward (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_eq_zero_iff)}`SymplecticForm.lintegral_floerEnergyDensity_eq_zero_iff`):
+the energy density of a solution vanishes only where $`\partial_s u = 0`, and a map differentiable
+at every point of the closed strip is stationary there exactly when its $`s`-derivative vanishes
+there ({name}`TauCeti.fderiv_fst_eqOn_zero_iff`).
 
-A solution of finite energy that is invariant under a translation by `c ≠ 0` has the same energy
+A solution of finite energy that is invariant under a translation by $`c \ne 0` has the same energy
 over each of the infinitely many disjoint period rectangles of the strip, so its energy is zero
-(`SymplecticForm.lintegral_floerEnergyDensity_eq_zero_of_periodic`, from
-`TauCeti.setLIntegral_univ_prod_eq_zero_of_periodic`), and it is stationary. Hence a
+({forward (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_eq_zero_of_periodic)}`SymplecticForm.lintegral_floerEnergyDensity_eq_zero_of_periodic`,
+from {name}`TauCeti.setLIntegral_univ_prod_eq_zero_of_periodic`), and it is stationary. Hence a
 nonstationary finite-energy solution is fixed by no nontrivial translation
-(`SymplecticForm.eq_zero_of_lintegral_floerEnergyDensity_ne_top_of_periodic`). The stationary
-cylinders, where the action is not free, are treated separately in Floer theory through their
-linearized operator.
+({forward (full := TauCeti.SymplecticForm.eq_zero_of_lintegral_floerEnergyDensity_ne_top_of_periodic)}`SymplecticForm.eq_zero_of_lintegral_floerEnergyDensity_ne_top_of_periodic`).
+The stationary cylinders, where the action is not free, are treated separately in Floer theory
+through their linearized operator.
 
-The target is a symplectic vector space `(V, ω)` and the almost complex structures may depend on
-the domain point. These are statements about classical solutions; no Sobolev completion,
+The target is a symplectic vector space $`(V, \omega)` and the almost complex structures may depend
+on the domain point. These are statements about classical solutions; no Sobolev completion,
 compactness or transversality is asserted.
 
 ## Main results
 
-* `SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_snd_iff`: stationary solutions are the
-  Hamiltonian orbits.
-* `SymplecticForm.lintegral_floerEnergyDensity_eq_zero_iff`: a solution has zero energy exactly
-  when it is stationary.
-* `SymplecticForm.lintegral_floerEnergyDensity_eq_zero_of_periodic`: a finite-energy solution
-  invariant under a nontrivial translation has zero energy.
-* `SymplecticForm.eq_zero_of_lintegral_floerEnergyDensity_ne_top_of_periodic`: translations act
-  freely on nonstationary finite-energy solutions.
+* {forward (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_snd_iff)}`SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_snd_iff`:
+  stationary solutions are the Hamiltonian orbits.
+* {forward (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_eq_zero_iff)}`SymplecticForm.lintegral_floerEnergyDensity_eq_zero_iff`:
+  a solution has zero energy exactly when it is stationary.
+* {forward (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_eq_zero_of_periodic)}`SymplecticForm.lintegral_floerEnergyDensity_eq_zero_of_periodic`:
+  a finite-energy solution invariant under a nontrivial translation has zero energy.
+* {forward (full := TauCeti.SymplecticForm.eq_zero_of_lintegral_floerEnergyDensity_ne_top_of_periodic)}`SymplecticForm.eq_zero_of_lintegral_floerEnergyDensity_ne_top_of_periodic`:
+  translations act freely on nonstationary finite-energy solutions.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the translation action on connecting trajectories.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on the energy of Floer cylinders and the stationary solutions.
 -/
 
@@ -87,21 +96,22 @@ section Cylinder
 
 variable {ω : SymplecticForm V} {H : ℝ → V → ℝ} {x : ℝ → V} {z : ℝ × ℝ}
 
-/-- For `K = H_t dt` the `s`-component of the perturbed derivative is `∂_s u`. -/
+/-- For $`K = H_t dt` the $`s`-component of the perturbed derivative is $`\partial_s u`. -/
 theorem perturbedFDeriv_cylindrical_apply_stdComplexLineReal (u : ℝ × ℝ → V) (z : ℝ × ℝ) :
     ω.perturbedFDeriv (fun _ _ ↦ 0) (fun w ↦ H w.2) u z stdComplexLineReal =
       fderiv ℝ u z (1, 0) := by
   rw [perturbedFDeriv_apply_stdComplexLineReal, stdComplexLineReal_eq,
     hamiltonianVectorField_const, Pi.zero_apply, sub_zero]
 
-/-- For `K = H_t dt` the `t`-component of the perturbed derivative is `∂_t u - X_{H_t}(u)`. -/
+/-- For $`K = H_t dt` the $`t`-component of the perturbed derivative is
+$`\partial_t u - X_{H_t}(u)`. -/
 theorem perturbedFDeriv_cylindrical_apply_stdComplexLineImag (u : ℝ × ℝ → V) (z : ℝ × ℝ) :
     ω.perturbedFDeriv (fun _ _ ↦ 0) (fun w ↦ H w.2) u z stdComplexLineImag =
       fderiv ℝ u z (0, 1) - ω.hamiltonianVectorField (H z.2) (u z) := by
   rw [perturbedFDeriv_apply_stdComplexLineImag, stdComplexLineImag_eq]
 
-/-- The perturbed derivative of a stationary map `(s, t) ↦ x(t)` for `K = H_t dt` sends `(a, b)`
-to `b (x'(t) - X_{H_t}(x(t)))`. -/
+/-- The perturbed derivative of a stationary map $`(s, t) \mapsto x(t)` for $`K = H_t dt` sends
+$`(a, b)` to $`b (x'(t) - X_{H_t}(x(t)))`. -/
 theorem perturbedFDeriv_comp_snd_apply (hx : DifferentiableAt ℝ x z.2) (v : ℝ × ℝ) :
     ω.perturbedFDeriv (fun _ _ ↦ 0) (fun w ↦ H w.2) (fun w ↦ x w.2) z v =
       v.2 • (deriv x z.2 - ω.hamiltonianVectorField (H z.2) (x z.2)) := by
@@ -114,9 +124,9 @@ theorem perturbedFDeriv_comp_snd_apply (hx : DifferentiableAt ℝ x z.2) (v : �
     ContinuousLinearMap.coe_snd', h₁, hamiltonianVectorField_const]
   simp [smul_sub]
 
-/-- **Stationary Floer cylinders are Hamiltonian orbits.** For the cylindrical perturbation
-`K = H_t dt`, the stationary map `(s, t) ↦ x(t)` solves the Floer equation at `z` exactly when
-`x'(t) = X_{H_t}(x(t))`, where `t = z.2`. -/
+/-- *Stationary Floer cylinders are Hamiltonian orbits.* For the cylindrical perturbation
+$`K = H_t dt`, the stationary map $`(s, t) \mapsto x(t)` solves the Floer equation at {lean}`z`
+exactly when $`x'(t) = X_{H_t}(x(t))`, where $`t` = {lean}`z.2`. -/
 theorem isComplexLinearMap_perturbedFDeriv_comp_snd_iff {J : AlmostComplexStructure V}
     (hx : DifferentiableAt ℝ x z.2) :
     IsComplexLinearMap (AlmostComplexStructure.product ℝ) J
@@ -126,8 +136,8 @@ theorem isComplexLinearMap_perturbedFDeriv_comp_snd_iff {J : AlmostComplexStruct
     perturbedFDeriv_comp_snd_apply hx, perturbedFDeriv_comp_snd_apply hx]
   simp [sub_eq_zero]
 
-/-- **The energy density of a stationary map.** For the cylindrical perturbation `K = H_t dt`,
-the Floer energy density of `(s, t) ↦ x(t)` vanishes. -/
+/-- *The energy density of a stationary map.* For the cylindrical perturbation $`K = H_t dt`,
+the Floer energy density of $`(s, t) \mapsto x(t)` vanishes. -/
 theorem floerEnergyDensity_comp_snd (hx : DifferentiableAt ℝ x z.2) :
     ω.floerEnergyDensity (fun _ _ ↦ 0) (fun w ↦ H w.2) (fun w ↦ x w.2) z = 0 := by
   simp [floerEnergyDensity_def, perturbedFDeriv_comp_snd_apply hx]
@@ -138,19 +148,21 @@ section Stationary
 
 variable {H : ℝ → V → ℝ} {u : ℝ × ℝ → V} {U : Set (ℝ × ℝ)}
 
-/-- The open strip `ℝ × (0, 1)` lies in the closed strip `ℝ × [0, 1]`. -/
+/-- The open strip $`\mathbb{R} \times (0, 1)` lies in the closed strip $`\mathbb{R} \times [0, 1]`.
+-/
 private theorem strip_Ioo_subset_Icc :
     (univ : Set ℝ) ×ˢ Ioo (0 : ℝ) 1 ⊆ (univ : Set ℝ) ×ˢ Icc 0 1 :=
   prod_mono subset_rfl Ioo_subset_Icc_self
 
-/-- The closed strip `ℝ × [0, 1]` is the closure of the open strip `ℝ × (0, 1)`. -/
+/-- The closed strip $`\mathbb{R} \times [0, 1]` is the closure of the open strip
+$`\mathbb{R} \times (0, 1)`. -/
 private theorem closure_univ_prod_Ioo :
     closure ((univ : Set ℝ) ×ˢ Ioo (0 : ℝ) 1) = (univ : Set ℝ) ×ˢ Icc 0 1 := by
   rw [closure_prod_eq, closure_univ, closure_Ioo zero_ne_one]
 
-/-- A map that is `C¹` on a neighbourhood of the closed strip `ℝ × [0, 1]`, solves the Floer
-equation for `K = H_t dt` and tamed almost complex structures there, and has zero energy density
-on the open strip `ℝ × (0, 1)`, is stationary on the closed strip. -/
+/-- A map that is $`C^1` on a neighbourhood of the closed strip $`\mathbb{R} \times [0, 1]`, solves
+the Floer equation for $`K = H_t dt` and tamed almost complex structures there, and has zero energy
+density on the open strip $`\mathbb{R} \times (0, 1)`, is stationary on the closed strip. -/
 private theorem eq_of_forall_floerEnergyDensity_eq_zero (ω : SymplecticForm V)
     {J : ℝ × ℝ → AlmostComplexStructure V} (hU : IsOpen U) (hu : ContDiffOn ℝ 1 u U)
     (hRU : (univ : Set ℝ) ×ˢ Icc 0 1 ⊆ U) (hJ : ∀ z ∈ (univ : Set ℝ) ×ˢ Icc 0 1, ω.Tames (J z))
@@ -174,9 +186,10 @@ private theorem eq_of_forall_floerEnergyDensity_eq_zero (ω : SymplecticForm V)
     (((hu.continuousOn_fderiv_of_isOpen hU le_rfl).clm_apply continuousOn_const).mono hRU)
     continuous_zero.continuousOn strip_Ioo_subset_Icc closure_univ_prod_Ioo.ge
 
-/-- A map that is `C¹` on a neighbourhood of the closed strip `ℝ × [0, 1]` and solves the Floer
-equation for `K = H_t dt` and tamed almost complex structures there has zero energy density at
-every point of the open strip `ℝ × (0, 1)` if its energy over the open strip vanishes. -/
+/-- A map that is $`C^1` on a neighbourhood of the closed strip $`\mathbb{R} \times [0, 1]` and
+solves the Floer equation for $`K = H_t dt` and tamed almost complex structures there has zero
+energy density at every point of the open strip $`\mathbb{R} \times (0, 1)` if its energy over the
+open strip vanishes. -/
 private theorem floerEnergyDensity_eq_zero_of_lintegral_eq_zero (ω : SymplecticForm V)
     {J : ℝ × ℝ → AlmostComplexStructure V} (hH : ContDiff ℝ 1 (uncurry H)) (hU : IsOpen U)
     (hu : ContDiffOn ℝ 1 u U) (hRU : (univ : Set ℝ) ×ˢ Icc 0 1 ⊆ U)
@@ -202,11 +215,12 @@ private theorem floerEnergyDensity_eq_zero_of_lintegral_eq_zero (ω : Symplectic
   exact le_antisymm (ENNReal.ofReal_eq_zero.1 h)
     (ω.floerEnergyDensity_nonneg (hJ z hz') (hfloer z hz'))
 
-/-- **Zero energy characterizes stationary Floer cylinders.** Let `H` be a `C¹` time-dependent
-Hamiltonian and let `u` be `C¹` on an open neighbourhood `U` of the strip `ℝ × [0, 1]`, solving
-the Floer equation for the cylindrical perturbation `K = H_t dt` there, for almost complex
-structures `J z` tamed by `ω`. Then the energy of `u` over the strip vanishes exactly when `u` is
-stationary there, `u(s, t) = u(0, t)`. -/
+/-- *Zero energy characterizes stationary Floer cylinders.* Let {lean}`H` be a $`C^1` time-dependent
+Hamiltonian and let {lean}`u` be $`C^1` on an open neighbourhood {lean}`U` of the strip
+$`\mathbb{R} \times [0, 1]`, solving the Floer equation for the cylindrical perturbation
+$`K = H_t dt` there, for almost complex structures $`J(z)` tamed by {lean}`ω`. Then the energy of
+{lean}`u` over the strip vanishes exactly when {lean}`u` is stationary there, $`u(s, t) = u(0, t)`.
+-/
 theorem lintegral_floerEnergyDensity_eq_zero_iff (ω : SymplecticForm V)
     {J : ℝ × ℝ → AlmostComplexStructure V} (hH : ContDiff ℝ 1 (uncurry H)) (hU : IsOpen U)
     (hu : ContDiffOn ℝ 1 u U) (hRU : (univ : Set ℝ) ×ˢ Icc 0 1 ⊆ U)
@@ -243,11 +257,12 @@ theorem lintegral_floerEnergyDensity_eq_zero_iff (ω : SymplecticForm V)
     rw [h0' hz, Pi.zero_apply, ENNReal.ofReal_zero]]
   exact lintegral_zero
 
-/-- **Translation-invariant Floer cylinders have zero energy.** Under the hypotheses of
-`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_eq_zero_iff`, suppose that `u` has finite
-energy over the strip `ℝ × [0, 1]` and is invariant there under the translation
-`(s, t) ↦ (s + c, t)` for some `c ≠ 0`. Then the energy of `u` vanishes; by
-`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_eq_zero_iff` this means `u` is stationary. -/
+/-- *Translation-invariant Floer cylinders have zero energy.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_eq_zero_iff`, suppose that {lean}`u` has
+finite energy over the strip $`\mathbb{R} \times [0, 1]` and is invariant there under the
+translation $`(s, t) \mapsto (s + c, t)` for some $`c \ne 0`. Then the energy of {lean}`u` vanishes;
+by {name}`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_eq_zero_iff` this means {lean}`u` is
+stationary. -/
 theorem lintegral_floerEnergyDensity_eq_zero_of_periodic (ω : SymplecticForm V)
     {J : ℝ × ℝ → AlmostComplexStructure V} (hH : ContDiff ℝ 1 (uncurry H)) (hU : IsOpen U)
     (hu : ContDiffOn ℝ 1 u U) (hRU : (univ : Set ℝ) ×ˢ Icc 0 1 ⊆ U)
@@ -286,10 +301,11 @@ theorem lintegral_floerEnergyDensity_eq_zero_of_periodic (ω : SymplecticForm V)
     (eq_of_forall_floerEnergyDensity_eq_zero ω hU hu hRU hJ hfloer
       (floerEnergyDensity_eq_zero_of_lintegral_eq_zero ω hH hU hu hRU hJ hfloer hE))
 
-/-- **Translations act freely on nonstationary finite-energy Floer cylinders.** Under the
-hypotheses of `TauCeti.SymplecticForm.lintegral_floerEnergyDensity_eq_zero_iff`, if `u` has finite
-energy over the strip `ℝ × [0, 1]` and is not stationary there, then the only translation
-`(s, t) ↦ (s + c, t)` leaving `u` invariant on the strip is the identity, `c = 0`. -/
+/-- *Translations act freely on nonstationary finite-energy Floer cylinders.* Under the hypotheses
+of {name}`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_eq_zero_iff`, if {lean}`u` has finite
+energy over the strip $`\mathbb{R} \times [0, 1]` and is not stationary there, then the only
+translation $`(s, t) \mapsto (s + c, t)` leaving {lean}`u` invariant on the strip is the identity,
+$`c = 0`. -/
 theorem eq_zero_of_lintegral_floerEnergyDensity_ne_top_of_periodic (ω : SymplecticForm V)
     {J : ℝ × ℝ → AlmostComplexStructure V} (hH : ContDiff ℝ 1 (uncurry H)) (hU : IsOpen U)
     (hu : ContDiffOn ℝ 1 u U) (hRU : (univ : Set ℝ) ×ˢ Icc 0 1 ⊆ U)

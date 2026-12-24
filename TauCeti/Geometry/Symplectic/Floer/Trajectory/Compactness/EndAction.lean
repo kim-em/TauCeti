@@ -12,67 +12,73 @@ import TauCeti.Geometry.Symplectic.Floer.Manifold.Translation
 import TauCeti.Geometry.Symplectic.Floer.Rotation
 import TauCeti.Geometry.Symplectic.Floer.Stationary
 import Mathlib.Geometry.Manifold.WhitneyEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action along the ends of a Floer cylinder in a weakly exact manifold
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M` that is weakly exact, its integral over
-every sphere vanishing (`TauCeti.IsWeaklyExact`), as for the symplectic form of a closed
-symplectically aspherical manifold, and let `H` be a Hamiltonian of period one in time. Along a
-Floer cylinder `u`, a solution of `∂ₛu + J_t(u) (∂ₜu - X_{H_t}(u)) = 0` of period one in `t`, one
-of whose loops has a cap, every loop has a cap and the action `A_H(u(s, ·))` of the loops
-(`TauCeti.contractibleLoopAction`) decreases in `s`, by the energy over the rectangle in between
-(`TauCeti.SmoothTwoForm.IsNondegenerate.contractibleLoopAction_le_contractibleLoopAction` and
-`IsNondegenerate.setLIntegral_Icc_prod_floerEnergyDensity_eq_contractibleLoopAction_sub` in
-`TauCeti.SmoothTwoForm`).
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M` that is weakly exact, its
+integral over every sphere vanishing ({name}`TauCeti.IsWeaklyExact`), as for the symplectic form of
+a closed symplectically aspherical manifold, and let $`H` be a Hamiltonian of period one in time.
+Along a Floer cylinder $`u`, a solution of $`\partial_s u + J_t(u)(\partial_t u - X_{H_t}(u)) = 0`
+of period one in $`t`, one of whose loops has a cap, every loop has a cap and the action
+$`A_H(u(s, \cdot))` of the loops ({name}`TauCeti.contractibleLoopAction`) decreases in $`s`, by the
+energy over the rectangle in between
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.contractibleLoopAction_le_contractibleLoopAction` and
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.setLIntegral_Icc_prod_floerEnergyDensity_eq_contractibleLoopAction_sub)}`IsNondegenerate.setLIntegral_Icc_prod_floerEnergyDensity_eq_contractibleLoopAction_sub`
+in {name}`TauCeti.SmoothTwoForm`).
 
-This file shows that, when `u` has finite energy, the action converges along each end of `u` to a
-*critical value*: the action of a one-periodic orbit of `X_H` with a cap. No convergence of the
-loops of `u` is assumed. `C⁰` convergence alone would not control the action; here the convergence
-of the action is established using `C¹` compactness of translates of `u`.
+This file shows that, when $`u` has finite energy, the action converges along each end of $`u` to a
+_critical value_: the action of a one-periodic orbit of $`X_H` with a cap. No convergence of the
+loops of $`u` is assumed. $`C^0` convergence alone would not control the action; here the
+convergence of the action is established using $`C^1` compactness of translates of $`u`.
 
-* **The action converges.** The action is antitone in `s`, and the drop of the action over any
-  rectangle is at most the total energy, so it is bounded and has limits `L₋` at `s → -∞` and `L₊`
-  at `s → ∞` (in the namespace `TauCeti.SmoothTwoForm`,
-  `IsNondegenerate.exists_tendsto_contractibleLoopAction_atBot_and_atTop`).
-* **The limits are critical values.** Translate `u` by `σ_k → ±∞`. The translates are Floer
-  cylinders of the same energy, so in a weakly exact manifold a subsequence converges in `C¹` on
-  compact sets, without bubbling, to a Floer cylinder `v` (in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`,
-  `exists_tendstoLocallyUniformly_comp_subseq_cylindrical_of_isWeaklyExact`). At every height `s`
-  the loops of the translates converge in `C¹` to the loop `v(s, ·)`, so their actions converge to
-  its action (in the namespace `TauCeti.SmoothTwoForm`,
-  `exists_isCap_and_tendsto_contractibleLoopAction_of_tendstoLocallyUniformly`); but these are
-  actions of loops of `u` ever further along the end, so they tend to the limit `L`. Hence every
-  loop of `v` has action `L`, so the energy of `v` vanishes and `v` is stationary (in the namespace
-  `TauCeti.SmoothTwoForm`, `IsNondegenerate.forall_apply_eq_of_forall_contractibleLoopAction_eq`):
-  it is the stationary cylinder over a one-periodic orbit `x`
-  (`TauCeti.SmoothTwoForm.mem_periodicSolutions_of_forall_apply_eq`) with a cap and with action `L`.
+* *The action converges.* The action is antitone in $`s`, and the drop of the action over any
+  rectangle is at most the total energy, so it is bounded and has limits $`L_-` at $`s \to -\infty`
+  and $`L_+` at $`s \to \infty` (in the namespace {name}`TauCeti.SmoothTwoForm`,
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendsto_contractibleLoopAction_atBot_and_atTop)}`IsNondegenerate.exists_tendsto_contractibleLoopAction_atBot_and_atTop`).
+* *The limits are critical values.* Translate $`u` by $`\sigma_k \to \pm\infty`. The translates are
+  Floer cylinders of the same energy, so in a weakly exact manifold a subsequence converges in
+  $`C^1` on compact sets, without bubbling, to a Floer cylinder $`v` (in the namespace
+  {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformly_comp_subseq_cylindrical_of_isWeaklyExact)}`exists_tendstoLocallyUniformly_comp_subseq_cylindrical_of_isWeaklyExact`).
+  At every height $`s` the loops of the translates converge in $`C^1` to the loop $`v(s, \cdot)`, so
+  their actions converge to its action (in the namespace {name}`TauCeti.SmoothTwoForm`,
+  {name (full := TauCeti.SmoothTwoForm.exists_isCap_and_tendsto_contractibleLoopAction_of_tendstoLocallyUniformly)}`exists_isCap_and_tendsto_contractibleLoopAction_of_tendstoLocallyUniformly`);
+  but these are actions of loops of $`u` ever further along the end, so they tend to the limit $`L`.
+  Hence every loop of $`v` has action $`L`, so the energy of $`v` vanishes and $`v` is stationary
+  (in the namespace {name}`TauCeti.SmoothTwoForm`,
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.forall_apply_eq_of_forall_contractibleLoopAction_eq)}`IsNondegenerate.forall_apply_eq_of_forall_contractibleLoopAction_eq`):
+  it is the stationary cylinder over a one-periodic orbit $`x`
+  ({name}`TauCeti.SmoothTwoForm.mem_periodicSolutions_of_forall_apply_eq`) with a cap and with
+  action $`L`.
 
 Consequently the energy of a finite-energy Floer cylinder is a difference of critical values,
-`E(u) = A_H(x₋) - A_H(x₊)` for one-periodic orbits `x₋` and `x₊` with caps. This is the input of
-the energy count of breaking, which is not treated here: for two levels of a breaking sequence
+$`E(u) = A_H(x_-) - A_H(x_+)` for one-periodic orbits $`x_-` and $`x_+` with caps. This is the input
+of the energy count of breaking, which is not treated here: for two levels of a breaking sequence
 normalized at regular action values separated by a single critical value, the limits of the action
 at the facing ends of the levels are both that critical value.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `exists_mem_periodicSolutions_tendsto_contractibleLoopAction_atTop_of_isWeaklyExact`,
-  `exists_mem_periodicSolutions_tendsto_contractibleLoopAction_atBot_of_isWeaklyExact`: along each
-  end of a finite-energy Floer cylinder the action of the loops tends to the action of a
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendsto_contractibleLoopAction_atTop_of_isWeaklyExact)}`exists_mem_periodicSolutions_tendsto_contractibleLoopAction_atTop_of_isWeaklyExact`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendsto_contractibleLoopAction_atBot_of_isWeaklyExact)}`exists_mem_periodicSolutions_tendsto_contractibleLoopAction_atBot_of_isWeaklyExact`:
+  along each end of a finite-energy Floer cylinder the action of the loops tends to the action of a
   one-periodic orbit with a cap.
-* `exists_lintegral_floerEnergyDensity_eq_contractibleLoopAction_sub_of_isWeaklyExact`: the energy
-  of a finite-energy Floer cylinder is the difference of the actions of two one-periodic orbits with
-  caps, the limits of the action along its two ends.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_lintegral_floerEnergyDensity_eq_contractibleLoopAction_sub_of_isWeaklyExact)}`exists_lintegral_floerEnergyDensity_eq_contractibleLoopAction_sub_of_isWeaklyExact`:
+  the energy of a finite-energy Floer cylinder is the difference of the actions of two one-periodic
+  orbits with caps, the limits of the action along its two ends.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories of symplectically aspherical
   manifolds.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, Proposition 1.21, on the convergence of finite-energy Floer
   trajectories at their ends and the energy identity.
 -/
@@ -162,13 +168,14 @@ private theorem exists_mem_periodicSolutions_eq_of_tendsto_comp_add [CompactSpac
   exact ⟨_, mem_periodicSolutions_of_forall_apply_eq (hv₂.mdifferentiable two_ne_zero) hvper hvfl
     hst, (hact 0).1, (hact 0).2⟩
 
-/-- **The action along the positive end of a Floer cylinder tends to a critical value.** Let `ω` be
-a nondegenerate two-form on a closed manifold `M` that is weakly exact, `H` a `C³` Hamiltonian of
-period one in time, and `J_t` almost complex structures as in the compactness theorem
-(`exists_tendstoLocallyUniformly_comp_subseq_cylindrical_of_isWeaklyExact`, in this namespace).
-Let `u` be a smooth Floer cylinder of period one in `t`, with integrable energy density over the
-strip `ℝ × [0, 1)`, one loop of which has a cap. Then there is a one-periodic orbit `x` of `X_H`
-with a cap such that the actions of the loops `u(s, ·)` tend to the action of `x` as `s → ∞`. -/
+/-- *The action along the positive end of a Floer cylinder tends to a critical value.* Let {lean}`ω`
+be a nondegenerate two-form on a closed manifold {lean}`M` that is weakly exact, {lean}`H` a $`C^3`
+Hamiltonian of period one in time, and $`J_t` almost complex structures as in the compactness
+theorem ({name}`exists_tendstoLocallyUniformly_comp_subseq_cylindrical_of_isWeaklyExact`, in this
+namespace). Let {lean}`u` be a smooth Floer cylinder of period one in $`t`, with integrable energy
+density over the strip $`\mathbb{R} \times [0, 1)`, one loop of which has a cap. Then there is a
+one-periodic orbit $`x` of $`X_H` with a cap such that the actions of the loops $`u(s, \cdot)` tend
+to the action of $`x` as $`s \to \infty`. -/
 theorem exists_mem_periodicSolutions_tendsto_contractibleLoopAction_atTop_of_isWeaklyExact
     [CompactSpace M]
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
@@ -195,11 +202,11 @@ theorem exists_mem_periodicSolutions_tendsto_contractibleLoopAction_atTop_of_isW
     fun s ↦ hL.comp (tendsto_atTop_add_const_right _ s tendsto_natCast_atTop_atTop)
   exact ⟨x, hx, hxc, hxL ▸ hL⟩
 
-/-- **The action along the negative end of a Floer cylinder tends to a critical value.** Under the
-hypotheses of `exists_mem_periodicSolutions_tendsto_contractibleLoopAction_atTop_of_isWeaklyExact`
-(in this namespace),
-there is a one-periodic orbit `x` of `X_H` with a cap such that the actions of the loops `u(s, ·)`
-tend to the action of `x` as `s → -∞`. -/
+/-- *The action along the negative end of a Floer cylinder tends to a critical value.* Under the
+hypotheses of
+{name}`exists_mem_periodicSolutions_tendsto_contractibleLoopAction_atTop_of_isWeaklyExact` (in this
+namespace), there is a one-periodic orbit $`x` of $`X_H` with a cap such that the actions of the
+loops $`u(s, \cdot)` tend to the action of $`x` as $`s \to -\infty`. -/
 theorem exists_mem_periodicSolutions_tendsto_contractibleLoopAction_atBot_of_isWeaklyExact
     [CompactSpace M]
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
@@ -227,12 +234,12 @@ theorem exists_mem_periodicSolutions_tendsto_contractibleLoopAction_atBot_of_isW
       (tendsto_neg_atTop_atBot.comp tendsto_natCast_atTop_atTop))
   exact ⟨x, hx, hxc, hxL ▸ hL⟩
 
-/-- **The energy of a finite-energy Floer cylinder is a difference of critical values.** Under the
-hypotheses of `exists_mem_periodicSolutions_tendsto_contractibleLoopAction_atTop_of_isWeaklyExact`
-(in this namespace),
-there are one-periodic orbits `x₀` and `x₁` of `X_H` with caps, the limits of the action of the
-loops of `u` at `s → -∞` and at `s → ∞`, such that the energy of `u` over the strip `ℝ × [0, 1]` is
-`A_H(x₀) - A_H(x₁)`. -/
+/-- *The energy of a finite-energy Floer cylinder is a difference of critical values.* Under the
+hypotheses of
+{name}`exists_mem_periodicSolutions_tendsto_contractibleLoopAction_atTop_of_isWeaklyExact` (in this
+namespace), there are one-periodic orbits $`x_0` and $`x_1` of $`X_H` with caps, the limits of the
+action of the loops of {lean}`u` at $`s \to -\infty` and at $`s \to \infty`, such that the energy of
+{lean}`u` over the strip $`\mathbb{R} \times [0, 1]` is $`A_H(x_0) - A_H(x_1)`. -/
 theorem exists_lintegral_floerEnergyDensity_eq_contractibleLoopAction_sub_of_isWeaklyExact
     [CompactSpace M] (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H)) (hHper : Periodic H 1)

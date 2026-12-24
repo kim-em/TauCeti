@@ -10,30 +10,40 @@ public import TauCeti.Analysis.ODE.FrameTrivialization
 public import TauCeti.Geometry.Symplectic.Duality
 public import Mathlib.Topology.Instances.AddCircle.Defs
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Preservation of infinitesimal symplecticity under frame trivialization
 
-Pulling a linearized symplectic ODE on `(V, ω)` back along a moving symplectic frame
-`Φ : ℝ → F →L[ℝ] V` into `(F, Im ⟪·, ·⟫)` adds `-Φ(t)⁻¹ Φ'(t)` to the conjugated coefficient
-`Φ(t)⁻¹ S(t) Φ(t)`, yielding `TauCeti.trivializedCoeff Φ S t`, yet preserves infinitesimal
-symplecticity (`SymplecticForm.im_inner_trivializedCoeff_add_eq_zero`), supplying the `H⁰`-symmetry
-needed in `TauCeti/Geometry/Symplectic/Floer/AsymptoticOperator/Trivialization.lean` and
-`TauCeti/Geometry/Symplectic/Floer/AsymptoticOperator/Cylinder.lean`. Adapts
-`TauCeti.isSymmetric_frameConnection`
-(`TauCeti/Geometry/Symplectic/JHolomorphic/OrbitTorus/Trivialization.lean`).
+Pulling a linearized symplectic ODE on $`(V, \omega)` back along a moving symplectic frame $`\Phi`
+from $`\mathbb{R}` to continuous $`\mathbb{R}`-linear maps from $`F` to $`V` into
+$`(F, \operatorname{Im} \langle \cdot, \cdot \rangle)` adds $`-\Phi(t)^{-1} \Phi'(t)` to the
+conjugated coefficient $`\Phi(t)^{-1} S(t) \Phi(t)`, yielding the coefficient
+{name}`TauCeti.trivializedCoeff` of $`\Phi` and $`S` at $`t`, yet
+preserves infinitesimal symplecticity
+({forward (full := TauCeti.SymplecticForm.im_inner_trivializedCoeff_add_eq_zero)}`SymplecticForm.im_inner_trivializedCoeff_add_eq_zero`),
+supplying the $`H^0`-symmetry needed in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.Trivialization` and
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.Cylinder`. Adapts
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Trivialization")}`TauCeti.isSymmetric_frameConnection`
+({module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Trivialization`).
 
-For a one-periodic frame and coefficient, the trivialized coefficient is a loop on the circle, `C¹`
-when `Φ` is `C²` and `S` is `C¹`, whose return map is nondegenerate when that of `S` is
-(`SymplecticForm.exists_loop_eq_trivializedCoeff`): the input of the invertibility of the stationary
-cylinder operator `∂s + i (∂t - S_Φ)` in a unitary trivialization. The same holds for a frame that
-is periodic up to a constant map `P`, `P ∘ Φ(t + 1) = Φ(t)`, with the return map of `S` replaced by
-`P` composed with it (`SymplecticForm.exists_loop_eq_trivializedCoeff_of_comp`), as for a frame
-along a periodic orbit of a manifold written relative to the linearized flow.
+For a one-periodic frame and coefficient, the trivialized coefficient is a loop on the circle,
+$`C^1` when $`\Phi` is $`C^2` and $`S` is $`C^1`, whose return map is nondegenerate when that of
+$`S` is
+({forward (full := TauCeti.SymplecticForm.exists_loop_eq_trivializedCoeff)}`SymplecticForm.exists_loop_eq_trivializedCoeff`):
+the input of the invertibility of the stationary cylinder operator
+$`\partial s + i (\partial t - S_{\Phi})` in a unitary trivialization. The same holds for a frame
+that is periodic up to a constant map $`P`, $`P \circ \Phi(t + 1) = \Phi(t)`, with the return map of
+$`S` replaced by $`P` composed with it
+({forward (full := TauCeti.SymplecticForm.exists_loop_eq_trivializedCoeff_of_comp)}`SymplecticForm.exists_loop_eq_trivializedCoeff_of_comp`),
+as for a frame along a periodic orbit of a manifold written relative to the linearized flow.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, IAS/Park City Math. Ser. **7** (1999), Lecture 2, §2.2.
+* D. Salamon, _Lectures on Floer homology_, IAS/Park City Math. Ser. *7* (1999), Lecture 2, §2.2.
 -/
 
 public section
@@ -45,8 +55,9 @@ namespace TauCeti.SymplecticForm
 variable {F V : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- If `Φ` is differentiable with invertible value at `t` and pulls `ω` back to `Im ⟪·, ·⟫` on `F`,
-`trivializedCoeff Φ S t` is infinitesimally symplectic on `F` whenever `S t` is for `ω`. -/
+/-- If {lean}`Φ` is differentiable with invertible value at {lean}`t` and pulls {lean}`ω` back to
+$`\operatorname{Im} \langle \cdot, \cdot \rangle` on {lean}`F`, {lean}`trivializedCoeff Φ S t` is
+infinitesimally symplectic on {lean}`F` whenever {lean}`S t` is for {lean}`ω`. -/
 theorem im_inner_trivializedCoeff_add_eq_zero (ω : SymplecticForm V) {Φ : ℝ → F →L[ℝ] V}
     {S : ℝ → V →L[ℝ] V} {t : ℝ} (hΦd : DifferentiableAt ℝ Φ t) (hΦ : (Φ t).IsInvertible)
     (hω : ∀ r v w, ω (Φ r v) (Φ r w) = (inner ℂ v w).im)
@@ -61,13 +72,15 @@ theorem im_inner_trivializedCoeff_add_eq_zero (ω : SymplecticForm V) {Φ : ℝ 
     trivializedCoeff_apply, trivializedCoeff_apply, hΦ.self_apply_inverse, hΦ.self_apply_inverse]
   simp only [map_sub, LinearMap.sub_apply]; linarith [hS (Φ t v) (Φ t w)]
 
-/-- **The trivialized loop of a frame that is periodic up to a constant map.** Let `Φ` be a `C²`
-frame with invertible values pulling `ω` back to `Im ⟪·, ·⟫`, with `P ∘ Φ(t + 1) = Φ(t)` for a
-fixed map `P`, as for a frame along a periodic orbit written relative to the linearized flow, and
-let `S` be a `C¹` infinitesimally symplectic coefficient with `P ∘ S(t + 1) = S(t) ∘ P`. Then the
-trivialized coefficient is a `C¹` loop on the circle, infinitesimally symplectic for
-`Im ⟪·, ·⟫`, whose return map is nondegenerate when `P ∘ Ψ(1)` is, for the return map `Ψ(1)` of
-`S`. For `P = 1` this is `SymplecticForm.exists_loop_eq_trivializedCoeff`. -/
+/-- *The trivialized loop of a frame that is periodic up to a constant map.* Let {lean}`Φ` be a
+$`C^2` frame with invertible values pulling {lean}`ω` back to
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, with $`P \circ \Phi(t + 1) = \Phi(t)` for a fixed
+map {lean}`P`, as for a frame along a periodic orbit written relative to the linearized flow, and
+let {lean}`S` be a $`C^1` infinitesimally symplectic coefficient with
+$`P \circ S(t + 1) = S(t) \circ P`. Then the trivialized coefficient is a $`C^1` loop on the circle,
+infinitesimally symplectic for $`\operatorname{Im} \langle \cdot, \cdot \rangle`, whose return map
+is nondegenerate when $`P \circ \Psi(1)` is, for the return map $`\Psi(1)` of {lean}`S`. For
+$`P = 1` this is {forward}`SymplecticForm.exists_loop_eq_trivializedCoeff`. -/
 theorem exists_loop_eq_trivializedCoeff_of_comp [CompleteSpace F] (ω : SymplecticForm V)
     {Φ : ℝ → F →L[ℝ] V} (hΦ : ContDiff ℝ 2 Φ) {P : V →L[ℝ] V}
     (hΦp : ∀ t, P ∘L Φ (t + 1) = Φ t)
@@ -94,11 +107,14 @@ theorem exists_loop_eq_trivializedCoeff_of_comp [CompleteSpace F] (ω : Symplect
       (by simpa using hΦp 0)]
     exact hdet
 
-/-- **The trivialized coefficient as a loop.** Let `Φ` be a `C²` one-periodic frame
-`F →L[ℝ] V` with invertible values carrying `Im ⟪·, ·⟫` to `ω`, and let `S` be a `C¹` one-periodic
-loop of infinitesimally symplectic maps of `(V, ω)` whose return map has no eigenvalue `1`,
-`det (1 - Ψ(1)) ≠ 0`. Then `S_Φ = trivializedCoeff Φ S` is a loop on the circle `ℝ ⧸ ℤ`, `C¹` in
-`t`, infinitesimally symplectic for `Im ⟪·, ·⟫`, with `det (1 - Ψ_Φ(1)) ≠ 0` for its return map. -/
+/-- *The trivialized coefficient as a loop.* Let {lean}`Φ` be a $`C^2` one-periodic frame
+{lean}`F →L[ℝ] V` with invertible values carrying $`\operatorname{Im} \langle \cdot, \cdot \rangle`
+to {lean}`ω`, and let {lean}`S` be a $`C^1` one-periodic loop of infinitesimally symplectic maps of
+$`(V, \omega)` whose return map has no eigenvalue $`1`, $`\det (1 - \Psi(1)) \ne 0`. Then
+$`S_{\Phi} = \operatorname{trivializedCoeff}(\Phi, S)` is a loop on the circle
+$`\mathbb{R} / \mathbb{Z}`, $`C^1` in $`t`, infinitesimally symplectic for
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, with $`\det (1 - \Psi_{\Phi}(1)) \ne 0` for its
+return map. -/
 theorem exists_loop_eq_trivializedCoeff [CompleteSpace F] (ω : SymplecticForm V)
     {Φ : ℝ → F →L[ℝ] V} (hΦ : ContDiff ℝ 2 Φ) (hΦp : Function.Periodic Φ 1)
     (hΦi : ∀ t, (Φ t).IsInvertible) (hΦω : ∀ t v w, ω (Φ t v) (Φ t w) = (inner ℂ v w).im)

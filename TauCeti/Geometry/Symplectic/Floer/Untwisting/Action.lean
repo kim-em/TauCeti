@@ -8,87 +8,95 @@ module
 public import TauCeti.Geometry.Manifold.Flow.TimeDependent.Global
 public import TauCeti.Geometry.Symplectic.Floer.CylinderAction
 public import TauCeti.Geometry.Symplectic.Floer.Untwisting.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Areas, caps and actions under untwisting by the Hamiltonian flow
 
-Let `σ` be a symplectic form on a finite-dimensional boundaryless manifold `M`, `H : ℝ → M → ℝ` a
-`C²` time-dependent Hamiltonian whose Hamiltonian vector fields `ι_{X_{H t}} σ = d(H t)` have a
-complete suspension, and `φ_t = φ_{0, t}` its time-dependent flow from time `0`. Moving a map
-`v : ℝ × ℝ → M` by the flow gives
+Let $`\sigma` be a symplectic form on a finite-dimensional boundaryless manifold $`M`,
+$`H : \mathbb{R} \to M \to \mathbb{R}` a $`C^2` time-dependent Hamiltonian whose Hamiltonian vector
+fields $`\iota_{X_{H(t)}} \sigma = d(H(t))` have a complete suspension, and
+$`\varphi_t = \varphi_{0, t}` its time-dependent flow from time $`0`. Moving a map
+$`v : \mathbb{R} \times \mathbb{R} \to M` by the flow gives
 
-`w(s, t) = φ_t (v(s, t))`,
+$`w(s, t) = \varphi_t (v(s, t))`,
 
 which turns solutions of the unperturbed Cauchy–Riemann equation with the seam
-`v(s, t + 1) = ψ⁻¹ (v(s, t))`, for the time-one map `ψ = φ_1`, into Floer cylinders of `H`
-(`TauCeti.Geometry.Symplectic.Floer.Untwisting.Basic`). This file transports the symplectic area,
-the smooth cylinders and caps, the area conditions and the action functionals along this
-dictionary.
+$`v(s, t + 1) = \psi^{-1} (v(s, t))`, for the time-one map $`\psi = \varphi_1`, into Floer cylinders
+of $`H` ({module}`TauCeti.Geometry.Symplectic.Floer.Untwisting.Basic`). This file transports the
+symplectic area, the smooth cylinders and caps, the area conditions and the action functionals along
+this dictionary.
 
-* **Area.** Since the flow is symplectic and `σ(·, X_{H t}) = -d(H t)`, the area of `w` over
-  `[a, b] × [0, 1]` is that of `v` minus the change of the Hamiltonian term between the loops at
-  `s = a` and `s = b`:
-  `∫ w^* σ = ∫ v^* σ - ∫₀¹ H(t, w(b, t)) dt + ∫₀¹ H(t, w(a, t)) dt`
-  (`TauCeti.SmoothTwoForm.IsSymplectic.rectangleIntegral_timeDependentFlowOf`). Hence the action of
-  the loop `w(0, ·)` measured against `w` is the area of `v` minus the Hamiltonian term of the far
-  end, `𝒜_H(w(0, ·), w) = ∫ v^* σ - ∫₀¹ H(t, w(1, t)) dt`
-  (`TauCeti.SmoothTwoForm.IsSymplectic.cylinderAction_timeDependentFlowOf`).
-* **Cylinders.** Since moving a map by the flow preserves and reflects smoothness
-  (`TauCeti.contMDiff_timeDependentFlowOf_comp_iff`), the map `w` is a smooth cylinder from
-  `φ ∘ γ` to `φ ∘ γ₀`, closing up at `t = 1`, exactly when `v` is a smooth `ψ⁻¹`-seamed cylinder
-  from `γ` to `γ₀` (`TauCeti.isSmoothCylinder_timeDependentFlowOf_iff`). For `γ₀(t) = φ_t⁻¹(p)`
-  the loop `φ ∘ γ₀` is the constant loop at `p`, so the caps of `φ ∘ γ` ending at `p` are the
-  untwistings of the `ψ⁻¹`-seamed cylinders from `γ` to the backward trajectory of `p`
-  (`TauCeti.isSmoothCylinder_timeDependentFlowOf_const_iff`). These two statements hold for the
-  flow of any smooth time-dependent vector field with complete suspension.
-* **Area conditions.** When the loops of `v` at `s = 0` and `s = 1` agree, the Hamiltonian terms
-  cancel and `w` has the area of `v`
-  (`TauCeti.SmoothTwoForm.IsSymplectic.rectangleIntegral_timeDependentFlowOf_of_apply_one_eq`).
-  So a `ψ⁻¹`-seamed torus untwists to a torus with the same area, and `σ` vanishes on
-  `ψ⁻¹`-seamed tori exactly when it vanishes on tori
-  (`TauCeti.SmoothTwoForm.IsSymplectic.vanishesOnSeamedTori_iff_vanishesOnTori`).
-* **Actions.** The action of a `ψ⁻¹`-seamed path `γ` for the zero Hamiltonian, relative to `γ₀`,
-  is the action of the loop `φ ∘ γ` for `H` relative to `φ ∘ γ₀`, up to the constant
-  `∫₀¹ H(t, φ_t(γ₀ t)) dt` fixed by the reference
-  (`TauCeti.SmoothTwoForm.IsSymplectic.seamedReferenceAction_eq_referenceAction_add`). In the
-  contractible sector the action of the loop `φ ∘ γ`, measured against caps, is the area of a
-  seamed cylinder from `γ` to the backward trajectory of the endpoint `p` of the cap, minus
-  `∫₀¹ H(t, p) dt`
-  (`TauCeti.SmoothTwoForm.IsSymplectic.contractibleAction_timeDependentFlowOf`).
+* *Area.* Since the flow is symplectic and $`\sigma(\cdot, X_{H t}) = -d(H t)`, the area of $`w`
+  over $`[a, b] \times [0, 1]` is that of $`v` minus the change of the Hamiltonian term between the
+  loops at $`s = a` and $`s = b`:
+  $`\int w^* \sigma = \int v^* \sigma - \int_0^1 H(t, w(b, t))\, dt + \int_0^1 H(t, w(a, t))\, dt`
+  ({forward}`TauCeti.SmoothTwoForm.IsSymplectic.rectangleIntegral_timeDependentFlowOf`). Hence the
+  action of the loop $`w(0, \cdot)` measured against $`w` is the area of $`v` minus the Hamiltonian
+  term of the far end,
+  $`\mathcal{A}_H(w(0, \cdot), w) = \int v^* \sigma - \int_0^1 H(t, w(1, t))\, dt`
+  ({forward}`TauCeti.SmoothTwoForm.IsSymplectic.cylinderAction_timeDependentFlowOf`).
+* *Cylinders.* Since moving a map by the flow preserves and reflects smoothness
+  ({name}`TauCeti.contMDiff_timeDependentFlowOf_comp_iff`), the map $`w` is a smooth cylinder from
+  $`\varphi \circ \gamma` to $`\varphi \circ \gamma_0`, closing up at $`t = 1`, exactly when $`v` is
+  a smooth $`\psi^{-1}`-seamed cylinder from $`\gamma` to $`\gamma_0`
+  ({forward}`TauCeti.isSmoothCylinder_timeDependentFlowOf_iff`). For
+  $`\gamma_0(t) = \varphi_t^{-1}(p)` the loop $`\varphi \circ \gamma_0` is the constant loop at
+  $`p`, so the caps of $`\varphi \circ \gamma` ending at $`p` are the untwistings of the
+  $`\psi^{-1}`-seamed cylinders from $`\gamma` to the backward trajectory of $`p`
+  ({forward}`TauCeti.isSmoothCylinder_timeDependentFlowOf_const_iff`). These two statements hold for
+  the flow of any smooth time-dependent vector field with complete suspension.
+* *Area conditions.* When the loops of $`v` at $`s = 0` and $`s = 1` agree, the Hamiltonian terms
+  cancel and $`w` has the area of $`v`
+  ({forward}`TauCeti.SmoothTwoForm.IsSymplectic.rectangleIntegral_timeDependentFlowOf_of_apply_one_eq`).
+  So a $`\psi^{-1}`-seamed torus untwists to a torus with the same area, and $`\sigma` vanishes on
+  $`\psi^{-1}`-seamed tori exactly when it vanishes on tori
+  ({forward}`TauCeti.SmoothTwoForm.IsSymplectic.vanishesOnSeamedTori_iff_vanishesOnTori`).
+* *Actions.* The action of a $`\psi^{-1}`-seamed path $`\gamma` for the zero Hamiltonian, relative
+  to $`\gamma_0`, is the action of the loop $`\varphi \circ \gamma` for $`H` relative to
+  $`\varphi \circ \gamma_0`, up to the constant $`\int_0^1 H(t, \varphi_t(\gamma_0(t)))\, dt` fixed
+  by the reference
+  ({forward}`TauCeti.SmoothTwoForm.IsSymplectic.seamedReferenceAction_eq_referenceAction_add`). In
+  the contractible sector the action of the loop $`\varphi \circ \gamma`, measured against caps, is
+  the area of a seamed cylinder from $`\gamma` to the backward trajectory of the endpoint $`p` of
+  the cap, minus $`\int_0^1 H(t, p)\, dt`
+  ({forward}`TauCeti.SmoothTwoForm.IsSymplectic.contractibleAction_timeDependentFlowOf`).
 
-Together with the energy density of `w`, which is the area density of `v`
-(`TauCeti.SmoothTwoForm.IsSymplectic.floerEnergyDensity_timeDependentFlowOf`), this is the
-comparison of the Floer theory of the Hamiltonian `H` with that of the symplectomorphism `φ_H^1`
-on the level of caps, reference cylinders and actions. Its generators correspond: the
-`1`-periodic orbits of `H` are the untwistings of the constant seamed paths at the fixed points of
-`ψ` (`TauCeti.periodicSolutionsEquivFixedPoints`), and by the above their actions agree up to a
-constant fixed by the choice of reference.
+Together with the energy density of $`w`, which is the area density of $`v`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.floerEnergyDensity_timeDependentFlowOf`), this is the
+comparison of the Floer theory of the Hamiltonian $`H` with that of the symplectomorphism
+$`\varphi_H^1` on the level of caps, reference cylinders and actions. Its generators correspond: the
+$`1`-periodic orbits of $`H` are the untwistings of the constant seamed paths at the fixed points of
+$`\psi` ({name}`TauCeti.periodicSolutionsEquivFixedPoints`), and by the above their actions agree up
+to a constant fixed by the choice of reference.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsSymplectic.rectangleIntegral_timeDependentFlowOf`: the area of the
-  untwisted map.
-* `TauCeti.SmoothTwoForm.IsSymplectic.rectangleIntegral_timeDependentFlowOf_of_apply_one_eq`:
-  untwisting preserves the area of a map whose loops at `s = 0` and `s = 1` agree.
-* `TauCeti.SmoothTwoForm.IsSymplectic.cylinderAction_timeDependentFlowOf`: the action of the
-  untwisted map.
-* `TauCeti.isSmoothCylinder_timeDependentFlowOf_iff`: smooth seamed cylinders untwist to smooth
-  cylinders, and conversely.
-* `TauCeti.isSmoothCylinder_timeDependentFlowOf_const_iff`: caps of untwisted loops are untwisted
-  seamed cylinders to backward trajectories.
-* `TauCeti.SmoothTwoForm.IsSymplectic.vanishesOnSeamedTori_iff_vanishesOnTori`: the area
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.rectangleIntegral_timeDependentFlowOf`: the area of
+  the untwisted map.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.rectangleIntegral_timeDependentFlowOf_of_apply_one_eq`:
+  untwisting preserves the area of a map whose loops at $`s = 0` and $`s = 1` agree.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.cylinderAction_timeDependentFlowOf`: the action of
+  the untwisted map.
+* {forward}`TauCeti.isSmoothCylinder_timeDependentFlowOf_iff`: smooth seamed cylinders untwist to
+  smooth cylinders, and conversely.
+* {forward}`TauCeti.isSmoothCylinder_timeDependentFlowOf_const_iff`: caps of untwisted loops are
+  untwisted seamed cylinders to backward trajectories.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.vanishesOnSeamedTori_iff_vanishesOnTori`: the area
   conditions on seamed tori and on tori agree.
-* `TauCeti.SmoothTwoForm.IsSymplectic.seamedReferenceAction_eq_referenceAction_add`: the seamed
-  action of `ψ⁻¹`-seamed paths is the action of their untwisted loops relative to the untwisted
-  reference.
-* `TauCeti.SmoothTwoForm.IsSymplectic.contractibleAction_timeDependentFlowOf`: the contractible
-  action of an untwisted loop.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.seamedReferenceAction_eq_referenceAction_add`: the
+  seamed action of $`\psi^{-1}`-seamed paths is the action of their untwisted loops relative to the
+  untwisted reference.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.contractibleAction_timeDependentFlowOf`: the
+  contractible action of an untwisted loop.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. 120 (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. 120 (1989),
   575–611.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1.
 -/
 
@@ -115,10 +123,12 @@ variable [CompleteSpace E] {X : ℝ → (x : M) → TangentSpace I x}
     (fun p : ℝ × M ↦ (⟨p.2, X p.1 p.2⟩ : TangentBundle I M)))
 include hc hX
 
-/-- **Untwisting seamed cylinders.** Let `φ_t = φ_{0, t}` be the time-dependent flow from time `0`
-of a smooth time-dependent field with complete suspension, and `ψ⁻¹ = φ_{1, 0}` the inverse of its
-time-one map. The map `w(s, t) = φ_t (v(s, t))` is a smooth cylinder from the loop `φ ∘ γ` to the
-loop `φ ∘ γ₀` exactly when `v` is a smooth `ψ⁻¹`-seamed cylinder from `γ` to `γ₀`. -/
+/-- *Untwisting seamed cylinders.* Let $`\varphi_t = \varphi_{0, t}` be the time-dependent flow from
+time $`0` of a smooth time-dependent field with complete suspension, and
+$`\psi^{-1} = \varphi_{1, 0}` the inverse of its time-one map. The map
+$`w(s, t) = \varphi_t (v(s, t))` is a smooth cylinder from the loop $`\varphi \circ \gamma` to the
+loop $`\varphi \circ \gamma_0` exactly when {lean}`v` is a smooth $`\psi^{-1}`-seamed cylinder from
+{lean}`γ` to {lean}`γ₀`. -/
 theorem isSmoothCylinder_timeDependentFlowOf_iff {γ γ₀ : ℝ → M} {v : ℝ × ℝ → M} :
     IsSmoothCylinder I (fun t ↦ timeDependentFlowOf X 0 t (γ t))
         (fun t ↦ timeDependentFlowOf X 0 t (γ₀ t)) (fun z ↦ timeDependentFlowOf X 0 z.2 (v z)) ↔
@@ -138,11 +148,12 @@ theorem isSmoothCylinder_timeDependentFlowOf_iff {γ γ₀ : ℝ → M} {v : ℝ
     rw [← timeDependentFlowOf_symm hc hX₁ 0 1 (v (s, 1)), h]
   · rw [id, hv.seam s hs, timeDependentFlowOf_symm hc hX₁, timeDependentFlowOf_self]
 
-/-- **Untwisting caps.** For the time-dependent flow `φ_t = φ_{0, t}` of a smooth time-dependent
-field with complete suspension and the backward trajectory `t ↦ φ_t⁻¹ (p)` of a point `p`, the map
-`w(s, t) = φ_t (v(s, t))` is a cap of the loop `φ ∘ γ` ending at `p`, a smooth cylinder to the
-constant loop at `p`, exactly when `v` is a smooth `ψ⁻¹`-seamed cylinder from `γ` to that
-trajectory, for `ψ⁻¹ = φ_{1, 0}`. -/
+/-- *Untwisting caps.* For the time-dependent flow $`\varphi_t = \varphi_{0, t}` of a smooth
+time-dependent field with complete suspension and the backward trajectory
+$`t \mapsto \varphi_t^{-1} (p)` of a point {lean}`p`, the map $`w(s, t) = \varphi_t (v(s, t))` is a
+cap of the loop $`\varphi \circ \gamma` ending at {lean}`p`, a smooth cylinder to the constant loop
+at {lean}`p`, exactly when {lean}`v` is a smooth $`\psi^{-1}`-seamed cylinder from {lean}`γ` to that
+trajectory, for $`\psi^{-1} = \varphi_{1, 0}`. -/
 theorem isSmoothCylinder_timeDependentFlowOf_const_iff {γ : ℝ → M} {v : ℝ × ℝ → M} (p : M) :
     IsSmoothCylinder I (fun t ↦ timeDependentFlowOf X 0 t (γ t)) (fun _ ↦ p)
         (fun z ↦ timeDependentFlowOf X 0 z.2 (v z)) ↔
@@ -172,10 +183,12 @@ variable (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 1
     (fun p : ℝ × M ↦ (⟨p.2, σ.hamiltonianVectorField (H p.1) p.2⟩ : TangentBundle I M)))
 include hσ hH hc hX
 
-/-- **The area of an untwisted map.** For a symplectic form `σ`, a `C²` Hamiltonian `H` whose
-Hamiltonian vector fields have a complete suspension and a `C¹` map `v`, the map
-`w(s, t) = φ_t (v(s, t))`, with `φ_t = φ_{r, t}` the flow from any initial time `r`, has area
-`∫ w^* σ = ∫ v^* σ - ∫₀¹ H(t, w(b, t)) dt + ∫₀¹ H(t, w(a, t)) dt` over `[a, b] × [0, 1]`. -/
+/-- *The area of an untwisted map.* For a symplectic form {lean}`σ`, a $`C^2` Hamiltonian {lean}`H`
+whose Hamiltonian vector fields have a complete suspension and a $`C^1` map {lean}`v`, the map
+$`w(s, t) = \varphi_t (v(s, t))`, with $`\varphi_t = \varphi_{r, t}` the flow from any initial time
+{lean}`r`, has area
+$`\int w^* \sigma = \int v^* \sigma - \int_0^1 H(t, w(b, t))\, dt + \int_0^1 H(t, w(a, t))\, dt`
+over $`[a, b] \times [0, 1]`. -/
 theorem rectangleIntegral_timeDependentFlowOf (r : ℝ) {v : ℝ × ℝ → M}
     (hv : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 v) {a b : ℝ} (hab : a ≤ b) :
     rectangleIntegral σ.val
@@ -207,11 +220,11 @@ theorem rectangleIntegral_timeDependentFlowOf (r : ℝ) {v : ℝ × ℝ → M}
   simp only [hpt, Icc_prod_Icc, hσ₀.setIntegral_eq_rectangleIntegral hv hab'] at hE
   linarith
 
-/-- **The action of an untwisted map.** For `w(s, t) = φ_t (v(s, t))` as in
-`TauCeti.SmoothTwoForm.IsSymplectic.rectangleIntegral_timeDependentFlowOf`, the action of the loop
-`w(0, ·)` measured against `w` is the area of `v` over the unit square minus the Hamiltonian term
-of the loop `w(1, ·)` at the far end:
-`𝒜_H(w(0, ·), w) = ∫ v^* σ - ∫₀¹ H(t, w(1, t)) dt`. -/
+/-- *The action of an untwisted map.* For $`w(s, t) = \varphi_t (v(s, t))` as in
+{name}`TauCeti.SmoothTwoForm.IsSymplectic.rectangleIntegral_timeDependentFlowOf`, the action of the
+loop $`w(0, \cdot)` measured against $`w` is the area of {lean}`v` over the unit square minus the
+Hamiltonian term of the loop $`w(1, \cdot)` at the far end:
+$`\mathcal{A}_H(w(0, \cdot), w) = \int v^* \sigma - \int_0^1 H(t, w(1, t))\, dt`. -/
 theorem cylinderAction_timeDependentFlowOf (r : ℝ) {v : ℝ × ℝ → M}
     (hv : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 v) :
     cylinderAction σ.val H
@@ -223,10 +236,11 @@ theorem cylinderAction_timeDependentFlowOf (r : ℝ) {v : ℝ × ℝ → M}
     rectangleIntegral_timeDependentFlowOf hσ hH hc hX r hv (zero_le_one' ℝ)]
   ring
 
-/-- **Untwisting preserves the area of a closed family of loops.** For `w(s, t) = φ_t (v(s, t))`
-as in `TauCeti.SmoothTwoForm.IsSymplectic.rectangleIntegral_timeDependentFlowOf`, if the loops of
-`v` at `s = 0` and `s = 1` agree on `[0, 1]`, as for a torus, then the Hamiltonian terms of the two
-ends cancel and `w` has the same area as `v` over the unit square. -/
+/-- *Untwisting preserves the area of a closed family of loops.* For
+$`w(s, t) = \varphi_t (v(s, t))` as in
+{name}`TauCeti.SmoothTwoForm.IsSymplectic.rectangleIntegral_timeDependentFlowOf`, if the loops of
+{lean}`v` at $`s = 0` and $`s = 1` agree on $`[0, 1]`, as for a torus, then the Hamiltonian terms of
+the two ends cancel and $`w` has the same area as {lean}`v` over the unit square. -/
 theorem rectangleIntegral_timeDependentFlowOf_of_apply_one_eq (r : ℝ) {v : ℝ × ℝ → M}
     (hv : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 v) (h₁ : ∀ t ∈ Icc (0 : ℝ) 1, v (1, t) = v (0, t)) :
     rectangleIntegral σ.val
@@ -253,11 +267,11 @@ variable (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent ∞
     (fun p : ℝ × M ↦ (⟨p.2, σ.hamiltonianVectorField (H p.1) p.2⟩ : TangentBundle I M)))
 include hσ hH hc hX
 
-/-- **The area conditions on seamed tori and on tori agree.** For a symplectic form `σ` and a `C²`
-Hamiltonian with smooth Hamiltonian vector fields whose suspension is complete, `σ` vanishes on
-`ψ⁻¹`-seamed tori, for the inverse `ψ⁻¹ = φ_{1, 0}` of the time-one map of the flow, exactly when
-it vanishes on tori: untwisting by the flow carries the seamed tori to the tori, preserving their
-area. -/
+/-- *The area conditions on seamed tori and on tori agree.* For a symplectic form {lean}`σ` and a
+$`C^2` Hamiltonian with smooth Hamiltonian vector fields whose suspension is complete, {lean}`σ`
+vanishes on $`\psi^{-1}`-seamed tori, for the inverse $`\psi^{-1} = \varphi_{1, 0}` of the time-one
+map of the flow, exactly when it vanishes on tori: untwisting by the flow carries the seamed tori to
+the tori, preserving their area. -/
 theorem vanishesOnSeamedTori_iff_vanishesOnTori :
     VanishesOnSeamedTori (timeDependentFlowOf (fun t ↦ σ.hamiltonianVectorField (H t)) 1 0)
         σ.val ↔ VanishesOnTori σ.val := by
@@ -290,12 +304,15 @@ theorem vanishesOnSeamedTori_iff_vanishesOnTori :
     exact hT _ hw.contMDiff (fun t ht ↦ (hw.apply_one t ht).trans (hw.apply_zero t).symm)
       hw.periodic
 
-/-- **The seamed action is the action of the untwisted loops.** Let `σ` be a symplectic form
-vanishing on tori, `H` a `C²` Hamiltonian with smooth Hamiltonian vector fields whose suspension
-is complete, `φ_t = φ_{0, t}` its flow and `ψ⁻¹ = φ_{1, 0}`. For a `ψ⁻¹`-seamed path `γ` joined
-to the reference `ψ⁻¹`-seamed path `γ₀` by a smooth `ψ⁻¹`-seamed cylinder, the action of `γ`
-relative to `γ₀` for the zero Hamiltonian is the action of the loop `φ ∘ γ` for `H` relative to
-the loop `φ ∘ γ₀`, plus the constant `∫₀¹ H(t, φ_t(γ₀ t)) dt` fixed by the reference. -/
+/-- *The seamed action is the action of the untwisted loops.* Let {lean}`σ` be a symplectic form
+vanishing on tori, {lean}`H` a $`C^2` Hamiltonian with smooth Hamiltonian vector fields whose
+suspension is complete, $`\varphi_t = \varphi_{0, t}` its flow and $`\psi^{-1} = \varphi_{1, 0}`.
+For a $`\psi^{-1}`-seamed path {lean}`γ` joined to the reference $`\psi^{-1}`-seamed path {lean}`γ₀`
+by a smooth $`\psi^{-1}`-seamed cylinder, the action of {lean}`γ` relative to {lean}`γ₀` for the
+zero Hamiltonian is the action of the loop $`\varphi \circ \gamma` for {lean}`H` relative to the
+loop $`\varphi \circ \gamma_0`, plus the constant $`\int_0^1 H(t, \varphi_t(\gamma_0(t)))\, dt`
+fixed by the reference.
+-/
 theorem seamedReferenceAction_eq_referenceAction_add (hT : VanishesOnTori σ.val)
     {γ γ₀ : ℝ → M} {v : ℝ × ℝ → M}
     (hv : IsSmoothSeamedCylinder I
@@ -318,12 +335,14 @@ theorem seamedReferenceAction_eq_referenceAction_add (hT : VanishesOnTori σ.val
         simp only [hv.apply_one t ht] ]
   simp [cylinderAction_def]
 
-/-- **The contractible action of an untwisted loop.** Let `σ` be a symplectic form vanishing on
-spheres, `H` a `C²` Hamiltonian with smooth Hamiltonian vector fields whose suspension is
-complete, `φ_t = φ_{0, t}` its flow and `ψ⁻¹ = φ_{1, 0}`. If `v` is a smooth `ψ⁻¹`-seamed cylinder
-from `γ` to the backward trajectory `t ↦ φ_t⁻¹(p)` of a point `p`, then the action of the loop
-`φ ∘ γ`, measured against caps, is the area of `v` minus `∫₀¹ H(t, p) dt`: the untwisting of `v`
-is a cap of `φ ∘ γ` ending at `p`. -/
+/-- *The contractible action of an untwisted loop.* Let {lean}`σ` be a symplectic form vanishing on
+spheres, {lean}`H` a $`C^2` Hamiltonian with smooth Hamiltonian vector fields whose suspension is
+complete, $`\varphi_t = \varphi_{0, t}` its flow and $`\psi^{-1} = \varphi_{1, 0}`. If {lean}`v` is
+a smooth $`\psi^{-1}`-seamed cylinder from {lean}`γ` to the backward trajectory
+$`t \mapsto \varphi_t^{-1}(p)` of a point {lean}`p`, then the action of the loop
+$`\varphi \circ \gamma`, measured against caps, is the area of {lean}`v` minus
+$`\int_0^1 H(t, p)\, dt`: the untwisting of {lean}`v` is a cap of $`\varphi \circ \gamma` ending at
+{lean}`p`. -/
 theorem contractibleAction_timeDependentFlowOf (hS : VanishesOnSpheres σ.val) {γ : ℝ → M}
     {v : ℝ × ℝ → M} {p : M}
     (hv : IsSmoothSeamedCylinder I

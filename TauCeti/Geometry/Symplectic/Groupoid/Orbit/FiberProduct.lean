@@ -8,80 +8,90 @@ module
 public import TauCeti.CategoryTheory.Groupoid.ActionCategory.Action
 public import TauCeti.Geometry.Symplectic.Groupoid.CoadjointOrbit
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.OrbitFiberProduct.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of the restricted cotangent groupoid on the preimage of a coadjoint orbit
 
-Let a Lie group `G` act on a manifold `M` with a coadjoint-equivariant moment map `μ : M → 𝔤*`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), so that the cotangent groupoid `T*G ⇉ 𝔤*`, the
-action groupoid `G ⋉ 𝔤*` of the coadjoint action, acts on `M` along `μ`: the arrow `(g, μ(x))`
-sends `x` to `g • x` (`TauCeti.GroupoidAction.instActionCategory` applied to
-`TauCeti.CotangentGroupoid.momentHom`). Let `O = G ⧸ G_c` be the coadjoint orbit of `c ∈ 𝔤*`, with
-orbit map `ι_O [g] = Ad*_g c`, and let
+Let a Lie group $`G` act on a manifold $`M` with a coadjoint-equivariant moment map
+$`\mu : M \to \mathfrak{g}^*` ({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), so that the
+cotangent groupoid $`T^*G \rightrightarrows \mathfrak{g}^*`, the action groupoid
+$`G \ltimes \mathfrak{g}^*` of the coadjoint action, acts on $`M` along $`\mu`: the arrow
+$`(g, \mu(x))` sends $`x` to $`g \cdot x` ({name}`TauCeti.GroupoidAction.instActionCategory` applied
+to {name}`TauCeti.CotangentGroupoid.momentHom`). Let $`O = G / G_c` be the coadjoint orbit of
+$`c \in \mathfrak{g}^*`, with orbit map $`\iota_O[g] = \operatorname{Ad}^*_g c`, and let
 
-`W_O = {(x, o) ∈ M × O | μ(x) = ι_O(o)}`
+$`W_O = \{(x, o) \in M \times O \mid \mu(x) = \iota_O(o)\}`
 
-be the orbit fibre product (`TauCeti.OrbitFiberProduct`), which parametrizes the preimage
-`μ⁻¹(O)`. The diagonal action of `G` preserves `W_O`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductMulAction`), and the projection
-`pr_O : W_O → O`, `(x, o) ↦ o`, is equivariant
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductSnd`). So the action groupoid
-`G ⋉ O`, which is the restriction `(T*G)|_O` of the cotangent groupoid to the orbit
-(`TauCeti.CotangentGroupoid.orbitFunctor`), acts on `W_O` along `pr_O`: the arrow `(g, o)` sends
-`(x, o)` to `(g • x, g • o)`. This file compares this action with the action of `T*G` on `M`.
+be the orbit fibre product ({name}`TauCeti.OrbitFiberProduct`), which parametrizes the preimage
+$`\mu^{-1}(O)`. The diagonal action of $`G` preserves $`W_O`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductMulAction`), and the
+projection $`pr_O : W_O \to O`, $`(x, o) \mapsto o`, is equivariant
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductSnd`). So the action
+groupoid $`G \ltimes O`, which is the restriction $`(T\cdot G)|_O` of the cotangent groupoid to the
+orbit ({name}`TauCeti.CotangentGroupoid.orbitFunctor`), acts on $`W_O` along $`pr_O`: the arrow
+$`(g, o)` sends $`(x, o)` to $`(g \cdot x, g \cdot o)`. This file compares this action with the
+action of $`T\cdot G` on $`M`.
 
-* **It is the restriction of the cotangent groupoid action.** The orbit functor
-  `ι_O : G ⋉ O ⥤ T*G` sends an arrow with source `o` to an arrow with source `ι_O(o) = μ(x)`
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.left_mapTotal_orbitFunctor`), and the first
-  component of `a · (x, o)` is `ι_O(a) · x`
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.fst_act_orbitFiberProduct`).
-* **Its isotropy quotients are those of the cotangent groupoid.** At a point `o` of the orbit, with
-  `c' = ι_O(o)`, the fibre of `pr_O` over `o` is the level `μ⁻¹(c')` and the isotropy group of
-  `G ⋉ O` at `o` is the coadjoint stabilizer `G_(c')`, so the orbit space of the isotropy action
-  on the fibre is the reduced space `Z_(c') / Γ_(c')` of the cotangent groupoid action at `c'`, by
-  `[(x, o)] ↦ [x]`
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductIsotropyQuotientEquiv`).
-  Injectivity uses that `ι_O` is injective: an element of `G` carrying `x` to `x'` in `μ⁻¹(c')`
-  fixes `c'`, hence fixes `o`.
-* **The orbit space is every isotropy quotient.** Since `G` acts transitively on `O`, the orbit
-  space of the isotropy action at any `o` is the orbit space `W_O / G`
-  (`TauCeti.GroupoidAction.isotropyQuotientEquivOrbitRelQuotient`), compatibly with the
+* *It is the restriction of the cotangent groupoid action.* The orbit functor
+  $`\iota_O : G \ltimes O \to T^*G` sends an arrow with source $`o` to an arrow with source
+  $`\iota_O(o) = \mu(x)`
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.left_mapTotal_orbitFunctor`), and the
+  first component of $`a \cdot (x, o)` is $`\iota_O(a) \cdot x`
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.fst_act_orbitFiberProduct`).
+* *Its isotropy quotients are those of the cotangent groupoid.* At a point $`o` of the orbit, with
+  $`c' = \iota_O(o)`, the fibre of $`pr_O` over $`o` is the level $`\mu^{-1}(c')` and the isotropy
+  group of $`G \ltimes O` at $`o` is the coadjoint stabilizer $`G_{c'}`, so the orbit space of the
+  isotropy action on the fibre is the reduced space $`Z_{c'} / \Gamma_{c'}` of the cotangent
+  groupoid action at $`c'`, by $`[(x, o)] \mapsto [x]`
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductIsotropyQuotientEquiv`).
+  Injectivity uses that $`\iota_O` is injective: an element of $`G` carrying $`x` to $`x'` in
+  $`\mu^{-1}(c')` fixes $`c'`, hence fixes $`o`.
+* *The orbit space is every isotropy quotient.* Since $`G` acts transitively on $`O`, the orbit
+  space of the isotropy action at any $`o` is the orbit space $`W_O / G`
+  ({name}`TauCeti.GroupoidAction.isotropyQuotientEquivOrbitRelQuotient`), compatibly with the
   bijections between the isotropy quotients at different points induced by the arrows of
-  `G ⋉ O` (`TauCeti.GroupoidAction.isotropyQuotientEquivOrbitRelQuotient_isotropyQuotientEquiv`).
-  Composing, `μ⁻¹(O) / G` is in bijection with `μ⁻¹(c') / G_(c')` for every point `c'` of the
-  orbit, by `[(x, o)] ↦ [x]` for `x ∈ μ⁻¹(c')`
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientEquivIsotropyQuotient`).
+  $`G \ltimes O`
+  ({name}`TauCeti.GroupoidAction.isotropyQuotientEquivOrbitRelQuotient_isotropyQuotientEquiv`).
+  Composing, $`\mu^{-1}(O) / G` is in bijection with $`\mu^{-1}(c') / G_{c'}` for every point $`c'`
+  of the orbit, by $`[(x, o)] \mapsto [x]` for $`x \in \mu^{-1}(c')`
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientEquivIsotropyQuotient`).
 
-At the base point `o = G_c` the last bijection is inverse to the diffeomorphism
-`Z_c / Γ_c ≃ W_O ⧸ G` of groupoid reduction
-(`coe_isotropyQuotientDiffeomorphOrbitFiberProductQuotient`, in the namespace
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), which is therefore the map of orbit spaces
-induced by the restriction `G ⋉ O ⥤ T*G`. Nothing in this file uses a smooth structure: the
-statements hold for any coadjoint-equivariant moment map, without regularity of `c` or properness
-of the action.
+At the base point $`o = G_c` the last bijection is inverse to the diffeomorphism
+$`Z_c / \Gamma_c \simeq W_O / G` of groupoid reduction
+({name (scope := "TauCeti.Geometry.Symplectic.Groupoid.Orbit.Reduction")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.coe_isotropyQuotientDiffeomorphOrbitFiberProductQuotient`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), which is therefore the map
+of orbit spaces induced by the restriction $`G \ltimes O \to T^*G`. Nothing in this file uses a
+smooth structure: the statements hold for any coadjoint-equivariant moment map, without regularity
+of $`c` or properness of the action.
 
 ## Main definitions
 
-All declarations are in the namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
 
-* `orbitFiberProductSnd`: the projection `W_O → O` as a `G`-equivariant map, the anchor of the
-  action of `G ⋉ O`.
-* `orbitFiberProductIsotropyQuotientEquiv`: the isotropy quotient of `G ⋉ O` acting on `W_O` at
-  `o` is the isotropy quotient of `T*G` acting on `M` at `ι_O(o)`.
-* `orbitFiberProductQuotientEquivIsotropyQuotient`: `W_O / G ≃ μ⁻¹(c') / G_(c')` for every point
-  `c'` of the orbit.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductSnd)}`orbitFiberProductSnd`:
+  the projection $`W_O \to O` as a $`G`-equivariant map, the anchor of the action of $`G \ltimes O`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductIsotropyQuotientEquiv)}`orbitFiberProductIsotropyQuotientEquiv`:
+  the isotropy quotient of $`G \ltimes O` acting on $`W_O` at $`o` is the isotropy quotient of
+  $`T\cdot G` acting on $`M` at $`\iota_O(o)`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientEquivIsotropyQuotient)}`orbitFiberProductQuotientEquivIsotropyQuotient`:
+  $`W_O / G \simeq \mu^{-1}(c') / G_{c'}` for every point $`c'` of the orbit.
 
 ## Main results
 
-* `left_mapTotal_orbitFunctor`, `fst_act_orbitFiberProduct`: the action of `G ⋉ O` on `W_O` is
-  carried by the orbit functor to the action of `T*G` on `M`.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.left_mapTotal_orbitFunctor)}`left_mapTotal_orbitFunctor`,
+  {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.fst_act_orbitFiberProduct)}`fst_act_orbitFiberProduct`:
+  the action of $`G \ltimes O` on $`W_O` is carried by the orbit functor to the action of
+  $`T\cdot G` on $`M`.
 
 ## References
 
-* M. Crainic, R. L. Fernandes and I. Mărcut, *Lectures on Poisson Geometry*, Graduate Studies in
+* M. Crainic, R. L. Fernandes and I. Mărcut, _Lectures on Poisson Geometry_, Graduate Studies in
   Mathematics 217, American Mathematical Society, 2021, Example 14.40 (the cotangent groupoid,
   its restriction to a coadjoint orbit and Hamiltonian actions as its actions).
-* K. Mikami and A. Weinstein, *Moments and reduction for symplectic groupoids*, Publ. Res. Inst.
+* K. Mikami and A. Weinstein, _Moments and reduction for symplectic groupoids_, Publ. Res. Inst.
   Math. Sci. 24 (1988), 121–140.
 -/
 
@@ -110,12 +120,12 @@ namespace SmoothTwoForm.IsEquivariantMomentMap
 
 variable (h : σ.IsEquivariantMomentMap μ) (b : Basis κ ℝ (GroupLieAlgebra I G))
 
-/-! ### The action of `G ⋉ O` on `W_O` -/
+/-! ### The action of $`G \ltimes O` on $`W_O` -/
 
 variable (c) in
-/-- **The projection of the orbit fibre product to the coadjoint orbit**, `(x, o) ↦ o`, as a
-`G`-equivariant map for the diagonal action on `W_O`. It is the anchor along which the action
-groupoid `G ⋉ O` acts on `W_O` (`TauCeti.GroupoidAction.instActionCategory`). -/
+/-- *The projection of the orbit fibre product to the coadjoint orbit*, $`(x, o) \mapsto o`, as a
+{lean}`G`-equivariant map for the diagonal action on $`W_O`. It is the anchor along which the action
+groupoid $`G \ltimes O` acts on $`W_O` ({name}`TauCeti.GroupoidAction.instActionCategory`). -/
 def orbitFiberProductSnd :
     letI := h.orbitFiberProductMulAction c b
     OrbitFiberProduct μ c b →[G] G ⧸ (coadjointRepresentation ℝ I G).stabilizer c :=
@@ -128,7 +138,7 @@ theorem orbitFiberProductSnd_apply (p : OrbitFiberProduct μ c b) :
     h.orbitFiberProductSnd c b p = p.val.2 :=
   (rfl)
 
-/-- A point of the fibre of `pr_O` over `o` has second component `o`. -/
+/-- A point of the fibre of $`pr_O` over {lean}`o` has second component {lean}`o`. -/
 private theorem snd_eq_of_objEquiv_eq {o : G ⧸ (coadjointRepresentation ℝ I G).stabilizer c}
     (p : OrbitFiberProduct μ c b)
     (hp : ActionCategory.objEquiv G _ (h.orbitFiberProductSnd c b p) =
@@ -136,8 +146,8 @@ private theorem snd_eq_of_objEquiv_eq {o : G ⧸ (coadjointRepresentation ℝ I 
     p.val.2 = o :=
   (h.orbitFiberProductSnd_apply b p).symm.trans ((ActionCategory.objEquiv G _).injective hp)
 
-/-- A point `(x, o)` of `W_O` over `o` lies in the fibre of the anchor of `T*G` over any `c'`
-with `ι_O(o) = c'`, since `μ(x) = ι_O(o)`. -/
+/-- A point $`(x, o)` of $`W_O` over {lean}`o` lies in the fibre of the anchor of $`T\cdot G` over
+any {lean}`c'` with $`\iota_O(o) = c'`, since $`\mu(x) = \iota_O(o)`. -/
 theorem anchor_fst_eq_objOf (p : OrbitFiberProduct μ c b)
     {o : G ⧸ (coadjointRepresentation ℝ I G).stabilizer c}
     (hp : ActionCategory.objEquiv G _ (h.orbitFiberProductSnd c b p) =
@@ -150,8 +160,9 @@ theorem anchor_fst_eq_objOf (p : OrbitFiberProduct μ c b)
     (((components_eq_orbitMap_iff_apply_eq b).1 p.property).trans
       ((congrArg _ (h.snd_eq_of_objEquiv_eq b p hp)).trans hc))
 
-/-- Conversely, a point `x` of the level `μ⁻¹(c')`, the fibre of the anchor of `T*G` over `c'`,
-gives the point `(x, o)` of `W_O` for every `o` with `ι_O(o) = c'`. -/
+/-- Conversely, a point {lean}`x` of the level $`\mu^{-1}(c')`, the fibre of the anchor of
+$`T\cdot G` over {lean}`c'`, gives the point $`(x, o)` of $`W_O` for every {lean}`o` with
+$`\iota_O(o) = c'`. -/
 theorem components_eq_orbitMap_of_anchor_eq_objOf
     {o : G ⧸ (coadjointRepresentation ℝ I G).stabilizer c}
     {c' : Module.Dual ℝ (GroupLieAlgebra I G)}
@@ -162,9 +173,9 @@ theorem components_eq_orbitMap_of_anchor_eq_objOf
   (components_eq_orbitMap_iff_apply_eq b (p := (x, o))).2
     (((CotangentGroupoid.anchor_eq_objOf_iff h.apply_smul).1 hx).trans hc.symm)
 
-/-- **The orbit functor matches the anchors.** An arrow `a` of `G ⋉ O` with source `o` is sent
-by the orbit functor `ι_O : G ⋉ O ⥤ T*G` to an arrow with source `ι_O(o) = μ(x)`, for every point
-`(x, o)` of `W_O` over `o`. -/
+/-- *The orbit functor matches the anchors.* An arrow {lean}`a` of $`G \ltimes O` with source $`o`
+is sent by the orbit functor $`\iota_O : G \ltimes O \to T^*G` to an arrow with source
+$`\iota_O(o) = \mu(x)`, for every point $`(x, o)` of $`W_O` over $`o`. -/
 theorem left_mapTotal_orbitFunctor
     (a : Quiver.Total (ActionCategory G (G ⧸ (coadjointRepresentation ℝ I G).stabilizer c)))
     (p : OrbitFiberProduct μ c b)
@@ -178,10 +189,11 @@ theorem left_mapTotal_orbitFunctor
   rw [Prefunctor.mapTotal_left, hp]
   simp [CotangentGroupoid.orbitFunctor_eq_map, hι, ← hg]
 
-/-- **The action of `G ⋉ O` on `W_O` is the restriction of the action of `T*G` on `M`.** For an
-arrow `a` of `G ⋉ O` with source `o` and a point `(x, o)` of `W_O`, the first component of
-`a · (x, o)` is `ι_O(a) · x`, the action on `M` along `μ` of the image of `a` under the orbit
-functor `ι_O : G ⋉ O ⥤ T*G`. -/
+/-- *The action of $`G \ltimes O` on $`W_O` is the restriction of the action of $`T\cdot G` on
+{lean}`M`.* For an arrow {lean}`a` of $`G \ltimes O` with source $`o` and a point $`(x, o)` of
+$`W_O`, the first component of $`a \cdot (x, o)` is $`\iota_O(a) \cdot x`, the action on {lean}`M`
+along {lean}`μ` of the image of {lean}`a` under the orbit functor $`\iota_O : G \ltimes O \to T^*G`.
+-/
 theorem fst_act_orbitFiberProduct
     (a : Quiver.Total (ActionCategory G (G ⧸ (coadjointRepresentation ℝ I G).stabilizer c)))
     (p : OrbitFiberProduct μ c b)
@@ -199,14 +211,14 @@ theorem fst_act_orbitFiberProduct
 
 /-! ### Isotropy quotients -/
 
-/-- **The isotropy quotients of `G ⋉ O` acting on `W_O` are those of `T*G` acting on `M`.** At a
-point `o` of the coadjoint orbit, with `c' = ι_O(o)`, the orbit space of the isotropy group of
-`G ⋉ O` at `o` acting on the fibre of `pr_O : W_O → O` over `o` is the orbit space
-`Z_(c') / Γ_(c')` of the isotropy group of the cotangent groupoid at `c'` acting on the level
-`μ⁻¹(c')`, by `[(x, o)] ↦ [x]`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductIsotropyQuotientEquiv_mk`). Both
-isotropy groups act through the coadjoint stabilizer of `c'`, which fixes `o` because `ι_O` is
-injective. -/
+/-- *The isotropy quotients of $`G \ltimes O` acting on $`W_O` are those of $`T\cdot G` acting on
+{lean}`M`.* At a point {lean}`o` of the coadjoint orbit, with $`c' = \iota_O(o)`, the orbit space of
+the isotropy group of $`G \ltimes O` at {lean}`o` acting on the fibre of $`pr_O : W_O \to O` over
+{lean}`o` is the orbit space $`Z_{c'} / \Gamma_{c'}` of the isotropy group of the cotangent groupoid
+at {lean}`c'` acting on the level $`\mu^{-1}(c')`, by $`[(x, o)] \mapsto [x]`
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductIsotropyQuotientEquiv_mk`).
+Both isotropy groups act through the coadjoint stabilizer of {lean}`c'`, which fixes {lean}`o`
+because $`\iota_O` is injective. -/
 def orbitFiberProductIsotropyQuotientEquiv
     (o : G ⧸ (coadjointRepresentation ℝ I G).stabilizer c)
     {c' : Module.Dual ℝ (GroupLieAlgebra I G)}
@@ -257,8 +269,8 @@ def orbitFiberProductIsotropyQuotientEquiv
           congrArg (ActionCategory.objEquiv G _) (h.orbitFiberProductSnd_apply b _)⟩, ?_⟩
       rw [GroupoidAction.isotropyQuotientLift_mk]⟩
 
-/-- `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductIsotropyQuotientEquiv` sends
-the isotropy orbit of `(x, o)` to the isotropy orbit of `x`. -/
+/-- {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductIsotropyQuotientEquiv`
+sends the isotropy orbit of $`(x, o)` to the isotropy orbit of $`x`. -/
 @[simp]
 theorem orbitFiberProductIsotropyQuotientEquiv_mk
     (o : G ⧸ (coadjointRepresentation ℝ I G).stabilizer c)
@@ -273,8 +285,8 @@ theorem orbitFiberProductIsotropyQuotientEquiv_mk
   GroupoidAction.isotropyQuotientLift_mk _ _ p
 
 /-- The inverse of
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductIsotropyQuotientEquiv` sends the
-isotropy orbit of `x ∈ μ⁻¹(c')` to the isotropy orbit of `(x, o)`. -/
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductIsotropyQuotientEquiv` sends
+the isotropy orbit of $`x \in \mu^{-1}(c')` to the isotropy orbit of $`(x, o)`. -/
 @[simp]
 theorem orbitFiberProductIsotropyQuotientEquiv_symm_mk
     (o : G ⧸ (coadjointRepresentation ℝ I G).stabilizer c)
@@ -290,17 +302,19 @@ theorem orbitFiberProductIsotropyQuotientEquiv_symm_mk
   let _ := h.orbitFiberProductMulAction c b
   rw [Equiv.symm_apply_eq, orbitFiberProductIsotropyQuotientEquiv_mk]
 
-/-! ### The orbit space of `W_O` -/
+/-! ### The orbit space of $`W_O` -/
 
-/-- **The preimage of a coadjoint orbit modulo `G` is the reduced space at any of its points.**
-For every point `o` of the coadjoint orbit `O`, with `c' = ι_O(o)`, the orbit space `W_O / G` of
-the orbit fibre product, which parametrizes `μ⁻¹(O) / G`, is in bijection with the orbit space
-`Z_(c') / Γ_(c')` of the cotangent groupoid action at `c'`, that is `μ⁻¹(c') / G_(c')`: the
-`G`-orbit of `(x, o)`, `x ∈ μ⁻¹(c')`, goes to the isotropy orbit of `x`
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientEquivIsotropyQuotient_mk`).
-It is the composite of the identification of `W_O / G` with the isotropy quotient of `G ⋉ O` at
-`o` (`TauCeti.GroupoidAction.isotropyQuotientEquivOrbitRelQuotient`), as `G` acts transitively on
-`O`, with `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductIsotropyQuotientEquiv`. -/
+/-- *The preimage of a coadjoint orbit modulo {lean}`G` is the reduced space at any of its points.*
+For every point {lean}`o` of the coadjoint orbit $`O`, with $`c' = \iota_O(o)`, the orbit space
+$`W_O / G` of the orbit fibre product, which parametrizes $`\mu^{-1}(O) / G`, is in bijection with
+the orbit space $`Z_{c'} / \Gamma_{c'}` of the cotangent groupoid action at {lean}`c'`, that is
+$`\mu^{-1}(c') / G_{c'}`: the {lean}`G`-orbit of $`(x, o)`, $`x \in \mu^{-1}(c')`, goes to the
+isotropy orbit of $`x`
+({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientEquivIsotropyQuotient_mk`).
+It is the composite of the identification of $`W_O / G` with the isotropy quotient of $`G \ltimes O`
+at {lean}`o` ({name}`TauCeti.GroupoidAction.isotropyQuotientEquivOrbitRelQuotient`), as {lean}`G`
+acts transitively on $`O`, with
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductIsotropyQuotientEquiv`. -/
 def orbitFiberProductQuotientEquivIsotropyQuotient
     (o : G ⧸ (coadjointRepresentation ℝ I G).stabilizer c)
     {c' : Module.Dual ℝ (GroupLieAlgebra I G)}
@@ -314,8 +328,8 @@ def orbitFiberProductQuotientEquivIsotropyQuotient
   (GroupoidAction.isotropyQuotientEquivOrbitRelQuotient (h.orbitFiberProductSnd c b) o).symm.trans
     (h.orbitFiberProductIsotropyQuotientEquiv b o hc)
 
-/-- `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientEquivIsotropyQuotient`
-sends the `G`-orbit of `(x, o)`, for `x ∈ μ⁻¹(c')`, to the isotropy orbit of `x`. -/
+/-- {name}`orbitFiberProductQuotientEquivIsotropyQuotient` sends the {lean}`G`-orbit of $`(x, o)`,
+for $`x \in \mu^{-1}(c')`, to the isotropy orbit of {lean}`x`. -/
 @[simp]
 theorem orbitFiberProductQuotientEquivIsotropyQuotient_mk
     (o : G ⧸ (coadjointRepresentation ℝ I G).stabilizer c)
@@ -335,8 +349,8 @@ theorem orbitFiberProductQuotientEquivIsotropyQuotient_mk
   rw [orbitFiberProductIsotropyQuotientEquiv_mk]
 
 /-- The inverse of
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientEquivIsotropyQuotient`
-sends the isotropy orbit of `x ∈ μ⁻¹(c')` to the `G`-orbit of `(x, o)`. -/
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitFiberProductQuotientEquivIsotropyQuotient`
+sends the isotropy orbit of $`x \in \mu^{-1}(c')` to the {lean}`G`-orbit of $`(x, o)`. -/
 @[simp]
 theorem orbitFiberProductQuotientEquivIsotropyQuotient_symm_mk
     (o : G ⧸ (coadjointRepresentation ℝ I G).stabilizer c)

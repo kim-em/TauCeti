@@ -15,87 +15,102 @@ import TauCeti.Geometry.Symplectic.Floer.Transversality.Conformal
 import TauCeti.Geometry.Symplectic.Floer.UniqueContinuation
 import TauCeti.MeasureTheory.Function.L2Space.InnerSL
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite cokernels of the linearized operator
 
-Let `ρ` be a conformal weight on an open set `U` of the plane `ℂ ≅ ℝ × ℝ`, and let
-`D_u : W^{1,2}_0(U, V) → L²(U, V)` be the realization
-(`TauCeti.SymplecticForm.floerConformalSobolevOperator`) of the linearized Floer operator along a
-map `u` into a finite-dimensional symplectic inner product space `(V, ω)`. The weights in use are
-the cylindrical weight `(1 + |w|²)⁻¹` of a PSS plane on the whole plane, the weight
-`(1 + |w|²)⁻²` of the round sphere, a plane with a point at infinity, and the cylindrical weight of
-a sphere with moving input ends on the plane minus the input punctures.
+Let $`\rho` be a conformal weight on an open set $`U` of the plane
+$`\mathbb{C} \cong \mathbb{R} \times \mathbb{R}`, and let $`D_u : W^{1,2}_0(U, V) \to L^2(U, V)` be
+the realization ({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator`) of the linearized
+Floer operator along a map $`u` into a finite-dimensional symplectic inner product space
+$`(V, \omega)`. The weights in use are the cylindrical weight $`(1 + |w|^2)^{-1}` of a PSS plane on
+the whole plane, the weight $`(1 + |w|^2)^{-2}` of the round sphere, a plane with a point at
+infinity, and the cylindrical weight of a sphere with moving input ends on the plane minus the input
+punctures.
 
-This file proves Peetre's argument for the finiteness of the cokernel of `D_u`, given the one
-estimate that depends on the geometry of the ends: an `L²` bound of cokernel elements by their
-`L²` norm on a compact subset `K_b` of `U`. Precisely, suppose that every covector field `η`, `C²`
-on `U`, with `D_u^* η = 0` on `U` and `‖η‖²` integrable on `U` satisfies
-`∫_U ‖η‖² ≤ A ∫_{K_b} ‖η‖²`. Then the orthogonal complement of the range of `D_u` is
-finite-dimensional
-(`finiteDimensional_orthogonal_range_floerConformalSobolevOperator_of_setIntegral_norm_sq_le`, in
-the namespace `TauCeti.SymplecticForm`). If instead `∫_U ‖η‖² ≤ 0` for every such `η`, the
-orthogonal complement is zero
-(`orthogonal_range_floerConformalSobolevOperator_eq_bot_of_setIntegral_norm_sq_nonpos`, in the same
-namespace).
+This file proves Peetre's argument for the finiteness of the cokernel of $`D_u`, given the one
+estimate that depends on the geometry of the ends: an $`L^2` bound of cokernel elements by their
+$`L^2` norm on a compact subset $`K_b` of $`U`. Precisely, suppose that every covector field
+$`\eta`, $`C^2` on $`U`, with $`D_u^* \eta = 0` on $`U` and $`\|\eta\|^2` integrable on $`U`
+satisfies $`\int_U \|\eta\|^2 \le A \int_{K_b} \|\eta\|^2`. Then the orthogonal complement of the
+range of $`D_u` is finite-dimensional
+({forward (full := TauCeti.SymplecticForm.finiteDimensional_orthogonal_range_floerConformalSobolevOperator_of_setIntegral_norm_sq_le)}`finiteDimensional_orthogonal_range_floerConformalSobolevOperator_of_setIntegral_norm_sq_le`,
+in the namespace {name}`TauCeti.SymplecticForm`). If instead $`\int_U \|\eta\|^2 \le 0` for every
+such $`\eta`, the orthogonal complement is zero
+({forward (full := TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_eq_bot_of_setIntegral_norm_sq_nonpos)}`orthogonal_range_floerConformalSobolevOperator_eq_bot_of_setIntegral_norm_sq_nonpos`,
+in the same namespace).
 
-* **Cokernel elements are regular.** An element `h ∈ L²(U, V)` orthogonal to the range of `D_u`
-  agrees almost everywhere on `U` with a covector field `η`, `C²` on `U`, with `D_u^* η = 0` there
-  (`TauCeti.SymplecticForm.exists_contDiffOn_ae_eq_forall_floerLinearizationAdjoint_eq_zero`).
-* **Cut-off cokernel elements are bounded in `W^{1,2}`.** For a cutoff `χ` equal to `1` on `K_b`
-  and supported in a compact subset `L` of `U`, the estimate of the formal adjoint on compact sets,
-  `exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add` in
-  the namespace `TauCeti.SymplecticForm`, bounds the weighted `W^{1,2}` norm of `χ η` by a
-  constant times `∫_U ‖η‖²`, since `D_u^* (χ η)` only involves the derivative of `χ`, and the
-  weight is bounded on `L`.
-* **Peetre's argument.** By Rellich's theorem
-  (`TauCeti.ConformalSobolev.isCompactOperator_restrictWeightedValue_comp_subtypeL`), the
-  restrictions of the cut-off cokernel elements of norm at most `R` to `K_b` form a compact
-  family. An infinite-dimensional cokernel would contain a sequence of vectors of norm at most `R`
-  at mutual distance at least one, two of which are close on `K_b`, hence everywhere by the
+* *Cokernel elements are regular.* An element $`h \in L^2(U, V)` orthogonal to the range of $`D_u`
+  agrees almost everywhere on $`U` with a covector field $`\eta`, $`C^2` on $`U`, with
+  $`D_u^* \eta = 0` there
+  ({name}`TauCeti.SymplecticForm.exists_contDiffOn_ae_eq_forall_floerLinearizationAdjoint_eq_zero`).
+* *Cut-off cokernel elements are bounded in $`W^{1,2}`.* For a cutoff $`\chi` equal to $`1` on
+  $`K_b` and supported in a compact subset $`L` of $`U`, the estimate of the formal adjoint on
+  compact sets,
+  {name (full := TauCeti.SymplecticForm.exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add)}`exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add`
+  in the namespace {name}`TauCeti.SymplecticForm`, bounds the weighted $`W^{1,2}` norm of
+  $`\chi \eta` by a constant times $`\int_U \|\eta\|^2`, since $`D_u^* (\chi \eta)` only involves
+  the derivative of $`\chi`, and the weight is bounded on $`L`.
+* *Peetre's argument.* By Rellich's theorem
+  ({name}`TauCeti.ConformalSobolev.isCompactOperator_restrictWeightedValue_comp_subtypeL`), the
+  restrictions of the cut-off cokernel elements of norm at most $`R` to $`K_b` form a compact
+  family. An infinite-dimensional cokernel would contain a sequence of vectors of norm at most $`R`
+  at mutual distance at least one, two of which are close on $`K_b`, hence everywhere by the
   hypothesis.
 
-The bound `∫_U ‖η‖² ≤ A ∫_{K_b} ‖η‖²` itself follows from an a priori estimate
-`∫_U ‖g‖² ≤ A (∫ ρ⁻¹ ‖D_u^* g‖² + ∫_{K_b} ‖g‖²)` on compactly supported covector fields `g`, given
-cutoffs `χ_n` equal to `1` where a height function is less than `n`, with `ρ^{-1/2} |dχ_n|`
-bounded uniformly and supported where the height is at least `n`
-(`setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff`, in the namespace
-`TauCeti.SymplecticForm`). Applied to `χ_n η`, the estimate bounds `∫_U ‖η‖²` up to the `L²` norm
-of `η` where the height is at least `n`, which tends to zero; when `J` is bounded along `u`,
-`D_u^* (χ_n η)` only involves `dχ_n` since `D_u^* η = 0`. The same holds with `∫_W` for a
-measurable subset `W` of `U` in place of `∫_U` on both sides
-(`setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff_of_subset`).
+The bound $`\int_U \|\eta\|^2 \le A \int_{K_b} \|\eta\|^2` itself follows from an a priori estimate
+$`\int_U \|g\|^2 \le A \left(\int \rho^{-1} \|D_u^* g\|^2 + \int_{K_b} \|g\|^2\right)` on compactly
+supported covector fields $`g`, given cutoffs $`\chi_n` equal to $`1` where a height function is
+less than $`n`, with $`\rho^{-1/2} |d\chi_n|` bounded uniformly and supported where the height is at
+least $`n`
+({forward (full := TauCeti.SymplecticForm.setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff)}`setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff`,
+in the namespace {name}`TauCeti.SymplecticForm`). Applied to $`\chi_n \eta`, the estimate bounds
+$`\int_U \|\eta\|^2` up to the $`L^2` norm of $`\eta` where the height is at least $`n`, which tends
+to zero; when $`J` is bounded along $`u`, $`D_u^* (\chi_n \eta)` only involves $`d\chi_n` since
+$`D_u^* \eta = 0`. The same holds with $`\int_W` for a measurable subset $`W` of $`U` in place of
+$`\int_U` on both sides
+({forward (full := TauCeti.SymplecticForm.setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff_of_subset)}`setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff_of_subset`).
 
-**An injectivity estimate on an open set kills the cokernel.** If `U` is connected and
-`∫_W ‖g‖² ≤ A ∫ ρ⁻¹ ‖D_u^* g‖²` on a nonempty open subset `W` of `U`, the cut-off argument shows
-that every cokernel element vanishes on `W`, and unique continuation for the formal adjoint
-(`TauCeti.SymplecticForm.eqOn_zero_of_floerLinearizationAdjoint_eq_zero_of_eqOn_zero`) shows that
-it vanishes on `U`: the orthogonal complement of the range of `D_u` is zero
-(`orthogonal_range_floerConformalSobolevOperator_eq_bot_of_setIntegral_norm_sq_le`, in the
-namespace `TauCeti.SymplecticForm`). The estimate need not control `g` near the ends of `U`.
+*An injectivity estimate on an open set kills the cokernel.* If $`U` is connected and
+$`\int_W \|g\|^2 \le A \int \rho^{-1} \|D_u^* g\|^2` on a nonempty open subset $`W` of $`U`, the
+cut-off argument shows that every cokernel element vanishes on $`W`, and unique continuation for the
+formal adjoint
+({name}`TauCeti.SymplecticForm.eqOn_zero_of_floerLinearizationAdjoint_eq_zero_of_eqOn_zero`) shows
+that it vanishes on $`U`: the orthogonal complement of the range of $`D_u` is zero
+({forward (full := TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_eq_bot_of_setIntegral_norm_sq_le)}`orthogonal_range_floerConformalSobolevOperator_eq_bot_of_setIntegral_norm_sq_le`,
+in the namespace {name}`TauCeti.SymplecticForm`). The estimate need not control $`g` near the ends
+of $`U`.
 
 On the plane minus finitely many points, the cutoffs are those of
-`TauCeti.exists_cutoff_puncturedPlaneHeight`, with the height
-`|w| + ∑ i 2 / |w - c i|` (`TauCeti.puncturedPlaneHeight`). One more fact shared by the domains
-feeds the bound, in the namespace `TauCeti.Floer`.
+{name (scope := "TauCeti.Analysis.Calculus.BumpFunction.Punctured.Plane")}`TauCeti.exists_cutoff_puncturedPlaneHeight`,
+with the height $`|w| + \sum_i 2 / |w - c_i|`
+({name (scope := "TauCeti.Analysis.Calculus.BumpFunction.Punctured.Plane")}`TauCeti.puncturedPlaneHeight`).
+One more fact shared by the domains feeds the bound, in the namespace TauCeti.Floer.
 
-* **The a priori estimate from the semi-Fredholm estimate.** If `∫_U ‖g‖² ≤ b E + D` for the
-  energies `E` on the ends and `D` on a truncation, and the semi-Fredholm estimate of `D_u^*` with
-  the weight `k ρ⁻¹` bounds `E + D` by `C (k W + P)`, then `∫_U ‖g‖² ≤ A (W + P)` with
-  `A = max 1 b max C 0 max k 1` (`TauCeti.Floer.le_max_mul_max_mul_max_mul_add_of_le`).
+* *The a priori estimate from the semi-Fredholm estimate.* If $`\int_U \|g\|^2 \le b E + D` for the
+  energies $`E` on the ends and $`D` on a truncation, and the semi-Fredholm estimate of $`D_u^*`
+  with the weight $`k \rho^{-1}` bounds $`E + D` by $`C (k W + P)`, then
+  $`\int_U \|g\|^2 \le A (W + P)` with $`A = \max(1, b) \max(C, 0) \max(k, 1)`
+  ({forward}`TauCeti.Floer.le_max_mul_max_mul_max_mul_add_of_le`).
 
-**A surjective realization bounds the formal adjoint below.** Conversely to the vanishing of the
-cokernel under an injectivity estimate of `D_u^*`, if `D_u` is onto then every `C¹` covector field
-`η` with compact support in `U` satisfies `∫ ‖η‖² ≤ C ∫ ρ⁻¹ ‖D_u^* η‖²`
-(`exists_integral_norm_sq_le_mul_integral_floerLinearizationAdjoint_of_surjective`, in the
-namespace `TauCeti.SymplecticForm`). By the open mapping theorem the field `η♯` dual to `η` is
-`D_u x` with `‖x‖ ≤ c ‖η♯‖`. On the jets of test sections `ξ`, which are dense in `W^{1,2}_0`,
-pairing with `η♯` is `∫ η(D_u ξ) = ∫ (D_u^* η)(ξ)`, which is the pairing of
-`ρ^{-1/2} (D_u^* η)♯` with the weighted value `√ρ ξ`; so `‖η♯‖² ≤ ‖ρ^{-1/2} D_u^* η‖ ‖x‖`.
+*A surjective realization bounds the formal adjoint below.* Conversely to the vanishing of the
+cokernel under an injectivity estimate of $`D_u^*`, if $`D_u` is onto then every $`C^1` covector
+field $`\eta` with compact support in $`U` satisfies
+$`\int \|\eta\|^2 \le C \int \rho^{-1} \|D_u^* \eta\|^2`
+({forward (full := TauCeti.SymplecticForm.exists_integral_norm_sq_le_mul_integral_floerLinearizationAdjoint_of_surjective)}`exists_integral_norm_sq_le_mul_integral_floerLinearizationAdjoint_of_surjective`,
+in the namespace {name}`TauCeti.SymplecticForm`). By the open mapping theorem the field
+$`\eta^\sharp` dual to $`\eta` is $`D_u x` with $`\|x\| \le c \|\eta^\sharp\|`. On the jets of test
+sections $`\xi`, which are dense in $`W^{1,2}_0`, pairing with $`\eta^\sharp` is
+$`\int \eta(D_u \xi) = \int (D_u^* \eta)(\xi)`, which is the pairing of
+$`\rho^{-1/2} (D_u^* \eta)^\sharp` with the weighted value $`\sqrt{\rho} \xi`; so
+$`\|\eta^\sharp\|^2 \le \|\rho^{-1/2} D_u^* \eta\| \|x\|`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 3.1 and Appendices B and C, on the formal adjoint, the
   regularity of its weak solutions and the Fredholm property of real Cauchy–Riemann operators.
 -/
@@ -114,9 +129,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {U : Set (ℝ × ℝ)}
 
 omit [FiniteDimensional ℝ V] in
-/-- The jets in `W^{1,2}` of the cut-offs `χ η` of cokernel elements are bounded: if the weighted
-energy of `χ η` is at most `K ∫_U ‖η‖²`, `η` represents `h ∈ L²(U, V)` and `‖h‖ ≤ r`, then the
-class of the jet of `χ η` has norm at most `√(max K 0 r²)`. -/
+/-- The jets in $`W^{1,2}` of the cut-offs $`\chi \eta` of cokernel elements are bounded: if the
+weighted energy of $`\chi \eta` is at most $`K \int_U \|\eta\|^2`, {lean}`η` represents
+$`h \in L^2(U, V)` and $`\|h\| \le r`, then the class of the jet of $`\chi \eta` has norm at most
+$`\sqrt{\max K 0 r^2}`.
+-/
 private theorem norm_toLp_jet_le {ρ : ℝ × ℝ → ℝ} (hρ : IsWeight U ρ)
     {h : Lp V 2 (volume.restrict U)}
     {η g : ℝ × ℝ → V →L[ℝ] ℝ} (hηae : (fun z ↦ innerSL ℝ (h z)) =ᵐ[volume.restrict U] η)
@@ -136,7 +153,7 @@ private theorem norm_toLp_jet_le {ρ : ℝ × ℝ → ℝ} (hρ : IsWeight U ρ)
           (ae_of_all _ fun z ↦ by positivity))
     _ ≤ max K 0 * r ^ 2 := mul_le_mul_of_nonneg_left h4 (le_max_right _ _)
 
-/-- For `A ≥ 0`, `ε = (A |B| + 1)⁻¹` satisfies `A |B| ε² < 1`. -/
+/-- For $`A \ge 0`, $`\varepsilon = (A |B| + 1)^{-1}` satisfies $`A |B| \varepsilon^2 < 1`. -/
 private theorem mul_abs_mul_inv_sq_lt_one {A B : ℝ} (hA : 0 ≤ A) :
     A * |B| * ((A * |B| + 1)⁻¹) ^ 2 < 1 := by
   have hpos : 0 < A * |B| + 1 := by positivity
@@ -149,11 +166,12 @@ private theorem mul_abs_mul_inv_sq_lt_one {A B : ℝ} (hA : 0 ≤ A) :
         mul_le_mul_of_nonneg_left hε1 (by positivity)
     _ < 1 := by linarith
 
-/-- **Two cokernel elements close on `K_b` are close.** Let `η₁`, `η₂` be representatives, `C²` on
-the open set `U`, of `h₁, h₂ ∈ L²(U, V)` annihilated by `D_u^*` on `U`, and let the `L²` estimate
-of cokernel elements on the set `K_b` hold with constant `A`. If cutoffs `g_i` of `η_i` agree with
-them on `K_b` and the `L²` norm of `g₁ - g₂` on `K_b` is at most `B ε²`, then
-`‖h₁ - h₂‖² ≤ max A 0 |B| ε²`. -/
+/-- *Two cokernel elements close on $`K_b` are close.* Let {lean}`η₁`, {lean}`η₂` be
+representatives, $`C^2` on the open set {lean}`U`, of $`h_1, h_2 \in L^2(U, V)` annihilated by
+$`D_u^*` on {lean}`U`, and let the $`L^2` estimate of cokernel elements on the set $`K_b` hold with
+constant {lean}`A`. If cutoffs $`g_i` of $`\eta_i` agree with them on $`K_b` and the $`L^2` norm of
+$`g_1 - g_2` on $`K_b` is at most $`B \varepsilon^2`, then
+$`\|h_1 - h_2\|^2 \le \max(A, 0) |B| \varepsilon^2`. -/
 private theorem norm_sub_sq_le_of_setIntegral_le (ω : SymplecticForm V) (hU : IsOpen U)
     (hJ : ∀ z ∈ U, ContDiffAt ℝ 1
       (fun q : (ℝ × ℝ) × V ↦ (J q.1 q.2).toLinearMap.toContinuousLinearMap) (z, u z))
@@ -199,12 +217,13 @@ private theorem norm_sub_sq_le_of_setIntegral_le (ω : SymplecticForm V) (hU : I
           (le_abs_self B) (sq_nonneg ε))) (le_max_right _ _)
     _ = max A 0 * |B| * ε ^ 2 := by ring
 
-/-- **The weighted energy of a cut-off cokernel element.** Let `J` be `C¹` and `K_s`, `K_t` be
-`C²` along a map `u`, `C¹` on the open set `U`, with `J` compatible along `u` there, let `ρ` be a
-weight on `U`, and let `χ` be a `C²` cutoff with values in `[0, 1]` whose support is a compact
-subset `L` of `U` and whose derivative has norm at most `M`. Then there is `K` such that for every
-covector field `η`, `C²` on `U`, with `D_u^* η = 0` on `U` and `‖η‖²` integrable on `U`, the
-weighted `W^{1,2}` energy of `χ η` is at most `K ∫_U ‖η‖²`. -/
+/-- *The weighted energy of a cut-off cokernel element.* Let {lean}`J` be $`C^1` and $`K_s`, $`K_t`
+be $`C^2` along a map {lean}`u`, $`C^1` on the open set {lean}`U`, with {lean}`J` compatible along
+{lean}`u` there, let {lean}`ρ` be a weight on {lean}`U`, and let {lean}`χ` be a $`C^2` cutoff with
+values in $`[0, 1]` whose support is a compact subset {lean}`L` of {lean}`U` and whose derivative
+has norm at most {lean}`M`. Then there is $`K` such that for every covector field $`\eta`, $`C^2` on
+{lean}`U`, with $`D_u^* \eta = 0` on {lean}`U` and $`\|\eta\|^2` integrable on {lean}`U`, the
+weighted $`W^{1,2}` energy of $`\chi \eta` is at most $`K \int_U \|\eta\|^2`. -/
 private theorem exists_integral_weighted_smul_le (ω : SymplecticForm V) {ρ : ℝ × ℝ → ℝ}
     (hρ : IsWeight U ρ)
     (hJ : ∀ z ∈ U, ContDiffAt ℝ 1
@@ -291,11 +310,12 @@ private theorem exists_integral_weighted_smul_le (ω : SymplecticForm V) {ρ : �
     _ ≤ R * (C' * ((c + 1) * ∫ z in U, ‖η z‖ ^ 2)) := by gcongr
     _ = R * (C' * (c + 1)) * ∫ z in U, ‖η z‖ ^ 2 := by ring
 
-/-- **A cutoff of a compact set and the weighted energy of cut-off cokernel elements.** Under the
-hypotheses of `exists_integral_weighted_smul_le`, for every compact subset `K_b` of `U` there are
-a `C²` cutoff `χ` with values in `[0, 1]`, equal to `1` on `K_b`, with compact support in `U`, and
-a constant `K` such that for every covector field `η`, `C²` on `U`, with `D_u^* η = 0` on `U` and
-`‖η‖²` integrable on `U`, the weighted `W^{1,2}` energy of `χ η` is at most `K ∫_U ‖η‖²`. -/
+/-- *A cutoff of a compact set and the weighted energy of cut-off cokernel elements.* Under the
+hypotheses of {name}`exists_integral_weighted_smul_le`, for every compact subset $`K_b` of {lean}`U`
+there are a $`C^2` cutoff $`\chi` with values in $`[0, 1]`, equal to $`1` on $`K_b`, with compact
+support in {lean}`U`, and a constant $`K` such that for every covector field $`\eta`, $`C^2` on
+{lean}`U`, with $`D_u^* \eta = 0` on {lean}`U` and $`\|\eta\|^2` integrable on {lean}`U`, the
+weighted $`W^{1,2}` energy of $`\chi \eta` is at most $`K \int_U \|\eta\|^2`. -/
 private theorem exists_cutoff_integral_weighted_smul_le (ω : SymplecticForm V) {ρ : ℝ × ℝ → ℝ}
     (hρ : IsWeight U ρ)
     (hJ : ∀ z ∈ U, ContDiffAt ℝ 1
@@ -321,13 +341,15 @@ private theorem exists_cutoff_integral_weighted_smul_le (ω : SymplecticForm V) 
     fun z ↦ hM ⟨z, rfl⟩
   exact ⟨χ, K, hχ2, fun z hz ↦ interior_subset (hχ1 hz), hχc, hχU, hK⟩
 
-/-- **Peetre's argument for the cokernel of the linearized operator.** Let `ρ` be a conformal
-weight on an open set `U` of the plane, let `J` be `C³` and `K_s`, `K_t` be `C⁴` at the points
-`(z, u z)` along a map `u` that is `C³` on `U`, with `J` compatible along `u` on `U`, and let the
-coefficient field of `D_u` on conformal jets be essentially bounded on `U`. Suppose that every
-covector field `η`, `C²` on `U`, with `D_u^* η = 0` on `U` and `‖η‖²` integrable on `U` satisfies
-`∫_U ‖η‖² ≤ A ∫_{K_b} ‖η‖²` for a compact subset `K_b` of `U`. Then the orthogonal complement of
-the range of the realization `D_u : W^{1,2}_0(U, V) → L²(U, V)` is finite-dimensional. -/
+/-- *Peetre's argument for the cokernel of the linearized operator.* Let {lean}`ρ` be a conformal
+weight on an open set {lean}`U` of the plane, let {lean}`J` be $`C^3` and $`K_s`, $`K_t` be $`C^4`
+at the points $`(z, u(z))` along a map {lean}`u` that is $`C^3` on {lean}`U`, with {lean}`J`
+compatible along {lean}`u` on {lean}`U`, and let the coefficient field of $`D_u` on conformal jets
+be essentially bounded on {lean}`U`. Suppose that every covector field $`\eta`, $`C^2` on {lean}`U`,
+with $`D_u^* \eta = 0` on {lean}`U` and $`\|\eta\|^2` integrable on {lean}`U` satisfies
+$`\int_U \|\eta\|^2 \le A \int_{K_b} \|\eta\|^2` for a compact subset $`K_b` of {lean}`U`. Then the
+orthogonal complement of the range of the realization $`D_u : W^{1,2}_0(U, V) \to L^2(U, V)` is
+finite-dimensional. -/
 theorem finiteDimensional_orthogonal_range_floerConformalSobolevOperator_of_setIntegral_norm_sq_le
     (ω : SymplecticForm V) {ρ : ℝ × ℝ → ℝ} (hρ : IsWeight U ρ)
     (hJ : ∀ z ∈ U, ContDiffAt ℝ 3
@@ -390,12 +412,13 @@ theorem finiteDimensional_orthogonal_range_floerConformalSobolevOperator_of_setI
   have := hsep hkl.ne
   nlinarith [mul_abs_mul_inv_sq_lt_one (B := B') (le_max_right A 0)]
 
-/-- **A global bound with no compact term kills the cokernel.** Let `ρ` be a conformal weight on an
-open set `U` of the plane, let `J` be `C³` and `K_s`, `K_t` be `C⁴` at the points `(z, u z)` along
-a map `u` that is `C³` on `U`, and let the coefficient field of `D_u` on conformal jets be
-essentially bounded on `U`. Suppose that every covector field `η`, `C²` on `U`, with `D_u^* η = 0`
-on `U` and `‖η‖²` integrable on `U` satisfies `∫_U ‖η‖² ≤ 0`. Then the orthogonal complement of the
-range of the realization `D_u : W^{1,2}_0(U, V) → L²(U, V)` is zero. -/
+/-- *A global bound with no compact term kills the cokernel.* Let {lean}`ρ` be a conformal weight on
+an open set {lean}`U` of the plane, let {lean}`J` be $`C^3` and $`K_s`, $`K_t` be $`C^4` at the
+points $`(z, u(z))` along a map {lean}`u` that is $`C^3` on {lean}`U`, and let the coefficient field
+of $`D_u` on conformal jets be essentially bounded on {lean}`U`. Suppose that every covector field
+$`\eta`, $`C^2` on {lean}`U`, with $`D_u^* \eta = 0` on {lean}`U` and $`\|\eta\|^2` integrable on
+{lean}`U` satisfies $`\int_U \|\eta\|^2 \le 0`. Then the orthogonal complement of the range of the
+realization $`D_u : W^{1,2}_0(U, V) \to L^2(U, V)` is zero. -/
 theorem orthogonal_range_floerConformalSobolevOperator_eq_bot_of_setIntegral_norm_sq_nonpos
     (ω : SymplecticForm V) {ρ : ℝ × ℝ → ℝ} (hρ : IsWeight U ρ)
     (hJ : ∀ z ∈ U, ContDiffAt ℝ 3
@@ -428,11 +451,13 @@ theorem orthogonal_range_floerConformalSobolevOperator_eq_bot_of_setIntegral_nor
 
 /-! ### Cokernel elements are controlled on a compact set, from cutoffs -/
 
-/-- **The weighted adjoint of a cut-off cokernel element, pointwise.** Let `J` be `C¹` along a map
-`u` that is `C¹` on `U`, with `‖J(z, u z)‖ ≤ B` there, let `η` be `C¹` on `U` with `D_u^* η = 0`
-there, and let `χ` be a `C¹` cutoff supported in `U` with `ρ^{-1/2} |dχ| ≤ M` on `S ∩ U` and
-`dχ = 0` on `U \ S`. Then `ρ⁻¹ ‖D_u^* (χ η)‖² ≤ M² (1 + B)² ‖η‖²` on `S ∩ U`, and the left side
-vanishes off `S ∩ U`. -/
+/-- *The weighted adjoint of a cut-off cokernel element, pointwise.* Let {lean}`J` be $`C^1` along a
+map {lean}`u` that is $`C^1` on {lean}`U`, with $`\|J(z, u z)\| \le B` there, let {lean}`η` be
+$`C^1` on {lean}`U` with $`D_u^* \eta = 0` there, and let {lean}`χ` be a $`C^1` cutoff supported in
+{lean}`U` with $`\rho^{-1/2} |d\chi| \le M` on $`S \cap U` and $`d\chi = 0` on {lean}`U \ S`. Then
+$`\rho^{-1} \|D_u^* (\chi \eta)\|^2 \le M^2 (1 + B)^2 \|\eta\|^2` on $`S \cap U`, and the left side
+vanishes off $`S \cap U`.
+-/
 private theorem inv_mul_norm_floerLinearizationAdjoint_smul_sq_le (ω : SymplecticForm V)
     (hU : IsOpen U) {ρ : ℝ × ℝ → ℝ} (hρ : ∀ z ∈ U, 0 < ρ z)
     (hJ : ∀ z ∈ U, ContDiffAt ℝ 1
@@ -492,10 +517,10 @@ private theorem inv_mul_norm_floerLinearizationAdjoint_smul_sq_le (ω : Symplect
     rw [hDdef, floerLinearizationAdjoint_of_notMem_tsupport hz', norm_zero]
     simpa using hR0
 
-/-- **The weighted adjoint of a cut-off cokernel element, integrated.** Under the hypotheses of
-`inv_mul_norm_floerLinearizationAdjoint_smul_sq_le`, for a measurable set `S`,
-`∫ ρ⁻¹ ‖D_u^* (χ η)‖² ≤ M² (1 + B)² ∫_S ‖η‖²`, the integral on the right over the points of `S` in
-`U`, when `‖η‖²` is integrable on `U`. -/
+/-- *The weighted adjoint of a cut-off cokernel element, integrated.* Under the hypotheses of
+{name}`inv_mul_norm_floerLinearizationAdjoint_smul_sq_le`, for a measurable set {lean}`S`,
+$`\int \rho^{-1} \|D_u^* (\chi \eta)\|^2 \le M^2 (1 + B)^2 \int_S \|\eta\|^2`, the integral on the
+right over the points of {lean}`S` in {lean}`U`, when $`\|\eta\|^2` is integrable on {lean}`U`. -/
 private theorem integral_inv_mul_norm_floerLinearizationAdjoint_smul_sq_le (ω : SymplecticForm V)
     (hU : IsOpen U) {ρ : ℝ × ℝ → ℝ} (hρ : ∀ z ∈ U, 0 < ρ z)
     (hJ : ∀ z ∈ U, ContDiffAt ℝ 1
@@ -526,8 +551,9 @@ private theorem integral_inv_mul_norm_floerLinearizationAdjoint_smul_sq_le (ω :
   · rw [integral_const_mul, integral_indicator hS]
 
 omit [FiniteDimensional ℝ V] in
-/-- Where a cutoff `χ` is `1` at the points of `U` of height less than `n`, `∫_U ‖η‖²` is at most
-`∫_U ‖χ η‖²` plus the `L²` norm of `η` at the points of `U` of height at least `n`. -/
+/-- Where a cutoff {lean}`χ` is $`1` at the points of {lean}`U` of height less than {lean}`n`,
+$`\int_U \|\eta\|^2` is at most $`\int_U \|\chi \eta\|^2` plus the $`L^2` norm of {lean}`η` at the
+points of {lean}`U` of height at least {lean}`n`. -/
 private theorem setIntegral_norm_sq_le_setIntegral_norm_smul_sq_add {η : ℝ × ℝ → V →L[ℝ] ℝ}
     (hUm : MeasurableSet U) (hηi : IntegrableOn (fun z ↦ ‖η z‖ ^ 2) U) {χ : ℝ × ℝ → ℝ}
     (hgi : Integrable fun z ↦ ‖χ z • η z‖ ^ 2) {h : ℝ × ℝ → ℝ} (hh : Measurable h) {n : ℝ}
@@ -555,21 +581,24 @@ private theorem setIntegral_norm_sq_le_setIntegral_norm_smul_sq_add {η : ℝ ×
         exact (setIntegral_le_integral hind (ae_of_all _ (indicator_nonneg fun z _ ↦
           hF0 z))).trans_eq (integral_indicator hHn)
 
-/-- **Cokernel elements are controlled on a subset, from cutoffs.** Let `ρ` be positive on an
-open set `U` of the plane, let `J` be `C¹` along a map `u` that is `C¹` on `U`, with
-`‖J(z, u z)‖ ≤ B` there, and let `h` be a measurable height on the plane, bounded above on a
-measurable subset `K_b` of `U`. Suppose that for every large `n` there is a `C²` cutoff `χ` with
-compact support in `U`, equal to `1` at the points of `U` of height less than `n`, with
-`ρ^{-1/2} |dχ| ≤ M` at the points of `U` of height at least `n` and `dχ = 0` at the other points
-of `U`. Suppose also, for a measurable subset `W` of `U`, the a priori estimate
-`∫_W ‖g‖² ≤ A (∫ ρ⁻¹ ‖D_u^* g‖² + ∫_{K_b} ‖g‖²)`, with `A ≥ 0`, for every `C²` covector field
-`g` with compact support in `U`. Then every covector field `η`, `C²` on `U`, with `D_u^* η = 0` on
-`U` and `‖η‖²` integrable on `U`, satisfies `∫_W ‖η‖² ≤ A ∫_{K_b} ‖η‖²`.
+/-- *Cokernel elements are controlled on a subset, from cutoffs.* Let {lean}`ρ` be positive on an
+open set {lean}`U` of the plane, let {lean}`J` be $`C^1` along a map {lean}`u` that is $`C^1` on
+{lean}`U`, with $`\|J(z, u z)\| \le B` there, and let {lean}`h` be a measurable height on the plane,
+bounded above on a measurable subset $`K_b` of {lean}`U`. Suppose that for every large $`n` there is
+a $`C^2` cutoff $`\chi` with compact support in {lean}`U`, equal to $`1` at the points of {lean}`U`
+of height less than $`n`, with $`\rho^{-1/2} |d\chi| \le M` at the points of {lean}`U` of height at
+least $`n` and $`d\chi = 0` at the other points of {lean}`U`. Suppose also, for a measurable subset
+{lean}`W` of {lean}`U`, the a priori estimate
+$`\int_W \|g\|^2 \le A \left(\int \rho^{-1} \|D_u^* g\|^2 + \int_{K_b} \|g\|^2\right)`, with
+$`A \ge 0`, for every $`C^2` covector field $`g` with compact support in {lean}`U`. Then every
+covector field {lean}`η`, $`C^2` on {lean}`U`, with $`D_u^* \eta = 0` on {lean}`U` and $`\|\eta\|^2`
+integrable on {lean}`U`, satisfies $`\int_W \|\eta\|^2 \le A \int_{K_b} \|\eta\|^2`.
 
-The estimate is applied to the cut-off fields `χ_n η`; the terms coming from the cutoff are
-controlled by the `L²` norm of `η` where the height is at least `n`, which tends to zero. For
-`W = U` this is `setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff`; for
-`K_b = ∅` it says that `η` vanishes on `W`. -/
+The estimate is applied to the cut-off fields $`\chi_n \eta`; the terms coming from the cutoff are
+controlled by the $`L^2` norm of {lean}`η` where the height is at least $`n`, which tends to zero.
+For $`W = U` this is
+{forward}`setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff`; for
+$`K_b = \emptyset` it says that {lean}`η` vanishes on {lean}`W`. -/
 theorem setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff_of_subset
     (ω : SymplecticForm V) (hU : IsOpen U) {ρ : ℝ × ℝ → ℝ} (hρ : ∀ z ∈ U, 0 < ρ z)
     (hJ : ∀ z ∈ U, ContDiffAt ℝ 1
@@ -638,21 +667,22 @@ theorem setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff_of
   rw [← hFW, ← htWn] at hηg
   nlinarith [mul_le_mul_of_nonneg_left hWc hA]
 
-/-- **Cokernel elements are controlled on a compact set, from cutoffs.** Let `ρ` be positive on an
-open set `U` of the plane, let `J` be `C¹` along a map `u` that is `C¹` on `U`, with
-`‖J(z, u z)‖ ≤ B` there, and let `h` be a measurable height on the plane, bounded above on a
-measurable subset `K_b` of `U`. Suppose that for every large `n` there is a `C²` cutoff `χ` with
-compact support in `U`, equal to `1` at the points of `U` of height less than `n`, with
-`ρ^{-1/2} |dχ| ≤ M` at the points of `U` of height at least `n` and `dχ = 0` at the other points
-of `U`. Suppose also the a priori estimate
-`∫_U ‖g‖² ≤ A (∫ ρ⁻¹ ‖D_u^* g‖² + ∫_{K_b} ‖g‖²)`, with `A ≥ 0`, for every `C²` covector field
-`g` with compact support in `U`. Then every covector field `η`, `C²` on `U`, with `D_u^* η = 0` on
-`U` and `‖η‖²` integrable on `U`, satisfies `∫_U ‖η‖² ≤ A ∫_{K_b} ‖η‖²`.
+/-- *Cokernel elements are controlled on a compact set, from cutoffs.* Let {lean}`ρ` be positive on
+an open set {lean}`U` of the plane, let {lean}`J` be $`C^1` along a map {lean}`u` that is $`C^1` on
+{lean}`U`, with $`\|J(z, u z)\| \le B` there, and let {lean}`h` be a measurable height on the plane,
+bounded above on a measurable subset $`K_b` of {lean}`U`. Suppose that for every large $`n` there is
+a $`C^2` cutoff $`\chi` with compact support in {lean}`U`, equal to $`1` at the points of {lean}`U`
+of height less than $`n`, with $`\rho^{-1/2} |d\chi| \le M` at the points of {lean}`U` of height at
+least $`n` and $`d\chi = 0` at the other points of {lean}`U`. Suppose also the a priori estimate
+$`\int_U \|g\|^2 \le A \left(\int \rho^{-1} \|D_u^* g\|^2 + \int_{K_b} \|g\|^2\right)`, with
+$`A \ge 0`, for every $`C^2` covector field $`g` with compact support in {lean}`U`. Then every
+covector field {lean}`η`, $`C^2` on {lean}`U`, with $`D_u^* \eta = 0` on {lean}`U` and $`\|\eta\|^2`
+integrable on {lean}`U`, satisfies $`\int_U \|\eta\|^2 \le A \int_{K_b} \|\eta\|^2`.
 
 This is the hypothesis of
-`finiteDimensional_orthogonal_range_floerConformalSobolevOperator_of_setIntegral_norm_sq_le` for
-a compact `K_b`, and the case `W = U` of
-`setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff_of_subset`. -/
+{name}`finiteDimensional_orthogonal_range_floerConformalSobolevOperator_of_setIntegral_norm_sq_le`
+for a compact $`K_b`, and the case $`W = U` of
+{name}`setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff_of_subset`. -/
 theorem setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff
     (ω : SymplecticForm V) (hU : IsOpen U) {ρ : ℝ × ℝ → ℝ} (hρ : ∀ z ∈ U, 0 < ρ z)
     (hJ : ∀ z ∈ U, ContDiffAt ℝ 1
@@ -677,19 +707,22 @@ theorem setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff
   ω.setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff_of_subset hU hρ hJ hu
     hB hh hcut hU.measurableSet subset_rfl hKb hKbU hN hA hest hη hD hηi
 
-/-- **An injectivity estimate on an open set kills the cokernel.** Let `ρ` be a conformal weight on
-a connected open set `U` of the plane, let `J` be `C³` and `K_s`, `K_t` be `C⁴` at the points
-`(z, u z)` along a map `u` that is `C³` on `U`, and let the coefficient field of `D_u` on conformal
-jets be essentially bounded on `U`. Let `h` be a measurable height with cutoffs `χ_n` as in
-`setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff`. Suppose that on a
-nonempty open set `W ⊆ U` the formal adjoint satisfies `∫_W ‖g‖² ≤ A ∫ ρ⁻¹ ‖D_u^* g‖²`, with
-`A ≥ 0`, for every `C²` covector field `g` with compact support in `U`. Then the orthogonal
-complement of the range of the realization `D_u : W^{1,2}_0(U, V) → L²(U, V)` is zero.
+/-- *An injectivity estimate on an open set kills the cokernel.* Let {lean}`ρ` be a conformal weight
+on a connected open set {lean}`U` of the plane, let {lean}`J` be $`C^3` and $`K_s`, $`K_t` be $`C^4`
+at the points $`(z, u(z))` along a map {lean}`u` that is $`C^3` on {lean}`U`, and let the
+coefficient field of $`D_u` on conformal jets be essentially bounded on {lean}`U`. Let {lean}`h` be
+a measurable height with cutoffs $`\chi_n` as in
+{name}`setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff`. Suppose that on a
+nonempty open set $`W \subseteq U` the formal adjoint satisfies
+$`\int_W \|g\|^2 \le A \int \rho^{-1} \|D_u^* g\|^2`, with $`A \ge 0`, for every $`C^2` covector
+field $`g` with compact support in {lean}`U`. Then the orthogonal complement of the range of the
+realization $`D_u : W^{1,2}_0(U, V) \to L^2(U, V)` is zero.
 
-A cokernel element is a covector field `η` with `D_u^* η = 0`. Applied to its cut-offs, the
-estimate shows that `η` vanishes on `W`, hence on `U` by unique continuation for the formal
-adjoint (`TauCeti.SymplecticForm.eqOn_zero_of_floerLinearizationAdjoint_eq_zero_of_eqOn_zero`).
-So the estimate need not control `g` on all of `U`. -/
+A cokernel element is a covector field $`\eta` with $`D_u^* \eta = 0`. Applied to its cut-offs, the
+estimate shows that $`\eta` vanishes on {lean}`W`, hence on {lean}`U` by unique continuation for the
+formal adjoint
+({name}`TauCeti.SymplecticForm.eqOn_zero_of_floerLinearizationAdjoint_eq_zero_of_eqOn_zero`). So the
+estimate need not control $`g` on all of {lean}`U`. -/
 theorem orthogonal_range_floerConformalSobolevOperator_eq_bot_of_setIntegral_norm_sq_le
     (ω : SymplecticForm V) (hUc : IsPreconnected U) {ρ : ℝ × ℝ → ℝ} (hρ : IsWeight U ρ)
     (hJ : ∀ z ∈ U, ContDiffAt ℝ 3
@@ -743,16 +776,16 @@ section Surjective
 variable {ρ : ℝ × ℝ → ℝ} {J : ℝ × ℝ → V → V →L[ℝ] V} {η : ℝ × ℝ → V →L[ℝ] ℝ}
 
 omit [FiniteDimensional ℝ V] in
-/-- A set integral over `U` of a function vanishing off `tsupport η ⊆ U` is the integral over the
-plane. -/
+/-- A set integral over {lean}`U` of a function vanishing off {lean}`tsupport η ⊆ U` is the integral
+over the plane. -/
 private theorem setIntegral_eq_integral_of_tsupport_subset {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (hηU : tsupport η ⊆ U) {f : ℝ × ℝ → E}
     (hf : ∀ z ∉ tsupport η, f z = 0) : ∫ z in U, f z = ∫ z, f z :=
   setIntegral_eq_integral_of_forall_compl_eq_zero fun z hz ↦ hf z fun h ↦ hz (hηU h)
 
-/-- The field `ρ^{-1/2} (D_u^* η)♯`, the dual of the formal adjoint scaled by the inverse square
-root of the weight, is continuous with compact support when `η` is `C¹` with compact support in
-`U` and the data are regular along `u` on `U`. -/
+/-- The field $`\rho^{-1/2} (D_u^* \eta)^\sharp`, the dual of the formal adjoint scaled by the
+inverse square root of the weight, is continuous with compact support when {lean}`η` is $`C^1` with
+compact support in {lean}`U` and the data are regular along {lean}`u` on {lean}`U`. -/
 private theorem continuous_and_hasCompactSupport_smul_toDual_symm (ω : SymplecticForm V)
     (hρ : IsWeight U ρ) (hJ : ∀ z ∈ U, ContDiffAt ℝ 1 (uncurry J) (z, u z))
     (hKs : ∀ z ∈ U, ContDiffAt ℝ 2 (uncurry Ks) (z, u z))
@@ -776,7 +809,7 @@ private theorem continuous_and_hasCompactSupport_smul_toDual_symm (ω : Symplect
         hηU)).continuousOn) hρ.isOpen ((closure_minimal hsupp (isClosed_tsupport η)).trans hηU),
     HasCompactSupport.intro hηc.isCompact hzero⟩
 
-/-- The field `ρ^{-1/2} (D_u^* η)♯` is square integrable on `U`. -/
+/-- The field $`\rho^{-1/2} (D_u^* \eta)^\sharp` is square integrable on {lean}`U`. -/
 private theorem memLp_smul_toDual_symm_floerLinearizationAdjoint (ω : SymplecticForm V)
     (hρ : IsWeight U ρ) (hJ : ∀ z ∈ U, ContDiffAt ℝ 1 (uncurry J) (z, u z))
     (hKs : ∀ z ∈ U, ContDiffAt ℝ 2 (uncurry Ks) (z, u z))
@@ -788,10 +821,10 @@ private theorem memLp_smul_toDual_symm_floerLinearizationAdjoint (ω : Symplecti
   have h := continuous_and_hasCompactSupport_smul_toDual_symm ω hρ hJ hKs hKt hu hη hηc hηU
   (h.1.memLp_of_hasCompactSupport (μ := volume) h.2).restrict U
 
-/-- **Green's formula against the jets of test sections.** For `η` a `C¹` covector field with
-compact support in `U`, the pairing in `L²(U, V)` of `η♯` with the realization `D_u` at the jet of a
-test section `ξ` is the pairing of `ρ^{-1/2} (D_u^* η)♯` with the weighted value `√ρ ξ` of the
-jet: both are `∫ (D_u^* η)(ξ)`. -/
+/-- *Green's formula against the jets of test sections.* For {lean}`η` a $`C^1` covector field with
+compact support in {lean}`U`, the pairing in $`L^2(U, V)` of $`\eta^\sharp` with the realization
+$`D_u` at the jet of a test section {lean}`ξ` is the pairing of $`\rho^{-1/2} (D_u^* \eta)^\sharp`
+with the weighted value $`\sqrt{\rho} \xi` of the jet: both are $`\int (D_u^* \eta)(\xi)`. -/
 private theorem inner_toLp_floerConformalSobolevOperator_eq_inner_toLp_weightedValueL_of_ae_eq
     (ω : SymplecticForm V) (hρ : IsWeight U ρ) (hJ : ∀ z ∈ U, ContDiffAt ℝ 1 (uncurry J) (z, u z))
     (hKs : ∀ z ∈ U, ContDiffAt ℝ 2 (uncurry Ks) (z, u z))
@@ -839,10 +872,11 @@ private theorem inner_toLp_floerConformalSobolevOperator_eq_inner_toLp_weightedV
     setIntegral_eq_integral_of_tsupport_subset hηU fun z hz ↦ by
       rw [floerLinearizationAdjoint_of_notMem_tsupport hz, zero_apply], hgreen]
 
-/-- **Green's formula on `W^{1,2}_0`.** For `η` a `C¹` covector field with compact support in `U`,
-the pairing in `L²(U, V)` of `η♯` with the realization `D_u` at any `x ∈ W^{1,2}_0(U, V)` is the
-pairing of `ρ^{-1/2} (D_u^* η)♯` with the weighted value of `x`: both are continuous in `x`, and
-they agree on the dense jets of test sections. -/
+/-- *Green's formula on $`W^{1,2}_0`.* For {lean}`η` a $`C^1` covector field with compact support in
+{lean}`U`, the pairing in $`L^2(U, V)` of $`\eta^\sharp` with the realization $`D_u` at any
+$`x \in W^{1,2}_0(U, V)` is the pairing of $`\rho^{-1/2} (D_u^* \eta)^\sharp` with the weighted
+value of {lean}`x`: both are continuous in {lean}`x`, and they agree on the dense jets of test
+sections. -/
 private theorem inner_toLp_floerConformalSobolevOperator_eq_inner_toLp_weightedValueL
     (ω : SymplecticForm V) (hρ : IsWeight U ρ) (hJ : ∀ z ∈ U, ContDiffAt ℝ 1 (uncurry J) (z, u z))
     (hKs : ∀ z ∈ U, ContDiffAt ℝ 2 (uncurry Ks) (z, u z))
@@ -861,7 +895,8 @@ private theorem inner_toLp_floerConformalSobolevOperator_eq_inner_toLp_weightedV
   exact inner_toLp_floerConformalSobolevOperator_eq_inner_toLp_weightedValueL_of_ae_eq ω hρ hJ
     hKs hKt hu hM hη hηc hηU hξ hyξ
 
-/-- The squared norm of the class of `ρ^{-1/2} (D_u^* η)♯` in `L²(U, V)` is `∫ ρ⁻¹ ‖D_u^* η‖²`. -/
+/-- The squared norm of the class of $`\rho^{-1/2} (D_u^* \eta)^\sharp` in $`L^2(U, V)` is
+$`\int \rho^{-1} \|D_u^* \eta\|^2`. -/
 private theorem norm_toLp_smul_toDual_symm_floerLinearizationAdjoint_sq (ω : SymplecticForm V)
     (hρ : IsWeight U ρ) (hJ : ∀ z ∈ U, ContDiffAt ℝ 1 (uncurry J) (z, u z))
     (hKs : ∀ z ∈ U, ContDiffAt ℝ 2 (uncurry Ks) (z, u z))
@@ -880,13 +915,13 @@ private theorem norm_toLp_smul_toDual_symm_floerLinearizationAdjoint_sq (ω : Sy
   rw [innerSL_apply_norm, hz]
   simp [norm_smul, mul_pow, Real.sq_sqrt (hρ.pos z hzU).le]
 
-/-- **A surjective realization bounds the formal adjoint below.** Let the coefficients `J` be `C¹`
-and the Hamiltonians `K_s`, `K_t` be `C²` at the points `(z, u z)` along a map `u` that is `C¹` on
-`U`. If the realization `D_u : W^{1,2}_0(U, V) → L²(U, V)` of the linearized Floer operator is
-onto, then there is `C ≥ 0` such that every `C¹` covector field `η` with compact support in `U`
-satisfies
+/-- *A surjective realization bounds the formal adjoint below.* Let the coefficients {lean}`J` be
+$`C^1` and the Hamiltonians $`K_s`, $`K_t` be $`C^2` at the points $`(z, u(z))` along a map
+{lean}`u` that is $`C^1` on {lean}`U`. If the realization $`D_u : W^{1,2}_0(U, V) \to L^2(U, V)` of
+the linearized Floer operator is onto, then there is $`C \ge 0` such that every $`C^1` covector
+field $`\eta` with compact support in {lean}`U` satisfies
 
-`∫ ‖η‖² ≤ C ∫ ρ⁻¹ ‖D_u^* η‖²`.
+$`\int \|\eta\|^2 \le C \int \rho^{-1} \|D_u^* \eta\|^2`.
 
 With the semi-Fredholm estimate of the formal adjoint, this gives the injectivity estimate of the
 formal adjoint along a map whose linearized operator is onto. -/
@@ -952,13 +987,15 @@ namespace TauCeti.Floer
 
 /-! ### The a priori estimate from the semi-Fredholm estimate -/
 
-/-- **The a priori estimate from the semi-Fredholm estimate, arithmetically.** If
-`X ≤ b E + D` with `E, D ≥ 0`, and `E + D ≤ C (k W + P)` with `k, W, P ≥ 0`, then
-`X ≤ max 1 b max C 0 max k 1 (W + P)`. Here `X = ∫_U ‖g‖²` is bounded by the energies `E` on the
-ends and `D` on a truncation, with `b = (1 + B)²` for a bound `B` of `J` along `u`, and the
-semi-Fredholm estimate of the formal adjoint, for the weight `k ρ⁻¹`, bounds these energies by
-`C (k ∫ ρ⁻¹ ‖D_u^* g‖² + ∫_{K_b} ‖g‖²)`. This gives the a priori estimate of
-`TauCeti.SymplecticForm.setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff`. -/
+/-- *The a priori estimate from the semi-Fredholm estimate, arithmetically.* If $`X \le b E + D`
+with $`E, D \ge 0`, and {lean}`E + D ≤ C * (k * W + P)` with $`k, W, P \ge 0`, then
+$`X \le \max 1 b \max C 0 \max k 1 (W + P)`. Here $`X = \int_U \|g\|^2` is bounded by the energies
+{lean}`E` on the ends and {lean}`D` on a truncation, with $`b = (1 + B)^2` for a bound $`B` of $`J`
+along $`u`, and the semi-Fredholm estimate of the formal adjoint, for the weight $`k \rho^{-1}`,
+bounds these energies by $`C \left(k \int \rho^{-1} \|D_u^* g\|^2 + \int_{K_b} \|g\|^2\right)`. This
+gives the a priori estimate of
+{name}`TauCeti.SymplecticForm.setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff`.
+-/
 theorem le_max_mul_max_mul_max_mul_add_of_le {X b E D C k W P : ℝ} (hX : X ≤ b * E + D)
     (hE : 0 ≤ E) (hD : 0 ≤ D) (hk : 0 ≤ k) (hW : 0 ≤ W) (hP : 0 ≤ P)
     (hest : E + D ≤ C * (k * W + P)) :

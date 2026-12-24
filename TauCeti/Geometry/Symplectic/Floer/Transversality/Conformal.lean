@@ -11,99 +11,110 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal
 public import TauCeti.Geometry.Symplectic.Floer.Transversality.WeakCokernel
 import TauCeti.LinearAlgebra.Submodule.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Variations of the data and the cokernel of the linearized Floer operator on `W^{1,2}`
+# Variations of the data and the cokernel of the linearized Floer operator on $`W^{1,2}`
 
-Let `U ⊆ ℝ × ℝ` be a connected open set with a conformal weight `ρ`, such as the pair of pants
-`ℂ ∖ {0, 1}` with its cylindrical weight, and let `D_u : W^{1,2}_0(U, V) → L²(U, V)` be the
-realization `TauCeti.SymplecticForm.floerConformalSobolevOperator` of the linearized Floer operator
-along a map `u`, for Floer data `(J, K_s, K_t)` on `U`. The universal linearized operator adds to
-`D_u` the directions in which the Floer operator moves when the perturbation `K_s` varies. A
-smooth compactly supported variation `δK` moves it by `-X_{δK}(u)`, the Hamiltonian vector field of
-`δK` along `u` (`TauCeti.SymplecticForm.floerOperator_add_const_mul_left`). This file proves that
-these directions, for variations supported near the graph of `u` over any nonempty open subset of
-`U`, detect the whole cokernel of `D_u`: on an inhomogeneous core of a punctured domain, where the
+Let $`U \subseteq \mathbb{R} \times \mathbb{R}` be a connected open set with a conformal weight
+$`\rho`, such as the pair of pants $`\mathbb{C} \setminus \{0, 1\}` with its cylindrical weight, and
+let $`D_u : W^{1,2}_0(U, V) \to L^2(U, V)` be the realization
+{name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` of the linearized Floer operator along
+a map $`u`, for Floer data $`(J, K_s, K_t)` on $`U`. The universal linearized operator adds to
+$`D_u` the directions in which the Floer operator moves when the perturbation $`K_s` varies. A
+smooth compactly supported variation $`\delta K` moves it by $`-X_{\delta K}(u)`, the Hamiltonian
+vector field of $`\delta K` along $`u`
+({name}`TauCeti.SymplecticForm.floerOperator_add_const_mul_left`). This file proves that these
+directions, for variations supported near the graph of $`u` over any nonempty open subset of $`U`,
+detect the whole cokernel of $`D_u`: on an inhomogeneous core of a punctured domain, where the
 Hamiltonian perturbation is free, the universal operator has dense range, and it is onto as soon as
-`D_u` is Fredholm.
+$`D_u` is Fredholm.
 
-* `TauCeti.SymplecticForm.hamiltonianVariationsOn ω U u W` is the set of `L²` classes on `U` of the
-  fields `-X_{δK}(u)` for smooth `δK` with compact support in `W ⊆ (ℝ × ℝ) × V`. Every such field is
-  in `Lᵖ` on `U` when `u` is continuous on `U`
-  (`TauCeti.SymplecticForm.memLp_hamiltonianVectorField_comp`), so each variation `δK` has its
-  class in the set (`TauCeti.SymplecticForm.toLp_mem_hamiltonianVariationsOn`).
-* **Cokernel detection.** An element `h ∈ L²(U, V)` orthogonal to the range of `D_u` and to these
-  variations, for `W` a neighbourhood of the graph of `u` over a nonempty open set `O ⊆ U`, is zero
-  (`TauCeti.SymplecticForm.eq_zero_of_mem_orthogonal_range_floerConformalSobolevOperator`). The
-  covector field `η = ⟪h, ·⟫` on `U` is a weak cokernel element of the universal operator: by
-  Green's formula on the jets of test sections it annihilates `D_u ξ` for every test section `ξ`
-  (`TauCeti.SymplecticForm.setIntegral_inner_floerLinearization_eq_zero_of_mem_orthogonal_range`),
-  and it annihilates the change `F(K_s + δK) - F(K_s) = -X_{δK}(u)` of the Floer operator. Weak
-  cokernel elements of the universal operator vanish
-  (`ae_eq_zero_of_integral_floerLinearization_of_integral_floerOperator_add_sub`, in the namespace
-  `TauCeti.SymplecticForm`): they are regular, they vanish on `O` because the variations realize
-  every field there, and
-  unique continuation spreads the vanishing over the connected set `U`. No hypothesis is placed
-  on `u` over `O`: in particular `u` may be constant there.
-* **Regularity.** When the data are regular enough along `u`, an element of `L²(U, V)` orthogonal
-  to the range of `D_u` is represented on `U` by a `C²` covector field annihilated by the formal
-  adjoint `D_u^*`
-  (`exists_contDiffOn_ae_eq_forall_floerLinearizationAdjoint_eq_zero`, in the namespace
-  `TauCeti.SymplecticForm`).
-* **Density.** Equivalently, the range of `D_u` and the span of the variations are dense in
-  `L²(U, V)`
-  (`topologicalClosure_range_floerConformalSobolevOperator_sup_span_hamiltonianVariationsOn_eq_top`,
-  in the namespace `TauCeti.SymplecticForm`).
-* **Surjectivity.** When the range of `D_u` is closed and of finite codimension, for instance when
-  `D_u` is Fredholm, the sum is closed, so the range of `D_u` and the
-  variations span `L²(U, V)`
-  (`range_floerConformalSobolevOperator_sup_span_hamiltonianVariationsOn_eq_top`), and finitely many
-  variations suffice (`exists_finset_subset_hamiltonianVariationsOn_range_sup_span_eq_top`, both in
-  the namespace `TauCeti.SymplecticForm`). This is the surjectivity of the total linearization of
-  a finite-dimensional family of perturbations `K_s + ∑ cᵢ δKᵢ`, the input of the Sard–Smale
-  argument for regular moduli spaces.
+* {forward_lean}`TauCeti.SymplecticForm.hamiltonianVariationsOn ω U u W` is the set of $`L^2`
+  classes on $`U` of the fields $`-X_{\delta K}(u)` for smooth $`\delta K` with compact support in
+  $`W \subseteq (\mathbb{R} \times \mathbb{R}) \times V`. Every such field is in $`L^p` on $`U` when
+  $`u` is continuous on $`U` ({forward}`TauCeti.SymplecticForm.memLp_hamiltonianVectorField_comp`),
+  so each variation $`\delta K` has its class in the set
+  ({forward}`TauCeti.SymplecticForm.toLp_mem_hamiltonianVariationsOn`).
+* *Cokernel detection.* An element $`h \in L^2(U, V)` orthogonal to the range of $`D_u` and to these
+  variations, for $`W` a neighbourhood of the graph of $`u` over a nonempty open set
+  $`O \subseteq U`, is zero
+  ({forward}`TauCeti.SymplecticForm.eq_zero_of_mem_orthogonal_range_floerConformalSobolevOperator`).
+  The covector field $`\eta = \langle h, \cdot \rangle` on $`U` is a weak cokernel element of the
+  universal operator: by Green's formula on the jets of test sections it annihilates $`D_u \xi` for
+  every test section $`\xi`
+  ({forward}`TauCeti.SymplecticForm.setIntegral_inner_floerLinearization_eq_zero_of_mem_orthogonal_range`),
+  and it annihilates the change $`F(K_s + \delta K) - F(K_s) = -X_{\delta K}(u)` of the Floer
+  operator. Weak cokernel elements of the universal operator vanish
+  ({name (full := TauCeti.SymplecticForm.ae_eq_zero_of_integral_floerLinearization_of_integral_floerOperator_add_sub)}`ae_eq_zero_of_integral_floerLinearization_of_integral_floerOperator_add_sub`,
+  in the namespace {name}`TauCeti.SymplecticForm`): they are regular, they vanish on $`O` because
+  the variations realize every field there, and unique continuation spreads the vanishing over the
+  connected set $`U`. No hypothesis is placed on $`u` over $`O`: in particular $`u` may be constant
+  there.
+* *Regularity.* When the data are regular enough along $`u`, an element of $`L^2(U, V)` orthogonal
+  to the range of $`D_u` is represented on $`U` by a $`C^2` covector field annihilated by the formal
+  adjoint $`D_u^*`
+  ({forward (full := TauCeti.SymplecticForm.exists_contDiffOn_ae_eq_forall_floerLinearizationAdjoint_eq_zero)}`exists_contDiffOn_ae_eq_forall_floerLinearizationAdjoint_eq_zero`,
+  in the namespace {name}`TauCeti.SymplecticForm`).
+* *Density.* Equivalently, the range of $`D_u` and the span of the variations are dense in
+  $`L^2(U, V)`
+  ({forward (full := TauCeti.SymplecticForm.topologicalClosure_range_floerConformalSobolevOperator_sup_span_hamiltonianVariationsOn_eq_top)}`topologicalClosure_range_floerConformalSobolevOperator_sup_span_hamiltonianVariationsOn_eq_top`,
+  in the namespace {name}`TauCeti.SymplecticForm`).
+* *Surjectivity.* When the range of $`D_u` is closed and of finite codimension, for instance when
+  $`D_u` is Fredholm, the sum is closed, so the range of $`D_u` and the variations span $`L^2(U, V)`
+  ({forward (full := TauCeti.SymplecticForm.range_floerConformalSobolevOperator_sup_span_hamiltonianVariationsOn_eq_top)}`range_floerConformalSobolevOperator_sup_span_hamiltonianVariationsOn_eq_top`),
+  and finitely many variations suffice
+  ({forward (full := TauCeti.SymplecticForm.exists_finset_subset_hamiltonianVariationsOn_range_sup_span_eq_top)}`exists_finset_subset_hamiltonianVariationsOn_range_sup_span_eq_top`,
+  both in the namespace {name}`TauCeti.SymplecticForm`). This is the surjectivity of the total
+  linearization of a finite-dimensional family of perturbations $`K_s + \sum_i c_i \, \delta K_i`,
+  the input of the Sard–Smale argument for regular moduli spaces.
 
 On a sphere component of a Floer configuration the almost complex structure is frozen, a target
-structure `J(x)` independent of the domain point, and there are no free Hamiltonian directions:
-transversality uses variations `Y` of `J` alone. Along the line `J + τ Y` the Floer operator moves
-by `Y(u)(∂ₜu - X_{K_t}(u))` (`TauCeti.SymplecticForm.hasDerivAt_floerOperator_add_smul`). The same
-statements hold for these directions, at injective points of `u`.
+structure $`J(x)` independent of the domain point, and there are no free Hamiltonian directions:
+transversality uses variations $`Y` of $`J` alone. Along the line $`J + \tau Y` the Floer operator
+moves by $`Y(u)(\partial_t u - X_{K_t}(u))`
+({name}`TauCeti.SymplecticForm.hasDerivAt_floerOperator_add_smul`). The same statements hold for
+these directions, at injective points of $`u`.
 
-* `TauCeti.SymplecticForm.almostComplexVariationsOn ω U u J Kt n W` is the set of `L²` classes on
-  `U` of the fields `Y(u)(∂ₜu - X_{K_t}(u))` for compactly supported `Cⁿ` fields `Y` with support in
-  `W ⊆ V` and `Y x` in the compatible tangent space of `J x`. Such a field is in `L²` on `U` when
-  the preimage of the support of `Y` under `u` lies in a compact subset of `U`
-  (`TauCeti.SymplecticForm.memLp_almostComplexVariation_of_preimage_subset`), and then its class is
-  in the set (`TauCeti.SymplecticForm.toLp_mem_almostComplexVariationsOn`).
-* **Cokernel detection.** Let `O ⊆ U` be a nonempty open set of injective points of `u` at which
-  `J` is tamed by `ω` and `∂ₜu - X_{K_t}` does not vanish, and `W` a neighbourhood of `u(O)`. An
-  element of `L²(U, V)` orthogonal to the range of `D_u` and to the almost complex variations
-  supported in `W` is zero
-  (`eq_zero_of_mem_orthogonal_range_floerConformalSobolevOperator_of_almostComplex`, in the
-  namespace `TauCeti.SymplecticForm`). This is the weak vanishing theorem for frozen structures
-  (`ae_eq_zero_of_integral_floerLinearization_of_integral_deriv_floerOperator`), applied to the
-  variations supported near a single injective point `z₀ ∈ O`: there a neighbourhood of `u z₀` has
-  preimage under `u` inside a compact neighbourhood of `z₀` in `O`, so these variations are
-  compactly supported along `u` and lie in `L²(U, V)` with no integrability hypothesis on
-  `∂ₜu - X_{K_t}`.
-* **Density and surjectivity.** The range of `D_u` and the span of these variations are dense in
-  `L²(U, V)`, by
-`topologicalClosure_range_floerConformalSobolevOperator_sup_span_almostComplexVariationsOn_eq_top`;
-  they span it when the range of `D_u` is closed and of finite codimension
-  (`range_floerConformalSobolevOperator_sup_span_almostComplexVariationsOn_eq_top`), and then
-  finitely many variations suffice
-  (`exists_finset_subset_almostComplexVariationsOn_range_sup_span_eq_top`), all in the namespace
-  `TauCeti.SymplecticForm`.
+* {forward_lean}`TauCeti.SymplecticForm.almostComplexVariationsOn ω U u J Kₜ n W` is the set of
+  $`L^2` classes on $`U` of the fields $`Y(u)(\partial_t u - X_{K_t}(u))` for compactly supported
+  $`C^n` fields $`Y` with support in $`W \subseteq V` and $`Y(x)` in the compatible tangent space
+  of $`J(x)`. Such a field is in $`L^2` on $`U` when the preimage of the support of $`Y` under $`u`
+  lies in a compact subset of $`U`
+  ({forward}`TauCeti.SymplecticForm.memLp_almostComplexVariation_of_preimage_subset`), and then its
+  class is in the set ({forward}`TauCeti.SymplecticForm.toLp_mem_almostComplexVariationsOn`).
+* *Cokernel detection.* Let $`O \subseteq U` be a nonempty open set of injective points of $`u` at
+  which $`J` is tamed by $`\omega` and $`\partial_t u - X_{K_t}` does not vanish, and $`W` a
+  neighbourhood of $`u(O)`. An element of $`L^2(U, V)` orthogonal to the range of $`D_u` and to the
+  almost complex variations supported in $`W` is zero
+  ({forward (full := TauCeti.SymplecticForm.eq_zero_of_mem_orthogonal_range_floerConformalSobolevOperator_of_almostComplex)}`eq_zero_of_mem_orthogonal_range_floerConformalSobolevOperator_of_almostComplex`,
+  in the namespace {name}`TauCeti.SymplecticForm`). This is the weak vanishing theorem for frozen
+  structures
+  ({name (full := TauCeti.SymplecticForm.ae_eq_zero_of_integral_floerLinearization_of_integral_deriv_floerOperator)}`ae_eq_zero_of_integral_floerLinearization_of_integral_deriv_floerOperator`),
+  applied to the variations supported near a single injective point $`z_0 \in O`: there a
+  neighbourhood of $`u z_0` has preimage under $`u` inside a compact neighbourhood of $`z_0` in
+  $`O`, so these variations are compactly supported along $`u` and lie in $`L^2(U, V)` with no
+  integrability hypothesis on $`\partial_t u - X_{K_t}`.
+* *Density and surjectivity.* The range of $`D_u` and the span of these variations are dense in
+  $`L^2(U, V)`, by
+  {forward (full := TauCeti.SymplecticForm.topologicalClosure_range_floerConformalSobolevOperator_sup_span_almostComplexVariationsOn_eq_top)}`topologicalClosure_range_floerConformalSobolevOperator_sup_span_almostComplexVariationsOn_eq_top`;
+  they span it when the range of $`D_u` is closed and of finite codimension
+  ({forward (full := TauCeti.SymplecticForm.range_floerConformalSobolevOperator_sup_span_almostComplexVariationsOn_eq_top)}`range_floerConformalSobolevOperator_sup_span_almostComplexVariationsOn_eq_top`),
+  and then finitely many variations suffice
+  ({forward (full := TauCeti.SymplecticForm.exists_finset_subset_almostComplexVariationsOn_range_sup_span_eq_top)}`exists_finset_subset_almostComplexVariationsOn_range_sup_span_eq_top`),
+  all in the namespace {name}`TauCeti.SymplecticForm`.
 
-That the injective points of a simple curve form a dense open set is not proved here: the set `O`
+That the injective points of a simple curve form a dense open set is not proved here: the set $`O`
 is a hypothesis.
 
-The target is a finite-dimensional real inner product space `V` with a symplectic form `ω`; the
-inner product identifies `L²(U, V)` with its dual, and need not be related to `ω`.
+The target is a finite-dimensional real inner product space $`V` with a symplectic form $`\omega`;
+the inner product identifies $`L^2(U, V)` with its dual, and need not be related to $`\omega`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Proposition 3.2.1, Lemma 3.2.2 and Section 8.1, on the
   surjectivity of the universal linearized operator, on variations of the almost complex structure
   at injective points and on Hamiltonian perturbations.
@@ -124,10 +135,11 @@ section Variations
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Hamiltonian variations along a map are in `Lᵖ`.** For a `C¹` family `δK` of Hamiltonians
-with compact support in `(ℝ × ℝ) × V`, and a map `u` continuous on a measurable set `U`, the field
-`z ↦ X_{δK z}(u z)` along `u` is in `Lᵖ` on `U` for every `p`: it is continuous on `U`, bounded,
-and vanishes outside the compact projection of the support of `δK`. -/
+/-- *Hamiltonian variations along a map are in $`L^p`.* For a $`C^1` family {lean}`δK` of
+Hamiltonians with compact support in $`(\mathbb{R} \times \mathbb{R}) \times V`, and a map {lean}`u`
+continuous on a measurable set {lean}`U`, the field $`z \mapsto X_{\delta K(z)}(u(z))` along
+{lean}`u` is in $`L^p` on {lean}`U` for every {lean}`p`: it is continuous on {lean}`U`, bounded, and
+vanishes outside the compact projection of the support of {lean}`δK`. -/
 theorem memLp_hamiltonianVectorField_comp (ω : SymplecticForm V) {δK : ℝ × ℝ → V → ℝ}
     (hδK : ContDiff ℝ 1 (uncurry δK)) (hc : HasCompactSupport (uncurry δK))
     {U : Set (ℝ × ℝ)} (hU : MeasurableSet U) {u : ℝ × ℝ → V} (hu : ContinuousOn u U)
@@ -151,11 +163,12 @@ theorem memLp_hamiltonianVectorField_comp (ω : SymplecticForm V) {δK : ℝ × 
 
 variable (ω : SymplecticForm V) (U : Set (ℝ × ℝ)) (u : ℝ × ℝ → V) (W : Set ((ℝ × ℝ) × V))
 
-/-- The **Hamiltonian variations** of the Floer operator along `u` on `U`, for perturbations
-supported in `W ⊆ (ℝ × ℝ) × V`: the `L²` classes on `U` of the fields `-X_{δK}(u)` for smooth
-families `δK` of Hamiltonians with compact support in `W`. The field `-X_{δK}(u)` is the change
-of the Floer operator when `δK` is added to the `ds` component of the perturbation
-(`TauCeti.SymplecticForm.floerOperator_add_const_mul_left`). -/
+/-- The *Hamiltonian variations* of the Floer operator along {lean}`u` on {lean}`U`, for
+perturbations supported in $`W \subseteq (\mathbb{R} \times \mathbb{R}) \times V`: the $`L^2`
+classes on {lean}`U` of the fields $`-X_{\delta K}(u)` for smooth families $`\delta K` of
+Hamiltonians with compact support in {lean}`W`. The field $`-X_{\delta K}(u)` is the change of the
+Floer operator when $`\delta K` is added to the $`ds` component of the perturbation
+({name}`TauCeti.SymplecticForm.floerOperator_add_const_mul_left`). -/
 def hamiltonianVariationsOn : Set (Lp V 2 (volume.restrict U)) :=
   {g | ∃ δK : ℝ × ℝ → V → ℝ, ContDiff ℝ (⊤ : ℕ∞) (uncurry δK) ∧
     HasCompactSupport (uncurry δK) ∧ tsupport (uncurry δK) ⊆ W ∧
@@ -171,15 +184,15 @@ theorem mem_hamiltonianVariationsOn_iff {g : Lp V 2 (volume.restrict U)} :
           (g : ℝ × ℝ → V) =ᵐ[volume.restrict U] fun z ↦ -ω.hamiltonianVectorField (δK z) (u z) :=
   Iff.rfl
 
-/-- The Hamiltonian variations grow with the set `W` in which the variations are supported. -/
+/-- The Hamiltonian variations grow with the set {lean}`W` in which the variations are supported. -/
 theorem hamiltonianVariationsOn_mono {W' : Set ((ℝ × ℝ) × V)} (hW : W ⊆ W') :
     ω.hamiltonianVariationsOn U u W ⊆ ω.hamiltonianVariationsOn U u W' :=
   fun _ ⟨δK, hδK, hc, hs, hg⟩ ↦ ⟨δK, hδK, hc, hs.trans hW, hg⟩
 
-/-- **Every variation gives a Hamiltonian variation.** For a smooth family `δK` with compact
-support in `W`, the `L²` class of `-X_{δK}(u)` on `U` is a Hamiltonian variation. The field is in
-`L²` on `U` when `u` is continuous on `U`
-(`TauCeti.SymplecticForm.memLp_hamiltonianVectorField_comp`). -/
+/-- *Every variation gives a Hamiltonian variation.* For a smooth family {lean}`δK` with compact
+support in {lean}`W`, the $`L^2` class of $`-X_{\delta K}(u)` on {lean}`U` is a Hamiltonian
+variation. The field is in $`L^2` on {lean}`U` when {lean}`u` is continuous on {lean}`U`
+({name}`TauCeti.SymplecticForm.memLp_hamiltonianVectorField_comp`). -/
 theorem toLp_mem_hamiltonianVariationsOn {δK : ℝ × ℝ → V → ℝ}
     (hδK : ContDiff ℝ (⊤ : ℕ∞) (uncurry δK)) (hc : HasCompactSupport (uncurry δK))
     (hW : tsupport (uncurry δK) ⊆ W)
@@ -193,12 +206,13 @@ section AlmostComplexVariations
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- The **almost complex variations** of the Floer operator along `u` on `U`, for a frozen almost
-complex structure `J`, a time component `K_t` of the perturbation, and variations of class `Cⁿ`
-supported in `W ⊆ V`: the `L²` classes on `U` of the fields `Y(u)(∂ₜu - X_{K_t}(u))` for compactly
-supported `Cⁿ` fields `Y` of endomorphisms with support in `W` and `Y x` in the compatible tangent
-space of `J x`. The field `Y(u)(∂ₜu - X_{K_t}(u))` is the derivative of the Floer operator along
-the line of structures `J + τ Y` (`TauCeti.SymplecticForm.hasDerivAt_floerOperator_add_smul`). -/
+/-- The *almost complex variations* of the Floer operator along {lean}`u` on {lean}`U`, for a frozen
+almost complex structure {lean}`J`, a time component $`K_t` of the perturbation, and variations of
+class $`C^n` supported in $`W \subseteq V`: the $`L^2` classes on {lean}`U` of the fields
+$`Y(u)(\partial_t u - X_{K_t}(u))` for compactly supported $`C^n` fields $`Y` of endomorphisms with
+support in {lean}`W` and $`Y(x)` in the compatible tangent space of $`J(x)`. The field
+$`Y(u)(\partial_t u - X_{K_t}(u))` is the derivative of the Floer operator along the line of
+structures $`J + \tau Y` ({name}`TauCeti.SymplecticForm.hasDerivAt_floerOperator_add_smul`). -/
 def almostComplexVariationsOn (ω : SymplecticForm V) (U : Set (ℝ × ℝ)) (u : ℝ × ℝ → V)
     (J : V → AlmostComplexStructure V) (Kt : ℝ × ℝ → V → ℝ) (n : ℕ∞) (W : Set V) :
     Set (Lp V 2 (volume.restrict U)) :=
@@ -219,16 +233,18 @@ theorem mem_almostComplexVariationsOn_iff {g : Lp V 2 (volume.restrict U)} :
             Y (u z) (fderiv ℝ u z stdComplexLineImag - ω.hamiltonianVectorField (Kt z) (u z)) :=
   Iff.rfl
 
-/-- The almost complex variations grow with the set `W` in which the variations are supported. -/
+/-- The almost complex variations grow with the set {lean}`W` in which the variations are supported.
+-/
 theorem almostComplexVariationsOn_mono {W' : Set V} (hW : W ⊆ W') :
     ω.almostComplexVariationsOn U u J Kt n W ⊆ ω.almostComplexVariationsOn U u J Kt n W' :=
   fun _ ⟨Y, hY, hc, hs, hm, hg⟩ ↦ ⟨Y, hY, hc, hs.trans hW, hm, hg⟩
 
-/-- **Every variation gives an almost complex variation.** For a compactly supported `Cⁿ` field
-`Y` of compatible variations of `J` with support in `W`, the `L²` class of `Y(u)(∂ₜu - X_{K_t}(u))`
-on `U`, when this field is in `L²` on `U`, is an almost complex variation. The field is in `L²`
-on `U` when the preimage of the support of `Y` under `u` lies in a compact subset of `U`
-(`TauCeti.SymplecticForm.memLp_almostComplexVariation_of_preimage_subset`). -/
+/-- *Every variation gives an almost complex variation.* For a compactly supported $`C^n` field
+{lean}`Y` of compatible variations of {lean}`J` with support in {lean}`W`, the $`L^2` class of
+$`Y(u)(\partial_t u - X_{K_t}(u))` on {lean}`U`, when this field is in $`L^2` on {lean}`U`, is an
+almost complex variation. The field is in $`L^2` on {lean}`U` when the preimage of the support of
+{lean}`Y` under {lean}`u` lies in a compact subset of {lean}`U`
+({forward}`TauCeti.SymplecticForm.memLp_almostComplexVariation_of_preimage_subset`). -/
 theorem toLp_mem_almostComplexVariationsOn {Y : V → V →L[ℝ] V} (hY : ContDiff ℝ n Y)
     (hc : HasCompactSupport Y) (hW : tsupport Y ⊆ W)
     (hm : ∀ x, (Y x : Module.End ℝ V) ∈ ω.compatibleTangentSpace (J x))
@@ -238,10 +254,10 @@ theorem toLp_mem_almostComplexVariationsOn {Y : V → V →L[ℝ] V} (hY : ContD
     hX.toLp _ ∈ ω.almostComplexVariationsOn U u J Kt n W :=
   ⟨Y, hY, hc, hW, hm, hX.coeFn_toLp⟩
 
-/-- A variation `Y(u)(∂ₜu - X_{K_t}(u))` is in `L²` on an open set `U` on which `u` is `C¹` and
-`K_t` is `C²` along the graph of `u`, when the continuous field `Y` is supported in a set whose
-preimage under `u` lies in a compact subset `N` of `U`: the field is continuous on `U` and vanishes
-on `U` off `N`. -/
+/-- A variation $`Y(u)(\partial_t u - X_{K_t}(u))` is in $`L^2` on an open set {lean}`U` on which
+{lean}`u` is $`C^1` and $`K_t` is $`C^2` along the graph of {lean}`u`, when the continuous field
+{lean}`Y` is supported in a set whose preimage under {lean}`u` lies in a compact subset {lean}`N` of
+{lean}`U`: the field is continuous on {lean}`U` and vanishes on {lean}`U` off {lean}`N`. -/
 theorem memLp_almostComplexVariation_of_preimage_subset (hU : IsOpen U)
     (hKt : ∀ z ∈ U, ContDiffAt ℝ 2 (uncurry Kt) (z, u z)) (hu : ∀ z ∈ U, ContDiffAt ℝ 1 u z)
     {Y : V → V →L[ℝ] V} (hY : Continuous Y) {N : Set (ℝ × ℝ)} (hN : IsCompact N) (hNU : N ⊆ U)
@@ -278,13 +294,15 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 variable {ω : SymplecticForm V} {U : Set (ℝ × ℝ)} {ρ : ℝ × ℝ → ℝ}
   {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
 
-/-- The covector field `⟪h, ·⟫` on `U` of an element `h` of `L²(U, V)`, extended by zero. -/
+/-- The covector field $`\langle h, \cdot \rangle` on {lean}`U` of an element {lean}`h` of
+$`L^2(U, V)`, extended by zero. -/
 private abbrev innerField (U : Set (ℝ × ℝ)) (h : Lp V 2 (volume.restrict U)) :
     ℝ × ℝ → V →L[ℝ] ℝ :=
   U.indicator fun z ↦ innerSL ℝ (h z)
 
 omit [FiniteDimensional ℝ V] in
-/-- Integrating a field `X` against `⟪h, ·⟫` is integrating `⟪h, X⟫` over `U`. -/
+/-- Integrating a field {lean}`X` against $`\langle h, \cdot \rangle` is integrating
+$`\langle h, X \rangle` over {lean}`U`. -/
 private theorem integral_innerField_apply (hU : MeasurableSet U) (h : Lp V 2 (volume.restrict U))
     (X : ℝ × ℝ → V) : ∫ z, innerField U h z (X z) = ∫ z in U, ⟪h z, X z⟫_ℝ := by
   rw [← integral_indicator hU]
@@ -292,16 +310,18 @@ private theorem integral_innerField_apply (hU : MeasurableSet U) (h : Lp V 2 (vo
   by_cases hz : z ∈ U <;> simp [hz]
 
 omit [FiniteDimensional ℝ V] in
-/-- The covector field `⟪h, ·⟫` of `h ∈ L²(U, V)` is locally `L²` on `U`. -/
+/-- The covector field $`\langle h, \cdot \rangle` of $`h \in L^2(U, V)` is locally $`L^2` on
+{lean}`U`. -/
 private theorem memLpLoc_innerField (hU : MeasurableSet U) (h : Lp V 2 (volume.restrict U)) :
     MemLpLoc 2 U (innerField U h) :=
   ((Lp.memLp h).memLpLoc.clm_comp (innerSL ℝ)).congr_ae
     (indicator_ae_eq_restrict hU.nullMeasurableSet).symm
 
-/-- **Elements orthogonal to the range are weak cokernel elements.** When the coefficient field of
-the linearized operator on conformal jets is essentially bounded on `U`, an element `h ∈ L²(U, V)`
-orthogonal to the range of the realization `D_u : W^{1,2}_0(U, V) → L²(U, V)` annihilates `D_u ξ`
-for every test section `ξ` on `U`: `∫_U ⟪h, D_u ξ⟫ = 0`. -/
+/-- *Elements orthogonal to the range are weak cokernel elements.* When the coefficient field of the
+linearized operator on conformal jets is essentially bounded on {lean}`U`, an element
+$`h \in L^2(U, V)` orthogonal to the range of the realization $`D_u : W^{1,2}_0(U, V) \to L^2(U, V)`
+annihilates $`D_u \xi` for every test section {lean}`ξ` on {lean}`U`:
+$`\int_U \langle h, D_u \xi \rangle = 0`. -/
 theorem setIntegral_inner_floerLinearization_eq_zero_of_mem_orthogonal_range
     (hρ : IsWeight U ρ)
     (hM : MemLp (ω.floerConformalJetCoeff ρ J Ks Kt u) ∞ (volume.restrict U))
@@ -316,13 +336,14 @@ theorem setIntegral_inner_floerLinearization_eq_zero_of_mem_orthogonal_range
   exact integral_congr_ae ((floerConformalSobolevOperator_toLp_jet_ae_eq ω hρ hM hξ).mono
     fun z hz ↦ congrArg (fun v ↦ ⟪h z, v⟫_ℝ) hz.symm)
 
-/-- **Elements orthogonal to the range are regular.** Let `J` be `C³` with `J(z, u z)² = -1` and the
-Hamiltonians `K_s`, `K_t` be `C⁴` at the points `(z, u z)` of the graph of a map `u` which is `C³`
-on `U`, and let the coefficient field of the linearized operator on conformal jets be essentially
-bounded on `U`. Every element `h ∈ L²(U, V)` orthogonal to the range of the realization
-`D_u : W^{1,2}_0(U, V) → L²(U, V)` is represented on `U` by a covector field `η` which is `C²` on
-`U`: `⟪h, ·⟫ = η` almost everywhere on `U`, and `η` is annihilated by the formal adjoint,
-`D_u^* η = 0` on `U`. -/
+/-- *Elements orthogonal to the range are regular.* Let {lean}`J` be $`C^3` with $`J(z, u z)^2 = -1`
+and the Hamiltonians $`K_s`, $`K_t` be $`C^4` at the points $`(z, u(z))` of the graph of a map
+{lean}`u` which is $`C^3` on {lean}`U`, and let the coefficient field of the linearized operator on
+conformal jets be essentially bounded on {lean}`U`. Every element $`h \in L^2(U, V)` orthogonal to
+the range of the realization $`D_u : W^{1,2}_0(U, V) \to L^2(U, V)` is represented on {lean}`U` by a
+covector field $`\eta` which is $`C^2` on {lean}`U`: $`\langle h, \cdot \rangle = \eta` almost
+everywhere on {lean}`U`, and $`\eta` is annihilated by the formal adjoint, $`D_u^* \eta = 0` on
+{lean}`U`. -/
 theorem exists_contDiffOn_ae_eq_forall_floerLinearizationAdjoint_eq_zero (hρ : IsWeight U ρ)
     (hJ : ∀ z ∈ U, ContDiffAt ℝ 3 (uncurry J) (z, u z))
     (hJJ : ∀ z ∈ U, J z (u z) ∘L J z (u z) = -ContinuousLinearMap.id ℝ V)
@@ -387,14 +408,14 @@ theorem exists_contDiffOn_ae_eq_forall_floerLinearizationAdjoint_eq_zero (hρ : 
   ext v
   exact hv v hz
 
-/-- **Hamiltonian variations detect the cokernel of the linearized Floer operator on
-`W^{1,2}`.** Let `U` be a connected open set with a conformal weight `ρ`, let `J` be `C²` with
-`J(z, u z)² = -1` and the Hamiltonians `K_s`, `K_t` be `C³` near the graph of a map `u` which is
-`C²` on `U`, and let the coefficient field of the linearized operator on conformal jets be
-essentially bounded on `U`, so that `D_u : W^{1,2}_0(U, V) → L²(U, V)` realizes the linearized
-Floer operator. Let `W` be a neighbourhood of the graph of `u` over a nonempty open set `O ⊆ U`. An
-element `h ∈ L²(U, V)` orthogonal to the range of `D_u` and to the Hamiltonian variations supported
-in `W` is zero. -/
+/-- *Hamiltonian variations detect the cokernel of the linearized Floer operator on $`W^{1,2}`.* Let
+{lean}`U` be a connected open set with a conformal weight {lean}`ρ`, let {lean}`J` be $`C^2` with
+$`J(z, u z)^2 = -1` and the Hamiltonians $`K_s`, $`K_t` be $`C^3` near the graph of a map {lean}`u`
+which is $`C^2` on {lean}`U`, and let the coefficient field of the linearized operator on conformal
+jets be essentially bounded on {lean}`U`, so that $`D_u : W^{1,2}_0(U, V) \to L^2(U, V)` realizes
+the linearized Floer operator. Let {lean}`W` be a neighbourhood of the graph of {lean}`u` over a
+nonempty open set $`O \subseteq U`. An element $`h \in L^2(U, V)` orthogonal to the range of $`D_u`
+and to the Hamiltonian variations supported in {lean}`W` is zero. -/
 theorem eq_zero_of_mem_orthogonal_range_floerConformalSobolevOperator (hρ : IsWeight U ρ)
     (hUc : IsPreconnected U) (hJ : ∀ z ∈ U, ContDiffAt ℝ 2 (uncurry J) (z, u z))
     (hJJ : ∀ z ∈ U, J z (u z) ∘L J z (u z) = -ContinuousLinearMap.id ℝ V)
@@ -436,10 +457,10 @@ theorem eq_zero_of_mem_orthogonal_range_floerConformalSobolevOperator (hρ : IsW
       ((hδK.differentiable (by simp) (z, u z)).comp _
         ((differentiableAt_const _).prodMk differentiableAt_id))]
 
-/-- **The universal linearized operator has dense range.** Under the hypotheses of
-`TauCeti.SymplecticForm.eq_zero_of_mem_orthogonal_range_floerConformalSobolevOperator`, the range
-of `D_u : W^{1,2}_0(U, V) → L²(U, V)` and the Hamiltonian variations supported in `W` together span
-a dense subspace of `L²(U, V)`. -/
+/-- *The universal linearized operator has dense range.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.eq_zero_of_mem_orthogonal_range_floerConformalSobolevOperator`, the
+range of $`D_u : W^{1,2}_0(U, V) \to L^2(U, V)` and the Hamiltonian variations supported in
+{lean}`W` together span a dense subspace of $`L^2(U, V)`. -/
 theorem
     topologicalClosure_range_floerConformalSobolevOperator_sup_span_hamiltonianVariationsOn_eq_top
     (hρ : IsWeight U ρ) (hUc : IsPreconnected U)
@@ -456,10 +477,11 @@ theorem
   exact fun h hh ↦ eq_zero_of_mem_orthogonal_range_floerConformalSobolevOperator hρ hUc hJ hJJ
     hKs hKt hu hM hO hOne hOU hW hh.1 hh.2
 
-/-- **The universal linearized operator is onto.** Under the hypotheses of
-`TauCeti.SymplecticForm.eq_zero_of_mem_orthogonal_range_floerConformalSobolevOperator`, if
-the range of `D_u : W^{1,2}_0(U, V) → L²(U, V)` is closed and of finite codimension, as when `D_u`
-is Fredholm, then this range and the Hamiltonian variations supported in `W` span `L²(U, V)`. -/
+/-- *The universal linearized operator is onto.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.eq_zero_of_mem_orthogonal_range_floerConformalSobolevOperator`, if the
+range of $`D_u : W^{1,2}_0(U, V) \to L^2(U, V)` is closed and of finite codimension, as when $`D_u`
+is Fredholm, then this range and the Hamiltonian variations supported in {lean}`W` span
+$`L^2(U, V)`. -/
 theorem range_floerConformalSobolevOperator_sup_span_hamiltonianVariationsOn_eq_top
     (hρ : IsWeight U ρ) (hUc : IsPreconnected U)
     (hJ : ∀ z ∈ U, ContDiffAt ℝ 2 (uncurry J) (z, u z))
@@ -484,12 +506,11 @@ theorem range_floerConformalSobolevOperator_sup_span_hamiltonianVariationsOn_eq_
     topologicalClosure_range_floerConformalSobolevOperator_sup_span_hamiltonianVariationsOn_eq_top
       hρ hUc hJ hJJ hKs hKt hu hM hO hOne hOU hW
 
-/-- **Finitely many Hamiltonian variations make the linearized operator onto.** Under the
-hypotheses of
-`TauCeti.SymplecticForm.eq_zero_of_mem_orthogonal_range_floerConformalSobolevOperator`, if
-the range of `D_u : W^{1,2}_0(U, V) → L²(U, V)` is closed and of finite codimension, as when `D_u`
-is Fredholm, then finitely many Hamiltonian variations supported in `W` span `L²(U, V)` together
-with the range of `D_u`. -/
+/-- *Finitely many Hamiltonian variations make the linearized operator onto.* Under the hypotheses
+of {name}`TauCeti.SymplecticForm.eq_zero_of_mem_orthogonal_range_floerConformalSobolevOperator`, if
+the range of $`D_u : W^{1,2}_0(U, V) \to L^2(U, V)` is closed and of finite codimension, as when
+$`D_u` is Fredholm, then finitely many Hamiltonian variations supported in {lean}`W` span
+$`L^2(U, V)` together with the range of $`D_u`. -/
 theorem exists_finset_subset_hamiltonianVariationsOn_range_sup_span_eq_top
     (hρ : IsWeight U ρ) (hUc : IsPreconnected U)
     (hJ : ∀ z ∈ U, ContDiffAt ℝ 2 (uncurry J) (z, u z))
@@ -518,16 +539,17 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 variable {ω : SymplecticForm V} {U : Set (ℝ × ℝ)} {ρ : ℝ × ℝ → ℝ}
   {J : V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V} {n : ℕ∞}
 
-/-- **Variations of a frozen almost complex structure detect the cokernel of the linearized Floer
-operator on `W^{1,2}`.** Let `U` be a connected open set with a conformal weight `ρ`, let `J` be a
-frozen `Cⁿ` family of complex structures preserving `ω`, with `2 ≤ n`, and let the Hamiltonians
-`K_s`, `K_t` be `C³` near the graph of a map `u` which is `C²` on `U`. Let the coefficient field of
-the linearized operator on conformal jets be essentially bounded on `U`, so that
-`D_u : W^{1,2}_0(U, V) → L²(U, V)` realizes the linearized Floer operator. Suppose that on a
-nonempty open set `O ⊆ U` every point `z` is an injective point of `u`, with `J` tamed by `ω` at
-`u z` and `∂ₜu - X_{K_t} ≠ 0` at `z`, and let `W` be a neighbourhood of `u(O)`. An element
-`h ∈ L²(U, V)` orthogonal to the range of `D_u` and to the almost complex variations of class `Cⁿ`
-supported in `W` is zero. -/
+/-- *Variations of a frozen almost complex structure detect the cokernel of the linearized Floer
+operator on $`W^{1,2}`.* Let {lean}`U` be a connected open set with a conformal weight {lean}`ρ`,
+let {lean}`J` be a frozen $`C^n` family of complex structures preserving {lean}`ω`, with $`2 \le n`,
+and let the Hamiltonians $`K_s`, $`K_t` be $`C^3` near the graph of a map {lean}`u` which is $`C^2`
+on {lean}`U`. Let the coefficient field of the linearized operator on conformal jets be essentially
+bounded on {lean}`U`, so that $`D_u : W^{1,2}_0(U, V) \to L^2(U, V)` realizes the linearized Floer
+operator. Suppose that on a nonempty open set $`O \subseteq U` every point $`z` is an injective
+point of {lean}`u`, with {lean}`J` tamed by {lean}`ω` at $`u(z)` and $`\partial_t u - X_{K_t} \ne 0`
+at $`z`, and let {lean}`W` be a neighbourhood of $`u(O)`. An element $`h \in L^2(U, V)` orthogonal
+to the range of $`D_u` and to the almost complex variations of class $`C^n` supported in {lean}`W`
+is zero. -/
 theorem eq_zero_of_mem_orthogonal_range_floerConformalSobolevOperator_of_almostComplex
     (hρ : IsWeight U ρ) (hUc : IsPreconnected U)
     (hJ : ContDiff ℝ n fun x ↦ LinearMap.toContinuousLinearMap (J x).toLinearMap) (hn : 2 ≤ n)
@@ -588,11 +610,11 @@ theorem eq_zero_of_mem_orthogonal_range_floerConformalSobolevOperator_of_almostC
     filter_upwards [hX.coeFn_toLp] with z hz
     rw [hz]
 
-/-- **Variations of a frozen almost complex structure give the linearized operator dense range.**
+/-- *Variations of a frozen almost complex structure give the linearized operator dense range.*
 Under the hypotheses of
-`eq_zero_of_mem_orthogonal_range_floerConformalSobolevOperator_of_almostComplex`,
-the range of `D_u : W^{1,2}_0(U, V) → L²(U, V)` and the almost complex variations supported in `W`
-together span a dense subspace of `L²(U, V)`. -/
+{name}`eq_zero_of_mem_orthogonal_range_floerConformalSobolevOperator_of_almostComplex`, the range of
+$`D_u : W^{1,2}_0(U, V) \to L^2(U, V)` and the almost complex variations supported in {lean}`W`
+together span a dense subspace of $`L^2(U, V)`. -/
 theorem
     topologicalClosure_range_floerConformalSobolevOperator_sup_span_almostComplexVariationsOn_eq_top
     (hρ : IsWeight U ρ) (hUc : IsPreconnected U)
@@ -613,12 +635,12 @@ theorem
   exact fun h hh ↦ eq_zero_of_mem_orthogonal_range_floerConformalSobolevOperator_of_almostComplex
     hρ hUc hJ hn hJω hKs hKt hu hM hO hOne hOU hJ₀ hinj hξ₀ hW hh.1 hh.2
 
-/-- **Variations of a frozen almost complex structure make the linearized operator onto.** Under
+/-- *Variations of a frozen almost complex structure make the linearized operator onto.* Under
 the hypotheses of
-`eq_zero_of_mem_orthogonal_range_floerConformalSobolevOperator_of_almostComplex`,
-if the range of `D_u : W^{1,2}_0(U, V) → L²(U, V)` is closed and of finite codimension, as when
-`D_u` is Fredholm, then this range and the almost complex variations supported in `W` span
-`L²(U, V)`. -/
+{name}`eq_zero_of_mem_orthogonal_range_floerConformalSobolevOperator_of_almostComplex`,
+if the range of $`D_u : W^{1,2}_0(U, V) \to L^2(U, V)` is closed and of finite codimension, as when
+$`D_u` is Fredholm, then this range and the almost complex variations supported in {lean}`W` span
+$`L^2(U, V)`. -/
 theorem range_floerConformalSobolevOperator_sup_span_almostComplexVariationsOn_eq_top
     (hρ : IsWeight U ρ) (hUc : IsPreconnected U)
     (hJ : ContDiff ℝ n fun x ↦ LinearMap.toContinuousLinearMap (J x).toLinearMap) (hn : 2 ≤ n)
@@ -650,12 +672,12 @@ theorem range_floerConformalSobolevOperator_sup_span_almostComplexVariationsOn_e
     topologicalClosure_range_floerConformalSobolevOperator_sup_span_almostComplexVariationsOn_eq_top
       hρ hUc hJ hn hJω hKs hKt hu hM hO hOne hOU hJ₀ hinj hξ₀ hW
 
-/-- **Finitely many variations of a frozen almost complex structure make the linearized operator
-onto.** Under the hypotheses of
-`eq_zero_of_mem_orthogonal_range_floerConformalSobolevOperator_of_almostComplex`,
-if the range of `D_u : W^{1,2}_0(U, V) → L²(U, V)` is closed and of finite codimension, as when
-`D_u` is Fredholm, then finitely many almost complex variations supported in `W` span `L²(U, V)`
-together with the range of `D_u`. -/
+/-- *Finitely many variations of a frozen almost complex structure make the linearized operator
+onto.* Under the hypotheses of
+{name}`eq_zero_of_mem_orthogonal_range_floerConformalSobolevOperator_of_almostComplex`, if the range
+of $`D_u : W^{1,2}_0(U, V) \to L^2(U, V)` is closed and of finite codimension, as when $`D_u` is
+Fredholm, then finitely many almost complex variations supported in {lean}`W` span $`L^2(U, V)`
+together with the range of $`D_u`. -/
 theorem exists_finset_subset_almostComplexVariationsOn_range_sup_span_eq_top
     (hρ : IsWeight U ρ) (hUc : IsPreconnected U)
     (hJ : ContDiff ℝ n fun x ↦ LinearMap.toContinuousLinearMap (J x).toLinearMap) (hn : 2 ≤ n)
