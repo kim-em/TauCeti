@@ -10,46 +10,53 @@ public import TauCeti.Analysis.SpecialFunctions.Elliptic.Uniformization
 public import TauCeti.NumberTheory.ModularForms.DedekindEta.LimitFormula
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Covolume
 import TauCeti.NumberTheory.ModularForms.DedekindEta.LogPeriod.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kronecker's first limit formula for a lattice
 
-For a lattice `Λ ⊂ ℂ` of area `A = covolume Λ`, the real Epstein zeta function
+For a lattice $`\Lambda \subset \mathbb{C}` of area $`A = \operatorname{covolume}(\Lambda)`, the
+real Epstein zeta function
 
-`E(Λ, s) = ∑_{0 ≠ l ∈ Λ} (A / |l|²) ^ s`
+$`E(\Lambda, s) = \sum_{0 \ne l \in \Lambda} (A / |l|^2)^s`
 
-converges for `s > 1` (`PeriodPair.hasSum_epsteinZeta`). Kronecker's first limit formula gives
-its expansion at the pole in terms of the area and of the discriminant `Δ(Λ) = g₂³ - 27 g₃²` of
-the Weierstrass invariants of `Λ`:
+converges for $`s > 1` ({name}`PeriodPair.hasSum_epsteinZeta`). Kronecker's first limit formula
+gives its expansion at the pole in terms of the area and of the discriminant
+$`\Delta(\Lambda) = g_2^3 - 27 g_3^2` of the Weierstrass invariants of $`\Lambda`:
 
-`E(Λ, s) = π / (s - 1) + π (2 γ - log (A / π²) - log |Δ(Λ)| / 6) + o(1)` as `s → 1⁺`,
+$`E(\Lambda, s) = \pi / (s - 1) + \pi (2 \gamma - \log (A / \pi^2) - \log |\Delta(\Lambda)| / 6) + o(1)`
+as $`s \to 1^+`,
 
-with `γ` Euler's constant. Both `E(Λ, s)` and the constant term only depend on the homothety class
-of `Λ`. Through Kronecker's formula for `ℤ τ + ℤ` (`UpperHalfPlane.tendsto_epsteinZeta_sub`) this
-expresses the logarithmic period `log (4 π Im τ |η(τ)|⁴)` through the area and the discriminant,
-which is the form in which the constant term enters the Chowla–Selberg formula.
+with $`\gamma` Euler's constant. Both $`E(\Lambda, s)` and the constant term only depend on the
+homothety class of $`\Lambda`. Through Kronecker's formula for $`\mathbb{Z} \tau + \mathbb{Z}`
+({name}`UpperHalfPlane.tendsto_epsteinZeta_sub`) this expresses the logarithmic period
+$`\log (4 \pi \operatorname{Im} \tau |\eta(\tau)|^4)` through the area and the discriminant, which
+is the form in which the constant term enters the Chowla–Selberg formula.
 
 ## Main results
 
-* `UpperHalfPlane.epsteinZeta_periodPair`: for `Λ = ℤ τ + ℤ`, `E(Λ, s)` is
-  `UpperHalfPlane.epsteinZeta τ`.
-* `PeriodPair.tendsto_epsteinZeta_sub`: **Kronecker's first limit formula** for a lattice.
-* `PeriodPair.tendsto_sub_one_mul_epsteinZeta`: the residue `π` at `s = 1`.
-* `PeriodPair.hasDerivWithinAt_update_sub_one_mul_rpow_mul_epsteinZeta`: the same formula as a
-  one-sided expansion: for `k > 0`, the function equal to
-  `(s - 1) ∑_{0 ≠ l ∈ Λ} (|l|² / (k A)) ^ (-s) = (s - 1) k ^ s E(Λ, s)` for `s ≠ 1` and to `π k` at
-  `s = 1` has right derivative `π k (2 γ - log (A / (k π²)) - log |Δ(Λ)| / 6)` at `1`.
+* {forward}`UpperHalfPlane.epsteinZeta_periodPair`: for $`\Lambda = \mathbb{Z} \tau + \mathbb{Z}`,
+  $`E(\Lambda, s)` is {forward_lean}`UpperHalfPlane.epsteinZeta τ`.
+* {forward}`PeriodPair.tendsto_epsteinZeta_sub`: *Kronecker's first limit formula* for a lattice.
+* {forward}`PeriodPair.tendsto_sub_one_mul_epsteinZeta`: the residue $`\pi` at $`s = 1`.
+* {forward}`PeriodPair.hasDerivWithinAt_update_sub_one_mul_rpow_mul_epsteinZeta`: the same formula
+  as a one-sided expansion: for $`k > 0`, the function equal to
+  $`(s - 1) \sum_{0 \ne l \in \Lambda} (|l|^2 / (k A))^{-s} = (s - 1) k^s E(\Lambda, s)` for
+  $`s \ne 1` and to $`\pi k` at $`s = 1` has right derivative
+  $`\pi k (2 \gamma - \log (A / (k \pi^2)) - \log |\Delta(\Lambda)| / 6)` at $`1`.
 
 ## References
 
-The lattice form of the formula, with the area and the discriminant, follows `New.kronecker_limit`
-in the file `src/Lib/CM/KroneckerLimit.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC). Here it is
-deduced from the form for `ℤ τ + ℤ` with the Dedekind eta function, through the expression
-`UpperHalfPlane.logPeriod_eq_of_lattice_eq` of the logarithmic period by the area and the
-discriminant.
+The lattice form of the formula, with the area and the discriminant, follows the source's lemma on
+Kronecker's limit formula in the file src/Lib/CM/KroneckerLimit.lean of grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC). Here it is deduced
+from the form for $`\mathbb{Z} \tau + \mathbb{Z}` with the Dedekind eta function, through the
+expression {name}`UpperHalfPlane.logPeriod_eq_of_lattice_eq` of the logarithmic period by the area
+and the discriminant.
 
-* C. L. Siegel, *Lectures on Advanced Analytic Number Theory*, Tata Institute (1961),
+* C. L. Siegel, _Lectures on Advanced Analytic Number Theory_, Tata Institute (1961),
   Chapter I, Theorem 1.
 -/
 
@@ -62,8 +69,8 @@ open scoped Real UpperHalfPlane
 
 namespace UpperHalfPlane
 
-/-- For the lattice `ℤ τ + ℤ`, the real Epstein zeta function of the period pair `(τ, 1)` is
-`UpperHalfPlane.epsteinZeta τ`. -/
+/-- For the lattice $`\mathbb{Z} \tau + \mathbb{Z}`, the real Epstein zeta function of the period
+pair $`(\tau, 1)` is {lean}`UpperHalfPlane.epsteinZeta τ`. -/
 @[simp]
 theorem epsteinZeta_periodPair (τ : ℍ) : τ.periodPair.epsteinZeta = epsteinZeta τ := by
   ext s
@@ -79,12 +86,12 @@ namespace PeriodPair
 
 variable (L : PeriodPair)
 
-/-- **Kronecker's first limit formula** for a lattice `Λ` of area `A` and discriminant
-`Δ = g₂³ - 27 g₃²`: as `s` decreases to `1`,
+/-- *Kronecker's first limit formula* for a lattice $`\Lambda` of area $`A` and discriminant
+$`\Delta = g_2^3 - 27 g_3^2`: as $`s` decreases to $`1`,
 
-`E(Λ, s) = π / (s - 1) + π (2 γ - log (A / π²) - log |Δ| / 6) + o(1)`,
+$`E(\Lambda, s) = \pi / (s - 1) + \pi (2 \gamma - \log (A / \pi^2) - \log |\Delta| / 6) + o(1)`,
 
-where `γ` is Euler's constant. -/
+where $`\gamma` is Euler's constant. -/
 theorem tendsto_epsteinZeta_sub :
     Tendsto (fun s : ℝ ↦ L.epsteinZeta s - π / (s - 1)) (𝓝[>] 1)
       (𝓝 (π * (2 * Real.eulerMascheroniConstant - Real.log (ZLattice.covolume L.lattice / π ^ 2) -
@@ -98,18 +105,20 @@ theorem tendsto_epsteinZeta_sub :
   push_cast
   ring
 
-/-- The residue of the real Epstein zeta function of a lattice at `s = 1` is `π`. -/
+/-- The residue of the real Epstein zeta function of a lattice at $`s = 1` is $`\pi`. -/
 theorem tendsto_sub_one_mul_epsteinZeta :
     Tendsto (fun s : ℝ ↦ (s - 1) * L.epsteinZeta s) (𝓝[>] 1) (𝓝 π) := by
   obtain ⟨c, τ, h⟩ := L.exists_lattice_eq_smul_periodPair
   rw [epsteinZeta_eq_of_lattice_eq h, epsteinZeta_smul, UpperHalfPlane.epsteinZeta_periodPair]
   exact UpperHalfPlane.tendsto_sub_one_mul_epsteinZeta τ
 
-/-- **Kronecker's first limit formula as a one-sided expansion.** Let `Λ` be a lattice of area `A`
-and discriminant `Δ = g₂³ - 27 g₃²`, and let `k > 0`. The function `F` equal to
-`(s - 1) k ^ s E(Λ, s) = (s - 1) ∑_{0 ≠ l ∈ Λ} (|l|² / (k A)) ^ (-s)` for `s ≠ 1` and to `π k` at
-`s = 1` has right derivative `π k (2 γ - log (A / (k π²)) - log |Δ| / 6)` at `s = 1`; that is,
-`F(s) = π k + π k (2 γ - log (A / (k π²)) - log |Δ| / 6) (s - 1) + o(s - 1)` as `s → 1⁺`. -/
+/-- *Kronecker's first limit formula as a one-sided expansion.* Let $`\Lambda` be a lattice of area
+$`A` and discriminant $`\Delta = g_2^3 - 27 g_3^2`, and let $`k > 0`. The function $`F` equal to
+$`(s - 1) k^s E(\Lambda, s) = (s - 1) \sum_{0 \ne l \in \Lambda} (|l|^2 / (k A))^{-s}` for
+$`s \ne 1` and to $`\pi k` at $`s = 1` has right derivative
+$`\pi k (2 \gamma - \log (A / (k \pi^2)) - \log |\Delta| / 6)` at $`s = 1`; that is,
+$`F(s) = \pi k + \pi k (2 \gamma - \log (A / (k \pi^2)) - \log |\Delta| / 6) (s - 1) + o(s - 1)` as
+$`s \to 1^+`. -/
 theorem hasDerivWithinAt_update_sub_one_mul_rpow_mul_epsteinZeta {k : ℝ} (hk : 0 < k) :
     HasDerivWithinAt
       (Function.update (fun s : ℝ ↦ (s - 1) * (k ^ s * L.epsteinZeta s)) 1 (π * k))

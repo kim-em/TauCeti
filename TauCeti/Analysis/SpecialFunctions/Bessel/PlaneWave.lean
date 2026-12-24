@@ -9,25 +9,34 @@ public import TauCeti.Analysis.SpecialFunctions.Bessel.J.Basic
 public import TauCeti.Geometry.Euclidean.Circle
 public import Mathlib.Analysis.Fourier.AddCircle
 import TauCeti.Analysis.Fourier.Monomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bessel's integral for a plane wave on the circle
 
-Integrating a plane wave against the positive character of order `n` gives the Bessel factor
-`I ^ n * besselJ n (R * r)` times that character evaluated at the direction of translation.
-For a polar motion acting on a Fourier mode, `fourierCoeff_exp_inner_mul_fourier_sub`
+Integrating a plane wave against the positive character of order $`n` gives the Bessel factor
+$`I^n \cdot \operatorname{besselJ}(n, R \cdot r)` times that character evaluated at the direction of
+translation. For a polar motion acting on a Fourier mode,
+{forward (full := TauCeti.fourierCoeff_exp_inner_mul_fourier_sub)}`fourierCoeff_exp_inner_mul_fourier_sub`
 gives the coefficient of the resulting function, including the phase from the rotation.
-`intervalIntegral_exp_inner_fourier` is Bessel's integral as an interval integral over the angles
-from any `a` to `a + 2π`; polar coordinates use `a = −π`.
+{forward (full := TauCeti.intervalIntegral_exp_inner_fourier)}`intervalIntegral_exp_inner_fourier`
+is Bessel's integral as an interval integral over the angles from any $`a` to $`a + 2\pi`; polar
+coordinates use $`a = -\pi`.
 
-The unit vector at an angle is given by `TauCeti.circleSphereHomeomorph`. The measure
-`AddCircle.haarAddCircle` gives the circle mass one.
+The unit vector at an angle is given by {name}`TauCeti.circleSphereHomeomorph`. The measure
+{name}`AddCircle.haarAddCircle` gives the circle mass one.
 
-See Vilenkin and Klimyk, *Representation of Lie Groups and Special Functions*, vol. 1,
-§4.1.3 and §4.1.5. A prior formalization is B. Braams' `lean-SFVK`,
-`SFVK/MotionGroups/MatrixElements.lean`. The form `intervalIntegral_exp_inner_fourier` is
-adapted from `PolarFourier.integral_angularKernel` in `SFVK/MotionGroups/Hankel.lean` of the same
-project, <https://github.com/bjbraams/lean-SFVK>.
+See Vilenkin and Klimyk, _Representation of Lie Groups and Special Functions_, vol. 1, §4.1.3 and
+§4.1.5. A prior formalization is B. Braams'
+[bjbraams/lean-SFVK](https://github.com/bjbraams/lean-SFVK),
+[SFVK/MotionGroups/MatrixElements.lean](https://github.com/bjbraams/lean-SFVK/blob/main/SFVK/MotionGroups/MatrixElements.lean).
+The form
+{forward (full := TauCeti.intervalIntegral_exp_inner_fourier)}`intervalIntegral_exp_inner_fourier`
+is adapted from the source's angular-kernel integral lemma (polar Fourier) in
+[SFVK/MotionGroups/Hankel.lean](https://github.com/bjbraams/lean-SFVK/blob/main/SFVK/MotionGroups/Hankel.lean)
+of the same project, {url}`https://github.com/bjbraams/lean-SFVK`.
 -/
 
 public section
@@ -39,8 +48,8 @@ open scoped Real InnerProductSpace
 
 local instance planeWaveTwoPiPos : Fact (0 < 2 * π) := ⟨Real.two_pi_pos⟩
 
-/-- Bessel's integral for a plane wave of complex frequency `R` in direction `φ`, paired
-with the positive Fourier character of order `n` against Haar probability measure. -/
+/-- Bessel's integral for a plane wave of complex frequency {lean}`R` in direction {lean}`φ`, paired
+with the positive Fourier character of order {lean}`n` against Haar probability measure. -/
 theorem integral_exp_inner_fourier (R : ℂ) (r : ℝ) (φ : AddCircle (2 * π)) (n : ℤ) :
     ∫ ψ, exp (I * R * (⟪r • (circleSphereHomeomorph φ : EuclideanSpace ℝ (Fin 2)),
         (circleSphereHomeomorph ψ : EuclideanSpace ℝ (Fin 2))⟫_ℝ : ℂ)) * AddCircle.fourier n ψ
@@ -56,8 +65,8 @@ theorem integral_exp_inner_fourier (R : ℂ) (r : ℝ) (φ : AddCircle (2 * π))
   push_cast
   field_simp
 
-/-- The `m`-th coefficient of the plane wave times the rotated `n`-th Fourier mode.
-The Bessel order is `n - m`, while rotation by `α` contributes the character of order `-n`. -/
+/-- The {lean}`m`-th coefficient of the plane wave times the rotated {lean}`n`-th Fourier mode. The
+Bessel order is $`n - m`, while rotation by {lean}`α` contributes the character of order $`-n`. -/
 theorem fourierCoeff_exp_inner_mul_fourier_sub (R : ℂ) (r : ℝ) (φ α : AddCircle (2 * π))
     (m n : ℤ) :
     AddCircle.fourierCoeff (fun ψ ↦
@@ -73,8 +82,8 @@ theorem fourierCoeff_exp_inner_mul_fourier_sub (R : ℂ) (r : ℝ) (φ α : AddC
   ring
 
 /-- Bessel's integral for a plane wave as an interval integral over a full period of angles:
-`∫_{a}^{a+2π} e^{iR⟨r e(φ), e(θ)⟩} e^{inθ} dθ = 2π iⁿ e^{inφ} Jₙ(R r)` for every real `a`, with
-`e(θ) = (cos θ, sin θ)`. -/
+$`\int_{a}^{a+2\pi} e^{iR\langle r e(\varphi), e(\theta)\rangle} e^{in\theta}\, d\theta = 2\pi i^{n} e^{in\varphi} J_{n}(R r)`
+for every real {lean}`a`, with $`e(\theta) = (\cos \theta, \sin \theta)`. -/
 theorem intervalIntegral_exp_inner_fourier (a : ℝ) (R : ℂ) (r : ℝ) (φ : AddCircle (2 * π))
     (n : ℤ) :
     ∫ θ in a..a + 2 * π, exp (I * R *

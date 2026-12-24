@@ -8,26 +8,32 @@ module
 public import TauCeti.Analysis.Complex.Circle.Basic
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Descent
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuous homomorphisms out of the circle through `Circle.exp`
+# Continuous homomorphisms out of the circle through {name}`Circle.exp`
 
-Mathlib's exponential `Circle.exp t = e^{it}` is a surjective continuous homomorphism from the
-real line onto the circle with kernel `2πℤ`, and a quotient map. So a continuous homomorphism
-`f : ℝ → G` with `f (2π) = 1` descends to a continuous homomorphism `ψ : Circle → G` with
-`ψ (Circle.exp t) = f t`. This file packages that descent as an instance of
-`ContinuousMonoidHom.liftOfIsQuotientMap` for `Circle.expContinuousMonoidHom`.
+Mathlib's exponential $`\operatorname{Circle.exp}(t) = e^{it}` is a surjective continuous
+homomorphism from the real line onto the circle with kernel $`2\pi\mathbb{Z}`, and a quotient map.
+So a continuous homomorphism $`f : \mathbb{R} \to G` with $`f (2\pi) = 1` descends to a continuous
+homomorphism $`\psi : \operatorname{Circle} \to G` with
+$`\psi(\operatorname{Circle.exp}(t)) = f(t)`. This file packages that descent as an instance of
+{name}`ContinuousMonoidHom.liftOfIsQuotientMap` for {name}`Circle.expContinuousMonoidHom`.
 
 ## Main declarations
 
-* `Circle.isQuotientMap_expContinuousMonoidHom`: `Circle.exp`, packaged as a continuous
-  homomorphism, is a quotient map.
-* `ContinuousMonoidHom.ext_circleExp`: continuous homomorphisms out of the circle agreeing on
-  every `Circle.exp t` are equal.
-* `ContinuousMonoidHom.circleLift`: the continuous homomorphism `Circle →ₜ* G` induced by a
-  continuous homomorphism `Multiplicative ℝ →ₜ* G` that is trivial at `2π`.
-* `ContinuousMonoidHom.circleLift_circleExp`: its value at `Circle.exp t` is `f t`.
-* `ContinuousMonoidHom.circleLift_unique`: it is the only such continuous homomorphism.
+* {forward}`Circle.isQuotientMap_expContinuousMonoidHom`: {name}`Circle.exp`, packaged as a
+  continuous homomorphism, is a quotient map.
+* {forward}`ContinuousMonoidHom.ext_circleExp`: continuous homomorphisms out of the circle agreeing
+  on every {forward_lean}`Circle.exp t` are equal.
+* {forward}`ContinuousMonoidHom.circleLift`: the continuous homomorphism from {name}`Circle` to $`G`
+  induced by a continuous homomorphism from {name}`Multiplicative` $`\mathbb{R}` to $`G` that is
+  trivial at $`2\pi`.
+* {forward}`ContinuousMonoidHom.circleLift_circleExp`: its value at {forward_lean}`Circle.exp t` is
+  $`f(t)`.
+* {forward}`ContinuousMonoidHom.circleLift_unique`: it is the only such continuous homomorphism.
 -/
 
 public section
@@ -38,7 +44,7 @@ open Real
 
 namespace Circle
 
-/-- `Circle.expContinuousMonoidHom` is a quotient map from the real line onto the circle. -/
+/-- {name}`Circle.expContinuousMonoidHom` is a quotient map from the real line onto the circle. -/
 theorem isQuotientMap_expContinuousMonoidHom :
     Topology.IsQuotientMap expContinuousMonoidHom := by
   rw [show ⇑expContinuousMonoidHom = exp ∘ Multiplicative.toAdd from
@@ -52,16 +58,17 @@ namespace ContinuousMonoidHom
 
 variable {G : Type*} [Monoid G] [TopologicalSpace G]
 
-/-- Continuous homomorphisms out of the circle are determined by their values on `Circle.exp t`. -/
+/-- Continuous homomorphisms out of the circle are determined by their values on
+{forward_lean}`Circle.exp t`. -/
 theorem ext_circleExp {ψ φ : Circle →ₜ* G} (h : ∀ t : ℝ, ψ (Circle.exp t) = φ (Circle.exp t)) :
     ψ = φ :=
   ext fun z ↦ by
     obtain ⟨t, rfl⟩ := Circle.exp_surjective z
     exact h t
 
-/-- **Descent through `Circle.exp`.** A continuous homomorphism `f : ℝ → G` with `f (2π) = 1`
-induces the continuous homomorphism `Circle.exp t ↦ f t` from the circle
-(`ContinuousMonoidHom.circleLift_circleExp`). -/
+/-- *Descent through {name}`Circle.exp`.* A continuous homomorphism $`f : \mathbb{R} \to G` with
+$`f (2\pi) = 1` induces the continuous homomorphism $`\operatorname{Circle.exp}(t) \mapsto f(t)`
+from the circle ({forward}`ContinuousMonoidHom.circleLift_circleExp`). -/
 def circleLift (f : Multiplicative ℝ →ₜ* G) (hf : f (.ofAdd (2 * π)) = 1) : Circle →ₜ* G :=
   liftOfIsQuotientMap Circle.expContinuousMonoidHom Circle.isQuotientMap_expContinuousMonoidHom f
     fun t ht ↦ by
@@ -73,15 +80,17 @@ def circleLift (f : Multiplicative ℝ →ₜ* G) (hf : f (.ofAdd (2 * π)) = 1)
         rw [ofAdd_add, map_mul, hf, mul_one]
       rw [← ofAdd_toAdd t, hn, hper.int_mul_eq, ofAdd_zero, map_one]
 
-/-- The descent of `f` through `Circle.exp` sends `Circle.exp t` to `f t`. -/
+/-- The descent of {lean}`f` through {name}`Circle.exp` sends {lean}`Circle.exp t` to {lean}`f t`.
+-/
 @[simp]
 theorem circleLift_circleExp (f : Multiplicative ℝ →ₜ* G) (hf : f (.ofAdd (2 * π)) = 1)
     (t : ℝ) : circleLift f hf (Circle.exp t) = f (.ofAdd t) := by
   rw [← toAdd_ofAdd t, ← Circle.expContinuousMonoidHom_apply, circleLift,
     liftOfIsQuotientMap_comp_apply, toAdd_ofAdd]
 
-/-- **Uniqueness of the descent through `Circle.exp`.** A continuous homomorphism `ψ` out of the
-circle with `ψ (Circle.exp t) = f t` for every `t` is `circleLift f hf`. -/
+/-- *Uniqueness of the descent through {name}`Circle.exp`.* A continuous homomorphism {lean}`ψ` out
+of the circle with $`\psi(\operatorname{Circle.exp}(t)) = f(t)` for every $`t` is
+{lean}`circleLift f hf`. -/
 theorem circleLift_unique (f : Multiplicative ℝ →ₜ* G) (hf : f (.ofAdd (2 * π)) = 1)
     {ψ : Circle →ₜ* G} (h : ∀ t : ℝ, ψ (Circle.exp t) = f (.ofAdd t)) :
     ψ = circleLift f hf :=

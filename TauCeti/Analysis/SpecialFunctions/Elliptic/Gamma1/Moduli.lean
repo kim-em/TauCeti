@@ -11,92 +11,110 @@ public import TauCeti.Analysis.SpecialFunctions.Elliptic.LatticeClassification
 public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Diamond
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Torsion.Basic
 import TauCeti.NumberTheory.ModularForms.EisensteinSeries.GammaSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The complex moduli of elliptic curves with a point of order `N`
+# The complex moduli of elliptic curves with a point of order $`N`
 
-Fix a positive level `N`. A point `z` of the upper half-plane gives the complex elliptic curve
-`E_z = ℂ / (ℤ z + ℤ)`, in its Weierstrass model `y² = x³ - (g₂ / 4) x - g₃ / 4`
-(`PeriodPair.weierstrassCurve`), together with
-the point `P_z` of exact order `N` given by `1 / N`
-(`UpperHalfPlane.pointedWeierstrassCurve`). This file proves that `z ↦ (E_z, P_z)` induces a
-bijection from `Γ₁(N) \ ℍ` onto the isomorphism classes of pairs `(E, P)` of an elliptic curve
-over `ℂ` and a point `P ∈ E(ℂ)` of exact order `N` (`TauCeti.gamma1QuotientEquivExactOrder`). An
-isomorphism of such pairs is a change of variables of Weierstrass curves carrying one marked point
-to the other, so the isomorphism classes are the orbits of the sub-action
-`TauCeti.PointedWeierstrassCurve.exactOrder ℂ N`.
+Fix a positive level $`N`. A point $`z` of the upper half-plane gives the complex elliptic curve
+$`E_z = \mathbb{C} / (\mathbb{Z} z + \mathbb{Z})`, in its Weierstrass model
+$`y^2 = x^3 - (g_2 / 4) x - g_3 / 4` ({name}`PeriodPair.weierstrassCurve`), together with the point
+$`P_z` of exact order $`N` given by $`1 / N` ({name}`UpperHalfPlane.pointedWeierstrassCurve`). This
+file proves that $`z \mapsto (E_z, P_z)` induces a bijection from
+$`\Gamma_1(N) \backslash \mathbb{H}` onto the isomorphism classes of pairs $`(E, P)` of an elliptic
+curve over $`\mathbb{C}` and a point $`P \in E(\mathbb{C})` of exact order $`N`
+({forward}`TauCeti.gamma1QuotientEquivExactOrder`). An isomorphism of such pairs is a change of
+variables of Weierstrass curves carrying one marked point to the other, so the isomorphism classes
+are the orbits of the sub-action {forward_lean}`TauCeti.PointedWeierstrassCurve.exactOrder ℂ N`.
 
-A choice of primitive `N`-th root of unity identifies points of exact order `N` with embeddings
-`μ_N ↪ E[N]`, so this is also the complex moduli description of the `μ_N`-marked curves. It is the
-input that identifies `Γ₁(N) \ ℍ` with the complex points of the modular curve `Y₁(N)`.
+A choice of primitive $`N`-th root of unity identifies points of exact order $`N` with embeddings
+$`\mu_N \hookrightarrow E[N]`, so this is also the complex moduli description of the $`\mu_N`-marked
+curves. It is the input that identifies $`\Gamma_1(N) \backslash \mathbb{H}` with the complex points
+of the modular curve $`Y_1(N)`.
 
-* **Surjectivity.** Every elliptic curve over `ℂ` is a change of variables of some `E_τ`
-  (`WeierstrassCurve.exists_variableChange_smul_weierstrassCurve_periodPair_eq`), and its point
-  of order `N` is then the image of `(m τ + n) / N` with `gcd(m, n)` prime to `N`. Such a pair is
-  congruent modulo `N` to a coprime pair (`TauCeti.EisensteinSeries.nonempty_gammaSet_intCast_iff`),
-  the bottom row of some `γ ∈ SL(2, ℤ)`, and rescaling the lattice by `(c τ + d)⁻¹` carries
-  `(E_τ, (m τ + n) / N)` to `(E_{γ τ}, 1 / N)`.
-* **Injectivity.** A change of variables between lattice curves is a rescaling `u` of the lattices
-  (`PeriodPair.lattice_eq_smul_of_variableChange_smul_eq`), and a rescaling `ℤ z' + ℤ = u (ℤ z + ℤ)`
-  comes from `γ ∈ SL(2, ℤ)` with `γ z' = z` and `u = c z' + d`
-  (`UpperHalfPlane.exists_smul_eq_and_denom_eq_of_lattice_periodPair_eq`). The rescaling carries
-  `1 / N` to `u / N`, which is `1 / N` modulo `ℤ z' + ℤ` exactly when `c ≡ 0` and `d ≡ 1 mod N`,
-  that is, when `γ ∈ Γ₁(N)`.
+* *Surjectivity.* Every elliptic curve over $`\mathbb{C}` is a change of variables of some
+  $`E_{\tau}` ({name}`WeierstrassCurve.exists_variableChange_smul_weierstrassCurve_periodPair_eq`),
+  and its point of order $`N` is then the image of $`(m \tau + n) / N` with $`\gcd(m, n)` prime to
+  $`N`. Such a pair is congruent modulo $`N` to a coprime pair
+  ({name}`TauCeti.EisensteinSeries.nonempty_gammaSet_intCast_iff`), the bottom row of some
+  $`\gamma \in \operatorname{SL}(2, \mathbb{Z})`, and rescaling the lattice by $`(c \tau + d)^{-1}`
+  carries $`(E_{\tau}, (m \tau + n) / N)` to $`(E_{\gamma \tau}, 1 / N)`.
+* *Injectivity.* A change of variables between lattice curves is a rescaling $`u` of the lattices
+  ({name}`PeriodPair.lattice_eq_smul_of_variableChange_smul_eq`), and a rescaling
+  $`\mathbb{Z} z' + \mathbb{Z} = u (\mathbb{Z} z + \mathbb{Z})` comes from
+  $`\gamma \in \operatorname{SL}(2, \mathbb{Z})` with $`\gamma z' = z` and $`u = c z' + d`
+  ({name}`UpperHalfPlane.exists_smul_eq_and_denom_eq_of_lattice_periodPair_eq`). The rescaling
+  carries $`1 / N` to $`u / N`, which is $`1 / N` modulo $`\mathbb{Z} z' + \mathbb{Z}` exactly when
+  $`c \equiv 0` and $`d \equiv 1 \bmod N`, that is, when $`\gamma \in \Gamma_1(N)`.
 
-At positive levels the bijection is natural. For `γ ∈ Γ₀(N)` with lower-right entry `d`, the point
-`(c z + d) / N` is `d / N` modulo `ℤ z + ℤ`, so the class of `γ z` corresponds to
-`(E_z, d • P_z)`: the diamond
-operator `⟨d⟩` multiplies the marked point by `d`, that is, it precomposes the embedding
-`μ_N ↪ E[N]` with multiplication by `d`. For `M ≠ 0`, the map `Γ₁(N M) \ ℍ → Γ₁(N) \ ℍ`
-corresponds to multiplying the marked point by `M`, since `M / (N M) = 1 / N`: it restricts an
-embedding `μ_{NM} ↪ E[NM]` to `μ_N`, using compatible primitive roots
-`ζ_N = ζ_{NM}^M`, for example `ζ_k = exp(2πi/k)`.
+At positive levels the bijection is natural. For $`\gamma \in \Gamma_0(N)` with lower-right entry
+$`d`, the point $`(c z + d) / N` is $`d / N` modulo $`\mathbb{Z} z + \mathbb{Z}`, so the class of
+$`\gamma z` corresponds to $`(E_z, d \cdot P_z)`: the diamond operator $`\langle d\rangle`
+multiplies the marked point by $`d`, that is, it precomposes the embedding
+$`\mu_N \hookrightarrow E[N]` with multiplication by $`d`. For $`M \ne 0`, the map
+$`\Gamma_1(N M) \backslash \mathbb{H} \to \Gamma_1(N) \backslash \mathbb{H}` corresponds to
+multiplying the marked point by $`M`, since $`M / (N M) = 1 / N`: it restricts an embedding
+$`\mu_{NM} \hookrightarrow E[NM]` to $`\mu_N`, using compatible primitive roots
+$`\zeta_N = \zeta_{NM}^M`, for example $`\zeta_k = \exp(2\pi i/k)`.
 
 ## Main definitions
 
-* `TauCeti.gamma1QuotientEquivExactOrder N`: the bijection from `Γ₁(N) \ ℍ` to the isomorphism
-  classes of complex elliptic curves with a point of exact order `N`.
+* {forward}`TauCeti.gamma1QuotientEquivExactOrder` at level $`N`: the bijection from
+  $`\Gamma_1(N) \backslash \mathbb{H}` to the isomorphism classes of complex elliptic curves with a
+  point of exact order $`N`.
 
 ## Main results
 
-* `UpperHalfPlane.smul_mk_weierstrassPoint_denom_div`: rescaling by `(c z + d)⁻¹` carries `E_z`
-  with the point of `(c z + d) / N` to `(E_{γ z}, P_{γ z})`.
-* `UpperHalfPlane.exists_smul_pointedWeierstrassCurve_eq`: every complex elliptic curve with a
-  point of exact order `N` is isomorphic to some `(E_z, P_z)`.
-* `UpperHalfPlane.smul_pointedWeierstrassCurve_of_mem_Gamma1`: for `γ ∈ Γ₁(N)`, rescaling by
-  `(c z + d)⁻¹` carries `(E_z, P_z)` to `(E_{γ z}, P_{γ z})`.
-* `UpperHalfPlane.exists_smul_pointedWeierstrassCurve_eq_iff`: `(E_z, P_z)` and `(E_{z'}, P_{z'})`
-  are isomorphic exactly when `z' ∈ Γ₁(N) z`.
-* `UpperHalfPlane.smul_mk_zsmul_weierstrassPoint_one_div`: for `γ ∈ Γ₀(N)` with lower-right
-  entry `d`, rescaling by `(c z + d)⁻¹` carries `(E_z, d • P_z)` to `(E_{γ z}, P_{γ z})`.
-* `TauCeti.gamma1QuotientEquivExactOrder_mk_smul`: for `γ ∈ Γ₀(N)` with lower-right entry `d`, the
-  class of `γ z` corresponds to the class of `d • (E_z, P_z)`.
-* `TauCeti.gamma1QuotientEquivExactOrder_smul`: the moduli bijection carries the diamond
-  operator `⟨d⟩` to multiplication of the marked point by `d`.
-* `TauCeti.gamma1QuotientEquivExactOrder_map_of_le`: the moduli bijection carries the map
-  `Γ₁(N M) \ ℍ → Γ₁(N) \ ℍ` to multiplication of the marked point by `M`.
+* {forward}`UpperHalfPlane.smul_mk_weierstrassPoint_denom_div`: rescaling by $`(c z + d)^{-1}`
+  carries $`E_z` with the point of $`(c z + d) / N` to $`(E_{\gamma z}, P_{\gamma z})`.
+* {forward}`UpperHalfPlane.exists_smul_pointedWeierstrassCurve_eq`: every complex elliptic curve
+  with a point of exact order $`N` is isomorphic to some $`(E_z, P_z)`.
+* {forward}`UpperHalfPlane.smul_pointedWeierstrassCurve_of_mem_Gamma1`: for
+  $`\gamma \in \Gamma_1(N)`, rescaling by $`(c z + d)^{-1}` carries $`(E_z, P_z)` to
+  $`(E_{\gamma z}, P_{\gamma z})`.
+* {forward}`UpperHalfPlane.exists_smul_pointedWeierstrassCurve_eq_iff`: $`(E_z, P_z)` and
+  $`(E_{z'}, P_{z'})` are isomorphic exactly when $`z' \in \Gamma_1(N) z`.
+* {forward}`UpperHalfPlane.smul_mk_zsmul_weierstrassPoint_one_div`: for $`\gamma \in \Gamma_0(N)`
+  with lower-right entry $`d`, rescaling by $`(c z + d)^{-1}` carries $`(E_z, d \cdot P_z)` to
+  $`(E_{\gamma z}, P_{\gamma z})`.
+* {forward}`TauCeti.gamma1QuotientEquivExactOrder_mk_smul`: for $`\gamma \in \Gamma_0(N)` with
+  lower-right entry $`d`, the class of $`\gamma z` corresponds to the class of
+  $`d \cdot (E_z, P_z)`.
+* {forward}`TauCeti.gamma1QuotientEquivExactOrder_smul`: the moduli bijection carries the diamond
+  operator $`\langle d\rangle` to multiplication of the marked point by $`d`.
+* {forward}`TauCeti.gamma1QuotientEquivExactOrder_map_of_le`: the moduli bijection carries the map
+  $`\Gamma_1(N M) \backslash \mathbb{H} \to \Gamma_1(N) \backslash \mathbb{H}` to multiplication of
+  the marked point by $`M`.
 
 ## Imported prerequisites
 
-* `UpperHalfPlane.pointedWeierstrassCurve N z`, the curve `E_z` with the point given by `1 / N`,
-  comes from `TauCeti.Analysis.SpecialFunctions.Elliptic.Gamma1.Pointed`, and
-  `UpperHalfPlane.addOrderOf_weierstrassPoint_one_div`, stating that this point has exact
-  order `N`, from its sibling `Gamma1.ExactOrder`.
-* `PeriodPair.coprime_gcd_of_addOrderOf_weierstrassPoint_div`, stating that a division point
-  `(m ω₁ + n ω₂) / N` of exact order `N` has `gcd(m, n)` prime to `N`, comes from
-  `TauCeti.Analysis.SpecialFunctions.Elliptic.Torsion.Basic`.
-* `TauCeti.gamma1QuotientDiamond N`, the diamond action of `(ℤ/Nℤ)ˣ` on `Γ₁(N) \ X` for any
-  `SL(2, ℤ)`-space `X`, comes from `TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Diamond`.
-* The map `PointedWeierstrassCurve.nsmulExactOrder` comes from
-  `TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Pointed.Basic`, and the action of
-  `(ℤ/Nℤ)ˣ` on marked curves and on their isomorphism classes comes from its siblings
-  `Pointed.Units` and `Pointed.Quotient`.
+* {forward_lean}`UpperHalfPlane.pointedWeierstrassCurve N z`, the curve $`E_z` with the point given
+  by $`1 / N`, comes from {module}`TauCeti.Analysis.SpecialFunctions.Elliptic.Gamma1.Pointed`, and
+  {name}`UpperHalfPlane.addOrderOf_weierstrassPoint_one_div`, stating that this point has exact
+  order $`N`, from its sibling
+  {module}`TauCeti.Analysis.SpecialFunctions.Elliptic.Gamma1.ExactOrder`.
+* {name}`PeriodPair.coprime_gcd_of_addOrderOf_weierstrassPoint_div`, stating that a division point
+  $`(m \omega_1 + n \omega_2) / N` of exact order $`N` has $`\gcd(m, n)` prime to $`N`, comes from
+  {module}`TauCeti.Analysis.SpecialFunctions.Elliptic.Torsion.Basic`.
+* {name}`TauCeti.gamma1QuotientDiamond` at level $`N`, the diamond action of
+  $`(\mathbb{Z}/N\mathbb{Z})^\times` on $`\Gamma_1(N) \backslash X` for any
+  $`\operatorname{SL}(2, \mathbb{Z})`-space $`X`, comes from
+  {module}`TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Diamond`.
+* The map
+  {name (full := TauCeti.PointedWeierstrassCurve.nsmulExactOrder)}`PointedWeierstrassCurve.nsmulExactOrder`
+  comes from {module}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Pointed.Basic`, and the
+  action of $`(\mathbb{Z}/N\mathbb{Z})^\times` on marked curves and on their isomorphism classes
+  comes from its siblings
+  {module}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Pointed.Units` and
+  {module}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Pointed.Quotient`.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, Graduate Texts in Mathematics 228,
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, Graduate Texts in Mathematics 228,
   Springer, 2005, Theorem 1.5.1.
-* J. S. Milne, *Modular Functions and Modular Forms*, Lemma 8.7.
+* J. S. Milne, _Modular Functions and Modular Forms_, Lemma 8.7.
 -/
 
 public section
@@ -109,9 +127,10 @@ namespace UpperHalfPlane
 variable {N : ℕ}
 
 variable (N) in
-/-- **Rescaling by `(c z + d)⁻¹` gives `(E_{γ z}, P_{γ z})`**: the change of variables with
-`u = (c z + d)⁻¹` carries `E_z` with the point of `(c z + d) / N` to `E_{γ z}` with the point of
-`1 / N`. At `N = 0`, both marked points are zero by Lean’s division-by-zero convention. -/
+/-- *Rescaling by $`(c z + d)^{-1}` gives $`(E_{\gamma z}, P_{\gamma z})`*: the change of variables
+with $`u = (c z + d)^{-1}` carries $`E_z` with the point of $`(c z + d) / N` to $`E_{\gamma z}` with
+the point of $`1 / N`. At $`N = 0`, both marked points are zero by Lean’s division-by-zero
+convention. -/
 theorem smul_mk_weierstrassPoint_denom_div (γ : SL(2, ℤ)) (z : ℍ) :
     (⟨(Units.mk0 _ (denom_ne_zero γ z))⁻¹, 0, 0, 0⟩ : VariableChange ℂ) •
         (⟨z.periodPair.weierstrassCurve, z.periodPair.weierstrassPoint (denom γ z / N)⟩ :
@@ -121,9 +140,10 @@ theorem smul_mk_weierstrassPoint_denom_div (γ : SL(2, ℤ)) (z : ℍ) :
     pointedWeierstrassCurve_def, Units.val_inv_eq_inv_val, Units.val_mk0, inv_mul_eq_div,
     div_div_cancel_left₀ (denom_ne_zero γ z), one_div]
 
-/-- If `m ≡ c` and `n ≡ d` modulo `N` for the bottom row `(c, d)` of `γ`, then `(m z + n) / N` is
-`(c z + d) / N` modulo `ℤ z + ℤ`, so both give the same point of `E_z`. This specializes
-`PeriodPair.weierstrassPoint_div_eq_of_intCast_eq` to the bottom row of `γ`. -/
+/-- If $`m \equiv c` and $`n \equiv d` modulo {lean}`N` for the bottom row $`(c, d)` of {lean}`γ`,
+then {lean}`((m : ℂ) * z + n) / N` is $`(c z + d) / N` modulo $`\mathbb{Z} z + \mathbb{Z}`, so both
+give the same point of $`E_z`. This specializes
+{name}`PeriodPair.weierstrassPoint_div_eq_of_intCast_eq` to the bottom row of {lean}`γ`. -/
 private lemma weierstrassPoint_div_eq_weierstrassPoint_denom_div {γ : SL(2, ℤ)} {z : ℍ} {m n : ℤ}
     (hm : ((γ 1 0 : ℤ) : ZMod N) = m) (hn : ((γ 1 1 : ℤ) : ZMod N) = n) :
     z.periodPair.weierstrassPoint ((m * z + n) / N) =
@@ -131,8 +151,8 @@ private lemma weierstrassPoint_div_eq_weierstrassPoint_denom_div {γ : SL(2, ℤ
   simpa only [periodPair_ω₁, periodPair_ω₂, mul_one, ModularGroup.denom_apply] using
     (z.periodPair.weierstrassPoint_div_eq_of_intCast_eq N hm hn).symm
 
-/-- **Every complex elliptic curve with a point of exact order `N` is some `(E_z, P_z)`**: it is
-isomorphic, by a change of variables, to `E_z` with the point given by `1 / N`. -/
+/-- *Every complex elliptic curve with a point of exact order {lean}`N` is some $`(E_z, P_z)`*: it
+is isomorphic, by a change of variables, to $`E_z` with the point given by $`1 / N`. -/
 theorem exists_smul_pointedWeierstrassCurve_eq [NeZero N] {X : PointedWeierstrassCurve ℂ}
     (hX : X ∈ PointedWeierstrassCurve.exactOrder ℂ N) :
     ∃ (z : ℍ) (C : VariableChange ℂ), C • z.pointedWeierstrassCurve N = X := by
@@ -168,9 +188,10 @@ theorem exists_smul_pointedWeierstrassCurve_eq [NeZero N] {X : PointedWeierstras
   refine ⟨γ • τ, (⟨(Units.mk0 _ (denom_ne_zero γ τ))⁻¹, 0, 0, 0⟩ * C⁻¹)⁻¹, ?_⟩
   rw [inv_smul_eq_iff, mul_smul, hQ, hwD, smul_mk_weierstrassPoint_denom_div]
 
-/-- **`Γ₁(N)`-equivalent pairs `(E_z, P_z)` are isomorphic**: for `γ ∈ Γ₁(N)`, `1 / N` is
-`(c z + d) / N` modulo `ℤ z + ℤ`, so rescaling by `(c z + d)⁻¹` carries `(E_z, P_z)` to
-`(E_{γ z}, P_{γ z})` (`UpperHalfPlane.smul_mk_weierstrassPoint_denom_div`). -/
+/-- *$`\Gamma_1(N)`-equivalent pairs $`(E_z, P_z)` are isomorphic*: for $`\gamma \in \Gamma_1(N)`,
+$`1 / N` is $`(c z + d) / N` modulo $`\mathbb{Z} z + \mathbb{Z}`, so rescaling by $`(c z + d)^{-1}`
+carries $`(E_z, P_z)` to $`(E_{\gamma z}, P_{\gamma z})`
+({name}`UpperHalfPlane.smul_mk_weierstrassPoint_denom_div`). -/
 theorem smul_pointedWeierstrassCurve_of_mem_Gamma1 {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma1 N) (z : ℍ) :
     (⟨(Units.mk0 _ (denom_ne_zero γ z))⁻¹, 0, 0, 0⟩ : VariableChange ℂ) •
         z.pointedWeierstrassCurve N = (γ • z).pointedWeierstrassCurve N := by
@@ -181,8 +202,9 @@ theorem smul_pointedWeierstrassCurve_of_mem_Gamma1 {γ : SL(2, ℤ)} (hγ : γ �
       (by simpa using h₀) (by simpa using h₁)
   rw [pointedWeierstrassCurve_def z, hD, smul_mk_weierstrassPoint_denom_div]
 
-/-- **Isomorphic pairs `(E_z, P_z)` are `Γ₁(N)`-equivalent**: `(E_z, P_z)` and `(E_{z'}, P_{z'})`
-are isomorphic by a change of variables exactly when `z' = γ z` for some `γ ∈ Γ₁(N)`. -/
+/-- *Isomorphic pairs $`(E_z, P_z)` are $`\Gamma_1(N)`-equivalent*: $`(E_z, P_z)` and
+$`(E_{z'}, P_{z'})` are isomorphic by a change of variables exactly when $`z' = \gamma z` for some
+$`\gamma \in \Gamma_1(N)`. -/
 theorem exists_smul_pointedWeierstrassCurve_eq_iff [NeZero N] {z z' : ℍ} :
     (∃ C : VariableChange ℂ, C • z.pointedWeierstrassCurve N = z'.pointedWeierstrassCurve N) ↔
       ∃ γ ∈ Gamma1 N, γ • z = z' := by
@@ -215,11 +237,11 @@ theorem exists_smul_pointedWeierstrassCurve_eq_iff [NeZero N] {z z' : ℍ} :
     exact ⟨_, smul_pointedWeierstrassCurve_of_mem_Gamma1 hγ z⟩
 
 variable (N) in
-/-- **Diamond operators on `(E_z, P_z)`**: for `γ ∈ Γ₀(N)` with lower-right entry `d`, rescaling
-by `(c z + d)⁻¹` carries `E_z` with the point `d • P_z` to `(E_{γ z}, P_{γ z})`. Indeed
-`(c z + d) / N` is `d / N` modulo `ℤ z + ℤ`, since `N ∣ c`. This is the diamond
-interpretation for `N > 0`; at `N = 0`, both points are zero by Lean’s division-by-zero
-convention. -/
+/-- *Diamond operators on $`(E_z, P_z)`*: for $`\gamma \in \Gamma_0(N)` with lower-right entry $`d`,
+rescaling by $`(c z + d)^{-1}` carries $`E_z` with the point $`d \cdot P_z` to
+$`(E_{\gamma z}, P_{\gamma z})`. Indeed $`(c z + d) / N` is $`d / N` modulo
+$`\mathbb{Z} z + \mathbb{Z}`, since $`N \mid c`. This is the diamond interpretation for $`N > 0`; at
+$`N = 0`, both points are zero by Lean’s division-by-zero convention. -/
 theorem smul_mk_zsmul_weierstrassPoint_one_div {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) (z : ℍ) :
     (⟨(Units.mk0 _ (denom_ne_zero γ z))⁻¹, 0, 0, 0⟩ : VariableChange ℂ) •
         (⟨z.periodPair.weierstrassCurve, γ 1 1 • z.periodPair.weierstrassPoint (1 / N)⟩ :
@@ -244,9 +266,10 @@ variable (N : ℕ)
 
 variable [NeZero N]
 
-/-- **The moduli bijection for `Γ₁(N)`**: `z ↦ (E_z, P_z)`, the curve `ℂ / (ℤ z + ℤ)` with the
-point given by `1 / N`, induces a bijection from `Γ₁(N) \ ℍ` onto the isomorphism classes of
-complex elliptic curves with a point of exact order `N`. -/
+/-- *The moduli bijection for $`\Gamma_1(N)`*: $`z \mapsto (E_z, P_z)`, the curve
+$`\mathbb{C} / (\mathbb{Z} z + \mathbb{Z})` with the point given by $`1 / N`, induces a bijection
+from $`\Gamma_1(N) \backslash \mathbb{H}` onto the isomorphism classes of complex elliptic curves
+with a point of exact order {lean}`N`. -/
 noncomputable def gamma1QuotientEquivExactOrder :
     MulAction.orbitRel.Quotient (Gamma1 N) ℍ ≃
       MulAction.orbitRel.Quotient (VariableChange ℂ) (PointedWeierstrassCurve.exactOrder ℂ N) :=
@@ -276,10 +299,10 @@ theorem gamma1QuotientEquivExactOrder_mk (z : ℍ) :
       ⟦⟨z.pointedWeierstrassCurve N, z.pointedWeierstrassCurve_mem_exactOrder⟩⟧ :=
   (rfl)
 
-/-- **The moduli bijection commutes with the diamond operators**: for `γ ∈ Γ₀(N)` with
-lower-right entry `d`, the class of `γ z` corresponds to `(E_z, d • P_z)`. In terms of the
-embeddings `α : μ_N ↪ E[N]`, the diamond operator `⟨d⟩` precomposes `α` with multiplication by
-`d` on `μ_N`. -/
+/-- *The moduli bijection commutes with the diamond operators*: for $`\gamma \in \Gamma_0(N)` with
+lower-right entry $`d`, the class of $`\gamma z` corresponds to $`(E_z, d \cdot P_z)`. In terms of
+the embeddings $`\alpha : \mu_N \hookrightarrow E[N]`, the diamond operator $`\langle d\rangle`
+precomposes $`\alpha` with multiplication by $`d` on $`\mu_N`. -/
 @[simp↓]
 theorem gamma1QuotientEquivExactOrder_mk_smul (γ : Gamma0 N) (z : ℍ) :
     gamma1QuotientEquivExactOrder N ⟦(γ : SL(2, ℤ)) • z⟧ =
@@ -300,7 +323,7 @@ theorem gamma1QuotientEquivExactOrder_mk_smul (γ : Gamma0 N) (z : ℍ) :
   exact UpperHalfPlane.smul_mk_zsmul_weierstrassPoint_one_div N γ.property z
 
 /-- The moduli bijection is equivariant for diamonds on arbitrary quotient classes. Over ℂ
-with a chosen primitive `N`-th root, this is precomposition of the μ-marking by the unit. -/
+with a chosen primitive {lean}`N`-th root, this is precomposition of the μ-marking by the unit. -/
 @[simp↓]
 theorem gamma1QuotientEquivExactOrder_smul (d : (ZMod N)ˣ)
     (q : MulAction.orbitRel.Quotient (Gamma1 N) ℍ) :
@@ -311,11 +334,12 @@ theorem gamma1QuotientEquivExactOrder_smul (d : (ZMod N)ˣ)
     rw [units_smul_gamma1Quotient_mk, gamma1QuotientEquivExactOrder_mk_smul,
       gamma1QuotientEquivExactOrder_mk, PointedWeierstrassCurve.units_smul_quotient_mk]
 
-/-- **The moduli bijection is natural in the level**: for `M ≠ 0`, the map
-`Γ₁(N M) \ ℍ → Γ₁(N) \ ℍ` induced by `Γ₁(N M) ≤ Γ₁(N)` corresponds to multiplying the point of
-exact order `N M` by `M`. In terms of the embeddings `α : μ_{NM} ↪ E[NM]`, it restricts `α` to
-`μ_N`, forgetting the auxiliary marking, using compatible primitive roots
-`ζ_N = ζ_{NM}^M` (for example `ζ_k = exp(2πi/k)`). -/
+/-- *The moduli bijection is natural in the level*: for $`M \ne 0`, the map
+$`\Gamma_1(N M) \backslash \mathbb{H} \to \Gamma_1(N) \backslash \mathbb{H}` induced by
+$`\Gamma_1(N M) \le \Gamma_1(N)` corresponds to multiplying the point of exact order {lean}`N * M`
+by {lean}`M`. In terms of the embeddings $`\alpha : \mu_{NM} \hookrightarrow E[NM]`, it restricts
+$`\alpha` to $`\mu_N`, forgetting the auxiliary marking, using compatible primitive roots
+$`\zeta_N = \zeta_{NM}^M` (for example $`\zeta_k = \exp(2\pi i/k)`). -/
 @[simp↓]
 theorem gamma1QuotientEquivExactOrder_map_of_le (M : ℕ) [NeZero M]
     (q : MulAction.orbitRel.Quotient (Gamma1 (N * M)) ℍ) :

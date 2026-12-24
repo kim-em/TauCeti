@@ -10,67 +10,79 @@ public import TauCeti.NumberTheory.QuadraticOrder.ComplexEmbedding
 import TauCeti.Algebra.Squarefree
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Pair
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Torsion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalised pointed lattices and CM lattices
 
-Let `d` be a natural number and `ω = (1 + √-d) / 2 ∈ ℂ` (`TauCeti.cmOmega d`), with
-`√-d = i √d`; for `d ≡ 3 mod 4`, `ℤ[ω] = ℤ + ℤ ω` is the order of discriminant `-d` of
-`K = ℚ(√-d)`, its ring of integers when `d` is squarefree. This file sets up the
-lattices with complex multiplication by `ℤ[ω]` that carry a marked point of order two and are
-scaled at that point, as used in the theory of the theta functions of CM elliptic curves.
+Let $`d` be a natural number and $`\omega = (1 + \sqrt{-}d) / 2 \in \mathbb{C}`
+({forward_lean}`TauCeti.cmOmega d`), with $`\sqrt{-}d = i \sqrt{d}`; for $`d \equiv 3 \pmod 4`,
+$`\mathbb{Z}[\omega] = \mathbb{Z} + \mathbb{Z} \omega` is the order of discriminant $`-d` of
+$`K = \mathbb{Q}(\sqrt{-}d)`, its ring of integers when $`d` is squarefree. This file sets up the
+lattices with complex multiplication by $`\mathbb{Z}[\omega]` that carry a marked point of order two
+and are scaled at that point, as used in the theory of the theta functions of CM elliptic curves.
 
-* A *normalised pointed lattice* `(Λ, t, a₁)` (`PeriodPair.IsNormalizedPointed`) is a lattice `Λ`,
-  a point `t` of order two (`t ∉ Λ`, `2 t ∈ Λ`) and `a₁ ∈ ℂ` with `g₂(Λ) = 12 ℘(t)² - 4` and
-  `a₁² = 12 ℘(t)`. Since `℘'' = 6 ℘² - g₂ / 2`, the first condition says `℘''(t) = 2`, in the
-  form `3 ℘(t)² - g₂ / 4 = 1`
-  (`PeriodPair.IsNormalizedPointed.three_mul_weierstrassP_sq_sub_g₂_div_four`).
-* A *CM point* `t` of `Λ` (`PeriodPair.IsCMPoint`) is a point of order two of a lattice stable
-  under `ω` such that neither `ω t` nor `conj(ω) t` lies in `Λ`: for `d ≡ 7 mod 8` the prime `2`
-  splits in `K`, and `t` is the point of order two that neither prime above `2` annihilates.
-* A *CM lattice* (`PeriodPair.IsCMLattice`) is a normalised pointed lattice whose point is a
-  CM point.
+* A _normalised pointed lattice_ $`(\Lambda, t, a_1)` ({forward}`PeriodPair.IsNormalizedPointed`) is
+  a lattice $`\Lambda`, a point $`t` of order two ($`t \notin \Lambda`, $`2 t \in \Lambda`) and
+  $`a_1 \in \mathbb{C}` with $`g_2(\Lambda) = 12 \mathcal{P}(t)^2 - 4` and
+  $`a_1^2 = 12 \mathcal{P}(t)`. Since $`\mathcal{P}'' = 6 \mathcal{P}^2 - g_2 / 2`, the first
+  condition says $`\mathcal{P}''(t) = 2`, in the form $`3 \mathcal{P}(t)^2 - g_2 / 4 = 1`
+  ({forward}`PeriodPair.IsNormalizedPointed.three_mul_weierstrassP_sq_sub_g₂_div_four`).
+* A _CM point_ $`t` of $`\Lambda` ({forward}`PeriodPair.IsCMPoint`) is a point of order two of a
+  lattice stable under $`\omega` such that neither $`\omega t` nor $`\operatorname{conj}(\omega) t`
+  lies in $`\Lambda`: for $`d \equiv 7 \pmod 8` the prime $`2` splits in $`K`, and $`t` is the point
+  of order two that neither prime above $`2` annihilates.
+* A _CM lattice_ ({forward}`PeriodPair.IsCMLattice`) is a normalised pointed lattice whose point is
+  a CM point.
 
 All three conditions depend only on the lattice of the period pair
-(`PeriodPair.IsCMLattice.of_lattice_eq`).
+({forward}`PeriodPair.IsCMLattice.of_lattice_eq`).
 
 ## Main results
 
-* `TauCeti.one_lt_norm_cmOmega`: `|ω| > 1` for `d ≥ 7`.
-* `PeriodPair.IsCMPoint.exists_isIsogeny`: for `b = ω` or `b = conj(ω)`, multiplication by `b`
-  is an isogeny of degree `|b|²` from a lattice with a CM point to itself.
-* `PeriodPair.exists_isCMPoint`: every lattice stable under `ω` has a CM point.
-* `PeriodPair.IsCMPoint.sub_mem_lattice`: for `d ≡ 7 mod 8`, a CM point is unique modulo the
-  lattice; CM points exist only for `d ≡ 3 mod 4`
-  (`PeriodPair.mod_four_eq_three_of_cmOmega_mul_mem`).
-* `PeriodPair.IsCMPoint.g₂_ne_twelve_mul_weierstrassP_sq`: at a CM point `℘''(t) ≠ 0`, in the
-  form `g₂ ≠ 12 ℘(t)²`.
-* `PeriodPair.exists_isCMLattice_smul`: every lattice stable under `ω` has a complex multiple that
-  is the lattice of a CM lattice; in particular CM lattices exist for every `d ≡ 3 mod 4`
-  (`PeriodPair.exists_isCMLattice`).
-* `PeriodPair.IsCMLattice.pow_four_eq_one`: for `d ≡ 7 mod 8`, if `c Λ_C = Λ_D` for two CM
-  lattices `C` and `D`, then `c⁴ = 1`.
-* `PeriodPair.complexOrder_le_leftOrder_of_cmOmega_mul_mem`: a lattice stable under `ω` is a
-  module over the embedded quadratic order `TauCeti.QuadraticOrder.complexOrder (-d)`, which
-  contains `ω` for `d ≡ 3 mod 4` (`TauCeti.cmOmega_mem_complexOrder`); for `d` squarefree this
-  order is its whole multiplier ring (`PeriodPair.leftOrder_eq_complexOrder_of_cmOmega_mul_mem`).
-* `PeriodPair.leftOrder_lattice_eq_complexOrder_iff`: for squarefree `d` with `d ≡ 3 mod 4`, a
-  lattice is stable under `ω` exactly when its multiplier order is `ℤ[ω] = complexOrder (-d)`. For
-  `d` with a square factor this fails: the lattice `ℤ[(1 + √-3) / 2]` is stable under
-  `(1 + √-27) / 2` and has a larger multiplier order.
+* {forward}`TauCeti.one_lt_norm_cmOmega`: $`|\omega| > 1` for $`d \ge 7`.
+* {forward}`PeriodPair.IsCMPoint.exists_isIsogeny`: for $`b = \omega` or
+  $`b = \operatorname{conj}(\omega)`, multiplication by $`b` is an isogeny of degree $`|b|^2` from a
+  lattice with a CM point to itself.
+* {forward}`PeriodPair.exists_isCMPoint`: every lattice stable under $`\omega` has a CM point.
+* {forward}`PeriodPair.IsCMPoint.sub_mem_lattice`: for $`d \equiv 7 \pmod 8`, a CM point is unique
+  modulo the lattice; CM points exist only for $`d \equiv 3 \pmod 4`
+  ({forward}`PeriodPair.mod_four_eq_three_of_cmOmega_mul_mem`).
+* {forward}`PeriodPair.IsCMPoint.g₂_ne_twelve_mul_weierstrassP_sq`: at a CM point
+  $`\mathcal{P}''(t) \ne 0`, in the form $`g_2 \ne 12 \mathcal{P}(t)^2`.
+* {forward}`PeriodPair.exists_isCMLattice_smul`: every lattice stable under $`\omega` has a complex
+  multiple that is the lattice of a CM lattice; in particular CM lattices exist for every
+  $`d \equiv 3 \pmod 4` ({forward}`PeriodPair.exists_isCMLattice`).
+* {forward}`PeriodPair.IsCMLattice.pow_four_eq_one`: for $`d \equiv 7 \pmod 8`, if
+  $`c \Lambda_C = \Lambda_D` for two CM lattices $`C` and $`D`, then $`c^4 = 1`.
+* {forward}`PeriodPair.complexOrder_le_leftOrder_of_cmOmega_mul_mem`: a lattice stable under
+  $`\omega` is a module over the embedded quadratic order
+  {forward_lean}`TauCeti.QuadraticOrder.complexOrder (-d)`, which contains $`\omega` for
+  $`d \equiv 3 \pmod 4` ({forward}`TauCeti.cmOmega_mem_complexOrder`); for $`d` squarefree this
+  order is its whole multiplier ring
+  ({forward}`PeriodPair.leftOrder_eq_complexOrder_of_cmOmega_mul_mem`).
+* {forward}`PeriodPair.leftOrder_lattice_eq_complexOrder_iff`: for squarefree $`d` with
+  $`d \equiv 3 \pmod 4`, a lattice is stable under $`\omega` exactly when its multiplier order is
+  $`\mathbb{Z}[\omega] = \operatorname{complexOrder}(-d)`. For $`d` with a square factor this fails:
+  the lattice $`\mathbb{Z}[(1 + \sqrt{-}3) / 2]` is stable under $`(1 + \sqrt{-}27) / 2` and has a
+  larger multiplier order.
 
 The ideal classes of these lattices are in
-`TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Ideal`.
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Ideal`.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, Chapter II, §1.
-* The normalisation at a point of order two follows the files `src/Lib/CM/GoodReduction.lean`
-  and `src/Lib/CM/FiniteLattices.lean` of grh-lean (https://github.com/lsernau/grh-lean,
-  Apache 2.0, Copyright 2026 Anthropic PBC), declarations `New.CMLattice`,
-  `New.QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` and
-  `New.CMLattice.pow_four_eq_one_of_mul_mem_iff`; the statements and proofs here are written
-  independently.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, Chapter II, §1.
+* The normalisation at a point of order two follows the files
+  [src/Lib/CM/GoodReduction.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/CM/GoodReduction.lean)
+  and
+  [src/Lib/CM/FiniteLattices.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/CM/FiniteLattices.lean)
+  of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC),
+  declarations New.CMLattice, New.QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal and
+  the source's lemma that a scaling between such lattices has fourth power one; the statements
+  and proofs here are written independently.
 -/
 
 public section
@@ -81,18 +93,19 @@ open Complex
 
 namespace TauCeti
 
-/-- The number `ω = (1 + √-d) / 2 ∈ ℂ`, with `√-d = i √d`. For `d ≡ 3 mod 4` it generates the
-order of discriminant `-d` of `ℚ(√-d)` over `ℤ` (`TauCeti.cmOmega_eq_complexGenerator_add`), the
-ring of integers when `d` is squarefree. -/
+/-- The number $`\omega = (1 + \sqrt{-}d) / 2 \in \mathbb{C}`, with $`\sqrt{-}d = i \sqrt{d}`. For
+$`d \equiv 3 \pmod 4` it generates the order of discriminant $`-d` of $`\mathbb{Q}(\sqrt{-}d)` over
+$`\mathbb{Z}` ({forward}`TauCeti.cmOmega_eq_complexGenerator_add`), the ring of integers when
+{lean}`d` is squarefree. -/
 def cmOmega (d : ℕ) : ℂ := (1 + (√(d : ℝ) : ℂ) * I) / 2
 
-/-- The complex embedding used for the CM lattice of discriminant `-d`. -/
+/-- The complex embedding used for the CM lattice of discriminant $`-d`. -/
 noncomputable def cmEmbedding (d : ℕ) : QuadraticAlgebra ℚ ((-d : ℤ) : ℚ) 0 →+* ℂ :=
   (QuadraticAlgebra.complexEmbedding
     (Int.cast_nonpos.mpr (Int.neg_nonpos_of_nonneg (Nat.cast_nonneg d)))).toRingHom
 
 /-- Evaluation of the CM embedding agrees with the standard quadratic embedding.
-Use this explicitly since `Rat.intCast_neg` changes the domain in simp normal form. -/
+Use this explicitly since {name}`Rat.intCast_neg` changes the domain in simp normal form. -/
 theorem cmEmbedding_apply (d : ℕ) (x : QuadraticAlgebra ℚ ((-d : ℤ) : ℚ) 0) :
     cmEmbedding d x =
       QuadraticAlgebra.complexEmbedding
@@ -101,27 +114,27 @@ theorem cmEmbedding_apply (d : ℕ) (x : QuadraticAlgebra ℚ ((-d : ℤ) : ℚ)
 
 variable {d : ℕ}
 
-/-- The defining complex expression for `ω`. -/
+/-- The defining complex expression for $`\omega`. -/
 theorem cmOmega_def : cmOmega d = (1 + (√(d : ℝ) : ℂ) * I) / 2 := (rfl)
 
-/-- The real part of `ω` is `1 / 2`. -/
+/-- The real part of $`\omega` is $`1 / 2`. -/
 @[simp] theorem re_cmOmega : (cmOmega d).re = 1 / 2 := by
   simp [cmOmega]
 
-/-- The imaginary part of `ω` is `√d / 2`. -/
+/-- The imaginary part of $`\omega` is $`\sqrt{d} / 2`. -/
 @[simp] theorem im_cmOmega : (cmOmega d).im = √(d : ℝ) / 2 := by
   simp [cmOmega]
 
-/-- For `d ≠ 0`, `ω` is not real: `(cmOmega d).im ≠ 0`. -/
+/-- For $`d \ne 0`, $`\omega` is not real: {lean}`(cmOmega d).im ≠ 0`. -/
 theorem im_cmOmega_ne_zero (hd : d ≠ 0) : (cmOmega d).im ≠ 0 := by
   rw [im_cmOmega]
   exact (half_pos (Real.sqrt_pos.mpr (by exact_mod_cast Nat.pos_of_ne_zero hd))).ne'
 
-/-- `ω + conj(ω) = 1`. -/
+/-- $`\omega + \operatorname{conj}(\omega) = 1`. -/
 theorem cmOmega_add_conj : cmOmega d + (starRingEnd ℂ) (cmOmega d) = 1 := by
   apply Complex.ext <;> norm_num
 
-/-- `ω conj(ω) = (d + 1) / 4`. -/
+/-- $`\omega \operatorname{conj}(\omega) = (d + 1) / 4`. -/
 theorem cmOmega_mul_conj : cmOmega d * (starRingEnd ℂ) (cmOmega d) = ((d : ℂ) + 1) / 4 := by
   have hs : ((√(d : ℝ) : ℝ) : ℂ) ^ 2 = d := by
     rw [← ofReal_pow, Real.sq_sqrt (Nat.cast_nonneg _), ofReal_natCast]
@@ -130,12 +143,12 @@ theorem cmOmega_mul_conj : cmOmega d * (starRingEnd ℂ) (cmOmega d) = ((d : ℂ
   rw [hc, cmOmega]
   linear_combination hs / 4 - ((√(d : ℝ) : ℂ) ^ 2 / 4) * I_sq
 
-/-- `ω` is a root of `X² - X + (d + 1) / 4`. -/
+/-- $`\omega` is a root of $`X^2 - X + (d + 1) / 4`. -/
 theorem cmOmega_sq : cmOmega d ^ 2 = cmOmega d - ((d : ℂ) + 1) / 4 := by
   rw [← cmOmega_mul_conj]
   linear_combination cmOmega d * (cmOmega_add_conj (d := d))
 
-/-- For `d ≥ 7`, `|ω| > 1`, as `|ω|² = (d + 1) / 4`. -/
+/-- For $`d \ge 7`, $`|\omega| > 1`, as $`|\omega|^2 = (d + 1) / 4`. -/
 theorem one_lt_norm_cmOmega (hd : 7 ≤ d) : 1 < ‖cmOmega d‖ := by
   have h : ‖cmOmega d‖ ^ 2 = ((d : ℝ) + 1) / 4 := by
     apply Complex.ofReal_injective
@@ -145,8 +158,9 @@ theorem one_lt_norm_cmOmega (hd : 7 ≤ d) : 1 < ‖cmOmega d‖ := by
   have : (7 : ℝ) ≤ d := by exact_mod_cast hd
   nlinarith [norm_nonneg (cmOmega d)]
 
-/-- `ω = (-d + √-d) / 2 + (d + 1) / 2`: up to an integer when `d` is odd, `ω` is the generator
-`TauCeti.QuadraticOrder.complexGenerator (-d)` of the embedded quadratic order. -/
+/-- $`\omega = (-d + \sqrt{-}d) / 2 + (d + 1) / 2`: up to an integer when {lean}`d` is odd,
+$`\omega` is the generator {lean}`TauCeti.QuadraticOrder.complexGenerator (-d)` of the embedded
+quadratic order. -/
 theorem cmOmega_eq_complexGenerator_add :
     cmOmega d = QuadraticOrder.complexGenerator (-d) + ((d : ℂ) + 1) / 2 := by
   rw [cmOmega, QuadraticOrder.complexGenerator_def]
@@ -154,8 +168,8 @@ theorem cmOmega_eq_complexGenerator_add :
   rw [neg_neg]
   ring
 
-/-- For `d ≡ 3 mod 4`, the generator `TauCeti.QuadraticOrder.complexGenerator (-d)` of the embedded
-quadratic order is `ω - (d + 1) / 2`. -/
+/-- For $`d \equiv 3 \pmod 4`, the generator {lean}`TauCeti.QuadraticOrder.complexGenerator (-d)` of
+the embedded quadratic order is $`\omega - (d + 1) / 2`. -/
 theorem complexGenerator_eq_cmOmega_sub (hd : d % 4 = 3) :
     QuadraticOrder.complexGenerator (-d) = cmOmega d - ((d + 1) / 2 : ℕ) := by
   obtain ⟨e, he⟩ : ∃ e : ℕ, d + 1 = 2 * e := ⟨(d + 1) / 2, by omega⟩
@@ -164,8 +178,8 @@ theorem complexGenerator_eq_cmOmega_sub (hd : d % 4 = 3) :
   rw [cmOmega_eq_complexGenerator_add, he', he'']
   ring
 
-/-- For odd `d`, `ω` differs from the generator `(-d + √-d) / 2` of the embedded order of
-discriminant `-d` by the natural number `(d + 1) / 2`. -/
+/-- For odd {lean}`d`, $`\omega` differs from the generator $`(-d + \sqrt{-}d) / 2` of the embedded
+order of discriminant $`-d` by the natural number $`(d + 1) / 2`. -/
 theorem exists_cmOmega_eq_complexGenerator_add_natCast (hd : Odd d) :
     ∃ j : ℕ, cmOmega d = QuadraticOrder.complexGenerator (-d) + j := by
   obtain ⟨k, rfl⟩ := hd
@@ -174,7 +188,8 @@ theorem exists_cmOmega_eq_complexGenerator_add_natCast (hd : Odd d) :
   push_cast
   ring
 
-/-- For `d ≡ 3 mod 4`, `ω` lies in the embedded quadratic order `ℤ[ω]` of discriminant `-d`. -/
+/-- For $`d \equiv 3 \pmod 4`, $`\omega` lies in the embedded quadratic order $`\mathbb{Z}[\omega]`
+of discriminant $`-d`. -/
 @[simp] theorem cmOmega_mem_complexOrder (hd : d % 4 = 3)
     {hD : (-d : ℤ) % 4 = 0 ∨ (-d : ℤ) % 4 = 1} :
     cmOmega d ∈ QuadraticOrder.complexOrder (-d) (by simp) hD := by
@@ -189,26 +204,28 @@ open TauCeti
 
 variable (L : PeriodPair) {d : ℕ} {t a₁ : ℂ}
 
-/-- `(L, t, a₁)` is a **normalised pointed lattice**: `t` is a point of order two of the lattice
-`Λ` of `L`, scaled so that `g₂(Λ) = 12 ℘(t)² - 4` (that is, `℘''(t) = 2`), and
-`a₁² = 12 ℘(t)`. -/
+/-- $`(L, t, a_1)` is a *normalised pointed lattice*: {lean}`t` is a point of order two of the
+lattice $`\Lambda` of {lean}`L`, scaled so that $`g_2(\Lambda) = 12 \mathcal{P}(t)^2 - 4` (that is,
+$`\mathcal{P}''(t) = 2`), and $`a_1^2 = 12 \mathcal{P}(t)`. -/
 structure IsNormalizedPointed (t a₁ : ℂ) : Prop where
   notMem : t ∉ L.lattice
   two_mul_mem : 2 * t ∈ L.lattice
   g₂_eq : L.g₂ = 12 * ℘[L] t ^ 2 - 4
   a₁_sq : a₁ ^ 2 = 12 * ℘[L] t
 
-/-- `t` is a **CM point** of the lattice `Λ` of `L` for `ω = (1 + √-d) / 2`: the lattice is stable
-under multiplication by `ω`, `2 t ∈ Λ`, and neither `ω t` nor `conj(ω) t` lies in `Λ`. For
-`d ≡ 7 mod 8` such a point is unique modulo `Λ` (`PeriodPair.IsCMPoint.sub_mem_lattice`). -/
+/-- {lean}`t` is a *CM point* of the lattice $`\Lambda` of {lean}`L` for
+$`\omega = (1 + \sqrt{-}d) / 2`: the lattice is stable under multiplication by $`\omega`,
+$`2 t \in \Lambda`, and neither $`\omega t` nor $`\operatorname{conj}(\omega) t` lies in $`\Lambda`.
+For $`d \equiv 7 \pmod 8` such a point is unique modulo $`\Lambda`
+({forward}`PeriodPair.IsCMPoint.sub_mem_lattice`). -/
 structure IsCMPoint (d : ℕ) (t : ℂ) : Prop where
   cmOmega_mul_mem {l : ℂ} : l ∈ L.lattice → cmOmega d * l ∈ L.lattice
   two_mul_mem : 2 * t ∈ L.lattice
   cmOmega_mul_notMem : cmOmega d * t ∉ L.lattice
   conj_cmOmega_mul_notMem : (starRingEnd ℂ) (cmOmega d) * t ∉ L.lattice
 
-/-- `(L, t, a₁)` is a **CM lattice** for `ω = (1 + √-d) / 2`: a normalised pointed lattice whose
-point `t` is a CM point. -/
+/-- $`(L, t, a_1)` is a *CM lattice* for $`\omega = (1 + \sqrt{-}d) / 2`: a normalised pointed
+lattice whose point {lean}`t` is a CM point. -/
 structure IsCMLattice (d : ℕ) (t a₁ : ℂ) : Prop where
   isNormalizedPointed : L.IsNormalizedPointed t a₁
   isCMPoint : L.IsCMPoint d t
@@ -225,7 +242,8 @@ theorem IsNormalizedPointed.of_lattice_eq {L' : PeriodPair} (h : L.IsNormalizedP
   g₂_eq := by rw [g₂, ← G_eq_of_lattice_eq hL, ← weierstrassP_eq_of_lattice_eq hL]; exact h.g₂_eq
   a₁_sq := by rw [← weierstrassP_eq_of_lattice_eq hL]; exact h.a₁_sq
 
-/-- For a normalised pointed lattice, `3 ℘ (t)² - g₂ / 4 = 1`, that is, `℘'' (t) = 2`. -/
+/-- For a normalised pointed lattice, $`3 \mathcal{P} (t)^2 - g_2 / 4 = 1`, that is,
+$`\mathcal{P}'' (t) = 2`. -/
 theorem IsNormalizedPointed.three_mul_weierstrassP_sq_sub_g₂_div_four
     (h : L.IsNormalizedPointed t a₁) : 3 * ℘[L] t ^ 2 - L.g₂ / 4 = 1 := by
   linear_combination (-1 / 4 : ℂ) * h.g₂_eq
@@ -238,7 +256,8 @@ theorem IsCMPoint.of_lattice_eq {L' : PeriodPair} (h : L.IsCMPoint d t)
   cmOmega_mul_notMem := hL ▸ h.cmOmega_mul_notMem
   conj_cmOmega_mul_notMem := hL ▸ h.conj_cmOmega_mul_notMem
 
-/-- For a CM point of `L`, `cmOmega d` lies in the multiplier order `L.lattice.leftOrder`. -/
+/-- For a CM point of {lean}`L`, {lean}`cmOmega d` lies in the multiplier order
+{lean}`L.lattice.leftOrder`. -/
 theorem IsCMPoint.cmOmega_mem_leftOrder (h : L.IsCMPoint d t) :
     cmOmega d ∈ L.lattice.leftOrder :=
   Submodule.mem_leftOrder_iff.mpr fun _ hl ↦ h.cmOmega_mul_mem hl
@@ -248,16 +267,16 @@ theorem IsCMLattice.of_lattice_eq {L' : PeriodPair} (h : L.IsCMLattice d t a₁)
     (hL : L.lattice = L'.lattice) : L'.IsCMLattice d t a₁ :=
   ⟨h.isNormalizedPointed.of_lattice_eq hL, h.isCMPoint.of_lattice_eq hL⟩
 
-/-! ### Arithmetic of `ω` on the points of order two -/
+/-! ### Arithmetic of $`\omega` on the points of order two -/
 
-/-- A lattice stable under `ω` is stable under `conj(ω) = 1 - ω`. -/
+/-- A lattice stable under $`\omega` is stable under $`\operatorname{conj}(\omega) = 1 - \omega`. -/
 private theorem conj_cmOmega_mul_mem_of_forall (hL : ∀ l ∈ L.lattice, cmOmega d * l ∈ L.lattice)
     {l : ℂ} (hl : l ∈ L.lattice) : (starRingEnd ℂ) (cmOmega d) * l ∈ L.lattice := by
   convert sub_mem hl (hL l hl) using 1
   linear_combination l * (cmOmega_add_conj (d := d))
 
-/-- If a lattice is stable under `ω`, then `ω` is an algebraic integer, so
-`ω conj(ω) = (d + 1) / 4` is an integer `n` and `d ≡ 3 mod 4`. -/
+/-- If a lattice is stable under $`\omega`, then $`\omega` is an algebraic integer, so
+$`\omega \operatorname{conj}(\omega) = (d + 1) / 4` is an integer $`n` and $`d \equiv 3 \pmod 4`. -/
 private theorem exists_natCast_eq_cmOmega_mul_conj
     (hL : ∀ l ∈ L.lattice, cmOmega d * l ∈ L.lattice) :
     ∃ n : ℕ, (n : ℂ) = cmOmega d * (starRingEnd ℂ) (cmOmega d) ∧ 4 * n = d + 1 := by
@@ -281,8 +300,8 @@ private theorem exists_natCast_eq_cmOmega_mul_conj
   have h4' : (4 * n : ℂ) = d + 1 := by exact_mod_cast h4
   linear_combination h4' / 4
 
-/-- A lattice stable under `ω` forces `d ≡ 3 mod 4`: the multiplier `ω` is an algebraic
-integer, so `ω conj(ω) = (d + 1) / 4` is an integer. -/
+/-- A lattice stable under $`\omega` forces $`d \equiv 3 \pmod 4`: the multiplier $`\omega` is an
+algebraic integer, so $`\omega \operatorname{conj}(\omega) = (d + 1) / 4` is an integer. -/
 theorem mod_four_eq_three_of_cmOmega_mul_mem
     (hL : ∀ l ∈ L.lattice, cmOmega d * l ∈ L.lattice) : d % 4 = 3 := by
   obtain ⟨n, -, h4⟩ := exists_natCast_eq_cmOmega_mul_conj hL
@@ -293,19 +312,21 @@ namespace IsCMPoint
 variable (h : L.IsCMPoint d t)
 include h
 
-/-- The lattice of a CM point is stable under `conj(ω) = 1 - ω`. -/
+/-- The lattice of a CM point is stable under $`\operatorname{conj}(\omega) = 1 - \omega`. -/
 theorem conj_cmOmega_mul_mem {l : ℂ} (hl : l ∈ L.lattice) :
     (starRingEnd ℂ) (cmOmega d) * l ∈ L.lattice :=
   conj_cmOmega_mul_mem_of_forall (fun _ ↦ h.cmOmega_mul_mem) hl
 
-/-- A lattice with a CM point is stable under `b = ω` and `b = conj(ω)`. -/
+/-- A lattice with a CM point is stable under $`b = \omega` and $`b = \operatorname{conj}(\omega)`.
+-/
 theorem mul_mem {b : ℂ} (hb : b = cmOmega d ∨ b = (starRingEnd ℂ) (cmOmega d)) {l : ℂ}
     (hl : l ∈ L.lattice) : b * l ∈ L.lattice := by
   rcases hb with rfl | rfl
   exacts [h.cmOmega_mul_mem hl, h.conj_cmOmega_mul_mem hl]
 
-/-- If `t` is a CM point of `L` and `b` is `ω` or `conj(ω)`, multiplication by `b` is an isogeny
-from `L` to itself of degree `|b|²`. -/
+/-- If {lean}`t` is a CM point of {lean}`L` and {lean}`b` is $`\omega` or
+$`\operatorname{conj}(\omega)`, multiplication by {lean}`b` is an isogeny from {lean}`L` to itself
+of degree $`|b|^2`. -/
 theorem exists_isIsogeny {b : ℂ}
     (hb : b = cmOmega d ∨ b = (starRingEnd ℂ) (cmOmega d)) :
     ∃ M : ℕ, ZLattice.IsIsogeny L.lattice L.lattice b M ∧ (M : ℝ) = Complex.normSq b := by
@@ -317,7 +338,7 @@ theorem exists_isIsogeny {b : ℂ}
   rw [Complex.sq_norm] at this
   exact (mul_right_cancel₀ (ZLattice.covolume_pos _ _).ne' this).symm
 
-/-- `b t ∉ Λ` for `b = ω` and `b = conj(ω)`. -/
+/-- $`b t \notin \Lambda` for $`b = \omega` and $`b = \operatorname{conj}(\omega)`. -/
 theorem mul_notMem {b : ℂ} (hb : b = cmOmega d ∨ b = (starRingEnd ℂ) (cmOmega d)) :
     b * t ∉ L.lattice := by
   rcases hb with rfl | rfl
@@ -328,7 +349,7 @@ theorem notMem : t ∉ L.lattice := fun ht ↦ h.cmOmega_mul_notMem (h.cmOmega_m
 
 end IsCMPoint
 
-/-- If `b` is `ω` or `conj(ω)`, so is `1 - b`. -/
+/-- If {lean}`b` is $`\omega` or $`\operatorname{conj}(\omega)`, so is $`1 - b`. -/
 theorem one_sub_eq_cmOmega_or_eq_conj {b : ℂ}
     (hb : b = cmOmega d ∨ b = (starRingEnd ℂ) (cmOmega d)) :
     1 - b = cmOmega d ∨ 1 - b = (starRingEnd ℂ) (cmOmega d) := by
@@ -337,8 +358,8 @@ theorem one_sub_eq_cmOmega_or_eq_conj {b : ℂ}
   · exact .inr (by linear_combination -h)
   · exact .inl (by linear_combination -h)
 
-/-- A ring endomorphism of `ℂ` maps `ω` and `conj(ω)`, the roots of `X² - X + (d + 1) / 4`, to
-`ω` or `conj(ω)`. -/
+/-- A ring endomorphism of $`\mathbb{C}` maps $`\omega` and $`\operatorname{conj}(\omega)`, the
+roots of $`X^2 - X + (d + 1) / 4`, to $`\omega` or $`\operatorname{conj}(\omega)`. -/
 theorem map_eq_cmOmega_or_eq_conj (σ : ℂ →+* ℂ) {b : ℂ}
     (hb : b = cmOmega d ∨ b = (starRingEnd ℂ) (cmOmega d)) :
     σ b = cmOmega d ∨ σ b = (starRingEnd ℂ) (cmOmega d) := by
@@ -354,7 +375,8 @@ theorem map_eq_cmOmega_or_eq_conj (σ : ℂ →+* ℂ) {b : ℂ}
     linear_combination hq - σ b * h₁ + h₂) with h | h
   exacts [.inl (sub_eq_zero.1 h), .inr (sub_eq_zero.1 h)]
 
-/-- If `ω conj(ω) = (d + 1) / 4` is even, it kills every half-period of a lattice. -/
+/-- If $`\omega \operatorname{conj}(\omega) = (d + 1) / 4` is even, it kills every half-period of a
+lattice. -/
 private theorem cmOmega_mul_conj_mul_mem_of_even {n : ℕ}
     (hn : (n : ℂ) = cmOmega d * (starRingEnd ℂ) (cmOmega d)) (he : Even n) {z : ℂ}
     (hz : 2 * z ∈ L.lattice) : cmOmega d * ((starRingEnd ℂ) (cmOmega d) * z) ∈ L.lattice := by
@@ -365,8 +387,8 @@ private theorem cmOmega_mul_conj_mul_mem_of_even {n : ℕ}
   push_cast
   ring
 
-/-- For `d ≡ 7 mod 8`, `ω conj(ω) = (d + 1) / 4` is even, so it kills every half-period of a
-lattice. -/
+/-- For $`d \equiv 7 \pmod 8`, $`\omega \operatorname{conj}(\omega) = (d + 1) / 4` is even, so it
+kills every half-period of a lattice. -/
 theorem cmOmega_mul_conj_mul_mem (hd : d % 8 = 7) {z : ℂ} (hz : 2 * z ∈ L.lattice) :
     cmOmega d * ((starRingEnd ℂ) (cmOmega d) * z) ∈ L.lattice := by
   obtain ⟨k, hk⟩ : ∃ k : ℕ, d + 1 = 8 * k := ⟨(d + 1) / 8, by omega⟩
@@ -376,8 +398,8 @@ theorem cmOmega_mul_conj_mul_mem (hd : d % 8 = 7) {z : ℂ} (hz : 2 * z ∈ L.la
   push_cast
   ring
 
-/-- For `d ≡ 7 mod 8` and `b = ω` or `conj(ω)`, `b (1 - b) = (d + 1) / 4` is even, so it kills
-every half-period. -/
+/-- For $`d \equiv 7 \pmod 8` and $`b = \omega` or $`\operatorname{conj}(\omega)`,
+$`b(1 - b) = (d + 1) / 4` is even, so it kills every half-period. -/
 theorem mul_one_sub_mul_mem (hd : d % 8 = 7) {b : ℂ}
     (hb : b = cmOmega d ∨ b = (starRingEnd ℂ) (cmOmega d)) {z : ℂ} (hz : 2 * z ∈ L.lattice) :
     b * (1 - b) * z ∈ L.lattice := by
@@ -387,15 +409,18 @@ theorem mul_one_sub_mul_mem (hd : d % 8 = 7) {b : ℂ}
   · linear_combination (-cmOmega d * z) * h
   · linear_combination (-(starRingEnd ℂ) (cmOmega d) * z) * h
 
-/-- If a lattice is stable under `ω` and `ω conj(ω)` is even, then on a half-period `z` the
-endomorphism `ω` is idempotent: `ω (ω z) - ω z ∈ Λ`. -/
+/-- If a lattice is stable under $`\omega` and $`\omega \operatorname{conj}(\omega)` is even, then
+on a half-period {lean}`z` the endomorphism $`\omega` is idempotent:
+$`\omega (\omega z) - \omega z \in \Lambda`. -/
 private theorem cmOmega_mul_cmOmega_mul_sub_mem_of_even {n : ℕ}
     (hn : (n : ℂ) = cmOmega d * (starRingEnd ℂ) (cmOmega d)) (he : Even n) {z : ℂ}
     (hz : 2 * z ∈ L.lattice) : cmOmega d * (cmOmega d * z) - cmOmega d * z ∈ L.lattice := by
   convert neg_mem (cmOmega_mul_conj_mul_mem_of_even hn he hz) using 1
   linear_combination cmOmega d * z * (cmOmega_add_conj (d := d))
 
-/-- The same for `conj(ω)`: `conj(ω) (conj(ω) z) - conj(ω) z ∈ Λ`. -/
+/-- The same for $`\operatorname{conj}(\omega)`:
+$`\operatorname{conj}(\omega) (\operatorname{conj}(\omega) z) - \operatorname{conj}(\omega) z \in \Lambda`.
+-/
 private theorem conj_cmOmega_mul_conj_cmOmega_mul_sub_mem_of_even {n : ℕ}
     (hn : (n : ℂ) = cmOmega d * (starRingEnd ℂ) (cmOmega d)) (he : Even n) {z : ℂ}
     (hz : 2 * z ∈ L.lattice) :
@@ -406,8 +431,9 @@ private theorem conj_cmOmega_mul_conj_cmOmega_mul_sub_mem_of_even {n : ℕ}
 
 /-! ### Existence and uniqueness of the CM point -/
 
-/-- **Existence of the CM point.** Every lattice stable under `ω = (1 + √-d) / 2` has a point of
-order two that neither `ω` nor `conj(ω)` sends into the lattice. -/
+/-- *Existence of the CM point.* Every lattice stable under $`\omega = (1 + \sqrt{-}d) / 2` has a
+point of order two that neither $`\omega` nor $`\operatorname{conj}(\omega)` sends into the lattice.
+-/
 theorem exists_isCMPoint (hL : ∀ l ∈ L.lattice, cmOmega d * l ∈ L.lattice) :
     ∃ t, L.IsCMPoint d t := by
   have hω'L {l : ℂ} (hl : l ∈ L.lattice) : (starRingEnd ℂ) (cmOmega d) * l ∈ L.lattice :=
@@ -441,7 +467,7 @@ theorem exists_isCMPoint (hL : ∀ l ∈ L.lattice, cmOmega d * l ∈ L.lattice)
     push_cast
     ring
 
-/-- **Uniqueness of the CM point.** For `d ≡ 7 mod 8`, two CM points of the same lattice are
+/-- *Uniqueness of the CM point.* For $`d \equiv 7 \pmod 8`, two CM points of the same lattice are
 congruent modulo the lattice. -/
 theorem IsCMPoint.sub_mem_lattice (hd : d % 8 = 7) {t' : ℂ} (h : L.IsCMPoint d t)
     (h' : L.IsCMPoint d t') : t - t' ∈ L.lattice := by
@@ -475,7 +501,7 @@ theorem IsCMPoint.sub_mem_lattice (hd : d % 8 = 7) {t' : ℂ} (h : L.IsCMPoint d
 
 /-! ### Scaling -/
 
-/-- Rescaling a lattice by `c` carries its CM points to CM points. -/
+/-- Rescaling a lattice by {lean}`c` carries its CM points to CM points. -/
 theorem IsCMPoint.smul (h : L.IsCMPoint d t) (c : ℂˣ) : (c • L).IsCMPoint d (c * t) where
   cmOmega_mul_mem {l} hl := by
     rw [lattice_smul, Submodule.mem_map] at hl
@@ -492,9 +518,9 @@ theorem IsCMPoint.smul (h : L.IsCMPoint d t) (c : ℂˣ) : (c • L).IsCMPoint d
     rw [mul_left_comm, mul_mem_lattice_smul_iff]
     exact h.conj_cmOmega_mul_notMem
 
-/-- **`℘''` does not vanish at a CM point**, in the form `g₂ ≠ 12 ℘(t)²` (recall
-`℘'' = 6 ℘² - g₂ / 2`). The associated point on the Weierstrass curve is nonsingular and
-has zero `y`-coordinate, so the partial derivative in `x` cannot vanish. -/
+/-- *{forward_lean}`℘''` does not vanish at a CM point*, in the form $`g_2 \ne 12 \mathcal{P}(t)^2`
+(recall $`\mathcal{P}'' = 6 \mathcal{P}^2 - g_2 / 2`). The associated point on the Weierstrass curve
+is nonsingular and has zero $`y`-coordinate, so the partial derivative in $`x` cannot vanish. -/
 theorem IsCMPoint.g₂_ne_twelve_mul_weierstrassP_sq (h : L.IsCMPoint d t) :
     L.g₂ ≠ 12 * ℘[L] t ^ 2 := by
   have hns := (WeierstrassCurve.Affine.nonsingular_iff _ _).mp (L.nonsingular_weierstrassP h.notMem)
@@ -508,8 +534,8 @@ theorem IsCMPoint.g₂_ne_twelve_mul_weierstrassP_sq (h : L.IsCMPoint d t) :
 
 /-! ### Normalised multiples and the rigidity of the scaling -/
 
-/-- **Every lattice stable under `ω` has a normalised multiple**: some `c • L` carries a point `t`
-and a number `a₁` making it a CM lattice. -/
+/-- *Every lattice stable under $`\omega` has a normalised multiple*: some $`c \cdot L` carries a
+point $`t` and a number $`a_1` making it a CM lattice. -/
 theorem exists_isCMLattice_smul (hL : ∀ l ∈ L.lattice, cmOmega d * l ∈ L.lattice) :
     ∃ (c : ℂˣ) (t a₁ : ℂ), (c • L).IsCMLattice d t a₁ := by
   obtain ⟨t₀, ht₀⟩ := L.exists_isCMPoint hL
@@ -529,8 +555,8 @@ theorem exists_isCMLattice_smul (hL : ∀ l ∈ L.lattice, cmOmega d * l ∈ L.l
   field_simp
   linear_combination 4 * hc₀
 
-/-- **CM lattices exist** for every `d ≡ 3 mod 4`: the lattice `ℤ ω + ℤ` is stable under `ω`, and
-has a normalised multiple. -/
+/-- *CM lattices exist* for every $`d \equiv 3 \pmod 4`: the lattice
+$`\mathbb{Z} \omega + \mathbb{Z}` is stable under $`\omega`, and has a normalised multiple. -/
 theorem exists_isCMLattice (hd : d % 4 = 3) :
     ∃ (L : PeriodPair) (t a₁ : ℂ), L.IsCMLattice d t a₁ := by
   have him : 0 < (cmOmega d).im := by
@@ -551,9 +577,10 @@ theorem exists_isCMLattice (hd : d % 4 = 3) :
     linear_combination (-(m : ℂ)) * hsq
   exact ⟨_, t, a₁, h⟩
 
-/-- **The scaling of a CM lattice is rigid.** For `d ≡ 7 mod 8`, if `c Λ_C = Λ_D` for CM lattices
-`C = (L, t, a₁)` and `D = (L', t', a₁')`, then `c⁴ = 1`: multiplication by `c` carries the CM point
-of `C` to that of `D` modulo `Λ_D`, and the normalisation `℘''(t) = 2` scales by `c⁻⁴`. -/
+/-- *The scaling of a CM lattice is rigid.* For $`d \equiv 7 \pmod 8`, if $`c \Lambda_C = \Lambda_D`
+for CM lattices $`C = (L, t, a_1)` and $`D = (L', t', a_1')`, then $`c^4 = 1`: multiplication by
+{lean}`c` carries the CM point of $`C` to that of $`D` modulo $`\Lambda_D`, and the normalisation
+$`\mathcal{P}''(t) = 2` scales by $`c^{-4}`. -/
 theorem IsCMLattice.pow_four_eq_one (hd : d % 8 = 7) {L' : PeriodPair} {t' a₁' : ℂ}
     (hC : L.IsCMLattice d t a₁) (hD : L'.IsCMLattice d t' a₁') {c : ℂˣ}
     (hc : (c • L).lattice = L'.lattice) : (c : ℂ) ^ 4 = 1 := by
@@ -572,9 +599,10 @@ theorem IsCMLattice.pow_four_eq_one (hd : d % 8 = 7) {L' : PeriodPair} {t' a₁'
   field_simp at h₂
   linear_combination h₂ / 4
 
-/-- A lattice stable under `ω` is a module over the embedded quadratic order
-`ℤ[(-d + √-d) / 2] = ℤ[ω]` of discriminant `-d` (where `d ≡ 3 mod 4` holds automatically, by
-`PeriodPair.mod_four_eq_three_of_cmOmega_mul_mem`). -/
+/-- A lattice stable under $`\omega` is a module over the embedded quadratic order
+$`\mathbb{Z}[(-d + \sqrt{-}d) / 2] = \mathbb{Z}[\omega]` of discriminant $`-d` (where
+$`d \equiv 3 \pmod 4` holds automatically, by
+{name}`PeriodPair.mod_four_eq_three_of_cmOmega_mul_mem`). -/
 theorem complexOrder_le_leftOrder_of_cmOmega_mul_mem
     (hL : ∀ l ∈ L.lattice, cmOmega d * l ∈ L.lattice) :
     QuadraticOrder.complexOrder (-d) (by simp)
@@ -587,9 +615,10 @@ theorem complexOrder_le_leftOrder_of_cmOmega_mul_mem
   rw [eq_sub_of_add_eq hj.symm]
   exact sub_mem (Submodule.mem_leftOrder_iff.mpr hL) (Subalgebra.natCast_mem _ j)
 
-/-- A multiplier `α` of a lattice stable under `ω`, for `d` squarefree, is `j + m ω` with integers
-`j`, `m`: the integers `2 Re α`, `2 Re (α conj(ω))` and `|α|²` force `2 Im α = m √d`, with
-`2 Re α ≡ m mod 2`. -/
+/-- A multiplier {lean}`α` of a lattice stable under $`\omega`, for {lean}`d` squarefree, is
+$`j + m \omega` with integers $`j`, $`m`: the integers $`2 \operatorname{Re} \alpha`,
+$`2 \operatorname{Re} (\alpha \operatorname{conj}(\omega))` and $`|\alpha|^2` force
+$`2 \operatorname{Im} \alpha = m \sqrt{d}`, with $`2 \operatorname{Re} \alpha \equiv m \pmod 2`. -/
 private theorem exists_intCast_add_intCast_mul_cmOmega (hsq : Squarefree d)
     (hL : ∀ l ∈ L.lattice, cmOmega d * l ∈ L.lattice) {α : ℂ} (hα : α ∈ L.lattice.leftOrder) :
     ∃ j m : ℤ, α = j + m * cmOmega d := by
@@ -640,10 +669,10 @@ private theorem exists_intCast_add_intCast_mul_cmOmega (hsq : Squarefree d)
     refine mul_right_cancel₀ hs0 ?_
     linear_combination hkm / 2 - m * hs / 2
 
-/-- **The multiplier ring of a lattice stable under `ω`.** For `d` squarefree, a lattice stable
-under `ω = (1 + √-d) / 2` has multiplier ring (`Submodule.leftOrder`) exactly the quadratic order
-`ℤ[ω]` of discriminant `-d`: this order is the ring of integers of `ℚ(√-d)`, so no larger order
-can occur. -/
+/-- *The multiplier ring of a lattice stable under $`\omega`.* For {lean}`d` squarefree, a lattice
+stable under $`\omega = (1 + \sqrt{-}d) / 2` has multiplier ring ({name}`Submodule.leftOrder`)
+exactly the quadratic order $`\mathbb{Z}[\omega]` of discriminant $`-d`: this order is the ring of
+integers of $`\mathbb{Q}(\sqrt{-}d)`, so no larger order can occur. -/
 theorem leftOrder_eq_complexOrder_of_cmOmega_mul_mem (hsq : Squarefree d)
     (hL : ∀ l ∈ L.lattice, cmOmega d * l ∈ L.lattice)
     (hD : (-d : ℤ) % 4 = 0 ∨ (-d : ℤ) % 4 = 1) :
@@ -653,17 +682,18 @@ theorem leftOrder_eq_complexOrder_of_cmOmega_mul_mem (hsq : Squarefree d)
   exact add_mem (intCast_mem _ j)
     (mul_mem (intCast_mem _ m) (cmOmega_mem_complexOrder (mod_four_eq_three_of_cmOmega_mul_mem hL)))
 
-/-- A lattice whose multiplier ring is the quadratic order of discriminant `-d` is stable under
-`ω = (1 + √-d) / 2`, for `d ≡ 3 mod 4`. -/
+/-- A lattice whose multiplier ring is the quadratic order of discriminant $`-d` is stable under
+$`\omega = (1 + \sqrt{-}d) / 2`, for $`d \equiv 3 \pmod 4`. -/
 theorem cmOmega_mul_mem_of_leftOrder_eq (hd : d % 4 = 3)
     {hD : (-d : ℤ) % 4 = 0 ∨ (-d : ℤ) % 4 = 1}
     (hL : L.lattice.leftOrder = QuadraticOrder.complexOrder (-d) (by simp) hD) {l : ℂ}
     (hl : l ∈ L.lattice) : cmOmega d * l ∈ L.lattice :=
   Submodule.mem_leftOrder_iff.mp (hL ▸ cmOmega_mem_complexOrder hd) l hl
 
-/-- **The multiplier order of a CM lattice.** For squarefree `d` with `d ≡ 3 mod 4`, a lattice is
-stable under multiplication by `ω = (1 + √-d) / 2` exactly when its multiplier order is the order
-`ℤ[ω] = complexOrder (-d)` of discriminant `-d`. -/
+/-- *The multiplier order of a CM lattice.* For squarefree {lean}`d` with $`d \equiv 3 \pmod 4`, a
+lattice is stable under multiplication by $`\omega = (1 + \sqrt{-}d) / 2` exactly when its
+multiplier order is the order $`\mathbb{Z}[\omega] = \operatorname{complexOrder}(-d)` of
+discriminant $`-d`. -/
 theorem leftOrder_lattice_eq_complexOrder_iff (hd : Squarefree d)
     (hn : (-d : ℤ) % 4 = 0 ∨ (-d : ℤ) % 4 = 1) :
     L.lattice.leftOrder = QuadraticOrder.complexOrder (-d)
@@ -674,8 +704,8 @@ theorem leftOrder_lattice_eq_complexOrder_iff (hd : Squarefree d)
   exact ⟨fun h _ hl ↦ cmOmega_mul_mem_of_leftOrder_eq (by omega) h hl,
     fun hL ↦ leftOrder_eq_complexOrder_of_cmOmega_mul_mem hd hL hn⟩
 
-/-- A ring endomorphism of `ℂ` fixing `cmOmega d` fixes every multiplier of a period lattice closed
-under `cmOmega d`. -/
+/-- A ring endomorphism of $`\mathbb{C}` fixing {lean}`cmOmega d` fixes every multiplier of a period
+lattice closed under {lean}`cmOmega d`. -/
 theorem map_eq_self_of_cmOmega_mem (hω : cmOmega d ∈ L.lattice.leftOrder) {σ : ℂ →+* ℂ}
     (hσ : σ (cmOmega d) = cmOmega d) {a : ℂ} (ha : a ∈ L.lattice.leftOrder) : σ a = a := by
   have hd4 := L.mod_four_eq_three_of_cmOmega_mul_mem (Submodule.mem_leftOrder_iff.mp hω)

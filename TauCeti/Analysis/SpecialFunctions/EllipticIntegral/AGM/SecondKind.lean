@@ -11,22 +11,27 @@ import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Monotonicity
 import TauCeti.Analysis.SpecialFunctions.ArithmeticGeometricMean
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 
+set_option doc.verso true
+
 /-!
 # AGM evaluation of the complete elliptic integral of the second kind
 
-Landen's transformation gives a telescoping series for `E / K` along Mathlib's AGM
+Landen's transformation gives a telescoping series for $`E / K` along Mathlib's AGM
 sequence. The terms are weighted differences of squares of the arithmetic and geometric
 means. Since one AGM step turns this difference into a squared gap, Mathlib's geometric
 gap bound suffices to show that the remainder tends to zero.
 
 ## References
 
-* NIST DLMF §19.8(i), <https://dlmf.nist.gov/19.8>.
-* B. C. Carlson, *Special Functions of Applied Mathematics*, §9.5, Exercises 3–4.
-* Bastiaan J Braams, `lean-codes`, `Carlson/Elliptic/AGMSecondKind.lean`, commit
-  `2b8cba1` (Apache-2.0), specifically `Carlson.hasSum_agmA_zero` and
-  `Carlson.carlsonRE_eq_agm`, for the telescoping proof plan. Here we use the real Legendre
-  Landen identities and Mathlib's `NNReal.agmSequences`, not Carlson's general R-function.
+* NIST DLMF §19.8(i), {url}`https://dlmf.nist.gov/19.8`.
+* B. C. Carlson, _Special Functions of Applied Mathematics_, §9.5, Exercises 3–4.
+* Bastiaan J Braams, lean-codes, file Carlson/Elliptic/AGMSecondKind.lean, commit 2b8cba1
+  (Apache-2.0), specifically the source's lemma on the summed AGM series
+  (Carlson.hasSum\_agmA\_zero) and [`Carlson.carlsonRE_eq_agm`][AGMSecondKind-384], for the
+  telescoping proof plan. Here we use the real Legendre Landen identities and Mathlib's
+  {name}`NNReal.agmSequences`, not Carlson's general R-function.
+
+[AGMSecondKind-384]: https://github.com/bjbraams/lean-codes/blob/2b8cba1d020196cf18664614e15fb24dce0876e1/Carlson/Elliptic/AGMSecondKind.lean#L384
 -/
 
 public section
@@ -119,7 +124,7 @@ private theorem agm_secondKind_step {a b : ℝ≥0} (ha : 0 < a) (hb : 0 < b) (n
   exact h
 
 /-- The weighted squared differences of the AGM means sum to
-`(a² + b²)/2 - a² E(√(1 - (b/a)²))/K(√(1 - (b/a)²))`.
+$`(a^2 + b^2)/2 - a^2 E(\sqrt{1 - (b/a)^2})/K(\sqrt{1 - (b/a)^2})`.
 Mathlib's index zero is already one AGM step. In particular, the series is summable. -/
 theorem hasSum_agmSequences_legendreEc_div_legendreK {a b : ℝ≥0} (hb : 0 < b) (hba : b ≤ a) :
     HasSum (fun n ↦ (2 : ℝ) ^ n *
@@ -158,9 +163,9 @@ theorem hasSum_agmSequences_legendreEc_div_legendreK {a b : ℝ≥0} (hb : 0 < b
   dsimp only [secondKindError] at h ⊢
   linear_combination h
 
-/-- The squared AGM corrections form a convergent series evaluating `E(k) / K(k)`.
-The sequence starts after one step: its difference of squares is `cₙ₊₁²` in the
-classical convention `c₀ = k`, `cₙ₊₁ = (aₙ - gₙ) / 2`. -/
+/-- The squared AGM corrections form a convergent series evaluating $`E(k) / K(k)`.
+The sequence starts after one step: its difference of squares is $`c_{n+1}^2` in the
+classical convention $`c_0 = k`, $`c_{n+1} = (a_n - g_n) / 2`. -/
 theorem hasSum_legendreEc_agm {k : ℝ} (hk : k ^ 2 < 1) :
     HasSum (fun n ↦ (2 : ℝ) ^ n *
       (((NNReal.agmSequences 1 (NNReal.sqrt (Real.toNNReal (1 - k ^ 2))) n).2 : ℝ) ^ 2 -
@@ -180,9 +185,9 @@ theorem hasSum_legendreEc_agm {k : ℝ} (hk : k ^ 2 < 1) :
   convert h using 1
   ring
 
-/-- **AGM evaluation of the complete second kind** (DLMF 19.8.6).
-The initial correction is `k² / 2`; the remaining corrections use Mathlib's
-AGM sequence, whose index zero is already one step after `(1, √(1 - k²))`. -/
+/-- *AGM evaluation of the complete second kind* (DLMF 19.8.6).
+The initial correction is $`k^2 / 2`; the remaining corrections use Mathlib's
+AGM sequence, whose index zero is already one step after $`(1, \sqrt{1 - k^2})`. -/
 theorem legendreEc_eq_agm_tsum {k : ℝ} (hk : k ^ 2 < 1) :
     legendreEc k = legendreK k * (1 - k ^ 2 / 2 - ∑' n, (2 : ℝ) ^ n *
       (((NNReal.agmSequences 1 (NNReal.sqrt (Real.toNNReal (1 - k ^ 2))) n).2 : ℝ) ^ 2 -

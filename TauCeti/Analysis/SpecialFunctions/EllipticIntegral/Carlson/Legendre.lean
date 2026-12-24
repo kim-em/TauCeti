@@ -17,61 +17,68 @@ import TauCeti.Algebra.Order.Group.EvenFunction
 import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Elementary
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Arcsin
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Legendre's integrals in Carlson's symmetric form
 
 Every Legendre integral is a combination of Carlson's symmetric integrals (DLMF 19.25.5, 19.25.7,
-19.25.14). For `|φ| ≤ π / 2`, write `s = sin φ`, `c = cos² φ` and `Δ = 1 - k² sin² φ`. Then
+19.25.14). For $`|\varphi| \le \pi / 2`, write $`s = \sin \varphi`, $`c = \cos^2 \varphi` and
+$`\Delta = 1 - k^2 \sin^2 \varphi`. Then
 
-* `F(φ, k) = s R_F(c, Δ, 1)`;
-* `E(φ, k) = s R_F(c, Δ, 1) - (k² / 3) s³ R_D(c, Δ, 1)`;
-* `Π(φ, k, α²) = s R_F(c, Δ, 1) + (α² / 3) s³ R_J(c, Δ, 1, 1 - α² s²)`;
+* $`F(\varphi, k) = s R_F(c, \Delta, 1)`;
+* $`E(\varphi, k) = s R_F(c, \Delta, 1) - (k^2 / 3) s^3 R_D(c, \Delta, 1)`;
+* $`\Pi(\varphi, k, \alpha^2) = s R_F(c, \Delta, 1) + (\alpha^2 / 3) s^3 R_J(c, \Delta, 1, 1 - \alpha^2 s^2)`;
 
-and at `φ = π / 2` (DLMF 19.25.1, 19.25.2, and 19.25.7 at `φ = π / 2`)
+and at $`\varphi = \pi / 2` (DLMF 19.25.1, 19.25.2, and 19.25.7 at $`\varphi = \pi / 2`)
 
-* `K(k) = R_F(0, 1 - k², 1)`;
-* `E(k) = R_F(0, 1 - k², 1) - (k² / 3) R_D(0, 1 - k², 1) = 2 R_G(0, 1 - k², 1)`;
-* `Π(k, α²) = R_F(0, 1 - k², 1) + (α² / 3) R_J(0, 1 - k², 1, 1 - α²)`.
+* $`K(k) = R_F(0, 1 - k^2, 1)`;
+* $`E(k) = R_F(0, 1 - k^2, 1) - (k^2 / 3) R_D(0, 1 - k^2, 1) = 2 R_G(0, 1 - k^2, 1)`;
+* $`\Pi(k, \alpha^2) = R_F(0, 1 - k^2, 1) + (\alpha^2 / 3) R_J(0, 1 - k^2, 1, 1 - \alpha^2)`.
 
-The Carlson integrals are evaluated at real arguments coerced to `ℂ`, and each identity is an
-equation in `ℂ` whose left side is the real Legendre integral; in particular the right side is
-real. The incomplete identities hold under `k² sin² φ < 1` (and `α² sin² φ < 1` for the third
-kind), which is `k ^ 2 < 1` (and `α2 < 1`) in the complete case; the `R_G` identity
-`E(k) = 2 R_G(0, 1 - k², 1)` extends to `k ^ 2 ≤ 1`.
+The Carlson integrals are evaluated at real arguments coerced to $`\mathbb{C}`, and each identity is
+an equation in $`\mathbb{C}` whose left side is the real Legendre integral; in particular the right
+side is real. The incomplete identities hold under $`k^2 \sin^2 \varphi < 1` (and
+$`\alpha^2 \sin^2 \varphi < 1` for the third kind), which is $`k^2 < 1` (and {forward_lean}`α2 < 1`)
+in the complete case; the $`R_G` identity $`E(k) = 2 R_G(0, 1 - k^2, 1)` extends to $`k^2 \le 1`.
 
 The dictionary transfers statements about Carlson's symmetric integrals to Legendre's integrals,
 and conversely.
 
 ## Main results
 
-* `TauCeti.Real.ofReal_legendreF_eq_carlsonRF`,
-  `TauCeti.Real.ofReal_legendreE_eq_carlsonRF_sub_carlsonRD`,
-  `TauCeti.Real.ofReal_legendrePi_eq_carlsonRF_add_carlsonRJ`: the incomplete integrals;
-* `TauCeti.Real.ofReal_legendreK_eq_carlsonRF`,
-  `TauCeti.Real.ofReal_legendreEc_eq_carlsonRF_sub_carlsonRD`,
-  `TauCeti.Real.ofReal_legendreEc_eq_carlsonRG`,
-  `TauCeti.Real.ofReal_legendrePic_eq_carlsonRF_add_carlsonRJ`: the complete integrals.
+* {forward}`TauCeti.Real.ofReal_legendreF_eq_carlsonRF`,
+  {forward}`TauCeti.Real.ofReal_legendreE_eq_carlsonRF_sub_carlsonRD`,
+  {forward}`TauCeti.Real.ofReal_legendrePi_eq_carlsonRF_add_carlsonRJ`: the incomplete integrals;
+* {forward}`TauCeti.Real.ofReal_legendreK_eq_carlsonRF`,
+  {forward}`TauCeti.Real.ofReal_legendreEc_eq_carlsonRF_sub_carlsonRD`,
+  {forward}`TauCeti.Real.ofReal_legendreEc_eq_carlsonRG`,
+  {forward}`TauCeti.Real.ofReal_legendrePic_eq_carlsonRF_add_carlsonRJ`: the complete integrals.
 
 ## Implementation notes
 
-The identities follow from the substitution `t = sin² φ / sin² θ - 1`, which maps `θ ∈ (0, φ)`
-onto `t ∈ (0, ∞)` and turns the common factor `½ (t + c)^(-1/2) (t + Δ)^(-1/2) (t + 1)^(-1/2) dt`
-of the three Carlson integrands into `(1 - k² sin² θ)^(-1/2) dθ / s`; under it,
-`(t + 1)⁻¹ = sin² θ / s²` and `(t + 1 - α² s²)⁻¹ = sin² θ / (s² (1 - α² sin² θ))`.
+The identities follow from the substitution $`t = \sin^2 \varphi / \sin^2 \theta - 1`, which maps
+$`\theta \in (0, \varphi)` onto $`t \in (0, \infty)` and turns the common factor
+$`\tfrac{1}{2} (t + c)^{-1/2} (t + \Delta)^{-1/2} (t + 1)^{-1/2} \, dt` of the three Carlson
+integrands into $`(1 - k^2 \sin^2 \theta)^{-1/2} \, d\theta / s`; under it,
+$`(t + 1)^{-1} = \sin^2 \theta / s^2` and
+$`(t + 1 - \alpha^2 s^2)^{-1} = \sin^2 \theta / (s^2 (1 - \alpha^2 \sin^2 \theta))`.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §19.25(i), <https://dlmf.nist.gov/19.25.i>.
-* B. C. Carlson, *Special Functions of Applied Mathematics*, Academic Press, 1977, Chapter 9.
+* NIST _Digital Library of Mathematical Functions_, §19.25(i), {url}`https://dlmf.nist.gov/19.25.i`.
+* B. C. Carlson, _Special Functions of Applied Mathematics_, Academic Press, 1977, Chapter 9.
 
-B. Braams' `lean-codes` (<https://github.com/bjbraams/lean-codes>) proves these identities
-(`Carlson.legendreF_eq_of_mul_lt` and `Carlson.legendreEc_eq` in `Carlson/Elliptic/Standard.lean`,
-and their companions in `Carlson/Elliptic/LegendreStandard.lean` and
-`Carlson/Elliptic/LegendreThird.lean`) on top of Carlson's general `R`-function; the statements here
-follow its form, with real Carlson arguments coerced to `ℂ` and the hypothesis `k² sin² φ < 1`
-(`k² ≤ 1` for the `R_G` evaluation of `E(k)`). The proofs here work directly from the integral
-definitions of `TauCeti.Real.legendreF` and `Complex.carlsonRF` and are not ported from it.
+B. Braams' lean-codes ({url}`https://github.com/bjbraams/lean-codes`) proves these identities (its
+Legendre-form evaluation of $`F(\varphi, k)` under $`k^2 \sin^2 \varphi < 1` and its evaluation of
+$`E(k)` in Carlson/Elliptic/Standard.lean, and their companions in
+Carlson/Elliptic/LegendreStandard.lean and Carlson/Elliptic/LegendreThird.lean) on top of Carlson's
+general $`R`-function; the statements here follow its form, with real Carlson arguments coerced to
+$`\mathbb{C}` and the hypothesis $`k^2 \sin^2 \varphi < 1` ($`k^2 \le 1` for the $`R_G` evaluation
+of $`E(k)`). The proofs here work directly from the integral definitions of
+{name}`TauCeti.Real.legendreF` and {name}`Complex.carlsonRF` and are not ported from it.
 -/
 
 public section
@@ -82,11 +89,13 @@ open _root_.Real MeasureTheory Set
 open Complex (carlsonRF carlsonRD carlsonRG carlsonRJ carlsonRF_def carlsonRD_def carlsonRJ_def
   ofReal_cpow ofReal_neg ofReal_one real_smul)
 
-/-! ### The substitution `t = sin² φ / sin² θ - 1` -/
+/-! ### The substitution $`t = \sin^2 \varphi / \sin^2 \theta - 1` -/
 
-/-- The pointwise identity behind the substitution `t = sin² φ / sin² θ - 1`: the absolute value of
-the derivative times Carlson's integrand at `t = sin² φ / sin² θ - 1`, with the extra factor `H`
-equal to the real `G`, is `2 / sin φ` times the integrand of `F(φ, k)` with the factor `G`. -/
+/-- The pointwise identity behind the substitution $`t = \sin^2 \varphi / \sin^2 \theta - 1`: the
+absolute value of the derivative times Carlson's integrand at
+$`t = \sin^2 \varphi / \sin^2 \theta - 1`, with the extra factor {lean}`H` equal to the real
+{lean}`G`, is {lean}`2 / sin φ` times the integrand of $`F(\varphi, k)` with the factor {lean}`G`.
+-/
 private theorem abs_deriv_smul_carlson_integrand_eq {φ k θ : ℝ} {H : ℂ} {G : ℝ}
     (hφ0 : 0 < φ) (hφ : φ ≤ π / 2) (hk : k ^ 2 * sin φ ^ 2 < 1) (hθ0 : 0 < θ) (hθ : θ < φ)
     (hH : H = G) :
@@ -134,10 +143,11 @@ private theorem abs_deriv_smul_carlson_integrand_eq {φ k θ : ℝ} {H : ℂ} {G
   norm_cast
   field_simp
 
-/-- **The substitution `t = sin² φ / sin² θ - 1`.** For `0 < φ ≤ π / 2` and `k² sin² φ < 1`, it
-turns the common factor of Carlson's integrands at `(cos² φ, 1 - k² sin² φ, 1)` into the integrand
-of `F(φ, k)` divided by `sin φ / 2`. A further factor `h t` becomes the real `g θ`, where
-`h (sin² φ / sin² θ - 1) = g θ`. -/
+/-- *The substitution $`t = \sin^2 \varphi / \sin^2 \theta - 1`.* For $`0 < \varphi \le \pi / 2` and
+$`k^2 \sin^2 \varphi < 1`, it turns the common factor of Carlson's integrands at
+$`(\cos^2 \varphi, 1 - k^2 \sin^2 \varphi, 1)` into the integrand of $`F(\varphi, k)` divided by
+{lean}`sin φ / 2`. A further factor $`h(t)` becomes the real $`g \theta`, where
+$`h(\sin^2 \varphi / \sin^2 \theta - 1) = g(\theta)`. -/
 private theorem integral_carlson_eq_integral_legendre {φ k : ℝ} (hφ0 : 0 < φ) (hφ : φ ≤ π / 2)
     (hk : k ^ 2 * sin φ ^ 2 < 1) {h : ℝ → ℂ} {g : ℝ → ℝ}
     (hg : ∀ θ ∈ Ioo 0 φ, h (sin φ ^ 2 / sin θ ^ 2 - 1) = g θ) :
@@ -164,7 +174,8 @@ private theorem integral_carlson_eq_integral_legendre {φ k : ℝ} (hφ0 : 0 < �
   refine setIntegral_congr_fun measurableSet_Ioo fun θ ⟨hθ0, hθ⟩ ↦ ?_
   exact abs_deriv_smul_carlson_integrand_eq hφ0 hφ hk hθ0 hθ (hg θ ⟨hθ0, hθ⟩)
 
-/-! ### Carlson's integrals at `(cos² φ, 1 - k² sin² φ, 1)` for `0 < φ ≤ π / 2` -/
+/-! ### Carlson's integrals at $`(\cos^2 \varphi, 1 - k^2 \sin^2 \varphi, 1)` for
+$`0 < \varphi \le \pi / 2` -/
 
 private theorem carlsonRF_eq_of_pos {φ k : ℝ} (hφ0 : 0 < φ) (hφ : φ ≤ π / 2)
     (hk : k ^ 2 * sin φ ^ 2 < 1) :
@@ -225,8 +236,9 @@ private theorem carlsonRJ_eq_of_pos {φ k α2 : ℝ} (hφ0 : 0 < φ) (hφ : φ �
 
 /-! ### The incomplete integrals -/
 
-/-- **Legendre's integral of the first kind in Carlson's form** (DLMF 19.25.5): for
-`|φ| ≤ π / 2` and `k² sin² φ < 1`, `F(φ, k) = sin φ · R_F(cos² φ, 1 - k² sin² φ, 1)`. -/
+/-- *Legendre's integral of the first kind in Carlson's form* (DLMF 19.25.5): for
+$`|\varphi| \le \pi / 2` and $`k^2 \sin^2 \varphi < 1`,
+$`F(\varphi, k) = \sin \varphi \cdot R_F(\cos^2 \varphi, 1 - k^2 \sin^2 \varphi, 1)`. -/
 theorem ofReal_legendreF_eq_carlsonRF {φ k : ℝ} (hφ : |φ| ≤ π / 2) (hk : k ^ 2 * sin φ ^ 2 < 1) :
     (legendreF φ k : ℂ) =
       (sin φ : ℝ) * carlsonRF (cos φ ^ 2 : ℝ) (1 - k ^ 2 * sin φ ^ 2 : ℝ) 1 := by
@@ -240,9 +252,11 @@ theorem ofReal_legendreF_eq_carlsonRF {φ k : ℝ} (hφ : |φ| ≤ π / 2) (hk :
   rw [carlsonRF_eq_of_pos hφ0 hφ hk']
   exact_mod_cast (mul_div_cancel₀ _ hs).symm
 
-/-- **Legendre's integral of the second kind in Carlson's form** (DLMF 19.25.7): for
-`|φ| ≤ π / 2` and `k² sin² φ < 1`, with `c = cos² φ` and `Δ = 1 - k² sin² φ`,
-`E(φ, k) = sin φ · R_F(c, Δ, 1) - (k² / 3) sin³ φ · R_D(c, Δ, 1)`. -/
+/-- *Legendre's integral of the second kind in Carlson's form* (DLMF 19.25.7): for
+$`|\varphi| \le \pi / 2` and $`k^2 \sin^2 \varphi < 1`, with $`c = \cos^2 \varphi` and
+$`\Delta = 1 - k^2 \sin^2 \varphi`,
+$`E(\varphi, k) = \sin \varphi \cdot R_F(c, \Delta, 1) - (k^2 / 3) \sin^3 \varphi \cdot R_D(c, \Delta, 1)`.
+-/
 theorem ofReal_legendreE_eq_carlsonRF_sub_carlsonRD {φ k : ℝ} (hφ : |φ| ≤ π / 2)
     (hk : k ^ 2 * sin φ ^ 2 < 1) :
     (legendreE φ k : ℂ) =
@@ -262,9 +276,11 @@ theorem ofReal_legendreE_eq_carlsonRF_sub_carlsonRD {φ k : ℝ} (hφ : |φ| ≤
   norm_cast
   field_simp
 
-/-- **Legendre's integral of the third kind in Carlson's form** (DLMF 19.25.14): for
-`|φ| ≤ π / 2`, `k² sin² φ < 1` and `α² sin² φ < 1`, with `c = cos² φ` and `Δ = 1 - k² sin² φ`,
-`Π(φ, k, α²) = sin φ · R_F(c, Δ, 1) + (α² / 3) sin³ φ · R_J(c, Δ, 1, 1 - α² sin² φ)`. -/
+/-- *Legendre's integral of the third kind in Carlson's form* (DLMF 19.25.14): for
+$`|\varphi| \le \pi / 2`, $`k^2 \sin^2 \varphi < 1` and $`\alpha^2 \sin^2 \varphi < 1`, with
+$`c = \cos^2 \varphi` and $`\Delta = 1 - k^2 \sin^2 \varphi`,
+$`\Pi(\varphi, k, \alpha^2) = \sin \varphi \cdot R_F(c, \Delta, 1) + (\alpha^2 / 3) \sin^3 \varphi \cdot R_J(c, \Delta, 1, 1 - \alpha^2 \sin^2 \varphi)`.
+-/
 theorem ofReal_legendrePi_eq_carlsonRF_add_carlsonRJ {φ k α2 : ℝ} (hφ : |φ| ≤ π / 2)
     (hk : k ^ 2 * sin φ ^ 2 < 1) (hα : α2 * sin φ ^ 2 < 1) :
     (legendrePi φ k α2 : ℂ) =
@@ -288,25 +304,26 @@ theorem ofReal_legendrePi_eq_carlsonRF_add_carlsonRJ {φ k α2 : ℝ} (hφ : |φ
 
 /-! ### The complete integrals -/
 
-/-- **The complete integral of the first kind in Carlson's form** (DLMF 19.25.1): for
-`k² < 1`, `K(k) = R_F(0, 1 - k², 1)`. -/
+/-- *The complete integral of the first kind in Carlson's form* (DLMF 19.25.1): for
+$`k^2 < 1`, $`K(k) = R_F(0, 1 - k^2, 1)`. -/
 theorem ofReal_legendreK_eq_carlsonRF {k : ℝ} (hk : k ^ 2 < 1) :
     (legendreK k : ℂ) = carlsonRF 0 (1 - k ^ 2 : ℝ) 1 := by
   simpa [legendreK_def] using ofReal_legendreF_eq_carlsonRF (φ := π / 2)
     (by rw [abs_of_pos (by positivity)]) (by simpa using hk)
 
-/-- **The complete integral of the second kind in Carlson's form** (DLMF 19.25.7 at
-`φ = π / 2`): for `k² < 1`, `E(k) = R_F(0, 1 - k², 1) - (k² / 3) R_D(0, 1 - k², 1)`. -/
+/-- *The complete integral of the second kind in Carlson's form* (DLMF 19.25.7 at
+$`\varphi = \pi / 2`): for $`k^2 < 1`, $`E(k) = R_F(0, 1 - k^2, 1) - (k^2 / 3) R_D(0, 1 - k^2, 1)`.
+-/
 theorem ofReal_legendreEc_eq_carlsonRF_sub_carlsonRD {k : ℝ} (hk : k ^ 2 < 1) :
     (legendreEc k : ℂ) =
       carlsonRF 0 (1 - k ^ 2 : ℝ) 1 - (k : ℂ) ^ 2 / 3 * carlsonRD 0 (1 - k ^ 2 : ℝ) 1 := by
   simpa [legendreEc_def] using ofReal_legendreE_eq_carlsonRF_sub_carlsonRD (φ := π / 2)
     (by rw [abs_of_pos (by positivity)]) (by simpa using hk)
 
-/-- **The complete integral of the second kind as a single `R_G` value** (DLMF 19.25.1): for
-`k² ≤ 1`, `E(k) = 2 R_G(0, 1 - k², 1)`. Unlike `ofReal_legendreEc_eq_carlsonRF_sub_carlsonRD`,
-this identity also holds at `k = ±1`, where `R_F(0, 0, 1)` and `R_D(0, 0, 1)` diverge while
-`R_G(0, 0, 1) = 1 / 2`. -/
+/-- *The complete integral of the second kind as a single $`R_G` value* (DLMF 19.25.1): for
+$`k^2 \le 1`, $`E(k) = 2 R_G(0, 1 - k^2, 1)`. Unlike
+{name}`ofReal_legendreEc_eq_carlsonRF_sub_carlsonRD`, this identity also holds at $`k = \pm1`, where
+$`R_F(0, 0, 1)` and $`R_D(0, 0, 1)` diverge while $`R_G(0, 0, 1) = 1 / 2`. -/
 theorem ofReal_legendreEc_eq_carlsonRG {k : ℝ} (hk : k ^ 2 ≤ 1) :
     (legendreEc k : ℂ) = 2 * carlsonRG 0 (1 - k ^ 2 : ℝ) 1 := by
   rcases hk.lt_or_eq with hlt | heq
@@ -320,8 +337,9 @@ theorem ofReal_legendreEc_eq_carlsonRG {k : ℝ} (hk : k ^ 2 ≤ 1) :
   · rcases sq_eq_one_iff.mp heq with rfl | rfl <;>
       norm_num [Complex.carlsonRG_zero_zero (Or.inl Complex.one_mem_slitPlane)]
 
-/-- **The complete integral of the third kind in Carlson's form** (DLMF 19.25.2): for `k² < 1`
-and `α² < 1`, `Π(k, α²) = R_F(0, 1 - k², 1) + (α² / 3) R_J(0, 1 - k², 1, 1 - α²)`. -/
+/-- *The complete integral of the third kind in Carlson's form* (DLMF 19.25.2): for $`k^2 < 1` and
+$`\alpha^2 < 1`,
+$`\Pi(k, \alpha^2) = R_F(0, 1 - k^2, 1) + (\alpha^2 / 3) R_J(0, 1 - k^2, 1, 1 - \alpha^2)`. -/
 theorem ofReal_legendrePic_eq_carlsonRF_add_carlsonRJ {k α2 : ℝ} (hk : k ^ 2 < 1)
     (hα : α2 < 1) :
     (legendrePic k α2 : ℂ) = carlsonRF 0 (1 - k ^ 2 : ℝ) 1 +

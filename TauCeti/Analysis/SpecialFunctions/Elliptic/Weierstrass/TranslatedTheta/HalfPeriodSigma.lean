@@ -6,48 +6,60 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.TranslatedTheta.Addition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weierstrass's sigma function at a half-period
 
-Let `Λ` be the lattice of a period pair `L`, of area `A`, with Weierstrass sigma function `σ_W`,
-zeta function `ζ_W` and sigma correction `s₂`. For `t ∈ ℂ`, Weierstrass's function at `t` is
-`σ_{W,t} (z) = exp (-ζ_W (t) z) σ_W (z + t) / σ_W (t)` (`PeriodPair.halfPeriodSigma`, with its
-basic properties in `Weierstrass/Sigma.lean`); at the three half-periods of a lattice these are
-the classical functions `σ₁`, `σ₂`, `σ₃`.
+Let $`\Lambda` be the lattice of a period pair $`L`, of area $`A`, with Weierstrass sigma function
+$`\sigma_W`, zeta function $`\zeta_W` and sigma correction $`s_2`. For $`t \in \mathbb{C}`,
+Weierstrass's function at $`t` is
+$`\sigma_{W,t} (z) = \exp (-\zeta_W (t) z) \sigma_W (z + t) / \sigma_W (t)`
+({name}`PeriodPair.halfPeriodSigma`, with its basic properties in
+{module}`TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.Sigma`); at the three half-periods
+of a lattice these are the classical functions $`\sigma_1`, $`\sigma_2`, $`\sigma_3`.
 
-At a half-period `t` (`2 t ∈ Λ`), `ζ_W (t) = s₂ t + (π / A) conj(t)`
-(`PeriodPair.weierstrassZeta_eq_of_two_mul_mem`). Inserting this and the definition
-`σ (z) = σ_W (z) exp (-s₂ z² / 2)` of the reduced sigma function in that of the translated theta
-function gives `θ (z) = σ_{W,t} (z) exp (-s₂ z² / 2)`
-(`PeriodPair.translatedTheta_eq_halfPeriodSigma_mul`). The factor `exp (-s₂ z² / 2)` has no
-zeros, and it contributes the same factor to both sides of each identity between `θ` and `σ` at
-a half-period. Cancelling it gives the classical identities at a point `t` of order two
-(`t ∉ Λ`, `2 t ∈ Λ`), with `e = ℘ (t)` and `c = 3 e² - g₂ / 4`:
+At a half-period $`t` ($`2 t \in \Lambda`), $`\zeta_W(t) = s_2 t + (\pi / A) \operatorname{conj}(t)`
+({name}`PeriodPair.weierstrassZeta_eq_of_two_mul_mem`). Inserting this and the definition
+$`\sigma(z) = \sigma_W(z) \exp(-s_2 z^2 / 2)` of the reduced sigma function in that of the
+translated theta function gives $`\theta(z) = \sigma_{W,t}(z) \exp(-s_2 z^2 / 2)`
+({forward}`PeriodPair.translatedTheta_eq_halfPeriodSigma_mul`). The factor $`\exp(-s_2(z^2) / 2)`
+has no zeros, and it contributes the same factor to both sides of each identity between $`\theta`
+and $`\sigma` at a half-period. Cancelling it gives the classical identities at a point $`t` of
+order two ($`t \notin \Lambda`, $`2 t \in \Lambda`), with $`e = \mathcal{P} (t)` and
+$`c = 3 e^2 - g_2 / 4`:
 
-* `σ_{W,t}` is even (`PeriodPair.halfPeriodSigma_even`);
-* `σ_{W,t} (z)² = (℘ (z) - e) σ_W (z)²` for `z ∉ Λ` (`PeriodPair.halfPeriodSigma_sq`) and
-  `(℘ (z + t) - e) σ_{W,t} (z)² = c σ_W (z)²` for `z + t ∉ Λ`
-  (`PeriodPair.weierstrassP_add_sub_mul_halfPeriodSigma_sq`);
+* $`\sigma_{W,t}` is even ({forward}`PeriodPair.halfPeriodSigma_even`);
+* $`\sigma_{W,t} (z)^2 = (\mathcal{P} (z) - e) \sigma_W (z)^2` for $`z \notin \Lambda`
+  ({forward}`PeriodPair.halfPeriodSigma_sq`) and
+  $`(\mathcal{P} (z + t) - e) \sigma_{W,t} (z)^2 = c \sigma_W (z)^2` for $`z + t \notin \Lambda`
+  ({forward}`PeriodPair.weierstrassP_add_sub_mul_halfPeriodSigma_sq`);
 * the addition formula
-  `σ_{W,t} (z + w) σ_{W,t} (z - w) = σ_{W,t} (z)² σ_{W,t} (w)² - c σ_W (z)² σ_W (w)²`
-  (`PeriodPair.halfPeriodSigma_add_mul_halfPeriodSigma_sub`) and the duplication formula
-  `σ_{W,t} (2 z) = σ_{W,t} (z)⁴ - c σ_W (z)⁴` (`PeriodPair.halfPeriodSigma_two_mul`).
+  $`\sigma_{W,t} (z + w) \sigma_{W,t} (z - w) = \sigma_{W,t} (z)^2 \sigma_{W,t} (w)^2 - c \sigma_W (z)^2 \sigma_W (w)^2`
+  ({forward}`PeriodPair.halfPeriodSigma_add_mul_halfPeriodSigma_sub`) and the duplication formula
+  $`\sigma_{W,t} (2 z) = \sigma_{W,t} (z)^4 - c \sigma_W (z)^4`
+  ({forward}`PeriodPair.halfPeriodSigma_two_mul`).
 
 ## Main results
 
-* `PeriodPair.translatedTheta_eq_halfPeriodSigma_mul`: `θ (z) = σ_{W,t} (z) exp (-s₂ z² / 2)` for
-  `2 t ∈ Λ`.
-* `PeriodPair.halfPeriodSigma_sq`, `PeriodPair.halfPeriodSigma_add_mul_halfPeriodSigma_sub`,
-  `PeriodPair.halfPeriodSigma_two_mul`: the classical identities at a half-period `t ∉ Λ`.
+* {forward}`PeriodPair.translatedTheta_eq_halfPeriodSigma_mul`:
+  $`\theta(z) = \sigma_{W,t}(z) \exp(-s_2 z^2 / 2)` for $`2 t \in \Lambda`.
+* {forward}`PeriodPair.halfPeriodSigma_sq`,
+  {forward}`PeriodPair.halfPeriodSigma_add_mul_halfPeriodSigma_sub`,
+  {forward}`PeriodPair.halfPeriodSigma_two_mul`: the classical identities at a half-period
+  $`t \notin \Lambda`.
 
 ## References
 
-* E. T. Whittaker, G. N. Watson, *A Course of Modern Analysis*, §20.421 (the functions
-  `σ₁`, `σ₂`, `σ₃`).
-* The theta function `θ` compared here with `σ_{W,t}` is that of a lattice with a point of order
-  two in the folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207, which does not use `σ_{W,t}`.
+* E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_, §20.421 (the functions
+  $`\sigma_1`, $`\sigma_2`, $`\sigma_3`).
+* The theta function $`\theta` compared here with $`\sigma_{W,t}` is that of a lattice with a point
+  of order two in the folder
+  [grh](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh) of
+  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207, which does
+  not use $`\sigma_{W,t}`.
 -/
 
 public noncomputable section
@@ -59,8 +71,8 @@ namespace PeriodPair
 
 variable (L : PeriodPair) {t : ℂ}
 
-/-- **The translated theta function at a half-period.** For `2 t ∈ Λ`,
-`θ (z) = σ_{W,t} (z) exp (-s₂ z² / 2)`. -/
+/-- *The translated theta function at a half-period.* For $`2 t \in \Lambda`,
+$`\theta(z) = \sigma_{W,t}(z) \exp(-s_2 z^2 / 2)`. -/
 theorem translatedTheta_eq_halfPeriodSigma_mul (h2t : 2 * t ∈ L.lattice) (z : ℂ) :
     L.translatedTheta t z =
       L.halfPeriodSigma t z * exp (-(L.sigmaCorrection * z ^ 2 / 2)) := by
@@ -78,7 +90,7 @@ theorem translatedTheta_eq_halfPeriodSigma_mul (h2t : 2 * t ∈ L.lattice) (z : 
     mul_div_mul_comm]
   linear_combination (L.weierstrassSigma (z + t) / L.weierstrassSigma t) * hexp
 
-/-- At a half-period, `σ_{W,t}` is even. -/
+/-- At a half-period, $`\sigma_{W,t}` is even. -/
 theorem halfPeriodSigma_even (h2t : 2 * t ∈ L.lattice) : (L.halfPeriodSigma t).Even := by
   intro z
   have h := L.translatedTheta_even h2t z
@@ -86,8 +98,9 @@ theorem halfPeriodSigma_even (h2t : 2 * t ∈ L.lattice) : (L.halfPeriodSigma t)
     neg_sq] at h
   exact mul_right_cancel₀ (exp_ne_zero _) h
 
-/-- **`σ_{W,t}² = (℘ - ℘ (t)) σ_W²`.** At a half-period `t ∉ Λ`,
-`σ_{W,t} (z)² = (℘ (z) - ℘ (t)) σ_W (z)²` for every `z ∉ Λ`. -/
+/-- *$`\sigma_{W,t}^2 = (\mathcal{P} - \mathcal{P} (t)) \sigma_W^2`.* At a half-period
+$`t \notin \Lambda`, $`\sigma_{W,t} (z)^2 = (\mathcal{P} (z) - \mathcal{P} (t)) \sigma_W (z)^2` for
+every $`z \notin \Lambda`. -/
 theorem halfPeriodSigma_sq (ht : t ∉ L.lattice) (h2t : 2 * t ∈ L.lattice) {z : ℂ}
     (hz : z ∉ L.lattice) :
     L.halfPeriodSigma t z ^ 2 = (℘[L] z - ℘[L] t) * L.weierstrassSigma z ^ 2 := by
@@ -96,9 +109,10 @@ theorem halfPeriodSigma_sq (ht : t ∉ L.lattice) (h2t : 2 * t ∈ L.lattice) {z
   refine mul_right_cancel₀ (pow_ne_zero 2 (exp_ne_zero (-(L.sigmaCorrection * z ^ 2 / 2)))) ?_
   linear_combination h
 
-/-- **`(℘ (z + t) - ℘ (t)) σ_{W,t}² = (3 ℘ (t)² - g₂ / 4) σ_W²`.** At a half-period `t ∉ Λ`,
-`(℘ (z + t) - ℘ (t)) σ_{W,t} (z)² = (3 ℘ (t)² - g₂ / 4) σ_W (z)²` for every `z` with
-`z + t ∉ Λ`. -/
+/-- *Relating $`\sigma_{W,t}^2` to $`\sigma_W^2` at a shifted argument.*
+At a half-period $`t \notin \Lambda`,
+$`(\mathcal{P} (z + t) - \mathcal{P} (t)) \sigma_{W,t} (z)^2 = (3 \mathcal{P} (t)^2 - g_2 / 4) \sigma_W (z)^2`
+for every {lean}`z` with $`z + t \notin \Lambda`. -/
 theorem weierstrassP_add_sub_mul_halfPeriodSigma_sq (ht : t ∉ L.lattice)
     (h2t : 2 * t ∈ L.lattice) {z : ℂ} (hzt : z + t ∉ L.lattice) :
     (℘[L] (z + t) - ℘[L] t) * L.halfPeriodSigma t z ^ 2 =
@@ -108,9 +122,9 @@ theorem weierstrassP_add_sub_mul_halfPeriodSigma_sq (ht : t ∉ L.lattice)
   refine mul_right_cancel₀ (pow_ne_zero 2 (exp_ne_zero (-(L.sigmaCorrection * z ^ 2 / 2)))) ?_
   linear_combination h
 
-/-- **The addition formula of `σ_{W,t}`.** At a half-period `t ∉ Λ`,
-`σ_{W,t} (z + w) σ_{W,t} (z - w) = σ_{W,t} (z)² σ_{W,t} (w)² - c σ_W (z)² σ_W (w)²` for all `z`,
-`w`, where `c = 3 ℘ (t)² - g₂ / 4`. -/
+/-- *The addition formula of $`\sigma_{W,t}`.* At a half-period $`t \notin \Lambda`,
+$`\sigma_{W,t} (z + w) \sigma_{W,t} (z - w) = \sigma_{W,t} (z)^2 \sigma_{W,t} (w)^2 - c \sigma_W (z)^2 \sigma_W (w)^2`
+for all {lean}`z`, {lean}`w`, where $`c = 3 \mathcal{P} (t)^2 - g_2 / 4`. -/
 theorem halfPeriodSigma_add_mul_halfPeriodSigma_sub (ht : t ∉ L.lattice)
     (h2t : 2 * t ∈ L.lattice) (z w : ℂ) :
     L.halfPeriodSigma t (z + w) * L.halfPeriodSigma t (z - w) =
@@ -126,8 +140,9 @@ theorem halfPeriodSigma_add_mul_halfPeriodSigma_sub (ht : t ∉ L.lattice)
   linear_combination h - L.halfPeriodSigma t (z + w) * L.halfPeriodSigma t (z - w) *
     L.exp_sigmaCorrection_add_mul_exp_sigmaCorrection_sub z w
 
-/-- **The duplication formula of `σ_{W,t}`.** At a half-period `t ∉ Λ`,
-`σ_{W,t} (2 z) = σ_{W,t} (z)⁴ - (3 ℘ (t)² - g₂ / 4) σ_W (z)⁴` for every `z`. -/
+/-- *The duplication formula of $`\sigma_{W,t}`.* At a half-period $`t \notin \Lambda`,
+$`\sigma_{W,t} (2 z) = \sigma_{W,t} (z)^4 - (3 \mathcal{P} (t)^2 - g_2 / 4) \sigma_W (z)^4` for
+every {lean}`z`. -/
 theorem halfPeriodSigma_two_mul (ht : t ∉ L.lattice) (h2t : 2 * t ∈ L.lattice) (z : ℂ) :
     L.halfPeriodSigma t (2 * z) =
       L.halfPeriodSigma t z ^ 4 - (3 * ℘[L] t ^ 2 - L.g₂ / 4) * L.weierstrassSigma z ^ 4 := by

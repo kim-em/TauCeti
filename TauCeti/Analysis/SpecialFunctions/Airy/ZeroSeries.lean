@@ -11,62 +11,78 @@ public import TauCeti.RingTheory.PowerSeries.Binomial.Basic
 import TauCeti.RingTheory.PowerSeries.Derivative
 import TauCeti.RingTheory.PowerSeries.Rescale
 import TauCeti.RingTheory.PowerSeries.Trunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal reversion series and rational coefficients for Airy zero expansions
 
 In the oscillatory regime on the negative real axis, the modulus-and-phase representation of the
-Airy functions `Ai(x)` and `Bi(x)` (DLMF §9.8(ii)) expands the squared moduli
-`M(x) ^ 2 = Ai(x) ^ 2 + Bi(x) ^ 2` and `N(x) ^ 2 = Ai'(x) ^ 2 + Bi'(x) ^ 2`, together with the
-phases `θ(x)` and `φ(x)`, in powers of `X = x ^ (-3)` as `x → -∞` with rational coefficients
-`a_k`, `b_k`, `c_k`, `d_k` (DLMF 9.8.20–9.8.23). By the Wronskian `W{Ai, Bi} = 1 / π`
-(DLMF 9.2.7), the phase-derivative identities `M(x) ^ 2 θ'(x) = -1 / π` and
-`N(x) ^ 2 φ'(x) = x / π` (DLMF 9.8.14) give the formal generating-series equations
+Airy functions $`\operatorname{Ai}(x)` and $`\operatorname{Bi}(x)` (DLMF §9.8(ii)) expands the
+squared moduli $`M(x)^2 = \operatorname{Ai}(x)^2 + \operatorname{Bi}(x)^2` and
+$`N(x)^2 = \operatorname{Ai}'(x)^2 + \operatorname{Bi}'(x)^2`, together with the phases $`\theta(x)`
+and $`\varphi(x)`, in powers of $`X = x^{-3}` as $`x \to -\infty` with rational coefficients $`a_k`,
+$`b_k`, $`c_k`, $`d_k` (DLMF 9.8.20–9.8.23). By the Wronskian
+$`W\{\operatorname{Ai}, \operatorname{Bi}\} = 1 / \pi` (DLMF 9.2.7), the phase-derivative identities
+$`M(x)^2 \theta'(x) = -1 / \pi` and $`N(x)^2 \varphi'(x) = x / \pi` (DLMF 9.8.14) give the formal
+generating-series equations
 
-* `airyModulusSqSeries * (airyPhaseSeries - 2 • (X * d⁄dX airyPhaseSeries)) = 1`,
-* `airyDerivModulusSqSeries * (airyDerivPhaseSeries - 2 • (X * d⁄dX airyDerivPhaseSeries)) = 1`.
+* $`\operatorname{airyModulusSqSeries} \cdot \left(\operatorname{airyPhaseSeries} - 2 \cdot \left(X \cdot \frac{d}{dX} \operatorname{airyPhaseSeries}\right)\right) = 1`,
+* $`\operatorname{airyDerivModulusSqSeries} \cdot \left(\operatorname{airyDerivPhaseSeries} - 2 \cdot \left(X \cdot \frac{d}{dX} \operatorname{airyDerivPhaseSeries}\right)\right) = 1`.
 
-Reverting the resulting phase expansions at the zeros of `Ai`, `Bi`, `Ai'`, and `Bi'`
-(DLMF §9.9(iv), 9.9.6–9.9.21) yields four series `T`, `U`, `V`, `W ∈ ℚ⟦X⟧` in `X = t ^ (-2)`:
+Reverting the resulting phase expansions at the zeros of $`\operatorname{Ai}`, $`\operatorname{Bi}`,
+$`\operatorname{Ai}'`, and $`\operatorname{Bi}'` (DLMF §9.9(iv), 9.9.6–9.9.21) yields four series
+$`T`, $`U`, $`V`, $`W \in \mathbb{Q}[\![X]\!]` in $`X = t^{-2}`:
 
-* `airyZeroSeriesT` solves `T ^ (3 / 2) * (evalNegHom airyPhaseSeries)(X * T ^ (-3)) = 1`,
-* `airyZeroSeriesU` solves `U ^ (3 / 2) * (evalNegHom airyDerivPhaseSeries)(X * U ^ (-3)) = 1`,
-* `airyZeroSeriesV = (T - 3 • (X * d⁄dX T)) ^ (-1 / 2)`,
-* `airyZeroSeriesW = (U * (U - 3 • (X * d⁄dX U))) ^ (-1 / 2)`.
+* {forward (full := TauCeti.airyZeroSeriesT)}`airyZeroSeriesT` solves
+  $`T^{3/2} \cdot \operatorname{evalNegHom}(\operatorname{airyPhaseSeries})(X \cdot T^{-3}) = 1`,
+* {forward (full := TauCeti.airyZeroSeriesU)}`airyZeroSeriesU` solves
+  $`U^{3/2} \cdot \operatorname{evalNegHom}(\operatorname{airyDerivPhaseSeries})(X \cdot U^{-3}) = 1`,
+* $`\operatorname{airyZeroSeriesV} = \left(T - 3 \cdot \left(X \cdot \frac{d}{dX} T\right)\right)^{-1/2}`,
+* $`\operatorname{airyZeroSeriesW} = \left(U \cdot \left(U - 3 \cdot \left(X \cdot \frac{d}{dX} U\right)\right)\right)^{-1/2}`.
 
-Their rational coefficients `airyZeroCoeffT`, `airyZeroCoeffU`, `airyZeroCoeffV`, `airyZeroCoeffW`
-govern the asymptotic expansions of the Airy zeros and extreme values (DLMF 9.9.6–9.9.21).
+Their rational coefficients {forward (full := TauCeti.airyZeroCoeffT)}`airyZeroCoeffT`,
+{forward (full := TauCeti.airyZeroCoeffU)}`airyZeroCoeffU`,
+{forward (full := TauCeti.airyZeroCoeffV)}`airyZeroCoeffV`,
+{forward (full := TauCeti.airyZeroCoeffW)}`airyZeroCoeffW` govern the asymptotic expansions of the
+Airy zeros and extreme values (DLMF 9.9.6–9.9.21).
 
 ## Main definitions
 
-* `TauCeti.airyModulusSqCoeff`, `TauCeti.airyDerivModulusSqCoeff`, `TauCeti.airyPhaseCoeff`,
-  `TauCeti.airyDerivPhaseCoeff`: rational coefficients `a_k`, `b_k`, `c_k`, `d_k`
-  (DLMF 9.8.20–9.8.23), with generating series `TauCeti.airyModulusSqSeries`,
-  `TauCeti.airyDerivModulusSqSeries`, `TauCeti.airyPhaseSeries`, `TauCeti.airyDerivPhaseSeries`.
-* `TauCeti.airyZeroSeriesT`, `TauCeti.airyZeroSeriesU`, `TauCeti.airyZeroSeriesV`,
-  `TauCeti.airyZeroSeriesW` and their coefficients `TauCeti.airyZeroCoeffT`,
-  `TauCeti.airyZeroCoeffU`, `TauCeti.airyZeroCoeffV`, `TauCeti.airyZeroCoeffW`
-  (DLMF 9.9.18–9.9.21).
+* {forward}`TauCeti.airyModulusSqCoeff`, {forward}`TauCeti.airyDerivModulusSqCoeff`,
+  {forward}`TauCeti.airyPhaseCoeff`, {forward}`TauCeti.airyDerivPhaseCoeff`: rational coefficients
+  $`a_k`, $`b_k`, $`c_k`, $`d_k` (DLMF 9.8.20–9.8.23), with generating series
+  {forward}`TauCeti.airyModulusSqSeries`, {forward}`TauCeti.airyDerivModulusSqSeries`,
+  {forward}`TauCeti.airyPhaseSeries`, {forward}`TauCeti.airyDerivPhaseSeries`.
+* {forward}`TauCeti.airyZeroSeriesT`, {forward}`TauCeti.airyZeroSeriesU`,
+  {forward}`TauCeti.airyZeroSeriesV`, {forward}`TauCeti.airyZeroSeriesW` and their coefficients
+  {forward}`TauCeti.airyZeroCoeffT`, {forward}`TauCeti.airyZeroCoeffU`,
+  {forward}`TauCeti.airyZeroCoeffV`, {forward}`TauCeti.airyZeroCoeffW` (DLMF 9.9.18–9.9.21).
 
 ## Main results
 
-* `TauCeti.airyModulusSqSeries_mul_airyPhaseSeries_sub_two_X_mul_derivative`,
-  `TauCeti.airyDerivModulusSqSeries_mul_airyDerivPhaseSeries_sub_two_X_mul_derivative`: formal
-  Wronskian differential equations.
-* `TauCeti.airyZeroSeriesT_reversion`, `TauCeti.eq_airyZeroSeriesT_iff`,
-  `TauCeti.airyZeroSeriesU_reversion`, `TauCeti.eq_airyZeroSeriesU_iff`: characteristic reversion
-  equations and uniqueness of `T` and `U` (and their `ℚ`-algebra maps).
-* `TauCeti.airyZeroSeriesV_eq_binomialPow_derivative`, `TauCeti.airyZeroSeriesV_sq_mul`,
-  `TauCeti.airyZeroSeriesW_eq_binomialPow_derivative`, `TauCeti.airyZeroSeriesW_sq_mul`: closed
-  differential formulas for `V` and `W` in terms of `T` and `U`.
-* Exact rational evaluations of `a_1..a_2`, `b_1..b_2`, `c_1..c_4`, `d_1..d_4`, and
-  `T_1..T_5`, `U_1..U_5`, `V_1..V_5`, `W_1..W_5` matching DLMF 9.8.20–9.8.23 and 9.9.18–9.9.21.
+* {forward}`TauCeti.airyModulusSqSeries_mul_airyPhaseSeries_sub_two_X_mul_derivative`,
+  {forward}`TauCeti.airyDerivModulusSqSeries_mul_airyDerivPhaseSeries_sub_two_X_mul_derivative`:
+  formal Wronskian differential equations.
+* {forward}`TauCeti.airyZeroSeriesT_reversion`, {forward}`TauCeti.eq_airyZeroSeriesT_iff`,
+  {forward}`TauCeti.airyZeroSeriesU_reversion`, {forward}`TauCeti.eq_airyZeroSeriesU_iff`:
+  characteristic reversion equations and uniqueness of $`T` and $`U` (and their
+  $`\mathbb{Q}`-algebra maps).
+* {forward}`TauCeti.airyZeroSeriesV_eq_binomialPow_derivative`,
+  {forward}`TauCeti.airyZeroSeriesV_sq_mul`,
+  {forward}`TauCeti.airyZeroSeriesW_eq_binomialPow_derivative`,
+  {forward}`TauCeti.airyZeroSeriesW_sq_mul`: closed differential formulas for $`V` and $`W` in terms
+  of $`T` and $`U`.
+* Exact rational evaluations of $`a_1, a_2`, $`b_1, b_2`, $`c_1, \dots, c_4`, $`d_1, \dots, d_4`,
+  and $`T_1, \dots, T_5`, $`U_1, \dots, U_5`, $`V_1, \dots, V_5`, $`W_1, \dots, W_5` matching DLMF
+  9.8.20–9.8.23 and 9.9.18–9.9.21.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §§9.8(ii), 9.9(iv),
-  <https://dlmf.nist.gov/9.8>, <https://dlmf.nist.gov/9.9>.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974, Chapter 11, §8.
+  {url}`https://dlmf.nist.gov/9.8`, {url}`https://dlmf.nist.gov/9.9`.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974, Chapter 11, §8.
 -/
 
 public section
@@ -78,22 +94,22 @@ namespace TauCeti
 
 /-! ## Modulus-squared rational coefficients (DLMF 9.8.20–9.8.21) -/
 
-/-- The `k`-th rational coefficient `a_k = (∏_{j < 3k} (2j + 1)) / (k! * 96 ^ k)` of the asymptotic
-expansion of `π (-x) ^ (1 / 2) M(x) ^ 2` as `x → -∞` (DLMF 9.8.20). -/
+/-- The {lean}`k`-th rational coefficient $`a_k = (\prod_{j < 3k} (2j + 1)) / (k! \cdot 96^k)` of
+the asymptotic expansion of $`\pi (-x)^{1 / 2} M(x)^2` as $`x \to -\infty` (DLMF 9.8.20). -/
 def airyModulusSqCoeff (k : ℕ) : ℚ :=
   (∏ j ∈ Finset.range (3 * k), (2 * (j : ℚ) + 1)) / ((k ! : ℚ) * 96 ^ k)
 
-/-- Explicit product formula for `airyModulusSqCoeff`. -/
+/-- Explicit product formula for {name}`airyModulusSqCoeff`. -/
 theorem airyModulusSqCoeff_def (k : ℕ) :
     airyModulusSqCoeff k =
       (∏ j ∈ Finset.range (3 * k), (2 * (j : ℚ) + 1)) / ((k ! : ℚ) * 96 ^ k) := (rfl)
 
-/-- The leading squared-modulus coefficient is `a_0 = 1`. -/
+/-- The leading squared-modulus coefficient is $`a_0 = 1`. -/
 @[simp]
 theorem airyModulusSqCoeff_zero : airyModulusSqCoeff 0 = 1 := by simp [airyModulusSqCoeff]
 
-/-- Multiplicative recurrence for `airyModulusSqCoeff`:
-`a_{k+1} = (6k + 1)(6k + 3)(6k + 5) / (96 (k + 1)) * a_k`. -/
+/-- Multiplicative recurrence for {name}`airyModulusSqCoeff`:
+$`a_{k+1} = \frac{(6k + 1)(6k + 3)(6k + 5)}{96 (k + 1)} a_k`. -/
 theorem airyModulusSqCoeff_succ (k : ℕ) :
     airyModulusSqCoeff (k + 1) =
       (6 * (k : ℚ) + 1) * (6 * (k : ℚ) + 3) * (6 * (k : ℚ) + 5) /
@@ -103,7 +119,7 @@ theorem airyModulusSqCoeff_succ (k : ℕ) :
     Nat.factorial_succ, pow_succ]
   push_cast; field_simp; ring
 
-/-- Every coefficient `airyModulusSqCoeff k` is strictly positive. -/
+/-- Every coefficient {lean}`airyModulusSqCoeff k` is strictly positive. -/
 theorem airyModulusSqCoeff_pos (k : ℕ) : 0 < airyModulusSqCoeff k := by
   induction k with
   | zero => simp
@@ -111,30 +127,30 @@ theorem airyModulusSqCoeff_pos (k : ℕ) : 0 < airyModulusSqCoeff k := by
     rw [airyModulusSqCoeff_succ]
     refine mul_pos (div_pos ?_ ?_) ih <;> positivity
 
-/-- DLMF 9.8.20: `a_1 = 5 / 32`. -/
+/-- DLMF 9.8.20: $`a_1 = 5 / 32`. -/
 theorem airyModulusSqCoeff_one : airyModulusSqCoeff 1 = 5 / 32 := by
   rw [airyModulusSqCoeff_succ, airyModulusSqCoeff_zero]; norm_num
 
-/-- DLMF 9.8.20: `a_2 = 1155 / 2048`. -/
+/-- DLMF 9.8.20: $`a_2 = 1155 / 2048`. -/
 theorem airyModulusSqCoeff_two : airyModulusSqCoeff 2 = 1155 / 2048 := by
   rw [airyModulusSqCoeff_succ, airyModulusSqCoeff_one]; norm_num
 
-/-- The `k`-th rational coefficient `b_k = ((1 + 6k) / (1 - 6k)) a_k` of the asymptotic expansion
-of `π (-x) ^ (-1 / 2) N(x) ^ 2` as `x → -∞` (DLMF 9.8.21). -/
+/-- The {lean}`k`-th rational coefficient $`b_k = ((1 + 6k) / (1 - 6k)) a_k` of the asymptotic
+expansion of $`\pi (-x)^{-1 / 2} N(x)^2` as $`x \to -\infty` (DLMF 9.8.21). -/
 def airyDerivModulusSqCoeff (k : ℕ) : ℚ :=
   (1 + 6 * (k : ℚ)) / (1 - 6 * (k : ℚ)) * airyModulusSqCoeff k
 
-/-- Explicit formula for `airyDerivModulusSqCoeff` in terms of `airyModulusSqCoeff`. -/
+/-- Explicit formula for {name}`airyDerivModulusSqCoeff` in terms of {name}`airyModulusSqCoeff`. -/
 theorem airyDerivModulusSqCoeff_def (k : ℕ) :
     airyDerivModulusSqCoeff k =
       (1 + 6 * (k : ℚ)) / (1 - 6 * (k : ℚ)) * airyModulusSqCoeff k := (rfl)
 
-/-- The leading derivative squared-modulus coefficient is `b_0 = 1`. -/
+/-- The leading derivative squared-modulus coefficient is $`b_0 = 1`. -/
 @[simp]
 theorem airyDerivModulusSqCoeff_zero : airyDerivModulusSqCoeff 0 = 1 := by
   simp [airyDerivModulusSqCoeff]
 
-/-- For `k ≥ 1`, the derivative squared-modulus coefficient `b_k` is strictly negative. -/
+/-- For $`k \ge 1`, the derivative squared-modulus coefficient $`b_k` is strictly negative. -/
 theorem airyDerivModulusSqCoeff_neg_of_pos {k : ℕ} (hk : 0 < k) :
     airyDerivModulusSqCoeff k < 0 := by
   rw [airyDerivModulusSqCoeff_def]
@@ -142,11 +158,11 @@ theorem airyDerivModulusSqCoeff_neg_of_pos {k : ℕ} (hk : 0 < k) :
   exact mul_neg_of_neg_of_pos
     (div_neg_of_pos_of_neg (by linarith) (by linarith)) (airyModulusSqCoeff_pos k)
 
-/-- DLMF 9.8.21: `b_1 = -7 / 32`. -/
+/-- DLMF 9.8.21: $`b_1 = -7 / 32`. -/
 theorem airyDerivModulusSqCoeff_one : airyDerivModulusSqCoeff 1 = -7 / 32 := by
   rw [airyDerivModulusSqCoeff_def, airyModulusSqCoeff_one]; norm_num
 
-/-- DLMF 9.8.21: `b_2 = -1365 / 2048`. -/
+/-- DLMF 9.8.21: $`b_2 = -1365 / 2048`. -/
 theorem airyDerivModulusSqCoeff_two : airyDerivModulusSqCoeff 2 = -1365 / 2048 := by
   rw [airyDerivModulusSqCoeff_def, airyModulusSqCoeff_two]; norm_num
 
@@ -154,109 +170,115 @@ noncomputable section
 
 /-! ## Modulus and phase generating series and Wronskian differential identities -/
 
-/-- Formal generating series `∑_{k ≥ 0} a_k X ^ k ∈ ℚ⟦X⟧` of `airyModulusSqCoeff`. -/
+/-- Formal generating series $`\sum_{k \ge 0} a_k X^k \in \mathbb{Q}[\![X]\!]` of
+{name}`airyModulusSqCoeff`. -/
 def airyModulusSqSeries : ℚ⟦X⟧ := PowerSeries.mk airyModulusSqCoeff
 
-/-- Defining equation for `airyModulusSqSeries`. -/
+/-- Defining equation for {name}`airyModulusSqSeries`. -/
 theorem airyModulusSqSeries_def : airyModulusSqSeries = PowerSeries.mk airyModulusSqCoeff := (rfl)
 
-/-- The `k`-th coefficient of `airyModulusSqSeries` is `airyModulusSqCoeff k`. -/
+/-- The {lean}`k`-th coefficient of {name}`airyModulusSqSeries` is {lean}`airyModulusSqCoeff k`. -/
 @[simp]
 theorem coeff_airyModulusSqSeries (k : ℕ) :
     coeff k airyModulusSqSeries = airyModulusSqCoeff k :=
   coeff_mk k airyModulusSqCoeff
 
-/-- `airyModulusSqSeries` has constant coefficient `1`. -/
+/-- {name}`airyModulusSqSeries` has constant coefficient $`1`. -/
 @[simp]
 theorem constantCoeff_airyModulusSqSeries : constantCoeff airyModulusSqSeries = 1 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_airyModulusSqSeries, airyModulusSqCoeff_zero]
 
-/-- Formal generating series `∑_{k ≥ 0} b_k X ^ k ∈ ℚ⟦X⟧` of `airyDerivModulusSqCoeff`. -/
+/-- Formal generating series $`\sum_{k \ge 0} b_k X^k \in \mathbb{Q}[\![X]\!]` of
+{name}`airyDerivModulusSqCoeff`. -/
 def airyDerivModulusSqSeries : ℚ⟦X⟧ := PowerSeries.mk airyDerivModulusSqCoeff
 
-/-- Defining equation for `airyDerivModulusSqSeries`. -/
+/-- Defining equation for {name}`airyDerivModulusSqSeries`. -/
 theorem airyDerivModulusSqSeries_def :
     airyDerivModulusSqSeries = PowerSeries.mk airyDerivModulusSqCoeff := (rfl)
 
-/-- The `k`-th coefficient of `airyDerivModulusSqSeries` is `airyDerivModulusSqCoeff k`. -/
+/-- The {lean}`k`-th coefficient of {name}`airyDerivModulusSqSeries` is
+{lean}`airyDerivModulusSqCoeff k`. -/
 @[simp]
 theorem coeff_airyDerivModulusSqSeries (k : ℕ) :
     coeff k airyDerivModulusSqSeries = airyDerivModulusSqCoeff k :=
   coeff_mk k airyDerivModulusSqCoeff
 
-/-- `airyDerivModulusSqSeries` has constant coefficient `1`. -/
+/-- {name}`airyDerivModulusSqSeries` has constant coefficient $`1`. -/
 @[simp]
 theorem constantCoeff_airyDerivModulusSqSeries : constantCoeff airyDerivModulusSqSeries = 1 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_airyDerivModulusSqSeries,
     airyDerivModulusSqCoeff_zero]
 
-/-- The `k`-th rational coefficient `c_k` of the phase expansion of `θ(x)` as `x → -∞`
-(DLMF 9.8.14, 9.8.22), obtained by dividing the `k`-th coefficient of `airyModulusSqSeries⁻¹` by
-`1 - 2k`. -/
+/-- The {lean}`k`-th rational coefficient $`c_k` of the phase expansion of $`\theta(x)` as
+$`x \to -\infty` (DLMF 9.8.14, 9.8.22), obtained by dividing the {lean}`k`-th coefficient of
+{lean}`airyModulusSqSeries⁻¹` by $`1 - 2k`. -/
 def airyPhaseCoeff (k : ℕ) : ℚ :=
   coeff k (invOfUnit airyModulusSqSeries 1) / (1 - 2 * (k : ℚ))
 
-/-- Explicit formula for `airyPhaseCoeff`. -/
+/-- Explicit formula for {name}`airyPhaseCoeff`. -/
 theorem airyPhaseCoeff_def (k : ℕ) :
     airyPhaseCoeff k = coeff k (invOfUnit airyModulusSqSeries 1) / (1 - 2 * (k : ℚ)) := (rfl)
 
-/-- The leading phase coefficient is `c_0 = 1`. -/
+/-- The leading phase coefficient is $`c_0 = 1`. -/
 @[simp]
 theorem airyPhaseCoeff_zero : airyPhaseCoeff 0 = 1 := by
   rw [airyPhaseCoeff_def, coeff_zero_eq_constantCoeff_apply, constantCoeff_invOfUnit]; norm_num
 
-/-- The `k`-th rational coefficient `d_k` of the derivative-phase expansion of `φ(x)` as `x → -∞`
-(DLMF 9.8.14, 9.8.23), obtained by dividing the `k`-th coefficient of
-`airyDerivModulusSqSeries⁻¹` by `1 - 2k`. -/
+/-- The {lean}`k`-th rational coefficient $`d_k` of the derivative-phase expansion of $`\varphi(x)`
+as $`x \to -\infty` (DLMF 9.8.14, 9.8.23), obtained by dividing the {lean}`k`-th coefficient of
+{lean}`airyDerivModulusSqSeries⁻¹` by $`1 - 2k`. -/
 def airyDerivPhaseCoeff (k : ℕ) : ℚ :=
   coeff k (invOfUnit airyDerivModulusSqSeries 1) / (1 - 2 * (k : ℚ))
 
-/-- Explicit formula for `airyDerivPhaseCoeff`. -/
+/-- Explicit formula for {name}`airyDerivPhaseCoeff`. -/
 theorem airyDerivPhaseCoeff_def (k : ℕ) :
     airyDerivPhaseCoeff k = coeff k (invOfUnit airyDerivModulusSqSeries 1) / (1 - 2 * (k : ℚ)) :=
   (rfl)
 
-/-- The leading derivative-phase coefficient is `d_0 = 1`. -/
+/-- The leading derivative-phase coefficient is $`d_0 = 1`. -/
 @[simp]
 theorem airyDerivPhaseCoeff_zero : airyDerivPhaseCoeff 0 = 1 := by
   rw [airyDerivPhaseCoeff_def, coeff_zero_eq_constantCoeff_apply, constantCoeff_invOfUnit]; norm_num
 
-/-- Formal generating series `∑_{k ≥ 0} c_k X ^ k ∈ ℚ⟦X⟧` of `airyPhaseCoeff`. -/
+/-- Formal generating series $`\sum_{k \ge 0} c_k X^k \in \mathbb{Q}[\![X]\!]` of
+{name}`airyPhaseCoeff`. -/
 def airyPhaseSeries : ℚ⟦X⟧ := PowerSeries.mk airyPhaseCoeff
 
-/-- Defining equation for `airyPhaseSeries`. -/
+/-- Defining equation for {name}`airyPhaseSeries`. -/
 theorem airyPhaseSeries_def : airyPhaseSeries = PowerSeries.mk airyPhaseCoeff := (rfl)
 
-/-- The `k`-th coefficient of `airyPhaseSeries` is `airyPhaseCoeff k`. -/
+/-- The {lean}`k`-th coefficient of {name}`airyPhaseSeries` is {lean}`airyPhaseCoeff k`. -/
 @[simp]
 theorem coeff_airyPhaseSeries (k : ℕ) : coeff k airyPhaseSeries = airyPhaseCoeff k :=
   coeff_mk k airyPhaseCoeff
 
-/-- `airyPhaseSeries` has constant coefficient `1`. -/
+/-- {name}`airyPhaseSeries` has constant coefficient $`1`. -/
 @[simp]
 theorem constantCoeff_airyPhaseSeries : constantCoeff airyPhaseSeries = 1 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_airyPhaseSeries, airyPhaseCoeff_zero]
 
-/-- Formal generating series `∑_{k ≥ 0} d_k X ^ k ∈ ℚ⟦X⟧` of `airyDerivPhaseCoeff`. -/
+/-- Formal generating series $`\sum_{k \ge 0} d_k X^k \in \mathbb{Q}[\![X]\!]` of
+{name}`airyDerivPhaseCoeff`. -/
 def airyDerivPhaseSeries : ℚ⟦X⟧ := PowerSeries.mk airyDerivPhaseCoeff
 
-/-- Defining equation for `airyDerivPhaseSeries`. -/
+/-- Defining equation for {name}`airyDerivPhaseSeries`. -/
 theorem airyDerivPhaseSeries_def : airyDerivPhaseSeries = PowerSeries.mk airyDerivPhaseCoeff :=
   (rfl)
 
-/-- The `k`-th coefficient of `airyDerivPhaseSeries` is `airyDerivPhaseCoeff k`. -/
+/-- The {lean}`k`-th coefficient of {name}`airyDerivPhaseSeries` is {lean}`airyDerivPhaseCoeff k`.
+-/
 @[simp]
 theorem coeff_airyDerivPhaseSeries (k : ℕ) :
     coeff k airyDerivPhaseSeries = airyDerivPhaseCoeff k :=
   coeff_mk k airyDerivPhaseCoeff
 
-/-- `airyDerivPhaseSeries` has constant coefficient `1`. -/
+/-- {name}`airyDerivPhaseSeries` has constant coefficient $`1`. -/
 @[simp]
 theorem constantCoeff_airyDerivPhaseSeries : constantCoeff airyDerivPhaseSeries = 1 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_airyDerivPhaseSeries, airyDerivPhaseCoeff_zero]
 
-/-- Applying `1 - 2 X d⁄dX` to `airyPhaseSeries` recovers the formal inverse of
-`airyModulusSqSeries`. -/
+/-- Applying $`1 - 2 X \frac{d}{dX}` to {name}`airyPhaseSeries` recovers the formal inverse of
+{name}`airyModulusSqSeries`. -/
 theorem airyPhaseSeries_sub_two_X_mul_derivative :
     airyPhaseSeries - (2 : ℚ) • (X * d⁄dX airyPhaseSeries) =
       invOfUnit airyModulusSqSeries 1 := by
@@ -266,16 +288,16 @@ theorem airyPhaseSeries_sub_two_X_mul_derivative :
   ext k
   simp [airyPhaseCoeff_def, div_eq_inv_mul]
 
-/-- **Formal Wronskian differential equation for `airyPhaseSeries`**
+/-- *Formal Wronskian differential equation for {name}`airyPhaseSeries`*
 (from DLMF 9.8.14, 9.8.20, 9.8.22):
-`airyModulusSqSeries * (airyPhaseSeries - 2 • (X * d⁄dX airyPhaseSeries)) = 1`. -/
+{lean}`airyModulusSqSeries * (airyPhaseSeries - 2 • (X * d⁄dX airyPhaseSeries)) = 1`. -/
 theorem airyModulusSqSeries_mul_airyPhaseSeries_sub_two_X_mul_derivative :
     airyModulusSqSeries * (airyPhaseSeries - (2 : ℚ) • (X * d⁄dX airyPhaseSeries)) = 1 := by
   rw [airyPhaseSeries_sub_two_X_mul_derivative]
   exact mul_invOfUnit airyModulusSqSeries 1 constantCoeff_airyModulusSqSeries
 
-/-- Applying `1 - 2 X d⁄dX` to `airyDerivPhaseSeries` recovers the formal inverse of
-`airyDerivModulusSqSeries`. -/
+/-- Applying $`1 - 2 X \frac{d}{dX}` to {name}`airyDerivPhaseSeries` recovers the formal inverse of
+{name}`airyDerivModulusSqSeries`. -/
 theorem airyDerivPhaseSeries_sub_two_X_mul_derivative :
     airyDerivPhaseSeries - (2 : ℚ) • (X * d⁄dX airyDerivPhaseSeries) =
       invOfUnit airyDerivModulusSqSeries 1 := by
@@ -285,64 +307,70 @@ theorem airyDerivPhaseSeries_sub_two_X_mul_derivative :
   ext k
   simp [airyDerivPhaseCoeff_def, div_eq_inv_mul]
 
-/-- **Formal Wronskian differential equation for `airyDerivPhaseSeries`**
-(from DLMF 9.8.14, 9.8.21, 9.8.23):
-`airyDerivModulusSqSeries * (airyDerivPhaseSeries - 2 • (X * d⁄dX airyDerivPhaseSeries)) = 1`. -/
+/-- *Formal Wronskian differential equation for {name}`airyDerivPhaseSeries`* (from DLMF 9.8.14,
+9.8.21, 9.8.23):
+{lean}`airyDerivModulusSqSeries * (airyDerivPhaseSeries - 2 • (X * d⁄dX airyDerivPhaseSeries)) = 1`.
+-/
 theorem airyDerivModulusSqSeries_mul_airyDerivPhaseSeries_sub_two_X_mul_derivative :
     airyDerivModulusSqSeries *
       (airyDerivPhaseSeries - (2 : ℚ) • (X * d⁄dX airyDerivPhaseSeries)) = 1 := by
   rw [airyDerivPhaseSeries_sub_two_X_mul_derivative]
   exact mul_invOfUnit airyDerivModulusSqSeries 1 constantCoeff_airyDerivModulusSqSeries
 
-/-! ## Formal reversion series `T`, `U`, `V`, `W` for Airy zeros (DLMF 9.9.6–9.9.21) -/
+/-! ## Formal reversion series $`T`, $`U`, $`V`, $`W` for Airy zeros (DLMF 9.9.6–9.9.21) -/
 
-/-- The formal reversion series `T(X) = ∑_{n ≥ 0} T_n X ^ n ∈ ℚ⟦X⟧` in `X = t ^ (-2)` governing
-the asymptotic expansion of the zeros `a_k`, `b_k`, and `β_k` of `Ai` and `Bi` (DLMF 9.9.6, 9.9.10,
-9.9.14, 9.9.18). It is the unique power series with constant coefficient `1` solving
-`T ^ (3 / 2) * (evalNegHom airyPhaseSeries)(X * T ^ (-3)) = 1`. -/
+/-- The formal reversion series $`T(X) = \sum_{n \ge 0} T_n X^n \in \mathbb{Q}[\![X]\!]` in
+$`X = t^{-2}` governing the asymptotic expansion of the zeros $`a_k`, $`b_k`, and $`\beta_k` of
+$`\operatorname{Ai}` and $`\operatorname{Bi}` (DLMF 9.9.6, 9.9.10, 9.9.14, 9.9.18). It is the unique
+power series with constant coefficient $`1` solving
+$`T^{3/2} \cdot \operatorname{evalNegHom}(\operatorname{airyPhaseSeries})(X \cdot T^{-3}) = 1`. -/
 def airyZeroSeriesT : ℚ⟦X⟧ :=
   (evalNegHom airyPhaseSeries).binomialReversion (Units.mk0 (3 / 2 : ℚ) (by norm_num)) (3 : ℚ)
 
-/-- Defining equation for `airyZeroSeriesT`. -/
+/-- Defining equation for {name}`airyZeroSeriesT`. -/
 theorem airyZeroSeriesT_def :
     airyZeroSeriesT =
       (evalNegHom airyPhaseSeries).binomialReversion
         (Units.mk0 (3 / 2 : ℚ) (by norm_num)) (3 : ℚ) := (rfl)
 
-/-- `airyZeroSeriesT` has constant coefficient `1`. -/
+/-- {name}`airyZeroSeriesT` has constant coefficient $`1`. -/
 @[simp]
 theorem constantCoeff_airyZeroSeriesT : constantCoeff airyZeroSeriesT = 1 :=
   constantCoeff_binomialReversion _ _ _
 
-/-- The formal reversion series `U(X) = ∑_{n ≥ 0} U_n X ^ n ∈ ℚ⟦X⟧` in `X = t ^ (-2)` governing
-the asymptotic expansion of the derivative zeros `a'_k`, `b'_k`, and `β'_k` of `Ai'` and `Bi'`
-(DLMF 9.9.8, 9.9.12, 9.9.16, 9.9.19). It is the unique power series with constant coefficient `1`
-solving `U ^ (3 / 2) * (evalNegHom airyDerivPhaseSeries)(X * U ^ (-3)) = 1`. -/
+/-- The formal reversion series $`U(X) = \sum_{n \ge 0} U_n X^n \in \mathbb{Q}[\![X]\!]` in
+$`X = t^{-2}` governing the asymptotic expansion of the derivative zeros $`a'_k`, $`b'_k`, and
+$`\beta'_k` of $`\operatorname{Ai}'` and $`\operatorname{Bi}'` (DLMF 9.9.8, 9.9.12, 9.9.16, 9.9.19).
+It is the unique power series with constant coefficient $`1` solving
+$`U^{3/2} \cdot \operatorname{evalNegHom}(\operatorname{airyDerivPhaseSeries})(X \cdot U^{-3}) = 1`.
+-/
 def airyZeroSeriesU : ℚ⟦X⟧ :=
   (evalNegHom airyDerivPhaseSeries).binomialReversion
     (Units.mk0 (3 / 2 : ℚ) (by norm_num)) (3 : ℚ)
 
-/-- Defining equation for `airyZeroSeriesU`. -/
+/-- Defining equation for {name}`airyZeroSeriesU`. -/
 theorem airyZeroSeriesU_def :
     airyZeroSeriesU =
       (evalNegHom airyDerivPhaseSeries).binomialReversion
         (Units.mk0 (3 / 2 : ℚ) (by norm_num)) (3 : ℚ) := (rfl)
 
-/-- `airyZeroSeriesU` has constant coefficient `1`. -/
+/-- {name}`airyZeroSeriesU` has constant coefficient $`1`. -/
 @[simp]
 theorem constantCoeff_airyZeroSeriesU : constantCoeff airyZeroSeriesU = 1 :=
   constantCoeff_binomialReversion _ _ _
 
-/-- The formal series `V(X) = ∑_{n ≥ 0} V_n X ^ n ∈ ℚ⟦X⟧` in `X = t ^ (-2)` governing the
-asymptotic expansion of `Ai'(a_k)`, `Bi'(b_k)`, and `Bi'(β_k)` (DLMF 9.9.7, 9.9.11, 9.9.15,
-9.9.20): `T ^ (1 / 4) * ((evalNegHom airyModulusSqSeries)(X * T ^ (-3))) ^ (-1 / 2)`. -/
+/-- The formal series $`V(X) = \sum_{n \ge 0} V_n X^n \in \mathbb{Q}[\![X]\!]` in $`X = t^{-2}`
+governing the asymptotic expansion of $`\operatorname{Ai}'(a_k)`, $`\operatorname{Bi}'(b_k)`, and
+$`\operatorname{Bi}'(\beta_k)` (DLMF 9.9.7, 9.9.11, 9.9.15, 9.9.20):
+$`T^{1/4} \cdot \left(\operatorname{evalNegHom}(\operatorname{airyModulusSqSeries})(X \cdot T^{-3})\right)^{-1/2}`.
+-/
 def airyZeroSeriesV : ℚ⟦X⟧ :=
   airyZeroSeriesT.binomialPow (1 / 4 : ℚ) *
     binomialPow
       ((evalNegHom airyModulusSqSeries).subst (X * airyZeroSeriesT.binomialPow (-3 : ℚ)))
       (-1 / 2 : ℚ)
 
-/-- Defining equation for `airyZeroSeriesV`. -/
+/-- Defining equation for {name}`airyZeroSeriesV`. -/
 theorem airyZeroSeriesV_def :
     airyZeroSeriesV =
       airyZeroSeriesT.binomialPow (1 / 4 : ℚ) *
@@ -350,7 +378,7 @@ theorem airyZeroSeriesV_def :
           ((evalNegHom airyModulusSqSeries).subst (X * airyZeroSeriesT.binomialPow (-3 : ℚ)))
           (-1 / 2 : ℚ) := (rfl)
 
-/-- `airyZeroSeriesV` has constant coefficient `1`. -/
+/-- {name}`airyZeroSeriesV` has constant coefficient $`1`. -/
 @[simp]
 theorem constantCoeff_airyZeroSeriesV : constantCoeff airyZeroSeriesV = 1 := by
   rw [airyZeroSeriesV_def, map_mul, constantCoeff_binomialPow constantCoeff_airyZeroSeriesT,
@@ -358,16 +386,18 @@ theorem constantCoeff_airyZeroSeriesV : constantCoeff airyZeroSeriesV = 1 := by
       (by rw [constantCoeff_subst_of_constantCoeff_zero' (by simp)]; simp),
     one_mul]
 
-/-- The formal series `W(X) = ∑_{n ≥ 0} W_n X ^ n ∈ ℚ⟦X⟧` in `X = t ^ (-2)` governing the
-asymptotic expansion of `Ai(a'_k)`, `Bi(b'_k)`, and `Bi(β'_k)` (DLMF 9.9.9, 9.9.13, 9.9.17,
-9.9.21): `U ^ (-1 / 4) * ((evalNegHom airyDerivModulusSqSeries)(X * U ^ (-3))) ^ (-1 / 2)`. -/
+/-- The formal series $`W(X) = \sum_{n \ge 0} W_n X^n \in \mathbb{Q}[\![X]\!]` in $`X = t^{-2}`
+governing the asymptotic expansion of $`\operatorname{Ai}(a'_k)`, $`\operatorname{Bi}(b'_k)`, and
+$`\operatorname{Bi}(\beta'_k)` (DLMF 9.9.9, 9.9.13, 9.9.17, 9.9.21):
+$`U^{-1/4} \cdot \left(\operatorname{evalNegHom}(\operatorname{airyDerivModulusSqSeries})(X \cdot U^{-3})\right)^{-1/2}`.
+-/
 def airyZeroSeriesW : ℚ⟦X⟧ :=
   airyZeroSeriesU.binomialPow (-1 / 4 : ℚ) *
     binomialPow
       ((evalNegHom airyDerivModulusSqSeries).subst (X * airyZeroSeriesU.binomialPow (-3 : ℚ)))
       (-1 / 2 : ℚ)
 
-/-- Defining equation for `airyZeroSeriesW`. -/
+/-- Defining equation for {name}`airyZeroSeriesW`. -/
 theorem airyZeroSeriesW_def :
     airyZeroSeriesW =
       airyZeroSeriesU.binomialPow (-1 / 4 : ℚ) *
@@ -375,7 +405,7 @@ theorem airyZeroSeriesW_def :
           ((evalNegHom airyDerivModulusSqSeries).subst (X * airyZeroSeriesU.binomialPow (-3 : ℚ)))
           (-1 / 2 : ℚ) := (rfl)
 
-/-- `airyZeroSeriesW` has constant coefficient `1`. -/
+/-- {name}`airyZeroSeriesW` has constant coefficient $`1`. -/
 @[simp]
 theorem constantCoeff_airyZeroSeriesW : constantCoeff airyZeroSeriesW = 1 := by
   rw [airyZeroSeriesW_def, map_mul, constantCoeff_binomialPow constantCoeff_airyZeroSeriesU,
@@ -383,70 +413,70 @@ theorem constantCoeff_airyZeroSeriesW : constantCoeff airyZeroSeriesW = 1 := by
       (by rw [constantCoeff_subst_of_constantCoeff_zero' (by simp)]; simp),
     one_mul]
 
-/-- The `n`-th rational coefficient `T_n` of `airyZeroSeriesT` (DLMF 9.9.18). -/
+/-- The {lean}`n`-th rational coefficient $`T_n` of {name}`airyZeroSeriesT` (DLMF 9.9.18). -/
 def airyZeroCoeffT (n : ℕ) : ℚ := coeff n airyZeroSeriesT
 
-/-- Defining equation for `airyZeroCoeffT`. -/
+/-- Defining equation for {name}`airyZeroCoeffT`. -/
 theorem airyZeroCoeffT_def (n : ℕ) : airyZeroCoeffT n = coeff n airyZeroSeriesT := (rfl)
 
-/-- The `n`-th coefficient of `airyZeroSeriesT` is `airyZeroCoeffT n`. -/
+/-- The {lean}`n`-th coefficient of {name}`airyZeroSeriesT` is {lean}`airyZeroCoeffT n`. -/
 @[simp]
 theorem coeff_airyZeroSeriesT (n : ℕ) : coeff n airyZeroSeriesT = airyZeroCoeffT n := (rfl)
 
-/-- `T_0 = 1`. -/
+/-- $`T_0 = 1`. -/
 @[simp]
 theorem airyZeroCoeffT_zero : airyZeroCoeffT 0 = 1 := by
   rw [airyZeroCoeffT_def, coeff_zero_eq_constantCoeff_apply, constantCoeff_airyZeroSeriesT]
 
-/-- The `n`-th rational coefficient `U_n` of `airyZeroSeriesU` (DLMF 9.9.19). -/
+/-- The {lean}`n`-th rational coefficient $`U_n` of {name}`airyZeroSeriesU` (DLMF 9.9.19). -/
 def airyZeroCoeffU (n : ℕ) : ℚ := coeff n airyZeroSeriesU
 
-/-- Defining equation for `airyZeroCoeffU`. -/
+/-- Defining equation for {name}`airyZeroCoeffU`. -/
 theorem airyZeroCoeffU_def (n : ℕ) : airyZeroCoeffU n = coeff n airyZeroSeriesU := (rfl)
 
-/-- The `n`-th coefficient of `airyZeroSeriesU` is `airyZeroCoeffU n`. -/
+/-- The {lean}`n`-th coefficient of {name}`airyZeroSeriesU` is {lean}`airyZeroCoeffU n`. -/
 @[simp]
 theorem coeff_airyZeroSeriesU (n : ℕ) : coeff n airyZeroSeriesU = airyZeroCoeffU n := (rfl)
 
-/-- `U_0 = 1`. -/
+/-- $`U_0 = 1`. -/
 @[simp]
 theorem airyZeroCoeffU_zero : airyZeroCoeffU 0 = 1 := by
   rw [airyZeroCoeffU_def, coeff_zero_eq_constantCoeff_apply, constantCoeff_airyZeroSeriesU]
 
-/-- The `n`-th rational coefficient `V_n` of `airyZeroSeriesV` (DLMF 9.9.20). -/
+/-- The {lean}`n`-th rational coefficient $`V_n` of {name}`airyZeroSeriesV` (DLMF 9.9.20). -/
 def airyZeroCoeffV (n : ℕ) : ℚ := coeff n airyZeroSeriesV
 
-/-- Defining equation for `airyZeroCoeffV`. -/
+/-- Defining equation for {name}`airyZeroCoeffV`. -/
 theorem airyZeroCoeffV_def (n : ℕ) : airyZeroCoeffV n = coeff n airyZeroSeriesV := (rfl)
 
-/-- The `n`-th coefficient of `airyZeroSeriesV` is `airyZeroCoeffV n`. -/
+/-- The {lean}`n`-th coefficient of {name}`airyZeroSeriesV` is {lean}`airyZeroCoeffV n`. -/
 @[simp]
 theorem coeff_airyZeroSeriesV (n : ℕ) : coeff n airyZeroSeriesV = airyZeroCoeffV n := (rfl)
 
-/-- `V_0 = 1`. -/
+/-- $`V_0 = 1`. -/
 @[simp]
 theorem airyZeroCoeffV_zero : airyZeroCoeffV 0 = 1 := by
   rw [airyZeroCoeffV_def, coeff_zero_eq_constantCoeff_apply, constantCoeff_airyZeroSeriesV]
 
-/-- The `n`-th rational coefficient `W_n` of `airyZeroSeriesW` (DLMF 9.9.21). -/
+/-- The {lean}`n`-th rational coefficient $`W_n` of {name}`airyZeroSeriesW` (DLMF 9.9.21). -/
 def airyZeroCoeffW (n : ℕ) : ℚ := coeff n airyZeroSeriesW
 
-/-- Defining equation for `airyZeroCoeffW`. -/
+/-- Defining equation for {name}`airyZeroCoeffW`. -/
 theorem airyZeroCoeffW_def (n : ℕ) : airyZeroCoeffW n = coeff n airyZeroSeriesW := (rfl)
 
-/-- The `n`-th coefficient of `airyZeroSeriesW` is `airyZeroCoeffW n`. -/
+/-- The {lean}`n`-th coefficient of {name}`airyZeroSeriesW` is {lean}`airyZeroCoeffW n`. -/
 @[simp]
 theorem coeff_airyZeroSeriesW (n : ℕ) : coeff n airyZeroSeriesW = airyZeroCoeffW n := (rfl)
 
-/-- `W_0 = 1`. -/
+/-- $`W_0 = 1`. -/
 @[simp]
 theorem airyZeroCoeffW_zero : airyZeroCoeffW 0 = 1 := by
   rw [airyZeroCoeffW_def, coeff_zero_eq_constantCoeff_apply, constantCoeff_airyZeroSeriesW]
 
-/-! ## Reversion equations, uniqueness, and differential formulas for `V` and `W` -/
+/-! ## Reversion equations, uniqueness, and differential formulas for $`V` and $`W` -/
 
-/-- **Characteristic formal reversion equation for `airyZeroSeriesT`**:
-`T ^ (3 / 2) * (evalNegHom airyPhaseSeries)(X * T ^ (-3)) = 1`. -/
+/-- *Characteristic formal reversion equation for {name}`airyZeroSeriesT`*:
+$`T^{3/2} \cdot \operatorname{evalNegHom}(\operatorname{airyPhaseSeries})(X \cdot T^{-3}) = 1`. -/
 theorem airyZeroSeriesT_reversion :
     airyZeroSeriesT.binomialPow (3 / 2 : ℚ) *
       (evalNegHom airyPhaseSeries).subst (X * airyZeroSeriesT.binomialPow (-3 : ℚ)) = 1 := by
@@ -454,8 +484,9 @@ theorem airyZeroSeriesT_reversion :
     binomialPow_binomialReversion_mul_subst (f := evalNegHom airyPhaseSeries) (by simp)
       (Units.mk0 (3 / 2 : ℚ) (by norm_num)) (3 : ℚ)
 
-/-- **Uniqueness of `airyZeroSeriesT`**: `g = airyZeroSeriesT` if and only if `g` has constant
-coefficient `1` and solves `g ^ (3 / 2) * (evalNegHom airyPhaseSeries)(X * g ^ (-3)) = 1`. -/
+/-- *Uniqueness of {name}`airyZeroSeriesT`*: {lean}`g = airyZeroSeriesT` if and only if {lean}`g`
+has constant coefficient $`1` and solves
+$`g^{3/2} \cdot \operatorname{evalNegHom}(\operatorname{airyPhaseSeries})(X \cdot g^{-3}) = 1`. -/
 theorem eq_airyZeroSeriesT_iff {g : ℚ⟦X⟧} :
     g = airyZeroSeriesT ↔
       constantCoeff g = 1 ∧
@@ -465,8 +496,9 @@ theorem eq_airyZeroSeriesT_iff {g : ℚ⟦X⟧} :
     eq_binomialReversion_iff (f := evalNegHom airyPhaseSeries) (g := g) (by simp)
       (Units.mk0 (3 / 2 : ℚ) (by norm_num)) (3 : ℚ)
 
-/-- Over any commutative `ℚ`-algebra `A`, `g = airyZeroSeriesT.map (algebraMap ℚ A)` if and only if
-`g` has constant coefficient `1` and solves the mapped reversion equation. -/
+/-- Over any commutative $`\mathbb{Q}`-algebra {lean}`A`,
+{lean}`g = airyZeroSeriesT.map (algebraMap ℚ A)` if and only if {lean}`g` has constant coefficient
+$`1` and solves the mapped reversion equation. -/
 theorem eq_map_airyZeroSeriesT_iff {A : Type*} [CommRing A] [Algebra ℚ A] {g : A⟦X⟧} :
     g = airyZeroSeriesT.map (algebraMap ℚ A) ↔
       constantCoeff g = 1 ∧
@@ -477,8 +509,9 @@ theorem eq_map_airyZeroSeriesT_iff {A : Type*} [CommRing A] [Algebra ℚ A] {g :
     eq_map_algebraMap_binomialReversion_iff (f := evalNegHom airyPhaseSeries) (g := g) (by simp)
       (Units.mk0 (3 / 2 : ℚ) (by norm_num)) (3 : ℚ)
 
-/-- **Characteristic formal reversion equation for `airyZeroSeriesU`**:
-`U ^ (3 / 2) * (evalNegHom airyDerivPhaseSeries)(X * U ^ (-3)) = 1`. -/
+/-- *Characteristic formal reversion equation for {name}`airyZeroSeriesU`*:
+$`U^{3/2} \cdot \operatorname{evalNegHom}(\operatorname{airyDerivPhaseSeries})(X \cdot U^{-3}) = 1`.
+-/
 theorem airyZeroSeriesU_reversion :
     airyZeroSeriesU.binomialPow (3 / 2 : ℚ) *
       (evalNegHom airyDerivPhaseSeries).subst (X * airyZeroSeriesU.binomialPow (-3 : ℚ)) = 1 := by
@@ -486,8 +519,10 @@ theorem airyZeroSeriesU_reversion :
     binomialPow_binomialReversion_mul_subst (f := evalNegHom airyDerivPhaseSeries) (by simp)
       (Units.mk0 (3 / 2 : ℚ) (by norm_num)) (3 : ℚ)
 
-/-- **Uniqueness of `airyZeroSeriesU`**: `g = airyZeroSeriesU` if and only if `g` has constant
-coefficient `1` and solves `g ^ (3 / 2) * (evalNegHom airyDerivPhaseSeries)(X * g ^ (-3)) = 1`. -/
+/-- *Uniqueness of {name}`airyZeroSeriesU`*: {lean}`g = airyZeroSeriesU` if and only if {lean}`g`
+has constant coefficient $`1` and solves
+$`g^{3/2} \cdot \operatorname{evalNegHom}(\operatorname{airyDerivPhaseSeries})(X \cdot g^{-3}) = 1`.
+-/
 theorem eq_airyZeroSeriesU_iff {g : ℚ⟦X⟧} :
     g = airyZeroSeriesU ↔
       constantCoeff g = 1 ∧
@@ -497,8 +532,9 @@ theorem eq_airyZeroSeriesU_iff {g : ℚ⟦X⟧} :
     eq_binomialReversion_iff (f := evalNegHom airyDerivPhaseSeries) (g := g) (by simp)
       (Units.mk0 (3 / 2 : ℚ) (by norm_num)) (3 : ℚ)
 
-/-- Over any commutative `ℚ`-algebra `A`, `g = airyZeroSeriesU.map (algebraMap ℚ A)` if and only if
-`g` has constant coefficient `1` and solves the mapped reversion equation. -/
+/-- Over any commutative $`\mathbb{Q}`-algebra {lean}`A`,
+{lean}`g = airyZeroSeriesU.map (algebraMap ℚ A)` if and only if {lean}`g` has constant coefficient
+$`1` and solves the mapped reversion equation. -/
 theorem eq_map_airyZeroSeriesU_iff {A : Type*} [CommRing A] [Algebra ℚ A] {g : A⟦X⟧} :
     g = airyZeroSeriesU.map (algebraMap ℚ A) ↔
       constantCoeff g = 1 ∧
@@ -509,8 +545,9 @@ theorem eq_map_airyZeroSeriesU_iff {A : Type*} [CommRing A] [Algebra ℚ A] {g :
     eq_map_algebraMap_binomialReversion_iff (f := evalNegHom airyDerivPhaseSeries) (g := g)
       (by simp) (Units.mk0 (3 / 2 : ℚ) (by norm_num)) (3 : ℚ)
 
-/-- **Differential formula for `airyZeroSeriesV`**:
-`airyZeroSeriesV = (airyZeroSeriesT - 3 • (X * d⁄dX airyZeroSeriesT)) ^ (-1 / 2)`. -/
+/-- *Differential formula for {name}`airyZeroSeriesV`*:
+$`\operatorname{airyZeroSeriesV} = \left(\operatorname{airyZeroSeriesT} - 3 \cdot \left(X \cdot \frac{d}{dX} \operatorname{airyZeroSeriesT}\right)\right)^{-1/2}`.
+-/
 theorem airyZeroSeriesV_eq_binomialPow_derivative :
     airyZeroSeriesV =
       (airyZeroSeriesT - (3 : ℚ) • (X * d⁄dX airyZeroSeriesT)).binomialPow (-1 / 2 : ℚ) := by
@@ -529,16 +566,16 @@ theorem airyZeroSeriesV_eq_binomialPow_derivative :
     binomialPow_binomialPow constantCoeff_airyZeroSeriesT, ← mul_assoc,
     ← binomialPow_add constantCoeff_airyZeroSeriesT, hexp, binomialPow_zero, one_mul]
 
-/-- Polynomial differential relation between `airyZeroSeriesV` and `airyZeroSeriesT`:
-`V ^ 2 * (T - 3 • (X * d⁄dX T)) = 1`. -/
+/-- Polynomial differential relation between {name}`airyZeroSeriesV` and {name}`airyZeroSeriesT`:
+$`V^2 \cdot \left(T - 3 \cdot \left(X \cdot \frac{d}{dX} T\right)\right) = 1`. -/
 theorem airyZeroSeriesV_sq_mul :
     airyZeroSeriesV ^ 2 * (airyZeroSeriesT - (3 : ℚ) • (X * d⁄dX airyZeroSeriesT)) = 1 := by
   rw [airyZeroSeriesV_eq_binomialPow_derivative]
   exact pow_binomialPow_mul_eq_one (by simp) (by norm_num)
 
-/-- **Differential formula for `airyZeroSeriesW`**:
-`airyZeroSeriesW =`
-`(airyZeroSeriesU * (airyZeroSeriesU - 3 • (X * d⁄dX airyZeroSeriesU))) ^ (-1 / 2)`. -/
+/-- *Differential formula for {name}`airyZeroSeriesW`*: {name}`airyZeroSeriesW` =
+$`\left(\operatorname{airyZeroSeriesU} \cdot \left(\operatorname{airyZeroSeriesU} - 3 \cdot \left(X \cdot \frac{d}{dX} \operatorname{airyZeroSeriesU}\right)\right)\right)^{-1/2}`.
+-/
 theorem airyZeroSeriesW_eq_binomialPow_derivative :
     airyZeroSeriesW =
       (airyZeroSeriesU *
@@ -559,8 +596,9 @@ theorem airyZeroSeriesW_eq_binomialPow_derivative :
     ← binomialPow_add constantCoeff_airyZeroSeriesU, hexp,
     ← binomialPow_mul constantCoeff_airyZeroSeriesU hd0]
 
-/-- Polynomial differential relation between `airyZeroSeriesW` and `airyZeroSeriesU`:
-`W ^ 2 * (U * (U - 3 • (X * d⁄dX U))) = 1`. -/
+/-- Polynomial differential relation between {name}`airyZeroSeriesW` and {name}`airyZeroSeriesU`:
+$`W^2 \cdot \left(U \cdot \left(U - 3 \cdot \left(X \cdot \frac{d}{dX} U\right)\right)\right) = 1`.
+-/
 theorem airyZeroSeriesW_sq_mul :
     airyZeroSeriesW ^ 2 *
       (airyZeroSeriesU * (airyZeroSeriesU - (3 : ℚ) • (X * d⁄dX airyZeroSeriesU))) = 1 := by
@@ -704,16 +742,16 @@ private theorem evalC (i : Fin 6) {q : ℚ} (h : vecInvA i / (1 - 2 * (i : ℚ))
     airyPhaseCoeff i = q := by
   rwa [airyPhaseCoeff_def, coeff_eq_of_X_pow_six_dvd X_pow_six_dvd_inv_airyModulusSqSeries i.isLt]
 
-/-- DLMF 9.8.22: `c_1 = 5 / 32`. -/
+/-- DLMF 9.8.22: $`c_1 = 5 / 32`. -/
 theorem airyPhaseCoeff_one : airyPhaseCoeff 1 = 5 / 32 := evalC 1 (by norm_num [vecInvA])
 
-/-- DLMF 9.8.22: `c_2 = 1105 / 6144`. -/
+/-- DLMF 9.8.22: $`c_2 = 1105 / 6144`. -/
 theorem airyPhaseCoeff_two : airyPhaseCoeff 2 = 1105 / 6144 := evalC 2 (by norm_num [vecInvA])
 
-/-- DLMF 9.8.22: `c_3 = 82825 / 65536`. -/
+/-- DLMF 9.8.22: $`c_3 = 82825 / 65536`. -/
 theorem airyPhaseCoeff_three : airyPhaseCoeff 3 = 82825 / 65536 := evalC 3 (by norm_num [vecInvA])
 
-/-- DLMF 9.8.22: `c_4 = 1282031525 / 58720256`. -/
+/-- DLMF 9.8.22: $`c_4 = 1282031525 / 58720256`. -/
 theorem airyPhaseCoeff_four : airyPhaseCoeff 4 = 1282031525 / 58720256 :=
   evalC 4 (by norm_num [vecInvA])
 
@@ -737,19 +775,19 @@ private theorem evalD (i : Fin 6) {q : ℚ} (h : vecInvB i / (1 - 2 * (i : ℚ))
   rwa [airyDerivPhaseCoeff_def,
     coeff_eq_of_X_pow_six_dvd X_pow_six_dvd_inv_airyDerivModulusSqSeries i.isLt]
 
-/-- DLMF 9.8.23: `d_1 = -7 / 32`. -/
+/-- DLMF 9.8.23: $`d_1 = -7 / 32`. -/
 theorem airyDerivPhaseCoeff_one : airyDerivPhaseCoeff 1 = -7 / 32 :=
   evalD 1 (by norm_num [vecInvB])
 
-/-- DLMF 9.8.23: `d_2 = -1463 / 6144`. -/
+/-- DLMF 9.8.23: $`d_2 = -1463 / 6144`. -/
 theorem airyDerivPhaseCoeff_two : airyDerivPhaseCoeff 2 = -1463 / 6144 :=
   evalD 2 (by norm_num [vecInvB])
 
-/-- DLMF 9.8.23: `d_3 = -495271 / 327680`. -/
+/-- DLMF 9.8.23: $`d_3 = -495271 / 327680`. -/
 theorem airyDerivPhaseCoeff_three : airyDerivPhaseCoeff 3 = -495271 / 327680 :=
   evalD 3 (by norm_num [vecInvB])
 
-/-- DLMF 9.8.23: `d_4 = -206530429 / 8388608`. -/
+/-- DLMF 9.8.23: $`d_4 = -206530429 / 8388608`. -/
 theorem airyDerivPhaseCoeff_four : airyDerivPhaseCoeff 4 = -206530429 / 8388608 :=
   evalD 4 (by norm_num [vecInvB])
 
@@ -882,64 +920,64 @@ private theorem evalV (i : Fin 6) {q : ℚ} (h : vecV i = q) : airyZeroCoeffV i 
 private theorem evalW (i : Fin 6) {q : ℚ} (h : vecW i = q) : airyZeroCoeffW i = q :=
   (coeff_eq_of_X_pow_six_dvd X_pow_six_dvd_airyZeroSeriesW i.isLt).trans h
 
-/-- DLMF 9.9.18: `T_1 = 5 / 48`. -/
+/-- DLMF 9.9.18: $`T_1 = 5 / 48`. -/
 theorem airyZeroCoeffT_one : airyZeroCoeffT 1 = 5 / 48 := evalT 1 rfl
 
-/-- DLMF 9.9.18: `T_2 = -5 / 36`. -/
+/-- DLMF 9.9.18: $`T_2 = -5 / 36`. -/
 theorem airyZeroCoeffT_two : airyZeroCoeffT 2 = -5 / 36 := evalT 2 rfl
 
-/-- DLMF 9.9.18: `T_3 = 77125 / 82944`. -/
+/-- DLMF 9.9.18: $`T_3 = 77125 / 82944`. -/
 theorem airyZeroCoeffT_three : airyZeroCoeffT 3 = 77125 / 82944 := evalT 3 rfl
 
-/-- DLMF 9.9.18: `T_4 = -108056875 / 6967296`. -/
+/-- DLMF 9.9.18: $`T_4 = -108056875 / 6967296`. -/
 theorem airyZeroCoeffT_four : airyZeroCoeffT 4 = -108056875 / 6967296 := evalT 4 rfl
 
-/-- DLMF 9.9.18: `T_5 = 162375596875 / 334430208`. -/
+/-- DLMF 9.9.18: $`T_5 = 162375596875 / 334430208`. -/
 theorem airyZeroCoeffT_five : airyZeroCoeffT 5 = 162375596875 / 334430208 := evalT 5 rfl
 
-/-- DLMF 9.9.19: `U_1 = -7 / 48`. -/
+/-- DLMF 9.9.19: $`U_1 = -7 / 48`. -/
 theorem airyZeroCoeffU_one : airyZeroCoeffU 1 = -7 / 48 := evalU 1 rfl
 
-/-- DLMF 9.9.19: `U_2 = 35 / 288`. -/
+/-- DLMF 9.9.19: $`U_2 = 35 / 288`. -/
 theorem airyZeroCoeffU_two : airyZeroCoeffU 2 = 35 / 288 := evalU 2 rfl
 
-/-- DLMF 9.9.19: `U_3 = -181223 / 207360`. -/
+/-- DLMF 9.9.19: $`U_3 = -181223 / 207360`. -/
 theorem airyZeroCoeffU_three : airyZeroCoeffU 3 = -181223 / 207360 := evalU 3 rfl
 
-/-- DLMF 9.9.19: `U_4 = 18683371 / 1244160`. -/
+/-- DLMF 9.9.19: $`U_4 = 18683371 / 1244160`. -/
 theorem airyZeroCoeffU_four : airyZeroCoeffU 4 = 18683371 / 1244160 := evalU 4 rfl
 
-/-- DLMF 9.9.19: `U_5 = -91145884361 / 191102976`. -/
+/-- DLMF 9.9.19: $`U_5 = -91145884361 / 191102976`. -/
 theorem airyZeroCoeffU_five : airyZeroCoeffU 5 = -91145884361 / 191102976 := evalU 5 rfl
 
-/-- DLMF 9.9.20: `V_1 = 5 / 48`. -/
+/-- DLMF 9.9.20: $`V_1 = 5 / 48`. -/
 theorem airyZeroCoeffV_one : airyZeroCoeffV 1 = 5 / 48 := evalV 1 rfl
 
-/-- DLMF 9.9.20: `V_2 = -1525 / 4608`. -/
+/-- DLMF 9.9.20: $`V_2 = -1525 / 4608`. -/
 theorem airyZeroCoeffV_two : airyZeroCoeffV 2 = -1525 / 4608 := evalV 2 rfl
 
-/-- DLMF 9.9.20: `V_3 = 2397875 / 663552`. -/
+/-- DLMF 9.9.20: $`V_3 = 2397875 / 663552`. -/
 theorem airyZeroCoeffV_three : airyZeroCoeffV 3 = 2397875 / 663552 := evalV 3 rfl
 
-/-- DLMF 9.9.20: `V_4 = -74898940625 / 891813888`. -/
+/-- DLMF 9.9.20: $`V_4 = -74898940625 / 891813888`. -/
 theorem airyZeroCoeffV_four : airyZeroCoeffV 4 = -74898940625 / 891813888 := evalV 4 rfl
 
-/-- DLMF 9.9.20: `V_5 = 144198303734375 / 42807066624`. -/
+/-- DLMF 9.9.20: $`V_5 = 144198303734375 / 42807066624`. -/
 theorem airyZeroCoeffV_five : airyZeroCoeffV 5 = 144198303734375 / 42807066624 := evalV 5 rfl
 
-/-- DLMF 9.9.21: `W_1 = -7 / 96`. -/
+/-- DLMF 9.9.21: $`W_1 = -7 / 96`. -/
 theorem airyZeroCoeffW_one : airyZeroCoeffW 1 = -7 / 96 := evalW 1 rfl
 
-/-- DLMF 9.9.21: `W_2 = 1673 / 6144`. -/
+/-- DLMF 9.9.21: $`W_2 = 1673 / 6144`. -/
 theorem airyZeroCoeffW_two : airyZeroCoeffW 2 = 1673 / 6144 := evalW 2 rfl
 
-/-- DLMF 9.9.21: `W_3 = -84394709 / 26542080`. -/
+/-- DLMF 9.9.21: $`W_3 = -84394709 / 26542080`. -/
 theorem airyZeroCoeffW_three : airyZeroCoeffW 3 = -84394709 / 26542080 := evalW 3 rfl
 
-/-- DLMF 9.9.21: `W_4 = 780277135421 / 10192158720`. -/
+/-- DLMF 9.9.21: $`W_4 = 780277135421 / 10192158720`. -/
 theorem airyZeroCoeffW_four : airyZeroCoeffW 4 = 780277135421 / 10192158720 := evalW 4 rfl
 
-/-- DLMF 9.9.21: `W_5 = -204449051051945 / 65229815808`. -/
+/-- DLMF 9.9.21: $`W_5 = -204449051051945 / 65229815808`. -/
 theorem airyZeroCoeffW_five : airyZeroCoeffW 5 = -204449051051945 / 65229815808 := evalW 5 rfl
 
 end RationalChecks

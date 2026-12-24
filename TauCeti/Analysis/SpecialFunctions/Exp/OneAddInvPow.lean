@@ -6,24 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Complex.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The strict bound `(1 + 1 / n) ^ n < e`
+# The strict bound $`(1 + 1 / n)^n < e`
 
-Mathlib's `Real.one_add_inv_pow_le_exp` bounds `(1 + 1 / n) ^ n` by `e`. This file proves the
-bound is strict for every natural number `n`, from `1 + x < exp x` for `x ≠ 0`
-(`Real.add_one_lt_exp`) at `x = 1 / n`.
+Mathlib's {name}`Real.one_add_inv_pow_le_exp` bounds $`(1 + 1 / n)^n` by $`e`. This file proves the
+bound is strict for every natural number $`n`, from $`1 + x < \exp x` for $`x \ne 0`
+({name}`Real.add_one_lt_exp`) at $`x = 1 / n`.
 
 ## Main results
 
-* `Real.one_add_inv_pow_lt_exp`: `(1 + 1 / n) ^ n < e` for every natural number `n`.
+* {forward}`Real.one_add_inv_pow_lt_exp`: $`(1 + 1 / n)^n < e` for every natural number $`n`.
 -/
 
 public section
 
 namespace Real
 
-/-- For every natural number `n`, `(1 + 1 / n) ^ n < e`. At `n = 0` the left side is `1`. -/
+/-- For every natural number {lean}`n`, $`(1 + 1 / n)^n < e`. At $`n = 0` the left side is $`1`. -/
 theorem one_add_inv_pow_lt_exp {n : ℕ} : (1 + (n : ℝ)⁻¹) ^ n < exp 1 := by
   rcases eq_or_ne n 0 with rfl | hn
   · rw [pow_zero]

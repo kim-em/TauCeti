@@ -10,17 +10,19 @@ public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
 
+set_option doc.verso true
+
 /-!
 # Smooth exponential cutoff on an interval
 
-The cutoff vanishes at both endpoints of an interval of length `L` and
-takes values in `[0, 1]` between them when the scale is nonnegative. At a
+The cutoff vanishes at both endpoints of an interval of length $`L` and
+takes values in $`[0, 1]` between them when the scale is nonnegative. At a
 positive scale, the integrals of its squared derivative and one minus
-its square are bounded independently of `L`.
+its square are bounded independently of $`L`.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Claim 9.47.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Claim 9.47.
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -84,7 +86,7 @@ theorem deriv_exponentialIntervalCutoff (L scale t : ℝ) :
       scale * (Real.exp (-scale * t) - Real.exp (-scale * (L - t))) :=
   (hasDerivAt_exponentialIntervalCutoff L scale t).deriv
 
-/-- On a nonnegative-length interval and at nonnegative scale, the cutoff lies in `[0,1]`. -/
+/-- On a nonnegative-length interval and at nonnegative scale, the cutoff lies in $`[0,1]`. -/
 theorem exponentialIntervalCutoff_mem_Icc {L scale t : ℝ} (hscale : 0 ≤ scale) (ht : t ∈ Icc 0 L) :
     exponentialIntervalCutoff L scale t ∈ Icc 0 1 := by
   have hA : Real.exp (-scale * t) ≤ 1 := Real.exp_le_one_iff.mpr (by nlinarith [ht.1])
@@ -111,7 +113,7 @@ private theorem one_sub_exponentialIntervalCutoff_sq_le {L scale t : ℝ} (hscal
     nlinarith
   nlinarith [hphi.2, sq_nonneg (1 - exponentialIntervalCutoff L scale t)]
 
-/-- The integral of one minus the squared cutoff is at most `4 / scale`. -/
+/-- The integral of one minus the squared cutoff is at most {lean}`4 / scale`. -/
 theorem integral_one_sub_exponentialIntervalCutoff_sq_le {L scale : ℝ}
     (hL : 0 ≤ L) (hscale : 0 < scale) :
     (∫ t : ℝ in 0..L, 1 - exponentialIntervalCutoff L scale t ^ 2) ≤ 4 / scale := by
@@ -140,7 +142,7 @@ private theorem deriv_exponentialIntervalCutoff_sq_le (L scale t : ℝ) :
         (add_sq_le (a := Real.exp (-scale * t)) (b := -Real.exp (-scale * (L - t))))
     _ = _ := by ring
 
-/-- The oriented integral of the squared derivative is at most `2*scale`,
+/-- The oriented integral of the squared derivative is at most {lean}`2*scale`,
 independently of length. -/
 theorem integral_deriv_exponentialIntervalCutoff_sq_le {L scale : ℝ}
     (hscale : 0 ≤ scale) :

@@ -10,39 +10,43 @@ public import Mathlib.Algebra.BigOperators.Group.Multiset.Defs
 import Mathlib.Algebra.Order.BigOperators.Group.Multiset
 import Mathlib.Analysis.SpecialFunctions.Exp
 import TauCeti.Analysis.SpecialFunctions.Exp.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise overlap of exponentially decaying functions
 
-If `‖f z‖ ≤ K exp (-(c₁ ‖z‖))` and `‖g z‖ ≤ L exp (-(c₂ ‖z‖))`, then `f` decays about `0` and the
-translate `g (· + a)` decays about `-a`. Since `‖a‖ ≤ ‖z‖ + ‖z + a‖`, their product is
-exponentially small in the separation `‖a‖`. Any part `0 ≤ b ≤ c₂` of the rates can be spent on
-the separation, and the rest `c₁ - b` kept as decay in `z`.
+If $`\|f z\| \le K \exp (-(c_1 \|z\|))` and $`\|g z\| \le L \exp (-(c_2 \|z\|))`, then $`f` decays
+about $`0` and the translate $`g (\cdot + a)` decays about $`-a`. Since
+$`\|a\| \le \|z\| + \|z + a\|`, their product is exponentially small in the separation $`\|a\|`. Any
+part $`0 \le b \le c_2` of the rates can be spent on the separation, and the rest $`c_1 - b` kept as
+decay in $`z`.
 
 ## Main results
 
-* `TauCeti.norm_mul_norm_le_mul_exp_mul_exp`: the overlap is at most
-  `K L exp (-(b ‖a‖)) exp (-((c₁ - b) ‖z‖))` for every `0 ≤ b ≤ c₂`.
-* `TauCeti.norm_mul_norm_le_mul_exp_neg_mul_norm`: for a common rate `c`, the case `b = c`, a
-  bound `K L exp (-(c ‖a‖))` uniform in `z`.
-* `TauCeti.exists_mul_le_mul_exp_neg_mul_norm_of_forall_lt`: the same for nonnegative functions
-  decaying at every rate below a threshold.
+* {forward}`TauCeti.norm_mul_norm_le_mul_exp_mul_exp`: the overlap is at most
+  $`K L \exp (-(b \|a\|)) \exp (-((c_1 - b) \|z\|))` for every $`0 \le b \le c_2`.
+* {forward}`TauCeti.norm_mul_norm_le_mul_exp_neg_mul_norm`: for a common rate $`c`, the case
+  $`b = c`, a bound $`K L \exp (-(c \|a\|))` uniform in $`z`.
+* {forward}`TauCeti.exists_mul_le_mul_exp_neg_mul_norm_of_forall_lt`: the same for nonnegative
+  functions decaying at every rate below a threshold.
 
-The same holds for functions decaying away from finitely many centres instead of one. If `f`
-decays at rate `b` in the distance to a finite multiset `S` of points and `g` in the distance to
-`T`, the triangle inequality bounds their product by `exp (-(c δ))` for every `0 ≤ c < b`, where
-`δ` bounds the distances between points of `S` and points of `T` from below. The remaining rate
-`b - c` is kept as decay about the points of `S`.
+The same holds for functions decaying away from finitely many centres instead of one. If $`f` decays
+at rate $`b` in the distance to a finite multiset $`S` of points and $`g` in the distance to $`T`,
+the triangle inequality bounds their product by $`\exp (-(c \delta))` for every $`0 \le c < b`,
+where $`\delta` bounds the distances between points of $`S` and points of $`T` from below. The
+remaining rate $`b - c` is kept as decay about the points of $`S`.
 
-* `TauCeti.mul_le_mul_exp_mul_sum_exp_of_forall_le_norm_sub`: the product is at most
-  `K L exp (-(c δ)) ∑_{a ∈ S} exp (-((b - c) ‖z - a‖))`.
-* `TauCeti.mul_le_mul_mul_card_mul_exp_of_forall_le_norm_sub`: hence at most
-  `K L |S| exp (-(c δ))`, uniformly in `z`.
+* {forward}`TauCeti.mul_le_mul_exp_mul_sum_exp_of_forall_le_norm_sub`: the product is at most
+  $`K L \exp (-(c \delta)) \sum_{a \in S} \exp (-((b - c) \|z - a\|))`.
+* {forward}`TauCeti.mul_le_mul_mul_card_mul_exp_of_forall_le_norm_sub`: hence at most
+  $`K L |S| \exp (-(c \delta))`, uniformly in $`z`.
 
-A decay estimate often holds only at distance at least `R` from the centres, while the function is
+A decay estimate often holds only at distance at least $`R` from the centres, while the function is
 merely bounded nearer to them; such a function decays at the same rate at every distance, with a
-larger constant (`TauCeti.le_mul_exp_of_forall_le_norm_sub`), which puts it in the form these
-overlap bounds take.
+larger constant ({forward}`TauCeti.le_mul_exp_of_forall_le_norm_sub`), which puts it in the form
+these overlap bounds take.
 -/
 
 public section
@@ -52,8 +56,9 @@ namespace TauCeti
 variable {E F G : Type*} [SeminormedAddCommGroup E] [SeminormedAddCommGroup F]
   [SeminormedAddCommGroup G] {f : E → F} {g : E → G} {K L c : ℝ}
 
-/-- Two values bounded by `K exp (-(b₁ r))` and `L exp (-(b₂ r'))` with `δ ≤ r + r'` have product
-at most `K L exp (-(c δ)) exp (-((b₁ - c) r))`, for `0 ≤ c ≤ b₂` and `0 ≤ r'`. -/
+/-- Two values bounded by $`K \exp (-(b_1 r))` and $`L \exp (-(b_2 r'))` with $`\delta \le r + r'`
+have product at most $`K L \exp (-(c \delta)) \exp (-((b_1 - c) r))`, for $`0 \le c \le b_2` and
+$`0 \le r'`. -/
 private theorem mul_le_mul_exp_mul_exp_of_le_add {u v b₁ b₂ δ r r' : ℝ} (hc : 0 ≤ c)
     (hcb : c ≤ b₂) (hr' : 0 ≤ r') (hv : 0 ≤ v) (hu : u ≤ K * Real.exp (-(b₁ * r)))
     (hvL : v ≤ L * Real.exp (-(b₂ * r'))) (hδ : δ ≤ r + r') (hK : 0 ≤ K) (hL : 0 ≤ L) :
@@ -69,11 +74,11 @@ private theorem mul_le_mul_exp_mul_exp_of_le_add {u v b₁ b₂ δ r r' : ℝ} (
         mul_le_mul_of_nonneg_left hexp (by positivity)
     _ = _ := by ring
 
-/-- **Overlap of exponentially decaying functions, splitting the rate.** If
-`‖f z‖ ≤ K exp (-(c₁ ‖z‖))` and `‖g z‖ ≤ L exp (-(c₂ ‖z‖))`, then for every `0 ≤ b ≤ c₂` the
-product of `f` and of the translate `g (· + a)` is at most
-`K L exp (-(b ‖a‖)) exp (-((c₁ - b) ‖z‖))`: part `b` of the rates is spent on the separation
-`‖a‖` and the rest is kept as decay in `z`. -/
+/-- *Overlap of exponentially decaying functions, splitting the rate.* If
+$`\|f z\| \le K \exp (-(c_1 \|z\|))` and $`\|g z\| \le L \exp (-(c_2 \|z\|))`, then for every
+$`0 \le b \le c_2` the product of {lean}`f` and of the translate $`g (\cdot + a)` is at most
+$`K L \exp (-(b \|a\|)) \exp (-((c_1 - b) \|z\|))`: part {lean}`b` of the rates is spent on the
+separation $`\|a\|` and the rest is kept as decay in {lean}`z`. -/
 theorem norm_mul_norm_le_mul_exp_mul_exp {c₁ c₂ b : ℝ} (hb : 0 ≤ b) (hbc : b ≤ c₂)
     (hf : ∀ z, ‖f z‖ ≤ K * Real.exp (-(c₁ * ‖z‖)))
     (hg : ∀ z, ‖g z‖ ≤ L * Real.exp (-(c₂ * ‖z‖))) (z a : E) :
@@ -86,18 +91,20 @@ theorem norm_mul_norm_le_mul_exp_mul_exp {c₁ c₂ b : ℝ} (hb : 0 ≤ b) (hbc
   exact mul_le_mul_exp_mul_exp_of_le_add hb hbc (norm_nonneg _) (norm_nonneg _) (hf z) (hg _) ha
     hK hL
 
-/-- **Overlap of exponentially decaying functions, pointwise.** If `‖f z‖ ≤ K exp (-(c ‖z‖))`
-and `‖g z‖ ≤ L exp (-(c ‖z‖))` with `0 ≤ c`, then the product of `f` and of the translate
-`g (· + a)`, which decays about `-a`, is at most `K L exp (-(c ‖a‖))` everywhere. -/
+/-- *Overlap of exponentially decaying functions, pointwise.* If $`\|f z\| \le K \exp (-(c \|z\|))`
+and $`\|g z\| \le L \exp (-(c \|z\|))` with $`0 \le c`, then the product of {lean}`f` and of the
+translate $`g (\cdot + a)`, which decays about $`-a`, is at most $`K L \exp (-(c \|a\|))`
+everywhere. -/
 theorem norm_mul_norm_le_mul_exp_neg_mul_norm (hc : 0 ≤ c)
     (hf : ∀ z, ‖f z‖ ≤ K * Real.exp (-(c * ‖z‖)))
     (hg : ∀ z, ‖g z‖ ≤ L * Real.exp (-(c * ‖z‖))) (z a : E) :
     ‖f z‖ * ‖g (z + a)‖ ≤ K * L * Real.exp (-(c * ‖a‖)) := by
   simpa using norm_mul_norm_le_mul_exp_mul_exp hc le_rfl hf hg z a
 
-/-- **Overlap of nonnegative functions decaying at every rate below `r`, pointwise.** If
-`0 ≤ f`, `0 ≤ g` and both are at most `K exp (-(c ‖z‖))` for every rate `c < r`, with `K`
-depending on `c`, then `f z g (z + a) ≤ K exp (-(c ‖a‖))` for every rate `c < r`. -/
+/-- *Overlap of nonnegative functions decaying at every rate below {lean}`r`, pointwise.* If
+$`0 \le f`, $`0 \le g` and both are at most $`K \exp (-(c \|z\|))` for every rate $`c < r`, with
+$`K` depending on {lean}`c`, then $`f z g (z + a) \le K \exp (-(c \|a\|))` for every rate $`c < r`.
+-/
 theorem exists_mul_le_mul_exp_neg_mul_norm_of_forall_lt {f g : E → ℝ} {r : ℝ}
     (hf₀ : ∀ z, 0 ≤ f z) (hg₀ : ∀ z, 0 ≤ g z)
     (hf : ∀ c < r, ∃ K, ∀ z, f z ≤ K * Real.exp (-(c * ‖z‖)))
@@ -116,14 +123,16 @@ theorem exists_mul_le_mul_exp_neg_mul_norm_of_forall_lt {f g : E → ℝ} {r : �
   exact Real.exp_le_exp.2 (neg_le_neg (mul_le_mul_of_nonneg_right (le_max_left _ _)
     (norm_nonneg a)))
 
-/-- **Overlap of functions decaying away from separated finite sets of centres.** Let
-`0 ≤ c < b`. Suppose that `0 ≤ f z ≤ K exp (-(b ρ))` whenever every point of the multiset `S` is
-at distance at least `ρ` from `z`, that `0 ≤ g z ≤ L exp (-(b ρ))` whenever every point of `T`
-is, and that every point of `S` is at distance at least `δ` from every point of `T`. Then
+/-- *Overlap of functions decaying away from separated finite sets of centres.* Let $`0 \le c < b`.
+Suppose that $`0 \le f z \le K \exp (-(b \rho))` whenever every point of the multiset {lean}`S` is
+at distance at least $`\rho` from {lean}`z`, that $`0 \le g z \le L \exp (-(b \rho))` whenever every
+point of {lean}`T` is, and that every point of {lean}`S` is at distance at least {lean}`δ` from
+every point of {lean}`T`. Then
 
-`f z g z ≤ K L exp (-(c δ)) ∑_{a ∈ S} exp (-((b - c) ‖z - a‖))`.
+$`f z g z \le K L \exp (-(c \delta)) \sum_{a \in S} \exp (-((b - c) \|z - a\|))`.
 
-When `S` or `T` is empty the corresponding function vanishes, and so does the product. -/
+When {lean}`S` or {lean}`T` is empty the corresponding function vanishes, and so does the product.
+-/
 theorem mul_le_mul_exp_mul_sum_exp_of_forall_le_norm_sub {f g : E → ℝ} {S T : Multiset E}
     {b δ : ℝ} (hc : 0 ≤ c) (hcb : c < b) (hf₀ : ∀ z, 0 ≤ f z) (hg₀ : ∀ z, 0 ≤ g z)
     (hf : ∀ z ρ, (∀ a ∈ S, ρ ≤ ‖z - a‖) → f z ≤ K * Real.exp (-(b * ρ)))
@@ -165,13 +174,13 @@ theorem mul_le_mul_exp_mul_sum_exp_of_forall_le_norm_sub {f g : E → ℝ} {S T 
   exact mul_le_mul_of_nonneg_left (Multiset.single_le_sum hterm _ (Multiset.mem_map_of_mem _ ha))
     (by positivity)
 
-/-- **Overlap of functions decaying away from separated finite sets of centres, uniformly.** In
-the setting of `mul_le_mul_exp_mul_sum_exp_of_forall_le_norm_sub`, each of the exponentials about
-the points of `S` is at most one, so
+/-- *Overlap of functions decaying away from separated finite sets of centres, uniformly.* In the
+setting of {name}`mul_le_mul_exp_mul_sum_exp_of_forall_le_norm_sub`, each of the exponentials about
+the points of {lean}`S` is at most one, so
 
-`f z g z ≤ K L |S| exp (-(c δ))`,
+$`f z g z \le K L |S| \exp (-(c \delta))`,
 
-where `|S|` is the number of points of `S`, counted with multiplicity. -/
+where $`|S|` is the number of points of {lean}`S`, counted with multiplicity. -/
 theorem mul_le_mul_mul_card_mul_exp_of_forall_le_norm_sub {f g : E → ℝ} {S T : Multiset E}
     {b δ : ℝ} (hc : 0 ≤ c) (hcb : c < b) (hf₀ : ∀ z, 0 ≤ f z) (hg₀ : ∀ z, 0 ≤ g z)
     (hf : ∀ z ρ, (∀ a ∈ S, ρ ≤ ‖z - a‖) → f z ≤ K * Real.exp (-(b * ρ)))
@@ -190,10 +199,10 @@ theorem mul_le_mul_mul_card_mul_exp_of_forall_le_norm_sub {f g : E → ℝ} {S T
     _ ≤ K * L * Real.exp (-(c * δ)) * S.card := by gcongr
     _ = K * L * S.card * Real.exp (-(c * δ)) := by ring
 
-/-- **Decay at every distance from decay far from the centres.** A function bounded by `B`
-everywhere and by `K exp (-(b ρ))` at distance at least `ρ ≥ R` from every point of `S` is at
-most `(K + max B 0 exp (b R)) exp (-(b ρ))` at distance at least `ρ` from every point of `S`, for
-every `ρ`. -/
+/-- *Decay at every distance from decay far from the centres.* A function bounded by {lean}`B`
+everywhere and by $`K \exp (-(b \rho))` at distance at least $`\rho \ge R` from every point of
+{lean}`S` is at most {lean}`(K + max B 0 * Real.exp (b * R)) * Real.exp (-(b * ρ))` at distance at
+least {lean}`ρ` from every point of {lean}`S`, for every {lean}`ρ`. -/
 theorem le_mul_exp_of_forall_le_norm_sub {f : E → ℝ} {S : Multiset E} {R B b : ℝ} (hb : 0 ≤ b)
     (hK : 0 ≤ K) (hf : ∀ z ρ, R ≤ ρ → (∀ a ∈ S, ρ ≤ ‖z - a‖) → f z ≤ K * Real.exp (-(b * ρ)))
     (hB : ∀ z, f z ≤ B) (z : E) (ρ : ℝ) (hρ : ∀ a ∈ S, ρ ≤ ‖z - a‖) :

@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric
 
+set_option doc.verso true
+
 /-!
 # Norm bounds for powers of positive elements
 
@@ -25,7 +27,7 @@ variable {B : Type*} [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing
   {p q : ℝ≥0}
 
 /-- Higher powers of a positive element are bounded by lower powers scaled by
-`‖x‖₊ ^ ((q : ℝ) - p)`. -/
+{lean}`‖x‖₊ ^ ((q : ℝ) - p)`. -/
 theorem nnrpow_le_nnNorm_rpow_smul {x : B} (hx : 0 ≤ x)
     (hp : 0 < p) (hpq : p ≤ q) :
     x ^ q ≤ (‖x‖₊ ^ ((q : ℝ) - p)) • x ^ p := by

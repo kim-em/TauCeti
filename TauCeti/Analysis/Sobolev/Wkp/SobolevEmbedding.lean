@@ -19,11 +19,12 @@ set_option doc.verso true
 # Higher-order Sobolev embeddings on the whole space and with zero boundary values
 
 Let $`E` be a real inner product space of dimension $`n`, with an additive Haar measure $`\mu`, let
-$`1 \le p` and let $`p^\star` be the Sobolev conjugate, $`1/p^\star + 1/n = 1/p`, with $`p^\star < \infty`. Every
-derivative of order at most $`k` of a function in $`W^{k+1,p}` lies in $`W^{1,p}`, so a first-order
-embedding $`W^{1,p} \to L^{p^\star}` gives one of order $`k + 1`, $`W^{k+1,p} \to W^{k,p^\star}`
-({name}`TauCeti.Wkp.exists_sobolevEmbeddingL_of_ae_eq`). This file supplies it in the two settings
-where no boundary regularity is needed, with constants that do not depend on the domain.
+$`1 \le p` and let $`p^\star` be the Sobolev conjugate, $`1/p^\star + 1/n = 1/p`, with
+$`p^\star < \infty`. Every derivative of order at most $`k` of a function in $`W^{k+1,p}` lies in
+$`W^{1,p}`, so a first-order embedding $`W^{1,p} \to L^{p^\star}` gives one of order $`k + 1`,
+$`W^{k+1,p} \to W^{k,p^\star}` ({name}`TauCeti.Wkp.exists_sobolevEmbeddingL_of_ae_eq`). This file
+supplies it in the two settings where no boundary regularity is needed, with constants that do not
+depend on the domain.
 
 * *The whole space.* The first-order embedding is {name}`TauCeti.W1p.sobolevEmbeddingTopL`, so
   inclusion is a continuous linear map $`W^{k+1,p}(E) \to W^{k,p^\star}(E)`
@@ -31,9 +32,10 @@ where no boundary regularity is needed, with constants that do not depend on the
 * *Zero boundary values.* On an arbitrary open set $`\Omega`, extension by zero
   ({name}`TauCeti.Wkp0.extendByZeroₗᵢ`) carries $`W^{k+1,p}_0(\Omega)` isometrically into
   $`W^{k+1,p}_0(E) = W^{k+1,p}(E)`, and restriction back to $`\Omega` carries the whole-space
-  embedding to a continuous linear map $`W^{k+1,p}_0(\Omega) \to W^{k,p^\star}_0(\Omega)`, whose norm is bounded by a
-  constant independent of $`\Omega` ({forward}`TauCeti.Wkp0.exists_sobolevEmbeddingL`). Its image
-  has zero boundary values because it sends test functions to themselves.
+  embedding to a continuous linear map $`W^{k+1,p}_0(\Omega) \to W^{k,p^\star}_0(\Omega)`, whose
+  norm is bounded by a constant independent of $`\Omega`
+  ({forward}`TauCeti.Wkp0.exists_sobolevEmbeddingL`). Its image has zero boundary values because it
+  sends test functions to themselves.
 
 Composing these maps $`m` times reaches the exponent $`q` with $`1/q = 1/p - m/n`. At that exponent
 the full Sobolev norm is not needed: for every open $`\Omega` and every $`u \in W^{m,p}_0(\Omega)`,
@@ -59,8 +61,8 @@ every $`W^{m,p}(\Omega)` and has vanishing derivatives.
 
 * {forward}`TauCeti.Wkp.exists_sobolevEmbeddingL_top`: the embedding
   (a continuous $`\mathbb{R}`-linear map from $`W^{k+1,p}(E)` to $`W^{k,p^\star}(E)`).
-* {forward}`TauCeti.Wkp0.exists_sobolevEmbeddingL`: the embeddings
-  (continuous $`\mathbb{R}`-linear maps from $`W^{k+1,p}_0(\Omega)` to $`W^{k,p^\star}_0(\Omega)`), bounded uniformly in $`\Omega`.
+* {forward}`TauCeti.Wkp0.exists_sobolevEmbeddingL`: the embeddings (continuous $`\mathbb{R}`-linear
+  maps from $`W^{k+1,p}_0(\Omega)` to $`W^{k,p^\star}_0(\Omega)`), bounded uniformly in $`\Omega`.
 * {forward}`TauCeti.Wkp.exists_eLpNorm_value_le_mul_enorm_iteratedGradient_of_mem_wkp0Submodule`:
   the higher-order Gagliardo–Nirenberg–Sobolev inequality
   $`\|u\|_{L^q(\Omega)} \le C \|D^m u\|_{L^p(\Omega)}` on $`W^{m,p}_0(\Omega)`, uniformly in
@@ -93,10 +95,10 @@ section Embedding
 
 variable {p pstar : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- *Higher-order Sobolev embedding on the whole space.* If $`1 \le p` and $`1/p^\star + 1/n = 1/p` with
-$`p^\star < \infty`, where $`n` is the dimension of {lean}`E`, then for every {lean}`k` inclusion is a
-continuous linear map $`W^{k+1,p}(E) \to W^{k,p^\star}(E)`, preserving the value and hence, by uniqueness of
-weak derivatives, every weak derivative of order at most {lean}`k`. -/
+/-- *Higher-order Sobolev embedding on the whole space.* If $`1 \le p` and $`1/p^\star + 1/n = 1/p`
+with $`p^\star < \infty`, where $`n` is the dimension of {lean}`E`, then for every {lean}`k`
+inclusion is a continuous linear map $`W^{k+1,p}(E) \to W^{k,p^\star}(E)`, preserving the value and
+hence, by uniqueness of weak derivatives, every weak derivative of order at most {lean}`k`. -/
 theorem Wkp.exists_sobolevEmbeddingL_top (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) (k : ℕ) :
     letI := Fact.mk (one_le_of_inv_add_eq_inv hexp)
@@ -107,11 +109,12 @@ theorem Wkp.exists_sobolevEmbeddingL_top (hpstar : pstar ≠ ∞)
     Wkp.exists_sobolevEmbeddingL_of_ae_eq le_rfl (W1p.sobolevEmbeddingTopL hpstar hexp)
       (W1p.coeFn_sobolevEmbeddingTopL hpstar hexp) k
 
-/-- *Higher-order Sobolev embedding with zero boundary values.* If $`1 \le p` and $`1/p^\star + 1/n = 1/p`
-with $`p^\star < \infty`, where $`n` is the dimension of {lean}`E`, then for every {lean}`k` there is a
-constant $`C` such that on every open set $`\Omega` inclusion is a continuous linear map
-$`W^{k+1,p}_0(\Omega) \to W^{k,p^\star}_0(\Omega)` of norm at most $`C`, preserving the value. No boundedness or
-boundary regularity of $`\Omega` is assumed, and $`C` does not depend on $`\Omega`. -/
+/-- *Higher-order Sobolev embedding with zero boundary values.* If $`1 \le p` and
+$`1/p^\star + 1/n = 1/p` with $`p^\star < \infty`, where $`n` is the dimension of {lean}`E`, then
+for every {lean}`k` there is a constant $`C` such that on every open set $`\Omega` inclusion is a
+continuous linear map $`W^{k+1,p}_0(\Omega) \to W^{k,p^\star}_0(\Omega)` of norm at most $`C`,
+preserving the value. No boundedness or boundary regularity of $`\Omega` is assumed, and $`C` does
+not depend on $`\Omega`. -/
 theorem Wkp0.exists_sobolevEmbeddingL (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) (k : ℕ) :
     letI := Fact.mk (one_le_of_inv_add_eq_inv hexp)

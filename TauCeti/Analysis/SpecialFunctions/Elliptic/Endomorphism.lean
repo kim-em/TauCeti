@@ -9,40 +9,47 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair.Homothety
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.ScalarMap
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.IsSepClosed
 import Mathlib.Analysis.Complex.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multiplier ring of a period lattice and its analytic endomorphisms
 
-The **multiplier ring** of a lattice `Λ ⊆ ℂ` is the subring `{α ∈ ℂ | α Λ ⊆ Λ}`, the left order
-`L.lattice.leftOrder` of the lattice (`Submodule.leftOrder`). Through the scalar maps of
-`PeriodPair.scalarPointHom`, it acts on the points `E_Λ(ℂ)` of the Weierstrass curve of `Λ`: this
-is the ring homomorphism `PeriodPair.endRingHom`, which is injective. So the multiplier ring acts
-by analytic endomorphisms of the complex uniformization.
+The *multiplier ring* of a lattice $`\Lambda \subseteq \mathbb{C}` is the subring
+$`\{\alpha \in \mathbb{C} \mid \alpha \Lambda \subseteq \Lambda\}`, the left order
+{forward_lean (ns := PeriodPair)}`(L : PeriodPair).lattice.leftOrder` of the lattice
+({name}`Submodule.leftOrder`). Through the scalar maps of {name}`PeriodPair.scalarPointHom`, it acts
+on the points $`E_{\Lambda}(\mathbb{C})` of the Weierstrass curve of $`\Lambda`: this is the ring
+homomorphism {forward}`PeriodPair.endRingHom`, which is injective. So the multiplier ring acts by
+analytic endomorphisms of the complex uniformization.
 
-Writing `α ω₁ = a ω₁ + b ω₂` and `α ω₂ = e ω₁ + f ω₂` with integers `a, b, e, f`, the
-determinant `a f - b e` of the integer matrix `[[a, e], [b, f]]` of `α` is its norm `|α|²`
-(`PeriodPair.intCast_mul_sub_mul_eq_normSq`, with the rest of the lattice arithmetic of
-multipliers in `TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair.Homothety`: every multiplier is
-an algebraic integer of degree at most two, and the real multipliers are exactly the integers). So
-the degree `[Λ : α Λ]` of the endomorphism of `α ≠ 0`, that is the cardinality of its kernel, is
-`|α|²`.
+Writing $`\alpha \omega_1 = a \omega_1 + b \omega_2` and
+$`\alpha \omega_2 = e \omega_1 + f \omega_2` with integers $`a, b, e, f`, the determinant
+$`a f - b e` of the integer matrix $`[[a, e], [b, f]]` of $`\alpha` is its norm $`|\alpha|^2`
+({name}`PeriodPair.intCast_mul_sub_mul_eq_normSq`, with the rest of the lattice arithmetic of
+multipliers in {module}`TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair.Homothety`: every
+multiplier is an algebraic integer of degree at most two, and the real multipliers are exactly the
+integers). So the degree $`[\Lambda : \alpha \Lambda]` of the endomorphism of $`\alpha \ne 0`, that
+is the cardinality of its kernel, is $`|\alpha|^2`.
 
 ## Main definitions
 
-* `PeriodPair.endRingHom`: the action of the multiplier ring `L.lattice.leftOrder` on `E_Λ(ℂ)` by
-  the scalar maps.
+* {forward}`PeriodPair.endRingHom`: the action of the multiplier ring
+  {forward_lean (ns := PeriodPair)}`(L : PeriodPair).lattice.leftOrder` on
+  $`E_{\Lambda}(\mathbb{C})` by the scalar maps.
 
 ## Main results
 
-* `PeriodPair.endRingHom_injective`: the action is faithful.
-* `PeriodPair.natCard_ker_endRingHom`: the degree of the endomorphism of `α ≠ 0` is `|α|²`
-  (stated with `Nat.card`, so that it also holds at `α = 0`).
+* {forward}`PeriodPair.endRingHom_injective`: the action is faithful.
+* {forward}`PeriodPair.natCard_ker_endRingHom`: the degree of the endomorphism of $`\alpha \ne 0` is
+  $`|\alpha|^2` (stated with {name}`Nat.card`, so that it also holds at $`\alpha = 0`).
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Graduate Texts in Mathematics
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, 2nd ed., Graduate Texts in Mathematics
   106, Springer, 2009, §VI.5.
-* J.-P. Serre, *A Course in Arithmetic*, Graduate Texts in Mathematics 7, Springer, 1973,
+* J.-P. Serre, _A Course in Arithmetic_, Graduate Texts in Mathematics 7, Springer, 1973,
   §VII.2.
 -/
 
@@ -56,8 +63,10 @@ variable {L L' : PeriodPair}
 
 variable (L)
 
-/-- The action of the multiplier ring `L.lattice.leftOrder = {α | α Λ ⊆ Λ}` on the points of the
-Weierstrass curve by the scalar maps: these give analytic endomorphisms of `E_Λ(ℂ)`. -/
+/-- The action of the multiplier ring {lean}`L.lattice.leftOrder`,
+$`\{\alpha \mid \alpha \Lambda \subseteq \Lambda\}`, on the points of the
+Weierstrass curve by the scalar maps: these give analytic endomorphisms of
+$`E_{\Lambda}(\mathbb{C})`. -/
 def endRingHom : L.lattice.leftOrder →+* AddMonoid.End L.weierstrassCurve.toAffine.Point where
   toFun α := scalarPointHom (α : ℂ) (Submodule.mem_leftOrder_iff.mp α.property)
   map_one' := scalarPointHom_one
@@ -67,12 +76,12 @@ def endRingHom : L.lattice.leftOrder →+* AddMonoid.End L.weierstrassCurve.toAf
   map_add' α β := scalarPointHom_add (Submodule.mem_leftOrder_iff.mp α.property)
     (Submodule.mem_leftOrder_iff.mp β.property)
 
-/-- The endomorphism of a multiplier `α` is the scalar map of `α`. -/
+/-- The endomorphism of a multiplier {lean}`α` is the scalar map of {lean}`α`. -/
 lemma endRingHom_apply (α : L.lattice.leftOrder) :
     L.endRingHom α = scalarPointHom (α : ℂ) (Submodule.mem_leftOrder_iff.mp α.property) :=
   (rfl)
 
-/-- The endomorphism of a multiplier `α` sends `P(z)` to `P(α z)`. -/
+/-- The endomorphism of a multiplier {lean}`α` sends $`P(z)` to $`P(\alpha z)`. -/
 @[simp]
 lemma endRingHom_weierstrassPoint (α : L.lattice.leftOrder) (z : ℂ) :
     L.endRingHom α (L.weierstrassPoint z) = L.weierstrassPoint (α * z) :=
@@ -84,10 +93,10 @@ theorem endRingHom_injective : Function.Injective L.endRingHom := by
   rw [endRingHom_apply] at hα
   exact Subtype.ext ((scalarPointHom_eq_zero_iff _).mp hα)
 
-/-- **The degree of an endomorphism is the norm.** The `Nat.card` of the kernel of the
-endomorphism of a multiplier `α` is `|α|²`: for `α ≠ 0` the kernel is finite with `|α|²` elements,
-and for `α = 0` both sides vanish, since the kernel is the whole infinite group of points and
-`Nat.card` of an infinite type is `0`. -/
+/-- *The degree of an endomorphism is the norm.* The {name}`Nat.card` of the kernel of the
+endomorphism of a multiplier {lean}`α` is $`|\alpha|^2`: for $`\alpha \ne 0` the kernel is finite
+with $`|\alpha|^2` elements, and for $`\alpha = 0` both sides vanish, since the kernel is the whole
+infinite group of points and {name}`Nat.card` of an infinite type is $`0`. -/
 theorem natCard_ker_endRingHom (α : L.lattice.leftOrder) :
     (Nat.card (L.endRingHom α).ker : ℝ) = Complex.normSq α := by
   obtain rfl | hα := eq_or_ne α 0

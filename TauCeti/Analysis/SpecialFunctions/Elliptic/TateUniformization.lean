@@ -12,85 +12,106 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair.Invariants
 import TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair.Series
 import TauCeti.Analysis.SpecialFunctions.Exp.Periodic
 import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex Tate curve
 
-For `z` in the upper half-plane let `q = e^(2π i z)`, and for `x ∈ ℂ` let `t = e^(2π i x)`.
-The map `x ↦ t` carries the lattice `ℤ z + ℤ` onto `q^ℤ`, and this file shows that in the
-parameter `t` the Weierstrass coordinates of the lattice `ℤ z + ℤ` become the Tate coordinates
-`X(t) = ∑_{n ∈ ℤ} qⁿt / (1 - qⁿt)² - 2 s₁(q)` and `Y(t) = ∑_{n ∈ ℤ} (qⁿt)² / (1 - qⁿt)³ + s₁(q)`
-(`TauCeti.tateUniformizationX`, `TauCeti.tateUniformizationY`): for `x ∉ ℤ z + ℤ`,
+For $`z` in the upper half-plane let $`q = e^{2\pi i z}`, and for $`x \in \mathbb{C}` let
+$`t = e^{2\pi i x}`. The map $`x \mapsto t` carries the lattice $`\mathbb{Z} z + \mathbb{Z}` onto
+$`q^{\mathbb{Z}}`, and this file shows that in the parameter $`t` the Weierstrass coordinates of the
+lattice $`\mathbb{Z} z + \mathbb{Z}` become the Tate coordinates
+$`X(t) = \sum_{n \in \mathbb{Z}} q^nt / (1 - q^nt)^2 - 2 s_1(q)` and
+$`Y(t) = \sum_{n \in \mathbb{Z}} (q^nt)^2 / (1 - q^nt)^3 + s_1(q)`
+({name}`TauCeti.tateUniformizationX`, {name}`TauCeti.tateUniformizationY`): for
+$`x \notin \mathbb{Z} z + \mathbb{Z}`,
 
-`X(t) = (2π i)⁻² ℘(x; ℤ z + ℤ) - 1 / 12`  and  `2 Y(t) + X(t) = (2π i)⁻³ ℘'(x; ℤ z + ℤ)`.
+$`X(t) = (2\pi i)^{-2} \wp(x; \mathbb{Z} z + \mathbb{Z}) - 1 / 12` and
+$`2 Y(t) + X(t) = (2\pi i)^{-3} \wp'(x; \mathbb{Z} z + \mathbb{Z})`.
 
-The second identity says that the invariant differential `dX / (2Y + X)` of the Tate curve is
-`dt / t = 2π i dx`. This is the bridge between the analytic theory of modular forms, whose
-`q`-expansions are taken in `q = e^(2π i z)` against `dx`, and the Tate curve
-`y² + x y = x³ + a₄(q) x + a₆(q)` over `ℤ⟦q⟧`, whose expansions are taken against `dt / t`.
+The second identity says that the invariant differential $`dX / (2Y + X)` of the Tate curve is
+$`dt / t = 2\pi i dx`. This is the bridge between the analytic theory of modular forms, whose
+$`q`-expansions are taken in $`q = e^{2\pi i z}` against $`dx`, and the Tate curve
+$`y^2 + x y = x^3 + a_4(q) x + a_6(q)` over $`\mathbb{Z}[[q]]`, whose expansions are taken against
+$`dt / t`.
 
-Both identities are proved by summing the lattice series of `℘` and `℘'` along the rows
-`m z + ℤ`. A row is `∑_n (w + n)⁻²` or `∑_n (w + n)⁻³` at `w = x - m z`, whose exponential form
-in `e^(2π i w) = q⁻ᵐ t` (`TauCeti.UpperHalfPlane.rowSum_eq_cexp`,
-`TauCeti.UpperHalfPlane.tsum_one_div_add_intCast_pow_three_eq_cexp`) is one term of the Tate
-series. The rows of `℘` through the multiples `m z` are those of the series of `G₂`, which sum
-to `2 ζ(2) - 8 π² s₁(q)` (Mathlib's `EisensteinSeries.hasSum_e2Summand_symmetricIcc`), and
-`2 ζ(2) = π² / 3 = -(2π i)² / 12` produces the constant `-1 / 12`.
+Both identities are proved by summing the lattice series of {forward_lean}`℘` and {forward_lean}`℘'`
+along the rows $`m z + \mathbb{Z}`. A row is $`\sum_n (w + n)^{-2}` or $`\sum_n (w + n)^{-3}` at
+$`w = x - m z`, whose exponential form in $`e^{2\pi i w} = q^{-m} t`
+({name}`TauCeti.UpperHalfPlane.rowSum_eq_cexp`,
+{name}`TauCeti.UpperHalfPlane.tsum_one_div_add_intCast_pow_three_eq_cexp`) is one term of the Tate
+series. The rows of {forward_lean}`℘` through the multiples $`m z` are those of the series of
+$`G_2`, which sum to $`2 \zeta(2) - 8 \pi^2 s_1(q)` (Mathlib's
+{name}`EisensteinSeries.hasSum_e2Summand_symmetricIcc`), and
+$`2 \zeta(2) = \pi^2 / 3 = -(2\pi i)^2 / 12` produces the constant $`-1 / 12`.
 
-With `g₂ = (2π i)⁴ E₄ / 12`, `g₃ = -(2π i)⁶ E₆ / 216`, `E₄ = 1 + 240 s₃(q)` and
-`E₆ = 1 - 504 s₅(q)`, the Weierstrass equation `℘'² = 4 ℘³ - g₂ ℘ - g₃` becomes the Tate equation
-`Y² + X Y = X³ - 5 s₃(q) X - (5 s₃(q) + 7 s₅(q)) / 12`. Every unit `q` of `ℂ` with `‖q‖ < 1` is
-`e^(2π i z)` for some `z ∈ ℍ` (`TauCeti.UpperHalfPlane.exists_qParam_eq_iff` at width `1`), and
-every unit `t ∉ q^ℤ` is `e^(2π i x)` for some `x ∉ ℤ z + ℤ`
-(`UpperHalfPlane.mem_zpowers_iff_mem_lattice_periodPair`),
-so the Tate coordinates satisfy the Tate equation over `ℂ` at every `t ∉ q^ℤ`: the archimedean
-counterpart of the non-archimedean equation
-`TauCeti.equation_tateUniformizationX_tateUniformizationY_of_notMem_zpowers`.
+With $`g_2 = (2\pi i)^4 E_4 / 12`, $`g_3 = -(2\pi i)^6 E_6 / 216`, $`E_4 = 1 + 240 s_3(q)` and
+$`E_6 = 1 - 504 s_5(q)`, the Weierstrass equation
+$`\mathcal{P}'^2 = 4 \mathcal{P}^3 - g_2 \mathcal{P} - g_3` becomes the Tate equation
+$`Y^2 + X Y = X^3 - 5 s_3(q) X - (5 s_3(q) + 7 s_5(q)) / 12`. Every unit $`q` of $`\mathbb{C}` with
+$`\|q\| < 1` is $`e^{2\pi i z}` for some $`z \in \mathbb{H}`
+({name}`TauCeti.UpperHalfPlane.exists_qParam_eq_iff` at width $`1`), and every unit
+$`t \notin q^{\mathbb{Z}}` is $`e^{2\pi i x}` for some $`x \notin \mathbb{Z} z + \mathbb{Z}`
+({name}`UpperHalfPlane.mem_zpowers_iff_mem_lattice_periodPair`), so the Tate coordinates satisfy the
+Tate equation over $`\mathbb{C}` at every $`t \notin q^{\mathbb{Z}}`: the archimedean counterpart of
+the non-archimedean equation
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.Equation")}`TauCeti.equation_tateUniformizationX_tateUniformizationY_of_notMem_zpowers`.
 
-The same identities, read as a change of variables, identify the curves themselves. The complex
-Tate curve `E_q : y² + x y = x³ - 5 s₃(q) x - (5 s₃(q) + 7 s₅(q)) / 12`
-(`TauCeti.complexTateCurve`), whose coefficients for `‖q‖ < 1` are the sums at `q` of those of the
-Tate curve over `ℤ⟦q⟧`, is obtained from the Weierstrass model `y² = x³ - (g₂ / 4) x - g₃ / 4` of
-`ℂ / (ℤ z + ℤ)` by the change of variables `(u, r, s, t) = (2π i, (2π i)² / 12, π i, 0)`
-(`TauCeti.complexTateVariableChange`); its discriminant is the modular discriminant `Δ(z)`.
-Composing the exponential isomorphism `ℂ / (ℤ z + ℤ) ≃ ℂˣ / q^ℤ`
-(`UpperHalfPlane.latticeQuotientEquivZPowers`), the `℘`-uniformisation
-`ℂ / (ℤ z + ℤ) ≃ E_z(ℂ)` (`PeriodPair.weierstrassPointEquiv`) and this change of variables gives
-the complex Tate uniformisation `ℂˣ / q^ℤ ≃ E_q(ℂ)`, a group isomorphism which sends the class of
-every `t ∉ q^ℤ` to the point `(X(t), Y(t))`. Under it the root of unity `e^(2π i / N)` corresponds
-to the point `1 / N` of `E_z`, so the canonical `μ_N ⊂ ℂˣ` of the Tate curve corresponds to the
-level structure of `UpperHalfPlane.pointedWeierstrassCurve`.
+The same identities, read as a change of variables, identify the curves themselves. The complex Tate
+curve $`E_q : y^2 + x y = x^3 - 5 s_3(q) x - (5 s_3(q) + 7 s_5(q)) / 12`
+({forward}`TauCeti.complexTateCurve`), whose coefficients for $`\|q\| < 1` are the sums at $`q` of
+those of the Tate curve over $`\mathbb{Z}[[q]]`, is obtained from the Weierstrass model
+$`y^2 = x^3 - (g_2 / 4) x - g_3 / 4` of $`\mathbb{C} / (\mathbb{Z} z + \mathbb{Z})` by the change of
+variables $`(u, r, s, t) = (2\pi i, (2\pi i)^2 / 12, \pi i, 0)`
+({forward}`TauCeti.complexTateVariableChange`); its discriminant is the modular discriminant
+$`\Delta(z)`. Composing the exponential isomorphism
+$`\mathbb{C} / (\mathbb{Z} z + \mathbb{Z}) \simeq \mathbb{C}^x / q^{\mathbb{Z}}`
+({name}`UpperHalfPlane.latticeQuotientEquivZPowers`), the {forward_lean}`℘`-uniformisation
+$`\mathbb{C} / (\mathbb{Z} z + \mathbb{Z}) \simeq E_z(\mathbb{C})`
+({name}`PeriodPair.weierstrassPointEquiv`) and this change of variables gives the complex Tate
+uniformisation $`\mathbb{C}^x / q^{\mathbb{Z}} \simeq E_q(\mathbb{C})`, a group isomorphism which
+sends the class of every $`t \notin q^{\mathbb{Z}}` to the point $`(X(t), Y(t))`. Under it the root
+of unity $`e^{2\pi i / N}` corresponds to the point $`1 / N` of $`E_z`, so the canonical
+$`\mu_N \subset \mathbb{C}^x` of the Tate curve corresponds to the level structure of
+{name}`UpperHalfPlane.pointedWeierstrassCurve`.
 
 ## Main definitions
 
-* `TauCeti.complexTateCurve`: the Tate curve `y² + x y = x³ + a₄(q) x + a₆(q)` at `q ∈ ℂ`.
-* `TauCeti.complexTateVariableChange`: the change of variables from `E_z` to the Tate curve.
-* `UpperHalfPlane.complexTateUniformization`: the complex Tate uniformisation
-  `ℂˣ / q^ℤ ≃ E_q(ℂ)`.
+* {forward}`TauCeti.complexTateCurve`: the Tate curve $`y^2 + x y = x^3 + a_4(q) x + a_6(q)` at
+  $`q \in \mathbb{C}`.
+* {forward}`TauCeti.complexTateVariableChange`: the change of variables from $`E_z` to the Tate
+  curve.
+* {forward}`UpperHalfPlane.complexTateUniformization`: the complex Tate uniformisation
+  $`\mathbb{C}^x / q^{\mathbb{Z}} \simeq E_q(\mathbb{C})`.
 
 ## Main results
 
-* `UpperHalfPlane.tateUniformizationX_eq_weierstrassP`:
-  `X(t) = (2π i)⁻² ℘(x; ℤ z + ℤ) - 1 / 12`.
-* `UpperHalfPlane.two_mul_tateUniformizationY_add_tateUniformizationX_eq_derivWeierstrassP`:
-  `2 Y(t) + X(t) = (2π i)⁻³ ℘'(x; ℤ z + ℤ)`.
-* `UpperHalfPlane.tateUniformizationY_eq_derivWeierstrassP_sub_weierstrassP`: the same identity
-  solved for `Y(t)`.
-* `TauCeti.tateUniformizationY_sq_add_mul_eq_of_notMem_zpowers`: over `ℂ`, the Tate coordinates
-  satisfy the Tate equation at every `t ∉ q^ℤ`.
-* `TauCeti.hasSum_coeff_tateCurve_a₄`, `TauCeti.hasSum_coeff_tateCurve_a₆`: the coefficients of
-  the complex Tate curve are the sums at `q` of those of the Tate curve over `ℤ⟦q⟧`.
-* `UpperHalfPlane.complexTateVariableChange_smul_weierstrassCurve`: the complex Tate curve at
-  `q = e^(2π i z)` is a change of variables of the Weierstrass curve of `ℤ z + ℤ`.
-* `UpperHalfPlane.complexTateCurve_Δ`: its discriminant is `Δ(z)`.
-* `UpperHalfPlane.complexTateUniformization_mk_of_notMem_zpowers`: the complex Tate uniformisation
-  sends the class of `t ∉ q^ℤ` to `(X(t), Y(t))`.
-* `UpperHalfPlane.complexTateVariableChange_smul_pointedWeierstrassCurve`: the change of variables
-  carries `E_z` with the point `1 / N` to the Tate curve with the image of `e^(2π i / N)`.
+* {forward}`UpperHalfPlane.tateUniformizationX_eq_weierstrassP`:
+  $`X(t) = (2\pi i)^{-2} \wp(x; \mathbb{Z} z + \mathbb{Z}) - 1 / 12`.
+* {forward}`UpperHalfPlane.two_mul_tateUniformizationY_add_tateUniformizationX_eq_derivWeierstrassP`:
+  $`2 Y(t) + X(t) = (2\pi i)^{-3} \wp'(x; \mathbb{Z} z + \mathbb{Z})`.
+* {forward}`UpperHalfPlane.tateUniformizationY_eq_derivWeierstrassP_sub_weierstrassP`: the same
+  identity solved for $`Y(t)`.
+* {forward}`TauCeti.tateUniformizationY_sq_add_mul_eq_of_notMem_zpowers`: over $`\mathbb{C}`, the
+  Tate coordinates satisfy the Tate equation at every $`t \notin q^{\mathbb{Z}}`.
+* {forward}`TauCeti.hasSum_coeff_tateCurve_a₄`, {forward}`TauCeti.hasSum_coeff_tateCurve_a₆`: the
+  coefficients of the complex Tate curve are the sums at $`q` of those of the Tate curve over
+  $`\mathbb{Z}[[q]]`.
+* {forward}`UpperHalfPlane.complexTateVariableChange_smul_weierstrassCurve`: the complex Tate curve
+  at $`q = e^{2\pi i z}` is a change of variables of the Weierstrass curve of
+  $`\mathbb{Z} z + \mathbb{Z}`.
+* {forward}`UpperHalfPlane.complexTateCurve_Δ`: its discriminant is $`\Delta(z)`.
+* {forward}`UpperHalfPlane.complexTateUniformization_mk_of_notMem_zpowers`: the complex Tate
+  uniformisation sends the class of $`t \notin q^{\mathbb{Z}}` to $`(X(t), Y(t))`.
+* {forward}`UpperHalfPlane.complexTateVariableChange_smul_pointedWeierstrassCurve`: the change of
+  variables carries $`E_z` with the point $`1 / N` to the Tate curve with the image of
+  $`e^{2\pi i / N}`.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, Graduate Texts in
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, Graduate Texts in
   Mathematics 151, Springer, 1994, Theorem V.1.1.
 -/
 
@@ -105,21 +126,22 @@ namespace UpperHalfPlane
 
 open TauCeti TauCeti.UpperHalfPlane
 
-/-- `(2π i)² = -4π²`. -/
+/-- $`(2\pi i)^2 = -4\pi^2`. -/
 private lemma two_pi_I_sq : (2 * π * Complex.I) ^ 2 = -(4 * π ^ 2) := by
   rw [mul_pow, Complex.I_sq]
   ring
 
-/-- With `q = e^(2π i z)` and `t = e^(2π i x)`, the parameter of `x - m z` is `q⁻ᵐ t`. -/
+/-- With $`q = e^{2\pi i z}` and $`t = e^{2\pi i x}`, the parameter of $`x - m z` is $`q^{-m} t`. -/
 private lemma cexp_sub_intCast_mul (z : ℍ) {x : ℂ} {q t : ℂˣ}
     (hq : (q : ℂ) = cexp (2 * π * Complex.I * z)) (ht : (t : ℂ) = cexp (2 * π * Complex.I * x))
     (m : ℤ) : cexp (2 * π * Complex.I * (x - m * z)) = (q : ℂ) ^ (-m) * t := by
   rw [hq, ht]
   simpa [sub_eq_neg_add] using (Complex.exp_two_pi_mul_I_mul_zpow_mul_exp (-m) 0 x z).symm
 
-/-- **The complex Tate uniformisation, first coordinate.** For `z ∈ ℍ`, `q = e^(2π i z)`, a point
-`x ∉ ℤ z + ℤ` and its multiplicative parameter `t = e^(2π i x)`, the first Tate coordinate is
-`X(t) = (2π i)⁻² ℘(x; ℤ z + ℤ) - 1 / 12`. -/
+/-- *The complex Tate uniformisation, first coordinate.* For $`z \in \mathbb{H}`,
+$`q = e^{2\pi i z}`, a point $`x \notin \mathbb{Z} z + \mathbb{Z}` and its multiplicative parameter
+$`t = e^{2\pi i x}`, the first Tate coordinate is
+$`X(t) = (2\pi i)^{-2} \wp(x; \mathbb{Z} z + \mathbb{Z}) - 1 / 12`. -/
 theorem tateUniformizationX_eq_weierstrassP (z : ℍ) {x : ℂ}
     (hx : x ∉ z.periodPair.lattice) {q t : ℂˣ} (hq : (q : ℂ) = cexp (2 * π * Complex.I * z))
     (ht : (t : ℂ) = cexp (2 * π * Complex.I * x)) :
@@ -152,11 +174,12 @@ theorem tateUniformizationX_eq_weierstrassP (z : ℍ) {x : ℂ}
     mul_div_cancel_left₀ _ (neg_ne_zero.mpr hπ)]
   ring
 
-/-- **The complex Tate uniformisation, second coordinate.** For `z ∈ ℍ`, `q = e^(2π i z)`, a point
-`x ∉ ℤ z + ℤ` and its multiplicative parameter `t = e^(2π i x)`, the Tate coordinates satisfy
-`2 Y(t) + X(t) = (2π i)⁻³ ℘'(x; ℤ z + ℤ)`. Together with
-`UpperHalfPlane.tateUniformizationX_eq_weierstrassP` this says that the invariant
-differential `dX / (2Y + X)` of the Tate curve corresponds to `dt / t = 2π i dx`. -/
+/-- *The complex Tate uniformisation, second coordinate.* For $`z \in \mathbb{H}`,
+$`q = e^{2\pi i z}`, a point $`x \notin \mathbb{Z} z + \mathbb{Z}` and its multiplicative parameter
+$`t = e^{2\pi i x}`, the Tate coordinates satisfy
+$`2 Y(t) + X(t) = (2\pi i)^{-3} \wp'(x; \mathbb{Z} z + \mathbb{Z})`. Together with
+{name}`UpperHalfPlane.tateUniformizationX_eq_weierstrassP` this says that the invariant differential
+$`dX / (2Y + X)` of the Tate curve corresponds to $`dt / t = 2\pi i dx`. -/
 theorem two_mul_tateUniformizationY_add_tateUniformizationX_eq_derivWeierstrassP (z : ℍ) {x : ℂ}
     (hx : x ∉ z.periodPair.lattice) {q t : ℂˣ}
     (hq : (q : ℂ) = cexp (2 * π * Complex.I * z)) (ht : (t : ℂ) = cexp (2 * π * Complex.I * x)) :
@@ -187,9 +210,11 @@ theorem two_mul_tateUniformizationY_add_tateUniformizationX_eq_derivWeierstrassP
     mul_div_cancel_left₀ _ (pow_ne_zero 3 two_pi_I_ne_zero)]
   ring
 
-/-- **The complex Tate uniformisation, second coordinate solved for `Y`.** For `z ∈ ℍ`,
-`q = e^(2π i z)`, a point `x ∉ ℤ z + ℤ` and its multiplicative parameter `t = e^(2π i x)`,
-`Y(t) = ((2π i)⁻³ ℘'(x; ℤ z + ℤ) - (2π i)⁻² ℘(x; ℤ z + ℤ) + 1 / 12) / 2`. -/
+/-- *The complex Tate uniformisation, second coordinate solved for $`Y`.* For $`z \in \mathbb{H}`,
+$`q = e^{2\pi i z}`, a point $`x \notin \mathbb{Z} z + \mathbb{Z}` and its multiplicative parameter
+$`t = e^{2\pi i x}`,
+$`Y(t) = ((2\pi i)^{-3} \wp'(x; \mathbb{Z} z + \mathbb{Z}) - (2\pi i)^{-2} \wp(x; \mathbb{Z} z + \mathbb{Z}) + 1 / 12) / 2`.
+-/
 theorem tateUniformizationY_eq_derivWeierstrassP_sub_weierstrassP (z : ℍ) {x : ℂ}
     (hx : x ∉ z.periodPair.lattice) {q t : ℂˣ}
     (hq : (q : ℂ) = cexp (2 * π * Complex.I * z)) (ht : (t : ℂ) = cexp (2 * π * Complex.I * x)) :
@@ -205,10 +230,11 @@ namespace TauCeti
 
 open _root_.UpperHalfPlane
 
-/-- **The Tate equation over `ℂ`.** For units `q` and `t` of `ℂ` with `‖q‖ < 1` and `t ∉ q^ℤ`,
-the Tate coordinates satisfy `Y² + X Y = X³ - 5 s₃(q) X - (5 s₃(q) + 7 s₅(q)) / 12`. Its
-coefficients are those of the Tate curve over `ℤ⟦q⟧`, `a₄ = -5 s₃` and `12 a₆ = -(5 s₃ + 7 s₅)`
-(`TauCeti.tateCurve_a₄`, `TauCeti.twelve_mul_tateCurve_a₆`), summed at `q`. -/
+/-- *The Tate equation over $`\mathbb{C}`.* For units {lean}`q` and {lean}`t` of $`\mathbb{C}` with
+$`\|q\| < 1` and $`t \notin q^{\mathbb{Z}}`, the Tate coordinates satisfy
+$`Y^2 + X Y = X^3 - 5 s_3(q) X - (5 s_3(q) + 7 s_5(q)) / 12`. Its coefficients are those of the Tate
+curve over $`\mathbb{Z}[[q]]`, $`a_4 = -5 s_3` and $`12 a_6 = -(5 s_3 + 7 s_5)`
+({name}`TauCeti.tateCurve_a₄`, {name}`TauCeti.twelve_mul_tateCurve_a₆`), summed at {lean}`q`. -/
 theorem tateUniformizationY_sq_add_mul_eq_of_notMem_zpowers (q t : ℂˣ) (hq : ‖(q : ℂ)‖ < 1)
     (ht : t ∉ Subgroup.zpowers q) :
     tateUniformizationY q t ^ 2 + tateUniformizationX q t * tateUniformizationY q t =
@@ -256,10 +282,11 @@ end TauCeti
 
 namespace TauCeti
 
-/-- The **complex Tate curve** `y² + x y = x³ - 5 s₃(q) x - (5 s₃(q) + 7 s₅(q)) / 12` at a parameter
-`q ∈ ℂ`, where `s_k(q) = ∑_{n ≥ 1} σ_k(n) qⁿ` (`TauCeti.divisorSumAt`). For `‖q‖ < 1` its
-coefficients are the sums at `q` of those of the Tate curve over `ℤ⟦q⟧`
-(`TauCeti.hasSum_coeff_tateCurve_a₄`, `TauCeti.hasSum_coeff_tateCurve_a₆`). -/
+/-- The *complex Tate curve* $`y^2 + x y = x^3 - 5 s_3(q) x - (5 s_3(q) + 7 s_5(q)) / 12` at a
+parameter $`q \in \mathbb{C}`, where $`s_k(q) = \sum_{n \ge 1} \sigma_k(n) q^n`
+({name}`TauCeti.divisorSumAt`). For $`\|q\| < 1` its coefficients are the sums at {lean}`q` of those
+of the Tate curve over $`\mathbb{Z}[[q]]` ({forward}`TauCeti.hasSum_coeff_tateCurve_a₄`,
+{forward}`TauCeti.hasSum_coeff_tateCurve_a₆`). -/
 def complexTateCurve (q : ℂ) : WeierstrassCurve ℂ where
   a₁ := 1
   a₂ := 0
@@ -277,8 +304,8 @@ def complexTateCurve (q : ℂ) : WeierstrassCurve ℂ where
 @[simp] lemma complexTateCurve_a₆ (q : ℂ) :
     (complexTateCurve q).a₆ = -(5 * divisorSumAt 3 q + 7 * divisorSumAt 5 q) / 12 := (rfl)
 
-/-- For `‖q‖ < 1`, the coefficient `a₄` of the complex Tate curve is the sum at `q` of the
-coefficient `a₄ ∈ ℤ⟦q⟧` of the Tate curve. -/
+/-- For $`\|q\| < 1`, the coefficient $`a_4` of the complex Tate curve is the sum at {lean}`q` of
+the coefficient $`a_4 \in \mathbb{Z}[[q]]` of the Tate curve. -/
 theorem hasSum_coeff_tateCurve_a₄ {q : ℂ} (hq : ‖q‖ < 1) :
     HasSum (fun n : ℕ ↦ ((PowerSeries.coeff n tateCurve.a₄ : ℤ) : ℂ) * q ^ n)
       (complexTateCurve q).a₄ := by
@@ -287,9 +314,9 @@ theorem hasSum_coeff_tateCurve_a₄ {q : ℂ} (hq : ‖q‖ < 1) :
   simp only [coeff_tateCurve_a₄, Int.cast_mul, Int.cast_neg, Int.cast_ofNat, Int.cast_natCast]
   ring
 
-/-- For `‖q‖ < 1`, the coefficient `a₆` of the complex Tate curve is the sum at `q` of the
-coefficient `a₆ ∈ ℤ⟦q⟧` of the Tate curve, whose coefficients are the integers
-`-(5 σ₃(n) + 7 σ₅(n)) / 12`. -/
+/-- For $`\|q\| < 1`, the coefficient $`a_6` of the complex Tate curve is the sum at {lean}`q` of
+the coefficient $`a_6 \in \mathbb{Z}[[q]]` of the Tate curve, whose coefficients are the integers
+$`-(5 \sigma_3(n) + 7 \sigma_5(n)) / 12`. -/
 theorem hasSum_coeff_tateCurve_a₆ {q : ℂ} (hq : ‖q‖ < 1) :
     HasSum (fun n : ℕ ↦ ((PowerSeries.coeff n tateCurve.a₆ : ℤ) : ℂ) * q ^ n)
       (complexTateCurve q).a₆ := by
@@ -301,11 +328,12 @@ theorem hasSum_coeff_tateCurve_a₆ {q : ℂ} (hq : ‖q‖ < 1) :
   simp only [Int.cast_natCast]
   linear_combination (q ^ n / 12) * h
 
-/-- The change of variables `(u, r, s, t) = (2π i, (2π i)² / 12, π i, 0)`, which carries the
-Weierstrass model `y² = x³ - (g₂ / 4) x - g₃ / 4` of `ℂ / (ℤ z + ℤ)` to the complex Tate curve at
-`q = e^(2π i z)` (`UpperHalfPlane.complexTateVariableChange_smul_weierstrassCurve`): in Tate
-coordinates `(X, Y)`, the Weierstrass coordinates are `x = (2π i)² (X + 1 / 12)` and
-`y = (2π i)³ (2 Y + X) / 2`. -/
+/-- The change of variables $`(u, r, s, t) = (2\pi i, (2\pi i)^2 / 12, \pi i, 0)`, which carries the
+Weierstrass model $`y^2 = x^3 - (g_2 / 4) x - g_3 / 4` of
+$`\mathbb{C} / (\mathbb{Z} z + \mathbb{Z})` to the complex Tate curve at $`q = e^{2\pi i z}`
+({forward}`UpperHalfPlane.complexTateVariableChange_smul_weierstrassCurve`): in Tate coordinates
+$`(X, Y)`, the Weierstrass coordinates are $`x = (2\pi i)^2 (X + 1 / 12)` and
+$`y = (2\pi i)^3 (2 Y + X) / 2`. -/
 def complexTateVariableChange : WeierstrassCurve.VariableChange ℂ where
   u := Units.mk0 (2 * π * Complex.I) two_pi_I_ne_zero
   r := (2 * π * Complex.I) ^ 2 / 12
@@ -328,10 +356,11 @@ namespace UpperHalfPlane
 
 open TauCeti WeierstrassCurve
 
-/-- **The complex Tate curve is the Weierstrass curve of `ℤ z + ℤ`.** For `z ∈ ℍ` and
-`q = e^(2π i z)`, the change of variables `TauCeti.complexTateVariableChange` carries the curve
-`y² = x³ - (g₂ / 4) x - g₃ / 4` of the lattice `ℤ z + ℤ` to the Tate curve
-`y² + x y = x³ - 5 s₃(q) x - (5 s₃(q) + 7 s₅(q)) / 12`. -/
+/-- *The complex Tate curve is the Weierstrass curve of $`\mathbb{Z} z + \mathbb{Z}`.* For
+$`z \in \mathbb{H}` and $`q = e^{2\pi i z}`, the change of variables
+{name}`TauCeti.complexTateVariableChange` carries the curve $`y^2 = x^3 - (g_2 / 4) x - g_3 / 4` of
+the lattice $`\mathbb{Z} z + \mathbb{Z}` to the Tate curve
+$`y^2 + x y = x^3 - 5 s_3(q) x - (5 s_3(q) + 7 s_5(q)) / 12`. -/
 theorem complexTateVariableChange_smul_weierstrassCurve (z : ℍ) {q : ℂ}
     (hq : q = cexp (2 * π * Complex.I * z)) :
     complexTateVariableChange • z.periodPair.weierstrassCurve = complexTateCurve q := by
@@ -353,8 +382,8 @@ theorem complexTateVariableChange_smul_weierstrassCurve (z : ℍ) {q : ℂ}
   all_goals simp only [I_sq, I_pow_four, hI₆]
   all_goals ring
 
-/-- The discriminant of the complex Tate curve at `q = e^(2π i z)` is the modular discriminant
-`Δ(z) = q ∏ (1 - qⁿ)²⁴`. -/
+/-- The discriminant of the complex Tate curve at $`q = e^{2\pi i z}` is the modular discriminant
+$`\Delta(z) = q \prod (1 - q^n)^{24}`. -/
 theorem complexTateCurve_Δ (z : ℍ) {q : ℂ} (hq : q = cexp (2 * π * Complex.I * z)) :
     (complexTateCurve q).Δ = ModularForm.discriminant z := by
   rw [← complexTateVariableChange_smul_weierstrassCurve z hq, variableChange_Δ,
@@ -365,11 +394,14 @@ theorem complexTateCurve_Δ (z : ℍ) {q : ℂ} (hq : q = cexp (2 * π * Complex
     (by exact_mod_cast Real.pi_ne_zero))
   rw [inv_pow, mul_pow (2 * (π : ℂ)), hI, mul_one, inv_mul_cancel_left₀ hπ]
 
-/-- **The complex Tate uniformisation** `ℂˣ / q^ℤ ≃ E_q(ℂ)` onto the points of the complex Tate
-curve at `q = e^(2π i z)`, written additively on the source. It is the exponential uniformisation
-`ℂ / (ℤ z + ℤ) ≃ ℂˣ / q^ℤ` followed by `℘`-uniformisation `ℂ / (ℤ z + ℤ) ≃ E_z(ℂ)` and the change
-of variables `TauCeti.complexTateVariableChange`. Away from `q^ℤ` it is given by the Tate
-coordinates (`UpperHalfPlane.complexTateUniformization_mk_of_notMem_zpowers`). -/
+/-- *The complex Tate uniformisation* $`\mathbb{C}^x / q^{\mathbb{Z}} \simeq E_q(\mathbb{C})` onto
+the points of the complex Tate curve at $`q = e^{2\pi i z}`, written additively on the source. It is
+the exponential uniformisation
+$`\mathbb{C} / (\mathbb{Z} z + \mathbb{Z}) \simeq \mathbb{C}^x / q^{\mathbb{Z}}` followed by
+{forward_lean}`℘`-uniformisation $`\mathbb{C} / (\mathbb{Z} z + \mathbb{Z}) \simeq E_z(\mathbb{C})`
+and the change of variables {name}`TauCeti.complexTateVariableChange`. Away from $`q^{\mathbb{Z}}`
+it is given by the Tate coordinates
+({forward}`UpperHalfPlane.complexTateUniformization_mk_of_notMem_zpowers`). -/
 def complexTateUniformization (z : ℍ) {q : ℂˣ}
     (hq : (q : ℂ) = cexp (2 * π * Complex.I * z)) :
     Additive (ℂˣ ⧸ Subgroup.zpowers q) ≃+ (complexTateCurve q).toAffine.Point :=
@@ -378,9 +410,10 @@ def complexTateUniformization (z : ℍ) {q : ℂˣ}
       AddEquiv.cast (M := fun V : WeierstrassCurve ℂ ↦ V.toAffine.Point)
         (complexTateVariableChange_smul_weierstrassCurve z hq)
 
-/-- **The complex Tate uniformisation on pointed curves.** The change of variables
-`TauCeti.complexTateVariableChange` carries `E_z` with the point of `x` to the complex Tate curve
-with the image of `e^(2π i x)` under `UpperHalfPlane.complexTateUniformization`. -/
+/-- *The complex Tate uniformisation on pointed curves.* The change of variables
+{name}`TauCeti.complexTateVariableChange` carries $`E_z` with the point of {lean}`x` to the complex
+Tate curve with the image of $`e^{2\pi i x}` under {name}`UpperHalfPlane.complexTateUniformization`.
+-/
 theorem complexTateVariableChange_smul_mk_weierstrassPoint (z : ℍ) {q : ℂˣ}
     (hq : (q : ℂ) = cexp (2 * π * Complex.I * z)) (x : ℂ) :
     complexTateVariableChange •
@@ -395,9 +428,9 @@ theorem complexTateVariableChange_smul_mk_weierstrassPoint (z : ℍ) {q : ℂˣ}
     PeriodPair.weierstrassPointEquiv_mk,
     Affine.Point.coe_addEquivVariableChange_symm, AddEquiv.cast_apply]
 
-/-- **The canonical `μ_N` of the Tate curve is the level structure `1 / N` of `E_z`.** The change
-of variables `TauCeti.complexTateVariableChange` carries `E_z` with the point of `1 / N` to the
-complex Tate curve with the image of the root of unity `e^(2π i / N)`. -/
+/-- *The canonical $`\mu_N` of the Tate curve is the level structure $`1 / N` of $`E_z`.* The change
+of variables {name}`TauCeti.complexTateVariableChange` carries $`E_z` with the point of $`1 / N` to
+the complex Tate curve with the image of the root of unity $`e^{2\pi i / N}`. -/
 theorem complexTateVariableChange_smul_pointedWeierstrassCurve (N : ℕ) (z : ℍ) {q : ℂˣ}
     (hq : (q : ℂ) = cexp (2 * π * Complex.I * z)) :
     complexTateVariableChange • z.pointedWeierstrassCurve N =
@@ -412,7 +445,7 @@ namespace TauCeti
 
 open WeierstrassCurve
 
-/-- For `0 < ‖q‖ < 1` the complex Tate curve is an elliptic curve: it is a change of variables of
+/-- For $`0 < \|q\| < 1` the complex Tate curve is an elliptic curve: it is a change of variables of
 the Weierstrass curve of a lattice. -/
 theorem isElliptic_complexTateCurve {q : ℂ} (hq₀ : q ≠ 0) (hq : ‖q‖ < 1) :
     (complexTateCurve q).IsElliptic := by
@@ -421,8 +454,9 @@ theorem isElliptic_complexTateCurve {q : ℂ} (hq₀ : q ≠ 0) (hq : ‖q‖ < 
   rw [← _root_.UpperHalfPlane.complexTateVariableChange_smul_weierstrassCurve z hz.symm]
   infer_instance
 
-/-- For units `q` and `t` of `ℂ` with `‖q‖ < 1` and `t ∉ q^ℤ`, the Tate coordinates
-`(X(t), Y(t))` are a nonsingular point of the complex Tate curve. -/
+/-- For units {lean}`q` and {lean}`t` of $`\mathbb{C}` with $`\|q\| < 1` and
+$`t \notin q^{\mathbb{Z}}`, the Tate coordinates $`(X(t), Y(t))` are a nonsingular point of the
+complex Tate curve. -/
 theorem nonsingular_complexTateCurve (q t : ℂˣ) (hq : ‖(q : ℂ)‖ < 1)
     (ht : t ∉ Subgroup.zpowers q) :
     (complexTateCurve q).toAffine.Nonsingular (tateUniformizationX q t)
@@ -439,9 +473,10 @@ namespace UpperHalfPlane
 
 open TauCeti WeierstrassCurve
 
-/-- **The complex Tate uniformisation in Tate coordinates.** For `z ∈ ℍ`, `q = e^(2π i z)` and a
-unit `t ∉ q^ℤ`, `UpperHalfPlane.complexTateUniformization` sends the class of `t` to the point
-`(X(t), Y(t))` of the complex Tate curve given by the Tate coordinate series. -/
+/-- *The complex Tate uniformisation in Tate coordinates.* For $`z \in \mathbb{H}`,
+$`q = e^{2\pi i z}` and a unit $`t \notin q^{\mathbb{Z}}`,
+{name}`UpperHalfPlane.complexTateUniformization` sends the class of {lean}`t` to the point
+$`(X(t), Y(t))` of the complex Tate curve given by the Tate coordinate series. -/
 theorem complexTateUniformization_mk_of_notMem_zpowers (z : ℍ) {q : ℂˣ}
     (hq : (q : ℂ) = cexp (2 * π * Complex.I * z)) {t : ℂˣ} (ht : t ∉ Subgroup.zpowers q)
     (h : (complexTateCurve q).toAffine.Nonsingular (tateUniformizationX q t)

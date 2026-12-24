@@ -7,19 +7,22 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The phase of a circle-valued `Lp` map
+# The phase of a circle-valued {name}`MeasureTheory.Lp` map
 
-For a circle-valued map `u`, the logarithm `log u = log (1 + (u - 1))` is `i arg u`, because
-`|u| = 1`. This file records the almost-everywhere form of this identity for `Lp`
-representatives of `u - 1` and of its logarithm, as used when the phase of `u` is recovered from
-the logarithm series in `u - 1`.
+For a circle-valued map $`u`, the logarithm $`\log u = \log (1 + (u - 1))` is $`i \arg u`, because
+$`|u| = 1`. This file records the almost-everywhere form of this identity for
+{name}`MeasureTheory.Lp` representatives of $`u - 1` and of its logarithm, as used when the phase of
+$`u` is recovered from the logarithm series in $`u - 1`.
 
 ## Main results
 
-* `Circle.neg_I_smul_ae_eq_arg`: if `L` represents `log (1 + (u - 1))` for a circle-valued `u`,
-  then `-i L` represents the phase `arg u`.
+* {forward}`Circle.neg_I_smul_ae_eq_arg`: if $`L` represents $`\log (1 + (u - 1))` for a
+  circle-valued $`u`, then $`-i L` represents the phase $`\arg u`.
 -/
 
 public section
@@ -28,9 +31,9 @@ open Complex MeasureTheory
 
 namespace Circle
 
-/-- **The phase of a circle-valued map is `-i log (1 + (u - 1))`.** For a circle-valued map `u`,
-if `h` represents `u - 1` and `L` represents `log (1 + h)`, then `-i L` represents the phase
-`arg u`, because `log u = i arg u` when `|u| = 1`. -/
+/-- *The phase of a circle-valued map is $`-i \log (1 + (u - 1))`.* For a circle-valued map
+{lean}`u`, if {lean}`h` represents $`u - 1` and {lean}`L` represents $`\log (1 + h)`, then $`-i L`
+represents the phase $`\arg u`, because $`\log u = i \arg u` when $`|u| = 1`. -/
 theorem neg_I_smul_ae_eq_arg {α : Type*} [MeasurableSpace α] {μ : Measure α} {p : ENNReal}
     {u : α → Circle} {h L : Lp ℂ p μ} (hh : h =ᵐ[μ] (fun z ↦ (u z : ℂ) - 1))
     (hL : L =ᵐ[μ] (fun z ↦ log (1 + h z))) :

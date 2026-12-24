@@ -13,52 +13,57 @@ import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 import TauCeti.Analysis.SpecialFunctions.Integrals.RationalMellin
 import TauCeti.Analysis.SpecialFunctions.Gamma.MellinBarnes.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler's second beta integral with complex parameters
 
-For parameters `a`, `b` with positive real parts and a positive real shift `x`, the
-kernel `t ^ (a - 1) * (x + t) ^ (-(a + b))` is absolutely integrable on the positive
-half-line. Its integral is `Gamma a * Gamma b / Gamma (a + b) * x ^ (-b)`.
-All complex powers use the principal branch. In the beta integrals their bases are positive
-real numbers; the Stieltjes section below also takes the principal power `z ^ (-α)` of a
-complex `z` in the slit plane.
+For parameters $`a`, $`b` with positive real parts and a positive real shift $`x`, the kernel
+$`t^{a - 1} \cdot (x + t)^{-(a + b)}` is absolutely integrable on the positive half-line. Its
+integral is {forward_lean (ns := Complex)}`Gamma a * Gamma b / Gamma (a + b) * x ^ (-b)`. All
+complex powers use the principal branch. In the beta integrals their bases are positive real
+numbers; the Stieltjes section below also takes the principal power $`z^{-\alpha}` of a complex $`z`
+in the slit plane.
 
-The unit-shift case is already supplied by `Complex.hasMellin_one_add_cpow_neg`.
+The unit-shift case is already supplied by {name}`Complex.hasMellin_one_add_cpow_neg`.
 Scaling gives the arbitrary positive shift. These formulas supply the model integrals
 for expansions of Stieltjes transforms.
 
-On `(0, 1) × ℝ`, a Beta kernel `t ^ (u y - 1) * (1 - t) ^ (v y - 1)` whose exponent functions
-`u, v : ℝ → ℂ` are measurable with constant positive real parts `u₀, v₀` combines with any
-integrable function `g : ℝ → ℂ` into a product-integrable kernel
-`Complex.integrable_beta_mul_profile`, justifying Fubini swaps in Beta-weighted vertical
-integrals.
+On $`(0, 1) \times \mathbb{R}`, a Beta kernel $`t^{u y - 1} \cdot (1 - t)^{v y - 1}` whose exponent
+functions $`u, v : \mathbb{R} \to \mathbb{C}` are measurable with constant positive real parts
+$`u_0, v_0` combines with any integrable function $`g : \mathbb{R} \to \mathbb{C}` into a
+product-integrable kernel {forward}`Complex.integrable_beta_mul_profile`, justifying Fubini swaps in
+Beta-weighted vertical integrals.
 
-For `0 < α < 1` the Stieltjes transform of `t ^ (-α)` is
-`∫₀^∞ t ^ (-α) (t + z)⁻¹ dt = π / sin (π α) * z ^ (-α)` for every `z` in the slit plane
-(`Complex.integral_cpow_neg_mul_inv_add`). For positive real `z` this is Euler's integral
-`B(1 - α, α) = π / sin (π α)` after scaling; both sides are holomorphic in `z` on the slit plane,
-so the identity theorem extends it there.
+For $`0 < \alpha < 1` the Stieltjes transform of $`t^{-\alpha}` is
+$`\int_0^\infty t^{-\alpha} (t + z)^{-1} \, dt = \pi / \sin(\pi \alpha) \cdot z^{-\alpha}` for every
+$`z` in the slit plane ({forward}`Complex.integral_cpow_neg_mul_inv_add`). For positive real $`z`
+this is Euler's integral $`B(1 - \alpha, \alpha) = \pi / \sin(\pi(\alpha))` after scaling; both
+sides are holomorphic in $`z` on the slit plane, so the identity theorem extends it there.
 
 ## Main results
 
-* `Complex.integrableOn_cpow_mul_add_cpow`: absolute integrability on `(0, ∞)` of the shifted
-  complex beta kernel `t ^ (a - 1) * (x + t) ^ (-(a + b))`.
-* `Complex.integral_cpow_mul_add_cpow`: evaluation of the shifted complex beta integral (DLMF
-  2.6.4).
-* `Complex.integrableOn_Ioo_sub_cpow_mul_sub_cpow`: absolute integrability on `(c, w)` of the
-  complex beta kernel `(v - c) ^ (a - 1) * (w - v) ^ (b - 1)`.
-* `Complex.integrable_beta_mul_profile`: product integrability on `(0, 1) × ℝ` of
-  `t ^ (u y - 1) * (1 - t) ^ (v y - 1) * g y` when `Re (u y) = u₀ > 0`, `Re (v y) = v₀ > 0`,
-  and `g` is integrable on `ℝ`.
-* `Complex.integral_cpow_neg_mul_inv_add`: the Stieltjes transform of `t ^ (-α)` on the slit plane.
-* `Complex.integral_pow_mul_one_sub_pow`: Euler's beta integral at natural exponents,
-  `∫₀¹ tᵖ (1 - t)^q dt = p! q! / (p + q + 1)!`.
+* {forward}`Complex.integrableOn_cpow_mul_add_cpow`: absolute integrability on $`(0, \infty)` of the
+  shifted complex beta kernel $`t^{a - 1} \cdot (x + t)^{-(a + b)}`.
+* {forward}`Complex.integral_cpow_mul_add_cpow`: evaluation of the shifted complex beta integral
+  (DLMF 2.6.4).
+* {forward}`Complex.integrableOn_Ioo_sub_cpow_mul_sub_cpow`: absolute integrability on $`(c, w)` of
+  the complex beta kernel $`(v - c)^{a - 1} \cdot (w - v)^{b - 1}`.
+* {forward}`Complex.integrable_beta_mul_profile`: product integrability on
+  $`(0, 1) \times \mathbb{R}` of $`t^{u(y) - 1} \cdot (1 - t)^{v(y) - 1} \cdot g(y)` when
+  $`\operatorname{Re}(u(y)) = u_0 > 0`, $`\operatorname{Re}(v(y)) = v_0 > 0`, and $`g` is integrable
+  on $`\mathbb{R}`.
+* {forward}`Complex.integral_cpow_neg_mul_inv_add`: the Stieltjes transform of $`t^{-\alpha}` on the
+  slit plane.
+* {forward}`Complex.integral_pow_mul_one_sub_pow`: Euler's beta integral at natural exponents,
+  $`\int_0^1 t^p (1 - t)^q \, dt = p! \, q! / (p + q + 1)!`.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §2.6(i), equation (2.6.4),
-  <https://dlmf.nist.gov/2.6.E4>.
+  {url}`https://dlmf.nist.gov/2.6.E4`.
 -/
 
 public section
@@ -124,9 +129,9 @@ theorem integral_cpow_mul_add_cpow {a b : ℂ} {x : ℝ}
         ((x : ℂ) ^ (1 : ℂ) * (x : ℂ) ^ (-b - 1)) := by rw [cpow_one]; ring
     _ = _ := by rw [← cpow_add _ _ hx0]; congr 2; ring
 
-/-- The complex beta kernel `(v - c) ^ (a - 1) * (w - v) ^ (b - 1)` is absolutely integrable on
-`(c, w)` when both parameters have positive real part. Its norm is the real beta kernel at the
-real parts, `TauCeti.integrableOn_Ioo_sub_rpow_mul_sub_rpow`. -/
+/-- The complex beta kernel $`(v - c)^{a - 1} \cdot (w - v)^{b - 1}` is absolutely integrable on
+$`(c, w)` when both parameters have positive real part. Its norm is the real beta kernel at the
+real parts, {name}`TauCeti.integrableOn_Ioo_sub_rpow_mul_sub_rpow`. -/
 theorem integrableOn_Ioo_sub_cpow_mul_sub_cpow {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re)
     (c w : ℝ) :
     IntegrableOn (fun v : ℝ ↦ ((v - c : ℝ) : ℂ) ^ (a - 1) * ((w - v : ℝ) : ℂ) ^ (b - 1))
@@ -137,9 +142,10 @@ theorem integrableOn_Ioo_sub_cpow_mul_sub_cpow {a b : ℂ} (ha : 0 < a.re) (hb :
   rw [norm_mul, norm_cpow_eq_rpow_re_of_pos (sub_pos.2 hv.1),
     norm_cpow_eq_rpow_re_of_pos (sub_pos.2 hv.2), sub_re, sub_re, one_re]
 
-/-- Product integrability on `(0, 1) × ℝ` of a Beta-weighted kernel
-`(t, y) ↦ t ^ (u y - 1) * (1 - t) ^ (v y - 1) * g y`, where `u, v : ℝ → ℂ` are measurable with
-constant positive real parts `u₀, v₀` and `g : ℝ → ℂ` is integrable on `ℝ`. -/
+/-- Product integrability on $`(0, 1) \times \mathbb{R}` of a Beta-weighted kernel
+$`(t, y) \mapsto t^{u(y) - 1} \cdot (1 - t)^{v(y) - 1} \cdot g(y)`, where
+$`u, v : \mathbb{R} \to \mathbb{C}` are measurable with constant positive real parts $`u_0, v_0` and
+$`g : \mathbb{R} \to \mathbb{C}` is integrable on $`\mathbb{R}`. -/
 theorem integrable_beta_mul_profile {u₀ v₀ : ℝ} {u v : ℝ → ℂ} {g : ℝ → ℂ}
     (hu_meas : Measurable u) (hv_meas : Measurable v)
     (hu_re : ∀ y, (u y).re = u₀) (hv_re : ∀ y, (v y).re = v₀)
@@ -193,14 +199,14 @@ example :
   rw [← cpow_nat_mul]
   norm_num
 
-/-! ### The Stieltjes transform of `t ^ (-α)` -/
+/-! ### The Stieltjes transform of $`t^{-\alpha}` -/
 
 section Stieltjes
 
 variable {α : ℝ}
 
-/-- For `0 < α < 1` and `z` in the slit plane, `t ↦ t ^ (-α) (t + z)⁻¹` is integrable on the
-positive half-line. -/
+/-- For $`0 < \alpha < 1` and {lean}`z` in the slit plane, $`t \mapsto t^{-\alpha} (t + z)^{-1}` is
+integrable on the positive half-line. -/
 theorem integrableOn_cpow_neg_mul_inv_add (hα₀ : 0 < α) (hα₁ : α < 1) {z : ℂ}
     (hz : z ∈ slitPlane) :
     IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ (-(α : ℂ)) * ((t : ℂ) + z)⁻¹) (Ioi 0) := by
@@ -217,7 +223,8 @@ theorem integrableOn_cpow_neg_mul_inv_add (hα₀ : 0 < α) (hα₁ : α < 1) {z
           field_simp
           ring
 
-/-- The integral `∫₀^∞ t ^ (-α) (t + z)⁻¹ dt` is holomorphic in `z` on the slit plane. -/
+/-- The integral $`\int_0^\infty t^{-\alpha} (t + z)^{-1} \, dt` is holomorphic in $`z` on the slit
+plane. -/
 private theorem differentiableOn_integral_cpow_neg_mul_inv_add (hα₀ : 0 < α) (hα₁ : α < 1) :
     DifferentiableOn ℂ (fun z : ℂ ↦ ∫ t in Ioi (0 : ℝ), (t : ℂ) ^ (-(α : ℂ)) * ((t : ℂ) + z)⁻¹)
       slitPlane := by
@@ -257,8 +264,9 @@ private theorem differentiableOn_integral_cpow_neg_mul_inv_add (hα₀ : 0 < α)
     exact ((hasDerivAt_id w).const_add (t : ℂ)).inv (hne hw ht) |>.const_mul _ |>.congr_deriv
       (by simp only [id]; ring)
 
-/-- **The Stieltjes transform of `t ^ (-α)`.** For `0 < α < 1` and `z` in the slit plane,
-`∫₀^∞ t ^ (-α) (t + z)⁻¹ dt = π / sin (π α) * z ^ (-α)`, with the principal power. -/
+/-- *The Stieltjes transform of $`t^{-\alpha}`.* For $`0 < \alpha < 1` and {lean}`z` in the slit
+plane, $`\int_0^\infty t^{-\alpha} (t + z)^{-1} \, dt = \pi / \sin(\pi \alpha) \cdot z^{-\alpha}`,
+with the principal power. -/
 theorem integral_cpow_neg_mul_inv_add (hα₀ : 0 < α) (hα₁ : α < 1) {z : ℂ}
     (hz : z ∈ slitPlane) :
     ∫ t in Ioi (0 : ℝ), (t : ℂ) ^ (-(α : ℂ)) * ((t : ℂ) + z)⁻¹ =
@@ -281,7 +289,7 @@ theorem integral_cpow_neg_mul_inv_add (hα₀ : 0 < α) (hα₁ : α < 1) {z : �
 end Stieltjes
 
 /-- Euler's beta integral at natural exponents:
-`∫₀¹ tᵖ (1 - t)^q dt = p! q! / (p + q + 1)!`. -/
+$`\int_0^1 t^p (1 - t)^q \, dt = p! \, q! / (p + q + 1)!`. -/
 theorem integral_pow_mul_one_sub_pow (p q : ℕ) :
     ∫ t in (0 : ℝ)..1, (t : ℂ) ^ p * (1 - (t : ℂ)) ^ q =
       p.factorial * q.factorial / (p + q + 1).factorial := by

@@ -38,14 +38,17 @@ convex set $`\Omega \subseteq E` without boundedness or nonemptiness hypotheses.
 
 Both $`p \ne \infty` and the positive radius $`0 < \rho` are sharp:
 * At $`p = \infty`, globally smooth representatives fail to be dense even on a nonempty bounded open
-  interval (`TauCeti.Wkp.not_dense_contDiff_representatives_Ioo_top`).
+  interval
+  ({name (scope := "TauCeti.Analysis.Sobolev.Wkp.Interval")}`TauCeti.Wkp.not_dense_contDiff_representatives_Ioo_top`).
 * At $`\rho \le 0`, the open ball $`\operatorname{ball}(x_0, \rho)` is empty, so the quantified
-  condition `∀ y ∈ ball x₀ ρ, StarConvex ℝ y Ω` is vacuous. Weakening it to star-convexity about a
-  single point also fails for $`k \ge 1`: the slit disk `ball 0 1 \ (Icc 0 1 ×ˢ {0})` in
+  condition
+  $`\forall y \in \operatorname{ball}(x_0, \rho),\ \operatorname{StarConvex}(\mathbb{R}, y, \Omega)`
+  is vacuous. Weakening it to star-convexity about a single point also fails for $`k \ge 1`: the
+  slit disk $`\operatorname{ball}(0, 1) \setminus (\operatorname{Icc}(0, 1) \times \{0\})` in
   $`\mathbb{R}^2` is star-convex about $`(-1 / 2, 0)`, yet
-  `(x, y) ↦ if 0 < x ∧ 0 < y then x ^ (k + 1) else 0` is $`C^k` with bounded derivatives through
-  order $`k` on the slit disk while its jump across `(0, 1) × {0}` prevents $`W^{k,p}` approximation
-  by functions smooth on $`\mathbb{R}^2`.
+  $`(x, y) \mapsto \text{if } 0 < x \land 0 < y \text{ then } x^{k + 1} \text{ else } 0` is $`C^k`
+  with bounded derivatives through order $`k` on the slit disk while its jump across
+  $`(0, 1) \times \{0\}` prevents $`W^{k,p}` approximation by functions smooth on $`\mathbb{R}^2`.
 
 ## Main declarations
 

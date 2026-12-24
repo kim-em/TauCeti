@@ -9,29 +9,34 @@ public import TauCeti.Analysis.SpecialFunctions.Appell.Continuation
 public import TauCeti.Analysis.SpecialFunctions.Appell.Series
 import TauCeti.Analysis.SpecialFunctions.Appell.Contiguous
 import TauCeti.Analysis.SpecialFunctions.Appell.F1.EulerIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Principal continuation of the regularized Appell series `𝐅₁`
+# Principal continuation of the regularized Appell series $`\mathbf{F}_1`
 
-For all complex parameters, the regularized series admits an analytic extension from the
-full bidisc `max(‖x‖, ‖y‖) < 1` to `Complex.appellDomain1`, where both variables avoid the
-real ray `[1, ∞)` (`Complex.exists_analyticOnNhd_eqOn_regularizedAppellF1Series`).
-Restricting the agreement to the simplex `‖x‖ + ‖y‖ < 1` gives
-`Complex.exists_isAppellContinuation_F1`. By `Complex.IsAppellContinuation.eqOn_appellDomain1`
-any two such continuations agree on the principal domain, even at poles of `Γ(c)`.
+For all complex parameters, the regularized series admits an analytic extension from the full bidisc
+$`\max(\|x\|, \|y\|) < 1` to {name}`Complex.appellDomain1`, where both variables avoid the real ray
+$`[1, \infty)` ({forward}`Complex.exists_analyticOnNhd_eqOn_regularizedAppellF1Series`). Restricting
+the agreement to the simplex $`\|x\| + \|y\| < 1` gives
+{forward}`Complex.exists_isAppellContinuation_F1`. By
+{name}`Complex.IsAppellContinuation.eqOn_appellDomain1` any two such continuations agree on the
+principal domain, even at poles of $`\Gamma(c)`.
 
-For `0 < Re a < Re c`, Euler's integral supplies the continuation by
-`Complex.analyticOnNhd_appellF1EulerIntegral` and `Complex.hasSum_appellF1EulerIntegral`.
-The contiguous relations `Complex.regularizedAppellF1Series_shift_a` and
-`Complex.regularizedAppellF1Series_shift_c_sub_a` reduce the general case to this region
-using polynomial coefficients in `x` and `y`, without division by any parameter.
+For $`0 < \operatorname{Re} a < \operatorname{Re} c`, Euler's integral supplies the continuation by
+{name}`Complex.analyticOnNhd_appellF1EulerIntegral` and
+{name}`Complex.hasSum_appellF1EulerIntegral`. The contiguous relations
+{name}`Complex.regularizedAppellF1Series_shift_a` and
+{name}`Complex.regularizedAppellF1Series_shift_c_sub_a` reduce the general case to this region using
+polynomial coefficients in $`x` and $`y`, without division by any parameter.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, [16.15.1](https://dlmf.nist.gov/16.15.E1)
+* NIST _Digital Library of Mathematical Functions_, [16.15.1](https://dlmf.nist.gov/16.15.E1)
   (Euler integral for the classical function).
 * K. Matsumoto, Appell and Lauricella hypergeometric functions, Chapter 3 of T. H. Koornwinder
-  and J. V. Stokman (eds.), *Encyclopedia of Special Functions: The Askey–Bateman Project*,
+  and J. V. Stokman (eds.), _Encyclopedia of Special Functions: The Askey–Bateman Project_,
   Vol. II, Cambridge University Press, 2020, Theorem 3.4.1 (Euler integral) and
   Remark 3.8.3 (contiguous relations).
 -/
@@ -57,8 +62,8 @@ private theorem exists_analyticOnNhd_eqOn_appellBidisc_of_three_terms (u v w : �
   intro p hp
   simpa only [ef hp, eg hp, ek hp] using (hs hp).symm
 
-/-- For all complex parameters, the regularized Appell `F₁` series agrees throughout
-`appellBidisc` with a function analytic on the principal domain `appellDomain1`. -/
+/-- For all complex parameters, the regularized Appell $`F_1` series agrees throughout
+{name}`appellBidisc` with a function analytic on the principal domain {name}`appellDomain1`. -/
 theorem exists_analyticOnNhd_eqOn_regularizedAppellF1Series (a b b' c : ℂ) :
     ∃ f, AnalyticOnNhd ℂ f appellDomain1 ∧
       Set.EqOn f (fun p => regularizedAppellF1Series a b b' c p.1 p.2) appellBidisc := by
@@ -96,8 +101,8 @@ theorem exists_analyticOnNhd_eqOn_regularizedAppellF1Series (a b b' c : ℂ) :
         simpa only [one_mul, neg_mul, sub_eq_add_neg] using
           regularizedAppellF1Series_shift_a a b b' c hp)
 
-/-- For all complex parameters, the regularized Appell `F₁` series admits an analytic
-continuation from `appellSimplex` to `appellDomain1`. -/
+/-- For all complex parameters, the regularized Appell $`F_1` series admits an analytic
+continuation from {name}`appellSimplex` to {name}`appellDomain1`. -/
 theorem exists_isAppellContinuation_F1 (a b b' c : ℂ) :
     ∃ f, IsAppellContinuation appellDomain1
       (fun p => regularizedAppellF1Series a b b' c p.1 p.2) f := by

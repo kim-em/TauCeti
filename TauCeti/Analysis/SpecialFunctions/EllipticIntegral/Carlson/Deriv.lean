@@ -13,26 +13,32 @@ import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 
+set_option doc.verso true
+
 /-!
 # Holomorphy and partial derivatives of Carlson's first integral
 
-Carlson's `R_F` is holomorphic in each slit-plane argument, with the other two arguments fixed
+Carlson's $`R_F` is holomorphic in each slit-plane argument, with the other two arguments fixed
 in the slit plane or at zero (at most one zero). Its partial derivative in the third argument is
-`-R_D(x, y, z) / 6`; symmetry gives the other two partial derivatives. These formulas connect
+$`-R_D(x, y, z) / 6`; symmetry gives the other two partial derivatives. These formulas connect
 the first and second kinds and allow differentiation of elliptic-integral identities.
 
 The domination used here allows a fixed zero argument: near the origin the majorant is
-`O(t^(-1/2))`, while at infinity it is `O(t^(-5/2))`.
+$`O(t^{-1/2})`, while at infinity it is $`O(t^{-5/2})`.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §19.18, <https://dlmf.nist.gov/19.18>.
-* B. C. Carlson, *Special Functions of Applied Mathematics*, Academic Press, 1977, Chapter 9.
+* NIST _Digital Library of Mathematical Functions_, §19.18, {url}`https://dlmf.nist.gov/19.18`.
+* B. C. Carlson, _Special Functions of Applied Mathematics_, Academic Press, 1977, Chapter 9.
 
-B. Braams' `lean-codes` (<https://github.com/bjbraams/lean-codes>),
-`Carlson/Elliptic/RF.lean` at commit `2b8cba1`, constructs `R_F` through the general Carlson
-`R`-function. Here the derivatives are proved directly from the defining improper integral;
-no proof is ported from that development.
+B. Braams' [bjbraams/lean-codes](https://github.com/bjbraams/lean-codes)
+({url}`https://github.com/bjbraams/lean-codes`), [Carlson/Elliptic/RF.lean][RF] at commit
+[2b8cba1][leancodes-2b8cba1], constructs $`R_F` through the general Carlson $`R`-function. Here the
+derivatives are proved directly from the defining improper integral; no proof is ported from that
+development.
+
+[RF]: https://github.com/bjbraams/lean-codes/blob/2b8cba1d020196cf18664614e15fb24dce0876e1/Carlson/Elliptic/RF.lean
+[leancodes-2b8cba1]: https://github.com/bjbraams/lean-codes/tree/2b8cba1d020196cf18664614e15fb24dce0876e1
 -/
 
 public section
@@ -110,7 +116,7 @@ private theorem exists_carlsonRF_deriv_bound {x y z : ℂ} (hx : x ∈ slitPlane
           ((1 + t) ^ (-(1 / 2) : ℝ) * (1 + t) ^ (-(3 / 2) : ℝ))) := by ring
     _ = _ := by rw [hp]
 
-/-- The partial derivative of `R_F` in its third argument is `-R_D(x, y, z) / 6`.
+/-- The partial derivative of $`R_F` in its third argument is $`-R_D(x, y, z) / 6`.
 The first argument may be zero. -/
 theorem hasDerivAt_carlsonRF_right {x y z : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane) (hz : z ∈ slitPlane) :
@@ -144,30 +150,30 @@ theorem hasDerivAt_carlsonRF_right {x y z : ℂ} (hx : x ∈ slitPlane ∪ {0})
   rw [hvalue] at hderiv
   exact hderiv.congr_of_eventuallyEq (Eventually.of_forall fun w => carlsonRF_def x y w)
 
-/-- The partial derivative of `R_F` in its second argument. The first argument may be zero. -/
+/-- The partial derivative of $`R_F` in its second argument. The first argument may be zero. -/
 theorem hasDerivAt_carlsonRF_middle {x y z : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane) (hz : z ∈ slitPlane) :
     HasDerivAt (fun w => carlsonRF x w z) (-carlsonRD x z y / 6) y := by
   simpa only [carlsonRF_comm_right x] using hasDerivAt_carlsonRF_right hx hz hy
 
-/-- The partial derivative of `R_F` in its first argument. The second argument may be zero. -/
+/-- The partial derivative of $`R_F` in its first argument. The second argument may be zero. -/
 theorem hasDerivAt_carlsonRF_left {x y z : ℂ} (hx : x ∈ slitPlane)
     (hy : y ∈ slitPlane ∪ {0}) (hz : z ∈ slitPlane) :
     HasDerivAt (fun w => carlsonRF w y z) (-carlsonRD y z x / 6) x := by
   simpa only [carlsonRF_comm_left y] using hasDerivAt_carlsonRF_middle hy hx hz
 
-/-- `R_F` is holomorphic in its third argument, even when its first argument is zero. -/
+/-- $`R_F` is holomorphic in its third argument, even when its first argument is zero. -/
 theorem analyticOnNhd_carlsonRF_right {x y : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane) : AnalyticOnNhd ℂ (carlsonRF x y) slitPlane := by
   apply DifferentiableOn.analyticOnNhd _ isOpen_slitPlane
   exact fun z hz => (hasDerivAt_carlsonRF_right hx hy hz).differentiableAt.differentiableWithinAt
 
-/-- `R_F` is holomorphic in its second argument, even when its first argument is zero. -/
+/-- $`R_F` is holomorphic in its second argument, even when its first argument is zero. -/
 theorem analyticOnNhd_carlsonRF_middle {x z : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hz : z ∈ slitPlane) : AnalyticOnNhd ℂ (fun y => carlsonRF x y z) slitPlane := by
   simpa only [carlsonRF_comm_right x] using analyticOnNhd_carlsonRF_right hx hz
 
-/-- `R_F` is holomorphic in its first argument, even when its second argument is zero. -/
+/-- $`R_F` is holomorphic in its first argument, even when its second argument is zero. -/
 theorem analyticOnNhd_carlsonRF_left {y z : ℂ} (hy : y ∈ slitPlane ∪ {0})
     (hz : z ∈ slitPlane) : AnalyticOnNhd ℂ (fun x => carlsonRF x y z) slitPlane := by
   simpa only [carlsonRF_comm_left y] using analyticOnNhd_carlsonRF_middle hy hz

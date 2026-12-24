@@ -9,35 +9,51 @@ public import TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.WeierstrassMo
 import TauCeti.Analysis.SpecialFunctions.Elliptic.LatticeClassification
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Uniformization
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.HalfPeriod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois conjugation of normalised pointed lattices
 
-Let `(L, t, a₁)` be a normalised pointed lattice (`PeriodPair.IsNormalizedPointed`) and let
-`σ : ℂ →+* ℂ` be a ring endomorphism of `ℂ`. Because `℘ (t)` is a root of the Weierstrass cubic
-`4 X³ - g₂ X - g₃` and `g₂³ - 27 g₃² ≠ 0`, uniformization supplies a conjugate lattice `L'` with
-invariants `σ L.g₂` and `σ L.g₃`, and any such lattice carries a half-period `t'` with
-`℘[L'] t' = σ (℘[L] t)`, yielding a normalised pointed lattice `(L', t', σ a₁)`.
+Let $`(L, t, a_1)` be a normalised pointed lattice ({name}`PeriodPair.IsNormalizedPointed`) and let
+{forward_lean}`(σ : ℂ →+* ℂ)` be a ring endomorphism of $`\mathbb{C}`. Because $`\mathcal{P} (t)` is
+a root of the Weierstrass cubic $`4 X^3 - g_2 X - g_3` and $`g_2^3 - 27 g_3^2 \ne 0`, uniformization
+supplies a conjugate lattice $`L'` with invariants {forward_lean}`(σ : ℂ →+* ℂ) (L : PeriodPair).g₂`
+and {forward_lean}`(σ : ℂ →+* ℂ) (L : PeriodPair).g₃`, and any such lattice carries a half-period
+$`t'` with $`\mathcal{P}[L'] t' = \sigma (\mathcal{P}[L] t)`, yielding a normalised pointed lattice
+$`(L', t', \sigma a_1)`.
 
 ## Main results
 
-* `PeriodPair.IsNormalizedPointed.exists_of_g₂_g₃`: every period pair `L'` with invariants
-  `σ L.g₂` and `σ L.g₃` carries a normalised pointed datum with parameter `σ a₁`.
-* `PeriodPair.IsNormalizedPointed.exists_galConjugate`: there exist a period pair `L'` and
-  `t' : ℂ` with `L'.IsNormalizedPointed t' (σ a₁)`, `L'.g₂ = σ L.g₂`, and `L'.g₃ = σ L.g₃`.
-* `PeriodPair.IsNormalizedPointed.map_taylorSeries_translatedX` and
-  `PeriodPair.IsNormalizedPointed.map_taylorSeries_translatedY`: if `(L', t', σ a₁)` is a
-  normalised pointed lattice, applying `σ` to the coefficients of the Taylor series at `0` of
-  `x = L.translatedX t` and `y = L.translatedY t a₁` gives those of `L'`, since both pairs are the
-  unique normalized formal parametrization of `y² + σ (a₁) x y = x³ + x`.
+* {forward}`PeriodPair.IsNormalizedPointed.exists_of_g₂_g₃`: every period pair $`L'` with invariants
+  {forward_lean}`(σ : ℂ →+* ℂ) (L : PeriodPair).g₂` and
+  {forward_lean}`(σ : ℂ →+* ℂ) (L : PeriodPair).g₃` carries a normalised pointed datum with
+  parameter $`\sigma a_1`.
+* {forward}`PeriodPair.IsNormalizedPointed.exists_galConjugate`: there exist a period pair $`L'` and
+  $`t' : \mathbb{C}` with
+  {forward_lean}`(L' : PeriodPair).IsNormalizedPointed t' ((σ : ℂ →+* ℂ) a₁)`,
+  {forward_lean}`(L' : PeriodPair).g₂ = (σ : ℂ →+* ℂ) (L : PeriodPair).g₂`, and
+  {forward_lean}`(L' : PeriodPair).g₃ = (σ : ℂ →+* ℂ) (L : PeriodPair).g₃`.
+* {forward}`PeriodPair.IsNormalizedPointed.map_taylorSeries_translatedX` and
+  {forward}`PeriodPair.IsNormalizedPointed.map_taylorSeries_translatedY`: if $`(L', t', \sigma a_1)`
+  is a normalised pointed lattice, applying $`\sigma` to the coefficients of the Taylor series at
+  $`0` of $`x = \operatorname{translatedX}(L, t)` and $`y = \operatorname{translatedY}(L, t, a_1)`
+  gives those of $`L'`, since both pairs are the unique normalized formal parametrization of
+  $`y^2 + \sigma (a_1) x y = x^3 + x`.
 
 ## Provenance
 
-Adapted from `New.CMLattice.exists_galConjugate_of_g₂_g₃` and `New.CMLattice.exists_galConjugate`
-in `grh/src/Lib/CM/ConjugateCurve.lean` of grh-lean (https://github.com/lsernau/grh-lean, commit
-`72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC), stated for `PeriodPair.IsNormalizedPointed`.
-The conjugation of Taylor series follows `New.map_taylorAtZero_translatedX_and_translatedY` in the
-same file, split into one statement per coordinate.
+Adapted from the source's theorem on conjugate lattices with prescribed invariants and the source's
+existence theorem for the Galois-conjugate lattice in
+[grh/src/Lib/CM/ConjugateCurve.lean][ConjugateCurve] of grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC), stated for {name}`PeriodPair.IsNormalizedPointed`. The conjugation of Taylor series
+follows the source's joint statement on the Taylor series at zero of the translated coordinates in
+the same file, split into one statement per coordinate.
+
+[ConjugateCurve]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/ConjugateCurve.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -46,9 +62,9 @@ namespace PeriodPair.IsNormalizedPointed
 
 variable {L : PeriodPair} {t a₁ : ℂ}
 
-/-- For a normalised pointed lattice `(L, t, a₁)` and a ring endomorphism `σ : ℂ →+* ℂ`, every
-period pair `L'` with invariants `σ L.g₂` and `σ L.g₃` carries a normalised pointed datum with
-parameter `σ a₁`. -/
+/-- For a normalised pointed lattice $`(L, t, a_1)` and a ring endomorphism {lean}`σ : ℂ →+* ℂ`,
+every period pair {lean}`L'` with invariants {lean}`σ L.g₂` and {lean}`σ L.g₃` carries a normalised
+pointed datum with parameter {lean}`σ a₁`. -/
 theorem exists_of_g₂_g₃ (h : L.IsNormalizedPointed t a₁) (σ : ℂ →+* ℂ)
     {L' : PeriodPair} (hg₂ : L'.g₂ = σ L.g₂) (hg₃ : L'.g₃ = σ L.g₃) :
     ∃ t' : ℂ, L'.IsNormalizedPointed t' (σ a₁) := by
@@ -62,9 +78,9 @@ theorem exists_of_g₂_g₃ (h : L.IsNormalizedPointed t a₁) (σ : ℂ →+* �
   · simpa [hwp, map_ofNat] using hg₂.trans (congrArg σ h.g₂_eq)
   · simpa [hwp, map_ofNat] using congrArg σ h.a₁_sq
 
-/-- For a normalised pointed lattice `(L, t, a₁)` and a ring endomorphism `σ : ℂ →+* ℂ`, there
-exists a conjugate normalised pointed lattice `(L', t', σ a₁)` with invariants `σ L.g₂` and
-`σ L.g₃`. -/
+/-- For a normalised pointed lattice $`(L, t, a_1)` and a ring endomorphism {lean}`σ : ℂ →+* ℂ`,
+there exists a conjugate normalised pointed lattice $`(L', t', \sigma a_1)` with invariants
+{lean}`σ L.g₂` and {lean}`σ L.g₃`. -/
 theorem exists_galConjugate (h : L.IsNormalizedPointed t a₁) (σ : ℂ →+* ℂ) :
     ∃ (L' : PeriodPair) (t' : ℂ), L'.IsNormalizedPointed t' (σ a₁) ∧
       L'.g₂ = σ L.g₂ ∧ L'.g₃ = σ L.g₃ := by
@@ -78,8 +94,9 @@ theorem exists_galConjugate (h : L.IsNormalizedPointed t a₁) (σ : ℂ →+* �
   obtain ⟨t', ht'⟩ := h.exists_of_g₂_g₃ σ hg₂ hg₃
   exact ⟨L', t', ht', hg₂, hg₃⟩
 
-/-- Both pairs of Taylor series are the normalized parametrization of `y² + σ (a₁) x y = x³ + x`,
-which is unique over `ℂ` because `ℂ` is a `ℚ`-vector space. -/
+/-- Both pairs of Taylor series are the normalized parametrization of
+$`y^2 + \sigma (a_1) x y = x^3 + x`, which is unique over $`\mathbb{C}` because $`\mathbb{C}` is a
+$`\mathbb{Q}`-vector space. -/
 private theorem map_taylorSeries_prod (h : L.IsNormalizedPointed t a₁) (σ : ℂ →+* ℂ)
     {L' : PeriodPair} {t' : ℂ} (h' : L'.IsNormalizedPointed t' (σ a₁)) :
     (PowerSeries.map σ (TauCeti.taylorSeries (L.translatedX t) 0),
@@ -90,18 +107,20 @@ private theorem map_taylorSeries_prod (h : L.IsNormalizedPointed t a₁) (σ : �
   (h.isNormalizedCubicParametrization_taylorSeries.map σ).eq
     h'.isNormalizedCubicParametrization_taylorSeries
 
-/-- If `(L, t, a₁)` and `(L', t', σ a₁)` are normalised pointed lattices for a ring endomorphism
-`σ` of `ℂ`, applying `σ` to the coefficients of the Taylor series at `0` of `x = L.translatedX t`
-gives the Taylor series of `L'.translatedX t'`. -/
+/-- If $`(L, t, a_1)` and {lean}`(L', t', σ a₁)` are normalised pointed lattices for a ring
+endomorphism {lean}`σ` of $`\mathbb{C}`, applying {lean}`σ` to the coefficients of the Taylor series
+at $`0` of $`x = \operatorname{translatedX}(L, t)` gives the Taylor series of
+{lean}`L'.translatedX t'`. -/
 theorem map_taylorSeries_translatedX (h : L.IsNormalizedPointed t a₁) (σ : ℂ →+* ℂ)
     {L' : PeriodPair} {t' : ℂ} (h' : L'.IsNormalizedPointed t' (σ a₁)) :
     PowerSeries.map σ (TauCeti.taylorSeries (L.translatedX t) 0) =
       TauCeti.taylorSeries (L'.translatedX t') 0 :=
   congrArg Prod.fst (h.map_taylorSeries_prod σ h')
 
-/-- If `(L, t, a₁)` and `(L', t', σ a₁)` are normalised pointed lattices for a ring endomorphism
-`σ` of `ℂ`, applying `σ` to the coefficients of the Taylor series at `0` of
-`y = L.translatedY t a₁` gives the Taylor series of `L'.translatedY t' (σ a₁)`. -/
+/-- If $`(L, t, a_1)` and {lean}`(L', t', σ a₁)` are normalised pointed lattices for a ring
+endomorphism {lean}`σ` of $`\mathbb{C}`, applying {lean}`σ` to the coefficients of the Taylor series
+at $`0` of $`y = \operatorname{translatedY}(L, t, a_1)` gives the Taylor series of
+{lean}`L'.translatedY t' (σ a₁)`. -/
 theorem map_taylorSeries_translatedY (h : L.IsNormalizedPointed t a₁) (σ : ℂ →+* ℂ)
     {L' : PeriodPair} {t' : ℂ} (h' : L'.IsNormalizedPointed t' (σ a₁)) :
     PowerSeries.map σ (TauCeti.taylorSeries (L.translatedY t a₁) 0) =

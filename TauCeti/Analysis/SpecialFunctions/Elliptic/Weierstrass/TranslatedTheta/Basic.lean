@@ -9,35 +9,41 @@ public import Mathlib.Analysis.Meromorphic.Order
 public import TauCeti.Analysis.Complex.AppellHumbert.Translation
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.ReducedSigma
 import TauCeti.Analysis.Complex.AppellHumbert.Nonvanishing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The translated theta function of a plane lattice
 
-Translate reduced sigma by a point `t` outside the lattice and normalize its value at zero.
-So the twisted translate of reduced sigma by `t` is the translated theta function times its
-value `c₀` at zero (`PeriodPair.twistedTranslate_reducedSigma_eq_smul_translatedTheta`).
-Its zeros are simple and lie on the coset `-t + Λ`; hence `u + t ∉ Λ` whenever the value
-`(T_u (L.translatedTheta t))(0)` is nonzero
-(`PeriodPair.add_notMem_of_twistedTranslate_translatedTheta_ne_zero`). At a nonzero half-period
-this theta function is even, and twice its theta data is twice the sign data of
-reduced sigma (`PeriodPair.two_nsmul_sigmaSignData_add_ofAddChar_riemannChar`).
-For a dilation preserving the lattice and the marked class, the quotient
-of the dilated theta function by its `q`-th power has a pole of order exactly `q - 1` on
-that coset when `q ≥ 2`. The loss of one pole order comes from a numerator zero, and is
-needed when bounding the degree of a polynomial in the shifted Weierstrass `℘` function.
+Translate reduced sigma by a point $`t` outside the lattice and normalize its value at zero. So the
+twisted translate of reduced sigma by $`t` is the translated theta function times its value $`c_0`
+at zero ({forward}`PeriodPair.twistedTranslate_reducedSigma_eq_smul_translatedTheta`). Its zeros are
+simple and lie on the coset $`-t + \Lambda`; hence $`u + t \notin \Lambda` whenever the value
+$`\left(T_u(\operatorname{translatedTheta}(L, t))\right)(0)` is nonzero
+({forward}`PeriodPair.add_notMem_of_twistedTranslate_translatedTheta_ne_zero`). At a nonzero
+half-period this theta function is even, and twice its theta data is twice the sign data of reduced
+sigma ({forward}`PeriodPair.two_nsmul_sigmaSignData_add_ofAddChar_riemannChar`). For a dilation
+preserving the lattice and the marked class, the quotient of the dilated theta function by its
+$`q`-th power has a pole of order exactly $`q - 1` on that coset when $`q \ge 2`. The loss of one
+pole order comes from a numerator zero, and is needed when bounding the degree of a polynomial in
+the shifted Weierstrass {forward_lean}`℘` function.
 
-The translated theta function depends only on the lattice and on the class of `t` modulo it
-(`PeriodPair.translatedTheta_add_of_mem`, `PeriodPair.translatedTheta_eq_of_lattice_eq_of_sub_mem`),
-and the norms `‖(T_u (L.translatedTheta t))(0)‖` of its twisted translates form a compact set
-(`PeriodPair.isCompact_range_norm_twistedTranslate_translatedTheta`), computed via the explicit
-formula `ZLattice.norm_twistedTranslate_appellHumbertData_apply_zero`. It is also invariant under
-lattice homotheties: `θ_{c • Λ, c t}(c z) = θ_{Λ, t}(z)` (`PeriodPair.translatedTheta_smul`,
-`PeriodPair.twistedTranslate_translatedTheta_smul`).
+The translated theta function depends only on the lattice and on the class of $`t` modulo it
+({forward}`PeriodPair.translatedTheta_add_of_mem`,
+{forward}`PeriodPair.translatedTheta_eq_of_lattice_eq_of_sub_mem`), and the norms
+$`\left\|\left(T_u(\operatorname{translatedTheta}(L, t))\right)(0)\right\|` of its twisted
+translates form a compact set
+({forward}`PeriodPair.isCompact_range_norm_twistedTranslate_translatedTheta`), computed via the
+explicit formula {name}`ZLattice.norm_twistedTranslate_appellHumbertData_apply_zero`. It is also
+invariant under lattice homotheties: $`\theta_{c \cdot \Lambda, c t}(c z) = \theta_{\Lambda, t}(z)`
+({forward}`PeriodPair.translatedTheta_smul`,
+{forward}`PeriodPair.twistedTranslate_translatedTheta_smul`).
 
-The normalization and the pole count are those used in `New.CMLattice.theta` and
-`New.CMLattice.exists_rescale_theta_eq_pow_mul_aeval` in [grh-lean][short-proof]. The lattice
-invariance generalizes `New.CMLattice.theta_eq_of_latticeModule_eq` there from CM points to
-arbitrary base points.
+The normalization and the pole count are those used in the CM-lattice theta function and the
+CM-lattice rescaling lemma (rescaled theta equals a power of theta times a polynomial evaluation) in
+[grh-lean][short-proof]. The lattice invariance generalizes the CM-lattice invariance lemma for
+theta under equal lattice modules there from CM points to arbitrary base points.
 
 [short-proof]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src
 -/
@@ -50,8 +56,8 @@ namespace PeriodPair
 
 variable (L : PeriodPair) {t : ℂ}
 
-/-- The twisted translate of reduced sigma by `t`, divided by its value at zero. It is
-normalized to one at zero when `t` is not a period, and identically zero otherwise. -/
+/-- The twisted translate of reduced sigma by {lean}`t`, divided by its value at zero. It is
+normalized to one at zero when {lean}`t` is not a period, and identically zero otherwise. -/
 def translatedTheta (t z : ℂ) : ℂ :=
   (ZLattice.sigmaSignData L.lattice).twistedTranslate t L.reducedSigma z /
     (ZLattice.sigmaSignData L.lattice).twistedTranslate t L.reducedSigma 0
@@ -74,8 +80,8 @@ theorem translatedTheta_def (t z : ℂ) :
 @[simp] theorem translatedTheta_zero (ht : t ∉ L.lattice) : L.translatedTheta t 0 = 1 := by
   simp [L.translatedTheta_def, mt L.reducedSigma_eq_zero_iff.mp ht]
 
-/-- **`T_t σ = c₀ θ`.** For `t ∉ Λ`, the twisted translate of `σ` by `t` is the translated theta
-function times `c₀ = (T_t σ) (0)`. -/
+/-- *$`T_t \sigma = c_0 \theta`.* For $`t \notin \Lambda`, the twisted translate of $`\sigma` by
+{lean}`t` is the translated theta function times $`c_0 = (T_t \sigma) (0)`. -/
 theorem twistedTranslate_reducedSigma_eq_smul_translatedTheta (ht : t ∉ L.lattice) :
     (ZLattice.sigmaSignData L.lattice).twistedTranslate t L.reducedSigma =
       (ZLattice.sigmaSignData L.lattice).twistedTranslate t L.reducedSigma 0 •
@@ -93,15 +99,15 @@ theorem twistedTranslate_reducedSigma_eq_smul_translatedTheta (ht : t ∉ L.latt
   simp [L.translatedTheta_def, exp_ne_zero, mt L.reducedSigma_eq_zero_iff.mp ht,
     L.reducedSigma_eq_zero_iff]
 
-/-- If the theta torsion value `T_u θ 0` is nonzero, then `u + t ∉ Λ`: otherwise `θ` vanishes
-at `u`, since `σ(u + t) = 0`. -/
+/-- If the theta torsion value $`T_u \theta 0` is nonzero, then $`u + t \notin \Lambda`: otherwise
+$`\theta` vanishes at {lean}`u`, since $`\sigma(u + t) = 0`. -/
 theorem add_notMem_of_twistedTranslate_translatedTheta_ne_zero {L : PeriodPair} {t u : ℂ}
     (hθ : (ZLattice.sigmaSignData L.lattice).twistedTranslate u (L.translatedTheta t) 0 ≠ 0) :
     u + t ∉ L.lattice := fun hu ↦ hθ <| by
   simp [AppellHumbertData.twistedTranslate_apply, L.translatedTheta_def,
     L.reducedSigma_eq_zero_iff.mpr hu]
 
-/-- Translation twists the sigma semicharacter by the character defined by `t`. -/
+/-- Translation twists the sigma semicharacter by the character defined by {lean}`t`. -/
 theorem translatedTheta_mem_thetaSpace (t : ℂ) :
     let D := ZLattice.sigmaSignData L.lattice
     L.translatedTheta t ∈ (D + AppellHumbertData.ofAddChar (D.riemannChar t)).thetaSpace := by
@@ -115,9 +121,10 @@ theorem translatedTheta_mem_thetaSpace (t : ℂ) :
   rw [heq]
   exact Submodule.smul_mem _ _ h
 
-/-! ### Invariance under lattice translates and basis changes -/
+/-! ## Invariance under lattice translates and basis changes -/
 
-/-- Translating the base point `t` by a lattice element leaves `L.translatedTheta t` unchanged. -/
+/-- Translating the base point {lean}`t` by a lattice element leaves {lean}`L.translatedTheta t`
+unchanged. -/
 @[simp]
 theorem translatedTheta_add_of_mem (t : ℂ) {l : ℂ} (hl : l ∈ L.lattice) :
     L.translatedTheta (t + l) = L.translatedTheta t := by
@@ -131,13 +138,14 @@ theorem translatedTheta_add_of_mem (t : ℂ) {l : ℂ} (hl : l ∈ L.lattice) :
   simp only [translatedTheta, h, Pi.smul_apply, smul_eq_mul]
   exact mul_div_mul_left _ _ hc
 
-/-- Two base points congruent modulo `L.lattice` define the same translated theta function. -/
+/-- Two base points congruent modulo {lean}`L.lattice` define the same translated theta function. -/
 theorem translatedTheta_eq_of_sub_mem {L : PeriodPair} {t t' : ℂ} (h : t - t' ∈ L.lattice) :
     L.translatedTheta t = L.translatedTheta t' := by
   have ht : t = t' + (t - t') := (add_sub_cancel t' t).symm
   rw [ht, L.translatedTheta_add_of_mem t' h]
 
-/-- The translated theta function at a given base point `t` depends only on the lattice of `L`. -/
+/-- The translated theta function at a given base point {lean}`t` depends only on the lattice of
+{lean}`L`. -/
 theorem translatedTheta_eq_of_lattice_eq {L L' : PeriodPair} (hL : L.lattice = L'.lattice)
     (t : ℂ) : L.translatedTheta t = L'.translatedTheta t := by
   ext z
@@ -153,18 +161,20 @@ theorem translatedTheta_eq_of_lattice_eq_of_sub_mem {L L' : PeriodPair} {t t' : 
 
 /-! ### Compactness of twisted translates -/
 
-/-- For any period pair `L` and base point `t`, the normalised twisted-translate values
-`u ↦ ‖(T_u (L.translatedTheta t))(0)‖` form a compact subset of `ℝ`. -/
+/-- For any period pair {lean}`L` and base point {lean}`t`, the normalised twisted-translate values
+$`u \mapsto \left\|\left(T_u(\operatorname{translatedTheta}(L, t))\right)(0)\right\|` form a compact
+subset of $`\mathbb{R}`. -/
 theorem isCompact_range_norm_twistedTranslate_translatedTheta (t : ℂ) :
     IsCompact (Set.range fun u : ℂ ↦
       ‖(ZLattice.sigmaSignData L.lattice).twistedTranslate u (L.translatedTheta t) 0‖) := by
   simpa only [AppellHumbertData.twistedTranslate_add_ofAddChar] using
     AppellHumbertData.isCompact_range_norm_twistedTranslate (L.translatedTheta_mem_thetaSpace t)
 
-/-- **Uniform bound over finitely many lattices and their `N`-torsion points.** For any finite set
-`S` of lattices in `ℂ` and any `N ≠ 0`, the values `‖(T_u (L.translatedTheta t))(0)‖` are bounded
-uniformly over all period pairs `L` with `L.lattice ∈ S`, all `N`-torsion points `t`
-(`(N : ℂ) * t ∈ L.lattice`), and all `u ∈ ℂ`. -/
+/-- *Uniform bound over finitely many lattices and their {lean}`N`-torsion points.* For any finite
+set {lean}`S` of lattices in $`\mathbb{C}` and any $`N \ne 0`, the values
+$`\left\|\left(T_u(\operatorname{translatedTheta}(L, t))\right)(0)\right\|` are bounded uniformly
+over all period pairs $`L` with $`\Lambda_L \in S`, all {lean}`N`-torsion points $`t`
+($`N t \in \Lambda_L`), and all $`u \in \mathbb{C}`. -/
 theorem exists_norm_twistedTranslate_translatedTheta_le_of_finite {S : Set (Submodule ℤ ℂ)}
     (hS : S.Finite) {N : ℕ} (hN : N ≠ 0) :
     ∃ M : ℝ, ∀ (L : PeriodPair) (t : ℂ), L.lattice ∈ S → (N : ℂ) * t ∈ L.lattice → ∀ u : ℂ,
@@ -198,8 +208,8 @@ theorem exists_norm_twistedTranslate_translatedTheta_le_of_finite {S : Set (Subm
     Differentiable ℂ (L.translatedTheta t) :=
   AppellHumbertData.differentiable_of_mem_thetaSpace (L.translatedTheta_mem_thetaSpace t)
 
-/-- The derivative of the translated theta function at its zero `-t`: it is
-`exp (-form t (-t)) / σ (t)`, nonzero when `t ∉ Λ`. -/
+/-- The derivative of the translated theta function at its zero $`-t`: it is
+$`\exp(-\operatorname{form}(t, -t)) / \sigma(t)`, nonzero when $`t \notin \Lambda`. -/
 theorem hasDerivAt_translatedTheta_neg_self (t : ℂ) :
     HasDerivAt (L.translatedTheta t)
       (exp (-((ZLattice.sigmaSignData L.lattice).form t (-t))) / L.reducedSigma t) (-t) := by
@@ -238,7 +248,8 @@ theorem translatedTheta_even (h2t : 2 * t ∈ L.lattice) : (L.translatedTheta t)
   have harg : -z + t = -(z + -t) := by abel
   rw [harg, L.reducedSigma_neg, mul_neg]
 
-/-- `L.translatedTheta t` is even if and only if `t` is a half-period (`2 * t ∈ L.lattice`). -/
+/-- {lean}`L.translatedTheta t` is even if and only if {lean}`t` is a half-period
+({lean}`2 * t ∈ L.lattice`). -/
 theorem two_mul_mem_iff_even_translatedTheta :
     2 * t ∈ L.lattice ↔ (L.translatedTheta t).Even := by
   by_cases ht : t ∈ L.lattice
@@ -249,8 +260,8 @@ theorem two_mul_mem_iff_even_translatedTheta :
         L.translatedTheta_eq_zero_iff ht]
       simp⟩
 
-/-- At a half-period `2 * t ∈ L.lattice`, the translated-theta semicharacter takes values in
-`{±1}`, i.e. its square is `1`. -/
+/-- At a half-period {lean}`2 * t ∈ L.lattice`, the translated-theta semicharacter takes values in
+$`\{\pm 1\}`, i.e. its square is $`1`. -/
 theorem semichar_translatedTheta_sq_eq_one (h2t : 2 * t ∈ L.lattice) (l : L.lattice) :
     (ZLattice.sigmaSignData L.lattice +
       AppellHumbertData.ofAddChar ((ZLattice.sigmaSignData L.lattice).riemannChar t)).semichar l ^
@@ -261,9 +272,10 @@ theorem semichar_translatedTheta_sq_eq_one (h2t : 2 * t ∈ L.lattice) (l : L.la
     mul_pow, ZLattice.semichar_sigmaSignData, ZLattice.sigmaSign_sq,
     AppellHumbertData.riemannChar_apply_pow_eq_one_of_nsmul_mem _ h2t', one_mul]
 
-/-- For `2 * t ∈ Λ`, twice the theta data `D + ofAddChar (D.riemannChar t)` of
-`L.translatedTheta t` equals twice the sign data `D` of `L.reducedSigma`, since the Riemann
-character of `t` squares to `1`. -/
+/-- For $`2 \cdot t \in \Lambda`, twice the theta data
+$`D + \operatorname{ofAddChar}(\operatorname{riemannChar}(D, t))` of {lean}`L.translatedTheta t`
+equals twice the sign data $`D` of {lean}`L.reducedSigma`, since the Riemann character of {lean}`t`
+squares to $`1`. -/
 theorem two_nsmul_sigmaSignData_add_ofAddChar_riemannChar (h2t : 2 * t ∈ L.lattice) :
     2 • (ZLattice.sigmaSignData L.lattice +
         AppellHumbertData.ofAddChar ((ZLattice.sigmaSignData L.lattice).riemannChar t)) =
@@ -275,8 +287,8 @@ theorem two_nsmul_sigmaSignData_add_ofAddChar_riemannChar (h2t : 2 * t ∈ L.lat
     simp only [AppellHumbertData.semichar_nsmul, Pi.pow_apply,
       L.semichar_translatedTheta_sq_eq_one h2t l, ZLattice.semichar_sigmaSignData_sq]
 
-/-- At a half-period `2 * t ∈ L.lattice`, `L.reducedSigma ^ 2` lies in the degree-two theta space
-for `L.translatedTheta t`. -/
+/-- At a half-period {lean}`2 * t ∈ L.lattice`, {lean}`L.reducedSigma ^ 2` lies in the degree-two
+theta space for {lean}`L.translatedTheta t`. -/
 theorem reducedSigma_sq_mem_thetaSpace (h2t : 2 * t ∈ L.lattice) :
     L.reducedSigma ^ 2 ∈ (2 • (ZLattice.sigmaSignData L.lattice +
       AppellHumbertData.ofAddChar
@@ -336,7 +348,7 @@ theorem analyticOrderAt_translatedTheta (ht : t ∉ L.lattice) (z : ℂ) :
 
 open scoped Classical in
 /-- The meromorphic order of the dilation quotient is the order of its numerator minus
-`q` times the order of the original translated theta function. The formula includes all
+{lean}`q` times the order of the original translated theta function. The formula includes all
 points at which only the numerator vanishes. -/
 theorem meromorphicOrderAt_translatedTheta_comp_mul_div_pow (ht : t ∉ L.lattice)
     (a : ℂ) (q : ℕ) (z : ℂ) :
@@ -365,8 +377,8 @@ theorem meromorphicOrderAt_translatedTheta_comp_mul_div_pow (ht : t ∉ L.lattic
   split_ifs <;> simp
 
 /-- When the dilation preserves the lattice and fixes the marked class, its quotient has
-meromorphic order `1 - q` all along the shifted lattice. For `q ≥ 2` the poles have
-order `q - 1`. -/
+meromorphic order $`1 - q` all along the shifted lattice. For $`q \ge 2` the poles have
+order $`q - 1`. -/
 theorem meromorphicOrderAt_translatedTheta_comp_mul_div_pow_of_add_mem (ht : t ∉ L.lattice)
     {a : ℂ} (hΛ : ∀ l ∈ L.lattice, a * l ∈ L.lattice) (hat : a * t - t ∈ L.lattice)
     (q : ℕ) {z : ℂ} (hz : z + t ∈ L.lattice) :
@@ -381,17 +393,17 @@ theorem meromorphicOrderAt_translatedTheta_comp_mul_div_pow_of_add_mem (ht : t �
 
 /-! ### Scaling under lattice homotheties -/
 
-/-- **Homothety invariance of `PeriodPair.translatedTheta`**: for every `c : ℂˣ` and `t, z : ℂ`,
-`(c • L).translatedTheta (c * t) (c * z) = L.translatedTheta t z`. -/
+/-- *Homothety invariance of {name}`PeriodPair.translatedTheta`*: for every $`c : \mathbb{C}^x` and
+$`t, z : \mathbb{C}`, {lean}`(c • L).translatedTheta (c * t) (c * z) = L.translatedTheta t z`. -/
 @[simp]
 theorem translatedTheta_smul (c : ℂˣ) (t z : ℂ) :
     (c • L).translatedTheta ((c : ℂ) * t) ((c : ℂ) * z) = L.translatedTheta t z := by
   simp only [translatedTheta_def, L.form_sigmaSignData_smul c, ← mul_add, L.reducedSigma_smul c]
   rw [mul_div_mul_left _ _ c.ne_zero]
 
-/-- **Homothety invariance of twisted translates of `PeriodPair.translatedTheta`**: for every
-`c : ℂˣ` and `t, u, z : ℂ`,
-`(T_{c u} θ_{c • L, c t})(c z) = (T_u θ_{L, t})(z)`. -/
+/-- *Homothety invariance of twisted translates of {name}`PeriodPair.translatedTheta`*: for every
+$`c : \mathbb{C}^x` and $`t, u, z : \mathbb{C}`,
+$`(T_{c u} \theta_{c \cdot L, c t})(c z) = (T_u \theta_{L, t})(z)`. -/
 theorem twistedTranslate_translatedTheta_smul (c : ℂˣ) (t u z : ℂ) :
     (ZLattice.sigmaSignData (c • L).lattice).twistedTranslate ((c : ℂ) * u)
         ((c • L).translatedTheta ((c : ℂ) * t)) ((c : ℂ) * z) =

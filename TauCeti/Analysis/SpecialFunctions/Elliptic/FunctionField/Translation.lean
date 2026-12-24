@@ -10,21 +10,23 @@ public import TauCeti.Analysis.SpecialFunctions.Elliptic.FunctionField.Place
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.FunctionField.ScalarMap
 import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.AlgHom
 
+set_option doc.verso true
+
 /-!
 # Translation under complex uniformization
 
-Under `PeriodPair.functionFieldEquiv`, pullback by translation by the Weierstrass point of
-`s` corresponds to pullback by addition of the class of `s` on the torus. In particular, a
+Under {name}`PeriodPair.functionFieldEquiv`, pullback by translation by the Weierstrass point of
+$`s` corresponds to pullback by addition of the class of $`s` on the torus. In particular, a
 translation multiplier computed on an elliptic function computes the multiplier of the
 corresponding rational function. This permits the evaluation of the divisor definition of
 the Weil pairing using analytic functions.
 
-The sign follows from `WeierstrassCurve.Affine.translation_smul_pointEquivDegreeOnePlace`:
-the automorphism moves the place at `P(z + s)` to the place at `P(z)`.
+The sign follows from {name}`WeierstrassCurve.Affine.translation_smul_pointEquivDegreeOnePlace`:
+the automorphism moves the place at $`P(z + s)` to the place at $`P(z)`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.8 and VI.3.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.8 and VI.3.
 -/
 
 public section
@@ -37,8 +39,8 @@ variable (L : PeriodPair)
 
 local notation "mk" => Quotient.mk (AddAction.orbitRel L.lattice ℂ)
 
-/-- The function field comparison intertwines algebraic translation by `P(s)` with analytic
-translation by the class of `s`, including at poles. -/
+/-- The function field comparison intertwines algebraic translation by $`P(s)` with analytic
+translation by the class of {lean}`s`, including at poles. -/
 @[simp]
 theorem functionFieldEquiv_translation (s : ℂ) (f : L.weierstrassCurve.toAffine.FunctionField) :
     L.functionFieldEquiv (translation L.weierstrassCurve.toAffine

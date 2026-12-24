@@ -10,15 +10,19 @@ public import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Carlson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphy of Carlson's third integral in its fourth argument
 
-For fixed nodes `x ∈ slitPlane ∪ {0}` and `y, z ∈ slitPlane`, Carlson's integral
-`R_J(x, y, z, p)` is holomorphic for `p ∈ slitPlane`. Its derivative is obtained by
-replacing the last factor `(t + p)⁻¹` by `-(t + p)⁻²` in the defining integral.
-The derivative integral converges absolutely, including when the first node is zero.
-Symmetry in the first three nodes allows the zero node to occur in any position.
+For fixed nodes {forward_lean (ns := Complex)}`x ∈ slitPlane ∪ {0}` and
+{forward_lean (ns := Complex)}`y ∈ slitPlane ∧ z ∈ slitPlane`, Carlson's integral $`R_J(x, y, z, p)`
+is holomorphic for {forward_lean (ns := Complex)}`p ∈ slitPlane`. Its derivative is obtained by
+replacing the last factor $`(t + p)^{-1}` by $`-(t + p)^{-2}` in the defining integral. The
+derivative integral converges absolutely, including when the first node is zero. Symmetry in the
+first three nodes allows the zero node to occur in any position.
 
 This is the parameter dependence needed when using the third symmetric integral in
 elliptic integral identities. The already integrable first-kind kernel dominates both
@@ -26,12 +30,12 @@ the integral and its derivative locally uniformly in the fourth argument.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §19.16(ii),
-  <https://dlmf.nist.gov/19.16>.
-* B. C. Carlson, *Special Functions of Applied Mathematics*, Academic Press, 1977,
+* NIST _Digital Library of Mathematical Functions_, §19.16(ii),
+  {url}`https://dlmf.nist.gov/19.16`.
+* B. C. Carlson, _Special Functions of Applied Mathematics_, Academic Press, 1977,
   Chapter 9.
 
-Bastiaan J Braams' `lean-codes`, `Carlson/Elliptic/Standard.lean` at commit `2b8cba1`,
+Bastiaan J Braams' lean-codes repository, file Carlson/Elliptic/Standard.lean at commit 2b8cba1,
 develops the symmetric integrals through the general Carlson R-function. The results here
 instead use the direct improper integral; no proof is ported from that development.
 -/
@@ -42,7 +46,7 @@ open MeasureTheory Set Filter Topology
 
 namespace Complex
 
-/-- The integral obtained by differentiating the fourth-argument kernel of `R_J`
+/-- The integral obtained by differentiating the fourth-argument kernel of $`R_J`
 converges absolutely on its slit-plane domain. -/
 theorem integrableOn_carlsonRJ_fourth_deriv_integrand {x y z p : ℂ}
     (hx : x ∈ slitPlane ∪ {0}) (hy : y ∈ slitPlane) (hz : z ∈ slitPlane)
@@ -64,8 +68,8 @@ theorem integrableOn_carlsonRJ_fourth_deriv_integrand {x y z p : ℂ}
   rw [norm_pow, norm_inv]
   exact pow_le_pow_left₀ (by positivity) (inv_anti₀ hc hlower) 2
 
-/-- Differentiating `R_J` in its fourth argument replaces `(t + p)⁻¹` by
-`-(t + p)⁻²` under the integral sign. The other nodes may include one zero. -/
+/-- Differentiating $`R_J` in its fourth argument replaces $`(t + p)^{-1}` by
+$`-(t + p)^{-2}` under the integral sign. The other nodes may include one zero. -/
 theorem hasDerivAt_carlsonRJ_fourth {x y z p : ℂ}
     (hx : x ∈ slitPlane ∪ {0}) (hy : y ∈ slitPlane) (hz : z ∈ slitPlane)
     (hp : p ∈ slitPlane) :
@@ -115,14 +119,14 @@ theorem hasDerivAt_carlsonRJ_fourth {x y z p : ℂ}
   rw [integral_neg] at hderiv
   simpa only [f, mul_neg, neg_mul] using hderiv.2.const_mul (3 / 2 : ℂ)
 
-/-- For fixed admissible nodes, `R_J` is complex differentiable in its fourth
+/-- For fixed admissible nodes, $`R_J` is complex differentiable in its fourth
 argument throughout the slit plane. -/
 theorem differentiableOn_carlsonRJ_fourth {x y z : ℂ}
     (hx : x ∈ slitPlane ∪ {0}) (hy : y ∈ slitPlane) (hz : z ∈ slitPlane) :
     DifferentiableOn ℂ (carlsonRJ x y z) slitPlane := fun _ hp =>
   (hasDerivAt_carlsonRJ_fourth hx hy hz hp).differentiableAt.differentiableWithinAt
 
-/-- For fixed admissible nodes, `R_J` is holomorphic in its fourth argument
+/-- For fixed admissible nodes, $`R_J` is holomorphic in its fourth argument
 on the slit plane. -/
 theorem analyticOnNhd_carlsonRJ_fourth {x y z : ℂ}
     (hx : x ∈ slitPlane ∪ {0}) (hy : y ∈ slitPlane) (hz : z ∈ slitPlane) :

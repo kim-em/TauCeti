@@ -9,41 +9,52 @@ public import TauCeti.Analysis.SpecialFunctions.Coulomb.RegularSolution
 public import TauCeti.RingTheory.Polynomial.Laguerre.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hydrogenic radial functions
 
-At the energies `ε = -1/n²` with `n > ℓ`, the regular Coulomb function `f(ε, ℓ; r)` of the
-equation `w'' + (ε + 2/r - ℓ(ℓ + 1)/r²) w = 0` is a Laguerre polynomial times
-`(2r)^{ℓ+1} e^{-r/n}`: the first parameter `ℓ + 1 - n` of its Kummer form is a nonpositive
-integer, so the Kummer function terminates (DLMF 13.6.19). The normalised functions
+At the energies $`\varepsilon = -1/n^2` with $`n > \mathcal{l}`, the regular Coulomb function
+$`f(\varepsilon, \mathcal{l}; r)` of the equation
+$`w'' + (\varepsilon + 2/r - \mathcal{l}(\mathcal{l} + 1)/r^2) w = 0` is a Laguerre polynomial times
+$`(2r)^{\mathcal{l}+1} e^{-r/n}`: the first parameter $`\mathcal{l} + 1 - n` of its Kummer form is a
+nonpositive integer, so the Kummer function terminates (DLMF 13.6.19). The normalised functions
 
-`φ_{n,ℓ}(r) = (-1)^{ℓ+1+n} n^{-ℓ-2} ((n - ℓ - 1)!/(n + ℓ)!)^{1/2} (2r)^{ℓ+1} e^{-r/n}`
-`· L^{(2ℓ+1)}_{n-ℓ-1}(2r/n)`
+$`\varphi_{n,\mathcal{l}}(r) = (-1)^{\mathcal{l}+1+n} n^{-\mathcal{l}-2} ((n - \mathcal{l} - 1)!/(n + \mathcal{l})!)^{1/2} (2r)^{\mathcal{l}+1} e^{-r/n}`
+$`\cdot L^{(2\mathcal{l}+1)}_{n-\mathcal{l}-1}(2r/n)`
 
-are the radial factors of the bound states of the hydrogen atom, in units where the energy of
-the `n`-th level is `-1/n²`. They are the functions `s(ε, ℓ; r) = (A(ε, ℓ)/2)^{1/2} f(ε, ℓ; r)` of
-DLMF 33.14.9 at `ε = -1/n²`, rescaled by `(-1)^{ℓ+1+n} (2/n³)^{1/2}` (DLMF 33.14.14).
+are the radial factors of the bound states of the hydrogen atom, in units where the energy of the
+$`n`-th level is $`-1/n^2`. They are the functions
+$`s(\varepsilon, \mathcal{l}; r) = (A(\varepsilon, \mathcal{l})/2)^{1/2} f(\varepsilon, \mathcal{l}; r)`
+of DLMF 33.14.9 at $`\varepsilon = -1/n^2`, rescaled by $`(-1)^{\mathcal{l}+1+n} (2/n^3)^{1/2}`
+(DLMF 33.14.14).
 
 ## Main declarations
 
-* `TauCeti.coulombEnergyA_neg_inv_sq`: `A(-1/n², ℓ) = (n + ℓ)!/((n - ℓ - 1)! n^{2ℓ+1})` for
-  `ℓ < n`.
-* `TauCeti.coulombEnergyF_neg_inv_sq_eq_laguerre`: the Laguerre form of `f(-1/n², ℓ; r)`.
-* `TauCeti.hydrogenRadial`: the hydrogenic radial function `φ_{n,ℓ}`.
-* `TauCeti.hydrogenRadial_eq`: `φ_{n,ℓ} = (-1)^{ℓ+1+n} (2/n³)^{1/2} (A/2)^{1/2} f(-1/n², ℓ; ·)`
+* {forward}`TauCeti.coulombEnergyA_neg_inv_sq`:
+  $`A(-1/n^2, \mathcal{l}) = (n + \mathcal{l})!/((n - \mathcal{l} - 1)! n^{2\mathcal{l}+1})` for
+  $`\mathcal{l} < n`.
+* {forward}`TauCeti.coulombEnergyF_neg_inv_sq_eq_laguerre`: the Laguerre form of
+  $`f(-1/n^2, \mathcal{l}; r)`.
+* {forward}`TauCeti.hydrogenRadial`: the hydrogenic radial function $`\varphi_{n,\mathcal{l}}`.
+* {forward}`TauCeti.hydrogenRadial_eq`:
+  $`\varphi_{n,\mathcal{l}} = (-1)^{\mathcal{l}+1+n} (2/n^3)^{1/2} (A/2)^{1/2} f(-1/n^2, \mathcal{l}; \cdot)`
   (DLMF 33.14.14).
-* `TauCeti.hydrogenRadial_equation`: the radial equation
-  `φ_{n,ℓ}'' = -(-1/n² + 2/r - ℓ(ℓ + 1)/r²) φ_{n,ℓ}` for `ℓ < n` and `r ≠ 0`.
-* `TauCeti.hydrogenRadial_one_zero`, `TauCeti.hydrogenRadial_two_zero`,
-  `TauCeti.hydrogenRadial_two_one`: the states `φ_{1,0}`, `φ_{2,0}` and `φ_{2,1}` in closed form.
+* {forward}`TauCeti.hydrogenRadial_equation`: the radial equation
+  $`\varphi_{n,\mathcal{l}}'' = -(-1/n^2 + 2/r - \mathcal{l}(\mathcal{l} + 1)/r^2) \varphi_{n,\mathcal{l}}`
+  for $`\mathcal{l} < n` and $`r \ne 0`.
+* {forward}`TauCeti.hydrogenRadial_one_zero`, {forward}`TauCeti.hydrogenRadial_two_zero`,
+  {forward}`TauCeti.hydrogenRadial_two_one`: the states $`\varphi_{1,0}`, $`\varphi_{2,0}` and
+  $`\varphi_{2,1}` in closed form.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§33.14](https://dlmf.nist.gov/33.14) and
+* _NIST Digital Library of Mathematical Functions_, [§33.14](https://dlmf.nist.gov/33.14) and
   [13.6.19](https://dlmf.nist.gov/13.6#E19).
-* H. Buchholz, *The Confluent Hypergeometric Function*, Springer, 1969, Appendix I, B, no. 1.
-* B. C. Hall, *Quantum Theory for Mathematicians*, Springer, 2013, §18.3, Theorem 18.3.
+* H. Buchholz, _The Confluent Hypergeometric Function_, Springer, 1969, Appendix I, B, no. 1.
+* B. C. Hall, _Quantum Theory for Mathematicians_, Springer, 2013, §18.3, Theorem 18.3.
 -/
 
 public section
@@ -55,8 +66,10 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- At the bound-state energy `ε = -1/n²` with `ℓ < n`, the product of DLMF 33.14.11 is
-`A(-1/n², ℓ) = ∏_{k=1}^{ℓ} (1 - k²/n²) = (n + ℓ)!/((n - ℓ - 1)! n^{2ℓ+1})`. -/
+/-- At the bound-state energy $`\varepsilon = -1/n^2` with $`\mathcal{l} < n`, the product of DLMF
+33.14.11 is
+$`A(-1/n^2, \mathcal{l}) = \prod_{k=1}^{\mathcal{l}} (1 - k^2/n^2) = (n + \mathcal{l})!/((n - \mathcal{l} - 1)! n^{2\mathcal{l}+1})`.
+-/
 theorem coulombEnergyA_neg_inv_sq {n ℓ : ℕ} (hℓ : ℓ < n) :
     coulombEnergyA (-1 / (n : ℝ) ^ 2) ℓ =
       ((n + ℓ)! : ℝ) / ((n - ℓ - 1)! * (n : ℝ) ^ (2 * ℓ + 1)) := by
@@ -79,9 +92,10 @@ theorem coulombEnergyA_neg_inv_sq {n ℓ : ℕ} (hℓ : ℓ < n) :
   push_cast
   field_simp
 
-/-- **The Laguerre form of `f` at the bound-state energies** (DLMF 33.14.4 with 13.6.19): for
-`ℓ < n`,
-`f(-1/n², ℓ; r) = (n - ℓ - 1)!/(n + ℓ)! · (2r)^{ℓ+1} e^{-r/n} L^{(2ℓ+1)}_{n-ℓ-1}(2r/n)`. -/
+/-- *The Laguerre form of $`f` at the bound-state energies* (DLMF 33.14.4 with 13.6.19): for
+$`\mathcal{l} < n`,
+$`f(-1/n^2, \mathcal{l}; r) = (n - \mathcal{l} - 1)!/(n + \mathcal{l})! \cdot (2r)^{\mathcal{l}+1} e^{-r/n} L^{(2\mathcal{l}+1)}_{n-\mathcal{l}-1}(2r/n)`.
+-/
 theorem coulombEnergyF_neg_inv_sq_eq_laguerre {n ℓ : ℕ} (hℓ : ℓ < n) (r : ℝ) :
     coulombEnergyF (-1 / (n : ℝ) ^ 2) ℓ r =
       ((n - ℓ - 1)! : ℝ) / (n + ℓ)! * (2 * r) ^ (ℓ + 1) * Real.exp (-r / n) *
@@ -122,18 +136,19 @@ theorem coulombEnergyF_neg_inv_sq_eq_laguerre {n ℓ : ℕ} (hℓ : ℓ < n) (r 
   field_simp
 
 /-- The hydrogenic radial function (DLMF 33.14.14)
-`φ_{n,ℓ}(r) = (-1)^{ℓ+1+n} n^{-ℓ-2} ((n - ℓ - 1)!/(n + ℓ)!)^{1/2} (2r)^{ℓ+1} e^{-r/n}`
-`· L^{(2ℓ+1)}_{n-ℓ-1}(2r/n)`, with the generalized Laguerre polynomial `Polynomial.laguerre`.
-For `ℓ < n` it is the radial factor of the hydrogen bound state of energy `-1/n²` and angular
-momentum `ℓ`, and it is the multiple `(-1)^{ℓ+1+n} (2/n³)^{1/2} (A(-1/n², ℓ)/2)^{1/2}` of the
-regular Coulomb function `f(-1/n², ℓ; ·)` (`TauCeti.hydrogenRadial_eq`); the values for `n ≤ ℓ`
-are junk values. -/
+$`\varphi_{n,\mathcal{l}}(r) = (-1)^{\mathcal{l}+1+n} n^{-\mathcal{l}-2} ((n - \mathcal{l} - 1)!/(n + \mathcal{l})!)^{1/2} (2r)^{\mathcal{l}+1} e^{-r/n}`
+$`\cdot L^{(2\mathcal{l}+1)}_{n-\mathcal{l}-1}(2r/n)`, with the generalized Laguerre polynomial
+{name}`Polynomial.laguerre`. For $`\mathcal{l} < n` it is the radial factor of the hydrogen bound
+state of energy $`-1/n^2` and angular momentum {lean}`ℓ`, and it is the multiple
+$`(-1)^{\mathcal{l}+1+n} (2/n^3)^{1/2} (A(-1/n^2, \mathcal{l})/2)^{1/2}` of the regular Coulomb
+function $`f(-1/n^2, \mathcal{l}; \cdot)` ({forward}`TauCeti.hydrogenRadial_eq`); the values for
+$`n \le \mathcal{l}` are junk values. -/
 def hydrogenRadial (n ℓ : ℕ) (r : ℝ) : ℝ :=
   (-1) ^ (ℓ + 1 + n) / (n : ℝ) ^ (ℓ + 2) *
       Real.sqrt (((n - ℓ - 1)! : ℝ) / ((n + ℓ)! : ℝ)) * (2 * r) ^ (ℓ + 1) * Real.exp (-r / n) *
     (laguerre (2 * (ℓ : ℝ) + 1) (n - ℓ - 1)).eval (2 * r / n)
 
-/-- The defining formula of `TauCeti.hydrogenRadial`. -/
+/-- The defining formula of {name}`TauCeti.hydrogenRadial`. -/
 theorem hydrogenRadial_def (n ℓ : ℕ) (r : ℝ) :
     hydrogenRadial n ℓ r =
       (-1) ^ (ℓ + 1 + n) / (n : ℝ) ^ (ℓ + 2) *
@@ -141,15 +156,16 @@ theorem hydrogenRadial_def (n ℓ : ℕ) (r : ℝ) :
           Real.exp (-r / n) *
         (laguerre (2 * (ℓ : ℝ) + 1) (n - ℓ - 1)).eval (2 * r / n) := (rfl)
 
-/-- The hydrogenic radial functions vanish at the origin: `φ_{n,ℓ}(0) = 0`, from the factor
-`(2r)^{ℓ+1}`. -/
+/-- The hydrogenic radial functions vanish at the origin: $`\varphi_{n,\mathcal{l}}(0) = 0`, from
+the factor $`(2r)^{\mathcal{l}+1}`. -/
 @[simp]
 theorem hydrogenRadial_zero (n ℓ : ℕ) : hydrogenRadial n ℓ 0 = 0 := by
   simp [hydrogenRadial_def]
 
-/-- **The hydrogenic radial functions as Coulomb functions** (DLMF 33.14.14): for `ℓ < n`,
-`φ_{n,ℓ} = (-1)^{ℓ+1+n} (2/n³)^{1/2} s(-1/n², ℓ; ·)` with
-`s(ε, ℓ; r) = (A(ε, ℓ)/2)^{1/2} f(ε, ℓ; r)` of DLMF 33.14.9. -/
+/-- *The hydrogenic radial functions as Coulomb functions* (DLMF 33.14.14): for $`\mathcal{l} < n`,
+$`\varphi_{n,\mathcal{l}} = (-1)^{\mathcal{l}+1+n} (2/n^3)^{1/2} s(-1/n^2, \mathcal{l}; \cdot)` with
+$`s(\varepsilon, \mathcal{l}; r) = (A(\varepsilon, \mathcal{l})/2)^{1/2} f(\varepsilon, \mathcal{l}; r)`
+of DLMF 33.14.9. -/
 theorem hydrogenRadial_eq {n ℓ : ℕ} (hℓ : ℓ < n) (r : ℝ) :
     hydrogenRadial n ℓ r =
       (-1) ^ (ℓ + 1 + n) * Real.sqrt (2 / (n : ℝ) ^ 3) *
@@ -174,9 +190,9 @@ theorem hydrogenRadial_eq {n ℓ : ℕ} (hℓ : ℓ < n) (r : ℝ) :
   field_simp
   rw [Real.sqrt_sq hx.le]
 
-/-- **The radial equation of the hydrogenic functions**: for `ℓ < n` and `r ≠ 0`,
-`φ_{n,ℓ}''(r) = -(-1/n² + 2/r - ℓ(ℓ + 1)/r²) φ_{n,ℓ}(r)`, the Coulomb equation of
-`TauCeti.coulombEnergyF_equation` at the energy `-1/n²`. -/
+/-- *The radial equation of the hydrogenic functions*: for $`\mathcal{l} < n` and $`r \ne 0`,
+$`\varphi_{n,\mathcal{l}}''(r) = -(-1/n^2 + 2/r - \mathcal{l}(\mathcal{l} + 1)/r^2) \varphi_{n,\mathcal{l}}(r)`,
+the Coulomb equation of {name}`TauCeti.coulombEnergyF_equation` at the energy $`-1/n^2`. -/
 theorem hydrogenRadial_equation {n ℓ : ℕ} (hℓ : ℓ < n) {r : ℝ} (hr : r ≠ 0) :
     deriv (deriv (hydrogenRadial n ℓ)) r =
       -(-1 / (n : ℝ) ^ 2 + 2 / r - (ℓ : ℝ) * (ℓ + 1) / r ^ 2) * hydrogenRadial n ℓ r := by
@@ -189,15 +205,15 @@ theorem hydrogenRadial_equation {n ℓ : ℕ} (hℓ : ℓ < n) {r : ℝ} (hr : r
     Real.sqrt (coulombEnergyA (-1 / (n : ℝ) ^ 2) ℓ / 2) *
       coulombEnergyF_equation (-1 / (n : ℝ) ^ 2) ℓ hr
 
-/-- The regular Coulomb function at the ground-state energy: `f(-1, 0; r) = 2r e^{-r}`. -/
+/-- The regular Coulomb function at the ground-state energy: $`f(-1, 0; r) = 2r e^{-r}`. -/
 theorem coulombEnergyF_neg_one_zero (r : ℝ) : coulombEnergyF (-1) 0 r = 2 * r * Real.exp (-r) := by
   simpa using coulombEnergyF_neg_inv_sq_eq_laguerre (n := 1) (ℓ := 0) one_pos r
 
-/-- The ground state: `φ_{1,0}(r) = 2r e^{-r}`. -/
+/-- The ground state: $`\varphi_{1,0}(r) = 2r e^{-r}`. -/
 theorem hydrogenRadial_one_zero (r : ℝ) : hydrogenRadial 1 0 r = 2 * r * Real.exp (-r) := by
   simp [hydrogenRadial_def]
 
-/-- The `2s` state: `φ_{2,0}(r) = -r e^{-r/2} (1 - r/2)/√2`. -/
+/-- The $`2s` state: $`\varphi_{2,0}(r) = -r e^{-r/2} (1 - r/2)/\sqrt{2}`. -/
 theorem hydrogenRadial_two_zero (r : ℝ) :
     hydrogenRadial 2 0 r = -(r * Real.exp (-r / 2) * (1 - r / 2)) / Real.sqrt 2 := by
   simp only [hydrogenRadial_def, Nat.cast_ofNat, Nat.cast_zero, mul_zero, zero_add,
@@ -206,7 +222,7 @@ theorem hydrogenRadial_two_zero (r : ℝ) :
   field_simp
   ring
 
-/-- The `2p` state: `φ_{2,1}(r) = r² e^{-r/2}/(2√6)`. -/
+/-- The $`2p` state: $`\varphi_{2,1}(r) = r^2 e^{-r/2}/(2\sqrt{6})`. -/
 theorem hydrogenRadial_two_one (r : ℝ) :
     hydrogenRadial 2 1 r = r ^ 2 * Real.exp (-r / 2) / (2 * Real.sqrt 6) := by
   simp only [hydrogenRadial_def, Nat.cast_ofNat, Nat.cast_one, Nat.reduceAdd, Nat.reduceSub,

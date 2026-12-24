@@ -13,57 +13,62 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Carlson's symmetric elliptic integrals of the third kind and `R_D`
+# Carlson's symmetric elliptic integrals of the third kind and $`R_D`
 
 This file defines Carlson's symmetric elliptic integral of the third kind (DLMF 19.16.2)
 
-`R_J(x, y, z, p) = (3/2) ∫₀^∞ (t + x)^(-1/2) (t + y)^(-1/2) (t + z)^(-1/2) (t + p)⁻¹ dt`
+$`R_J(x, y, z, p) = \frac{3}{2} \int_0^\infty (t + x)^{-1/2} (t + y)^{-1/2} (t + z)^{-1/2} (t + p)^{-1} \, dt`
 
-for complex `x, y, z, p`, with the principal branch of each factor `(t + x) ^ (-1/2 : ℂ)`, together
-with its degenerate case `R_D(x, y, z) = R_J(x, y, z, z)` (DLMF 19.16.5), a symmetric integral of
-the second kind. In Carlson's normal form of Legendre's integrals, `R_D` carries the incomplete
-integral of the second kind and `R_J` the incomplete integral of the third kind.
+for complex $`x, y, z, p`, with the principal branch of each factor $`(t + x)^{-1/2 : \mathbb{C}}`,
+together with its degenerate case $`R_D(x, y, z) = R_J(x, y, z, z)` (DLMF 19.16.5), a symmetric
+integral of the second kind. In Carlson's normal form of Legendre's integrals, $`R_D` carries the
+incomplete integral of the second kind and $`R_J` the incomplete integral of the third kind.
 
-The integral defining `R_J` converges absolutely when `x, y, z` lie in `Complex.slitPlane ∪ {0}`,
-at most one of them is `0`, and `p ∈ Complex.slitPlane`. Since `R_J` is symmetric in its first
-three arguments, the convergence theorem `Complex.integrableOn_carlsonRJ_integrand` is stated with
-the possibly vanishing argument in the first position. This is the domain on which the API below
-is supported; wherever the integrand fails to be integrable, the Bochner integral is totalized to
-`0`, and so is `carlsonRJ`.
+The integral defining $`R_J` converges absolutely when $`x, y, z` lie in
+{lean}`Complex.slitPlane ∪ {0}`, at most one of them is $`0`, and
+{forward_lean}`p ∈ Complex.slitPlane`. Since $`R_J` is symmetric in its first three arguments, the
+convergence theorem {forward}`Complex.integrableOn_carlsonRJ_integrand` is stated with the possibly
+vanishing argument in the first position. This is the domain on which the API below is supported;
+wherever the integrand fails to be integrable, the Bochner integral is totalized to $`0`, and so is
+{forward (full := Complex.carlsonRJ)}`carlsonRJ`.
 
 ## Main results
 
-* `Complex.carlsonRJ`, `Complex.carlsonRD` — the integrals `R_J` and `R_D`.
-* `Complex.integrableOn_carlsonRJ_integrand`, `Complex.integrableOn_carlsonRD_integrand` —
-  absolute convergence of the defining integrals of `R_J` and `R_D`.
-* `Complex.carlsonRJ_comm_left`, `Complex.carlsonRJ_comm_right` — `R_J` is
-  symmetric in its first three arguments; `Complex.carlsonRD_comm` — `R_D` is symmetric
+* {forward}`Complex.carlsonRJ`, {forward}`Complex.carlsonRD` — the integrals $`R_J` and $`R_D`.
+* {forward}`Complex.integrableOn_carlsonRJ_integrand`,
+  {forward}`Complex.integrableOn_carlsonRD_integrand` — absolute convergence of the defining
+  integrals of $`R_J` and $`R_D`.
+* {forward}`Complex.carlsonRJ_comm_left`, {forward}`Complex.carlsonRJ_comm_right` — $`R_J` is
+  symmetric in its first three arguments; {forward}`Complex.carlsonRD_comm` — $`R_D` is symmetric
   in its first two.
-* `Complex.carlsonRD_eq_integral` — the defining integral of `R_D`,
-  `(3/2) ∫₀^∞ (t + x)^(-1/2) (t + y)^(-1/2) (t + z)^(-3/2) dt` (DLMF 19.16.5).
-* `Complex.carlsonRJ_ofReal_mul`, `Complex.carlsonRD_ofReal_mul` — homogeneity of
-  degree `-3/2` under positive real scaling.
-* `Complex.carlsonRJ_self`, `Complex.carlsonRD_self` — the diagonal values
-  `R_J(x, x, x, x) = R_D(x, x, x) = x^(-3/2)`.
-* `Complex.sub_mul_carlsonRD_self_left`, `Complex.two_mul_sub_mul_carlsonRD_self_right` —
-  evaluation of `R_D(y, y, x)` and `R_D(x, y, y)` in terms of `R_C(x, y)`
-  (DLMF 19.20.21, 19.20.20).
-* `Complex.carlsonRJ_pos`, `Complex.carlsonRD_pos` — `R_J` and `R_D` are positive
-  real numbers at nonnegative real arguments, at most one of the symmetric ones zero.
+* {forward}`Complex.carlsonRD_eq_integral` — the defining integral of $`R_D`,
+  $`\frac{3}{2} \int_0^\infty (t + x)^{-1/2} (t + y)^{-1/2} (t + z)^{-3/2} \, dt` (DLMF 19.16.5).
+* {forward}`Complex.carlsonRJ_ofReal_mul`, {forward}`Complex.carlsonRD_ofReal_mul` — homogeneity of
+  degree $`-3/2` under positive real scaling.
+* {forward}`Complex.carlsonRJ_self`, {forward}`Complex.carlsonRD_self` — the diagonal values
+  $`R_J(x, x, x, x) = R_D(x, x, x) = x^{-3/2}`.
+* {forward}`Complex.sub_mul_carlsonRD_self_left`,
+  {forward}`Complex.two_mul_sub_mul_carlsonRD_self_right` — evaluation of $`R_D(y, y, x)` and
+  $`R_D(x, y, y)` in terms of $`R_C(x, y)` (DLMF 19.20.21, 19.20.20).
+* {forward}`Complex.carlsonRJ_pos`, {forward}`Complex.carlsonRD_pos` — $`R_J` and $`R_D` are
+  positive real numbers at nonnegative real arguments, at most one of the symmetric ones zero.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §19.16 and §19.20(iv),
-  <https://dlmf.nist.gov/19.16> and <https://dlmf.nist.gov/19.20> (19.20.20–19.20.21 evaluate
-  `R_D(x, y, y)` and `R_D(x, x, z)` in terms of `R_C`).
-* B. C. Carlson, *Special Functions of Applied Mathematics*, Academic Press, 1977, Chapter 9.
-* B. C. Carlson, Numerical computation of real or complex elliptic integrals, *Numer. Algorithms*
+* NIST _Digital Library of Mathematical Functions_, §19.16 and §19.20(iv),
+  {url}`https://dlmf.nist.gov/19.16` and {url}`https://dlmf.nist.gov/19.20` (19.20.20–19.20.21
+  evaluate $`R_D(x, y, y)` and $`R_D(x, x, z)` in terms of $`R_C`).
+* B. C. Carlson, _Special Functions of Applied Mathematics_, Academic Press, 1977, Chapter 9.
+* B. C. Carlson, Numerical computation of real or complex elliptic integrals, _Numer. Algorithms_
   10 (1995), 13–26.
 
-B. Braams' `lean-codes` (<https://github.com/bjbraams/lean-codes>) formalizes Carlson's book,
-including `R_J` and `R_D`, on top of Carlson's general `R`-function, a Dirichlet average over a
+B. Braams' lean-codes ({url}`https://github.com/bjbraams/lean-codes`) formalizes Carlson's book,
+including $`R_J` and $`R_D`, on top of Carlson's general $`R`-function, a Dirichlet average over a
 simplex. This file instead works directly from the integral definition above and is not ported
 from it.
 -/
@@ -75,40 +80,43 @@ open scoped ComplexOrder
 
 namespace Complex
 
-/-- **Carlson's symmetric elliptic integral of the third kind** (DLMF 19.16.2):
-`R_J(x, y, z, p) = (3/2) ∫₀^∞ (t + x)^(-1/2) (t + y)^(-1/2) (t + z)^(-1/2) (t + p)⁻¹ dt`, with
-principal complex powers of each factor.
+/-- *Carlson's symmetric elliptic integral of the third kind* (DLMF 19.16.2):
+$`R_J(x, y, z, p) = \frac{3}{2} \int_0^\infty (t + x)^{-1/2} (t + y)^{-1/2} (t + z)^{-1/2} (t + p)^{-1} \, dt`,
+with principal complex powers of each factor.
 
-The integral converges when `x, y, z ∈ slitPlane ∪ {0}` with at most one of them `0` and
-`p ∈ slitPlane` (`integrableOn_carlsonRJ_integrand`). This is the supported domain; where the
-integrand is not integrable, the value is the totalized Bochner integral `0`. -/
+The integral converges when $`x, y, z \in` {lean}`slitPlane ∪ {0}` with at most one of them $`0` and
+{lean}`p ∈ slitPlane` ({forward}`integrableOn_carlsonRJ_integrand`). This is the supported domain;
+where the integrand is not integrable, the value is the totalized Bochner integral $`0`. -/
 noncomputable def carlsonRJ (x y z p : ℂ) : ℂ :=
   (3 / 2 : ℂ) * ∫ t in Ioi (0 : ℝ),
     ((t : ℂ) + x) ^ (-(1 / 2) : ℂ) * ((t : ℂ) + y) ^ (-(1 / 2) : ℂ) *
       ((t : ℂ) + z) ^ (-(1 / 2) : ℂ) * ((t : ℂ) + p)⁻¹
 
-/-- **Carlson's symmetric elliptic integral of the second kind** `R_D(x, y, z) = R_J(x, y, z, z)`
+/-- *Carlson's symmetric elliptic integral of the second kind* $`R_D(x, y, z) = R_J(x, y, z, z)`
 (DLMF 19.16.5). Its integral form
-`(3/2) ∫₀^∞ (t + x)^(-1/2) (t + y)^(-1/2) (t + z)^(-3/2) dt` is `carlsonRD_eq_integral`. -/
+$`\frac{3}{2} \int_0^\infty (t + x)^{-1/2} (t + y)^{-1/2} (t + z)^{-3/2} \, dt` is
+{forward}`carlsonRD_eq_integral`. -/
 noncomputable def carlsonRD (x y z : ℂ) : ℂ :=
   carlsonRJ x y z z
 
-/-- The defining integral of `carlsonRJ`. -/
+/-- The defining integral of {name}`carlsonRJ`. -/
 theorem carlsonRJ_def (x y z p : ℂ) :
     carlsonRJ x y z p = (3 / 2 : ℂ) * ∫ t in Ioi (0 : ℝ),
       ((t : ℂ) + x) ^ (-(1 / 2) : ℂ) * ((t : ℂ) + y) ^ (-(1 / 2) : ℂ) *
         ((t : ℂ) + z) ^ (-(1 / 2) : ℂ) * ((t : ℂ) + p)⁻¹ :=
   (rfl)
 
-/-- `carlsonRD` is the degenerate case `R_D(x, y, z) = R_J(x, y, z, z)` of `carlsonRJ`. -/
+/-- {name}`carlsonRD` is the degenerate case $`R_D(x, y, z) = R_J(x, y, z, z)` of {name}`carlsonRJ`.
+-/
 theorem carlsonRD_def (x y z : ℂ) : carlsonRD x y z = carlsonRJ x y z z :=
   (rfl)
 
 /-! ### Convergence -/
 
-/-- **Convergence of `R_J`.** The integrand of `carlsonRJ x y z p` is integrable on `(0, ∞)` when
-`x ∈ slitPlane ∪ {0}` and `y, z, p ∈ slitPlane`. By symmetry of the integrand in `x, y, z` this
-covers every argument triple in `slitPlane ∪ {0}` with at most one zero entry. -/
+/-- *Convergence of $`R_J`.* The integrand of {lean}`carlsonRJ x y z p` is integrable on
+$`(0, \infty)` when {lean}`x ∈ slitPlane ∪ {0}` and $`y, z, p \in` {name}`slitPlane`. By symmetry of
+the integrand in $`x, y, z` this covers every argument triple in {lean}`slitPlane ∪ {0}` with at
+most one zero entry. -/
 theorem integrableOn_carlsonRJ_integrand {x y z p : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane) (hz : z ∈ slitPlane) (hp : p ∈ slitPlane) :
     IntegrableOn (fun t : ℝ => ((t : ℂ) + x) ^ (-(1 / 2) : ℂ) * ((t : ℂ) + y) ^ (-(1 / 2) : ℂ) *
@@ -149,9 +157,9 @@ theorem integrableOn_carlsonRJ_integrand {x y z p : ℂ} (hx : x ∈ slitPlane �
         mul_le_mul h123 (hCp t ht.le) (norm_nonneg _) ((by positivity : (0 : ℝ) ≤ _).trans h123)
     _ = _ := by ring
 
-/-- **Convergence of `R_D`.** The integrand `t ↦ (t + x)^(-1/2) (t + y)^(-1/2) (t + z)^(-3/2)` of
-`carlsonRD_eq_integral` is integrable on `(0, ∞)` when `x ∈ slitPlane ∪ {0}` and
-`y, z ∈ slitPlane`. -/
+/-- *Convergence of $`R_D`.* The integrand $`t \mapsto (t + x)^{-1/2} (t + y)^{-1/2} (t + z)^{-3/2}`
+of {forward}`carlsonRD_eq_integral` is integrable on $`(0, \infty)` when {lean}`x ∈ slitPlane ∪ {0}`
+and $`y, z \in` {name}`slitPlane`. -/
 theorem integrableOn_carlsonRD_integrand {x y z : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane) (hz : z ∈ slitPlane) :
     IntegrableOn (fun t : ℝ => ((t : ℂ) + x) ^ (-(1 / 2) : ℂ) *
@@ -164,27 +172,27 @@ theorem integrableOn_carlsonRD_integrand {x y z : ℂ} (hx : x ∈ slitPlane ∪
 
 /-! ### Symmetry -/
 
-/-- `R_J` is symmetric in its first two arguments. -/
+/-- $`R_J` is symmetric in its first two arguments. -/
 theorem carlsonRJ_comm_left (x y z p : ℂ) : carlsonRJ x y z p = carlsonRJ y x z p := by
   simp only [carlsonRJ_def]
   congr 2
   funext t
   ring
 
-/-- `R_J` is symmetric in its second and third arguments. Together with `carlsonRJ_comm_left`,
-`R_J` is symmetric in its first three arguments. -/
+/-- $`R_J` is symmetric in its second and third arguments. Together with
+{name}`carlsonRJ_comm_left`, $`R_J` is symmetric in its first three arguments. -/
 theorem carlsonRJ_comm_right (x y z p : ℂ) : carlsonRJ x y z p = carlsonRJ x z y p := by
   simp only [carlsonRJ_def]
   congr 2
   funext t
   ring
 
-/-- `R_D` is symmetric in its first two arguments. -/
+/-- $`R_D` is symmetric in its first two arguments. -/
 theorem carlsonRD_comm (x y z : ℂ) : carlsonRD x y z = carlsonRD y x z :=
   carlsonRJ_comm_left x y z z
 
-/-- **The integral form of `R_D`** (DLMF 19.16.5):
-`R_D(x, y, z) = (3/2) ∫₀^∞ (t + x)^(-1/2) (t + y)^(-1/2) (t + z)^(-3/2) dt`. -/
+/-- *The integral form of $`R_D`* (DLMF 19.16.5):
+$`R_D(x, y, z) = \frac{3}{2} \int_0^\infty (t + x)^{-1/2} (t + y)^{-1/2} (t + z)^{-3/2} \, dt`. -/
 theorem carlsonRD_eq_integral (x y z : ℂ) :
     carlsonRD x y z = (3 / 2 : ℂ) * ∫ t in Ioi (0 : ℝ),
       ((t : ℂ) + x) ^ (-(1 / 2) : ℂ) * ((t : ℂ) + y) ^ (-(1 / 2) : ℂ) *
@@ -197,9 +205,9 @@ theorem carlsonRD_eq_integral (x y z : ℂ) :
 
 /-! ### Homogeneity -/
 
-/-- **Homogeneity of `R_J`.** For real `l > 0`,
-`R_J(l x, l y, l z, l p) = l^(-3/2) R_J(x, y, z, p)`. No hypothesis on `x, y, z, p` is needed: the
-substitution `t = l s` identifies the two integrals whether or not they converge. -/
+/-- *Homogeneity of $`R_J`.* For real $`l > 0`,
+$`R_J(l x, l y, l z, l p) = l^{-3/2} R_J(x, y, z, p)`. No hypothesis on $`x, y, z, p` is needed: the
+substitution $`t = l s` identifies the two integrals whether or not they converge. -/
 theorem carlsonRJ_ofReal_mul {l : ℝ} (hl : 0 < l) (x y z p : ℂ) :
     carlsonRJ (l * x) (l * y) (l * z) (l * p) = (l : ℂ) ^ (-(3 / 2) : ℂ) * carlsonRJ x y z p := by
   have hl0 : (l : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hl.ne'
@@ -227,14 +235,15 @@ theorem carlsonRJ_ofReal_mul {l : ℝ} (hl : 0 < l) (x y z p : ℂ) :
   rw [carlsonRJ_def, carlsonRJ_def, ← h, hfun, integral_const_mul, Complex.real_smul]
   field_simp
 
-/-- **Homogeneity of `R_D`.** For real `l > 0`, `R_D(l x, l y, l z) = l^(-3/2) R_D(x, y, z)`. -/
+/-- *Homogeneity of $`R_D`.* For real $`l > 0`, $`R_D(l x, l y, l z) = l^{-3/2} R_D(x, y, z)`. -/
 theorem carlsonRD_ofReal_mul {l : ℝ} (hl : 0 < l) (x y z : ℂ) :
     carlsonRD (l * x) (l * y) (l * z) = (l : ℂ) ^ (-(3 / 2) : ℂ) * carlsonRD x y z :=
   carlsonRJ_ofReal_mul hl x y z z
 
 /-! ### Diagonal values -/
 
-/-- **The diagonal value of `R_J`**: `R_J(x, x, x, x) = x^(-3/2)` for `x` in the slit plane. -/
+/-- *The diagonal value of $`R_J`*: $`R_J(x, x, x, x) = x^{-3/2}` for {lean}`x` in the slit plane.
+-/
 @[simp]
 theorem carlsonRJ_self {x : ℂ} (hx : x ∈ slitPlane) : carlsonRJ x x x x = x ^ (-(3 / 2) : ℂ) := by
   have hmem (t : ℝ) (ht : 0 ≤ t) : (t : ℂ) + x ∈ slitPlane :=
@@ -273,15 +282,15 @@ theorem carlsonRJ_self {x : ℂ} (hx : x ∈ slitPlane) : carlsonRJ x x x x = x 
   simp only [Complex.ofReal_zero, zero_add]
   ring
 
-/-- **The diagonal value of `R_D`**: `R_D(x, x, x) = x^(-3/2)` for `x` in the slit plane. -/
+/-- *The diagonal value of $`R_D`*: $`R_D(x, x, x) = x^{-3/2}` for {lean}`x` in the slit plane. -/
 @[simp]
 theorem carlsonRD_self {x : ℂ} (hx : x ∈ slitPlane) : carlsonRD x x x = x ^ (-(3 / 2) : ℂ) :=
   carlsonRJ_self hx
 
-/-! ### Degenerate values of `R_D` -/
+/-! ### Degenerate values of $`R_D` -/
 
-/-- **Degenerate `R_D` in terms of `R_C`** (DLMF 19.20.21): for `x, y ∈ slitPlane`,
-`(y - x) R_D(y, y, x) = 3 (x^(-1/2) - R_C(x, y))`. -/
+/-- *Degenerate $`R_D` in terms of $`R_C`* (DLMF 19.20.21): for $`x, y \in` {name}`slitPlane`,
+$`(y - x) R_D(y, y, x) = 3 (x^{-1/2} - R_C(x, y))`. -/
 theorem sub_mul_carlsonRD_self_left {x y : ℂ} (hx : x ∈ slitPlane) (hy : y ∈ slitPlane) :
     (y - x) * carlsonRD y y x = 3 * (x ^ (-(1 / 2) : ℂ) - carlsonRC x y) := by
   have hint_diag := integrableOn_carlsonRF_integrand (Or.inl hx) hx hx
@@ -317,9 +326,9 @@ theorem sub_mul_carlsonRD_self_left {x y : ℂ} (hx : x ∈ slitPlane) (hy : y �
     integral_sub hint_diag hint_rc, ← carlsonRF_self hx, carlsonRF_def, carlsonRC_eq_integral]
   ring
 
-/-- **Degenerate `R_D` in terms of `R_C`, second case** (DLMF 19.20.20): for
-`x ∈ slitPlane ∪ {0}` and `y ∈ slitPlane`,
-`2 (y - x) R_D(x, y, y) = 3 (R_C(x, y) - x^(1/2) y⁻¹)`. -/
+/-- *Degenerate $`R_D` in terms of $`R_C`, second case* (DLMF 19.20.20): for
+{lean}`x ∈ slitPlane ∪ {0}` and {lean}`y ∈ slitPlane`,
+$`2 (y - x) R_D(x, y, y) = 3 (R_C(x, y) - x^{1/2} y^{-1})`. -/
 theorem two_mul_sub_mul_carlsonRD_self_right {x y : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane) :
     2 * (y - x) * carlsonRD x y y = 3 * (carlsonRC x y - x ^ (1 / 2 : ℂ) * y⁻¹) := by
@@ -344,9 +353,10 @@ theorem two_mul_sub_mul_carlsonRD_self_right {x y : ℂ} (hx : x ∈ slitPlane �
 
 /-! ### Real arguments -/
 
-/-- **`R_J` is positive at real arguments**: for real `x ≥ 0` and `y, z, p > 0`, `R_J(x, y, z, p)`
-is a positive real number (in the order `ComplexOrder`, so its imaginary part is `0`). By symmetry,
-any one of the first three arguments may be the one that vanishes. -/
+/-- *$`R_J` is positive at real arguments*: for real $`x \ge 0` and $`y, z, p > 0`,
+$`R_J(x, y, z, p)` is a positive real number (in the order {name}`Complex.partialOrder` of the
+ComplexOrder scope, so its imaginary part is $`0`). By symmetry, any one of the first three
+arguments may be the one that vanishes. -/
 theorem carlsonRJ_pos {x y z p : ℝ} (hx : 0 ≤ x) (hy : 0 < y) (hz : 0 < z) (hp : 0 < p) :
     0 < carlsonRJ x y z p := by
   set f : ℝ → ℝ := fun t => (t + x) ^ (-(1 / 2) : ℝ) * (t + y) ^ (-(1 / 2) : ℝ) *
@@ -380,9 +390,9 @@ theorem carlsonRJ_pos {x y z p : ℝ} (hx : 0 ≤ x) (hy : 0 < y) (hz : 0 < z) (
   rw [carlsonRJ_def, setIntegral_congr_fun measurableSet_Ioi heq, integral_complex_ofReal]
   norm_num [Complex.pos_iff, hI]
 
-/-- **`R_D` is positive at real arguments**: for real `x ≥ 0` and `y, z > 0`, `R_D(x, y, z)` is a
-positive real number (in the order `ComplexOrder`). By symmetry, either of the first two arguments
-may be the one that vanishes. -/
+/-- *$`R_D` is positive at real arguments*: for real $`x \ge 0` and $`y, z > 0`, $`R_D(x, y, z)` is
+a positive real number (in the order {name}`Complex.partialOrder` of the ComplexOrder scope). By
+symmetry, either of the first two arguments may be the one that vanishes. -/
 theorem carlsonRD_pos {x y z : ℝ} (hx : 0 ≤ x) (hy : 0 < y) (hz : 0 < z) :
     0 < carlsonRD x y z :=
   carlsonRJ_pos hx hy hz hz

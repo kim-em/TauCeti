@@ -12,31 +12,44 @@ import TauCeti.Analysis.Complex.AppellHumbert.Isogeny
 import TauCeti.Analysis.Complex.AppellHumbert.LatticeSigma
 import TauCeti.Analysis.Complex.AppellHumbert.Torsion.Translation
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.TranslatedTheta.Division
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Section transport between translated theta spaces
 
-For period pairs `L`, `L'`, `t, t', z, u, μ ∈ ℂ`, and `σ : ℂ →+* ℂ`,
-`PeriodPair.IsSectionTransport L L' t t' σ z u μ` sends every degree-`m` theta section `f` of
-`(L, t)` to a degree-`m` theta section `g` of `(L', t')` with
-`taylorSeries g 0 = (taylorSeries f 0).map σ` and `g z = μ ^ m * σ (f u)`.
+For period pairs $`L`, $`L'`, $`t, t', z, u, \mu \in \mathbb{C}`, and a ring homomorphism $`\sigma`
+from $`\mathbb{C}` to $`\mathbb{C}`, {forward_lean}`PeriodPair.IsSectionTransport L L' t t' σ z u μ`
+sends every degree-$`m` theta section $`f` of $`(L, t)` to a degree-$`m` theta section $`g` of
+$`(L', t')` with
+{forward_lean}`taylorSeries (g : ℂ → ℂ) 0 = (taylorSeries (f : ℂ → ℂ) 0).map σ` and
+$`g(z) = \mu^m \cdot \sigma(f(u))`.
 
 ## Main definitions and results
 
-* `PeriodPair.IsSectionTransport`, `PeriodPair.isSectionTransport_iff`,
-  `PeriodPair.IsSectionTransport.apply_eq`, `PeriodPair.IsSectionTransport.apply_mul_eq`,
-  `PeriodPair.IsSectionTransport.ne_zero`, `PeriodPair.IsSectionTransport.mem_lattice_iff`,
-  `PeriodPair.IsSectionTransport.taylorSeries_translatedTheta_eq_map`,
-  `PeriodPair.IsSectionTransport.two_mul_mem_iff`.
-* Assuming `2 * t ∈ L.lattice`: `PeriodPair.IsSectionTransport.taylorSeries_reducedSigma_eq_map`,
-  `PeriodPair.IsSectionTransport.apply_mul_eq_zero_iff`, and
-  `PeriodPair.IsSectionTransport.mul_mem_lattice_iff`.
+* {forward}`PeriodPair.IsSectionTransport`, {forward}`PeriodPair.isSectionTransport_iff`,
+  {forward}`PeriodPair.IsSectionTransport.apply_eq`,
+  {forward}`PeriodPair.IsSectionTransport.apply_mul_eq`,
+  {forward}`PeriodPair.IsSectionTransport.ne_zero`,
+  {forward}`PeriodPair.IsSectionTransport.mem_lattice_iff`,
+  {forward}`PeriodPair.IsSectionTransport.taylorSeries_translatedTheta_eq_map`,
+  {forward}`PeriodPair.IsSectionTransport.two_mul_mem_iff`.
+* Assuming that $`2t` lies in the lattice of $`L`:
+  {forward}`PeriodPair.IsSectionTransport.taylorSeries_reducedSigma_eq_map`,
+  {forward}`PeriodPair.IsSectionTransport.apply_mul_eq_zero_iff`, and
+  {forward}`PeriodPair.IsSectionTransport.mul_mem_lattice_iff`.
 
 ## Provenance
 
-The section-transport framework is distilled from `grh/src/Lib/CM/ConjugateCurve.lean` of
-grh-lean (https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from CM lattices to arbitrary period pairs.
+The section-transport framework is distilled from
+[grh/src/Lib/CM/ConjugateCurve.lean][ConjugateCurve] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), generalized from CM lattices to arbitrary period pairs.
+
+[ConjugateCurve]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/ConjugateCurve.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -45,9 +58,9 @@ open TauCeti
 
 namespace PeriodPair
 
-/-- **Section transport along a ring endomorphism.** Every degree-`m` theta function `f` of
-`(L, t)` has a degree-`m` theta function `g` of `(L', t')` whose Taylor series at `0` is `σ`
-applied to that of `f`, with `g z = μ ^ m * σ (f u)`. -/
+/-- *Section transport along a ring endomorphism.* Every degree-$`m` theta function $`f` of
+$`(L, t)` has a degree-$`m` theta function $`g` of $`(L', t')` whose Taylor series at $`0` is
+{lean}`σ` applied to that of $`f`, with $`g(z) = \mu^m \cdot \sigma(f(u))`. -/
 def IsSectionTransport (L L' : PeriodPair) (t t' : ℂ) (σ : ℂ →+* ℂ) (z u μ : ℂ) : Prop :=
   ∀ {m : ℕ} {f : ℂ → ℂ}, f ∈ (m • (ZLattice.sigmaSignData L.lattice +
     AppellHumbertData.ofAddChar ((ZLattice.sigmaSignData L.lattice).riemannChar t))).thetaSpace →
@@ -55,7 +68,7 @@ def IsSectionTransport (L L' : PeriodPair) (t t' : ℂ) (σ : ℂ →+* ℂ) (z 
         ((ZLattice.sigmaSignData L'.lattice).riemannChar t'))).thetaSpace,
       taylorSeries g 0 = PowerSeries.map σ (taylorSeries f 0) ∧ g z = μ ^ m * σ (f u)
 
-/-- Unfolding `PeriodPair.IsSectionTransport`. -/
+/-- Unfolding {name}`PeriodPair.IsSectionTransport`. -/
 theorem isSectionTransport_iff {L L' : PeriodPair} {t t' : ℂ} {σ : ℂ →+* ℂ} {z u μ : ℂ} :
     IsSectionTransport L L' t t' σ z u μ ↔ ∀ {m : ℕ} {f : ℂ → ℂ},
       f ∈ (m • (ZLattice.sigmaSignData L.lattice + AppellHumbertData.ofAddChar
@@ -69,7 +82,7 @@ namespace IsSectionTransport
 
 variable {L L' : PeriodPair} {t t' z u μ : ℂ} {σ : ℂ →+* ℂ}
 
-/-- Direct evaluation of a known entire conjugate section at `z` under a section transport. -/
+/-- Direct evaluation of a known entire conjugate section at {lean}`z` under a section transport. -/
 theorem apply_eq (transport : IsSectionTransport L L' t t' σ z u μ) {m : ℕ} {f g : ℂ → ℂ}
     (hf : f ∈ (m • (ZLattice.sigmaSignData L.lattice +
       AppellHumbertData.ofAddChar ((ZLattice.sigmaSignData L.lattice).riemannChar t))).thetaSpace)
@@ -80,9 +93,10 @@ theorem apply_eq (transport : IsSectionTransport L L' t t' σ z u μ) {m : ℕ} 
   rwa [← Differentiable.eq_of_taylorSeries_eq (a := 0)
     (AppellHumbertData.differentiable_of_mem_thetaSpace hG) hg (hG_ser.trans hfg.symm)]
 
-/-- Evaluation of a rescaled conjugate section at `σ a * z`: if `x ↦ f (a * x)` lies in the
-degree-`k` source theta space, `g` is entire, and `taylorSeries g 0 = (taylorSeries f 0).map σ`,
-then `g (σ a * z) = μ ^ k * σ (f (a * u))`. -/
+/-- Evaluation of a rescaled conjugate section at {lean}`σ a * z`: if {lean}`fun x ↦ f (a * x)` lies
+in the degree-{lean}`k` source theta space, {lean}`g` is entire, and
+{lean}`taylorSeries g 0 = (taylorSeries f 0).map σ`, then
+{lean}`g (σ a * z) = μ ^ k * σ (f (a * u))`. -/
 theorem apply_mul_eq (transport : IsSectionTransport L L' t t' σ z u μ) {a : ℂ} {k : ℕ}
     {f g : ℂ → ℂ}
     (hf_mul : (fun x ↦ f (a * x)) ∈ (k • (ZLattice.sigmaSignData L.lattice +
@@ -106,7 +120,7 @@ theorem apply_mul_eq (transport : IsSectionTransport L L' t t' σ z u μ) {a : �
     rw [taylorSeries_comp_mul_left_zero (hg.analyticAt 0),
       taylorSeries_comp_mul_left_zero (hf.analyticAt 0), hfg, ← PowerSeries.rescale_map]
 
-/-- Any section transport has a nonzero scalar factor `μ ≠ 0`. -/
+/-- Any section transport has a nonzero scalar factor $`\mu \ne 0`. -/
 theorem ne_zero (transport : IsSectionTransport L L' t t' σ z u μ) : μ ≠ 0 := by
   intro hμ0
   have hdim := L.finrank_thetaSpace_nsmul_translatedTheta t two_ne_zero
@@ -134,7 +148,7 @@ theorem ne_zero (transport : IsSectionTransport L L' t t' σ z u μ) : μ ≠ 0 
     _).exists_mem_thetaSpace_nsmul_apply_ne_zero (n := 2) le_rfl z
   exact hhz (by simpa using LinearMap.congr_fun heval ⟨h, hh⟩)
 
-/-- A section transport preserves lattice membership: `t' ∈ L'.lattice ↔ t ∈ L.lattice`. -/
+/-- A section transport preserves lattice membership: {lean}`t' ∈ L'.lattice ↔ t ∈ L.lattice`. -/
 theorem mem_lattice_iff (transport : IsSectionTransport L L' t t' σ z u μ) :
     t' ∈ L'.lattice ↔ t ∈ L.lattice := by
   constructor
@@ -162,7 +176,7 @@ theorem mem_lattice_iff (transport : IsSectionTransport L L' t t' σ z u μ) :
       L.coeff_one_taylorSeries_reducedSigma, map_one] at h1
     exact zero_ne_one h1
 
-/-- A section transport conjugates the Taylor series at `0` of `translatedTheta`. -/
+/-- A section transport conjugates the Taylor series at $`0` of {name}`translatedTheta`. -/
 theorem taylorSeries_translatedTheta_eq_map (transport : IsSectionTransport L L' t t' σ z u μ) :
     taylorSeries (L'.translatedTheta t') 0 =
       PowerSeries.map σ (taylorSeries (L.translatedTheta t) 0) := by
@@ -181,7 +195,7 @@ theorem taylorSeries_translatedTheta_eq_map (transport : IsSectionTransport L L'
       rw [L'.eq_apply_zero_smul_translatedTheta_of_mem_thetaSpace ht' hg, h0, one_smul]
     rwa [hgθ] at hg_ser
 
-/-- A section transport preserves half-periods: `2 * t' ∈ L'.lattice ↔ 2 * t ∈ L.lattice`. -/
+/-- A section transport preserves half-periods: {lean}`2 * t' ∈ L'.lattice ↔ 2 * t ∈ L.lattice`. -/
 theorem two_mul_mem_iff (transport : IsSectionTransport L L' t t' σ z u μ) :
     2 * t' ∈ L'.lattice ↔ 2 * t ∈ L.lattice := by
   rw [L'.two_mul_mem_iff_even_translatedTheta, L.two_mul_mem_iff_even_translatedTheta,
@@ -191,8 +205,8 @@ theorem two_mul_mem_iff (transport : IsSectionTransport L L' t t' σ z u μ) :
   conv_lhs => rw [← map_one σ, ← map_neg σ, PowerSeries.rescale_map]
   exact (PowerSeries.map_injective σ σ.injective).eq_iff
 
-/-- A section transport from a half-period `2 * t ∈ L.lattice` conjugates the Taylor series at `0`
-of `reducedSigma`. -/
+/-- A section transport from a half-period {lean}`2 * t ∈ L.lattice` conjugates the Taylor series at
+$`0` of {name}`reducedSigma`. -/
 theorem taylorSeries_reducedSigma_eq_map (transport : IsSectionTransport L L' t t' σ z u μ)
     (h2t : 2 * t ∈ L.lattice) :
     taylorSeries L'.reducedSigma 0 = PowerSeries.map σ (taylorSeries L.reducedSigma 0) := by
@@ -227,10 +241,11 @@ theorem taylorSeries_reducedSigma_eq_map (transport : IsSectionTransport L L' t 
     L.coeff_one_taylorSeries_reducedSigma, map_one] at h1
   norm_num at h1
 
-/-- **Zero-preservation under section transport.** Under a section transport from `L` to `L'` along
-`σ` matching `z` with `u`, if `2 * t ∈ L.lattice` and `a * L.lattice ⊆ L.lattice`, then an entire
-function `g` whose Taylor series at `0` is `σ` applied to that of a degree-`m` theta section `f`
-of `(L, t)` vanishes at `σ(a) z` if and only if `f` vanishes at `a u`. -/
+/-- *Zero-preservation under section transport.* Under a section transport from {lean}`L` to
+{lean}`L'` along {lean}`σ` matching {lean}`z` with {lean}`u`, if {lean}`2 * t ∈ L.lattice` and
+{lean}`∀ l ∈ L.lattice, a * l ∈ L.lattice`, then an entire function {lean}`g` whose Taylor series at
+$`0` is {lean}`σ` applied to that of a degree-{lean}`m` theta section {lean}`f` of $`(L, t)`
+vanishes at $`\sigma(a) z` if and only if {lean}`f` vanishes at $`a u`. -/
 theorem apply_mul_eq_zero_iff (transport : IsSectionTransport L L' t t' σ z u μ)
     (h2t : 2 * t ∈ L.lattice) {a : ℂ} (ha : ∀ l ∈ L.lattice, a * l ∈ L.lattice) {m : ℕ}
     {f g : ℂ → ℂ}
@@ -265,9 +280,9 @@ theorem apply_mul_eq_zero_iff (transport : IsSectionTransport L L' t t' σ z u �
   rw [hval, mul_eq_zero, pow_eq_zero_iff', map_eq_zero]
   simp [transport.ne_zero]
 
-/-- Under a section transport from `L` to `L'` along `σ` matching `z` with `u`, if
-`2 * t ∈ L.lattice` and `a * L.lattice ⊆ L.lattice`, then `σ(a) z ∈ L'.lattice` if and only if
-`a u ∈ L.lattice`. -/
+/-- Under a section transport from {lean}`L` to {lean}`L'` along {lean}`σ` matching {lean}`z` with
+{lean}`u`, if {lean}`2 * t ∈ L.lattice` and {lean}`∀ l ∈ L.lattice, a * l ∈ L.lattice`, then
+{lean}`σ a * z ∈ L'.lattice` if and only if {lean}`a * u ∈ L.lattice`. -/
 theorem mul_mem_lattice_iff (transport : IsSectionTransport L L' t t' σ z u μ)
     (h2t : 2 * t ∈ L.lattice) {a : ℂ} (ha : ∀ l ∈ L.lattice, a * l ∈ L.lattice) :
     σ a * z ∈ L'.lattice ↔ a * u ∈ L.lattice := by

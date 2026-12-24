@@ -12,6 +12,9 @@ import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.MeasureTheory.Function.JacobianOneDim
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zwegers' error-function kernel
@@ -19,34 +22,36 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Real
 This file defines the two error-function kernels from which Zwegers builds the nonholomorphic
 completions of Appell–Lerch sums and of indefinite theta series:
 
-* the entire function `E(w) = 2 ∫₀ʷ exp (-π t²) dt` (`TauCeti.zwegersE`), the error function
-  rescaled so that its derivative is `2 exp (-π w²)`;
-* the tail `β(t) = ∫_t^∞ u^{-1/2} exp (-π u) du` (`TauCeti.zwegersBeta`).
+* the entire function $`E(w) = 2 \int_0^w \exp(-\pi t^2)\, dt` ({forward}`TauCeti.zwegersE`), the
+  error function rescaled so that its derivative is $`2 \exp(-\pi w^2)`;
+* the tail $`\beta(t) = \int_t^\infty u^{-1/2} \exp(-\pi u)\, du` ({forward}`TauCeti.zwegersBeta`).
 
 On the real line they are the error function and its complement in another normalization:
-`E(x) = erf (√π x)` and `β(t) = erfc (√(π t))`, so that `E(x) = sgn(x) (1 - β(x²))`.
-The completion of a holomorphic `q`-series replaces the sign of a summation index by `E` of a
-real argument, and the tail `β` measures the difference; the Gaussian decay of `β` makes the
-completed series converge.
+$`E(x) = \operatorname{erf}(\sqrt{\pi}(x))` and $`\beta(t) = \operatorname{erfc}(\sqrt{\pi t})`, so
+that $`E(x) = \operatorname{sgn}(x) (1 - \beta(x^2))`. The completion of a holomorphic $`q`-series
+replaces the sign of a summation index by $`E` of a real argument, and the tail $`\beta` measures
+the difference; the Gaussian decay of $`\beta` makes the completed series converge.
 
-The function `E` is defined as Mathlib's `Complex.wedgeIntegral` of the entire Gaussian
-`exp (-π t²)` from `0` to `w` (the primitive of Morera's theorem, due to Jauslin, Kontorovich and
-Nash). Since the Gaussian is entire, `E` is entire with `E' = 2 exp (-π w²)`, and it is the unique
-such function vanishing at `0` (`TauCeti.eq_zwegersE_of_hasDerivAt`); its oddness and its real
-restriction follow from this uniqueness.
+The function $`E` is defined as Mathlib's {name}`Complex.wedgeIntegral` of the entire Gaussian
+$`\exp(-\pi(t^2))` from $`0` to $`w` (the primitive of Morera's theorem, due to Jauslin, Kontorovich
+and Nash). Since the Gaussian is entire, $`E` is entire with $`E' = 2 \exp(-\pi w^2)`, and it is the
+unique such function vanishing at $`0` ({forward}`TauCeti.eq_zwegersE_of_hasDerivAt`); its oddness
+and its real restriction follow from this uniqueness.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_zwegersE`: `E'(w) = 2 exp (-π w²)` for every complex `w`.
-* `TauCeti.zwegersE_neg`: `E` is odd.
-* `TauCeti.zwegersE_ofReal`: `E(x) = erf (√π x)` for real `x`.
-* `TauCeti.zwegersBeta_eq_erfc`: `β(t) = erfc (√(π t))`.
-* `TauCeti.zwegersE_ofReal_eq_sign_mul`: `E(x) = sgn(x) (1 - β(x²))` for real `x`.
-* `TauCeti.zwegersBeta_le_exp_div`: for `x > 0`, `β(x) ≤ exp (-π x) / (π √x)`.
+* {forward}`TauCeti.hasDerivAt_zwegersE`: $`E'(w) = 2 \exp(-\pi w^2)` for every complex $`w`.
+* {forward}`TauCeti.zwegersE_neg`: $`E` is odd.
+* {forward}`TauCeti.zwegersE_ofReal`: $`E(x) = \operatorname{erf}(\sqrt{\pi}(x))` for real $`x`.
+* {forward}`TauCeti.zwegersBeta_eq_erfc`: $`\beta(t) = \operatorname{erfc}(\sqrt{\pi t})`.
+* {forward}`TauCeti.zwegersE_ofReal_eq_sign_mul`: $`E(x) = \operatorname{sgn}(x) (1 - \beta(x^2))`
+  for real $`x`.
+* {forward}`TauCeti.zwegersBeta_le_exp_div`: for $`x > 0`,
+  $`\beta(x) \le \exp(-\pi x) / (\pi \sqrt{x})`.
 
 ## References
 
-* S. Zwegers, *Mock theta functions*, PhD thesis, Utrecht University, 2002, Definition 1.6,
+* S. Zwegers, _Mock theta functions_, PhD thesis, Utrecht University, 2002, Definition 1.6,
   Lemma 1.7 and the proof of Lemma 1.8.
 -/
 
@@ -58,25 +63,25 @@ open MeasureTheory Set Real
 
 namespace TauCeti
 
-/-! ### The entire kernel `E` -/
+/-! ### The entire kernel $`E` -/
 
-/-- Zwegers' error function `E(w) = 2 ∫₀ʷ exp (-π t²) dt`, the integral taken along the wedge
-from `0` to `w` (horizontally to `Re w`, then vertically). Since the integrand is entire, this is
-the primitive of `2 exp (-π t²)` vanishing at `0`; on the real line it is `erf (√π x)`
-(`TauCeti.zwegersE_ofReal`). -/
+/-- Zwegers' error function $`E(w) = 2 \int_0^w \exp(-\pi t^2)\, dt`, the integral taken along the
+wedge from $`0` to {lean}`w` (horizontally to $`\operatorname{Re} w`, then vertically). Since the
+integrand is entire, this is the primitive of $`2 \exp(-\pi t^2)` vanishing at $`0`; on the real
+line it is $`\operatorname{erf}(\sqrt{\pi}(x))` ({forward}`TauCeti.zwegersE_ofReal`). -/
 def zwegersE (w : ℂ) : ℂ :=
   2 * Complex.wedgeIntegral 0 w fun t => Complex.exp (-π * t ^ 2)
 
-/-- The defining wedge integral of `TauCeti.zwegersE`. -/
+/-- The defining wedge integral of {name}`TauCeti.zwegersE`. -/
 theorem zwegersE_def (w : ℂ) :
     zwegersE w = 2 * Complex.wedgeIntegral 0 w fun t => Complex.exp (-π * t ^ 2) := (rfl)
 
-/-- The kernel `E` vanishes at the origin. -/
+/-- The kernel $`E` vanishes at the origin. -/
 @[simp]
 theorem zwegersE_zero : zwegersE 0 = 0 := by
   simp [zwegersE_def, Complex.wedgeIntegral]
 
-/-- The derivative of `E` is `2 exp (-π w²)`. -/
+/-- The derivative of $`E` is $`2 \exp(-\pi w^2)`. -/
 theorem hasDerivAt_zwegersE (w : ℂ) :
     HasDerivAt zwegersE (2 * Complex.exp (-π * w ^ 2)) w := by
   have hf : Differentiable ℂ fun t : ℂ => Complex.exp (-π * t ^ 2) := by fun_prop
@@ -86,21 +91,23 @@ theorem hasDerivAt_zwegersE (w : ℂ) :
       hf.continuous.continuousOn (by simp)
   exact h.const_mul 2
 
-/-- The derivative of `E`, in `deriv` form. -/
+/-- The derivative of $`E`, in {name}`deriv` form. -/
 @[simp]
 theorem deriv_zwegersE : deriv zwegersE = fun w => 2 * Complex.exp (-π * w ^ 2) :=
   funext fun w => (hasDerivAt_zwegersE w).deriv
 
-/-- The kernel `E` is entire. -/
+/-- The kernel $`E` is entire. -/
 @[fun_prop]
 theorem differentiable_zwegersE : Differentiable ℂ zwegersE := fun w =>
   (hasDerivAt_zwegersE w).differentiableAt
 
-/-- The kernel `E` is continuous. -/
+/-- The kernel $`E` is continuous. -/
 @[fun_prop]
 theorem continuous_zwegersE : Continuous zwegersE := differentiable_zwegersE.continuous
 
-/-- `E` is the unique function on `ℂ` with derivative `2 exp (-π w²)` vanishing at `0`. -/
+/-- $`E` is the unique function on $`\mathbb{C}` with derivative $`2 \exp(-\pi w^2)` vanishing at
+$`0`.
+-/
 theorem eq_zwegersE_of_hasDerivAt {f : ℂ → ℂ}
     (hf : ∀ w, HasDerivAt f (2 * Complex.exp (-π * w ^ 2)) w) (h0 : f 0 = 0) :
     f = zwegersE := by
@@ -111,7 +118,7 @@ theorem eq_zwegersE_of_hasDerivAt {f : ℂ → ℂ}
     w 0
   simpa [h0, sub_eq_zero] using h
 
-/-- The kernel `E` is odd. -/
+/-- The kernel $`E` is odd. -/
 @[simp]
 theorem zwegersE_neg (w : ℂ) : zwegersE (-w) = -zwegersE w := by
   have hd (w : ℂ) : HasDerivAt (fun w => -zwegersE (-w)) (2 * Complex.exp (-π * w ^ 2)) w := by
@@ -120,7 +127,7 @@ theorem zwegersE_neg (w : ℂ) : zwegersE (-w) = -zwegersE w := by
     rwa [neg_sq, mul_neg_one, neg_neg] at h
   rw [← congrFun (eq_zwegersE_of_hasDerivAt hd (by simp)) w, neg_neg]
 
-/-- On the real line `E` is the error function: `E(x) = erf (√π x)`. -/
+/-- On the real line $`E` is the error function: $`E(x) = \operatorname{erf}(\sqrt{\pi}(x))`. -/
 theorem zwegersE_ofReal (x : ℝ) : zwegersE x = (Real.erf (√π * x) : ℂ) := by
   have hd (y : ℝ) : HasDerivAt (fun y : ℝ => zwegersE y - (Real.erf (√π * y) : ℂ)) 0 y := by
     have hE := (hasDerivAt_zwegersE y).comp_ofReal
@@ -142,39 +149,39 @@ theorem zwegersE_ofReal (x : ℝ) : zwegersE x = (Real.erf (√π * x) : ℂ) :=
     x 0
   simpa [sub_eq_zero] using h
 
-/-- On the real line `E` takes values in the open unit interval. -/
+/-- On the real line $`E` takes values in the open unit interval. -/
 theorem norm_zwegersE_ofReal_lt_one (x : ℝ) : ‖zwegersE x‖ < 1 := by
   rw [zwegersE_ofReal, Complex.norm_real, Real.norm_eq_abs]
   exact Real.abs_erf_lt_one _
 
-/-- For real `x > 0`, the real part of `E(x)` is positive. -/
+/-- For real $`x > 0`, the real part of $`E(x)` is positive. -/
 theorem zwegersE_ofReal_re_pos {x : ℝ} (hx : 0 < x) : 0 < (zwegersE x).re := by
   rw [zwegersE_ofReal, Complex.ofReal_re]
   exact Real.erf_pos (by positivity)
 
-/-- For real `x < 0`, the real part of `E(x)` is negative. -/
+/-- For real $`x < 0`, the real part of $`E(x)` is negative. -/
 theorem zwegersE_ofReal_re_neg {x : ℝ} (hx : x < 0) : (zwegersE x).re < 0 := by
   rw [zwegersE_ofReal, Complex.ofReal_re, ← Real.erf_zero]
   exact Real.strictMono_erf (mul_neg_of_pos_of_neg (Real.sqrt_pos.2 pi_pos) hx)
 
-/-- On the real line the real part of `E` is less than `1`. -/
+/-- On the real line the real part of $`E` is less than $`1`. -/
 theorem zwegersE_ofReal_re_lt_one (x : ℝ) : (zwegersE x).re < 1 := by
   rw [zwegersE_ofReal, Complex.ofReal_re]
   exact Real.erf_lt_one _
 
-/-! ### The tail `β` -/
+/-! ### The tail $`\beta` -/
 
-/-- Zwegers' tail `β(t) = ∫_t^∞ u^{-1/2} exp (-π u) du`. It equals `erfc (√(π t))`
-(`TauCeti.zwegersBeta_eq_erfc`); for `t < 0` the integrand vanishes on `(t, 0]` and the value is
-`β(0) = 1`. -/
+/-- Zwegers' tail $`\beta(t) = \int_t^\infty u^{-1/2} \exp(-\pi u)\, du`. It equals
+$`\operatorname{erfc}(\sqrt{\pi t})` ({forward}`TauCeti.zwegersBeta_eq_erfc`); for $`t < 0` the
+integrand vanishes on $`(t, 0]` and the value is $`\beta(0) = 1`. -/
 def zwegersBeta (t : ℝ) : ℝ :=
   ∫ u in Ioi t, u ^ (-1 / 2 : ℝ) * rexp (-π * u)
 
-/-- The defining tail integral of `TauCeti.zwegersBeta`. -/
+/-- The defining tail integral of {name}`TauCeti.zwegersBeta`. -/
 theorem zwegersBeta_def (t : ℝ) :
     zwegersBeta t = ∫ u in Ioi t, u ^ (-1 / 2 : ℝ) * rexp (-π * u) := (rfl)
 
-/-- The substitution `u = s² / π` turns the tail integral into a Gaussian tail. -/
+/-- The substitution $`u = s^2 / \pi` turns the tail integral into a Gaussian tail. -/
 private theorem zwegersBeta_eq_erfc_of_nonneg {t : ℝ} (ht : 0 ≤ t) :
     zwegersBeta t = Real.erfc √(π * t) := by
   set a := √(π * t)
@@ -214,8 +221,8 @@ private theorem zwegersBeta_eq_erfc_of_nonneg {t : ℝ} (ht : 0 ≤ t) :
   field_simp
   exact Real.sq_sqrt pi_pos.le
 
-/-- The tail is the complementary error function: `β(t) = erfc (√(π t))`. For `t < 0` both sides
-equal `1`. -/
+/-- The tail is the complementary error function: $`\beta(t) = \operatorname{erfc}(\sqrt{\pi t})`.
+For $`t < 0` both sides equal $`1`. -/
 theorem zwegersBeta_eq_erfc (t : ℝ) : zwegersBeta t = Real.erfc √(π * t) := by
   rcases le_or_gt 0 t with ht | ht
   · exact zwegersBeta_eq_erfc_of_nonneg ht
@@ -226,7 +233,7 @@ theorem zwegersBeta_eq_erfc (t : ℝ) : zwegersBeta t = Real.erfc √(π * t) :=
     (Ioi_subset_Ioi ht.le) fun u hu => ?_
   rw [← Real.inv_sqrt_eq_rpow, Real.sqrt_eq_zero_of_nonpos (not_lt.1 hu.2), inv_zero, zero_mul]
 
-/-- The tail at the origin is the full Gaussian integral: `β(0) = 1`. -/
+/-- The tail at the origin is the full Gaussian integral: $`\beta(0) = 1`. -/
 @[simp]
 theorem zwegersBeta_zero : zwegersBeta 0 = 1 := by
   simp [zwegersBeta_eq_erfc]
@@ -236,13 +243,13 @@ theorem zwegersBeta_pos (t : ℝ) : 0 < zwegersBeta t := by
   rw [zwegersBeta_eq_erfc]
   exact Real.erfc_pos _
 
-/-- The tail is at most `β(0) = 1`. -/
+/-- The tail is at most $`\beta(0) = 1`. -/
 theorem zwegersBeta_le_one (t : ℝ) : zwegersBeta t ≤ 1 := by
   rw [zwegersBeta_eq_erfc, ← Real.erfc_zero]
   exact Real.strictAnti_erfc.antitone (Real.sqrt_nonneg _)
 
-/-- The derivative of the tail is minus its integrand, away from `0`. For `t < 0` both sides
-vanish: `β` is constant there and `t ^ (-1/2) = 0` for Mathlib's power of a negative base. -/
+/-- The derivative of the tail is minus its integrand, away from $`0`. For $`t < 0` both sides
+vanish: $`\beta` is constant there and $`t^{-1/2} = 0` for Mathlib's power of a negative base. -/
 theorem hasDerivAt_zwegersBeta {t : ℝ} (ht : t ≠ 0) :
     HasDerivAt zwegersBeta (-(t ^ (-1 / 2 : ℝ) * rexp (-π * t))) t := by
   rw [show zwegersBeta = fun t => Real.erfc √(π * t) from funext zwegersBeta_eq_erfc]
@@ -262,7 +269,7 @@ theorem hasDerivAt_zwegersBeta {t : ℝ} (ht : t ≠ 0) :
   field_simp
   rw [Real.sq_sqrt pi_pos.le]
 
-/-- **Gaussian tail bound**: for `x > 0`, `β(x) ≤ exp (-π x) / (π √x)`. -/
+/-- *Gaussian tail bound*: for $`x > 0`, $`\beta(x) \le \exp(-\pi x) / (\pi \sqrt{x})`. -/
 theorem zwegersBeta_le_exp_div {x : ℝ} (hx : 0 < x) :
     zwegersBeta x ≤ rexp (-π * x) / (π * √x) := by
   have hexp : IntegrableOn (fun u : ℝ => rexp (-π * u)) (Ioi x) :=
@@ -288,7 +295,8 @@ theorem zwegersBeta_le_exp_div {x : ℝ} (hx : 0 < x) :
       have hx' : √x ≠ 0 := by positivity
       field_simp
 
-/-- On the real line `E` and `β` are related by `E(x) = sgn(x) (1 - β(x²))`, with `sgn 0 = 0`. -/
+/-- On the real line $`E` and $`\beta` are related by
+$`E(x) = \operatorname{sgn}(x) (1 - \beta(x^2))`, with $`\operatorname{sgn} 0 = 0`. -/
 theorem zwegersE_ofReal_eq_sign_mul (x : ℝ) :
     zwegersE x = (Real.sign x * (1 - zwegersBeta (x ^ 2)) : ℝ) := by
   rw [zwegersE_ofReal, zwegersBeta_eq_erfc, Real.erfc_def, Real.sqrt_mul pi_pos.le,

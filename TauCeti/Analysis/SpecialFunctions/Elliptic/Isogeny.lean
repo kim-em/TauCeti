@@ -21,57 +21,67 @@ import TauCeti.Analysis.Meromorphic.Derivation
 import TauCeti.Analysis.SpecialFunctions.Elliptic.FunctionField.Germ
 import TauCeti.Analysis.SpecialFunctions.Elliptic.FunctionField.Place
 import TauCeti.Analysis.SpecialFunctions.Elliptic.LatticeClassification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isogenies of Weierstrass curves induced by lattice maps
 
-For a nonzero complex scalar with `c Λ ⊆ Λ'`, `PeriodPair.scalarIsogeny` realizes multiplication
-by `c` on the complex tori as an algebraic isogeny. Its function-field pullback is
-`PeriodPair.scalarFunctionFieldHom` and its action on complex points is `PeriodPair.scalarPointHom`.
-The degree is the index `d = [Λ' : c Λ]`, and the dual is induced by `d / c`.
-For `c = 1`, the lattice inclusion induces the quotient map of tori with dual induced by `d`.
-The pullback of the invariant differential is multiplication by `c`, as in the uniformizing
-coordinate.
+For a nonzero complex scalar with $`c \Lambda \subseteq \Lambda'`,
+{forward}`PeriodPair.scalarIsogeny` realizes multiplication by $`c` on the complex tori as an
+algebraic isogeny. Its function-field pullback is {name}`PeriodPair.scalarFunctionFieldHom` and its
+action on complex points is {name}`PeriodPair.scalarPointHom`. The degree is the index
+$`d = [\Lambda' : c \Lambda]`, and the dual is induced by $`d / c`. For $`c = 1`, the lattice
+inclusion induces the quotient map of tori with dual induced by $`d`. The pullback of the invariant
+differential is multiplication by $`c`, as in the uniformizing coordinate.
 
-`PeriodPair.weierstrassPoint_mem_ker_scalarIsogeny_iff` identifies the kernel under
-uniformization with `(c⁻¹ Λ') / Λ`, which is `Λ' / Λ` for a lattice inclusion (`c = 1`).
-By `PeriodPair.existsUnique_comp_scalarIsogeny_eq_iff`, an isogeny from `E_Λ` to a complex
-elliptic curve factors uniquely through the scalar isogeny exactly when it kills this subgroup.
+{forward}`PeriodPair.weierstrassPoint_mem_ker_scalarIsogeny_iff` identifies the kernel under
+uniformization with $`(c^{-1} \Lambda') / \Lambda`, which is $`\Lambda' / \Lambda` for a lattice
+inclusion ($`c = 1`). By {forward}`PeriodPair.existsUnique_comp_scalarIsogeny_eq_iff`, an isogeny
+from $`E_{\Lambda}` to a complex elliptic curve factors uniquely through the scalar isogeny exactly
+when it kills this subgroup.
 
-Conversely, every isogeny `ψ : E_Λ → E_{Λ'}` is a scalar isogeny, of a unique scalar. The kernel of
-`ψ` is `M / Λ` for a lattice `M ⊇ Λ`, so `ψ` differs from the quotient isogeny `E_Λ → E_M` by an
-isogeny of degree one `E_M → E_{Λ'}`. That is a change of variables between lattice curves, hence
-the rescaling by its scaling factor `u`, with `Λ' = u M`. Allowing the scalar `0`, the morphisms
-`E_Λ → E_{Λ'}` are therefore the maps `PeriodPair.scalarHom α` of the `α ∈ ℂ` with `α Λ ⊆ Λ'`,
-additively in `α` and compatibly with composition. For `Λ' = Λ` this identifies the endomorphism
-ring of `E_Λ` with the multiplier ring `L.lattice.leftOrder = {α ∈ ℂ | α Λ ⊆ Λ}`, the degree of the
-endomorphism of `α` being `|α|²`.
+Conversely, every isogeny $`\psi : E_{\Lambda} \to E_{\Lambda'}` is a scalar isogeny, of a unique
+scalar. The kernel of $`\psi` is $`M / \Lambda` for a lattice $`M \supseteq \Lambda`, so $`\psi`
+differs from the quotient isogeny $`E_{\Lambda} \to E_M` by an isogeny of degree one
+$`E_M \to E_{\Lambda'}`. That is a change of variables between lattice curves, hence the rescaling
+by its scaling factor $`u`, with $`\Lambda' = u M`. Allowing the scalar $`0`, the morphisms
+$`E_{\Lambda} \to E_{\Lambda'}` are therefore the maps {forward_lean}`PeriodPair.scalarHom α` of the
+$`\alpha \in \mathbb{C}` with $`\alpha \Lambda \subseteq \Lambda'`, additively in $`\alpha` and
+compatibly with composition. For $`\Lambda' = \Lambda` this identifies the endomorphism ring of
+$`E_{\Lambda}` with the multiplier ring
+$`\{\alpha \in \mathbb{C} \mid \alpha \Lambda \subseteq \Lambda\}`, the degree of the endomorphism
+of $`\alpha` being $`|\alpha|^2`.
 
 ## Main results
 
-* `PeriodPair.exists_mem_lattice_iff_toPointHom_eq_zero`: the kernel of an isogeny out of `E_Λ`
-  is `M / Λ` for a lattice `M`.
-* `PeriodPair.variableChangeIsogeny_eq_scalarIsogeny`: a change of variables between lattice
-  curves is the scalar isogeny of its scaling factor.
-* `PeriodPair.exists_ker_toPointHom_scalarIsogeny_one_eq`: every finite subgroup of the points
-  of `E_Λ` is the kernel of the isogeny induced by a lattice inclusion `Λ ⊆ M`.
-* `PeriodPair.exists_scalarIsogeny_eq`, `PeriodPair.scalarIsogeny_inj`,
-  `PeriodPair.existsUnique_scalarIsogeny`: every isogeny `E_Λ → E_{Λ'}` is a scalar isogeny, of a
-  unique scalar.
-* `PeriodPair.exists_scalarHom_eq`, `PeriodPair.scalarHom_inj`, `PeriodPair.scalarHom_add`,
-  `PeriodPair.scalarHom_comp`: the morphisms `E_Λ → E_{Λ'}` correspond to the `α` with
-  `α Λ ⊆ Λ'`.
-* `PeriodPair.leftOrderEquivHom`: the ring isomorphism from the multiplier ring of `Λ` onto the
-  endomorphism ring of `E_Λ`, with `PeriodPair.degree_leftOrderEquivHom`: the endomorphism of
-  `α` has degree `|α|²`.
+* {forward}`PeriodPair.exists_mem_lattice_iff_toPointHom_eq_zero`: the kernel of an isogeny out of
+  $`E_{\Lambda}` is $`M / \Lambda` for a lattice $`M`.
+* {forward}`PeriodPair.variableChangeIsogeny_eq_scalarIsogeny`: a change of variables between
+  lattice curves is the scalar isogeny of its scaling factor.
+* {forward}`PeriodPair.exists_ker_toPointHom_scalarIsogeny_one_eq`: every finite subgroup of the
+  points of $`E_{\Lambda}` is the kernel of the isogeny induced by a lattice inclusion
+  $`\Lambda \subseteq M`.
+* {forward}`PeriodPair.exists_scalarIsogeny_eq`, {forward}`PeriodPair.scalarIsogeny_inj`,
+  {forward}`PeriodPair.existsUnique_scalarIsogeny`: every isogeny $`E_{\Lambda} \to E_{\Lambda'}` is
+  a scalar isogeny, of a unique scalar.
+* {forward}`PeriodPair.exists_scalarHom_eq`, {forward}`PeriodPair.scalarHom_inj`,
+  {forward}`PeriodPair.scalarHom_add`, {forward}`PeriodPair.scalarHom_comp`: the morphisms
+  $`E_{\Lambda} \to E_{\Lambda'}` correspond to the $`\alpha` with
+  $`\alpha \Lambda \subseteq \Lambda'`.
+* {forward}`PeriodPair.leftOrderEquivHom`: the ring isomorphism from the multiplier ring of
+  $`\Lambda` onto the endomorphism ring of $`E_{\Lambda}`, with
+  {forward}`PeriodPair.degree_leftOrderEquivHom`: the endomorphism of $`\alpha` has degree
+  $`|\alpha|^2`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.4.10–11
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.4.10–11
   (the kernel and factorization of separable isogenies).
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.4.12
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.4.12
   (comparison of quotients with the same kernel).
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VI.4, in particular
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VI.4, in particular
   Theorem VI.4.1 (isogenies of complex tori are scalar maps).
 -/
 
@@ -93,7 +103,8 @@ private theorem isEquiv_comap_scalarFunctionFieldHom (z : ℂ) :
     valuation_pointEquivDegreeOnePlace_weierstrassPoint_le_one_iff,
     functionFieldEquiv_scalarFunctionFieldHom, affineComap_apply_mk, add_zero]
 
-/-- The isogeny of Weierstrass curves induced by `z ↦ c z` for `c Λ ⊆ Λ'`. -/
+/-- The isogeny of Weierstrass curves induced by $`z \mapsto c z` for
+$`c \Lambda \subseteq \Lambda'`. -/
 def scalarIsogeny : Isogeny L.weierstrassCurve.toAffine L'.weierstrassCurve.toAffine where
   pullback := (scalarFunctionFieldHom c h).comp
     (IsScalarTower.toAlgHom ℂ L'.weierstrassCurve.toAffine.CoordinateRing
@@ -111,7 +122,8 @@ theorem scalarIsogeny_pullback :
       (IsScalarTower.toAlgHom ℂ L'.weierstrassCurve.toAffine.CoordinateRing
         L'.weierstrassCurve.toAffine.FunctionField) := (rfl)
 
-/-- The pullback on function fields is precomposition with multiplication by `c` on the torus. -/
+/-- The pullback on function fields is precomposition with multiplication by {lean}`c` on the torus.
+-/
 @[simp]
 theorem fieldPullback_scalarIsogeny :
     (scalarIsogeny c h).fieldPullback = scalarFunctionFieldHom c h :=
@@ -125,15 +137,15 @@ theorem pointMap_ofIsogeny_scalarIsogeny (P : L.weierstrassCurve.toAffine.Point)
   rw [scalarPointHom_weierstrassPoint, Hom.pointMap_ofIsogeny_eq_iff, fieldPullback_scalarIsogeny]
   exact isEquiv_comap_scalarFunctionFieldHom c h z
 
-/-- The induced homomorphism of point groups sends `P(z)` to `P'(c z)`. -/
+/-- The induced homomorphism of point groups sends $`P(z)` to $`P'(c z)`. -/
 @[simp]
 theorem toPointHom_scalarIsogeny :
     (scalarIsogeny c h).toPointHom = scalarPointHom c h := by
   ext P
   rw [← Hom.pointMap_ofIsogeny_eq_toPointHom, pointMap_ofIsogeny_scalarIsogeny]
 
-/-- For `c ≠ 0` with `c Λ ⊆ Λ'`, the point represented by `z` lies in the kernel of the
-scalar isogeny exactly when `c z ∈ Λ'`. -/
+/-- For $`c \ne 0` with $`c \Lambda \subseteq \Lambda'`, the point represented by {lean}`z` lies in
+the kernel of the scalar isogeny exactly when $`c z \in \Lambda'`. -/
 -- Use the lattice test before `Isogeny.mem_ker_iff` expands membership into translation invariance.
 @[simp high]
 theorem weierstrassPoint_mem_ker_scalarIsogeny_iff (z : ℂ) :
@@ -142,9 +154,9 @@ theorem weierstrassPoint_mem_ker_scalarIsogeny_iff (z : ℂ) :
   rw [mem_ker_iff_toPointHom_eq_zero, toPointHom_scalarIsogeny, ← AddMonoidHom.mem_ker,
     weierstrassPoint_mem_ker_scalarPointHom_iff]
 
-/-- For `c ≠ 0` with `c Λ ⊆ Λ'`, an isogeny from `E_Λ` to a complex elliptic curve factors
-uniquely through the isogeny induced by `z ↦ c z` if and only if it kills every point
-`P_Λ(z)` with `c z ∈ Λ'`. -/
+/-- For $`c \ne 0` with $`c \Lambda \subseteq \Lambda'`, an isogeny from $`E_{\Lambda}` to a complex
+elliptic curve factors uniquely through the isogeny induced by $`z \mapsto c z` if and only if it
+kills every point $`P_{\Lambda}(z)` with $`c z \in \Lambda'`. -/
 theorem existsUnique_comp_scalarIsogeny_eq_iff {W : WeierstrassCurve.Affine ℂ} [W.IsElliptic]
     (ψ : Isogeny L.weierstrassCurve.toAffine W) :
     (∃! χ : Isogeny L'.weierstrassCurve.toAffine W, χ.comp (scalarIsogeny c h) = ψ) ↔
@@ -154,7 +166,7 @@ theorem existsUnique_comp_scalarIsogeny_eq_iff {W : WeierstrassCurve.Affine ℂ}
     L.weierstrassPoint_surjective.forall]
   simp only [weierstrassPoint_mem_ker_scalarIsogeny_iff, ψ.mem_ker_iff_toPointHom_eq_zero]
 
-/-- The degree is the index of `c Λ` in `Λ'`. -/
+/-- The degree is the index of $`c \Lambda` in $`\Lambda'`. -/
 @[simp]
 theorem degree_scalarIsogeny :
     (scalarIsogeny c h).degree =
@@ -181,7 +193,8 @@ theorem scalarIsogeny_comp {L'' : PeriodPair} (d : ℂˣ)
   rw [← Hom.ofIsogeny_comp_ofIsogeny, Hom.comp_pointMap]
   simp
 
-/-- The dual is the scalar isogeny of `d / c`, where `d = [Λ' : c Λ]` is the degree. -/
+/-- The dual is the scalar isogeny of $`d / c`, where $`d = [\Lambda' : c \Lambda]` is the degree.
+-/
 theorem dual_scalarIsogeny :
     (scalarIsogeny c h).dual =
       scalarIsogeny (Units.mk0
@@ -196,7 +209,7 @@ theorem dual_scalarIsogeny :
   simpa only [Units.val_mk0, AddMonoidHom.comp_apply, AddMonoidHom.nsmul_apply,
     AddMonoidHom.id_apply] using (DFunLike.congr_fun (scalarPointHom_dual_comp c h) P).symm
 
-/-- For a lattice inclusion of index `n`, the dual sends `P'(z)` to `P(n z)`. -/
+/-- For a lattice inclusion of index $`n`, the dual sends $`P'(z)` to $`P(n z)`. -/
 theorem pointMap_ofIsogeny_dual_scalarIsogeny_one_weierstrassPoint
     (hle : L.lattice ≤ L'.lattice) (z : ℂ) :
     (Hom.ofIsogeny (scalarIsogeny (L := L) (L' := L') 1
@@ -206,8 +219,8 @@ theorem pointMap_ofIsogeny_dual_scalarIsogeny_one_weierstrassPoint
 
 open KaehlerDifferential
 
-/-- Multiplication by `c` pulls the invariant differential back to `c` times the invariant
-differential, corresponding to `d(c z) = c dz` on the universal cover. -/
+/-- Multiplication by {lean}`c` pulls the invariant differential back to {lean}`c` times the
+invariant differential, corresponding to $`d(c z) = c \, dz` on the universal cover. -/
 @[simp]
 theorem pullbackDifferential_scalarIsogeny_invariantDifferential :
     (scalarIsogeny c h).pullbackDifferential (invariantDifferential L'.weierstrassCurve.toAffine) =
@@ -249,9 +262,9 @@ section Classification
 
 open WeierstrassCurve
 
-/-- **A change of variables between lattice curves is a scalar isogeny**: if `C` takes `E_Λ` to
-`E_{Λ'}`, then `Λ' = u Λ` for the scaling factor `u` of `C`, and the isogeny of `C` is the scalar
-isogeny of `u`. -/
+/-- *A change of variables between lattice curves is a scalar isogeny*: if {lean}`C` takes
+$`E_{\Lambda}` to $`E_{\Lambda'}`, then $`\Lambda' = u \Lambda` for the scaling factor $`u` of
+{lean}`C`, and the isogeny of {lean}`C` is the scalar isogeny of $`u`. -/
 theorem variableChangeIsogeny_eq_scalarIsogeny {C : VariableChange ℂ}
     (hC : C • L.weierstrassCurve = L'.weierstrassCurve) :
     (variableChangeIsogeny C hC :
@@ -271,9 +284,9 @@ theorem variableChangeIsogeny_eq_scalarIsogeny {C : VariableChange ℂ}
   rw [Point.coe_addEquivVariableChange_symm]
   exact cast_eq_iff_heq.mpr key.2
 
-/-- **The kernel lattice of an isogeny.** For an isogeny `ψ` out of `E_Λ`, the `z ∈ ℂ` with
-`ψ(P(z)) = 0` form the lattice of a period pair `M`, so that the kernel of `ψ` is `M / Λ` under
-uniformization. -/
+/-- *The kernel lattice of an isogeny.* For an isogeny {lean}`ψ` out of $`E_{\Lambda}`, the
+$`z \in \mathbb{C}` with $`\psi(P(z)) = 0` form the lattice of a period pair $`M`, so that the
+kernel of {lean}`ψ` is $`M / \Lambda` under uniformization. -/
 theorem exists_mem_lattice_iff_toPointHom_eq_zero {W : Affine ℂ} [W.IsElliptic]
     (ψ : Isogeny L.weierstrassCurve.toAffine W) :
     ∃ M : PeriodPair, ∀ z, z ∈ M.lattice ↔ ψ.toPointHom (L.weierstrassPoint z) = 0 := by
@@ -295,9 +308,9 @@ theorem exists_mem_lattice_iff_toPointHom_eq_zero {W : Affine ℂ} [W.IsElliptic
   obtain ⟨M, hM⟩ := Submodule.exists_periodPair_lattice_eq_of_le_of_le hle hsub
   exact ⟨M, fun z ↦ by rw [hM, hmem]⟩
 
-/-- **Every isogeny of complex tori is a scalar isogeny** (Silverman VI.4.1): for every isogeny
-`ψ : E_Λ → E_{Λ'}` there is `c ∈ ℂˣ` with `c Λ ⊆ Λ'` such that `ψ` is the isogeny induced by
-`z ↦ c z`. -/
+/-- *Every isogeny of complex tori is a scalar isogeny* (Silverman VI.4.1): for every isogeny
+$`\psi : E_{\Lambda} \to E_{\Lambda'}` there is $`c \in \mathbb{C}^x` with
+$`c \Lambda \subseteq \Lambda'` such that {lean}`ψ` is the isogeny induced by $`z \mapsto c z`. -/
 theorem exists_scalarIsogeny_eq
     (ψ : Isogeny L.weierstrassCurve.toAffine L'.weierstrassCurve.toAffine) :
     ∃ (c : ℂˣ) (h : ∀ z ∈ L.lattice, (c : ℂ) * z ∈ L'.lattice), scalarIsogeny c h = ψ := by
@@ -317,7 +330,7 @@ theorem exists_scalarIsogeny_eq
   rw [variableChangeIsogeny_eq_scalarIsogeny (L := M) hC, scalarIsogeny_comp] at hψ
   exact ⟨_, _, hψ⟩
 
-/-- **The scalar of a scalar isogeny is determined by the isogeny**: it is the factor by which the
+/-- *The scalar of a scalar isogeny is determined by the isogeny*: it is the factor by which the
 isogeny pulls back the invariant differential. -/
 theorem scalarIsogeny_inj {c d : ℂˣ} (hc : ∀ z ∈ L.lattice, (c : ℂ) * z ∈ L'.lattice)
     (hd : ∀ z ∈ L.lattice, (d : ℂ) * z ∈ L'.lattice) :
@@ -371,8 +384,9 @@ end Classification
 
 section Hom
 
-/-- The morphism `E_Λ → E_{Λ'}` induced by `z ↦ α z` for `α Λ ⊆ Λ'`: the scalar isogeny of `α`
-when `α ≠ 0`, and the zero morphism when `α = 0`. -/
+/-- The morphism $`E_{\Lambda} \to E_{\Lambda'}` induced by $`z \mapsto \alpha z` for
+$`\alpha \Lambda \subseteq \Lambda'`: the scalar isogeny of {lean}`α` when $`\alpha \ne 0`, and the
+zero morphism when $`\alpha = 0`. -/
 def scalarHom (α : ℂ) (h : ∀ z ∈ L.lattice, α * z ∈ L'.lattice) :
     Hom L.weierstrassCurve.toAffine L'.weierstrassCurve.toAffine :=
   if hα : α = 0 then 0 else Hom.ofIsogeny (scalarIsogeny (Units.mk0 α hα) h)
@@ -382,12 +396,12 @@ theorem scalarHom_of_ne_zero {α : ℂ} (hα : α ≠ 0) (h : ∀ z ∈ L.lattic
     scalarHom α h = Hom.ofIsogeny (scalarIsogeny (Units.mk0 α hα) h) := by
   simp [scalarHom, hα]
 
-/-- The morphism of the scalar `0` is the zero morphism. -/
+/-- The morphism of the scalar $`0` is the zero morphism. -/
 @[simp]
 theorem scalarHom_zero : scalarHom (L := L) (L' := L') 0 (fun z _ ↦ by simp) = 0 := by
   simp [scalarHom]
 
-/-- The morphism of `α` acts on points by the scalar map `P(z) ↦ P'(α z)`. -/
+/-- The morphism of {lean}`α` acts on points by the scalar map $`P(z) \mapsto P'(\alpha z)`. -/
 @[simp]
 theorem pointMap_scalarHom (α : ℂ) (h : ∀ z ∈ L.lattice, α * z ∈ L'.lattice)
     (P : L.weierstrassCurve.toAffine.Point) :
@@ -397,7 +411,8 @@ theorem pointMap_scalarHom (α : ℂ) (h : ∀ z ∈ L.lattice, α * z ∈ L'.la
   · rw [scalarHom_of_ne_zero hα]
     exact pointMap_ofIsogeny_scalarIsogeny (Units.mk0 α hα) h P
 
-/-- The degree of the morphism of a nonzero scalar `α` is the index of `α Λ` in `Λ'`. -/
+/-- The degree of the morphism of a nonzero scalar {lean}`α` is the index of $`\alpha \Lambda` in
+$`\Lambda'`. -/
 @[simp]
 theorem degree_scalarHom {α : ℂ} (hα : α ≠ 0) (h : ∀ z ∈ L.lattice, α * z ∈ L'.lattice) :
     (scalarHom α h).degree =
@@ -407,12 +422,12 @@ theorem degree_scalarHom {α : ℂ} (hα : α ≠ 0) (h : ∀ z ∈ L.lattice, �
   -- is `α` by definition (`Units.val_mk0`).
   exact degree_scalarIsogeny _ _
 
-/-- The morphism of a unit `c` is the scalar isogeny of `c`. -/
+/-- The morphism of a unit {lean}`c` is the scalar isogeny of {lean}`c`. -/
 theorem scalarHom_coe_units (c : ℂˣ) (h : ∀ z ∈ L.lattice, (c : ℂ) * z ∈ L'.lattice) :
     scalarHom (c : ℂ) h = Hom.ofIsogeny (scalarIsogeny c h) :=
   Hom.ext_pointMap fun P ↦ by rw [pointMap_scalarHom, pointMap_ofIsogeny_scalarIsogeny]
 
-/-- The morphism of `α` sends `P(z)` to `P'(α z)`. -/
+/-- The morphism of {lean}`α` sends $`P(z)` to $`P'(\alpha z)`. -/
 theorem pointMap_scalarHom_weierstrassPoint (α : ℂ) (h : ∀ z ∈ L.lattice, α * z ∈ L'.lattice)
     (z : ℂ) : (scalarHom α h).pointMap (L.weierstrassPoint z) = L'.weierstrassPoint (α * z) := by
   rw [pointMap_scalarHom, scalarPointHom_weierstrassPoint]
@@ -430,8 +445,9 @@ theorem scalarHom_inj {α β : ℂ} (hα : ∀ z ∈ L.lattice, α * z ∈ L'.la
   · rw [scalarHom_of_ne_zero hα₀, scalarHom_of_ne_zero hβ₀] at h
     exact congrArg Units.val ((scalarIsogeny_inj _ _).mp (Hom.ofIsogeny_injective h))
 
-/-- **Every morphism of complex tori is a scalar map**: every morphism `E_Λ → E_{Λ'}` is induced by
-`z ↦ α z` for some `α` with `α Λ ⊆ Λ'`, unique by `PeriodPair.scalarHom_inj`. -/
+/-- *Every morphism of complex tori is a scalar map*: every morphism $`E_{\Lambda} \to E_{\Lambda'}`
+is induced by $`z \mapsto \alpha z` for some $`\alpha` with $`\alpha \Lambda \subseteq \Lambda'`,
+unique by {name}`PeriodPair.scalarHom_inj`. -/
 theorem exists_scalarHom_eq (f : Hom L.weierstrassCurve.toAffine L'.weierstrassCurve.toAffine) :
     ∃ (α : ℂ) (h : ∀ z ∈ L.lattice, α * z ∈ L'.lattice), scalarHom α h = f := by
   obtain rfl | ⟨ψ, rfl⟩ := Hom.eq_zero_or_exists_ofIsogeny f
@@ -459,7 +475,7 @@ theorem scalarHom_comp {L'' : PeriodPair} {α β : ℂ} (hα : ∀ z ∈ L.latti
     rw [Hom.comp_pointMap, pointMap_scalarHom, pointMap_scalarHom, pointMap_scalarHom,
       scalarPointHom_scalarPointHom]
 
-/-- The morphism of the scalar `1` is the identity. -/
+/-- The morphism of the scalar $`1` is the identity. -/
 @[simp]
 theorem scalarHom_one :
     scalarHom (L := L) (L' := L) 1 (fun z hz ↦ by rwa [one_mul]) = Hom.id _ :=
@@ -467,9 +483,10 @@ theorem scalarHom_one :
     rw [pointMap_scalarHom, scalarPointHom_one, Hom.id_pointMap, AddMonoidHom.id_apply]
 
 variable (L) in
-/-- **The endomorphism ring of `E_Λ` is the multiplier ring of `Λ`**: the multiplier
-`α ∈ L.lattice.leftOrder = {α ∈ ℂ | α Λ ⊆ Λ}` corresponds to the endomorphism induced by
-`z ↦ α z`. -/
+/-- *The endomorphism ring of $`E_{\Lambda}` is the multiplier ring of $`\Lambda`*: the multiplier
+$`\alpha \in` {lean}`L.lattice.leftOrder`
+$`= \{\alpha \in \mathbb{C} \mid \alpha \Lambda \subseteq \Lambda\}` corresponds to the endomorphism
+induced by $`z \mapsto \alpha z`. -/
 def leftOrderEquivHom :
     L.lattice.leftOrder ≃+* Hom L.weierstrassCurve.toAffine L.weierstrassCurve.toAffine :=
   RingEquiv.ofBijective
@@ -483,19 +500,19 @@ def leftOrderEquivHom :
       obtain ⟨α, h, rfl⟩ := exists_scalarHom_eq f
       exact ⟨⟨α, Submodule.mem_leftOrder_iff.mpr h⟩, rfl⟩⟩
 
-/-- The endomorphism of a multiplier `α` is the morphism induced by `z ↦ α z`. -/
+/-- The endomorphism of a multiplier {lean}`α` is the morphism induced by $`z \mapsto \alpha z`. -/
 theorem leftOrderEquivHom_apply (α : L.lattice.leftOrder) :
     L.leftOrderEquivHom α = scalarHom α (Submodule.mem_leftOrder_iff.mp α.property) :=
   (rfl)
 
-/-- The endomorphism of a multiplier `α` sends `P(z)` to `P(α z)`. -/
+/-- The endomorphism of a multiplier {lean}`α` sends $`P(z)` to $`P(\alpha z)`. -/
 @[simp]
 theorem pointMap_leftOrderEquivHom_weierstrassPoint (α : L.lattice.leftOrder) (z : ℂ) :
     (L.leftOrderEquivHom α).pointMap (L.weierstrassPoint z) = L.weierstrassPoint (α * z) :=
   pointMap_scalarHom_weierstrassPoint _ _ z
 
-/-- On points, the endomorphism of a multiplier `α` is the analytic endomorphism
-`PeriodPair.endRingHom` of `α`. -/
+/-- On points, the endomorphism of a multiplier {lean}`α` is the analytic endomorphism
+{name}`PeriodPair.endRingHom` of {lean}`α`. -/
 @[simp]
 theorem pointMapHom_leftOrderEquivHom (α : L.lattice.leftOrder) :
     (L.leftOrderEquivHom α).pointMapHom = L.endRingHom α :=
@@ -517,8 +534,8 @@ theorem pullbackDifferential_leftOrderEquivHom_invariantDifferential (L : Period
     rw [leftOrderEquivHom_apply, scalarHom_of_ne_zero hα', Hom.pullbackDifferential_ofIsogeny]
     exact pullbackDifferential_scalarIsogeny_invariantDifferential _ _
 
-/-- **The degree of an endomorphism is the norm**: the endomorphism of a multiplier `α` has degree
-`|α|²`. -/
+/-- *The degree of an endomorphism is the norm*: the endomorphism of a multiplier {lean}`α` has
+degree $`|\alpha|^2`. -/
 theorem degree_leftOrderEquivHom (α : L.lattice.leftOrder) :
     ((L.leftOrderEquivHom α).degree : ℝ) = Complex.normSq α := by
   obtain rfl | hα := eq_or_ne α 0

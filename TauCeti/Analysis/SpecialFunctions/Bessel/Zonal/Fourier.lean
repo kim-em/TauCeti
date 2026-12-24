@@ -7,32 +7,39 @@ module
 
 public import Mathlib.Analysis.Fourier.FourierTransform
 public import TauCeti.Analysis.SpecialFunctions.Bessel.Zonal.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fourier transform of a radial function
 
-On a real inner product space `E` of finite dimension `n ≥ 1`, the Fourier transform
-`𝓕f(ξ) = ∫ e^{-2πi⟨x, ξ⟩} f(x) dx` of a radial function `f(x) = φ(|x|)` is again radial, and it
-is a Hankel transform of `φ` of order `n/2 - 1`:
-`𝓕f(ξ) = 2π |ξ|^{1-n/2} ∫₀^∞ φ(r) J_{n/2-1}(2π|ξ| r) r^{n/2} dr` for `ξ ≠ 0`
-(Vilenkin–Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 2, §10.2.6 (1)–(2),
-p. 186; Dieudonné, *Special Functions and Linear Representations of Lie Groups*, §16, p. 57).
-The proof integrates in polar coordinates: the integral over unit vectors `u` of the plane wave
-evaluated at `r • u` is the zonal Bessel function `Ω_n(2π, |ξ| r)` times the area of the unit sphere
-(`TauCeti.integral_toSphere_exp_inner`), and the zonal function is a Bessel function of order
-`n/2 - 1`.
+On a real inner product space $`E` of finite dimension $`n \ge 1`, the Fourier transform
+$`\mathcal{F}f(\xi) = \int e^{-2\pi i\langle x, \xi\rangle} f(x)\,dx` of a radial function
+$`f(x) = \varphi(|x|)` is again radial, and it is a Hankel transform of $`\varphi` of order
+$`n/2 - 1`:
+$`\mathcal{F}f(\xi) = 2\pi |\xi|^{1-n/2} \int_0^\infty \varphi(r) J_{n/2-1}(2\pi|\xi| r) r^{n/2}\,dr`
+for $`\xi \ne 0` (Vilenkin–Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 2,
+§10.2.6 (1)–(2), p. 186; Dieudonné, _Special Functions and Linear Representations of Lie Groups_,
+§16, p. 57). The proof integrates in polar coordinates: the integral over unit vectors $`u` of the
+plane wave evaluated at $`r \cdot u` is the zonal Bessel function $`\Omega_n(2\pi, |\xi| r)` times
+the area of the unit sphere ({name}`TauCeti.integral_toSphere_exp_inner`), and the zonal function is
+a Bessel function of order $`n/2 - 1`.
 
 ## Main results
 
-* `TauCeti.fourier_radial_eq_integral_besselZonal`: the zonal form
-  `𝓕f(ξ) = |S^{n-1}| ∫₀^∞ Ω_n(2π, |ξ| r) φ(r) r^{n-1} dr`, for every `ξ`.
-* `TauCeti.fourier_radial_finrank`: the Bessel form on a real inner product space of dimension
-  `n`, for `ξ ≠ 0`.
-* `TauCeti.fourier_radial`: the Bessel form on `ℝⁿ`.
+* {forward}`TauCeti.fourier_radial_eq_integral_besselZonal`: the zonal form
+  $`\mathcal{F}f(\xi) = |S^{n-1}| \int_0^\infty \Omega_n(2\pi, |\xi| r) \varphi(r) r^{n-1}\,dr`, for
+  every $`\xi`.
+* {forward}`TauCeti.fourier_radial_finrank`: the Bessel form on a real inner product space of
+  dimension $`n`, for $`\xi \ne 0`.
+* {forward}`TauCeti.fourier_radial`: the Bessel form on $`\mathbb{R}^n`.
 
-The proofs are adapted from lean-SFVK (<https://github.com/bjbraams/lean-SFVK>),
-`SFVK/MotionGroups/Hankel.lean` (`fourier_radial` and its normalization step
-`radialCoefficient`, here the private lemma `fourier_radial_coefficient`).
+The proofs are adapted from lean-SFVK ({url}`https://github.com/bjbraams/lean-SFVK`),
+its Hankel file in the motion-groups part of the library
+({forward (full := TauCeti.fourier_radial)}`fourier_radial` and its
+normalization step the source's lemma radialCoefficient, here the private lemma
+{forward}`TauCeti.fourier_radial_coefficient`).
 -/
 
 public section
@@ -42,9 +49,10 @@ open scoped Real InnerProductSpace FourierTransform
 
 namespace TauCeti
 
-/-- **The normalization of the radial Fourier transform.** For `n ≥ 1` and `q, r ≥ 0`, the radial
-Jacobian `r^{n-1}`, the sphere area `2π^{n/2}/Γ(n/2)` and the factor `Γ(n/2) (2/(2πqr))^{n/2-1}`
-relating `Ω_n(2π, qr)` to `J_{n/2-1}(2πqr)` combine to `2π q^{1-n/2} r^{n/2}`. -/
+/-- *The normalization of the radial Fourier transform.* For $`n \ge 1` and $`q, r \ge 0`, the
+radial Jacobian $`r^{n-1}`, the sphere area $`2\pi^{n/2}/\Gamma(n/2)` and the factor
+$`\Gamma(n/2) (2/(2\pi qr))^{n/2-1}` relating $`\Omega_n(2\pi, qr)` to $`J_{n/2-1}(2\pi qr)` combine
+to $`2\pi q^{1-n/2} r^{n/2}`. -/
 private theorem fourier_radial_coefficient {n : ℕ} (hn : 1 ≤ n) {q r : ℝ}
     (hq : 0 ≤ q) (hr : 0 ≤ r) :
     r ^ (n - 1) * (2 * π ^ ((n : ℝ) / 2) / Real.Gamma ((n : ℝ) / 2)) *
@@ -90,9 +98,11 @@ private theorem fourier_radial_coefficient {n : ℕ} (hn : 1 ≤ n) {q r : ℝ}
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **Fourier transform of a radial function, zonal form.** On a nontrivial real inner product
-space `E` of dimension `n`, if `∫₀^∞ |φ(r)| r^{n-1} dr < ∞` then the Fourier transform of
-`f(x) = φ(|x|)` is `𝓕f(ξ) = |S^{n-1}| ∫₀^∞ Ω_n(2π, |ξ| r) φ(r) r^{n-1} dr` for every `ξ`. -/
+/-- *Fourier transform of a radial function, zonal form.* On a nontrivial real inner product space
+{lean}`E` of dimension $`n`, if $`\int_0^\infty |\varphi(r)| r^{n-1}\,dr < \infty` then the Fourier
+transform of $`f(x) = \varphi(|x|)` is
+$`\mathcal{F}f(\xi) = |S^{n-1}| \int_0^\infty \Omega_n(2\pi, |\xi| r) \varphi(r) r^{n-1}\,dr` for
+every {lean}`ξ`. -/
 theorem fourier_radial_eq_integral_besselZonal [Nontrivial E] (φ : ℝ → ℂ)
     (hφ : IntegrableOn (fun r : ℝ ↦ φ r * r ^ (Module.finrank ℝ E - 1)) (Ioi 0)) (ξ : E) :
     𝓕 (fun x : E ↦ φ ‖x‖) ξ =
@@ -123,9 +133,11 @@ theorem fourier_radial_eq_integral_besselZonal [Nontrivial E] (φ : ℝ → ℂ)
   push_cast
   ring
 
-/-- **Fourier transform of a radial function.** On a real inner product space `E` of dimension
-`n`, if `∫₀^∞ |φ(r)| r^{n-1} dr < ∞` and `ξ ≠ 0`, then the Fourier transform of `f(x) = φ(|x|)` is
-`𝓕f(ξ) = 2π |ξ|^{1-n/2} ∫₀^∞ φ(r) J_{n/2-1}(2π|ξ| r) r^{n/2} dr`. -/
+/-- *Fourier transform of a radial function.* On a real inner product space {lean}`E` of dimension
+$`n`, if $`\int_0^\infty |\varphi(r)| r^{n-1}\,dr < \infty` and $`\xi \ne 0`, then the Fourier
+transform of $`f(x) = \varphi(|x|)` is
+$`\mathcal{F}f(\xi) = 2\pi |\xi|^{1-n/2} \int_0^\infty \varphi(r) J_{n/2-1}(2\pi|\xi| r) r^{n/2}\,dr`.
+-/
 theorem fourier_radial_finrank (φ : ℝ → ℂ)
     (hφ : IntegrableOn (fun r : ℝ ↦ φ r * r ^ (Module.finrank ℝ E - 1)) (Ioi 0)) {ξ : E}
     (hξ : ξ ≠ 0) :
@@ -159,9 +171,11 @@ theorem fourier_radial_finrank (φ : ℝ → ℂ)
   rw [← mul_assoc (2 * (π : ℂ))]
   linear_combination (φ r * besselJ ((n : ℂ) / 2 - 1) (2 * π * ‖ξ‖ * r)) * hcoef
 
-/-- **Fourier transform of a radial function on `ℝⁿ`.** If `∫₀^∞ |φ(r)| r^{n-1} dr < ∞` and
-`ξ ≠ 0`, then the Fourier transform of `f(x) = φ(|x|)` on `ℝⁿ` is
-`𝓕f(ξ) = 2π |ξ|^{1-n/2} ∫₀^∞ φ(r) J_{n/2-1}(2π|ξ| r) r^{n/2} dr`. -/
+/-- *Fourier transform of a radial function on $`\mathbb{R}^n`.* If
+$`\int_0^\infty |\varphi(r)| r^{n-1}\,dr < \infty` and $`\xi \ne 0`, then the Fourier transform of
+$`f(x) = \varphi(|x|)` on $`\mathbb{R}^n` is
+$`\mathcal{F}f(\xi) = 2\pi |\xi|^{1-n/2} \int_0^\infty \varphi(r) J_{n/2-1}(2\pi|\xi| r) r^{n/2}\,dr`.
+-/
 theorem fourier_radial {n : ℕ} (φ : ℝ → ℂ)
     (hφ : IntegrableOn (fun r : ℝ ↦ φ r * r ^ (n - 1)) (Ioi 0)) {ξ : EuclideanSpace ℝ (Fin n)}
     (hξ : ξ ≠ 0) :

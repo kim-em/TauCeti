@@ -15,27 +15,29 @@ import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Tricomi.Transform
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
 import TauCeti.Analysis.SpecialFunctions.Whittaker.Conjugation
 
+set_option doc.verso true
+
 /-!
 # Coulomb waves in Whittaker form
 
-The regular Coulomb wave `F_ℓ(η,ρ)` is entire in the radius. Its two Whittaker forms
-use `M` at `±2iρ`. Kummer's transformation identifies the two choices of sign and gives
-reality on the real axis.
+The regular Coulomb wave $`F_{\mathcal{l}}(\eta,\rho)` is entire in the radius. Its two Whittaker
+forms use $`M` at $`\pm 2i\rho`. Kummer's transformation identifies the two choices of sign and
+gives reality on the real axis.
 
-For positive radius the outgoing and incoming waves `H⁺` and `H⁻` use Tricomi's function
-at `∓2iρ`. In their Whittaker forms the logarithmic phase cancels against the imaginary
-part of the exponent of `∓2iρ`, leaving the real factor `exp(πη/2)`. For continuation in
-the radius we translate the logarithmic coordinate by `log 2 ∓ iπ/2` before evaluating
-`Complex.whittakerWLog`. This keeps the cut in the radius on the negative real axis.
+For positive radius the outgoing and incoming waves $`H^+` and $`H^-` use Tricomi's function at
+$`\mp 2i\rho`. In their Whittaker forms the logarithmic phase cancels against the imaginary part of
+the exponent of $`\mp 2i\rho`, leaving the real factor $`\exp(\pi\eta/2)`. For continuation in the
+radius we translate the logarithmic coordinate by $`\log 2 \mp i\pi/2` before evaluating
+{name}`Complex.whittakerWLog`. This keeps the cut in the radius on the negative real axis.
 
-The average of the two waves is the real irregular wave `G`. At zero coupling and
-order zero the four waves reduce to sine, cosine and the exponentials `exp(±iρ)`.
+The average of the two waves is the real irregular wave $`G`. At zero coupling and
+order zero the four waves reduce to sine, cosine and the exponentials $`\exp(\pm i\rho)`.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, [§33.2](https://dlmf.nist.gov/33.2),
   equations 33.2.3–33.2.9, and [33.5.5](https://dlmf.nist.gov/33.5.E5).
-* H. Buchholz, *The Confluent Hypergeometric Function*, Appendix I, A, no. 14.
+* H. Buchholz, _The Confluent Hypergeometric Function_, Appendix I, A, no. 14.
 -/
 
 public section
@@ -50,7 +52,7 @@ namespace TauCeti
 /-! ### The regular wave -/
 
 /-- Entire extension in the radius of the regular Coulomb wave (DLMF 33.2.4).
-The factorial converts the regularized hypergeometric function to Kummer's `M`. -/
+The factorial converts the regularized hypergeometric function to Kummer's $`M`. -/
 def coulombFComplex (ℓ : ℕ) (η : ℝ) (z : ℂ) : ℂ :=
   coulombC ℓ η * z ^ (ℓ + 1) * cexp (z * I) *
     (((2 * ℓ + 1)! : ℂ) *
@@ -63,7 +65,7 @@ theorem coulombFComplex_def (ℓ : ℕ) (η : ℝ) (z : ℂ) :
         regularizedHGFun {(ℓ : ℂ) + 1 + (η : ℂ) * I} {2 * (ℓ : ℂ) + 2} (-2 * z * I)) :=
   (rfl)
 
-/-- The regular Coulomb wave `F_ℓ(η,ρ)` for real radius, including the origin. -/
+/-- The regular Coulomb wave $`F_{\mathcal{l}}(\eta,\rho)` for real radius, including the origin. -/
 def coulombF (ℓ : ℕ) (η ρ : ℝ) : ℂ := coulombFComplex ℓ η ρ
 
 /-- The restriction of the entire wave to the real axis. -/
@@ -71,7 +73,7 @@ def coulombF (ℓ : ℕ) (η ρ : ℝ) : ℂ := coulombFComplex ℓ η ρ
 theorem coulombFComplex_ofReal (ℓ : ℕ) (η ρ : ℝ) :
     coulombFComplex ℓ η ρ = coulombF ℓ η ρ := (rfl)
 
-/-- The defining Kummer formula for `F_ℓ` (DLMF 33.2.4, lower signs). -/
+/-- The defining Kummer formula for $`F_{\mathcal{l}}` (DLMF 33.2.4, lower signs). -/
 theorem coulombF_def (ℓ : ℕ) (η ρ : ℝ) :
     coulombF ℓ η ρ = coulombC ℓ η * (ρ : ℂ) ^ (ℓ + 1) * cexp (ρ * I) *
       (((2 * ℓ + 1)! : ℂ) *
@@ -120,7 +122,7 @@ theorem coulombFComplex_conj (ℓ : ℕ) (η : ℝ) (z : ℂ) :
 theorem conj_coulombF (ℓ : ℕ) (η ρ : ℝ) : conj (coulombF ℓ η ρ) = coulombF ℓ η ρ := by
   rw [← coulombFComplex_ofReal, ← coulombFComplex_conj, conj_ofReal]
 
-/-- The regular wave in terms of Whittaker's `M` at `-2iz` (DLMF 33.2.3, lower signs). -/
+/-- The regular wave in terms of Whittaker's $`M` at $`-2iz` (DLMF 33.2.3, lower signs). -/
 theorem coulombFComplex_eq_whittakerM_neg (ℓ : ℕ) (η : ℝ) (z : ℂ) :
     coulombFComplex ℓ η z = coulombC ℓ η * (2 : ℂ) ^ (-((ℓ : ℤ) + 1)) * I ^ (ℓ + 1) *
       whittakerM (-((η : ℂ) * I)) (ℓ + 1 / 2) (-2 * z * I) := by
@@ -141,7 +143,7 @@ theorem coulombFComplex_eq_whittakerM_neg (ℓ : ℕ) (η : ℝ) (z : ℂ) :
   simp only [← Nat.cast_add_one, cpow_natCast]
   ring
 
-/-- The regular wave in terms of Whittaker's `M` at `2iz` (DLMF 33.2.3, upper signs). -/
+/-- The regular wave in terms of Whittaker's $`M` at $`2iz` (DLMF 33.2.3, upper signs). -/
 theorem coulombFComplex_eq_whittakerM (ℓ : ℕ) (η : ℝ) (z : ℂ) :
     coulombFComplex ℓ η z = coulombC ℓ η * (2 : ℂ) ^ (-((ℓ : ℤ) + 1)) * (-I) ^ (ℓ + 1) *
       whittakerM ((η : ℂ) * I) (ℓ + 1 / 2) (2 * z * I) := by
@@ -150,13 +152,13 @@ theorem coulombFComplex_eq_whittakerM (ℓ : ℕ) (η : ℝ) (z : ℂ) :
   rw [map_mul, ← whittakerM_conj _ _ (.inr ⟨_, hn⟩)] at h
   simpa [map_ofNat] using h
 
-/-- The regular wave in terms of Whittaker's `M` at `-2iρ` (DLMF 33.2.3, lower signs). -/
+/-- The regular wave in terms of Whittaker's $`M` at $`-2i\rho` (DLMF 33.2.3, lower signs). -/
 theorem coulombF_eq_whittakerM_neg (ℓ : ℕ) (η ρ : ℝ) :
     coulombF ℓ η ρ = coulombC ℓ η * (2 : ℂ) ^ (-((ℓ : ℤ) + 1)) * I ^ (ℓ + 1) *
       whittakerM (-((η : ℂ) * I)) (ℓ + 1 / 2) (-2 * ρ * I) :=
   (coulombFComplex_ofReal ℓ η ρ).symm.trans (coulombFComplex_eq_whittakerM_neg ℓ η ρ)
 
-/-- The regular wave in terms of Whittaker's `M` at `2iρ` (DLMF 33.2.3, upper signs). -/
+/-- The regular wave in terms of Whittaker's $`M` at $`2i\rho` (DLMF 33.2.3, upper signs). -/
 theorem coulombF_eq_whittakerM (ℓ : ℕ) (η ρ : ℝ) :
     coulombF ℓ η ρ = coulombC ℓ η * (2 : ℂ) ^ (-((ℓ : ℤ) + 1)) * (-I) ^ (ℓ + 1) *
       whittakerM ((η : ℂ) * I) (ℓ + 1 / 2) (2 * ρ * I) :=
@@ -176,7 +178,7 @@ theorem coulombF_zero_zero (ρ : ℝ) : coulombF 0 0 ρ = Real.sin ρ := by
 
 /-! ### The outgoing and incoming waves -/
 
-/-- The Coulomb phase `θ_ℓ(η,ρ)` (DLMF 33.2.9), used at positive radius. -/
+/-- The Coulomb phase $`\theta_{\mathcal{l}}(\eta,\rho)` (DLMF 33.2.9), used at positive radius. -/
 def coulombTheta (ℓ : ℕ) (η ρ : ℝ) : ℝ :=
   ρ - η * Real.log (2 * ρ) - ℓ * π / 2 + coulombPhase ℓ η
 
@@ -190,7 +192,7 @@ theorem coulombTheta_zero_left (ℓ : ℕ) (ρ : ℝ) :
     coulombTheta ℓ 0 ρ = ρ - ℓ * π / 2 := by
   simp [coulombTheta_def]
 
-/-- The outgoing Coulomb wave `H⁺_ℓ(η,ρ)` (DLMF 33.2.8), used for `ρ > 0`.
+/-- The outgoing Coulomb wave $`H^+_{\mathcal{l}}(\eta,\rho)` (DLMF 33.2.8), used for $`\rho > 0`.
 The value at zero is a junk value. -/
 def coulombHPlus (ℓ : ℕ) (η ρ : ℝ) : ℂ :=
   cexp (coulombTheta ℓ η ρ * I) * (-2 * ρ * I) ^ ((ℓ : ℂ) + 1 + η * I) *
@@ -202,7 +204,7 @@ theorem coulombHPlus_def (ℓ : ℕ) (η ρ : ℝ) :
       cexp (coulombTheta ℓ η ρ * I) * (-2 * ρ * I) ^ ((ℓ : ℂ) + 1 + η * I) *
         kummerU (ℓ + 1 + η * I) (2 * ℓ + 2) (-2 * ρ * I) := (rfl)
 
-/-- The incoming Coulomb wave `H⁻_ℓ(η,ρ)` (DLMF 33.2.8), used for `ρ > 0`.
+/-- The incoming Coulomb wave $`H^-_{\mathcal{l}}(\eta,\rho)` (DLMF 33.2.8), used for $`\rho > 0`.
 The value at zero is a junk value. -/
 def coulombHMinus (ℓ : ℕ) (η ρ : ℝ) : ℂ :=
   cexp (-(coulombTheta ℓ η ρ * I)) * (2 * ρ * I) ^ ((ℓ : ℂ) + 1 - η * I) *
@@ -249,7 +251,7 @@ private theorem exp_coulombTheta_mul_I_mul_cpow (ℓ : ℕ) (η : ℝ) {ρ : ℝ
   congr 1
   linear_combination -((π : ℂ) * η / 2) * I_mul_I
 
-/-- The outgoing wave in terms of Whittaker's `W` (DLMF 33.2.7, upper signs). -/
+/-- The outgoing wave in terms of Whittaker's $`W` (DLMF 33.2.7, upper signs). -/
 theorem coulombHPlus_eq_whittakerW (ℓ : ℕ) (η : ℝ) {ρ : ℝ} (hρ : 0 < ρ) :
     coulombHPlus ℓ η ρ = (-I) ^ ℓ * cexp ((π * η / 2 : ℝ) + (coulombPhase ℓ η : ℂ) * I) *
       whittakerW (-(η * I)) (ℓ + 1 / 2) (-2 * ρ * I) := by
@@ -261,7 +263,7 @@ theorem coulombHPlus_eq_whittakerW (ℓ : ℕ) (η : ℝ) {ρ : ℝ} (hρ : 0 < 
     mul_comm (_ ^ ((ℓ : ℂ) + 1)), ← mul_assoc, exp_coulombTheta_mul_I_mul_cpow ℓ η hρ]
   ring
 
-/-- The incoming wave in terms of Whittaker's `W` (DLMF 33.2.7, lower signs). -/
+/-- The incoming wave in terms of Whittaker's $`W` (DLMF 33.2.7, lower signs). -/
 theorem coulombHMinus_eq_whittakerW (ℓ : ℕ) (η : ℝ) {ρ : ℝ} (hρ : 0 < ρ) :
     coulombHMinus ℓ η ρ = I ^ ℓ * cexp ((π * η / 2 : ℝ) - (coulombPhase ℓ η : ℂ) * I) *
       whittakerW (η * I) (ℓ + 1 / 2) (2 * ρ * I) := by
@@ -272,8 +274,8 @@ theorem coulombHMinus_eq_whittakerW (ℓ : ℕ) (η : ℝ) {ρ : ℝ} (hρ : 0 <
 
 /-! ### Continuation in the logarithm of the radius -/
 
-/-- The outgoing wave on the logarithmic plane, with `w = log ρ`. The clockwise
-quarter-turn is applied to the logarithmic coordinate before evaluating `W`. -/
+/-- The outgoing wave on the logarithmic plane, with $`w = \log \rho`. The clockwise
+quarter-turn is applied to the logarithmic coordinate before evaluating $`W`. -/
 def coulombHPlusLog (ℓ : ℕ) (η : ℝ) (w : ℂ) : ℂ :=
   (-I) ^ ℓ * cexp ((π * η / 2 : ℝ) + (coulombPhase ℓ η : ℂ) * I) *
     whittakerWLog (-(η * I)) (ℓ + 1 / 2) (Real.log 2 + w - π / 2 * I)
@@ -367,11 +369,11 @@ theorem analyticOnNhd_coulombHMinus (ℓ : ℕ) (η : ℝ) :
 
 /-! ### The irregular wave and the free case -/
 
-/-- The irregular Coulomb wave `G_ℓ(η,ρ)` at positive radius, the average of the
+/-- The irregular Coulomb wave $`G_{\mathcal{l}}(\eta,\rho)` at positive radius, the average of the
 outgoing and incoming waves. The value at zero is a junk value. -/
 def coulombG (ℓ : ℕ) (η ρ : ℝ) : ℂ := (coulombHPlus ℓ η ρ + coulombHMinus ℓ η ρ) / 2
 
-/-- The decomposition of `G_ℓ` into outgoing and incoming waves. -/
+/-- The decomposition of $`G_{\mathcal{l}}` into outgoing and incoming waves. -/
 theorem coulombG_def (ℓ : ℕ) (η ρ : ℝ) :
     coulombG ℓ η ρ = (coulombHPlus ℓ η ρ + coulombHMinus ℓ η ρ) / 2 := (rfl)
 

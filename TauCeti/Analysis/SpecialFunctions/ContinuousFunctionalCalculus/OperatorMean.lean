@@ -10,70 +10,80 @@ import Mathlib.Algebra.Star.UnitaryStarAlgAut
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Transfer
 import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Polar.Basic
 import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Sqrt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operator means and the weighted geometric mean
 
-For a real function `f`, a strictly positive element `a` and a self-adjoint element `b` of a
-unital algebra carrying a continuous functional calculus, the *operator mean*
+For a real function $`f`, a strictly positive element $`a` and a self-adjoint element $`b` of a
+unital algebra carrying a continuous functional calculus, the _operator mean_
 
-`opMean f a b = √a * f(√a⁻¹ * b * √a⁻¹) * √a`
+$`\operatorname{opMean}(f, a, b) = \sqrt{a} \cdot f(\sqrt{a}^{-1} \cdot b \cdot \sqrt{a}^{-1}) \cdot \sqrt{a}`
 
-is the element obtained by applying `f` through the functional calculus to the congruence of `b`
-by the inverse square root of `a`, and congruencing back. For positive definite matrices this is
-the formula mean `A^{1/2} f(A^{-1/2} B A^{-1/2}) A^{1/2}` of Kubo and Ando. The *weighted
-geometric mean* `wgm t a b` is the operator mean of the power function `x ↦ x ^ t`; for
-nonnegative `b`, at weight `1 / 2` it is the geometric mean `TauCeti.geometricMean a b`.
+is the element obtained by applying $`f` through the functional calculus to the congruence of $`b`
+by the inverse square root of $`a`, and congruencing back. For positive definite matrices this is
+the formula mean $`A^{1/2} f(A^{-1/2} B A^{-1/2}) A^{1/2}` of Kubo and Ando. The *weighted geometric
+mean* $`\operatorname{wgm}(t, a, b)` is the operator mean of the power function $`x \mapsto x^t`;
+for nonnegative $`b`, at weight $`1 / 2` it is the geometric mean {name}`TauCeti.geometricMean` of
+$`a` and $`b`.
 
-The definition is phrased through Mathlib's `CFC.conjSqrt`, like `TauCeti.geometricMean`.
+The definition is phrased through Mathlib's {name}`CFC.conjSqrt`, like
+{name}`TauCeti.geometricMean`.
 
 ## Main declarations
 
-* `TauCeti.opMean`: the operator mean of two elements for a real function `f`.
-* `TauCeti.opMean_eq_sqrt_mul_mul`: the explicit square-root formula.
-* `TauCeti.opMean_eq_cfc_sqrt_mul_mul`: for strictly positive `a`, the same formula with the
-  square root and the inverse square root of `a` written through the real functional calculus.
-* `TauCeti.opMean_nonneg`, `TauCeti.isSelfAdjoint_opMean`, `TauCeti.isStrictlyPositive_opMean`:
-  positivity, self-adjointness and strict positivity.
-* `TauCeti.opMean_const`, `TauCeti.opMean_id`, `TauCeti.opMean_zero_fun`: the operator means of
-  a constant, the identity and the zero function; `TauCeti.opMean_congr_nonneg`: only the values
-  of `f` on `[0, ∞)` matter for nonnegative `b`; `TauCeti.opMean_le_opMean`,
-  `TauCeti.opMean_add`, `TauCeti.opMean_const_mul`: monotonicity and linearity in `f`.
-* `TauCeti.opMean_self`, `TauCeti.opMean_zero_right`: `opMean f a a = f 1 • a` and
-  `opMean f a 0 = f 0 • a`.
-* `TauCeti.opMean_const_add_mul`, `TauCeti.opMean_inv_const_add_mul_inv`: the weighted arithmetic
-  and harmonic means are the operator means of `x ↦ r + s * x` and `x ↦ (r + s * x⁻¹)⁻¹`.
-* `TauCeti.opMean_eq_opMean_iff`: for strictly positive `a`, the operator mean determines `f` on
-  the spectrum of `√a⁻¹ * b * √a⁻¹`.
-* `TauCeti.opMean_le_opMean_of_isStrictlyPositive`: for strictly positive `a` and `b`, the operator
-  mean is monotone in a function continuous on `(0, ∞)`.
-* `TauCeti.opMean_of_not_isUnit`: for a nonnegative nonunit `a`, the value is `f 0 • a`;
-  `TauCeti.opMean_congr_of_isStrictlyPositive`: for strictly positive `a` and `b` only the values of
-  `f` on `(0, ∞)` matter.
-* `TauCeti.opMean_star_left_conjugate`: equivariance under invertible congruences.
-* `TauCeti.opMean_swap`: exchanging strictly positive arguments replaces `f` by its transpose
-  `x ↦ x * f x⁻¹`; `TauCeti.opMean_one_right` is the case `b = 1`, and `TauCeti.opMean_comm` the
-  symmetry of the mean when `f` is its own transpose.
-* `TauCeti.opMean_div_one_add`: the operator mean of `x ↦ x / (1 + x)` is the parallel sum
-  `(a⁻¹ + b⁻¹)⁻¹`.
-* `TauCeti.opMean_sqrt`: the operator mean of the square root is the geometric mean.
-* `TauCeti.wgm`: the weighted geometric mean `a #ₜ b`.
-* `TauCeti.wgm_zero`, `TauCeti.wgm_one`, `TauCeti.wgm_self`: the endpoint weights and the
-  diagonal; `TauCeti.zero_wgm`, `TauCeti.one_wgm`, `TauCeti.wgm_zero_right`: the arguments `0`
-  and `1`; `TauCeti.isSelfAdjoint_wgm`, `TauCeti.isStrictlyPositive_wgm`.
-* `TauCeti.wgm_half_eq_geometricMean`: for nonnegative `b`, at weight `1 / 2` the weighted
-  geometric mean is `TauCeti.geometricMean`.
+* {forward}`TauCeti.opMean`: the operator mean of two elements for a real function $`f`.
+* {forward}`TauCeti.opMean_eq_sqrt_mul_mul`: the explicit square-root formula.
+* {forward}`TauCeti.opMean_eq_cfc_sqrt_mul_mul`: for strictly positive $`a`, the same formula with
+  the square root and the inverse square root of $`a` written through the real functional calculus.
+* {forward}`TauCeti.opMean_nonneg`, {forward}`TauCeti.isSelfAdjoint_opMean`,
+  {forward}`TauCeti.isStrictlyPositive_opMean`: positivity, self-adjointness and strict positivity.
+* {forward}`TauCeti.opMean_const`, {forward}`TauCeti.opMean_id`, {forward}`TauCeti.opMean_zero_fun`:
+  the operator means of a constant, the identity and the zero function;
+  {forward}`TauCeti.opMean_congr_nonneg`: only the values of $`f` on $`[0, \infty)` matter for
+  nonnegative $`b`; {forward}`TauCeti.opMean_le_opMean`, {forward}`TauCeti.opMean_add`,
+  {forward}`TauCeti.opMean_const_mul`: monotonicity and linearity in $`f`.
+* {forward}`TauCeti.opMean_self`, {forward}`TauCeti.opMean_zero_right`:
+  $`\operatorname{opMean}(f, a, a) = f(1) \cdot a` and
+  $`\operatorname{opMean}(f, a, 0) = f(0) \cdot a`.
+* {forward}`TauCeti.opMean_const_add_mul`, {forward}`TauCeti.opMean_inv_const_add_mul_inv`: the
+  weighted arithmetic and harmonic means are the operator means of $`x \mapsto r + s \cdot x` and
+  $`x \mapsto (r + s \cdot x^{-1})^{-1}`.
+* {forward}`TauCeti.opMean_eq_opMean_iff`: for strictly positive $`a`, the operator mean determines
+  $`f` on the spectrum of $`\sqrt{a}^{-1} \cdot b \cdot \sqrt{a}^{-1}`.
+* {forward}`TauCeti.opMean_le_opMean_of_isStrictlyPositive`: for strictly positive $`a` and $`b`,
+  the operator mean is monotone in a function continuous on $`(0, \infty)`.
+* {forward}`TauCeti.opMean_of_not_isUnit`: for a nonnegative nonunit $`a`, the value is
+  $`f 0 \cdot a`; {forward}`TauCeti.opMean_congr_of_isStrictlyPositive`: for strictly positive $`a`
+  and $`b` only the values of $`f` on $`(0, \infty)` matter.
+* {forward}`TauCeti.opMean_star_left_conjugate`: equivariance under invertible congruences.
+* {forward}`TauCeti.opMean_swap`: exchanging strictly positive arguments replaces $`f` by its
+  transpose $`x \mapsto x \cdot f(x^{-1})`; {forward}`TauCeti.opMean_one_right` is the case
+  $`b = 1`, and {forward}`TauCeti.opMean_comm` the symmetry of the mean when $`f` is its own
+  transpose.
+* {forward}`TauCeti.opMean_div_one_add`: the operator mean of $`x \mapsto x / (1 + x)` is the
+  parallel sum $`(a^{-1} + b^{-1})^{-1}`.
+* {forward}`TauCeti.opMean_sqrt`: the operator mean of the square root is the geometric mean.
+* {forward}`TauCeti.wgm`: the weighted geometric mean $`a \#_t b`.
+* {forward}`TauCeti.wgm_zero`, {forward}`TauCeti.wgm_one`, {forward}`TauCeti.wgm_self`: the endpoint
+  weights and the diagonal; {forward}`TauCeti.zero_wgm`, {forward}`TauCeti.one_wgm`,
+  {forward}`TauCeti.wgm_zero_right`: the arguments $`0` and $`1`;
+  {forward}`TauCeti.isSelfAdjoint_wgm`, {forward}`TauCeti.isStrictlyPositive_wgm`.
+* {forward}`TauCeti.wgm_half_eq_geometricMean`: for nonnegative $`b`, at weight $`1 / 2` the
+  weighted geometric mean is {name}`TauCeti.geometricMean`.
 
 ## References
 
-* F. Kubo and T. Ando, *Means of positive linear operators*, Math. Ann. **246** (1980), 205--224.
-* B. Simon, *Loewner's theorem on monotone matrix functions*, Springer, 2019, (36.9), Prop. 37.5,
+* F. Kubo and T. Ando, _Means of positive linear operators_, Math. Ann. *246* (1980), 205--224.
+* B. Simon, _Loewner's theorem on monotone matrix functions_, Springer, 2019, (36.9), Prop. 37.5,
   Theorem 36.3 (parallel sum), Theorem 37.7 (transpose).
-* The proofs of `TauCeti.opMean_star_left_conjugate` and `TauCeti.opMean_swap` adapt the proofs of
-  `geomMean_star_conj` and `geomMean_comm` from AxiomMath/AreaLaw2D at
-  `7768136b2e90d736e5de25a6d857b2ea4fdea7b2`,
-  `AreaLawForMathlib/Analysis/Matrix/WeightedGeometricMean.lean`. That file credits QICLean at
-  `5f76b263e3a1c418645102d90f7bef6b92f04cf3`.
+* The proofs of {forward}`TauCeti.opMean_star_left_conjugate` and {forward}`TauCeti.opMean_swap`
+  adapt the proofs of the source's geometric-mean congruence lemma and the source's geometric-mean
+  commutativity lemma from AxiomMath/AreaLaw2D at commit 7768136b2e90d736e5de25a6d857b2ea4fdea7b2,
+  [AreaLawForMathlib/Analysis/Matrix/WeightedGeometricMean.lean](https://github.com/AxiomMath/AreaLaw2D/blob/7768136b2e90d736e5de25a6d857b2ea4fdea7b2/AreaLawForMathlib/Analysis/Matrix/WeightedGeometricMean.lean).
+  That file credits QICLean at commit 5f76b263e3a1c418645102d90f7bef6b92f04cf3.
 -/
 
 public section
@@ -93,16 +103,17 @@ section SeparatelyContinuousMul
 
 variable [SeparatelyContinuousMul A]
 
-/-- The operator mean `opMean f a b = √a * f(√a⁻¹ * b * √a⁻¹) * √a` of two elements for a real
-function `f`, where `f` acts through the continuous functional calculus. The intended range of the
-definition is `a` strictly positive and `b` nonnegative; the value is `0` whenever `a` fails to
-be nonnegative. -/
+/-- The operator mean
+$`\operatorname{opMean}(f, a, b) = \sqrt{a} \cdot f(\sqrt{a}^{-1} \cdot b \cdot \sqrt{a}^{-1}) \cdot \sqrt{a}`
+of two elements for a real function {lean}`f`, where {lean}`f` acts through the continuous
+functional calculus. The intended range of the definition is {lean}`a` strictly positive and
+{lean}`b` nonnegative; the value is $`0` whenever {lean}`a` fails to be nonnegative. -/
 def opMean (f : ℝ → ℝ) (a b : A) : A := conjSqrt a (cfc f (conjSqrt a⁻¹ʳ b))
 
 theorem opMean_def (f : ℝ → ℝ) (a b : A) :
     opMean f a b = conjSqrt a (cfc f (conjSqrt a⁻¹ʳ b)) := (rfl)
 
-/-- Outside the intended range, the operator mean takes the junk value `0`. -/
+/-- Outside the intended range, the operator mean takes the junk value $`0`. -/
 theorem opMean_of_not_nonneg (f : ℝ → ℝ) (ha : ¬0 ≤ a) (b : A) : opMean f a b = 0 := by
   rw [opMean_def, conjSqrt_of_not_nonneg ha]
 
@@ -123,37 +134,40 @@ theorem opMean_const_zero (a b : A) : opMean (fun _ ↦ 0) a b = 0 := by
 theorem isSelfAdjoint_opMean (f : ℝ → ℝ) (a b : A) : IsSelfAdjoint (opMean f a b) :=
   isSelfAdjoint_conjSqrt a IsSelfAdjoint.cfc
 
-/-- The spectrum of the congruence of a nonnegative element lies in `[0, ∞)`. -/
+/-- The spectrum of the congruence of a nonnegative element lies in $`[0, \infty)`. -/
 private theorem spectrum_conjSqrt_subset_Ici (c : A) (hb : 0 ≤ b) :
     spectrum ℝ (conjSqrt c b) ⊆ Set.Ici 0 :=
   fun _ hx ↦ spectrum_nonneg_of_nonneg (conjSqrt_nonneg _ hb) hx
 
-/-- The operator mean of a nonnegative element for a function that is nonnegative on `[0, ∞)`
+/-- The operator mean of a nonnegative element for a function that is nonnegative on $`[0, \infty)`
 is nonnegative. -/
 theorem opMean_nonneg (hf : ∀ x, 0 ≤ x → 0 ≤ f x) (hb : 0 ≤ b := by cfc_tac) :
     0 ≤ opMean f a b :=
   conjSqrt_nonneg _ <| cfc_nonneg fun _ hx ↦ hf _ <| spectrum_conjSqrt_subset_Ici _ hb hx
 
-/-- For nonnegative `b`, the operator mean depends only on the values of `f` on `[0, ∞)`. -/
+/-- For nonnegative {lean}`b`, the operator mean depends only on the values of {lean}`f` on
+$`[0, \infty)`. -/
 theorem opMean_congr_nonneg {g : ℝ → ℝ} (hfg : Set.EqOn f g (Set.Ici 0))
     (hb : 0 ≤ b := by cfc_tac) : opMean f a b = opMean g a b := by
   rw [opMean_def, opMean_def, cfc_congr (hfg.mono (spectrum_conjSqrt_subset_Ici _ hb))]
 
-/-- For nonnegative `b`, the operator mean is monotone in a function continuous on `[0, ∞)`. -/
+/-- For nonnegative {lean}`b`, the operator mean is monotone in a function continuous on
+$`[0, \infty)`. -/
 theorem opMean_le_opMean {g : ℝ → ℝ} (hfg : ∀ x, 0 ≤ x → f x ≤ g x)
     (hf : ContinuousOn f (Set.Ici 0)) (hg : ContinuousOn g (Set.Ici 0))
     (hb : 0 ≤ b := by cfc_tac) : opMean f a b ≤ opMean g a b := by
   have hs := spectrum_conjSqrt_subset_Ici a⁻¹ʳ hb
   exact conjSqrt_le_conjSqrt (cfc_mono (fun x hx ↦ hfg x (hs hx)) (hf.mono hs) (hg.mono hs))
 
-/-- For nonnegative `b`, the operator mean is additive in functions continuous on `[0, ∞)`. -/
+/-- For nonnegative {lean}`b`, the operator mean is additive in functions continuous on
+$`[0, \infty)`. -/
 theorem opMean_add {g : ℝ → ℝ} (hf : ContinuousOn f (Set.Ici 0))
     (hg : ContinuousOn g (Set.Ici 0)) (hb : 0 ≤ b := by cfc_tac) :
     opMean (fun x ↦ f x + g x) a b = opMean f a b + opMean g a b := by
   have hs := spectrum_conjSqrt_subset_Ici a⁻¹ʳ hb
   rw [opMean_def, opMean_def, opMean_def, cfc_add _ f g (hf.mono hs) (hg.mono hs), map_add]
 
-/-- The operator mean commutes with scaling the function, for every function `f`. -/
+/-- The operator mean commutes with scaling the function, for every function {lean}`f`. -/
 theorem opMean_const_mul (r : ℝ) : opMean (fun x ↦ r * f x) a b = r • opMean f a b := by
   rw [opMean_def, opMean_def, ← map_smul]
   congr 1
@@ -166,9 +180,10 @@ theorem opMean_const_mul (r : ℝ) : opMean (fun x ↦ r * f x) a b = r • opMe
     hf <| (continuousOn_const.mul h).congr fun x _ ↦ (inv_mul_cancel_left₀ hr (f x)).symm
   rw [cfc_apply_of_not_continuousOn _ hf, cfc_apply_of_not_continuousOn _ hrf, smul_zero]
 
-/-- The weighted geometric mean `wgm t a b = a #ₜ b = √a * (√a⁻¹ * b * √a⁻¹) ^ t * √a`, the
-operator mean of the power function `x ↦ x ^ t`. The intended range of the definition is `a`
-strictly positive and `b` nonnegative. -/
+/-- The weighted geometric mean
+$`\operatorname{wgm}(t, a, b) = a \#_t b = \sqrt{a} \cdot (\sqrt{a}^{-1} \cdot b \cdot \sqrt{a}^{-1})^t \cdot \sqrt{a}`,
+the operator mean of the power function $`x \mapsto x^t`. The intended range of the definition is
+{lean}`a` strictly positive and {lean}`b` nonnegative. -/
 def wgm (t : ℝ) (a b : A) : A := opMean (fun x ↦ x ^ t) a b
 
 theorem wgm_def (t : ℝ) (a b : A) : wgm t a b = opMean (fun x ↦ x ^ t) a b := (rfl)
@@ -182,7 +197,7 @@ theorem wgm_nonneg (t : ℝ) (hb : 0 ≤ b := by cfc_tac) : 0 ≤ wgm t a b :=
 theorem isSelfAdjoint_wgm (t : ℝ) (a b : A) : IsSelfAdjoint (wgm t a b) :=
   isSelfAdjoint_opMean _ a b
 
-/-- Outside the intended range, the weighted geometric mean takes the junk value `0`. -/
+/-- Outside the intended range, the weighted geometric mean takes the junk value $`0`. -/
 theorem wgm_of_not_nonneg (t : ℝ) (ha : ¬0 ≤ a) (b : A) : wgm t a b = 0 :=
   opMean_of_not_nonneg _ ha b
 
@@ -194,14 +209,14 @@ end SeparatelyContinuousMul
 
 variable [IsSemitopologicalRing A] [T2Space A]
 
-/-- The operator mean written out through square roots rather than through `CFC.conjSqrt`. -/
+/-- The operator mean written out through square roots rather than through {name}`CFC.conjSqrt`. -/
 theorem opMean_eq_sqrt_mul_mul (f : ℝ → ℝ) (a b : A) :
     opMean f a b = sqrt a * cfc f ((sqrt a)⁻¹ʳ * b * (sqrt a)⁻¹ʳ) * sqrt a := by
   rw [opMean_def, conjSqrt_apply, conjSqrt_apply, sqrt_ringInverse]
 
-/-- For strictly positive `a`, the operator mean is
-`√a * f(a^{-1/2} * b * a^{-1/2}) * √a` with the square root `√a` and the inverse square root
-`a^{-1/2}` of `a` both taken in the real functional calculus. -/
+/-- For strictly positive {lean}`a`, the operator mean is
+$`\sqrt{a} \cdot f(a^{-1/2} \cdot b \cdot a^{-1/2}) \cdot \sqrt{a}` with the square root $`\sqrt{a}`
+and the inverse square root $`a^{-1/2}` of {lean}`a` both taken in the real functional calculus. -/
 theorem opMean_eq_cfc_sqrt_mul_mul (f : ℝ → ℝ) (b : A)
     (ha : IsStrictlyPositive a := by cfc_tac) :
     opMean f a b = cfc Real.sqrt a *
@@ -216,26 +231,26 @@ theorem opMean_eq_cfc_sqrt_mul_mul (f : ℝ → ℝ) (b : A)
 theorem one_opMean (f : ℝ → ℝ) (b : A) : opMean f 1 b = cfc f b := by
   simp [opMean_def, conjSqrt_apply]
 
-/-- The operator mean for a constant function `r` is `r • a`. -/
+/-- The operator mean for a constant function {lean}`r` is $`r \cdot a`. -/
 theorem opMean_const (r : ℝ) (ha : 0 ≤ a := by cfc_tac) (hb : IsSelfAdjoint b := by cfc_tac) :
     opMean (fun _ ↦ r) a b = r • a := by
   rw [opMean_def, cfc_const r _ (isSelfAdjoint_conjSqrt a⁻¹ʳ hb), conjSqrt_algebraMap ha]
 
-/-- The operator mean for the identity function is `b`. -/
+/-- The operator mean for the identity function is {lean}`b`. -/
 theorem opMean_id (ha : IsStrictlyPositive a := by cfc_tac) (hb : IsSelfAdjoint b := by cfc_tac) :
     opMean (fun x ↦ x) a b = b := by
   rw [opMean_def, cfc_id' ℝ _ (isSelfAdjoint_conjSqrt a⁻¹ʳ hb),
     conjSqrt_conjSqrt_ringInverse a b ha]
 
-/-- For strictly positive `a` and `b`, the operator mean depends only on the values of `f` on
-`(0, ∞)`. -/
+/-- For strictly positive {lean}`a` and {lean}`b`, the operator mean depends only on the values of
+{lean}`f` on $`(0, \infty)`. -/
 theorem opMean_congr_of_isStrictlyPositive {g : ℝ → ℝ} (hfg : Set.EqOn f g (Set.Ioi 0))
     (ha : IsStrictlyPositive a := by cfc_tac) (hb : IsStrictlyPositive b := by cfc_tac) :
     opMean f a b = opMean g a b := by
   rw [opMean_def, opMean_def, cfc_congr (hfg.mono (spectrum_conjSqrt_ringInverse_subset_Ioi ha hb))]
 
-/-- For strictly positive `a` and `b`, the operator mean is monotone in a function continuous on
-`(0, ∞)`. -/
+/-- For strictly positive {lean}`a` and {lean}`b`, the operator mean is monotone in a function
+continuous on $`(0, \infty)`. -/
 theorem opMean_le_opMean_of_isStrictlyPositive {g : ℝ → ℝ} (hfg : ∀ x, 0 < x → f x ≤ g x)
     (hf : ContinuousOn f (Set.Ioi 0)) (hg : ContinuousOn g (Set.Ioi 0))
     (ha : IsStrictlyPositive a := by cfc_tac) (hb : IsStrictlyPositive b := by cfc_tac) :
@@ -243,8 +258,8 @@ theorem opMean_le_opMean_of_isStrictlyPositive {g : ℝ → ℝ} (hfg : ∀ x, 0
   have hs := spectrum_conjSqrt_ringInverse_subset_Ioi ha hb
   exact conjSqrt_le_conjSqrt (cfc_mono (fun x hx ↦ hfg x (hs hx)) (hf.mono hs) (hg.mono hs))
 
-/-- The operator mean of an affine function `x ↦ r + s * x` is `r • a + s • b`. At `r = 1 - t`,
-`s = t` this is the weighted arithmetic mean. -/
+/-- The operator mean of an affine function $`x \mapsto r + s \cdot x` is $`r \cdot a + s \cdot b`.
+At $`r = 1 - t`, $`s = t` this is the weighted arithmetic mean. -/
 theorem opMean_const_add_mul (r s : ℝ) (ha : IsStrictlyPositive a := by cfc_tac)
     (hb : IsSelfAdjoint b := by cfc_tac) :
     opMean (fun x ↦ r + s * x) a b = r • a + s • b := by
@@ -252,8 +267,9 @@ theorem opMean_const_add_mul (r s : ℝ) (ha : IsStrictlyPositive a := by cfc_ta
   rw [opMean_def, cfc_const_add r (fun x ↦ s * x) _ (by fun_prop) hX, cfc_const_mul_id s _ hX,
     map_add, map_smul, conjSqrt_algebraMap ha.nonneg, conjSqrt_conjSqrt_ringInverse a b ha]
 
-/-- The operator mean of `x ↦ (r + s * x⁻¹)⁻¹`, for nonnegative weights `r` and `s`, is the
-weighted harmonic mean `(r • a⁻¹ + s • b⁻¹)⁻¹` of strictly positive `a` and `b`. -/
+/-- The operator mean of $`x \mapsto (r + s \cdot x^{-1})^{-1}`, for nonnegative weights {lean}`r`
+and {lean}`s`, is the weighted harmonic mean $`(r \cdot a^{-1} + s \cdot b^{-1})^{-1}` of strictly
+positive {lean}`a` and {lean}`b`. -/
 theorem opMean_inv_const_add_mul_inv {r s : ℝ} (hr : 0 ≤ r) (hs : 0 ≤ s)
     (ha : IsStrictlyPositive a := by cfc_tac) (hb : IsStrictlyPositive b := by cfc_tac) :
     opMean (fun x ↦ (r + s * x⁻¹)⁻¹) a b = (r • a⁻¹ʳ + s • b⁻¹ʳ)⁻¹ʳ := by
@@ -281,8 +297,9 @@ theorem opMean_inv_const_add_mul_inv {r s : ℝ} (hr : 0 ≤ r) (hs : 0 ≤ s)
       conjSqrt_algebraMap ha.ringInverse.nonneg, conjSqrt_ringInverse_conjSqrt a _ ha]
   rw [opMean_def, ← hX_def, hcfc, ← ringInverse_conjSqrt_ringInverse _ ha, hback]
 
-/-- For strictly positive `a`, two functions continuous on the spectrum of `√a⁻¹ * b * √a⁻¹`
-have the same operator mean iff they agree on that spectrum. -/
+/-- For strictly positive {lean}`a`, two functions continuous on the spectrum of
+$`\sqrt{a}^{-1} \cdot b \cdot \sqrt{a}^{-1}` have the same operator mean iff they agree on that
+spectrum. -/
 theorem opMean_eq_opMean_iff {g : ℝ → ℝ} (hf : ContinuousOn f (spectrum ℝ (conjSqrt a⁻¹ʳ b)))
     (hg : ContinuousOn g (spectrum ℝ (conjSqrt a⁻¹ʳ b))) (ha : IsStrictlyPositive a := by cfc_tac)
     (hb : IsSelfAdjoint b := by cfc_tac) :
@@ -292,37 +309,37 @@ theorem opMean_eq_opMean_iff {g : ℝ → ℝ} (hf : ContinuousOn f (spectrum �
       congrArg (conjSqrt a⁻¹ʳ) h
   · rw [opMean_def, opMean_def, cfc_congr h]
 
-/-- The operator mean of a nonnegative element and `0` is `f 0 • a`. -/
+/-- The operator mean of a nonnegative element and $`0` is {lean}`f 0 • a`. -/
 @[simp]
 theorem opMean_zero_right (f : ℝ → ℝ) (ha : 0 ≤ a := by cfc_tac) : opMean f a 0 = f 0 • a := by
   rw [opMean_def, map_zero, cfc_apply_zero, conjSqrt_algebraMap ha]
 
-/-- The operator mean of a strictly positive element with itself is `f 1 • a`. -/
+/-- The operator mean of a strictly positive element with itself is {lean}`f 1 • a`. -/
 @[simp]
 theorem opMean_self (f : ℝ → ℝ) (ha : IsStrictlyPositive a := by cfc_tac) :
     opMean f a a = f 1 • a := by
   rw [opMean_def, conjSqrt_ringInverse_self a ha, cfc_apply_one, conjSqrt_algebraMap ha.nonneg]
 
-/-- The operator mean of the real square root is the geometric mean, for nonnegative `b`. -/
+/-- The operator mean of the real square root is the geometric mean, for nonnegative {lean}`b`. -/
 theorem opMean_sqrt (a : A) (hb : 0 ≤ b := by cfc_tac) :
     opMean Real.sqrt a b = geometricMean a b := by
   rw [opMean_def, geometricMean_def, sqrt_eq_real_sqrt _ (conjSqrt_nonneg _ hb), cfcₙ_eq_cfc]
 
-/-- For a nonnegative nonunit first argument, the operator mean is that argument scaled by `f 0`,
-independently of the second argument. -/
+/-- For a nonnegative nonunit first argument, the operator mean is that argument scaled by
+{lean}`f 0`, independently of the second argument. -/
 theorem opMean_of_not_isUnit (ha : ¬ IsUnit a) (hp : 0 ≤ a) (b : A) (f : ℝ → ℝ) :
     opMean f a b = f 0 • a := by
   rw [opMean_def, inverse_non_unit _ ha, conjSqrt_apply (c := (0 : A)), sqrt_zero,
     zero_mul, zero_mul, cfc_apply_zero, conjSqrt_algebraMap hp]
 
 /-- For a nonnegative nonunit first argument, the weighted geometric mean is that argument
-scaled by `0 ^ t`, independently of the second argument. -/
+scaled by $`0^t`, independently of the second argument. -/
 theorem wgm_of_not_isUnit (ha : ¬ IsUnit a) (hp : 0 ≤ a) (b : A) (t : ℝ) :
     wgm t a b = (0 : ℝ) ^ t • a :=
   opMean_of_not_isUnit ha hp b _
 
-/-- An invertible congruence commutes with the operator mean, for every function `f`. The statement
-also covers singular first arguments and the junk values of the functional calculus. -/
+/-- An invertible congruence commutes with the operator mean, for every function {lean}`f`. The
+statement also covers singular first arguments and the junk values of the functional calculus. -/
 theorem opMean_star_left_conjugate (f : ℝ → ℝ) {x : A} (hx : IsUnit x) (a b : A) :
     opMean f (star x * a * x) (star x * b * x) = star x * opMean f a b * x := by
   set S := sqrt a with hS_def
@@ -370,8 +387,8 @@ theorem opMean_star_left_conjugate (f : ℝ → ℝ) {x : A} (hx : IsUnit x) (a 
     · have hc₀ : ¬ 0 ≤ star x * a * x := mt hx.star_left_conjugate_nonneg_iff.1 ha₀
       rw [opMean_of_not_nonneg _ hc₀, opMean_of_not_nonneg _ ha₀, mul_zero, zero_mul]
 
-/-- For strictly positive `a` and every function `f`, the operator mean of `a` and `1` is the
-transpose `x ↦ x * f x⁻¹` applied to `a`. -/
+/-- For strictly positive {lean}`a` and every function {lean}`f`, the operator mean of {lean}`a` and
+$`1` is the transpose $`x \mapsto x \cdot f(x^{-1})` applied to {lean}`a`. -/
 theorem opMean_one_right (f : ℝ → ℝ) (ha : IsStrictlyPositive a := by cfc_tac) :
     opMean f a 1 = cfc (fun x ↦ x * f x⁻¹) a := by
   obtain ⟨u, rfl⟩ := ha.isUnit
@@ -398,8 +415,9 @@ theorem opMean_one_right (f : ℝ → ℝ) (ha : IsStrictlyPositive a := by cfc_
     · simp [hne x hx]
   rw [cfc_apply_of_not_continuousOn _ hg, cfc_apply_of_not_continuousOn _ (hsp ▸ hf), map_zero]
 
-/-- **The transpose of an operator mean.** For strictly positive `a` and `b` and every function `f`,
-exchanging the arguments replaces `f` by its transpose `x ↦ x * f x⁻¹`. -/
+/-- *The transpose of an operator mean.* For strictly positive {lean}`a` and {lean}`b` and every
+function {lean}`f`, exchanging the arguments replaces {lean}`f` by its transpose
+$`x \mapsto x \cdot f(x^{-1})`. -/
 theorem opMean_swap (f : ℝ → ℝ) (ha : IsStrictlyPositive a := by cfc_tac)
     (hb : IsStrictlyPositive b := by cfc_tac) :
     opMean f b a = opMean (fun x ↦ x * f x⁻¹) a b := by
@@ -416,17 +434,17 @@ theorem opMean_swap (f : ℝ → ℝ) (ha : IsStrictlyPositive a := by cfc_tac)
     opMean_star_left_conjugate _ hS] at h
   exact hS.star.mul_right_inj.mp (hS.mul_left_inj.mp h)
 
-/-- The operator mean of a function equal to its own transpose on `(0, ∞)` is symmetric: if
-`x * f x⁻¹ = f x` for all `x > 0`, then `opMean f a b = opMean f b a` for strictly positive `a`
-and `b`. -/
+/-- The operator mean of a function equal to its own transpose on $`(0, \infty)` is symmetric: if
+$`x \cdot f(x^{-1}) = f(x)` for all $`x > 0`, then {lean}`opMean f a b = opMean f b a` for strictly
+positive {lean}`a` and {lean}`b`. -/
 theorem opMean_comm (hf : ∀ x, 0 < x → x * f x⁻¹ = f x)
     (ha : IsStrictlyPositive a := by cfc_tac) (hb : IsStrictlyPositive b := by cfc_tac) :
     opMean f a b = opMean f b a := by
   rw [opMean_swap f ha hb]
   exact opMean_congr_of_isStrictlyPositive (fun x hx ↦ (hf x hx).symm) ha hb
 
-/-- The operator mean of `x ↦ x / (1 + x)` is the parallel sum `(a⁻¹ + b⁻¹)⁻¹` of strictly positive
-`a` and `b`. -/
+/-- The operator mean of $`x \mapsto x / (1 + x)` is the parallel sum $`(a^{-1} + b^{-1})^{-1}` of
+strictly positive {lean}`a` and {lean}`b`. -/
 theorem opMean_div_one_add (ha : IsStrictlyPositive a := by cfc_tac)
     (hb : IsStrictlyPositive b := by cfc_tac) :
     opMean (fun x ↦ x / (1 + x)) a b = (a⁻¹ʳ + b⁻¹ʳ)⁻¹ʳ := by
@@ -439,21 +457,21 @@ theorem opMean_div_one_add (ha : IsStrictlyPositive a := by cfc_tac)
   field_simp
   exact add_comm x 1
 
-/-- At weight `0` the weighted geometric mean of a nonnegative `a` and a self-adjoint `b` is
-`a`. -/
+/-- At weight $`0` the weighted geometric mean of a nonnegative {lean}`a` and a self-adjoint
+{lean}`b` is {lean}`a`. -/
 @[simp]
 theorem wgm_zero (ha : 0 ≤ a := by cfc_tac) (hb : IsSelfAdjoint b := by cfc_tac) :
     wgm 0 a b = a := by
   simp only [wgm_def, Real.rpow_zero, opMean_const 1 ha hb, one_smul]
 
-/-- At weight `1` the weighted geometric mean of a strictly positive `a` and a self-adjoint `b`
-is `b`. -/
+/-- At weight $`1` the weighted geometric mean of a strictly positive {lean}`a` and a self-adjoint
+{lean}`b` is {lean}`b`. -/
 @[simp]
 theorem wgm_one (ha : IsStrictlyPositive a := by cfc_tac) (hb : IsSelfAdjoint b := by cfc_tac) :
     wgm 1 a b = b := by
   simp only [wgm_def, Real.rpow_one, opMean_id ha hb]
 
-/-- The weighted geometric mean of `a` and `0` is `0`, at every nonzero weight. -/
+/-- The weighted geometric mean of {lean}`a` and $`0` is $`0`, at every nonzero weight. -/
 @[simp]
 theorem wgm_zero_right {t : ℝ} (ht : t ≠ 0) (a : A) : wgm t a 0 = 0 := by
   by_cases ha : 0 ≤ a
@@ -465,7 +483,7 @@ theorem one_wgm (t : ℝ) (b : A) : wgm t 1 b = cfc (fun x : ℝ ↦ x ^ t) b :=
   one_opMean _ b
 
 /-- The operator mean of strictly positive elements, for a function that is positive and
-continuous on `(0, ∞)`, is strictly positive. -/
+continuous on $`(0, \infty)`, is strictly positive. -/
 theorem isStrictlyPositive_opMean (hf : ∀ x, 0 < x → 0 < f x)
     (hfc : ContinuousOn f (Set.Ioi 0)) (ha : IsStrictlyPositive a := by cfc_tac)
     (hb : IsStrictlyPositive b := by cfc_tac) : IsStrictlyPositive (opMean f a b) := by
@@ -487,8 +505,8 @@ every weight. -/
 theorem wgm_self (t : ℝ) (ha : IsStrictlyPositive a := by cfc_tac) : wgm t a a = a := by
   rw [wgm_def, opMean_self _ ha, Real.one_rpow, one_smul]
 
-/-- At weight `1 / 2` the weighted geometric mean of `a` and a nonnegative `b` is the geometric
-mean `TauCeti.geometricMean a b`. -/
+/-- At weight $`1 / 2` the weighted geometric mean of {lean}`a` and a nonnegative {lean}`b` is the
+geometric mean {lean}`TauCeti.geometricMean a b`. -/
 theorem wgm_half_eq_geometricMean (a : A) (hb : 0 ≤ b := by cfc_tac) :
     wgm (1 / 2) a b = geometricMean a b := by
   have hf : (fun x : ℝ ↦ x ^ (1 / 2 : ℝ)) = Real.sqrt := funext fun x ↦ (Real.sqrt_eq_rpow x).symm

@@ -12,47 +12,54 @@ public import Mathlib.Analysis.Meromorphic.Divisor
 import Mathlib.Analysis.Meromorphic.RCLike
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Abel
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.Legendre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abel's theorem for elliptic functions
 
-Let `Λ` be the lattice of a period pair `L`, with Weierstrass sigma function `σ` and quasi-period
-map `η`. For a divisor `D`, a finitely supported function `ℂ → ℤ`, the **sigma product**
+Let $`\Lambda` be the lattice of a period pair $`L`, with Weierstrass sigma function $`\sigma` and
+quasi-period map $`\eta`. For a divisor $`D`, a finitely supported function
+$`\mathbb{C} \to \mathbb{Z}`, the *sigma product*
 
-  `σ_D(z) = ∏_w σ(z - w) ^ D(w)`
+  $`\sigma_D(z) = \prod_w \sigma(z - w)^D(w)`
 
-(`PeriodPair.sigmaProduct`) is meromorphic, with order `∑_{w, z - w ∈ Λ} D(w)` at `z`: it has the
-divisor of `D` repeated periodically. If `D` has degree `∑ D(w) = 0`, the quasi-periodicity of `σ`
-gives `σ_D(z + l) = exp(-η(l) S) σ_D(z)` for `l ∈ Λ`, where `S = ∑ D(w) w`; if moreover `S` is a
-lattice vector `s`, Legendre's relation makes `exp(η(s) z) σ_D(z)` an elliptic function.
+({forward}`PeriodPair.sigmaProduct`) is meromorphic, with order $`\sum_{w, z - w \in \Lambda} D(w)`
+at $`z`: it has the divisor of $`D` repeated periodically. If $`D` has degree $`\sum D(w) = 0`, the
+quasi-periodicity of $`\sigma` gives $`\sigma_D(z + l) = \exp(-\eta(l) S) \sigma_D(z)` for
+$`l \in \Lambda`, where $`S = \sum D(w) w`; if moreover $`S` is a lattice vector $`s`, Legendre's
+relation makes $`\exp(\eta(s) z) \sigma_D(z)` an elliptic function.
 
-**Abel's theorem** (`PeriodPair.exists_isEllipticFunction_divisor_eq_iff`): a finitely supported
-divisor `D` on a period parallelogram `P(a)` is the divisor there of an elliptic function not
-vanishing off a discrete set if and only if its degree `∑ D(w)` is `0` and its weighted sum
-`∑ D(w) w` is a lattice vector. The necessity is Liouville's third theorem
-(`PeriodPair.IsEllipticFunction.finsum_divisor_eq_zero`) and Abel's condition
-(`PeriodPair.IsEllipticFunction.finsum_divisor_mul_mem_lattice`); the sufficiency is the elliptic
-function `exp(η(s) z) σ_D(z)`, since two points of `P(a)` congruent modulo `Λ` are equal. The
-weighted sum must be allowed to be any lattice vector, not only `0`: the divisor of `℘ - ℘(b)` on
-`P(0)` can have weighted sum `ω₁ + ω₂`.
+*Abel's theorem* ({forward}`PeriodPair.exists_isEllipticFunction_divisor_eq_iff`): a finitely
+supported divisor $`D` on a period parallelogram $`P(a)` is the divisor there of an elliptic
+function not vanishing off a discrete set if and only if its degree $`\sum D(w)` is $`0` and its
+weighted sum $`\sum D(w) w` is a lattice vector. The necessity is Liouville's third theorem
+({name}`PeriodPair.IsEllipticFunction.finsum_divisor_eq_zero`) and Abel's condition
+({name}`PeriodPair.IsEllipticFunction.finsum_divisor_mul_mem_lattice`); the sufficiency is the
+elliptic function $`\exp(\eta(s) z) \sigma_D(z)`, since two points of $`P(a)` congruent modulo
+$`\Lambda` are equal. The weighted sum must be allowed to be any lattice vector, not only $`0`: the
+divisor of $`\mathcal{P} - \mathcal{P}(b)` on $`P(0)` can have weighted sum $`\omega_1 + \omega_2`.
 
 ## Main definitions
 
-* `PeriodPair.sigmaProduct`: the sigma product `∏_w σ(z - w) ^ D(w)` of a divisor `D`.
+* {forward}`PeriodPair.sigmaProduct`: the sigma product $`\prod_w \sigma(z - w)^D(w)` of a divisor
+  $`D`.
 
 ## Main results
 
-* `PeriodPair.meromorphicOrderAt_sigmaProduct`: its order at `z` is `∑_{z - w ∈ Λ} D(w)`.
-* `PeriodPair.sigmaProduct_add_coe`: for `D` of degree `0` and `l ∈ Λ`,
-  `σ_D(z + l) = exp(-η(l) ∑ D(w) w) σ_D(z)`.
-* `PeriodPair.isEllipticFunction_exp_mul_sigmaProduct`: for `D` of degree `0` with
-  `∑ D(w) w = s ∈ Λ`, `exp(η(s) z) σ_D(z)` is elliptic.
-* `PeriodPair.exists_isEllipticFunction_divisor_eq_iff`: Abel's theorem.
+* {forward}`PeriodPair.meromorphicOrderAt_sigmaProduct`: its order at $`z` is
+  $`\sum_{z - w \in \Lambda} D(w)`.
+* {forward}`PeriodPair.sigmaProduct_add_coe`: for $`D` of degree $`0` and $`l \in \Lambda`,
+  $`\sigma_D(z + l) = \exp(-\eta(l) \sum D(w) w) \sigma_D(z)`.
+* {forward}`PeriodPair.isEllipticFunction_exp_mul_sigmaProduct`: for $`D` of degree $`0` with
+  $`\sum D(w) w = s \in \Lambda`, $`\exp(\eta(s) z) \sigma_D(z)` is elliptic.
+* {forward}`PeriodPair.exists_isEllipticFunction_divisor_eq_iff`: Abel's theorem.
 
 ## References
 
-* E. Freitag and R. Busam, *Complex Analysis*, 2nd ed., Springer, 2009, Theorem V.6.1, p. 292.
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, 4th ed., Cambridge University
+* E. Freitag and R. Busam, _Complex Analysis_, 2nd ed., Springer, 2009, Theorem V.6.1, p. 292.
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, 4th ed., Cambridge University
   Press, 1927, §20.53.
 -/
 
@@ -67,11 +74,11 @@ namespace PeriodPair
 
 variable (L : PeriodPair)
 
-/-- The **sigma product** `σ_D(z) = ∏_w σ(z - w) ^ D(w)` of a divisor `D`, the product over the
-support of `D`. For `D = 0` it is `1`. Its order at `z` is the sum of multiplicities modulo `Λ`
-(`PeriodPair.meromorphicOrderAt_sigmaProduct`). At a point `z` with `z - w ∈ Λ` for some `w` with
-`D(w) < 0` its value is `0` by the convention `0⁻¹ = 0`. Such a point is a pole only when the
-sum of multiplicities is negative. -/
+/-- The *sigma product* $`\sigma_D(z) = \prod_w \sigma(z - w)^D(w)` of a divisor {lean}`D`, the
+product over the support of {lean}`D`. For $`D = 0` it is $`1`. Its order at {lean}`z` is the sum of
+multiplicities modulo $`\Lambda` ({forward}`PeriodPair.meromorphicOrderAt_sigmaProduct`). At a point
+{lean}`z` with $`z - w \in \Lambda` for some $`w` with $`D(w) < 0` its value is $`0` by the
+convention $`0^{-1} = 0`. Such a point is a pole only when the sum of multiplicities is negative. -/
 def sigmaProduct (D : ℂ →₀ ℤ) (z : ℂ) : ℂ :=
   D.prod fun w n ↦ L.weierstrassSigma (z - w) ^ n
 
@@ -102,20 +109,20 @@ theorem sigmaProduct_neg (D : ℂ →₀ ℤ) :
   funext z
   simp [sigmaProduct_def, Finsupp.prod, zpow_neg, Finset.prod_inv_distrib]
 
-/-- The sigma product is the product of the functions `z ↦ σ(z - w) ^ D(w)`. -/
+/-- The sigma product is the product of the functions $`z \mapsto \sigma(z - w)^D(w)`. -/
 theorem sigmaProduct_eq_prod (D : ℂ →₀ ℤ) :
     L.sigmaProduct D = ∏ w ∈ D.support, (fun z ↦ L.weierstrassSigma (z - w)) ^ D w := by
   ext z
   simp [sigmaProduct_def, Finsupp.prod]
 
-/-- The sigma product is meromorphic on `ℂ`. -/
+/-- The sigma product is meromorphic on $`\mathbb{C}`. -/
 theorem meromorphic_sigmaProduct (D : ℂ →₀ ℤ) : Meromorphic (L.sigmaProduct D) := by
   intro z
   rw [sigmaProduct_eq_prod]
   exact MeromorphicAt.prod fun w _ ↦ (L.analyticAt_weierstrassSigma_sub w z).meromorphicAt.zpow _
 
 open scoped Classical in
-/-- **The order of the sigma product** at `z` is `∑_{z - w ∈ Λ} D(w)`. -/
+/-- *The order of the sigma product* at {lean}`z` is $`\sum_{z - w \in \Lambda} D(w)`. -/
 theorem meromorphicOrderAt_sigmaProduct (D : ℂ →₀ ℤ) (z : ℂ) :
     meromorphicOrderAt (L.sigmaProduct D) z =
       ((∑ w ∈ D.support, if z - w ∈ L.lattice then D w else 0 : ℤ) : WithTop ℤ) := by
@@ -131,8 +138,8 @@ theorem meromorphicOrderAt_sigmaProduct (D : ℂ →₀ ℤ) (z : ℂ) :
     (L.analyticAt_weierstrassSigma_sub w z).meromorphicAt.zpow _,
     Finset.sum_congr rfl fun w _ ↦ h w, WithTop.coe_sum]
 
-/-- **Quasi-periodicity of the sigma product.** For a divisor `D` of degree `0` and `l ∈ Λ`,
-`σ_D(z + l) = exp(-η(l) ∑ D(w) w) σ_D(z)`. -/
+/-- *Quasi-periodicity of the sigma product.* For a divisor {lean}`D` of degree $`0` and
+$`l \in \Lambda`, $`\sigma_D(z + l) = \exp(-\eta(l) \sum D(w) w) \sigma_D(z)`. -/
 theorem sigmaProduct_add_coe {D : ℂ →₀ ℤ} (hD : (D.sum fun _ n ↦ n) = 0) (z : ℂ)
     (l : L.lattice) :
     L.sigmaProduct D (z + l) =
@@ -157,8 +164,10 @@ theorem sigmaProduct_add_coe {D : ℂ →₀ ℤ} (hD : (D.sum fun _ n ↦ n) = 
   simp only [sigmaProduct_def, Finsupp.prod, Finsupp.sum, hterm, Finset.prod_mul_distrib,
     ← exp_sum, hsum]
 
-/-- **The elliptic function of a divisor.** For a divisor `D` of degree `0` whose weighted sum
-`∑ D(w) w` is the lattice vector `s`, the function `exp(η(s) z) σ_D(z)` is elliptic. -/
+/-- *The elliptic function of a divisor.* For a divisor {lean}`D` of degree $`0` whose weighted sum
+$`\sum D(w) w` is the lattice vector {lean}`s`, the function $`\exp(\eta(s) z) \sigma_D(z)` is
+elliptic.
+-/
 theorem isEllipticFunction_exp_mul_sigmaProduct {D : ℂ →₀ ℤ} (hD : (D.sum fun _ n ↦ n) = 0)
     {s : L.lattice} (hs : (D.sum fun w n ↦ (n : ℂ) * w) = s) :
     L.IsEllipticFunction fun z ↦ cexp (L.quasiPeriod s * z) * L.sigmaProduct D z := by
@@ -174,8 +183,9 @@ theorem isEllipticFunction_exp_mul_sigmaProduct {D : ℂ →₀ ℤ} (hD : (D.su
     exp_add, h, one_mul]
 
 open scoped Classical in
-/-- On a period parallelogram containing the support of `D`, the sum `∑_{z - w ∈ Λ} D(w)` is
-`D(z)`: two points of the parallelogram congruent modulo `Λ` are equal. -/
+/-- On a period parallelogram containing the support of {lean}`D`, the sum
+$`\sum_{z - w \in \Lambda} D(w)` is $`D(z)`: two points of the parallelogram congruent modulo
+$`\Lambda` are equal. -/
 theorem sum_ite_sub_mem_lattice_eq {a : ℂ} {D : ℂ →₀ ℤ}
     (hD : (D.support : Set ℂ) ⊆ L.periodParallelogram a) {z : ℂ}
     (hz : z ∈ L.periodParallelogram a) :
@@ -187,9 +197,9 @@ theorem sum_ite_sub_mem_lattice_eq {a : ℂ} {D : ℂ →₀ ℤ}
   · rfl
   · exact (Finsupp.notMem_support_iff.1 h).symm
 
-/-- **Abel's theorem** (Freitag–Busam, Theorem V.6.1). A finitely supported divisor `D` on the
-period parallelogram `P(a)` is the divisor there of an elliptic function not vanishing off a
-discrete set exactly when its degree `∑ D(z)` is `0` and its weighted sum `∑ D(z) z` is a
+/-- *Abel's theorem* (Freitag–Busam, Theorem V.6.1). A finitely supported divisor {lean}`D` on the
+period parallelogram $`P(a)` is the divisor there of an elliptic function not vanishing off a
+discrete set exactly when its degree $`\sum D(z)` is $`0` and its weighted sum $`\sum D(z) z` is a
 lattice vector. -/
 theorem exists_isEllipticFunction_divisor_eq_iff (a : ℂ) (D : ℂ →₀ ℤ)
     (hD : (D.support : Set ℂ) ⊆ L.periodParallelogram a) :

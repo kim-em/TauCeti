@@ -10,29 +10,34 @@ public import TauCeti.Analysis.SpecialFunctions.ImproperIntegrals
 import TauCeti.Analysis.SpecialFunctions.Sqrt
 import Mathlib.MeasureTheory.Function.JacobianOneDim
 import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An integral related to the arithmetic-geometric mean
 
-For $a,b>0$ consider the improper integral
-$$I(a,b) = \int_0^\infty \frac{dx}{\sqrt{(x^2+a^2)(x^2+b^2)}}.$$
-Then making the substitution $x = t+\sqrt{t^2+ab}$ yields, after rearranging,
-$$I(a,b) = \int_{-\infty}^\infty \frac{dx}{2\sqrt{(x^2+ab)(x^2+((a+b)/2)^2)}}
-= I(\sqrt{ab},(a+b)/2).$$
-Iterating this transformation drives both arguments towards the arithmetic-geometric mean
-(AGM) of $a$ and $b$, by `Mathlib.Analysis.SpecialFunctions.ArithmeticGeometricMean`, so we have
-$$I(a,b)=I(\operatorname{agm}(a,b),\operatorname{agm}(a,b))=\frac{\pi/2}{\operatorname{agm}(a,b)}$$
+For $`a,b>0` consider the improper integral
+$$`I(a,b) = \int_0^\infty \frac{dx}{\sqrt{(x^2+a^2)(x^2+b^2)}}.`
+Then making the substitution $`x = t+\sqrt{t^2+ab}` yields, after rearranging,
+$$`I(a,b) = \int_{-\infty}^\infty \frac{dx}{2\sqrt{(x^2+ab)(x^2+((a+b)/2)^2)}} = I(\sqrt{ab},(a+b)/2).`
+Iterating this transformation drives both arguments towards the arithmetic-geometric mean (AGM) of
+$`a` and $`b`, by {module}`Mathlib.Analysis.SpecialFunctions.ArithmeticGeometricMean`, so we have
+$$`I(a,b)=I(\operatorname{agm}(a,b),\operatorname{agm}(a,b))=\frac{\pi/2}{\operatorname{agm}(a,b)}`
 where the second equality follows from an elementary integral.
 This establishes a link between the AGM and complete elliptic integrals.
 
-`TauCeti.lintegral_image_inv_sqrt_eq_agmIntegral` turns a substitution `x = f(t)` with
-`D(f t) = f′(t)² (t² + a²)(t² + b²)` into an evaluation of `∫ D(x)^(-1/2) dx` as `I(a,b)`.
+{forward}`TauCeti.lintegral_image_inv_sqrt_eq_agmIntegral` turns a substitution $`x = f(t)` with
+$`D(f t) = f'(t)^2 (t^2 + a^2)(t^2 + b^2)` into an evaluation of $`\int D(x)^{-1/2}\,dx` as
+$`I(a,b)`.
 
 Adapted from Jeremy Tan's
 [Mathlib PR #34397](https://github.com/leanprover-community/mathlib4/pull/34397),
-commit `376352b6e080265bc0380074baaf9aafa0b70a80`.
+commit [376352b6e080265bc0380074baaf9aafa0b70a80][mathlib4-376352b].
 The integral is finite for positive inputs; when either input is zero it diverges, and Lean's
 totalized Bochner integral returns zero.
+
+[mathlib4-376352b]: https://github.com/leanprover-community/mathlib4/tree/376352b6e080265bc0380074baaf9aafa0b70a80
 -/
 
 public section
@@ -67,7 +72,7 @@ lemma integrableOn_agmIntegrand_Ioi_of_pos (ha : 0 < a) (hb : 0 < b) :
 lemma agmIntegral_comm : agmIntegral a b = agmIntegral b a := by
   simp [agmIntegral, mul_comm]
 
-/-- The integral diverges (and thus takes the junk value of 0 in Lean) when `a = 0`. -/
+/-- The integral diverges (and thus takes the junk value of 0 in Lean) when $`a = 0`. -/
 @[simp]
 lemma agmIntegral_zero_left : agmIntegral 0 b = 0 := by
   have cong (x) (mx : x ∈ Set.Ioi 0) :
@@ -90,12 +95,12 @@ lemma agmIntegral_zero_left : agmIntegral 0 b = 0 := by
   rw [← intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one] at h
   simp at h
 
-/-- The integral diverges (and thus takes the junk value of 0 in Lean) when `b = 0`. -/
+/-- The integral diverges (and thus takes the junk value of 0 in Lean) when $`b = 0`. -/
 @[simp]
 lemma agmIntegral_zero_right : agmIntegral a 0 = 0 := by
   rw [agmIntegral_comm, agmIntegral_zero_left]
 
-/-- On the nonnegative diagonal the AGM integral is the elementary value `π / 2 / a`.
+/-- On the nonnegative diagonal the AGM integral is the elementary value $`\pi / 2 / a`.
 At zero both sides take their totalized value zero. -/
 @[simp]
 theorem agmIntegral_self (ha : 0 ≤ a) : agmIntegral a a = π / 2 / a := by
@@ -114,8 +119,8 @@ theorem agmIntegral_self (ha : 0 ≤ a) : agmIntegral a a = π / 2 / a := by
   rw [integral_const_mul, integral_Ioi_inv_one_add_sq, arctan_zero]
   ring
 
-/-- The change of variables `x = t + √(t² + ab)` turns the Landen integrand into half the
-integrand with arguments `√(ab)` and `(a + b) / 2`. -/
+/-- The change of variables $`x = t + \sqrt{t^2 + ab}` turns the Landen integrand into half the
+integrand with arguments $`\sqrt{ab}` and $`(a + b) / 2`. -/
 private lemma landen_integrand_eq {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (t : ℝ) :
     (t + √(t ^ 2 + a * b)) / √(t ^ 2 + a * b) *
         (√(((t + √(t ^ 2 + a * b)) ^ 2 + a ^ 2) * ((t + √(t ^ 2 + a * b)) ^ 2 + b ^ 2)))⁻¹ =
@@ -138,7 +143,7 @@ private lemma landen_integrand_eq {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (t : ℝ
   rw [hsqrt, sqrt_mul (by positivity : 0 ≤ t ^ 2 + a * b)]
   field_simp [pf.ne']
 
-/-- **Landen's transformation** for `agmIntegral`. -/
+/-- *Landen's transformation* for {name}`agmIntegral`. -/
 theorem agmIntegral_eq_agmIntegral_gm_am (ha : 0 ≤ a) (hb : 0 ≤ b) :
     agmIntegral a b = agmIntegral √(a * b) ((a + b) / 2) := by
   -- Handle degenerate cases
@@ -207,8 +212,9 @@ lemma agmIntegral_eq_agmIntegral_agmSequences {n : ℕ} :
     rfl
 
 open Filter Topology in
-/-- The fundamental relation between `agmIntegral` and `NNReal.agm`. For positive inputs this
-is the value of a convergent integral; if either input is zero both sides are totalized to zero. -/
+/-- The fundamental relation between {name}`agmIntegral` and {name}`NNReal.agm`. For positive inputs
+this is the value of a convergent integral; if either input is zero both sides are totalized to
+zero. -/
 theorem agmIntegral_eq_pi_div_two_div_agm : agmIntegral a b = π / 2 / agm a b := by
   by_cases h : a = 0 ∨ b = 0
   · obtain rfl | rfl := h <;> simp
@@ -238,8 +244,8 @@ lemma agmIntegral_pos {a b : ℝ} (ha : 0 < a) (hb : 0 < b) : 0 < agmIntegral a 
     _ = agmIntegral a b :=
       (agmIntegral_eq_pi_div_two_div_agm (a := ⟨a, ha.le⟩) (b := ⟨b, hb.le⟩)).symm
 
-/-- The AGM integral is homogeneous of degree `-1`: scaling both axes by `c` divides it by `|c|`.
-For `c = 0` both sides take the totalized value zero. -/
+/-- The AGM integral is homogeneous of degree $`-1`: scaling both axes by {lean}`c` divides it by
+$`|c|`. For $`c = 0` both sides take the totalized value zero. -/
 theorem agmIntegral_mul_left (c a b : ℝ) : agmIntegral (c * a) (c * b) = agmIntegral a b / |c| := by
   have key (x y z : ℝ≥0) : agmIntegral (z * x) (z * y) = agmIntegral x y / z := by
     rw [← NNReal.coe_mul, ← NNReal.coe_mul, agmIntegral_eq_pi_div_two_div_agm,
@@ -249,9 +255,9 @@ theorem agmIntegral_mul_left (c a b : ℝ) : agmIntegral (c * a) (c * b) = agmIn
   rw [← habs, abs_mul, abs_mul, ← habs a b]
   exact key ⟨|a|, abs_nonneg a⟩ ⟨|b|, abs_nonneg b⟩ ⟨|c|, abs_nonneg c⟩
 
-/-- If a substitution `x = f(t)` on `t > 0` satisfies `D(f t) = f′(t)² (t² + a²)(t² + b²)` with
-`f′(t) ≠ 0`, then the integral of `D(x)^(-1/2)` over the image of `f` is the AGM integral
-of the axes `a` and `b`. -/
+/-- If a substitution $`x = f(t)` on $`t > 0` satisfies $`D(f t) = f'(t)^2 (t^2 + a^2)(t^2 + b^2)`
+with $`f'(t) \ne 0`, then the integral of $`D(x)^{-1/2}` over the image of {lean}`f` is the AGM
+integral of the axes {lean}`a` and {lean}`b`. -/
 theorem lintegral_image_inv_sqrt_eq_agmIntegral {f f' D : ℝ → ℝ} {a b : ℝ}
     (ha : 0 < a) (hb : 0 < b)
     (hf : ∀ t ∈ Set.Ioi (0 : ℝ), HasDerivWithinAt f (f' t) (Set.Ioi 0) t)

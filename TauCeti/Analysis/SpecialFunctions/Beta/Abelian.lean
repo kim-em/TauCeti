@@ -15,48 +15,55 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Analysis.SpecialFunctions.Integrability.Cpow
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Abelian estimate for Beta-type integrals
 
-Let `μ` be a complex exponent with `Re μ > -1`, and let `g : ℝ → ℂ` be integrable on `(0, 1)` with
-a limit `L` as `x → 1-`. For real `σ ≥ 0` the integral
+Let $`\mu` be a complex exponent with $`\operatorname{Re} \mu > -1`, and let
+$`g : \mathbb{R} \to \mathbb{C}` be integrable on $`(0, 1)` with a limit $`L` as $`x \to 1-`. For
+real $`\sigma \ge 0` the integral
 
-`I(σ) = ∫₀¹ x^σ (1 - x)^μ g(x) dx`
+$`I(\sigma) = \int_0^1 x^{\sigma} (1 - x)^{\mu} g(x)\, dx`
 
-exists, and as `σ → +∞` the weight `x^σ` concentrates at `x = 1`:
+exists, and as $`\sigma \to +\infty` the weight $`x^{\sigma}` concentrates at $`x = 1`:
 
-`σ^(μ+1) I(σ) → Γ(μ + 1) L`,
+$`\sigma^{\mu+1} I(\sigma) \to \Gamma(\mu + 1) L`,
 
-so `I(σ) ∼ Γ(μ + 1) L σ^(-(μ+1))` when `L ≠ 0`. At `g = 1` this is the asymptotics
-`σ^(μ+1) B(σ + 1, μ + 1) → Γ(μ + 1)` of Euler's Beta function. All powers are principal powers of
-nonnegative real bases.
+so $`I(\sigma) \sim \Gamma(\mu + 1) L \sigma^{-(\mu+1)}` when $`L \ne 0`. At $`g = 1` this is the
+asymptotics $`\sigma^{\mu+1} B(\sigma + 1, \mu + 1) \to \Gamma(\mu + 1)` of Euler's Beta function.
+All powers are principal powers of nonnegative real bases.
 
-Estimates of this kind identify the growth of a Mellin-type integral `∫₀¹ x^σ f(x) dx` from the
-behaviour of `f` at the endpoint `1`, as in the evaluation of Barnes' integral of
-`x^σ (1 - x²)^(μ/2)` times the Ferrers function of the first kind of order `-μ` over `(0, 1)`
-(DLMF 14.17.5), where both sides of the identity are compared through their growth as `σ → +∞`.
+Estimates of this kind identify the growth of a Mellin-type integral
+$`\int_0^1 x^{\sigma} f(x)\, dx` from the behaviour of $`f` at the endpoint $`1`, as in the
+evaluation of Barnes' integral of $`x^{\sigma} (1 - x^2)^{\mu/2}` times the Ferrers function of the
+first kind of order $`-\mu` over $`(0, 1)` (DLMF 14.17.5), where both sides of the identity are
+compared through their growth as $`\sigma \to +\infty`.
 
-The proof splits `g` at a point `c < 1` beyond which `g` is bounded. The part of `g` on `(0, c]` is
-weighted by `x^σ ≤ c^σ`, which decays exponentially. For the bounded part, the substitution
-`x = 1 - u/σ` turns `σ^(μ+1) I(σ)` into `∫₀^σ (1 - u/σ)^σ u^μ g(1 - u/σ) du`, which tends to
-`∫₀^∞ e^(-u) u^μ L du = Γ(μ + 1) L` by dominated convergence, with the Gamma integrand as the
-dominating function; this is the argument of Mathlib's
-`Complex.approx_Gamma_integral_tendsto_Gamma_integral`, with a real parameter `σ` and a weight `g`.
+The proof splits $`g` at a point $`c < 1` beyond which $`g` is bounded. The part of $`g` on
+$`(0, c]` is weighted by $`x^{\sigma} \le c^{\sigma}`, which decays exponentially. For the bounded
+part, the substitution $`x = 1 - u/\sigma` turns $`\sigma^{\mu+1} I(\sigma)` into
+$`\int_0^{\sigma} (1 - u/\sigma)^{\sigma} u^{\mu} g(1 - u/\sigma)\, du`, which tends to
+$`\int_0^{\infty} e^{-u} u^{\mu} L\, du = \Gamma(\mu + 1) L` by dominated convergence, with the
+Gamma integrand as the dominating function; this is the argument of Mathlib's
+{name}`Complex.approx_Gamma_integral_tendsto_Gamma_integral`, with a real parameter $`\sigma` and a
+weight $`g`.
 
 ## Main results
 
-* `TauCeti.intervalIntegrable_cpow_mul_one_sub_cpow_mul`: for `σ ≥ 0` and `Re μ > -1`, the
-  integrand `x^σ (1 - x)^μ g(x)` is integrable on `[0, 1]` when `g` is integrable on `(0, 1)` and
-  bounded near `1`.
-* `TauCeti.tendsto_cpow_mul_integral_cpow_mul_one_sub_cpow_mul`: the Abelian estimate
-  `σ^(μ+1) I(σ) → Γ(μ + 1) L` as `σ → +∞`.
-* `TauCeti.isEquivalent_integral_cpow_mul_one_sub_cpow_mul`: `I(σ) ∼ Γ(μ + 1) L σ^(-(μ+1))` for
-  `L ≠ 0`.
+* {forward}`TauCeti.intervalIntegrable_cpow_mul_one_sub_cpow_mul`: for $`\sigma \ge 0` and
+  $`\operatorname{Re} \mu > -1`, the integrand $`x^{\sigma} (1 - x)^{\mu} g(x)` is integrable on
+  $`[0, 1]` when $`g` is integrable on $`(0, 1)` and bounded near $`1`.
+* {forward}`TauCeti.tendsto_cpow_mul_integral_cpow_mul_one_sub_cpow_mul`: the Abelian estimate
+  $`\sigma^{\mu+1} I(\sigma) \to \Gamma(\mu + 1) L` as $`\sigma \to +\infty`.
+* {forward}`TauCeti.isEquivalent_integral_cpow_mul_one_sub_cpow_mul`:
+  $`I(\sigma) \sim \Gamma(\mu + 1) L \sigma^{-(\mu+1)}` for $`L \ne 0`.
 
 ## References
 
-* DLMF 14.17.5, <https://dlmf.nist.gov/14.17>.
+* DLMF 14.17.5, {url}`https://dlmf.nist.gov/14.17`.
 -/
 
 public section
@@ -65,9 +72,9 @@ open Filter MeasureTheory Set Topology Asymptotics
 
 namespace TauCeti
 
-/-- **Integrability of the Beta-type integrand.** For `σ ≥ 0` and `Re μ > -1`, if `g` is
-integrable on `(0, 1)` and bounded near `1` from the left, then `x^σ (1 - x)^μ g(x)` is integrable
-on `[0, 1]`. -/
+/-- *Integrability of the Beta-type integrand.* For $`\sigma \ge 0` and
+$`\operatorname{Re} \mu > -1`, if {lean}`g` is integrable on $`(0, 1)` and bounded near $`1` from
+the left, then $`x^{\sigma} (1 - x)^{\mu} g(x)` is integrable on $`[0, 1]`. -/
 theorem intervalIntegrable_cpow_mul_one_sub_cpow_mul {g : ℝ → ℂ} {σ : ℝ} {μ : ℂ}
     (hσ : 0 ≤ σ) (hμ : -1 < μ.re) (hg : IntegrableOn g (Ioo 0 1))
     (hg₁ : IsBoundedUnder (· ≤ ·) (𝓝[<] (1 : ℝ)) fun x => ‖g x‖) :
@@ -107,8 +114,8 @@ theorem intervalIntegrable_cpow_mul_one_sub_cpow_mul {g : ℝ → ℂ} {σ : ℝ
   · exact Or.inl ⟨hx.1, hxc⟩
   · exact Or.inr ⟨hxc, hx.2⟩
 
-/-- The substitution `x = 1 - u/σ` in an integral over `[0, 1]`, written as an integral over
-`(0, ∞)`. -/
+/-- The substitution $`x = 1 - u/\sigma` in an integral over $`[0, 1]`, written as an integral over
+$`(0, \infty)`. -/
 private lemma cpow_mul_integral_eq_integral_indicator (h : ℝ → ℂ) {σ : ℝ} (hσ : 0 < σ) (μ : ℂ) :
     (σ : ℂ) ^ (μ + 1) * ∫ x in (0 : ℝ)..1, h x =
       ∫ u in Ioi (0 : ℝ), (Ioo 0 σ).indicator (fun u => (σ : ℂ) ^ μ * h (1 - σ⁻¹ * u)) u := by
@@ -122,8 +129,9 @@ private lemma cpow_mul_integral_eq_integral_indicator (h : ℝ → ℂ) {σ : �
     intervalIntegral.integral_const_mul, hsub, Complex.cpow_add _ _ hσ', Complex.cpow_one]
   field_simp
 
-/-- The integrand after the substitution `x = 1 - u/σ`: for `u ≤ σ`,
-`σ^μ h(1 - u/σ) = (1 - u/σ)^σ u^μ g(1 - u/σ)` with `h(x) = x^σ (1 - x)^μ g(x)`. -/
+/-- The integrand after the substitution $`x = 1 - u/\sigma`: for $`u \le \sigma`,
+$`\sigma^{\mu} h(1 - u/\sigma) = (1 - u/\sigma)^{\sigma} u^{\mu} g(1 - u/\sigma)` with
+$`h(x) = x^{\sigma} (1 - x)^{\mu} g(x)`. -/
 private lemma cpow_mul_integrand_comp_eq {g : ℝ → ℂ} {σ u : ℝ} (μ : ℂ) (hσ : 0 < σ)
     (hu : u ≤ σ) :
     (σ : ℂ) ^ μ * (((1 - σ⁻¹ * u : ℝ) : ℂ) ^ (σ : ℂ) * (1 - ((1 - σ⁻¹ * u : ℝ) : ℂ)) ^ μ *
@@ -137,8 +145,8 @@ private lemma cpow_mul_integrand_comp_eq {g : ℝ → ℂ} {σ u : ℝ} (μ : �
     Complex.inv_cpow _ _ (by rw [Complex.arg_ofReal_of_nonneg hσ.le]; exact Real.pi_ne_zero.symm)]
   field_simp [Complex.cpow_ne_zero_iff_of_exponent_ne_zero, Complex.ofReal_ne_zero.2 hσ.ne']
 
-/-- The integrand after the substitution `x = 1 - u/σ` is dominated by `M e^(-u) u^(Re μ)`, the
-Gamma integrand, when `‖g‖ ≤ M` on `(0, 1)`. -/
+/-- The integrand after the substitution $`x = 1 - u/\sigma` is dominated by
+$`M e^{-u} u^{\operatorname{Re} \mu}`, the Gamma integrand, when $`\|g\| \le M` on $`(0, 1)`. -/
 private lemma norm_indicator_integrand_comp_le {g : ℝ → ℂ} {μ : ℂ} {M σ u : ℝ}
     (hM : ∀ x ∈ Ioo (0 : ℝ) 1, ‖g x‖ ≤ M) (hM₀ : 0 ≤ M) (hσ : 0 < σ) (hu : 0 < u) :
     ‖(Ioo 0 σ).indicator (fun u =>
@@ -160,8 +168,8 @@ private lemma norm_indicator_integrand_comp_le {g : ℝ → ℂ} {μ : ℂ} {M �
   · rw [indicator_of_notMem hmem, norm_zero]
     positivity
 
-/-- For fixed `u > 0`, the integrand after the substitution `x = 1 - u/σ` tends to
-`e^(-u) u^μ L` as `σ → ∞`. -/
+/-- For fixed $`u > 0`, the integrand after the substitution $`x = 1 - u/\sigma` tends to
+$`e^{-u} u^{\mu} L` as $`\sigma \to \infty`. -/
 private lemma tendsto_indicator_integrand_comp {g : ℝ → ℂ} {μ L : ℂ} {u : ℝ}
     (hgL : Tendsto g (𝓝[<] 1) (𝓝 L)) (hu : 0 < u) :
     Tendsto (fun σ : ℝ => (Ioo 0 σ).indicator (fun u =>
@@ -181,8 +189,8 @@ private lemma tendsto_indicator_integrand_comp {g : ℝ → ℂ} {μ L : ℂ} {u
   rw [indicator_of_mem (show u ∈ Ioo 0 σ from ⟨hu, hσ⟩), Function.comp_apply,
     Function.comp_apply]
 
-/-- The Abelian estimate for a weight `g` that is bounded on `(0, 1)`, by dominated convergence
-after the substitution `x = 1 - u/σ`. -/
+/-- The Abelian estimate for a weight {lean}`g` that is bounded on $`(0, 1)`, by dominated
+convergence after the substitution $`x = 1 - u/\sigma`. -/
 private lemma tendsto_cpow_mul_integral_of_norm_le {g : ℝ → ℂ} {μ L : ℂ} {M : ℝ}
     (hμ : -1 < μ.re) (hg : IntegrableOn g (Ioo 0 1)) (hM : ∀ x ∈ Ioo (0 : ℝ) 1, ‖g x‖ ≤ M)
     (hgL : Tendsto g (𝓝[<] 1) (𝓝 L)) :
@@ -228,8 +236,10 @@ private lemma tendsto_cpow_mul_integral_of_norm_le {g : ℝ → ℂ} {μ L : ℂ
     rw [add_sub_cancel_right]
     exact norm_indicator_integrand_comp_le hM hM₀ hσ hu
 
-/-- The part of the integral away from `x = 1` is negligible: if `g` vanishes on `(b, ∞)` with
-`b < 1`, then `σ^(μ+1) ∫₀¹ x^σ (1 - x)^μ g(x) dx → 0`, because `x^σ ≤ b^σ` where `g ≠ 0`. -/
+/-- The part of the integral away from $`x = 1` is negligible: if {lean}`g` vanishes on
+$`(b, \infty)` with $`b < 1`, then
+$`\sigma^{\mu+1} \int_0^1 x^{\sigma} (1 - x)^{\mu} g(x)\, dx \to 0`, because
+$`x^{\sigma} \le b^{\sigma}` where $`g \ne 0`. -/
 private lemma tendsto_cpow_mul_integral_of_eq_zero {g : ℝ → ℂ} {μ : ℂ} {b : ℝ} (hb₀ : 0 < b)
     (hb₁ : b < 1) (hg : IntegrableOn g (Ioo 0 1)) (hgb : ∀ x, b < x → g x = 0) :
     Tendsto (fun σ : ℝ => (σ : ℂ) ^ (μ + 1) *
@@ -259,9 +269,10 @@ private lemma tendsto_cpow_mul_integral_of_eq_zero {g : ℝ → ℂ} {μ : ℂ} 
     · exact Complex.norm_one_sub_ofReal_cpow_le_max μ hx.1.le hxb hb₁
   · simp [hgb x hxb]
 
-/-- **The Abelian estimate.** Let `Re μ > -1`, and let `g : ℝ → ℂ` be integrable on `(0, 1)` with
-`g(x) → L` as `x → 1-`. Then, as `σ → +∞`,
-`σ^(μ+1) ∫₀¹ x^σ (1 - x)^μ g(x) dx → Γ(μ + 1) L`. -/
+/-- *The Abelian estimate.* Let $`\operatorname{Re} \mu > -1`, and let
+$`g : \mathbb{R} \to \mathbb{C}` be integrable on $`(0, 1)` with $`g(x) \to L` as $`x \to 1-`. Then,
+as $`\sigma \to +\infty`,
+$`\sigma^{\mu+1} \int_0^1 x^{\sigma} (1 - x)^{\mu} g(x)\, dx \to \Gamma(\mu + 1) L`. -/
 theorem tendsto_cpow_mul_integral_cpow_mul_one_sub_cpow_mul {g : ℝ → ℂ} {μ L : ℂ}
     (hμ : -1 < μ.re) (hg : IntegrableOn g (Ioo 0 1)) (hgL : Tendsto g (𝓝[<] 1) (𝓝 L)) :
     Tendsto (fun σ : ℝ => (σ : ℂ) ^ (μ + 1) *
@@ -307,9 +318,10 @@ theorem tendsto_cpow_mul_integral_cpow_mul_one_sub_cpow_mul {g : ℝ → ℂ} {�
   simpa using ((tendsto_cpow_mul_integral_of_norm_le hμ hg₁ hM hg₁L).add
     (tendsto_cpow_mul_integral_of_eq_zero (μ := μ) hc₀ hc₁ hg₂ hg₂0)).congr' hint
 
-/-- **The Abelian estimate, asymptotic form.** Let `Re μ > -1`, and let `g : ℝ → ℂ` be integrable
-on `(0, 1)` with `g(x) → L ≠ 0` as `x → 1-`. Then, as `σ → +∞`,
-`∫₀¹ x^σ (1 - x)^μ g(x) dx ∼ Γ(μ + 1) L σ^(-(μ+1))`. -/
+/-- *The Abelian estimate, asymptotic form.* Let $`\operatorname{Re} \mu > -1`, and let
+$`g : \mathbb{R} \to \mathbb{C}` be integrable on $`(0, 1)` with $`g(x) \to L \ne 0` as $`x \to 1-`.
+Then, as $`\sigma \to +\infty`,
+$`\int_0^1 x^{\sigma} (1 - x)^{\mu} g(x)\, dx \sim \Gamma(\mu + 1) L \sigma^{-(\mu+1)}`. -/
 theorem isEquivalent_integral_cpow_mul_one_sub_cpow_mul {g : ℝ → ℂ} {μ L : ℂ}
     (hμ : -1 < μ.re) (hg : IntegrableOn g (Ioo 0 1)) (hgL : Tendsto g (𝓝[<] 1) (𝓝 L))
     (hL : L ≠ 0) :

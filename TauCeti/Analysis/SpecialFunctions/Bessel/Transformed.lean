@@ -9,51 +9,58 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Complex.CauchyIntegral
 import TauCeti.Analysis.Calculus.IteratedDeriv.Leibniz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equations solved by transformed cylinder functions
 
-Let `𝒞` be a holomorphic solution of Bessel's equation `z² w′′ + z w′ + (z² − ν²) w = 0`
-(DLMF 10.2.1) on an open set `U`, for instance a fixed linear combination of `J_ν` and `Y_ν` on
-the slit plane. This file proves the differential equations satisfied by the functions built
-from `𝒞` by a change of variable, a power factor, differentiation, or multiplication by a second
-solution (DLMF 10.13). These are the forms in which Bessel functions enter Sturm comparison
-arguments, Liouville normal forms and products of solutions.
+Let $`\mathcal{C}` be a holomorphic solution of Bessel's equation
+$`z^2 w'' + z w' + (z^2 - \nu^2) w = 0` (DLMF 10.2.1) on an open set $`U`, for instance a fixed
+linear combination of $`J_{\nu}` and $`Y_{\nu}` on the slit plane. This file proves the differential
+equations satisfied by the functions built from $`\mathcal{C}` by a change of variable, a power
+factor, differentiation, or multiplication by a second solution (DLMF 10.13). These are the forms in
+which Bessel functions enter Sturm comparison arguments, Liouville normal forms and products of
+solutions.
 
-Throughout, powers are principal, so each statement involving a power of `z` assumes that `z`
-lies in the slit plane; the argument of `𝒞` is only required to lie in `U`. No property of `𝒞`
-beyond holomorphy and the equation is used.
+Throughout, powers are principal, so each statement involving a power of $`z` assumes that $`z` lies
+in the slit plane; the argument of $`\mathcal{C}` is only required to lie in $`U`. No property of
+$`\mathcal{C}` beyond holomorphy and the equation is used.
 
 ## Main results
 
-* `Complex.cpow_mul_comp_mul_cpow_ode_of_bessel_ode`: `w = z^r 𝒞(λ z^q)` solves
-  `z² w′′ + (1 − 2r) z w′ + (λ² q² z^{2q} + r² − ν² q²) w = 0` (DLMF 10.13.5).
-* `Complex.cpow_one_half_mul_comp_mul_ode_of_bessel_ode` (DLMF 10.13.1),
-  `Complex.cpow_one_half_mul_comp_mul_cpow_one_half_ode_of_bessel_ode` (DLMF 10.13.2),
-  `Complex.cpow_one_half_mul_comp_mul_cpow_div_two_ode_of_bessel_ode` (DLMF 10.13.3) and
-  `Complex.cpow_mul_comp_mul_ode_of_bessel_ode` (DLMF 10.13.4): the special cases of 10.13.5.
-* `Complex.comp_mul_exp_ode_of_bessel_ode`: `w = 𝒞(λ e^z)` solves
-  `w′′ + (λ² e^{2z} − ν²) w = 0` (DLMF 10.13.6).
-* `Complex.deriv_ode_of_bessel_ode`: the equation of `w = 𝒞′` (DLMF 10.13.7).
-* `Complex.mul_ode_of_bessel_ode`, `Complex.id_mul_mul_ode_of_bessel_ode`: the equations of
-  `w = 𝒞 𝒟` and `w = z 𝒞 𝒟` for two solutions of the same order (DLMF 10.13.9 and 10.13.10).
-* `Complex.mul_ode_of_bessel_ode_of_bessel_ode`: the fourth-order equation of `w = 𝒞_ν 𝒟_μ`
-  for solutions of orders `ν` and `μ` (DLMF 10.13.11).
-* `Complex.deriv_ode_of_modified_bessel_ode`, `Complex.mul_ode_of_modified_bessel_ode`: the
-  analogues of 10.13.7 and 10.13.9 for the modified equation `z² w′′ + z w′ − (z² + ν²) w = 0`
-  (DLMF 10.36.1 and 10.36.2).
+* {forward}`Complex.cpow_mul_comp_mul_cpow_ode_of_bessel_ode`: $`w = z^r \mathcal{C}(\lambda z^q)`
+  solves $`z^2 w'' + (1 - 2r) z w' + (\lambda^2 q^2 z^{2q} + r^2 - \nu^2 q^2) w = 0` (DLMF 10.13.5).
+* {forward}`Complex.cpow_one_half_mul_comp_mul_ode_of_bessel_ode` (DLMF 10.13.1),
+  {forward}`Complex.cpow_one_half_mul_comp_mul_cpow_one_half_ode_of_bessel_ode` (DLMF 10.13.2),
+  {forward}`Complex.cpow_one_half_mul_comp_mul_cpow_div_two_ode_of_bessel_ode` (DLMF 10.13.3) and
+  {forward}`Complex.cpow_mul_comp_mul_ode_of_bessel_ode` (DLMF 10.13.4): the special cases of
+  10.13.5.
+* {forward}`Complex.comp_mul_exp_ode_of_bessel_ode`: $`w = \mathcal{C}(\lambda e^z)` solves
+  $`w'' + (\lambda^2 e^{2z} - \nu^2) w = 0` (DLMF 10.13.6).
+* {forward}`Complex.deriv_ode_of_bessel_ode`: the equation of $`w = \mathcal{C}'` (DLMF 10.13.7).
+* {forward}`Complex.mul_ode_of_bessel_ode`, {forward}`Complex.id_mul_mul_ode_of_bessel_ode`: the
+  equations of $`w = \mathcal{C} \mathcal{D}` and $`w = z \mathcal{C} \mathcal{D}` for two solutions
+  of the same order (DLMF 10.13.9 and 10.13.10).
+* {forward}`Complex.mul_ode_of_bessel_ode_of_bessel_ode`: the fourth-order equation of
+  $`w = \mathcal{C}_{\nu} \mathcal{D}_{\mu}` for solutions of orders $`\nu` and $`\mu` (DLMF
+  10.13.11).
+* {forward}`Complex.deriv_ode_of_modified_bessel_ode`,
+  {forward}`Complex.mul_ode_of_modified_bessel_ode`: the analogues of 10.13.7 and 10.13.9 for the
+  modified equation $`z^2 w'' + z w' - (z^2 + \nu^2) w = 0` (DLMF 10.36.1 and 10.36.2).
 
-DLMF's scale factor `λ` is written `l` in the statements.
+DLMF's scale factor $`\lambda` is written $`l` in the statements.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, §10.13 and §10.36,
-  <https://dlmf.nist.gov/10.13>, <https://dlmf.nist.gov/10.36>.
-* R. Beals and R. Wong, *Special Functions: A Graduate Text*, Cambridge University Press, 2010,
+* _NIST Digital Library of Mathematical Functions_, §10.13 and §10.36,
+  {url}`https://dlmf.nist.gov/10.13`, {url}`https://dlmf.nist.gov/10.36`.
+* R. Beals and R. Wong, _Special Functions: A Graduate Text_, Cambridge University Press, 2010,
   (7.9.1)–(7.9.2), pp. 244–245.
-* N. N. Lebedev, *Special Functions and Their Applications*, Dover, 1972, (5.4.11)–(5.4.12),
+* N. N. Lebedev, _Special Functions and Their Applications_, Dover, 1972, (5.4.11)–(5.4.12),
   p. 106.
-* N. M. Temme, *Special Functions*, Wiley, 1996, (9.58), p. 243.
+* N. M. Temme, _Special Functions_, Wiley, 1996, (9.58), p. 243.
 -/
 
 public section
@@ -66,7 +73,8 @@ variable {U : Set ℂ} {C D : ℂ → ℂ} {σ ν μ z : ℂ}
 
 /-! ### The equation and its derivatives -/
 
-/-- The first derivative of `z² 𝒞′′ + z 𝒞′ + (σ z² − ν²) 𝒞 = 0`. -/
+/-- The first derivative of
+$`z^2 \mathcal{C}'' + z \mathcal{C}' + (\sigma z^2 - \nu^2) \mathcal{C} = 0`. -/
 private theorem bessel_ode_deriv (hU : IsOpen U) (hC : DifferentiableOn ℂ C U)
     (hode : ∀ y ∈ U,
       y ^ 2 * deriv (deriv C) y + y * deriv C y + (σ * y ^ 2 - ν ^ 2) * C y = 0)
@@ -83,7 +91,8 @@ private theorem bessel_ode_deriv (hU : IsOpen U) (hC : DifferentiableOn ℂ C U)
   simp only [Nat.cast_ofNat, Nat.reduceSub, pow_one] at h
   linear_combination h
 
-/-- The second derivative of `z² 𝒞′′ + z 𝒞′ + (σ z² − ν²) 𝒞 = 0`. -/
+/-- The second derivative of
+$`z^2 \mathcal{C}'' + z \mathcal{C}' + (\sigma z^2 - \nu^2) \mathcal{C} = 0`. -/
 private theorem bessel_ode_deriv_deriv (hU : IsOpen U) (hC : DifferentiableOn ℂ C U)
     (hode : ∀ y ∈ U,
       y ^ 2 * deriv (deriv C) y + y * deriv C y + (σ * y ^ 2 - ν ^ 2) * C y = 0)
@@ -105,8 +114,8 @@ private theorem bessel_ode_deriv_deriv (hU : IsOpen U) (hC : DifferentiableOn �
 
 /-! ### Change of variable and power factors -/
 
-/-- The first derivative of `y ↦ y^r 𝒞(λ y^q)` at a point of the slit plane, written as
-`y^r y⁻¹ (r 𝒞(λ y^q) + q λ y^q 𝒞′(λ y^q))`. -/
+/-- The first derivative of $`y \mapsto y^r \mathcal{C}(\lambda y^q)` at a point of the slit plane,
+written as $`y^r y^{-1} (r \mathcal{C}(\lambda y^q) + q \lambda y^q \mathcal{C}'(\lambda y^q))`. -/
 private theorem hasDerivAt_cpow_mul_comp_mul_cpow (hU : IsOpen U)
     (hC : DifferentiableOn ℂ C U) (r q l : ℂ) {y : ℂ} (hy : y ∈ slitPlane)
     (hl : l * y ^ q ∈ U) :
@@ -120,9 +129,10 @@ private theorem hasDerivAt_cpow_mul_comp_mul_cpow (hU : IsOpen U)
   rw [cpow_sub _ _ hy0, cpow_sub _ _ hy0, cpow_one]
   field_simp
 
-/-- **DLMF 10.13.5**: if `𝒞` solves Bessel's equation of order `ν` on an open set `U`, then
-`w(z) = z^r 𝒞(λ z^q)` solves `z² w′′ + (1 − 2r) z w′ + (λ² q² z^{2q} + r² − ν² q²) w = 0` at each
-`z` of the slit plane with `λ z^q ∈ U`. -/
+/-- *DLMF 10.13.5*: if $`\mathcal{C}` solves Bessel's equation of order {lean}`ν` on an open set
+{lean}`U`, then $`w(z) = z^r \mathcal{C}(\lambda z^q)` solves
+$`z^2 w'' + (1 - 2r) z w' + (\lambda^2 q^2 z^{2q} + r^2 - \nu^2 q^2) w = 0` at each {lean}`z` of the
+slit plane with $`\lambda z^q \in U`. -/
 theorem cpow_mul_comp_mul_cpow_ode_of_bessel_ode (hU : IsOpen U) (hC : DifferentiableOn ℂ C U)
     (hode : ∀ u ∈ U, u ^ 2 * deriv (deriv C) u + u * deriv C u + (u ^ 2 - ν ^ 2) * C u = 0)
     (r q l : ℂ) (hz : z ∈ slitPlane) (hl : l * z ^ q ∈ U) :
@@ -150,9 +160,10 @@ theorem cpow_mul_comp_mul_cpow_ode_of_bessel_ode (hU : IsOpen U) (hC : Different
   field_simp
   ring
 
-/-- **DLMF 10.13.1**: if `𝒞` solves Bessel's equation of order `ν` on an open set `U`, then
-`w(z) = z^{1/2} 𝒞(λz)` solves `w′′ + (λ² − (ν² − 1/4)/z²) w = 0` at each `z` of the slit plane
-with `λz ∈ U`. -/
+/-- *DLMF 10.13.1*: if $`\mathcal{C}` solves Bessel's equation of order {lean}`ν` on an open set
+{lean}`U`, then $`w(z) = z^{1/2} \mathcal{C}(\lambda z)` solves
+$`w'' + (\lambda^2 - (\nu^2 - 1/4)/z^2) w = 0` at each {lean}`z` of the slit plane with
+$`\lambda z \in U`. -/
 theorem cpow_one_half_mul_comp_mul_ode_of_bessel_ode (hU : IsOpen U)
     (hC : DifferentiableOn ℂ C U)
     (hode : ∀ u ∈ U, u ^ 2 * deriv (deriv C) u + u * deriv C u + (u ^ 2 - ν ^ 2) * C u = 0)
@@ -169,9 +180,10 @@ theorem cpow_one_half_mul_comp_mul_ode_of_bessel_ode (hU : IsOpen U)
   field_simp
   ring
 
-/-- **DLMF 10.13.2**: if `𝒞` solves Bessel's equation of order `ν` on an open set `U`, then
-`w(z) = z^{1/2} 𝒞(λ z^{1/2})` solves `w′′ + (λ²/(4z) − (ν² − 1)/(4z²)) w = 0` at each `z` of the
-slit plane with `λ z^{1/2} ∈ U`. -/
+/-- *DLMF 10.13.2*: if $`\mathcal{C}` solves Bessel's equation of order {lean}`ν` on an open set
+{lean}`U`, then $`w(z) = z^{1/2} \mathcal{C}(\lambda z^{1/2})` solves
+$`w'' + (\lambda^2/(4z) - (\nu^2 - 1)/(4z^2)) w = 0` at each {lean}`z` of the slit plane with
+$`\lambda z^{1/2} \in U`. -/
 theorem cpow_one_half_mul_comp_mul_cpow_one_half_ode_of_bessel_ode (hU : IsOpen U)
     (hC : DifferentiableOn ℂ C U)
     (hode : ∀ u ∈ U, u ^ 2 * deriv (deriv C) u + u * deriv C u + (u ^ 2 - ν ^ 2) * C u = 0)
@@ -188,9 +200,10 @@ theorem cpow_one_half_mul_comp_mul_cpow_one_half_ode_of_bessel_ode (hU : IsOpen 
   field_simp
   ring
 
-/-- **DLMF 10.13.3**: for `p ≠ 0`, if `𝒞` solves Bessel's equation of order `1/p` on an open set
-`U`, then `w(z) = z^{1/2} 𝒞(2λ z^{p/2}/p)` solves `w′′ + λ² z^{p−2} w = 0` at each `z` of the slit
-plane with `2λ z^{p/2}/p ∈ U`. -/
+/-- *DLMF 10.13.3*: for $`p \ne 0`, if $`\mathcal{C}` solves Bessel's equation of order $`1/p` on an
+open set {lean}`U`, then $`w(z) = z^{1/2} \mathcal{C}(2\lambda z^{p/2}/p)` solves
+$`w'' + \lambda^2 z^{p-2} w = 0` at each {lean}`z` of the slit plane with
+$`2\lambda z^{p/2}/p \in U`. -/
 theorem cpow_one_half_mul_comp_mul_cpow_div_two_ode_of_bessel_ode (hU : IsOpen U)
     (hC : DifferentiableOn ℂ C U) {p : ℂ} (hp : p ≠ 0)
     (hode : ∀ u ∈ U,
@@ -208,9 +221,10 @@ theorem cpow_one_half_mul_comp_mul_cpow_div_two_ode_of_bessel_ode (hU : IsOpen U
   field_simp
   ring
 
-/-- **DLMF 10.13.4**: if `𝒞` solves Bessel's equation of order `ν` on an open set `U` and
-`r² = ν²`, that is `r = ±ν`, then `w(z) = z^r 𝒞(λz)` solves `w′′ + ((1 − 2r)/z) w′ + λ² w = 0` at
-each `z` of the slit plane with `λz ∈ U`. -/
+/-- *DLMF 10.13.4*: if $`\mathcal{C}` solves Bessel's equation of order {lean}`ν` on an open set
+{lean}`U` and $`r^2 = \nu^2`, that is $`r = \pm\nu`, then $`w(z) = z^r \mathcal{C}(\lambda z)`
+solves $`w'' + ((1 - 2r)/z) w' + \lambda^2 w = 0` at each {lean}`z` of the slit plane with
+$`\lambda z \in U`. -/
 theorem cpow_mul_comp_mul_ode_of_bessel_ode (hU : IsOpen U) (hC : DifferentiableOn ℂ C U)
     (hode : ∀ u ∈ U, u ^ 2 * deriv (deriv C) u + u * deriv C u + (u ^ 2 - ν ^ 2) * C u = 0)
     {r : ℂ} (hr : r ^ 2 = ν ^ 2) (l : ℂ) (hz : z ∈ slitPlane) (hl : l * z ∈ U) :
@@ -226,8 +240,9 @@ theorem cpow_mul_comp_mul_ode_of_bessel_ode (hU : IsOpen U) (hC : Differentiable
   field_simp
   ring
 
-/-- **DLMF 10.13.6**: if `𝒞` solves Bessel's equation of order `ν` on an open set `U`, then
-`w(z) = 𝒞(λ e^z)` solves `w′′ + (λ² e^{2z} − ν²) w = 0` at each `z` with `λ e^z ∈ U`. -/
+/-- *DLMF 10.13.6*: if $`\mathcal{C}` solves Bessel's equation of order {lean}`ν` on an open set
+{lean}`U`, then $`w(z) = \mathcal{C}(\lambda e^z)` solves $`w'' + (\lambda^2 e^{2z} - \nu^2) w = 0`
+at each {lean}`z` with $`\lambda e^z \in U`. -/
 theorem comp_mul_exp_ode_of_bessel_ode (hU : IsOpen U) (hC : DifferentiableOn ℂ C U)
     (hode : ∀ u ∈ U, u ^ 2 * deriv (deriv C) u + u * deriv C u + (u ^ 2 - ν ^ 2) * C u = 0)
     (l : ℂ) (hl : l * exp z ∈ U) :
@@ -247,7 +262,8 @@ theorem comp_mul_exp_ode_of_bessel_ode (hU : IsOpen U) (hC : DifferentiableOn �
 
 /-! ### Derivatives and products of solutions -/
 
-/-- The equation of `𝒞′` for a solution `𝒞` of `z² w′′ + z w′ + (σ z² − ν²) w = 0`. -/
+/-- The equation of $`\mathcal{C}'` for a solution $`\mathcal{C}` of
+$`z^2 w'' + z w' + (\sigma z^2 - \nu^2) w = 0`. -/
 private theorem deriv_ode_of_ode (hU : IsOpen U) (hC : DifferentiableOn ℂ C U)
     (hode : ∀ y ∈ U,
       y ^ 2 * deriv (deriv C) y + y * deriv C y + (σ * y ^ 2 - ν ^ 2) * C y = 0)
@@ -258,8 +274,8 @@ private theorem deriv_ode_of_ode (hU : IsOpen U) (hC : DifferentiableOn ℂ C U)
   linear_combination (σ * z ^ 2 - ν ^ 2) * bessel_ode_deriv hU hC hode hz -
     2 * σ * z * hode z hz
 
-/-- The equation of `𝒞 𝒟` for two solutions `𝒞`, `𝒟` of
-`z² w′′ + z w′ + (σ z² − ν²) w = 0`. -/
+/-- The equation of $`\mathcal{C} \mathcal{D}` for two solutions $`\mathcal{C}`, $`\mathcal{D}` of
+$`z^2 w'' + z w' + (\sigma z^2 - \nu^2) w = 0`. -/
 private theorem mul_ode_of_ode (hU : IsOpen U) (hC : DifferentiableOn ℂ C U)
     (hD : DifferentiableOn ℂ D U)
     (hCode : ∀ y ∈ U,
@@ -281,8 +297,10 @@ private theorem mul_ode_of_ode (hU : IsOpen U) (hC : DifferentiableOn ℂ C U)
     C z * bessel_ode_deriv hU hD hDode hz + 3 * deriv D z * hCode z hz +
     3 * deriv C z * hDode z hz
 
-/-- **DLMF 10.13.7**: if `𝒞` solves Bessel's equation of order `ν` on an open set `U`, then
-`w = 𝒞′` solves `z²(z² − ν²) w′′ + z(z² − 3ν²) w′ + ((z² − ν²)² − (z² + ν²)) w = 0` on `U`. -/
+/-- *DLMF 10.13.7*: if $`\mathcal{C}` solves Bessel's equation of order {lean}`ν` on an open set
+{lean}`U`, then $`w = \mathcal{C}'` solves
+$`z^2(z^2 - \nu^2) w'' + z(z^2 - 3\nu^2) w' + ((z^2 - \nu^2)^2 - (z^2 + \nu^2)) w = 0` on {lean}`U`.
+-/
 theorem deriv_ode_of_bessel_ode (hU : IsOpen U) (hC : DifferentiableOn ℂ C U)
     (hode : ∀ u ∈ U, u ^ 2 * deriv (deriv C) u + u * deriv C u + (u ^ 2 - ν ^ 2) * C u = 0)
     (hz : z ∈ U) :
@@ -291,9 +309,10 @@ theorem deriv_ode_of_bessel_ode (hU : IsOpen U) (hC : DifferentiableOn ℂ C U)
       ((z ^ 2 - ν ^ 2) ^ 2 - (z ^ 2 + ν ^ 2)) * deriv C z = 0 := by
   simpa only [one_mul] using deriv_ode_of_ode (σ := 1) hU hC (by simpa only [one_mul]) hz
 
-/-- **DLMF 10.36.1**: if `𝒵` solves the modified Bessel equation
-`z² w′′ + z w′ − (z² + ν²) w = 0` on an open set `U`, then `w = 𝒵′` solves
-`z²(z² + ν²) w′′ + z(z² + 3ν²) w′ − ((z² + ν²)² + z² − ν²) w = 0` on `U`. -/
+/-- *DLMF 10.36.1*: if $`\mathcal{Z}` solves the modified Bessel equation
+$`z^2 w'' + z w' - (z^2 + \nu^2) w = 0` on an open set {lean}`U`, then $`w = \mathcal{Z}'` solves
+$`z^2(z^2 + \nu^2) w'' + z(z^2 + 3\nu^2) w' - ((z^2 + \nu^2)^2 + z^2 - \nu^2) w = 0` on {lean}`U`.
+-/
 theorem deriv_ode_of_modified_bessel_ode (hU : IsOpen U) (hC : DifferentiableOn ℂ C U)
     (hode : ∀ u ∈ U, u ^ 2 * deriv (deriv C) u + u * deriv C u - (u ^ 2 + ν ^ 2) * C u = 0)
     (hz : z ∈ U) :
@@ -303,8 +322,9 @@ theorem deriv_ode_of_modified_bessel_ode (hU : IsOpen U) (hC : DifferentiableOn 
   linear_combination -deriv_ode_of_ode (σ := -1) hU hC
     (fun y hy => by linear_combination hode y hy) hz
 
-/-- **DLMF 10.13.9**: if `𝒞` and `𝒟` solve Bessel's equation of the same order `ν` on an open
-set `U`, then `w = 𝒞 𝒟` solves `z² w′′′ + 3z w′′ + (4z² + 1 − 4ν²) w′ + 4z w = 0` on `U`. -/
+/-- *DLMF 10.13.9*: if $`\mathcal{C}` and $`\mathcal{D}` solve Bessel's equation of the same order
+{lean}`ν` on an open set {lean}`U`, then $`w = \mathcal{C} \mathcal{D}` solves
+$`z^2 w''' + 3z w'' + (4z^2 + 1 - 4\nu^2) w' + 4z w = 0` on {lean}`U`. -/
 theorem mul_ode_of_bessel_ode (hU : IsOpen U) (hC : DifferentiableOn ℂ C U)
     (hD : DifferentiableOn ℂ D U)
     (hCode : ∀ u ∈ U, u ^ 2 * deriv (deriv C) u + u * deriv C u + (u ^ 2 - ν ^ 2) * C u = 0)
@@ -317,9 +337,10 @@ theorem mul_ode_of_bessel_ode (hU : IsOpen U) (hC : DifferentiableOn ℂ C U)
   simpa only [one_mul, mul_one] using mul_ode_of_ode (σ := 1) hU hC hD
     (by simpa only [one_mul]) (by simpa only [one_mul]) hz
 
-/-- **DLMF 10.36.2**: if `𝒵` and `𝒲` solve the modified Bessel equation
-`z² w′′ + z w′ − (z² + ν²) w = 0` of the same order `ν` on an open set `U`, then `w = 𝒵 𝒲` solves
-`z² w′′′ + 3z w′′ − (4z² − 1 + 4ν²) w′ − 4z w = 0` on `U`. -/
+/-- *DLMF 10.36.2*: if $`\mathcal{Z}` and $`\mathcal{W}` solve the modified Bessel equation
+$`z^2 w'' + z w' - (z^2 + \nu^2) w = 0` of the same order {lean}`ν` on an open set {lean}`U`, then
+$`w = \mathcal{Z} \mathcal{W}` solves $`z^2 w''' + 3z w'' - (4z^2 - 1 + 4\nu^2) w' - 4z w = 0` on
+{lean}`U`. -/
 theorem mul_ode_of_modified_bessel_ode (hU : IsOpen U) (hC : DifferentiableOn ℂ C U)
     (hD : DifferentiableOn ℂ D U)
     (hCode : ∀ u ∈ U, u ^ 2 * deriv (deriv C) u + u * deriv C u - (u ^ 2 + ν ^ 2) * C u = 0)
@@ -333,8 +354,9 @@ theorem mul_ode_of_modified_bessel_ode (hU : IsOpen U) (hC : DifferentiableOn �
     (fun y hy => by linear_combination hCode y hy) (fun y hy => by linear_combination hDode y hy)
     hz
 
-/-- **DLMF 10.13.10**: if `𝒞` and `𝒟` solve Bessel's equation of the same order `ν` on an open
-set `U`, then `w = z 𝒞 𝒟` solves `z³ w′′′ + z(4z² + 1 − 4ν²) w′ + (4ν² − 1) w = 0` on `U`. -/
+/-- *DLMF 10.13.10*: if $`\mathcal{C}` and $`\mathcal{D}` solve Bessel's equation of the same order
+{lean}`ν` on an open set {lean}`U`, then $`w = z \mathcal{C} \mathcal{D}` solves
+$`z^3 w''' + z(4z^2 + 1 - 4\nu^2) w' + (4\nu^2 - 1) w = 0` on {lean}`U`. -/
 theorem id_mul_mul_ode_of_bessel_ode (hU : IsOpen U) (hC : DifferentiableOn ℂ C U)
     (hD : DifferentiableOn ℂ D U)
     (hCode : ∀ u ∈ U, u ^ 2 * deriv (deriv C) u + u * deriv C u + (u ^ 2 - ν ^ 2) * C u = 0)
@@ -358,11 +380,14 @@ theorem id_mul_mul_ode_of_bessel_ode (hU : IsOpen U) (hC : DifferentiableOn ℂ 
   have hD₂ := bessel_ode_deriv (σ := 1) hU hD (by simpa only [one_mul]) hz
   linear_combination z ^ 2 * (D z * hC₂ + C z * hD₂ + 3 * deriv D z * hC₁ + 3 * deriv C z * hD₁)
 
-/-- **DLMF 10.13.11**: if `𝒞` solves Bessel's equation of order `ν` and `𝒟` solves Bessel's
-equation of order `μ` on an open set `U`, then `w = 𝒞 𝒟` solves
-`(ϑ⁴ − 2(ν² + μ²) ϑ² + (ν² − μ²)²) w + 4z² (ϑ + 1)(ϑ + 2) w = 0` on `U`, where `ϑ = z d/dz`. The
-statement writes the powers of `ϑ` out as `ϑ w = z w′`, `ϑ² w = z² w′′ + z w′` and
-`ϑ⁴ w = z⁴ w′′′′ + 6z³ w′′′ + 7z² w′′ + z w′`, so that `(ϑ + 1)(ϑ + 2) w = z² w′′ + 4z w′ + 2w`. -/
+/-- *DLMF 10.13.11*: if $`\mathcal{C}` solves Bessel's equation of order {lean}`ν` and
+$`\mathcal{D}` solves Bessel's equation of order {lean}`μ` on an open set {lean}`U`, then
+$`w = \mathcal{C} \mathcal{D}` solves
+$`(\vartheta^4 - 2(\nu^2 + \mu^2) \vartheta^2 + (\nu^2 - \mu^2)^2) w + 4z^2 (\vartheta + 1)(\vartheta + 2) w = 0`
+on {lean}`U`, where $`\vartheta = z d/dz`. The statement writes the powers of $`\vartheta` out as
+$`\vartheta w = z w'`, $`\vartheta^2 w = z^2 w'' + z w'` and
+$`\vartheta^4 w = z^4 w'''' + 6z^3 w''' + 7z^2 w'' + z w'`, so that
+$`(\vartheta + 1)(\vartheta + 2) w = z^2 w'' + 4z w' + 2w`. -/
 theorem mul_ode_of_bessel_ode_of_bessel_ode (hU : IsOpen U) (hC : DifferentiableOn ℂ C U)
     (hD : DifferentiableOn ℂ D U)
     (hCode : ∀ u ∈ U, u ^ 2 * deriv (deriv C) u + u * deriv C u + (u ^ 2 - ν ^ 2) * C u = 0)

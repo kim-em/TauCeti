@@ -9,32 +9,35 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The difference quotient of a complex exponential at `0`
+# The difference quotient of a complex exponential at $`0`
 
-For `c : ℂ`, the function `t ↦ exp (c t)` of a real variable has derivative `c` at `0`. This file
-records that derivative in the difference-quotient form
+For $`c : \mathbb{C}`, the function $`t \mapsto \exp(c t)` of a real variable has derivative $`c` at
+$`0`. This file records that derivative in the difference-quotient form
 
-`t⁻¹ • (exp (c t) - 1) → c` as `t → 0`, `t ≠ 0`.
+$`t^{-1} \cdot (\exp(c(t)) - 1) \to c` as $`t \to 0`, $`t \ne 0`.
 
-Restricting to `t → 0⁺` (via `nhdsGT_le_nhdsNE`) gives the shape a generator difference quotient
-takes: the semigroup parameter of a C₀-semigroup runs over the nonnegative reals, so its
-generator is a limit along `𝓝[>] 0`.
+Restricting to $`t \to 0^+` (via {name}`nhdsGT_le_nhdsNE`) gives the shape a generator difference
+quotient takes: the semigroup parameter of a C₀-semigroup runs over the nonnegative reals, so its
+generator is a limit along $`\mathcal{N}[>] 0`.
 
-For a purely imaginary `c = i a`, with `a` real, the difference quotients are moreover bounded by
-`|a|` for every `t`, since `t ↦ exp (i a t)` moves along the unit circle at speed `|a|`. This
-uniform bound is the domination that turns the pointwise limit into a dominated-convergence
-statement, for instance for the generator of a unitary group `exp (i t A)`.
+For a purely imaginary $`c = i a`, with $`a` real, the difference quotients are moreover bounded by
+$`|a|` for every $`t`, since $`t \mapsto \exp(i a t)` moves along the unit circle at speed $`|a|`.
+This uniform bound is the domination that turns the pointwise limit into a dominated-convergence
+statement, for instance for the generator of a unitary group $`\exp(i(t, A))`.
 
 ## Main results
 
-* `TauCeti.tendsto_inv_smul_exp_mul_ofReal_sub_one`: the difference quotient of
-  `t ↦ exp (c t)` at `0` tends to `c`.
-* `TauCeti.norm_inv_smul_exp_I_mul_ofReal_mul_ofReal_sub_one_le`: the difference quotients of
-  `t ↦ exp (i a t)` at `0` are bounded by `|a|`.
-* `TauCeti.norm_inv_smul_exp_I_mul_ofReal_mul_ofReal_sub_one_sub_I_mul_ofReal_le`: they differ
-  from their limit `i a` by at most `2 |a|`.
+* {forward}`TauCeti.tendsto_inv_smul_exp_mul_ofReal_sub_one`: the difference quotient of
+  $`t \mapsto \exp(c t)` at $`0` tends to $`c`.
+* {forward}`TauCeti.norm_inv_smul_exp_I_mul_ofReal_mul_ofReal_sub_one_le`: the difference quotients
+  of $`t \mapsto \exp(i a t)` at $`0` are bounded by $`|a|`.
+* {forward}`TauCeti.norm_inv_smul_exp_I_mul_ofReal_mul_ofReal_sub_one_sub_I_mul_ofReal_le`: they
+  differ from their limit $`i a` by at most $`2 |a|`.
 -/
 
 public section
@@ -44,14 +47,14 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The difference quotient of `t ↦ exp (c t)` at `0`, taken along the punctured real line,
-tends to `c`: the derivative of a complex exponential at the origin. -/
+/-- The difference quotient of $`t \mapsto \exp(c t)` at $`0`, taken along the punctured real line,
+tends to {lean}`c`: the derivative of a complex exponential at the origin. -/
 theorem tendsto_inv_smul_exp_mul_ofReal_sub_one (c : ℂ) :
     Tendsto (fun t : ℝ => t⁻¹ • (Complex.exp (c * t) - 1)) (𝓝[≠] (0 : ℝ)) (𝓝 c) := by
   simpa using ((hasDerivAt_id (0 : ℝ)).ofReal_comp.const_mul c).cexp.tendsto_slope_zero
 
-/-- For real `a`, the difference quotients `t⁻¹ (exp (i a t) - 1)` of `t ↦ exp (i a t)` at `0`
-are bounded by `|a|`, uniformly in `t`. -/
+/-- For real {lean}`a`, the difference quotients $`t^{-1}(\exp(i(a, t)) - 1)` of
+$`t \mapsto \exp(i a t)` at $`0` are bounded by $`|a|`, uniformly in {lean}`t`. -/
 theorem norm_inv_smul_exp_I_mul_ofReal_mul_ofReal_sub_one_le (a t : ℝ) :
     ‖t⁻¹ • (Complex.exp (Complex.I * a * t) - 1)‖ ≤ |a| := by
   rcases eq_or_ne t 0 with rfl | ht
@@ -66,8 +69,9 @@ theorem norm_inv_smul_exp_I_mul_ofReal_mul_ofReal_sub_one_le (a t : ℝ) :
         rw [Real.norm_eq_abs, abs_mul]
         field_simp
 
-/-- For real `a`, the difference quotients `t⁻¹ (exp (i a t) - 1)` of `t ↦ exp (i a t)` at `0`
-differ from their limit `i a` by at most `2 |a|`, uniformly in `t`. -/
+/-- For real {lean}`a`, the difference quotients $`t^{-1}(\exp(i(a, t)) - 1)` of
+$`t \mapsto \exp(i a t)` at $`0` differ from their limit $`i a` by at most $`2 |a|`, uniformly in
+{lean}`t`. -/
 theorem norm_inv_smul_exp_I_mul_ofReal_mul_ofReal_sub_one_sub_I_mul_ofReal_le (a t : ℝ) :
     ‖t⁻¹ • (Complex.exp (Complex.I * a * t) - 1) - Complex.I * a‖ ≤ 2 * |a| :=
   calc _ ≤ ‖t⁻¹ • (Complex.exp (Complex.I * a * t) - 1)‖ + ‖Complex.I * a‖ := norm_sub_le _ _

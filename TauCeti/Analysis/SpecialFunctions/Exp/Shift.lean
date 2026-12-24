@@ -9,55 +9,60 @@ public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Analysis.SpecialFunctions.Exp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shifting the argument of a real exponential
 
-The decay profile `exp (-c (t - R))`, normalised to equal `1` at `t = R`, is the radial profile
-`exp (-c t)` rescaled by the constant amplitude `exp (c R)`. This is how exponential decay
-estimates past a radius `R` are converted into bounds of the form `K exp (-c t)`. Conversely, a
-bound `K exp (-c ‖x‖)` outside a compact set extends to the whole space for a continuous
+The decay profile $`\exp(-c(t - R))`, normalised to equal $`1` at $`t = R`, is the radial profile
+$`\exp(-c(t))` rescaled by the constant amplitude $`\exp(c(R))`. This is how exponential decay
+estimates past a radius $`R` are converted into bounds of the form $`K \exp(-c t)`. Conversely, a
+bound $`K \exp (-c \|x\|)` outside a compact set extends to the whole space for a continuous
 function, after enlarging the constant. The analogous statement on a closed forward ray absorbs
 an initial compact time interval into the constant. Squaring the profile doubles its rate, which
 turns decay bounds on two factors into a decay bound on a quadratic expression in them.
 
-For a positive rate `c` the profile `exp (-c ‖x‖)` tends to zero at infinity, and a faster profile
-is `O` of a slower one, so a decay estimate at one rate gives one at every slower rate, and with
-a larger constant.
+For a positive rate $`c` the profile $`\exp (-c \|x\|)` tends to zero at infinity, and a faster
+profile is $`O` of a slower one, so a decay estimate at one rate gives one at every slower rate, and
+with a larger constant.
 
 ## Main declarations
 
-* `TauCeti.exp_neg_mul_sub`: `exp (-c (t - R)) = exp (c R) exp (-c t)`.
-* `Real.exp_mul_exp_neg_mul_sub`: `exp (c t) exp (-c (t - R)) = exp (c R)`.
-* `TauCeti.exp_neg_half_mul_sq`: `exp (-(c / 2) t) ^ 2 = exp (-c t)`.
-* `TauCeti.tendsto_exp_neg_mul_norm_cocompact`: for `c > 0`, `exp (-c ‖x‖) → 0` at infinity.
-* `TauCeti.tendsto_cocompact_nhds_zero_of_norm_le_mul_exp`: for `c > 0`, a function at most
-  `K exp (-c ‖x‖)` outside a ball tends to zero at infinity.
-* `TauCeti.nonpos_of_forall_le_mul_exp`: a value at most `M exp (-b ρ)` for every `ρ`, with
-  `b > 0`, is nonpositive.
-* `TauCeti.mul_exp_neg_mul_le_mul_exp_neg_mul`: `C exp (-κ D) ≤ C' exp (-κ' D)` for a larger
-  nonnegative constant `C'`, a slower rate `κ'` and `D ≥ 0`.
-* `TauCeti.mul_exp_mul_le_mul_exp_mul`: the same, `C exp (κ D) ≤ C' exp (κ' D)`, for `D ≤ 0`.
-* `TauCeti.mul_exp_neg_mul_le_max_mul_exp_neg_mul`: `C exp (-κ m) ≤ max C 0 · exp (-κ d)` for
-  `κ ≥ 0` and `d ≤ m`.
-* `TauCeti.mul_exp_neg_mul_sub_le`: `C exp (-κ' (d - T)) ≤ C' exp (-κ d)` for a slower rate
-  `κ ≤ κ'`, `d ≥ 0` and `C' ≥ max C 0 · exp (κ' T)`, so a bound past a height `T` becomes a bound
-  from `0` at the cost of the constant.
-* `TauCeti.isBigO_exp_neg_mul_norm_of_le`: `exp (-c' ‖x‖) = O(exp (-c ‖x‖))` for `c ≤ c'`, so a
-  decay estimate at a rate `c'` gives one at every slower rate `c`.
-* `TauCeti.exists_forall_le_mul_exp_of_eventually_le`: an exponential bound outside a compact set
-  extends to the whole space for a continuous function, with a larger constant.
-* `TauCeti.abs_exp_mul_sub_le_exp`: a bound `|f x| ≤ M` bounds `|exp (t * (f x - I))|` by
-  `exp (|t| * (M + |I|))`.
-* `ContinuousOn.exists_forall_le_mul_exp_Ici_of_eventually_le`: an eventual exponential bound
-  on a closed forward ray extends to the whole ray, with a larger constant.
+* {forward}`TauCeti.exp_neg_mul_sub`: $`\exp(-c (t - R)) = \exp(c R) \exp(-c t)`.
+* {forward}`Real.exp_mul_exp_neg_mul_sub`: $`\exp(c t) \exp(-c (t - R)) = \exp(c R)`.
+* {forward}`TauCeti.exp_neg_half_mul_sq`: $`\exp (-(c / 2) t)^2 = \exp (-c t)`.
+* {forward}`TauCeti.tendsto_exp_neg_mul_norm_cocompact`: for $`c > 0`, $`\exp (-c \|x\|) \to 0` at
+  infinity.
+* {forward}`TauCeti.tendsto_cocompact_nhds_zero_of_norm_le_mul_exp`: for $`c > 0`, a function at
+  most $`K \exp (-c \|x\|)` outside a ball tends to zero at infinity.
+* {forward}`TauCeti.nonpos_of_forall_le_mul_exp`: a value at most $`M \exp(-b \rho)` for every $`\rho`,
+  with $`b > 0`, is nonpositive.
+* {forward}`TauCeti.mul_exp_neg_mul_le_mul_exp_neg_mul`: $`C \exp(-\kappa D) \le C' \exp(-\kappa' D)` for a
+  larger nonnegative constant $`C'`, a slower rate $`\kappa'` and $`D \ge 0`.
+* {forward}`TauCeti.mul_exp_mul_le_mul_exp_mul`: the same, $`C \exp(\kappa D) \le C' \exp(\kappa' D)`, for
+  $`D \le 0`.
+* {forward}`TauCeti.mul_exp_neg_mul_le_max_mul_exp_neg_mul`: $`C \exp(-\kappa m) \le \max(C, 0) \cdot \exp(-\kappa d)`
+  for $`\kappa \ge 0` and $`d \le m`.
+* {forward}`TauCeti.mul_exp_neg_mul_sub_le`: $`C \exp(-\kappa' (d - T)) \le C' \exp(-\kappa d)` for a slower rate
+  $`\kappa \le \kappa'`, $`d \ge 0` and $`C' \ge \max C 0 \cdot \exp (\kappa' T)`, so a bound past a
+  height $`T` becomes a bound from $`0` at the cost of the constant.
+* {forward}`TauCeti.isBigO_exp_neg_mul_norm_of_le`: $`\exp (-c' \|x\|) = O(\exp (-c \|x\|))` for
+  $`c \le c'`, so a decay estimate at a rate $`c'` gives one at every slower rate $`c`.
+* {forward}`TauCeti.exists_forall_le_mul_exp_of_eventually_le`: an exponential bound outside a
+  compact set extends to the whole space for a continuous function, with a larger constant.
+* {forward}`TauCeti.abs_exp_mul_sub_le_exp`: a bound $`|f x| \le M` bounds $`|\exp(t \cdot (f(x) - I))|`
+  by $`\exp (|t| \cdot (M + |I|))`.
+* {forward}`ContinuousOn.exists_forall_le_mul_exp_Ici_of_eventually_le`: an eventual exponential
+  bound on a closed forward ray extends to the whole ray, with a larger constant.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Shifting the radius in an exponential: `exp (-c (t - R)) = exp (c R) exp (-c t)`. -/
+/-- Shifting the radius in an exponential: $`\exp(-c (t - R)) = \exp(c R) \exp(-c t)`. -/
 theorem exp_neg_mul_sub (c t R : ℝ) :
     Real.exp (-(c * (t - R))) = Real.exp (c * R) * Real.exp (-(c * t)) := by
   rw [← Real.exp_add]
@@ -69,21 +74,22 @@ theorem _root_.Real.exp_mul_exp_neg_mul_sub (c t R : ℝ) :
   rw [← Real.exp_add]
   ring_nf
 
-/-- Squaring an exponential profile doubles its rate: `exp (-(c / 2) t) ^ 2 = exp (-c t)`. -/
+/-- Squaring an exponential profile doubles its rate: $`\exp (-(c / 2) t)^2 = \exp (-c t)`. -/
 theorem exp_neg_half_mul_sq (c t : ℝ) :
     Real.exp (-(c / 2 * t)) ^ 2 = Real.exp (-(c * t)) := by
   rw [← Real.exp_natCast_mul]
   ring_nf
 
 open Filter Topology in
-/-- For a positive rate `c`, the radial exponential `exp (-c ‖x‖)` tends to zero at infinity. -/
+/-- For a positive rate {lean}`c`, the radial exponential $`\exp (-c \|x\|)` tends to zero at
+infinity. -/
 theorem tendsto_exp_neg_mul_norm_cocompact {E : Type*} [NormedAddCommGroup E] [ProperSpace E]
     {c : ℝ} (hc : 0 < c) : Tendsto (fun x : E ↦ Real.exp (-(c * ‖x‖))) (cocompact E) (𝓝 0) :=
   Real.tendsto_exp_neg_atTop_nhds_zero.comp
     ((tendsto_norm_cocompact_atTop (E := E)).const_mul_atTop hc)
 
 open Filter Topology in
-/-- A function at most `K exp (-c ‖x‖)` outside a ball, with `c > 0`, tends to zero at
+/-- A function at most $`K \exp (-c \|x\|)` outside a ball, with $`c > 0`, tends to zero at
 infinity. -/
 theorem tendsto_cocompact_nhds_zero_of_norm_le_mul_exp {E F : Type*} [NormedAddCommGroup E]
     [ProperSpace E] [SeminormedAddGroup F] {f : E → F} {R K c : ℝ} (hc : 0 < c)
@@ -92,7 +98,7 @@ theorem tendsto_cocompact_nhds_zero_of_norm_le_mul_exp {E F : Type*} [NormedAddC
   squeeze_zero_norm' ((tendsto_norm_cocompact_atTop (E := E)).eventually_ge_atTop R |>.mono hf)
     (by simpa using (tendsto_exp_neg_mul_norm_cocompact hc).const_mul K)
 
-/-- A value bounded by `M exp (-(b ρ))` for every `ρ`, with `0 < b`, is nonpositive. -/
+/-- A value bounded by $`M \exp (-(b \rho))` for every $`\rho`, with $`0 < b`, is nonpositive. -/
 theorem nonpos_of_forall_le_mul_exp {y M b : ℝ} (hb : 0 < b)
     (h : ∀ ρ, y ≤ M * Real.exp (-(b * ρ))) : y ≤ 0 := by
   refine ge_of_tendsto (x := Filter.atTop) ?_ (Filter.Eventually.of_forall h)
@@ -100,29 +106,30 @@ theorem nonpos_of_forall_le_mul_exp {y M b : ℝ} (hb : 0 < b)
     (Filter.tendsto_id.const_mul_atTop hb)).const_mul M
 
 /-- A larger nonnegative constant and a slower rate weaken an exponential bound at a nonnegative
-distance: `C exp (-κ D) ≤ C' exp (-κ' D)` for `C ≤ C'`, `0 ≤ C'`, `κ' ≤ κ` and `0 ≤ D`. This is
-how finitely many exponential bounds are brought to one constant and one rate. -/
+distance: $`C \exp(-\kappa D) \le C' \exp(-\kappa' D)` for $`C \le C'`, $`0 \le C'`, $`\kappa' \le \kappa` and
+$`0 \le D`. This is how finitely many exponential bounds are brought to one constant and one rate.
+-/
 theorem mul_exp_neg_mul_le_mul_exp_neg_mul {C C' κ κ' D : ℝ} (hC : C ≤ C') (hC' : 0 ≤ C')
     (hκ : κ' ≤ κ) (hD : 0 ≤ D) : C * Real.exp (-(κ * D)) ≤ C' * Real.exp (-(κ' * D)) :=
   mul_le_mul hC (Real.exp_le_exp.2 (neg_le_neg (mul_le_mul_of_nonneg_right hκ hD)))
     (Real.exp_pos _).le hC'
 
-/-- The form of `mul_exp_neg_mul_le_mul_exp_neg_mul` for bounds decaying as `D → -∞`:
-`C exp (κ D) ≤ C' exp (κ' D)` for `C ≤ C'`, `0 ≤ C'`, `κ' ≤ κ` and `D ≤ 0`. -/
+/-- The form of {name}`mul_exp_neg_mul_le_mul_exp_neg_mul` for bounds decaying as $`D \to -\infty`:
+$`C \exp(\kappa D) \le C' \exp(\kappa' D)` for $`C \le C'`, $`0 \le C'`, $`\kappa' \le \kappa` and $`D \le 0`. -/
 theorem mul_exp_mul_le_mul_exp_mul {C C' κ κ' D : ℝ} (hC : C ≤ C') (hC' : 0 ≤ C')
     (hκ : κ' ≤ κ) (hD : D ≤ 0) : C * Real.exp (κ * D) ≤ C' * Real.exp (κ' * D) := by
   simpa only [mul_neg, neg_neg] using
     mul_exp_neg_mul_le_mul_exp_neg_mul (D := -D) hC hC' hκ (neg_nonneg.2 hD)
 
-/-- A bound `C exp (-κ m)` with `κ ≥ 0` is at most `max C 0 · exp (-κ d)` at every smaller
-distance `d ≤ m`. -/
+/-- A bound $`C \exp(-\kappa m)` with $`\kappa \ge 0` is at most $`\max(C, 0) \cdot \exp(-\kappa(d))` at
+every smaller distance $`d \le m`. -/
 theorem mul_exp_neg_mul_le_max_mul_exp_neg_mul {C κ m d : ℝ} (hκ : 0 ≤ κ) (hd : d ≤ m) :
     C * Real.exp (-(κ * m)) ≤ max C 0 * Real.exp (-(κ * d)) :=
   mul_le_mul (le_max_left _ _) (Real.exp_le_exp.2 (neg_le_neg (mul_le_mul_of_nonneg_left hd hκ)))
     (Real.exp_pos _).le (le_max_right _ _)
 
-/-- A bound `C exp (-κ' (d - T))` with `d ≥ 0` is at most `C' exp (-κ d)` for every smaller rate
-`κ ≤ κ'` and every constant `C' ≥ max C 0 · exp (κ' T)`. -/
+/-- A bound $`C \exp (-\kappa' (d - T))` with $`d \ge 0` is at most $`C' \exp(-\kappa d)` for every
+smaller rate $`\kappa \le \kappa'` and every constant $`C' \ge \max C 0 \cdot \exp (\kappa' T)`. -/
 theorem mul_exp_neg_mul_sub_le {C C' κ κ' d T : ℝ} (hC : max C 0 * Real.exp (κ' * T) ≤ C')
     (hκ : κ ≤ κ') (hd : 0 ≤ d) : C * Real.exp (-(κ' * (d - T))) ≤ C' * Real.exp (-(κ * d)) :=
   calc C * Real.exp (-(κ' * (d - T))) ≤ max C 0 * Real.exp (-(κ' * (d - T))) :=
@@ -133,8 +140,8 @@ theorem mul_exp_neg_mul_sub_le {C C' κ κ' d T : ℝ} (hC : max C 0 * Real.exp 
         ((mul_nonneg (le_max_right _ _) (Real.exp_pos _).le).trans hC) hκ hd
 
 open Asymptotics in
-/-- A faster exponential decay is a stronger bound: `exp (-c' ‖x‖) = O(exp (-c ‖x‖))` along any
-filter when `c ≤ c'`. -/
+/-- A faster exponential decay is a stronger bound: $`\exp (-c' \|x\|) = O(\exp (-c \|x\|))` along
+any filter when $`c \le c'`. -/
 theorem isBigO_exp_neg_mul_norm_of_le {E : Type*} [SeminormedAddGroup E] {c c' : ℝ}
     (hcc' : c ≤ c') (l : Filter E) :
     (fun x : E ↦ Real.exp (-(c' * ‖x‖))) =O[l] fun x ↦ Real.exp (-(c * ‖x‖)) :=
@@ -143,8 +150,8 @@ theorem isBigO_exp_neg_mul_norm_of_le {E : Type*} [SeminormedAddGroup E] {c c' :
     exact mul_le_mul_of_nonneg_right hcc' (norm_nonneg _)
 
 open Filter in
-/-- A continuous function bounded by `K exp (-c ‖x‖)` outside a compact set is bounded by
-`K' exp (-c ‖x‖)` everywhere, for some constant `K'`. -/
+/-- A continuous function bounded by $`K \exp (-c \|x\|)` outside a compact set is bounded by
+$`K' \exp (-c \|x\|)` everywhere, for some constant $`K'`. -/
 theorem exists_forall_le_mul_exp_of_eventually_le {E : Type*} [NormedAddCommGroup E]
     {f : E → ℝ} (hf : Continuous f) {c K : ℝ}
     (h : ∀ᶠ x in cocompact E, f x ≤ K * Real.exp (-(c * ‖x‖))) :
@@ -164,7 +171,8 @@ theorem exists_forall_le_mul_exp_of_eventually_le {E : Type*} [NormedAddCommGrou
           mul_le_mul_of_nonneg_right (((le_abs_self _).trans hb).trans (le_max_right _ _)) he.le
   · exact (hR hx).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) he.le)
 
-/-- A bound on `f` bounds the shifted exponential `exp (t * (f x - I))` for any shift `I`. -/
+/-- A bound on {lean}`f` bounds the shifted exponential $`\exp(t \cdot (f(x) - I))` for any shift
+{lean}`I`. -/
 theorem abs_exp_mul_sub_le_exp {α : Type*} {f : α → ℝ} {M : ℝ} (hMf : ∀ x, |f x| ≤ M)
     (I t : ℝ) (x : α) : |Real.exp (t * (f x - I))| ≤ Real.exp (|t| * (M + |I|)) := by
   rw [Real.abs_exp]

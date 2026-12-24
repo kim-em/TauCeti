@@ -9,65 +9,82 @@ public import TauCeti.Analysis.SpecialFunctions.Airy.ModulusPhase
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Arctan
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The modulus–phase forms of the Airy functions and their identities
 
-With the moduli `M = Real.airyModulus`, `N = Real.airyDerivModulus` and the phases
-`θ = Real.airyPhase`, `φ = Real.airyDerivPhase`, the Airy functions on the real line are
-(DLMF 9.8.1, 9.8.2, 9.8.5, 9.8.6)
+With the moduli {forward_lean}`M = Real.airyModulus`, {forward_lean}`N = Real.airyDerivModulus` and
+the phases {forward_lean}`θ = Real.airyPhase`, {forward_lean}`φ = Real.airyDerivPhase`, the Airy
+functions on the real line are (DLMF 9.8.1, 9.8.2, 9.8.5, 9.8.6)
 
-`Ai = M sin θ`,  `Bi = M cos θ`,  `Ai′ = N sin φ`,  `Bi′ = N cos φ`.
+$`\operatorname{Ai} = M \sin \theta`, $`\operatorname{Bi} = M \cos \theta`,
+$`\operatorname{Ai}' = N \sin \varphi`, $`\operatorname{Bi}' = N \cos \varphi`.
 
-The phase `θ` was defined by `θ(0) = π/6` and `M² θ′ = −1/π`. Since `−1/π` is the Wronskian
-`Ai′ Bi − Ai Bi′`, the derivative of `θ` is that of the angle of the point `(Bi, Ai)`, so the
-two functions `(Ai cos θ − Bi sin θ)/M` and `(Ai sin θ + Bi cos θ)/M` have derivative `0`; their
-values at `0` are `0` and `1`. The same argument gives the forms of `Ai′`, `Bi′`.
+The phase $`\theta` was defined by $`\theta(0) = \pi/6` and $`M^2 \theta' = -1/\pi`. Since $`-1/\pi`
+is the Wronskian $`\operatorname{Ai}' \operatorname{Bi} - \operatorname{Ai} \operatorname{Bi}'`, the
+derivative of $`\theta` is that of the angle of the point $`(\operatorname{Bi}, \operatorname{Ai})`,
+so the two functions $`(\operatorname{Ai} \cos \theta - \operatorname{Bi} \sin \theta)/M` and
+$`(\operatorname{Ai} \sin \theta + \operatorname{Bi} \cos \theta)/M` have derivative $`0`; their
+values at $`0` are $`0` and $`1`. The same argument gives the forms of $`\operatorname{Ai}'`,
+$`\operatorname{Bi}'`.
 
-The forms give `tan θ = Ai/Bi` and `tan φ = Ai′/Bi′`, so each phase is the arctangent of the
-quotient up to an integer multiple of `π` (DLMF 9.8.4, 9.8.8), and the identities DLMF 9.8.13
-and 9.8.15–9.8.19 for the moduli and phases.
+The forms give $`\tan \theta = \operatorname{Ai}/\operatorname{Bi}` and
+$`\tan \varphi = \operatorname{Ai}'/\operatorname{Bi}'`, so each phase is the arctangent of the
+quotient up to an integer multiple of $`\pi` (DLMF 9.8.4, 9.8.8), and the identities DLMF 9.8.13 and
+9.8.15–9.8.19 for the moduli and phases.
 
 ## Main results
 
-* `TauCeti.real_airyAi_eq_modulus_mul_sin`, `TauCeti.real_airyBi_eq_modulus_mul_cos`,
-  `TauCeti.deriv_real_airyAi_eq_derivModulus_mul_sin`,
-  `TauCeti.deriv_real_airyBi_eq_derivModulus_mul_cos`: the four modulus–phase forms.
-* `TauCeti.tan_airyPhase`, `TauCeti.tan_airyDerivPhase`: `tan θ = Ai/Bi`, `tan φ = Ai′/Bi′`.
-* `TauCeti.exists_int_airyPhase_eq_arctan_add`,
-  `TauCeti.exists_int_airyDerivPhase_eq_arctan_add`: `θ = arctan (Ai/Bi) + mπ` where
-  `Bi ≠ 0`, and `φ = arctan (Ai′/Bi′) + mπ` where `Bi′ ≠ 0` (DLMF 9.8.4, 9.8.8).
-* `TauCeti.airyModulus_mul_airyDerivModulus_mul_sin_sub`: `M N sin (θ − φ) = 1/π`
-  (DLMF 9.8.13); `TauCeti.airyModulus_mul_airyDerivModulus_mul_cos_sub`:
-  `M N cos (θ − φ) = M M′`.
-* `TauCeti.airyDerivModulus_sq_eq_deriv_airyModulus_sq_add`: `N² = M′² + 1/(π² M²)`, and
-  `TauCeti.airyDerivModulus_sq_eq_deriv_airyModulus_sq_add_mul`: `N² = M′² + M² θ′²`
-  (DLMF 9.8.15).
-* `TauCeti.sq_mul_airyModulus_sq_eq_deriv_airyDerivModulus_sq_add`:
-  `x² M² = N′² + x²/(π² N²)`, and
-  `TauCeti.sq_mul_airyModulus_sq_eq_deriv_airyDerivModulus_sq_add_mul`:
-  `x² M² = N′² + N² φ′²` (DLMF 9.8.16).
-* `TauCeti.tan_airyPhase_sub_airyDerivPhase`, `TauCeti.tan_airyPhase_sub_airyDerivPhase'`:
-  `tan (θ − φ) = 1/(π M M′) = −M θ′/M′` (DLMF 9.8.17).
-* `TauCeti.hasDerivAt_deriv_airyModulus`: `M′′ = x M + 1/(π² M³)`, and
-  `TauCeti.airyModulus_sq_differential_equation`: `w = M²` satisfies `w′′′ − 4 x w′ − 2 w = 0`
-  (DLMF 9.8.18).
-* `TauCeti.airyPhase_differential_equation`:
-  `θ′² + θ′′′/(2 θ′) − (3/4) (θ′′/θ′)² = −x` (DLMF 9.8.19).
+* {forward}`TauCeti.real_airyAi_eq_modulus_mul_sin`,
+  {forward}`TauCeti.real_airyBi_eq_modulus_mul_cos`,
+  {forward}`TauCeti.deriv_real_airyAi_eq_derivModulus_mul_sin`,
+  {forward}`TauCeti.deriv_real_airyBi_eq_derivModulus_mul_cos`: the four modulus–phase forms.
+* {forward}`TauCeti.tan_airyPhase`, {forward}`TauCeti.tan_airyDerivPhase`:
+  $`\tan \theta = \operatorname{Ai}/\operatorname{Bi}`,
+  $`\tan \varphi = \operatorname{Ai}'/\operatorname{Bi}'`.
+* {forward}`TauCeti.exists_int_airyPhase_eq_arctan_add`,
+  {forward}`TauCeti.exists_int_airyDerivPhase_eq_arctan_add`:
+  $`\theta = \arctan(\operatorname{Ai}/\operatorname{Bi}) + m\pi` where $`\operatorname{Bi} \ne 0`,
+  and $`\varphi = \arctan(\operatorname{Ai}'/\operatorname{Bi}') + m\pi` where
+  $`\operatorname{Bi}' \ne 0` (DLMF 9.8.4, 9.8.8).
+* {forward}`TauCeti.airyModulus_mul_airyDerivModulus_mul_sin_sub`:
+  $`M N \sin (\theta - \varphi) = 1/\pi` (DLMF 9.8.13);
+  {forward}`TauCeti.airyModulus_mul_airyDerivModulus_mul_cos_sub`:
+  $`M N \cos (\theta - \varphi) = M M'`.
+* {forward}`TauCeti.airyDerivModulus_sq_eq_deriv_airyModulus_sq_add`: $`N^2 = M'^2 + 1/(\pi^2 M^2)`,
+  and {forward}`TauCeti.airyDerivModulus_sq_eq_deriv_airyModulus_sq_add_mul`:
+  $`N^2 = M'^2 + M^2 \theta'^2` (DLMF 9.8.15).
+* {forward}`TauCeti.sq_mul_airyModulus_sq_eq_deriv_airyDerivModulus_sq_add`:
+  $`x^2 M^2 = N'^2 + x^2/(\pi^2 N^2)`, and
+  {forward}`TauCeti.sq_mul_airyModulus_sq_eq_deriv_airyDerivModulus_sq_add_mul`:
+  $`x^2 M^2 = N'^2 + N^2 \varphi'^2` (DLMF 9.8.16).
+* {forward}`TauCeti.tan_airyPhase_sub_airyDerivPhase`,
+  {forward}`TauCeti.tan_airyPhase_sub_airyDerivPhase'`:
+  $`\tan (\theta - \varphi) = 1/(\pi M M') = -M \theta'/M'` (DLMF 9.8.17).
+* {forward}`TauCeti.hasDerivAt_deriv_airyModulus`: $`M'' = x M + 1/(\pi^2 M^3)`, and
+  {forward}`TauCeti.airyModulus_sq_differential_equation`: $`w = M^2` satisfies
+  $`w''' - 4 x w' - 2 w = 0` (DLMF 9.8.18).
+* {forward}`TauCeti.airyPhase_differential_equation`:
+  $`\theta'^2 + \theta'''/(2 \theta') - (3/4) (\theta''/\theta')^2 = -x` (DLMF 9.8.19).
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §9.8, <https://dlmf.nist.gov/9.8>.
+* NIST Digital Library of Mathematical Functions, §9.8, {url}`https://dlmf.nist.gov/9.8`.
 
-The statements and the proofs of the identities are adapted from B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>), files
-`DLMF/Airy/ModulusPhase/ModulusPhaseCoefficients.lean` (`Real.airyAi_eq_modulus_sin`,
-`Real.airyBi_eq_modulus_cos`, `Real.airyAiDeriv_eq_modulus_sin`, `Real.airyBiDeriv_eq_modulus_cos`,
-`airyPhase_atan_branch`, `airy_modulus_phase_wronskian'`, `airy_modulus_phase_cos`) and
-`DLMF/Airy/ModulusPhase/Representations.lean` (`airyDerivPhase_atan_branch`,
-`airy_derivModulus_identity`, `airy_modulus_identity`, `airy_phase_difference_tan`,
-`airy_modulus_ode`, `airy_phase_ode`). The proof of the four forms through real functions with
-derivative `0` replaces the complex exponential of the source.
+The statements and the proofs of the identities are adapted from B. Braams,
+[bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF)
+({url}`https://github.com/bjbraams/lean-DLMF`), files
+DLMF/Airy/ModulusPhase/ModulusPhaseCoefficients.lean (the source's form of $`\operatorname{Ai}`, its
+form of $`\operatorname{Bi}`, its form of $`\operatorname{Ai}'`, its form of $`\operatorname{Bi}'`,
+its arctangent branch lemma for $`\theta`, its modulus–phase Wronskian identity, its modulus–phase
+cosine identity) and DLMF/Airy/ModulusPhase/Representations.lean (its arctangent branch lemma for
+$`\varphi`, its derivative-modulus identity, its modulus identity, its tangent identity for the
+phase difference, its differential equation for the modulus, its differential equation for the
+phase). The proof of the four forms through real functions with
+derivative $`0` replaces the complex exponential of the source.
 -/
 
 public section
@@ -80,8 +97,9 @@ namespace TauCeti
 
 /-! ### The modulus–phase forms -/
 
-/-- `Ai = M sin θ` and `Bi = M cos θ`: the two forms hold at `0`, and `M² θ′ = −1/π` is the
-Wronskian `Ai′ Bi − Ai Bi′`. -/
+/-- $`\operatorname{Ai} = M \sin \theta` and $`\operatorname{Bi} = M \cos \theta`: the two forms
+hold at $`0`, and $`M^2 \theta' = -1/\pi` is the Wronskian
+$`\operatorname{Ai}' \operatorname{Bi} - \operatorname{Ai} \operatorname{Bi}'`. -/
 private theorem real_airyAi_airyBi_eq_modulus_mul (x : ℝ) :
     Real.airyAi x = Real.airyModulus x * Real.sin (Real.airyPhase x) ∧
       Real.airyBi x = Real.airyModulus x * Real.cos (Real.airyPhase x) := by
@@ -101,8 +119,9 @@ private theorem real_airyAi_airyBi_eq_modulus_mul (x : ℝ) :
       realAiryBi_zero]
     ring
 
-/-- `Ai′ = N sin φ` and `Bi′ = N cos φ`: the two forms hold at `0`, and `N² φ′ = x/π` is `x`
-times the Wronskian `Ai Bi′ − Ai′ Bi`. -/
+/-- $`\operatorname{Ai}' = N \sin \varphi` and $`\operatorname{Bi}' = N \cos \varphi`: the two forms
+hold at $`0`, and $`N^2 \varphi' = x/\pi` is {lean}`x` times the Wronskian
+$`\operatorname{Ai} \operatorname{Bi}' - \operatorname{Ai}' \operatorname{Bi}`. -/
 private theorem deriv_real_airyAi_airyBi_eq_derivModulus_mul (x : ℝ) :
     deriv Real.airyAi x = Real.airyDerivModulus x * Real.sin (Real.airyDerivPhase x) ∧
       deriv Real.airyBi x = Real.airyDerivModulus x * Real.cos (Real.airyDerivPhase x) := by
@@ -126,50 +145,53 @@ private theorem deriv_real_airyAi_airyBi_eq_derivModulus_mul (x : ℝ) :
       Real.cos_pi_div_six, deriv_realAiryBi_zero]
     ring
 
-/-- **DLMF 9.8.1**: `Ai(x) = M(x) sin θ(x)` for every real `x`. -/
+/-- *DLMF 9.8.1*: $`\operatorname{Ai}(x) = M(x) \sin \theta(x)` for every real {lean}`x`. -/
 theorem real_airyAi_eq_modulus_mul_sin (x : ℝ) :
     Real.airyAi x = Real.airyModulus x * Real.sin (Real.airyPhase x) :=
   (real_airyAi_airyBi_eq_modulus_mul x).1
 
-/-- **DLMF 9.8.2**: `Bi(x) = M(x) cos θ(x)` for every real `x`. -/
+/-- *DLMF 9.8.2*: $`\operatorname{Bi}(x) = M(x) \cos \theta(x)` for every real {lean}`x`. -/
 theorem real_airyBi_eq_modulus_mul_cos (x : ℝ) :
     Real.airyBi x = Real.airyModulus x * Real.cos (Real.airyPhase x) :=
   (real_airyAi_airyBi_eq_modulus_mul x).2
 
-/-- **DLMF 9.8.5**: `Ai′(x) = N(x) sin φ(x)` for every real `x`. -/
+/-- *DLMF 9.8.5*: $`\operatorname{Ai}'(x) = N(x) \sin \varphi(x)` for every real {lean}`x`. -/
 theorem deriv_real_airyAi_eq_derivModulus_mul_sin (x : ℝ) :
     deriv Real.airyAi x = Real.airyDerivModulus x * Real.sin (Real.airyDerivPhase x) :=
   (deriv_real_airyAi_airyBi_eq_derivModulus_mul x).1
 
-/-- **DLMF 9.8.6**: `Bi′(x) = N(x) cos φ(x)` for every real `x`. -/
+/-- *DLMF 9.8.6*: $`\operatorname{Bi}'(x) = N(x) \cos \varphi(x)` for every real {lean}`x`. -/
 theorem deriv_real_airyBi_eq_derivModulus_mul_cos (x : ℝ) :
     deriv Real.airyBi x = Real.airyDerivModulus x * Real.cos (Real.airyDerivPhase x) :=
   (deriv_real_airyAi_airyBi_eq_derivModulus_mul x).2
 
-/-- `tan θ = Ai/Bi`. At a zero of `Bi` both sides are the junk value `0`. -/
+/-- $`\tan \theta = \operatorname{Ai}/\operatorname{Bi}`. At a zero of $`\operatorname{Bi}` both
+sides are the junk value $`0`. -/
 theorem tan_airyPhase (x : ℝ) :
     Real.tan (Real.airyPhase x) = Real.airyAi x / Real.airyBi x := by
   rw [Real.tan_eq_sin_div_cos, real_airyAi_eq_modulus_mul_sin x, real_airyBi_eq_modulus_mul_cos x,
     mul_div_mul_left _ _ (Real.airyModulus_pos x).ne']
 
-/-- `tan φ = Ai′/Bi′`. At a zero of `Bi′` both sides are the junk value `0`. -/
+/-- $`\tan \varphi = \operatorname{Ai}'/\operatorname{Bi}'`. At a zero of $`\operatorname{Bi}'` both
+sides are the junk value $`0`. -/
 theorem tan_airyDerivPhase (x : ℝ) :
     Real.tan (Real.airyDerivPhase x) = deriv Real.airyAi x / deriv Real.airyBi x := by
   rw [Real.tan_eq_sin_div_cos, deriv_real_airyAi_eq_derivModulus_mul_sin x,
     deriv_real_airyBi_eq_derivModulus_mul_cos x,
     mul_div_mul_left _ _ (Real.airyDerivModulus_pos x).ne']
 
-/-- **DLMF 9.8.4**: where `Bi(x) ≠ 0`, the phase is `θ(x) = arctan (Ai(x)/Bi(x)) + mπ` for an
-integer `m`. The integer depends on `x`: `θ` is continuous, and the arctangent jumps at the
-zeros of `Bi`. -/
+/-- *DLMF 9.8.4*: where $`\operatorname{Bi}(x) \ne 0`, the phase is
+$`\theta(x) = \arctan(\operatorname{Ai}(x)/\operatorname{Bi}(x)) + m\pi` for an integer $`m`. The
+integer depends on {lean}`x`: $`\theta` is continuous, and the arctangent jumps at the zeros of
+$`\operatorname{Bi}`. -/
 theorem exists_int_airyPhase_eq_arctan_add {x : ℝ} (hx : Real.airyBi x ≠ 0) :
     ∃ m : ℤ, Real.airyPhase x = Real.arctan (Real.airyAi x / Real.airyBi x) + m * π := by
   rw [← tan_airyPhase]
   refine Real.exists_int_eq_arctan_tan_add fun h => hx ?_
   rw [real_airyBi_eq_modulus_mul_cos, h, mul_zero]
 
-/-- **DLMF 9.8.8**: where `Bi′(x) ≠ 0`, the phase is `φ(x) = arctan (Ai′(x)/Bi′(x)) + mπ` for
-an integer `m`. -/
+/-- *DLMF 9.8.8*: where $`\operatorname{Bi}'(x) \ne 0`, the phase is
+$`\varphi(x) = \arctan(\operatorname{Ai}'(x)/\operatorname{Bi}'(x)) + m\pi` for an integer $`m`. -/
 theorem exists_int_airyDerivPhase_eq_arctan_add {x : ℝ} (hx : deriv Real.airyBi x ≠ 0) :
     ∃ m : ℤ, Real.airyDerivPhase x =
       Real.arctan (deriv Real.airyAi x / deriv Real.airyBi x) + m * π := by
@@ -179,13 +201,13 @@ theorem exists_int_airyDerivPhase_eq_arctan_add {x : ℝ} (hx : deriv Real.airyB
 
 /-! ### Identities between the moduli and the phases -/
 
-/-- `M M′ = Ai Ai′ + Bi Bi′`. -/
+/-- $`M M' = \operatorname{Ai} \operatorname{Ai}' + \operatorname{Bi} \operatorname{Bi}'`. -/
 theorem airyModulus_mul_deriv_airyModulus (x : ℝ) :
     Real.airyModulus x * deriv Real.airyModulus x =
       Real.airyAi x * deriv Real.airyAi x + Real.airyBi x * deriv Real.airyBi x := by
   rw [(Real.hasDerivAt_airyModulus x).deriv, mul_div_cancel₀ _ (Real.airyModulus_pos x).ne']
 
-/-- **DLMF 9.8.13**: `M N sin (θ − φ) = 1/π`. -/
+/-- *DLMF 9.8.13*: $`M N \sin (\theta - \varphi) = 1/\pi`. -/
 theorem airyModulus_mul_airyDerivModulus_mul_sin_sub (x : ℝ) :
     Real.airyModulus x * Real.airyDerivModulus x *
       Real.sin (Real.airyPhase x - Real.airyDerivPhase x) = π⁻¹ := by
@@ -194,7 +216,7 @@ theorem airyModulus_mul_airyDerivModulus_mul_sin_sub (x : ℝ) :
     deriv_real_airyBi_eq_derivModulus_mul_cos x]
   ring
 
-/-- `M N cos (θ − φ) = M M′`, the companion of DLMF 9.8.13. -/
+/-- $`M N \cos (\theta - \varphi) = M M'`, the companion of DLMF 9.8.13. -/
 theorem airyModulus_mul_airyDerivModulus_mul_cos_sub (x : ℝ) :
     Real.airyModulus x * Real.airyDerivModulus x *
         Real.cos (Real.airyPhase x - Real.airyDerivPhase x) =
@@ -204,7 +226,7 @@ theorem airyModulus_mul_airyDerivModulus_mul_cos_sub (x : ℝ) :
     deriv_real_airyBi_eq_derivModulus_mul_cos x]
   ring
 
-/-- **DLMF 9.8.15**: `N² = M′² + 1/(π² M²)`. -/
+/-- *DLMF 9.8.15*: $`N^2 = M'^2 + 1/(\pi^2 M^2)`. -/
 theorem airyDerivModulus_sq_eq_deriv_airyModulus_sq_add (x : ℝ) :
     Real.airyDerivModulus x ^ 2 =
       deriv Real.airyModulus x ^ 2 + (π ^ 2 * Real.airyModulus x ^ 2)⁻¹ := by
@@ -215,7 +237,7 @@ theorem airyDerivModulus_sq_eq_deriv_airyModulus_sq_add (x : ℝ) :
   field_simp
   linear_combination π ^ 2 * h + hπ
 
-/-- **DLMF 9.8.15**: `N² = M′² + M² θ′²`. -/
+/-- *DLMF 9.8.15*: $`N^2 = M'^2 + M^2 \theta'^2`. -/
 theorem airyDerivModulus_sq_eq_deriv_airyModulus_sq_add_mul (x : ℝ) :
     Real.airyDerivModulus x ^ 2 =
       deriv Real.airyModulus x ^ 2 + Real.airyModulus x ^ 2 * deriv Real.airyPhase x ^ 2 := by
@@ -223,7 +245,7 @@ theorem airyDerivModulus_sq_eq_deriv_airyModulus_sq_add_mul (x : ℝ) :
   rw [airyDerivModulus_sq_eq_deriv_airyModulus_sq_add, (Real.hasDerivAt_airyPhase x).deriv]
   field_simp
 
-/-- **DLMF 9.8.16**: `x² M² = N′² + x²/(π² N²)`. -/
+/-- *DLMF 9.8.16*: $`x^2 M^2 = N'^2 + x^2/(\pi^2 N^2)`. -/
 theorem sq_mul_airyModulus_sq_eq_deriv_airyDerivModulus_sq_add (x : ℝ) :
     x ^ 2 * Real.airyModulus x ^ 2 =
       deriv Real.airyDerivModulus x ^ 2 + x ^ 2 / (π ^ 2 * Real.airyDerivModulus x ^ 2) := by
@@ -239,7 +261,7 @@ theorem sq_mul_airyModulus_sq_eq_deriv_airyDerivModulus_sq_add (x : ℝ) :
       x * (Real.airyAi x * deriv Real.airyAi x + Real.airyBi x * deriv Real.airyBi x)) * h' +
     x ^ 2 * hπ
 
-/-- **DLMF 9.8.16**: `x² M² = N′² + N² φ′²`. -/
+/-- *DLMF 9.8.16*: $`x^2 M^2 = N'^2 + N^2 \varphi'^2`. -/
 theorem sq_mul_airyModulus_sq_eq_deriv_airyDerivModulus_sq_add_mul (x : ℝ) :
     x ^ 2 * Real.airyModulus x ^ 2 = deriv Real.airyDerivModulus x ^ 2 +
       Real.airyDerivModulus x ^ 2 * deriv Real.airyDerivPhase x ^ 2 := by
@@ -248,8 +270,8 @@ theorem sq_mul_airyModulus_sq_eq_deriv_airyDerivModulus_sq_add_mul (x : ℝ) :
     (Real.hasDerivAt_airyDerivPhase x).deriv]
   field_simp
 
-/-- **DLMF 9.8.17**: `tan (θ − φ) = 1/(π M M′)`. At a zero of `M′` both sides are the junk
-value `0`. -/
+/-- *DLMF 9.8.17*: $`\tan (\theta - \varphi) = 1/(\pi M M')`. At a zero of $`M'` both sides are the
+junk value $`0`. -/
 theorem tan_airyPhase_sub_airyDerivPhase (x : ℝ) :
     Real.tan (Real.airyPhase x - Real.airyDerivPhase x) =
       (π * Real.airyModulus x * deriv Real.airyModulus x)⁻¹ := by
@@ -259,8 +281,8 @@ theorem tan_airyPhase_sub_airyDerivPhase (x : ℝ) :
     airyModulus_mul_airyDerivModulus_mul_sin_sub, airyModulus_mul_airyDerivModulus_mul_cos_sub,
     mul_assoc, mul_inv, div_eq_mul_inv]
 
-/-- **DLMF 9.8.17**: `tan (θ − φ) = −M θ′/M′`. At a zero of `M′` both sides are the junk value
-`0`. -/
+/-- *DLMF 9.8.17*: $`\tan (\theta - \varphi) = -M \theta'/M'`. At a zero of $`M'` both sides are the
+junk value $`0`. -/
 theorem tan_airyPhase_sub_airyDerivPhase' (x : ℝ) :
     Real.tan (Real.airyPhase x - Real.airyDerivPhase x) =
       -(Real.airyModulus x * deriv Real.airyPhase x) / deriv Real.airyModulus x := by
@@ -270,7 +292,8 @@ theorem tan_airyPhase_sub_airyDerivPhase' (x : ℝ) :
 
 /-! ### Differential equations of the modulus and the phase -/
 
-/-- The derivative of `M²` is `2 (Ai Ai′ + Bi Bi′)`. -/
+/-- The derivative of $`M^2` is
+$`2 (\operatorname{Ai} \operatorname{Ai}' + \operatorname{Bi} \operatorname{Bi}')`. -/
 theorem hasDerivAt_airyModulus_sq (x : ℝ) :
     HasDerivAt (fun t => Real.airyModulus t ^ 2)
       (2 * (Real.airyAi x * deriv Real.airyAi x + Real.airyBi x * deriv Real.airyBi x)) x := by
@@ -278,7 +301,8 @@ theorem hasDerivAt_airyModulus_sq (x : ℝ) :
   exact (((Real.differentiable_airyAi x).hasDerivAt.pow 2).add
     ((Real.differentiable_airyBi x).hasDerivAt.pow 2)).congr_deriv (by ring)
 
-/-- The derivative of `Ai Ai′ + Bi Bi′` is `N² + x M²`, by Airy's equation. -/
+/-- The derivative of $`\operatorname{Ai} \operatorname{Ai}' + \operatorname{Bi} \operatorname{Bi}'`
+is $`N^2 + x M^2`, by Airy's equation. -/
 theorem hasDerivAt_airyAi_mul_deriv_add_airyBi_mul_deriv (x : ℝ) :
     HasDerivAt
       (fun t => Real.airyAi t * deriv Real.airyAi t + Real.airyBi t * deriv Real.airyBi t)
@@ -288,7 +312,7 @@ theorem hasDerivAt_airyAi_mul_deriv_add_airyBi_mul_deriv (x : ℝ) :
     ((Real.differentiable_airyBi x).hasDerivAt.mul (Real.hasDerivAt_deriv_airyBi x))).congr_deriv
       (by ring)
 
-/-- **DLMF 9.8.18**: `M′′ = x M + 1/(π² M³)`. -/
+/-- *DLMF 9.8.18*: $`M'' = x M + 1/(\pi^2 M^3)`. -/
 theorem hasDerivAt_deriv_airyModulus (x : ℝ) :
     HasDerivAt (deriv Real.airyModulus)
       (x * Real.airyModulus x + (π ^ 2 * Real.airyModulus x ^ 3)⁻¹) x := by
@@ -301,7 +325,7 @@ theorem hasDerivAt_deriv_airyModulus (x : ℝ) :
   field_simp
   linear_combination π ^ 2 * h + hπ
 
-/-- **DLMF 9.8.18**: `w = M²` satisfies `w′′′ − 4 x w′ − 2 w = 0`. -/
+/-- *DLMF 9.8.18*: $`w = M^2` satisfies $`w''' - 4 x w' - 2 w = 0`. -/
 theorem airyModulus_sq_differential_equation (x : ℝ) :
     deriv^[3] (fun t => Real.airyModulus t ^ 2) x -
       4 * x * deriv (fun t => Real.airyModulus t ^ 2) x - 2 * Real.airyModulus x ^ 2 = 0 := by
@@ -322,7 +346,7 @@ theorem airyModulus_sq_differential_equation (x : ℝ) :
   field_simp
   ring
 
-/-- **DLMF 9.8.19**: `θ′² + θ′′′/(2 θ′) − (3/4) (θ′′/θ′)² = −x`. -/
+/-- *DLMF 9.8.19*: $`\theta'^2 + \theta'''/(2 \theta') - (3/4) (\theta''/\theta')^2 = -x`. -/
 theorem airyPhase_differential_equation (x : ℝ) :
     deriv Real.airyPhase x ^ 2 + deriv^[3] Real.airyPhase x / (2 * deriv Real.airyPhase x) -
       3 / 4 * (deriv^[2] Real.airyPhase x / deriv Real.airyPhase x) ^ 2 = -x := by

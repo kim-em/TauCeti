@@ -10,27 +10,36 @@ public import Mathlib.Analysis.Analytic.OfScalars
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit-disk power series of complex and real logarithms
 
-Mathlib's `Mathlib.Analysis.SpecialFunctions.Complex.Analytic` establishes local formal power
-series germs (`HasFPowerSeriesAt`) for `Complex.log` and `Real.log` at `1` and for `1 + ·` at `0`,
-while `Complex.hasSum_taylorSeries_neg_log` in
-`Mathlib.Analysis.SpecialFunctions.Complex.LogBounds` proves pointwise convergence throughout the
-open unit disk `‖z‖ < 1`.
+Mathlib's {module -checked}`Mathlib.Analysis.SpecialFunctions.Complex.Analytic` establishes local
+formal power series germs ({name}`HasFPowerSeriesAt`) for {name}`Complex.log` and {name}`Real.log`
+at $`1` and for $`1 + \cdot` at $`0`, while {name}`Complex.hasSum_taylorSeries_neg_log` in
+{module}`Mathlib.Analysis.SpecialFunctions.Complex.LogBounds` proves pointwise convergence
+throughout the open unit disk $`\|z\| < 1`.
 
-Combining that pointwise Taylor sum with the coefficient bound `‖(n : ℂ)⁻¹‖ ≤ 1` upgrades the germ
-statements to `HasFPowerSeriesOnBall` on the open unit disk of radius `1`:
+Combining that pointwise Taylor sum with the coefficient bound $`\|(n : \mathbb{C})^{-1}\| \le 1`
+upgrades the germ statements to {name}`HasFPowerSeriesOnBall` on the open unit disk of radius $`1`:
 
 ## Main declarations
 
-* `TauCeti.hasFPowerSeriesOnBall_neg_clog_one_sub`: `-Complex.log (1 - ·)` on `eball 0 1`.
-* `TauCeti.hasFPowerSeriesOnBall_clog_one_add`: `Complex.log (1 + ·)` on `eball 0 1`.
-* `TauCeti.hasFPowerSeriesOnBall_clog_one`: `Complex.log` on `eball 1 1`.
-* `TauCeti.hasFPowerSeriesOnBall_neg_log_one_sub`: `-Real.log (1 - ·)` on `eball 0 1`.
-* `TauCeti.hasFPowerSeriesOnBall_log_one_add`: `Real.log (1 + ·)` on `eball 0 1`.
-* `TauCeti.hasFPowerSeriesOnBall_log_one`: `Real.log` on `eball 1 1`.
+* {forward}`TauCeti.hasFPowerSeriesOnBall_neg_clog_one_sub`:
+  {lean}`fun z : ℂ => -Complex.log (1 - z)` on $`\operatorname{eball}(0, 1)`.
+* {forward}`TauCeti.hasFPowerSeriesOnBall_clog_one_add`: {lean}`fun z : ℂ => Complex.log (1 + z)` on
+  $`\operatorname{eball}(0, 1)`.
+* {forward}`TauCeti.hasFPowerSeriesOnBall_clog_one`: {name}`Complex.log` on
+  $`\operatorname{eball}(1, 1)`.
+* {forward}`TauCeti.hasFPowerSeriesOnBall_neg_log_one_sub`: {lean}`fun x : ℝ => -Real.log (1 - x)`
+  on $`\operatorname{eball}(0, 1)`.
+* {forward}`TauCeti.hasFPowerSeriesOnBall_log_one_add`: {lean}`fun x : ℝ => Real.log (1 + x)` on
+  $`\operatorname{eball}(0, 1)`.
+* {forward}`TauCeti.hasFPowerSeriesOnBall_log_one`: {name}`Real.log` on
+  $`\operatorname{eball}(1, 1)`.
 -/
 
 public section
@@ -39,7 +48,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- **The formal power series `∑ₙ zⁿ / n` represents `-Complex.log (1 - z)` on the unit disk.** -/
+/-- *The formal power series $`\sum_n z^n / n` represents {forward_lean}`-Complex.log (1 - z)` on
+the unit disk.* -/
 theorem hasFPowerSeriesOnBall_neg_clog_one_sub :
     HasFPowerSeriesOnBall (fun z : ℂ ↦ -Complex.log (1 - z))
       (.ofScalars ℂ fun n ↦ (n : ℂ)⁻¹) 0 1 := by
@@ -54,7 +64,8 @@ theorem hasFPowerSeriesOnBall_neg_clog_one_sub :
     simpa [FormalMultilinearSeries.ofScalars_apply_eq, div_eq_mul_inv] using
       Complex.hasSum_taylorSeries_neg_log hz1
 
-/-- Transforming a unit-disk power series of `z ↦ -f (1 - z)` into that of `z ↦ f (1 + z)`. -/
+/-- Transforming a unit-disk power series of $`z \mapsto -f (1 - z)` into that of
+$`z \mapsto f (1 + z)`. -/
 private theorem hasFPowerSeriesOnBall_of_neg_sub {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {f : 𝕜 → 𝕜} (hf : HasFPowerSeriesOnBall (fun z ↦ -f (1 - z))
       (.ofScalars 𝕜 fun n ↦ (n : 𝕜)⁻¹) 0 1) :
@@ -70,20 +81,25 @@ private theorem hasFPowerSeriesOnBall_of_neg_sub {𝕜 : Type*} [NontriviallyNor
     simp [FormalMultilinearSeries.ofScalars, div_eq_mul_inv]
   · simp [← ofReal_norm, ContinuousLinearMap.norm_id]
 
-/-- **The formal power series `∑ₙ -(-1)ⁿ zⁿ / n` represents `Complex.log (1 + z)` on the unit
-disk.** This upgrades Mathlib's `hasFPowerSeriesAt_clog_one_add` to radius `1`. -/
+/-- *The formal power series $`\sum_n -(-1)^n z^n / n` represents
+{forward_lean}`Complex.log (1 + z)` on the unit disk.* This upgrades Mathlib's
+{name (scope := "Mathlib.Analysis.SpecialFunctions.Complex.Analytic")}`hasFPowerSeriesAt_clog_one_add`
+to radius $`1`. -/
 theorem hasFPowerSeriesOnBall_clog_one_add :
     HasFPowerSeriesOnBall (fun z : ℂ ↦ Complex.log (1 + z))
       (.ofScalars ℂ fun n ↦ -(-1 : ℂ) ^ n / n) 0 1 :=
   hasFPowerSeriesOnBall_of_neg_sub hasFPowerSeriesOnBall_neg_clog_one_sub
 
-/-- **The formal power series `∑ₙ -(-1)ⁿ (z - 1)ⁿ / n` represents `Complex.log` on the unit disk
-around `1`.** This upgrades Mathlib's `hasFPowerSeriesAt_clog_one` to radius `1`. -/
+/-- *The formal power series $`\sum_n -(-1)^n (z - 1)^n / n` represents {name}`Complex.log` on the
+unit disk around $`1`.* This upgrades Mathlib's
+{name (scope := "Mathlib.Analysis.SpecialFunctions.Complex.Analytic")}`hasFPowerSeriesAt_clog_one`
+to radius $`1`. -/
 theorem hasFPowerSeriesOnBall_clog_one :
     HasFPowerSeriesOnBall Complex.log (.ofScalars ℂ fun n ↦ -(-1 : ℂ) ^ n / n) 1 1 := by
   convert hasFPowerSeriesOnBall_clog_one_add.comp_sub (1 : ℂ) using 3 <;> ring
 
-/-- **The formal power series `∑ₙ xⁿ / n` represents `-Real.log (1 - x)` on `(-1, 1)`.** -/
+/-- *The formal power series $`\sum_n x^n / n` represents {forward_lean}`-Real.log (1 - x)` on
+$`(-1, 1)`.* -/
 theorem hasFPowerSeriesOnBall_neg_log_one_sub :
     HasFPowerSeriesOnBall (fun x : ℝ ↦ -Real.log (1 - x))
       (.ofScalars ℝ fun n ↦ (n : ℝ)⁻¹) 0 1 := by
@@ -105,15 +121,19 @@ theorem hasFPowerSeriesOnBall_neg_log_one_sub :
   exact hre.congr fun x _ ↦ by simp [← Complex.ofReal_one, ← Complex.ofReal_sub,
     Complex.log_ofReal_re]
 
-/-- **The formal power series `∑ₙ -(-1)ⁿ xⁿ / n` represents `Real.log (1 + x)` on `(-1, 1)`.**
-This upgrades Mathlib's `hasFPowerSeriesAt_log_one_add` to radius `1`. -/
+/-- *The formal power series $`\sum_n -(-1)^n x^n / n` represents {forward_lean}`Real.log (1 + x)`
+on $`(-1, 1)`.* This upgrades Mathlib's
+{name (scope := "Mathlib.Analysis.SpecialFunctions.Complex.Analytic")}`hasFPowerSeriesAt_log_one_add`
+to radius $`1`. -/
 theorem hasFPowerSeriesOnBall_log_one_add :
     HasFPowerSeriesOnBall (fun x : ℝ ↦ Real.log (1 + x))
       (.ofScalars ℝ fun n ↦ -(-1 : ℝ) ^ n / n) 0 1 :=
   hasFPowerSeriesOnBall_of_neg_sub hasFPowerSeriesOnBall_neg_log_one_sub
 
-/-- **The formal power series `∑ₙ -(-1)ⁿ (x - 1)ⁿ / n` represents `Real.log` on `(0, 2)`.**
-This upgrades Mathlib's `hasFPowerSeriesAt_log_one` to radius `1`. -/
+/-- *The formal power series $`\sum_n -(-1)^n (x - 1)^n / n` represents {name}`Real.log` on
+$`(0, 2)`.* This upgrades Mathlib's
+{name (scope := "Mathlib.Analysis.SpecialFunctions.Complex.Analytic")}`hasFPowerSeriesAt_log_one` to
+radius $`1`. -/
 theorem hasFPowerSeriesOnBall_log_one :
     HasFPowerSeriesOnBall Real.log (.ofScalars ℝ fun n ↦ -(-1 : ℝ) ^ n / n) 1 1 := by
   convert hasFPowerSeriesOnBall_log_one_add.comp_sub (1 : ℝ) using 3 <;> ring

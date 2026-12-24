@@ -7,25 +7,32 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Coulomb.RegularSolution
 public import TauCeti.Analysis.SpecialFunctions.Coulomb.Wave
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The regular Coulomb wave through the regular Coulomb function
 
-The regular Coulomb wave `F_ℓ(η, ρ)` of DLMF §33.2 and the regular Coulomb function `f(ε, ℓ; r)`
-of DLMF §33.14 are connected by (DLMF 33.16.1)
+The regular Coulomb wave $`F_{\mathcal{l}}(\eta, \rho)` of DLMF §33.2 and the regular Coulomb
+function $`f(\varepsilon, \ell; r)` of DLMF §33.14 are connected by (DLMF 33.16.1)
 
-`F_ℓ(η, ρ) = (2ℓ + 1)! C_ℓ(η) / (−2η)^{ℓ+1} · f(1/η², ℓ; −ηρ)`, for `η ≠ 0`.
+$`F_{\ell}(\eta, \rho) = (2\ell + 1)!\, C_{\ell}(\eta) / (-2\eta)^{\ell+1} \cdot f(1/\eta^2, \ell; -\eta\rho)`,
+for $`\eta \ne 0`.
 
-Both sides are Kummer formulas with the same function `𝐌(ℓ + 1 + iη, 2ℓ + 2, −2iρ)`: the Kummer
-form of `f(ε, ℓ; ·)` at `ε = 1/η²` and the root `κ = −iη` of `εκ² = −1` has argument
-`2r/κ = −2iρ` and exponential `e^{−r/κ} = e^{iρ}` at `r = −ηρ`. The identity holds for the entire
-extensions in the radius, so it is stated first at complex radius.
+Both sides are Kummer formulas with the same function
+$`\mathbf{M}(\ell + 1 + i\eta, 2\ell + 2, -2i\rho)`: the Kummer form of
+$`f(\varepsilon, \ell; \cdot)` at $`\varepsilon = 1/\eta^2` and the root $`\kappa = -i\eta` of
+$`\varepsilon\kappa^2 = -1` has argument $`2r/\kappa = -2i\rho` and exponential
+$`e^{-r/\kappa} = e^{i\rho}` at $`r = -\eta\rho`. The identity holds for the entire extensions in
+the radius, so it is stated first at complex radius.
 
 ## Main results
 
-* `TauCeti.coulombFComplex_eq_pow_mul_coulombEnergyFReduced`: the identity for the entire
+* {forward}`TauCeti.coulombFComplex_eq_pow_mul_coulombEnergyFReduced`: the identity for the entire
   extensions, at every complex radius.
-* `TauCeti.coulombF_eq_coulombEnergyF`: DLMF 33.16.1, for `η ≠ 0` and every real `ρ`.
+* {forward}`TauCeti.coulombF_eq_coulombEnergyF`: DLMF 33.16.1, for $`\eta \ne 0` and every real
+  $`\rho`.
 
 ## References
 
@@ -41,7 +48,7 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- `κ = −iη` is a root of `εκ² = −1` at `ε = 1/η²`. -/
+/-- $`\kappa = -i\eta` is a root of $`\varepsilon\kappa^2 = -1` at $`\varepsilon = 1/\eta^2`. -/
 private theorem inv_sq_mul_neg_mul_I_sq {η : ℝ} (hη : η ≠ 0) :
     (((1 / η ^ 2 : ℝ)) : ℂ) * (-(η : ℂ) * I) ^ 2 = -1 := by
   have hη' : (η : ℂ) ≠ 0 := ofReal_ne_zero.2 hη
@@ -49,9 +56,10 @@ private theorem inv_sq_mul_neg_mul_I_sq {η : ℝ} (hη : η ≠ 0) :
   field_simp
   linear_combination I_sq
 
-/-- **DLMF 33.16.1 for the entire extensions**: for `η ≠ 0` and every complex `z`, the entire
-regular wave is `F_ℓ(η, z) = (2ℓ + 1)! C_ℓ(η)/(−2η)^{ℓ+1} · Φ(−ηz)`, where
-`Φ(w) = w^{ℓ+1} ψ(w)` is the entire extension of `f(1/η², ℓ; ·)`. -/
+/-- *DLMF 33.16.1 for the entire extensions*: for $`\eta \ne 0` and every complex {lean}`z`, the
+entire regular wave is
+$`F_{\ell}(\eta, z) = (2\ell + 1)!\, C_{\ell}(\eta)/(-2\eta)^{\ell+1} \cdot \Phi(-\eta z)`, where
+$`\Phi(w) = w^{\mathcal{l}+1} \psi(w)` is the entire extension of $`f(1/\eta^2, \ell; \cdot)`. -/
 theorem coulombFComplex_eq_pow_mul_coulombEnergyFReduced (ℓ : ℕ) {η : ℝ} (hη : η ≠ 0) (z : ℂ) :
     coulombFComplex ℓ η z =
       ((2 * ℓ + 1)! : ℂ) * coulombC ℓ η / (-2 * (η : ℂ)) ^ (ℓ + 1) *
@@ -72,8 +80,10 @@ theorem coulombFComplex_eq_pow_mul_coulombEnergyFReduced (ℓ : ℕ) {η : ℝ} 
   linear_combination (-((2 * ℓ + 1)! : ℂ) * coulombC ℓ η * cexp (z * I) *
     regularizedHGFun {(ℓ : ℂ) + 1 + (η : ℂ) * I} {2 * (ℓ : ℂ) + 2} (-2 * z * I)) * hp
 
-/-- **The regular Coulomb wave through `f`** (DLMF 33.16.1): for `η ≠ 0` and every real `ρ`,
-`F_ℓ(η, ρ) = (2ℓ + 1)! C_ℓ(η)/(−2η)^{ℓ+1} · f(1/η², ℓ; −ηρ)`. -/
+/-- *The regular Coulomb wave through $`f`* (DLMF 33.16.1): for $`\eta \ne 0` and every real
+{lean}`ρ`,
+$`F_{\ell}(\eta, \rho) = (2\ell + 1)!\, C_{\ell}(\eta)/(-2\eta)^{\ell+1} \cdot f(1/\eta^2, \ell; -\eta\rho)`.
+-/
 theorem coulombF_eq_coulombEnergyF (ℓ : ℕ) {η : ℝ} (hη : η ≠ 0) (ρ : ℝ) :
     coulombF ℓ η ρ =
       (((2 * ℓ + 1)! * coulombC ℓ η / (-2 * η) ^ (ℓ + 1) *

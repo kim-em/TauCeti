@@ -16,47 +16,60 @@ import Mathlib.Topology.Algebra.Valued.NormedValued
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.ValuationIntegrality
 import TauCeti.AlgebraicGeometry.EllipticCurve.OrderTwoForm.GoodReduction
 import TauCeti.Analysis.Normed.Ring.Ultra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ultrametric norms of theta and sigma torsion values
 
-For a normalised pointed lattice `(Λ, t, a₁)` (`PeriodPair.IsNormalizedPointed`) and a ring
-homomorphism `ι : ℂ →+* K` into an ultrametric normed field `K` with `‖ι a₁ ^ 4 - 64‖ = 1`,
-the quartic doubling forms raise the norm of `(ι (T_z θ 0)², ι (T_z σ 0)²)` to the fourth power,
-so at every torsion point `u` (`n * u ∈ Λ`, `n ≠ 0`) we have `max ‖ι (T_u σ 0)‖ ‖ι (T_u θ 0)‖ = 1`.
-Moreover, projective separation of `(t / 2 ^ j, v)` (`2 ^ j * v ∈ Λ`) implies that
-`T_{t / 2 ^ (i + 1)} θ 0` and `T_{t / 2 ^ i} σ 0` have ultrametric norm `1`, whence `x(u)` and
-`y(u)` are integral at every torsion point `u` with `‖ι (T_u θ 0)‖ = 1`, the halving-point nodes
-`x(t / 2 ^ (i + 1))` are pairwise separated by norm `1`, and `‖ι (x'(t / 2 ^ (i + 1)))‖ = 1`.
-The cubic section `G = y θ³`, a root of `G² + a₁ σ² θ G = σ⁶ + σ² θ⁴`, and hence every monomial
-`θ^a (σ²)^b G^c`, have integral torsion values in their degrees
-(`norm_twistedTranslate_cubicSection_zero_le_one`,
-`norm_twistedTranslate_monomialSection_zero_le_one`).
-Through the Klein form `𝔨` (`PeriodPair.kleinForm`), the torsion values of `θ` have
-`|θ[u]| = |𝔨(u + t; Λ)|` for every `u`, and `‖ι θ[u]‖ = ‖ι 𝔨(u + t; Λ)‖` at every torsion point
-`u`, for `ι` into any seminormed ring with multiplicative norm
-(`norm_torsionValue_translatedTheta`, `norm_map_torsionValue_translatedTheta`); both use that
-`𝔨(t; Λ)` is a fourth root of unity (`kleinForm_pow_four`). Finally, integrality of
-degree-`k` torsion values under a ring homomorphism into a seminormed ring is preserved by pullback
-along any degree-`N` isogeny (`PeriodPair.norm_map_torsionValue_comp_mul_le_one`).
+For a normalised pointed lattice $`(\Lambda, t, a_1)` ({name}`PeriodPair.IsNormalizedPointed`) and a
+ring homomorphism $`\iota` from $`\mathbb{C}` into an ultrametric normed field $`K` with
+$`\|\iota a_1^4 - 64\| = 1`, the quartic doubling forms raise the norm of
+$`(\iota (T_z \theta 0)^2, \iota (T_z \sigma 0)^2)` to the fourth power, so at every torsion point
+$`u` ($`n \cdot u \in \Lambda`, $`n \ne 0`) we have
+$`\max \|\iota (T_u \sigma 0)\| \|\iota (T_u \theta 0)\| = 1`. Moreover, projective separation of
+$`(t / 2^j, v)` ($`2^j \cdot v \in \Lambda`) implies that $`T_{t / 2^{i + 1}} \theta 0` and
+$`T_{t / 2^i} \sigma 0` have ultrametric norm $`1`, whence $`x(u)` and $`y(u)` are integral at every
+torsion point $`u` with $`\|\iota (T_u \theta 0)\| = 1`, the halving-point nodes $`x(t / 2^{i + 1})`
+are pairwise separated by norm $`1`, and $`\|\iota (x'(t / 2^{i + 1}))\| = 1`. The cubic section
+$`G = y \theta^3`, a root of $`G^2 + a_1 \sigma^2 \theta G = \sigma^6 + \sigma^2 \theta^4`, and
+hence every monomial $`\theta^a (\sigma^2)^b G^c`, have integral torsion values in their degrees
+({forward (full := PeriodPair.IsNormalizedPointed.norm_twistedTranslate_cubicSection_zero_le_one)}`norm_twistedTranslate_cubicSection_zero_le_one`,
+{forward (full := PeriodPair.IsNormalizedPointed.norm_twistedTranslate_monomialSection_zero_le_one)}`norm_twistedTranslate_monomialSection_zero_le_one`).
+Through the Klein form $`\mathfrak{k}` ({name}`PeriodPair.kleinForm`), the torsion values of
+$`\theta` have $`|\theta[u]| = |\mathfrak{k}(u + t; \Lambda)|` for every $`u`, and
+$`\|\iota(\theta[u])\| = \|\iota(\mathfrak{k}(u + t; \Lambda))\|` at every torsion point $`u`, for
+$`\iota` into any seminormed ring with multiplicative norm
+({forward (full := PeriodPair.IsNormalizedPointed.norm_torsionValue_translatedTheta)}`norm_torsionValue_translatedTheta`,
+{forward (full := PeriodPair.IsNormalizedPointed.norm_map_torsionValue_translatedTheta)}`norm_map_torsionValue_translatedTheta`);
+both use that $`\mathfrak{k}(t; \Lambda)` is a fourth root of unity
+({forward (full := PeriodPair.IsNormalizedPointed.kleinForm_pow_four)}`kleinForm_pow_four`).
+Finally, integrality of degree-$`k` torsion values under a ring homomorphism into a seminormed ring
+is preserved by pullback along any degree-$`N` isogeny
+({forward}`PeriodPair.norm_map_torsionValue_comp_mul_le_one`).
 
 ## Provenance
 
-Adapted and generalized from `New.CMLattice.norm_squarePair_two_pow_mul`,
-`New.CMLattice.max_norm_torsionValue`, `New.CMLattice.hasIntegralValues_sigma`,
-`New.CMLattice.hasIntegralValues_theta`, `New.CMLattice.hasIntegralValues_translatedYThetaCube`,
-and `New.CMLattice.hasIntegralValues_monomialSection` in
-`grh/src/Lib/CM/Integrality/TorsionValues.lean`, and
-`New.CMLattice.norm_det_squarePair_halvingPoint`,
-`New.CMLattice.norm_torsionValue_theta_halvingPoint`,
-`New.CMLattice.norm_torsionValue_sigma_halvingPoint`,
-`New.CMLattice.norm_translatedX_le_one`, `New.CMLattice.norm_translatedY_le_one`,
-`New.CMLattice.norm_translatedX_halvingPoint_sub`, and
-`New.CMLattice.norm_deriv_translatedX_halvingPoint` in
-`grh/src/Lib/CM/Integrality/IntegralSections.lean` in `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-generalized from `CMLattice d` and `ℂ_[p]` to any `PeriodPair.IsNormalizedPointed` with
-`‖ι a₁ ^ 4 - 64‖ = 1` and any ultrametric normed field `K`.
+Adapted and generalized from the source's lemma on the norm of the square pair at $`2^n`-fold
+multiples, the source's lemma on the maximum norm of torsion values, the source's integrality lemma
+for $`\sigma`, the source's integrality lemma for $`\theta`, the source's integrality lemma for the
+translated $`y \theta^3`, and the source's integrality lemma for monomial sections in
+[grh/src/Lib/CM/Integrality/TorsionValues.lean][TorsionValues], and the source's lemma on the norm
+of the square-pair determinant at halving points, the source's lemma on the norm of torsion values
+of $`\theta` at halving points, the source's lemma on the norm of torsion values of $`\sigma` at
+halving points, the source's integrality bound for the translated $`x`, the source's integrality
+bound for the translated $`y`, the source's separation lemma for the translated $`x` at halving
+points, and the source's lemma on the derivative of the translated $`x` at halving points in
+[grh/src/Lib/CM/Integrality/IntegralSections.lean][IntegralSections] in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC), generalized from $`\operatorname{CMLattice}(d)` and $`\mathbb{C}_p` to any
+{name}`PeriodPair.IsNormalizedPointed` with $`\|\iota a_1^4 - 64\| = 1` and any ultrametric normed
+field $`K`.
+
+[TorsionValues]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Integrality/TorsionValues.lean
+[IntegralSections]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Integrality/IntegralSections.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -94,8 +107,8 @@ private theorem norm_twistedTranslate_pair_add_of_mem (h : L.IsNormalizedPointed
 
 variable [IsUltrametricDist K]
 
-/-- Doubling `k` times raises the ultrametric norm of `(ι (T_z θ 0)², ι (T_z σ 0)²)` to the
-power `4 ^ k`. -/
+/-- Doubling {lean}`k` times raises the ultrametric norm of
+$`(\iota (T_z \theta 0)^2, \iota (T_z \sigma 0)^2)` to the power $`4^k`. -/
 theorem norm_twistedTranslate_zero_sq_two_pow_mul (h : L.IsNormalizedPointed t a₁)
     (ι : ℂ →+* K) (hdisc : ‖ι a₁ ^ 4 - 64‖ = 1) (z : ℂ) (k : ℕ) :
     ‖(ι ((ZLattice.sigmaSignData L.lattice).twistedTranslate (2 ^ k * z)
@@ -110,7 +123,8 @@ theorem norm_twistedTranslate_zero_sq_two_pow_mul (h : L.IsNormalizedPointed t a
   simp only [Prod.map_apply, map_pow] at hiter
   rw [← hiter, WeierstrassCurve.norm_iterate_orderTwoFormDoubling hdisc]
 
-/-- At every torsion point `u` (`n * u ∈ Λ`, `n ≠ 0`), `max ‖ι (T_u σ 0)‖ ‖ι (T_u θ 0)‖ = 1`. -/
+/-- At every torsion point {lean}`u` ($`n \cdot u \in \Lambda`, $`n \ne 0`),
+$`\max \|\iota (T_u \sigma 0)\| \|\iota (T_u \theta 0)\| = 1`. -/
 theorem max_norm_twistedTranslate_zero_eq_one (h : L.IsNormalizedPointed t a₁)
     (ι : ℂ →+* K) (hdisc : ‖ι a₁ ^ 4 - 64‖ = 1)
     {u : ℂ} {n : ℕ} (hn : n ≠ 0) (hnu : (n : ℂ) * u ∈ L.lattice) :
@@ -153,31 +167,32 @@ theorem max_norm_twistedTranslate_zero_eq_one (h : L.IsNormalizedPointed t a₁)
       (pow_left_monotoneOn (n := 2)).map_max (norm_nonneg _) (norm_nonneg _)
   exact (pow_eq_one_iff_of_nonneg (le_max_of_le_left (norm_nonneg _)) two_ne_zero).mp hsq
 
-/-- Ultrametric integrality of `T_u σ 0` at every torsion point `u`. -/
+/-- Ultrametric integrality of $`T_u \sigma 0` at every torsion point {lean}`u`. -/
 theorem norm_twistedTranslate_reducedSigma_zero_le_one (h : L.IsNormalizedPointed t a₁)
     (ι : ℂ →+* K) (hdisc : ‖ι a₁ ^ 4 - 64‖ = 1)
     {u : ℂ} {n : ℕ} (hn : n ≠ 0) (hnu : (n : ℂ) * u ∈ L.lattice) :
     ‖ι ((ZLattice.sigmaSignData L.lattice).twistedTranslate u L.reducedSigma 0)‖ ≤ 1 :=
   le_of_max_le_left (h.max_norm_twistedTranslate_zero_eq_one ι hdisc hn hnu).le
 
-/-- Ultrametric integrality of `T_u θ 0` at every torsion point `u`. -/
+/-- Ultrametric integrality of $`T_u \theta 0` at every torsion point {lean}`u`. -/
 theorem norm_twistedTranslate_translatedTheta_zero_le_one (h : L.IsNormalizedPointed t a₁)
     (ι : ℂ →+* K) (hdisc : ‖ι a₁ ^ 4 - 64‖ = 1)
     {u : ℂ} {n : ℕ} (hn : n ≠ 0) (hnu : (n : ℂ) * u ∈ L.lattice) :
     ‖ι ((ZLattice.sigmaSignData L.lattice).twistedTranslate u (L.translatedTheta t) 0)‖ ≤ 1 :=
   le_of_max_le_right (h.max_norm_twistedTranslate_zero_eq_one ι hdisc hn hnu).le
 
-/-! ### Torsion values of `θ` through Klein forms -/
+/-! ### Torsion values of $`\theta` through Klein forms -/
 
-/-- For a normalised pointed lattice `(Λ, t, a₁)`, the Klein form at `t` is a fourth root of
-unity: `𝔨(t; Λ)⁴ = 1`. -/
+/-- For a normalised pointed lattice $`(\Lambda, t, a_1)`, the Klein form at {lean}`t` is a fourth
+root of unity: $`\mathfrak{k}(t; \Lambda)^4 = 1`. -/
 theorem kleinForm_pow_four (h : L.IsNormalizedPointed t a₁) : L.kleinForm t ^ 4 = 1 := by
   rw [kleinForm_eq_torsionValue_reducedSigma, AppellHumbertData.torsionValue_def,
     h.twistedTranslate_reducedSigma_zero_pow_four]
 
-/-- **The absolute value of a torsion value of `θ`.** For a normalised pointed lattice
-`(Λ, t, a₁)` and every `u ∈ ℂ`, the torsion value `θ[u]` of `θ = L.translatedTheta t` has
-`|θ[u]| = |𝔨(u + t; Λ)|`, where `𝔨` is the Klein form. -/
+/-- *The absolute value of a torsion value of $`\theta`.* For a normalised pointed lattice
+$`(\Lambda, t, a_1)` and every $`u \in \mathbb{C}`, the torsion value $`\theta[u]` of $`\theta` =
+{lean}`L.translatedTheta t` has $`|\theta[u]| = |\mathfrak{k}(u + t; \Lambda)|`, where
+$`\mathfrak{k}` is the Klein form. -/
 theorem norm_torsionValue_translatedTheta (h : L.IsNormalizedPointed t a₁) (u : ℂ) :
     ‖(ZLattice.sigmaSignData L.lattice).torsionValue (L.translatedTheta t) u‖ =
       ‖L.kleinForm (u + t)‖ := by
@@ -186,10 +201,12 @@ theorem norm_torsionValue_translatedTheta (h : L.IsNormalizedPointed t a₁) (u 
     norm_exp]
   simp
 
-/-- **The absolute value of a torsion value of `θ` at a prime.** For a normalised pointed lattice
-`(Λ, t, a₁)`, a torsion point `u` (`n u ∈ Λ` with `n ≠ 0`) and a ring homomorphism `ι` from `ℂ`
-into a seminormed ring with multiplicative norm, the torsion value `θ[u]` of
-`θ = L.translatedTheta t` has `‖ι θ[u]‖ = ‖ι 𝔨(u + t; Λ)‖`, where `𝔨` is the Klein form. -/
+/-- *The absolute value of a torsion value of $`\theta` at a prime.* For a normalised pointed
+lattice $`(\Lambda, t, a_1)`, a torsion point {lean}`u` ($`n u \in \Lambda` with $`n \ne 0`) and a
+ring homomorphism {lean}`ι` from $`\mathbb{C}` into a seminormed ring with multiplicative norm, the
+torsion value $`\theta[u]` of $`\theta` = {lean}`L.translatedTheta t` has
+$`\|\iota(\theta[u])\| = \|\iota(\mathfrak{k}(u + t; \Lambda))\|`, where $`\mathfrak{k}` is the
+Klein form. -/
 theorem norm_map_torsionValue_translatedTheta {R : Type*} [SeminormedRing R] [NormMulClass R]
     (h : L.IsNormalizedPointed t a₁) (ι : ℂ →+* R) {u : ℂ} {n : ℕ} (hn : n ≠ 0)
     (hnu : (n : ℂ) * u ∈ L.lattice) :
@@ -225,8 +242,8 @@ theorem norm_map_torsionValue_translatedTheta {R : Type*} [SeminormedRing R] [No
 
 /-! ### Halving points -/
 
-/-- Projective separation at halving points: if `2 ^ j * v ∈ Λ`, then the 2×2 determinant of the
-squared torsion-value pairs at `t / 2 ^ j` and `v` has ultrametric norm `1`. -/
+/-- Projective separation at halving points: if $`2^j \cdot v \in \Lambda`, then the 2×2 determinant
+of the squared torsion-value pairs at $`t / 2^j` and {lean}`v` has ultrametric norm $`1`. -/
 theorem norm_det_twistedTranslate_zero_sq_div_two_pow (h : L.IsNormalizedPointed t a₁)
     (ι : ℂ →+* K) (hdisc : ‖ι a₁ ^ 4 - 64‖ = 1)
     {j : ℕ} {v : ℂ} (hv : (2 : ℂ) ^ j * v ∈ L.lattice) :
@@ -263,7 +280,7 @@ theorem norm_det_twistedTranslate_zero_sq_div_two_pow (h : L.IsNormalizedPointed
           ← two_mul, h.two_mul_mem])
     (by rw [hiter]; simp [AppellHumbertData.twistedTranslate_apply, L.reducedSigma_eq_zero_iff, hv])
 
-/-- At every halving point `t / 2 ^ (i + 1)`, the theta torsion value has ultrametric norm `1`. -/
+/-- At every halving point $`t / 2^{i + 1}`, the theta torsion value has ultrametric norm $`1`. -/
 theorem norm_twistedTranslate_translatedTheta_div_two_pow_succ
     (h : L.IsNormalizedPointed t a₁) (ι : ℂ →+* K) (hdisc : ‖ι a₁ ^ 4 - 64‖ = 1) (i : ℕ) :
     ‖ι ((ZLattice.sigmaSignData L.lattice).twistedTranslate (t / 2 ^ (i + 1))
@@ -288,7 +305,7 @@ theorem norm_twistedTranslate_translatedTheta_div_two_pow_succ
   nlinarith [norm_nonneg (ι ((ZLattice.sigmaSignData L.lattice).twistedTranslate (t / 2 ^ (i + 1))
     (L.translatedTheta t) 0)), mul_le_mul_of_nonneg_left hb (sq_nonneg a)]
 
-/-- At every halving point `t / 2 ^ i`, the sigma torsion value has ultrametric norm `1`. -/
+/-- At every halving point $`t / 2^i`, the sigma torsion value has ultrametric norm $`1`. -/
 theorem norm_twistedTranslate_reducedSigma_div_two_pow
     (h : L.IsNormalizedPointed t a₁) (ι : ℂ →+* K) (hdisc : ‖ι a₁ ^ 4 - 64‖ = 1) (i : ℕ) :
     ‖ι ((ZLattice.sigmaSignData L.lattice).twistedTranslate (t / 2 ^ i)
@@ -313,8 +330,9 @@ theorem norm_twistedTranslate_reducedSigma_div_two_pow
 
 /-! ### Translated coordinates at torsion and halving points -/
 
-/-- At any torsion point `u` where `‖ι (T_u θ 0)‖ = 1`, the translated `x`-coordinate
-`L.translatedX t u` is ultrametrically integral (`‖ι (x(u))‖ ≤ 1`). -/
+/-- At any torsion point {lean}`u` where $`\|\iota (T_u \theta 0)\| = 1`, the translated
+$`x`-coordinate {lean}`L.translatedX t u` is ultrametrically integral ($`\|\iota (x(u))\| \le 1`).
+-/
 theorem norm_translatedX_le_one (h : L.IsNormalizedPointed t a₁) (ι : ℂ →+* K)
     (hdisc : ‖ι a₁ ^ 4 - 64‖ = 1) {u : ℂ} {n : ℕ} (hn : n ≠ 0) (hnu : (n : ℂ) * u ∈ L.lattice)
     (hθ : ‖ι ((ZLattice.sigmaSignData L.lattice).twistedTranslate u (L.translatedTheta t) 0)‖ = 1) :
@@ -328,8 +346,9 @@ theorem norm_translatedX_le_one (h : L.IsNormalizedPointed t a₁) (ι : ℂ →
   exact pow_le_one₀ (norm_nonneg _)
     (h.norm_twistedTranslate_reducedSigma_zero_le_one ι hdisc hn hnu)
 
-/-- At any torsion point `u` where `‖ι (T_u θ 0)‖ = 1`, the translated `y`-coordinate
-`L.translatedY t a₁ u` is ultrametrically integral (`‖ι (y(u))‖ ≤ 1`). -/
+/-- At any torsion point {lean}`u` where $`\|\iota (T_u \theta 0)\| = 1`, the translated
+$`y`-coordinate {lean}`L.translatedY t a₁ u` is ultrametrically integral
+($`\|\iota (y(u))\| \le 1`). -/
 theorem norm_translatedY_le_one (h : L.IsNormalizedPointed t a₁) (ι : ℂ →+* K)
     (hdisc : ‖ι a₁ ^ 4 - 64‖ = 1) {u : ℂ} {n : ℕ} (hn : n ≠ 0) (hnu : (n : ℂ) * u ∈ L.lattice)
     (hθ : ‖ι ((ZLattice.sigmaSignData L.lattice).twistedTranslate u (L.translatedTheta t) 0)‖ = 1) :
@@ -357,8 +376,8 @@ theorem norm_translatedY_le_one (h : L.IsNormalizedPointed t a₁) (ι : ℂ →
   rw [NormedField.valuation_apply] at hy
   exact_mod_cast hy
 
-/-- The halving-point `x`-coordinates `x(t / 2 ^ (i + 1))` are pairwise separated by ultrametric
-norm `1` for `i ≠ j`. -/
+/-- The halving-point $`x`-coordinates $`x(t / 2^{i + 1})` are pairwise separated by ultrametric
+norm $`1` for $`i \ne j`. -/
 theorem norm_translatedX_div_two_pow_succ_sub (h : L.IsNormalizedPointed t a₁) (ι : ℂ →+* K)
     (hdisc : ‖ι a₁ ^ 4 - 64‖ = 1) {i j : ℕ} (hij : i ≠ j) :
     ‖ι (L.translatedX t (t / 2 ^ (i + 1))) - ι (L.translatedX t (t / 2 ^ (j + 1)))‖ = 1 := by
@@ -392,8 +411,8 @@ theorem norm_translatedX_div_two_pow_succ_sub (h : L.IsNormalizedPointed t a₁)
         rw [hσ, hσ]; congr 1; ring
     _ = 1 := h.norm_det_twistedTranslate_zero_sq_div_two_pow ι hdisc hmem
 
-/-- At every halving point `t / 2 ^ (i + 1)`, the derivative `x'(t / 2 ^ (i + 1))` has ultrametric
-norm `1`. -/
+/-- At every halving point $`t / 2^{i + 1}`, the derivative $`x'(t / 2^{i + 1})` has ultrametric
+norm $`1`. -/
 theorem norm_deriv_translatedX_div_two_pow_succ (h : L.IsNormalizedPointed t a₁) (ι : ℂ →+* K)
     (hdisc : ‖ι a₁ ^ 4 - 64‖ = 1) (i : ℕ) :
     ‖ι (deriv (L.translatedX t) (t / 2 ^ (i + 1)))‖ = 1 := by
@@ -410,8 +429,8 @@ theorem norm_deriv_translatedX_div_two_pow_succ (h : L.IsNormalizedPointed t a�
 
 /-! ### Monomial sections -/
 
-/-- If `‖ι a₁ ^ 4 - 64‖ = 1`, then at every torsion point `u` the image under `ι` of the
-degree-`3` torsion value of `G = L.cubicSection t a₁` has norm at most `1`. -/
+/-- If {lean}`‖ι a₁ ^ 4 - 64‖ = 1`, then at every torsion point {lean}`u` the image under {lean}`ι`
+of the degree-$`3` torsion value of $`G` = {lean}`L.cubicSection t a₁` has norm at most $`1`. -/
 theorem norm_twistedTranslate_cubicSection_zero_le_one (h : L.IsNormalizedPointed t a₁)
     (ι : ℂ →+* K) (hdisc : ‖ι a₁ ^ 4 - 64‖ = 1) {u : ℂ} {n : ℕ} (hn : n ≠ 0)
     (hnu : (n : ℂ) * u ∈ L.lattice) :
@@ -443,8 +462,9 @@ theorem norm_twistedTranslate_cubicSection_zero_le_one (h : L.IsNormalizedPointe
   · simp only [map_mul, map_pow]
     linear_combination heq
 
-/-- If `‖ι a₁ ^ 4 - 64‖ = 1`, then at every torsion point `u` the image under `ι` of the torsion
-value of the monomial section `θ^a (σ²)^b G^c` in its degree `a + 2b + 3c` has norm at most `1`. -/
+/-- If {lean}`‖ι a₁ ^ 4 - 64‖ = 1`, then at every torsion point {lean}`u` the image under {lean}`ι`
+of the torsion value of the monomial section $`\theta^a (\sigma^2)^b G^c` in its degree
+$`a + 2b + 3c` has norm at most $`1`. -/
 theorem norm_twistedTranslate_monomialSection_zero_le_one (h : L.IsNormalizedPointed t a₁)
     (ι : ℂ →+* K) (hdisc : ‖ι a₁ ^ 4 - 64‖ = 1) {u : ℂ} {n : ℕ} (hn : n ≠ 0)
     (hnu : (n : ℂ) * u ∈ L.lattice) (a b c : ℕ) :
@@ -468,8 +488,9 @@ end PeriodPair.IsNormalizedPointed
 
 namespace PeriodPair
 
-/-- Pulling back a function `g` with integral degree-`k` torsion values along a degree-`N`
-isogeny `z ↦ a * z` yields a function with integral degree-`(k * N)` torsion values. -/
+/-- Pulling back a function {lean}`g` with integral degree-{lean}`k` torsion values along a
+degree-{lean}`N` isogeny $`z \mapsto a \cdot z` yields a function with integral
+degree-$`(k \cdot N)` torsion values. -/
 theorem norm_map_torsionValue_comp_mul_le_one {L L' : PeriodPair} {a : ℂ} {N k : ℕ}
     (hiso : ZLattice.IsIsogeny L.lattice L'.lattice a N)
     {K : Type*} [SeminormedRing K] (ι : ℂ →+* K) {g : ℂ → ℂ}

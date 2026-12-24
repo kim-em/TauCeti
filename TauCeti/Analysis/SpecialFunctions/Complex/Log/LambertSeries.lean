@@ -11,30 +11,36 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Mathlib.Analysis.SpecialFunctions.Log.Summable
 import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.Analysis.SpecificLimits.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithm of the Euler product as a Lambert series
 
-For `‖q‖ < 1` the logarithms `-log (1 - qⁿ)`, `n ≥ 1`, of the inverse factors of the Euler product
-`∏_{n ≥ 1} (1 - qⁿ)` sum to the Lambert series `∑_{k ≥ 1} qᵏ / (k (1 - qᵏ))`: expand each
-logarithm as `∑_{k ≥ 1} qⁿᵏ / k` and sum the double series in the other order, which is the
-general Lambert-series identity `Summable.hasSum_lambert`. Over any `RCLike` field the terms of the
-Lambert series are dominated by those of the same series at `‖q‖` and by a geometric series, so
-the series converges absolutely, with sum of norm at most `‖q‖ / (1 - ‖q‖)²`.
+For $`\|q\| < 1` the logarithms $`-\log (1 - q^n)`, $`n \ge 1`, of the inverse factors of the Euler
+product $`\prod_{n \ge 1} (1 - q^n)` sum to the Lambert series
+$`\sum_{k \ge 1} q^k / (k (1 - q^k))`: expand each logarithm as $`\sum_{k \ge 1} q^{nk} / k` and sum
+the double series in the other order, which is the general Lambert-series identity
+{name}`Summable.hasSum_lambert`. Over any {name}`RCLike` field the terms of the Lambert series are
+dominated by those of the same series at $`\|q\|` and by a geometric series, so the series converges
+absolutely, with sum of norm at most $`\|q\| / (1 - \|q\|)^2`.
 
 ## Main results
 
-* `TauCeti.hasSum_neg_log_one_sub_pow`: `∑_{n ≥ 1} -log (1 - qⁿ) = ∑_{k ≥ 1} qᵏ / (k (1 - qᵏ))`.
-* `TauCeti.norm_pow_div_mul_one_sub_pow_le`: over an `RCLike` field, the terms of the Lambert
-  series at `q` are bounded by those at `‖q‖`.
-* `TauCeti.norm_pow_div_mul_one_sub_pow_le_geometric`: they are bounded by the terms of a geometric
-  series with sum `‖q‖ / (1 - ‖q‖)²`.
-* `TauCeti.summable_norm_pow_div_mul_one_sub_pow`: the Lambert series converges absolutely.
-* `TauCeti.norm_tsum_pow_div_mul_one_sub_pow_le`: its sum has norm at most `‖q‖ / (1 - ‖q‖)²`.
+* {forward}`TauCeti.hasSum_neg_log_one_sub_pow`:
+  $`\sum_{n \ge 1} -\log (1 - q^n) = \sum_{k \ge 1} q^k / (k (1 - q^k))`.
+* {forward}`TauCeti.norm_pow_div_mul_one_sub_pow_le`: over an {name}`RCLike` field, the terms of the
+  Lambert series at $`q` are bounded by those at $`\|q\|`.
+* {forward}`TauCeti.norm_pow_div_mul_one_sub_pow_le_geometric`: they are bounded by the terms of a
+  geometric series with sum $`\|q\| / (1 - \|q\|)^2`.
+* {forward}`TauCeti.summable_norm_pow_div_mul_one_sub_pow`: the Lambert series converges absolutely.
+* {forward}`TauCeti.norm_tsum_pow_div_mul_one_sub_pow_le`: its sum has norm at most
+  $`\|q\| / (1 - \|q\|)^2`.
 
 ## References
 
-* P. Flajolet and R. Sedgewick, *Analytic Combinatorics*, Cambridge University Press, 2009,
+* P. Flajolet and R. Sedgewick, _Analytic Combinatorics_, Cambridge University Press, 2009,
   Section VIII.6, equation (63), p. 575.
 -/
 
@@ -44,8 +50,8 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- For `‖q‖ < 1` the terms of the Lambert series `∑_{k ≥ 1} qᵏ / (k (1 - qᵏ))` are bounded by the
-corresponding terms at `‖q‖`. -/
+/-- For $`\|q\| < 1` the terms of the Lambert series $`\sum_{k \ge 1} q^k / (k (1 - q^k))` are
+bounded by the corresponding terms at $`\|q\|`. -/
 theorem norm_pow_div_mul_one_sub_pow_le {q : 𝕜} (hq : ‖q‖ < 1) (k : ℕ) :
     ‖q ^ (k + 1) / ((k + 1) * (1 - q ^ (k + 1)))‖ ≤
       ‖q‖ ^ (k + 1) / ((k + 1) * (1 - ‖q‖ ^ (k + 1))) := by
@@ -57,8 +63,9 @@ theorem norm_pow_div_mul_one_sub_pow_le {q : 𝕜} (hq : ‖q‖ < 1) (k : ℕ) 
   have := sub_pos.2 hlt
   gcongr
 
-/-- For `‖q‖ < 1` the terms of the Lambert series `∑_{k ≥ 1} qᵏ / (k (1 - qᵏ))` are bounded by those
-of the geometric series `∑_{k ≥ 0} ‖q‖ / (1 - ‖q‖) * ‖q‖ᵏ`, with sum `‖q‖ / (1 - ‖q‖)²`. -/
+/-- For $`\|q\| < 1` the terms of the Lambert series $`\sum_{k \ge 1} q^k / (k (1 - q^k))` are
+bounded by those of the geometric series $`\sum_{k \ge 0} \|q\| / (1 - \|q\|) \cdot \|q\|^k`, with
+sum $`\|q\| / (1 - \|q\|)^2`. -/
 theorem norm_pow_div_mul_one_sub_pow_le_geometric {q : 𝕜} (hq : ‖q‖ < 1) (k : ℕ) :
     ‖q ^ (k + 1) / ((k + 1) * (1 - q ^ (k + 1)))‖ ≤ ‖q‖ / (1 - ‖q‖) * ‖q‖ ^ k := by
   have := sub_pos.2 hq
@@ -69,14 +76,15 @@ theorem norm_pow_div_mul_one_sub_pow_le_geometric {q : 𝕜} (hq : ‖q‖ < 1) 
     _ ≤ ‖q‖ ^ (k + 1) / (1 - ‖q‖) := by gcongr
     _ = ‖q‖ / (1 - ‖q‖) * ‖q‖ ^ k := by ring
 
-/-- On the open unit disc the Lambert series `∑_{k ≥ 1} qᵏ / (k (1 - qᵏ))` converges absolutely. -/
+/-- On the open unit disc the Lambert series $`\sum_{k \ge 1} q^k / (k (1 - q^k))` converges
+absolutely. -/
 theorem summable_norm_pow_div_mul_one_sub_pow {q : 𝕜} (hq : ‖q‖ < 1) :
     Summable fun k : ℕ ↦ ‖q ^ (k + 1) / ((k + 1) * (1 - q ^ (k + 1)))‖ :=
   ((summable_geometric_of_lt_one (norm_nonneg q) hq).mul_left _).of_nonneg_of_le
     (fun _ ↦ norm_nonneg _) (norm_pow_div_mul_one_sub_pow_le_geometric hq)
 
-/-- On the open unit disc the sum of the Lambert series `∑_{k ≥ 1} qᵏ / (k (1 - qᵏ))` has norm at
-most `‖q‖ / (1 - ‖q‖)²`. -/
+/-- On the open unit disc the sum of the Lambert series $`\sum_{k \ge 1} q^k / (k (1 - q^k))` has
+norm at most $`\|q\| / (1 - \|q\|)^2`. -/
 theorem norm_tsum_pow_div_mul_one_sub_pow_le {q : 𝕜} (hq : ‖q‖ < 1) :
     ‖∑' k : ℕ, q ^ (k + 1) / ((k + 1) * (1 - q ^ (k + 1)))‖ ≤ ‖q‖ / (1 - ‖q‖) ^ 2 := by
   have hmaj : HasSum (fun k : ℕ ↦ ‖q‖ / (1 - ‖q‖) * ‖q‖ ^ k) (‖q‖ / (1 - ‖q‖) ^ 2) := by
@@ -84,8 +92,8 @@ theorem norm_tsum_pow_div_mul_one_sub_pow_le {q : 𝕜} (hq : ‖q‖ < 1) :
     rw [sq, ← div_div, div_eq_mul_inv]
   exact tsum_of_norm_bounded hmaj (norm_pow_div_mul_one_sub_pow_le_geometric hq)
 
-/-- **The logarithm of the Euler product as a Lambert series.** On the open unit disc,
-`∑_{n ≥ 1} -log (1 - qⁿ) = ∑_{k ≥ 1} qᵏ / (k (1 - qᵏ))`. -/
+/-- *The logarithm of the Euler product as a Lambert series.* On the open unit disc,
+$`\sum_{n \ge 1} -\log (1 - q^n) = \sum_{k \ge 1} q^k / (k (1 - q^k))`. -/
 theorem hasSum_neg_log_one_sub_pow {q : ℂ} (hq : ‖q‖ < 1) :
     HasSum (fun n : ℕ ↦ -Complex.log (1 - q ^ (n + 1)))
       (∑' k : ℕ, q ^ (k + 1) / ((k + 1) * (1 - q ^ (k + 1)))) := by

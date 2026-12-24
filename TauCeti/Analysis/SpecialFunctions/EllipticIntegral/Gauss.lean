@@ -9,31 +9,40 @@ public import TauCeti.Analysis.Real.Sqrt
 public import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.AGM.Basic
 public import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Legendre
 import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Trigonometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss's AGM formula for the complete elliptic integral of the first kind
 
-Writing `1 - k² sin² θ = cos² θ + k'² sin² θ` with the complementary modulus `k' = √(1 - k²)`
-identifies `legendreK k` with the trigonometric AGM integral of the axes `1` and `k'`. The
-evaluation of that integral by the arithmetic-geometric mean then gives **Gauss's theorem**
+Writing $`1 - k^2 \sin^2 \theta = \cos^2 \theta + k'^2 \sin^2 \theta` with the complementary modulus
+$`k' = \sqrt{1 - k^2}` identifies {forward_lean (ns := TauCeti.Real)}`legendreK k` with the
+trigonometric AGM integral of the axes $`1` and $`k'`. The evaluation of that integral by the
+arithmetic-geometric mean then gives *Gauss's theorem*
 
-`legendreK k = π / (2 * agm 1 √(1 - k²))`  for `k ^ 2 < 1`.
+$`\operatorname{legendreK}(k) = \pi / (2 \cdot \operatorname{agm}(1, \sqrt{1 - k^2}))` for
+$`k^2 < 1`.
 
-Rescaling the axes, `agmIntegral_eq_legendreK_div` expresses the AGM integral of any axes
-`0 < a ≤ b` as `K(k) / b` with `k = √(1 - (a / b)²)`.
+Rescaling the axes,
+{forward (full := TauCeti.Real.agmIntegral_eq_legendreK_div)}`agmIntegral_eq_legendreK_div`
+expresses the AGM integral of any axes $`0 < a \le b` as $`K(k) / b` with
+$`k = \sqrt{1 - (a / b)^2}`.
 
 Since the AGM is unchanged by replacing its arguments with their geometric and arithmetic means,
-the same identification gives **Landen's transformation** of `K` (DLMF 19.8.12):
+the same identification gives *Landen's transformation* of $`K` (DLMF 19.8.12):
 
-* `legendreK_two_mul_sqrt_div_one_add`, the ascending form: for `0 ≤ k < 1`,
-  `legendreK (2 √k / (1 + k)) = (1 + k) * legendreK k`;
-* `legendreK_eq_one_add_mul_legendreK`, the descending form: for `k ^ 2 < 1`, with
-  `k' = √(1 - k²)` and `k₁ = (1 - k') / (1 + k')`, `legendreK k = (1 + k₁) * legendreK k₁`.
+* {forward (full := TauCeti.Real.legendreK_two_mul_sqrt_div_one_add)}`legendreK_two_mul_sqrt_div_one_add`,
+  the ascending form: for $`0 \le k < 1`,
+  {forward_lean (ns := TauCeti.Real)}`legendreK (2 * √k / (1 + k)) = (1 + k) * legendreK k`;
+* {forward (full := TauCeti.Real.legendreK_eq_one_add_mul_legendreK)}`legendreK_eq_one_add_mul_legendreK`,
+  the descending form: for $`k^2 < 1`, with $`k' = \sqrt{1 - k^2}` and $`k_1 = (1 - k') / (1 + k')`,
+  {forward_lean (ns := TauCeti.Real)}`legendreK k = (1 + k₁) * legendreK k₁`.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §19.8, <https://dlmf.nist.gov/19.8>.
-* J. M. Borwein and P. B. Borwein, *Pi and the AGM*, Wiley, 1987, Chapter 1.
+* NIST _Digital Library of Mathematical Functions_, §19.8, {url}`https://dlmf.nist.gov/19.8`.
+* J. M. Borwein and P. B. Borwein, _Pi and the AGM_, Wiley, 1987, Chapter 1.
 -/
 
 public section
@@ -45,8 +54,8 @@ namespace TauCeti.Real
 
 open _root_.Real
 
-/-- For `k ^ 2 < 1`, the complete elliptic integral of the first kind is the AGM integral of
-the axes `1` and the complementary modulus `√(1 - k²)`. -/
+/-- For $`k^2 < 1`, the complete elliptic integral of the first kind is the AGM integral of
+the axes $`1` and the complementary modulus $`\sqrt{1 - k^2}`. -/
 theorem legendreK_eq_agmIntegral {k : ℝ} (hk : k ^ 2 < 1) :
     legendreK k = agmIntegral 1 √(1 - k ^ 2) := by
   have h : 0 < 1 - k ^ 2 := by linarith
@@ -57,17 +66,17 @@ theorem legendreK_eq_agmIntegral {k : ℝ} (hk : k ^ 2 < 1) :
   congr 1
   linear_combination -sin_sq_add_cos_sq θ
 
-/-- **Gauss's theorem**: for `k ^ 2 < 1`, the complete elliptic integral of the first kind is
-`K(k) = π / (2 M(1, k'))`, where `M` is the arithmetic-geometric mean and `k' = √(1 - k²)` is
-the complementary modulus. -/
+/-- *Gauss's theorem*: for $`k^2 < 1`, the complete elliptic integral of the first kind is
+$`K(k) = \pi / (2 M(1, k'))`, where $`M` is the arithmetic-geometric mean and $`k' = \sqrt{1 - k^2}`
+is the complementary modulus. -/
 theorem legendreK_eq_pi_div_two_mul_agm {k : ℝ} (hk : k ^ 2 < 1) :
     legendreK k = π / (2 * agm 1 (√(1 - k ^ 2)).toNNReal) := by
   rw [legendreK_eq_agmIntegral hk, ← div_div]
   simpa [coe_toNNReal _ (sqrt_nonneg _)] using
     agmIntegral_eq_pi_div_two_div_agm (a := 1) (b := (√(1 - k ^ 2)).toNNReal)
 
-/-- For axes `0 < a ≤ b`, the AGM integral is `K(k) / b`, where the modulus
-`k = √(1 - (a / b)²)` has complementary modulus `a / b`. -/
+/-- For axes $`0 < a \le b`, the AGM integral is $`K(k) / b`, where the modulus
+$`k = \sqrt{1 - (a / b)^2}` has complementary modulus $`a / b`. -/
 theorem agmIntegral_eq_legendreK_div {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
     agmIntegral a b = legendreK √(1 - (a / b) ^ 2) / b := by
   have hb : 0 < b := ha.trans_le hab
@@ -81,8 +90,8 @@ theorem agmIntegral_eq_legendreK_div {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
   rw [mul_one, mul_div_cancel₀ _ hb.ne', abs_of_pos hb] at hscale
   rw [agmIntegral_comm, hscale]
 
-/-- **Landen's transformation** of the complete integral of the first kind, ascending form
-(DLMF 19.8.12): for `0 ≤ k < 1`, `K(2√k / (1 + k)) = (1 + k) K(k)`. -/
+/-- *Landen's transformation* of the complete integral of the first kind, ascending form
+(DLMF 19.8.12): for $`0 \le k < 1`, $`K(2\sqrt{k} / (1 + k)) = (1 + k) K(k)`. -/
 theorem legendreK_two_mul_sqrt_div_one_add {k : ℝ} (hk₀ : 0 ≤ k) (hk₁ : k < 1) :
     legendreK (2 * √k / (1 + k)) = (1 + k) * legendreK k := by
   have hp : 0 < 1 + k := by linarith
@@ -101,9 +110,9 @@ theorem legendreK_two_mul_sqrt_div_one_add {k : ℝ} (hk₀ : 0 ≤ k) (hk₁ : 
   · congr 1
     ring
 
-/-- **Landen's transformation** of the complete integral of the first kind, descending form
-(DLMF 19.8.12): for `k ^ 2 < 1`, with `k' = √(1 - k²)` and `k₁ = (1 - k') / (1 + k')`, we have
-`K(k) = (1 + k₁) K(k₁)`. -/
+/-- *Landen's transformation* of the complete integral of the first kind, descending form (DLMF
+19.8.12): for $`k^2 < 1`, with $`k' = \sqrt{1 - k^2}` and $`k_1 = (1 - k') / (1 + k')`, we have
+$`K(k) = (1 + k_1) K(k_1)`. -/
 theorem legendreK_eq_one_add_mul_legendreK {k : ℝ} (hk : k ^ 2 < 1) :
     legendreK k = (1 + (1 - √(1 - k ^ 2)) / (1 + √(1 - k ^ 2))) *
       legendreK ((1 - √(1 - k ^ 2)) / (1 + √(1 - k ^ 2))) := by

@@ -11,44 +11,57 @@ public import Mathlib.Analysis.Analytic.Order
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.Analysis.Complex.GrowthOrder.Zero.Factorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zeros of the complex error function
 
-This file locates the zeros of the entire function `TauCeti.Complex.erf` (DLMF §7.13(i)).
+This file locates the zeros of the entire function {name}`TauCeti.Complex.erf` (DLMF §7.13(i)).
 
-* Every zero of `erf` and of `erfc` is simple, because `erf′ = (2/√π) e^{−z²}` never vanishes.
-* On the real axis `erf` vanishes only at `0`, because the real error function is strictly
-  increasing; on the imaginary axis `erf (iy) = (2i/√π) ∫₀^y e^{t²} dt` vanishes only at `y = 0`.
-* `erf` has infinitely many zeros, and so, by its oddness and its conjugation symmetry,
-  infinitely many in the open first quadrant.
+* Every zero of {forward_lean (ns := TauCeti.Complex)}`erf` and of
+  {forward_lean (ns := TauCeti.Complex)}`erfc` is simple, because
+  $`\operatorname{erf}' = (2/\sqrt{\pi}) e^{-z^2}` never vanishes.
+* On the real axis {forward_lean (ns := TauCeti.Complex)}`erf` vanishes only at $`0`, because the
+  real error function is strictly increasing; on the imaginary axis
+  $`\operatorname{erf}(iy) = (2i/\sqrt{\pi}) \int_0^y e^{t^2} \, dt` vanishes only at $`y = 0`.
+* {forward_lean (ns := TauCeti.Complex)}`erf` has infinitely many zeros, and so, by its oddness and
+  its conjugation symmetry, infinitely many in the open first quadrant.
 
 ## Main results
 
-* `TauCeti.Complex.analyticOrderAt_erf_eq_one`, `TauCeti.Complex.analyticOrderAt_erfc_eq_one`:
-  all zeros of `erf` and `erfc` are simple.
-* `TauCeti.Complex.erf_ofReal_eq_zero_iff`, `TauCeti.Complex.erf_I_mul_ofReal_eq_zero_iff`:
-  the only zero of `erf` on the real or the imaginary axis is `0`.
-* `TauCeti.Complex.orderLE_erf`: `erf` has order at most `2`.
-* `TauCeti.Complex.infinite_setOf_erf_eq_zero`: `erf` has infinitely many zeros.
-* `TauCeti.Complex.infinite_erf_zeros_firstQuadrant`: `erf` has infinitely many zeros in the open
-  first quadrant.
+* {forward}`TauCeti.Complex.analyticOrderAt_erf_eq_one`,
+  {forward}`TauCeti.Complex.analyticOrderAt_erfc_eq_one`: all zeros of
+  {forward_lean (ns := TauCeti.Complex)}`erf` and {forward_lean (ns := TauCeti.Complex)}`erfc` are
+  simple.
+* {forward}`TauCeti.Complex.erf_ofReal_eq_zero_iff`,
+  {forward}`TauCeti.Complex.erf_I_mul_ofReal_eq_zero_iff`: the only zero of
+  {forward_lean (ns := TauCeti.Complex)}`erf` on the real or the imaginary axis is $`0`.
+* {forward}`TauCeti.Complex.orderLE_erf`: {forward_lean (ns := TauCeti.Complex)}`erf` has order at
+  most $`2`.
+* {forward}`TauCeti.Complex.infinite_setOf_erf_eq_zero`: {forward_lean (ns := TauCeti.Complex)}`erf`
+  has infinitely many zeros.
+* {forward}`TauCeti.Complex.infinite_erf_zeros_firstQuadrant`:
+  {forward_lean (ns := TauCeti.Complex)}`erf` has infinitely many zeros in the open first quadrant.
 
 ## Implementation notes
 
 The infinitude of the zeros uses the finite-zero case of Hadamard factorization,
-`TauCeti.OrderLE.exists_eq_polynomial_eval_mul_cexp_of_finite_zeros`, since `erf` has order at most
-`2`: `|erf z| ≤ (2/√π) |z| e^{|z|²}`. If its zero set were finite, `erf` would be `P(z) e^{Q(z)}`
-for polynomials `P` and `Q`. Comparing with `erf′ = (2/√π) e^{−z²}`, the polynomial `P′ + P Q′`
-would have no root, hence be a nonzero constant `r`. Then `e^{Q(z) + z²}` would be constant, so
-`Q′ = −2z` and `P′ − 2zP = r`. This is impossible: `P ≠ 0`, and the coefficient of
-`z^{deg P + 1}` on the left is `−2` times the leading coefficient of `P`.
+{name}`TauCeti.OrderLE.exists_eq_polynomial_eval_mul_cexp_of_finite_zeros`, since
+{forward_lean (ns := TauCeti.Complex)}`erf` has order at most $`2`:
+$`|\operatorname{erf}(z)| \le (2/\sqrt{\pi}) |z| e^{|z|^2}`. If its zero set were finite,
+{forward_lean (ns := TauCeti.Complex)}`erf` would be $`P(z) e^{Q(z)}` for polynomials $`P` and $`Q`.
+Comparing with $`\operatorname{erf}' = (2/\sqrt{\pi}) e^{-z^2}`, the polynomial $`P' + P Q'` would
+have no root, hence be a nonzero constant $`r`. Then $`e^{Q(z) + z^2}` would be constant, so
+$`Q' = -2z` and $`P' - 2zP = r`. This is impossible: $`P \ne 0`, and the coefficient of
+$`z^{\deg P + 1}` on the left is $`-2` times the leading coefficient of $`P`.
 
 ## References
 
-* [DLMF] *NIST Digital Library of Mathematical Functions*, §7.13(i),
-  <https://dlmf.nist.gov/7.13>.
-* E. C. Titchmarsh, *The Theory of Functions*, 2nd ed., Oxford, 1939, Chapter VIII, for
+* \[DLMF\] _NIST Digital Library of Mathematical Functions_, §7.13(i),
+  {url}`https://dlmf.nist.gov/7.13`.
+* E. C. Titchmarsh, _The Theory of Functions_, 2nd ed., Oxford, 1939, Chapter VIII, for
   Hadamard factorization.
 -/
 
@@ -69,12 +82,12 @@ namespace Complex
 private theorem two_div_sqrt_pi_ne_zero : 2 / (Real.sqrt π : ℂ) ≠ 0 :=
   div_ne_zero two_ne_zero (ofReal_ne_zero.mpr (Real.sqrt_pos.mpr Real.pi_pos).ne')
 
-/-- Every zero of `erf` is simple. -/
+/-- Every zero of {name}`erf` is simple. -/
 theorem analyticOrderAt_erf_eq_one {z : ℂ} (hz : erf z = 0) : analyticOrderAt erf z = 1 :=
   (differentiable_erf.analyticAt z).analyticOrderAt_eq_one_of_zero_deriv_ne_zero hz
     (deriv_erf_ne_zero z)
 
-/-- Every zero of `erfc` is simple. -/
+/-- Every zero of {name}`erfc` is simple. -/
 theorem analyticOrderAt_erfc_eq_one {z : ℂ} (hz : erfc z = 0) : analyticOrderAt erfc z = 1 :=
   (differentiable_erfc.analyticAt z).analyticOrderAt_eq_one_of_zero_deriv_ne_zero hz
     (by rw [(hasDerivAt_erfc z).deriv, neg_ne_zero, ← (hasDerivAt_erf z).deriv]
@@ -82,7 +95,7 @@ theorem analyticOrderAt_erfc_eq_one {z : ℂ} (hz : erfc z = 0) : analyticOrderA
 
 /-! ### Zeros on the axes -/
 
-/-- On the real axis, `erf` vanishes only at `0`. -/
+/-- On the real axis, {name}`erf` vanishes only at $`0`. -/
 @[simp]
 theorem erf_ofReal_eq_zero_iff {x : ℝ} : erf x = 0 ↔ x = 0 := by
   rw [erf_ofReal, ofReal_eq_zero]
@@ -90,7 +103,7 @@ theorem erf_ofReal_eq_zero_iff {x : ℝ} : erf x = 0 ↔ x = 0 := by
   rintro rfl
   exact TauCeti.Real.erf_zero
 
-/-- On the imaginary axis, `erf` vanishes only at `0`. -/
+/-- On the imaginary axis, {name}`erf` vanishes only at $`0`. -/
 @[simp]
 theorem erf_I_mul_ofReal_eq_zero_iff {y : ℝ} : erf (I * y) = 0 ↔ y = 0 := by
   have hpos : 0 < ∫ s in (0 : ℝ)..1, Real.exp ((s * y) ^ 2) :=
@@ -102,7 +115,7 @@ theorem erf_I_mul_ofReal_eq_zero_iff {y : ℝ} : erf (I * y) = 0 ↔ y = 0 := by
 
 /-! ### Order of growth -/
 
-/-- `erf` has order at most `2`. -/
+/-- {name}`erf` has order at most $`2`. -/
 theorem orderLE_erf : OrderLE erf 2 := by
   refine orderLE_def.mpr fun A' hA' ↦ ?_
   refine (IsBigO.of_bound (2 / Real.sqrt π) (Eventually.of_forall fun z ↦ ?_)).trans
@@ -115,7 +128,7 @@ theorem orderLE_erf : OrderLE erf 2 := by
 
 /-! ### Infinitely many zeros -/
 
-/-- `erf` is not a polynomial times the exponential of a polynomial. -/
+/-- {name}`erf` is not a polynomial times the exponential of a polynomial. -/
 private theorem not_forall_erf_eq_polynomial_eval_mul_cexp (P Q : ℂ[X]) :
     ¬ ∀ z, erf z = P.eval z * cexp (Q.eval z) := by
   intro hPQ
@@ -162,13 +175,13 @@ private theorem not_forall_erf_eq_polynomial_eval_mul_cexp (P Q : ℂ[X]) :
   rw [coeff_eq_zero_of_natDegree_lt (by omega)] at hcoeff
   exact hP (by simpa using hcoeff)
 
-/-- `erf` has infinitely many zeros. -/
+/-- {name}`erf` has infinitely many zeros. -/
 theorem infinite_setOf_erf_eq_zero : {z : ℂ | erf z = 0}.Infinite := fun hfin ↦ by
   obtain ⟨P, Q, -, hPQ⟩ :=
     orderLE_erf.exists_eq_polynomial_eval_mul_cexp_of_finite_zeros differentiable_erf hfin
   exact not_forall_erf_eq_polynomial_eval_mul_cexp P Q hPQ
 
-/-- `erf` has infinitely many zeros in the open first quadrant. -/
+/-- {name}`erf` has infinitely many zeros in the open first quadrant. -/
 theorem infinite_erf_zeros_firstQuadrant :
     {z : ℂ | erf z = 0 ∧ 0 < z.re ∧ 0 < z.im}.Infinite := by
   set S := {z : ℂ | erf z = 0 ∧ 0 < z.re ∧ 0 < z.im}

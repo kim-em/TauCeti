@@ -11,10 +11,12 @@ public import Mathlib.Tactic.FunProp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 
+set_option doc.verso true
+
 /-!
 # An annulus estimate from a monotone exponentially weighted ratio
 
-If `s ↦ exp (a s) V(s) / sᵐ` is nondecreasing, an upper bound on the increment of `V`
+If $`s \mapsto \exp(a s) V(s) / s^m` is nondecreasing, an upper bound on the increment of $`V`
 across an annulus bounds its value on the outer ball. The resulting correction factor tends
 to one as the outer radius and the ratio of inner to outer radius tend to zero.
 
@@ -23,7 +25,7 @@ immersions in a Riemannian ambient manifold.
 
 ## References
 
-Giada Franz, *Contributions to the theory of free boundary minimal surfaces*,
+Giada Franz, _Contributions to the theory of free boundary minimal surfaces_,
 [arXiv:2208.12188](https://arxiv.org/abs/2208.12188), §1.6, proof of Lemma 1.6.1, pp. 20–21:
 the annular area estimate and its extension to the inner ball by monotonicity.
 -/
@@ -35,10 +37,10 @@ open scoped Real Topology
 
 namespace TauCeti
 
-/-- **The area count from a monotone weighted ratio.** If `s ↦ e^(as) V(s) / sᵐ` is
-nondecreasing on `(0, R)`, `a ≥ 0`, `V(r) ≥ 0` and `V(r) − V(ηr) ≤ c (rᵐ − (ηr)ᵐ)` for some
-`0 < r < R` and `0 < η < 1` with `e^(ar) ηᵐ < 1`, then
-`V(r) ≤ c rᵐ (1 − ηᵐ) / (1 − e^(ar) ηᵐ)`. -/
+/-- *The area count from a monotone weighted ratio.* If $`s \mapsto e^{as} V(s) / s^m` is
+nondecreasing on $`(0, R)`, $`a \ge 0`, $`V(r) \ge 0` and
+$`V(r) - V(\eta r) \le c (r^m - (\eta r)^m)` for some $`0 < r < R` and $`0 < \eta < 1` with
+$`e^{ar} \eta^m < 1`, then $`V(r) \le c r^m (1 - \eta^m) / (1 - e^{ar} \eta^m)`. -/
 theorem le_div_of_annulus_of_monotoneOn {V : ℝ → ℝ} {m : ℕ} {a R r η c : ℝ} (ha : 0 ≤ a)
     (hr : 0 < r) (hrR : r < R) (hη : 0 < η)
     (hmono : MonotoneOn (fun s ↦ rexp (a * s) * V s / s ^ m) (Ioo 0 R)) (hV : 0 ≤ V r)
@@ -69,9 +71,9 @@ theorem le_div_of_annulus_of_monotoneOn {V : ℝ → ℝ} {m : ℕ} {a R r η c 
   rw [le_div_iff₀ (by linarith)]
   linarith
 
-/-- **The area count is almost sharp at small scales.** For `m ≠ 0`, every `a` and every
-`ε > 0`, for `(r, η)` close to `(0, 0)` the hypothesis `e^(ar) ηᵐ < 1` holds and the factor
-`(1 − ηᵐ) / (1 − e^(ar) ηᵐ)` is less than `1 + ε`. -/
+/-- *The area count is almost sharp at small scales.* For $`m \ne 0`, every {lean}`a` and every
+$`\varepsilon > 0`, for $`(r, \eta)` close to $`(0, 0)` the hypothesis $`e^{ar} \eta^m < 1` holds
+and the factor $`(1 - \eta^m) / (1 - e^{ar} \eta^m)` is less than $`1 + \varepsilon`. -/
 theorem eventually_annulusFactor_lt (a : ℝ) {m : ℕ} (hm : m ≠ 0) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ q : ℝ × ℝ in 𝓝 (0, 0), rexp (a * q.1) * q.2 ^ m < 1 ∧
       (1 - q.2 ^ m) / (1 - rexp (a * q.1) * q.2 ^ m) < 1 + ε := by

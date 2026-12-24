@@ -11,26 +11,30 @@ import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.MeasureTheory.Function.ZeroAtInftyRepresentative
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous representatives of whole-space Sobolev functions
 
-This file contains the part of the Sobolev embeddings `W^{k,p}(E) → C₀(E)` that does not depend
-on `k`, `p` or the dimension. Suppose every `u ∈ W^{k,p}(E)` agrees almost everywhere with some
+This file contains the part of the Sobolev embeddings $`W^{k,p}(E) \to C_0(E)` that does not depend
+on $`k`, $`p` or the dimension. Suppose every $`u \in W^{k,p}(E)` agrees almost everywhere with some
 continuous function vanishing at infinity. Since two continuous functions that agree almost
-everywhere are equal, this representative is unique, so it depends linearly on `u`. Its graph is
-closed, because a sequence converging in `W^{k,p}` converges almost everywhere along a subsequence,
-while convergence in `C₀` is uniform. By the closed graph theorem the representative is therefore
-a continuous linear map `W^{k,p}(E) →L[ℝ] C₀(E)`, and it is injective.
+everywhere are equal, this representative is unique, so it depends linearly on $`u`. Its graph is
+closed, because a sequence converging in $`W^{k,p}` converges almost everywhere along a subsequence,
+while convergence in $`C_0` is uniform. By the closed graph theorem the representative is therefore
+a continuous linear map from $`W^{k,p}(E)` to $`C_0(E)` over $`\mathbb{R}`, and it is injective.
 
 ## Main declarations
 
-* `TauCeti.Wkp.zeroAtInfty_eq_of_value_ae_eq`: a Sobolev function has at most one representative
-  in `C₀`.
-* `TauCeti.Wkp.value_ae_eq_of_tendsto`: if `uₙ → w` in `W^{k,p}` and the representatives of the
-  `uₙ` in `C₀` converge to `g`, then `g` represents `w`.
-* `TauCeti.Wkp.toZeroAtInftyOfExists`: the continuous representative, as a continuous linear map
-  `W^{k,p}(E) →L[ℝ] C₀(E)`, given that every Sobolev function has one.
+* {forward}`TauCeti.Wkp.zeroAtInfty_eq_of_value_ae_eq`: a Sobolev function has at most one
+  representative in $`C_0`.
+* {forward}`TauCeti.Wkp.value_ae_eq_of_tendsto`: if $`u_n \to w` in $`W^{k,p}` and the
+  representatives of the $`u_n` in $`C_0` converge to $`g`, then $`g` represents $`w`.
+* {forward}`TauCeti.Wkp.toZeroAtInftyOfExists`: the continuous representative, as a continuous
+  linear map from $`W^{k,p}(E)` to $`C_0(E)` over $`\mathbb{R}`, given that every Sobolev function
+  has one.
 -/
 
 public section
@@ -53,9 +57,9 @@ theorem zeroAtInfty_eq_of_value_ae_eq {u : Wkp mu ⊤ p k} {g g' : C₀(E, ℝ)}
     (hg : value k u =ᵐ[mu] g) (hg' : value k u =ᵐ[mu] g') : g = g' :=
   ZeroAtInftyContinuousMap.eq_of_ae_eq (hg.symm.trans hg')
 
-/-- If `uₙ → w` in `W^{k,p}` and continuous representatives `gₙ` of the `uₙ` converge in `C₀` to
-`g`, then `g` represents `w`: the values converge almost everywhere along a subsequence, while the
-representatives converge uniformly. -/
+/-- If $`u_n \to w` in $`W^{k,p}` and continuous representatives $`g_n` of the $`u_n` converge in
+$`C_0` to {lean}`g`, then {lean}`g` represents {lean}`w`: the values converge almost everywhere
+along a subsequence, while the representatives converge uniformly. -/
 theorem value_ae_eq_of_tendsto {u : ℕ → Wkp mu ⊤ p k} {w : Wkp mu ⊤ p k}
     {g : ℕ → C₀(E, ℝ)} {g₀ : C₀(E, ℝ)} (hu : Tendsto u atTop (𝓝 w))
     (hug : ∀ n, value k (u n) =ᵐ[mu] g n) (hg : Tendsto g atTop (𝓝 g₀)) :
@@ -83,10 +87,10 @@ private theorem value_ae_eq_toZeroAtInftyOfExistsₗ
     value k u =ᵐ[mu] toZeroAtInftyOfExistsₗ h u :=
   ae_eq_zeroAtInftyRepresentativeₗ h _ _ u
 
-/-- **The continuous representative of a whole-space Sobolev function.** If every function in
-`W^{k,p}(E)` agrees almost everywhere with a continuous function vanishing at infinity, the map
+/-- *The continuous representative of a whole-space Sobolev function.* If every function in
+$`W^{k,p}(E)` agrees almost everywhere with a continuous function vanishing at infinity, the map
 sending a Sobolev function to this unique representative is a continuous linear map
-`W^{k,p}(E) →L[ℝ] C₀(E)`, by the closed graph theorem. -/
+from $`W^{k,p}(E)` to $`C_0(E)` over $`\mathbb{R}`, by the closed graph theorem. -/
 def toZeroAtInftyOfExists (h : ∀ u : Wkp mu ⊤ p k, ∃ g : C₀(E, ℝ), value k u =ᵐ[mu] g) :
     Wkp mu ⊤ p k →L[ℝ] C₀(E, ℝ) :=
   .ofSeqClosedGraph (g := toZeroAtInftyOfExistsₗ h) fun _ _ _ hu hg =>
@@ -100,8 +104,8 @@ theorem value_ae_eq_toZeroAtInftyOfExists
     value k u =ᵐ[mu] toZeroAtInftyOfExists h u :=
   value_ae_eq_toZeroAtInftyOfExistsₗ h u
 
-/-- The continuous representative of `u` is the only function in `C₀` representing the value
-of `u`. -/
+/-- The continuous representative of {lean}`u` is the only function in $`C_0` representing the value
+of {lean}`u`. -/
 theorem toZeroAtInftyOfExists_eq_iff
     (h : ∀ u : Wkp mu ⊤ p k, ∃ g : C₀(E, ℝ), value k u =ᵐ[mu] g) (u : Wkp mu ⊤ p k)
     (g : C₀(E, ℝ)) :

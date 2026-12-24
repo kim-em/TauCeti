@@ -12,54 +12,69 @@ import Mathlib.Analysis.Complex.TaylorSeries
 import TauCeti.Analysis.Complex.HasPrimitives.Basic
 import TauCeti.Analysis.SpecialFunctions.Airy.Equation
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.Values
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Variation of parameters and Maclaurin series for the Scorer functions
 
-This file expresses `Gi` and `Hi` by variation of parameters in terms of `Ai`, `Bi` and their
-segment integrals `∫₀^z f = ∫₀¹ z f(s z) ds` (DLMF 9.12.4–9.12.5):
+This file expresses $`\operatorname{Gi}` and $`\operatorname{Hi}` by variation of parameters in
+terms of $`\operatorname{Ai}`, $`\operatorname{Bi}` and their segment integrals
+$`\int_0^z f = \int_0^1 z f(s z)\, ds` (DLMF 9.12.4–9.12.5):
 
-`Gi(z) = Bi(z) (1/3 − ∫₀^z Ai) + Ai(z) ∫₀^z Bi`, `Hi(z) = Bi(z) (2/3 + ∫₀^z Ai) − Ai(z) ∫₀^z Bi`.
+$`\operatorname{Gi}(z) = \operatorname{Bi}(z) \left(\tfrac{1}{3} - \int_0^z \operatorname{Ai}\right) + \operatorname{Ai}(z) \int_0^z \operatorname{Bi}`,
+$`\operatorname{Hi}(z) = \operatorname{Bi}(z) \left(\tfrac{2}{3} + \int_0^z \operatorname{Ai}\right) - \operatorname{Ai}(z) \int_0^z \operatorname{Bi}`.
 
-The right side of the variation formula for `Gi` solves `w′′ = z w − 1/π`, because the Wronskian
-of `Ai` and `Bi` is `1/π`; it has the value and derivative of `Gi` at the origin, computed in
-`TauCeti.Analysis.SpecialFunctions.Airy.Scorer.Basic`, so it equals `Gi` by uniqueness for Airy's
-equation.
+The right side of the variation formula for $`\operatorname{Gi}` solves $`w'' = z w - 1/\pi`,
+because the Wronskian of $`\operatorname{Ai}` and $`\operatorname{Bi}` is $`1/\pi`; it has the value
+and derivative of $`\operatorname{Gi}` at the origin, computed in
+{module}`TauCeti.Analysis.SpecialFunctions.Airy.Scorer.Basic`, so it equals $`\operatorname{Gi}` by
+uniqueness for Airy's equation.
 
-Since `Hi` is entire, its Taylor series at the origin converges to it everywhere, which gives the
-Maclaurin series of `Hi` and `Hi′` (DLMF 9.12.17–9.12.18). The connection formula
-`Gi(z) = ½ e^{πi/3} Hi(z e^{−2πi/3}) + ½ e^{−πi/3} Hi(z e^{2πi/3})` (DLMF 9.12.12) multiplies the
-`k`-th term of the series of `Hi` by
-`½ e^{πi/3} e^{−2πik/3} + ½ e^{−πi/3} e^{2πik/3} = cos((2k − 1)π/3)`, which gives the Maclaurin
-series of `Gi` (DLMF 9.12.15). Its derivative carries the extra chain-rule factors `e^{∓2πi/3}`,
-which shift the multiplier of the `k`-th term of the series of `Hi′` to `cos((2k + 1)π/3)` and
-give the Maclaurin series of `Gi′` (DLMF 9.12.16).
+Since $`\operatorname{Hi}` is entire, its Taylor series at the origin converges to it everywhere,
+which gives the Maclaurin series of $`\operatorname{Hi}` and $`\operatorname{Hi}'` (DLMF
+9.12.17–9.12.18). The connection formula
+$`\operatorname{Gi}(z) = \tfrac{1}{2} e^{\pi i/3} \operatorname{Hi}(z e^{-2\pi i/3}) + \tfrac{1}{2} e^{-\pi i/3} \operatorname{Hi}(z e^{2\pi i/3})`
+(DLMF 9.12.12) multiplies the $`k`-th term of the series of $`\operatorname{Hi}` by
+$`\tfrac{1}{2} e^{\pi i/3} e^{-2\pi i k/3} + \tfrac{1}{2} e^{-\pi i/3} e^{2\pi i k/3} = \cos((2k - 1)\pi/3)`,
+which gives the Maclaurin series of $`\operatorname{Gi}` (DLMF 9.12.15). Its derivative carries the
+extra chain-rule factors $`e^{\mp 2\pi i/3}`, which shift the multiplier of the $`k`-th term of the
+series of $`\operatorname{Hi}'` to $`\cos((2k + 1)\pi/3)` and give the Maclaurin series of
+$`\operatorname{Gi}'` (DLMF 9.12.16).
 
 ## Main results
 
-* `TauCeti.scorerGi_eq_airy_mul_integral`, `TauCeti.scorerHi_eq_airy_mul_integral`: variation of
-  parameters (DLMF 9.12.4–9.12.5).
-* `TauCeti.deriv_scorerGi_eq_airy_mul_integral`, `TauCeti.deriv_scorerHi_eq_airy_mul_integral`:
-  the same formulas for `Gi′` and `Hi′`, with `Ai′`, `Bi′` in place of `Ai`, `Bi`, because the
-  terms in which an integral is differentiated cancel.
-* `TauCeti.hasSum_scorerHi`, `TauCeti.hasSum_deriv_scorerHi`: the Maclaurin series of `Hi` and
-  `Hi′` (DLMF 9.12.17–9.12.18).
-* `TauCeti.hasSum_scorerGi`, `TauCeti.hasSum_deriv_scorerGi`: the Maclaurin series of `Gi` and
-  `Gi′` (DLMF 9.12.15–9.12.16).
+* {forward}`TauCeti.scorerGi_eq_airy_mul_integral`,
+  {forward}`TauCeti.scorerHi_eq_airy_mul_integral`: variation of parameters (DLMF 9.12.4–9.12.5).
+* {forward}`TauCeti.deriv_scorerGi_eq_airy_mul_integral`,
+  {forward}`TauCeti.deriv_scorerHi_eq_airy_mul_integral`: the same formulas for
+  $`\operatorname{Gi}'` and $`\operatorname{Hi}'`, with $`\operatorname{Ai}'`, $`\operatorname{Bi}'`
+  in place of $`\operatorname{Ai}`, $`\operatorname{Bi}`, because the terms in which an integral is
+  differentiated cancel.
+* {forward}`TauCeti.hasSum_scorerHi`, {forward}`TauCeti.hasSum_deriv_scorerHi`: the Maclaurin series
+  of $`\operatorname{Hi}` and $`\operatorname{Hi}'` (DLMF 9.12.17–9.12.18).
+* {forward}`TauCeti.hasSum_scorerGi`, {forward}`TauCeti.hasSum_deriv_scorerGi`: the Maclaurin series
+  of $`\operatorname{Gi}` and $`\operatorname{Gi}'` (DLMF 9.12.15–9.12.16).
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §9.12, <https://dlmf.nist.gov/9.12>.
+* NIST Digital Library of Mathematical Functions, §9.12, {url}`https://dlmf.nist.gov/9.12`.
 
 The variation formulas are adapted from the lean-DLMF project
-(<https://github.com/bjbraams/lean-DLMF>), file `DLMF/Airy/Scorer/Representations.lean`
-(`scorerGi_variation`,
-`scorerHi_variation`), where `Hi` is defined by its Maclaurin series rather than by the integral
-used here. The statements of the Maclaurin series of `Gi` and `Gi′` follow `scorerGiSeries_eq`
-and the series of `Gi′` in that same file; they are derived here from the connection formula
-9.12.12 instead of the differential equation used there. The variation formulas for `Gi′` and
-`Hi′` are adapted from B. Braams, `lean-DLMF`, file `DLMF/Airy/Integrals/Primitives.lean`
-(`scorerGiDeriv_variation`, `scorerHiDeriv_variation`).
+({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMF/Airy/Scorer/Representations.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Airy/Scorer/Representations.lean)
+(its lemma for the variation formula of $`\operatorname{Gi}`, the corresponding lemma for
+$`\operatorname{Hi}`), where $`\operatorname{Hi}` is defined by its Maclaurin series rather than by
+the integral used here. The statements of the Maclaurin series of $`\operatorname{Gi}` and
+$`\operatorname{Gi}'` follow that project's Maclaurin series lemma for $`\operatorname{Gi}` and the
+series of $`\operatorname{Gi}'` in that same file; they are derived here from the connection formula
+9.12.12 instead of the differential equation used there. The variation formulas for
+$`\operatorname{Gi}'` and $`\operatorname{Hi}'` are adapted from B. Braams,
+[lean-DLMF](https://github.com/bjbraams/lean-DLMF), file
+[DLMF/Airy/Integrals/Primitives.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Airy/Integrals/Primitives.lean)
+(its lemma for the variation formula of $`\operatorname{Gi}'`, the corresponding lemma for
+$`\operatorname{Hi}'`).
 -/
 
 public section
@@ -73,8 +88,10 @@ namespace TauCeti
 
 /-! ### Variation of parameters -/
 
-/-- **Variation of parameters for `Gi`** (DLMF 9.12.4): with the segment integrals
-`∫₀^z f = ∫₀¹ z f(s z) ds`, `Gi(z) = Bi(z) (1/3 − ∫₀^z Ai) + Ai(z) ∫₀^z Bi`. -/
+/-- *Variation of parameters for $`\operatorname{Gi}`* (DLMF 9.12.4): with the segment integrals
+$`\int_0^z f = \int_0^1 z f(s z)\, ds`,
+$`\operatorname{Gi}(z) = \operatorname{Bi}(z) \left(\tfrac{1}{3} - \int_0^z \operatorname{Ai}\right) + \operatorname{Ai}(z) \int_0^z \operatorname{Bi}`.
+-/
 theorem scorerGi_eq_airy_mul_integral (z : ℂ) :
     scorerGi z = airyBi z * (1 / 3 - ∫ s : ℝ in 0..1, z * airyAi (s * z)) +
       airyAi z * ∫ s : ℝ in 0..1, z * airyBi (s * z) := by
@@ -119,8 +136,10 @@ theorem scorerGi_eq_airy_mul_integral (z : ℂ) :
       ring)
   exact sub_eq_zero.mp (congrFun h z)
 
-/-- **Variation of parameters for `Hi`** (DLMF 9.12.5): with the segment integrals
-`∫₀^z f = ∫₀¹ z f(s z) ds`, `Hi(z) = Bi(z) (2/3 + ∫₀^z Ai) − Ai(z) ∫₀^z Bi`. -/
+/-- *Variation of parameters for $`\operatorname{Hi}`* (DLMF 9.12.5): with the segment integrals
+$`\int_0^z f = \int_0^1 z f(s z)\, ds`,
+$`\operatorname{Hi}(z) = \operatorname{Bi}(z) \left(\tfrac{2}{3} + \int_0^z \operatorname{Ai}\right) - \operatorname{Ai}(z) \int_0^z \operatorname{Bi}`.
+-/
 theorem scorerHi_eq_airy_mul_integral (z : ℂ) :
     scorerHi z = airyBi z * (2 / 3 + ∫ s : ℝ in 0..1, z * airyAi (s * z)) -
       airyAi z * ∫ s : ℝ in 0..1, z * airyBi (s * z) := by
@@ -130,8 +149,10 @@ theorem scorerHi_eq_airy_mul_integral (z : ℂ) :
 
 /-! ### The derivatives of the Scorer functions by variation of parameters -/
 
-/-- **Variation of parameters for `Gi′`**: with the segment integrals
-`∫₀^z f = ∫₀¹ z f(s z) ds`, `Gi′(z) = Bi′(z) (1/3 − ∫₀^z Ai) + Ai′(z) ∫₀^z Bi`. -/
+/-- *Variation of parameters for $`\operatorname{Gi}'`*: with the segment integrals
+$`\int_0^z f = \int_0^1 z f(s z)\, ds`,
+$`\operatorname{Gi}'(z) = \operatorname{Bi}'(z) \left(\tfrac{1}{3} - \int_0^z \operatorname{Ai}\right) + \operatorname{Ai}'(z) \int_0^z \operatorname{Bi}`.
+-/
 theorem deriv_scorerGi_eq_airy_mul_integral (z : ℂ) :
     deriv scorerGi z = deriv airyBi z * (1 / 3 - ∫ s : ℝ in 0..1, z * airyAi (s * z)) +
       deriv airyAi z * ∫ s : ℝ in 0..1, z * airyBi (s * z) := by
@@ -143,8 +164,10 @@ theorem deriv_scorerGi_eq_airy_mul_integral (z : ℂ) :
   refine h.deriv.trans ?_
   ring
 
-/-- **Variation of parameters for `Hi′`**: with the segment integrals
-`∫₀^z f = ∫₀¹ z f(s z) ds`, `Hi′(z) = Bi′(z) (2/3 + ∫₀^z Ai) − Ai′(z) ∫₀^z Bi`. -/
+/-- *Variation of parameters for $`\operatorname{Hi}'`*: with the segment integrals
+$`\int_0^z f = \int_0^1 z f(s z)\, ds`,
+$`\operatorname{Hi}'(z) = \operatorname{Bi}'(z) \left(\tfrac{2}{3} + \int_0^z \operatorname{Ai}\right) - \operatorname{Ai}'(z) \int_0^z \operatorname{Bi}`.
+-/
 theorem deriv_scorerHi_eq_airy_mul_integral (z : ℂ) :
     deriv scorerHi z = deriv airyBi z * (2 / 3 + ∫ s : ℝ in 0..1, z * airyAi (s * z)) -
       deriv airyAi z * ∫ s : ℝ in 0..1, z * airyBi (s * z) := by
@@ -152,8 +175,9 @@ theorem deriv_scorerHi_eq_airy_mul_integral (z : ℂ) :
 
 /-! ### Maclaurin series -/
 
-/-- The Maclaurin series of `Hi` (DLMF 9.12.17):
-`Hi(z) = 3^{−2/3} π⁻¹ ∑ₖ Γ((k + 1)/3) (3^{1/3} z)^k / k!` for every `z`. -/
+/-- The Maclaurin series of $`\operatorname{Hi}` (DLMF 9.12.17):
+$`\operatorname{Hi}(z) = 3^{-2/3} \pi^{-1} \sum_k \Gamma((k + 1)/3) (3^{1/3} z)^k / k!` for every
+{lean}`z`. -/
 theorem hasSum_scorerHi (z : ℂ) :
     HasSum (fun k : ℕ => (3 : ℂ) ^ (-(2 / 3 : ℂ)) / π * Gamma ((k + 1) / 3) *
       ((3 : ℂ) ^ (1 / 3 : ℂ) * z) ^ k / k !) (scorerHi z) := by
@@ -167,8 +191,9 @@ theorem hasSum_scorerHi (z : ℂ) :
   rw [← e]
   ring
 
-/-- The Maclaurin series of `Hi′` (DLMF 9.12.18):
-`Hi′(z) = 3^{−1/3} π⁻¹ ∑ₖ Γ((k + 2)/3) (3^{1/3} z)^k / k!` for every `z`. -/
+/-- The Maclaurin series of $`\operatorname{Hi}'` (DLMF 9.12.18):
+$`\operatorname{Hi}'(z) = 3^{-1/3} \pi^{-1} \sum_k \Gamma((k + 2)/3) (3^{1/3} z)^k / k!` for every
+{lean}`z`. -/
 theorem hasSum_deriv_scorerHi (z : ℂ) :
     HasSum (fun k : ℕ => (3 : ℂ) ^ (-(1 / 3 : ℂ)) / π * Gamma ((k + 2) / 3) *
       ((3 : ℂ) ^ (1 / 3 : ℂ) * z) ^ k / k !) (deriv scorerHi z) := by
@@ -185,8 +210,9 @@ theorem hasSum_deriv_scorerHi (z : ℂ) :
   rw [← e, show (((k + 1 : ℕ) : ℂ) + 1) / 3 = ((k : ℂ) + 2) / 3 by push_cast; ring]
   ring
 
-/-- **Maclaurin series of `Gi`** (DLMF 9.12.15):
-`Gi(z) = 3^{−2/3} π⁻¹ ∑ₖ cos((2k − 1)π/3) Γ((k + 1)/3) (3^{1/3} z)^k / k!` for every `z`. -/
+/-- *Maclaurin series of $`\operatorname{Gi}`* (DLMF 9.12.15):
+$`\operatorname{Gi}(z) = 3^{-2/3} \pi^{-1} \sum_k \cos((2k - 1)\pi/3) \Gamma((k + 1)/3) (3^{1/3} z)^k / k!`
+for every {lean}`z`. -/
 theorem hasSum_scorerGi (z : ℂ) :
     HasSum (fun k : ℕ => (3 : ℂ) ^ (-(2 / 3 : ℂ)) / π * (Real.cos ((2 * k - 1) * π / 3) : ℂ) *
       Gamma ((k + 1) / 3) * ((3 : ℂ) ^ (1 / 3 : ℂ) * z) ^ k / k !) (scorerGi z) := by
@@ -199,8 +225,9 @@ theorem hasSum_scorerGi (z : ℂ) :
     mul_pow]
   ring
 
-/-- **Maclaurin series of `Gi′`** (DLMF 9.12.16):
-`Gi′(z) = 3^{−1/3} π⁻¹ ∑ₖ cos((2k + 1)π/3) Γ((k + 2)/3) (3^{1/3} z)^k / k!` for every `z`. -/
+/-- *Maclaurin series of $`\operatorname{Gi}'`* (DLMF 9.12.16):
+$`\operatorname{Gi}'(z) = 3^{-1/3} \pi^{-1} \sum_k \cos((2k + 1)\pi/3) \Gamma((k + 2)/3) (3^{1/3} z)^k / k!`
+for every {lean}`z`. -/
 theorem hasSum_deriv_scorerGi (z : ℂ) :
     HasSum (fun k : ℕ => (3 : ℂ) ^ (-(1 / 3 : ℂ)) / π * (Real.cos ((2 * k + 1) * π / 3) : ℂ) *
       Gamma ((k + 2) / 3) * ((3 : ℂ) ^ (1 / 3 : ℂ) * z) ^ k / k !) (deriv scorerGi z) := by

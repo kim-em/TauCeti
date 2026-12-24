@@ -7,22 +7,26 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Bessel.J.Basic
 import TauCeti.Analysis.SpecialFunctions.Struve.AngerWeber.Series
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bessel's integral for `J_n`
+# Bessel's integral for $`J_n`
 
-At integer order the Anger function equals the Bessel function (`Complex.angerJ_intCast`).
+At integer order the Anger function equals the Bessel function ({name}`Complex.angerJ_intCast`).
 Evenness of cosine turns its defining integral into Bessel's integral
-`J_n(z) = π⁻¹ ∫₀^π cos(z sin θ − nθ) dθ` (`Complex.besselJ_int_eq_integral`, DLMF 10.9.2).
+$`J_n(z) = \pi^{-1} \int_0^\pi \cos(z \sin\theta - n\theta)\, d\theta`
+({forward}`Complex.besselJ_int_eq_integral`, DLMF 10.9.2).
 
 ## References
 
-* G. N. Watson, *A Treatise on the Theory of Bessel Functions*, 2nd ed., Cambridge University
+* G. N. Watson, _A Treatise on the Theory of Bessel Functions_, 2nd ed., Cambridge University
   Press, 1944, §2.2.
-* NIST *Digital Library of Mathematical Functions*, 10.9.2, <https://dlmf.nist.gov/10.9.E2>.
+* NIST _Digital Library of Mathematical Functions_, 10.9.2, {url}`https://dlmf.nist.gov/10.9.E2`.
 
-Adapted from B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>),
-`DLMF/Bessel/BesselIntegral.lean` (`besselJ_int_eq_integral_cos`).
+Adapted from B. Braams, lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`),
+the file DLMF/Bessel/BesselIntegral.lean (the source's Bessel integral lemma for integer order).
 -/
 
 public section
@@ -31,8 +35,9 @@ open scoped Real
 
 namespace Complex
 
-/-- **Bessel's integral** (DLMF 10.9.2): `J_n(z) = π⁻¹ ∫₀^π cos(z sin θ − nθ) dθ` for every integer
-`n` and every complex `z`. -/
+/-- *Bessel's integral* (DLMF 10.9.2):
+$`J_n(z) = \pi^{-1} \int_0^\pi \cos(z \sin\theta - n\theta)\, d\theta` for every integer {lean}`n`
+and every complex {lean}`z`. -/
 theorem besselJ_int_eq_integral (n : ℤ) (z : ℂ) :
     besselJ n z = (π : ℂ)⁻¹ * ∫ θ in (0 : ℝ)..π, cos (z * Real.sin θ - n * θ) := by
   rw [← angerJ_intCast n z, angerJ_def]

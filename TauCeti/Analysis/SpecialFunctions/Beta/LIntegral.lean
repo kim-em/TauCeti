@@ -10,25 +10,28 @@ public import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 -- substitution `TauCeti.setLIntegral_comp_mul_left_mul_rpow`, used only inside the proof of
 -- `TauCeti.lintegral_ofReal_add_rpow_neg_mul_rpow`.
 import TauCeti.Analysis.SpecialFunctions.Pow.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler's second beta integral at an arbitrary scale, as a lower integral
 
-`TauCeti.integral_rpow_mul_one_add_rpow` evaluates Euler's second beta integral
-`∫₀^∞ x ^ (a - 1) (1 + x) ^ (-(a + b)) dx = Β(a, b)` as a Bochner integral. Layer cake arguments
-in `ℝ≥0∞` need it as a lower integral and with the shift `1` replaced by an arbitrary scale
-`l > 0`: substituting `t = l x` gives
+{name}`TauCeti.integral_rpow_mul_one_add_rpow` evaluates Euler's second beta integral
+$`\int_0^\infty x^{a - 1} (1 + x)^{-(a + b)} \, dx = \mathrm{B}(a, b)` as a Bochner integral. Layer
+cake arguments in $`\mathbb{R}\ge0\infty` need it as a lower integral and with the shift $`1`
+replaced by an arbitrary scale $`l > 0`: substituting $`t = l x` gives
 
-`∫₀^∞ (l + t) ^ (-p) t ^ (s - 1) dt = Β(s, p - s) l ^ (s - p)` for `0 < s < p`.
+$`\int_0^\infty (l + t)^{-p} t^{s - 1} \, dt = \mathrm{B}(s, p - s) \, l^{s - p}` for $`0 < s < p`.
 
-This is the integral to which the layer cake formula reduces the moment `∫ (g - l)₊ ^ s dμ` of
-the part of a function above the height `l`, when the superlevel sets of `g` decay like
-`t ^ (-p)`.
+This is the integral to which the layer cake formula reduces the moment
+$`\int (g - l)_+^{s} \, d\mu` of the part of a function above the height $`l`, when the superlevel
+sets of $`g` decay like $`t^{-p}`.
 
 ## Main statements
 
-* `TauCeti.lintegral_ofReal_add_rpow_neg_mul_rpow`: Euler's second beta integral at scale `l`, as
-  a lower integral.
+* {forward}`TauCeti.lintegral_ofReal_add_rpow_neg_mul_rpow`: Euler's second beta integral at scale
+  $`l`, as a lower integral.
 -/
 
 public section
@@ -37,10 +40,10 @@ namespace TauCeti
 
 open MeasureTheory ProbabilityTheory Set
 
-/-- **Euler's second beta integral at scale `l`**, as a lower integral: for `0 < s < p` and
-`l > 0`,
+/-- *Euler's second beta integral at scale {lean}`l`*, as a lower integral: for $`0 < s < p` and
+$`l > 0`,
 
-`∫₀^∞ (l + t) ^ (-p) t ^ (s - 1) dt = Β(s, p - s) l ^ (s - p)`. -/
+$`\int_0^\infty (l + t)^{-p} t^{s - 1} \, dt = \mathrm{B}(s, p - s) \, l^{s - p}`. -/
 theorem lintegral_ofReal_add_rpow_neg_mul_rpow {s p l : ℝ} (hs : 0 < s) (hsp : s < p)
     (hl : 0 < l) :
     ∫⁻ t in Ioi (0 : ℝ), ENNReal.ofReal ((l + t) ^ (-p)) * ENNReal.ofReal (t ^ (s - 1)) =

@@ -8,48 +8,57 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Appell.Derivative
 import TauCeti.Analysis.Complex.DoublePowerSeries
 import TauCeti.Analysis.SpecialFunctions.Appell.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The differential system of the Appell function `F₄`
+# The differential system of the Appell function $`F_4`
 
-For all complex parameters, the regularized Appell function `F = 𝐅₄(α, β; γ, γ′; ·, ·)` satisfies
-on its domain of convergence `√‖x‖ + √‖y‖ < 1` the two second-order partial differential equations
+For all complex parameters, the regularized Appell function
+$`F = \mathbf{F}_4(\alpha, \beta; \gamma, \gamma'; \cdot, \cdot)` satisfies on its domain of
+convergence $`\sqrt{\|}x\| + \sqrt{\|}y\| < 1` the two second-order partial differential equations
 
-```text
+```
 x(1 − x) ∂ₓ²F − 2xy ∂ₓ∂ᵧF − y² ∂ᵧ²F + (γ − (α + β + 1)x) ∂ₓF − (α + β + 1) y ∂ᵧF − α β F = 0,
 y(1 − y) ∂ᵧ²F − 2xy ∂ₓ∂ᵧF − x² ∂ₓ²F + (γ′ − (α + β + 1)y) ∂ᵧF − (α + β + 1) x ∂ₓF − α β F = 0
 ```
 
-(DLMF 16.14.4). With the Euler operators `ϑₓ = x ∂ₓ` and `ϑᵧ = y ∂ᵧ`, the first equation reads
-`(γ + ϑₓ) ∂ₓF = (β + ϑₓ + ϑᵧ)(α + ϑₓ + ϑᵧ) F`. Both sides are double power series, and the
-equality of their coefficients is the recurrence
-`(m + 1)(γ + m) c_{m+1,n} = (α + m + n)(β + m + n) c_{m,n}`. In this form there is no division by
-`x`, so the points with `x = 0` or `y = 0` need no separate argument. The second equation follows
-by exchanging the variables.
+(DLMF 16.14.4). With the Euler operators $`\vartheta_x = x \partial_x` and
+$`\vartheta_y = y \partial_y`, the first equation reads
+$`(\gamma + \vartheta_x) \partial_x F = (\beta + \vartheta_x + \vartheta_y)(\alpha + \vartheta_x + \vartheta_y) F`.
+Both sides are double power series, and the equality of their coefficients is the recurrence
+$`(m + 1)(\gamma + m) c_{m+1,n} = (\alpha + m + n)(\beta + m + n) c_{m,n}`. In this form there is no
+division by $`x`, so the points with $`x = 0` or $`y = 0` need no separate argument. The second
+equation follows by exchanging the variables.
 
-The proof follows the pattern of main's `TauCeti.Analysis.SpecialFunctions.Appell.Horn.Systems`:
-the termwise Euler operators of `TauCeti.Analysis.Complex.DoublePowerSeries`
-(`Complex.eq_tsum_of_eq_affine_mul`, `Complex.summable_norm_of_eq_affine_mul`), which follow
-B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>),
-`DLMFMathlib/Analysis/Complex/BivariateDerivatives.lean`, are applied to the coefficient
-recurrence `Complex.appellF4Coeff_recurrence_left`.
+The proof follows the pattern of main's
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Appell.Horn.Systems`: the termwise Euler
+operators of {module}`TauCeti.Analysis.Complex.DoublePowerSeries`
+({name}`Complex.eq_tsum_of_eq_affine_mul`, {name}`Complex.summable_norm_of_eq_affine_mul`), which
+follow B. Braams, [bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF)
+({url}`https://github.com/bjbraams/lean-DLMF`), the file BivariateDerivatives.lean (under
+DLMFMathlib/Analysis/Complex), are applied to the coefficient recurrence
+{name}`Complex.appellF4Coeff_recurrence_left`.
 
-The system and the route of its proof (the coefficient recurrence of `F₄` fed into Euler
-operators on double power series) are adapted from B. Braams, `lean-DLMF`,
-`DLMF/GeneralizedHypergeometric/Appell/Series.lean` (`DLMF.Hypergeometric.appellF4_pde`, with the
-recurrence `DLMF.Hypergeometric.appellF4Coeff_recurrence_left`), where they are stated for the
-classical `F₄` with both lower parameters regular.
+The system and the route of its proof (the coefficient recurrence of $`F_4` fed into Euler operators
+on double power series) are adapted from B. Braams,
+[bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF),
+[DLMF/GeneralizedHypergeometric/Appell/Series.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/GeneralizedHypergeometric/Appell/Series.lean)
+(the source's theorem stating the system of partial differential equations for $`F_4`, with the
+source's first-index coefficient recurrence), where they are stated for the classical $`F_4` with
+both lower parameters regular.
 
 ## Main results
 
-* `Complex.regularizedAppellF4_pde_fst`, `Complex.regularizedAppellF4_pde_snd`: the system of
-  `𝐅₄`.
+* {forward}`Complex.regularizedAppellF4_pde_fst`, {forward}`Complex.regularizedAppellF4_pde_snd`:
+  the system of $`\mathbf{F}_4`.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, 16.14.4, <https://dlmf.nist.gov/16.14.E4>.
-* K. Matsumoto, *Appell and Lauricella hypergeometric functions*, Chapter 3 of T. H. Koornwinder
-  and J. V. Stokman (eds.), *Encyclopedia of Special Functions: The Askey–Bateman Project*,
+* NIST _Digital Library of Mathematical Functions_, 16.14.4, {url}`https://dlmf.nist.gov/16.14.E4`.
+* K. Matsumoto, _Appell and Lauricella hypergeometric functions_, Chapter 3 of T. H. Koornwinder
+  and J. V. Stokman (eds.), _Encyclopedia of Special Functions: The Askey–Bateman Project_,
   Vol. II, Cambridge University Press, 2020, Table 3.1, p. 86.
 -/
 
@@ -59,7 +68,8 @@ namespace Complex
 
 /-! ### Second derivatives -/
 
-/-- `∂ₓ²𝐅₄(α, β; γ, γ′; x, y)` as a shifted `𝐅₄`. -/
+/-- $`\partial_x^2 \mathbf{F}_4(\alpha, \beta; \gamma, \gamma'; x, y)` as a shifted $`\mathbf{F}_4`.
+-/
 private theorem hasDerivAt_deriv_left_left (a b c c' : ℂ) {x y : ℂ} (h : (x, y) ∈ appellF4Domain) :
     HasDerivAt (fun s => deriv (fun s' => regularizedAppellF4 a b c c' s' y) s)
       (a * b * ((a + 1) * (b + 1) *
@@ -70,7 +80,8 @@ private theorem hasDerivAt_deriv_left_left (a b c c' : ℂ) {x y : ℂ} (h : (x,
     (by fun_prop : Continuous fun s : ℂ => (s, y))).mem_nhds h] with s hs
   exact deriv_regularizedAppellF4_left a b c c' hs
 
-/-- `∂ₓ∂ᵧ𝐅₄(α, β; γ, γ′; x, y)` as a shifted `𝐅₄`. -/
+/-- $`\partial_x \partial_y \mathbf{F}_4(\alpha, \beta; \gamma, \gamma'; x, y)` as a shifted
+$`\mathbf{F}_4`. -/
 private theorem hasDerivAt_deriv_right_left (a b c c' : ℂ) {x y : ℂ}
     (h : (x, y) ∈ appellF4Domain) :
     HasDerivAt (fun s => deriv (fun t => regularizedAppellF4 a b c c' s t) y)
@@ -82,7 +93,8 @@ private theorem hasDerivAt_deriv_right_left (a b c c' : ℂ) {x y : ℂ}
     (by fun_prop : Continuous fun s : ℂ => (s, y))).mem_nhds h] with s hs
   exact deriv_regularizedAppellF4_right a b c c' hs
 
-/-- `∂ᵧ∂ₓ𝐅₄(α, β; γ, γ′; x, y)` as a shifted `𝐅₄`. -/
+/-- $`\partial_y \partial_x \mathbf{F}_4(\alpha, \beta; \gamma, \gamma'; x, y)` as a shifted
+$`\mathbf{F}_4`. -/
 private theorem hasDerivAt_deriv_left_right (a b c c' : ℂ) {x y : ℂ}
     (h : (x, y) ∈ appellF4Domain) :
     HasDerivAt (fun t => deriv (fun s => regularizedAppellF4 a b c c' s t) x)
@@ -94,7 +106,8 @@ private theorem hasDerivAt_deriv_left_right (a b c c' : ℂ) {x y : ℂ}
     (by fun_prop : Continuous fun t : ℂ => (x, t))).mem_nhds h] with t ht
   exact deriv_regularizedAppellF4_left a b c c' ht
 
-/-- `∂ᵧ²𝐅₄(α, β; γ, γ′; x, y)` as a shifted `𝐅₄`. -/
+/-- $`\partial_y^2 \mathbf{F}_4(\alpha, \beta; \gamma, \gamma'; x, y)` as a shifted $`\mathbf{F}_4`.
+-/
 private theorem hasDerivAt_deriv_right_right (a b c c' : ℂ) {x y : ℂ}
     (h : (x, y) ∈ appellF4Domain) :
     HasDerivAt (fun t => deriv (fun t' => regularizedAppellF4 a b c c' x t') t)
@@ -108,8 +121,9 @@ private theorem hasDerivAt_deriv_right_right (a b c c' : ℂ) {x y : ℂ}
 
 /-! ### The system -/
 
-/-- The first equation of the system of `𝐅₄` in factored form,
-`(γ + ϑₓ) ∂ₓF = (β + ϑₓ + ϑᵧ) L` with `L = (α + ϑₓ + ϑᵧ) F`. -/
+/-- The first equation of the system of $`\mathbf{F}_4` in factored form,
+$`(\gamma + \vartheta_x) \partial_x F = (\beta + \vartheta_x + \vartheta_y) L` with
+$`L = (\alpha + \vartheta_x + \vartheta_y) F`. -/
 private theorem regularizedAppellF4_euler_fst (a b c c' : ℂ) {x y : ℂ}
     (h : (x, y) ∈ appellF4Domain) :
     let F := regularizedAppellF4 a b c c'
@@ -146,9 +160,10 @@ private theorem regularizedAppellF4_euler_fst (a b c c' : ℂ) {x y : ℂ}
   rw [← add_one_mul_appellF4Coeff_add_one_left]
   linear_combination x ^ p.1 * y ^ p.2 * appellF4Coeff_recurrence_left a b c c' p.1 p.2
 
-/-- The first equation of the system of `𝐅₄` (DLMF 16.14.4), on `√‖x‖ + √‖y‖ < 1` and for all
-parameters:
-`x(1 − x) ∂ₓ²F − 2xy ∂ₓ∂ᵧF − y² ∂ᵧ²F + (γ − (α + β + 1)x) ∂ₓF − (α + β + 1) y ∂ᵧF − α β F = 0`. -/
+/-- The first equation of the system of $`\mathbf{F}_4` (DLMF 16.14.4), on
+$`\sqrt{\|}x\| + \sqrt{\|}y\| < 1` and for all parameters:
+$`x(1 - x) \partial_x^2 F - 2xy \partial_x \partial_y F - y^2 \partial_y^2 F + (\gamma - (\alpha + \beta + 1)x) \partial_x F - (\alpha + \beta + 1) y \partial_y F - \alpha \beta F = 0`.
+-/
 theorem regularizedAppellF4_pde_fst (a b c c' : ℂ) {x y : ℂ} (h : (x, y) ∈ appellF4Domain) :
     let F := regularizedAppellF4 a b c c'
     x * (1 - x) * deriv (fun s => deriv (fun s' => F s' y) s) x -
@@ -173,9 +188,10 @@ theorem regularizedAppellF4_pde_fst (a b c c' : ℂ) {x y : ℂ} (h : (x, y) ∈
   rw [hLx.deriv, hLy.deriv, hc] at key
   linear_combination key
 
-/-- The second equation of the system of `𝐅₄` (DLMF 16.14.4), on `√‖x‖ + √‖y‖ < 1` and for all
-parameters:
-`y(1 − y) ∂ᵧ²F − 2xy ∂ₓ∂ᵧF − x² ∂ₓ²F + (γ′ − (α + β + 1)y) ∂ᵧF − (α + β + 1) x ∂ₓF − α β F = 0`. -/
+/-- The second equation of the system of $`\mathbf{F}_4` (DLMF 16.14.4), on
+$`\sqrt{\|}x\| + \sqrt{\|}y\| < 1` and for all parameters:
+$`y(1 - y) \partial_y^2 F - 2xy \partial_x \partial_y F - x^2 \partial_x^2 F + (\gamma' - (\alpha + \beta + 1)y) \partial_y F - (\alpha + \beta + 1) x \partial_x F - \alpha \beta F = 0`.
+-/
 theorem regularizedAppellF4_pde_snd (a b c c' : ℂ) {x y : ℂ} (h : (x, y) ∈ appellF4Domain) :
     let F := regularizedAppellF4 a b c c'
     y * (1 - y) * deriv (fun t => deriv (fun t' => F x t') t) y -

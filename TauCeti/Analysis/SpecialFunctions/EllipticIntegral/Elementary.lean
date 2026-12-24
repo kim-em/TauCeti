@@ -15,6 +15,9 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import TauCeti.Analysis.SpecialFunctions.Artanh
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
 import TauCeti.Topology.Algebra.Order.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary evaluations of Legendre's elliptic integrals
@@ -22,29 +25,30 @@ import TauCeti.Topology.Algebra.Order.Field
 At the degenerate moduli and for special characteristics, Legendre's elliptic integrals reduce to
 elementary functions. This file proves those reductions.
 
-* **Modulus one.** For `|φ| < π / 2`, `F(φ, 1) = artanh (sin φ)`, and for `|φ| ≤ π / 2`,
-  `E(φ, 1) = sin φ`; hence `E(1) = 1`. The complete integral of the first kind has no finite value
-  at `k = 1`: `K(k) → +∞` as `k → 1⁻`. At every fixed `|φ| < π / 2`, however,
-  `F(φ, k) → artanh (sin φ)` as `k → 1⁻`.
-* **Third kind** (DLMF 19.6.11, 19.6.13). For `α2 < 1` and `|φ| < π / 2`,
-  `Π(φ, 0, α²) = arctan (√(1 - α²) tan φ) / √(1 - α²)`, hence `Π(0, α²) = π / (2 √(1 - α²))`;
-  and for `k ^ 2 < 1`,
-  `Π(φ, k, k²) = (E(φ, k) - k² sin φ cos φ / √(1 - k² sin² φ)) / (1 - k²)`.
+* *Modulus one.* For $`|\varphi| < \pi / 2`, $`F(\varphi, 1) = \operatorname{artanh}(\sin \varphi)`,
+  and for $`|\varphi| \le \pi / 2`, $`E(\varphi, 1) = \sin \varphi`; hence $`E(1) = 1`. The complete
+  integral of the first kind has no finite value at $`k = 1`: $`K(k) \to +\infty` as $`k \to 1^-`.
+  At every fixed $`|\varphi| < \pi / 2`, however,
+  $`F(\varphi, k) \to \operatorname{artanh}(\sin \varphi)` as $`k \to 1^-`.
+* *Third kind* (DLMF 19.6.11, 19.6.13). For {forward_lean}`α2 < 1` and $`|\varphi| < \pi / 2`,
+  $`\Pi(\varphi, 0, \alpha^2) = \arctan(\sqrt{1 - \alpha^2} \tan \varphi) / \sqrt{1 - \alpha^2}`,
+  hence $`\Pi(0, \alpha^2) = \pi / (2 \sqrt{1 - \alpha^2})`; and for $`k^2 < 1`,
+  $`\Pi(\varphi, k, k^2) = (E(\varphi, k) - k^2 \sin \varphi \cos \varphi / \sqrt{1 - k^2 \sin^2 \varphi}) / (1 - k^2)`.
 
-The evaluations at `k = 0` of the first two kinds, and `Π(φ, k, 0) = F(φ, k)`, live next to the
-definitions, in `TauCeti/Analysis/SpecialFunctions/EllipticIntegral/Legendre.lean`.
+The evaluations at $`k = 0` of the first two kinds, and $`\Pi(\varphi, k, 0) = F(\varphi, k)`, live
+next to the definitions, in {module}`TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Legendre`.
 
 ## Main statements
 
-* `TauCeti.Real.legendreF_one_modulus`, `TauCeti.Real.legendreE_one_modulus` and
-  `TauCeti.Real.legendreEc_one`: the integrals at modulus `1`.
-* `TauCeti.Real.tendsto_legendreK_nhdsLT_one`: `K(k) → +∞` as `k → 1⁻`.
-* `TauCeti.Real.legendrePi_zero_modulus`, `TauCeti.Real.legendrePic_zero_modulus` and
-  `TauCeti.Real.legendrePi_modulus_sq`: the elementary reductions of the third kind.
+* {forward}`TauCeti.Real.legendreF_one_modulus`, {forward}`TauCeti.Real.legendreE_one_modulus` and
+  {forward}`TauCeti.Real.legendreEc_one`: the integrals at modulus $`1`.
+* {forward}`TauCeti.Real.tendsto_legendreK_nhdsLT_one`: $`K(k) \to +\infty` as $`k \to 1^-`.
+* {forward}`TauCeti.Real.legendrePi_zero_modulus`, {forward}`TauCeti.Real.legendrePic_zero_modulus`
+  and {forward}`TauCeti.Real.legendrePi_modulus_sq`: the elementary reductions of the third kind.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §19.6, <https://dlmf.nist.gov/19.6>.
+* NIST _Digital Library of Mathematical Functions_, §19.6, {url}`https://dlmf.nist.gov/19.6`.
 -/
 
 public section
@@ -56,8 +60,8 @@ open scoped Topology
 
 /-! ### Modulus one -/
 
-/-- **The integral of the first kind at modulus one**: for `|φ| < π / 2`,
-`F(φ, 1) = ∫₀^φ sec θ dθ = artanh (sin φ)`. -/
+/-- *The integral of the first kind at modulus one*: for $`|\varphi| < \pi / 2`,
+$`F(\varphi, 1) = \int_0^\varphi \sec \theta \, d\theta = \operatorname{artanh}(\sin \varphi)`. -/
 @[simp]
 theorem legendreF_one_modulus {φ : ℝ} (hφ : |φ| < π / 2) :
     legendreF φ 1 = artanh (sin φ) := by
@@ -83,8 +87,8 @@ theorem legendreF_one_modulus {φ : ℝ} (hφ : |φ| < π / 2) :
   rw [legendreF_def, integral_eq_sub_of_hasDerivAt hderiv hcont.intervalIntegrable, sin_zero,
     artanh_zero, sub_zero]
 
-/-- At an amplitude strictly between `-π/2` and `π/2`, the first-kind integral tends to
-`artanh (sin φ)` as the modulus tends to one from below. -/
+/-- At an amplitude strictly between $`-\pi/2` and $`\pi/2`, the first-kind integral tends to
+{lean}`artanh (sin φ)` as the modulus tends to one from below. -/
 theorem tendsto_legendreF_nhdsLT_one {φ : ℝ} (hφ : |φ| < π / 2) :
     Tendsto (legendreF φ) (𝓝[<] 1) (𝓝 (artanh (sin φ))) := by
   have hsub : uIcc 0 φ ⊆ Ioo (-(π / 2)) (π / 2) :=
@@ -117,8 +121,8 @@ theorem tendsto_legendreF_nhdsLT_one {φ : ℝ} (hφ : |φ| < π / 2) :
         exact hc.tendsto.mono_left nhdsWithin_le_nhds
   simpa only [← legendreF_def, legendreF_one_modulus hφ] using hlim
 
-/-- **The integral of the second kind at modulus one**: for `|φ| ≤ π / 2`,
-`E(φ, 1) = ∫₀^φ cos θ dθ = sin φ`. -/
+/-- *The integral of the second kind at modulus one*: for $`|\varphi| \le \pi / 2`,
+$`E(\varphi, 1) = \int_0^\varphi \cos \theta \, d\theta = \sin \varphi`. -/
 @[simp]
 theorem legendreE_one_modulus {φ : ℝ} (hφ : |φ| ≤ π / 2) : legendreE φ 1 = sin φ := by
   have hsub : uIcc 0 φ ⊆ Icc (-(π / 2)) (π / 2) :=
@@ -130,13 +134,13 @@ theorem legendreE_one_modulus {φ : ℝ} (hφ : |φ| ≤ π / 2) : legendreE φ 
   rw [legendreE_def, integral_eq_sub_of_hasDerivAt hderiv
     (intervalIntegrable_legendreE_integrand 1 0 φ), sin_zero, sub_zero]
 
-/-- The complete integral of the second kind at modulus one: `E(1) = 1`. -/
+/-- The complete integral of the second kind at modulus one: $`E(1) = 1`. -/
 @[simp]
 theorem legendreEc_one : legendreEc 1 = 1 := by
   rw [legendreEc_def, legendreE_one_modulus (by rw [abs_of_pos (by positivity)]), sin_pi_div_two]
 
-/-- A lower bound for `K(k)` which blows up as `k → 1⁻`: with `k' = √(1 - k²)`,
-`log ((π / 2 + k') / k') ≤ K(k)`. -/
+/-- A lower bound for $`K(k)` which blows up as $`k \to 1^-`: with $`k' = \sqrt{1 - k^2}`,
+$`\log ((\pi / 2 + k') / k') \le K(k)`. -/
 private theorem log_le_legendreK {k : ℝ} (hk : k ^ 2 < 1) :
     log ((π / 2 + √(1 - k ^ 2)) / √(1 - k ^ 2)) ≤ legendreK k := by
   set k' := √(1 - k ^ 2)
@@ -166,8 +170,8 @@ private theorem log_le_legendreK {k : ℝ} (hk : k ^ 2 < 1) :
   exact integral_mono_on (by positivity) hcont.intervalIntegrable
     (intervalIntegrable_legendreF_integrand hk _ _) hle
 
-/-- **Divergence of `K` at modulus one**: the complete integral of the first kind tends to `+∞`
-as the modulus tends to `1` from below. -/
+/-- *Divergence of $`K` at modulus one*: the complete integral of the first kind tends to $`+\infty`
+as the modulus tends to $`1` from below. -/
 theorem tendsto_legendreK_nhdsLT_one : Tendsto legendreK (𝓝[<] 1) atTop := by
   have hmem : Ioo (0 : ℝ) 1 ∈ 𝓝[<] 1 := Ioo_mem_nhdsLT one_pos
   have hk' : Tendsto (fun k : ℝ ↦ √(1 - k ^ 2)) (𝓝[<] 1) (𝓝[>] 0) := by
@@ -191,8 +195,9 @@ theorem tendsto_legendreK_nhdsLT_one : Tendsto legendreK (𝓝[<] 1) atTop := by
 
 /-! ### Elementary reductions of the third kind -/
 
-/-- **The integral of the third kind at modulus zero** (DLMF 19.6.11): for `α2 < 1` and
-`|φ| < π / 2`, `Π(φ, 0, α²) = arctan (√(1 - α²) tan φ) / √(1 - α²)`. -/
+/-- *The integral of the third kind at modulus zero* (DLMF 19.6.11): for {lean}`α2 < 1` and
+$`|\varphi| < \pi / 2`,
+$`\Pi(\varphi, 0, \alpha^2) = \arctan(\sqrt{1 - \alpha^2} \tan \varphi) / \sqrt{1 - \alpha^2}`. -/
 theorem legendrePi_zero_modulus {φ α2 : ℝ} (hα : α2 < 1) (hφ : |φ| < π / 2) :
     legendrePi φ 0 α2 = arctan (√(1 - α2) * tan φ) / √(1 - α2) := by
   set c := √(1 - α2)
@@ -217,8 +222,8 @@ theorem legendrePi_zero_modulus {φ α2 : ℝ} (hα : α2 < 1) (hφ : |φ| < π 
     (intervalIntegrable_legendrePi_integrand (by norm_num) hα 0 φ)]
   simp
 
-/-- The complete integral of the third kind at modulus zero: `Π(0, α²) = π / (2 √(1 - α²))` for
-`α2 < 1`. -/
+/-- The complete integral of the third kind at modulus zero:
+$`\Pi(0, \alpha^2) = \pi / (2 \sqrt{1 - \alpha^2})` for {lean}`α2 < 1`. -/
 theorem legendrePic_zero_modulus {α2 : ℝ} (hα : α2 < 1) :
     legendrePic 0 α2 = π / (2 * √(1 - α2)) := by
   set c := √(1 - α2)
@@ -235,8 +240,9 @@ theorem legendrePic_zero_modulus {α2 : ℝ} (hα : α2 < 1) :
   filter_upwards [Ioo_mem_nhdsLT (by linarith [pi_pos] : -(π / 2) < π / 2)] with φ hφ
   exact (legendrePi_zero_modulus hα (abs_lt.2 hφ)).symm
 
-/-- **The integral of the third kind at characteristic `k²`** (DLMF 19.6.13): for `k ^ 2 < 1`,
-`Π(φ, k, k²) = (E(φ, k) - k² sin φ cos φ / √(1 - k² sin² φ)) / (1 - k²)`. -/
+/-- *The integral of the third kind at characteristic $`k^2`* (DLMF 19.6.13): for $`k^2 < 1`,
+$`\Pi(\varphi, k, k^2) = (E(\varphi, k) - k^2 \sin \varphi \cos \varphi / \sqrt{1 - k^2 \sin^2 \varphi}) / (1 - k^2)`.
+-/
 theorem legendrePi_modulus_sq {k : ℝ} (hk : k ^ 2 < 1) (φ : ℝ) :
     legendrePi φ k (k ^ 2) =
       (legendreE φ k - k ^ 2 * sin φ * cos φ / √(1 - k ^ 2 * sin φ ^ 2)) / (1 - k ^ 2) := by
@@ -263,7 +269,7 @@ theorem legendrePi_modulus_sq {k : ℝ} (hk : k ^ 2 < 1) (φ : ℝ) :
     (intervalIntegrable_legendrePi_integrand hk (by linarith) 0 φ)]
   simp
 
-/-- `Π(k, k²) = E(k) / (1 - k²)` for `k ^ 2 < 1`. -/
+/-- $`\Pi(k, k^2) = E(k) / (1 - k^2)` for $`k^2 < 1`. -/
 theorem legendrePic_modulus_sq {k : ℝ} (hk : k ^ 2 < 1) :
     legendrePic k (k ^ 2) = legendreEc k / (1 - k ^ 2) := by
   simp [legendrePic_def, legendrePi_modulus_sq hk, legendreEc_def]

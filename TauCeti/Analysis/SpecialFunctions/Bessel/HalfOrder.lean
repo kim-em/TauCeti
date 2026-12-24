@@ -13,54 +13,68 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.TwoDivPi
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.SquareArgument
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.TwoMulIntMulPi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bessel functions of order `±1/2`, and `Y` at half-odd orders
+# Bessel functions of order $`\pm1/2`, and $`Y` at half-odd orders
 
-At the orders `±1/2` the Bessel functions are elementary (DLMF 10.16.1, 10.39.1): off the
-negative real axis (`arg z ≠ π`, which includes `z = 0`, where both sides are `0` with the
-junk value `0^{1/2} = 0`), with principal powers,
+At the orders $`\pm1/2` the Bessel functions are elementary (DLMF 10.16.1, 10.39.1): off the
+negative real axis ($`\arg z \ne \pi`, which includes $`z = 0`, where both sides are $`0` with the
+junk value $`0^{1/2} = 0`), with principal powers,
 
-`J_{1/2}(z) = (2/(πz))^{1/2} sin z`,    `J_{−1/2}(z) = (2/(πz))^{1/2} cos z`,
-`Y_{1/2}(z) = −(2/(πz))^{1/2} cos z`,   `Y_{−1/2}(z) = (2/(πz))^{1/2} sin z`,
-`I_{−1/2}(z) = (2/(πz))^{1/2} cosh z`.
+$`J_{1/2}(z) = \left(\frac{2}{\pi z}\right)^{1/2} \sin z`,
+$`J_{-1/2}(z) = \left(\frac{2}{\pi z}\right)^{1/2} \cos z`,
+$`Y_{1/2}(z) = -\left(\frac{2}{\pi z}\right)^{1/2} \cos z`,
+$`Y_{-1/2}(z) = \left(\frac{2}{\pi z}\right)^{1/2} \sin z`,
+$`I_{-1/2}(z) = \left(\frac{2}{\pi z}\right)^{1/2} \cosh z`.
 
-The `₀F₁` series at the parameters `1/2` and `3/2` are `cosh` and `sinh`
-(`TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric/SquareArgument.lean`), which gives
-the forms with the denominator `√π (z/2)^{1/2}` on all of `ℂ`; off the negative real axis the
-prefactor is `(2/(πz))^{1/2}` by `Complex.two_div_pi_mul_cpow_one_half`. Since `±1/2` is not an
-integer, `Y_{±1/2}` is the quotient DLMF 10.2.3, with `cos(±π/2) = 0` and `sin(±π/2) = ±1`, so
-`Y_{1/2} = −J_{−1/2}` and `Y_{−1/2} = J_{1/2}` on all of `ℂ`. More generally, at the
-half-odd orders `m + 1/2` with `m ∈ ℤ`, `cos((m + 1/2)π) = 0` and `sin((m + 1/2)π) = (−1)ᵐ`
-give `Y_{m+1/2} = (−1)^{m+1} J_{−m−1/2}`; for `n ∈ ℕ` this reads
-`Y_{n+1/2} = (−1)^{n+1} J_{−n−1/2}` and `Y_{−n−1/2} = (−1)ⁿ J_{n+1/2}`, which relate the
-spherical Bessel functions to `J` and `Y`. The order `1/2` of `I` is `Complex.besselI_one_half`.
+The $`{}_0F_1` series at the parameters $`1/2` and $`3/2` are {forward_lean (ns := Real)}`cosh` and
+{forward_lean (ns := Real)}`sinh`
+({module}`TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.SquareArgument`), which gives
+the forms with the denominator $`\sqrt{\pi} (z/2)^{1/2}` on all of $`\mathbb{C}`; off the negative
+real axis the prefactor is $`\left(\frac{2}{\pi z}\right)^{1/2}` by
+{name}`Complex.two_div_pi_mul_cpow_one_half`. Since $`\pm1/2` is not an integer, $`Y_{\pm1/2}` is
+the quotient DLMF 10.2.3, with $`\cos(\pm\pi/2) = 0` and $`\sin(\pm\pi/2) = \pm1`, so
+$`Y_{1/2} = -J_{-1/2}` and $`Y_{-1/2} = J_{1/2}` on all of $`\mathbb{C}`. More generally, at the
+half-odd orders $`m + 1/2` with $`m \in \mathbb{Z}`, $`\cos((m + 1/2)\pi) = 0` and
+$`\sin((m + 1/2)\pi) = (-1)^m` give $`Y_{m+1/2} = (-1)^{m+1} J_{-m-1/2}`; for $`n \in \mathbb{N}`
+this reads $`Y_{n+1/2} = (-1)^{n+1} J_{-n-1/2}` and $`Y_{-n-1/2} = (-1)^n J_{n+1/2}`, which relate
+the spherical Bessel functions to $`J` and $`Y`. The order $`1/2` of $`I` is
+{name}`Complex.besselI_one_half`.
 
 ## Main results
 
-* `Complex.besselJ_one_half_eq_sin_div`, `Complex.besselJ_one_half`: `J_{1/2}`;
-* `Complex.besselJ_neg_one_half_eq_cos_div`, `Complex.besselJ_neg_one_half`: `J_{−1/2}`;
-* `Complex.besselY_one_half_eq_neg_besselJ`, `Complex.besselY_one_half`: `Y_{1/2} = −J_{−1/2}`;
-* `Complex.besselY_neg_one_half_eq_besselJ`, `Complex.besselY_neg_one_half`:
-  `Y_{−1/2} = J_{1/2}`;
-* `Complex.besselY_intCast_add_one_half_eq_besselJ`: `Y_{m+1/2} = (−1)^{m+1} J_{−m−1/2}` for
-  `m ∈ ℤ`;
-* `Complex.besselY_natCast_add_one_half_eq_besselJ`,
-  `Complex.besselY_neg_natCast_add_one_half_eq_besselJ`: `Y_{±(n+1/2)}` through `J_{∓(n+1/2)}`;
-* `Complex.besselI_neg_one_half_eq_cosh_div`, `Complex.besselI_neg_one_half`,
-  `Real.besselI_neg_one_half`: `I_{−1/2}`.
+* {forward}`Complex.besselJ_one_half_eq_sin_div`, {forward}`Complex.besselJ_one_half`: $`J_{1/2}`;
+* {forward}`Complex.besselJ_neg_one_half_eq_cos_div`, {forward}`Complex.besselJ_neg_one_half`:
+  $`J_{-1/2}`;
+* {forward}`Complex.besselY_one_half_eq_neg_besselJ`, {forward}`Complex.besselY_one_half`:
+  $`Y_{1/2} = -J_{-1/2}`;
+* {forward}`Complex.besselY_neg_one_half_eq_besselJ`, {forward}`Complex.besselY_neg_one_half`:
+  $`Y_{-1/2} = J_{1/2}`;
+* {forward}`Complex.besselY_intCast_add_one_half_eq_besselJ`: $`Y_{m+1/2} = (-1)^{m+1} J_{-m-1/2}`
+  for $`m \in \mathbb{Z}`;
+* {forward}`Complex.besselY_natCast_add_one_half_eq_besselJ`,
+  {forward}`Complex.besselY_neg_natCast_add_one_half_eq_besselJ`: $`Y_{\pm(n+1/2)}` through
+  $`J_{\mp(n+1/2)}`;
+* {forward}`Complex.besselI_neg_one_half_eq_cosh_div`, {forward}`Complex.besselI_neg_one_half`,
+  {forward}`Real.besselI_neg_one_half`: $`I_{-1/2}`.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, 10.2.3, 10.16.1 and 10.39.1,
-  <https://dlmf.nist.gov/10.16>, <https://dlmf.nist.gov/10.39>.
-* G. E. Andrews, R. Askey and R. Roy, *Special Functions*, Cambridge University Press, 1999,
+  {url}`https://dlmf.nist.gov/10.16`, {url}`https://dlmf.nist.gov/10.39`.
+* G. E. Andrews, R. Askey and R. Roy, _Special Functions_, Cambridge University Press, 1999,
   (4.6.3)–(4.6.4) and (4.12.4)–(4.12.5).
 
-The statements are adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>),
-files `DLMF/Bessel/RegularizedSeries.lean` (`besselJ_half`, `besselJ_neg_half`) and
-`DLMF/Bessel/Elementary.lean` (`besselY_half_eq`, `besselY_neg_half_eq`, `besselY_half`,
-`besselY_neg_half`); the proofs follow main's `Complex.besselI_one_half`.
+The statements are adapted from the lean-DLMF project
+({url}`https://github.com/bjbraams/lean-DLMF`), files
+[DLMF/Bessel/RegularizedSeries.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Bessel/RegularizedSeries.lean)
+(the lemma for $`J_{1/2}`, the lemma for $`J_{-1/2}`) and
+[DLMF/Bessel/Elementary.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Bessel/Elementary.lean)
+(two lemmas each for $`Y_{1/2}` and $`Y_{-1/2}`); the proofs follow
+main's {name}`Complex.besselI_one_half`.
 -/
 
 public section
@@ -71,8 +85,8 @@ open scoped Real
 
 namespace Complex
 
-/-- At every complex argument, `J_{1/2}(z) = sin z / (√π (z/2)^{1/2})`, with the principal power
-(DLMF 10.16.1). The quotient is totalized to zero at `z = 0`. -/
+/-- At every complex argument, $`J_{1/2}(z) = \sin z / (\sqrt{\pi} (z/2)^{1/2})`, with the principal
+power (DLMF 10.16.1). The quotient is totalized to zero at $`z = 0`. -/
 theorem besselJ_one_half_eq_sin_div (z : ℂ) :
     besselJ (1 / 2) z = sin z / ((√π : ℝ) * (z / 2) ^ (1 / 2 : ℂ)) := by
   rcases eq_or_ne z 0 with rfl | hz₀
@@ -94,15 +108,16 @@ theorem besselJ_one_half_eq_sin_div (z : ℂ) :
   rw [eq_div_iff (mul_ne_zero hs hq), show (1 / 2 : ℂ) + 1 = 3 / 2 by norm_num]
   linear_combination ((√π : ℝ) * regularizedHGFun 0 {3 / 2} (-(z / 2) ^ 2)) * hp + h'
 
-/-- Off the negative real axis, `J_{1/2}(z) = (2/(πz))^{1/2} sin z`, with the principal power
-(DLMF 10.16.1). -/
+/-- Off the negative real axis, $`J_{1/2}(z) = \left(\frac{2}{\pi z}\right)^{1/2} \sin z`, with the
+principal power (DLMF 10.16.1). -/
 theorem besselJ_one_half {z : ℂ} (hz : z.arg ≠ π) :
     besselJ (1 / 2) z = (2 / (π * z)) ^ (1 / 2 : ℂ) * sin z := by
   rw [two_div_pi_mul_cpow_one_half hz,
     besselJ_one_half_eq_sin_div, div_eq_mul_one_div, mul_comm]
 
-/-- At every complex argument, `J_{−1/2}(z) = cos z / (√π (z/2)^{1/2})`, with the principal
-power (DLMF 10.16.1). The quotient is totalized to zero at `z = 0`, where both sides vanish. -/
+/-- At every complex argument, $`J_{-1/2}(z) = \cos z / (\sqrt{\pi} (z/2)^{1/2})`, with the
+principal power (DLMF 10.16.1). The quotient is totalized to zero at $`z = 0`, where both sides
+vanish. -/
 theorem besselJ_neg_one_half_eq_cos_div (z : ℂ) :
     besselJ (-(1 / 2)) z = cos z / ((√π : ℝ) * (z / 2) ^ (1 / 2 : ℂ)) := by
   -- `-(z/2)² = (iz)²/4` and `cosh (iz) = cos z`.
@@ -114,15 +129,15 @@ theorem besselJ_neg_one_half_eq_cos_div (z : ℂ) :
   rw [show -(1 / 2 : ℂ) + 1 = 1 / 2 by norm_num, cpow_neg, ← h]
   field_simp
 
-/-- Off the negative real axis, `J_{−1/2}(z) = (2/(πz))^{1/2} cos z`, with the principal power
-(DLMF 10.16.1). -/
+/-- Off the negative real axis, $`J_{-1/2}(z) = \left(\frac{2}{\pi z}\right)^{1/2} \cos z`, with the
+principal power (DLMF 10.16.1). -/
 theorem besselJ_neg_one_half {z : ℂ} (hz : z.arg ≠ π) :
     besselJ (-(1 / 2)) z = (2 / (π * z)) ^ (1 / 2 : ℂ) * cos z := by
   rw [two_div_pi_mul_cpow_one_half hz,
     besselJ_neg_one_half_eq_cos_div, div_eq_mul_one_div, mul_comm]
 
-/-- At every complex argument, `Y_{m+1/2}(z) = (−1)^{m+1} J_{−m−1/2}(z)` for an integer `m`:
-in the quotient DLMF 10.2.3, `cos((m + 1/2)π) = 0` and `sin((m + 1/2)π) = (−1)ᵐ`. -/
+/-- At every complex argument, $`Y_{m+1/2}(z) = (-1)^{m+1} J_{-m-1/2}(z)` for an integer {lean}`m`:
+in the quotient DLMF 10.2.3, $`\cos((m + 1/2)\pi) = 0` and $`\sin((m + 1/2)\pi) = (-1)^m`. -/
 theorem besselY_intCast_add_one_half_eq_besselJ (m : ℤ) (z : ℂ) :
     besselY (m + 1 / 2) z = (-1) ^ (m + 1) * besselJ (-(m + 1 / 2)) z := by
   rw [besselY_eq_div_sin (mem_integerComplement_iff.mpr (not_exists.mpr fun k h =>
@@ -131,14 +146,14 @@ theorem besselY_intCast_add_one_half_eq_besselJ (m : ℤ) (z : ℂ) :
     div_eq_iff (zpow_ne_zero _ (by norm_num)), zpow_add_one₀ (by norm_num)]
   linear_combination besselJ (-(m + 1 / 2)) z * TauCeti.neg_one_zpow_mul_neg_one_zpow (β := ℂ) m
 
-/-- At every complex argument, `Y_{n+1/2}(z) = (−1)^{n+1} J_{−n−1/2}(z)` for a natural number `n`,
-the case `m = n` of `Complex.besselY_intCast_add_one_half_eq_besselJ`. -/
+/-- At every complex argument, $`Y_{n+1/2}(z) = (-1)^{n+1} J_{-n-1/2}(z)` for a natural number
+{lean}`n`, the case $`m = n` of {name}`Complex.besselY_intCast_add_one_half_eq_besselJ`. -/
 theorem besselY_natCast_add_one_half_eq_besselJ (n : ℕ) (z : ℂ) :
     besselY (n + 1 / 2) z = (-1) ^ (n + 1) * besselJ (-(n + 1 / 2)) z := by
   exact_mod_cast besselY_intCast_add_one_half_eq_besselJ n z
 
-/-- At every complex argument, `Y_{−n−1/2}(z) = (−1)ⁿ J_{n+1/2}(z)` for a natural number `n`,
-the case `m = −n − 1` of `Complex.besselY_intCast_add_one_half_eq_besselJ`. -/
+/-- At every complex argument, $`Y_{-n-1/2}(z) = (-1)^n J_{n+1/2}(z)` for a natural number
+{lean}`n`, the case $`m = -n - 1` of {name}`Complex.besselY_intCast_add_one_half_eq_besselJ`. -/
 theorem besselY_neg_natCast_add_one_half_eq_besselJ (n : ℕ) (z : ℂ) :
     besselY (-(n + 1 / 2)) z = (-1) ^ n * besselJ (n + 1 / 2) z := by
   have h := besselY_intCast_add_one_half_eq_besselJ (-n - 1) z
@@ -146,30 +161,31 @@ theorem besselY_neg_natCast_add_one_half_eq_besselJ (n : ℕ) (z : ℂ) :
   push_cast at h
   convert h using 3 <;> ring
 
-/-- At every complex argument, `Y_{1/2}(z) = −J_{−1/2}(z)`: in the quotient DLMF 10.2.3,
-`cos(π/2) = 0` and `sin(π/2) = 1`. -/
+/-- At every complex argument, $`Y_{1/2}(z) = -J_{-1/2}(z)`: in the quotient DLMF 10.2.3,
+$`\cos(\pi/2) = 0` and $`\sin(\pi/2) = 1`. -/
 theorem besselY_one_half_eq_neg_besselJ (z : ℂ) : besselY (1 / 2) z = -besselJ (-(1 / 2)) z := by
   simpa using besselY_natCast_add_one_half_eq_besselJ 0 z
 
-/-- At every complex argument, `Y_{−1/2}(z) = J_{1/2}(z)`: in the quotient DLMF 10.2.3,
-`cos(−π/2) = 0` and `sin(−π/2) = −1`. -/
+/-- At every complex argument, $`Y_{-1/2}(z) = J_{1/2}(z)`: in the quotient DLMF 10.2.3,
+$`\cos(-\pi/2) = 0` and $`\sin(-\pi/2) = -1`. -/
 theorem besselY_neg_one_half_eq_besselJ (z : ℂ) : besselY (-(1 / 2)) z = besselJ (1 / 2) z := by
   simpa using besselY_neg_natCast_add_one_half_eq_besselJ 0 z
 
-/-- Off the negative real axis, `Y_{1/2}(z) = −(2/(πz))^{1/2} cos z`, with the principal power
-(DLMF 10.16.1). -/
+/-- Off the negative real axis, $`Y_{1/2}(z) = -\left(\frac{2}{\pi z}\right)^{1/2} \cos z`, with the
+principal power (DLMF 10.16.1). -/
 theorem besselY_one_half {z : ℂ} (hz : z.arg ≠ π) :
     besselY (1 / 2) z = -((2 / (π * z)) ^ (1 / 2 : ℂ) * cos z) := by
   rw [besselY_one_half_eq_neg_besselJ, besselJ_neg_one_half hz]
 
-/-- Off the negative real axis, `Y_{−1/2}(z) = (2/(πz))^{1/2} sin z`, with the principal power
-(DLMF 10.16.1). -/
+/-- Off the negative real axis, $`Y_{-1/2}(z) = \left(\frac{2}{\pi z}\right)^{1/2} \sin z`, with the
+principal power (DLMF 10.16.1). -/
 theorem besselY_neg_one_half {z : ℂ} (hz : z.arg ≠ π) :
     besselY (-(1 / 2)) z = (2 / (π * z)) ^ (1 / 2 : ℂ) * sin z := by
   rw [besselY_neg_one_half_eq_besselJ, besselJ_one_half hz]
 
-/-- At every complex argument, `I_{−1/2}(z) = cosh z / (√π (z/2)^{1/2})`, with the principal
-power (DLMF 10.39.1). The quotient is totalized to zero at `z = 0`, where both sides vanish. -/
+/-- At every complex argument, $`I_{-1/2}(z) = \frac{\cosh z}{\sqrt{\pi} (z/2)^{1/2}}`, with the
+principal power (DLMF 10.39.1). The quotient is totalized to zero at $`z = 0`, where both sides
+vanish. -/
 theorem besselI_neg_one_half_eq_cosh_div (z : ℂ) :
     besselI (-(1 / 2)) z = cosh z / ((√π : ℝ) * (z / 2) ^ (1 / 2 : ℂ)) := by
   -- match the argument `z²/4` and the parameter `-1/2 + 1` with those of the `₀F₁` lemma
@@ -178,8 +194,8 @@ theorem besselI_neg_one_half_eq_cosh_div (z : ℂ) :
   rw [besselI_def, show -(1 / 2 : ℂ) + 1 = 1 / 2 by norm_num, cpow_neg, ← h]
   field_simp
 
-/-- Off the negative real axis, `I_{−1/2}(z) = (2/(πz))^{1/2} cosh z`, with the principal power
-(DLMF 10.39.1). -/
+/-- Off the negative real axis, $`I_{-1/2}(z) = \left(\frac{2}{\pi z}\right)^{1/2} \cosh z`, with
+the principal power (DLMF 10.39.1). -/
 theorem besselI_neg_one_half {z : ℂ} (hz : z.arg ≠ π) :
     besselI (-(1 / 2)) z = (2 / (π * z)) ^ (1 / 2 : ℂ) * cosh z := by
   rw [two_div_pi_mul_cpow_one_half hz,
@@ -187,8 +203,9 @@ theorem besselI_neg_one_half {z : ℂ} (hz : z.arg ≠ π) :
 
 end Complex
 
-/-- The order-`−1/2` modified Bessel function satisfies `I_{−1/2}(x) = √(2/(πx)) cosh x`
-(DLMF 10.39.1). Both sides vanish for `x ≤ 0` with the real totalizations. -/
+/-- The order-$`-1/2` modified Bessel function satisfies
+$`I_{-1/2}(x) = \sqrt{\frac{2}{\pi x}} \cosh x` (DLMF 10.39.1). Both sides vanish for $`x \le 0`
+with the real totalizations. -/
 theorem Real.besselI_neg_one_half (x : ℝ) :
     Real.besselI (-(1 / 2)) x = √(2 / (π * x)) * Real.cosh x := by
   rcases lt_trichotomy x 0 with hx | rfl | hx

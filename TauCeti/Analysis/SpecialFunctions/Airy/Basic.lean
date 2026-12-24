@@ -7,12 +7,16 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Airy functions: definitions and series
 
-The Airy functions `airyAi` and `airyBi` are defined through the regularized hypergeometric
-function `₀F₁`. They are entire. Their everywhere convergent series and their values and first
+The Airy functions {forward (full := TauCeti.airyAi)}`airyAi` and
+{forward (full := TauCeti.airyBi)}`airyBi` are defined through the regularized hypergeometric
+function $`{}_0F_1`. They are entire. Their everywhere convergent series and their values and first
 derivatives at the origin fix the standard normalization of the two solutions of Airy's equation.
 
 The series here use Gamma denominators, grouping the powers congruent to zero and one modulo
@@ -21,7 +25,7 @@ three.
 ## References
 
 * NIST Digital Library of Mathematical Functions, §§9.2(ii), 9.4,
-  <https://dlmf.nist.gov/9.2>, <https://dlmf.nist.gov/9.4>.
+  {url}`https://dlmf.nist.gov/9.2`, {url}`https://dlmf.nist.gov/9.4`.
 -/
 
 public section
@@ -33,23 +37,23 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- The Airy function `Ai`, with the standard normalization of DLMF 9.2.3–9.2.4. -/
+/-- The Airy function $`\operatorname{Ai}`, with the standard normalization of DLMF 9.2.3–9.2.4. -/
 def airyAi (z : ℂ) : ℂ :=
   (3 : ℂ) ^ (-2 / 3 : ℂ) * regularizedHGFun 0 {(2 / 3 : ℂ)} (z ^ 3 / 9) -
     (3 : ℂ) ^ (-4 / 3 : ℂ) * z * regularizedHGFun 0 {(4 / 3 : ℂ)} (z ^ 3 / 9)
 
-/-- The Airy function `Bi`, with the standard normalization of DLMF 9.2.5–9.2.6. -/
+/-- The Airy function $`\operatorname{Bi}`, with the standard normalization of DLMF 9.2.5–9.2.6. -/
 def airyBi (z : ℂ) : ℂ :=
   (3 : ℂ) ^ (-1 / 6 : ℂ) * regularizedHGFun 0 {(2 / 3 : ℂ)} (z ^ 3 / 9) +
     (3 : ℂ) ^ (-5 / 6 : ℂ) * z * regularizedHGFun 0 {(4 / 3 : ℂ)} (z ^ 3 / 9)
 
-/-- The defining hypergeometric expression for `Ai`. -/
+/-- The defining hypergeometric expression for $`\operatorname{Ai}`. -/
 theorem airyAi_def (z : ℂ) :
     airyAi z =
       (3 : ℂ) ^ (-2 / 3 : ℂ) * regularizedHGFun 0 {(2 / 3 : ℂ)} (z ^ 3 / 9) -
         (3 : ℂ) ^ (-4 / 3 : ℂ) * z * regularizedHGFun 0 {(4 / 3 : ℂ)} (z ^ 3 / 9) := (rfl)
 
-/-- The defining hypergeometric expression for `Bi`. -/
+/-- The defining hypergeometric expression for $`\operatorname{Bi}`. -/
 theorem airyBi_def (z : ℂ) :
     airyBi z =
       (3 : ℂ) ^ (-1 / 6 : ℂ) * regularizedHGFun 0 {(2 / 3 : ℂ)} (z ^ 3 / 9) +
@@ -61,19 +65,19 @@ private theorem differentiable_airy_hypergeometric (b : ℂ) :
   intro z
   exact (analyticAt_regularizedHGFun_zero _).differentiableAt.comp z (by fun_prop)
 
-/-- `Ai` is entire. -/
+/-- $`\operatorname{Ai}` is entire. -/
 @[fun_prop]
 theorem differentiable_airyAi : Differentiable ℂ airyAi := by
   rw [funext airyAi_def]
   fun_prop
 
-/-- `Bi` is entire. -/
+/-- $`\operatorname{Bi}` is entire. -/
 @[fun_prop]
 theorem differentiable_airyBi : Differentiable ℂ airyBi := by
   rw [funext airyBi_def]
   fun_prop
 
-/-- The everywhere convergent Gamma-denominator Maclaurin series of `Ai`. -/
+/-- The everywhere convergent Gamma-denominator Maclaurin series of $`\operatorname{Ai}`. -/
 theorem hasSum_airyAi_gamma (z : ℂ) :
     HasSum (fun n : ℕ =>
       (3 : ℂ) ^ (-2 / 3 : ℂ) * ((z ^ 3 / 9) ^ n / (n ! * Gamma (2 / 3 + n))) -
@@ -89,7 +93,7 @@ theorem hasSum_airyAi_gamma (z : ℂ) :
     ring
   · rfl
 
-/-- The everywhere convergent Gamma-denominator Maclaurin series of `Bi`. -/
+/-- The everywhere convergent Gamma-denominator Maclaurin series of $`\operatorname{Bi}`. -/
 theorem hasSum_airyBi_gamma (z : ℂ) :
     HasSum (fun n : ℕ =>
       (3 : ℂ) ^ (-1 / 6 : ℂ) * ((z ^ 3 / 9) ^ n / (n ! * Gamma (2 / 3 + n))) +
@@ -105,23 +109,23 @@ theorem hasSum_airyBi_gamma (z : ℂ) :
     ring
   · rfl
 
-/-- DLMF 9.2.3: the value of `Ai` at the origin. -/
+/-- DLMF 9.2.3: the value of $`\operatorname{Ai}` at the origin. -/
 @[simp]
 theorem airyAi_zero : airyAi 0 = (3 : ℂ) ^ (-2 / 3 : ℂ) / Gamma (2 / 3) := by
   simp [airyAi, div_eq_mul_inv]
 
-/-- DLMF 9.2.5: the value of `Bi` at the origin. -/
+/-- DLMF 9.2.5: the value of $`\operatorname{Bi}` at the origin. -/
 @[simp]
 theorem airyBi_zero : airyBi 0 = (3 : ℂ) ^ (-1 / 6 : ℂ) / Gamma (2 / 3) := by
   simp [airyBi, div_eq_mul_inv]
 
-/-- `Bi(0) ≠ 0`. -/
+/-- $`\operatorname{Bi}(0) \ne 0`. -/
 theorem airyBi_zero_ne_zero : airyBi 0 ≠ 0 := by
   rw [airyBi_zero]
   exact div_ne_zero ((cpow_ne_zero_iff_of_exponent_ne_zero (by norm_num)).2 three_ne_zero)
     (Gamma_ne_zero_of_re_pos (by norm_num))
 
-/-- At the origin, `Bi(0)² = 3 Ai(0)²`. -/
+/-- At the origin, $`\operatorname{Bi}(0)^2 = 3 \operatorname{Ai}(0)^2`. -/
 theorem airyBi_zero_sq : airyBi 0 ^ 2 = 3 * airyAi 0 ^ 2 := by
   have h3 : (3 : ℂ) ≠ 0 := by norm_num
   have hpow : ((3 : ℂ) ^ (-1 / 6 : ℂ)) ^ 2 = 3 * ((3 : ℂ) ^ (-2 / 3 : ℂ)) ^ 2 := by
@@ -130,7 +134,7 @@ theorem airyBi_zero_sq : airyBi 0 ^ 2 = 3 * airyAi 0 ^ 2 := by
     norm_num
   rw [airyAi_zero, airyBi_zero, div_pow, div_pow, hpow, mul_div_assoc]
 
-/-- At the origin, `Ai(0)² + Bi(0)² = 4 Ai(0)²`. -/
+/-- At the origin, $`\operatorname{Ai}(0)^2 + \operatorname{Bi}(0)^2 = 4 \operatorname{Ai}(0)^2`. -/
 theorem airyAi_zero_sq_add_airyBi_zero_sq : airyAi 0 ^ 2 + airyBi 0 ^ 2 = 4 * airyAi 0 ^ 2 := by
   rw [airyBi_zero_sq]; ring
 
@@ -150,7 +154,7 @@ private theorem airy_derivative_coefficient (a : ℂ) :
   rw [hG, cpow_add _ _ (by norm_num), cpow_one]
   ring
 
-/-- DLMF 9.2.4: the first derivative of `Ai` at the origin. -/
+/-- DLMF 9.2.4: the first derivative of $`\operatorname{Ai}` at the origin. -/
 @[simp]
 theorem deriv_airyAi_zero : deriv airyAi 0 = -(3 : ℂ) ^ (-1 / 3 : ℂ) / Gamma (1 / 3) := by
   have h := ((hasDerivAt_airy_hypergeometric_zero (2 / 3)).const_mul
@@ -162,7 +166,7 @@ theorem deriv_airyAi_zero : deriv airyAi 0 = -(3 : ℂ) ^ (-1 / 3 : ℂ) / Gamma
   convert congrArg Neg.neg (airy_derivative_coefficient (-4 / 3)) using 1 <;>
     norm_num [div_eq_mul_inv]
 
-/-- DLMF 9.2.6: the first derivative of `Bi` at the origin. -/
+/-- DLMF 9.2.6: the first derivative of $`\operatorname{Bi}` at the origin. -/
 @[simp]
 theorem deriv_airyBi_zero : deriv airyBi 0 = (3 : ℂ) ^ (1 / 6 : ℂ) / Gamma (1 / 3) := by
   have h := ((hasDerivAt_airy_hypergeometric_zero (2 / 3)).const_mul
@@ -173,18 +177,18 @@ theorem deriv_airyBi_zero : deriv airyBi 0 = (3 : ℂ) ^ (1 / 6 : ℂ) / Gamma (
   rw [funext airyBi_def, h.deriv]
   convert airy_derivative_coefficient (-5 / 6) using 1 <;> norm_num [div_eq_mul_inv]
 
-/-- `Bi′(0) ≠ 0`. -/
+/-- $`\operatorname{Bi}'(0) \ne 0`. -/
 theorem deriv_airyBi_zero_ne_zero : deriv airyBi 0 ≠ 0 := by
   rw [deriv_airyBi_zero]
   exact div_ne_zero ((cpow_ne_zero_iff_of_exponent_ne_zero (by norm_num)).2 three_ne_zero)
     (Gamma_ne_zero_of_re_pos (by norm_num))
 
-/-- `Bi(0) = √3 Ai(0)`. -/
+/-- $`\operatorname{Bi}(0) = \sqrt{3} \operatorname{Ai}(0)`. -/
 theorem airyBi_zero_eq_cpow_mul_airyAi_zero : airyBi 0 = (3 : ℂ) ^ (1 / 2 : ℂ) * airyAi 0 := by
   rw [airyAi_zero, airyBi_zero, ← mul_div_assoc, ← cpow_add _ _ (by norm_num)]
   norm_num
 
-/-- `Bi′(0) = −√3 Ai′(0)`. -/
+/-- $`\operatorname{Bi}'(0) = -\sqrt{3} \operatorname{Ai}'(0)`. -/
 theorem deriv_airyBi_zero_eq_neg_cpow_mul_deriv_airyAi_zero :
     deriv airyBi 0 = -(3 : ℂ) ^ (1 / 2 : ℂ) * deriv airyAi 0 := by
   -- Split the exponent `1/6` of `Bi′(0)` as `1/2 + (−1/3)`, the exponents of `√3` and of

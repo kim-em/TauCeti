@@ -7,12 +7,14 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Exp.DiscreteMoments
 
+set_option doc.verso true
+
 /-!
 # Tails of exponentially weighted series
 
 For polynomially bounded coefficients, half of the exponential weight bounds the decay past
 an arbitrary cutoff. The remaining half controls the total mass by a discrete exponential
-moment (`TauCeti.exists_summable_and_tsum_rpow_mul_exp_neg_le`). A cutoff larger than the
+moment ({name}`TauCeti.exists_summable_and_tsum_rpow_mul_exp_neg_le`). A cutoff larger than the
 smoothing scale by a squared logarithm makes the discarded tail small even when the scale
 grows polynomially.
 -/
@@ -23,8 +25,8 @@ open Filter Real
 
 namespace TauCeti
 
-/-- Beyond `M`, coefficients bounded by `n^d` give a summable exponential tail,
-with a bound uniform in `M`, the coefficients and the positive scale `Y`. -/
+/-- Beyond $`M`, coefficients bounded by $`n^d` give a summable exponential tail,
+with a bound uniform in $`M`, the coefficients and the positive scale $`Y`. -/
 theorem exists_summable_and_norm_tsum_exp_smul_nat_add_le {d : ℝ} (hd : 0 ≤ d) :
     ∃ C > 0, ∀ {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
       (a : ℕ → E) (M : ℕ) {Y : ℝ}, 0 < Y → (∀ n > M, ‖a n‖ ≤ (n : ℝ) ^ d) →
@@ -77,8 +79,8 @@ theorem exists_summable_and_norm_tsum_exp_smul_nat_add_le {d : ℝ} (hd : 0 ≤ 
         inv_inv, mul_rpow (by norm_num : (0 : ℝ) ≤ 2) hY.le]
       ring
 
-/-- For scales `Y ≤ D^A`, the exponential tail past `Y log² D` is uniformly small as
-`D → ∞`, for any sequence bounded by `n^d` beyond the cutoff. -/
+/-- For scales $`Y \le D^A`, the exponential tail past $`Y \log^2 D` is uniformly small as
+$`D \to \infty`, for any sequence bounded by $`n^d` beyond the cutoff. -/
 theorem eventually_summable_and_norm_tsum_exp_smul_nat_add_le {d : ℝ}
     (A : ℝ) {η : ℝ} (hη : 0 < η) :
     ∀ᶠ D : ℝ in atTop, ∀ {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]

@@ -9,22 +9,26 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.Analysis.SpecialFunctions.Complex.Log.Bounds
 import TauCeti.Analysis.SpecialFunctions.Integrability.Log
 import TauCeti.MeasureTheory.Group.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Uniform `L^k` bounds for affine complex logarithms
+# Uniform $`L^k` bounds for affine complex logarithms
 
-For the affine family `t ↦ Complex.log (1 - t * z)` as `z : ℂ` varies over a bounded set
-`‖z‖ ≤ R`, translating `|log |t - Re(z⁻¹)||` yields a uniform `L^k` bound on every bounded
-interval `(a, b]`. A logarithmic singularity can move through `(a, b]` when `z` is real and
-nonzero and `z⁻¹` lies there; for general nonzero complex `z`, the estimate uses the real shift
-`Re(z⁻¹)` whether or not `1 - t * z` vanishes on `(a, b]`.
+For the affine family $`t \mapsto \log(1 - t \cdot z)` as $`z : \mathbb{C}` varies over a bounded
+set $`\|z\| \le R`, translating $`|\log |t - \operatorname{Re}(z^{-1})||` yields a uniform $`L^k`
+bound on every bounded interval $`(a, b]`. A logarithmic singularity can move through $`(a, b]` when
+$`z` is real and nonzero and $`z^{-1}` lies there; for general nonzero complex $`z`, the estimate
+uses the real shift $`\operatorname{Re}(z^{-1})` whether or not $`1 - t \cdot z` vanishes on
+$`(a, b]`.
 
 ## Main declarations
 
-* `TauCeti.setLIntegral_norm_clog_one_sub_ofReal_mul_pow_le`: uniform `L^k` bound for
-  `Log (1 - t * z)` on `(a, b]` when `0 < r ≤ ‖z‖ ≤ R`.
-* `TauCeti.exists_setLIntegral_norm_clog_one_sub_ofReal_mul_pow_le`: uniform finite `L^k` bound
-  for `Log (1 - t * z)` on `(a, b]` over any bounded ball `‖z‖ ≤ R`.
+* {forward}`TauCeti.setLIntegral_norm_clog_one_sub_ofReal_mul_pow_le`: uniform $`L^k` bound for
+  $`\operatorname{Log}(1 - t \cdot z)` on $`(a, b]` when $`0 < r \le \|z\| \le R`.
+* {forward}`TauCeti.exists_setLIntegral_norm_clog_one_sub_ofReal_mul_pow_le`: uniform finite $`L^k`
+  bound for $`\operatorname{Log}(1 - t \cdot z)` on $`(a, b]` over any bounded ball $`\|z\| \le R`.
 -/
 
 public section
@@ -40,8 +44,9 @@ private lemma one_le_affineLogBound {T r R : ℝ} (hT : 0 ≤ T) (hR : 0 ≤ R) 
     Real.log_nonneg (by linarith [mul_nonneg hT hR] : (1 : ℝ) ≤ 1 + T * R),
     abs_nonneg (Real.log r), Real.log_nonneg (by linarith : (1 : ℝ) ≤ 1 + R)]
 
-/-- On `(a, b]`, when `0 < r ≤ ‖z‖ ≤ R`, shifting by `Re(z⁻¹) ∈ [-r⁻¹, r⁻¹]` bounds the `L^k`
-integral of `t ↦ Complex.log (1 - t * z)` uniformly in `z`. -/
+/-- On $`(a, b]`, when $`0 < r \le \|z\| \le R`, shifting by
+$`\operatorname{Re}(z^{-1}) \in [-r^{-1}, r^{-1}]` bounds the $`L^k` integral of
+$`t \mapsto \log(1 - t \cdot z)` uniformly in {lean}`z`. -/
 theorem setLIntegral_norm_clog_one_sub_ofReal_mul_pow_le (k : ℕ) (a b : ℝ) {r R : ℝ} (hr : 0 < r)
     {z : ℂ} (hzr : r ≤ ‖z‖) (hzR : ‖z‖ ≤ R) :
     ∫⁻ t in Set.Ioc a b, ENNReal.ofReal (‖Complex.log (1 - t * z)‖ ^ k) ≤
@@ -90,8 +95,9 @@ theorem setLIntegral_norm_clog_one_sub_ofReal_mul_pow_le (k : ℕ) (a b : ℝ) {
   simpa only [sub_neg_eq_add, Real.norm_eq_abs] using hsub
 
 open scoped ENNReal in
-/-- Over any bounded ball `‖z‖ ≤ R`, every natural power `‖Complex.log (1 - t * z)‖ ^ k` has a
-uniform finite Lebesgue integral on `(a, b]` independent of `z`. -/
+/-- Over any bounded ball $`\|z\| \le R`, every natural power
+{forward_lean}`‖Complex.log (1 - t * z)‖ ^ k` has a uniform finite Lebesgue integral on $`(a, b]`
+independent of $`z`. -/
 theorem exists_setLIntegral_norm_clog_one_sub_ofReal_mul_pow_le (k : ℕ) (a b R : ℝ) :
     ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ z : ℂ, ‖z‖ ≤ R →
       ∫⁻ t in Set.Ioc a b, ENNReal.ofReal (‖Complex.log (1 - t * z)‖ ^ k) ≤ C := by

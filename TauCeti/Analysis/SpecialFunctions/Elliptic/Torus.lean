@@ -14,37 +14,44 @@ import TauCeti.Algebra.Module.Submodule.OrbitRelQuotient
 import TauCeti.Geometry.Manifold.Algebra.SMul.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Topology.IsLocalHomeomorph.PuncturedNhds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Functions on a complex torus and their pullbacks to `ℂ`
+# Functions on a complex torus and their pullbacks to $`\mathbb{C}`
 
-Let `L` be a period pair and `X = ℂ / L` the complex torus, the orbit space
-`AddAction.orbitRel.Quotient L.lattice ℂ` with its quotient complex structure. A function `h` on
-`X` pulls back to a function `h ∘ mk` on `ℂ` with every vector of the lattice as a period
-(`PeriodPair.periodic_comp_mk`). The projection `mk : ℂ → X` is a local biholomorphism
-(`PeriodPair.isLocalDiffeomorph_mk`), so `h` is meromorphic at the class of `z` exactly when its
-pullback is meromorphic at `z` (`PeriodPair.meromorphicAt_mk_iff`), with the same order there
-(`PeriodPair.meromorphicOrderAt_mk`), and `mk` maps punctured neighbourhoods into punctured
-neighbourhoods (`PeriodPair.tendsto_mk_nhdsNE`). These are the general rules for a local
-biholomorphism (`TauCeti.RiemannSurface.meromorphicAt_comp_iff_of_isLocalDiffeomorphAt`,
-`TauCeti.RiemannSurface.meromorphicOrderAt_comp_of_isLocalDiffeomorphAt`) and for a local
-homeomorphism (`IsLocalHomeomorph.map_nhdsNE_eq`). An elliptic function for `L` is invariant
-under the lattice, so it descends to `X` (`TauCeti.AddAction.orbitRelQuotientLift`), where it is
-meromorphic (`PeriodPair.IsEllipticFunction.meromorphicAt_orbitRelQuotientLift`).
+Let $`L` be a period pair and $`X = \mathbb{C} / L` the complex torus, the orbit space
+{forward_lean (ns := PeriodPair)}`AddAction.orbitRel.Quotient (L : PeriodPair).lattice ℂ` with its
+quotient complex structure. A function $`h` on $`X` pulls back to a function $`h \circ mk` on
+$`\mathbb{C}` with every vector of the lattice as a period ({forward}`PeriodPair.periodic_comp_mk`).
+The projection $`mk : \mathbb{C} \to X` is a local
+biholomorphism ({forward}`PeriodPair.isLocalDiffeomorph_mk`), so $`h` is meromorphic at the class of
+$`z` exactly when its pullback is meromorphic at $`z` ({forward}`PeriodPair.meromorphicAt_mk_iff`),
+with the same order there ({forward}`PeriodPair.meromorphicOrderAt_mk`), and
+{forward_lean (ns := PeriodPair.IsEllipticFunction)}`mk` maps punctured neighbourhoods into
+punctured neighbourhoods ({forward}`PeriodPair.tendsto_mk_nhdsNE`). These are the general rules for
+a local biholomorphism
+({name}`TauCeti.RiemannSurface.meromorphicAt_comp_iff_of_isLocalDiffeomorphAt`,
+{name}`TauCeti.RiemannSurface.meromorphicOrderAt_comp_of_isLocalDiffeomorphAt`) and for a local
+homeomorphism ({name}`IsLocalHomeomorph.map_nhdsNE_eq`). An elliptic function for $`L` is invariant
+under the lattice, so it descends to $`X` ({name}`TauCeti.AddAction.orbitRelQuotientLift`), where it
+is meromorphic ({forward}`PeriodPair.IsEllipticFunction.meromorphicAt_orbitRelQuotientLift`).
 
 ## Main declarations
 
-* `PeriodPair.affineTorusMap`: the holomorphic map of tori induced by `z ↦ a z + b`
-  when `a Λ ⊆ Λ'`, with identity and composition laws.
-* `PeriodPair.periodic_comp_mk`: the pullback of a function on the torus `ℂ / L` has every vector
-  of the lattice as a period.
-* `PeriodPair.isLocalDiffeomorph_mk`: the projection `ℂ → ℂ / L` is a local biholomorphism.
-* `PeriodPair.meromorphicAt_mk_iff`, `PeriodPair.meromorphicOrderAt_mk`: a function on the torus
-  is meromorphic at the class of `z` exactly when its pullback to `ℂ` is meromorphic at `z`, and
-  it has the same order there.
-* `PeriodPair.tendsto_mk_nhdsNE`: the projection `ℂ → ℂ / L` maps punctured neighbourhoods into
-  punctured neighbourhoods.
-* `PeriodPair.IsEllipticFunction.meromorphicAt_orbitRelQuotientLift`: an elliptic function
+* {forward}`PeriodPair.affineTorusMap`: the holomorphic map of tori induced by $`z \mapsto a z + b`
+  when $`a \Lambda \subseteq \Lambda'`, with identity and composition laws.
+* {forward}`PeriodPair.periodic_comp_mk`: the pullback of a function on the torus $`\mathbb{C} / L`
+  has every vector of the lattice as a period.
+* {forward}`PeriodPair.isLocalDiffeomorph_mk`: the projection $`\mathbb{C} \to \mathbb{C} / L` is a
+  local biholomorphism.
+* {forward}`PeriodPair.meromorphicAt_mk_iff`, {forward}`PeriodPair.meromorphicOrderAt_mk`: a
+  function on the torus is meromorphic at the class of $`z` exactly when its pullback to
+  $`\mathbb{C}` is meromorphic at $`z`, and it has the same order there.
+* {forward}`PeriodPair.tendsto_mk_nhdsNE`: the projection $`\mathbb{C} \to \mathbb{C} / L` maps
+  punctured neighbourhoods into punctured neighbourhoods.
+* {forward}`PeriodPair.IsEllipticFunction.meromorphicAt_orbitRelQuotientLift`: an elliptic function
   descends to a meromorphic function on the torus.
 -/
 
@@ -61,36 +68,38 @@ variable {L : PeriodPair}
 /-- The orbit projection `ℂ → ℂ / L`. -/
 local notation "mk" => Quotient.mk (AddAction.orbitRel L.lattice ℂ)
 
-/-! ### Functions on the torus and their pullbacks to `ℂ` -/
+/-! ### Functions on the torus and their pullbacks to $`\mathbb{C}` -/
 
-/-- **A function on the torus pulls back to a lattice-periodic function on `ℂ`**: every vector of
-the lattice is a period of the pullback. -/
+/-- *A function on the torus pulls back to a lattice-periodic function on $`\mathbb{C}`*: every
+vector of the lattice is a period of the pullback. -/
 theorem periodic_comp_mk {α : Type*} (h : AddAction.orbitRel.Quotient L.lattice ℂ → α) {l : ℂ}
     (hl : l ∈ L.lattice) : Periodic (h ∘ mk) l := fun z ↦
   congrArg h (L.lattice.orbitRelQuotient_mk_eq_mk_iff.2 (by simpa using hl))
 
 variable (L) in
-/-- **The projection `ℂ → ℂ / L` is a local biholomorphism**, as the orbit projection of the free,
-properly discontinuous action of the lattice by translations. -/
+/-- *The projection $`\mathbb{C} \to \mathbb{C} / L` is a local biholomorphism*, as the orbit
+projection of the free, properly discontinuous action of the lattice by translations. -/
 theorem isLocalDiffeomorph_mk : IsLocalDiffeomorph 𝓘(ℂ) 𝓘(ℂ) 1 mk :=
   TauCeti.isLocalDiffeomorph_addQuotientMk
 
-/-- **Meromorphy on the torus is meromorphy of the pullback**: a function on the torus `ℂ / L` is
-meromorphic at the class of `z` exactly when its pullback to `ℂ` is meromorphic at `z`. -/
+/-- *Meromorphy on the torus is meromorphy of the pullback*: a function on the torus
+$`\mathbb{C} / L` is meromorphic at the class of {lean}`z` exactly when its pullback to
+$`\mathbb{C}` is meromorphic at {lean}`z`. -/
 theorem meromorphicAt_mk_iff {h : AddAction.orbitRel.Quotient L.lattice ℂ → ℂ} {z : ℂ} :
     MeromorphicAt h (mk z) ↔ _root_.MeromorphicAt (h ∘ mk) z := by
   rw [← meromorphicAt_comp_iff_of_isLocalDiffeomorphAt (L.isLocalDiffeomorph_mk z),
     meromorphicAt_iff_meromorphicAt]
 
-/-- **Orders on the torus are orders of the pullback**: the order at the class of `z` of a function
-on the torus `ℂ / L` is the order at `z` of its pullback to `ℂ`. -/
+/-- *Orders on the torus are orders of the pullback*: the order at the class of {lean}`z` of a
+function on the torus $`\mathbb{C} / L` is the order at {lean}`z` of its pullback to $`\mathbb{C}`.
+-/
 theorem meromorphicOrderAt_mk (h : AddAction.orbitRel.Quotient L.lattice ℂ → ℂ) (z : ℂ) :
     meromorphicOrderAt h (mk z) = _root_.meromorphicOrderAt (h ∘ mk) z := by
   rw [← meromorphicOrderAt_comp_of_isLocalDiffeomorphAt (L.isLocalDiffeomorph_mk z),
     meromorphicOrderAt_eq_meromorphicOrderAt]
 
-/-- The projection `ℂ → ℂ / L` maps punctured neighbourhoods of `z` into punctured neighbourhoods
-of the class of `z`. -/
+/-- The projection $`\mathbb{C} \to \mathbb{C} / L` maps punctured neighbourhoods of {lean}`z` into
+punctured neighbourhoods of the class of {lean}`z`. -/
 theorem tendsto_mk_nhdsNE (z : ℂ) : Tendsto mk (𝓝[≠] z) (𝓝[≠] (mk z)) :=
   (L.isLocalDiffeomorph_mk.isLocalHomeomorph.map_nhdsNE_eq z).le
 
@@ -104,21 +113,21 @@ local notation "𝕋" L:max => AddAction.orbitRel.Quotient (PeriodPair.lattice L
 
 /-! ### Affine maps of complex tori -/
 
-/-- The map of complex tori `ℂ / Λ → ℂ / Λ'` induced by the affine map `z ↦ a z + b`, for
-`a Λ ⊆ Λ'`. -/
+/-- The map of complex tori $`\mathbb{C} / \Lambda \to \mathbb{C} / \Lambda'` induced by the affine
+map $`z \mapsto a z + b`, for $`a \Lambda \subseteq \Lambda'`. -/
 def affineTorusMap (a b : ℂ) (h : ∀ z ∈ L.lattice, a * z ∈ L'.lattice) :
     𝕋 L → 𝕋 L' :=
   Quotient.lift (fun z ↦ mk' (a * z + b)) fun z w hzw ↦ by
     rw [L'.lattice.orbitRelQuotient_mk_eq_mk_iff, add_sub_add_right_eq_sub, ← mul_sub]
     exact h _ (L.lattice.orbitRel_apply_iff_sub_mem.1 hzw)
 
-/-- The affine map of tori sends the class of `z` to the class of `a z + b`. -/
+/-- The affine map of tori sends the class of {lean}`z` to the class of {lean}`a * z + b`. -/
 @[simp]
 theorem affineTorusMap_mk (a b : ℂ) (h : ∀ z ∈ L.lattice, a * z ∈ L'.lattice) (z : ℂ) :
     affineTorusMap a b h (mk z) = mk' (a * z + b) :=
   (rfl)
 
-/-- The affine map with slope `1` and translation `0` is the identity. -/
+/-- The affine map with slope $`1` and translation $`0` is the identity. -/
 @[simp]
 theorem affineTorusMap_one_zero :
     affineTorusMap (L := L) 1 0 (fun z hz ↦ by simpa using hz) = id := by
@@ -136,8 +145,8 @@ theorem affineTorusMap_comp {L'' : PeriodPair} (a b c d : ℂ)
   induction x using Quotient.inductionOn with
   | _ z => simp only [Function.comp_apply, affineTorusMap_mk, mul_add, mul_assoc, add_assoc]
 
-/-- The affine map of tori is holomorphic, since the projections `ℂ → ℂ / Λ` are local
-biholomorphisms. -/
+/-- The affine map of tori is holomorphic, since the projections
+$`\mathbb{C} \to \mathbb{C} / \Lambda` are local biholomorphisms. -/
 theorem mdifferentiable_affineTorusMap (a b : ℂ) (h : ∀ z ∈ L.lattice, a * z ∈ L'.lattice) :
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (affineTorusMap a b h) := by
   intro x
@@ -146,7 +155,7 @@ theorem mdifferentiable_affineTorusMap (a b : ℂ) (h : ∀ z ∈ L.lattice, a *
   exact (L'.isLocalDiffeomorph_mk.mdifferentiable one_ne_zero _).comp z
     (((differentiable_id.const_mul a).add_const b) z).mdifferentiableAt
 
-/-- For `a ≠ 0` the affine map of tori is not constant. -/
+/-- For $`a \ne 0` the affine map of tori is not constant. -/
 theorem exists_affineTorusMap_ne {a : ℂ} (ha : a ≠ 0) (b : ℂ)
     (h : ∀ z ∈ L.lattice, a * z ∈ L'.lattice) :
     ∃ x₁ x₂, affineTorusMap a b h x₁ ≠ affineTorusMap a b h x₂ := by
@@ -155,7 +164,7 @@ theorem exists_affineTorusMap_ne {a : ℂ} (ha : a ≠ 0) (b : ℂ)
     mul_inv_cancel_left₀ ha, mul_zero, zero_add, add_sub_cancel_right]
   exact L'.ω₁_div_two_notMem_lattice
 
-/-- Translation by the class of `t` is the affine map of tori `z ↦ z + t`. -/
+/-- Translation by the class of {lean}`t` is the affine map of tori $`z \mapsto z + t`. -/
 theorem add_eq_affineTorusMap (t : ℂ) :
     (· + mk t) = affineTorusMap (L := L) 1 t fun z hz ↦ by simpa using hz :=
   funext fun x ↦ Quotient.inductionOn x fun z ↦ by
@@ -180,7 +189,7 @@ namespace IsEllipticFunction
 
 variable {f : ℂ → ℂ}
 
-/-- **An elliptic function descends to a meromorphic function on the torus** `ℂ / L`. -/
+/-- *An elliptic function descends to a meromorphic function on the torus* $`\mathbb{C} / L`. -/
 theorem meromorphicAt_orbitRelQuotientLift (hf : L.IsEllipticFunction f)
     (x : AddAction.orbitRel.Quotient L.lattice ℂ) :
     MeromorphicAt

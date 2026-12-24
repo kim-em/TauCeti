@@ -10,51 +10,56 @@ public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpo
 
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Abs
 import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Sqrt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The geometric mean of two positive elements
 
-For a strictly positive element `a` of a unital algebra carrying a continuous functional calculus
-and a nonnegative element `b`, the *geometric mean*
+For a strictly positive element $`a` of a unital algebra carrying a continuous functional calculus
+and a nonnegative element $`b`, the _geometric mean_
 
-`geometricMean a b = √a * √(√a⁻¹ * b * √a⁻¹) * √a`
+$`\operatorname{geometricMean}(a, b) = \sqrt{a} \cdot \sqrt{\sqrt{a}^{-1} \cdot b \cdot \sqrt{a}^{-1}} \cdot \sqrt{a}`
 
-is the unique nonnegative solution `x` of the Riccati equation `x * a⁻¹ * x = b`. For positive
-definite matrices, and for positive operators on a real Hilbert space, this is the classical
-geometric mean. The element `geometricMean a⁻¹ b`, characterised here as the unique nonnegative
-solution of `x * a * x = b`, is the linear map transporting a centred Gaussian law of covariance
-`a` to one of covariance `b`, that is, the linear Brenier map from a nondegenerate source Gaussian
-to a possibly degenerate target Gaussian.
+is the unique nonnegative solution $`x` of the Riccati equation $`x \cdot a^{-1} \cdot x = b`. For
+positive definite matrices, and for positive operators on a real Hilbert space, this is the
+classical geometric mean. The element $`\operatorname{geometricMean}(a^{-1}, b)`, characterised here
+as the unique nonnegative solution of $`x \cdot a \cdot x = b`, is the linear map transporting a
+centred Gaussian law of covariance $`a` to one of covariance $`b`, that is, the linear Brenier map
+from a nondegenerate source Gaussian to a possibly degenerate target Gaussian.
 
-The definition is phrased through Mathlib's `CFC.conjSqrt`, so all of the identities below reduce
-to associativity together with `CFC.sqrt_mul_sqrt_self` and the uniqueness of nonnegative square
-roots (`CFC.sqrt_unique`).
+The definition is phrased through Mathlib's {name}`CFC.conjSqrt`, so all of the identities below
+reduce to associativity together with {name}`CFC.sqrt_mul_sqrt_self` and the uniqueness of
+nonnegative square roots ({name}`CFC.sqrt_unique`).
 
 ## Main declarations
 
-* `TauCeti.geometricMean`: the geometric mean of two elements.
-* `TauCeti.geometricMean_eq_sqrt_mul_mul`: the explicit square-root formula.
-* `TauCeti.geometricMean_mul_ringInverse_mul_geometricMean`: it solves `x * a⁻¹ * x = b`.
-* `TauCeti.eq_geometricMean_of_mul_ringInverse_mul`: it is the only nonnegative solution.
-* `TauCeti.geometricMean_eq_iff`: the resulting characterisation.
-* `TauCeti.isStrictlyPositive_geometricMean_iff`: for strictly positive `a`, it is strictly
-  positive exactly when `b` is.
-* `TauCeti.geometricMean_comm`: the geometric mean is symmetric in its two arguments.
-* `TauCeti.geometricMean_ringInverse_ringInverse`: it commutes with inversion.
-* `TauCeti.geometricMean_add_geometricMean_le`: the arithmetic--geometric mean inequality.
-* `TauCeti.eq_geometricMean_ringInverse_of_mul_mul`: the transport form `x * a * x = b`.
-* `TauCeti.le_geometricMean_of_mul_ringInverse_mul_le` and
-  `IsStrictlyPositive.isGreatest_geometricMean_setOf_mul_ringInverse_mul_le`: in a C⋆-algebra,
-  the geometric mean lies above every self-adjoint `x` with `x * a⁻¹ * x ≤ b`, and it is the
-  greatest nonnegative such `x`.
+* {forward}`TauCeti.geometricMean`: the geometric mean of two elements.
+* {forward}`TauCeti.geometricMean_eq_sqrt_mul_mul`: the explicit square-root formula.
+* {forward}`TauCeti.geometricMean_mul_ringInverse_mul_geometricMean`: it solves
+  $`x \cdot a^{-1} \cdot x = b`.
+* {forward}`TauCeti.eq_geometricMean_of_mul_ringInverse_mul`: it is the only nonnegative solution.
+* {forward}`TauCeti.geometricMean_eq_iff`: the resulting characterisation.
+* {forward}`TauCeti.isStrictlyPositive_geometricMean_iff`: for strictly positive $`a`, it is
+  strictly positive exactly when $`b` is.
+* {forward}`TauCeti.geometricMean_comm`: the geometric mean is symmetric in its two arguments.
+* {forward}`TauCeti.geometricMean_ringInverse_ringInverse`: it commutes with inversion.
+* {forward}`TauCeti.geometricMean_add_geometricMean_le`: the arithmetic--geometric mean inequality.
+* {forward}`TauCeti.eq_geometricMean_ringInverse_of_mul_mul`: the transport form
+  $`x \cdot a \cdot x = b`.
+* {forward}`TauCeti.le_geometricMean_of_mul_ringInverse_mul_le` and
+  {forward}`IsStrictlyPositive.isGreatest_geometricMean_setOf_mul_ringInverse_mul_le`: in a
+  C⋆-algebra, the geometric mean lies above every self-adjoint $`x` with
+  $`x \cdot a^{-1} \cdot x \le b`, and it is the greatest nonnegative such $`x`.
 
 ## References
 
-* T. Ando, *Topics on operator inequalities*, Hokkaido University, 1978.
-* B. Simon, *Loewner's theorem on monotone matrix functions*, Springer, 2019, Prop. 36.7 and
+* T. Ando, _Topics on operator inequalities_, Hokkaido University, 1978.
+* B. Simon, _Loewner's theorem on monotone matrix functions_, Springer, 2019, Prop. 36.7 and
   Thm. 36.9.
 * W. Pusz and S. L. Woronowicz, *Functional calculus for sesquilinear forms and the purification
-  map*, Rep. Math. Phys. **8** (1975), 159--170.
+  map*, Rep. Math. Phys. *8* (1975), 159--170.
 -/
 
 public section
@@ -78,15 +83,17 @@ variable [SeparatelyContinuousMul A]
 theorem conjSqrt_nonneg (c : A) (hb : 0 ≤ b := by cfc_tac) : 0 ≤ conjSqrt c b := by
   simpa using conjSqrt_monotone (c := c) hb
 
-/-- A factor between two square-root conjugations by `c` moves inside a single conjugation by
-`c`, where it is itself conjugated by `c`. -/
+/-- A factor between two square-root conjugations by {lean}`c` moves inside a single conjugation by
+{lean}`c`, where it is itself conjugated by {lean}`c`. -/
 theorem conjSqrt_mul_mul_conjSqrt (c y w z : A) :
     conjSqrt c y * w * conjSqrt c z = conjSqrt c (y * conjSqrt c w * z) := by
   simp only [conjSqrt_apply, mul_assoc]
 
-/-- The geometric mean `geometricMean a b = √a * √(√a⁻¹ * b * √a⁻¹) * √a` of two elements of a
-unital algebra with a continuous functional calculus. The intended range of the definition is `a`
-strictly positive and `b` nonnegative; the value is `0` whenever `a` fails to be nonnegative. -/
+/-- The geometric mean
+$`\operatorname{geometricMean}(a, b) = \sqrt{a} \cdot \sqrt{\sqrt{a}^{-1} \cdot b \cdot \sqrt{a}^{-1}} \cdot \sqrt{a}`
+of two elements of a unital algebra with a continuous functional calculus. The intended range of the
+definition is {lean}`a` strictly positive and {lean}`b` nonnegative; the value is $`0` whenever
+{lean}`a` fails to be nonnegative. -/
 def geometricMean (a b : A) : A := conjSqrt a (sqrt (conjSqrt a⁻¹ʳ b))
 
 theorem geometricMean_def (a b : A) :
@@ -96,7 +103,7 @@ theorem geometricMean_def (a b : A) :
 theorem geometricMean_nonneg (a b : A) : 0 ≤ geometricMean a b :=
   conjSqrt_nonneg _ (sqrt_nonneg _)
 
-/-- Outside the intended range, the geometric mean takes the junk value `0`. -/
+/-- Outside the intended range, the geometric mean takes the junk value $`0`. -/
 theorem geometricMean_of_not_nonneg (ha : ¬0 ≤ a) (b : A) : geometricMean a b = 0 := by
   rw [geometricMean_def, conjSqrt_of_not_nonneg ha]
 
@@ -112,7 +119,7 @@ end SeparatelyContinuousMul
 
 variable [IsSemitopologicalRing A] [T2Space A]
 
-/-- The geometric mean written out through square roots rather than through `CFC.conjSqrt`. -/
+/-- The geometric mean written out through square roots rather than through {name}`CFC.conjSqrt`. -/
 theorem geometricMean_eq_sqrt_mul_mul (a b : A) :
     geometricMean a b = sqrt a * sqrt ((sqrt a)⁻¹ʳ * b * (sqrt a)⁻¹ʳ) * sqrt a := by
   rw [geometricMean_def, conjSqrt_apply, conjSqrt_apply, sqrt_ringInverse]
@@ -132,7 +139,8 @@ theorem geometricMean_self (ha : IsStrictlyPositive a := by cfc_tac) :
     geometricMean a a = a := by
   rw [geometricMean_def, conjSqrt_ringInverse_self a ha, sqrt_one, conjSqrt_one a ha.nonneg]
 
-/-- The geometric mean of `a` and `b` solves the Riccati equation `x * a⁻¹ * x = b`. -/
+/-- The geometric mean of {lean}`a` and {lean}`b` solves the Riccati equation
+$`x \cdot a^{-1} \cdot x = b`. -/
 theorem geometricMean_mul_ringInverse_mul_geometricMean (ha : IsStrictlyPositive a := by cfc_tac)
     (hb : 0 ≤ b := by cfc_tac) : geometricMean a b * a⁻¹ʳ * geometricMean a b = b := by
   have h1 : conjSqrt a a⁻¹ʳ = 1 := by
@@ -140,7 +148,7 @@ theorem geometricMean_mul_ringInverse_mul_geometricMean (ha : IsStrictlyPositive
   rw [geometricMean_def, conjSqrt_mul_mul_conjSqrt, h1, mul_one,
     sqrt_mul_sqrt_self _ (conjSqrt_nonneg _ hb), conjSqrt_conjSqrt_ringInverse a b ha]
 
-/-- The Riccati equation `x * a⁻¹ * x = b` has at most one nonnegative solution. -/
+/-- The Riccati equation $`x \cdot a^{-1} \cdot x = b` has at most one nonnegative solution. -/
 theorem eq_geometricMean_of_mul_ringInverse_mul (h : x * a⁻¹ʳ * x = b)
     (ha : IsStrictlyPositive a := by cfc_tac) (hx : 0 ≤ x := by cfc_tac) :
     x = geometricMean a b := by
@@ -150,8 +158,8 @@ theorem eq_geometricMean_of_mul_ringInverse_mul (h : x * a⁻¹ʳ * x = b)
   rw [geometricMean_def, sqrt_unique hy (conjSqrt_nonneg _ hx),
     conjSqrt_conjSqrt_ringInverse a x ha]
 
-/-- The geometric mean of `a` and `b` is characterised as the nonnegative solution of the Riccati
-equation `x * a⁻¹ * x = b`. -/
+/-- The geometric mean of {lean}`a` and {lean}`b` is characterised as the nonnegative solution of
+the Riccati equation $`x \cdot a^{-1} \cdot x = b`. -/
 theorem geometricMean_eq_iff (ha : IsStrictlyPositive a := by cfc_tac) (hb : 0 ≤ b := by cfc_tac)
     (hx : 0 ≤ x := by cfc_tac) : geometricMean a b = x ↔ x * a⁻¹ʳ * x = b :=
   ⟨fun h => h ▸ geometricMean_mul_ringInverse_mul_geometricMean ha hb,
@@ -162,8 +170,8 @@ theorem geometricMean_ringInverse_self (ha : IsStrictlyPositive a := by cfc_tac)
     geometricMean a a⁻¹ʳ = 1 :=
   (eq_geometricMean_of_mul_ringInverse_mul (by rw [one_mul, mul_one]) ha zero_le_one).symm
 
-/-- For strictly positive `a`, the geometric mean of `a` and `b` is strictly positive exactly when
-`b` is. -/
+/-- For strictly positive {lean}`a`, the geometric mean of {lean}`a` and {lean}`b` is strictly
+positive exactly when {lean}`b` is. -/
 @[simp, grind =]
 theorem isStrictlyPositive_geometricMean_iff (ha : IsStrictlyPositive a := by cfc_tac) :
     IsStrictlyPositive (geometricMean a b) ↔ IsStrictlyPositive b := by
@@ -171,7 +179,7 @@ theorem isStrictlyPositive_geometricMean_iff (ha : IsStrictlyPositive a := by cf
     ← isStrictlyPositive_conjSqrt_iff a⁻¹ʳ b ha.ringInverse]
   exact ⟨fun h => isUnit_sqrt_iff_isStrictlyPositive.mp h.isUnit, fun h => h.sqrt⟩
 
-/-- The inverse of the geometric mean conjugates `a` onto `b⁻¹`. -/
+/-- The inverse of the geometric mean conjugates {lean}`a` onto $`b^{-1}`. -/
 private theorem conjugate_geometricMean_ringInverse (ha : IsStrictlyPositive a)
     (hb : IsStrictlyPositive b) :
     (geometricMean a b)⁻¹ʳ * a * (geometricMean a b)⁻¹ʳ = b⁻¹ʳ := by
@@ -196,8 +204,8 @@ theorem geometricMean_ringInverse_ringInverse (ha : IsStrictlyPositive a := by c
   rw [inverse_inverse ha.isUnit]
   exact conjugate_geometricMean_ringInverse ha hb
 
-/-- The **arithmetic--geometric mean inequality** for positive elements:
-`geometricMean a b + geometricMean a b ≤ a + b`. -/
+/-- The *arithmetic--geometric mean inequality* for positive elements:
+{lean}`geometricMean a b + geometricMean a b ≤ a + b`. -/
 theorem geometricMean_add_geometricMean_le (ha : IsStrictlyPositive a := by cfc_tac)
     (hb : 0 ≤ b := by cfc_tac) : geometricMean a b + geometricMean a b ≤ a + b := by
   set c := conjSqrt a⁻¹ʳ b with hc
@@ -212,16 +220,16 @@ theorem geometricMean_add_geometricMean_le (ha : IsStrictlyPositive a := by cfc_
     _ ≤ conjSqrt a (1 + c) := by gcongr
     _ = a + b := by rw [map_add, conjSqrt_one a ha.nonneg, hc, conjSqrt_conjSqrt_ringInverse a b ha]
 
-/-- The **transport identity**: `geometricMean a⁻¹ b` solves `x * a * x = b`. Read through the
-covariances of two centred Gaussian laws, this is the linear Brenier map from the first to the
-second. -/
+/-- The *transport identity*: $`\operatorname{geometricMean}(a^{-1}, b)` solves
+$`x \cdot a \cdot x = b`. Read through the covariances of two centred Gaussian laws, this is the
+linear Brenier map from the first to the second. -/
 theorem geometricMean_ringInverse_mul_mul_geometricMean_ringInverse
     (ha : IsStrictlyPositive a := by cfc_tac) (hb : 0 ≤ b := by cfc_tac) :
     geometricMean a⁻¹ʳ b * a * geometricMean a⁻¹ʳ b = b := by
   have h := geometricMean_mul_ringInverse_mul_geometricMean ha.ringInverse hb
   rwa [inverse_inverse ha.isUnit] at h
 
-/-- The equation `x * a * x = b` has at most one nonnegative solution. -/
+/-- The equation $`x \cdot a \cdot x = b` has at most one nonnegative solution. -/
 theorem eq_geometricMean_ringInverse_of_mul_mul (h : x * a * x = b)
     (ha : IsStrictlyPositive a := by cfc_tac) (hx : 0 ≤ x := by cfc_tac) :
     x = geometricMean a⁻¹ʳ b := by
@@ -236,8 +244,9 @@ namespace TauCeti
 
 variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] {a b x : A}
 
-/-- **Maximality of the geometric mean.** In a C⋆-algebra, every self-adjoint `x` with
-`x * a⁻¹ * x ≤ b` lies below the geometric mean of `a` and `b`, for strictly positive `a`. -/
+/-- *Maximality of the geometric mean.* In a C⋆-algebra, every self-adjoint {lean}`x` with
+$`x \cdot a^{-1} \cdot x \le b` lies below the geometric mean of {lean}`a` and {lean}`b`, for
+strictly positive {lean}`a`. -/
 theorem le_geometricMean_of_mul_ringInverse_mul_le (h : x * a⁻¹ʳ * x ≤ b)
     (ha : IsStrictlyPositive a := by cfc_tac) (hx : IsSelfAdjoint x := by cfc_tac) :
     x ≤ geometricMean a b := by
@@ -264,9 +273,9 @@ open TauCeti
 
 variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] {a b : A}
 
-/-- **The geometric mean as a greatest element.** In a C⋆-algebra, for strictly positive `a` and
-nonnegative `b`, the geometric mean of `a` and `b` is the greatest nonnegative `x` with
-`x * a⁻¹ * x ≤ b`. -/
+/-- *The geometric mean as a greatest element.* In a C⋆-algebra, for strictly positive {lean}`a` and
+nonnegative {lean}`b`, the geometric mean of {lean}`a` and {lean}`b` is the greatest nonnegative
+$`x` with $`x \cdot a^{-1} \cdot x \le b`. -/
 theorem isGreatest_geometricMean_setOf_mul_ringInverse_mul_le
     (ha : IsStrictlyPositive a := by cfc_tac) (hb : 0 ≤ b := by cfc_tac) :
     IsGreatest {x | 0 ≤ x ∧ x * a⁻¹ʳ * x ≤ b} (geometricMean a b) :=

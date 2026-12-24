@@ -9,52 +9,57 @@ public import Mathlib.Analysis.SpecialFunctions.Bernstein
 public import Mathlib.Topology.ContinuousMap.Compact
 public import TauCeti.Analysis.Normed.Module.ModulusOfContinuity
 public import TauCeti.RingTheory.Polynomial.Bernstein.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantitative approximation by Bernstein polynomials
 
-Mathlib proves that the Bernstein approximations `Bₙ f` of a continuous function `f` on `[0, 1]`
-converge uniformly to `f` (`bernsteinApproximation_uniform`). This file makes that quantitative
-with Popoviciu's estimate `‖Bₙ f - f‖ ≤ (3/2) ω(f, 1/√n)` for `n ≥ 1`, where `ω` is the modulus
-of continuity `TauCeti.modulusOfContinuity`.
+Mathlib proves that the Bernstein approximations $`B_n f` of a continuous function $`f` on $`[0, 1]`
+converge uniformly to $`f` ({name}`bernsteinApproximation_uniform`). This file makes that
+quantitative with Popoviciu's estimate $`\|B_n f - f\| \le (3/2) \omega(f, 1/\sqrt{n})` for
+$`n \ge 1`, where $`\omega` is the modulus of continuity {name}`TauCeti.modulusOfContinuity`.
 
-The proof bounds `|f (k/n) - f x|` by `(1 + √n |x - k/n|) ω(f, 1/√n)`, sums against the
-Bernstein basis, which is a probability distribution on the nodes `k/n`, and bounds the first
-absolute moment `∑ₖ |x - k/n| bₙₖ(x)` by the square root of the variance `x (1 - x)/n ≤ 1/(4n)`.
+The proof bounds $`|f(k/n) - f(x)|` by $`(1 + \sqrt{n} |x - k/n|) \omega(f, 1/\sqrt{n})`, sums
+against the Bernstein basis, which is a probability distribution on the nodes $`k/n`, and bounds the
+first absolute moment $`\sum_k |x - k/n| b_{n,k}(x)` by the square root of the variance
+$`x (1 - x)/n \le 1/(4n)`.
 
-For a `K`-Lipschitz function the same first-moment bound gives `‖Bₙ f - f‖ ≤ K / (2√n)`. The
-Bernstein polynomials of a Lipschitz function also keep its Lipschitz constant: the derivative of
-`∑_{ν ≤ n} c ν • bₙ,ν` is `n` times the Bernstein sum of degree `n - 1` of the forward differences
-`c (ν + 1) - c ν` (`bernsteinPolynomial.derivative_sum_smul`), a convex combination of the
-difference quotients of the sampled function on `[0, 1]`. Transported to an interval `[a, b]`,
-this approximates a Lipschitz function uniformly on `[a, b]` by polynomials whose derivatives on
-`[a, b]` are bounded by its Lipschitz constant, the form in which polynomial functional calculus
-passes Lipschitz estimates for polynomials to Lipschitz functions.
+For a $`K`-Lipschitz function the same first-moment bound gives
+$`\|B_n f - f\| \le K / (2\sqrt{n})`. The Bernstein polynomials of a Lipschitz function also keep
+its Lipschitz constant: the derivative of $`\sum_{\nu \le n} c \nu \cdot b_n,\nu` is $`n` times the
+Bernstein sum of degree $`n - 1` of the forward differences $`c (\nu + 1) - c \nu`
+({name}`bernsteinPolynomial.derivative_sum_smul`), a convex combination of the difference quotients
+of the sampled function on $`[0, 1]`. Transported to an interval $`[a, b]`, this approximates a
+Lipschitz function uniformly on $`[a, b]` by polynomials whose derivatives on $`[a, b]` are bounded
+by its Lipschitz constant, the form in which polynomial functional calculus passes Lipschitz
+estimates for polynomials to Lipschitz functions.
 
 ## Main declarations
 
-* `TauCeti.sum_dist_mul_bernstein_le`: the first absolute moment of the Bernstein basis is at
-  most `1/(2√n)`.
-* `TauCeti.norm_bernsteinApproximation_sub_le`: Popoviciu's estimate.
-* `LipschitzWith.norm_bernsteinApproximation_sub_le`: `‖Bₙ f - f‖ ≤ K / (2√n)` for a
-  `K`-Lipschitz `f`.
-* `bernsteinPolynomial.abs_eval_derivative_sum_smul_le`: on `[0, 1]` the derivative of a Bernstein
-  sum of degree `n` is at most `n` times its largest coefficient difference.
-* `LipschitzOnWith.abs_eval_sum_smul_bernsteinPolynomial_sub_le`,
-  `LipschitzOnWith.abs_eval_derivative_sum_smul_bernsteinPolynomial_le`: the Bernstein polynomial
-  of a `K`-Lipschitz function on `[0, 1]` is `K / (2√n)`-close to it and has derivative at most
-  `K` there.
-* `LipschitzOnWith.exists_polynomial_abs_sub_le_and_abs_derivative_le`,
-  `LipschitzOnWith.exists_polynomial_tendstoUniformlyOn_and_abs_derivative_le`: a `K`-Lipschitz
-  function on `[a, b]` is a uniform limit on `[a, b]` of polynomials with derivative at most `K`
-  there, at the rate `K (b - a) / (2√n)`.
+* {forward}`TauCeti.sum_dist_mul_bernstein_le`: the first absolute moment of the Bernstein basis is
+  at most $`1/(2\sqrt{n})`.
+* {forward}`TauCeti.norm_bernsteinApproximation_sub_le`: Popoviciu's estimate.
+* {forward}`LipschitzWith.norm_bernsteinApproximation_sub_le`: $`\|B_n f - f\| \le K / (2\sqrt{n})`
+  for a $`K`-Lipschitz $`f`.
+* {forward}`bernsteinPolynomial.abs_eval_derivative_sum_smul_le`: on $`[0, 1]` the derivative of a
+  Bernstein sum of degree $`n` is at most $`n` times its largest coefficient difference.
+* {forward}`LipschitzOnWith.abs_eval_sum_smul_bernsteinPolynomial_sub_le`,
+  {forward}`LipschitzOnWith.abs_eval_derivative_sum_smul_bernsteinPolynomial_le`: the Bernstein
+  polynomial of a $`K`-Lipschitz function on $`[0, 1]` is $`K / (2\sqrt{n})`-close to it and has
+  derivative at most $`K` there.
+* {forward}`LipschitzOnWith.exists_polynomial_abs_sub_le_and_abs_derivative_le`,
+  {forward}`LipschitzOnWith.exists_polynomial_tendstoUniformlyOn_and_abs_derivative_le`: a
+  $`K`-Lipschitz function on $`[a, b]` is a uniform limit on $`[a, b]` of polynomials with
+  derivative at most $`K` there, at the rate $`K (b - a) / (2\sqrt{n})`.
 
 ## References
 
-* Qiyu Sun, *Elementary Approximation Theory*, lecture notes (2011), Theorem 3.6.1.
-* Tiberiu Popoviciu, *Sur l'approximation des fonctions convexes d'ordre supérieur*,
+* Qiyu Sun, _Elementary Approximation Theory_, lecture notes (2011), Theorem 3.6.1.
+* Tiberiu Popoviciu, _Sur l'approximation des fonctions convexes d'ordre supérieur_,
   Mathematica (Cluj) 10 (1935), 49–54.
-* G. G. Lorentz, *Bernstein Polynomials*, University of Toronto Press, 1953, Chapter 1
+* G. G. Lorentz, _Bernstein Polynomials_, University of Toronto Press, 1953, Chapter 1
   (derivatives of Bernstein polynomials and approximation of Lipschitz functions).
 -/
 
@@ -64,9 +69,9 @@ open scoped unitInterval NNReal Polynomial Topology
 
 namespace TauCeti
 
-/-- The first absolute moment of the Bernstein basis about `x` is at most `1/(2√n)`:
-`∑ₖ |k/n - x| bₙₖ(x) ≤ 1/(2√n)`. It is the square root of the bound `1/(4n)` on the variance
-`bernstein.variance`. -/
+/-- The first absolute moment of the Bernstein basis about {lean}`x` is at most $`1/(2\sqrt{n})`:
+$`\sum_k |k/n - x| b_{n,k}(x) \le 1/(2\sqrt{n})`. It is the square root of the bound $`1/(4n)` on
+the variance {name}`bernstein.variance`. -/
 theorem sum_dist_mul_bernstein_le {n : ℕ} (hn : n ≠ 0) (x : I) :
     ∑ k : Fin (n + 1), dist (bernstein.z k) x * bernstein n k x ≤ 1 / (2 * √n) := by
   set S := ∑ k : Fin (n + 1), dist (bernstein.z k) x * bernstein n k x
@@ -88,8 +93,8 @@ theorem sum_dist_mul_bernstein_le {n : ℕ} (hn : n ≠ 0) (x : I) :
       _ = 1 ^ 2 / (2 ^ 2 * n) := by ring
   exact (sq_le_sq₀ hS (by positivity)).1 hsq
 
-/-- **Popoviciu's estimate** for the rate of the Bernstein polynomials: for `f` continuous on
-`[0, 1]` and `n ≥ 1`, `‖Bₙ f - f‖ ≤ (3/2) ω(f, 1/√n)`. -/
+/-- *Popoviciu's estimate* for the rate of the Bernstein polynomials: for {lean}`f` continuous on
+$`[0, 1]` and $`n \ge 1`, $`\|B_n f - f\| \le (3/2) \omega(f, 1/\sqrt{n})`. -/
 theorem norm_bernsteinApproximation_sub_le (f : C(I, ℝ)) {n : ℕ} (hn : n ≠ 0) :
     ‖bernsteinApproximation n f - f‖ ≤ 3 / 2 * modulusOfContinuity f (1 / √n) := by
   have hω := modulusOfContinuity_nonneg f (1 / √n)
@@ -130,7 +135,8 @@ end TauCeti
 
 /-! ### Lipschitz functions and derivatives of Bernstein polynomials -/
 
-/-- For a `K`-Lipschitz function `f` on `[0, 1]` and `n ≥ 1`, `‖Bₙ f - f‖ ≤ K / (2√n)`. -/
+/-- For a {lean}`K`-Lipschitz function {lean}`f` on $`[0, 1]` and $`n \ge 1`,
+$`\|B_n f - f\| \le K / (2\sqrt{n})`. -/
 theorem LipschitzWith.norm_bernsteinApproximation_sub_le {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {f : C(I, E)} {K : ℝ≥0} (hf : LipschitzWith K f) {n : ℕ} (hn : n ≠ 0) :
     ‖bernsteinApproximation n f - f‖ ≤ K / (2 * √n) := by
@@ -150,14 +156,15 @@ theorem LipschitzWith.norm_bernsteinApproximation_sub_le {E : Type*} [NormedAddC
     _ ≤ K * (1 / (2 * √n)) := by gcongr; exact TauCeti.sum_dist_mul_bernstein_le hn x
     _ = K / (2 * √n) := mul_one_div _ _
 
-/-- The Bernstein basis function `bernstein n ν` on `[0, 1]` is the evaluation of the Bernstein
-basis polynomial `bₙ,ν`. -/
+/-- The Bernstein basis function {lean}`bernstein n ν` on $`[0, 1]` is the evaluation of the
+Bernstein basis polynomial $`b_n,\nu`. -/
 theorem TauCeti.bernstein_apply_eq_eval (n ν : ℕ) (x : I) :
     bernstein n ν x = (bernsteinPolynomial ℝ n ν).eval (x : ℝ) := by
   rw [bernstein, Polynomial.toContinuousMapOn_apply, Polynomial.toContinuousMap_apply]
 
-/-- On `[0, 1]` the derivative of a Bernstein sum `∑_{ν ≤ n} c ν • bₙ,ν` of degree `n` is at most
-`n L` in absolute value when consecutive coefficients differ by at most `L`. -/
+/-- On $`[0, 1]` the derivative of a Bernstein sum $`\sum_{\nu \le n} c \nu \cdot b_n,\nu` of degree
+{lean}`n` is at most {lean}`n * L` in absolute value when consecutive coefficients differ by at most
+{lean}`L`. -/
 theorem bernsteinPolynomial.abs_eval_derivative_sum_smul_le {n : ℕ} {c : ℕ → ℝ} {L : ℝ}
     (hc : ∀ ν < n, |c (ν + 1) - c ν| ≤ L) {x : ℝ} (hx : x ∈ Set.Icc (0 : ℝ) 1) :
     |(Polynomial.derivative
@@ -179,8 +186,9 @@ theorem bernsteinPolynomial.abs_eval_derivative_sum_smul_le {n : ℕ} {c : ℕ �
         exact mul_le_mul_of_nonneg_right (hc ν (by simpa using hν)) (hb ν)
     _ = L := by rw [← Finset.mul_sum, hsum, mul_one]
 
-/-- The Bernstein polynomial `∑_{ν ≤ n} f (ν / n) • bₙ,ν` of a function `f` that is `K`-Lipschitz on
-`[0, 1]` is within `K / (2√n)` of `f` on `[0, 1]`, for `n ≥ 1`. -/
+/-- The Bernstein polynomial $`\sum_{\nu \le n} f (\nu / n) \cdot b_n,\nu` of a function {lean}`f`
+that is {lean}`K`-Lipschitz on $`[0, 1]` is within $`K / (2\sqrt{n})` of {lean}`f` on $`[0, 1]`, for
+$`n \ge 1`. -/
 theorem LipschitzOnWith.abs_eval_sum_smul_bernsteinPolynomial_sub_le {f : ℝ → ℝ} {K : ℝ≥0}
     (hf : LipschitzOnWith K f (Set.Icc 0 1)) {n : ℕ} (hn : n ≠ 0) {x : ℝ}
     (hx : x ∈ Set.Icc (0 : ℝ) 1) :
@@ -200,9 +208,10 @@ theorem LipschitzOnWith.abs_eval_sum_smul_bernsteinPolynomial_sub_le {f : ℝ �
   exact ((bernsteinApproximation n g - g).norm_coe_le_norm _).trans
     (hf.to_restrict.norm_bernsteinApproximation_sub_le hn)
 
-/-- The Bernstein polynomial `∑_{ν ≤ n} f (ν / n) • bₙ,ν` of a function `f` that is `K`-Lipschitz on
-`[0, 1]` has derivative at most `K` in absolute value on `[0, 1]`: the derivative is a convex
-combination of the difference quotients of `f` at consecutive nodes. -/
+/-- The Bernstein polynomial $`\sum_{\nu \le n} f (\nu / n) \cdot b_n,\nu` of a function {lean}`f`
+that is {lean}`K`-Lipschitz on $`[0, 1]` has derivative at most {lean}`K` in absolute value on
+$`[0, 1]`: the derivative is a convex combination of the difference quotients of {lean}`f` at
+consecutive nodes. -/
 theorem LipschitzOnWith.abs_eval_derivative_sum_smul_bernsteinPolynomial_le {f : ℝ → ℝ}
     {K : ℝ≥0} (hf : LipschitzOnWith K f (Set.Icc 0 1)) (n : ℕ) {x : ℝ}
     (hx : x ∈ Set.Icc (0 : ℝ) 1) :
@@ -226,11 +235,11 @@ theorem LipschitzOnWith.abs_eval_derivative_sum_smul_bernsteinPolynomial_le {f :
     (c := fun ν : ℕ ↦ f (ν / n)) hc hx).trans_eq ?_
   field_simp
 
-/-- **Polynomial approximation of a Lipschitz function with controlled derivative.** A function
-`F` that is `K`-Lipschitz on `[a, b]` is the uniform limit on `[a, b]` of polynomials whose
-derivatives are bounded by `K` there, at the rate `K (b - a) / (2√n)`.
+/-- *Polynomial approximation of a Lipschitz function with controlled derivative.* A function
+{lean}`F` that is {lean}`K`-Lipschitz on $`[a, b]` is the uniform limit on $`[a, b]` of polynomials
+whose derivatives are bounded by {lean}`K` there, at the rate $`K (b - a) / (2\sqrt{n})`.
 
-The `n`-th polynomial is the Bernstein approximation of `F` on `[a, b]`. -/
+The $`n`-th polynomial is the Bernstein approximation of {lean}`F` on $`[a, b]`. -/
 theorem LipschitzOnWith.exists_polynomial_abs_sub_le_and_abs_derivative_le {F : ℝ → ℝ} {K : ℝ≥0}
     {a b : ℝ} (hF : LipschitzOnWith K F (Set.Icc a b)) :
     ∃ q : ℕ → ℝ[X],
@@ -278,8 +287,8 @@ theorem LipschitzOnWith.exists_polynomial_abs_sub_le_and_abs_derivative_le {F : 
     rw [hK] at h
     exact h.trans_eq (mul_comm _ _)
 
-/-- A function `F` that is `K`-Lipschitz on `[a, b]` is the uniform limit on `[a, b]` of a sequence
-of polynomials whose derivatives are bounded by `K` on `[a, b]`. -/
+/-- A function {lean}`F` that is {lean}`K`-Lipschitz on $`[a, b]` is the uniform limit on $`[a, b]`
+of a sequence of polynomials whose derivatives are bounded by {lean}`K` on $`[a, b]`. -/
 theorem LipschitzOnWith.exists_polynomial_tendstoUniformlyOn_and_abs_derivative_le {F : ℝ → ℝ}
     {K : ℝ≥0} {a b : ℝ} (hF : LipschitzOnWith K F (Set.Icc a b)) :
     ∃ q : ℕ → ℝ[X], TendstoUniformlyOn (fun n s ↦ (q n).eval s) F Filter.atTop (Set.Icc a b) ∧

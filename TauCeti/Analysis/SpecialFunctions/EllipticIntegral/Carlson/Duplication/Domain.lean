@@ -8,41 +8,46 @@ module
 public import TauCeti.Analysis.Complex.Sqrt
 public import TauCeti.Analysis.Complex.SlitPlane
 public import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slit-plane nodes in Carlson duplication
 
-Carlson's duplication transformation replaces each node `x` by `(x + λ) / 4`, where
-`λ = √x √y + √y √z + √z √x` uses principal square roots; this parameter is
-`Complex.carlsonDuplicationLambda`. The new nodes lie strictly in the slit plane, even if one
-original node is zero. The factorization `x + λ = (√x + √y) (√x + √z)` also respects principal
-complex powers: the two factors have positive real parts, so their arguments add without
-crossing the branch cut.
+Carlson's duplication transformation replaces each node $`x` by $`(x + \lambda) / 4`, where
+$`\lambda = \sqrt{x}\sqrt{y} + \sqrt{y}\sqrt{z} + \sqrt{z}\sqrt{x}` uses principal square roots;
+this parameter is {forward}`Complex.carlsonDuplicationLambda`. The new nodes lie strictly in the
+slit plane, even if one original node is zero. The factorization
+$`x + \lambda = (\sqrt{x} + \sqrt{y})(\sqrt{x} + \sqrt{z})` also respects principal complex powers:
+the two factors have positive real parts, so their arguments add without crossing the branch cut.
 
-These results place the transformed nodes in the domain of the slit-plane convergence and
-holomorphy API and split their principal powers over the factorization without a branch
-correction. The theorem for one node applies to the other two by permutation, using the
-symmetry of the parameter. The hypotheses are weaker than requiring all three original nodes
-in `slitPlane ∪ {0}` with at most one zero: it suffices that each of the pairs `(x, y)` and
-`(x, z)` contains a slit-plane node.
+These results place the transformed nodes in the domain of the slit-plane convergence and holomorphy
+API and split their principal powers over the factorization without a branch correction. The theorem
+for one node applies to the other two by permutation, using the symmetry of the parameter. The
+hypotheses are weaker than requiring all three original nodes in
+{forward_lean (ns := Complex)}`slitPlane ∪ {0}` with at most one zero: it suffices that each of the
+pairs $`(x, y)` and $`(x, z)` contains a slit-plane node.
 
-The parameter and factorization follow Bastiaan J Braams' Apache-2.0 `lean-codes`,
-`Carlson/Elliptic/Addition.lean` (commit `2b8cba1`), specifically `dupLambda` and
-`add_dupLambda`. The domain argument here also includes zero nodes.
+The parameter and factorization follow Bastiaan J Braams' Apache-2.0 lean-codes, file
+Carlson/Elliptic/Addition.lean (commit 2b8cba1), specifically the source's definition dupLambda and
+[add\_dupLambda][Addition-447]. The domain argument here also includes zero nodes.
 
 ## References
 
 * NIST DLMF §19.26, especially 19.26.18.
-* B. C. Carlson, *Computing elliptic integrals by duplication*, Numer. Math. 33 (1979), 1–16.
-* B. C. Carlson, *Special Functions of Applied Mathematics*, Chapter 9, §9.6.
+* B. C. Carlson, _Computing elliptic integrals by duplication_, Numer. Math. 33 (1979), 1–16.
+* B. C. Carlson, _Special Functions of Applied Mathematics_, Chapter 9, §9.6.
+
+[Addition-447]: https://github.com/bjbraams/lean-codes/blob/2b8cba1d020196cf18664614e15fb24dce0876e1/Carlson/Elliptic/Addition.lean#L447
 -/
 
 public section
 
 namespace Complex
 
-/-- Carlson's duplication parameter `√x √y + √y √z + √z √x`, with principal complex square
-roots. -/
+/-- Carlson's duplication parameter $`\sqrt{x} \sqrt{y} + \sqrt{y} \sqrt{z} + \sqrt{z} \sqrt{x}`,
+with principal complex square roots. -/
 noncomputable def carlsonDuplicationLambda (x y z : ℂ) : ℂ :=
   sqrt x * sqrt y + sqrt y * sqrt z + sqrt z * sqrt x
 
@@ -95,7 +100,7 @@ theorem carlson_duplication_node_mem_slitPlane (x : ℂ) {y z : ℂ}
     (add_carlsonDuplicationLambda_mem_slitPlane x hxy hxz) (by norm_num : (0 : ℝ) < 4)
 
 /-- Principal powers split across the factorization of a duplicated Carlson node, with no
-branch correction. In particular, `w = -1/2` gives the inverse square root of the duplicated
+branch correction. In particular, $`w = -1/2` gives the inverse square root of the duplicated
 node. -/
 theorem carlson_duplication_node_cpow (x : ℂ) {y z : ℂ}
     (hxy : x ∈ slitPlane ∨ y ∈ slitPlane) (hxz : x ∈ slitPlane ∨ z ∈ slitPlane) (w : ℂ) :

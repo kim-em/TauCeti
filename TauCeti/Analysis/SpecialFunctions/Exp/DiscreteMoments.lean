@@ -11,6 +11,8 @@ import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.SpecialFunctions.Exp.InvSubOne
 
+set_option doc.verso true
+
 /-!
 # Discrete exponential moments
 
@@ -24,8 +26,8 @@ open Real
 
 namespace TauCeti
 
-/-- The positive-index exponential moment of order `a ≥ 0` is summable, with a bound
-uniform in the positive scale `u`. -/
+/-- The positive-index exponential moment of order $`a \ge 0` is summable, with a bound
+uniform in the positive scale $`u`. -/
 theorem exists_summable_and_tsum_rpow_mul_exp_neg_le {a : ℝ} (ha : 0 ≤ a) :
     ∃ C > 0, ∀ u > 0,
       Summable (fun n : ℕ+ ↦ (n : ℝ) ^ a * exp (-(n * u))) ∧

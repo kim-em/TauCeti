@@ -9,25 +9,29 @@ public import Mathlib.Algebra.Module.ZLattice.Covolume
 public import TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair
 import Mathlib.Algebra.Module.ZLattice.Summable
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Covolume
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real Epstein zeta function of a lattice
 
-For a lattice `Λ ⊂ ℂ` of area `A = covolume Λ`, the real Epstein zeta function is
+For a lattice $`\Lambda \subset \mathbb{C}` of area $`A = \operatorname{covolume}(\Lambda)`, the
+real Epstein zeta function is
 
-`E(Λ, s) = ∑_{0 ≠ l ∈ Λ} (A / |l|²) ^ s`.
+$`E(\Lambda, s) = \sum_{0 \ne l \in \Lambda} \left(\frac{A}{|l|^2}\right)^s`.
 
-It only depends on the homothety class of `Λ`, and the series converges for `s > 1`. Its
-expansion at the pole `s = 1`, Kronecker's first limit formula, is
-`PeriodPair.tendsto_epsteinZeta_sub`.
+It only depends on the homothety class of $`\Lambda`, and the series converges for $`s > 1`. Its
+expansion at the pole $`s = 1`, Kronecker's first limit formula, is
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Elliptic.EpsteinZeta.LimitFormula")}`PeriodPair.tendsto_epsteinZeta_sub`.
 
 ## Main definitions and results
 
-* `PeriodPair.epsteinZeta`: the real Epstein zeta function `E(Λ, s)` of the lattice of a period
-  pair, normalised by its covolume.
-* `PeriodPair.epsteinZeta_eq_of_lattice_eq`, `PeriodPair.epsteinZeta_smul`: `E(Λ, s)` depends only
-  on the lattice, and only on its homothety class.
-* `PeriodPair.hasSum_epsteinZeta`: the series `E(Λ, s)` converges for `s > 1`.
+* {forward}`PeriodPair.epsteinZeta`: the real Epstein zeta function $`E(\Lambda, s)` of the lattice
+  of a period pair, normalised by its covolume.
+* {forward}`PeriodPair.epsteinZeta_eq_of_lattice_eq`, {forward}`PeriodPair.epsteinZeta_smul`:
+  $`E(\Lambda, s)` depends only on the lattice, and only on its homothety class.
+* {forward}`PeriodPair.hasSum_epsteinZeta`: the series $`E(\Lambda, s)` converges for $`s > 1`.
 -/
 
 public section
@@ -38,13 +42,14 @@ namespace PeriodPair
 
 variable (L : PeriodPair)
 
-/-- The **real Epstein zeta function** of the lattice `Λ` of a period pair, normalised by the
-covolume `A` of `Λ`: `E(Λ, s) = ∑_{l ∈ Λ} (A / |l|²) ^ s` for real `s`. The series converges for
-`s > 1` (`PeriodPair.hasSum_epsteinZeta`); the term at `l = 0` is `0 ^ s = 0` for `s ≠ 0`. -/
+/-- The *real Epstein zeta function* of the lattice $`\Lambda` of a period pair, normalised by the
+covolume $`A` of $`\Lambda`: $`E(\Lambda, s) = \sum_{l \in \Lambda} \left(\frac{A}{|l|^2}\right)^s`
+for real {lean}`s`. The series converges for $`s > 1` ({forward}`PeriodPair.hasSum_epsteinZeta`);
+the term at $`l = 0` is $`0^s = 0` for $`s \ne 0`. -/
 def epsteinZeta (s : ℝ) : ℝ :=
   ∑' l : L.lattice, (ZLattice.covolume L.lattice / ‖(l : ℂ)‖ ^ 2) ^ s
 
-/-- The defining series of `PeriodPair.epsteinZeta`. -/
+/-- The defining series of {name}`PeriodPair.epsteinZeta`. -/
 theorem epsteinZeta_def (s : ℝ) :
     L.epsteinZeta s = ∑' l : L.lattice, (ZLattice.covolume L.lattice / ‖(l : ℂ)‖ ^ 2) ^ s :=
   (rfl)
@@ -71,7 +76,7 @@ theorem epsteinZeta_smul (c : ℂˣ) : (c • L).epsteinZeta = L.epsteinZeta := 
   rw [LinearEquiv.coe_toEquiv, coe_latticeSMulEquiv, norm_mul, mul_pow, covolume_lattice_smul,
     mul_div_mul_left _ _ (by positivity)]
 
-/-- The series defining `PeriodPair.epsteinZeta L s` converges for `s > 1`. -/
+/-- The series defining {lean}`PeriodPair.epsteinZeta L s` converges for $`s > 1`. -/
 theorem hasSum_epsteinZeta {s : ℝ} (hs : 1 < s) :
     HasSum (fun l : L.lattice ↦ (ZLattice.covolume L.lattice / ‖(l : ℂ)‖ ^ 2) ^ s)
       (L.epsteinZeta s) := by

@@ -10,37 +10,45 @@ public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import TauCeti.RingTheory.Polynomial.Charlier
 import Mathlib.Algebra.CharP.Algebra
 import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonality and completeness of the Charlier polynomials
 
-For `a ≠ 0` in a complete normed division ring that is a normed `ℚ`-algebra, such as `ℝ` or
-`ℂ`, the Charlier polynomials `cₖ(x; a) = Polynomial.charlier a k` are orthogonal for the Poisson
-weight `aˣ / x!` on the natural numbers (DLMF 18.19 and 18.20.8):
+For $`a \ne 0` in a complete normed division ring that is a normed $`\mathbb{Q}`-algebra, such as
+$`\mathbb{R}` or $`\mathbb{C}`, the Charlier polynomials $`c_k(x; a)`, given by
+{name}`Polynomial.charlier` applied to $`a` and $`k`, are orthogonal for the Poisson weight
+$`a^x / x!` on the natural numbers (DLMF 18.19 and 18.20.8):
 
-`∑ₓ aˣ / x! cₖ(x; a) cₚ(x; a) = δₖₚ k! a⁻ᵏ eᵃ`.
+$`\sum_x \frac{a^x}{x!} c_k(x; a) c_p(x; a) = \delta_{kp} k! a^{-k} e^a`.
 
-For real `a > 0` the functions `x ↦ (aᵏ⁺ˣ e⁻ᵃ / (k! x!))^{1/2} cₖ(x; a)` are then an orthonormal
-family of `ℓ²(ℕ)`. By the duality `cₖ(x; a) = cₓ(k; a)` their matrix is symmetric, so its columns
-are orthonormal as well, and the family is a Hilbert basis of `ℓ²(ℕ)`.
+For real $`a > 0` the functions
+$`x \mapsto \left(\frac{a^{k+x} e^{-a}}{k! x!}\right)^{1/2} c_k(x; a)` are then an orthonormal
+family of $`\mathcal{l}^2(\mathbb{N})`. By the duality $`c_k(x; a) = c_x(k; a)` their matrix is
+symmetric, so its columns are orthonormal as well, and the family is a Hilbert basis of
+$`\mathcal{l}^2(\mathbb{N})`.
 
 ## Main results
 
-* `Polynomial.hasSum_charlier_mul_charlier`: the orthogonality relation, for `a ≠ 0`.
-* `Polynomial.charlier_orthogonality`: for real `a > 0`, the normalized orthogonality relation and
-  the Hilbert basis of `ℓ²(ℕ)`.
+* {forward}`Polynomial.hasSum_charlier_mul_charlier`: the orthogonality relation, for $`a \ne 0`.
+* {forward}`Polynomial.charlier_orthogonality`: for real $`a > 0`, the normalized orthogonality
+  relation and the Hilbert basis of $`\mathcal{l}^2(\mathbb{N})`.
 
 The orthogonality relation is proved by induction on the degree, from the dual recurrence
-`Polynomial.charlier_succ_eval_natCast_succ` and the forward difference
-`Polynomial.charlier_succ_eval_add_one`. The Hilbert basis is adapted from B. Braams, `lean-SFVK`
-(<https://github.com/bjbraams/lean-SFVK>), `SFVK/AffineHeisenberg/Charlier.lean`
-(`charlier_orthogonality`).
+{name}`Polynomial.charlier_succ_eval_natCast_succ` and the forward difference
+{name}`Polynomial.charlier_succ_eval_add_one`. The Hilbert basis is adapted from B. Braams,
+[lean-SFVK](https://github.com/bjbraams/lean-SFVK) ({url}`https://github.com/bjbraams/lean-SFVK`),
+the file SFVK/AffineHeisenberg/Charlier.lean
+({forward (full := Polynomial.charlier_orthogonality)}`charlier_orthogonality`).
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, 18.19 and 18.20.8, <https://dlmf.nist.gov/18>.
-* A. U. Klimyk and N. Ya. Vilenkin, *Representations of Lie Groups and Special Functions*, in
-  A. A. Kirillov (ed.), *Representation Theory and Noncommutative Harmonic Analysis II*,
+* NIST _Digital Library of Mathematical Functions_, 18.19 and 18.20.8,
+  {url}`https://dlmf.nist.gov/18`.
+* A. U. Klimyk and N. Ya. Vilenkin, _Representations of Lie Groups and Special Functions_, in
+  A. A. Kirillov (ed.), _Representation Theory and Noncommutative Harmonic Analysis II_,
   Encyclopaedia of Mathematical Sciences 59, Springer, 1995, Part II, Chapter 6, §1.4 (5)–(7),
   p. 239.
 -/
@@ -55,8 +63,8 @@ namespace Polynomial
 section Orthogonality
 
 /-- The Poisson weight shifts the dual recurrence of the Charlier polynomials onto the product:
-the sum of `aˣ / x! cₖ₊₁(x) g(x)` is the sum of `aˣ / x! cₖ(x) g(x)` minus the sum of
-`aˣ / x! cₖ(x) g(x + 1)`. -/
+the sum of $`a^x / x! c_{k+1}(x) g(x)` is the sum of $`a^x / x! c_k(x) g(x)` minus the sum of
+$`a^x / x! c_k(x) g(x + 1)`. -/
 private theorem hasSum_charlier_succ_mul {𝕂 : Type*} [NormedDivisionRing 𝕂] [CharZero 𝕂]
     {a : 𝕂} (ha : a ≠ 0) (k : ℕ) {g : ℕ → 𝕂} {s t : 𝕂}
     (hs : HasSum (fun x : ℕ => a ^ x / x ! * (charlier a k).eval (x : 𝕂) * g x) s)
@@ -83,9 +91,9 @@ private theorem hasSum_charlier_succ_mul {𝕂 : Type*} [NormedDivisionRing 𝕂
 
 variable {𝕂 : Type*} [NormedDivisionRing 𝕂] [NormedAlgebra ℚ 𝕂]
 
-/-- **Orthogonality of the Charlier polynomials.** For `a ≠ 0` in a complete normed division ring
-that is a normed `ℚ`-algebra, such as `ℝ` or `ℂ`, `∑ₓ aˣ / x! cₖ(x; a) cₚ(x; a)` is `k! a⁻ᵏ eᵃ`
-if `k = p` and `0` otherwise. -/
+/-- *Orthogonality of the Charlier polynomials.* For $`a \ne 0` in a complete normed division ring
+that is a normed $`\mathbb{Q}`-algebra, such as $`\mathbb{R}` or $`\mathbb{C}`,
+$`\sum_x \frac{a^x}{x!} c_k(x; a) c_p(x; a)` is $`k! a^{-k} e^a` if $`k = p` and $`0` otherwise. -/
 theorem hasSum_charlier_mul_charlier [CompleteSpace 𝕂] {a : 𝕂} (ha : a ≠ 0) (k p : ℕ) :
     HasSum (fun x : ℕ => a ^ x / x ! * (charlier a k).eval (x : 𝕂) * (charlier a p).eval (x : 𝕂))
       (if k = p then k ! * (a ^ k)⁻¹ * NormedSpace.exp a else 0) := by
@@ -133,8 +141,9 @@ section Real
 
 open Real
 
-/-- The products of the normalized Charlier functions `(aᵏ⁺ˣ e⁻ᵃ / (k! x!))^{1/2} cₖ(x; a)` of
-degrees `k` and `p` sum to `1` if `k = p` and to `0` otherwise, for real `a > 0`. -/
+/-- The products of the normalized Charlier functions
+$`\left(\frac{a^{k+x} e^{-a}}{k! x!}\right)^{1/2} c_k(x; a)` of degrees {lean}`k` and {lean}`p` sum
+to $`1` if $`k = p` and to $`0` otherwise, for real $`a > 0`. -/
 private theorem hasSum_sqrt_mul_charlier_mul {a : ℝ} (ha : 0 < a) (k p : ℕ) :
     HasSum (fun x : ℕ => (√(a ^ (k + x) * exp (-a) / (k ! * x !)) * (charlier a k).eval (x : ℝ)) *
       (√(a ^ (p + x) * exp (-a) / (p ! * x !)) * (charlier a p).eval (x : ℝ)))
@@ -160,9 +169,10 @@ private theorem hasSum_sqrt_mul_charlier_mul {a : ℝ} (ha : 0 < a) (k p : ℕ) 
       field_simp
     · simp
 
-/-- **Orthogonality and completeness of the Charlier polynomials.** For real `a > 0`,
-`(aᵏ e⁻ᵃ / k!) ∑ₓ (aˣ / x!) cₖ(x; a) cₚ(x; a)` is `1` if `k = p` and `0` otherwise, and the
-functions `x ↦ (aᵏ⁺ˣ e⁻ᵃ / (k! x!))^{1/2} cₖ(x; a)` are a Hilbert basis of `ℓ²(ℕ)`. -/
+/-- *Orthogonality and completeness of the Charlier polynomials.* For real $`a > 0`,
+$`\frac{a^k e^{-a}}{k!} \sum_x \frac{a^x}{x!} c_k(x; a) c_p(x; a)` is $`1` if $`k = p` and $`0`
+otherwise, and the functions $`x \mapsto \left(\frac{a^{k+x} e^{-a}}{k! x!}\right)^{1/2} c_k(x; a)`
+are a Hilbert basis of $`\mathcal{l}^2(\mathbb{N})`. -/
 theorem charlier_orthogonality (a : ℝ) (ha : 0 < a) :
     (∀ k p : ℕ, HasSum (fun x : ℕ => a ^ k * exp (-a) / k ! *
         (a ^ x / x ! * (charlier a k).eval (x : ℝ) * (charlier a p).eval (x : ℝ)))

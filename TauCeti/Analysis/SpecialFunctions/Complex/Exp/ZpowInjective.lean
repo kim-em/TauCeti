@@ -7,25 +7,28 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.Real.Pi.Irrational
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integer powers of `e^{i}` are pairwise distinct
+# The integer powers of $`e^i` are pairwise distinct
 
-An equality `e^{i m} = e^{i n}` of integer powers of `e^{i}` says that `m - n` is an integer
-multiple of `2π`. Since `π` is irrational, this forces `m = n`
-(`Complex.exp_I_zpow_injective`). So `e^{i}` is not a root of unity, and it separates any family
-of characters `z ↦ z ^ n`, `n ∈ ℤ`, of the circle at once.
+An equality $`e^{i m} = e^{i n}` of integer powers of $`e^i` says that $`m - n` is an integer
+multiple of $`2\pi`. Since $`\pi` is irrational, this forces $`m = n`
+({forward}`Complex.exp_I_zpow_injective`). So $`e^i` is not a root of unity, and it separates any
+family of characters $`z \mapsto z^n`, $`n \in \mathbb{Z}`, of the circle at once.
 
 ## Main results
 
-* `Complex.exp_I_zpow_injective`: the integer powers of `e^{i}` are pairwise distinct.
+* {forward}`Complex.exp_I_zpow_injective`: the integer powers of $`e^i` are pairwise distinct.
 -/
 
 public section
 
 namespace Complex
 
-/-- **The integer powers of `e^{i}` are pairwise distinct**, since `π` is irrational. -/
+/-- *The integer powers of $`e^i` are pairwise distinct*, since $`\pi` is irrational. -/
 theorem exp_I_zpow_injective : Function.Injective fun n : ℤ ↦ exp I ^ n := by
   intro m n h
   simp only [← exp_intCast_mul] at h

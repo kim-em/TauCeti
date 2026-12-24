@@ -19,129 +19,147 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler's beta integrals, in real-valued form
 
-Mathlib defines Euler's beta function `ProbabilityTheory.beta` by the Gamma quotient, and proves
-that it is the value of `Complex.betaIntegral`, the complex-valued interval integral of
-`t ^ (a - 1) * (1 - t) ^ (b - 1)` over `[0, 1]`. This file records the real-variable facts about
-the real-valued beta integrand `t ^ (a - 1) * (1 - t) ^ (b - 1)` that a real-analysis consumer
-needs: its interval integrability between any two real points, the value `Β(a, b)` of its
-integral over `[0, 1]`, the derivative of the kernel `t ^ a * (1 - t) ^ b` it primitivises, and
-the splitting of the integrand that raises the second parameter by one. Two parameter identities
-for `Β` itself — symmetry and the unit step in the first parameter — are recorded alongside.
+Mathlib defines Euler's beta function {name}`ProbabilityTheory.beta` by the Gamma quotient, and
+proves that it is the value of {name}`Complex.betaIntegral`, the complex-valued interval integral of
+$`t^{a - 1} \cdot (1 - t)^{b - 1}` over $`[0, 1]`. This file records the real-variable facts about
+the real-valued beta integrand $`t^{a - 1} \cdot (1 - t)^{b - 1}` that a real-analysis consumer
+needs: its interval integrability between any two real points, the value $`\mathrm{B}(a, b)` of its
+integral over $`[0, 1]`, the derivative of the kernel $`t^a \cdot (1 - t)^b` it primitivises, and
+the splitting of the integrand that raises the second parameter by one. Two parameter identities for
+{forward_lean}`Β` itself — symmetry and the unit step in the first parameter — are recorded
+alongside.
 
-It also records Euler's *second* beta integral, the half-line form
-`∫ x in Ioi 0, x ^ (a - 1) * (1 + x) ^ (-(a + b)) = Β(a, b)`, together with its integrability
-statement, and specialises it to the Cauchy-type kernel `(1 + x ^ 2) ^ (-s)` on the whole line.
+It also records Euler's _second_ beta integral, the half-line form
+$`\int_{(0, \infty)} x^{a - 1} \cdot (1 + x)^{-(a + b)} \, dx = \mathrm{B}(a, b)`, together with its
+integrability statement, and specialises it to the Cauchy-type kernel $`(1 + x^2)^{-s}` on the whole
+line.
 
 These are the analytic prerequisites of
-`TauCeti/Analysis/SpecialFunctions/IncompleteBeta/Basic.lean`;
-`TauCeti/Probability/Distributions/Beta/Basic.lean` uses the beta integral for its moment formula,
-and `TauCeti/Probability/Distributions/StudentT/Basic.lean` normalizes its density with the
-`(1 + x ^ 2) ^ (-s)` form of the second integral. See
-`TauCeti.Analysis.SpecialFunctions.Integrals.RationalMellin` for the rational Mellin integrals.
+{module -checked}`TauCeti.Analysis.SpecialFunctions.IncompleteBeta.Basic`;
+{module -checked}`TauCeti.Probability.Distributions.Beta.Basic` uses the beta integral for its
+moment formula, and {module -checked}`TauCeti.Probability.Distributions.StudentT.Basic` normalizes
+its density with the $`(1 + x^2)^{-s}` form of the second integral. See
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Integrals.RationalMellin` for the rational
+Mellin integrals.
 
 ## Main results
 
-* `BoundedContinuousFunction.continuous_integral_rpow_mul_one_sub_rpow_mul` — the beta kernel
-  integral against a bounded continuous function is continuous in the two positive shapes;
-* `ProbabilityTheory.continuous_one_div_beta` — `1 / Β(a, b)` is continuous in the two positive
-  shapes;
-* `TauCeti.intervalIntegrable_rpow_mul_one_sub_rpow` — interval integrability of the beta
+* {forward}`BoundedContinuousFunction.continuous_integral_rpow_mul_one_sub_rpow_mul` — the beta
+  kernel integral against a bounded continuous function is continuous in the two positive shapes;
+* {forward}`ProbabilityTheory.continuous_one_div_beta` — $`1 / \mathrm{B}(a, b)` is continuous in
+  the two positive shapes;
+* {forward}`TauCeti.intervalIntegrable_rpow_mul_one_sub_rpow` — interval integrability of the beta
   integrand between any two real points, and
-  `TauCeti.intervalIntegrable_rpow_neg_mul_one_sub_rpow_neg` — the same on `[0, 1]` for the
-  weakly singular kernel `t ^ (-b) * (1 - t) ^ (-a)` with `a, b < 1`;
-* `TauCeti.intervalIntegrable_abs_sub_rpow_mul_abs_sub_rpow` — interval integrability of a product
-  of two power singularities `|x - p| ^ α * |x - q| ^ β` with exponents greater than `-1`;
-* `TauCeti.integrableOn_rpow_mul_one_sub_rpow_iff` — the sharp integrability criterion at both
-  endpoints of the unit interval;
-* `TauCeti.integral_rpow_mul_one_sub_rpow` — Euler's beta integral,
-  `∫ t in 0..1, t ^ (a - 1) * (1 - t) ^ (b - 1) = Β(a, b)`;
-* `TauCeti.integrableOn_Ioo_sub_rpow_mul_sub_rpow` and
-  `TauCeti.integral_Ioo_sub_rpow_mul_sub_rpow` — the beta integral on an arbitrary interval,
-  `∫ v in (c, w), (v - c) ^ (a - 1) * (w - v) ^ (b - 1) = Β(a, b) (w - c) ^ (a + b - 1)`,
-  obtained by the affine substitution `v = c + (w - c) u`;
-* `TauCeti.hasDerivAt_rpow_mul_one_sub_rpow` — the derivative of `t ^ a * (1 - t) ^ b`;
-* `TauCeti.integral_rpow_mul_one_sub_rpow_add_one_right` — raising the second parameter by one
-  splits the integral as a difference;
-* `TauCeti.mul_beta_sub_add_one`, `TauCeti.mul_beta_sub` — the coefficient identities
-  `p Β(p - s, s + 1) = Γ(s + 1) Γ(p - s) / Γ(p) = s Β(s, p - s)`;
-* `TauCeti.gamma_add_one_mul_gamma_sub_div_gamma_pos` — positivity of that coefficient for
-  `0 < s < p`, and `TauCeti.gamma_one_add_one_mul_gamma_sub_one_div_gamma` — its value
-  `(p - 1)⁻¹` at `s = 1`;
-* `TauCeti.intervalIntegrable_one_sub_rpow_rpow` and `TauCeti.integral_one_sub_rpow_rpow` — the
-  power-substituted form `∫ t in 0..1, (1 - t ^ p) ^ (b - 1) = Β(p⁻¹, b) / p` of the beta
-  integral, obtained by substituting `u = t ^ p`;
-* `TauCeti.integrableOn_Ioo_one_sub_sq_rpow` and
-  `TauCeti.integral_Ioo_one_sub_sq_rpow` — integrability and the value of the symmetric form
-  `∫ x in (-1, 1), (1 - x²) ^ (a - 1) = Β(1/2, a)`;
-* `TauCeti.integrableOn_rpow_mul_one_add_rpow_iff` and
-  `TauCeti.integral_rpow_mul_one_add_rpow` — Euler's second beta integral and its sharp
+  {forward}`TauCeti.intervalIntegrable_rpow_neg_mul_one_sub_rpow_neg` — the same on $`[0, 1]` for
+  the weakly singular kernel $`t^{-b} \cdot (1 - t)^{-a}` with $`a, b < 1`;
+* {forward}`TauCeti.intervalIntegrable_abs_sub_rpow_mul_abs_sub_rpow` — interval integrability of a
+  product of two power singularities $`|x - p|^{\alpha} \cdot |x - q|^{\beta}` with exponents
+  greater than $`-1`;
+* {forward}`TauCeti.integrableOn_rpow_mul_one_sub_rpow_iff` — the sharp integrability criterion at
+  both endpoints of the unit interval;
+* {forward}`TauCeti.integral_rpow_mul_one_sub_rpow` — Euler's beta integral,
+  $`\int_0^1 t^{a - 1} \cdot (1 - t)^{b - 1} \, dt = \mathrm{B}(a, b)`;
+* {forward}`TauCeti.integrableOn_Ioo_sub_rpow_mul_sub_rpow` and
+  {forward}`TauCeti.integral_Ioo_sub_rpow_mul_sub_rpow` — the beta integral on an arbitrary
+  interval,
+  $`\int_{(c, w)} (v - c)^{a - 1} \cdot (w - v)^{b - 1} \, dv = \mathrm{B}(a, b) (w - c)^{a + b - 1}`,
+  obtained by the affine substitution $`v = c + (w - c) u`;
+* {forward}`TauCeti.hasDerivAt_rpow_mul_one_sub_rpow` — the derivative of $`t^a \cdot (1 - t)^b`;
+* {forward}`TauCeti.integral_rpow_mul_one_sub_rpow_add_one_right` — raising the second parameter by
+  one splits the integral as a difference;
+* {forward}`TauCeti.mul_beta_sub_add_one`, {forward}`TauCeti.mul_beta_sub` — the coefficient
+  identities
+  $`p \mathrm{B}(p - s, s + 1) = \Gamma(s + 1) \Gamma(p - s) / \Gamma(p) = s \mathrm{B}(s, p - s)`;
+* {forward}`TauCeti.gamma_add_one_mul_gamma_sub_div_gamma_pos` — positivity of that coefficient for
+  $`0 < s < p`, and {forward}`TauCeti.gamma_one_add_one_mul_gamma_sub_one_div_gamma` — its value
+  $`(p - 1)^{-1}` at $`s = 1`;
+* {forward}`TauCeti.intervalIntegrable_one_sub_rpow_rpow` and
+  {forward}`TauCeti.integral_one_sub_rpow_rpow` — the power-substituted form
+  $`\int_0^1 (1 - t^p)^{b - 1} \, dt = \mathrm{B}(p^{-1}, b) / p` of the beta integral, obtained by
+  substituting $`u = t^p`;
+* {forward}`TauCeti.integrableOn_Ioo_one_sub_sq_rpow` and
+  {forward}`TauCeti.integral_Ioo_one_sub_sq_rpow` — integrability and the value of the symmetric
+  form $`\int_{(-1, 1)} (1 - x^2)^{a - 1} \, dx = \mathrm{B}(1/2, a)`;
+* {forward}`TauCeti.integrableOn_rpow_mul_one_add_rpow_iff` and
+  {forward}`TauCeti.integral_rpow_mul_one_add_rpow` — Euler's second beta integral and its sharp
   integrability criterion,
-  `∫ x in Ioi 0, x ^ (a - 1) * (1 + x) ^ (-(a + b)) = Β(a, b)`;
-* `TauCeti.integrableOn_rpow_mul_one_add_rpow_mul_exp` — with an exponential damping factor the
-  half-line integrand `t ^ (σ - 1) * (1 + t) ^ r * exp (-(η t))` is integrable for every real `r`,
-  when `0 < σ` and `0 < η`;
-* `TauCeti.integral_rpow_mul_one_add_sq_rpow` — the radial form
-  `∫ y in Ioi 0, y ^ (s - 1) * (1 + y ^ 2) ^ (-r / 2) = Β(s / 2, (r - s) / 2) / 2` of the second
-  integral, obtained by substituting `u = y ^ 2`;
-* `TauCeti.inv_sq_smul_rpow_mul_one_add_rpow` — the change-of-variables identity relating the first
-  and second beta-integral kernels under the chart `u ↦ u / (1 - u)`;
-* `TauCeti.integrable_one_add_sq_rpow`, `TauCeti.integral_one_add_sq_rpow`,
-  `TauCeti.integrable_one_add_sq_div_rpow`, and `TauCeti.integral_one_add_sq_div_rpow` — the
-  Cauchy-type kernel `(1 + x ^ 2 / ν) ^ (-s)` is integrable on the line for `0 < ν` and
-  `1 / 2 < s`, with total mass `√ν * Β(1 / 2, s - 1 / 2)`;
-* `TauCeti.lintegral_ofReal_one_add_sq_rpow` and `TauCeti.lintegral_ofReal_one_add_sq_rpow_lt_top`
-  — for `1 / 2 < s` the lower integral of `(1 + x ^ 2) ^ (-s)` is the finite value of its integral;
-* `TauCeti.integrable_sq_add_sq_rpow` and `TauCeti.integral_sq_add_sq_rpow` — the Cauchy-type
-  kernel `(x ^ 2 + b ^ 2) ^ (-s)` is integrable on the line for `b ≠ 0` and `1 / 2 < s`, with
-  total mass `|b| ^ (1 - 2 s) * Β(1 / 2, s - 1 / 2)`;
-* `ProbabilityTheory.beta_comm` — symmetry of `Β`;
-* `ProbabilityTheory.beta_one_half_left_eq_two_rpow_mul_beta_self` — Legendre's duplication
-  formula as a relation between `Β(1/2, a)` and `Β(a, a)`;
-* `ProbabilityTheory.beta_one_half_one_half` — the value `Β(1/2, 1/2) = π`;
-* `ProbabilityTheory.beta_one_half_mul_beta_sub_one` — by the duplication formula,
-  `Β(1/2, s - 1/2) Β(s - 1, s) = π / ((s - 1) 4 ^ (s - 1))` for `s > 1`;
-* `ProbabilityTheory.beta_one_right_of_forall_ne`, `ProbabilityTheory.beta_one_left_of_forall_ne`
-  — the values `Β(a, 1) = Β(1, a) = 1 / a` for `a` not a negative integer, with the simp forms
-  `ProbabilityTheory.beta_one_right` and `ProbabilityTheory.beta_one_left` for `0 ≤ a`;
-* `ProbabilityTheory.beta_add_one_left` — the unit step `Β(a + 1, b) = a / (a + b) * Β(a, b)`,
-  and `ProbabilityTheory.beta_add_one_right`, the same step in the second parameter;
-* `ProbabilityTheory.beta_add_one_sub_one_div` and `ProbabilityTheory.beta_add_two_sub_two_div` —
-  the ratios `Β(a + 1, b - 1) / Β(a, b) = a / (b - 1)` and
-  `Β(a + 2, b - 2) / Β(a, b) = a (a + 1) / ((b - 1) (b - 2))`;
-* `ProbabilityTheory.beta_three_halves_three_halves` — the value `Β(3/2, 3/2) = π / 8`.
-* `ProbabilityTheory.tendsto_natCast_mul_beta_atTop` — `n Β(n, s) → 0` along the natural numbers
-  for `s > 1`;
-* `ProbabilityTheory.natCast_mul_beta_natCast_inv_eq_choose` — the binomial coefficient
-  `(m * Β(m, n))⁻¹ = (n + m - 1).choose m` at natural parameters with `m > 0`.
+  $`\int_{(0, \infty)} x^{a - 1} \cdot (1 + x)^{-(a + b)} \, dx = \mathrm{B}(a, b)`;
+* {forward}`TauCeti.integrableOn_rpow_mul_one_add_rpow_mul_exp` — with an exponential damping factor
+  the half-line integrand $`t^{\sigma - 1} \cdot (1 + t)^r \cdot \exp(-(\eta t))` is integrable for
+  every real $`r`, when $`0 < \sigma` and $`0 < \eta`;
+* {forward}`TauCeti.integral_rpow_mul_one_add_sq_rpow` — the radial form
+  $`\int_{(0, \infty)} y^{s - 1} \cdot (1 + y^2)^{-r / 2} \, dy = \mathrm{B}(s / 2, (r - s) / 2) / 2`
+  of the second integral, obtained by substituting $`u = y^2`;
+* {forward}`TauCeti.inv_sq_smul_rpow_mul_one_add_rpow` — the change-of-variables identity relating
+  the first and second beta-integral kernels under the chart $`u \mapsto u / (1 - u)`;
+* {forward}`TauCeti.integrable_one_add_sq_rpow`, {forward}`TauCeti.integral_one_add_sq_rpow`,
+  {forward}`TauCeti.integrable_one_add_sq_div_rpow`, and
+  {forward}`TauCeti.integral_one_add_sq_div_rpow` — the Cauchy-type kernel $`(1 + x^2 / \nu)^{-s}`
+  is integrable on the line for $`0 < \nu` and $`1 / 2 < s`, with total mass
+  $`\sqrt{\nu} \cdot \mathrm{B}(1 / 2, s - 1 / 2)`;
+* {forward}`TauCeti.lintegral_ofReal_one_add_sq_rpow` and
+  {forward}`TauCeti.lintegral_ofReal_one_add_sq_rpow_lt_top` — for $`1 / 2 < s` the lower integral
+  of $`(1 + x^2)^{-s}` is the finite value of its integral;
+* {forward}`TauCeti.integrable_sq_add_sq_rpow` and {forward}`TauCeti.integral_sq_add_sq_rpow` — the
+  Cauchy-type kernel $`(x^2 + b^2)^{-s}` is integrable on the line for $`b \ne 0` and $`1 / 2 < s`,
+  with total mass $`|b|^{1 - 2 s} \cdot \mathrm{B}(1 / 2, s - 1 / 2)`;
+* {forward}`ProbabilityTheory.beta_comm` — symmetry of {forward_lean}`Β`;
+* {forward}`ProbabilityTheory.beta_one_half_left_eq_two_rpow_mul_beta_self` — Legendre's duplication
+  formula as a relation between $`\mathrm{B}(1/2, a)` and $`\mathrm{B}(a, a)`;
+* {forward}`ProbabilityTheory.beta_one_half_one_half` — the value $`\mathrm{B}(1/2, 1/2) = \pi`;
+* {forward}`ProbabilityTheory.beta_one_half_mul_beta_sub_one` — by the duplication formula,
+  $`\mathrm{B}(1/2, s - 1/2) \mathrm{B}(s - 1, s) = \pi / ((s - 1) 4^{s - 1})` for $`s > 1`;
+* {forward}`ProbabilityTheory.beta_one_right_of_forall_ne`,
+  {forward}`ProbabilityTheory.beta_one_left_of_forall_ne` — the values
+  $`\mathrm{B}(a, 1) = \mathrm{B}(1, a) = 1 / a` for $`a` not a negative integer, with the simp
+  forms {forward}`ProbabilityTheory.beta_one_right` and {forward}`ProbabilityTheory.beta_one_left`
+  for $`0 \le a`;
+* {forward}`ProbabilityTheory.beta_add_one_left` — the unit step
+  $`\mathrm{B}(a + 1, b) = a / (a + b) \cdot \mathrm{B}(a, b)`, and
+  {forward}`ProbabilityTheory.beta_add_one_right`, the same step in the second parameter;
+* {forward}`ProbabilityTheory.beta_add_one_sub_one_div` and
+  {forward}`ProbabilityTheory.beta_add_two_sub_two_div` — the ratios
+  $`\mathrm{B}(a + 1, b - 1) / \mathrm{B}(a, b) = a / (b - 1)` and
+  $`\mathrm{B}(a + 2, b - 2) / \mathrm{B}(a, b) = a (a + 1) / ((b - 1) (b - 2))`;
+* {forward}`ProbabilityTheory.beta_three_halves_three_halves` — the value
+  $`\mathrm{B}(3/2, 3/2) = \pi / 8`.
+* {forward}`ProbabilityTheory.tendsto_natCast_mul_beta_atTop` — $`n \mathrm{B}(n, s) \to 0` along
+  the natural numbers for $`s > 1`;
+* {forward}`ProbabilityTheory.natCast_mul_beta_natCast_inv_eq_choose` — the binomial coefficient
+  $`(m \cdot \mathrm{B}(m, n))^{-1} = \binom{n + m - 1}{m}` at natural parameters with $`m > 0`.
 
 ## Implementation notes
 
-The proof of `TauCeti.intervalIntegrable_rpow_mul_one_sub_rpow` transposes the argument of
-Mathlib's `Complex.betaIntegral_convergent` and `Complex.betaIntegral_convergent_left` to the
-real-valued setting: split `[0, 1]` at `1 / 2` and handle each endpoint singularity with
-`intervalIntegral.intervalIntegrable_rpow'` against a factor that is continuous there, obtaining
-the right half from the left one by the reflection `t ↦ 1 - t`; outside `[0, 1]` the factor
-not being integrated is continuous, so the same lemma gives the remaining pieces. The proof of
-`TauCeti.integral_rpow_mul_one_sub_rpow` adapts the normalization argument for
-`ProbabilityTheory.betaMeasure` in Mathlib, `ProbabilityTheory.lintegral_betaPDF_eq_one`:
-descend from `Complex.betaIntegral` by taking real parts.
+The proof of {forward}`TauCeti.intervalIntegrable_rpow_mul_one_sub_rpow` transposes the argument of
+Mathlib's {name}`Complex.betaIntegral_convergent` and {name}`Complex.betaIntegral_convergent_left`
+to the real-valued setting: split $`[0, 1]` at $`1 / 2` and handle each endpoint singularity with
+{name}`intervalIntegral.intervalIntegrable_rpow'` against a factor that is continuous there,
+obtaining the right half from the left one by the reflection $`t \mapsto 1 - t`; outside $`[0, 1]`
+the factor not being integrated is continuous, so the same lemma gives the remaining pieces. The
+proof of {forward}`TauCeti.integral_rpow_mul_one_sub_rpow` adapts the normalization argument for
+{name}`ProbabilityTheory.betaMeasure` in Mathlib,
+{name}`ProbabilityTheory.lintegral_betaPDF_eq_one`: descend from {name}`Complex.betaIntegral` by
+taking real parts.
 
-The substitution `u = t ^ p` carries the open unit interval onto itself and is run through
-`MeasureTheory.integral_image_eq_integral_abs_deriv_smul`, like the changes of variables below.
+The substitution $`u = t^p` carries the open unit interval onto itself and is run through
+{name}`MeasureTheory.integral_image_eq_integral_abs_deriv_smul`, like the changes of variables
+below.
 
-The chart `u ↦ u / (1 - u)` carries `(0, 1)` onto `(0, ∞)` and turns the first integrand into
-the second; its substitution and integrability formulas come from `Analysis.Calculus.RealCharts`.
-The chart `t ↦ √t` carries `(0, ∞)` onto itself and turns `(1 + x ^ 2) ^ (-s)` into the
-second integrand with first parameter `1 / 2`, using
-`MeasureTheory.integral_image_eq_integral_abs_deriv_smul`.
-Full-line integrability is an instance of Mathlib's
-`integrable_rpow_neg_one_add_norm_sq`, and the integral value folds the two halves of the line
-together with `integral_comp_abs`. This symmetry identity is an equality of Bochner integrals
-and does not assert integrability.
+The chart $`u \mapsto u / (1 - u)` carries $`(0, 1)` onto $`(0, \infty)` and turns the first
+integrand into the second; its substitution and integrability formulas come from
+{module}`TauCeti.Analysis.Calculus.RealCharts`. The chart $`t \mapsto \sqrt{t}` carries
+$`(0, \infty)` onto itself and turns $`(1 + x^2)^{-s}` into the second integrand with first
+parameter $`1 / 2`, using {name}`MeasureTheory.integral_image_eq_integral_abs_deriv_smul`. Full-line
+integrability is an instance of Mathlib's {name}`integrable_rpow_neg_one_add_norm_sq`, and the
+integral value folds the two halves of the line together with {name}`integral_comp_abs`. This
+symmetry identity is an equality of Bochner integrals and does not assert integrability.
 
 ## References
 
@@ -156,9 +174,9 @@ open Filter MeasureTheory ProbabilityTheory Set
 
 variable {a b x : ℝ}
 
-/-- The integrand `t ^ (a - 1) * (1 - t) ^ (b - 1)` of Euler's beta integral is interval
-integrable between any two real points when `0 < a` and `0 < b`. Outside `[0, 1]`, the factors
-use Mathlib's `Real.rpow` convention for negative bases. -/
+/-- The integrand $`t^{a - 1} \cdot (1 - t)^{b - 1}` of Euler's beta integral is interval
+integrable between any two real points when $`0 < a` and $`0 < b`. Outside $`[0, 1]`, the factors
+use Mathlib's {name}`Real.rpow` convention for negative bases. -/
 theorem intervalIntegrable_rpow_mul_one_sub_rpow (ha : 0 < a) (hb : 0 < b) {u v : ℝ} :
     IntervalIntegrable (fun t : ℝ => t ^ (a - 1) * (1 - t) ^ (b - 1)) volume u v := by
   -- only the singularity at `0` needs an argument; the one at `1` is its mirror image
@@ -209,15 +227,16 @@ theorem intervalIntegrable_rpow_mul_one_sub_rpow (ha : 0 < a) (hb : 0 < b) {u v 
     · exact key.trans (right x hx1)
   exact (from_zero u).symm.trans (from_zero v)
 
-/-- The weakly singular kernel `t ^ (-b) * (1 - t) ^ (-a)` with `a, b < 1` is integrable on
-`[0, 1]`. It is the beta integrand with parameters `1 - b` and `1 - a`. -/
+/-- The weakly singular kernel $`t^{-b} \cdot (1 - t)^{-a}` with $`a, b < 1` is integrable on
+$`[0, 1]`. It is the beta integrand with parameters $`1 - b` and $`1 - a`. -/
 theorem intervalIntegrable_rpow_neg_mul_one_sub_rpow_neg (ha : a < 1) (hb : b < 1) :
     IntervalIntegrable (fun t : ℝ => t ^ (-b) * (1 - t) ^ (-a)) volume 0 1 := by
   simpa only [sub_sub_cancel_left] using intervalIntegrable_rpow_mul_one_sub_rpow
     (sub_pos.2 hb) (sub_pos.2 ha)
 
-/-- The product of two power singularities `|x - p| ^ α * |x - q| ^ β` is interval integrable
-between `p < q` when both exponents are greater than `-1`. This reduces to Euler's beta integral. -/
+/-- The product of two power singularities $`|x - p|^{\alpha} \cdot |x - q|^{\beta}` is interval
+integrable between $`p < q` when both exponents are greater than $`-1`. This reduces to Euler's beta
+integral. -/
 private theorem intervalIntegrable_abs_sub_rpow_mul_abs_sub_rpow_of_lt {p q α β : ℝ} (hpq : p < q)
     (hα : -1 < α) (hβ : -1 < β) :
     IntervalIntegrable (fun x : ℝ ↦ |x - p| ^ α * |x - q| ^ β) volume p q := by
@@ -247,8 +266,9 @@ private theorem intervalIntegrable_abs_sub_rpow_mul_abs_sub_rpow_of_lt {p q α �
   rw [Real.rpow_add hL]
   field_simp [(Real.rpow_pos_of_pos hL _).ne']
 
-/-- The product of two power singularities `|x - p| ^ α * |x - q| ^ β` is interval integrable
-between any two endpoints `p` and `q` when both exponents are greater than `-1`. -/
+/-- The product of two power singularities $`|x - p|^{\alpha} \cdot |x - q|^{\beta}` is interval
+integrable between any two endpoints {lean}`p` and {lean}`q` when both exponents are greater than
+$`-1`. -/
 theorem intervalIntegrable_abs_sub_rpow_mul_abs_sub_rpow {p q α β : ℝ}
     (hα : -1 < α) (hβ : -1 < β) :
     IntervalIntegrable (fun x : ℝ ↦ |x - p| ^ α * |x - q| ^ β) volume p q := by
@@ -259,7 +279,7 @@ theorem intervalIntegrable_abs_sub_rpow_mul_abs_sub_rpow {p q α β : ℝ}
     simpa only [mul_comm] using h
 
 /-- If the beta integrand is interval integrable on the unit interval, then its exponent at the
-left endpoint is greater than `-1`. -/
+left endpoint is greater than $`-1`. -/
 private theorem pos_of_intervalIntegrable_rpow_mul_one_sub_rpow
     (h : IntervalIntegrable
       (fun t : ℝ => t ^ (a - 1) * (1 - t) ^ (b - 1)) volume 0 1) :
@@ -288,7 +308,7 @@ private theorem pos_of_intervalIntegrable_rpow_mul_one_sub_rpow
 
 /-- The beta integrand is integrable on the open unit interval exactly when both parameters are
 positive. This includes the sharp failure at either endpoint when the corresponding exponent is
-at most `-1`. -/
+at most $`-1`. -/
 theorem integrableOn_rpow_mul_one_sub_rpow_iff :
     IntegrableOn (fun t : ℝ => t ^ (a - 1) * (1 - t) ^ (b - 1)) (Ioo 0 1) ↔
       0 < a ∧ 0 < b := by
@@ -306,7 +326,7 @@ theorem integrableOn_rpow_mul_one_sub_rpow_iff :
       (intervalIntegrable_rpow_mul_one_sub_rpow ha hb)
 
 /-- Euler's beta integral, in real-valued interval form: for positive parameters the integral of
-`t ^ (a - 1) * (1 - t) ^ (b - 1)` over `[0, 1]` is `Β(a, b)`. -/
+$`t^{a - 1} \cdot (1 - t)^{b - 1}` over $`[0, 1]` is $`\mathrm{B}(a, b)`. -/
 theorem integral_rpow_mul_one_sub_rpow (ha : 0 < a) (hb : 0 < b) :
     ∫ t in (0 : ℝ)..1, t ^ (a - 1) * (1 - t) ^ (b - 1) = beta a b := by
   rw [beta_eq_betaIntegralReal a b ha hb, Complex.betaIntegral,
@@ -321,8 +341,8 @@ theorem integral_rpow_mul_one_sub_rpow (ha : 0 < a) (hb : 0 < b) :
   · convert! Complex.betaIntegral_convergent (u := a) (v := b) (by simpa) (by simpa)
     rw [intervalIntegrable_iff_integrableOn_Ioc_of_le (zero_le_one : (0 : ℝ) ≤ 1), IntegrableOn]
 
-/-- The beta integrand on an arbitrary interval, `(v - c) ^ (a - 1) * (w - v) ^ (b - 1)`, is
-integrable on `(c, w)` for positive parameters. -/
+/-- The beta integrand on an arbitrary interval, $`(v - c)^{a - 1} \cdot (w - v)^{b - 1}`, is
+integrable on $`(c, w)` for positive parameters. -/
 theorem integrableOn_Ioo_sub_rpow_mul_sub_rpow (ha : 0 < a) (hb : 0 < b) (c w : ℝ) :
     IntegrableOn (fun v : ℝ ↦ (v - c) ^ (a - 1) * (w - v) ^ (b - 1)) (Ioo c w) := by
   rcases lt_or_ge c w with hcw | hwc
@@ -334,8 +354,8 @@ theorem integrableOn_Ioo_sub_rpow_mul_sub_rpow (ha : 0 < a) (hb : 0 < b) (c w : 
     rw [abs_of_pos (sub_pos.2 hv.1), abs_of_neg (sub_neg.2 hv.2), neg_sub]
   · simp [Ioo_eq_empty (not_lt.2 hwc)]
 
-/-- Euler's beta integral on an arbitrary interval: for positive parameters and `c < w`,
-`∫_c^w (v - c) ^ (a - 1) (w - v) ^ (b - 1) dv = Β(a, b) (w - c) ^ (a + b - 1)`. -/
+/-- Euler's beta integral on an arbitrary interval: for positive parameters and $`c < w`,
+$`\int_c^w (v - c)^{a - 1} (w - v)^{b - 1} \, dv = \mathrm{B}(a, b) (w - c)^{a + b - 1}`. -/
 theorem integral_Ioo_sub_rpow_mul_sub_rpow (ha : 0 < a) (hb : 0 < b) {c w : ℝ} (hcw : c < w) :
     ∫ v in Ioo c w, (v - c) ^ (a - 1) * (w - v) ^ (b - 1) = beta a b * (w - c) ^ (a + b - 1) := by
   have hL : 0 < w - c := sub_pos.2 hcw
@@ -360,10 +380,10 @@ theorem integral_Ioo_sub_rpow_mul_sub_rpow (ha : 0 < a) (hb : 0 < b) {c w : ℝ}
     show a + b - 1 = a - 1 + (b - 1) + 1 by ring, Real.rpow_add_one hL.ne']
   ring
 
-/-- The derivative of the kernel `t ^ a * (1 - t) ^ b` primitivised by the beta integrand. Each
-endpoint has to be avoided only when the exponent that degenerates there is smaller than `1`:
-`t ^ a` is differentiable at `0` as soon as `1 ≤ a`, and `(1 - t) ^ b` at `1` as soon as
-`1 ≤ b`. -/
+/-- The derivative of the kernel $`t^a \cdot (1 - t)^b` primitivised by the beta integrand. Each
+endpoint has to be avoided only when the exponent that degenerates there is smaller than $`1`:
+$`t^a` is differentiable at $`0` as soon as $`1 \le a`, and $`(1 - t)^b` at $`1` as soon as
+$`1 \le b`. -/
 theorem hasDerivAt_rpow_mul_one_sub_rpow (a b : ℝ) {t : ℝ} (ht0 : t ≠ 0 ∨ 1 ≤ a)
     (ht1 : t ≠ 1 ∨ 1 ≤ b) :
     HasDerivAt (fun t : ℝ => t ^ a * (1 - t) ^ b)
@@ -378,7 +398,7 @@ theorem hasDerivAt_rpow_mul_one_sub_rpow (a b : ℝ) {t : ℝ} (ht0 : t ≠ 0 �
 
 /-- Raising the second parameter of the beta integrand by one splits its integral as a
 difference: the integrands agree at every point,
-`t ^ (a - 1) * (1 - t) ^ b = t ^ (a - 1) * (1 - t) ^ (b - 1) - t ^ a * (1 - t) ^ (b - 1)`. -/
+$`t^{a - 1} \cdot (1 - t)^b = t^{a - 1} \cdot (1 - t)^{b - 1} - t^a \cdot (1 - t)^{b - 1}`. -/
 theorem integral_rpow_mul_one_sub_rpow_add_one_right (ha : 0 < a) (hb : 0 < b) :
     ∫ t in (0 : ℝ)..x, t ^ (a - 1) * (1 - t) ^ b =
       (∫ t in (0 : ℝ)..x, t ^ (a - 1) * (1 - t) ^ (b - 1)) -
@@ -406,13 +426,14 @@ theorem integral_rpow_mul_one_sub_rpow_add_one_right (ha : 0 < a) (hb : 0 < b) :
   rw [intervalIntegral.integral_add hI hJ]
   ring
 
-/-! ### The power substitution `u = t ^ p` -/
+/-! ### The power substitution $`u = t^p` -/
 
 section PowerSubstitution
 
 variable {p : ℝ}
 
-/-- On the open unit interval, the power map `t ↦ t ^ p` has derivative `p * t ^ (p - 1)`. -/
+/-- On the open unit interval, the power map $`t \mapsto t^p` has derivative $`p \cdot t^{p - 1}`.
+-/
 private lemma hasDerivWithinAt_rpow_Ioo {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) :
     HasDerivWithinAt (fun t : ℝ => t ^ p) (p * t ^ (p - 1)) (Ioo 0 1) t :=
   (Real.hasDerivAt_rpow_const (Or.inl ht.1.ne')).hasDerivWithinAt
@@ -421,8 +442,8 @@ private lemma hasDerivWithinAt_rpow_Ioo {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) :
 private lemma injOn_rpow_Ioo (hp : 0 < p) : InjOn (fun t : ℝ => t ^ p) (Ioo 0 1) :=
   (Real.rpow_left_injOn hp.ne').mono fun _ ht => ht.1.le
 
-/-- Under the substitution `u = t ^ p` the beta integrand with first parameter `p⁻¹` becomes
-`p * (1 - t ^ p) ^ (b - 1)`. -/
+/-- Under the substitution $`u = t^p` the beta integrand with first parameter $`p^{-1}` becomes
+$`p \cdot (1 - t^p)^{b - 1}`. -/
 private lemma abs_deriv_rpow_smul (hp : 0 < p) (b : ℝ) {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) :
     |p * t ^ (p - 1)| • ((t ^ p) ^ (p⁻¹ - 1) * (1 - t ^ p) ^ (b - 1)) =
       p * (1 - t ^ p) ^ (b - 1) := by
@@ -433,9 +454,9 @@ private lemma abs_deriv_rpow_smul (hp : 0 < p) (b : ℝ) {t : ℝ} (ht : t ∈ I
     rw [← Real.rpow_add ht0, sub_add_sub_cancel', sub_self, Real.rpow_zero]
   linear_combination p * (1 - t ^ p) ^ (b - 1) * hcancel
 
-/-- The integrand `(1 - t ^ p) ^ (b - 1)` is interval integrable on `[0, 1]` for positive `p`
-and `b`: the substitution `u = t ^ p` turns it into a multiple of the beta integrand with
-parameters `p⁻¹` and `b`. -/
+/-- The integrand $`(1 - t^p)^{b - 1}` is interval integrable on $`[0, 1]` for positive {lean}`p`
+and {lean}`b`: the substitution $`u = t^p` turns it into a multiple of the beta integrand with
+parameters $`p^{-1}` and {lean}`b`. -/
 theorem intervalIntegrable_one_sub_rpow_rpow (hp : 0 < p) (hb : 0 < b) :
     IntervalIntegrable (fun t : ℝ => (1 - t ^ p) ^ (b - 1)) volume 0 1 := by
   have h := (integrableOn_image_iff_integrableOn_abs_deriv_smul measurableSet_Ioo
@@ -449,8 +470,8 @@ theorem intervalIntegrable_one_sub_rpow_rpow (hp : 0 < p) (hb : 0 < b) :
     (h'.congr_fun (fun _ _ => ?_) measurableSet_Ioo)
   field_simp
 
-/-- **Euler's beta integral after the substitution `u = t ^ p`**: for positive `p` and `b`,
-`∫ t in 0..1, (1 - t ^ p) ^ (b - 1) = Β(p⁻¹, b) / p`. -/
+/-- *Euler's beta integral after the substitution $`u = t^p`*: for positive {lean}`p` and {lean}`b`,
+$`\int_0^1 (1 - t^p)^{b - 1} \, dt = \mathrm{B}(p^{-1}, b) / p`. -/
 theorem integral_one_sub_rpow_rpow (hp : 0 < p) (hb : 0 < b) :
     ∫ t in (0 : ℝ)..1, (1 - t ^ p) ^ (b - 1) = beta p⁻¹ b / p := by
   have h := integral_image_eq_integral_abs_deriv_smul measurableSet_Ioo
@@ -464,8 +485,8 @@ theorem integral_one_sub_rpow_rpow (hp : 0 < p) (hb : 0 < b) :
     integral_rpow_mul_one_sub_rpow (inv_pos.2 hp) hb] at h
   rw [h, mul_div_cancel_left₀ _ hp.ne']
 
-/-- For positive `a`, the symmetric beta kernel `(1 - x²) ^ (a - 1)` is integrable on
-`(-1, 1)`. -/
+/-- For positive {lean}`a`, the symmetric beta kernel $`(1 - x^2)^{a - 1}` is integrable on
+$`(-1, 1)`. -/
 theorem integrableOn_Ioo_one_sub_sq_rpow {a : ℝ} (ha : 0 < a) :
     IntegrableOn (fun x : ℝ => (1 - x ^ 2) ^ (a - 1)) (Ioo (-1) 1) := by
   let f : ℝ → ℝ := fun x => (1 - x ^ 2) ^ (a - 1)
@@ -478,8 +499,8 @@ theorem integrableOn_Ioo_one_sub_sq_rpow {a : ℝ} (ha : 0 < a) :
     simpa only [f, zero_sub, neg_sq, sub_zero] using h
   exact (intervalIntegrable_iff_integrableOn_Ioo_of_le (by norm_num)).1 (hIneg.trans hI)
 
-/-- The symmetric form of Euler's beta integral: for positive `a`, the integral of
-`(1 - x²) ^ (a - 1)` over `(-1, 1)` is `Β(1/2, a)`. -/
+/-- The symmetric form of Euler's beta integral: for positive {lean}`a`, the integral of
+$`(1 - x^2)^{a - 1}` over $`(-1, 1)` is $`\mathrm{B}(1/2, a)`. -/
 theorem integral_Ioo_one_sub_sq_rpow {a : ℝ} (ha : 0 < a) :
     ∫ x in Ioo (-1 : ℝ) 1, (1 - x ^ 2) ^ (a - 1) = beta (1 / 2) a := by
   rw [← integral_Ioc_eq_integral_Ioo,
@@ -515,8 +536,8 @@ section SecondIntegral
 
 variable {s : ℝ}
 
-/-- Under the chart `u ↦ u / (1 - u)` the integrand of Euler's second beta integral becomes the
-integrand of Euler's first one, for every `u < 1`. -/
+/-- Under the chart $`u \mapsto u / (1 - u)` the integrand of Euler's second beta integral becomes
+the integrand of Euler's first one, for every $`u < 1`. -/
 lemma inv_sq_smul_rpow_mul_one_add_rpow (a b : ℝ) {u : ℝ} (hu : u < 1) :
     ((1 - u) ^ 2)⁻¹ • ((u / (1 - u)) ^ (a - 1) * (1 + u / (1 - u)) ^ (-(a + b))) =
       u ^ (a - 1) * (1 - u) ^ (b - 1) := by
@@ -644,8 +665,8 @@ theorem integrableOn_rpow_mul_one_add_rpow_iff (ha : 0 < a) :
       linarith
   · exact integrableOn_rpow_mul_one_add_rpow ha
 
-/-- **Euler's second beta integral**: for positive parameters the integral of
-`x ^ (a - 1) * (1 + x) ^ (-(a + b))` over the positive half-line is `Β(a, b)`. -/
+/-- *Euler's second beta integral*: for positive parameters the integral of
+$`x^{a - 1} \cdot (1 + x)^{-(a + b)}` over the positive half-line is $`\mathrm{B}(a, b)`. -/
 theorem integral_rpow_mul_one_add_rpow (ha : 0 < a) (hb : 0 < b) :
     ∫ x in Ioi (0 : ℝ), x ^ (a - 1) * (1 + x) ^ (-(a + b)) = beta a b := by
   have hchart := integral_Ioi_eq_integral_div_one_sub
@@ -658,8 +679,9 @@ theorem integral_rpow_mul_one_add_rpow (ha : 0 < a) (hb : 0 < b) :
   · exact inv_sq_smul_rpow_mul_one_add_rpow a b hu.2
 
 /-- With an exponential damping factor the integrand of Euler's second beta integral is integrable
-on the positive half-line for every exponent `r` of `1 + t`: the function
-`t ^ (σ - 1) * (1 + t) ^ r * exp (-(η t))` is integrable on `(0, ∞)` for `0 < σ` and `0 < η`. -/
+on the positive half-line for every exponent {lean}`r` of $`1 + t`: the function
+$`t^{\sigma - 1} \cdot (1 + t)^r \cdot \exp(-(\eta t))` is integrable on $`(0, \infty)` for
+$`0 < \sigma` and $`0 < \eta`. -/
 theorem integrableOn_rpow_mul_one_add_rpow_mul_exp {σ η : ℝ} (r : ℝ) (hσ : 0 < σ)
     (hη : 0 < η) :
     IntegrableOn (fun t : ℝ => t ^ (σ - 1) * (1 + t) ^ r * Real.exp (-(η * t))) (Ioi 0) := by
@@ -685,7 +707,7 @@ theorem integrableOn_rpow_mul_one_add_rpow_mul_exp {σ η : ℝ} (r : ℝ) (hσ 
           Real.exp (-(η / 2) * t)) := by gcongr
     _ = _ := by ring
 
-/-! ### The Cauchy-type kernel `(1 + x ^ 2) ^ (-s)` -/
+/-! ### The Cauchy-type kernel $`(1 + x^2)^{-s}` -/
 
 /-- The square root carries the positive half-line onto itself. -/
 private lemma image_sqrt_Ioi : Real.sqrt '' Ioi 0 = Ioi 0 := by
@@ -700,8 +722,8 @@ private lemma image_sqrt_Ioi : Real.sqrt '' Ioi 0 = Ioi 0 := by
 private lemma injOn_sqrt_Ioi : InjOn Real.sqrt (Ioi 0) := fun _ hu _ hv h =>
   (Real.sqrt_inj (mem_Ioi.1 hu).le (mem_Ioi.1 hv).le).1 h
 
-/-- Under the square root the kernel `(1 + x ^ 2) ^ (-s)` becomes the integrand of Euler's second
-beta integral with first parameter `1 / 2`. -/
+/-- Under the square root the kernel $`(1 + x^2)^{-s}` becomes the integrand of Euler's second
+beta integral with first parameter $`1 / 2`. -/
 private lemma abs_deriv_sqrt_smul (s : ℝ) {t : ℝ} (ht : t ∈ Ioi (0 : ℝ)) :
     |1 / (2 * Real.sqrt t)| • ((1 + Real.sqrt t ^ 2) ^ (-s)) =
       2⁻¹ * (t ^ (-(1 / 2) : ℝ) * (1 + t) ^ (-s)) := by
@@ -711,7 +733,7 @@ private lemma abs_deriv_sqrt_smul (s : ℝ) {t : ℝ} (ht : t ∈ Ioi (0 : ℝ))
   rw [smul_eq_mul, Real.sq_sqrt ht0.le, abs_of_nonneg (by positivity), hpow]
   field_simp
 
-/-- The Cauchy-type kernel `(1 + x ^ 2) ^ (-s)` is integrable on the line when `1 / 2 < s`. -/
+/-- The Cauchy-type kernel $`(1 + x^2)^{-s}` is integrable on the line when $`1 / 2 < s`. -/
 theorem integrable_one_add_sq_rpow (hs : 1 / 2 < s) :
     Integrable (fun x : ℝ => (1 + x ^ 2) ^ (-s)) := by
   have hrs : (Module.finrank ℝ ℝ : ℝ) < 2 * s := by
@@ -723,20 +745,20 @@ theorem integrable_one_add_sq_rpow (hs : 1 / 2 < s) :
   simp only [Real.norm_eq_abs, sq_abs]
   ring_nf
 
-/-- For `1 / 2 < s` the lower integral of the Cauchy-type kernel `(1 + x ^ 2) ^ (-s)` is the
-finite value `ENNReal.ofReal (∫ x, (1 + x ^ 2) ^ (-s))`. -/
+/-- For $`1 / 2 < s` the lower integral of the Cauchy-type kernel $`(1 + x^2)^{-s}` is the
+finite value {lean}`ENNReal.ofReal (∫ x, (1 + x ^ 2) ^ (-s))`. -/
 theorem lintegral_ofReal_one_add_sq_rpow (hs : 1 / 2 < s) :
     ∫⁻ x : ℝ, ENNReal.ofReal ((1 + x ^ 2) ^ (-s)) = ENNReal.ofReal (∫ x : ℝ, (1 + x ^ 2) ^ (-s)) :=
   (ofReal_integral_eq_lintegral_ofReal (integrable_one_add_sq_rpow hs)
     (.of_forall fun _ => by positivity)).symm
 
-/-- For `1 / 2 < s` the lower integral of the Cauchy-type kernel `(1 + x ^ 2) ^ (-s)` is finite. -/
+/-- For $`1 / 2 < s` the lower integral of the Cauchy-type kernel $`(1 + x^2)^{-s}` is finite. -/
 theorem lintegral_ofReal_one_add_sq_rpow_lt_top (hs : 1 / 2 < s) :
     ∫⁻ x : ℝ, ENNReal.ofReal ((1 + x ^ 2) ^ (-s)) < ⊤ := by
   rw [lintegral_ofReal_one_add_sq_rpow hs]
   exact ENNReal.ofReal_lt_top
 
-/-- The total mass of the Cauchy-type kernel `(1 + x ^ 2) ^ (-s)` is `Β(1/2, s - 1/2)`. -/
+/-- The total mass of the Cauchy-type kernel $`(1 + x^2)^{-s}` is $`\mathrm{B}(1/2, s - 1/2)`. -/
 theorem integral_one_add_sq_rpow (hs : 1 / 2 < s) :
     ∫ x : ℝ, (1 + x ^ 2) ^ (-s) = beta (1 / 2) (s - 1 / 2) := by
   have hb := sub_pos.mpr hs
@@ -764,7 +786,7 @@ theorem integrable_one_add_sq_div_rpow {ν s : ℝ} (hν : 0 < ν) (hs : 1 / 2 <
     (fun y : ℝ => (1 + y ^ 2) ^ (-s)) hsν).mpr (integrable_one_add_sq_rpow hs)
   simpa only [Real.inv_sqrt_mul_sq hν.le] using h
 
-/-- **The total mass of a rescaled Cauchy-type kernel.** Rescaling by `√ν` reduces it to
+/-- *The total mass of a rescaled Cauchy-type kernel.* Rescaling by $`\sqrt{\nu}` reduces it to
 Euler's second beta integral. -/
 theorem integral_one_add_sq_div_rpow {ν s : ℝ} (hν : 0 < ν) (hs : 1 / 2 < s) :
     ∫ x : ℝ, (1 + x ^ 2 / ν) ^ (-s) = √ν * beta (1 / 2) (s - 1 / 2) := by
@@ -772,22 +794,22 @@ theorem integral_one_add_sq_div_rpow {ν s : ℝ} (hν : 0 < ν) (hs : 1 / 2 < s
   simp only [Real.inv_sqrt_mul_sq hν.le, abs_of_nonneg (Real.sqrt_nonneg ν), smul_eq_mul] at h
   rw [h, integral_one_add_sq_rpow hs]
 
-/-- The Cauchy-type kernel `(x ^ 2 + b ^ 2) ^ (-s)` is `b ^ (-2 s) (1 + x ^ 2 / b ^ 2) ^ (-s)`. -/
+/-- The Cauchy-type kernel $`(x^2 + b^2)^{-s}` is $`b^{-2 s} (1 + x^2 / b^2)^{-s}`. -/
 private lemma sq_add_sq_rpow_eq (hb : b ≠ 0) (s x : ℝ) :
     (x ^ 2 + b ^ 2) ^ (-s) = (b ^ 2) ^ (-s) * (1 + x ^ 2 / b ^ 2) ^ (-s) := by
   have hb2 : 0 < b ^ 2 := by positivity
   rw [← Real.mul_rpow hb2.le (by positivity), mul_add, mul_one, mul_div_cancel₀ _ hb2.ne',
     add_comm]
 
-/-- The Cauchy-type kernel `(x ^ 2 + b ^ 2) ^ (-s)` is integrable on the line for `b ≠ 0` and
-`1 / 2 < s`. -/
+/-- The Cauchy-type kernel $`(x^2 + b^2)^{-s}` is integrable on the line for $`b \ne 0` and
+$`1 / 2 < s`. -/
 theorem integrable_sq_add_sq_rpow (hb : b ≠ 0) (hs : 1 / 2 < s) :
     Integrable fun x : ℝ => (x ^ 2 + b ^ 2) ^ (-s) := by
   simp_rw [sq_add_sq_rpow_eq hb s]
   exact (integrable_one_add_sq_div_rpow (by positivity) hs).const_mul _
 
-/-- **The total mass of the Cauchy-type kernel `(x ^ 2 + b ^ 2) ^ (-s)`**: for `b ≠ 0` and
-`1 / 2 < s`, `∫ (x ^ 2 + b ^ 2) ^ (-s) dx = |b| ^ (1 - 2 s) Β(1/2, s - 1/2)`. -/
+/-- *The total mass of the Cauchy-type kernel $`(x^2 + b^2)^{-s}`*: for $`b \ne 0` and
+$`1 / 2 < s`, $`\int (x^2 + b^2)^{-s} \, dx = |b|^{1 - 2 s} \mathrm{B}(1/2, s - 1/2)`. -/
 theorem integral_sq_add_sq_rpow (hb : b ≠ 0) (hs : 1 / 2 < s) :
     ∫ x : ℝ, (x ^ 2 + b ^ 2) ^ (-s) = |b| ^ (1 - 2 * s) * beta (1 / 2) (s - 1 / 2) := by
   have hab : 0 < |b| := abs_pos.2 hb
@@ -799,9 +821,10 @@ theorem integral_sq_add_sq_rpow (hb : b ≠ 0) (hs : 1 / 2 < s) :
   push_cast
   ring
 
-/-- **Euler's second beta integral in radial form.** For `0 < s < r`, the substitution `u = y ^ 2`
-gives `∫ y in Ioi 0, y ^ (s - 1) * (1 + y ^ 2) ^ (-r / 2) = Β(s / 2, (r - s) / 2) / 2`. This is
-the radial integral of the Japanese bracket power `(1 + ‖x‖ ^ 2) ^ (-r / 2)`. -/
+/-- *Euler's second beta integral in radial form.* For $`0 < s < r`, the substitution $`u = y^2`
+gives
+$`\int_{(0, \infty)} y^{s - 1} \cdot (1 + y^2)^{-r / 2} \, dy = \mathrm{B}(s / 2, (r - s) / 2) / 2`.
+This is the radial integral of the Japanese bracket power $`(1 + \|x\|^2)^{-r / 2}`. -/
 theorem integral_rpow_mul_one_add_sq_rpow {r : ℝ} (hs : 0 < s) (hsr : s < r) :
     ∫ y in Ioi (0 : ℝ), y ^ (s - 1) * (1 + y ^ 2) ^ (-r / 2) =
       beta (s / 2) ((r - s) / 2) / 2 := by
@@ -821,25 +844,29 @@ theorem integral_rpow_mul_one_add_sq_rpow {r : ℝ} (hs : 0 < s) (hsr : s < r) :
 
 end SecondIntegral
 
-/-- For `p ≠ 0`, the coefficient `p Β(p - s, s + 1)` is `Γ(s + 1) Γ(p - s) / Γ(p)`. -/
+/-- For $`p \ne 0`, the coefficient $`p \mathrm{B}(p - s, s + 1)` is
+$`\Gamma(s + 1) \Gamma(p - s) / \Gamma(p)`. -/
 theorem mul_beta_sub_add_one {p : ℝ} (s : ℝ) (hp : p ≠ 0) :
     p * beta (p - s) (s + 1) = Real.Gamma (s + 1) * Real.Gamma (p - s) / Real.Gamma p := by
   rw [beta, show p - s + (s + 1) = p + 1 by ring, Real.Gamma_add_one hp, mul_div_assoc',
     mul_div_mul_left _ _ hp, mul_comm]
 
-/-- For `s ≠ 0`, the coefficient `s Β(s, p - s)` is `Γ(s + 1) Γ(p - s) / Γ(p)`. -/
+/-- For $`s \ne 0`, the coefficient $`s \mathrm{B}(s, p - s)` is
+$`\Gamma(s + 1) \Gamma(p - s) / \Gamma(p)`.
+-/
 theorem mul_beta_sub {s : ℝ} (p : ℝ) (hs : s ≠ 0) :
     s * beta s (p - s) = Real.Gamma (s + 1) * Real.Gamma (p - s) / Real.Gamma p := by
   rw [beta, add_sub_cancel, Real.Gamma_add_one hs]
   ring
 
-/-- For `0 < s < p`, the coefficient `Γ(s + 1) Γ(p - s) / Γ(p)` is positive. -/
+/-- For $`0 < s < p`, the coefficient $`\Gamma(s + 1) \Gamma(p - s) / \Gamma(p)` is positive. -/
 theorem gamma_add_one_mul_gamma_sub_div_gamma_pos {s p : ℝ} (hs : 0 < s) (hsp : s < p) :
     0 < Real.Gamma (s + 1) * Real.Gamma (p - s) / Real.Gamma p :=
   div_pos (mul_pos (Real.Gamma_pos_of_pos (by linarith)) (Real.Gamma_pos_of_pos (by linarith)))
     (Real.Gamma_pos_of_pos (hs.trans hsp))
 
-/-- For `1 < p`, the coefficient `Γ(s + 1) Γ(p - s) / Γ(p)` at `s = 1` is `(p - 1)⁻¹`. -/
+/-- For $`1 < p`, the coefficient $`\Gamma(s + 1) \Gamma(p - s) / \Gamma(p)` at $`s = 1` is
+$`(p - 1)^{-1}`. -/
 theorem gamma_one_add_one_mul_gamma_sub_one_div_gamma {p : ℝ} (hp : 1 < p) :
     Real.Gamma (1 + 1) * Real.Gamma (p - 1) / Real.Gamma p = (p - 1)⁻¹ := by
   have hΓ : Real.Gamma p = (p - 1) * Real.Gamma (p - 1) := by
@@ -854,9 +881,9 @@ namespace BoundedContinuousFunction
 open Filter MeasureTheory Set
 open scoped Topology
 
-/-- The unnormalized beta kernel integral `∫ x in (0, 1), x ^ (a - 1) * (1 - x) ^ (b - 1) * f x`
-against a bounded continuous function `f` is continuous in the two positive shape parameters
-`a` and `b`. -/
+/-- The unnormalized beta kernel integral
+$`\int_{(0, 1)} x^{a - 1} \cdot (1 - x)^{b - 1} \cdot f(x) \, dx` against a bounded continuous
+function {lean}`f` is continuous in the two positive shape parameters $`a` and $`b`. -/
 theorem continuous_integral_rpow_mul_one_sub_rpow_mul (f : ℝ →ᵇ ℝ) :
     Continuous fun p : Ioi (0 : ℝ) × Ioi (0 : ℝ) ↦
       ∫ x in Ioo (0 : ℝ) 1, x ^ ((p.1 : ℝ) - 1) * (1 - x) ^ ((p.2 : ℝ) - 1) * f x := by
@@ -945,13 +972,14 @@ theorem beta_one_half_left_eq_two_rpow_mul_beta_self :
     rw [← mul_div_assoc, div_eq_div_iff hΓh hΓ₂]
     linear_combination Real.Gamma a * hdup'
 
-/-- The symmetric beta integral at shape one half is `π`: `Β(1/2, 1/2) = Γ(1/2)² = π`. -/
+/-- The symmetric beta integral at shape one half is $`\pi`:
+$`\mathrm{B}(1/2, 1/2) = \Gamma(1/2)^2 = \pi`. -/
 theorem beta_one_half_one_half : beta (1 / 2) (1 / 2) = Real.pi := by
   norm_num [beta, Real.Gamma_one_half_eq, Real.mul_self_sqrt Real.pi_pos.le]
 
-/-- **A beta product evaluated by Legendre's duplication formula**:
-`Β(1/2, s - 1/2) Β(s - 1, s) = π / ((s - 1) 4 ^ (s - 1))` for real `s > 1`, written with
-`4 ^ (s - 1) = 2 ^ (2 s - 2)`. -/
+/-- *A beta product evaluated by Legendre's duplication formula*:
+$`\mathrm{B}(1/2, s - 1/2) \mathrm{B}(s - 1, s) = \pi / ((s - 1) 4^{s - 1})` for real $`s > 1`,
+written with $`4^{s - 1} = 2^{2 s - 2}`. -/
 theorem beta_one_half_mul_beta_sub_one {s : ℝ} (hs : 1 < s) :
     beta (1 / 2) (s - 1 / 2) * beta (s - 1) s = Real.pi / ((s - 1) * 2 ^ (2 * s - 2)) := by
   have hdup := Real.Gamma_mul_Gamma_add_half (s - 1 / 2)
@@ -974,10 +1002,10 @@ theorem beta_one_half_mul_beta_sub_one {s : ℝ} (hs : 1 < s) :
       2 ^ (2 * s - 2)) * hsq +
     (Real.Gamma (2 * s - 1) * Real.Gamma (s - 1) * (s - 1) * Real.pi) * h2
 
-/-- Euler's beta function at second parameter `1`, for `a` not a negative integer. At `a = 0`
-both sides are `0`, through `Γ(0) = 0` and `1 / 0 = 0`; at a negative integer `a` the left side
-is `0` (both Gamma values in it are `0`) while `1 / a` is not. See `beta_one_right` for the
-simp form under `0 ≤ a`. -/
+/-- Euler's beta function at second parameter $`1`, for {lean}`a` not a negative integer. At
+$`a = 0` both sides are $`0`, through $`\Gamma(0) = 0` and $`1 / 0 = 0`; at a negative integer
+{lean}`a` the left side is $`0` (both Gamma values in it are $`0`) while $`1 / a` is not. See
+{forward}`beta_one_right` for the simp form under $`0 \le a`. -/
 theorem beta_one_right_of_forall_ne (ha : ∀ n : ℕ, a ≠ -n - 1) : beta a 1 = 1 / a := by
   rcases eq_or_ne a 0 with rfl | ha0
   · simp [ProbabilityTheory.beta]
@@ -988,18 +1016,18 @@ theorem beta_one_right_of_forall_ne (ha : ∀ n : ℕ, a ≠ -n - 1) : beta a 1 
   rw [ProbabilityTheory.beta, Real.Gamma_one, mul_one, Real.Gamma_add_one ha0]
   field_simp
 
-/-- Euler's beta function at first parameter `1`, for `a` not a negative integer. -/
+/-- Euler's beta function at first parameter $`1`, for {lean}`a` not a negative integer. -/
 theorem beta_one_left_of_forall_ne (ha : ∀ n : ℕ, a ≠ -n - 1) : beta 1 a = 1 / a := by
   rw [beta_comm, beta_one_right_of_forall_ne ha]
 
-/-- Euler's beta function at second parameter `1`, for `0 ≤ a` (at `a = 0` both sides are `0`).
-For the statement off the negative integers, see `beta_one_right_of_forall_ne`. -/
+/-- Euler's beta function at second parameter $`1`, for $`0 \le a` (at $`a = 0` both sides are
+$`0`). For the statement off the negative integers, see {name}`beta_one_right_of_forall_ne`. -/
 @[simp]
 theorem beta_one_right (ha : 0 ≤ a) : beta a 1 = 1 / a :=
   beta_one_right_of_forall_ne fun n h => by linarith [n.cast_nonneg (α := ℝ)]
 
-/-- Euler's beta function at first parameter `1`, for `0 ≤ a` (at `a = 0` both sides are `0`).
-For the statement off the negative integers, see `beta_one_left_of_forall_ne`. -/
+/-- Euler's beta function at first parameter $`1`, for $`0 \le a` (at $`a = 0` both sides are $`0`).
+For the statement off the negative integers, see {name}`beta_one_left_of_forall_ne`. -/
 @[simp]
 theorem beta_one_left (ha : 0 ≤ a) : beta 1 a = 1 / a := by
   rw [beta_comm, beta_one_right ha]
@@ -1055,7 +1083,7 @@ theorem beta_add_two_sub_two_div (ha : 0 < a) (hb : 2 < b) :
     _ = a * (a + 1) / ((b - 1) * (b - 2)) := by
       field_simp [hb1, hb2]
 
-/-- Euler's beta function at the symmetric shape parameters `3 / 2`. -/
+/-- Euler's beta function at the symmetric shape parameters $`3 / 2`. -/
 @[simp]
 theorem beta_three_halves_three_halves : beta (3 / 2) (3 / 2) = Real.pi / 8 := by
   have hg := Real.Gamma_nat_add_one_add_half 0
@@ -1065,8 +1093,8 @@ theorem beta_three_halves_three_halves : beta (3 / 2) (3 / 2) = Real.pi / 8 := b
   nlinarith [Real.sq_sqrt Real.pi_pos.le]
 
 open Filter Topology in
-/-- The values `n B(n, s)` tend to zero for `s > 1`: they equal `Γ(s) Γ(n + 1) / Γ(n + s)`, which
-decays like `Γ(s) n ^ (1 - s)`. -/
+/-- The values $`n \mathrm{B}(n, s)` tend to zero for $`s > 1`: they equal
+$`\Gamma(s) \Gamma(n + 1) / \Gamma(n + s)`, which decays like $`\Gamma(s) n^{1 - s}`. -/
 theorem tendsto_natCast_mul_beta_atTop {s : ℝ} (hs : 1 < s) :
     Tendsto (fun n : ℕ => n * beta n s) atTop (𝓝 0) := by
   have hlim := (Real.tendsto_Gamma_natCast_add_div_Gamma_natCast_add_atTop hs).const_mul
@@ -1077,8 +1105,9 @@ theorem tendsto_natCast_mul_beta_atTop {s : ℝ} (hs : 1 < s) :
   rw [beta, Real.Gamma_add_one (Nat.cast_ne_zero.mpr hn)]
   ring
 
-/-- At natural parameters `m > 0` and `n`, the reciprocal of `m * Β(m, n)` is a binomial
-coefficient: `(m * Β(m, n))⁻¹ = (n + m - 1).choose m`. At `n = 0` both sides are `0`. -/
+/-- At natural parameters $`m > 0` and {lean}`n`, the reciprocal of $`m \cdot \mathrm{B}(m, n)` is a
+binomial coefficient: $`(m \cdot \mathrm{B}(m, n))^{-1} = \binom{n + m - 1}{m}`. At $`n = 0` both
+sides are $`0`. -/
 theorem natCast_mul_beta_natCast_inv_eq_choose {m : ℕ} (hm : 0 < m) (n : ℕ) :
     ((m : ℝ) * beta m n)⁻¹ = ((n + m - 1).choose m : ℝ) := by
   obtain ⟨j, rfl⟩ : ∃ j, m = j + 1 := ⟨m - 1, by omega⟩

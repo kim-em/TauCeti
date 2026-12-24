@@ -8,41 +8,50 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Airy.Real
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Analysis.SpecialFunctions.Airy.Recessive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Airy kernel
 
-The Airy kernel is `K_Ai(x, y) = ∫₀^∞ Ai(x + t) Ai(y + t) dt` for real `x` and `y`, an absolutely
-convergent integral. The bilinear expression `Ai(x + t) Ai′(y + t) - Ai′(x + t) Ai(y + t)` has
-`t`-derivative `(y - x) Ai(x + t) Ai(y + t)` by Airy's equation and tends to `0` as `t → ∞`, which
-gives the closed form
+The Airy kernel is
+$`K_{\operatorname{Ai}}(x, y) = \int_0^\infty \operatorname{Ai}(x + t) \operatorname{Ai}(y + t)\, dt`
+for real $`x` and $`y`, an absolutely convergent integral. The bilinear expression
+$`\operatorname{Ai}(x + t) \operatorname{Ai}'(y + t) - \operatorname{Ai}'(x + t) \operatorname{Ai}(y + t)`
+has $`t`-derivative $`(y - x) \operatorname{Ai}(x + t) \operatorname{Ai}(y + t)` by Airy's equation
+and tends to $`0` as $`t \to \infty`, which gives the closed form
 
-`K_Ai(x, y) = (Ai(x) Ai′(y) - Ai′(x) Ai(y)) / (x - y)` for `x ≠ y`;
+$`K_{\operatorname{Ai}}(x, y) = \frac{\operatorname{Ai}(x) \operatorname{Ai}'(y) - \operatorname{Ai}'(x) \operatorname{Ai}(y)}{x - y}`
+for $`x \ne y`;
 
-on the diagonal `K_Ai(x, x) = Ai′(x)² - x Ai(x)²`, and this is positive. Since `Ai` is
-`O(e^{-x})` on every half-line `[s, ∞)`, the kernel is `O(e^{-x-y})` for `x, y ≥ s`.
+on the diagonal $`K_{\operatorname{Ai}}(x, x) = \operatorname{Ai}'(x)^2 - x \operatorname{Ai}(x)^2`,
+and this is positive. Since $`\operatorname{Ai}` is $`O(e^{-x})` on every half-line $`[s, \infty)`,
+the kernel is $`O(e^{-x-y})` for $`x, y \ge s`.
 
 ## Main definitions
 
-* `TauCeti.airyKernel`: the Airy kernel.
+* {forward}`TauCeti.airyKernel`: the Airy kernel.
 
 ## Main results
 
-* `TauCeti.integrableOn_airyAi_add_mul_airyAi_add`: the defining integral converges absolutely.
-* `TauCeti.airyKernel_comm`: the kernel is symmetric.
-* `TauCeti.sub_mul_airyKernel`, `TauCeti.airyKernel_eq_of_ne`: the closed form off the diagonal.
-* `TauCeti.airyKernel_self`, `TauCeti.airyKernel_self_pos`: the value on the diagonal, and its
-  positivity.
-* `TauCeti.abs_airyKernel_le`, `TauCeti.exists_abs_airyKernel_le`: exponential bounds on
-  `[s, ∞) × [s, ∞)`.
-* `TauCeti.continuous_airyKernel`: the kernel is jointly continuous.
+* {forward}`TauCeti.integrableOn_airyAi_add_mul_airyAi_add`: the defining integral converges
+  absolutely.
+* {forward}`TauCeti.airyKernel_comm`: the kernel is symmetric.
+* {forward}`TauCeti.sub_mul_airyKernel`, {forward}`TauCeti.airyKernel_eq_of_ne`: the closed form off
+  the diagonal.
+* {forward}`TauCeti.airyKernel_self`, {forward}`TauCeti.airyKernel_self_pos`: the value on the
+  diagonal, and its positivity.
+* {forward}`TauCeti.abs_airyKernel_le`, {forward}`TauCeti.exists_abs_airyKernel_le`: exponential
+  bounds on $`[s, \infty) \times [s, \infty)`.
+* {forward}`TauCeti.continuous_airyKernel`: the kernel is jointly continuous.
 
 ## References
 
-* C. A. Tracy and H. Widom, *Level-spacing distributions and the Airy kernel*, Comm. Math. Phys.
-  **159** (1994), 151–174.
-* NIST *Digital Library of Mathematical Functions*, §9.11(iv), <https://dlmf.nist.gov/9.11.iv>,
-  equation 9.11.5, for the antiderivative of `Ai²`.
+* C. A. Tracy and H. Widom, _Level-spacing distributions and the Airy kernel_, Comm. Math. Phys.
+  *159* (1994), 151–174.
+* NIST _Digital Library of Mathematical Functions_, §9.11(iv), {url}`https://dlmf.nist.gov/9.11.iv`,
+  equation 9.11.5, for the antiderivative of $`\operatorname{Ai}^2`.
 -/
 
 public section
@@ -54,7 +63,9 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The Airy kernel `K_Ai(x, y) = ∫₀^∞ Ai(x + t) Ai(y + t) dt`. -/
+/-- The Airy kernel
+$`K_{\operatorname{Ai}}(x, y) = \int_0^\infty \operatorname{Ai}(x + t) \operatorname{Ai}(y + t)\, dt`.
+-/
 def airyKernel (x y : ℝ) : ℝ := ∫ t in Ioi (0 : ℝ), Real.airyAi (x + t) * Real.airyAi (y + t)
 
 /-- The defining integral of the Airy kernel. -/
@@ -65,7 +76,7 @@ theorem airyKernel_def (x y : ℝ) :
 theorem airyKernel_comm (x y : ℝ) : airyKernel x y = airyKernel y x := by
   simp only [airyKernel_def, mul_comm]
 
-/-- The integrand of the Airy kernel decays like `e^{-2t}`. -/
+/-- The integrand of the Airy kernel decays like $`e^{-2t}`. -/
 private theorem abs_airyAi_add_mul_airyAi_add_le {s C x y t : ℝ}
     (hC : ∀ u, s ≤ u → |Real.airyAi u| ≤ C * Real.exp (-u)) (hx : s ≤ x) (hy : s ≤ y)
     (ht : 0 ≤ t) :
@@ -82,13 +93,13 @@ private theorem abs_airyAi_add_mul_airyAi_add_le {s C x y t : ℝ}
           Real.exp_add]
         ring
 
-/-- The integrable majorant `C² e^{-x-y} e^{-2t}` of the integrand of the Airy kernel. -/
+/-- The integrable majorant $`C^2 e^{-x-y} e^{-2t}` of the integrand of the Airy kernel. -/
 private theorem integrableOn_airyKernel_majorant (C x y : ℝ) :
     IntegrableOn (fun t ↦ C ^ 2 * Real.exp (-x - y) * Real.exp (-2 * t)) (Ioi 0) :=
   (integrableOn_exp_mul_Ioi (a := -2) (by norm_num) 0).const_mul _
 
-/-- For `x, y ≥ s` the integrand of the Airy kernel is dominated on `(0, ∞)` by the majorant
-`C² e^{-x-y} e^{-2t}`. -/
+/-- For $`x, y \ge s` the integrand of the Airy kernel is dominated on $`(0, \infty)` by the
+majorant $`C^2 e^{-x-y} e^{-2t}`. -/
 private theorem ae_norm_airyAi_add_mul_airyAi_add_le {s C x y : ℝ}
     (hC : ∀ u, s ≤ u → |Real.airyAi u| ≤ C * Real.exp (-u)) (hx : s ≤ x) (hy : s ≤ y) :
     ∀ᵐ t ∂volume.restrict (Ioi (0 : ℝ)), ‖Real.airyAi (x + t) * Real.airyAi (y + t)‖ ≤
@@ -108,15 +119,16 @@ theorem integrableOn_airyAi_add_mul_airyAi_add (x y : ℝ) :
     (ae_norm_airyAi_add_mul_airyAi_add_le (fun u hu ↦ (hC u hu).1) (min_le_left _ _)
       (min_le_right _ _))
 
-/-- `Ai(x + t)` and `Ai′(x + t)` tend to `0` as `t → ∞`. -/
+/-- $`\operatorname{Ai}(x + t)` and $`\operatorname{Ai}'(x + t)` tend to $`0` as $`t \to \infty`. -/
 private theorem tendsto_comp_add (x : ℝ) :
     Tendsto (fun t ↦ Real.airyAi (x + t)) atTop (𝓝 0) ∧
       Tendsto (fun t ↦ deriv Real.airyAi (x + t)) atTop (𝓝 0) :=
   ⟨Real.tendsto_airyAi_atTop.comp (tendsto_atTop_add_const_left _ x tendsto_id),
     Real.tendsto_deriv_airyAi_atTop.comp (tendsto_atTop_add_const_left _ x tendsto_id)⟩
 
-/-- **The closed form of the Airy kernel**, valid also on the diagonal, where both sides vanish:
-`(x - y) K_Ai(x, y) = Ai(x) Ai′(y) - Ai′(x) Ai(y)`. -/
+/-- *The closed form of the Airy kernel*, valid also on the diagonal, where both sides vanish:
+$`(x - y) K_{\operatorname{Ai}}(x, y) = \operatorname{Ai}(x) \operatorname{Ai}'(y) - \operatorname{Ai}'(x) \operatorname{Ai}(y)`.
+-/
 theorem sub_mul_airyKernel (x y : ℝ) :
     (x - y) * airyKernel x y =
       Real.airyAi x * deriv Real.airyAi y - deriv Real.airyAi x * Real.airyAi y := by
@@ -136,15 +148,17 @@ theorem sub_mul_airyKernel (x y : ℝ) :
   simp only [add_zero, mul_zero, sub_zero] at h
   linarith
 
-/-- **The closed form of the Airy kernel** off the diagonal:
-`K_Ai(x, y) = (Ai(x) Ai′(y) - Ai′(x) Ai(y)) / (x - y)` for `x ≠ y`. -/
+/-- *The closed form of the Airy kernel* off the diagonal:
+$`K_{\operatorname{Ai}}(x, y) = \frac{\operatorname{Ai}(x) \operatorname{Ai}'(y) - \operatorname{Ai}'(x) \operatorname{Ai}(y)}{x - y}`
+for $`x \ne y`. -/
 theorem airyKernel_eq_of_ne {x y : ℝ} (hxy : x ≠ y) :
     airyKernel x y = (Real.airyAi x * deriv Real.airyAi y - deriv Real.airyAi x *
       Real.airyAi y) / (x - y) := by
   rw [← sub_mul_airyKernel, mul_div_cancel_left₀ _ (sub_ne_zero.mpr hxy)]
 
-/-- `x Ai(x)² < Ai′(x)²` for every real `x`: for `x ≥ 0` this is the square of the tail bound
-`√x Ai(x) < -Ai′(x)`, and for `x < 0` it holds because `Ai` and `Ai′` have no common zero. -/
+/-- $`x \operatorname{Ai}(x)^2 < \operatorname{Ai}'(x)^2` for every real {lean}`x`: for $`x \ge 0`
+this is the square of the tail bound $`\sqrt{x} \operatorname{Ai}(x) < -\operatorname{Ai}'(x)`, and
+for $`x < 0` it holds because $`\operatorname{Ai}` and $`\operatorname{Ai}'` have no common zero. -/
 private theorem mul_airyAi_sq_lt (x : ℝ) :
     x * Real.airyAi x ^ 2 < deriv Real.airyAi x ^ 2 := by
   rcases le_or_gt 0 x with hx | hx
@@ -163,7 +177,8 @@ private theorem mul_airyAi_sq_lt (x : ℝ) :
     positivity
   · exact (mul_neg_of_neg_of_pos hx (by positivity)).trans_le (sq_nonneg _)
 
-/-- **The Airy kernel on the diagonal**: `K_Ai(x, x) = Ai′(x)² - x Ai(x)²`. -/
+/-- *The Airy kernel on the diagonal*:
+$`K_{\operatorname{Ai}}(x, x) = \operatorname{Ai}'(x)^2 - x \operatorname{Ai}(x)^2`. -/
 theorem airyKernel_self (x : ℝ) :
     airyKernel x x = deriv Real.airyAi x ^ 2 - x * Real.airyAi x ^ 2 := by
   -- `u Ai(u)² - Ai′(u)²` is an antiderivative of `Ai(u)²` and tends to `0` at `∞`.
@@ -190,8 +205,8 @@ theorem airyKernel_self_pos (x : ℝ) : 0 < airyKernel x x := by
   rw [airyKernel_self, sub_pos]
   exact mul_airyAi_sq_lt x
 
-/-- If `|Ai(u)| ≤ C e^{-u}` for `u ≥ s`, then `|K_Ai(x, y)| ≤ (C² / 2) e^{-x-y}` for
-`x, y ≥ s`. -/
+/-- If $`|\operatorname{Ai}(u)| \le C e^{-u}` for $`u \ge s`, then
+$`|K_{\operatorname{Ai}}(x, y)| \le (C^2 / 2) e^{-x-y}` for $`x, y \ge s`. -/
 theorem abs_airyKernel_le {s C x y : ℝ}
     (hC : ∀ u, s ≤ u → |Real.airyAi u| ≤ C * Real.exp (-u)) (hx : s ≤ x) (hy : s ≤ y) :
     |airyKernel x y| ≤ C ^ 2 / 2 * Real.exp (-x - y) := by
@@ -201,14 +216,16 @@ theorem abs_airyKernel_le {s C x y : ℝ}
     integral_exp_mul_Ioi (by norm_num), mul_zero, Real.exp_zero] at h
   linarith
 
-/-- **Exponential decay of the Airy kernel**: on every quadrant `x, y ≥ s`, `|K_Ai(x, y)|` is at
-most `C e^{-x-y}` for a constant `C` depending on `s`. -/
+/-- *Exponential decay of the Airy kernel*: on every quadrant $`x, y \ge s`,
+$`|K_{\operatorname{Ai}}(x, y)|` is at most $`C e^{-x-y}` for a constant $`C` depending on
+{lean}`s`. -/
 theorem exists_abs_airyKernel_le (s : ℝ) :
     ∃ C, ∀ x y, s ≤ x → s ≤ y → |airyKernel x y| ≤ C * Real.exp (-x - y) := by
   obtain ⟨C, hC⟩ := Real.exists_abs_airyAi_le_mul_exp_neg s
   exact ⟨C ^ 2 / 2, fun x y hx hy ↦ abs_airyKernel_le (fun u hu ↦ (hC u hu).1) hx hy⟩
 
-/-- **Continuity of the Airy kernel**: `K_Ai` is jointly continuous on `ℝ × ℝ`. -/
+/-- *Continuity of the Airy kernel*: $`K_{\operatorname{Ai}}` is jointly continuous on
+$`\mathbb{R} \times \mathbb{R}`. -/
 theorem continuous_airyKernel : Continuous (Function.uncurry airyKernel) := by
   have hK : Function.uncurry airyKernel =
       fun p : ℝ × ℝ ↦ ∫ t in Ioi (0 : ℝ), Real.airyAi (p.1 + t) * Real.airyAi (p.2 + t) :=

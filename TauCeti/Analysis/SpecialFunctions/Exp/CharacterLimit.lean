@@ -10,22 +10,27 @@ public import Mathlib.Order.Filter.CountablyGenerated
 
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Limits of the characters `exp (i u x)`
+# Limits of the characters $`\exp(i(u, x))`
 
-Let `(mₙ)` be a family of reals, indexed along a filter, such that `exp (i u mₙ)` converges to a
-limit `ψ u` for every real `u`. If `ψ` is continuous with `ψ 0 = 1`, then `(mₙ)` is eventually
-bounded: averaging over `u ∈ [0, a]` for small `a`, the averages of `exp (i u mₙ)` stay away from
-`0`, while they are at most `2 / (a |mₙ|)` by `TauCeti.norm_integral_cexp_le_of_ne_zero`.
+Let $`(m_n)` be a family of reals, indexed along a filter, such that $`\exp(i(u, m_n))` converges to
+a limit $`\psi u` for every real $`u`. If $`\psi` is continuous with $`\psi 0 = 1`, then $`(m_n)` is
+eventually bounded: averaging over $`u \in [0, a]` for small $`a`, the averages of
+$`\exp(i(u, m_n))` stay away from $`0`, while they are at most $`2 / (a |m_n|)` by
+{name}`TauCeti.norm_integral_cexp_le_of_ne_zero`.
 
-Since every cluster point `m'` of `(mₙ)` then satisfies `ψ u = exp (i u m')`, this shows that the
-`mₙ` converge, the form in which it identifies the means of a convergent family of Gaussian laws.
+Since every cluster point $`m'` of $`(m_n)` then satisfies $`\psi(u) = \exp(i u m')`, this shows
+that the $`m_n` converge, the form in which it identifies the means of a convergent family of
+Gaussian laws.
 
 ## Main declarations
 
-* `TauCeti.exists_eventually_abs_le_of_tendsto_cexp`: `(mₙ)` is eventually bounded when the
-  limit `ψ` is continuous with `ψ 0 = 1`.
+* {forward}`TauCeti.exists_eventually_abs_le_of_tendsto_cexp`: $`(m_n)` is eventually bounded when
+  the limit $`\psi` is continuous with $`\psi 0 = 1`.
 -/
 
 public section
@@ -37,8 +42,8 @@ namespace TauCeti
 
 variable {ι : Type*} {l : Filter ι}
 
-/-- If `exp (i u mₙ)` converges for every `u` to a limit `ψ u` with `ψ` continuous and
-`ψ 0 = 1`, then the family `mₙ` is eventually bounded. -/
+/-- If $`\exp(i(u, m_n))` converges for every $`u` to a limit $`\psi u` with {lean}`ψ` continuous
+and {lean}`ψ 0 = 1`, then the family $`m_n` is eventually bounded. -/
 theorem exists_eventually_abs_le_of_tendsto_cexp [l.IsCountablyGenerated] {m : ι → ℝ}
     {ψ : ℝ → ℂ} (hψ : Continuous ψ) (hψ0 : ψ 0 = 1)
     (h : ∀ u : ℝ, Tendsto (fun n ↦ cexp (u * m n * I)) l (𝓝 (ψ u))) :

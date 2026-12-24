@@ -7,11 +7,14 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
-/-!
-# Complex conjugation of `2πi`
+set_option doc.verso true
 
-Complex conjugation negates `2πi`, so it acts on `(2πi)^k` by the sign `(-1)^k`. These are the
-signs by which conjugation acts on the Tate twists `(2πi)^k ℝ` inside `ℂ`.
+/-!
+# Complex conjugation of $`2\pi i`
+
+Complex conjugation negates $`2\pi i`, so it acts on $`(2\pi i)^k` by the sign $`(-1)^k`. These are
+the signs by which conjugation acts on the Tate twists $`(2\pi i)^k \mathbb{R}` inside
+$`\mathbb{C}`.
 -/
 
 public section
@@ -20,11 +23,11 @@ open ComplexConjugate
 
 namespace Complex
 
-/-- Complex conjugation negates `2πi`. -/
+/-- Complex conjugation negates $`2\pi i`. -/
 theorem conj_two_pi_I : conj (2 * Real.pi * I : ℂ) = -(2 * Real.pi * I) := by
   simp [conj_ofReal, map_ofNat]
 
-/-- Complex conjugation acts on `(2πi)^k` by the sign `(-1)^k`. -/
+/-- Complex conjugation acts on $`(2\pi i)^k` by the sign $`(-1)^k`. -/
 theorem conj_two_pi_I_pow (k : ℕ) :
     conj ((2 * Real.pi * I : ℂ) ^ k) = (-1) ^ k * (2 * Real.pi * I) ^ k := by
   rw [map_pow, conj_two_pi_I, neg_eq_neg_one_mul, mul_pow]

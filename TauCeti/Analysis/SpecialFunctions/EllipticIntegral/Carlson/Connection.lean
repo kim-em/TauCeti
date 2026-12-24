@@ -12,29 +12,32 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A connection formula between Carlson's `R_F` and `R_D`
+# A connection formula between Carlson's $`R_F` and $`R_D`
 
-For `x, z ∈ slitPlane` and `y ∈ slitPlane ∪ {0}`,
+For $`x`, $`z` in {name}`Complex.slitPlane` and {forward_lean (ns := Complex)}`y ∈ slitPlane ∪ {0}`,
 
-`(x - y) R_D(y, z, x) + (z - y) R_D(x, y, z) = 3 R_F(x, y, z) - 3 y^(1/2) x^(-1/2) z^(-1/2)`
+$`(x - y) R_D(y, z, x) + (z - y) R_D(x, y, z) = 3 R_F(x, y, z) - 3 y^{1/2} x^{-1/2} z^{-1/2}`
 
-(DLMF 19.21.8). With `R_D` the partial derivatives of `R_F` (DLMF 19.18.1), it is the
-identity behind the derivative of `x R_F(1 - x², 1 - k² x², 1)`, Carlson's form of the
-incomplete integral of the first kind as a function of `sin φ`.
+(DLMF 19.21.8). With $`R_D` the partial derivatives of $`R_F` (DLMF 19.18.1), it is the
+identity behind the derivative of $`x R_F(1 - x^2, 1 - k^2 x^2, 1)`, Carlson's form of the
+incomplete integral of the first kind as a function of $`\sin \varphi`.
 
-The proof is one integration over `(0, ∞)`. The combination of the three integrands is the
-derivative of `-2 (t + x)^(-1/2) (t + y)^(1/2) (t + z)^(-1/2)`, which tends to `0` at `∞`.
+The proof is one integration over $`(0, \infty)`. The combination of the three integrands is the
+derivative of $`-2 (t + x)^{-1/2} (t + y)^{1/2} (t + z)^{-1/2}`, which tends to $`0` at $`\infty`.
 
 ## Main results
 
-* `Complex.sub_mul_carlsonRD_add_sub_mul_carlsonRD`: the connection formula.
+* {forward}`Complex.sub_mul_carlsonRD_add_sub_mul_carlsonRD`: the connection formula.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §19.21(iii), <https://dlmf.nist.gov/19.21>.
-* B. C. Carlson, *Special Functions of Applied Mathematics*, Academic Press, 1977, Chapter 9.
+* NIST _Digital Library of Mathematical Functions_, §19.21(iii), {url}`https://dlmf.nist.gov/19.21`.
+* B. C. Carlson, _Special Functions of Applied Mathematics_, Academic Press, 1977, Chapter 9.
 -/
 
 public section
@@ -43,10 +46,10 @@ open MeasureTheory Set Filter Topology
 
 namespace Complex
 
-/-- The antiderivative `-2 (t + x)^(-1/2) (t + y)^(1/2) (t + z)^(-1/2)` has derivative
-`A B C (1 - (x - y) (t + x)⁻¹ - (z - y) (t + z)⁻¹)` on `(0, ∞)`, where `A`, `B`, `C` are the
-inverse square roots of `t + x`, `t + y`, `t + z`: the `R_F` integrand minus `x - y` times the
-`R_J(y, z, x, x)` integrand and `z - y` times the `R_J(x, y, z, z)` integrand. -/
+/-- The antiderivative $`-2 (t + x)^{-1/2} (t + y)^{1/2} (t + z)^{-1/2}` has derivative
+$`A B C (1 - (x - y) (t + x)^{-1} - (z - y) (t + z)^{-1})` on $`(0, \infty)`, where $`A`, $`B`, $`C`
+are the inverse square roots of $`t + x`, $`t + y`, $`t + z`: the $`R_F` integrand minus $`x - y`
+times the $`R_J(y, z, x, x)` integrand and $`z - y` times the $`R_J(x, y, z, z)` integrand. -/
 private theorem hasDerivAt_carlsonConnection_primitive {x y z : ℂ} (hx : x ∈ slitPlane)
     (hy : y ∈ slitPlane ∪ {0}) (hz : z ∈ slitPlane) {t : ℝ} (ht : 0 < t) :
     HasDerivAt (fun s : ℝ => -2 * (((s : ℂ) + x) ^ (-(1 / 2) : ℂ) *
@@ -78,8 +81,8 @@ private theorem hasDerivAt_carlsonConnection_primitive {x y z : ℂ} (hx : x ∈
   rw [hY]
   linear_combination (A * B * C) * hx₁ + (A * B * C) * hz₁ - (A * B * C) * hy₁
 
-/-- The antiderivative `-2 (t + x)^(-1/2) (t + y)^(1/2) (t + z)^(-1/2)` is `O(t^(-1/2))`, so it
-tends to `0` at `∞`. -/
+/-- The antiderivative $`-2 (t + x)^{-1/2} (t + y)^{1/2} (t + z)^{-1/2}` is $`O(t^{-1/2})`, so it
+tends to $`0` at $`\infty`. -/
 private theorem tendsto_carlsonConnection_primitive {x z : ℂ} (hx : x ∈ slitPlane)
     (hz : z ∈ slitPlane) (y : ℂ) :
     Tendsto (fun s : ℝ => -2 * (((s : ℂ) + x) ^ (-(1 / 2) : ℂ) *
@@ -120,10 +123,10 @@ private theorem tendsto_carlsonConnection_primitive {x z : ℂ} (hx : x ∈ slit
           ((1 + t) ^ (-(1 / 2) : ℝ) * (1 + t) ^ (1 / 2 : ℝ)) := by ring
     _ = K * (1 + t) ^ (-(1 / 2) : ℝ) := by rw [hrpow, mul_one]
 
-/-- **A connection formula between `R_F` and `R_D`** (DLMF 19.21.8): for `x, z ∈ slitPlane` and
-`y ∈ slitPlane ∪ {0}`,
-`(x - y) R_D(y, z, x) + (z - y) R_D(x, y, z) = 3 R_F(x, y, z) - 3 y^(1/2) x^(-1/2) z^(-1/2)`.
-At `y = 0` the last term vanishes. -/
+/-- *A connection formula between $`R_F` and $`R_D`* (DLMF 19.21.8): for $`x`, $`z` in
+{name}`Complex.slitPlane` and {lean}`y ∈ slitPlane ∪ {0}`,
+$`(x - y) R_D(y, z, x) + (z - y) R_D(x, y, z) = 3 R_F(x, y, z) - 3 y^{1/2} x^{-1/2} z^{-1/2}`. At
+$`y = 0` the last term vanishes. -/
 theorem sub_mul_carlsonRD_add_sub_mul_carlsonRD {x y z : ℂ} (hx : x ∈ slitPlane)
     (hy : y ∈ slitPlane ∪ {0}) (hz : z ∈ slitPlane) :
     (x - y) * carlsonRD y z x + (z - y) * carlsonRD x y z =

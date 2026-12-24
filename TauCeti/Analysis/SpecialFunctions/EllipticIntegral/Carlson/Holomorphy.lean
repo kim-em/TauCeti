@@ -17,6 +17,9 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecialFunctions.Pow.ParametricIntegral
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slit-plane holomorphy and partial derivatives of Carlson's symmetric integrals
@@ -24,59 +27,87 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 This file establishes separate complex differentiability, slit-plane holomorphy, and partial
 derivative formulas (DLMF §19.18) for Carlson's symmetric elliptic integrals:
 
-* `Complex.carlsonRC` in both arguments (`_left` and `_right`), including the closed-form
-  difference-quotient derivatives obtained from the degenerate `R_D` identities
-  `Complex.sub_mul_carlsonRD_self_left` and `Complex.two_mul_sub_mul_carlsonRD_self_right`
-  (DLMF 19.20.21, 19.20.20);
-* `Complex.carlsonRJ` in its first three symmetric arguments (`_first`, `_second`, `_third`),
-  both in integral form and in the closed form `(R_D - R_J) / (2 (z - p))` away from `p`;
-* `Complex.carlsonRD` in all three arguments (`_left`, `_middle`, `_right`), including the
-  closed-form symmetric derivatives `(R_D(x, z, y) - R_D(x, y, z)) / (2 (y - z))` away from `z`;
-* `Complex.carlsonRG` in all three arguments (`_left`, `_middle`, `_right`), proving
-  differentiability and holomorphy even when both fixed arguments vanish, together with the
-  closed-form partial derivative `R_F(x, y, z) / 4 - z R_D(x, y, z) / 12` when at most one fixed
+* {name}`Complex.carlsonRC` in both arguments ({lit}`_left` and {lit}`_right`), including the
+  closed-form difference-quotient derivatives obtained from the degenerate $`R_D` identities
+  {name}`Complex.sub_mul_carlsonRD_self_left` and
+  {name}`Complex.two_mul_sub_mul_carlsonRD_self_right` (DLMF 19.20.21, 19.20.20);
+* {name}`Complex.carlsonRJ` in its first three symmetric arguments ({lit}`_first`, {lit}`_second`,
+  {lit}`_third`), both in integral form and in the closed form $`(R_D - R_J) / (2 (z - p))`
+  away from $`p`;
+* {name}`Complex.carlsonRD` in all three arguments ({lit}`_left`, {lit}`_middle`, {lit}`_right`),
+  including the closed-form symmetric derivatives
+  $`(R_D(x, z, y) - R_D(x, y, z)) / (2 (y - z))` away from $`z`;
+* {name}`Complex.carlsonRG` in all three arguments ({lit}`_left`, {lit}`_middle`, {lit}`_right`),
+  proving differentiability and holomorphy even when both fixed arguments vanish, together with the
+  closed-form partial derivative $`R_F(x, y, z) / 4 - z R_D(x, y, z) / 12` when at most one fixed
   argument vanishes.
 
-Together with the identity theorem on the simply connected domain `Complex.slitPlane`, separate
-holomorphy upgrades real-argument identities for Carlson's integrals to the complex slit plane.
+Together with the identity theorem on the simply connected domain {name}`Complex.slitPlane`,
+separate holomorphy upgrades real-argument identities for Carlson's integrals to the complex slit
+plane.
 
 ## Main results
 
-* `Complex.hasDerivAt_carlsonRC_left`, `Complex.hasDerivAt_carlsonRC_left_of_ne`,
-  `Complex.differentiableOn_carlsonRC_left`, `Complex.analyticOnNhd_carlsonRC_left` — first
-  partial derivative and slit-plane holomorphy of `R_C`.
-* `Complex.hasDerivAt_carlsonRC_right`, `Complex.hasDerivAt_carlsonRC_right_of_ne`,
-  `Complex.differentiableOn_carlsonRC_right`, `Complex.analyticOnNhd_carlsonRC_right` — second
-  partial derivative and slit-plane holomorphy of `R_C`.
-* `Complex.hasDerivAt_carlsonRJ_first`, `Complex.hasDerivAt_carlsonRJ_second`,
-  `Complex.hasDerivAt_carlsonRJ_third`, their `_of_ne` closed forms, and
-  `Complex.differentiableOn_carlsonRJ_*`, `Complex.analyticOnNhd_carlsonRJ_*` — partial
-  derivatives and slit-plane holomorphy of `R_J` in its three symmetric arguments.
-* `Complex.hasDerivAt_carlsonRD_left`, `Complex.hasDerivAt_carlsonRD_middle`,
-  `Complex.hasDerivAt_carlsonRD_right`, the symmetric closed forms
-  `Complex.hasDerivAt_carlsonRD_left_of_ne` and `Complex.hasDerivAt_carlsonRD_middle_of_ne`, and
-  `Complex.differentiableOn_carlsonRD_*`, `Complex.analyticOnNhd_carlsonRD_*` — partial
-  derivatives and slit-plane holomorphy of `R_D` in all three arguments.
-* `Complex.hasDerivAt_carlsonRG_left`, `Complex.hasDerivAt_carlsonRG_middle`,
-  `Complex.hasDerivAt_carlsonRG_right`, their `_integral` forms allowing two zero fixed
-  arguments, and `Complex.differentiableOn_carlsonRG_*`, `Complex.analyticOnNhd_carlsonRG_*` —
-  partial derivatives and slit-plane holomorphy of `R_G` in all three arguments.
+* {forward}`Complex.hasDerivAt_carlsonRC_left`, {forward}`Complex.hasDerivAt_carlsonRC_left_of_ne`,
+  {forward}`Complex.differentiableOn_carlsonRC_left`,
+  {forward}`Complex.analyticOnNhd_carlsonRC_left` — first partial derivative and slit-plane
+  holomorphy of $`R_C`.
+* {forward}`Complex.hasDerivAt_carlsonRC_right`,
+  {forward}`Complex.hasDerivAt_carlsonRC_right_of_ne`,
+  {forward}`Complex.differentiableOn_carlsonRC_right`,
+  {forward}`Complex.analyticOnNhd_carlsonRC_right` — second partial derivative and slit-plane
+  holomorphy of $`R_C`.
+* {forward}`Complex.hasDerivAt_carlsonRJ_first`, {forward}`Complex.hasDerivAt_carlsonRJ_second`,
+  {forward}`Complex.hasDerivAt_carlsonRJ_third`, their closed forms
+  {forward}`Complex.hasDerivAt_carlsonRJ_first_of_ne`,
+  {forward}`Complex.hasDerivAt_carlsonRJ_second_of_ne` and
+  {forward}`Complex.hasDerivAt_carlsonRJ_third_of_ne`, and
+  {forward}`Complex.differentiableOn_carlsonRJ_first`,
+  {forward}`Complex.differentiableOn_carlsonRJ_second`,
+  {forward}`Complex.differentiableOn_carlsonRJ_third`,
+  {forward}`Complex.analyticOnNhd_carlsonRJ_first`,
+  {forward}`Complex.analyticOnNhd_carlsonRJ_second`,
+  {forward}`Complex.analyticOnNhd_carlsonRJ_third` — partial derivatives and slit-plane
+  holomorphy of $`R_J` in its three symmetric arguments.
+* {forward}`Complex.hasDerivAt_carlsonRD_left`, {forward}`Complex.hasDerivAt_carlsonRD_middle`,
+  {forward}`Complex.hasDerivAt_carlsonRD_right`, the symmetric closed forms
+  {forward}`Complex.hasDerivAt_carlsonRD_left_of_ne` and
+  {forward}`Complex.hasDerivAt_carlsonRD_middle_of_ne`, and
+  {forward}`Complex.differentiableOn_carlsonRD_left`,
+  {forward}`Complex.differentiableOn_carlsonRD_middle`,
+  {forward}`Complex.differentiableOn_carlsonRD_right`,
+  {forward}`Complex.analyticOnNhd_carlsonRD_left`,
+  {forward}`Complex.analyticOnNhd_carlsonRD_middle`,
+  {forward}`Complex.analyticOnNhd_carlsonRD_right` — partial derivatives and slit-plane
+  holomorphy of $`R_D` in all three arguments.
+* {forward}`Complex.hasDerivAt_carlsonRG_left`, {forward}`Complex.hasDerivAt_carlsonRG_middle`,
+  {forward}`Complex.hasDerivAt_carlsonRG_right`, their integral forms
+  {forward}`Complex.hasDerivAt_carlsonRG_left_integral`,
+  {forward}`Complex.hasDerivAt_carlsonRG_middle_integral` and
+  {forward}`Complex.hasDerivAt_carlsonRG_right_integral` allowing two zero fixed arguments, and
+  {forward}`Complex.differentiableOn_carlsonRG_left`,
+  {forward}`Complex.differentiableOn_carlsonRG_middle`,
+  {forward}`Complex.differentiableOn_carlsonRG_right`,
+  {forward}`Complex.analyticOnNhd_carlsonRG_left`,
+  {forward}`Complex.analyticOnNhd_carlsonRG_middle`,
+  {forward}`Complex.analyticOnNhd_carlsonRG_right` — partial derivatives and slit-plane
+  holomorphy of $`R_G` in all three arguments.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §19.18(i) and §19.20(iv),
-  <https://dlmf.nist.gov/19.18> and <https://dlmf.nist.gov/19.20> (19.18.4–19.18.5 give the
-  partial-derivative relations for the general `R`-function alongside 19.18.1 for `∂R_F/∂z` and
-  19.18.2 for `(d/dx) R_G(x + a, x + b, x + c)`; 19.20.20–19.20.21 evaluate `R_D(x, y, y)` and
-  `R_D(x, x, z)` in terms of `R_C`).
-* B. C. Carlson, *Special Functions of Applied Mathematics*, Academic Press, 1977, Chapter 9.
-* B. C. Carlson, Numerical computation of real or complex elliptic integrals, *Numer. Algorithms*
+* NIST _Digital Library of Mathematical Functions_, §19.18(i) and §19.20(iv),
+  {url}`https://dlmf.nist.gov/19.18` and {url}`https://dlmf.nist.gov/19.20` (19.18.4–19.18.5 give
+  the partial-derivative relations for the general $`R`-function alongside 19.18.1 for
+  $`\partial R_F/\partial z` and 19.18.2 for $`(d/dx) R_G(x + a, x + b, x + c)`; 19.20.20–19.20.21
+  evaluate $`R_D(x, y, y)` and $`R_D(x, x, z)` in terms of $`R_C`).
+* B. C. Carlson, _Special Functions of Applied Mathematics_, Academic Press, 1977, Chapter 9.
+* B. C. Carlson, Numerical computation of real or complex elliptic integrals, _Numer. Algorithms_
   10 (1995), 13–26.
 
-B. Braams' `lean-codes` (<https://github.com/bjbraams/lean-codes>) formalizes Carlson's book on
-top of Carlson's general Dirichlet-average `R`-function over a simplex. This file instead works
-directly from the improper integral definitions via parametric differentiation on `slitPlane` and
-is not ported from it.
+B. Braams' lean-codes ({url}`https://github.com/bjbraams/lean-codes`) formalizes Carlson's book on
+top of Carlson's general Dirichlet-average $`R`-function over a simplex. This file instead works
+directly from the improper integral definitions via parametric differentiation on
+{forward_lean (ns := Complex)}`slitPlane` and is not ported from it.
 -/
 
 public section
@@ -85,10 +116,10 @@ open MeasureTheory Set Filter Topology
 
 namespace Complex
 
-/-! ### Partial derivatives and holomorphy of `R_C` -/
+/-! ### Partial derivatives and holomorphy of $`R_C` -/
 
-/-- **First partial derivative of `R_C`.** For `x, y ∈ slitPlane`,
-`∂R_C(x, y)/∂x = -R_D(y, y, x) / 6`. -/
+/-- *First partial derivative of $`R_C`.* For {lean}`x ∈ slitPlane`, {lean}`y ∈ slitPlane`,
+$`\partial R_C(x, y)/\partial x = -R_D(y, y, x) / 6`. -/
 theorem hasDerivAt_carlsonRC_left {x y : ℂ} (hx : x ∈ slitPlane) (hy : y ∈ slitPlane) :
     HasDerivAt (fun w => carlsonRC w y) (-carlsonRD y y x / 6) x := by
   have hint : IntegrableOn
@@ -114,8 +145,9 @@ theorem hasDerivAt_carlsonRC_left {x y : ℂ} (hx : x ∈ slitPlane) (hy : y ∈
   rw [hint_eq]
   ring
 
-/-- **First partial derivative of `R_C`, closed form.** For `x, y ∈ slitPlane` with `x ≠ y`,
-`∂R_C(x, y)/∂x = (R_C(x, y) - x^(-1/2)) / (2 (y - x))`. -/
+/-- *First partial derivative of $`R_C`, closed form.* For {lean}`x ∈ slitPlane`,
+{lean}`y ∈ slitPlane` with $`x \ne y`,
+$`\partial R_C(x, y)/\partial x = (R_C(x, y) - x^{-1/2}) / (2 (y - x))`. -/
 theorem hasDerivAt_carlsonRC_left_of_ne {x y : ℂ} (hx : x ∈ slitPlane) (hy : y ∈ slitPlane)
     (hxy : x ≠ y) :
     HasDerivAt (fun w => carlsonRC w y)
@@ -124,18 +156,18 @@ theorem hasDerivAt_carlsonRC_left_of_ne {x y : ℂ} (hx : x ∈ slitPlane) (hy :
   rw [eq_div_iff (mul_ne_zero two_ne_zero (sub_ne_zero.mpr hxy.symm))]
   linear_combination -(1 / 3 : ℂ) * sub_mul_carlsonRD_self_left hx hy
 
-/-- `R_C` is complex differentiable in its first argument on `slitPlane`. -/
+/-- $`R_C` is complex differentiable in its first argument on {name}`slitPlane`. -/
 theorem differentiableOn_carlsonRC_left {y : ℂ} (hy : y ∈ slitPlane) :
     DifferentiableOn ℂ (fun w => carlsonRC w y) slitPlane :=
   fun _ hx => (hasDerivAt_carlsonRC_left hx hy).differentiableAt.differentiableWithinAt
 
-/-- `R_C` is holomorphic in its first argument on `slitPlane`. -/
+/-- $`R_C` is holomorphic in its first argument on {name}`slitPlane`. -/
 theorem analyticOnNhd_carlsonRC_left {y : ℂ} (hy : y ∈ slitPlane) :
     AnalyticOnNhd ℂ (fun w => carlsonRC w y) slitPlane :=
   (differentiableOn_carlsonRC_left hy).analyticOnNhd isOpen_slitPlane
 
-/-- **Second partial derivative of `R_C`.** For `x ∈ slitPlane ∪ {0}` and `y ∈ slitPlane`,
-`∂R_C(x, y)/∂y = -R_D(x, y, y) / 3`. -/
+/-- *Second partial derivative of $`R_C`.* For {lean}`x ∈ slitPlane ∪ {0}` and
+{lean}`y ∈ slitPlane`, $`\partial R_C(x, y)/\partial y = -R_D(x, y, y) / 3`. -/
 theorem hasDerivAt_carlsonRC_right {x y : ℂ} (hx : x ∈ slitPlane ∪ {0}) (hy : y ∈ slitPlane) :
     HasDerivAt (carlsonRC x) (-carlsonRD x y y / 3) y := by
   have hint : IntegrableOn
@@ -160,9 +192,9 @@ theorem hasDerivAt_carlsonRC_right {x y : ℂ} (hx : x ∈ slitPlane ∪ {0}) (h
     norm_num
   rw [hint_eq]; ring
 
-/-- **Second partial derivative of `R_C`, closed form.** For `x ∈ slitPlane ∪ {0}` and
-`y ∈ slitPlane` with `x ≠ y`,
-`∂R_C(x, y)/∂y = (x^(1/2) y⁻¹ - R_C(x, y)) / (2 (y - x))`. -/
+/-- *Second partial derivative of $`R_C`, closed form.* For {lean}`x ∈ slitPlane ∪ {0}` and
+{lean}`y ∈ slitPlane` with $`x \ne y`,
+$`\partial R_C(x, y)/\partial y = (x^{1/2} y^{-1} - R_C(x, y)) / (2 (y - x))`. -/
 theorem hasDerivAt_carlsonRC_right_of_ne {x y : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane) (hxy : x ≠ y) :
     HasDerivAt (carlsonRC x) ((x ^ (1 / 2 : ℂ) * y⁻¹ - carlsonRC x y) / (2 * (y - x))) y := by
@@ -170,20 +202,22 @@ theorem hasDerivAt_carlsonRC_right_of_ne {x y : ℂ} (hx : x ∈ slitPlane ∪ {
   rw [eq_div_iff (mul_ne_zero two_ne_zero (sub_ne_zero.mpr hxy.symm))]
   linear_combination -(1 / 3 : ℂ) * two_mul_sub_mul_carlsonRD_self_right hx hy
 
-/-- `R_C` is complex differentiable in its second argument on `slitPlane`. -/
+/-- $`R_C` is complex differentiable in its second argument on {name}`slitPlane`. -/
 theorem differentiableOn_carlsonRC_right {x : ℂ} (hx : x ∈ slitPlane ∪ {0}) :
     DifferentiableOn ℂ (carlsonRC x) slitPlane :=
   fun _ hy => (hasDerivAt_carlsonRC_right hx hy).differentiableAt.differentiableWithinAt
 
-/-- `R_C` is holomorphic in its second argument on `slitPlane`. -/
+/-- $`R_C` is holomorphic in its second argument on {name}`slitPlane`. -/
 theorem analyticOnNhd_carlsonRC_right {x : ℂ} (hx : x ∈ slitPlane ∪ {0}) :
     AnalyticOnNhd ℂ (carlsonRC x) slitPlane :=
   (differentiableOn_carlsonRC_right hx).analyticOnNhd isOpen_slitPlane
 
-/-! ### Partial derivatives and holomorphy of `R_J` in its symmetric arguments -/
+/-! ### Partial derivatives and holomorphy of $`R_J` in its symmetric arguments -/
 
-/-- **Third partial derivative of `R_J`.** For `x ∈ slitPlane ∪ {0}` and `y, z, p ∈ slitPlane`,
-`∂R_J(x, y, z, p)/∂z = -(3/4) ∫₀^∞ (t + x)^(-1/2) (t + y)^(-1/2) (t + z)^(-3/2) (t + p)⁻¹ dt`. -/
+/-- *Third partial derivative of $`R_J`.* For {lean}`x ∈ slitPlane ∪ {0}` and {lean}`y ∈ slitPlane`,
+{lean}`z ∈ slitPlane`, {lean}`p ∈ slitPlane`,
+$`\partial R_J(x, y, z, p)/\partial z = -\frac{3}{4} \int_0^\infty (t + x)^{-1/2} (t + y)^{-1/2} (t + z)^{-3/2} (t + p)^{-1} \, dt`.
+-/
 theorem hasDerivAt_carlsonRJ_third {x y z p : ℂ} (hx : x ∈ slitPlane ∪ {0}) (hy : y ∈ slitPlane)
     (hz : z ∈ slitPlane) (hp : p ∈ slitPlane) :
     HasDerivAt (fun w => carlsonRJ x y w p)
@@ -210,9 +244,9 @@ theorem hasDerivAt_carlsonRJ_third {x y z p : ℂ} (hx : x ∈ slitPlane ∪ {0}
     setIntegral_congr_fun measurableSet_Ioi fun t _ => by norm_num; ring
   rw [hint_eq]; ring
 
-/-- **Third partial derivative of `R_J`, closed form.** For `x ∈ slitPlane ∪ {0}` and
-`y, z, p ∈ slitPlane` with `z ≠ p`,
-`∂R_J(x, y, z, p)/∂z = (R_D(x, y, z) - R_J(x, y, z, p)) / (2 (z - p))`. -/
+/-- *Third partial derivative of $`R_J`, closed form.* For {lean}`x ∈ slitPlane ∪ {0}` and
+{lean}`y ∈ slitPlane`, {lean}`z ∈ slitPlane`, {lean}`p ∈ slitPlane` with $`z \ne p`,
+$`\partial R_J(x, y, z, p)/\partial z = (R_D(x, y, z) - R_J(x, y, z, p)) / (2 (z - p))`. -/
 theorem hasDerivAt_carlsonRJ_third_of_ne {x y z p : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane) (hz : z ∈ slitPlane) (hp : p ∈ slitPlane) (hzp : z ≠ p) :
     HasDerivAt (fun w => carlsonRJ x y w p)
@@ -253,20 +287,22 @@ theorem hasDerivAt_carlsonRJ_third_of_ne {x y z p : ℂ} (hx : x ∈ slitPlane �
   rw [eq_div_iff (mul_ne_zero two_ne_zero (sub_ne_zero.mpr hzp))]
   linear_combination (3 / 2 : ℂ) * hrel
 
-/-- `R_J` is complex differentiable in its third argument on `slitPlane`. -/
+/-- $`R_J` is complex differentiable in its third argument on {name}`slitPlane`. -/
 theorem differentiableOn_carlsonRJ_third {x y p : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane) (hp : p ∈ slitPlane) :
     DifferentiableOn ℂ (fun w => carlsonRJ x y w p) slitPlane :=
   fun _ hz => (hasDerivAt_carlsonRJ_third hx hy hz hp).differentiableAt.differentiableWithinAt
 
-/-- `R_J` is holomorphic in its third argument on `slitPlane`. -/
+/-- $`R_J` is holomorphic in its third argument on {name}`slitPlane`. -/
 theorem analyticOnNhd_carlsonRJ_third {x y p : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane) (hp : p ∈ slitPlane) :
     AnalyticOnNhd ℂ (fun w => carlsonRJ x y w p) slitPlane :=
   (differentiableOn_carlsonRJ_third hx hy hp).analyticOnNhd isOpen_slitPlane
 
-/-- **Second partial derivative of `R_J`.** For `x ∈ slitPlane ∪ {0}` and `y, z, p ∈ slitPlane`,
-`∂R_J(x, y, z, p)/∂y = -(3/4) ∫₀^∞ (t + x)^(-1/2) (t + y)^(-3/2) (t + z)^(-1/2) (t + p)⁻¹ dt`. -/
+/-- *Second partial derivative of $`R_J`.* For {lean}`x ∈ slitPlane ∪ {0}` and
+{lean}`y ∈ slitPlane`, {lean}`z ∈ slitPlane`, {lean}`p ∈ slitPlane`,
+$`\partial R_J(x, y, z, p)/\partial y = -\frac{3}{4} \int_0^\infty (t + x)^{-1/2} (t + y)^{-3/2} (t + z)^{-1/2} (t + p)^{-1} \, dt`.
+-/
 theorem hasDerivAt_carlsonRJ_second {x y z p : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane) (hz : z ∈ slitPlane) (hp : p ∈ slitPlane) :
     HasDerivAt (fun w => carlsonRJ x w z p)
@@ -276,29 +312,31 @@ theorem hasDerivAt_carlsonRJ_second {x y z p : ℂ} (hx : x ∈ slitPlane ∪ {0
   refine (hasDerivAt_carlsonRJ_third hx hz hy hp).congr_deriv ?_
   congr 1; exact setIntegral_congr_fun measurableSet_Ioi fun t _ => by ring
 
-/-- **Second partial derivative of `R_J`, closed form.** For `x ∈ slitPlane ∪ {0}` and
-`y, z, p ∈ slitPlane` with `y ≠ p`,
-`∂R_J(x, y, z, p)/∂y = (R_D(x, z, y) - R_J(x, y, z, p)) / (2 (y - p))`. -/
+/-- *Second partial derivative of $`R_J`, closed form.* For {lean}`x ∈ slitPlane ∪ {0}` and
+{lean}`y ∈ slitPlane`, {lean}`z ∈ slitPlane`, {lean}`p ∈ slitPlane` with $`y \ne p`,
+$`\partial R_J(x, y, z, p)/\partial y = (R_D(x, z, y) - R_J(x, y, z, p)) / (2 (y - p))`. -/
 theorem hasDerivAt_carlsonRJ_second_of_ne {x y z p : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane) (hz : z ∈ slitPlane) (hp : p ∈ slitPlane) (hyp : y ≠ p) :
     HasDerivAt (fun w => carlsonRJ x w z p)
       ((carlsonRD x z y - carlsonRJ x y z p) / (2 * (y - p))) y := by
   simp_rw [carlsonRJ_comm_right x _ z p]; exact hasDerivAt_carlsonRJ_third_of_ne hx hz hy hp hyp
 
-/-- `R_J` is complex differentiable in its second argument on `slitPlane`. -/
+/-- $`R_J` is complex differentiable in its second argument on {name}`slitPlane`. -/
 theorem differentiableOn_carlsonRJ_second {x z p : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hz : z ∈ slitPlane) (hp : p ∈ slitPlane) :
     DifferentiableOn ℂ (fun w => carlsonRJ x w z p) slitPlane :=
   fun _ hy => (hasDerivAt_carlsonRJ_second hx hy hz hp).differentiableAt.differentiableWithinAt
 
-/-- `R_J` is holomorphic in its second argument on `slitPlane`. -/
+/-- $`R_J` is holomorphic in its second argument on {name}`slitPlane`. -/
 theorem analyticOnNhd_carlsonRJ_second {x z p : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hz : z ∈ slitPlane) (hp : p ∈ slitPlane) :
     AnalyticOnNhd ℂ (fun w => carlsonRJ x w z p) slitPlane :=
   (differentiableOn_carlsonRJ_second hx hz hp).analyticOnNhd isOpen_slitPlane
 
-/-- **First partial derivative of `R_J`.** For `x, z, p ∈ slitPlane` and `y ∈ slitPlane ∪ {0}`,
-`∂R_J(x, y, z, p)/∂x = -(3/4) ∫₀^∞ (t + x)^(-3/2) (t + y)^(-1/2) (t + z)^(-1/2) (t + p)⁻¹ dt`. -/
+/-- *First partial derivative of $`R_J`.* For {lean}`x ∈ slitPlane`, {lean}`z ∈ slitPlane`,
+{lean}`p ∈ slitPlane` and {lean}`y ∈ slitPlane ∪ {0}`,
+$`\partial R_J(x, y, z, p)/\partial x = -\frac{3}{4} \int_0^\infty (t + x)^{-3/2} (t + y)^{-1/2} (t + z)^{-1/2} (t + p)^{-1} \, dt`.
+-/
 theorem hasDerivAt_carlsonRJ_first {x y z p : ℂ} (hx : x ∈ slitPlane)
     (hy : y ∈ slitPlane ∪ {0}) (hz : z ∈ slitPlane) (hp : p ∈ slitPlane) :
     HasDerivAt (fun w => carlsonRJ w y z p)
@@ -308,31 +346,33 @@ theorem hasDerivAt_carlsonRJ_first {x y z p : ℂ} (hx : x ∈ slitPlane)
   refine (hasDerivAt_carlsonRJ_second hy hx hz hp).congr_deriv ?_
   congr 1; exact setIntegral_congr_fun measurableSet_Ioi fun t _ => by ring
 
-/-- **First partial derivative of `R_J`, closed form.** For `x, z, p ∈ slitPlane` and
-`y ∈ slitPlane ∪ {0}` with `x ≠ p`,
-`∂R_J(x, y, z, p)/∂x = (R_D(y, z, x) - R_J(x, y, z, p)) / (2 (x - p))`. -/
+/-- *First partial derivative of $`R_J`, closed form.* For {lean}`x ∈ slitPlane`,
+{lean}`z ∈ slitPlane`, {lean}`p ∈ slitPlane` and {lean}`y ∈ slitPlane ∪ {0}` with $`x \ne p`,
+$`\partial R_J(x, y, z, p)/\partial x = (R_D(y, z, x) - R_J(x, y, z, p)) / (2 (x - p))`. -/
 theorem hasDerivAt_carlsonRJ_first_of_ne {x y z p : ℂ} (hx : x ∈ slitPlane)
     (hy : y ∈ slitPlane ∪ {0}) (hz : z ∈ slitPlane) (hp : p ∈ slitPlane) (hxp : x ≠ p) :
     HasDerivAt (fun w => carlsonRJ w y z p)
       ((carlsonRD y z x - carlsonRJ x y z p) / (2 * (x - p))) x := by
   simp_rw [carlsonRJ_comm_left _ y z p]; exact hasDerivAt_carlsonRJ_second_of_ne hy hx hz hp hxp
 
-/-- `R_J` is complex differentiable in its first argument on `slitPlane`. -/
+/-- $`R_J` is complex differentiable in its first argument on {name}`slitPlane`. -/
 theorem differentiableOn_carlsonRJ_first {y z p : ℂ} (hy : y ∈ slitPlane ∪ {0})
     (hz : z ∈ slitPlane) (hp : p ∈ slitPlane) :
     DifferentiableOn ℂ (fun w => carlsonRJ w y z p) slitPlane :=
   fun _ hx => (hasDerivAt_carlsonRJ_first hx hy hz hp).differentiableAt.differentiableWithinAt
 
-/-- `R_J` is holomorphic in its first argument on `slitPlane`. -/
+/-- $`R_J` is holomorphic in its first argument on {name}`slitPlane`. -/
 theorem analyticOnNhd_carlsonRJ_first {y z p : ℂ} (hy : y ∈ slitPlane ∪ {0})
     (hz : z ∈ slitPlane) (hp : p ∈ slitPlane) :
     AnalyticOnNhd ℂ (fun w => carlsonRJ w y z p) slitPlane :=
   (differentiableOn_carlsonRJ_first hy hz hp).analyticOnNhd isOpen_slitPlane
 
-/-! ### Partial derivatives and holomorphy of `R_D` -/
+/-! ### Partial derivatives and holomorphy of $`R_D` -/
 
-/-- **Second partial derivative of `R_D`.** For `x ∈ slitPlane ∪ {0}` and `y, z ∈ slitPlane`,
-`∂R_D(x, y, z)/∂y = -(3/4) ∫₀^∞ (t + x)^(-1/2) (t + y)^(-3/2) (t + z)^(-3/2) dt`. -/
+/-- *Second partial derivative of $`R_D`.* For {lean}`x ∈ slitPlane ∪ {0}` and
+{lean}`y ∈ slitPlane`, {lean}`z ∈ slitPlane`,
+$`\partial R_D(x, y, z)/\partial y = -\frac{3}{4} \int_0^\infty (t + x)^{-1/2} (t + y)^{-3/2} (t + z)^{-3/2} \, dt`.
+-/
 theorem hasDerivAt_carlsonRD_middle {x y z : ℂ} (hx : x ∈ slitPlane ∪ {0}) (hy : y ∈ slitPlane)
     (hz : z ∈ slitPlane) :
     HasDerivAt (fun w => carlsonRD x w z)
@@ -343,27 +383,29 @@ theorem hasDerivAt_carlsonRD_middle {x y z : ℂ} (hx : x ∈ slitPlane ∪ {0})
   congr 1; refine setIntegral_congr_fun measurableSet_Ioi fun t _ => ?_
   rw [mul_assoc _ (((t : ℂ) + z) ^ (-(1 / 2) : ℂ)), TauCeti.cpow_mul_inv (by norm_num)]; norm_num
 
-/-- **Second partial derivative of `R_D`, closed form.** For `x ∈ slitPlane ∪ {0}` and
-`y, z ∈ slitPlane` with `y ≠ z`,
-`∂R_D(x, y, z)/∂y = (R_D(x, z, y) - R_D(x, y, z)) / (2 (y - z))`. -/
+/-- *Second partial derivative of $`R_D`, closed form.* For {lean}`x ∈ slitPlane ∪ {0}` and
+{lean}`y ∈ slitPlane`, {lean}`z ∈ slitPlane` with $`y \ne z`,
+$`\partial R_D(x, y, z)/\partial y = (R_D(x, z, y) - R_D(x, y, z)) / (2 (y - z))`. -/
 theorem hasDerivAt_carlsonRD_middle_of_ne {x y z : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane) (hz : z ∈ slitPlane) (hyz : y ≠ z) :
     HasDerivAt (fun w => carlsonRD x w z)
       ((carlsonRD x z y - carlsonRD x y z) / (2 * (y - z))) y := by
   simp_rw [carlsonRD_def x _ z]; exact hasDerivAt_carlsonRJ_second_of_ne hx hy hz hz hyz
 
-/-- `R_D` is complex differentiable in its second argument on `slitPlane`. -/
+/-- $`R_D` is complex differentiable in its second argument on {name}`slitPlane`. -/
 theorem differentiableOn_carlsonRD_middle {x z : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hz : z ∈ slitPlane) : DifferentiableOn ℂ (fun w => carlsonRD x w z) slitPlane :=
   fun _ hy => (hasDerivAt_carlsonRD_middle hx hy hz).differentiableAt.differentiableWithinAt
 
-/-- `R_D` is holomorphic in its second argument on `slitPlane`. -/
+/-- $`R_D` is holomorphic in its second argument on {name}`slitPlane`. -/
 theorem analyticOnNhd_carlsonRD_middle {x z : ℂ} (hx : x ∈ slitPlane ∪ {0}) (hz : z ∈ slitPlane) :
     AnalyticOnNhd ℂ (fun w => carlsonRD x w z) slitPlane :=
   (differentiableOn_carlsonRD_middle hx hz).analyticOnNhd isOpen_slitPlane
 
-/-- **First partial derivative of `R_D`.** For `x, z ∈ slitPlane` and `y ∈ slitPlane ∪ {0}`,
-`∂R_D(x, y, z)/∂x = -(3/4) ∫₀^∞ (t + x)^(-3/2) (t + y)^(-1/2) (t + z)^(-3/2) dt`. -/
+/-- *First partial derivative of $`R_D`.* For {lean}`x ∈ slitPlane`, {lean}`z ∈ slitPlane` and
+{lean}`y ∈ slitPlane ∪ {0}`,
+$`\partial R_D(x, y, z)/\partial x = -\frac{3}{4} \int_0^\infty (t + x)^{-3/2} (t + y)^{-1/2} (t + z)^{-3/2} \, dt`.
+-/
 theorem hasDerivAt_carlsonRD_left {x y z : ℂ} (hx : x ∈ slitPlane) (hy : y ∈ slitPlane ∪ {0})
     (hz : z ∈ slitPlane) :
     HasDerivAt (fun w => carlsonRD w y z)
@@ -374,27 +416,29 @@ theorem hasDerivAt_carlsonRD_left {x y z : ℂ} (hx : x ∈ slitPlane) (hy : y �
   congr 1; refine setIntegral_congr_fun measurableSet_Ioi fun t _ => ?_
   rw [mul_assoc _ (((t : ℂ) + z) ^ (-(1 / 2) : ℂ)), TauCeti.cpow_mul_inv (by norm_num)]; norm_num
 
-/-- **First partial derivative of `R_D`, closed form.** For `x, z ∈ slitPlane` and
-`y ∈ slitPlane ∪ {0}` with `x ≠ z`,
-`∂R_D(x, y, z)/∂x = (R_D(y, z, x) - R_D(x, y, z)) / (2 (x - z))`. -/
+/-- *First partial derivative of $`R_D`, closed form.* For {lean}`x ∈ slitPlane`,
+{lean}`z ∈ slitPlane` and {lean}`y ∈ slitPlane ∪ {0}` with $`x \ne z`,
+$`\partial R_D(x, y, z)/\partial x = (R_D(y, z, x) - R_D(x, y, z)) / (2 (x - z))`. -/
 theorem hasDerivAt_carlsonRD_left_of_ne {x y z : ℂ} (hx : x ∈ slitPlane)
     (hy : y ∈ slitPlane ∪ {0}) (hz : z ∈ slitPlane) (hxz : x ≠ z) :
     HasDerivAt (fun w => carlsonRD w y z)
       ((carlsonRD y z x - carlsonRD x y z) / (2 * (x - z))) x := by
   simp_rw [carlsonRD_def _ y z]; exact hasDerivAt_carlsonRJ_first_of_ne hx hy hz hz hxz
 
-/-- `R_D` is complex differentiable in its first argument on `slitPlane`. -/
+/-- $`R_D` is complex differentiable in its first argument on {name}`slitPlane`. -/
 theorem differentiableOn_carlsonRD_left {y z : ℂ} (hy : y ∈ slitPlane ∪ {0}) (hz : z ∈ slitPlane) :
     DifferentiableOn ℂ (fun w => carlsonRD w y z) slitPlane :=
   fun _ hx => (hasDerivAt_carlsonRD_left hx hy hz).differentiableAt.differentiableWithinAt
 
-/-- `R_D` is holomorphic in its first argument on `slitPlane`. -/
+/-- $`R_D` is holomorphic in its first argument on {name}`slitPlane`. -/
 theorem analyticOnNhd_carlsonRD_left {y z : ℂ} (hy : y ∈ slitPlane ∪ {0}) (hz : z ∈ slitPlane) :
     AnalyticOnNhd ℂ (fun w => carlsonRD w y z) slitPlane :=
   (differentiableOn_carlsonRD_left hy hz).analyticOnNhd isOpen_slitPlane
 
-/-- **Third partial derivative of `R_D`.** For `x ∈ slitPlane ∪ {0}` and `y, z ∈ slitPlane`,
-`∂R_D(x, y, z)/∂z = -(9/4) ∫₀^∞ (t + x)^(-1/2) (t + y)^(-1/2) (t + z)^(-5/2) dt`. -/
+/-- *Third partial derivative of $`R_D`.* For {lean}`x ∈ slitPlane ∪ {0}` and {lean}`y ∈ slitPlane`,
+{lean}`z ∈ slitPlane`,
+$`\partial R_D(x, y, z)/\partial z = -\frac{9}{4} \int_0^\infty (t + x)^{-1/2} (t + y)^{-1/2} (t + z)^{-5/2} \, dt`.
+-/
 theorem hasDerivAt_carlsonRD_right {x y z : ℂ} (hx : x ∈ slitPlane ∪ {0}) (hy : y ∈ slitPlane)
     (hz : z ∈ slitPlane) :
     HasDerivAt (carlsonRD x y)
@@ -416,29 +460,32 @@ theorem hasDerivAt_carlsonRD_right {x y z : ℂ} (hx : x ∈ slitPlane ∪ {0}) 
     setIntegral_congr_fun measurableSet_Ioi fun t _ => by norm_num
   rw [hint_eq]; ring
 
-/-- `R_D` is complex differentiable in its third argument on `slitPlane`. -/
+/-- $`R_D` is complex differentiable in its third argument on {name}`slitPlane`. -/
 theorem differentiableOn_carlsonRD_right {x y : ℂ} (hx : x ∈ slitPlane ∪ {0}) (hy : y ∈ slitPlane) :
     DifferentiableOn ℂ (carlsonRD x y) slitPlane :=
   fun _ hz => (hasDerivAt_carlsonRD_right hx hy hz).differentiableAt.differentiableWithinAt
 
-/-- `R_D` is holomorphic in its third argument on `slitPlane`. -/
+/-- $`R_D` is holomorphic in its third argument on {name}`slitPlane`. -/
 theorem analyticOnNhd_carlsonRD_right {x y : ℂ} (hx : x ∈ slitPlane ∪ {0}) (hy : y ∈ slitPlane) :
     AnalyticOnNhd ℂ (carlsonRD x y) slitPlane :=
   (differentiableOn_carlsonRD_right hx hy).analyticOnNhd isOpen_slitPlane
 
-/-! ### Partial derivatives and holomorphy of `R_G` -/
+/-! ### Partial derivatives and holomorphy of $`R_G` -/
 
-/-- First weight in the decomposition of `carlsonRGIntegrand x y w t` with respect to `w`. -/
+/-- First weight in the decomposition of {forward_lean}`carlsonRGIntegrand x y w t` with respect to
+$`w`. -/
 private noncomputable def carlsonRGWeight₁ (x y : ℂ) (t : ℝ) : ℂ :=
   ((t : ℂ) + x) ^ (-(1 / 2) : ℂ) * ((t : ℂ) + y) ^ (-(1 / 2) : ℂ) *
     (x / ((t : ℂ) + x) + y / ((t : ℂ) + y)) * t
 
-/-- Second weight in the decomposition of `carlsonRGIntegrand x y w t` with respect to `w`. -/
+/-- Second weight in the decomposition of {forward_lean}`carlsonRGIntegrand x y w t` with respect to
+$`w`. -/
 private noncomputable def carlsonRGWeight₂ (x y : ℂ) (t : ℝ) : ℂ :=
   ((t : ℂ) + x) ^ (-(1 / 2) : ℂ) * ((t : ℂ) + y) ^ (-(1 / 2) : ℂ) * t
 
-/-- Decomposition of `carlsonRGIntegrand x y w t` isolating its dependence on `w` into pure
-principal powers `(t + w)^(-1/2)` and `(t + w)^(-3/2)`. Holds for all `x, y, w : ℂ` and `t : ℝ`. -/
+/-- Decomposition of {lean}`carlsonRGIntegrand x y w t` isolating its dependence on {lean}`w` into
+pure principal powers $`(t + w)^{-1/2}` and $`(t + w)^{-3/2}`. Holds for all $`x, y, w : \mathbb{C}`
+and $`t : \mathbb{R}`. -/
 private theorem carlsonRGIntegrand_eq_add (x y w : ℂ) (t : ℝ) :
     carlsonRGIntegrand x y w t =
       carlsonRGWeight₁ x y t * ((t : ℂ) + w) ^ (-(1 / 2) : ℂ) +
@@ -451,8 +498,9 @@ private theorem carlsonRGIntegrand_eq_add (x y w : ℂ) (t : ℝ) :
   linear_combination
     (((t : ℂ) + x) ^ (-(1 / 2) : ℂ) * ((t : ℂ) + y) ^ (-(1 / 2) : ℂ) * w * t) * hpow
 
-/-- Integrability of `t ↦ carlsonRGWeight₂ x y t * (t + z)^(-3/2)` on `(0, ∞)` for all
-`x, y ∈ slitPlane ∪ {0}` and `z ∈ slitPlane`, including when both `x` and `y` vanish. -/
+/-- Integrability of {lean}`fun t : ℝ => carlsonRGWeight₂ x y t * ((t : ℂ) + z) ^ (-(3 / 2) : ℂ)` on
+$`(0, \infty)` for all {lean}`x ∈ slitPlane ∪ {0}`, {lean}`y ∈ slitPlane ∪ {0}` and
+{lean}`z ∈ slitPlane`, including when both {lean}`x` and {lean}`y` vanish. -/
 private theorem integrableOn_carlsonRGWeight₂_mul_cpow {x y z : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane ∪ {0}) (hz : z ∈ slitPlane) :
     IntegrableOn (fun t : ℝ => carlsonRGWeight₂ x y t * ((t : ℂ) + z) ^ (-(3 / 2) : ℂ))
@@ -490,8 +538,9 @@ private theorem integrableOn_carlsonRGWeight₂_mul_cpow {x y z : ℂ} (hx : x �
         ‖((t : ℂ) + z) ^ (-(3 / 2) : ℂ)‖ := by ring
     _ = Cx * Cy * ‖((t : ℂ) + z) ^ (-(3 / 2) : ℂ)‖ := by rw [ht_cancel, mul_one]
 
-/-- Integrability of `t ↦ carlsonRGWeight₁ x y t * (t + z)^(-1/2)` on `(0, ∞)` for all
-`x, y ∈ slitPlane ∪ {0}` and `z ∈ slitPlane`, including when both `x` and `y` vanish. -/
+/-- Integrability of {lean}`fun t : ℝ => carlsonRGWeight₁ x y t * ((t : ℂ) + z) ^ (-(1 / 2) : ℂ)` on
+$`(0, \infty)` for all {lean}`x ∈ slitPlane ∪ {0}`, {lean}`y ∈ slitPlane ∪ {0}` and
+{lean}`z ∈ slitPlane`, including when both {lean}`x` and {lean}`y` vanish. -/
 private theorem integrableOn_carlsonRGWeight₁_mul_cpow {x y z : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane ∪ {0}) (hz : z ∈ slitPlane) :
     IntegrableOn (fun t : ℝ => carlsonRGWeight₁ x y t * ((t : ℂ) + z) ^ (-(1 / 2) : ℂ))
@@ -500,7 +549,7 @@ private theorem integrableOn_carlsonRGWeight₁_mul_cpow {x y z : ℂ} (hx : x �
     ((integrableOn_carlsonRGWeight₂_mul_cpow hx hy hz).const_mul z)).congr_fun
     (fun t _ => by rw [Pi.sub_apply, carlsonRGIntegrand_eq_add]; ring) measurableSet_Ioi
 
-/-- Splitting formula for `carlsonRG x y w` on `slitPlane`. -/
+/-- Splitting formula for {lean}`carlsonRG x y w` on {name}`slitPlane`. -/
 private theorem carlsonRG_eq_add_of_mem_slitPlane {x y w : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane ∪ {0}) (hw : w ∈ slitPlane) :
     carlsonRG x y w = (1 / 4 : ℂ) *
@@ -511,8 +560,9 @@ private theorem carlsonRG_eq_add_of_mem_slitPlane {x y w : ℂ} (hx : x ∈ slit
     integral_add (integrableOn_carlsonRGWeight₁_mul_cpow hx hy hw)
       ((integrableOn_carlsonRGWeight₂_mul_cpow hx hy hw).const_mul w), integral_const_mul]
 
-/-- Pointwise derivative on `(0, ∞)` of `K(t) = -t² (t + x)^(-1/2) (t + y)^(-1/2) (t + z)^(-3/2)`,
-the function whose derivative integrates to the correction term in `∂R_G/∂z`. -/
+/-- Pointwise derivative on $`(0, \infty)` of
+$`K(t) = -t^2 (t + x)^{-1/2} (t + y)^{-1/2} (t + z)^{-3/2}`, the function whose derivative
+integrates to the correction term in $`\partial R_G/\partial z`. -/
 private lemma hasDerivAt_carlsonRG_antiderivative_aux {x y z : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane ∪ {0}) (hz : z ∈ slitPlane) {t : ℝ}
     (ht : t ∈ Ioi (0 : ℝ)) :
@@ -570,8 +620,8 @@ private lemma hasDerivAt_carlsonRG_antiderivative_aux {x y z : ℂ} (hx : x ∈ 
       ((1 / 2 : ℂ) * (t : ℂ) * ux * uy * uz) * hy_inv +
       ((3 / 2 : ℂ) * (t : ℂ) * ux * uy * uz) * htz_inv
 
-/-- `K(t) = -t² (t + x)^(-1/2) (t + y)^(-1/2) (t + z)^(-3/2)` is continuous at `0` from the right,
-since `‖K(t)‖ = O(t)` as `t → 0⁺`. -/
+/-- $`K(t) = -t^2 (t + x)^{-1/2} (t + y)^{-1/2} (t + z)^{-3/2}` is continuous at $`0` from the
+right, since $`\|K(t)\| = O(t)` as $`t \to 0^+`. -/
 private lemma continuousWithinAt_carlsonRG_antiderivative_aux {x y z : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane ∪ {0}) (hz : z ∈ slitPlane) :
     ContinuousWithinAt (fun t : ℝ => -(t : ℂ) ^ 2 * ((t : ℂ) + x) ^ (-(1 / 2) : ℂ) *
@@ -606,8 +656,8 @@ private lemma continuousWithinAt_carlsonRG_antiderivative_aux {x y z : ℂ} (hx 
       _ = Cx * Cy * Cz * (t ^ 2 * t ^ (-(1 / 2) : ℝ) * t ^ (-(1 / 2) : ℝ)) := by ring
       _ = Cx * Cy * Cz * t := by rw [ht_sq]
 
-/-- `K(t) = -t² (t + x)^(-1/2) (t + y)^(-1/2) (t + z)^(-3/2)` tends to `0` at `+∞`, since
-`‖K(t)‖ = O(t^(-1/2))`. -/
+/-- $`K(t) = -t^2 (t + x)^{-1/2} (t + y)^{-1/2} (t + z)^{-3/2}` tends to $`0` at $`+\infty`, since
+$`\|K(t)\| = O(t^{-1/2})`. -/
 private lemma tendsto_carlsonRG_antiderivative_aux {x y z : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane ∪ {0}) (hz : z ∈ slitPlane) :
     Tendsto (fun t : ℝ => -(t : ℂ) ^ 2 * ((t : ℂ) + x) ^ (-(1 / 2) : ℂ) *
@@ -640,9 +690,11 @@ private lemma tendsto_carlsonRG_antiderivative_aux {x y z : ℂ} (hx : x ∈ sli
         (t ^ 2 * t ^ (-(1 / 2) : ℝ) * t ^ (-(1 / 2) : ℝ) * t ^ (-(3 / 2) : ℝ)) := by ring
     _ = Cx * Cy * Cz' * t ^ (-(1 / 2) : ℝ) := by rw [ht_pow]
 
-/-- **Third partial derivative of `R_G`, integral form.** Valid for all `x, y ∈ slitPlane ∪ {0}`
-and `z ∈ slitPlane` (even when both `x` and `y` vanish):
-`∂R_G(x, y, z)/∂z = (1/8) ∫₀^∞ (t + x)^(-1/2) (t + y)^(-1/2) (t + z)^(-3/2) t dt`. -/
+/-- *Third partial derivative of $`R_G`, integral form.* Valid for all {lean}`x ∈ slitPlane ∪ {0}`,
+{lean}`y ∈ slitPlane ∪ {0}` and {lean}`z ∈ slitPlane` (even when both {lean}`x` and {lean}`y`
+vanish):
+$`\partial R_G(x, y, z)/\partial z = \frac{1}{8} \int_0^\infty (t + x)^{-1/2} (t + y)^{-1/2} (t + z)^{-3/2} \, t \, dt`.
+-/
 theorem hasDerivAt_carlsonRG_right_integral {x y z : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane ∪ {0}) (hz : z ∈ slitPlane) :
     HasDerivAt (carlsonRG x y)
@@ -699,9 +751,9 @@ theorem hasDerivAt_carlsonRG_right_integral {x y z : ℂ} (hx : x ∈ slitPlane 
   rw [← hw₂_eq]
   linear_combination (1 / 4 : ℂ) * hftc
 
-/-- **Third partial derivative of `R_G`, closed form.** When at most one of `x, y` vanishes
-(`x ∈ slitPlane ∪ {0}`, `y, z ∈ slitPlane`),
-`∂R_G(x, y, z)/∂z = R_F(x, y, z) / 4 - z R_D(x, y, z) / 12`. -/
+/-- *Third partial derivative of $`R_G`, closed form.* When at most one of $`x, y` vanishes
+({lean}`x ∈ slitPlane ∪ {0}`, {lean}`y ∈ slitPlane`, {lean}`z ∈ slitPlane`),
+$`\partial R_G(x, y, z)/\partial z = R_F(x, y, z) / 4 - z R_D(x, y, z) / 12`. -/
 theorem hasDerivAt_carlsonRG_right {x y z : ℂ} (hx : x ∈ slitPlane ∪ {0}) (hy : y ∈ slitPlane)
     (hz : z ∈ slitPlane) :
     HasDerivAt (carlsonRG x y) (carlsonRF x y z / 4 - z * carlsonRD x y z / 12) z := by
@@ -732,22 +784,25 @@ theorem hasDerivAt_carlsonRG_right {x y z : ℂ} (hx : x ∈ slitPlane ∪ {0}) 
     carlsonRD_eq_integral]
   ring
 
-/-- `R_G` is complex differentiable in its third argument on `slitPlane` for all
-`x, y ∈ slitPlane ∪ {0}` (even when both `x` and `y` vanish). -/
+/-- $`R_G` is complex differentiable in its third argument on {name}`slitPlane` for all
+{lean}`x ∈ slitPlane ∪ {0}`, {lean}`y ∈ slitPlane ∪ {0}` (even when both {lean}`x` and {lean}`y`
+vanish). -/
 theorem differentiableOn_carlsonRG_right {x y : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane ∪ {0}) : DifferentiableOn ℂ (carlsonRG x y) slitPlane :=
   fun _ hz =>
     (hasDerivAt_carlsonRG_right_integral hx hy hz).differentiableAt.differentiableWithinAt
 
-/-- `R_G` is holomorphic in its third argument on `slitPlane` for all `x, y ∈ slitPlane ∪ {0}`
-(even when both `x` and `y` vanish). -/
+/-- $`R_G` is holomorphic in its third argument on {name}`slitPlane` for all
+{lean}`x ∈ slitPlane ∪ {0}`, {lean}`y ∈ slitPlane ∪ {0}` (even when both {lean}`x` and {lean}`y`
+vanish). -/
 theorem analyticOnNhd_carlsonRG_right {x y : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane ∪ {0}) : AnalyticOnNhd ℂ (carlsonRG x y) slitPlane :=
   (differentiableOn_carlsonRG_right hx hy).analyticOnNhd isOpen_slitPlane
 
-/-- **Second partial derivative of `R_G`, integral form.** Valid for all `x, z ∈ slitPlane ∪ {0}`
-and `y ∈ slitPlane`:
-`∂R_G(x, y, z)/∂y = (1/8) ∫₀^∞ (t + x)^(-1/2) (t + y)^(-3/2) (t + z)^(-1/2) t dt`. -/
+/-- *Second partial derivative of $`R_G`, integral form.* Valid for all {lean}`x ∈ slitPlane ∪ {0}`,
+{lean}`z ∈ slitPlane ∪ {0}` and {lean}`y ∈ slitPlane`:
+$`\partial R_G(x, y, z)/\partial y = \frac{1}{8} \int_0^\infty (t + x)^{-1/2} (t + y)^{-3/2} (t + z)^{-1/2} \, t \, dt`.
+-/
 theorem hasDerivAt_carlsonRG_middle_integral {x y z : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane) (hz : z ∈ slitPlane ∪ {0}) :
     HasDerivAt (fun w => carlsonRG x w z)
@@ -757,30 +812,32 @@ theorem hasDerivAt_carlsonRG_middle_integral {x y z : ℂ} (hx : x ∈ slitPlane
   refine (hasDerivAt_carlsonRG_right_integral hx hz hy).congr_deriv ?_
   congr 1; exact setIntegral_congr_fun measurableSet_Ioi fun t _ => by ring
 
-/-- **Second partial derivative of `R_G`, closed form.** When at most one of `x, z` vanishes
-(`x ∈ slitPlane ∪ {0}`, `y, z ∈ slitPlane`),
-`∂R_G(x, y, z)/∂y = R_F(x, y, z) / 4 - y R_D(x, z, y) / 12`. -/
+/-- *Second partial derivative of $`R_G`, closed form.* When at most one of $`x, z` vanishes
+({lean}`x ∈ slitPlane ∪ {0}`, {lean}`y ∈ slitPlane`, {lean}`z ∈ slitPlane`),
+$`\partial R_G(x, y, z)/\partial y = R_F(x, y, z) / 4 - y R_D(x, z, y) / 12`. -/
 theorem hasDerivAt_carlsonRG_middle {x y z : ℂ} (hx : x ∈ slitPlane ∪ {0}) (hy : y ∈ slitPlane)
     (hz : z ∈ slitPlane) :
     HasDerivAt (fun w => carlsonRG x w z) (carlsonRF x y z / 4 - y * carlsonRD x z y / 12) y := by
   simp_rw [carlsonRG_comm_right x _ z, carlsonRF_comm_right x y z]
   exact hasDerivAt_carlsonRG_right hx hz hy
 
-/-- `R_G` is complex differentiable in its second argument on `slitPlane` for all
-`x, z ∈ slitPlane ∪ {0}`. -/
+/-- $`R_G` is complex differentiable in its second argument on {name}`slitPlane` for all
+{lean}`x ∈ slitPlane ∪ {0}`, {lean}`z ∈ slitPlane ∪ {0}`. -/
 theorem differentiableOn_carlsonRG_middle {x z : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hz : z ∈ slitPlane ∪ {0}) : DifferentiableOn ℂ (fun w => carlsonRG x w z) slitPlane :=
   fun _ hy =>
     (hasDerivAt_carlsonRG_middle_integral hx hy hz).differentiableAt.differentiableWithinAt
 
-/-- `R_G` is holomorphic in its second argument on `slitPlane` for all `x, z ∈ slitPlane ∪ {0}`. -/
+/-- $`R_G` is holomorphic in its second argument on {name}`slitPlane` for all
+{lean}`x ∈ slitPlane ∪ {0}`, {lean}`z ∈ slitPlane ∪ {0}`. -/
 theorem analyticOnNhd_carlsonRG_middle {x z : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hz : z ∈ slitPlane ∪ {0}) : AnalyticOnNhd ℂ (fun w => carlsonRG x w z) slitPlane :=
   (differentiableOn_carlsonRG_middle hx hz).analyticOnNhd isOpen_slitPlane
 
-/-- **First partial derivative of `R_G`, integral form.** Valid for all `y, z ∈ slitPlane ∪ {0}`
-and `x ∈ slitPlane`:
-`∂R_G(x, y, z)/∂x = (1/8) ∫₀^∞ (t + x)^(-3/2) (t + y)^(-1/2) (t + z)^(-1/2) t dt`. -/
+/-- *First partial derivative of $`R_G`, integral form.* Valid for all {lean}`y ∈ slitPlane ∪ {0}`,
+{lean}`z ∈ slitPlane ∪ {0}` and {lean}`x ∈ slitPlane`:
+$`\partial R_G(x, y, z)/\partial x = \frac{1}{8} \int_0^\infty (t + x)^{-3/2} (t + y)^{-1/2} (t + z)^{-1/2} \, t \, dt`.
+-/
 theorem hasDerivAt_carlsonRG_left_integral {x y z : ℂ} (hx : x ∈ slitPlane)
     (hy : y ∈ slitPlane ∪ {0}) (hz : z ∈ slitPlane ∪ {0}) :
     HasDerivAt (fun w => carlsonRG w y z)
@@ -790,23 +847,24 @@ theorem hasDerivAt_carlsonRG_left_integral {x y z : ℂ} (hx : x ∈ slitPlane)
   refine (hasDerivAt_carlsonRG_middle_integral hy hx hz).congr_deriv ?_
   congr 1; exact setIntegral_congr_fun measurableSet_Ioi fun t _ => by ring
 
-/-- **First partial derivative of `R_G`, closed form.** When at most one of `y, z` vanishes
-(`x, z ∈ slitPlane`, `y ∈ slitPlane ∪ {0}`),
-`∂R_G(x, y, z)/∂x = R_F(x, y, z) / 4 - x R_D(y, z, x) / 12`. -/
+/-- *First partial derivative of $`R_G`, closed form.* When at most one of $`y, z` vanishes
+({lean}`x ∈ slitPlane`, {lean}`z ∈ slitPlane`, {lean}`y ∈ slitPlane ∪ {0}`),
+$`\partial R_G(x, y, z)/\partial x = R_F(x, y, z) / 4 - x R_D(y, z, x) / 12`. -/
 theorem hasDerivAt_carlsonRG_left {x y z : ℂ} (hx : x ∈ slitPlane) (hy : y ∈ slitPlane ∪ {0})
     (hz : z ∈ slitPlane) :
     HasDerivAt (fun w => carlsonRG w y z) (carlsonRF x y z / 4 - x * carlsonRD y z x / 12) x := by
   simp_rw [carlsonRG_comm_left _ y z, carlsonRF_comm_left x y z]
   exact hasDerivAt_carlsonRG_middle hy hx hz
 
-/-- `R_G` is complex differentiable in its first argument on `slitPlane` for all
-`y, z ∈ slitPlane ∪ {0}`. -/
+/-- $`R_G` is complex differentiable in its first argument on {name}`slitPlane` for all
+{lean}`y ∈ slitPlane ∪ {0}`, {lean}`z ∈ slitPlane ∪ {0}`. -/
 theorem differentiableOn_carlsonRG_left {y z : ℂ} (hy : y ∈ slitPlane ∪ {0})
     (hz : z ∈ slitPlane ∪ {0}) : DifferentiableOn ℂ (fun w => carlsonRG w y z) slitPlane :=
   fun _ hx =>
     (hasDerivAt_carlsonRG_left_integral hx hy hz).differentiableAt.differentiableWithinAt
 
-/-- `R_G` is holomorphic in its first argument on `slitPlane` for all `y, z ∈ slitPlane ∪ {0}`. -/
+/-- $`R_G` is holomorphic in its first argument on {name}`slitPlane` for all
+{lean}`y ∈ slitPlane ∪ {0}`, {lean}`z ∈ slitPlane ∪ {0}`. -/
 theorem analyticOnNhd_carlsonRG_left {y z : ℂ} (hy : y ∈ slitPlane ∪ {0})
     (hz : z ∈ slitPlane ∪ {0}) : AnalyticOnNhd ℂ (fun w => carlsonRG w y z) slitPlane :=
   (differentiableOn_carlsonRG_left hy hz).analyticOnNhd isOpen_slitPlane

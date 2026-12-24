@@ -10,52 +10,60 @@ public import TauCeti.Analysis.SpecialFunctions.Bessel.ComplexI
 import TauCeti.Topology.Algebra.GroupWithZero
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.LargeParameter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The minimal solution of the Bessel recurrence and its continued fraction
 
-For fixed `z ≠ 0`, the sequence `n ↦ J_{ν+n}(z)` solves the three-term recurrence
-`J_{ν+n+1}(z) = (2(ν + n)/z) J_{ν+n}(z) - J_{ν+n-1}(z)` (DLMF 10.6.1), and
-`J_{ν+n+1}(z) / J_{ν+n}(z) → 0`, since `J_μ(z) = (z/2)^μ ₀F₁(; μ + 1; -z²/4)` and
-`Γ(μ + 1) ₀F₁(; μ + 1; w) → 1` along `μ = ν + n`. By the ratio criterion
-`TauCeti.IsRecurrenceSolution.isMinimalSolution_of_tendsto_div` it is a minimal solution, and
-Pincherle's theorem (`TauCeti.tendsto_convs_of_isMinimalSolution`) gives the continued fraction
-(DLMF 10.10.1)
+For fixed $`z \ne 0`, the sequence $`n \mapsto J_{\nu+n}(z)` solves the three-term recurrence
+$`J_{\nu+n+1}(z) = (2(\nu + n)/z) J_{\nu+n}(z) - J_{\nu+n-1}(z)` (DLMF 10.6.1), and
+$`J_{\nu+n+1}(z) / J_{\nu+n}(z) \to 0`, since
+$`J_{\mu}(z) = (z/2)^{\mu}\, {}_0F_1(; \mu + 1; -z^2/4)` and
+$`\Gamma(\mu + 1)\, {}_0F_1(; \mu + 1; w) \to 1` along $`\mu = \nu + n`. By the ratio criterion
+{name}`TauCeti.IsRecurrenceSolution.isMinimalSolution_of_tendsto_div` it is a minimal solution, and
+Pincherle's theorem ({name}`TauCeti.tendsto_convs_of_isMinimalSolution`) gives the continued
+fraction (DLMF 10.10.1)
 
-`J_ν(z) / J_{ν-1}(z) = 1/(2ν z⁻¹ - 1/(2(ν + 1) z⁻¹ - 1/(2(ν + 2) z⁻¹ - ⋯)))`
+$`J_{\nu}(z) / J_{\nu-1}(z) = 1/(2\nu z^{-1} - 1/(2(\nu + 1) z^{-1} - 1/(2(\nu + 2) z^{-1} - \cdots)))`
 
-as the limit of the convergents of Mathlib's `GenContFract`, whenever `J_{ν-1}(z) ≠ 0`. The same
-holds for the modified Bessel function `I_ν` with the recurrence DLMF 10.29.1 and all partial
-numerators `+1` (DLMF 10.33.1). At `z = 0` the partial denominators are the junk value `0`, every
-convergent is `0`, and the hypothesis `J_{ν-1}(0) ≠ 0` forces `ν = 1`, where the quotient is
-`J_1(0) / J_0(0) = 0`; so no hypothesis `z ≠ 0` is needed for the continued fractions.
+as the limit of the convergents of Mathlib's {name}`GenContFract`, whenever $`J_{\nu-1}(z) \ne 0`.
+The same holds for the modified Bessel function $`I_{\nu}` with the recurrence DLMF 10.29.1 and all
+partial numerators $`+1` (DLMF 10.33.1). At $`z = 0` the partial denominators are the junk value
+$`0`, every convergent is $`0`, and the hypothesis $`J_{\nu-1}(0) \ne 0` forces $`\nu = 1`, where
+the quotient is $`J_1(0) / J_0(0) = 0`; so no hypothesis $`z \ne 0` is needed for the continued
+fractions.
 
 ## Main results
 
-* `Complex.tendsto_besselJ_add_natCast_add_one_div`,
-  `Complex.tendsto_besselI_add_natCast_add_one_div`: `J_{ν+n+1}(z) / J_{ν+n}(z) → 0` and
-  `I_{ν+n+1}(z) / I_{ν+n}(z) → 0`.
-* `Complex.eventually_besselJ_add_natCast_ne_zero`,
-  `Complex.eventually_besselI_add_natCast_ne_zero`: for `z ≠ 0`, `J_{ν+n}(z)` and `I_{ν+n}(z)`
-  are eventually nonzero.
-* `Complex.isMinimalSolution_besselJ`, `Complex.isMinimalSolution_besselI`: for `z ≠ 0`,
-  `n ↦ J_{ν+n}(z)` and `n ↦ I_{ν+n}(z)` are minimal solutions of their recurrences.
-* `Complex.tendsto_convs_besselJ` (DLMF 10.10.1), `Complex.tendsto_convs_besselI`
-  (DLMF 10.33.1): the continued fractions for `J_ν(z) / J_{ν-1}(z)` and `I_ν(z) / I_{ν-1}(z)`.
+* {forward}`Complex.tendsto_besselJ_add_natCast_add_one_div`,
+  {forward}`Complex.tendsto_besselI_add_natCast_add_one_div`: $`J_{\nu+n+1}(z) / J_{\nu+n}(z) \to 0`
+  and $`I_{\nu+n+1}(z) / I_{\nu+n}(z) \to 0`.
+* {forward}`Complex.eventually_besselJ_add_natCast_ne_zero`,
+  {forward}`Complex.eventually_besselI_add_natCast_ne_zero`: for $`z \ne 0`, $`J_{\nu+n}(z)` and
+  $`I_{\nu+n}(z)` are eventually nonzero.
+* {forward}`Complex.isMinimalSolution_besselJ`, {forward}`Complex.isMinimalSolution_besselI`: for
+  $`z \ne 0`, $`n \mapsto J_{\nu+n}(z)` and $`n \mapsto I_{\nu+n}(z)` are minimal solutions of their
+  recurrences.
+* {forward}`Complex.tendsto_convs_besselJ` (DLMF 10.10.1), {forward}`Complex.tendsto_convs_besselI`
+  (DLMF 10.33.1): the continued fractions for $`J_{\nu}(z) / J_{\nu-1}(z)` and
+  $`I_{\nu}(z) / I_{\nu-1}(z)`.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, 10.6.1, 10.10.1, 10.29.1, 10.33.1,
-  <https://dlmf.nist.gov/10.10>.
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, 4th ed., Cambridge University
+  {url}`https://dlmf.nist.gov/10.10`.
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, 4th ed., Cambridge University
   Press, 1927, Chapter XVII, Miscellaneous Example 12, p. 380.
 * N. M. Temme, *Special Functions: An Introduction to the Classical Functions of Mathematical
   Physics*, Wiley, 1996, §13.3, Example 1, p. 338.
 
-The large-order behaviour of `₀F₁` follows `tendsto_Gamma_mul_regularized0F1` and
-`tendsto_order_mul_besselJ_ratio` of B. Braams, `lean-DLMF`, files `DLMF/Bessel/LargeOrder.lean`
-and `DLMF/Bessel/OrderMinimality.lean` (<https://github.com/bjbraams/lean-DLMF>), there for real
-or integer orders.
+The large-order behaviour of $`{}_0F_1` follows the source's lemma on the limit of
+$`\Gamma(\mu + 1)\, {}_0F_1(; \mu + 1; w)` and the source's lemma on the Bessel ratio of B. Braams,
+[bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF), files DLMF/Bessel/LargeOrder.lean and
+DLMF/Bessel/OrderMinimality.lean ({url}`https://github.com/bjbraams/lean-DLMF`), there for real or
+integer orders.
 -/
 
 public section
@@ -67,8 +75,9 @@ namespace Complex
 
 /-! ### Large order -/
 
-/-- The common shape `(z/2)^μ ₀F₁(; μ + 1; w)` of `J_μ` and `I_μ`: along `μ = ν + n` the ratio of
-consecutive values tends to `0`, for every `z` and `w`. -/
+/-- The common shape $`(z/2)^{\mu}\, {}_0F_1(; \mu + 1; w)` of $`J_{\mu}` and $`I_{\mu}`: along
+$`\mu = \nu + n` the ratio of consecutive values tends to $`0`, for every {lean}`z` and {lean}`w`.
+-/
 private theorem tendsto_half_cpow_mul_regularizedHGFun_div (ν z w : ℂ) :
     Tendsto (fun n : ℕ => (z / 2) ^ (ν + n + 1) * regularizedHGFun 0 {ν + n + 1 + 1} w /
       ((z / 2) ^ (ν + n) * regularizedHGFun 0 {ν + n + 1} w)) atTop (𝓝 0) := by
@@ -90,19 +99,21 @@ private theorem tendsto_half_cpow_mul_regularizedHGFun_div (ν z w : ℂ) :
     · simp [h0]
     · field_simp [cpow_ne_zero_iff_of_exponent_ne_zero, hz2]
 
-/-- For fixed `z`, `J_{ν+n+1}(z) / J_{ν+n}(z) → 0` as the natural number `n` tends to infinity. -/
+/-- For fixed {lean}`z`, $`J_{\nu+n+1}(z) / J_{\nu+n}(z) \to 0` as the natural number $`n` tends to
+infinity. -/
 theorem tendsto_besselJ_add_natCast_add_one_div (ν z : ℂ) :
     Tendsto (fun n : ℕ => besselJ (ν + n + 1) z / besselJ (ν + n) z) atTop (𝓝 0) :=
   (tendsto_half_cpow_mul_regularizedHGFun_div ν z (-(z / 2) ^ 2)).congr fun n => by
     simp only [besselJ_def]
 
-/-- For fixed `z`, `I_{ν+n+1}(z) / I_{ν+n}(z) → 0` as the natural number `n` tends to infinity. -/
+/-- For fixed {lean}`z`, $`I_{\nu+n+1}(z) / I_{\nu+n}(z) \to 0` as the natural number $`n` tends to
+infinity. -/
 theorem tendsto_besselI_add_natCast_add_one_div (ν z : ℂ) :
     Tendsto (fun n : ℕ => besselI (ν + n + 1) z / besselI (ν + n) z) atTop (𝓝 0) :=
   (tendsto_half_cpow_mul_regularizedHGFun_div ν z _).congr fun n => by
     rw [besselI_def, besselI_def]
 
-/-- For `z ≠ 0`, `(z/2)^(ν + n) ₀F₁(; ν + n + 1; w)` is eventually nonzero. -/
+/-- For $`z \ne 0`, $`(z/2)^{\nu + n}\, {}_0F_1(; \nu + n + 1; w)` is eventually nonzero. -/
 private theorem eventually_half_cpow_mul_regularizedHGFun_ne_zero (ν w : ℂ) {z : ℂ}
     (hz : z ≠ 0) :
     ∀ᶠ n : ℕ in atTop, (z / 2) ^ (ν + n) * regularizedHGFun 0 {ν + n + 1} w ≠ 0 := by
@@ -111,13 +122,13 @@ private theorem eventually_half_cpow_mul_regularizedHGFun_ne_zero (ν w : ℂ) {
   refine mul_ne_zero (by simp [cpow_eq_zero_iff, hz]) ?_
   rwa [add_right_comm]
 
-/-- For `z ≠ 0`, `J_{ν+n}(z) ≠ 0` for all large natural numbers `n`. -/
+/-- For $`z \ne 0`, $`J_{\nu+n}(z) \ne 0` for all large natural numbers $`n`. -/
 theorem eventually_besselJ_add_natCast_ne_zero (ν : ℂ) {z : ℂ} (hz : z ≠ 0) :
     ∀ᶠ n : ℕ in atTop, besselJ (ν + n) z ≠ 0 :=
   (eventually_half_cpow_mul_regularizedHGFun_ne_zero ν (-(z / 2) ^ 2) hz).mono fun n hn => by
     simpa only [besselJ_def] using hn
 
-/-- For `z ≠ 0`, `I_{ν+n}(z) ≠ 0` for all large natural numbers `n`. -/
+/-- For $`z \ne 0`, $`I_{\nu+n}(z) \ne 0` for all large natural numbers $`n`. -/
 theorem eventually_besselI_add_natCast_ne_zero (ν : ℂ) {z : ℂ} (hz : z ≠ 0) :
     ∀ᶠ n : ℕ in atTop, besselI (ν + n) z ≠ 0 :=
   (eventually_half_cpow_mul_regularizedHGFun_ne_zero ν _ hz).mono fun n hn => by
@@ -158,13 +169,13 @@ private theorem tendsto_besselI_add_natCast_add_two_div (ν z : ℂ) :
 
 /-! ### Minimal solutions -/
 
-/-- The recurrence DLMF 10.6.1 solved for `J_{μ+1}(z)`, for `z ≠ 0`. -/
+/-- The recurrence DLMF 10.6.1 solved for $`J_{\mu+1}(z)`, for $`z \ne 0`. -/
 private theorem besselJ_add_one_eq (μ : ℂ) {z : ℂ} (hz : z ≠ 0) :
     besselJ (μ + 1) z = 2 * μ / z * besselJ μ z - besselJ (μ - 1) z := by
   rw [div_mul_eq_mul_div, eq_sub_iff_add_eq, eq_div_iff hz]
   linear_combination -two_mul_self_mul_besselJ μ z
 
-/-- The recurrence DLMF 10.29.1 solved for `I_{μ+1}(z)`, for `z ≠ 0`. -/
+/-- The recurrence DLMF 10.29.1 solved for $`I_{\mu+1}(z)`, for $`z \ne 0`. -/
 private theorem besselI_add_one_eq (μ : ℂ) {z : ℂ} (hz : z ≠ 0) :
     besselI (μ + 1) z = besselI (μ - 1) z - 2 * μ / z * besselI μ z := by
   rw [div_mul_eq_mul_div, eq_sub_iff_add_eq, ← eq_sub_iff_add_eq', div_eq_iff hz]
@@ -177,8 +188,8 @@ private theorem isRecurrenceSolution_besselJ (ν : ℂ) {z : ℂ} (hz : z ≠ 0)
   rw [Nat.cast_pred hn, ← add_sub_assoc, Nat.cast_add_one, ← add_assoc, besselJ_add_one_eq _ hz]
   ring
 
-/-- For `z ≠ 0`, `n ↦ J_{ν+n}(z)` is a minimal solution of the recurrence
-`y(n + 1) = (2(ν + n)/z) y(n) - y(n - 1)` (DLMF 10.6.1). -/
+/-- For $`z \ne 0`, $`n \mapsto J_{\nu+n}(z)` is a minimal solution of the recurrence
+$`y(n + 1) = (2(\nu + n)/z) y(n) - y(n - 1)` (DLMF 10.6.1). -/
 theorem isMinimalSolution_besselJ (ν : ℂ) {z : ℂ} (hz : z ≠ 0) :
     IsMinimalSolution (fun _ => -1) (fun n => 2 * (ν + n) / z) (fun n => besselJ (ν + n) z) := by
   refine (isRecurrenceSolution_besselJ ν hz).isMinimalSolution_of_tendsto_div
@@ -195,8 +206,8 @@ private theorem isRecurrenceSolution_besselI (ν : ℂ) {z : ℂ} (hz : z ≠ 0)
   rw [Nat.cast_pred hn, ← add_sub_assoc, Nat.cast_add_one, ← add_assoc, besselI_add_one_eq _ hz]
   ring
 
-/-- For `z ≠ 0`, `n ↦ I_{ν+n}(z)` is a minimal solution of the recurrence
-`y(n + 1) = -(2(ν + n)/z) y(n) + y(n - 1)` (DLMF 10.29.1). -/
+/-- For $`z \ne 0`, $`n \mapsto I_{\nu+n}(z)` is a minimal solution of the recurrence
+$`y(n + 1) = -(2(\nu + n)/z) y(n) + y(n - 1)` (DLMF 10.29.1). -/
 theorem isMinimalSolution_besselI (ν : ℂ) {z : ℂ} (hz : z ≠ 0) :
     IsMinimalSolution (fun _ => 1) (fun n => -(2 * (ν + n) / z))
       (fun n => besselI (ν + n) z) := by
@@ -231,9 +242,9 @@ private theorem tendsto_convs_bessel_zero {B : ℂ → ℂ} (hB : ∀ μ, B μ =
   exact tendsto_const_nhds.congr fun n =>
     (contFrac_convs_eq_zero_of_partDen_eq_zero (fun _ _ => rfl) n).symm
 
-/-- DLMF 10.10.1, `J_ν(z)/J_{ν−1}(z) = 1/(2ν z⁻¹ − 1/(2(ν + 1) z⁻¹ − ⋯))`, as the limit of the
-convergents, whenever `J_{ν−1}(z) ≠ 0`. At `z = 0` the partial denominators are the junk value
-`0`, the hypothesis forces `ν = 1`, and both sides are `0`. -/
+/-- DLMF 10.10.1, $`J_{\nu}(z)/J_{\nu-1}(z) = 1/(2\nu z^{-1} - 1/(2(\nu + 1) z^{-1} - \cdots))`, as
+the limit of the convergents, whenever $`J_{\nu-1}(z) \ne 0`. At $`z = 0` the partial denominators
+are the junk value $`0`, the hypothesis forces $`\nu = 1`, and both sides are $`0`. -/
 theorem tendsto_convs_besselJ {ν z : ℂ} (h : besselJ (ν - 1) z ≠ 0) :
     Tendsto (GenContFract.mk (0 : ℂ) (Stream'.Seq.ofStream fun n : ℕ =>
         (⟨if n = 0 then 1 else -1, 2 * (ν + n) / z⟩ : GenContFract.Pair ℂ))).convs atTop
@@ -269,9 +280,9 @@ theorem tendsto_convs_besselJ {ν z : ℂ} (h : besselJ (ν - 1) z ≠ 0) :
   simpa [hfdef, hg, div_neg] using (tendsto_convs_of_isMinimalSolution hmin (by simpa [hfdef, hg]
     using h)).2
 
-/-- DLMF 10.33.1, `I_ν(z)/I_{ν−1}(z) = 1/(2ν z⁻¹ + 1/(2(ν + 1) z⁻¹ + ⋯))`, as the limit of the
-convergents, whenever `I_{ν−1}(z) ≠ 0`. At `z = 0` the partial denominators are the junk value
-`0`, the hypothesis forces `ν = 1`, and both sides are `0`. -/
+/-- DLMF 10.33.1, $`I_{\nu}(z)/I_{\nu-1}(z) = 1/(2\nu z^{-1} + 1/(2(\nu + 1) z^{-1} + \cdots))`, as
+the limit of the convergents, whenever $`I_{\nu-1}(z) \ne 0`. At $`z = 0` the partial denominators
+are the junk value $`0`, the hypothesis forces $`\nu = 1`, and both sides are $`0`. -/
 theorem tendsto_convs_besselI {ν z : ℂ} (h : besselI (ν - 1) z ≠ 0) :
     Tendsto (GenContFract.mk (0 : ℂ) (Stream'.Seq.ofStream fun n : ℕ =>
         (⟨1, 2 * (ν + n) / z⟩ : GenContFract.Pair ℂ))).convs atTop

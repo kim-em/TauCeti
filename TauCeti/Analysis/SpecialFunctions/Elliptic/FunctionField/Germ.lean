@@ -8,13 +8,17 @@ module
 public import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Germ
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.FunctionField.Basic
 import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Comap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Meromorphic germs in the uniformizing coordinate of a complex torus
 
-`PeriodPair.uniformizingGerm` pulls a meromorphic function on `ℂ / Λ` back along the quotient
-projection and takes its germ at `z : ℂ`. For the descent of an elliptic function this recovers
-the original germ, so one can differentiate in the uniformizing coordinate even at a pole.
+{forward}`PeriodPair.uniformizingGerm` pulls a meromorphic function on $`\mathbb{C} / \Lambda` back
+along the quotient projection and takes its germ at $`z : \mathbb{C}`. For the descent of an
+elliptic function this recovers the original germ, so one can differentiate in the uniformizing
+coordinate even at a pole.
 -/
 
 public noncomputable section
@@ -23,7 +27,8 @@ open Filter TauCeti TauCeti.RiemannSurface
 
 namespace PeriodPair
 
-/-- The embedding of the meromorphic function field of `ℂ / Λ` into germs at `z` on its cover. -/
+/-- The embedding of the meromorphic function field of $`\mathbb{C} / \Lambda` into germs at
+{lean}`z` on its cover. -/
 def uniformizingGerm (L : PeriodPair) (z : ℂ) :
     MeromorphicFunction (AddAction.orbitRel.Quotient L.lattice ℂ) →ₐ[ℂ]
       meromorphicGerms ℂ z := by
@@ -35,7 +40,7 @@ def uniformizingGerm (L : PeriodPair) (z : ℂ) :
     ((tendsto_mk_nhdsNE (L := L) z).eventually eventually_mem_nhdsWithin).exists
   exact ⟨x, z, hx⟩
 
-/-- Pulling the descent of an elliptic function back to the cover recovers its germ at `z`. -/
+/-- Pulling the descent of an elliptic function back to the cover recovers its germ at {lean}`z`. -/
 @[simp]
 theorem IsEllipticFunction.uniformizingGerm_toMeromorphicFunction {L : PeriodPair}
     {f : ℂ → ℂ} (hf : L.IsEllipticFunction f) (z : ℂ) :

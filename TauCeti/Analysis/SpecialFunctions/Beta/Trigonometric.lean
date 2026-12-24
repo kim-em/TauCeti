@@ -13,41 +13,46 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
 import TauCeti.Analysis.SpecialFunctions.Gamma.MellinBarnes.Basic
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trigonometric and hyperbolic forms of Euler's Beta integral
 
-Euler's Beta integral `∫₀¹ t^(a-1) (1 - t)^(b-1) dt = Γ(a) Γ(b) / Γ(a + b)` and its second kind
-`∫₀^∞ y^(s-1) (1 + y)^(-c) dy = Γ(s) Γ(c - s) / Γ(c)` take other classical shapes under a change
-of variables. This file proves two of them for complex parameters, with principal powers of
-positive real bases:
+Euler's Beta integral $`\int_0^1 t^{a-1} (1 - t)^{b-1} \, dt = \Gamma(a) \Gamma(b) / \Gamma(a + b)`
+and its second kind
+$`\int_0^\infty y^{s-1} (1 + y)^{-c} \, dy = \Gamma(s) \Gamma(c - s) / \Gamma(c)` take other
+classical shapes under a change of variables. This file proves two of them for complex parameters,
+with principal powers of positive real bases:
 
-* the trigonometric form (DLMF 5.12.2), by the substitution `t = sin² θ`: for `Re a > 0` and
-  `Re b > 0`,
-  `∫₀^{π/2} sin^(2a-1) θ cos^(2b-1) θ dθ = Γ(a) Γ(b) / (2 Γ(a + b))`;
-* the hyperbolic form (DLMF 5.12.7), by the substitution `y = e^{2t}` in the second kind: for
-  `|Re b| < Re a`,
-  `∫₀^∞ cosh (2bt) / cosh^(2a) t dt = 4^(a-1) Γ(a + b) Γ(a - b) / Γ(2a)`.
+* the trigonometric form (DLMF 5.12.2), by the substitution $`t = \sin^2 \theta`: for
+  $`\operatorname{Re} a > 0` and $`\operatorname{Re} b > 0`,
+  $`\int_0^{\pi/2} \sin^{2a-1} \theta \cos^{2b-1} \theta \, d\theta = \Gamma(a) \Gamma(b) / (2 \Gamma(a + b))`;
+* the hyperbolic form (DLMF 5.12.7), by the substitution $`y = e^{2t}` in the second kind: for
+  $`|\operatorname{Re} b| < \operatorname{Re} a`,
+  $`\int_0^\infty \cosh(2bt) / \cosh^{2a} t \, dt = 4^{a-1} \Gamma(a + b) \Gamma(a - b) / \Gamma(2a)`.
 
 The hyperbolic form is the even part of the two-sided integral
-`∫_ℝ e^{2bt} / cosh^(2a) t dt = 2^(2a-1) Γ(a + b) Γ(a - b) / Γ(2a)`, which is proved first.
+$`\int_{\mathbb{R}} e^{2bt} / \cosh^{2a} t \, dt = 2^{2a-1} \Gamma(a + b) \Gamma(a - b) / \Gamma(2a)`,
+which is proved first.
 
 ## Main results
 
-* `Complex.integral_sin_cpow_mul_cos_cpow`, with
-  `Complex.intervalIntegrable_sin_cpow_mul_cos_cpow`: the trigonometric form.
-* `Complex.integral_exp_div_cosh_cpow`, with `Complex.integrable_exp_div_cosh_cpow`: the
-  two-sided hyperbolic integral.
-* `Complex.integral_cosh_div_cosh_cpow`, with `Complex.integrableOn_cosh_div_cosh_cpow`: the
-  hyperbolic form.
+* {forward}`Complex.integral_sin_cpow_mul_cos_cpow`, with
+  {forward}`Complex.intervalIntegrable_sin_cpow_mul_cos_cpow`: the trigonometric form.
+* {forward}`Complex.integral_exp_div_cosh_cpow`, with
+  {forward}`Complex.integrable_exp_div_cosh_cpow`: the two-sided hyperbolic integral.
+* {forward}`Complex.integral_cosh_div_cosh_cpow`, with
+  {forward}`Complex.integrableOn_cosh_div_cosh_cpow`: the hyperbolic form.
 
 ## References
 
-* G. E. Andrews, R. Askey, R. Roy, *Special Functions*, Cambridge University Press, 1999,
+* G. E. Andrews, R. Askey, R. Roy, _Special Functions_, Cambridge University Press, 1999,
   equation (1.1.21).
-* E. T. Whittaker, G. N. Watson, *A Course of Modern Analysis*, §12.42.
+* E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_, §12.42.
 * NIST Digital Library of Mathematical Functions, equations 5.12.2 and 5.12.7,
-  <https://dlmf.nist.gov/5.12>.
+  {url}`https://dlmf.nist.gov/5.12`.
 -/
 
 public section
@@ -57,12 +62,13 @@ open scoped Interval Real
 
 namespace Complex
 
-/-- The derivative of `sin² θ` is `2 sin θ cos θ`. -/
+/-- The derivative of $`\sin^2 \theta` is $`2 \sin \theta \cos \theta`. -/
 private lemma hasDerivAt_sin_sq (θ : ℝ) :
     HasDerivAt (fun θ => Real.sin θ ^ 2) (2 * Real.sin θ * Real.cos θ) θ := by
   simpa [mul_assoc] using (Real.hasDerivAt_sin θ).fun_pow 2
 
-/-- The Jacobian `2 sin θ cos θ` of `θ ↦ sin² θ` is nonnegative on `[0, π / 2]`. -/
+/-- The Jacobian $`2 \sin \theta \cos \theta` of $`\theta \mapsto \sin^2 \theta` is nonnegative on
+$`[0, \pi / 2]`. -/
 private lemma two_sin_mul_cos_nonneg {θ : ℝ}
     (hθ : θ ∈ Icc (min 0 (π / 2)) (max 0 (π / 2))) :
     0 ≤ 2 * Real.sin θ * Real.cos θ := by
@@ -71,7 +77,7 @@ private lemma two_sin_mul_cos_nonneg {θ : ℝ}
   have := Real.cos_nonneg_of_mem_Icc ⟨by linarith [hθ.1, Real.pi_pos], hθ.2⟩
   positivity
 
-/-- For `x > 0`, the principal powers satisfy `x · (x²)^(s - 1) = x^(2s - 1)`. -/
+/-- For $`x > 0`, the principal powers satisfy $`x \cdot (x^2)^{s - 1} = x^{2s - 1}`. -/
 private lemma ofReal_mul_sq_cpow {x : ℝ} (hx : 0 < x) (s : ℂ) :
     (x : ℂ) * ((x ^ 2 : ℝ) : ℂ) ^ (s - 1) = (x : ℂ) ^ (2 * s - 1) := by
   have hx0 : (x : ℂ) ≠ 0 := ofReal_ne_zero.mpr hx.ne'
@@ -79,12 +85,12 @@ private lemma ofReal_mul_sq_cpow {x : ℝ} (hx : 0 < x) (s : ℂ) :
     TauCeti.ofReal_pow_cpow hx.le]
   norm_num
 
-/-- The integrand `t^(a-1) (1 - t)^(b-1)` of Euler's Beta integral `betaIntegral a b`. -/
+/-- The integrand $`t^{a-1} (1 - t)^{b-1}` of Euler's Beta integral {lean}`betaIntegral a b`. -/
 private noncomputable def betaIntegrand (a b : ℂ) (t : ℝ) : ℂ :=
   (t : ℂ) ^ (a - 1) * (1 - (t : ℂ)) ^ (b - 1)
 
-/-- The Beta integrand at `sin² θ`, times the Jacobian `2 sin θ cos θ`, is twice the
-trigonometric integrand. -/
+/-- The Beta integrand at $`\sin^2 \theta`, times the Jacobian $`2 \sin \theta \cos \theta`, is
+twice the trigonometric integrand. -/
 private lemma two_sin_mul_cos_smul_beta {a b : ℂ} {θ : ℝ} (hθ : θ ∈ Ioo 0 (π / 2)) :
     (2 * Real.sin θ * Real.cos θ) • betaIntegrand a b (Real.sin θ ^ 2) =
       2 * ((Real.sin θ : ℂ) ^ (2 * a - 1) * (Real.cos θ : ℂ) ^ (2 * b - 1)) := by
@@ -98,8 +104,8 @@ private lemma two_sin_mul_cos_smul_beta {a b : ℂ} {θ : ℝ} (hθ : θ ∈ Ioo
   push_cast
   ring
 
-/-- On `(0, π / 2]` the substituted Beta integrand agrees almost everywhere with twice the
-trigonometric integrand; the two can differ only at the endpoint `π / 2`. -/
+/-- On $`(0, \pi / 2]` the substituted Beta integrand agrees almost everywhere with twice the
+trigonometric integrand; the two can differ only at the endpoint $`\pi / 2`. -/
 private lemma sin_cpow_mul_cos_cpow_ae_eq (a b : ℂ) :
     (fun θ : ℝ => (2 * Real.sin θ * Real.cos θ) • betaIntegrand a b (Real.sin θ ^ 2)) =ᵐ[
       volume.restrict (Ι 0 (π / 2))]
@@ -108,9 +114,9 @@ private lemma sin_cpow_mul_cos_cpow_ae_eq (a b : ℂ) :
   exact (ae_restrict_iff' measurableSet_Ioo).2
     (Filter.Eventually.of_forall fun θ hθ => two_sin_mul_cos_smul_beta hθ)
 
-/-- The substitution `t = sin² θ` maps `[0, π / 2]` monotonically onto `[0, 1]`: the integrand
-`2 sin θ cos θ · g (sin² θ)` is integrable exactly when `g` is integrable on `[0, 1]`, and the two
-integrals agree. -/
+/-- The substitution $`t = \sin^2 \theta` maps $`[0, \pi / 2]` monotonically onto $`[0, 1]`: the
+integrand $`2 \sin \theta \cos \theta \cdot g(\sin^2 \theta)` is integrable exactly when {lean}`g`
+is integrable on $`[0, 1]`, and the two integrals agree. -/
 private lemma sin_sq_substitution (g : ℝ → ℂ) :
     (IntervalIntegrable (fun θ => (2 * Real.sin θ * Real.cos θ) • g (Real.sin θ ^ 2)) volume 0
         (π / 2) ↔ IntervalIntegrable g volume 0 1) ∧
@@ -125,8 +131,8 @@ private lemma sin_sq_substitution (g : ℝ → ℂ) :
   simpa using And.intro (integrable_deriv_smul_comp_iff_of_deriv_nonneg (g := g) hf hff' hf')
     (integral_deriv_smul_comp_of_deriv_nonneg (g := g) hf hff' hf')
 
-/-- The integrand `sin^(2a-1) θ cos^(2b-1) θ` of the trigonometric Beta integral is
-integrable on `[0, π / 2]` when `Re a > 0` and `Re b > 0`. -/
+/-- The integrand $`\sin^{2a-1} \theta \cos^{2b-1} \theta` of the trigonometric Beta integral is
+integrable on $`[0, \pi / 2]` when $`\operatorname{Re} a > 0` and $`\operatorname{Re} b > 0`. -/
 theorem intervalIntegrable_sin_cpow_mul_cos_cpow {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) :
     IntervalIntegrable
       (fun θ : ℝ => (Real.sin θ : ℂ) ^ (2 * a - 1) * (Real.cos θ : ℂ) ^ (2 * b - 1))
@@ -135,9 +141,10 @@ theorem intervalIntegrable_sin_cpow_mul_cos_cpow {a b : ℂ} (ha : 0 < a.re) (hb
   have h2 := (h.congr_ae (sin_cpow_mul_cos_cpow_ae_eq a b)).const_mul (1 / 2 : ℂ)
   simpa only [← mul_assoc, one_div, inv_mul_cancel₀ (two_ne_zero' ℂ), one_mul] using h2
 
-/-- **The trigonometric form of Euler's Beta integral** (DLMF 5.12.2): for `Re a > 0` and
-`Re b > 0`,
-`∫₀^{π/2} sin^(2a-1) θ cos^(2b-1) θ dθ = Γ(a) Γ(b) / (2 Γ(a + b))`. -/
+/-- *The trigonometric form of Euler's Beta integral* (DLMF 5.12.2): for $`\operatorname{Re} a > 0`
+and $`\operatorname{Re} b > 0`,
+$`\int_0^{\pi/2} \sin^{2a-1} \theta \cos^{2b-1} \theta \, d\theta = \Gamma(a) \Gamma(b) / (2 \Gamma(a + b))`.
+-/
 theorem integral_sin_cpow_mul_cos_cpow {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) :
     ∫ θ in (0 : ℝ)..(π / 2),
         (Real.sin θ : ℂ) ^ (2 * a - 1) * (Real.cos θ : ℂ) ^ (2 * b - 1) =
@@ -151,14 +158,14 @@ theorem integral_sin_cpow_mul_cos_cpow {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.r
 
 /-! ### The hyperbolic form -/
 
-/-- `cosh t` factors as `2⁻¹ e^{-t} (1 + e^{2t})`, a product of positive reals. -/
+/-- {lean}`cosh t` factors as $`2^{-1} e^{-t} (1 + e^{2t})`, a product of positive reals. -/
 private lemma cosh_eq_mul_exp (t : ℝ) :
     Real.cosh t = 2⁻¹ * (Real.exp (-t) * (1 + Real.exp (2 * t))) := by
   rw [Real.one_add_exp_two_mul, Real.exp_neg]
   field_simp
 
-/-- After the substitution `y = e^{2t}`, the integrand `e^{2bt} / cosh^{2a} t` is
-`2^{2a} e^{2t} y^{a + b - 1} (1 + y)^{-2a}`. -/
+/-- After the substitution $`y = e^{2t}`, the integrand $`e^{2bt} / \cosh^{2a} t` is
+$`2^{2a} e^{2t} y^{a + b - 1} (1 + y)^{-2a}`. -/
 private lemma exp_div_cosh_cpow_eq (a b : ℂ) (t : ℝ) :
     cexp (2 * b * t) / (Real.cosh t : ℂ) ^ (2 * a) =
       (2 : ℂ) ^ (2 * a) * (Real.exp (2 * t) •
@@ -183,23 +190,25 @@ private lemma exp_div_cosh_cpow_eq (a b : ℂ) (t : ℝ) :
   rw [hcosh, hexp, real_smul, cpow_neg]
   field_simp
 
-/-- The substitution `y = e^{2t}` on the whole line: the integral of `e^{2t} G(e^{2t})` is half
-the integral of `G` over `(0, ∞)`. -/
+/-- The substitution $`y = e^{2t}` on the whole line: the integral of $`e^{2t} G(e^{2t})` is half
+the integral of {lean}`G` over $`(0, \infty)`. -/
 private lemma integral_exp_two_mul_smul (G : ℝ → ℂ) :
     ∫ t : ℝ, Real.exp (2 * t) • G (Real.exp (2 * t)) = 2⁻¹ * ∫ y in Ioi 0, G y := by
   rw [Measure.integral_comp_mul_left (fun x => Real.exp x • G (Real.exp x)) 2,
     integral_comp_exp G, abs_of_pos (by norm_num : (0 : ℝ) < 2⁻¹), real_smul]
   norm_num
 
-/-- The condition `|Re b| < Re a` places `a + b` in the strip `0 < Re s < Re (2a)` of the second
-Beta integral with parameter `2a`. -/
+/-- The condition $`|\operatorname{Re} b| < \operatorname{Re} a` places $`a + b` in the strip
+$`0 < \operatorname{Re} s < \operatorname{Re} (2a)` of the second Beta integral with parameter
+$`2a`. -/
 private lemma re_add_pos_and_lt {a b : ℂ} (hab : |b.re| < a.re) :
     0 < (a + b).re ∧ (a + b).re < (2 * a).re := by
   have := abs_lt.1 hab
   simp only [add_re, mul_re, re_ofNat, im_ofNat, zero_mul, sub_zero]
   constructor <;> linarith
 
-/-- The integrand `e^{2bt} / cosh^{2a} t` is integrable on `ℝ` when `|Re b| < Re a`. -/
+/-- The integrand $`e^{2bt} / \cosh^{2a} t` is integrable on $`\mathbb{R}` when
+$`|\operatorname{Re} b| < \operatorname{Re} a`. -/
 theorem integrable_exp_div_cosh_cpow {a b : ℂ} (hab : |b.re| < a.re) :
     Integrable fun t : ℝ => cexp (2 * b * t) / (Real.cosh t : ℂ) ^ (2 * a) := by
   obtain ⟨h1, h2⟩ := re_add_pos_and_lt hab
@@ -208,8 +217,9 @@ theorem integrable_exp_div_cosh_cpow {a b : ℂ} (hab : |b.re| < a.re) :
     ((2 : ℂ) ^ (2 * a))).congr (Filter.Eventually.of_forall fun t => ?_)
   exact (exp_div_cosh_cpow_eq a b t).symm
 
-/-- **The two-sided hyperbolic Beta integral**: for `|Re b| < Re a`,
-`∫_ℝ e^{2bt} / cosh^{2a} t dt = 2^{2a-1} Γ(a + b) Γ(a - b) / Γ(2a)`. -/
+/-- *The two-sided hyperbolic Beta integral*: for $`|\operatorname{Re} b| < \operatorname{Re} a`,
+$`\int_{\mathbb{R}} e^{2bt} / \cosh^{2a} t \, dt = 2^{2a-1} \Gamma(a + b) \Gamma(a - b) / \Gamma(2a)`.
+-/
 theorem integral_exp_div_cosh_cpow {a b : ℂ} (hab : |b.re| < a.re) :
     ∫ t : ℝ, cexp (2 * b * t) / (Real.cosh t : ℂ) ^ (2 * a) =
       (2 : ℂ) ^ (2 * a - 1) * (Gamma (a + b) * Gamma (a - b) / Gamma (2 * a)) := by
@@ -221,8 +231,8 @@ theorem integral_exp_div_cosh_cpow {a b : ℂ} (hab : |b.re| < a.re) :
     cpow_sub _ _ two_ne_zero, cpow_one]
   ring
 
-/-- `cosh (2bt)` is the average of `e^{2bt}` and `e^{-2bt}`, so the hyperbolic integrand is the
-even part of `e^{2bt} / cosh^{2a} t`. -/
+/-- $`\cosh(2bt)` is the average of $`e^{2bt}` and $`e^{-2bt}`, so the hyperbolic integrand is the
+even part of $`e^{2bt} / \cosh^{2a} t`. -/
 private lemma cosh_div_cosh_cpow_eq (a b : ℂ) (t : ℝ) :
     cosh (2 * b * t) / (Real.cosh t : ℂ) ^ (2 * a) =
       2⁻¹ * (cexp (2 * b * t) / (Real.cosh t : ℂ) ^ (2 * a) +
@@ -230,16 +240,18 @@ private lemma cosh_div_cosh_cpow_eq (a b : ℂ) (t : ℝ) :
   rw [Real.cosh_neg, ofReal_neg, mul_neg, ← add_div, ← two_cosh]
   ring
 
-/-- The hyperbolic integrand `cosh (2bt) / cosh^{2a} t` is integrable on `(0, ∞)` when
-`|Re b| < Re a`. -/
+/-- The hyperbolic integrand $`\cosh(2bt) / \cosh^{2a} t` is integrable on $`(0, \infty)` when
+$`|\operatorname{Re} b| < \operatorname{Re} a`. -/
 theorem integrableOn_cosh_div_cosh_cpow {a b : ℂ} (hab : |b.re| < a.re) :
     IntegrableOn (fun t : ℝ => cosh (2 * b * t) / (Real.cosh t : ℂ) ^ (2 * a)) (Ioi 0) := by
   have hi := integrable_exp_div_cosh_cpow hab
   simp_rw [cosh_div_cosh_cpow_eq a b]
   exact ((hi.add hi.comp_neg).const_mul _).integrableOn
 
-/-- **The hyperbolic form of Euler's Beta integral** (DLMF 5.12.7): for `|Re b| < Re a`,
-`∫₀^∞ cosh (2bt) / cosh^{2a} t dt = 4^{a-1} Γ(a + b) Γ(a - b) / Γ(2a)`. -/
+/-- *The hyperbolic form of Euler's Beta integral* (DLMF 5.12.7): for
+$`|\operatorname{Re} b| < \operatorname{Re} a`,
+$`\int_0^\infty \cosh(2bt) / \cosh^{2a} t \, dt = 4^{a-1} \Gamma(a + b) \Gamma(a - b) / \Gamma(2a)`.
+-/
 theorem integral_cosh_div_cosh_cpow {a b : ℂ} (hab : |b.re| < a.re) :
     ∫ t in Ioi (0 : ℝ), cosh (2 * b * t) / (Real.cosh t : ℂ) ^ (2 * a) =
       (4 : ℂ) ^ (a - 1) * (Gamma (a + b) * Gamma (a - b) / Gamma (2 * a)) := by

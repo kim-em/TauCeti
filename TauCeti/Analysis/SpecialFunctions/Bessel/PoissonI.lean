@@ -8,31 +8,35 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Bessel.ComplexI
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 import TauCeti.Analysis.SpecialFunctions.Beta.OneSubSq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Poisson's integral for the modified Bessel function `I_ν`
+# Poisson's integral for the modified Bessel function $`I_{\nu}`
 
-For `Re ν > −1/2` and every complex `z`, with the principal power `(z/2)^ν`,
+For $`\operatorname{Re} \nu > -1/2` and every complex $`z`, with the principal power $`(z/2)^{\nu}`,
 
-`I_ν(z) = 2(z/2)^ν/(√π Γ(ν + ½)) ∫₀¹ (1 − t²)^{ν−1/2} cosh(zt) dt`
+$`I_{\nu}(z) = \frac{2(z/2)^{\nu}}{\sqrt{\pi}\,\Gamma(\nu + \tfrac{1}{2})} \int_0^1 (1 - t^2)^{\nu-1/2} \cosh(zt)\, dt`
 
-(DLMF 10.32.2, with the integral over `[−1, 1]` folded onto `[0, 1]`). It follows from the power
-series of `cosh` by term-by-term integration against the weight `(1 − t²)^{ν−1/2}`, whose even
-moments are Beta integrals, compared with the power series of `I_ν`.
+(DLMF 10.32.2, with the integral over $`[-1, 1]` folded onto $`[0, 1]`). It follows from the power
+series of {forward_lean (ns := Complex)}`cosh` by term-by-term integration against the weight
+$`(1 - t^2)^{\nu-1/2}`, whose even moments are Beta integrals, compared with the power series of
+$`I_{\nu}`.
 
 ## Main results
 
-* `Complex.besselI_eq_integral`: Poisson's integral of `I_ν` over `[0, 1]`.
+* {forward}`Complex.besselI_eq_integral`: Poisson's integral of $`I_{\nu}` over $`[0, 1]`.
 
-The result corresponds to `besselI_eq_poisson_integral` in `DLMF/Bessel/Elementary.lean` of
-B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>), stated there over `[−1, 1]`
-with `e^{zt}` on the slit plane; the proof here is written for the Tau Ceti API, as for Poisson's
-integrals of the Struve functions, with AI assistance (Claude).
+The result corresponds to the source's Poisson-integral lemma for $`I_{\nu}` in the Bessel
+elementary-functions file of B. Braams, lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`),
+stated there over $`[-1, 1]` with $`e^{zt}` on the slit plane; the proof here is written for the Tau
+Ceti API, as for Poisson's integrals of the Struve functions, with AI assistance (Claude).
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, §10.32, <https://dlmf.nist.gov/10.32>.
-* G. E. Andrews, R. Askey, R. Roy, *Special Functions*, Cambridge University Press, 1999,
+* _NIST Digital Library of Mathematical Functions_, §10.32, {url}`https://dlmf.nist.gov/10.32`.
+* G. E. Andrews, R. Askey, R. Roy, _Special Functions_, Cambridge University Press, 1999,
   (4.7.5)–(4.7.6), p. 204.
 -/
 
@@ -45,8 +49,10 @@ open scoped Nat Real
 
 namespace Complex
 
-/-- **Poisson's integral for `I_ν`** (DLMF 10.32.2): for `Re ν > −1/2` and every `z`, with the
-principal power, `I_ν(z) = 2(z/2)^ν/(√π Γ(ν + ½)) ∫₀¹ (1 − t²)^{ν−1/2} cosh(zt) dt`. -/
+/-- *Poisson's integral for $`I_{\nu}`* (DLMF 10.32.2): for $`\operatorname{Re} \nu > -1/2` and
+every {lean}`z`, with the principal power,
+$`I_{\nu}(z) = \frac{2(z/2)^{\nu}}{\sqrt{\pi}\,\Gamma(\nu + \tfrac{1}{2})} \int_0^1 (1 - t^2)^{\nu-1/2} \cosh(zt)\, dt`.
+-/
 theorem besselI_eq_integral {ν : ℂ} (hν : -1 / 2 < ν.re) (z : ℂ) :
     besselI ν z = 2 * (z / 2) ^ ν * ((√π : ℂ) * Gamma (ν + 1 / 2))⁻¹ *
       ∫ t in (0 : ℝ)..1, (1 - (t : ℂ) ^ 2) ^ (ν - 1 / 2) * cosh (z * t) := by

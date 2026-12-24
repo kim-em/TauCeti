@@ -7,27 +7,31 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.Complex.CoveringMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A continuous logarithm of a convergent function converges
 
-Let `g : ℝ → ℂ` be continuous on `(a, ∞)`. If `exp ∘ g` tends to a nonzero limit `c` as `s → a⁺`,
-then `g` itself tends to a limit there. Near `a` the function `exp (g s) / c` lies in the slit
-plane, so `g` differs from the principal logarithm `log (exp (g s) / c)` by a continuous function
-with values in `log c + 2πiℤ`; on the connected interval `(a, s₁]` such a function is constant,
-because `exp` is a covering map.
+Let $`g : \mathbb{R} \to \mathbb{C}` be continuous on $`(a, \infty)`. If $`\exp \circ g` tends to a
+nonzero limit $`c` as $`s \to a^+`, then $`g` itself tends to a limit there. Near $`a` the function
+$`\exp(g(s)) / c` lies in the slit plane, so $`g` differs from the principal logarithm
+$`\log(\exp(g(s)) / c)` by a continuous function with values in $`\log c + 2\pi i\mathbb{Z}`; on the
+connected interval $`(a, s_1]` such a function is constant, because $`\exp` is a covering map.
 
 ## Main results
 
-* `Complex.exists_tendsto_of_tendsto_exp`: a function continuous on `(a, ∞)` whose exponential
-  tends to a nonzero limit as `s → a⁺` tends to a limit there.
+* {forward}`Complex.exists_tendsto_of_tendsto_exp`: a function continuous on $`(a, \infty)` whose
+  exponential tends to a nonzero limit as $`s \to a^+` tends to a limit there.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic
-PBC), file `src/Lib/ClassField/HeckeL/EulerProduct.lean`, where the covering-map argument is part
-of the proof of `New.hasPrimeDensity_of_tendsto`. Here it is a standalone statement at any
-point `a`.
+PBC), file
+[src/Lib/ClassField/HeckeL/EulerProduct.lean](https://github.com/lsernau/grh-lean/blob/HEAD/src/Lib/ClassField/HeckeL/EulerProduct.lean),
+where the covering-map argument is part of the proof of the source's prime-density theorem. Here it
+is a standalone statement at any point $`a`.
 -/
 
 public section
@@ -36,10 +40,11 @@ open Filter Topology
 
 namespace Complex
 
-/-- **A continuous logarithm of a convergent function converges.** A function `g : ℝ → ℂ`
-continuous on `(a, ∞)` whose exponential tends to a nonzero limit as `s → a⁺` tends to a limit
-there: near `a` it differs from the principal logarithm of its exponential (divided by the limit)
-by a continuous function with values in `log c + 2πiℤ`, which is constant. -/
+/-- *A continuous logarithm of a convergent function converges.* A function
+$`g : \mathbb{R} \to \mathbb{C}` continuous on $`(a, \infty)` whose exponential tends to a nonzero
+limit as $`s \to a^+` tends to a limit there: near {lean}`a` it differs from the principal logarithm
+of its exponential (divided by the limit) by a continuous function with values in
+$`\log c + 2\pi i\mathbb{Z}`, which is constant. -/
 theorem exists_tendsto_of_tendsto_exp {a : ℝ} {g : ℝ → ℂ} (hg : ContinuousOn g (Set.Ioi a))
     {c : ℂ} (hc : c ≠ 0) (h : Tendsto (fun s ↦ exp (g s)) (𝓝[>] a) (𝓝 c)) :
     ∃ C, Tendsto g (𝓝[>] a) (𝓝 C) := by

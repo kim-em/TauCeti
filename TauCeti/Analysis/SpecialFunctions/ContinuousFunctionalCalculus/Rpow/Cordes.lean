@@ -10,36 +10,40 @@ import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric
 import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Sqrt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cordes inequality
 
-For nonnegative elements `a` and `b` of a unital C⋆-algebra and `s ∈ [0, 1]`, the Cordes inequality
-is `‖a ^ s * b ^ s‖ ≤ ‖a * b‖ ^ s`. For `1 ≤ s` the inequality is reversed. The same two statements
-hold for the spectral radius in place of the norm. For positive semidefinite complex matrices the
-spectral radius of `a * b` is its largest eigenvalue.
+For nonnegative elements $`a` and $`b` of a unital C⋆-algebra and $`s \in [0, 1]`, the Cordes
+inequality is $`\|a^s \cdot b^s\| \le \|a \cdot b\|^s`. For $`1 \le s` the inequality is reversed.
+The same two statements hold for the spectral radius in place of the norm. For positive semidefinite
+complex matrices the spectral radius of $`a \cdot b` is its largest eigenvalue.
 
 ## Main results
 
-* `CFC.norm_mul_le_iff_rpow_two_le`: for strictly positive `a`, the bound `‖a * b‖ ≤ c` is the
-  order relation `b ^ 2 ≤ c ^ 2 • a ^ (-2)`.
-* `CFC.norm_rpow_mul_rpow_le`: the Cordes inequality.
-* `CFC.norm_mul_rpow_le_norm_rpow_mul_rpow`: the reversed inequality for `1 ≤ s`.
-* `CFC.spectralRadius_mul_eq_eNorm_sqrt_mul_sqrt_sq`: for nonnegative `a` and `b` the spectral
-  radius of `a * b` is `‖√a * √b‖ ^ 2`.
-* `CFC.spectralRadius_rpow_mul_rpow_le`,
-  `CFC.spectralRadius_mul_rpow_le_spectralRadius_rpow_mul_rpow`: the two inequalities for the
-  spectral radius.
+* {forward}`CFC.norm_mul_le_iff_rpow_two_le`: for strictly positive $`a`, the bound
+  $`\|a \cdot b\| \le c` is the order relation $`b^2 \le c^2 \cdot a^{-2}`.
+* {forward}`CFC.norm_rpow_mul_rpow_le`: the Cordes inequality.
+* {forward}`CFC.norm_mul_rpow_le_norm_rpow_mul_rpow`: the reversed inequality for $`1 \le s`.
+* {forward}`CFC.spectralRadius_mul_eq_eNorm_sqrt_mul_sqrt_sq`: for nonnegative $`a` and $`b` the
+  spectral radius of $`a \cdot b` is $`\|\sqrt{a} \cdot \sqrt{b}\|^2`.
+* {forward}`CFC.spectralRadius_rpow_mul_rpow_le`,
+  {forward}`CFC.spectralRadius_mul_rpow_le_spectralRadius_rpow_mul_rpow`: the two inequalities for
+  the spectral radius.
 
 ## Implementation notes
 
-For strictly positive `a` the Cordes inequality is the operator monotonicity of `x ↦ x ^ s` applied
-to `b ^ 2 ≤ ‖a * b‖ ^ 2 • a ^ (-2)`. For nonnegative `a` it is applied to `a + ε` and `ε` tends
-to `0`. The spectral radius form is the Cordes inequality for the square roots of `a` and `b`.
+For strictly positive $`a` the Cordes inequality is the operator monotonicity of $`x \mapsto x^s`
+applied to $`b^2 \le \|a \cdot b\|^2 \cdot a^{-2}`. For nonnegative $`a` it is applied to
+$`a + \varepsilon` and $`\varepsilon` tends to $`0`. The spectral radius form is the Cordes
+inequality for the square roots of $`a` and $`b`.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer, 1997, Theorem IX.2.1,
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer, 1997, Theorem IX.2.1,
   p. 255, Theorem IX.2.6 and Exercise IX.2.7, p. 257.
 -/
 
@@ -52,8 +56,8 @@ namespace CFC
 
 variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] {a b : A} {c s : ℝ}
 
-/-- For strictly positive `a`, nonnegative `b` and `0 ≤ c`, the norm bound `‖a * b‖ ≤ c` is
-equivalent to the order relation `b ^ 2 ≤ c ^ 2 • a ^ (-2)`. -/
+/-- For strictly positive {lean}`a`, nonnegative {lean}`b` and $`0 \le c`, the norm bound
+$`\|a \cdot b\| \le c` is equivalent to the order relation $`b^2 \le c^2 \cdot a^{-2}`. -/
 theorem norm_mul_le_iff_rpow_two_le (hc : 0 ≤ c) (ha : IsStrictlyPositive a := by cfc_tac)
     (hb : 0 ≤ b := by cfc_tac) :
     ‖a * b‖ ≤ c ↔ b ^ (2 : ℝ) ≤ c ^ 2 • a ^ (-2 : ℝ) := by
@@ -70,7 +74,7 @@ theorem norm_mul_le_iff_rpow_two_le (hc : 0 ≤ c) (ha : IsStrictlyPositive a :=
     ← CStarAlgebra.norm_le_iff_le_algebraMap _ (sq_nonneg c) (mul_star_self_nonneg _),
     CStarRing.norm_self_mul_star, ← sq, sq_le_sq₀ (norm_nonneg _) hc]
 
-/-- The Cordes inequality for strictly positive `a`. -/
+/-- The Cordes inequality for strictly positive {lean}`a`. -/
 private theorem norm_rpow_mul_rpow_le_of_isStrictlyPositive (hs : s ∈ Icc (0 : ℝ) 1)
     (ha : IsStrictlyPositive a) (hb : 0 ≤ b) : ‖a ^ s * b ^ s‖ ≤ ‖a * b‖ ^ s := by
   have h := rpow_le_rpow hs <|
@@ -81,9 +85,9 @@ private theorem norm_rpow_mul_rpow_le_of_isStrictlyPositive (hs : s ∈ Icc (0 :
     smul_rpow (sq_nonneg _) _ _ rpow_nonneg, rpow_rpow a (-2) s ha] at h
   rwa [Real.rpow_pow_comm (norm_nonneg _), mul_comm s 2, mul_comm s (-2)]
 
-/-- **The Cordes inequality.** For `a` and `b` in a unital C⋆-algebra and `s ∈ [0, 1]`,
-`‖a ^ s * b ^ s‖ ≤ ‖a * b‖ ^ s`. The content is in the case of nonnegative `a` and `b`; a power of
-an element that is not nonnegative has the junk value `0`. -/
+/-- *The Cordes inequality.* For {lean}`a` and {lean}`b` in a unital C⋆-algebra and $`s \in [0, 1]`,
+$`\|a^s \cdot b^s\| \le \|a \cdot b\|^s`. The content is in the case of nonnegative {lean}`a` and
+{lean}`b`; a power of an element that is not nonnegative has the junk value $`0`. -/
 theorem norm_rpow_mul_rpow_le (hs : s ∈ Icc (0 : ℝ) 1) (a b : A) :
     ‖a ^ s * b ^ s‖ ≤ ‖a * b‖ ^ s := by
   by_cases ha : 0 ≤ a
@@ -117,8 +121,8 @@ theorem norm_rpow_mul_rpow_le (hs : s ∈ Icc (0 : ℝ) 1) (a b : A) :
   exact norm_rpow_mul_rpow_le_of_isStrictlyPositive hs
     (.nonneg_add ha (isStrictlyPositive_algebraMap hε)) hb
 
-/-- **The Cordes inequality for exponents at least `1`.** For nonnegative `a` and `b` in a unital
-C⋆-algebra and `1 ≤ s`, `‖a * b‖ ^ s ≤ ‖a ^ s * b ^ s‖`. -/
+/-- *The Cordes inequality for exponents at least $`1`.* For nonnegative {lean}`a` and {lean}`b` in
+a unital C⋆-algebra and $`1 \le s`, $`\|a \cdot b\|^s \le \|a^s \cdot b^s\|`. -/
 theorem norm_mul_rpow_le_norm_rpow_mul_rpow (hs : 1 ≤ s) (ha : 0 ≤ a := by cfc_tac)
     (hb : 0 ≤ b := by cfc_tac) : ‖a * b‖ ^ s ≤ ‖a ^ s * b ^ s‖ := by
   have hs0 : 0 < s := zero_lt_one.trans_le hs
@@ -126,8 +130,8 @@ theorem norm_mul_rpow_le_norm_rpow_mul_rpow (hs : 1 ≤ s) (ha : 0 ≤ a := by c
   rw [rpow_rpow_inv_of_exponent_pos hs0 ha, rpow_rpow_inv_of_exponent_pos hs0 hb] at hle
   exact (Real.le_rpow_inv_iff_of_pos (norm_nonneg _) (norm_nonneg _) hs0).1 hle
 
-/-- For nonnegative `a` and `b` in a unital C⋆-algebra, the spectral radius of `a * b` is
-`‖√a * √b‖ ^ 2`. -/
+/-- For nonnegative {lean}`a` and {lean}`b` in a unital C⋆-algebra, the spectral radius of
+$`a \cdot b` is $`\|\sqrt{a} \cdot \sqrt{b}\|^2`. -/
 theorem spectralRadius_mul_eq_eNorm_sqrt_mul_sqrt_sq (ha : 0 ≤ a := by cfc_tac)
     (hb : 0 ≤ b := by cfc_tac) : spectralRadius ℂ (a * b) = ‖sqrt a * sqrt b‖ₑ ^ 2 := by
   have h : sqrt b * (a * sqrt b) = star (sqrt a * sqrt b) * (sqrt a * sqrt b) := by
@@ -139,10 +143,10 @@ theorem spectralRadius_mul_eq_eNorm_sqrt_mul_sqrt_sq (ha : 0 ≤ a := by cfc_tac
   rw [hcomm, h, (IsSelfAdjoint.star_mul_self _).spectralRadius_eq_nnNorm,
     CStarRing.nnNorm_star_mul_self, ENNReal.coe_mul, ← sq, eNorm_eq_nnNorm]
 
-/-- **The Cordes inequality for the spectral radius.** For `a` and `b` in a unital C⋆-algebra and
-`s ∈ [0, 1]`, the spectral radius of `a ^ s * b ^ s` is at most the `s`-th power of the spectral
-radius of `a * b`. The content is in the case of nonnegative `a` and `b`; a power of an element that
-is not nonnegative has the junk value `0`. -/
+/-- *The Cordes inequality for the spectral radius.* For {lean}`a` and {lean}`b` in a unital
+C⋆-algebra and $`s \in [0, 1]`, the spectral radius of $`a^s \cdot b^s` is at most the {lean}`s`-th
+power of the spectral radius of $`a \cdot b`. The content is in the case of nonnegative {lean}`a`
+and {lean}`b`; a power of an element that is not nonnegative has the junk value $`0`. -/
 theorem spectralRadius_rpow_mul_rpow_le (hs : s ∈ Icc (0 : ℝ) 1) (a b : A) :
     spectralRadius ℂ (a ^ s * b ^ s) ≤ spectralRadius ℂ (a * b) ^ s := by
   by_cases ha : 0 ≤ a
@@ -162,8 +166,8 @@ theorem spectralRadius_rpow_mul_rpow_le (hs : s ∈ Icc (0 : ℝ) 1) (a b : A) :
   rw [← ofReal_norm, ← ofReal_norm, ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) hs.1]
   exact ENNReal.ofReal_le_ofReal (norm_rpow_mul_rpow_le hs (sqrt a) (sqrt b))
 
-/-- For nonnegative `a` and `b` in a unital C⋆-algebra and `1 ≤ s`, the `s`-th power of the spectral
-radius of `a * b` is at most the spectral radius of `a ^ s * b ^ s`. -/
+/-- For nonnegative {lean}`a` and {lean}`b` in a unital C⋆-algebra and $`1 \le s`, the {lean}`s`-th
+power of the spectral radius of $`a \cdot b` is at most the spectral radius of $`a^s \cdot b^s`. -/
 theorem spectralRadius_mul_rpow_le_spectralRadius_rpow_mul_rpow (hs : 1 ≤ s)
     (ha : 0 ≤ a := by cfc_tac) (hb : 0 ≤ b := by cfc_tac) :
     spectralRadius ℂ (a * b) ^ s ≤ spectralRadius ℂ (a ^ s * b ^ s) := by

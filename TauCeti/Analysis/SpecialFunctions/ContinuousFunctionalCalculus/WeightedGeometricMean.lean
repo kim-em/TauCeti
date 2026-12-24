@@ -9,41 +9,46 @@ public import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Ope
 
 import Mathlib.Analysis.MeanInequalities
 import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Sqrt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Identities and order bounds for the weighted geometric mean
 
 Equivariance under invertible congruences and the exchange of the arguments are the cases
-`f = (· ^ t)` of `TauCeti.opMean_star_left_conjugate` and `TauCeti.opMean_swap`.
+$`f = (\cdot)^t` of {name}`TauCeti.opMean_star_left_conjugate` and {name}`TauCeti.opMean_swap`.
 
-For `t ∈ [0, 1]` the weighted geometric mean `a #ₜ b` lies between the weighted harmonic and the
-weighted arithmetic means,
+For $`t \in [0, 1]` the weighted geometric mean $`a \#_t b` lies between the weighted harmonic and
+the weighted arithmetic means,
 
-`((1 - t) • a⁻¹ + t • b⁻¹)⁻¹ ≤ a #ₜ b ≤ (1 - t) • a + t • b`,
+$`((1 - t) \cdot a^{-1} + t \cdot b^{-1})^{-1} \le a \#_t b \le (1 - t) \cdot a + t \cdot b`,
 
-and for `0 < t < 1` either bound is attained only when `a = b`. Both bounds are operator means
-(`TauCeti.opMean_const_add_mul`, `TauCeti.opMean_inv_const_add_mul_inv`), so they follow from
-the scalar weighted arithmetic–geometric mean inequality `x ^ t ≤ (1 - t) + t * x`, applied at
-`x` and at `x⁻¹`, through the functional calculus of `√a⁻¹ * b * √a⁻¹`. In the equality cases
-the scalar inequality is strict away from `x = 1`, so this element has spectrum `{1}`, hence is
-`1`, and `b = a`.
+and for $`0 < t < 1` either bound is attained only when $`a = b`. Both bounds are operator means
+({name}`TauCeti.opMean_const_add_mul`, {name}`TauCeti.opMean_inv_const_add_mul_inv`), so they follow
+from the scalar weighted arithmetic–geometric mean inequality $`x^t \le (1 - t) + t \cdot x`,
+applied at $`x` and at $`x^{-1}`, through the functional calculus of
+$`\sqrt{a}^{-1} \cdot b \cdot \sqrt{a}^{-1}`. In the equality cases the scalar inequality is strict
+away from $`x = 1`, so this element has spectrum $`\{1\}`, hence is $`1`, and $`b = a`.
 
 ## Main results
 
-* `TauCeti.wgm_star_left_conjugate`: equivariance under invertible congruence.
-* `TauCeti.wgm_symm`: exchanging the arguments complements the weight.
-* `TauCeti.wgm_ringInverse_ringInverse`: the mean of the inverses is the inverse of the mean.
-* `TauCeti.wgm_le_one_sub_smul_add_smul`: the geometric mean is at most the arithmetic mean.
-* `TauCeti.ringInverse_one_sub_smul_ringInverse_add_smul_ringInverse_le_wgm`: the harmonic mean
-  is at most the geometric mean.
-* `TauCeti.wgm_eq_one_sub_smul_add_smul_iff`,
-  `TauCeti.ringInverse_one_sub_smul_ringInverse_add_smul_ringInverse_eq_wgm_iff`: the equality
-  cases.
+* {forward}`TauCeti.wgm_star_left_conjugate`: equivariance under invertible congruence.
+* {forward}`TauCeti.wgm_symm`: exchanging the arguments complements the weight.
+* {forward}`TauCeti.wgm_ringInverse_ringInverse`: the mean of the inverses is the inverse of the
+  mean.
+* {forward}`TauCeti.wgm_le_one_sub_smul_add_smul`: the geometric mean is at most the arithmetic
+  mean.
+* {forward}`TauCeti.ringInverse_one_sub_smul_ringInverse_add_smul_ringInverse_le_wgm`: the harmonic
+  mean is at most the geometric mean.
+* {forward}`TauCeti.wgm_eq_one_sub_smul_add_smul_iff`,
+  {forward}`TauCeti.ringInverse_one_sub_smul_ringInverse_add_smul_ringInverse_eq_wgm_iff`: the
+  equality cases.
 
 ## References
 
-* B. Simon, *Loewner's theorem on monotone matrix functions*, Springer, 2019, Theorem 37.7.
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer, 1997, p. 87, for the
+* B. Simon, _Loewner's theorem on monotone matrix functions_, Springer, 2019, Theorem 37.7.
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer, 1997, p. 87, for the
   scalar weighted arithmetic–geometric mean inequality lifted here.
 -/
 
@@ -57,7 +62,7 @@ variable {A : Type*} [PartialOrder A] [Ring A] [StarRing A] [StarOrderedRing A]
   [TopologicalSpace A] [Algebra ℝ A] [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
   [IsSemitopologicalRing A] [T2Space A]
 
-/-- For a nonnegative second argument the weighted mean is the congruence by `sqrt a` of a
+/-- For a nonnegative second argument the weighted mean is the congruence by {lean}`sqrt a` of a
 real power. -/
 theorem wgm_eq_sqrt_mul_rpow_mul_sqrt (t : ℝ) {a b : A} (hb : 0 ≤ b) :
     wgm t a b = sqrt a * ((sqrt a)⁻¹ʳ * b * (sqrt a)⁻¹ʳ) ^ t * sqrt a := by
@@ -120,8 +125,8 @@ theorem wgm_ringInverse_ringInverse (t : ℝ) (a : A) {b : A} (hb : 0 ≤ b) :
       · simp [Real.zero_rpow ht]
     · rw [wgm_of_not_nonneg _ ha₀, inverse_zero]
 
-/-- The **weighted geometric mean is at most the weighted arithmetic mean**: for nonnegative `a`,
-`b` and `t ∈ [0, 1]`, `a #ₜ b ≤ (1 - t) • a + t • b`. -/
+/-- The *weighted geometric mean is at most the weighted arithmetic mean*: for nonnegative
+{lean}`a`, {lean}`b` and $`t \in [0, 1]`, $`a \#_t b \le (1 - t) \cdot a + t \cdot b`. -/
 theorem wgm_le_one_sub_smul_add_smul {t : ℝ} (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) {a b : A} (ha : 0 ≤ a)
     (hb : 0 ≤ b) : wgm t a b ≤ (1 - t) • a + t • b := by
   by_cases hu : IsUnit a
@@ -137,14 +142,15 @@ theorem wgm_le_one_sub_smul_add_smul {t : ℝ} (ht₀ : 0 ≤ t) (ht₁ : t ≤ 
   · rw [Real.zero_rpow ht.ne', zero_smul]
     exact add_nonneg (CFC.smul_nonneg (sub_nonneg.2 ht₁) ha) (CFC.smul_nonneg ht₀ hb)
 
-/-- The scalar weighted arithmetic–geometric mean inequality at `x⁻¹`, in the form
-`(x ^ t)⁻¹ ≤ (1 - t) + t * x⁻¹` used for the harmonic kernel. -/
+/-- The scalar weighted arithmetic–geometric mean inequality at $`x^{-1}`, in the form
+$`(x^t)^{-1} \le (1 - t) + t \cdot x^{-1}` used for the harmonic kernel. -/
 private theorem inv_rpow_le_one_sub_add_mul_inv {t x : ℝ} (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1)
     (hx : 0 < x) : (x ^ t)⁻¹ ≤ 1 - t + t * x⁻¹ := by
   simpa [Real.inv_rpow hx.le] using Real.geom_mean_le_arith_mean2_weighted (sub_nonneg.2 ht₁) ht₀
     zero_le_one (inv_nonneg.2 hx.le) (by ring)
 
-/-- The weighted harmonic kernel `x ↦ ((1 - t) + t * x⁻¹)⁻¹` is continuous on `(0, ∞)`. -/
+/-- The weighted harmonic kernel $`x \mapsto ((1 - t) + t \cdot x^{-1})^{-1}` is continuous on
+$`(0, \infty)`. -/
 private theorem continuousOn_inv_one_sub_add_mul_inv {t : ℝ} (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) :
     ContinuousOn (fun x : ℝ ↦ (1 - t + t * x⁻¹)⁻¹) (Set.Ioi 0) :=
   (continuousOn_const.add (continuousOn_const.mul (continuousOn_inv₀.mono
@@ -152,8 +158,9 @@ private theorem continuousOn_inv_one_sub_add_mul_inv {t : ℝ} (ht₀ : 0 ≤ t)
     fun _ hx ↦ ((inv_pos.2 (Real.rpow_pos_of_pos hx t)).trans_le
       (inv_rpow_le_one_sub_add_mul_inv ht₀ ht₁ hx)).ne'
 
-/-- The **weighted harmonic mean is at most the weighted geometric mean**: for strictly positive
-`a`, `b` and `t ∈ [0, 1]`, `((1 - t) • a⁻¹ + t • b⁻¹)⁻¹ ≤ a #ₜ b`. -/
+/-- The *weighted harmonic mean is at most the weighted geometric mean*: for strictly positive
+{lean}`a`, {lean}`b` and $`t \in [0, 1]`,
+$`((1 - t) \cdot a^{-1} + t \cdot b^{-1})^{-1} \le a \#_t b`. -/
 theorem ringInverse_one_sub_smul_ringInverse_add_smul_ringInverse_le_wgm {t : ℝ} (ht₀ : 0 ≤ t)
     (ht₁ : t ≤ 1) {a b : A} (ha : IsStrictlyPositive a) (hb : IsStrictlyPositive b) :
     ((1 - t) • a⁻¹ʳ + t • b⁻¹ʳ)⁻¹ʳ ≤ wgm t a b := by
@@ -163,8 +170,8 @@ theorem ringInverse_one_sub_smul_ringInverse_add_smul_ringInverse_le_wgm {t : �
     (continuousOn_inv_one_sub_add_mul_inv ht₀ ht₁)
     (Real.continuous_rpow_const ht₀).continuousOn ha hb
 
-/-- **Equality in the geometric–arithmetic mean inequality**: for `0 < t < 1`, a strictly
-positive `a` and a nonnegative `b`, `a #ₜ b = (1 - t) • a + t • b` iff `a = b`. -/
+/-- *Equality in the geometric–arithmetic mean inequality*: for $`0 < t < 1`, a strictly positive
+{lean}`a` and a nonnegative {lean}`b`, $`a \#_t b = (1 - t) \cdot a + t \cdot b` iff $`a = b`. -/
 theorem wgm_eq_one_sub_smul_add_smul_iff {t : ℝ} (ht₀ : 0 < t) (ht₁ : t < 1) {a b : A}
     (ha : IsStrictlyPositive a) (hb : 0 ≤ b) : wgm t a b = (1 - t) • a + t • b ↔ a = b := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -179,8 +186,8 @@ theorem wgm_eq_one_sub_smul_add_smul_iff {t : ℝ} (ht₀ : 0 < t) (ht₁ : t < 
     exact eq_of_spectrum_conjSqrt_ringInverse_subset_one hsub ha hb.isSelfAdjoint
   · rw [← h, wgm_self t ha, ← add_smul, sub_add_cancel, one_smul]
 
-/-- **Equality in the harmonic–geometric mean inequality**: for `0 < t < 1` and strictly
-positive `a`, `b`, `((1 - t) • a⁻¹ + t • b⁻¹)⁻¹ = a #ₜ b` iff `a = b`. -/
+/-- *Equality in the harmonic–geometric mean inequality*: for $`0 < t < 1` and strictly positive
+{lean}`a`, {lean}`b`, $`((1 - t) \cdot a^{-1} + t \cdot b^{-1})^{-1} = a \#_t b` iff $`a = b`. -/
 theorem ringInverse_one_sub_smul_ringInverse_add_smul_ringInverse_eq_wgm_iff {t : ℝ}
     (ht₀ : 0 < t) (ht₁ : t < 1) {a b : A} (ha : IsStrictlyPositive a)
     (hb : IsStrictlyPositive b) : ((1 - t) • a⁻¹ʳ + t • b⁻¹ʳ)⁻¹ʳ = wgm t a b ↔ a = b := by

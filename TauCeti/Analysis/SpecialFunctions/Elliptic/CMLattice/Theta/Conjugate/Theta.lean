@@ -10,44 +10,59 @@ import TauCeti.Analysis.Complex.AppellHumbert.Proportional
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.TranslatedTheta.Division
 import TauCeti.RingTheory.PowerSeries.Basic
 import TauCeti.RingTheory.PowerSeries.Rescale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Taylor series of the theta function of a conjugate CM lattice
 
-Let `(L, t, a₁)` and `(L', t', σ a₁)` be CM lattices for `ω = (1 + √-d) / 2`, `d ≡ 7 mod 8`
-(`PeriodPair.IsCMLattice`), where `σ` is a field automorphism of `ℂ` with `σ ω = ω`. Write `Θ`,
-`Θ'` for the Taylor series at `0` of the translated theta functions `θ = L.translatedTheta t` and
-`θ' = L'.translatedTheta t'`, `σ(F)` for a power series `F` with `σ` applied to its coefficients,
-and `Q = Θ' σ(Θ)⁻¹`. As in `PeriodPair.IsCMLattice.exists_conjugate_isogeny_sections`, `hC` and
-`hC'` name the hypotheses on `(L, t, a₁)` and `(L', t', σ a₁)`.
+Let $`(L, t, a_1)` and $`(L', t', \sigma a_1)` be CM lattices for $`\omega = (1 + \sqrt{-}d) / 2`,
+$`d \equiv 7 \bmod 8` ({name}`PeriodPair.IsCMLattice`), where $`\sigma` is a field automorphism of
+$`\mathbb{C}` with $`\sigma \omega = \omega`. Write $`\Theta`, $`\Theta'` for the Taylor series at
+$`0` of the translated theta functions $`\theta`, the function {name}`PeriodPair.translatedTheta` of
+$`L` at $`t` and $`\theta'`, the function {name}`PeriodPair.translatedTheta` of $`L'` at $`t'`,
+$`\sigma(F)` for a power series $`F` with $`\sigma` applied to its coefficients, and
+$`Q = \Theta' \sigma(\Theta)^{-1}`. As in
+{name}`PeriodPair.IsCMLattice.exists_conjugate_isogeny_sections`, hC and hC' name the hypotheses on
+$`(L, t, a_1)` and $`(L', t', \sigma a_1)`.
 
 ## Main results
 
-* `PeriodPair.IsCMLattice.rescale_taylorSeries_translatedTheta_mul_inv_map_eq_pow`: if
-  `z ↦ a z` is an isogeny of degree `N` from `L` to itself and `z ↦ σ(a) z` one of degree `N`
-  from `L'` to itself, with `a ≠ 0`, then `Q(σ(a) X) = Q ^ N`.
-* `PeriodPair.IsCMLattice.taylorSeries_translatedTheta_eq_map`: `Θ' = σ(Θ)`, that is, `Q = 1`.
-* `PeriodPair.IsCMLattice.taylorSeries_monomialSection_eq_map`: the Taylor series of every
-  monomial section of `L'` is `σ` applied to that of the corresponding monomial section of `L`.
+* {forward}`PeriodPair.IsCMLattice.rescale_taylorSeries_translatedTheta_mul_inv_map_eq_pow`: if
+  $`z \mapsto a z` is an isogeny of degree $`N` from $`L` to itself and $`z \mapsto \sigma(a) z` one
+  of degree $`N` from $`L'` to itself, with $`a \ne 0`, then $`Q(\sigma(a) X) = Q^N`.
+* {forward}`PeriodPair.IsCMLattice.taylorSeries_translatedTheta_eq_map`:
+  $`\Theta' = \sigma(\Theta)`, that is, $`Q = 1`.
+* {forward}`PeriodPair.IsCMLattice.taylorSeries_monomialSection_eq_map`: the Taylor series of every
+  monomial section of $`L'` is $`\sigma` applied to that of the corresponding monomial section of
+  $`L`.
 
 ## Proof
 
-The transport `B` to `L'` of the theta function `z ↦ θ(a z)` of `L`
-(`PeriodPair.IsCMLattice.exists_conjugate_isogeny_sections`) has Taylor series `Q ^ N σ(Θ(a X))`
-and vanishes at the zeros of `z ↦ θ'(σ(a) z)`, which are simple. Both are theta functions of
-degree `N` of `L'`, so `B` is a multiple of `z ↦ θ'(σ(a) z)`, and comparing values at `0` gives
-equality; this gives `Q(σ(a) X) = Q ^ N`. For `a = ω` the degree is `N = |ω|²`. If `Q ≠ 1`, let
-`X ^ n` be the lowest term of `Q - 1`; comparing coefficients of `X ^ n` in
-`Q(ω X) - 1 = Q ^ N - 1` gives `ω ^ n = |ω|²` (`PowerSeries.eq_one_of_rescale_eq_pow`), so `n = 2`
-as `|ω| > 1`, and then `ω` is real, which is false.
+The transport $`B` to $`L'` of the theta function $`z \mapsto \theta(a z)` of $`L`
+({name}`PeriodPair.IsCMLattice.exists_conjugate_isogeny_sections`) has Taylor series
+$`Q^N \sigma(\Theta(a X))` and vanishes at the zeros of $`z \mapsto \theta'(\sigma(a) z)`, which are
+simple. Both are theta functions of degree $`N` of $`L'`, so $`B` is a multiple of
+$`z \mapsto \theta'(\sigma(a) z)`, and comparing values at $`0` gives equality; this gives
+$`Q(\sigma(a) X) = Q^N`. For $`a = \omega` the degree is $`N = |\omega|^2`. If $`Q \ne 1`, let
+$`X^n` be the lowest term of $`Q - 1`; comparing coefficients of $`X^n` in
+$`Q(\omega X) - 1 = Q^N - 1` gives $`\omega^n = |\omega|^2`
+({name}`PowerSeries.eq_one_of_rescale_eq_pow`), so $`n = 2` as $`|\omega| > 1`, and then $`\omega`
+is real, which is false.
 
 ## References
 
-* The statements and proofs follow `New.rescale_thetaQuotient_of_conj_isogeny`,
-  `New.CMLattice.thetaQuotient_eq_one`, `New.CMLattice.taylorAtZero_monomialSection_eq_taylorVia`
-  and `New.CMLattice.taylorAtZero_theta_eq_taylorVia` in `Lib/CM/ConjugateCurve.lean` of grh-lean
-  (https://github.com/lsernau/grh-lean, at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic, PBC).
+* The statements and proofs follow the source's lemma on rescaling the theta quotient of a conjugate
+  isogeny, the source's lemma that the theta quotient of a CM lattice is one, the source's lemma on
+  the Taylor series at zero of a monomial section and the source's lemma on the Taylor series at
+  zero of the theta function in [Lib/CM/ConjugateCurve.lean][ConjugateCurve] of grh-lean
+  (https://github.com/lsernau/grh-lean, at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC).
+
+[ConjugateCurve]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/ConjugateCurve.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -58,11 +73,13 @@ namespace PeriodPair.IsCMLattice
 
 variable {L L' : PeriodPair} {d N : ℕ} {t t' a₁ a : ℂ}
 
-/-- **Rescaling the quotient of conjugate theta series.** Let `(L, t, a₁)` and `(L', t', σ a₁)`
-be CM lattices for `d ≡ 7 mod 8`, let `z ↦ a z`, `a ≠ 0`, be an isogeny of degree `N` from `L` to
-itself and `z ↦ σ(a) z` one of degree `N` from `L'` to itself. Then `Q = Θ' σ(Θ)⁻¹`, for the
-Taylor series `Θ`, `Θ'` at `0` of the translated theta functions, satisfies
-`Q(σ(a) X) = Q ^ N`. -/
+/-- *Rescaling the quotient of conjugate theta series.* Let $`(L, t, a_1)` and
+{lean}`(L', t', σ a₁)` be CM lattices for $`d \equiv 7 \bmod 8`, let $`z \mapsto a z`, $`a \ne 0`,
+be an isogeny of degree {lean}`N` from {lean}`L` to itself and $`z \mapsto \sigma(a) z` one of
+degree {lean}`N` from {lean}`L'` to itself. Then $`Q = \Theta' \sigma(\Theta)^{-1}`, for the Taylor
+series $`\Theta`, $`\Theta'` at $`0` of the translated theta functions, satisfies
+$`Q(\sigma(a) X) = Q^N`.
+-/
 theorem rescale_taylorSeries_translatedTheta_mul_inv_map_eq_pow (hC : L.IsCMLattice d t a₁)
     (hd : d % 8 = 7) (σ : ℂ ≃+* ℂ) (hC' : L'.IsCMLattice d t' (σ a₁))
     (ha : ZLattice.IsIsogeny L.lattice L.lattice a N) (ha₀ : a ≠ 0)
@@ -106,9 +123,10 @@ theorem rescale_taylorSeries_translatedTheta_mul_inv_map_eq_pow (hC : L.IsCMLatt
     constantCoeff_taylorSeries, L.translatedTheta_zero hC.isNormalizedPointed.notMem] using
     congrArg PowerSeries.constantCoeff h0
 
-/-- **The theta function of a conjugate CM lattice.** Let `(L, t, a₁)` and `(L', t', σ a₁)` be
-CM lattices for `d ≡ 7 mod 8`, where `σ` is a field automorphism of `ℂ` with `σ ω = ω`. Then the
-Taylor series at `0` of `L'.translatedTheta t'` is `σ` applied to that of `L.translatedTheta t`. -/
+/-- *The theta function of a conjugate CM lattice.* Let $`(L, t, a_1)` and {lean}`(L', t', σ a₁)` be
+CM lattices for $`d \equiv 7 \bmod 8`, where {lean}`σ` is a field automorphism of $`\mathbb{C}` with
+$`\sigma \omega = \omega`. Then the Taylor series at $`0` of {lean}`L'.translatedTheta t'` is
+{lean}`σ` applied to that of {lean}`L.translatedTheta t`. -/
 theorem taylorSeries_translatedTheta_eq_map (hC : L.IsCMLattice d t a₁) (hd : d % 8 = 7)
     (σ : ℂ ≃+* ℂ) (hσ : σ (cmOmega d) = cmOmega d) (hC' : L'.IsCMLattice d t' (σ a₁)) :
     taylorSeries (L'.translatedTheta t') 0 =
@@ -148,9 +166,10 @@ theorem taylorSeries_translatedTheta_eq_map (hC : L.IsCMLattice d t a₁) (hd : 
   have : (0 : ℝ) < √(d : ℝ) := Real.sqrt_pos.2 (by exact_mod_cast hdpos)
   linarith
 
-/-- **Monomial sections of a conjugate CM lattice.** Under the hypotheses of
-`PeriodPair.IsCMLattice.taylorSeries_translatedTheta_eq_map`, the Taylor series at `0` of the
-monomial section `θ'^a (s'²)^b G'^c` of `L'` is `σ` applied to that of `θ^a (s²)^b G^c`. -/
+/-- *Monomial sections of a conjugate CM lattice.* Under the hypotheses of
+{name}`PeriodPair.IsCMLattice.taylorSeries_translatedTheta_eq_map`, the Taylor series at $`0` of the
+monomial section $`\theta'^a (s'^2)^b G'^c` of {lean}`L'` is {lean}`σ` applied to that of
+$`\theta^a (s^2)^b G^c`. -/
 theorem taylorSeries_monomialSection_eq_map (hC : L.IsCMLattice d t a₁) (hd : d % 8 = 7)
     (σ : ℂ ≃+* ℂ) (hσ : σ (cmOmega d) = cmOmega d) (hC' : L'.IsCMLattice d t' (σ a₁))
     (a b c : ℕ) :

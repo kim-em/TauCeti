@@ -8,28 +8,33 @@ module
 public import Mathlib.Analysis.Complex.Exponential
 
 import Mathlib.Analysis.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The quotient `exp L / u` for small `L` and `u` near `1`
+# The quotient $`\exp L / u` for small $`L` and $`u` near $`1`
 
-Mathlib's `Complex.norm_exp_sub_one_le` gives `‖exp L - 1‖ ≤ 2 ‖L‖` for `‖L‖ ≤ 1`. Comparing
-`exp L` with a second number `u` near `1`, relative to `u`, gives
-`‖exp L / u - 1‖ ≤ (2 ‖L‖ + ‖u - 1‖) / (1 - ‖u - 1‖)` for `‖u - 1‖ < 1`. This is the form in which
-a root `exp L` of a product close to `1` is compared with one of the factors.
+Mathlib's {name}`Complex.norm_exp_sub_one_le` gives $`\|\exp L - 1\| \le 2 \|L\|` for
+$`\|L\| \le 1`. Comparing $`\exp L` with a second number $`u` near $`1`, relative to $`u`, gives
+$`\|\exp L / u - 1\| \le (2 \|L\| + \|u - 1\|) / (1 - \|u - 1\|)` for $`\|u - 1\| < 1`. This is the
+form in which a root $`\exp L` of a product close to $`1` is compared with one of the factors.
 
 ## Main results
 
-* `Complex.norm_exp_div_sub_one_le`: for `‖L‖ ≤ 1` and `‖u - 1‖ < 1`,
-  `‖exp L / u - 1‖ ≤ (2 ‖L‖ + ‖u - 1‖) / (1 - ‖u - 1‖)`.
+* {forward}`Complex.norm_exp_div_sub_one_le`: for $`\|L\| \le 1` and $`\|u - 1\| < 1`,
+  $`\|\exp L / u - 1\| \le (2 \|L\| + \|u - 1\|) / (1 - \|u - 1\|)`.
 -/
 
 public section
 
 namespace Complex
 
-/-- **`exp L / u` is near `1` when `L` is small and `u` is near `1`.** For `‖L‖ ≤ 1` and
-`‖u - 1‖ < 1`, `‖exp L / u - 1‖ ≤ (2 ‖L‖ + ‖u - 1‖) / (1 - ‖u - 1‖)`. The numerator bounds
-`‖exp L - u‖` through `Complex.norm_exp_sub_one_le`, the denominator bounds `‖u‖` from below. -/
+/-- *{lean}`exp L / u` is near $`1` when {lean}`L` is small and {lean}`u` is near $`1`.* For
+$`\|L\| \le 1` and $`\|u - 1\| < 1`,
+$`\|\exp L / u - 1\| \le (2 \|L\| + \|u - 1\|) / (1 - \|u - 1\|)`. The numerator bounds
+{lean}`‖exp L - u‖` through {name}`Complex.norm_exp_sub_one_le`, the denominator bounds $`\|u\|`
+from below. -/
 theorem norm_exp_div_sub_one_le {L u : ℂ} (hL : ‖L‖ ≤ 1) (hu : ‖u - 1‖ < 1) :
     ‖exp L / u - 1‖ ≤ (2 * ‖L‖ + ‖u - 1‖) / (1 - ‖u - 1‖) := by
   have hu' : 1 - ‖u - 1‖ ≤ ‖u‖ := by

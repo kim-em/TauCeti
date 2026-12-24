@@ -13,71 +13,82 @@ import TauCeti.Analysis.Complex.AppellHumbert.Deriv
 import TauCeti.Analysis.SpecialFunctions.Elliptic.AdditionTheorem
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.HalfPeriod
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.TranslatedTheta.Division
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cubic section `y θ³` for a normalised pointed lattice
+# The cubic section $`y \theta^3` for a normalised pointed lattice
 
-Let `(Λ, t, a₁)` be a normalised pointed lattice (`PeriodPair.IsNormalizedPointed`), and write
-`σ = L.reducedSigma`, `θ = L.translatedTheta t`, `x (z) = ℘ (z + t) - ℘ (t)` and
-`y (z) = (℘' (z + t) - a₁ x (z)) / 2`, so that `(x (z), y (z))` lies on the curve
-`y² + a₁ x y = x³ + x` for `z + t ∉ Λ`.
+Let $`(\Lambda, t, a_1)` be a normalised pointed lattice ({name}`PeriodPair.IsNormalizedPointed`),
+and write $`\sigma` = {name}`PeriodPair.reducedSigma` of $`L`,
+$`\theta` = {name}`PeriodPair.translatedTheta` of $`L` at $`t`,
+$`x (z) = \mathcal{P} (z + t) - \mathcal{P} (t)` and
+$`y (z) = (\mathcal{P}' (z + t) - a_1 x (z)) / 2`, so that $`(x(z), y(z))` lies on the curve
+$`y^2 + a_1 x y = x^3 + x` for $`z + t \notin \Lambda`.
 
 This file defines the entire degree-three section
-`G (z) = σ (z) (σ' (z) θ (z) - σ (z) (θ' (z) + (a₁ / 2) θ (z)))` (`PeriodPair.cubicSection`) and
-proves:
+$`G (z) = \sigma (z) (\sigma' (z) \theta (z) - \sigma (z) (\theta' (z) + (a_1 / 2) \theta (z)))`
+({forward}`PeriodPair.cubicSection`) and proves:
 
-* `G` is entire (`PeriodPair.differentiable_cubicSection`) and does not vanish at `-t`
-  (`PeriodPair.cubicSection_neg_self_ne_zero`);
-* `G = y θ³` away from `z + t ∈ Λ`
-  (`PeriodPair.IsNormalizedPointed.cubicSection_eq_mul_translatedTheta_cube`);
-* the homogeneous curve equation `G² + a₁ σ² θ G = σ⁶ + σ² θ⁴` on all of `ℂ`
-  (`PeriodPair.IsNormalizedPointed.cubicSection_sq_add`);
-* `G` lies in the degree-three theta space of `θ` as soon as `2 t ∈ Λ`, as `σ' θ - σ θ'` is the
-  Wronskian of theta functions whose data have the same form
-  (`PeriodPair.cubicSection_mem_thetaSpace`);
-* the monomial sections `θ^a (σ²)^b G^c` (`PeriodPair.monomialSection`) are entire, nonvanishing
-  at `-t` when `a = 0` (`PeriodPair.monomialSection_zero_neg_self_ne_zero`), lie in degree
-  `a + 2 b + 3 c` when `2 t ∈ Λ` (`PeriodPair.monomialSection_mem_thetaSpace`), satisfy
-  `θ^a (σ²)^b G^c = θ^(a + 2 b + 3 c) x^b y^c` off `-t + Λ`
-  (`PeriodPair.IsNormalizedPointed.monomialSection_eq_mul_translatedTheta_pow`), have Taylor
-  series `θ^(a + 2 b + 3 c) x^b y^c` at `0`
-  (`PeriodPair.IsNormalizedPointed.taylorSeries_monomialSection`), and expand
-  `θ^m y^e P(x)`
-  (`PeriodPair.IsNormalizedPointed.translatedTheta_pow_mul_translatedY_pow_mul_eval_eq_sum`);
-* the theta space of degree `m` of `θ` is spanned by the monomial sections with `c ≤ 1` and
-  `a + 2 b + 3 c = m` whenever `t ∉ Λ` and `2 * t ∈ Λ`
-  (`PeriodPair.thetaSpace_eq_span_monomialSection`), by
-  induction on `m` from the constants in degree `0` and the line `ℂ θ` in degree `1`
-  (`PeriodPair.thetaSpace_eq_span_translatedTheta`): subtract a multiple of the monomial without
-  `θ`, then divide by `θ` and use that multiplication by `θ` raises the degree
-  (`PeriodPair.mul_translatedTheta_mem_span_monomialSection`);
-* if a continuous `f` is `θ ^ m (P₀(x) + y P₁(x))` off `-t + Λ`, with every term of `P₀`, `y P₁`
-  of degree at most `m`, and the coefficients of `P₀`, `P₁` lie in a subring `S` of `ℂ`, then `f`
-  lies in the `S`-span of these monomial sections
-  (`PeriodPair.IsNormalizedPointed.mem_span_monomialSection_of_coeff_mem`); if `P₁ = 0`, then
-  `f = ∑ᵢ Pᵢ θ ^ (m - 2 i) (σ²)ⁱ`
-  (`PeriodPair.IsNormalizedPointed.eq_sum_monomialSection_of_eq_translatedTheta_pow_mul_eval`).
+* $`G` is entire ({forward}`PeriodPair.differentiable_cubicSection`) and does not vanish at $`-t`
+  ({forward}`PeriodPair.cubicSection_neg_self_ne_zero`);
+* $`G = y \theta^3` away from $`z + t \in \Lambda`
+  ({forward}`PeriodPair.IsNormalizedPointed.cubicSection_eq_mul_translatedTheta_cube`);
+* the homogeneous curve equation $`G^2 + a_1 \sigma^2 \theta G = \sigma^6 + \sigma^2 \theta^4` on
+  all of $`\mathbb{C}` ({forward}`PeriodPair.IsNormalizedPointed.cubicSection_sq_add`);
+* $`G` lies in the degree-three theta space of $`\theta` as soon as $`2 t \in \Lambda`, as
+  $`\sigma' \theta - \sigma \theta'` is the Wronskian of theta functions whose data have the same
+  form ({forward}`PeriodPair.cubicSection_mem_thetaSpace`);
+* the monomial sections $`\theta^a (\sigma^2)^b G^c` ({forward}`PeriodPair.monomialSection`) are
+  entire, nonvanishing at $`-t` when $`a = 0`
+  ({forward}`PeriodPair.monomialSection_zero_neg_self_ne_zero`), lie in degree $`a + 2 b + 3 c` when
+  $`2 t \in \Lambda` ({forward}`PeriodPair.monomialSection_mem_thetaSpace`), satisfy
+  $`\theta^a (\sigma^2)^b G^c = \theta^{a + 2 b + 3 c} x^b y^c` off $`-t + \Lambda`
+  ({forward}`PeriodPair.IsNormalizedPointed.monomialSection_eq_mul_translatedTheta_pow`), have
+  Taylor series $`\theta^{a + 2 b + 3 c} x^b y^c` at $`0`
+  ({forward}`PeriodPair.IsNormalizedPointed.taylorSeries_monomialSection`), and expand
+  $`\theta^m y^e P(x)`
+  ({forward}`PeriodPair.IsNormalizedPointed.translatedTheta_pow_mul_translatedY_pow_mul_eval_eq_sum`);
+* the theta space of degree $`m` of $`\theta` is spanned by the monomial sections with $`c \le 1`
+  and $`a + 2 b + 3 c = m` whenever $`t \notin \Lambda` and $`2 \cdot t \in \Lambda`
+  ({forward}`PeriodPair.thetaSpace_eq_span_monomialSection`), by induction on $`m` from the
+  constants in degree $`0` and the line $`\mathbb{C} \theta` in degree $`1`
+  ({name}`PeriodPair.thetaSpace_eq_span_translatedTheta`): subtract a multiple of the monomial
+  without $`\theta`, then divide by $`\theta` and use that multiplication by $`\theta` raises the
+  degree ({forward}`PeriodPair.mul_translatedTheta_mem_span_monomialSection`);
+* if a continuous $`f` is $`\theta^m (P_0(x) + y P_1(x))` off $`-t + \Lambda`, with every term of
+  $`P_0`, $`y P_1` of degree at most $`m`, and the coefficients of $`P_0`, $`P_1` lie in a subring
+  $`S` of $`\mathbb{C}`, then $`f` lies in the $`S`-span of these monomial sections
+  ({forward}`PeriodPair.IsNormalizedPointed.mem_span_monomialSection_of_coeff_mem`); if $`P_1 = 0`,
+  then $`f = \sum_i P_i \theta^{m - 2 i} (\sigma^2)^i`
+  ({forward}`PeriodPair.IsNormalizedPointed.eq_sum_monomialSection_of_eq_translatedTheta_pow_mul_eval`).
 
 ## References
 
-* The statements follow `New.CMLattice.translatedYThetaCube`,
-  `New.CMLattice.translatedYThetaCube_eq_translatedY_mul_theta_cube`,
-  `New.CMLattice.translatedYThetaCube_sq_add`, `New.CMLattice.monomialSection`,
-  `New.CMLattice.monomialSection_mem`, `New.CMLattice.monomialSection_eq`,
-  `New.CMLattice.monomialSection_neg_t_ne_zero`, `New.CMLattice.sections_zero_le_const`,
-  `New.CMLattice.mul_theta_mem_span_monomialSection`,
-  `New.CMLattice.sections_le_span_monomialSection`, and
-  `New.CMLattice.taylorAtZero_monomialSection_eq` in `Lib/CM/Sigma/ThetaSections.lean`, and
-  `New.CMLattice.theta_pow_mul_eval_eq_sum`, `New.CMLattice.mem_span_monomialSection` (its
-  subring-span step is `PeriodPair.IsNormalizedPointed.mem_span_monomialSection_of_coeff_mem`)
-  and `New.CMLattice.exists_polynomial_of_even` (its sum expansion is
-  `PeriodPair.IsNormalizedPointed.eq_sum_monomialSection_of_eq_translatedTheta_pow_mul_eval`) in
-  `Lib/CM/Integrality/IntegralSections.lean`, of the folder `grh` of
-  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207
-  (Apache 2.0, Copyright 2026 Anthropic, PBC).
-* The Wronskian proof of `PeriodPair.cubicSection_mem_thetaSpace`, and the hypothesis `2 t ∈ Λ` of
-  it and of `PeriodPair.monomialSection_mem_thetaSpace`, are adapted from the closed Tau Ceti pull
-  request https://github.com/TauCetiProject/TauCeti/pull/48472.
+* The statements follow the source's definition translatedYThetaCube, its lemma identifying it with
+  translatedY times the cube of theta, its homogeneous curve equation, the source's monomialSection,
+  its membership lemma for monomial sections, its evaluation lemma for monomial sections, its
+  nonvanishing lemma at $`-t`, its lemma that degree-zero sections are constant, its lemma on
+  multiplication by theta, its lemma that sections lie in the span of monomial sections, and its
+  lemma on the Taylor series at zero of monomial sections in
+  [Lib/CM/Sigma/ThetaSections.lean][ThetaSections], and the source's expansion of theta powers times
+  polynomial evaluations,
+  [`New.CMLattice.mem_span_monomialSection`][IntegralSections-435] (its subring-span step is
+  {forward}`PeriodPair.IsNormalizedPointed.mem_span_monomialSection_of_coeff_mem`) and
+  [`New.CMLattice.exists_polynomial_of_even`][IntegralSections-471] (its sum expansion is
+  {forward}`PeriodPair.IsNormalizedPointed.eq_sum_monomialSection_of_eq_translatedTheta_pow_mul_eval`)
+  in [Lib/CM/Integrality/IntegralSections.lean][IntegralSections], of the folder grh of
+  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207 (Apache
+  2.0, Copyright 2026 Anthropic, PBC).
+* The Wronskian proof of {forward}`PeriodPair.cubicSection_mem_thetaSpace`, and the hypothesis
+  $`2 t \in \Lambda` of it and of {forward}`PeriodPair.monomialSection_mem_thetaSpace`, are adapted
+  from the closed Tau Ceti pull request https://github.com/TauCetiProject/TauCeti/pull/48472.
+
+[ThetaSections]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Sigma/ThetaSections.lean
+[IntegralSections]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Integrality/IntegralSections.lean
+[IntegralSections-435]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Integrality/IntegralSections.lean#L435
+[IntegralSections-471]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Integrality/IntegralSections.lean#L471
 -/
 
 public section
@@ -85,29 +96,31 @@ public section
 namespace PeriodPair
 
 /-- The entire degree-three section
-`G (z) = σ (z) (σ' (z) θ (z) - σ (z) (θ' (z) + (a₁ / 2) θ (z)))`, where `σ = L.reducedSigma` and
-`θ = L.translatedTheta t`. For `L.IsNormalizedPointed t a₁` it equals
-`((℘' (z + t) - a₁ (℘ (z + t) - ℘ (t))) / 2) θ (z)³` for `z + t ∉ Λ`. -/
+$`G (z) = \sigma (z) (\sigma' (z) \theta (z) - \sigma (z) (\theta' (z) + (a_1 / 2) \theta (z)))`,
+where $`\sigma` = {name}`PeriodPair.reducedSigma` of $`L` and $`\theta` =
+{lean}`L.translatedTheta t`. For {lean}`L.IsNormalizedPointed t a₁` it equals
+$`((\mathcal{P}' (z + t) - a_1 (\mathcal{P} (z + t) - \mathcal{P} (t))) / 2) \theta (z)^3` for
+$`z + t \notin \Lambda`. -/
 noncomputable def cubicSection (L : PeriodPair) (t a₁ z : ℂ) : ℂ :=
   L.reducedSigma z *
     (deriv L.reducedSigma z * L.translatedTheta t z -
       L.reducedSigma z * (deriv (L.translatedTheta t) z + a₁ / 2 * L.translatedTheta t z))
 
-/-- Unfolding `PeriodPair.cubicSection`. -/
+/-- Unfolding {name}`PeriodPair.cubicSection`. -/
 theorem cubicSection_def (L : PeriodPair) (t a₁ z : ℂ) :
     L.cubicSection t a₁ z = L.reducedSigma z *
       (deriv L.reducedSigma z * L.translatedTheta t z -
         L.reducedSigma z * (deriv (L.translatedTheta t) z + a₁ / 2 * L.translatedTheta t z)) :=
   (rfl)
 
-/-- `PeriodPair.cubicSection` is entire on `ℂ`. -/
+/-- {name}`PeriodPair.cubicSection` is entire on $`\mathbb{C}`. -/
 @[fun_prop]
 theorem differentiable_cubicSection (L : PeriodPair) (t a₁ : ℂ) :
     Differentiable ℂ (L.cubicSection t a₁) := by
   unfold cubicSection
   fun_prop
 
-/-- For `t ∉ Λ`, `PeriodPair.cubicSection L t a₁` does not vanish at `-t`. -/
+/-- For $`t \notin \Lambda`, {lean}`PeriodPair.cubicSection L t a₁` does not vanish at $`-t`. -/
 theorem cubicSection_neg_self_ne_zero (L : PeriodPair) {t : ℂ} (ht : t ∉ L.lattice) (a₁ : ℂ) :
     L.cubicSection t a₁ (-t) ≠ 0 := by
   have hσt : L.reducedSigma t ≠ 0 := mt L.reducedSigma_eq_zero_iff.mp ht
@@ -116,8 +129,8 @@ theorem cubicSection_neg_self_ne_zero (L : PeriodPair) {t : ℂ} (ht : t ∉ L.l
   rw [cubicSection_def, hθnt, (L.hasDerivAt_translatedTheta_neg_self t).deriv]
   simp [hσt, Complex.exp_ne_zero]
 
-/-- For `2 t ∈ Λ`, `G = L.cubicSection t a₁` lies in the degree-three theta space of
-`θ = L.translatedTheta t`. -/
+/-- For $`2 t \in \Lambda`, $`G` = {lean}`L.cubicSection t a₁` lies in the degree-three theta space
+of $`\theta` = {lean}`L.translatedTheta t`. -/
 theorem cubicSection_mem_thetaSpace (L : PeriodPair) {t : ℂ} (h2t : 2 * t ∈ L.lattice) (a₁ : ℂ) :
     L.cubicSection t a₁ ∈
       (3 • (ZLattice.sigmaSignData L.lattice +
@@ -151,7 +164,9 @@ namespace IsNormalizedPointed
 
 variable {L : PeriodPair} {t a₁ : ℂ}
 
-/-- For `z + t ∉ Λ`, `G (z) = ((℘' (z + t) - a₁ (℘ (z + t) - ℘ (t))) / 2) θ (z)³`. -/
+/-- For $`z + t \notin \Lambda`,
+$`G (z) = ((\mathcal{P}' (z + t) - a_1 (\mathcal{P} (z + t) - \mathcal{P} (t))) / 2) \theta (z)^3`.
+-/
 theorem cubicSection_eq_mul_translatedTheta_cube (h : L.IsNormalizedPointed t a₁) {z : ℂ}
     (hzt : z + t ∉ L.lattice) :
     L.cubicSection t a₁ z =
@@ -177,8 +192,8 @@ theorem cubicSection_eq_mul_translatedTheta_cube (h : L.IsNormalizedPointed t a�
     (deriv (L.translatedTheta t) z + a₁ / 2 * L.translatedTheta t z) *
       h.reducedSigma_sq_eq_mul_translatedTheta_sq hzt
 
-/-- Everywhere on `ℂ`, `G = L.cubicSection t a₁` satisfies the homogeneous curve equation
-`G² + a₁ σ² θ G = σ⁶ + σ² θ⁴`. -/
+/-- Everywhere on $`\mathbb{C}`, $`G` = {lean}`L.cubicSection t a₁` satisfies the homogeneous curve
+equation $`G^2 + a_1 \sigma^2 \theta G = \sigma^6 + \sigma^2 \theta^4`. -/
 theorem cubicSection_sq_add (h : L.IsNormalizedPointed t a₁) (z : ℂ) :
     L.cubicSection t a₁ z ^ 2 +
         a₁ * L.reducedSigma z ^ 2 * L.translatedTheta t z * L.cubicSection t a₁ z =
@@ -204,14 +219,15 @@ theorem cubicSection_sq_add (h : L.IsNormalizedPointed t a₁) (z : ℂ) :
 
 end IsNormalizedPointed
 
-/-! ### Monomial sections `θ^a (σ²)^b G^c` -/
+/-! ### Monomial sections $`\theta^a (\sigma^2)^b G^c` -/
 
-/-- The monomial section `θ^a (σ²)^b G^c` of degree `a + 2 b + 3 c`, where
-`θ = L.translatedTheta t`, `σ = L.reducedSigma`, and `G = L.cubicSection t a₁`. -/
+/-- The monomial section $`\theta^a (\sigma^2)^b G^c` of degree $`a + 2 b + 3 c`, where $`\theta` =
+{lean}`L.translatedTheta t`, $`\sigma` = {name}`PeriodPair.reducedSigma` of $`L`, and $`G` =
+{lean}`L.cubicSection t a₁`. -/
 noncomputable def monomialSection (L : PeriodPair) (t a₁ : ℂ) (a b c : ℕ) (z : ℂ) : ℂ :=
   L.translatedTheta t z ^ a * (L.reducedSigma z ^ 2) ^ b * L.cubicSection t a₁ z ^ c
 
-/-- Entry formula for `PeriodPair.monomialSection`. -/
+/-- Entry formula for {name}`PeriodPair.monomialSection`. -/
 @[simp]
 theorem monomialSection_apply (L : PeriodPair) (t a₁ : ℂ) (a b c : ℕ) (z : ℂ) :
     L.monomialSection t a₁ a b c z =
@@ -219,21 +235,22 @@ theorem monomialSection_apply (L : PeriodPair) (t a₁ : ℂ) (a b c : ℕ) (z :
   -- definitional unfolding of `monomialSection`
   rfl
 
-/-- `PeriodPair.monomialSection` as a product of powers of functions. -/
+/-- {name}`PeriodPair.monomialSection` as a product of powers of functions. -/
 theorem monomialSection_eq_mul_pow (L : PeriodPair) (t a₁ : ℂ) (a b c : ℕ) :
     L.monomialSection t a₁ a b c =
       L.translatedTheta t ^ a * (L.reducedSigma ^ 2) ^ b * L.cubicSection t a₁ ^ c := by
   funext z
   simp [Pi.pow_apply]
 
-/-- Every `PeriodPair.monomialSection` is entire on `ℂ`. -/
+/-- Every {name}`PeriodPair.monomialSection` is entire on $`\mathbb{C}`. -/
 @[fun_prop]
 theorem differentiable_monomialSection (L : PeriodPair) (t a₁ : ℂ) (a b c : ℕ) :
     Differentiable ℂ (L.monomialSection t a₁ a b c) := by
   unfold monomialSection
   fun_prop
 
-/-- For `t ∉ Λ`, every monomial section with `a = 0` (`(σ²)^b G^c`) is nonzero at `-t`. -/
+/-- For $`t \notin \Lambda`, every monomial section with $`a = 0` ($`(\sigma^2)^b G^c`) is nonzero
+at $`-t`. -/
 theorem monomialSection_zero_neg_self_ne_zero (L : PeriodPair) {t : ℂ} (ht : t ∉ L.lattice)
     (a₁ : ℂ) (b c : ℕ) : L.monomialSection t a₁ 0 b c (-t) ≠ 0 := by
   have hσ : L.reducedSigma (-t) ≠ 0 :=
@@ -242,8 +259,9 @@ theorem monomialSection_zero_neg_self_ne_zero (L : PeriodPair) {t : ℂ} (ht : t
   exact mul_ne_zero (pow_ne_zero b (pow_ne_zero 2 hσ))
     (pow_ne_zero c (L.cubicSection_neg_self_ne_zero ht a₁))
 
-/-- Multiplication by `θ = L.translatedTheta t` maps the span of the monomial sections with
-`c ≤ 1` and `a + 2 b + 3 c = m` into the span of those with `a + 2 b + 3 c = m + 1`. -/
+/-- Multiplication by $`\theta` = {name}`PeriodPair.translatedTheta` of $`L` and $`t` maps the span
+of the monomial sections with $`c \le 1` and $`a + 2 b + 3 c = m` into the span of those with
+$`a + 2 b + 3 c = m + 1`. -/
 theorem mul_translatedTheta_mem_span_monomialSection (L : PeriodPair) {t a₁ : ℂ} {m : ℕ}
     {q : ℂ → ℂ} (hq : q ∈ Submodule.span ℂ {f | ∃ a b c : ℕ, c ≤ 1 ∧ a + 2 * b + 3 * c = m ∧
       L.monomialSection t a₁ a b c = f}) :
@@ -256,8 +274,9 @@ theorem mul_translatedTheta_mem_span_monomialSection (L : PeriodPair) {t a₁ : 
   simp only [LinearMap.mulRight_apply, monomialSection_eq_mul_pow, pow_succ]
   ring
 
-/-- For `2 t ∈ Λ`, every monomial section `θ^a (σ²)^b G^c` lies in the theta space of degree
-`a + 2 b + 3 c` for `θ = L.translatedTheta t`. -/
+/-- For $`2 t \in \Lambda`, every monomial section $`\theta^a (\sigma^2)^b G^c` lies in the theta
+space of degree $`a + 2 b + 3 c` for $`\theta` = {name}`PeriodPair.translatedTheta` of $`L` and
+$`t`. -/
 theorem monomialSection_mem_thetaSpace (L : PeriodPair) {t : ℂ} (h2t : 2 * t ∈ L.lattice)
     (a₁ : ℂ) (a b c : ℕ) :
     L.monomialSection t a₁ a b c ∈
@@ -285,7 +304,7 @@ namespace IsNormalizedPointed
 
 variable {L : PeriodPair} {t a₁ : ℂ}
 
-/-- For `z + t ∉ Λ`, `θ^a (σ²)^b G^c = θ^(a + 2 b + 3 c) x^b y^c`. -/
+/-- For $`z + t \notin \Lambda`, $`\theta^a (\sigma^2)^b G^c = \theta^{a + 2 b + 3 c} x^b y^c`. -/
 theorem monomialSection_eq_mul_translatedTheta_pow (h : L.IsNormalizedPointed t a₁)
     (a b c : ℕ) {z : ℂ} (hzt : z + t ∉ L.lattice) :
     L.monomialSection t a₁ a b c z =
@@ -295,8 +314,9 @@ theorem monomialSection_eq_mul_translatedTheta_pow (h : L.IsNormalizedPointed t 
     h.cubicSection_eq_mul_translatedTheta_cube hzt, ← translatedX_apply, ← translatedY_apply]
   ring
 
-/-- The Taylor series at `0` of the monomial section `θ^a (σ²)^b G^c` is
-`θ^(a + 2 b + 3 c) x^b y^c`, computed from the Taylor series of `θ`, `x` and `y` at `0`. -/
+/-- The Taylor series at $`0` of the monomial section $`\theta^a (\sigma^2)^b G^c` is
+$`\theta^{a + 2 b + 3 c} x^b y^c`, computed from the Taylor series of $`\theta`, $`x` and $`y` at
+$`0`. -/
 theorem taylorSeries_monomialSection (h : L.IsNormalizedPointed t a₁) (a b c : ℕ) :
     TauCeti.taylorSeries (L.monomialSection t a₁ a b c) 0 =
       TauCeti.taylorSeries (L.translatedTheta t) 0 ^ (a + 2 * b + 3 * c) *
@@ -315,9 +335,10 @@ theorem taylorSeries_monomialSection (h : L.IsNormalizedPointed t a₁) (a b c :
     (hy.pow c)), TauCeti.taylorSeries_mul (hx.pow b) (hy.pow c), TauCeti.taylorSeries_pow hθ,
     TauCeti.taylorSeries_pow hx, TauCeti.taylorSeries_pow hy]
 
-/-- For a polynomial `P` whose supported exponents `i` satisfy `2 i + 3 e ≤ m`,
-`θ(z)^m y(z)^e P(x(z))` expands as
-`∑ i ∈ P.support, P.coeff i * monomialSection (m - 2i - 3e) i e z` off `-t + Λ`. -/
+/-- For a polynomial {lean}`P` whose supported exponents $`i` satisfy $`2 i + 3 e \le m`,
+$`\theta(z)^m y(z)^e P(x(z))` expands as
+{lean}`∑ i ∈ P.support, P.coeff i * L.monomialSection t a₁ (m - 2 * i - 3 * e) i e z` off
+$`-t + \Lambda`. -/
 theorem translatedTheta_pow_mul_translatedY_pow_mul_eval_eq_sum
     (h : L.IsNormalizedPointed t a₁) {P : Polynomial ℂ} {m e : ℕ}
     (hP : ∀ i : ℕ, P.coeff i ≠ 0 → 2 * i + 3 * e ≤ m) {z : ℂ} (hzt : z + t ∉ L.lattice) :
@@ -330,9 +351,10 @@ theorem translatedTheta_pow_mul_translatedY_pow_mul_eval_eq_sum
   rw [h.monomialSection_eq_mul_translatedTheta_pow _ i e hzt, hdeg]
   ring
 
-/-- **Expansion in monomial sections over a subring.** If a continuous `f` is
-`θ ^ m (P₀(x) + y P₁(x))` off `t + Λ` with terms of degree `≤ m` and coefficients in a subring `S`,
-then `f` is in the `S`-span of the monomial sections `θ^a (σ²)^b G^c` of degree `m`. -/
+/-- *Expansion in monomial sections over a subring.* If a continuous {lean}`f` is
+$`\theta^m (P_0(x) + y P_1(x))` off $`t + \Lambda` with terms of degree $`\le m` and coefficients in
+a subring {lean}`S`, then {lean}`f` is in the {lean}`S`-span of the monomial sections
+$`\theta^a (\sigma^2)^b G^c` of degree {lean}`m`. -/
 theorem mem_span_monomialSection_of_coeff_mem (h : L.IsNormalizedPointed t a₁) {m : ℕ}
     {f : ℂ → ℂ} (hf : Continuous f) {S : Subring ℂ} {P₀ P₁ : Polynomial ℂ}
     (hP₀ : ∀ i, P₀.coeff i ≠ 0 → 2 * i ≤ m) (hP₁ : ∀ i, P₁.coeff i ≠ 0 → 2 * i + 3 ≤ m)
@@ -365,9 +387,10 @@ theorem mem_span_monomialSection_of_coeff_mem (h : L.IsNormalizedPointed t a₁)
   exact hfg ▸ add_mem (hg zero_le_one (by simpa using hP₀) hS₀)
     (hg le_rfl (by simpa using hP₁) hS₁)
 
-/-- **Expansion of theta functions without a `y` term.** If a continuous `f` is `θ ^ m P(x)` off
-`t + Λ`, where `x = L.translatedX t` and every term `x ^ i` of `P` has `2 i ≤ m` (as for even
-theta functions), then `f = ∑ᵢ Pᵢ θ ^ (m - 2 i) (σ²)ⁱ`, the sum being over `i ≤ m / 2`. -/
+/-- *Expansion of theta functions without a $`y` term.* If a continuous {lean}`f` is
+$`\theta^m P(x)` off $`t + \Lambda`, where $`x` = {lean}`L.translatedX t` and every term $`x^i` of
+{lean}`P` has $`2 i \le m` (as for even theta functions), then
+$`f = \sum_i P_i \theta^{m - 2 i} (\sigma^2)^i`, the sum being over $`i \le m / 2`. -/
 theorem eq_sum_monomialSection_of_eq_translatedTheta_pow_mul_eval
     (h : L.IsNormalizedPointed t a₁) {m : ℕ} {f : ℂ → ℂ} (hf : Continuous f) {P : Polynomial ℂ}
     (hP : ∀ i, P.coeff i ≠ 0 → 2 * i ≤ m)
@@ -391,9 +414,10 @@ theorem eq_sum_monomialSection_of_eq_translatedTheta_pow_mul_eval
 
 end IsNormalizedPointed
 
-/-- **Spanning by monomials.** For any nonzero half-period `t` (`t ∉ Λ`, `2 * t ∈ Λ`) and any
-`a₁ : ℂ`, the theta space of degree `m` of `θ = L.translatedTheta t` is spanned by the monomial
-sections `θ^a (σ²)^b G^c` with `c ≤ 1` and `a + 2 b + 3 c = m`. -/
+/-- *Spanning by monomials.* For any nonzero half-period {lean}`t` ($`t \notin \Lambda`,
+$`2 \cdot t \in \Lambda`) and any $`a_1 : \mathbb{C}`, the theta space of degree {lean}`m` of
+$`\theta` = {lean}`L.translatedTheta t` is spanned by the monomial sections
+$`\theta^a (\sigma^2)^b G^c` with $`c \le 1` and $`a + 2 b + 3 c = m`. -/
 theorem thetaSpace_eq_span_monomialSection (L : PeriodPair) {t : ℂ} (ht : t ∉ L.lattice)
     (h2t : 2 * t ∈ L.lattice) (a₁ : ℂ) (m : ℕ) :
     (m • (ZLattice.sigmaSignData L.lattice + TauCeti.AppellHumbertData.ofAddChar

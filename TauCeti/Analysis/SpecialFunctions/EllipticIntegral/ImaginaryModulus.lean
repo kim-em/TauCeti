@@ -7,24 +7,28 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Gauss
 import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Trigonometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The imaginary-modulus transformation
 
-The real integral with radicand `1 + c² sin² θ` reduces to the complete integral
-`legendreK` at the real modulus `c / √(1 + c²)`. This modulus always has square less
-than one, so the transformation evaluates a convergent integral without introducing a
-complex-valued extension of `legendreK`.
+The real integral with radicand $`1 + c^2 \sin^2 \theta` reduces to the complete integral
+{forward_lean (ns := TauCeti.Real)}`legendreK` at the real modulus $`c / \sqrt{1 + c^2}`. This
+modulus always has square less than one, so the transformation evaluates a convergent integral
+without introducing a complex-valued extension of {forward_lean (ns := TauCeti.Real)}`legendreK`.
 
-The proof uses symmetry and homogeneity of the AGM integral. This is the real-integral
-counterpart of Bastiaan J Braams' `Carlson.legendreK_imaginary_modulus` in
-`Carlson/Elliptic/CompleteK.lean` of `bjbraams/lean-codes` (Apache-2.0), which instead
-uses the symmetric integral `R_K`.
+The proof uses symmetry and homogeneity of the AGM integral. This is the real-integral counterpart
+of Bastiaan J Braams' lemma on Legendre's $`K` at imaginary modulus
+(Carlson.legendreK\_imaginary\_modulus) in the file Carlson/Elliptic/CompleteK.lean of
+[bjbraams/lean-codes](https://github.com/bjbraams/lean-codes) (Apache-2.0), which instead uses the
+symmetric integral $`R_K`.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §19.7.5, <https://dlmf.nist.gov/19.7.E5>.
-* B. C. Carlson, *Special Functions of Applied Mathematics*, Academic Press, 1977,
+* NIST _Digital Library of Mathematical Functions_, §19.7.5, {url}`https://dlmf.nist.gov/19.7.E5`.
+* B. C. Carlson, _Special Functions of Applied Mathematics_, Academic Press, 1977,
   Exercise 6.10-5.
 -/
 
@@ -48,9 +52,9 @@ theorem intervalIntegrable_one_add_mul_sin_sq_rpow_neg_half (c a b : ℝ) :
     exact ne_of_gt (by positivity)
   exact hcont.intervalIntegrable a b
 
-/-- **Imaginary-modulus transformation** (DLMF 19.7.5): the complete first-kind integral
-with radicand `1 + c² sin² θ` is `K(c / √(1 + c²)) / √(1 + c²)`.
-The integral converges for every real `c`. -/
+/-- *Imaginary-modulus transformation* (DLMF 19.7.5): the complete first-kind integral
+with radicand $`1 + c^2 \sin^2 \theta` is $`K(c / \sqrt{1 + c^2}) / \sqrt{1 + c^2}`.
+The integral converges for every real {lean}`c`. -/
 theorem integral_one_add_mul_sin_sq_rpow_neg_half_eq_legendreK_div_sqrt (c : ℝ) :
     (∫ θ in (0 : ℝ)..π / 2, (1 + c ^ 2 * sin θ ^ 2) ^ (-1 / 2 : ℝ)) =
       legendreK (c / √(1 + c ^ 2)) / √(1 + c ^ 2) := by

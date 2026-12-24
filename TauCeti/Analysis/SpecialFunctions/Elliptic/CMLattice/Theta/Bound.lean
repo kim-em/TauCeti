@@ -9,39 +9,49 @@ public import TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Basic
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.TranslatedTheta.Basic
 import TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Finite
 import TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform bounds for translated theta functions of CM lattices
 
-The translated theta function `PeriodPair.translatedTheta L t` of a period pair `L` and a point
-`t ∈ ℂ` is the normalised twisted translate of the reduced sigma function `L.reducedSigma` by `t`.
-Using its invariance under changes of period basis and lattice translates of `t` and its
-uniform bound over the torsion points of finitely many lattices
-(`PeriodPair.exists_norm_twistedTranslate_translatedTheta_le_of_finite`, in
-`Weierstrass/TranslatedTheta/Basic.lean`), this file shows that at a CM point it depends only on the
-lattice. For a fixed multiplier order and `d ≡ 7 mod 8`, only finitely many normalised lattices
-occur. For squarefree `d`, one can instead bound the values on one representative of each
-homothety class, with no normalisation or congruence hypothesis.
+The translated theta function {forward_lean}`PeriodPair.translatedTheta L t` of a period pair $`L`
+and a point $`t \in \mathbb{C}` is the normalised twisted translate of the reduced sigma function
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.ReducedSigma")}`PeriodPair.reducedSigma`
+of $`L` by $`t`. Using its invariance under changes of period basis and lattice translates of $`t`
+and its uniform bound over the torsion points of finitely many lattices
+({name}`PeriodPair.exists_norm_twistedTranslate_translatedTheta_le_of_finite`, in
+{module}`TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.TranslatedTheta.Basic`), this file
+shows that at a CM point it depends only on the lattice. For a fixed multiplier order and
+$`d \equiv 7 \pmod 8`, only finitely many normalised lattices occur. For squarefree $`d`, one can
+instead bound the values on one representative of each homothety class, with no normalisation or
+congruence hypothesis.
 
 ## Main results
 
-* `PeriodPair.IsCMPoint.translatedTheta_eq_of_lattice_eq`: for `d ≡ 7 mod 8`, the translated theta
-  function at a CM point depends only on the underlying lattice.
-* `PeriodPair.exists_norm_twistedTranslate_translatedTheta_le_of_leftOrder_eq`: for `d ≡ 7 mod 8`
-  and multiplier order `ℤ[ω]`, the norms of the translated values at zero are bounded uniformly
-  in the normalised CM lattice and the translation point.
-* `PeriodPair.exists_norm_twistedTranslate_translatedTheta_le`: for squarefree `d`, the same bound
-  holds over all lattices stable under `ω` and all `N`-torsion base points for fixed `N ≠ 0`.
+* {forward}`PeriodPair.IsCMPoint.translatedTheta_eq_of_lattice_eq`: for $`d \equiv 7 \pmod 8`, the
+  translated theta function at a CM point depends only on the underlying lattice.
+* {forward}`PeriodPair.exists_norm_twistedTranslate_translatedTheta_le_of_leftOrder_eq`: for
+  $`d \equiv 7 \pmod 8` and multiplier order $`\mathbb{Z}[\omega]`, the norms of the translated
+  values at zero are bounded uniformly in the normalised CM lattice and the translation point.
+* {forward}`PeriodPair.exists_norm_twistedTranslate_translatedTheta_le`: for squarefree $`d`, the
+  same bound holds over all lattices stable under $`\omega` and all $`N`-torsion base points for
+  fixed $`N \ne 0`.
 
 ## Provenance
 
-`PeriodPair.IsCMPoint.translatedTheta_eq_of_lattice_eq` and
-`PeriodPair.exists_norm_twistedTranslate_translatedTheta_le` are adapted from
-`New.CMLattice.theta_eq_of_latticeModule_eq` and
-`New.CMLattice.exists_norm_twistedTranslate_theta_le` (file `grh/src/Lib/CM/FiniteLattices.lean`)
-in grh-lean (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026
-Anthropic, PBC). The fixed-order bound without squarefreeness is stated in greater generality
-here; the squarefree bound also drops the normalisation of the lattice.
+{forward}`PeriodPair.IsCMPoint.translatedTheta_eq_of_lattice_eq` and
+{forward}`PeriodPair.exists_norm_twistedTranslate_translatedTheta_le` are adapted from
+the source's lemma that the theta function depends only on the lattice module and
+the source's uniform bound on the norms of twisted translates of the theta function (file
+[grh/src/Lib/CM/FiniteLattices.lean][FiniteLattices]) in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC). The fixed-order bound without squarefreeness is stated in greater generality here;
+the squarefree bound also drops the normalisation of the lattice.
+
+[FiniteLattices]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/FiniteLattices.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -51,8 +61,10 @@ open scoped Real ComplexConjugate
 
 namespace PeriodPair
 
-/-- For `d ≡ 7 mod 8`, the translated theta function at a CM point depends only on the underlying
-lattice: the CM point is unique modulo the lattice (`PeriodPair.IsCMPoint.sub_mem_lattice`). -/
+/-- For $`d \equiv 7 \pmod 8`, the translated theta function at a CM point depends only on the
+underlying lattice: the CM point is unique modulo the lattice
+({name}`PeriodPair.IsCMPoint.sub_mem_lattice`).
+-/
 theorem IsCMPoint.translatedTheta_eq_of_lattice_eq {d : ℕ} (hd : d % 8 = 7)
     {L L' : PeriodPair} {t t' : ℂ} (h : L.IsCMPoint d t) (h' : L'.IsCMPoint d t')
     (hL : L.lattice = L'.lattice) : L.translatedTheta t = L'.translatedTheta t' :=
@@ -60,9 +72,10 @@ theorem IsCMPoint.translatedTheta_eq_of_lattice_eq {d : ℕ} (hd : d % 8 = 7)
 
 /-! ### Uniform archimedean bounds -/
 
-/-- **Uniform bound for CM lattices of a fixed multiplier order.** For `d ≡ 7 mod 8`, the values
-`‖(T_u (L.translatedTheta t))(0)‖` are bounded uniformly over all normalised CM lattices
-`(L, t, a₁)` whose multiplier order is the quadratic order of discriminant `-d` and all `u ∈ ℂ`. -/
+/-- *Uniform bound for CM lattices of a fixed multiplier order.* For $`d \equiv 7 \pmod 8`, the
+values $`\|T_u(\operatorname{translatedTheta}(L, t))(0)\|` are bounded uniformly over all normalised
+CM lattices $`(L, t, a_1)` whose multiplier order is the quadratic order of discriminant $`-d` and
+all $`u \in \mathbb{C}`. -/
 theorem exists_norm_twistedTranslate_translatedTheta_le_of_leftOrder_eq {d : ℕ} (hd : d % 8 = 7)
     {hD : (-d : ℤ) % 4 = 0 ∨ (-d : ℤ) % 4 = 1} :
     ∃ M : ℝ, ∀ (L : PeriodPair) (t a₁ : ℂ), L.IsCMLattice d t a₁ →
@@ -75,10 +88,11 @@ theorem exists_norm_twistedTranslate_translatedTheta_le_of_leftOrder_eq {d : ℕ
   exact ⟨M, fun L t a₁ hL hord u ↦
     hM L t ⟨L, t, a₁, hL, rfl, hord⟩ (by simpa using hL.isNormalizedPointed.two_mul_mem) u⟩
 
-/-- **Uniform bound for CM lattices.** For squarefree `d`, the values
-`‖(T_u (L.translatedTheta t))(0)‖` are bounded uniformly over all lattices stable under
-`ω = (1 + √(-d)) / 2`, all base points `t` with `(N : ℂ) * t ∈ L.lattice` for a fixed
-`N ≠ 0`, and all `u ∈ ℂ`. -/
+/-- *Uniform bound for CM lattices.* For squarefree {lean}`d`, the values
+$`\|T_u(\operatorname{translatedTheta}(L, t))(0)\|` are bounded uniformly over all lattices stable
+under $`\omega = (1 + \sqrt{-d}) / 2`, all base points $`t` with
+{lean}`∀ (L : PeriodPair) (t : ℂ), (N : ℂ) * t ∈ L.lattice → True` for a fixed $`N \ne 0`, and all
+$`u \in \mathbb{C}`. -/
 theorem exists_norm_twistedTranslate_translatedTheta_le {d : ℕ} (hs : Squarefree d)
     {N : ℕ} (hN : N ≠ 0) :
     ∃ M : ℝ, ∀ (L : PeriodPair) (t : ℂ),

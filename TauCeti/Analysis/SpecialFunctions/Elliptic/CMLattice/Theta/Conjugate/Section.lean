@@ -9,73 +9,89 @@ public import TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.GaloisConjuga
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Theta.CubicSection
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Theta.Isogeny.Pullback
 import TauCeti.RingTheory.PowerSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of a Galois conjugate normalised pointed lattice
 
-Let `σ` be a field automorphism of `ℂ` and let `(L, t, a₁)`, `(L', t', σ a₁)` be normalised pointed
-lattices. We use the following notation for `L`, and the same letters with a prime for `L'` (with
-`t'` and `σ a₁` in place of `t` and `a₁`):
+Let $`\sigma` be a field automorphism of $`\mathbb{C}` and let $`(L, t, a_1)`,
+$`(L', t', \sigma a_1)` be normalised pointed lattices. We use the following notation for $`L`, and
+the same letters with a prime for $`L'` (with $`t'` and $`\sigma a_1` in place of $`t` and $`a_1`):
 
-* `Λ = L.lattice`;
-* `θ = L.translatedTheta t`, the translated theta function;
-* `s = L.reducedSigma`, the reduced sigma function, so `s²` is the section `L.reducedSigma ^ 2`;
-* `G = L.cubicSection t a₁`, the cubic section;
-* `x = L.translatedX t` and `y = L.translatedY t a₁`, the translated Weierstrass coordinates.
+* $`\Lambda` is {name}`PeriodPair.lattice` of $`L`;
+* $`\theta` is {name}`PeriodPair.translatedTheta` of $`L` at $`t`, the translated theta function;
+* $`s` is {name}`PeriodPair.reducedSigma` of $`L`, the reduced sigma function, so $`s^2` is the
+  section {name}`PeriodPair.reducedSigma` of $`L`, squared;
+* $`G` is {name}`PeriodPair.cubicSection` of $`L` at $`t` and $`a_1`, the cubic section;
+* $`x` is {name}`PeriodPair.translatedX` of $`L` at $`t` and $`y` is
+  {name}`PeriodPair.translatedY` of $`L` at $`t` and $`a_1`, the translated Weierstrass
+  coordinates.
 
-For a power series `F` write `σ(F)` for `F` with `σ` applied to its coefficients
-(`PowerSeries.map`), and let `Q = θ' · σ(θ)⁻¹` be the quotient of the Taylor series at `0` (the
-series of `θ` has constant term `1`, so `σ(θ)` is invertible).
+For a power series $`F` write $`\sigma(F)` for $`F` with $`\sigma` applied to its coefficients
+({name}`PowerSeries.map`), and let $`Q = \theta' \cdot \sigma(\theta)^{-1}` be the quotient of the
+Taylor series at $`0` (the series of $`\theta` has constant term $`1`, so $`\sigma(\theta)` is
+invertible).
 
-* `PeriodPair.IsNormalizedPointed.taylorSeries_monomialSection_eq_pow_mul_map`: the Taylor series
-  of the monomial section `θ'^a (s'²)^b G'^c` of `L'` is `Q^(a + 2 b + 3 c)` times `σ` applied to
-  that of `θ^a (s²)^b G^c`.
-* `PeriodPair.IsNormalizedPointed.exists_conjugate_point`: for every `z` there are `u` and
-  `μ ≠ 0`, with `u = t` when `θ'(z) = 0`, such that the values at `z` of `θ'`, `s'²` and `G'` are
-  `μ`, `μ²`, `μ³` times the images under `σ` of the values at `u` of `θ`, `s²` and `G`.
-* `PeriodPair.IsNormalizedPointed.exists_conjugate_section`: for the same `u` and `μ`, every theta
-  function `f` of degree `m` of `L` has a theta function `g` of degree `m` of `L'` with Taylor
-  series `Q^m σ(f)` and `g(z) = μ^m σ(f(u))`.
+* {forward}`PeriodPair.IsNormalizedPointed.taylorSeries_monomialSection_eq_pow_mul_map`: the Taylor
+  series of the monomial section $`\theta'^a (s'^2)^b G'^c` of $`L'` is $`Q^{a + 2 b + 3 c}` times
+  $`\sigma` applied to that of $`\theta^a (s^2)^b G^c`.
+* {forward}`PeriodPair.IsNormalizedPointed.exists_conjugate_point`: for every $`z` there are $`u`
+  and $`\mu \ne 0`, with $`u = t` when $`\theta'(z) = 0`, such that the values at $`z` of
+  $`\theta'`, $`s'^2` and $`G'` are $`\mu`, $`\mu^2`, $`\mu^3` times the images under $`\sigma` of
+  the values at $`u` of $`\theta`, $`s^2` and $`G`.
+* {forward}`PeriodPair.IsNormalizedPointed.exists_conjugate_section`: for the same $`u` and $`\mu`,
+  every theta function $`f` of degree $`m` of $`L` has a theta function $`g` of degree $`m` of $`L'`
+  with Taylor series $`Q^m \sigma(f)` and $`g(z) = \mu^m \sigma(f(u))`.
 
-The point `u` comes from uniformisation: the point `(x'(z), y'(z))` of the curve
-`Y² + σ(a₁) X Y = X³ + X` pulled back by `σ` lies on `Y² + a₁ X Y = X³ + X`, so it is
-`(x(u), y(u))` for some `u`.
+The point $`u` comes from uniformisation: the point $`(x'(z), y'(z))` of the curve
+$`Y^2 + \sigma(a_1) X Y = X^3 + X` pulled back by $`\sigma` lies on $`Y^2 + a_1 X Y = X^3 + X`, so
+it is $`(x(u), y(u))` for some $`u`.
 
 ## Transport of isogenies
 
-This part involves four lattices, so instead of the notation above we write `θ_P` for the
-translated theta function of a pointed lattice `P` at its point and `s_P` for its reduced sigma
-function. For CM lattices `(L, t, a₁)` and `(M, r, b₁)` for `d ≡ 7 mod 8`, an isogeny `z ↦ a z` of
-degree `N` from `L` to `M`, and normalised pointed lattices `(L', t', σ a₁)` and `(M', r', σ b₁)`:
+This part involves four lattices, so instead of the notation above we write $`\theta_P` for the
+translated theta function of a pointed lattice $`P` at its point and $`s_P` for its reduced sigma
+function. For CM lattices $`(L, t, a_1)` and $`(M, r, b_1)` for $`d \equiv 7 \pmod 8`, an isogeny
+$`z \mapsto a z` of degree $`N` from $`L` to $`M`, and normalised pointed lattices
+$`(L', t', \sigma a_1)` and $`(M', r', \sigma b_1)`:
 
-* `PeriodPair.IsCMLattice.exists_conjugate_isogeny_sections`: the transports `A`, `B` to `L'` of
-  the theta functions `z ↦ s_M(a z)²` and `z ↦ θ_M(a z)` of `L` satisfy
-  `A(z) θ_{M'}(σ(a) z)² = s_{M'}(σ(a) z)² B(z)²`.
-* `PeriodPair.IsCMLattice.conjugate_mul_mem`: multiplication by `σ a` maps `L'.lattice` into
-  `M'.lattice`.
-* `PeriodPair.IsCMLattice.mul_mem_of_conjugate_mul_mem`: if `σ a * t' ∈ M'.lattice`, then
-  `a * t ∈ M.lattice`.
+* {forward}`PeriodPair.IsCMLattice.exists_conjugate_isogeny_sections`: the transports $`A`, $`B` to
+  $`L'` of the theta functions $`z \mapsto s_M(a z)^2` and $`z \mapsto \theta_M(a z)` of $`L`
+  satisfy $`A(z) \theta_{M'}(\sigma(a) z)^2 = s_{M'}(\sigma(a) z)^2 B(z)^2`.
+* {forward}`PeriodPair.IsCMLattice.conjugate_mul_mem`: multiplication by $`\sigma a` maps
+  {name}`PeriodPair.lattice` of $`L'` into {name}`PeriodPair.lattice` of $`M'`.
+* {forward}`PeriodPair.IsCMLattice.mul_mem_of_conjugate_mul_mem`: if $`\sigma(a) t'` lies in
+  {name}`PeriodPair.lattice` of $`M'`, then $`a t` lies in {name}`PeriodPair.lattice` of $`M`.
 
 ## References
 
-* Ported from `New.taylorAtZero_monomialSection`, `New.exists_conjugate_factor_of_mem`,
-  `New.exists_conjugate_point_of_notMem`, `New.exists_conjugate_point`,
-  `New.exists_conjugate_section`, `New.exists_conj_isogeny_sections`,
-  `New.conj_isogeny_mul_mem_lattice` and `New.mul_t_mem_of_conj_isogeny_mul_t_mem` in
-  `src/Lib/CM/ConjugateCurve.lean` of https://github.com/leanprover-community/riemann-hypothesis
-  at `bc0e48a9c6` (Apache 2.0, descended from https://github.com/lsernau/grh-lean), stated for
-  `PeriodPair.IsNormalizedPointed` and `PeriodPair.IsCMLattice` with the uniformisation
-  `PeriodPair.IsNormalizedPointed.weierstrassPointEquiv` in place of the source's
-  `exists_weierstrassP_eq_of_cubic`, and for every field automorphism `σ` of `ℂ` rather than
-  those fixing `ℚ(√-d)`.
+* Ported from the source's lemma on the Taylor series at zero of monomial sections, its existence
+  lemma for conjugate factors at lattice points, its existence lemma for conjugate points off the
+  lattice, its existence lemma for conjugate points, its existence lemma for conjugate sections, its
+  existence lemma for conjugate isogeny sections, its lemma that conjugate isogenies map lattices
+  into lattices and its lemma deducing that the isogeny maps the point into the lattice from the
+  same statement for the conjugate isogeny in [src/Lib/CM/ConjugateCurve.lean][ConjugateCurve] of
+  https://github.com/leanprover-community/riemann-hypothesis at
+  [bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+  https://github.com/lsernau/grh-lean), stated for {name}`PeriodPair.IsNormalizedPointed` and
+  {name}`PeriodPair.IsCMLattice` with the uniformisation
+  {name}`PeriodPair.IsNormalizedPointed.weierstrassPointEquiv` in place of the source's existence
+  lemma for a Weierstrass $`\wp` parametrisation of points of a cubic, and for every field
+  automorphism $`\sigma` of $`\mathbb{C}` rather than those fixing $`\mathbb{Q}(\sqrt{-}d)`.
+
+[ConjugateCurve]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/CM/ConjugateCurve.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
 
 open TauCeti WeierstrassCurve
 
-/-- For `t ∉ L.lattice`, the Taylor series at `0` of `θ = L.translatedTheta t`, with a ring hom `σ`
-applied to its coefficients, has constant term `1`, so it cancels against its inverse. -/
+/-- For {lean}`t ∉ L.lattice`, the Taylor series at $`0` of $`\theta`, that is
+{lean}`L.translatedTheta t`, with a ring hom {lean}`σ` applied to its coefficients, has constant
+term $`1`, so it cancels against its inverse. -/
 theorem PeriodPair.inv_map_taylorSeries_translatedTheta_mul_cancel (L : PeriodPair) {t : ℂ}
     (ht : t ∉ L.lattice) (σ : ℂ →+* ℂ) :
     (PowerSeries.map σ (taylorSeries (L.translatedTheta t) 0))⁻¹ *
@@ -90,12 +106,13 @@ namespace PeriodPair.IsNormalizedPointed
 
 variable {L L' : PeriodPair} {t t' a₁ : ℂ}
 
-/-- **Conjugate monomial sections.** If `(L, t, a₁)` and `(L', t', σ a₁)` are normalised pointed
-lattices, the Taylor series at `0` of the monomial section `θ'^a (s'²)^b G'^c` of `L'` is
-`Q^(a + 2 b + 3 c)` times `σ` applied to the Taylor series of `θ^a (s²)^b G^c`, where
-`Q = θ' · σ(θ)⁻¹` is the quotient of the Taylor series of the two translated theta functions.
-Here `θ`, `s` and `G` are the translated theta function, the reduced sigma function and the cubic
-section of `L`, and the primed letters are those of `L'`. -/
+/-- *Conjugate monomial sections.* If $`(L, t, a_1)` and {lean}`(L', t', σ a₁)` are normalised
+pointed lattices, the Taylor series at $`0` of the monomial section $`\theta'^a (s'^2)^b G'^c` of
+{lean}`L'` is $`Q^{a + 2 b + 3 c}` times {lean}`σ` applied to the Taylor series of
+$`\theta^a (s^2)^b G^c`, where $`Q = \theta' \cdot \sigma(\theta)^{-1}` is the quotient of the
+Taylor series of the two translated theta functions. Here $`\theta`, $`s` and {name}`G` are the
+translated theta function, the reduced sigma function and the cubic section of {lean}`L`, and the
+primed letters are those of {lean}`L'`. -/
 theorem taylorSeries_monomialSection_eq_pow_mul_map (h : L.IsNormalizedPointed t a₁) (σ : ℂ →+* ℂ)
     (h' : L'.IsNormalizedPointed t' (σ a₁)) (a b c : ℕ) :
     taylorSeries (L'.monomialSection t' (σ a₁) a b c) 0 =
@@ -108,9 +125,10 @@ theorem taylorSeries_monomialSection_eq_pow_mul_map (h : L.IsNormalizedPointed t
       from fun _ _ _ _ _ ↦ by ring,
     L.inv_map_taylorSeries_translatedTheta_mul_cancel h.notMem, one_pow, mul_one]
 
-/-- The case `θ'(z) = 0` of `exists_conjugate_point`: the values at `z` of `θ'`, `s'²` and `G'`
-(the translated theta function, the square of the reduced sigma function and the cubic section of
-`L'`) are `μ`, `μ²`, `μ³` times the images under `σ` of the values at `t` of those of `L`. -/
+/-- The case $`\theta'(z) = 0` of {forward}`exists_conjugate_point`: the values at {lean}`z` of
+$`\theta'`, $`s'^2` and $`G'` (the translated theta function, the square of the reduced sigma
+function and the cubic section of {lean}`L'`) are $`\mu`, $`\mu^2`, $`\mu^3` times the images under
+{lean}`σ` of the values at {lean}`t` of those of {lean}`L`. -/
 theorem exists_conjugate_factor_of_add_mem (h : L.IsNormalizedPointed t a₁) (σ : ℂ →+* ℂ)
     (h' : L'.IsNormalizedPointed t' (σ a₁)) {z : ℂ} (hz : z + t' ∈ L'.lattice) :
     ∃ μ ≠ (0 : ℂ),
@@ -145,9 +163,10 @@ theorem exists_conjugate_factor_of_add_mem (h : L.IsNormalizedPointed t a₁) (�
     mul_zero], ?_, by rw [hμ₃, hr, div_mul_cancel₀ _ hGt]⟩
   rw [hμ₂, map_pow, ← mul_pow, hq, div_mul_cancel₀ _ hσt]
 
-/-- The case `θ'(z) ≠ 0` of `exists_conjugate_point`: the point `(x'(z), y'(z))` of translated
-Weierstrass coordinates of `L'`, pulled back by `σ`, is the point `(x(u), y(u))` of translated
-Weierstrass coordinates of `L` for some `u` with `u + t ∉ L.lattice`. -/
+/-- The case $`\theta'(z) \ne 0` of {forward}`exists_conjugate_point`: the point $`(x'(z), y'(z))`
+of translated Weierstrass coordinates of {lean}`L'`, pulled back by {lean}`σ`, is the point
+$`(x(u), y(u))` of translated Weierstrass coordinates of {lean}`L` for some $`u` with
+$`u + t` not in {name}`PeriodPair.lattice` of $`L`. -/
 theorem exists_translatedX_translatedY_eq_symm (h : L.IsNormalizedPointed t a₁) (σ : ℂ ≃+* ℂ)
     (h' : L'.IsNormalizedPointed t' (σ a₁)) {z : ℂ} (hz : z + t' ∉ L'.lattice) :
     ∃ u : ℂ, u + t ∉ L.lattice ∧ L.translatedX t u = σ.symm (L'.translatedX t' z) ∧
@@ -169,11 +188,11 @@ theorem exists_translatedX_translatedY_eq_symm (h : L.IsNormalizedPointed t a₁
   rw [← sub_add_cancel w t, h.weierstrassPointEquiv_mk_add hwt, Affine.Point.some.injEq] at hw
   exact ⟨w - t, hwt, hw.1.symm, hw.2.symm⟩
 
-/-- **Conjugate points.** If `(L, t, a₁)` and `(L', t', σ a₁)` are normalised pointed lattices,
-then for every `z` there are `u` and `μ ≠ 0` such that the values at `z` of `θ'`, `s'²` and `G'`
-(the translated theta function, the square of the reduced sigma function and the cubic section of
-`L'`) are `μ`, `μ²`, `μ³` times the images under `σ` of the values at `u` of those of `L`; if
-`θ'(z) = 0`, then `u = t`. -/
+/-- *Conjugate points.* If $`(L, t, a_1)` and {lean}`(L', t', σ a₁)` are normalised pointed
+lattices, then for every {lean}`z` there are $`u` and $`\mu \ne 0` such that the values at {lean}`z`
+of $`\theta'`, $`s'^2` and $`G'` (the translated theta function, the square of the reduced sigma
+function and the cubic section of {lean}`L'`) are $`\mu`, $`\mu^2`, $`\mu^3` times the images under
+{lean}`σ` of the values at $`u` of those of {lean}`L`; if $`\theta'(z) = 0`, then $`u = t`. -/
 theorem exists_conjugate_point (h : L.IsNormalizedPointed t a₁) (σ : ℂ ≃+* ℂ)
     (h' : L'.IsNormalizedPointed t' (σ a₁)) (z : ℂ) :
     ∃ u : ℂ, ∃ μ ≠ (0 : ℂ), (L'.translatedTheta t' z = 0 → u = t) ∧
@@ -202,11 +221,12 @@ theorem exists_conjugate_point (h : L.IsNormalizedPointed t a₁) (σ : ℂ ≃+
       map_mul, map_pow, hy']
     field_simp
 
-/-- **Conjugate sections.** If `(L, t, a₁)` and `(L', t', σ a₁)` are normalised pointed lattices,
-then for every `z` there are `u` and `μ ≠ 0`, with `u = t` if `θ'(z) = 0`, such that every theta
-function `f` of degree `m` of `θ` has a theta function `g` of degree `m` of `θ'` with Taylor series
-`Q^m σ(f)` at `0`, where `Q = θ' · σ(θ)⁻¹` is the quotient of the Taylor series of the translated
-theta functions, and with `g(z) = μ^m σ(f(u))`. -/
+/-- *Conjugate sections.* If $`(L, t, a_1)` and {lean}`(L', t', σ a₁)` are normalised pointed
+lattices, then for every {lean}`z` there are $`u` and $`\mu \ne 0`, with $`u = t` if
+$`\theta'(z) = 0`, such that every theta function $`f` of degree $`m` of $`\theta` has a theta
+function $`g` of degree $`m` of $`\theta'` with Taylor series $`Q^m \sigma(f)` at $`0`, where
+$`Q = \theta' \cdot \sigma(\theta)^{-1}` is the quotient of the Taylor series of the translated
+theta functions, and with $`g(z) = \mu^m \sigma(f(u))`. -/
 theorem exists_conjugate_section (h : L.IsNormalizedPointed t a₁) (σ : ℂ ≃+* ℂ)
     (h' : L'.IsNormalizedPointed t' (σ a₁)) (z : ℂ) :
     ∃ u : ℂ, ∃ μ ≠ (0 : ℂ), (L'.translatedTheta t' z = 0 → u = t) ∧
@@ -262,14 +282,17 @@ namespace PeriodPair.IsCMLattice
 
 variable {L L' M M' : PeriodPair} {d N : ℕ} {t t' r r' a₁ b₁ a : ℂ}
 
-/-- **Conjugate isogeny sections.** Let `(L, t, a₁)` and `(M, r, b₁)` be CM lattices for
-`d ≡ 7 mod 8`, let `z ↦ a z` be an isogeny of degree `N` from `L` to `M`, and let `(L', t', σ a₁)`
-and `(M', r', σ b₁)` be normalised pointed lattices. There are theta functions `A` of degree `2 N`
-and `B` of degree `N` of `L'` (for its translated theta function `θ_{L'}`) with `A(0) = 0` and
-`B(0) = 1`, with `A(t') = 0` only if `a t ∈ M.lattice`, with Taylor series of `B` at `0` equal to
-`Q^N` times `σ` applied to that of `z ↦ θ_M(a z)` (where `Q = θ_{L'} · σ(θ_L)⁻¹` is the quotient of
-the Taylor series of the translated theta functions), and with
-`A(z) θ_{M'}(σ(a) z)² = s_{M'}(σ(a) z)² B(z)²`, where `s_{M'}` is the reduced sigma function. -/
+/-- *Conjugate isogeny sections.* Let $`(L, t, a_1)` and $`(M, r, b_1)` be CM lattices for
+$`d \equiv 7 \pmod 8`, let $`z \mapsto a z` be an isogeny of degree {lean}`N` from {lean}`L` to
+{lean}`M`, and let {lean}`(L', t', σ a₁)` and {lean}`(M', r', σ b₁)` be normalised pointed lattices.
+There are theta functions $`A` of degree {lean}`2 * N` and $`B` of degree {lean}`N` of {lean}`L'`
+(for its translated theta function $`\theta_{L'}`) with $`A(0) = 0` and $`B(0) = 1`, with
+$`A(t') = 0` only if {lean}`a * t ∈ M.lattice`, with Taylor series of $`B` at $`0` equal to $`Q^N`
+times {lean}`σ` applied to that of $`z \mapsto \theta_M(a z)` (where
+$`Q = \theta_{L'} \cdot \sigma(\theta_L)^{-1}` is the quotient of the Taylor series of the
+translated theta functions), and with
+$`A(z) \theta_{M'}(\sigma(a) z)^2 = s_{M'}(\sigma(a) z)^2 B(z)^2`, where $`s_{M'}` is the reduced
+sigma function. -/
 theorem exists_conjugate_isogeny_sections (hC : L.IsCMLattice d t a₁) (hD : M.IsCMLattice d r b₁)
     (hd : d % 8 = 7) (ha : ZLattice.IsIsogeny L.lattice M.lattice a N) (σ : ℂ ≃+* ℂ)
     (hC' : L'.IsNormalizedPointed t' (σ a₁)) (hD' : M'.IsNormalizedPointed r' (σ b₁)) :
@@ -334,10 +357,11 @@ theorem exists_conjugate_isogeny_sections (hC : L.IsCMLattice d t a₁) (hD : M.
   · simpa using hB_ser
   · simpa using congrFun h_fun z
 
-/-- **Transport of isogenies.** Let `(L, t, a₁)` and `(M, r, b₁)` be CM lattices for `d ≡ 7 mod 8`,
-let `z ↦ a z` be an isogeny of degree `N` from `L` to `M`, and let `(L', t', σ a₁)` and
-`(M', r', σ b₁)` be normalised pointed lattices, for a field automorphism `σ` of `ℂ`. Then
-multiplication by `σ a` maps `L'.lattice` into `M'.lattice`. -/
+/-- *Transport of isogenies.* Let $`(L, t, a_1)` and $`(M, r, b_1)` be CM lattices for
+$`d \equiv 7 \pmod 8`, let $`z \mapsto a z` be an isogeny of degree {lean}`N` from {lean}`L` to
+{lean}`M`, and let {lean}`(L', t', σ a₁)` and {lean}`(M', r', σ b₁)` be normalised pointed lattices,
+for a field automorphism {lean}`σ` of $`\mathbb{C}`. Then multiplication by {lean}`σ a` maps
+{lean}`L'.lattice` into {lean}`M'.lattice`. -/
 theorem conjugate_mul_mem (hC : L.IsCMLattice d t a₁) (hD : M.IsCMLattice d r b₁)
     (hd : d % 8 = 7) (ha : ZLattice.IsIsogeny L.lattice M.lattice a N) (σ : ℂ ≃+* ℂ)
     (hC' : L'.IsNormalizedPointed t' (σ a₁)) (hD' : M'.IsNormalizedPointed r' (σ b₁)) {l : ℂ}
@@ -353,10 +377,11 @@ theorem conjugate_mul_mem (hC : L.IsCMLattice d t a₁) (hD : M.IsCMLattice d r 
     exact AppellHumbertData.factor_ne_zero _ _ _
   exact M'.reducedSigma_eq_zero_iff.1 (by simpa [hAl, hBl] using h_quot l)
 
-/-- **Transport of isogenies at the point of order two.** Let `(L, t, a₁)` and `(M, r, b₁)` be CM
-lattices for `d ≡ 7 mod 8`, let `z ↦ a z` be an isogeny of degree `N` from `L` to `M`, and let
-`(L', t', σ a₁)` and `(M', r', σ b₁)` be normalised pointed lattices, for a field automorphism `σ`
-of `ℂ`. If `σ a * t' ∈ M'.lattice`, then `a * t ∈ M.lattice`. -/
+/-- *Transport of isogenies at the point of order two.* Let $`(L, t, a_1)` and $`(M, r, b_1)` be CM
+lattices for $`d \equiv 7 \pmod 8`, let $`z \mapsto a z` be an isogeny of degree {lean}`N` from
+{lean}`L` to {lean}`M`, and let {lean}`(L', t', σ a₁)` and {lean}`(M', r', σ b₁)` be normalised
+pointed lattices, for a field automorphism {lean}`σ` of $`\mathbb{C}`. If
+{lean}`σ a * t' ∈ M'.lattice`, then $`a t` lies in {name}`PeriodPair.lattice` of $`M`. -/
 theorem mul_mem_of_conjugate_mul_mem (hC : L.IsCMLattice d t a₁) (hD : M.IsCMLattice d r b₁)
     (hd : d % 8 = 7) (ha : ZLattice.IsIsogeny L.lattice M.lattice a N) (σ : ℂ ≃+* ℂ)
     (hC' : L'.IsNormalizedPointed t' (σ a₁)) (hD' : M'.IsNormalizedPointed r' (σ b₁))

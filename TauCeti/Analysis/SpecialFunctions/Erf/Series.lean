@@ -9,71 +9,87 @@ public import TauCeti.Analysis.SpecialFunctions.Erf.Complex
 public import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Erf.IncompleteGamma
 import Mathlib.Analysis.SpecificLimits.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power series of the error function and the half-Gamma series
 
-This file proves the complex error-function and Faddeeva series (DLMF 7.6.1–7.6.3),
-restricts them to `ℝ`, and derives real partial-sum bounds, tail bounds, and continuity.
-These include the alternating Maclaurin series of `TauCeti.Complex.erf` and `TauCeti.Real.erf`
-(DLMF 7.6.1), the positive-coefficient `exp(z²) erf(z)` series (DLMF 7.6.2), and the half-Gamma
-identity `∑ₘ z^m / Γ(m / 2 + 1) = exp(z²) erfc(-z)`. Its real restriction
-`∑ₘ x^m / Γ(m / 2 + 1) = exp(x²) (1 + erf x)` evaluates the Faddeeva series (DLMF 7.6.3)
-at `w(-ix)` for real `x`, giving the Mittag-Leffler function `E_{1/2}(x)`.
+This file proves the complex error-function and Faddeeva series (DLMF 7.6.1–7.6.3), restricts them
+to $`\mathbb{R}`, and derives real partial-sum bounds, tail bounds, and continuity. These include
+the alternating Maclaurin series of {name}`TauCeti.Complex.erf` and {name}`TauCeti.Real.erf` (DLMF
+7.6.1), the positive-coefficient $`\exp(z^2) \operatorname{erf}(z)` series (DLMF 7.6.2), and the
+half-Gamma identity $`\sum_m z^m / \Gamma(m / 2 + 1) = \exp(z^2) \operatorname{erfc}(-z)`. Its real
+restriction $`\sum_m x^m / \Gamma(m / 2 + 1) = \exp(x^2) (1 + \operatorname{erf}(x))` evaluates the
+Faddeeva series (DLMF 7.6.3) at $`w(-ix)` for real $`x`, giving the Mittag-Leffler function
+$`E_{1/2}(x)`.
 
-Because `|erf x| < 1` on the whole real line, the closed form immediately yields strict positivity
-and the polynomial-free Gaussian majorant `∑_{m ≥ 0} x^m / Γ(m / 2 + 1) < 2 exp(x²)` for every
-`x : ℝ`. Having no polynomial prefactor in `x` allows this bound to cancel Gaussian weights inside
-Laplace-type integrals without losing integrability near the origin.
+Because {forward_lean (ns := TauCeti.Real)}`|erf x| < 1` on the whole real line, the closed form
+immediately yields strict positivity and the polynomial-free Gaussian majorant
+$`\sum_{m \ge 0} x^m / \Gamma(m / 2 + 1) < 2 \exp(x^2)` for every $`x : \mathbb{R}`. Having no
+polynomial prefactor in $`x` allows this bound to cancel Gaussian weights inside Laplace-type
+integrals without losing integrability near the origin.
 
 ## Main results
 
-* `TauCeti.Complex.hasSum_erf`: the complex Maclaurin series (DLMF 7.6.1).
-* `TauCeti.Complex.hasSum_pow_two_mul_add_one_div_Gamma_add_three_halves`,
-  `TauCeti.Complex.hasSum_exp_sq_mul_erf`: the complex Gamma and double-factorial series
-  for `exp(z²) erf(z)` (DLMF 7.6.2).
-* `TauCeti.Complex.hasSum_pow_div_Gamma_div_two_add_one`, `TauCeti.hasSum_faddeeva`: the
-  complex half-Gamma identity and Faddeeva series (DLMF 7.6.3).
+* {forward}`TauCeti.Complex.hasSum_erf`: the complex Maclaurin series (DLMF 7.6.1).
+* {forward}`TauCeti.Complex.hasSum_pow_two_mul_add_one_div_Gamma_add_three_halves`,
+  {forward}`TauCeti.Complex.hasSum_exp_sq_mul_erf`: the complex Gamma and double-factorial series
+  for $`\exp(z^2) \operatorname{erf}(z)` (DLMF 7.6.2).
+* {forward}`TauCeti.Complex.hasSum_pow_div_Gamma_div_two_add_one`,
+  {forward}`TauCeti.hasSum_faddeeva`: the complex half-Gamma identity and Faddeeva series (DLMF
+  7.6.3).
 
-* `TauCeti.Real.hasSum_erf`, `TauCeti.Real.erf_eq_tsum`: the alternating Maclaurin series
-  `erf x = (2 / √π) ∑_{n ≥ 0} (-1)^n x^{2n + 1} / (n! (2n + 1))` (DLMF 7.6.1).
-* `TauCeti.Real.mul_sum_range_two_mul_le_erf`, `TauCeti.Real.erf_le_mul_sum_range_two_mul_add_one`:
-  for `0 ≤ x` with `x² ≤ 3`, where the terms of the series decrease
-  (`TauCeti.Real.antitone_pow_div_factorial_mul_two_mul_add_one`), its partial sums with an even or
-  odd number of terms bound `erf x` from below or above.
-* `TauCeti.Real.hasSum_pow_two_mul_add_one_div_Gamma_add_three_halves`,
-  `TauCeti.Real.hasSum_exp_sq_mul_erf`, `TauCeti.Real.erf_eq_mul_exp_neg_sq_mul_tsum`: the
-  positive-term series `exp(x²) erf x = ∑_{n ≥ 0} x^{2n + 1} / Γ(n + 3 / 2)` and its
-  double-factorial form `erf x = (2 / √π) exp(-x²) ∑_{n ≥ 0} 2^n x^{2n + 1} / (2n + 1)‼`
+* {forward}`TauCeti.Real.hasSum_erf`, {forward}`TauCeti.Real.erf_eq_tsum`: the alternating Maclaurin
+  series
+  $`\operatorname{erf}(x) = (2 / \sqrt{\pi}) \sum_{n \ge 0} (-1)^n x^{2n + 1} / (n! (2n + 1))` (DLMF
+  7.6.1).
+* {forward}`TauCeti.Real.mul_sum_range_two_mul_le_erf`,
+  {forward}`TauCeti.Real.erf_le_mul_sum_range_two_mul_add_one`: for $`0 \le x` with $`x^2 \le 3`,
+  where the terms of the series decrease
+  ({forward}`TauCeti.Real.antitone_pow_div_factorial_mul_two_mul_add_one`), its partial sums with an
+  even or odd number of terms bound {forward_lean (ns := TauCeti.Complex)}`erf x` from below or
+  above.
+* {forward}`TauCeti.Real.hasSum_pow_two_mul_add_one_div_Gamma_add_three_halves`,
+  {forward}`TauCeti.Real.hasSum_exp_sq_mul_erf`,
+  {forward}`TauCeti.Real.erf_eq_mul_exp_neg_sq_mul_tsum`: the positive-term series
+  $`\exp(x^2) \operatorname{erf}(x) = \sum_{n \ge 0} x^{2n + 1} / \Gamma(n + 3 / 2)` and its
+  double-factorial form
+  $`\operatorname{erf}(x) = (2 / \sqrt{\pi}) \exp(-x^2) \sum_{n \ge 0} 2^n x^{2n + 1} / (2n + 1)!!`
   (DLMF 7.6.2).
-* `TauCeti.Real.hasSum_pow_div_Gamma_div_two_add_one`,
-  `TauCeti.Real.tsum_pow_div_Gamma_div_two_add_one`:
-  `∑_{m ≥ 0} x^m / Γ(m / 2 + 1) = exp(x²) (1 + erf x)` for all `x : ℝ` (DLMF 7.6.3).
-* `Real.summable_pow_div_Gamma_div_two_add_one`, `Real.tsum_pow_div_Gamma_div_two_add_one_pos`,
-  `Real.tsum_pow_div_Gamma_div_two_add_one_lt_two_mul_exp`: summability, strict positivity, and the
-  sharp polynomial-free Gaussian upper bound `0 < ∑_{m ≥ 0} x^m / Γ(m / 2 + 1) < 2 exp(x²)` on all
-  of `ℝ`.
-* `Real.abs_tsum_pow_add_div_Gamma_div_two_add_one_le_tsum_abs`,
-  `Real.tsum_pow_add_div_Gamma_div_two_add_one_lt_two_mul_exp`,
-  `Real.abs_tsum_pow_add_div_Gamma_div_two_add_one_lt_two_mul_exp`,
-  `Real.abs_tsum_mul_pow_add_div_Gamma_div_two_add_one_le_of_abs_le_one`,
-  `Real.abs_tsum_pow_add_div_Gamma_div_two_add_one_le_mul_exp`,
-  `Real.tsum_pow_add_two_mul_div_Gamma_div_two_add_one_le`: for all `x : ℝ`, shifted tails of the
-  half-Gamma series are bounded in absolute value by the shifted tail at `|x|`, satisfy the
-  uniform polynomial-free bound `|·| < 2 exp(x²)`, the scaled small-argument bound
-  `|·| ≤ 2 exp(x²) |u|^M` for `|u| ≤ 1`, the global arbitrary-shift bound
-  `|·| ≤ 2 e |x|^M exp(x²)`, and the `2L`-shifted factorial bound `≤ 2 x^{2L} / L! * exp(x²)`.
-* `Real.continuous_tsum_pow_div_Gamma_div_two_add_one`,
-  `Real.continuous_tsum_pow_add_div_Gamma_div_two_add_one`: continuity on `ℝ` of the half-Gamma
-  series and its `M`-shifted tails.
+* {forward}`TauCeti.Real.hasSum_pow_div_Gamma_div_two_add_one`,
+  {forward}`TauCeti.Real.tsum_pow_div_Gamma_div_two_add_one`:
+  $`\sum_{m \ge 0} x^m / \Gamma(m / 2 + 1) = \exp(x^2) (1 + \operatorname{erf}(x))` for all
+  $`x : \mathbb{R}` (DLMF 7.6.3).
+* {forward}`Real.summable_pow_div_Gamma_div_two_add_one`,
+  {forward}`Real.tsum_pow_div_Gamma_div_two_add_one_pos`,
+  {forward}`Real.tsum_pow_div_Gamma_div_two_add_one_lt_two_mul_exp`: summability, strict positivity,
+  and the sharp polynomial-free Gaussian upper bound
+  $`0 < \sum_{m \ge 0} x^m / \Gamma(m / 2 + 1) < 2 \exp(x^2)` on all of $`\mathbb{R}`.
+* {forward}`Real.abs_tsum_pow_add_div_Gamma_div_two_add_one_le_tsum_abs`,
+  {forward}`Real.tsum_pow_add_div_Gamma_div_two_add_one_lt_two_mul_exp`,
+  {forward}`Real.abs_tsum_pow_add_div_Gamma_div_two_add_one_lt_two_mul_exp`,
+  {forward}`Real.abs_tsum_mul_pow_add_div_Gamma_div_two_add_one_le_of_abs_le_one`,
+  {forward}`Real.abs_tsum_pow_add_div_Gamma_div_two_add_one_le_mul_exp`,
+  {forward}`Real.tsum_pow_add_two_mul_div_Gamma_div_two_add_one_le`: for all $`x : \mathbb{R}`,
+  shifted tails of the half-Gamma series are bounded in absolute value by the shifted tail at
+  $`|x|`, satisfy the uniform polynomial-free bound $`|\cdot| < 2 \exp(x^2)`, the scaled
+  small-argument bound $`|\cdot| \le 2 \exp(x^2) |u|^M` for $`|u| \le 1`, the global arbitrary-shift
+  bound $`|\cdot| \le 2 e |x|^M \exp(x^2)`, and the $`2L`-shifted factorial bound
+  $`\le 2 x^{2L} / L! \cdot \exp(x^2)`.
+* {forward}`Real.continuous_tsum_pow_div_Gamma_div_two_add_one`,
+  {forward}`Real.continuous_tsum_pow_add_div_Gamma_div_two_add_one`: continuity on $`\mathbb{R}` of
+  the half-Gamma series and its $`M`-shifted tails.
 
-The complex series proofs are adapted from `DLMF/ErrorFunctions/Series.lean`
-(`hasSum_erf_complex`, `hasSum_erf_scaled`, `hasSum_faddeevaW`) of
-[lean-DLMF](https://github.com/bjbraams/lean-DLMF).
+The complex series proofs are adapted from
+[DLMF/ErrorFunctions/Series.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/ErrorFunctions/Series.lean)
+(the complex error-function series lemma, the scaled error-function series lemma, the Faddeeva
+series lemma) of [lean-DLMF](https://github.com/bjbraams/lean-DLMF).
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§7.6](https://dlmf.nist.gov/7.6) and
+* _NIST Digital Library of Mathematical Functions_, [§7.6](https://dlmf.nist.gov/7.6) and
   [§7.11](https://dlmf.nist.gov/7.11).
 -/
 
@@ -86,8 +102,9 @@ open scoped Nat Real
 
 namespace TauCeti.Complex
 
-/-- **The Maclaurin series of the error function** (DLMF 7.6.1):
-`erf z = (2/√π) ∑ₙ (-1)ⁿ z^{2n+1}/(n! (2n + 1))` for every complex `z`. -/
+/-- *The Maclaurin series of the error function* (DLMF 7.6.1):
+$`\operatorname{erf}(z) = (2/\sqrt{\pi}) \sum_n (-1)^n z^{2n+1}/(n! (2n + 1))` for every complex
+{lean}`z`. -/
 theorem hasSum_erf (z : ℂ) :
     HasSum (fun n : ℕ => 2 / (Real.sqrt π : ℂ) * (-1) ^ n * z ^ (2 * n + 1) /
       ((n ! : ℂ) * (2 * n + 1))) (erf z) := by
@@ -101,8 +118,8 @@ theorem hasSum_erf (z : ℂ) :
   rw [Complex.Gamma_one_half_eq_sqrt, hparam, neg_pow (z ^ 2), ← pow_mul, pow_succ]
   field_simp
 
-/-- **The series of `e^{z²} erf z` with Gamma denominators** (DLMF 7.6.2):
-`e^{z²} erf z = ∑ₙ z^{2n+1}/Γ(n + 3/2)` for every complex `z`. -/
+/-- *The series of $`e^{z^2} \operatorname{erf}(z)` with Gamma denominators* (DLMF 7.6.2):
+$`e^{z^2} \operatorname{erf}(z) = \sum_n z^{2n+1}/\Gamma(n + 3/2)` for every complex {lean}`z`. -/
 theorem hasSum_pow_two_mul_add_one_div_Gamma_add_three_halves (z : ℂ) :
     HasSum (fun n : ℕ => z ^ (2 * n + 1) / Gamma (n + 3 / 2)) (cexp (z ^ 2) * erf z) := by
   have h := (hasSum_tricomiIncompleteGamma (1 / 2) (z ^ 2)).mul_left (cexp (z ^ 2) * z)
@@ -113,8 +130,9 @@ theorem hasSum_pow_two_mul_add_one_div_Gamma_add_three_halves (z : ℂ) :
   rw [hparam, ← pow_mul, pow_succ']
   linear_combination -(z * (z ^ 2) ^ n / Gamma (n + 3 / 2)) * hexp
 
-/-- **The double-factorial series of `e^{z²} erf z`** (DLMF 7.6.2):
-`e^{z²} erf z = (2/√π) ∑ₙ 2ⁿ z^{2n+1}/(2n + 1)‼` for every complex `z`. -/
+/-- *The double-factorial series of $`e^{z^2} \operatorname{erf}(z)`* (DLMF 7.6.2):
+$`e^{z^2} \operatorname{erf}(z) = (2/\sqrt{\pi}) \sum_n 2^n z^{2n+1}/(2n + 1)!!` for every complex
+{lean}`z`. -/
 theorem hasSum_exp_sq_mul_erf (z : ℂ) :
     HasSum (fun n : ℕ => 2 / (Real.sqrt π : ℂ) * (2 ^ n * z ^ (2 * n + 1) / (2 * n + 1)‼))
       (cexp (z ^ 2) * erf z) := by
@@ -126,9 +144,9 @@ theorem hasSum_exp_sq_mul_erf (z : ℂ) :
   field_simp
   ring
 
-/-- **The half-Gamma series** (DLMF 7.6.3 with `z` for `iz`):
-`∑ₘ zᵐ/Γ(m/2 + 1) = e^{z²} erfc(-z)` for every complex `z`; its even part is the series of
-`e^{z²}` and its odd part that of `e^{z²} erf z`. -/
+/-- *The half-Gamma series* (DLMF 7.6.3 with {lean}`z` for $`iz`):
+$`\sum_m z^m/\Gamma(m/2 + 1) = e^{z^2} \operatorname{erfc}(-z)` for every complex {lean}`z`; its
+even part is the series of $`e^{z^2}` and its odd part that of $`e^{z^2} \operatorname{erf}(z)`. -/
 theorem hasSum_pow_div_Gamma_div_two_add_one (z : ℂ) :
     HasSum (fun m : ℕ => z ^ m / Gamma (m / 2 + 1)) (cexp (z ^ 2) * erfc (-z)) := by
   have heven : HasSum (fun k : ℕ => z ^ (2 * k) / Gamma ((2 * k : ℕ) / 2 + 1)) (cexp (z ^ 2)) := by
@@ -149,8 +167,8 @@ end TauCeti.Complex
 
 namespace TauCeti
 
-/-- **The power series of the Faddeeva function** (DLMF 7.6.3):
-`w(z) = ∑ₙ (iz)ⁿ/Γ(n/2 + 1)` for every complex `z`. -/
+/-- *The power series of the Faddeeva function* (DLMF 7.6.3):
+$`w(z) = \sum_n (iz)^n/\Gamma(n/2 + 1)` for every complex {lean}`z`. -/
 theorem hasSum_faddeeva (z : ℂ) :
     HasSum (fun n : ℕ => (I * z) ^ n / Gamma (n / 2 + 1)) (faddeeva z) := by
   simpa only [faddeeva_def, mul_pow, I_sq, neg_one_mul, neg_mul, one_mul] using
@@ -163,7 +181,8 @@ namespace TauCeti.Real
 /-! ### Alternating Maclaurin series (DLMF 7.6.1) -/
 
 /-- The alternating Maclaurin series of the error function (DLMF 7.6.1):
-`erf x = ∑_{n ≥ 0} (2 / √π) (-1)^n x^{2n + 1} / (n! (2n + 1))` for all `x : ℝ`. -/
+$`\operatorname{erf}(x) = \sum_{n \ge 0} (2 / \sqrt{\pi}) (-1)^n x^{2n + 1} / (n! (2n + 1))` for all
+$`x : \mathbb{R}`. -/
 theorem hasSum_erf (x : ℝ) :
     HasSum (fun n : ℕ => 2 / √π * ((-1) ^ n * x ^ (2 * n + 1) / (n ! * (2 * n + 1))))
       (erf x) := by
@@ -172,14 +191,14 @@ theorem hasSum_erf (x : ℝ) :
   simpa only [TauCeti.Complex.erf_ofReal, mul_div_assoc, mul_assoc] using
     TauCeti.Complex.hasSum_erf (x : ℂ)
 
-/-- The error function as a Maclaurin `tsum` (DLMF 7.6.1):
-`erf x = (2 / √π) ∑_{n ≥ 0} (-1)^n x^{2n + 1} / (n! (2n + 1))`. -/
+/-- The error function as a Maclaurin {name}`tsum` (DLMF 7.6.1):
+$`\operatorname{erf}(x) = (2 / \sqrt{\pi}) \sum_{n \ge 0} (-1)^n x^{2n + 1} / (n! (2n + 1))`. -/
 theorem erf_eq_tsum (x : ℝ) :
     erf x = 2 / √π * ∑' n : ℕ, (-1) ^ n * x ^ (2 * n + 1) / (n ! * (2 * n + 1)) := by
   rw [← (hasSum_erf x).tsum_eq, tsum_mul_left]
 
-/-- For `0 ≤ y ≤ 3` the magnitudes `yⁿ / (n! (2n + 1))` of the terms of the erf series in
-`y = x²` decrease. -/
+/-- For $`0 \le y \le 3` the magnitudes $`y^n / (n! (2n + 1))` of the terms of the erf series in
+$`y = x^2` decrease. -/
 theorem antitone_pow_div_factorial_mul_two_mul_add_one {y : ℝ} (hy0 : 0 ≤ y) (hy : y ≤ 3) :
     Antitone fun n : ℕ => y ^ n / (n ! * (2 * n + 1)) := by
   refine antitone_nat_of_succ_le fun n => ?_
@@ -192,8 +211,8 @@ theorem antitone_pow_div_factorial_mul_two_mul_add_one {y : ℝ} (hy0 : 0 ≤ y)
     _ ≤ y ^ n * n ! * ((n + 1) * (2 * (n + 1) + 1)) := by gcongr
     _ = y ^ n * ((n + 1) * n ! * (2 * (n + 1) + 1)) := by ring
 
-/-- For `0 < x`, dividing the Maclaurin series of `erf x` by `2x / √π` leaves an alternating
-series in `x²` with sum `erf x / (2x / √π)`. -/
+/-- For $`0 < x`, dividing the Maclaurin series of {lean}`erf x` by $`2x / \sqrt{\pi}` leaves an
+alternating series in $`x^2` with sum $`\operatorname{erf}(x) / (2x / \sqrt{\pi})`. -/
 private theorem hasSum_erf_div {x : ℝ} (hx : 0 < x) :
     HasSum (fun n : ℕ => (-1) ^ n * (x ^ 2) ^ n / (n ! * (2 * n + 1)))
       (erf x / (2 * x / √π)) := by
@@ -204,9 +223,9 @@ private theorem hasSum_erf_div {x : ℝ} (hx : 0 < x) :
   rw [← pow_mul, pow_succ]
   ring
 
-/-- For `0 ≤ x` with `x² ≤ 3`, partial sums of the Maclaurin series of `erf` (DLMF 7.6.1) with an
-even number of terms are lower bounds:
-`(2x / √π) ∑_{i < 2k} (-1)^i (x²)^i / (i! (2i + 1)) ≤ erf x`. -/
+/-- For $`0 \le x` with $`x^2 \le 3`, partial sums of the Maclaurin series of {name}`erf` (DLMF
+7.6.1) with an even number of terms are lower bounds:
+$`(2x / \sqrt{\pi}) \sum_{i < 2k} (-1)^i (x^2)^i / (i! (2i + 1)) \le \operatorname{erf}(x)`. -/
 theorem mul_sum_range_two_mul_le_erf {x : ℝ} (hx : 0 ≤ x) (hx3 : x ^ 2 ≤ 3) (k : ℕ) :
     2 * x / √π * ∑ i ∈ Finset.range (2 * k), (-1) ^ i * (x ^ 2) ^ i / (i ! * (2 * i + 1)) ≤
       erf x := by
@@ -218,9 +237,9 @@ theorem mul_sum_range_two_mul_le_erf {x : ℝ} (hx : 0 ≤ x) (hx3 : x ^ 2 ≤ 3
     |>.alternating_series_le_tendsto h k
   rwa [← le_div_iff₀' (by positivity)]
 
-/-- For `0 ≤ x` with `x² ≤ 3`, partial sums of the Maclaurin series of `erf` (DLMF 7.6.1) with an
-odd number of terms are upper bounds:
-`erf x ≤ (2x / √π) ∑_{i < 2k + 1} (-1)^i (x²)^i / (i! (2i + 1))`. -/
+/-- For $`0 \le x` with $`x^2 \le 3`, partial sums of the Maclaurin series of {name}`erf` (DLMF
+7.6.1) with an odd number of terms are upper bounds:
+$`\operatorname{erf}(x) \le (2x / \sqrt{\pi}) \sum_{i < 2k + 1} (-1)^i (x^2)^i / (i! (2i + 1))`. -/
 theorem erf_le_mul_sum_range_two_mul_add_one {x : ℝ} (hx : 0 ≤ x) (hx3 : x ^ 2 ≤ 3) (k : ℕ) :
     erf x ≤ 2 * x / √π *
       ∑ i ∈ Finset.range (2 * k + 1), (-1) ^ i * (x ^ 2) ^ i / (i ! * (2 * i + 1)) := by
@@ -232,11 +251,12 @@ theorem erf_le_mul_sum_range_two_mul_add_one {x : ℝ} (hx : 0 ≤ x) (hx3 : x ^
     |>.tendsto_le_alternating_series h k
   rwa [← div_le_iff₀' (by positivity)]
 
-/-! ### Positive-term series for `exp(x²) erf(x)` (DLMF 7.6.2) -/
+/-! ### Positive-term series for $`\exp(x^2) \operatorname{erf}(x)` (DLMF 7.6.2) -/
 
-/-- The Gamma-denominator series for `exp(x²) erf(x)` (DLMF 7.6.2):
-`∑_{n ≥ 0} x^{2n + 1} / Γ(n + 3 / 2) = exp(x²) erf(x)` for all `x : ℝ`. This is the odd-index
-subseries of the half-Gamma series `∑_{m ≥ 0} x^m / Γ(m / 2 + 1)`. -/
+/-- The Gamma-denominator series for $`\exp(x^2) \operatorname{erf}(x)` (DLMF 7.6.2):
+$`\sum_{n \ge 0} x^{2n + 1} / \Gamma(n + 3 / 2) = \exp(x^2) \operatorname{erf}(x)` for all
+$`x : \mathbb{R}`. This is the odd-index subseries of the half-Gamma series
+$`\sum_{m \ge 0} x^m / \Gamma(m / 2 + 1)`. -/
 theorem hasSum_pow_two_mul_add_one_div_Gamma_add_three_halves (x : ℝ) :
     HasSum (fun n : ℕ => x ^ (2 * n + 1) / Real.Gamma ((n : ℝ) + 3 / 2))
       (rexp (x ^ 2) * erf x) := by
@@ -245,8 +265,9 @@ theorem hasSum_pow_two_mul_add_one_div_Gamma_add_three_halves (x : ℝ) :
   simpa only [TauCeti.Complex.erf_ofReal] using
     TauCeti.Complex.hasSum_pow_two_mul_add_one_div_Gamma_add_three_halves (x : ℂ)
 
-/-- The double-factorial series for `exp(x²) erf(x)` (DLMF 7.6.2):
-`∑_{n ≥ 0} (2 / √π) 2^n x^{2n + 1} / (2n + 1)‼ = exp(x²) erf(x)` for all `x : ℝ`. -/
+/-- The double-factorial series for $`\exp(x^2) \operatorname{erf}(x)` (DLMF 7.6.2):
+$`\sum_{n \ge 0} (2 / \sqrt{\pi}) 2^n x^{2n + 1} / (2n + 1)!! = \exp(x^2) \operatorname{erf}(x)` for
+all $`x : \mathbb{R}`. -/
 theorem hasSum_exp_sq_mul_erf (x : ℝ) :
     HasSum (fun n : ℕ => 2 / √π * (2 ^ n * x ^ (2 * n + 1) / (2 * n + 1)‼))
       (rexp (x ^ 2) * erf x) := by
@@ -254,8 +275,9 @@ theorem hasSum_exp_sq_mul_erf (x : ℝ) :
   push_cast
   simpa only [TauCeti.Complex.erf_ofReal] using TauCeti.Complex.hasSum_exp_sq_mul_erf (x : ℂ)
 
-/-- DLMF 7.6.2: `erf x = (2 / √π) exp(-x²) ∑_{n ≥ 0} 2^n x^{2n + 1} / (2n + 1)‼` for all
-`x : ℝ`. -/
+/-- DLMF 7.6.2:
+$`\operatorname{erf}(x) = (2 / \sqrt{\pi}) \exp(-x^2) \sum_{n \ge 0} 2^n x^{2n + 1} / (2n + 1)!!`
+for all $`x : \mathbb{R}`. -/
 theorem erf_eq_mul_exp_neg_sq_mul_tsum (x : ℝ) :
     erf x = 2 / √π * rexp (-x ^ 2) * ∑' n : ℕ, 2 ^ n * x ^ (2 * n + 1) / (2 * n + 1)‼ := by
   have h := (hasSum_exp_sq_mul_erf x).tsum_eq
@@ -268,8 +290,10 @@ theorem erf_eq_mul_exp_neg_sq_mul_tsum (x : ℝ) :
 
 /-! ### The half-Gamma series and its Gaussian majorant (DLMF 7.6.3) -/
 
-/-- The half-Gamma series (Mittag-Leffler `E_{1/2}` series, DLMF 7.6.3 on the imaginary axis):
-`∑_{m ≥ 0} x^m / Γ(m / 2 + 1) = exp(x²) (1 + erf x) = exp(x²) erfc(-x)` for all `x : ℝ`. -/
+/-- The half-Gamma series (Mittag-Leffler $`E_{1/2}` series, DLMF 7.6.3 on the imaginary axis):
+$`\sum_{m \ge 0} x^m / \Gamma(m / 2 + 1) = \exp(x^2) (1 + \operatorname{erf}(x)) = \exp(x^2) \operatorname{erfc}(-x)`
+for all $`x : \mathbb{R}`.
+-/
 theorem hasSum_pow_div_Gamma_div_two_add_one (x : ℝ) :
     HasSum (fun m : ℕ => x ^ m / Real.Gamma ((m : ℝ) / 2 + 1))
       (rexp (x ^ 2) * (1 + erf x)) := by
@@ -279,8 +303,9 @@ theorem hasSum_pow_div_Gamma_div_two_add_one (x : ℝ) :
     TauCeti.Complex.erf_ofReal, sub_neg_eq_add] using
     TauCeti.Complex.hasSum_pow_div_Gamma_div_two_add_one (x : ℂ)
 
-/-- Closed form for the `tsum` of the half-Gamma series (DLMF 7.6.3):
-`∑_{m ≥ 0} x^m / Γ(m / 2 + 1) = exp(x²) (1 + erf x)` for all `x : ℝ`. -/
+/-- Closed form for the {name}`tsum` of the half-Gamma series (DLMF 7.6.3):
+$`\sum_{m \ge 0} x^m / \Gamma(m / 2 + 1) = \exp(x^2) (1 + \operatorname{erf}(x))` for all
+$`x : \mathbb{R}`. -/
 theorem tsum_pow_div_Gamma_div_two_add_one (x : ℝ) :
     (∑' m : ℕ, x ^ m / Real.Gamma ((m : ℝ) / 2 + 1)) = rexp (x ^ 2) * (1 + erf x) :=
   (hasSum_pow_div_Gamma_div_two_add_one x).tsum_eq
@@ -289,13 +314,14 @@ end TauCeti.Real
 
 namespace Real
 
-/-- The half-Gamma series `∑_{m ≥ 0} x^m / Γ(m / 2 + 1)` is summable for every `x : ℝ`. -/
+/-- The half-Gamma series $`\sum_{m \ge 0} x^m / \Gamma(m / 2 + 1)` is summable for every
+$`x : \mathbb{R}`. -/
 theorem summable_pow_div_Gamma_div_two_add_one (x : ℝ) :
     Summable fun m : ℕ => x ^ m / Real.Gamma ((m : ℝ) / 2 + 1) :=
   (TauCeti.Real.hasSum_pow_div_Gamma_div_two_add_one x).summable
 
-/-- The half-Gamma series `∑_{m ≥ 0} x^m / Γ(m / 2 + 1)` is strictly positive for every `x : ℝ`
-(including negative `x`, where the series alternates). -/
+/-- The half-Gamma series $`\sum_{m \ge 0} x^m / \Gamma(m / 2 + 1)` is strictly positive for every
+$`x : \mathbb{R}` (including negative {lean}`x`, where the series alternates). -/
 theorem tsum_pow_div_Gamma_div_two_add_one_pos (x : ℝ) :
     0 < ∑' m : ℕ, x ^ m / Real.Gamma ((m : ℝ) / 2 + 1) := by
   rw [TauCeti.Real.tsum_pow_div_Gamma_div_two_add_one]
@@ -303,16 +329,17 @@ theorem tsum_pow_div_Gamma_div_two_add_one_pos (x : ℝ) :
   positivity
 
 /-- Sharp polynomial-free Gaussian majorant for the half-Gamma series:
-`∑_{m ≥ 0} x^m / Γ(m / 2 + 1) < 2 exp(x²)` for every `x : ℝ`. -/
+$`\sum_{m \ge 0} x^m / \Gamma(m / 2 + 1) < 2 \exp(x^2)` for every $`x : \mathbb{R}`. -/
 theorem tsum_pow_div_Gamma_div_two_add_one_lt_two_mul_exp (x : ℝ) :
     (∑' m : ℕ, x ^ m / Real.Gamma ((m : ℝ) / 2 + 1)) < 2 * rexp (x ^ 2) := by
   rw [TauCeti.Real.tsum_pow_div_Gamma_div_two_add_one]
   have h1 : 1 + TauCeti.Real.erf x < 2 := by linarith [TauCeti.Real.erf_lt_one x]
   nlinarith [Real.exp_pos (x ^ 2)]
 
-/-- Triangle inequality for `M`-shifted tails of the half-Gamma series: for every `x : ℝ` and
-shift `M : ℕ`, `|∑_{k ≥ 0} x^{k + M} / Γ((k + M) / 2 + 1)|` is bounded by the `M`-shifted tail at
-`|x|`. -/
+/-- Triangle inequality for {lean}`M`-shifted tails of the half-Gamma series: for every
+$`x : \mathbb{R}` and shift $`M : \mathbb{N}`,
+$`|\sum_{k \ge 0} x^{k + M} / \Gamma((k + M) / 2 + 1)|` is bounded by the {lean}`M`-shifted tail at
+$`|x|`. -/
 theorem abs_tsum_pow_add_div_Gamma_div_two_add_one_le_tsum_abs (x : ℝ) (M : ℕ) :
     |∑' k : ℕ, x ^ (k + M) / Real.Gamma ((↑(k + M) : ℝ) / 2 + 1)| ≤
       ∑' k : ℕ, |x| ^ (k + M) / Real.Gamma ((↑(k + M) : ℝ) / 2 + 1) := by
@@ -327,7 +354,7 @@ theorem abs_tsum_pow_add_div_Gamma_div_two_add_one_le_tsum_abs (x : ℝ) (M : �
   rwa [hnorm, Real.norm_eq_abs] at hle
 
 /-- Every shifted tail of the half-Gamma series obeys the same polynomial-free Gaussian majorant
-`< 2 exp(x²)` as the full series, for every `x : ℝ` and shift `M : ℕ`. -/
+$`< 2 \exp(x^2)` as the full series, for every $`x : \mathbb{R}` and shift $`M : \mathbb{N}`. -/
 theorem tsum_pow_add_div_Gamma_div_two_add_one_lt_two_mul_exp (x : ℝ) (M : ℕ) :
     (∑' k : ℕ, x ^ (k + M) / Real.Gamma ((↑(k + M) : ℝ) / 2 + 1)) < 2 * rexp (x ^ 2) := by
   have hle := (le_abs_self _).trans (abs_tsum_pow_add_div_Gamma_div_two_add_one_le_tsum_abs x M)
@@ -339,8 +366,8 @@ theorem tsum_pow_add_div_Gamma_div_two_add_one_lt_two_mul_exp (x : ℝ) (M : ℕ
   rw [sq_abs] at hexp
   linarith
 
-/-- Every shifted tail of the half-Gamma series has absolute value strictly less than `2 exp(x²)`,
-for every `x : ℝ` and shift `M : ℕ`. -/
+/-- Every shifted tail of the half-Gamma series has absolute value strictly less than
+$`2 \exp(x^2)`, for every $`x : \mathbb{R}` and shift $`M : \mathbb{N}`. -/
 theorem abs_tsum_pow_add_div_Gamma_div_two_add_one_lt_two_mul_exp (x : ℝ) (M : ℕ) :
     |∑' k : ℕ, x ^ (k + M) / Real.Gamma ((↑(k + M) : ℝ) / 2 + 1)| < 2 * rexp (x ^ 2) :=
   calc |∑' k : ℕ, x ^ (k + M) / Real.Gamma ((↑(k + M) : ℝ) / 2 + 1)|
@@ -349,9 +376,9 @@ theorem abs_tsum_pow_add_div_Gamma_div_two_add_one_lt_two_mul_exp (x : ℝ) (M :
     _ < 2 * rexp (|x| ^ 2) := tsum_pow_add_div_Gamma_div_two_add_one_lt_two_mul_exp |x| M
     _ = 2 * rexp (x ^ 2) := by rw [sq_abs]
 
-/-- For `|u| ≤ 1`, every `M`-shifted tail of the scaled half-Gamma series at `x * u` is bounded in
-absolute value by `2 exp(x²) |u|^M`, extracting `O(|u|^M)` vanishing near `u = 0` uniformly in
-`M`. -/
+/-- For $`|u| \le 1`, every {lean}`M`-shifted tail of the scaled half-Gamma series at $`x \cdot u`
+is bounded in absolute value by $`2 \exp(x^2) |u|^M`, extracting $`O(|u|^M)` vanishing near $`u = 0`
+uniformly in {lean}`M`. -/
 theorem abs_tsum_mul_pow_add_div_Gamma_div_two_add_one_le_of_abs_le_one (x : ℝ) {u : ℝ}
     (hu : |u| ≤ 1) (M : ℕ) :
     |∑' k : ℕ, (x * u) ^ (k + M) / Real.Gamma ((↑(k + M) : ℝ) / 2 + 1)| ≤
@@ -385,9 +412,9 @@ theorem abs_tsum_mul_pow_add_div_Gamma_div_two_add_one_le_of_abs_le_one (x : ℝ
         exact (tsum_pow_add_div_Gamma_div_two_add_one_lt_two_mul_exp |x| M).le
     _ = 2 * rexp (x ^ 2) * |u| ^ M := by rw [sq_abs]; ring
 
-/-- For every `x : ℝ` and `L : ℕ`, the `2L`-shifted tail of the half-Gamma series is bounded by
-`2 x^{2L} / L! * exp(x²)`, combining `O(x^{2L})` vanishing at `x = 0` with factorial decay in `L`
-and Gaussian growth at infinity. -/
+/-- For every $`x : \mathbb{R}` and $`L : \mathbb{N}`, the $`2L`-shifted tail of the half-Gamma
+series is bounded by $`2 x^{2L} / L! \cdot \exp(x^2)`, combining $`O(x^{2L})` vanishing at $`x = 0`
+with factorial decay in {lean}`L` and Gaussian growth at infinity. -/
 theorem tsum_pow_add_two_mul_div_Gamma_div_two_add_one_le (x : ℝ) (L : ℕ) :
     (∑' k : ℕ, x ^ (k + 2 * L) / Real.Gamma ((↑(k + 2 * L) : ℝ) / 2 + 1)) ≤
       2 * x ^ (2 * L) / L ! * rexp (x ^ 2) := by
@@ -426,8 +453,9 @@ theorem tsum_pow_add_two_mul_div_Gamma_div_two_add_one_le (x : ℝ) (L : ℕ) :
           exact (tsum_pow_div_Gamma_div_two_add_one_lt_two_mul_exp |x|).le
     _ = 2 * x ^ (2 * L) / L ! * rexp (x ^ 2) := by rw [sq_abs]; ring
 
-/-- For every `x : ℝ` and any shift `M : ℕ` (even or odd), the `M`-shifted tail of the half-Gamma
-series satisfies `|∑_{k ≥ 0} x^{k + M} / Γ((k + M) / 2 + 1)| ≤ 2 e |x|^M exp(x²)`. -/
+/-- For every $`x : \mathbb{R}` and any shift $`M : \mathbb{N}` (even or odd), the {lean}`M`-shifted
+tail of the half-Gamma series satisfies
+$`|\sum_{k \ge 0} x^{k + M} / \Gamma((k + M) / 2 + 1)| \le 2 e |x|^M \exp(x^2)`. -/
 theorem abs_tsum_pow_add_div_Gamma_div_two_add_one_le_mul_exp (x : ℝ) (M : ℕ) :
     |∑' k : ℕ, x ^ (k + M) / Real.Gamma ((↑(k + M) : ℝ) / 2 + 1)| ≤
       2 * rexp 1 * |x| ^ M * rexp (x ^ 2) := by
@@ -446,8 +474,8 @@ theorem abs_tsum_pow_add_div_Gamma_div_two_add_one_le_mul_exp (x : ℝ) (M : ℕ
       _ ≤ 2 * (rexp 1 * |x| ^ M) * rexp (x ^ 2) := by gcongr
       _ = 2 * rexp 1 * |x| ^ M * rexp (x ^ 2) := by ring
 
-/-- Continuity on `ℝ` of the `M`-shifted half-Gamma series
-`z ↦ ∑_{k ≥ 0} z^{k + M} / Γ((k + M) / 2 + 1)`. -/
+/-- Continuity on $`\mathbb{R}` of the {lean}`M`-shifted half-Gamma series
+$`z \mapsto \sum_{k \ge 0} z^{k + M} / \Gamma((k + M) / 2 + 1)`. -/
 theorem continuous_tsum_pow_add_div_Gamma_div_two_add_one (M : ℕ) :
     Continuous fun z : ℝ => ∑' k : ℕ, z ^ (k + M) / Real.Gamma ((↑(k + M) : ℝ) / 2 + 1) := by
   have heq : (fun z : ℝ => ∑' k : ℕ, z ^ (k + M) / Real.Gamma ((↑(k + M) : ℝ) / 2 + 1)) =
@@ -461,7 +489,8 @@ theorem continuous_tsum_pow_add_div_Gamma_div_two_add_one (M : ℕ) :
   exact ((Real.continuous_exp.comp (continuous_pow 2)).mul
     (continuous_const.add TauCeti.Real.continuous_erf)).sub (by fun_prop)
 
-/-- Continuity on `ℝ` of the half-Gamma series `z ↦ ∑_{m ≥ 0} z^m / Γ(m / 2 + 1)`. -/
+/-- Continuity on $`\mathbb{R}` of the half-Gamma series
+$`z \mapsto \sum_{m \ge 0} z^m / \Gamma(m / 2 + 1)`. -/
 theorem continuous_tsum_pow_div_Gamma_div_two_add_one :
     Continuous fun z : ℝ => ∑' m : ℕ, z ^ m / Real.Gamma ((m : ℝ) / 2 + 1) := by
   simpa using continuous_tsum_pow_add_div_Gamma_div_two_add_one 0

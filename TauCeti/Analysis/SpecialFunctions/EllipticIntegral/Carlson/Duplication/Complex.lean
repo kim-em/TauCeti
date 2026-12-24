@@ -10,29 +10,32 @@ public import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Carlson.Duplica
 import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Carlson.JointAnalytic
 import TauCeti.Analysis.Complex.RealIdentity
 import Mathlib.Analysis.Complex.SqrtDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Carlson duplication on the complex slit plane
 
-Carlson's duplication identity for `R_F` holds for slit-plane nodes with at most one zero.
+Carlson's duplication identity for $`R_F` holds for slit-plane nodes with at most one zero.
 The duplication parameter is the symmetric sum of products of principal square roots.
 The transformed nodes are strictly in the slit plane, including when an input is zero.
 
 The real duplication identity extends by the identity principle, one variable at a time.
-Joint holomorphy of `R_F` justifies simultaneous variation of the three transformed nodes.
+Joint holomorphy of $`R_F` justifies simultaneous variation of the three transformed nodes.
 Keeping a possible zero node fixed during the first two continuations includes the boundary
 case without a limiting argument at the branch point.
 
 ## References
 
 * NIST DLMF §19.26(ii), especially 19.26.18.
-* B. C. Carlson, *Computing elliptic integrals by duplication*, Numer. Math. 33 (1979), 1–16.
+* B. C. Carlson, _Computing elliptic integrals by duplication_, Numer. Math. 33 (1979), 1–16.
 
-The variable-by-variable continuation strategy also appears in B. Braams' Apache-2.0
-`lean-codes`, `Carlson/Elliptic/Addition.lean` at commit `2b8cba1`
-(`dupDefect_extend` and `carlsonRF_duplication`). Here joint holomorphy is proved from the
-direct integral rather than the general Carlson `R`-function, and the continuation includes
-one zero node.
+The variable-by-variable continuation strategy also appears in B. Braams' Apache-2.0 lean-codes,
+Carlson/Elliptic/Addition.lean at commit 2b8cba1 (the source's duplication-defect extension lemma
+and {forward (full := Complex.carlsonRF_duplication)}`carlsonRF_duplication`). Here joint holomorphy
+is proved from the direct integral rather than the general Carlson $`R`-function, and the
+continuation includes one zero node.
 -/
 
 public section
@@ -111,7 +114,7 @@ private theorem duplication_of_mem_slitPlane {x y z : ℂ}
     (analyticOnNhd_carlsonRF_left (Or.inl hy) hz)
     hrhs (fun t ht => duplication_of_one_real ht.le hy hz) hx
 
-/-- **Carlson's duplication theorem** on the complex slit-plane domain (DLMF 19.26.18).
+/-- *Carlson's duplication theorem* on the complex slit-plane domain (DLMF 19.26.18).
 At most one input may be zero; every transformed node lies strictly in the slit plane. -/
 theorem carlsonRF_duplication {x y z : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane ∪ {0}) (hz : z ∈ slitPlane ∪ {0})

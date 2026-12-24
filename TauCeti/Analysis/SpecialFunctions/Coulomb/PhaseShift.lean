@@ -17,45 +17,60 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.EulerSequencePhase
 import TauCeti.Analysis.SpecialFunctions.Gamma.ModulusProduct
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Arctan
 import TauCeti.Basic.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Coulomb phase shift and the Coulomb normalising constant
 
-The Coulomb phase shift is the continuous phase `σ_ℓ(η)` of `Γ(ℓ + 1 + iη)` that vanishes at
-`η = 0`. Here it is defined by the argument of Weierstrass's product for `Γ` (DLMF 33.2.10),
+The Coulomb phase shift is the continuous phase $`\sigma_{\mathcal{l}}(\eta)` of
+$`\Gamma(\mathcal{l} + 1 + i\eta)` that vanishes at $`\eta = 0`. Here it is defined by the argument
+of Weierstrass's product for $`\Gamma` (DLMF 33.2.10),
 
-`σ_ℓ(η) = −γη + ∑_{n≥1} (η/n − arctan(η/n)) + ∑_{k=1}^{ℓ} arctan(η/k)`,
+$`\sigma_{\mathcal{l}}(\eta) = -\gamma\eta + \sum_{n\ge 1} (\eta/n - \operatorname{arctan}(\eta/n)) + \sum_{k=1}^{\mathcal{l}} \operatorname{arctan}(\eta/k)`,
 
-and the Coulomb normalising constant by `C_ℓ(η) = 2^ℓ e^{−πη/2} |Γ(ℓ + 1 + iη)| / (2ℓ + 1)!`
-(DLMF 33.2.5), for `ℓ ∈ ℕ` and real `η`.
+and the Coulomb normalising constant by
+$`C_{\mathcal{l}}(\eta) = 2^{\mathcal{l}} e^{-\pi\eta/2} |\Gamma(\mathcal{l} + 1 + i\eta)| / (2\mathcal{l} + 1)!`
+(DLMF 33.2.5), for $`\mathcal{l} \in \mathbb{N}` and real $`\eta`.
 
 ## Main results
 
-* `TauCeti.coulombPhase_spec`: `σ_ℓ` is continuous, `σ_ℓ(0) = 0`, and
-  `Γ(ℓ + 1 + iη) = |Γ(ℓ + 1 + iη)| e^{iσ_ℓ(η)}`.
-* `TauCeti.coulombPhase_succ`, `TauCeti.coulombPhase_neg`: `σ_{ℓ+1}(η) = σ_ℓ(η) + arctan(η/(ℓ + 1))`
-  and `σ_ℓ(−η) = −σ_ℓ(η)`.
-* `TauCeti.coulombPhase_unique`: the normalized continuous Gamma phase is unique.
-* `TauCeti.coulombC_sq`: `C_ℓ(η)² = 4^ℓ · 2πη/(e^{2πη} − 1) · ∏_{k=1}^{ℓ} (η² + k²) / ((2ℓ + 1)!)²`
-  for `η ≠ 0` (DLMF 33.2.6).
-* `TauCeti.coulombC_succ`: `C_{ℓ+1}(η) = ((ℓ + 1)² + η²)^{1/2} / ((ℓ + 1)(2ℓ + 3)) · C_ℓ(η)`
+* {forward}`TauCeti.coulombPhase_spec`: $`\sigma_{\mathcal{l}}` is continuous,
+  $`\sigma_{\mathcal{l}}(0) = 0`, and
+  $`\Gamma(\mathcal{l} + 1 + i\eta) = |\Gamma(\mathcal{l} + 1 + i\eta)| e^{i\sigma_{\mathcal{l}}(\eta)}`.
+* {forward}`TauCeti.coulombPhase_succ`, {forward}`TauCeti.coulombPhase_neg`:
+  $`\sigma_{\mathcal{l}+1}(\eta) = \sigma_{\mathcal{l}}(\eta) + \operatorname{arctan}(\eta/(\mathcal{l} + 1))`
+  and $`\sigma_{\mathcal{l}}(-\eta) = -\sigma_{\mathcal{l}}(\eta)`.
+* {forward}`TauCeti.coulombPhase_unique`: the normalized continuous Gamma phase is unique.
+* {forward}`TauCeti.coulombC_sq`:
+  $`C_{\mathcal{l}}(\eta)^2 = 4^{\mathcal{l}} \cdot 2\pi\eta/(e^{2\pi\eta} - 1) \cdot \prod_{k=1}^{\mathcal{l}} (\eta^2 + k^2) / ((2\mathcal{l} + 1)!)^2`
+  for $`\eta \ne 0` (DLMF 33.2.6).
+* {forward}`TauCeti.coulombC_succ`:
+  $`C_{\mathcal{l}+1}(\eta) = ((\mathcal{l} + 1)^2 + \eta^2)^{1/2} / ((\mathcal{l} + 1)(2\mathcal{l} + 3)) \cdot C_{\mathcal{l}}(\eta)`
   (DLMF 33.4.1 with 33.13.2).
-* `TauCeti.coulombC_pos`, `TauCeti.coulombC_zero_right`: `C_ℓ(η) > 0` and
-  `C_ℓ(0) = 1/(2ℓ + 1)!!` (DLMF 33.5.6).
+* {forward}`TauCeti.coulombC_pos`, {forward}`TauCeti.coulombC_zero_right`:
+  $`C_{\mathcal{l}}(\eta) > 0` and $`C_{\mathcal{l}}(0) = 1/(2\mathcal{l} + 1)!!` (DLMF 33.5.6).
 
-The phase is identified through Euler's limit `Complex.GammaSeq_tendsto_Gamma`: the phase of
-`GammaSeq (1 + iη) n` is `η log n − ∑_{j ≤ n} arctan(η/(j + 1))`, which tends to `σ_0(η)`;
-the functional equation then adds `arctan(η/(k + 1))` at each step in `ℓ`.
+The phase is identified through Euler's limit {name}`Complex.GammaSeq_tendsto_Gamma`: the phase of
+$`\operatorname{GammaSeq}(1 + i\eta, n)` is
+$`\eta \log n - \sum_{j \le n} \operatorname{arctan}(\eta/(j + 1))`, which tends to
+$`\sigma_0(\eta)`; the functional equation then adds $`\operatorname{arctan}(\eta/(k + 1))` at each
+step in $`\mathcal{l}`.
 
-Adapted from `DLMF/Coulomb/RhoEtaEquation.lean` (`phaseShift_spec`) and
-`DLMF/Coulomb/Basic/Properties.lean` (`coulombC_pos`, `coulombC_sq_eq_prod`,
-`norm_Gamma_nat_add_one_add_I_mul_sq`) in lean-DLMF (<https://github.com/bjbraams/lean-DLMF>).
+Adapted from
+[DLMF/Coulomb/RhoEtaEquation.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Coulomb/RhoEtaEquation.lean)
+(the source's phase-shift specification lemma) and
+[DLMF/Coulomb/Basic/Properties.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Coulomb/Basic/Properties.lean)
+({forward (full := TauCeti.coulombC_pos)}`coulombC_pos`, the source's product formula for
+$`C_{\mathcal{l}}(\eta)^2`, the source's formula for $`|\Gamma(\mathcal{l} + 1 + i\eta)|^2`) in
+lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`).
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, §§33.2, 33.4, 33.5,
-  <https://dlmf.nist.gov/33.2>.
-* N. M. Temme, *Special Functions*, Wiley, 1996, p. 178.
+* _NIST Digital Library of Mathematical Functions_, §§33.2, 33.4, 33.5,
+  {url}`https://dlmf.nist.gov/33.2`.
+* N. M. Temme, _Special Functions_, Wiley, 1996, p. 178.
 -/
 
 public section
@@ -69,9 +84,11 @@ namespace TauCeti
 
 /-! ### The Coulomb phase shift -/
 
-/-- The Coulomb phase shift `σ_ℓ(η)` (DLMF 33.2.10), by the argument of Weierstrass's product:
-`σ_ℓ(η) = −γη + ∑_{n≥1} (η/n − arctan(η/n)) + ∑_{k=1}^{ℓ} arctan(η/k)`. It is the continuous
-phase of `Γ(ℓ + 1 + iη)` that vanishes at `η = 0` (`TauCeti.coulombPhase_spec`). -/
+/-- The Coulomb phase shift $`\sigma_{\mathcal{l}}(\eta)` (DLMF 33.2.10), by the argument of
+Weierstrass's product:
+$`\sigma_{\mathcal{l}}(\eta) = -\gamma\eta + \sum_{n\ge 1} (\eta/n - \operatorname{arctan}(\eta/n)) + \sum_{k=1}^{\mathcal{l}} \operatorname{arctan}(\eta/k)`.
+It is the continuous phase of $`\Gamma(\mathcal{l} + 1 + i\eta)` that vanishes at $`\eta = 0`
+({forward}`TauCeti.coulombPhase_spec`). -/
 def coulombPhase (ℓ : ℕ) (η : ℝ) : ℝ :=
   -Real.eulerMascheroniConstant * η +
       ∑' n : ℕ, (η / ((n : ℝ) + 1) - Real.arctan (η / ((n : ℝ) + 1))) +
@@ -84,7 +101,7 @@ theorem coulombPhase_def (ℓ : ℕ) (η : ℝ) :
     ∑ k ∈ Finset.range ℓ, Real.arctan (η / ((k : ℝ) + 1)) :=
   (rfl)
 
-/-- The Coulomb phase shift is continuous in `η`. -/
+/-- The Coulomb phase shift is continuous in $`\eta`. -/
 @[fun_prop]
 theorem continuous_coulombPhase (ℓ : ℕ) : Continuous (coulombPhase ℓ) := by
   have hT : Continuous fun η : ℝ =>
@@ -102,18 +119,21 @@ theorem continuous_coulombPhase (ℓ : ℕ) : Continuous (coulombPhase ℓ) := b
   exact ((continuous_const.mul continuous_id).add hT).add
     (by fun_prop : Continuous fun η : ℝ => ∑ k ∈ Finset.range ℓ, Real.arctan (η / ((k : ℝ) + 1)))
 
-/-- The Coulomb phase shift vanishes at `η = 0`. -/
+/-- The Coulomb phase shift vanishes at $`\eta = 0`. -/
 @[simp]
 theorem coulombPhase_zero_right (ℓ : ℕ) : coulombPhase ℓ 0 = 0 := by
   simp [coulombPhase_def]
 
-/-- The step in `ℓ`: `σ_{ℓ+1}(η) = σ_ℓ(η) + arctan(η/(ℓ + 1))`. -/
+/-- The step in {lean}`ℓ`:
+$`\sigma_{\mathcal{l}+1}(\eta) = \sigma_{\mathcal{l}}(\eta) + \operatorname{arctan}(\eta/(\mathcal{l} + 1))`.
+-/
 theorem coulombPhase_succ (ℓ : ℕ) (η : ℝ) :
     coulombPhase (ℓ + 1) η = coulombPhase ℓ η + Real.arctan (η / ((ℓ : ℝ) + 1)) := by
   simp only [coulombPhase_def, Finset.sum_range_succ]
   ring
 
-/-- The Coulomb phase shift is odd in `η`: `σ_ℓ(−η) = −σ_ℓ(η)`. -/
+/-- The Coulomb phase shift is odd in {lean}`η`:
+$`\sigma_{\mathcal{l}}(-\eta) = -\sigma_{\mathcal{l}}(\eta)`. -/
 @[simp]
 theorem coulombPhase_neg (ℓ : ℕ) (η : ℝ) : coulombPhase ℓ (-η) = -coulombPhase ℓ η := by
   have h (n : ℕ) : -η / ((n : ℝ) + 1) - Real.arctan (-η / ((n : ℝ) + 1)) =
@@ -123,8 +143,9 @@ theorem coulombPhase_neg (ℓ : ℕ) (η : ℝ) : coulombPhase ℓ (-η) = -coul
   simp_rw [coulombPhase_def, h, tsum_neg, neg_div, Real.arctan_neg, Finset.sum_neg_distrib]
   ring
 
-/-- The phases of `GammaSeq (1 + iη) n` tend to `σ_0(η)`:
-`η log n − ∑_{j ≤ n} arctan(η/(j + 1)) → −γη + ∑_{n≥1} (η/n − arctan(η/n))`. -/
+/-- The phases of $`\operatorname{GammaSeq}(1 + i\eta, n)` tend to $`\sigma_0(\eta)`:
+$`\eta \log n - \sum_{j \le n} \operatorname{arctan}(\eta/(j + 1)) \to -\gamma\eta + \sum_{n\ge 1} (\eta/n - \operatorname{arctan}(\eta/n))`.
+-/
 theorem tendsto_mul_log_sub_sum_arctan (η : ℝ) :
     Tendsto (fun n : ℕ => η * Real.log n -
       ∑ j ∈ Finset.range (n + 1), Real.arctan (η / ((j : ℝ) + 1))) atTop
@@ -149,7 +170,8 @@ theorem tendsto_mul_log_sub_sum_arctan (η : ℝ) :
     ring
   · ring_nf
 
-/-- **DLMF 33.2.10 at `ℓ = 0`**: `Γ(1 + iη) = |Γ(1 + iη)| e^{iσ_0(η)}`. -/
+/-- *DLMF 33.2.10 at $`\mathcal{l} = 0`*:
+$`\Gamma(1 + i\eta) = |\Gamma(1 + i\eta)| e^{i\sigma_0(\eta)}`. -/
 theorem Gamma_one_add_mul_I_eq_norm_mul_exp_coulombPhase_mul_I (η : ℝ) :
     Gamma (1 + η * I) = ‖Gamma (1 + η * I)‖ * exp ((coulombPhase 0 η : ℂ) * I) := by
   have hlim := GammaSeq_tendsto_Gamma (1 + η * I)
@@ -162,7 +184,9 @@ theorem Gamma_one_add_mul_I_eq_norm_mul_exp_coulombPhase_mul_I (η : ℝ) :
   exact tendsto_nhds_unique hlim
     (h2.congr fun n => (Real.GammaSeq_one_add_mul_I_eq_norm_mul_exp η n).symm)
 
-/-- **DLMF 33.2.10**: `Γ(ℓ + 1 + iη) = |Γ(ℓ + 1 + iη)| e^{iσ_ℓ(η)}`. -/
+/-- *DLMF 33.2.10*:
+$`\Gamma(\mathcal{l} + 1 + i\eta) = |\Gamma(\mathcal{l} + 1 + i\eta)| e^{i\sigma_{\mathcal{l}}(\eta)}`.
+-/
 theorem Gamma_natCast_add_one_add_mul_I_eq_norm_mul_exp_coulombPhase_mul_I (ℓ : ℕ) (η : ℝ) :
     Gamma ((ℓ : ℂ) + 1 + η * I) =
       ‖Gamma ((ℓ : ℂ) + 1 + η * I)‖ * exp ((coulombPhase ℓ η : ℂ) * I) := by
@@ -178,8 +202,10 @@ theorem Gamma_natCast_add_one_add_mul_I_eq_norm_mul_exp_coulombPhase_mul_I (ℓ 
     conv_lhs => rw [← norm_mul_exp_arctan_natCast_add_one_add_mul_I n η, ih]
     ring
 
-/-- **The Coulomb phase shift** (DLMF 33.2.10): `σ_ℓ` is continuous, vanishes at `η = 0`, and is
-a phase of `Γ(ℓ + 1 + iη)`: `Γ(ℓ + 1 + iη) = |Γ(ℓ + 1 + iη)| e^{iσ_ℓ(η)}`. -/
+/-- *The Coulomb phase shift* (DLMF 33.2.10): $`\sigma_{\mathcal{l}}` is continuous, vanishes at
+$`\eta = 0`, and is a phase of $`\Gamma(\mathcal{l} + 1 + i\eta)`:
+$`\Gamma(\mathcal{l} + 1 + i\eta) = |\Gamma(\mathcal{l} + 1 + i\eta)| e^{i\sigma_{\mathcal{l}}(\eta)}`.
+-/
 theorem coulombPhase_spec (ℓ : ℕ) :
     Continuous (coulombPhase ℓ) ∧ coulombPhase ℓ 0 = 0 ∧
       ∀ η : ℝ, Gamma ((ℓ : ℂ) + 1 + (η : ℂ) * I) =
@@ -187,7 +213,8 @@ theorem coulombPhase_spec (ℓ : ℕ) :
   ⟨continuous_coulombPhase ℓ, coulombPhase_zero_right ℓ,
     Gamma_natCast_add_one_add_mul_I_eq_norm_mul_exp_coulombPhase_mul_I ℓ⟩
 
-/-- A continuous phase of `Γ(ℓ + 1 + iη)` that vanishes at zero is the Coulomb phase shift. -/
+/-- A continuous phase of $`\Gamma(\mathcal{l} + 1 + i\eta)` that vanishes at zero is the Coulomb
+phase shift. -/
 theorem coulombPhase_unique (ℓ : ℕ) {σ : ℝ → ℝ} (hσ : Continuous σ) (hzero : σ 0 = 0)
     (hphase : ∀ η : ℝ, Gamma ((ℓ : ℂ) + 1 + η * I) =
       ‖Gamma ((ℓ : ℂ) + 1 + η * I)‖ * exp ((σ η : ℂ) * I)) :
@@ -206,7 +233,8 @@ theorem coulombPhase_unique (ℓ : ℕ) {σ : ℝ → ℝ} (hσ : Continuous σ)
 
 /-! ### The Coulomb normalising constant -/
 
-/-- The Coulomb normalising constant `C_ℓ(η) = 2^ℓ e^{−πη/2} |Γ(ℓ + 1 + iη)| / (2ℓ + 1)!`
+/-- The Coulomb normalising constant
+$`C_{\mathcal{l}}(\eta) = 2^{\mathcal{l}} e^{-\pi\eta/2} |\Gamma(\mathcal{l} + 1 + i\eta)| / (2\mathcal{l} + 1)!`
 (DLMF 33.2.5). -/
 def coulombC (ℓ : ℕ) (η : ℝ) : ℝ :=
   2 ^ ℓ * Real.exp (-(π * η) / 2) * ‖Gamma ((ℓ : ℂ) + 1 + (η : ℂ) * I)‖ / ((2 * ℓ + 1)! : ℝ)
@@ -229,8 +257,9 @@ theorem coulombC_pos (ℓ : ℕ) (η : ℝ) : 0 < coulombC ℓ η := by
 theorem coulombC_ne_zero (ℓ : ℕ) (η : ℝ) : coulombC ℓ η ≠ 0 :=
   (coulombC_pos ℓ η).ne'
 
-/-- **The closed form of `C_ℓ(η)²`** (DLMF 33.2.6): for `η ≠ 0`,
-`C_ℓ(η)² = 4^ℓ · 2πη/(e^{2πη} − 1) · ∏_{k=1}^{ℓ} (η² + k²) / ((2ℓ + 1)!)²`. -/
+/-- *The closed form of $`C_{\mathcal{l}}(\eta)^2`* (DLMF 33.2.6): for $`\eta \ne 0`,
+$`C_{\mathcal{l}}(\eta)^2 = 4^{\mathcal{l}} \cdot 2\pi\eta/(e^{2\pi\eta} - 1) \cdot \prod_{k=1}^{\mathcal{l}} (\eta^2 + k^2) / ((2\mathcal{l} + 1)!)^2`.
+-/
 theorem coulombC_sq (ℓ : ℕ) {η : ℝ} (hη : η ≠ 0) :
     coulombC ℓ η ^ 2 =
       4 ^ ℓ * (2 * π * η / (Real.exp (2 * π * η) - 1)) *
@@ -256,8 +285,9 @@ theorem coulombC_sq (ℓ : ℕ) {η : ℝ} (hη : η ≠ 0) :
   rw [Nat.norm_Gamma_natCast_add_one_add_mul_I_sq, norm_Gamma_one_add_mul_I_sq hη, h4, ← hkey]
   ring
 
-/-- **The ratio of successive normalising constants** (DLMF 33.4.1 with 33.13.2):
-`C_{ℓ+1}(η) = ((ℓ + 1)² + η²)^{1/2} / ((ℓ + 1)(2ℓ + 3)) · C_ℓ(η)`. -/
+/-- *The ratio of successive normalising constants* (DLMF 33.4.1 with 33.13.2):
+$`C_{\mathcal{l}+1}(\eta) = ((\mathcal{l} + 1)^2 + \eta^2)^{1/2} / ((\mathcal{l} + 1)(2\mathcal{l} + 3)) \cdot C_{\mathcal{l}}(\eta)`.
+-/
 theorem coulombC_succ (ℓ : ℕ) (η : ℝ) :
     coulombC (ℓ + 1) η =
       Real.sqrt (((ℓ : ℝ) + 1) ^ 2 + η ^ 2) / (((ℓ : ℝ) + 1) * (2 * ℓ + 3)) * coulombC ℓ η := by
@@ -274,7 +304,9 @@ theorem coulombC_succ (ℓ : ℕ) (η : ℝ) :
   field_simp
   ring
 
-/-- The value at `η = 0` (DLMF 33.5.6): `C_ℓ(0) = 2^ℓ ℓ!/(2ℓ + 1)! = 1/(2ℓ + 1)!!`. -/
+/-- The value at $`\eta = 0` (DLMF 33.5.6):
+$`C_{\mathcal{l}}(0) = 2^{\mathcal{l}} \mathcal{l}!/(2\mathcal{l} + 1)! = 1/(2\mathcal{l} + 1)!!`.
+-/
 @[simp]
 theorem coulombC_zero_right (ℓ : ℕ) : coulombC ℓ 0 = ((2 * ℓ + 1)‼ : ℝ)⁻¹ := by
   have hfac : ((2 * ℓ + 1)! : ℝ) = (2 * ℓ + 1)‼ * (2 ^ ℓ * ℓ !) := by

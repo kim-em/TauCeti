@@ -11,82 +11,92 @@ public import TauCeti.Analysis.SpecificLimits.WeightedGeometric
 import TauCeti.Analysis.SpecialFunctions.Complex.Log.Taylor
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex logarithm bounds and Taylor series
 
-Mathlib's `Complex.hasSum_taylorSeries_neg_log'` expands `-log (1 - z)` as `∑' e, z ^ (e+1)/(e+1)`
-for a single `z` of modulus less than one.  This file first sums that over a family `r : ι → ℂ`: the
-double family indexed by `ι × ℕ` is summable, so the sum may be regrouped fibrewise and the
+Mathlib's {name}`Complex.hasSum_taylorSeries_neg_log'` expands $`-\log (1 - z)` as
+{forward_lean}`∑' e, z ^ (e+1)/(e+1)` for a single $`z` of modulus less than one. This file first
+sums that over a family $`r : \iota \to \mathbb{C}`: the double family indexed by
+$`\iota \times \mathbb{N}` is summable, so the sum may be regrouped fibrewise and the
 prime-power-style sum over pairs equals the sum of local logarithms.
 
-For the summability of the double family both hypotheses are needed.  `∀ i, ‖r i‖ < 1` alone does
-not suffice: the fibre at `i` sums to `‖r i‖ / (1 - ‖r i‖)`, which is dominated by `‖r i‖` only
-when `‖r i‖` is bounded away from `1`, and summability of `r` is what supplies that uniformity.
-The identity for the sum, by contrast, needs only `∀ i, ‖r i‖ < 1`: if `r` is not summable, then
-neither side is summable and both are `0`.  The double-family summability is not proved here: it
-is `TauCeti.summable_mul_norm_pow_succ`, stated for a seminormed additive group and an arbitrary
-real weight, and this file uses it at weight `1`.
+For the summability of the double family both hypotheses are needed. $`\forall i,\ \|r(i)\| < 1`
+alone does not suffice: the fibre at $`i` sums to $`\|r i\| / (1 - \|r i\|)`, which is dominated by
+$`\|r i\|` only when $`\|r i\|` is bounded away from $`1`, and summability of $`r` is what supplies
+that uniformity. The identity for the sum, by contrast, needs only $`\forall i,\ \|r(i)\| < 1`: if
+$`r` is not summable, then neither side is summable and both are $`0`. The double-family summability
+is not proved here: it is {name}`TauCeti.summable_mul_norm_pow_succ`, stated for a seminormed
+additive group and an arbitrary real weight, and this file uses it at weight $`1`.
 
-For a single `z` of modulus less than one, comparing the Taylor series termwise bounds
-`‖log (1 - z)‖` by `-Real.log (1 - ‖z‖)`, the value of the same function at the real point
-`‖z‖`. The file also gives an explicit truncation error for a single `z`: the `n`-th partial sum
-`∑ j ∈ Icc 1 n, z ^ j / j` differs from `log (1 - z)⁻¹` by at most
-`‖z‖ ^ (n + 1) / ((1 - ‖z‖) (n + 1))`, which restates Mathlib's
-`Complex.norm_log_one_sub_inv_add_logTaylor_neg_le` with the Taylor polynomial written out.  At
-`z = w / p`, for `‖w‖ ≤ 1` and a natural number `p ≥ 2`, this becomes `2 / p ^ (n + 1)`, and the
-factor `1 - w / p` is nonzero.  These are the estimates used to compare an Euler factor
-`(1 - w / p)⁻¹` with the prime-power partial sums of its logarithm.
+For a single $`z` of modulus less than one, comparing the Taylor series termwise bounds
+$`\|\log (1 - z)\|` by $`-\log(1 - \|z\|)`, the value of the same function at the real point
+$`\|z\|`. The file also gives an explicit truncation error for a single $`z`: the $`n`-th partial
+sum $`\sum_{j \in \operatorname{Icc}(1, n)} z^j / j` differs from $`\log (1 - z)^{-1}` by at most
+$`\|z\|^{n + 1} / ((1 - \|z\|) (n + 1))`, which restates Mathlib's
+{name}`Complex.norm_log_one_sub_inv_add_logTaylor_neg_le` with the Taylor polynomial written out. At
+$`z = w / p`, for $`\|w\| \le 1` and a natural number $`p \ge 2`, this becomes $`2 / p^{n + 1}`, and
+the factor $`1 - w / p` is nonzero. These are the estimates used to compare an Euler factor
+$`(1 - w / p)^{-1}` with the prime-power partial sums of its logarithm.
 
-The estimate `Complex.norm_log_le_of_re_mem_Icc` bounds the principal logarithm uniformly
-in the real part on a positive vertical strip, with logarithmic growth in the imaginary part.
-Its proof adapts Robby Sneiderman’s strip argument from
+The estimate {forward}`Complex.norm_log_le_of_re_mem_Icc` bounds the principal logarithm uniformly
+in the real part on a positive vertical strip, with logarithmic growth in the imaginary part. Its
+proof adapts Robby Sneiderman’s strip argument from
 [PrimeNumberTheoremAnd](https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/83f85e91fccdeecc8248fe6d51c30edfb3a07d15/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Gamma/DigammaBounds.lean).
-Off the real axis, `|Real.log ‖z‖ - Real.log |im z||` is bounded above by
-`(re z / im z) ^ 2 / 2`; the lower half-plane follows from the upper one by conjugation.
-Away from the branch cut, on any vertical line `Re z = x` with `x ≥ 2`, the real part
-`Real.log ‖x + t I‖` of `Complex.log (x + t I)` differs from `Real.log (1 + |t|)` by at most
-`Real.log x`, comparing holomorphic logarithmic strip weights with the real height scale
-`1 + |Im z|`.
+Off the real axis, $`|\log \|z\| - \log |\operatorname{Im} z||` is bounded above by
+$`(re z / im z)^2 / 2`; the lower half-plane follows from the upper one by conjugation. Away from
+the branch cut, on any vertical line $`\operatorname{Re} z = x` with $`x \ge 2`, the real part
+$`\log \|x + t I\|` of $`\log(x + t I)` differs from {forward_lean}`Real.log (1 + |t|)` by at most
+{forward_lean}`Real.log x`, comparing holomorphic logarithmic strip weights with the real height
+scale $`1 + |\operatorname{Im} z|`.
 
-Finally, Mathlib's `Complex.hasSum_taylorSeries_log` has a vanishing constant term; dropping it
-re-indexes the Taylor series of `log (1 + z)` from `0`, the form a power series without constant
-term takes.  Away from the disc, factoring `1 - t z = -z (t - z⁻¹)` isolates the logarithmic
-singularity of `log (1 - t z)` along a real ray into `|log |t - Re(z⁻¹)||`.
+Finally, Mathlib's {name}`Complex.hasSum_taylorSeries_log` has a vanishing constant term; dropping
+it re-indexes the Taylor series of $`\log (1 + z)` from $`0`, the form a power series without
+constant term takes. Away from the disc, factoring $`1 - t z = -z (t - z^{-1})` isolates the
+logarithmic singularity of $`\log(1 - t(z))` along a real ray into
+$`|\log |t - \operatorname{Re}(z^{-1})||`.
 
 ## Main results
 
-* `Complex.summable_taylorSeries_neg_log`: for a summable `r : ι → ℂ` with every `‖r i‖ < 1`, the
-  family `(i, e) ↦ r i ^ (e + 1) / (e + 1)` is summable over `ι × ℕ`.
-* `Complex.summable_of_summable_neg_log_one_sub`: if every `r i ≠ 1` and `-log (1 - r i)` is
-  summable, then `r` is summable (the converse of Mathlib's `Summable.clog_one_sub`).
-* `Complex.tsum_taylorSeries_neg_log`: for every `r` with `‖r i‖ < 1`, the sum over `ι × ℕ` is
-  `∑' i, -log (1 - r i)` (both sides are `0` when `r` is not summable).
-* `Complex.norm_log_one_sub_le_neg_log_one_sub_norm`: for `‖z‖ < 1`,
-  `‖log (1 - z)‖ ≤ -Real.log (1 - ‖z‖)`.
-* `Complex.norm_log_one_sub_inv_sub_sum_Icc_le`: the truncation error of the same Taylor series
-  for a single `z`, with its `n`-th partial sum `∑ j ∈ Icc 1 n, z ^ j / j`.
-* `Complex.norm_log_one_sub_div_inv_sub_sum_Icc_le`: the same truncation error at `z = w / p`,
-  for `‖w‖ ≤ 1` and a natural number `p ≥ 2`, bounded by `2 / p ^ (n + 1)`.
-* `Complex.one_sub_div_natCast_ne_zero`: for `‖w‖ ≤ 1` and a natural number `p > 1`, the factor
-  `1 - w / p` is nonzero.
-* `Complex.hasSum_taylorSeries_log'`: `log (1 + z) = ∑ₙ (-1) ^ n z ^ (n + 1) / (n + 1)` for
-  `‖z‖ < 1`.
-* `Complex.norm_neg_one_pow_div_add_one`: the coefficients of that series have norm
-  `(n + 1)⁻¹`.
-* `Complex.norm_log_one_sub_ofReal_mul_le`: for `z : ℂ` and real `t ≠ Re(z⁻¹)`, bounds
-  `‖log (1 - t * z)‖` in terms of `|log |t - Re(z⁻¹)||`.
-* `Complex.norm_log_le_of_re_mem_Icc`: an explicit principal-log norm bound on every
+* {forward}`Complex.summable_taylorSeries_neg_log`: for a summable $`r : \iota \to \mathbb{C}` with
+  every $`\|r i\| < 1`, the family $`(i, e) \mapsto r i^{e + 1} / (e + 1)` is summable over
+  $`\iota \times \mathbb{N}`.
+* {forward}`Complex.summable_of_summable_neg_log_one_sub`: if every $`r i \ne 1` and
+  $`-\log(1 - r(i))` is summable, then $`r` is summable (the converse of Mathlib's
+  {name (scope := "Mathlib.NumberTheory.EulerProduct.ExpLog")}`Summable.clog_one_sub`).
+* {forward}`Complex.tsum_taylorSeries_neg_log`: for every $`r` with $`\|r i\| < 1`, the sum over
+  $`\iota \times \mathbb{N}` is $`\sum_i -\log(1 - r(i))` (both sides are $`0` when $`r` is not
+  summable).
+* {forward}`Complex.norm_log_one_sub_le_neg_log_one_sub_norm`: for $`\|z\| < 1`,
+  {forward_lean (ns := Complex)}`‖log (1 - z)‖ ≤ -Real.log (1 - ‖z‖)`.
+* {forward}`Complex.norm_log_one_sub_inv_sub_sum_Icc_le`: the truncation error of the same Taylor
+  series for a single $`z`, with its $`n`-th partial sum
+  $`\sum_{j \in \operatorname{Icc}(1, n)} z^j / j`.
+* {forward}`Complex.norm_log_one_sub_div_inv_sub_sum_Icc_le`: the same truncation error at
+  $`z = w / p`, for $`\|w\| \le 1` and a natural number $`p \ge 2`, bounded by $`2 / p^{n + 1}`.
+* {forward}`Complex.one_sub_div_natCast_ne_zero`: for $`\|w\| \le 1` and a natural number $`p > 1`,
+  the factor $`1 - w / p` is nonzero.
+* {forward}`Complex.hasSum_taylorSeries_log'`: $`\log(1 + z) = \sum_n (-1)^n z^{n + 1} / (n + 1)`
+  for $`\|z\| < 1`.
+* {forward}`Complex.norm_neg_one_pow_div_add_one`: the coefficients of that series have norm
+  $`(n + 1)^{-1}`.
+* {forward}`Complex.norm_log_one_sub_ofReal_mul_le`: for $`z : \mathbb{C}` and real
+  $`t \ne \operatorname{Re}(z^{-1})`, bounds $`\|\log (1 - t \cdot z)\|` in terms of
+  $`|\log |t - \operatorname{Re}(z^{-1})||`.
+* {forward}`Complex.norm_log_le_of_re_mem_Icc`: an explicit principal-log norm bound on every
   positive vertical strip, including empty and singleton strips.
-* `Complex.abs_log_norm_ofReal_add_mul_I_sub_le`: for `2 ≤ x` and `t : ℝ`,
-  `|Real.log ‖(x : ℂ) + t * I‖ - Real.log (1 + |t|)| ≤ Real.log x`.
-* `Complex.log_norm_sub_log_abs_im`: the exact logarithmic correction off the real axis.
-* `Complex.abs_log_norm_sub_log_abs_im_le`: off the real axis,
-  `|Real.log ‖z‖ - Real.log |im z|| ≤ (re z / im z) ^ 2 / 2`.
-* `Complex.tendsto_mul_log_one_add_div_cobounded`: `z log (1 + c / z) → c` at infinity.
-* `Complex.tendsto_mul_log_add_sub_log`: in a closed sector `|arg z| ≤ π - δ`,
-  `z (log (z + c) - log z) → c` as `z → ∞`.
-* `Complex.tendsto_log_add_sub_log`: the unscaled logarithm difference tends to zero
+* {forward}`Complex.abs_log_norm_ofReal_add_mul_I_sub_le`: for $`2 \le x` and $`t : \mathbb{R}`,
+  $`|\log \|x + t i\| - \log(1 + |t|)| \le \log x`.
+* {forward}`Complex.log_norm_sub_log_abs_im`: the exact logarithmic correction off the real axis.
+* {forward}`Complex.abs_log_norm_sub_log_abs_im_le`: off the real axis,
+  $`|\log \|z\| - \log |\operatorname{Im} z|| \le (\operatorname{Re} z / \operatorname{Im} z)^2 / 2`.
+* {forward}`Complex.tendsto_mul_log_one_add_div_cobounded`: $`z \log (1 + c / z) \to c` at infinity.
+* {forward}`Complex.tendsto_mul_log_add_sub_log`: in a closed sector $`|\arg z| \le \pi - \delta`,
+  $`z (\log (z + c) - \log z) \to c` as $`z \to \infty`.
+* {forward}`Complex.tendsto_log_add_sub_log`: the unscaled logarithm difference tends to zero
   on those sectors.
 -/
 
@@ -94,12 +104,12 @@ public section
 
 namespace Complex
 
-/-- **The Taylor family of `-log (1 - rᵢ)` is summable over index and exponent together.**  For a
-summable family `r` of complex numbers, all of modulus less than one, the double family
-`(i, e) ↦ rᵢ ^ (e + 1) / (e + 1)` is absolutely summable, so its sum may be taken fibrewise.
+/-- *The Taylor family of $`-\log (1 - r_i)` is summable over index and exponent together.*  For a
+summable family {lean}`r` of complex numbers, all of modulus less than one, the double family
+$`(i, e) \mapsto r_i^{e + 1} / (e + 1)` is absolutely summable, so its sum may be taken fibrewise.
 
 Both hypotheses are needed, and neither is arithmetic: see the module docstring for why
-`∀ i, ‖r i‖ < 1` alone does not suffice. -/
+{lean}`∀ i, ‖r i‖ < 1` alone does not suffice. -/
 theorem summable_taylorSeries_neg_log {ι : Type*} {r : ι → ℂ} (hr : Summable r)
     (h1 : ∀ i, ‖r i‖ < 1) :
     Summable fun ie : ι × ℕ ↦ r ie.1 ^ (ie.2 + 1) / ((ie.2 : ℂ) + 1) := by
@@ -121,8 +131,9 @@ theorem summable_taylorSeries_neg_log {ι : Type*} {r : ι → ℂ} (hr : Summab
   exact_mod_cast Nat.succ_le_succ (Nat.zero_le e)
 
 
-/-- **Summability of `-log (1 - rᵢ)` forces summability of `r`**, the converse of Mathlib's
-`Summable.clog_one_sub`, for `rᵢ ≠ 1`: once the logarithm is small, `‖rᵢ‖ ≤ 2 ‖log (1 - rᵢ)‖`. -/
+/-- *Summability of $`-\log (1 - r_i)` forces summability of {lean}`r`*, the converse of Mathlib's
+{name (scope := "Mathlib.NumberTheory.EulerProduct.ExpLog")}`Summable.clog_one_sub`, for
+$`r_i \ne 1`: once the logarithm is small, $`\|r_i\| \le 2 \|\log (1 - r_i)\|`. -/
 theorem summable_of_summable_neg_log_one_sub {ι : Type*} {r : ι → ℂ} (h1 : ∀ i, r i ≠ 1)
     (hg : Summable fun i ↦ -Complex.log (1 - r i)) : Summable r := by
   refine Summable.of_norm_bounded_eventually (hg.norm.mul_left 2) ?_
@@ -133,10 +144,11 @@ theorem summable_of_summable_neg_log_one_sub {ι : Type*} {r : ι → ℂ} (h1 :
   rw [Complex.exp_log hne, show 1 - r i - 1 = -r i by ring, norm_neg] at h2
   simpa using h2
 
-/-- **The double sum is the sum of the local logarithms.**  For `r : ι → ℂ` with every
-`‖r i‖ < 1`, summing the Taylor series of `-log (1 - r i)` over `ι × ℕ` gives
-`∑' i, -log (1 - r i)`, the fibrewise regrouping that `summable_taylorSeries_neg_log` licenses.
-If `r` is not summable, neither sum is summable and both are the junk value `0`. -/
+/-- *The double sum is the sum of the local logarithms.* For $`r : \iota \to \mathbb{C}` with every
+$`\|r i\| < 1`, summing the Taylor series of $`-\log(1 - r(i))` over $`\iota \times \mathbb{N}`
+gives {lean}`∑' i, -log (1 - r i)`, the fibrewise regrouping that
+{name}`summable_taylorSeries_neg_log` licenses. If {lean}`r` is not summable, neither sum is
+summable and both are the junk value $`0`. -/
 theorem tsum_taylorSeries_neg_log {ι : Type*} {r : ι → ℂ} (h1 : ∀ i, ‖r i‖ < 1) :
     ∑' ie : ι × ℕ, r ie.1 ^ (ie.2 + 1) / ((ie.2 : ℂ) + 1) = ∑' i, -Complex.log (1 - r i) := by
   have hfib : ∀ i, HasSum (fun e : ℕ ↦ r i ^ (e + 1) / ((e : ℂ) + 1))
@@ -149,8 +161,8 @@ theorem tsum_taylorSeries_neg_log {ι : Type*} {r : ι → ℂ} (h1 : ∀ i, ‖
     refine tsum_eq_zero_of_not_summable fun hS ↦ hg ?_
     exact (hS.hasSum.prod_fiberwise hfib).summable
 
-/-- The Taylor series of `log (1 + z)` without its vanishing constant term:
-`log (1 + z) = ∑ₙ (-1) ^ n z ^ (n + 1) / (n + 1)` for `‖z‖ < 1`. -/
+/-- The Taylor series of {lean}`log (1 + z)` without its vanishing constant term:
+$`\log(1 + z) = \sum_n (-1)^n z^{n + 1} / (n + 1)` for $`\|z\| < 1`. -/
 theorem hasSum_taylorSeries_log' {z : ℂ} (hz : ‖z‖ < 1) :
     HasSum (fun n : ℕ ↦ (-1) ^ n / (n + 1) * z ^ (n + 1)) (log (1 + z)) := by
   have h := (hasSum_nat_add_iff' 1).2 (hasSum_taylorSeries_log hz)
@@ -161,16 +173,17 @@ theorem hasSum_taylorSeries_log' {z : ℂ} (hz : ‖z‖ < 1) :
   push_cast
   ring
 
-/-- The coefficients of the Taylor series of `log (1 + z)` have norm
-`‖(-1) ^ n / (n + 1)‖ = (n + 1)⁻¹`. -/
+/-- The coefficients of the Taylor series of $`\log (1 + z)` have norm
+$`\|(-1)^n / (n + 1)\| = (n + 1)^{-1}`. -/
 theorem norm_neg_one_pow_div_add_one (n : ℕ) :
     ‖((-1) ^ n / (n + 1) : ℂ)‖ = ((n : ℝ) + 1)⁻¹ := by
   rw [norm_div, norm_pow, norm_neg, norm_one, one_pow, one_div, ← Nat.cast_add_one,
     Complex.norm_natCast, Nat.cast_add_one]
 
-/-- **The principal logarithm `log (1 - z)` is dominated by its value at `‖z‖`.** For `‖z‖ < 1`,
-`‖log (1 - z)‖ ≤ -Real.log (1 - ‖z‖)`: the Taylor series of `-log (1 - z)` is bounded termwise by
-the Taylor series of `-Real.log (1 - ‖z‖)`, which has nonnegative terms. -/
+/-- *The principal logarithm {lean}`log (1 - z)` is dominated by its value at $`\|z\|`.* For
+$`\|z\| < 1`, {lean}`‖log (1 - z)‖ ≤ -Real.log (1 - ‖z‖)`: the Taylor series of $`-\log (1 - z)` is
+bounded termwise by the Taylor series of {lean}`-Real.log (1 - ‖z‖)`, which has nonnegative terms.
+-/
 theorem norm_log_one_sub_le_neg_log_one_sub_norm {z : ℂ} (hz : ‖z‖ < 1) :
     ‖log (1 - z)‖ ≤ -Real.log (1 - ‖z‖) := by
   rw [← norm_neg]
@@ -178,10 +191,11 @@ theorem norm_log_one_sub_le_neg_log_one_sub_norm {z : ℂ} (hz : ‖z‖ < 1) :
     (Real.hasSum_pow_div_log_of_abs_lt_one (by rwa [abs_norm])) fun j ↦ ?_
   rw [norm_div, norm_pow, ← Nat.cast_add_one, norm_natCast, Nat.cast_add_one]
 
-/-- **The truncation error of the Taylor series of `log (1 - z)⁻¹`.** For `‖z‖ < 1`, the partial
-sum `∑ j ∈ Icc 1 n, z ^ j / j` approximates `log (1 - z)⁻¹ = -log (1 - z)` to within
-`‖z‖ ^ (n + 1) / ((1 - ‖z‖) (n + 1))`. This restates Mathlib's
-`Complex.norm_log_one_sub_inv_add_logTaylor_neg_le` with the Taylor polynomial written out. -/
+/-- *The truncation error of the Taylor series of {lean}`log (1 - z)⁻¹`.* For $`\|z\| < 1`, the
+partial sum $`\sum_{j \in \operatorname{Icc}(1, n)} z^j / j` approximates
+{lean}`log (1 - z)⁻¹ = -log (1 - z)` to within $`\|z\|^{n + 1} / ((1 - \|z\|) (n + 1))`. This
+restates Mathlib's {name}`Complex.norm_log_one_sub_inv_add_logTaylor_neg_le` with the Taylor
+polynomial written out. -/
 theorem norm_log_one_sub_inv_sub_sum_Icc_le (n : ℕ) {z : ℂ} (hz : ‖z‖ < 1) :
     ‖log (1 - z)⁻¹ - ∑ j ∈ Finset.Icc 1 n, z ^ j / j‖ ≤
       ‖z‖ ^ (n + 1) * (1 - ‖z‖)⁻¹ / (n + 1) := by
@@ -192,9 +206,9 @@ theorem norm_log_one_sub_inv_sub_sum_Icc_le (n : ℕ) {z : ℂ} (hz : ‖z‖ < 
   rw [hsum, ← neg_logTaylor_succ_neg_eq_sum]
   simpa only [sub_neg_eq_add] using norm_log_one_sub_inv_add_logTaylor_neg_le n hz
 
-/-- For `2 ≤ p` and `‖w‖ ≤ 1`, the partial sum of the Taylor series of `log (1 - w / p)⁻¹` up to
-degree `K` is within `2 / p ^ (K + 1)` of it. This is the local comparison at a single prime in an
-Euler product with coefficients of modulus at most one. -/
+/-- For $`2 \le p` and $`\|w\| \le 1`, the partial sum of the Taylor series of
+{lean}`log (1 - w / p)⁻¹` up to degree {lean}`K` is within $`2 / p^{K + 1}` of it. This is the local
+comparison at a single prime in an Euler product with coefficients of modulus at most one. -/
 theorem norm_log_one_sub_div_inv_sub_sum_Icc_le {p : ℕ} (hp : 2 ≤ p) {w : ℂ}
     (hw : ‖w‖ ≤ 1) (K : ℕ) :
     ‖log (1 - w / p)⁻¹ - ∑ k ∈ Finset.Icc 1 K, (w / p) ^ k / k‖ ≤
@@ -215,7 +229,7 @@ theorem norm_log_one_sub_div_inv_sub_sum_Icc_le {p : ℕ} (hp : 2 ≤ p) {w : �
     _ ≤ ((p : ℝ)⁻¹) ^ (K + 1) * 2 := by gcongr
     _ = 2 * ((p : ℝ) ^ (K + 1))⁻¹ := by rw [inv_pow, mul_comm]
 
-/-- For `1 < p` and `‖w‖ ≤ 1`, the Euler factor `1 - w / p` is nonzero. -/
+/-- For $`1 < p` and $`\|w\| \le 1`, the Euler factor $`1 - w / p` is nonzero. -/
 theorem one_sub_div_natCast_ne_zero {p : ℕ} (hp : 1 < p) {w : ℂ} (hw : ‖w‖ ≤ 1) :
     1 - w / p ≠ 0 := by
   refine sub_ne_zero.mpr fun h ↦ ?_
@@ -255,9 +269,10 @@ theorem norm_log_le_of_re_mem_Icc {a b : ℝ} (ha : 0 < a) {s : ℂ}
   rw [Complex.log_re, Complex.log_im] at h
   linarith
 
-/-- Away from `t = Re(z⁻¹)`, the principal logarithm `log (1 - t * z)` has norm at most
-`log (1 + |t| * ‖z‖) + |log ‖z‖| + π + |log |t - Re(z⁻¹)||`, isolating the logarithmic singularity
-near `t = z⁻¹` into a single translated real logarithm. -/
+/-- Away from $`t = \operatorname{Re}(z^{-1})`, the principal logarithm {lean}`log (1 - t * z)` has
+norm at most
+$`\log (1 + |t| \cdot \|z\|) + |\log \|z\|| + \pi + |\log |t - \operatorname{Re}(z^{-1})||`,
+isolating the logarithmic singularity near $`t = z^{-1}` into a single translated real logarithm. -/
 theorem norm_log_one_sub_ofReal_mul_le (z : ℂ) {t : ℝ} (ht : t ≠ (z⁻¹).re) :
     ‖log (1 - t * z)‖ ≤
       Real.log (1 + |t| * ‖z‖) + |Real.log ‖z‖| + Real.pi + |Real.log (|t - (z⁻¹).re|)| := by
@@ -296,9 +311,10 @@ theorem norm_log_one_sub_ofReal_mul_le (z : ℂ) {t : ℝ} (ht : t ≠ (z⁻¹).
         rw [log_re, log_im]
         linarith [abs_arg_le_pi (1 - t * z)]
 
-/-- For `x ≥ 2`, the real part `Real.log ‖(x : ℂ) + t * I‖` of `Complex.log (x + t * I)` differs
-from `Real.log (1 + |t|)` by at most `Real.log x`, with equality at `t = 0`. The integer threshold
-`2` is sharp, since the bound fails at `x = t = 1`. -/
+/-- For $`x \ge 2`, the real part {lean}`Real.log ‖(x : ℂ) + t * I‖` of
+{lean}`Complex.log (x + t * I)` differs from {lean}`Real.log (1 + |t|)` by at most
+{lean}`Real.log x`, with equality at $`t = 0`. The integer threshold $`2` is sharp, since the bound
+fails at $`x = t = 1`. -/
 theorem abs_log_norm_ofReal_add_mul_I_sub_le {x : ℝ} (hx : 2 ≤ x) (t : ℝ) :
     |Real.log ‖(x : ℂ) + t * I‖ - Real.log (1 + |t|)| ≤ Real.log x := by
   set z : ℂ := (x : ℂ) + t * I
@@ -325,8 +341,8 @@ theorem abs_log_norm_ofReal_add_mul_I_sub_le {x : ℝ} (hx : 2 ≤ x) (t : ℝ) 
     rw [Real.log_mul hx0.ne' ht1.ne'] at h
     linarith
 
-/-- Off the real axis, the difference between `Real.log ‖z‖` and `Real.log |im z|`
-is half the logarithm of `1 + (re z / im z) ^ 2`. -/
+/-- Off the real axis, the difference between {lean}`Real.log ‖z‖` and {lean}`Real.log |im z|`
+is half the logarithm of {lean}`1 + (re z / im z) ^ 2`. -/
 theorem log_norm_sub_log_abs_im {z : ℂ} (hz : z.im ≠ 0) :
     Real.log ‖z‖ - Real.log |z.im| = Real.log (1 + (z.re / z.im) ^ 2) / 2 := by
   have him : 0 < |z.im| := abs_pos.mpr hz
@@ -337,8 +353,8 @@ theorem log_norm_sub_log_abs_im {z : ℂ} (hz : z.im ≠ 0) :
   rw [← hsq, Real.log_pow, Real.log_div hnorm.ne' him.ne']
   norm_num
 
-/-- Off the real axis, `Real.log ‖z‖` differs from `Real.log |im z|` by at most
-`(re z / im z) ^ 2 / 2`, by the exact logarithmic correction and `log (1 + x) ≤ x`. -/
+/-- Off the real axis, {lean}`Real.log ‖z‖` differs from {lean}`Real.log |im z|` by at most
+{lean}`(re z / im z) ^ 2 / 2`, by the exact logarithmic correction and $`\log (1 + x) \le x`. -/
 theorem abs_log_norm_sub_log_abs_im_le {z : ℂ} (hz : z.im ≠ 0) :
     abs (Real.log ‖z‖ - Real.log |z.im|) ≤ (z.re / z.im) ^ 2 / 2 := by
   rw [abs_of_nonneg (sub_nonneg.mpr
@@ -346,8 +362,8 @@ theorem abs_log_norm_sub_log_abs_im_le {z : ℂ} (hz : z.im ≠ 0) :
   linarith [Real.log_le_sub_one_of_pos (by positivity : 0 < 1 + (z.re / z.im) ^ 2)]
 
 open Filter Bornology Topology in
-/-- For every fixed `c : ℂ`, `z * log (1 + c / z) → c` as `z → ∞` on the entire
-cobounded filter. -/
+/-- For every fixed $`c : \mathbb{C}`, $`z \cdot \log (1 + c / z) \to c` as $`z \to \infty` on the
+entire cobounded filter. -/
 theorem tendsto_mul_log_one_add_div_cobounded (c : ℂ) :
     Tendsto (fun z : ℂ => z * log (1 + c / z)) (cobounded ℂ) (𝓝 c) := by
   rcases eq_or_ne c 0 with rfl | hc
@@ -363,9 +379,10 @@ theorem tendsto_mul_log_one_add_div_cobounded (c : ℂ) :
   field_simp
 
 open Filter Bornology Topology Asymptotics in
-/-- In a closed sector `|arg z| ≤ π - δ` with `δ > 0`, `z (log (z + c) - log z) → c` as
-`z → ∞`, for every fixed `c : ℂ`, with principal logarithms. Off the sector this can fail: for
-`c = -i` and `z → -∞` along the real axis, `log (z + c) - log z → -2πi`. -/
+/-- In a closed sector $`|\arg z| \le \pi - \delta` with $`\delta > 0`,
+$`z (\log (z + c) - \log z) \to c` as $`z \to \infty`, for every fixed $`c : \mathbb{C}`, with
+principal logarithms. Off the sector this can fail: for $`c = -i` and $`z \to -\infty` along the
+real axis, $`\log(z + c) - \log z \to -2\pi i`. -/
 theorem tendsto_mul_log_add_sub_log (c : ℂ) {δ : ℝ} (hδ : 0 < δ) :
     Tendsto (fun z => z * (log (z + c) - log z))
       (cobounded ℂ ⊓ 𝓟 {z | |arg z| ≤ Real.pi - δ}) (𝓝 c) := by
@@ -387,8 +404,9 @@ theorem tendsto_mul_log_add_sub_log (c : ℂ) {δ : ℝ} (hδ : 0 < δ) :
     constructor <;> linarith [hargz.1, hargz.2]
 
 open Filter Bornology Topology in
-/-- In a closed sector `|arg z| ≤ π - δ` with `δ > 0`, the difference of principal
-logarithms `log (z + c) - log z` tends to zero as `z → ∞`, for every fixed `c : ℂ`. -/
+/-- In a closed sector $`|\arg z| \le \pi - \delta` with $`\delta > 0`, the difference of principal
+logarithms $`\log (z + c) - \log z` tends to zero as $`z \to \infty`, for every fixed
+$`c : \mathbb{C}`. -/
 theorem tendsto_log_add_sub_log (c : ℂ) {δ : ℝ} (hδ : 0 < δ) :
     Tendsto (fun z => log (z + c) - log z)
       (cobounded ℂ ⊓ 𝓟 {z | |arg z| ≤ Real.pi - δ}) (𝓝 0) := by

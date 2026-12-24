@@ -10,25 +10,31 @@ import Mathlib.Algebra.Order.Group.Indicator
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.Nat.Cast.SetInterval
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Geometric series of `exp (-1)` in `ℝ≥0∞`
+# Geometric series of $`\exp (-1)` in $`\mathbb{R}\ge0\infty`
 
-In `ℝ≥0∞` the values `exp (-m)` at natural numbers `m` are the powers of `q = exp (-1)`, and the
-geometric series of ratio `q` has finite sum `(1 - q)⁻¹`. Truncating its terms at a level
-`p ≤ 1` gives `∑ m, min p (q ^ m) ≤ -p log p + p * (1 + (1 - q)⁻¹)`: the first `⌊-log p⌋ + 1`
-terms are at most `p`, and the later ones are at most `p` times the geometric series. Along the
-two-sided sequence `exp (-(n a))`, `n ∈ ℤ`, the indices with `exp (-(n a)) ≤ y` are bounded below,
-so the terms `exp (-(n P₀))` over them form the tail of a geometric series. These bounds turn
-exponential tail estimates into bounds on lower integrals.
+In $`\mathbb{R}\ge0\infty` the values $`\exp (-m)` at natural numbers $`m` are the powers of
+$`q = \exp (-1)`, and the geometric series of ratio $`q` has finite sum $`(1 - q)^{-1}`. Truncating
+its terms at a level $`p \le 1` gives
+$`\sum_m \min(p, q^m) \le -p \log p + p \cdot (1 + (1 - q)^{-1})`: the first
+$`\lfloor-\log p\rfloor + 1` terms are at most $`p`, and the later ones are at most $`p` times the
+geometric series. Along the two-sided sequence $`\exp(-(n(a)))`, $`n \in \mathbb{Z}`, the indices
+with $`\exp (-(n a)) \le y` are bounded below, so the terms $`\exp (-(n P_0))` over them form the
+tail of a geometric series. These bounds turn exponential tail estimates into bounds on lower
+integrals.
 
 ## Main results
 
-* `ENNReal.ofReal_exp_neg_natCast`: `exp (-m) = exp (-1) ^ m` in `ℝ≥0∞`.
-* `ENNReal.inv_one_sub_ofReal_exp_neg_one_lt_top`: `(1 - exp (-1))⁻¹ < ∞` in `ℝ≥0∞`.
-* `TauCeti.tsum_min_exp_neg_pow_le`: the truncated geometric series bound.
-* `TauCeti.tsum_indicator_ofReal_exp_le`: over integers `n` with `exp (-(n a)) ≤ y`, the terms
-  `exp (-(n P₀))` sum to at most `y ^ (P₀ / a) / (1 - exp (-P₀))`.
+* {forward}`ENNReal.ofReal_exp_neg_natCast`: $`\exp (-m) = \exp (-1)^m` in $`\mathbb{R}\ge0\infty`.
+* {forward}`ENNReal.inv_one_sub_ofReal_exp_neg_one_lt_top`: $`(1 - \exp (-1))^{-1} < \infty` in
+  $`\mathbb{R}\ge0\infty`.
+* {forward}`TauCeti.tsum_min_exp_neg_pow_le`: the truncated geometric series bound.
+* {forward}`TauCeti.tsum_indicator_ofReal_exp_le`: over integers $`n` with $`\exp (-(n a)) \le y`,
+  the terms $`\exp (-(n P_0))` sum to at most $`y^{P_0 / a} / (1 - \exp (-P_0))`.
 -/
 
 public section
@@ -39,12 +45,12 @@ open scoped ENNReal
 
 namespace ENNReal
 
-/-- `exp (-m)` as a power of `exp (-1)`, in `ℝ≥0∞`. -/
+/-- {lean}`exp (-m)` as a power of {lean}`exp (-1)`, in $`\mathbb{R}\ge0\infty`. -/
 theorem ofReal_exp_neg_natCast (m : ℕ) :
     ENNReal.ofReal (exp (-(m : ℝ))) = ENNReal.ofReal (exp (-1)) ^ m := by
   rw [← ENNReal.ofReal_pow (exp_pos _).le, ← exp_natCast_mul, mul_neg_one]
 
-/-- The sum `(1 - exp (-1))⁻¹` of the geometric series of ratio `exp (-1)` is finite. -/
+/-- The sum {lean}`(1 - exp (-1))⁻¹` of the geometric series of ratio {lean}`exp (-1)` is finite. -/
 theorem inv_one_sub_ofReal_exp_neg_one_lt_top : (1 - ENNReal.ofReal (exp (-1)))⁻¹ < ∞ := by
   have h₁ : ENNReal.ofReal (exp (-1)) < 1 := by
     rw [← ENNReal.ofReal_one]
@@ -56,9 +62,10 @@ end ENNReal
 
 namespace TauCeti
 
-/-- **Summing truncated exponential tails.** For `p ≤ 1`,
-`∑ m, min p (exp (-1) ^ m) ≤ -p log p + p * (1 + (1 - exp (-1))⁻¹)`: the first `⌊-log p⌋ + 1`
-terms are at most `p`, and the later ones are at most `p` times a geometric series. -/
+/-- *Summing truncated exponential tails.* For $`p \le 1`,
+$`\sum_m \min(p, \exp(-1)^m) \le -p \log p + p \cdot (1 + (1 - \exp(-1))^{-1})`: the first
+$`\lfloor-\log p\rfloor + 1` terms are at most {lean}`p`, and the later ones are at most {lean}`p`
+times a geometric series. -/
 theorem tsum_min_exp_neg_pow_le {p : ℝ≥0∞} (hp : p ≤ 1) :
     ∑' m : ℕ, min p (ENNReal.ofReal (exp (-1)) ^ m) ≤
       ENNReal.ofReal (negMulLog p.toReal) + p * (1 + (1 - ENNReal.ofReal (exp (-1)))⁻¹) := by
@@ -104,8 +111,9 @@ theorem tsum_min_exp_neg_pow_le {p : ℝ≥0∞} (hp : p ≤ 1) :
     _ ≤ ENNReal.ofReal (negMulLog r) + p * (1 + (1 - q)⁻¹) := by gcongr
 
 
-/-- Along the two-sided geometric sequence `exp (-(n a))`, `n ∈ ℤ`, the terms `exp (-(n P₀))`
-over a set of indices with `exp (-(n a)) ≤ y` sum to at most `y ^ (P₀ / a) / (1 - exp (-P₀))`. -/
+/-- Along the two-sided geometric sequence $`\exp(-(n(a)))`, $`n \in \mathbb{Z}`, the terms
+$`\exp (-(n P_0))` over a set of indices with $`\exp (-(n a)) \le y` sum to at most
+{lean}`y ^ (P₀ / a) / (1 - exp (-P₀))`. -/
 theorem tsum_indicator_ofReal_exp_le {a P₀ y : ℝ} (ha : 0 < a) (hP₀ : 0 < P₀)
     (hy : 0 < y) {S : Set ℤ} (hS : ∀ n ∈ S, exp (-(n * a)) ≤ y) :
     ∑' n, S.indicator (fun n : ℤ ↦ ENNReal.ofReal (exp (-(n * P₀)))) n ≤

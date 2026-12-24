@@ -8,13 +8,16 @@ module
 public import Mathlib.Topology.EMetricSpace.Lipschitz
 public import Mathlib.Analysis.SpecialFunctions.Exp
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential of a Lipschitz function
 
-On `(-∞, M]` the real exponential is `exp M`-Lipschitz (`Real.abs_exp_sub_exp_le`). Hence if `f`
-is `K`-Lipschitz on `s` and bounded above by `M` there, then `exp ∘ f` is `exp M * K`-Lipschitz on
-`s` (`LipschitzOnWith.rexp_of_le`).
+On $`(-\infty, M]` the real exponential is $`\exp M`-Lipschitz ({name}`Real.abs_exp_sub_exp_le`).
+Hence if $`f` is $`K`-Lipschitz on $`s` and bounded above by $`M` there, then $`\exp \circ f` is
+$`\exp M \cdot K`-Lipschitz on $`s` ({forward}`LipschitzOnWith.rexp_of_le`).
 -/
 
 public section
@@ -22,8 +25,9 @@ public section
 open Real
 open scoped NNReal
 
-/-- **The exponential of a Lipschitz function.** If `f` is `K`-Lipschitz on `s` and bounded above
-by `M` there, then `exp ∘ f` is `exp M * K`-Lipschitz on `s`. -/
+/-- *The exponential of a Lipschitz function.* If {lean}`f` is {lean}`K`-Lipschitz on {lean}`s` and
+bounded above by {lean}`M` there, then $`\exp \circ f` is {lean}`exp M * K`-Lipschitz on {lean}`s`.
+-/
 theorem LipschitzOnWith.rexp_of_le {X : Type*} [PseudoMetricSpace X] {f : X → ℝ} {s : Set X}
     {K : ℝ≥0} {M : ℝ} (hf : LipschitzOnWith K f s) (hM : ∀ x ∈ s, f x ≤ M) :
     LipschitzOnWith ((exp M).toNNReal * K) (fun x => exp (f x)) s :=

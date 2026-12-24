@@ -10,46 +10,59 @@ public import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.HalfPeriod
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.ReducedSigma
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.TranslatedTheta.Basic
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.TranslatedTheta.Addition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Klein forms of complex lattices
 
-Let `Λ` be a lattice of covolume `A` with Weierstrass sigma function `σ_W`, quasi-period map
-`η : Λ → ℂ` and sigma correction `s₂`, so that `η(l) = s₂ l + (π / A) conj(l)` for `l ∈ Λ`. The
-right side defines an `ℝ`-linear map `η_ℝ : ℂ → ℂ` extending `η`
-(`PeriodPair.quasiPeriodExtension`), and the **Klein form** of `Λ` is
-`𝔨(u; Λ) = exp(-η_ℝ(u) u / 2) σ_W(u)` (`PeriodPair.kleinForm`).
+Let $`\Lambda` be a lattice of covolume $`A` with Weierstrass sigma function $`\sigma_W`,
+quasi-period map $`\eta : \Lambda \to \mathbb{C}` and sigma correction $`s_2`, so that
+$`\eta(l) = s_2 l + (\pi / A) \overline{l}` for $`l \in \Lambda`. The right side defines an
+$`\mathbb{R}`-linear map $`\eta_{\mathbb{R}} : \mathbb{C} \to \mathbb{C}` extending $`\eta`
+({forward}`PeriodPair.quasiPeriodExtension`), and the *Klein form* of $`\Lambda` is
+$`\mathfrak{k}(u; \Lambda) = \exp(-\eta_{\mathbb{R}}(u) u / 2) \sigma_W(u)`
+({forward}`PeriodPair.kleinForm`).
 
-Since `η_ℝ(u) u = s₂ u² + (π / A) |u|²`, the Klein form is the torsion value of the reduced sigma
-function `σ_Λ(u) = exp(-s₂ u² / 2) σ_W(u)` in degree one, `exp(-π |u|² / (2 A)) σ_Λ(u)`, that is,
-the value at `0` of the twisted translate of `σ_Λ` by `u`. At a point `u` of order two this
-gives `𝔨(u; Λ)⁴ = 2 / ℘''(u)`, and so the scale-invariant number
-`s_Λ(u) = 288 ℘(u)² / ℘''(u) - 64` is `𝔨(u; Λ)¹² Δ(Λ)`. The three numbers `s_Λ(uᵢ)` are the roots
-of Weber's cubic `(X + 16)³ - j(Λ) X` (`PeriodPair.prod_X_sub_C_scaledDiscr`).
+Since $`\eta_{\mathbb{R}}(u) u = s_2 u^2 + (\pi / A) |u|^2`, the Klein form is the torsion value of
+the reduced sigma function $`\sigma_{\Lambda}(u) = \exp(-s_2 u^2 / 2) \sigma_W(u)` in degree one,
+$`\exp(-\pi |u|^2 / (2 A)) \sigma_{\Lambda}(u)`, that is, the value at $`0` of the twisted translate
+of $`\sigma_{\Lambda}` by $`u`. At a point $`u` of order two this gives
+$`\mathfrak{k}(u; \Lambda)^4 = 2 / \wp''(u)`, and so the scale-invariant number
+$`s_{\Lambda}(u) = 288 \mathcal{P}(u)^2 / \mathcal{P}''(u) - 64` is
+$`\mathfrak{k}(u; \Lambda)^{12} \Delta(\Lambda)`. The three numbers $`s_{\Lambda}(u_i)` are the
+roots of Weber's cubic $`(X + 16)^3 - j(\Lambda) X` ({name}`PeriodPair.prod_X_sub_C_scaledDiscr`).
 
 ## Main definitions
 
-* `PeriodPair.quasiPeriodExtension`: the `ℝ`-linear map `u ↦ s₂ u + (π / A) conj(u)`.
-* `PeriodPair.kleinForm`: the Klein form `𝔨(u; Λ) = exp(-η_ℝ(u) u / 2) σ_W(u)`.
+* {forward}`PeriodPair.quasiPeriodExtension`: the $`\mathbb{R}`-linear map
+  $`u \mapsto s_2 u + (\pi / A) \overline{u}`.
+* {forward}`PeriodPair.kleinForm`: the Klein form
+  $`\mathfrak{k}(u; \Lambda) = \exp(-\eta_{\mathbb{R}}(u) u / 2) \sigma_W(u)`.
 
 ## Main results
 
-* `PeriodPair.quasiPeriodExtension_coe`: `η_ℝ` restricts to the quasi-period map on `Λ`.
-* `PeriodPair.kleinForm_eq_torsionValue_reducedSigma`: the Klein form at `u` is the torsion value
-  of the reduced sigma function at `u`.
-* `PeriodPair.kleinForm_smul`: `𝔨(c u; c Λ) = c 𝔨(u; Λ)` for `c ∈ ℂˣ`.
-* `PeriodPair.kleinForm_eq_zero_iff`: `𝔨(u; Λ) = 0` exactly when `u ∈ Λ`; in particular
-  `PeriodPair.kleinForm_coe`: `𝔨(l; Λ) = 0` for `l ∈ Λ`.
-* `PeriodPair.torsionValue_translatedTheta`: the torsion value of the translated theta function
-  `L.translatedTheta t` at `u` is `𝔨(t; Λ)⁻¹ exp(-π i Im(u conj(t)) / A) 𝔨(u + t; Λ)`.
-* `PeriodPair.kleinForm_pow_four_mul_deriv_derivWeierstrassP`: `𝔨(u; Λ)⁴ ℘''(u) = 2` at a point
-  `u` of order two.
-* `PeriodPair.scaledDiscr_eq_kleinForm_pow_twelve_mul_Δ`: `s_Λ(u) = 𝔨(u; Λ)¹² Δ(Λ)` at a point
-  `u` of order two.
+* {forward}`PeriodPair.quasiPeriodExtension_coe`: $`\eta_{\mathbb{R}}` restricts to the quasi-period
+  map on $`\Lambda`.
+* {forward}`PeriodPair.kleinForm_eq_torsionValue_reducedSigma`: the Klein form at $`u` is the
+  torsion value of the reduced sigma function at $`u`.
+* {forward}`PeriodPair.kleinForm_smul`:
+  $`\mathfrak{k}(c u; c \Lambda) = c \, \mathfrak{k}(u; \Lambda)` for $`c \in \mathbb{C}^x`.
+* {forward}`PeriodPair.kleinForm_eq_zero_iff`: $`\mathfrak{k}(u; \Lambda) = 0` exactly when
+  $`u \in \Lambda`; in particular {forward}`PeriodPair.kleinForm_coe`:
+  $`\mathfrak{k}(l; \Lambda) = 0` for $`l \in \Lambda`.
+* {forward}`PeriodPair.torsionValue_translatedTheta`: the torsion value of the translated theta
+  function $`\theta_t` (translated by $`t`) of $`L` at $`u` is
+  $`\mathfrak{k}(t; \Lambda)^{-1} \exp(-\pi i \operatorname{Im}(u \overline{t}) / A) \mathfrak{k}(u + t; \Lambda)`.
+* {forward}`PeriodPair.kleinForm_pow_four_mul_deriv_derivWeierstrassP`:
+  $`\mathfrak{k}(u; \Lambda)^4 \wp''(u) = 2` at a point $`u` of order two.
+* {forward}`PeriodPair.scaledDiscr_eq_kleinForm_pow_twelve_mul_Δ`:
+  $`s_{\Lambda}(u) = \mathfrak{k}(u; \Lambda)^{12} \Delta(\Lambda)` at a point $`u` of order two.
 
 ## References
 
-* D. S. Kubert and S. Lang, *Modular Units*, Grundlehren der mathematischen Wissenschaften 244,
+* D. S. Kubert and S. Lang, _Modular Units_, Grundlehren der mathematischen Wissenschaften 244,
   Springer, 1981.
 -/
 
@@ -62,39 +75,41 @@ namespace PeriodPair
 
 variable (L : PeriodPair)
 
-/-- The `ℝ`-linear extension `η_ℝ(u) = s₂ u + (π / A) conj(u)` of the quasi-period map of a
-lattice, where `s₂` is `PeriodPair.sigmaCorrection` and `A` the covolume. It agrees with the
-quasi-period map on the lattice (`PeriodPair.quasiPeriodExtension_coe`). -/
+/-- The $`\mathbb{R}`-linear extension $`\eta_{\mathbb{R}}(u) = s_2 u + (\pi / A) \overline{u}` of
+the quasi-period map of a lattice, where $`s_2` is {name}`PeriodPair.sigmaCorrection` and $`A` the
+covolume. It agrees with the quasi-period map on the lattice
+({forward}`PeriodPair.quasiPeriodExtension_coe`). -/
 def quasiPeriodExtension : ℂ →ₗ[ℝ] ℂ :=
   LinearMap.mulLeft ℝ L.sigmaCorrection +
     (LinearMap.mulLeft ℝ ((Real.pi / ZLattice.covolume L.lattice : ℝ) : ℂ)).comp
       conjAe.toLinearMap
 
-/-- Unfolding lemma for `PeriodPair.quasiPeriodExtension`. -/
+/-- Unfolding lemma for {name}`PeriodPair.quasiPeriodExtension`. -/
 theorem quasiPeriodExtension_apply (u : ℂ) :
     L.quasiPeriodExtension u =
       L.sigmaCorrection * u + (Real.pi / ZLattice.covolume L.lattice : ℝ) * conj u :=
   (rfl)
 
-/-- On the lattice, `η_ℝ` is the quasi-period map: `η_ℝ(l) = η(l)` for `l ∈ Λ`. -/
+/-- On the lattice, $`\eta_{\mathbb{R}}` is the quasi-period map: $`\eta_{\mathbb{R}}(l) = \eta(l)`
+for $`l \in \Lambda`. -/
 @[simp]
 theorem quasiPeriodExtension_coe (l : L.lattice) :
     L.quasiPeriodExtension l = L.quasiPeriod l := by
   rw [quasiPeriodExtension_apply, ← L.quasiPeriod_sub_sigmaCorrection_mul l]
   ring
 
-/-- The **Klein form** `𝔨(u; Λ) = exp(-η_ℝ(u) u / 2) σ_W(u)` of a lattice, where `η_ℝ` is the
-`ℝ`-linear extension of the quasi-period map (`PeriodPair.quasiPeriodExtension`) and `σ_W` the
-Weierstrass sigma function. -/
+/-- The *Klein form* $`\mathfrak{k}(u; \Lambda) = \exp(-\eta_{\mathbb{R}}(u) u / 2) \sigma_W(u)` of
+a lattice, where $`\eta_{\mathbb{R}}` is the $`\mathbb{R}`-linear extension of the quasi-period map
+({name}`PeriodPair.quasiPeriodExtension`) and $`\sigma_W` the Weierstrass sigma function. -/
 def kleinForm (u : ℂ) : ℂ :=
   exp (-(L.quasiPeriodExtension u * u / 2)) * L.weierstrassSigma u
 
-/-- Unfolding lemma for `PeriodPair.kleinForm`. -/
+/-- Unfolding lemma for {name}`PeriodPair.kleinForm`. -/
 theorem kleinForm_def (u : ℂ) :
     L.kleinForm u = exp (-(L.quasiPeriodExtension u * u / 2)) * L.weierstrassSigma u :=
   (rfl)
 
-/-- The Klein form vanishes at `0`. -/
+/-- The Klein form vanishes at $`0`. -/
 @[simp]
 theorem kleinForm_zero : L.kleinForm 0 = 0 := by
   simp [kleinForm_def]
@@ -104,9 +119,10 @@ theorem kleinForm_zero : L.kleinForm 0 = 0 := by
 theorem kleinForm_neg (u : ℂ) : L.kleinForm (-u) = -L.kleinForm u := by
   simp [kleinForm_def, weierstrassSigma_neg]
 
-/-- **The Klein form is the torsion value of the reduced sigma function**: `𝔨(u; Λ)` is the
-torsion value of `σ_Λ` at `u` in degree one, that is, the value at `0` of its twisted translate
-by `u`, which is `exp(-π |u|² / (2 A)) σ_Λ(u)` (`TauCeti.AppellHumbertData.torsionValue_eq`). -/
+/-- *The Klein form is the torsion value of the reduced sigma function*: $`\mathfrak{k}(u; \Lambda)`
+is the torsion value of $`\sigma_{\Lambda}` at {lean}`u` in degree one, that is, the value at $`0`
+of its twisted translate by {lean}`u`, which is $`\exp(-\pi |u|^2 / (2 A)) \sigma_{\Lambda}(u)`
+({name}`TauCeti.AppellHumbertData.torsionValue_eq`). -/
 theorem kleinForm_eq_torsionValue_reducedSigma (u : ℂ) :
     L.kleinForm u = (ZLattice.sigmaSignData L.lattice).torsionValue L.reducedSigma u := by
   rw [AppellHumbertData.torsionValue_eq, reducedSigma_def, kleinForm_def, ← mul_assoc, ← exp_add,
@@ -116,7 +132,8 @@ theorem kleinForm_eq_torsionValue_reducedSigma (u : ℂ) :
   push_cast
   ring
 
-/-- **Homogeneity of the Klein form**: `𝔨(c u; c Λ) = c 𝔨(u; Λ)` for `c ∈ ℂˣ`. -/
+/-- *Homogeneity of the Klein form*: $`\mathfrak{k}(c u; c \Lambda) = c \, \mathfrak{k}(u; \Lambda)`
+for $`c \in \mathbb{C}^x`. -/
 @[simp]
 theorem kleinForm_smul (c : ℂˣ) (u : ℂ) :
     (c • L).kleinForm (c * u) = c * L.kleinForm u := by
@@ -134,10 +151,11 @@ theorem kleinForm_eq_zero_iff {u : ℂ} : L.kleinForm u = 0 ↔ u ∈ L.lattice 
 theorem kleinForm_coe (l : L.lattice) : L.kleinForm l = 0 :=
   L.kleinForm_eq_zero_iff.mpr l.property
 
-/-- **Torsion values of the translated theta function through Klein forms.** For `t, u ∈ ℂ`, the
-torsion value of `θ = L.translatedTheta t` at `u` is
-`θ[u] = 𝔨(t; Λ)⁻¹ exp(-π i Im(u conj(t)) / A) 𝔨(u + t; Λ)`, where `A` is the covolume of `Λ`.
-For `t ∈ Λ` both sides vanish, as `θ = 0` and `𝔨(t; Λ) = 0`. -/
+/-- *Torsion values of the translated theta function through Klein forms.* For
+$`t, u \in \mathbb{C}`, the torsion value of $`\theta` = {lean}`L.translatedTheta t` at {lean}`u` is
+$`\theta[u] = \mathfrak{k}(t; \Lambda)^{-1} \exp(-\pi i \operatorname{Im}(u \overline{t}) / A) \mathfrak{k}(u + t; \Lambda)`,
+where $`A` is the covolume of $`\Lambda`. For $`t \in \Lambda` both sides vanish, as $`\theta = 0`
+and $`\mathfrak{k}(t; \Lambda) = 0`. -/
 theorem torsionValue_translatedTheta (t u : ℂ) :
     (ZLattice.sigmaSignData L.lattice).torsionValue (L.translatedTheta t) u =
       (L.kleinForm t)⁻¹ *
@@ -159,9 +177,10 @@ theorem torsionValue_translatedTheta (t u : ℂ) :
 
 variable {L} {u : ℂ}
 
-/-- **The fourth power of the Klein form at a point of order two**: if `u ∉ Λ` and `2 u ∈ Λ`,
-then `𝔨(u; Λ)⁴ ℘''(u) = 2`, that is, `𝔨(u; Λ)⁴ = 2 / ℘''(u)`
-(`PeriodPair.deriv_derivWeierstrassP_ne_zero`). -/
+/-- *The fourth power of the Klein form at a point of order two*: if $`u \notin \Lambda` and
+$`2 u \in \Lambda`, then $`\mathfrak{k}(u; \Lambda)^4 \wp''(u) = 2`, that is,
+$`\mathfrak{k}(u; \Lambda)^4 = 2 / \wp''(u)` ({name}`PeriodPair.deriv_derivWeierstrassP_ne_zero`).
+-/
 theorem kleinForm_pow_four_mul_deriv_derivWeierstrassP (hu : u ∉ L.lattice)
     (h2u : 2 * u ∈ L.lattice) : L.kleinForm u ^ 4 * deriv ℘'[L] u = 2 := by
   have h := L.twistedTranslate_reducedSigma_zero_pow_four_mul_eq_one hu h2u
@@ -169,8 +188,10 @@ theorem kleinForm_pow_four_mul_deriv_derivWeierstrassP (hu : u ∉ L.lattice)
   rw [L.deriv_derivWeierstrassP hu]
   linear_combination 2 * h
 
-/-- **The scaled discriminant through the Klein form**: at a point `u` of order two
-(`u ∉ Λ`, `2 u ∈ Λ`), `s_Λ(u) = 𝔨(u; Λ)¹² Δ(Λ)`, where `Δ(Λ) = g₂³ - 27 g₃²`. -/
+/-- *The scaled discriminant through the Klein form*: at a point {lean}`u` of order two
+($`u \notin \Lambda`, $`2 u \in \Lambda`),
+$`s_{\Lambda}(u) = \mathfrak{k}(u; \Lambda)^{12} \Delta(\Lambda)`, where
+$`\Delta(\Lambda) = g_2^3 - 27 g_3^2`. -/
 theorem scaledDiscr_eq_kleinForm_pow_twelve_mul_Δ (hu : u ∉ L.lattice)
     (h2u : 2 * u ∈ L.lattice) :
     L.scaledDiscr u = L.kleinForm u ^ 12 * L.weierstrassCurve.Δ := by

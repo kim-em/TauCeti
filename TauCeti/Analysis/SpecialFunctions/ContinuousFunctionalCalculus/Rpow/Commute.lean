@@ -7,19 +7,22 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real powers of commuting elements
 
-The real power `a ^ y = cfc (fun x : ℝ≥0 ↦ x ^ y) a` is an element of the form `cfc f a`, and every
-such element commutes with each element commuting with `a` (`Commute.cfc_nnreal`). So `a ^ y`
-commutes with every element commuting with `a`: this is the `CFC.rpow` case of
-`Commute.cfc_nnreal`.
+The real power $`a^y = \operatorname{cfc}((x : \mathbb{R}_{\ge 0}) \mapsto x^y, a)` is an element of
+the form $`\operatorname{cfc}(f, a)`, and every such element commutes with each element commuting
+with $`a` ({name}`Commute.cfc_nnreal`). So $`a^y` commutes with every element commuting with $`a`:
+this is the {name}`CFC.rpow` case of {name}`Commute.cfc_nnreal`.
 
 ## Main results
 
-* `Commute.rpow_left`: if `a` commutes with `b`, so does `a ^ y`.
-* `Commute.rpow_right`: if `a` commutes with `b`, then `a` commutes with `b ^ y`.
+* {forward}`Commute.rpow_left`: if $`a` commutes with $`b`, so does $`a^y`.
+* {forward}`Commute.rpow_right`: if $`a` commutes with $`b`, then $`a` commutes with $`b^y`.
 -/
 
 public section
@@ -30,13 +33,13 @@ variable {A : Type*} [PartialOrder A] [Ring A] [StarRing A] [TopologicalSpace A]
 
 namespace Commute
 
-/-- A real power of `a` commutes with every element commuting with `a`. -/
+/-- A real power of {lean}`a` commutes with every element commuting with {lean}`a`. -/
 @[grind ←]
 protected theorem rpow_left (h : Commute a b) (y : ℝ) : Commute (a ^ y) b := by
   rw [CFC.rpow_def]
   exact h.cfc_nnreal _
 
-/-- Every element commuting with `b` commutes with a real power of `b`. -/
+/-- Every element commuting with {lean}`b` commutes with a real power of {lean}`b`. -/
 @[grind ←]
 protected theorem rpow_right (h : Commute a b) (y : ℝ) : Commute a (b ^ y) :=
   (h.symm.rpow_left y).symm

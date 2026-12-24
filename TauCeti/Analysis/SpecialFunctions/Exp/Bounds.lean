@@ -14,121 +14,144 @@ import TauCeti.Analysis.SpecialFunctions.Exp.RpowMul
 import TauCeti.Analysis.SpecialFunctions.Exp.Shift
 import TauCeti.Analysis.SpecialFunctions.Log.MulLog
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary bounds for the real exponential
 
-Every affine function `A x + B` is eventually smaller than `exp (a x)` when `0 < a`, and
-`(A x + B) exp (-(a x))` tends to `0`; for `0 < a`, `e^{t a} b` stays bounded as `t → +∞` only for
-`b = 0`. For `0 < x` the function `x / (exp x - 1)`, the generating function of the Bernoulli
-numbers, lies between `exp (-x)` and `1`. With `q = exp (-x)` it is `x q / (1 - q)`, the rescaled
-mean of the geometric weights `(1 - q) q ^ k`, so these bounds control geometric averages as
-`q ↑ 1`.
+Every affine function $`A x + B` is eventually smaller than $`\exp(a(x))` when $`0 < a`, and
+$`(A x + B) \exp (-(a x))` tends to $`0`; for $`0 < a`, $`e^{t a} b` stays bounded as
+$`t \to +\infty` only for $`b = 0`. For $`0 < x` the function $`x / (\exp x - 1)`, the generating
+function of the Bernoulli numbers, lies between $`\exp (-x)` and $`1`. With $`q = \exp (-x)` it is
+$`x q / (1 - q)`, the rescaled mean of the geometric weights $`(1 - q) q^k`, so these bounds control
+geometric averages as $`q \uparrow 1`.
 
-Comparing a real power `y ^ ε` with an exponential level `exp (-t)` amounts to comparing `y`
-with the rescaled level `exp (-(t / ε))`. Similarly, a two-sided logarithmic approximation
-`|log x - y| ≤ C` for `0 < x` is equivalent to the multiplicative bounds
-`exp (-C) * exp y ≤ x ≤ exp C * exp y`. For `σ ≥ 0` and `c > 0` the function `x ^ σ exp (-c x)`
-is bounded on `x ≥ 0`.
+Comparing a real power $`y^{\varepsilon}` with an exponential level $`\exp (-t)` amounts to
+comparing $`y` with the rescaled level $`\exp (-(t / \varepsilon))`. Similarly, a two-sided
+logarithmic approximation $`|\log x - y| \le C` for $`0 < x` is equivalent to the multiplicative
+bounds $`\exp (-C) \cdot \exp y \le x \le \exp C \cdot \exp y`. For $`\sigma \ge 0` and $`c > 0` the
+function $`x^{\sigma} \exp (-c x)` is bounded on $`x \ge 0`.
 
 ## Main results
 
-* `TauCeti.mul_exp_one_sub_lt_one`: `x exp (1 - x) < 1` for `x ≠ 1`.
-* `TauCeti.mul_exp_neg_sq_div_two_le`: `s exp (-(s² / 2)) ≤ exp (-(1 / 2))` for every real `s`.
-* `Real.one_add_le_exp_sub_sq_div_four`: `1 + v ≤ exp (v - v² / 4)` for `0 ≤ v ≤ 1 / 8`.
-* `TauCeti.eventually_mul_add_lt_exp_mul`: `A x + B < exp (a x)` eventually, for `0 < a`.
-* `TauCeti.tendsto_mul_add_mul_exp_neg_mul_atTop_nhds_zero`: `(A x + B) exp (-(a x)) → 0` as
-  `x → ∞`, for `0 < a`.
-* `TauCeti.eq_zero_of_eventually_abs_exp_mul_le`: if `|e^{t a} b|` is eventually bounded as
-  `t → +∞` and `0 < a`, then `b = 0`.
-* `TauCeti.exists_pos_eventually_forall_le_mul_exp`: finitely many eventual exponential bounds
-  `f i s t ≤ A_i exp (-κ_i s)` combine into one, with the slowest rate and the largest constant.
-* `TauCeti.exists_pos_eventually_le_mul_exp_of_neck_of_ends`: exponential bounds on a neck
-  `|s - R_k| ≤ R_k - ρ`, beyond it and on a family of ends combine into one, with the slowest rate,
-  the largest constant and the largest height.
-* `TauCeti.not_exists_ofReal_mul_exp_le_mul_exp`: for `K > 0` and `k < μ`, `K exp (-k t)` is not
-  eventually bounded by `C exp (-μ t)`, so an exponential rate `k` cannot be improved.
-* `TauCeti.exp_neg_le_div_exp_sub_one`: `exp (-x) ≤ x / (exp x - 1)` for `0 < x`.
-* `TauCeti.div_exp_sub_one_le_one`: `x / (exp x - 1) ≤ 1` for `0 ≤ x`.
-* `TauCeti.mul_inv_one_sub_exp_neg_le`: `x / (1 - exp (-x)) ≤ 2 ^ x` for `0 < x`.
-* `TauCeti.sq_add_add_half_div_sq_sub_add_half_le_exp_two_div`:
-  the quadratic quotient `(t² + t + 1/2) / (t² - t + 1/2)` is bounded by `exp (2 / t)`
-  for `t ≥ 0`.
-* `TauCeti.min_one_div_two_le_one_sub_exp_neg`: `min 1 t / 2 ≤ 1 - exp (-t)` for `0 ≤ t`, and its
-  half-scale form `TauCeti.min_one_div_four_le_one_sub_exp_neg_half`.
-* `Real.exp_neg_add_sub_one_nonneg`: `0 ≤ exp (-x) + x - 1` for every real `x`.
-* `Real.one_sub_exp_neg_div_two_nonneg`: `0 ≤ 1 - exp (-t) / 2` for `0 ≤ t`.
-* `Real.one_sub_exp_neg_pos`: `0 < 1 - exp (-a)` for `0 < a`, and
-  `Real.one_sub_mul_one_sub_exp_neg_pos`: `0 < 1 - p (1 - exp (-a))` for `0 ≤ a` and `p ≤ 1`.
-* `TauCeti.exp_neg_le_rpow_iff`: `exp (-t) ≤ y ^ ε ↔ exp (-(t / ε)) ≤ y` for `0 ≤ y`, `0 < ε`.
-* `TauCeti.abs_log_sub_le_iff`: `|log x - y| ≤ C ↔ exp (-C) * exp y ≤ x ∧ x ≤ exp C * exp y` for
-  `0 < x`.
-* `TauCeti.exp_neg_le_factorial_div_pow`: `exp (-y) ≤ n! / yⁿ` for `0 < y`.
-* `TauCeti.pow_mul_factorial_rpow_mul_pow_le_exp`: `A^N (N!)^s r^N ≤ exp (-N)` for `0 ≤ s`,
-  `A, r ≥ 0` and `N^s e A r ≤ 1`, the optimal-truncation estimate for Gevrey series.
-* `TauCeti.exp_neg_mul_le_factorial_rpow_mul`:
-  `exp (-A exp (-x / s)) ≤ (N!)^s ((s / A)^s)^N exp (N x)` for `0 < s`, `0 < A`.
-* `TauCeti.abs_mul_exp_add_mul_le`: for `0 < δ` and `|t - t₀| ≤ δ`,
-  `|b exp (a + t b)| ≤ δ⁻¹ (exp (a + (t₀ + 2δ) b) + exp (a + (t₀ - 2δ) b))`.
-* `TauCeti.exists_rpow_mul_exp_neg_mul_le`: `x ^ σ exp (-c x)` is bounded on `x ≥ 0`, for `0 ≤ σ`,
-  `0 < c`.
-* `TauCeti.abs_exp_sub_one_le_mul_exp_abs`: `|exp t - 1| ≤ |t| exp |t|` for every real `t`.
-* `TauCeti.exp_neg_mul_abs_sub_le_abs_exp_sub_exp`: `exp (-M) |a - b| ≤ |exp a - exp b|` for
-  `a, b ≥ -M`.
-* `TauCeti.exists_le_and_mul_sub_eq_mul_exp_sub_exp`: the difference quotient of `κ exp` is at
-  least `c²` when `κ exp a, κ exp b ≥ c²`.
-* `TauCeti.exists_forall_le_and_mul_sub_eq_mul_exp_sub_exp`: the same, for the values of two
-  functions on a set, with the quotient chosen as a function.
-* `TauCeti.abs_exp_sub_one_le_mul_exp`: `|exp t - 1| ≤ a exp b` when `|t| ≤ a` and `|t| ≤ b`.
-* `TauCeti.exp_sub_one_sq_le_two_mul_sq_mul_cosh`: `(exp t - 1)² ≤ 2 t² cosh (2t)` for every real
-  `t`.
-* `TauCeti.abs_exp_neg_le_one`: `|exp (-t)| ≤ 1` for `0 ≤ t`, and
-  `TauCeti.abs_sqrt_one_sub_exp_le_one`: `|√(1 - exp t)| ≤ 1` for every real `t`. With `-(2 t)` in
-  place of `t`, these bound the coefficients `exp (-t)`, `√(1 - exp (-(2 t)))` of the
-  Ornstein–Uhlenbeck semigroup.
-* `TauCeti.two_mul_exp_neg_three_pi_div_four_lt_one_div_four`: the numerical bound
-  `2 exp (-3π/4) < 1/4`.
-* `TauCeti.fourteen_le_two_mul_exp_two_pi`: the numerical bound `14 ≤ 2 exp (2π)`.
-* `TauCeti.two_mul_exp_two_pi_mul_add_one_le`: `2 exp (2π s) + 1 ≤ 2 exp (2π (s + 1))` for
-  `s ≥ -1`.
-* `Real.abs_exp_sub_exp_le`: `|exp a - exp b| ≤ exp M * |a - b|` for `a, b ≤ M`.
-* `TauCeti.prod_range_one_add_le_exp_mul_one_add`: `∏_{j < K} (1 + a j) ≤ exp c * (1 + A)` for
-  `0 ≤ a j ≤ A` whose partial sums before each nonzero term are at most `c`.
-* `TauCeti.pow_mul_exp_neg_mul_le`: `t ^ m exp (-a t) ≤ m! / a ^ m` for `0 < a`, `0 ≤ t`.
-* `TauCeti.pow_mul_exp_neg_mul_div_factorial_le_profile`: a sharper bound for the factorial-
-  normalized kernel, expressed in the rescaled coordinate `t = a u / k`.
-* `TauCeti.exp_neg_mul_mul_pow_div_factorial_le_one`: `exp (-(u t)) (u ^ k / k!) ≤ 1` for
-  `0 ≤ u ≤ 1` and `0 ≤ t`.
-* `TauCeti.one_add_pow_mul_exp_neg_mul_le`, `TauCeti.one_add_pow_mul_exp_neg_add_mul_le`:
-  `(1 + t) ^ n exp (-a t) ≤ n! exp a / a ^ n` and
-  `(1 + t) ^ n exp (-(a + b) t) ≤ (n! exp a / a ^ n) exp (-b t)` for `0 < a`, `-1 ≤ t`.
-* `TauCeti.inv_pow_add_pow_mul_exp_neg_mul_sub_one_sq_div_le`:
-  `((y ^ m)⁻¹ + y ^ m) exp (-a ((y - 1)² / y)) ≤ 2 max (m! / (a / 4) ^ m) (2 ^ m)` for `0 < a`,
-  `0 < y`.
-* `TauCeti.exp_neg_mul_mul_le`: `x exp (-r x) ≤ (2 / δ) exp (-(δ / 2) x)` for `0 < δ ≤ r`.
-* `TauCeti.exp_neg_sub_mul_le_of_le`: `exp (-(x - σ) t) ≤ exp (-(x - σ) δ)` for `σ ≤ x` and
-  `δ ≤ t`.
-* `Real.pow_le_exp_mul`: `x ^ k ≤ exp (k x)` for `0 ≤ x` and every natural `k`.
-* `Real.exp_le_pow_of_exp_one_le`: `exp y ≤ x ^ n` for `exp 1 ≤ x` and `y ≤ n`.
-* `TauCeti.exp_div_pow_le_exp_div_pow`: `exp t / d ^ k ≤ exp c / s ^ k` for `0 < s`, `0 ≤ d` and
-  `k (s / d - 1) + t ≤ c`.
-* `TauCeti.one_add_mul_le_one_add_mul_exp_mul_sub_one`:
-  `1 + a x ≤ (1 + a) exp (a (x - 1))` for every real `a` and `x ≥ 1`.
-* `TauCeti.inv_one_sub_le_one_add_mul_exp_sq_div_one_sub_sq`:
-  `(1 - x)⁻¹ ≤ (1 + x) exp (t² / (1 - t²))` for `0 ≤ x ≤ t < 1`.
-* `TauCeti.mul_le_mul_one_add_abs_rpow_mul_exp`: product bound for two polynomial–exponential
-  profiles `C * (1 + |y|) ^ R * exp (α * |y|)` with signed rates.
-* `TauCeti.exp_mul_le_exp_abs_mul_mul_exp_of_abs_sub_le`: `exp (c u) ≤ exp (|c| A) exp (c v)`
-  for `|u - v| ≤ A`, with its squared form `TauCeti.sq_exp_mul_le_of_abs_sub_le`.
-* `TauCeti.one_add_abs_add_rpow_mul_exp_le`: for `|a| ≤ m`,
-  `(1 + |a + y|) ^ q exp (c |a + y|) ≤ (1 + m) ^ |q| exp (|c| m) (1 + |y|) ^ q exp (c |y|)`.
-* `TauCeti.two_mul_mul_exp_lt_of_le_two_pow`: numerical exponential bound
-  `2 * cardI * q * exp (-2 * (η * N)² / N) < 1` when `cardI ≤ 2 ^ m` and `m + q + 1 ≤ 2 η² N`
-  (used as a union bound at deviation threshold `|η| * N`).
-* `Continuous.exists_forall_le_mul_exp_neg_mul_abs_of_eventually_atBot` and
-  `Continuous.exists_forall_le_mul_exp_neg_mul_abs_of_eventually_atTop`: a continuous function
-  bounded by an exponential near an end is bounded by a two-sided exponential `C exp (-μ |s|)` on
-  every half-line towards that end.
+* {forward}`TauCeti.mul_exp_one_sub_lt_one`: $`x \exp (1 - x) < 1` for $`x \ne 1`.
+* {forward}`TauCeti.mul_exp_neg_sq_div_two_le`: $`s \exp (-(s^2 / 2)) \le \exp (-(1 / 2))` for every
+  real $`s`.
+* {forward}`Real.one_add_le_exp_sub_sq_div_four`: $`1 + v \le \exp (v - v^2 / 4)` for
+  $`0 \le v \le 1 / 8`.
+* {forward}`TauCeti.eventually_mul_add_lt_exp_mul`: $`A x + B < \exp (a x)` eventually, for
+  $`0 < a`.
+* {forward}`TauCeti.tendsto_mul_add_mul_exp_neg_mul_atTop_nhds_zero`:
+  $`(A x + B) \exp (-(a x)) \to 0` as $`x \to \infty`, for $`0 < a`.
+* {forward}`TauCeti.eq_zero_of_eventually_abs_exp_mul_le`: if $`|e^{t a} b|` is eventually bounded
+  as $`t \to +\infty` and $`0 < a`, then $`b = 0`.
+* {forward}`TauCeti.exists_pos_eventually_forall_le_mul_exp`: finitely many eventual exponential
+  bounds $`f(i, s, t) \le A_i \exp (-\kappa_i s)` combine into one, with the slowest rate and the
+  largest constant.
+* {forward}`TauCeti.exists_pos_eventually_le_mul_exp_of_neck_of_ends`: exponential bounds on a neck
+  $`|s - R_k| \le R_k - \rho`, beyond it and on a family of ends combine into one, with the slowest
+  rate, the largest constant and the largest height.
+* {forward}`TauCeti.not_exists_ofReal_mul_exp_le_mul_exp`: for $`K > 0` and $`k < \mu`,
+  $`K \exp (-k t)` is not eventually bounded by $`C \exp (-\mu t)`, so an exponential rate $`k`
+  cannot be improved.
+* {forward}`TauCeti.exp_neg_le_div_exp_sub_one`: $`\exp (-x) \le x / (\exp x - 1)` for $`0 < x`.
+* {forward}`TauCeti.div_exp_sub_one_le_one`: $`x / (\exp x - 1) \le 1` for $`0 \le x`.
+* {forward}`TauCeti.mul_inv_one_sub_exp_neg_le`: $`x / (1 - \exp (-x)) \le 2^x` for $`0 < x`.
+* {forward}`TauCeti.sq_add_add_half_div_sq_sub_add_half_le_exp_two_div`:
+  the quadratic quotient $`(t^2 + t + 1/2) / (t^2 - t + 1/2)` is bounded by $`\exp (2 / t)`
+  for $`t \ge 0`.
+* {forward}`TauCeti.min_one_div_two_le_one_sub_exp_neg`: $`\min 1 t / 2 \le 1 - \exp (-t)` for
+  $`0 \le t`, and its half-scale form {forward}`TauCeti.min_one_div_four_le_one_sub_exp_neg_half`.
+* {forward}`Real.exp_neg_add_sub_one_nonneg`: $`0 \le \exp (-x) + x - 1` for every real $`x`.
+* {forward}`Real.one_sub_exp_neg_div_two_nonneg`: $`0 \le 1 - \exp (-t) / 2` for $`0 \le t`.
+* {forward}`Real.one_sub_exp_neg_pos`: $`0 < 1 - \exp (-a)` for $`0 < a`, and
+  {forward}`Real.one_sub_mul_one_sub_exp_neg_pos`: $`0 < 1 - p(1 - \exp(-a))` for $`0 \le a` and
+  $`p \le 1`.
+* {forward}`TauCeti.exp_neg_le_rpow_iff`:
+  $`\exp (-t) \le y^{\varepsilon} \leftrightarrow \exp (-(t / \varepsilon)) \le y` for $`0 \le y`,
+  $`0 < \varepsilon`.
+* {forward}`TauCeti.abs_log_sub_le_iff`:
+  $`|\log x - y| \le C \leftrightarrow \exp (-C) \cdot \exp y \le x \land x \le \exp C \cdot \exp y`
+  for $`0 < x`.
+* {forward}`TauCeti.exp_neg_le_factorial_div_pow`: $`\exp (-y) \le n! / y^n` for $`0 < y`.
+* {forward}`TauCeti.pow_mul_factorial_rpow_mul_pow_le_exp`: $`A^N (N!)^s r^N \le \exp (-N)` for
+  $`0 \le s`, $`A, r \ge 0` and $`N^s e A r \le 1`, the optimal-truncation estimate for Gevrey
+  series.
+* {forward}`TauCeti.exp_neg_mul_le_factorial_rpow_mul`:
+  $`\exp (-A \exp (-x / s)) \le (N!)^s ((s / A)^s)^N \exp (N x)` for $`0 < s`, $`0 < A`.
+* {forward}`TauCeti.abs_mul_exp_add_mul_le`: for $`0 < \delta` and $`|t - t_0| \le \delta`,
+  $`|b \exp (a + t b)| \le \delta^{-1} (\exp (a + (t_0 + 2\delta) b) + \exp (a + (t_0 - 2\delta) b))`.
+* {forward}`TauCeti.exists_rpow_mul_exp_neg_mul_le`: $`x^{\sigma} \exp (-c x)` is bounded on
+  $`x \ge 0`, for $`0 \le \sigma`, $`0 < c`.
+* {forward}`TauCeti.abs_exp_sub_one_le_mul_exp_abs`: $`|\exp t - 1| \le |t| \exp |t|` for every real
+  $`t`.
+* {forward}`TauCeti.exp_neg_mul_abs_sub_le_abs_exp_sub_exp`:
+  $`\exp (-M) |a - b| \le |\exp a - \exp b|` for $`a, b \ge -M`.
+* {forward}`TauCeti.exists_le_and_mul_sub_eq_mul_exp_sub_exp`: the difference quotient of
+  $`\kappa \exp` is at least $`c^2` when $`\kappa \exp a, \kappa \exp b \ge c^2`.
+* {forward}`TauCeti.exists_forall_le_and_mul_sub_eq_mul_exp_sub_exp`: the same, for the values of
+  two functions on a set, with the quotient chosen as a function.
+* {forward}`TauCeti.abs_exp_sub_one_le_mul_exp`: $`|\exp t - 1| \le a \exp b` when $`|t| \le a` and
+  $`|t| \le b`.
+* {forward}`TauCeti.exp_sub_one_sq_le_two_mul_sq_mul_cosh`: $`(\exp t - 1)^2 \le 2 t^2 \cosh (2t)`
+  for every real $`t`.
+* {forward}`TauCeti.abs_exp_neg_le_one`: $`|\exp (-t)| \le 1` for $`0 \le t`, and
+  {forward}`TauCeti.abs_sqrt_one_sub_exp_le_one`: $`|\sqrt{1 - \exp t}| \le 1` for every real $`t`.
+  With $`-(2 t)` in place of $`t`, these bound the coefficients $`\exp (-t)`,
+  $`\sqrt{1 - \exp (-(2 t))}` of the Ornstein–Uhlenbeck semigroup.
+* {forward}`TauCeti.two_mul_exp_neg_three_pi_div_four_lt_one_div_four`: the numerical bound
+  $`2 \exp (-3\pi/4) < 1/4`.
+* {forward}`TauCeti.fourteen_le_two_mul_exp_two_pi`: the numerical bound $`14 \le 2 \exp (2\pi)`.
+* {forward}`TauCeti.two_mul_exp_two_pi_mul_add_one_le`:
+  $`2 \exp (2\pi s) + 1 \le 2 \exp (2\pi (s + 1))` for $`s \ge -1`.
+* {forward}`Real.abs_exp_sub_exp_le`: $`|\exp a - \exp b| \le \exp M \cdot |a - b|` for
+  $`a, b \le M`.
+* {forward}`TauCeti.prod_range_one_add_le_exp_mul_one_add`:
+  $`\prod_{j < K} (1 + a(j)) \le \exp c \cdot (1 + A)` for $`0 \le a j \le A` whose partial sums
+  before each nonzero term are at most $`c`.
+* {forward}`TauCeti.pow_mul_exp_neg_mul_le`: $`t^m \exp (-a t) \le m! / a^m` for $`0 < a`,
+  $`0 \le t`.
+* {forward}`TauCeti.pow_mul_exp_neg_mul_div_factorial_le_profile`: a sharper bound for the
+  factorial- normalized kernel, expressed in the rescaled coordinate $`t = a u / k`.
+* {forward}`TauCeti.exp_neg_mul_mul_pow_div_factorial_le_one`: $`\exp (-(u t)) (u^k / k!) \le 1` for
+  $`0 \le u \le 1` and $`0 \le t`.
+* {forward}`TauCeti.one_add_pow_mul_exp_neg_mul_le`,
+  {forward}`TauCeti.one_add_pow_mul_exp_neg_add_mul_le`:
+  $`(1 + t)^n \exp (-a t) \le n! \exp a / a^n` and
+  $`(1 + t)^n \exp (-(a + b) t) \le (n! \exp a / a^n) \exp (-b t)` for $`0 < a`, $`-1 \le t`.
+* {forward}`TauCeti.inv_pow_add_pow_mul_exp_neg_mul_sub_one_sq_div_le`:
+  $`((y^m)^{-1} + y^m) \exp (-a ((y - 1)^2 / y)) \le 2 \max (m! / (a / 4)^m) (2^m)` for $`0 < a`,
+  $`0 < y`.
+* {forward}`TauCeti.exp_neg_mul_mul_le`: $`x \exp (-r x) \le (2 / \delta) \exp (-(\delta / 2) x)`
+  for $`0 < \delta \le r`.
+* {forward}`TauCeti.exp_neg_sub_mul_le_of_le`:
+  $`\exp (-(x - \sigma) t) \le \exp (-(x - \sigma) \delta)` for $`\sigma \le x` and $`\delta \le t`.
+* {forward}`Real.pow_le_exp_mul`: $`x^k \le \exp(k(x))` for $`0 \le x` and every natural $`k`.
+* {forward}`Real.exp_le_pow_of_exp_one_le`: $`\exp y \le x^n` for $`\exp 1 \le x` and $`y \le n`.
+* {forward}`TauCeti.exp_div_pow_le_exp_div_pow`: $`\exp t / d^k \le \exp c / s^k` for $`0 < s`,
+  $`0 \le d` and $`k (s / d - 1) + t \le c`.
+* {forward}`TauCeti.one_add_mul_le_one_add_mul_exp_mul_sub_one`:
+  $`1 + a x \le (1 + a) \exp (a (x - 1))` for every real $`a` and $`x \ge 1`.
+* {forward}`TauCeti.inv_one_sub_le_one_add_mul_exp_sq_div_one_sub_sq`:
+  $`(1 - x)^{-1} \le (1 + x) \exp (t^2 / (1 - t^2))` for $`0 \le x \le t < 1`.
+* {forward}`TauCeti.mul_le_mul_one_add_abs_rpow_mul_exp`: product bound for two
+  polynomial–exponential profiles $`C \cdot (1 + |y|)^R \cdot \exp (\alpha \cdot |y|)` with signed
+  rates.
+* {forward}`TauCeti.exp_mul_le_exp_abs_mul_mul_exp_of_abs_sub_le`:
+  $`\exp (c u) \le \exp (|c| A) \exp (c v)` for $`|u - v| \le A`, with its squared form
+  {forward}`TauCeti.sq_exp_mul_le_of_abs_sub_le`.
+* {forward}`TauCeti.one_add_abs_add_rpow_mul_exp_le`: for $`|a| \le m`,
+  $`(1 + |a + y|)^q \exp (c |a + y|) \le (1 + m)^{|q|} \exp (|c| m) (1 + |y|)^q \exp (c |y|)`.
+* {forward}`TauCeti.two_mul_mul_exp_lt_of_le_two_pow`: numerical exponential bound
+  $`2 \cdot \operatorname{cardI} \cdot q \cdot \exp (-2 (\eta N)^2 / N) < 1` when
+  $`\operatorname{cardI} \le 2^m` and $`m + q + 1 \le 2 \eta^2 N` (used as a union bound at
+  deviation threshold $`|\eta| \cdot N`).
+* {forward}`Continuous.exists_forall_le_mul_exp_neg_mul_abs_of_eventually_atBot` and
+  {forward}`Continuous.exists_forall_le_mul_exp_neg_mul_abs_of_eventually_atTop`: a continuous
+  function bounded by an exponential near an end is bounded by a two-sided exponential
+  $`C \exp (-\mu |s|)` on every half-line towards that end.
 -/
 
 public section
@@ -138,15 +161,15 @@ open scoped Nat Topology
 
 namespace TauCeti
 
-/-- `x exp (1 - x) < 1` for `x ≠ 1`, a rescaling of `x + 1 < exp x` for `x ≠ 0`. -/
+/-- $`x \exp (1 - x) < 1` for $`x \ne 1`, a rescaling of {lean}`x + 1 < exp x` for $`x \ne 0`. -/
 theorem mul_exp_one_sub_lt_one {x : ℝ} (hx : x ≠ 1) : x * exp (1 - x) < 1 := by
   have h := add_one_lt_exp (sub_ne_zero.2 hx)
   rw [sub_add_cancel] at h
   calc x * exp (1 - x) < exp (x - 1) * exp (1 - x) := by gcongr
     _ = 1 := by rw [← exp_add, sub_add_sub_cancel, sub_self, exp_zero]
 
-/-- `s exp (-(s² / 2)) ≤ exp (-(1 / 2))` for every real `s`, with equality at `s = 1`: the
-maximum of `s ↦ s exp (-(s² / 2))`. -/
+/-- $`s \exp (-(s^2 / 2)) \le \exp (-(1 / 2))` for every real {lean}`s`, with equality at $`s = 1`:
+the maximum of $`s \mapsto s \exp (-(s^2 / 2))`. -/
 theorem mul_exp_neg_sq_div_two_le (s : ℝ) : s * exp (-(s ^ 2 / 2)) ≤ exp (-(1 / 2)) := by
   -- `s ≤ (s² + 1) / 2 ≤ exp ((s² - 1) / 2)`.
   have h : s ≤ exp ((s ^ 2 - 1) / 2) := by
@@ -154,8 +177,8 @@ theorem mul_exp_neg_sq_div_two_le (s : ℝ) : s * exp (-(s ^ 2 / 2)) ≤ exp (-(
   calc s * exp (-(s ^ 2 / 2)) ≤ exp ((s ^ 2 - 1) / 2) * exp (-(s ^ 2 / 2)) := by gcongr
     _ = exp (-(1 / 2)) := by rw [← exp_add]; ring_nf
 
-/-- For `0 ≤ v ≤ 1 / 8`, `1 + v ≤ exp (v - v² / 4)`, from the alternating series of
-`log (1 + v)` (`Real.abs_log_sub_add_sum_range_le`). -/
+/-- For $`0 \le v \le 1 / 8`, $`1 + v \le \exp (v - v^2 / 4)`, from the alternating series of
+{lean}`log (1 + v)` ({name}`Real.abs_log_sub_add_sum_range_le`). -/
 theorem _root_.Real.one_add_le_exp_sub_sq_div_four {v : ℝ} (hv0 : 0 ≤ v) (hv : v ≤ 1 / 8) :
     1 + v ≤ Real.exp (v - v ^ 2 / 4) := by
   have h := Real.abs_log_sub_add_sum_range_le (x := -v)
@@ -170,7 +193,7 @@ theorem _root_.Real.one_add_le_exp_sub_sq_div_four {v : ℝ} (hv0 : 0 ≤ v) (hv
   rw [← Real.exp_log (by linarith : (0 : ℝ) < 1 + v)]
   exact Real.exp_le_exp.2 (by nlinarith)
 
-/-- An affine function of `x` is eventually smaller than `exp (a x)` when `0 < a`. -/
+/-- An affine function of $`x` is eventually smaller than $`\exp(a(x))` when $`0 < a`. -/
 theorem eventually_mul_add_lt_exp_mul {a : ℝ} (ha : 0 < a) (A B : ℝ) :
     ∀ᶠ x in atTop, A * x + B < exp (a * x) := by
   filter_upwards [(tendsto_exp_mul_div_rpow_atTop 1 a ha).eventually_gt_atTop (|A| + |B|),
@@ -179,15 +202,16 @@ theorem eventually_mul_add_lt_exp_mul {a : ℝ} (ha : 0 < a) (A B : ℝ) :
   nlinarith [mul_nonneg (sub_nonneg.2 (le_abs_self A)) (by linarith : (0 : ℝ) ≤ x),
     mul_nonneg (abs_nonneg B) (by linarith : (0 : ℝ) ≤ x - 1), le_abs_self B]
 
-/-- An affine function of `x` times `exp (-(a x))` tends to `0` as `x → ∞`, for `0 < a`. -/
+/-- An affine function of $`x` times $`\exp(-(a(x)))` tends to $`0` as $`x \to \infty`, for
+$`0 < a`. -/
 theorem tendsto_mul_add_mul_exp_neg_mul_atTop_nhds_zero {a : ℝ} (ha : 0 < a) (A B : ℝ) :
     Tendsto (fun x ↦ (A * x + B) * exp (-(a * x))) atTop (𝓝 0) := by
   have h₁ := (tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero 1 a ha).const_mul A
   have h₀ := (tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero 0 a ha).const_mul B
   simpa [rpow_one, rpow_zero, add_mul, mul_assoc] using h₁.add h₀
 
-/-- A product `e^{t a} b` with `0 < a` that is eventually bounded in absolute value as `t → +∞`
-has `b = 0`, since otherwise it is unbounded. -/
+/-- A product $`e^{t a} b` with $`0 < a` that is eventually bounded in absolute value as
+$`t \to +\infty` has $`b = 0`, since otherwise it is unbounded. -/
 theorem eq_zero_of_eventually_abs_exp_mul_le {a b C : ℝ} (ha : 0 < a)
     (h : ∀ᶠ t in atTop, |exp (t * a) * b| ≤ C) : b = 0 := by
   by_contra hb
@@ -197,9 +221,10 @@ theorem eq_zero_of_eventually_abs_exp_mul_le {a b C : ℝ} (ha : 0 < a)
   obtain ⟨t, h1, h2⟩ := (h.and (hT.eventually_gt_atTop C)).exists
   exact (h2.trans_le h1).false
 
-/-- Eventual exponential bounds `f i s t ≤ A_i exp (-κ_i s)` with rates `κ_i > 0`, for finitely
-many indices `i`, combine into one bound `f i s t ≤ A exp (-κ s)` for all `i`, with the slowest
-rate `κ = min_i κ_i` and the largest constant `A = max_i max A_i 0`. -/
+/-- Eventual exponential bounds $`f(i, s, t) \le A_i \exp (-\kappa_i s)` with rates $`\kappa_i > 0`,
+for finitely many indices $`i`, combine into one bound $`f(i, s, t) \le A \exp (-\kappa s)` for all
+$`i`, with the slowest rate $`\kappa = \min_i \kappa_i` and the largest constant
+$`A = \max_i \max A_i 0`. -/
 theorem exists_pos_eventually_forall_le_mul_exp {ι α : Type*} [Finite ι] {f : ι → ℝ → α → ℝ}
     (h : ∀ i, ∃ κ > 0, ∃ A, ∀ᶠ s in atTop, ∀ t, f i s t ≤ A * exp (-(κ * s))) :
     ∃ κ > 0, ∃ A, ∀ᶠ s in atTop, ∀ i t, f i s t ≤ A * exp (-(κ * s)) := by
@@ -217,12 +242,13 @@ theorem exists_pos_eventually_forall_le_mul_exp {ι α : Type*} [Finite ι] {f :
     _ ≤ A₀ * exp (-(κ₀ * s)) := mul_exp_neg_mul_le_mul_exp_neg_mul ((le_max_left _ _).trans hAi)
       ((le_max_right _ _).trans hAi) hκi hs₀
 
-/-- **One choice of constants for the neck, beyond it and on the ends.** Bounds
-`f_k(s, t) ≤ C_A e^{-κ_A (R_k - |s - R_k|)}` on the neck `|s - R_k| ≤ R_k - ρ_A` and
-`g_k(s, t) ≤ C_A e^{-κ_A (s - 2 R_k)}` for `s ≥ 2 R_k + ρ_A`, together with bounds
-`h_{r,k}(s, t) ≤ C_B e^{-κ_B s}` for `s ≥ ρ_B` on every end `r ∈ E`, all hold with the constant
-`max (max C_A C_B) 0`, the slower rate `min κ_A κ_B` and the larger height `max ρ_A ρ_B`. This
-merges the neck bounds of an end that breaks with the bounds on the ends that do not. -/
+/-- *One choice of constants for the neck, beyond it and on the ends.* Bounds
+$`f_k(s, t) \le C_A e^{-\kappa_A (R_k - |s - R_k|)}` on the neck $`|s - R_k| \le R_k - \rho_A` and
+$`g_k(s, t) \le C_A e^{-\kappa_A (s - 2 R_k)}` for $`s \ge 2 R_k + \rho_A`, together with bounds
+$`h_{r,k}(s, t) \le C_B e^{-\kappa_B s}` for $`s \ge \rho_B` on every end $`r \in E`, all hold with
+the constant $`\max(\max(C_A, C_B), 0)`, the slower rate $`\min \kappa_A \kappa_B` and the larger
+height $`\max \rho_A \rho_B`. This merges the neck bounds of an end that breaks with the bounds on
+the ends that do not. -/
 theorem exists_pos_eventually_le_mul_exp_of_neck_of_ends {ι α : Type*} {l : Filter ι}
     {E : Set α} {R : ι → ℝ} {f g : ι → ℝ → ℝ → ℝ} {h : α → ι → ℝ → ℝ → ℝ}
     (hA : ∃ C, ∃ κ > 0, ∃ ρ ≥ 0,
@@ -258,9 +284,9 @@ theorem exists_pos_eventually_le_mul_exp_of_neck_of_ends {ι α : Type*} {l : Fi
       ((le_max_right _ _).trans (le_max_left _ _)) hC (min_le_right _ _)
       (hρB.trans (hρB'.trans hs)))
 
-/-- **Sharpness of an exponential rate.** For `K > 0` and `k < μ`, the function `K exp (-k t)` is
-not bounded by `C exp (-μ t)` for large `t`, for any `C > 0`. The comparison is stated for
-`ENNReal.ofReal`, the form taken by extended distances decaying at an exponential rate. -/
+/-- *Sharpness of an exponential rate.* For $`K > 0` and $`k < \mu`, the function $`K \exp (-k t)`
+is not bounded by $`C \exp (-\mu t)` for large $`t`, for any $`C > 0`. The comparison is stated for
+{name}`ENNReal.ofReal`, the form taken by extended distances decaying at an exponential rate. -/
 theorem not_exists_ofReal_mul_exp_le_mul_exp {K k μ : ℝ} (hK : 0 < K) (hμ : k < μ) :
     ¬ ∃ C > 0, ∀ᶠ t in atTop,
       ENNReal.ofReal (K * Real.exp (-(k * t))) ≤ ENNReal.ofReal (C * Real.exp (-(μ * t))) := by
@@ -278,34 +304,34 @@ theorem not_exists_ofReal_mul_exp_le_mul_exp {K k μ : ℝ} (hK : 0 < K) (hμ : 
       _ = C := by simp [Real.exp_neg]
   linarith [(div_lt_iff₀ hK).1 hbig]
 
-/-- For `0 < x`, `exp (-x) ≤ x / (exp x - 1)`. -/
+/-- For $`0 < x`, {lean}`exp (-x) ≤ x / (exp x - 1)`. -/
 theorem exp_neg_le_div_exp_sub_one {x : ℝ} (hx : 0 < x) : exp (-x) ≤ x / (exp x - 1) := by
   rw [le_div_iff₀ (sub_pos.2 (one_lt_exp_iff.2 hx)), mul_sub, ← exp_add, neg_add_cancel,
     exp_zero, mul_one]
   linarith [add_one_le_exp (-x)]
 
-/-- For `0 ≤ x`, `x / (exp x - 1) ≤ 1`. -/
+/-- For $`0 \le x`, {lean}`x / (exp x - 1) ≤ 1`. -/
 theorem div_exp_sub_one_le_one {x : ℝ} (hx : 0 ≤ x) : x / (exp x - 1) ≤ 1 := by
   rcases hx.eq_or_lt with rfl | hx
   · simp
   rw [div_le_one (sub_pos.2 (one_lt_exp_iff.2 hx))]
   linarith [add_one_le_exp x]
 
-/-- The remainder after subtracting the tangent at zero from `exp (-x)` is nonnegative. -/
+/-- The remainder after subtracting the tangent at zero from {lean}`exp (-x)` is nonnegative. -/
 theorem _root_.Real.exp_neg_add_sub_one_nonneg (x : ℝ) : 0 ≤ exp (-x) + x - 1 :=
   sub_nonneg.2 (sub_le_iff_le_add.1 (one_sub_le_exp_neg x))
 
-/-- For nonnegative `t`, half of `exp (-t)` is at most one. -/
+/-- For nonnegative {lean}`t`, half of {lean}`exp (-t)` is at most one. -/
 theorem _root_.Real.one_sub_exp_neg_div_two_nonneg {t : ℝ} (ht : 0 ≤ t) :
     0 ≤ 1 - exp (-t) / 2 :=
   sub_nonneg.2 ((half_le_self (exp_pos _).le).trans (exp_le_one_iff.2 (neg_nonpos.2 ht)))
 
-/-- For `a > 0`, `1 − exp (−a)` is positive. -/
+/-- For $`a > 0`, $`1 - \exp (-a)` is positive. -/
 theorem _root_.Real.one_sub_exp_neg_pos {a : ℝ} (ha : 0 < a) : 0 < 1 - exp (-a) :=
   sub_pos.2 (exp_lt_one_iff.2 (neg_neg_of_pos ha))
 
-/-- For `0 < x`, `x / (1 - exp (-x)) ≤ 2 ^ x`: indeed `x ≤ 2 sinh (x / 2)` gives
-`x / (1 - exp (-x)) ≤ exp (x / 2)`, and `exp (1 / 2) ≤ 2`. -/
+/-- For $`0 < x`, {lean}`x / (1 - exp (-x)) ≤ 2 ^ x`: indeed {lean}`x ≤ 2 * sinh (x / 2)` gives
+{lean}`x / (1 - exp (-x)) ≤ exp (x / 2)`, and {lean}`exp (1 / 2) ≤ 2`. -/
 theorem mul_inv_one_sub_exp_neg_le {x : ℝ} (hx : 0 < x) : x * (1 - exp (-x))⁻¹ ≤ 2 ^ x := by
   have hr := Real.one_sub_exp_neg_pos hx
   have hsinh : x ≤ exp (x / 2) * (1 - exp (-x)) := by
@@ -319,8 +345,8 @@ theorem mul_inv_one_sub_exp_neg_le {x : ℝ} (hx : 0 < x) : x * (1 - exp (-x))�
   rw [← div_eq_mul_inv, div_le_iff₀ hr]
   exact hsinh.trans (mul_le_mul_of_nonneg_right h2 hr.le)
 
-/-- For `t ≥ 0`, the quotient `(t² + t + 1/2) / (t² - t + 1/2)` is at most
-`exp (2 / t)`. -/
+/-- For $`t \ge 0`, the quotient $`(t^2 + t + 1/2) / (t^2 - t + 1/2)` is at most
+{lean}`exp (2 / t)`. -/
 theorem sq_add_add_half_div_sq_sub_add_half_le_exp_two_div {t : ℝ} (ht : 0 ≤ t) :
     (t ^ 2 + t + 1 / 2) / (t ^ 2 - t + 1 / 2) ≤ exp (2 / t) := by
   rcases ht.eq_or_lt with rfl | ht
@@ -336,8 +362,8 @@ theorem sq_add_add_half_div_sq_sub_add_half_le_exp_two_div {t : ℝ} (ht : 0 ≤
     (by positivity : 0 ≤ 3 * t ^ 3)
   linarith
 
-/-- For nonnegative `t`, the gap `1 - exp (-t)` is at least half of `min 1 t`: it is linear in
-`t` up to `t = 1` and bounded below by a constant thereafter. -/
+/-- For nonnegative {lean}`t`, the gap {lean}`1 - exp (-t)` is at least half of {lean}`min 1 t`: it
+is linear in {lean}`t` up to $`t = 1` and bounded below by a constant thereafter. -/
 theorem min_one_div_two_le_one_sub_exp_neg {t : ℝ} (ht : 0 ≤ t) :
     min 1 t / 2 ≤ 1 - exp (-t) := by
   have hden : 0 < 1 + t := by linarith
@@ -355,8 +381,8 @@ theorem min_one_div_two_le_one_sub_exp_neg {t : ℝ} (ht : 0 ≤ t) :
     _ = 1 - (1 + t)⁻¹ := by field_simp; ring
     _ ≤ _ := sub_le_sub_left hinv _
 
-/-- For nonnegative `u`, the gap `1 - exp (-(u / 2))` is at least a quarter of `min 1 u`: the
-half-scale form of `TauCeti.min_one_div_two_le_one_sub_exp_neg`. -/
+/-- For nonnegative {lean}`u`, the gap {lean}`1 - exp (-(u / 2))` is at least a quarter of
+{lean}`min 1 u`: the half-scale form of {name}`TauCeti.min_one_div_two_le_one_sub_exp_neg`. -/
 theorem min_one_div_four_le_one_sub_exp_neg_half {u : ℝ} (hu : 0 ≤ u) :
     min 1 u / 4 ≤ 1 - exp (-(u / 2)) := by
   have hmin : min 1 u / 2 ≤ min 1 (u / 2) :=
@@ -365,15 +391,15 @@ theorem min_one_div_four_le_one_sub_exp_neg_half {u : ℝ} (hu : 0 ≤ u) :
     _ ≤ min 1 (u / 2) / 2 := by linarith
     _ ≤ _ := min_one_div_two_le_one_sub_exp_neg (by positivity)
 
-/-- For `a ≥ 0` and `p ≤ 1`, `1 − p (1 − exp (−a))` is positive: it equals
-`(1 − p) (1 − exp (−a)) + exp (−a)`. -/
+/-- For $`a \ge 0` and $`p \le 1`, $`1 - p (1 - \exp (-a))` is positive: it equals
+$`(1 - p) (1 - \exp (-a)) + \exp (-a)`. -/
 theorem _root_.Real.one_sub_mul_one_sub_exp_neg_pos {a p : ℝ} (ha : 0 ≤ a) (hp : p ≤ 1) :
     0 < 1 - p * (1 - exp (-a)) := by
   have hle : exp (-a) ≤ 1 := exp_le_one_iff.2 (neg_nonpos.2 ha)
   nlinarith [mul_nonneg (sub_nonneg.2 hp) (sub_nonneg.2 hle), exp_pos (-a)]
 
-/-- For `0 ≤ y` and `0 < ε`, the power `y ^ ε` reaches the level `exp (-t)` exactly when `y`
-reaches the level `exp (-(t / ε))`. -/
+/-- For $`0 \le y` and $`0 < \varepsilon`, the power $`y^{\varepsilon}` reaches the level
+{lean}`exp (-t)` exactly when {lean}`y` reaches the level {lean}`exp (-(t / ε))`. -/
 theorem exp_neg_le_rpow_iff {y ε t : ℝ} (hy : 0 ≤ y) (hε : 0 < ε) :
     exp (-t) ≤ y ^ ε ↔ exp (-(t / ε)) ≤ y := by
   rcases hy.eq_or_lt with rfl | hy
@@ -381,21 +407,22 @@ theorem exp_neg_le_rpow_iff {y ε t : ℝ} (hy : 0 ≤ y) (hε : 0 < ε) :
   rw [← le_log_iff_exp_le hy, ← le_log_iff_exp_le (rpow_pos_of_pos hy ε), log_rpow hy,
     ← neg_div, div_le_iff₀ hε, mul_comm]
 
-/-- For `0 < x`, a two-sided logarithmic approximation `|log x - y| ≤ C` is equivalent to the
-multiplicative bounds `exp (-C) * exp y ≤ x` and `x ≤ exp C * exp y`. -/
+/-- For $`0 < x`, a two-sided logarithmic approximation {lean}`|log x - y| ≤ C` is equivalent to the
+multiplicative bounds {lean}`exp (-C) * exp y ≤ x` and {lean}`x ≤ exp C * exp y`. -/
 theorem abs_log_sub_le_iff {x y C : ℝ} (hx : 0 < x) :
     |log x - y| ≤ C ↔ exp (-C) * exp y ≤ x ∧ x ≤ exp C * exp y := by
   rw [abs_le, sub_le_iff_le_add, le_sub_iff_add_le, ← exp_add, ← exp_add,
     le_log_iff_exp_le hx, log_le_iff_le_exp hx]
 
-/-- For `0 < y`, `exp (-y) ≤ n! / yⁿ`: the exponential decays faster than every power. -/
+/-- For $`0 < y`, $`\exp (-y) \le n! / y^n`: the exponential decays faster than every power. -/
 theorem exp_neg_le_factorial_div_pow {y : ℝ} (hy : 0 < y) (n : ℕ) :
     exp (-y) ≤ n ! / y ^ n := by
   rw [exp_neg, ← inv_div]
   exact inv_anti₀ (by positivity) (pow_div_factorial_le_exp y hy.le n)
 
-/-- **The optimal-truncation estimate**: for `s ≥ 0`, `A, r ≥ 0` and `N` with
-`N^s · e A r ≤ 1`, `A^N (N!)^s r^N ≤ e^(−N)`, because `(N!)^s ≤ (N^s)^N` and `A N^s r ≤ 1/e`. -/
+/-- *The optimal-truncation estimate*: for $`s \ge 0`, $`A, r \ge 0` and {lean}`N` with
+$`N^s \cdot e A r \le 1`, $`A^N (N!)^s r^N \le e^{-N}`, because $`(N!)^s \le (N^s)^N` and
+$`A N^s r \le 1/e`. -/
 theorem pow_mul_factorial_rpow_mul_pow_le_exp {s A r : ℝ} (hs : 0 ≤ s) (hA : 0 ≤ A) (hr : 0 ≤ r)
     {N : ℕ} (hN : (N : ℝ) ^ s * (Real.exp 1 * A * r) ≤ 1) :
     A ^ N * (N ! : ℝ) ^ s * r ^ N ≤ Real.exp (-N) := by
@@ -414,9 +441,9 @@ theorem pow_mul_factorial_rpow_mul_pow_le_exp {s A r : ℝ} (hs : 0 ≤ s) (hA :
     _ ≤ Real.exp (-1) ^ N := pow_le_pow_left₀ (by positivity) hle N
     _ = Real.exp (-N) := by rw [← Real.exp_natCast_mul]; ring_nf
 
-/-- **The flatness estimate**: for `s > 0`, `A > 0` and every `N`,
-`exp(−A exp(−x/s)) ≤ (N!)^s ((s/A)^s)^N exp(N x)`, from `y^N/N! ≤ e^y` at
-`y = (A/s) exp(−x/s)`. -/
+/-- *The flatness estimate*: for $`s > 0`, $`A > 0` and every {lean}`N`,
+$`\exp(-A \exp(-x/s)) \le (N!)^s ((s/A)^s)^N \exp(N x)`, from $`y^N/N! \le e^y` at
+$`y = (A/s) \exp(-x/s)`. -/
 theorem exp_neg_mul_le_factorial_rpow_mul {s A : ℝ} (hs : 0 < s) (hA : 0 < A) (N : ℕ) (x : ℝ) :
     Real.exp (-A * Real.exp (-(1 / s) * x)) ≤
       (N ! : ℝ) ^ s * ((s / A) ^ s) ^ N * Real.exp (N * x) := by
@@ -442,9 +469,10 @@ theorem exp_neg_mul_le_factorial_rpow_mul {s A : ℝ} (hs : 0 < s) (hA : 0 < A) 
         rw [h3, hu, inv_pow, div_inv_eq_mul, Real.exp_natCast_mul]
         ring
 
-/-- For `0 < δ` and `|t - t₀| ≤ δ`, `|b * exp (a + t * b)|` is at most `δ⁻¹` times the sum of
-`exp (a + (t₀ + 2 * δ) * b)` and `exp (a + (t₀ - 2 * δ) * b)`. This bound, uniform in `t` near
-`t₀`, dominates the `t`-derivative of `exp (a + t * b)` when differentiating under an integral. -/
+/-- For $`0 < \delta` and $`|t - t_0| \le \delta`, {lean}`|b * exp (a + t * b)|` is at most
+$`\delta^{-1}` times the sum of {lean}`exp (a + (t₀ + 2 * δ) * b)` and
+{lean}`exp (a + (t₀ - 2 * δ) * b)`. This bound, uniform in {lean}`t` near {lean}`t₀`, dominates the
+{lean}`t`-derivative of {lean}`exp (a + t * b)` when differentiating under an integral. -/
 theorem abs_mul_exp_add_mul_le {a b t t₀ δ : ℝ} (hδ : 0 < δ) (ht : |t - t₀| ≤ δ) :
     |b * exp (a + t * b)| ≤ δ⁻¹ * (exp (a + (t₀ + 2 * δ) * b) + exp (a + (t₀ - 2 * δ) * b)) := by
   -- The bound `|b| ≤ δ⁻¹ exp (δ |b|)` gives `|b e^(a + t b)| ≤ δ⁻¹ e^(a + t₀ b) e^|2 δ b|`, and
@@ -473,14 +501,15 @@ theorem abs_mul_exp_add_mul_le {a b t t₀ δ : ℝ} (hδ : 0 < δ) (ht : |t - t
       rw [mul_add, ← exp_add, ← exp_add]
       ring_nf
 
-/-- For `0 ≤ σ` and `0 < c`, the function `x ↦ x ^ σ exp (-c x)` is bounded on `x ≥ 0`. Its maximum
-is computed in `TauCeti.isGreatest_rpow_mul_exp_neg_mul`. -/
+/-- For $`0 \le \sigma` and $`0 < c`, the function {lean}`fun x : ℝ => x ^ σ * exp (-(c * x))` is
+bounded on $`x \ge 0`. Its maximum is computed in {name}`TauCeti.isGreatest_rpow_mul_exp_neg_mul`.
+-/
 theorem exists_rpow_mul_exp_neg_mul_le {σ c : ℝ} (hσ : 0 ≤ σ) (hc : 0 < c) :
     ∃ M, 0 ≤ M ∧ ∀ x, 0 ≤ x → x ^ σ * exp (-(c * x)) ≤ M :=
   ⟨(σ / (exp 1 * c)) ^ σ, by positivity, fun _ hx ↦ rpow_mul_exp_neg_mul_le hc hσ hx⟩
 
-/-- `|exp t - 1| ≤ |t| exp |t|` for every real `t`, a global form of the mean value inequality for
-the exponential. -/
+/-- $`|\exp t - 1| \le |t| \exp |t|` for every real {lean}`t`, a global form of the mean value
+inequality for the exponential. -/
 theorem abs_exp_sub_one_le_mul_exp_abs (t : ℝ) : |exp t - 1| ≤ |t| * exp |t| := by
   have h := Complex.norm_exp_sub_sum_le_norm_mul_exp (t : ℂ) 1
   simp only [Finset.range_one, Finset.sum_singleton, pow_zero, Nat.factorial_zero, Nat.cast_one,
@@ -488,8 +517,8 @@ theorem abs_exp_sub_one_le_mul_exp_abs (t : ℝ) : |exp t - 1| ≤ |t| * exp |t|
   rwa [← Complex.ofReal_exp, ← Complex.ofReal_one, ← Complex.ofReal_sub, Complex.norm_real,
     Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs] at h
 
-/-- The exponential expands distances on `[-M, ∞)` by at least `exp (-M)`:
-`exp (-M) |a - b| ≤ |exp a - exp b|` for `a, b ≥ -M`. -/
+/-- The exponential expands distances on $`[-M, \infty)` by at least {lean}`exp (-M)`:
+$`\exp (-M) |a - b| \le |\exp a - \exp b|` for $`a, b \ge -M`. -/
 theorem exp_neg_mul_abs_sub_le_abs_exp_sub_exp {M a b : ℝ} (ha : -M ≤ a) (hb : -M ≤ b) :
     exp (-M) * |a - b| ≤ |exp a - exp b| := by
   wlog hab : b ≤ a generalizing a b
@@ -506,8 +535,8 @@ theorem exp_neg_mul_abs_sub_le_abs_exp_sub_exp {M a b : ℝ} (ha : -M ≤ a) (hb
     abs_of_nonneg (by linarith [mul_nonneg (exp_pos (-M)).le (by linarith : 0 ≤ a - b)])]
   linarith
 
-/-- **The difference quotient of `κ exp`.** If `c² ≤ κ exp a` and `c² ≤ κ exp b`, then
-`κ (exp a - exp b) = V (a - b)` for some `V ≥ c²`. -/
+/-- *The difference quotient of $`\kappa \exp`.* If $`c^2 \le \kappa \exp a` and
+$`c^2 \le \kappa \exp b`, then $`\kappa(\exp a - \exp b) = V(a - b)` for some $`V \ge c^2`. -/
 theorem exists_le_and_mul_sub_eq_mul_exp_sub_exp {κ c a b : ℝ} (ha : c ^ 2 ≤ κ * exp a)
     (hb : c ^ 2 ≤ κ * exp b) :
     ∃ V, c ^ 2 ≤ V ∧ V * (a - b) = κ * (exp a - exp b) := by
@@ -525,10 +554,12 @@ theorem exists_le_and_mul_sub_eq_mul_exp_sub_exp {κ c a b : ℝ} (ha : c ^ 2 �
         exact le_min ha hb
     _ ≤ _ := mul_le_mul_of_nonneg_left hq hκ
 
-/-- **The difference quotient of `κ exp` along two functions.** If `c² ≤ κ exp (ℓ₁ x)` and
-`c² ≤ κ exp (ℓ₂ x)` on a set `S`, then some function `V` satisfies `c² ≤ V x` and
-`κ (exp (ℓ₁ x) - exp (ℓ₂ x)) = V x (ℓ₁ x - ℓ₂ x)` on `S`. This is the pointwise
-`TauCeti.exists_le_and_mul_sub_eq_mul_exp_sub_exp`, chosen at every point of `S`. -/
+/-- *The difference quotient of $`\kappa \exp` along two functions.* If
+$`c^2 \le \kappa \exp (\ell_1(x))` and $`c^2 \le \kappa \exp (\ell_2(x))` on a set {lean}`S`, then
+some function $`V` satisfies $`c^2 \le V x` and
+$`\kappa (\exp (\ell_1(x)) - \exp (\ell_2(x))) = V(x) (\ell_1(x) - \ell_2(x))` on {lean}`S`. This is
+the pointwise {name}`TauCeti.exists_le_and_mul_sub_eq_mul_exp_sub_exp`, chosen at every point of
+{lean}`S`. -/
 theorem exists_forall_le_and_mul_sub_eq_mul_exp_sub_exp {α : Type*} {S : Set α} {ℓ₁ ℓ₂ : α → ℝ}
     {κ c : ℝ} (hc₁ : ∀ x ∈ S, c ^ 2 ≤ κ * exp (ℓ₁ x)) (hc₂ : ∀ x ∈ S, c ^ 2 ≤ κ * exp (ℓ₂ x)) :
     ∃ V : α → ℝ, ∀ x ∈ S, c ^ 2 ≤ V x ∧ V x * (ℓ₁ x - ℓ₂ x) = κ * (exp (ℓ₁ x) - exp (ℓ₂ x)) := by
@@ -541,15 +572,17 @@ theorem exists_forall_le_and_mul_sub_eq_mul_exp_sub_exp {α : Type*} {S : Set α
   choose V hV using hV
   exact ⟨V, hV⟩
 
-/-- If `|t| ≤ a` and `|t| ≤ b`, then `|exp t - 1| ≤ a exp b`. This decouples the linear error scale
-`a` from a coarser uniform bound `b` inside the exponential factor. -/
+/-- If $`|t| \le a` and $`|t| \le b`, then $`|\exp t - 1| \le a \exp b`. This decouples the linear
+error scale {lean}`a` from a coarser uniform bound {lean}`b` inside the exponential factor. -/
 theorem abs_exp_sub_one_le_mul_exp {t a b : ℝ} (hta : |t| ≤ a) (htb : |t| ≤ b) :
     |exp t - 1| ≤ a * exp b :=
   (abs_exp_sub_one_le_mul_exp_abs t).trans <|
     mul_le_mul hta (exp_le_exp.mpr htb) (exp_nonneg _) ((abs_nonneg t).trans hta)
 
-/-- `(exp t - 1)² ≤ 2 t² cosh (2t)` for every real `t`. The right-hand side is the power series
-`∑ 2 · 4ⁿ t ^ (2n + 2) / (2n)!`, so this bounds `(exp t - 1)²` by a series of even powers. -/
+/-- $`(\exp t - 1)^2 \le 2 t^2 \cosh (2t)` for every real {lean}`t`. The right-hand side is the
+power series $`\sum 2 \cdot 4^n t^{2n + 2} / (2n)!`, so this bounds $`(\exp t - 1)^2` by a series of
+even powers.
+-/
 theorem exp_sub_one_sq_le_two_mul_sq_mul_cosh (t : ℝ) :
     (exp t - 1) ^ 2 ≤ 2 * t ^ 2 * cosh (2 * t) := by
   have h1 := abs_exp_sub_one_le_mul_exp_abs t
@@ -565,7 +598,8 @@ theorem exp_sub_one_sq_le_two_mul_sq_mul_cosh (t : ℝ) :
     _ ≤ t ^ 2 * (2 * cosh (2 * t)) := by gcongr
     _ = 2 * t ^ 2 * cosh (2 * t) := by ring
 
-/-- `2 exp (-3π/4)` is less than `1/4`, bounding the base of the Gaussian lattice tail estimate. -/
+/-- $`2 \exp (-3\pi/4)` is less than $`1/4`, bounding the base of the Gaussian lattice tail
+estimate. -/
 theorem two_mul_exp_neg_three_pi_div_four_lt_one_div_four :
     2 * exp (-3 * π / 4) < 1 / 4 := by
   have hlog : 3 * log 2 < 3 * π / 4 := by
@@ -576,11 +610,11 @@ theorem two_mul_exp_neg_three_pi_div_four_lt_one_div_four :
       show (2 : ℝ) ^ (3 : ℕ) = 8 by norm_num] using exp_natCast_mul 3 (log 2)
   linarith [exp_lt_exp.mpr hlog]
 
-/-- `2 exp (2π)` is at least `14`. -/
+/-- $`2 \exp (2\pi)` is at least $`14`. -/
 theorem fourteen_le_two_mul_exp_two_pi : 14 ≤ 2 * exp (2 * π) := by
   nlinarith [quadratic_le_exp_of_nonneg (by positivity : 0 ≤ 2 * π), two_le_pi]
 
-/-- `2 exp (2π s) + 1 ≤ 2 exp (2π (s + 1))` for `s ≥ -1`. -/
+/-- $`2 \exp (2\pi s) + 1 \le 2 \exp (2\pi (s + 1))` for $`s \ge -1`. -/
 theorem two_mul_exp_two_pi_mul_add_one_le (s : ℝ) (hs : -1 ≤ s) :
     2 * exp (2 * π * s) + 1 ≤ 2 * exp (2 * π * (s + 1)) := by
   have h₁ := fourteen_le_two_mul_exp_two_pi
@@ -590,17 +624,17 @@ theorem two_mul_exp_two_pi_mul_add_one_le (s : ℝ) (hs : -1 ≤ s) :
   nlinarith [exp_pos (2 * π * s), exp_pos (2 * π), exp_pos (-(2 * π)),
     mul_le_mul_of_nonneg_left h₂ (exp_pos (2 * π)).le]
 
-/-- The exponential `exp (-t)` has absolute value at most `1` for `0 ≤ t`. -/
+/-- The exponential {lean}`exp (-t)` has absolute value at most $`1` for $`0 \le t`. -/
 theorem abs_exp_neg_le_one {t : ℝ} (ht : 0 ≤ t) : |exp (-t)| ≤ 1 := by
   simpa only [abs_exp, exp_le_one_iff, neg_nonpos] using ht
 
-/-- The square root `√(1 - exp t)` has absolute value at most `1`. -/
+/-- The square root {lean}`√(1 - exp t)` has absolute value at most $`1`. -/
 theorem abs_sqrt_one_sub_exp_le_one (t : ℝ) : |√(1 - exp t)| ≤ 1 := by
   rw [abs_of_nonneg (sqrt_nonneg _)]
   exact sqrt_le_one.2 (sub_le_self _ (exp_pos t).le)
 
-/-- On `(-∞, M]`, the real exponential is `exp M`-Lipschitz: for `a ≤ M` and `b ≤ M`,
-`|exp a - exp b| ≤ exp M * |a - b|`. -/
+/-- On $`(-\infty, M]`, the real exponential is {lean}`exp M`-Lipschitz: for $`a \le M` and
+$`b \le M`, {lean}`|exp a - exp b| ≤ exp M * |a - b|`. -/
 theorem _root_.Real.abs_exp_sub_exp_le {a b M : ℝ} (ha : a ≤ M) (hb : b ≤ M) :
     |exp a - exp b| ≤ exp M * |a - b| := by
   wlog hba : b ≤ a generalizing a b
@@ -614,10 +648,10 @@ theorem _root_.Real.abs_exp_sub_exp_le {a b M : ℝ} (ha : a ≤ M) (hb : b ≤ 
   exact (mul_le_mul_of_nonneg_left h1 (exp_pos a).le).trans
     (mul_le_mul_of_nonneg_right (exp_le_exp.2 ha) (sub_nonneg.2 hba))
 
-/-- **Products stopped below a level.** Let `0 ≤ a j ≤ A` for `j < K`, and suppose the partial
-sum `∑_{i < j} a i` is at most `c` before every nonzero `a j`. Then
-`∏_{j < K} (1 + a j) ≤ exp c * (1 + A)`: the factors before the last nonzero one contribute at
-most `exp c`, and the last one at most `1 + A`. -/
+/-- *Products stopped below a level.* Let $`0 \le a j \le A` for $`j < K`, and suppose the partial
+sum $`\sum_{i < j} a i` is at most {lean}`c` before every nonzero $`a(j)`. Then
+$`\prod_{j < K} (1 + a(j)) \le \exp c \cdot (1 + A)`: the factors before the last nonzero one
+contribute at most {lean}`exp c`, and the last one at most $`1 + A`. -/
 theorem prod_range_one_add_le_exp_mul_one_add {a : ℕ → ℝ} {c A : ℝ} {K : ℕ} (hc : 0 ≤ c)
     (hA : 0 ≤ A) (ha : ∀ j < K, 0 ≤ a j) (haA : ∀ j < K, a j ≤ A)
     (hstop : ∀ j < K, a j ≠ 0 → ∑ i ∈ Finset.range j, a i ≤ c) :
@@ -643,7 +677,7 @@ theorem prod_range_one_add_le_exp_mul_one_add {a : ℕ → ℝ} {c A : ℝ} {K :
           gcongr
           exact hstop K (by omega) h0
 
-/-- For `0 < a` and `0 ≤ t`, `t ^ m * exp (-a * t) ≤ m! / a ^ m`. -/
+/-- For $`0 < a` and $`0 \le t`, $`t^m \cdot \exp (-a \cdot t) \le m! / a^m`. -/
 theorem pow_mul_exp_neg_mul_le {a t : ℝ} (ha : 0 < a) (ht : 0 ≤ t) (m : ℕ) :
     t ^ m * exp (-a * t) ≤ (m ! : ℝ) / a ^ m := by
   have h := pow_div_factorial_le_exp (a * t) (mul_nonneg ha.le ht) m
@@ -652,8 +686,8 @@ theorem pow_mul_exp_neg_mul_le {a t : ℝ} (ha : 0 < a) (ht : 0 ≤ t) (m : ℕ)
     le_div_iff₀ (pow_pos ha m)]
   linarith
 
-/-- The Gamma kernel, in the coordinate `t = a u / k`, is bounded by
-`a⁻ᵏ (t exp (1 - t))^k`. For `k = 0` the bound is `1`. -/
+/-- The Gamma kernel, in the coordinate $`t = a u / k`, is bounded by
+$`a^{-k} (t \exp (1 - t))^k`. For $`k = 0` the bound is $`1`. -/
 theorem pow_mul_exp_neg_mul_div_factorial_le_profile {a u : ℝ} (ha : 0 < a) (hu : 0 ≤ u)
     (k : ℕ) :
     u ^ k * exp (-(a * u)) / (k ! : ℝ) ≤
@@ -683,7 +717,8 @@ theorem pow_mul_exp_neg_mul_div_factorial_le_profile {a u : ℝ} (ha : 0 < a) (h
         _ = _ := by rw [hpow, hexp, ← mul_assoc, inv_mul_cancel₀ (pow_ne_zero _ ha.ne'), one_mul]
     _ ≤ (a ^ k)⁻¹ * (t * exp (1 - t)) ^ k := mul_le_of_le_one_right (by positivity) hmode
 
-/-- For `0 ≤ u ≤ 1` and `0 ≤ t`, the factor `exp (-(u t)) * (u ^ k / k!)` is at most `1`. -/
+/-- For $`0 \le u \le 1` and $`0 \le t`, the factor $`\exp(-(u(t))) \cdot (u^k / k!)` is at most
+$`1`. -/
 theorem exp_neg_mul_mul_pow_div_factorial_le_one {u t : ℝ} (hu₀ : 0 ≤ u) (hu₁ : u ≤ 1)
     (ht : 0 ≤ t) (k : ℕ) : exp (-(u * t)) * (u ^ k / k !) ≤ 1 := by
   have hw : u ^ k / k ! ≤ 1 :=
@@ -693,7 +728,7 @@ theorem exp_neg_mul_mul_pow_div_factorial_le_one {u t : ℝ} (hu₀ : 0 ≤ u) (
           zero_le_one
     _ = 1 := one_mul 1
 
-/-- For `0 < a` and `-1 ≤ t`, `(1 + t) ^ n * exp (-a * t) ≤ n! * exp a / a ^ n`. -/
+/-- For $`0 < a` and $`-1 \le t`, $`(1 + t)^n \cdot \exp (-a \cdot t) \le n! \cdot \exp a / a^n`. -/
 theorem one_add_pow_mul_exp_neg_mul_le {a t : ℝ} (ha : 0 < a) (ht : -1 ≤ t) (n : ℕ) :
     (1 + t) ^ n * exp (-a * t) ≤ (n ! : ℝ) * exp a / a ^ n := by
   have h := mul_le_mul_of_nonneg_right
@@ -701,16 +736,16 @@ theorem one_add_pow_mul_exp_neg_mul_le {a t : ℝ} (ha : 0 < a) (ht : -1 ≤ t) 
   rwa [mul_add, mul_one, add_comm (-a), exp_add, mul_assoc, mul_assoc, ← exp_add,
     neg_add_cancel, exp_zero, mul_one, div_mul_eq_mul_div] at h
 
-/-- For `0 < a`, any `b : ℝ`, and `-1 ≤ t`, `(1 + t) ^ n * exp (-(a + b) * t)` is bounded by
-`((n ! * exp a) / a ^ n) * exp (-b * t)`. -/
+/-- For $`0 < a`, any $`b : \mathbb{R}`, and $`-1 \le t`, {lean}`(1 + t) ^ n * exp (-(a + b) * t)`
+is bounded by {lean}`((n ! * exp a) / a ^ n) * exp (-b * t)`. -/
 theorem one_add_pow_mul_exp_neg_add_mul_le {a b t : ℝ} (ha : 0 < a) (ht : -1 ≤ t) (n : ℕ) :
     (1 + t) ^ n * exp (-(a + b) * t) ≤ ((n ! : ℝ) * exp a / a ^ n) * exp (-b * t) := by
   rw [neg_add, add_mul, exp_add, ← mul_assoc]
   exact mul_le_mul_of_nonneg_right (one_add_pow_mul_exp_neg_mul_le ha ht n) (exp_pos _).le
 
-/-- For `0 < a`, `0 < y`, and `m : ℕ`, the symmetric Laurent weight `(y ^ m)⁻¹ + y ^ m` against
-the exponential barrier `exp (-a * ((y - 1) ^ 2 / y))` is uniformly bounded by
-`2 * max (m! / (a / 4) ^ m) (2 ^ m)`. -/
+/-- For $`0 < a`, $`0 < y`, and $`m : \mathbb{N}`, the symmetric Laurent weight $`(y^m)^{-1} + y^m`
+against the exponential barrier {lean}`exp (-a * ((y - 1) ^ 2 / y))` is uniformly bounded by
+{lean}`2 * max ((m ! : ℝ) / (a / 4) ^ m) (2 ^ m)`. -/
 theorem inv_pow_add_pow_mul_exp_neg_mul_sub_one_sq_div_le {a y : ℝ} (ha : 0 < a) (hy : 0 < y)
     (m : ℕ) :
     ((y ^ m)⁻¹ + y ^ m) * exp (-a * ((y - 1) ^ 2 / y)) ≤
@@ -754,8 +789,9 @@ theorem inv_pow_add_pow_mul_exp_neg_mul_sub_one_sq_div_le {a y : ℝ} (ha : 0 < 
         _ ≤ 2 * max ((m ! : ℝ) / (a / 4) ^ m) (2 ^ m) := by
             rw [mul_one]; gcongr; exact le_max_right _ _
 
-/-- For `0 < δ ≤ r`, `x e^{-r x} ≤ (2 / δ) e^{-(δ / 2) x}`, since `y ≤ e^y`: the weight
-`x e^{-r x}` is dominated uniformly in `r ≥ δ` by a single exponential, decaying as `x → ∞`. -/
+/-- For $`0 < \delta \le r`, $`x e^{-r x} \le (2 / \delta) e^{-(\delta / 2) x}`, since $`y \le e^y`:
+the weight $`x e^{-r x}` is dominated uniformly in $`r \ge \delta` by a single exponential, decaying
+as $`x \to \infty`. -/
 theorem exp_neg_mul_mul_le {r δ : ℝ} (hδ : 0 < δ) (hr : δ ≤ r) (x : ℝ) :
     exp (-(r * x)) * x ≤ 2 / δ * exp (-(δ / 2 * x)) := by
   rcases lt_or_ge x 0 with hx | hx
@@ -771,20 +807,20 @@ theorem exp_neg_mul_mul_le {r δ : ℝ} (hδ : 0 < δ) (hr : δ ≤ r) (x : ℝ)
   calc _ ≤ exp (-(δ / 2 * x)) * exp (-(δ / 2 * x)) * x := by gcongr
     _ ≤ _ := by rw [mul_assoc, mul_comm]; gcongr
 
-/-- Raising the damping rate from `σ` to `x ≥ σ` multiplies by `e^{-(x-σ)t}`, which is at most
-`e^{-(x-σ)δ}` for `t ≥ δ`. -/
+/-- Raising the damping rate from {lean}`σ` to $`x \ge \sigma` multiplies by $`e^{-(x-\sigma)t}`,
+which is at most $`e^{-(x-\sigma)\delta}` for $`t \ge \delta`. -/
 theorem exp_neg_sub_mul_le_of_le {σ x δ t : ℝ} (hx : σ ≤ x) (ht : δ ≤ t) :
     exp (-(x - σ) * t) ≤ exp (-(x - σ) * δ) :=
   exp_le_exp.mpr (mul_le_mul_of_nonpos_left ht (by linarith))
 
 /-- A natural power of a nonnegative real number is at most the exponential of the exponent
-times the base: `x ^ k ≤ exp (k x)` for `0 ≤ x`, since `x ≤ x + 1 ≤ exp x`. -/
+times the base: $`x^k \le \exp(k(x))` for $`0 \le x`, since $`x \le x + 1 \le \exp x`. -/
 theorem _root_.Real.pow_le_exp_mul {x : ℝ} (hx : 0 ≤ x) (k : ℕ) : x ^ k ≤ exp (k * x) := by
   rw [exp_natCast_mul]
   exact pow_le_pow_left₀ hx (by linarith [add_one_le_exp x]) k
 
-/-- A natural power with base at least `exp 1` bounds `exp y` whenever `y` is at most the
-exponent of the power. -/
+/-- A natural power with base at least {lean}`exp 1` bounds {lean}`exp y` whenever {lean}`y` is at
+most the exponent of the power. -/
 theorem _root_.Real.exp_le_pow_of_exp_one_le {x y : ℝ} {n : ℕ} (hx : exp 1 ≤ x) (hy : y ≤ n) :
     exp y ≤ x ^ n := by
   calc
@@ -792,10 +828,10 @@ theorem _root_.Real.exp_le_pow_of_exp_one_le {x y : ℝ} {n : ℕ} (hx : exp 1 �
     _ = exp 1 ^ n := by rw [← exp_natCast_mul, mul_one]
     _ ≤ x ^ n := pow_le_pow_left₀ (exp_nonneg _) hx _
 
-/-- Comparison of two geometric rates against exponential factors: for `0 < s` and `0 ≤ d`, if
-`k (s / d - 1) + t ≤ c` then `exp t / d ^ k ≤ exp c / s ^ k`. For `0 < d` it follows from
-`(s / d) ^ k ≤ exp (k (s / d - 1))`, that is from `x ≤ exp (x - 1)`; at `d = 0` the left side is
-`0` unless `k = 0`, when the hypothesis reads `t ≤ c`. -/
+/-- Comparison of two geometric rates against exponential factors: for $`0 < s` and $`0 \le d`, if
+$`k (s / d - 1) + t \le c` then {lean}`exp t / d ^ k ≤ exp c / s ^ k`. For $`0 < d` it follows from
+$`(s / d)^k \le \exp (k (s / d - 1))`, that is from $`x \le \exp (x - 1)`; at $`d = 0` the left side
+is $`0` unless $`k = 0`, when the hypothesis reads $`t \le c`. -/
 theorem exp_div_pow_le_exp_div_pow {s d t c : ℝ} (k : ℕ) (hs : 0 < s) (hd : 0 ≤ d)
     (h : k * (s / d - 1) + t ≤ c) : exp t / d ^ k ≤ exp c / s ^ k := by
   rcases hd.eq_or_lt with rfl | hd
@@ -811,7 +847,7 @@ theorem exp_div_pow_le_exp_div_pow {s d t c : ℝ} (k : ℕ) (hs : 0 < s) (hd : 
     _ = exp (t + k * (s / d - 1)) * d ^ k := by rw [exp_add]; ring
     _ ≤ exp c * d ^ k := by gcongr; linarith
 
-/-- `1 + a x ≤ (1 + a) exp (a (x - 1))` for every real `a` and `x ≥ 1`. -/
+/-- $`1 + a x \le (1 + a) \exp (a (x - 1))` for every real {lean}`a` and $`x \ge 1`. -/
 theorem one_add_mul_le_one_add_mul_exp_mul_sub_one {a x : ℝ} (hx : 1 ≤ x) :
     1 + a * x ≤ (1 + a) * Real.exp (a * (x - 1)) := by
   rcases le_or_gt (-1) a with ha | ha
@@ -822,7 +858,7 @@ theorem one_add_mul_le_one_add_mul_exp_mul_sub_one {a x : ℝ} (hx : 1 ≤ x) :
       Real.exp_le_one_iff.2 (mul_nonpos_of_nonpos_of_nonneg (by linarith) (sub_nonneg.2 hx))
     nlinarith [mul_nonneg_of_nonpos_of_nonpos (by linarith : 1 + a ≤ 0) (sub_nonpos.2 h)]
 
-/-- `(1 - x)⁻¹ ≤ (1 + x) exp (t² / (1 - t²))` for `0 ≤ x ≤ t < 1`. -/
+/-- $`(1 - x)^{-1} \le (1 + x) \exp (t^2 / (1 - t^2))` for $`0 \le x \le t < 1`. -/
 theorem inv_one_sub_le_one_add_mul_exp_sq_div_one_sub_sq {x t : ℝ} (hx : 0 ≤ x) (hxt : x ≤ t)
     (ht : t < 1) : (1 - x)⁻¹ ≤ (1 + x) * Real.exp (t ^ 2 / (1 - t ^ 2)) := by
   have ht2 : 0 < 1 - t ^ 2 := by nlinarith
@@ -835,7 +871,7 @@ theorem inv_one_sub_le_one_add_mul_exp_sq_div_one_sub_sq {x t : ℝ} (hx : 0 ≤
     _ ≤ (1 + x) * Real.exp (t ^ 2 / (1 - t ^ 2)) := by gcongr
 
 /-- Product bound for two nonnegative quantities bounded by polynomial–exponential profiles
-`C * (1 + |y|) ^ R * exp (α * |y|)` with signed rates `α₁` and `α₂`. -/
+$`C \cdot (1 + |y|)^R \cdot \exp (\alpha \cdot |y|)` with signed rates {lean}`α₁` and {lean}`α₂`. -/
 theorem mul_le_mul_one_add_abs_rpow_mul_exp {x₁ x₂ C₁ R₁ α₁ C₂ R₂ α₂ y : ℝ}
     (hx₁ : 0 ≤ x₁) (hx₂ : 0 ≤ x₂)
     (h₁ : x₁ ≤ C₁ * (1 + |y|) ^ R₁ * Real.exp (α₁ * |y|))
@@ -851,8 +887,8 @@ theorem mul_le_mul_one_add_abs_rpow_mul_exp {x₁ x₂ C₁ R₁ α₁ C₂ R₂
     _ = C₁ * C₂ * (1 + |y|) ^ (R₁ + R₂) * Real.exp ((α₁ + α₂) * |y|) := by
         rw [← Real.rpow_add h1y, ← Real.exp_add, ← add_mul]
 
-/-- Changing the exponent of an exponential weight by at most `A` changes it by at most the factor
-`exp (|c| A)`: `exp (c u) ≤ exp (|c| A) exp (c v)` for `|u - v| ≤ A`. -/
+/-- Changing the exponent of an exponential weight by at most {lean}`A` changes it by at most the
+factor $`\exp (|c| A)`: $`\exp (c u) \le \exp (|c| A) \exp (c v)` for $`|u - v| \le A`. -/
 theorem exp_mul_le_exp_abs_mul_mul_exp_of_abs_sub_le {c u v A : ℝ} (h : |u - v| ≤ A) :
     Real.exp (c * u) ≤ Real.exp (|c| * A) * Real.exp (c * v) := by
   rw [← Real.exp_add, Real.exp_le_exp]
@@ -860,8 +896,8 @@ theorem exp_mul_le_exp_abs_mul_mul_exp_of_abs_sub_le {c u v A : ℝ} (h : |u - v
   rw [abs_mul] at this
   nlinarith [abs_nonneg c]
 
-/-- Shifting the argument by `a` with `|a| ≤ m` multiplies the weight
-`(1 + |y|) ^ q * exp (c * |y|)` by at most `(1 + m) ^ |q| * exp (|c| * m)`. -/
+/-- Shifting the argument by {lean}`a` with $`|a| \le m` multiplies the weight
+{lean}`(1 + |y|) ^ q * exp (c * |y|)` by at most {lean}`(1 + m) ^ |q| * exp (|c| * m)`. -/
 theorem one_add_abs_add_rpow_mul_exp_le {a m : ℝ} (ham : |a| ≤ m) (q c y : ℝ) :
     (1 + |a + y|) ^ q * Real.exp (c * |a + y|) ≤
       (1 + m) ^ |q| * Real.exp (|c| * m) * (1 + |y|) ^ q * Real.exp (c * |y|) := by
@@ -880,18 +916,19 @@ theorem one_add_abs_add_rpow_mul_exp_le {a m : ℝ} (ham : |a| ≤ m) (q c y : �
         mul_le_mul hrp hexp (Real.exp_pos _).le (by positivity)
     _ = (1 + m) ^ |q| * Real.exp (|c| * m) * (1 + |y|) ^ q * Real.exp (c * |y|) := by ring
 
-/-- The squared form of `exp_mul_le_exp_abs_mul_mul_exp_of_abs_sub_le`, comparing the squared
-weights that enter weighted `L²` norms: `exp (c u)² ≤ exp (|c| A)² exp (c v)²` for
-`|u - v| ≤ A`. -/
+/-- The squared form of {name}`exp_mul_le_exp_abs_mul_mul_exp_of_abs_sub_le`, comparing the squared
+weights that enter weighted $`L^2` norms: $`\exp (c u)^2 \le \exp (|c| A)^2 \exp (c v)^2` for
+$`|u - v| \le A`. -/
 theorem sq_exp_mul_le_of_abs_sub_le {c u v A : ℝ} (h : |u - v| ≤ A) :
     Real.exp (c * u) ^ 2 ≤ Real.exp (|c| * A) ^ 2 * Real.exp (c * v) ^ 2 := by
   rw [← mul_pow]
   exact pow_le_pow_left₀ (Real.exp_pos _).le (exp_mul_le_exp_abs_mul_mul_exp_of_abs_sub_le h) 2
 
-/-- **Numerical exponential union bound.** If `cardI ≤ 2 ^ m` and `(m : ℝ) + q + 1 ≤ 2 * η ^ 2 * N`,
-then `2 * (cardI : ℝ) * q * exp (-2 * (η * N) ^ 2 / N) < 1`. In probabilistic applications over at
-most `2 ^ m` test sets and `q` colors on samples of size at most `N`, this yields a union bound at
-deviation threshold `|η| * N`. -/
+/-- *Numerical exponential union bound.* If {lean}`cardI ≤ 2 ^ m` and
+$`(m : \mathbb{R}) + q + 1 \le 2 \cdot \eta^2 \cdot N`, then
+{lean}`2 * (cardI : ℝ) * q * exp (-2 * (η * N) ^ 2 / N) < 1`. In probabilistic applications over at
+most $`2^m` test sets and {lean}`q` colors on samples of size at most {lean}`N`, this yields a union
+bound at deviation threshold $`|\eta| \cdot N`. -/
 theorem two_mul_mul_exp_lt_of_le_two_pow {cardI q m : ℕ} {η N : ℝ}
     (hI : cardI ≤ 2 ^ m) (hN : (m : ℝ) + q + 1 ≤ 2 * η ^ 2 * N) :
     2 * (cardI : ℝ) * q * exp (-2 * (η * N) ^ 2 / N) < 1 := by
@@ -926,9 +963,9 @@ end TauCeti
 
 namespace Continuous
 
-/-- **An exponential bound at `-∞` extends to a half-line.** If a continuous function `g` is
-bounded by `C exp (μ s)` for all sufficiently negative `s`, with `μ ≥ 0`, then on every half-line
-`s ≤ b` it is bounded by `C' exp (-μ |s|)` for some constant `C'`. -/
+/-- *An exponential bound at $`-\infty` extends to a half-line.* If a continuous function {lean}`g`
+is bounded by $`C \exp (\mu s)` for all sufficiently negative $`s`, with $`\mu \ge 0`, then on every
+half-line $`s \le b` it is bounded by $`C' \exp (-\mu |s|)` for some constant $`C'`. -/
 theorem exists_forall_le_mul_exp_neg_mul_abs_of_eventually_atBot {g : ℝ → ℝ} (hg : Continuous g)
     {μ C : ℝ} (hμ : 0 ≤ μ) (h : ∀ᶠ s in atBot, g s ≤ C * exp (μ * s)) (b : ℝ) :
     ∃ C', ∀ s ≤ b, g s ≤ C' * exp (-(μ * |s|)) := by
@@ -967,9 +1004,9 @@ theorem exists_forall_le_mul_exp_neg_mul_abs_of_eventually_atBot {g : ℝ → �
           gcongr
           exact le_max_right _ _
 
-/-- **An exponential bound at `+∞` extends to a half-line.** If a continuous function `g` is
-bounded by `C exp (-μ s)` for all sufficiently large `s`, with `μ ≥ 0`, then on every half-line
-`b ≤ s` it is bounded by `C' exp (-μ |s|)` for some constant `C'`. -/
+/-- *An exponential bound at $`+\infty` extends to a half-line.* If a continuous function {lean}`g`
+is bounded by $`C \exp (-\mu s)` for all sufficiently large $`s`, with $`\mu \ge 0`, then on every
+half-line $`b \le s` it is bounded by $`C' \exp (-\mu |s|)` for some constant $`C'`. -/
 theorem exists_forall_le_mul_exp_neg_mul_abs_of_eventually_atTop {g : ℝ → ℝ} (hg : Continuous g)
     {μ C : ℝ} (hμ : 0 ≤ μ) (h : ∀ᶠ s in atTop, g s ≤ C * exp (-(μ * s))) (b : ℝ) :
     ∃ C', ∀ s, b ≤ s → g s ≤ C' * exp (-(μ * |s|)) := by

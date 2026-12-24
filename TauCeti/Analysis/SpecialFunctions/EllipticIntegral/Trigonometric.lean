@@ -10,22 +10,24 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.MeasureTheory.Function.JacobianOneDim
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
+set_option doc.verso true
+
 /-!
 # Trigonometric form of the AGM integral
 
-For nonzero `a` and `b`, the integral of
-`(a² cos² θ + b² sin² θ)^(-1/2)` over a quarter period equals the integral of
-`1 / √((x² + a²)(x² + b²))` over the positive half-line. This identifies the
+For nonzero $`a` and $`b`, the integral of
+$`(a^2 \cos^2 \theta + b^2 \sin^2 \theta)^{-1/2}` over a quarter period equals the integral of
+$`1 / \sqrt{(x^2 + a^2)(x^2 + b^2)}` over the positive half-line. This identifies the
 trigonometric complete elliptic integral with the improper integral used to evaluate
 it by the arithmetic-geometric mean.
 
-For `b > 0`, the substitution is `θ = arctan (x / b)`; invariance under sign
-changes covers `b < 0`. The open-interval change of variables
+For $`b > 0`, the substitution is $`\theta = \operatorname{arctan}(x / b)`; invariance under sign
+changes covers $`b < 0`. The open-interval change of variables
 handles the endpoint at infinity without assigning a value to the integrand there.
 
 ## References
 
-* J. M. Borwein and P. B. Borwein, *Pi and the AGM*, Wiley, 1987, Chapter 1.
+* J. M. Borwein and P. B. Borwein, _Pi and the AGM_, Wiley, 1987, Chapter 1.
 -/
 
 public section
@@ -80,7 +82,7 @@ private theorem arctan_pullback {a b : ℝ} (ha : a ≠ 0) (hb : 0 < b) (x : ℝ
   nlinarith
 
 /-- The trigonometric complete elliptic integral equals the improper AGM integral.
-Both sides converge for nonzero `a` and `b`. -/
+Both sides converge for nonzero {lean}`a` and {lean}`b`. -/
 theorem integral_rpow_cos_sq_add_sin_sq_eq_integral_Ioi {a b : ℝ}
     (ha : a ≠ 0) (hb : b ≠ 0) :
     (∫ θ in (0 : ℝ)..Real.pi / 2,

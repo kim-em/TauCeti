@@ -10,37 +10,43 @@ import TauCeti.Analysis.SpecialFunctions.Appell.GaussExpansion
 import TauCeti.Analysis.SpecialFunctions.Gamma.Recurrence
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Gauss
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contiguous relations for the Appell series
 
-For all complex parameters, including poles of the bottom Gamma factors, we prove
-contiguous relations for `𝐅₁` and `𝐅₃` on `Complex.appellBidisc` and for `𝐅₂` on
-`Complex.appellSimplex`. We apply the contiguous relations for the regularized Gauss series
-to each row of the expansions in `TauCeti.Analysis.SpecialFunctions.Appell.GaussExpansion`.
+For all complex parameters, including poles of the bottom Gamma factors, we prove contiguous
+relations for $`\mathbf{F}_1` and $`\mathbf{F}_3` on {name}`Complex.appellBidisc` and for
+$`\mathbf{F}_2` on {name}`Complex.appellSimplex`. We apply the contiguous relations for the
+regularized Gauss series to each row of the expansions in
+{module}`TauCeti.Analysis.SpecialFunctions.Appell.GaussExpansion`.
 
 ## Main results
 
-* `Complex.regularizedAppellF1Series_shift_c`, `Complex.regularizedAppellF1Series_shift_a`
-  and their counterparts for `𝐅₂` and `𝐅₃` shift a bottom or top parameter by one.
-* `Complex.regularizedAppellF1Series_shift_c_sub_a`,
-  `Complex.regularizedAppellF2Series_shift_c_sub_b` and
-  `Complex.regularizedAppellF3Series_shift_c_sub_b_sub_b'` raise `γ − α`, `γ − β` and
-  `γ − β − β′` respectively in every term. This allows reduction to the parameter ranges
-  of the Euler integrals.
-* `Complex.mul_regularizedAppellF1Series_add_one_a`,
-  `Complex.mul_regularizedAppellF1Series_add_one_b` and
-  `Complex.regularizedAppellF1Series_sub_one_c` express the action of the Euler operators.
+* {forward}`Complex.regularizedAppellF1Series_shift_c`,
+  {forward}`Complex.regularizedAppellF1Series_shift_a` and their counterparts for $`\mathbf{F}_2`
+  and $`\mathbf{F}_3` shift a bottom or top parameter by one.
+* {forward}`Complex.regularizedAppellF1Series_shift_c_sub_a`,
+  {forward}`Complex.regularizedAppellF2Series_shift_c_sub_b` and
+  {forward}`Complex.regularizedAppellF3Series_shift_c_sub_b_sub_b'` raise $`\gamma - \alpha`,
+  $`\gamma - \beta` and $`\gamma - \beta - \beta'` respectively in every term. This allows reduction
+  to the parameter ranges of the Euler integrals.
+* {forward}`Complex.mul_regularizedAppellF1Series_add_one_a`,
+  {forward}`Complex.mul_regularizedAppellF1Series_add_one_b` and
+  {forward}`Complex.regularizedAppellF1Series_sub_one_c` express the action of the Euler operators.
 
-Gamma normalization gives the classical forms on the same domains. For `F₁` and `F₂`, raising
-`γ − α` and `γ − β` respectively requires `γ ≠ 0`, and raising `γ′ − β′` in `F₂` requires
-`γ′ ≠ 0`. The operator lowering `γ` in `F₁` requires `γ ≠ 1`.
+Gamma normalization gives the classical forms on the same domains. For $`F_1` and $`F_2`, raising
+$`\gamma - \alpha` and $`\gamma - \beta` respectively requires $`\gamma \ne 0`, and raising
+$`\gamma' - \beta'` in $`F_2` requires $`\gamma' \ne 0`. The operator lowering $`\gamma` in $`F_1`
+requires $`\gamma \ne 1`.
 
 ## References
 
-* K. Matsumoto, *Appell and Lauricella hypergeometric functions*, in T. H. Koornwinder and
-  J. V. Stokman (eds.), *Encyclopedia of Special Functions: The Askey–Bateman Project*,
-  Vol. II, Cambridge University Press, 2020, Thm. 3.8.1 (Euler operators for `F_D`) and
+* K. Matsumoto, _Appell and Lauricella hypergeometric functions_, in T. H. Koornwinder and
+  J. V. Stokman (eds.), _Encyclopedia of Special Functions: The Askey–Bateman Project_,
+  Vol. II, Cambridge University Press, 2020, Thm. 3.8.1 (Euler operators for $`F_D`) and
   Remark 3.8.3 (contiguous relations), pp. 91–92.
 -/
 
@@ -53,7 +59,7 @@ namespace Complex
 
 /-! ### The first Appell series -/
 
-/-- The contiguous relation in `γ` for `𝐅₁` on the bidisc. -/
+/-- The contiguous relation in $`\gamma` for $`\mathbf{F}_1` on the bidisc. -/
 theorem regularizedAppellF1Series_shift_c (a b b' c : ℂ) {x y : ℂ}
     (h : (x, y) ∈ appellBidisc) :
     regularizedAppellF1Series a b b' c x y =
@@ -68,7 +74,7 @@ theorem regularizedAppellF1Series_shift_c (a b b' c : ℂ) {x y : ℂ}
   linear_combination -(ascPochhammer ℂ n).eval b' / n ! * y ^ n *
     regularizedGaussHGFun (a + n + 1) b (c + n + 1) x * ascPochhammer_eval_succ n a
 
-/-- The contiguous relation raising `α` in every term of `𝐅₁` on the bidisc. -/
+/-- The contiguous relation raising $`\alpha` in every term of $`\mathbf{F}_1` on the bidisc. -/
 theorem regularizedAppellF1Series_shift_a (a b b' c : ℂ) {x y : ℂ}
     (h : (x, y) ∈ appellBidisc) :
     regularizedAppellF1Series a b b' c x y =
@@ -105,7 +111,7 @@ theorem regularizedAppellF1Series_shift_a (a b b' c : ℂ) {x y : ℂ}
     ring
   · simp [sub_right_comm]
 
-/-- A shift raising `γ − α` by one in every term of `𝐅₁`. -/
+/-- A shift raising $`\gamma - \alpha` by one in every term of $`\mathbf{F}_1`. -/
 theorem regularizedAppellF1Series_shift_c_sub_a (a b b' c : ℂ) {x y : ℂ}
     (h : (x, y) ∈ appellBidisc) :
     regularizedAppellF1Series a b b' c x y =
@@ -116,7 +122,8 @@ theorem regularizedAppellF1Series_shift_c_sub_a (a b b' c : ℂ) {x y : ℂ}
   linear_combination regularizedAppellF1Series_shift_c a b b' c h -
     a * regularizedAppellF1Series_shift_a a b b' (c + 1) h
 
-/-- The operator `α + x ∂ₓ + y ∂ᵧ` raises `α` in `𝐅₁` and multiplies the result by `α`. -/
+/-- The operator $`\alpha + x \partial_x + y \partial_y` raises $`\alpha` in $`\mathbf{F}_1` and
+multiplies the result by $`\alpha`. -/
 theorem mul_regularizedAppellF1Series_add_one_a (a b b' c : ℂ) {x y : ℂ}
     (h : (x, y) ∈ appellBidisc) :
     a * regularizedAppellF1Series (a + 1) b b' c x y =
@@ -127,7 +134,8 @@ theorem mul_regularizedAppellF1Series_add_one_a (a b b' c : ℂ) {x y : ℂ}
     deriv_regularizedAppellF1Series_right _ _ _ _ h]
   linear_combination -a * regularizedAppellF1Series_shift_a a b b' c h
 
-/-- The operator `β + x ∂ₓ` raises `β` in `𝐅₁` and multiplies the result by `β`. -/
+/-- The operator $`\beta + x \partial_x` raises $`\beta` in $`\mathbf{F}_1` and multiplies the
+result by $`\beta`. -/
 theorem mul_regularizedAppellF1Series_add_one_b (a b b' c : ℂ) {x y : ℂ}
     (h : (x, y) ∈ appellBidisc) :
     b * regularizedAppellF1Series a (b + 1) b' c x y =
@@ -143,7 +151,8 @@ theorem mul_regularizedAppellF1Series_add_one_b (a b b' c : ℂ) {x y : ℂ}
   linear_combination -b * x * (ascPochhammer ℂ n).eval b' / n ! * y ^ n *
     regularizedGaussHGFun (a + n + 1) (b + 1) (c + n + 1) x * ascPochhammer_eval_succ n a
 
-/-- The operator `γ − 1 + x ∂ₓ + y ∂ᵧ` lowers `γ` in `𝐅₁`, even at poles of `Γ`. -/
+/-- The operator $`\gamma - 1 + x \partial_x + y \partial_y` lowers $`\gamma` in $`\mathbf{F}_1`,
+even at poles of $`\Gamma`. -/
 theorem regularizedAppellF1Series_sub_one_c (a b b' c : ℂ) {x y : ℂ}
     (h : (x, y) ∈ appellBidisc) :
     regularizedAppellF1Series a b b' (c - 1) x y =
@@ -156,7 +165,7 @@ theorem regularizedAppellF1Series_sub_one_c (a b b' c : ℂ) {x y : ℂ}
 
 /-! ### The second Appell series -/
 
-/-- The contiguous relation in `γ` for `𝐅₂` on the simplex. -/
+/-- The contiguous relation in $`\gamma` for $`\mathbf{F}_2` on the simplex. -/
 theorem regularizedAppellF2Series_shift_c (a b b' c c' : ℂ) {x y : ℂ}
     (h : (x, y) ∈ appellSimplex) :
     regularizedAppellF2Series a b b' c c' x y =
@@ -171,7 +180,7 @@ theorem regularizedAppellF2Series_shift_c (a b b' c c' : ℂ) {x y : ℂ}
     regularizedGaussHGFun_symm b _, regularizedGaussHGFun_symm (b + 1) _]
   ring
 
-/-- The contiguous relation raising `β` in every term of `𝐅₂`. -/
+/-- The contiguous relation raising $`\beta` in every term of $`\mathbf{F}_2`. -/
 theorem regularizedAppellF2Series_shift_b (a b b' c c' : ℂ) {x y : ℂ}
     (h : (x, y) ∈ appellSimplex) :
     regularizedAppellF2Series a b b' c c' x y =
@@ -186,7 +195,7 @@ theorem regularizedAppellF2Series_shift_b (a b b' c c' : ℂ) {x y : ℂ}
   linear_combination x * (ascPochhammer ℂ n).eval b' * (Gamma (c' + n))⁻¹ / n ! * y ^ n *
     regularizedGaussHGFun (a + n + 1) (b + 1) (c + 1) x * ascPochhammer_eval_succ n a
 
-/-- A shift raising `γ − β` by one in every term of `𝐅₂`. -/
+/-- A shift raising $`\gamma - \beta` by one in every term of $`\mathbf{F}_2`. -/
 theorem regularizedAppellF2Series_shift_c_sub_b (a b b' c c' : ℂ) {x y : ℂ}
     (h : (x, y) ∈ appellSimplex) :
     regularizedAppellF2Series a b b' c c' x y =
@@ -196,7 +205,7 @@ theorem regularizedAppellF2Series_shift_c_sub_b (a b b' c c' : ℂ) {x y : ℂ}
   linear_combination regularizedAppellF2Series_shift_c a b b' c c' h -
     b * regularizedAppellF2Series_shift_b a b b' (c + 1) c' h
 
-/-- The contiguous relation in `γ′` for `𝐅₂` on the simplex. -/
+/-- The contiguous relation in $`\gamma'` for $`\mathbf{F}_2` on the simplex. -/
 theorem regularizedAppellF2Series_shift_c' (a b b' c c' : ℂ) {x y : ℂ}
     (h : (x, y) ∈ appellSimplex) :
     regularizedAppellF2Series a b b' c c' x y =
@@ -205,7 +214,7 @@ theorem regularizedAppellF2Series_shift_c' (a b b' c c' : ℂ) {x y : ℂ}
   simp only [regularizedAppellF2Series_swap _ _ _ _ _ x y]
   exact regularizedAppellF2Series_shift_c a b' b c' c (mem_appellSimplex_swap h)
 
-/-- The contiguous relation raising `β′` in every term of `𝐅₂`. -/
+/-- The contiguous relation raising $`\beta'` in every term of $`\mathbf{F}_2`. -/
 theorem regularizedAppellF2Series_shift_b' (a b b' c c' : ℂ) {x y : ℂ}
     (h : (x, y) ∈ appellSimplex) :
     regularizedAppellF2Series a b b' c c' x y =
@@ -214,7 +223,7 @@ theorem regularizedAppellF2Series_shift_b' (a b b' c c' : ℂ) {x y : ℂ}
   simp only [regularizedAppellF2Series_swap _ _ _ _ _ x y]
   exact regularizedAppellF2Series_shift_b a b' b c' c (mem_appellSimplex_swap h)
 
-/-- A shift raising `γ′ − β′` by one in every term of `𝐅₂`. -/
+/-- A shift raising $`\gamma' - \beta'` by one in every term of $`\mathbf{F}_2`. -/
 theorem regularizedAppellF2Series_shift_c'_sub_b' (a b b' c c' : ℂ) {x y : ℂ}
     (h : (x, y) ∈ appellSimplex) :
     regularizedAppellF2Series a b b' c c' x y =
@@ -225,7 +234,7 @@ theorem regularizedAppellF2Series_shift_c'_sub_b' (a b b' c c' : ℂ) {x y : ℂ
 
 /-! ### The third Appell series -/
 
-/-- The contiguous relation in `γ` for `𝐅₃` on the bidisc. -/
+/-- The contiguous relation in $`\gamma` for $`\mathbf{F}_3` on the bidisc. -/
 theorem regularizedAppellF3Series_shift_c (a a' b b' c : ℂ) {x y : ℂ}
     (h : (x, y) ∈ appellBidisc) :
     regularizedAppellF3Series a a' b b' c x y =
@@ -244,7 +253,7 @@ theorem regularizedAppellF3Series_shift_c (a a' b b' c : ℂ) {x y : ℂ}
   linear_combination -(ascPochhammer ℂ n).eval a' / n ! * y ^ n *
     regularizedGaussHGFun a b (c + n + 1) x * ascPochhammer_eval_succ n b'
 
-/-- A shift raising `γ − β − β′` by one in every term of `𝐅₃`. -/
+/-- A shift raising $`\gamma - \beta - \beta'` by one in every term of $`\mathbf{F}_3`. -/
 theorem regularizedAppellF3Series_shift_c_sub_b_sub_b' (a a' b b' c : ℂ) {x y : ℂ}
     (h : (x, y) ∈ appellBidisc) :
     regularizedAppellF3Series a a' b b' c x y =
@@ -255,7 +264,7 @@ theorem regularizedAppellF3Series_shift_c_sub_b_sub_b' (a a' b b' c : ℂ) {x y 
     regularizedAppellF3Series_comm_right _ _ _ b' _]
   exact regularizedAppellF3Series_shift_c b b' a a' c h
 
-/-- The contiguous relation raising `β` in every term of `𝐅₃`. -/
+/-- The contiguous relation raising $`\beta` in every term of $`\mathbf{F}_3`. -/
 theorem regularizedAppellF3Series_shift_b (a a' b b' c : ℂ) {x y : ℂ}
     (h : (x, y) ∈ appellBidisc) :
     regularizedAppellF3Series a a' b b' c x y =
@@ -268,7 +277,7 @@ theorem regularizedAppellF3Series_shift_b (a a' b b' c : ℂ) {x y : ℂ}
     add_right_comm c 1]
   ring
 
-/-- The contiguous relation raising `β′` in every term of `𝐅₃`. -/
+/-- The contiguous relation raising $`\beta'` in every term of $`\mathbf{F}_3`. -/
 theorem regularizedAppellF3Series_shift_b' (a a' b b' c : ℂ) {x y : ℂ}
     (h : (x, y) ∈ appellBidisc) :
     regularizedAppellF3Series a a' b b' c x y =
@@ -279,12 +288,12 @@ theorem regularizedAppellF3Series_shift_b' (a a' b b' c : ℂ) {x y : ℂ}
 
 /-! ### Classical forms
 
-With `Γ(−n) = 0` and division by zero giving zero, most classical relations also hold at
-poles. The shifts raising `γ − α` for `F₁` and `γ − β` for `F₂` require `γ ≠ 0`, and the
-symmetric shift raising `γ′ − β′` for `F₂` requires `γ′ ≠ 0`. The operator lowering `γ` for `F₁`
-requires `γ ≠ 1`. -/
+With $`\Gamma(-n) = 0` and division by zero giving zero, most classical relations also hold at
+poles. The shifts raising $`\gamma - \alpha` for $`F_1` and $`\gamma - \beta` for $`F_2` require
+$`\gamma \ne 0`, and the symmetric shift raising $`\gamma' - \beta'` for $`F_2` requires
+$`\gamma' \ne 0`. The operator lowering $`\gamma` for $`F_1` requires $`\gamma \ne 1`. -/
 
-/-- The contiguous relation in `γ` for the classical series `F₁`. -/
+/-- The contiguous relation in $`\gamma` for the classical series $`F_1`. -/
 theorem appellF1Series_shift_c (a b b' c : ℂ) {x y : ℂ} (h : (x, y) ∈ appellBidisc) :
     appellF1Series a b b' c x y =
       (c - a) / c * appellF1Series a b b' (c + 1) x y +
@@ -293,7 +302,7 @@ theorem appellF1Series_shift_c (a b b' c : ℂ) {x y : ℂ} (h : (x, y) ∈ appe
   rw [regularizedAppellF1Series_shift_c _ _ _ _ h, ← Gamma_add_one_div_self c]
   ring
 
-/-- The contiguous relation raising `α` in the classical series `F₁`. -/
+/-- The contiguous relation raising $`\alpha` in the classical series $`F_1`. -/
 theorem appellF1Series_shift_a (a b b' c : ℂ) {x y : ℂ} (h : (x, y) ∈ appellBidisc) :
     appellF1Series a b b' c x y =
       appellF1Series (a + 1) b b' c x y -
@@ -303,7 +312,8 @@ theorem appellF1Series_shift_a (a b b' c : ℂ) {x y : ℂ} (h : (x, y) ∈ appe
   rw [regularizedAppellF1Series_shift_a _ _ _ _ h, ← Gamma_add_one_div_self c]
   ring
 
-/-- For `γ ≠ 0`, a shift raising `γ − α` in every term of the classical series `F₁`. -/
+/-- For $`\gamma \ne 0`, a shift raising $`\gamma - \alpha` in every term of the classical series
+$`F_1`. -/
 theorem appellF1Series_shift_c_sub_a (a b b' : ℂ) {c x y : ℂ} (hc : c ≠ 0)
     (h : (x, y) ∈ appellBidisc) :
     appellF1Series a b b' c x y =
@@ -315,7 +325,7 @@ theorem appellF1Series_shift_c_sub_a (a b b' : ℂ) {c x y : ℂ} (hc : c ≠ 0)
     ← Gamma_add_one_div_self (c + 1), add_assoc c 1 1, one_add_one_eq_two]
   field_simp
 
-/-- The Euler operator relation raising `α` for the classical series `F₁`. -/
+/-- The Euler operator relation raising $`\alpha` for the classical series $`F_1`. -/
 theorem mul_appellF1Series_add_one_a (a b b' c : ℂ) {x y : ℂ} (h : (x, y) ∈ appellBidisc) :
     a * appellF1Series (a + 1) b b' c x y =
       a * appellF1Series a b b' c x y + x * deriv (fun s => appellF1Series a b b' c s y) x +
@@ -323,14 +333,15 @@ theorem mul_appellF1Series_add_one_a (a b b' c : ℂ) {x y : ℂ} (h : (x, y) �
   simp only [appellF1Series_def, deriv_const_mul_field]
   linear_combination Gamma c * mul_regularizedAppellF1Series_add_one_a a b b' c h
 
-/-- The Euler operator relation raising `β` for the classical series `F₁`. -/
+/-- The Euler operator relation raising $`\beta` for the classical series $`F_1`. -/
 theorem mul_appellF1Series_add_one_b (a b b' c : ℂ) {x y : ℂ} (h : (x, y) ∈ appellBidisc) :
     b * appellF1Series a (b + 1) b' c x y =
       b * appellF1Series a b b' c x y + x * deriv (fun s => appellF1Series a b b' c s y) x := by
   simp only [appellF1Series_def, deriv_const_mul_field]
   linear_combination Gamma c * mul_regularizedAppellF1Series_add_one_b a b b' c h
 
-/-- For `γ ≠ 1`, the Euler operator relation lowering `γ` for the classical series `F₁`. -/
+/-- For $`\gamma \ne 1`, the Euler operator relation lowering $`\gamma` for the classical series
+$`F_1`. -/
 theorem sub_one_mul_appellF1Series_sub_one_c (a b b' : ℂ) {c x y : ℂ} (hc : c ≠ 1)
     (h : (x, y) ∈ appellBidisc) :
     (c - 1) * appellF1Series a b b' (c - 1) x y =
@@ -340,7 +351,7 @@ theorem sub_one_mul_appellF1Series_sub_one_c (a b b' : ℂ) {c x y : ℂ} (hc : 
   rw [← mul_assoc, ← Gamma_add_one _ (sub_ne_zero.mpr hc), sub_add_cancel]
   linear_combination Gamma c * regularizedAppellF1Series_sub_one_c a b b' c h
 
-/-- The contiguous relation in `γ` for the classical series `F₂`. -/
+/-- The contiguous relation in $`\gamma` for the classical series $`F_2`. -/
 theorem appellF2Series_shift_c (a b b' c c' : ℂ) {x y : ℂ} (h : (x, y) ∈ appellSimplex) :
     appellF2Series a b b' c c' x y =
       (c - b) / c * appellF2Series a b b' (c + 1) c' x y +
@@ -349,7 +360,7 @@ theorem appellF2Series_shift_c (a b b' c c' : ℂ) {x y : ℂ} (h : (x, y) ∈ a
   rw [regularizedAppellF2Series_shift_c _ _ _ _ _ h, ← Gamma_add_one_div_self c]
   ring
 
-/-- The contiguous relation raising `β` in the classical series `F₂`. -/
+/-- The contiguous relation raising $`\beta` in the classical series $`F_2`. -/
 theorem appellF2Series_shift_b (a b b' c c' : ℂ) {x y : ℂ} (h : (x, y) ∈ appellSimplex) :
     appellF2Series a b b' c c' x y =
       appellF2Series a (b + 1) b' c c' x y -
@@ -358,7 +369,8 @@ theorem appellF2Series_shift_b (a b b' c c' : ℂ) {x y : ℂ} (h : (x, y) ∈ a
   rw [regularizedAppellF2Series_shift_b _ _ _ _ _ h, ← Gamma_add_one_div_self c]
   ring
 
-/-- For `γ ≠ 0`, a shift raising `γ − β` in every term of the classical series `F₂`. -/
+/-- For $`\gamma \ne 0`, a shift raising $`\gamma - \beta` in every term of the classical series
+$`F_2`. -/
 theorem appellF2Series_shift_c_sub_b (a b b' : ℂ) {c : ℂ} (c' : ℂ) {x y : ℂ} (hc : c ≠ 0)
     (h : (x, y) ∈ appellSimplex) :
     appellF2Series a b b' c c' x y =
@@ -369,7 +381,7 @@ theorem appellF2Series_shift_c_sub_b (a b b' : ℂ) {c : ℂ} (c' : ℂ) {x y : 
     ← Gamma_add_one_div_self (c + 1), add_assoc c 1 1, one_add_one_eq_two]
   field_simp
 
-/-- The contiguous relation in `γ′` for the classical series `F₂`. -/
+/-- The contiguous relation in $`\gamma'` for the classical series $`F_2`. -/
 theorem appellF2Series_shift_c' (a b b' c c' : ℂ) {x y : ℂ} (h : (x, y) ∈ appellSimplex) :
     appellF2Series a b b' c c' x y =
       (c' - b') / c' * appellF2Series a b b' c (c' + 1) x y +
@@ -377,7 +389,7 @@ theorem appellF2Series_shift_c' (a b b' c c' : ℂ) {x y : ℂ} (h : (x, y) ∈ 
   simp only [appellF2Series_swap _ _ _ _ _ x y]
   exact appellF2Series_shift_c a b' b c' c (mem_appellSimplex_swap h)
 
-/-- The contiguous relation raising `β′` in the classical series `F₂`. -/
+/-- The contiguous relation raising $`\beta'` in the classical series $`F_2`. -/
 theorem appellF2Series_shift_b' (a b b' c c' : ℂ) {x y : ℂ} (h : (x, y) ∈ appellSimplex) :
     appellF2Series a b b' c c' x y =
       appellF2Series a b (b' + 1) c c' x y -
@@ -385,7 +397,8 @@ theorem appellF2Series_shift_b' (a b b' c c' : ℂ) {x y : ℂ} (h : (x, y) ∈ 
   simp only [appellF2Series_swap _ _ _ _ _ x y]
   exact appellF2Series_shift_b a b' b c' c (mem_appellSimplex_swap h)
 
-/-- For `γ′ ≠ 0`, a shift raising `γ′ − β′` in every term of the classical series `F₂`. -/
+/-- For $`\gamma' \ne 0`, a shift raising $`\gamma' - \beta'` in every term of the classical series
+$`F_2`. -/
 theorem appellF2Series_shift_c'_sub_b' (a b b' c : ℂ) {c' x y : ℂ} (hc' : c' ≠ 0)
     (h : (x, y) ∈ appellSimplex) :
     appellF2Series a b b' c c' x y =
@@ -394,7 +407,7 @@ theorem appellF2Series_shift_c'_sub_b' (a b b' c : ℂ) {c' x y : ℂ} (hc' : c'
   simp only [appellF2Series_swap _ _ _ _ _ x y]
   exact appellF2Series_shift_c_sub_b a b' b c hc' (mem_appellSimplex_swap h)
 
-/-- The contiguous relation in `γ` for the classical series `F₃`. -/
+/-- The contiguous relation in $`\gamma` for the classical series $`F_3`. -/
 theorem appellF3Series_shift_c (a a' b b' c : ℂ) {x y : ℂ} (h : (x, y) ∈ appellBidisc) :
     appellF3Series a a' b b' c x y =
       (c - b - b') / c * appellF3Series a a' b b' (c + 1) x y +
@@ -404,7 +417,7 @@ theorem appellF3Series_shift_c (a a' b b' c : ℂ) {x y : ℂ} (h : (x, y) ∈ a
   rw [regularizedAppellF3Series_shift_c _ _ _ _ _ h, ← Gamma_add_one_div_self c]
   ring
 
-/-- A shift raising `γ − β − β′` in every term of the classical series `F₃`. -/
+/-- A shift raising $`\gamma - \beta - \beta'` in every term of the classical series $`F_3`. -/
 theorem appellF3Series_shift_c_sub_b_sub_b' (a a' b b' c : ℂ) {x y : ℂ}
     (h : (x, y) ∈ appellBidisc) :
     appellF3Series a a' b b' c x y =
@@ -414,7 +427,7 @@ theorem appellF3Series_shift_c_sub_b_sub_b' (a a' b b' c : ℂ) {x y : ℂ}
   simp only [appellF3Series_comm_left _ _ b _ _, appellF3Series_comm_right _ _ _ b' _]
   exact appellF3Series_shift_c b b' a a' c h
 
-/-- The contiguous relation raising `β` in the classical series `F₃`. -/
+/-- The contiguous relation raising $`\beta` in the classical series $`F_3`. -/
 theorem appellF3Series_shift_b (a a' b b' c : ℂ) {x y : ℂ} (h : (x, y) ∈ appellBidisc) :
     appellF3Series a a' b b' c x y =
       appellF3Series a a' (b + 1) b' c x y -
@@ -423,7 +436,7 @@ theorem appellF3Series_shift_b (a a' b b' c : ℂ) {x y : ℂ} (h : (x, y) ∈ a
   rw [regularizedAppellF3Series_shift_b _ _ _ _ _ h, ← Gamma_add_one_div_self c]
   ring
 
-/-- The contiguous relation raising `β′` in the classical series `F₃`. -/
+/-- The contiguous relation raising $`\beta'` in the classical series $`F_3`. -/
 theorem appellF3Series_shift_b' (a a' b b' c : ℂ) {x y : ℂ} (h : (x, y) ∈ appellBidisc) :
     appellF3Series a a' b b' c x y =
       appellF3Series a a' b (b' + 1) c x y -

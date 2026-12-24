@@ -11,18 +11,20 @@ public import TauCeti.MeasureTheory.Function.Lp.Translation
 import TauCeti.Analysis.Sobolev.Translation
 import TauCeti.Analysis.Sobolev.WeakDeriv.Translation.Basic
 
+set_option doc.verso true
+
 /-!
 # Translation of arbitrary-order Sobolev functions
 
 Translation on the whole space preserves every weak derivative. Thus translating an element of
-`W^{k,p}` translates its value and each field in its iterated weak-gradient chain. The resulting
+$`W^{k,p}` translates its value and each field in its iterated weak-gradient chain. The resulting
 operator is a linear isometry. This is the whole-space symmetry needed to average translated
 Sobolev functions against smooth kernels in the density argument.
 
-The construction follows the weak-derivative graph defining `W^{k,p}`. The first stage uses
-`TauCeti.W1p.translate`; later stages use
-`TauCeti.HasWeakFDerivOn.translateLp` to translate the preceding stage and its highest weak
-derivative together. See Evans, *Partial Differential Equations*, §5.3.1.
+The construction follows the weak-derivative graph defining $`W^{k,p}`. The first stage uses
+{name}`TauCeti.W1p.translate`; later stages use
+{name}`TauCeti.HasWeakFDerivOn.translateLp` to translate the preceding stage and its highest weak
+derivative together. See Evans, _Partial Differential Equations_, §5.3.1.
 -/
 
 public section
@@ -177,7 +179,7 @@ private theorem translate_one_eq_jet (h : E) (u : Wkp mu ⊤ p 1) :
   simp only [W1p.value_coe, W1p.value_coe u]
   exact (Sobolev1JetLp.value_translateLp h u.val).symm
 
-/-- For finite `p`, translation of a fixed whole-space Sobolev function varies continuously
+/-- For finite {lean}`p`, translation of a fixed whole-space Sobolev function varies continuously
 with the translation vector. -/
 theorem continuous_translate (hp : p ≠ ∞) :
     ∀ (k : ℕ) (u : Wkp mu ⊤ p k), Continuous (fun h : E => translate h k u)
@@ -189,8 +191,9 @@ theorem continuous_translate (hp : p ≠ ∞) :
           Measure.continuous_translateLp hp (iteratedGradient k u)⟩
 
 open Filter Topology in
-/-- For finite `p`, the whole-space translates `x ↦ w (x + g t)` of a fixed `w ∈ W^{1,p}` tend to
-`w` along any filter on which the translation vectors `g t` tend to zero. -/
+/-- For finite {lean}`p`, the whole-space translates $`x \mapsto w(x + g(t))` of a fixed
+$`w \in W^{1,p}` tend to {lean}`w` along any filter on which the translation vectors $`g(t)` tend to
+zero. -/
 theorem _root_.TauCeti.W1p.tendsto_translate (hp : p ≠ ∞) {X : Type*} {l : Filter X} {g : X → E}
     (hg : Tendsto g l (𝓝 0)) (w : W1p mu ⊤ p) :
     Tendsto (fun t => W1p.translate (Omega := ⊤) (V := ⊤) (h := g t) (fun _ _ => by simp) w) l
@@ -235,8 +238,8 @@ private def translateLI (h : E) (k : ℕ) : Wkp mu ⊤ p k →ₗᵢ[ℝ] Wkp mu
 private theorem translateLI_apply (h : E) (k : ℕ) (u : Wkp mu ⊤ p k) :
     translateLI h k u = translate h k u := rfl
 
-/-- Whole-space translation is a linear isometric equivalence on `W^{k,p}`. Its inverse is
-translation by `-h`; it acts on the value and every weak derivative by `Lᵖ` translation. -/
+/-- Whole-space translation is a linear isometric equivalence on $`W^{k,p}`. Its inverse is
+translation by $`-h`; it acts on the value and every weak derivative by $`L^p` translation. -/
 def translateLIE (h : E) (k : ℕ) : Wkp mu ⊤ p k ≃ₗᵢ[ℝ] Wkp mu ⊤ p k :=
   LinearIsometryEquiv.ofSurjective (translateLI h k) (by
     intro u

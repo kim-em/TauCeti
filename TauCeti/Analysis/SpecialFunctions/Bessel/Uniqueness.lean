@@ -9,27 +9,29 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Complex.Convex
 import TauCeti.Analysis.ODE.Complex.OrdinaryPoint
 
+set_option doc.verso true
+
 /-!
 # Initial-value uniqueness for Bessel's equation
 
-Holomorphic solutions of `z² w'' + z w' + (z² - ν²) w = 0` on a preconnected open set
+Holomorphic solutions of $`z^2 w'' + z w' + (z^2 - \nu^2) w = 0` on a preconnected open set
 are determined by their value and first derivative at one nonzero point. In particular,
 this holds on the principal slit plane, the domain of the standard Bessel functions.
 No choice of a fundamental pair of solutions is needed for uniqueness.
 
-The domain may contain the singular point `0`: only the point carrying the initial data
+The domain may contain the singular point $`0`: only the point carrying the initial data
 must be nonzero. Uniqueness near that ordinary point extends over the domain by the identity
 principle. As a consequence, every nonzero zero of a nontrivial solution is simple, expressed
 by the nonvanishing of its derivative.
 
 The ordinary-point uniqueness theorem used here is
-`TauCeti.eqOn_of_deriv_deriv_add_mul_deriv_add_mul_eq`.
+{name}`TauCeti.eqOn_of_deriv_deriv_add_mul_deriv_add_mul_eq`.
 
 ## References
 
 * N. M. Temme, *Special Functions: An Introduction to the Classical Functions of Mathematical
   Physics*, Wiley, 1996, §9.1 (Bessel's equation).
-* G. Teschl, *Ordinary Differential Equations and Dynamical Systems*, §3.7
+* G. Teschl, _Ordinary Differential Equations and Dynamical Systems_, §3.7
   (linear differential equations and initial-value uniqueness).
 -/
 
@@ -41,7 +43,7 @@ namespace Complex
 
 /-- Two holomorphic solutions of Bessel's equation on a preconnected open set agree if
 their values and first derivatives agree at one nonzero point. The domain itself may
-contain `0`. -/
+contain $`0`. -/
 theorem eqOn_of_bessel_ode (ν : ℂ) {U : Set ℂ} {f g : ℂ → ℂ} {z₀ : ℂ}
     (hU : IsOpen U) (hUc : IsPreconnected U) (hz₀ : z₀ ∈ U) (hz₀0 : z₀ ≠ 0)
     (hf : DifferentiableOn ℂ f U) (hg : DifferentiableOn ℂ g U)

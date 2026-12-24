@@ -10,48 +10,54 @@ public import TauCeti.Analysis.SpecialFunctions.Bessel.K.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
 import TauCeti.Analysis.Complex.IntegerCompl
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `K_ν` through the Hankel functions
+# $`K_{\nu}` through the Hankel functions
 
 The modified Bessel function of the second kind is a Hankel function of the rotated argument
 (DLMF 10.27.8):
 
-`K_ν(z) = ½πi e^{νπi/2} H⁽¹⁾_ν(iz)` for `−π < arg z ≤ π/2`,
-`K_ν(z) = −½πi e^{−νπi/2} H⁽²⁾_ν(−iz)` for `−π/2 < arg z ≤ π`,
+$`K_{\nu}(z) = \tfrac{1}{2}\pi i e^{\nu\pi i/2} H^{(1)}_{\nu}(iz)` for $`-\pi < \arg z \le \pi/2`,
+$`K_{\nu}(z) = -\tfrac{1}{2}\pi i e^{-\nu\pi i/2} H^{(2)}_{\nu}(-iz)` for
+$`-\pi/2 < \arg z \le \pi`,
 
-with `z ≠ 0`. Off the integers both follow from `K_ν = ½π (I_{−ν} − I_ν)/sin νπ`, the definition
-of `Y_ν` and the rotation `I_ν(z) = e^{∓νπi/2} J_ν(±iz)` (DLMF 10.27.6,
-`Complex.besselI_eq_exp_mul_besselJ_I_mul` and `Complex.besselI_eq_exp_mul_besselJ_neg_I_mul`);
-the algebra reduces to `e^{νπi} = cos νπ + i sin νπ`. At the integers both sides are entire
-functions of `ν` (`Complex.differentiable_besselK_left`, `Complex.differentiable_hankelH1_left`,
-`Complex.differentiable_hankelH2_left`) which agree on the dense complement of the integers.
+with $`z \ne 0`. Off the integers both follow from
+$`K_{\nu} = \tfrac{1}{2}\pi (I_{-\nu} - I_{\nu})/\sin \nu\pi`, the definition of $`Y_{\nu}` and the
+rotation $`I_{\nu}(z) = e^{\mp\nu\pi i/2} J_{\nu}(\pm iz)` (DLMF 10.27.6,
+{name}`Complex.besselI_eq_exp_mul_besselJ_I_mul` and
+{name}`Complex.besselI_eq_exp_mul_besselJ_neg_I_mul`); the algebra reduces to
+$`e^{\nu\pi i} = \cos \nu\pi + i \sin \nu\pi`. At the integers both sides are entire functions of
+$`\nu` ({name}`Complex.differentiable_besselK_left`, {name}`Complex.differentiable_hankelH1_left`,
+{name}`Complex.differentiable_hankelH2_left`) which agree on the dense complement of the integers.
 
-As consequences, for `z ≠ 0` (DLMF 10.27.9–10.27.11):
+As consequences, for $`z \ne 0` (DLMF 10.27.9–10.27.11):
 
-`πi J_ν(z) = e^{−νπi/2} K_ν(−iz) − e^{νπi/2} K_ν(iz)`,
-`−π Y_ν(z) = e^{−νπi/2} K_ν(−iz) + e^{νπi/2} K_ν(iz)`,
+$`\pi i J_{\nu}(z) = e^{-\nu\pi i/2} K_{\nu}(-iz) - e^{\nu\pi i/2} K_{\nu}(iz)`,
+$`-\pi Y_{\nu}(z) = e^{-\nu\pi i/2} K_{\nu}(-iz) + e^{\nu\pi i/2} K_{\nu}(iz)`,
 
-for `−π/2 < arg z ≤ π/2`, and
+for $`-\pi/2 < \arg z \le \pi/2`, and
 
-`Y_ν(±iz) = e^{±(ν+1)πi/2} I_ν(z) − (2/π) e^{∓νπi/2} K_ν(z)`
+$`Y_{\nu}(\pm iz) = e^{\pm(\nu+1)\pi i/2} I_{\nu}(z) - (2/\pi) e^{\mp\nu\pi i/2} K_{\nu}(z)`
 
-for `arg z ≤ π/2` (upper signs) and `−π/2 < arg z` (lower signs). In each case the ranges are
-those for which `±iz` has principal argument `arg z ± π/2`.
+for $`\arg z \le \pi/2` (upper signs) and $`-\pi/2 < \arg z` (lower signs). In each case the ranges
+are those for which $`\pm iz` has principal argument $`\arg z \pm \pi/2`.
 
 ## Main results
 
-* `Complex.besselK_eq_hankelH1`, `Complex.besselK_eq_hankelH2`: DLMF 10.27.8;
-* `Complex.hankelH1_eq_besselK`, `Complex.hankelH2_eq_besselK`: the same solved for the Hankel
-  functions;
-* `Complex.pi_mul_I_mul_besselJ_eq_besselK`, `Complex.neg_pi_mul_besselY_eq_besselK`: DLMF 10.27.9
-  and 10.27.10;
-* `Complex.besselY_I_mul`, `Complex.besselY_neg_I_mul`: DLMF 10.27.11.
+* {forward}`Complex.besselK_eq_hankelH1`, {forward}`Complex.besselK_eq_hankelH2`: DLMF 10.27.8;
+* {forward}`Complex.hankelH1_eq_besselK`, {forward}`Complex.hankelH2_eq_besselK`: the same solved
+  for the Hankel functions;
+* {forward}`Complex.pi_mul_I_mul_besselJ_eq_besselK`,
+  {forward}`Complex.neg_pi_mul_besselY_eq_besselK`: DLMF 10.27.9 and 10.27.10;
+* {forward}`Complex.besselY_I_mul`, {forward}`Complex.besselY_neg_I_mul`: DLMF 10.27.11.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, 10.27, <https://dlmf.nist.gov/10.27>.
-* G. N. Watson, *A Treatise on the Theory of Bessel Functions*, 2nd ed., Cambridge University
+* _NIST Digital Library of Mathematical Functions_, 10.27, {url}`https://dlmf.nist.gov/10.27`.
+* G. N. Watson, _A Treatise on the Theory of Bessel Functions_, 2nd ed., Cambridge University
   Press, 1944, §3.7, (8).
 -/
 
@@ -61,8 +67,9 @@ open scoped Real
 
 namespace Complex
 
-/-- DLMF 10.27.8 with `H⁽¹⁾`: `K_ν(z) = ½πi e^{νπi/2} H⁽¹⁾_ν(iz)` for `z ≠ 0` with
-`arg z ≤ π/2`, so that `iz` has principal argument `arg z + π/2`. -/
+/-- DLMF 10.27.8 with $`H^{(1)}`: $`K_{\nu}(z) = \tfrac{1}{2}\pi i e^{\nu\pi i/2} H^{(1)}_{\nu}(iz)`
+for $`z \ne 0` with {lean}`arg z ≤ π/2`, so that $`iz` has principal argument {lean}`arg z + π/2`.
+-/
 theorem besselK_eq_hankelH1 (ν : ℂ) {z : ℂ} (hz : z ≠ 0) (h : arg z ≤ π / 2) :
     besselK ν z = π * I / 2 * cexp (ν * π * I / 2) * hankelH1 ν (I * z) := by
   have hIz : I * z ≠ 0 := mul_ne_zero I_ne_zero hz
@@ -96,8 +103,9 @@ theorem besselK_eq_hankelH1 (ν : ℂ) {z : ℂ} (hz : z ≠ 0) (h : arg z ≤ �
       π / 2 * E * besselJ (-μ) (I * z) * (sin (μ * π))⁻¹) * I_sq +
     (π / 2 * besselJ μ (I * z) * I * E) * hsinv
 
-/-- DLMF 10.27.8 with `H⁽²⁾`: `K_ν(z) = −½πi e^{−νπi/2} H⁽²⁾_ν(−iz)` for `z ≠ 0` with
-`−π/2 < arg z`, so that `−iz` has principal argument `arg z − π/2`. -/
+/-- DLMF 10.27.8 with $`H^{(2)}`:
+$`K_{\nu}(z) = -\tfrac{1}{2}\pi i e^{-\nu\pi i/2} H^{(2)}_{\nu}(-iz)` for $`z \ne 0` with
+$`-\pi/2 < \arg z`, so that $`-iz` has principal argument $`\arg z - \pi/2`. -/
 theorem besselK_eq_hankelH2 (ν : ℂ) {z : ℂ} (hz : z ≠ 0) (h : -(π / 2) < arg z) :
     besselK ν z = -(π * I / 2) * cexp (-(ν * π * I / 2)) * hankelH2 ν (-I * z) := by
   have hIz : -I * z ≠ 0 := mul_ne_zero (neg_ne_zero.2 I_ne_zero) hz
@@ -129,8 +137,9 @@ theorem besselK_eq_hankelH2 (ν : ℂ) {z : ℂ} (hz : z ≠ 0) (h : -(π / 2) <
       π / 2 * e * besselJ (-μ) (-I * z) * (sin (μ * π))⁻¹) * I_sq -
     (π / 2 * besselJ μ (-I * z) * I * e) * hsinv
 
-/-- DLMF 10.27.11 with the upper signs: `Y_ν(iz) = e^{(ν+1)πi/2} I_ν(z) − (2/π) e^{−νπi/2} K_ν(z)`
-for `z ≠ 0` with `arg z ≤ π/2`. -/
+/-- DLMF 10.27.11 with the upper signs:
+$`Y_{\nu}(iz) = e^{(\nu+1)\pi i/2} I_{\nu}(z) - (2/\pi) e^{-\nu\pi i/2} K_{\nu}(z)` for $`z \ne 0`
+with {lean}`arg z ≤ π/2`. -/
 theorem besselY_I_mul (ν : ℂ) {z : ℂ} (hz : z ≠ 0) (h : arg z ≤ π / 2) :
     besselY ν (I * z) = cexp ((ν + 1) * π * I / 2) * besselI ν z -
       2 / π * cexp (-(ν * π * I / 2)) * besselK ν z := by
@@ -146,7 +155,8 @@ theorem besselY_I_mul (ν : ℂ) {z : ℂ} (hz : z ≠ 0) (h : arg z ≤ π / 2)
     besselY ν (I * z) * hE
 
 /-- DLMF 10.27.11 with the lower signs:
-`Y_ν(−iz) = e^{−(ν+1)πi/2} I_ν(z) − (2/π) e^{νπi/2} K_ν(z)` for `z ≠ 0` with `−π/2 < arg z`. -/
+$`Y_{\nu}(-iz) = e^{-(\nu+1)\pi i/2} I_{\nu}(z) - (2/\pi) e^{\nu\pi i/2} K_{\nu}(z)` for $`z \ne 0`
+with $`-\pi/2 < \arg z`. -/
 theorem besselY_neg_I_mul (ν : ℂ) {z : ℂ} (hz : z ≠ 0) (h : -(π / 2) < arg z) :
     besselY ν (-I * z) = cexp (-((ν + 1) * π * I / 2)) * besselI ν z -
       2 / π * cexp (ν * π * I / 2) * besselK ν z := by
@@ -162,8 +172,9 @@ theorem besselY_neg_I_mul (ν : ℂ) {z : ℂ} (hz : z ≠ 0) (h : -(π / 2) < a
     (besselY ν (-I * z) * cexp (-(ν * π * I / 2)) * cexp (ν * π * I / 2)) * I_sq -
     besselY ν (-I * z) * hE
 
-/-- DLMF 10.27.8 solved for `H⁽¹⁾`: `H⁽¹⁾_ν(z) = (2/(πi)) e^{−νπi/2} K_ν(−iz)` for `z ≠ 0` with
-`−π/2 < arg z`, so that `−iz` has principal argument `arg z − π/2`. -/
+/-- DLMF 10.27.8 solved for $`H^{(1)}`:
+$`H^{(1)}_{\nu}(z) = (2/(\pi i)) e^{-\nu\pi i/2} K_{\nu}(-iz)` for $`z \ne 0` with
+$`-\pi/2 < \arg z`, so that $`-iz` has principal argument $`\arg z - \pi/2`. -/
 theorem hankelH1_eq_besselK (ν : ℂ) {z : ℂ} (hz : z ≠ 0) (h : -(π / 2) < arg z) :
     hankelH1 ν z = 2 / (π * I) * cexp (-(ν * π * I / 2)) * besselK ν (-I * z) := by
   have hπ : (π : ℂ) ≠ 0 := ofReal_ne_zero.2 Real.pi_ne_zero
@@ -172,8 +183,9 @@ theorem hankelH1_eq_besselK (ν : ℂ) {z : ℂ} (hz : z ≠ 0) (h : -(π / 2) <
     (by rw [arg_neg_I_mul hz h]; linarith [arg_le_pi z]), hI, exp_neg]
   field_simp
 
-/-- DLMF 10.27.8 solved for `H⁽²⁾`: `H⁽²⁾_ν(z) = −(2/(πi)) e^{νπi/2} K_ν(iz)` for `z ≠ 0` with
-`arg z ≤ π/2`, so that `iz` has principal argument `arg z + π/2`. -/
+/-- DLMF 10.27.8 solved for $`H^{(2)}`:
+$`H^{(2)}_{\nu}(z) = -(2/(\pi i)) e^{\nu\pi i/2} K_{\nu}(iz)` for $`z \ne 0` with
+{lean}`arg z ≤ π/2`, so that $`iz` has principal argument {lean}`arg z + π/2`. -/
 theorem hankelH2_eq_besselK (ν : ℂ) {z : ℂ} (hz : z ≠ 0) (h : arg z ≤ π / 2) :
     hankelH2 ν z = -(2 / (π * I)) * cexp (ν * π * I / 2) * besselK ν (I * z) := by
   have hπ : (π : ℂ) ≠ 0 := ofReal_ne_zero.2 Real.pi_ne_zero
@@ -182,8 +194,8 @@ theorem hankelH2_eq_besselK (ν : ℂ) {z : ℂ} (hz : z ≠ 0) (h : arg z ≤ �
     (by rw [arg_I_mul hz h]; linarith [neg_pi_lt_arg z]), hI, exp_neg]
   field_simp
 
-/-- DLMF 10.27.9: `πi J_ν(z) = e^{−νπi/2} K_ν(−iz) − e^{νπi/2} K_ν(iz)` for `z ≠ 0` with
-`−π/2 < arg z ≤ π/2`. -/
+/-- DLMF 10.27.9: $`\pi i J_{\nu}(z) = e^{-\nu\pi i/2} K_{\nu}(-iz) - e^{\nu\pi i/2} K_{\nu}(iz)`
+for $`z \ne 0` with $`-\pi/2 < \arg z \le \pi/2`. -/
 theorem pi_mul_I_mul_besselJ_eq_besselK (ν : ℂ) {z : ℂ} (hz : z ≠ 0) (h₁ : -(π / 2) < arg z)
     (h₂ : arg z ≤ π / 2) :
     π * I * besselJ ν z = cexp (-(ν * π * I / 2)) * besselK ν (-I * z) -
@@ -194,8 +206,8 @@ theorem pi_mul_I_mul_besselJ_eq_besselK (ν : ℂ) {z : ℂ} (hz : z ≠ 0) (h�
   field_simp at hJ ⊢
   linear_combination -hJ
 
-/-- DLMF 10.27.10: `−π Y_ν(z) = e^{−νπi/2} K_ν(−iz) + e^{νπi/2} K_ν(iz)` for `z ≠ 0` with
-`−π/2 < arg z ≤ π/2`. -/
+/-- DLMF 10.27.10: $`-\pi Y_{\nu}(z) = e^{-\nu\pi i/2} K_{\nu}(-iz) + e^{\nu\pi i/2} K_{\nu}(iz)`
+for $`z \ne 0` with $`-\pi/2 < \arg z \le \pi/2`. -/
 theorem neg_pi_mul_besselY_eq_besselK (ν : ℂ) {z : ℂ} (hz : z ≠ 0) (h₁ : -(π / 2) < arg z)
     (h₂ : arg z ≤ π / 2) :
     -π * besselY ν z = cexp (-(ν * π * I / 2)) * besselK ν (-I * z) +

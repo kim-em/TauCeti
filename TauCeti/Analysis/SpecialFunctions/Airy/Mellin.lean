@@ -14,33 +14,40 @@ import TauCeti.Analysis.MellinTransform.Basic
 import TauCeti.Analysis.SpecialFunctions.Airy.CubicIntegral
 import TauCeti.Analysis.SpecialFunctions.Gamma.Multiplication
 import TauCeti.Analysis.SpecialFunctions.MacdonaldIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mellin transform of the Airy function
 
-For `Re α > 0`,
+For $`\operatorname{Re} \alpha > 0`,
 
-`∫₀^∞ t^{α-1} Ai(t) dt = Γ(α) / (3^{(α+2)/3} Γ(α/3 + 2/3))`,
+$`\int_0^\infty t^{\alpha-1} \operatorname{Ai}(t)\, dt = \Gamma(\alpha) / (3^{(\alpha+2)/3} \Gamma(\alpha/3 + 2/3))`,
 
 and the integral converges absolutely (DLMF 9.10.17).
 
-For `t > 0`, `Ai(t)` is a multiple of the Macdonald integral `∫₀^∞ s^{-2/3} e^{-s-c/s} ds` at
-`c = t³/9`, whose Mellin transform in `c` is a product of two Gamma functions. The substitution
-`c = t³/9` gives `∫₀^∞ t^{α-1} Ai(t) dt` as a multiple of `Γ(α/3) Γ(α/3 + 1/3)`, and Gauss's
-triplication formula for `Γ(α)` turns this into the quotient above.
+For $`t > 0`, $`\operatorname{Ai}(t)` is a multiple of the Macdonald integral
+$`\int_0^\infty s^{-2/3} e^{-s-c/s}\, ds` at $`c = t^3/9`, whose Mellin transform in $`c` is a
+product of two Gamma functions. The substitution $`c = t^3/9` gives
+$`\int_0^\infty t^{\alpha-1} \operatorname{Ai}(t)\, dt` as a multiple of
+$`\Gamma(\alpha/3) \Gamma(\alpha/3 + 1/3)`, and Gauss's triplication formula for $`\Gamma(\alpha)`
+turns this into the quotient above.
 
 ## Main results
 
-* `TauCeti.hasMellin_airyAi`: the Mellin transform of `Ai`, with its convergence.
-* `TauCeti.airyAi_mellin`: its value as an integral, DLMF 9.10.17.
+* {forward}`TauCeti.hasMellin_airyAi`: the Mellin transform of $`\operatorname{Ai}`, with its
+  convergence.
+* {forward}`TauCeti.airyAi_mellin`: its value as an integral, DLMF 9.10.17.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, 9.10.17, <https://dlmf.nist.gov/9.10.E17>.
+* NIST _Digital Library of Mathematical Functions_, 9.10.17, {url}`https://dlmf.nist.gov/9.10.E17`.
 
 The route through the Macdonald integral and the triplication formula is adapted from B. Braams,
-`lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>),
-`DLMF/Airy/Integrals/HalfLineLaplace/MellinStieltjesAndTails.lean` (`airyAi_mellin`).
+lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`),
+[DLMF/Airy/Integrals/HalfLineLaplace/MellinStieltjesAndTails.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Airy/Integrals/HalfLineLaplace/MellinStieltjesAndTails.lean)
+({forward (full := TauCeti.airyAi_mellin)}`airyAi_mellin`).
 -/
 
 public section
@@ -60,7 +67,7 @@ private theorem Gamma_div_three_mul_Gamma_div_three_add {α : ℂ} (hα : 0 < α
   rw [mul_div_cancel₀ α three_ne_zero] at h
   rw [eq_div_iff hΓ, h]
 
-/-- The powers of `3` that arise in the Mellin transform of `Ai`. -/
+/-- The powers of $`3` that arise in the Mellin transform of $`\operatorname{Ai}`. -/
 private theorem three_cpow_collect (α : ℂ) :
     (√3 : ℂ) * (3 : ℂ) ^ (-2 / 3 : ℂ) * (3 : ℂ)⁻¹ * ((9⁻¹ : ℝ) : ℂ) ^ (-(α / 3)) *
       (3 : ℂ) ^ (1 / 2 - α) = ((3 : ℂ) ^ ((α + 2) / 3))⁻¹ := by
@@ -80,8 +87,10 @@ private theorem three_cpow_collect (α : ℂ) :
   congr 1
   ring
 
-/-- **The Mellin transform of `Ai`** (DLMF 9.10.17), with its absolute convergence: for
-`Re α > 0` it is `Γ(α) / (3^{(α+2)/3} Γ(α/3 + 2/3))`. -/
+/-- *The Mellin transform of $`\operatorname{Ai}`* (DLMF 9.10.17), with its absolute convergence:
+for $`\operatorname{Re} \alpha > 0` it is
+$`\Gamma(\alpha) / (3^{(\alpha+2)/3} \Gamma(\alpha/3 + 2/3))`.
+-/
 theorem hasMellin_airyAi {α : ℂ} (hα : 0 < α.re) :
     HasMellin (fun t : ℝ ↦ airyAi t) α
       (Gamma α / ((3 : ℂ) ^ ((α + 2) / 3) * Gamma (α / 3 + 2 / 3))) := by
@@ -112,8 +121,10 @@ theorem hasMellin_airyAi {α : ℂ} (hα : 0 < α.re) :
     Real.rpow_ofNat]
   simp only [div_eq_mul_inv]
 
-/-- **The Mellin transform of `Ai`** (DLMF 9.10.17): for `Re α > 0`,
-`∫₀^∞ t^{α-1} Ai(t) dt = Γ(α) / (3^{(α+2)/3} Γ(α/3 + 2/3))`. -/
+/-- *The Mellin transform of $`\operatorname{Ai}`* (DLMF 9.10.17): for
+$`\operatorname{Re} \alpha > 0`,
+$`\int_0^\infty t^{\alpha-1} \operatorname{Ai}(t)\, dt = \Gamma(\alpha) / (3^{(\alpha+2)/3} \Gamma(\alpha/3 + 2/3))`.
+-/
 theorem airyAi_mellin {α : ℂ} (hα : 0 < α.re) :
     ∫ t in Ioi (0 : ℝ), (t : ℂ) ^ (α - 1) * airyAi t =
       Gamma α / ((3 : ℂ) ^ ((α + 2) / 3) * Gamma (α / 3 + 2 / 3)) := by

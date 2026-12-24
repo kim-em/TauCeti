@@ -10,64 +10,71 @@ public import TauCeti.Algebra.Algebra.StrictPositivity
 
 import Mathlib.Algebra.Star.UnitaryStarAlgAut
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polar decomposition of an invertible element
 
-Let `A` be a unital star algebra with a real continuous functional calculus and a compatible
-order, for instance a unital C⋆-algebra or the algebra `Matrix n n 𝕜` of square matrices over
-`ℝ` or `ℂ`. Every invertible `a : Aˣ` factors uniquely as
+Let $`A` be a unital star algebra with a real continuous functional calculus and a compatible order,
+for instance a unital C⋆-algebra or the algebra {forward_lean}`Matrix n n 𝕜` of square matrices over
+$`\mathbb{R}` or $`\mathbb{C}`. Every invertible $`a : A^x` factors uniquely as
 
-`a = √(a a⋆) * u = u * √(a⋆ a)`
+$`a = \sqrt{a a^\star} \cdot u = u \cdot \sqrt{a^\star a}`
 
-with `u` unitary, the *polar decomposition* of `a`. The positive factors are the square roots
-`CFC.sqrt (a * star a)` and `CFC.sqrt (star a * a)` of the continuous functional calculus; they
-are strictly positive, hence invertible, and the unitary factor is
-`Units.polarUnitary a = (√(a a⋆))⁻¹ * a`.
+with $`u` unitary, the _polar decomposition_ of $`a`. The positive factors are the square roots
+{name}`CFC.sqrt` applied to $`a \cdot \operatorname{star}(a)` and {name}`CFC.sqrt` applied to
+$`\operatorname{star}(a) \cdot a` of the continuous functional calculus; they are strictly positive,
+hence invertible, and the unitary factor is $`u = (\sqrt{a a^\star})^{-1} \cdot a`.
 
-The factorization is unique in the strongest sense: if `a = p * v` with `p ≥ 0` and `v` unitary,
-then `p = √(a a⋆)` and `v = Units.polarUnitary a`, and likewise for `a = v * p`. Consequently
-the polar decomposition is equivariant for unitary multiplication on either side: for unitaries
-`v`, `w`, the positive factor of `v a w` is the conjugate `v √(a a⋆) v⋆`, and its unitary factor
-is `v u w`. The unitary factor of `a⋆` is `u⋆`. For continuity under an isometric real
-continuous functional calculus, see
-`TauCeti/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Polar/Continuity.lean`.
+The factorization is unique in the strongest sense: if $`a = p \cdot v` with $`p \ge 0` and $`v`
+unitary, then $`p = \sqrt{a a^\star}` and $`v` equals {forward}`Units.polarUnitary` $`a`, and
+likewise for $`a = v \cdot p`. Consequently the polar decomposition is equivariant for unitary
+multiplication on either side: for unitaries $`v`, $`w`, the positive factor of $`v a w` is the
+conjugate $`v \sqrt{a a^\star} v^\star`, and its unitary factor is $`v u w`. The unitary factor of
+$`a^\star` is $`u^\star`. For continuity under an isometric real continuous functional calculus, see
+{module -checked}`TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Polar.Continuity`.
 
 For matrices, this is the decomposition of an invertible real matrix into a positive-definite
 symmetric matrix times an orthogonal one, and of an invertible complex matrix into a
 positive-definite Hermitian matrix times a unitary one; see
-`TauCeti/Analysis/Matrix/Polar.lean`.
+{module -checked}`TauCeti.Analysis.Matrix.Polar`.
 
 Operators on Hilbert spaces and linear maps between inner product spaces have their own polar
-decomposition `T = U |T|` with a partial isometry `U`, for maps that need not be invertible
-(`ContinuousLinearMap.polarFactor`, `LinearMap.polarFactor`). This file instead works in an
-abstract algebra, where invertibility makes the factor an element of the unitary submonoid
-`unitary A`, as needed for groups of units such as `GL(n, ℂ)` and their unitary subgroups.
+decomposition $`T = U |T|` with a partial isometry $`U`, for maps that need not be invertible
+({name (scope := "TauCeti.Analysis.InnerProductSpace.Polar.Bounded")}`ContinuousLinearMap.polarFactor`,
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Polar.Finite")}`LinearMap.polarFactor`). This
+file instead works in an abstract algebra, where invertibility makes the factor an element of the
+unitary submonoid $`\operatorname{unitary}(A)`, as needed for groups of units such as
+$`\operatorname{GL}(n, \mathbb{C})` and their unitary subgroups.
 
 ## Main declarations
 
-* `CFC.sqrt_unitary_mul_mul_star`, `CFC.rpow_unitary_mul_mul_star`: the square root and the
-  real powers commute with conjugation by a unitary.
-* `Units.polarUnitary a`: the unitary factor of the polar decomposition of `a`.
-* `Units.sqrt_mul_star_mul_polarUnitary`, `Units.polarUnitary_mul_sqrt_star_mul`: the left and
-  right polar decompositions `a = √(a a⋆) u` and `a = u √(a⋆ a)`.
-* `Units.mul_eq_iff_sqrt_mul_star_eq_and_polarUnitary_eq`,
-  `Units.mul_eq_iff_polarUnitary_eq_and_sqrt_star_mul_eq`: uniqueness of both factorizations;
-  `Units.sqrt_star_mul_eq`: the two positive factors are conjugate by the unitary factor.
-* `Units.polarUnitary_unitary_mul_mul_unitary`, `Units.sqrt_unitary_mul_mul_unitary`: unitary
-  equivariance; `Units.polarUnitary_neg`: the unitary factor is odd.
-* `Units.coe_polarUnitary_map`: naturality of the unitary factor for unital star ring
+* {forward}`CFC.sqrt_unitary_mul_mul_star`, {forward}`CFC.rpow_unitary_mul_mul_star`: the square
+  root and the real powers commute with conjugation by a unitary.
+* {forward}`Units.polarUnitary` $`a`: the unitary factor of the polar decomposition of $`a`.
+* {forward}`Units.sqrt_mul_star_mul_polarUnitary`, {forward}`Units.polarUnitary_mul_sqrt_star_mul`:
+  the left and right polar decompositions $`a = \sqrt{a a^\star} u` and $`a = u \sqrt{a^\star a}`.
+* {forward}`Units.mul_eq_iff_sqrt_mul_star_eq_and_polarUnitary_eq`,
+  {forward}`Units.mul_eq_iff_polarUnitary_eq_and_sqrt_star_mul_eq`: uniqueness of both
+  factorizations; {forward}`Units.sqrt_star_mul_eq`: the two positive factors are conjugate by the
+  unitary factor.
+* {forward}`Units.polarUnitary_unitary_mul_mul_unitary`,
+  {forward}`Units.sqrt_unitary_mul_mul_unitary`: unitary equivariance;
+  {forward}`Units.polarUnitary_neg`: the unitary factor is odd.
+* {forward}`Units.coe_polarUnitary_map`: naturality of the unitary factor for unital star ring
   homomorphisms.
-* `Units.polarUnitary_mul_eq_mul_polarUnitary`,
-  `Units.polarUnitary_mul_eq_mul_polarUnitary_of_mem_unitary`: the unitary factor intertwines any
-  two self-adjoint elements, and any two unitary elements, that `a` intertwines.
+* {forward}`Units.polarUnitary_mul_eq_mul_polarUnitary`,
+  {forward}`Units.polarUnitary_mul_eq_mul_polarUnitary_of_mem_unitary`: the unitary factor
+  intertwines any two self-adjoint elements, and any two unitary elements, that $`a` intertwines.
 
 ## References
 
-* Brian C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition, Graduate Texts
-  in Mathematics 222, Springer, 2015, Section 2.5 (the polar decomposition of `GL(n, ℝ)` and
-  `GL(n, ℂ)`).
-* Kenneth R. Davidson, *C⋆-Algebras by Example*, Fields Institute Monographs 6, American
+* Brian C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, Graduate Texts in
+  Mathematics 222, Springer, 2015, Section 2.5 (the polar decomposition of
+  $`\operatorname{GL}(n, \mathbb{R})` and $`\operatorname{GL}(n, \mathbb{C})`).
+* Kenneth R. Davidson, _C⋆-Algebras by Example_, Fields Institute Monographs 6, American
   Mathematical Society, 1996, Section I.5 (the polar decomposition of an invertible element).
 -/
 
@@ -85,8 +92,8 @@ variable [TopologicalSpace A] [Algebra ℝ A] [ContinuousFunctionalCalculus ℝ 
 
 namespace CFC
 
-/-- The square root commutes with conjugation by a unitary: `√(u x u⋆) = u √x u⋆`. Both sides
-vanish when `x` is not nonnegative. -/
+/-- The square root commutes with conjugation by a unitary:
+$`\sqrt{u x u^\star} = u \sqrt{x} u^\star`. Both sides vanish when {lean}`x` is not nonnegative. -/
 theorem sqrt_unitary_mul_mul_star (u : unitary A) (x : A) :
     sqrt ((u : A) * x * star (u : A)) = u * sqrt x * star (u : A) := by
   by_cases hx : 0 ≤ x
@@ -100,9 +107,9 @@ theorem sqrt_unitary_mul_mul_star (u : unitary A) (x : A) :
       rwa [Unitary.isUnit_coe.star_right_conjugate_nonneg_iff]
     rw [sqrt_of_not_nonneg hx, sqrt_of_not_nonneg hux, mul_zero, zero_mul]
 
-/-- Real powers commute with conjugation by a unitary: `(u x u⋆) ^ s = u x ^ s u⋆`. Conjugation
-by `u` is a continuous star algebra automorphism, which commutes with the continuous functional
-calculus; when `x ^ s` is the junk value `0`, so is `(u x u⋆) ^ s`. -/
+/-- Real powers commute with conjugation by a unitary: $`(u x u^\star)^s = u x^s u^\star`.
+Conjugation by {lean}`u` is a continuous star algebra automorphism, which commutes with the
+continuous functional calculus; when $`x^s` is the junk value $`0`, so is $`(u x u^\star)^s`. -/
 theorem rpow_unitary_mul_mul_star (u : unitary A) (x : A) (s : ℝ) :
     ((u : A) * x * star (u : A)) ^ s = u * x ^ s * star (u : A) := by
   rw [rpow_def, rpow_def]
@@ -123,19 +130,20 @@ namespace Units
 
 variable (a : Aˣ)
 
-/-- The positive factor `√(a a⋆)` of the polar decomposition of a unit is strictly positive. -/
+/-- The positive factor $`\sqrt{a a^\star}` of the polar decomposition of a unit is strictly
+positive. -/
 theorem isStrictlyPositive_sqrt_mul_star :
     IsStrictlyPositive (CFC.sqrt ((a : A) * star (a : A))) :=
   (isStrictlyPositive_mul_star a).sqrt
 
-/-- The positive factor `√(a⋆ a)` of the right polar decomposition of a unit is strictly
+/-- The positive factor $`\sqrt{a^\star a}` of the right polar decomposition of a unit is strictly
 positive. -/
 theorem isStrictlyPositive_sqrt_star_mul :
     IsStrictlyPositive (CFC.sqrt (star (a : A) * a)) :=
   (isStrictlyPositive_star_mul a).sqrt
 
-/-- The unitary factor `u = (√(a a⋆))⁻¹ a` of the polar decomposition `a = √(a a⋆) u` of a
-unit `a`. -/
+/-- The unitary factor $`u = (\sqrt{a a^\star})^{-1} a` of the polar decomposition
+$`a = \sqrt{a a^\star} u` of a unit {lean}`a`. -/
 def polarUnitary : unitary A :=
   ⟨(CFC.sqrt ((a : A) * star (a : A)))⁻¹ʳ * a, by
     -- `p = √(a a⋆)` is invertible and self-adjoint with `p p = a a⋆`, so `p⁻¹ a (p⁻¹ a)⋆ = 1`.
@@ -147,28 +155,29 @@ def polarUnitary : unitary A :=
     exact key (isStrictlyPositive_sqrt_mul_star a).isUnit (CFC.sqrt_nonneg _).isSelfAdjoint
       (CFC.sqrt_mul_sqrt_self _ (mul_star_self_nonneg (a : A)))⟩
 
-/-- The unitary factor of `a` is `(√(a a⋆))⁻¹ a`. -/
+/-- The unitary factor of {lean}`a` is $`(\sqrt{a a^\star})^{-1} a`. -/
 theorem coe_polarUnitary :
     (a.polarUnitary : A) = (CFC.sqrt ((a : A) * star (a : A)))⁻¹ʳ * a :=
   (rfl)
 
-/-- **The polar decomposition** `a = √(a a⋆) u` of a unit, with `u = a.polarUnitary` unitary. -/
+/-- *The polar decomposition* $`a = \sqrt{a a^\star} u` of a unit, with $`u` $`=`
+{lean}`a.polarUnitary` unitary. -/
 @[simp]
 theorem sqrt_mul_star_mul_polarUnitary :
     CFC.sqrt ((a : A) * star (a : A)) * a.polarUnitary = a := by
   rw [coe_polarUnitary, ← mul_assoc,
     mul_inverse_cancel _ (isStrictlyPositive_sqrt_mul_star a).isUnit, one_mul]
 
-/-- **Uniqueness of the positive factor.** If `a = p v` with `p ≥ 0` and `v` unitary, then `p`
-is `√(a a⋆)`. -/
+/-- *Uniqueness of the positive factor.* If $`a = p v` with $`p \ge 0` and {lean}`v` unitary, then
+{lean}`p` is $`\sqrt{a a^\star}`. -/
 theorem sqrt_mul_star_eq_of_mul_eq {p : A} (hp : 0 ≤ p) {v : unitary A} (h : p * v = a) :
     CFC.sqrt ((a : A) * star (a : A)) = p := by
   refine CFC.sqrt_unique ?_ hp
   rw [← h, star_mul, hp.isSelfAdjoint.star_eq, mul_assoc, ← mul_assoc (v : A),
     Unitary.mul_star_self_of_mem v.property, one_mul]
 
-/-- **Uniqueness of the unitary factor.** If `a = p v` with `p ≥ 0` and `v` unitary, then `v`
-is `a.polarUnitary`. -/
+/-- *Uniqueness of the unitary factor.* If $`a = p v` with $`p \ge 0` and {lean}`v` unitary, then
+{lean}`v` is {lean}`a.polarUnitary`. -/
 theorem polarUnitary_eq_of_mul_eq {p : A} (hp : 0 ≤ p) {v : unitary A} (h : p * v = a) :
     a.polarUnitary = v := by
   refine Subtype.ext ?_
@@ -177,8 +186,8 @@ theorem polarUnitary_eq_of_mul_eq {p : A} (hp : 0 ≤ p) {v : unitary A} (h : p 
   rw [← sqrt_mul_star_eq_of_mul_eq a hp h]
   exact (isStrictlyPositive_sqrt_mul_star a).isUnit
 
-/-- The polar decomposition characterizes its two factors: `a = p v` with `p ≥ 0` and `v`
-unitary exactly when `p = √(a a⋆)` and `v = a.polarUnitary`. -/
+/-- The polar decomposition characterizes its two factors: $`a = p v` with $`p \ge 0` and {lean}`v`
+unitary exactly when $`p = \sqrt{a a^\star}` and {lean}`v = a.polarUnitary`. -/
 theorem mul_eq_iff_sqrt_mul_star_eq_and_polarUnitary_eq {p : A} (hp : 0 ≤ p) {v : unitary A} :
     p * v = a ↔ CFC.sqrt ((a : A) * star (a : A)) = p ∧ a.polarUnitary = v := by
   refine ⟨fun h ↦ ⟨sqrt_mul_star_eq_of_mul_eq a hp h, polarUnitary_eq_of_mul_eq a hp h⟩, ?_⟩
@@ -186,7 +195,7 @@ theorem mul_eq_iff_sqrt_mul_star_eq_and_polarUnitary_eq {p : A} (hp : 0 ≤ p) {
   exact sqrt_mul_star_mul_polarUnitary a
 
 /-- The two positive factors are conjugate by the unitary factor:
-`√(a⋆ a) = u⋆ √(a a⋆) u`. -/
+$`\sqrt{a^\star a} = u^\star \sqrt{a a^\star} u`. -/
 theorem sqrt_star_mul_eq :
     CFC.sqrt (star (a : A) * a) =
       star (a.polarUnitary : A) * CFC.sqrt ((a : A) * star (a : A)) * a.polarUnitary := by
@@ -201,8 +210,8 @@ theorem sqrt_star_mul_eq :
           CFC.sqrt ((a : A) * star (a : A)) * a.polarUnitary := by noncomm_ring
     _ = _ := by rw [Unitary.mul_star_self_of_mem a.polarUnitary.property, mul_one]; noncomm_ring
 
-/-- **The right polar decomposition** `a = u √(a⋆ a)` of a unit, with the same unitary factor
-`u = a.polarUnitary` as the left one. -/
+/-- *The right polar decomposition* $`a = u \sqrt{a^\star a}` of a unit, with the same unitary
+factor $`u` $`=` {lean}`a.polarUnitary` as the left one. -/
 @[simp]
 theorem polarUnitary_mul_sqrt_star_mul :
     a.polarUnitary * CFC.sqrt (star (a : A) * a) = a := by
@@ -210,8 +219,9 @@ theorem polarUnitary_mul_sqrt_star_mul :
       Unitary.mul_star_self_of_mem a.polarUnitary.property,
     one_mul, sqrt_mul_star_mul_polarUnitary]
 
-/-- For invertible `x` and strictly positive `b`, the right polar decomposition of
-`sqrt b * x` has positive factor `sqrt (star x * b * x)`. -/
+/-- For invertible {lean}`x` and strictly positive {lean}`b`, the right polar decomposition of
+$`\operatorname{sqrt}(b) \cdot x` has positive factor
+$`\operatorname{sqrt}(\operatorname{star}(x) \cdot b \cdot x)`. -/
 theorem _root_.IsUnit.exists_unitary_mul_sqrt_star_left_conjugate {b x : A} (hx : IsUnit x)
     (hb : IsStrictlyPositive b) :
     ∃ u : unitary A, (u : A) * CFC.sqrt (star x * b * x) = CFC.sqrt b * x := by
@@ -222,23 +232,23 @@ theorem _root_.IsUnit.exists_unitary_mul_sqrt_star_left_conjugate {b x : A} (hx 
   rw [← hy', ← hy]
   exact ⟨y.polarUnitary, y.polarUnitary_mul_sqrt_star_mul⟩
 
-/-- **Uniqueness of the right positive factor.** If `a = v q` with `v` unitary and `q ≥ 0`, then
-`q` is `√(a⋆ a)`. -/
+/-- *Uniqueness of the right positive factor.* If $`a = v q` with {lean}`v` unitary and $`q \ge 0`,
+then {lean}`q` is $`\sqrt{a^\star a}`. -/
 theorem sqrt_star_mul_eq_of_mul_eq {q : A} (hq : 0 ≤ q) {v : unitary A} (h : v * q = a) :
     CFC.sqrt (star (a : A) * a) = q := by
   refine CFC.sqrt_unique ?_ hq
   rw [← h, star_mul, hq.isSelfAdjoint.star_eq, mul_assoc, ← mul_assoc (star (v : A)),
     Unitary.star_mul_self_of_mem v.property, one_mul]
 
-/-- **Uniqueness of the unitary factor, on the right.** If `a = v q` with `v` unitary and
-`q ≥ 0`, then `v` is `a.polarUnitary`. -/
+/-- *Uniqueness of the unitary factor, on the right.* If $`a = v q` with {lean}`v` unitary and
+$`q \ge 0`, then {lean}`v` is {lean}`a.polarUnitary`. -/
 theorem polarUnitary_eq_of_mul_eq' {q : A} (hq : 0 ≤ q) {v : unitary A} (h : v * q = a) :
     a.polarUnitary = v := by
   refine polarUnitary_eq_of_mul_eq a (star_right_conjugate_nonneg hq (v : A)) ?_
   rw [mul_assoc, Unitary.star_mul_self_of_mem v.property, mul_one, h]
 
-/-- The right polar decomposition characterizes its two factors: `a = v q` with `v` unitary and
-`q ≥ 0` exactly when `v = a.polarUnitary` and `q = √(a⋆ a)`. -/
+/-- The right polar decomposition characterizes its two factors: $`a = v q` with {lean}`v` unitary
+and $`q \ge 0` exactly when {lean}`v = a.polarUnitary` and $`q = \sqrt{a^\star a}`. -/
 theorem mul_eq_iff_polarUnitary_eq_and_sqrt_star_mul_eq {q : A} (hq : 0 ≤ q) {v : unitary A} :
     v * q = a ↔ a.polarUnitary = v ∧ CFC.sqrt (star (a : A) * a) = q := by
   refine ⟨fun h ↦ ⟨polarUnitary_eq_of_mul_eq' a hq h, sqrt_star_mul_eq_of_mul_eq a hq h⟩, ?_⟩
@@ -269,8 +279,8 @@ theorem polarUnitary_star : (star a).polarUnitary = star a.polarUnitary := by
   rw [star_mul, (CFC.sqrt_nonneg _).isSelfAdjoint.star_eq] at h
   rw [Unitary.coe_star, coe_star, h]
 
-/-- The polar decomposition of `v a w`, for unitaries `v` and `w`: it is
-`(v √(a a⋆) v⋆) (v u w)`. -/
+/-- The polar decomposition of $`v a w`, for unitaries {lean}`v` and {lean}`w`: it is
+$`(v \sqrt{a a^\star} v^\star)(v u w)`. -/
 private theorem unitary_mul_mul_unitary_eq (v w : unitary A) :
     (v : A) * CFC.sqrt ((a : A) * star (a : A)) * star (v : A) *
         ((v * a.polarUnitary * w : unitary A) : A) =
@@ -283,8 +293,8 @@ private theorem unitary_mul_mul_unitary_eq (v w : unitary A) :
         noncomm_ring
     _ = _ := by rw [Unitary.star_mul_self_of_mem v.property, mul_one, mul_assoc (v : A)]
 
-/-- **Unitary equivariance of the unitary factor.** For unitaries `v` and `w`, the unitary factor
-of `v a w` is `v u w`. -/
+/-- *Unitary equivariance of the unitary factor.* For unitaries {lean}`v` and {lean}`w`, the unitary
+factor of $`v a w` is $`v u w`. -/
 @[simp]
 theorem polarUnitary_unitary_mul_mul_unitary (v w : unitary A) :
     (Unitary.toUnits v * a * Unitary.toUnits w).polarUnitary = v * a.polarUnitary * w :=
@@ -292,14 +302,14 @@ theorem polarUnitary_unitary_mul_mul_unitary (v w : unitary A) :
     (star_right_conjugate_nonneg (CFC.sqrt_nonneg ((a : A) * star (a : A))) (v : A))
     (unitary_mul_mul_unitary_eq a v w)
 
-/-- The unitary factor is odd: the unitary factor of `-a = √(a a⋆) (-u)` is `-u`. -/
+/-- The unitary factor is odd: the unitary factor of $`-a = \sqrt{a a^\star} (-u)` is $`-u`. -/
 @[simp]
 theorem polarUnitary_neg : (-a).polarUnitary = -a.polarUnitary :=
   polarUnitary_eq_of_mul_eq _ (CFC.sqrt_nonneg ((a : A) * star (a : A))) <| by
     rw [Unitary.coe_neg, mul_neg, sqrt_mul_star_mul_polarUnitary, Units.val_neg]
 
-/-- **Unitary equivariance of the positive factor.** For unitaries `v` and `w`, the positive
-factor of `v a w` is the conjugate `v √(a a⋆) v⋆`. -/
+/-- *Unitary equivariance of the positive factor.* For unitaries {lean}`v` and {lean}`w`, the
+positive factor of $`v a w` is the conjugate $`v \sqrt{a a^\star} v^\star`. -/
 theorem sqrt_unitary_mul_mul_unitary (v w : unitary A) :
     CFC.sqrt (((Unitary.toUnits v * a * Unitary.toUnits w : Aˣ) : A) *
         star ((Unitary.toUnits v * a * Unitary.toUnits w : Aˣ) : A)) =
@@ -309,8 +319,8 @@ theorem sqrt_unitary_mul_mul_unitary (v w : unitary A) :
     (unitary_mul_mul_unitary_eq a v w)
 
 
-/-- **Naturality of the unitary factor**: a unital star ring homomorphism sends the unitary factor
-of `a` to the unitary factor of the image of `a`. -/
+/-- *Naturality of the unitary factor*: a unital star ring homomorphism sends the unitary factor
+of {lean}`a` to the unitary factor of the image of {lean}`a`. -/
 theorem coe_polarUnitary_map {B : Type*} [PartialOrder B] [Ring B] [StarRing B]
     [StarOrderedRing B] [TopologicalSpace B] [Algebra ℝ B]
     [ContinuousFunctionalCalculus ℝ B IsSelfAdjoint]
@@ -321,11 +331,11 @@ theorem coe_polarUnitary_map {B : Type*} [PartialOrder B] [Ring B] [StarRing B]
     _ (map_nonneg φ (CFC.sqrt_nonneg ((a : A) * star (a : A))))
     (by simp [← map_mul, sqrt_mul_star_mul_polarUnitary]))
 
-/-- **The unitary factor intertwines what `a` intertwines.** If `a x = y a` and `x a⋆ = a⋆ y`,
-then also `u x = y u` for the unitary factor `u = a.polarUnitary`. The second hypothesis follows
-from the first when `x` and `y` are both self-adjoint
-(`Units.polarUnitary_mul_eq_mul_polarUnitary`) or both unitary
-(`Units.polarUnitary_mul_eq_mul_polarUnitary_of_mem_unitary`). -/
+/-- *The unitary factor intertwines what {lean}`a` intertwines.* If {lean}`(a : A) * x = y * a` and
+{lean}`x * star (a : A) = star (a : A) * y`, then also $`u x = y u` for the unitary factor $`u` $`=`
+{lean}`a.polarUnitary`. The second hypothesis follows from the first when {lean}`x` and {lean}`y`
+are both self-adjoint ({forward}`Units.polarUnitary_mul_eq_mul_polarUnitary`) or both unitary
+({forward}`Units.polarUnitary_mul_eq_mul_polarUnitary_of_mem_unitary`). -/
 theorem polarUnitary_mul_eq_mul_polarUnitary_of_mul_star_eq {x y : A}
     (h : (a : A) * x = y * a) (h' : x * star (a : A) = star (a : A) * y) :
     (a.polarUnitary : A) * x = y * a.polarUnitary := by
@@ -341,19 +351,20 @@ theorem polarUnitary_mul_eq_mul_polarUnitary_of_mul_star_eq {x y : A}
     exact (hs ▸ hsq).units_inv_left
   rw [coe_polarUnitary, mul_assoc, h, ← mul_assoc, hinv.eq, mul_assoc]
 
-/-- **The unitary factor intertwines what `a` intertwines.** If `a x = y a` for self-adjoint `x`
-and `y`, then also `u x = y u` for the unitary factor `u = a.polarUnitary`. In particular, if `a`
-conjugates a projection `p` to a projection `q`, then so does the unitary `u`. -/
+/-- *The unitary factor intertwines what {lean}`a` intertwines.* If {lean}`(a : A) * x = y * a` for
+self-adjoint {lean}`x` and {lean}`y`, then also $`u x = y u` for the unitary factor $`u` $`=`
+{lean}`a.polarUnitary`. In particular, if {lean}`a` conjugates a projection $`p` to a projection
+$`q`, then so does the unitary $`u`. -/
 theorem polarUnitary_mul_eq_mul_polarUnitary {x y : A}
     (hx : IsSelfAdjoint x) (hy : IsSelfAdjoint y) (h : (a : A) * x = y * a) :
     (a.polarUnitary : A) * x = y * a.polarUnitary :=
   polarUnitary_mul_eq_mul_polarUnitary_of_mul_star_eq a h <| by
     simpa only [star_mul, hx.star_eq, hy.star_eq] using congrArg star h
 
-/-- **The unitary factor intertwines the unitaries that `a` intertwines.** If `a x = y a` for
-unitary `x` and `y`, then also `u x = y u` for the unitary factor `u = a.polarUnitary`. In
-particular, if an invertible `a` conjugates a unitary `y` to a unitary `x`, then so does the
-unitary `u`. -/
+/-- *The unitary factor intertwines the unitaries that {lean}`a` intertwines.* If
+{lean}`(a : A) * x = y * a` for unitary {lean}`x` and {lean}`y`, then also $`u x = y u` for the
+unitary factor $`u` $`=` {lean}`a.polarUnitary`. In particular, if an invertible {lean}`a`
+conjugates a unitary {lean}`y` to a unitary {lean}`x`, then so does the unitary $`u`. -/
 theorem polarUnitary_mul_eq_mul_polarUnitary_of_mem_unitary {x y : A}
     (hx : x ∈ unitary A) (hy : y ∈ unitary A) (h : (a : A) * x = y * a) :
     (a.polarUnitary : A) * x = y * a.polarUnitary :=

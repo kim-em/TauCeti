@@ -16,37 +16,41 @@ import TauCeti.Analysis.SpecialFunctions.Complex.Exp.UnitCircle
 import TauCeti.Analysis.SpecialFunctions.Complex.Log.Basic
 import TauCeti.Analysis.SpecialFunctions.Complex.Log.Taylor
 import TauCeti.Analysis.SpecificLimits.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic series on the closed unit disc
 
-Mathlib's `Complex.hasSum_taylorSeries_neg_log` sums `∑ zⁿ / n` to `-log (1 - z)` on the open
-unit disc. This file extends the identity to every `z ≠ 1` of the closed unit disc. On the unit
-circle the series converges only conditionally, so the statement is a limit of the ordered
+Mathlib's {name}`Complex.hasSum_taylorSeries_neg_log` sums $`\sum z^n / n` to $`-\log (1 - z)` on
+the open unit disc. This file extends the identity to every $`z \ne 1` of the closed unit disc. On
+the unit circle the series converges only conditionally, so the statement is a limit of the ordered
 partial sums. Its proof combines Dirichlet's test, which gives convergence, with Abel's limit
-theorem, which identifies the limit with the radial limit of `-log (1 - r z)`.
+theorem, which identifies the limit with the radial limit of $`-\log(1 - r(z))`.
 
-At `z = exp (θ i)` with `0 < θ < 2π`, the imaginary part gives the sawtooth series used to
-evaluate the Hurwitz and Dirichlet L-functions at `s = 0`. The real part gives the cosine series.
-Differentiating the remainder along `t² z` bounds the errors in both evaluations.
-The angular sums use `Real.sum_range_exp_mul_I_pow_div` to write the terms over `Icc 1 N`.
+At $`z = \exp(\theta(i))` with $`0 < \theta < 2\pi`, the imaginary part gives the sawtooth series
+used to evaluate the Hurwitz and Dirichlet L-functions at $`s = 0`. The real part gives the cosine
+series. Differentiating the remainder along $`t^2 z` bounds the errors in both evaluations. The
+angular sums use {name}`Real.sum_range_exp_mul_I_pow_div` to write the terms over
+$`\operatorname{Icc}(1, N)`.
 
 ## Main results
 
-* `Complex.tendsto_sum_range_taylorSeries_neg_log`: the partial sums of `∑ zⁿ / n` tend to
-  `-log (1 - z)` for `‖z‖ ≤ 1` and `z ≠ 1`.
-* `Real.tendsto_sum_Icc_sin_mul_div`: the sawtooth series
-  `∑_{n=1}^N sin (n θ) / n → (π - θ) / 2` for `0 < θ < 2π`, using the argument
-  `Complex.arg_one_sub_exp_mul_I` of `1 - exp (θ i)`.
-* `Real.tendsto_sum_Icc_cos_mul_div`: the cosine series `∑ cos (n θ) / n → -log (2 sin (θ / 2))`
-  for every angle with `exp (θ i) ≠ 1`, using `Real.re_log_one_sub_exp_ofReal_mul_I`.
-* `Complex.norm_sum_range_pow_div_natCast_add_le`: a bound on finite blocks of the logarithmic
-  series. The radial argument gives the sharper tail bound
-  `Complex.norm_neg_log_one_sub_sub_sum_range_le` on the
-  closed unit disc away from `1`.
-  For `0 < θ < 2π` and `z = exp (θ i)`, the sine and cosine sums through `N` have errors at most
-  `1 / ((2 * N + 1) * sin (θ / 2))`
-  (`Real.abs_sub_sum_Icc_sin_mul_div_le`, `Real.abs_sub_sum_Icc_cos_mul_div_le`).
+* {forward}`Complex.tendsto_sum_range_taylorSeries_neg_log`: the partial sums of $`\sum z^n / n`
+  tend to $`-\log (1 - z)` for $`\|z\| \le 1` and $`z \ne 1`.
+* {forward}`Real.tendsto_sum_Icc_sin_mul_div`: the sawtooth series
+  $`\sum_{n=1}^N \sin(n \theta) / n \to (\pi - \theta) / 2` for $`0 < \theta < 2\pi`, using the
+  argument {name}`Complex.arg_one_sub_exp_mul_I` of $`1 - \exp(\theta(i))`.
+* {forward}`Real.tendsto_sum_Icc_cos_mul_div`: the cosine series
+  $`\sum \cos(n \theta) / n \to -\log(2 \sin(\theta / 2))` for every angle with
+  $`\exp(\theta(i)) \ne 1`, using {name}`Real.re_log_one_sub_exp_ofReal_mul_I`.
+* {forward}`Complex.norm_sum_range_pow_div_natCast_add_le`: a bound on finite blocks of the
+  logarithmic series. The radial argument gives the sharper tail bound
+  {forward}`Complex.norm_neg_log_one_sub_sub_sum_range_le` on the closed unit disc away from $`1`.
+  For $`0 < \theta < 2\pi` and $`z = \exp(\theta(i))`, the sine and cosine sums through $`N` have
+  errors at most $`1 / ((2 \cdot N + 1) \cdot \sin (\theta / 2))`
+  ({forward}`Real.abs_sub_sum_Icc_sin_mul_div_le`, {forward}`Real.abs_sub_sum_Icc_cos_mul_div_le`).
 -/
 
 public section
@@ -56,9 +60,9 @@ open scoped Topology Real
 
 namespace Complex
 
-/-- **The logarithmic series on the closed unit disc.** For `‖z‖ ≤ 1` and `z ≠ 1`, the ordered
-partial sums of `∑ zⁿ / n` tend to `-log (1 - z)`. On the open disc the series converges
-absolutely (`Complex.hasSum_taylorSeries_neg_log`); on the unit circle only this ordered limit
+/-- *The logarithmic series on the closed unit disc.* For $`\|z\| \le 1` and $`z \ne 1`, the ordered
+partial sums of $`\sum z^n / n` tend to $`-\log (1 - z)`. On the open disc the series converges
+absolutely ({name}`Complex.hasSum_taylorSeries_neg_log`); on the unit circle only this ordered limit
 holds. -/
 theorem tendsto_sum_range_taylorSeries_neg_log {z : ℂ} (hz : ‖z‖ ≤ 1) (hz1 : z ≠ 1) :
     Tendsto (fun n : ℕ ↦ ∑ i ∈ range n, z ^ i / i) atTop (𝓝 (-log (1 - z))) := by
@@ -111,8 +115,8 @@ theorem tendsto_sum_range_taylorSeries_neg_log {z : ℂ} (hz : ‖z‖ ≤ 1) (h
   rw [sum_range_succ']
   simp [hf]
 
-/-- A finite block of the logarithmic series starting at index `N + 1` is bounded in norm by
-`2 * ‖z‖ ^ (N + 1) / (‖z - 1‖ * (N + 1))` on the closed unit disc away from `1`. -/
+/-- A finite block of the logarithmic series starting at index $`N + 1` is bounded in norm by
+$`2 \cdot \|z\|^{N + 1} / (\|z - 1\| \cdot (N + 1))` on the closed unit disc away from $`1`. -/
 theorem norm_sum_range_pow_div_natCast_add_le (z : ℂ) (hz : ‖z‖ ≤ 1) (hz1 : z ≠ 1)
     (N H : ℕ) :
     ‖∑ i ∈ range H, z ^ (N + 1 + i) / (↑(N + 1 + i) : ℂ)‖ ≤
@@ -135,8 +139,8 @@ theorem norm_sum_range_pow_div_natCast_add_le (z : ℂ) (hz : ‖z‖ ≤ 1) (hz
   rw [← hrhs]
   simpa only [real_smul, ofReal_inv, ofReal_natCast, div_eq_inv_mul] using hweighted
 
-/-- For `z` in the closed unit disc and `0 ≤ t ≤ 1`, the distance from `t² z` to `1` is
-at least `t` times the distance from `z` to `1`. -/
+/-- For {lean}`z` in the closed unit disc and $`0 \le t \le 1`, the distance from $`t^2 z` to $`1`
+is at least {lean}`t` times the distance from {lean}`z` to $`1`. -/
 theorem mul_norm_sub_one_le_norm_one_sub_sq_mul {z : ℂ} (hz : ‖z‖ ≤ 1)
     {t : ℝ} (ht : t ∈ Set.Icc 0 1) :
     t * ‖z - 1‖ ≤ ‖1 - (↑(t ^ 2) : ℂ) * z‖ := by
@@ -149,8 +153,8 @@ theorem mul_norm_sub_one_le_norm_one_sub_sq_mul {z : ℂ} (hz : ‖z‖ ≤ 1)
   exact mul_nonneg (sub_nonneg.mpr (pow_le_one₀ (mul_nonneg ht.1 (norm_nonneg z)) htz))
     (sub_nonneg.mpr (pow_le_one₀ ht.1 ht.2))
 
-/-- On the closed unit disc away from `1`, the error in the logarithmic series through
-degree `N` is at most `2 ‖z‖^(N+1) / ((2N+1) ‖z-1‖)`. -/
+/-- On the closed unit disc away from $`1`, the error in the logarithmic series through
+degree {lean}`N` is at most $`2 \|z\|^{N+1} / ((2N+1) \|z-1\|)`. -/
 theorem norm_neg_log_one_sub_sub_sum_range_le (z : ℂ) (hz : ‖z‖ ≤ 1) (hz1 : z ≠ 1)
     (N : ℕ) :
     ‖-log (1 - z) - ∑ n ∈ range (N + 1), z ^ n / n‖ ≤
@@ -203,7 +207,7 @@ end Complex
 
 namespace Real
 
-/-- The exponential partial sums converge to the logarithmic value when `exp (θ i) ≠ 1`. -/
+/-- The exponential partial sums converge to the logarithmic value when $`\exp(\theta(i)) \ne 1`. -/
 private theorem tendsto_sum_Icc_exp_mul_I_div {θ : ℝ}
     (hθ : Complex.exp (θ * Complex.I) ≠ 1) :
     Tendsto (fun N : ℕ ↦ ∑ n ∈ Icc 1 N, Complex.exp (((n : ℝ) * θ) * Complex.I) / (n : ℂ))
@@ -213,21 +217,22 @@ private theorem tendsto_sum_Icc_exp_mul_I_div {θ : ℝ}
   simpa only [Function.comp_def, θ.sum_range_exp_mul_I_pow_div] using
     h.comp (tendsto_add_atTop_nat 1)
 
-/-- For `0 < θ < 2π`, the imaginary part of `-log (1 - exp (θ i))` is the sawtooth value. -/
+/-- For $`0 < \theta < 2\pi`, the imaginary part of $`-\log(1 - \exp(\theta(i)))` is the sawtooth
+value. -/
 private theorem neg_log_one_sub_exp_mul_I_im {θ : ℝ} (hθ : θ ∈ Set.Ioo 0 (2 * π)) :
     (-Complex.log (1 - Complex.exp (θ * Complex.I))).im = (π - θ) / 2 := by
   rw [Complex.neg_im, Complex.log_im, Complex.arg_one_sub_exp_mul_I hθ, neg_div', neg_sub]
 
-/-- **The sawtooth series.** For `0 < θ < 2π`, the ordered partial sums of `∑ sin (n θ) / n`
-tend to `(π - θ) / 2`. -/
+/-- *The sawtooth series.* For $`0 < \theta < 2\pi`, the ordered partial sums of
+$`\sum \sin(n \theta) / n` tend to $`(\pi - \theta) / 2`. -/
 theorem tendsto_sum_Icc_sin_mul_div {θ : ℝ} (hθ : θ ∈ Set.Ioo 0 (2 * π)) :
     Tendsto (fun N : ℕ ↦ ∑ n ∈ Icc 1 N, sin (n * θ) / n) atTop (𝓝 ((π - θ) / 2)) := by
   simpa only [Function.comp_def, im_sum_Icc_exp_mul_I_div, neg_log_one_sub_exp_mul_I_im hθ] using
     (Complex.continuous_im.tendsto _).comp
       (tendsto_sum_Icc_exp_mul_I_div (TauCeti.exp_ofReal_mul_I_ne_one_of_mem_Ioo hθ))
 
-/-- **The logarithmic cosine series.** For `exp (θ i) ≠ 1`, the ordered partial sums of
-`∑ cos (n θ) / n` tend to `-log (2 sin (θ / 2))`. -/
+/-- *The logarithmic cosine series.* For $`\exp(\theta(i)) \ne 1`, the ordered partial sums of
+$`\sum \cos(n \theta) / n` tend to $`-\log (2 \sin (\theta / 2))`. -/
 theorem tendsto_sum_Icc_cos_mul_div (θ : ℝ) (hθ : Complex.exp (θ * Complex.I) ≠ 1) :
     Tendsto (fun N : ℕ ↦ ∑ n ∈ Icc 1 N, cos (n * θ) / n) atTop
       (𝓝 (-log (2 * sin (θ / 2)))) := by
@@ -248,17 +253,17 @@ private theorem norm_neg_log_one_sub_exp_sub_sum_Icc_le {θ : ℝ} (hθ : θ ∈
   convert h using 1
   field_simp
 
-/-- The error after the first `N` terms of the sawtooth series is at most
-`1 / ((2 * N + 1) * sin (θ / 2))` when `0 < θ < 2π`. This improves the `N + 1` denominator in
-Pomerance, *Remarks on the Pólya–Vinogradov inequality*, Lemma 4. -/
+/-- The error after the first {lean}`N` terms of the sawtooth series is at most
+{lean}`1 / ((2 * N + 1) * sin (θ / 2))` when $`0 < \theta < 2\pi`. This improves the $`N + 1`
+denominator in Pomerance, _Remarks on the Pólya–Vinogradov inequality_, Lemma 4. -/
 theorem abs_sub_sum_Icc_sin_mul_div_le (θ : ℝ) (hθ : θ ∈ Set.Ioo 0 (2 * π)) (N : ℕ) :
     |(π - θ) / 2 - ∑ n ∈ Icc 1 N, sin (n * θ) / n| ≤
       1 / ((2 * N + 1) * sin (θ / 2)) := by
   simpa only [Complex.sub_im, im_sum_Icc_exp_mul_I_div, neg_log_one_sub_exp_mul_I_im hθ] using
     (Complex.abs_im_le_norm _).trans (norm_neg_log_one_sub_exp_sub_sum_Icc_le hθ N)
 
-/-- The error after the first `N` terms of the logarithmic cosine series is at most
-`1 / ((2 * N + 1) * sin (θ / 2))` when `0 < θ < 2π`. -/
+/-- The error after the first {lean}`N` terms of the logarithmic cosine series is at most
+{lean}`1 / ((2 * N + 1) * sin (θ / 2))` when $`0 < \theta < 2\pi`. -/
 theorem abs_sub_sum_Icc_cos_mul_div_le (θ : ℝ) (hθ : θ ∈ Set.Ioo 0 (2 * π)) (N : ℕ) :
     |-log (2 * sin (θ / 2)) - ∑ n ∈ Icc 1 N, cos (n * θ) / n| ≤
       1 / ((2 * N + 1) * sin (θ / 2)) := by

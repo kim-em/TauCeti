@@ -6,32 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Small complex logarithms of `1` and `-1`
+# Small complex logarithms of $`1` and $`-1`
 
-The solutions of `exp ν = 1` are the points of `2π i ℤ` (`Complex.exp_eq_one_iff`), and those of
-`exp ν = -1` are the points of `π i (2 ℤ + 1)`. Measuring them by their norm: the only solution of
-`exp ν = 1` with `‖ν‖ < 2π` is `ν = 0`, and every solution of `exp ν = -1` has `π ≤ ‖ν‖`. These
-are the bounds that keep the eigenvalues `1` and `-1` away from the exponential of a small matrix.
-In the other direction, `-1` has roots `exp (t * I)` of some order `k` with `t` arbitrarily
-small, namely `t = π / k`.
+The solutions of $`\exp \nu = 1` are the points of $`2\pi i \mathbb{Z}`
+({name}`Complex.exp_eq_one_iff`), and those of $`\exp \nu = -1` are the points of
+$`\pi i (2 \mathbb{Z} + 1)`. Measuring them by their norm: the only solution of $`\exp \nu = 1` with
+$`\|\nu\| < 2\pi` is $`\nu = 0`, and every solution of $`\exp \nu = -1` has $`\pi \le \|\nu\|`.
+These are the bounds that keep the eigenvalues $`1` and $`-1` away from the exponential of a small
+matrix. In the other direction, $`-1` has roots $`\exp (t \cdot I)` of some order $`k` with $`t`
+arbitrarily small, namely $`t = \pi / k`.
 
 ## Main results
 
-* `Complex.eq_zero_of_exp_eq_one_of_norm_lt`: `exp ν = 1` and `‖ν‖ < 2π` imply `ν = 0`.
-* `Complex.pi_le_norm_of_exp_eq_neg_one`: `exp ν = -1` implies `π ≤ ‖ν‖`.
-* `Complex.exists_abs_lt_and_exp_mul_I_pow_eq_neg_one`: for every `ε > 0` there are `|t| < ε`
-  and `k` with `exp (t * I) ^ k = -1`.
-* `TauCeti.exp_ofReal_mul_I_ne_one_of_mem_Ioo`: the small-norm result excludes `1` for positive
-  angles less than `2π`.
+* {forward}`Complex.eq_zero_of_exp_eq_one_of_norm_lt`: $`\exp \nu = 1` and $`\|\nu\| < 2\pi` imply
+  $`\nu = 0`.
+* {forward}`Complex.pi_le_norm_of_exp_eq_neg_one`: $`\exp \nu = -1` implies $`\pi \le \|\nu\|`.
+* {forward}`Complex.exists_abs_lt_and_exp_mul_I_pow_eq_neg_one`: for every $`\varepsilon > 0` there
+  are $`|t| < \varepsilon` and $`k` with $`\exp (t \cdot I)^k = -1`.
+* {forward}`TauCeti.exp_ofReal_mul_I_ne_one_of_mem_Ioo`: the small-norm result excludes $`1` for
+  positive angles less than $`2\pi`.
 -/
 
 public section
 
 namespace Complex
 
-/-- A logarithm `ν` of `1` with `‖ν‖ < 2π` is `0`, since `ν ∈ 2π i ℤ`. -/
+/-- A logarithm {lean}`ν` of $`1` with $`\|\nu\| < 2\pi` is $`0`, since
+$`\nu \in 2\pi i \mathbb{Z}`. -/
 theorem eq_zero_of_exp_eq_one_of_norm_lt {ν : ℂ} (hν : exp ν = 1)
     (hν2π : ‖ν‖ < 2 * Real.pi) : ν = 0 := by
   obtain ⟨k, rfl⟩ := exp_eq_one_iff.1 hν
@@ -42,7 +48,8 @@ theorem eq_zero_of_exp_eq_one_of_norm_lt {ν : ℂ} (hν : exp ν = 1)
     simp [abs_of_pos Real.pi_pos]
   nlinarith [Real.pi_pos]
 
-/-- A logarithm `ν` of `-1` has `π ≤ ‖ν‖`, since `ν ∈ π i (2 ℤ + 1)`. -/
+/-- A logarithm {lean}`ν` of $`-1` has $`\pi \le \|\nu\|`, since
+$`\nu \in \pi i (2 \mathbb{Z} + 1)`. -/
 theorem pi_le_norm_of_exp_eq_neg_one {ν : ℂ} (hν : exp ν = -1) : Real.pi ≤ ‖ν‖ := by
   obtain ⟨k, hk⟩ := exp_eq_one_iff.1 (show exp (ν - Real.pi * I) = 1 by
     rw [exp_sub, hν, exp_pi_mul_I, neg_div_neg_eq, div_one])
@@ -58,9 +65,9 @@ theorem pi_le_norm_of_exp_eq_neg_one {ν : ℂ} (hν : exp ν = -1) : Real.pi �
     simp [abs_of_pos Real.pi_pos]
   nlinarith [Real.pi_pos]
 
-/-- **Small roots of `-1` on the unit circle**: for every `ε > 0` there are a real `t` with
-`|t| < ε` and a natural number `k` with `exp (t * I) ^ k = -1`, namely `t = π / k` for
-`k > π / ε`. -/
+/-- *Small roots of $`-1` on the unit circle*: for every $`\varepsilon > 0` there are a real $`t`
+with $`|t| < \varepsilon` and a natural number $`k` with $`\exp (t \cdot I)^k = -1`, namely
+$`t = \pi / k` for $`k > \pi / \varepsilon`. -/
 theorem exists_abs_lt_and_exp_mul_I_pow_eq_neg_one {ε : ℝ} (hε : 0 < ε) :
     ∃ (k : ℕ) (t : ℝ), |t| < ε ∧ exp (t * I) ^ k = -1 := by
   obtain ⟨k, hk⟩ := exists_nat_gt (Real.pi / ε)
@@ -81,7 +88,7 @@ namespace TauCeti
 open Complex
 open scoped Real
 
-/-- For `0 < θ < 2π`, the point `exp (θ i)` is not `1`. -/
+/-- For $`0 < \theta < 2\pi`, the point $`\exp(\theta(i))` is not $`1`. -/
 theorem exp_ofReal_mul_I_ne_one_of_mem_Ioo {θ : ℝ} (hθ : θ ∈ Set.Ioo 0 (2 * π)) :
     exp (θ * I) ≠ 1 := by
   obtain ⟨hθ₀, hθ₂π⟩ := Set.mem_Ioo.mp hθ

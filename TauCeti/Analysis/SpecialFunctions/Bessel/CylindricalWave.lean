@@ -12,40 +12,45 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.Calculus.FDeriv.RestrictScalars
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Comp
 import TauCeti.Analysis.SpecialFunctions.Bessel.J.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cylindrical waves
 
-For complex `R` and an integer `n`, the cylindrical wave `u(x) = Jₙ(R |x|) (x/|x|)ⁿ` on the
-plane, with `x` read as a complex number, satisfies the Helmholtz equation `Δu = −R² u`. At the
-origin `u` takes the value given by Lean's convention `0 / 0 = 0`, which is its continuous
+For complex $`R` and an integer $`n`, the cylindrical wave $`u(x) = J_n(R |x|) (x/|x|)^n` on the
+plane, with $`x` read as a complex number, satisfies the Helmholtz equation $`\Delta u = -R^2 u`. At
+the origin $`u` takes the value given by Lean's convention $`0 / 0 = 0`, which is its continuous
 extension, so the equation holds on the whole plane.
 
-For `n = m ≥ 0` the wave is `Rᵐ xᵐ E_m(R² |x|²)`, with the entire Bessel function
-`E_m(y) = 2⁻ᵐ 𝐅(m + 1; −y/4)` (`Complex.besselJEntire`, where `J_m(u) = uᵐ E_m(u²)`). This wave
-is smooth (it is not holomorphic, since it depends on `|x|²`), and its Laplacian is computed from
-the product rule, the harmonicity of `xᵐ`, the Laplacian of a holomorphic function of `|x|²`
-(`ContDiffAt.laplacian_comp_ofReal_norm_sq`), the derivative `E_m′ = −E_{m+1}/2`
-(`Complex.hasDerivAt_besselJEntire`) and the three-term recurrence of `E_m`
-(`Complex.besselJEntire_eq_mul_sub_mul`). For `n = −m` the wave is `(−1)ᵐ` times the wave of
-order `m` at the conjugate point, and the Laplacian commutes with conjugation.
+For $`n = m \ge 0` the wave is $`R^m x^m E_m(R^2 |x|^2)`, with the entire Bessel function
+$`E_m(y) = 2^{-m} \mathbf{F}(m + 1; -y/4)` ({name}`Complex.besselJEntire`, where
+$`J_m(u) = u^m E_m(u^2)`). This wave is smooth (it is not holomorphic, since it depends on
+$`|x|^2`), and its Laplacian is computed from the product rule, the harmonicity of $`x^m`, the
+Laplacian of a holomorphic function of $`|x|^2` ({name}`ContDiffAt.laplacian_comp_ofReal_norm_sq`),
+the derivative $`E_m' = -E_{m+1}/2` ({name}`Complex.hasDerivAt_besselJEntire`) and the three-term
+recurrence of $`E_m` ({name}`Complex.besselJEntire_eq_mul_sub_mul`). For $`n = -m` the wave is
+$`(-1)^m` times the wave of order $`m` at the conjugate point, and the Laplacian commutes with
+conjugation.
 
 ## Main results
 
-* `TauCeti.laplacian_cylindricalWave_complex`: `Δu = −R² u` on `ℂ`.
-* `TauCeti.laplacian_cylindricalWave`: the same on `ℝ²`, with `x` read as the complex
-  number `x₀ + x₁ i` through `Complex.orthonormalBasisOneI`.
+* {forward}`TauCeti.laplacian_cylindricalWave_complex`: $`\Delta u = -R^2 u` on $`\mathbb{C}`.
+* {forward}`TauCeti.laplacian_cylindricalWave`: the same on $`\mathbb{R}^2`, with $`x` read as the
+  complex number $`x_0 + x_1 i` through {name}`Complex.orthonormalBasisOneI`.
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   Kluwer, 1991, §4.4.1; Vol. 2, 1993, §9.1.8.
-* B. Braams, `lean-SFVK`, file `SFVK/MotionGroups/Hankel.lean` (`laplacian_cylindricalWave`), and
-  B. Braams, `lean-DLMF`, file `DLMF/WaveEquation/Helmholtz.lean` (`helmholtz_cylinderWave`),
-  <https://github.com/bjbraams/lean-SFVK>, <https://github.com/bjbraams/lean-DLMF>: the reduction
-  to the series form `Rᵐ xᵐ E_m(R² |x|²)` and the conjugation step are adapted from there; the
-  Laplacian is computed here with the holomorphic product and chain rules instead of Cartesian
-  coordinates.
+* B. Braams, [lean-SFVK](https://github.com/bjbraams/lean-SFVK), file SFVK/MotionGroups/Hankel.lean
+  ({forward (full := TauCeti.laplacian_cylindricalWave)}`laplacian_cylindricalWave`), and B. Braams,
+  [lean-DLMF](https://github.com/bjbraams/lean-DLMF), file DLMF/WaveEquation/Helmholtz.lean
+  (its Helmholtz equation for the cylinder wave), {url}`https://github.com/bjbraams/lean-SFVK`,
+  {url}`https://github.com/bjbraams/lean-DLMF`: the reduction to the series form
+  $`R^m x^m E_m(R^2 |x|^2)` and the conjugation step are adapted from there; the Laplacian is
+  computed here with the holomorphic product and chain rules instead of Cartesian coordinates.
 -/
 
 public section
@@ -57,7 +62,9 @@ open scoped InnerProductSpace Laplacian ComplexConjugate
 
 namespace TauCeti
 
-/-- The derivative of the profile `t ↦ E_ν(R² t)`, with `E_ν = Complex.besselJEntire ν`. -/
+/-- The derivative of the profile $`t \mapsto E_{\nu}(R^2 t)`, with $`E_{\nu} =`
+{lean}`Complex.besselJEntire ν`.
+-/
 private theorem hasDerivAt_besselJEntire_sq_mul (ν R t : ℂ) :
     HasDerivAt (fun t : ℂ => besselJEntire ν (R ^ 2 * t))
       (-R ^ 2 / 2 * besselJEntire (ν + 1) (R ^ 2 * t)) t := by
@@ -65,19 +72,19 @@ private theorem hasDerivAt_besselJEntire_sq_mul (ν R t : ℂ) :
     ((hasDerivAt_id t).const_mul (R ^ 2))).congr_deriv ?_
   ring
 
-/-- The profile `t ↦ E_ν(R² t)` is complex smooth. -/
+/-- The profile $`t \mapsto E_{\nu}(R^2 t)` is complex smooth. -/
 private theorem contDiff_besselJEntire_sq_mul (ν R : ℂ) {k : WithTop ℕ∞} :
     ContDiff ℂ k (fun t : ℂ => besselJEntire ν (R ^ 2 * t)) :=
   ((differentiable_besselJEntire ν).comp (differentiable_const _ |>.mul differentiable_id)).contDiff
 
-/-- The wave `xᵐ E_m(R² |x|²)` is twice continuously differentiable over `ℝ`. -/
+/-- The wave $`x^m E_m(R^2 |x|^2)` is twice continuously differentiable over $`\mathbb{R}`. -/
 private theorem contDiff_pow_mul_besselJEntire (m : ℕ) (R : ℂ) :
     ContDiff ℝ 2 (fun w : ℂ => w ^ m * besselJEntire m (R ^ 2 * ((‖w‖ ^ 2 : ℝ) : ℂ))) :=
   ((contDiff_id.pow m : ContDiff ℂ 2 fun w : ℂ => w ^ m).restrict_scalars ℝ).mul
     (((contDiff_besselJEntire_sq_mul _ R).restrict_scalars ℝ).comp contDiff_ofReal_norm_sq)
 
-/-- **The Helmholtz equation for the wave `xᵐ E_m(R² |x|²)`**:
-`Δ (xᵐ E_m(R² |x|²)) = −R² xᵐ E_m(R² |x|²)` on all of `ℂ`. -/
+/-- *The Helmholtz equation for the wave $`x^m E_m(R^2 |x|^2)`*:
+$`\Delta (x^m E_m(R^2 |x|^2)) = -R^2 x^m E_m(R^2 |x|^2)` on all of $`\mathbb{C}`. -/
 private theorem laplacian_pow_mul_besselJEntire (m : ℕ) (R z : ℂ) :
     Δ (fun w : ℂ => w ^ m * besselJEntire m (R ^ 2 * ((‖w‖ ^ 2 : ℝ) : ℂ))) z =
       -R ^ 2 * (z ^ m * besselJEntire m (R ^ 2 * ((‖z‖ ^ 2 : ℝ) : ℂ))) := by
@@ -118,9 +125,9 @@ private theorem laplacian_pow_mul_besselJEntire (m : ℕ) (R z : ℂ) :
       besselJEntire (m + 1) (R ^ 2 * (‖z‖ : ℂ) ^ 2)) * re_add_im z -
     (2 * R ^ 2 * besselJEntire (m + 1) (R ^ 2 * (‖z‖ : ℂ) ^ 2)) * hpow
 
-/-- The cylindrical wave of order `m ≥ 0` is `Rᵐ zᵐ E_m(R² |z|²)`, with
-`E_m = Complex.besselJEntire m`; at the origin both sides are `0` for `m > 0` and `1` for
-`m = 0`. -/
+/-- The cylindrical wave of order $`m \ge 0` is $`R^m z^m E_m(R^2 |z|^2)`, with $`E_m =`
+{lean}`Complex.besselJEntire m`; at the origin both sides are $`0` for $`m > 0` and $`1` for
+$`m = 0`. -/
 private theorem besselJ_mul_div_norm_pow (m : ℕ) (R z : ℂ) :
     besselJ ((m : ℤ) : ℂ) (R * ‖z‖) * (z / ‖z‖) ^ (m : ℤ) =
       R ^ m * (z ^ m * besselJEntire m (R ^ 2 * ((‖z‖ ^ 2 : ℝ) : ℂ))) := by
@@ -133,8 +140,8 @@ private theorem besselJ_mul_div_norm_pow (m : ℕ) (R z : ℂ) :
   rw [mul_pow, div_pow]
   field_simp [ofReal_ne_zero.2 (norm_ne_zero_iff.2 hz)]
 
-/-- The cylindrical wave of order `−m` is `(−1)ᵐ` times the wave of order `m` at the conjugate
-point. -/
+/-- The cylindrical wave of order $`-m` is $`(-1)^m` times the wave of order {lean}`m` at the
+conjugate point. -/
 private theorem besselJ_neg_mul_div_norm_zpow_neg (m : ℕ) (R z : ℂ) :
     besselJ ((-(m : ℤ) : ℤ) : ℂ) (R * ‖z‖) * (z / ‖z‖) ^ (-(m : ℤ)) =
       (-1) ^ m * (besselJ ((m : ℤ) : ℂ) (R * ‖conj z‖) * (conj z / ‖conj z‖) ^ (m : ℤ)) := by
@@ -148,19 +155,20 @@ private theorem besselJ_neg_mul_div_norm_zpow_neg (m : ℕ) (R z : ℂ) :
     zpow_natCast]
   ring
 
-/-- The cylindrical wave of order `m ≥ 0` is the wave `Rᵐ wᵐ E_m(R² |w|²)`. -/
+/-- The cylindrical wave of order $`m \ge 0` is the wave $`R^m w^m E_m(R^2 |w|^2)`. -/
 private theorem cylindricalWave_eq (R : ℂ) (m : ℕ) :
     (fun w : ℂ => besselJ ((m : ℤ) : ℂ) (R * ‖w‖) * (w / ‖w‖) ^ (m : ℤ)) =
       R ^ m • fun w : ℂ => w ^ m * besselJEntire m (R ^ 2 * ((‖w‖ ^ 2 : ℝ) : ℂ)) :=
   funext fun w => besselJ_mul_div_norm_pow m R w
 
-/-- The cylindrical wave of order `m ≥ 0` is twice continuously differentiable over `ℝ`. -/
+/-- The cylindrical wave of order $`m \ge 0` is twice continuously differentiable over
+$`\mathbb{R}`. -/
 private theorem contDiff_cylindricalWave (R : ℂ) (m : ℕ) :
     ContDiff ℝ 2 (fun w : ℂ => besselJ ((m : ℤ) : ℂ) (R * ‖w‖) * (w / ‖w‖) ^ (m : ℤ)) := by
   rw [cylindricalWave_eq]
   exact (contDiff_pow_mul_besselJEntire m R).const_smul (R ^ m)
 
-/-- The Helmholtz equation for the cylindrical wave of order `m ≥ 0`. -/
+/-- The Helmholtz equation for the cylindrical wave of order $`m \ge 0`. -/
 private theorem laplacian_cylindricalWave_complex_natCast (R : ℂ) (m : ℕ) (z : ℂ) :
     Δ (fun w : ℂ => besselJ ((m : ℤ) : ℂ) (R * ‖w‖) * (w / ‖w‖) ^ (m : ℤ)) z =
       -R ^ 2 * (besselJ ((m : ℤ) : ℂ) (R * ‖z‖) * (z / ‖z‖) ^ (m : ℤ)) := by
@@ -168,9 +176,10 @@ private theorem laplacian_cylindricalWave_complex_natCast (R : ℂ) (m : ℕ) (z
     laplacian_pow_mul_besselJEntire, besselJ_mul_div_norm_pow m R z, smul_eq_mul]
   ring
 
-/-- **The Helmholtz equation for the cylindrical wave** on `ℂ`: for complex `R` and an integer
-`n`, `u(z) = Jₙ(R |z|) (z/|z|)ⁿ` satisfies `Δu = −R² u`. At the origin `u` is read with Lean's
-conventions (`0 / 0 = 0`); with them the equation holds on all of `ℂ`. -/
+/-- *The Helmholtz equation for the cylindrical wave* on $`\mathbb{C}`: for complex {lean}`R` and an
+integer {lean}`n`, $`u(z) = J_n(R |z|) (z/|z|)^n` satisfies $`\Delta u = -R^2 u`. At the origin $`u`
+is read with Lean's conventions ($`0 / 0 = 0`); with them the equation holds on all of
+$`\mathbb{C}`. -/
 theorem laplacian_cylindricalWave_complex (R : ℂ) (n : ℤ) (z : ℂ) :
     Δ (fun w : ℂ => besselJ n (R * ‖w‖) * (w / ‖w‖) ^ n) z =
       -R ^ 2 * (besselJ n (R * ‖z‖) * (z / ‖z‖) ^ n) := by
@@ -186,8 +195,8 @@ theorem laplacian_cylindricalWave_complex (R : ℂ) (n : ℤ) (z : ℂ) :
     smul_eq_mul]
   ring
 
-/-- **The Helmholtz equation for the cylindrical wave** on `ℝ²`: for complex `R` and an integer
-`n`, `u(x) = Jₙ(R |x|) ((x₀ + x₁ i)/|x|)ⁿ` satisfies `Δu = −R² u`. -/
+/-- *The Helmholtz equation for the cylindrical wave* on $`\mathbb{R}^2`: for complex {lean}`R` and
+an integer {lean}`n`, $`u(x) = J_n(R |x|) ((x_0 + x_1 i)/|x|)^n` satisfies $`\Delta u = -R^2 u`. -/
 theorem laplacian_cylindricalWave (R : ℂ) (n : ℤ) (x : EuclideanSpace ℝ (Fin 2)) :
     Δ (fun y : EuclideanSpace ℝ (Fin 2) =>
         besselJ n (R * ‖y‖) * ((y 0 + y 1 * I) / ‖y‖) ^ n) x =

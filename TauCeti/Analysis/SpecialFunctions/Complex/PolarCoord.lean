@@ -14,14 +14,18 @@ import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential of the complex polar parametrization
 
-The Cartesian polar map has differential `fderivComplexPolarCoordSymm` at every real radius
-and angle. Its differential is bijective at nonzero radius. The translated polar map is smooth
-even at zero radius. Its radial and angular derivative vectors give the pullback Euclidean metric
-`dr² + r² dθ²`, which is invariant under angular translations.
+The Cartesian polar map has differential
+{forward (full := TauCeti.fderivComplexPolarCoordSymm)}`fderivComplexPolarCoordSymm` at every real
+radius and angle. Its differential is bijective at nonzero radius. The translated polar map is
+smooth even at zero radius. Its radial and angular derivative vectors give the pullback Euclidean
+metric $`dr^2 + r^2\, d\theta^2`, which is invariant under angular translations.
 -/
 
 public noncomputable section
@@ -43,7 +47,7 @@ def fderivComplexPolarCoordSymm (x : ℝ × ℝ) : ℝ × ℝ →L[ℝ] ℂ :=
   Complex.equivRealProdCLM.symm.toContinuousLinearMap.comp (fderivPolarCoordSymm x)
 
 /-- The complex polar differential is the real polar differential followed by the
-identification of the real plane with `ℂ`. -/
+identification of the real plane with $`\mathbb{C}`. -/
 theorem fderivComplexPolarCoordSymm_def (x : ℝ × ℝ) :
     fderivComplexPolarCoordSymm x =
       Complex.equivRealProdCLM.symm.toContinuousLinearMap.comp (fderivPolarCoordSymm x) := (rfl)
@@ -54,7 +58,7 @@ theorem equivRealProdCLM_fderivComplexPolarCoordSymm (x v : ℝ × ℝ) :
   simp only [fderivComplexPolarCoordSymm_def, ContinuousLinearMap.comp_apply,
     ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.apply_symm_apply]
 
-/-- The derivative of the translated inverse complex polar-coordinate map at any `(r, θ)`.
+/-- The derivative of the translated inverse complex polar-coordinate map at any $`(r, \theta)`.
 No restriction to the positive-radius chart is needed for this derivative formula. -/
 theorem hasFDerivAt_add_polarCoord_symm (p : ℝ × ℝ) (z₀ : ℂ) :
     HasFDerivAt (fun p ↦ z₀ + Complex.polarCoord.symm p)
@@ -90,14 +94,14 @@ theorem fderivComplexPolarCoordSymm_apply_zero_one (p : ℝ × ℝ) :
     simp [fderivComplexPolarCoordSymm_apply, Complex.exp_ofReal_mul_I_re,
       Complex.exp_ofReal_mul_I_im, circleMap]
 
-/-- The Cartesian polar parametrization has derivative `fderivComplexPolarCoordSymm`
+/-- The Cartesian polar parametrization has derivative {name}`fderivComplexPolarCoordSymm`
 at every point. -/
 theorem hasFDerivAt_complexPolarCoord_symm (x : ℝ × ℝ) :
     HasFDerivAt Complex.polarCoord.symm (fderivComplexPolarCoordSymm x) x := by
   simpa only [zero_add] using TauCeti.hasFDerivAt_add_polarCoord_symm x 0
 
 /-- The Fréchet derivative of the Cartesian polar parametrization
-is `fderivComplexPolarCoordSymm`. -/
+is {name}`fderivComplexPolarCoordSymm`. -/
 @[simp] theorem fderiv_complexPolarCoord_symm (x : ℝ × ℝ) :
     fderiv ℝ Complex.polarCoord.symm x = fderivComplexPolarCoordSymm x :=
   (hasFDerivAt_complexPolarCoord_symm x).fderiv

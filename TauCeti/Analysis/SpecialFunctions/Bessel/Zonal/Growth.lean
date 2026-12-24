@@ -8,23 +8,26 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Bessel.Zonal.Sphere
 import Mathlib.Analysis.Complex.Liouville
 import TauCeti.Analysis.Complex.PhragmenLindelof.TwoLines
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded zonal Bessel functions
 
-For every positive dimension, `TauCeti.bounded_besselZonal_iff` characterizes the frequencies
-giving bounded radial functions on the Euclidean motion group. The entire function
-`z ↦ Ω_n(z, 1)` has exponential type and is bounded on the real axis. If it were bounded
-on another line through zero, the two-line Phragmén–Lindelöf estimate and Liouville's theorem
-would make it constant, contrary to the dependence of its radial slices on the squared frequency.
+For every positive dimension, {forward}`TauCeti.bounded_besselZonal_iff` characterizes the
+frequencies giving bounded radial functions on the Euclidean motion group. The entire function
+$`z \mapsto \Omega_n(z, 1)` has exponential type and is bounded on the real axis. If it were bounded
+on another line through zero, the two-line Phragmén–Lindelöf estimate and Liouville's theorem would
+make it constant, contrary to the dependence of its radial slices on the squared frequency.
 
 ## References
 
-* J. Dieudonné, *Special Functions and Linear Representations of Lie Groups*, §16, pp. 55–57.
+* J. Dieudonné, _Special Functions and Linear Representations of Lie Groups_, §16, pp. 55–57.
 * B. Braams, [lean-SFVK](https://github.com/bjbraams/lean-SFVK),
-  `SFVK/MotionGroups/Spherical.lean` for the boundedness criterion.
+  file SFVK/MotionGroups/Spherical.lean, for the boundedness criterion.
 * The Phragmén–Lindelöf and Liouville argument is adapted from the Tau Ceti contributors,
-  <https://github.com/TauCetiProject/TauCeti/pull/54071>, using iterated horizontal estimates.
+  {url}`https://github.com/TauCetiProject/TauCeti/pull/54071`, using iterated horizontal estimates.
 -/
 
 public section
@@ -33,8 +36,8 @@ open Complex
 
 namespace TauCeti
 
-/-- In positive dimension, the zonal Bessel function is bounded on the nonnegative real
-axis exactly for real frequencies. In that case `norm_besselZonal_le_one` gives the sharp bound. -/
+/-- In positive dimension, the zonal Bessel function is bounded on the nonnegative real axis exactly
+for real frequencies. In that case {name}`norm_besselZonal_le_one` gives the sharp bound. -/
 theorem bounded_besselZonal_iff {n : ℕ} (hn : 1 ≤ n) (lam : ℂ) :
     (∃ C, ∀ r : ℝ, 0 ≤ r → ‖besselZonal n lam r‖ ≤ C) ↔ lam.im = 0 := by
   refine ⟨?_, fun h => ⟨1, fun r _ => norm_besselZonal_le_one n h r⟩⟩

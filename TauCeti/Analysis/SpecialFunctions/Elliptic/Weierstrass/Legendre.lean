@@ -12,64 +12,82 @@ import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Transform
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Covolume
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Cotangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Legendre relation for the quasi-periods of `ζ`
+# The Legendre relation for the quasi-periods of $`\zeta`
 
-For a pair of periods `(ω₁, ω₂)` with lattice `Λ`, the quasi-periods `η(l) = ζ(z + l) - ζ(z)` of
-the Weierstrass `ζ` function satisfy **Legendre's relation**
+For a pair of periods $`(\omega_1, \omega_2)` with lattice $`\Lambda`, the quasi-periods
+$`\eta(l) = \zeta(z + l) - \zeta(z)` of the Weierstrass $`\zeta` function satisfy *Legendre's
+relation*
 
-  `η(ω₁) ω₂ - η(ω₂) ω₁ = 2π i`  when `Im(ω₂ / ω₁) > 0`,
+  $`\eta(\omega_1) \omega_2 - \eta(\omega_2) \omega_1 = 2\pi i` when
+  $`\operatorname{Im}(\omega_2 / \omega_1) > 0`,
 
-and `-2π i` for the opposite orientation (`PeriodPair.quasiPeriod_legendre`,
-`PeriodPair.quasiPeriod_legendre_of_im_neg`). It is the input that turns the quasi-periodicity of
-the Weierstrass `σ` function into the explicit value `e^(-2π i / N)` of the Weil pairing on the
-`N`-torsion of `ℂ / Λ`.
+and $`-2\pi i` for the opposite orientation ({forward}`PeriodPair.quasiPeriod_legendre`,
+{forward}`PeriodPair.quasiPeriod_legendre_of_im_neg`). It is the input that turns the
+quasi-periodicity of the Weierstrass $`\sigma` function into the explicit value $`e^{-2\pi i / N}`
+of the Weil pairing on the $`N`-torsion of $`\mathbb{C} / \Lambda`.
 
-For the lattice `ℤ z + ℤ` of a point `z` of the upper half-plane, the quasi-period of `1` is the
-Eisenstein series `G₂(z) = ∑_m ∑_n (m z + n)⁻²` (`UpperHalfPlane.quasiPeriod_ω₂_periodPair`): in
-the expansion of `ζ(x; ℤ z + ℤ)` along the rows of the lattice,
-`ζ(x) = ∑_m (π cot (π (x - m z)) + π cot (π m z) + x ∑_n (m z + n)⁻²)`, translating `x` by `1`
-leaves the `π`-periodic cotangents unchanged. Under `z ↦ -1 / z` the lattice is rescaled by
-`z⁻¹` and the quasi-periods by `z`, which carries the quasi-modularity
-`G₂(-1 / z) = z² G₂(z) - 2π i z` of Mathlib's `EisensteinSeries.G2_S_transform` to the relation
-`η(z) = z η(1) - 2π i` (`UpperHalfPlane.quasiPeriod_ω₁_periodPair`). Every lattice is a rescaling
-of some `ℤ τ + ℤ`, and rescaling multiplies `ω₁`, `ω₂` by `c` and `η` by `c⁻¹`, which gives the
-general relation.
+For the lattice $`\mathbb{Z} z + \mathbb{Z}` of a point $`z` of the upper half-plane, the
+quasi-period of $`1` is the Eisenstein series $`G_2(z) = \sum_m \sum_n (m z + n)^{-2}`
+({forward}`UpperHalfPlane.quasiPeriod_ω₂_periodPair`): in the expansion of
+$`\zeta(x; \mathbb{Z} z + \mathbb{Z})` along the rows of the lattice,
+$`\zeta(x) = \sum_m \left(\pi \cot(\pi (x - m z)) + \pi \cot(\pi m z) + x \sum_n (m z + n)^{-2}\right)`,
+translating $`x` by $`1` leaves the $`\pi`-periodic cotangents unchanged. Under $`z \mapsto -1 / z`
+the lattice is rescaled by $`z^{-1}` and the quasi-periods by $`z`, which carries the
+quasi-modularity $`G_2(-1 / z) = z^2 G_2(z) - 2\pi i z` of Mathlib's
+{name}`EisensteinSeries.G2_S_transform` to the relation $`\eta(z) = z \eta(1) - 2\pi i`
+({forward}`UpperHalfPlane.quasiPeriod_ω₁_periodPair`). Every lattice is a rescaling of some
+$`\mathbb{Z} \tau + \mathbb{Z}`, and rescaling multiplies $`\omega_1`, $`\omega_2` by $`c` and
+$`\eta` by $`c^{-1}`, which gives the general relation.
 
-Legendre's relation also determines the unique complex-linear correction `s₂` for which
-`η(l) - s₂ l = (π/A) conj(l)`, where `A` is the Lebesgue covolume of the lattice.
-The coefficient `PeriodPair.sigmaCorrection` depends only on the lattice. It supplies the
+Legendre's relation also determines the unique complex-linear correction $`s_2` for which
+$`\eta(l) - s_2 l = (\pi/A) \overline{l}`, where $`A` is the Lebesgue covolume of the lattice. The
+coefficient {forward}`PeriodPair.sigmaCorrection` depends only on the lattice. It supplies the
 quadratic exponential correction used to construct the reduced sigma function in
-`Weierstrass/ReducedSigma.lean`, without requiring the sigma product here.
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.ReducedSigma`, without
+requiring the sigma product here.
 
 ## Main results
 
-* `UpperHalfPlane.hasSum_quasiPeriod_ω₂_periodPair`: `η(1; ℤ z + ℤ) = ∑_m ∑_n (m z + n)⁻²`,
-  absolutely convergent in `m`.
-* `UpperHalfPlane.quasiPeriod_ω₂_periodPair`: `η(1; ℤ z + ℤ) = G₂(z)`.
-* `UpperHalfPlane.quasiPeriod_ω₁_periodPair`: `η(z; ℤ z + ℤ) = z η(1; ℤ z + ℤ) - 2π i`.
-* `PeriodPair.quasiPeriod_legendre_covolume`: the orientation-free relation using the lattice's
-  Lebesgue covolume.
-* `PeriodPair.quasiPeriod_legendre`: `η(ω₁) ω₂ - η(ω₂) ω₁ = 2π i` when `Im(ω₂ / ω₁) > 0`.
-* `PeriodPair.quasiPeriod_legendre_of_im_neg`: `η(ω₁) ω₂ - η(ω₂) ω₁ = -2π i` when
-  `Im(ω₂ / ω₁) < 0`.
-* `PeriodPair.quasiPeriod_mul_sub_quasiPeriod_mul`: the Legendre form `η(l) m - η(m) l` is
-  `a d - b c` times the Legendre determinant, and
-  `PeriodPair.exp_quasiPeriod_mul_sub_quasiPeriod_mul`: its exponential is `1`.
-* `PeriodPair.sigmaCorrection`: the complex-linear coefficient `s₂` of the quasi-period map.
-* `PeriodPair.quasiPeriod_sub_sigmaCorrection_mul`: `η(l) - s₂ l = (π/A) conj(l)`.
-* `PeriodPair.weierstrassZeta_eq_of_two_mul_mem`: `ζ(t) = s₂ t + (π/A) conj(t)` when `2 t ∈ Λ`.
-* `PeriodPair.eq_sigmaCorrection_iff`: uniqueness of the correction coefficient.
-* `PeriodPair.sigmaCorrection_eq_of_lattice_eq`: independence from the lattice generators.
-* `PeriodPair.sigmaCorrection_smul`: `s₂(c • Λ) = c⁻² s₂(Λ)` for `c ∈ ℂˣ`.
+* {forward}`UpperHalfPlane.hasSum_quasiPeriod_ω₂_periodPair`:
+  $`\eta(1; \mathbb{Z} z + \mathbb{Z}) = \sum_m \sum_n (m z + n)^{-2}`, absolutely convergent in
+  $`m`.
+* {forward}`UpperHalfPlane.quasiPeriod_ω₂_periodPair`:
+  $`\eta(1; \mathbb{Z} z + \mathbb{Z}) = G_2(z)`.
+* {forward}`UpperHalfPlane.quasiPeriod_ω₁_periodPair`:
+  $`\eta(z; \mathbb{Z} z + \mathbb{Z}) = z \eta(1; \mathbb{Z} z + \mathbb{Z}) - 2\pi i`.
+* {forward}`PeriodPair.quasiPeriod_legendre_covolume`: the orientation-free relation using the
+  lattice's Lebesgue covolume.
+* {forward}`PeriodPair.quasiPeriod_legendre`:
+  $`\eta(\omega_1) \omega_2 - \eta(\omega_2) \omega_1 = 2\pi i` when
+  $`\operatorname{Im}(\omega_2 / \omega_1) > 0`.
+* {forward}`PeriodPair.quasiPeriod_legendre_of_im_neg`:
+  $`\eta(\omega_1) \omega_2 - \eta(\omega_2) \omega_1 = -2\pi i` when
+  $`\operatorname{Im}(\omega_2 / \omega_1) < 0`.
+* {forward}`PeriodPair.quasiPeriod_mul_sub_quasiPeriod_mul`: the Legendre form
+  $`\eta(l) m - \eta(m) l` is $`a d - b c` times the Legendre determinant, and
+  {forward}`PeriodPair.exp_quasiPeriod_mul_sub_quasiPeriod_mul`: its exponential is $`1`.
+* {forward}`PeriodPair.sigmaCorrection`: the complex-linear coefficient $`s_2` of the quasi-period
+  map.
+* {forward}`PeriodPair.quasiPeriod_sub_sigmaCorrection_mul`:
+  $`\eta(l) - s_2 l = (\pi/A) \overline{l}`.
+* {forward}`PeriodPair.weierstrassZeta_eq_of_two_mul_mem`:
+  $`\zeta(t) = s_2 t + (\pi/A) \overline{t}` when $`2 t \in \Lambda`.
+* {forward}`PeriodPair.eq_sigmaCorrection_iff`: uniqueness of the correction coefficient.
+* {forward}`PeriodPair.sigmaCorrection_eq_of_lattice_eq`: independence from the lattice generators.
+* {forward}`PeriodPair.sigmaCorrection_smul`: $`s_2(c \cdot \Lambda) = c^{-2} s_2(\Lambda)` for
+  $`c \in \mathbb{C}^x`.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, §23.2, (23.2.14); its generators are the
-  half-periods, so its `η` is half of the quasi-period here.
-* N. Koblitz, *Introduction to elliptic curves and modular forms*, §III.2, which identifies
-  `η(1)` with `G₂` and derives the relation from the quasi-modularity of `G₂`, as here.
+* _NIST Digital Library of Mathematical Functions_, §23.2, (23.2.14); its generators are the
+  half-periods, so its $`\eta` is half of the quasi-period here.
+* N. Koblitz, _Introduction to elliptic curves and modular forms_, §III.2, which identifies
+  $`\eta(1)` with $`G_2` and derives the relation from the quasi-modularity of $`G_2`, as here.
 -/
 
 public section
@@ -85,8 +103,10 @@ open TauCeti.UpperHalfPlane
 
 variable (z : ℍ)
 
-/-- **The quasi-period of `1` in `ℤ z + ℤ` as a sum over rows**:
-`η(1; ℤ z + ℤ) = ∑_m ∑_n (m z + n)⁻²`, the outer sum over `m ∈ ℤ` converging absolutely. -/
+/-- *The quasi-period of $`1` in $`\mathbb{Z} z + \mathbb{Z}` as a sum over rows*:
+$`\eta(1; \mathbb{Z} z + \mathbb{Z}) = \sum_m \sum_n (m z + n)^{-2}`, the outer sum over
+$`m \in \mathbb{Z}` converging absolutely.
+-/
 theorem hasSum_quasiPeriod_ω₂_periodPair :
     HasSum (fun m : ℤ ↦ rowSum (m * z))
       (z.periodPair.quasiPeriod ⟨_, z.periodPair.ω₂_mem_lattice⟩) := by
@@ -102,8 +122,8 @@ theorem hasSum_quasiPeriod_ω₂_periodPair :
     π * (z.periodPair.ω₁ / 2 - m * z) + π by ring, cot_add_pi]
   ring
 
-/-- **The quasi-period of `1` in `ℤ z + ℤ` is the Eisenstein series `G₂(z)`** of Mathlib's
-`EisensteinSeries.G2`. -/
+/-- *The quasi-period of $`1` in $`\mathbb{Z} z + \mathbb{Z}` is the Eisenstein series $`G_2(z)`* of
+Mathlib's {name}`EisensteinSeries.G2`. -/
 theorem quasiPeriod_ω₂_periodPair :
     z.periodPair.quasiPeriod ⟨_, z.periodPair.ω₂_mem_lattice⟩ = EisensteinSeries.G2 z := by
   have h : HasSum (EisensteinSeries.e2Summand · z)
@@ -112,7 +132,8 @@ theorem quasiPeriod_ω₂_periodPair :
       simp [EisensteinSeries.e2Summand, EisensteinSeries.eisSummand, rowSum_def, one_div]
   rw [EisensteinSeries.G2, tsum_eq_of_summable_unconditional h.summable, h.tsum_eq]
 
-/-- **The Legendre relation for `ℤ z + ℤ`**: `η(z; ℤ z + ℤ) = z η(1; ℤ z + ℤ) - 2π i`. -/
+/-- *The Legendre relation for $`\mathbb{Z} z + \mathbb{Z}`*:
+$`\eta(z; \mathbb{Z} z + \mathbb{Z}) = z \eta(1; \mathbb{Z} z + \mathbb{Z}) - 2\pi i`. -/
 theorem quasiPeriod_ω₁_periodPair :
     z.periodPair.quasiPeriod ⟨_, z.periodPair.ω₁_mem_lattice⟩ =
       z * z.periodPair.quasiPeriod ⟨_, z.periodPair.ω₂_mem_lattice⟩ - 2 * π * Complex.I := by
@@ -135,7 +156,8 @@ end UpperHalfPlane
 
 namespace PeriodPair
 
-/-- The Legendre determinant `η(ω₁) ω₂ - η(ω₂) ω₁` is unchanged by rescaling the periods. -/
+/-- The Legendre determinant $`\eta(\omega_1) \omega_2 - \eta(\omega_2) \omega_1` is unchanged by
+rescaling the periods. -/
 private theorem quasiPeriod_legendre_smul (L : PeriodPair) (c : ℂˣ) :
     (c • L).quasiPeriod ⟨_, (c • L).ω₁_mem_lattice⟩ * (c • L).ω₂ -
         (c • L).quasiPeriod ⟨_, (c • L).ω₂_mem_lattice⟩ * (c • L).ω₁ =
@@ -147,8 +169,8 @@ private theorem quasiPeriod_legendre_smul (L : PeriodPair) (c : ℂˣ) :
   rw [h₁, h₂, quasiPeriod_smul, quasiPeriod_smul, smul_ω₁, smul_ω₂]
   field_simp
 
-/-- **Legendre's relation**, negative orientation: if `Im(ω₂ / ω₁) < 0`, then
-`η(ω₁) ω₂ - η(ω₂) ω₁ = -2π i`. -/
+/-- *Legendre's relation*, negative orientation: if $`\operatorname{Im}(\omega_2 / \omega_1) < 0`,
+then $`\eta(\omega_1) \omega_2 - \eta(\omega_2) \omega_1 = -2\pi i`. -/
 theorem quasiPeriod_legendre_of_im_neg (L : PeriodPair) (h : (L.ω₂ / L.ω₁).im < 0) :
     L.quasiPeriod ⟨_, L.ω₁_mem_lattice⟩ * L.ω₂ - L.quasiPeriod ⟨_, L.ω₂_mem_lattice⟩ * L.ω₁ =
       -(2 * π * I) := by
@@ -163,7 +185,8 @@ theorem quasiPeriod_legendre_of_im_neg (L : PeriodPair) (h : (L.ω₂ / L.ω₁)
   simp only [UpperHalfPlane.periodPair_ω₁, UpperHalfPlane.periodPair_ω₂]
   ring
 
-/-- **Legendre's relation**: if `Im(ω₂ / ω₁) > 0`, then `η(ω₁) ω₂ - η(ω₂) ω₁ = 2π i`. -/
+/-- *Legendre's relation*: if $`\operatorname{Im}(\omega_2 / \omega_1) > 0`, then
+$`\eta(\omega_1) \omega_2 - \eta(\omega_2) \omega_1 = 2\pi i`. -/
 theorem quasiPeriod_legendre (L : PeriodPair) (h : 0 < (L.ω₂ / L.ω₁).im) :
     L.quasiPeriod ⟨_, L.ω₁_mem_lattice⟩ * L.ω₂ - L.quasiPeriod ⟨_, L.ω₂_mem_lattice⟩ * L.ω₁ =
       2 * π * I := by
@@ -187,8 +210,9 @@ theorem quasiPeriod_legendre (L : PeriodPair) (h : 0 < (L.ω₂ / L.ω₁).im) :
   rw [e₁, e₂, ← hω₁, ← hω₂]
   linear_combination -key
 
-/-- **The Legendre form in coordinates**: if `l = a ω₁ + b ω₂` and `m = c ω₁ + d ω₂`, then
-`η(l) m - η(m) l = (a d - b c) (η(ω₁) ω₂ - η(ω₂) ω₁)`. -/
+/-- *The Legendre form in coordinates*: if $`l = a \omega_1 + b \omega_2` and
+$`m = c \omega_1 + d \omega_2`, then
+$`\eta(l) m - \eta(m) l = (a d - b c) (\eta(\omega_1) \omega_2 - \eta(\omega_2) \omega_1)`. -/
 theorem quasiPeriod_mul_sub_quasiPeriod_mul (L : PeriodPair) (l m : L.lattice) {a b c d : ℤ}
     (hl : a * L.ω₁ + b * L.ω₂ = l) (hm : c * L.ω₁ + d * L.ω₂ = m) :
     L.quasiPeriod l * m - L.quasiPeriod m * l =
@@ -197,8 +221,8 @@ theorem quasiPeriod_mul_sub_quasiPeriod_mul (L : PeriodPair) (l m : L.lattice) {
   rw [L.quasiPeriod_eq_intCast_mul_add l hl, L.quasiPeriod_eq_intCast_mul_add m hm, ← hl, ← hm]
   ring
 
-/-- **The Legendre form takes values in `2π i ℤ`**: `exp(η(l) m - η(m) l) = 1` for all
-`l, m ∈ Λ`. -/
+/-- *The Legendre form takes values in $`2\pi i \mathbb{Z}`*: $`\exp(\eta(l) m - \eta(m) l) = 1` for
+all $`l, m \in \Lambda`. -/
 theorem exp_quasiPeriod_mul_sub_quasiPeriod_mul (L : PeriodPair) (l m : L.lattice) :
     cexp (L.quasiPeriod l * m - L.quasiPeriod m * l) = 1 := by
   obtain ⟨a, b, hl⟩ := mem_lattice.mp l.property
@@ -239,8 +263,8 @@ theorem quasiPeriod_legendre_covolume (L : PeriodPair) :
 
 variable (L : PeriodPair)
 
-/-- The complex-linear correction to the quasi-period map of a lattice. Subtracting `s₂ l`
-from `η(l)` leaves `π conj(l) / area(ℂ/Λ)`. -/
+/-- The complex-linear correction to the quasi-period map of a lattice. Subtracting $`s_2 l`
+from $`\eta(l)` leaves $`\pi \overline{l} / \operatorname{area}(\mathbb{C}/\Lambda)`. -/
 def sigmaCorrection : ℂ :=
   (L.quasiPeriod ⟨_, L.ω₁_mem_lattice⟩ -
     (Real.pi / ZLattice.covolume L.lattice : ℝ) * conj L.ω₁) / L.ω₁
@@ -250,7 +274,8 @@ theorem sigmaCorrection_def :
     L.sigmaCorrection = (L.quasiPeriod ⟨_, L.ω₁_mem_lattice⟩ -
       (Real.pi / ZLattice.covolume L.lattice : ℝ) * conj L.ω₁) / L.ω₁ := (rfl)
 
-/-- The corrected quasi-period map is conjugate-linear, with coefficient `π / area(ℂ/Λ)`. -/
+/-- The corrected quasi-period map is conjugate-linear, with coefficient
+$`\pi / \operatorname{area}(\mathbb{C}/\Lambda)`. -/
 theorem quasiPeriod_sub_sigmaCorrection_mul (l : L.lattice) :
     L.quasiPeriod l - L.sigmaCorrection * l =
       (Real.pi / ZLattice.covolume L.lattice : ℝ) * conj (l : ℂ) := by
@@ -267,8 +292,8 @@ theorem quasiPeriod_sub_sigmaCorrection_mul (l : L.lattice) :
   simp only [map_intCast]
   linear_combination (m : ℂ) * h₁ + (n : ℂ) * h₂
 
-/-- **`ζ (t) = s₂ t + (π / A) conj(t)` at a half-period.** For `2 t ∈ Λ`, where `A` is the
-area of `ℂ / Λ`. -/
+/-- *$`\zeta(t) = s_2 t + (\pi / A) \overline{t}` at a half-period.* For $`2 t \in \Lambda`, where
+$`A` is the area of $`\mathbb{C} / \Lambda`. -/
 theorem weierstrassZeta_eq_of_two_mul_mem {t : ℂ} (h2t : 2 * t ∈ L.lattice) :
     L.weierstrassZeta t = L.sigmaCorrection * t +
       (Real.pi / ZLattice.covolume L.lattice : ℝ) * conj t := by
@@ -279,7 +304,7 @@ theorem weierstrassZeta_eq_of_two_mul_mem {t : ℂ} (h2t : 2 * t ∈ L.lattice) 
   linear_combination h / 2
 
 /-- The sigma correction is the unique coefficient making the corrected quasi-period map
-conjugate-linear with coefficient `π / area(ℂ/Λ)`. -/
+conjugate-linear with coefficient $`\pi / \operatorname{area}(\mathbb{C}/\Lambda)`. -/
 theorem eq_sigmaCorrection_iff (c : ℂ) :
     c = L.sigmaCorrection ↔ ∀ l : L.lattice,
       L.quasiPeriod l - c * l =
@@ -301,7 +326,7 @@ theorem sigmaCorrection_eq_of_lattice_eq {L L' : PeriodPair} (h : L.lattice = L'
   rw [quasiPeriod_eq_of_lattice_eq h l]
   simpa only [h] using L'.quasiPeriod_sub_sigmaCorrection_mul ⟨l, h ▸ l.property⟩
 
-/-- Rescaling the lattice by `c ∈ ℂˣ` scales the sigma correction by `c⁻²`. -/
+/-- Rescaling the lattice by $`c \in \mathbb{C}^x` scales the sigma correction by $`c^{-2}`. -/
 @[simp]
 theorem sigmaCorrection_smul (c : ℂˣ) :
     (c • L).sigmaCorrection = (c : ℂ)⁻¹ ^ 2 * L.sigmaCorrection := by

@@ -10,40 +10,50 @@ public import TauCeti.Analysis.SpecialFunctions.Airy.Zeta
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.SpecialFunctions.Airy.RayIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Ai` as the recessive solution of Airy's equation on `[0, ∞)`
+# $`\operatorname{Ai}` as the recessive solution of Airy's equation on $`[0, \infty)`
 
-On the positive real axis `Ai` is the solution of Airy's equation `w'' = x w` that decays, while
-`Bi` grows without bound. This file proves the decay, the sign and the monotonicity of `Ai` and
-`Ai′` there, an explicit exponential tail bound, and that every real solution tending to `0` at
-`+∞` is a multiple of `Ai`.
+On the positive real axis $`\operatorname{Ai}` is the solution of Airy's equation $`w'' = x w` that
+decays, while $`\operatorname{Bi}` grows without bound. This file proves the decay, the sign and the
+monotonicity of $`\operatorname{Ai}` and $`\operatorname{Ai}'` there, an explicit exponential tail
+bound, and that every real solution tending to $`0` at $`+\infty` is a multiple of
+$`\operatorname{Ai}`.
 
-The ray integrals of `Ai` (DLMF 9.5.4) have integrands of modulus `exp(−r³/3 − x r/2)` at a real
-point `x`, so `|Ai(x)| ≤ 2/(π x)` for `x > 0`, and `Ai(x) → 0` as `x → ∞`.
+The ray integrals of $`\operatorname{Ai}` (DLMF 9.5.4) have integrands of modulus
+$`\exp(-r^3/3 - x r/2)` at a real point $`x`, so $`|\operatorname{Ai}(x)| \le 2/(\pi x)` for
+$`x > 0`, and $`\operatorname{Ai}(x) \to 0` as $`x \to \infty`.
 
 ## Main results
 
-* `Real.abs_airyAi_le`: `|Ai(x)| ≤ 2/(π x)` for `x > 0`.
-* `Real.tendsto_airyAi_atTop`: `Ai(x) → 0` as `x → ∞`.
-* `Real.airyAi_pos`, `Real.deriv_airyAi_neg`, `Real.strictAntiOn_airyAi`,
-  `Real.strictMonoOn_deriv_airyAi`: on `[0, ∞)`, `Ai > 0` and `Ai′ < 0`, `Ai` is strictly
-  decreasing and `Ai′` is strictly increasing.
-* `Real.sqrt_mul_airyAi_lt_neg_deriv_airyAi`: the tail bound `√x Ai(x) < −Ai′(x)` for `x ≥ 0`.
-* `Real.strictAntiOn_exp_airyZeta_mul_airyAi`, `Real.airyAi_le_airyAi_zero_mul_exp_neg_airyZeta`:
-  `e^{ζ} Ai` is strictly decreasing on `[0, ∞)`, where `ζ = (2/3) x^{3/2}` is `Real.airyZeta`, so
-  `Ai(x) ≤ Ai(0) e^{−ζ}` there.
-* `Real.tendsto_deriv_airyAi_atTop`: `Ai′(x) → 0` as `x → ∞`.
-* `Real.exists_abs_airyAi_le_mul_exp_neg`: `|Ai(x)|` and `|Ai′(x)|` are at most `C e^{−x}` on
-  `[s, ∞)`, for a constant `C` depending on `s`.
-* `TauCeti.eq_smul_real_airyAi`: a real solution of `w'' = x w` with `w(x) → 0` as `x → ∞` is
-  `w(0) Ai(0)⁻¹ Ai`; by `TauCeti.eq_real_airy_combination` it is a combination of `Ai` and `Bi`,
-  and `Bi → ∞`.
+* {forward}`Real.abs_airyAi_le`: $`|\operatorname{Ai}(x)| \le 2/(\pi x)` for $`x > 0`.
+* {forward}`Real.tendsto_airyAi_atTop`: $`\operatorname{Ai}(x) \to 0` as $`x \to \infty`.
+* {forward}`Real.airyAi_pos`, {forward}`Real.deriv_airyAi_neg`, {forward}`Real.strictAntiOn_airyAi`,
+  {forward}`Real.strictMonoOn_deriv_airyAi`: on $`[0, \infty)`, $`\operatorname{Ai} > 0` and
+  $`\operatorname{Ai}' < 0`, $`\operatorname{Ai}` is strictly decreasing and $`\operatorname{Ai}'`
+  is strictly increasing.
+* {forward}`Real.sqrt_mul_airyAi_lt_neg_deriv_airyAi`: the tail bound
+  $`\sqrt{x} \operatorname{Ai}(x) < -\operatorname{Ai}'(x)` for $`x \ge 0`.
+* {forward}`Real.strictAntiOn_exp_airyZeta_mul_airyAi`,
+  {forward}`Real.airyAi_le_airyAi_zero_mul_exp_neg_airyZeta`: $`e^{\zeta} \operatorname{Ai}` is
+  strictly decreasing on $`[0, \infty)`, where $`\zeta = (2/3) x^{3/2}` is {name}`Real.airyZeta`, so
+  $`\operatorname{Ai}(x) \le \operatorname{Ai}(0) e^{-\zeta}` there.
+* {forward}`Real.tendsto_deriv_airyAi_atTop`: $`\operatorname{Ai}'(x) \to 0` as $`x \to \infty`.
+* {forward}`Real.exists_abs_airyAi_le_mul_exp_neg`: $`|\operatorname{Ai}(x)|` and
+  $`|\operatorname{Ai}'(x)|` are at most $`C e^{-x}` on $`[s, \infty)`, for a constant $`C`
+  depending on $`s`.
+* {forward}`TauCeti.eq_smul_real_airyAi`: a real solution of $`w'' = x w` with $`w(x) \to 0` as
+  $`x \to \infty` is $`w(0) \operatorname{Ai}(0)^{-1} \operatorname{Ai}`; by
+  {name}`TauCeti.eq_real_airy_combination` it is a combination of $`\operatorname{Ai}` and
+  $`\operatorname{Bi}`, and $`\operatorname{Bi} \to \infty`.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §§9.2, 9.5, 9.7, <https://dlmf.nist.gov/9.2>,
-  <https://dlmf.nist.gov/9.5>, <https://dlmf.nist.gov/9.7>.
+* NIST Digital Library of Mathematical Functions, §§9.2, 9.5, 9.7, {url}`https://dlmf.nist.gov/9.2`,
+  {url}`https://dlmf.nist.gov/9.5`, {url}`https://dlmf.nist.gov/9.7`.
 -/
 
 public section
@@ -55,10 +65,12 @@ open scoped Real Topology
 
 namespace TauCeti
 
-/-! ### Decay of `Ai` from its ray integrals -/
+/-! ### Decay of $`\operatorname{Ai}` from its ray integrals -/
 
-/-- On the ray through `c` with `c³ = −1` and `‖c‖ = 1`, the integrand of the ray integral of `Ai`
-at a real point `x` has modulus `exp(−r³/3 − x Re(c) r)`. -/
+/-- On the ray through {lean}`c` with $`c^3 = -1` and $`\|c\| = 1`, the integrand of the ray
+integral of $`\operatorname{Ai}` at a real point {lean}`x` has modulus
+$`\exp(-r^3/3 - x \operatorname{Re}(c) r)`.
+-/
 private theorem norm_ray_integrand {c : ℂ} (hc : c ^ 3 = -1) (hc' : ‖c‖ = 1) (x r : ℝ) :
     ‖c * cexp (((r : ℂ) * c) ^ 3 / 3 - (x : ℂ) * ((r : ℂ) * c))‖ =
       Real.exp (-(r ^ 3 / 3) - x * c.re * r) := by
@@ -67,8 +79,8 @@ private theorem norm_ray_integrand {c : ℂ} (hc : c ^ 3 = -1) (hc' : ‖c‖ = 
   simp [Complex.mul_re, ← Complex.ofReal_pow]
   ring
 
-/-- For `c³ = −1`, `‖c‖ = 1` and `Re c = 1/2`, the ray integral through `c` at `x > 0` has modulus
-at most `2/x`. -/
+/-- For $`c^3 = -1`, $`\|c\| = 1` and $`\operatorname{Re} c = 1/2`, the ray integral through
+{lean}`c` at $`x > 0` has modulus at most $`2/x`. -/
 private theorem norm_integral_ray_le {c : ℂ} (hc : c ^ 3 = -1) (hc' : ‖c‖ = 1)
     (hre : c.re = 1 / 2) {x : ℝ} (hx : 0 < x) :
     ‖∫ r in Ioi (0 : ℝ), c * cexp (((r : ℂ) * c) ^ 3 / 3 - (x : ℂ) * ((r : ℂ) * c))‖ ≤ 2 / x := by
@@ -82,7 +94,7 @@ private theorem norm_integral_ray_le {c : ℂ} (hc : c ^ 3 = -1) (hc' : ‖c‖ 
         rw [integral_exp_mul_Ioi (by linarith), mul_zero, Real.exp_zero]
         field_simp
 
-/-- `|Ai(x)| ≤ 2/(π x)` for `x > 0`. -/
+/-- $`|\operatorname{Ai}(x)| \le 2/(\pi x)` for $`x > 0`. -/
 theorem _root_.Real.abs_airyAi_le {x : ℝ} (hx : 0 < x) : |Real.airyAi x| ≤ 2 / (π * x) := by
   have hn₁ : ‖cexp (π * I / 3)‖ = 1 := by simp [Complex.norm_exp]
   have hn₂ : ‖cexp (-(π * I / 3))‖ = 1 := by simp [Complex.norm_exp]
@@ -101,7 +113,7 @@ theorem _root_.Real.abs_airyAi_le {x : ℝ} (hx : 0 < x) : |Real.airyAi x| ≤ 2
         field_simp
         ring
 
-/-- `Ai(x) → 0` as `x → ∞`. -/
+/-- $`\operatorname{Ai}(x) \to 0` as $`x \to \infty`. -/
 theorem _root_.Real.tendsto_airyAi_atTop : Tendsto Real.airyAi atTop (𝓝 0) := by
   have h : Tendsto (fun x : ℝ => 2 / (π * x)) atTop (𝓝 0) :=
     tendsto_const_nhds.div_atTop (tendsto_id.const_mul_atTop Real.pi_pos)
@@ -109,9 +121,9 @@ theorem _root_.Real.tendsto_airyAi_atTop : Tendsto Real.airyAi atTop (𝓝 0) :=
   rw [Real.norm_eq_abs]
   exact Real.abs_airyAi_le hx
 
-/-! ### Sign and monotonicity of `Ai` and `Ai′` on `[0, ∞)` -/
+/-! ### Sign and monotonicity of $`\operatorname{Ai}` and $`\operatorname{Ai}'` on $`[0, \infty)` -/
 
-/-- `Ai` has no zero on `[0, ∞)`. -/
+/-- $`\operatorname{Ai}` has no zero on $`[0, \infty)`. -/
 private theorem real_airyAi_ne_zero {x : ℝ} (hx : 0 ≤ x) : Real.airyAi x ≠ 0 := by
   set A := Real.airyAi
   have hA (y : ℝ) : HasDerivAt A (deriv A y) y := (Real.differentiable_airyAi y).hasDerivAt
@@ -155,14 +167,15 @@ private theorem real_airyAi_ne_zero {x : ℝ} (hx : 0 ≤ x) : Real.airyAi x ≠
   rw [hzero (x + 1) (by linarith), hd] at hW
   exact inv_ne_zero Real.pi_ne_zero (by linarith)
 
-/-- `Ai(x) > 0` for `x ≥ 0`. -/
+/-- $`\operatorname{Ai}(x) > 0` for $`x \ge 0`. -/
 theorem _root_.Real.airyAi_pos {x : ℝ} (hx : 0 ≤ x) : 0 < Real.airyAi x := by
   by_contra! h
   obtain ⟨y, hy, hy0⟩ := intermediate_value_Icc' hx
     Real.differentiable_airyAi.continuous.continuousOn ⟨h, realAiryAi_zero_pos.le⟩
   exact real_airyAi_ne_zero hy.1 hy0
 
-/-- `Ai′` is strictly increasing on `[0, ∞)`, where `Ai'' = x Ai > 0`. -/
+/-- $`\operatorname{Ai}'` is strictly increasing on $`[0, \infty)`, where
+$`\operatorname{Ai}'' = x \operatorname{Ai} > 0`. -/
 theorem _root_.Real.strictMonoOn_deriv_airyAi : StrictMonoOn (deriv Real.airyAi) (Ici 0) :=
   strictMonoOn_of_hasDerivWithinAt_pos (convex_Ici 0)
     (fun y _ => (Real.hasDerivAt_deriv_airyAi y).continuousAt.continuousWithinAt)
@@ -171,7 +184,7 @@ theorem _root_.Real.strictMonoOn_deriv_airyAi : StrictMonoOn (deriv Real.airyAi)
       rw [interior_Ici] at hy
       exact mul_pos hy (Real.airyAi_pos (le_of_lt hy)))
 
-/-- `Ai′(x) < 0` for `x ≥ 0`. -/
+/-- $`\operatorname{Ai}'(x) < 0` for $`x \ge 0`. -/
 theorem _root_.Real.deriv_airyAi_neg {x : ℝ} (hx : 0 ≤ x) : deriv Real.airyAi x < 0 := by
   have h := nonpos_of_monotoneOn_of_isBoundedUnder (by linarith : (0 : ℝ) ≤ x + 1)
     (fun y _ => (Real.differentiable_airyAi y).hasDerivAt)
@@ -179,7 +192,7 @@ theorem _root_.Real.deriv_airyAi_neg {x : ℝ} (hx : 0 ≤ x) : deriv Real.airyA
   exact (Real.strictMonoOn_deriv_airyAi (mem_Ici.mpr hx) (mem_Ici.mpr (by linarith))
     (by linarith)).trans_le h
 
-/-- `Ai` is strictly decreasing on `[0, ∞)`. -/
+/-- $`\operatorname{Ai}` is strictly decreasing on $`[0, \infty)`. -/
 theorem _root_.Real.strictAntiOn_airyAi : StrictAntiOn Real.airyAi (Ici 0) :=
   strictAntiOn_of_hasDerivWithinAt_neg (convex_Ici 0)
     Real.differentiable_airyAi.continuous.continuousOn
@@ -190,7 +203,8 @@ theorem _root_.Real.strictAntiOn_airyAi : StrictAntiOn Real.airyAi (Ici 0) :=
 
 /-! ### The tail bound -/
 
-/-- `e^{−ζ} (Ai′ + √x Ai)` has derivative `e^{−ζ} Ai/(2√x)` at `x > 0`. -/
+/-- $`e^{-\zeta} (\operatorname{Ai}' + \sqrt{x} \operatorname{Ai})` has derivative
+$`e^{-\zeta} \operatorname{Ai}/(2\sqrt{x})` at $`x > 0`. -/
 private theorem hasDerivAt_exp_neg_airyZeta_mul {x : ℝ} (hx : 0 < x) :
     HasDerivAt (fun t => Real.exp (-Real.airyZeta t) * (deriv Real.airyAi t + √t * Real.airyAi t))
       (Real.exp (-Real.airyZeta x) * (Real.airyAi x / (2 * √x))) x := by
@@ -201,7 +215,7 @@ private theorem hasDerivAt_exp_neg_airyZeta_mul {x : ℝ} (hx : 0 < x) :
   simp only [Pi.add_apply, Pi.mul_apply, Pi.neg_apply]
   linear_combination (-(Real.exp (-Real.airyZeta x) * Real.airyAi x)) * hxx
 
-/-- `e^{−ζ} (Ai′ + √x Ai) → 0` as `x → ∞`. -/
+/-- $`e^{-\zeta} (\operatorname{Ai}' + \sqrt{x} \operatorname{Ai}) \to 0` as $`x \to \infty`. -/
 private theorem tendsto_exp_neg_airyZeta_mul :
     Tendsto (fun t => Real.exp (-Real.airyZeta t) * (deriv Real.airyAi t + √t * Real.airyAi t))
       atTop (𝓝 0) := by
@@ -226,7 +240,7 @@ private theorem tendsto_exp_neg_airyZeta_mul :
         rw [abs_of_neg h₂]
         linarith
 
-/-- **The tail bound**: `√x Ai(x) < −Ai′(x)` for `x ≥ 0`. -/
+/-- *The tail bound*: $`\sqrt{x} \operatorname{Ai}(x) < -\operatorname{Ai}'(x)` for $`x \ge 0`. -/
 theorem _root_.Real.sqrt_mul_airyAi_lt_neg_deriv_airyAi {x : ℝ} (hx : 0 ≤ x) :
     √x * Real.airyAi x < -deriv Real.airyAi x := by
   -- `e^{−ζ} (Ai′ + √x Ai)` is strictly increasing on `[0, ∞)` with limit `0`.
@@ -250,7 +264,7 @@ theorem _root_.Real.sqrt_mul_airyAi_lt_neg_deriv_airyAi {x : ℝ} (hx : 0 ≤ x)
     neg_of_mul_neg_right (by simpa using h) (Real.exp_pos _).le
   linarith
 
-/-- `e^{ζ} Ai` is strictly decreasing on `[0, ∞)`. -/
+/-- $`e^{\zeta} \operatorname{Ai}` is strictly decreasing on $`[0, \infty)`. -/
 theorem _root_.Real.strictAntiOn_exp_airyZeta_mul_airyAi :
     StrictAntiOn (fun x => Real.exp (Real.airyZeta x) * Real.airyAi x) (Ici 0) := by
   have hd (y : ℝ) : HasDerivAt (fun x => Real.exp (Real.airyZeta x) * Real.airyAi x)
@@ -263,7 +277,7 @@ theorem _root_.Real.strictAntiOn_exp_airyZeta_mul_airyAi :
   rw [interior_Ici] at hy
   linarith [Real.sqrt_mul_airyAi_lt_neg_deriv_airyAi (le_of_lt hy)]
 
-/-- `Ai(x) ≤ Ai(0) e^{−ζ}` for `x ≥ 0`. -/
+/-- $`\operatorname{Ai}(x) \le \operatorname{Ai}(0) e^{-\zeta}` for $`x \ge 0`. -/
 theorem _root_.Real.airyAi_le_airyAi_zero_mul_exp_neg_airyZeta {x : ℝ} (hx : 0 ≤ x) :
     Real.airyAi x ≤ Real.airyAi 0 * Real.exp (-Real.airyZeta x) := by
   have h := Real.strictAntiOn_exp_airyZeta_mul_airyAi.antitoneOn (mem_Ici.mpr le_rfl)
@@ -272,7 +286,8 @@ theorem _root_.Real.airyAi_le_airyAi_zero_mul_exp_neg_airyZeta {x : ℝ} (hx : 0
   rw [Real.exp_neg, ← div_eq_mul_inv, le_div_iff₀ (Real.exp_pos _)]
   simpa [mul_comm] using h
 
-/-- `−Ai′(x) ≤ Ai(x − 1)` for `x ≥ 1`, by the convexity of `Ai` on `[0, ∞)`. -/
+/-- $`-\operatorname{Ai}'(x) \le \operatorname{Ai}(x - 1)` for $`x \ge 1`, by the convexity of
+$`\operatorname{Ai}` on $`[0, \infty)`. -/
 theorem _root_.Real.neg_deriv_airyAi_le_airyAi_sub_one {x : ℝ} (hx : 1 ≤ x) :
     -deriv Real.airyAi x ≤ Real.airyAi (x - 1) := by
   obtain ⟨ξ, hξ, h⟩ := exists_deriv_eq_slope Real.airyAi (sub_one_lt x)
@@ -283,7 +298,7 @@ theorem _root_.Real.neg_deriv_airyAi_le_airyAi_sub_one {x : ℝ} (hx : 1 ≤ x) 
   rw [h, sub_sub_cancel, div_one] at hmono
   linarith [Real.airyAi_pos (by linarith : 0 ≤ x)]
 
-/-- `Ai′(x) → 0` as `x → ∞`. -/
+/-- $`\operatorname{Ai}'(x) \to 0` as $`x \to \infty`. -/
 theorem _root_.Real.tendsto_deriv_airyAi_atTop : Tendsto (deriv Real.airyAi) atTop (𝓝 0) := by
   have h : Tendsto (fun x ↦ -Real.airyAi (x - 1)) atTop (𝓝 0) := by
     simpa [sub_eq_add_neg] using (Real.tendsto_airyAi_atTop.comp
@@ -293,8 +308,8 @@ theorem _root_.Real.tendsto_deriv_airyAi_atTop : Tendsto (deriv Real.airyAi) atT
     linarith [Real.neg_deriv_airyAi_le_airyAi_sub_one hx]
   · filter_upwards [eventually_ge_atTop 0] with x hx using (Real.deriv_airyAi_neg hx).le
 
-/-- On every half-line `[s, ∞)`, `|Ai(x)|` and `|Ai′(x)|` are at most `C e^{−x}` for a constant
-`C` depending on `s`. -/
+/-- On every half-line $`[s, \infty)`, $`|\operatorname{Ai}(x)|` and $`|\operatorname{Ai}'(x)|` are
+at most $`C e^{-x}` for a constant $`C` depending on {lean}`s`. -/
 theorem _root_.Real.exists_abs_airyAi_le_mul_exp_neg (s : ℝ) :
     ∃ C, ∀ x, s ≤ x → |Real.airyAi x| ≤ C * Real.exp (-x) ∧
       |deriv Real.airyAi x| ≤ C * Real.exp (-x) := by
@@ -343,8 +358,9 @@ theorem _root_.Real.exists_abs_airyAi_le_mul_exp_neg (s : ℝ) :
 
 /-! ### The recessive solution -/
 
-/-- **`Ai` is the recessive solution**: a real solution of Airy's equation `w'' = x w` that tends
-to `0` at `+∞` is `w(0) Ai(0)⁻¹ Ai`. -/
+/-- *$`\operatorname{Ai}` is the recessive solution*: a real solution of Airy's equation
+$`w'' = x w` that tends to $`0` at $`+\infty` is
+$`w(0) \operatorname{Ai}(0)^{-1} \operatorname{Ai}`. -/
 theorem eq_smul_real_airyAi {w : ℝ → ℝ} (hw : Differentiable ℝ w)
     (hw' : ∀ x, HasDerivAt (deriv w) (x * w x) x) (hlim : Tendsto w atTop (𝓝 0)) :
     w = (w 0 / Real.airyAi 0) • Real.airyAi := by

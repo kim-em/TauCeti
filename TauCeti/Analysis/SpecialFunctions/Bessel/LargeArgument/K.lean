@@ -10,37 +10,41 @@ public import TauCeti.Analysis.SpecialFunctions.SchlafliIntegral.Amplitude
 import TauCeti.Analysis.Complex.Sector.Bounds
 import TauCeti.Analysis.LaplaceTransform.BinomialKernel
 import TauCeti.Analysis.SpecialFunctions.Bessel.K.Laplace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hankel's expansion of `K_ν` for large argument
+# Hankel's expansion of $`K_{\nu}` for large argument
 
-For every complex order `ν`, every `N` and every `δ > 0`, as `z → ∞` in `|arg z| ≤ π - δ`,
+For every complex order $`\nu`, every $`N` and every $`\delta > 0`, as $`z \to \infty` in
+$`|\arg z| \le \pi - \delta`,
 
-`K_ν(z) = (π/(2z))^{1/2} e^{-z} (∑_{k < N} a_k(ν) z^{-k} + O(|z|^{-N}))`
+$`K_{\nu}(z) = (\pi/(2z))^{1/2} e^{-z} (\sum_{k < N} a_k(\nu) z^{-k} + O(|z|^{-N}))`
 
 (DLMF 10.40.2), with Hankel's coefficients
 
-`a_k(ν) = (1/2 - ν)_k (1/2 + ν)_k / ((-2)^k k!)`
+$`a_k(\nu) = (1/2 - \nu)_k (1/2 + \nu)_k / ((-2)^k k!)`
 
-(DLMF 10.17.1, `TauCeti.hankelCoeff`), which are also those of the expansions of the Hankel
-functions. They are even in `ν`, and vanish for `k > n` when `ν = n + 1/2`, where the expansion is
-a finite closed form.
+(DLMF 10.17.1, {name}`TauCeti.hankelCoeff`), which are also those of the expansions of the Hankel
+functions. They are even in $`\nu`, and vanish for $`k > n` when $`\nu = n + 1/2`, where the
+expansion is a finite closed form.
 
-For `Re ν > -1/2` the expansion is that of the Laplace integral of `K_ν`
-(`Complex.besselK_eq_integral_one_add_div`), whose kernel is a binomial. The remaining orders
-follow from `K_{-ν} = K_ν`.
+For $`\operatorname{Re} \nu > -1/2` the expansion is that of the Laplace integral of $`K_{\nu}`
+({name}`Complex.besselK_eq_integral_one_add_div`), whose kernel is a binomial. The remaining orders
+follow from $`K_{-\nu} = K_{\nu}`.
 
 ## Main results
 
-* `Complex.isBigO_besselK_sub_sum`: the expansion.
+* {forward}`Complex.isBigO_besselK_sub_sum`: the expansion.
 
 ## References
 
-* F. W. J. Olver, *Asymptotics and Special Functions*, A K Peters, 1997, Chapter 7, (8.04),
+* F. W. J. Olver, _Asymptotics and Special Functions_, A K Peters, 1997, Chapter 7, (8.04),
   p. 250.
-* N. M. Temme, *Special Functions*, Wiley, 1996, (9.48)–(9.51), pp. 238–239.
-* *NIST Digital Library of Mathematical Functions*, 10.17.1 and 10.40.2,
-  <https://dlmf.nist.gov/10.17>, <https://dlmf.nist.gov/10.40>.
+* N. M. Temme, _Special Functions_, Wiley, 1996, (9.48)–(9.51), pp. 238–239.
+* _NIST Digital Library of Mathematical Functions_, 10.17.1 and 10.40.2,
+  {url}`https://dlmf.nist.gov/10.17`, {url}`https://dlmf.nist.gov/10.40`.
 -/
 
 public section
@@ -52,7 +56,7 @@ namespace Complex
 
 /-! ### The expansion -/
 
-/-- The prefactor `(π/(2z))^{1/2} e^{-z}` is `O(|e^{-z}| |z|^{-1/2})`. -/
+/-- The prefactor $`(\pi/(2z))^{1/2} e^{-z}` is $`O(|e^{-z}| |z|^{-1/2})`. -/
 private theorem isBigO_prefactor (l : Filter ℂ) :
     (fun z : ℂ ↦ (π / (2 * z)) ^ (1 / 2 : ℂ) * cexp (-z)) =O[l]
       fun z ↦ ‖cexp (-z)‖ * ‖z‖ ^ (-(1 / 2) : ℝ) := by
@@ -67,7 +71,7 @@ private theorem isBigO_prefactor (l : Filter ℂ) :
   rw [norm_mul, h, norm_mul, norm_norm, Real.norm_of_nonneg (by positivity)]
   exact le_of_eq (by ring)
 
-/-- Hankel's expansion of `K_ν` when the Laplace integral converges. -/
+/-- Hankel's expansion of $`K_{\nu}` when the Laplace integral converges. -/
 private theorem isBigO_besselK_sub_sum_of_neg_half_lt {ν : ℂ} (hν : -(1 / 2) < ν.re) {δ : ℝ}
     (hδ : 0 < δ) (N : ℕ) :
     (fun z ↦ besselK ν z - (π / (2 * z)) ^ (1 / 2 : ℂ) * cexp (-z) *
@@ -108,9 +112,10 @@ private theorem isBigO_besselK_sub_sum_of_neg_half_lt {ν : ℂ} (hν : -(1 / 2)
     congr 2
     ring
 
-/-- **Hankel's expansion of `K_ν`** (DLMF 10.40.2): for every complex order `ν`, every `δ > 0` and
-every `N`, as `z → ∞` in `|arg z| ≤ π - δ`,
-`K_ν(z) - (π/(2z))^{1/2} e^{-z} ∑_{k < N} a_k(ν) z^{-k} = O(|e^{-z}| |z|^{-N - 1/2})`. -/
+/-- *Hankel's expansion of $`K_{\nu}`* (DLMF 10.40.2): for every complex order {lean}`ν`, every
+$`\delta > 0` and every {lean}`N`, as $`z \to \infty` in $`|\arg z| \le \pi - \delta`,
+$`K_{\nu}(z) - (\pi/(2z))^{1/2} e^{-z} \sum_{k < N} a_k(\nu) z^{-k} = O(|e^{-z}| |z|^{-N - 1/2})`.
+-/
 theorem isBigO_besselK_sub_sum (ν : ℂ) {δ : ℝ} (hδ : 0 < δ) (N : ℕ) :
     (fun z ↦ besselK ν z - (π / (2 * z)) ^ (1 / 2 : ℂ) * cexp (-z) *
         ∑ k ∈ Finset.range N, hankelCoeff ν k / z ^ k)

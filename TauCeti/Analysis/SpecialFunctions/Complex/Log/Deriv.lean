@@ -11,28 +11,35 @@ import Mathlib.Analysis.Calculus.ContDiff.RestrictScalars
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 import TauCeti.Analysis.Complex.IteratedDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of the complex logarithm
 
 This file records the derivative of a logarithm with a scaled argument on its slit domain, the
-holomorphy of the branch `log z₀ + log (t / z₀)` of the logarithm at `z₀ ≠ 0`, the
-first two derivatives of `u * log` on `Complex.slitPlane`, and the smoothness and higher
-derivatives along the real parameter `t : ℝ` of the shifted principal complex logarithm
-`t ↦ Complex.log ((t : ℂ) + z)` whenever `(u : ℂ) + z` lies in `Complex.slitPlane`.
+holomorphy of the branch $`\log z_0 + \log (t / z_0)` of the logarithm at $`z_0 \ne 0`, the first
+two derivatives of $`u \cdot \log` on {name}`Complex.slitPlane`, and the smoothness and higher
+derivatives along the real parameter $`t : \mathbb{R}` of the shifted principal complex logarithm
+{forward_lean}`fun t : ℝ ↦ Complex.log ((t : ℂ) + z)` whenever $`(u : \mathbb{C}) + z` lies in
+{name}`Complex.slitPlane`.
 
 ## Main results
 
-* `Complex.hasDerivAt_log_div_const`: the derivative of `w ↦ log (w / c)` is `z⁻¹` on the
-  resulting slit domain.
-* `Complex.contDiffAt_log_add_log_div`: the branch `t ↦ log z₀ + log (t / z₀)` of the logarithm
-  is holomorphic at `z₀ ≠ 0`.
-* `Complex.deriv_mul_log`, `Complex.deriv_deriv_mul_log`: at a point of `Complex.slitPlane`, the
-  first two derivatives of `u * log` are `u' log + u / z` and `u'' log + 2 u' / z - u / z²`.
-* `Complex.contDiffAt_log_ofReal_add`: arbitrary-order real smoothness of `t ↦ Complex.log (t + z)`
-  at `u : ℝ` when `(u : ℂ) + z ∈ Complex.slitPlane`.
-* `Complex.iteratedDeriv_log_ofReal_add`: for `k ≥ 1` and `(u : ℂ) + z ∈ Complex.slitPlane`,
-  `iteratedDeriv k (fun t : ℝ ↦ Complex.log ((t : ℂ) + z)) u = (-1)^(k - 1) * (k - 1)! / (u + z)^k`.
+* {forward}`Complex.hasDerivAt_log_div_const`: the derivative of $`w \mapsto \log (w / c)` is
+  $`z^{-1}` on the resulting slit domain.
+* {forward}`Complex.contDiffAt_log_add_log_div`: the branch $`t \mapsto \log z_0 + \log (t / z_0)`
+  of the logarithm is holomorphic at $`z_0 \ne 0`.
+* {forward}`Complex.deriv_mul_log`, {forward}`Complex.deriv_deriv_mul_log`: at a point of
+  {name}`Complex.slitPlane`, the first two derivatives of $`u \cdot \log` are $`u' \log + u / z` and
+  $`u'' \log + 2 u' / z - u / z^2`.
+* {forward}`Complex.contDiffAt_log_ofReal_add`: arbitrary-order real smoothness of
+  {forward_lean}`fun t : ℝ ↦ Complex.log (t + z)` at $`u : \mathbb{R}` when
+  {forward_lean}`(u : ℂ) + z ∈ Complex.slitPlane`.
+* {forward}`Complex.iteratedDeriv_log_ofReal_add`: for $`k \ge 1` and
+  {forward_lean}`(u : ℂ) + z ∈ Complex.slitPlane`,
+  $`\operatorname{iteratedDeriv}(k, t \mapsto \log((t : \mathbb{C}) + z))(u) = (-1)^{k - 1} (k - 1)! / (u + z)^k`.
 -/
 
 public section
@@ -42,7 +49,7 @@ open scoped ContDiff Nat
 
 namespace Complex
 
-/-- The derivative of the logarithm of `z / c` is `z⁻¹` on the resulting slit domain. -/
+/-- The derivative of the logarithm of $`z / c` is $`z^{-1}` on the resulting slit domain. -/
 theorem hasDerivAt_log_div_const (z : ℂ) {c : ℂ} (hz : z / c ∈ slitPlane) :
     HasDerivAt (fun w : ℂ ↦ log (w / c)) z⁻¹ z := by
   obtain ⟨hz0, hc⟩ := div_ne_zero_iff.mp (slitPlane_ne_zero hz)
@@ -51,22 +58,24 @@ theorem hasDerivAt_log_div_const (z : ℂ) {c : ℂ} (hz : z / c ∈ slitPlane) 
   convert h.clog hz using 1
   field_simp [hc, hz0]
 
-/-- The branch `t ↦ log z₀ + log (t / z₀)` of the logarithm is holomorphic, of every order, at
-`z₀ ≠ 0`, even when `z₀` lies on the branch cut of the principal logarithm. It is a logarithm of
-every `t ≠ 0` (`Complex.exp_log_add_log_div`). -/
+/-- The branch $`t \mapsto \log z_0 + \log (t / z_0)` of the logarithm is holomorphic, of every
+order, at $`z_0 \ne 0`, even when {lean}`z₀` lies on the branch cut of the principal logarithm. It
+is a logarithm of every $`t \ne 0`
+({name (scope := "TauCeti.Analysis.SpecialFunctions.Exp.Periodic")}`Complex.exp_log_add_log_div`).
+-/
 theorem contDiffAt_log_add_log_div {z₀ : ℂ} (hz₀ : z₀ ≠ 0) {n : WithTop ℕ∞} :
     ContDiffAt ℂ n (fun t ↦ log z₀ + log (t / z₀)) z₀ :=
   contDiffAt_const.add <| (contDiffAt_log (by simp [hz₀])).comp z₀
     (contDiff_id.div_const z₀).contDiffAt
 
-/-- At a point `z` of the slit plane at which `u` is differentiable, the derivative of `u * log`
-is `u' log + u / z`. -/
+/-- At a point {lean}`z` of the slit plane at which {lean}`u` is differentiable, the derivative of
+$`u \cdot \log` is $`u' \log + u / z`. -/
 theorem deriv_mul_log {u : ℂ → ℂ} {z : ℂ} (hu : DifferentiableAt ℂ u z) (hz : z ∈ slitPlane) :
     deriv (fun y ↦ u y * log y) z = deriv u z * log z + u z * z⁻¹ :=
   (hu.hasDerivAt.mul (hasDerivAt_log hz)).deriv
 
-/-- At a point `z` of the slit plane near which `u` is differentiable and at which `u'` is
-differentiable, the second derivative of `u * log` is `u'' log + 2 u' / z - u / z²`. -/
+/-- At a point {lean}`z` of the slit plane near which {lean}`u` is differentiable and at which $`u'`
+is differentiable, the second derivative of $`u \cdot \log` is $`u'' \log + 2 u' / z - u / z^2`. -/
 theorem deriv_deriv_mul_log {u : ℂ → ℂ} {z : ℂ} (hu : ∀ᶠ y in 𝓝 z, DifferentiableAt ℂ u y)
     (hu' : DifferentiableAt ℂ (deriv u) z) (hz : z ∈ slitPlane) :
     deriv (deriv fun y ↦ u y * log y) z =
@@ -78,8 +87,8 @@ theorem deriv_deriv_mul_log {u : ℂ → ℂ} {z : ℂ} (hu : ∀ᶠ y in 𝓝 z
   rw [hev.deriv_eq, hd.deriv]
   ring
 
-/-- For `(u : ℂ) + z ∈ Complex.slitPlane`, the shifted principal logarithm `t ↦ log (t + z)` is
-smooth of arbitrary order at `u : ℝ`. -/
+/-- For {lean}`(u : ℂ) + z ∈ Complex.slitPlane`, the shifted principal logarithm
+$`t \mapsto \log (t + z)` is smooth of arbitrary order at $`u : \mathbb{R}`. -/
 theorem contDiffAt_log_ofReal_add {u : ℝ} {z : ℂ} (h : (u : ℂ) + z ∈ slitPlane)
     (n : WithTop ℕ∞) :
     ContDiffAt ℝ n (fun t : ℝ ↦ log ((t : ℂ) + z)) u := by
@@ -87,8 +96,8 @@ theorem contDiffAt_log_ofReal_add {u : ℝ} {z : ℂ} (h : (u : ℂ) + z ∈ sli
     ofRealCLM.contDiff.contDiffAt.add contDiffAt_const
   exact ((contDiffAt_log h).restrict_scalars ℝ).comp u hlin
 
-/-- For `k ≥ 1` and `(u : ℂ) + z ∈ Complex.slitPlane`, the `k`-th derivative of `t ↦ log (t + z)`
-at `u : ℝ` is `(-1) ^ (k - 1) * (k - 1)! / (u + z) ^ k`. -/
+/-- For $`k \ge 1` and {lean}`(u : ℂ) + z ∈ Complex.slitPlane`, the {lean}`k`-th derivative of
+$`t \mapsto \log (t + z)` at $`u : \mathbb{R}` is $`(-1)^{k - 1} \cdot (k - 1)! / (u + z)^k`. -/
 theorem iteratedDeriv_log_ofReal_add {k : ℕ} (hk : 1 ≤ k) {u : ℝ} {z : ℂ}
     (h : (u : ℂ) + z ∈ slitPlane) :
     iteratedDeriv k (fun t : ℝ ↦ log ((t : ℂ) + z)) u =

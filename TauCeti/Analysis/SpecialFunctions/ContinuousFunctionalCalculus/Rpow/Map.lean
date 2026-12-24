@@ -9,21 +9,26 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic
 public import Mathlib.Analysis.CStarAlgebra.Hom
 public import Mathlib.Analysis.CStarAlgebra.Spectrum
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Real powers under injective `⋆`-homomorphisms of `C⋆`-algebras
+# Real powers under injective $`\star`-homomorphisms of $`C^\star`-algebras
 
-An injective unital `⋆`-homomorphism `φ : A → B` of unital `C⋆`-algebras commutes with the
-continuous functional calculus, so it commutes with real powers: `φ (a ^ y) = φ a ^ y` for every
-`a` (`StarAlgHomClass.map_rpow`). No hypothesis on `a` is needed: when `a` is not positive, or the
-power is not continuous on its spectrum, both sides are the junk value `0`, since `φ` preserves and
-reflects the order (`NonUnitalStarAlgHom.map_le_map_iff`) and preserves the spectrum of
-self-adjoint elements (`IsSelfAdjoint.map_spectrum_real`). Likewise `φ a` is strictly positive
-exactly when `a` is (`StarAlgHomClass.isStrictlyPositive_map_iff`).
+An injective unital $`\star`-homomorphism $`\varphi : A \to B` of unital $`C^\star`-algebras
+commutes with the continuous functional calculus, so it commutes with real powers:
+$`\varphi (a^y) = \varphi a^y` for every $`a` ({forward}`StarAlgHomClass.map_rpow`). No hypothesis
+on $`a` is needed: when $`a` is not positive, or the power is not continuous on its spectrum, both
+sides are the junk value $`0`, since $`\varphi` preserves and reflects the order
+({name}`NonUnitalStarAlgHom.map_le_map_iff`) and preserves the spectrum of self-adjoint elements
+({name}`IsSelfAdjoint.map_spectrum_real`). Likewise $`\varphi a` is strictly positive exactly when
+$`a` is ({forward}`StarAlgHomClass.isStrictlyPositive_map_iff`).
 
-The typical example is conjugation `T ↦ U T U⁻¹` by a unitary `U : H ≃ₗᵢ[ℂ] K` between Hilbert
-spaces (`LinearIsometryEquiv.conjStarAlgEquiv`), which reads an operator on `H` in an orthonormal
-frame of `K`.
+The typical example is conjugation $`T \mapsto U T U^{-1}` by a unitary $`U`, a linear isometric
+equivalence from $`H` to $`K` over $`\mathbb{C}`, between Hilbert spaces
+({name (scope := "Mathlib.Analysis.InnerProductSpace.Adjoint")}`LinearIsometryEquiv.conjStarAlgEquiv`),
+which reads an operator on $`H` in an orthonormal frame of $`K`.
 -/
 
 public section
@@ -37,7 +42,8 @@ variable {F A B : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [AlgHomClass F ℂ A B] [StarHomClass F A B] (φ : F) (hφ : Function.Injective φ)
 include hφ
 
-/-- An injective unital `⋆`-homomorphism of unital `C⋆`-algebras commutes with real powers. -/
+/-- An injective unital $`\star`-homomorphism of unital $`C^\star`-algebras commutes with real
+powers. -/
 theorem map_rpow (a : A) (y : ℝ) : φ (a ^ y) = φ a ^ y := by
   rw [CFC.rpow_def, CFC.rpow_def]
   by_cases ha : 0 ≤ a
@@ -52,8 +58,8 @@ theorem map_rpow (a : A) (y : ℝ) : φ (a ^ y) = φ a ^ y := by
       rwa [← map_zero φ, NonUnitalStarAlgHom.map_le_map_iff φ hφ]
     rw [cfc_apply_of_not_predicate a ha, cfc_apply_of_not_predicate _ hφa, map_zero]
 
-/-- An injective unital `⋆`-homomorphism of unital `C⋆`-algebras preserves and reflects strict
-positivity. -/
+/-- An injective unital $`\star`-homomorphism of unital $`C^\star`-algebras preserves and reflects
+strict positivity. -/
 theorem isStrictlyPositive_map_iff {a : A} : IsStrictlyPositive (φ a) ↔ IsStrictlyPositive a := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · have ha : 0 ≤ a := by

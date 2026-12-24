@@ -17,35 +17,37 @@ set_option doc.verso true
 /-!
 # Polynomial classes in $`W^{k,p}(\Omega)` and the quotient by them
 
-For an open set `Ω ⊆ EuclideanSpace ℝ ι`, the *polynomial classes of degree at most $`m`*
-`TauCeti.Wkp.polynomialClasses k m` form the subspace of $`W^{k,p}(\Omega)` whose values agree
-almost everywhere on $`\Omega` with a polynomial function in
-{forward_lean}`TauCeti.polynomialsDegLE ι m`. They are the functions that polynomial approximation
-estimates of Bramble–Hilbert type subtract. Every seminorm $`|\cdot|_{j,p}` with $`m < j \le k`
-vanishes on them ({forward}`TauCeti.Wkp.seminorm_eq_zero_of_mem_polynomialClasses`) and is unchanged
-by subtracting them ({forward}`TauCeti.Wkp.seminorm_sub_of_mem_polynomialClasses`). On a
-preconnected domain the polynomial classes of degree at most $`m` are precisely the kernel of the
-top weak derivative on $`W^{m+1,p}(\Omega)` ({forward}`TauCeti.Wkp.ker_iteratedGradientL`), so they
-are also exactly where the top seminorm $`|\cdot|_{m+1,p}` vanishes
-({forward}`TauCeti.Wkp.seminorm_top_eq_zero_iff`).
+For an open set $`\Omega \subseteq \operatorname{EuclideanSpace}(\mathbb{R}, \iota)`, the
+*polynomial classes of degree at most $`m`* {forward}`TauCeti.Wkp.polynomialClasses` applied to $`k`
+and $`m` form the subspace of $`W^{k,p}(\Omega)` whose values agree almost everywhere on $`\Omega`
+with a polynomial function in {forward_lean}`TauCeti.polynomialsDegLE ι m`. They are the functions
+that polynomial approximation estimates of Bramble–Hilbert type subtract. Every seminorm
+$`|\cdot|_{j,p}` with $`m < j \le k` vanishes on them
+({forward}`TauCeti.Wkp.seminorm_eq_zero_of_mem_polynomialClasses`) and is unchanged by subtracting
+them ({forward}`TauCeti.Wkp.seminorm_sub_of_mem_polynomialClasses`). On a preconnected domain the
+polynomial classes of degree at most $`m` are precisely the kernel of the top weak derivative on
+$`W^{m+1,p}(\Omega)` ({forward}`TauCeti.Wkp.ker_iteratedGradientL`), so they are also exactly where
+the top seminorm $`|\cdot|_{m+1,p}` vanishes ({forward}`TauCeti.Wkp.seminorm_top_eq_zero_iff`).
 
 On a bounded domain every polynomial function lies in $`W^{k,p}(\Omega)`, which gives the continuous
-linear map `TauCeti.Wkp.polynomialL hΩ k m : polynomialsDegLE ι m →L[ℝ] W^{k,p}(Ω)` sending a
+linear map {forward}`TauCeti.Wkp.polynomialL`
+$`\operatorname{polynomialsDegLE}(\iota, m) \to_{L[\mathbb{R}]} W^{k,p}(\Omega)` sending a
 polynomial to its Sobolev class. Its range is the subspace of polynomial classes, so that subspace
 is finite-dimensional and closed. For nonempty $`\Omega` the map is injective, so the subspace has
-dimension `(m + n).choose n` with `n = Fintype.card ι`. Boundedness cannot be dropped for the map:
-the constant $`1` is not in $`L^p(\mathbb{R}^n)` for $`p < \infty`. Nonemptiness cannot be dropped
-for injectivity, since $`W^{k,p}(\emptyset)` is the zero space. The map is continuous for the
-pointwise topology on the finite-dimensional space of bounded-degree polynomial functions; its value
-and highest weak derivative are the polynomial and its classical iterated gradient almost
-everywhere. The subspace of polynomial classes itself needs neither boundedness nor connectedness.
+dimension $`\binom{m+n}{n}` with $`n = \operatorname{Fintype.card}(\iota)`. Boundedness cannot be
+dropped for the map: the constant $`1` is not in $`L^p(\mathbb{R}^n)` for $`p < \infty`.
+Nonemptiness cannot be dropped for injectivity, since $`W^{k,p}(\emptyset)` is the zero space. The
+map is continuous for the pointwise topology on the finite-dimensional space of bounded-degree
+polynomial functions; its value and highest weak derivative are the polynomial and its classical
+iterated gradient almost everywhere. The subspace of polynomial classes itself needs neither
+boundedness nor connectedness.
 
 The quotient $`W^{m+1,p}(\Omega) / \operatorname{polynomialClasses}(m + 1, m)` carries Mathlib's
 quotient norm $`\|[u]\| = \inf_q \|u - q\|` and is complete. On a bounded domain the polynomial
 classes are closed ({forward}`TauCeti.Wkp.isClosed_polynomialClasses`), so Mathlib's
 {name}`Submodule.Quotient.normedAddCommGroup` makes the quotient a Banach space. The top seminorm
-$`|\cdot|_{m+1,p}` descends to the quotient as `TauCeti.Wkp.quotientSeminorm m`, is bounded there by
-the quotient norm, and on a preconnected domain it vanishes only at zero
+$`|\cdot|_{m+1,p}` descends to the quotient as {forward}`TauCeti.Wkp.quotientSeminorm` applied to
+$`m`, is bounded there by the quotient norm, and on a preconnected domain it vanishes only at zero
 ({forward}`TauCeti.Wkp.quotientSeminorm_eq_zero_iff`). The Deny–Lions lemma compares these two
 quantities on the quotient.
 
@@ -54,7 +56,8 @@ quantities on the quotient.
 * {forward}`TauCeti.Wkp.polynomialClasses`: the subspace of polynomial classes of degree at most
   $`m`.
 * {forward}`TauCeti.Wkp.ker_iteratedGradientL`: on a preconnected domain, the kernel of the top weak
-  derivative on $`W^{m+1,p}(\Omega)` is `polynomialClasses (m + 1) m`.
+  derivative on $`W^{m+1,p}(\Omega)` is {forward}`TauCeti.Wkp.polynomialClasses` applied to $`m + 1`
+  and $`m`.
 * {forward}`TauCeti.Wkp.seminorm_top_eq_zero_iff`: on a preconnected domain, the top seminorm
   $`|u|_{m+1,p}` vanishes exactly when $`u` is almost everywhere a polynomial of degree at most
   $`m`.
@@ -216,10 +219,10 @@ private theorem value_choose_ae (k : ℕ) {m : ℕ} (q : polynomialsDegLE ι m) 
       q.property).choose : EuclideanSpace ℝ ι → ℝ) =ᵐ[mu.restrict Omega] q :=
   (exists_value_ae_eq_of_mem_polynomialsDegLE hOmega k q.property).choose_spec
 
-/-- On a bounded domain, the *Sobolev class of a polynomial*: the continuous linear map
-`polynomialsDegLE ι m →L[ℝ] W^{k,p}(Ω)` sending a polynomial function to the element of
-$`W^{k,p}(\Omega)` it represents ({forward}`TauCeti.Wkp.value_polynomialL_ae`). The domain has the
-topology induced by pointwise convergence of functions. -/
+/-- On a bounded domain, the *Sobolev class of a polynomial*: the continuous linear map over
+$`\mathbb{R}` from {lean}`polynomialsDegLE ι m` to $`W^{k,p}(\Omega)` sending a polynomial function
+to the element of $`W^{k,p}(\Omega)` it represents ({forward}`TauCeti.Wkp.value_polynomialL_ae`).
+The domain has the topology induced by pointwise convergence of functions. -/
 def polynomialL (k m : ℕ) : polynomialsDegLE ι m →L[ℝ] Wkp mu Omega p k :=
   LinearMap.toContinuousLinearMap
     { toFun q := (exists_value_ae_eq_of_mem_polynomialsDegLE hOmega k q.property).choose
@@ -330,7 +333,7 @@ theorem finiteDimensional_polynomialClasses (k m : ℕ) :
 
 /-- On a nonempty bounded domain, the polynomial classes of degree at most {lean}`m` in
 $`n = \operatorname{card} \iota` variables form a subspace of $`W^{k,p}(\Omega)` of dimension
-`(m + n).choose n`, the number of monomials of total degree at most {lean}`m`. -/
+$`\binom{m+n}{n}`, the number of monomials of total degree at most {lean}`m`. -/
 @[simp]
 theorem finrank_polynomialClasses (hne : (Omega : Set (EuclideanSpace ℝ ι)).Nonempty)
     (k m : ℕ) :

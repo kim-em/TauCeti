@@ -15,67 +15,80 @@ import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.EvenFunctions
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.Order
 import TauCeti.FieldTheory.RatFunc.NumDenom
 import TauCeti.Topology.Codiscrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Elliptic functions are rational in `℘` and `℘'`
+# Elliptic functions are rational in {forward_lean}`℘` and {forward_lean}`℘'`
 
-Every elliptic function `f` for a period pair `L` is a rational function of the Weierstrass
-function `℘` and its derivative `℘'`: off a discrete set,
-`f = P₁(℘) / Q₁(℘) + ℘' · P₂(℘) / Q₂(℘)` for polynomials `Pᵢ`, `Qᵢ` with `Qᵢ ≠ 0`
-(`PeriodPair.IsEllipticFunction.exists_eventuallyEq_div_add_mul_div`), and one whose germ at `0`
-is even is a rational function of `℘` alone
-(`PeriodPair.IsEllipticFunction.exists_eventuallyEq_div_of_even`).
-So every elliptic function for `L` agrees, off a discrete set, with an element of the field
-generated over `ℂ` by `℘` and `℘'`.
+Every elliptic function $`f` for a period pair $`L` is a rational function of the Weierstrass
+function {forward_lean}`℘` and its derivative {forward_lean}`℘'`: off a discrete set,
+$`f = P_1(\mathcal{P}) / Q_1(\mathcal{P}) + \mathcal{P}' \cdot P_2(\mathcal{P}) / Q_2(\mathcal{P})`
+for polynomials $`P_i`, $`Q_i` with $`Q_i \ne 0`
+({forward}`PeriodPair.IsEllipticFunction.exists_eventuallyEq_div_add_mul_div`), and one whose germ
+at $`0` is even is a rational function of {forward_lean}`℘` alone
+({forward}`PeriodPair.IsEllipticFunction.exists_eventuallyEq_div_of_even`). So every elliptic
+function for $`L` agrees, off a discrete set, with an element of the field generated over
+$`\mathbb{C}` by {forward_lean}`℘` and {forward_lean}`℘'`.
 
-The proof is classical. Let `Q` be the product, over the poles `a` of an elliptic function `f`
-in the period parallelogram, of the factors `(X - ℘(a)) ^ m`, with `m` the pole order of `f` at
-`a`; the exponents add up when two poles have the same value of `℘`. Multiplying `f` by `Q(℘)`
-clears every pole of `f` off the lattice
-(`PeriodPair.IsEllipticFunction.exists_meromorphicOrderAt_mul_eval_weierstrassP_nonneg`), because
-`℘ - ℘(a)` vanishes at `a` and every pole of `f` is a lattice translate of one in the
-parallelogram. If `f` is even, so is `f · Q(℘)`, which then has poles only on the lattice and
-agrees with a polynomial `P(℘)` off a discrete set
-(`PeriodPair.IsEllipticFunction.exists_eventuallyEq_eval_weierstrassP_of_even`, from
-`PeriodPair.exists_eval_weierstrassP_of_even`); the exceptional set allows for arbitrary values
-of `f` at removable singularities. In general `f` is the sum of its even part
-`(f(z) + f(-z)) / 2` and of `℘'` times the even elliptic function `(f(z) - f(-z)) / (2 ℘'(z))`.
+The proof is classical. Let $`Q` be the product, over the poles $`a` of an elliptic function $`f` in
+the period parallelogram, of the factors $`(X - \mathcal{P}(a))^m`, with $`m` the pole order of $`f`
+at $`a`; the exponents add up when two poles have the same value of {forward_lean}`℘`. Multiplying
+$`f` by $`Q(\mathcal{P})` clears every pole of $`f` off the lattice
+({forward}`PeriodPair.IsEllipticFunction.exists_meromorphicOrderAt_mul_eval_weierstrassP_nonneg`),
+because $`\mathcal{P} - \mathcal{P}(a)` vanishes at $`a` and every pole of $`f` is a lattice
+translate of one in the parallelogram. If $`f` is even, so is $`f \cdot Q(\mathcal{P})`, which then
+has poles only on the lattice and agrees with a polynomial $`P(\mathcal{P})` off a discrete set
+({name}`PeriodPair.IsEllipticFunction.exists_eventuallyEq_eval_weierstrassP_of_even`, from
+{name}`PeriodPair.exists_eval_weierstrassP_of_even`); the exceptional set allows for arbitrary
+values of $`f` at removable singularities. In general $`f` is the sum of its even part
+$`(f(z) + f(-z)) / 2` and of {forward_lean}`℘'` times the even elliptic function
+$`(f(z) - f(-z)) / (2 \mathcal{P}'(z))`.
 
-A nonzero polynomial in `℘` vanishes only on a discrete set, since `℘` tends to infinity at its
-pole `0` (`PeriodPair.eventually_codiscrete_eval_weierstrassP_ne_zero`), and so does `℘'`, which
-has a pole of order `3` at `0` (`PeriodPair.eventually_codiscrete_derivWeierstrassP_ne_zero`).
-Equalities of meromorphic functions hold off a discrete set, as in
-`PeriodPair.IsEllipticFunction.exists_eventuallyEq_const`, since the values at poles are not
+A nonzero polynomial in {forward_lean}`℘` vanishes only on a discrete set, since {forward_lean}`℘`
+tends to infinity at its pole $`0`
+({forward}`PeriodPair.eventually_codiscrete_eval_weierstrassP_ne_zero`), and so does
+{forward_lean}`℘'`, which has a pole of order $`3` at $`0`
+({forward}`PeriodPair.eventually_codiscrete_derivWeierstrassP_ne_zero`). Equalities of meromorphic
+functions hold off a discrete set, as in
+{name}`PeriodPair.IsEllipticFunction.exists_eventuallyEq_const`, since the values at poles are not
 meaningful.
 
-For `R, S : RatFunc ℂ`, the representation `R(℘) + ℘′ S(℘)` is unique. Evaluation by
-`RatFunc.eval (RingHom.id ℂ)` divides the values of the reduced numerator and denominator.
-Thus `P / Q` evaluates to `P(℘) / Q(℘)` wherever `Q(℘) ≠ 0`. To prove uniqueness, suppose
-`R(℘) + ℘′ S(℘)` vanishes off a discrete set. Replacing `z` by `-z` reverses the sign of
-the second term, so both `R(℘)` and `S(℘)` vanish off a discrete set. Hence `R = S = 0`,
-since a nonzero rational function of `℘` vanishes only on a discrete set.
+For $`R` and $`S` of type {lean}`RatFunc ℂ`, the representation
+$`R(\mathcal{P}) + \mathcal{P}' S(\mathcal{P})` is unique. Evaluation by
+{lean}`RatFunc.eval (RingHom.id ℂ)` divides the values of the reduced numerator and denominator.
+Thus $`P / Q` evaluates to $`P(\mathcal{P}) / Q(\mathcal{P})` wherever $`Q(\mathcal{P}) \ne 0`. To
+prove uniqueness, suppose $`R(\mathcal{P}) + \mathcal{P}' S(\mathcal{P})` vanishes off a discrete
+set. Replacing $`z` by $`-z` reverses the sign of the second term, so both $`R(\mathcal{P})` and
+$`S(\mathcal{P})` vanish off a discrete set. Hence $`R = S = 0`, since a nonzero rational function
+of {forward_lean}`℘` vanishes only on a discrete set.
 
 ## Main results
 
-* `PeriodPair.IsEllipticFunction.exists_eventuallyEq_div_of_even`: an elliptic function whose germ
-  at `0` is even is `P(℘) / Q(℘)` off a discrete set.
-* `PeriodPair.IsEllipticFunction.exists_eventuallyEq_div_add_mul_div`: every elliptic function is
-  `P₁(℘) / Q₁(℘) + ℘' · P₂(℘) / Q₂(℘)` off a discrete set.
-* `PeriodPair.eventually_codiscrete_ratFunc_eval_weierstrassP_ne_zero`: a nonzero rational function
-  of `℘` vanishes only on a discrete set.
-* `PeriodPair.IsEllipticFunction.exists_ratFunc_of_even`: an even elliptic function is `R(℘)`.
-* `PeriodPair.IsEllipticFunction.exists_ratFunc`: every elliptic function is `R(℘) + ℘′ S(℘)`.
-* `PeriodPair.ratFunc_eq_zero_of_eventuallyEq_zero`: the representation `R(℘) + ℘′ S(℘)` is
-  unique.
+* {forward}`PeriodPair.IsEllipticFunction.exists_eventuallyEq_div_of_even`: an elliptic function
+  whose germ at $`0` is even is $`P(\mathcal{P}) / Q(\mathcal{P})` off a discrete set.
+* {forward}`PeriodPair.IsEllipticFunction.exists_eventuallyEq_div_add_mul_div`: every elliptic
+  function is
+  $`P_1(\mathcal{P}) / Q_1(\mathcal{P}) + \mathcal{P}' \cdot P_2(\mathcal{P}) / Q_2(\mathcal{P})`
+  off a discrete set.
+* {forward}`PeriodPair.eventually_codiscrete_ratFunc_eval_weierstrassP_ne_zero`: a nonzero rational
+  function of {forward_lean}`℘` vanishes only on a discrete set.
+* {forward}`PeriodPair.IsEllipticFunction.exists_ratFunc_of_even`: an even elliptic function is
+  $`R(\mathcal{P})`.
+* {forward}`PeriodPair.IsEllipticFunction.exists_ratFunc`: every elliptic function is
+  $`R(\mathcal{P}) + \mathcal{P}' S(\mathcal{P})`.
+* {forward}`PeriodPair.ratFunc_eq_zero_of_eventuallyEq_zero`: the representation
+  $`R(\mathcal{P}) + \mathcal{P}' S(\mathcal{P})` is unique.
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Theorem VI.3.2.
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, 4th ed., Cambridge University
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, 2nd ed., Theorem VI.3.2.
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, 4th ed., Cambridge University
   Press, 1927, §20.51, pp. 448-449.
-* E. Freitag and R. Busam, *Complex Analysis*, 2nd ed., Springer, 2009, Proposition V.3.2,
+* E. Freitag and R. Busam, _Complex Analysis_, 2nd ed., Springer, 2009, Proposition V.3.2,
   p. 269, and Theorem V.3.3, p. 270.
-* S. Lang, *Elliptic Functions*, 2nd ed., Springer GTM 112, 1987, Chapter 1, §2, Theorem 4, p. 8.
+* S. Lang, _Elliptic Functions_, 2nd ed., Springer GTM 112, 1987, Chapter 1, §2, Theorem 4, p. 8.
 -/
 
 open Filter Polynomial Set
@@ -85,8 +98,9 @@ public section
 
 namespace PeriodPair
 
-/-- A nonzero polynomial in `℘` vanishes only on a discrete set: `℘` tends to infinity at its
-pole `0`, so near `0` it avoids the finitely many roots of the polynomial. -/
+/-- A nonzero polynomial in {forward_lean}`℘` vanishes only on a discrete set: {forward_lean}`℘`
+tends to infinity at its pole $`0`, so near $`0` it avoids the finitely many roots of the
+polynomial. -/
 theorem eventually_codiscrete_eval_weierstrassP_ne_zero (L : PeriodPair) {Q : ℂ[X]} (hQ : Q ≠ 0) :
     ∀ᶠ z in codiscrete ℂ, Q.eval (L.weierstrassP z) ≠ 0 := by
   have hinf : Tendsto L.weierstrassP (𝓝[≠] 0) (Bornology.cobounded ℂ) :=
@@ -97,8 +111,8 @@ theorem eventually_codiscrete_eval_weierstrassP_ne_zero (L : PeriodPair) {Q : �
     |>.eventually_codiscrete_ne_zero
       ((hinf.mono_right (Bornology.le_cofinite ℂ)).eventually (eventually_eval_ne_zero_cofinite hQ))
 
-/-- The derivative `℘'` of the Weierstrass function vanishes only on a discrete set: it has a pole
-of order `3` at `0`, so it does not vanish near `0`. -/
+/-- The derivative {forward_lean}`℘'` of the Weierstrass function vanishes only on a discrete set:
+it has a pole of order $`3` at $`0`, so it does not vanish near $`0`. -/
 theorem eventually_codiscrete_derivWeierstrassP_ne_zero (L : PeriodPair) :
     ∀ᶠ z in codiscrete ℂ, L.derivWeierstrassP z ≠ 0 :=
   L.meromorphic_derivWeierstrassP.eventually_codiscrete_ne_zero
@@ -108,10 +122,10 @@ namespace IsEllipticFunction
 
 variable {L : PeriodPair} {f : ℂ → ℂ}
 
-/-- **Clearing the poles off the lattice.** For an elliptic function `f` there is a nonzero
-polynomial `Q` such that `f · Q(℘)` has no pole off the lattice. The proof builds `Q` from the
-poles of `f` in the period parallelogram, as the product of the factors `X - ℘(a)` over the poles
-`a`, each to the power of the pole order. -/
+/-- *Clearing the poles off the lattice.* For an elliptic function {lean}`f` there is a nonzero
+polynomial $`Q` such that $`f \cdot Q(\mathcal{P})` has no pole off the lattice. The proof builds
+$`Q` from the poles of {lean}`f` in the period parallelogram, as the product of the factors
+$`X - \mathcal{P}(a)` over the poles $`a`, each to the power of the pole order. -/
 theorem exists_meromorphicOrderAt_mul_eval_weierstrassP_nonneg (hf : L.IsEllipticFunction f) :
     ∃ Q : ℂ[X], Q ≠ 0 ∧ ∀ z ∉ L.lattice,
       0 ≤ meromorphicOrderAt (fun w ↦ f w * Q.eval (L.weierstrassP w)) z := by
@@ -163,8 +177,9 @@ theorem exists_meromorphicOrderAt_mul_eval_weierstrassP_nonneg (hf : L.IsEllipti
       _ ≤ m • analyticOrderAt g₀ z := nsmul_le_nsmul_right h₁ m
       _ ≤ _ := le_self_add
 
-/-- **Even elliptic functions are rational in `℘`.** An elliptic function whose germ at `0` is
-even is `P(℘) / Q(℘)` off a discrete set, for polynomials `P` and `Q ≠ 0`. -/
+/-- *Even elliptic functions are rational in {forward_lean}`℘`.* An elliptic function whose germ at
+$`0` is even is $`P(\mathcal{P}) / Q(\mathcal{P})` off a discrete set, for polynomials $`P` and
+$`Q \ne 0`. -/
 theorem exists_eventuallyEq_div_of_even (hf : L.IsEllipticFunction f)
     (he : ∀ᶠ z in 𝓝[≠] (0 : ℂ), f (-z) = f z) :
     ∃ P Q : ℂ[X], Q ≠ 0 ∧
@@ -177,9 +192,11 @@ theorem exists_eventuallyEq_div_of_even (hf : L.IsEllipticFunction f)
   filter_upwards [hP, L.eventually_codiscrete_eval_weierstrassP_ne_zero hQ] with z hz hQz
   rw [eq_div_iff hQz, ← hz, Pi.mul_apply]
 
-/-- **Elliptic functions are rational in `℘` and `℘'`.** Every elliptic function is
-`P₁(℘) / Q₁(℘) + ℘' · P₂(℘) / Q₂(℘)` off a discrete set, for polynomials `Pᵢ` and `Qᵢ ≠ 0`: the
-first term is its even part, and the second its odd part. -/
+/-- *Elliptic functions are rational in {forward_lean}`℘` and {forward_lean}`℘'`.* Every elliptic
+function is
+$`P_1(\mathcal{P}) / Q_1(\mathcal{P}) + \mathcal{P}' \cdot P_2(\mathcal{P}) / Q_2(\mathcal{P})` off
+a discrete set, for polynomials $`P_i` and $`Q_i \ne 0`: the first term is its even part, and the
+second its odd part. -/
 theorem exists_eventuallyEq_div_add_mul_div (hf : L.IsEllipticFunction f) :
     ∃ P₁ Q₁ P₂ Q₂ : ℂ[X], Q₁ ≠ 0 ∧ Q₂ ≠ 0 ∧ f =ᶠ[codiscrete ℂ] fun z ↦
       P₁.eval (L.weierstrassP z) / Q₁.eval (L.weierstrassP z) +
@@ -204,8 +221,8 @@ end IsEllipticFunction
 
 variable (L : PeriodPair)
 
-/-- A nonzero rational function of `℘` vanishes only on a discrete set: so do its reduced
-numerator and denominator, as polynomials in `℘`. -/
+/-- A nonzero rational function of {forward_lean}`℘` vanishes only on a discrete set: so do its
+reduced numerator and denominator, as polynomials in {forward_lean}`℘`. -/
 theorem eventually_codiscrete_ratFunc_eval_weierstrassP_ne_zero {R : RatFunc ℂ} (hR : R ≠ 0) :
     ∀ᶠ z in codiscrete ℂ, R.eval (RingHom.id ℂ) (L.weierstrassP z) ≠ 0 := by
   filter_upwards [L.eventually_codiscrete_eval_weierstrassP_ne_zero (RatFunc.num_ne_zero hR),
@@ -213,7 +230,7 @@ theorem eventually_codiscrete_ratFunc_eval_weierstrassP_ne_zero {R : RatFunc ℂ
   rw [RatFunc.eval_id_eq_div]
   exact div_ne_zero h₁ h₂
 
-/-- A rational function of `℘` that vanishes off a discrete set is zero. -/
+/-- A rational function of {forward_lean}`℘` that vanishes off a discrete set is zero. -/
 theorem ratFunc_eq_zero_of_eventually_eval_weierstrassP_eq_zero {R : RatFunc ℂ}
     (h : ∀ᶠ z in codiscrete ℂ, R.eval (RingHom.id ℂ) (L.weierstrassP z) = 0) : R = 0 := by
   by_contra hR
@@ -221,9 +238,9 @@ theorem ratFunc_eq_zero_of_eventually_eval_weierstrassP_eq_zero {R : RatFunc ℂ
   obtain ⟨z, hz, hz'⟩ := ((h.and hne).filter_mono (nhdsNE_le_codiscrete 0)).exists
   exact hz' hz
 
-/-- Off a discrete set, the quotient `P(℘) / Q(℘)` is the evaluation at `℘` of the rational
-function `P / Q`: for `Q ≠ 0` this holds wherever `Q(℘) ≠ 0`, and for `Q = 0` both sides are
-`0`. -/
+/-- Off a discrete set, the quotient $`P(\mathcal{P}) / Q(\mathcal{P})` is the evaluation at
+{forward_lean}`℘` of the rational function $`P / Q`: for $`Q \ne 0` this holds wherever
+$`Q(\mathcal{P}) \ne 0`, and for $`Q = 0` both sides are $`0`. -/
 private theorem eventually_eval_div_eq_ratFunc_eval (P Q : ℂ[X]) :
     ∀ᶠ z in codiscrete ℂ, P.eval (L.weierstrassP z) / Q.eval (L.weierstrassP z) =
       (algebraMap ℂ[X] (RatFunc ℂ) P / algebraMap ℂ[X] (RatFunc ℂ) Q).eval (RingHom.id ℂ)
@@ -238,18 +255,18 @@ namespace IsEllipticFunction
 
 variable {L} {f : ℂ → ℂ}
 
-/-- **Even elliptic functions are rational in `℘`** (Whittaker-Watson §20.51; Freitag-Busam
-Proposition V.3.2). An elliptic function whose germ at `0` is even agrees off a discrete set with
-`R(℘)` for a rational function `R`. -/
+/-- *Even elliptic functions are rational in {forward_lean}`℘`* (Whittaker-Watson §20.51;
+Freitag-Busam Proposition V.3.2). An elliptic function whose germ at $`0` is even agrees off a
+discrete set with $`R(\mathcal{P})` for a rational function $`R`. -/
 theorem exists_ratFunc_of_even (hf : L.IsEllipticFunction f)
     (heven : ∀ᶠ z in 𝓝[≠] (0 : ℂ), f (-z) = f z) :
     ∃ R : RatFunc ℂ, f =ᶠ[codiscrete ℂ] fun z ↦ R.eval (RingHom.id ℂ) (L.weierstrassP z) := by
   obtain ⟨P, Q, -, hPQ⟩ := hf.exists_eventuallyEq_div_of_even heven
   exact ⟨_, hPQ.trans (L.eventually_eval_div_eq_ratFunc_eval P Q)⟩
 
-/-- **The field of elliptic functions** (Whittaker-Watson §20.51; Lang, Chapter 1, Theorem 4;
+/-- *The field of elliptic functions* (Whittaker-Watson §20.51; Lang, Chapter 1, Theorem 4;
 Freitag-Busam Theorem V.3.3). Every elliptic function agrees off a discrete set with
-`R(℘) + ℘′ S(℘)` for rational functions `R` and `S`. -/
+$`R(\mathcal{P}) + \mathcal{P}' S(\mathcal{P})` for rational functions $`R` and $`S`. -/
 theorem exists_ratFunc (hf : L.IsEllipticFunction f) :
     ∃ R S : RatFunc ℂ, f =ᶠ[codiscrete ℂ] fun z ↦
       R.eval (RingHom.id ℂ) (L.weierstrassP z) +
@@ -263,8 +280,9 @@ theorem exists_ratFunc (hf : L.IsEllipticFunction f) :
 
 end IsEllipticFunction
 
-/-- **Uniqueness of the representation `R(℘) + ℘′ S(℘)`.** If `R(℘) + ℘′ S(℘)` vanishes off a
-discrete set, then `R = 0` and `S = 0`. -/
+/-- *Uniqueness of the representation $`R(\mathcal{P}) + \mathcal{P}' S(\mathcal{P})`.* If
+$`R(\mathcal{P}) + \mathcal{P}' S(\mathcal{P})` vanishes off a discrete set, then $`R = 0` and
+$`S = 0`. -/
 theorem ratFunc_eq_zero_of_eventuallyEq_zero (R S : RatFunc ℂ)
     (h : (fun z ↦ R.eval (RingHom.id ℂ) (L.weierstrassP z) +
       L.derivWeierstrassP z * S.eval (RingHom.id ℂ) (L.weierstrassP z)) =ᶠ[codiscrete ℂ] 0) :

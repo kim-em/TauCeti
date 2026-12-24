@@ -19,55 +19,57 @@ import Mathlib.RingTheory.Polynomial.Pochhammer
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Topology.Algebra.GroupWithZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits and exponential bounds for binomial coefficients
 
-For fixed `k`, the leading term of `a.choose k` is `a ^ k / k!`. This file records the
-corresponding limit when `a` and the normalizing denominator vary together: in a topological field
-of characteristic zero, if `a i / b i` converges to `x` and `(b i)⁻¹` converges to zero, then
+For fixed $`k`, the leading term of $`\binom{a}{k}` is $`a^k / k!`. This file records the
+corresponding limit when $`a` and the normalizing denominator vary together: in a topological field
+of characteristic zero, if $`a(i) / b(i)` converges to $`x` and $`(b i)^{-1}` converges to zero,
+then
 
-```text
-  (a i).choose k / (b i) ^ k → x ^ k / k!.
-```
+$$`\frac{\binom{a(i)}{k}}{b(i)^k} \to \frac{x^k}{k!}.`
 
-The statement includes boundary limits such as `x = 0`; no divergence hypothesis on `a` is
+The statement includes boundary limits such as $`x = 0`; no divergence hypothesis on $`a` is
 needed. It is useful for finite-population limits, where one of a population and its complement
 may stay bounded.
 
-For a fixed positive lower index, `n.choose k` itself tends to infinity with `n`, so limits along
-`n` can be reindexed by these binomial coefficients.
+For a fixed positive lower index, $`\binom{n}{k}` itself tends to infinity with $`n`, so limits
+along $`n` can be reindexed by these binomial coefficients.
 
-When the lower index is a sufficiently small fraction of the upper index, any fixed
-exponential rate bounds the binomial coefficient times a fixed base to the lower index. Every
-tail of the binomial sum, being at most the full sum `2 ^ n`, is at most `exp n`, and for `k ≤ p`
-the logarithm of `p.choose k` is at most `k log (e p / k)`. Combined with
-Stirling's lower bound for `k!`, the binomial coefficients of `(Y + a) ^ (k l) / k! ^ l` are at most
-`(e a / k) ^ (k l)` when `k ≤ a`.
+When the lower index is a sufficiently small fraction of the upper index, any fixed exponential rate
+bounds the binomial coefficient times a fixed base to the lower index. Every tail of the binomial
+sum, being at most the full sum $`2^n`, is at most $`\exp n`, and for $`k \le p` the logarithm of
+$`\binom{p}{k}` is at most $`k \log(e p / k)`. Combined with Stirling's lower bound for $`k!`, the
+binomial coefficients of $`(Y + a)^{k l} / k!^l` are at most $`(e a / k)^{k l}` when $`k \le a`.
 
 Comparing
-`1 - k/n` with `exp (-k/n)` bounds `n.choose k * (1 - k/n) ^ m` by `(n exp (-m/n)) ^ k / k!`,
-uniformly in `k`, as needed for dominated-convergence arguments over inclusion–exclusion sums.
+$`1 - k/n` with $`\exp (-k/n)` bounds $`\binom{n}{k} (1 - k/n)^m` by $`(n \exp (-m/n))^k / k!`,
+uniformly in $`k`, as needed for dominated-convergence arguments over inclusion–exclusion sums.
 
 ## Main results
 
-* `TauCeti.tendsto_choose_atTop` — for a fixed positive lower index, `n.choose k` tends to
-  infinity.
-* `TauCeti.tendsto_choose_div_pow_of_tendsto_div` — the normalized fixed-order binomial
+* {forward}`TauCeti.tendsto_choose_atTop` — for a fixed positive lower index, $`\binom{n}{k}` tends
+  to infinity.
+* {forward}`TauCeti.tendsto_choose_div_pow_of_tendsto_div` — the normalized fixed-order binomial
   coefficient along an asymptotically proportional sequence.
-* `TauCeti.tendsto_sqrt_choose_div_choose` — the square root of the ratio of fixed-order
-  binomial coefficients tends to `1` when their upper indices are asymptotic to the index.
-* `TauCeti.tendsto_choose_mul_div_choose_of_tendsto_div` — the resulting limit of the ratio
+* {forward}`TauCeti.tendsto_sqrt_choose_div_choose` — the square root of the ratio of fixed-order
+  binomial coefficients tends to $`1` when their upper indices are asymptotic to the index.
+* {forward}`TauCeti.tendsto_choose_mul_div_choose_of_tendsto_div` — the resulting limit of the ratio
   of products of normalized binomial coefficients, as in the hypergeometric-to-binomial limit.
-* `TauCeti.exists_pos_choose_mul_pow_le_exp` — an exponential bound for weighted binomial
+* {forward}`TauCeti.exists_pos_choose_mul_pow_le_exp` — an exponential bound for weighted binomial
   coefficients at small index ratios.
-* `TauCeti.sum_range_choose_add_le_exp` — every tail `∑_{j ≥ c} n.choose j` of the binomial sum
-  is at most `exp n`.
-* `Nat.abs_choose_mul_one_sub_div_pow_le` — `|n.choose k * (1 - k/n) ^ m|` is at most
-  `(n exp (-m/n)) ^ k / k!`.
-* `TauCeti.log_choose_le_mul_log` — the bound `log (p.choose k) ≤ k log (e p / k)` for `k ≤ p`.
-* `TauCeti.inv_factorial_pow_mul_pow_mul_choose_le` — the bound
-  `(k l choose m) a ^ (k l - m) / k! ^ l ≤ (e a / k) ^ (k l)` for `k ≤ a`.
+* {forward}`TauCeti.sum_range_choose_add_le_exp` — every tail $`\sum_{j \ge c} \binom{n}{j}` of the
+  binomial sum is at most $`\exp n`.
+* {forward}`Nat.abs_choose_mul_one_sub_div_pow_le` — $`\left|\binom{n}{k} (1 - k/n)^m\right|` is at
+  most $`(n \exp (-m/n))^k / k!`.
+* {forward}`TauCeti.log_choose_le_mul_log` — the bound $`\log \binom{p}{k} \le k \log(e p / k)` for
+  $`k \le p`.
+* {forward}`TauCeti.inv_factorial_pow_mul_pow_mul_choose_le` — the bound
+  $`\binom{k l}{m} a^{k l - m} / k!^l \le (e a / k)^{k l}` for $`k \le a`.
 -/
 
 public section
@@ -76,8 +78,8 @@ open Filter Polynomial Topology
 
 namespace TauCeti
 
-/-- For a fixed positive lower index `k`, the binomial coefficients `n.choose k` tend to infinity
-with `n`. -/
+/-- For a fixed positive lower index {lean}`k`, the binomial coefficients $`\binom{n}{k}` tend to
+infinity with $`n`. -/
 theorem tendsto_choose_atTop {k : ℕ} (hk : k ≠ 0) :
     Tendsto (fun n : ℕ ↦ n.choose k) atTop atTop := by
   obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk
@@ -108,7 +110,7 @@ theorem tendsto_choose_div_pow_of_tendsto_div {α 𝕜 : Type*} [Field 𝕜] [Ch
   ring
 
 
-/-- The square root of the ratio of fixed-order binomial coefficients tends to `1` when
+/-- The square root of the ratio of fixed-order binomial coefficients tends to $`1` when
 both upper indices are asymptotic to the natural index. -/
 theorem tendsto_sqrt_choose_div_choose {k e : ℕ → ℕ}
     (hk : Tendsto (fun l ↦ (k l : ℝ) / l) atTop (𝓝 1))
@@ -126,8 +128,8 @@ theorem tendsto_sqrt_choose_div_choose {k e : ℕ → ℕ}
   filter_upwards [eventually_ne_atTop 0] with l hl
   rw [Pi.div_apply, div_div_div_cancel_right₀ (pow_ne_zero n (Nat.cast_ne_zero.2 hl))]
 
-/-- If the marked proportion `K N / N` tends to `p`, the product of the normalized marked and
-unmarked binomial coefficients, divided by the normalized total one, tends to the corresponding
+/-- If the marked proportion $`K(N) / N` tends to {lean}`p`, the product of the normalized marked
+and unmarked binomial coefficients, divided by the normalized total one, tends to the corresponding
 ratio of limits. -/
 theorem tendsto_choose_mul_div_choose_of_tendsto_div (p : ℝ) (K : ℕ → ℕ)
     (hK : ∀ᶠ N in atTop, K N ≤ N)
@@ -163,8 +165,8 @@ theorem tendsto_choose_mul_div_choose_of_tendsto_div (p : ℝ) (K : ℕ → ℕ)
   -- Combine the three limits before identifying the normalized ratio with the mass.
   exact (hmarked.mul hunmarked).div hpopulation (by positivity)
 
-/-- For any base `B` and positive rate `a`, there is a fraction `0 < δ ≤ 1` such that
-`d.choose k * B ^ k ≤ exp (a * d)` whenever `k ≤ δ * d`. -/
+/-- For any base {lean}`B` and positive rate {lean}`a`, there is a fraction $`0 < \delta \le 1` such
+that $`\binom{d}{k} B^k \le \exp(a \cdot d)` whenever $`k \le \delta \cdot d`. -/
 theorem exists_pos_choose_mul_pow_le_exp (B : ℝ) {a : ℝ} (ha : 0 < a) :
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧ ∀ d k : ℕ, (k : ℝ) ≤ δ * d →
       (d.choose k : ℝ) * B ^ k ≤ Real.exp (a * d) := by
@@ -203,7 +205,7 @@ theorem exists_pos_choose_mul_pow_le_exp (B : ℝ) {a : ℝ} (ha : 0 < a) :
       dsimp only [r] at hbudget ⊢
       nlinarith only [hbk, hbudget]
 
-/-- The sum of the binomial coefficients `n.choose j` with `j ≥ c` is at most `exp n`. -/
+/-- The sum of the binomial coefficients $`\binom{n}{j}` with $`j \ge c` is at most $`\exp n`. -/
 theorem sum_range_choose_add_le_exp (n c : ℕ) :
     ∑ j ∈ Finset.range (n + 1 - c), (n.choose (j + c) : ℝ) ≤ Real.exp n := by
   calc _ = ∑ j ∈ Finset.Ico c (n + 1), (n.choose j : ℝ) := by
@@ -219,9 +221,10 @@ theorem sum_range_choose_add_le_exp (n c : ℕ) :
           simpa only [div_mul_cancel₀ _ hn', ← Real.exp_natCast_mul, mul_one] using
             (Real.sum_choose_le_exp_pow (d := n) (m := n) le_rfl)
 
-/-- For all natural `n`, `m` and `k`, the binomial term `C(n, k) (1 - k/n)^m` is at most
-`(n e^(-m/n))^k / k!` in absolute value. For `k ≤ n` this follows from `C(n, k) ≤ n^k / k!` and
-`1 - k/n ≤ e^(-k/n)`; for `k > n` the binomial coefficient vanishes. -/
+/-- For all natural {lean}`n`, {lean}`m` and {lean}`k`, the binomial term $`C(n, k) (1 - k/n)^m` is
+at most $`(n e^{-m/n})^k / k!` in absolute value. For $`k \le n` this follows from
+$`C(n, k) \le n^k / k!` and $`1 - k/n \le e^{-k/n}`; for $`k > n` the binomial coefficient vanishes.
+-/
 theorem _root_.Nat.abs_choose_mul_one_sub_div_pow_le (n m k : ℕ) :
     |(n.choose k : ℝ) * (1 - k / n) ^ m| ≤ (n * Real.exp (-(m / n))) ^ k / k.factorial := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -242,9 +245,9 @@ theorem _root_.Nat.abs_choose_mul_one_sub_div_pow_le (n m k : ℕ) :
   · rw [Nat.choose_eq_zero_of_lt hk, Nat.cast_zero, zero_mul, abs_zero]
     exact hbound
 
-/-- For `k ≤ p`, `log (p.choose k) ≤ k log (e p / k)`: the logarithm of
-`Real.sum_choose_le_exp_pow`, which bounds even the sum of the `p.choose i` with `i ≤ k`. For
-`k = 0` both sides vanish. -/
+/-- For $`k \le p`, $`\log \binom{p}{k} \le k \log(e p / k)`: the logarithm of
+{name}`Real.sum_choose_le_exp_pow`, which bounds even the sum of the $`\binom{p}{i}` with
+$`i \le k`. For $`k = 0` both sides vanish. -/
 theorem log_choose_le_mul_log {p k : ℕ} (hk : k ≤ p) :
     Real.log (p.choose k) ≤ k * Real.log (Real.exp 1 * p / k) := by
   have hC : (0 : ℝ) < p.choose k := by exact_mod_cast Nat.choose_pos hk
@@ -254,10 +257,10 @@ theorem log_choose_le_mul_log {p k : ℕ} (hk : k ≤ p) :
     (Real.sum_choose_le_exp_pow hk)).trans_eq ?_)
   ring
 
-/-- For `k ≤ a`, every coefficient `(k l choose m) a ^ (k l - m) / k! ^ l` of
-`(Y + a) ^ (k l) / k! ^ l` is at most `(e a / k) ^ (k l)`. This combines
-`(k l choose m) ≤ k ^ m l ^ m / m! ≤ k ^ m e ^ l` with Stirling's lower bound, which gives
-`e / k! ≤ (e / k) ^ k`. For `k = 0` the right side is `1` and the bound is trivial. -/
+/-- For $`k \le a`, every coefficient $`\binom{k l}{m} a^{k l - m} / k!^l` of
+$`(Y + a)^{k l} / k!^l` is at most $`(e a / k)^{k l}`. This combines
+$`\binom{k l}{m} \le k^m l^m / m! \le k^m e^l` with Stirling's lower bound, which gives
+$`e / k! \le (e / k)^k`. For $`k = 0` the right side is $`1` and the bound is trivial. -/
 theorem inv_factorial_pow_mul_pow_mul_choose_le {k l m : ℕ} {a : ℝ} (hka : (k : ℝ) ≤ a) :
     ((k.factorial : ℝ)⁻¹) ^ l * (a ^ (k * l - m) * ((k * l).choose m : ℝ)) ≤
       (Real.exp 1 * a / k) ^ (k * l) := by

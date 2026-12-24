@@ -11,39 +11,45 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import TauCeti.Analysis.Bochner.Gaussian.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Airy double integral against a Gaussian as a `J₀` integral
+# The Airy double integral against a Gaussian as a $`J_0` integral
 
-By the Fourier integral `Ai(x) = (2π)⁻¹ ∫ e^{i(u³/3 + x u)} du`, the square `Ai(x)²` is formally
-the double integral `(2π)⁻² ∫∫ e^{i((u³ + v³)/3 + x(u + v))} du dv`. Neither this double integral
-nor the `J₀` integral of DLMF 9.11.3,
+By the Fourier integral $`\operatorname{Ai}(x) = (2\pi)^{-1} \int e^{i(u^3/3 + x u)} \, du`, the
+square $`\operatorname{Ai}(x)^2` is formally the double integral
+$`(2\pi)^{-2} \iint e^{i((u^3 + v^3)/3 + x(u + v))} \, du \, dv`. Neither this double integral nor
+the $`J_0` integral of DLMF 9.11.3,
 
-`Ai(x)² = (4π√3)⁻¹ ∫₀^∞ J₀(t³/12 + x t) t dt`,
+$`\operatorname{Ai}(x)^2 = (4\pi\sqrt{3})^{-1} \int_0^\infty J_0(t^3/12 + x t) \, t \, dt`,
 
 converges absolutely. They can be compared after inserting the Gaussian factor
-`e^{-ε(a² + b²)}` in the coordinates `a = u + v`, `b = √3 (u - v)`, and letting `ε → 0+`.
+$`e^{-\varepsilon(a^2 + b^2)}` in the coordinates $`a = u + v`, $`b = \sqrt{3} (u - v)`, and letting
+$`\varepsilon \to 0+`.
 
-This file proves the identity for each `ε > 0`. In the coordinates `(a, b)` the phase is
-`(u³ + v³)/3 + x(u + v) = a((a² + b²)/12 + x)`, the Gaussian factor is `e^{-4ε(u² - uv + v²)}`
-and the Jacobian is `2√3`. The phase is then a plane wave in the direction `a` whose frequency
-depends only on the radius `t = √(a² + b²)`, so polar coordinates and Bessel's integral for `J₀`
-(`Complex.integral_exp_re_mul_mul_I_mul_eq_integral_besselJ`) give
+This file proves the identity for each $`\varepsilon > 0`. In the coordinates $`(a, b)` the phase is
+$`(u^3 + v^3)/3 + x(u + v) = a((a^2 + b^2)/12 + x)`, the Gaussian factor is
+$`e^{-4\varepsilon(u^2 - uv + v^2)}` and the Jacobian is $`2\sqrt{3}`. The phase is then a plane
+wave in the direction $`a` whose frequency depends only on the radius $`t = \sqrt{a^2 + b^2}`, so
+polar coordinates and Bessel's integral for $`J_0`
+({name}`Complex.integral_exp_re_mul_mul_I_mul_eq_integral_besselJ`) give
 
-`∫∫ e^{i((u³ + v³)/3 + x(u + v))} e^{-4ε(u² - uv + v²)} du dv
-  = (π/√3) ∫₀^∞ J₀(t³/12 + x t) e^{-εt²} t dt`.
+$`\iint e^{i((u^3 + v^3)/3 + x(u + v))} e^{-4\varepsilon(u^2 - uv + v^2)} \, du \, dv = (\pi/\sqrt{3}) \int_0^\infty J_0(t^3/12 + x t) e^{-\varepsilon t^2} \, t \, dt`.
 
-Multiplied by `(2π)⁻²`, the right side is the right side of DLMF 9.11.3 with the factor `e^{-εt²}`.
+Multiplied by $`(2\pi)^{-2}`, the right side is the right side of DLMF 9.11.3 with the factor
+$`e^{-\varepsilon t^2}`.
 
 ## Main results
 
-* `TauCeti.integrable_exp_cube_add_cube_mul_exp_neg`: the regularized integrand is integrable on
-  the plane.
-* `TauCeti.integral_exp_cube_add_cube_mul_exp_neg_eq_integral_besselJ`: the identity above.
+* {forward}`TauCeti.integrable_exp_cube_add_cube_mul_exp_neg`: the regularized integrand is
+  integrable on the plane.
+* {forward}`TauCeti.integral_exp_cube_add_cube_mul_exp_neg_eq_integral_besselJ`: the identity above.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §9.11(ii), <https://dlmf.nist.gov/9.11>.
+* NIST Digital Library of Mathematical Functions, §9.11(ii), {url}`https://dlmf.nist.gov/9.11`.
 -/
 
 public section
@@ -55,8 +61,8 @@ open scoped Real
 
 namespace TauCeti
 
-/-- The linear substitution `(u, v) ↦ (u + v, √3 (u - v))`, which turns the Airy phase
-`(u³ + v³)/3 + x(u + v)` into `a((a² + b²)/12 + x)`. -/
+/-- The linear substitution $`(u, v) \mapsto (u + v, \sqrt{3} (u - v))`, which turns the Airy phase
+$`(u^3 + v^3)/3 + x(u + v)` into $`a((a^2 + b^2)/12 + x)`. -/
 private def airyProductSubst : ℝ × ℝ →L[ℝ] ℝ × ℝ :=
   (ContinuousLinearMap.fst ℝ ℝ ℝ + ContinuousLinearMap.snd ℝ ℝ ℝ).prod
     (√3 • (ContinuousLinearMap.fst ℝ ℝ ℝ - ContinuousLinearMap.snd ℝ ℝ ℝ))
@@ -71,8 +77,8 @@ private theorem det_airyProductSubst : airyProductSubst.det = -(2 * √3) := by
   simp [LinearMap.toMatrix_apply, airyProductSubst_apply]
   ring
 
-/-- The integrand in polar form: the radial plane wave `e^{i Re z (|z|²/12 + x)}` against the
-Gaussian `e^{-ε|z|²}` is integrable on `ℂ`. -/
+/-- The integrand in polar form: the radial plane wave $`e^{i \operatorname{Re} z (|z|^2/12 + x)}`
+against the Gaussian $`e^{-\varepsilon|z|^2}` is integrable on $`\mathbb{C}`. -/
 private theorem integrable_exp_re_mul_mul_I_mul_exp_neg {ε : ℝ} (hε : 0 < ε) (x : ℝ) :
     Integrable fun z : ℂ => exp (z.re * ((‖z‖ ^ 2 / 12 + x : ℝ) : ℂ) * I) *
       (Real.exp (-(ε * ‖z‖ ^ 2)) : ℂ) := by
@@ -80,8 +86,8 @@ private theorem integrable_exp_re_mul_mul_I_mul_exp_neg {ε : ℝ} (hε : 0 < ε
     (ae_of_all _ fun z => le_of_eq ?_)
   rw [norm_mul, ← ofReal_mul, norm_exp_ofReal_mul_I, one_mul, ofReal_exp, ofReal_neg]
 
-/-- The Airy double integrand `e^{i((u³ + v³)/3 + x(u + v))}`, regularized by the Gaussian
-`e^{-4ε(u² - uv + v²)}`, is integrable on the plane for every `ε > 0`. -/
+/-- The Airy double integrand $`e^{i((u^3 + v^3)/3 + x(u + v))}`, regularized by the Gaussian
+$`e^{-4\varepsilon(u^2 - uv + v^2)}`, is integrable on the plane for every $`\varepsilon > 0`. -/
 theorem integrable_exp_cube_add_cube_mul_exp_neg (x : ℝ) {ε : ℝ} (hε : 0 < ε) :
     Integrable fun p : ℝ × ℝ =>
       exp ((((p.1 ^ 3 + p.2 ^ 3) / 3 + x * (p.1 + p.2) : ℝ) : ℂ) * I) *
@@ -94,8 +100,10 @@ theorem integrable_exp_cube_add_cube_mul_exp_neg (x : ℝ) {ε : ℝ} (hε : 0 <
   -- `u² - uv + v² ≥ (u² + v²)/2`, since the difference is `(u - v)²/2`.
   nlinarith [sq_nonneg (p.1 - p.2), hε]
 
-/-- The identity in the coordinates `(a, b)`: the plane wave `e^{i a((a² + b²)/12 + x)}` against
-the Gaussian `e^{-ε(a² + b²)}` integrates to `2π ∫₀^∞ J₀(t³/12 + x t) e^{-εt²} t dt`. -/
+/-- The identity in the coordinates $`(a, b)`: the plane wave $`e^{i a((a^2 + b^2)/12 + x)}` against
+the Gaussian $`e^{-\varepsilon(a^2 + b^2)}` integrates to
+$`2\pi \int_0^\infty J_0(t^3/12 + x t) e^{-\varepsilon t^2} \, t \, dt`.
+-/
 private theorem integral_exp_fst_mul_exp_neg_eq_integral_besselJ (x : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∫ q : ℝ × ℝ, exp (((q.1 * ((q.1 ^ 2 + q.2 ^ 2) / 12 + x) : ℝ) : ℂ) * I) *
         (Real.exp (-(ε * (q.1 ^ 2 + q.2 ^ 2))) : ℂ) =
@@ -125,11 +133,10 @@ private theorem integral_exp_fst_mul_exp_neg_eq_integral_besselJ (x : ℝ) {ε :
       push_cast
       ring
 
-/-- **The Airy double integral against a Gaussian.** For real `x` and `ε > 0`,
-`∫∫ e^{i((u³ + v³)/3 + x(u + v))} e^{-4ε(u² - uv + v²)} du dv
-  = (π/√3) ∫₀^∞ J₀(t³/12 + x t) e^{-εt²} t dt`.
-Multiplied by `(2π)⁻²`, this is DLMF 9.11.3 regularized by the Gaussian
-`e^{-ε(a² + b²)}` in the coordinates `a = u + v`, `b = √3 (u - v)`. -/
+/-- *The Airy double integral against a Gaussian.* For real {lean}`x` and $`\varepsilon > 0`,
+$`\iint e^{i((u^3 + v^3)/3 + x(u + v))} e^{-4\varepsilon(u^2 - uv + v^2)} \, du \, dv = (\pi/\sqrt{3}) \int_0^\infty J_0(t^3/12 + x t) e^{-\varepsilon t^2} \, t \, dt`.
+Multiplied by $`(2\pi)^{-2}`, this is DLMF 9.11.3 regularized by the Gaussian
+$`e^{-\varepsilon(a^2 + b^2)}` in the coordinates $`a = u + v`, $`b = \sqrt{3} (u - v)`. -/
 theorem integral_exp_cube_add_cube_mul_exp_neg_eq_integral_besselJ (x : ℝ) {ε : ℝ}
     (hε : 0 < ε) :
     ∫ p : ℝ × ℝ, exp ((((p.1 ^ 3 + p.2 ^ 3) / 3 + x * (p.1 + p.2) : ℝ) : ℂ) * I) *

@@ -12,51 +12,56 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic upper bounds for the real exponential
 
-Mathlib records the lower bound `1 + x + x ^ 2 / 2 ≤ exp x` for `0 ≤ x`
-(`Real.quadratic_le_exp_of_nonneg`). This file supplies the matching upper bounds:
+Mathlib records the lower bound $`1 + x + x^2 / 2 \le \exp x` for $`0 \le x`
+({name}`Real.quadratic_le_exp_of_nonneg`). This file supplies the matching upper bounds:
 
-* `Real.exp_le_one_add_add_sq_div_two_of_nonpos`: for `x ≤ 0`,
-  `exp x ≤ 1 + x + x ^ 2 / 2`;
-* `Real.exp_le_one_add_add_sq_div_of_le`: if `x ≤ c` with `0 ≤ c < 3`, then
-  `exp x ≤ 1 + x + x ^ 2 / (2 * (1 - c / 3))`;
-* `Real.exp_le_one_add_add_sq_div_two_mul_exp_abs`: for every real `x`,
-  `exp x ≤ 1 + x + x ^ 2 / 2 * exp |x|`;
-* `Real.exp_mul_sub_le_one_add_add_mul_exp`: for `0 ≤ m ≤ B`, `0 ≤ u` and `B * |θ| ≤ 1 / 2`,
-  `exp (θ * (B * u - m)) ≤ 1 + θ * (B * u - m) + 12 * B ^ 2 * θ ^ 2 * exp u`;
-* `Real.one_sub_rpow_neg_half_le_exp`: for `0 ≤ u ≤ 1 / 2`,
-  `(1 - u) ^ (-1 / 2 : ℝ) ≤ exp u`.
-* `Real.monotoneOn_exp_sub_sub_one_div_sq`: monotonicity of `(exp x - x - 1) / x ^ 2` on `{0}ᶜ`.
-* `Real.exp_sub_sub_one_le_div_sq_mul`: for `x ≤ b` with `b ≠ 0`,
-  `exp x - x - 1 ≤ (x / b) ^ 2 * (exp b - b - 1)`.
-* `Real.hasSum_pow_add_div_factorial`, `Real.hasSum_pow_add_two_div_factorial`, and
-  `Real.hasSum_pow_add_three_div_factorial`: shifted exponential Taylor series starting at degree
-  `m` (and specializations to degrees `2` and `3`).
-* `Real.exp_sub_sub_one_le_sq_div_two_add_tsum`: for every real `u`,
-  `exp u - u - 1 ≤ u ^ 2 / 2 + ∑' k : ℕ, (max u 0) ^ (k + 3) / (k + 3)!`.
-* `TauCeti.ofReal_exp_mul_sub_sub_one_le_add_tsum`: pointwise `ENNReal.ofReal` series bound for
-  `exp (t * x) - t * x - 1` when `0 ≤ t`.
+* {forward}`Real.exp_le_one_add_add_sq_div_two_of_nonpos`: for $`x \le 0`,
+  $`\exp x \le 1 + x + x^2 / 2`;
+* {forward}`Real.exp_le_one_add_add_sq_div_of_le`: if $`x \le c` with $`0 \le c < 3`, then
+  $`\exp x \le 1 + x + x^2 / (2 \cdot (1 - c / 3))`;
+* {forward}`Real.exp_le_one_add_add_sq_div_two_mul_exp_abs`: for every real $`x`,
+  $`\exp x \le 1 + x + x^2 / 2 \cdot \exp |x|`;
+* {forward}`Real.exp_mul_sub_le_one_add_add_mul_exp`: for $`0 \le m \le B`, $`0 \le u` and
+  $`B \cdot |\theta| \le 1 / 2`,
+  $`\exp (\theta \cdot (B \cdot u - m)) \le 1 + \theta \cdot (B \cdot u - m) + 12 \cdot B^2 \cdot \theta^2 \cdot \exp u`;
+* {forward}`Real.one_sub_rpow_neg_half_le_exp`: for $`0 \le u \le 1 / 2`,
+  $`(1 - u)^{-1 / 2 : \mathbb{R}} \le \exp u`.
+* {forward}`Real.monotoneOn_exp_sub_sub_one_div_sq`: monotonicity of $`(\exp x - x - 1) / x^2` on
+  {lean}`({0}ᶜ : Set ℝ)`.
+* {forward}`Real.exp_sub_sub_one_le_div_sq_mul`: for $`x \le b` with $`b \ne 0`,
+  $`\exp x - x - 1 \le (x / b)^2 \cdot (\exp b - b - 1)`.
+* {forward}`Real.hasSum_pow_add_div_factorial`, {forward}`Real.hasSum_pow_add_two_div_factorial`,
+  and {forward}`Real.hasSum_pow_add_three_div_factorial`: shifted exponential Taylor series starting
+  at degree $`m` (and specializations to degrees $`2` and $`3`).
+* {forward}`Real.exp_sub_sub_one_le_sq_div_two_add_tsum`: for every real $`u`,
+  {lean}`Real.exp u - u - 1 ≤ u ^ 2 / 2 + ∑' k : ℕ, (max u 0) ^ (k + 3) / (Nat.factorial (k + 3) : ℝ)`.
+* {forward}`TauCeti.ofReal_exp_mul_sub_sub_one_le_add_tsum`: pointwise {name}`ENNReal.ofReal` series
+  bound for $`\exp (t \cdot x) - t \cdot x - 1` when $`0 \le t`.
 
-The Bernstein bound applied to `t X` for a centred random variable `X ≤ b` controls the
+The Bernstein bound applied to $`t X` for a centred random variable $`X \le b` controls the
 moment-generating function by the second moment, while the two-sided remainder bound and the
-`(1 - u) ^ (-1 / 2)` bound play the corresponding roles for centred sub-exponential variables and
+$`(1 - u)^{-1 / 2}` bound play the corresponding roles for centred sub-exponential variables and
 Gaussian quadratic forms. For a nonnegative variable centred at its mean, the remainder bound takes
-the form `Real.exp_mul_sub_le_one_add_add_mul_exp`.
+the form {forward}`Real.exp_mul_sub_le_one_add_add_mul_exp`.
 
 In the other direction, the lower bound gives
-`Real.neg_mul_abs_sub_sq_div_le_mul_add_mul_exp_div`: for `V > 0`,
-`-S |t| - S ^ 2 / V ≤ t S + V exp (2 t) / 2`. This controls the part of a Liouville-type energy
-`∫ (K u + e^(2u) / 2) dV` carried by the mean `t` of `u`, with `S = ∫ K dV` and `V` the volume
-(`TauCeti.Manifold.exists_le_liouvilleEnergy_add`).
+{forward}`Real.neg_mul_abs_sub_sq_div_le_mul_add_mul_exp_div`: for $`V > 0`,
+$`-S |t| - S^2 / V \le t S + V \exp (2 t) / 2`. This controls the part of a Liouville-type energy
+$`\int (K u + e^{2u} / 2) \, dV` carried by the mean $`t` of $`u`, with $`S = \int K \, dV` and $`V` the volume
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.LiouvilleEnergy.Basic")}`TauCeti.Manifold.exists_le_liouvilleEnergy_add`).
 
 ## References
 
 * S. Boucheron, G. Lugosi and P. Massart, *Concentration Inequalities: A Nonasymptotic Theory of
   Independence*, Oxford University Press (2013), §§2.7–2.8.
-* R. Vershynin, *High-Dimensional Probability: An Introduction with Applications in Data Science*,
+* R. Vershynin, _High-Dimensional Probability: An Introduction with Applications in Data Science_,
   Cambridge University Press (2018), §§2.7, 6.2.
 -/
 
@@ -66,8 +71,8 @@ open scoped Nat ENNReal
 
 namespace Real
 
-/-- The exponential series shifted by `m` sums to
-`exp x - ∑ i ∈ Finset.range m, x ^ i / (i ! : ℝ)`. -/
+/-- The exponential series shifted by {lean}`m` sums to
+{lean}`exp x - ∑ i ∈ Finset.range m, x ^ i / (i ! : ℝ)`. -/
 theorem hasSum_pow_add_div_factorial (m : ℕ) (x : ℝ) :
     HasSum (fun n : ℕ ↦ x ^ (n + m) / ((n + m)! : ℝ))
       (exp x - ∑ i ∈ Finset.range m, x ^ i / (i ! : ℝ)) := by
@@ -76,13 +81,13 @@ theorem hasSum_pow_add_div_factorial (m : ℕ) (x : ℝ) :
     exact NormedSpace.expSeries_div_hasSum_exp x
   exact (hasSum_nat_add_iff' m).2 hexp
 
-/-- The exponential series shifted by `2` sums to `exp x - 1 - x`. -/
+/-- The exponential series shifted by $`2` sums to {lean}`exp x - 1 - x`. -/
 theorem hasSum_pow_add_two_div_factorial (x : ℝ) :
     HasSum (fun n : ℕ ↦ x ^ (n + 2) / ((n + 2)! : ℝ)) (exp x - 1 - x) := by
   simpa [Finset.sum_range_succ, Nat.factorial_zero, Nat.factorial_one, sub_sub] using
     hasSum_pow_add_div_factorial 2 x
 
-/-- For `x ≤ 0`, the exponential lies below its second-order Taylor polynomial at `0`. -/
+/-- For $`x \le 0`, the exponential lies below its second-order Taylor polynomial at $`0`. -/
 theorem exp_le_one_add_add_sq_div_two_of_nonpos {x : ℝ} (hx : x ≤ 0) :
     exp x ≤ 1 + x + x ^ 2 / 2 := by
   -- `p = 1 - x + x ^ 2 / 2 ≤ exp (-x)` and `p * (1 + x + x ^ 2 / 2) = 1 + x ^ 4 / 4 ≥ 1`.
@@ -95,7 +100,8 @@ theorem exp_le_one_add_add_sq_div_two_of_nonpos {x : ℝ} (hx : x ≤ 0) :
     _ = 1 := hmul
     _ ≤ (1 + x + x ^ 2 / 2) * (1 + -x + (-x) ^ 2 / 2) := by nlinarith [pow_two_nonneg (x ^ 2)]
 
-/-- For `0 ≤ x ≤ c < 3`, the remainder `exp x - 1 - x` is at most `x ^ 2 / (2 * (1 - c / 3))`. -/
+/-- For $`0 \le x \le c < 3`, the remainder {lean}`exp x - 1 - x` is at most
+$`x^2 / (2 \cdot (1 - c / 3))`. -/
 private theorem exp_le_one_add_add_sq_div_of_nonneg_of_le {x c : ℝ} (hx : 0 ≤ x) (hxc : x ≤ c)
     (hc : c < 3) : exp x ≤ 1 + x + x ^ 2 / (2 * (1 - c / 3)) := by
   have hc0 : 0 ≤ c := hx.trans hxc
@@ -115,9 +121,9 @@ private theorem exp_le_one_add_add_sq_div_of_nonneg_of_le {x c : ℝ} (hx : 0 �
   rw [mul_comm 2, ← div_div, div_eq_mul_inv _ (1 - c / 3)]
   linarith
 
-/-- **Bernstein's exponential bound.** If `x ≤ c` with `0 ≤ c < 3`, then
-`exp x ≤ 1 + x + x ^ 2 / (2 * (1 - c / 3))`. Only an upper bound on `x` is needed: negative `x`
-are covered by `Real.exp_le_one_add_add_sq_div_two_of_nonpos`. -/
+/-- *Bernstein's exponential bound.* If $`x \le c` with $`0 \le c < 3`, then
+{lean}`exp x ≤ 1 + x + x ^ 2 / (2 * (1 - c / 3))`. Only an upper bound on {lean}`x` is needed:
+negative {lean}`x` are covered by {name}`Real.exp_le_one_add_add_sq_div_two_of_nonpos`. -/
 theorem exp_le_one_add_add_sq_div_of_le {x c : ℝ} (hxc : x ≤ c) (hc0 : 0 ≤ c) (hc3 : c < 3) :
     exp x ≤ 1 + x + x ^ 2 / (2 * (1 - c / 3)) := by
   rcases le_total x 0 with hx | hx
@@ -127,8 +133,8 @@ theorem exp_le_one_add_add_sq_div_of_le {x c : ℝ} (hxc : x ≤ c) (hc0 : 0 ≤
     · linarith
   · exact exp_le_one_add_add_sq_div_of_nonneg_of_le hx hxc hc3
 
-/-- **Scaled Bernstein bound.** For `x ≤ b`, `0 ≤ b`, `0 ≤ t` and `t * b < 3`, the
-exponential `exp (t * x)` is bounded by a quadratic in `x`. -/
+/-- *Scaled Bernstein bound.* For $`x \le b`, $`0 \le b`, $`0 \le t` and $`t \cdot b < 3`, the
+exponential {lean}`exp (t * x)` is bounded by a quadratic in {lean}`x`. -/
 theorem exp_mul_le_one_add_mul_add_mul_sq_of_le {x b t : ℝ} (hxb : x ≤ b) (hb : 0 ≤ b)
     (ht : 0 ≤ t) (htb : t * b < 3) :
     exp (t * x) ≤ 1 + t * x + t ^ 2 / (2 * (1 - t * b / 3)) * x ^ 2 := by
@@ -137,8 +143,9 @@ theorem exp_mul_le_one_add_mul_add_mul_sq_of_le {x b t : ℝ} (hxb : x ≤ b) (h
   convert this using 2
   ring
 
-/-- Real numbers `S`, `t` and `V > 0` satisfy `t S + V exp (2 t) / 2 ≥ -S |t| - S ^ 2 / V`. For
-`t ≥ 0` this follows from `exp (2 t) ≥ 1 + 2 t + 2 t ^ 2` and `(V t + S) ^ 2 ≥ 0`. -/
+/-- Real numbers {lean}`S`, {lean}`t` and $`V > 0` satisfy
+$`t S + V \exp (2 t) / 2 \ge -S |t| - S^2 / V`. For $`t \ge 0` this follows from
+$`\exp (2 t) \ge 1 + 2 t + 2 t^2` and $`(V t + S)^2 \ge 0`. -/
 theorem neg_mul_abs_sub_sq_div_le_mul_add_mul_exp_div {S V t : ℝ} (hV : 0 < V) :
     -S * |t| - S ^ 2 / V ≤ t * S + V * exp (2 * t) / 2 := by
   have hq : 0 ≤ S ^ 2 / V := by positivity
@@ -154,8 +161,8 @@ theorem neg_mul_abs_sub_sq_div_le_mul_add_mul_exp_div {S V t : ℝ} (hV : 0 < V)
     have := (mul_nonneg_iff_of_pos_left hV).1 hsq
     nlinarith [mul_le_mul_of_nonneg_left hexp hV.le]
 
-/-- For every real `x`, the second-order Taylor remainder `exp x - 1 - x` is bounded above by
-`x ^ 2 / 2 * exp |x|`. -/
+/-- For every real {lean}`x`, the second-order Taylor remainder {lean}`exp x - 1 - x` is bounded
+above by $`x^2 / 2 \cdot \exp |x|`. -/
 theorem exp_le_one_add_add_sq_div_two_mul_exp_abs (x : ℝ) :
     exp x ≤ 1 + x + x ^ 2 / 2 * exp |x| := by
   rcases le_total x 0 with hx | hx
@@ -174,9 +181,10 @@ theorem exp_le_one_add_add_sq_div_two_mul_exp_abs (x : ℝ) :
         _ ≤ x ^ 2 / 2 * (x ^ n / n !) * (n + 2)! := by gcongr
     linarith [hasSum_le hterm hs2 (hs.mul_left (x ^ 2 / 2))]
 
-/-- For `0 ≤ m ≤ B`, `0 ≤ u` and `B * |θ| ≤ 1 / 2`, the exponential of `θ * (B * u - m)` is at
-most its linear part plus `12 * B ^ 2 * θ ^ 2 * exp u`. With `u = Y / B` for a nonnegative variable
-`Y` of mean `m`, this bounds the exponential moment of `Y - m` by the exponential moment of `Y / B`.
+/-- For $`0 \le m \le B`, $`0 \le u` and $`B \cdot |\theta| \le 1 / 2`, the exponential of
+$`\theta \cdot (B \cdot u - m)` is at most its linear part plus {lean}`12 * B ^ 2 * θ ^ 2 * exp u`.
+With $`u = Y / B` for a nonnegative variable $`Y` of mean {lean}`m`, this bounds the exponential
+moment of $`Y - m` by the exponential moment of $`Y / B`.
 -/
 theorem exp_mul_sub_le_one_add_add_mul_exp {B m θ u : ℝ} (hm0 : 0 ≤ m) (hmB : m ≤ B)
     (hθ : B * |θ| ≤ 1 / 2) (hu0 : 0 ≤ u) :
@@ -212,8 +220,8 @@ theorem exp_mul_sub_le_one_add_add_mul_exp {B m θ u : ℝ} (hm0 : 0 ≤ m) (hmB
   exact (Real.exp_le_one_add_add_sq_div_two_mul_exp_abs (θ * z)).trans
     (by linarith [mul_le_mul_of_nonneg_left hu_exp (by positivity : 0 ≤ B ^ 2 * θ ^ 2 / 2)])
 
-/-- For `0 ≤ u ≤ 1 / 2`, the Gaussian quadratic-form factor `(1 - u) ^ (-1 / 2)` is bounded above
-by `exp u`. -/
+/-- For $`0 \le u \le 1 / 2`, the Gaussian quadratic-form factor $`(1 - u)^{-1 / 2}` is bounded
+above by {lean}`exp u`. -/
 theorem one_sub_rpow_neg_half_le_exp {u : ℝ} (hu0 : 0 ≤ u) (hu : u ≤ 1 / 2) :
     (1 - u) ^ (-1 / 2 : ℝ) ≤ exp u := by
   have hu1 : 0 < 1 - u := by linarith
@@ -254,7 +262,7 @@ private theorem sub_two_mul_exp_add_add_two_nonpos {x : ℝ} (hx : x ≤ 0) :
     linarith [h0, hle]
   simpa [h] using hh_mono hx (by simp : (0 : ℝ) ∈ Set.Iic 0) hx
 
-/-- On `{0}ᶜ`, the ratio `(exp x - x - 1) / x ^ 2` is monotone. -/
+/-- On {lean}`({0}ᶜ : Set ℝ)`, the ratio $`(\exp x - x - 1) / x^2` is monotone. -/
 theorem monotoneOn_exp_sub_sub_one_div_sq :
     MonotoneOn (fun x : ℝ ↦ (exp x - x - 1) / x ^ 2) {0}ᶜ := by
   have hIio : MonotoneOn (fun x : ℝ ↦ (exp x - x - 1) / x ^ 2) (Set.Iio 0) := by
@@ -294,8 +302,8 @@ theorem monotoneOn_exp_sub_sub_one_div_sq :
     exact hasSum_le (fun n ↦ div_le_div_of_nonneg_right (pow_le_pow_left₀ hxpos.le hxy n)
       (by positivity)) (hdiv x hx) (hdiv y hy)
 
-/-- Scalar exponential comparison for Bennett's inequality: for all `x ≤ b` with `b ≠ 0`,
-`exp x - x - 1 ≤ (x / b) ^ 2 * (exp b - b - 1)`. -/
+/-- Scalar exponential comparison for Bennett's inequality: for all $`x \le b` with $`b \ne 0`,
+{lean}`exp x - x - 1 ≤ (x / b) ^ 2 * (exp b - b - 1)`. -/
 theorem exp_sub_sub_one_le_div_sq_mul {x b : ℝ} (hxb : x ≤ b) (hb : b ≠ 0) :
     exp x - x - 1 ≤ (x / b) ^ 2 * (exp b - b - 1) := by
   rcases eq_or_ne x 0 with rfl | hx
@@ -304,14 +312,14 @@ theorem exp_sub_sub_one_le_div_sq_mul {x b : ℝ} (hxb : x ≤ b) (hb : b ≠ 0)
   rw [div_mul_cancel₀ _ (pow_ne_zero 2 hx)] at this
   exact this.trans_eq (by ring)
 
-/-- The exponential series shifted by `3` sums to `exp x - 1 - x - x ^ 2 / 2`. -/
+/-- The exponential series shifted by $`3` sums to {lean}`exp x - 1 - x - x ^ 2 / 2`. -/
 theorem hasSum_pow_add_three_div_factorial (x : ℝ) :
     HasSum (fun k : ℕ ↦ x ^ (k + 3) / ((k + 3)! : ℝ)) (exp x - 1 - x - x ^ 2 / 2) := by
   simpa [Finset.sum_range_succ, Nat.factorial_zero, Nat.factorial_one, Nat.factorial_two,
     sub_sub] using hasSum_pow_add_div_factorial 3 x
 
-/-- For every real `u`, `exp u - u - 1` is bounded above by `u ^ 2 / 2` plus the positive-part
-exponential tail series starting at degree `3`. -/
+/-- For every real {lean}`u`, {lean}`exp u - u - 1` is bounded above by $`u^2 / 2` plus the
+positive-part exponential tail series starting at degree $`3`. -/
 theorem exp_sub_sub_one_le_sq_div_two_add_tsum (u : ℝ) :
     exp u - u - 1 ≤ u ^ 2 / 2 + ∑' k : ℕ, (max u 0) ^ (k + 3) / ((k + 3)! : ℝ) := by
   rw [(hasSum_pow_add_three_div_factorial (max u 0)).tsum_eq]
@@ -329,7 +337,8 @@ namespace TauCeti
 
 open Real
 
-/-- Pointwise `ENNReal.ofReal` series bound for `exp (t * x) - t * x - 1` when `0 ≤ t`. -/
+/-- Pointwise {name}`ENNReal.ofReal` series bound for {lean}`exp (t * x) - t * x - 1` when
+$`0 \le t`. -/
 theorem ofReal_exp_mul_sub_sub_one_le_add_tsum {x t : ℝ} (ht : 0 ≤ t) :
     ENNReal.ofReal (exp (t * x) - t * x - 1) ≤
       ENNReal.ofReal (t ^ 2 / 2) * ENNReal.ofReal (x ^ 2) +

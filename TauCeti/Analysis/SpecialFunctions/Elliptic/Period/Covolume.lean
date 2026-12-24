@@ -9,18 +9,23 @@ public import Mathlib.Algebra.Module.ZLattice.Covolume
 public import TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair
 import TauCeti.Algebra.Module.ZLattice.Complex
 import TauCeti.Analysis.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The covolume of a period lattice
 
-The covolume of the lattice of a period pair `(ω₁, ω₂)`, for the Lebesgue measure of `ℂ`, is the
-area `|Im (conj ω₁ * ω₂)|` of the parallelogram spanned by `ω₁` and `ω₂`
-(`PeriodPair.covolume_lattice`, in `TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Pair`).
-For a positively oriented pair, `0 < Im (ω₂ / ω₁)`, it is the signed area `Im (conj ω₁ * ω₂)`
-itself (`PeriodPair.covolume_lattice_of_im_div_pos`).
-Rescaling the period pair by `c` multiplies it by `‖c‖ ^ 2`
-(`PeriodPair.covolume_lattice_smul`), and the lattice `ℤ τ + ℤ` has covolume `Im τ`
-(`UpperHalfPlane.covolume_lattice_periodPair`).
+The covolume of the lattice of a period pair $`(\omega_1, \omega_2)`, for the Lebesgue measure of
+$`\mathbb{C}`, is the area $`|\operatorname{Im}(\operatorname{conj}(\omega_1) \cdot \omega_2)|` of
+the parallelogram spanned by $`\omega_1` and $`\omega_2` ({name}`PeriodPair.covolume_lattice`, in
+{module}`TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Pair`). For a positively oriented pair,
+$`0 < \operatorname{Im} (\omega_2 / \omega_1)`, it is the signed area
+$`\operatorname{Im}(\operatorname{conj}(\omega_1) \cdot \omega_2)` itself
+({forward}`PeriodPair.covolume_lattice_of_im_div_pos`). Rescaling the period pair by $`c` multiplies
+it by $`\|c\|^2` ({forward}`PeriodPair.covolume_lattice_smul`), and the lattice
+$`\mathbb{Z} \tau + \mathbb{Z}` has covolume $`\operatorname{Im} \tau`
+({forward}`UpperHalfPlane.covolume_lattice_periodPair`).
 -/
 
 public section
@@ -31,7 +36,7 @@ namespace PeriodPair
 
 variable (L : PeriodPair)
 
-/-- Rescaling a period pair by `c` multiplies the covolume of its lattice by `‖c‖ ^ 2`. -/
+/-- Rescaling a period pair by {lean}`c` multiplies the covolume of its lattice by $`\|c\|^2`. -/
 @[simp]
 theorem covolume_lattice_smul (c : ℂˣ) :
     ZLattice.covolume (c • L).lattice = ‖(c : ℂ)‖ ^ 2 * ZLattice.covolume L.lattice := by
@@ -44,9 +49,11 @@ theorem covolume_lattice_smul (c : ℂˣ) :
   -- arguments of `ZLattice.covolume` are propositions.
   congr 1
 
-/-- For a positively oriented period pair, `0 < Im (ω₂ / ω₁)`, the covolume of its lattice is the
-signed area `Im (conj ω₁ * ω₂)` of the parallelogram spanned by `ω₁` and `ω₂`. Swapping `ω₁` and
-`ω₂` keeps the lattice and negates the signed area, so the orientation hypothesis is needed. -/
+/-- For a positively oriented period pair, $`0 < \operatorname{Im} (\omega_2 / \omega_1)`, the
+covolume of its lattice is the signed area
+$`\operatorname{Im}(\operatorname{conj}(\omega_1) \cdot \omega_2)` of the parallelogram spanned by
+{name}`ω₁` and {name}`ω₂`. Swapping {name}`ω₁` and {name}`ω₂` keeps the lattice and negates the
+signed area, so the orientation hypothesis is needed. -/
 theorem covolume_lattice_of_im_div_pos (h : 0 < (L.ω₂ / L.ω₁).im) :
     ZLattice.covolume L.lattice = (conj L.ω₁ * L.ω₂).im := by
   -- `Im (ω₂ / ω₁)` is the signed area divided by the positive real `‖ω₁‖²`.
@@ -59,7 +66,7 @@ end PeriodPair
 
 namespace UpperHalfPlane
 
-/-- The lattice `ℤ τ + ℤ` has covolume `Im τ`. -/
+/-- The lattice $`\mathbb{Z} \tau + \mathbb{Z}` has covolume $`\operatorname{Im} \tau`. -/
 @[simp]
 theorem covolume_lattice_periodPair (τ : ℍ) :
     ZLattice.covolume τ.periodPair.lattice = τ.im := by

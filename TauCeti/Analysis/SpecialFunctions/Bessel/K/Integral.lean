@@ -10,42 +10,48 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.MellinBarnes.ShiftedProduct
 import TauCeti.Analysis.SpecialFunctions.MacdonaldIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integral `∫₀^∞ s^{p-1} e^{-s - x/s} ds` as a series
+# The integral $`\int_0^\infty s^{p-1} e^{-s - x/s} \, ds` as a series
 
-For `x > 0` and real `p` the integral
+For $`x > 0` and real $`p` the integral
 
-`∫₀^∞ s^{p - 1} e^{-s - x/s} ds = 2 x^{p/2} K_p(2 √x)`
+$`\int_0^\infty s^{p - 1} e^{-s - x/s} \, ds = 2 x^{p/2} K_p(2 \sqrt{x})`
 
 is the Macdonald function in the reduced form of DLMF 10.32.10. This file proves that for
-`0 < p < 1` it is the combination of reduced Bessel series
+$`0 < p < 1` it is the combination of reduced Bessel series
 
-`∫₀^∞ s^{p - 1} e^{-s - x/s} ds = (π / sin pπ) (𝐅(1 - p, x) - x^p 𝐅(1 + p, x))`,
+$`\int_0^\infty s^{p - 1} e^{-s - x/s} \, ds = \frac{\pi}{\sin p\pi} \left(\mathbf{F}(1 - p, x) - x^p \mathbf{F}(1 + p, x)\right)`,
 
-where `𝐅(b, x) = ∑ₙ xⁿ / (n! Γ(b + n))` is Mathlib's regularized `₀F₁`,
-`Complex.regularizedHGFun 0 {b}`. In Bessel notation this is
-`K_p = π (I_{-p} - I_p) / (2 sin pπ)` (DLMF 10.27.4) at the argument `2 √x`, with
-`I_{±p}(2 √x) = x^{±p/2} 𝐅(1 ± p, x)`. Integrals of this shape arise from
-`∫₀^∞ e^{-ζ cosh u} cosh(pu) du` by the substitution `s = (ζ/2) eᵘ`, with `x = ζ²/4`; this is how
-integral representations of the form `z^{1/2} ∫₀^∞ e^{-ζ cosh u} cosh(pu) du`, such as that of
-the generalized Airy functions with `p = 1/(n + 2)`, reduce to series in `𝐅`.
+where $`\mathbf{F}(b, x) = \sum_n \frac{x^n}{n! \, \Gamma(b + n)}` is Mathlib's regularized
+$`{}_0F_1`, {forward_lean}`Complex.regularizedHGFun 0 {b}`. In Bessel notation this is
+$`K_p = \frac{\pi (I_{-p} - I_p)}{2 \sin p\pi}` (DLMF 10.27.4) at the argument $`2 \sqrt{x}`, with
+$`I_{\pm p}(2 \sqrt{x}) = x^{\pm p/2} \mathbf{F}(1 \pm p, x)`. Integrals of this shape arise from
+$`\int_0^\infty e^{-\zeta \cosh u} \cosh(pu) \, du` by the substitution $`s = (\zeta/2) e^u`, with
+$`x = \zeta^2/4`; this is how integral representations of the form
+$`z^{1/2} \int_0^\infty e^{-\zeta \cosh u} \cosh(pu) \, du`, such as that of the generalized Airy
+functions with $`p = 1/(n + 2)`, reduce to series in $`\mathbf{F}`.
 
-The proof combines the Mellin–Barnes inversion formula `Complex.mellinInv_Gamma_mul_Gamma_add`
-(`TauCeti/Analysis/SpecialFunctions/MacdonaldIntegral.lean`) at `σ = 1` with the general
-complex-parameter residue evaluation `Complex.mellinInv_Gamma_mul_Gamma_add_eq_regularizedHGFun`
-(`TauCeti/Analysis/SpecialFunctions/Gamma/MellinBarnes/ShiftedProduct.lean`).
+The proof combines the Mellin–Barnes inversion formula {name}`Complex.mellinInv_Gamma_mul_Gamma_add`
+({module}`TauCeti.Analysis.SpecialFunctions.MacdonaldIntegral`) at $`\sigma = 1` with the general
+complex-parameter residue evaluation
+{name}`Complex.mellinInv_Gamma_mul_Gamma_add_eq_regularizedHGFun`
+({module}`TauCeti.Analysis.SpecialFunctions.Gamma.MellinBarnes.ShiftedProduct`).
 
 ## Main results
 
-* `Complex.integral_cpow_mul_exp_neg_add_div_Ioi`: the series evaluation above for `0 < p < 1`.
+* {forward}`Complex.integral_cpow_mul_exp_neg_add_div_Ioi`: the series evaluation above for
+  $`0 < p < 1`.
 
 ## References
 
-* G. N. Watson, *A Treatise on the Theory of Bessel Functions*, 2nd ed., Cambridge University
+* G. N. Watson, _A Treatise on the Theory of Bessel Functions_, 2nd ed., Cambridge University
   Press, 1944, §3.7 (6) and §6.22 (15).
-* *NIST Digital Library of Mathematical Functions*, 10.27.4, 10.32.10 and 10.43.19,
-  <https://dlmf.nist.gov/10>.
+* _NIST Digital Library of Mathematical Functions_, 10.27.4, 10.32.10 and 10.43.19,
+  {url}`https://dlmf.nist.gov/10`.
 -/
 
 public section
@@ -57,11 +63,12 @@ open scoped Real
 
 namespace Complex
 
-/-- **The integral `∫₀^∞ s^{p - 1} e^{-s - x/s} ds` as a combination of `₀F₁` series.** For
-`0 < p < 1` and `x > 0`,
-`∫₀^∞ s^{p - 1} e^{-s - x/s} ds = (π / sin pπ) (𝐅(1 - p, x) - x^p 𝐅(1 + p, x))`, where
-`𝐅(b, x) = ∑ₙ xⁿ / (n! Γ(b + n))` is the regularized `₀F₁`. In Bessel notation both sides are
-`2 x^{p/2} K_p(2 √x)`, the right side being `(π / sin pπ) x^{p/2} (I_{-p}(2 √x) - I_p(2 √x))`. -/
+/-- *The integral $`\int_0^\infty s^{p - 1} e^{-s - x/s} \, ds` as a combination of $`{}_0F_1`
+series.* For $`0 < p < 1` and $`x > 0`,
+$`\int_0^\infty s^{p - 1} e^{-s - x/s} \, ds = \frac{\pi}{\sin p\pi} \left(\mathbf{F}(1 - p, x) - x^p \mathbf{F}(1 + p, x)\right)`,
+where $`\mathbf{F}(b, x) = \sum_n \frac{x^n}{n! \, \Gamma(b + n)}` is the regularized $`{}_0F_1`. In
+Bessel notation both sides are $`2 x^{p/2} K_p(2 \sqrt{x})`, the right side being
+$`\frac{\pi}{\sin p\pi} x^{p/2} \left(I_{-p}(2 \sqrt{x}) - I_p(2 \sqrt{x})\right)`. -/
 theorem integral_cpow_mul_exp_neg_add_div_Ioi {p x : ℝ} (hp0 : 0 < p) (hp1 : p < 1)
     (hx : 0 < x) :
     ∫ s in Ioi (0 : ℝ), (s : ℂ) ^ ((p : ℂ) - 1) * Real.exp (-(s + x / s)) =

@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chords and exponential sums on the unit circle
@@ -14,12 +17,13 @@ The chord length specializes logarithmic-series tail bounds to angles.
 The exponential sum identity then lets us take real and imaginary parts to obtain cosine and
 sine partial sums.
 
-* `TauCeti.norm_exp_ofReal_mul_I_sub_one_of_mem_Icc` removes the absolute value from
-  `Complex.norm_exp_I_mul_ofReal_sub_one` for angles in `[0, 2π]`.
-* `Real.sum_range_exp_mul_I_pow_div` rewrites the harmonic-weighted powers as exponentials
-  on `Finset.Icc 1 N`, using `Finset.sum_range_eq_add_Ico` and `Complex.exp_natCast_mul`.
-* `Real.im_sum_Icc_exp_mul_I_div` and `Real.re_sum_Icc_exp_mul_I_div` project this interval sum
-  to the sine and cosine sums using the coordinate formulas for `Complex.exp`.
+* {forward}`TauCeti.norm_exp_ofReal_mul_I_sub_one_of_mem_Icc` removes the absolute value from
+  {name}`Complex.norm_exp_I_mul_ofReal_sub_one` for angles in $`[0, 2\pi]`.
+* {forward}`Real.sum_range_exp_mul_I_pow_div` rewrites the harmonic-weighted powers as exponentials
+  on {forward_lean}`Finset.Icc 1 N`, using {name}`Finset.sum_range_eq_add_Ico` and
+  {name}`Complex.exp_natCast_mul`.
+* {forward}`Real.im_sum_Icc_exp_mul_I_div` and {forward}`Real.re_sum_Icc_exp_mul_I_div` project this
+  interval sum to the sine and cosine sums using the coordinate formulas for {name}`Complex.exp`.
 -/
 
 public section
@@ -30,7 +34,8 @@ open Complex Finset
 
 open scoped Real
 
-/-- For `0 ≤ θ ≤ 2π`, the chord from `1` to `exp (θ i)` has length `2 sin (θ / 2)`. -/
+/-- For $`0 \le \theta \le 2\pi`, the chord from $`1` to $`\exp(\theta(i))` has length
+$`2 \sin (\theta / 2)`. -/
 theorem norm_exp_ofReal_mul_I_sub_one_of_mem_Icc {θ : ℝ} (hθ : θ ∈ Set.Icc 0 (2 * π)) :
     ‖exp (θ * I) - 1‖ = 2 * Real.sin (θ / 2) := by
   obtain ⟨hθ₀, hθ₂π⟩ := Set.mem_Icc.mp hθ
@@ -41,8 +46,9 @@ theorem norm_exp_ofReal_mul_I_sub_one_of_mem_Icc {θ : ℝ} (hθ : θ ∈ Set.Ic
 end TauCeti
 
 open Finset in
-/-- For any real angle `θ`, the harmonic-weighted sum of powers of `exp (θ i)` over
-`range (N + 1)` equals the sum of `exp (n θ i) / n` over `Icc 1 N`; the term at `0` is zero. -/
+/-- For any real angle {lean}`θ`, the harmonic-weighted sum of powers of $`\exp(\theta(i))` over
+{lean}`range (N + 1)` equals the sum of $`\exp(n(\theta, i)) / n` over {lean}`Icc 1 N`; the term at
+$`0` is zero. -/
 theorem Real.sum_range_exp_mul_I_pow_div (θ : ℝ) (N : ℕ) :
     ∑ n ∈ range (N + 1), Complex.exp (θ * Complex.I) ^ n / (n : ℂ) =
       ∑ n ∈ Icc 1 N, Complex.exp (((n : ℝ) * θ) * Complex.I) / (n : ℂ) := by

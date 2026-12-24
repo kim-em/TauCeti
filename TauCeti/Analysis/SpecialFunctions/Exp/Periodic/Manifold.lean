@@ -11,10 +11,12 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import TauCeti.Geometry.Manifold.Complex.InverseFunction
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 
+set_option doc.verso true
+
 /-!
 # The periodic exponential as a local biholomorphism
 
-The map `z ↦ exp (2πi z)` from the complex plane to its group of units is a local
+The map $`z \mapsto \exp(2\pi i z)` from the complex plane to its group of units is a local
 biholomorphism, since its derivative never vanishes.
 -/
 

@@ -20,59 +20,66 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Analysis.Asymptotics.Lemmas
 import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Carlson's symmetric elliptic integral of the first kind
 
 This file defines Carlson's symmetric elliptic integral of the first kind (DLMF 19.16.1)
 
-`R_F(x, y, z) = ½ ∫₀^∞ (t + x)^(-1/2) (t + y)^(-1/2) (t + z)^(-1/2) dt`
+$`R_F(x, y, z) = \frac{1}{2} \int_0^\infty (t + x)^{-1/2} (t + y)^{-1/2} (t + z)^{-1/2} \, dt`
 
-for complex `x, y, z`, with the principal branch of each factor `(t + x) ^ (-1/2 : ℂ)`, together
-with its degenerate case `R_C(x, y) = R_F(x, y, y)` (DLMF 19.2.17). Carlson's integrals are
-symmetric replacements for Legendre's incomplete elliptic integrals: every Legendre integral is a
-combination of them, and they are the input to the duplication algorithm for computing elliptic
+for complex $`x, y, z`, with the principal branch of each factor $`(t + x)^{-1/2 : \mathbb{C}}`,
+together with its degenerate case $`R_C(x, y) = R_F(x, y, y)` (DLMF 19.2.17). Carlson's integrals
+are symmetric replacements for Legendre's incomplete elliptic integrals: every Legendre integral is
+a combination of them, and they are the input to the duplication algorithm for computing elliptic
 integrals.
 
-The integral defining `R_F` converges absolutely when `x, y, z` lie in `Complex.slitPlane ∪ {0}`
-and at most one of them is `0`. Since `R_F` is symmetric, the convergence theorem
-`Complex.integrableOn_carlsonRF_integrand` is stated with the possibly vanishing argument
-in the first position. The behavior of `carlsonRF` outside this domain is not characterized here;
-where the integrand is not integrable, `carlsonRF` is the totalized value `0` of the Bochner
-integral and carries no meaning.
+The integral defining $`R_F` converges absolutely when $`x, y, z` lie in
+{lean}`Complex.slitPlane ∪ {0}` and at most one of them is $`0`. Since $`R_F` is symmetric, the
+convergence theorem {forward}`Complex.integrableOn_carlsonRF_integrand` is stated with the possibly
+vanishing argument in the first position. The behavior of
+{forward (full := Complex.carlsonRF)}`carlsonRF` outside this domain is not characterized here;
+where the integrand is not integrable, {forward (full := Complex.carlsonRF)}`carlsonRF` is the
+totalized value $`0` of the Bochner integral and carries no meaning.
 
 ## Main results
 
-* `Complex.carlsonRF`, `Complex.carlsonRC` — the integrals `R_F` and `R_C`.
-* `Complex.integrableOn_carlsonRF_integrand`, `Complex.integrableOn_carlsonRC_integrand` —
-  absolute convergence of the defining integrals of `R_F` and `R_C`.
-* `Complex.carlsonRF_comm_left`, `Complex.carlsonRF_comm_right` — `R_F` is
+* {forward}`Complex.carlsonRF`, {forward}`Complex.carlsonRC` — the integrals $`R_F` and $`R_C`.
+* {forward}`Complex.integrableOn_carlsonRF_integrand`,
+  {forward}`Complex.integrableOn_carlsonRC_integrand` — absolute convergence of the defining
+  integrals of $`R_F` and $`R_C`.
+* {forward}`Complex.carlsonRF_comm_left`, {forward}`Complex.carlsonRF_comm_right` — $`R_F` is
   symmetric in its three arguments.
-* `Complex.carlsonRF_ofReal_mul` — homogeneity of degree `-1/2` under positive real
+* {forward}`Complex.carlsonRF_ofReal_mul` — homogeneity of degree $`-1/2` under positive real
   scaling.
-* `Complex.carlsonRF_self`, `Complex.carlsonRC_self` — the diagonal values
-  `R_F(x, x, x) = R_C(x, x) = x^(-1/2)`.
-* `Complex.carlsonRF_pos`, `Complex.carlsonRC_pos` — `R_F` and `R_C` are positive real numbers
-  at nonnegative real arguments, at most one of the symmetric ones zero.
-* `Complex.carlsonRC_eq_integral` — the defining integral of `R_C` (DLMF 19.2.17).
-* `Complex.carlsonRC_ofReal_eq_arccos`, `Complex.carlsonRC_ofReal_eq_arcosh` — the
-  elementary evaluation of `R_C` at real arguments (DLMF 19.2.19, 19.2.20):
-  `R_C(x, y) = arccos √(x/y) / √(y - x)` for `0 ≤ x < y`, and
-  `R_C(x, y) = arcosh √(x/y) / √(x - y)` for `0 < y < x`.
-* `Complex.carlsonRF_ofReal_eq_integral` — at nonnegative real arguments, `R_F` is the real
-  integral `½ ∫₀^∞ (√(t + x) √(t + y) √(t + z))⁻¹ dt`.
+* {forward}`Complex.carlsonRF_self`, {forward}`Complex.carlsonRC_self` — the diagonal values
+  $`R_F(x, x, x) = R_C(x, x) = x^{-1/2}`.
+* {forward}`Complex.carlsonRF_pos`, {forward}`Complex.carlsonRC_pos` — $`R_F` and $`R_C` are
+  positive real numbers at nonnegative real arguments, at most one of the symmetric ones zero.
+* {forward}`Complex.carlsonRC_eq_integral` — the defining integral of $`R_C` (DLMF 19.2.17).
+* {forward}`Complex.carlsonRC_ofReal_eq_arccos`, {forward}`Complex.carlsonRC_ofReal_eq_arcosh` — the
+  elementary evaluation of $`R_C` at real arguments (DLMF 19.2.19, 19.2.20):
+  $`R_C(x, y) = \operatorname{arccos}(\sqrt{x/y}) / \sqrt{y - x}` for $`0 \le x < y`, and
+  $`R_C(x, y) = \operatorname{arcosh}(\sqrt{x/y}) / \sqrt{x - y}` for $`0 < y < x`.
+* {forward}`Complex.carlsonRF_ofReal_eq_integral` — at nonnegative real arguments, $`R_F` is the
+  real integral
+  $`\frac{1}{2} \int_0^\infty \left(\sqrt{t + x} \sqrt{t + y} \sqrt{t + z}\right)^{-1} \, dt`.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §19.16 and §19.2(iv),
-  <https://dlmf.nist.gov/19.16>.
-* B. C. Carlson, *Special Functions of Applied Mathematics*, Academic Press, 1977, Chapter 9.
-* B. C. Carlson, Numerical computation of real or complex elliptic integrals, *Numer. Algorithms*
+* NIST _Digital Library of Mathematical Functions_, §19.16 and §19.2(iv),
+  {url}`https://dlmf.nist.gov/19.16`.
+* B. C. Carlson, _Special Functions of Applied Mathematics_, Academic Press, 1977, Chapter 9.
+* B. C. Carlson, Numerical computation of real or complex elliptic integrals, _Numer. Algorithms_
   10 (1995), 13–26.
 
-B. Braams' `lean-codes` (<https://github.com/bjbraams/lean-codes>) formalizes Carlson's book,
-including `R_F`, on top of Carlson's general `R`-function, a Dirichlet average over a simplex. This
-file instead works directly from the integral definition above and is not ported from it.
+B. Braams' [lean-codes](https://github.com/bjbraams/lean-codes)
+({url}`https://github.com/bjbraams/lean-codes`) formalizes Carlson's book, including $`R_F`, on top
+of Carlson's general $`R`-function, a Dirichlet average over a simplex. This file instead works
+directly from the integral definition above and is not ported from it.
 -/
 
 public section
@@ -83,39 +90,42 @@ open scoped ComplexOrder
 
 namespace Complex
 
-/-- **Carlson's symmetric elliptic integral of the first kind** (DLMF 19.16.1):
-`R_F(x, y, z) = ½ ∫₀^∞ (t + x)^(-1/2) (t + y)^(-1/2) (t + z)^(-1/2) dt`, with principal complex
-powers of each factor.
+/-- *Carlson's symmetric elliptic integral of the first kind* (DLMF 19.16.1):
+$`R_F(x, y, z) = \frac{1}{2} \int_0^\infty (t + x)^{-1/2} (t + y)^{-1/2} (t + z)^{-1/2} \, dt`, with
+principal complex powers of each factor.
 
-The integral converges when `x, y, z ∈ slitPlane ∪ {0}` with at most one of them `0`
-(`integrableOn_carlsonRF_integrand`); its behavior outside this domain is not characterized here.
-Where the integrand is not integrable, the value is the totalized junk value `0`. -/
+The integral converges when {lean}`x ∈ slitPlane ∪ {0} ∧ y ∈ slitPlane ∪ {0} ∧ z ∈ slitPlane ∪ {0}`
+with at most one of them $`0` ({forward}`integrableOn_carlsonRF_integrand`); its behavior outside
+this domain is not characterized here. Where the integrand is not integrable, the value is the
+totalized junk value $`0`. -/
 noncomputable def carlsonRF (x y z : ℂ) : ℂ :=
   (1 / 2 : ℂ) * ∫ t in Ioi (0 : ℝ),
     ((t : ℂ) + x) ^ (-(1 / 2) : ℂ) * ((t : ℂ) + y) ^ (-(1 / 2) : ℂ) *
       ((t : ℂ) + z) ^ (-(1 / 2) : ℂ)
 
-/-- **Carlson's degenerate integral** `R_C(x, y) = R_F(x, y, y)` (DLMF 19.2.17). Its integral form
-`½ ∫₀^∞ (t + x)^(-1/2) (t + y)⁻¹ dt` is `carlsonRC_eq_integral`. -/
+/-- *Carlson's degenerate integral* $`R_C(x, y) = R_F(x, y, y)` (DLMF 19.2.17). Its integral form
+$`\frac{1}{2} \int_0^\infty (t + x)^{-1/2} (t + y)^{-1} \, dt` is {forward}`carlsonRC_eq_integral`.
+-/
 noncomputable def carlsonRC (x y : ℂ) : ℂ :=
   carlsonRF x y y
 
-/-- The defining integral of `carlsonRF`. -/
+/-- The defining integral of {name}`carlsonRF`. -/
 theorem carlsonRF_def (x y z : ℂ) :
     carlsonRF x y z = (1 / 2 : ℂ) * ∫ t in Ioi (0 : ℝ),
       ((t : ℂ) + x) ^ (-(1 / 2) : ℂ) * ((t : ℂ) + y) ^ (-(1 / 2) : ℂ) *
         ((t : ℂ) + z) ^ (-(1 / 2) : ℂ) :=
   (rfl)
 
-/-- `carlsonRC` is the degenerate case `R_C(x, y) = R_F(x, y, y)` of `carlsonRF`. -/
+/-- {name}`carlsonRC` is the degenerate case $`R_C(x, y) = R_F(x, y, y)` of {name}`carlsonRF`. -/
 theorem carlsonRC_def (x y : ℂ) : carlsonRC x y = carlsonRF x y y :=
   (rfl)
 
 /-! ### Convergence -/
 
-/-- **Convergence of `R_F`.** The integrand of `carlsonRF x y z` is integrable on `(0, ∞)` when
-`x ∈ slitPlane ∪ {0}` and `y, z ∈ slitPlane`. By symmetry of the integrand this covers every
-argument triple in `slitPlane ∪ {0}` with at most one zero entry. -/
+/-- *Convergence of $`R_F`.* The integrand of {lean}`carlsonRF x y z` is integrable on
+$`(0, \infty)` when {lean}`x ∈ slitPlane ∪ {0}` and {lean}`y ∈ slitPlane ∧ z ∈ slitPlane`. By
+symmetry of the integrand this covers every argument triple in {lean}`slitPlane ∪ {0}` with at most
+one zero entry. -/
 theorem integrableOn_carlsonRF_integrand {x y z : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane) (hz : z ∈ slitPlane) :
     IntegrableOn (fun t : ℝ => ((t : ℂ) + x) ^ (-(1 / 2) : ℂ) * ((t : ℂ) + y) ^ (-(1 / 2) : ℂ) *
@@ -170,9 +180,9 @@ theorem integrableOn_carlsonRF_integrand {x y z : ℂ} (hx : x ∈ slitPlane ∪
     exact mul_le_mul (mul_le_mul h1 h2 (norm_nonneg _) ((norm_nonneg _).trans h1)) (hCz' t ht0)
       (norm_nonneg _) (mul_nonneg ((norm_nonneg _).trans h1) ((norm_nonneg _).trans h2))
 
-/-- **Convergence of `R_C`.** The integrand `t ↦ (t + x)^(-1/2) (t + y)⁻¹` of
-`carlsonRC_eq_integral` is integrable on `(0, ∞)` when `x ∈ slitPlane ∪ {0}` and
-`y ∈ slitPlane`. -/
+/-- *Convergence of $`R_C`.* The integrand $`t \mapsto (t + x)^{-1/2} (t + y)^{-1}` of
+{forward}`carlsonRC_eq_integral` is integrable on $`(0, \infty)` when {lean}`x ∈ slitPlane ∪ {0}`
+and {lean}`y ∈ slitPlane`. -/
 theorem integrableOn_carlsonRC_integrand {x y : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane) :
     IntegrableOn (fun t : ℝ => ((t : ℂ) + x) ^ (-(1 / 2) : ℂ) * ((t : ℂ) + y)⁻¹) (Ioi 0) := by
@@ -182,23 +192,23 @@ theorem integrableOn_carlsonRC_integrand {x y : ℂ} (hx : x ∈ slitPlane ∪ {
 
 /-! ### Symmetry and homogeneity -/
 
-/-- `R_F` is symmetric in its first two arguments. -/
+/-- $`R_F` is symmetric in its first two arguments. -/
 theorem carlsonRF_comm_left (x y z : ℂ) : carlsonRF x y z = carlsonRF y x z := by
   simp only [carlsonRF_def]
   congr 2
   funext t
   ring
 
-/-- `R_F` is symmetric in its last two arguments. -/
+/-- $`R_F` is symmetric in its last two arguments. -/
 theorem carlsonRF_comm_right (x y z : ℂ) : carlsonRF x y z = carlsonRF x z y := by
   simp only [carlsonRF_def]
   congr 2
   funext t
   ring
 
-/-- **Homogeneity of `R_F`.** For real `l > 0`,
-`R_F(l x, l y, l z) = l^(-1/2) R_F(x, y, z)`. No hypothesis on `x, y, z` is needed: the substitution
-`t = l s` identifies the two integrals whether or not they converge. -/
+/-- *Homogeneity of $`R_F`.* For real $`l > 0`, $`R_F(l x, l y, l z) = l^{-1/2} R_F(x, y, z)`. No
+hypothesis on $`x, y, z` is needed: the substitution $`t = l s` identifies the two integrals whether
+or not they converge. -/
 theorem carlsonRF_ofReal_mul {l : ℝ} (hl : 0 < l) (x y z : ℂ) :
     carlsonRF (l * x) (l * y) (l * z) = (l : ℂ) ^ (-(1 / 2) : ℂ) * carlsonRF x y z := by
   have hscale (s : ℝ) (w : ℂ) : (((l * s : ℝ) : ℂ) + l * w) ^ (-(1 / 2) : ℂ) =
@@ -228,8 +238,8 @@ theorem carlsonRF_ofReal_mul {l : ℝ} (hl : 0 < l) (x y z : ℂ) :
 
 /-! ### Diagonal values -/
 
-/-- **The integral form of `R_C`** (DLMF 19.2.17):
-`R_C(x, y) = ½ ∫₀^∞ (t + x)^(-1/2) (t + y)⁻¹ dt`. -/
+/-- *The integral form of $`R_C`* (DLMF 19.2.17):
+$`R_C(x, y) = \frac{1}{2} \int_0^\infty (t + x)^{-1/2} (t + y)^{-1} \, dt`. -/
 theorem carlsonRC_eq_integral (x y : ℂ) :
     carlsonRC x y = (1 / 2 : ℂ) * ∫ t in Ioi (0 : ℝ),
       ((t : ℂ) + x) ^ (-(1 / 2) : ℂ) * ((t : ℂ) + y)⁻¹ := by
@@ -238,7 +248,7 @@ theorem carlsonRC_eq_integral (x y : ℂ) :
   funext t
   rw [mul_assoc, cpow_neg_half_mul_self]
 
-/-- **The diagonal value of `R_F`**: `R_F(x, x, x) = x^(-1/2)` for `x` in the slit plane. -/
+/-- *The diagonal value of $`R_F`*: $`R_F(x, x, x) = x^{-1/2}` for {lean}`x` in the slit plane. -/
 @[simp]
 theorem carlsonRF_self {x : ℂ} (hx : x ∈ slitPlane) : carlsonRF x x x = x ^ (-(1 / 2) : ℂ) := by
   have hmem (t : ℝ) (ht : 0 ≤ t) : (t : ℂ) + x ∈ slitPlane :=
@@ -270,16 +280,17 @@ theorem carlsonRF_self {x : ℂ} (hx : x ∈ slitPlane) : carlsonRF x x x = x ^ 
   simp only [Complex.ofReal_zero, zero_add]
   ring
 
-/-- **The diagonal value of `R_C`**: `R_C(x, x) = x^(-1/2)` for `x` in the slit plane. -/
+/-- *The diagonal value of $`R_C`*: $`R_C(x, x) = x^{-1/2}` for {lean}`x` in the slit plane. -/
 @[simp]
 theorem carlsonRC_self {x : ℂ} (hx : x ∈ slitPlane) : carlsonRC x x = x ^ (-(1 / 2) : ℂ) :=
   carlsonRF_self hx
 
 /-! ### Real arguments -/
 
-/-- **`R_F` at nonnegative real arguments** is a real integral:
-`R_F(x, y, z) = ½ ∫₀^∞ (√(t + x) √(t + y) √(t + z))⁻¹ dt` for real `x, y, z ≥ 0`. The two integrands
-agree on `(0, ∞)`, so no convergence hypothesis is needed. -/
+/-- *$`R_F` at nonnegative real arguments* is a real integral:
+$`R_F(x, y, z) = \frac{1}{2} \int_0^\infty \left(\sqrt{t + x} \sqrt{t + y} \sqrt{t + z}\right)^{-1} \, dt`
+for real $`x, y, z \ge 0`. The two integrands agree on $`(0, \infty)`, so no convergence hypothesis
+is needed. -/
 theorem carlsonRF_ofReal_eq_integral {x y z : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z) :
     carlsonRF x y z =
       ((1 / 2 * ∫ t in Ioi (0 : ℝ), (√(t + x) * √(t + y) * √(t + z))⁻¹ : ℝ) : ℂ) := by
@@ -296,9 +307,10 @@ theorem carlsonRF_ofReal_eq_integral {x y z : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y)
   push_cast
   ring
 
-/-- **`R_F` is positive at real arguments**: for real `x ≥ 0` and `y, z > 0`, `R_F(x, y, z)` is a
-positive real number (in the order `ComplexOrder`, so its imaginary part is `0`). By symmetry, any
-one of the three arguments may be the one that vanishes. -/
+/-- *$`R_F` is positive at real arguments*: for real $`x \ge 0` and $`y, z > 0`, $`R_F(x, y, z)` is
+a positive real number (in the order {name}`Complex.partialOrder` of the scope ComplexOrder, so its
+imaginary part is $`0`). By symmetry, any one of the three arguments may be the one that vanishes.
+-/
 theorem carlsonRF_pos {x y z : ℝ} (hx : 0 ≤ x) (hy : 0 < y) (hz : 0 < z) :
     0 < carlsonRF x y z := by
   have hreal {w t : ℝ} (hw : 0 ≤ w) (ht : 0 < t) :
@@ -331,17 +343,19 @@ theorem carlsonRF_pos {x y z : ℝ} (hx : 0 ≤ x) (hy : 0 < y) (hz : 0 < z) :
       ((1 / 2 * ∫ t in Ioi (0 : ℝ), f t : ℝ) : ℂ) by push_cast; ring]
   exact Complex.zero_lt_real.mpr (by positivity)
 
-/-- **`R_C` is positive at real arguments**: for real `x ≥ 0` and `y > 0`, `R_C(x, y)` is a
-positive real number (in the order `ComplexOrder`, so its imaginary part is `0`). -/
+/-- *$`R_C` is positive at real arguments*: for real $`x \ge 0` and $`y > 0`, $`R_C(x, y)` is a
+positive real number (in the order {name}`Complex.partialOrder` of the scope ComplexOrder, so its
+imaginary part is $`0`). -/
 theorem carlsonRC_pos {x y : ℝ} (hx : 0 ≤ x) (hy : 0 < y) :
     0 < carlsonRC x y :=
   carlsonRF_pos hx hy hy
 
-/-! ### Elementary evaluation of `R_C` -/
+/-! ### Elementary evaluation of $`R_C` -/
 
-/-- At real arguments `x ≥ 0`, `y > 0`, `R_C(x, y)` is half the real integral
-`∫₀^∞ (√(t + x))⁻¹ (t + y)⁻¹ dt`, so an antiderivative `G` of that integrand on `(0, ∞)` that is
-continuous at `0` and vanishes at `∞` gives `R_C(x, y) = -G(0)/2`. -/
+/-- At real arguments $`x \ge 0`, $`y > 0`, $`R_C(x, y)` is half the real integral
+$`\int_0^\infty \left(\sqrt{t + x}\right)^{-1} (t + y)^{-1} \, dt`, so an antiderivative {lean}`G`
+of that integrand on $`(0, \infty)` that is continuous at $`0` and vanishes at $`\infty` gives
+$`R_C(x, y) = -G(0)/2`. -/
 private theorem carlsonRC_ofReal_eq_of_hasDerivAt {x y : ℝ} (hx : 0 ≤ x) (hy : 0 < y)
     {G : ℝ → ℝ} (hG0 : ContinuousWithinAt G (Ici 0) 0)
     (hG : ∀ t : ℝ, 0 < t → HasDerivAt G ((√(t + x))⁻¹ * (t + y)⁻¹) t)
@@ -366,8 +380,8 @@ private theorem carlsonRC_ofReal_eq_of_hasDerivAt {x y : ℝ} (hx : 0 ≤ x) (hy
   push_cast
   ring
 
-/-- **Elementary `R_C`, circular case** (DLMF 19.2.19): for real `0 ≤ x < y`,
-`R_C(x, y) = arccos (√(x / y)) / √(y - x)`. -/
+/-- *Elementary $`R_C`, circular case* (DLMF 19.2.19): for real $`0 \le x < y`,
+$`R_C(x, y) = \operatorname{arccos}(\sqrt{x / y}) / \sqrt{y - x}`. -/
 theorem carlsonRC_ofReal_eq_arccos {x y : ℝ} (hx : 0 ≤ x) (hxy : x < y) :
     carlsonRC x y = ((Real.arccos (√(x / y)) / √(y - x) : ℝ) : ℂ) := by
   have hy : 0 < y := hx.trans_lt hxy
@@ -407,8 +421,8 @@ theorem carlsonRC_ofReal_eq_arccos {x y : ℝ} (hx : 0 ≤ x) (hxy : x < y) :
     rw [Real.sqrt_one] at h1
     simpa using ((Real.continuous_arccos.tendsto 1).comp h1).const_mul (-(2 / √(y - x)))
 
-/-- **Elementary `R_C`, hyperbolic case** (DLMF 19.2.20): for real `0 < y < x`,
-`R_C(x, y) = arcosh (√(x / y)) / √(x - y)`. -/
+/-- *Elementary $`R_C`, hyperbolic case* (DLMF 19.2.20): for real $`0 < y < x`,
+$`R_C(x, y) = \operatorname{arcosh}(\sqrt{x / y}) / \sqrt{x - y}`. -/
 theorem carlsonRC_ofReal_eq_arcosh {x y : ℝ} (hy : 0 < y) (hyx : y < x) :
     carlsonRC x y = ((Real.arcosh (√(x / y)) / √(x - y) : ℝ) : ℂ) := by
   have hone (t : ℝ) (ht : 0 ≤ t) : 1 < √((t + x) / (t + y)) := by

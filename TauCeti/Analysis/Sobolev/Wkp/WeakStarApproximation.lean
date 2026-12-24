@@ -8,31 +8,36 @@ module
 public import TauCeti.Analysis.Sobolev.Wkp.Mollification
 public import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic
 
+set_option doc.verso true
+
 /-!
 # Local approximation of bounded Sobolev functions
 
-For `u ∈ W^{k+1,∞}(Ω)`, the classical order-`k+1` iterated gradient of the single smooth
-approximant `smoothField phi (value (k + 1) u)` equals the mollification of its highest weak
-derivative `iteratedGradient k u` wherever the closed bump ball stays inside `Ω`. There it
-is bounded by the essential supremum of that weak derivative
-(`norm_iteratedGradientChain_smoothField_value_top_le` in `Mollification.lean`). The two
-fields agree eventually on any set with a positive thickening contained in `Ω`
-(`eventually_eqOn_iteratedGradientChain_smoothField_value`, also in `Mollification.lean`).
-Here we prove finite lower-`Lᵖ` convergence on bounded such sets and convergence against
-arbitrary integrable test fields through continuous bilinear maps on measurable such sets.
-In particular, both apply to compact subsets of `Ω`, by
-`IsCompact.exists_thickening_subset_open`. Lower orders of the same approximant follow by
-applying these results to `lowerOrder` and using `value_succ`.
+For $`u \in W^{k+1,\infty}(\Omega)`, the classical order-$`k+1` iterated gradient of the single
+smooth approximant $`\operatorname{smoothField}(\varphi, \operatorname{value}(k + 1, u))` equals the
+mollification of its highest weak derivative $`\operatorname{iteratedGradient}(k, u)` wherever the
+closed bump ball stays inside $`\Omega`. There it is bounded by the essential supremum of that weak
+derivative
+({name (full := TauCeti.Wkp.norm_iteratedGradientChain_smoothField_value_top_le)}`norm_iteratedGradientChain_smoothField_value_top_le`
+in {module}`TauCeti.Analysis.Sobolev.Wkp.Mollification`). The two fields agree eventually on any set
+with a positive thickening contained in $`\Omega`
+({name (full := TauCeti.Wkp.eventually_eqOn_iteratedGradientChain_smoothField_value)}`eventually_eqOn_iteratedGradientChain_smoothField_value`,
+also in {module}`TauCeti.Analysis.Sobolev.Wkp.Mollification`). Here we prove finite lower-$`L^p`
+convergence on bounded such sets and convergence against arbitrary integrable test fields through
+continuous bilinear maps on measurable such sets. In particular, both apply to compact subsets of
+$`\Omega`, by {name}`IsCompact.exists_thickening_subset_open`. Lower orders of the same approximant
+follow by applying these results to {name (full := TauCeti.Wkp.lowerOrder)}`lowerOrder` and using
+{name (full := TauCeti.Wkp.value_succ)}`value_succ`.
 
 The underlying zero-extended field mollifications also converge against integrable tests
 on the whole domain. This does not assert convergence of classical derivatives near the
 boundary: zero extension need not preserve weak derivatives there. No boundary regularity
-or finite measure of `Ω` is assumed, and no full `W^{k,∞}` norm convergence is claimed.
+or finite measure of $`\Omega` is assumed, and no full $`W^{k,\infty}` norm convergence is claimed.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 5.3.1.
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* L. C. Evans, _Partial Differential Equations_, Section 5.3.1.
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Proposition 4.21.
 -/
 
@@ -51,9 +56,10 @@ variable {E F : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductS
 
 variable [CompleteSpace F]
 
-/-- Zero-extended bounded field mollifications converge against integrable test fields on
-any measurable subset of `Ω`. Specializing the bilinear map to `lsmul ℝ ℝ` gives scalar tests.
-For classical derivatives of one smooth approximant, use the interior theorem below. -/
+/-- Zero-extended bounded field mollifications converge against integrable test fields on any
+measurable subset of $`\Omega`. Specializing the bilinear map to
+$`\operatorname{lsmul}(\mathbb{R}, \mathbb{R})` gives scalar tests. For classical derivatives of one
+smooth approximant, use the interior theorem below. -/
 theorem _root_.ContinuousLinearMap.tendsto_setIntegral_bilin_smoothField_top
     {G H : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [NormedAddCommGroup H] [NormedSpace ℝ H] [CompleteSpace H]
@@ -82,8 +88,8 @@ theorem _root_.ContinuousLinearMap.tendsto_setIntegral_bilin_smoothField_top
     · simp [hx]
   simpa only [hsource, htarget, integral_indicator hs] using hlim
 
-/-- On every bounded subset of `Ω`, zero-extended mollifications of an `Lᵠ` field converge in
-`Lᵖ` whenever `1 ≤ p < ∞` and `p ≤ q`, including `q = ∞`. -/
+/-- On every bounded subset of $`\Omega`, zero-extended mollifications of an $`L^q` field converge
+in $`L^p` whenever $`1 \le p < \infty` and $`p \le q`, including $`q = \infty`. -/
 theorem tendsto_eLpNorm_smoothField_sub_restrict {p q : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : p ≠ ∞) (hpq : p ≤ q)
     {I : Type*} {l : Filter I} {phi : I → ContDiffBump (0 : E)}
@@ -103,10 +109,10 @@ theorem tendsto_eLpNorm_smoothField_sub_restrict {p q : ℝ≥0∞}
     (ae_mono (Measure.restrict_mono_set mu hsO))] with x hx
   simp only [Pi.sub_apply, smoothField_def, indicator_of_mem hx]
 
-/-- For `u ∈ W^{k+1,q}(Ω)`, the classical order-`k+1` iterated gradient of
-`smoothField (phi i) (value (k + 1) u)` converges to the highest weak derivative
-`iteratedGradient k u` in `Lᵖ(s)` on any bounded set `s` with a positive thickening contained
-in `Ω`, whenever `1 ≤ p < ∞` and `p ≤ q`. -/
+/-- For $`u \in W^{k+1,q}(\Omega)`, the classical order-$`k+1` iterated gradient of
+$`\operatorname{smoothField}(\operatorname{phi}(i), \operatorname{value}(k + 1, u))` converges to
+the highest weak derivative {lean}`iteratedGradient k u` in $`L^p(s)` on any bounded set {lean}`s`
+with a positive thickening contained in $`\Omega`, whenever $`1 \le p < \infty` and $`p \le q`. -/
 theorem tendsto_eLpNorm_iteratedGradientChain_smoothField_value_sub_restrict
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] (hp : p ≠ ∞) (hpq : p ≤ q)
     (k : ℕ) (u : Wkp mu Omega q (k + 1))
@@ -126,10 +132,11 @@ theorem tendsto_eLpNorm_iteratedGradientChain_smoothField_value_sub_restrict
     (ae_mono (Measure.restrict_mono_set mu subset_closure))] with x hx
   simp only [Pi.sub_apply, hi hx]
 
-/-- For `u ∈ W^{k+1,∞}(Ω)`, the classical order-`k+1` iterated gradient of
-`smoothField (phi i) (value (k + 1) u)` converges weak-star to `iteratedGradient k u` on
-any measurable set `s` with a positive thickening contained in `Ω`, against integrable test
-fields through the continuous bilinear map `B`. No boundedness of `s` is required. -/
+/-- For $`u \in W^{k+1,\infty}(\Omega)`, the classical order-$`k+1` iterated gradient of
+$`\operatorname{smoothField}(\operatorname{phi}(i), \operatorname{value}(k + 1, u))` converges
+weak-star to {lean}`iteratedGradient k u` on any measurable set {lean}`s` with a positive thickening
+contained in $`\Omega`, against integrable test fields through the continuous bilinear map
+{lean}`B`. No boundedness of {lean}`s` is required. -/
 theorem tendsto_setIntegral_bilin_iteratedGradientChain_smoothField_value_top
     {G H : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [NormedAddCommGroup H] [NormedSpace ℝ H] [CompleteSpace H]
@@ -150,9 +157,10 @@ theorem tendsto_setIntegral_bilin_iteratedGradientChain_smoothField_value_top
   intro x hx
   simp only [hi hx]
 
-/-- For `u ∈ W^{k+1,∞}` on the whole space, the classical order-`k+1` iterated gradient of
-`smoothField (phi i) (value (k + 1) u)` converges weak-star to `iteratedGradient k u` against
-any integrable test field through `B`, without compact-support or finite-measure hypotheses. -/
+/-- For $`u \in W^{k+1,\infty}` on the whole space, the classical order-$`k+1` iterated gradient of
+$`\operatorname{smoothField}(\operatorname{phi}(i), \operatorname{value}(k + 1, u))` converges
+weak-star to {lean}`iteratedGradient k u` against any integrable test field through {lean}`B`,
+without compact-support or finite-measure hypotheses. -/
 theorem tendsto_integral_bilin_iteratedGradientChain_smoothField_value_top
     {G H : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [NormedAddCommGroup H] [NormedSpace ℝ H] [CompleteSpace H]

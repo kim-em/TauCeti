@@ -7,60 +7,76 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.TranslatedTheta.Basic
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.HalfPeriod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Addition and duplication of the translated theta function at a half-period
 
-Let `Λ` be the lattice of a period pair `L`, `σ = L.reducedSigma` its reduced sigma function and
-`t` a point of order two of `ℂ / Λ` (`t ∉ Λ`, `2 t ∈ Λ`). The translated theta function
-`θ = L.translatedTheta t`, `θ (z) = exp (-(π / A) conj(t) z) σ (z + t) / σ (t)`, is the normalised
-twisted translate of `σ` by `t`. Write `e = ℘ (t)` and `c = 3 e² - g₂ / 4`, which is `℘'' (t) / 2`.
-This file transfers the addition and duplication formulas of `σ` to the pair `(θ, σ)`:
+Let $`\Lambda` be the lattice of a period pair $`L`, $`\sigma` = {name}`PeriodPair.reducedSigma` of
+$`L` its reduced sigma function and $`t` a point of order two of $`\mathbb{C} / \Lambda`
+($`t \notin \Lambda`, $`2 t \in \Lambda`). The translated theta function $`\theta` =
+{name}`PeriodPair.translatedTheta` of $`L` at $`t`,
+$`\theta(z) = \exp(-(\pi / A) \operatorname{conj}(t) z) \sigma(z + t) / \sigma(t)`, is the
+normalised twisted translate of $`\sigma` by $`t`. Write $`e = \mathcal{P} (t)` and
+$`c = 3 e^2 - g_2 / 4`, which is $`\mathcal{P}'' (t) / 2`. This file transfers the addition and
+duplication formulas of $`\sigma` to the pair $`(\theta, \sigma)`:
 
-* `θ (z)² = (℘ (z) - e) σ (z)²` for `z ∉ Λ` (`PeriodPair.translatedTheta_sq`), and
-  `(℘ (z + t) - e) θ (z)² = c σ (z)²` for `z + t ∉ Λ`
-  (`PeriodPair.weierstrassP_add_sub_mul_translatedTheta_sq`); so the coordinate
-  `x (z) = ℘ (z + t) - e` is `c σ² / θ²`;
-* the **addition formula** `θ (z + w) θ (z - w) = θ (z)² θ (w)² - c σ (z)² σ (w)²`
-  (`PeriodPair.translatedTheta_add_mul_translatedTheta_sub`), for all `z`, `w`;
-* the **duplication formulas** `θ (2 z) = θ (z)⁴ - c σ (z)⁴`
-  (`PeriodPair.translatedTheta_two_mul`) and
-  `σ (2 z)² = 4 θ (z)² σ (z)² (θ (z)⁴ + 3 e θ (z)² σ (z)² + c σ (z)⁴)`
-  (`PeriodPair.reducedSigma_two_mul_sq`), for all `z`; and `σ (2 z)` itself, not only its square:
-  `σ (2 z) = c₀⁴ ℘' (z + t) θ (z)⁴`
-  (`PeriodPair.reducedSigma_two_mul_eq_mul_translatedTheta_pow_four`, the duplication formula
-  `σ (2 z) = -℘' (z) σ (z)⁴` read at `z + t`) and `c σ (2 z) = ℘' (z + t) θ (z)⁴`
-  (`PeriodPair.mul_reducedSigma_two_mul`), with `c₀` as below;
-* for `c₀ = (T_t σ) (0)`, the twisted translate of `σ` at `0`, so that `T_t σ = c₀ θ`
-  (`PeriodPair.twistedTranslate_reducedSigma_eq_smul_translatedTheta`): `c₀ T_t θ = -σ`
-  (`PeriodPair.smul_twistedTranslate_translatedTheta`) and `c₀⁴ c = 1`
-  (`PeriodPair.twistedTranslate_reducedSigma_zero_pow_four_mul_eq_one`).
+* $`\theta (z)^2 = (\mathcal{P} (z) - e) \sigma (z)^2` for $`z \notin \Lambda`
+  ({forward}`PeriodPair.translatedTheta_sq`), and
+  $`(\mathcal{P} (z + t) - e) \theta (z)^2 = c \sigma (z)^2` for $`z + t \notin \Lambda`
+  ({forward}`PeriodPair.weierstrassP_add_sub_mul_translatedTheta_sq`); so the coordinate
+  $`x (z) = \mathcal{P} (z + t) - e` is $`c \sigma^2 / \theta^2`;
+* the *addition formula*
+  $`\theta (z + w) \theta (z - w) = \theta (z)^2 \theta (w)^2 - c \sigma (z)^2 \sigma (w)^2`
+  ({forward}`PeriodPair.translatedTheta_add_mul_translatedTheta_sub`), for all $`z`, $`w`;
+* the *duplication formulas* $`\theta (2 z) = \theta (z)^4 - c \sigma (z)^4`
+  ({forward}`PeriodPair.translatedTheta_two_mul`) and
+  $`\sigma (2 z)^2 = 4 \theta (z)^2 \sigma (z)^2 (\theta (z)^4 + 3 e \theta (z)^2 \sigma (z)^2 + c \sigma (z)^4)`
+  ({forward}`PeriodPair.reducedSigma_two_mul_sq`), for all $`z`; and $`\sigma (2 z)` itself, not
+  only its square: $`\sigma (2 z) = c_0^4 \mathcal{P}' (z + t) \theta (z)^4`
+  ({forward}`PeriodPair.reducedSigma_two_mul_eq_mul_translatedTheta_pow_four`, the duplication
+  formula $`\sigma (2 z) = -\mathcal{P}' (z) \sigma (z)^4` read at $`z + t`) and
+  $`c \sigma (2 z) = \mathcal{P}' (z + t) \theta (z)^4`
+  ({forward}`PeriodPair.mul_reducedSigma_two_mul`), with $`c_0` as below;
+* for $`c_0 = (T_t \sigma) (0)`, the twisted translate of $`\sigma` at $`0`, so that
+  $`T_t \sigma = c_0 \theta`
+  ({name}`PeriodPair.twistedTranslate_reducedSigma_eq_smul_translatedTheta`):
+  $`c_0 T_t \theta = -\sigma` ({forward}`PeriodPair.smul_twistedTranslate_translatedTheta`) and
+  $`c_0^4 c = 1` ({forward}`PeriodPair.twistedTranslate_reducedSigma_zero_pow_four_mul_eq_one`).
 
-So doubling `z ↦ 2 z` acts on the pair `(θ (z)², σ (z)²)` by binary quartic forms: these are the
-homogenised duplication formulas of `ℂ / Λ`, with its origin `0`, in the coordinate
-`X = θ² / σ² = ℘ - e`, whose pole is at `0`. For a lattice scaled so that `℘'' (t) = 2`, `c = 1`
-and `(X, ℘' / 2 - a₁ X / 2)` lies on the curve `y² + a₁ x y = x³ + x` with `a₁² = 12 e`. The
-coordinate `x = c / X = c σ² / θ² = ℘ (z + t) - e` is a different function, with its pole at `t`;
-`X ↦ c / X` is the translation by `t`, not a change of origin, so in `x` the forms describe
-`x (z) ↦ x (2 z)` rather than doubling for the origin `t`. At torsion points the forms drive the
-integrality of the values of `θ` and `σ`.
+So doubling $`z \mapsto 2 z` acts on the pair $`(\theta (z)^2, \sigma (z)^2)` by binary quartic
+forms: these are the homogenised duplication formulas of $`\mathbb{C} / \Lambda`, with its origin
+$`0`, in the coordinate $`X = \theta^2 / \sigma^2 = \mathcal{P} - e`, whose pole is at $`0`. For a
+lattice scaled so that $`\mathcal{P}'' (t) = 2`, $`c = 1` and $`(X, \mathcal{P}' / 2 - a_1 X / 2)`
+lies on the curve $`y^2 + a_1 x y = x^3 + x` with $`a_1^2 = 12 e`. The coordinate
+$`x = c / X = c \sigma^2 / \theta^2 = \mathcal{P} (z + t) - e` is a different function, with its
+pole at $`t`; $`X \mapsto c / X` is the translation by $`t`, not a change of origin, so in $`x` the
+forms describe $`x (z) \mapsto x (2 z)` rather than doubling for the origin $`t`. At torsion points
+the forms drive the integrality of the values of $`\theta` and $`\sigma`.
 
-The constant `c` is identified through a second point of order two `u`: evaluating the second
-identity at `u` gives `c = (e - ℘ (u)) (e - ℘ (u + t))`, which is `3 e² - g₂ / 4` because the
-three values of `℘` at the points of order two are the roots of `4 X³ - g₂ X - g₃`.
+The constant $`c` is identified through a second point of order two $`u`: evaluating the second
+identity at $`u` gives $`c = (e - \mathcal{P} (u)) (e - \mathcal{P} (u + t))`, which is
+$`3 e^2 - g_2 / 4` because the three values of {forward_lean}`℘` at the points of order two are the
+roots of $`4 X^3 - g_2 X - g_3`.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, Graduate Texts in
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, Graduate Texts in
   Mathematics 151, Springer, 1994, §I.5 (the sigma function and its addition formula).
 * NIST Digital Library of Mathematical Functions, §23.10 (addition and duplication formulas for
-  `σ` and `℘`).
-* The statements follow `New.CMLattice.theta_sq`, `New.CMLattice.theta_add_mul_theta_sub`,
-  `New.CMLattice.theta_two_mul`, `New.CMLattice.sigma_two_mul_sq`,
-  `New.CMLattice.sigma_two_mul_eq` and `New.CMLattice.twistedTranslate_t_sigma_zero_pow_four` in
-  `Lib/CM/Sigma/ThetaSections.lean` and `Lib/CM/Integrality/Doubling.lean` of the folder `grh` of
-  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207, there
-  for a lattice normalised by `℘'' (t) = 2`.
+  $`\sigma` and {forward_lean}`℘`).
+* The statements follow the source's lemma on the square of theta, its lemma on the product of theta
+  at a sum and at a difference, its duplication lemma for theta, its lemma on the square of sigma at
+  a double, its duplication lemma for sigma and its lemma on the fourth power of the twisted
+  translate of sigma at zero in [Lib/CM/Sigma/ThetaSections.lean][ThetaSections] and
+  [Lib/CM/Integrality/Doubling.lean][Doubling] of the folder grh of
+  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207, there for
+  a lattice normalised by $`\mathcal{P}'' (t) = 2`.
+
+[ThetaSections]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Sigma/ThetaSections.lean
+[Doubling]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Integrality/Doubling.lean
 -/
 
 public section
@@ -73,7 +89,7 @@ variable (L : PeriodPair) {t : ℂ}
 
 /-! ### Translation by a half-period -/
 
-/-- Translating `σ` by the period `2 t` of a half-period `t ∉ Λ`. -/
+/-- Translating $`\sigma` by the period {lean}`2 * t` of a half-period $`t \notin \Lambda`. -/
 private theorem reducedSigma_add_two_mul (ht : t ∉ L.lattice) (h2t : 2 * t ∈ L.lattice) (z : ℂ) :
     L.reducedSigma (z + 2 * t) =
       -(exp ((ZLattice.sigmaSignData L.lattice).form t z) *
@@ -85,7 +101,8 @@ private theorem reducedSigma_add_two_mul (ht : t ∉ L.lattice) (h2t : 2 * t ∈
   push_cast
   ring
 
-/-- `σ (z + t) = exp ((π / A) conj(t) z) σ (t) θ (z)` for `t ∉ Λ`. -/
+/-- $`\sigma(z + t) = \exp((\pi / A) \operatorname{conj}(t) z) \sigma(t) \theta(z)` for
+$`t \notin \Lambda`. -/
 private theorem reducedSigma_add_eq_mul_translatedTheta (ht : t ∉ L.lattice) (z : ℂ) :
     L.reducedSigma (z + t) = exp ((ZLattice.sigmaSignData L.lattice).form t z) *
       L.reducedSigma t * L.translatedTheta t z := by
@@ -93,8 +110,8 @@ private theorem reducedSigma_add_eq_mul_translatedTheta (ht : t ∉ L.lattice) (
   rw [translatedTheta_def, exp_neg]
   field_simp
 
-/-- `θ (z + t) = -exp ((π / A) conj(t) z) exp ((π / A) |t|²) σ (z) / σ (t)` at a half-period
-`t ∉ Λ`. -/
+/-- At a half-period $`t \notin \Lambda`,
+$`\theta(z + t) = -\exp((\pi / A) \overline{t} z) \exp((\pi / A) |t|^2) \sigma(z) / \sigma(t)`. -/
 private theorem translatedTheta_add_self (ht : t ∉ L.lattice) (h2t : 2 * t ∈ L.lattice) (z : ℂ) :
     L.translatedTheta t (z + t) =
       -(exp ((ZLattice.sigmaSignData L.lattice).form t z) *
@@ -105,9 +122,10 @@ private theorem translatedTheta_add_self (ht : t ∉ L.lattice) (h2t : 2 * t ∈
     exp_neg, exp_add]
   field_simp
 
-/-- **`c₀ T_t θ = -σ`.** At a half-period `t ∉ Λ`, the twisted translate by `t` of the translated
-theta function is `-σ`, up to the factor `c₀ = (T_t σ) (0)`: indeed `c₀ T_t θ = T_t (T_t σ)` is
-the twisted translate of `σ` by the period `2 t`, on which `σ` has the sign `-1`. -/
+/-- *$`c_0 T_t \theta = -\sigma`.* At a half-period $`t \notin \Lambda`, the twisted translate by
+{lean}`t` of the translated theta function is $`-\sigma`, up to the factor
+$`c_0 = (T_t \sigma) (0)`: indeed $`c_0 T_t \theta = T_t (T_t \sigma)` is the twisted translate of
+$`\sigma` by the period {lean}`2 * t`, on which $`\sigma` has the sign $`-1`. -/
 theorem smul_twistedTranslate_translatedTheta (ht : t ∉ L.lattice) (h2t : 2 * t ∈ L.lattice) :
     (ZLattice.sigmaSignData L.lattice).twistedTranslate t L.reducedSigma 0 •
         (ZLattice.sigmaSignData L.lattice).twistedTranslate t (L.translatedTheta t) =
@@ -123,8 +141,9 @@ theorem smul_twistedTranslate_translatedTheta (ht : t ∉ L.lattice) (h2t : 2 * 
     ← two_mul]
   simpa using h
 
-/-- At a half-period `t ∉ Λ`,
-`T_u σ = -((T_t σ) (0) * exp (-π i E (u, t))) • T_(u + t) θ` for all `u : ℂ`. -/
+/-- At a half-period $`t \notin \Lambda`,
+$`T_u(\sigma) = -((T_t(\sigma))(0) \cdot \exp(-\pi(i, E, (u, t)))) \cdot T_{u + t}(\theta)` for all
+$`u : \mathbb{C}`. -/
 theorem twistedTranslate_reducedSigma (ht : t ∉ L.lattice) (h2t : 2 * t ∈ L.lattice) (u : ℂ) :
     (ZLattice.sigmaSignData L.lattice).twistedTranslate u L.reducedSigma =
       -((ZLattice.sigmaSignData L.lattice).twistedTranslate t L.reducedSigma 0 *
@@ -136,10 +155,11 @@ theorem twistedTranslate_reducedSigma (ht : t ∉ L.lattice) (h2t : 2 * t ∈ L.
   rw [← neg_neg ((ZLattice.sigmaSignData L.lattice).twistedTranslate u L.reducedSigma), ← h,
     neg_smul]
 
-/-! ### The squares of `θ` and `σ` -/
+/-! ### The squares of $`\theta` and $`\sigma` -/
 
-/-- **`θ² = (℘ - ℘ (t)) σ²`.** At a half-period `t ∉ Λ`, `θ (z)² = (℘ (z) - ℘ (t)) σ (z)²` for
-every `z ∉ Λ`. This is the addition formula of `σ` at the pair `(z, t)`. -/
+/-- *$`\theta^2 = (\mathcal{P} - \mathcal{P} (t)) \sigma^2`.* At a half-period $`t \notin \Lambda`,
+$`\theta (z)^2 = (\mathcal{P} (z) - \mathcal{P} (t)) \sigma (z)^2` for every $`z \notin \Lambda`.
+This is the addition formula of $`\sigma` at the pair $`(z, t)`. -/
 theorem translatedTheta_sq (ht : t ∉ L.lattice) (h2t : 2 * t ∈ L.lattice) {z : ℂ}
     (hz : z ∉ L.lattice) :
     L.translatedTheta t z ^ 2 = (℘[L] z - ℘[L] t) * L.reducedSigma z ^ 2 := by
@@ -153,8 +173,9 @@ theorem translatedTheta_sq (ht : t ∉ L.lattice) (h2t : 2 * t ∈ L.lattice) {z
   linear_combination L.reducedSigma (z + t) * hshift -
     exp ((ZLattice.sigmaSignData L.lattice).form t z) ^ 2 * hadd
 
-/-- The relation `(℘ (z + t) - ℘ (t)) θ (z)² σ (t)⁴ = exp ((π / A) |t|²)² σ (z)²`, the square of
-`θ` at `z + t` rewritten through the translation by `t`. -/
+/-- The relation
+$`(\mathcal{P}(z + t) - \mathcal{P}(t)) \theta(z)^2 \sigma(t)^4 = \exp((\pi / A) |t|^2)^2 \sigma(z)^2`,
+the square of $`\theta` at $`z + t` rewritten through the translation by {lean}`t`. -/
 private theorem weierstrassP_add_sub_mul_translatedTheta_sq_mul (ht : t ∉ L.lattice)
     (h2t : 2 * t ∈ L.lattice) {z : ℂ} (hzt : z + t ∉ L.lattice) :
     (℘[L] (z + t) - ℘[L] t) * L.translatedTheta t z ^ 2 * L.reducedSigma t ^ 4 =
@@ -165,9 +186,9 @@ private theorem weierstrassP_add_sub_mul_translatedTheta_sq_mul (ht : t ∉ L.la
   field_simp at h
   linear_combination -h
 
-/-- The constant `exp ((π / A) |t|²)²` is `(3 ℘ (t)² - g₂ / 4) σ (t)⁴`: evaluate the previous
-relation at a second point of order two `u`, where `℘ (u + t)` is the third root of
-`4 X³ - g₂ X - g₃`. -/
+/-- The constant $`\exp((\pi / A) |t|^2)^2` is $`(3 \mathcal{P} (t)^2 - g_2 / 4) \sigma (t)^4`:
+evaluate the previous relation at a second point of order two $`u`, where $`\mathcal{P} (u + t)` is
+the third root of $`4 X^3 - g_2 X - g_3`. -/
 private theorem exp_form_self_sq (ht : t ∉ L.lattice) (h2t : 2 * t ∈ L.lattice) :
     exp ((ZLattice.sigmaSignData L.lattice).form t t) ^ 2 =
       (3 * ℘[L] t ^ 2 - L.g₂ / 4) * L.reducedSigma t ^ 4 := by
@@ -185,8 +206,9 @@ private theorem exp_form_self_sq (ht : t ∉ L.lattice) (h2t : 2 * t ∈ L.latti
   apply mul_left_cancel₀ (pow_ne_zero 2 hσu)
   linear_combination -h - L.reducedSigma u ^ 2 * L.reducedSigma t ^ 4 * hc / 2
 
-/-- **`c₀⁴ (3 ℘ (t)² - g₂ / 4) = 1`.** At a half-period `t ∉ Λ`, the fourth power of
-`c₀ = (T_t σ) (0)` is the inverse of `3 ℘ (t)² - g₂ / 4 = ℘'' (t) / 2`. -/
+/-- *$`c_0^4 (3 \mathcal{P} (t)^2 - g_2 / 4) = 1`.* At a half-period $`t \notin \Lambda`, the fourth
+power of $`c_0 = (T_t \sigma) (0)` is the inverse of
+$`3 \mathcal{P} (t)^2 - g_2 / 4 = \mathcal{P}'' (t) / 2`. -/
 theorem twistedTranslate_reducedSigma_zero_pow_four_mul_eq_one (ht : t ∉ L.lattice)
     (h2t : 2 * t ∈ L.lattice) :
     (ZLattice.sigmaSignData L.lattice).twistedTranslate t L.reducedSigma 0 ^ 4 *
@@ -197,9 +219,11 @@ theorem twistedTranslate_reducedSigma_zero_pow_four_mul_eq_one (ht : t ∉ L.lat
   field_simp
   linear_combination -4 * h
 
-/-- **`(℘ (z + t) - ℘ (t)) θ² = (3 ℘ (t)² - g₂ / 4) σ²`.** At a half-period `t ∉ Λ`, the
-coordinate `x (z) = ℘ (z + t) - ℘ (t)` satisfies `x (z) θ (z)² = (3 ℘ (t)² - g₂ / 4) σ (z)²` for
-every `z` with `z + t ∉ Λ`. -/
+/-- *$`(\mathcal{P}(z + t) - \mathcal{P}(t)) \theta^2 = (3 \mathcal{P}(t)^2 - g_2 / 4) \sigma^2`.*
+At a half-period $`t \notin \Lambda`, the coordinate
+$`x (z) = \mathcal{P} (z + t) - \mathcal{P} (t)` satisfies
+$`x (z) \theta (z)^2 = (3 \mathcal{P} (t)^2 - g_2 / 4) \sigma (z)^2` for every {lean}`z` with
+$`z + t \notin \Lambda`. -/
 theorem weierstrassP_add_sub_mul_translatedTheta_sq (ht : t ∉ L.lattice) (h2t : 2 * t ∈ L.lattice)
     {z : ℂ} (hzt : z + t ∉ L.lattice) :
     (℘[L] (z + t) - ℘[L] t) * L.translatedTheta t z ^ 2 =
@@ -211,8 +235,8 @@ theorem weierstrassP_add_sub_mul_translatedTheta_sq (ht : t ∉ L.lattice) (h2t 
 
 /-! ### Addition and duplication -/
 
-/-- The addition formula off the exceptional sets, from the addition formula of `σ` at
-`(z + t, w)`. -/
+/-- The addition formula off the exceptional sets, from the addition formula of $`\sigma` at
+$`(z + t, w)`. -/
 private theorem translatedTheta_add_mul_translatedTheta_sub_of_notMem (ht : t ∉ L.lattice)
     (h2t : 2 * t ∈ L.lattice) {z w : ℂ} (hzt : z + t ∉ L.lattice) (hw : w ∉ L.lattice) :
     L.translatedTheta t (z + w) * L.translatedTheta t (z - w) =
@@ -230,8 +254,9 @@ private theorem translatedTheta_add_mul_translatedTheta_sub_of_notMem (ht : t �
     exp ((ZLattice.sigmaSignData L.lattice).form t z) ^ 2 * L.reducedSigma t ^ 2 *
       (L.translatedTheta t z ^ 2 * hθw + L.reducedSigma w ^ 2 * hx)
 
-/-- **The addition formula of the translated theta function.** At a half-period `t ∉ Λ`,
-`θ (z + w) θ (z - w) = θ (z)² θ (w)² - (3 ℘ (t)² - g₂ / 4) σ (z)² σ (w)²` for all `z`, `w`. -/
+/-- *The addition formula of the translated theta function.* At a half-period $`t \notin \Lambda`,
+$`\theta (z + w) \theta (z - w) = \theta (z)^2 \theta (w)^2 - (3 \mathcal{P} (t)^2 - g_2 / 4) \sigma (z)^2 \sigma (w)^2`
+for all {lean}`z`, {lean}`w`. -/
 theorem translatedTheta_add_mul_translatedTheta_sub (ht : t ∉ L.lattice)
     (h2t : 2 * t ∈ L.lattice) (z w : ℂ) :
     L.translatedTheta t (z + w) * L.translatedTheta t (z - w) =
@@ -254,8 +279,9 @@ theorem translatedTheta_add_mul_translatedTheta_sub (ht : t ∉ L.lattice)
     (by fun_prop) (by fun_prop) fun x hx ↦ hz (by simpa using hx) w) (z + t)
   simpa using h
 
-/-- **The duplication formula of the translated theta function.** At a half-period `t ∉ Λ`,
-`θ (2 z) = θ (z)⁴ - (3 ℘ (t)² - g₂ / 4) σ (z)⁴` for every `z`. -/
+/-- *The duplication formula of the translated theta function.* At a half-period
+$`t \notin \Lambda`, $`\theta (2 z) = \theta (z)^4 - (3 \mathcal{P} (t)^2 - g_2 / 4) \sigma (z)^4`
+for every {lean}`z`. -/
 theorem translatedTheta_two_mul (ht : t ∉ L.lattice) (h2t : 2 * t ∈ L.lattice) (z : ℂ) :
     L.translatedTheta t (2 * z) =
       L.translatedTheta t z ^ 4 - (3 * ℘[L] t ^ 2 - L.g₂ / 4) * L.reducedSigma z ^ 4 := by
@@ -263,9 +289,10 @@ theorem translatedTheta_two_mul (ht : t ∉ L.lattice) (h2t : 2 * t ∈ L.lattic
   rw [sub_self, L.translatedTheta_zero ht, mul_one, ← two_mul] at h
   linear_combination h
 
-/-- **The duplication formula of `σ` in terms of `θ`.** At a half-period `t ∉ Λ`,
-`σ (2 z)² = 4 θ (z)² σ (z)² (θ (z)⁴ + 3 ℘ (t) θ (z)² σ (z)² + (3 ℘ (t)² - g₂ / 4) σ (z)⁴)` for
-every `z`. -/
+/-- *The duplication formula of $`\sigma` in terms of $`\theta`.* At a half-period
+$`t \notin \Lambda`,
+$`\sigma (2 z)^2 = 4 \theta (z)^2 \sigma (z)^2 (\theta (z)^4 + 3 \mathcal{P} (t) \theta (z)^2 \sigma (z)^2 + (3 \mathcal{P} (t)^2 - g_2 / 4) \sigma (z)^4)`
+for every {lean}`z`. -/
 theorem reducedSigma_two_mul_sq (ht : t ∉ L.lattice) (h2t : 2 * t ∈ L.lattice) (z : ℂ) :
     L.reducedSigma (2 * z) ^ 2 =
       4 * L.translatedTheta t z ^ 2 * L.reducedSigma z ^ 2 *
@@ -281,8 +308,9 @@ theorem reducedSigma_two_mul_sq (ht : t ∉ L.lattice) (h2t : 2 * t ∈ L.lattic
   linear_combination L.reducedSigma z ^ 8 * (L.derivWeierstrassP_sq z hz +
     L.weierstrassP_cubic_eq_zero ht h2t)
 
-/-- **The duplication formula of `σ` in terms of `θ`.** At a half-period `t ∉ Λ`, with
-`c₀ = (T_t σ) (0)`, `σ (2 z) = c₀⁴ ℘' (z + t) θ (z)⁴` for every `z`. -/
+/-- *The duplication formula of $`\sigma` in terms of $`\theta`.* At a half-period
+$`t \notin \Lambda`, with $`c_0 = (T_t \sigma) (0)`,
+$`\sigma (2 z) = c_0^4 \mathcal{P}' (z + t) \theta (z)^4` for every {lean}`z`. -/
 theorem reducedSigma_two_mul_eq_mul_translatedTheta_pow_four (ht : t ∉ L.lattice)
     (h2t : 2 * t ∈ L.lattice) (z : ℂ) :
     L.reducedSigma (2 * z) =
@@ -309,8 +337,9 @@ theorem reducedSigma_two_mul_eq_mul_translatedTheta_pow_four (ht : t ∉ L.latti
   linear_combination -hdup - exp F ^ 4 * ℘'[L] (z + t) * L.translatedTheta t z ^ 4 *
     (c₀ ^ 4 * hG + L.reducedSigma t ^ 4 * hc)
 
-/-- **The duplication formula of `σ` without `c₀`.** At a half-period `t ∉ Λ`,
-`(3 ℘ (t)² - g₂ / 4) σ (2 z) = ℘' (z + t) θ (z)⁴` for every `z`. -/
+/-- *The duplication formula of $`\sigma` without $`c_0`.* At a half-period $`t \notin \Lambda`,
+$`(3 \mathcal{P} (t)^2 - g_2 / 4) \sigma (2 z) = \mathcal{P}' (z + t) \theta (z)^4` for every
+{lean}`z`. -/
 theorem mul_reducedSigma_two_mul (ht : t ∉ L.lattice) (h2t : 2 * t ∈ L.lattice) (z : ℂ) :
     (3 * ℘[L] t ^ 2 - L.g₂ / 4) * L.reducedSigma (2 * z) =
       ℘'[L] (z + t) * L.translatedTheta t z ^ 4 := by

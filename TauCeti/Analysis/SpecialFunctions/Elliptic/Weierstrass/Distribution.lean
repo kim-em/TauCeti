@@ -9,33 +9,37 @@ public import TauCeti.Analysis.SpecialFunctions.Elliptic.ScalarMap
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.Overlattice
 import TauCeti.GroupTheory.Coset.Basic
 import TauCeti.Algebra.Module.ZLattice.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distribution formulas for Weierstrass functions
 
-For an inclusion of period lattices `Λ ⊆ Λ'`, the coordinates of the quotient map
-`ℂ / Λ → ℂ / Λ'` are finite sums of translates of the Weierstrass functions of `Λ`:
+For an inclusion of period lattices $`\Lambda \subseteq \Lambda'`, the coordinates of the quotient
+map $`\mathbb{C} / \Lambda \to \mathbb{C} / \Lambda'` are finite sums of translates of the
+Weierstrass functions of $`\Lambda`:
 
-* `℘_Λ'(z) = ∑_t (℘_Λ(z - t) - ℘_Λ(-t))`;
-* `℘'_Λ'(z) = ∑_t ℘'_Λ(z - t)`.
+* $`\mathcal{P}_{\Lambda}'(z) = \sum_t (\mathcal{P}_{\Lambda}(z - t) - \mathcal{P}_{\Lambda}(-t))`;
+* $`\mathcal{P}'_{\Lambda'}(z) = \sum_t \mathcal{P}'_{\Lambda}(z - t)`.
 
-Here `t` runs through representatives of `Λ' / Λ`. The subtraction in the first formula
-normalizes the constant term. Both identities hold even at lattice points, with Mathlib's
-assigned values at poles. Away from `Λ'`, the addition formulas express every summand as a
-rational expression in `℘_Λ(z)` and `℘'_Λ(z)`. These are the coordinate formulas used to
-algebraize the scalar maps of complex elliptic curves, in the classical form of Vélu’s
-isogeny formulas. The scalar-map formula is
-`PeriodPair.exists_weierstrassP_mul_eq_sum_quotientTerm`: its number of summands is the
+Here $`t` runs through representatives of $`\Lambda' / \Lambda`. The subtraction in the first
+formula normalizes the constant term. Both identities hold even at lattice points, with Mathlib's
+assigned values at poles. Away from $`\Lambda'`, the addition formulas express every summand as a
+rational expression in $`\mathcal{P}_{\Lambda}(z)` and $`\mathcal{P}'_{\Lambda}(z)`. These are the
+coordinate formulas used to algebraize the scalar maps of complex elliptic curves, in the classical
+form of Vélu’s isogeny formulas. The scalar-map formula is
+{forward}`PeriodPair.exists_weierstrassP_mul_eq_sum_quotientTerm`: its number of summands is the
 cardinality of the existing scalar map's kernel. The terms can be evaluated both at complex
-coordinates and in the algebraic function field; constructing a coordinate pullback is a
-separate step.
+coordinates and in the algebraic function field; constructing a coordinate pullback is a separate
+step.
 
 The lattice-sum identities, including their two-coset special cases, are proved in
-`TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.Overlattice`.
+{module}`TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.Overlattice`.
 
 ## References
 
-* J. Vélu, *Isogénies entre courbes elliptiques*, C. R. Acad. Sci. Paris Sér. A 273
+* J. Vélu, _Isogénies entre courbes elliptiques_, C. R. Acad. Sci. Paris Sér. A 273
   (1971), 238–241, §2, formula (7).
 -/
 
@@ -47,9 +51,10 @@ namespace PeriodPair
 
 variable {L M : PeriodPair}
 
-/-- The contribution of a kernel representative `t` to the normalized `x`-coordinate of a
-lattice quotient. It is a rational expression in the coordinates `x = ℘(z)`,
-`d = ℘′(z)`, with coefficients in `ℂ`, and can also be evaluated in a complex function field. -/
+/-- The contribution of a kernel representative {lean}`t` to the normalized {lean}`x`-coordinate of
+a lattice quotient. It is a rational expression in the coordinates $`x = \mathcal{P}(z)`,
+$`d = \mathcal{P}'(z)`, with coefficients in $`\mathbb{C}`, and can also be evaluated in a complex
+function field. -/
 def quotientXTerm {F : Type*} [Field F] [Algebra ℂ F]
     (L : PeriodPair) (t : ℂ) (x d : F) : F := by
   classical
@@ -59,8 +64,8 @@ def quotientXTerm {F : Type*} [Field F] [Algebra ℂ F]
       ((d + algebraMap ℂ F (℘'[L] t)) / (2 * (x - algebraMap ℂ F (℘[L] t)))) -
         algebraMap ℂ F (℘[L] t)
 
-/-- The contribution of a kernel representative `t` to the `℘′`-coordinate of a lattice
-quotient. The affine `y`-coordinate of the Weierstrass model is half this coordinate. -/
+/-- The contribution of a kernel representative {lean}`t` to the $`\mathcal{P}'`-coordinate of a
+lattice quotient. The affine $`y`-coordinate of the Weierstrass model is half this coordinate. -/
 def quotientDerivTerm {F : Type*} [Field F] [Algebra ℂ F]
     (L : PeriodPair) (t : ℂ) (x d : F) : F := by
   classical
@@ -69,17 +74,18 @@ def quotientDerivTerm {F : Type*} [Field F] [Algebra ℂ F]
     2 * W.addY x (algebraMap ℂ F (℘[L] t)) (d / 2)
       ((d + algebraMap ℂ F (℘'[L] t)) / (2 * (x - algebraMap ℂ F (℘[L] t))))
 
-/-- The zero coset contributes the original `x`-coordinate. -/
+/-- The zero coset contributes the original {lean}`x`-coordinate. -/
 @[simp] theorem quotientXTerm_of_mem {F : Type*} [Field F] [Algebra ℂ F]
     (L : PeriodPair) {t : ℂ} (ht : t ∈ L.lattice) (x d : F) :
     L.quotientXTerm t x d = x := by simp [quotientXTerm, ht]
 
-/-- The zero coset contributes the original `℘′`-coordinate. -/
+/-- The zero coset contributes the original $`\mathcal{P}'`-coordinate. -/
 @[simp] theorem quotientDerivTerm_of_mem {F : Type*} [Field F] [Algebra ℂ F]
     (L : PeriodPair) {t : ℂ} (ht : t ∈ L.lattice) (x d : F) :
     L.quotientDerivTerm t x d = d := by simp [quotientDerivTerm, ht]
 
-/-- The contribution of a nonidentity kernel representative to the normalized `x`-coordinate. -/
+/-- The contribution of a nonidentity kernel representative to the normalized {lean}`x`-coordinate.
+-/
 theorem quotientXTerm_of_notMem {F : Type*} [Field F] [Algebra ℂ F]
     (L : PeriodPair) {t : ℂ} (ht : t ∉ L.lattice) (x d : F) :
     L.quotientXTerm t x d =
@@ -90,7 +96,7 @@ theorem quotientXTerm_of_notMem {F : Type*} [Field F] [Algebra ℂ F]
     div_eq_mul_inv, mul_inv_rev]
   ring
 
-/-- The contribution of a nonidentity kernel representative to the `℘′`-coordinate. -/
+/-- The contribution of a nonidentity kernel representative to the $`\mathcal{P}'`-coordinate. -/
 theorem quotientDerivTerm_of_notMem {F : Type*} [Field F] [Algebra ℂ F]
     (L : PeriodPair) {t : ℂ} (ht : t ∉ L.lattice) (x d : F) :
     L.quotientDerivTerm t x d =
@@ -104,7 +110,7 @@ theorem quotientDerivTerm_of_notMem {F : Type*} [Field F] [Algebra ℂ F]
   ring
 
 /-- Off the larger lattice, the denominators of the nonidentity translation terms do not vanish.
-This is specific to the quotient by the kernel represented by `M / L`. -/
+This is specific to the quotient by the kernel represented by $`M / L`. -/
 private lemma weierstrassP_ne_of_mem_overlattice (h : L.lattice ≤ M.lattice) {z t : ℂ}
     (hz : z ∉ M.lattice) (ht : t ∈ M.lattice) (htL : t ∉ L.lattice) :
     ℘[L] z ≠ ℘[L] t := by
@@ -114,19 +120,20 @@ private lemma weierstrassP_ne_of_mem_overlattice (h : L.lattice ≤ M.lattice) {
   · exact hz (by simpa using add_mem (h he) ht)
   · exact hz (by simpa using sub_mem (h he) ht)
 
-/-- A representative in the zero coset evaluates to the normalized translate of `℘`. -/
+/-- A representative in the zero coset evaluates to the normalized translate of {forward_lean}`℘`.
+-/
 theorem quotientXTerm_eq_of_mem {z t : ℂ} (ht : t ∈ L.lattice) :
     L.quotientXTerm t (℘[L] z) (℘'[L] z) = ℘[L] (z - t) - ℘[L] (-t) := by
   rw [quotientXTerm_of_mem L ht, L.weierstrassP_sub_coe z ⟨t, ht⟩,
     L.weierstrassP_coe ⟨-t, neg_mem ht⟩, sub_zero]
 
-/-- A representative in the zero coset evaluates to the translate of `℘′`. -/
+/-- A representative in the zero coset evaluates to the translate of $`\mathcal{P}'`. -/
 theorem quotientDerivTerm_eq_of_mem {z t : ℂ} (ht : t ∈ L.lattice) :
     L.quotientDerivTerm t (℘[L] z) (℘'[L] z) = ℘'[L] (z - t) := by
   rw [quotientDerivTerm_of_mem L ht, L.derivWeierstrassP_sub_coe z ⟨t, ht⟩]
 
 /-- Away from the secant denominator, the normalized term evaluates to the difference of
-`℘`-values. No larger lattice is required. -/
+{forward_lean}`℘`-values. No larger lattice is required. -/
 theorem quotientXTerm_eq {z t : ℂ} (hz : z ∉ L.lattice)
     (hne : ℘[L] z ≠ ℘[L] t) :
     L.quotientXTerm t (℘[L] z) (℘'[L] z) = ℘[L] (z - t) - ℘[L] (-t) := by
@@ -138,8 +145,8 @@ theorem quotientXTerm_eq {z t : ℂ} (hz : z ∉ L.lattice)
     weierstrassP_neg, ha]
   ring
 
-/-- Away from the secant denominator, the derivative term evaluates to the translated `℘′`.
-No larger lattice is required. -/
+/-- Away from the secant denominator, the derivative term evaluates to the translated
+$`\mathcal{P}'`. No larger lattice is required. -/
 theorem quotientDerivTerm_eq {z t : ℂ} (hz : z ∉ L.lattice)
     (hne : ℘[L] z ≠ ℘[L] t) :
     L.quotientDerivTerm t (℘[L] z) (℘'[L] z) = ℘'[L] (z - t) := by
@@ -165,7 +172,7 @@ private lemma quotientTerms_eq_of_mem_overlattice (h : L.lattice ≤ M.lattice) 
     have hne := weierstrassP_ne_of_mem_overlattice h hz ht htL
     exact ⟨quotientXTerm_eq hzL hne, quotientDerivTerm_eq hzL hne⟩
 
-/-- **Finite rational coordinates of a lattice quotient.** There are `[Λ′ : Λ]` kernel
+/-- *Finite rational coordinates of a lattice quotient.* There are $`[\Lambda' : \Lambda]` kernel
 representatives whose rational translation terms give both coordinates of the quotient map,
 for every argument outside the kernel. The denominators of all nonidentity terms are nonzero. -/
 theorem exists_weierstrassP_eq_sum_quotientTerm (h : L.lattice ≤ M.lattice) :
@@ -205,13 +212,14 @@ theorem exists_weierstrassP_eq_sum_quotientTerm (h : L.lattice ≤ M.lattice) :
   · rw [derivWeierstrassP_eq_tsum_quotient h z, ← e.symm.tsum_eq]
     simp only [tsum_fintype, (quotientTerms_eq_of_mem_overlattice h hz (e.symm _).out.property).2]
 
-/-- **Finite rational coordinates of a scalar map.** For `c Λ ⊆ Λ′`, both coordinates of
-`P_Λ(z) ↦ P_Λ′(c z)` are rational expressions in `℘_Λ(z)`, `℘′_Λ(z)`. The terms are indexed by
-exactly the cardinality of the kernel of `scalarPointHom`; their representatives enumerate
-`Λ′ / c Λ` without repetitions. All displayed denominators are nonzero off that kernel.
+/-- *Finite rational coordinates of a scalar map.* For $`c \Lambda \subseteq \Lambda'`, both
+coordinates of $`P_{\Lambda}(z) \mapsto P_{\Lambda}'(c z)` are rational expressions in
+$`\mathcal{P}_{\Lambda}(z)`, $`\mathcal{P}'_{\Lambda}(z)`. The terms are indexed by exactly the
+cardinality of the kernel of {name}`scalarPointHom`; their representatives enumerate
+$`\Lambda' / c \Lambda` without repetitions. All displayed denominators are nonzero off that kernel.
 
-The target affine point is `(℘_Λ′(c z), ℘′_Λ′(c z) / 2)`. This theorem supplies coordinate
-identities; it does not construct an algebraic isogeny. -/
+The target affine point is $`(\mathcal{P}_{\Lambda'}(c z), \mathcal{P}'_{\Lambda'}(c z) / 2)`. This
+theorem supplies coordinate identities; it does not construct an algebraic isogeny. -/
 theorem exists_weierstrassP_mul_eq_sum_quotientTerm (c : ℂˣ)
     (h : ∀ z ∈ L.lattice, (c : ℂ) * z ∈ M.lattice) :
     ∃ r : Fin (Nat.card (scalarPointHom (c : ℂ) h).ker) → ℂ,

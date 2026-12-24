@@ -9,58 +9,73 @@ public import TauCeti.Analysis.Normed.Ring.Ultra
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Theta.TorsionNorm
 import TauCeti.Analysis.Polynomial.PairedInterpolation
 import TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Theta.NormalForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral coefficients of theta functions with integral torsion values
 
-Let `(Λ, t, a₁)` be a normalised pointed lattice (`PeriodPair.IsNormalizedPointed`) and
-`ι : ℂ →+* K` a ring homomorphism into an ultrametric normed field with `‖ι a₁ ^ 4 - 64‖ = 1`.
-Let `f = θ ^ m (P₀(x) + y P₁(x))` off `t + Λ`, where `θ` is the translated theta function and
-`x`, `y` are the translated coordinates. If every torsion value of `f` in degree `m` is integral at
-`ι`, then so is every coefficient of `P₀` and `P₁`. Hence, if `f` lies in the theta space of
-degree `m` of `θ`, it is a combination, with coefficients integral at `ι`, of the monomial sections
-`θ^a (σ²)^b G^c` with `c ≤ 1` and `a + 2 b + 3 c = m`.
+Let $`(\Lambda, t, a_1)` be a normalised pointed lattice ({name}`PeriodPair.IsNormalizedPointed`)
+and $`\iota : \mathbb{C} \to K` a ring homomorphism into an ultrametric normed field with
+$`\|\iota a_1^4 - 64\| = 1`. Let $`f = \theta^m (P_0(x) + y P_1(x))` off $`t + \Lambda`, where
+$`\theta` is the translated theta function and $`x`, $`y` are the translated coordinates. If every
+torsion value of $`f` in degree $`m` is integral at $`\iota`, then so is every coefficient of $`P_0`
+and $`P_1`. Hence, if $`f` lies in the theta space of degree $`m` of $`\theta`, it is a combination,
+with coefficients integral at $`\iota`, of the monomial sections $`\theta^a (\sigma^2)^b G^c` with
+$`c \le 1` and $`a + 2b + 3c = m`.
 
 ## Main results
 
-* `PeriodPair.IsNormalizedPointed.norm_coeff_le_one_of_eq_translatedTheta_pow_mul`: the
-  coefficients of `P₀` and `P₁` are integral.
-* `PeriodPair.IsNormalizedPointed.mem_span_monomialSection_of_norm_torsionValue_le_one`: for `f`
-  in the theta space of degree `m` with integral torsion values, `f` lies in the span of the
-  monomial sections over `(Subring.unitClosedBall K).comap ι`. It combines the normal form
-  (`PeriodPair.IsNormalizedPointed.exists_eq_translatedTheta_pow_mul_eval`), the integrality of its
-  coefficients, and the expansion over a subring
-  (`PeriodPair.IsNormalizedPointed.mem_span_monomialSection_of_coeff_mem`).
-* `PeriodPair.IsNormalizedPointed.exists_integral_expansion_of_even`: for even `f` the expansion
-  is `f = ∑ᵢ Pᵢ θ ^ (m - 2 i) (σ²)ⁱ` with `P` integral at `ι`, and the Taylor series of `f` at `0`
-  is `θ ^ m P(x)`.
-* `PeriodPair.IsNormalizedPointed.exists_map_taylorSeries_eq_translatedTheta_pow_mul`: the mapped
-  Taylor series of `f` at `0` equals `θ ^ m * u` for some `u ∈ 𝒪⟦y⟧`.
+* {forward}`PeriodPair.IsNormalizedPointed.norm_coeff_le_one_of_eq_translatedTheta_pow_mul`: the
+  coefficients of $`P_0` and $`P_1` are integral.
+* {forward}`PeriodPair.IsNormalizedPointed.mem_span_monomialSection_of_norm_torsionValue_le_one`:
+  for $`f` in the theta space of degree $`m` with integral torsion values, $`f` lies in the span of
+  the monomial sections over the preimage under $`\iota` ({name}`Subring.comap`) of
+  {name}`Subring.unitClosedBall` $`K`. It combines the normal form
+  ({name}`PeriodPair.IsNormalizedPointed.exists_eq_translatedTheta_pow_mul_eval`), the integrality
+  of its coefficients, and the expansion over a subring
+  ({name}`PeriodPair.IsNormalizedPointed.mem_span_monomialSection_of_coeff_mem`).
+* {forward}`PeriodPair.IsNormalizedPointed.exists_integral_expansion_of_even`: for even $`f` the
+  expansion is $`f = \sum_i P_i \theta^{m - 2i} (\sigma^2)^i` with $`P` integral at $`\iota`, and
+  the Taylor series of $`f` at $`0` is $`\theta^m P(x)`.
+* {forward}`PeriodPair.IsNormalizedPointed.exists_map_taylorSeries_eq_translatedTheta_pow_mul`: the
+  mapped Taylor series of $`f` at $`0` equals $`\theta^m \cdot u` for some
+  $`u \in \mathcal{O}[\![y]\!]`.
 
 ## Implementation notes
 
-At the halving points `vᵢ = t / 2 ^ (i + 1)` the theta torsion values are units, so the values of
-`F = P₀(x) + y P₁(x)` at `±vᵢ` are integral. As `x` is even, these are the paired samples
-`P₀(x(vᵢ)) + y(±vᵢ) P₁(x(vᵢ))`. The nodes `x(vᵢ)` are integral with pairwise differences of norm
-`1`, `y(vᵢ)` is integral and `y(vᵢ) - y(-vᵢ) = x'(vᵢ)` is a unit (`TorsionNorm`), so paired
-interpolation (`Polynomial.forall_norm_coeff_le_iff_norm_paired_eval_le`) makes the coefficients
-integral.
+At the halving points $`v_i = t / 2^{i + 1}` the theta torsion values are units, so the values of
+$`F = P_0(x) + y P_1(x)` at $`\pm v_i` are integral. As $`x` is even, these are the paired samples
+$`P_0(x(v_i)) + y(\pm v_i) P_1(x(v_i))`. The nodes $`x(v_i)` are integral with pairwise differences
+of norm $`1`, $`y(v_i)` is integral and $`y(v_i) - y(-v_i) = x'(v_i)` is a unit
+({module}`TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Theta.TorsionNorm`), so paired
+interpolation ({name}`Polynomial.forall_norm_coeff_le_iff_norm_paired_eval_le`) makes the
+coefficients integral.
 
 ## References
 
 * K. Bannai and S. Kobayashi, *Algebraic theta functions and the p-adic interpolation of
-  Eisenstein–Kronecker numbers*, Duke Math. J. **153** (2010), 229–295: the informal origin of the
+  Eisenstein–Kronecker numbers*, Duke Math. J. *153* (2010), 229–295: the informal origin of the
   integrality principle. They expand theta functions of CM elliptic curves integrally at ordinary
-  primes `p ≥ 5`; here the principle holds for any normalised pointed lattice and any ultrametric
-  place `ι` with `‖ι a₁ ^ 4 - 64‖ = 1`, ordinary or not.
-* The statements and proofs are adapted from `New.CMLattice.norm_coeff_le_one_of_hasIntegralValues`,
-  `New.CMLattice.mem_span_monomialSection`, `New.CMLattice.exists_polynomial_of_even` (the
-  source of `PeriodPair.IsNormalizedPointed.exists_integral_expansion_of_even`), and
-  `New.CMLattice.exists_taylorVia_eq_theta_pow_mul` in
-  `grh/src/Lib/CM/Integrality/IntegralSections.lean` of `grh-lean`
-  (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic,
-  PBC), generalized from CM lattices and `ℂ_[p]` to normalised pointed lattices with
-  `‖ι a₁ ^ 4 - 64‖ = 1` and any ultrametric normed field.
+  primes $`p \ge 5`; here the principle holds for any normalised pointed lattice and any ultrametric
+  place $`\iota` with $`\|\iota a_1^4 - 64\| = 1`, ordinary or not.
+* The statements and proofs are adapted from
+  [New.CMLattice.norm\_coeff\_le\_one\_of\_hasIntegralValues][IntegralSections-395],
+  [New.CMLattice.mem\_span\_monomialSection][IntegralSections-435],
+  [New.CMLattice.exists\_polynomial\_of\_even][IntegralSections-471] (the source of
+  {forward}`PeriodPair.IsNormalizedPointed.exists_integral_expansion_of_even`), and
+  the source's lemma expressing the Taylor series as a power of theta times a series in
+  [grh/src/Lib/CM/Integrality/IntegralSections.lean][IntegralSections] of
+  [grh-lean](https://github.com/lsernau/grh-lean) (commit [72fead1][grhlean-72fead1], Apache 2.0,
+  Copyright 2026 Anthropic, PBC), generalized from CM lattices and $`\mathbb{C}_p` to normalised
+  pointed lattices with $`\|\iota a_1^4 - 64\| = 1` and any ultrametric normed field.
+
+[IntegralSections]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Integrality/IntegralSections.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[IntegralSections-395]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Integrality/IntegralSections.lean#L395
+[IntegralSections-435]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Integrality/IntegralSections.lean#L435
+[IntegralSections-471]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Integrality/IntegralSections.lean#L471
 -/
 
 public section
@@ -73,9 +88,9 @@ namespace PeriodPair.IsNormalizedPointed
 variable {L : PeriodPair} {t a₁ : ℂ} {K : Type*} [NormedField K] [IsUltrametricDist K]
 
 omit [IsUltrametricDist K] in
-/-- Let `f = θ ^ m (P₀(x) + y P₁(x))` off `t + Λ` have integral torsion values in degree `m`.
-At a torsion point `u` where the theta torsion value is a unit, the factor `P₀(x) + y P₁(x)` has
-an integral value at `u`. -/
+/-- Let $`f = \theta^m (P_0(x) + y P_1(x))` off $`t + \Lambda` have integral torsion values in
+degree {lean}`m`. At a torsion point {lean}`u` where the theta torsion value is a unit, the factor
+$`P_0(x) + y P_1(x)` has an integral value at {lean}`u`. -/
 private theorem norm_eval_add_mul_eval_le_one (ι : ℂ →+* K) {f : ℂ → ℂ}
     {m : ℕ} {P₀ P₁ : ℂ[X]}
     (h_eq : ∀ z, z + t ∉ L.lattice → f z = L.translatedTheta t z ^ m *
@@ -95,9 +110,10 @@ private theorem norm_eval_add_mul_eval_le_one (ι : ℂ →+* K) {f : ℂ → �
       simp [h0] at hθu)] at hval
   simpa [← mul_assoc, ← mul_pow, hθu'] using hval
 
-/-- **Integral coefficients.** If `‖ι a₁ ^ 4 - 64‖ = 1`, `f = θ ^ m (P₀(x) + y P₁(x))` off
-`t + Λ`, and every torsion value `f[u]` of `f` in degree `m` has `‖ι f[u]‖ ≤ 1`, then every
-coefficient of `P₀` and `P₁` is integral at `ι`. -/
+/-- *Integral coefficients.* If {lean}`‖ι a₁ ^ 4 - 64‖ = 1`, $`f = \theta^m (P_0(x) + y P_1(x))` off
+$`t + \Lambda`, and every torsion value $`f[u]` of {lean}`f` in degree {lean}`m` has
+$`\|\iota f[u]\| \le 1`, then every coefficient of {lean}`P₀` and {lean}`P₁` is integral at
+{lean}`ι`. -/
 theorem norm_coeff_le_one_of_eq_translatedTheta_pow_mul (h : L.IsNormalizedPointed t a₁)
     (ι : ℂ →+* K) (hdisc : ‖ι a₁ ^ 4 - 64‖ = 1) {f : ℂ → ℂ} {m : ℕ} {P₀ P₁ : ℂ[X]}
     (h_eq : ∀ z, z + t ∉ L.lattice → f z = L.translatedTheta t z ^ m *
@@ -145,11 +161,12 @@ theorem norm_coeff_le_one_of_eq_translatedTheta_pow_mul (h : L.IsNormalizedPoint
   -- `x` is even, so the sample at `-vᵢ` uses the same node `x(vᵢ)`.
   rwa [L.translatedX_neg h.two_mul_mem (v i)] at h2
 
-/-- **Integral expansion in monomial sections.** Let `(Λ, t, a₁)` be normalised pointed and
-`ι : ℂ →+* K` an ultrametric place with `‖ι a₁ ^ 4 - 64‖ = 1`. If `f` is a theta function of
-degree `m` of `θ = L.translatedTheta t` and every torsion value `f[u]` of `f` in degree `m` has
-`‖ι f[u]‖ ≤ 1`, then `f` is a combination, with coefficients `c` such that `‖ι c‖ ≤ 1`, of the
-monomial sections `θ^a (σ²)^b G^c` with `c ≤ 1` and `a + 2 b + 3 c = m`. -/
+/-- *Integral expansion in monomial sections.* Let $`(\Lambda, t, a_1)` be normalised pointed and
+{lean}`ι : ℂ →+* K` an ultrametric place with {lean}`‖ι a₁ ^ 4 - 64‖ = 1`. If {lean}`f` is a theta
+function of degree {lean}`m` of $`\theta = \operatorname{translatedTheta}(L, t)` and every torsion
+value $`f[u]` of {lean}`f` in degree {lean}`m` has $`\|\iota f[u]\| \le 1`, then {lean}`f` is a
+combination, with coefficients $`c` such that $`\|\iota c\| \le 1`, of the monomial sections
+$`\theta^a (\sigma^2)^b G^c` with $`c \le 1` and $`a + 2b + 3c = m`. -/
 theorem mem_span_monomialSection_of_norm_torsionValue_le_one (h : L.IsNormalizedPointed t a₁)
     (ι : ℂ →+* K) (hdisc : ‖ι a₁ ^ 4 - 64‖ = 1) {f : ℂ → ℂ} {m : ℕ}
     (hf : f ∈ (m • (ZLattice.sigmaSignData L.lattice + AppellHumbertData.ofAddChar
@@ -165,11 +182,13 @@ theorem mem_span_monomialSection_of_norm_torsionValue_le_one (h : L.IsNormalized
     (fun i ↦ Subring.mem_comap.mpr (Subring.mem_unitClosedBall.mpr (hc i).1))
     (fun i ↦ Subring.mem_comap.mpr (Subring.mem_unitClosedBall.mpr (hc i).2)) h_eq
 
-/-- **Integral expansion of even theta functions.** Let `(Λ, t, a₁)` be normalised pointed and
-`ι : ℂ →+* K` an ultrametric place with `‖ι a₁ ^ 4 - 64‖ = 1`. If `f` is an even theta function of
-degree `m` of `θ = L.translatedTheta t` whose torsion values `f[u]` all have `‖ι f[u]‖ ≤ 1`, then
-there is a polynomial `P` with coefficients integral at `ι` and `2 i ≤ m` for every term `x ^ i`,
-such that `f = ∑ᵢ Pᵢ θ ^ (m - 2 i) (σ²)ⁱ` and the Taylor series of `f` at `0` is `θ ^ m P(x)`. -/
+/-- *Integral expansion of even theta functions.* Let $`(\Lambda, t, a_1)` be normalised pointed and
+{lean}`ι : ℂ →+* K` an ultrametric place with {lean}`‖ι a₁ ^ 4 - 64‖ = 1`. If {lean}`f` is an even
+theta function of degree {lean}`m` of $`\theta` = {lean}`L.translatedTheta t` whose torsion values
+$`f[u]` all have $`\|\iota f[u]\| \le 1`, then there is a polynomial $`P` with coefficients integral
+at {lean}`ι` and $`2 i \le m` for every term $`x^i`, such that
+$`f = \sum_i P_i \theta^{m - 2i} (\sigma^2)^i` and the Taylor series of {lean}`f` at $`0` is
+$`\theta^m P(x)`. -/
 theorem exists_integral_expansion_of_even (h : L.IsNormalizedPointed t a₁) (ι : ℂ →+* K)
     (hdisc : ‖ι a₁ ^ 4 - 64‖ = 1) {f : ℂ → ℂ} {m : ℕ}
     (hf : f ∈ (m • (ZLattice.sigmaSignData L.lattice + AppellHumbertData.ofAddChar
@@ -191,11 +210,13 @@ theorem exists_integral_expansion_of_even (h : L.IsNormalizedPointed t a₁) (ι
       (AppellHumbertData.differentiable_of_mem_thetaSpace hf).continuous hP h_eq, ?_⟩
   simpa using L.taylorSeries_eq_translatedTheta_pow_mul_aeval_add a₁ h.notMem h_eq'
 
-/-- **Integral series expansion of theta functions.** For a normalised pointed lattice `(L, t, a₁)`
-and `ι : ℂ →+* K` into an ultrametric normed field with `‖ι a₁ ^ 4 - 64‖ = 1`, if `f` is a theta
-function of degree `m` of `θ = L.translatedTheta t` whose torsion values in degree `m` are all
-integral at `ι`, then `(taylorSeries f 0).map ι` equals `((taylorSeries θ 0).map ι) ^ m * u` for
-some `u ∈ 𝒪⟦y⟧`. -/
+/-- *Integral series expansion of theta functions.* For a normalised pointed lattice $`(L, t, a_1)`
+and {lean}`ι : ℂ →+* K` into an ultrametric normed field with {lean}`‖ι a₁ ^ 4 - 64‖ = 1`, if
+{lean}`f` is a theta function of degree {lean}`m` of $`\theta` = {lean}`L.translatedTheta t` whose
+torsion values in degree {lean}`m` are all integral at {lean}`ι`, then
+{lean}`(taylorSeries f 0).map ι` equals
+$`\operatorname{map}_\iota(\operatorname{taylorSeries}(\theta, 0))^m \cdot u` for some
+$`u \in \mathcal{O}[\![y]\!]`. -/
 theorem exists_map_taylorSeries_eq_translatedTheta_pow_mul (h : L.IsNormalizedPointed t a₁)
     (ι : ℂ →+* K) (hdisc : ‖ι a₁ ^ 4 - 64‖ = 1) {f : ℂ → ℂ} {m : ℕ}
     (hf : f ∈ (m • (ZLattice.sigmaSignData L.lattice + AppellHumbertData.ofAddChar

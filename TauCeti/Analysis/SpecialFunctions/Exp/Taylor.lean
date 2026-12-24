@@ -10,27 +10,31 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.Calculus.Taylor
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.SpecialFunctions.Exp.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact Taylor integral remainder for the exponential function
 
-For any order `n : ℕ` and any complex or real argument, the difference between `exp` and its
-degree-`n` Taylor partial sum `∑ k ∈ range (n + 1), z ^ k / k!` equals the scaled integral
+For any order $`n : \mathbb{N}` and any complex or real argument, the difference between $`\exp` and
+its degree-$`n` Taylor partial sum `∑ k ∈ range (n + 1), z ^ k / k!` equals the scaled integral
 `z ^ (n + 1) / n! * ∫ s in 0..1, (1 - s) ^ n * exp (z * s)`. This specializes Mathlib's
-`taylor_integral_remainder` to `s ↦ exp (z * s)` on `[0, 1]`.
+{name}`taylor_integral_remainder` to $`s \mapsto \exp (z \cdot s)` on $`[0, 1]`.
 
 ## Main results
 
-* `Complex.exp_sub_sum_range_succ_eq_integral`: exact integral remainder for `Complex.exp`.
-* `Real.exp_sub_sum_range_succ_eq_integral`: exact integral remainder for `Real.exp`.
-* `Complex.norm_exp_sub_sum_range_le_of_re_nonpos`: on the closed left half-plane the
+* {forward}`Complex.exp_sub_sum_range_succ_eq_integral`: exact integral remainder for
+  {name}`Complex.exp`.
+* {forward}`Real.exp_sub_sum_range_succ_eq_integral`: exact integral remainder for {name}`Real.exp`.
+* {forward}`Complex.norm_exp_sub_sum_range_le_of_re_nonpos`: on the closed left half-plane the
   norm of the Taylor remainder is bounded by the magnitude of the first omitted term.
-* `Real.abs_exp_sub_sum_range_le_of_nonpos`: on nonpositive arguments the absolute
+* {forward}`Real.abs_exp_sub_sum_range_le_of_nonpos`: on nonpositive arguments the absolute
   Taylor remainder is bounded by the magnitude of the first omitted term.
-* `Real.sum_le_exp_of_even`: since the remainder after a partial sum with an even number of terms
-  carries an even power of `x`, such partial sums lie below `exp x` for every real `x`.
-* `Real.one_add_add_sq_div_two_mul_le_exp_of_neg_le`: if `-c ≤ x`, then
-  `1 + x + x ^ 2 / 2 * (1 - c / 3) ≤ exp x`, the lower companion of Bernstein's bound
+* {forward}`Real.sum_le_exp_of_even`: since the remainder after a partial sum with an even number of
+  terms carries an even power of $`x`, such partial sums lie below $`\exp x` for every real $`x`.
+* {forward}`Real.one_add_add_sq_div_two_mul_le_exp_of_neg_le`: if $`-c \le x`, then
+  $`1 + x + x^2 / 2 \cdot (1 - c / 3) \le \exp x`, the lower companion of Bernstein's bound
   `Real.exp_le_one_add_add_sq_div_of_le`.
 -/
 
@@ -51,8 +55,8 @@ private theorem iteratedDerivWithin_Icc_cexp_mul_ofReal (z : ℂ) (k : ℕ) {s :
   rw [iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Icc zero_lt_one) hc hs,
     TauCeti.iteratedDeriv_cexp_const_mul_ofReal]
 
-/-- Exact integral remainder for the partial sums of `Complex.exp` at any order `n` and `z ∈ ℂ`:
-`e^z - ∑_{k ≤ n} z^k / k! = z^{n + 1} / n! * ∫₀¹ (1 - s)^n e^{z s} ds`. -/
+/-- Exact integral remainder for the partial sums of {name}`Complex.exp` at any order {lean}`n` and
+$`z \in \mathbb{C}`: `e^z - ∑_{k ≤ n} z^k / k! = z^{n + 1} / n! * ∫₀¹ (1 - s)^n e^{z s} ds`. -/
 theorem exp_sub_sum_range_succ_eq_integral (n : ℕ) (z : ℂ) :
     exp z - ∑ k ∈ Finset.range (n + 1), z ^ k / (k ! : ℂ) =
       z ^ (n + 1) / (n ! : ℂ) * ∫ s in (0 : ℝ)..1, (1 - (s : ℂ)) ^ n * exp (z * s) := by
@@ -84,8 +88,8 @@ theorem exp_sub_sum_range_succ_eq_integral (n : ℕ) (z : ℂ) :
   rw [hf1, hpoly, hint] at hrem
   exact hrem
 
-/-- On the closed left half-plane, the error after `n` terms of the exponential series
-is bounded in norm by `‖z‖^n / n!`. -/
+/-- On the closed left half-plane, the error after {lean}`n` terms of the exponential series
+is bounded in norm by $`\|z\|^n / n!`. -/
 theorem norm_exp_sub_sum_range_le_of_re_nonpos (z : ℂ) (n : ℕ) (hz : z.re ≤ 0) :
     ‖exp z - ∑ k ∈ Finset.range n, z ^ k / (k ! : ℂ)‖ ≤ ‖z‖ ^ n / (n ! : ℝ) := by
   cases n with
@@ -112,8 +116,8 @@ end Complex
 
 namespace Real
 
-/-- Exact integral remainder for the partial sums of `Real.exp` at any order `n` and `x ∈ ℝ`:
-`e^x - ∑_{k ≤ n} x^k / k! = x^{n + 1} / n! * ∫₀¹ (1 - s)^n e^{x s} ds`. -/
+/-- Exact integral remainder for the partial sums of {name}`Real.exp` at any order {lean}`n` and
+$`x \in \mathbb{R}`: `e^x - ∑_{k ≤ n} x^k / k! = x^{n + 1} / n! * ∫₀¹ (1 - s)^n e^{x s} ds`. -/
 theorem exp_sub_sum_range_succ_eq_integral (n : ℕ) (x : ℝ) :
     Real.exp x - ∑ k ∈ Finset.range (n + 1), x ^ k / (k ! : ℝ) =
       x ^ (n + 1) / (n ! : ℝ) * ∫ s in (0 : ℝ)..1, (1 - s) ^ n * Real.exp (x * s) := by
@@ -125,8 +129,8 @@ theorem exp_sub_sum_range_succ_eq_integral (n : ℕ) (x : ℝ) :
   push_cast [Complex.ofReal_exp]
   rfl
 
-/-- At a nonpositive argument, the absolute error after `n` terms of the exponential series
-is bounded by the magnitude of the first omitted term, `|x|^n / n!`. -/
+/-- At a nonpositive argument, the absolute error after {lean}`n` terms of the exponential series
+is bounded by the magnitude of the first omitted term, $`|x|^n / n!`. -/
 theorem abs_exp_sub_sum_range_le_of_nonpos (x : ℝ) (n : ℕ) (hx : x ≤ 0) :
     |exp x - ∑ k ∈ Finset.range n, x ^ k / (k ! : ℝ)| ≤ |x| ^ n / (n ! : ℝ) := by
   simpa only [← Complex.ofReal_exp, ← Complex.ofReal_pow, ← Complex.ofReal_natCast,
@@ -134,8 +138,9 @@ theorem abs_exp_sub_sum_range_le_of_nonpos (x : ℝ) (n : ℕ) (hx : x ≤ 0) :
     Real.norm_eq_abs] using
       (x : ℂ).norm_exp_sub_sum_range_le_of_re_nonpos n (by simpa using hx)
 
-/-- A partial sum of the exponential series with an even number of terms lies below `exp x` for
-every real `x`; for `0 ≤ x` every partial sum does (`Real.sum_le_exp_of_nonneg`). -/
+/-- A partial sum of the exponential series with an even number of terms lies below {lean}`exp x`
+for every real {lean}`x`; for $`0 \le x` every partial sum does ({name}`Real.sum_le_exp_of_nonneg`).
+-/
 theorem sum_le_exp_of_even {n : ℕ} (hn : Even n) (x : ℝ) :
     ∑ i ∈ Finset.range n, x ^ i / i ! ≤ exp x := by
   cases n with
@@ -148,9 +153,9 @@ theorem sum_le_exp_of_even {n : ℕ} (hn : Even n) (x : ℝ) :
     have := mul_nonneg (div_nonneg (hn.pow_nonneg x) (Nat.cast_nonneg n !)) hint
     linarith
 
-/-- If `-c ≤ x`, then `1 + x + x ^ 2 / 2 * (1 - c / 3) ≤ exp x`. Only a lower bound on `x` is
-needed. This is the lower companion of `Real.exp_le_one_add_add_sq_div_of_le`, and gives lower
-bounds for moment-generating functions of variables bounded below. -/
+/-- If $`-c \le x`, then {lean}`1 + x + x ^ 2 / 2 * (1 - c / 3) ≤ exp x`. Only a lower bound on
+{lean}`x` is needed. This is the lower companion of `Real.exp_le_one_add_add_sq_div_of_le`, and
+gives lower bounds for moment-generating functions of variables bounded below. -/
 theorem one_add_add_sq_div_two_mul_le_exp_of_neg_le {x c : ℝ} (hxc : -c ≤ x) :
     1 + x + x ^ 2 / 2 * (1 - c / 3) ≤ exp x := by
   have h := sum_le_exp_of_even (n := 4) (by decide) x

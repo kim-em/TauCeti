@@ -15,57 +15,63 @@ import TauCeti.Analysis.Fourier.Monomial
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Periodic
 import TauCeti.RepresentationTheory.T3.Bessel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The addition theorem in polar form and the multiplication formula for `Jₙ`
+# The addition theorem in polar form and the multiplication formula for $`J_n`
 
-For real `r₁, r₂, φ₂` write `r e^{iφ} = r₁ + r₂ e^{iφ₂}`. For complex `R` and integers `m, n`
-the Bessel functions of integer order satisfy the **addition theorem in polar form**
-(Vilenkin–Klimyk, Vol. 1, §4.1.4 (2))
+For real $`r_1, r_2, \varphi_2` write $`r e^{i\varphi} = r_1 + r_2 e^{i\varphi_2}`. For complex $`R`
+and integers $`m, n` the Bessel functions of integer order satisfy the *addition theorem in polar
+form* (Vilenkin–Klimyk, Vol. 1, §4.1.4 (2))
 
-`e^{i(n-m)φ} J_{n-m}(R r) = ∑_k J_{k-m}(R r₁) J_{n-k}(R r₂) e^{i(n-k)φ₂}`.
+$`e^{i(n-m)\varphi} J_{n-m}(R r) = \sum_k J_{k-m}(R r_1) J_{n-k}(R r_2) e^{i(n-k)\varphi_2}`.
 
-It is the identity `D(g₁ g₂) = D(g₁) D(g₂)` of the matrix elements of the motion group of the
-plane at the translations `g₁` by `r₁` and `g₂` by `r₂ e^{iφ₂}`, and it is Graf's addition
-theorem (DLMF 10.23.7) at integer order, `Complex.hasSum_besselJ_intCast_mul_besselJ_mul_exp`,
-with `R r₂`, `φ₂` replaced by `-R r₂`, `-φ₂` and the summation index `k` by `k - n`; at
-`φ₂ = 0` it is Neumann's addition theorem (DLMF 10.23.2). Its special cases (Vilenkin–Klimyk,
-§4.1.4 (3)–(6)) include `∑_k (-1)ᵏ e^{ikφ₂} J_k(R r₁) J_k(R r₂) = J₀(R r)`,
-`∑_k (-1)ᵏ J_{n-k}(x) J_k(y) = J_n(x - y)` and `∑_k J_{n+k}(x) J_k(x) = δ_{n0}`.
+It is the identity $`D(g_1 g_2) = D(g_1) D(g_2)` of the matrix elements of the motion group of the
+plane at the translations $`g_1` by $`r_1` and $`g_2` by $`r_2 e^{i\varphi_2}`, and it is Graf's
+addition theorem (DLMF 10.23.7) at integer order,
+{name}`Complex.hasSum_besselJ_intCast_mul_besselJ_mul_exp`, with $`R r_2`, $`\varphi_2` replaced by
+$`-R r_2`, $`-\varphi_2` and the summation index $`k` by $`k - n`; at $`\varphi_2 = 0` it is
+Neumann's addition theorem (DLMF 10.23.2). Its special cases (Vilenkin–Klimyk, §4.1.4 (3)–(6))
+include $`\sum_k (-1)^k e^{ik\varphi_2} J_k(R r_1) J_k(R r_2) = J_0(R r)`,
+$`\sum_k (-1)^k J_{n-k}(x) J_k(y) = J_n(x - y)` and $`\sum_k J_{n+k}(x) J_k(x) = \delta_{n_0}`.
 
-Reading the addition theorem as a Fourier series in `φ₂` and taking Fourier coefficients gives
-the **multiplication formula** (Vilenkin–Klimyk, §4.1.4 (7)): with `w = r₁ + r₂ e^{iφ₂}`,
+Reading the addition theorem as a Fourier series in $`\varphi_2` and taking Fourier coefficients
+gives the *multiplication formula* (Vilenkin–Klimyk, §4.1.4 (7)): with
+$`w = r_1 + r_2 e^{i\varphi_2}`,
 
-`∫₀^{2π} (w / |w|)ⁿ e^{-imφ₂} Jₙ(R |w|) dφ₂ = 2π J_{n-m}(R r₁) J_m(R r₂)`,
+$`\int_0^{2\pi} (w / |w|)^n e^{-im\varphi_2} J_n(R |w|) \, d\varphi_2 = 2\pi J_{n-m}(R r_1) J_m(R r_2)`,
 
-and substituting `r = |w|` on the two half circles gives its **radial form**
+and substituting $`r = |w|` on the two half circles gives its *radial form*
 (Vilenkin–Klimyk, §4.1.4 (8)–(9), where the printed (8) has an exponential that must be the
-cosine): for `r₁, r₂ > 0`,
+cosine): for $`r_1, r_2 > 0`,
 
-`J_{n-m}(r₁) J_m(r₂) = (2/π) ∫_{|r₁-r₂|}^{r₁+r₂} cos(nφ - mφ₂) r Jₙ(r) Δ^{-1/2} dr`,
+$`J_{n-m}(r_1) J_m(r_2) = (2/\pi) \int_{|r_1-r_2|}^{r_1+r_2} \cos(n\varphi - m\varphi_2) r J_n(r) \Delta^{-1/2} \, dr`,
 
-with `Δ = 4r₁²r₂² - (r² - r₁² - r₂²)²`, `φ₂ = arccos((r² - r₁² - r₂²)/(2r₁r₂))` and
-`φ = arg(r₁ + r₂ e^{iφ₂})`.
+with $`\Delta = 4r_1^2r_2^2 - (r^2 - r_1^2 - r_2^2)^2`,
+$`\varphi_2 = \operatorname{arccos}((r^2 - r_1^2 - r_2^2)/(2r_1r_2))` and
+$`\varphi = \arg(r_1 + r_2 e^{i\varphi_2})`.
 
 ## Main results
 
-* `Complex.hasSum_besselJ_polar_addition`: the addition theorem in polar form.
-* `Complex.hasSum_neg_one_zpow_mul_exp_mul_besselJ_mul_besselJ`,
-  `Complex.hasSum_neg_one_zpow_mul_besselJ_mul_besselJ_sub`,
-  `Complex.hasSum_besselJ_add_mul_besselJ`: the special cases.
-* `Complex.hasSum_besselJ_sub_mul_besselJ_mul_exp`: the Fourier series in `φ₂`.
-* `Complex.integral_besselJ_circleMean`: the multiplication formula.
-* `Complex.besselJ_mul_besselJ_eq_integral`: its radial form.
+* {forward}`Complex.hasSum_besselJ_polar_addition`: the addition theorem in polar form.
+* {forward}`Complex.hasSum_neg_one_zpow_mul_exp_mul_besselJ_mul_besselJ`,
+  {forward}`Complex.hasSum_neg_one_zpow_mul_besselJ_mul_besselJ_sub`,
+  {forward}`Complex.hasSum_besselJ_add_mul_besselJ`: the special cases.
+* {forward}`Complex.hasSum_besselJ_sub_mul_besselJ_mul_exp`: the Fourier series in $`\varphi_2`.
+* {forward}`Complex.integral_besselJ_circleMean`: the multiplication formula.
+* {forward}`Complex.besselJ_mul_besselJ_eq_integral`: its radial form.
 
-The proofs are adapted from `SFVK/MotionGroups/Addition.lean` of B. Braams' lean-SFVK
-(<https://github.com/bjbraams/lean-SFVK>, Apache-2.0).
+The proofs are adapted from the file SFVK/MotionGroups/Addition.lean of B. Braams' lean-SFVK
+({url}`https://github.com/bjbraams/lean-SFVK`, Apache-2.0).
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   Kluwer, 1991, §4.1.4, pp. 168–170.
-* W. Miller, Jr., *Lie Theory and Special Functions*, Academic Press, 1968, (3.32).
-* NIST *Digital Library of Mathematical Functions*, §10.23, <https://dlmf.nist.gov/10.23>.
+* W. Miller, Jr., _Lie Theory and Special Functions_, Academic Press, 1968, (3.32).
+* NIST _Digital Library of Mathematical Functions_, §10.23, {url}`https://dlmf.nist.gov/10.23`.
 -/
 
 public section
@@ -77,12 +83,14 @@ open scoped Real ComplexConjugate
 
 namespace Complex
 
-/-- **Addition theorem in polar form** (Vilenkin–Klimyk Vol. 1 §4.1.4 (2)): if
-`r e^{iφ} = r₁ + r₂ e^{iφ₂}` with `r, φ, r₁, r₂, φ₂` real, then for complex `R` and integers
-`m, n`, `e^{i(n-m)φ} J_{n-m}(R r) = ∑_k J_{k-m}(R r₁) J_{n-k}(R r₂) e^{i(n-k)φ₂}`. This is
-Graf's addition theorem `Complex.hasSum_besselJ_intCast_mul_besselJ_mul_exp` (DLMF 10.23.7) of
-order `n - m` at `u = R r₁`, `s = -R r₂`, `α = -φ₂`, `w = R r`, `χ = φ`, with the summation index
-`k` replaced by `k - n`. At `φ₂ = 0` it is Neumann's addition theorem. -/
+/-- *Addition theorem in polar form* (Vilenkin–Klimyk Vol. 1 §4.1.4 (2)): if
+$`r e^{i\varphi} = r_1 + r_2 e^{i\varphi_2}` with $`r, \varphi, r_1, r_2, \varphi_2` real, then for
+complex {lean}`R` and integers $`m, n`,
+$`e^{i(n-m)\varphi} J_{n-m}(R r) = \sum_k J_{k-m}(R r_1) J_{n-k}(R r_2) e^{i(n-k)\varphi_2}`. This
+is Graf's addition theorem {name}`Complex.hasSum_besselJ_intCast_mul_besselJ_mul_exp` (DLMF 10.23.7)
+of order $`n - m` at $`u = R r_1`, $`s = -R r_2`, $`\alpha = -\varphi_2`, $`w = R r`,
+$`\chi = \varphi`, with the summation index $`k` replaced by $`k - n`. At $`\varphi_2 = 0` it is
+Neumann's addition theorem. -/
 theorem hasSum_besselJ_polar_addition (R : ℂ) (m n : ℤ) {r₁ r₂ φ₂ r φ : ℝ}
     (h : (r : ℂ) * exp (φ * I) = r₁ + r₂ * exp (φ₂ * I)) :
     HasSum (fun k : ℤ => besselJ (k - m : ℤ) (R * r₁) * besselJ (n - k : ℤ) (R * r₂) *
@@ -117,8 +125,8 @@ theorem hasSum_besselJ_polar_addition (R : ℂ) (m n : ℤ) {r₁ r₂ φ₂ r �
   · rw [mul_comm]
 
 /-- Special case of the addition theorem in polar form (Vilenkin–Klimyk Vol. 1 §4.1.4 (3)): if
-`r e^{iφ} = r₁ + r₂ e^{iφ₂}` with `r, φ, r₁, r₂, φ₂` real, then for complex `R`,
-`∑_k (-1)ᵏ e^{ikφ₂} J_k(R r₁) J_k(R r₂) = J₀(R r)`. -/
+$`r e^{i\varphi} = r_1 + r_2 e^{i\varphi_2}` with $`r, \varphi, r_1, r_2, \varphi_2` real, then for
+complex {lean}`R`, $`\sum_k (-1)^k e^{ik\varphi_2} J_k(R r_1) J_k(R r_2) = J_0(R r)`. -/
 theorem hasSum_neg_one_zpow_mul_exp_mul_besselJ_mul_besselJ (R : ℂ) {r₁ r₂ φ₂ r φ : ℝ}
     (h : (r : ℂ) * exp (φ * I) = r₁ + r₂ * exp (φ₂ * I)) :
     HasSum (fun k : ℤ => (-1) ^ k * exp (k * φ₂ * I) * besselJ k (R * r₁) * besselJ k (R * r₂))
@@ -134,8 +142,8 @@ theorem hasSum_neg_one_zpow_mul_exp_mul_besselJ_mul_besselJ (R : ℂ) {r₁ r₂
   linear_combination (-(-1) ^ k * exp (k * φ₂ * I) * besselJ k (R * r₁) * besselJ k (R * r₂)) *
     hsq
 
-/-- Special case of the addition theorem (Vilenkin–Klimyk Vol. 1 §4.1.4 (5)): for complex `x`, `y`
-and integer `n`, `∑_k (-1)ᵏ J_{n-k}(x) J_k(y) = J_n(x - y)`. -/
+/-- Special case of the addition theorem (Vilenkin–Klimyk Vol. 1 §4.1.4 (5)): for complex {lean}`x`,
+{lean}`y` and integer {lean}`n`, $`\sum_k (-1)^k J_{n-k}(x) J_k(y) = J_n(x - y)`. -/
 theorem hasSum_neg_one_zpow_mul_besselJ_mul_besselJ_sub (x y : ℂ) (n : ℤ) :
     HasSum (fun k : ℤ => (-1) ^ k * besselJ (n - k : ℤ) x * besselJ k y)
       (besselJ n (x - y)) := by
@@ -144,8 +152,8 @@ theorem hasSum_neg_one_zpow_mul_besselJ_mul_besselJ_sub (x y : ℂ) (n : ℤ) :
   rw [besselJ_int_neg]
   ring
 
-/-- Special case of the addition theorem (Vilenkin–Klimyk Vol. 1 §4.1.4 (6)): for complex `x`
-and integer `n`, `∑_k J_{n+k}(x) J_k(x)` is `1` for `n = 0` and `0` otherwise. -/
+/-- Special case of the addition theorem (Vilenkin–Klimyk Vol. 1 §4.1.4 (6)): for complex {lean}`x`
+and integer {lean}`n`, $`\sum_k J_{n+k}(x) J_k(x)` is $`1` for $`n = 0` and $`0` otherwise. -/
 theorem hasSum_besselJ_add_mul_besselJ (x : ℂ) (n : ℤ) :
     HasSum (fun k : ℤ => besselJ (n + k : ℤ) x * besselJ k x) (if n = 0 then 1 else 0) := by
   have hsum := (Equiv.neg ℤ).hasSum_iff.mpr (hasSum_neg_one_zpow_mul_besselJ_mul_besselJ_sub x x n)
@@ -156,8 +164,9 @@ theorem hasSum_besselJ_add_mul_besselJ (x : ℂ) (n : ℤ) :
   simp only [Function.comp_apply, Equiv.neg_apply, sub_neg_eq_add, Int.cast_neg, besselJ_neg_int]
   linear_combination (-(besselJ (n + k : ℤ) x * besselJ k x)) * hpow
 
-/-- For complex `w`, `R` and integer `n`, `(w / |w|)ⁿ Jₙ(R |w|) = e^{i n arg w} Jₙ(R |w|)`. At
-`w = 0` both sides are `1` for `n = 0` and `0` otherwise. -/
+/-- For complex {lean}`w`, {lean}`R` and integer {lean}`n`,
+$`(w / |w|)^n J_n(R |w|) = e^{i n \arg w} J_n(R |w|)`. At $`w = 0` both sides are $`1` for $`n = 0`
+and $`0` otherwise. -/
 theorem div_norm_zpow_mul_besselJ (w R : ℂ) (n : ℤ) :
     (w / ‖w‖) ^ n * besselJ n (R * ‖w‖) = exp (n * w.arg * I) * besselJ n (R * ‖w‖) := by
   rcases eq_or_ne w 0 with rfl | hw
@@ -167,9 +176,9 @@ theorem div_norm_zpow_mul_besselJ (w R : ℂ) (n : ℤ) :
   · rw [← exp_arg_mul_I hw, ← exp_intCast_mul, mul_assoc]
 
 /-- The addition theorem in polar form as a Fourier series (Vilenkin–Klimyk Vol. 1 §4.1.4 (1)):
-for real `r₁, r₂, t`, complex `R` and integer `n`, with `w = r₁ + r₂ e^{it}`,
-`(w / |w|)ⁿ Jₙ(R |w|) = ∑_j J_{n-j}(R r₁) J_j(R r₂) e^{ijt}`. At `w = 0` the left side is
-`Jₙ(0)` for `n = 0` and the junk value `0 = Jₙ(0)` otherwise. -/
+for real $`r_1, r_2, t`, complex {lean}`R` and integer {lean}`n`, with $`w = r_1 + r_2 e^{it}`,
+$`(w / |w|)^n J_n(R |w|) = \sum_j J_{n-j}(R r_1) J_j(R r_2) e^{ijt}`. At $`w = 0` the left side is
+$`J_n(0)` for $`n = 0` and the junk value $`0 = J_n(0)` otherwise. -/
 theorem hasSum_besselJ_sub_mul_besselJ_mul_exp (R : ℂ) (n : ℤ) (r₁ r₂ t : ℝ) :
     HasSum (fun j : ℤ => besselJ (n - j : ℤ) (R * r₁) * besselJ j (R * r₂) * exp (j * t * I))
       (((r₁ + r₂ * exp (t * I)) / ‖(r₁ : ℂ) + r₂ * exp (t * I)‖) ^ n *
@@ -184,12 +193,12 @@ theorem hasSum_besselJ_sub_mul_besselJ_mul_exp (R : ℂ) (n : ℤ) (r₁ r₂ t 
     simp only [Function.comp_apply, Equiv.subLeft_apply, sub_zero, sub_sub_cancel]
   · simp
 
-/-- **Multiplication formula** (Vilenkin–Klimyk Vol. 1 §4.1.4 (7)): for real `r₁, r₂`, complex
-`R` and integers `m, n`, the mean over the circle `w = r₁ + r₂ e^{iφ₂}` of
-`(w / |w|)ⁿ e^{-imφ₂} Jₙ(R |w|)` is `J_{n-m}(R r₁) J_m(R r₂)`:
-`∫₀^{2π} (w / |w|)ⁿ e^{-imφ₂} Jₙ(R |w|) dφ₂ = 2π J_{n-m}(R r₁) J_m(R r₂)`. Where `w = 0` the
-factor `(w / |w|)ⁿ` is `1` for `n = 0` and the junk value `0` otherwise; the formula holds with
-these values, also for `r₁ = r₂ = 0`. -/
+/-- *Multiplication formula* (Vilenkin–Klimyk Vol. 1 §4.1.4 (7)): for real $`r_1, r_2`, complex
+{lean}`R` and integers $`m, n`, the mean over the circle $`w = r_1 + r_2 e^{i\varphi_2}` of
+$`(w / |w|)^n e^{-im\varphi_2} J_n(R |w|)` is $`J_{n-m}(R r_1) J_m(R r_2)`:
+$`\int_0^{2\pi} (w / |w|)^n e^{-im\varphi_2} J_n(R |w|) \, d\varphi_2 = 2\pi J_{n-m}(R r_1) J_m(R r_2)`.
+Where $`w = 0` the factor $`(w / |w|)^n` is $`1` for $`n = 0` and the junk value $`0` otherwise; the
+formula holds with these values, also for $`r_1 = r_2 = 0`. -/
 theorem integral_besselJ_circleMean (R : ℂ) (m n : ℤ) (r₁ r₂ : ℝ) :
     ∫ φ₂ in (0 : ℝ)..2 * π,
         (let w : ℂ := r₁ + r₂ * exp (φ₂ * I)
@@ -219,8 +228,8 @@ theorem integral_besselJ_circleMean (R : ℂ) (m n : ℤ) (r₁ r₂ : ℝ) :
   simp only [F, neg_mul]
   ring
 
-/-- The circle-mean integrand `(w / |w|)ⁿ Jₙ(R |w|)`, `w = r₁ + r₂ e^{it}`, is continuous in `t`,
-as the sum of its absolutely convergent Fourier series. -/
+/-- The circle-mean integrand $`(w / |w|)^n J_n(R |w|)`, $`w = r_1 + r_2 e^{it}`, is continuous in
+$`t`, as the sum of its absolutely convergent Fourier series. -/
 private theorem continuous_circle_besselJ (R : ℂ) (n : ℤ) (r₁ r₂ : ℝ) :
     Continuous fun t : ℝ => ((r₁ + r₂ * exp (t * I)) / ‖(r₁ : ℂ) + r₂ * exp (t * I)‖) ^ n *
       besselJ n (R * ‖(r₁ : ℂ) + r₂ * exp (t * I)‖) := by
@@ -231,9 +240,9 @@ private theorem continuous_circle_besselJ (R : ℂ) (n : ℤ) (r₁ r₂ : ℝ) 
   refine continuous_tsum (fun j => by fun_prop) hnorm fun j t => ?_
   simp [norm_exp]
 
-/-- The circle-mean integrand `F(t) = (w / |w|)ⁿ e^{-imt} Jₙ(R |w|)`, `w = r₁ + r₂ e^{it}`,
-satisfies `F(t) + F(-t) = 2 cos(n arg w - m t) Jₙ(R |w|)`, since `w(-t)` is the conjugate of
-`w(t)`. -/
+/-- The circle-mean integrand $`F(t) = (w / |w|)^n e^{-imt} J_n(R |w|)`, $`w = r_1 + r_2 e^{it}`,
+satisfies $`F(t) + F(-t) = 2 \cos(n \arg w - m t) J_n(R |w|)`, since $`w(-t)` is the conjugate of
+$`w(t)`. -/
 private theorem circleMean_integrand_add_neg (R : ℂ) (m n : ℤ) (r₁ r₂ t : ℝ) :
     ((r₁ + r₂ * exp (t * I)) / ‖(r₁ : ℂ) + r₂ * exp (t * I)‖) ^ n * exp (-(m * t * I)) *
           besselJ n (R * ‖(r₁ : ℂ) + r₂ * exp (t * I)‖) +
@@ -272,9 +281,9 @@ private theorem circleMean_integrand_add_neg (R : ℂ) (m n : ℤ) (r₁ r₂ t 
   rw [hconj, norm_conj, hcos, e₁, e₂]
   linear_combination exp (-(m * t * I)) * h₁ + exp (-(m * ((-t : ℝ) : ℂ) * I)) * h₂
 
-/-- Folding the circle mean about the real axis: for real `r₁, r₂`, with `w(t) = r₁ + r₂ e^{it}`,
-the circle mean of `(w / |w|)ⁿ e^{-imt} Jₙ(R |w|)` is twice the integral over `(0, π)` of
-`cos(n arg w - m t) Jₙ(R |w|)`. -/
+/-- Folding the circle mean about the real axis: for real $`r_1, r_2`, with
+$`w(t) = r_1 + r_2 e^{it}`, the circle mean of $`(w / |w|)^n e^{-imt} J_n(R |w|)` is twice the
+integral over $`(0, \pi)` of $`\cos(n \arg w - m t) J_n(R |w|)`. -/
 private theorem integral_circleMean_eq_two_mul (R : ℂ) (m n : ℤ) (r₁ r₂ : ℝ) :
     ∫ t in (0 : ℝ)..2 * π,
         (let w : ℂ := r₁ + r₂ * exp (t * I)
@@ -316,9 +325,9 @@ private theorem integral_circleMean_eq_two_mul (R : ℂ) (m n : ℤ) (r₁ r₂ 
     intervalIntegral.integral_of_le Real.pi_pos.le, integral_Ioc_eq_integral_Ioo,
     setIntegral_congr_fun measurableSet_Ioo hpair, real_smul, ofReal_ofNat]
 
-/-- On the closed upper half circle `t ∈ [0, π]`, with `r = |r₁ + r₂ e^{it}|` and `r₁ r₂ > 0`, the
-angle `arccos((r² - r₁² - r₂²)/(2 r₁ r₂))` is `t` and
-`√(4r₁²r₂² - (r² - r₁² - r₂²)²) = 2 r₁ r₂ sin t`. -/
+/-- On the closed upper half circle $`t \in [0, \pi]`, with $`r = |r_1 + r_2 e^{it}|` and
+$`r_1 r_2 > 0`, the angle $`\operatorname{arccos}((r^2 - r_1^2 - r_2^2)/(2 r_1 r_2))` is {lean}`t`
+and $`\sqrt{4r_1^2r_2^2 - (r^2 - r_1^2 - r_2^2)^2} = 2 r_1 r_2 \sin t`. -/
 private theorem arccos_and_sqrt_of_mem_Icc {r₁ r₂ t : ℝ} (h : 0 < r₁ * r₂)
     (ht : t ∈ Icc (0 : ℝ) π) :
     Real.arccos ((‖(r₁ : ℂ) + r₂ * exp (t * I)‖ ^ 2 - r₁ ^ 2 - r₂ ^ 2) / (2 * r₁ * r₂)) = t ∧
@@ -336,9 +345,10 @@ private theorem arccos_and_sqrt_of_mem_Icc {r₁ r₂ t : ℝ} (h : 0 < r₁ * r
       nlinarith [congrArg (fun x : ℝ => 4 * r₁ ^ 2 * r₂ ^ 2 * x) (Real.sin_sq_add_cos_sq t)]]
     exact Real.sqrt_sq (by rw [mul_assoc 2, mul_assoc]; positivity)
 
-/-- The substitution `r = |w|`, `w = r₁ + r₂ e^{it}`, on the upper half circle `t ∈ (0, π)`, for
-`r₁, r₂ > 0`: the integral over `(0, π)` of `cos(n arg w - m t) Jₙ(|w|)` is twice the radial
-integral of `cos(nφ - mφ₂) r Jₙ(r) Δ^{-1/2}` over `(|r₁ - r₂|, r₁ + r₂)`. -/
+/-- The substitution $`r = |w|`, $`w = r_1 + r_2 e^{it}`, on the upper half circle
+$`t \in (0, \pi)`, for $`r_1, r_2 > 0`: the integral over $`(0, \pi)` of
+$`\cos(n \arg w - m t) J_n(|w|)` is twice the radial integral of
+$`\cos(n\varphi - m\varphi_2) r J_n(r) \Delta^{-1/2}` over $`(|r_1 - r_2|, r_1 + r_2)`. -/
 private theorem integral_Ioo_cos_mul_besselJ_eq (m n : ℤ) {r₁ r₂ : ℝ} (h₁ : 0 < r₁)
     (h₂ : 0 < r₂) :
     ∫ t in Ioo (0 : ℝ) π,
@@ -393,13 +403,14 @@ private theorem integral_Ioo_cos_mul_besselJ_eq (m n : ℤ) {r₁ r₂ : ℝ} (h
   rw [setIntegral_congr_fun measurableSet_Ioo hcos, integral_const_mul] at hchange
   linear_combination (-2 : ℂ) * hchange
 
-/-- **Radial form of the multiplication formula** (Vilenkin–Klimyk Vol. 1 §4.1.4 (8)–(9), with
-the cosine where the printed (8) has the exponential): for `r₁, r₂ > 0` and integers `m, n`,
-`J_{n-m}(r₁) J_m(r₂) = (2/π) ∫_{|r₁-r₂|}^{r₁+r₂} cos(nφ - mφ₂) r Jₙ(r) / √Δ dr`, where
-`Δ = 4r₁²r₂² - (r² - r₁² - r₂²)²` is sixteen times the squared area of the triangle with sides
-`r₁, r₂, r`, `φ₂ = arccos((r² - r₁² - r₂²)/(2r₁r₂))` is the angle opposite to `r` turned to the
-outside, and `φ = arg(r₁ + r₂ e^{iφ₂})`. The case `r₁ = r₂` is included; there the lower limit
-is `0`. -/
+/-- *Radial form of the multiplication formula* (Vilenkin–Klimyk Vol. 1 §4.1.4 (8)–(9), with the
+cosine where the printed (8) has the exponential): for $`r_1, r_2 > 0` and integers $`m, n`,
+$`J_{n-m}(r_1) J_m(r_2) = (2/\pi) \int_{|r_1-r_2|}^{r_1+r_2} \cos(n\varphi - m\varphi_2) r J_n(r) / \sqrt{\Delta} \, dr`,
+where $`\Delta = 4r_1^2r_2^2 - (r^2 - r_1^2 - r_2^2)^2` is sixteen times the squared area of the
+triangle with sides $`r_1, r_2, r`,
+$`\varphi_2 = \operatorname{arccos}((r^2 - r_1^2 - r_2^2)/(2r_1r_2))` is the angle opposite to $`r`
+turned to the outside, and $`\varphi = \arg(r_1 + r_2 e^{i\varphi_2})`. The case $`r_1 = r_2` is
+included; there the lower limit is $`0`. -/
 theorem besselJ_mul_besselJ_eq_integral (m n : ℤ) {r₁ r₂ : ℝ} (h₁ : 0 < r₁) (h₂ : 0 < r₂) :
     besselJ (n - m : ℤ) r₁ * besselJ m r₂ =
       2 / π * ∫ r in |r₁ - r₂|..r₁ + r₂,

@@ -8,22 +8,26 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factorial bounds for products of powers
 
 A product of nonnegative powers is bounded by a product of factorials times the exponential
 of the sum of the bases. In the square-root estimate, a small increase in the scale of the
-bases converts the Euclidean radius bound into a growth bound with rate `L`.
+bases converts the Euclidean radius bound into a growth bound with rate $`L`.
 
 ## Main results
 
-* `Finset.prod_pow_le_prod_factorial_mul_exp_sum_div`: `∏ xᵢ ^ nᵢ ≤ (∏ nᵢ! tⁿⁱ) exp (∑ xᵢ / t)`.
-* `Finset.sqrt_prod_pow_le_exp_of_sum_le`: the square-root form with growth rate `L`.
+* {forward}`Finset.prod_pow_le_prod_factorial_mul_exp_sum_div`:
+  $`\prod x_i^{n_i} \le \left(\prod n_i!\, t^{n_i}\right) \exp\left(\sum x_i / t\right)`.
+* {forward}`Finset.sqrt_prod_pow_le_exp_of_sum_le`: the square-root form with growth rate $`L`.
 
 ## Provenance
 
-* This is the scalar estimate in `sqrt_prod_pow_le_exp` in
+* This is the scalar estimate in the source's square-root product lemma in
   [`JetConjugatesAndBounds.lean` of lsernau/grh-lean][short-proof].
 * Ports the approach of @sqrt-of-2,
   [Tau Ceti PR #49967](https://github.com/TauCetiProject/TauCeti/pull/49967).
@@ -38,7 +42,7 @@ namespace Finset
 open Real
 
 /-- Bound a product of powers by the corresponding factorial product and the exponential
-of the sum of the bases. The scale `t` lets the same bound trade the factorial prefactor
+of the sum of the bases. The scale {lean}`t` lets the same bound trade the factorial prefactor
 against the exponential rate. -/
 theorem prod_pow_le_prod_factorial_mul_exp_sum_div {ι : Type*} (s : Finset ι)
     (x : ι → ℝ) (n : ι → ℕ) {t : ℝ} (ht : 0 < t) (hx : ∀ i ∈ s, 0 ≤ x i) :
@@ -55,9 +59,9 @@ theorem prod_pow_le_prod_factorial_mul_exp_sum_div {ι : Type*} (s : Finset ι)
       (div_le_iff₀ (pow_pos ht _)).mp h
     _ = ((n i).factorial : ℝ) * t ^ n i * exp (x i / t) := by ring
 
-/-- If the sum of the nonnegative bases is at most `T * (2 * L + 2) * R`, the square
-root of their product of powers is bounded by an exponential of rate `L` in `R`.
-The constant retains each individual exponent and its factorial, with `T = exp u`. -/
+/-- If the sum of the nonnegative bases is at most $`T \cdot (2 \cdot L + 2) \cdot R`, the square
+root of their product of powers is bounded by an exponential of rate {lean}`L` in {lean}`R`.
+The constant retains each individual exponent and its factorial, with $`T = \exp u`. -/
 theorem sqrt_prod_pow_le_exp_of_sum_le {ι : Type*} (s : Finset ι)
     (x : ι → ℝ) (n : ι → ℕ) {u L R : ℝ} (hL : 0 < L)
     (hx : ∀ i ∈ s, 0 ≤ x i) (hs : ∑ i ∈ s, x i ≤ exp u * (2 * L + 2) * R) :

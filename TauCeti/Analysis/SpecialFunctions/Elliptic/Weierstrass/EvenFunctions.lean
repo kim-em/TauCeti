@@ -13,34 +13,42 @@ import TauCeti.Analysis.Meromorphic.NormalForm
 import TauCeti.Analysis.Meromorphic.TrailingCoefficient
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Pair
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Even elliptic functions with poles on the period lattice
 
-An even elliptic function with poles only on its period lattice, of order at most `2 * n`,
-is a polynomial of degree at most `n` in the Weierstrass `℘` function. This supplies the
-polynomial coordinate for quotients of even theta sections. Values of meromorphic functions
-at removable singularities on the lattice are not used in the representation.
+An even elliptic function with poles only on its period lattice, of order at most $`2 \cdot n`, is a
+polynomial of degree at most $`n` in the Weierstrass {forward_lean}`℘` function. This supplies the
+polynomial coordinate for quotients of even theta sections. Values of meromorphic functions at
+removable singularities on the lattice are not used in the representation.
 
-Each step subtracts a multiple of `℘ ^ (n + 1)` to cancel the leading pole; the parity of the
-order (`TauCeti.even_of_meromorphicOrderAt_eq_of_even`) keeps the bound even, and a function with
-no pole is constant (`PeriodPair.exists_eqOn_const_of_periodic`).
+Each step subtracts a multiple of $`\mathcal{P}^{n + 1}` to cancel the leading pole; the parity of
+the order ({name}`TauCeti.even_of_meromorphicOrderAt_eq_of_even`) keeps the bound even, and a
+function with no pole is constant ({name}`PeriodPair.exists_eqOn_const_of_periodic`).
 
-For an elliptic function in the sense of `PeriodPair.IsEllipticFunction`, whose values at
+For an elliptic function in the sense of {name}`PeriodPair.IsEllipticFunction`, whose values at
 removable singularities are arbitrary, the conclusion holds off a discrete set
-(`PeriodPair.IsEllipticFunction.exists_eventuallyEq_eval_weierstrassP_of_even`): the meromorphic
-normal form of the function, which agrees with it off a discrete set, is analytic off the lattice
-and periodic (`Function.Periodic.toMeromorphicNFOn_univ`). The degree of the polynomial is half the
-order of the function (`PeriodPair.IsEllipticFunction.exists_polynomial_of_even`; Freitag and Busam,
-*Complex Analysis*, 2nd ed., Springer, 2009, Proposition V.3.1, p. 268).
+({forward}`PeriodPair.IsEllipticFunction.exists_eventuallyEq_eval_weierstrassP_of_even`): the
+meromorphic normal form of the function, which agrees with it off a discrete set, is analytic off
+the lattice and periodic ({name}`Function.Periodic.toMeromorphicNFOn_univ`). The degree of the
+polynomial is half the order of the function
+({forward}`PeriodPair.IsEllipticFunction.exists_polynomial_of_even`; Freitag and Busam, _Complex
+Analysis_, 2nd ed., Springer, 2009, Proposition V.3.1, p. 268).
 
 Adapted from Tau Ceti PR #50388 by sqrt-of-2.
 
-The pole cancellation argument is classical; see Ahlfors, *Complex Analysis*, 3rd ed.,
+The pole cancellation argument is classical; see Ahlfors, _Complex Analysis_, 3rd ed.,
 Chapter 7 (Elliptic Functions). It is intended for the polynomial step of
-`New.CMLattice.exists_rescale_theta_eq_pow_mul_aeval` in
-`grh/src/New/Derivatives/FormalGroup/FrobeniusCongruence.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`.
+[New.CMLattice.exists_rescale_theta_eq_pow_mul_aeval][FrobeniusCongruence-146] in
+[grh/src/New/Derivatives/FormalGroup/FrobeniusCongruence.lean][FrobeniusCongruence] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1].
+
+[FrobeniusCongruence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/FrobeniusCongruence.lean
+[FrobeniusCongruence-146]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/FrobeniusCongruence.lean#L146
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 open Filter Polynomial
@@ -52,8 +60,8 @@ namespace PeriodPair
 
 variable (L : PeriodPair)
 
-/-- Subtracting a suitable multiple of `℘^(n+1)` raises the lower bound on the order at zero
-of a germ invariant under negation from `-2(n+1)` to `-2n`. -/
+/-- Subtracting a suitable multiple of $`\mathcal{P}^{n+1}` raises the lower bound on the order at
+zero of a germ invariant under negation from $`-2(n+1)` to $`-2n`. -/
 private theorem exists_meromorphicOrderAt_sub_weierstrassP_pow_ge {f : ℂ → ℂ}
     (he : ∀ᶠ z in 𝓝[≠] 0, f (-z) = f z) {n : ℕ}
     (hn : (↑(-2 * (n + 1 : ℤ)) : WithTop ℤ) ≤ meromorphicOrderAt f 0) :
@@ -101,8 +109,9 @@ private theorem exists_meromorphicOrderAt_sub_weierstrassP_pow_ge {f : ℂ → �
     rw [hcase, WithTop.coe_lt_coe] at hgt
     exact WithTop.coe_le_coe.mpr (by omega)
 
-/-- A function analytic and periodic off `L.lattice` whose meromorphic germ at zero is even
-and has pole order at most `2 * n` is a polynomial in `℘` of degree at most `n` off the lattice. -/
+/-- A function analytic and periodic off {lean}`L.lattice` whose meromorphic germ at zero is even
+and has pole order at most $`2 \cdot n` is a polynomial in {forward_lean}`℘` of degree at most
+{lean}`n` off the lattice. -/
 theorem exists_eval_weierstrassP_of_even {f : ℂ → ℂ}
     (ha : AnalyticOnNhd ℂ f (L.lattice : Set ℂ)ᶜ) (h₀ : MeromorphicAt f 0)
     (hper : ∀ l : L.lattice, Set.EqOn (fun z ↦ f (z + l)) f (L.lattice : Set ℂ)ᶜ)
@@ -138,8 +147,8 @@ namespace IsEllipticFunction
 
 variable {L}
 
-/-- An elliptic function whose germ at `0` is even and which has no poles off the lattice agrees
-off a discrete set with a polynomial in `℘`. -/
+/-- An elliptic function whose germ at $`0` is even and which has no poles off the lattice agrees
+off a discrete set with a polynomial in {forward_lean}`℘`. -/
 theorem exists_eventuallyEq_eval_weierstrassP_of_even {f : ℂ → ℂ} (hf : L.IsEllipticFunction f)
     (he : ∀ᶠ z in 𝓝[≠] (0 : ℂ), f (-z) = f z)
     (hpole : ∀ z ∉ L.lattice, 0 ≤ meromorphicOrderAt f z) :
@@ -174,9 +183,10 @@ theorem exists_eventuallyEq_eval_weierstrassP_of_even {f : ℂ → ℂ} (hf : L.
   filter_upwards [mem_codiscrete_iff_forall_mem_nhdsNE.2 L.eventually_notMem_lattice] with z hz
     using hP hz
 
-/-- **Even elliptic functions with poles on the lattice** (Freitag-Busam Proposition V.3.1). An
-elliptic function whose germ at `0` is even and which has no poles off the lattice agrees off a
-discrete set with `p(℘)` for a polynomial `p` with `2 deg p` equal to the order of `f`. -/
+/-- *Even elliptic functions with poles on the lattice* (Freitag-Busam Proposition V.3.1). An
+elliptic function whose germ at $`0` is even and which has no poles off the lattice agrees off a
+discrete set with $`p(\mathcal{P})` for a polynomial $`p` with $`2 \deg p` equal to the order of
+{lean}`f`. -/
 theorem exists_polynomial_of_even {f : ℂ → ℂ} (hf : L.IsEllipticFunction f)
     (heven : ∀ᶠ z in 𝓝[≠] (0 : ℂ), f (-z) = f z)
     (hpole : ∀ z ∉ L.lattice, 0 ≤ meromorphicOrderAt f z) :

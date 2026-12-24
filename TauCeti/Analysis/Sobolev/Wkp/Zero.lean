@@ -12,53 +12,60 @@ import TauCeti.Analysis.Calculus.IteratedGradient.Multilinear
 import TauCeti.Analysis.Sobolev.Wkp.Classical
 import TauCeti.Analysis.Sobolev.Wkp.Seminorm
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Sobolev spaces `W^{k,p}_0(Ω)`
+# The Sobolev spaces $`W^{k,p}_0(\Omega)`
 
-This file constructs `TauCeti.Wkp0 μ Ω p k`, the closure of the smooth compactly supported
-functions in the arbitrary-order weak Sobolev space `TauCeti.Wkp μ Ω p k`.  It extends the
-first-order construction `TauCeti.W1p0`; the equality
-`TauCeti.wkp0Submodule_one` verifies that the two closed subspaces agree at order one.
+This file constructs {forward}`TauCeti.Wkp0` (applied to a measure $`\mu`, an open set $`\Omega`,
+an exponent $`p` and an order $`k`), the closure of the smooth compactly supported functions in
+the arbitrary-order weak Sobolev space {name}`TauCeti.Wkp` with the same arguments.  It extends the
+first-order construction {name}`TauCeti.W1p0`; the equality
+{forward}`TauCeti.wkp0Submodule_one` verifies that the two closed subspaces agree at order one.
 
-A test function enters `W^{k,p}` together with all of its classical derivatives through order
-`k`. The derivative field of index `j` is the `(j+1)`-st classical derivative, valued in
-`TauCeti.IteratedGradient E j`; index zero is Mathlib's gradient, identified with the derivative
-by the real inner product, and every successor is a Fréchet derivative. Each field is smooth and
-compactly supported, hence belongs to every `Lᵖ` space, and a classical derivative is a weak
-derivative by `TauCeti.hasWeakFDerivOn_of_differentiableOn`. This produces the injective linear
-map `TauCeti.Wkp.ofTestFunctionₗ`, whose range is then closed to define `TauCeti.wkp0Submodule`.
+A test function enters $`W^{k,p}` together with all of its classical derivatives through order $`k`.
+The derivative field of index $`j` is the $`(j+1)`-st classical derivative, valued in
+{name}`TauCeti.IteratedGradient` $`E` $`j`; index zero is Mathlib's gradient, identified with the
+derivative by the real inner product, and every successor is a Fréchet derivative. Each field is
+smooth and compactly supported, hence belongs to every $`L^p` space, and a classical derivative is a
+weak derivative by {name}`TauCeti.hasWeakFDerivOn_of_differentiableOn`. This produces the injective
+linear map {forward}`TauCeti.Wkp.ofTestFunctionₗ`, whose range is then closed to define
+{forward}`TauCeti.wkp0Submodule`.
 
-No boundedness or boundary regularity of `Ω` is required.  Meyers--Serrin density of smooth
+No boundedness or boundary regularity of $`\Omega` is required.  Meyers--Serrin density of smooth
 Sobolev functions and density results comparing different domains are not proved here.
 
 ## Main declarations
 
-* `TauCeti.iteratedGradientTestFunction`: the recursively bundled classical derivatives of a
-  test function.
-* `TauCeti.Wkp.ofTestFunctionₗ`: the injective linear embedding `C_c^∞(Ω) → W^{k,p}(Ω)`.
-* `TauCeti.Wkp.value_ofTestFunctionₗ_ae`, `TauCeti.Wkp.value_ofTestFunctionₗ_top_ae`: an embedded
-  test function is represented by the test function itself.
-* `TauCeti.Wkp.enorm_value_ofTestFunctionₗ`, `TauCeti.Wkp.enorm_iteratedGradient_ofTestFunctionₗ`:
-  the Sobolev components of an embedded test function have the `Lᵖ` norms of its classical
-  derivatives on the whole space.
-* `TauCeti.Wkp.norm_ofTestFunctionₗ_le_sum_lpNorm_iteratedFDeriv`: the `W^{k,p}(Ω)` norm of an
-  embedded test function is at most the sum of the `Lᵖ` norms of its classical derivatives through
-  order `k`.
-* `TauCeti.Wkp.norm_iteratedFDeriv_le_norm_ofTestFunctionₗ_top`: the `i`-th derivative of a test
-  function, for `i ≤ k`, is bounded pointwise by its `W^{k,∞}(Ω)` norm.
-* `TauCeti.wkp0Submodule` and `TauCeti.Wkp0`: the closure of the test functions in `W^{k,p}(Ω)`
-  and its complete normed-space type.
-* `TauCeti.Wkp0.ofTestFunctionₗ` and `TauCeti.Wkp0.lowerOrderL`: the dense test-function
-  inclusion and the lower-order projection with zero-boundary codomains.
-* `TauCeti.wkp0Submodule_subset_of_isClosed`: the closure induction principle used to extend a
-  closed property from test functions to `W^{k,p}_0(Ω)`.
-* `TauCeti.Wkp.firstOrder_ofExponentLEL_mem_w1p0Submodule`: on a set of finite measure, lowering
-  the exponent keeps the first-order part in `W^{1,p}_0(Ω)`.
+* {forward}`TauCeti.iteratedGradientTestFunction`: the recursively bundled classical derivatives of
+  a test function.
+* {forward}`TauCeti.Wkp.ofTestFunctionₗ`: the injective linear embedding
+  $`C_c^{\infty}(\Omega) \to W^{k,p}(\Omega)`.
+* {forward}`TauCeti.Wkp.value_ofTestFunctionₗ_ae`,
+  {forward}`TauCeti.Wkp.value_ofTestFunctionₗ_top_ae`: an embedded test function is represented by
+  the test function itself.
+* {forward}`TauCeti.Wkp.enorm_value_ofTestFunctionₗ`,
+  {forward}`TauCeti.Wkp.enorm_iteratedGradient_ofTestFunctionₗ`: the Sobolev components of an
+  embedded test function have the $`L^p` norms of its classical derivatives on the whole space.
+* {forward}`TauCeti.Wkp.norm_ofTestFunctionₗ_le_sum_lpNorm_iteratedFDeriv`: the $`W^{k,p}(\Omega)`
+  norm of an embedded test function is at most the sum of the $`L^p` norms of its classical
+  derivatives through order $`k`.
+* {forward}`TauCeti.Wkp.norm_iteratedFDeriv_le_norm_ofTestFunctionₗ_top`: the $`i`-th derivative of
+  a test function, for $`i \le k`, is bounded pointwise by its $`W^{k,\infty}(\Omega)` norm.
+* {forward}`TauCeti.wkp0Submodule` and {forward}`TauCeti.Wkp0`: the closure of the test functions in
+  $`W^{k,p}(\Omega)` and its complete normed-space type.
+* {forward}`TauCeti.Wkp0.ofTestFunctionₗ` and {forward}`TauCeti.Wkp0.lowerOrderL`: the dense
+  test-function inclusion and the lower-order projection with zero-boundary codomains.
+* {forward}`TauCeti.wkp0Submodule_subset_of_isClosed`: the closure induction principle used to
+  extend a closed property from test functions to $`W^{k,p}_0(\Omega)`.
+* {forward}`TauCeti.Wkp.firstOrder_ofExponentLEL_mem_w1p0Submodule`: on a set of finite measure,
+  lowering the exponent keeps the first-order part in $`W^{1,p}_0(\Omega)`.
 
 ## References
 
-The construction follows L. C. Evans, *Partial Differential Equations*, Section 5.2.
+The construction follows L. C. Evans, _Partial Differential Equations_, Section 5.2.
 -/
 
 public section
@@ -88,7 +95,7 @@ noncomputable def iteratedGradientTestFunction (phi : 𝓓(Omega, ℝ)) (k : ℕ
 
 /-- The derivative fields of a test function are its classical iterated-gradient chain.
 This bridge is intentionally not a simp lemma: test-function fields are the normal form used
-by the zero, successor, and `Lᵖ` representative simp lemmas below. -/
+by the zero, successor, and $`L^p` representative simp lemmas below. -/
 theorem iteratedGradientTestFunction_def (phi : 𝓓(Omega, ℝ)) (k : ℕ) :
     iteratedGradientTestFunction phi k = iteratedGradientChain (phi : E → ℝ) k :=
   (rfl)
@@ -118,14 +125,14 @@ theorem hasCompactSupport_iteratedGradientTestFunction (phi : 𝓓(Omega, ℝ)) 
 variable [MeasurableSpace E] [OpensMeasurableSpace E] {mu : Measure E}
   [IsFiniteMeasureOnCompacts mu]
 
-/-- Every iterated gradient of a test function belongs to `Lᵖ(Ω)` for every exponent. -/
+/-- Every iterated gradient of a test function belongs to $`L^p(\Omega)` for every exponent. -/
 theorem memLp_iteratedGradientTestFunction (q : ENNReal) (phi : 𝓓(Omega, ℝ)) (k : ℕ) :
     MemLp (iteratedGradientTestFunction phi k) q (mu.restrict Omega) :=
   (contDiff_iteratedGradientTestFunction phi k).continuous.memLp_of_hasCompactSupport
     (hasCompactSupport_iteratedGradientTestFunction phi k)
 
-/-- The index-`k` derivative field of `phi`, i.e. its `(k+1)`-st classical derivative valued in
-`IteratedGradient E k`, as an `Lᵖ(Ω)` class. -/
+/-- The index-{lean}`k` derivative field of {lean}`phi`, i.e. its $`(k+1)`-st classical derivative
+valued in {lean}`IteratedGradient E k`, as an $`L^p(\Omega)` class. -/
 noncomputable def iteratedGradientTestFunctionLp (q : ENNReal) (k : ℕ)
     (phi : 𝓓(Omega, ℝ)) : Lp (IteratedGradient E k) q (mu.restrict Omega) :=
   (memLp_iteratedGradientTestFunction (mu := mu) q phi k).toLp _
@@ -138,7 +145,7 @@ theorem iteratedGradientTestFunctionLp_apply_ae (q : ENNReal) (k : ℕ)
         iteratedGradientTestFunction phi k x :=
   (memLp_iteratedGradientTestFunction (mu := mu) q phi k).coeFn_toLp
 
-/-- At index zero, the iterated-gradient `Lᵖ` class is the existing gradient class. -/
+/-- At index zero, the iterated-gradient $`L^p` class is the existing gradient class. -/
 @[simp]
 theorem iteratedGradientTestFunctionLp_zero (q : ENNReal) (phi : 𝓓(Omega, ℝ)) :
     iteratedGradientTestFunctionLp (mu := mu) q 0 phi = gradientTestFunctionLp q phi :=
@@ -279,7 +286,7 @@ private theorem Wkp.value_ofTestFunction (k : ℕ) (phi : 𝓓(Omega, ℝ)) :
   | zero => simp [Wkp.ofTestFunction]
   | succ k => exact (testFunctionWkpPackage (mu := mu) (p := p) phi k).value_eq
 
-/-- The linear embedding of test functions into `W^{k,p}(Ω)`. -/
+/-- The linear embedding of test functions into $`W^{k,p}(\Omega)`. -/
 noncomputable def Wkp.ofTestFunctionₗ (k : ℕ) : 𝓓(Omega, ℝ) →ₗ[ℝ] Wkp mu Omega p k where
   toFun := Wkp.ofTestFunction (mu := mu) (p := p) k
   map_add' phi psi := by
@@ -295,21 +302,21 @@ private theorem Wkp.ofTestFunctionₗ_apply (k : ℕ) (phi : 𝓓(Omega, ℝ)) :
     Wkp.ofTestFunctionₗ (mu := mu) (p := p) k phi = Wkp.ofTestFunction k phi :=
   rfl
 
-/-- The value component of an embedded test function is its `Lᵖ` class. -/
+/-- The value component of an embedded test function is its $`L^p` class. -/
 @[simp]
 theorem Wkp.value_ofTestFunctionₗ (k : ℕ) (phi : 𝓓(Omega, ℝ)) :
     Wkp.value k (Wkp.ofTestFunctionₗ (mu := mu) (p := p) k phi) = testFunctionLp p phi := by
   rw [Wkp.ofTestFunctionₗ_apply]
   exact Wkp.value_ofTestFunction k phi
 
-/-- The value of an embedded test function agrees almost everywhere on `Ω` with the test
+/-- The value of an embedded test function agrees almost everywhere on $`\Omega` with the test
 function itself. -/
 theorem Wkp.value_ofTestFunctionₗ_ae (k : ℕ) (phi : 𝓓(Omega, ℝ)) :
     Wkp.value k (Wkp.ofTestFunctionₗ (mu := mu) (p := p) k phi) =ᵐ[mu.restrict Omega] phi := by
   rw [Wkp.value_ofTestFunctionₗ]
   exact testFunctionLp_apply_ae p phi
 
-/-- On the whole space, the value of an embedded test function agrees `μ`-almost everywhere with
+/-- On the whole space, the value of an embedded test function agrees $`\mu`-almost everywhere with
 the test function itself. -/
 theorem Wkp.value_ofTestFunctionₗ_top_ae (k : ℕ) (phi : 𝓓((⊤ : Opens E), ℝ)) :
     Wkp.value k (Wkp.ofTestFunctionₗ (mu := mu) (Omega := ⊤) (p := p) k phi) =ᵐ[mu] phi := by
@@ -317,7 +324,7 @@ theorem Wkp.value_ofTestFunctionₗ_top_ae (k : ℕ) (phi : 𝓓((⊤ : Opens E)
     Wkp.value_ofTestFunctionₗ_ae (mu := mu) (Omega := ⊤) (p := p) k phi
 
 /-- The highest iterated-gradient component of an embedded test function is its classical
-iterated gradient as an `Lᵖ` class. -/
+iterated gradient as an $`L^p` class. -/
 theorem Wkp.iteratedGradient_ofTestFunctionₗ (k : ℕ) (phi : 𝓓(Omega, ℝ)) :
     Wkp.iteratedGradient k (Wkp.ofTestFunctionₗ (mu := mu) (p := p) (k + 1) phi) =
       iteratedGradientTestFunctionLp (mu := mu) p k phi :=
@@ -325,22 +332,24 @@ theorem Wkp.iteratedGradient_ofTestFunctionₗ (k : ℕ) (phi : 𝓓(Omega, ℝ)
 
 /-- Forgetting the highest derivative of an embedded test function gives its embedding at the
 preceding order. This is intentionally not a simp lemma: the dependent index prevents the rule
-from matching during simplification, which `simpNF` reports as a rule that will never apply. -/
+from matching during simplification, which {name (full := Batteries.Linter.simpNF)}`simpNF`
+reports as a rule that will never apply. -/
 theorem Wkp.lowerOrder_ofTestFunctionₗ (k : ℕ) (phi : 𝓓(Omega, ℝ)) :
     Wkp.lowerOrder k (Wkp.ofTestFunctionₗ (mu := mu) (p := p) (k + 1) phi) =
       Wkp.ofTestFunctionₗ (mu := mu) (p := p) k phi := by
   apply Wkp.ext k
   rw [← Wkp.value_succ, Wkp.value_ofTestFunctionₗ, Wkp.value_ofTestFunctionₗ]
 
-/-- The extended norm of the value component of an embedded test function is its `eLpNorm` for
-the ambient measure. -/
+/-- The extended norm of the value component of an embedded test function is its
+{name (full := MeasureTheory.eLpNorm)}`eLpNorm` for the ambient measure. -/
 theorem Wkp.enorm_value_ofTestFunctionₗ (k : ℕ) (phi : 𝓓(Omega, ℝ)) :
     ‖Wkp.value k (Wkp.ofTestFunctionₗ (mu := mu) (p := p) k phi)‖ₑ =
       eLpNorm (phi : E → ℝ) p mu := by
   rw [Wkp.value_ofTestFunctionₗ, enorm_testFunctionLp_eq_eLpNorm]
 
-/-- The extended norm of the highest iterated-gradient component of an embedded test function is
-the `eLpNorm`, for the ambient measure, of its classical derivative of the same order. -/
+/-- The extended norm of the highest iterated-gradient component of an embedded test function is the
+{name (full := MeasureTheory.eLpNorm)}`eLpNorm`, for the ambient measure, of its classical
+derivative of the same order. -/
 theorem Wkp.enorm_iteratedGradient_ofTestFunctionₗ (k : ℕ) (phi : 𝓓(Omega, ℝ)) :
     ‖Wkp.iteratedGradient k (Wkp.ofTestFunctionₗ (mu := mu) (p := p) (k + 1) phi)‖ₑ =
       eLpNorm (iteratedFDeriv ℝ (k + 1) (phi : E → ℝ)) p mu := by
@@ -354,8 +363,8 @@ theorem Wkp.enorm_iteratedGradient_ofTestFunctionₗ (k : ℕ) (phi : 𝓓(Omega
   filter_upwards [iteratedGradientTestFunctionLp_apply_ae (mu := mu) p k phi] with x hx
   rw [hx, iteratedGradientTestFunction_def, norm_iteratedGradientChain, norm_norm]
 
-/-- The norm of an embedded test function in `W^{k,p}(Ω)` is at most the sum of the `Lᵖ` norms,
-for the ambient measure, of its classical derivatives of orders `0` through `k`. -/
+/-- The norm of an embedded test function in $`W^{k,p}(\Omega)` is at most the sum of the $`L^p`
+norms, for the ambient measure, of its classical derivatives of orders $`0` through {lean}`k`. -/
 theorem Wkp.norm_ofTestFunctionₗ_le_sum_lpNorm_iteratedFDeriv (k : ℕ) (phi : 𝓓(Omega, ℝ)) :
     ‖Wkp.ofTestFunctionₗ (mu := mu) (p := p) k phi‖ ≤
       ∑ i ∈ Finset.range (k + 1), lpNorm (iteratedFDeriv ℝ i (phi : E → ℝ)) p mu := by
@@ -369,8 +378,8 @@ theorem Wkp.norm_ofTestFunctionₗ_le_sum_lpNorm_iteratedFDeriv (k : ℕ) (phi :
       (phi.contDiff.continuous_iteratedFDeriv (by exact_mod_cast le_top)).aestronglyMeasurable
       ((support_iteratedFDeriv_subset i).trans phi.tsupport_subset)]
 
-/-- The `i`-th derivative of a test function on `Ω`, for `i ≤ k`, is bounded at every point by its
-`W^{k,∞}(Ω)` norm. -/
+/-- The {lean}`i`-th derivative of a test function on $`\Omega`, for $`i \le k`, is bounded at every
+point by its $`W^{k,\infty}(\Omega)` norm. -/
 theorem Wkp.norm_iteratedFDeriv_le_norm_ofTestFunctionₗ_top {i k : ℕ} (hi : i ≤ k)
     (phi : 𝓓(Omega, ℝ)) (x : E) :
     ‖iteratedFDeriv ℝ i phi x‖ ≤ ‖Wkp.ofTestFunctionₗ (mu := mu) (p := ⊤) k phi‖ := by
@@ -382,7 +391,7 @@ theorem Wkp.norm_iteratedFDeriv_le_norm_ofTestFunctionₗ_top {i k : ℕ} (hi : 
       hx (phi.tsupport_subset (tsupport_iteratedFDeriv_subset i h)), norm_zero]
     exact norm_nonneg _
 
-/-- The test-function embedding into `W^{k,p}(Ω)` is injective. -/
+/-- The test-function embedding into $`W^{k,p}(\Omega)` is injective. -/
 theorem Wkp.ofTestFunctionₗ_injective (k : ℕ) :
     Function.Injective (Wkp.ofTestFunctionₗ (mu := mu) (Omega := Omega) (p := p) k) := by
   intro phi psi h
@@ -390,7 +399,7 @@ theorem Wkp.ofTestFunctionₗ_injective (k : ℕ) :
   simpa only [Wkp.value_ofTestFunctionₗ] using congrArg (Wkp.value k) h
 
 /-- At order one, the arbitrary-order test-function embedding is the existing embedding into
-`W^{1,p}(Ω)`. -/
+$`W^{1,p}(\Omega)`. -/
 @[simp]
 theorem Wkp.ofTestFunctionₗ_one :
     Wkp.ofTestFunctionₗ (mu := mu) (Omega := Omega) (p := p) 1 =
@@ -405,26 +414,26 @@ theorem Wkp.ofTestFunctionₗ_one :
       Wkp.value_ofTestFunctionₗ (mu := mu) (p := p) 1 phi
   exact hvalue.trans (W1p.value_ofTestFunctionₗ (mu := mu) (p := p) phi).symm
 
-/-! ### The spaces `W^{k,p}_0(Ω)` -/
+/-! ### The spaces $`W^{k,p}_0(\Omega)` -/
 
-/-- The closed subspace `W^{k,p}_0(Ω)` of `W^{k,p}(Ω)`: the closure of the test functions
-`C_c^∞(Ω)` in the iterated graph norm. -/
+/-- The closed subspace $`W^{k,p}_0(\Omega)` of $`W^{k,p}(\Omega)`: the closure of the test
+functions $`C_c^{\infty}(\Omega)` in the iterated graph norm. -/
 noncomputable def wkp0Submodule (mu : Measure E) [mu.IsAddHaarMeasure] (Omega : Opens E)
     (p : ENNReal) [Fact (1 ≤ p)] (k : ℕ) : ClosedSubmodule ℝ (Wkp mu Omega p k) :=
   (LinearMap.range (Wkp.ofTestFunctionₗ (mu := mu) (Omega := Omega) (p := p) k)).closure
 
-/-- `W^{k,p}_0(Ω)` is the closure of the set of test-function jets. -/
+/-- $`W^{k,p}_0(\Omega)` is the closure of the set of test-function jets. -/
 theorem coe_wkp0Submodule (k : ℕ) :
     (wkp0Submodule mu Omega p k : Set (Wkp mu Omega p k)) =
       closure (Set.range (Wkp.ofTestFunctionₗ (mu := mu) (p := p) k)) := by
   rw [wkp0Submodule, Submodule.coe_closure, LinearMap.coe_range]
 
-/-- A test function, viewed in `W^{k,p}(Ω)`, lies in `W^{k,p}_0(Ω)`. -/
+/-- A test function, viewed in $`W^{k,p}(\Omega)`, lies in $`W^{k,p}_0(\Omega)`. -/
 theorem Wkp.ofTestFunctionₗ_mem_wkp0Submodule (k : ℕ) (phi : 𝓓(Omega, ℝ)) :
     Wkp.ofTestFunctionₗ (mu := mu) (p := p) k phi ∈ wkp0Submodule mu Omega p k :=
   Submodule.mem_closure_iff.2 (Submodule.le_topologicalClosure _ ⟨phi, rfl⟩)
 
-/-- A closed set containing every test-function jet contains all of `W^{k,p}_0(Ω)`. -/
+/-- A closed set containing every test-function jet contains all of $`W^{k,p}_0(\Omega)`. -/
 theorem wkp0Submodule_subset_of_isClosed (k : ℕ) {s : Set (Wkp mu Omega p k)}
     (hs : IsClosed s) (h : ∀ phi, Wkp.ofTestFunctionₗ (mu := mu) (p := p) k phi ∈ s) :
     (wkp0Submodule mu Omega p k : Set (Wkp mu Omega p k)) ⊆ s := by
@@ -432,7 +441,7 @@ theorem wkp0Submodule_subset_of_isClosed (k : ℕ) {s : Set (Wkp mu Omega p k)}
   exact closure_minimal (by rintro _ ⟨phi, rfl⟩; exact h phi) hs
 
 /-- At order one, the arbitrary-order zero-boundary subspace is the existing
-`TauCeti.w1p0Submodule`. -/
+{name}`TauCeti.w1p0Submodule`. -/
 @[simp]
 theorem wkp0Submodule_one : wkp0Submodule mu Omega p 1 = w1p0Submodule mu Omega p := by
   -- Both closed submodules have the definitionally equal order-one ambient space noted above.
@@ -440,8 +449,9 @@ theorem wkp0Submodule_one : wkp0Submodule mu Omega p 1 = w1p0Submodule mu Omega 
   rw [coe_wkp0Submodule, Wkp.ofTestFunctionₗ_one]
   exact (coe_w1p0Submodule (mu := mu) (Omega := Omega) (p := p)).symm
 
-/-- If the value of `u ∈ W^{k+1,p}(Ω)` agrees almost everywhere on `Ω` with that of an element
-of `W^{1,p}_0(Ω)`, then the first-order part of `u` lies in `W^{1,p}_0(Ω)`. -/
+/-- If the value of $`u \in W^{k+1,p}(\Omega)` agrees almost everywhere on $`\Omega` with that of an
+element of $`W^{1,p}_0(\Omega)`, then the first-order part of {lean}`u` lies in
+$`W^{1,p}_0(\Omega)`. -/
 theorem Wkp.firstOrder_mem_w1p0Submodule_of_value_ae_eq {k : ℕ} {u : Wkp mu Omega p (k + 1)}
     {v : W1p mu Omega p} (hv : v ∈ w1p0Submodule mu Omega p)
     (h : W1p.value v =ᵐ[mu.restrict Omega] Wkp.value (k + 1) u) :
@@ -452,9 +462,9 @@ theorem Wkp.firstOrder_mem_w1p0Submodule_of_value_ae_eq {k : ℕ} {u : Wkp mu Om
     exact h.symm
   exact hu ▸ hv
 
-/-- On a set of finite measure, lowering the exponent of `u ∈ W^{k+1,q}(Ω)` to `p ≤ q` keeps the
-first-order part of `u` in the zero-boundary space: if it lies in `W^{1,q}_0(Ω)`, then that of the
-image lies in `W^{1,p}_0(Ω)`. -/
+/-- On a set of finite measure, lowering the exponent of $`u \in W^{k+1,q}(\Omega)` to $`p \le q`
+keeps the first-order part of {lean}`u` in the zero-boundary space: if it lies in
+$`W^{1,q}_0(\Omega)`, then that of the image lies in $`W^{1,p}_0(\Omega)`. -/
 theorem Wkp.firstOrder_ofExponentLEL_mem_w1p0Submodule {q : ENNReal} [Fact (1 ≤ q)]
     [IsFiniteMeasure (mu.restrict (Omega : Set E))] (hpq : p ≤ q) {k : ℕ}
     {u : Wkp mu Omega q (k + 1)} (hu : Wkp.firstOrder k u ∈ w1p0Submodule mu Omega q) :
@@ -463,7 +473,8 @@ theorem Wkp.firstOrder_ofExponentLEL_mem_w1p0Submodule {q : ENNReal} [Fact (1 �
     rw [W1p.coeFn_value_ofExponentLE, Wkp.value_firstOrder]
     exact (Wkp.value_ofExponentLEL_ae hpq (k + 1) u).symm)
 
-/-- The Sobolev space `W^{k,p}_0(Ω)`, the closure of `C_c^∞(Ω)` in `W^{k,p}(Ω)`. -/
+/-- The Sobolev space $`W^{k,p}_0(\Omega)`, the closure of $`C_c^{\infty}(\Omega)` in
+$`W^{k,p}(\Omega)`. -/
 noncomputable abbrev Wkp0 (mu : Measure E) [mu.IsAddHaarMeasure] (Omega : Opens E)
     (p : ENNReal) [Fact (1 ≤ p)] (k : ℕ) := (wkp0Submodule mu Omega p k).toSubmodule
 
@@ -525,7 +536,7 @@ theorem Wkp0.lowerOrderL_ofTestFunctionₗ (k : ℕ) (phi : 𝓓(Omega, ℝ)) :
   rw [Wkp0.coe_lowerOrderL, Wkp0.coe_ofTestFunctionₗ, Wkp0.coe_ofTestFunctionₗ,
     Wkp.lowerOrder_ofTestFunctionₗ]
 
-/-- `W^{k,p}_0(Ω)` is complete in the iterated graph norm. -/
+/-- $`W^{k,p}_0(\Omega)` is complete in the iterated graph norm. -/
 instance (k : ℕ) : CompleteSpace (Wkp0 mu Omega p k) :=
   (wkp0Submodule mu Omega p k).isClosed.completeSpace_coe
 

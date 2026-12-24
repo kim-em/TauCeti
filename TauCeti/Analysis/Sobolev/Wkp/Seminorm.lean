@@ -23,33 +23,36 @@ set_option doc.verso true
 # Seminorms on arbitrary-order Sobolev spaces
 
 Using the order-truncation operators {name}`TauCeti.Wkp.toOrderL`, each intermediate weak derivative
-of order $`j + 1 \le k` of `u ∈ TauCeti.Wkp mu Omega p k` is accessed uniformly as
-`TauCeti.Wkp.iteratedGradient j (toOrderL h u)`. Taking $`L^p` norms of the value ($`j = 0`) and of
-each intermediate weak derivative ($`1 \le j \le k`) defines the standard family of Sobolev
-seminorms `TauCeti.Wkp.seminorm k j h` on $`W^{k,p}(\Omega)`, bundled as Mathlib {name}`Seminorm`s
-over $`\mathbb{R}`.
+of order $`j + 1 \le k` of $`u` in {name}`TauCeti.Wkp` with parameters mu, Omega, $`p`, $`k` is
+accessed uniformly as {name}`TauCeti.Wkp.iteratedGradient` applied to $`j` and to
+{name (full := TauCeti.Wkp.toOrderL)}`toOrderL` of $`h` and $`u`. Taking $`L^p` norms of the value
+($`j = 0`) and of each intermediate weak derivative ($`1 \le j \le k`) defines the standard family
+of Sobolev seminorms {forward}`TauCeti.Wkp.seminorm` with arguments $`k`, $`j`, $`h` on
+$`W^{k,p}(\Omega)`, bundled as Mathlib {name}`Seminorm`s over $`\mathbb{R}`.
 
 Order truncation ({name}`TauCeti.Wkp.toOrderL`), subdomain restriction
 ({name}`TauCeti.Wkp.restrictL`), exponent lowering on finite-measure domains
 ({name}`TauCeti.Wkp.ofExponentLEL`), and directional differentiation
 ({name}`TauCeti.Wkp.lineDerivL`) obey the natural seminorm identities and estimates. On smooth
 representatives, each seminorm agrees with the classical multilinear derivative $`L^p` norm
-`MeasureTheory.lpNorm (iteratedFDeriv ℝ j f) p (mu.restrict Omega)`.
+{name}`MeasureTheory.lpNorm` of {name}`iteratedFDeriv` over ℝ of $`f` at order $`j`, with exponent
+$`p` and the measure mu restricted to Omega (via {name}`MeasureTheory.Measure.restrict`).
 
 At $`p = 2`, the iterated graph norm on $`W^{k,2}(\Omega)` equals the Euclidean combination
-`S(u) = √(∑_{j ≤ k} |u|_{j,2}²)` at every order $`k`. For general $`1 \le p \le \infty`, the
-first-order norm is the $`L^p` norm of the pointwise Euclidean norm of $`(u, \nabla u)` rather than
-`(‖u‖_p² + ‖∇u‖_p²)^{1/2}`, while every higher graph step uses an exact Euclidean product norm.
-Consequently $`S(u)` and $`\|u\|` are equivalent up to a universal factor of $`\sqrt{2}` independent
-of $`k`, $`p`, the dimension, and the domain: $`\|u\| \le \sqrt{2} \cdot S(u)` and
-$`S(u) \le \sqrt{2} \cdot \|u\|`. On $`(0, 2\pi)` at $`p = \infty` and $`k = 1`, $`\sin` has graph
-norm $`1` and $`S(\sin) = \sqrt{2}`, showing that the factor $`\sqrt{2}` in
-{forward}`TauCeti.Wkp.sqrt_le_sqrt_two_mul_norm` is sharp.
+$`S(u) = \sqrt{\sum_{j \le k} |u|_{j,2}^2}` at every order $`k`. For general $`1 \le p \le \infty`,
+the first-order norm is the $`L^p` norm of the pointwise Euclidean norm of $`(u, \nabla u)` rather
+than $`(\|u\|_p^2 + \|\nabla u\|_p^2)^{1/2}`, while every higher graph step uses an exact Euclidean
+product norm. Consequently $`S(u)` and $`\|u\|` are equivalent up to a universal factor of
+$`\sqrt{2}` independent of $`k`, $`p`, the dimension, and the domain:
+$`\|u\| \le \sqrt{2} \cdot S(u)` and $`S(u) \le \sqrt{2} \cdot \|u\|`. On $`(0, 2\pi)` at
+$`p = \infty` and $`k = 1`, $`\sin` has graph norm $`1` and $`S(\sin) = \sqrt{2}`, showing that the
+factor $`\sqrt{2}` in {forward}`TauCeti.Wkp.sqrt_le_sqrt_two_mul_norm` is sharp.
 
 ## Main definitions
 
 * {forward}`TauCeti.Wkp.seminorm`: the order-$`j` Sobolev seminorm $`|\cdot|_{j,p}` on
-  $`W^{k,p}(\Omega)` for $`j \le k`, bundled as a `Seminorm ℝ (Wkp mu Omega p k)`.
+  $`W^{k,p}(\Omega)` for $`j \le k`, bundled as a {name}`Seminorm` over ℝ on
+  {name (full := TauCeti.Wkp)}`Wkp` with parameters mu, Omega, $`p`, $`k`.
 
 ## Main results
 
@@ -77,8 +80,8 @@ norm $`1` and $`S(\sin) = \sqrt{2}`, showing that the factor $`\sqrt{2}` in
 * {forward}`TauCeti.Wkp.norm_le_sum_seminorm`: the norm is at most the sum of the seminorms;
   {forward}`TauCeti.Wkp.norm_le_of_forall_pow_mul_seminorm_le`: bounds $`\delta^l |u|_{l,p} \le X`
   for every $`l \le k` give $`\|u\| \le (k + 1) \max(1, \delta^{-1})^k X`;
-  {forward}`TauCeti.Wkp.norm_le_of_value_eq_lineDerivL`: the $`W^{1,p}` norm of `∂_τ U` is at most
-  $`\|\tau\| (|U|_{1,p} + |U|_{2,p})`.
+  {forward}`TauCeti.Wkp.norm_le_of_value_eq_lineDerivL`: the $`W^{1,p}` norm of $`\partial_\tau U`
+  is at most $`\|\tau\| (|U|_{1,p} + |U|_{2,p})`.
 * {forward}`TauCeti.Wkp.norm_eq_sqrt_sum_seminorm_sq`, {forward}`TauCeti.Wkp.norm_le_sqrt_two_mul`,
   {forward}`TauCeti.Wkp.sqrt_le_sqrt_two_mul_norm`,
   {forward}`TauCeti.Wkp.tendsto_iff_forall_seminorm_sub`: exact $`p = 2` identity, sharp $`\sqrt{2}`
@@ -126,7 +129,8 @@ theorem seminorm_zero (k : ℕ) (h : 0 ≤ k) :
   (rfl)
 
 /-- The order-$`(j + 1)` Sobolev seminorm is the pullback of the $`L^p` norm along
-`(iteratedGradientL j).comp (toOrderL h)`. -/
+{lean}`(iteratedGradientL (mu := mu) (Omega := Omega) (p := p) j).comp (toOrderL (mu := mu) (Omega := Omega) (p := p) h)`.
+-/
 theorem seminorm_succ (k j : ℕ) (h : j + 1 ≤ k) :
     seminorm (mu := mu) (Omega := Omega) (p := p) k (j + 1) h =
       (normSeminorm ℝ (Lp (IteratedGradient E j) p (mu.restrict Omega))).comp
@@ -315,7 +319,7 @@ theorem diam_rpow_mul_seminorm_ofExponentLEL_le [IsFiniteMeasure (mu.restrict (O
         ring
 
 /-- Componentwise Sobolev seminorm bound for {name}`lineDerivL`: for every $`j \le k`,
-`|∂ᵥ u|_{j,p} ≤ ‖v‖ * |u|_{j+1,p}`. -/
+$`|\partial_v u|_{j,p} \le \|v\| \cdot |u|_{j+1,p}`. -/
 theorem seminorm_lineDerivL_le (v : E) {j k : ℕ} (h : j ≤ k)
     (u : Wkp mu Omega p (k + 1)) :
     seminorm k j h (lineDerivL v k u) ≤
@@ -331,7 +335,7 @@ theorem seminorm_lineDerivL_le (v : E) {j k : ℕ} (h : j ≤ k)
 
 /-- If $`u \in W^{k,p}(\Omega)` is represented almost everywhere on $`\Omega` by a $`C^j` function
 {lean}`f` with $`j \le k`, then its order-{lean}`j` Sobolev seminorm equals the classical $`L^p`
-derivative seminorm `lpNorm (iteratedFDeriv ℝ j f) p (mu.restrict Omega)`. -/
+derivative seminorm {lean}`MeasureTheory.lpNorm (iteratedFDeriv ℝ j f) p (mu.restrict Omega)`. -/
 theorem seminorm_eq_lpNorm_of_contDiffOn {j k : ℕ} (h : j ≤ k) (u : Wkp mu Omega p k)
     {f : E → ℝ} (hf : ContDiffOn ℝ j f Omega)
     (hu : (value k u : E → ℝ) =ᵐ[mu.restrict Omega] f) :
@@ -362,7 +366,7 @@ theorem seminorm_exponent_top_le_of_contDiffOn {j k : ℕ} (h : j ≤ k) (u : Wk
 /-- *$`C^k` functions with bounded derivatives in $`W^{k,\infty}`, with their seminorms.* If
 {lean}`f` is $`C^k` on $`\Omega` and its derivatives of each order $`l \le k` are bounded on
 $`\Omega` by $`R l \ge 0`, then {lean}`f` represents an element of $`W^{k,\infty}(\Omega)` whose
-seminorm of each order $`l` is at most `R l`. -/
+seminorm of each order $`l` is at most $`R(l)`. -/
 theorem exists_value_ae_eq_and_seminorm_le_of_contDiffOn (k : ℕ) {f : E → ℝ}
     (hf : ContDiffOn ℝ k f Omega) {R : ℕ → ℝ} (hR : ∀ l ≤ k, 0 ≤ R l)
     (hb : ∀ l ≤ k, ∀ x ∈ Omega, ‖iteratedFDeriv ℝ l f x‖ ≤ R l) :
@@ -460,7 +464,7 @@ theorem norm_le_of_forall_pow_mul_seminorm_le {k : ℕ} (u : Wkp mu Omega p k) {
         (mul_nonneg (by positivity) (apply_nonneg _ _)) (by positivity)
 
 /-- *The $`W^{1,p}` norm of a directional derivative.* If $`t \in W^{1,p}(\Omega)` has the value of
-the derivative `∂_τ U` of $`U \in W^{k+2,p}(\Omega)`, then
+the derivative $`\partial_\tau U` of $`U \in W^{k+2,p}(\Omega)`, then
 $`\|t\| \le \|\tau\| (|U|_{1,p} + |U|_{2,p})`. -/
 theorem norm_le_of_value_eq_lineDerivL {k : ℕ} (U : Wkp mu Omega p (k + 2)) (τ : E)
     {t : W1p mu Omega p} (ht : W1p.value t = value (k + 1) (lineDerivL τ (k + 1) U)) :
@@ -559,7 +563,7 @@ theorem tendsto_iff_forall_seminorm_sub (k : ℕ) {I : Type*} {l : Filter I}
 /-- For a finite exponent $`p \ne \infty`, if $`u \in W^{k,p}(\Omega)` is represented almost
 everywhere on $`\Omega` by a $`C^j` function {lean}`f` with $`j \le k`, then the {lean}`p`-th power
 of the order-{lean}`j` seminorm equals the integral over $`\Omega` of
-`‖iteratedFDeriv ℝ j f x‖ ^ p.toReal`. -/
+{lean}`fun x => ‖iteratedFDeriv ℝ j f x‖ ^ p.toReal`. -/
 theorem seminorm_rpow_eq_integral_norm_iteratedFDeriv_rpow_of_contDiffOn (hp : p ≠ ∞) {j k : ℕ}
     (h : j ≤ k) (u : Wkp mu Omega p k) {f : E → ℝ} (hf : ContDiffOn ℝ j f Omega)
     (hu : (value k u : E → ℝ) =ᵐ[mu.restrict Omega] f) :
@@ -575,7 +579,7 @@ theorem seminorm_rpow_eq_integral_norm_iteratedFDeriv_rpow_of_contDiffOn (hp : p
 
 /-- At exponent $`p = 2`, if $`u \in W^{k,2}(\Omega)` is represented almost everywhere on $`\Omega`
 by a $`C^j` function {lean}`f` with $`j \le k`, then the squared order-{lean}`j` seminorm equals the
-integral over $`\Omega` of `‖iteratedFDeriv ℝ j f x‖ ^ 2`. -/
+integral over $`\Omega` of {lean}`fun x => ‖iteratedFDeriv ℝ j f x‖ ^ 2`. -/
 theorem seminorm_sq_eq_integral_norm_iteratedFDeriv_sq_of_contDiffOn {j k : ℕ} (h : j ≤ k)
     (u : Wkp mu Omega 2 k) {f : E → ℝ} (hf : ContDiffOn ℝ j f Omega)
     (hu : (value k u : E → ℝ) =ᵐ[mu.restrict Omega] f) :

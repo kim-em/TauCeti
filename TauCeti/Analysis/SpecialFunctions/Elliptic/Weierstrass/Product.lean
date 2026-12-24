@@ -11,40 +11,46 @@ import TauCeti.Analysis.Complex.AppellHumbert.LatticeSigma
 import TauCeti.Analysis.SpecialFunctions.Exp.Periodic
 import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Periodicity
 import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The product formula for the Weierstrass `σ` function
+# The product formula for the Weierstrass $`\sigma` function
 
-For `τ` in the upper half-plane, `q = e^{2π i τ}` and the lattice `ℤ τ + ℤ`, the Weierstrass `σ`
-function has the product expansion of Weierstrass and Jacobi
+For $`\tau` in the upper half-plane, $`q = e^{2\pi i \tau}` and the lattice
+$`\mathbb{Z} \tau + \mathbb{Z}`, the Weierstrass $`\sigma` function has the product expansion of
+Weierstrass and Jacobi
 
-  `σ(z) = (2π i)⁻¹ e^{η(1) z² / 2} (e^{π i z} - e^{-π i z})`
-    `∏_{n ≥ 1} (1 - qⁿ e^{2π i z}) (1 - qⁿ e^{-2π i z}) (1 - qⁿ)⁻²`,
+  $`\sigma(z) = (2\pi i)^{-1} e^{\eta(1) z^2 / 2} (e^{\pi i z} - e^{-\pi i z})`
+    $`\prod_{n \ge 1} (1 - q^n e^{2\pi i z}) (1 - q^n e^{-2\pi i z}) (1 - q^n)^{-2}`,
 
-where `η(1)` is the quasi-period of `1` (it is the Eisenstein series `G₂(τ)`,
-`UpperHalfPlane.quasiPeriod_ω₂_periodPair`). In terms of the theta product
-`θ_q(w) = (1 - w) ∏_{n ≥ 1} (1 - qⁿ w) (1 - qⁿ w⁻¹)` (`TauCeti.qTheta`) it reads
-`σ(z) = e^{η(1) z² / 2 - π i z} θ_q(e^{2π i z}) / (-2π i ∏_{n ≥ 1} (1 - qⁿ)²)`.
+where $`\eta(1)` is the quasi-period of $`1` (it is the Eisenstein series $`G_2(\tau)`,
+{name}`UpperHalfPlane.quasiPeriod_ω₂_periodPair`). In terms of the theta product
+$`\theta_q(w) = (1 - w) \prod_{n \ge 1} (1 - q^n w) (1 - q^n w^{-1})` ({name}`TauCeti.qTheta`) it
+reads
+$`\sigma(z) = e^{\eta(1) z^2 / 2 - \pi i z} \theta_q(e^{2\pi i z}) / (-2\pi i \prod_{n \ge 1} (1 - q^n)^2)`.
 
-The proof uses the characterisation of `σ` by its quasi-periodicity
-(`PeriodPair.eq_deriv_smul_weierstrassSigma`): an entire function `F` with
-`F(z + ωᵢ) = -e^{η(ωᵢ) (z + ωᵢ / 2)} F(z)` for both periods is `F′(0) σ`. The function
-`F(z) = e^{η(1) z² / 2} θ₁(π z|τ)` (`TauCeti.jacobiThetaOne`) has these factors, by the
-quasi-periodicity of `θ₁` (`TauCeti.jacobiThetaOne_add_lattice`) and, for the period `τ`,
-Legendre's relation `η(τ) = τ η(1) - 2π i`. Jacobi's triple product for `θ₁`
-(`TauCeti.jacobiThetaOne_eq_qTheta_mul_tprod`) and `θ₁′(0|τ)`
-(`TauCeti.hasDerivAt_jacobiThetaOne_zero`) then give the formula.
+The proof uses the characterisation of $`\sigma` by its quasi-periodicity
+({name}`PeriodPair.eq_deriv_smul_weierstrassSigma`): an entire function $`F` with
+$`F(z + \omega_i) = -e^{\eta(\omega_i) (z + \omega_i / 2)} F(z)` for both periods is
+$`F'(0) \sigma`. The function $`F(z) = e^{\eta(1) z^2 / 2} \theta_1(\pi z|\tau)`
+({name}`TauCeti.jacobiThetaOne`) has these factors, by the quasi-periodicity of $`\theta_1`
+({name}`TauCeti.jacobiThetaOne_add_lattice`) and, for the period $`\tau`, Legendre's relation
+$`\eta(\tau) = \tau \eta(1) - 2\pi i`. Jacobi's triple product for $`\theta_1`
+({name}`TauCeti.jacobiThetaOne_eq_qTheta_mul_tprod`) and $`\theta_1'(0|\tau)`
+({name}`TauCeti.hasDerivAt_jacobiThetaOne_zero`) then give the formula.
 
 ## Main results
 
-* `UpperHalfPlane.weierstrassSigma_periodPair_eq_qTheta`: the product formula, in terms of
-  `TauCeti.qTheta`.
-* `UpperHalfPlane.weierstrassSigma_periodPair_eq_tprod`: the product formula in its classical
-  form.
+* {forward}`UpperHalfPlane.weierstrassSigma_periodPair_eq_qTheta`: the product formula, in terms of
+  {name}`TauCeti.qTheta`.
+* {forward}`UpperHalfPlane.weierstrassSigma_periodPair_eq_tprod`: the product formula in its
+  classical form.
 
 ## References
 
-* S. Lang, *Elliptic Functions*, second edition, Chapter 18, §2.
+* S. Lang, _Elliptic Functions_, second edition, Chapter 18, §2.
 -/
 
 public section
@@ -58,7 +64,7 @@ namespace UpperHalfPlane
 
 variable (τ : ℍ) (η : ℂ)
 
-/-- The quasi-periodicity of `e^{η z² / 2} θ₁(π z|τ)` at the period `1`. -/
+/-- The quasi-periodicity of $`e^{\eta z^2 / 2} \theta_1(\pi z|\tau)` at the period $`1`. -/
 private theorem exp_mul_jacobiThetaOne_add_ω₂ (z : ℂ) :
     cexp (η * (z + τ.periodPair.ω₂) ^ 2 / 2) * jacobiThetaOne (π * (z + τ.periodPair.ω₂)) τ =
       -cexp (η * (z + τ.periodPair.ω₂ / 2)) *
@@ -67,7 +73,7 @@ private theorem exp_mul_jacobiThetaOne_add_ω₂ (z : ℂ) :
   rw [periodPair_ω₂, mul_add_one, jacobiThetaOne_add_pi, he, exp_add]
   ring
 
-/-- The quasi-periodicity of `e^{η z² / 2} θ₁(π z|τ)` at the period `τ`. -/
+/-- The quasi-periodicity of $`e^{\eta z^2 / 2} \theta_1(\pi z|\tau)` at the period {lean}`τ`. -/
 private theorem exp_mul_jacobiThetaOne_add_ω₁ (z : ℂ) :
     cexp (η * (z + τ.periodPair.ω₁) ^ 2 / 2) * jacobiThetaOne (π * (z + τ.periodPair.ω₁)) τ =
       -cexp ((τ * η - 2 * π * I) * (z + τ.periodPair.ω₁ / 2)) *
@@ -83,11 +89,11 @@ private theorem exp_mul_jacobiThetaOne_add_ω₁ (z : ℂ) :
   rw [periodPair_ω₁, hz, h]
   linear_combination (-jacobiThetaOne (π * z) τ) * he
 
-/-- **The product formula for `σ`** (Weierstrass, Jacobi), in terms of the theta product
-`θ_q(w) = (1 - w) ∏_{n ≥ 1} (1 - qⁿ w) (1 - qⁿ w⁻¹)`: for the lattice `ℤ τ + ℤ`,
-`q = e^{2π i τ}` and every `z ∈ ℂ`,
-`σ(z) = e^{η(1) z² / 2 - π i z} θ_q(e^{2π i z}) / (-2π i ∏_{n ≥ 1} (1 - qⁿ)²)`,
-where `η(1)` is the quasi-period of `1`. -/
+/-- *The product formula for {name}`σ`* (Weierstrass, Jacobi), in terms of the theta product
+$`\theta_q(w) = (1 - w) \prod_{n \ge 1} (1 - q^n w) (1 - q^n w^{-1})`: for the lattice
+$`\mathbb{Z} \tau + \mathbb{Z}`, $`q = e^{2\pi i \tau}` and every $`z \in \mathbb{C}`,
+$`\sigma(z) = e^{\eta(1) z^2 / 2 - \pi i z} \theta_q(e^{2\pi i z}) / (-2\pi i \prod_{n \ge 1} (1 - q^n)^2)`,
+where $`\eta(1)` is the quasi-period of $`1`. -/
 theorem weierstrassSigma_periodPair_eq_qTheta (z : ℂ) :
     τ.periodPair.weierstrassSigma z =
       cexp (τ.periodPair.quasiPeriod ⟨_, τ.periodPair.ω₂_mem_lattice⟩ * z ^ 2 / 2 - π * I * z) *
@@ -122,11 +128,11 @@ theorem weierstrassSigma_periodPair_eq_qTheta (z : ℂ) :
   linear_combination (-1 : ℂ) * h -
     2 * π * cexp (π * I * τ / 4) * P ^ 3 * τ.periodPair.weierstrassSigma z * I_sq
 
-/-- **The product formula for `σ`** in its classical form: for the lattice `ℤ τ + ℤ`,
-`q = e^{2π i τ}` and every `z ∈ ℂ`,
-`σ(z) = (2π i)⁻¹ e^{η(1) z² / 2} (e^{π i z} - e^{-π i z})`
-`∏_{n ≥ 1} (1 - qⁿ e^{2π i z}) (1 - qⁿ e^{-2π i z}) / ∏_{n ≥ 1} (1 - qⁿ)²`,
-where `η(1)` is the quasi-period of `1`. -/
+/-- *The product formula for {name}`σ`* in its classical form: for the lattice
+$`\mathbb{Z} \tau + \mathbb{Z}`, $`q = e^{2\pi i \tau}` and every $`z \in \mathbb{C}`,
+$`\sigma(z) = (2\pi i)^{-1} e^{\eta(1) z^2 / 2} (e^{\pi i z} - e^{-\pi i z})`
+$`\prod_{n \ge 1} (1 - q^n e^{2\pi i z}) (1 - q^n e^{-2\pi i z}) / \prod_{n \ge 1} (1 - q^n)^2`,
+where $`\eta(1)` is the quasi-period of $`1`. -/
 theorem weierstrassSigma_periodPair_eq_tprod (z : ℂ) :
     τ.periodPair.weierstrassSigma z =
       (2 * π * I)⁻¹ * cexp (τ.periodPair.quasiPeriod ⟨_, τ.periodPair.ω₂_mem_lattice⟩ * z ^ 2 / 2) *

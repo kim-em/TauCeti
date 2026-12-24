@@ -9,27 +9,32 @@ public import TauCeti.Analysis.SpecialFunctions.Elliptic.AdditionTheorem
 public import TauCeti.Algebra.Module.Torsion.Snake
 public import TauCeti.LinearAlgebra.FreeModule.ModN
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TwoTorsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Division points under complex uniformization
 
-For a period lattice `Λ` and a positive integer `N`, the Weierstrass point map identifies
-`Λ / NΛ` with the `N`-torsion of its elliptic curve: the class of `l` maps to the point of
-`l / N`. In the basis of the two periods this gives explicit coordinates in `(ℤ/Nℤ)²`.
-These coordinates retain the actual division points, including the point of `1/N` for
-the period pair `(τ, 1)`, rather than just an abstract classification of the torsion group.
-In particular the zeros of `℘'` are the half-periods (`PeriodPair.derivWeierstrassP_eq_zero_iff`).
-A division point `(m ω₁ + n ω₂) / N` of exact order `N` has `gcd(m, n)` prime to `N`
-(`PeriodPair.coprime_gcd_of_addOrderOf_weierstrassPoint_div`).
+For a period lattice $`\Lambda` and a positive integer $`N`, the Weierstrass point map identifies
+$`\Lambda / N\Lambda` with the $`N`-torsion of its elliptic curve: the class of $`l` maps to the
+point of $`l / N`. In the basis of the two periods this gives explicit coordinates in
+$`(\mathbb{Z}/N\mathbb{Z})^2`. These coordinates retain the actual division points, including the
+point of $`1/N` for the period pair $`(\tau, 1)`, rather than just an abstract classification of the
+torsion group. In particular the zeros of {forward_lean}`℘'` are the half-periods
+({forward}`PeriodPair.derivWeierstrassP_eq_zero_iff`). A division point
+$`(m \omega_1 + n \omega_2) / N` of exact order $`N` has $`\gcd(m, n)` prime to $`N`
+({forward}`PeriodPair.coprime_gcd_of_addOrderOf_weierstrassPoint_div`).
 
-The lattice-quotient identification uses `TauCeti.torsionByδEquiv`, the connecting
-isomorphism for multiplication by `N` on the exact sequence
-`0 → Λ → ℂ → E_Λ(ℂ) → 0`. The coordinate identification uses Mathlib's `ModN.basis`.
+The lattice-quotient identification uses {name}`TauCeti.torsionByδEquiv`, the connecting isomorphism
+for multiplication by $`N` on the exact sequence
+$`0 \to \Lambda \to \mathbb{C} \to E_{\Lambda}(\mathbb{C}) \to 0`. The coordinate identification
+uses Mathlib's {name}`ModN.basis`.
 
 ## References
 
-* J. S. Milne, *Modular Functions and Modular Forms*, Proposition 3.12 and §8.
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, VI.3 and VI.5.
+* J. S. Milne, _Modular Functions and Modular Forms_, Proposition 3.12 and §8.
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, VI.3 and VI.5.
 -/
 
 public noncomputable section
@@ -40,14 +45,15 @@ namespace PeriodPair
 
 variable (L : PeriodPair) (N : ℕ) [NeZero N]
 
-/-- A Weierstrass point is killed by `n` exactly when `n` times its argument is a period.
-This includes `n = 0`. -/
+/-- A Weierstrass point is killed by {lean}`n` exactly when {lean}`n` times its argument is a
+period. This includes $`n = 0`. -/
 theorem nsmul_weierstrassPoint_eq_zero_iff (n : ℕ) (z : ℂ) :
     n • L.weierstrassPoint z = 0 ↔ n • z ∈ L.lattice := by
   rw [← L.weierstrassPoint_nsmul, L.weierstrassPoint_eq_zero_iff]
 
-/-- **The zeros of `℘'` are the half-periods**: `℘'(z) = 0` exactly when `2 z ∈ Λ`. This includes
-the periods themselves, where Mathlib's `℘'` takes the value `0`. -/
+/-- *The zeros of {forward_lean}`℘'` are the half-periods*: $`\mathcal{P}'(z) = 0` exactly when
+$`2 z \in \Lambda`. This includes the periods themselves, where Mathlib's {forward_lean}`℘'` takes
+the value $`0`. -/
 theorem derivWeierstrassP_eq_zero_iff (z : ℂ) : ℘'[L] z = 0 ↔ 2 * z ∈ L.lattice := by
   rw [two_mul, ← two_nsmul, ← L.nsmul_weierstrassPoint_eq_zero_iff, two_nsmul]
   by_cases hz : z ∈ L.lattice
@@ -68,8 +74,8 @@ private theorem exact_lattice_weierstrassPoint :
       Submodule.subtype_apply] using
       L.weierstrassPoint_coe l
 
-/-- The `N`-torsion of the lattice curve is `Λ/NΛ`. The inverse sends the class of a
-period `l` to the point of `l/N`. -/
+/-- The {lean}`N`-torsion of the lattice curve is $`\Lambda/N\Lambda`. The inverse sends the class
+of a period $`l` to the point of $`l/N`. -/
 def torsionEquivLatticeQuotient :
     AddSubgroup.torsionBy L.weierstrassCurve.toAffine.Point (N : ℤ) ≃ₗ[ℤ]
       QuotSMulTop (N : ℤ) L.lattice :=
@@ -80,7 +86,7 @@ def torsionEquivLatticeQuotient :
       simpa only [zsmul_eq_mul, Int.cast_natCast] using
         (mulLeft_bijective₀ (N : ℂ) (Nat.cast_ne_zero.mpr (NeZero.ne N))))
 
-/-- The inverse lattice-quotient identification sends `[l]` to the point of `l/N`. -/
+/-- The inverse lattice-quotient identification sends $`[l]` to the point of $`l/N`. -/
 @[simp]
 theorem coe_torsionEquivLatticeQuotient_symm_mk (l : L.lattice) :
     ((L.torsionEquivLatticeQuotient N).symm (Submodule.Quotient.mk l) :
@@ -100,7 +106,7 @@ theorem coe_torsionEquivLatticeQuotient_symm_mk (l : L.lattice) :
       P (by simp [P]) hmul.symm
   exact congrArg Subtype.val ((L.torsionEquivLatticeQuotient N).symm_apply_eq.mpr hP.symm)
 
-/-- Every `N`-torsion point is the point of `l/N` for some lattice period `l`. -/
+/-- Every {lean}`N`-torsion point is the point of $`l/N` for some lattice period $`l`. -/
 theorem exists_weierstrassPoint_div_eq_of_nsmul_eq_zero
     {P : L.weierstrassCurve.toAffine.Point} (hP : N • P = 0) :
     ∃ l : L.lattice, L.weierstrassPoint ((l : ℂ) / N) = P := by
@@ -110,8 +116,9 @@ theorem exists_weierstrassPoint_div_eq_of_nsmul_eq_zero
   refine ⟨l, ?_⟩
   rw [← coe_torsionEquivLatticeQuotient_symm_mk, hl, LinearEquiv.symm_apply_apply]
 
-/-- Coordinates in the two periods identify the `N`-torsion of the lattice curve with
-`(ℤ/Nℤ)²`. The inverse sends `(a,b)` to the point of `(a ω₁ + b ω₂)/N`. -/
+/-- Coordinates in the two periods identify the {lean}`N`-torsion of the lattice curve with
+$`(\mathbb{Z}/N\mathbb{Z})^2`. The inverse sends $`(a,b)` to the point of
+$`(a \omega_1 + b \omega_2)/N`. -/
 def torsionEquivCoordinates :
     AddSubgroup.torsionBy L.weierstrassCurve.toAffine.Point (N : ℤ) ≃ₗ[ℤ]
       (Fin 2 → ZMod N) :=
@@ -120,8 +127,8 @@ def torsionEquivCoordinates :
       rw [Submodule.pointwise_smul_def, Submodule.map_top]
       rfl)).trans ((ModN.basis L.latticeBasis).equivFun.restrictScalars ℤ))
 
-/-- The coordinates of the division point of `l/N` are the coordinates of `l` in the
-lattice basis, reduced modulo `N`. -/
+/-- The coordinates of the division point of $`l/N` are the coordinates of {lean}`l` in the
+lattice basis, reduced modulo {lean}`N`. -/
 @[simp]
 theorem torsionEquivCoordinates_apply_symm_mk
     (l : L.lattice) (i : Fin 2) :
@@ -141,7 +148,7 @@ theorem torsionEquivCoordinates_symm_intCast (a b : ℤ) :
   fin_cases i <;> simp
 
 /-- Computing a division point from residues uses their least nonnegative representatives.
-Changing these representatives by multiples of `N` adds lattice periods. -/
+Changing these representatives by multiples of {lean}`N` adds lattice periods. -/
 @[simp]
 theorem coe_torsionEquivCoordinates_symm (x : Fin 2 → ZMod N) :
     ((L.torsionEquivCoordinates N).symm x : L.weierstrassCurve.toAffine.Point) =
@@ -157,8 +164,8 @@ theorem coe_torsionEquivCoordinates_symm (x : Fin 2 → ZMod N) :
   congr 2
   simp [l, Fin.sum_univ_two, zsmul_eq_mul]
 
-/-- Dividing either basis period by `N` gives a point of exact order `N`. In particular,
-for the period pair `(τ,1)`, the point of `1/N` has exact order `N`. -/
+/-- Dividing either basis period by {lean}`N` gives a point of exact order {lean}`N`. In particular,
+for the period pair $`(\tau,1)`, the point of $`1/N` has exact order {lean}`N`. -/
 theorem addOrderOf_weierstrassPoint_latticeBasis_div (i : Fin 2) :
     addOrderOf (L.weierstrassPoint ((L.latticeBasis i : ℂ) / N)) = N := by
   let T := (L.torsionEquivLatticeQuotient N).symm
@@ -179,9 +186,10 @@ theorem addOrderOf_weierstrassPoint_latticeBasis_div (i : Fin 2) :
         (ZMod.addOrderOf_one N)
 
 omit [NeZero N] in
-/-- If the division point `(m ω₁ + n ω₂) / N` has exact order `N`, then `gcd(m, n)` is prime to
-`N`: for `d = gcd(m, n, N)` the multiple `(N / d) • P` is the point of the period
-`(m ω₁ + n ω₂) / d`. At `N = 0` the hypothesis fails, since the division point is `0`. -/
+/-- If the division point $`(m \omega_1 + n \omega_2) / N` has exact order {lean}`N`, then
+$`\gcd(m, n)` is prime to {lean}`N`: for $`d = \gcd(m, n, N)` the multiple $`(N / d) \cdot P` is the
+point of the period $`(m \omega_1 + n \omega_2) / d`. At $`N = 0` the hypothesis fails, since the
+division point is $`0`. -/
 theorem coprime_gcd_of_addOrderOf_weierstrassPoint_div {m n : ℤ}
     (h : addOrderOf (L.weierstrassPoint ((m * L.ω₁ + n * L.ω₂) / N)) = N) :
     Nat.Coprime (Int.gcd m n) N := by

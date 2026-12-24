@@ -18,47 +18,54 @@ import Mathlib.MeasureTheory.Function.JacobianOneDim
 
 public import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Gauss
 import TauCeti.Analysis.Calculus.RealCharts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of the inverse square root of a real cubic with three real roots
 
-Let `e₃ < e₂ < e₁` be real and `D(x) = 4 (x - e₁) (x - e₂) (x - e₃)`. The cubic `D` is positive
-exactly on `(e₃, e₂)` and on `(e₁, ∞)`, and on each of these intervals the integral of
-`D(x)^(-1/2)` is the same complete elliptic integral of the first kind:
+Let $`e_3 < e_2 < e_1` be real and $`D(x) = 4 (x - e_1) (x - e_2) (x - e_3)`. The cubic $`D` is
+positive exactly on $`(e_3, e_2)` and on $`(e_1, \infty)`, and on each of these intervals the
+integral of $`D(x)^{-1/2}` is the same complete elliptic integral of the first kind:
 
-  `∫_{(e₁, ∞)} D(x)^(-1/2) dx = ∫_{(e₃, e₂)} D(x)^(-1/2) dx = K(k) / √(e₁ - e₃)`,
+  $`\int_{(e_1, \infty)} D(x)^{-1/2} dx = \int_{(e_3, e_2)} D(x)^{-1/2} dx = K(k) / \sqrt{e_1 - e_3}`,
 
-with modulus `k = √((e₂ - e₃) / (e₁ - e₃))`. Each is half the integral of `|dx / y|` over one of
-the two components of the real points of the curve `y² = D(x)`, and together they evaluate the
-real period of a Weierstrass curve over `ℝ` whose `2`-torsion polynomial has three real roots.
+with modulus {forward_lean}`k = √((e₂ - e₃) / (e₁ - e₃))`. Each is half the integral of $`|dx / y|`
+over one of the two components of the real points of the curve $`y^2 = D(x)`, and together they
+evaluate the real period of a Weierstrass curve over $`\mathbb{R}` whose $`2`-torsion polynomial has
+three real roots.
 
-Both integrals are stated as Lebesgue integrals of `ENNReal.ofReal (√(D x))⁻¹`, so that the
-finiteness of the left side is part of the statement.
+Both integrals are stated as Lebesgue integrals of
+{forward_lean}`ENNReal.ofReal (√(4 * (x - e₁) * (x - e₂) * (x - e₃)))⁻¹`, that is of
+$`\operatorname{ofReal}(D(x)^{-1/2})`, so that the finiteness of the left side is part of the
+statement.
 
-The proof reduces both integrals to `TauCeti.agmIntegral √(e₁ - e₂) √(e₁ - e₃)`. On `(e₁, ∞)` the
-substitution is `x = e₁ + t²`; on `(e₃, e₂)` it is `x = e₃ + (e₁ - e₃) (e₂ - e₃) / (t² + e₁ - e₃)`,
-the composite of `u = e₁ + t²` with the Möbius involution `u ↦ e₃ + (e₁ - e₃) (e₂ - e₃) / (u - e₃)`,
-which exchanges `e₁` with `e₂` and `e₃` with `∞`.
-In both cases `D(x(t)) = x′(t)² (t² + e₁ - e₂) (t² + e₁ - e₃)`. Gauss's theorem then identifies
-the AGM integral with `K(k) / √(e₁ - e₃)`.
+The proof reduces both integrals to {forward_lean}`TauCeti.agmIntegral √(e₁ - e₂) √(e₁ - e₃)`. On
+$`(e_1, \infty)` the substitution is $`x = e_1 + t^2`; on $`(e_3, e_2)` it is
+$`x = e_3 + (e_1 - e_3) (e_2 - e_3) / (t^2 + e_1 - e_3)`, the composite of $`u = e_1 + t^2` with the
+Möbius involution $`u \mapsto e_3 + (e_1 - e_3) (e_2 - e_3) / (u - e_3)`, which exchanges $`e_1`
+with $`e_2` and $`e_3` with $`\infty`. In both cases
+$`D(x(t)) = x'(t)^2 (t^2 + e_1 - e_2) (t^2 + e_1 - e_3)`. Gauss's theorem then identifies the AGM
+integral with $`K(k) / \sqrt{e_1 - e_3}`.
 
 ## Main results
 
-* `TauCeti.Real.setOf_cubic_pos`: for `e₃ < e₂ < e₁`, `D` is positive exactly on
-  `(e₃, e₂) ∪ (e₁, ∞)`.
-* `TauCeti.Real.lintegral_Ioi_inv_sqrt_cubic_eq_agmIntegral` and
-  `TauCeti.Real.lintegral_Ioo_inv_sqrt_cubic_eq_agmIntegral`: both integrals equal the AGM
-  integral of the axes `√(e₁ - e₂)` and `√(e₁ - e₃)`.
-* `TauCeti.Real.lintegral_Ioi_inv_sqrt_cubic_eq_legendreK` and
-  `TauCeti.Real.lintegral_Ioo_inv_sqrt_cubic_eq_legendreK`: both integrals equal
-  `K(k) / √(e₁ - e₃)`, via `TauCeti.Real.agmIntegral_sqrt_sub_eq_legendreK`.
+* {forward}`TauCeti.Real.setOf_cubic_pos`: for $`e_3 < e_2 < e_1`, $`D` is positive exactly on
+  $`(e_3, e_2) \cup (e_1, \infty)`.
+* {forward}`TauCeti.Real.lintegral_Ioi_inv_sqrt_cubic_eq_agmIntegral` and
+  {forward}`TauCeti.Real.lintegral_Ioo_inv_sqrt_cubic_eq_agmIntegral`: both integrals equal the AGM
+  integral of the axes $`\sqrt{e_1 - e_2}` and $`\sqrt{e_1 - e_3}`.
+* {forward}`TauCeti.Real.lintegral_Ioi_inv_sqrt_cubic_eq_legendreK` and
+  {forward}`TauCeti.Real.lintegral_Ioo_inv_sqrt_cubic_eq_legendreK`: both integrals equal
+  $`K(k) / \sqrt{e_1 - e_3}`, via {forward}`TauCeti.Real.agmIntegral_sqrt_sub_eq_legendreK`.
 
 ## References
 
-* P. F. Byrd and M. D. Friedman, *Handbook of Elliptic Integrals for Engineers and Scientists*,
+* P. F. Byrd and M. D. Friedman, _Handbook of Elliptic Integrals for Engineers and Scientists_,
   2nd ed., Springer, 1971, formulas 236.00 and 239.00.
-* NIST *Digital Library of Mathematical Functions*, §19.29, <https://dlmf.nist.gov/19.29>.
-* J. E. Cremona, *Algorithms for Modular Elliptic Curves*, 2nd ed., Cambridge, 1997, §3.7.
+* NIST _Digital Library of Mathematical Functions_, §19.29, {url}`https://dlmf.nist.gov/19.29`.
+* J. E. Cremona, _Algorithms for Modular Elliptic Curves_, 2nd ed., Cambridge, 1997, §3.7.
 -/
 
 public section
@@ -72,8 +79,8 @@ open _root_.Real
 
 variable {e₁ e₂ e₃ : ℝ}
 
-/-- For `e₃ < e₂ < e₁`, the cubic `4 (x - e₁)(x - e₂)(x - e₃)` is positive exactly on
-`(e₃, e₂) ∪ (e₁, ∞)`. -/
+/-- For $`e_3 < e_2 < e_1`, the cubic $`4 (x - e_1)(x - e_2)(x - e_3)` is positive exactly on
+$`(e_3, e_2) \cup (e_1, \infty)`. -/
 theorem setOf_cubic_pos (h₃₂ : e₃ < e₂) (h₂₁ : e₂ < e₁) :
     {x : ℝ | 0 < 4 * (x - e₁) * (x - e₂) * (x - e₃)} = Ioo e₃ e₂ ∪ Ioi e₁ := by
   ext x
@@ -94,9 +101,9 @@ theorem setOf_cubic_pos (h₃₂ : e₃ < e₂) (h₂₁ : e₂ < e₁) :
     · have : 0 < (x - e₁) * (x - e₂) := mul_pos (by linarith) (by linarith)
       nlinarith
 
-/-- **The cubic integral over `(e₁, ∞)` is an AGM integral.** For `e₂, e₃ < e₁`,
-`∫_{(e₁, ∞)} (4 (x - e₁)(x - e₂)(x - e₃))^(-1/2) dx` is the AGM integral of the axes
-`√(e₁ - e₂)` and `√(e₁ - e₃)`. -/
+/-- *The cubic integral over $`(e_1, \infty)` is an AGM integral.* For $`e_2, e_3 < e_1`,
+$`\int_{(e_1, \infty)} (4 (x - e_1)(x - e_2)(x - e_3))^{-1/2} dx` is the AGM integral of the axes
+$`\sqrt{e_1 - e_2}` and $`\sqrt{e_1 - e_3}`. -/
 theorem lintegral_Ioi_inv_sqrt_cubic_eq_agmIntegral (h₂ : e₂ < e₁) (h₃ : e₃ < e₁) :
     ∫⁻ x in Ioi e₁, ENNReal.ofReal (√(4 * (x - e₁) * (x - e₂) * (x - e₃)))⁻¹ =
       ENNReal.ofReal (agmIntegral √(e₁ - e₂) √(e₁ - e₃)) := by
@@ -115,9 +122,9 @@ theorem lintegral_Ioi_inv_sqrt_cubic_eq_agmIntegral (h₂ : e₂ < e₁) (h₃ :
   · rw [sq_sqrt (sub_pos.2 h₂).le, sq_sqrt (sub_pos.2 h₃).le]
     ring
 
-/-- **The cubic integral over `(e₃, e₂)` is an AGM integral.** For `e₃ < e₂ < e₁`,
-`∫_{(e₃, e₂)} (4 (x - e₁)(x - e₂)(x - e₃))^(-1/2) dx` is the AGM integral of the axes
-`√(e₁ - e₂)` and `√(e₁ - e₃)`. -/
+/-- *The cubic integral over $`(e_3, e_2)` is an AGM integral.* For $`e_3 < e_2 < e_1`,
+$`\int_{(e_3, e_2)} (4 (x - e_1)(x - e_2)(x - e_3))^{-1/2} dx` is the AGM integral of the axes
+$`\sqrt{e_1 - e_2}` and $`\sqrt{e_1 - e_3}`. -/
 theorem lintegral_Ioo_inv_sqrt_cubic_eq_agmIntegral (h₃₂ : e₃ < e₂) (h₂₁ : e₂ < e₁) :
     ∫⁻ x in Ioo e₃ e₂, ENNReal.ofReal (√(4 * (x - e₁) * (x - e₂) * (x - e₃)))⁻¹ =
       ENNReal.ofReal (agmIntegral √(e₁ - e₂) √(e₁ - e₃)) := by
@@ -153,8 +160,8 @@ theorem lintegral_Ioo_inv_sqrt_cubic_eq_agmIntegral (h₃₂ : e₃ < e₂) (h�
     field_simp
     ring
 
-/-- The AGM integral of the axes `√(e₁ - e₂)` and `√(e₁ - e₃)` is `K(k) / √(e₁ - e₃)`, where
-`k = √((e₂ - e₃) / (e₁ - e₃))`. -/
+/-- The AGM integral of the axes $`\sqrt{e_1 - e_2}` and $`\sqrt{e_1 - e_3}` is
+$`K(k) / \sqrt{e_1 - e_3}`, where {forward_lean}`k = √((e₂ - e₃) / (e₁ - e₃))`. -/
 theorem agmIntegral_sqrt_sub_eq_legendreK (h₃₂ : e₃ ≤ e₂) (h₂₁ : e₂ < e₁) :
     agmIntegral √(e₁ - e₂) √(e₁ - e₃) =
       legendreK √((e₂ - e₃) / (e₁ - e₃)) / √(e₁ - e₃) := by
@@ -164,27 +171,27 @@ theorem agmIntegral_sqrt_sub_eq_legendreK (h₃₂ : e₃ ≤ e₂) (h₂₁ : e
   field_simp [show e₁ - e₃ ≠ 0 by linarith]
   ring
 
-/-- **The cubic integral over `(e₁, ∞)`.** For `e₃ ≤ e₂ < e₁`,
-`∫_{(e₁, ∞)} (4 (x - e₁)(x - e₂)(x - e₃))^(-1/2) dx = K(k) / √(e₁ - e₃)`, where
-`k = √((e₂ - e₃) / (e₁ - e₃))`. -/
+/-- *The cubic integral over $`(e_1, \infty)`.* For $`e_3 \le e_2 < e_1`,
+$`\int_{(e_1, \infty)} (4 (x - e_1)(x - e_2)(x - e_3))^{-1/2} dx = K(k) / \sqrt{e_1 - e_3}`, where
+{forward_lean}`k = √((e₂ - e₃) / (e₁ - e₃))`. -/
 theorem lintegral_Ioi_inv_sqrt_cubic_eq_legendreK (h₃₂ : e₃ ≤ e₂) (h₂₁ : e₂ < e₁) :
     ∫⁻ x in Ioi e₁, ENNReal.ofReal (√(4 * (x - e₁) * (x - e₂) * (x - e₃)))⁻¹ =
       ENNReal.ofReal (legendreK √((e₂ - e₃) / (e₁ - e₃)) / √(e₁ - e₃)) := by
   rw [lintegral_Ioi_inv_sqrt_cubic_eq_agmIntegral h₂₁ (h₃₂.trans_lt h₂₁),
     agmIntegral_sqrt_sub_eq_legendreK h₃₂ h₂₁]
 
-/-- **The cubic integral over `(e₃, e₂)`.** For `e₃ < e₂ < e₁`,
-`∫_{(e₃, e₂)} (4 (x - e₁)(x - e₂)(x - e₃))^(-1/2) dx = K(k) / √(e₁ - e₃)`, where
-`k = √((e₂ - e₃) / (e₁ - e₃))`. -/
+/-- *The cubic integral over $`(e_3, e_2)`.* For $`e_3 < e_2 < e_1`,
+$`\int_{(e_3, e_2)} (4 (x - e_1)(x - e_2)(x - e_3))^{-1/2} dx = K(k) / \sqrt{e_1 - e_3}`, where
+{forward_lean}`k = √((e₂ - e₃) / (e₁ - e₃))`. -/
 theorem lintegral_Ioo_inv_sqrt_cubic_eq_legendreK (h₃₂ : e₃ < e₂) (h₂₁ : e₂ < e₁) :
     ∫⁻ x in Ioo e₃ e₂, ENNReal.ofReal (√(4 * (x - e₁) * (x - e₂) * (x - e₃)))⁻¹ =
       ENNReal.ofReal (legendreK √((e₂ - e₃) / (e₁ - e₃)) / √(e₁ - e₃)) := by
   rw [lintegral_Ioo_inv_sqrt_cubic_eq_agmIntegral h₃₂ h₂₁,
     agmIntegral_sqrt_sub_eq_legendreK h₃₂.le h₂₁]
 
-/-- For `b ≠ 0`, or `b = 0` with `a < e₁`, the squared modulus `(A + a - e₁) / (2A)` of the cubic
-`4 (x - e₁)((x - a)² + b²)`, where `A = √((e₁ - a)² + b²)`, lies in `[0, 1)`: indeed
-`|e₁ - a| ≤ A`, with strict inequality when `b ≠ 0`. -/
+/-- For $`b \ne 0`, or $`b = 0` with $`a < e_1`, the squared modulus $`(A + a - e_1) / (2A)` of the
+cubic $`4 (x - e_1)((x - a)^2 + b^2)`, where $`A = \sqrt{(e_1 - a)^2 + b^2}`, lies in $`[0, 1)`:
+indeed $`|e_1 - a| \le A`, with strict inequality when $`b \ne 0`. -/
 theorem sqrt_add_sub_div_two_mul_sqrt_mem_Ico {e₁ a b : ℝ} (hb : b ≠ 0 ∨ a < e₁) :
     (√((e₁ - a) ^ 2 + b ^ 2) + a - e₁) / (2 * √((e₁ - a) ^ 2 + b ^ 2)) ∈ Ico 0 1 := by
   have hpos : 0 < (e₁ - a) ^ 2 + b ^ 2 := by
@@ -205,11 +212,11 @@ theorem sqrt_add_sub_div_two_mul_sqrt_mem_Ico {e₁ a b : ℝ} (hb : b ≠ 0 ∨
     · linarith
   exact ⟨div_nonneg (by linarith) (by positivity), (div_lt_one (by positivity)).2 (by linarith)⟩
 
-/-- **The integral over `(e₁, ∞)` for a cubic with one real root.** For `b ≠ 0`, put
-`A = √((e₁ - a)² + b²)` and `k = √((A + a - e₁)/(2A))`. Then
-`∫_{(e₁, ∞)} (4(x - e₁)((x - a)² + b²))^(-1/2) dx = K(k) / √A`. In particular the integral
-converges. The formula also holds for `b = 0` when the double root `a` lies below `e₁`; then
-`A = e₁ - a` and `k = 0`. -/
+/-- *The integral over $`(e_1, \infty)` for a cubic with one real root.* For $`b \ne 0`, put
+$`A = \sqrt{(e_1 - a)^2 + b^2}` and $`k = \sqrt{(A + a - e_1)/(2A)}`. Then
+$`\int_{(e_1, \infty)} (4(x - e_1)((x - a)^2 + b^2))^{-1/2} dx = K(k) / \sqrt{A}`. In particular the
+integral converges. The formula also holds for $`b = 0` when the double root {lean}`a` lies below
+{lean}`e₁`; then $`A = e_1 - a` and $`k = 0`. -/
 theorem lintegral_Ioi_inv_sqrt_mul_sq_add_sq_eq_legendreK {e₁ a b : ℝ} (hb : b ≠ 0 ∨ a < e₁) :
     ∫⁻ x in Ioi e₁, ENNReal.ofReal (√(4 * (x - e₁) * ((x - a) ^ 2 + b ^ 2)))⁻¹ =
       ENNReal.ofReal (legendreK √((√((e₁ - a) ^ 2 + b ^ 2) + a - e₁) /

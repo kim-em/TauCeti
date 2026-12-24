@@ -13,48 +13,56 @@ import TauCeti.Analysis.SpecialFunctions.Elliptic.Gamma1.YOne.Holomorphic
 import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Geometry.Manifold.Complex.Chart
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Elliptic.Gamma.One
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The uniformisation of `Y₁(N)` is a biholomorphism
+# The uniformisation of $`Y_1(N)` is a biholomorphism
 
-For `N ≥ 4`, sending `z ∈ ℍ` to the point `u₁(z) = (E_z, 1 / N)` of the fine moduli scheme
-`Y₁(N)`, where `E_z = ℂ / (ℤ z + ℤ)`, induces a homeomorphism `Γ₁(N) \ ℍ ≃ₜ Y₁(N)(ℂ)`
-(`TauCeti.gamma1QuotientHomeomorphYOnePoints`). Both sides are Riemann surfaces: the orbit space
-`Γ₁(N) \ ℍ`, read as the coarse quotient of the image of `Γ₁(N)` in `PSL(2, ℝ)`
-(`Subgroup.instIsManifoldOrbitRelQuotient`), and the complex points of `Y₁(N)`, with the Tate
-charts (`TauCeti.AlgebraicGeometry.UniversalTate.instIsManifoldYOnePoints`). This file proves
-that `u₁` is a biholomorphism between them (`TauCeti.gamma1QuotientBiholomorphYOnePoints`), so
-that a map out of `Y₁(N)(ℂ)` is holomorphic exactly when its pullback to `ℍ` along `u₁` is.
+For $`N \ge 4`, sending $`z \in \mathbb{H}` to the point $`u_1(z) = (E_z, 1 / N)` of the fine moduli
+scheme $`Y_1(N)`, where $`E_z = \mathbb{C} / (\mathbb{Z} z + \mathbb{Z})`, induces a homeomorphism
+$`\Gamma_1(N) \backslash \mathbb{H} \simeq_{t} Y_1(N)(\mathbb{C})`
+({name}`TauCeti.gamma1QuotientHomeomorphYOnePoints`). Both sides are Riemann surfaces: the orbit
+space $`\Gamma_1(N) \backslash \mathbb{H}`, read as the coarse quotient of the image of
+$`\Gamma_1(N)` in $`\operatorname{PSL}(2, \mathbb{R})`
+({name}`Subgroup.instIsManifoldOrbitRelQuotient`), and the complex points of $`Y_1(N)`, with the
+Tate charts ({name}`TauCeti.AlgebraicGeometry.UniversalTate.instIsManifoldYOnePoints`). This file
+proves that $`u_1` is a biholomorphism between them
+({forward}`TauCeti.gamma1QuotientBiholomorphYOnePoints`), so that a map out of $`Y_1(N)(\mathbb{C})`
+is holomorphic exactly when its pullback to $`\mathbb{H}` along $`u_1` is.
 
-The map `z ↦ u₁(z)` from `ℍ` is an analytic family of complex points of `Y₁(N)`
-(`TauCeti.isAnalyticFamilyAt_gamma1QuotientEquivYOnePoints`), hence holomorphic for the Tate charts
-(`TauCeti.mdifferentiable_gamma1QuotientHomeomorphYOnePoints_mk`). For `N ≥ 4` the image of
-`Γ₁(N)` in `PSL(2, ℝ)` has trivial point stabilizers (`TauCeti.stabilizer_Gamma1_map_eq_bot`), so a
-map on the quotient is holomorphic at an orbit when its pullback to `ℍ` is holomorphic at a point
-of it (`Subgroup.mdifferentiableAt_of_comp_quotientMk`), and `u₁` is holomorphic on the quotient. A
-holomorphic homeomorphism between Riemann surfaces has a holomorphic inverse
-(`Homeomorph.mdifferentiable_symm`): in charts it is an injective holomorphic function of one
+The map $`z \mapsto u_1(z)` from $`\mathbb{H}` is an analytic family of complex points of $`Y_1(N)`
+({name}`TauCeti.isAnalyticFamilyAt_gamma1QuotientEquivYOnePoints`), hence holomorphic for the Tate
+charts ({forward}`TauCeti.mdifferentiable_gamma1QuotientHomeomorphYOnePoints_mk`). For $`N \ge 4`
+the image of $`\Gamma_1(N)` in $`\operatorname{PSL}(2, \mathbb{R})` has trivial point stabilizers
+({name}`TauCeti.stabilizer_Gamma1_map_eq_bot`), so a map on the quotient is holomorphic at an orbit
+when its pullback to $`\mathbb{H}` is holomorphic at a point of it
+({name}`Subgroup.mdifferentiableAt_of_comp_quotientMk`), and $`u_1` is holomorphic on the quotient.
+A holomorphic homeomorphism between Riemann surfaces has a holomorphic inverse
+({name}`Homeomorph.mdifferentiable_symm`): in charts it is an injective holomorphic function of one
 variable, whose derivative therefore vanishes nowhere.
 
 ## Main definitions
 
-* `TauCeti.gamma1QuotientBiholomorphYOnePoints`: for `N ≥ 4`, the uniformisation
-  `Γ₁(N) \ ℍ ≃ Y₁(N)(ℂ)` as a biholomorphism of Riemann surfaces.
+* {forward}`TauCeti.gamma1QuotientBiholomorphYOnePoints`: for $`N \ge 4`, the uniformisation
+  $`\Gamma_1(N) \backslash \mathbb{H} \simeq Y_1(N)(\mathbb{C})` as a biholomorphism of Riemann
+  surfaces.
 
 ## Main results
 
-* `TauCeti.mdifferentiable_gamma1QuotientHomeomorphYOnePoints_mk`: the map `ℍ → Y₁(N)(ℂ)`,
-  `z ↦ u₁(z)`, is holomorphic.
-* `TauCeti.gamma1QuotientBiholomorphYOnePoints_mk`: the biholomorphism sends the orbit of `z` to
-  `u₁(z)`.
-* `TauCeti.mdifferentiable_comp_gamma1QuotientHomeomorphYOnePoints_mk_iff`: a map out of
-  `Y₁(N)(ℂ)` is holomorphic exactly when its pullback to `ℍ` along `u₁` is.
+* {forward}`TauCeti.mdifferentiable_gamma1QuotientHomeomorphYOnePoints_mk`: the map
+  $`\mathbb{H} \to Y_1(N)(\mathbb{C})`, $`z \mapsto u_1(z)`, is holomorphic.
+* {forward}`TauCeti.gamma1QuotientBiholomorphYOnePoints_mk`: the biholomorphism sends the orbit of
+  $`z` to $`u_1(z)`.
+* {forward}`TauCeti.mdifferentiable_comp_gamma1QuotientHomeomorphYOnePoints_mk_iff`: a map out of
+  $`Y_1(N)(\mathbb{C})` is holomorphic exactly when its pullback to $`\mathbb{H}` along $`u_1` is.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, Graduate Texts in Mathematics 228,
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, Graduate Texts in Mathematics 228,
   Springer, 2005, §§1.5, 2.1 and 7.7.
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §2.
 -/
 
@@ -69,9 +77,10 @@ open SchemePointTopology AlgebraicGeometry.UniversalTate WeierstrassCurve.Univer
 
 variable (N : ℕ)
 
-/-- The uniformisation of `Y₁(N)` as a map on the coarse quotient of the image of `Γ₁(N)` in
-`PSL(2, ℝ)`: the homeomorphism `TauCeti.gamma1QuotientHomeomorphYOnePoints` precomposed with the
-identification of the two orbit spaces of `ℍ`. -/
+/-- The uniformisation of $`Y_1(N)` as a map on the coarse quotient of the image of $`\Gamma_1(N)`
+in $`\operatorname{PSL}(2, \mathbb{R})`: the homeomorphism
+{name}`TauCeti.gamma1QuotientHomeomorphYOnePoints` precomposed with the identification of the two
+orbit spaces of $`\mathbb{H}`. -/
 private def gamma1MapQuotientHomeomorphYOnePoints (hN : 4 ≤ N) :
     orbitRel.Quotient ((Gamma1 N).map sl2zToPSL2R) ℍ ≃ₜ
       Points (R := ℂ) (yOneι.{0} N ≫ Spec.algebraMap ℤ (ULift.{0} Ring)) :=
@@ -85,8 +94,9 @@ private theorem gamma1MapQuotientHomeomorphYOnePoints_mk (hN : 4 ≤ N) (z : ℍ
     Subgroup.orbitRelQuotientHomeomorphMap_symm_mk]
 
 variable {N} in
-/-- For `N ≥ 4` the orbits of `Γ₁(N)` on `ℍ` are free, so a map on the coarse quotient of the image
-of `Γ₁(N)` in `PSL(2, ℝ)` is holomorphic once its pullback to `ℍ` is. -/
+/-- For $`N \ge 4` the orbits of $`\Gamma_1(N)` on $`\mathbb{H}` are free, so a map on the coarse
+quotient of the image of $`\Gamma_1(N)` in $`\operatorname{PSL}(2, \mathbb{R})` is holomorphic once
+its pullback to $`\mathbb{H}` is. -/
 private theorem mdifferentiable_of_comp_gamma1MapQuotientMk (hN : 4 ≤ N) {E' : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℂ E'] {H' : Type*} [TopologicalSpace H']
     {I' : ModelWithCorners ℂ E' H'} {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
@@ -98,9 +108,9 @@ private theorem mdifferentiable_of_comp_gamma1MapQuotientMk (hN : 4 ≤ N) {E' :
 
 variable [NeZero N]
 
-/-- **The uniformisation `ℍ → Y₁(N)(ℂ)` is holomorphic.** For `N ≥ 4`, the map sending `z ∈ ℍ`
-to the complex point `u₁(z) = (E_z, 1 / N)` of `Y₁(N)` is holomorphic for the Tate charts of
-`Y₁(N)(ℂ)`. -/
+/-- *The uniformisation $`\mathbb{H} \to Y_1(N)(\mathbb{C})` is holomorphic.* For $`N \ge 4`, the
+map sending $`z \in \mathbb{H}` to the complex point $`u_1(z) = (E_z, 1 / N)` of $`Y_1(N)` is
+holomorphic for the Tate charts of $`Y_1(N)(\mathbb{C})`. -/
 theorem mdifferentiable_gamma1QuotientHomeomorphYOnePoints_mk (hN : 4 ≤ N) :
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) fun z : ℍ ↦ gamma1QuotientHomeomorphYOnePoints N hN ⟦z⟧ := by
   intro z
@@ -111,19 +121,21 @@ theorem mdifferentiable_gamma1QuotientHomeomorphYOnePoints_mk (hN : 4 ≤ N) :
   refine h.congr_of_eventuallyEq (.of_forall fun z' ↦ Subtype.ext ?_)
   simp [ofComplex_apply]
 
-/-- The uniformisation of `Y₁(N)` is holomorphic on the Riemann surface `Γ₁(N) \ ℍ`: its pullback
-to `ℍ` is holomorphic, and the orbits of `Γ₁(N)` are free for `N ≥ 4`. -/
+/-- The uniformisation of $`Y_1(N)` is holomorphic on the Riemann surface
+$`\Gamma_1(N) \backslash \mathbb{H}`: its pullback to $`\mathbb{H}` is holomorphic, and the orbits
+of $`\Gamma_1(N)` are free for $`N \ge 4`. -/
 private theorem mdifferentiable_gamma1MapQuotientHomeomorphYOnePoints (hN : 4 ≤ N) :
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (gamma1MapQuotientHomeomorphYOnePoints N hN) :=
   mdifferentiable_of_comp_gamma1MapQuotientMk hN fun z ↦
     (mdifferentiable_gamma1QuotientHomeomorphYOnePoints_mk N hN z).congr_of_eventuallyEq
       (.of_forall fun z' ↦ gamma1MapQuotientHomeomorphYOnePoints_mk N hN z')
 
-/-- **The uniformisation of `Y₁(N)` is a biholomorphism.** For `N ≥ 4`, the bijection
-`u₁ : Γ₁(N) \ ℍ ≃ Y₁(N)(ℂ)`, sending the orbit of `z` to the point `(E_z, 1 / N)`, is a
-biholomorphism between the coarse quotient of the image of `Γ₁(N)` in `PSL(2, ℝ)` and the complex
-points of `Y₁(N)` with their Tate charts. Here `Y₁(N)` is a scheme over `ℤ` through
-`Spec ℤ[A, B][Δ⁻¹]`. -/
+/-- *The uniformisation of $`Y_1(N)` is a biholomorphism.* For $`N \ge 4`, the bijection
+$`u_1 : \Gamma_1(N) \backslash \mathbb{H} \simeq Y_1(N)(\mathbb{C})`, sending the orbit of $`z` to
+the point $`(E_z, 1 / N)`, is a biholomorphism between the coarse quotient of the image of
+$`\Gamma_1(N)` in $`\operatorname{PSL}(2, \mathbb{R})` and the complex points of $`Y_1(N)` with
+their Tate charts. Here $`Y_1(N)` is a scheme over $`\mathbb{Z}` through
+$`\operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`. -/
 def gamma1QuotientBiholomorphYOnePoints (hN : 4 ≤ N) :
     orbitRel.Quotient ((Gamma1 N).map sl2zToPSL2R) ℍ ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯
       Points (R := ℂ) (yOneι.{0} N ≫ Spec.algebraMap ℤ (ULift.{0} Ring)) where
@@ -132,26 +144,26 @@ def gamma1QuotientBiholomorphYOnePoints (hN : 4 ≤ N) :
   contMDiff_invFun := ((gamma1MapQuotientHomeomorphYOnePoints N hN).mdifferentiable_symm
     (mdifferentiable_gamma1MapQuotientHomeomorphYOnePoints N hN)).contMDiff
 
-/-- The biholomorphism `TauCeti.gamma1QuotientBiholomorphYOnePoints` sends the orbit of `z` to the
-point `u₁(z) = (E_z, 1 / N)` of `Y₁(N)`. -/
+/-- The biholomorphism {name}`TauCeti.gamma1QuotientBiholomorphYOnePoints` sends the orbit of
+{lean}`z` to the point $`u_1(z) = (E_z, 1 / N)` of $`Y_1(N)`. -/
 @[simp]
 theorem gamma1QuotientBiholomorphYOnePoints_mk (hN : 4 ≤ N) (z : ℍ) :
     gamma1QuotientBiholomorphYOnePoints N hN (Quotient.mk _ z) =
       gamma1QuotientHomeomorphYOnePoints N hN ⟦z⟧ :=
   gamma1MapQuotientHomeomorphYOnePoints_mk N hN z
 
-/-- The underlying homeomorphism of `TauCeti.gamma1QuotientBiholomorphYOnePoints` is the
-homeomorphism `TauCeti.gamma1QuotientHomeomorphYOnePoints`, read on the coarse quotient of the
-image of `Γ₁(N)` in `PSL(2, ℝ)`. -/
+/-- The underlying homeomorphism of {name}`TauCeti.gamma1QuotientBiholomorphYOnePoints` is the
+homeomorphism {name}`TauCeti.gamma1QuotientHomeomorphYOnePoints`, read on the coarse quotient of the
+image of $`\Gamma_1(N)` in $`\operatorname{PSL}(2, \mathbb{R})`. -/
 theorem toHomeomorph_gamma1QuotientBiholomorphYOnePoints (hN : 4 ≤ N) :
     (gamma1QuotientBiholomorphYOnePoints N hN).toHomeomorph =
       ((Gamma1 N).orbitRelQuotientHomeomorphMap sl2zToPSL2R_smul).symm.trans
         (gamma1QuotientHomeomorphYOnePoints N hN) :=
   (rfl)
 
-/-- The inverse of `TauCeti.gamma1QuotientBiholomorphYOnePoints` is the inverse of the homeomorphism
-`TauCeti.gamma1QuotientHomeomorphYOnePoints`, read on the coarse quotient of the image of `Γ₁(N)` in
-`PSL(2, ℝ)`. -/
+/-- The inverse of {name}`TauCeti.gamma1QuotientBiholomorphYOnePoints` is the inverse of the
+homeomorphism {name}`TauCeti.gamma1QuotientHomeomorphYOnePoints`, read on the coarse quotient of the
+image of $`\Gamma_1(N)` in $`\operatorname{PSL}(2, \mathbb{R})`. -/
 @[simp]
 theorem gamma1QuotientBiholomorphYOnePoints_symm_apply (hN : 4 ≤ N)
     (x : Points (R := ℂ) (yOneι.{0} N ≫ Spec.algebraMap ℤ (ULift.{0} Ring))) :
@@ -160,9 +172,10 @@ theorem gamma1QuotientBiholomorphYOnePoints_symm_apply (hN : 4 ≤ N)
         ((gamma1QuotientHomeomorphYOnePoints N hN).symm x) :=
   (rfl)
 
-/-- **Holomorphic maps on `Y₁(N)(ℂ)` are holomorphic maps on `ℍ`.** For `N ≥ 4`, a map `f` from the
-complex points of `Y₁(N)` to a complex manifold is holomorphic exactly when its pullback
-`z ↦ f(u₁(z))` along the uniformisation is holomorphic on `ℍ`. -/
+/-- *Holomorphic maps on $`Y_1(N)(\mathbb{C})` are holomorphic maps on $`\mathbb{H}`.* For
+$`N \ge 4`, a map {lean}`f` from the complex points of $`Y_1(N)` to a complex manifold is
+holomorphic exactly when its pullback $`z \mapsto f(u_1(z))` along the uniformisation is holomorphic
+on $`\mathbb{H}`. -/
 theorem mdifferentiable_comp_gamma1QuotientHomeomorphYOnePoints_mk_iff (hN : 4 ≤ N)
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℂ E'] {H' : Type*} [TopologicalSpace H']
     {I' : ModelWithCorners ℂ E' H'} {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']

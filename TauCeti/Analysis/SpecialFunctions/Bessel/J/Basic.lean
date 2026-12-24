@@ -11,60 +11,73 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
 import TauCeti.MeasureTheory.Integral.PolarCoord
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Power series, circle integrals and plane integrals for `Complex.besselJ`
+# Power series, circle integrals and plane integrals for {name}`Complex.besselJ`
 
-Mathlib defines the Bessel function of the first kind `Complex.besselJ ν z` through the regularized
-hypergeometric function `₀F₁`, establishes its parity and `J_{-n}(z) = (-1)^n J_n(z)` for integer
-orders, and proves analyticity on `Complex.slitPlane` (and on all of `ℂ` for integer orders).
+Mathlib defines the Bessel function of the first kind {forward_lean}`Complex.besselJ ν z` through
+the regularized hypergeometric function $`{}_0F_1`, establishes its parity and
+$`J_{-n}(z) = (-1)^n J_n(z)` for integer orders, and proves analyticity on {name}`Complex.slitPlane`
+(and on all of $`\mathbb{C}` for integer orders).
 
 This file develops the power series, full-period circle integrals and polar plane integrals of
-`Complex.besselJ`, paralleling the real modified-Bessel development in
-`TauCeti/Analysis/SpecialFunctions/Bessel/I.lean`:
+{name}`Complex.besselJ`, paralleling the real modified-Bessel development in
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Bessel.I`:
 
-* Power series: `Complex.hasSum_besselJ` expresses `J_ν(z)` as its alternating power series
-  `∑ⱼ (-1)^j (z / 2)^(2 j + ν) / (j! Γ(j + ν + 1))` at every `(ν, z)` without restriction,
-  specializing to natural orders (`Complex.hasSum_besselJ_natCast`) and to order zero
-  (`Complex.hasSum_besselJ_zero_left`). Splitting off the power `zᵛ` leaves the entire function
-  `E_ν(y) = 2⁻ᵛ ₀𝐅₁(; ν + 1; -y/4)` (`Complex.besselJEntire`, with its power series
-  `Complex.hasSum_besselJEntire` and `Complex.differentiable_besselJEntire`), with derivative
-  `E_ν' = -E_{ν+1}/2` (`Complex.hasDerivAt_besselJEntire`) and the recurrence
-  `E_ν(y) = 2 (ν + 1) E_{ν+1}(y) - y E_{ν+2}(y)` (`Complex.besselJEntire_eq_mul_sub_mul`), and
-  `J_ν(z) = zᵛ E_ν(z²)` (`Complex.besselJ_eq_cpow_mul_besselJEntire`).
+* Power series: {forward}`Complex.hasSum_besselJ` expresses $`J_{\nu}(z)` as its alternating power
+  series $`\sum_j (-1)^j (z / 2)^{2 j + \nu} / (j! \, \Gamma(j + \nu + 1))` at every $`(\nu, z)`
+  without restriction, specializing to natural orders ({forward}`Complex.hasSum_besselJ_natCast`)
+  and to order zero ({forward}`Complex.hasSum_besselJ_zero_left`). Splitting off the power $`z^v`
+  leaves the entire function $`E_{\nu}(y) = 2^{-\nu} \, {}_0\mathbf{F}_1(; \nu + 1; -y/4)`
+  ({forward}`Complex.besselJEntire`, with its power series {forward}`Complex.hasSum_besselJEntire`
+  and {forward}`Complex.differentiable_besselJEntire`), with derivative $`E_{\nu}' = -E_{\nu+1}/2`
+  ({forward}`Complex.hasDerivAt_besselJEntire`) and the recurrence
+  $`E_{\nu}(y) = 2 (\nu + 1) E_{\nu+1}(y) - y E_{\nu+2}(y)`
+  ({forward}`Complex.besselJEntire_eq_mul_sub_mul`), and $`J_{\nu}(z) = z^v E_{\nu}(z^2)`
+  ({forward}`Complex.besselJ_eq_cpow_mul_besselJEntire`).
 * Circle integrals: the full-period Hansen–Bessel representation
-  `∫_{-π}^{π} e^{i z cos θ} e^{i n θ} dθ = 2 π i^n J_n(z)` for every `z ∈ ℂ` and `n ∈ ℤ`
-  (`Complex.integral_exp_I_mul_cos_mul_exp`) and its `[0, 2π]` form
-  (`Complex.integral_zero_two_pi_exp_I_mul_cos_mul_exp`), proved via the shared Fourier-series
-  evaluation `Complex.hasSum_pow_div_factorial_integral_exp_mul_cos_mul_cexp`, and the phase form
-  `∫₀^{2π} e^{i(nθ − z sin θ)} dθ = 2π J_n(z)` (`Complex.integral_exp_mul_sub_mul_sin_mul_I`).
-  At order zero these give Bessel's integral for `J₀`: `∫_{-π}^{π} e^{i a cos θ} dθ = 2 π J_0(a)`
-  (`Complex.integral_exp_mul_cos_mul_I`) and `J_0(a) = (2π)⁻¹ ∫_0^{2π} e^{i a cos θ} dθ`
-  (`Complex.besselJ_zero_left_eq_integral`), DLMF 10.9.1 at `n = 0`. The right side is the
-  average of the plane wave `e^{i a cos φ}` over all directions.
-* Plane integrals: in polar coordinates, the plane integral of `e^{i k(|z|) Re z} h(|z|)` reduces
-  to the one-dimensional integral `2π ∫₀^∞ J₀(r k(r)) h(r) r dr`
-  (`Complex.integral_exp_re_mul_mul_I_mul_eq_integral_besselJ`). With a constant `k` this is the
-  two-dimensional Fourier transform of a radial function as a Hankel transform of order zero; with
-  `k(r) = r²/12 + x` it is how the representation DLMF 9.11.3 of the square of the Airy function
-  is derived.
+  $`\int_{-\pi}^{\pi} e^{i z \cos \theta} e^{i n \theta} \, d\theta = 2 \pi i^n J_n(z)` for every
+  $`z \in \mathbb{C}` and $`n \in \mathbb{Z}` ({forward}`Complex.integral_exp_I_mul_cos_mul_exp`)
+  and its $`[0, 2\pi]` form ({forward}`Complex.integral_zero_two_pi_exp_I_mul_cos_mul_exp`), proved
+  via the shared Fourier-series evaluation
+  {name}`Complex.hasSum_pow_div_factorial_integral_exp_mul_cos_mul_cexp`, and the phase form
+  $`\int_0^{2\pi} e^{i(n\theta - z \sin \theta)} \, d\theta = 2\pi J_n(z)`
+  ({forward}`Complex.integral_exp_mul_sub_mul_sin_mul_I`). At order zero these give Bessel's
+  integral for $`J_0`: $`\int_{-\pi}^{\pi} e^{i a \cos \theta} \, d\theta = 2 \pi J_0(a)`
+  ({forward}`Complex.integral_exp_mul_cos_mul_I`) and
+  $`J_0(a) = (2\pi)^{-1} \int_0^{2\pi} e^{i a \cos \theta} \, d\theta`
+  ({forward}`Complex.besselJ_zero_left_eq_integral`), DLMF 10.9.1 at $`n = 0`. The right side is the
+  average of the plane wave $`e^{i a \cos \varphi}` over all directions.
+* Plane integrals: in polar coordinates, the plane integral of
+  $`e^{i k(|z|) \operatorname{Re} z} h(|z|)` reduces to the one-dimensional integral
+  $`2\pi \int_0^\infty J_0(r k(r)) h(r) r \, dr`
+  ({forward}`Complex.integral_exp_re_mul_mul_I_mul_eq_integral_besselJ`). With a constant $`k` this
+  is the two-dimensional Fourier transform of a radial function as a Hankel transform of order zero;
+  with $`k(r) = r^2/12 + x` it is how the representation DLMF 9.11.3 of the square of the Airy
+  function is derived.
 
 ## Main results
 
-* `Complex.hasSum_besselJ`, `Complex.hasSum_besselJ_natCast`, `Complex.hasSum_besselJ_zero_left`
-* `Complex.besselJEntire`, `Complex.hasSum_besselJEntire`, `Complex.differentiable_besselJEntire`,
-  `Complex.hasDerivAt_besselJEntire`, `Complex.besselJEntire_eq_mul_sub_mul`,
-  `Complex.besselJ_eq_cpow_mul_besselJEntire`
-* `Complex.integral_exp_I_mul_cos_mul_exp`, `Complex.integral_zero_two_pi_exp_I_mul_cos_mul_exp`,
-  `Complex.integral_exp_mul_sub_mul_sin_mul_I`
-* `Complex.integral_exp_mul_cos_mul_I`, `Complex.besselJ_zero_left_eq_integral`
-* `Complex.integral_exp_re_mul_mul_I_mul_eq_integral_besselJ`
+* {forward}`Complex.hasSum_besselJ`, {forward}`Complex.hasSum_besselJ_natCast`,
+  {forward}`Complex.hasSum_besselJ_zero_left`
+* {forward}`Complex.besselJEntire`, {forward}`Complex.hasSum_besselJEntire`,
+  {forward}`Complex.differentiable_besselJEntire`, {forward}`Complex.hasDerivAt_besselJEntire`,
+  {forward}`Complex.besselJEntire_eq_mul_sub_mul`,
+  {forward}`Complex.besselJ_eq_cpow_mul_besselJEntire`
+* {forward}`Complex.integral_exp_I_mul_cos_mul_exp`,
+  {forward}`Complex.integral_zero_two_pi_exp_I_mul_cos_mul_exp`,
+  {forward}`Complex.integral_exp_mul_sub_mul_sin_mul_I`
+* {forward}`Complex.integral_exp_mul_cos_mul_I`, {forward}`Complex.besselJ_zero_left_eq_integral`
+* {forward}`Complex.integral_exp_re_mul_mul_I_mul_eq_integral_besselJ`
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §§10.2, 10.9,
-  <https://dlmf.nist.gov/10.2>, <https://dlmf.nist.gov/10.9>.
-* G. N. Watson, *A Treatise on the Theory of Bessel Functions*, 2nd ed., Cambridge University
+* NIST _Digital Library of Mathematical Functions_, §§10.2, 10.9,
+  {url}`https://dlmf.nist.gov/10.2`, {url}`https://dlmf.nist.gov/10.9`.
+* G. N. Watson, _A Treatise on the Theory of Bessel Functions_, 2nd ed., Cambridge University
   Press, 1944, §2.2.
 -/
 
@@ -78,42 +91,45 @@ namespace Complex
 
 /-! ### Power series -/
 
-/-- `J_ν(z)` is the sum of its alternating power series
-`∑ⱼ (-1)^j (z / 2)^(2 j + ν) / (j! Γ(j + ν + 1))` at every complex order `ν` and argument `z`,
-including `z = 0` and the nonpositive integer poles of `Γ(j + ν + 1)` (DLMF 10.2.2). -/
+/-- $`J_{\nu}(z)` is the sum of its alternating power series
+$`\sum_j (-1)^j (z / 2)^{2 j + \nu} / (j! \, \Gamma(j + \nu + 1))` at every complex order {lean}`ν`
+and argument {lean}`z`, including $`z = 0` and the nonpositive integer poles of
+$`\Gamma(j + \nu + 1)` (DLMF 10.2.2). -/
 theorem hasSum_besselJ (ν z : ℂ) :
     HasSum (fun j : ℕ => (-1) ^ j * (z / 2) ^ (2 * j + ν) / (j ! * Gamma (j + ν + 1)))
       (besselJ ν z) := by
   simpa [besselJ_def, neg_one_mul] using
     hasSum_cpow_mul_regularizedHGFun_zero_singleton (-1) ν (z / 2)
 
-/-- For a natural order `n`, `J_n(z)` is the sum of its power series
-`∑ⱼ (-1)^j (z / 2)^(2 j + n) / (j! (j + n)!)` at every `z ∈ ℂ`. -/
+/-- For a natural order {lean}`n`, $`J_n(z)` is the sum of its power series
+$`\sum_j (-1)^j (z / 2)^{2 j + n} / (j! \, (j + n)!)` at every $`z \in \mathbb{C}`. -/
 theorem hasSum_besselJ_natCast (n : ℕ) (z : ℂ) :
     HasSum (fun j : ℕ => (-1) ^ j * (z / 2) ^ (2 * j + n) / (j ! * (j + n)!))
       (besselJ n z) := by
   simpa only [← Nat.cast_ofNat (R := ℂ) (n := 2), ← Nat.cast_mul, ← Nat.cast_add, cpow_natCast,
     Gamma_nat_eq_factorial] using hasSum_besselJ (n : ℂ) z
 
-/-- `J_0(z)` is the sum of its power series `∑ⱼ (-1)^j (z / 2)^(2 j) / (j!)^2` at every `z ∈ ℂ`. -/
+/-- $`J_0(z)` is the sum of its power series $`\sum_j (-1)^j (z / 2)^{2 j} / (j!)^2` at every
+$`z \in \mathbb{C}`. -/
 theorem hasSum_besselJ_zero_left (z : ℂ) :
     HasSum (fun j : ℕ => (-1) ^ j * (z / 2) ^ (2 * j) / (j ! : ℂ) ^ 2)
       (besselJ 0 z) := by
   simpa only [Nat.cast_zero, add_zero, sq] using hasSum_besselJ_natCast 0 z
 
-/-- The entire function `E_m(y) = ∑ₖ (-y/4)ᵏ / (2ᵐ k! Γ(m + k + 1))`, that is
-`2⁻ᵐ ₀𝐅₁(; m + 1; -y/4)`, with `J_m(u) = uᵐ E_m(u²)` (`Complex.besselJ_eq_cpow_mul_besselJEntire`).
-Unlike `J_m`, it is entire in its argument for every complex order `m`. -/
+/-- The entire function $`E_m(y) = \sum_k (-y/4)^k / (2^m k! \, \Gamma(m + k + 1))`, that is
+$`2^{-m} \, {}_0\mathbf{F}_1(; m + 1; -y/4)`, with $`J_m(u) = u^m E_m(u^2)`
+({forward}`Complex.besselJ_eq_cpow_mul_besselJEntire`). Unlike $`J_m`, it is entire in its argument
+for every complex order {lean}`m`. -/
 def besselJEntire (m y : ℂ) : ℂ :=
   regularizedHGFun 0 {m + 1} (-y / 4) / 2 ^ m
 
-/-- `E_m(y)` is `2⁻ᵐ ₀𝐅₁(; m + 1; -y/4)`. -/
+/-- $`E_m(y)` is $`2^{-m} \, {}_0\mathbf{F}_1(; m + 1; -y/4)`. -/
 theorem besselJEntire_def (m y : ℂ) :
     besselJEntire m y = regularizedHGFun 0 {m + 1} (-y / 4) / 2 ^ m :=
   (rfl)
 
-/-- The power series `E_m(y) = ∑ₖ (-y/4)ᵏ / (2ᵐ k! Γ(m + k + 1))`, which converges at every `y`,
-including at the poles of `Γ(m + k + 1)`, where the term vanishes. -/
+/-- The power series $`E_m(y) = \sum_k (-y/4)^k / (2^m k! \, \Gamma(m + k + 1))`, which converges at
+every {lean}`y`, including at the poles of $`\Gamma(m + k + 1)`, where the term vanishes. -/
 theorem hasSum_besselJEntire (m y : ℂ) :
     HasSum (fun k : ℕ => (-y / 4) ^ k / (2 ^ m * k ! * Gamma (m + k + 1)))
       (besselJEntire m y) := by
@@ -122,12 +138,12 @@ theorem hasSum_besselJEntire (m y : ℂ) :
   rw [regularizedHGFunCoeff_zero_singleton, add_right_comm]
   ring
 
-/-- `E_m` is an entire function of its argument. -/
+/-- $`E_m` is an entire function of its argument. -/
 theorem differentiable_besselJEntire (m : ℂ) : Differentiable ℂ (besselJEntire m) :=
   ((differentiable_regularizedHGFun_of_card_le (by simp)).comp
     (differentiable_id.neg.div_const 4)).div_const _
 
-/-- The derivative of `E_m` is `-E_{m+1}/2`. -/
+/-- The derivative of $`E_m` is $`-E_{m+1}/2`. -/
 theorem hasDerivAt_besselJEntire (m y : ℂ) :
     HasDerivAt (besselJEntire m) (-besselJEntire (m + 1) y / 2) y := by
   have hfun : besselJEntire m = fun y => regularizedHGFun 0 {m + 1} (-y / 4) / 2 ^ m :=
@@ -141,7 +157,7 @@ theorem hasDerivAt_besselJEntire (m y : ℂ) :
   ring
 
 /-- The three-term recurrence of the entire Bessel function:
-`E_ν(y) = 2 (ν + 1) E_{ν+1}(y) - y E_{ν+2}(y)`. -/
+$`E_{\nu}(y) = 2 (\nu + 1) E_{\nu+1}(y) - y E_{\nu+2}(y)`. -/
 theorem besselJEntire_eq_mul_sub_mul (ν y : ℂ) :
     besselJEntire ν y = 2 * (ν + 1) * besselJEntire (ν + 1) y - y * besselJEntire (ν + 2) y := by
   have h2 : (2 : ℂ) ^ ν ≠ 0 := by simp [cpow_eq_zero_iff]
@@ -151,7 +167,7 @@ theorem besselJEntire_eq_mul_sub_mul (ν y : ℂ) :
   field_simp
   ring
 
-/-- `J_m(u) = uᵐ E_m(u²)` for every complex order `m` and every complex `u`. -/
+/-- $`J_m(u) = u^m E_m(u^2)` for every complex order {lean}`m` and every complex {lean}`u`. -/
 theorem besselJ_eq_cpow_mul_besselJEntire (m u : ℂ) :
     besselJ m u = u ^ m * besselJEntire m (u ^ 2) := by
   have h2 : (2 : ℂ) ^ m ≠ 0 := by simp [cpow_eq_zero_iff]
@@ -162,8 +178,8 @@ theorem besselJ_eq_cpow_mul_besselJEntire (m u : ℂ) :
 
 /-! ### Circle-integral representations -/
 
-/-- **Full-period Hansen–Bessel integral.** For every complex argument `z` and integer order `n`,
-`∫_{-π}^{π} e^{i z cos θ} e^{i n θ} dθ = 2 π i^n J_n(z)`. -/
+/-- *Full-period Hansen–Bessel integral.* For every complex argument {lean}`z` and integer order
+{lean}`n`, $`\int_{-\pi}^{\pi} e^{i z \cos \theta} e^{i n \theta} \, d\theta = 2 \pi i^n J_n(z)`. -/
 theorem integral_exp_I_mul_cos_mul_exp (z : ℂ) (n : ℤ) :
     ∫ θ in -π..π, exp (I * z * Real.cos θ) * exp (n * θ * I) =
       2 * π * I ^ n * besselJ n z := by
@@ -183,7 +199,8 @@ theorem integral_exp_I_mul_cos_mul_exp (z : ℂ) (n : ℤ) :
   rw [hdiv, mul_pow, hI]
   ring
 
-/-- Over `[0, 2π]`, `∫_0^{2π} e^{i z cos θ} e^{i n θ} dθ = 2 π i^n J_n(z)`. -/
+/-- Over $`[0, 2\pi]`,
+$`\int_0^{2\pi} e^{i z \cos \theta} e^{i n \theta} \, d\theta = 2 \pi i^n J_n(z)`. -/
 theorem integral_zero_two_pi_exp_I_mul_cos_mul_exp (z : ℂ) (n : ℤ) :
     ∫ θ in (0 : ℝ)..2 * π, exp (I * z * Real.cos θ) * exp (n * θ * I) =
       2 * π * I ^ n * besselJ n z := by
@@ -201,9 +218,11 @@ theorem integral_zero_two_pi_exp_I_mul_cos_mul_exp (z : ℂ) (n : ℤ) :
   rw [zero_add, hpi, integral_exp_I_mul_cos_mul_exp] at hshift
   exact hshift
 
-/-- **Bessel's integral in phase form.** For every integer order `n` and complex argument `z`,
-`∫₀^{2π} e^{i(nθ − z sin θ)} dθ = 2π J_n(z)`. It follows from
-`∫_{−π}^{π} e^{iz cos θ} e^{inθ} dθ = 2π iⁿ J_n(z)` by the shift `θ ↦ θ + π/2`. -/
+/-- *Bessel's integral in phase form.* For every integer order {lean}`n` and complex argument
+{lean}`z`, $`\int_0^{2\pi} e^{i(n\theta - z \sin \theta)} \, d\theta = 2\pi J_n(z)`. It follows from
+$`\int_{-\pi}^{\pi} e^{iz \cos \theta} e^{in\theta} \, d\theta = 2\pi i^n J_n(z)` by the shift
+$`\theta \mapsto \theta + \pi/2`.
+-/
 theorem integral_exp_mul_sub_mul_sin_mul_I (n : ℤ) (z : ℂ) :
     ∫ θ in (0 : ℝ)..2 * π, exp ((n * θ - z * Real.sin θ) * I) = 2 * π * besselJ n z := by
   have hper : Function.Periodic (fun θ : ℝ => exp ((n * θ - z * Real.sin θ) * I)) (2 * π) :=
@@ -238,15 +257,15 @@ theorem integral_exp_mul_sub_mul_sin_mul_I (n : ℤ) (z : ℂ) :
   rw [hp]
   exact mul_left_cancel₀ (zpow_ne_zero n I_ne_zero) (by rw [h]; ring)
 
-/-- **Bessel's integral for `J₀`, symmetric form.** For every complex `a`,
-`∫_{-π}^{π} e^{i a cos θ} dθ = 2π J₀(a)`. -/
+/-- *Bessel's integral for $`J_0`, symmetric form.* For every complex {lean}`a`,
+$`\int_{-\pi}^{\pi} e^{i a \cos \theta} \, d\theta = 2\pi J_0(a)`. -/
 theorem integral_exp_mul_cos_mul_I (a : ℂ) :
     ∫ θ in -π..π, exp (a * Real.cos θ * I) = 2 * π * besselJ 0 a := by
   simpa only [Int.cast_zero, zero_mul, exp_zero, mul_one, zpow_zero, mul_comm I a,
     mul_right_comm a I] using integral_exp_I_mul_cos_mul_exp a 0
 
-/-- **Bessel's integral for `J₀`.** For every complex `a`,
-`J₀(a) = (2π)⁻¹ ∫₀^{2π} e^{i a cos θ} dθ` (DLMF 10.9.1). -/
+/-- *Bessel's integral for $`J_0`.* For every complex {lean}`a`,
+$`J_0(a) = (2\pi)^{-1} \int_0^{2\pi} e^{i a \cos \theta} \, d\theta` (DLMF 10.9.1). -/
 theorem besselJ_zero_left_eq_integral (a : ℂ) :
     besselJ 0 a = (2 * π : ℂ)⁻¹ * ∫ θ in (0 : ℝ)..2 * π, exp (a * Real.cos θ * I) := by
   have h2pi : (2 * (π : ℂ)) ≠ 0 := mul_ne_zero two_ne_zero (ofReal_ne_zero.mpr Real.pi_ne_zero)
@@ -258,10 +277,11 @@ theorem besselJ_zero_left_eq_integral (a : ℂ) :
 /-! ### Plane integrals of radial plane waves -/
 
 open MeasureTheory Set in
-/-- **Plane integrals of radial plane waves.** If the plane wave `e^{i k(|z|) Re z}`, with a
-frequency `k(|z|)` depending on the distance to the origin, times a radial weight `h(|z|)` is
-integrable on `ℂ`, then its integral is `2π ∫₀^∞ J₀(r k(r)) h(r) r dr`. For constant `k` this is
-the two-dimensional Fourier transform of a radial function, a Hankel transform of order zero. -/
+/-- *Plane integrals of radial plane waves.* If the plane wave $`e^{i k(|z|) \operatorname{Re} z}`,
+with a frequency $`k(|z|)` depending on the distance to the origin, times a radial weight $`h(|z|)`
+is integrable on $`\mathbb{C}`, then its integral is $`2\pi \int_0^\infty J_0(r k(r)) h(r) r \, dr`.
+For constant {lean}`k` this is the two-dimensional Fourier transform of a radial function, a Hankel
+transform of order zero. -/
 theorem integral_exp_re_mul_mul_I_mul_eq_integral_besselJ {k h : ℝ → ℂ}
     (hint : Integrable fun z : ℂ => exp (z.re * k ‖z‖ * I) * h ‖z‖) :
     ∫ z : ℂ, exp (z.re * k ‖z‖ * I) * h ‖z‖ =

@@ -16,41 +16,47 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Topology.Algebra.Polynomial
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Topology.Algebra.GroupWithZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Shifted Euler operator on `(1 - z)⁻¹` and nonpositive rational forms
+# Shifted Euler operator on $`(1 - z)^{-1}` and nonpositive rational forms
 
-Iterating the shifted Euler differential operator `f ↦ (w ↦ w * deriv f w + c * f w)` on
-`w ↦ (1 - w)⁻¹` produces the rational functions
-`(shiftedEulerianPolynomial c m).eval z / (1 - z) ^ (m + 1)`.
-Because `shiftedEulerianPolynomial c m` evaluates to `m!` at `z = 1` independently of `c`,
-removing the pole factor `(1 - z) ^ (m + 1)` yields the nonzero limit `m!` as `z → 1`, so no
-totalized iterate is continuous at `1` and the rational identity holds for all `z, c : ℂ` including
-at the pole `z = 1`. Moreover, the rational function `(z, c) ↦ P_m(z; c) / (1 - z) ^ (m + 1)` is
-jointly analytic on `{p : ℂ × ℂ | p.1 ≠ 1}`.
+Iterating the shifted Euler differential operator
+$`f \mapsto (w \mapsto w \cdot \operatorname{deriv}(f)(w) + c \cdot f(w))` on
+$`w \mapsto (1 - w)^{-1}` produces the rational functions
+$`\operatorname{shiftedEulerianPolynomial}(c, m)(z) / (1 - z)^{m + 1}`. Because
+$`\operatorname{shiftedEulerianPolynomial}(c, m)` evaluates to $`m!` at $`z = 1` independently of
+$`c`, removing the pole factor $`(1 - z)^{m + 1}` yields the nonzero limit $`m!` as $`z \to 1`, so
+no totalized iterate is continuous at $`1` and the rational identity holds for all
+$`z, c : \mathbb{C}` including at the pole $`z = 1`. Moreover, the rational function
+$`(z, c) \mapsto P_m(z; c) / (1 - z)^{m + 1}` is jointly analytic on {lean}`{p : ℂ × ℂ | p.1 ≠ 1}`.
 
 ## Main declarations
 
-* `TauCeti.shiftedEulerOp`, `TauCeti.shiftedEulerOp_apply`: the shifted Euler differential
-  operator `f ↦ (w ↦ w * deriv f w + c * f w)`.
-* `Filter.EventuallyEq.iterate_shiftedEulerOp`: its iterates only depend on germs.
-* `TauCeti.tendsto_one_sub_pow_mul_iterate_shiftedEulerOp_inv_one_sub_nhdsNE_one`:
-  punctured pole limit `(1 - z) ^ (m + 1) * F_m(z) → m!` as `z → 1` (`z ≠ 1`).
-* `TauCeti.iterate_shiftedEulerOp_inv_one_sub`: rational formula for all `z, c : ℂ`, including
-  the totalized pole `z = 1`.
-* `TauCeti.analyticOnNhd_iterate_shiftedEulerOp`: iterating `shiftedEulerOp` in one coordinate
-  preserves joint analyticity.
-* `TauCeti.analyticOnNhd_shiftedEulerianPolynomial_div`: joint analyticity of
-  `(z, c) ↦ (shiftedEulerianPolynomial c m).eval z / (1 - z) ^ (m + 1)` on `{p | p.1 ≠ 1}`.
+* {forward}`TauCeti.shiftedEulerOp`, {forward}`TauCeti.shiftedEulerOp_apply`: the shifted Euler
+  differential operator $`f \mapsto (w \mapsto w \cdot \operatorname{deriv}(f)(w) + c \cdot f(w))`.
+* {forward}`Filter.EventuallyEq.iterate_shiftedEulerOp`: its iterates only depend on germs.
+* {forward}`TauCeti.tendsto_one_sub_pow_mul_iterate_shiftedEulerOp_inv_one_sub_nhdsNE_one`:
+  punctured pole limit $`(1 - z)^{m + 1} \cdot F_m(z) \to m!` as $`z \to 1` ($`z \ne 1`).
+* {forward}`TauCeti.iterate_shiftedEulerOp_inv_one_sub`: rational formula for all
+  $`z, c : \mathbb{C}`, including the totalized pole $`z = 1`.
+* {forward}`TauCeti.analyticOnNhd_iterate_shiftedEulerOp`: iterating
+  {forward (full := TauCeti.shiftedEulerOp)}`shiftedEulerOp` in one coordinate preserves joint
+  analyticity.
+* {forward}`TauCeti.analyticOnNhd_shiftedEulerianPolynomial_div`: joint analyticity of
+  {forward_lean (ns := TauCeti)}`fun ((z, c) : ℂ × ℂ) => (shiftedEulerianPolynomial c m).eval z / (1 - z) ^ (m + 1)`
+  on {lean}`{p : ℂ × ℂ | p.1 ≠ 1}`.
 
 ## References
 
-* Joseph Oesterlé, *Polylogarithmes*, Séminaire Bourbaki, exposé 762, Astérisque 216 (1993),
+* Joseph Oesterlé, _Polylogarithmes_, Séminaire Bourbaki, exposé 762, Astérisque 216 (1993),
   §1.1, (2)–(3), p. 50.
-* J. C. Lagarias and W.-C. W. Li, *The Lerch zeta function III. Polylogarithms and special values*,
+* J. C. Lagarias and W.-C. W. Li, _The Lerch zeta function III. Polylogarithms and special values_,
   arXiv:1506.06161, §5, Theorem 5.1.
 * The rational-form induction, pole limit, and totalized-pole argument are adapted from
-  `TauCeti/Analysis/SpecialFunctions/Polylogarithm/Nonpositive.lean`.
+  {module -checked}`TauCeti.Analysis.SpecialFunctions.Polylogarithm.Nonpositive`.
 -/
 
 public section
@@ -59,17 +65,19 @@ open Filter Polynomial Topology
 
 namespace TauCeti
 
-/-- Shifted Euler differential operator `f ↦ (w ↦ w * deriv f w + c * f w)`. -/
+/-- Shifted Euler differential operator
+$`f \mapsto (w \mapsto w \cdot \operatorname{deriv}(f)(w) + c \cdot f(w))`. -/
 noncomputable def shiftedEulerOp (c : ℂ) (f : ℂ → ℂ) (w : ℂ) : ℂ :=
   w * deriv f w + c * f w
 
-/-- Pointwise evaluation of `shiftedEulerOp`. -/
+/-- Pointwise evaluation of {name}`shiftedEulerOp`. -/
 @[simp]
 theorem shiftedEulerOp_apply (c : ℂ) (f : ℂ → ℂ) (w : ℂ) :
     shiftedEulerOp c f w = w * deriv f w + c * f w := by rfl
 
-/-- Iterates of `shiftedEulerOp c` depend only on the germ of their argument: if `f` and `g` agree
-near `z`, so do `(shiftedEulerOp c)^[k] f` and `(shiftedEulerOp c)^[k] g`. -/
+/-- Iterates of {lean}`shiftedEulerOp c` depend only on the germ of their argument: if {lean}`f` and
+{lean}`g` agree near {lean}`z`, so do {lean}`(shiftedEulerOp c)^[k] f` and
+{lean}`(shiftedEulerOp c)^[k] g`. -/
 theorem _root_.Filter.EventuallyEq.iterate_shiftedEulerOp {f g : ℂ → ℂ} {z : ℂ}
     (h : f =ᶠ[𝓝 z] g) (c : ℂ) (k : ℕ) :
     (shiftedEulerOp c)^[k] f =ᶠ[𝓝 z] (shiftedEulerOp c)^[k] g := by
@@ -80,7 +88,8 @@ theorem _root_.Filter.EventuallyEq.iterate_shiftedEulerOp {f g : ℂ → ℂ} {z
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply', shiftedEulerOp_apply,
       shiftedEulerOp_apply, hw.deriv_eq, hw.eq_of_nhds]
 
-/-- Rational formula for the `m`-fold shifted Euler derivative of `(1 - w)⁻¹` away from `z = 1`.
+/-- Rational formula for the {lean}`m`-fold shifted Euler derivative of $`(1 - w)^{-1}` away from
+$`z = 1`.
 -/
 private theorem iterate_shiftedEulerOp_inv_one_sub_of_ne_one (m : ℕ) {z : ℂ} (hz : z ≠ 1)
     (c : ℂ) :
@@ -102,8 +111,8 @@ private theorem iterate_shiftedEulerOp_inv_one_sub_of_ne_one (m : ℕ) {z : ℂ}
       Nat.cast_one]
     field_simp; ring
 
-/-- Removing the pole `(1 - z) ^ (m + 1)` at `z = 1` of the `m`-th iterated shifted Euler
-derivative yields the nonzero residue-like limit `m!` independently of `c`. -/
+/-- Removing the pole $`(1 - z)^{m + 1}` at $`z = 1` of the {lean}`m`-th iterated shifted Euler
+derivative yields the nonzero residue-like limit $`m!` independently of {lean}`c`. -/
 theorem tendsto_one_sub_pow_mul_iterate_shiftedEulerOp_inv_one_sub_nhdsNE_one (m : ℕ) (c : ℂ) :
     Tendsto (fun z : ℂ => (1 - z) ^ (m + 1) * ((shiftedEulerOp c)^[m]) (fun w => (1 - w)⁻¹) z)
       (𝓝[≠] 1) (𝓝 (m.factorial : ℂ)) := by
@@ -118,8 +127,8 @@ theorem tendsto_one_sub_pow_mul_iterate_shiftedEulerOp_inv_one_sub_nhdsNE_one (m
   have : 1 - z ≠ 0 := sub_ne_zero.mpr hne.symm
   rw [iterate_shiftedEulerOp_inv_one_sub_of_ne_one m hne c]; field_simp
 
-/-- Closed rational form of the `m`-fold shifted Euler derivative of `(1 - w)⁻¹` for all `z, c : ℂ`,
-including at the totalized pole `z = 1` where both sides vanish. -/
+/-- Closed rational form of the {lean}`m`-fold shifted Euler derivative of $`(1 - w)^{-1}` for all
+$`z, c : \mathbb{C}`, including at the totalized pole $`z = 1` where both sides vanish. -/
 theorem iterate_shiftedEulerOp_inv_one_sub (m : ℕ) (z c : ℂ) :
     ((shiftedEulerOp c)^[m]) (fun w => (1 - w)⁻¹) z =
       (shiftedEulerianPolynomial c m).eval z / (1 - z) ^ (m + 1) := by
@@ -139,9 +148,9 @@ theorem iterate_shiftedEulerOp_inv_one_sub (m : ℕ) (z c : ℂ) :
       simp
   · exact iterate_shiftedEulerOp_inv_one_sub_of_ne_one m hz c
 
-/-- Iterating `shiftedEulerOp c` in the middle coordinate preserves joint analyticity: if `F` is
-analytic on an open `U ⊆ ℂ × ℂ × ℂ`, so is
-`(s, z, c) ↦ (shiftedEulerOp c)^[k] (fun w => F (s, w, c)) z`. -/
+/-- Iterating {forward_lean}`shiftedEulerOp c` in the middle coordinate preserves joint analyticity:
+if {lean}`F` is analytic on an open $`U \subseteq \mathbb{C} \times \mathbb{C} \times \mathbb{C}`,
+so is {lean}`fun ((s, z, c) : ℂ × ℂ × ℂ) => (shiftedEulerOp c)^[k] (fun w => F (s, w, c)) z`. -/
 theorem analyticOnNhd_iterate_shiftedEulerOp {U : Set (ℂ × ℂ × ℂ)} (hU : IsOpen U)
     {F : ℂ × ℂ × ℂ → ℂ} (hF : AnalyticOnNhd ℂ F U) (k : ℕ) :
     AnalyticOnNhd ℂ (fun p => (shiftedEulerOp p.2.2)^[k] (fun w => F (p.1, w, p.2.2)) p.2.1) U := by
@@ -168,8 +177,8 @@ theorem analyticOnNhd_iterate_shiftedEulerOp {U : Set (ℂ × ℂ × ℂ)} (hU :
       (L.analyticAt _ |>.comp (ih.fderiv p hp))).add ((analyticAt_snd.comp analyticAt_snd).mul
         (ih p hp))
 
-/-- The rational nonpositive-integer continuation `(z, c) ↦ P_m(z; c) / (1 - z) ^ (m + 1)` is
-jointly analytic on `{p : ℂ × ℂ | p.1 ≠ 1}` across all `c ∈ ℂ`. -/
+/-- The rational nonpositive-integer continuation $`(z, c) \mapsto P_m(z; c) / (1 - z)^{m + 1}` is
+jointly analytic on {lean}`{p : ℂ × ℂ | p.1 ≠ 1}` across all $`c \in \mathbb{C}`. -/
 theorem analyticOnNhd_shiftedEulerianPolynomial_div (m : ℕ) :
     AnalyticOnNhd ℂ
       (fun p : ℂ × ℂ => (shiftedEulerianPolynomial p.2 m).eval p.1 / (1 - p.1) ^ (m + 1))

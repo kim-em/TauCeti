@@ -13,54 +13,58 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Carlson's completely symmetric elliptic integral `R_G`
+# Carlson's completely symmetric elliptic integral $`R_G`
 
 This file defines Carlson's completely symmetric elliptic integral of the second kind
 (DLMF 19.16.3)
 
-`R_G(x, y, z) = ¼ ∫₀^∞ (t + x)^(-1/2) (t + y)^(-1/2) (t + z)^(-1/2)
-  (x / (t + x) + y / (t + y) + z / (t + z)) t dt`
+$`R_G(x, y, z) = \frac{1}{4} \int_0^\infty (t + x)^{-1/2} (t + y)^{-1/2} (t + z)^{-1/2} \left(\frac{x}{t + x} + \frac{y}{t + y} + \frac{z}{t + z}\right) t \, dt`
 
-for complex `x, y, z`, with the principal branch of each factor `(t + x) ^ (-1/2 : ℂ)`. In
+for complex $`x, y, z`, with the principal branch of each factor $`(t + x)^{-1/2 : \mathbb{C}}`. In
 Carlson's normal form of Legendre's integrals, the complete integral of the second kind is
-`E(k) = 2 R_G(0, 1 - k², 1)`, and the perimeter of an ellipse is a multiple of an `R_G` value.
+$`E(k) = 2 R_G(0, 1 - k^2, 1)`, and the perimeter of an ellipse is a multiple of an $`R_G` value.
 
-The integral converges absolutely whenever `x, y, z` lie in `Complex.slitPlane ∪ {0}`
-(`Complex.integrableOn_carlsonRGIntegrand`), including when two or all three arguments vanish
-(at `(0, 0, 0)` the integrand vanishes identically, giving `R_G(0, 0, 0) = 0`). Wherever the
-integral fails to converge outside this domain, `carlsonRG` is a totalized value.
+The integral converges absolutely whenever $`x, y, z` lie in {lean}`Complex.slitPlane ∪ {0}`
+({forward}`Complex.integrableOn_carlsonRGIntegrand`), including when two or all three arguments
+vanish (at $`(0, 0, 0)` the integrand vanishes identically, giving $`R_G(0, 0, 0) = 0`). Wherever
+the integral fails to converge outside this domain, {forward (full := Complex.carlsonRG)}`carlsonRG`
+is a totalized value.
 
 ## Main results
 
-* `Complex.carlsonRGIntegrand` — the integrand of `R_G`.
-* `Complex.carlsonRG` — the integral `R_G`.
-* `Complex.integrableOn_carlsonRGIntegrand` — absolute convergence of the defining
-  integral on `(slitPlane ∪ {0})³`.
-* `Complex.carlsonRG_comm_left`, `Complex.carlsonRG_comm_right` — `R_G` is
+* {forward}`Complex.carlsonRGIntegrand` — the integrand of $`R_G`.
+* {forward}`Complex.carlsonRG` — the integral $`R_G`.
+* {forward}`Complex.integrableOn_carlsonRGIntegrand` — absolute convergence of the defining
+  integral on $`(\operatorname{slitPlane} \cup \{0\})^3`.
+* {forward}`Complex.carlsonRG_comm_left`, {forward}`Complex.carlsonRG_comm_right` — $`R_G` is
   symmetric in its three arguments.
-* `Complex.carlsonRG_ofReal_mul` — homogeneity of degree `1/2` under positive real
+* {forward}`Complex.carlsonRG_ofReal_mul` — homogeneity of degree $`1/2` under positive real
   scaling.
-* `Complex.carlsonRG_self` — the diagonal value `R_G(x, x, x) = x^(1/2)`.
-* `Complex.carlsonRG_zero_zero_eq_mul_carlsonRF`, `Complex.carlsonRG_zero_zero` — the degenerate
-  value `R_G(0, 0, z) = z^(1/2) / 2` (DLMF 19.20.4).
-* `Complex.two_mul_carlsonRG_eq` — reduction of `2 R_G(x, y, z)` to `R_F` and `R_D`
+* {forward}`Complex.carlsonRG_self` — the diagonal value $`R_G(x, x, x) = x^{1/2}`.
+* {forward}`Complex.carlsonRG_zero_zero_eq_mul_carlsonRF`, {forward}`Complex.carlsonRG_zero_zero` —
+  the degenerate value $`R_G(0, 0, z) = z^{1/2} / 2` (DLMF 19.20.4).
+* {forward}`Complex.two_mul_carlsonRG_eq` — reduction of $`2 R_G(x, y, z)` to $`R_F` and $`R_D`
   (DLMF 19.21.10).
-* `Complex.carlsonRG_pos` — `R_G` is a positive real number at nonnegative real
+* {forward}`Complex.carlsonRG_pos` — $`R_G` is a positive real number at nonnegative real
   arguments, not all zero.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §19.16, §19.20, and §19.21,
-  <https://dlmf.nist.gov/19.16>.
-* B. C. Carlson, *Special Functions of Applied Mathematics*, Academic Press, 1977, Chapter 9.
-* B. C. Carlson, Numerical computation of real or complex elliptic integrals, *Numer. Algorithms*
+* NIST _Digital Library of Mathematical Functions_, §19.16, §19.20, and §19.21,
+  {url}`https://dlmf.nist.gov/19.16`.
+* B. C. Carlson, _Special Functions of Applied Mathematics_, Academic Press, 1977, Chapter 9.
+* B. C. Carlson, Numerical computation of real or complex elliptic integrals, _Numer. Algorithms_
   10 (1995), 13–26.
 
-B. Braams' `lean-codes` (<https://github.com/bjbraams/lean-codes>) formalizes Carlson's book,
-including `R_G` and `Carlson.two_mul_RG_eq` (`Carlson/Functions/RG.lean`), on top of Carlson's
-general `R`-function, a Dirichlet average over a simplex. This file instead works directly from the
+B. Braams' [lean-codes](https://github.com/bjbraams/lean-codes)
+({url}`https://github.com/bjbraams/lean-codes`) formalizes Carlson's book, including $`R_G` and the
+source's reduction lemma for $`2 R_G` (in the file Carlson/Functions/RG.lean), on top of Carlson's
+general $`R`-function, a Dirichlet average over a simplex. This file instead works directly from the
 integral definition above and is not ported from it.
 -/
 
@@ -71,15 +75,15 @@ open scoped ComplexOrder
 
 namespace Complex
 
-/-- The integrand of Carlson's `R_G` (DLMF 19.16.3) at `t`:
-`(t + x)^(-1/2) (t + y)^(-1/2) (t + z)^(-1/2) (x / (t + x) + y / (t + y) + z / (t + z)) t`,
+/-- The integrand of Carlson's $`R_G` (DLMF 19.16.3) at {lean}`t`:
+$`(t + x)^{-1/2} (t + y)^{-1/2} (t + z)^{-1/2} (x / (t + x) + y / (t + y) + z / (t + z)) t`,
 with principal complex powers of each factor. -/
 noncomputable def carlsonRGIntegrand (x y z : ℂ) (t : ℝ) : ℂ :=
   ((t : ℂ) + x) ^ (-(1 / 2) : ℂ) * ((t : ℂ) + y) ^ (-(1 / 2) : ℂ) *
     ((t : ℂ) + z) ^ (-(1 / 2) : ℂ) *
       (x / ((t : ℂ) + x) + y / ((t : ℂ) + y) + z / ((t : ℂ) + z)) * t
 
-/-- The explicit formula for `carlsonRGIntegrand`. -/
+/-- The explicit formula for {name}`carlsonRGIntegrand`. -/
 theorem carlsonRGIntegrand_def (x y z : ℂ) (t : ℝ) :
     carlsonRGIntegrand x y z t =
       ((t : ℂ) + x) ^ (-(1 / 2) : ℂ) * ((t : ℂ) + y) ^ (-(1 / 2) : ℂ) *
@@ -87,25 +91,27 @@ theorem carlsonRGIntegrand_def (x y z : ℂ) (t : ℝ) :
           (x / ((t : ℂ) + x) + y / ((t : ℂ) + y) + z / ((t : ℂ) + z)) * t :=
   (rfl)
 
-/-- **Carlson's completely symmetric elliptic integral of the second kind** (DLMF 19.16.3):
-`R_G(x, y, z) = ¼ ∫₀^∞ (t + x)^(-1/2) (t + y)^(-1/2) (t + z)^(-1/2)
-(x / (t + x) + y / (t + y) + z / (t + z)) t dt`, the integral of `carlsonRGIntegrand`.
+/-- *Carlson's completely symmetric elliptic integral of the second kind* (DLMF 19.16.3):
+$`R_G(x, y, z) = \frac{1}{4} \int_0^\infty (t + x)^{-1/2} (t + y)^{-1/2} (t + z)^{-1/2} \left(\frac{x}{t + x} + \frac{y}{t + y} + \frac{z}{t + z}\right) t \, dt`,
+the integral of {name}`carlsonRGIntegrand`.
 
-The integral converges when `x, y, z ∈ slitPlane ∪ {0}` (`integrableOn_carlsonRGIntegrand`);
-wherever the integral fails to converge, the value is a totalized junk value. -/
+The integral converges when {lean}`x ∈ slitPlane ∪ {0}`, {lean}`y ∈ slitPlane ∪ {0}` and
+{lean}`z ∈ slitPlane ∪ {0}` ({forward}`integrableOn_carlsonRGIntegrand`); wherever the integral
+fails to converge, the value is a totalized junk value. -/
 noncomputable def carlsonRG (x y z : ℂ) : ℂ :=
   (1 / 4 : ℂ) * ∫ t in Ioi (0 : ℝ), carlsonRGIntegrand x y z t
 
-/-- The defining integral of `carlsonRG`. -/
+/-- The defining integral of {name}`carlsonRG`. -/
 theorem carlsonRG_def (x y z : ℂ) :
     carlsonRG x y z = (1 / 4 : ℂ) * ∫ t in Ioi (0 : ℝ), carlsonRGIntegrand x y z t :=
   (rfl)
 
 /-! ### Convergence -/
 
-/-- One symmetric summand of the integrand of `carlsonRG` is integrable on `(0, ∞)` when its
-numerator argument `u` lies in `slitPlane`: it is `u (t + u)^(-3/2) (t + v)^(-1/2) (t + w)^(-1/2) t
-= O((1 + t)^(-3/2))` on `(0, ∞)`, since `(t + v)^(-1/2) (t + w)^(-1/2) t = O(1)`. -/
+/-- One symmetric summand of the integrand of {name}`carlsonRG` is integrable on $`(0, \infty)` when
+its numerator argument {lean}`u` lies in {name}`slitPlane`: it is
+$`u (t + u)^{-3/2} (t + v)^{-1/2} (t + w)^{-1/2} t = O((1 + t)^{-3/2})` on $`(0, \infty)`, since
+$`(t + v)^{-1/2} (t + w)^{-1/2} t = O(1)`. -/
 private theorem integrableOn_summand_of_mem_slitPlane {u v w : ℂ} (hu : u ∈ slitPlane)
     (hv : v ∈ slitPlane ∪ {0}) (hw : w ∈ slitPlane ∪ {0}) :
     IntegrableOn (fun t : ℝ => ((t : ℂ) + u) ^ (-(1 / 2) : ℂ) *
@@ -154,8 +160,9 @@ private theorem integrableOn_summand_of_mem_slitPlane {u v w : ℂ} (hu : u ∈ 
         rw [ht_cancel]
         norm_num
 
-/-- **Convergence of `R_G`.** The integrand of `carlsonRG x y z` is integrable on `(0, ∞)`
-whenever `x, y, z ∈ slitPlane ∪ {0}`, including when two or all three arguments vanish. -/
+/-- *Convergence of $`R_G`.* The integrand of {lean}`carlsonRG x y z` is integrable on
+$`(0, \infty)` whenever {lean}`x ∈ slitPlane ∪ {0}`, {lean}`y ∈ slitPlane ∪ {0}` and
+{lean}`z ∈ slitPlane ∪ {0}`, including when two or all three arguments vanish. -/
 theorem integrableOn_carlsonRGIntegrand {x y z : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane ∪ {0}) (hz : z ∈ slitPlane ∪ {0}) :
     IntegrableOn (carlsonRGIntegrand x y z) (Ioi 0) := by
@@ -178,33 +185,33 @@ theorem integrableOn_carlsonRGIntegrand {x y z : ℂ} (hx : x ∈ slitPlane ∪ 
 
 /-! ### Symmetry -/
 
-/-- The integrand of `R_G` is symmetric in its first two arguments. -/
+/-- The integrand of $`R_G` is symmetric in its first two arguments. -/
 theorem carlsonRGIntegrand_comm_left (x y z : ℂ) :
     carlsonRGIntegrand x y z = carlsonRGIntegrand y x z := by
   funext t
   simp only [carlsonRGIntegrand]
   ring
 
-/-- The integrand of `R_G` is symmetric in its second and third arguments. -/
+/-- The integrand of $`R_G` is symmetric in its second and third arguments. -/
 theorem carlsonRGIntegrand_comm_right (x y z : ℂ) :
     carlsonRGIntegrand x y z = carlsonRGIntegrand x z y := by
   funext t
   simp only [carlsonRGIntegrand]
   ring
 
-/-- `R_G` is symmetric in its first two arguments. -/
+/-- $`R_G` is symmetric in its first two arguments. -/
 theorem carlsonRG_comm_left (x y z : ℂ) : carlsonRG x y z = carlsonRG y x z := by
   rw [carlsonRG_def, carlsonRG_def, carlsonRGIntegrand_comm_left]
 
-/-- `R_G` is symmetric in its second and third arguments. Together with `carlsonRG_comm_left`,
-`R_G` is symmetric in all three arguments. -/
+/-- $`R_G` is symmetric in its second and third arguments. Together with
+{name}`carlsonRG_comm_left`, $`R_G` is symmetric in all three arguments. -/
 theorem carlsonRG_comm_right (x y z : ℂ) : carlsonRG x y z = carlsonRG x z y := by
   rw [carlsonRG_def, carlsonRG_def, carlsonRGIntegrand_comm_right]
 
 /-! ### Homogeneity -/
 
-/-- **Homogeneity of `R_G`.** For real `l > 0`, `R_G(l x, l y, l z) = l^(1/2) R_G(x, y, z)`.
-No hypothesis on `x, y, z` is needed: the substitution `t = l s` identifies the two integrals
+/-- *Homogeneity of $`R_G`.* For real $`l > 0`, $`R_G(l x, l y, l z) = l^{1/2} R_G(x, y, z)`.
+No hypothesis on $`x, y, z` is needed: the substitution $`t = l s` identifies the two integrals
 whether or not they converge. -/
 theorem carlsonRG_ofReal_mul {l : ℝ} (hl : 0 < l) (x y z : ℂ) :
     carlsonRG (l * x) (l * y) (l * z) = (l : ℂ) ^ (1 / 2 : ℂ) * carlsonRG x y z := by
@@ -233,7 +240,7 @@ theorem carlsonRG_ofReal_mul {l : ℝ} (hl : 0 < l) (x y z : ℂ) :
 
 /-! ### Diagonal value -/
 
-/-- **The diagonal value of `R_G`**: `R_G(x, x, x) = x^(1/2)` for `x` in the slit plane. -/
+/-- *The diagonal value of $`R_G`*: $`R_G(x, x, x) = x^{1/2}` for {lean}`x` in the slit plane. -/
 @[simp]
 theorem carlsonRG_self {x : ℂ} (hx : x ∈ slitPlane) : carlsonRG x x x = x ^ (1 / 2 : ℂ) := by
   have hmem (t : ℝ) (ht : 0 ≤ t) : (t : ℂ) + x ∈ slitPlane :=
@@ -303,7 +310,8 @@ private theorem carlsonRGIntegrand_zero_zero_eq (z : ℂ) {t : ℝ} (ht : t ∈ 
     ← cpow_neg_half_mul_self ((t : ℂ) + z)]
   linear_combination (z * (((t : ℂ) + z) ^ (-(1 / 2) : ℂ)) ^ 3) * inv_mul_cancel₀ ht0
 
-/-- At two zero arguments, `R_G(0, 0, z)` reduces to `(z / 2) R_F(z, z, z)` for every `z : ℂ`. -/
+/-- At two zero arguments, $`R_G(0, 0, z)` reduces to $`(z / 2) R_F(z, z, z)` for every
+$`z : \mathbb{C}`. -/
 theorem carlsonRG_zero_zero_eq_mul_carlsonRF (z : ℂ) :
     carlsonRG 0 0 z = z / 2 * carlsonRF z z z := by
   rw [carlsonRG_def, carlsonRF_def,
@@ -311,8 +319,8 @@ theorem carlsonRG_zero_zero_eq_mul_carlsonRF (z : ℂ) :
     integral_const_mul]
   ring
 
-/-- **Convergence of `R_G` with two zero arguments.** For `z ∈ slitPlane ∪ {0}`, the integrand of
-`carlsonRG 0 0 z` is integrable on `(0, ∞)`. -/
+/-- *Convergence of $`R_G` with two zero arguments.* For {lean}`z ∈ slitPlane ∪ {0}`, the integrand
+of {lean}`carlsonRG 0 0 z` is integrable on $`(0, \infty)`. -/
 theorem integrableOn_carlsonRGIntegrand_zero_zero {z : ℂ} (hz : z ∈ slitPlane ∪ {0}) :
     IntegrableOn (carlsonRGIntegrand 0 0 z) (Ioi 0) := by
   refine IntegrableOn.congr_fun ?_ (fun _ ht => (carlsonRGIntegrand_zero_zero_eq z ht).symm)
@@ -321,8 +329,8 @@ theorem integrableOn_carlsonRGIntegrand_zero_zero {z : ℂ} (hz : z ∈ slitPlan
   · exact (integrableOn_carlsonRF_integrand (Or.inl hz) hz hz).const_mul z
   · simp [mem_singleton_iff.mp hz]
 
-/-- **Two-zero value of `R_G`** (DLMF 19.20.4): `R_G(0, 0, z) = z^(1/2) / 2` for
-`z ∈ slitPlane ∪ {0}`. -/
+/-- *Two-zero value of $`R_G`* (DLMF 19.20.4): $`R_G(0, 0, z) = z^{1/2} / 2` for
+{lean}`z ∈ slitPlane ∪ {0}`. -/
 theorem carlsonRG_zero_zero {z : ℂ} (hz : z ∈ slitPlane ∪ {0}) :
     carlsonRG 0 0 z = z ^ (1 / 2 : ℂ) / 2 := by
   rw [carlsonRG_zero_zero_eq_mul_carlsonRF]
@@ -331,21 +339,21 @@ theorem carlsonRG_zero_zero {z : ℂ} (hz : z ∈ slitPlane ∪ {0}) :
     ring
   · simp [mem_singleton_iff.mp hz]
 
-/-- `simp` form of `carlsonRG_zero_zero` for `z ∈ slitPlane`. -/
+/-- {tactic}`simp` form of {name}`carlsonRG_zero_zero` for {lean}`z ∈ slitPlane`. -/
 @[simp]
 theorem carlsonRG_zero_zero_of_mem_slitPlane {z : ℂ} (hz : z ∈ slitPlane) :
     carlsonRG 0 0 z = z ^ (1 / 2 : ℂ) / 2 :=
   carlsonRG_zero_zero (Or.inl hz)
 
-/-- At the origin, `R_G(0, 0, 0) = 0`. -/
+/-- At the origin, $`R_G(0, 0, 0) = 0`. -/
 @[simp]
 theorem carlsonRG_zero_zero_zero : carlsonRG 0 0 0 = 0 := by
   simp [carlsonRG_zero_zero (Or.inr rfl)]
 
-/-! ### Reduction to `R_F` and `R_D` -/
+/-! ### Reduction to $`R_F` and $`R_D` -/
 
-/-- Antiderivative on `(0, ∞)` for the linear combination of the `R_G`, `R_F`, and `R_D`
-integrands in `two_mul_carlsonRG_eq`. -/
+/-- Antiderivative on $`(0, \infty)` for the linear combination of the $`R_G`, $`R_F`, and $`R_D`
+integrands in {forward}`two_mul_carlsonRG_eq`. -/
 private noncomputable def carlsonRGPrimitive (x y z : ℂ) (t : ℝ) : ℂ :=
   -(((x + y) * (t : ℂ) + x * y) * ((t : ℂ) + x) ^ (-(1 / 2) : ℂ) *
     ((t : ℂ) + y) ^ (-(1 / 2) : ℂ) * ((t : ℂ) + z) ^ (-(1 / 2) : ℂ))
@@ -460,11 +468,11 @@ private theorem hasDerivAt_carlsonRGPrimitive {x y z : ℂ} (hx : x ∈ slitPlan
       (1 / 2 * x * ux * uy * uz) * huy -
       (1 / 2 * (x + y - z) * ux * uy * uz) * huz
 
-/-- **Reduction of `R_G` to `R_F` and `R_D`** (DLMF 19.21.10): for `x ∈ slitPlane ∪ {0}` and
-`y, z ∈ slitPlane`,
-`2 R_G(x, y, z) = z R_F(x, y, z) - ((x - z)(y - z) / 3) R_D(x, y, z) + x^(1/2) y^(1/2) z^(-1/2)`.
-By symmetry of `R_G`, `R_F`, and `R_D` in `(x, y)`, either of `x` and `y` may vanish, while `z`
-must lie in `slitPlane`. -/
+/-- *Reduction of $`R_G` to $`R_F` and $`R_D`* (DLMF 19.21.10): for {lean}`x ∈ slitPlane ∪ {0}` and
+$`y, z \in \operatorname{slitPlane}`,
+$`2 R_G(x, y, z) = z R_F(x, y, z) - ((x - z)(y - z) / 3) R_D(x, y, z) + x^{1/2} y^{1/2} z^{-1/2}`.
+By symmetry of $`R_G`, $`R_F`, and $`R_D` in $`(x, y)`, either of {lean}`x` and {lean}`y` may
+vanish, while {lean}`z` must lie in {name}`slitPlane`. -/
 theorem two_mul_carlsonRG_eq {x y z : ℂ} (hx : x ∈ slitPlane ∪ {0})
     (hy : y ∈ slitPlane) (hz : z ∈ slitPlane) :
     2 * carlsonRG x y z =
@@ -489,9 +497,9 @@ theorem two_mul_carlsonRG_eq {x y z : ℂ} (hx : x ∈ slitPlane ∪ {0})
 
 /-! ### Real arguments -/
 
-/-- **`R_G` is positive at real arguments**: for real `x, y ≥ 0` and `z > 0`, `R_G(x, y, z)` is a
-positive real number (in the order `ComplexOrder`, so its imaginary part is `0`). By symmetry,
-up to two of the three arguments may vanish. -/
+/-- *$`R_G` is positive at real arguments*: for real $`x, y \ge 0` and $`z > 0`, $`R_G(x, y, z)` is
+a positive real number (in the order {name}`Complex.partialOrder` (scoped in ComplexOrder), so its
+imaginary part is $`0`). By symmetry, up to two of the three arguments may vanish. -/
 theorem carlsonRG_pos {x y z : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 < z) :
     0 < carlsonRG x y z := by
   set f : ℝ → ℝ := fun t => (t + x) ^ (-(1 / 2) : ℝ) * (t + y) ^ (-(1 / 2) : ℝ) *

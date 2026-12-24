@@ -9,72 +9,80 @@ public import TauCeti.Analysis.SpecialFunctions.Elliptic.Function
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.Legendre
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.Sigma
 public import Mathlib.Analysis.Meromorphic.Divisor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weil pairing functions of a complex torus
 
-Let `Λ` be the lattice of a period pair `L`, `N` a positive integer and `l ∈ Λ`, so that
-`t = l / N` is an `N`-torsion point of `ℂ / Λ`. The **Weil pairing function** of the
-representative `l` is
+Let $`\Lambda` be the lattice of a period pair $`L`, $`N` a positive integer and $`l \in \Lambda`,
+so that $`t = l / N` is an $`N`-torsion point of $`\mathbb{C} / \Lambda`. The *Weil pairing
+function* of the representative $`l` is
 
-  `g(z) = exp(η(l) z) σ(N z - t) / σ(N z)`
+  $`g(z) = \exp(\eta(l) z) \sigma(N z - t) / \sigma(N z)`
 
-(`PeriodPair.weilPairingFunction`), with `σ` the Weierstrass sigma function and `η` the
-quasi-period map.
-It depends on `l`, not only on `t`: replacing `l` by `l + N m` with `m ∈ Λ` multiplies it by a
-nonzero constant, so the torsion point `t` determines it only up to a nonzero scalar, and its
-translation multipliers below do not depend on the choice of `l`.
-It is an elliptic function for `Λ` (`PeriodPair.isEllipticFunction_weilPairingFunction`) whose
-divisor is `[N]^*(t) - [N]^*(0)` (`PeriodPair.divisor_weilPairingFunction`): if `t ∉ Λ`, it has a
-simple zero at each `z` with `N z ≡ t` and a simple pole at each `z` with `N z ≡ 0` modulo `Λ`,
-while if `t ∈ Λ` the two cancel and its order is `0` everywhere. So it is an analytic model of the
-function `g_T` in the divisor definition `e_N(S, T) = τ_S^* g_T / g_T` of the Weil pairing
-(Silverman III.8), for `T = t`.
+({forward}`PeriodPair.weilPairingFunction`), with $`\sigma` the Weierstrass sigma function and
+$`\eta` the quasi-period map. It depends on $`l`, not only on $`t`: replacing $`l` by $`l + N m`
+with $`m \in \Lambda` multiplies it by a nonzero constant, so the torsion point $`t` determines it
+only up to a nonzero scalar, and its translation multipliers below do not depend on the choice of
+$`l`. It is an elliptic function for $`\Lambda`
+({forward}`PeriodPair.isEllipticFunction_weilPairingFunction`) whose divisor is
+$`[N]^*(t) - [N]^*(0)` ({forward}`PeriodPair.divisor_weilPairingFunction`): if $`t \notin \Lambda`,
+it has a simple zero at each $`z` with $`N z \equiv t` and a simple pole at each $`z` with
+$`N z \equiv 0` modulo $`\Lambda`, while if $`t \in \Lambda` the two cancel and its order is $`0`
+everywhere. So it is an analytic model of the function $`g_T` in the divisor definition
+$`e_N(S, T) = \tau_S^* g_T / g_T` of the Weil pairing (Silverman III.8), for $`T = t`.
 
-Translating by the `N`-torsion point `s = m / N` multiplies `g` by a constant
-(`PeriodPair.weilPairingFunction_add_div`):
+Translating by the $`N`-torsion point $`s = m / N` multiplies $`g` by a constant
+({forward}`PeriodPair.weilPairingFunction_add_div`):
 
-  `g(z + m / N) = exp((η(l) m - η(m) l) / N) g(z)`.
+  $`g(z + m / N) = \exp((\eta(l) m - \eta(m) l) / N) g(z)`.
 
-The exponent is computed by Legendre's relation. In the coordinates `l = c ω₁ + d ω₂` and
-`m = a ω₁ + b ω₂` the numerator is `-(a d - b c) (η(ω₁) ω₂ - η(ω₂) ω₁)`
-(`PeriodPair.quasiPeriod_mul_sub_quasiPeriod_mul` in `Weierstrass/Legendre.lean`), so for
-`Im(ω₂ / ω₁) > 0` the multiplier is `exp(-2π i (a d - b c) / N)`
-(`PeriodPair.weilPairingFunction_add_div_of_im_pos`), and the opposite orientation inverts it. For
-`m ∈ N Λ`, that is for translation by a lattice vector, the multiplier is `1`, which is how `g` is
-`Λ`-periodic. On the lattice `ℤ τ + ℤ` of a point of the upper half-plane, translating the Weil
-pairing function of `1 / N` by `τ / N` multiplies it by `ζ_N = exp(2π i / N)`, and translating
-that of `τ / N` by `1 / N` multiplies it by `ζ_N⁻¹`
-(`UpperHalfPlane.weilPairingFunction_periodPair_add_coe_div_of_coe_eq_one`,
-`UpperHalfPlane.weilPairingFunction_periodPair_add_one_div_of_coe_eq_coe`).
+The exponent is computed by Legendre's relation. In the coordinates $`l = c \omega_1 + d \omega_2`
+and $`m = a \omega_1 + b \omega_2` the numerator is
+$`-(a d - b c) (\eta(\omega_1) \omega_2 - \eta(\omega_2) \omega_1)`
+({name}`PeriodPair.quasiPeriod_mul_sub_quasiPeriod_mul` in
+{module}`TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.Legendre`), so for
+$`\operatorname{Im}(\omega_2 / \omega_1) > 0` the multiplier is $`\exp(-2\pi i (a d - b c) / N)`
+({forward}`PeriodPair.weilPairingFunction_add_div_of_im_pos`), and the opposite orientation inverts
+it. For $`m \in N \Lambda`, that is for translation by a lattice vector, the multiplier is $`1`,
+which is how $`g` is $`\Lambda`-periodic. On the lattice $`\mathbb{Z} \tau + \mathbb{Z}` of a point
+of the upper half-plane, translating the Weil pairing function of $`1 / N` by $`\tau / N` multiplies
+it by $`\zeta_N = \exp(2\pi i / N)`, and translating that of $`\tau / N` by $`1 / N` multiplies it
+by $`\zeta_N^{-1}`
+({forward}`UpperHalfPlane.weilPairingFunction_periodPair_add_coe_div_of_coe_eq_one`,
+{forward}`UpperHalfPlane.weilPairingFunction_periodPair_add_one_div_of_coe_eq_coe`).
 
 ## Main definitions
 
-* `PeriodPair.weilPairingFunction`: the Weil pairing function
-  `exp(η(l) z) σ(N z - l / N) / σ(N z)`.
+* {forward}`PeriodPair.weilPairingFunction`: the Weil pairing function
+  $`\exp(\eta(l) z) \sigma(N z - l / N) / \sigma(N z)`.
 
 ## Main results
 
-* `PeriodPair.weilPairingFunction_add_div`: the multiplier of `g` under translation by `m / N`.
-* `PeriodPair.weilPairingFunction_add_coe`, `PeriodPair.isEllipticFunction_weilPairingFunction`:
-  `g` is elliptic for `Λ`.
-* `PeriodPair.meromorphicOrderAt_weilPairingFunction`, `PeriodPair.divisor_weilPairingFunction`:
-  the divisor of `g` is `[N]^*(l / N) - [N]^*(0)`.
-* `PeriodPair.weilPairingFunction_add_div_of_im_pos`,
-  `PeriodPair.weilPairingFunction_add_div_of_im_neg`: the multiplier in the coordinates of the
-  periods, `exp(∓2π i (a d - b c) / N)`.
-* `UpperHalfPlane.weilPairingFunction_periodPair_add_div`: the multiplier on `ℤ τ + ℤ` for the
-  frame `(τ, 1)`, `exp(2π i (a d - b c) / N)`.
-* `UpperHalfPlane.weilPairingFunction_periodPair_add_coe_div_of_coe_eq_one`,
-  `UpperHalfPlane.weilPairingFunction_periodPair_add_one_div_of_coe_eq_coe`: the standard frame
-  values `ζ_N` and `ζ_N⁻¹`.
+* {forward}`PeriodPair.weilPairingFunction_add_div`: the multiplier of $`g` under translation by
+  $`m / N`.
+* {forward}`PeriodPair.weilPairingFunction_add_coe`,
+  {forward}`PeriodPair.isEllipticFunction_weilPairingFunction`: $`g` is elliptic for $`\Lambda`.
+* {forward}`PeriodPair.meromorphicOrderAt_weilPairingFunction`,
+  {forward}`PeriodPair.divisor_weilPairingFunction`: the divisor of $`g` is
+  $`[N]^*(l / N) - [N]^*(0)`.
+* {forward}`PeriodPair.weilPairingFunction_add_div_of_im_pos`,
+  {forward}`PeriodPair.weilPairingFunction_add_div_of_im_neg`: the multiplier in the coordinates of
+  the periods, $`\exp(\mp 2\pi i (a d - b c) / N)`.
+* {forward}`UpperHalfPlane.weilPairingFunction_periodPair_add_div`: the multiplier on
+  $`\mathbb{Z} \tau + \mathbb{Z}` for the frame $`(\tau, 1)`, $`\exp(2\pi i (a d - b c) / N)`.
+* {forward}`UpperHalfPlane.weilPairingFunction_periodPair_add_coe_div_of_coe_eq_one`,
+  {forward}`UpperHalfPlane.weilPairingFunction_periodPair_add_one_div_of_coe_eq_coe`: the standard
+  frame values $`\zeta_N` and $`\zeta_N^{-1}`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.8.
-* B. Conrad, *Modular curves and their analytic families* (course notes, Stanford Math 248B),
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.8.
+* B. Conrad, _Modular curves and their analytic families_ (course notes, Stanford Math 248B),
   Proposition 7.16 and its proof, for the analytic computation of the Weil pairing.
-* NIST DLMF, §23.2, for the quasi-periodicity of `σ`.
+* NIST DLMF, §23.2, for the quasi-periodicity of $`\sigma`.
 -/
 
 public section
@@ -88,12 +96,13 @@ variable (L : PeriodPair)
 
 /-! ### The Weil pairing function -/
 
-/-- The **Weil pairing function** `g(z) = exp(η(l) z) σ(N z - l / N) / σ(N z)` of the
-representative `l ∈ Λ` of the `N`-torsion point `l / N` of `ℂ / Λ`; that point determines it only up
-to a nonzero scalar. It is elliptic, with divisor `[N]^*(l / N) - [N]^*(0)`
-(`PeriodPair.divisor_weilPairingFunction`), and translation by an `N`-torsion point multiplies it
-by the constant of `PeriodPair.weilPairingFunction_add_div`. Where `σ(N z) = 0` its value is `0`
-by the convention `x / 0 = 0`; these points are poles unless `l / N ∈ Λ`. -/
+/-- The *Weil pairing function* $`g(z) = \exp(\eta(l) z) \sigma(N z - l / N) / \sigma(N z)` of the
+representative $`l \in \Lambda` of the {lean}`N`-torsion point $`l / N` of $`\mathbb{C} / \Lambda`;
+that point determines it only up to a nonzero scalar. It is elliptic, with divisor
+$`[N]^*(l / N) - [N]^*(0)` ({forward}`PeriodPair.divisor_weilPairingFunction`), and translation by
+an {lean}`N`-torsion point multiplies it by the constant of
+{forward}`PeriodPair.weilPairingFunction_add_div`. Where $`\sigma(N z) = 0` its value is $`0` by the
+convention $`x / 0 = 0`; these points are poles unless $`l / N \in \Lambda`. -/
 noncomputable def weilPairingFunction (N : ℕ) (l : L.lattice) (z : ℂ) : ℂ :=
   cexp (L.quasiPeriod l * z) * L.weierstrassSigma (N * z - l / N) / L.weierstrassSigma (N * z)
 
@@ -103,16 +112,17 @@ theorem weilPairingFunction_def (N : ℕ) (l : L.lattice) (z : ℂ) :
         L.weierstrassSigma (N * z) :=
   (rfl)
 
-/-- For `N = 0` the Weil pairing function is identically `0`, as `σ(0) = 0`. -/
+/-- For $`N = 0` the Weil pairing function is identically $`0`, as $`\sigma(0) = 0`. -/
 @[simp]
 theorem weilPairingFunction_zero (l : L.lattice) : L.weilPairingFunction 0 l = 0 := by
   ext z
   simp [weilPairingFunction_def]
 
-/-- **Translation of the Weil pairing function by an `N`-torsion point**: for `l, m ∈ Λ`,
-`g(z + m / N) = exp((η(l) m - η(m) l) / N) g(z)`, where `g` is the Weil pairing function of
-`l / N`. The multiplier is the quotient `τ_S^* g_T / g_T` of the divisor definition of the Weil
-pairing `e_N(S, T)`, for `S = m / N` and `T = l / N`, computed with the analytic `g_T`. -/
+/-- *Translation of the Weil pairing function by an {lean}`N`-torsion point*: for
+$`l, m \in \Lambda`, $`g(z + m / N) = \exp((\eta(l) m - \eta(m) l) / N) g(z)`, where $`g` is the
+Weil pairing function of $`l / N`. The multiplier is the quotient $`\tau_S^* g_T / g_T` of the
+divisor definition of the Weil pairing $`e_N(S, T)`, for $`S = m / N` and $`T = l / N`, computed
+with the analytic $`g_T`. -/
 theorem weilPairingFunction_add_div (N : ℕ) (l m : L.lattice) (z : ℂ) :
     L.weilPairingFunction N l (z + m / N) =
       cexp ((L.quasiPeriod l * m - L.quasiPeriod m * l) / N) * L.weilPairingFunction N l z := by
@@ -143,7 +153,7 @@ theorem weilPairingFunction_add_div (N : ℕ) (l m : L.lattice) (z : ℂ) :
   rw [← mul_div_assoc, div_eq_div_iff hd h0]
   linear_combination s * L.weierstrassSigma (N * z - l / N) * L.weierstrassSigma (N * z) * key
 
-/-- **The Weil pairing function is `Λ`-periodic**: `g(z + m) = g(z)` for `m ∈ Λ`. -/
+/-- *The Weil pairing function is $`\Lambda`-periodic*: $`g(z + m) = g(z)` for $`m \in \Lambda`. -/
 @[simp]
 theorem weilPairingFunction_add_coe (N : ℕ) (l m : L.lattice) (z : ℂ) :
     L.weilPairingFunction N l (z + m) = L.weilPairingFunction N l z := by
@@ -159,7 +169,7 @@ theorem weilPairingFunction_add_coe (N : ℕ) (l m : L.lattice) (z : ℂ) :
     L.exp_quasiPeriod_mul_sub_quasiPeriod_mul, one_mul] at h
   exact h
 
-/-- The Weil pairing function is meromorphic on `ℂ`. -/
+/-- The Weil pairing function is meromorphic on $`\mathbb{C}`. -/
 theorem meromorphic_weilPairingFunction (N : ℕ) (l : L.lattice) :
     Meromorphic (L.weilPairingFunction N l) := by
   intro z
@@ -170,7 +180,7 @@ theorem meromorphic_weilPairingFunction (N : ℕ) (l : L.lattice) :
   exact hnum.meromorphicAt.div
     (by simpa using (L.analyticAt_weierstrassSigma_mul_add N 0 z).meromorphicAt)
 
-/-- **The Weil pairing function is an elliptic function** for `Λ`. -/
+/-- *The Weil pairing function is an elliptic function* for $`\Lambda`. -/
 theorem isEllipticFunction_weilPairingFunction (N : ℕ) (l : L.lattice) :
     L.IsEllipticFunction (L.weilPairingFunction N l) :=
   ⟨L.meromorphic_weilPairingFunction N l, fun m hm z ↦ L.weilPairingFunction_add_coe N l ⟨m, hm⟩ z⟩
@@ -178,8 +188,9 @@ theorem isEllipticFunction_weilPairingFunction (N : ℕ) (l : L.lattice) :
 /-! ### The divisor -/
 
 open scoped Classical in
-/-- **The order of the Weil pairing function** at `z` is `1` if `N z ≡ l / N` and `-1` if
-`N z ≡ 0` modulo `Λ`, and `0` otherwise; when `l / N ∈ Λ` the two cases cancel. -/
+/-- *The order of the Weil pairing function* at {lean}`z` is $`1` if $`N z \equiv l / N` and $`-1`
+if $`N z \equiv 0` modulo $`\Lambda`, and $`0` otherwise; when $`l / N \in \Lambda` the two cases
+cancel. -/
 theorem meromorphicOrderAt_weilPairingFunction (N : ℕ) [NeZero N] (l : L.lattice) (z : ℂ) :
     meromorphicOrderAt (L.weilPairingFunction N l) z =
       ((if N * z - l / N ∈ L.lattice then 1 else 0) -
@@ -209,8 +220,8 @@ theorem meromorphicOrderAt_weilPairingFunction (N : ℕ) [NeZero N] (l : L.latti
   split_ifs <;> simp
 
 open scoped Classical in
-/-- **The divisor of the Weil pairing function** is `[N]^*(l / N) - [N]^*(0)`: its value at `z` is
-the indicator of `N z ≡ l / N` minus the indicator of `N z ≡ 0` modulo `Λ`. -/
+/-- *The divisor of the Weil pairing function* is $`[N]^*(l / N) - [N]^*(0)`: its value at {lean}`z`
+is the indicator of $`N z \equiv l / N` minus the indicator of $`N z \equiv 0` modulo $`\Lambda`. -/
 theorem divisor_weilPairingFunction (N : ℕ) [NeZero N] (l : L.lattice) (z : ℂ) :
     MeromorphicOn.divisor (L.weilPairingFunction N l) Set.univ z =
       (if N * z - l / N ∈ L.lattice then 1 else 0) - (if N * z ∈ L.lattice then 1 else 0) := by
@@ -220,9 +231,10 @@ theorem divisor_weilPairingFunction (N : ℕ) [NeZero N] (l : L.lattice) (z : �
 
 /-! ### The multiplier in coordinates -/
 
-/-- **The Weil pairing multiplier in coordinates**, positive orientation: if `Im(ω₂ / ω₁) > 0`,
-`m = a ω₁ + b ω₂` and `l = c ω₁ + d ω₂`, then translating the Weil pairing function of `l / N`
-by `m / N` multiplies it by `exp(-2π i (a d - b c) / N)`. -/
+/-- *The Weil pairing multiplier in coordinates*, positive orientation: if
+$`\operatorname{Im}(\omega_2 / \omega_1) > 0`, $`m = a \omega_1 + b \omega_2` and
+$`l = c \omega_1 + d \omega_2`, then translating the Weil pairing function of $`l / N` by $`m / N`
+multiplies it by $`\exp(-2\pi i (a d - b c) / N)`. -/
 theorem weilPairingFunction_add_div_of_im_pos (h : 0 < (L.ω₂ / L.ω₁).im) (N : ℕ)
     (l m : L.lattice) {a b c d : ℤ} (hm : a * L.ω₁ + b * L.ω₂ = m) (hl : c * L.ω₁ + d * L.ω₂ = l)
     (z : ℂ) :
@@ -233,9 +245,10 @@ theorem weilPairingFunction_add_div_of_im_pos (h : 0 < (L.ω₂ / L.ω₁).im) (
   congr 2
   ring
 
-/-- **The Weil pairing multiplier in coordinates**, negative orientation: if `Im(ω₂ / ω₁) < 0`,
-`m = a ω₁ + b ω₂` and `l = c ω₁ + d ω₂`, then translating the Weil pairing function of `l / N`
-by `m / N` multiplies it by `exp(2π i (a d - b c) / N)`. -/
+/-- *The Weil pairing multiplier in coordinates*, negative orientation: if
+$`\operatorname{Im}(\omega_2 / \omega_1) < 0`, $`m = a \omega_1 + b \omega_2` and
+$`l = c \omega_1 + d \omega_2`, then translating the Weil pairing function of $`l / N` by $`m / N`
+multiplies it by $`\exp(2\pi i (a d - b c) / N)`. -/
 theorem weilPairingFunction_add_div_of_im_neg (h : (L.ω₂ / L.ω₁).im < 0) (N : ℕ)
     (l m : L.lattice) {a b c d : ℤ} (hm : a * L.ω₁ + b * L.ω₂ = m) (hl : c * L.ω₁ + d * L.ω₂ = l)
     (z : ℂ) :
@@ -254,9 +267,9 @@ open PeriodPair
 
 variable (τ : ℍ)
 
-/-- **The Weil pairing multiplier on `ℤ τ + ℤ`**: for the frame `(τ, 1)`, translating the Weil
-pairing function of `(c τ + d) / N` by `(a τ + b) / N` multiplies it by
-`exp(2π i (a d - b c) / N)`. -/
+/-- *The Weil pairing multiplier on $`\mathbb{Z} \tau + \mathbb{Z}`*: for the frame $`(\tau, 1)`,
+translating the Weil pairing function of $`(c \tau + d) / N` by $`(a \tau + b) / N` multiplies it by
+$`\exp(2\pi i (a d - b c) / N)`. -/
 theorem weilPairingFunction_periodPair_add_div (N : ℕ) (l m : τ.periodPair.lattice) {a b c d : ℤ}
     (hm : a * (τ : ℂ) + b = m) (hl : c * (τ : ℂ) + d = l) (z : ℂ) :
     τ.periodPair.weilPairingFunction N l (z + m / N) =
@@ -265,8 +278,8 @@ theorem weilPairingFunction_periodPair_add_div (N : ℕ) (l m : τ.periodPair.la
     (by rwa [periodPair_ω₁, periodPair_ω₂, mul_one])
     (by rwa [periodPair_ω₁, periodPair_ω₂, mul_one]) z
 
-/-- **The standard frame has pairing `ζ_N`**: on `ℤ τ + ℤ`, translating the Weil pairing function
-of `1 / N` by `τ / N` multiplies it by `exp(2π i / N)`. -/
+/-- *The standard frame has pairing $`\zeta_N`*: on $`\mathbb{Z} \tau + \mathbb{Z}`, translating the
+Weil pairing function of $`1 / N` by $`\tau / N` multiplies it by $`\exp(2\pi i / N)`. -/
 theorem weilPairingFunction_periodPair_add_coe_div_of_coe_eq_one (N : ℕ) {l : τ.periodPair.lattice}
     (hl : (l : ℂ) = 1) (z : ℂ) :
     τ.periodPair.weilPairingFunction N l (z + τ / N) =
@@ -276,8 +289,9 @@ theorem weilPairingFunction_periodPair_add_coe_div_of_coe_eq_one (N : ℕ) {l : 
     (a := 1) (b := 0) (c := 0) (d := 1) (by simp) (by simp [hl]) z
   simpa using this
 
-/-- **The reversed standard frame has pairing `ζ_N⁻¹`**: on `ℤ τ + ℤ`, translating the Weil
-pairing function of `τ / N` by `1 / N` multiplies it by `exp(-2π i / N)`. -/
+/-- *The reversed standard frame has pairing $`\zeta_N^{-1}`*: on $`\mathbb{Z} \tau + \mathbb{Z}`,
+translating the Weil pairing function of $`\tau / N` by $`1 / N` multiplies it by
+$`\exp(-2\pi i / N)`. -/
 theorem weilPairingFunction_periodPair_add_one_div_of_coe_eq_coe (N : ℕ) {l : τ.periodPair.lattice}
     (hl : (l : ℂ) = τ) (z : ℂ) :
     τ.periodPair.weilPairingFunction N l (z + 1 / N) =

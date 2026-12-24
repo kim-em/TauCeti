@@ -10,25 +10,27 @@ public import TauCeti.Analysis.SpecialFunctions.Elliptic.Gamma1.Fricke
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.Isogeny
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.Torsion.WeilPairing
 
+set_option doc.verso true
+
 /-!
-# The multiplicative marking of the quotient by the point of `1/N`
+# The multiplicative marking of the quotient by the point of $`1/N`
 
-For `z ∈ ℍ` and `N ≥ 1`, consider the lattice inclusion `ℤ z + ℤ ≤ ℤ z + ℤ / N`.
-The isogeny induced by the identity has degree `N` and preserves the invariant differential.
-Its kernel generator `1/N` determines a marking of the dual kernel by
-`TauCeti.Isogeny.kerGeneratorEquivOfDegreeEq` at level `N`.
-The value at `exp(2πi/N)` is the point of `-z/N`, so the change of variables with
-`u = -1/z` identifies the marked quotient with the standard marked curve at `-1/(Nz)`.
+For $`z \in \mathbb{H}` and $`N \ge 1`, consider the lattice inclusion
+$`\mathbb{Z} z + \mathbb{Z} \le \mathbb{Z} z + \mathbb{Z} / N`. The isogeny induced by the identity
+has degree $`N` and preserves the invariant differential. Its kernel generator $`1/N` determines a
+marking of the dual kernel by {name}`TauCeti.Isogeny.kerGeneratorEquivOfDegreeEq` at level $`N`. The
+value at $`\exp(2\pi i/N)` is the point of $`-z/N`, so the change of variables with $`u = -1/z`
+identifies the marked quotient with the standard marked curve at $`-1/(Nz)`.
 
-The sign comes from the order of the arguments in `α(e_N(1/N, T)) = φ(T)` and the
-calibration in `UpperHalfPlane.weilPairing_periodPair`.
+The sign comes from the order of the arguments in $`\alpha(e_N(1/N, T)) = \varphi(T)` and the
+calibration in {name}`UpperHalfPlane.weilPairing_periodPair`.
 
 ## References
 
-* M. Fütterer, *Motivic p-adic L-functions for families of modular forms*, doctoral thesis,
+* M. Fütterer, _Motivic p-adic L-functions for families of modular forms_, doctoral thesis,
   Heidelberg, 2018, Chapter II §3.4, pp. 95–96, for the quotient isogeny and its marking.
 * The sign convention follows the unpublished note
-  *The quotient isogeny between point and multiplicative level structures* (2026).
+  _The quotient isogeny between point and multiplicative level structures_ (2026).
 -/
 
 public noncomputable section
@@ -39,7 +41,7 @@ namespace UpperHalfPlane
 
 variable (N : ℕ) [NeZero N] (z : ℍ)
 
-/-- The quotient isogeny by the point of `1/N`, induced by the lattice inclusion. -/
+/-- The quotient isogeny by the point of $`1/N`, induced by the lattice inclusion. -/
 def quotientIsogeny :
     Isogeny z.periodPair.weierstrassCurve.toAffine
       (z.quotientPeriodPair N).weierstrassCurve.toAffine :=
@@ -70,7 +72,7 @@ theorem degree_quotientIsogeny : (z.quotientIsogeny N).degree = N := by
     ker_quotientPointHom, Nat.card_zmultiples, addOrderOf_weierstrassPoint_one_div]
 
 /-- The invariant differential on the quotient pulls back to the invariant differential on
-the source, as both are given by `du` in their uniformizing coordinates. -/
+the source, as both are given by $`du` in their uniformizing coordinates. -/
 @[simp]
 theorem pullbackDifferential_quotientIsogeny_invariantDifferential :
     (z.quotientIsogeny N).pullbackDifferential
@@ -78,7 +80,7 @@ theorem pullbackDifferential_quotientIsogeny_invariantDifferential :
       invariantDifferential z.periodPair.weierstrassCurve.toAffine := by
   simp [quotientIsogeny_def]
 
-/-- The point of `1/N` as a generator of the kernel of the quotient isogeny. -/
+/-- The point of $`1/N` as a generator of the kernel of the quotient isogeny. -/
 def quotientKerGenerator :
     {P : (Hom.ofIsogeny (z.quotientIsogeny N)).pointMapHom.ker //
       addOrderOf P = (z.quotientIsogeny N).degree} :=
@@ -88,7 +90,7 @@ def quotientKerGenerator :
       rw [← AddSubgroup.addOrderOf_coe, degree_quotientIsogeny]
       exact z.addOrderOf_weierstrassPoint_one_div⟩
 
-/-- The underlying point of the chosen generator is represented by `1/N`. -/
+/-- The underlying point of the chosen generator is represented by $`1/N`. -/
 @[simp]
 theorem coe_quotientKerGenerator :
     (z.quotientKerGenerator N).val.val = z.periodPair.weierstrassPoint (1 / N) := (rfl)
@@ -112,7 +114,7 @@ theorem quotientMarking_apply (ξ : Additive (rootsOfUnity N ℂ)) :
     AddEquiv.trans_apply]
 
 /-- The inverse marking pairs the kernel generator with the dual kernel point.
-Comparing in `ℂˣ` removes the transport from the degree to the level. -/
+Comparing in $`\mathbb{C}^x` removes the transport from the degree to the level. -/
 @[simp]
 theorem coe_quotientMarking_symm_apply
     (Q : (Hom.ofIsogeny (z.quotientIsogeny N).dual).pointMapHom.ker) :
@@ -122,7 +124,7 @@ theorem coe_quotientMarking_symm_apply
   rw [quotientMarking, coe_kerGeneratorEquivOfDegreeEq_apply_symm_apply]
 
 /-- The defining pairing equation for the quotient marking. The first argument is the
-point of `1/N`, in coordinates with respect to the ordered periods `(z, 1)`. -/
+point of $`1/N`, in coordinates with respect to the ordered periods $`(z, 1)`. -/
 @[simp]
 theorem coe_quotientMarking_weilPairing
     (T : Submodule.torsionBy ℤ z.periodPair.weierstrassCurve.toAffine.Point (N : ℤ)) :
@@ -139,7 +141,7 @@ theorem coe_quotientMarking_weilPairing
   rw [Int.cast_zero, Int.cast_one] at hR
   simp [hR]
 
-/-- The multiplicative marking takes the standard primitive root to the class of `-z/N`. -/
+/-- The multiplicative marking takes the standard primitive root to the class of $`-z/N`. -/
 @[simp]
 theorem coe_quotientMarking_exp :
     (z.quotientMarking N
@@ -156,23 +158,23 @@ theorem coe_quotientMarking_exp :
   rw [← he, coe_quotientMarking_weilPairing, PeriodPair.torsionEquivCoordinates_symm_intCast]
   simp [neg_div]
 
-/-- The quotient by the point of `1/N` with a point of exact order `N` obtained
-by evaluating the dual kernel marking at `exp(2πi/N)`. -/
+/-- The quotient by the point of $`1/N` with a point of exact order {lean}`N` obtained
+by evaluating the dual kernel marking at $`\exp(2\pi i/N)`. -/
 def quotientMarkingExactOrder : PointedWeierstrassCurve.exactOrder ℂ N :=
   ⟨⟨(z.quotientPeriodPair N).weierstrassCurve, (z.quotientMarking N
     (.ofMul (Complex.isPrimitiveRoot_exp N (NeZero.ne N)).toRootsOfUnity)).val⟩, by
     rw [coe_quotientMarking_exp, ← quotientPointedWeierstrassCurve_def]
     exact z.quotientPointedWeierstrassCurve_mem_exactOrder N⟩
 
-/-- Forgetting the order proof gives the analytic quotient marked by `-z/N`. -/
+/-- Forgetting the order proof gives the analytic quotient marked by $`-z/N`. -/
 @[simp]
 theorem val_quotientMarkingExactOrder :
     (z.quotientMarkingExactOrder N).val = z.quotientPointedWeierstrassCurve N := by
   simp only [quotientMarkingExactOrder, coe_quotientMarking_exp,
     ← quotientPointedWeierstrassCurve_def]
 
-/-- The change of variables `u ↦ -u/z` sends the value of the multiplicative marking at
-`exp(2πi/N)` to the point of `1/N` on the standard curve at `-1/(Nz)`. -/
+/-- The change of variables $`u \mapsto -u/z` sends the value of the multiplicative marking at
+$`\exp(2\pi i/N)` to the point of $`1/N` on the standard curve at $`-1/(Nz)`. -/
 @[simp]
 theorem frickeVariableChange_smul_quotientMarkingExactOrder :
     z.frickeVariableChange • z.quotientMarkingExactOrder N =

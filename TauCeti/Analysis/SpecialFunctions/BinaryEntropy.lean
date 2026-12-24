@@ -7,37 +7,40 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
 import TauCeti.Data.Nat.Choose.Binomial.Mode
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binomial coefficients and the binary entropy
 
-For `0 ≤ k ≤ n`, the binomial coefficient `C(n, k)` is exponential in `n` with rate the binary
-entropy `H(k / n)` (`Real.binEntropy`), up to a polynomial factor:
+For $`0 \le k \le n`, the binomial coefficient $`C(n, k)` is exponential in $`n` with rate the
+binary entropy $`H(k / n)` ({name}`Real.binEntropy`), up to a polynomial factor:
 
-```text
+```
   exp (n H(k / n)) / (n + 1) ≤ C(n, k) ≤ exp (n H(k / n)).
 ```
 
-With `p = k / n`, the binomial probabilities `b_j = C(n, j) p ^ j (1 - p) ^ (n - j)` sum to `1`
-(Mathlib's `add_pow`), and `b_k = C(n, k) exp (-n H(p))`. The upper bound says `b_k ≤ 1`. For the
-lower bound, `k` is a mode of the binomial law of rate `k / n`, so `1 ≤ (n + 1) b_k`
-(`TauCeti.one_le_add_one_mul_binomial_of_mem_Icc`).
+With $`p = k / n`, the binomial probabilities $`b_j = C(n, j) p^j (1 - p)^{n - j}` sum to $`1`
+(Mathlib's {name}`add_pow`), and $`b_k = C(n, k) \exp (-n H(p))`. The upper bound says $`b_k \le 1`.
+For the lower bound, $`k` is a mode of the binomial law of rate $`k / n`, so $`1 \le (n + 1) b_k`
+({name}`TauCeti.one_le_add_one_mul_binomial_of_mem_Icc`).
 
 These elementary bounds replace Stirling's formula when counting configurations by their type, as
 in the thermodynamic limit of mean-field spin models.
 
 ## Main results
 
-* `TauCeti.choose_le_exp_mul_binEntropy`: `C(n, k) ≤ exp (n H(k / n))`.
-* `TauCeti.exp_mul_binEntropy_div_le_choose`: `exp (n H(k / n)) / (n + 1) ≤ C(n, k)`.
-* `TauCeti.pow_mul_one_sub_pow_eq_exp_neg_mul_binEntropy`: for `p = k / n` with `k ≤ n`,
-  `p ^ k (1 - p) ^ (n - k) = exp (-n H(p))`.
-* `TauCeti.div_pow_mul_div_sub_pow_le_two_pow`: the two-block coefficient
-  `(n / k) ^ k * (n / (n - k)) ^ (n - k)` is at most `2 ^ n` for `k ≤ n`.
+* {forward}`TauCeti.choose_le_exp_mul_binEntropy`: $`C(n, k) \le \exp (n H(k / n))`.
+* {forward}`TauCeti.exp_mul_binEntropy_div_le_choose`: $`\exp (n H(k / n)) / (n + 1) \le C(n, k)`.
+* {forward}`TauCeti.pow_mul_one_sub_pow_eq_exp_neg_mul_binEntropy`: for $`p = k / n` with
+  $`k \le n`, $`p^k (1 - p)^{n - k} = \exp (-n H(p))`.
+* {forward}`TauCeti.div_pow_mul_div_sub_pow_le_two_pow`: the two-block coefficient
+  $`(n / k)^k \cdot (n / (n - k))^{n - k}` is at most $`2^n` for $`k \le n`.
 
 ## References
 
-* T. M. Cover and J. A. Thomas, *Elements of information theory*, second edition, Wiley, 2006,
+* T. M. Cover and J. A. Thomas, _Elements of information theory_, second edition, Wiley, 2006,
   Example 11.1.3, where the same bounds are derived from the method of types.
 -/
 
@@ -47,8 +50,8 @@ open Finset Real
 
 namespace TauCeti
 
-/-- With `p = k / n` for `k ≤ n`, the binomial probability of `k` successes in `n` trials of
-success probability `p`, without its binomial coefficient, is `exp (-n H(p))`. -/
+/-- With $`p = k / n` for $`k \le n`, the binomial probability of {lean}`k` successes in {lean}`n`
+trials of success probability $`p`, without its binomial coefficient, is $`\exp(-n H(p))`. -/
 theorem pow_mul_one_sub_pow_eq_exp_neg_mul_binEntropy {n k : ℕ} (hkn : k ≤ n) :
     ((k : ℝ) / n) ^ k * (1 - (k : ℝ) / n) ^ (n - k) = exp (-(n * binEntropy ((k : ℝ) / n))) := by
   rcases Nat.eq_zero_or_pos k with rfl | hk0
@@ -67,9 +70,9 @@ theorem pow_mul_one_sub_pow_eq_exp_neg_mul_binEntropy {n k : ℕ} (hkn : k ≤ n
     ring
   rw [hH, exp_add, exp_natCast_mul, exp_natCast_mul, exp_log hp, exp_log hq]
 
-/-- The two-block coefficient `(n / k) ^ k * (n / (n - k)) ^ (n - k)` is at most `2 ^ n`.
-This is the reciprocal form of the binary-entropy bound `H(k / n) ≤ log 2`, including the
-endpoint cases `k = 0` and `k = n`. -/
+/-- The two-block coefficient $`(n / k)^k \cdot (n / (n - k))^{n - k}` is at most $`2^n`.
+This is the reciprocal form of the binary-entropy bound $`H(k / n) \le \log 2`, including the
+endpoint cases $`k = 0` and $`k = n`. -/
 theorem div_pow_mul_div_sub_pow_le_two_pow {n k : ℕ} (hk : k ≤ n) :
     ((n : ℝ) / k) ^ k * ((n : ℝ) / (n - k)) ^ (n - k) ≤ (2 : ℝ) ^ n := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -85,8 +88,8 @@ theorem div_pow_mul_div_sub_pow_le_two_pow {n k : ℕ} (hk : k ≤ n) :
       exp_le_exp.2 (mul_le_mul_of_nonneg_left binEntropy_le_log_two n.cast_nonneg)
     _ = (2 : ℝ) ^ n := by rw [exp_natCast_mul, exp_log (by norm_num : (0 : ℝ) < 2)]
 
-/-- **Upper binomial–entropy bound**: `C(n, k) ≤ exp (n H(k / n))`. For `k > n` the left side is
-`0`. -/
+/-- *Upper binomial–entropy bound*: $`C(n, k) \le \exp (n H(k / n))`. For $`k > n` the left side is
+$`0`. -/
 theorem choose_le_exp_mul_binEntropy (n k : ℕ) :
     (n.choose k : ℝ) ≤ exp (n * binEntropy ((k : ℝ) / n)) := by
   rcases lt_or_ge n k with hnk | hkn
@@ -104,7 +107,7 @@ theorem choose_le_exp_mul_binEntropy (n k : ℕ) :
   rwa [pow_mul_one_sub_pow_eq_exp_neg_mul_binEntropy hkn, exp_neg, inv_mul_le_iff₀ (exp_pos _),
     mul_one] at h
 
-/-- **Lower binomial–entropy bound**: `exp (n H(k / n)) / (n + 1) ≤ C(n, k)` for `k ≤ n`. -/
+/-- *Lower binomial–entropy bound*: $`\exp (n H(k / n)) / (n + 1) \le C(n, k)` for $`k \le n`. -/
 theorem exp_mul_binEntropy_div_le_choose {n k : ℕ} (hk : k ≤ n) :
     exp (n * binEntropy ((k : ℝ) / n)) / (n + 1) ≤ n.choose k := by
   -- the rate `k / n` has the mode `k`, whose binomial probability is at least `1 / (n + 1)`

@@ -12,34 +12,40 @@ public import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.Sigma
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.LogDeriv
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Covolume
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.Addition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced sigma functions of complex lattices
 
-The reduced sigma function is the Weierstrass product multiplied by `exp (-s₂ z² / 2)`,
-where `s₂` removes the complex-linear part of the quasi-period map. Its transformation law
-involves only the Hermitian form `π conj(l) z / area(ℂ/Λ)` and a sign that is `1` exactly
-on `2Λ` and `-1` otherwise. It is entire, odd, has derivative one at zero, and has simple
-zeros exactly on the lattice. Both the correction and the function depend only on the lattice.
+The reduced sigma function is the Weierstrass product multiplied by $`\exp(-s_2(z^2) / 2)`, where
+$`s_2` removes the complex-linear part of the quasi-period map. Its transformation law involves only
+the Hermitian form $`\pi \overline{l} z / \operatorname{area}(\mathbb{C}/\Lambda)` and a sign that
+is $`1` exactly on $`2\Lambda` and $`-1` otherwise. It is entire, odd, has derivative one at zero,
+and has simple zeros exactly on the lattice. Both the correction and the function depend only on the
+lattice.
 
 In the language of Appell–Humbert data, reduced sigma is a theta function of degree one for the
-datum `(H, ε)` of the lattice (`PeriodPair.reducedSigma_mem_thetaSpace_sigmaSignData`); it is the
-sigma function `σ_Λ` of the lattice, the only such theta function with derivative `1` at `0`
-(proved in the file `TauCeti/Analysis/Complex/AppellHumbert/LatticeSigma.lean`). From the
-formulas for the Weierstrass product it inherits the addition formula
-`σ(u + v) σ(u - v) = (℘(v) - ℘(u)) σ(u)² σ(v)²`
-(`PeriodPair.reducedSigma_add_mul_reducedSigma_sub`), the duplication formula
-`σ(2 z) = -℘'(z) σ(z)⁴` (`PeriodPair.reducedSigma_two_mul`), and lattice-homothety scaling
-`σ_{c • Λ}(c z) = c σ_Λ(z)` (`PeriodPair.reducedSigma_smul`,
-`PeriodPair.twistedTranslate_reducedSigma_smul`), with the Hermitian form of the datum invariant
-under `(u, z) ↦ (c u, c z)` (`PeriodPair.form_sigmaSignData_smul`). Off the
-lattice its logarithmic derivative is `ζ(z) - s₂ z` (`PeriodPair.logDeriv_reducedSigma`), whose
-derivative is `-℘(z) - s₂` (`PeriodPair.hasDerivAt_logDeriv_reducedSigma`).
+datum $`(H, \varepsilon)` of the lattice
+({forward}`PeriodPair.reducedSigma_mem_thetaSpace_sigmaSignData`); it is the sigma function
+$`\sigma_{\Lambda}` of the lattice, the only such theta function with derivative $`1` at $`0`
+(proved in the file {module -checked}`TauCeti.Analysis.Complex.AppellHumbert.LatticeSigma`). From
+the formulas for the Weierstrass product it inherits the addition formula
+$`\sigma(u + v) \sigma(u - v) = (\mathcal{P}(v) - \mathcal{P}(u)) \sigma(u)^2 \sigma(v)^2`
+({forward}`PeriodPair.reducedSigma_add_mul_reducedSigma_sub`), the duplication formula
+$`\sigma(2 z) = -\mathcal{P}'(z) \sigma(z)^4` ({forward}`PeriodPair.reducedSigma_two_mul`), and
+lattice-homothety scaling $`\sigma_{c \cdot \Lambda}(c z) = c \sigma_{\Lambda}(z)`
+({forward}`PeriodPair.reducedSigma_smul`, {forward}`PeriodPair.twistedTranslate_reducedSigma_smul`),
+with the Hermitian form of the datum invariant under $`(u, z) \mapsto (c u, c z)`
+({forward}`PeriodPair.form_sigmaSignData_smul`). Off the lattice its logarithmic derivative is
+$`\zeta(z) - s_2 z` ({forward}`PeriodPair.logDeriv_reducedSigma`), whose derivative is
+$`-\mathcal{P}(z) - s_2` ({forward}`PeriodPair.hasDerivAt_logDeriv_reducedSigma`).
 
 ## References
 
-* A. Weil, *Elliptic Functions according to Eisenstein and Kronecker* (1976).
-* J. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, I.5.
+* A. Weil, _Elliptic Functions according to Eisenstein and Kronecker_ (1976).
+* J. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, I.5.
 
 -/
 
@@ -113,18 +119,18 @@ theorem reducedSigma_ne_zero : L.reducedSigma ≠ 0 := by
   rw [h, Pi.zero_def, deriv_const] at h1
   exact zero_ne_one h1
 
-/-- The constant Taylor coefficient of `L.reducedSigma` at `0` is `0`. -/
+/-- The constant Taylor coefficient of {lean}`L.reducedSigma` at $`0` is $`0`. -/
 theorem constantCoeff_taylorSeries_reducedSigma :
     PowerSeries.constantCoeff (TauCeti.taylorSeries L.reducedSigma 0) = 0 := by
   rw [TauCeti.constantCoeff_taylorSeries, L.reducedSigma_zero]
 
-/-- The linear Taylor coefficient of `L.reducedSigma` at `0` is `1`. -/
+/-- The linear Taylor coefficient of {lean}`L.reducedSigma` at $`0` is $`1`. -/
 theorem coeff_one_taylorSeries_reducedSigma :
     PowerSeries.coeff 1 (TauCeti.taylorSeries L.reducedSigma 0) = 1 := by
   simp only [TauCeti.coeff_taylorSeries, Function.iterate_one, dslope_same,
     L.deriv_reducedSigma_zero]
 
-/-- The quadratic Taylor coefficient of `L.reducedSigma ^ 2` at `0` is `1`. -/
+/-- The quadratic Taylor coefficient of {lean}`L.reducedSigma ^ 2` at $`0` is $`1`. -/
 theorem coeff_two_taylorSeries_reducedSigma_sq :
     PowerSeries.coeff 2 (TauCeti.taylorSeries (L.reducedSigma ^ 2) 0) = 1 := by
   rw [TauCeti.taylorSeries_pow (L.differentiable_reducedSigma.analyticAt 0) 2, sq,
@@ -141,7 +147,8 @@ theorem reducedSigma_eq_of_lattice_eq {L L' : PeriodPair} (h : L.lattice = L'.la
     weierstrassSigma_eq_of_lattice_eq h]
 
 /-- The Hermitian transformation law of reduced sigma. The multiplier is a sign times an
-exponential; the sign is `1` exactly when `l` is twice a lattice vector and `-1` otherwise. -/
+exponential; the sign is $`1` exactly when {lean}`l` is twice a lattice vector and $`-1` otherwise.
+-/
 theorem reducedSigma_add_coe (z : ℂ) (l : L.lattice)
     [Decidable ((l : ℂ) / 2 ∈ L.lattice)] :
     L.reducedSigma (z + l) =
@@ -195,10 +202,11 @@ theorem analyticOrderAt_reducedSigma_coe (l : L.lattice) :
 
 /-! ### Reduced sigma as a theta function; addition and duplication -/
 
-/-- **Reduced sigma is a theta function of degree one for the sign `ε`**: it lies in the theta
-space of the Appell–Humbert datum `(H, ε)` of the lattice (`ZLattice.sigmaSignData`), whose factor
-of automorphy is `ε (l) exp (π (z conj(l) + |l|² / 2) / A)`. This is the transformation law
-`PeriodPair.reducedSigma_add_coe` in the language of Appell–Humbert data. -/
+/-- *Reduced sigma is a theta function of degree one for the sign $`\varepsilon`*: it lies in the
+theta space of the Appell–Humbert datum $`(H, \varepsilon)` of the lattice
+({name}`ZLattice.sigmaSignData`), whose factor of automorphy is
+$`\varepsilon(l) \exp(\pi (z \overline{l} + |l|^2 / 2) / A)`. This is the transformation law
+{name}`PeriodPair.reducedSigma_add_coe` in the language of Appell–Humbert data. -/
 theorem reducedSigma_mem_thetaSpace_sigmaSignData :
     L.reducedSigma ∈ (ZLattice.sigmaSignData L.lattice).thetaSpace := by
   refine (TauCeti.AppellHumbertData.mem_thetaSpace_iff _).mpr
@@ -214,8 +222,8 @@ theorem reducedSigma_mem_thetaSpace_sigmaSignData :
   · simp [L.reducedSigma_add_coe_of_div_two_mem z hl, ZLattice.sigmaSign_of_div_two_mem hl]
   · simp [L.reducedSigma_add_coe_of_div_two_notMem z hl, ZLattice.sigmaSign_of_div_two_notMem hl]
 
-/-- The Gaussian factor `g (z) = exp (-s₂ z² / 2)` of reduced sigma satisfies
-`g (u + v) g (u - v) = g (u)² g (v)²`. -/
+/-- The Gaussian factor $`g(z) = \exp(-s_2(z^2) / 2)` of reduced sigma satisfies
+$`g (u + v) g (u - v) = g (u)^2 g (v)^2`. -/
 theorem exp_sigmaCorrection_add_mul_exp_sigmaCorrection_sub (u v : ℂ) :
     exp (-(L.sigmaCorrection * (u + v) ^ 2 / 2)) * exp (-(L.sigmaCorrection * (u - v) ^ 2 / 2)) =
       exp (-(L.sigmaCorrection * u ^ 2 / 2)) ^ 2 * exp (-(L.sigmaCorrection * v ^ 2 / 2)) ^ 2 := by
@@ -224,9 +232,10 @@ theorem exp_sigmaCorrection_add_mul_exp_sigmaCorrection_sub (u v : ℂ) :
   push_cast
   ring
 
-/-- **The addition formula of reduced sigma**: for `u, v ∉ Λ`,
-`σ(u + v) σ(u - v) = (℘(v) - ℘(u)) σ(u)² σ(v)²`. The Gaussian factors on both sides are
-`exp (-s₂ (u² + v²))`, so this is `PeriodPair.weierstrassSigma_add_mul_weierstrassSigma_sub`. -/
+/-- *The addition formula of reduced sigma*: for $`u, v \notin \Lambda`,
+$`\sigma(u + v) \sigma(u - v) = (\mathcal{P}(v) - \mathcal{P}(u)) \sigma(u)^2 \sigma(v)^2`. The
+Gaussian factors on both sides are $`\exp (-s_2 (u^2 + v^2))`, so this is
+{name}`PeriodPair.weierstrassSigma_add_mul_weierstrassSigma_sub`. -/
 theorem reducedSigma_add_mul_reducedSigma_sub {u v : ℂ} (hu : u ∉ L.lattice)
     (hv : v ∉ L.lattice) :
     L.reducedSigma (u + v) * L.reducedSigma (u - v) =
@@ -237,9 +246,9 @@ theorem reducedSigma_add_mul_reducedSigma_sub {u v : ℂ} (hu : u ∉ L.lattice)
     exp (-(L.sigmaCorrection * u ^ 2 / 2)) ^ 2 * exp (-(L.sigmaCorrection * v ^ 2 / 2)) ^ 2 *
       L.weierstrassSigma_add_mul_weierstrassSigma_sub hu hv
 
-/-- **The duplication formula of reduced sigma**: `σ(2 z) = -℘′(z) σ(z)⁴` for every `z`. The
-Gaussian factors on both sides are `exp (-2 s₂ z²)`, so this is
-`PeriodPair.weierstrassSigma_two_mul`. -/
+/-- *The duplication formula of reduced sigma*: $`\sigma(2 z) = -\mathcal{P}'(z) \sigma(z)^4` for
+every {lean}`z`. The Gaussian factors on both sides are $`\exp(-2 s_2 z^2)`, so this is
+{name}`PeriodPair.weierstrassSigma_two_mul`. -/
 theorem reducedSigma_two_mul (z : ℂ) :
     L.reducedSigma (2 * z) = -℘'[L] z * L.reducedSigma z ^ 4 := by
   have he : exp (-(L.sigmaCorrection * (2 * z) ^ 2 / 2)) =
@@ -252,8 +261,8 @@ theorem reducedSigma_two_mul (z : ℂ) :
   linear_combination L.weierstrassSigma (2 * z) * he +
     exp (-(L.sigmaCorrection * z ^ 2 / 2)) ^ 4 * L.weierstrassSigma_two_mul z
 
-/-- Off the lattice, the logarithmic derivative of `L.reducedSigma` is
-`L.weierstrassZeta z - L.sigmaCorrection * z`. -/
+/-- Off the lattice, the logarithmic derivative of {lean}`L.reducedSigma` is
+{lean}`L.weierstrassZeta z - L.sigmaCorrection * z`. -/
 theorem logDeriv_reducedSigma {z : ℂ} (hz : z ∉ L.lattice) :
     logDeriv L.reducedSigma z = L.weierstrassZeta z - L.sigmaCorrection * z := by
   have hq : HasDerivAt (fun w : ℂ ↦ -(L.sigmaCorrection * w ^ 2 / 2))
@@ -265,8 +274,8 @@ theorem logDeriv_reducedSigma {z : ℂ} (hz : z ∉ L.lattice) :
     L.logDeriv_weierstrassSigma hz]
   ring
 
-/-- Off the lattice, the second logarithmic derivative of `L.reducedSigma` is
-`-℘[L] z - L.sigmaCorrection`. -/
+/-- Off the lattice, the second logarithmic derivative of {lean}`L.reducedSigma` is
+{lean}`-℘[L] z - L.sigmaCorrection`. -/
 theorem hasDerivAt_logDeriv_reducedSigma {z : ℂ} (hz : z ∉ L.lattice) :
     HasDerivAt (logDeriv L.reducedSigma) (-℘[L] z - L.sigmaCorrection) z := by
   have h1 : HasDerivAt (fun w ↦ L.weierstrassZeta w - L.sigmaCorrection * w)
@@ -279,8 +288,9 @@ theorem hasDerivAt_logDeriv_reducedSigma {z : ℂ} (hz : z ∉ L.lattice) :
 
 /-! ### Scaling under lattice homotheties -/
 
-/-- **Homothety scaling of reduced sigma**: `(c • L).reducedSigma (c * z) = c * L.reducedSigma z`
-for every `c : ℂˣ` and `z : ℂ`. -/
+/-- *Homothety scaling of reduced sigma*:
+{lean}`(c • L).reducedSigma (c * z) = c * L.reducedSigma z` for every $`c : \mathbb{C}^x` and
+$`z : \mathbb{C}`. -/
 @[simp]
 theorem reducedSigma_smul (c : ℂˣ) (z : ℂ) :
     (c • L).reducedSigma ((c : ℂ) * z) = (c : ℂ) * L.reducedSigma z := by
@@ -291,9 +301,9 @@ theorem reducedSigma_smul (c : ℂˣ) (z : ℂ) :
   rw [harg]
   ring
 
-/-- The Hermitian form of `ZLattice.sigmaSignData` satisfies
-`form_{c • L}(c u, c z) = form_L(u, z)` for `c : ℂˣ`, i.e. it is invariant under
-`(L, u, z) ↦ (c • L, c u, c z)`. -/
+/-- The Hermitian form of {name}`ZLattice.sigmaSignData` satisfies
+$`\operatorname{form}_{c \cdot L}(c u, c z) = \operatorname{form}_L(u, z)` for $`c : \mathbb{C}^x`,
+i.e. it is invariant under $`(L, u, z) \mapsto (c \cdot L, c u, c z)`. -/
 theorem form_sigmaSignData_smul (c : ℂˣ) (u z : ℂ) :
     (ZLattice.sigmaSignData (c • L).lattice).form ((c : ℂ) * u) ((c : ℂ) * z) =
       (ZLattice.sigmaSignData L.lattice).form u z := by
@@ -305,8 +315,8 @@ theorem form_sigmaSignData_smul (c : ℂˣ) (u z : ℂ) :
   have hcc : conj (c : ℂ) ≠ 0 := (map_ne_zero conj).mpr hc
   field_simp [hc, hcc]
 
-/-- **Homothety scaling of twisted translates of reduced sigma**: for every `c : ℂˣ` and
-`u, z : ℂ`, `(T_{c u} σ_{c • L})(c z) = c * (T_u σ_L)(z)`. -/
+/-- *Homothety scaling of twisted translates of reduced sigma*: for every $`c : \mathbb{C}^x` and
+$`u, z : \mathbb{C}`, $`(T_{c u} \sigma_{c \cdot L})(c z) = c \cdot (T_u \sigma_L)(z)`. -/
 theorem twistedTranslate_reducedSigma_smul (c : ℂˣ) (u z : ℂ) :
     (ZLattice.sigmaSignData (c • L).lattice).twistedTranslate ((c : ℂ) * u)
         (c • L).reducedSigma ((c : ℂ) * z) =

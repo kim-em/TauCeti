@@ -21,72 +21,85 @@ import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Contiguous.Basic
 import TauCeti.RingTheory.Polynomial.Pochhammer
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The regular Coulomb function `f(ε, ℓ; r)`
+# The regular Coulomb function $`f(\varepsilon, \mathcal{l}; r)`
 
-For real `ε` and `ℓ : ℕ`, the regular Coulomb function of the variables `(ε, r)` is the power
-series (DLMF 33.19.1)
+For real $`\varepsilon` and $`\mathcal{l} : \mathbb{N}`, the regular Coulomb function of the
+variables $`(\varepsilon, r)` is the power series (DLMF 33.19.1)
 
-`f(ε, ℓ; r) = r^{ℓ+1} ∑_k α_k r^k`, with `α₀ = 2^{ℓ+1}/(2ℓ + 1)!`, `α₁ = -α₀/(ℓ + 1)` and
-`k (k + 2ℓ + 1) α_k + 2 α_{k-1} + ε α_{k-2} = 0` (DLMF 33.19.2).
+$`f(\varepsilon, \mathcal{l}; r) = r^{\mathcal{l}+1} \sum_k \alpha_k r^k`, with
+$`\alpha_0 = 2^{\mathcal{l}+1}/(2\mathcal{l} + 1)!`, $`\alpha_1 = -\alpha_0/(\mathcal{l} + 1)` and
+$`k (k + 2\mathcal{l} + 1) \alpha_k + 2 \alpha_{k-1} + \varepsilon \alpha_{k-2} = 0` (DLMF 33.19.2).
 
-The series converges for every real and complex `r`, so `f` has no junk values. It solves the
-Coulomb equation in the variables `(ε, r)` (DLMF 33.14.1)
+The series converges for every real and complex $`r`, so $`f` has no junk values. It solves the
+Coulomb equation in the variables $`(\varepsilon, r)` (DLMF 33.14.1)
 
-`f'' + (ε + 2/r - ℓ(ℓ + 1)/r²) f = 0` for `r ≠ 0`,
+$`f'' + (\varepsilon + 2/r - \mathcal{l}(\mathcal{l} + 1)/r^2) f = 0` for $`r \ne 0`,
 
-and for `ε ≠ 0` it has the Kummer form (DLMF 33.14.5)
+and for $`\varepsilon \ne 0` it has the Kummer form (DLMF 33.14.5)
 
-`f(ε, ℓ; r) = (2r)^{ℓ+1} e^{-r/κ} M(ℓ + 1 - κ, 2ℓ + 2, 2r/κ) / (2ℓ + 1)!`,
+$`f(\varepsilon, \mathcal{l}; r) = (2r)^{\mathcal{l}+1} e^{-r/\kappa} M(\mathcal{l} + 1 - \kappa, 2\mathcal{l} + 2, 2r/\kappa) / (2\mathcal{l} + 1)!`,
 
-where `κ² = -1/ε` (DLMF 33.14.6) and `M(a, b, z) = Γ(b) 𝐌(a, b, z)` is Kummer's function;
-equivalently `f(ε, ℓ; r) = κ^{ℓ+1} M_{κ,ℓ+1/2}(2r/κ)/(2ℓ + 1)!` with the Whittaker function
-`M_{κ,μ}` (DLMF 33.14.4). The
-normalising product `A(ε, ℓ) = ∏_{k=0}^{ℓ} (1 + ε k²)` (DLMF 33.14.11) is, for `ε ≠ 0` and
-`κ` of DLMF 33.14.6 at `r > 0`, `A(ε, ℓ) = Γ(1 + ℓ + κ)/Γ(κ - ℓ) · κ^{-2ℓ-1}` (DLMF 33.14.12); at
-the poles of `Γ(κ - ℓ)` both sides vanish, since Mathlib's `Complex.Gamma` is `0` there.
+where $`\kappa^2 = -1/\varepsilon` (DLMF 33.14.6) and $`M(a, b, z) = \Gamma(b) \mathbf{M}(a, b, z)`
+is Kummer's function; equivalently
+$`f(\varepsilon, \mathcal{l}; r) = \kappa^{\mathcal{l}+1} M_{\kappa,\mathcal{l}+1/2}(2r/\kappa)/(2\mathcal{l} + 1)!`
+with the Whittaker function $`M_{\kappa,\mu}` (DLMF 33.14.4). The normalising product
+$`A(\varepsilon, \mathcal{l}) = \prod_{k=0}^{\mathcal{l}} (1 + \varepsilon k^2)` (DLMF 33.14.11) is,
+for $`\varepsilon \ne 0` and $`\kappa` of DLMF 33.14.6 at $`r > 0`,
+$`A(\varepsilon, \mathcal{l}) = \Gamma(1 + \mathcal{l} + \kappa)/\Gamma(\kappa - \mathcal{l}) \cdot \kappa^{-2\mathcal{l}-1}`
+(DLMF 33.14.12); at the poles of $`\Gamma(\kappa - \mathcal{l})` both sides vanish, since Mathlib's
+{name}`Complex.Gamma` is $`0` there.
 
-The series is the Frobenius solution at the exponent `0` of the reduced equation
-`z ψ'' + (2ℓ + 2) ψ' + (2 + ε z) ψ = 0` for `ψ(z) = ∑ α_k z^k`, which has a regular singular
-point at `0` (`TauCeti.regularSingular_solution`). Conversely, an entire solution of the reduced
-equation is determined by its value at `0`: its Taylor coefficients satisfy the recursion of the
-`α_k` (`TauCeti.hasSum_coulombEnergyCoeff_of_ode`). The Kummer form of the reduced function
-solves the reduced equation by Kummer's equation, which gives the Kummer form of `f`; since the
-reduced equation depends on `κ` only through `κ² = -1/ε`, either sign of `κ` may be used.
+The series is the Frobenius solution at the exponent $`0` of the reduced equation
+$`z \psi'' + (2\mathcal{l} + 2) \psi' + (2 + \varepsilon z) \psi = 0` for
+$`\psi(z) = \sum \alpha_k z^k`, which has a regular singular point at $`0`
+({name}`TauCeti.regularSingular_solution`). Conversely, an entire solution of the reduced equation
+is determined by its value at $`0`: its Taylor coefficients satisfy the recursion of the $`\alpha_k`
+({forward}`TauCeti.hasSum_coulombEnergyCoeff_of_ode`). The Kummer form of the reduced function
+solves the reduced equation by Kummer's equation, which gives the Kummer form of $`f`; since the
+reduced equation depends on $`\kappa` only through $`\kappa^2 = -1/\varepsilon`, either sign of
+$`\kappa` may be used.
 
 ## Main declarations
 
-* `TauCeti.coulombEnergyCoeff`: the coefficients `α_k` (DLMF 33.19.2).
-* `TauCeti.coulombEnergyF`: the regular Coulomb function `f(ε, ℓ; r)` (DLMF 33.19.1), real
-  analytic in `r` (`TauCeti.analyticOnNhd_coulombEnergyF`, `TauCeti.contDiff_coulombEnergyF`) and
-  jointly in `(ε, r)` (`TauCeti.analyticOnNhd_coulombEnergyF_joint`), with
-  `f(ε, ℓ; r) ∼ (2r)^{ℓ+1}/(2ℓ + 1)!` as `r → 0` (`TauCeti.isEquivalent_coulombEnergyF_nhds_zero`)
-  and its derivative on `ℝ` (`TauCeti.deriv_coulombEnergyF`).
-* `TauCeti.coulombEnergyA`: the product `A(ε, ℓ)` (DLMF 33.14.11), which vanishes exactly at
-  `ε = -1/n²` with `1 ≤ n ≤ ℓ` (`TauCeti.coulombEnergyA_eq_zero_iff`).
-* `TauCeti.coulombKappa`: the parameter `κ` of DLMF 33.14.6, with its three cases
-  (`TauCeti.coulombKappa_of_neg_of_pos`, `TauCeti.coulombKappa_of_neg_of_nonpos`,
-  `TauCeti.coulombKappa_of_nonneg`).
-* `TauCeti.coulombEnergyFReduced`: the entire function `ψ(z) = ∑ α_k z^k`.
-* `TauCeti.coulombEnergyFReduced_ode`: the reduced equation for `ψ`.
-* `TauCeti.hasSum_coulombEnergyCoeff_of_ode`: uniqueness of entire solutions of the reduced
+* {forward}`TauCeti.coulombEnergyCoeff`: the coefficients $`\alpha_k` (DLMF 33.19.2).
+* {forward}`TauCeti.coulombEnergyF`: the regular Coulomb function $`f(\varepsilon, \mathcal{l}; r)`
+  (DLMF 33.19.1), real analytic in $`r` ({forward}`TauCeti.analyticOnNhd_coulombEnergyF`,
+  {forward}`TauCeti.contDiff_coulombEnergyF`) and jointly in $`(\varepsilon, r)`
+  ({forward}`TauCeti.analyticOnNhd_coulombEnergyF_joint`), with
+  $`f(\varepsilon, \mathcal{l}; r) \sim (2r)^{\mathcal{l}+1}/(2\mathcal{l} + 1)!` as $`r \to 0`
+  ({forward}`TauCeti.isEquivalent_coulombEnergyF_nhds_zero`) and its derivative on $`\mathbb{R}`
+  ({forward}`TauCeti.deriv_coulombEnergyF`).
+* {forward}`TauCeti.coulombEnergyA`: the product $`A(\varepsilon, \mathcal{l})` (DLMF 33.14.11),
+  which vanishes exactly at $`\varepsilon = -1/n^2` with $`1 \le n \le \mathcal{l}`
+  ({forward}`TauCeti.coulombEnergyA_eq_zero_iff`).
+* {forward}`TauCeti.coulombKappa`: the parameter $`\kappa` of DLMF 33.14.6, with its three cases
+  ({forward}`TauCeti.coulombKappa_of_neg_of_pos`, {forward}`TauCeti.coulombKappa_of_neg_of_nonpos`,
+  {forward}`TauCeti.coulombKappa_of_nonneg`).
+* {forward}`TauCeti.coulombEnergyFReduced`: the entire function $`\psi(z) = \sum \alpha_k z^k`.
+* {forward}`TauCeti.coulombEnergyFReduced_ode`: the reduced equation for $`\psi`.
+* {forward}`TauCeti.hasSum_coulombEnergyCoeff_of_ode`: uniqueness of entire solutions of the reduced
   equation.
-* `TauCeti.coulombEnergyF_equation`: the Coulomb equation (DLMF 33.14.1).
-* `TauCeti.coulombEnergyF_eq_kummer`: the Kummer form (DLMF 33.14.5).
-* `TauCeti.coulombEnergyF_eq_whittakerM`, `TauCeti.pow_mul_coulombEnergyFReduced_eq_whittakerM`:
-  the Whittaker form (DLMF 33.14.4) of `f` and of its entire extension, for a fixed `κ` with
-  `ε κ² = -1`.
-* `TauCeti.coulombEnergyA_eq_gamma`: the Gamma form of `A(ε, ℓ)` (DLMF 33.14.12).
+* {forward}`TauCeti.coulombEnergyF_equation`: the Coulomb equation (DLMF 33.14.1).
+* {forward}`TauCeti.coulombEnergyF_eq_kummer`: the Kummer form (DLMF 33.14.5).
+* {forward}`TauCeti.coulombEnergyF_eq_whittakerM`,
+  {forward}`TauCeti.pow_mul_coulombEnergyFReduced_eq_whittakerM`: the Whittaker form (DLMF 33.14.4)
+  of $`f` and of its entire extension, for a fixed $`\kappa` with $`\varepsilon \kappa^2 = -1`.
+* {forward}`TauCeti.coulombEnergyA_eq_gamma`: the Gamma form of $`A(\varepsilon, \mathcal{l})` (DLMF
+  33.14.12).
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§33.14](https://dlmf.nist.gov/33.14) and
+* _NIST Digital Library of Mathematical Functions_, [§33.14](https://dlmf.nist.gov/33.14) and
   [§33.19](https://dlmf.nist.gov/33.19).
 
 The statements follow the Lean development of DLMF chapter 33 in the lean-DLMF project
-(`DLMF/Coulomb/Energy/Basic.lean` and `DLMF/Coulomb/Energy/RegularSolution.lean`), which defines
-`f` by its Kummer form; here `f` is defined by its series and the proofs are new.
+(DLMF/Coulomb/Energy/Basic.lean and DLMF/Coulomb/Energy/RegularSolution.lean), which defines
+$`f` by its Kummer form; here $`f` is defined by its series and the proofs are new.
 -/
 
 public section
@@ -100,9 +113,10 @@ namespace TauCeti
 
 /-! ### The coefficients and the definitions -/
 
-/-- The coefficients `α_k` of the regular Coulomb function `f(ε, ℓ; r) = r^{ℓ+1} ∑ α_k r^k`
-(DLMF 33.19.2): `α₀ = 2^{ℓ+1}/(2ℓ + 1)!`, `α₁ = -α₀/(ℓ + 1)` and
-`k (k + 2ℓ + 1) α_k + 2 α_{k-1} + ε α_{k-2} = 0`. -/
+/-- The coefficients $`\alpha_k` of the regular Coulomb function
+$`f(\varepsilon, \mathcal{l}; r) = r^{\mathcal{l}+1} \sum \alpha_k r^k` (DLMF 33.19.2):
+$`\alpha_0 = 2^{\mathcal{l}+1}/(2\mathcal{l} + 1)!`, $`\alpha_1 = -\alpha_0/(\mathcal{l} + 1)` and
+$`k (k + 2\mathcal{l} + 1) \alpha_k + 2 \alpha_{k-1} + \varepsilon \alpha_{k-2} = 0`. -/
 def coulombEnergyCoeff (ε : ℝ) (ℓ : ℕ) : ℕ → ℝ
   | 0 => 2 ^ (ℓ + 1) / ((2 * ℓ + 1)! : ℝ)
   | 1 => -(2 ^ (ℓ + 1) / ((2 * ℓ + 1)! : ℝ)) / ((ℓ : ℝ) + 1)
@@ -110,19 +124,19 @@ def coulombEnergyCoeff (ε : ℝ) (ℓ : ℕ) : ℕ → ℝ
       -(2 * coulombEnergyCoeff ε ℓ (k + 1) + ε * coulombEnergyCoeff ε ℓ k) /
         (((k + 2) * (k + 2 * ℓ + 3) : ℕ) : ℝ)
 
-/-- `α₀ = 2^{ℓ+1}/(2ℓ + 1)!`. -/
+/-- $`\alpha_0 = 2^{\mathcal{l}+1}/(2\mathcal{l} + 1)!`. -/
 @[simp]
 theorem coulombEnergyCoeff_zero (ε : ℝ) (ℓ : ℕ) :
     coulombEnergyCoeff ε ℓ 0 = 2 ^ (ℓ + 1) / ((2 * ℓ + 1)! : ℝ) := by
   rw [coulombEnergyCoeff]
 
-/-- `α₁ = -α₀/(ℓ + 1)`. -/
+/-- $`\alpha_1 = -\alpha_0/(\mathcal{l} + 1)`. -/
 @[simp]
 theorem coulombEnergyCoeff_one (ε : ℝ) (ℓ : ℕ) :
     coulombEnergyCoeff ε ℓ 1 = -(2 ^ (ℓ + 1) / ((2 * ℓ + 1)! : ℝ)) / ((ℓ : ℝ) + 1) := by
   rw [coulombEnergyCoeff]
 
-/-- `α_{k+2} = -(2 α_{k+1} + ε α_k)/((k + 2)(k + 2ℓ + 3))`. -/
+/-- $`\alpha_{k+2} = -(2 \alpha_{k+1} + \varepsilon \alpha_k)/((k + 2)(k + 2\mathcal{l} + 3))`. -/
 theorem coulombEnergyCoeff_add_two (ε : ℝ) (ℓ k : ℕ) :
     coulombEnergyCoeff ε ℓ (k + 2) =
       -(2 * coulombEnergyCoeff ε ℓ (k + 1) + ε * coulombEnergyCoeff ε ℓ k) /
@@ -131,8 +145,8 @@ theorem coulombEnergyCoeff_add_two (ε : ℝ) (ℓ k : ℕ) :
   push_cast
   rfl
 
-/-- The recurrence of the coefficients `α_k` (DLMF 33.19.2), in the form
-`(k + 2)(k + 2ℓ + 3) α_{k+2} + 2 α_{k+1} + ε α_k = 0`. -/
+/-- The recurrence of the coefficients $`\alpha_k` (DLMF 33.19.2), in the form
+$`(k + 2)(k + 2\mathcal{l} + 3) \alpha_{k+2} + 2 \alpha_{k+1} + \varepsilon \alpha_k = 0`. -/
 theorem coulombEnergyCoeff_recurrence (ε : ℝ) (ℓ k : ℕ) :
     ((k : ℝ) + 2) * ((k : ℝ) + 2 * ℓ + 3) * coulombEnergyCoeff ε ℓ (k + 2) +
       2 * coulombEnergyCoeff ε ℓ (k + 1) + ε * coulombEnergyCoeff ε ℓ k = 0 := by
@@ -140,53 +154,57 @@ theorem coulombEnergyCoeff_recurrence (ε : ℝ) (ℓ k : ℕ) :
   field_simp
   ring
 
-/-- `(ℓ + 1) α₁ = -α₀`. -/
+/-- $`(\mathcal{l} + 1) \alpha_1 = -\alpha_0`. -/
 theorem coulombEnergyCoeff_one_mul (ε : ℝ) (ℓ : ℕ) :
     ((ℓ : ℝ) + 1) * coulombEnergyCoeff ε ℓ 1 = -coulombEnergyCoeff ε ℓ 0 := by
   rw [coulombEnergyCoeff_one, coulombEnergyCoeff_zero]
   field_simp
 
-/-- The regular Coulomb function `f(ε, ℓ; r) = r^{ℓ+1} ∑_k α_k r^k` of the variables `(ε, r)`
-(DLMF 33.19.1, 33.14.4–33.14.5). The series converges for every `r`
-(`TauCeti.summable_coulombEnergyCoeff_mul_pow`). -/
+/-- The regular Coulomb function
+$`f(\varepsilon, \mathcal{l}; r) = r^{\mathcal{l}+1} \sum_k \alpha_k r^k` of the variables
+$`(\varepsilon, r)` (DLMF 33.19.1, 33.14.4–33.14.5). The series converges for every {lean}`r`
+({forward}`TauCeti.summable_coulombEnergyCoeff_mul_pow`). -/
 def coulombEnergyF (ε : ℝ) (ℓ : ℕ) (r : ℝ) : ℝ :=
   r ^ (ℓ + 1) * ∑' k : ℕ, coulombEnergyCoeff ε ℓ k * r ^ k
 
-/-- The defining formula of `TauCeti.coulombEnergyF`. -/
+/-- The defining formula of {name}`TauCeti.coulombEnergyF`. -/
 theorem coulombEnergyF_def (ε : ℝ) (ℓ : ℕ) (r : ℝ) :
     coulombEnergyF ε ℓ r = r ^ (ℓ + 1) * ∑' k : ℕ, coulombEnergyCoeff ε ℓ k * r ^ k := (rfl)
 
-/-- The regular Coulomb function vanishes at the origin: `f(ε, ℓ; 0) = 0`. -/
+/-- The regular Coulomb function vanishes at the origin: $`f(\varepsilon, \mathcal{l}; 0) = 0`. -/
 @[simp]
 theorem coulombEnergyF_zero (ε : ℝ) (ℓ : ℕ) : coulombEnergyF ε ℓ 0 = 0 := by
   simp [coulombEnergyF]
 
-/-- The normalising product `A(ε, ℓ) = ∏_{k=0}^{ℓ} (1 + ε k²)` (DLMF 33.14.11). -/
+/-- The normalising product
+$`A(\varepsilon, \mathcal{l}) = \prod_{k=0}^{\mathcal{l}} (1 + \varepsilon k^2)` (DLMF 33.14.11). -/
 def coulombEnergyA (ε : ℝ) (ℓ : ℕ) : ℝ :=
   ∏ k ∈ range (ℓ + 1), (1 + ε * (k : ℝ) ^ 2)
 
-/-- The defining formula of `TauCeti.coulombEnergyA`. -/
+/-- The defining formula of {name}`TauCeti.coulombEnergyA`. -/
 theorem coulombEnergyA_def (ε : ℝ) (ℓ : ℕ) :
     coulombEnergyA ε ℓ = ∏ k ∈ range (ℓ + 1), (1 + ε * (k : ℝ) ^ 2) := (rfl)
 
-/-- `A(ε, 0) = 1`. -/
+/-- $`A(\varepsilon, 0) = 1`. -/
 @[simp]
 theorem coulombEnergyA_zero_right (ε : ℝ) : coulombEnergyA ε 0 = 1 := by
   simp [coulombEnergyA]
 
-/-- `A(0, ℓ) = 1`. -/
+/-- $`A(0, \mathcal{l}) = 1`. -/
 @[simp]
 theorem coulombEnergyA_zero_left (ℓ : ℕ) : coulombEnergyA 0 ℓ = 1 := by
   simp [coulombEnergyA]
 
-/-- `A(ε, ℓ + 1) = A(ε, ℓ) (1 + ε (ℓ + 1)²)`. -/
+/-- $`A(\varepsilon, \mathcal{l} + 1)` equals
+$`A(\varepsilon, \mathcal{l}) (1 + \varepsilon (\mathcal{l} + 1)^2)`. -/
 theorem coulombEnergyA_succ (ε : ℝ) (ℓ : ℕ) :
     coulombEnergyA ε (ℓ + 1) = coulombEnergyA ε ℓ * (1 + ε * ((ℓ : ℝ) + 1) ^ 2) := by
   rw [coulombEnergyA, prod_range_succ, ← coulombEnergyA]
   push_cast
   rfl
 
-/-- `A(ε, ℓ)` vanishes exactly at the exceptional energies `ε = -1/n²` with `1 ≤ n ≤ ℓ`. -/
+/-- $`A(\varepsilon, \mathcal{l})` vanishes exactly at the exceptional energies
+$`\varepsilon = -1/n^2` with $`1 \le n \le \mathcal{l}`. -/
 theorem coulombEnergyA_eq_zero_iff (ε : ℝ) (ℓ : ℕ) :
     coulombEnergyA ε ℓ = 0 ↔ ∃ n : ℕ, 1 ≤ n ∧ n ≤ ℓ ∧ ε = -((n : ℝ) ^ 2)⁻¹ := by
   rw [coulombEnergyA, prod_eq_zero_iff]
@@ -208,40 +226,43 @@ theorem coulombEnergyA_eq_zero_iff (ε : ℝ) (ℓ : ℕ) :
     field_simp
     ring
 
-/-- The parameter `κ` of DLMF 33.14.6: `κ = (-ε)^{-1/2}` for `ε < 0` and `r > 0`,
-`κ = -(-ε)^{-1/2}` for `ε < 0` and `r ≤ 0`, and `κ = i ε^{-1/2}` for `ε ≥ 0`, so that
-`κ² = -1/ε` for `ε ≠ 0` (`TauCeti.coulombKappa_sq`). The value at `ε = 0` is a junk value. -/
+/-- The parameter $`\kappa` of DLMF 33.14.6: $`\kappa = (-\varepsilon)^{-1/2}` for
+$`\varepsilon < 0` and $`r > 0`, $`\kappa = -(-\varepsilon)^{-1/2}` for $`\varepsilon < 0` and
+$`r \le 0`, and $`\kappa = i \varepsilon^{-1/2}` for $`\varepsilon \ge 0`, so that
+$`\kappa^2 = -1/\varepsilon` for $`\varepsilon \ne 0` ({forward}`TauCeti.coulombKappa_sq`). The
+value at $`\varepsilon = 0` is a junk value. -/
 def coulombKappa (ε r : ℝ) : ℂ :=
   if ε < 0 then (if 0 < r then ((Real.sqrt (-ε))⁻¹ : ℂ) else -((Real.sqrt (-ε))⁻¹ : ℂ))
   else I * ((Real.sqrt ε)⁻¹ : ℂ)
 
-/-- The defining formula of `TauCeti.coulombKappa`. -/
+/-- The defining formula of {name}`TauCeti.coulombKappa`. -/
 theorem coulombKappa_def (ε r : ℝ) :
     coulombKappa ε r =
       if ε < 0 then (if 0 < r then ((Real.sqrt (-ε))⁻¹ : ℂ) else -((Real.sqrt (-ε))⁻¹ : ℂ))
       else I * ((Real.sqrt ε)⁻¹ : ℂ) := (rfl)
 
-/-- `κ = (-ε)^{-1/2}` for `ε < 0` and `r > 0`. -/
+/-- $`\kappa = (-\varepsilon)^{-1/2}` for $`\varepsilon < 0` and $`r > 0`. -/
 theorem coulombKappa_of_neg_of_pos {ε r : ℝ} (hε : ε < 0) (hr : 0 < r) :
     coulombKappa ε r = ((Real.sqrt (-ε))⁻¹ : ℂ) := by
   rw [coulombKappa, ite_eq_left hε, ite_eq_left hr]
 
-/-- `κ = -(-ε)^{-1/2}` for `ε < 0` and `r ≤ 0`. -/
+/-- $`\kappa = -(-\varepsilon)^{-1/2}` for $`\varepsilon < 0` and $`r \le 0`. -/
 theorem coulombKappa_of_neg_of_nonpos {ε r : ℝ} (hε : ε < 0) (hr : r ≤ 0) :
     coulombKappa ε r = -((Real.sqrt (-ε))⁻¹ : ℂ) := by
   rw [coulombKappa, ite_eq_left hε, ite_eq_right (not_lt.2 hr)]
 
-/-- `κ = i ε^{-1/2}` for `ε ≥ 0`, whatever `r`. -/
+/-- $`\kappa = i \varepsilon^{-1/2}` for $`\varepsilon \ge 0`, whatever {lean}`r`. -/
 theorem coulombKappa_of_nonneg {ε : ℝ} (hε : 0 ≤ ε) (r : ℝ) :
     coulombKappa ε r = I * ((Real.sqrt ε)⁻¹ : ℂ) := by
   rw [coulombKappa, ite_eq_right (not_lt.2 hε)]
 
-/-- At the junk value `ε = 0` the parameter `κ` is `0`. -/
+/-- At the junk value $`\varepsilon = 0` the parameter $`\kappa` is $`0`. -/
 @[simp]
 theorem coulombKappa_zero_left (r : ℝ) : coulombKappa 0 r = 0 := by
   simp [coulombKappa_of_nonneg le_rfl]
 
-/-- `κ² = -1/ε` (DLMF 33.14.6); both sides vanish at the junk value `ε = 0`. -/
+/-- $`\kappa^2 = -1/\varepsilon` (DLMF 33.14.6); both sides vanish at the junk value
+$`\varepsilon = 0`. -/
 @[simp]
 theorem coulombKappa_sq (ε r : ℝ) : coulombKappa ε r ^ 2 = -(ε : ℂ)⁻¹ := by
   rw [coulombKappa]
@@ -255,17 +276,17 @@ theorem coulombKappa_sq (ε r : ℝ) : coulombKappa ε r ^ 2 = -(ε : ℂ)⁻¹ 
   · rw [mul_pow, I_sq, inv_pow, ← ofReal_pow, Real.sq_sqrt (by linarith)]
     ring
 
-/-- `ε κ² = -1` for `ε ≠ 0`. -/
+/-- $`\varepsilon \kappa^2 = -1` for $`\varepsilon \ne 0`. -/
 theorem ofReal_mul_coulombKappa_sq {ε : ℝ} (hε : ε ≠ 0) (r : ℝ) :
     (ε : ℂ) * coulombKappa ε r ^ 2 = -1 := by
   rw [coulombKappa_sq, mul_neg, mul_inv_cancel₀ (ofReal_ne_zero.mpr hε)]
 
-/-- `κ ≠ 0` for `ε ≠ 0`. -/
+/-- $`\kappa \ne 0` for $`\varepsilon \ne 0`. -/
 theorem coulombKappa_ne_zero {ε : ℝ} (hε : ε ≠ 0) (r : ℝ) : coulombKappa ε r ≠ 0 := by
   intro h
   simpa [h] using ofReal_mul_coulombKappa_sq hε r
 
-/-- At `r > 0` the parameter `κ` lies in the closed right half-plane. -/
+/-- At $`r > 0` the parameter $`\kappa` lies in the closed right half-plane. -/
 theorem re_coulombKappa_nonneg (ε : ℝ) {r : ℝ} (hr : 0 < r) : 0 ≤ (coulombKappa ε r).re := by
   rw [coulombKappa]
   split_ifs with h
@@ -273,19 +294,20 @@ theorem re_coulombKappa_nonneg (ε : ℝ) {r : ℝ} (hr : 0 < r) : 0 ≤ (coulom
     positivity
   · simp
 
-/-! ### The reduced function `ψ(z) = ∑ α_k z^k` -/
+/-! ### The reduced function $`\psi(z) = \sum \alpha_k z^k` -/
 
-/-- The entire function `ψ(z) = ∑_k α_k z^k`, so that `f(ε, ℓ; r) = r^{ℓ+1} ψ(r)`
-(`TauCeti.ofReal_coulombEnergyF`). -/
+/-- The entire function $`\psi(z) = \sum_k \alpha_k z^k`, so that
+$`f(\varepsilon, \mathcal{l}; r) = r^{\mathcal{l}+1} \psi(r)`
+({forward}`TauCeti.ofReal_coulombEnergyF`). -/
 def coulombEnergyFReduced (ε : ℝ) (ℓ : ℕ) (z : ℂ) : ℂ :=
   ∑' k : ℕ, (coulombEnergyCoeff ε ℓ k : ℂ) * z ^ k
 
-/-- The defining formula of `TauCeti.coulombEnergyFReduced`. -/
+/-- The defining formula of {name}`TauCeti.coulombEnergyFReduced`. -/
 theorem coulombEnergyFReduced_def (ε : ℝ) (ℓ : ℕ) (z : ℂ) :
     coulombEnergyFReduced ε ℓ z = ∑' k : ℕ, (coulombEnergyCoeff ε ℓ k : ℂ) * z ^ k := (rfl)
 
-/-- The recursion of the Frobenius coefficients of the reduced equation at the exponent `0`, in
-the form of `TauCeti.regularSingular_solution`, is the recursion of the `α_k`. -/
+/-- The recursion of the Frobenius coefficients of the reduced equation at the exponent $`0`, in
+the form of {name}`TauCeti.regularSingular_solution`, is the recursion of the $`\alpha_k`. -/
 private theorem coulombEnergyCoeff_frobenius (ε : ℝ) (ℓ : ℕ) (s : ℕ) :
     ((0 + s) * (0 + s - 1) + (if (0 : ℕ) = 0 then 2 * (ℓ : ℂ) + 2 else 0) * (0 + s) +
       (if (0 : ℕ) = 1 then 2 else if (0 : ℕ) = 2 then (ε : ℂ) else 0)) *
@@ -310,8 +332,9 @@ private theorem coulombEnergyCoeff_frobenius (ε : ℝ) (ℓ : ℕ) (s : ℕ) :
       simp [show k + 2 - j ≠ 0 by omega, show k + 2 - j ≠ 1 by omega,
         show k + 2 - j ≠ 2 by omega]
 
-/-- The Frobenius theory at the regular singular point `0` of the reduced equation: the series
-converges on every disc, and solves `z ψ'' + (2ℓ + 2) ψ' + (2 + ε z) ψ = 0` on the slit disc. -/
+/-- The Frobenius theory at the regular singular point $`0` of the reduced equation: the series
+converges on every disc, and solves
+$`z \psi'' + (2\mathcal{l} + 2) \psi' + (2 + \varepsilon z) \psi = 0` on the slit disc. -/
 private theorem coulombEnergyFReduced_regularSingular (ε : ℝ) (ℓ : ℕ) (R : ℝ) :
     (∀ z : ℂ, ‖z‖ < R → Summable fun k ↦ (coulombEnergyCoeff ε ℓ k : ℂ) * z ^ k) ∧
       ∀ z ∈ slitPlane, ‖z‖ < R →
@@ -351,22 +374,22 @@ private theorem coulombEnergyFReduced_regularSingular (ε : ℝ) (ℓ : ℕ) (R 
   field_simp at h
   linear_combination h
 
-/-- The series `∑ α_k z^k` converges for every complex `z`. -/
+/-- The series $`\sum \alpha_k z^k` converges for every complex {lean}`z`. -/
 theorem summable_coulombEnergyCoeff_mul_pow (ε : ℝ) (ℓ : ℕ) (z : ℂ) :
     Summable fun k ↦ (coulombEnergyCoeff ε ℓ k : ℂ) * z ^ k :=
   (coulombEnergyFReduced_regularSingular ε ℓ (‖z‖ + 1)).1 z (by linarith)
 
-/-- `ψ(z) = ∑ α_k z^k` as a `HasSum`, for every complex `z`. -/
+/-- $`\psi(z) = \sum \alpha_k z^k` as a {name}`HasSum`, for every complex {lean}`z`. -/
 theorem hasSum_coulombEnergyFReduced (ε : ℝ) (ℓ : ℕ) (z : ℂ) :
     HasSum (fun k ↦ (coulombEnergyCoeff ε ℓ k : ℂ) * z ^ k) (coulombEnergyFReduced ε ℓ z) :=
   (summable_coulombEnergyCoeff_mul_pow ε ℓ z).hasSum
 
-/-- The series `∑ α_k r^k` converges for every real `r`. -/
+/-- The series $`\sum \alpha_k r^k` converges for every real {lean}`r`. -/
 theorem summable_coulombEnergyCoeff_mul_pow_real (ε : ℝ) (ℓ : ℕ) (r : ℝ) :
     Summable fun k ↦ coulombEnergyCoeff ε ℓ k * r ^ k :=
   (summable_ofReal.mp <| by simpa using summable_coulombEnergyCoeff_mul_pow ε ℓ r)
 
-/-- The reduced function `ψ` is analytic on `ℂ`. -/
+/-- The reduced function $`\psi` is analytic on $`\mathbb{C}`. -/
 theorem analyticOnNhd_coulombEnergyFReduced (ε : ℝ) (ℓ : ℕ) :
     AnalyticOnNhd ℂ (coulombEnergyFReduced ε ℓ) univ := by
   have h := hasFPowerSeriesOnBall_tsum_mul_pow (fun k ↦ (coulombEnergyCoeff ε ℓ k : ℂ))
@@ -374,20 +397,21 @@ theorem analyticOnNhd_coulombEnergyFReduced (ε : ℝ) (ℓ : ℕ) :
       fun z _ _ ↦ summable_coulombEnergyCoeff_mul_pow ε ℓ z)
   exact fun z _ ↦ h.analyticAt_of_mem (by simp)
 
-/-- The reduced function `ψ` is entire. -/
+/-- The reduced function $`\psi` is entire. -/
 theorem differentiable_coulombEnergyFReduced (ε : ℝ) (ℓ : ℕ) :
     Differentiable ℂ (coulombEnergyFReduced ε ℓ) := fun z ↦
   (analyticOnNhd_coulombEnergyFReduced ε ℓ z (mem_univ z)).differentiableAt
 
-/-- `ψ(0) = α₀`. -/
+/-- $`\psi(0) = \alpha_0`. -/
 @[simp]
 theorem coulombEnergyFReduced_zero (ε : ℝ) (ℓ : ℕ) :
     coulombEnergyFReduced ε ℓ 0 = coulombEnergyCoeff ε ℓ 0 := by
   rw [coulombEnergyFReduced, tsum_eq_single 0 fun k hk ↦ by simp [hk]]
   simp
 
-/-- The reduced Coulomb equation `z ψ'' + (2ℓ + 2) ψ' + (2 + ε z) ψ = 0` for
-`ψ(z) = ∑ α_k z^k`, at every complex `z`. -/
+/-- The reduced Coulomb equation
+$`z \psi'' + (2\mathcal{l} + 2) \psi' + (2 + \varepsilon z) \psi = 0` for
+$`\psi(z) = \sum \alpha_k z^k`, at every complex {lean}`z`. -/
 theorem coulombEnergyFReduced_ode (ε : ℝ) (ℓ : ℕ) (z : ℂ) :
     z * deriv (deriv (coulombEnergyFReduced ε ℓ)) z +
         (2 * ℓ + 2) * deriv (coulombEnergyFReduced ε ℓ) z +
@@ -409,8 +433,9 @@ theorem coulombEnergyFReduced_ode (ε : ℝ) (ℓ : ℕ) (z : ℂ) :
 
 /-! ### Uniqueness of entire solutions of the reduced equation -/
 
-/-- The derivatives `D n = ψ⁽ⁿ⁾(0)` of an entire solution of the reduced Coulomb equation satisfy
-`(ℓ + 1) D 1 + D 0 = 0` and `(n + 2ℓ + 3) D (n + 2) + 2 D (n + 1) + ε (n + 1) D n = 0`. -/
+/-- The derivatives $`D n = \psi^{(n)}(0)` of an entire solution of the reduced Coulomb equation
+satisfy $`(\mathcal{l} + 1) D 1 + D 0 = 0` and
+$`(n + 2\mathcal{l} + 3) D (n + 2) + 2 D (n + 1) + \varepsilon (n + 1) D n = 0`. -/
 private theorem iteratedDeriv_zero_of_coulomb_ode {ε : ℝ} {ℓ : ℕ} {ψ : ℂ → ℂ}
     (hψ : Differentiable ℂ ψ)
     (hode : ∀ z, z * deriv (deriv ψ) z + (2 * ℓ + 2) * deriv ψ z + (2 + ε * z) * ψ z = 0) :
@@ -439,8 +464,9 @@ private theorem iteratedDeriv_zero_of_coulomb_ode {ε : ℝ} {ℓ : ℕ} {ψ : �
   simp only [iteratedDeriv_succ'] at h ⊢
   linear_combination h
 
-/-- An entire solution `ψ` of the reduced Coulomb equation
-`z ψ'' + (2ℓ + 2) ψ' + (2 + ε z) ψ = 0` with `ψ(0) = α₀` is `∑ α_k z^k`. -/
+/-- An entire solution {lean}`ψ` of the reduced Coulomb equation
+$`z \psi'' + (2\mathcal{l} + 2) \psi' + (2 + \varepsilon z) \psi = 0` with $`\psi(0) = \alpha_0` is
+$`\sum \alpha_k z^k`. -/
 theorem hasSum_coulombEnergyCoeff_of_ode {ε : ℝ} {ℓ : ℕ} {ψ : ℂ → ℂ} (hψ : Differentiable ℂ ψ)
     (h0 : ψ 0 = coulombEnergyCoeff ε ℓ 0)
     (hode : ∀ z, z * deriv (deriv ψ) z + (2 * ℓ + 2) * deriv ψ z + (2 + ε * z) * ψ z = 0)
@@ -475,8 +501,8 @@ theorem hasSum_coulombEnergyCoeff_of_ode {ε : ℝ} {ℓ : ℕ} {ψ : ℂ → �
   have : (k ! : ℂ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero k
   field_simp
 
-/-- An entire solution of the reduced Coulomb equation with value `α₀` at `0` is
-`TauCeti.coulombEnergyFReduced`. -/
+/-- An entire solution of the reduced Coulomb equation with value $`\alpha_0` at $`0` is
+{name}`TauCeti.coulombEnergyFReduced`. -/
 theorem eq_coulombEnergyFReduced_of_ode {ε : ℝ} {ℓ : ℕ} {ψ : ℂ → ℂ} (hψ : Differentiable ℂ ψ)
     (h0 : ψ 0 = coulombEnergyCoeff ε ℓ 0)
     (hode : ∀ z, z * deriv (deriv ψ) z + (2 * ℓ + 2) * deriv ψ z + (2 + ε * z) * ψ z = 0) :
@@ -486,9 +512,11 @@ theorem eq_coulombEnergyFReduced_of_ode {ε : ℝ} {ℓ : ℕ} {ψ : ℂ → ℂ
 
 /-! ### The Kummer form -/
 
-/-- For `ε κ² = -1`, the Kummer form `2^{ℓ+1} e^{-z/κ} 𝐌(ℓ + 1 - κ, 2ℓ + 2, 2z/κ)` solves the
-reduced Coulomb equation `z ψ'' + (2ℓ + 2) ψ' + (2 + ε z) ψ = 0`: it is `2κ⁻¹ e^{-z/κ}` times
-Kummer's equation at `2z/κ`. -/
+/-- For $`\varepsilon \kappa^2 = -1`, the Kummer form
+$`2^{\mathcal{l}+1} e^{-z/\kappa} \mathbf{M}(\mathcal{l} + 1 - \kappa, 2\mathcal{l} + 2, 2z/\kappa)`
+solves the reduced Coulomb equation
+$`z \psi'' + (2\mathcal{l} + 2) \psi' + (2 + \varepsilon z) \psi = 0`: it is
+$`2\kappa^{-1} e^{-z/\kappa}` times Kummer's equation at $`2z/\kappa`. -/
 private theorem coulombKummer_ode {ε : ℝ} {κ : ℂ} (hεκ : (ε : ℂ) * κ ^ 2 = -1) (ℓ : ℕ)
     (z : ℂ) :
     let u := fun w : ℂ ↦ 2 ^ (ℓ + 1) * cexp (-w / κ) *
@@ -535,8 +563,10 @@ private theorem coulombKummer_ode {ε : ℝ} {κ : ℂ} (hεκ : (ε : ℂ) * κ
     (C * cexp (-z / κ) * F (2 * z / κ) * z * κ⁻¹ ^ 2) * hεκ -
     (C * cexp (-z / κ) * F (2 * z / κ) * (z * ε * (1 + κ⁻¹ * κ) + 2)) * hc
 
-/-- For `ε κ² = -1` (that is, `κ = ±(-1/ε)^{1/2}`), the reduced function is
-`ψ(z) = 2^{ℓ+1} e^{-z/κ} 𝐌(ℓ + 1 - κ, 2ℓ + 2, 2z/κ)`. -/
+/-- For $`\varepsilon \kappa^2 = -1` (that is, $`\kappa = \pm(-1/\varepsilon)^{1/2}`), the reduced
+function is
+$`\psi(z) = 2^{\mathcal{l}+1} e^{-z/\kappa} \mathbf{M}(\mathcal{l} + 1 - \kappa, 2\mathcal{l} + 2, 2z/\kappa)`.
+-/
 theorem coulombEnergyFReduced_eq_kummer {ε : ℝ} {κ : ℂ} (hεκ : (ε : ℂ) * κ ^ 2 = -1) (ℓ : ℕ)
     (z : ℂ) :
     coulombEnergyFReduced ε ℓ z = 2 ^ (ℓ + 1) * cexp (-z / κ) *
@@ -552,37 +582,40 @@ theorem coulombEnergyFReduced_eq_kummer {ε : ℝ} {κ : ℂ} (hεκ : (ε : ℂ
 
 /-! ### The regular Coulomb function -/
 
-/-- `f(ε, ℓ; r) = r^{ℓ+1} ψ(r)` with `ψ(z) = ∑ α_k z^k`. -/
+/-- $`f(\varepsilon, \mathcal{l}; r) = r^{\mathcal{l}+1} \psi(r)` with
+$`\psi(z) = \sum \alpha_k z^k`. -/
 theorem ofReal_coulombEnergyF (ε : ℝ) (ℓ : ℕ) (r : ℝ) :
     (coulombEnergyF ε ℓ r : ℂ) = (r : ℂ) ^ (ℓ + 1) * coulombEnergyFReduced ε ℓ r := by
   simp [coulombEnergyF, coulombEnergyFReduced, ofReal_tsum]
 
-/-- On `ℝ`, `f(ε, ℓ; ·)` is the real part of the entire function `Φ(z) = z^{ℓ+1} ψ(z)`. -/
+/-- On $`\mathbb{R}`, $`f(\varepsilon, \mathcal{l}; \cdot)` is the real part of the entire function
+$`\Phi(z) = z^{\mathcal{l}+1} \psi(z)`. -/
 private theorem coulombEnergyF_eq_re (ε : ℝ) (ℓ : ℕ) :
     coulombEnergyF ε ℓ = fun x : ℝ ↦ ((x : ℂ) ^ (ℓ + 1) * coulombEnergyFReduced ε ℓ x).re :=
   funext fun x ↦ by rw [← ofReal_coulombEnergyF, ofReal_re]
 
-/-- The regular Coulomb function `f(ε, ℓ; ·)` is real analytic on `ℝ`. -/
+/-- The regular Coulomb function $`f(\varepsilon, \mathcal{l}; \cdot)` is real analytic on
+$`\mathbb{R}`. -/
 theorem analyticOnNhd_coulombEnergyF (ε : ℝ) (ℓ : ℕ) :
     AnalyticOnNhd ℝ (coulombEnergyF ε ℓ) univ := by
   rw [coulombEnergyF_eq_re]
   exact fun x _ ↦ AnalyticAt.re_ofReal
     ((analyticAt_id.pow (ℓ + 1)).mul (analyticOnNhd_coulombEnergyFReduced ε ℓ x (mem_univ _)))
 
-/-- The regular Coulomb function `f(ε, ℓ; ·)` is smooth. -/
+/-- The regular Coulomb function $`f(\varepsilon, \mathcal{l}; \cdot)` is smooth. -/
 theorem contDiff_coulombEnergyF (ε : ℝ) (ℓ : ℕ) {n : WithTop ℕ∞} :
     ContDiff ℝ n (coulombEnergyF ε ℓ) :=
   contDiff_iff_contDiffAt.2 fun x ↦ (analyticOnNhd_coulombEnergyF ε ℓ x (mem_univ x)).contDiffAt
 
-/-- The regular Coulomb function `f(ε, ℓ; ·)` is differentiable. -/
+/-- The regular Coulomb function $`f(\varepsilon, \mathcal{l}; \cdot)` is differentiable. -/
 theorem differentiable_coulombEnergyF (ε : ℝ) (ℓ : ℕ) :
     Differentiable ℝ (coulombEnergyF ε ℓ) := fun x ↦
   (analyticOnNhd_coulombEnergyF ε ℓ x (mem_univ x)).differentiableAt
 
-/-! ### Joint analyticity in `(ε, r)` -/
+/-! ### Joint analyticity in $`(\varepsilon, r)` -/
 
-/-- The coefficients `α_k` at a complex energy `w`, by the recursion of
-`TauCeti.coulombEnergyCoeff`. -/
+/-- The coefficients $`\alpha_k` at a complex energy {lean}`w`, by the recursion of
+{name}`TauCeti.coulombEnergyCoeff`. -/
 private def coulombEnergyCoeffC (w : ℂ) (ℓ : ℕ) : ℕ → ℂ
   | 0 => 2 ^ (ℓ + 1) / ((2 * ℓ + 1)! : ℂ)
   | 1 => -(2 ^ (ℓ + 1) / ((2 * ℓ + 1)! : ℂ)) / ((ℓ : ℂ) + 1)
@@ -622,7 +655,7 @@ private theorem differentiable_coulombEnergyCoeffC (ℓ : ℕ) :
     simp only [coulombEnergyCoeffC]
     fun_prop
 
-/-- The bound `|α_k(w)| ≤ α₀ (2 + |w|)^k / k!`, uniform for bounded `w`. -/
+/-- The bound $`|\alpha_k(w)| \le \alpha_0 (2 + |w|)^k / k!`, uniform for bounded {lean}`w`. -/
 private theorem norm_coulombEnergyCoeffC_le (w : ℂ) (ℓ : ℕ) :
     ∀ k, ‖coulombEnergyCoeffC w ℓ k‖ ≤
       2 ^ (ℓ + 1) / ((2 * ℓ + 1)! : ℝ) * (2 + ‖w‖) ^ k / k !
@@ -677,7 +710,8 @@ private theorem norm_coulombEnergyCoeffC_le (w : ℂ) (ℓ : ℕ) :
           field_simp
           ring
 
-/-- The real Coulomb coefficients satisfy `|α_k| ≤ α₀ (2 + |ε|)^k / k!`, uniformly in `ℓ`. -/
+/-- The real Coulomb coefficients satisfy $`|\alpha_k| \le \alpha_0 (2 + |\varepsilon|)^k / k!`,
+uniformly in {lean}`ℓ`. -/
 theorem abs_coulombEnergyCoeff_le (ε : ℝ) (ℓ k : ℕ) :
     |coulombEnergyCoeff ε ℓ k| ≤ coulombEnergyCoeff ε ℓ 0 * (2 + |ε|) ^ k / k ! := by
   have h := norm_coulombEnergyCoeffC_le (ε : ℂ) ℓ k
@@ -685,8 +719,8 @@ theorem abs_coulombEnergyCoeff_le (ε : ℝ) (ℓ k : ℕ) :
     Complex.norm_real, Real.norm_eq_abs] at h
   simpa only [coulombEnergyCoeff_zero] using h
 
-/-- The series `∑ α_k(w) z^k` as a function of the pair `(w, z)`, written as `v : Fin 2 → ℂ`,
-is analytic on `ℂ²`. -/
+/-- The series $`\sum \alpha_k(w) z^k` as a function of the pair $`(w, z)`, written as a vector $`v`
+of type {lean}`Fin 2 → ℂ`, is analytic on $`\mathbb{C}^2`. -/
 private theorem analyticOnNhd_tsum_coulombEnergyCoeffC (ℓ : ℕ) :
     AnalyticOnNhd ℂ (fun v : Fin 2 → ℂ ↦ ∑' k, coulombEnergyCoeffC (v 0) ℓ k * v 1 ^ k) univ := by
   intro v _
@@ -714,8 +748,9 @@ private theorem analyticOnNhd_tsum_coulombEnergyCoeffC (ℓ : ℕ) :
   have hk := hdiff k
   exact Differentiable.differentiableOn (by fun_prop)
 
-/-- **Joint analyticity** (DLMF 33.14(ii)): the regular Coulomb function `f(ε, ℓ; r)` is real
-analytic in `(ε, r)` on `ℝ × ℝ`. -/
+/-- *Joint analyticity* (DLMF 33.14(ii)): the regular Coulomb function
+$`f(\varepsilon, \mathcal{l}; r)` is real analytic in $`(\varepsilon, r)` on
+$`\mathbb{R} \times \mathbb{R}`. -/
 theorem analyticOnNhd_coulombEnergyF_joint (ℓ : ℕ) :
     AnalyticOnNhd ℝ (fun p : ℝ × ℝ ↦ coulombEnergyF p.1 ℓ p.2) univ := by
   intro p _
@@ -736,8 +771,8 @@ theorem analyticOnNhd_coulombEnergyF_joint (ℓ : ℕ) :
     (((analyticOnNhd_tsum_coulombEnergyCoeffC ℓ) (ι p) (mem_univ _)).restrictScalars.comp hι))
 
 open Asymptotics in
-/-- **The behaviour at the origin** (DLMF 33.14(ii)): `f(ε, ℓ; r) ∼ (2r)^{ℓ+1}/(2ℓ + 1)!` as
-`r → 0`. -/
+/-- *The behaviour at the origin* (DLMF 33.14(ii)):
+$`f(\varepsilon, \mathcal{l}; r) \sim (2r)^{\mathcal{l}+1}/(2\mathcal{l} + 1)!` as $`r \to 0`. -/
 theorem isEquivalent_coulombEnergyF_nhds_zero (ε : ℝ) (ℓ : ℕ) :
     coulombEnergyF ε ℓ ~[𝓝 0] fun r ↦ (2 * r) ^ (ℓ + 1) / ((2 * ℓ + 1)! : ℝ) := by
   -- `f(ε, ℓ; r) = r^{ℓ+1} g(r)` with `g(r) = ∑ α_k r^k = Re ψ(r)` continuous and `g(0) = α₀ ≠ 0`.
@@ -765,8 +800,10 @@ theorem isEquivalent_coulombEnergyF_nhds_zero (ε : ℝ) (ℓ : ℕ) :
   rw [hf, hlead]
   exact IsEquivalent.refl.mul hlim
 
-/-- **The Kummer form of `f`** (DLMF 33.14.5): for `ε ≠ 0`, with `κ` of DLMF 33.14.6,
-`f(ε, ℓ; r) = (2r)^{ℓ+1} e^{-r/κ} 𝐌(ℓ + 1 - κ, 2ℓ + 2, 2r/κ)`. -/
+/-- *The Kummer form of $`f`* (DLMF 33.14.5): for $`\varepsilon \ne 0`, with $`\kappa` of DLMF
+33.14.6,
+$`f(\varepsilon, \mathcal{l}; r) = (2r)^{\mathcal{l}+1} e^{-r/\kappa} \mathbf{M}(\mathcal{l} + 1 - \kappa, 2\mathcal{l} + 2, 2r/\kappa)`.
+-/
 theorem coulombEnergyF_eq_kummer {ε : ℝ} (hε : ε ≠ 0) (ℓ : ℕ) (r : ℝ) :
     (coulombEnergyF ε ℓ r : ℂ) =
       (2 * (r : ℂ)) ^ (ℓ + 1) * cexp (-(r : ℂ) / coulombKappa ε r) *
@@ -776,9 +813,10 @@ theorem coulombEnergyF_eq_kummer {ε : ℝ} (hε : ε ≠ 0) (ℓ : ℕ) (r : �
     mul_pow]
   ring
 
-/-- **The Whittaker form of the entire extension**: for a fixed `κ` with `ε κ² = -1`, the entire
-function `Φ(z) = z^{ℓ+1} ψ(z)` is `κ^{ℓ+1} M_{κ,ℓ+1/2}(2z/κ)/(2ℓ + 1)!`, with the Whittaker
-function `Complex.whittakerM`. -/
+/-- *The Whittaker form of the entire extension*: for a fixed {lean}`κ` with
+$`\varepsilon \kappa^2 = -1`, the entire function $`\Phi(z) = z^{\mathcal{l}+1} \psi(z)` is
+$`\kappa^{\mathcal{l}+1} M_{\kappa,\mathcal{l}+1/2}(2z/\kappa)/(2\mathcal{l} + 1)!`, with the
+Whittaker function {name}`Complex.whittakerM`. -/
 theorem pow_mul_coulombEnergyFReduced_eq_whittakerM {ε : ℝ} {κ : ℂ}
     (hεκ : (ε : ℂ) * κ ^ 2 = -1) (ℓ : ℕ) :
     (fun z : ℂ ↦ z ^ (ℓ + 1) * coulombEnergyFReduced ε ℓ z) =
@@ -803,9 +841,10 @@ theorem pow_mul_coulombEnergyFReduced_eq_whittakerM {ε : ℝ} {κ : ℂ}
   field_simp
   ring
 
-/-- **The Whittaker form of `f`** (DLMF 33.14.4): for a fixed `κ` with `ε κ² = -1`,
-`f(ε, ℓ; r) = κ^{ℓ+1} M_{κ,ℓ+1/2}(2r/κ)/(2ℓ + 1)!`, with the Whittaker function
-`Complex.whittakerM`. -/
+/-- *The Whittaker form of $`f`* (DLMF 33.14.4): for a fixed {lean}`κ` with
+$`\varepsilon \kappa^2 = -1`,
+$`f(\varepsilon, \mathcal{l}; r) = \kappa^{\mathcal{l}+1} M_{\kappa,\mathcal{l}+1/2}(2r/\kappa)/(2\mathcal{l} + 1)!`,
+with the Whittaker function {name}`Complex.whittakerM`. -/
 theorem coulombEnergyF_eq_whittakerM {ε : ℝ} {κ : ℂ} (hεκ : (ε : ℂ) * κ ^ 2 = -1) (ℓ : ℕ)
     (r : ℝ) :
     (coulombEnergyF ε ℓ r : ℂ) =
@@ -813,8 +852,10 @@ theorem coulombEnergyF_eq_whittakerM {ε : ℝ} {κ : ℂ} (hεκ : (ε : ℂ) *
   rw [ofReal_coulombEnergyF]
   exact congrFun (pow_mul_coulombEnergyFReduced_eq_whittakerM hεκ ℓ) r
 
-/-- The entire extension `Φ(z) = z^{ℓ+1} ψ(z)` of `f(ε, ℓ; ·)` solves the Coulomb equation
-`Φ'' + (ε + 2/z - ℓ(ℓ + 1)/z²) Φ = 0` at every complex `z ≠ 0`. -/
+/-- The entire extension $`\Phi(z) = z^{\mathcal{l}+1} \psi(z)` of
+$`f(\varepsilon, \mathcal{l}; \cdot)` solves the Coulomb equation
+$`\Phi'' + (\varepsilon + 2/z - \mathcal{l}(\mathcal{l} + 1)/z^2) \Phi = 0` at every complex
+$`z \ne 0`. -/
 theorem hasDerivAt_deriv_pow_mul_coulombEnergyFReduced (ε : ℝ) (ℓ : ℕ) {z : ℂ} (hz : z ≠ 0) :
     HasDerivAt (deriv fun z ↦ z ^ (ℓ + 1) * coulombEnergyFReduced ε ℓ z)
       (-((ε : ℂ) + 2 / z - (ℓ : ℂ) * (ℓ + 1) / z ^ 2) *
@@ -844,8 +885,8 @@ theorem hasDerivAt_deriv_pow_mul_coulombEnergyFReduced (ε : ℝ) (ℓ : ℕ) {z
   push_cast
   linear_combination z ^ ℓ * z ^ 2 * hode + ((ℓ : ℂ) + 1) * ψ z * z * hA
 
-/-- The derivative of `f(ε, ℓ; ·)` on `ℝ` is the real part of the derivative of the entire
-function `Φ(z) = z^{ℓ+1} ψ(z)` on the real line. -/
+/-- The derivative of $`f(\varepsilon, \mathcal{l}; \cdot)` on $`\mathbb{R}` is the real part of the
+derivative of the entire function $`\Phi(z) = z^{\mathcal{l}+1} \psi(z)` on the real line. -/
 theorem deriv_coulombEnergyF (ε : ℝ) (ℓ : ℕ) :
     deriv (coulombEnergyF ε ℓ) =
       fun r : ℝ ↦ (deriv (fun z : ℂ ↦ z ^ (ℓ + 1) * coulombEnergyFReduced ε ℓ z) r).re := by
@@ -855,8 +896,8 @@ theorem deriv_coulombEnergyF (ε : ℝ) (ℓ : ℕ) :
   rw [coulombEnergyF_eq_re]
   exact funext fun x ↦ (hΦd x).hasDerivAt.real_of_complex.deriv
 
-/-- **The Coulomb equation in the variables `(ε, r)`** (DLMF 33.14.1): for `r ≠ 0`,
-`f'' + (ε + 2/r - ℓ(ℓ + 1)/r²) f = 0`. -/
+/-- *The Coulomb equation in the variables $`(\varepsilon, r)`* (DLMF 33.14.1): for $`r \ne 0`,
+$`f'' + (\varepsilon + 2/r - \mathcal{l}(\mathcal{l} + 1)/r^2) f = 0`. -/
 theorem coulombEnergyF_equation (ε : ℝ) (ℓ : ℕ) {r : ℝ} (hr : r ≠ 0) :
     deriv (deriv (coulombEnergyF ε ℓ)) r +
         (ε + 2 / r - (ℓ : ℝ) * (ℓ + 1) / r ^ 2) * coulombEnergyF ε ℓ r = 0 := by
@@ -867,11 +908,12 @@ theorem coulombEnergyF_equation (ε : ℝ) (ℓ : ℕ) {r : ℝ} (hr : r ≠ 0) 
     ← ofReal_coulombEnergyF, ← ofReal_mul, ofReal_re]
   ring
 
-/-! ### The product `A(ε, ℓ)` -/
+/-! ### The product $`A(\varepsilon, \mathcal{l})` -/
 
-/-- **The Gamma form of `A(ε, ℓ)`** (DLMF 33.14.12): for `ε ≠ 0`, with `κ` of DLMF 33.14.6 at
-`r > 0`, `A(ε, ℓ) = Γ(1 + ℓ + κ)/Γ(κ - ℓ) · κ^{-2ℓ-1}`. At the poles of `Γ(κ - ℓ)` both sides
-vanish. -/
+/-- *The Gamma form of $`A(\varepsilon, \mathcal{l})`* (DLMF 33.14.12): for $`\varepsilon \ne 0`,
+with $`\kappa` of DLMF 33.14.6 at $`r > 0`,
+$`A(\varepsilon, \mathcal{l}) = \Gamma(1 + \mathcal{l} + \kappa)/\Gamma(\kappa - \mathcal{l}) \cdot \kappa^{-2\mathcal{l}-1}`.
+At the poles of $`\Gamma(\kappa - \mathcal{l})` both sides vanish. -/
 theorem coulombEnergyA_eq_gamma {ε : ℝ} (hε : ε ≠ 0) (ℓ : ℕ) :
     (coulombEnergyA ε ℓ : ℂ) =
       Gamma (1 + ℓ + coulombKappa ε 1) / Gamma (coulombKappa ε 1 - ℓ) *

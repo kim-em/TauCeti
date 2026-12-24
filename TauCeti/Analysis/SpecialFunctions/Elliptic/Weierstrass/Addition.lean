@@ -8,49 +8,57 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.AdditionTheorem
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.Sigma
 import Mathlib.Analysis.Normed.Module.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Addition and duplication formulas for the Weierstrass `ζ` and `σ` functions
+# Addition and duplication formulas for the Weierstrass $`\zeta` and $`\sigma` functions
 
-For a pair of periods `L` with lattice `Λ`, this file proves the classical addition theorems of the
-Weierstrass `ζ` and `σ` functions: for `u, v ∉ Λ`,
+For a pair of periods $`L` with lattice $`\Lambda`, this file proves the classical addition theorems
+of the Weierstrass $`\zeta` and $`\sigma` functions: for $`u, v \notin \Lambda`,
 
-  `ζ(u + v) + ζ(u - v) = 2 ζ(u) + ℘'(u) / (℘(u) - ℘(v))` (when `℘(u) ≠ ℘(v)`),
-  `ζ(u + v) = ζ(u) + ζ(v) + (℘'(u) - ℘'(v)) / (2 (℘(u) - ℘(v)))` (when `℘(u) ≠ ℘(v)`),
-  `σ(u + v) σ(u - v) = (℘(v) - ℘(u)) σ(u)² σ(v)²`,
+  $`\zeta(u + v) + \zeta(u - v) = 2 \zeta(u) + \mathcal{P}'(u) / (\mathcal{P}(u) - \mathcal{P}(v))`
+  (when $`\mathcal{P}(u) \ne \mathcal{P}(v)`),
+  $`\zeta(u + v) = \zeta(u) + \zeta(v) + (\mathcal{P}'(u) - \mathcal{P}'(v)) / (2 (\mathcal{P}(u) - \mathcal{P}(v)))`
+  (when $`\mathcal{P}(u) \ne \mathcal{P}(v)`),
+  $`\sigma(u + v) \sigma(u - v) = (\mathcal{P}(v) - \mathcal{P}(u)) \sigma(u)^2 \sigma(v)^2`,
 
-and the duplication formula `σ(2 z) = -℘'(z) σ(z)⁴`.
+and the duplication formula $`\sigma(2 z) = -\mathcal{P}'(z) \sigma(z)^4`.
 
-The addition formula for `σ` expresses `℘(v) - ℘(u)` through the zeros of `σ`; the duplication
-formula is its limit as `v → u`. They are the identities from which the addition and duplication
-formulas of the theta functions of a lattice, built from `σ` by a Gaussian factor and a translation,
-are derived.
+The addition formula for $`\sigma` expresses $`\mathcal{P}(v) - \mathcal{P}(u)` through the zeros of
+$`\sigma`; the duplication formula is its limit as $`v \to u`. They are the identities from which
+the addition and duplication formulas of the theta functions of a lattice, built from $`\sigma` by a
+Gaussian factor and a translation, are derived.
 
 ## Main results
 
-* `PeriodPair.weierstrassZeta_add_add_weierstrassZeta_sub`:
-  `ζ(u + v) + ζ(u - v) = 2 ζ(u) + ℘'(u) / (℘(u) - ℘(v))`.
-* `PeriodPair.weierstrassZeta_add`: the addition theorem for `ζ`.
-* `PeriodPair.weierstrassSigma_add_mul_weierstrassSigma_sub`: the addition formula for `σ`.
-* `PeriodPair.weierstrassSigma_two_mul`: the duplication formula for `σ`.
+* {forward}`PeriodPair.weierstrassZeta_add_add_weierstrassZeta_sub`:
+  $`\zeta(u + v) + \zeta(u - v) = 2 \zeta(u) + \mathcal{P}'(u) / (\mathcal{P}(u) - \mathcal{P}(v))`.
+* {forward}`PeriodPair.weierstrassZeta_add`: the addition theorem for $`\zeta`.
+* {forward}`PeriodPair.weierstrassSigma_add_mul_weierstrassSigma_sub`: the addition formula for
+  $`\sigma`.
+* {forward}`PeriodPair.weierstrassSigma_two_mul`: the duplication formula for $`\sigma`.
 
 ## Implementation notes
 
-As for the addition theorem of `℘` (`PeriodPair.weierstrassP_add`), the proofs use differentiation
-and connectedness rather than Liouville's theorem. For fixed `v ∉ Λ`, the set of `u` with
-`u, u + v, u - v ∉ Λ` is the complement of a countable set, hence open and connected. On it the
-function `ζ(u + v) + ζ(u - v) - 2 ζ(u) - ℘'(u) / (℘(u) - ℘(v))` has derivative zero, by the addition
-theorem of `℘` applied to `℘(u + v)` and `℘(u - v)` and by `℘'' = 6 ℘² - g₂ / 2`. It is therefore
-constant, and being odd in `u` it vanishes. This identity says that `σ(u + v) σ(u - v)` and
-`(℘(v) - ℘(u)) σ(u)² σ(v)²` have the same logarithmic derivative in `u`, as `σ' / σ = ζ`; so they
-are proportional, and comparing them as `u → 0`, where both tend to `-σ(v)²`, shows that the
-constant is `1`.
+As for the addition theorem of {forward_lean}`℘` ({name}`PeriodPair.weierstrassP_add`), the proofs
+use differentiation and connectedness rather than Liouville's theorem. For fixed
+$`v \notin \Lambda`, the set of $`u` with $`u, u + v, u - v \notin \Lambda` is the complement of a
+countable set, hence open and connected. On it the function
+$`\zeta(u + v) + \zeta(u - v) - 2 \zeta(u) - \mathcal{P}'(u) / (\mathcal{P}(u) - \mathcal{P}(v))`
+has derivative zero, by the addition theorem of {forward_lean}`℘` applied to $`\mathcal{P}(u + v)`
+and $`\mathcal{P}(u - v)` and by $`\mathcal{P}'' = 6 \mathcal{P}^2 - g_2 / 2`. It is therefore
+constant, and being odd in $`u` it vanishes. This identity says that $`\sigma(u + v) \sigma(u - v)`
+and $`(\mathcal{P}(v) - \mathcal{P}(u)) \sigma(u)^2 \sigma(v)^2` have the same logarithmic
+derivative in $`u`, as $`\sigma' / \sigma = \zeta`; so they are proportional, and comparing them as
+$`u \to 0`, where both tend to $`-\sigma(v)^2`, shows that the constant is $`1`.
 
 ## References
 
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, 4th ed., Cambridge University
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, 4th ed., Cambridge University
   Press, 1927, §§20.41, 20.53.
-* *NIST Digital Library of Mathematical Functions*, §23.10.
+* _NIST Digital Library of Mathematical Functions_, §23.10.
 -/
 
 public section
@@ -64,8 +72,8 @@ namespace PeriodPair
 
 variable (L : PeriodPair) {u v : ℂ}
 
-/-- For `v ∈ ℂ`, the points `u` with `u, u + v, u - v ∉ Λ` form an open connected set: the
-complement of three translates of the countable closed set `Λ`. -/
+/-- For $`v \in \mathbb{C}`, the points $`u` with $`u, u + v, u - v \notin \Lambda` form an open
+connected set: the complement of three translates of the countable closed set $`\Lambda`. -/
 private lemma isOpen_isPreconnected_addition (v : ℂ) :
     IsOpen {u : ℂ | u ∉ L.lattice ∧ u + v ∉ L.lattice ∧ u - v ∉ L.lattice} ∧
       IsPreconnected {u : ℂ | u ∉ L.lattice ∧ u + v ∉ L.lattice ∧ u - v ∉ L.lattice} := by
@@ -80,14 +88,16 @@ private lemma isOpen_isPreconnected_addition (v : ℂ) :
       (L.countable_lattice.preimage sub_left_injective)).isConnected_compl_of_one_lt_rank
         (by simp)).isPreconnected⟩
 
-/-- Away from the lattice, `℘(u) ≠ ℘(v)` exactly when `u + v ∉ Λ` and `u - v ∉ Λ`. -/
+/-- Away from the lattice, $`\mathcal{P}(u) \ne \mathcal{P}(v)` exactly when $`u + v \notin \Lambda`
+and $`u - v \notin \Lambda`. -/
 private lemma weierstrassP_ne_iff (hu : u ∉ L.lattice) (hv : v ∉ L.lattice) :
     ℘[L] u ≠ ℘[L] v ↔ u + v ∉ L.lattice ∧ u - v ∉ L.lattice := by
   rw [Ne, L.weierstrassP_eq_weierstrassP_iff hu hv]
   tauto
 
-/-- Along `u`, the function `ζ(u + v) + ζ(u - v) - 2 ζ(u) - ℘'(u) / (℘(u) - ℘(v))` has derivative
-zero. -/
+/-- Along {lean}`u`, the function
+$`\zeta(u + v) + \zeta(u - v) - 2 \zeta(u) - \mathcal{P}'(u) / (\mathcal{P}(u) - \mathcal{P}(v))`
+has derivative zero. -/
 private lemma hasDerivAt_weierstrassZeta_addition (hu : u ∉ L.lattice) (hv : v ∉ L.lattice)
     (h : ℘[L] u ≠ ℘[L] v) :
     HasDerivAt (fun w ↦ L.weierstrassZeta (w + v) + L.weierstrassZeta (w - v) -
@@ -107,9 +117,11 @@ private lemma hasDerivAt_weierstrassZeta_addition (hu : u ∉ L.lattice) (hv : v
   field_simp
   linear_combination -4 * (L.derivWeierstrassP_sq u hu - L.derivWeierstrassP_sq v hv)
 
-/-- **A two-point identity for `ζ`.** If `v ∉ Λ` and `℘(u) ≠ ℘(v)`, then
-`ζ(u + v) + ζ(u - v) = 2 ζ(u) + ℘'(u) / (℘(u) - ℘(v))`. For `u ∈ Λ` this holds with the values
-`ζ(u) = η(u)` and `℘'(u) = 0` that `ζ` and `℘'` take at their poles. -/
+/-- *A two-point identity for $`\zeta`.* If $`v \notin \Lambda` and
+$`\mathcal{P}(u) \ne \mathcal{P}(v)`, then
+$`\zeta(u + v) + \zeta(u - v) = 2 \zeta(u) + \mathcal{P}'(u) / (\mathcal{P}(u) - \mathcal{P}(v))`.
+For $`u \in \Lambda` this holds with the values $`\zeta(u) = \eta(u)` and $`\mathcal{P}'(u) = 0`
+that $`\zeta` and {forward_lean}`℘'` take at their poles. -/
 theorem weierstrassZeta_add_add_weierstrassZeta_sub (hv : v ∉ L.lattice) (h : ℘[L] u ≠ ℘[L] v) :
     L.weierstrassZeta (u + v) + L.weierstrassZeta (u - v) =
       2 * L.weierstrassZeta u + ℘'[L] u / (℘[L] u - ℘[L] v) := by
@@ -148,8 +160,10 @@ theorem weierstrassZeta_add_add_weierstrassZeta_sub (hv : v ∉ L.lattice) (h : 
   simp only [ψ] at h0
   linear_combination h0
 
-/-- **The addition theorem for `ζ`.** If `u, v ∉ Λ` and `℘(u) ≠ ℘(v)`, then
-`ζ(u + v) = ζ(u) + ζ(v) + (℘'(u) - ℘'(v)) / (2 (℘(u) - ℘(v)))`. -/
+/-- *The addition theorem for $`\zeta`.* If $`u, v \notin \Lambda` and
+$`\mathcal{P}(u) \ne \mathcal{P}(v)`, then
+$`\zeta(u + v) = \zeta(u) + \zeta(v) + (\mathcal{P}'(u) - \mathcal{P}'(v)) / (2 (\mathcal{P}(u) - \mathcal{P}(v)))`.
+-/
 theorem weierstrassZeta_add (hu : u ∉ L.lattice) (hv : v ∉ L.lattice) (h : ℘[L] u ≠ ℘[L] v) :
     L.weierstrassZeta (u + v) = L.weierstrassZeta u + L.weierstrassZeta v +
       (℘'[L] u - ℘'[L] v) / (2 * (℘[L] u - ℘[L] v)) := by
@@ -161,9 +175,10 @@ theorem weierstrassZeta_add (hu : u ∉ L.lattice) (hv : v ∉ L.lattice) (h : �
   field_simp at h₁ h₂ ⊢
   linear_combination h₁ - h₂
 
-/-- For fixed `v ∉ Λ`, the functions `σ(w + v) σ(w - v)` and `(℘(v) - ℘(w)) σ(w)² σ(v)²` of `w` are
-proportional on the connected set of `w` with `w, w ± v ∉ Λ`: by `σ' = ζ σ` and the two-point
-identity for `ζ`, both have logarithmic derivative `ζ(w + v) + ζ(w - v)`. -/
+/-- For fixed $`v \notin \Lambda`, the functions $`\sigma(w + v) \sigma(w - v)` and
+$`(\mathcal{P}(v) - \mathcal{P}(w)) \sigma(w)^2 \sigma(v)^2` of $`w` are proportional on the
+connected set of $`w` with $`w, w \pm v \notin \Lambda`: by $`\sigma' = \zeta \sigma` and the
+two-point identity for $`\zeta`, both have logarithmic derivative $`\zeta(w + v) + \zeta(w - v)`. -/
 private lemma exists_weierstrassSigma_add_mul_weierstrassSigma_sub_eq (hv : v ∉ L.lattice) :
     ∃ c : ℂ, ∀ w ∉ L.lattice, w + v ∉ L.lattice → w - v ∉ L.lattice →
       L.weierstrassSigma (w + v) * L.weierstrassSigma (w - v) =
@@ -200,7 +215,8 @@ private lemma exists_weierstrassSigma_add_mul_weierstrassSigma_sub_eq (hv : v �
         L.weierstrassZeta_add_add_weierstrassZeta_sub hv (hne w hw), add_comm]
   exact ⟨c, fun w h₁ h₂ h₃ ↦ hc (show w ∈ S from ⟨h₁, h₂, h₃⟩)⟩
 
-/-- As `w → 0`, `(℘(v) - ℘(w)) σ(w)² σ(v)² → -σ(v)²`, since `℘(w) ~ 1 / w²` and `σ(w) ~ w`. -/
+/-- As $`w \to 0`, $`(\mathcal{P}(v) - \mathcal{P}(w)) \sigma(w)^2 \sigma(v)^2 \to -\sigma(v)^2`,
+since $`\mathcal{P}(w) \sim 1 / w^2` and $`\sigma(w) \sim w`. -/
 private lemma tendsto_weierstrassP_sub_mul_weierstrassSigma_sq (v : ℂ) :
     Tendsto (fun w ↦ (℘[L] v - ℘[L] w) * L.weierstrassSigma w ^ 2 * L.weierstrassSigma v ^ 2)
       (𝓝[≠] 0) (𝓝 (-L.weierstrassSigma v ^ 2)) := by
@@ -224,9 +240,9 @@ private lemma tendsto_weierstrassP_sub_mul_weierstrassSigma_sq (v : ℂ) :
   field_simp
   ring
 
-/-- The addition formula for `σ` when `℘(u) ≠ ℘(v)`: the constant of proportionality of
-`PeriodPair.exists_weierstrassSigma_add_mul_weierstrassSigma_sub_eq` is `1`, as both sides tend to
-`-σ(v)²` when `u → 0`. -/
+/-- The addition formula for $`\sigma` when $`\mathcal{P}(u) \ne \mathcal{P}(v)`: the constant of
+proportionality of {name}`PeriodPair.exists_weierstrassSigma_add_mul_weierstrassSigma_sub_eq` is
+$`1`, as both sides tend to $`-\sigma(v)^2` when $`u \to 0`. -/
 private lemma weierstrassSigma_add_mul_weierstrassSigma_sub_of_ne (hu : u ∉ L.lattice)
     (hv : v ∉ L.lattice) (h : ℘[L] u ≠ ℘[L] v) :
     L.weierstrassSigma (u + v) * L.weierstrassSigma (u - v) =
@@ -257,8 +273,8 @@ private lemma weierstrassSigma_add_mul_weierstrassSigma_sub_of_ne (hu : u ∉ L.
   obtain ⟨hp, hm⟩ := (L.weierstrassP_ne_iff hu hv).mp h
   simpa [hc1] using hc u hu hp hm
 
-/-- **The addition formula for `σ`.** For `u, v ∉ Λ`,
-`σ(u + v) σ(u - v) = (℘(v) - ℘(u)) σ(u)² σ(v)²`. -/
+/-- *The addition formula for $`\sigma`.* For $`u, v \notin \Lambda`,
+$`\sigma(u + v) \sigma(u - v) = (\mathcal{P}(v) - \mathcal{P}(u)) \sigma(u)^2 \sigma(v)^2`. -/
 theorem weierstrassSigma_add_mul_weierstrassSigma_sub (hu : u ∉ L.lattice) (hv : v ∉ L.lattice) :
     L.weierstrassSigma (u + v) * L.weierstrassSigma (u - v) =
       (℘[L] v - ℘[L] u) * L.weierstrassSigma u ^ 2 * L.weierstrassSigma v ^ 2 := by
@@ -270,8 +286,8 @@ theorem weierstrassSigma_add_mul_weierstrassSigma_sub (hu : u ∉ L.lattice) (hv
     · rw [L.weierstrassSigma_eq_zero_iff.mpr h, zero_mul]
   · exact L.weierstrassSigma_add_mul_weierstrassSigma_sub_of_ne hu hv h
 
-/-- **The duplication formula for `σ`.** `σ(2 z) = -℘'(z) σ(z)⁴`; for `z ∈ Λ` both sides
-vanish. -/
+/-- *The duplication formula for $`\sigma`.* $`\sigma(2 z) = -\mathcal{P}'(z) \sigma(z)^4`; for
+$`z \in \Lambda` both sides vanish. -/
 theorem weierstrassSigma_two_mul (z : ℂ) :
     L.weierstrassSigma (2 * z) = -℘'[L] z * L.weierstrassSigma z ^ 4 := by
   by_cases hz : z ∈ L.lattice

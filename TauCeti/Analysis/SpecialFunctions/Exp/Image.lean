@@ -7,24 +7,29 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Algebra.Order.Group.Pointwise.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images of rays under the negated real exponential
 
-Mathlib records `Real.image_exp_Iio : exp '' Iio a = Ioo 0 (exp a)`. Composing with negation gives
-the image of `(a, ∞)` under `u ↦ exp (-u)`, used when pulling unit-interval logarithmic integrals
-back to the positive half-line via `t = exp (-u)`.
+Mathlib records {name}`Real.image_exp_Iio` :
+{lean}`∀ a : ℝ, Real.exp '' Set.Iio a = Set.Ioo 0 (Real.exp a)`. Composing with negation gives the
+image of $`(a, \infty)` under $`u \mapsto \exp (-u)`, used when pulling unit-interval logarithmic
+integrals back to the positive half-line via $`t = \exp (-u)`.
 
 ## Main results
 
-* `Real.image_exp_neg_Ioi`: `(fun u : ℝ ↦ exp (-u)) '' Set.Ioi a = Set.Ioo 0 (exp (-a))`.
+* {forward}`Real.image_exp_neg_Ioi`:
+  {forward_lean (ns := Real)}`(fun u : ℝ ↦ exp (-u)) '' Set.Ioi a = Set.Ioo 0 (exp (-a))`.
 -/
 
 public section
 
 namespace Real
 
-/-- Negating and exponentiating maps the open ray `(a, ∞)` onto `(0, exp (-a))`. -/
+/-- Negating and exponentiating maps the open ray $`(a, \infty)` onto {lean}`(0, exp (-a))`. -/
 @[simp]
 theorem image_exp_neg_Ioi (a : ℝ) :
     (fun u : ℝ ↦ exp (-u)) '' Set.Ioi a = Set.Ioo 0 (exp (-a)) := by

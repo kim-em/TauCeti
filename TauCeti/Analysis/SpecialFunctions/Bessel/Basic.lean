@@ -13,71 +13,85 @@ import TauCeti.Analysis.Calculus.ParametricFDeriv
 import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Analytic
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of the Bessel function of the first kind and Bessel's equation
 
 Mathlib defines the Bessel function of the first kind as
-`Complex.besselJ ν z = (z / 2) ^ ν ₀F₁(; ν + 1; -(z / 2) ^ 2)`, with the principal complex power
-and the regularized hypergeometric function, and proves that it is holomorphic in `z` on the slit
-plane. This file differentiates it there. The derivative of `₀F₁(; b; ·)` is `₀F₁(; b + 1; ·)`,
-which gives `J_ν′(z) = (ν / z) J_ν(z) − J_{ν+1}(z)`; Mathlib's three-term recurrence
-`2ν J_ν(z) = z J_{ν−1}(z) + z J_{ν+1}(z)` converts it into the other forms. Together they show
-that `J_ν` solves Bessel's equation `z² w'' + z w′ + (z² − ν²) w = 0` on the slit plane, for every
-complex order `ν`, and they express every iterated derivative of `J_ν` through the `J_μ` with
-`μ − ν` an integer.
+$`J_{\nu}(z) = (z / 2)^{\nu} \, {}_0F_1(; \nu + 1; -(z / 2)^2)` ({name}`Complex.besselJ`), with the
+principal complex power and the regularized hypergeometric function, and proves that it is
+holomorphic in $`z` on the slit plane. This file differentiates it there. The derivative of
+$`{}_0F_1(; b; \cdot)` is $`{}_0F_1(; b + 1; \cdot)`, which gives
+$`J_{\nu}'(z) = (\nu / z) J_{\nu}(z) - J_{\nu+1}(z)`; Mathlib's three-term recurrence
+$`2\nu J_{\nu}(z) = z J_{\nu-1}(z) + z J_{\nu+1}(z)` converts it into the other forms. Together they
+show that $`J_{\nu}` solves Bessel's equation $`z^2 w'' + z w' + (z^2 - \nu^2) w = 0` on the slit
+plane, for every complex order $`\nu`, and they express every iterated derivative of $`J_{\nu}`
+through the $`J_{\mu}` with $`\mu - \nu` an integer.
 
-Since the regularized `₀F₁(; b; x)` is jointly analytic in `(b, x)`, `J_ν(z)` is jointly analytic
-in the order and the argument on `ℂ × slitPlane`, and an entire function of the order for every
-`z ≠ 0`. Its derivative in the order is therefore holomorphic in `z`, and its mixed partial
-derivatives agree; this is what the Bessel function of the second kind is built from at integer
-orders, and what differentiates it there.
+Since the regularized $`{}_0F_1(; b; x)` is jointly analytic in $`(b, x)`, $`J_{\nu}(z)` is jointly
+analytic in the order and the argument on {forward_lean (ns := Complex)}`ℂ × slitPlane`, and an
+entire function of the order for every $`z \ne 0`. Its derivative in the order is therefore
+holomorphic in $`z`, and its mixed partial derivatives agree; this is what the Bessel function of
+the second kind is built from at integer orders, and what differentiates it there.
 
-The ladder relations `(z⁻¹ d/dz)ᵏ (z^ν J_ν(z)) = z^{ν−k} J_{ν−k}(z)` and
-`(z⁻¹ d/dz)ᵏ (z^{−ν} J_ν(z)) = (−1)ᵏ z^{−ν−k} J_{ν+k}(z)` are the form of the recurrences used for
-the spherical Bessel functions. The operator `z⁻¹ d/dz` is written
-`fun f w => w⁻¹ * deriv f w` and its `k`-th power is a `Nat.iterate`.
+The ladder relations $`(z^{-1} d/dz)^k (z^{\nu} J_{\nu}(z)) = z^{\nu-k} J_{\nu-k}(z)` and
+$`(z^{-1} d/dz)^k (z^{-\nu} J_{\nu}(z)) = (-1)^k z^{-\nu-k} J_{\nu+k}(z)` are the form of the
+recurrences used for the spherical Bessel functions. The operator $`z^{-1} d/dz` is written
+{lean}`fun (f : ℂ → ℂ) (w : ℂ) => w⁻¹ * deriv f w` and its $`k`-th power is a {name}`Nat.iterate`.
 
 ## Main results
 
-* `Complex.hasDerivAt_besselJ`: `J_ν′(z) = (ν / z) J_ν(z) − J_{ν+1}(z)` on the slit plane, and
-  `Complex.hasDerivAt_besselJ'`: `J_ν′(z) = J_{ν−1}(z) − (ν / z) J_ν(z)` (DLMF 10.6.2).
-* `Complex.besselJ_sub_one_add_besselJ_add_one`, `Complex.besselJ_sub_one_sub_besselJ_add_one`:
-  `J_{ν−1}(z) + J_{ν+1}(z) = (2ν/z) J_ν(z)` and `J_{ν−1}(z) − J_{ν+1}(z) = 2 J_ν′(z)`
-  (DLMF 10.6.1).
-* `Complex.bessel_ode_of_hasDerivAt`: a shared criterion for Bessel's equation
-  (`σ = 1`) and the modified Bessel equation (`σ = −1`).
-* `Complex.besselJ_ode`: Bessel's equation `z² J_ν''(z) + z J_ν′(z) + (z² − ν²) J_ν(z) = 0` on the
-  slit plane (DLMF 10.2.1).
-* `Complex.bessel_ode_div_sq`, `Complex.bessel_ode_lhs_add_const_mul`: Bessel's equation divided
-  by `z²`, and linearity of the operator `w ↦ w′′ + w′/z + (σ − ν²/z²) w`.
-* `Complex.iteratedDeriv_besselJ`: `J_ν⁽ᵏ⁾(z) = 2⁻ᵏ ∑ₙ₌₀ᵏ (−1)ⁿ (k choose n) J_{ν−k+2n}(z)`
-  (DLMF 10.6.7).
-* `Complex.hasDerivAt_cpow_mul_besselJ`, `Complex.hasDerivAt_cpow_neg_mul_besselJ`: the
-  derivatives of `z^ν J_ν(z)` and `z^{−ν} J_ν(z)`.
-* `Complex.analyticAt_uncurry_besselJ`, `Complex.differentiable_besselJ_left`: `J_ν(z)` is jointly
-  analytic in `(ν, z)` for `z` in the slit plane, and entire in `ν` for every `z ≠ 0`.
-* `Complex.analyticOnNhd_deriv_besselJ_left`: `∂J_ν(z)/∂ν` is holomorphic in `z` on the slit plane.
-* `Complex.deriv_besselJ_left_zero`, `Complex.hasDerivAt_deriv_besselJ_left`,
-  `Complex.deriv_besselJ_left_sub_one_add_add_one`: `∂J_ν(0)/∂ν = 0`, the derivative in `z` of
-  `∂J_ν(z)/∂ν`, and the derivative in `ν` of the first identity of DLMF 10.6.1.
-* `Complex.besselJ_mul_besselJ_neg_sub_one_add`, `Complex.besselJ_mul_deriv_besselJ_neg_sub`:
-  the Wronskian `𝒲{J_ν, J_{−ν}} = −2 sin(νπ)/(πz)` (DLMF 10.5.1).
-* `Complex.iterate_inv_mul_deriv_cpow_mul_besselJ`,
-  `Complex.iterate_inv_mul_deriv_cpow_neg_mul_besselJ`: the ladder relations (DLMF 10.6.6).
+* {forward}`Complex.hasDerivAt_besselJ`: $`J_{\nu}'(z) = (\nu / z) J_{\nu}(z) - J_{\nu+1}(z)` on the
+  slit plane, and {forward}`Complex.hasDerivAt_besselJ'`:
+  $`J_{\nu}'(z) = J_{\nu-1}(z) - (\nu / z) J_{\nu}(z)` (DLMF 10.6.2).
+* {forward}`Complex.besselJ_sub_one_add_besselJ_add_one`,
+  {forward}`Complex.besselJ_sub_one_sub_besselJ_add_one`:
+  $`J_{\nu-1}(z) + J_{\nu+1}(z) = (2\nu/z) J_{\nu}(z)` and
+  $`J_{\nu-1}(z) - J_{\nu+1}(z) = 2 J_{\nu}'(z)` (DLMF 10.6.1).
+* {forward}`Complex.bessel_ode_of_hasDerivAt`: a shared criterion for Bessel's equation
+  ($`\sigma = 1`) and the modified Bessel equation ($`\sigma = -1`).
+* {forward}`Complex.besselJ_ode`: Bessel's equation
+  $`z^2 J_{\nu}''(z) + z J_{\nu}'(z) + (z^2 - \nu^2) J_{\nu}(z) = 0` on the slit plane (DLMF
+  10.2.1).
+* {forward}`Complex.bessel_ode_div_sq`, {forward}`Complex.bessel_ode_lhs_add_const_mul`: Bessel's
+  equation divided by $`z^2`, and linearity of the operator
+  $`w \mapsto w'' + w'/z + (\sigma - \nu^2/z^2) w`.
+* {forward}`Complex.iteratedDeriv_besselJ`:
+  $`J_{\nu}^{(k)}(z) = 2^{-k} \sum_{n=0}^{k} (-1)^n \binom{k}{n} J_{\nu-k+2n}(z)` (DLMF 10.6.7).
+* {forward}`Complex.hasDerivAt_cpow_mul_besselJ`,
+  {forward}`Complex.hasDerivAt_cpow_neg_mul_besselJ`: the derivatives of $`z^{\nu} J_{\nu}(z)` and
+  $`z^{-\nu} J_{\nu}(z)`.
+* {forward}`Complex.analyticAt_uncurry_besselJ`, {forward}`Complex.differentiable_besselJ_left`:
+  $`J_{\nu}(z)` is jointly analytic in $`(\nu, z)` for $`z` in the slit plane, and entire in $`\nu`
+  for every $`z \ne 0`.
+* {forward}`Complex.analyticOnNhd_deriv_besselJ_left`: $`\partial J_{\nu}(z)/\partial\nu` is
+  holomorphic in $`z` on the slit plane.
+* {forward}`Complex.deriv_besselJ_left_zero`, {forward}`Complex.hasDerivAt_deriv_besselJ_left`,
+  {forward}`Complex.deriv_besselJ_left_sub_one_add_add_one`: $`\partial J_{\nu}(0)/\partial\nu = 0`,
+  the derivative in $`z` of $`\partial J_{\nu}(z)/\partial\nu`, and the derivative in $`\nu` of the
+  first identity of DLMF 10.6.1.
+* {forward}`Complex.besselJ_mul_besselJ_neg_sub_one_add`,
+  {forward}`Complex.besselJ_mul_deriv_besselJ_neg_sub`: the Wronskian
+  $`\mathcal{W}\{J_{\nu}, J_{-\nu}\} = -2 \sin(\nu\pi)/(\pi z)` (DLMF 10.5.1).
+* {forward}`Complex.iterate_inv_mul_deriv_cpow_mul_besselJ`,
+  {forward}`Complex.iterate_inv_mul_deriv_cpow_neg_mul_besselJ`: the ladder relations (DLMF 10.6.6).
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, §10.2 (Bessel's equation), §10.5
+* _NIST Digital Library of Mathematical Functions_, §10.2 (Bessel's equation), §10.5
   (Wronskians) and §10.6 (recurrence relations and derivatives).
 * N. M. Temme, *Special Functions: An Introduction to the Classical Functions of Mathematical
   Physics*, Wiley, 1996, (9.1) and (9.16)–(9.18).
-* G. E. Andrews, R. Askey and R. Roy, *Special Functions*, Cambridge University Press, 1999,
+* G. E. Andrews, R. Askey and R. Roy, _Special Functions_, Cambridge University Press, 1999,
   (4.6.1)–(4.6.8).
 
-The Wronskian of `J_ν` and `J_{−ν}` is adapted from the lean-DLMF project
-(<https://github.com/bjbraams/lean-DLMF>), file `DLMF/Bessel/Basic/WeberAndHankel.lean`
-(`besselWronskianSeries_eq`, `wronskian_besselJ_neg`).
+The Wronskian of $`J_{\nu}` and $`J_{-\nu}` is adapted from the lean-DLMF project
+({url}`https://github.com/bjbraams/lean-DLMF`), file DLMF/Bessel/Basic/WeberAndHankel.lean (the
+source's series lemma for the Wronskian, the source's Wronskian lemma for $`J_{\nu}` and
+$`J_{-\nu}`).
 -/
 
 public section
@@ -90,7 +104,7 @@ open scoped Real Topology
 namespace Complex
 
 /-- The derivative of the Bessel function of the first kind on the slit plane:
-`J_ν′(z) = (ν / z) J_ν(z) − J_{ν+1}(z)`. -/
+$`J_{\nu}'(z) = (\nu / z) J_{\nu}(z) - J_{\nu+1}(z)`. -/
 theorem hasDerivAt_besselJ (ν : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     HasDerivAt (besselJ ν) (ν / z * besselJ ν z - besselJ (ν + 1) z) z := by
   have hz2 : z / 2 ∈ slitPlane := by simpa using TauCeti.div_ofReal_mem_slitPlane hz two_pos
@@ -109,7 +123,7 @@ theorem hasDerivAt_besselJ (ν : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
   ring
 
 /-- The derivative of the Bessel function of the first kind on the slit plane, in the form
-`J_ν′(z) = J_{ν−1}(z) − (ν / z) J_ν(z)`. -/
+$`J_{\nu}'(z) = J_{\nu-1}(z) - (\nu / z) J_{\nu}(z)`. -/
 theorem hasDerivAt_besselJ' (ν : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     HasDerivAt (besselJ ν) (besselJ (ν - 1) z - ν / z * besselJ ν z) z := by
   have hz0 := slitPlane_ne_zero hz
@@ -119,21 +133,21 @@ theorem hasDerivAt_besselJ' (ν : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
   linear_combination h
 
 /-- The derivative of the Bessel function of the first kind on the slit plane, as a value of
-`deriv`: `J_ν′(z) = (ν / z) J_ν(z) − J_{ν+1}(z)`. -/
+{name}`deriv`: $`J_{\nu}'(z) = (\nu / z) J_{\nu}(z) - J_{\nu+1}(z)`. -/
 theorem deriv_besselJ (ν : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     deriv (besselJ ν) z = ν / z * besselJ ν z - besselJ (ν + 1) z :=
   (hasDerivAt_besselJ ν hz).deriv
 
-/-- The first identity of DLMF 10.6.1 for `J_ν`: `J_{ν−1}(z) + J_{ν+1}(z) = (2ν/z) J_ν(z)` for
-`z ≠ 0`. -/
+/-- The first identity of DLMF 10.6.1 for $`J_{\nu}`:
+$`J_{\nu-1}(z) + J_{\nu+1}(z) = (2\nu/z) J_{\nu}(z)` for $`z \ne 0`. -/
 theorem besselJ_sub_one_add_besselJ_add_one (ν : ℂ) {z : ℂ} (hz : z ≠ 0) :
     besselJ (ν - 1) z + besselJ (ν + 1) z = 2 * ν / z * besselJ ν z := by
   have h := two_mul_self_mul_besselJ ν z
   field_simp
   linear_combination -h
 
-/-- The second identity of DLMF 10.6.1 for `J_ν`: `J_{ν−1}(z) − J_{ν+1}(z) = 2 J_ν′(z)` on the
-slit plane. -/
+/-- The second identity of DLMF 10.6.1 for $`J_{\nu}`:
+$`J_{\nu-1}(z) - J_{\nu+1}(z) = 2 J_{\nu}'(z)` on the slit plane. -/
 theorem besselJ_sub_one_sub_besselJ_add_one (ν : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     besselJ (ν - 1) z - besselJ (ν + 1) z = 2 * deriv (besselJ ν) z := by
   rw [deriv_besselJ ν hz]
@@ -142,11 +156,12 @@ theorem besselJ_sub_one_sub_besselJ_add_one (ν : ℂ) {z : ℂ} (hz : z ∈ sli
   field_simp
   linear_combination -h
 
-/-- A function `f` with `f′(w) = (ν / w) f(w) − σ g(w)` near `z`, for a function `g` with
-`g′(z) = f(z) − ((ν + 1) / z) g(z)`, satisfies a Bessel-type equation at `z`:
-`z² f''(z) + z f′(z) + (σ z² − ν²) f(z) = 0`. For `σ = 1`, this is Bessel's equation
-(DLMF 10.2.1), with `f = J_ν` and `g = J_{ν+1}`. For `σ = −1`, it is the modified equation
-(DLMF 10.25.1), with `f = I_ν`, `g = I_{ν+1}`, or `f = K_ν`, `g = −K_{ν+1}`. -/
+/-- A function {lean}`f` with $`f'(w) = (\nu / w) f(w) - \sigma g(w)` near {lean}`z`, for a function
+{lean}`g` with $`g'(z) = f(z) - ((\nu + 1) / z) g(z)`, satisfies a Bessel-type equation at
+{lean}`z`: $`z^2 f''(z) + z f'(z) + (\sigma z^2 - \nu^2) f(z) = 0`. For $`\sigma = 1`, this is
+Bessel's equation (DLMF 10.2.1), with $`f = J_{\nu}` and $`g = J_{\nu+1}`. For $`\sigma = -1`, it is
+the modified equation (DLMF 10.25.1), with $`f = I_{\nu}`, $`g = I_{\nu+1}`, or $`f = K_{\nu}`,
+$`g = -K_{\nu+1}`. -/
 theorem bessel_ode_of_hasDerivAt {f g : ℂ → ℂ} {ν z σ : ℂ}
     (hf : ∀ᶠ w in 𝓝 z, HasDerivAt f (ν / w * f w - σ * g w) w)
     (hg : HasDerivAt g (f z - (ν + 1) / z * g z) z) :
@@ -183,8 +198,9 @@ theorem bessel_ode_of_hasDerivAt {f g : ℂ → ℂ} {ν z σ : ℂ}
   field_simp
   ring
 
-/-- Bessel's equation (DLMF 10.2.1): on the slit plane, `J_ν` satisfies
-`z² J_ν''(z) + z J_ν′(z) + (z² − ν²) J_ν(z) = 0`, for every complex order `ν`. -/
+/-- Bessel's equation (DLMF 10.2.1): on the slit plane, $`J_{\nu}` satisfies
+$`z^2 J_{\nu}''(z) + z J_{\nu}'(z) + (z^2 - \nu^2) J_{\nu}(z) = 0`, for every complex order
+{lean}`ν`. -/
 theorem besselJ_ode (ν : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     z ^ 2 * deriv^[2] (besselJ ν) z + z * deriv (besselJ ν) z + (z ^ 2 - ν ^ 2) * besselJ ν z =
       0 := by
@@ -195,18 +211,18 @@ theorem besselJ_ode (ν : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
       by simpa only [one_mul] using hasDerivAt_besselJ ν hw)
     hJ₁
 
-/-- Bessel's equation `z² w''(z) + z w′(z) + (z² − ν²) w(z) = 0` at `z ≠ 0`, divided by `z²`:
-`w''(z) + w′(z)/z + (1 − ν²/z²) w(z) = 0`. -/
+/-- Bessel's equation $`z^2 w''(z) + z w'(z) + (z^2 - \nu^2) w(z) = 0` at $`z \ne 0`, divided by
+$`z^2`: $`w''(z) + w'(z)/z + (1 - \nu^2/z^2) w(z) = 0`. -/
 theorem bessel_ode_div_sq {ν z : ℂ} {w : ℂ → ℂ} (hz : z ≠ 0)
     (h : z ^ 2 * deriv^[2] w z + z * deriv w z + (z ^ 2 - ν ^ 2) * w z = 0) :
     deriv^[2] w z + deriv w z / z + (1 - ν ^ 2 / z ^ 2) * w z = 0 := by
   field_simp
   linear_combination h
 
-/-- The inhomogeneous Bessel operator `w ↦ w′′ + w′/z + (σ − ν²/z²) w` is linear on functions
-analytic at `z`: its value at `f + c g` is its value at `f` plus `c` times its value at `g`. For
-`σ = 1` and `σ = −1` it is the operator of Bessel's equation and of the modified Bessel
-equation. -/
+/-- The inhomogeneous Bessel operator $`w \mapsto w'' + w'/z + (\sigma - \nu^2/z^2) w` is linear on
+functions analytic at {lean}`z`: its value at {lean}`f + c • g` is its value at {lean}`f` plus
+{lean}`c` times its value at {lean}`g`. For $`\sigma = 1` and $`\sigma = -1` it is the operator of
+Bessel's equation and of the modified Bessel equation. -/
 theorem bessel_ode_lhs_add_const_mul {σ ν z c : ℂ} {f g : ℂ → ℂ} (hf : AnalyticAt ℂ f z)
     (hg : AnalyticAt ℂ g z) :
     deriv^[2] (fun w => f w + c * g w) z + deriv (fun w => f w + c * g w) z / z +
@@ -226,7 +242,7 @@ theorem bessel_ode_lhs_add_const_mul {σ ν z c : ℂ} {f g : ℂ → ℂ} (hf :
   ring
 
 /-- The iterated derivatives of the Bessel function of the first kind on the slit plane
-(DLMF 10.6.7): `J_ν⁽ᵏ⁾(z) = 2⁻ᵏ ∑ₙ₌₀ᵏ (−1)ⁿ (k choose n) J_{ν−k+2n}(z)`. -/
+(DLMF 10.6.7): $`J_{\nu}^{(k)}(z) = 2^{-k} \sum_{n=0}^{k} (-1)^n \binom{k}{n} J_{\nu-k+2n}(z)`. -/
 theorem iteratedDeriv_besselJ (ν : ℂ) (k : ℕ) {z : ℂ} (hz : z ∈ slitPlane) :
     iteratedDeriv k (besselJ ν) z =
       (2 ^ k)⁻¹ * ∑ n ∈ Finset.range (k + 1), (-1) ^ n * (k.choose n : ℂ) *
@@ -265,7 +281,7 @@ theorem iteratedDeriv_besselJ (ν : ℂ) (k : ℕ) {z : ℂ} (hz : z ∈ slitPla
     refine Finset.sum_congr rfl fun n _ => ?_
     ring
 
-/-- The derivative of `z^ν J_ν(z)` on the slit plane is `z^ν J_{ν−1}(z)`. -/
+/-- The derivative of $`z^{\nu} J_{\nu}(z)` on the slit plane is $`z^{\nu} J_{\nu-1}(z)`. -/
 theorem hasDerivAt_cpow_mul_besselJ (ν : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     HasDerivAt (fun w => w ^ ν * besselJ ν w) (z ^ ν * besselJ (ν - 1) z) z := by
   have hz0 := slitPlane_ne_zero hz
@@ -275,7 +291,7 @@ theorem hasDerivAt_cpow_mul_besselJ (ν : ℂ) {z : ℂ} (hz : z ∈ slitPlane) 
   field_simp
   ring
 
-/-- The derivative of `z^{−ν} J_ν(z)` on the slit plane is `−z^{−ν} J_{ν+1}(z)`. -/
+/-- The derivative of $`z^{-\nu} J_{\nu}(z)` on the slit plane is $`-z^{-\nu} J_{\nu+1}(z)`. -/
 theorem hasDerivAt_cpow_neg_mul_besselJ (ν : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     HasDerivAt (fun w => w ^ (-ν) * besselJ ν w) (-(z ^ (-ν) * besselJ (ν + 1) z)) z := by
   have hz0 := slitPlane_ne_zero hz
@@ -285,8 +301,8 @@ theorem hasDerivAt_cpow_neg_mul_besselJ (ν : ℂ) {z : ℂ} (hz : z ∈ slitPla
   field_simp
   ring
 
-/-- The ladder relation of DLMF 10.6.6 for `z^ν J_ν(z)`: on the slit plane,
-`(z⁻¹ d/dz)ᵏ (z^ν J_ν(z)) = z^{ν−k} J_{ν−k}(z)`. -/
+/-- The ladder relation of DLMF 10.6.6 for $`z^{\nu} J_{\nu}(z)`: on the slit plane,
+$`(z^{-1} d/dz)^k (z^{\nu} J_{\nu}(z)) = z^{\nu-k} J_{\nu-k}(z)`. -/
 theorem iterate_inv_mul_deriv_cpow_mul_besselJ (ν : ℂ) (k : ℕ) {z : ℂ} (hz : z ∈ slitPlane) :
     (fun (f : ℂ → ℂ) (w : ℂ) => w⁻¹ * deriv f w)^[k] (fun w => w ^ ν * besselJ ν w) z =
       z ^ (ν - k) * besselJ (ν - k) z := by
@@ -303,8 +319,8 @@ theorem iterate_inv_mul_deriv_cpow_mul_besselJ (ν : ℂ) (k : ℕ) {z : ℂ} (h
       cpow_sub (ν - k) 1 (slitPlane_ne_zero hz), cpow_one]
     ring
 
-/-- The ladder relation of DLMF 10.6.6 for `z^{−ν} J_ν(z)`: on the slit plane,
-`(z⁻¹ d/dz)ᵏ (z^{−ν} J_ν(z)) = (−1)ᵏ z^{−ν−k} J_{ν+k}(z)`. -/
+/-- The ladder relation of DLMF 10.6.6 for $`z^{-\nu} J_{\nu}(z)`: on the slit plane,
+$`(z^{-1} d/dz)^k (z^{-\nu} J_{\nu}(z)) = (-1)^k z^{-\nu-k} J_{\nu+k}(z)`. -/
 theorem iterate_inv_mul_deriv_cpow_neg_mul_besselJ (ν : ℂ) (k : ℕ) {z : ℂ}
     (hz : z ∈ slitPlane) :
     (fun (f : ℂ → ℂ) (w : ℂ) => w⁻¹ * deriv f w)^[k] (fun w => w ^ (-ν) * besselJ ν w) z =
@@ -325,8 +341,8 @@ theorem iterate_inv_mul_deriv_cpow_neg_mul_besselJ (ν : ℂ) (k : ℕ) {z : ℂ
 
 /-! ### Dependence on the order -/
 
-/-- `J_ν(z)` is jointly analytic in the order `ν` and the argument `z`, for `z` in the slit
-plane. -/
+/-- $`J_{\nu}(z)` is jointly analytic in the order $`\nu` and the argument $`z`, for $`z` in the
+slit plane. -/
 theorem analyticAt_uncurry_besselJ {p : ℂ × ℂ} (hp : p.2 ∈ slitPlane) :
     AnalyticAt ℂ (fun q : ℂ × ℂ => besselJ q.1 q.2) p := by
   have h2 : p.2 / 2 ∈ slitPlane := by simpa using TauCeti.div_ofReal_mem_slitPlane hp two_pos
@@ -336,13 +352,14 @@ theorem analyticAt_uncurry_besselJ {p : ℂ × ℂ} (hp : p.2 ∈ slitPlane) :
   exact (hsnd.cpow hfst h2).mul
     ((hfst.add analyticAt_const).regularizedHGFun_zero_singleton (hsnd.pow 2).neg)
 
-/-- For `z ≠ 0`, `J_ν(z)` is an entire function of the order `ν`. -/
+/-- For $`z \ne 0`, $`J_{\nu}(z)` is an entire function of the order $`\nu`. -/
 theorem differentiable_besselJ_left {z : ℂ} (hz : z ≠ 0) :
     Differentiable ℂ fun ν => besselJ ν z := fun ν =>
   (differentiableAt_id.const_cpow (Or.inl (div_ne_zero hz two_ne_zero))).mul
     ((differentiable_id.add_const 1).regularizedHGFun_zero_singleton (differentiable_const _) ν)
 
-/-- The derivative `∂J_ν(z)/∂ν` in the order is holomorphic in `z` on the slit plane. -/
+/-- The derivative $`\partial J_{\nu}(z)/\partial\nu` in the order is holomorphic in $`z` on the
+slit plane. -/
 theorem analyticOnNhd_deriv_besselJ_left (ν : ℂ) :
     AnalyticOnNhd ℂ (fun z => deriv (fun μ => besselJ μ z) ν) slitPlane := by
   set F : ℂ × ℂ → ℂ := fun q => besselJ q.1 q.2
@@ -359,8 +376,9 @@ theorem analyticOnNhd_deriv_besselJ_left (ν : ℂ) :
   exact hA.congr (Filter.eventually_of_mem (isOpen_slitPlane.mem_nhds hz) heq)
 
 
-/-- At `z = 0`, the order derivative `∂_ν J_ν(0)` vanishes for every `ν`: `ν ↦ J_ν(0)` is the
-indicator of `{0}`, locally constant off `0` and not differentiable at `0`. -/
+/-- At $`z = 0`, the order derivative $`\partial_{\nu} J_{\nu}(0)` vanishes for every $`\nu`:
+$`\nu \mapsto J_{\nu}(0)` is the indicator of $`\{0\}`, locally constant off $`0` and not
+differentiable at $`0`. -/
 @[simp]
 theorem deriv_besselJ_left_zero (x : ℂ) : deriv (fun μ => besselJ μ 0) x = 0 := by
   rw [funext besselJ_zero]
@@ -375,8 +393,9 @@ theorem deriv_besselJ_left_zero (x : ℂ) : deriv (fun μ => besselJ μ 0) x = 0
     filter_upwards [isOpen_ne.mem_nhds hx] with μ hμ
     simp [hμ]
 
-/-- The derivative in `w` of `∂_ν J_ν(w)` at order `μ`, on the slit plane:
-`∂_w ∂_ν J_ν(w)|_{ν=μ} = J_μ(w)/w + (μ/w) ∂_ν J_ν(w)|_{ν=μ} − ∂_ν J_ν(w)|_{ν=μ+1}`. -/
+/-- The derivative in $`w` of $`\partial_{\nu} J_{\nu}(w)` at order {lean}`μ`, on the slit plane:
+$`\partial_w \partial_{\nu} J_{\nu}(w)|_{\nu=\mu} = J_{\mu}(w)/w + (\mu/w) \partial_{\nu} J_{\nu}(w)|_{\nu=\mu} - \partial_{\nu} J_{\nu}(w)|_{\nu=\mu+1}`.
+-/
 theorem hasDerivAt_deriv_besselJ_left (μ : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     HasDerivAt (fun w => deriv (fun ν => besselJ ν w) μ)
       (besselJ μ z / z + μ / z * deriv (fun ν => besselJ ν z) μ -
@@ -397,8 +416,9 @@ theorem hasDerivAt_deriv_besselJ_left (μ : ℂ) {z : ℂ} (hz : z ∈ slitPlane
   rw [funext fun ν => deriv_besselJ ν hz, h2.deriv]
   ring
 
-/-- The derivative in the order of the first identity of DLMF 10.6.1 for `J_ν`:
-`∂_ν J_ν(z)|_{ν=μ−1} + ∂_ν J_ν(z)|_{ν=μ+1} = (2/z) J_μ(z) + (2μ/z) ∂_ν J_ν(z)|_{ν=μ}`. -/
+/-- The derivative in the order of the first identity of DLMF 10.6.1 for $`J_{\nu}`:
+$`\partial_{\nu} J_{\nu}(z)|_{\nu=\mu-1} + \partial_{\nu} J_{\nu}(z)|_{\nu=\mu+1} = (2/z) J_{\mu}(z) + (2\mu/z) \partial_{\nu} J_{\nu}(z)|_{\nu=\mu}`.
+-/
 theorem deriv_besselJ_left_sub_one_add_add_one (z μ : ℂ) :
     deriv (fun ν => besselJ ν z) (μ - 1) + deriv (fun ν => besselJ ν z) (μ + 1) =
       2 / z * besselJ μ z + 2 * μ / z * deriv (fun ν => besselJ ν z) μ := by
@@ -415,10 +435,11 @@ theorem deriv_besselJ_left_sub_one_add_add_one (z μ : ℂ) :
   exact h1.unique (h2.congr_of_eventuallyEq
     (Filter.Eventually.of_forall fun ν => besselJ_sub_one_add_besselJ_add_one ν hz))
 
-/-! ### The Wronskian of `J_ν` and `J_{−ν}` -/
+/-! ### The Wronskian of $`J_{\nu}` and $`J_{-\nu}` -/
 
-/-- The Wronskian of `J_ν` and `J_{−ν}` (DLMF 10.5.1) in cross-product form:
-`J_ν(z) J_{−ν−1}(z) + J_{ν+1}(z) J_{−ν}(z) = −2 sin(νπ)/(πz)`; at `z = 0` both sides vanish. -/
+/-- The Wronskian of $`J_{\nu}` and $`J_{-\nu}` (DLMF 10.5.1) in cross-product form:
+$`J_{\nu}(z) J_{-\nu-1}(z) + J_{\nu+1}(z) J_{-\nu}(z) = -2 \sin(\nu\pi)/(\pi z)`; at $`z = 0` both
+sides vanish. -/
 theorem besselJ_mul_besselJ_neg_sub_one_add (ν z : ℂ) :
     besselJ ν z * besselJ (-ν - 1) z + besselJ (ν + 1) z * besselJ (-ν) z =
       -2 * sin (ν * π) / (π * z) := by
@@ -441,7 +462,8 @@ theorem besselJ_mul_besselJ_neg_sub_one_add (ν z : ℂ) :
     (regularizedHGFun 0 {ν + 2} (-(z / 2) ^ 2) * regularizedHGFun 0 {1 - ν} (-(z / 2) ^ 2)) *
       (hp₂ - hz')
 
-/-- **DLMF 10.5.1**, the Wronskian `𝒲{J_ν, J_{−ν}} = J_ν J′_{−ν} − J′_ν J_{−ν} = −2 sin(νπ)/(πz)`
+/-- *DLMF 10.5.1*, the Wronskian
+$`\mathcal{W}\{J_{\nu}, J_{-\nu}\} = J_{\nu} J'_{-\nu} - J'_{\nu} J_{-\nu} = -2 \sin(\nu\pi)/(\pi z)`
 on the slit plane. -/
 theorem besselJ_mul_deriv_besselJ_neg_sub (ν : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     besselJ ν z * deriv (besselJ (-ν)) z - deriv (besselJ ν) z * besselJ (-ν) z =

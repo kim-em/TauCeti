@@ -18,51 +18,57 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.Calculus.IteratedDeriv.Basic
 import TauCeti.MeasureTheory.Integral.Exp.PowerDecay
 import TauCeti.MeasureTheory.Integral.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integral representation and Maclaurin series of `Ai(z)² + Bi(z)²`
+# Integral representation and Maclaurin series of $`\operatorname{Ai}(z)^2 + \operatorname{Bi}(z)^2`
 
-The sum of squares `airyAi z ^ 2 + airyBi z ^ 2` — whose restriction to the real axis is the
-squared Airy modulus `M(x)²` — admits an everywhere absolutely convergent Laplace-type integral
-representation on `(0, ∞)` (DLMF 9.11.4):
+The sum of squares {forward_lean (ns := TauCeti)}`airyAi z ^ 2 + airyBi z ^ 2` — whose restriction
+to the real axis is the squared Airy modulus $`M(x)^2` — admits an everywhere absolutely convergent
+Laplace-type integral representation on $`(0, \infty)` (DLMF 9.11.4):
 
-$$\operatorname{Ai}(z)^2 + \operatorname{Bi}(z)^2
-  = \pi^{-3/2} \int_0^\infty \exp\!\left(z t - \frac{t^3}{12}\right) t^{-1/2} \, dt.$$
+$$`\operatorname{Ai}(z)^2 + \operatorname{Bi}(z)^2 = \pi^{-3/2} \int_0^\infty \exp\!\left(z t - \frac{t^3}{12}\right) t^{-1/2} \, dt.`
 
-Expanding `airyAi` and `airyBi` through the reduced Bessel series `₀F₁(; 2 / 3; z³ / 9)` and
-`₀F₁(; 4 / 3; z³ / 9)` expresses `Ai(z)² + Bi(z)²` as a linear combination of three `₀F₁`
-products, while expanding `exp(z t)` in the integral produces the full Maclaurin series of
-`Ai(z)² + Bi(z)²` with Gamma numerators `Γ((m + 1 / 2) / 3)`. Differentiating under the integral
-yields integral representations for all iterated derivatives `deriv^[n] (Ai² + Bi²)` and shows
-that `Ai² + Bi²` solves the third-order product differential equation `w''' − 4 z w' − 2 w = 0`
-(DLMF 9.8.18, 9.11.1).
+Expanding {forward_lean (ns := TauCeti)}`airyAi` and {forward_lean (ns := TauCeti)}`airyBi` through
+the reduced Bessel series $`{}_0F_1(; 2 / 3; z^3 / 9)` and $`{}_0F_1(; 4 / 3; z^3 / 9)` expresses
+$`\operatorname{Ai}(z)^2 + \operatorname{Bi}(z)^2` as a linear combination of three $`{}_0F_1`
+products, while expanding $`\exp(z t)` in the integral produces the full Maclaurin series of
+$`\operatorname{Ai}(z)^2 + \operatorname{Bi}(z)^2` with Gamma numerators $`\Gamma((m + 1 / 2) / 3)`.
+Differentiating under the integral yields integral representations for all iterated derivatives
+$`\operatorname{deriv}^{[n]}(\operatorname{Ai}^2 + \operatorname{Bi}^2)` and shows that
+$`\operatorname{Ai}^2 + \operatorname{Bi}^2` solves the third-order product differential equation
+$`w''' - 4 z w' - 2 w = 0` (DLMF 9.8.18, 9.11.1).
 
 ## Main results
 
-* `TauCeti.airyAi_sq_add_airyBi_sq_eq_regularizedHGFun` — `Ai(z)² + Bi(z)²` in terms of products
-  of `₀F₁(; 2 / 3; z³ / 9)` and `₀F₁(; 4 / 3; z³ / 9)`.
-* `TauCeti.integrableOn_pow_mul_cexp_sub_cube_div_twelve_mul_cpow` and
-  `TauCeti.integrableOn_cexp_sub_cube_div_twelve_mul_cpow` — absolute Bochner integrability of the
-  integrand of DLMF 9.11.4 and all of its `tⁿ` moments on `(0, ∞)`.
-* `TauCeti.airyAi_sq_add_airyBi_sq_eq_integral` and
-  `TauCeti.airyAi_sq_add_airyBi_sq_ofReal_eq_integral` — DLMF 9.11.4 for complex and real
+* {forward}`TauCeti.airyAi_sq_add_airyBi_sq_eq_regularizedHGFun` —
+  $`\operatorname{Ai}(z)^2 + \operatorname{Bi}(z)^2` in terms of products of
+  $`{}_0F_1(; 2 / 3; z^3 / 9)` and $`{}_0F_1(; 4 / 3; z^3 / 9)`.
+* {forward}`TauCeti.integrableOn_pow_mul_cexp_sub_cube_div_twelve_mul_cpow` and
+  {forward}`TauCeti.integrableOn_cexp_sub_cube_div_twelve_mul_cpow` — absolute Bochner integrability
+  of the integrand of DLMF 9.11.4 and all of its $`t^n` moments on $`(0, \infty)`.
+* {forward}`TauCeti.airyAi_sq_add_airyBi_sq_eq_integral` and
+  {forward}`TauCeti.airyAi_sq_add_airyBi_sq_ofReal_eq_integral` — DLMF 9.11.4 for complex and real
   arguments.
-* `TauCeti.hasSum_airyAi_sq_add_airyBi_sq` — the everywhere convergent Maclaurin series of
-  `Ai(z)² + Bi(z)²`, absolutely convergent by `TauCeti.summable_norm_airyAi_sq_add_airyBi_sq`.
-* `TauCeti.four_mul_airyAi_zero_sq` — the origin identity
-  `4 Ai(0)² = π^{−3/2} 12^{1/6} Γ(1 / 6) / 3`.
-* `TauCeti.hasDerivAt_integral_pow_mul_cexp_sub_cube_div_twelve_mul_cpow` and
-  `TauCeti.iterate_deriv_airyAi_sq_add_airyBi_sq_eq_integral` — iterated derivatives of
-  `Ai² + Bi²` as moment integrals on `(0, ∞)`.
-* `TauCeti.airyAi_sq_add_airyBi_sq_differential_equation` — `Ai² + Bi²` satisfies
-  `w''' − 4 z w' − 2 w = 0`.
+* {forward}`TauCeti.hasSum_airyAi_sq_add_airyBi_sq` — the everywhere convergent Maclaurin series of
+  $`\operatorname{Ai}(z)^2 + \operatorname{Bi}(z)^2`, absolutely convergent by
+  {forward}`TauCeti.summable_norm_airyAi_sq_add_airyBi_sq`.
+* {forward}`TauCeti.four_mul_airyAi_zero_sq` — the origin identity
+  $`4 \operatorname{Ai}(0)^2 = \pi^{-3/2} 12^{1/6} \Gamma(1 / 6) / 3`.
+* {forward}`TauCeti.hasDerivAt_integral_pow_mul_cexp_sub_cube_div_twelve_mul_cpow` and
+  {forward}`TauCeti.iterate_deriv_airyAi_sq_add_airyBi_sq_eq_integral` — iterated derivatives of
+  $`\operatorname{Ai}^2 + \operatorname{Bi}^2` as moment integrals on $`(0, \infty)`.
+* {forward}`TauCeti.airyAi_sq_add_airyBi_sq_differential_equation` —
+  $`\operatorname{Ai}^2 + \operatorname{Bi}^2` satisfies $`w''' - 4 z w' - 2 w = 0`.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §§9.8(ii), 9.11(i)–(iii),
-  <https://dlmf.nist.gov/9.8>, <https://dlmf.nist.gov/9.11>.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974, Chapter 11.
-* O. Vallée and M. Soares, *Airy Functions and Applications to Physics*, Imperial College Press,
+  {url}`https://dlmf.nist.gov/9.8`, {url}`https://dlmf.nist.gov/9.11`.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974, Chapter 11.
+* O. Vallée and M. Soares, _Airy Functions and Applications to Physics_, Imperial College Press,
   2004, §3.4.
 -/
 
@@ -77,8 +83,8 @@ namespace TauCeti
 
 /-! ### Hypergeometric expansion -/
 
-/-- The sum of squares `Ai(z)² + Bi(z)²` expressed through products of the reduced Bessel series
-`₀F₁(; 2 / 3; z³ / 9)` and `₀F₁(; 4 / 3; z³ / 9)`. -/
+/-- The sum of squares $`\operatorname{Ai}(z)^2 + \operatorname{Bi}(z)^2` expressed through products
+of the reduced Bessel series $`{}_0F_1(; 2 / 3; z^3 / 9)` and $`{}_0F_1(; 4 / 3; z^3 / 9)`. -/
 theorem airyAi_sq_add_airyBi_sq_eq_regularizedHGFun (z : ℂ) :
     airyAi z ^ 2 + airyBi z ^ 2 =
       4 * (3 : ℂ) ^ (-4 / 3 : ℂ) * regularizedHGFun 0 {(2 / 3 : ℂ)} (z ^ 3 / 9) ^ 2 +
@@ -118,10 +124,10 @@ theorem airyAi_sq_add_airyBi_sq_eq_regularizedHGFun (z : ℂ) :
   rw [airyAi_def, airyBi_def]
   linear_combination F₁ ^ 2 * hc₀ + z * F₁ * F₂ * hc₁ + z ^ 2 * F₂ ^ 2 * hc₂
 
-/-! ### Integrability and moment evaluation on `(0, ∞)` -/
+/-! ### Integrability and moment evaluation on $`(0, \infty)` -/
 
-/-- On `(0, ∞)` the moment integrand of DLMF 9.11.4 is the power-decay kernel with `p = 3`,
-`q = n - 1/2` and `b = 1/12`. -/
+/-- On $`(0, \infty)` the moment integrand of DLMF 9.11.4 is the power-decay kernel with $`p = 3`,
+$`q = n - 1/2` and $`b = 1/12`. -/
 private theorem pow_mul_cexp_sub_cube_div_twelve_mul_cpow_eq {t : ℝ} (ht : 0 < t) (n : ℕ)
     (z : ℂ) :
     (t : ℂ) ^ n * cexp (z * t - (t : ℂ) ^ 3 / 12) * (t : ℂ) ^ (-1 / 2 : ℂ) =
@@ -141,8 +147,8 @@ private theorem norm_pow_mul_cexp_sub_cube_div_twelve_mul_cpow {t : ℝ} (ht : 0
       t ^ ((n : ℝ) - 1 / 2) * Real.exp (z.re * t - 1 / 12 * t ^ (3 : ℝ)) := by
   rw [pow_mul_cexp_sub_cube_div_twelve_mul_cpow_eq ht, norm_cpow_mul_cexp_mul_sub_mul_rpow ht]
 
-/-- For every complex `z` and natural number `n`, the `n`-th moment integrand
-`t ↦ tⁿ exp(z t − t³ / 12) t^{−1/2}` is Bochner integrable on `(0, ∞)`. -/
+/-- For every complex {lean}`z` and natural number {lean}`n`, the {lean}`n`-th moment integrand
+$`t \mapsto t^n \exp(z t - t^3 / 12) t^{-1/2}` is Bochner integrable on $`(0, \infty)`. -/
 theorem integrableOn_pow_mul_cexp_sub_cube_div_twelve_mul_cpow (n : ℕ) (z : ℂ) :
     IntegrableOn
       (fun t : ℝ => (t : ℂ) ^ n * cexp (z * t - (t : ℂ) ^ 3 / 12) * (t : ℂ) ^ (-1 / 2 : ℂ))
@@ -151,15 +157,15 @@ theorem integrableOn_pow_mul_cexp_sub_cube_div_twelve_mul_cpow (n : ℕ) (z : �
     (by norm_num) (by linarith [n.cast_nonneg (α := ℝ)]) (by norm_num) z).congr_fun
     (fun _ ht => (pow_mul_cexp_sub_cube_div_twelve_mul_cpow_eq ht n z).symm) measurableSet_Ioi
 
-/-- The integrand `t ↦ exp(z t − t³ / 12) t^{−1/2}` of DLMF 9.11.4 is Bochner integrable on
-`(0, ∞)` for every complex `z`. -/
+/-- The integrand $`t \mapsto \exp(z t - t^3 / 12) t^{-1/2}` of DLMF 9.11.4 is Bochner integrable on
+$`(0, \infty)` for every complex {lean}`z`. -/
 theorem integrableOn_cexp_sub_cube_div_twelve_mul_cpow (z : ℂ) :
     IntegrableOn
       (fun t : ℝ => cexp (z * t - (t : ℂ) ^ 3 / 12) * (t : ℂ) ^ (-1 / 2 : ℂ))
       (Ioi 0) := by
   simpa only [pow_zero, one_mul] using integrableOn_pow_mul_cexp_sub_cube_div_twelve_mul_cpow 0 z
 
-/-- The Gamma values of the moments of DLMF 9.11.4 at `z = 0`, from the Gamma value of the
+/-- The Gamma values of the moments of DLMF 9.11.4 at $`z = 0`, from the Gamma value of the
 power-decay kernel. -/
 private theorem integral_pow_mul_cexp_neg_cube_div_twelve_mul_cpow (m : ℕ) :
     ∫ t in Ioi (0 : ℝ),
@@ -469,10 +475,12 @@ private theorem hasSum_airyAi_sq_add_airyBi_sq_grouped (z : ℂ) :
   push_cast
   ring
 
-/-! ### DLMF 9.11.4 and the Maclaurin series of `Ai(z)² + Bi(z)²` -/
+/-! ### DLMF 9.11.4 and the Maclaurin series of $`\operatorname{Ai}(z)^2 + \operatorname{Bi}(z)^2`
+-/
 
-/-- **DLMF 9.11.4**: for every complex `z`,
-`Ai(z)² + Bi(z)² = π^{−3/2} ∫₀^∞ exp(z t − t³ / 12) t^{−1/2} dt`. -/
+/-- *DLMF 9.11.4*: for every complex {lean}`z`,
+$`\operatorname{Ai}(z)^2 + \operatorname{Bi}(z)^2 = \pi^{-3/2} \int_0^\infty \exp(z t - t^3 / 12) t^{-1/2} \, dt`.
+-/
 theorem airyAi_sq_add_airyBi_sq_eq_integral (z : ℂ) :
     airyAi z ^ 2 + airyBi z ^ 2 =
       (π : ℂ) ^ (-3 / 2 : ℂ) *
@@ -486,8 +494,9 @@ theorem airyAi_sq_add_airyBi_sq_eq_integral (z : ℂ) :
   simp only [Function.comp_apply, Nat.divModEquiv_symm_apply, Fin.val_zero, Fin.val_one,
     Fin.val_two, add_zero, mul_comm n 3]
 
-/-- **DLMF 9.11.4** on the real axis: for every real `x`, `Ai(x)² + Bi(x)²` is the coercion of
-`π^{−3/2} ∫₀^∞ exp(x t − t³ / 12) t^{−1/2} dt`. -/
+/-- *DLMF 9.11.4* on the real axis: for every real {lean}`x`,
+$`\operatorname{Ai}(x)^2 + \operatorname{Bi}(x)^2` is the coercion of
+$`\pi^{-3/2} \int_0^\infty \exp(x t - t^3 / 12) t^{-1/2} \, dt`. -/
 theorem airyAi_sq_add_airyBi_sq_ofReal_eq_integral (x : ℝ) :
     airyAi x ^ 2 + airyBi x ^ 2 =
       ((π ^ (-3 / 2 : ℝ) *
@@ -509,7 +518,8 @@ theorem airyAi_sq_add_airyBi_sq_ofReal_eq_integral (x : ℝ) :
     rw [he, ofReal_cpow Real.pi_nonneg]
   rw [setIntegral_congr_fun measurableSet_Ioi hcongr, integral_complex_ofReal, hpi, ← ofReal_mul]
 
-/-- The everywhere convergent Maclaurin series of `Ai(z)² + Bi(z)²`. -/
+/-- The everywhere convergent Maclaurin series of
+$`\operatorname{Ai}(z)^2 + \operatorname{Bi}(z)^2`. -/
 theorem hasSum_airyAi_sq_add_airyBi_sq (z : ℂ) :
     HasSum
       (fun m : ℕ =>
@@ -519,7 +529,8 @@ theorem hasSum_airyAi_sq_add_airyBi_sq (z : ℂ) :
   rw [airyAi_sq_add_airyBi_sq_eq_integral]
   exact hasSum_integral_airy_product_series z
 
-/-- The Maclaurin series of `Ai(z)² + Bi(z)²` converges absolutely at every complex `z`. -/
+/-- The Maclaurin series of $`\operatorname{Ai}(z)^2 + \operatorname{Bi}(z)^2` converges absolutely
+at every complex {lean}`z`. -/
 theorem summable_norm_airyAi_sq_add_airyBi_sq (z : ℂ) :
     Summable fun m : ℕ =>
       ‖(π : ℂ) ^ (-3 / 2 : ℂ) * (12 : ℂ) ^ (((m : ℂ) + 1 / 2) / 3) *
@@ -531,7 +542,8 @@ theorem summable_norm_airyAi_sq_add_airyBi_sq (z : ℂ) :
   rw [← cast_airy_product_rhs m, ← ofReal_pow, ← ofReal_mul, ofReal_re, norm_mul,
     Complex.norm_of_nonneg hpos, norm_pow]
 
-/-- DLMF 9.11.4 at the origin: `4 Ai(0)² = π^{−3/2} 12^{1/6} Γ(1 / 6) / 3`. -/
+/-- DLMF 9.11.4 at the origin: $`4 \operatorname{Ai}(0)^2 = \pi^{-3/2} 12^{1/6} \Gamma(1 / 6) / 3`.
+-/
 theorem four_mul_airyAi_zero_sq :
     4 * airyAi 0 ^ 2 =
       (π : ℂ) ^ (-3 / 2 : ℂ) * (12 : ℂ) ^ (1 / 6 : ℂ) * Gamma (1 / 6) / 3 := by
@@ -544,8 +556,8 @@ theorem four_mul_airyAi_zero_sq :
 
 /-! ### Iterated derivatives and the product differential equation -/
 
-/-- The derivative of `w ↦ ∫₀^∞ tⁿ exp(w t − t³ / 12) t^{−1/2} dt` is obtained by multiplying the
-integrand by `t`. -/
+/-- The derivative of $`w \mapsto \int_0^\infty t^n \exp(w t - t^3 / 12) t^{-1/2} \, dt` is obtained
+by multiplying the integrand by $`t`. -/
 theorem hasDerivAt_integral_pow_mul_cexp_sub_cube_div_twelve_mul_cpow (n : ℕ) (z : ℂ) :
     HasDerivAt
       (fun w : ℂ =>
@@ -570,8 +582,8 @@ theorem hasDerivAt_integral_pow_mul_cexp_sub_cube_div_twelve_mul_cpow (n : ℕ) 
   rw [hcast] at h
   simpa only [hF] using h
 
-/-- Every iterated derivative of `Ai(z)² + Bi(z)²` is represented by the corresponding `tⁿ` moment
-of the integral of DLMF 9.11.4. -/
+/-- Every iterated derivative of $`\operatorname{Ai}(z)^2 + \operatorname{Bi}(z)^2` is represented
+by the corresponding $`t^n` moment of the integral of DLMF 9.11.4. -/
 theorem iterate_deriv_airyAi_sq_add_airyBi_sq_eq_integral (n : ℕ) (z : ℂ) :
     deriv^[n] (fun w => airyAi w ^ 2 + airyBi w ^ 2) z =
       (π : ℂ) ^ (-3 / 2 : ℂ) *
@@ -591,8 +603,8 @@ theorem iterate_deriv_airyAi_sq_add_airyBi_sq_eq_integral (n : ℕ) (z : ℂ) :
   rw [h0, iteratedDeriv_eq_iterate] at htower
   rw [htower]
 
-/-- For `0 < t`, the combination `M₃ − 4 z M₁ − 2 M₀` of the moment integrands of DLMF 9.11.4 is
-the derivative of `t ↦ -4 √t exp(z t - t³ / 12)`. -/
+/-- For $`0 < t`, the combination $`M_3 - 4 z M_1 - 2 M_0` of the moment integrands of DLMF 9.11.4
+is the derivative of $`t \mapsto -4 \sqrt{t} \exp(z t - t^3 / 12)`. -/
 private theorem hasDerivAt_neg_four_mul_sqrt_mul_cexp_sub_cube_div_twelve {t : ℝ} (ht : 0 < t)
     (z : ℂ) :
     HasDerivAt (fun s : ℝ => -4 * (Real.sqrt s : ℂ) * cexp (z * s - (s : ℂ) ^ 3 / 12))
@@ -618,7 +630,7 @@ private theorem hasDerivAt_neg_four_mul_sqrt_mul_cexp_sub_cube_div_twelve {t : �
   linear_combination -4 * (z - (t : ℂ) ^ 2 / 4) * cexp (z * t - (t : ℂ) ^ 3 / 12) * hsq
 
 /-- The kernel identity behind the product differential equation: the combination
-`M₃ − 4 z M₁ − 2 M₀` of the moment integrands of DLMF 9.11.4 integrates to zero. -/
+$`M_3 - 4 z M_1 - 2 M_0` of the moment integrands of DLMF 9.11.4 integrates to zero. -/
 private theorem integral_product_equation_kernel (z : ℂ) :
     ∫ t in Ioi (0 : ℝ),
         ((t : ℂ) ^ 3 * cexp (z * t - (t : ℂ) ^ 3 / 12) * (t : ℂ) ^ (-1 / 2 : ℂ) -
@@ -656,8 +668,8 @@ private theorem integral_product_equation_kernel (z : ℂ) :
     htend
   simpa [g] using hibp
 
-/-- `Ai(z)² + Bi(z)²` satisfies the third-order product differential equation
-`w''' − 4 z w' − 2 w = 0` (DLMF 9.8.18, 9.11.1). -/
+/-- $`\operatorname{Ai}(z)^2 + \operatorname{Bi}(z)^2` satisfies the third-order product
+differential equation $`w''' - 4 z w' - 2 w = 0` (DLMF 9.8.18, 9.11.1). -/
 theorem airyAi_sq_add_airyBi_sq_differential_equation (z : ℂ) :
     deriv^[3] (fun w => airyAi w ^ 2 + airyBi w ^ 2) z -
       4 * z * deriv (fun w => airyAi w ^ 2 + airyBi w ^ 2) z -

@@ -8,34 +8,40 @@ module
 public import Mathlib.Analysis.Complex.Exponential
 import TauCeti.Analysis.Normed.Ring.ProdSubProd
 import TauCeti.Analysis.SpecialFunctions.Exp.Taylor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taylor remainders of the exponential on the imaginary axis
 
-For real `x`, the Taylor polynomial of degree `n - 1` approximates `exp (x * I)` to within
-`|x| ^ n / n !` (`TauCeti.norm_exp_ofReal_mul_I_sub_sum_le`), by the Taylor bound on the closed
-left half-plane. The two cases used to estimate a characteristic function near the origin are
-spelled out for the second-order remainder: it is at most `|x| ^ 3 / 6`
-(`TauCeti.norm_exp_ofReal_mul_I_sub_le_cube`) and at most `x ^ 2`
-(`TauCeti.norm_exp_ofReal_mul_I_sub_le_sq`). The first is sharp as `x → 0`. The second has the
-right order of growth for large `|x|`, where the remainder is asymptotic to `x ^ 2 / 2`. In
-particular `(exp (t x I) - 1 - t x I) / x ^ 2 → -t ^ 2 / 2` as `x → 0`
-(`TauCeti.tendsto_exp_mul_I_sub_one_sub_div_sq`).
+For real $`x`, the Taylor polynomial of degree $`n - 1` approximates $`\exp (x \cdot I)` to within
+$`|x|^n / n!` ({forward}`TauCeti.norm_exp_ofReal_mul_I_sub_sum_le`), by the Taylor bound on the
+closed left half-plane. The two cases used to estimate a characteristic function near the origin are
+spelled out for the second-order remainder: it is at most $`|x|^3 / 6`
+({forward}`TauCeti.norm_exp_ofReal_mul_I_sub_le_cube`) and at most $`x^2`
+({forward}`TauCeti.norm_exp_ofReal_mul_I_sub_le_sq`). The first is sharp as $`x \to 0`. The second
+has the right order of growth for large $`|x|`, where the remainder is asymptotic to $`x^2 / 2`. In
+particular $`(\exp(t x I) - 1 - t x I) / x^2 \to -t^2 / 2` as $`x \to 0`
+({forward}`TauCeti.tendsto_exp_mul_I_sub_one_sub_div_sq`).
 
-For `|x| ≤ 1`, `exp (x * I)` also factors as `(1 + x * I) * exp (-x ^ 2 / 2)` up to `|x| ^ 3`
-(`TauCeti.norm_exp_ofReal_mul_I_sub_one_add_mul_exp_le`), and that product has norm at most `1`
-(`TauCeti.norm_one_add_ofReal_mul_I_mul_exp_le_one`). Multiplying over the terms of a finite sum
-with `|xⱼ| ≤ B ≤ 1` gives `exp (I * ∑ⱼ xⱼ) ≈ ∏ⱼ (1 + xⱼ * I) * exp (-∑ⱼ xⱼ ^ 2 / 2)` with error at
-most `B * ∑ⱼ xⱼ ^ 2` (`TauCeti.norm_exp_ofReal_sum_mul_I_sub_prod_mul_exp_le`), and
-`‖∏ⱼ (1 + xⱼ * I)‖ ^ 2 = ∏ⱼ (1 + xⱼ ^ 2)` (`TauCeti.sq_norm_prod_one_add_ofReal_mul_I`, from
-`‖1 + x * I‖ ^ 2 = 1 + x ^ 2`, `TauCeti.sq_norm_one_add_ofReal_mul_I`). This is McLeish's product
-expansion of a characteristic function, in which `∏ⱼ (1 + xⱼ * I)` is a martingale when the `xⱼ`
-are martingale differences.
+For $`|x| \le 1`, $`\exp (x \cdot I)` also factors as $`(1 + x \cdot I) \cdot \exp (-x^2 / 2)` up to
+$`|x|^3` ({forward}`TauCeti.norm_exp_ofReal_mul_I_sub_one_add_mul_exp_le`), and that product has
+norm at most $`1` ({forward}`TauCeti.norm_one_add_ofReal_mul_I_mul_exp_le_one`). Multiplying over
+the terms of a finite sum with $`|x_j| \le B \le 1` gives
+$`\exp(I \cdot \sum_j x_j) \approx \prod_j (1 + x_j \cdot I) \cdot \exp(-\sum_j x_j^2 / 2)` with
+error at most $`B \cdot \sum_j x_j^2`
+({forward}`TauCeti.norm_exp_ofReal_sum_mul_I_sub_prod_mul_exp_le`), and
+$`\|\prod_j (1 + x_j \cdot I)\|^2 = \prod_j (1 + x_j^2)`
+({forward}`TauCeti.sq_norm_prod_one_add_ofReal_mul_I`, from $`\|1 + x \cdot I\|^2 = 1 + x^2`,
+{forward}`TauCeti.sq_norm_one_add_ofReal_mul_I`). This is McLeish's product expansion of a
+characteristic function, in which $`\prod_j (1 + x_j \cdot I)` is a martingale when the $`x_j` are
+martingale differences.
 
 ## References
 
-* P. Billingsley, *Probability and Measure*, 3rd ed., Wiley, 1995, Section 26, (26.4).
-* D. L. McLeish, *Dependent central limit theorems and invariance principles*, Ann. Probab. 2
+* P. Billingsley, _Probability and Measure_, 3rd ed., Wiley, 1995, Section 26, (26.4).
+* D. L. McLeish, _Dependent central limit theorems and invariance principles_, Ann. Probab. 2
   (1974), 620–628.
 -/
 
@@ -45,14 +51,14 @@ open Complex Finset Nat
 
 namespace TauCeti
 
-/-- **Taylor bound for `exp (x * I)`.** For every real `x` and every `n`, the Taylor polynomial
-of degree `n - 1` approximates `exp (x * I)` to within `|x| ^ n / n !`. -/
+/-- *Taylor bound for {lean}`exp (x * I)`.* For every real {lean}`x` and every {lean}`n`, the Taylor
+polynomial of degree $`n - 1` approximates {lean}`exp (x * I)` to within {lean}`|x| ^ n / n !`. -/
 theorem norm_exp_ofReal_mul_I_sub_sum_le (n : ℕ) (x : ℝ) :
     ‖exp (x * I) - ∑ k ∈ range n, ((x : ℂ) * I) ^ k / (k ! : ℂ)‖ ≤ |x| ^ n / (n ! : ℝ) := by
   simpa only [norm_mul, norm_real, Real.norm_eq_abs, norm_I, mul_one] using
     (((x : ℂ) * I).norm_exp_sub_sum_range_le_of_re_nonpos n (by simp))
 
-/-- The second-order Taylor remainder of `x ↦ exp (x * I)` is at most `|x| ^ 3 / 6`. -/
+/-- The second-order Taylor remainder of $`x \mapsto \exp (x \cdot I)` is at most $`|x|^3 / 6`. -/
 theorem norm_exp_ofReal_mul_I_sub_le_cube (x : ℝ) :
     ‖exp (x * I) - (1 + x * I - x ^ 2 / 2)‖ ≤ |x| ^ 3 / 6 := by
   have h := norm_exp_ofReal_mul_I_sub_sum_le 3 x
@@ -63,7 +69,7 @@ theorem norm_exp_ofReal_mul_I_sub_le_cube (x : ℝ) :
   rw [hs] at h
   simpa [Nat.factorial] using h
 
-/-- The second-order Taylor remainder of `x ↦ exp (x * I)` is at most `x ^ 2`. -/
+/-- The second-order Taylor remainder of $`x \mapsto \exp (x \cdot I)` is at most $`x^2`. -/
 theorem norm_exp_ofReal_mul_I_sub_le_sq (x : ℝ) :
     ‖exp (x * I) - (1 + x * I - x ^ 2 / 2)‖ ≤ x ^ 2 := by
   have h := norm_exp_ofReal_mul_I_sub_sum_le 2 x
@@ -81,8 +87,8 @@ theorem norm_exp_ofReal_mul_I_sub_le_sq (x : ℝ) :
   have : |x| ^ 2 / (2 ! : ℝ) = x ^ 2 / 2 := by simp [sq_abs, Nat.factorial]
   linarith
 
-/-- Near the origin, `exp (t x I) - 1 - t x I` is asymptotic to `-t ^ 2 x ^ 2 / 2`: divided by
-`x ^ 2`, it tends to `-t ^ 2 / 2`. -/
+/-- Near the origin, $`\exp(t x I) - 1 - t x I` is asymptotic to $`-t^2 x^2 / 2`: divided by
+$`x^2`, it tends to $`-t^2 / 2`. -/
 theorem tendsto_exp_mul_I_sub_one_sub_div_sq (t : ℝ) :
     Filter.Tendsto (fun x : ℝ ↦ (exp (t * x * I) - 1 - t * x * I) / (x ^ 2 : ℝ))
       (nhdsWithin 0 {0}ᶜ) (nhds (-(t ^ 2 : ℝ) / 2 : ℂ)) := by
@@ -103,12 +109,12 @@ theorem tendsto_exp_mul_I_sub_one_sub_div_sq (t : ℝ) :
   calc _ ≤ |t * x| ^ 3 / 6 := hb
     _ = |t| ^ 3 / 6 * |x| * x ^ 2 := by rw [abs_mul, ← sq_abs x]; ring
 
-/-- The squared norm of `1 + x * I`, for real `x`, is `1 + x ^ 2`. -/
+/-- The squared norm of $`1 + x \cdot I`, for real {lean}`x`, is $`1 + x^2`. -/
 theorem sq_norm_one_add_ofReal_mul_I (x : ℝ) : ‖1 + x * I‖ ^ 2 = 1 + x ^ 2 := by
   rw [← ofReal_one, norm_add_mul_I, Real.sq_sqrt (by positivity), one_pow]
 
-/-- The factor `(1 + x * I) * exp (-x ^ 2 / 2)` has norm at most `1`, since
-`(1 + x ^ 2) * exp (-x ^ 2) ≤ 1`. -/
+/-- The factor {lean}`(1 + x * I) * exp (-x ^ 2 / 2)` has norm at most $`1`, since
+$`(1 + x^2) \cdot \exp (-x^2) \le 1`. -/
 theorem norm_one_add_ofReal_mul_I_mul_exp_le_one (x : ℝ) :
     ‖(1 + x * I) * Real.exp (-(x ^ 2 / 2))‖ ≤ 1 := by
   have h2 : Real.exp (-(x ^ 2 / 2)) ^ 2 * Real.exp (x ^ 2) = 1 := by
@@ -122,10 +128,11 @@ theorem norm_one_add_ofReal_mul_I_mul_exp_le_one (x : ℝ) :
   have h3 := Real.add_one_le_exp (x ^ 2)
   nlinarith [Real.exp_pos (-(x ^ 2 / 2)), sq_nonneg (Real.exp (-(x ^ 2 / 2)))]
 
-/-- **The product factorization of `exp (x * I)`.** For real `x` with `|x| ≤ 1`, `exp (x * I)`
-agrees with `(1 + x * I) * exp (-x ^ 2 / 2)` up to `|x| ^ 3`. Multiplying these factorizations
-over the summands of a sum `∑ⱼ xⱼ` writes `exp (I * ∑ⱼ xⱼ)` as the product `∏ⱼ (1 + xⱼ * I)`
-times `exp (-∑ⱼ xⱼ ^ 2 / 2)`, up to `∑ⱼ |xⱼ| ^ 3`. -/
+/-- *The product factorization of {lean}`exp (x * I)`.* For real {lean}`x` with $`|x| \le 1`,
+{lean}`exp (x * I)` agrees with {lean}`(1 + x * I) * exp (-x ^ 2 / 2)` up to $`|x|^3`. Multiplying
+these factorizations over the summands of a sum $`\sum_j x_j` writes $`\exp(I \cdot \sum_j x_j)` as
+the product $`\prod_j (1 + x_j \cdot I)` times $`\exp(-\sum_j x_j^2 / 2)`, up to $`\sum_j |x_j|^3`.
+-/
 theorem norm_exp_ofReal_mul_I_sub_one_add_mul_exp_le {x : ℝ} (hx : |x| ≤ 1) :
     ‖exp (x * I) - (1 + x * I) * Real.exp (-(x ^ 2 / 2))‖ ≤ |x| ^ 3 := by
   set e := Real.exp (-(x ^ 2 / 2))
@@ -157,16 +164,16 @@ theorem norm_exp_ofReal_mul_I_sub_one_add_mul_exp_le {x : ℝ} (hx : |x| ≤ 1) 
         rw [hx2]
         nlinarith [h4]
 
-/-- The norm of a product of factors `1 + x * I` with real `x`: its square is
-`∏ j ∈ s, (1 + x j ^ 2)`. -/
+/-- The norm of a product of factors $`1 + x \cdot I` with real {lean}`x`: its square is
+{lean}`∏ j ∈ s, (1 + x j ^ 2)`. -/
 theorem sq_norm_prod_one_add_ofReal_mul_I {ι : Type*} (s : Finset ι) (x : ι → ℝ) :
     ‖∏ j ∈ s, (1 + (x j : ℂ) * I)‖ ^ 2 = ∏ j ∈ s, (1 + x j ^ 2) := by
   rw [norm_prod, ← prod_pow]
   exact prod_congr rfl fun j _ ↦ sq_norm_one_add_ofReal_mul_I (x j)
 
-/-- **The product factorization of `exp (I * ∑ⱼ xⱼ)`.** If the real numbers `x j`, `j ∈ s`, satisfy
-`|x j| ≤ B ≤ 1`, then `exp (I * ∑ⱼ xⱼ)` agrees with `∏ⱼ (1 + xⱼ * I) * exp (-∑ⱼ xⱼ ^ 2 / 2)` up to
-`B * ∑ⱼ xⱼ ^ 2`. -/
+/-- *The product factorization of $`\exp(I \cdot \sum_j x_j)`.* If the real numbers $`x(j)`,
+$`j \in s`, satisfy $`|x j| \le B \le 1`, then $`\exp(I \cdot \sum_j x_j)` agrees with
+$`\prod_j (1 + x_j \cdot I) \cdot \exp(-\sum_j x_j^2 / 2)` up to $`B \cdot \sum_j x_j^2`. -/
 theorem norm_exp_ofReal_sum_mul_I_sub_prod_mul_exp_le {ι : Type*} (s : Finset ι) {x : ι → ℝ} {B : ℝ}
     (hB : ∀ j ∈ s, |x j| ≤ B) (hB1 : B ≤ 1) :
     ‖exp ((∑ j ∈ s, x j : ℝ) * I) -

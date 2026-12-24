@@ -7,23 +7,26 @@ module
 
 public import Mathlib.Analysis.Complex.Circle
 import Mathlib.Algebra.Order.Chebyshev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cauchy–Schwarz bound for finite exponential sums
 
 This file records the one-point Cauchy–Schwarz bound for exponential sums of Mathlib's real
-additive Fourier character `Real.fourierChar : AddChar ℝ Circle`:
+additive Fourier character {lean}`Real.fourierChar : AddChar ℝ Circle`:
 
-* `Finset.norm_sum_fourierChar_sq_le_card_mul_sum`:
-  `‖∑ n ∈ s, a n * Real.fourierChar (n * t)‖ ^ 2 ≤ s.card * ∑ n ∈ s, ‖a n‖ ^ 2`.
+* {forward}`Finset.norm_sum_fourierChar_sq_le_card_mul_sum`:
+  $`\left\| \sum_{n \in s} a(n) \cdot \operatorname{fourierChar}(n t) \right\|^2 \le \# s \cdot \sum_{n \in s} \|a(n)\|^2`.
 -/
 
 public section
 
 namespace Finset
 
-/-- One-point Cauchy–Schwarz bound for an exponential sum over any finite set `s : Finset ℤ`:
-`‖∑ n ∈ s, a n * Real.fourierChar (n * t)‖ ^ 2 ≤ s.card * ∑ n ∈ s, ‖a n‖ ^ 2`. -/
+/-- One-point Cauchy–Schwarz bound for an exponential sum over any finite set {lean}`s : Finset ℤ`:
+{lean}`‖∑ n ∈ s, a n * Real.fourierChar (n * t)‖ ^ 2 ≤ s.card * ∑ n ∈ s, ‖a n‖ ^ 2`. -/
 theorem norm_sum_fourierChar_sq_le_card_mul_sum (s : Finset ℤ) (a : ℤ → ℂ) (t : ℝ) :
     ‖∑ n ∈ s, a n * (Real.fourierChar ((n : ℝ) * t) : ℂ)‖ ^ 2 ≤
       (s.card : ℝ) * ∑ n ∈ s, ‖a n‖ ^ 2 := by

@@ -7,31 +7,42 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centered exponential bounds
 
-A quadratic upper bound for `exp (-t) / (1 - t)` near zero
-(`Real.exp_neg_div_one_sub_le`), and the bound `2 √(ε (1 - ε)) ≤ exp (-2 (1/2 - ε)²)` for every
-real `ε` (`Real.two_mul_sqrt_mul_one_sub_le_exp`), which controls the normalizers of boosting.
+A quadratic upper bound for $`\exp (-t) / (1 - t)` near zero
+({forward}`Real.exp_neg_div_one_sub_le`), and the bound
+$`2 \sqrt{\varepsilon (1 - \varepsilon)} \le \exp(-2 (1/2 - \varepsilon)^2)` for every real
+$`\varepsilon` ({forward}`Real.two_mul_sqrt_mul_one_sub_le_exp`), which controls the normalizers of
+boosting.
 
-The normalizer `e^{-a} (1 - ε) + e^a ε` of one boosting round, with error `ε` and coefficient
-`a`, arises from `exp (-y (f + a h))` for labels and predictions `±1`
-(`Real.exp_neg_mul_add_mul`). It is at least `2 √(ε (1 - ε))` for every `a`
-(`Real.two_mul_sqrt_le_exp_neg_mul_add`), with equality at `a = (1/2) log ((1 - ε) / ε)`, where
-more generally `e^{ρ a}` times it is `2 √(ε^(1-ρ) (1 - ε)^(1+ρ))`
-(`Real.exp_mul_mul_exp_neg_mul_add`).
+The normalizer $`e^{-a} (1 - \varepsilon) + e^a \varepsilon` of one boosting round, with error
+$`\varepsilon` and coefficient $`a`, arises from $`\exp(-y(f + a(h)))` for labels and predictions
+$`\pm1` ({forward}`Real.exp_neg_mul_add_mul`). It is at least
+$`2 \sqrt{\varepsilon (1 - \varepsilon)}` for every $`a`
+({forward}`Real.two_mul_sqrt_le_exp_neg_mul_add`), with equality at
+$`a = (1/2) \log ((1 - \varepsilon) / \varepsilon)`, where more generally $`e^{\rho a}` times it is
+$`2 \sqrt{\varepsilon^{1-\rho} (1 - \varepsilon)^{1+\rho}}`
+({forward}`Real.exp_mul_mul_exp_neg_mul_add`).
 
-The bound `Real.two_mul_sqrt_mul_one_sub_le_exp` and the value of the normalizer at the optimal
-coefficient are adapted from B. Braams, `lean-CKSD` (<https://github.com/bjbraams/lean-CKSD>),
-file `CKSD/Learning/Algorithms.lean` (`boostingNormalizer_eq`, `boosting_training_error_le`).
+The bound {forward}`Real.two_mul_sqrt_mul_one_sub_le_exp` and the value of the normalizer at the
+optimal coefficient are adapted from B. Braams,
+[bjbraams/lean-CKSD](https://github.com/bjbraams/lean-CKSD)
+({url}`https://github.com/bjbraams/lean-CKSD`), file
+[CKSD/Learning/Algorithms.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Learning/Algorithms.lean)
+(the source's lemma on the value of the boosting normalizer, the source's bound on the boosting
+training error).
 -/
 
 public section
 
 namespace Real
 
-/-- A centered exponential quotient is bounded quadratically for `t ≤ 1/2`. -/
+/-- A centered exponential quotient is bounded quadratically for $`t \le 1/2`. -/
 theorem exp_neg_div_one_sub_le {t : ℝ} (ht : t ≤ 1 / 2) :
     exp (-t) / (1 - t) ≤ exp (2 * t ^ 2) := by
   have hpos : 0 < 1 - t := by
@@ -53,8 +64,9 @@ theorem exp_neg_div_one_sub_le {t : ℝ} (ht : t ≤ 1 / 2) :
       rw [exp_sub, exp_log hpos]
     _ ≤ exp (2 * t ^ 2) := exp_le_exp.mpr hbound
 
-/-- For every real `ε`, `2 √(ε (1 - ε)) ≤ exp (-2 (1/2 - ε)²)`, bounding the normalizer of a
-boosting round by an exponential in its edge. -/
+/-- For every real {lean}`ε`,
+$`2 \sqrt{\varepsilon (1 - \varepsilon)} \le \exp(-2 (1/2 - \varepsilon)^2)`, bounding the
+normalizer of a boosting round by an exponential in its edge. -/
 theorem two_mul_sqrt_mul_one_sub_le_exp (ε : ℝ) :
     2 * √(ε * (1 - ε)) ≤ exp (-(2 * (1 / 2 - ε) ^ 2)) := by
   refine (pow_le_pow_iff_left₀ (by positivity) (by positivity) two_ne_zero).1 ?_
@@ -67,10 +79,10 @@ theorem two_mul_sqrt_mul_one_sub_le_exp (ε : ℝ) :
   · rw [max_eq_left hle]
     nlinarith
 
-/-! ### The normalizer of one boosting round -/
+/-! ## The normalizer of one boosting round -/
 
-/-- For labels and predictions `±1`, `exp (-y (f + a h))` is `exp (-y f)` times `e^{-a}` when
-`h = y` and times `e^a` otherwise. -/
+/-- For labels and predictions $`\pm1`, $`\exp(-y(f + a(h)))` is $`\exp(-y(f))` times $`e^{-a}` when
+$`h = y` and times $`e^a` otherwise. -/
 theorem exp_neg_mul_add_mul {y h : ℝ} (hy : y = 1 ∨ y = -1) (hh : h = 1 ∨ h = -1)
     (f a : ℝ) :
     exp (-(y * (f + a * h))) =
@@ -78,8 +90,10 @@ theorem exp_neg_mul_add_mul {y h : ℝ} (hy : y = 1 ∨ y = -1) (hh : h = 1 ∨ 
   rcases hy with rfl | rfl <;> rcases hh with rfl | rfl <;> norm_num <;> rw [← exp_add] <;>
     ring_nf
 
-/-- For `0 < ε < 1` and `α = (1/2) log ((1 - ε) / ε)`, and every real `ρ`,
-`e^{ρ α} (e^{-α} (1 - ε) + e^α ε) = 2 √(ε^(1-ρ) (1 - ε)^(1+ρ))`. -/
+/-- For $`0 < \varepsilon < 1` and $`\alpha = (1/2) \log ((1 - \varepsilon) / \varepsilon)`, and
+every real {lean}`ρ`,
+$`e^{\rho \alpha} (e^{-\alpha} (1 - \varepsilon) + e^{\alpha} \varepsilon) = 2 \sqrt{\varepsilon^{1-\rho} (1 - \varepsilon)^{1+\rho}}`.
+-/
 theorem exp_mul_mul_exp_neg_mul_add {ε : ℝ} (h0 : 0 < ε) (h1 : ε < 1) (ρ : ℝ) :
     exp (ρ * ((1 / 2) * log ((1 - ε) / ε))) *
         (exp (-((1 / 2) * log ((1 - ε) / ε))) * (1 - ε) +
@@ -97,8 +111,8 @@ theorem exp_mul_mul_exp_neg_mul_add {ε : ℝ} (h0 : 0 < ε) (h1 : ε < 1) (ρ :
   have e₃ : ρ * (1 / 2 * (b - a)) + (a + b) / 2 = (a * (1 - ρ) + b * (1 + ρ)) / 2 := by ring
   rw [hs, ← exp_add, ← exp_add, e₁, e₂, ← two_mul, mul_left_comm, ← exp_add, e₃]
 
-/-- AM–GM for the exponential loss of one round: for `0 ≤ ε ≤ 1` and every `a`,
-`2 √(ε (1 - ε)) ≤ e^{-a} (1 - ε) + e^a ε`. -/
+/-- AM–GM for the exponential loss of one round: for $`0 \le \varepsilon \le 1` and every {lean}`a`,
+$`2 \sqrt{\varepsilon (1 - \varepsilon)} \le e^{-a} (1 - \varepsilon) + e^{a} \varepsilon`. -/
 theorem two_mul_sqrt_le_exp_neg_mul_add {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1) (a : ℝ) :
     2 * √(ε * (1 - ε)) ≤ exp (-a) * (1 - ε) + exp a * ε := by
   have hu : 0 ≤ exp (-a) * (1 - ε) := mul_nonneg (exp_pos _).le (by linarith)

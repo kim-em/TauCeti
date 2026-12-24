@@ -10,22 +10,24 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
+set_option doc.verso true
+
 /-!
 # Legendre's relation
 
 The complete elliptic integrals at complementary moduli satisfy
-`E(k) K(k′) + E(k′) K(k) - K(k) K(k′) = π / 2`, where `k′ = √(1 - k²)`.
+$`E(k) K(k') + E(k') K(k) - K(k) K(k') = \pi / 2`, where $`k' = \sqrt{1 - k^2}`.
 This identity relates the first and second kinds and determines the second kind at the
-self-complementary modulus `1 / √2`.
+self-complementary modulus $`1 / \sqrt{2}`.
 
-The left side has derivative zero on `(0, 1)`. Its constant is evaluated at `k → 0⁺`:
-the derivatives of `E` and `K` at zero give `E(k) - K(k) = o(k)`, while the elementary
-bound on `K` gives `k K(k′) ≤ π / 2`. Thus no logarithmic expansion at modulus one is needed.
+The left side has derivative zero on $`(0, 1)`. Its constant is evaluated at $`k \to 0^+`:
+the derivatives of $`E` and $`K` at zero give $`E(k) - K(k) = o(k)`, while the elementary
+bound on $`K` gives $`k K(k') \le \pi / 2`. Thus no logarithmic expansion at modulus one is needed.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §19.7(i), equation 19.7.1,
-  <https://dlmf.nist.gov/19.7.E1>.
+* NIST _Digital Library of Mathematical Functions_, §19.7(i), equation 19.7.1,
+  {url}`https://dlmf.nist.gov/19.7.E1`.
 -/
 
 public section
@@ -82,7 +84,7 @@ private theorem tendsto_legendreEc_sub_legendreK_mul_complement :
     _ ≤ ‖(legendreEc k - legendreK k) / k‖ * (π / 2) :=
       mul_le_mul_of_nonneg_left hK (norm_nonneg _)
 
-/-- **Legendre's relation** between the complete first and second elliptic integrals at
+/-- *Legendre's relation* between the complete first and second elliptic integrals at
 complementary moduli (DLMF 19.7.1). -/
 theorem legendre_relation {k : ℝ} (hk₀ : 0 < k) (hk₁ : k < 1) :
     legendreEc k * legendreK √(1 - k ^ 2) + legendreEc √(1 - k ^ 2) * legendreK k -

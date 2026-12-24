@@ -10,59 +10,77 @@ public import TauCeti.Analysis.SpecialFunctions.Bessel.I
 public import TauCeti.Analysis.SpecialFunctions.Coulomb.RegularSolution
 import TauCeti.Analysis.Analytic.OfScalars
 import TauCeti.Analysis.SpecialFunctions.Bessel.J.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The regular Coulomb function: recurrence in `ℓ`, ladder relations and zero energy
+# The regular Coulomb function: recurrence in $`\mathcal{l}`, ladder relations and zero energy
 
-For real `ε` and `ℓ : ℕ`, the regular Coulomb function `f(ε, ℓ; r) = r^{ℓ+1} ∑_k α_k r^k`
-(`TauCeti.coulombEnergyF`, DLMF 33.19.1) satisfies the three-term recurrence in `ℓ`
-(DLMF 33.17.1, written at `ℓ + 1`)
+For real $`\varepsilon` and $`\mathcal{l} : \mathbb{N}`, the regular Coulomb function
+$`f(\varepsilon, \mathcal{l}; r) = r^{\mathcal{l}+1} \sum_k \alpha_k r^k`
+({name}`TauCeti.coulombEnergyF`, DLMF 33.19.1) satisfies the three-term recurrence in $`\mathcal{l}`
+(DLMF 33.17.1, written at $`\mathcal{l} + 1`)
 
-`(ℓ + 2) r f_ℓ - (2ℓ + 3)((ℓ + 1)(ℓ + 2) - r) f_{ℓ+1} + (ℓ + 1)(1 + (ℓ + 2)² ε) r f_{ℓ+2} = 0`
+$`(\mathcal{l} + 2) r f_{\mathcal{l}} - (2\mathcal{l} + 3)((\mathcal{l} + 1)(\mathcal{l} + 2) - r) f_{\mathcal{l}+1} + (\mathcal{l} + 1)(1 + (\mathcal{l} + 2)^2 \varepsilon) r f_{\mathcal{l}+2} = 0`
 
-for every real `r`, where `f_ℓ = f(ε, ℓ; r)`. At zero energy `ε = 0` the coefficients are
-`α_k = 2^{ℓ+1} (-2)^k/(k! (k + 2ℓ + 1)!)`, and `f` is a Bessel function (DLMF 33.20.1–33.20.2):
+for every real $`r`, where $`f_{\mathcal{l}} = f(\varepsilon, \mathcal{l}; r)`. At zero energy
+$`\varepsilon = 0` the coefficients are
+$`\alpha_k = 2^{\mathcal{l}+1} (-2)^k/(k! (k + 2\mathcal{l} + 1)!)`, and $`f` is a Bessel function
+(DLMF 33.20.1–33.20.2):
 
-`f(0, ℓ; r) = (2r)^{1/2} J_{2ℓ+1}((8r)^{1/2})` for `r ≥ 0`, and
-`f(0, ℓ; r) = (-1)^{ℓ+1} (2|r|)^{1/2} I_{2ℓ+1}((8|r|)^{1/2})` for `r ≤ 0`.
+$`f(0, \mathcal{l}; r) = (2r)^{1/2} J_{2\mathcal{l}+1}((8r)^{1/2})` for $`r \ge 0`, and
+$`f(0, \mathcal{l}; r) = (-1)^{\mathcal{l}+1} (2|r|)^{1/2} I_{2\mathcal{l}+1}((8|r|)^{1/2})` for
+$`r \le 0`.
 
-The recurrence is proved from the series. The coefficients `α^{(ℓ)}_k` of `f(ε, ℓ; ·)` and
-`α^{(ℓ+1)}_k` of `f(ε, ℓ + 1; ·)` satisfy the lowering relation
-`α^{(ℓ)}_{k+1} = (ℓ + 1)(k + 2ℓ + 4) α^{(ℓ+1)}_{k+1} - α^{(ℓ+1)}_k`, which does not involve `ε`
-and holds by induction on `k`; it is the coefficient form of the lowering relation
-`r f_ℓ = (ℓ + 1) r f'_{ℓ+1} + ((ℓ + 1)² - r) f_{ℓ+1}`. Together with the recurrence of the
-`α^{(ℓ+1)}_k` it gives the coefficient form of the raising relation (DLMF 33.17.3). The two
-ladder relations follow from their coefficient forms and the series
-`r f'_ℓ = r^{ℓ+1} ∑_k (k + ℓ + 1) α_k r^k` of the derivative. The three-term recurrence
-(DLMF 33.17.1) is `(ℓ + 2)` times the lowering relation at `ℓ` plus `(ℓ + 1)` times the
-raising relation at `ℓ + 1`.
+The recurrence is proved from the series. The coefficients $`\alpha^{(\mathcal{l})}_k` of
+$`f(\varepsilon, \mathcal{l}; \cdot)` and $`\alpha^{(\mathcal{l}+1)}_k` of
+$`f(\varepsilon, \mathcal{l} + 1; \cdot)` satisfy the lowering relation
+$`\alpha^{(\mathcal{l})}_{k+1} = (\mathcal{l} + 1)(k + 2\mathcal{l} + 4) \alpha^{(\mathcal{l}+1)}_{k+1} - \alpha^{(\mathcal{l}+1)}_k`,
+which does not involve $`\varepsilon` and holds by induction on $`k`; it is the coefficient form of
+the lowering relation
+$`r f_{\mathcal{l}} = (\mathcal{l} + 1) r f'_{\mathcal{l}+1} + ((\mathcal{l} + 1)^2 - r) f_{\mathcal{l}+1}`.
+Together with the recurrence of the $`\alpha^{(\mathcal{l}+1)}_k` it gives the coefficient form of
+the raising relation (DLMF 33.17.3). The two ladder relations follow from their coefficient forms
+and the series $`r f'_{\mathcal{l}} = r^{\mathcal{l}+1} \sum_k (k + \mathcal{l} + 1) \alpha_k r^k`
+of the derivative. The three-term recurrence (DLMF 33.17.1) is $`(\mathcal{l} + 2)` times the
+lowering relation at $`\mathcal{l}` plus $`(\mathcal{l} + 1)` times the raising relation at
+$`\mathcal{l} + 1`.
 
 ## Main results
 
-* `TauCeti.coulombEnergyF_recurrence`: the three-term recurrence in `ℓ` (DLMF 33.17.1).
-* `TauCeti.coulombEnergyF_raising`: the raising relation
-  `(ℓ + 1) r f'_ℓ = ((ℓ + 1)² - r) f_ℓ - (1 + (ℓ + 1)² ε) r f_{ℓ+1}` (DLMF 33.17.3).
-* `TauCeti.coulombEnergyF_lowering`: the lowering relation
-  `r f_ℓ = (ℓ + 1) r f'_{ℓ+1} + ((ℓ + 1)² - r) f_{ℓ+1}`.
-* `TauCeti.coulombEnergyCoeff_zero_left`: the coefficients `α_k` at `ε = 0`.
-* `TauCeti.coulombEnergyF_zero_left`: `f(0, ℓ; r) = (2r)^{1/2} J_{2ℓ+1}((8r)^{1/2})` for `r ≥ 0`
-  (DLMF 33.20.1).
-* `TauCeti.coulombEnergyF_zero_left_of_nonpos`:
-  `f(0, ℓ; r) = (-1)^{ℓ+1} (2|r|)^{1/2} I_{2ℓ+1}((8|r|)^{1/2})` for `r ≤ 0` (DLMF 33.20.2).
+* {forward}`TauCeti.coulombEnergyF_recurrence`: the three-term recurrence in $`\mathcal{l}` (DLMF
+  33.17.1).
+* {forward}`TauCeti.coulombEnergyF_raising`: the raising relation
+  $`(\mathcal{l} + 1) r f'_{\mathcal{l}} = ((\mathcal{l} + 1)^2 - r) f_{\mathcal{l}} - (1 + (\mathcal{l} + 1)^2 \varepsilon) r f_{\mathcal{l}+1}`
+  (DLMF 33.17.3).
+* {forward}`TauCeti.coulombEnergyF_lowering`: the lowering relation
+  $`r f_{\mathcal{l}} = (\mathcal{l} + 1) r f'_{\mathcal{l}+1} + ((\mathcal{l} + 1)^2 - r) f_{\mathcal{l}+1}`.
+* {forward}`TauCeti.coulombEnergyCoeff_zero_left`: the coefficients $`\alpha_k` at
+  $`\varepsilon = 0`.
+* {forward}`TauCeti.coulombEnergyF_zero_left`:
+  $`f(0, \mathcal{l}; r) = (2r)^{1/2} J_{2\mathcal{l}+1}((8r)^{1/2})` for $`r \ge 0` (DLMF 33.20.1).
+* {forward}`TauCeti.coulombEnergyF_zero_left_of_nonpos`:
+  $`f(0, \mathcal{l}; r) = (-1)^{\mathcal{l}+1} (2|r|)^{1/2} I_{2\mathcal{l}+1}((8|r|)^{1/2})` for
+  $`r \le 0` (DLMF 33.20.2).
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§33.17](https://dlmf.nist.gov/33.17),
+* _NIST Digital Library of Mathematical Functions_, [§33.17](https://dlmf.nist.gov/33.17),
   [§33.19](https://dlmf.nist.gov/33.19) and [§33.20](https://dlmf.nist.gov/33.20).
 
-The statements follow the lean-DLMF project (B. Braams, `lean-DLMF`,
-<https://github.com/bjbraams/lean-DLMF>): `coulombEnergyF_recurrence` in
-`DLMF/Coulomb/Energy/Recurrence.lean`, proved there for `ℓ ≥ 1` from the Kummer form of `f`, and
-`coulombEnergyF_zero_eq_besselJ`, `coulombEnergyF_zero_eq_besselI` in
-`DLMF/Coulomb/Energy/Series.lean`, whose term-by-term comparison of the Bessel series is adapted
-here; the proof of the recurrence from the series is new. The raising relation is
-`coulombEnergyF_deriv` in `DLMF/Coulomb/Energy/Recurrence.lean`, proved there from the Kummer
-form.
+The statements follow the lean-DLMF project (B. Braams,
+[lean-DLMF](https://github.com/bjbraams/lean-DLMF), {url}`https://github.com/bjbraams/lean-DLMF`):
+{forward (full := TauCeti.coulombEnergyF_recurrence)}`coulombEnergyF_recurrence` in
+[DLMF/Coulomb/Energy/Recurrence.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Coulomb/Energy/Recurrence.lean),
+proved there for $`\mathcal{l} \ge 1` from the Kummer form of $`f`, and the source's lemma
+identifying $`f(0, \mathcal{l}; r)` with the Bessel function $`J_{2\mathcal{l}+1}`, the source's
+lemma identifying $`f(0, \mathcal{l}; r)` with the modified Bessel function $`I_{2\mathcal{l}+1}` in
+[DLMF/Coulomb/Energy/Series.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Coulomb/Energy/Series.lean),
+whose term-by-term comparison of the Bessel series is adapted here; the proof of the recurrence from
+the series is new. The raising relation is the source's derivative lemma for $`f` in
+[DLMF/Coulomb/Energy/Recurrence.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Coulomb/Energy/Recurrence.lean),
+proved there from the Kummer form.
 -/
 
 public section
@@ -76,8 +94,8 @@ namespace TauCeti
 
 /-! ### The lowering relation of the coefficients -/
 
-/-- The lowering relation of the coefficients at index `0`:
-`α^{(ℓ)}_0 = (ℓ + 1)(2ℓ + 3) α^{(ℓ+1)}_0`. -/
+/-- The lowering relation of the coefficients at index $`0`:
+$`\alpha^{(\mathcal{l})}_0 = (\mathcal{l} + 1)(2\mathcal{l} + 3) \alpha^{(\mathcal{l}+1)}_0`. -/
 private theorem coulombEnergyCoeff_zero_eq_succ (ε : ℝ) (ℓ : ℕ) :
     coulombEnergyCoeff ε ℓ 0 =
       ((ℓ : ℝ) + 1) * (2 * ℓ + 3) * coulombEnergyCoeff ε (ℓ + 1) 0 := by
@@ -89,7 +107,8 @@ private theorem coulombEnergyCoeff_zero_eq_succ (ε : ℝ) (ℓ : ℕ) :
   ring
 
 /-- The lowering relation of the coefficients:
-`α^{(ℓ)}_{k+1} = (ℓ + 1)(k + 2ℓ + 4) α^{(ℓ+1)}_{k+1} - α^{(ℓ+1)}_k`. -/
+$`\alpha^{(\mathcal{l})}_{k+1} = (\mathcal{l} + 1)(k + 2\mathcal{l} + 4) \alpha^{(\mathcal{l}+1)}_{k+1} - \alpha^{(\mathcal{l}+1)}_k`.
+-/
 private theorem coulombEnergyCoeff_succ_eq_succ (ε : ℝ) (ℓ k : ℕ) :
     coulombEnergyCoeff ε ℓ (k + 1) =
       ((ℓ : ℝ) + 1) * ((k : ℝ) + 2 * ℓ + 4) * coulombEnergyCoeff ε (ℓ + 1) (k + 1) -
@@ -121,7 +140,8 @@ private theorem coulombEnergyCoeff_succ_eq_succ (ε : ℝ) (ℓ k : ℕ) :
       linear_combination h - 2 * i1 - ε * i0 - ((ℓ : ℝ) + 1) * (k + 2 * ℓ + 4) * b1 + hβ k
 
 /-- The coefficient form of the raising relation (DLMF 33.17.3):
-`(ℓ + 1)(k + 2) α^{(ℓ)}_{k+2} + α^{(ℓ)}_{k+1} + (1 + (ℓ + 1)² ε) α^{(ℓ+1)}_k = 0`. -/
+$`(\mathcal{l} + 1)(k + 2) \alpha^{(\mathcal{l})}_{k+2} + \alpha^{(\mathcal{l})}_{k+1} + (1 + (\mathcal{l} + 1)^2 \varepsilon) \alpha^{(\mathcal{l}+1)}_k = 0`.
+-/
 private theorem coulombEnergyCoeff_raise (ε : ℝ) (ℓ k : ℕ) :
     ((ℓ : ℝ) + 1) * ((k : ℝ) + 2) * coulombEnergyCoeff ε ℓ (k + 2) +
         coulombEnergyCoeff ε ℓ (k + 1) +
@@ -134,8 +154,9 @@ private theorem coulombEnergyCoeff_raise (ε : ℝ) (ℓ k : ℕ) :
 
 /-! ### The ladder relations -/
 
-/-- The derivative of `f(ε, ℓ; ·)` from the series: `∑_k k α_k r^k` converges, with sum `S`, and
-`r f'(r) = (ℓ + 1) f(r) + r^{ℓ+1} S`. -/
+/-- The derivative of $`f(\varepsilon, \mathcal{l}; \cdot)` from the series:
+$`\sum_k k \alpha_k r^k` converges, with sum $`S`, and
+$`r f'(r) = (\mathcal{l} + 1) f(r) + r^{\mathcal{l}+1} S`. -/
 private theorem exists_hasSum_natCast_mul_coulombEnergyCoeff (ε : ℝ) (ℓ : ℕ) (r : ℝ) :
     ∃ S : ℝ, HasSum (fun k : ℕ ↦ k * coulombEnergyCoeff ε ℓ k * r ^ k) S ∧
       r * deriv (coulombEnergyF ε ℓ) r =
@@ -150,9 +171,10 @@ private theorem exists_hasSum_natCast_mul_coulombEnergyCoeff (ε : ℝ) (ℓ : �
   push_cast
   ring
 
-/-- **The raising relation** of the regular Coulomb function (DLMF 33.17.3): for every real `ε`
-and `r`, `(ℓ + 1) r f'(ε, ℓ; r) = ((ℓ + 1)² - r) f(ε, ℓ; r) - (1 + (ℓ + 1)² ε) r f(ε, ℓ + 1; r)`,
-the derivative being in `r`. -/
+/-- *The raising relation* of the regular Coulomb function (DLMF 33.17.3): for every real {lean}`ε`
+and {lean}`r`,
+$`(\mathcal{l} + 1) r f'(\varepsilon, \mathcal{l}; r) = ((\mathcal{l} + 1)^2 - r) f(\varepsilon, \mathcal{l}; r) - (1 + (\mathcal{l} + 1)^2 \varepsilon) r f(\varepsilon, \mathcal{l} + 1; r)`,
+the derivative being in {lean}`r`. -/
 theorem coulombEnergyF_raising (ε : ℝ) (ℓ : ℕ) (r : ℝ) :
     ((ℓ : ℝ) + 1) * r * deriv (coulombEnergyF ε ℓ) r =
       (((ℓ : ℝ) + 1) ^ 2 - r) * coulombEnergyF ε ℓ r -
@@ -177,9 +199,9 @@ theorem coulombEnergyF_raising (ε : ℝ) (ℓ : ℕ) (r : ℝ) :
   linear_combination ((ℓ : ℝ) + 1) * hd - r ^ (ℓ + 1) * (hasSum_zero.unique hsum) +
     r ^ (ℓ + 2) * coulombEnergyCoeff_one_mul ε ℓ
 
-/-- **The lowering relation** of the regular Coulomb function: for every real `ε` and `r`,
-`r f(ε, ℓ; r) = (ℓ + 1) r f'(ε, ℓ + 1; r) + ((ℓ + 1)² - r) f(ε, ℓ + 1; r)`, the derivative being
-in `r`. -/
+/-- *The lowering relation* of the regular Coulomb function: for every real {lean}`ε` and {lean}`r`,
+$`r f(\varepsilon, \mathcal{l}; r) = (\mathcal{l} + 1) r f'(\varepsilon, \mathcal{l} + 1; r) + ((\mathcal{l} + 1)^2 - r) f(\varepsilon, \mathcal{l} + 1; r)`,
+the derivative being in {lean}`r`. -/
 theorem coulombEnergyF_lowering (ε : ℝ) (ℓ : ℕ) (r : ℝ) :
     r * coulombEnergyF ε ℓ r =
       ((ℓ : ℝ) + 1) * r * deriv (coulombEnergyF ε (ℓ + 1)) r +
@@ -211,12 +233,12 @@ theorem coulombEnergyF_lowering (ε : ℝ) (ℓ : ℕ) (r : ℝ) :
   linear_combination r ^ (ℓ + 2) * h - ((ℓ : ℝ) + 1) * hd' +
     r ^ (ℓ + 2) * coulombEnergyCoeff_zero_eq_succ ε ℓ
 
-/-! ### The recurrence in `ℓ` -/
+/-! ### The recurrence in $`\mathcal{l}` -/
 
-/-- The three-term recurrence of the regular Coulomb function in `ℓ` (DLMF 33.17.1, written at
-`ℓ + 1`): for every real `ε` and `r`,
-`(ℓ + 2) r f(ε, ℓ; r) - (2ℓ + 3)((ℓ + 1)(ℓ + 2) - r) f(ε, ℓ + 1; r)
-+ (ℓ + 1)(1 + (ℓ + 2)² ε) r f(ε, ℓ + 2; r) = 0`. -/
+/-- The three-term recurrence of the regular Coulomb function in {lean}`ℓ` (DLMF 33.17.1, written at
+$`\mathcal{l} + 1`): for every real {lean}`ε` and {lean}`r`,
+$`(\mathcal{l} + 2) r f(\varepsilon, \mathcal{l}; r) - (2\mathcal{l} + 3)((\mathcal{l} + 1)(\mathcal{l} + 2) - r) f(\varepsilon, \mathcal{l} + 1; r) + (\mathcal{l} + 1)(1 + (\mathcal{l} + 2)^2 \varepsilon) r f(\varepsilon, \mathcal{l} + 2; r) = 0`.
+-/
 theorem coulombEnergyF_recurrence (ε : ℝ) (ℓ : ℕ) (r : ℝ) :
     ((ℓ : ℝ) + 2) * r * coulombEnergyF ε ℓ r -
         (2 * ℓ + 3) * (((ℓ : ℝ) + 1) * (ℓ + 2) - r) * coulombEnergyF ε (ℓ + 1) r +
@@ -227,8 +249,8 @@ theorem coulombEnergyF_recurrence (ε : ℝ) (ℓ : ℕ) (r : ℝ) :
 
 /-! ### Zero energy -/
 
-/-- At zero energy the coefficients of `f(0, ℓ; r)` are
-`α_k = 2^{ℓ+1} (-2)^k/(k! (k + 2ℓ + 1)!)`. -/
+/-- At zero energy the coefficients of $`f(0, \mathcal{l}; r)` are
+$`\alpha_k = 2^{\mathcal{l}+1} (-2)^k/(k! (k + 2\mathcal{l} + 1)!)`. -/
 theorem coulombEnergyCoeff_zero_left (ℓ k : ℕ) :
     coulombEnergyCoeff 0 ℓ k = 2 ^ (ℓ + 1) * (-2) ^ k / (k ! * (k + (2 * ℓ + 1))! : ℝ) := by
   induction k using Nat.strong_induction_on with
@@ -249,8 +271,9 @@ theorem coulombEnergyCoeff_zero_left (ℓ k : ℕ) :
       field_simp
       ring
 
-/-- The series of `f(0, ℓ; r) = ∑_j (-1)^j (2r)^{j+ℓ+1}/(j! (j + 2ℓ + 1)!)` (DLMF 33.20.1 and
-33.20.2 expanded). -/
+/-- The series of
+$`f(0, \mathcal{l}; r) = \sum_j (-1)^j (2r)^{j+\mathcal{l}+1}/(j! (j + 2\mathcal{l} + 1)!)` (DLMF
+33.20.1 and 33.20.2 expanded). -/
 private theorem hasSum_coulombEnergyF_zero_left (ℓ : ℕ) (r : ℝ) :
     HasSum (fun j : ℕ ↦ (-1) ^ j * (2 * r) ^ (j + ℓ + 1) / (j ! * (j + (2 * ℓ + 1))! : ℝ))
       (coulombEnergyF 0 ℓ r) := by
@@ -261,7 +284,7 @@ private theorem hasSum_coulombEnergyF_zero_left (ℓ : ℕ) (r : ℝ) :
   ring
 
 /-- At zero energy the regular Coulomb function is a Bessel function (DLMF 33.20.1):
-`f(0, ℓ; r) = (2r)^{1/2} J_{2ℓ+1}((8r)^{1/2})` for `r ≥ 0`. -/
+$`f(0, \mathcal{l}; r) = (2r)^{1/2} J_{2\mathcal{l}+1}((8r)^{1/2})` for $`r \ge 0`. -/
 theorem coulombEnergyF_zero_left (ℓ : ℕ) {r : ℝ} (hr : 0 ≤ r) :
     (coulombEnergyF 0 ℓ r : ℂ) =
       Real.sqrt (2 * r) * Complex.besselJ (2 * ℓ + 1 : ℕ) (Real.sqrt (8 * r)) := by
@@ -282,8 +305,9 @@ theorem coulombEnergyF_zero_left (ℓ : ℕ) {r : ℝ} (hr : 0 ≤ r) :
   push_cast
   ring
 
-/-- At zero energy and `r ≤ 0` the regular Coulomb function is a modified Bessel function
-(DLMF 33.20.2): `f(0, ℓ; r) = (-1)^{ℓ+1} (2|r|)^{1/2} I_{2ℓ+1}((8|r|)^{1/2})`. -/
+/-- At zero energy and $`r \le 0` the regular Coulomb function is a modified Bessel function (DLMF
+33.20.2):
+$`f(0, \mathcal{l}; r) = (-1)^{\mathcal{l}+1} (2|r|)^{1/2} I_{2\mathcal{l}+1}((8|r|)^{1/2})`. -/
 theorem coulombEnergyF_zero_left_of_nonpos (ℓ : ℕ) {r : ℝ} (hr : r ≤ 0) :
     coulombEnergyF 0 ℓ r =
       (-1) ^ (ℓ + 1) * Real.sqrt (2 * |r|) *

@@ -6,24 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximum of a power times a decaying exponential
 
-For `a > 0` and `r ≥ 0`, the function `x ↦ x^r exp(-a x)` on `[0, ∞)` attains its maximum
-`(r / (e a))^r` at `x = r / a`, and `x ↦ x^r exp(-a x²)` attains its maximum
-`(r / (2 e a))^{r/2}` at `x = (r / (2a))^{1/2}`. At `r = 0` both maxima are `1`, attained at `0`.
+For $`a > 0` and $`r \ge 0`, the function $`x \mapsto x^r \exp(-a x)` on $`[0, \infty)` attains its
+maximum $`(r / (e a))^r` at $`x = r / a`, and $`x \mapsto x^r \exp(-a x^2)` attains its maximum
+$`(r / (2 e a))^{r/2}` at $`x = (r / (2a))^{1/2}`. At $`r = 0` both maxima are $`1`, attained at
+$`0`.
 
-The second function is the Fourier weight of `r` derivatives of the heat flow, so its maximum is
-the constant in the `L²` smoothing estimates of the heat semigroup. At `r = 1` and `a = νt` it is
-`(2eνt)^{-1/2}`. `TauCeti.exists_rpow_mul_exp_neg_mul_le` deduces that the first function is
+The second function is the Fourier weight of $`r` derivatives of the heat flow, so its maximum is
+the constant in the $`L^2` smoothing estimates of the heat semigroup. At $`r = 1` and $`a = \nu t` it is
+$`(2e\nu t)^{-1/2}`. {name (scope := "TauCeti.Analysis.SpecialFunctions.Exp.Bounds")}`TauCeti.exists_rpow_mul_exp_neg_mul_le` deduces that the first function is
 bounded, for uses that do not need the constant.
 
 ## Main results
 
-* `TauCeti.rpow_mul_exp_neg_mul_le`: `x^r exp(-a x) ≤ (r / (e a))^r` for `x ≥ 0`.
-* `TauCeti.isGreatest_rpow_mul_exp_neg_mul`: `(r / (e a))^r` is the maximum.
-* `TauCeti.isGreatest_rpow_mul_exp_neg_mul_sq`: the Gaussian version.
+* {forward}`TauCeti.rpow_mul_exp_neg_mul_le`: $`x^r \exp(-a x) \le (r / (e a))^r` for $`x \ge 0`.
+* {forward}`TauCeti.isGreatest_rpow_mul_exp_neg_mul`: $`(r / (e a))^r` is the maximum.
+* {forward}`TauCeti.isGreatest_rpow_mul_exp_neg_mul_sq`: the Gaussian version.
 -/
 
 public section
@@ -34,7 +38,7 @@ namespace TauCeti
 
 variable {a r : ℝ}
 
-/-- For `a > 0`, `r ≥ 0` and `x ≥ 0`, `x^r exp(-a x) ≤ (r / (e a))^r`. -/
+/-- For $`a > 0`, $`r \ge 0` and $`x \ge 0`, $`x^r \exp(-a x) \le (r / (e a))^r`. -/
 theorem rpow_mul_exp_neg_mul_le {x : ℝ} (ha : 0 < a) (hr : 0 ≤ r) (hx : 0 ≤ x) :
     x ^ r * exp (-(a * x)) ≤ (r / (exp 1 * a)) ^ r := by
   rcases hr.eq_or_lt with rfl | hr
@@ -52,8 +56,8 @@ theorem rpow_mul_exp_neg_mul_le {x : ℝ} (ha : 0 < a) (hr : 0 ≤ r) (hx : 0 �
         field_simp
     _ ≤ (r / (exp 1 * a)) ^ r := by gcongr
 
-/-- For `a > 0` and `r ≥ 0`, the maximum of `x ↦ x^r exp(-a x)` over `x ≥ 0` is `(r / (e a))^r`. It
-is attained at `x = r / a`. -/
+/-- For $`a > 0` and $`r \ge 0`, the maximum of $`x \mapsto x^r \exp(-a x)` over $`x \ge 0` is
+$`(r / (e a))^r`. It is attained at $`x = r / a`. -/
 theorem isGreatest_rpow_mul_exp_neg_mul (ha : 0 < a) (hr : 0 ≤ r) :
     IsGreatest ((fun x ↦ x ^ r * exp (-(a * x))) '' Ici 0) ((r / (exp 1 * a)) ^ r) := by
   refine ⟨⟨r / a, div_nonneg hr ha.le, ?_⟩,
@@ -64,8 +68,8 @@ theorem isGreatest_rpow_mul_exp_neg_mul (ha : 0 < a) (hr : 0 ≤ r) :
   dsimp only
   rw [h, mul_rpow (by positivity) (exp_pos _).le, ← exp_mul, mul_div_cancel₀ _ ha.ne', neg_one_mul]
 
-/-- For `a > 0` and `r ≥ 0`, the maximum of `x ↦ x^r exp(-a x²)` over `x ≥ 0` is
-`(r / (2 e a))^{r/2}`. It is attained at `x = (r / (2a))^{1/2}`. -/
+/-- For $`a > 0` and $`r \ge 0`, the maximum of $`x \mapsto x^r \exp(-a x^2)` over $`x \ge 0` is
+$`(r / (2 e a))^{r/2}`. It is attained at $`x = (r / (2a))^{1/2}`. -/
 theorem isGreatest_rpow_mul_exp_neg_mul_sq (ha : 0 < a) (hr : 0 ≤ r) :
     IsGreatest ((fun x ↦ x ^ r * exp (-(a * x ^ 2))) '' Ici 0)
       ((r / (2 * exp 1 * a)) ^ (r / 2)) := by

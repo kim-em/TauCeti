@@ -8,34 +8,37 @@ module
 public import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Gauss
 public import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Relation
 public import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.AGM.SecondKind
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Gauss–Brent–Salamin formula for `π`
+# The Gauss–Brent–Salamin formula for $`\pi`
 
-Gauss's theorem expresses `K(k)` by the AGM `M(1, k′)`, the AGM evaluation of the second kind
-expresses `E(k) / K(k)` by the squared AGM corrections, and Legendre's relation ties the
-complete integrals at complementary moduli `k` and `k′ = √(1 - k²)` to `π / 2`. Combined, they
-express `π` by two AGM iterations alone:
+Gauss's theorem expresses $`K(k)` by the AGM $`M(1, k')`, the AGM evaluation of the second kind
+expresses $`E(k) / K(k)` by the squared AGM corrections, and Legendre's relation ties the complete
+integrals at complementary moduli $`k` and $`k' = \sqrt{1 - k^2}` to $`\pi / 2`. Combined, they
+express $`\pi` by two AGM iterations alone:
 
-* `TauCeti.Real.pi_eq_four_mul_agm_mul_agm_div_one_sub_tsum`: for `x, y > 0` with
-  `x² + y² = 1`, Salamin's formula
-  `π = 4 M(1, x) M(1, y) / (1 - ∑ 2ʲ (cⱼ(x)² + cⱼ(y)²))`;
-* `TauCeti.Real.pi_eq_four_mul_agm_sq_div_one_sub_tsum`: the self-complementary case
-  `x = y = 1 / √2`, the **Gauss–Brent–Salamin formula**
-  `π = 4 M(1, 1/√2)² / (1 - ∑_{j ≥ 1} 2^(j+1) cⱼ²)`.
+* {forward}`TauCeti.Real.pi_eq_four_mul_agm_mul_agm_div_one_sub_tsum`: for $`x, y > 0` with
+  $`x^2 + y^2 = 1`, Salamin's formula
+  $`\pi = 4 M(1, x) M(1, y) / (1 - \sum 2^j (c_j(x)^2 + c_j(y)^2))`;
+* {forward}`TauCeti.Real.pi_eq_four_mul_agm_sq_div_one_sub_tsum`: the self-complementary case
+  $`x = y = 1 / \sqrt{2}`, the *Gauss–Brent–Salamin formula*
+  $`\pi = 4 M(1, 1/\sqrt{2})^2 / (1 - \sum_{j \ge 1} 2^{j+1} c_j^2)`.
 
-Here `cⱼ² = aⱼ² - gⱼ²` for the AGM iteration `a₀ = 1`, `g₀ = x`, with `j ≥ 1`. Mathlib's
-`NNReal.agmSequences 1 x n` is the pair `(gₙ₊₁, aₙ₊₁)`, so its index `n` corresponds to the
-classical index `j = n + 1`. Truncating the series and the AGM after finitely many steps gives
-the Brent–Salamin algorithm for computing `π`.
+Here $`c_j^2 = a_j^2 - g_j^2` for the AGM iteration $`a_0 = 1`, $`g_0 = x`, with $`j \ge 1`.
+Mathlib's {forward_lean}`NNReal.agmSequences 1 x n` is the pair $`(g_{n+1}, a_{n+1})`, so its index
+$`n` corresponds to the classical index $`j = n + 1`. Truncating the series and the AGM after
+finitely many steps gives the Brent–Salamin algorithm for computing $`\pi`.
 
 ## References
 
-* E. Salamin, Computation of π using arithmetic-geometric mean, *Math. Comp.* 30 (1976),
+* E. Salamin, Computation of π using arithmetic-geometric mean, _Math. Comp._ 30 (1976),
   565–570.
-* R. P. Brent, Fast multiple-precision evaluation of elementary functions, *J. ACM* 23 (1976),
+* R. P. Brent, Fast multiple-precision evaluation of elementary functions, _J. ACM_ 23 (1976),
   242–251.
-* J. M. Borwein and P. B. Borwein, *Pi and the AGM*, Wiley, 1987, §2.4.
+* J. M. Borwein and P. B. Borwein, _Pi and the AGM_, Wiley, 1987, §2.4.
 -/
 
 public section
@@ -46,10 +49,11 @@ open _root_.Real
 open NNReal (agm agmSequences)
 open scoped NNReal
 
-/-- **Salamin's formula** for complementary moduli: if `x, y > 0` and `x² + y² = 1`, then
-`π = 4 M(1, x) M(1, y) / (1 - ∑ₙ 2ⁿ⁺¹ (cₙ₊₁(x)² + cₙ₊₁(y)²))`, where `M` is the AGM and
-`cₙ₊₁(x)² = aₙ₊₁² - gₙ₊₁²` is the squared correction of the AGM iteration started at `(1, x)`.
-Mathlib's `agmSequences 1 x n` is the pair `(gₙ₊₁, aₙ₊₁)`. -/
+/-- *Salamin's formula* for complementary moduli: if $`x, y > 0` and $`x^2 + y^2 = 1`, then
+$`\pi = 4 M(1, x) M(1, y) / (1 - \sum_n 2^{n+1} (c_{n+1}(x)^2 + c_{n+1}(y)^2))`, where $`M` is the
+AGM and $`c_{n+1}(x)^2 = a_{n+1}^2 - g_{n+1}^2` is the squared correction of the AGM iteration
+started at $`(1, x)`. Mathlib's {forward_lean}`agmSequences 1 x n` is the pair
+$`(g_{n+1}, a_{n+1})`. -/
 theorem pi_eq_four_mul_agm_mul_agm_div_one_sub_tsum {x y : ℝ≥0} (hx : 0 < x) (hy : 0 < y)
     (hxy : x ^ 2 + y ^ 2 = 1) :
     π = 4 * agm 1 x * agm 1 y / (1 - ∑' n, (2 : ℝ) ^ (n + 1) *
@@ -102,9 +106,10 @@ theorem pi_eq_four_mul_agm_mul_agm_div_one_sub_tsum {x y : ℝ≥0} (hx : 0 < x)
   congr 2
   exact ((hEy.add hEx).mul_left 2).tsum_eq.symm.trans (tsum_congr fun n ↦ by ring)
 
-/-- **The Gauss–Brent–Salamin formula**: with the AGM iteration `a₀ = 1`, `g₀ = 1 / √2` and
-`cⱼ² = aⱼ² - gⱼ²`, `π = 4 M(1, 1/√2)² / (1 - ∑_{j ≥ 1} 2^(j+1) cⱼ²)`. Mathlib's
-`agmSequences 1 (√2)⁻¹ n` is the pair `(gₙ₊₁, aₙ₊₁)`, so the series index is `n = j - 1`. -/
+/-- *The Gauss–Brent–Salamin formula*: with the AGM iteration $`a_0 = 1`, $`g_0 = 1 / \sqrt{2}` and
+$`c_j^2 = a_j^2 - g_j^2`, $`\pi = 4 M(1, 1/\sqrt{2})^2 / (1 - \sum_{j \ge 1} 2^{j+1} c_j^2)`.
+Mathlib's {forward_lean}`agmSequences 1 (NNReal.sqrt 2)⁻¹ n` is the pair $`(g_{n+1}, a_{n+1})`, so
+the series index is $`n = j - 1`. -/
 theorem pi_eq_four_mul_agm_sq_div_one_sub_tsum :
     π = 4 * agm 1 (NNReal.sqrt 2)⁻¹ ^ 2 / (1 - ∑' n, (2 : ℝ) ^ (n + 2) *
       (((agmSequences 1 (NNReal.sqrt 2)⁻¹ n).2 : ℝ) ^ 2 -

@@ -7,44 +7,53 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Extend
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dickman function
 
-The *Dickman function* `ρ : ℝ → ℝ` is the function that is `1` on `[0, 1]`, is continuous on
-`[0, ∞)` and satisfies the delay differential equation `u ρ'(u) = -ρ(u - 1)` for `u > 1`. It is
-extended by `0` to the negative reals. For fixed `u > 0`, `ρ(u)` is the limiting proportion of
-the positive integers `n ≤ x` all of whose prime factors are at most `x ^ (1 / u)`.
+The _Dickman function_ $`\rho : \mathbb{R} \to \mathbb{R}` is the function that is $`1` on
+$`[0, 1]`, is continuous on $`[0, \infty)` and satisfies the delay differential equation
+$`u \rho'(u) = -\rho(u - 1)` for $`u > 1`. It is extended by $`0` to the negative reals. For fixed
+$`u > 0`, $`\rho(u)` is the limiting proportion of the positive integers $`n \le x` all of whose
+prime factors are at most $`x^{1 / u}`.
 
 The function is constructed here from the integral form of the equation,
-`ρ(u) = 1 - ∫_1^u ρ(t - 1) / t dt` for `u ≥ 1`. The right-hand side at `u` only involves the
-values of `ρ` on `[0, u - 1]`, so the equation determines `ρ` on `[0, n + 1]` from its values on
-`[0, n]`. Accordingly `ρ` is obtained from a sequence of approximants, each the integral of the
-one before, in which the `n`-th approximant already has the final values on `(-∞, n + 1]`.
+$`\rho(u) = 1 - \int_1^u \rho(t - 1) / t dt` for $`u \ge 1`. The right-hand side at $`u` only
+involves the values of $`\rho` on $`[0, u - 1]`, so the equation determines $`\rho` on $`[0, n + 1]`
+from its values on $`[0, n]`. Accordingly $`\rho` is obtained from a sequence of approximants, each
+the integral of the one before, in which the $`n`-th approximant already has the final values on
+$`(-\infty, n + 1]`.
 
 ## Main definitions
 
-* `TauCeti.dickman`: the Dickman function `ρ`.
+* {forward}`TauCeti.dickman`: the Dickman function $`\rho`.
 
 ## Main results
 
-* `TauCeti.dickman_of_neg`, `TauCeti.dickman_of_le_one`: `ρ` is `0` on the negative reals and `1`
-  on `[0, 1]`.
-* `TauCeti.dickman_eq_one_sub_integral`: `ρ(u) = 1 - ∫_1^u ρ(t - 1) / t dt` for `u ≥ 0`.
-* `TauCeti.continuousOn_dickman`: `ρ` is continuous on `[0, ∞)`.
-* `TauCeti.hasDerivAt_dickman`: `ρ'(u) = -ρ(u - 1) / u` for `u ≠ 0, 1`; the content is `u > 1`.
-* `TauCeti.not_differentiableAt_dickman_one`: `ρ` is not differentiable at `1`.
-* `TauCeti.eqOn_dickman`, `TauCeti.eq_dickman`, `TauCeti.existsUnique_dickman`: the values on
-  `[0, 1]` and the delay differential equation for `u > 1` determine `ρ` on `[0, ∞)`.
-* `TauCeti.mul_dickman_eq_integral`: `u ρ(u) = ∫_{u-1}^u ρ(v) dv` for every real `u`.
-* `TauCeti.dickman_pos`: `ρ(u) > 0` for `u ≥ 0`.
-* `TauCeti.antitoneOn_dickman`, `TauCeti.strictAntiOn_dickman`: `ρ` is nonincreasing on `[0, ∞)`
-  and strictly decreasing on `[1, ∞)`.
-* `TauCeti.dickman_two`: `ρ(2) = 1 - log 2`.
+* {forward}`TauCeti.dickman_of_neg`, {forward}`TauCeti.dickman_of_le_one`: $`\rho` is $`0` on the
+  negative reals and $`1` on $`[0, 1]`.
+* {forward}`TauCeti.dickman_eq_one_sub_integral`: $`\rho(u) = 1 - \int_1^u \rho(t - 1) / t dt` for
+  $`u \ge 0`.
+* {forward}`TauCeti.continuousOn_dickman`: $`\rho` is continuous on $`[0, \infty)`.
+* {forward}`TauCeti.hasDerivAt_dickman`: $`\rho'(u) = -\rho(u - 1) / u` for $`u \ne 0, 1`; the
+  content is $`u > 1`.
+* {forward}`TauCeti.not_differentiableAt_dickman_one`: $`\rho` is not differentiable at $`1`.
+* {forward}`TauCeti.eqOn_dickman`, {forward}`TauCeti.eq_dickman`,
+  {forward}`TauCeti.existsUnique_dickman`: the values on $`[0, 1]` and the delay differential
+  equation for $`u > 1` determine $`\rho` on $`[0, \infty)`.
+* {forward}`TauCeti.mul_dickman_eq_integral`: $`u \rho(u) = \int_{u-1}^u \rho(v) dv` for every real
+  $`u`.
+* {forward}`TauCeti.dickman_pos`: $`\rho(u) > 0` for $`u \ge 0`.
+* {forward}`TauCeti.antitoneOn_dickman`, {forward}`TauCeti.strictAntiOn_dickman`: $`\rho` is
+  nonincreasing on $`[0, \infty)` and strictly decreasing on $`[1, \infty)`.
+* {forward}`TauCeti.dickman_two`: $`\rho(2) = 1 - \log 2`.
 
 ## References
 
-* A. Hildebrand, G. Tenenbaum, *Integers without large prime factors*, J. Théor. Nombres
+* A. Hildebrand, G. Tenenbaum, _Integers without large prime factors_, J. Théor. Nombres
   Bordeaux 5 (1993), 411–484.
 -/
 
@@ -55,8 +64,8 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The function that is `1` on `[0, ∞)` and `0` on `(-∞, 0)`: the Dickman function on
-`(-∞, 1]`. -/
+/-- The function that is $`1` on $`[0, \infty)` and $`0` on $`(-\infty, 0)`: the Dickman function on
+$`(-\infty, 1]`. -/
 private noncomputable def dickmanInit (u : ℝ) : ℝ := if 0 ≤ u then 1 else 0
 
 private theorem dickmanInit_of_nonneg {u : ℝ} (hu : 0 ≤ u) : dickmanInit u = 1 := by
@@ -65,8 +74,8 @@ private theorem dickmanInit_of_nonneg {u : ℝ} (hu : 0 ≤ u) : dickmanInit u =
 private theorem dickmanInit_of_neg {u : ℝ} (hu : u < 0) : dickmanInit u = 0 := by
   simp [dickmanInit, hu]
 
-/-- The approximants of the Dickman function: the `n`-th one agrees with the Dickman function on
-`(-∞, n + 1]`. -/
+/-- The approximants of the Dickman function: the $`n`-th one agrees with the Dickman function on
+$`(-\infty, n + 1]`. -/
 private noncomputable def dickmanAux : ℕ → ℝ → ℝ
   | 0, u => dickmanInit u
   | n + 1, u => dickmanInit u - ∫ t in (1 : ℝ)..max u 1, dickmanAux n (t - 1) / t
@@ -101,8 +110,8 @@ private theorem dickmanAux_of_le {n m : ℕ} (hnm : n ≤ m) {u : ℝ} (hu : u �
   | succ m hnm ih =>
     rw [dickmanAux_succ (hu.trans (by norm_cast; omega)), ih]
 
-/-- The Dickman function `ρ`: it is `0` on the negative reals, `1` on `[0, 1]`, continuous on
-`[0, ∞)`, and satisfies `u ρ'(u) = -ρ(u - 1)` for `1 < u`. -/
+/-- The Dickman function $`\rho`: it is $`0` on the negative reals, $`1` on $`[0, 1]`, continuous on
+$`[0, \infty)`, and satisfies $`u \rho'(u) = -\rho(u - 1)` for $`1 < u`. -/
 noncomputable def dickman (u : ℝ) : ℝ := dickmanAux ⌊u⌋₊ u
 
 private theorem dickman_eq_dickmanAux {n : ℕ} {u : ℝ} (hu : u ≤ n + 1) :
@@ -115,18 +124,18 @@ private theorem dickman_eq_dickmanAux {n : ℕ} {u : ℝ} (hu : u ≤ n + 1) :
 theorem dickman_of_neg {u : ℝ} (hu : u < 0) : dickman u = 0 := by
   rw [dickman_eq_dickmanAux (n := 0) (by linarith), dickmanAux, dickmanInit_of_neg hu]
 
-/-- The Dickman function is `1` on `[0, 1]`. -/
+/-- The Dickman function is $`1` on $`[0, 1]`. -/
 @[simp]
 theorem dickman_of_le_one {u : ℝ} (h₀ : 0 ≤ u) (h₁ : u ≤ 1) : dickman u = 1 := by
   rw [dickman_eq_dickmanAux (n := 0) (by simpa using h₁), dickmanAux, dickmanInit_of_nonneg h₀]
 
-/-- `ρ(0) = 1`. -/
+/-- $`\rho(0) = 1`. -/
 theorem dickman_zero : dickman 0 = 1 := dickman_of_le_one le_rfl zero_le_one
 
-/-- `ρ(1) = 1`. -/
+/-- $`\rho(1) = 1`. -/
 theorem dickman_one : dickman 1 = 1 := dickman_of_le_one zero_le_one le_rfl
 
-/-- For `0 ≤ u`, `ρ(u) = 1 - ∫_1^{max u 1} ρ(t - 1) / t dt`. -/
+/-- For $`0 \le u`, $`\rho(u) = 1 - \int_1^{\max u 1} \rho(t - 1) / t dt`. -/
 private theorem dickman_eq_one_sub_integral_max {u : ℝ} (hu : 0 ≤ u) :
     dickman u = 1 - ∫ t in (1 : ℝ)..max u 1, dickman (t - 1) / t := by
   have hn : u ≤ (⌊u⌋₊ + 1 : ℕ) + 1 := by
@@ -141,8 +150,8 @@ private theorem dickman_eq_one_sub_integral_max {u : ℝ} (hu : 0 ≤ u) :
     linarith
   simp only [dickman_eq_dickmanAux this]
 
-/-- The integral equation of the Dickman function: `ρ(u) = 1 - ∫_1^u ρ(t - 1) / t dt` for
-`0 ≤ u`. For `u < 1` the integral vanishes, because `ρ` vanishes on the negative reals. -/
+/-- The integral equation of the Dickman function: $`\rho(u) = 1 - \int_1^u \rho(t - 1) / t dt` for
+$`0 \le u`. For $`u < 1` the integral vanishes, because $`\rho` vanishes on the negative reals. -/
 theorem dickman_eq_one_sub_integral {u : ℝ} (hu : 0 ≤ u) :
     dickman u = 1 - ∫ t in (1 : ℝ)..u, dickman (t - 1) / t := by
   rcases le_total 1 u with h | h
@@ -173,8 +182,8 @@ private theorem continuousOn_dickmanAux (n : ℕ) : ContinuousOn (dickmanAux n) 
     rw [uIcc_of_le (le_max_right u 1)] at ht
     simp only [max_eq_left ht.1]
 
-/-- The Dickman function is continuous on `[0, ∞)`. It is not continuous at `0` as a function on
-the real line, since it vanishes on the negative reals. -/
+/-- The Dickman function is continuous on $`[0, \infty)`. It is not continuous at $`0` as a function
+on the real line, since it vanishes on the negative reals. -/
 theorem continuousOn_dickman : ContinuousOn dickman (Ici 0) := by
   intro u hu
   have hlt : u < (⌊u⌋₊ + 1 : ℕ) + 1 := by
@@ -185,8 +194,8 @@ theorem continuousOn_dickman : ContinuousOn dickman (Ici 0) := by
   filter_upwards [mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds hlt)] with v hv
   exact dickman_eq_dickmanAux (le_of_lt hv)
 
-/-- The integrand `ρ(t - 1) / t` of the integral equation, extended from `[1, ∞)` to a continuous
-function on the real line by clamping `t` at `1`. -/
+/-- The integrand $`\rho(t - 1) / t` of the integral equation, extended from $`[1, \infty)` to a
+continuous function on the real line by clamping $`t` at $`1`. -/
 private theorem continuous_dickmanKernel :
     Continuous fun t : ℝ ↦ dickman (max t 1 - 1) / max t 1 :=
   (continuousOn_dickman.comp_continuous (by fun_prop) fun t ↦ sub_nonneg.2 (le_max_right t 1)).div
@@ -197,9 +206,9 @@ private theorem integral_dickmanKernel {a b : ℝ} (ha : 1 ≤ a) (hb : 1 ≤ b)
   refine integral_congr fun t ht ↦ ?_
   simp only [max_eq_left ((le_min ha hb).trans ht.1)]
 
-/-- The delay differential equation of the Dickman function: `ρ'(u) = -ρ(u - 1) / u`. The
-content is the case `1 < u`; on `(-∞, 0)` and on `(0, 1)` the function is constant and
-`ρ(u - 1) = 0`. At `0` the function is not continuous, and at `1` it is not differentiable. -/
+/-- The delay differential equation of the Dickman function: $`\rho'(u) = -\rho(u - 1) / u`. The
+content is the case $`1 < u`; on $`(-\infty, 0)` and on $`(0, 1)` the function is constant and
+$`\rho(u - 1) = 0`. At $`0` the function is not continuous, and at $`1` it is not differentiable. -/
 theorem hasDerivAt_dickman {u : ℝ} (h₀ : u ≠ 0) (h₁ : u ≠ 1) :
     HasDerivAt dickman (-dickman (u - 1) / u) u := by
   rcases lt_or_gt_of_ne h₁ with hu | hu
@@ -216,8 +225,8 @@ theorem hasDerivAt_dickman {u : ℝ} (h₀ : u ≠ 0) (h₁ : u ≠ 1) :
     rw [dickman_eq_one_sub_integral (zero_le_one.trans hv.le),
       integral_dickmanKernel le_rfl (le_of_lt hv)]
 
-/-- The Dickman function is not differentiable at `1`: its left derivative there is `0` and its
-right derivative is `-1`. -/
+/-- The Dickman function is not differentiable at $`1`: its left derivative there is $`0` and its
+right derivative is $`-1`. -/
 theorem not_differentiableAt_dickman_one : ¬DifferentiableAt ℝ dickman 1 := by
   intro h
   have hl : HasDerivWithinAt dickman 0 (Icc 0 1) 1 :=
@@ -237,7 +246,7 @@ theorem not_differentiableAt_dickman_one : ¬DifferentiableAt ℝ dickman 1 := b
     h.hasDerivAt.hasDerivWithinAt hr
   linarith
 
-/-- `ρ(2) = 1 - log 2`. -/
+/-- $`\rho(2) = 1 - \log 2`. -/
 theorem dickman_two : dickman 2 = 1 - Real.log 2 := by
   have h : ∫ t in (1 : ℝ)..2, dickman (t - 1) / t = ∫ t in (1 : ℝ)..2, t⁻¹ :=
     integral_congr fun t ht ↦ by
@@ -270,9 +279,9 @@ private theorem eqOn_dickman_of_integral_eq {f : ℝ → ℝ} (h₁ : ∀ u ∈ 
       simp only [ih hmem]
 
 
-/-- A function that is `1` on `[0, 1]` and satisfies the delay differential equation for `1 < u`
-is `1 - log u` on `(1, 2)`. On `(1, 2)` it is `C - log u` for a constant `C`, and comparing the
-derivative at `2` with the limit of the derivative from the right gives `C = 1`. -/
+/-- A function that is $`1` on $`[0, 1]` and satisfies the delay differential equation for $`1 < u`
+is $`1 - \log u` on $`(1, 2)`. On $`(1, 2)` it is $`C - \log u` for a constant $`C`, and comparing
+the derivative at $`2` with the limit of the derivative from the right gives $`C = 1`. -/
 private theorem eq_one_sub_log_of_delay {f : ℝ → ℝ} (h₁ : ∀ u ∈ Icc (0 : ℝ) 1, f u = 1)
     (hd : ∀ u, 1 < u → HasDerivAt f (-f (u - 1) / u) u) {u : ℝ} (hu : u ∈ Ioo (1 : ℝ) 2) :
     f u = 1 - Real.log u := by
@@ -315,8 +324,8 @@ private theorem eq_one_sub_log_of_delay {f : ℝ → ℝ} (h₁ : ∀ u ∈ Icc 
   rw [hC] at this
   linarith
 
-/-- A function that is `1` on `[0, 1]` and satisfies the delay differential equation for `1 < u`
-is continuous on `[0, ∞)`. Only continuity from the right at `1` needs an argument. -/
+/-- A function that is $`1` on $`[0, 1]` and satisfies the delay differential equation for $`1 < u`
+is continuous on $`[0, \infty)`. Only continuity from the right at $`1` needs an argument. -/
 private theorem continuousOn_of_delay {f : ℝ → ℝ} (h₁ : ∀ u ∈ Icc (0 : ℝ) 1, f u = 1)
     (hd : ∀ u, 1 < u → HasDerivAt f (-f (u - 1) / u) u) : ContinuousOn f (Ici 0) := by
   have hone : f 1 = 1 := h₁ 1 ⟨zero_le_one, le_rfl⟩
@@ -341,10 +350,10 @@ private theorem continuousOn_of_delay {f : ℝ → ℝ} (h₁ : ∀ u ∈ Icc (0
     exact (hl.union hr).mono fun w hw ↦ (le_total w 1).elim (fun h ↦ Or.inl ⟨hw, h⟩) Or.inr
   · exact (hd v hv1).continuousAt.continuousWithinAt
 
-/-- The Dickman function is determined on `[0, ∞)` by its values on `[0, 1]` and the delay
-differential equation: a function that is `1` on `[0, 1]` and satisfies `u f'(u) = -f(u - 1)` for
-`1 < u` agrees with it there. Continuity on `[0, ∞)` is not assumed: differentiability at `2`
-forces continuity from the right at `1`. -/
+/-- The Dickman function is determined on $`[0, \infty)` by its values on $`[0, 1]` and the delay
+differential equation: a function that is $`1` on $`[0, 1]` and satisfies $`u f'(u) = -f(u - 1)` for
+$`1 < u` agrees with it there. Continuity on $`[0, \infty)` is not assumed: differentiability at
+$`2` forces continuity from the right at $`1`. -/
 theorem eqOn_dickman {f : ℝ → ℝ} (h₁ : ∀ u ∈ Icc (0 : ℝ) 1, f u = 1)
     (hd : ∀ u, 1 < u → HasDerivAt f (-f (u - 1) / u) u) : EqOn f dickman (Ici 0) := by
   have hc := continuousOn_of_delay h₁ hd
@@ -363,7 +372,7 @@ theorem eqOn_dickman {f : ℝ → ℝ} (h₁ : ∀ u ∈ Icc (0 : ℝ) 1, f u = 
   exact eqOn_dickman_of_integral_eq h₁ hf ⌊u⌋₊ ⟨hu, (Nat.lt_floor_add_one u).le⟩
 
 /-- The Dickman function is the unique function on the real line that vanishes on the negative
-reals, is `1` on `[0, 1]` and satisfies `u f'(u) = -f(u - 1)` for `1 < u`. -/
+reals, is $`1` on $`[0, 1]` and satisfies $`u f'(u) = -f(u - 1)` for $`1 < u`. -/
 theorem eq_dickman {f : ℝ → ℝ} (h₀ : ∀ u < 0, f u = 0) (h₁ : ∀ u ∈ Icc (0 : ℝ) 1, f u = 1)
     (hd : ∀ u, 1 < u → HasDerivAt f (-f (u - 1) / u) u) : f = dickman := by
   funext u
@@ -371,9 +380,9 @@ theorem eq_dickman {f : ℝ → ℝ} (h₀ : ∀ u < 0, f u = 0) (h₁ : ∀ u �
   · rw [h₀ u hu, dickman_of_neg hu]
   · exact eqOn_dickman h₁ hd hu
 
-/-- There is exactly one function on the real line that vanishes on the negative reals, is `1` on
-`[0, 1]`, is continuous on `[0, ∞)` and satisfies `u f'(u) = -f(u - 1)` for `1 < u`: the Dickman
-function. -/
+/-- There is exactly one function on the real line that vanishes on the negative reals, is $`1` on
+$`[0, 1]`, is continuous on $`[0, \infty)` and satisfies $`u f'(u) = -f(u - 1)` for $`1 < u`: the
+Dickman function. -/
 theorem existsUnique_dickman :
     ∃! f : ℝ → ℝ, (∀ u < 0, f u = 0) ∧ (∀ u ∈ Icc (0 : ℝ) 1, f u = 1) ∧
       ContinuousOn f (Ici 0) ∧ ∀ u, 1 < u → HasDerivAt f (-f (u - 1) / u) u :=
@@ -408,9 +417,9 @@ private theorem integral_dickman_of_le_one {u : ℝ} (h₀ : 0 ≤ u) (h₁ : u 
       exact dickman_of_le_one hv.1 (hv.2.trans h₁)
   rw [h, intervalIntegral.integral_const, sub_zero, smul_eq_mul, mul_one]
 
-/-- For every real `u`, `u ρ(u) = ∫_{u-1}^u ρ(v) dv`. For `u < 1` this uses that the Dickman
-function vanishes on the negative reals. For `u ≥ 1` it is the fundamental theorem of calculus for
-`t ↦ t ρ(t)` on `[1, u]`, whose derivative is `ρ(t) - ρ(t - 1)`. -/
+/-- For every real {lean}`u`, $`u \rho(u) = \int_{u-1}^u \rho(v) dv`. For $`u < 1` this uses that
+the Dickman function vanishes on the negative reals. For $`u \ge 1` it is the fundamental theorem of
+calculus for $`t \mapsto t \rho(t)` on $`[1, u]`, whose derivative is $`\rho(t) - \rho(t - 1)`. -/
 theorem mul_dickman_eq_integral (u : ℝ) : u * dickman u = ∫ v in (u - 1)..u, dickman v := by
   rcases le_total u 0 with hu0 | hu0
   · rw [integral_dickman_of_le_zero (by linarith) hu0]
@@ -449,7 +458,7 @@ theorem mul_dickman_eq_integral (u : ℝ) : u * dickman u = ∫ v in (u - 1)..u,
 
 /-! ### Positivity and monotonicity -/
 
-/-- The Dickman function is positive on `[0, ∞)`. -/
+/-- The Dickman function is positive on $`[0, \infty)`. -/
 theorem dickman_pos {u : ℝ} (hu : 0 ≤ u) : 0 < dickman u := by
   by_contra hneg
   have hS_closed : IsClosed (Ici (0 : ℝ) ∩ dickman ⁻¹' Iic 0) :=
@@ -478,7 +487,7 @@ theorem dickman_nonneg (u : ℝ) : 0 ≤ dickman u := by
   · rw [dickman_of_neg hu]
   · exact (dickman_pos hu).le
 
-/-- The Dickman function is nonincreasing on `[0, ∞)`. -/
+/-- The Dickman function is nonincreasing on $`[0, \infty)`. -/
 theorem antitoneOn_dickman : AntitoneOn dickman (Ici 0) := by
   intro a ha b hb hab
   have hI (c d : ℝ) :
@@ -493,7 +502,7 @@ theorem antitoneOn_dickman : AntitoneOn dickman (Ici 0) := by
     ← integral_dickmanKernel le_rfl (le_max_right b 1)]
   linarith
 
-/-- The Dickman function is strictly decreasing on `[1, ∞)`. -/
+/-- The Dickman function is strictly decreasing on $`[1, \infty)`. -/
 theorem strictAntiOn_dickman : StrictAntiOn dickman (Ici 1) := by
   intro a ha b hb hab
   have hI (c d : ℝ) :
@@ -509,7 +518,7 @@ theorem strictAntiOn_dickman : StrictAntiOn dickman (Ici 1) := by
     ← integral_dickmanKernel le_rfl hb]
   linarith
 
-/-- The Dickman function is at most `1`. -/
+/-- The Dickman function is at most $`1`. -/
 theorem dickman_le_one (u : ℝ) : dickman u ≤ 1 := by
   rcases lt_or_ge u 0 with hu | hu
   · rw [dickman_of_neg hu]

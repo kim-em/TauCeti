@@ -11,43 +11,48 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
 import TauCeti.Analysis.SpecialFunctions.Bessel.Rotation
 import TauCeti.Analysis.SpecialFunctions.Exp.Periodic
 import TauCeti.Analysis.SpecialFunctions.Pow.Sector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `K_ν` across the cut: rotation of the argument and conjugation
+# $`K_{\nu}` across the cut: rotation of the argument and conjugation
 
-Off the integers, `K_ν = ½π (I_{−ν} − I_ν) / sin νπ`, and a rotation of the argument by a multiple
-of `π` multiplies `I_{±ν}` by `e^{±mνπi}` (DLMF 10.34.1,
-`Complex.besselI_mul_exp_int_mul_pi_mul_I`). So `K_ν` picks up a multiple of `I_ν`:
+Off the integers, $`K_{\nu} = \tfrac{1}{2}\pi (I_{-\nu} - I_{\nu}) / \sin \nu\pi`, and a rotation of
+the argument by a multiple of $`\pi` multiplies $`I_{\pm\nu}` by $`e^{\pm m\nu\pi i}` (DLMF 10.34.1,
+{name}`Complex.besselI_mul_exp_int_mul_pi_mul_I`). So $`K_{\nu}` picks up a multiple of $`I_{\nu}`:
 
-`K_ν(z e^{mπi}) = e^{−mνπi} K_ν(z) − πi sin(mνπ) csc(νπ) I_ν(z)`          (DLMF 10.34.2),
+$`K_{\nu}(z e^{m\pi i}) = e^{-m\nu\pi i} K_{\nu}(z) - \pi i \sin(m\nu\pi) \csc(\nu\pi) I_{\nu}(z)`
+(DLMF 10.34.2),
 
-for an integer `m` and every `z` for which `z e^{mπi}` has the principal argument `arg z + mπ`.
-In terms of `−z`, which is the only nontrivial case for principal values, this is
-`K_ν(−z) = e^{∓νπi} K_ν(z) ∓ πi I_ν(z)`, with the upper signs for `arg z ≤ 0` and the lower signs
-for `0 < arg z`. Both sides of this form are entire in `ν`, so it holds at the integer orders too,
-by continuity in the order; at an integer order `n` it gives
+for an integer $`m` and every $`z` for which $`z e^{m\pi i}` has the principal argument
+$`\arg z + m\pi`. In terms of $`-z`, which is the only nontrivial case for principal values, this is
+$`K_{\nu}(-z) = e^{\mp\nu\pi i} K_{\nu}(z) \mp \pi i I_{\nu}(z)`, with the upper signs for
+$`\arg z \le 0` and the lower signs for $`0 < \arg z`. Both sides of this form are entire in $`\nu`,
+so it holds at the integer orders too, by continuity in the order; at an integer order $`n` it gives
 
-`K_n(z e^{mπi}) = (−1)^{mn} K_n(z) + (−1)^{n(m−1)−1} mπi I_n(z)`          (DLMF 10.34.5).
+$`K_n(z e^{m\pi i}) = (-1)^{mn} K_n(z) + (-1)^{n(m-1)-1} m\pi i I_n(z)`          (DLMF 10.34.5).
 
-Conjugation: `K` at the conjugate order and the conjugate argument is the conjugate of `K`, off
-the negative real axis; for a real order this is `K_ν(conj z) = conj K_ν(z)` (DLMF 10.34.7). It
-follows from the same property of `I_ν` (`Complex.besselI_conj`) off the integers, and by
-continuity in the order at the integers.
+Conjugation: $`K` at the conjugate order and the conjugate argument is the conjugate of $`K`, off
+the negative real axis; for a real order this is
+$`K_{\nu}(\operatorname{conj} z) = \operatorname{conj} K_{\nu}(z)` (DLMF 10.34.7). It follows from
+the same property of $`I_{\nu}` ({name}`Complex.besselI_conj`) off the integers, and by continuity
+in the order at the integers.
 
 ## Main results
 
-* `Complex.besselK_neg_of_arg_nonpos`, `Complex.besselK_neg_of_arg_pos`: `K_ν(−z)`, for every
-  complex order.
-* `Complex.besselK_mul_exp_int_mul_pi_mul_I`: DLMF 10.34.2, off the integer orders;
-  `Complex.besselK_intCast_mul_exp_int_mul_pi_mul_I`: DLMF 10.34.5, at an integer order.
-* `Complex.besselK_conj`, `Complex.besselK_ofReal_conj`: conjugation, off the negative real axis
-  (DLMF 10.34.7).
+* {forward}`Complex.besselK_neg_of_arg_nonpos`, {forward}`Complex.besselK_neg_of_arg_pos`:
+  $`K_{\nu}(-z)`, for every complex order.
+* {forward}`Complex.besselK_mul_exp_int_mul_pi_mul_I`: DLMF 10.34.2, off the integer orders;
+  {forward}`Complex.besselK_intCast_mul_exp_int_mul_pi_mul_I`: DLMF 10.34.5, at an integer order.
+* {forward}`Complex.besselK_conj`, {forward}`Complex.besselK_ofReal_conj`: conjugation, off the
+  negative real axis (DLMF 10.34.7).
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, 10.34.2, 10.34.5 and 10.34.7,
-  <https://dlmf.nist.gov/10.34>.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974, Ch. 7, Ex. 8.2,
+* _NIST Digital Library of Mathematical Functions_, 10.34.2, 10.34.5 and 10.34.7,
+  {url}`https://dlmf.nist.gov/10.34`.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974, Ch. 7, Ex. 8.2,
   p. 253.
 * N. M. Temme, *Special Functions: An Introduction to the Classical Functions of Mathematical
   Physics*, Wiley, 1996, (9.32), p. 233.
@@ -59,11 +64,11 @@ open scoped Real ComplexConjugate
 
 namespace Complex
 
-/-! ### Rotation of the argument by a multiple of `π` -/
+/-! ### Rotation of the argument by a multiple of $`\pi` -/
 
-/-- `K_ν(−z) = e^{−νπi} K_ν(z) − πi I_ν(z)` for `z ≠ 0` with `arg z ≤ 0` (DLMF 10.34.2 with
-`m = 1`), for every complex order. This includes the positive real axis, where `−z` is on the
-cut. -/
+/-- $`K_{\nu}(-z) = e^{-\nu\pi i} K_{\nu}(z) - \pi i I_{\nu}(z)` for $`z \ne 0` with
+{lean}`arg z ≤ 0` (DLMF 10.34.2 with $`m = 1`), for every complex order. This includes the positive
+real axis, where $`-z` is on the cut. -/
 theorem besselK_neg_of_arg_nonpos (ν : ℂ) {z : ℂ} (hz₀ : z ≠ 0) (hz : arg z ≤ 0) :
     besselK ν (-z) = exp (-(ν * π * I)) * besselK ν z - π * I * besselI ν z := by
   -- Both sides are continuous in `ν`, so it suffices to check the identity off the integers.
@@ -82,8 +87,8 @@ theorem besselK_neg_of_arg_nonpos (ν : ℂ) {z : ℂ} (hz₀ : z ≠ 0) (hz : a
   field_simp
   ring
 
-/-- `K_ν(−z) = e^{νπi} K_ν(z) + πi I_ν(z)` for `0 < arg z` (DLMF 10.34.2 with `m = −1`), for
-every complex order. This includes the negative real axis. -/
+/-- $`K_{\nu}(-z) = e^{\nu\pi i} K_{\nu}(z) + \pi i I_{\nu}(z)` for {lean}`0 < arg z` (DLMF 10.34.2
+with $`m = -1`), for every complex order. This includes the negative real axis. -/
 theorem besselK_neg_of_arg_pos (ν : ℂ) {z : ℂ} (hz : 0 < arg z) :
     besselK ν (-z) = exp (ν * π * I) * besselK ν z + π * I * besselI ν z := by
   have hz₀ : z ≠ 0 := ne_of_apply_ne arg (by simpa using hz.ne')
@@ -103,10 +108,10 @@ theorem besselK_neg_of_arg_pos (ν : ℂ) {z : ℂ} (hz : 0 < arg z) :
   field_simp
   ring
 
-/-- **DLMF 10.34.2**: off the integer orders,
-`K_ν(z e^{mπi}) = e^{−mνπi} K_ν(z) − πi sin(mνπ) csc(νπ) I_ν(z)` for an integer `m`, whenever
-`z e^{mπi}` has the principal argument `arg z + mπ`. At an integer order see
-`Complex.besselK_intCast_mul_exp_int_mul_pi_mul_I`. -/
+/-- *DLMF 10.34.2*: off the integer orders,
+$`K_{\nu}(z e^{m\pi i}) = e^{-m\nu\pi i} K_{\nu}(z) - \pi i \sin(m\nu\pi) \csc(\nu\pi) I_{\nu}(z)`
+for an integer {lean}`m`, whenever $`z e^{m\pi i}` has the principal argument $`\arg z + m\pi`. At
+an integer order see {forward}`Complex.besselK_intCast_mul_exp_int_mul_pi_mul_I`. -/
 theorem besselK_mul_exp_int_mul_pi_mul_I {ν : ℂ} (hν : ν ∈ integerComplement) {z : ℂ} {m : ℤ}
     (h : arg (z * exp (m * π * I)) = arg z + m * π) :
     besselK ν (z * exp (m * π * I)) = exp (-(m * ν * π * I)) * besselK ν z -
@@ -119,9 +124,9 @@ theorem besselK_mul_exp_int_mul_pi_mul_I {ν : ℂ} (hν : ν ∈ integerComplem
   field_simp
   ring
 
-/-- **DLMF 10.34.5**: at an integer order `n`,
-`K_n(z e^{mπi}) = (−1)^{mn} K_n(z) + (−1)^{n(m−1)−1} mπi I_n(z)` for an integer `m`, whenever
-`z e^{mπi}` has the principal argument `arg z + mπ`. -/
+/-- *DLMF 10.34.5*: at an integer order {lean}`n`,
+$`K_n(z e^{m\pi i}) = (-1)^{mn} K_n(z) + (-1)^{n(m-1)-1} m\pi i I_n(z)` for an integer {lean}`m`,
+whenever $`z e^{m\pi i}` has the principal argument $`\arg z + m\pi`. -/
 theorem besselK_intCast_mul_exp_int_mul_pi_mul_I (n : ℤ) {z : ℂ} {m : ℤ}
     (h : arg (z * exp (m * π * I)) = arg z + m * π) :
     besselK n (z * exp (m * π * I)) =
@@ -141,8 +146,9 @@ theorem besselK_intCast_mul_exp_int_mul_pi_mul_I (n : ℤ) {z : ℂ} {m : ℤ}
 
 /-! ### Conjugation -/
 
-/-- `K` at the conjugate order and the conjugate argument is the conjugate of `K`, off the
-negative real axis: `K_{conj ν}(conj z) = conj K_ν(z)`. -/
+/-- $`K` at the conjugate order and the conjugate argument is the conjugate of $`K`, off the
+negative real axis:
+$`K_{\operatorname{conj} \nu}(\operatorname{conj} z) = \operatorname{conj} K_{\nu}(z)`. -/
 theorem besselK_conj (ν : ℂ) {z : ℂ} (hz : arg z ≠ π) :
     besselK (conj ν) (conj z) = conj (besselK ν z) := by
   -- Both sides are continuous in `ν`, so it suffices to check the identity off the integers.
@@ -156,8 +162,8 @@ theorem besselK_conj (ν : ℂ) {z : ℂ} (hz : arg z ≠ π) :
     besselI_conj (-ν) hz]
   simp only [map_div₀, map_mul, map_sub, conj_ofReal, map_ofNat, ← sin_conj]
 
-/-- **DLMF 10.34.7 for `K`**: for a real order `ν`, `K_ν(conj z) = conj K_ν(z)` off the negative
-real axis. -/
+/-- *DLMF 10.34.7 for $`K`*: for a real order {lean}`ν`,
+$`K_{\nu}(\operatorname{conj} z) = \operatorname{conj} K_{\nu}(z)` off the negative real axis. -/
 theorem besselK_ofReal_conj (ν : ℝ) {z : ℂ} (hz : arg z ≠ π) :
     besselK ν (conj z) = conj (besselK ν z) := by
   simpa using besselK_conj ν hz

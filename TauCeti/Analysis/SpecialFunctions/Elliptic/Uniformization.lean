@@ -19,113 +19,134 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Weierstrass
 import TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair.Invariants
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weierstrass curve of a period lattice
 
-A period pair `L` with lattice `Λ` has the lattice invariants `g₂ = 60 ∑' λ⁻⁴` and
-`g₃ = 140 ∑' λ⁻⁶` (`PeriodPair.g₂`, `PeriodPair.g₃`), and Mathlib proves the differential equation
-`℘'² = 4 ℘³ - g₂ ℘ - g₃` (`PeriodPair.derivWeierstrassP_sq`). Dividing `℘'` by `2` turns this into
-a Weierstrass equation with leading coefficient one, so this file attaches to `L` the Weierstrass
+A period pair $`L` with lattice $`\Lambda` has the lattice invariants $`g_2 = 60 \sum' \lambda^{-4}`
+and $`g_3 = 140 \sum' \lambda^{-6}` ({name}`PeriodPair.g₂`, {name}`PeriodPair.g₃`), and Mathlib
+proves the differential equation $`\mathcal{P}'^2 = 4 \mathcal{P}^3 - g_2 \mathcal{P} - g_3`
+({name}`PeriodPair.derivWeierstrassP_sq`). Dividing {forward_lean}`℘'` by $`2` turns this into a
+Weierstrass equation with leading coefficient one, so this file attaches to $`L` the Weierstrass
 curve
 
-  `y² = x³ - (g₂ / 4) x - g₃ / 4`
+  $`y^2 = x^3 - (g_2 / 4) x - g_3 / 4`
 
-(`PeriodPair.weierstrassCurve`) and the map `z ↦ (℘(z), ℘'(z) / 2)` from `ℂ` to its points, sending
-the lattice to the point at infinity (`PeriodPair.weierstrassPoint`). These are the first steps of
-the complex uniformization `ℂ / Λ ≃ E(ℂ)`.
+({forward}`PeriodPair.weierstrassCurve`) and the map
+$`z \mapsto (\mathcal{P}(z), \mathcal{P}'(z) / 2)` from $`\mathbb{C}` to its points, sending the
+lattice to the point at infinity ({forward}`PeriodPair.weierstrassPoint`). These are the first steps
+of the complex uniformization $`\mathbb{C} / \Lambda \simeq E(\mathbb{C})`.
 
-The discriminant of the curve is `g₂³ - 27 g₃²`. For the lattice `ℤ τ + ℤ` of a point `τ` of the
-upper half-plane, the lattice sums are Eisenstein series, `g₂ = (4 π⁴ / 3) E₄(τ)` and
-`g₃ = (8 π⁶ / 27) E₆(τ)` (`UpperHalfPlane.g₂_periodPair`, `UpperHalfPlane.g₃_periodPair`), so
-the identity `E₄³ - E₆² = 1728 Δ` (`ModularForm.discriminant_eq_E₄_cube_sub_E₆_sq`) gives
-`g₂³ - 27 g₃² = (2 π)¹² Δ(τ)`, which does not vanish. Every lattice is a nonzero multiple of such a
-lattice, and rescaling a lattice by `c` multiplies `g₂` by `c⁻⁴` and `g₃` by `c⁻⁶`; so the
-discriminant never vanishes and the curve is elliptic. Its `j`-invariant is
-`1728 g₂³ / (g₂³ - 27 g₃²)`, which for `ℤ τ + ℤ` is the modular invariant `j(τ) = E₄(τ)³ / Δ(τ)`.
+The discriminant of the curve is $`g_2^3 - 27 g_3^2`. For the lattice
+$`\mathbb{Z} \tau + \mathbb{Z}` of a point $`\tau` of the upper half-plane, the lattice sums are
+Eisenstein series, $`g_2 = (4 \pi^4 / 3) E_4(\tau)` and $`g_3 = (8 \pi^6 / 27) E_6(\tau)`
+({name}`UpperHalfPlane.g₂_periodPair`, {name}`UpperHalfPlane.g₃_periodPair`), so the identity
+$`E_4^3 - E_6^2 = 1728 \Delta` ({name}`ModularForm.discriminant_eq_E₄_cube_sub_E₆_sq`) gives
+$`g_2^3 - 27 g_3^2 = (2 \pi)^{12} \Delta(\tau)`, which does not vanish. Every lattice is a nonzero
+multiple of such a lattice, and rescaling a lattice by $`c` multiplies $`g_2` by $`c^{-4}` and
+$`g_3` by $`c^{-6}`; so the discriminant never vanishes and the curve is elliptic. Its
+$`j`-invariant is $`1728 g_2^3 / (g_2^3 - 27 g_3^2)`, which for $`\mathbb{Z} \tau + \mathbb{Z}` is
+the modular invariant $`j(\tau) = E_4(\tau)^3 / \Delta(\tau)`.
 
 The point map has holomorphic lifts to projective coordinates. Off the lattice this is the
-holomorphy of `℘` and `℘'` in the affine chart. Near the point at infinity the projective curve
-is covered by the chart `Y ≠ 0`, with coordinates `x / y = 2 ℘ / ℘'` and `1 / y = 2 / ℘'`. Near a
-lattice point `l₀` write `℘'(z) = ℘'_{l₀}(z) - 2 / (z - l₀)³` and `℘(z) = ℘_{l₀}(z) + 1 / (z - l₀)²
-- 1 / l₀²`, with `℘_{l₀} = PeriodPair.weierstrassPExcept L l₀` and
-`℘'_{l₀} = PeriodPair.derivWeierstrassPExcept L l₀` holomorphic at `l₀`; this gives
+holomorphy of {forward_lean}`℘` and {forward_lean}`℘'` in the affine chart. Near the point at
+infinity the projective curve is covered by the chart $`Y \ne 0`, with coordinates
+$`x / y = 2 \mathcal{P} / \mathcal{P}'` and $`1 / y = 2 / \mathcal{P}'`. Near a lattice point $`l_0`
+write $`\mathcal{P}'(z) = \mathcal{P}'_{l_0}(z) - 2 / (z - l_0)^3` and
+$`\mathcal{P}(z) = \mathcal{P}_{l_0}(z) + 1 / (z - l_0)^2 - 1 / l_0^2`, with
+$`\mathcal{P}_{l_0}` = {forward_lean}`PeriodPair.weierstrassPExcept L l₀` and
+$`\mathcal{P}'_{l_0}` = {forward_lean}`PeriodPair.derivWeierstrassPExcept L l₀` holomorphic at
+$`l_0`; this gives
 
-  `1 / ℘'(z) = (z - l₀)³ / ((z - l₀)³ ℘'_{l₀}(z) - 2)`,
+  $`1 / \mathcal{P}'(z) = (z - l_0)^3 / ((z - l_0)^3 \mathcal{P}'_{l_0}(z) - 2)`,
 
-whose denominator is `-2` at `l₀`, and similarly for `℘ / ℘'`. So both chart coordinates are
-holomorphic at `l₀`, they vanish there, and `℘ / ℘'` has derivative `-1 / 2` at `l₀`. In particular
-the point map is injective near every lattice point.
+whose denominator is $`-2` at $`l_0`, and similarly for $`\mathcal{P} / \mathcal{P}'`. So both chart
+coordinates are holomorphic at $`l_0`, they vanish there, and $`\mathcal{P} / \mathcal{P}'` has
+derivative $`-1 / 2` at $`l_0`. In particular the point map is injective near every lattice point.
 
-The point map is surjective. By Liouville's theorem `℘` takes every value `x`: otherwise
-`1 / (℘ - x)`, which near a lattice point `l₀` is `(z - l₀)²` divided by a function with value `1`
-at `l₀`, would extend by `0` on `Λ` to a bounded entire `Λ`-periodic function, hence a constant,
-while it vanishes on `Λ` and nowhere else. A point `(x, y)` of the curve with `℘(z) = x` has
-`y = ± ℘'(z) / 2`, and `z` or `-z` maps to it.
+The point map is surjective. By Liouville's theorem {forward_lean}`℘` takes every value $`x`:
+otherwise $`1 / (\mathcal{P} - x)`, which near a lattice point $`l_0` is $`(z - l_0)^2` divided by a
+function with value $`1` at $`l_0`, would extend by $`0` on $`\Lambda` to a bounded entire
+$`\Lambda`-periodic function, hence a constant, while it vanishes on $`\Lambda` and nowhere else. A
+point $`(x, y)` of the curve with $`\mathcal{P}(z) = x` has $`y = \pm \mathcal{P}'(z) / 2`, and $`z`
+or $`-z` maps to it.
 
 ## Main definitions
 
-* `PeriodPair.weierstrassCurve`: the Weierstrass curve `y² = x³ - (g₂ / 4) x - g₃ / 4`.
-* `PeriodPair.weierstrassPoint`: the point `(℘(z), ℘'(z) / 2)`, or `0` for `z ∈ Λ`.
-* `PeriodPair.pointAddEquivOfLatticeEq`: for `Λ' = c Λ`, the isomorphism `E_{Λ'}(ℂ) ≃+ E_Λ(ℂ)`
-  given by the change of variables with `u = c`.
+* {forward}`PeriodPair.weierstrassCurve`: the Weierstrass curve
+  $`y^2 = x^3 - (g_2 / 4) x - g_3 / 4`.
+* {forward}`PeriodPair.weierstrassPoint`: the point $`(\mathcal{P}(z), \mathcal{P}'(z) / 2)`, or
+  $`0` for $`z \in \Lambda`.
+* {forward}`PeriodPair.pointAddEquivOfLatticeEq`: for $`\Lambda' = c \Lambda`, the isomorphism
+  $`E_{\Lambda'}(\mathbb{C}) \simeq_{+} E_{\Lambda}(\mathbb{C})` given by the change of variables
+  with $`u = c`.
 
 ## Main results
 
-* `PeriodPair.isShortNF_weierstrassCurve`: the curve is in short normal form.
-* `PeriodPair.weierstrassCurve_smul`: rescaling the lattice by `c` changes the curve by the
-  variable change with `u = c`.
-* `UpperHalfPlane.weierstrassCurve_Δ_periodPair`: the discriminant of the curve of `ℤ τ + ℤ` is
-  `(2 π)¹² Δ(τ)`.
-* `UpperHalfPlane.weierstrassCurve_c₄_periodPair`,
-  `UpperHalfPlane.weierstrassCurve_c₄_two_pi_I_smul_periodPair`,
-  `UpperHalfPlane.weierstrassCurve_Δ_two_pi_I_smul_periodPair`: the curve of `ℤ τ + ℤ` has
-  `c₄ = 16 π⁴ E₄(τ)`, and the curve of `2 π i (ℤ τ + ℤ)`, the model adapted to `2 π i du`, has
-  `c₄ = E₄(τ)` and discriminant `Δ(τ)`, with no powers of `π`.
-* `PeriodPair.weierstrassCurve_Δ`, `PeriodPair.weierstrassCurve_Δ_ne_zero`: the discriminant is
-  `g₂³ - 27 g₃²`, and it is nonzero.
-* `PeriodPair.weierstrassCurve_c₄`, `PeriodPair.weierstrassCurve_c₆`: the invariants
-  `c₄ = 12 g₂` and `c₆ = 216 g₃`.
-* `PeriodPair.eval_Ψ₃_weierstrassCurve`: the `3`-division polynomial of the curve is
-  `3 X⁴ - (3 / 2) g₂ X² - 3 g₃ X - g₂² / 16`.
-* `PeriodPair.weierstrassCurve_j`, `UpperHalfPlane.weierstrassCurve_j_periodPair`: the
-  `j`-invariant, and its identification with the modular invariant `TauCeti.ModularForm.j`.
-* `PeriodPair.weierstrassCurve_j_eq_1728_iff`, `PeriodPair.weierstrassCurve_j_eq_zero_iff`: the
-  `j`-invariant is `1728` exactly when `g₃ = 0`, and `0` exactly when `g₂ = 0`.
-* `PeriodPair.weierstrassPoint_add_coe`, `PeriodPair.weierstrassPoint_neg`,
-  `PeriodPair.weierstrassPoint_eq_zero_iff`: the point map is `Λ`-periodic, odd, and vanishes
-  exactly on `Λ`.
-* `PeriodPair.inv_derivWeierstrassP_eq`, `PeriodPair.weierstrassP_div_derivWeierstrassP_eq`:
-  `1 / ℘'` and `℘ / ℘'` near a lattice point `l₀`, in terms of `℘_{l₀}` and `℘'_{l₀}`.
-* `PeriodPair.analyticAt_weierstrassP_div_derivWeierstrassP`,
-  `PeriodPair.analyticAt_inv_derivWeierstrassP`: the coordinates `℘ / ℘'` and `1 / ℘'` of the
-  chart at infinity are holomorphic on its domain `{℘' ≠ 0} ∪ Λ`.
-* `PeriodPair.hasDerivAt_weierstrassP_div_derivWeierstrassP`: `℘ / ℘'` has derivative `-1 / 2` at
+* {forward}`PeriodPair.isShortNF_weierstrassCurve`: the curve is in short normal form.
+* {forward}`PeriodPair.weierstrassCurve_smul`: rescaling the lattice by $`c` changes the curve by
+  the variable change with $`u = c`.
+* {forward}`UpperHalfPlane.weierstrassCurve_Δ_periodPair`: the discriminant of the curve of
+  $`\mathbb{Z} \tau + \mathbb{Z}` is $`(2 \pi)^{12} \Delta(\tau)`.
+* {forward}`UpperHalfPlane.weierstrassCurve_c₄_periodPair`,
+  {forward}`UpperHalfPlane.weierstrassCurve_c₄_two_pi_I_smul_periodPair`,
+  {forward}`UpperHalfPlane.weierstrassCurve_Δ_two_pi_I_smul_periodPair`: the curve of
+  $`\mathbb{Z} \tau + \mathbb{Z}` has $`c_4 = 16 \pi^4 E_4(\tau)`, and the curve of
+  $`2 \pi i (\mathbb{Z} \tau + \mathbb{Z})`, the model adapted to $`2 \pi i du`, has
+  $`c_4 = E_4(\tau)` and discriminant $`\Delta(\tau)`, with no powers of $`\pi`.
+* {forward}`PeriodPair.weierstrassCurve_Δ`, {forward}`PeriodPair.weierstrassCurve_Δ_ne_zero`: the
+  discriminant is $`g_2^3 - 27 g_3^2`, and it is nonzero.
+* {forward}`PeriodPair.weierstrassCurve_c₄`, {forward}`PeriodPair.weierstrassCurve_c₆`: the
+  invariants $`c_4 = 12 g_2` and $`c_6 = 216 g_3`.
+* {forward}`PeriodPair.eval_Ψ₃_weierstrassCurve`: the $`3`-division polynomial of the curve is
+  $`3 X^4 - (3 / 2) g_2 X^2 - 3 g_3 X - g_2^2 / 16`.
+* {forward}`PeriodPair.weierstrassCurve_j`, {forward}`UpperHalfPlane.weierstrassCurve_j_periodPair`:
+  the $`j`-invariant, and its identification with the modular invariant
+  {name}`TauCeti.ModularForm.j`.
+* {forward}`PeriodPair.weierstrassCurve_j_eq_1728_iff`,
+  {forward}`PeriodPair.weierstrassCurve_j_eq_zero_iff`: the $`j`-invariant is $`1728` exactly when
+  $`g_3 = 0`, and $`0` exactly when $`g_2 = 0`.
+* {forward}`PeriodPair.weierstrassPoint_add_coe`, {forward}`PeriodPair.weierstrassPoint_neg`,
+  {forward}`PeriodPair.weierstrassPoint_eq_zero_iff`: the point map is $`\Lambda`-periodic, odd, and
+  vanishes exactly on $`\Lambda`.
+* {forward}`PeriodPair.inv_derivWeierstrassP_eq`,
+  {forward}`PeriodPair.weierstrassP_div_derivWeierstrassP_eq`: $`1 / \mathcal{P}'` and
+  $`\mathcal{P} / \mathcal{P}'` near a lattice point $`l_0`, in terms of $`\mathcal{P}_{l_0}` and
+  $`\mathcal{P}'_{l_0}`.
+* {forward}`PeriodPair.analyticAt_weierstrassP_div_derivWeierstrassP`,
+  {forward}`PeriodPair.analyticAt_inv_derivWeierstrassP`: the coordinates
+  $`\mathcal{P} / \mathcal{P}'` and $`1 / \mathcal{P}'` of the chart at infinity are holomorphic on
+  its domain $`\{\mathcal{P}' \ne 0\} \cup \Lambda`.
+* {forward}`PeriodPair.hasDerivAt_weierstrassP_div_derivWeierstrassP`: $`\mathcal{P} / \mathcal{P}'`
+  has derivative $`-1 / 2` at every lattice point.
+* {forward}`PeriodPair.exists_analyticAt_toAffine_eq_weierstrassPoint`: near every point, the point
+  map has a holomorphic lift to nonsingular projective coordinates.
+* {forward}`PeriodPair.exists_mem_nhds_injOn_weierstrassPoint`: the point map is injective near
   every lattice point.
-* `PeriodPair.exists_analyticAt_toAffine_eq_weierstrassPoint`: near every point, the point map has
-  a holomorphic lift to nonsingular projective coordinates.
-* `PeriodPair.exists_mem_nhds_injOn_weierstrassPoint`: the point map is injective near every
-  lattice point.
-* `PeriodPair.exists_weierstrassP_eq`: `℘` takes every complex value off the lattice.
-* `PeriodPair.weierstrassPoint_surjective`: every point of the curve is in the image of the
+* {forward}`PeriodPair.exists_weierstrassP_eq`: {forward_lean}`℘` takes every complex value off the
+  lattice.
+* {forward}`PeriodPair.weierstrassPoint_surjective`: every point of the curve is in the image of the
   point map.
-* `PeriodPair.weierstrassCurve_eq_smul_of_lattice_eq`,
-  `PeriodPair.weierstrassCurve_j_eq_of_lattice_eq_smul`: for `Λ' = c Λ`, the curve of `Λ'` is the
-  change of variables of that of `Λ` with `u = c`, so homothetic lattices have the same
-  `j`-invariant.
-* `PeriodPair.pointAddEquivOfLatticeEq_weierstrassPoint`,
-  `PeriodPair.pointAddEquivOfLatticeEq_symm_weierstrassPoint`: rescaling naturality of the point
-  map, sending the point of `c z` on `E_{cΛ}` to the point of `z` on `E_Λ`. Since the curve only
-  depends on the lattice, the same holds for any basis of `cΛ`.
-* `PeriodPair.smul_mk_weierstrassPoint`: the same rescaling as an isomorphism of pointed curves
-  (`TauCeti.PointedWeierstrassCurve`), carrying `E_Λ` with the point of `z` to `E_{cΛ}` with the
-  point of `c z`.
+* {forward}`PeriodPair.weierstrassCurve_eq_smul_of_lattice_eq`,
+  {forward}`PeriodPair.weierstrassCurve_j_eq_of_lattice_eq_smul`: for $`\Lambda' = c \Lambda`, the
+  curve of $`\Lambda'` is the change of variables of that of $`\Lambda` with $`u = c`, so homothetic
+  lattices have the same $`j`-invariant.
+* {forward}`PeriodPair.pointAddEquivOfLatticeEq_weierstrassPoint`,
+  {forward}`PeriodPair.pointAddEquivOfLatticeEq_symm_weierstrassPoint`: rescaling naturality of the
+  point map, sending the point of $`c z` on $`E_{c\Lambda}` to the point of $`z` on $`E_{\Lambda}`.
+  Since the curve only depends on the lattice, the same holds for any basis of $`c\Lambda`.
+* {forward}`PeriodPair.smul_mk_weierstrassPoint`: the same rescaling as an isomorphism of pointed
+  curves ({name}`TauCeti.PointedWeierstrassCurve`), carrying $`E_{\Lambda}` with the point of $`z`
+  to $`E_{c\Lambda}` with the point of $`c z`.
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Graduate Texts in Mathematics
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, 2nd ed., Graduate Texts in Mathematics
   106, Springer, 2009, §VI.3 and §VI.5.
-* J.-P. Serre, *A Course in Arithmetic*, Graduate Texts in Mathematics 7, Springer, 1973,
+* J.-P. Serre, _A Course in Arithmetic_, Graduate Texts in Mathematics 7, Springer, 1973,
   §VII.2.3 and §VII.3.3.
 -/
 
@@ -141,8 +162,9 @@ namespace PeriodPair
 
 variable (L : PeriodPair)
 
-/-- The Weierstrass curve `y² = x³ - (g₂ / 4) x - g₃ / 4` of a period lattice. The point
-`(℘(z), ℘'(z) / 2)` lies on it for `z ∉ Λ` (`PeriodPair.equation_weierstrassP`). -/
+/-- The Weierstrass curve $`y^2 = x^3 - (g_2 / 4) x - g_3 / 4` of a period lattice. The point
+$`(\mathcal{P}(z), \mathcal{P}'(z) / 2)` lies on it for $`z \notin \Lambda`
+({forward}`PeriodPair.equation_weierstrassP`). -/
 def weierstrassCurve : WeierstrassCurve ℂ where
   a₁ := 0
   a₂ := 0
@@ -164,33 +186,33 @@ instance isShortNF_weierstrassCurve : L.weierstrassCurve.IsShortNF :=
 @[simp] lemma weierstrassCurve_a₆ : L.weierstrassCurve.a₆ = -(L.g₃ / 4) := by
   unfold weierstrassCurve; rfl
 
-/-- The discriminant of the Weierstrass curve of a lattice is `g₂³ - 27 g₃²`. -/
+/-- The discriminant of the Weierstrass curve of a lattice is $`g_2^3 - 27 g_3^2`. -/
 lemma weierstrassCurve_Δ : L.weierstrassCurve.Δ = L.g₂ ^ 3 - 27 * L.g₃ ^ 2 := by
   simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
     WeierstrassCurve.b₈, weierstrassCurve_a₁, weierstrassCurve_a₂, weierstrassCurve_a₃,
     weierstrassCurve_a₄, weierstrassCurve_a₆]
   ring
 
-/-- The invariant `c₄` of the Weierstrass curve of a lattice is `12 g₂`. -/
+/-- The invariant {name}`c₄` of the Weierstrass curve of a lattice is $`12 g_2`. -/
 lemma weierstrassCurve_c₄ : L.weierstrassCurve.c₄ = 12 * L.g₂ := by
   rw [c₄_of_isShortNF, weierstrassCurve_a₄]
   ring
 
-/-- The invariant `c₆` of the Weierstrass curve of a lattice is `216 g₃`. -/
+/-- The invariant {name}`c₆` of the Weierstrass curve of a lattice is $`216 g_3`. -/
 lemma weierstrassCurve_c₆ : L.weierstrassCurve.c₆ = 216 * L.g₃ := by
   rw [c₆_of_isShortNF, weierstrassCurve_a₆]
   ring
 
-/-- The `3`-division polynomial of the Weierstrass curve `Y² = X³ - (g₂ / 4) X - g₃ / 4` of a
-lattice is `3 X⁴ - (3 / 2) g₂ X² - 3 g₃ X - g₂² / 16`. -/
+/-- The $`3`-division polynomial of the Weierstrass curve $`Y^2 = X^3 - (g_2 / 4) X - g_3 / 4` of a
+lattice is $`3 X^4 - (3 / 2) g_2 X^2 - 3 g_3 X - g_2^2 / 16`. -/
 lemma eval_Ψ₃_weierstrassCurve (x : ℂ) :
     L.weierstrassCurve.Ψ₃.eval x =
       3 * x ^ 4 - 3 / 2 * L.g₂ * x ^ 2 - 3 * L.g₃ * x - L.g₂ ^ 2 / 16 := by
   simp [WeierstrassCurve.eval_Ψ₃]
   ring
 
-/-- Rescaling the lattice by `c` changes its Weierstrass curve by the variable change
-`(x, y) ↦ (c⁻² x, c⁻³ y)`, that is, with `u = c` and `r = s = t = 0`. -/
+/-- Rescaling the lattice by {lean}`c` changes its Weierstrass curve by the variable change
+$`(x, y) \mapsto (c^{-2} x, c^{-3} y)`, that is, with $`u = c` and $`r = s = t = 0`. -/
 lemma weierstrassCurve_smul (c : ℂˣ) :
     (c • L).weierstrassCurve = (⟨c, 0, 0, 0⟩ : VariableChange ℂ) • L.weierstrassCurve := by
   ext <;> simp [variableChange_a₁, variableChange_a₂, variableChange_a₃, variableChange_a₄,
@@ -205,23 +227,25 @@ end PeriodPair
 
 namespace UpperHalfPlane
 
-/-- The discriminant of the Weierstrass curve of `ℤ τ + ℤ` is `(2 π)¹² Δ(τ)`. -/
+/-- The discriminant of the Weierstrass curve of $`\mathbb{Z} \tau + \mathbb{Z}` is
+$`(2 \pi)^{12} \Delta(\tau)`. -/
 lemma weierstrassCurve_Δ_periodPair (τ : ℍ) :
     τ.periodPair.weierstrassCurve.Δ = (2 * π) ^ 12 * discriminant τ := by
   rw [PeriodPair.weierstrassCurve_Δ, g₂_periodPair, g₃_periodPair,
     discriminant_eq_E₄_cube_sub_E₆_sq]
   ring
 
-/-- The Weierstrass curve of `ℤ τ + ℤ`, the model of `E_τ` adapted to the differential `du`, has
-`c₄ = 12 g₂ = 16 π⁴ E₄(τ)`. -/
+/-- The Weierstrass curve of $`\mathbb{Z} \tau + \mathbb{Z}`, the model of $`E_{\tau}` adapted to
+the differential $`du`, has $`c_4 = 12 g_2 = 16 \pi^4 E_4(\tau)`. -/
 lemma weierstrassCurve_c₄_periodPair (τ : ℍ) :
     τ.periodPair.weierstrassCurve.c₄ = 16 * π ^ 4 * E₄ τ := by
   rw [PeriodPair.weierstrassCurve_c₄, g₂_periodPair]
   ring
 
-/-- The curve of `2 π i (ℤ τ + ℤ)`, the model of `E_τ` adapted to the differential `2 π i du`, is
-the curve of `ℤ τ + ℤ` changed by `u = 2 π i` (`PeriodPair.weierstrassCurve_smul`), so it has
-`c₄ = 16 π⁴ E₄(τ) / (2 π i)⁴ = E₄(τ)`. -/
+/-- The curve of $`2 \pi i (\mathbb{Z} \tau + \mathbb{Z})`, the model of $`E_{\tau}` adapted to the
+differential $`2 \pi i du`, is the curve of $`\mathbb{Z} \tau + \mathbb{Z}` changed by
+$`u = 2 \pi i` ({name}`PeriodPair.weierstrassCurve_smul`), so it has
+$`c_4 = 16 \pi^4 E_4(\tau) / (2 \pi i)^4 = E_4(\tau)`. -/
 lemma weierstrassCurve_c₄_two_pi_I_smul_periodPair (τ : ℍ) :
     (Units.mk0 (2 * π * I) two_pi_I_ne_zero • τ.periodPair).weierstrassCurve.c₄ = E₄ τ := by
   have h4 : (2 * π * I : ℂ) ^ 4 = 16 * π ^ 4 := by
@@ -231,9 +255,10 @@ lemma weierstrassCurve_c₄_two_pi_I_smul_periodPair (τ : ℍ) :
   simp only [Units.val_inv_eq_inv_val, Units.val_mk0, inv_pow, h4]
   field_simp
 
-/-- The curve of `2 π i (ℤ τ + ℤ)`, the model of `E_τ` adapted to the differential `2 π i du`, is
-the curve of `ℤ τ + ℤ` changed by `u = 2 π i` (`PeriodPair.weierstrassCurve_smul`), so it has
-discriminant `(2 π)¹² Δ(τ) / (2 π i)¹² = Δ(τ)`. -/
+/-- The curve of $`2 \pi i (\mathbb{Z} \tau + \mathbb{Z})`, the model of $`E_{\tau}` adapted to the
+differential $`2 \pi i du`, is the curve of $`\mathbb{Z} \tau + \mathbb{Z}` changed by
+$`u = 2 \pi i` ({name}`PeriodPair.weierstrassCurve_smul`), so it has discriminant
+$`(2 \pi)^{12} \Delta(\tau) / (2 \pi i)^{12} = \Delta(\tau)`. -/
 lemma weierstrassCurve_Δ_two_pi_I_smul_periodPair (τ : ℍ) :
     (Units.mk0 (2 * π * I) two_pi_I_ne_zero • τ.periodPair).weierstrassCurve.Δ =
       discriminant τ := by
@@ -249,7 +274,7 @@ namespace PeriodPair
 
 variable (L : PeriodPair)
 
-/-- **The discriminant `g₂³ - 27 g₃²` of a lattice does not vanish.** -/
+/-- *The discriminant $`g_2^3 - 27 g_3^2` of a lattice does not vanish.* -/
 lemma weierstrassCurve_Δ_ne_zero : L.weierstrassCurve.Δ ≠ 0 := by
   obtain ⟨c, τ, h⟩ := L.exists_lattice_eq_smul_periodPair
   rw [weierstrassCurve_eq_of_lattice_eq h, weierstrassCurve_smul, variableChange_Δ,
@@ -260,7 +285,8 @@ lemma weierstrassCurve_Δ_ne_zero : L.weierstrassCurve.Δ ≠ 0 := by
 instance : L.weierstrassCurve.IsElliptic :=
   ⟨L.weierstrassCurve_Δ_ne_zero.isUnit⟩
 
-/-- The `j`-invariant of the Weierstrass curve of a lattice is `1728 g₂³ / (g₂³ - 27 g₃²)`. -/
+/-- The {name}`j`-invariant of the Weierstrass curve of a lattice is
+$`1728 g_2^3 / (g_2^3 - 27 g_3^2)`. -/
 lemma weierstrassCurve_j :
     L.weierstrassCurve.j = 1728 * L.g₂ ^ 3 / (L.g₂ ^ 3 - 27 * L.g₃ ^ 2) := by
   rw [j_eq, weierstrassCurve_Δ]
@@ -269,13 +295,13 @@ lemma weierstrassCurve_j :
   ring
 
 variable {L} in
-/-- The `j`-invariant of `E_Λ` is `1728` exactly when `g₃(Λ) = 0`. -/
+/-- The {name}`j`-invariant of $`E_{\Lambda}` is $`1728` exactly when $`g_3(\Lambda) = 0`. -/
 lemma weierstrassCurve_j_eq_1728_iff : L.weierstrassCurve.j = 1728 ↔ L.g₃ = 0 := by
   rw [WeierstrassCurve.j_eq_1728_iff]
   norm_num [c₆, b₂, b₄, b₆]
 
 variable {L} in
-/-- The `j`-invariant of `E_Λ` is `0` exactly when `g₂(Λ) = 0`. -/
+/-- The {name}`j`-invariant of $`E_{\Lambda}` is $`0` exactly when $`g_2(\Lambda) = 0`. -/
 lemma weierstrassCurve_j_eq_zero_iff : L.weierstrassCurve.j = 0 ↔ L.g₂ = 0 := by
   rw [WeierstrassCurve.j_eq_zero_iff]
   norm_num [c₄, b₂, b₄]
@@ -284,8 +310,8 @@ end PeriodPair
 
 namespace UpperHalfPlane
 
-/-- The `j`-invariant of the Weierstrass curve of `ℤ τ + ℤ` is the modular invariant
-`j(τ) = E₄(τ)³ / Δ(τ)`. -/
+/-- The {name}`j`-invariant of the Weierstrass curve of $`\mathbb{Z} \tau + \mathbb{Z}` is the
+modular invariant $`j(\tau) = E_4(\tau)^3 / \Delta(\tau)`. -/
 lemma weierstrassCurve_j_periodPair (τ : ℍ) :
     τ.periodPair.weierstrassCurve.j = TauCeti.ModularForm.j τ := by
   rw [j_eq, weierstrassCurve_Δ_periodPair, TauCeti.ModularForm.j_apply]
@@ -297,14 +323,15 @@ lemma weierstrassCurve_j_periodPair (τ : ℍ) :
 
 end UpperHalfPlane
 
-/-! ### The point `(℘(z), ℘'(z) / 2)` -/
+/-! ### The point $`(\mathcal{P}(z), \mathcal{P}'(z) / 2)` -/
 
 namespace PeriodPair
 
 variable (L : PeriodPair) {z : ℂ}
 
-/-- For `z ∉ Λ` the point `(℘(z), ℘'(z) / 2)` lies on the Weierstrass curve of `L`: this is the
-differential equation `℘'² = 4 ℘³ - g₂ ℘ - g₃` divided by `4`. -/
+/-- For $`z \notin \Lambda` the point $`(\mathcal{P}(z), \mathcal{P}'(z) / 2)` lies on the
+Weierstrass curve of {lean}`L`: this is the differential equation
+$`\mathcal{P}'^2 = 4 \mathcal{P}^3 - g_2 \mathcal{P} - g_3` divided by $`4`. -/
 lemma equation_weierstrassP (hz : z ∉ L.lattice) :
     L.weierstrassCurve.toAffine.Equation (℘[L] z) (℘'[L] z / 2) := by
   rw [Affine.equation_iff]
@@ -317,8 +344,8 @@ lemma nonsingular_weierstrassP (hz : z ∉ L.lattice) :
   Affine.equation_iff_nonsingular.mp (L.equation_weierstrassP hz)
 
 open Classical in
-/-- The point `(℘(z), ℘'(z) / 2)` of the Weierstrass curve of `L` for `z ∉ Λ`, and the point at
-infinity `0` for `z ∈ Λ`. -/
+/-- The point $`(\mathcal{P}(z), \mathcal{P}'(z) / 2)` of the Weierstrass curve of {lean}`L` for
+$`z \notin \Lambda`, and the point at infinity $`0` for $`z \in \Lambda`. -/
 def weierstrassPoint (z : ℂ) : L.weierstrassCurve.toAffine.Point :=
   if hz : z ∈ L.lattice then 0 else .some _ _ (L.nonsingular_weierstrassP hz)
 
@@ -355,7 +382,7 @@ lemma weierstrassPoint_add_coe (z : ℂ) (l : L.lattice) :
 lemma periodic_weierstrassPoint (l : L.lattice) : L.weierstrassPoint.Periodic l :=
   (L.weierstrassPoint_add_coe · l)
 
-/-- The point map is odd: `-z` goes to `(℘(z), -℘'(z) / 2)`. -/
+/-- The point map is odd: $`-z` goes to $`(\mathcal{P}(z), -\mathcal{P}'(z) / 2)`. -/
 @[simp]
 lemma weierstrassPoint_neg (z : ℂ) : L.weierstrassPoint (-z) = -L.weierstrassPoint z := by
   by_cases hz : z ∈ L.lattice
@@ -374,15 +401,17 @@ open Filter Topology
 
 variable (L : PeriodPair) {l₀ : ℂ}
 
-/-- The denominator `(z - l₀)³ ℘'_{l₀}(z) - 2` of `PeriodPair.inv_derivWeierstrassP_eq` is
-holomorphic at `l₀`, where it takes the value `-2`. -/
+/-- The denominator $`(z - l_0)^3 \mathcal{P}'_{l_0}(z) - 2` of
+{forward}`PeriodPair.inv_derivWeierstrassP_eq` is holomorphic at {lean}`l₀`, where it takes the
+value $`-2`. -/
 private lemma analyticAt_denominator (l₀ : ℂ) :
     AnalyticAt ℂ (fun z ↦ (z - l₀) ^ 3 * ℘'[L - l₀] z - 2) l₀ ∧
       (l₀ - l₀) ^ 3 * ℘'[L - l₀] l₀ - 2 ≠ 0 :=
   ⟨by fun_prop, by simp⟩
 
-/-- Near a lattice point `l₀`, `1 / ℘'` is a holomorphic function divided by a holomorphic function
-that is `-2` at `l₀`. The identity holds everywhere, including the junk value `℘'(l₀)⁻¹ = 0`. -/
+/-- Near a lattice point {lean}`l₀`, $`1 / \mathcal{P}'` is a holomorphic function divided by a
+holomorphic function that is $`-2` at {lean}`l₀`. The identity holds everywhere, including the junk
+value $`\mathcal{P}'(l_0)^{-1} = 0`. -/
 lemma inv_derivWeierstrassP_eq (hl₀ : l₀ ∈ L.lattice) (z : ℂ) :
     (℘'[L] z)⁻¹ = (z - l₀) ^ 3 / ((z - l₀) ^ 3 * ℘'[L - l₀] z - 2) := by
   rcases eq_or_ne z l₀ with rfl | hz
@@ -391,8 +420,8 @@ lemma inv_derivWeierstrassP_eq (hl₀ : l₀ ∈ L.lattice) (z : ℂ) :
   rw [L.derivWeierstrassPExcept_def ⟨l₀, hl₀⟩, mul_add, mul_div_cancel₀ _ h3,
     add_sub_cancel_right, div_mul_cancel_left₀ h3]
 
-/-- Near a lattice point `l₀`, `℘ / ℘'` is `z - l₀` times a quotient of holomorphic functions whose
-value at `l₀` is `1 / (-2)`. -/
+/-- Near a lattice point {lean}`l₀`, $`\mathcal{P} / \mathcal{P}'` is $`z - l_0` times a quotient of
+holomorphic functions whose value at {lean}`l₀` is $`1 / (-2)`. -/
 lemma weierstrassP_div_derivWeierstrassP_eq (hl₀ : l₀ ∈ L.lattice) (z : ℂ) :
     ℘[L] z / ℘'[L] z = (z - l₀) * (((z - l₀) ^ 2 * (℘[L - l₀] z - 1 / l₀ ^ 2) + 1) /
       ((z - l₀) ^ 3 * ℘'[L - l₀] z - 2)) := by
@@ -402,15 +431,15 @@ lemma weierstrassP_div_derivWeierstrassP_eq (hl₀ : l₀ ∈ L.lattice) (z : �
   field_simp
   ring
 
-/-- The cofactor of `z - l₀` in `PeriodPair.weierstrassP_div_derivWeierstrassP_eq`. -/
+/-- The cofactor of $`z - l_0` in {name}`PeriodPair.weierstrassP_div_derivWeierstrassP_eq`. -/
 private lemma analyticAt_cofactor (l₀ : ℂ) :
     AnalyticAt ℂ (fun z ↦ ((z - l₀) ^ 2 * (℘[L - l₀] z - 1 / l₀ ^ 2) + 1) /
       ((z - l₀) ^ 3 * ℘'[L - l₀] z - 2)) l₀ :=
   (by fun_prop : AnalyticAt ℂ (fun z ↦ (z - l₀) ^ 2 * (℘[L - l₀] z - 1 / l₀ ^ 2) + 1) l₀).div
     (L.analyticAt_denominator l₀).1 (L.analyticAt_denominator l₀).2
 
-/-- The coordinate `1 / ℘'` of the chart at infinity is holomorphic on the domain of that chart:
-where `℘' ≠ 0`, and at the lattice points, where it vanishes. -/
+/-- The coordinate $`1 / \mathcal{P}'` of the chart at infinity is holomorphic on the domain of that
+chart: where $`\mathcal{P}' \ne 0`, and at the lattice points, where it vanishes. -/
 lemma analyticAt_inv_derivWeierstrassP {z₀ : ℂ} (h : ℘'[L] z₀ ≠ 0 ∨ z₀ ∈ L.lattice) :
     AnalyticAt ℂ (fun z ↦ (℘'[L] z)⁻¹) z₀ := by
   rcases h with h | hz₀
@@ -419,8 +448,8 @@ lemma analyticAt_inv_derivWeierstrassP {z₀ : ℂ} (h : ℘'[L] z₀ ≠ 0 ∨ 
     exact (by fun_prop : AnalyticAt ℂ (fun z ↦ (z - z₀) ^ 3) z₀).div
       (L.analyticAt_denominator z₀).1 (L.analyticAt_denominator z₀).2
 
-/-- The coordinate `℘ / ℘'` of the chart at infinity is holomorphic on the domain of that chart:
-where `℘' ≠ 0`, and at the lattice points, where it vanishes. -/
+/-- The coordinate $`\mathcal{P} / \mathcal{P}'` of the chart at infinity is holomorphic on the
+domain of that chart: where $`\mathcal{P}' \ne 0`, and at the lattice points, where it vanishes. -/
 lemma analyticAt_weierstrassP_div_derivWeierstrassP {z₀ : ℂ}
     (h : ℘'[L] z₀ ≠ 0 ∨ z₀ ∈ L.lattice) :
     AnalyticAt ℂ (fun z ↦ ℘[L] z / ℘'[L] z) z₀ := by
@@ -430,8 +459,9 @@ lemma analyticAt_weierstrassP_div_derivWeierstrassP {z₀ : ℂ}
   · simp_rw [L.weierstrassP_div_derivWeierstrassP_eq hz₀]
     exact (by fun_prop : AnalyticAt ℂ (fun z ↦ z - z₀) z₀).mul (L.analyticAt_cofactor z₀)
 
-/-- At a lattice point, `℘ / ℘'` has derivative `-1 / 2`: the coordinate `-x / y = -2 ℘ / ℘'` is a
-local parameter of the curve at the point at infinity. -/
+/-- At a lattice point, $`\mathcal{P} / \mathcal{P}'` has derivative $`-1 / 2`: the coordinate
+$`-x / y = -2 \mathcal{P} / \mathcal{P}'` is a local parameter of the curve at the point at
+infinity. -/
 lemma hasDerivAt_weierstrassP_div_derivWeierstrassP (hl₀ : l₀ ∈ L.lattice) :
     HasDerivAt (fun z ↦ ℘[L] z / ℘'[L] z) (-1 / 2) l₀ := by
   simp_rw [L.weierstrassP_div_derivWeierstrassP_eq hl₀]
@@ -439,8 +469,8 @@ lemma hasDerivAt_weierstrassP_div_derivWeierstrassP (hl₀ : l₀ ∈ L.lattice)
     (L.analyticAt_cofactor l₀).differentiableAt.hasDerivAt using 1
   norm_num
 
-/-- Off the lattice, the projective coordinates `[℘ : ℘' / 2 : 1]` of the point map in the affine
-chart are nonsingular and represent the point map. -/
+/-- Off the lattice, the projective coordinates $`[\mathcal{P} : \mathcal{P}' / 2 : 1]` of the point
+map in the affine chart are nonsingular and represent the point map. -/
 private lemma nonsingular_toAffine_affineChart {z : ℂ} (hz : z ∉ L.lattice) :
     L.weierstrassCurve.toProjective.Nonsingular ![℘[L] z, ℘'[L] z / 2, 1] ∧
       Projective.Point.toAffine L.weierstrassCurve.toProjective ![℘[L] z, ℘'[L] z / 2, 1] =
@@ -450,8 +480,9 @@ private lemma nonsingular_toAffine_affineChart {z : ℂ} (hz : z ∉ L.lattice) 
   rw [Projective.Point.toAffine_some hn, L.weierstrassPoint_of_notMem hz]
   exact ⟨hn, rfl⟩
 
-/-- The projective coordinates `[2 ℘ / ℘' : 1 : 2 / ℘']` of the point map in the chart at
-infinity are nonsingular and represent the point map on the domain of that chart. -/
+/-- The projective coordinates $`[2 \mathcal{P} / \mathcal{P}' : 1 : 2 / \mathcal{P}']` of the point
+map in the chart at infinity are nonsingular and represent the point map on the domain of that
+chart. -/
 private lemma nonsingular_toAffine_chartAtInfinity {z : ℂ} (h : ℘'[L] z ≠ 0 ∨ z ∈ L.lattice) :
     L.weierstrassCurve.toProjective.Nonsingular
         ![2 * (℘[L] z / ℘'[L] z), 1, 2 * (℘'[L] z)⁻¹] ∧
@@ -473,8 +504,9 @@ private lemma nonsingular_toAffine_chartAtInfinity {z : ℂ} (h : ℘'[L] z ≠ 
     rw [he, Projective.Point.toAffine_zero, L.weierstrassPoint_of_mem hz]
     exact ⟨Projective.nonsingular_zero, rfl⟩
 
-/-- Near a lattice point `l₀`, the projective coordinates `[2 ℘ / ℘' : 1 : 2 / ℘']` of the point
-map in the chart at infinity are nonsingular and represent the point map. -/
+/-- Near a lattice point {lean}`l₀`, the projective coordinates
+$`[2 \mathcal{P} / \mathcal{P}' : 1 : 2 / \mathcal{P}']` of the point map in the chart at infinity
+are nonsingular and represent the point map. -/
 lemma eventually_nonsingular_toAffine_chartAtInfinity (hl₀ : l₀ ∈ L.lattice) :
     ∀ᶠ z in 𝓝 l₀, L.weierstrassCurve.toProjective.Nonsingular
         ![2 * (℘[L] z / ℘'[L] z), 1, 2 * (℘'[L] z)⁻¹] ∧
@@ -487,7 +519,8 @@ lemma eventually_nonsingular_toAffine_chartAtInfinity (hl₀ : l₀ ∈ L.lattic
   · exact .inr hl₀
   · exact .inl (hz hne)
 
-/-- A triple of functions holomorphic at `z₀` is holomorphic at `z₀` as a map to `Fin 3 → ℂ`. -/
+/-- A triple of functions holomorphic at {lean}`z₀` is holomorphic at {lean}`z₀` as a map to
+{lean}`Fin 3 → ℂ`. -/
 private lemma analyticAt_vecCons₃ {f g h : ℂ → ℂ} {z₀ : ℂ} (hf : AnalyticAt ℂ f z₀)
     (hg : AnalyticAt ℂ g z₀) (hh : AnalyticAt ℂ h z₀) :
     AnalyticAt ℂ (fun z ↦ ![f z, g z, h z]) z₀ := by
@@ -497,9 +530,11 @@ private lemma analyticAt_vecCons₃ {f g h : ℂ → ℂ} {z₀ : ℂ} (hf : Ana
     simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val] <;> assumption
 
-/-- **The point map is holomorphic.** Near every `z₀ ∈ ℂ`, the point `(℘(z), ℘'(z) / 2)` (the
-point at infinity for `z ∈ Λ`) has a holomorphic lift to nonsingular projective coordinates: the
-lift `[℘ : ℘' / 2 : 1]` off the lattice and `[2 ℘ / ℘' : 1 : 2 / ℘']` near the lattice. -/
+/-- *The point map is holomorphic.* Near every $`z_0 \in \mathbb{C}`, the point
+$`(\mathcal{P}(z), \mathcal{P}'(z) / 2)` (the point at infinity for $`z \in \Lambda`) has a
+holomorphic lift to nonsingular projective coordinates: the lift
+$`[\mathcal{P} : \mathcal{P}' / 2 : 1]` off the lattice and
+$`[2 \mathcal{P} / \mathcal{P}' : 1 : 2 / \mathcal{P}']` near the lattice. -/
 theorem exists_analyticAt_toAffine_eq_weierstrassPoint (z₀ : ℂ) :
     ∃ P : ℂ → Fin 3 → ℂ, AnalyticAt ℂ P z₀ ∧ ∀ᶠ z in 𝓝 z₀,
       L.weierstrassCurve.toProjective.Nonsingular (P z) ∧
@@ -516,8 +551,8 @@ theorem exists_analyticAt_toAffine_eq_weierstrassPoint (z₀ : ℂ) :
     · filter_upwards [L.isClosed_lattice.isOpen_compl.mem_nhds hz₀] with z hz
       exact L.nonsingular_toAffine_affineChart hz
 
-/-- The coordinate `℘ / ℘'` of the chart at infinity is a function of the point
-`(℘(z), ℘'(z) / 2)`. -/
+/-- The coordinate $`\mathcal{P} / \mathcal{P}'` of the chart at infinity is a function of the point
+$`(\mathcal{P}(z), \mathcal{P}'(z) / 2)`. -/
 lemma weierstrassP_div_derivWeierstrassP_eq_of_weierstrassPoint_eq {z w : ℂ}
     (h : L.weierstrassPoint z = L.weierstrassPoint w) :
     ℘[L] z / ℘'[L] z = ℘[L] w / ℘'[L] w := by
@@ -531,8 +566,8 @@ lemma weierstrassP_div_derivWeierstrassP_eq_of_weierstrassPoint_eq {z w : ℂ}
       Affine.Point.some.injEq] at h
     rw [h.1, (div_left_inj₀ two_ne_zero).mp h.2]
 
-/-- The point map is injective near every lattice point, since the local parameter `℘ / ℘'` at
-the point at infinity has nonzero derivative there. -/
+/-- The point map is injective near every lattice point, since the local parameter
+$`\mathcal{P} / \mathcal{P}'` at the point at infinity has nonzero derivative there. -/
 theorem exists_mem_nhds_injOn_weierstrassPoint (hl₀ : l₀ ∈ L.lattice) :
     ∃ U ∈ 𝓝 l₀, Set.InjOn L.weierstrassPoint U := by
   have h := (L.analyticAt_weierstrassP_div_derivWeierstrassP (.inr hl₀)).hasStrictDerivAt
@@ -550,8 +585,8 @@ namespace PeriodPair
 
 variable (L : PeriodPair)
 
-/-- Near a lattice point `l₀`, `1 / (℘ - x)` is `(z - l₀)²` divided by a function that is
-holomorphic at `l₀` with value `1` there. -/
+/-- Near a lattice point {lean}`l₀`, $`1 / (\mathcal{P} - x)` is $`(z - l_0)^2` divided by a
+function that is holomorphic at {lean}`l₀` with value $`1` there. -/
 private lemma inv_weierstrassP_sub_eq (x : ℂ) {l₀ z : ℂ} (hl₀ : l₀ ∈ L.lattice) (hz : z ≠ l₀) :
     (℘[L] z - x)⁻¹ = (z - l₀) ^ 2 / ((z - l₀) ^ 2 * (℘[L - l₀] z - 1 / l₀ ^ 2 - x) + 1) := by
   have h2 : (z - l₀) ^ 2 ≠ 0 := pow_ne_zero _ (sub_ne_zero.mpr hz)
@@ -560,7 +595,8 @@ private lemma inv_weierstrassP_sub_eq (x : ℂ) {l₀ z : ℂ} (hl₀ : l₀ ∈
       (z - l₀) ^ 2 * (℘[L] z - x) by field_simp; ring,
     div_mul_cancel_left₀ h2]
 
-/-- **`℘` takes every complex value.** For every `x : ℂ` there is `z ∉ Λ` with `℘(z) = x`. -/
+/-- *{forward_lean}`℘` takes every complex value.* For every $`x : \mathbb{C}` there is
+$`z \notin \Lambda` with $`\mathcal{P}(z) = x`. -/
 theorem exists_weierstrassP_eq (x : ℂ) : ∃ z ∉ L.lattice, ℘[L] z = x := by
   classical
   by_contra! h
@@ -593,8 +629,8 @@ theorem exists_weierstrassP_eq (x : ℂ) : ∃ z ∉ L.lattice, ℘[L] z = x := 
   simp only [f, L.ω₁_div_two_notMem_lattice, zero_mem, ↓reduceIte] at h0
   exact inv_ne_zero (sub_ne_zero.mpr (h _ L.ω₁_div_two_notMem_lattice)) h0
 
-/-- **The point map is surjective**: every point of the Weierstrass curve of `L` is the point at
-infinity or `(℘(z), ℘'(z) / 2)` for some `z ∉ Λ`. -/
+/-- *The point map is surjective*: every point of the Weierstrass curve of {lean}`L` is the point at
+infinity or $`(\mathcal{P}(z), \mathcal{P}'(z) / 2)` for some $`z \notin \Lambda`. -/
 theorem weierstrassPoint_surjective : Function.Surjective L.weierstrassPoint := by
   rintro (_ | ⟨x, y, h⟩)
   · exact ⟨0, L.weierstrassPoint_zero⟩
@@ -618,27 +654,30 @@ namespace PeriodPair
 
 variable {L L' : PeriodPair} {c : ℂˣ}
 
-/-- If `Λ' = c Λ`, the curve of `Λ'` is obtained from that of `Λ` by the change of variables
-`(x, y) ↦ (c⁻² x, c⁻³ y)`, that is, with `u = c` and `r = s = t = 0`. -/
+/-- If $`\Lambda' = c \Lambda`, the curve of $`\Lambda'` is obtained from that of $`\Lambda` by the
+change of variables $`(x, y) \mapsto (c^{-2} x, c^{-3} y)`, that is, with $`u = c` and
+$`r = s = t = 0`. -/
 lemma weierstrassCurve_eq_smul_of_lattice_eq (h : L'.lattice = (c • L).lattice) :
     L'.weierstrassCurve = (⟨c, 0, 0, 0⟩ : VariableChange ℂ) • L.weierstrassCurve := by
   rw [weierstrassCurve_eq_of_lattice_eq h, weierstrassCurve_smul]
 
-/-- Homothetic lattices have the same `j`-invariant. -/
+/-- Homothetic lattices have the same {name}`j`-invariant. -/
 lemma weierstrassCurve_j_eq_of_lattice_eq_smul (h : L'.lattice = (c • L).lattice) :
     L'.weierstrassCurve.j = L.weierstrassCurve.j := by
   simp only [weierstrassCurve_eq_smul_of_lattice_eq h, variableChange_j]
 
-/-- For `Λ' = c Λ`, the isomorphism `E_{Λ'}(ℂ) ≃+ E_Λ(ℂ)` given by the change of variables
-`(x, y) ↦ (c² x, c³ y)`. It sends the point of `c z` to the point of `z`
-(`PeriodPair.pointAddEquivOfLatticeEq_weierstrassPoint`). -/
+/-- For $`\Lambda' = c \Lambda`, the isomorphism
+$`E_{\Lambda'}(\mathbb{C}) \simeq_{+} E_{\Lambda}(\mathbb{C})` given by the change of variables
+$`(x, y) \mapsto (c^2 x, c^3 y)`. It sends the point of $`c z` to the point of $`z`
+({forward}`PeriodPair.pointAddEquivOfLatticeEq_weierstrassPoint`). -/
 def pointAddEquivOfLatticeEq (h : L'.lattice = (c • L).lattice) :
     L'.weierstrassCurve.toAffine.Point ≃+ L.weierstrassCurve.toAffine.Point :=
   (AddEquiv.cast (M := fun V : WeierstrassCurve ℂ ↦ V.toAffine.Point)
     (weierstrassCurve_eq_smul_of_lattice_eq h)).trans
     (Affine.Point.addEquivVariableChange L.weierstrassCurve _)
 
-/-- On affine points, `PeriodPair.pointAddEquivOfLatticeEq` is `(x, y) ↦ (c² x, c³ y)`. -/
+/-- On affine points, {name}`PeriodPair.pointAddEquivOfLatticeEq` is
+$`(x, y) \mapsto (c^2 x, c^3 y)`. -/
 lemma pointAddEquivOfLatticeEq_some (h : L'.lattice = (c • L).lattice) {x y x' y' : ℂ}
     (hxy : L'.weierstrassCurve.toAffine.Nonsingular x y)
     (hxy' : L.weierstrassCurve.toAffine.Nonsingular x' y') (hx : x' = c ^ 2 * x)
@@ -647,8 +686,10 @@ lemma pointAddEquivOfLatticeEq_some (h : L'.lattice = (c • L).lattice) {x y x'
   simp [pointAddEquivOfLatticeEq, Affine.Point.cast_some (weierstrassCurve_eq_smul_of_lattice_eq h),
     hx, hy]
 
-/-- **Rescaling naturality of the point map.** If `Λ' = c Λ`, the change of variables from `E_{Λ'}`
-to `E_Λ` sends the point `(℘(c z; Λ'), ℘'(c z; Λ') / 2)` to `(℘(z; Λ), ℘'(z; Λ) / 2)`. -/
+/-- *Rescaling naturality of the point map.* If $`\Lambda' = c \Lambda`, the change of variables
+from $`E_{\Lambda'}` to $`E_{\Lambda}` sends the point
+$`(\mathcal{P}(c z; \Lambda'), \mathcal{P}'(c z; \Lambda') / 2)` to
+$`(\mathcal{P}(z; \Lambda), \mathcal{P}'(z; \Lambda) / 2)`. -/
 @[simp]
 theorem pointAddEquivOfLatticeEq_weierstrassPoint (h : L'.lattice = (c • L).lattice) (z : ℂ) :
     pointAddEquivOfLatticeEq h (L'.weierstrassPoint (c * z)) = L.weierstrassPoint z := by
@@ -670,9 +711,9 @@ theorem pointAddEquivOfLatticeEq_symm_weierstrassPoint (h : L'.lattice = (c • 
       L'.weierstrassPoint (c * z) := by
   rw [AddEquiv.symm_apply_eq, pointAddEquivOfLatticeEq_weierstrassPoint]
 
-/-- **Rescaling lattices is an isomorphism of pointed curves.** If `Λ' = c Λ`, the change of
-variables with `u = c` and `r = s = t = 0` carries `E_Λ` with the point of `z` to `E_{Λ'}` with
-the point of `c z`. -/
+/-- *Rescaling lattices is an isomorphism of pointed curves.* If $`\Lambda' = c \Lambda`, the change
+of variables with $`u = c` and $`r = s = t = 0` carries $`E_{\Lambda}` with the point of {lean}`z`
+to $`E_{\Lambda'}` with the point of $`c z`. -/
 theorem smul_mk_weierstrassPoint (h : L'.lattice = (c • L).lattice) (z : ℂ) :
     (⟨c, 0, 0, 0⟩ : VariableChange ℂ) •
         (⟨L.weierstrassCurve, L.weierstrassPoint z⟩ : TauCeti.PointedWeierstrassCurve ℂ) =

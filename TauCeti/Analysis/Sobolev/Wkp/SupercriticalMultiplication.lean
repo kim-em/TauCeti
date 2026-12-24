@@ -26,7 +26,7 @@ over $`W^{k,p}(\mathbb{R}^n)` for $`j \le k`.
 
 The input is the first-order case {name}`TauCeti.W1p.mul`: by Morrey's embedding every element of
 $`W^{1,p}(\mathbb{R}^n)` has a bounded continuous representative, and the product of two $`W^{1,p}`
-functions satisfies the weak Leibniz rule `∂ₑ(u v) = (∂ₑu) v + u (∂ₑv)`
+functions satisfies the weak Leibniz rule $`\partial_e(u v) = (\partial_e u) v + u (\partial_e v)`
 ({forward}`TauCeti.Wkp.hasWeakLineDerivOn_value_mul`). The higher orders follow by induction on the
 order of the product, describing $`W^{j+1,p}` by first derivatives
 ({name}`TauCeti.Wkp.exists_value_ae_eq_of_forall_hasWeakLineDerivOn`): both terms of the Leibniz
@@ -37,8 +37,9 @@ map comes from the closed graph theorem, through the shared construction
 {name}`TauCeti.Wkp.bilinOfAeMul`.
 
 This is the global counterpart, on the Banach spaces {name}`TauCeti.Wkp` over $`\mathbb{R}^n` in
-every dimension, of the algebra property `TauCeti.MemWkpLoc.bilin_succ` of the local Sobolev classes
-on planar domains.
+every dimension, of the algebra property
+{name (scope := "TauCeti.Analysis.Sobolev.Local.Multiplication.Higher")}`TauCeti.MemWkpLoc.bilin_succ`
+of the local Sobolev classes on planar domains.
 
 The assumption $`p > n` is what makes every positive-order factor bounded. For $`n / k < p \le n`
 the space $`W^{k,p}(\mathbb{R}^n)` is still an algebra, but the intermediate derivatives must be
@@ -103,7 +104,7 @@ private theorem memLp_value_mul (hp : (finrank ℝ E : ℝ≥0) < p) {i m : ℕ}
 
 /-- *The weak Leibniz rule in the supercritical range.* If $`p > n`, the product of
 $`u \in W^{i+1,p}(\mathbb{R}^n)` and $`v \in W^{m+1,p}(\mathbb{R}^n)` has, in every direction
-{lean}`e`, the weak derivative `(∂ₑu) v + u (∂ₑv)`. -/
+{lean}`e`, the weak derivative $`(\partial_e u) v + u (\partial_e v)`. -/
 theorem hasWeakLineDerivOn_value_mul (hp : (finrank ℝ E : ℝ≥0) < p) {i m : ℕ}
     (u : Wkp mu ⊤ (p : ℝ≥0∞) (i + 1)) (v : Wkp mu ⊤ (p : ℝ≥0∞) (m + 1)) (e : E) :
     HasWeakLineDerivOn mu ⊤ (fun x => value (i + 1) u x * value (m + 1) v x)
@@ -136,7 +137,7 @@ theorem hasWeakLineDerivOn_value_mul (hp : (finrank ℝ E : ℝ≥0) < p) {i m :
 
 /-- *Products in supercritical Sobolev spaces.* Let $`p > n`. If $`u \in W^{i,p}(\mathbb{R}^n)` and
 $`v \in W^{m+1,p}(\mathbb{R}^n)`, then $`u v \in W^{j,p}(\mathbb{R}^n)` for every $`j \le i` with
-$`j \le m + 1`: some element of $`W^{j,p}(\mathbb{R}^n)` has value `u v` almost everywhere. For
+$`j \le m + 1`: some element of $`W^{j,p}(\mathbb{R}^n)` has value $`u v` almost everywhere. For
 $`i = j = m + 1` this says that $`W^{m+1,p}(\mathbb{R}^n)` is closed under multiplication. -/
 theorem exists_value_ae_eq_mul (hp : (finrank ℝ E : ℝ≥0) < p) {i j m : ℕ} (hi : j ≤ i)
     (hm : j ≤ m + 1) (u : Wkp mu ⊤ (p : ℝ≥0∞) i) (v : Wkp mu ⊤ (p : ℝ≥0∞) (m + 1)) :
@@ -168,8 +169,9 @@ theorem exists_value_ae_eq_mul (hp : (finrank ℝ E : ℝ≥0) < p) {i j m : ℕ
 /-! ### Multiplication as a bounded bilinear map -/
 
 /-- *Multiplication in $`W^{k+1,p}(\mathbb{R}^n)` for $`p > n`*, as a bounded bilinear map. The
-value of `mulL hp k u v` is the pointwise product of the values of $`u` and $`v`
-({forward}`TauCeti.Wkp.value_mulL_ae`), and this determines it ({forward}`TauCeti.Wkp.eq_mulL_iff`).
+value of {name (full := TauCeti.Wkp.mulL)}`mulL` applied to {lean}`hp`, {lean}`k`, $`u` and $`v` is
+the pointwise product of the values of $`u` and $`v` ({forward}`TauCeti.Wkp.value_mulL_ae`), and
+this determines it ({forward}`TauCeti.Wkp.eq_mulL_iff`).
 -/
 def mulL (hp : (finrank ℝ E : ℝ≥0) < p) (k : ℕ) :
     Wkp mu ⊤ (p : ℝ≥0∞) (k + 1) →L[ℝ]

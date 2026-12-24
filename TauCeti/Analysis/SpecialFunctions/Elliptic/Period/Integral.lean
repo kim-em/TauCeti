@@ -23,51 +23,62 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Discriminant
 import Mathlib.Analysis.Calculus.Darboux
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.MeasureTheory.Function.JacobianOneDim
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real period as an integral over the real points
 
-Let `Λ` be a lattice stable under complex conjugation, with Weierstrass function `℘` and least
-positive real period `ω` (`Submodule.leastPositiveRealPeriod`). On the real segment `(0, ω / 2)`,
-`℘` is real, tends to `+∞` at `0`, and has derivative `℘'`, which is real and vanishes only at
-the half-periods; so `℘` decreases strictly from `+∞` to `e = ℘(ω / 2)`. Along this segment
-`℘'² = 4 ℘³ - g₂ ℘ - g₃`, and the substitution `x = ℘(t)` gives the classical
-**real half-period integral**
+Let $`\Lambda` be a lattice stable under complex conjugation, with Weierstrass function
+{forward_lean}`℘` and least positive real period $`\omega`
+({name}`Submodule.leastPositiveRealPeriod`). On the real segment $`(0, \omega / 2)`,
+{forward_lean}`℘` is real, tends to $`+\infty` at $`0`, and has derivative {forward_lean}`℘'`, which
+is real and vanishes only at the half-periods; so {forward_lean}`℘` decreases strictly from
+$`+\infty` to $`e = \mathcal{P}(\omega / 2)`. Along this segment
+$`\mathcal{P}'^2 = 4 \mathcal{P}^3 - g_2 \mathcal{P} - g_3`, and the substitution
+$`x = \mathcal{P}(t)` gives the classical *real half-period integral*
 
-  `∫_e^∞ dx / √(4x³ - g₂ x - g₃) = ω / 2`
+  $`\int_e^{\infty} dx / \sqrt{4x^3 - g_2 x - g_3} = \omega / 2`
 
-(`PeriodPair.setLIntegral_Ioi_eq_leastPositiveRealPeriod_div_two`), with `e` the largest real root
-of the cubic.
+({forward}`PeriodPair.setLIntegral_Ioi_eq_leastPositiveRealPeriod_div_two`), with $`e` the largest
+real root of the cubic.
 
-For an elliptic curve `W` over `ℝ`, the cubic `Ψ₂Sq(x) = 4x³ + b₂x² + 2b₄x + b₆` of the real period
-integral is `4X³ - g₂ X - g₃` at `X = x + b₂ / 12`, for the invariants `g₂ = c₄ / 12` and
-`g₃ = c₆ / 216` of the period lattice of `W` over `ℂ`. So with `e` the largest real root of `Ψ₂Sq`,
-`∫_e^∞ dx / √Ψ₂Sq(x)` is half the least positive real period
-(`WeierstrassCurve.setLIntegral_Ioi_eq_leastPositiveRealPeriod_div_two`). Combined with the count
-of real components (`WeierstrassCurve.realPeriodLIntegral_eq_realComponentCount_mul`), this
-identifies the integral real period with the lattice-theoretic one: the real period of `W` is
-`realComponentCount W` times the least positive real period
-(`WeierstrassCurve.realPeriod_eq_realComponentCount_mul_leastPositiveRealPeriod`).
+For an elliptic curve $`W` over $`\mathbb{R}`, the cubic
+$`\Psi_2^2(x) = 4x^3 + b_2x^2 + 2b_4x + b_6` of the real period integral is $`4X^3 - g_2 X - g_3` at
+$`X = x + b_2 / 12`, for the invariants $`g_2 = c_4 / 12` and $`g_3 = c_6 / 216` of the period
+lattice of $`W` over $`\mathbb{C}`. So with $`e` the largest real root of
+{name}`WeierstrassCurve.Ψ₂Sq`, $`\int_e^{\infty} dx / \sqrt{\Psi_2^2(x)}` is half the least positive
+real period ({forward}`WeierstrassCurve.setLIntegral_Ioi_eq_leastPositiveRealPeriod_div_two`).
+Combined with the count of real components
+({name}`WeierstrassCurve.realPeriodLIntegral_eq_realComponentCount_mul`), this identifies the
+integral real period with the lattice-theoretic one: the real period of $`W` is
+{forward_lean (ns := WeierstrassCurve)}`realComponentCount W` times the least positive real period
+({forward}`WeierstrassCurve.realPeriod_eq_realComponentCount_mul_leastPositiveRealPeriod`).
 
 ## Main results
 
-* `PeriodPair.strictAntiOn_re_weierstrassP`, `PeriodPair.image_re_weierstrassP`: for a
-  conjugation-stable lattice, `℘` decreases strictly on `(0, ω / 2]` and maps `(0, ω / 2)` onto
-  `(℘(ω / 2), ∞)`.
-* `PeriodPair.cubic_re_weierstrassP_eq_zero`: `℘(ω / 2)` is a root of `4X³ - g₂ X - g₃`.
-* `PeriodPair.setLIntegral_Ioi_eq_leastPositiveRealPeriod_div_two`: for a conjugation-stable
-  lattice, `∫_{℘(ω / 2)}^∞ dx / √(4x³ - g₂ x - g₃) = ω / 2`.
-* `WeierstrassCurve.setLIntegral_Ioi_eq_leastPositiveRealPeriod_div_two`: for an elliptic curve
-  over `ℝ` and the largest real root `e` of `Ψ₂Sq`, `∫_e^∞ dx / √Ψ₂Sq(x) = ω / 2`.
-* `WeierstrassCurve.realPeriod_eq_realComponentCount_mul_leastPositiveRealPeriod`: the real period
-  of an elliptic curve over `ℝ` is `realComponentCount W` times the least positive real period of
-  its period lattice.
+* {forward}`PeriodPair.strictAntiOn_re_weierstrassP`, {forward}`PeriodPair.image_re_weierstrassP`:
+  for a conjugation-stable lattice, {forward_lean}`℘` decreases strictly on $`(0, \omega / 2]` and
+  maps $`(0, \omega / 2)` onto $`(\mathcal{P}(\omega / 2), \infty)`.
+* {forward}`PeriodPair.cubic_re_weierstrassP_eq_zero`: $`\mathcal{P}(\omega / 2)` is a root of
+  $`4X^3 - g_2 X - g_3`.
+* {forward}`PeriodPair.setLIntegral_Ioi_eq_leastPositiveRealPeriod_div_two`: for a
+  conjugation-stable lattice,
+  $`\int_{\mathcal{P}(\omega / 2)}^{\infty} dx / \sqrt{4x^3 - g_2 x - g_3} = \omega / 2`.
+* {forward}`WeierstrassCurve.setLIntegral_Ioi_eq_leastPositiveRealPeriod_div_two`: for an elliptic
+  curve over $`\mathbb{R}` and the largest real root $`e` of {name}`WeierstrassCurve.Ψ₂Sq`,
+  $`\int_e^{\infty} dx / \sqrt{\Psi_2^2(x)} = \omega / 2`.
+* {forward}`WeierstrassCurve.realPeriod_eq_realComponentCount_mul_leastPositiveRealPeriod`: the real
+  period of an elliptic curve over $`\mathbb{R}` is
+  {forward_lean (ns := WeierstrassCurve)}`realComponentCount W` times the least positive real period
+  of its period lattice.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, Graduate Texts in
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, Graduate Texts in
   Mathematics 151, Springer, 1994, §V.2.
-* J. E. Cremona, *Algorithms for Modular Elliptic Curves*, second edition, Cambridge University
+* J. E. Cremona, _Algorithms for Modular Elliptic Curves_, second edition, Cambridge University
   Press, 1997, §3.7.
 -/
 
@@ -82,7 +93,8 @@ namespace PeriodPair
 
 variable {L : PeriodPair}
 
-/-- On `(0, ω / 2]`, the real function `t ↦ Re ℘(t)` has derivative `Re ℘'(t)`. -/
+/-- On $`(0, \omega / 2]`, the real function $`t \mapsto \operatorname{Re} \mathcal{P}(t)` has
+derivative $`\operatorname{Re} \mathcal{P}'(t)`. -/
 private theorem hasDerivAt_re_weierstrassP {t : ℝ}
     (ht : t ∈ Ioc 0 (L.lattice.leastPositiveRealPeriod / 2)) :
     HasDerivAt (fun s : ℝ ↦ (℘[L] s).re) (℘'[L] t).re t :=
@@ -92,7 +104,7 @@ private theorem hasDerivAt_re_weierstrassP {t : ℝ}
 variable (hL : ∀ z ∈ L.lattice, conj z ∈ L.lattice)
 include hL
 
-/-- `℘'(t) ≠ 0` for `0 < t < ω / 2`, since `2t` is not a period. -/
+/-- $`\mathcal{P}'(t) \ne 0` for $`0 < t < \omega / 2`, since $`2t` is not a period. -/
 private theorem re_derivWeierstrassP_ne_zero {t : ℝ} (h0 : 0 < t)
     (ht : t < L.lattice.leastPositiveRealPeriod / 2) : (℘'[L] t).re ≠ 0 := by
   rw [Ne, ← ofReal_eq_zero,
@@ -102,8 +114,9 @@ private theorem re_derivWeierstrassP_ne_zero {t : ℝ} (h0 : 0 < t)
   exact_mod_cast Submodule.ofReal_notMem_of_lt_leastPositiveRealPeriod (x := 2 * t) (by linarith)
     (by linarith)
 
-/-- `℘` decreases strictly on `(0, ω / 2]`: by Darboux's theorem `℘'` has constant sign on
-`(0, ω / 2)`, and it is negative since `℘ → +∞` at `0⁺`. -/
+/-- {forward_lean}`℘` decreases strictly on $`(0, \omega / 2]`: by Darboux's theorem
+{forward_lean}`℘'` has constant sign on $`(0, \omega / 2)`, and it is negative since
+$`\mathcal{P} \to +\infty` at $`0^+`. -/
 theorem strictAntiOn_re_weierstrassP :
     StrictAntiOn (fun t : ℝ ↦ (℘[L] t).re) (Ioc 0 (L.lattice.leastPositiveRealPeriod / 2)) := by
   set ω := L.lattice.leastPositiveRealPeriod
@@ -129,7 +142,7 @@ theorem strictAntiOn_re_weierstrassP :
   exact ((hmono.monotoneOn (Ioo_subset_Ioc_self ht) (right_mem_Ioc.mpr (half_pos hω))
     ht.2.le).not_gt hlt).elim
 
-/-- `℘` maps `(0, ω / 2)` onto `(℘(ω / 2), ∞)`. -/
+/-- {forward_lean}`℘` maps $`(0, \omega / 2)` onto $`(\mathcal{P}(\omega / 2), \infty)`. -/
 theorem image_re_weierstrassP :
     (fun t : ℝ ↦ (℘[L] t).re) '' Ioo 0 (L.lattice.leastPositiveRealPeriod / 2) =
       Ioi (℘[L] (L.lattice.leastPositiveRealPeriod / 2 : ℝ)).re := by
@@ -151,8 +164,8 @@ theorem image_re_weierstrassP :
   rintro rfl
   exact (ne_of_lt (mem_Ioi.mp hx)) hcx
 
-/-- `e = ℘(ω / 2)` is a root of `4x³ - g₂ x - g₃`: the real part of `weierstrassP_cubic_eq_zero`
-at the point `ω / 2` of order two. -/
+/-- $`e = \mathcal{P}(\omega / 2)` is a root of $`4x^3 - g_2 x - g_3`: the real part of
+{name}`weierstrassP_cubic_eq_zero` at the point $`\omega / 2` of order two. -/
 theorem cubic_re_weierstrassP_eq_zero :
     4 * (℘[L] (L.lattice.leastPositiveRealPeriod / 2 : ℝ)).re ^ 3 -
       L.g₂.re * (℘[L] (L.lattice.leastPositiveRealPeriod / 2 : ℝ)).re - L.g₃.re = 0 := by
@@ -167,8 +180,8 @@ theorem cubic_re_weierstrassP_eq_zero :
   rw [← ofReal_re_weierstrassP hL] at h
   simpa [← ofReal_pow] using h
 
-/-- `4x³ - g₂ x - g₃` is positive beyond `e = ℘(ω / 2)`: there `x = ℘(t)` and the cubic is
-`℘'(t)² > 0`. -/
+/-- $`4x^3 - g_2 x - g_3` is positive beyond $`e = \mathcal{P}(\omega / 2)`: there
+$`x = \mathcal{P}(t)` and the cubic is $`\mathcal{P}'(t)^2 > 0`. -/
 private theorem cubic_pos_of_re_weierstrassP_lt {x : ℝ}
     (hx : (℘[L] (L.lattice.leastPositiveRealPeriod / 2 : ℝ)).re < x) :
     0 < 4 * x ^ 3 - L.g₂.re * x - L.g₃.re := by
@@ -180,9 +193,10 @@ private theorem cubic_pos_of_re_weierstrassP_lt {x : ℝ}
     (by linarith [ht.2]))]
   exact sq_pos_of_ne_zero (re_derivWeierstrassP_ne_zero hL ht.1 ht.2)
 
-/-- **The real half-period integral**: for a lattice stable under complex conjugation, with least
-positive real period `ω`, `∫_{℘(ω / 2)}^∞ dx / √(4x³ - g₂ x - g₃) = ω / 2`. Here `℘(ω / 2)` is the
-largest real root of the cubic, which is positive beyond it. -/
+/-- *The real half-period integral*: for a lattice stable under complex conjugation, with least
+positive real period $`\omega`,
+$`\int_{\mathcal{P}(\omega / 2)}^{\infty} dx / \sqrt{4x^3 - g_2 x - g_3} = \omega / 2`. Here
+$`\mathcal{P}(\omega / 2)` is the largest real root of the cubic, which is positive beyond it. -/
 theorem setLIntegral_Ioi_eq_leastPositiveRealPeriod_div_two :
     ∫⁻ x in Ioi (℘[L] (L.lattice.leastPositiveRealPeriod / 2 : ℝ)).re,
         ENNReal.ofReal (√(4 * x ^ 3 - L.g₂.re * x - L.g₃.re))⁻¹ =
@@ -204,7 +218,7 @@ theorem setLIntegral_Ioi_eq_leastPositiveRealPeriod_div_two :
 
 end PeriodPair
 
-/-! ### The real period of an elliptic curve over `ℝ` -/
+/-! ### The real period of an elliptic curve over $`\mathbb{R}` -/
 
 namespace WeierstrassCurve
 
@@ -212,8 +226,8 @@ variable (W : WeierstrassCurve ℝ)
 
 variable [W.IsElliptic]
 
-/-- A period pair spanning the period lattice of `W` over `ℂ` is conjugation-stable and has the
-real invariants `g₂ = c₄ / 12` and `g₃ = c₆ / 216`. -/
+/-- A period pair spanning the period lattice of {lean}`W` over $`\mathbb{C}` is conjugation-stable
+and has the real invariants $`g_2 = c_4 / 12` and $`g_3 = c_6 / 216`. -/
 private theorem exists_periodPair :
     ∃ L : PeriodPair, L.lattice = (W.map (algebraMap ℝ ℂ)).periodLattice ∧
       (∀ z ∈ L.lattice, conj z ∈ L.lattice) ∧ L.g₂.re = W.c₄ / 12 ∧ L.g₃.re = W.c₆ / 216 := by
@@ -223,10 +237,10 @@ private theorem exists_periodPair :
   rw [hL] at hz ⊢
   exact (conj_mem_periodLattice_map_algebraMap_iff W).mpr hz
 
-/-- **The real period integral over the identity component**: for an elliptic curve `W` over `ℝ`
-and the largest real root `e` of `Ψ₂Sq` (a root beyond which `Ψ₂Sq` is positive),
-`∫_e^∞ dx / √Ψ₂Sq(x)` is half the least positive real period of the period lattice of `W` over
-`ℂ`. -/
+/-- *The real period integral over the identity component*: for an elliptic curve {lean}`W` over
+$`\mathbb{R}` and the largest real root {lean}`e` of {name}`Ψ₂Sq` (a root beyond which {name}`Ψ₂Sq`
+is positive), $`\int_e^{\infty} dx / \sqrt{\Psi_2^2(x)}` is half the least positive real period of
+the period lattice of {lean}`W` over $`\mathbb{C}`. -/
 theorem setLIntegral_Ioi_eq_leastPositiveRealPeriod_div_two {e : ℝ} (he : W.Ψ₂Sq.IsRoot e)
     (hpos : ∀ ⦃x⦄, e < x → 0 < W.Ψ₂Sq.eval x) :
     ∫⁻ x in Ioi e, ENNReal.ofReal (√(W.Ψ₂Sq.eval x))⁻¹ =
@@ -252,10 +266,10 @@ theorem setLIntegral_Ioi_eq_leastPositiveRealPeriod_div_two {e : ℝ} (he : W.Ψ
   refine setLIntegral_congr_fun measurableSet_Ioi fun x _ ↦ ?_
   rw [abs_one, ENNReal.ofReal_one, one_mul, W.eval_Ψ₂Sq_eq_c₄_c₆ h12, h₂, h₃]
 
-/-- **The real period counts the real components**: the real period
-`Ω(W) = 2 ∫_{Ψ₂Sq(x) > 0} dx / √Ψ₂Sq(x)` of an elliptic curve `W` over `ℝ` is
-`W.realComponentCount` (`2` if `Δ > 0`, `1` if `Δ < 0`) times the least positive real period of the
-period lattice of `W` over `ℂ`. -/
+/-- *The real period counts the real components*: the real period
+$`\Omega(W) = 2 \int_{\Psi_2^2(x) > 0} dx / \sqrt{\Psi_2^2(x)}` of an elliptic curve {lean}`W` over
+$`\mathbb{R}` is {lean}`W.realComponentCount` ($`2` if $`\Delta > 0`, $`1` if $`\Delta < 0`) times
+the least positive real period of the period lattice of {lean}`W` over $`\mathbb{C}`. -/
 theorem realPeriod_eq_realComponentCount_mul_leastPositiveRealPeriod :
     W.realPeriod =
       W.realComponentCount * (W.map (algebraMap ℝ ℂ)).periodLattice.leastPositiveRealPeriod := by

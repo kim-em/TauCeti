@@ -9,57 +9,69 @@ public import TauCeti.Analysis.SpecialFunctions.Airy.Basic
 import TauCeti.Analysis.Complex.HasPrimitives.Basic
 import TauCeti.Analysis.Complex.Sqrt
 import TauCeti.Analysis.SpecialFunctions.Airy.RayIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The incomplete Airy function
 
-With `f_z(t) = exp(t³/3 − z t)`, the incomplete Airy function `Ai(a, z)` is the contour
-integral of DLMF 9.5.4 with the upper endpoint replaced by a finite point `a` (DLMF §9.14):
+With $`f_z(t) = \exp(t^3/3 - z t)`, the incomplete Airy function $`\operatorname{Ai}(a, z)` is the
+contour integral of DLMF 9.5.4 with the upper endpoint replaced by a finite point $`a` (DLMF §9.14):
 
-`Ai(a, z) = (2πi)⁻¹ (−∫₀^∞ e^{−πi/3} f_z(r e^{−πi/3}) dr + ∫₀^1 a f_z(s a) ds)`,
+$`\operatorname{Ai}(a, z) = (2\pi i)^{-1} \left(-\int_0^\infty e^{-\pi i/3} f_z(r e^{-\pi i/3})\, dr + \int_0^1 a f_z(s a)\, ds\right)`,
 
-the integral from `∞ e^{−πi/3}` to `0` along the ray, followed by the segment from `0` to `a`.
+the integral from $`\infty e^{-\pi i/3}` to $`0` along the ray, followed by the segment from $`0` to
+$`a`.
 
-The segment integral `∫₀^1 w f_z(s w) ds` is the primitive of the entire function `f_z` that
-vanishes at `0`, so `a ↦ Ai(a, z)` is entire with derivative `(2πi)⁻¹ f_z(a)`, and along a ray
-`a = r c` with `c³ = −1` the segment integral is the truncated ray integral `∫₀^r c f_z(ρ c) dρ`.
-Hence `Ai(r e^{πi/3}, z) → Ai(z)` as `r → ∞`, by the ray integral of `Ai`
-(`TauCeti.airyAi_eq_ray_integral`), and `Ai(r e^{−πi/3}, z) → 0`.
+The segment integral $`\int_0^1 w f_z(s w)\, ds` is the primitive of the entire function $`f_z` that
+vanishes at $`0`, so $`a \mapsto \operatorname{Ai}(a, z)` is entire with derivative
+$`(2\pi i)^{-1} f_z(a)`, and along a ray $`a = r c` with $`c^3 = -1` the segment integral is the
+truncated ray integral $`\int_0^r c f_z(\rho c)\, d\rho`. Hence
+$`\operatorname{Ai}(r e^{\pi i/3}, z) \to \operatorname{Ai}(z)` as $`r \to \infty`, by the ray
+integral of $`\operatorname{Ai}` ({name}`TauCeti.airyAi_eq_ray_integral`), and
+$`\operatorname{Ai}(r e^{-\pi i/3}, z) \to 0`.
 
-In `z`, the ray integral is `e^{−πi/3} π Hi(e^{2πi/3} z)` (`TauCeti.scorerHi`), which solves the
-inhomogeneous Airy equation `w'' − z w = −1` (DLMF 9.12.3), and the segment integral, by
-differentiation under the integral sign, satisfies `w'' − z w = f_z(a) − 1`. Hence
-`∂_z² Ai(a, z) − z Ai(a, z) = (2πi)⁻¹ f_z(a)`.
+In $`z`, the ray integral is $`e^{-\pi i/3} \pi \operatorname{Hi}(e^{2\pi i/3} z)`
+({name}`TauCeti.scorerHi`), which solves the inhomogeneous Airy equation $`w'' - z w = -1` (DLMF
+9.12.3), and the segment integral, by differentiation under the integral sign, satisfies
+$`w'' - z w = f_z(a) - 1`. Hence
+$`\partial_z^2 \operatorname{Ai}(a, z) - z \operatorname{Ai}(a, z) = (2\pi i)^{-1} f_z(a)`.
 
 ## Main definitions
 
-* `TauCeti.incompleteAiryAi`: the incomplete Airy function `Ai(a, z)`.
+* {forward}`TauCeti.incompleteAiryAi`: the incomplete Airy function $`\operatorname{Ai}(a, z)`.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_incompleteAiryAi_endpoint`,
-  `TauCeti.differentiable_incompleteAiryAi_endpoint`:
-  `∂_a Ai(a, z) = (2πi)⁻¹ f_z(a)`, so `Ai(a, z)` is entire in `a`.
-* `TauCeti.incompleteAiryAi_ode`, `TauCeti.differentiable_incompleteAiryAi`: the inhomogeneous
-  Airy equation in `z`, and `Ai(a, z)` is entire in `z`.
-* `TauCeti.tendsto_incompleteAiryAi`: `Ai(r e^{πi/3}, z) → Ai(z)` as `r → ∞`, and
-  `TauCeti.tendsto_incompleteAiryAi_exp_neg_pi_mul_I_div_three`: `Ai(r e^{−πi/3}, z) → 0`.
-* `TauCeti.airyAi_eq_incompleteAiryAi_add`: `Ai(z) = Ai(a, z) + (2πi)⁻¹ ∫_a^{∞ e^{πi/3}} f_z`,
-  along the segment from `a` to `0` and the ray to `∞ e^{πi/3}`.
-* `TauCeti.incompleteAiryAi_zero_zero`: `Ai(0, 0) = e^{πi/6} Ai(0)/√3`.
+* {forward}`TauCeti.hasDerivAt_incompleteAiryAi_endpoint`,
+  {forward}`TauCeti.differentiable_incompleteAiryAi_endpoint`:
+  $`\partial_a \operatorname{Ai}(a, z) = (2\pi i)^{-1} f_z(a)`, so $`\operatorname{Ai}(a, z)` is
+  entire in $`a`.
+* {forward}`TauCeti.incompleteAiryAi_ode`, {forward}`TauCeti.differentiable_incompleteAiryAi`: the
+  inhomogeneous Airy equation in $`z`, and $`\operatorname{Ai}(a, z)` is entire in $`z`.
+* {forward}`TauCeti.tendsto_incompleteAiryAi`:
+  $`\operatorname{Ai}(r e^{\pi i/3}, z) \to \operatorname{Ai}(z)` as $`r \to \infty`, and
+  {forward}`TauCeti.tendsto_incompleteAiryAi_exp_neg_pi_mul_I_div_three`:
+  $`\operatorname{Ai}(r e^{-\pi i/3}, z) \to 0`.
+* {forward}`TauCeti.airyAi_eq_incompleteAiryAi_add`:
+  $`\operatorname{Ai}(z) = \operatorname{Ai}(a, z) + (2\pi i)^{-1} \int_a^{\infty e^{\pi i/3}} f_z`,
+  along the segment from $`a` to $`0` and the ray to $`\infty e^{\pi i/3}`.
+* {forward}`TauCeti.incompleteAiryAi_zero_zero`:
+  $`\operatorname{Ai}(0, 0) = e^{\pi i/6} \operatorname{Ai}(0)/\sqrt{3}`.
 
 ## References
 
 * F. W. J. Olver, Chapter 9 of the NIST Digital Library of Mathematical Functions, Release
-  1.2.8 of 2026-09-15, §9.14 and §9.5(i), <https://dlmf.nist.gov/9.14>,
-  <https://dlmf.nist.gov/9.5.i>.
+  1.2.8 of 2026-09-15, §9.14 and §9.5(i), {url}`https://dlmf.nist.gov/9.14`,
+  {url}`https://dlmf.nist.gov/9.5.i`.
 
-Adapted from B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/Airy/Incomplete.lean` (`incompleteAiryAi`, `incompleteAiryAi_endpoint_derivative`,
-`incompleteAiryAi_complete_limit`, `incompleteAiryAi_split`), whose finite segment starts on the
-unit circle; here the finite segment starts at `0`, so the full contour runs from `∞ e^{−πi/3}`
-through `0` to `a`, and the ray integrals are those of
-`TauCeti.Analysis.SpecialFunctions.Airy.RayIntegral`.
+Adapted from B. Braams, lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`), file
+DLMF/Airy/Incomplete.lean ({forward (full := TauCeti.incompleteAiryAi)}`incompleteAiryAi`, its
+endpoint-derivative lemma, its complete-limit lemma, its contour-splitting lemma), whose finite
+segment starts on the unit circle; here the finite segment starts at $`0`, so the full contour runs
+from $`\infty e^{-\pi i/3}` through $`0` to $`a`, and the ray integrals are those of
+{module}`TauCeti.Analysis.SpecialFunctions.Airy.RayIntegral`.
 -/
 
 public section
@@ -71,16 +83,16 @@ open scoped Real Topology Interval
 
 namespace TauCeti
 
-/-- The incomplete Airy function `Ai(a, z)`: with `f_z(t) = exp(t³/3 − z t)`, the integral of
-DLMF 9.5.4 from `∞ e^{−πi/3}` to `a` (DLMF §9.14), along the ray to `0` and the segment from `0`
-to `a`. -/
+/-- The incomplete Airy function $`\operatorname{Ai}(a, z)`: with $`f_z(t) = \exp(t^3/3 - z t)`, the
+integral of DLMF 9.5.4 from $`\infty e^{-\pi i/3}` to {lean}`a` (DLMF §9.14), along the ray to $`0`
+and the segment from $`0` to {lean}`a`. -/
 def incompleteAiryAi (a z : ℂ) : ℂ :=
   (2 * π * I)⁻¹ *
     (-(∫ r in Ioi (0 : ℝ), cexp (-(π * I / 3)) *
         cexp ((r * cexp (-(π * I / 3))) ^ 3 / 3 - z * (r * cexp (-(π * I / 3))))) +
       ∫ s in (0 : ℝ)..1, a * cexp ((s * a) ^ 3 / 3 - z * (s * a)))
 
-/-- The defining integral of `Ai(a, z)`. -/
+/-- The defining integral of $`\operatorname{Ai}(a, z)`. -/
 theorem incompleteAiryAi_def (a z : ℂ) :
     incompleteAiryAi a z = (2 * π * I)⁻¹ *
       (-(∫ r in Ioi (0 : ℝ), cexp (-(π * I / 3)) *
@@ -89,8 +101,8 @@ theorem incompleteAiryAi_def (a z : ℂ) :
 
 /-! ### The segment integral as a primitive -/
 
-/-- Along a ray `a = T c`, the segment integral is the truncated ray integral:
-`∫₀^1 T c f_z(s T c) ds = ∫₀^T c f_z(ρ c) dρ`. -/
+/-- Along a ray $`a = T c`, the segment integral is the truncated ray integral:
+$`\int_0^1 T c f_z(s T c)\, ds = \int_0^T c f_z(\rho c)\, d\rho`. -/
 private theorem intervalIntegral_mul_cexp_ofReal_mul (z c : ℂ) (T : ℝ) :
     ∫ s in (0 : ℝ)..1, (T * c) * cexp ((s * (T * c)) ^ 3 / 3 - z * (s * (T * c))) =
       ∫ r in (0 : ℝ)..T, c * cexp ((r * c) ^ 3 / 3 - z * (r * c)) := by
@@ -98,9 +110,10 @@ private theorem intervalIntegral_mul_cexp_ofReal_mul (z c : ℂ) (T : ℝ) :
     mul_assoc] using intervalIntegral.smul_integral_comp_mul_right
       (fun r : ℝ => c * cexp ((r * c) ^ 3 / 3 - z * (r * c))) (a := 0) (b := 1) T
 
-/-! ### The endpoint `a` -/
+/-! ### The endpoint $`a` -/
 
-/-- **The derivative in the endpoint**: `∂_a Ai(a, z) = (2πi)⁻¹ f_z(a)`. -/
+/-- *The derivative in the endpoint*: $`\partial_a \operatorname{Ai}(a, z) = (2\pi i)^{-1} f_z(a)`.
+-/
 theorem hasDerivAt_incompleteAiryAi_endpoint (a z : ℂ) :
     HasDerivAt (fun b => incompleteAiryAi b z) ((2 * π * I)⁻¹ * cexp (a ^ 3 / 3 - z * a)) a := by
   simp only [incompleteAiryAi_def]
@@ -108,14 +121,15 @@ theorem hasDerivAt_incompleteAiryAi_endpoint (a z : ℂ) :
     cexp (u ^ 3 / 3 - z * u)).hasDerivAt_integral_mul_comp_mul a
   exact (h.const_add _).const_mul _
 
-/-- The incomplete Airy function is entire in the endpoint `a`. -/
+/-- The incomplete Airy function is entire in the endpoint $`a`. -/
 @[fun_prop]
 theorem differentiable_incompleteAiryAi_endpoint (z : ℂ) :
     Differentiable ℂ fun a => incompleteAiryAi a z :=
   fun a => (hasDerivAt_incompleteAiryAi_endpoint a z).differentiableAt
 
-/-- Along a ray through `c` with `c³ = −1`, `Ai(r c, z)` tends as `r → ∞` to `(2πi)⁻¹` times the
-integral from `∞ e^{−πi/3}` to `0` and back out to `∞ c`. -/
+/-- Along a ray through {lean}`c` with $`c^3 = -1`, $`\operatorname{Ai}(r c, z)` tends as
+$`r \to \infty` to $`(2\pi i)^{-1}` times the integral from $`\infty e^{-\pi i/3}` to $`0` and back
+out to $`\infty c`. -/
 theorem tendsto_incompleteAiryAi_ofReal_mul {c : ℂ} (hc : c ^ 3 = -1) (z : ℂ) :
     Tendsto (fun r : ℝ => incompleteAiryAi (r * c) z) atTop
       (𝓝 ((2 * π * I)⁻¹ *
@@ -127,20 +141,24 @@ theorem tendsto_incompleteAiryAi_ofReal_mul {c : ℂ} (hc : c ^ 3 = -1) (z : ℂ
   simp only [incompleteAiryAi_def, intervalIntegral_mul_cexp_ofReal_mul]
   exact (h.const_add _).const_mul _
 
-/-- **Recovery of `Ai`** (DLMF §9.14): `Ai(r e^{πi/3}, z) → Ai(z)` as `r → ∞`. -/
+/-- *Recovery of $`\operatorname{Ai}`* (DLMF §9.14):
+$`\operatorname{Ai}(r e^{\pi i/3}, z) \to \operatorname{Ai}(z)` as $`r \to \infty`. -/
 theorem tendsto_incompleteAiryAi (z : ℂ) :
     Tendsto (fun r : ℝ => incompleteAiryAi (r * cexp (π * I / 3)) z) atTop (𝓝 (airyAi z)) := by
   rw [airyAi_eq_ray_integral, sub_eq_neg_add]
   exact tendsto_incompleteAiryAi_ofReal_mul exp_pi_mul_I_div_three_pow_three z
 
-/-- Along the initial ray, `Ai(r e^{−πi/3}, z) → 0` as `r → ∞`: the segment cancels the ray. -/
+/-- Along the initial ray, $`\operatorname{Ai}(r e^{-\pi i/3}, z) \to 0` as $`r \to \infty`: the
+segment cancels the ray.
+-/
 theorem tendsto_incompleteAiryAi_exp_neg_pi_mul_I_div_three (z : ℂ) :
     Tendsto (fun r : ℝ => incompleteAiryAi (r * cexp (-(π * I / 3))) z) atTop (𝓝 0) := by
   simpa using tendsto_incompleteAiryAi_ofReal_mul exp_neg_pi_mul_I_div_three_pow_three z
 
-/-- **Splitting the contour of `Ai` at `a`** (DLMF §9.14):
-`Ai(z) = Ai(a, z) + (2πi)⁻¹ ∫_a^{∞ e^{πi/3}} f_z`, the last integral along the segment from `a`
-to `0` followed by the ray from `0` to `∞ e^{πi/3}`. -/
+/-- *Splitting the contour of $`\operatorname{Ai}` at {lean}`a`* (DLMF §9.14):
+$`\operatorname{Ai}(z) = \operatorname{Ai}(a, z) + (2\pi i)^{-1} \int_a^{\infty e^{\pi i/3}} f_z`,
+the last integral along the segment from {lean}`a` to $`0` followed by the ray from $`0` to
+$`\infty e^{\pi i/3}`. -/
 theorem airyAi_eq_incompleteAiryAi_add (a z : ℂ) :
     airyAi z = incompleteAiryAi a z + (2 * π * I)⁻¹ *
       (-(∫ s in (0 : ℝ)..1, a * cexp ((s * a) ^ 3 / 3 - z * (s * a))) +
@@ -149,10 +167,10 @@ theorem airyAi_eq_incompleteAiryAi_add (a z : ℂ) :
   rw [airyAi_eq_ray_integral, incompleteAiryAi_def]
   ring
 
-/-! ### The variable `z` -/
+/-! ### The variable $`z` -/
 
-/-- Differentiation under the integral sign in `z`: the moments
-`∫₀^1 a (s a)^k f_z(s a) ds` have derivative `−∫₀^1 a (s a)^{k+1} f_z(s a) ds`. -/
+/-- Differentiation under the integral sign in $`z`: the moments
+$`\int_0^1 a (s a)^k f_z(s a)\, ds` have derivative $`-\int_0^1 a (s a)^{k+1} f_z(s a)\, ds`. -/
 private theorem hasDerivAt_intervalIntegral_pow_mul_cexp (a : ℂ) (k : ℕ) (z₀ : ℂ) :
     HasDerivAt (fun z => ∫ s in (0 : ℝ)..1, a * (s * a) ^ k * cexp ((s * a) ^ 3 / 3 - z * (s * a)))
       (-∫ s in (0 : ℝ)..1, a * (s * a) ^ (k + 1) * cexp ((s * a) ^ 3 / 3 - z₀ * (s * a))) z₀ := by
@@ -180,8 +198,8 @@ private theorem hasDerivAt_intervalIntegral_pow_mul_cexp (a : ℂ) (k : ℕ) (z�
     convert (hu.cexp.const_mul (a * (s * a) ^ k)) using 1
     ring
 
-/-- The kernel identity `∫₀^1 a ((s a)² − z) f_z(s a) ds = f_z(a) − 1`, from
-`a ((s a)² − z) f_z(s a) = ∂_s f_z(s a)`. -/
+/-- The kernel identity $`\int_0^1 a ((s a)^2 - z) f_z(s a)\, ds = f_z(a) - 1`, from
+$`a ((s a)^2 - z) f_z(s a) = \partial_s f_z(s a)`. -/
 private theorem intervalIntegral_sq_mul_cexp_sub (a z : ℂ) :
     (∫ s in (0 : ℝ)..1, a * (s * a) ^ 2 * cexp ((s * a) ^ 3 / 3 - z * (s * a))) -
         z * ∫ s in (0 : ℝ)..1, a * (s * a) ^ 0 * cexp ((s * a) ^ 3 / 3 - z * (s * a)) =
@@ -204,8 +222,10 @@ private theorem intervalIntegral_sq_mul_cexp_sub (a z : ℂ) :
       (((hc 2).sub ((hc 0).const_mul z)).intervalIntegrable _ _)]
   simp
 
-/-- The ray integral of `Ai(a, z)` is a rotation of `Hi`: with `ν = e^{2πi/3}`,
-`Ai(a, z) = (2πi)⁻¹ (π ν Hi(ν z) + ∫₀^1 a f_z(s a) ds)`. -/
+/-- The ray integral of $`\operatorname{Ai}(a, z)` is a rotation of $`\operatorname{Hi}`: with
+$`\nu = e^{2\pi i/3}`,
+$`\operatorname{Ai}(a, z) = (2\pi i)^{-1} \left(\pi \nu \operatorname{Hi}(\nu z) + \int_0^1 a f_z(s a)\, ds\right)`.
+-/
 private theorem incompleteAiryAi_eq_scorerHi (a z : ℂ) :
     incompleteAiryAi a z = (2 * π * I)⁻¹ *
       (π * (cexp (2 * π * I / 3) * scorerHi (cexp (2 * π * I / 3) * z)) +
@@ -216,8 +236,8 @@ private theorem incompleteAiryAi_eq_scorerHi (a z : ℂ) :
   simp only [pow_zero, mul_one]
   ring
 
-/-- **The inhomogeneous Airy equation in `z`** (DLMF §9.14):
-`∂_z² Ai(a, z) = z Ai(a, z) + (2πi)⁻¹ f_z(a)`. -/
+/-- *The inhomogeneous Airy equation in {lean}`z`* (DLMF §9.14):
+$`\partial_z^2 \operatorname{Ai}(a, z) = z \operatorname{Ai}(a, z) + (2\pi i)^{-1} f_z(a)`. -/
 theorem incompleteAiryAi_ode (a z : ℂ) :
     deriv^[2] (incompleteAiryAi a) z =
       z * incompleteAiryAi a z + (2 * π * I)⁻¹ * cexp (a ^ 3 / 3 - z * a) := by
@@ -245,7 +265,7 @@ theorem incompleteAiryAi_ode (a z : ℂ) :
     funext fun w => (h1 w).deriv, h2.deriv, hode, hrep]
   linear_combination (2 * π * I)⁻¹ * hk + (2 * π * I)⁻¹ * mul_inv_cancel₀ hπ
 
-/-- The incomplete Airy function is entire in `z`. -/
+/-- The incomplete Airy function is entire in $`z`. -/
 @[fun_prop]
 theorem differentiable_incompleteAiryAi (a : ℂ) : Differentiable ℂ (incompleteAiryAi a) := by
   rw [funext (incompleteAiryAi_eq_scorerHi a)]
@@ -253,8 +273,10 @@ theorem differentiable_incompleteAiryAi (a : ℂ) : Differentiable ℂ (incomple
       scorerHi (cexp (2 * π * I / 3) * w)).const_mul _ |>.add
     (fun w => (hasDerivAt_intervalIntegral_pow_mul_cexp a 0 w).differentiableAt) |>.const_mul _
 
-/-- **The value at the origin**: `Ai(0, 0) = e^{πi/6} Ai(0)/√3`. The segment vanishes, and the
-ray integral is `π e^{−πi/3} Hi(0)` with `Hi(0) = (2/√3) Ai(0)`. -/
+/-- *The value at the origin*:
+$`\operatorname{Ai}(0, 0) = e^{\pi i/6} \operatorname{Ai}(0)/\sqrt{3}`. The segment vanishes, and
+the ray integral is $`\pi e^{-\pi i/3} \operatorname{Hi}(0)` with
+$`\operatorname{Hi}(0) = (2/\sqrt{3}) \operatorname{Ai}(0)`. -/
 @[simp]
 theorem incompleteAiryAi_zero_zero : incompleteAiryAi 0 0 = cexp (π * I / 6) * airyAi 0 / √3 := by
   have hπ : (π : ℂ) ≠ 0 := ofReal_ne_zero.mpr Real.pi_ne_zero

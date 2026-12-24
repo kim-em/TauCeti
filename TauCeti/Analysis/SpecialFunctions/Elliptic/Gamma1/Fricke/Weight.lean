@@ -9,33 +9,36 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.VariableChange
 public import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Weight
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.Gamma1.Fricke.Marking
 import TauCeti.NumberTheory.ModularForms.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fricke weight factor on the quotient with its multiplicative marking
 
-For `N ≥ 1`, `z ∈ ℍ` and an integer weight `k`, `UpperHalfPlane.apply_quotientMarkingExactOrder`
-evaluates a weight-`k` rule `s` on the quotient of `(E_z, 1/N)` with its multiplicative marking
-evaluated at `exp(2πi/N)`. The result is `(-z)^(-k)` times its value on `(E_w, 1/N)`
-for `w = -1/(Nz)`.
+For $`N \ge 1`, $`z \in \mathbb{H}` and an integer weight $`k`,
+{forward}`UpperHalfPlane.apply_quotientMarkingExactOrder` evaluates a weight-$`k` rule $`s` on the
+quotient of $`(E_z, 1/N)` with its multiplicative marking evaluated at $`\exp(2\pi i/N)`. The result
+is $`(-z)^{-k}` times its value on $`(E_w, 1/N)` for $`w = -1/(Nz)`.
 
-Let `f(τ)` be the value of `s` on `(E_τ, 1/N)`. The Fricke matrix has determinant `N`
-and denominator `Nz`, so its unnormalized weight-`k` slash sends `f` to
-`z ↦ N⁻¹ z^(-k) f(-1/(Nz))`. Thus
-`UpperHalfPlane.apply_quotientMarkingExactOrder_eq_mul_slash_frickeGL` expresses the quotient
-value as `(-1)^k N` times this slash at `z`.
+Let $`f(\tau)` be the value of $`s` on $`(E_{\tau}, 1/N)`. The Fricke matrix has determinant $`N`
+and denominator $`Nz`, so its unnormalized weight-$`k` slash sends $`f` to
+$`z \mapsto N^{-1} z^{-k} f(-1/(Nz))`. Thus
+{forward}`UpperHalfPlane.apply_quotientMarkingExactOrder_eq_mul_slash_frickeGL` expresses the
+quotient value as $`(-1)^k N` times this slash at $`z`.
 
-The quotient isogeny pulls the quotient's invariant differential back to `du`.
-The composite with the marked comparison to `E_w` pulls the standard differential
-back to `-z⁻¹ du`. Thus, if `W_N^*` is defined by quotient-isogeny pullback and
-`s^an` denotes evaluation on the standard marked model, the formula reads
-`(W_N^*s)^an(z) = (-z)^(-k) s^an(w)`. This file does not define that operator.
+The quotient isogeny pulls the quotient's invariant differential back to $`du`.
+The composite with the marked comparison to $`E_w` pulls the standard differential
+back to $`-z^{-1} du`. Thus, if $`W_N^*` is defined by quotient-isogeny pullback and
+$`s^{an}` denotes evaluation on the standard marked model, the formula reads
+$`(W_N^*s)^{an}(z) = (-z)^{-k} s^{an}(w)`. This file does not define that operator.
 
 ## References
 
-* M. Fütterer, *Motivic p-adic L-functions for families of modular forms*, doctoral thesis,
-  Heidelberg, 2018, Chapter II §3.4, pp. 95–96, for the quotient-isogeny construction of `W_N`.
+* M. Fütterer, _Motivic p-adic L-functions for families of modular forms_, doctoral thesis,
+  Heidelberg, 2018, Chapter II §3.4, pp. 95–96, for the quotient-isogeny construction of $`W_N`.
 * The sign convention follows the unpublished note
-  *The quotient isogeny between point and multiplicative level structures* (2026).
+  _The quotient isogeny between point and multiplicative level structures_ (2026).
 -/
 
 public section
@@ -47,7 +50,7 @@ namespace UpperHalfPlane
 variable (N : ℕ) [NeZero N] (z : ℍ)
 
 /-- The composite of the quotient and the marked change of variables pulls the standard
-differential at `-1/(Nz)` back to `-z⁻¹ du`. -/
+differential at $`-1/(Nz)` back to $`-z^{-1} du`. -/
 theorem pullbackDifferential_variableChangeIsogeny_comp_quotientIsogeny_invariantDifferential :
     ((variableChangeIsogeny z.frickeVariableChange
         (z.frickeVariableChange_smul_weierstrassCurve_quotientPeriodPair N)).comp
@@ -57,9 +60,9 @@ theorem pullbackDifferential_variableChangeIsogeny_comp_quotientIsogeny_invarian
   simp [pullbackDifferential_variableChangeIsogeny_invariantDifferential]
 
 variable {N} in
-/-- On the quotient of `(E_z, 1/N)` with its multiplicative marking, a weight-`k` rule takes
-`(-z)^(-k)` times its value on `(E_{-1/(Nz)}, 1/N)`. With `W_N^*` defined by quotient-isogeny
-pullback, this reads `(W_N^*s)^an(z) = (-z)^(-k) s^an(-1/(Nz))`.
+/-- On the quotient of $`(E_z, 1/N)` with its multiplicative marking, a weight-{lean}`k` rule takes
+$`(-z)^{-k}` times its value on $`(E_{-1/(Nz)}, 1/N)`. With $`W_N^*` defined by quotient-isogeny
+pullback, this reads $`(W_N^*s)^{an}(z) = (-z)^{-k} s^{an}(-1/(Nz))`.
 The operator is not defined here. -/
 theorem apply_quotientMarkingExactOrder {k : ℤ} {s : exactOrder ℂ N → ℂ}
     (hs : TauCeti.WeierstrassCurve.HasWeight k s) :
@@ -71,9 +74,9 @@ theorem apply_quotientMarkingExactOrder {k : ℤ} {s : exactOrder ℂ N → ℂ}
 
 open scoped ModularForm in
 variable {N} in
-/-- For `N ≥ 1` and `k ∈ ℤ`, the value of a weight-`k` rule on the quotient of `(E_z, 1/N)`
-marked by the image of `exp(2πi/N)` under the multiplicative marking is `(-1)^k N` times
-the unnormalized Fricke slash of `τ ↦ s(E_τ, 1/N)` at `z`. -/
+/-- For $`N \ge 1` and $`k \in \mathbb{Z}`, the value of a weight-{lean}`k` rule on the quotient of
+$`(E_z, 1/N)` marked by the image of $`\exp(2\pi i/N)` under the multiplicative marking is
+$`(-1)^k N` times the unnormalized Fricke slash of $`\tau \mapsto s(E_{\tau}, 1/N)` at {lean}`z`. -/
 theorem apply_quotientMarkingExactOrder_eq_mul_slash_frickeGL {k : ℤ} {s : exactOrder ℂ N → ℂ}
     (hs : TauCeti.WeierstrassCurve.HasWeight k s) :
     s (z.quotientMarkingExactOrder N) = (-1 : ℂ) ^ k * N *

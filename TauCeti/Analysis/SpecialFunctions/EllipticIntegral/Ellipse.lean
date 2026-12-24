@@ -8,15 +8,17 @@ module
 public import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Legendre
 public import TauCeti.Analysis.Green.Examples.CurveArea.Ellipse
 
+set_option doc.verso true
+
 /-!
 # The perimeter of an ellipse
 
-The angular parametrization `ellipse a b t = a cos t + b sin t I` has length
-`4 * a * legendreEc (√(1 - b²/a²))` when `a` is its positive major semiaxis, and
-`4 * b * legendreEc (√(1 - a²/b²))` when `b` is.
-The length is the metric total variation, not merely an unevaluated speed integral.
-The formulas also allow a zero or negative minor semiaxis: reversing one axis does not
-change length, and a degenerate ellipse traverses its segment twice.
+The angular parametrization $`\operatorname{ellipse}(a, b, t) = a \cos t + b \sin t \cdot I` has
+length $`4 \cdot a \cdot \operatorname{legendreEc}(\sqrt{1 - b^2/a^2})` when $`a` is its positive
+major semiaxis, and $`4 \cdot b \cdot \operatorname{legendreEc}(\sqrt{1 - a^2/b^2})` when $`b` is.
+The length is the metric total variation, not merely an unevaluated speed integral. The formulas
+also allow a zero or negative minor semiaxis: reversing one axis does not change length, and a
+degenerate ellipse traverses its segment twice.
 
 The speed integral is evaluated by the incomplete second-kind integral, after a quarter-turn
 of the angular coordinate when the major axis is horizontal. Its quasi-periodicity gives the
@@ -24,11 +26,11 @@ full perimeter.
 
 ## References
 
-* B. C. Carlson, *Special Functions of Applied Mathematics*, Example 9.4-1.
-* Bastiaan J Braams, `lean-codes`, `Carlson/Elliptic/Applications.lean` at commit `2b8cba1`,
-  `Carlson.ellipse_perimeter` (Apache-2.0), proves the corresponding speed-integral formula
-  using Carlson's symmetric integrals. Here the direct Legendre integrals and metric
-  variation identify the length of the parametrized curve.
+* B. C. Carlson, _Special Functions of Applied Mathematics_, Example 9.4-1.
+* Bastiaan J Braams, lean-codes, file Carlson/Elliptic/Applications.lean at commit 2b8cba1, the
+  source's ellipse perimeter theorem in the namespace Carlson (Apache-2.0), proves the corresponding
+  speed-integral formula using Carlson's symmetric integrals. Here the direct Legendre integrals and
+  metric variation identify the length of the parametrized curve.
 -/
 
 public section
@@ -54,7 +56,7 @@ private theorem norm_deriv_ellipse_eq_legendreE_integrand {a b : ℝ}
     nlinarith [Real.sin_sq_add_cos_sq t]
   rw [hrad, Real.sqrt_mul (sq_nonneg a), Real.sqrt_sq ha.le]
 
-/-- The integrated speed of one angular traversal of an ellipse is `4aE(e)`.
+/-- The integrated speed of one angular traversal of an ellipse is $`4 a E(e)`.
 The major semiaxis is positive; the other axis may have either sign or vanish. -/
 theorem integral_norm_deriv_ellipse {a b : ℝ} (ha : 0 < a) (hba : b ^ 2 ≤ a ^ 2) :
     (∫ t in (0 : ℝ)..2 * π, ‖deriv (ellipse a b) t‖) =
@@ -81,8 +83,8 @@ theorem integral_norm_deriv_ellipse {a b : ℝ} (ha : 0 < a) (hba : b ^ 2 ≤ a 
   rw [sub_zero, hend, ← legendreEc_def]
   ring
 
-/-- The integrated speed of one angular traversal of an ellipse with major semiaxis `b` along
-the imaginary axis is `4bE(e)`. The other axis may have either sign or vanish. -/
+/-- The integrated speed of one angular traversal of an ellipse with major semiaxis {lean}`b` along
+the imaginary axis is $`4 b E(e)`. The other axis may have either sign or vanish. -/
 theorem integral_norm_deriv_ellipse_of_sq_le_sq {a b : ℝ} (hb : 0 < b) (hab : a ^ 2 ≤ b ^ 2) :
     (∫ t in (0 : ℝ)..2 * π, ‖deriv (ellipse a b) t‖) =
       4 * b * legendreEc (√(1 - a ^ 2 / b ^ 2)) := by
@@ -101,15 +103,15 @@ theorem integral_norm_deriv_ellipse_of_sq_le_sq {a b : ℝ} (hb : 0 < b) (hab : 
   rw [hend, legendreE_zero]
   ring
 
-/-- The perimeter of an ellipse, as metric total variation, is `4aE(e)`.
+/-- The perimeter of an ellipse, as metric total variation, is $`4 a E(e)`.
 This includes the circle and the twice-traversed segment when the minor axis is zero. -/
 theorem eVariationOn_ellipse {a b : ℝ} (ha : 0 < a) (hba : b ^ 2 ≤ a ^ 2) :
     eVariationOn (ellipse a b) (Icc 0 (2 * π)) =
       ENNReal.ofReal (4 * a * legendreEc (√(1 - b ^ 2 / a ^ 2))) := by
   rw [eVariationOn_ellipse_eq_ofReal_integral, integral_norm_deriv_ellipse ha hba]
 
-/-- The perimeter of an ellipse with major semiaxis `b` along the imaginary axis, as metric
-total variation, is `4bE(e)`. This includes the twice-traversed segment when `a = 0`. -/
+/-- The perimeter of an ellipse with major semiaxis {lean}`b` along the imaginary axis, as metric
+total variation, is $`4 b E(e)`. This includes the twice-traversed segment when $`a = 0`. -/
 theorem eVariationOn_ellipse_of_sq_le_sq {a b : ℝ} (hb : 0 < b) (hab : a ^ 2 ≤ b ^ 2) :
     eVariationOn (ellipse a b) (Icc 0 (2 * π)) =
       ENNReal.ofReal (4 * b * legendreEc (√(1 - a ^ 2 / b ^ 2))) := by

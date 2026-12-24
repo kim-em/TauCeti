@@ -11,44 +11,51 @@ public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpo
 public import TauCeti.Analysis.SpecialFunctions.Exponential
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithm of a product, and smoothness of the logarithm and real powers
 
-In a Banach algebra `A` with an isometric continuous functional calculus, `CFC.log` inverts the
-exponential: `log (exp a) = a` for self-adjoint `a` and `exp (log b) = b` for strictly positive
-`b`. Since the exponential turns sums of commuting elements into products, the logarithm turns
-products of commuting strictly positive elements into sums, `log (a * b) = log a + log b`. The
-scalar bound `Real.log x ≤ x - 1` lifts to the operator inequality `log a ≤ a - 1`, which needs
-no norm on `A`.
+In a Banach algebra $`A` with an isometric continuous functional calculus, {name}`CFC.log` inverts
+the exponential: $`\log(\exp a) = a` for self-adjoint $`a` and $`\exp(\log b) = b` for strictly
+positive $`b`. Since the exponential turns sums of commuting elements into products, the logarithm
+turns products of commuting strictly positive elements into sums,
+$`\log (a \cdot b) = \log a + \log b`. The scalar bound {forward_lean}`Real.log x ≤ x - 1` lifts to
+the operator inequality $`\log a \le a - 1`, which needs no norm on $`A`.
 
-If the derivative `TauCeti.expFDeriv 𝕂 a` of the exponential is invertible at a self-adjoint
-`a`, the inverse function theorem gives an analytic local inverse of `exp` near `exp a`, and the
-continuity of `CFC.log` identifies it with `CFC.log` on the strictly positive elements. Hence
-`CFC.log` is `C^n` on the strictly positive elements for every `n : ℕ∞ω`, including the analytic
-case `n = ω`: near each strictly positive element it agrees on them with a function that is
-analytic on a whole neighbourhood in `A`. The real powers `a ^ s = exp (s • log a)` and the square
-root inherit this smoothness. The same identity and the continuity of `CFC.log` make the real
-powers jointly continuous in the base and the exponent.
+If the derivative {name}`TauCeti.expFDeriv` applied to 𝕂 and $`a` of the exponential is invertible
+at a self-adjoint $`a`, the inverse function theorem gives an analytic local inverse of $`\exp` near
+$`\exp a`, and the continuity of {name}`CFC.log` identifies it with {name}`CFC.log` on the strictly
+positive elements. Hence {name}`CFC.log` is $`C^n` on the strictly positive elements for every $`n`
+in {lean}`WithTop ℕ∞`, including the analytic case $`n = \omega`: near each strictly positive
+element it agrees on them with a function that is analytic on a whole neighbourhood in $`A`. The
+real powers $`a^s = \exp(s \cdot \log a)` and the square root inherit this smoothness. The same
+identity and the continuity of {name}`CFC.log` make the real powers jointly continuous in the base
+and the exponent.
 
 The hypothesis on the derivative holds for matrices; see
-`TauCeti/Analysis/Matrix/Exponential/Log.lean`.
+{module -checked}`TauCeti.Analysis.Matrix.Exponential.Log`.
 
 ## Main results
 
-* `CFC.log_mul_of_commute`: `log (a * b) = log a + log b` for commuting strictly positive `a`
-  and `b`.
-* `CFC.mul_rpow_of_commute`: `(a * b) ^ s = a ^ s * b ^ s` for commuting strictly positive `a`
-  and `b`.
-* `CFC.rpow_eq_exp_smul_log`: `a ^ s = exp (s • log a)` for strictly positive `a`.
-* `CFC.continuousOn_rpow_prod`: `(a, s) ↦ a ^ s` is jointly continuous on the strictly positive
+* {forward}`CFC.log_mul_of_commute`: $`\log (a \cdot b) = \log a + \log b` for commuting strictly
+  positive $`a` and $`b`.
+* {forward}`CFC.mul_rpow_of_commute`: $`(a \cdot b)^s = a^s \cdot b^s` for commuting strictly
+  positive $`a` and $`b`.
+* {forward}`CFC.rpow_eq_exp_smul_log`: $`a^s = \exp(s \cdot \log a)` for strictly positive $`a`.
+* {forward}`CFC.continuousOn_rpow_prod`: $`(a, s) \mapsto a^s` is jointly continuous on the strictly
+  positive elements.
+* {forward}`CFC.contDiffWithinAt_log_exp`: if $`\operatorname{expFDeriv}(\mathbb{K}, a)` is
+  invertible at a self-adjoint $`a`, then {name}`CFC.log` is $`C^n` at $`\exp a` within the strictly
+  positive elements, for every $`n`.
+* {forward}`CFC.contDiffOn_log`, {forward}`CFC.contDiffOn_rpow`, {forward}`CFC.contDiffOn_sqrt`: if
+  $`\operatorname{expFDeriv}(\mathbb{K}, a)` is invertible at every self-adjoint $`a`, then
+  {name}`CFC.log`, every real power and the square root are $`C^n` on the strictly positive
   elements.
-* `CFC.contDiffWithinAt_log_exp`: if `expFDeriv 𝕂 a` is invertible at a self-adjoint `a`, then
-  `CFC.log` is `C^n` at `exp a` within the strictly positive elements, for every `n`.
-* `CFC.contDiffOn_log`, `CFC.contDiffOn_rpow`, `CFC.contDiffOn_sqrt`: if `expFDeriv 𝕂 a` is
-  invertible at every self-adjoint `a`, then `CFC.log`, every real power and the square root are
-  `C^n` on the strictly positive elements.
-* `TauCeti.cfc_log_le_sub_one`: `cfc Real.log a ≤ a - 1` for strictly positive `a`.
+* {forward}`TauCeti.cfc_log_le_sub_one`: $`\operatorname{cfc}(\log, a) \le a - 1` for strictly
+  positive $`a`.
 -/
 
 public section
@@ -117,9 +124,10 @@ variable {A : Type*} [NormedRing A] [StarRing A] [NormedAlgebra ℝ A] [Complete
   [IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [ContinuousStar A] [PartialOrder A]
   [StarOrderedRing A] [NonnegSpectrumClass ℝ A]
 
-/-- **Real powers are jointly continuous** in the base and the exponent: `(a, s) ↦ a ^ s` is
+/-- *Real powers are jointly continuous* in the base and the exponent: $`(a, s) \mapsto a^s` is
 continuous on the pairs whose base is strictly positive. For a fixed exponent this is
-`CFC.continuousOn_rpow`. -/
+{name (scope := "Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric")}`CFC.continuousOn_rpow`.
+-/
 theorem continuousOn_rpow_prod :
     ContinuousOn (fun p : A × ℝ ↦ p.1 ^ p.2) ({a : A | IsStrictlyPositive a} ×ˢ Set.univ) := by
   have hexp : Continuous (exp : A → A) :=
@@ -140,9 +148,9 @@ variable {𝕂 A : Type*} [RCLike 𝕂] [NormedRing A] [StarRing A] [NormedAlgeb
   [NormedAlgebra 𝕂 A] [CompleteSpace A] [IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
   [ContinuousStar A] [PartialOrder A] [StarOrderedRing A]
 
-/-- If the derivative of the exponential is invertible at a self-adjoint `a`, then `CFC.log` is
-`C^n` at `exp a` within the strictly positive elements: near `exp a` it agrees on them with the
-analytic local inverse of `exp`. -/
+/-- If the derivative of the exponential is invertible at a self-adjoint {lean}`a`, then
+{name}`CFC.log` is $`C^n` at {lean}`exp a` within the strictly positive elements: near {lean}`exp a`
+it agrees on them with the analytic local inverse of {name}`exp`. -/
 theorem contDiffWithinAt_log_exp {a : A} (ha : IsSelfAdjoint a)
     (hda : IsUnit (TauCeti.expFDeriv 𝕂 a)) {n : ℕ∞ω} :
     ContDiffWithinAt 𝕂 n log {b : A | IsStrictlyPositive b} (exp a) := by
@@ -174,14 +182,14 @@ theorem contDiffWithinAt_log_exp {a : A} (ha : IsSelfAdjoint a)
     exact (hexp.localInverse_apply_image hderiv hω).symm
 
 /-- If the derivative of the exponential is invertible at every self-adjoint element, then
-`CFC.log` is `C^n` on the strictly positive elements. -/
+{name}`CFC.log` is $`C^n` on the strictly positive elements. -/
 theorem contDiffOn_log (hda : ∀ a : A, IsSelfAdjoint a → IsUnit (TauCeti.expFDeriv 𝕂 a))
     {n : ℕ∞ω} : ContDiffOn 𝕂 n log {b : A | IsStrictlyPositive b} := fun b hb ↦ by
   have h := contDiffWithinAt_log_exp (n := n) (IsSelfAdjoint.log (a := b)) (hda _ .log)
   rwa [exp_log b hb] at h
 
 /-- If the derivative of the exponential is invertible at every self-adjoint element, then every
-real power `a ↦ a ^ s` is `C^n` on the strictly positive elements. -/
+real power $`a \mapsto a^s` is $`C^n` on the strictly positive elements. -/
 theorem contDiffOn_rpow (hda : ∀ a : A, IsSelfAdjoint a → IsUnit (TauCeti.expFDeriv 𝕂 a))
     (s : ℝ) {n : ℕ∞ω} : ContDiffOn 𝕂 n (fun a : A ↦ a ^ s) {b : A | IsStrictlyPositive b} := by
   have hexp : ContDiff 𝕂 n (exp : A → A) :=
@@ -190,7 +198,7 @@ theorem contDiffOn_rpow (hda : ∀ a : A, IsSelfAdjoint a → IsUnit (TauCeti.ex
     rpow_eq_exp_smul_log b s hb
 
 /-- If the derivative of the exponential is invertible at every self-adjoint element, then the
-square root is `C^n` on the strictly positive elements. -/
+square root is $`C^n` on the strictly positive elements. -/
 theorem contDiffOn_sqrt (hda : ∀ a : A, IsSelfAdjoint a → IsUnit (TauCeti.expFDeriv 𝕂 a))
     {n : ℕ∞ω} : ContDiffOn 𝕂 n (sqrt : A → A) {b : A | IsStrictlyPositive b} :=
   (contDiffOn_rpow hda (1 / 2)).congr fun _ _ ↦ sqrt_eq_rpow
@@ -205,8 +213,8 @@ variable {A : Type*} [Ring A] [StarRing A] [Algebra ℝ A] [TopologicalSpace A]
   [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [PartialOrder A] [StarOrderedRing A]
   [NonnegSpectrumClass ℝ A]
 
-/-- The logarithm of a strictly positive element `a` is at most `a - 1`: the operator form of
-`Real.log x ≤ x - 1` for `x > 0`. -/
+/-- The logarithm of a strictly positive element {lean}`a` is at most $`a - 1`: the operator form of
+{forward_lean}`Real.log x ≤ x - 1` for $`x > 0`. -/
 theorem cfc_log_le_sub_one (a : A) (ha : IsStrictlyPositive a := by cfc_tac) :
     cfc Real.log a ≤ a - 1 :=
   calc

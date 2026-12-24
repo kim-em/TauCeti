@@ -14,66 +14,86 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Topology.Algebra.Module.Cardinality
 import TauCeti.Algebra.Module.ZLattice.Basic
 import TauCeti.LinearAlgebra.Complex.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Period pairs and removable singularities along a period lattice
 
-Every full lattice in `ℂ` is the lattice of a period pair
-(`Submodule.exists_periodPair_lattice_eq_of_isZLattice`); as an additive subgroup it consists of
-the integer combinations of the two periods (`AddSubgroup.exists_periodPair_mem_iff_of_isZLattice`).
-In particular every subgroup lying between the lattices of two period pairs is itself the lattice
-of a period pair (`Submodule.exists_periodPair_lattice_eq_of_le_of_le`).
+Every full lattice in $`\mathbb{C}` is the lattice of a period pair
+({forward}`Submodule.exists_periodPair_lattice_eq_of_isZLattice`); as an additive subgroup it
+consists of the integer combinations of the two periods
+({forward}`AddSubgroup.exists_periodPair_mem_iff_of_isZLattice`). In particular every subgroup lying
+between the lattices of two period pairs is itself the lattice of a period pair
+({forward}`Submodule.exists_periodPair_lattice_eq_of_le_of_le`).
 
-Elementary analytic facts about functions that are only controlled off the lattice `L.lattice` of
-a period pair `L`:
+Elementary analytic facts about functions that are only controlled off the lattice
+{name}`PeriodPair.lattice` of a period pair $`L`:
 
-* `PeriodPair.countable_lattice`, `PeriodPair.eventually_notMem_lattice`: the lattice is countable
-  and avoided by a punctured neighbourhood of every point;
-* `PeriodPair.eq_of_eqOn_compl_lattice`, `PeriodPair.eq_of_eqOn_add_notMem_lattice`: continuous
-  functions that agree off the lattice, or off a translate of it, are equal;
-* `PeriodPair.differentiable_of_periodic`: a lattice-periodic function that is differentiable at
-  `0` and off the lattice is entire;
-* `PeriodPair.exists_eqOn_const_of_periodic`: a lattice-periodic function, analytic off the lattice
-  and meromorphic at `0` without a pole there, is constant off the lattice (Liouville).
+* {forward}`PeriodPair.countable_lattice`, {forward}`PeriodPair.eventually_notMem_lattice`: the
+  lattice is countable and avoided by a punctured neighbourhood of every point;
+* {forward}`PeriodPair.eq_of_eqOn_compl_lattice`,
+  {forward}`PeriodPair.eq_of_eqOn_add_notMem_lattice`: continuous functions that agree off the
+  lattice, or off a translate of it, are equal;
+* {forward}`PeriodPair.differentiable_of_periodic`: a lattice-periodic function that is
+  differentiable at $`0` and off the lattice is entire;
+* {forward}`PeriodPair.exists_eqOn_const_of_periodic`: a lattice-periodic function, analytic off the
+  lattice and meromorphic at $`0` without a pole there, is constant off the lattice (Liouville).
 
-The lattice is stable under integer multiples (`PeriodPair.intCast_mul_mem_lattice`), and the
-coordinates of `m ω₁ + n ω₂` in `PeriodPair.latticeBasis` are `m` and `n`
-(`PeriodPair.latticeBasis_repr_eq`), and its covolume is `|Im (conj ω₁ * ω₂)|`
-(`PeriodPair.covolume_lattice`).
+The lattice is stable under integer multiples ({forward}`PeriodPair.intCast_mul_mem_lattice`), and
+the coordinates of $`m \omega_1 + n \omega_2` in {name}`PeriodPair.latticeBasis` are $`m` and $`n`
+({forward}`PeriodPair.latticeBasis_repr_eq`), and its covolume is
+$`|\operatorname{Im}(\operatorname{conj}(\omega_1) \omega_2)|`
+({forward}`PeriodPair.covolume_lattice`).
 
-At positive level `N`, the division point `(m ω₁ + n ω₂) / N` lies in the lattice exactly when
-`m` and `n` vanish modulo `N` (`PeriodPair.div_mem_lattice_iff_intCast_eq_zero`); for a residue
-pair `a : (ℤ/Nℤ)²` this says that its division point is a period only for `a = 0`
-(`PeriodPair.val_mul_ω₁_add_val_mul_ω₂_div_mem_lattice_iff`); at level `2`, `(m ω₁ + n ω₂) / 2` is
-a period exactly when `m` and `n` are even (`PeriodPair.div_two_mem_lattice_iff`). At level two
-this also shows that `ℂ / Λ` has exactly three points of order two: given three distinct ones `t`,
-`t'`, `t - t'`, every half-period is congruent to `0`, `t`, `t'` or `t - t'`
-(`PeriodPair.mem_lattice_or_sub_mem_lattice_of_two_mul_mem`), and every point `t` has a point
-of order two not congruent to it (`PeriodPair.exists_notMem_two_mul_mem_sub_notMem`). More
-generally, every `N`-torsion
-point is congruent to one of the `N²` points `(a ω₁ + b ω₂) / N` with `a, b : Fin N`
-(`PeriodPair.exists_fin_sub_mem_of_natCast_mul_mem`).
+At positive level $`N`, the division point $`(m \omega_1 + n \omega_2) / N` lies in the lattice
+exactly when $`m` and $`n` vanish modulo $`N`
+({forward}`PeriodPair.div_mem_lattice_iff_intCast_eq_zero`); for a residue pair
+$`a \in (\mathbb{Z}/N\mathbb{Z})^2` this says that its division point is a period only for $`a = 0`
+({forward}`PeriodPair.val_mul_ω₁_add_val_mul_ω₂_div_mem_lattice_iff`); at level $`2`,
+$`(m \omega_1 + n \omega_2) / 2` is a period exactly when $`m` and $`n` are even
+({forward}`PeriodPair.div_two_mem_lattice_iff`). At level two this also shows that
+$`\mathbb{C} / \Lambda` has exactly three points of order two: given three distinct ones $`t`,
+$`t'`, $`t - t'`, every half-period is congruent to $`0`, $`t`, $`t'` or $`t - t'`
+({forward}`PeriodPair.mem_lattice_or_sub_mem_lattice_of_two_mul_mem`), and every point $`t` has a
+point of order two not congruent to it ({forward}`PeriodPair.exists_notMem_two_mul_mem_sub_notMem`).
+More generally, every $`N`-torsion point is congruent to one of the $`N^2` points
+$`(a \omega_1 + b \omega_2) / N` with $`a, b \in \operatorname{Fin}(N)`
+({forward}`PeriodPair.exists_fin_sub_mem_of_natCast_mul_mem`).
 
-A nonzero real number `x` and a non-real `w` form the period pair `PeriodPair.ofReal x w`, whose
-lattice is `ℤ x ⊕ ℤ w` (`PeriodPair.lattice_ofReal`).
+A nonzero real number $`x` and a non-real $`w` form the period pair
+{forward_lean}`PeriodPair.ofReal x w`, whose lattice is $`\mathbb{Z} x \oplus \mathbb{Z} w`
+({forward}`PeriodPair.lattice_ofReal`).
 
-The complex conjugate of a period pair `(ω₁, ω₂)` is the period pair `(conj ω₁, conj ω₂)`
-(`PeriodPair.instInvolutiveStar`), whose lattice is the complex conjugate `conj Λ` of the
-lattice `Λ` (`PeriodPair.mem_lattice_star_iff`) and has the same covolume
-(`PeriodPair.covolume_lattice_star`). Reindexing the absolutely convergent lattice sums along
-`l ↦ conj l` gives `G_k(conj Λ) = conj G_k(Λ)` (`PeriodPair.G_star`), so
-`g₂(conj Λ) = conj g₂(Λ)` and `g₃(conj Λ) = conj g₃(Λ)`; the same reindexing gives
-`℘_{conj Λ}(conj z) = conj ℘_Λ(z)` (`PeriodPair.weierstrassP_star`). Complex conjugation
-preserves the lattice as soon as it maps `ω₁` and `ω₂` into it
-(`PeriodPair.conj_mem_lattice_of_conj_mem`), and then `℘` commutes with it:
-`℘(conj z) = conj ℘(z)` (`PeriodPair.weierstrassP_conj`).
+The complex conjugate of a period pair $`(\omega_1, \omega_2)` is the period pair
+$`(\operatorname{conj}(\omega_1), \operatorname{conj}(\omega_2))`
+({forward}`PeriodPair.instInvolutiveStar`), whose lattice is the complex conjugate
+$`\operatorname{conj}(\Lambda)` of the lattice $`\Lambda`
+({forward}`PeriodPair.mem_lattice_star_iff`) and has the same covolume
+({forward}`PeriodPair.covolume_lattice_star`). Reindexing the absolutely convergent lattice sums
+along $`l \mapsto \operatorname{conj}(l)` gives
+$`G_k(\operatorname{conj}(\Lambda)) = \operatorname{conj}(G_k(\Lambda))`
+({forward}`PeriodPair.G_star`), so
+$`g_2(\operatorname{conj}(\Lambda)) = \operatorname{conj}(g_2(\Lambda))` and
+$`g_3(\operatorname{conj}(\Lambda)) = \operatorname{conj}(g_3(\Lambda))`; the same reindexing gives
+$`\wp_{\operatorname{conj}(\Lambda)}(\operatorname{conj}(z)) = \operatorname{conj}(\wp_\Lambda(z))`
+({forward}`PeriodPair.weierstrassP_star`). Complex conjugation preserves the lattice as soon as it
+maps $`\omega_1` and $`\omega_2` into it ({forward}`PeriodPair.conj_mem_lattice_of_conj_mem`), and
+then {forward_lean}`℘` commutes with it:
+$`\wp(\operatorname{conj}(z)) = \operatorname{conj}(\wp(z))`
+({forward}`PeriodPair.weierstrassP_conj`).
 
 ## Provenance
 
-`PeriodPair.eq_of_eqOn_compl_lattice` is adapted from `PeriodPair.eq_of_eq_off_lattice` (file
-`src/Lib/CM/Sigma/Basic.lean`) in grh-lean (https://github.com/lsernau/grh-lean, commit `72fead1`,
-Apache 2.0, Copyright 2026 Anthropic, PBC). There the functions are entire and agree off a
-translate of the lattice; here they are continuous and agree off the lattice itself.
+{forward}`PeriodPair.eq_of_eqOn_compl_lattice` is adapted from the source's lemma for functions
+agreeing off a translate of the lattice (file [src/Lib/CM/Sigma/Basic.lean][Basic]) in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC). There the functions are entire and agree off a translate of the lattice; here they
+are continuous and agree off the lattice itself.
+
+[Basic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Sigma/Basic.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -83,8 +103,8 @@ open scoped ComplexConjugate Topology
 
 namespace Submodule
 
-/-- Every full lattice in `ℂ` is the lattice of a period pair: a `ℤ`-basis of the lattice is an
-`ℝ`-basis of `ℂ`. -/
+/-- Every full lattice in $`\mathbb{C}` is the lattice of a period pair: a $`\mathbb{Z}`-basis of
+the lattice is an $`\mathbb{R}`-basis of $`\mathbb{C}`. -/
 theorem exists_periodPair_lattice_eq_of_isZLattice (Λ : Submodule ℤ ℂ) [DiscreteTopology Λ]
     [IsZLattice ℝ Λ] : ∃ L : PeriodPair, L.lattice = Λ := by
   let b := Module.finBasisOfFinrankEq ℤ Λ
@@ -99,9 +119,9 @@ theorem exists_periodPair_lattice_eq_of_isZLattice (Λ : Submodule ℤ ℂ) [Dis
     ext z
     simp [b', Fin.exists_fin_two, eq_comm]
 
-/-- **Overlattices are lattices.** A subgroup `Λ ⊆ ℂ` lying between the lattices of two period
-pairs is the lattice of a period pair: it is discrete as a subgroup of the larger lattice, and of
-full rank as it contains the smaller one. -/
+/-- *Overlattices are lattices.* A subgroup $`\Lambda \subseteq \mathbb{C}` lying between the
+lattices of two period pairs is the lattice of a period pair: it is discrete as a subgroup of the
+larger lattice, and of full rank as it contains the smaller one. -/
 theorem exists_periodPair_lattice_eq_of_le_of_le {Λ : Submodule ℤ ℂ} {L L' : PeriodPair}
     (hL : L.lattice ≤ Λ) (hL' : Λ ≤ L'.lattice) : ∃ M : PeriodPair, M.lattice = Λ := by
   have : DiscreteTopology Λ :=
@@ -113,8 +133,9 @@ end Submodule
 
 namespace AddSubgroup
 
-/-- Every full lattice `Λ ⊆ ℂ` consists of the integer combinations `m ω₁ + n ω₂` of the periods
-of some period pair (`Submodule.exists_periodPair_lattice_eq_of_isZLattice`). -/
+/-- Every full lattice $`\Lambda \subseteq \mathbb{C}` consists of the integer combinations
+$`m \omega_1 + n \omega_2` of the periods of some period pair
+({name}`Submodule.exists_periodPair_lattice_eq_of_isZLattice`). -/
 theorem exists_periodPair_mem_iff_of_isZLattice (Λ : AddSubgroup ℂ) [DiscreteTopology Λ]
     [IsZLattice ℝ Λ.toIntSubmodule] :
     ∃ L : PeriodPair, ∀ x, x ∈ Λ ↔ ∃ m n : ℤ, m * L.ω₁ + n * L.ω₂ = x := by
@@ -143,12 +164,13 @@ lemma eq_of_eqOn_compl_lattice {f g : ℂ → ℂ} (hf : Continuous f) (hg : Con
     (h : Set.EqOn f g (L.lattice : Set ℂ)ᶜ) : f = g :=
   hf.ext_on (L.countable_lattice.dense_compl ℝ) hg h
 
-/-- Two continuous functions that agree off the translate `Λ - t` of the lattice are equal. -/
+/-- Two continuous functions that agree off the translate $`\Lambda - t` of the lattice are equal.
+-/
 lemma eq_of_eqOn_add_notMem_lattice (t : ℂ) {f g : ℂ → ℂ} (hf : Continuous f)
     (hg : Continuous g) (h : Set.EqOn f g {w | w + t ∉ L.lattice}) : f = g :=
   hf.ext_on ((L.countable_lattice.preimage (add_left_injective t)).dense_compl ℝ) hg h
 
-/-- A function that is periodic under every lattice vector, differentiable at `0` and
+/-- A function that is periodic under every lattice vector, differentiable at $`0` and
 differentiable off the lattice is differentiable everywhere. -/
 lemma differentiable_of_periodic {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {H : ℂ → E} (hper : ∀ w ∈ L.lattice, Function.Periodic H w)
@@ -162,10 +184,11 @@ lemma differentiable_of_periodic {E : Type*} [NormedAddCommGroup E] [NormedSpace
     exact differentiableAt_comp_sub_const.mpr (by simpa using h₀)
   · exact hoff x hx
 
-/-- A function into a complex normed space that is periodic and analytic off the period lattice
-is constant there if its meromorphic germ at zero has nonnegative order. Compare
-`PeriodPair.IsEllipticFunction.exists_eventuallyEq_const`, for scalar functions that are
-meromorphic and periodic everywhere. Adapted from Tau Ceti PR #50388 by sqrt-of-2. -/
+/-- A function into a complex normed space that is periodic and analytic off the period lattice is
+constant there if its meromorphic germ at zero has nonnegative order. Compare
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Elliptic.Liouville")}`PeriodPair.IsEllipticFunction.exists_eventuallyEq_const`,
+for scalar functions that are meromorphic and periodic everywhere. Adapted from Tau Ceti PR #50388
+by sqrt-of-2. -/
 theorem exists_eqOn_const_of_periodic {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f : ℂ → E}
     (ha : AnalyticOnNhd ℂ f (L.lattice : Set ℂ)ᶜ) (h₀ : MeromorphicAt f 0)
@@ -201,7 +224,8 @@ theorem exists_eqOn_const_of_periodic {E : Type*} [NormedAddCommGroup E] [Normed
 lemma intCast_mul_mem_lattice (n : ℤ) {z : ℂ} (hz : z ∈ L.lattice) : (n : ℂ) * z ∈ L.lattice := by
   simpa [zsmul_eq_mul] using zsmul_mem hz n
 
-/-- The coordinates of `m ω₁ + n ω₂` in the basis `ω₁, ω₂` of the lattice are `m` and `n`. -/
+/-- The coordinates of $`m \omega_1 + n \omega_2` in the basis $`\omega_1, \omega_2` of the lattice
+are {lean}`m` and {lean}`n`. -/
 lemma latticeBasis_repr_eq {L : PeriodPair} {m n : ℤ} {x : L.lattice}
     (hx : (m : ℂ) * L.ω₁ + n * L.ω₂ = x) :
     L.latticeBasis.repr x 0 = m ∧ L.latticeBasis.repr x 1 = n := by
@@ -211,13 +235,14 @@ lemma latticeBasis_repr_eq {L : PeriodPair} {m n : ℤ} {x : L.lattice}
   subst this
   simp
 
-/-- The covolume of the lattice of a period pair is `|Im (conj ω₁ * ω₂)|`, the area of the
-parallelogram spanned by `ω₁` and `ω₂`. -/
+/-- The covolume of the lattice of a period pair is
+$`|\operatorname{Im}(\operatorname{conj}(\omega_1) \omega_2)|`, the area of the parallelogram
+spanned by {name}`ω₁` and {name}`ω₂`. -/
 lemma covolume_lattice : ZLattice.covolume L.lattice = |(conj L.ω₁ * L.ω₂).im| := by
   simpa using ZLattice.covolume_eq_abs_im L.lattice L.latticeBasis
 
-/-- If both integer coordinates vanish modulo `N`, their division point lies in the period
-lattice. At `N = 0` the quotient is zero by Lean's division-by-zero convention. -/
+/-- If both integer coordinates vanish modulo {lean}`N`, their division point lies in the period
+lattice. At $`N = 0` the quotient is zero by Lean's division-by-zero convention. -/
 theorem div_mem_lattice_of_intCast_eq_zero {N : ℕ} {m n : ℤ}
     (hm : (m : ZMod N) = 0) (hn : (n : ZMod N) = 0) :
     (m * L.ω₁ + n * L.ω₂) / N ∈ L.lattice := by
@@ -232,8 +257,8 @@ theorem div_mem_lattice_of_intCast_eq_zero {N : ℕ} {m n : ℤ}
   simp only [zsmul_eq_mul]
   ring
 
-/-- At positive level, a division point `(m ω₁ + n ω₂) / N` lies in the period lattice exactly
-when both integer coordinates vanish modulo `N`. -/
+/-- At positive level, a division point $`(m \omega_1 + n \omega_2) / N` lies in the period lattice
+exactly when both integer coordinates vanish modulo {lean}`N`. -/
 @[simp]
 theorem div_mem_lattice_iff_intCast_eq_zero {N : ℕ} [NeZero N] {m n : ℤ} :
     (m * L.ω₁ + n * L.ω₂) / N ∈ L.lattice ↔ (m : ZMod N) = 0 ∧ (n : ZMod N) = 0 := by
@@ -248,25 +273,26 @@ theorem div_mem_lattice_iff_intCast_eq_zero {N : ℕ} [NeZero N] {m n : ℤ} :
   simp only [ZMod.intCast_zmod_eq_zero_iff_dvd]
   exact ⟨hm, hn⟩
 
-/-- At positive level, the division point `(a₀.val ω₁ + a₁.val ω₂) / N` of a residue pair
-`a : (ℤ/Nℤ)²` lies in the period lattice exactly when `a = 0`. -/
+/-- At positive level, the division point
+$`(\operatorname{val}(a_0) \omega_1 + \operatorname{val}(a_1) \omega_2) / N` of a residue pair
+$`a \in (\mathbb{Z}/N\mathbb{Z})^2` lies in the period lattice exactly when $`a = 0`. -/
 theorem val_mul_ω₁_add_val_mul_ω₂_div_mem_lattice_iff {N : ℕ} [NeZero N] (a : Fin 2 → ZMod N) :
     ((a 0).val * L.ω₁ + (a 1).val * L.ω₂) / N ∈ L.lattice ↔ a = 0 := by
   have h := L.div_mem_lattice_iff_intCast_eq_zero (N := N) (m := (a 0).val) (n := (a 1).val)
   simp only [Int.cast_natCast, ZMod.natCast_zmod_val] at h
   rw [h, funext_iff, Fin.forall_fin_two, Pi.zero_apply, Pi.zero_apply]
 
-/-- The division point `(m ω₁ + n ω₂) / 2` lies in the period lattice exactly when `m` and `n` are
-even. -/
+/-- The division point $`(m \omega_1 + n \omega_2) / 2` lies in the period lattice exactly when
+{lean}`m` and {lean}`n` are even. -/
 @[simp]
 theorem div_two_mem_lattice_iff (m n : ℤ) :
     (m * L.ω₁ + n * L.ω₂) / 2 ∈ L.lattice ↔ Even m ∧ Even n := by
   simpa [ZMod.intCast_zmod_eq_zero_iff_dvd, even_iff_two_dvd] using
     L.div_mem_lattice_iff_intCast_eq_zero (N := 2) (m := m) (n := n)
 
-/-- **The points of order two of `ℂ / Λ`.** If `t`, `t'` and `t - t'` are half-periods outside
-the lattice, every half-period `x` is congruent modulo the lattice to `0`, `t`, `t'` or
-`t - t'`. -/
+/-- *The points of order two of $`\mathbb{C} / \Lambda`.* If {lean}`t`, {lean}`t'` and $`t - t'` are
+half-periods outside the lattice, every half-period {lean}`x` is congruent modulo the lattice to
+$`0`, {lean}`t`, {lean}`t'` or $`t - t'`. -/
 theorem mem_lattice_or_sub_mem_lattice_of_two_mul_mem {x t t' : ℂ} (hx : 2 * x ∈ L.lattice)
     (ht : 2 * t ∈ L.lattice) (ht' : 2 * t' ∈ L.lattice) (h₁ : t ∉ L.lattice)
     (h₂ : t' ∉ L.lattice) (h₃ : t - t' ∉ L.lattice) :
@@ -292,9 +318,10 @@ theorem mem_lattice_or_sub_mem_lattice_of_two_mul_mem {x t t' : ℂ} (hx : 2 * x
   simp only [imp_iff_not_or]
   decide
 
-/-- **A point of order two avoiding a given class.** For every `t ∈ ℂ` there is a point `u` of
-order two of `ℂ / Λ` (`u ∉ Λ`, `2 u ∈ Λ`) with `u - t ∉ Λ`: one of `ω₁ / 2` and `ω₂ / 2` works,
-since they are not congruent to each other. -/
+/-- *A point of order two avoiding a given class.* For every $`t \in \mathbb{C}` there is a point
+$`u` of order two of $`\mathbb{C} / \Lambda` ($`u \notin \Lambda`, $`2 u \in \Lambda`) with
+$`u - t \notin \Lambda`: one of $`\omega_1 / 2` and $`\omega_2 / 2` works, since they are not
+congruent to each other. -/
 theorem exists_notMem_two_mul_mem_sub_notMem (t : ℂ) :
     ∃ u, u ∉ L.lattice ∧ 2 * u ∈ L.lattice ∧ u - t ∉ L.lattice := by
   by_cases h : L.ω₁ / 2 - t ∈ L.lattice
@@ -307,9 +334,9 @@ theorem exists_notMem_two_mul_mem_sub_notMem (t : ℂ) :
   · exact ⟨L.ω₁ / 2, L.ω₁_div_two_notMem_lattice,
       by simpa [mul_div_cancel₀] using L.ω₁_mem_lattice, h⟩
 
-/-- Every `N`-torsion point `t` (`(N : ℂ) * t ∈ L.lattice`, `N ≠ 0`) is congruent modulo
-`L.lattice` to one of the `N²` representatives `(a : ℕ) * (L.ω₁ / N) + (b : ℕ) * (L.ω₂ / N)` for
-`a, b : Fin N`. -/
+/-- Every {lean}`N`-torsion point {lean}`t` ({lean}`(N : ℂ) * t ∈ L.lattice`, $`N \ne 0`) is
+congruent modulo {lean}`L.lattice` to one of the $`N^2` representatives
+$`a \cdot (\omega_1 / N) + b \cdot (\omega_2 / N)` for $`a, b \in \operatorname{Fin}(N)`. -/
 theorem exists_fin_sub_mem_of_natCast_mul_mem {N : ℕ} (hN : N ≠ 0)
     {t : ℂ} (ht : (N : ℂ) * t ∈ L.lattice) :
     ∃ p : Fin N × Fin N,
@@ -332,7 +359,8 @@ theorem exists_fin_sub_mem_of_natCast_mul_mem {N : ℕ} (hN : N ≠ 0)
 
 /-! ### Period pairs with a real period -/
 
-/-- The period pair `(x, w)` of a nonzero real number `x` and a non-real complex number `w`. -/
+/-- The period pair $`(x, w)` of a nonzero real number {lean}`x` and a non-real complex number
+{lean}`w`. -/
 def ofReal (x : ℝ) (w : ℂ) (hx : x ≠ 0) (hw : w.im ≠ 0) : PeriodPair where
   ω₁ := x
   ω₂ := w
@@ -344,14 +372,14 @@ def ofReal (x : ℝ) (w : ℂ) (hx : x ≠ 0) (hw : w.im ≠ 0) : PeriodPair whe
 @[simp] lemma ofReal_ω₂ (x : ℝ) (w : ℂ) (hx : x ≠ 0) (hw : w.im ≠ 0) :
     (ofReal x w hx hw).ω₂ = w := (rfl)
 
-/-- The lattice of `PeriodPair.ofReal x w` is `ℤ x ⊕ ℤ w`. -/
+/-- The lattice of {lean}`PeriodPair.ofReal x w` is $`\mathbb{Z} x \oplus \mathbb{Z} w`. -/
 lemma lattice_ofReal (x : ℝ) (w : ℂ) (hx : x ≠ 0) (hw : w.im ≠ 0) :
     (ofReal x w hx hw).lattice = Submodule.span ℤ {(x : ℂ), w} := (rfl)
 
 /-! ### Complex conjugation -/
 
-/-- The **complex conjugate** `(conj ω₁, conj ω₂)` of a period pair. Its lattice is the complex
-conjugate of the lattice (`PeriodPair.mem_lattice_star_iff`). -/
+/-- The *complex conjugate* {lean}`(conj ω₁, conj ω₂)` of a period pair. Its lattice is the complex
+conjugate of the lattice ({forward}`PeriodPair.mem_lattice_star_iff`). -/
 instance instInvolutiveStar : InvolutiveStar PeriodPair where
   star L :=
     { ω₁ := conj L.ω₁
@@ -375,7 +403,8 @@ variable {L} in
   simp
 
 variable {L} in
-/-- If complex conjugation maps `ω₁` and `ω₂` into the lattice, it preserves the lattice. -/
+/-- If complex conjugation maps {name}`ω₁` and {name}`ω₂` into the lattice, it preserves the
+lattice. -/
 theorem conj_mem_lattice_of_conj_mem (h₁ : conj L.ω₁ ∈ L.lattice) (h₂ : conj L.ω₂ ∈ L.lattice)
     {z : ℂ} (hz : z ∈ L.lattice) : conj z ∈ L.lattice := by
   obtain ⟨m, n, rfl⟩ := mem_lattice.mp hz
@@ -388,7 +417,7 @@ same area with the opposite orientation. -/
   rw [covolume_lattice, covolume_lattice, ← abs_neg, ← Complex.conj_im, map_mul]
   simp
 
-/-- Complex conjugation gives an equivalence `L.lattice ≃ (star L).lattice`. -/
+/-- Complex conjugation gives an equivalence {lean}`L.lattice ≃ (star L).lattice`. -/
 def latticeStarEquiv : L.lattice ≃ (star L).lattice :=
   Complex.conjAe.toEquiv.subtypeEquiv fun z ↦ by simp [mem_lattice_star_iff]
 
@@ -401,27 +430,28 @@ theorem coe_latticeStarEquiv_symm (l : (star L).lattice) :
     (L.latticeStarEquiv.symm l : ℂ) = conj (l : ℂ) := by rfl
 
 /-- The lattice sums of the conjugate lattice are the conjugates of the lattice sums:
-`G_k(conj Λ) = conj G_k(Λ)`. -/
+$`G_k(\operatorname{conj}(\Lambda)) = \operatorname{conj}(G_k(\Lambda))`. -/
 @[simp] lemma G_star (n : ℕ) : (star L).G n = conj (L.G n) := by
   rw [G, G, ← L.latticeStarEquiv.tsum_eq, Complex.conj_tsum]
   simp
 
-/-- The invariant `g₂` of the conjugate lattice is the conjugate of `g₂`. -/
+/-- The invariant {name}`g₂` of the conjugate lattice is the conjugate of {name}`g₂`. -/
 @[simp] lemma g₂_star : (star L).g₂ = conj L.g₂ := by
   simp [g₂, G_star, map_ofNat]
 
-/-- The invariant `g₃` of the conjugate lattice is the conjugate of `g₃`. -/
+/-- The invariant {name}`g₃` of the conjugate lattice is the conjugate of {name}`g₃`. -/
 @[simp] lemma g₃_star : (star L).g₃ = conj L.g₃ := by
   simp [g₃, G_star, map_ofNat]
 
 /-- The Weierstrass function of the conjugate lattice is conjugate to that of the lattice:
-`℘_{conj Λ}(conj z) = conj ℘_Λ(z)`. -/
+$`\wp_{\operatorname{conj}(\Lambda)}(\operatorname{conj}(z)) = \operatorname{conj}(\wp_\Lambda(z))`.
+-/
 @[simp] lemma weierstrassP_star (z : ℂ) : ℘[star L] (conj z) = conj (℘[L] z) := by
   rw [weierstrassP, weierstrassP, ← L.latticeStarEquiv.tsum_eq, Complex.conj_tsum]
   simp
 
-/-- **`℘` of a conjugation-stable lattice commutes with complex conjugation**:
-`℘(conj z) = conj ℘(z)`. -/
+/-- *{forward_lean}`℘` of a conjugation-stable lattice commutes with complex conjugation*:
+$`\wp(\operatorname{conj}(z)) = \operatorname{conj}(\wp(z))`. -/
 theorem weierstrassP_conj (h : ∀ z ∈ L.lattice, conj z ∈ L.lattice) (z : ℂ) :
     ℘[L] (conj z) = conj (℘[L] z) := by
   have hstar : (star L).lattice = L.lattice := by
@@ -430,8 +460,8 @@ theorem weierstrassP_conj (h : ∀ z ∈ L.lattice, conj z ∈ L.lattice) (z : �
     exact ⟨fun hw ↦ by simpa using h _ hw, h w⟩
   rw [← weierstrassP_star, weierstrassP, weierstrassP, hstar]
 
-/-- `℘` commutes with complex conjugation as soon as conjugation maps `ω₁` and `ω₂` into the
-lattice. -/
+/-- {forward_lean}`℘` commutes with complex conjugation as soon as conjugation maps {name}`ω₁` and
+{name}`ω₂` into the lattice. -/
 theorem weierstrassP_conj_of_conj_mem (h₁ : conj L.ω₁ ∈ L.lattice) (h₂ : conj L.ω₂ ∈ L.lattice)
     (z : ℂ) : ℘[L] (conj z) = conj (℘[L] z) :=
   L.weierstrassP_conj (fun _ ↦ conj_mem_lattice_of_conj_mem h₁ h₂) z

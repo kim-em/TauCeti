@@ -12,41 +12,49 @@ public import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Legendre
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Analysis.Analytic.Binomial
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hypergeometric series of the complete elliptic integrals
 
-For `|m| < 1` and every real `a`,
-`∫₀^{π/2} (1 - m sin² θ)^(-a) dθ = (π/2) ₂F₁(a, 1/2; 1; m)`.
-The complete elliptic integrals of the first and second kinds with modulus `k` are the cases
-`a = 1/2` and `a = -1/2` at `m = k²`, giving `K(k) = (π/2) ₂F₁(1/2, 1/2; 1; k²)` and
-`E(k) = (π/2) ₂F₁(-1/2, 1/2; 1; k²)` (DLMF 19.5.1, 19.5.2). As a consequence the integral is a
-real-analytic function of `m` on `(-1, 1)`.
+For $`|m| < 1` and every real $`a`,
+$`\int_0^{\pi/2} (1 - m \sin^2 \theta)^{-a} \, d\theta = \frac{\pi}{2} \, {}_2F_1(a, 1/2; 1; m)`.
+The complete elliptic integrals of the first and second kinds with modulus $`k` are the cases
+$`a = 1/2` and $`a = -1/2` at $`m = k^2`, giving
+$`K(k) = \frac{\pi}{2} \, {}_2F_1(1/2, 1/2; 1; k^2)` and
+$`E(k) = \frac{\pi}{2} \, {}_2F_1(-1/2, 1/2; 1; k^2)` (DLMF 19.5.1, 19.5.2). As a consequence the
+integral is a real-analytic function of $`m` on $`(-1, 1)`.
 
-The proof expands `(1 - m sin² θ)^(-a)` by the binomial series, which converges uniformly in `θ`
-for `|m| < 1`, and integrates term by term with the Wallis integrals
-`∫₀^{π/2} sin²ⁿ θ dθ = (π/2) (1/2)ₙ / n!`.
+The proof expands $`(1 - m \sin^2 \theta)^{-a}` by the binomial series, which converges uniformly in
+$`\theta` for $`|m| < 1`, and integrates term by term with the Wallis integrals
+$`\int_0^{\pi/2} \sin^{2n} \theta \, d\theta = \frac{\pi}{2} \, (1/2)_n / n!`.
 
 Subtracting the two series term by term gives
-`D(k) = (K(k) - E(k))/k² = (π/4) ₂F₁(1/2, 3/2; 2; k²)` for `0 < k² < 1` (DLMF 15.9.26).
+$`D(k) = (K(k) - E(k))/k^2 = \frac{\pi}{4} \, {}_2F_1(1/2, 3/2; 2; k^2)` for $`0 < k^2 < 1` (DLMF
+15.9.26).
 
 ## Main statements
 
-* `TauCeti.integral_one_sub_mul_sin_sq_rpow_neg_eq_ordinaryHypergeometric`: the hypergeometric
-  series of `∫₀^{π/2} (1 - m sin² θ)^(-a) dθ`.
-* `TauCeti.analyticOnNhd_integral_one_sub_mul_sin_sq_rpow_neg`: this integral is analytic in `m`
-  on `(-1, 1)`.
-* `TauCeti.Real.legendreK_eq_ordinaryHypergeometric` and
-  `TauCeti.Real.legendreEc_eq_ordinaryHypergeometric`: the series formulas in the modulus `k`.
-* `TauCeti.Real.legendreD_eq_ordinaryHypergeometric`: the series formula for
-  `D(k) = (K(k) - E(k))/k²`.
-* `TauCeti.Real.analyticOnNhd_legendreK` and `TauCeti.Real.analyticOnNhd_legendreEc`:
-  analyticity in the modulus on `(-1, 1)`, for use in higher differential identities.
+* {forward}`TauCeti.integral_one_sub_mul_sin_sq_rpow_neg_eq_ordinaryHypergeometric`: the
+  hypergeometric series of $`\int_0^{\pi/2} (1 - m \sin^2 \theta)^{-a} \, d\theta`.
+* {forward}`TauCeti.analyticOnNhd_integral_one_sub_mul_sin_sq_rpow_neg`: this integral is analytic
+  in $`m` on $`(-1, 1)`.
+* {forward}`TauCeti.Real.legendreK_eq_ordinaryHypergeometric` and
+  {forward}`TauCeti.Real.legendreEc_eq_ordinaryHypergeometric`: the series formulas in the modulus
+  $`k`.
+* {forward}`TauCeti.Real.legendreD_eq_ordinaryHypergeometric`: the series formula for
+  $`D(k) = (K(k) - E(k))/k^2`.
+* {forward}`TauCeti.Real.analyticOnNhd_legendreK` and
+  {forward}`TauCeti.Real.analyticOnNhd_legendreEc`: analyticity in the modulus on $`(-1, 1)`, for
+  use in higher differential identities.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §19.5, <https://dlmf.nist.gov/19.5>.
-* NIST *Digital Library of Mathematical Functions*, §15.9(iii), <https://dlmf.nist.gov/15.9.iii>.
+* NIST _Digital Library of Mathematical Functions_, §19.5, {url}`https://dlmf.nist.gov/19.5`.
+* NIST _Digital Library of Mathematical Functions_, §15.9(iii),
+  {url}`https://dlmf.nist.gov/15.9.iii`.
 -/
 
 public section
@@ -56,10 +64,11 @@ open scoped Nat Real
 
 namespace TauCeti
 
-/-- The hypergeometric series of a complete elliptic integral (DLMF 19.5.1, 19.5.2): for
-`|m| < 1` and every real `a`, `∫₀^{π/2} (1 - m sin² θ)^(-a) dθ = (π/2) ₂F₁(a, 1/2; 1; m)`.
-The complete integrals of the first and second kinds with modulus `k` are the cases `a = 1/2`
-and `a = -1/2` at `m = k²`. -/
+/-- The hypergeometric series of a complete elliptic integral (DLMF 19.5.1, 19.5.2): for $`|m| < 1`
+and every real {lean}`a`,
+$`\int_0^{\pi/2} (1 - m \sin^2 \theta)^{-a} \, d\theta = \frac{\pi}{2} \, {}_2F_1(a, 1/2; 1; m)`.
+The complete integrals of the first and second kinds with modulus $`k` are the cases $`a = 1/2` and
+$`a = -1/2` at $`m = k^2`. -/
 theorem integral_one_sub_mul_sin_sq_rpow_neg_eq_ordinaryHypergeometric {a m : ℝ}
     (hm : |m| < 1) :
     ∫ θ in (0 : ℝ)..π / 2, (1 - m * Real.sin θ ^ 2) ^ (-a) =
@@ -104,9 +113,9 @@ theorem integral_one_sub_mul_sin_sq_rpow_neg_eq_ordinaryHypergeometric {a m : �
     Ring.multichoose_eq_inv_factorial_mul_eval_ascPochhammer, ascPochhammer_eval_one, smul_eq_mul]
   field_simp
 
-/-- For every real `a`, the integral `∫₀^{π/2} (1 - m sin² θ)^(-a) dθ` is a real-analytic function
-of `m` on `(-1, 1)`. For `a = ±1/2` this is the analyticity of the complete elliptic integrals of
-the first and second kinds in the parameter `m = k²`. -/
+/-- For every real {lean}`a`, the integral $`\int_0^{\pi/2} (1 - m \sin^2 \theta)^{-a} \, d\theta`
+is a real-analytic function of $`m` on $`(-1, 1)`. For $`a = \pm1/2` this is the analyticity of the
+complete elliptic integrals of the first and second kinds in the parameter $`m = k^2`. -/
 theorem analyticOnNhd_integral_one_sub_mul_sin_sq_rpow_neg (a : ℝ) :
     AnalyticOnNhd ℝ (fun m : ℝ => ∫ θ in (0 : ℝ)..π / 2, (1 - m * Real.sin θ ^ 2) ^ (-a))
       (Ioo (-1) 1) := by
@@ -117,8 +126,8 @@ theorem analyticOnNhd_integral_one_sub_mul_sin_sq_rpow_neg (a : ℝ) :
   filter_upwards [isOpen_Ioo.mem_nhds hm] with x hx
   exact (integral_one_sub_mul_sin_sq_rpow_neg_eq_ordinaryHypergeometric (abs_lt.mpr hx)).symm
 
-/-- For every real `a`, the integral `∫₀^{π/2} (1 - k² sin² θ)^(-a) dθ` is real analytic
-in the modulus `k` on `(-1, 1)`. -/
+/-- For every real {lean}`a`, the integral $`\int_0^{\pi/2} (1 - k^2 \sin^2 \theta)^{-a} \, d\theta`
+is real analytic in the modulus $`k` on $`(-1, 1)`. -/
 theorem analyticOnNhd_integral_one_sub_sq_mul_sin_sq_rpow_neg (a : ℝ) :
     AnalyticOnNhd ℝ (fun k : ℝ => ∫ θ in (0 : ℝ)..π / 2,
       (1 - k ^ 2 * Real.sin θ ^ 2) ^ (-a)) (Ioo (-1) 1) := by
@@ -147,9 +156,9 @@ theorem legendreEc_eq_ordinaryHypergeometric {k : ℝ} (hk : k ^ 2 < 1) :
     (integral_one_sub_mul_sin_sq_rpow_neg_eq_ordinaryHypergeometric
       (a := (-1 / 2 : ℝ)) (by simpa only [abs_of_nonneg (sq_nonneg k)] using hk))
 
-/-- The complete elliptic integral `D(k) = (K(k) - E(k))/k²` (DLMF 19.2.6) is a hypergeometric
-function of the squared modulus (DLMF 15.9.26): for `0 < k² < 1`,
-`(K(k) - E(k))/k² = (π/4) ₂F₁(1/2, 3/2; 2; k²)`. -/
+/-- The complete elliptic integral $`D(k) = (K(k) - E(k))/k^2` (DLMF 19.2.6) is a hypergeometric
+function of the squared modulus (DLMF 15.9.26): for $`0 < k^2 < 1`,
+$`(K(k) - E(k))/k^2 = \frac{\pi}{4} \, {}_2F_1(1/2, 3/2; 2; k^2)`. -/
 theorem legendreD_eq_ordinaryHypergeometric {k : ℝ} (hk₀ : 0 < k ^ 2) (hk : k ^ 2 < 1) :
     (legendreK k - legendreEc k) / k ^ 2 = π / 4 * ₂F₁ (1 / 2 : ℝ) (3 / 2) 2 (k ^ 2) := by
   -- Termwise: the constant terms of the series of `K` and `E` cancel, and since
@@ -195,7 +204,7 @@ theorem legendreD_eq_ordinaryHypergeometric {k : ℝ} (hk₀ : 0 < k ^ 2) (hk : 
   ring
 
 /-- The complete elliptic integral of the first kind is real analytic in the modulus on
-`(-1, 1)`. -/
+$`(-1, 1)`. -/
 theorem analyticOnNhd_legendreK : AnalyticOnNhd ℝ legendreK (Ioo (-1) 1) := by
   refine AnalyticOnNhd.congr isOpen_Ioo
     (analyticOnNhd_integral_one_sub_sq_mul_sin_sq_rpow_neg (1 / 2 : ℝ)) ?_
@@ -203,7 +212,7 @@ theorem analyticOnNhd_legendreK : AnalyticOnNhd ℝ legendreK (Ioo (-1) 1) := by
   simp only [legendreK_def, legendreF_def, neg_div]
 
 /-- The complete elliptic integral of the second kind is real analytic in the modulus on
-`(-1, 1)`. -/
+$`(-1, 1)`. -/
 theorem analyticOnNhd_legendreEc : AnalyticOnNhd ℝ legendreEc (Ioo (-1) 1) := by
   refine AnalyticOnNhd.congr isOpen_Ioo
     (analyticOnNhd_integral_one_sub_sq_mul_sin_sq_rpow_neg (-1 / 2 : ℝ)) ?_

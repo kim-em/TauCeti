@@ -6,29 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real powers in the continuous functional calculus
 
-For nonnegative real exponents, `a ^ (x + y) = a ^ x * a ^ y` without any invertibility
-assumption (`CFC.rpow_add_of_nonneg`). For `k : ℕ` and `k ≤ s`,
-the power `a ^ s` factors as `a ^ k * a ^ (s - k)`
-(`CFC.rpow_eq_pow_mul_rpow_sub`), including at noninvertible elements.
+For nonnegative real exponents, $`a^{x + y} = a^x \cdot a^y` without any invertibility
+assumption ({forward}`CFC.rpow_add_of_nonneg`). For $`k : \mathbb{N}` and $`k \le s`,
+the power $`a^s` factors as $`a^k \cdot a^{s - k}`
+({forward}`CFC.rpow_eq_pow_mul_rpow_sub`), including at noninvertible elements.
 
-For a nonnegative element `a` of an algebra with a continuous functional calculus and a real
-number `c ≥ 0`, the real powers of `c • a` split as `(c • a) ^ y = c ^ y • a ^ y`
-(`CFC.smul_rpow`), the operator version of `Real.mul_rpow`. It is what makes real powers of
-positively homogeneous families of operators again positively homogeneous.
+For a nonnegative element $`a` of an algebra with a continuous functional calculus and a real number
+$`c \ge 0`, the real powers of $`c \cdot a` split as $`(c \cdot a)^y = c^y \cdot a^y`
+({forward}`CFC.smul_rpow`), the operator version of {name}`Real.mul_rpow`. It is what makes real
+powers of positively homogeneous families of operators again positively homogeneous.
 
-For `c p : ℝ≥0`, `CFC.smul_nnrpow` gives `(c • a) ^ p = c ^ (p : ℝ) • a ^ p`
-even in a nonunital algebra.
+For $`c p : \mathbb{R}\ge0`, {forward}`CFC.smul_nnrpow` gives
+$`(c \cdot a)^p = c^{p : \mathbb{R}} \cdot a^p` even in a nonunital algebra.
 
-In particular the image `algebraMap ℝ≥0 A r = (r : ℝ) • 1` of a nonnegative real
-(`TauCeti.algebraMap_nnreal_eq_smul_one`) has the scalar powers
-`(algebraMap ℝ≥0 A r) ^ y = (r : ℝ) ^ y • 1` (`CFC.rpow_algebraMap_eq_smul_one`).
+In particular the image
+{lean}`∀ {A : Type} [Ring A] [Algebra ℝ A] (r : NNReal), algebraMap NNReal A r = (r : ℝ) • (1 : A)`
+of a nonnegative real ({forward}`TauCeti.algebraMap_nnreal_eq_smul_one`) has the scalar powers
+$`(\operatorname{algebraMap}_{\mathbb{R}_{\ge 0}, A}(r))^{y} = (r : \mathbb{R})^{y} \cdot 1`
+({forward}`CFC.rpow_algebraMap_eq_smul_one`).
 
-For nonnegative `a`, `CFC.rpow_rpow_inv_of_exponent_pos` inverts a positive power even when
-`a` is not invertible.
+For nonnegative $`a`, {forward}`CFC.rpow_rpow_inv_of_exponent_pos` inverts a positive power even
+when $`a` is not invertible.
 -/
 
 public section
@@ -37,8 +42,8 @@ open scoped NNReal
 
 namespace TauCeti
 
-/-- The image of a nonnegative real `r` in a real algebra is the real multiple `(r : ℝ) • 1` of
-the unit. -/
+/-- The image of a nonnegative real {lean}`r` in a real algebra is the real multiple
+$`(r : \mathbb{R}) \cdot 1` of the unit. -/
 theorem algebraMap_nnreal_eq_smul_one {A : Type*} [Semiring A] [Algebra ℝ A] (r : ℝ≥0) :
     algebraMap ℝ≥0 A r = (r : ℝ) • (1 : A) := by
   rw [Algebra.algebraMap_eq_smul_one, NNReal.smul_def]
@@ -51,7 +56,8 @@ variable {B : Type*} [PartialOrder B] [NonUnitalRing B] [TopologicalSpace B] [St
   [Module ℝ B] [SMulCommClass ℝ B B] [IsScalarTower ℝ B B] [StarOrderedRing B]
   [NonUnitalContinuousFunctionalCalculus ℝ B IsSelfAdjoint] [IsSemitopologicalRing B] [T2Space B]
 
-/-- Taking the `p`-th power of a nonnegative multiple raises the scalar to the `p`-th power. -/
+/-- Taking the {lean}`p`-th power of a nonnegative multiple raises the scalar to the {lean}`p`-th
+power. -/
 theorem smul_nnrpow {p : ℝ≥0} (c : ℝ≥0) {x : B} (hx : 0 ≤ x) :
     (c • x) ^ p = (c ^ (p : ℝ)) • x ^ p := by
   rcases eq_zero_or_pos p with rfl | hp
@@ -66,7 +72,7 @@ variable {A : Type*} [PartialOrder A] [Ring A] [StarRing A] [TopologicalSpace A]
   [StarOrderedRing A] [Algebra ℝ A] [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
 /-- Real powers with nonnegative exponents satisfy the addition law even at nonunits.
-If `a` is not nonnegative, all three powers are zero by definition. -/
+If {lean}`a` is not nonnegative, all three powers are zero by definition. -/
 theorem rpow_add_of_nonneg (a : A) {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
     a ^ (x + y) = a ^ x * a ^ y := by
   by_cases ha : 0 ≤ a
@@ -75,7 +81,7 @@ theorem rpow_add_of_nonneg (a : A) {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
   · simp [rpow_def, cfc_apply_of_not_predicate _ ha]
 
 /-- Factor an integer power out of a real power with at least that exponent.
-If `a` is not nonnegative, both real powers are zero by definition. -/
+If {lean}`a` is not nonnegative, both real powers are zero by definition. -/
 theorem rpow_eq_pow_mul_rpow_sub (a : A) {s : ℝ} {k : ℕ} (hks : k ≤ s) :
     a ^ s = a ^ k * a ^ (s - k) := by
   by_cases ha : 0 ≤ a
@@ -84,7 +90,7 @@ theorem rpow_eq_pow_mul_rpow_sub (a : A) {s : ℝ} {k : ℕ} (hks : k ≤ s) :
   · simp [rpow_def, cfc_apply_of_not_predicate _ ha]
 
 /-- Real powers of a nonnegative multiple of a nonnegative element:
-`(c • a) ^ y = c ^ y • a ^ y` for `0 ≤ c`. -/
+$`(c \cdot a)^y = c^y \cdot a^y` for $`0 \le c`. -/
 theorem smul_rpow [IsSemitopologicalRing A] [T2Space A] {c : ℝ} (hc : 0 ≤ c) (a : A) (y : ℝ)
     (ha : 0 ≤ a := by cfc_tac) : (c • a) ^ y = c ^ y • a ^ y := by
   lift c to ℝ≥0 using hc
@@ -110,18 +116,18 @@ theorem smul_rpow [IsSemitopologicalRing A] [T2Space A] {c : ℝ} (hc : 0 ≤ c)
   · rw [cfc_apply_of_not_continuousOn _ (hspec ▸ mt hcont.1 h),
       cfc_apply_of_not_continuousOn _ h, smul_zero]
 
-/-- Real powers of the image of a nonnegative real `r` are the scalars
-`(algebraMap ℝ≥0 A r) ^ y = (r : ℝ) ^ y • 1`. -/
+/-- Real powers of the image of a nonnegative real {lean}`r` are the scalars
+{lean}`(algebraMap ℝ≥0 A r) ^ y = (r : ℝ) ^ y • 1`. -/
 theorem rpow_algebraMap_eq_smul_one (r : ℝ≥0) (y : ℝ) :
     algebraMap ℝ≥0 A r ^ y = ((r : ℝ) ^ y) • (1 : A) := by
   rw [rpow_algebraMap, TauCeti.algebraMap_nnreal_eq_smul_one, NNReal.coe_rpow]
 
-/-- Real powers of an element that is not nonnegative have the junk value `0`. -/
+/-- Real powers of an element that is not nonnegative have the junk value $`0`. -/
 theorem rpow_of_not_nonneg {a : A} (y : ℝ) (ha : ¬0 ≤ a) : a ^ y = 0 := by
   rw [rpow_def, cfc_apply_of_not_predicate a ha]
 
-/-- For nonnegative `a` and `0 < x`, the power `x⁻¹` inverts the power `x`. Mathlib's
-`CFC.rpow_rpow_inv` allows negative `x` for strictly positive `a`. -/
+/-- For nonnegative {lean}`a` and $`0 < x`, the power $`x^{-1}` inverts the power {lean}`x`.
+Mathlib's {name}`CFC.rpow_rpow_inv` allows negative {lean}`x` for strictly positive {lean}`a`. -/
 theorem rpow_rpow_inv_of_exponent_pos [IsSemitopologicalRing A] [T2Space A] {a : A} {x : ℝ}
     (hx : 0 < x) (ha : 0 ≤ a := by cfc_tac) : (a ^ x) ^ x⁻¹ = a := by
   rw [rpow_rpow_of_exponent_nonneg a x x⁻¹ hx.le (by positivity) ha, mul_inv_cancel₀ hx.ne',

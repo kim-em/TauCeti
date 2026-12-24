@@ -11,34 +11,38 @@ import Mathlib.Analysis.Meromorphic.RCLike
 import TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair
 import TauCeti.Analysis.Contour.LogDerivFTC
 import TauCeti.Analysis.Contour.Residue.LogDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abel's condition for elliptic functions
 
-The zeros of an elliptic function `f` in a period parallelogram, minus its poles, counted with
+The zeros of an elliptic function $`f` in a period parallelogram, minus its poles, counted with
 multiplicity, add up to a vector of the period lattice:
-`∑_{z ∈ P(a)} ord_z(f) · z ∈ Λ` for every corner `a`
-(`PeriodPair.IsEllipticFunction.finsum_divisor_mul_mem_lattice`; Whittaker–Watson §20.14). For a
-function vanishing identically off a discrete set the divisor is `0` and the sum is `0`.
+$`\sum_{z \in P(a)} \operatorname{ord}_z(f) \cdot z \in \Lambda` for every corner $`a`
+({forward}`PeriodPair.IsEllipticFunction.finsum_divisor_mul_mem_lattice`; Whittaker–Watson §20.14).
+For a function vanishing identically off a discrete set the divisor is $`0` and the sum is $`0`.
 
-The proof integrates `z f′(z) / f(z)` along the boundary of a period parallelogram whose frontier
-avoids the zeros and poles of `f`. The residue of `z f′ / f` at `z` is `ord_z(f) · z`. Along a pair
-of opposite edges the integrand changes by `ω f′ / f`, and the integral of `f′ / f` along an edge
-from `b` to `b + ω` is `2πi` times the winding number about `0` of the closed curve that `f` traces
-along it, an integer (`TauCeti.Contour.exists_int_mul_integral_logDeriv_segment`). So the boundary
-integral is `2πi (n₂ ω₁ - n₁ ω₂)` with integers `n₁, n₂`.
-Changing the corner moves each point of the parallelogram by a lattice vector, which changes the
-sum by a lattice vector (`PeriodPair.finsum_mem_periodParallelogram_intCast_mul_sub_mem_lattice`).
+The proof integrates $`z f'(z) / f(z)` along the boundary of a period parallelogram whose frontier
+avoids the zeros and poles of $`f`. The residue of $`z f' / f` at $`z` is
+$`\operatorname{ord}_z(f) \cdot z`. Along a pair of opposite edges the integrand changes by
+$`\omega f' / f`, and the integral of $`f' / f` along an edge from $`b` to $`b + \omega` is
+$`2\pi i` times the winding number about $`0` of the closed curve that $`f` traces along it, an
+integer ({name}`TauCeti.Contour.exists_int_mul_integral_logDeriv_segment`). So the boundary integral
+is $`2\pi i (n_2 \omega_1 - n_1 \omega_2)` with integers $`n_1, n_2`. Changing the corner moves each
+point of the parallelogram by a lattice vector, which changes the sum by a lattice vector
+({name}`PeriodPair.finsum_mem_periodParallelogram_intCast_mul_sub_mem_lattice`).
 
 ## Main statements
 
-* `PeriodPair.IsEllipticFunction.finsum_divisor_mul_mem_lattice`: **Abel's condition**.
+* {forward}`PeriodPair.IsEllipticFunction.finsum_divisor_mul_mem_lattice`: *Abel's condition*.
 
 ## References
 
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, §20.14, p. 433.
-* S. Lang, *Elliptic Functions*, 2nd ed., Springer GTM 112, Chapter 1, §1, Theorem 3, p. 7.
-* D. F. Lawden, *Elliptic Functions and Applications*, Springer, (8.2.9)–(8.2.11), p. 211.
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, §20.14, p. 433.
+* S. Lang, _Elliptic Functions_, 2nd ed., Springer GTM 112, Chapter 1, §1, Theorem 3, p. 7.
+* D. F. Lawden, _Elliptic Functions and Applications_, Springer, (8.2.9)–(8.2.11), p. 211.
 -/
 
 public section
@@ -50,8 +54,9 @@ namespace PeriodPair
 
 variable {L : PeriodPair}
 
-/-- If `ω₁ (2πi n₂) - ω₂ (2πi n₁) = 2πi σ S` for integers `n₁, n₂`, where `σ = ±1` is the sign of
-`Im(ω₂ / ω₁)`, then `S` is a lattice vector. -/
+/-- If $`\omega_1 (2\pi i n_2) - \omega_2 (2\pi i n_1) = 2\pi i \sigma S` for integers $`n_1, n_2`,
+where $`\sigma = \pm1` is the sign of $`\operatorname{Im}(\omega_2 / \omega_1)`, then {lean}`S` is a
+lattice vector. -/
 private theorem mem_lattice_of_mul_two_pi_I_sub_eq {S : ℂ} {n₁ n₂ : ℤ}
     (h : L.ω₁ * (2 * π * I * n₂) - L.ω₂ * (2 * π * I * n₁) =
       2 * π * I * (SignType.sign (L.ω₂ / L.ω₁).im : ℂ) * S) :
@@ -71,9 +76,9 @@ namespace IsEllipticFunction
 
 variable {f : ℂ → ℂ}
 
-/-- **Abel's condition.** The zeros of an elliptic function in a period parallelogram, minus its
+/-- *Abel's condition.* The zeros of an elliptic function in a period parallelogram, minus its
 poles, counted with multiplicity, add up to a lattice vector:
-`∑_{z ∈ P(a)} ord_z(f) · z ∈ Λ`. -/
+$`\sum_{z \in P(a)} \operatorname{ord}_z(f) \cdot z \in \Lambda`. -/
 theorem finsum_divisor_mul_mem_lattice (hf : L.IsEllipticFunction f) (a : ℂ) :
     ∑ᶠ z ∈ L.periodParallelogram a, (divisor f univ z : ℂ) * z ∈ L.lattice := by
   have hmo : MeromorphicOn f univ := meromorphicOn_univ.2 hf.meromorphic

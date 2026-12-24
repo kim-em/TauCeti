@@ -10,27 +10,32 @@ public import Mathlib.Analysis.Distribution.TemperateGrowth
 public import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Geometry.Lie.Exponential.Units.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous unitary characters of finite-dimensional real vector spaces
 
-Every continuous additive character `χ : E → ℂ` of a finite-dimensional real vector space with
-values of modulus one is `x ↦ exp (ℓ x * i)` for a continuous linear functional `ℓ`
-(`AddChar.exists_eq_exp_mul_I`). Along each line `t ↦ χ (t • x)` is a continuous one-parameter
-subgroup of `ℂˣ`, hence an exponential `t ↦ exp (t * s x)`
-(`TauCeti.existsUnique_eq_expUnitHom_complex`); uniqueness of the exponent makes `x ↦ s x` real
-linear, and unitarity makes it purely imaginary.
+Every continuous additive character $`\chi : E \to \mathbb{C}` of a finite-dimensional real vector
+space with values of modulus one is $`x \mapsto \exp(\ell(x) \cdot i)` for a continuous linear
+functional $`\mathcal{l}` ({forward}`AddChar.exists_eq_exp_mul_I`). Along each line
+$`t \mapsto \chi (t \cdot x)` is a continuous one-parameter subgroup of $`\mathbb{C}^x`, hence an
+exponential $`t \mapsto \exp(t \cdot s(x))` ({name}`TauCeti.existsUnique_eq_expUnitHom_complex`);
+uniqueness of the exponent makes $`x \mapsto s x` real linear, and unitarity makes it purely
+imaginary.
 
 In particular such a character is smooth with bounded derivatives, so it has temperate growth
-(`AddChar.hasTemperateGrowth`), and multiplication by it preserves Schwartz functions. This is
-what makes translations and modulations by a unitary character act on the Schwartz space of a
+({forward}`AddChar.hasTemperateGrowth`), and multiplication by it preserves Schwartz functions. This
+is what makes translations and modulations by a unitary character act on the Schwartz space of a
 real vector space, as in the Schrödinger model of the Heisenberg group.
 
 ## Main results
 
-* `AddChar.exists_eq_exp_mul_I`: a continuous unitary character of a finite-dimensional real
-  vector space is `x ↦ exp (ℓ x * i)` for a continuous linear functional `ℓ`.
-* `AddChar.hasTemperateGrowth`: such a character has temperate growth.
+* {forward}`AddChar.exists_eq_exp_mul_I`: a continuous unitary character of a finite-dimensional
+  real vector space is $`x \mapsto \exp(\ell(x) \cdot i)` for a continuous linear functional
+  $`\mathcal{l}`.
+* {forward}`AddChar.hasTemperateGrowth`: such a character has temperate growth.
 -/
 
 public section
@@ -41,8 +46,8 @@ namespace AddChar
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The restriction of a continuous character `χ` of `E` to the line through `x`, as a continuous
-one-parameter subgroup `t ↦ χ (t • x)` of `ℂˣ`. -/
+/-- The restriction of a continuous character {lean}`χ` of {lean}`E` to the line through {lean}`x`,
+as a continuous one-parameter subgroup $`t \mapsto \chi (t \cdot x)` of $`\mathbb{C}^x`. -/
 private noncomputable def lineHom (χ : AddChar E ℂ) (hχ : Continuous χ)
     (h0 : ∀ x, χ x ≠ 0) (x : E) : Multiplicative ℝ →ₜ* ℂˣ where
   toFun t := Units.mk0 (χ (t.toAdd • x)) (h0 _)
@@ -55,9 +60,9 @@ private theorem coe_lineHom_apply (χ : AddChar E ℂ) (hχ : Continuous χ) (h0
     (x : E) (t : Multiplicative ℝ) : (lineHom χ hχ h0 x t : ℂ) = χ (t.toAdd • x) :=
   (rfl)
 
-/-- **Continuous unitary characters are exponentials.** A continuous additive character `χ` of
-a finite-dimensional real vector space with values of modulus one is `x ↦ exp (ℓ x * i)` for a
-continuous linear functional `ℓ`. -/
+/-- *Continuous unitary characters are exponentials.* A continuous additive character {lean}`χ` of a
+finite-dimensional real vector space with values of modulus one is
+$`x \mapsto \exp(\ell(x) \cdot i)` for a continuous linear functional $`\mathcal{l}`. -/
 theorem exists_eq_exp_mul_I [FiniteDimensional ℝ E] (χ : AddChar E ℂ) (hχ : Continuous χ)
     (h1 : ∀ x, ‖χ x‖ = 1) : ∃ ℓ : E →L[ℝ] ℝ, ∀ x, χ x = exp (ℓ x * I) := by
   have h0 (x : E) : χ x ≠ 0 := fun h ↦ by simpa [h] using h1 x
@@ -85,7 +90,7 @@ theorem exists_eq_exp_mul_I [FiniteDimensional ℝ E] (χ : AddChar E ℂ) (hχ 
   conv_lhs => rw [hx]
   simp [S]
 
-/-- **Continuous unitary characters have temperate growth**: a continuous additive character
+/-- *Continuous unitary characters have temperate growth*: a continuous additive character
 of a finite-dimensional real vector space with values of modulus one is a function of temperate
 growth, so multiplication by it preserves Schwartz functions. -/
 theorem hasTemperateGrowth [FiniteDimensional ℝ E] (χ : AddChar E ℂ) (hχ : Continuous χ)

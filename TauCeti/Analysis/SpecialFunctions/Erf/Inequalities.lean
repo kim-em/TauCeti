@@ -13,57 +13,72 @@ public import TauCeti.Analysis.SpecialFunctions.Dawson
 import TauCeti.Analysis.SpecialFunctions.Exp.Chord
 import TauCeti.Analysis.Real.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inequalities for the error functions
 
 This file proves the inequalities of DLMF §7.8 for Mills' ratio
-`M(x) = e^{x²} ∫ₓ^∞ e^{−t²} dt = (√π/2) e^{x²} erfc x`, for the integral `∫₀ˣ e^{at²} dt`, for
-Dawson's integral `F` and for `erf`. Mills' ratio is written out in every public statement, so
-that the bounds apply directly to `erfc`.
+$`M(x) = e^{x^2} \int_x^\infty e^{-t^2}\,dt = (\sqrt{\pi}/2) e^{x^2} \operatorname{erfc}(x)`, for
+the integral $`\int_0^x e^{at^2}\,dt`, for Dawson's integral $`F` and for
+{forward_lean (ns := TauCeti.Real)}`erf`. Mills' ratio is written out in every public statement, so
+that the bounds apply directly to {forward_lean (ns := TauCeti.Real)}`erfc`.
 
 ## Main results
 
-* `TauCeti.Real.millsRatio_eq_integral`: `(√π/2) e^{x²} erfc x = e^{x²} ∫ₓ^∞ e^{−t²} dt`
-  (DLMF 7.8.1).
-* `TauCeti.Real.millsRatio_bounds`: `1/(x + √(x² + 2)) < M(x) ≤ 1/(x + √(x² + 4/π))` for `x ≥ 0`
-  (DLMF 7.8.2).
-* `TauCeti.Real.erfc_lt_exp_neg_sq_div`, `TauCeti.Real.erfc_lt_exp_neg_sq`: the consequences
-  `erfc x < e^{−x²}/(√π x)` and `erfc x < e^{−x²}` for `x > 0`.
-* `TauCeti.Real.erfc_le_exp_neg_sq`: `erfc x ≤ e^{−x²}` for `x ≥ 0`, a consequence of 7.8.2.
-* `TauCeti.Real.millsRatio_bounds_inv_affine`: `√π/(2√π x + 2) ≤ M(x) < 1/(x + 1)` for `x ≥ 0`
-  (DLMF 7.8.3).
-* `TauCeti.Real.millsRatio_lt_two_div`: `M(x) < 2/(3x + √(x² + 4))` for `x > −√2/2`
-  (DLMF 7.8.4).
-* `TauCeti.Real.mul_millsRatio_bounds`: the rational bounds for `x M(x)` (DLMF 7.8.5).
-* `TauCeti.Real.integral_exp_mul_sq_lt`: `∫₀ˣ e^{at²} dt < (2e^{ax²} + ax² − 2)/(3ax)` for
-  `x > 0` and `a ≠ 0` (DLMF 7.8.6, stated there for `a > 0`).
-* `TauCeti.Real.integral_exp_sq_bounds`: `sinh(x²)/x < ∫₀ˣ e^{t²} dt < (e^{x²} − 1)/x` for
-  `x > 0` (DLMF 7.8.7); the middle term is `e^{x²} F(x)` for Dawson's integral `F`.
-* `TauCeti.Real.strictAntiOn_dawson_div_sqrt`: `F(x)/√(1 − e^{−2x²})` is strictly decreasing on
-  `x > 0` (DLMF §7.8), with `F(x)` the real part of `TauCeti.dawson x`.
-* `TauCeti.Real.erf_lt_sqrt_one_sub_exp`: `erf x < √(1 − e^{−4x²/π})` for `x > 0` (DLMF 7.8.8).
+* {forward}`TauCeti.Real.millsRatio_eq_integral`:
+  $`(\sqrt{\pi}/2) e^{x^2} \operatorname{erfc}(x) = e^{x^2} \int_x^\infty e^{-t^2}\,dt` (DLMF
+  7.8.1).
+* {forward}`TauCeti.Real.millsRatio_bounds`:
+  $`1/(x + \sqrt{x^2 + 2}) < M(x) \le 1/(x + \sqrt{x^2 + 4/\pi})` for $`x \ge 0` (DLMF 7.8.2).
+* {forward}`TauCeti.Real.erfc_lt_exp_neg_sq_div`, {forward}`TauCeti.Real.erfc_lt_exp_neg_sq`: the
+  consequences $`\operatorname{erfc}(x) < e^{-x^2}/(\sqrt{\pi}(x))` and
+  $`\operatorname{erfc}(x) < e^{-x^2}` for $`x > 0`.
+* {forward}`TauCeti.Real.erfc_le_exp_neg_sq`: $`\operatorname{erfc}(x) \le e^{-x^2}` for $`x \ge 0`,
+  a consequence of 7.8.2.
+* {forward}`TauCeti.Real.millsRatio_bounds_inv_affine`:
+  $`\sqrt{\pi}/(2\sqrt{\pi} x + 2) \le M(x) < 1/(x + 1)` for $`x \ge 0` (DLMF 7.8.3).
+* {forward}`TauCeti.Real.millsRatio_lt_two_div`: $`M(x) < 2/(3x + \sqrt{x^2 + 4})` for
+  $`x > -\sqrt{2}/2` (DLMF 7.8.4).
+* {forward}`TauCeti.Real.mul_millsRatio_bounds`: the rational bounds for $`x M(x)` (DLMF 7.8.5).
+* {forward}`TauCeti.Real.integral_exp_mul_sq_lt`:
+  $`\int_0^x e^{at^2}\,dt < (2e^{ax^2} + ax^2 - 2)/(3ax)` for $`x > 0` and $`a \ne 0` (DLMF 7.8.6,
+  stated there for $`a > 0`).
+* {forward}`TauCeti.Real.integral_exp_sq_bounds`:
+  $`\sinh(x^2)/x < \int_0^x e^{t^2}\,dt < (e^{x^2} - 1)/x` for $`x > 0` (DLMF 7.8.7); the middle
+  term is $`e^{x^2} F(x)` for Dawson's integral $`F`.
+* {forward}`TauCeti.Real.strictAntiOn_dawson_div_sqrt`: $`F(x)/\sqrt{1 - e^{-2x^2}}` is strictly
+  decreasing on $`x > 0` (DLMF §7.8), with $`F(x)` the real part of
+  {forward_lean}`TauCeti.dawson x`.
+* {forward}`TauCeti.Real.erf_lt_sqrt_one_sub_exp`:
+  $`\operatorname{erf}(x) < \sqrt{1 - e^{-4x^2/\pi}}` for $`x > 0` (DLMF 7.8.8).
 
 ## Implementation notes
 
-The bounds on Mills' ratio come from a comparison principle. If a candidate `g` satisfies
-`g′ − 2yg + 1 < 0` beyond `x` and `g → 0`, then `M(x) < g(x)`, and symmetrically for lower
-bounds: the function `e^{−y²} g(y) − ∫_y^∞ e^{−t²} dt` is monotone and tends to `0`. Bound 7.8.8
-compares `erf` with `c y e^{(1 − k) y²}`, where `c = 2/√π` and `k = c² = 4/π`, using strict
-convexity of `exp` (`Real.exp_mul_sub_one_lt_div_mul`). Where the derivative of the comparison
-function changes sign once (the upper bound of 7.8.2, the lower bound of 7.8.3, and 7.8.8), the
-sign-change lemmas `TauCeti.le_of_tendsto_atTop_of_hasDerivAt_nonpos_imp_nonpos` and
-`TauCeti.lt_of_tendsto_atTop_of_hasDerivAt_nonpos_imp_neg` conclude. The upper bound of 7.8.3
+The bounds on Mills' ratio come from a comparison principle. If a candidate $`g` satisfies
+$`g' - 2yg + 1 < 0` beyond $`x` and $`g \to 0`, then $`M(x) < g(x)`, and symmetrically for lower
+bounds: the function $`e^{-y^2} g(y) - \int_y^{\infty} e^{-t^2} dt` is monotone and tends to $`0`.
+Bound 7.8.8 compares {forward_lean (ns := TauCeti.Real)}`erf` with $`c y e^{(1 - k) y^2}`, where
+$`c = 2/\sqrt{\pi}` and $`k = c^2 = 4/\pi`, using strict convexity of $`\exp`
+({name}`Real.exp_mul_sub_one_lt_div_mul`). Where the derivative of the comparison function changes
+sign once (the upper bound of 7.8.2, the lower bound of 7.8.3, and 7.8.8), the sign-change lemmas
+{name}`TauCeti.le_of_tendsto_atTop_of_hasDerivAt_nonpos_imp_nonpos` and
+{name}`TauCeti.lt_of_tendsto_atTop_of_hasDerivAt_nonpos_imp_neg` conclude. The upper bound of 7.8.3
 follows from the upper bound of 7.8.2.
 
-For the two bounds of 7.8.7, the differences `y I(y) − sinh(y²)` and `e^{y²} − 1 − y I(y)`,
-with `I(y) = ∫₀^y e^{t²} dt`, vanish at `0` and have derivatives that vanish at `0` and increase
-on `(0, ∞)`, so they are positive on `(0, ∞)`. The derivative of `F(x)/√(1 − e^{−2x²})` is
-negative by the lower bound of 7.8.7 in the form `2x F(x) > 1 − e^{−2x²}`.
+For the two bounds of 7.8.7, the differences $`y I(y) - \sinh(y^2)` and $`e^{y^2} - 1 - y I(y)`,
+with $`I(y) = \int_0^y e^{t^2}\,dt`, vanish at $`0` and have derivatives that vanish at $`0` and
+increase on $`(0, \infty)`, so they are positive on $`(0, \infty)`. The derivative of
+$`F(x)/\sqrt{1 - e^{-2x^2}}` is negative by the lower bound of 7.8.7 in the form
+$`2x F(x) > 1 - e^{-2x^2}`.
 
-The proofs are adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/ErrorFunctions/BoundsAsymptotics/ContinuedFractions.lean`; the Dawson bounds from its
-`Real.dawsonF_integral_bounds` and `Real.dawsonF_normalized_strictAnti`.
+The proofs are adapted from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`),
+file
+[DLMF/ErrorFunctions/BoundsAsymptotics/ContinuedFractions.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/ErrorFunctions/BoundsAsymptotics/ContinuedFractions.lean);
+the Dawson bounds from its the source's integral bounds for Dawson's function and the source's
+strict antitonicity of the normalized Dawson function.
 -/
 
 public section
@@ -76,13 +91,13 @@ open scoped Real Topology
 
 namespace TauCeti.Real
 
-/-- Mills' ratio `M(x) = (√π/2) e^{x²} erfc x` (DLMF 7.8.1), used only inside this file; the
-public statements write it out. -/
+/-- Mills' ratio $`M(x) = (\sqrt{\pi}/2) e^{x^2} \operatorname{erfc}(x)` (DLMF 7.8.1), used only
+inside this file; the public statements write it out. -/
 private def millsRatio (x : ℝ) : ℝ :=
   Real.sqrt π / 2 * Real.exp (x ^ 2) * TauCeti.Real.erfc x
 
-/-- **DLMF 7.8.1.** Mills' ratio as a tail integral:
-`(√π/2) e^{x²} erfc x = e^{x²} ∫ₓ^∞ e^{−t²} dt`. -/
+/-- *DLMF 7.8.1.* Mills' ratio as a tail integral:
+$`(\sqrt{\pi}/2) e^{x^2} \operatorname{erfc}(x) = e^{x^2} \int_x^\infty e^{-t^2}\,dt`. -/
 theorem millsRatio_eq_integral (x : ℝ) :
     Real.sqrt π / 2 * Real.exp (x ^ 2) * erfc x =
       Real.exp (x ^ 2) * ∫ t : ℝ in Ioi x, Real.exp (-t ^ 2) := by
@@ -103,7 +118,7 @@ theorem millsRatio_eq_integral (x : ℝ) :
 private theorem millsRatio_def (x : ℝ) :
     millsRatio x = Real.sqrt π / 2 * Real.exp (x ^ 2) * TauCeti.Real.erfc x := (rfl)
 
-/-- The comparison function of a candidate `g`, scaled by `e^{x²}`, is `g(x) − M(x)`. -/
+/-- The comparison function of a candidate {lean}`g`, scaled by $`e^{x^2}`, is $`g(x) - M(x)`. -/
 private theorem exp_sq_mul_comparison (g : ℝ → ℝ) (x : ℝ) :
     Real.exp (x ^ 2) * (Real.exp (-x ^ 2) * g x - Real.sqrt π / 2 * TauCeti.Real.erfc x) =
       g x - millsRatio x := by
@@ -111,8 +126,8 @@ private theorem exp_sq_mul_comparison (g : ℝ → ℝ) (x : ℝ) :
   rw [millsRatio_def]
   linear_combination (g x) * h1
 
-/-- The derivative of the comparison function `E(y) = e^{−y²} g(y) − ∫_y^∞ e^{−t²} dt` of a
-candidate bound `g` is `e^{−y²} (g′ − 2y g(y) + 1)`. -/
+/-- The derivative of the comparison function $`E(y) = e^{-y^2} g(y) - \int_y^{\infty} e^{-t^2} dt`
+of a candidate bound {lean}`g` is $`e^{-y^2} (g' - 2y g(y) + 1)`. -/
 private theorem hasDerivAt_comparison {g : ℝ → ℝ} {g' y : ℝ} (hg : HasDerivAt g g' y) :
     HasDerivAt (fun y => Real.exp (-y ^ 2) * g y - Real.sqrt π / 2 * TauCeti.Real.erfc y)
       (Real.exp (-y ^ 2) * (g' - 2 * y * g y + 1)) y := by
@@ -125,7 +140,7 @@ private theorem hasDerivAt_comparison {g : ℝ → ℝ} {g' y : ℝ} (hg : HasDe
   field_simp
   ring
 
-/-- The comparison function of a candidate `g → 0` tends to `0`. -/
+/-- The comparison function of a candidate $`g \to 0` tends to $`0`. -/
 private theorem tendsto_comparison {g : ℝ → ℝ} (hg : Tendsto g atTop (𝓝 0)) :
     Tendsto (fun y => Real.exp (-y ^ 2) * g y - Real.sqrt π / 2 *
         TauCeti.Real.erfc y) atTop (𝓝 0) := by
@@ -134,7 +149,8 @@ private theorem tendsto_comparison {g : ℝ → ℝ} (hg : Tendsto g atTop (𝓝
   have := (he.mul hg).sub (TauCeti.Real.tendsto_erfc_atTop.const_mul (Real.sqrt π / 2))
   simpa using this
 
-/-- Upper bound principle: if `g' − 2yg + 1 < 0` beyond `x` and `g → 0`, then `M(x) < g(x)`. -/
+/-- Upper bound principle: if $`g' - 2yg + 1 < 0` beyond {lean}`x` and $`g \to 0`, then
+$`M(x) < g(x)`. -/
 private theorem millsRatio_lt {g g' : ℝ → ℝ} {x : ℝ}
     (hg : ∀ y, x ≤ y → HasDerivAt g (g' y) y)
     (hlim : Tendsto g atTop (𝓝 0)) (hP : ∀ y, x < y → g' y - 2 * y * g y + 1 < 0) :
@@ -146,8 +162,8 @@ private theorem millsRatio_lt {g g' : ℝ → ℝ} {x : ℝ}
   rw [← sub_pos, ← exp_sq_mul_comparison]
   exact mul_pos (Real.exp_pos _) h
 
-/-- Lower bound principle: if `g′ − 2yg + 1 > 0` beyond `x` and `g → 0`, then
-`g(x) < M(x)`. -/
+/-- Lower bound principle: if $`g' - 2yg + 1 > 0` beyond {lean}`x` and $`g \to 0`, then
+$`g(x) < M(x)`. -/
 private theorem lt_millsRatio {g g' : ℝ → ℝ} {x : ℝ}
     (hg : ∀ y, x ≤ y → HasDerivAt g (g' y) y)
     (hlim : Tendsto g atTop (𝓝 0)) (hP : ∀ y, x < y → 0 < g' y - 2 * y * g y + 1) :
@@ -161,22 +177,22 @@ private theorem lt_millsRatio {g g' : ℝ → ℝ} {x : ℝ}
   rw [← sub_neg, ← exp_sq_mul_comparison]
   exact mul_neg_of_pos_of_neg (Real.exp_pos _) (by linarith)
 
-/-- `M(x) ≤ g(x)` as soon as the comparison function is nonnegative at `x`. -/
+/-- $`M(x) \le g(x)` as soon as the comparison function is nonnegative at {lean}`x`. -/
 private theorem millsRatio_le_of {g : ℝ → ℝ} {x : ℝ}
     (h : 0 ≤ Real.exp (-x ^ 2) * g x - Real.sqrt π / 2 * TauCeti.Real.erfc x) :
     millsRatio x ≤ g x := by
   rw [← sub_nonneg, ← exp_sq_mul_comparison]
   exact mul_nonneg (Real.exp_pos _).le h
 
-/-- `g(x) ≤ M(x)` as soon as the comparison function is nonpositive at `x`. -/
+/-- $`g(x) \le M(x)` as soon as the comparison function is nonpositive at {lean}`x`. -/
 private theorem le_millsRatio_of {g : ℝ → ℝ} {x : ℝ}
     (h : Real.exp (-x ^ 2) * g x - Real.sqrt π / 2 * TauCeti.Real.erfc x ≤ 0) :
     g x ≤ millsRatio x := by
   rw [← sub_nonpos, ← exp_sq_mul_comparison]
   exact mul_nonpos_of_nonneg_of_nonpos (Real.exp_pos _).le h
 
-/-- The derivative identity for the candidates `1/(y + √(y² + c))` of DLMF 7.8.2:
-`g′ − 2yg + 1 = (c − 1 − y(√(y² + c) − y))/(√(y² + c)(y + √(y² + c)))`. -/
+/-- The derivative identity for the candidates $`1/(y + \sqrt{y^2 + c})` of DLMF 7.8.2:
+$`g' - 2yg + 1 = (c - 1 - y(\sqrt{y^2 + c} - y))/(\sqrt{y^2 + c}(y + \sqrt{y^2 + c}))`. -/
 private theorem comparison_sqrt_candidate_eq {c : ℝ} (hc : 0 < c) (y : ℝ) :
     -1 * (1 + y / Real.sqrt (y ^ 2 + c)) / (1 * y + Real.sqrt (y ^ 2 + c)) ^ 2 -
         2 * y * (1 / (1 * y + Real.sqrt (y ^ 2 + c))) + 1 =
@@ -189,15 +205,15 @@ private theorem comparison_sqrt_candidate_eq {c : ℝ} (hc : 0 < c) (y : ℝ) :
   field_simp
   ring
 
-/-- The derivative of the candidate `1/(y + √(y² + c))` of DLMF 7.8.2, `c > 0`, in the form of
-`Real.hasDerivAt_div_mul_add_sqrt_sq_add`. -/
+/-- The derivative of the candidate $`1/(y + \sqrt{y^2 + c})` of DLMF 7.8.2, $`c > 0`, in the form
+of {name}`Real.hasDerivAt_div_mul_add_sqrt_sq_add`. -/
 private theorem hasDerivAt_sqrt_candidate {c : ℝ} (hc : 0 < c) (y : ℝ) :
     HasDerivAt (fun y => 1 / (1 * y + Real.sqrt (y ^ 2 + c)))
       (-1 * (1 + y / Real.sqrt (y ^ 2 + c)) / (1 * y + Real.sqrt (y ^ 2 + c)) ^ 2) y :=
   Real.hasDerivAt_div_mul_add_sqrt_sq_add 1 1 c (by positivity)
     (by simpa only [one_mul] using (Real.add_sqrt_sq_add_pos hc y).ne')
 
-/-- The lower bound of DLMF 7.8.2: `1/(x + √(x² + 2)) < M(x)` for `x ≥ 0`. -/
+/-- The lower bound of DLMF 7.8.2: $`1/(x + \sqrt{x^2 + 2}) < M(x)` for $`x \ge 0`. -/
 private theorem one_div_add_sqrt_two_lt_millsRatio {x : ℝ} (hx : 0 ≤ x) :
     1 / (x + Real.sqrt (x ^ 2 + 2)) < millsRatio x := by
   have := lt_millsRatio (x := x) (g := fun y => 1 / (1 * y + Real.sqrt (y ^ 2 + 2)))
@@ -212,7 +228,7 @@ private theorem one_div_add_sqrt_two_lt_millsRatio {x : ℝ} (hx : 0 ≤ x) :
       nlinarith [sq_pos_of_pos (sub_pos.mpr hlt)]
   simpa only [one_mul] using this
 
-/-- The upper bound of DLMF 7.8.2: `M(x) ≤ 1/(x + √(x² + 4/π))` for `x ≥ 0`. -/
+/-- The upper bound of DLMF 7.8.2: $`M(x) \le 1/(x + \sqrt{x^2 + 4/\pi})` for $`x \ge 0`. -/
 private theorem millsRatio_le_one_div_add_sqrt {x : ℝ} (hx : 0 ≤ x) :
     millsRatio x ≤ 1 / (x + Real.sqrt (x ^ 2 + 4 / π)) := by
   -- The comparison function vanishes at `0` and at `+∞`, and its derivative changes sign at most
@@ -249,17 +265,17 @@ private theorem millsRatio_le_one_div_add_sqrt {x : ℝ} (hx : 0 ≤ x) :
   simpa only [one_mul] using
     millsRatio_le_of (g := fun y => 1 / (1 * y + Real.sqrt (y ^ 2 + c))) hE0
 
-/-- **DLMF 7.8.2**, with Mills' ratio written out as `(√π/2) e^{x²} erfc x`: for `x ≥ 0`,
-`1/(x + √(x² + 2)) < M(x) ≤ 1/(x + √(x² + 4/π))`. -/
+/-- *DLMF 7.8.2*, with Mills' ratio written out as $`(\sqrt{\pi}/2) e^{x^2} \operatorname{erfc}(x)`:
+for $`x \ge 0`, $`1/(x + \sqrt{x^2 + 2}) < M(x) \le 1/(x + \sqrt{x^2 + 4/\pi})`. -/
 theorem millsRatio_bounds {x : ℝ} (hx : 0 ≤ x) :
     1 / (x + Real.sqrt (x ^ 2 + 2)) < Real.sqrt π / 2 * Real.exp (x ^ 2) * erfc x ∧
       Real.sqrt π / 2 * Real.exp (x ^ 2) * erfc x ≤ 1 / (x + Real.sqrt (x ^ 2 + 4 / π)) := by
   rw [← millsRatio_def]
   exact ⟨one_div_add_sqrt_two_lt_millsRatio hx, millsRatio_le_one_div_add_sqrt hx⟩
 
-/-! ### Consequences for `erfc` -/
+/-! ### Consequences for {name}`erfc` -/
 
-/-- `erfc x = (2/√π) e^{−x²} M(x)`. -/
+/-- $`\operatorname{erfc}(x) = (2/\sqrt{\pi}) e^{-x^2} M(x)`. -/
 private theorem erfc_eq_mul_millsRatio (x : ℝ) :
     erfc x = 2 / Real.sqrt π * Real.exp (-x ^ 2) * millsRatio x := by
   have hπ : Real.sqrt π ≠ 0 := (Real.sqrt_pos.mpr Real.pi_pos).ne'
@@ -268,21 +284,21 @@ private theorem erfc_eq_mul_millsRatio (x : ℝ) :
   field_simp
   linear_combination (-erfc x) * h1
 
-/-- `erfc x ≤ (2/√π) e^{−x²}/(x + √(x² + 4/π))` for `x ≥ 0`: the upper bound of DLMF 7.8.2 with
-Mills' ratio unfolded. -/
+/-- $`\operatorname{erfc}(x) \le (2/\sqrt{\pi})(e)^{-x^2}/(x + \sqrt{x^2 + 4/\pi})` for $`x \ge 0`:
+the upper bound of DLMF 7.8.2 with Mills' ratio unfolded. -/
 private theorem erfc_le_div_add_sqrt {x : ℝ} (hx : 0 ≤ x) :
     erfc x ≤ 2 / Real.sqrt π * Real.exp (-x ^ 2) * (1 / (x + Real.sqrt (x ^ 2 + 4 / π))) := by
   rw [erfc_eq_mul_millsRatio]
   gcongr
   exact millsRatio_le_one_div_add_sqrt hx
 
-/-- `2/√π ≤ √(x² + 4/π)`. -/
+/-- $`2/\sqrt{\pi} \le \sqrt{x^2 + 4/\pi}`. -/
 private theorem two_div_sqrt_pi_le_sqrt (x : ℝ) : 2 / Real.sqrt π ≤ Real.sqrt (x ^ 2 + 4 / π) := by
   rw [← sqrt_four_div_pi]
   exact Real.sqrt_le_sqrt (le_add_of_nonneg_left (sq_nonneg x))
 
-/-- For `x > 0`, `erfc x < e^{−x²}/(√π x)`: the leading term of the asymptotic expansion of
-`erfc` at `+∞` is an upper bound. -/
+/-- For $`x > 0`, $`\operatorname{erfc}(x) < e^{-x^2}/(\sqrt{\pi}(x))`: the leading term of the
+asymptotic expansion of {name}`erfc` at $`+\infty` is an upper bound. -/
 theorem erfc_lt_exp_neg_sq_div {x : ℝ} (hx : 0 < x) :
     erfc x < Real.exp (-x ^ 2) / (Real.sqrt π * x) := by
   have hlt : 2 * x < x + Real.sqrt (x ^ 2 + 4 / π) := by
@@ -294,7 +310,7 @@ theorem erfc_lt_exp_neg_sq_div {x : ℝ} (hx : 0 < x) :
     _ < 2 / Real.sqrt π * Real.exp (-x ^ 2) * (1 / (2 * x)) := by gcongr
     _ = Real.exp (-x ^ 2) / (Real.sqrt π * x) := by field_simp
 
-/-- For `x > 0`, `erfc x < e^{−x²}`. -/
+/-- For $`x > 0`, $`\operatorname{erfc}(x) < e^{-x^2}`. -/
 theorem erfc_lt_exp_neg_sq {x : ℝ} (hx : 0 < x) : erfc x < Real.exp (-x ^ 2) := by
   calc erfc x ≤ 2 / Real.sqrt π * Real.exp (-x ^ 2) *
         (1 / (x + Real.sqrt (x ^ 2 + 4 / π))) := erfc_le_div_add_sqrt hx.le
@@ -303,14 +319,14 @@ theorem erfc_lt_exp_neg_sq {x : ℝ} (hx : 0 < x) : erfc x < Real.exp (-x ^ 2) :
         linarith [two_div_sqrt_pi_le_sqrt x]
     _ = Real.exp (-x ^ 2) := by field_simp
 
-/-- For `x ≥ 0`, `erfc x ≤ e^{-x²}`. For `x > 0` this is the strict bound `erfc_lt_exp_neg_sq`;
-at `x = 0` both sides are `1`. -/
+/-- For $`x \ge 0`, $`\operatorname{erfc}(x) \le e^{-x^2}`. For $`x > 0` this is the strict bound
+{name}`erfc_lt_exp_neg_sq`; at $`x = 0` both sides are $`1`. -/
 theorem erfc_le_exp_neg_sq {x : ℝ} (hx : 0 ≤ x) : erfc x ≤ Real.exp (-x ^ 2) := by
   rcases hx.eq_or_lt with rfl | hx
   · simp [erfc_zero]
   · exact (erfc_lt_exp_neg_sq hx).le
 
-/-- The lower bound of DLMF 7.8.3: `√π/(2√π x + 2) ≤ M(x)` for `x ≥ 0`. -/
+/-- The lower bound of DLMF 7.8.3: $`\sqrt{\pi}/(2\sqrt{\pi} x + 2) \le M(x)` for $`x \ge 0`. -/
 private theorem sqrt_pi_div_le_millsRatio {x : ℝ} (hx : 0 ≤ x) :
     Real.sqrt π / (2 * Real.sqrt π * x + 2) ≤ millsRatio x := by
   -- The comparison function vanishes at `0` and at `+∞`, and its derivative changes sign at most
@@ -351,7 +367,7 @@ private theorem sqrt_pi_div_le_millsRatio {x : ℝ} (hx : 0 ≤ x) :
       linarith
   exact le_millsRatio_of (g := fun y => k / (2 * k * y + 2)) (by linarith)
 
-/-- The upper bound of DLMF 7.8.3: `M(x) < 1/(x + 1)` for `x ≥ 0`. -/
+/-- The upper bound of DLMF 7.8.3: $`M(x) < 1/(x + 1)` for $`x \ge 0`. -/
 private theorem millsRatio_lt_one_div_add_one {x : ℝ} (hx : 0 ≤ x) :
     millsRatio x < 1 / (x + 1) := by
   -- `4/π > 1`, so this is weaker than the upper bound of 7.8.2.
@@ -361,16 +377,16 @@ private theorem millsRatio_lt_one_div_add_one {x : ℝ} (hx : 0 ≤ x) :
   exact (millsRatio_le_one_div_add_sqrt hx).trans_lt
     (one_div_lt_one_div_of_lt (by positivity) (by linarith))
 
-/-- **DLMF 7.8.3**, with Mills' ratio written out: for `x ≥ 0`,
-`√π/(2√π x + 2) ≤ M(x) < 1/(x + 1)`. -/
+/-- *DLMF 7.8.3*, with Mills' ratio written out: for $`x \ge 0`,
+$`\sqrt{\pi}/(2\sqrt{\pi} x + 2) \le M(x) < 1/(x + 1)`. -/
 theorem millsRatio_bounds_inv_affine {x : ℝ} (hx : 0 ≤ x) :
     Real.sqrt π / (2 * Real.sqrt π * x + 2) ≤ Real.sqrt π / 2 * Real.exp (x ^ 2) * erfc x ∧
       Real.sqrt π / 2 * Real.exp (x ^ 2) * erfc x < 1 / (x + 1) := by
   rw [← millsRatio_def]
   exact ⟨sqrt_pi_div_le_millsRatio hx, millsRatio_lt_one_div_add_one hx⟩
 
-/-- **DLMF 7.8.4**, with Mills' ratio written out: for `x > −√2/2`,
-`M(x) < 2/(3x + √(x² + 4))`. -/
+/-- *DLMF 7.8.4*, with Mills' ratio written out: for $`x > -\sqrt{2}/2`,
+$`M(x) < 2/(3x + \sqrt{x^2 + 4})`. -/
 theorem millsRatio_lt_two_div {x : ℝ} (hx : -Real.sqrt 2 / 2 < x) :
     Real.sqrt π / 2 * Real.exp (x ^ 2) * erfc x < 2 / (3 * x + Real.sqrt (x ^ 2 + 4)) := by
   rw [← millsRatio_def]
@@ -405,14 +421,14 @@ theorem millsRatio_lt_two_div {x : ℝ} (hx : -Real.sqrt 2 / 2 < x) :
         1 + y ^ 2),
       mul_pos hy0 (by positivity : (0:ℝ) < 3 + y ^ 2)]
 
-/-- The first inequality of DLMF 7.8.5: `x²/(2x² + 1) ≤ x²(2x² + 5)/(4x⁴ + 12x² + 3)`. -/
+/-- The first inequality of DLMF 7.8.5: $`x^2/(2x^2 + 1) \le x^2(2x^2 + 5)/(4x^4 + 12x^2 + 3)`. -/
 private theorem sq_div_le_rat (x : ℝ) :
     x ^ 2 / (2 * x ^ 2 + 1) ≤ x ^ 2 * (2 * x ^ 2 + 5) / (4 * x ^ 4 + 12 * x ^ 2 + 3) := by
   rw [div_le_div_iff₀ (by positivity) (by positivity)]
   nlinarith [sq_nonneg x, pow_nonneg (sq_nonneg x) 2]
 
-/-- The second inequality of DLMF 7.8.5: `x²(2x² + 5)/(4x⁴ + 12x² + 3) ≤ x M(x)` for
-`x ≥ 0`. -/
+/-- The second inequality of DLMF 7.8.5: $`x^2(2x^2 + 5)/(4x^4 + 12x^2 + 3) \le x M(x)` for
+$`x \ge 0`. -/
 private theorem rat_le_mul_millsRatio {x : ℝ} (hx : 0 ≤ x) :
     x ^ 2 * (2 * x ^ 2 + 5) / (4 * x ^ 4 + 12 * x ^ 2 + 3) ≤ x * millsRatio x := by
   -- The candidate `g = y(2y² + 5)/q`, `q = 4y⁴ + 12y² + 3`, has `q²(g′ − 2yg + 1) = 24`.
@@ -449,8 +465,8 @@ private theorem rat_le_mul_millsRatio {x : ℝ} (hx : 0 ≤ x) :
     x * (x * (2 * x ^ 2 + 5) / (4 * x ^ 4 + 12 * x ^ 2 + 3)) by ring]
   exact mul_le_mul_of_nonneg_left h.le hx
 
-/-- The third inequality of DLMF 7.8.5: `x M(x) < (2x⁴ + 9x² + 4)/(4x⁴ + 20x² + 15)` for
-`x ≥ 0`. -/
+/-- The third inequality of DLMF 7.8.5: $`x M(x) < (2x^4 + 9x^2 + 4)/(4x^4 + 20x^2 + 15)` for
+$`x \ge 0`. -/
 private theorem mul_millsRatio_lt_rat {x : ℝ} (hx : 0 ≤ x) :
     x * millsRatio x < (2 * x ^ 4 + 9 * x ^ 2 + 4) / (4 * x ^ 4 + 20 * x ^ 2 + 15) := by
   -- The candidate `g = (2y⁴ + 9y² + 4)/q`, `q = y(4y⁴ + 20y² + 15)`, has
@@ -497,16 +513,16 @@ private theorem mul_millsRatio_lt_rat {x : ℝ} (hx : 0 ≤ x) :
     (2 * x ^ 4 + 9 * x ^ 2 + 4) / (4 * x ^ 4 + 20 * x ^ 2 + 15) by field_simp] at this
 
 /-- The fourth inequality of DLMF 7.8.5:
-`(2x⁴ + 9x² + 4)/(4x⁴ + 20x² + 15) < (x² + 1)/(2x² + 3)`. -/
+$`(2x^4 + 9x^2 + 4)/(4x^4 + 20x^2 + 15) < (x^2 + 1)/(2x^2 + 3)`. -/
 private theorem rat_lt_rat (x : ℝ) :
     (2 * x ^ 4 + 9 * x ^ 2 + 4) / (4 * x ^ 4 + 20 * x ^ 2 + 15) <
       (x ^ 2 + 1) / (2 * x ^ 2 + 3) := by
   rw [div_lt_div_iff₀ (by positivity) (by positivity)]
   nlinarith [sq_nonneg x, pow_nonneg (sq_nonneg x) 2]
 
-/-- **DLMF 7.8.5**, with Mills' ratio written out: for `x ≥ 0`,
-`x²/(2x² + 1) ≤ x²(2x² + 5)/(4x⁴ + 12x² + 3) ≤ x M(x) < (2x⁴ + 9x² + 4)/(4x⁴ + 20x² + 15) <
-(x² + 1)/(2x² + 3)`. -/
+/-- *DLMF 7.8.5*, with Mills' ratio written out: for $`x \ge 0`,
+$`x^2/(2x^2 + 1) \le x^2(2x^2 + 5)/(4x^4 + 12x^2 + 3) \le x M(x) < (2x^4 + 9x^2 + 4)/(4x^4 + 20x^2 + 15) < (x^2 + 1)/(2x^2 + 3)`.
+-/
 theorem mul_millsRatio_bounds {x : ℝ} (hx : 0 ≤ x) :
     x ^ 2 / (2 * x ^ 2 + 1) ≤ x ^ 2 * (2 * x ^ 2 + 5) / (4 * x ^ 4 + 12 * x ^ 2 + 3) ∧
       x ^ 2 * (2 * x ^ 2 + 5) / (4 * x ^ 4 + 12 * x ^ 2 + 3) ≤
@@ -518,8 +534,8 @@ theorem mul_millsRatio_bounds {x : ℝ} (hx : 0 ≤ x) :
   rw [← millsRatio_def]
   exact ⟨sq_div_le_rat x, rat_le_mul_millsRatio hx, mul_millsRatio_lt_rat hx, rat_lt_rat x⟩
 
-/-- **DLMF 7.8.6.** For `a ≠ 0` and `x > 0`,
-`∫₀ˣ e^{at²} dt < (2e^{ax²} + ax² − 2)/(3ax)`. DLMF states it for `a > 0`. -/
+/-- *DLMF 7.8.6.* For $`a \ne 0` and $`x > 0`,
+$`\int_0^x e^{at^2}\,dt < (2e^{ax^2} + ax^2 - 2)/(3ax)`. DLMF states it for $`a > 0`. -/
 theorem integral_exp_mul_sq_lt {a x : ℝ} (ha : a ≠ 0) (hx : 0 < x) :
     (∫ t in (0 : ℝ)..x, Real.exp (a * t ^ 2)) <
       (2 * Real.exp (a * x ^ 2) + a * x ^ 2 - 2) / (3 * a * x) := by
@@ -562,7 +578,8 @@ theorem integral_exp_mul_sq_lt {a x : ℝ} (ha : a ≠ 0) (hx : 0 < x) :
   rw [← div_div, lt_div_iff₀ hx]
   linarith
 
-/-- The derivative of `D(y) = erf y − c y e^{(1 − k) y²}` with `c = 2/√π`. -/
+/-- The derivative of $`D(y) = \operatorname{erf}(y) - c y e^{(1 - k) y^2}` with
+$`c = 2/\sqrt{\pi}`. -/
 private theorem hasDerivAt_erf_sub_mul_exp (k y : ℝ) :
     HasDerivAt (fun y => TauCeti.Real.erf y - 2 / Real.sqrt π * y * Real.exp ((1 - k) * y ^ 2))
       (2 / Real.sqrt π * Real.exp ((1 - k) * y ^ 2) *
@@ -580,8 +597,8 @@ private theorem hasDerivAt_erf_sub_mul_exp (k y : ℝ) :
   rw [hsplit]
   ring
 
-/-- The derivative of `h(y) = 1 − e^{−ky²} − erf² y` is `−2c e^{−y²} D(y)`, with `c = 2/√π`,
-`c² = k` and `D` as in `hasDerivAt_erf_sub_mul_exp`. -/
+/-- The derivative of $`h(y) = 1 - e^{-ky^2} - \operatorname{erf}^2(y)` is $`-2c e^{-y^2} D(y)`,
+with $`c = 2/\sqrt{\pi}`, $`c^2 = k` and $`D` as in {name}`hasDerivAt_erf_sub_mul_exp`. -/
 private theorem hasDerivAt_one_sub_exp_sub_erf_sq {k : ℝ} (hk : (2 / Real.sqrt π) ^ 2 = k)
     (y : ℝ) :
     HasDerivAt (fun y => 1 - Real.exp (-(k * y ^ 2)) - TauCeti.Real.erf y ^ 2)
@@ -599,7 +616,7 @@ private theorem hasDerivAt_one_sub_exp_sub_erf_sq {k : ℝ} (hk : (2 / Real.sqrt
   push_cast
   linear_combination (-(2 * y * Real.exp (-y ^ 2) * Real.exp ((1 - k) * y ^ 2))) * hk
 
-/-- **DLMF 7.8.8.** For `x > 0`, `erf x < √(1 − e^{−4x²/π})`. -/
+/-- *DLMF 7.8.8.* For $`x > 0`, $`\operatorname{erf}(x) < \sqrt{1 - e^{-4x^2/\pi}}`. -/
 theorem erf_lt_sqrt_one_sub_exp {x : ℝ} (hx : 0 < x) :
     erf x < Real.sqrt (1 - Real.exp (-4 * x ^ 2 / π)) := by
   -- With `k = 4/π` and `c = 2/√π`, the function `h(y) = 1 − e^{−ky²} − erf² y` vanishes at `0`
@@ -648,7 +665,7 @@ theorem erf_lt_sqrt_one_sub_exp {x : ℝ} (hx : 0 < x) :
     show -4 * x ^ 2 / π = -(k * x ^ 2) by rw [hkdef]; ring]
   linarith
 
-/-- The lower bound of DLMF 7.8.7: `sinh(x²)/x < ∫₀ˣ e^{t²} dt` for `x > 0`. -/
+/-- The lower bound of DLMF 7.8.7: $`\sinh(x^2)/x < \int_0^x e^{t^2}\,dt` for $`x > 0`. -/
 private theorem sinh_sq_div_lt_integral_exp_sq {x : ℝ} (hx : 0 < x) :
     Real.sinh (x ^ 2) / x < ∫ t in (0 : ℝ)..x, Real.exp (t ^ 2) := by
   set I : ℝ → ℝ := fun x => ∫ t in (0 : ℝ)..x, Real.exp (t ^ 2) with hI
@@ -682,7 +699,7 @@ private theorem sinh_sq_div_lt_integral_exp_sq {x : ℝ} (hx : 0 < x) :
   rw [div_lt_iff₀ hx]
   linarith
 
-/-- The upper bound of DLMF 7.8.7: `∫₀ˣ e^{t²} dt < (e^{x²} − 1)/x` for `x > 0`. -/
+/-- The upper bound of DLMF 7.8.7: $`\int_0^x e^{t^2}\,dt < (e^{x^2} - 1)/x` for $`x > 0`. -/
 private theorem integral_exp_sq_lt_exp_sq_sub_one_div {x : ℝ} (hx : 0 < x) :
     ∫ t in (0 : ℝ)..x, Real.exp (t ^ 2) < (Real.exp (x ^ 2) - 1) / x := by
   set I : ℝ → ℝ := fun x => ∫ t in (0 : ℝ)..x, Real.exp (t ^ 2) with hI
@@ -712,15 +729,15 @@ private theorem integral_exp_sq_lt_exp_sq_sub_one_div {x : ℝ} (hx : 0 < x) :
   rw [lt_div_iff₀ hx]
   linarith
 
-/-- **DLMF 7.8.7.** For `x > 0`, `sinh(x²)/x < ∫₀ˣ e^{t²} dt < (e^{x²} − 1)/x`. The middle term
-is `e^{x²} F(x)` for Dawson's integral `F` (`TauCeti.dawson_ofReal`). -/
+/-- *DLMF 7.8.7.* For $`x > 0`, $`\sinh(x^2)/x < \int_0^x e^{t^2}\,dt < (e^{x^2} - 1)/x`. The middle
+term is $`e^{x^2} F(x)` for Dawson's integral $`F` ({name}`TauCeti.dawson_ofReal`). -/
 theorem integral_exp_sq_bounds {x : ℝ} (hx : 0 < x) :
     Real.sinh (x ^ 2) / x < ∫ t in (0 : ℝ)..x, Real.exp (t ^ 2) ∧
       ∫ t in (0 : ℝ)..x, Real.exp (t ^ 2) < (Real.exp (x ^ 2) - 1) / x :=
   ⟨sinh_sq_div_lt_integral_exp_sq hx, integral_exp_sq_lt_exp_sq_sub_one_div hx⟩
 
-/-- **DLMF §7.8.** Dawson's integral divided by `√(1 − e^{−2x²})`,
-`F(x)/√(1 − e^{−2x²})` with `F(x) = Re (dawson x)`, is strictly decreasing on `x > 0`. -/
+/-- *DLMF §7.8.* Dawson's integral divided by $`\sqrt{1 - e^{-2x^2}}`, $`F(x)/\sqrt{1 - e^{-2x^2}}`
+with $`F(x) = \operatorname{Re}(\operatorname{dawson}(x))`, is strictly decreasing on $`x > 0`. -/
 theorem strictAntiOn_dawson_div_sqrt :
     StrictAntiOn (fun x : ℝ => (dawson x).re / Real.sqrt (1 - Real.exp (-2 * x ^ 2))) (Ioi 0) := by
   have hu : ∀ x : ℝ, 0 < x → 0 < 1 - Real.exp (-2 * x ^ 2) := fun x hx => by

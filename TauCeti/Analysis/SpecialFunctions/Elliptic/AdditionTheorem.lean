@@ -8,58 +8,70 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.Uniformization
 import Mathlib.Analysis.Normed.Module.Connected
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The addition theorem for `℘` and the group law on `ℂ / Λ`
+# The addition theorem for {forward_lean}`℘` and the group law on $`\mathbb{C} / \Lambda`
 
-This file proves the addition theorem for the Weierstrass `℘`-function of a period lattice `Λ`:
-for `z, w ∉ Λ` with `℘(z) ≠ ℘(w)`,
+This file proves the addition theorem for the Weierstrass {forward_lean}`℘`-function of a period
+lattice $`\Lambda`: for $`z, w \notin \Lambda` with $`\mathcal{P}(z) \ne \mathcal{P}(w)`,
 
-  `℘(z + w) = ((℘'(z) - ℘'(w)) / (℘(z) - ℘(w)))² / 4 - ℘(z) - ℘(w)`,
+  $`\mathcal{P}(z + w) = ((\mathcal{P}'(z) - \mathcal{P}'(w)) / (\mathcal{P}(z) - \mathcal{P}(w)))^2 / 4 - \mathcal{P}(z) - \mathcal{P}(w)`,
 
-together with the companion formula for `℘'(z + w)`. In terms of the point map
-`P(z) = (℘(z), ℘'(z) / 2)` to the Weierstrass curve `y² = x³ - (g₂ / 4) x - g₃ / 4`
-(`PeriodPair.weierstrassPoint`), these say that `P(z + w)` is the chord-and-tangent sum of `P(z)`
-and `P(w)`. Hence `P` is a group homomorphism from `ℂ` to the points of the curve with kernel `Λ`:
-this is the injectivity half of the complex uniformization `ℂ / Λ ≃ E(ℂ)`. Together with the
-surjectivity of `P` (`PeriodPair.weierstrassPoint_surjective`), it gives the group isomorphism
-`ℂ / Λ ≃+ E(ℂ)` (`PeriodPair.weierstrassPointEquiv`).
+together with the companion formula for $`\mathcal{P}'(z + w)`. In terms of the point map
+$`P(z) = (\mathcal{P}(z), \mathcal{P}'(z) / 2)` to the Weierstrass curve
+$`y^2 = x^3 - (g_2 / 4) x - g_3 / 4` ({name}`PeriodPair.weierstrassPoint`), these say that
+$`P(z + w)` is the chord-and-tangent sum of $`P(z)` and $`P(w)`. Hence $`P` is a group homomorphism
+from $`\mathbb{C}` to the points of the curve with kernel $`\Lambda`: this is the injectivity half
+of the complex uniformization $`\mathbb{C} / \Lambda \simeq E(\mathbb{C})`. Together with the
+surjectivity of $`P` ({name}`PeriodPair.weierstrassPoint_surjective`), it gives the group
+isomorphism $`\mathbb{C} / \Lambda \simeq_{+} E(\mathbb{C})`
+({forward}`PeriodPair.weierstrassPointEquiv`).
 
 ## Main results
 
-* `PeriodPair.hasDerivAt_derivWeierstrassP`: `℘'' = 6 ℘² - g₂ / 2` off the lattice.
-* `PeriodPair.weierstrassP_add`, `PeriodPair.derivWeierstrassP_add`: the addition theorems for `℘`
-  and `℘'`.
-* `PeriodPair.weierstrassPoint_add`: `P(z + w) = P(z) + P(w)`.
-* `PeriodPair.weierstrassPointHom`: the point map as a group homomorphism `ℂ →+ E(ℂ)`, and
-  `PeriodPair.ker_weierstrassPointHom`: its kernel is `Λ`.
-* `PeriodPair.weierstrassP_eq_weierstrassP_iff`: away from `Λ`, equal `℘`-values mean that
-  the difference or the sum of the arguments lies in `Λ`.
-* `PeriodPair.weierstrassPointEquiv`: the group isomorphism `ℂ / Λ ≃+ E(ℂ)` induced by the point
-  map, which is surjective by `PeriodPair.weierstrassPoint_surjective`, with
-  `PeriodPair.weierstrassPointEquiv_mk` and `PeriodPair.weierstrassPointEquiv_symm_weierstrassPoint`
-  for the isomorphism and its inverse on the class of `z`.
-* `PeriodPair.pointHom_ext`: homomorphisms out of `E(ℂ)` are determined by their values on the
-  points `P(z)`.
+* {forward}`PeriodPair.hasDerivAt_derivWeierstrassP`: $`\mathcal{P}'' = 6 \mathcal{P}^2 - g_2 / 2`
+  off the lattice.
+* {forward}`PeriodPair.weierstrassP_add`, {forward}`PeriodPair.derivWeierstrassP_add`: the addition
+  theorems for {forward_lean}`℘` and {forward_lean}`℘'`.
+* {forward}`PeriodPair.weierstrassPoint_add`: $`P(z + w) = P(z) + P(w)`.
+* {forward}`PeriodPair.weierstrassPointHom`: the point map as a group homomorphism from
+  $`\mathbb{C}` to $`E(\mathbb{C})`, and {forward}`PeriodPair.ker_weierstrassPointHom`: its kernel
+  is $`\Lambda`.
+* {forward}`PeriodPair.weierstrassP_eq_weierstrassP_iff`: away from $`\Lambda`, equal
+  {forward_lean}`℘`-values mean that the difference or the sum of the arguments lies in $`\Lambda`.
+* {forward}`PeriodPair.weierstrassPointEquiv`: the group isomorphism
+  $`\mathbb{C} / \Lambda \simeq_{+} E(\mathbb{C})` induced by the point map, which is surjective by
+  {name}`PeriodPair.weierstrassPoint_surjective`, with
+  {forward}`PeriodPair.weierstrassPointEquiv_mk` and
+  {forward}`PeriodPair.weierstrassPointEquiv_symm_weierstrassPoint` for the isomorphism and its
+  inverse on the class of $`z`.
+* {forward}`PeriodPair.pointHom_ext`: homomorphisms out of $`E(\mathbb{C})` are determined by their
+  values on the points $`P(z)`.
 
 ## Implementation notes
 
 The addition theorem is proved by differentiation rather than by Liouville's theorem, which would
-need the principal parts of `℘(z + w)` and of the slope at `z = -w`. Along a line `z + w = s`, the
-function `℘(z) + ℘(w) - ((℘'(z) - ℘'(w)) / (℘(z) - ℘(w)))² / 4` has derivative zero by the
-differential equation `℘'² = 4 ℘³ - g₂ ℘ - g₃` and its derivative `℘'' = 6 ℘² - g₂ / 2`; its limit
-as `z → 0` is `-℘(s)`. The resulting polynomial identity extends to all `z, w, z + w ∉ Λ` by the
-identity theorem, the complement of a countable set in `ℂ` being connected. The formula for `℘'`
-follows by differentiating again. These give the group law in the chord case `℘(z) ≠ ℘(w)`. When
-`℘(z) = ℘(w)`, it follows by cancelling `P(t)` in
-`P(z + w) + P(t) = P(z + w + t) = P(z) + P(w + t) = P(z) + P(w) + P(t)`, where each equality is a
-chord case for a suitable small `t`.
+need the principal parts of $`\mathcal{P}(z + w)` and of the slope at $`z = -w`. Along a line
+$`z + w = s`, the function
+$`\mathcal{P}(z) + \mathcal{P}(w) - ((\mathcal{P}'(z) - \mathcal{P}'(w)) / (\mathcal{P}(z) - \mathcal{P}(w)))^2 / 4`
+has derivative zero by the differential equation
+$`\mathcal{P}'^2 = 4 \mathcal{P}^3 - g_2 \mathcal{P} - g_3` and its derivative
+$`\mathcal{P}'' = 6 \mathcal{P}^2 - g_2 / 2`; its limit as $`z \to 0` is $`-\mathcal{P}(s)`. The
+resulting polynomial identity extends to all $`z, w, z + w \notin \Lambda` by the identity theorem,
+the complement of a countable set in $`\mathbb{C}` being connected. The formula for
+{forward_lean}`℘'` follows by differentiating again. These give the group law in the chord case
+$`\mathcal{P}(z) \ne \mathcal{P}(w)`. When $`\mathcal{P}(z) = \mathcal{P}(w)`, it follows by
+cancelling $`P(t)` in $`P(z + w) + P(t) = P(z + w + t) = P(z) + P(w + t) = P(z) + P(w) + P(t)`,
+where each equality is a chord case for a suitable small $`t`.
 
 ## References
 
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, 4th ed., Cambridge University
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, 4th ed., Cambridge University
   Press, 1927, §20.3.
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Graduate Texts in Mathematics
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, 2nd ed., Graduate Texts in Mathematics
   106, Springer, 2009, §VI.3.
 -/
 
@@ -71,18 +83,20 @@ namespace PeriodPair
 
 variable (L : PeriodPair) {z w : ℂ}
 
-/-! ### The second derivative of `℘` -/
+/-! ### The second derivative of {forward_lean}`℘` -/
 
-/-- Off the lattice, `℘` has derivative `℘'`. -/
+/-- Off the lattice, {forward_lean}`℘` has derivative {forward_lean}`℘'`. -/
 lemma hasDerivAt_weierstrassP (hz : z ∉ L.lattice) : HasDerivAt ℘[L] (℘'[L] z) z := by
   simpa using (L.analyticOnNhd_weierstrassP z hz).differentiableAt.hasDerivAt
 
-/-- For `z + t ∉ Λ`, `w ↦ ℘(w + t) - ℘(t)` has derivative `℘'(z + t)` at `z`. -/
+/-- For $`z + t \notin \Lambda`, $`w \mapsto \mathcal{P}(w + t) - \mathcal{P}(t)` has derivative
+$`\mathcal{P}'(z + t)` at {lean}`z`. -/
 theorem hasDerivAt_weierstrassP_add_sub {t z : ℂ} (hzt : z + t ∉ L.lattice) :
     HasDerivAt (fun w ↦ ℘[L] (w + t) - ℘[L] t) (℘'[L] (z + t)) z :=
   ((L.hasDerivAt_weierstrassP hzt).comp_add_const z t).sub_const (℘[L] t)
 
-/-- **`℘'' = 6 ℘² - g₂ / 2`.** Off the lattice, `℘'` has derivative `6 ℘² - g₂ / 2`. -/
+/-- *$`\mathcal{P}'' = 6 \mathcal{P}^2 - g_2 / 2`.* Off the lattice, {forward_lean}`℘'` has
+derivative $`6 \mathcal{P}^2 - g_2 / 2`. -/
 theorem hasDerivAt_derivWeierstrassP (hz : z ∉ L.lattice) :
     HasDerivAt ℘'[L] (6 * ℘[L] z ^ 2 - L.g₂ / 2) z := by
   have hopen := L.isClosed_lattice.isOpen_compl
@@ -111,21 +125,23 @@ theorem hasDerivAt_derivWeierstrassP (hz : z ∉ L.lattice) :
     exact ((mul_eq_zero.mp (hmul u hul)).resolve_left hu).symm
   exact hz' ▸ (L.analyticOnNhd_derivWeierstrassP z hz).differentiableAt.hasDerivAt
 
-/-- `℘'' = 6 ℘² - g₂ / 2` off the lattice. -/
+/-- $`\mathcal{P}'' = 6 \mathcal{P}^2 - g_2 / 2` off the lattice. -/
 @[simp]
 lemma deriv_derivWeierstrassP (hz : z ∉ L.lattice) :
     deriv ℘'[L] z = 6 * ℘[L] z ^ 2 - L.g₂ / 2 :=
   (L.hasDerivAt_derivWeierstrassP hz).deriv
 
-/-- At a regular point where `g₂ = 12 ℘(z)² - 4`, the second derivative of `℘` is `2`. -/
+/-- At a regular point where $`g_2 = 12 \mathcal{P}(z)^2 - 4`, the second derivative of
+{forward_lean}`℘` is $`2`. -/
 theorem deriv_derivWeierstrassP_eq_two (hz : z ∉ L.lattice)
     (hg₂ : L.g₂ = 12 * ℘[L] z ^ 2 - 4) : deriv ℘'[L] z = 2 := by
   rw [L.deriv_derivWeierstrassP hz, hg₂]
   ring
 
-/-! ### The addition theorem for `℘` and `℘'` -/
+/-! ### The addition theorem for {forward_lean}`℘` and {forward_lean}`℘'` -/
 
-/-- Along the line `z + w = s`, the function `℘(z) + ℘(w) - ((℘'(z) - ℘'(w)) / (2 (℘(z) - ℘(w))))²`
+/-- Along the line $`z + w = s`, the function
+$`\mathcal{P}(z) + \mathcal{P}(w) - ((\mathcal{P}'(z) - \mathcal{P}'(w)) / (2 (\mathcal{P}(z) - \mathcal{P}(w))))^2`
 has derivative zero. -/
 private lemma hasDerivAt_addition (s : ℂ) (hz : z ∉ L.lattice) (hsz : s - z ∉ L.lattice)
     (hne : ℘[L] z ≠ ℘[L] (s - z)) :
@@ -143,7 +159,8 @@ private lemma hasDerivAt_addition (s : ℂ) (hz : z ∉ L.lattice) (hsz : s - z 
   linear_combination -2 * (℘'[L] z - ℘'[L] (s - z)) *
     (L.derivWeierstrassP_sq z hz - L.derivWeierstrassP_sq _ hsz)
 
-/-- Near `0`, `℘` avoids every function continuous at `0`, since `℘` has a pole there. -/
+/-- Near $`0`, {forward_lean}`℘` avoids every function continuous at $`0`, since {forward_lean}`℘`
+has a pole there. -/
 private lemma eventually_weierstrassP_ne {g : ℂ → ℂ} (hg : ContinuousAt g 0) :
     ∀ᶠ t in 𝓝[≠] 0, ℘[L] t ≠ g t := by
   have hcont : ContinuousAt (fun t ↦ 1 + t ^ 2 * (L.weierstrassPExcept 0 t - g t)) 0 := by
@@ -158,8 +175,9 @@ private lemma eventually_weierstrassP_ne {g : ℂ → ℂ} (hg : ContinuousAt g 
   field_simp
   ring
 
-/-- As `z → 0`, `℘(z) + ℘(s - z) - ((℘'(z) - ℘'(s - z)) / (2 (℘(z) - ℘(s - z))))²` tends to
-`-℘(s)`. -/
+/-- As $`z \to 0`,
+$`\mathcal{P}(z) + \mathcal{P}(s - z) - ((\mathcal{P}'(z) - \mathcal{P}'(s - z)) / (2 (\mathcal{P}(z) - \mathcal{P}(s - z))))^2`
+tends to $`-\mathcal{P}(s)`. -/
 private lemma tendsto_addition (s : ℂ) (hs : s ∉ L.lattice) :
     Tendsto (fun z ↦ ℘[L] z + ℘[L] (s - z) -
       ((℘'[L] z - ℘'[L] (s - z)) / (2 * (℘[L] z - ℘[L] (s - z)))) ^ 2) (𝓝[≠] 0)
@@ -212,10 +230,10 @@ private lemma tendsto_addition (s : ℂ) (hs : s ∉ L.lattice) :
   simp only [D]
   ring
 
-/-- The addition theorem holds in the form `4 (℘(z) + ℘(s - z) + ℘(s)) (℘(z) - ℘(s - z))² =
-(℘'(z) - ℘'(s - z))²` on a nonempty open set of `z` near `0`: the function of
-`PeriodPair.hasDerivAt_addition` is constant on a convex open set accumulating at `0`, and its
-limit at `0` is `-℘(s)`. -/
+/-- The addition theorem holds in the form
+$`4 (\mathcal{P}(z) + \mathcal{P}(s - z) + \mathcal{P}(s)) (\mathcal{P}(z) - \mathcal{P}(s - z))^2 = (\mathcal{P}'(z) - \mathcal{P}'(s - z))^2`
+on a nonempty open set of $`z` near $`0`: the function of {name}`PeriodPair.hasDerivAt_addition` is
+constant on a convex open set accumulating at $`0`, and its limit at $`0` is $`-\mathcal{P}(s)`. -/
 private lemma exists_isOpen_addition (s : ℂ) (hs : s ∉ L.lattice) :
     ∃ V : Set ℂ, IsOpen V ∧ V.Nonempty ∧ ∀ z ∈ V, z ∉ L.lattice ∧ s - z ∉ L.lattice ∧
       4 * (℘[L] z + ℘[L] (s - z) + ℘[L] s) * (℘[L] z - ℘[L] (s - z)) ^ 2 =
@@ -265,9 +283,9 @@ private lemma exists_isOpen_addition (s : ℂ) (hs : s ∉ L.lattice) :
   field_simp at h'
   linear_combination h'
 
-/-- The addition theorem in polynomial form, which also covers `℘(z) = ℘(w)`: by the identity
-theorem it extends from the open set of `PeriodPair.exists_isOpen_addition` to the connected set
-of all `z` with `z, s - z ∉ Λ`. -/
+/-- The addition theorem in polynomial form, which also covers $`\mathcal{P}(z) = \mathcal{P}(w)`:
+by the identity theorem it extends from the open set of {name}`PeriodPair.exists_isOpen_addition` to
+the connected set of all {lean}`z` with $`z, s - z \notin \Lambda`. -/
 private lemma addition_poly (hz : z ∉ L.lattice) (hw : w ∉ L.lattice) (hzw : z + w ∉ L.lattice) :
     4 * (℘[L] z + ℘[L] w + ℘[L] (z + w)) * (℘[L] z - ℘[L] w) ^ 2 = (℘'[L] z - ℘'[L] w) ^ 2 := by
   set s := z + w
@@ -302,8 +320,10 @@ private lemma add_notMem_lattice_of_weierstrassP_ne (h : ℘[L] z ≠ ℘[L] w) 
   have hw : w = -z + ((⟨z + w, hzw⟩ : L.lattice) : ℂ) := by simp
   rw [hw, L.weierstrassP_add_coe, weierstrassP_neg]
 
-/-- **The addition theorem for `℘`.** If `z, w ∉ Λ` and `℘(z) ≠ ℘(w)`, then
-`℘(z + w) = ((℘'(z) - ℘'(w)) / (℘(z) - ℘(w)))² / 4 - ℘(z) - ℘(w)`. -/
+/-- *The addition theorem for {forward_lean}`℘`.* If $`z, w \notin \Lambda` and
+$`\mathcal{P}(z) \ne \mathcal{P}(w)`, then
+$`\mathcal{P}(z + w) = ((\mathcal{P}'(z) - \mathcal{P}'(w)) / (\mathcal{P}(z) - \mathcal{P}(w)))^2 / 4 - \mathcal{P}(z) - \mathcal{P}(w)`.
+-/
 theorem weierstrassP_add (hz : z ∉ L.lattice) (hw : w ∉ L.lattice) (h : ℘[L] z ≠ ℘[L] w) :
     ℘[L] (z + w) = ((℘'[L] z - ℘'[L] w) / (℘[L] z - ℘[L] w)) ^ 2 / 4 - ℘[L] z - ℘[L] w := by
   have := L.addition_poly hz hw (L.add_notMem_lattice_of_weierstrassP_ne h)
@@ -311,9 +331,12 @@ theorem weierstrassP_add (hz : z ∉ L.lattice) (hw : w ∉ L.lattice) (h : ℘[
   field_simp
   linear_combination this
 
-/-- **The addition theorem for `℘'`.** If `z, w ∉ Λ` and `℘(z) ≠ ℘(w)`, then
-`℘'(z + w) = -m (℘(z + w) - ℘(z)) - ℘'(z)` with `m = (℘'(z) - ℘'(w)) / (℘(z) - ℘(w))`: the points
-`(℘(z), ℘'(z))`, `(℘(w), ℘'(w))` and `(℘(z + w), -℘'(z + w))` lie on a line of slope `m`. -/
+/-- *The addition theorem for {forward_lean}`℘'`.* If $`z, w \notin \Lambda` and
+$`\mathcal{P}(z) \ne \mathcal{P}(w)`, then
+$`\mathcal{P}'(z + w) = -m (\mathcal{P}(z + w) - \mathcal{P}(z)) - \mathcal{P}'(z)` with
+$`m = (\mathcal{P}'(z) - \mathcal{P}'(w)) / (\mathcal{P}(z) - \mathcal{P}(w))`: the points
+$`(\mathcal{P}(z), \mathcal{P}'(z))`, $`(\mathcal{P}(w), \mathcal{P}'(w))` and
+$`(\mathcal{P}(z + w), -\mathcal{P}'(z + w))` lie on a line of slope $`m`. -/
 theorem derivWeierstrassP_add (hz : z ∉ L.lattice) (hw : w ∉ L.lattice) (h : ℘[L] z ≠ ℘[L] w) :
     ℘'[L] (z + w) =
       -((℘'[L] z - ℘'[L] w) / (℘[L] z - ℘[L] w)) * (℘[L] (z + w) - ℘[L] z) - ℘'[L] z := by
@@ -338,8 +361,9 @@ theorem derivWeierstrassP_add (hz : z ∉ L.lattice) (hw : w ∉ L.lattice) (h :
 
 /-! ### The group law -/
 
-/-- The chord case of the group law: for `z, w ∉ Λ` with `℘(z) ≠ ℘(w)`, the points `P(z)` and
-`P(w)` have distinct `x`-coordinates, and their sum is `P(z + w)` by the addition theorems. -/
+/-- The chord case of the group law: for $`z, w \notin \Lambda` with
+$`\mathcal{P}(z) \ne \mathcal{P}(w)`, the points $`P(z)` and $`P(w)` have distinct $`x`-coordinates,
+and their sum is $`P(z + w)` by the addition theorems. -/
 private lemma weierstrassPoint_add_of_weierstrassP_ne (hz : z ∉ L.lattice) (hw : w ∉ L.lattice)
     (h : ℘[L] z ≠ ℘[L] w) :
     L.weierstrassPoint (z + w) = L.weierstrassPoint z + L.weierstrassPoint w := by
@@ -358,8 +382,10 @@ private lemma weierstrassPoint_add_of_weierstrassP_ne (hz : z ∉ L.lattice) (hw
     field_simp
     ring
 
-/-- For `w ∉ Λ`, `℘(w + t) ≠ ℘(w)` for all small `t ≠ 0`. Otherwise `℘` would be constant near
-`w`, so `℘'(w) = ℘''(w) = 0` and `(℘(w), ℘'(w) / 2)` would be a singular point of the curve. -/
+/-- For $`w \notin \Lambda`, $`\mathcal{P}(w + t) \ne \mathcal{P}(w)` for all small $`t \ne 0`.
+Otherwise {forward_lean}`℘` would be constant near {lean}`w`, so
+$`\mathcal{P}'(w) = \mathcal{P}''(w) = 0` and $`(\mathcal{P}(w), \mathcal{P}'(w) / 2)` would be a
+singular point of the curve. -/
 private lemma eventually_weierstrassP_add_ne (hw : w ∉ L.lattice) :
     ∀ᶠ t in 𝓝[≠] 0, ℘[L] (w + t) ≠ ℘[L] w := by
   have hw' : w + 0 ∉ L.lattice := by simpa using hw
@@ -388,8 +414,9 @@ private lemma eventually_weierstrassP_add_ne (hw : w ∉ L.lattice) :
     · exact h (by ring)
   · filter_upwards [h] with t ht using sub_ne_zero.mp ht
 
-/-- **The addition law.** The point map `z ↦ (℘(z), ℘'(z) / 2)` (sending `Λ` to the point at
-infinity) is additive: `P(z + w) = P(z) + P(w)` in the group of points of the Weierstrass curve. -/
+/-- *The addition law.* The point map $`z \mapsto (\mathcal{P}(z), \mathcal{P}'(z) / 2)` (sending
+$`\Lambda` to the point at infinity) is additive: $`P(z + w) = P(z) + P(w)` in the group of points
+of the Weierstrass curve. -/
 @[simp]
 theorem weierstrassPoint_add (z w : ℂ) :
     L.weierstrassPoint (z + w) = L.weierstrassPoint z + L.weierstrassPoint w := by
@@ -420,8 +447,8 @@ theorem weierstrassPoint_add (z w : ℂ) :
   rw [add_assoc, e₂, e₃, ← add_assoc] at e₁
   exact (add_right_cancel e₁).symm
 
-/-- The point map `z ↦ (℘(z), ℘'(z) / 2)` as a group homomorphism from `ℂ` to the points of the
-Weierstrass curve of `L`. -/
+/-- The point map $`z \mapsto (\mathcal{P}(z), \mathcal{P}'(z) / 2)` as a group homomorphism from
+$`\mathbb{C}` to the points of the Weierstrass curve of {lean}`L`. -/
 def weierstrassPointHom : ℂ →+ L.weierstrassCurve.toAffine.Point where
   toFun := L.weierstrassPoint
   map_zero' := L.weierstrassPoint_zero
@@ -440,16 +467,17 @@ lemma ker_weierstrassPointHom : L.weierstrassPointHom.ker = L.lattice.toAddSubgr
   ext z
   simp
 
-/-- Two points of `ℂ` have the same image under the point map exactly when they differ by a
-period. -/
+/-- Two points of $`\mathbb{C}` have the same image under the point map exactly when they differ by
+a period. -/
 lemma weierstrassPoint_eq_weierstrassPoint_iff {z w : ℂ} :
     L.weierstrassPoint z = L.weierstrassPoint w ↔ z - w ∈ L.lattice := by
   rw [← sub_eq_zero, ← L.weierstrassPointHom_apply, ← L.weierstrassPointHom_apply, ← map_sub,
     L.weierstrassPointHom_apply, L.weierstrassPoint_eq_zero_iff]
 
-/-- Division points depend only on their coordinates modulo `N`: if `m ≡ m'` and `n ≡ n'`
-modulo `N`, then `(m ω₁ + n ω₂) / N` and `(m' ω₁ + n' ω₂) / N` give the same point. At `N = 0`,
-both arguments are `0` by Lean’s division-by-zero convention. -/
+/-- Division points depend only on their coordinates modulo {lean}`N`: if $`m \equiv m'` and
+$`n \equiv n'` modulo {lean}`N`, then $`(m \omega_1 + n \omega_2) / N` and
+$`(m' \omega_1 + n' \omega_2) / N` give the same point. At $`N = 0`, both arguments are $`0` by
+Lean’s division-by-zero convention. -/
 theorem weierstrassPoint_div_eq_of_intCast_eq (N : ℕ) {m n m' n' : ℤ}
     (hm : (m : ZMod N) = m') (hn : (n : ZMod N) = n') :
     L.weierstrassPoint ((m * L.ω₁ + n * L.ω₂) / N) =
@@ -462,8 +490,9 @@ theorem weierstrassPoint_div_eq_of_intCast_eq (N : ℕ) {m n m' n' : ℤ}
   push_cast
   ring
 
-/-- At positive level, two division points `(m ω₁ + n ω₂) / N` and `(m' ω₁ + n' ω₂) / N` give
-the same point exactly when their coordinates agree modulo `N`. -/
+/-- At positive level, two division points $`(m \omega_1 + n \omega_2) / N` and
+$`(m' \omega_1 + n' \omega_2) / N` give the same point exactly when their coordinates agree modulo
+{lean}`N`. -/
 @[simp]
 theorem weierstrassPoint_div_eq_weierstrassPoint_div_iff {N : ℕ} [NeZero N] {m n m' n' : ℤ} :
     L.weierstrassPoint ((m * L.ω₁ + n * L.ω₂) / N) =
@@ -502,9 +531,10 @@ theorem weierstrassP_eq_weierstrassP_iff {z w : ℂ} (hz : z ∉ L.lattice)
       L.weierstrassPoint_eq_zero_iff]
   rw [L.weierstrassPoint_eq_weierstrassPoint_iff, hadd]
 
-/-- **The complex uniformization** `ℂ / Λ ≃+ E_Λ(ℂ)`, induced by the point map
-`z ↦ (℘(z), ℘'(z) / 2)` (`PeriodPair.weierstrassPoint`), which is a surjective group homomorphism
-with kernel `Λ`. -/
+/-- *The complex uniformization* $`\mathbb{C} / \Lambda \simeq_{+} E_\Lambda(\mathbb{C})`, induced
+by the point map $`z \mapsto (\mathcal{P}(z), \mathcal{P}'(z) / 2)`
+({name}`PeriodPair.weierstrassPoint`), which is a surjective group homomorphism with kernel
+$`\Lambda`. -/
 def weierstrassPointEquiv :
     (ℂ ⧸ L.lattice.toAddSubgroup) ≃+ L.weierstrassCurve.toAffine.Point :=
   QuotientAddGroup.liftEquiv _
@@ -520,8 +550,8 @@ lemma weierstrassPointEquiv_symm_weierstrassPoint (z : ℂ) :
     L.weierstrassPointEquiv.symm (L.weierstrassPoint z) = QuotientAddGroup.mk z := by
   rw [AddEquiv.symm_apply_eq, weierstrassPointEquiv_mk]
 
-/-- Two homomorphisms out of the points of the Weierstrass curve of `L` agree if they agree on
-every `P(z)`. -/
+/-- Two homomorphisms out of the points of the Weierstrass curve of {lean}`L` agree if they agree on
+every $`P(z)`. -/
 lemma pointHom_ext {G : Type*} [AddZero G] {f g : L.weierstrassCurve.toAffine.Point →+ G}
     (h : ∀ z, f (L.weierstrassPoint z) = g (L.weierstrassPoint z)) : f = g := by
   ext P

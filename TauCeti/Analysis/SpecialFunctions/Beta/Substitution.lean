@@ -8,20 +8,22 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Algebra.Field.LinearFractional
 
+set_option doc.verso true
+
 /-!
 # The beta weight under the half-line chart
 
-The chart `u ↦ u / (1 - u)` takes the complex second-beta weight to the first-beta
-weight. Its positive Jacobian matches the substitution API in `Analysis.Calculus.RealCharts`.
+The chart $`u \mapsto u / (1 - u)` takes the complex second-beta weight to the first-beta
+weight. Its positive Jacobian matches the substitution API in the real-charts calculus module.
 -/
 
 public section
 
 namespace Complex
 
-/-- Under the chart `u ↦ u / (1 - u)` for `u < 1`, the Mellin integrand of
-`(1 + t)^{-a}` at `s`, including the positive Jacobian, becomes the beta weight with
-parameters `s` and `a - s`. -/
+/-- Under the chart $`u \mapsto u / (1 - u)` for $`u < 1`, the Mellin integrand of
+$`(1 + t)^{-a}` at {lean}`s`, including the positive Jacobian, becomes the beta weight with
+parameters {lean}`s` and $`a - s`. -/
 theorem inv_sq_smul_div_cpow_smul_one_add_cpow (s a : ℂ) {u : ℝ}
     (hu : u < 1) :
     ((1 - u) ^ 2)⁻¹ •

@@ -14,52 +14,62 @@ import TauCeti.Analysis.SpecialFunctions.Bessel.Rotation
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecialFunctions.Pow.TwoDivPi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hankel's expansions of `H⁽¹⁾_ν` and `H⁽²⁾_ν` for large argument
+# Hankel's expansions of $`H^{(1)}_{\nu}` and $`H^{(2)}_{\nu}` for large argument
 
-Put `ω = z - νπ/2 - π/4`. For every complex order `ν`, every `N` and every `δ > 0`, as `z → ∞`,
+Put $`\omega = z - \nu\pi/2 - \pi/4`. For every complex order $`\nu`, every $`N` and every
+$`\delta > 0`, as $`z \to \infty`,
 
-`H⁽¹⁾_ν(z) = (2/(πz))^{1/2} e^{iω} (∑_{k < N} iᵏ a_k(ν) z^{-k} + O(|z|^{-N}))`
-in `-π/2 + δ ≤ arg z < π`, and
+$`H^{(1)}_{\nu}(z) = (2/(\pi z))^{1/2} e^{i\omega} \left(\sum_{k < N} i^k a_k(\nu) z^{-k} + O(|z|^{-N})\right)`
+in $`-\pi/2 + \delta \le \arg z < \pi`, and
 
-`H⁽²⁾_ν(z) = (2/(πz))^{1/2} e^{-iω} (∑_{k < N} (-i)ᵏ a_k(ν) z^{-k} + O(|z|^{-N}))`
-in `-π < arg z ≤ π/2 - δ`
+$`H^{(2)}_{\nu}(z) = (2/(\pi z))^{1/2} e^{-i\omega} \left(\sum_{k < N} (-i)^k a_k(\nu) z^{-k} + O(|z|^{-N})\right)`
+in $`-\pi < \arg z \le \pi/2 - \delta`
 
-(DLMF 10.17.5 and 10.17.6), where `a_k(ν)` are Hankel's coefficients `TauCeti.hankelCoeff`. For
-`δ ≤ π/2` both sectors contain the positive real axis, where the two functions are the outgoing and
-the incoming cylindrical wave for the time factor `e^{-it}`.
+(DLMF 10.17.5 and 10.17.6), where $`a_k(\nu)` are Hankel's coefficients {name}`TauCeti.hankelCoeff`.
+For $`\delta \le \pi/2` both sectors contain the positive real axis, where the two functions are the
+outgoing and the incoming cylindrical wave for the time factor $`e^{-it}`.
 
-By the connection formula `K_ν(-iz) = (πi/2) e^{νπi/2} H⁽¹⁾_ν(z)` (DLMF 10.27.8), the first is the
-expansion of `K_ν(w)` in the sector `|arg w| ≤ π - min δ (π/2)` at `w = -iz`, which is why its
-sector is not symmetric about the positive axis. The second follows by conjugation.
+By the connection formula $`K_{\nu}(-iz) = (\pi i/2) e^{\nu\pi i/2} H^{(1)}_{\nu}(z)` (DLMF
+10.27.8), the first is the expansion of $`K_{\nu}(w)` in the sector
+$`|\arg w| \le \pi - \min \delta (\pi/2)` at $`w = -iz`, which is why its sector is not symmetric
+about the positive axis. The second follows by conjugation.
 
-DLMF states the expansions in larger sectors, `-π + δ ≤ arg z ≤ 2π - δ` for `H⁽¹⁾_ν`. Two different
-restrictions account for the rest of that sector. For `-π + δ ≤ arg z < -π/2 + δ` the point `z` has
-a principal argument, but `arg z - π/2`, the argument of `-iz` continued from the positive axis, is
-within `δ` of the end `-π` of the principal range for `K_ν`, or beyond it. For `arg z ≥ π` it is
-`z` itself that is at or beyond the cut of the principal branch of `H⁽¹⁾_ν`.
+DLMF states the expansions in larger sectors, $`-\pi + \delta \le \arg z \le 2\pi - \delta` for
+$`H^{(1)}_{\nu}`. Two different restrictions account for the rest of that sector. For
+$`-\pi + \delta \le \arg z < -\pi/2 + \delta` the point $`z` has a principal argument, but
+$`\arg z - \pi/2`, the argument of $`-iz` continued from the positive axis, is within $`\delta` of
+the end $`-\pi` of the principal range for $`K_{\nu}`, or beyond it. For $`\arg z \ge \pi` it is
+$`z` itself that is at or beyond the cut of the principal branch of $`H^{(1)}_{\nu}`.
 
-Since `H⁽¹⁾_{ν+1}` has the leading term of `-i H⁽¹⁾_ν`, the derivative satisfies
-`(H⁽¹⁾_ν)′(z) - i H⁽¹⁾_ν(z) = O(|e^{iω}| |z|^{-3/2})`, one order smaller than `H⁽¹⁾_ν` itself. On
-the positive axis this is the Sommerfeld radiation condition for the outgoing cylindrical wave.
+Since $`H^{(1)}_{\nu+1}` has the leading term of $`-i H^{(1)}_{\nu}`, the derivative satisfies
+$`(H^{(1)}_{\nu})'(z) - i H^{(1)}_{\nu}(z) = O(|e^{i\omega}| |z|^{-3/2})`, one order smaller than
+$`H^{(1)}_{\nu}` itself. On the positive axis this is the Sommerfeld radiation condition for the
+outgoing cylindrical wave.
 
 ## Main results
 
-* `Complex.isBigO_hankelH1_sub_sum`, `Complex.isBigO_hankelH2_sub_sum`: the expansions.
-* `Complex.isBigO_deriv_hankelH1_sub`, `Complex.isBigO_deriv_hankelH2_add`: the derivatives to
-  leading order.
-* `Complex.isBigO_hankelH1_ofReal_sub_sum`, `Complex.isBigO_hankelH2_ofReal_sub_sum`,
-  `Complex.isBigO_deriv_hankelH1_ofReal_sub`, `Complex.isBigO_deriv_hankelH2_ofReal_add`: the same
-  on the positive axis, with the bounds as powers of `x`.
+* {forward}`Complex.isBigO_hankelH1_sub_sum`, {forward}`Complex.isBigO_hankelH2_sub_sum`: the
+  expansions.
+* {forward}`Complex.isBigO_deriv_hankelH1_sub`, {forward}`Complex.isBigO_deriv_hankelH2_add`: the
+  derivatives to leading order.
+* {forward}`Complex.isBigO_hankelH1_ofReal_sub_sum`,
+  {forward}`Complex.isBigO_hankelH2_ofReal_sub_sum`,
+  {forward}`Complex.isBigO_deriv_hankelH1_ofReal_sub`,
+  {forward}`Complex.isBigO_deriv_hankelH2_ofReal_add`: the same on the positive axis, with the
+  bounds as powers of $`x`.
 
 ## References
 
-* F. W. J. Olver, *Asymptotics and Special Functions*, A K Peters, 1997, Chapter 7, (4.03)–(4.04),
+* F. W. J. Olver, _Asymptotics and Special Functions_, A K Peters, 1997, Chapter 7, (4.03)–(4.04),
   p. 238.
-* N. M. Temme, *Special Functions*, Wiley, 1996, (9.48)–(9.51), pp. 238–239.
-* *NIST Digital Library of Mathematical Functions*, 10.17.5, 10.17.6 and 10.27.8,
-  <https://dlmf.nist.gov/10.17>, <https://dlmf.nist.gov/10.27>.
+* N. M. Temme, _Special Functions_, Wiley, 1996, (9.48)–(9.51), pp. 238–239.
+* _NIST Digital Library of Mathematical Functions_, 10.17.5, 10.17.6 and 10.27.8,
+  {url}`https://dlmf.nist.gov/10.17`, {url}`https://dlmf.nist.gov/10.27`.
 -/
 
 public section
@@ -69,9 +79,9 @@ open scoped ComplexConjugate Real
 
 namespace Complex
 
-/-! ### Rotation to `K_ν` -/
+/-! ### Rotation to $`K_{\nu}` -/
 
-/-- The base `2/(πz)` of the prefactor of the Hankel functions has argument `-arg z` off the
+/-- The base $`2/(\pi z)` of the prefactor of the Hankel functions has argument $`-\arg z` off the
 negative real axis. -/
 private theorem arg_two_div_pi_mul {z : ℂ} (hz : arg z ≠ π) : arg (2 / (π * z)) = -arg z := by
   have h : (2 : ℂ) / (π * z) = ((2 / π : ℝ) : ℂ) / z := by
@@ -79,9 +89,9 @@ private theorem arg_two_div_pi_mul {z : ℂ} (hz : arg z ≠ π) : arg (2 / (π 
     rw [div_div]
   rw [h, arg_ofReal_div _ (by positivity) hz]
 
-/-- With `v = u⁻¹`, the prefactor `(π/(2uz))^{1/2}` of the expansion of `K_ν` at `uz` is
-`(π/2) v^{1/2}` times the prefactor `(2/(πz))^{1/2}` of the Hankel functions at `z`, provided
-`arg v + arg (2/(πz))` lies in `(-π, π]`. -/
+/-- With $`v = u^{-1}`, the prefactor $`(\pi/(2uz))^{1/2}` of the expansion of $`K_{\nu}` at $`uz`
+is $`(\pi/2) v^{1/2}` times the prefactor $`(2/(\pi z))^{1/2}` of the Hankel functions at {lean}`z`,
+provided $`\arg v + \arg(2/(\pi z))` lies in $`(-\pi, \pi]`. -/
 private theorem pi_div_two_mul_mul_cpow_half {u v z : ℂ} (huv : v * u = 1)
     (harg : arg v + arg (2 / (π * z)) ∈ Ioc (-π) π) :
     ((π : ℂ) / (2 * (u * z))) ^ (1 / 2 : ℂ) =
@@ -92,8 +102,8 @@ private theorem pi_div_two_mul_mul_cpow_half {u v z : ℂ} (huv : v * u = 1)
     ring
   rw [pi_div_two_mul_cpow_one_half, h, mul_cpow harg]
 
-/-- The constant of `H⁽¹⁾_ν(z) = (2/(πi)) e^{-νπi/2} K_ν(-iz)` times that of the prefactor of `K_ν`
-is the constant part `e^{-i(νπ/2 + π/4)}` of `e^{iω}`. -/
+/-- The constant of $`H^{(1)}_{\nu}(z) = (2/(\pi i)) e^{-\nu\pi i/2} K_{\nu}(-iz)` times that of the
+prefactor of $`K_{\nu}` is the constant part $`e^{-i(\nu\pi/2 + \pi/4)}` of $`e^{i\omega}`. -/
 private theorem two_div_pi_mul_I_mul_cpow_half (ν : ℂ) :
     2 / (π * I) * cexp (-(ν * π * I / 2)) * (π / 2 * I ^ (1 / 2 : ℂ)) =
       cexp (-(ν * π * I / 2)) * cexp (-(π * I / 4)) := by
@@ -109,9 +119,11 @@ private theorem two_div_pi_mul_I_mul_cpow_half (ν : ℂ) :
 
 /-! ### The expansions -/
 
-/-- **Hankel's expansion of `H⁽¹⁾_ν`** (DLMF 10.17.5): for every complex order `ν`, every `δ > 0`
-and every `N`, as `z → ∞` in `-π/2 + δ ≤ arg z < π`, with `ω = z - νπ/2 - π/4`,
-`H⁽¹⁾_ν(z) - (2/(πz))^{1/2} e^{iω} ∑_{k < N} iᵏ a_k(ν) z^{-k} = O(|e^{iω}| |z|^{-N - 1/2})`. -/
+/-- *Hankel's expansion of $`H^{(1)}_{\nu}`* (DLMF 10.17.5): for every complex order {lean}`ν`,
+every $`\delta > 0` and every {lean}`N`, as $`z \to \infty` in $`-\pi/2 + \delta \le \arg z < \pi`,
+with $`\omega = z - \nu\pi/2 - \pi/4`,
+$`H^{(1)}_{\nu}(z) - (2/(\pi z))^{1/2} e^{i\omega} \sum_{k < N} i^k a_k(\nu) z^{-k} = O(|e^{i\omega}| |z|^{-N - 1/2})`.
+-/
 theorem isBigO_hankelH1_sub_sum (ν : ℂ) {δ : ℝ} (hδ : 0 < δ) (N : ℕ) :
     (fun z ↦ hankelH1 ν z - (2 / (π * z)) ^ (1 / 2 : ℂ) * cexp (I * (z - ν * π / 2 - π / 4)) *
         ∑ k ∈ Finset.range N, I ^ k * hankelCoeff ν k / z ^ k)
@@ -151,9 +163,11 @@ theorem isBigO_hankelH1_sub_sum (ν : ℂ) {δ : ℝ} (hδ : 0 < δ) (N : ℕ) :
     ring
   · simp only [Function.comp_apply, hexp, norm_mul, norm_neg, norm_I, one_mul, mul_assoc]
 
-/-- **Hankel's expansion of `H⁽²⁾_ν`** (DLMF 10.17.6): for every complex order `ν`, every `δ > 0`
-and every `N`, as `z → ∞` in `-π < arg z ≤ π/2 - δ`, with `ω = z - νπ/2 - π/4`,
-`H⁽²⁾_ν(z) - (2/(πz))^{1/2} e^{-iω} ∑_{k < N} (-i)ᵏ a_k(ν) z^{-k} = O(|e^{-iω}| |z|^{-N - 1/2})`. -/
+/-- *Hankel's expansion of $`H^{(2)}_{\nu}`* (DLMF 10.17.6): for every complex order {lean}`ν`,
+every $`\delta > 0` and every {lean}`N`, as $`z \to \infty` in $`-\pi < \arg z \le \pi/2 - \delta`,
+with $`\omega = z - \nu\pi/2 - \pi/4`,
+$`H^{(2)}_{\nu}(z) - (2/(\pi z))^{1/2} e^{-i\omega} \sum_{k < N} (-i)^k a_k(\nu) z^{-k} = O(|e^{-i\omega}| |z|^{-N - 1/2})`.
+-/
 theorem isBigO_hankelH2_sub_sum (ν : ℂ) {δ : ℝ} (hδ : 0 < δ) (N : ℕ) :
     (fun z ↦ hankelH2 ν z - (2 / (π * z)) ^ (1 / 2 : ℂ) * cexp (-I * (z - ν * π / 2 - π / 4)) *
         ∑ k ∈ Finset.range N, (-I) ^ k * hankelCoeff ν k / z ^ k)
@@ -191,8 +205,8 @@ theorem isBigO_hankelH2_sub_sum (ν : ℂ) {δ : ℝ} (hδ : 0 < δ) (N : ℕ) :
 
 /-! ### The derivatives to leading order -/
 
-/-- Combining the two leading terms in `(H_ν)′ = (ν/z) H_ν - H_{ν+1}`, when the leading term of
-`g = H_{ν+1}` is `b` times the leading term `P e` of `f = H_ν`. -/
+/-- Combining the two leading terms in $`(H_{\nu})' = (\nu/z) H_{\nu} - H_{\nu+1}`, when the leading
+term of $`g = H_{\nu+1}` is {lean}`b` times the leading term $`P e` of $`f = H_{\nu}`. -/
 private theorem isBigO_div_mul_sub_add {l : Filter ℂ} {f g P e : ℂ → ℂ} (ν b : ℂ)
     (hf₀ : f =O[l] fun z ↦ ‖e z‖ * ‖z‖ ^ (-(1 / 2) : ℝ))
     (hf : (fun z ↦ f z - P z * e z) =O[l] fun z ↦ ‖e z‖ * ‖z‖ ^ (-(3 / 2) : ℝ))
@@ -207,9 +221,9 @@ private theorem isBigO_div_mul_sub_add {l : Filter ℂ} {f g P e : ℂ → ℂ} 
     ring
   exact ((h₀.sub hg).add (hf.const_mul_left b)).congr_left fun z ↦ by ring
 
-/-- **The derivative of `H⁽¹⁾_ν` to leading order**: for every `δ > 0`, as `z → ∞` in
-`-π/2 + δ ≤ arg z < π`, with `ω = z - νπ/2 - π/4`,
-`(H⁽¹⁾_ν)′(z) - i H⁽¹⁾_ν(z) = O(|e^{iω}| |z|^{-3/2})`. -/
+/-- *The derivative of $`H^{(1)}_{\nu}` to leading order*: for every $`\delta > 0`, as
+$`z \to \infty` in $`-\pi/2 + \delta \le \arg z < \pi`, with $`\omega = z - \nu\pi/2 - \pi/4`,
+$`(H^{(1)}_{\nu})'(z) - i H^{(1)}_{\nu}(z) = O(|e^{i\omega}| |z|^{-3/2})`. -/
 theorem isBigO_deriv_hankelH1_sub (ν : ℂ) {δ : ℝ} (hδ : 0 < δ) :
     (fun z ↦ deriv (hankelH1 ν) z - I * hankelH1 ν z)
       =O[cobounded ℂ ⊓ 𝓟 {z | -(π / 2) + δ ≤ arg z ∧ arg z ≠ π}]
@@ -231,9 +245,9 @@ theorem isBigO_deriv_hankelH1_sub (ν : ℂ) {δ : ℝ} (hδ : 0 < δ) :
   rw [deriv_hankelH1 ν (mem_slitPlane_iff_arg.2 ⟨hzπ, hz0⟩)]
   ring
 
-/-- **The derivative of `H⁽²⁾_ν` to leading order**: for every `δ > 0`, as `z → ∞` in
-`-π < arg z ≤ π/2 - δ`, with `ω = z - νπ/2 - π/4`,
-`(H⁽²⁾_ν)′(z) + i H⁽²⁾_ν(z) = O(|e^{-iω}| |z|^{-3/2})`. -/
+/-- *The derivative of $`H^{(2)}_{\nu}` to leading order*: for every $`\delta > 0`, as
+$`z \to \infty` in $`-\pi < \arg z \le \pi/2 - \delta`, with $`\omega = z - \nu\pi/2 - \pi/4`,
+$`(H^{(2)}_{\nu})'(z) + i H^{(2)}_{\nu}(z) = O(|e^{-i\omega}| |z|^{-3/2})`. -/
 theorem isBigO_deriv_hankelH2_add (ν : ℂ) {δ : ℝ} (hδ : 0 < δ) :
     (fun z ↦ deriv (hankelH2 ν) z + I * hankelH2 ν z)
       =O[cobounded ℂ ⊓ 𝓟 {z | arg z ≤ π / 2 - δ}]
@@ -257,9 +271,9 @@ theorem isBigO_deriv_hankelH2_add (ν : ℂ) {δ : ℝ} (hδ : 0 < δ) :
 
 /-! ### The positive real axis -/
 
-/-- Hankel's expansion of `H⁽¹⁾_ν` on the positive axis (DLMF 10.17.5): as `x → +∞`,
-`H⁽¹⁾_ν(x) - (2/(πx))^{1/2} e^{iω} ∑_{k < N} iᵏ a_k(ν) x^{-k} = O(x^{-N - 1/2})` with
-`ω = x - νπ/2 - π/4`. -/
+/-- Hankel's expansion of $`H^{(1)}_{\nu}` on the positive axis (DLMF 10.17.5): as $`x \to +\infty`,
+$`H^{(1)}_{\nu}(x) - (2/(\pi x))^{1/2} e^{i\omega} \sum_{k < N} i^k a_k(\nu) x^{-k} = O(x^{-N - 1/2})`
+with $`\omega = x - \nu\pi/2 - \pi/4`. -/
 theorem isBigO_hankelH1_ofReal_sub_sum (ν : ℂ) (N : ℕ) :
     (fun x : ℝ ↦ hankelH1 ν x -
         (2 / (π * x)) ^ (1 / 2 : ℂ) * cexp (I * (x - ν * π / 2 - π / 4)) *
@@ -271,9 +285,9 @@ theorem isBigO_hankelH1_ofReal_sub_sum (ν : ℂ) (N : ℕ) :
     I_re ((eventually_ge_atTop 0).mono fun x hx ↦ by
       simp [arg_ofReal_of_nonneg hx, Real.pi_pos.ne])
 
-/-- Hankel's expansion of `H⁽²⁾_ν` on the positive axis (DLMF 10.17.6): as `x → +∞`,
-`H⁽²⁾_ν(x) - (2/(πx))^{1/2} e^{-iω} ∑_{k < N} (-i)ᵏ a_k(ν) x^{-k} = O(x^{-N - 1/2})` with
-`ω = x - νπ/2 - π/4`. -/
+/-- Hankel's expansion of $`H^{(2)}_{\nu}` on the positive axis (DLMF 10.17.6): as $`x \to +\infty`,
+$`H^{(2)}_{\nu}(x) - (2/(\pi x))^{1/2} e^{-i\omega} \sum_{k < N} (-i)^k a_k(\nu) x^{-k} = O(x^{-N - 1/2})`
+with $`\omega = x - \nu\pi/2 - \pi/4`. -/
 theorem isBigO_hankelH2_ofReal_sub_sum (ν : ℂ) (N : ℕ) :
     (fun x : ℝ ↦ hankelH2 ν x -
         (2 / (π * x)) ^ (1 / 2 : ℂ) * cexp (-I * (x - ν * π / 2 - π / 4)) *
@@ -285,8 +299,8 @@ theorem isBigO_hankelH2_ofReal_sub_sum (ν : ℂ) (N : ℕ) :
     (by simp) ((eventually_ge_atTop 0).mono fun x hx ↦ by
       simp [arg_ofReal_of_nonneg hx])
 
-/-- **`H⁽¹⁾_ν` is outgoing**: `(H⁽¹⁾_ν)′(x) - i H⁽¹⁾_ν(x) = O(x^{-3/2})` as `x → +∞`, while `H⁽¹⁾_ν`
-itself is of the order `x^{-1/2}`. -/
+/-- *$`H^{(1)}_{\nu}` is outgoing*: $`(H^{(1)}_{\nu})'(x) - i H^{(1)}_{\nu}(x) = O(x^{-3/2})` as
+$`x \to +\infty`, while $`H^{(1)}_{\nu}` itself is of the order $`x^{-1/2}`. -/
 theorem isBigO_deriv_hankelH1_ofReal_sub (ν : ℂ) :
     (fun x : ℝ ↦ deriv (hankelH1 ν) x - I * hankelH1 ν x)
       =O[atTop] fun x ↦ x ^ (-(3 / 2) : ℝ) :=
@@ -296,8 +310,8 @@ theorem isBigO_deriv_hankelH1_ofReal_sub (ν : ℂ) :
     I_re ((eventually_ge_atTop 0).mono fun x hx ↦ by
       simp [arg_ofReal_of_nonneg hx, Real.pi_pos.ne])
 
-/-- **`H⁽²⁾_ν` is incoming**: `(H⁽²⁾_ν)′(x) + i H⁽²⁾_ν(x) = O(x^{-3/2})` as `x → +∞`, while `H⁽²⁾_ν`
-itself is of the order `x^{-1/2}`. -/
+/-- *$`H^{(2)}_{\nu}` is incoming*: $`(H^{(2)}_{\nu})'(x) + i H^{(2)}_{\nu}(x) = O(x^{-3/2})` as
+$`x \to +\infty`, while $`H^{(2)}_{\nu}` itself is of the order $`x^{-1/2}`. -/
 theorem isBigO_deriv_hankelH2_ofReal_add (ν : ℂ) :
     (fun x : ℝ ↦ deriv (hankelH2 ν) x + I * hankelH2 ν x)
       =O[atTop] fun x ↦ x ^ (-(3 / 2) : ℝ) :=

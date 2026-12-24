@@ -11,52 +11,58 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import TauCeti.Analysis.SpecialFunctions.Exp.QuadraticBound
 import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The exponential potential dominates the modular `√(1 + t²) - 1`
+# The exponential potential dominates the modular $`\sqrt{1 + t^2} - 1`
 
-The convex potential `exp (2t) - 1 - 2t` is nonnegative and vanishes to second order at `0`, like
-the modular `√(1 + t²) - 1`. For positive `t` it grows exponentially, but for negative `t` only
-linearly, as does the modular. This file records the comparison
+The convex potential $`\exp (2t) - 1 - 2t` is nonnegative and vanishes to second order at $`0`, like
+the modular $`\sqrt{1 + t^2} - 1`. For positive $`t` it grows exponentially, but for negative $`t`
+only linearly, as does the modular. This file records the comparison
 
-`√(1 + t²) - 1 ≤ exp (2t) - 1 - 2t`
+$`\sqrt{1 + t^2} - 1 \le \exp (2t) - 1 - 2t`
 
-(`Real.sqrt_one_add_sq_sub_one_le_exp_two_mul_sub_one_sub_two_mul`), which turns a bound on the
-potential into a bound on a quantity comparable to `min (t², |t|)`. It is the pointwise input to
-coercivity estimates for functionals with this potential, such as Taubes's functional for planar
+({forward}`Real.sqrt_one_add_sq_sub_one_le_exp_two_mul_sub_one_sub_two_mul`), which turns a bound on
+the potential into a bound on a quantity comparable to $`\min (t^2, |t|)`. It is the pointwise input
+to coercivity estimates for functionals with this potential, such as Taubes's functional for planar
 vortices.
 
-In the other direction, the potential is quadratic on every half-line `t ≤ M`:
-`exp (2t) - 1 - 2t ≤ 2 exp (2M) t²` for `0 ≤ M`
-(`Real.exp_two_mul_sub_one_sub_two_mul_le_mul_sq`). The potential lies above its tangent lines
-(`Real.exp_two_mul_sub_one_sub_two_mul_add_mul_le`), which makes a critical point of such a
-functional its minimizer. Its midpoint convexity defect is exactly a square:
-`Φ(a) + Φ(b) - 2 Φ((a + b) / 2) = (exp a - exp b)²` for `Φ(t) = exp (2t) - 1 - 2t`
-(`Real.exp_two_mul_sub_one_sub_two_mul_midpoint_defect_eq_sq`), the strict convexity behind the
-stability of the minimizer of such a functional.
+In the other direction, the potential is quadratic on every half-line $`t \le M`:
+$`\exp (2t) - 1 - 2t \le 2 \exp (2M) t^2` for $`0 \le M`
+({forward}`Real.exp_two_mul_sub_one_sub_two_mul_le_mul_sq`). The potential lies above its tangent
+lines ({forward}`Real.exp_two_mul_sub_one_sub_two_mul_add_mul_le`), which makes a critical point of
+such a functional its minimizer. Its midpoint convexity defect is exactly a square:
+$`\Phi(a) + \Phi(b) - 2 \Phi((a + b) / 2) = (\exp a - \exp b)^2` for $`\Phi(t) = \exp (2t) - 1 - 2t`
+({forward}`Real.exp_two_mul_sub_one_sub_two_mul_midpoint_defect_eq_sq`), the strict convexity behind
+the stability of the minimizer of such a functional.
 
 ## Main results
 
-* `Real.exp_two_mul_sub_one_sub_two_mul_nonneg`: for every real `t`, `0 ≤ exp (2t) - 1 - 2t`.
-* `Real.convexOn_exp_two_mul_sub_one_sub_two_mul`: the potential `exp (2t) - 1 - 2t` is convex.
-* `Real.sqrt_one_add_sq_sub_one_le_exp_two_mul_sub_one_sub_two_mul`: for every real `t`,
-  `√(1 + t²) - 1 ≤ exp (2t) - 1 - 2t`.
-* `Real.exp_two_mul_sub_one_sub_two_mul_le_mul_sq`: for `t ≤ M` with `0 ≤ M`,
-  `exp (2t) - 1 - 2t ≤ 2 exp (2M) t²`.
-* `Real.exp_two_mul_sub_one_sub_two_mul_add_mul_le`: the potential lies above its tangent lines.
-* `Real.exp_two_mul_sub_one_sub_two_mul_midpoint_defect_eq_sq`: the midpoint convexity defect of
-  `exp (2t) - 1 - 2t` is `(exp a - exp b)²`.
+* {forward}`Real.exp_two_mul_sub_one_sub_two_mul_nonneg`: for every real $`t`,
+  $`0 \le \exp (2t) - 1 - 2t`.
+* {forward}`Real.convexOn_exp_two_mul_sub_one_sub_two_mul`: the potential $`\exp (2t) - 1 - 2t` is
+  convex.
+* {forward}`Real.sqrt_one_add_sq_sub_one_le_exp_two_mul_sub_one_sub_two_mul`: for every real $`t`,
+  $`\sqrt{1 + t^2} - 1 \le \exp (2t) - 1 - 2t`.
+* {forward}`Real.exp_two_mul_sub_one_sub_two_mul_le_mul_sq`: for $`t \le M` with $`0 \le M`,
+  $`\exp (2t) - 1 - 2t \le 2 \exp (2M) t^2`.
+* {forward}`Real.exp_two_mul_sub_one_sub_two_mul_add_mul_le`: the potential lies above its tangent
+  lines.
+* {forward}`Real.exp_two_mul_sub_one_sub_two_mul_midpoint_defect_eq_sq`: the midpoint convexity
+  defect of $`\exp (2t) - 1 - 2t` is $`(\exp a - \exp b)^2`.
 -/
 
 public section
 
 namespace Real
 
-/-- The potential `exp (2t) - 1 - 2t` is nonnegative. -/
+/-- The potential $`\exp (2t) - 1 - 2t` is nonnegative. -/
 theorem exp_two_mul_sub_one_sub_two_mul_nonneg (t : ℝ) : 0 ≤ exp (2 * t) - 1 - 2 * t := by
   linarith [add_one_le_exp (2 * t)]
 
-/-- The potential `exp (2t) - 1 - 2t` is convex: it is the convex function `exp (2t)` minus an
+/-- The potential $`\exp (2t) - 1 - 2t` is convex: it is the convex function $`\exp (2t)` minus an
 affine function. -/
 theorem convexOn_exp_two_mul_sub_one_sub_two_mul :
     ConvexOn ℝ Set.univ fun t : ℝ ↦ exp (2 * t) - 1 - 2 * t := by
@@ -68,7 +74,7 @@ theorem convexOn_exp_two_mul_sub_one_sub_two_mul :
   rw [harg] at h
   linarith
 
-/-- The potential `exp (2t) - 1 - 2t` dominates the modular `√(1 + t²) - 1`. -/
+/-- The potential $`\exp (2t) - 1 - 2t` dominates the modular $`\sqrt{1 + t^2} - 1`. -/
 theorem sqrt_one_add_sq_sub_one_le_exp_two_mul_sub_one_sub_two_mul (t : ℝ) :
     √(1 + t ^ 2) - 1 ≤ exp (2 * t) - 1 - 2 * t := by
   have hsq : √(1 + t ^ 2) ≤ 1 + t ^ 2 / 2 :=
@@ -87,8 +93,8 @@ theorem sqrt_one_add_sq_sub_one_le_exp_two_mul_sub_one_sub_two_mul (t : ℝ) :
     rw [abs_of_nonpos ht] at habs
     nlinarith [exp_pos (2 * t)]
 
-/-- On the half-line `t ≤ M`, `0 ≤ M`, the potential `exp (2t) - 1 - 2t` is at most
-`2 exp (2M) t²`. -/
+/-- On the half-line $`t \le M`, $`0 \le M`, the potential $`\exp (2t) - 1 - 2t` is at most
+$`2 \exp (2M) t^2`. -/
 theorem exp_two_mul_sub_one_sub_two_mul_le_mul_sq {M t : ℝ} (hM : 0 ≤ M) (ht : t ≤ M) :
     exp (2 * t) - 1 - 2 * t ≤ 2 * exp (2 * M) * t ^ 2 := by
   rcases le_total t 0 with h0 | h0
@@ -100,8 +106,8 @@ theorem exp_two_mul_sub_one_sub_two_mul_le_mul_sq {M t : ℝ} (hM : 0 ≤ M) (ht
     have h1 : exp (2 * t) ≤ exp (2 * M) := exp_le_exp.2 (by linarith)
     nlinarith [sq_nonneg t]
 
-/-- **The tangent line inequality for the potential** `Φ(t) = exp (2t) - 1 - 2t`:
-`Φ(a) + Φ'(a) (b - a) ≤ Φ(b)`, where `Φ'(a) = 2 (exp (2a) - 1)`. -/
+/-- *The tangent line inequality for the potential* $`\Phi(t) = \exp (2t) - 1 - 2t`:
+$`\Phi(a) + \Phi'(a) (b - a) \le \Phi(b)`, where $`\Phi'(a) = 2 (\exp (2a) - 1)`. -/
 theorem exp_two_mul_sub_one_sub_two_mul_add_mul_le (a b : ℝ) :
     exp (2 * a) - 1 - 2 * a + 2 * (exp (2 * a) - 1) * (b - a) ≤ exp (2 * b) - 1 - 2 * b := by
   have h := add_one_le_exp (2 * (b - a))
@@ -110,8 +116,8 @@ theorem exp_two_mul_sub_one_sub_two_mul_add_mul_le (a b : ℝ) :
     ring_nf
   nlinarith [exp_pos (2 * a), mul_le_mul_of_nonneg_left h (exp_pos (2 * a)).le]
 
-/-- The midpoint convexity defect of the potential `Φ(t) = exp (2t) - 1 - 2t` is a square:
-`Φ(a) + Φ(b) - 2 Φ((a + b) / 2) = (exp a - exp b)²`. -/
+/-- The midpoint convexity defect of the potential $`\Phi(t) = \exp (2t) - 1 - 2t` is a square:
+$`\Phi(a) + \Phi(b) - 2 \Phi((a + b) / 2) = (\exp a - \exp b)^2`. -/
 theorem exp_two_mul_sub_one_sub_two_mul_midpoint_defect_eq_sq (a b : ℝ) :
     (exp (2 * a) - 1 - 2 * a) + (exp (2 * b) - 1 - 2 * b) -
         2 * (exp (2 * ((a + b) / 2)) - 1 - 2 * ((a + b) / 2)) =

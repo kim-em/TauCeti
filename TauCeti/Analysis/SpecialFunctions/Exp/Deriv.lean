@@ -14,57 +14,65 @@ import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of exponential functions
 
-Viewed as a function of a real vector variable, `Complex.exp` has the same iterated derivatives
-as it has over `ℂ`, restricted to real scalars. Since every complex derivative of `exp` is `exp`,
-every real iterated derivative of `Complex.exp` at `z` has norm `‖exp z‖`. This is the input a
-Faà di Bruno bound needs for compositions `Complex.exp ∘ f` with a real-differentiable `f`.
+Viewed as a function of a real vector variable, {name}`Complex.exp` has the same iterated
+derivatives as it has over $`\mathbb{C}`, restricted to real scalars. Since every complex derivative
+of $`\exp` is $`\exp`, every real iterated derivative of {name}`Complex.exp` at $`z` has norm
+$`\|\exp z\|`. This is the input a Faà di Bruno bound needs for compositions
+{forward_lean}`Complex.exp ∘ f` with a real-differentiable $`f`.
 
-For a function `f` on `ℝ`, `f ∘ exp` is differentiable at `y` exactly when `f` is differentiable
-at `exp y`, so the chain rule `(f ∘ exp)'(y) = e^y f'(e^y)` holds with no hypothesis on `f`.
+For a function $`f` on $`\mathbb{R}`, $`f \circ \exp` is differentiable at $`y` exactly when $`f` is
+differentiable at $`\exp y`, so the chain rule $`(f \circ \exp)'(y) = e^y f'(e^y)` holds with no
+hypothesis on $`f`.
 
 ## Main results
 
-* `HasDerivAt.cexp_neg_mul_comp_const_mul`: the derivative of `x ↦ exp (-x) * g (a * x)`.
-* `TauCeti.hasDerivAt_mul_exp_neg_mul`: `t ↦ c exp (-k t)` has derivative `-k c exp (-k t)`, so
-  it solves `x' = -k x`.
-* `TauCeti.deriv_mul_exp_comp_sq`: for `b(r) = r e^{φ(r²)}`, `b′(r) = e^{φ(r²)} (1 + 2r² φ′(r²))`.
-* `TauCeti.differentiableAt_comp_exp_iff`: `f ∘ exp` is differentiable at `y` exactly when `f` is
-  differentiable at `exp y`.
-* `TauCeti.deriv_comp_exp`: `(f ∘ exp)'(y) = e^y • f'(e^y)`, unconditionally.
-* `TauCeti.norm_fderiv_exp_two_mul_mul_sq_norm_le`: for a real function `v` and a function `g`
-  into a real inner product space, the derivative of `exp (2 v) |g|²` is at most
-  `2 exp v |g| (exp v |Dg| + exp v |g| |Dv|)`.
-* `TauCeti.norm_iteratedFDeriv_real_cexp`: every real iterated derivative of `Complex.exp` at `z`
-  has norm `‖exp z‖`.
-* `TauCeti.norm_iteratedFDeriv_real_exp`: every iterated derivative of `Real.exp` at `y` has norm
-  `exp y`.
-* `TauCeti.iteratedDeriv_cexp_const_mul_ofReal`: the `n`-th real derivative of
-  `s ↦ Complex.exp (z * s)` is `s ↦ z ^ n * Complex.exp (z * s)`.
-* `ContinuousLinearMap.norm_iteratedFDeriv_cexp_comp_le`: for a real-linear map `ℓ` to `ℂ`, the
-  `n`-th derivative of `x ↦ exp (ℓ x)` has norm at most `‖exp (ℓ x)‖ ‖ℓ‖ ^ n`.
-* `ContDiff.isBigO_iteratedFDeriv_succ_exp`: along any filter, the derivative of order `n + 1` of
-  `exp ℓ` is `O(ρ)` when the derivatives of `ℓ` of positive order up to that order are `O(ρ)` and
-  those of `exp ℓ` of lower order are bounded.
-* `ContDiff.isBigO_iteratedFDeriv_exp_sub_one`: along a filter on which `ρ` is bounded, the
-  derivative of order `n` of `exp ℓ - 1` is `O(ρ)` when the derivatives of `ℓ` of order at most `n`
-  are `O(ρ)`.
-* `ContDiffAt.norm_iteratedFDeriv_exp_comp_le`: the pointwise bound
-  `‖Dⁿ (exp f) (x)‖ ≤ n! exp (f x) max ε εⁿ` when the derivatives of `f` of orders `1` to `n` at
-  `x` have norm at most `ε`.
-* `ContDiffAt.norm_iteratedFDeriv_exp_sub_one_le`: for `f x ≤ 0`, the pointwise bound
-  `‖Dⁿ (exp f - 1) (x)‖ ≤ n! max 1 K ^ (n + 1) ε` when the derivatives of `f` of order at most `n`
-  at `x` have norm at most `K ε`, with `0 ≤ ε ≤ 1`.
+* {forward}`HasDerivAt.cexp_neg_mul_comp_const_mul`: the derivative of
+  $`x \mapsto \exp(-x) \cdot g(a \cdot x)`.
+* {forward}`TauCeti.hasDerivAt_mul_exp_neg_mul`: $`t \mapsto c \exp(-k t)` has derivative
+  $`-k c \exp(-k t)`, so it solves $`x' = -k x`.
+* {forward}`TauCeti.deriv_mul_exp_comp_sq`: for $`b(r) = r e^{\varphi(r^2)}`,
+  $`b'(r) = e^{\varphi(r^2)} (1 + 2r^2 \varphi'(r^2))`.
+* {forward}`TauCeti.differentiableAt_comp_exp_iff`: $`f \circ \exp` is differentiable at $`y`
+  exactly when $`f` is differentiable at $`\exp y`.
+* {forward}`TauCeti.deriv_comp_exp`: $`(f \circ \exp)'(y) = e^y \cdot f'(e^y)`, unconditionally.
+* {forward}`TauCeti.norm_fderiv_exp_two_mul_mul_sq_norm_le`: for a real function $`v` and a function
+  $`g` into a real inner product space, the derivative of $`\exp(2 v) |g|^2` is at most
+  $`2 \exp(v) |g| (\exp(v) |Dg| + \exp(v) |g| |Dv|)`.
+* {forward}`TauCeti.norm_iteratedFDeriv_real_cexp`: every real iterated derivative of
+  {name}`Complex.exp` at $`z` has norm $`\|\exp z\|`.
+* {forward}`TauCeti.norm_iteratedFDeriv_real_exp`: every iterated derivative of {name}`Real.exp` at
+  $`y` has norm $`\exp y`.
+* {forward}`TauCeti.iteratedDeriv_cexp_const_mul_ofReal`: the $`n`-th real derivative of
+  $`s \mapsto \exp(z \cdot s)` is $`s \mapsto z^n \cdot \exp(z \cdot s)`.
+* {forward}`ContinuousLinearMap.norm_iteratedFDeriv_cexp_comp_le`: for a real-linear map
+  $`\mathcal{l}` to $`\mathbb{C}`, the $`n`-th derivative of $`x \mapsto \exp(\ell(x))` has norm at
+  most $`\|\exp (\mathcal{l} x)\| \|\mathcal{l}\|^n`.
+* {forward}`ContDiff.isBigO_iteratedFDeriv_succ_exp`: along any filter, the derivative of order
+  $`n + 1` of $`\exp \mathcal{l}` is $`O(\rho)` when the derivatives of $`\mathcal{l}` of positive
+  order up to that order are $`O(\rho)` and those of $`\exp \mathcal{l}` of lower order are bounded.
+* {forward}`ContDiff.isBigO_iteratedFDeriv_exp_sub_one`: along a filter on which $`\rho` is bounded,
+  the derivative of order $`n` of $`\exp \mathcal{l} - 1` is $`O(\rho)` when the derivatives of
+  $`\mathcal{l}` of order at most $`n` are $`O(\rho)`.
+* {forward}`ContDiffAt.norm_iteratedFDeriv_exp_comp_le`: the pointwise bound
+  $`\|D^n (\exp f) (x)\| \le n! \exp (f x) \max \varepsilon \varepsilon^n` when the derivatives of
+  $`f` of orders $`1` to $`n` at $`x` have norm at most $`\varepsilon`.
+* {forward}`ContDiffAt.norm_iteratedFDeriv_exp_sub_one_le`: for $`f x \le 0`, the pointwise bound
+  $`\|D^n (\exp f - 1) (x)\| \le n! \max 1 K^{n + 1} \varepsilon` when the derivatives of $`f` of
+  order at most $`n` at $`x` have norm at most $`K \varepsilon`, with $`0 \le \varepsilon \le 1`.
 -/
 
 public section
 
 namespace Real
 
-/-- The derivative of an exponential with linear exponent, as a `HasDerivAt` statement. -/
+/-- The derivative of an exponential with linear exponent, as a {name}`HasDerivAt` statement. -/
 theorem hasDerivAt_exp_mul (a x : ℝ) :
     HasDerivAt (fun y : ℝ => exp (a * y)) (a * exp (a * x)) x := by
   simpa only [mul_comm] using (hasDerivAt_const_mul a).exp
@@ -82,7 +90,8 @@ theorem hasDerivAt_exp_mul (a x : ℝ) :
 
 end Real
 
-/-- Differentiate `x ↦ exp (-x) * g (a * x)` using the derivative of `g` at `a * x`. -/
+/-- Differentiate $`x \mapsto \exp(-x) \cdot g(a \cdot x)` using the derivative of {lean}`g` at
+$`a \cdot x`. -/
 theorem HasDerivAt.cexp_neg_mul_comp_const_mul {g : ℂ → ℂ} {g' a x : ℂ}
     (hg : HasDerivAt g g' (a * x)) :
     HasDerivAt (fun y => Complex.exp (-y) * g (a * y))
@@ -92,7 +101,8 @@ theorem HasDerivAt.cexp_neg_mul_comp_const_mul {g : ℂ → ℂ} {g' a x : ℂ}
 
 namespace TauCeti
 
-/-- The curve `t ↦ c exp (-k t)` has derivative `-k c exp (-k t)`: it solves `x' = -k x`. -/
+/-- The curve $`t \mapsto c \exp(-k t)` has derivative $`-k c \exp(-k t)`: it solves $`x' = -k x`.
+-/
 theorem hasDerivAt_mul_exp_neg_mul (k c t : ℝ) :
     HasDerivAt (fun s ↦ c * Real.exp (-(k * s))) (-(k * (c * Real.exp (-(k * t))))) t := by
   have h : HasDerivAt (fun s : ℝ ↦ -(k * s)) (-k) t := by
@@ -100,7 +110,7 @@ theorem hasDerivAt_mul_exp_neg_mul (k c t : ℝ) :
   convert h.exp.const_mul c using 1
   ring
 
-/-- For `b(r) = r e^{φ(r²)}`, `b′(r) = e^{φ(r²)} (1 + 2r² φ′(r²))`. -/
+/-- For $`b(r) = r e^{\varphi(r^2)}`, $`b'(r) = e^{\varphi(r^2)} (1 + 2r^2 \varphi'(r^2))`. -/
 theorem deriv_mul_exp_comp_sq {φ : ℝ → ℝ} {r : ℝ} (hφ : DifferentiableAt ℝ φ (r ^ 2)) :
     deriv (fun s : ℝ ↦ s * Real.exp (φ (s ^ 2))) r =
       Real.exp (φ (r ^ 2)) * (1 + 2 * r ^ 2 * deriv φ (r ^ 2)) := by
@@ -112,7 +122,8 @@ theorem deriv_mul_exp_comp_sq {φ : ℝ → ℝ} {r : ℝ} (hφ : Differentiable
   push_cast
   ring
 
-/-- Every real iterated derivative of the complex exponential at `z` has norm `‖exp z‖`. -/
+/-- Every real iterated derivative of the complex exponential at {lean}`z` has norm $`\|\exp z\|`.
+-/
 theorem norm_iteratedFDeriv_real_cexp (n : ℕ) (z : ℂ) :
     ‖iteratedFDeriv ℝ n Complex.exp z‖ = ‖Complex.exp z‖ := by
   rw [← ((Complex.contDiff_exp (𝕜 := ℂ) (n := n)).contDiffAt).restrictScalars_iteratedFDeriv
@@ -120,14 +131,14 @@ theorem norm_iteratedFDeriv_real_cexp (n : ℕ) (z : ℂ) :
     Function.comp_apply, ContinuousMultilinearMap.norm_restrictScalars,
     norm_iteratedFDeriv_eq_norm_iteratedDeriv, iteratedDeriv_eq_iterate, Complex.iter_deriv_exp]
 
-/-- Every iterated derivative of the real exponential at `y` has norm `exp y`. -/
+/-- Every iterated derivative of the real exponential at {lean}`y` has norm $`\exp y`. -/
 theorem norm_iteratedFDeriv_real_exp (n : ℕ) (y : ℝ) :
     ‖iteratedFDeriv ℝ n Real.exp y‖ = Real.exp y := by
   rw [norm_iteratedFDeriv_eq_norm_iteratedDeriv, iteratedDeriv_eq_iterate, Real.iter_deriv_exp,
     Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
 
-/-- The `n`-th real derivative of `s ↦ Complex.exp (z * s)` is
-`s ↦ z ^ n * Complex.exp (z * s)`. -/
+/-- The {lean}`n`-th real derivative of $`s \mapsto \exp(z \cdot s)` is
+$`s \mapsto z^n \cdot \exp(z \cdot s)`. -/
 @[simp]
 theorem iteratedDeriv_cexp_const_mul_ofReal (n : ℕ) (z : ℂ) :
     iteratedDeriv n (fun s : ℝ => Complex.exp (z * s)) =
@@ -151,7 +162,8 @@ open Real Filter Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E} {y : ℝ}
 
-/-- `f ∘ exp` is differentiable at `y` exactly when `f` is differentiable at `exp y`. -/
+/-- $`f \circ \exp` is differentiable at {lean}`y` exactly when {lean}`f` is differentiable at
+{lean}`exp y`. -/
 @[simp]
 theorem differentiableAt_comp_exp_iff :
     DifferentiableAt ℝ (fun y ↦ f (exp y)) y ↔ DifferentiableAt ℝ f (exp y) := by
@@ -161,8 +173,9 @@ theorem differentiableAt_comp_exp_iff :
   filter_upwards [eventually_gt_nhds (exp_pos y)] with z hz
   simp [exp_log hz]
 
-/-- The chain rule for `f ∘ exp`, with no differentiability hypothesis: where `f` is not
-differentiable at `exp y`, neither is `f ∘ exp` at `y`, and both sides are `0`. -/
+/-- The chain rule for $`f \circ \exp`, with no differentiability hypothesis: where {lean}`f` is not
+differentiable at {lean}`exp y`, neither is $`f \circ \exp` at {lean}`y`, and both sides are $`0`.
+-/
 theorem deriv_comp_exp : deriv (fun y ↦ f (exp y)) y = exp y • deriv f (exp y) := by
   by_cases hf : DifferentiableAt ℝ f (exp y)
   · exact (hf.hasDerivAt.scomp y (hasDerivAt_exp y)).deriv
@@ -171,8 +184,8 @@ theorem deriv_comp_exp : deriv (fun y ↦ f (exp y)) y = exp y • deriv f (exp 
 
 end ExpComp
 
-/-- The derivative of `exp (2 v) |g|²`, for a real function `v` and a function `g` into a real
-inner product space, is at most `2 exp v |g| (exp v |Dg| + exp v |g| |Dv|)`. -/
+/-- The derivative of $`\exp(2 v) |g|^2`, for a real function {lean}`v` and a function {lean}`g`
+into a real inner product space, is at most $`2 \exp(v) |g| (\exp(v) |Dg| + \exp(v) |g| |Dv|)`. -/
 theorem norm_fderiv_exp_two_mul_mul_sq_norm_le {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F] {v : E → ℝ} {g : E → F}
     {z : E} (hv : DifferentiableAt ℝ v z) (hg : DifferentiableAt ℝ g z) :
@@ -204,9 +217,10 @@ end TauCeti
 
 namespace ContinuousLinearMap
 
-/-- For a real-linear map `ℓ : E →L[ℝ] ℂ`, the `n`-th derivative of `x ↦ exp (ℓ x)` has norm at
-most `‖exp (ℓ x)‖ ‖ℓ‖ ^ n`. For a purely imaginary `ℓ`, such as the phase `x ↦ 2πi ⟪x, w⟫` of a
-character, this is `‖ℓ‖ ^ n`. -/
+/-- For a real-linear map {lean}`ℓ : E →L[ℝ] ℂ`, the {lean}`n`-th derivative of
+$`x \mapsto \exp(\ell(x))` has norm at most $`\|\exp (\mathcal{l} x)\| \|\mathcal{l}\|^n`. For a
+purely imaginary {lean}`ℓ`, such as the phase $`x \mapsto 2\pi i \langle x, w \rangle` of a
+character, this is $`\|\mathcal{l}\|^n`. -/
 theorem norm_iteratedFDeriv_cexp_comp_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (ℓ : E →L[ℝ] ℂ) (n : ℕ) (x : E) :
     ‖iteratedFDeriv ℝ n (fun y ↦ Complex.exp (ℓ y)) x‖ ≤ ‖Complex.exp (ℓ x)‖ * ‖ℓ‖ ^ n := by
@@ -221,10 +235,11 @@ end ContinuousLinearMap
 
 open Asymptotics in
 open scoped ContDiff in
-/-- **Asymptotic bounds on the derivatives of `exp ℓ`.** Along any filter, the derivative of order
-`n + 1` of `y ↦ exp (ℓ y)` is `O(ρ)` for a `C^(n + 1)` map `ℓ` once the derivatives of `ℓ` of
-orders `1` to `n + 1` are `O(ρ)` and those of `exp ℓ` of order at most `n` are bounded: it is the
-order-`n` derivative of `exp ℓ • Dℓ`, which `ContinuousLinearMap.isBigO_iteratedFDeriv_of_bilinear`
+/-- *Asymptotic bounds on the derivatives of $`\exp \mathcal{l}`.* Along any filter, the derivative
+of order $`n + 1` of {lean}`fun y ↦ Real.exp (ℓ y)` is $`O(\rho)` for a $`C^{n + 1}` map {lean}`ℓ`
+once the derivatives of {lean}`ℓ` of orders $`1` to $`n + 1` are $`O(\rho)` and those of
+$`\exp \mathcal{l}` of order at most {lean}`n` are bounded: it is the order-{lean}`n` derivative of
+$`\exp \ell \cdot D\ell`, which {name}`ContinuousLinearMap.isBigO_iteratedFDeriv_of_bilinear`
 bounds. -/
 theorem ContDiff.isBigO_iteratedFDeriv_succ_exp {D : Type*} [NormedAddCommGroup D]
     [NormedSpace ℝ D] {ℓ : D → ℝ} {n : ℕ} (hℓ : ContDiff ℝ (n + 1) ℓ) {l : Filter D}
@@ -243,9 +258,10 @@ theorem ContDiff.isBigO_iteratedFDeriv_succ_exp {D : Type*} [NormedAddCommGroup 
   exact (isBigO_of_le _ fun y ↦ norm_iteratedFDeriv_fderiv.ge).trans hB
 
 open Asymptotics Filter in
-/-- **Asymptotic bounds on the derivatives of `exp ℓ - 1`.** Along a filter on which the weight
-`ρ` is bounded, the derivative of order `n` of `y ↦ exp (ℓ y) - 1` is `O(ρ)` for a `Cⁿ` map `ℓ`
-whose derivatives of order at most `n` are `O(ρ)`. -/
+/-- *Asymptotic bounds on the derivatives of $`\exp \mathcal{l} - 1`.* Along a filter on which the
+weight {lean}`ρ` is bounded, the derivative of order {lean}`n` of {lean}`fun y ↦ Real.exp (ℓ y) - 1`
+is $`O(\rho)` for a $`C^n` map {lean}`ℓ` whose derivatives of order at most {lean}`n` are
+$`O(\rho)`. -/
 theorem ContDiff.isBigO_iteratedFDeriv_exp_sub_one {D : Type*} [NormedAddCommGroup D]
     [NormedSpace ℝ D] {ℓ : D → ℝ} {n : ℕ} (hℓ : ContDiff ℝ n ℓ) {l : Filter D} {ρ : D → ℝ}
     (hρ : ρ =O[l] fun _ ↦ (1 : ℝ)) (hdec : ∀ i ≤ n, iteratedFDeriv ℝ i ℓ =O[l] ρ) :
@@ -285,11 +301,13 @@ theorem ContDiff.isBigO_iteratedFDeriv_exp_sub_one {D : Type*} [NormedAddCommGro
       iteratedFDeriv_const_of_ne n.succ_ne_zero, Pi.zero_apply, sub_zero]
 
 open scoped Nat in
-/-- **Pointwise bound on the derivatives of `exp f`.** Let `f` be `Cⁿ` at `x`, with derivatives
-of orders `1` to `n` at `x` of norm at most `ε`. Then the derivative of order `n` of
-`y ↦ exp (f y)` at `x` has norm at most `n! exp (f x) max ε εⁿ`; for `n ≥ 1` and `ε ≤ 1` this is
-`n! exp (f x) ε`. It is a form of the Faà di Bruno bound `norm_iteratedFDeriv_comp_le`
-in which the derivatives of `f` of all positive orders have one bound `ε`. -/
+/-- *Pointwise bound on the derivatives of $`\exp f`.* Let {lean}`f` be $`C^n` at {lean}`x`, with
+derivatives of orders $`1` to {lean}`n` at {lean}`x` of norm at most {lean}`ε`. Then the derivative
+of order {lean}`n` of {lean}`fun y ↦ Real.exp (f y)` at {lean}`x` has norm at most
+$`n! \exp(f(x)) \max(\varepsilon, \varepsilon^n)`; for $`n \ge 1` and $`\varepsilon \le 1` this is
+$`n! \exp(f(x)) \varepsilon`. It is a form of the Faà di Bruno bound
+{name}`norm_iteratedFDeriv_comp_le` in which the derivatives of {lean}`f` of all positive orders
+have one bound {lean}`ε`. -/
 theorem ContDiffAt.norm_iteratedFDeriv_exp_comp_le {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {f : E → ℝ} {n : ℕ} {x : E} (hf : ContDiffAt ℝ n f x) {ε : ℝ} (hε : 0 ≤ ε)
     (hD : ∀ i, 1 ≤ i → i ≤ n → ‖iteratedFDeriv ℝ i f x‖ ≤ ε) :
@@ -322,11 +340,13 @@ theorem ContDiffAt.norm_iteratedFDeriv_exp_comp_le {E : Type*} [NormedAddCommGro
   exact h.trans (mul_le_mul_of_nonneg_left hDn (by positivity))
 
 open scoped Nat in
-/-- **Pointwise bound on the derivatives of `exp f - 1` for `f ≤ 0`.** Let `f` be `Cⁿ` at `x`
-with `f x ≤ 0`, and let its derivatives of order at most `n` at `x` have norm at most `K ε`, with
-`0 ≤ ε ≤ 1`. Then the derivative of order `n` of `y ↦ exp (f y) - 1` at `x` has norm at most
-`n! max 1 K ^ (n + 1) ε`. It is the pointwise counterpart of
-`ContDiff.isBigO_iteratedFDeriv_exp_sub_one`, with the constant explicit in `n` and `K`. -/
+/-- *Pointwise bound on the derivatives of $`\exp f - 1` for $`f \le 0`.* Let {lean}`f` be $`C^n` at
+{lean}`x` with {lean}`f x ≤ 0`, and let its derivatives of order at most {lean}`n` at {lean}`x` have
+norm at most $`K \varepsilon`, with $`0 \le \varepsilon \le 1`. Then the derivative of order
+{lean}`n` of {lean}`fun y ↦ Real.exp (f y) - 1` at {lean}`x` has norm at most
+$`n! \max 1 K^{n + 1} \varepsilon`. It is the pointwise counterpart of
+{name}`ContDiff.isBigO_iteratedFDeriv_exp_sub_one`, with the constant explicit in {lean}`n` and
+{lean}`K`. -/
 theorem ContDiffAt.norm_iteratedFDeriv_exp_sub_one_le {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {f : E → ℝ} {n : ℕ} {x : E} (hf : ContDiffAt ℝ n f x) (hf₀ : f x ≤ 0)
     {K ε : ℝ} (hε₀ : 0 ≤ ε) (hε₁ : ε ≤ 1) (hD : ∀ j ≤ n, ‖iteratedFDeriv ℝ j f x‖ ≤ K * ε) :

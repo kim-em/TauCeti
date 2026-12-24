@@ -13,30 +13,35 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import TauCeti.Analysis.Normed.Algebra.OneSubExpNegDivSelf.Basic
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.EqOne
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive divided differences of the real exponential
 
 The divided difference of the exponential is the integral of the exponential along the segment
-between its arguments. In particular it is strictly positive, including when the arguments
-coincide. It is jointly real analytic, including on the diagonal. These divided differences
-are the scalar coefficients in the derivative of the matrix exponential at a Hermitian matrix.
-Symmetrically rescaled, they are at least `1`: `e^(-x/2) [x, y; exp] e^(-y/2) ≥ 1`
-(`TauCeti.one_le_exp_mul_dslope_exp_mul_exp`), since for `x ≠ y` the left side is `sinh u / u`
-with `u = (y - x) / 2` and `sinh u / u ≥ 1` (`Real.one_le_sinh_div_self`).
+between its arguments. In particular it is strictly positive, including when the arguments coincide.
+It is jointly real analytic, including on the diagonal. These divided differences are the scalar
+coefficients in the derivative of the matrix exponential at a Hermitian matrix. Symmetrically
+rescaled, they are at least $`1`: $`e^{-x/2} [x, y; \exp] e^{-y/2} \ge 1`
+({forward}`TauCeti.one_le_exp_mul_dslope_exp_mul_exp`), since for $`x \ne y` the left side is
+{forward_lean (ns := Complex)}`sinh u / u` with $`u = (y - x) / 2` and
+{forward_lean (ns := Real)}`sinh u / u ≥ 1` ({name}`Real.one_le_sinh_div_self`).
 
-At base point `0`, `TauCeti.dslope_exp_zero_of_ne` identifies `dslope exp 0 u` with
-`(exp u - 1) / u` away from `0`, so `(exp u - 1) / u` agrees almost everywhere with a continuous
-function (`TauCeti.continuous_dslope_exp_zero`) and is interval integrable on every closed interval
-(`Real.intervalIntegrable_exp_sub_one_div`), with Taylor series
-`∑' n, u ^ n / (n + 1)!` (`Real.hasSum_dslope_exp_zero`, `Real.dslope_exp_zero_eq_tsum`). Termwise
+At base point $`0`, {forward}`TauCeti.dslope_exp_zero_of_ne` identifies
+{forward_lean (ns := Complex)}`dslope exp 0 u` with $`(\exp u - 1) / u` away from $`0`, so
+$`(\exp u - 1) / u` agrees almost everywhere with a continuous function
+({forward}`TauCeti.continuous_dslope_exp_zero`) and is interval integrable on every closed interval
+({forward}`Real.intervalIntegrable_exp_sub_one_div`), with Taylor series $`\sum_{n} u^n / (n + 1)!`
+({forward}`Real.hasSum_dslope_exp_zero`, {forward}`Real.dslope_exp_zero_eq_tsum`). Termwise
 integration and quantitative estimates for the resulting exponential-integral series live in
-`TauCeti.Analysis.SpecialFunctions.Exp.ExpIntegralSeries`.
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Exp.ExpIntegralSeries`.
 
-The divided difference `dslope exp 0 w` of the complex exponential vanishes exactly at the nonzero
-periods `2πin`, so it is nonzero on the open disc `‖w‖ < 2π` (`Complex.dslope_exp_zero_ne_zero`).
-Its reciprocal, the generating function `w / (exp w - 1)` of the Bernoulli numbers, is therefore
-holomorphic there.
+The divided difference {forward_lean (ns := Complex)}`dslope exp 0 w` of the complex exponential
+vanishes exactly at the nonzero periods $`2\pi i n`, so it is nonzero on the open disc
+$`\|w\| < 2\pi` ({forward}`Complex.dslope_exp_zero_ne_zero`). Its reciprocal, the generating
+function $`w / (\exp w - 1)` of the Bernoulli numbers, is therefore holomorphic there.
 -/
 
 public section
@@ -66,7 +71,8 @@ theorem dslope_exp_pos (a b : ℝ) : 0 < dslope exp a b := by
   exact intervalIntegral.integral_pos (by norm_num) (by fun_prop)
     (fun t _ ↦ (exp_pos _).le) ⟨0, by simp, exp_pos _⟩
 
-/-- Translating the real exponential divided difference to zero extracts the factor `exp a`. -/
+/-- Translating the real exponential divided difference to zero extracts the factor {lean}`exp a`.
+-/
 theorem dslope_exp_eq_exp_mul_dslope_zero (a b : ℝ) :
     dslope exp a b = exp a * dslope exp 0 (b - a) := by
   rw [dslope_exp_eq_integral a b, dslope_exp_eq_integral 0 (b - a),
@@ -96,19 +102,19 @@ namespace TauCeti
 
 open _root_.Real
 
-/-- Away from `0`, `dslope exp 0 u = (exp u - 1) / u`. -/
+/-- Away from $`0`, {lean}`dslope exp 0 u = (exp u - 1) / u`. -/
 theorem dslope_exp_zero_of_ne {u : ℝ} (hu : u ≠ 0) :
     dslope exp 0 u = (exp u - 1) / u := by
   rw [dslope_of_ne exp hu, slope_def_field, exp_zero, sub_zero]
 
-/-- `dslope exp 0` is continuous on `ℝ`. -/
+/-- {lean}`dslope exp 0` is continuous on $`\mathbb{R}`. -/
 @[fun_prop]
 theorem continuous_dslope_exp_zero : Continuous (dslope exp 0) :=
   (contDiff_dslope_exp 0).continuous.comp (continuous_const.prodMk continuous_id)
 
-/-- The symmetrically rescaled divided difference of the exponential is at least `1`:
-`e^(-x/2) [x, y; exp] e^(-y/2) ≥ 1`. For `x ≠ y` the left side is `sinh u / u` with
-`u = (y - x) / 2`, and for `x = y` it is `1`. -/
+/-- The symmetrically rescaled divided difference of the exponential is at least $`1`:
+$`e^{-x/2} [x, y; \exp] e^{-y/2} \ge 1`. For $`x \ne y` the left side is {forward_lean}`sinh u / u`
+with $`u = (y - x) / 2`, and for $`x = y` it is $`1`. -/
 theorem one_le_exp_mul_dslope_exp_mul_exp (x y : ℝ) :
     1 ≤ exp (-x / 2) * dslope exp x y * exp (-y / 2) := by
   rcases eq_or_ne y x with rfl | hxy
@@ -131,7 +137,8 @@ end TauCeti
 
 namespace Real
 
-/-- Power series for `dslope exp 0`: `∑' n, u ^ n / (n + 1)! = dslope exp 0 u` for all `u : ℝ`. -/
+/-- Power series for {lean}`dslope exp 0`: {lean}`∑' n, u ^ n / (n + 1)! = dslope exp 0 u` for all
+$`u : \mathbb{R}`. -/
 theorem hasSum_dslope_exp_zero (u : ℝ) :
     HasSum (fun n : ℕ ↦ u ^ n / ((n + 1)! : ℝ)) (dslope exp 0 u) := by
   by_cases hu : u = 0
@@ -147,13 +154,13 @@ theorem hasSum_dslope_exp_zero (u : ℝ) :
     rw [TauCeti.dslope_exp_zero_of_ne hu, ← Real.tsum_pow_div_factorial_succ hu]
     exact hsumm.hasSum
 
-/-- `tsum` form of `Real.hasSum_dslope_exp_zero`. -/
+/-- {name}`tsum` form of {name}`Real.hasSum_dslope_exp_zero`. -/
 theorem dslope_exp_zero_eq_tsum (u : ℝ) :
     dslope exp 0 u = ∑' n : ℕ, u ^ n / ((n + 1)! : ℝ) :=
   (hasSum_dslope_exp_zero u).tsum_eq.symm
 
-/-- The function `u ↦ (exp u - 1) / u` is interval integrable on every closed interval `[a, b]`
-(including across `0`). -/
+/-- The function $`u \mapsto (\exp u - 1) / u` is interval integrable on every closed interval
+$`[a, b]` (including across $`0`). -/
 theorem intervalIntegrable_exp_sub_one_div (a b : ℝ) :
     IntervalIntegrable (fun u : ℝ ↦ (exp u - 1) / u) volume a b := by
   refine (TauCeti.continuous_dslope_exp_zero.intervalIntegrable a b).congr_ae ?_
@@ -164,8 +171,8 @@ end Real
 
 namespace Complex
 
-/-- The divided difference `dslope exp 0 w` of the complex exponential does not vanish on the
-open disc `‖w‖ < 2π`: its zeros are the nonzero periods `2πin` of `exp`. -/
+/-- The divided difference {lean}`dslope exp 0 w` of the complex exponential does not vanish on the
+open disc $`\|w\| < 2\pi`: its zeros are the nonzero periods $`2\pi i n` of {name}`exp`. -/
 theorem dslope_exp_zero_ne_zero {w : ℂ} (hw : ‖w‖ < 2 * Real.pi) : dslope exp 0 w ≠ 0 := by
   rcases eq_or_ne w 0 with rfl | hw0
   · simp [dslope_same]

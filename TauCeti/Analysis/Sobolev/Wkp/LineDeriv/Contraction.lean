@@ -16,8 +16,9 @@ set_option doc.verso true
 # Contractions and all-order symmetry of iterated directional derivatives on $`W^{k,p}`
 
 At positive number of directions, {name}`TauCeti.Wkp.iteratedLineDerivZeroL` applied to $`j + 1`,
-$`m` and $`u` agrees with `(IteratedGradient.evalTupleL j (m ∘ Fin.rev)).compLp` applied to
-$`\operatorname{iteratedGradient}(j, u)`
+$`m` and $`u` agrees with composition on $`L^p` ({name}`ContinuousLinearMap.compLp`) by
+{name (full := TauCeti.IteratedGradient.evalTupleL)}`IteratedGradient.evalTupleL` at $`j` and
+$`m \circ \operatorname{Fin.rev}`, applied to $`\operatorname{iteratedGradient}(j, u)`
 ({forward}`TauCeti.Wkp.iteratedLineDerivZeroL_succ_eq_evalTupleL_compLp`), so every weak derivative
 field $`\operatorname{iteratedGradient}(j, u)` is symmetric almost everywhere as a continuous
 multilinear form
@@ -119,7 +120,7 @@ theorem norm_iteratedLineDerivZeroL_succ_apply_le (j : ℕ) (m : Fin (j + 1) →
 /-- *Multilinear evaluations of $`D^{j+1} u` belong to $`W^{k,p}(\Omega)` when
 $`u \in W^{k+j+1,p}(\Omega)`.* For $`u \in W^{k+j+1,p}(\Omega)`,
 $`\operatorname{iteratedLineDerivL}(k, j + 1, m, u) \in W^{k,p}(\Omega)` has $`L^p` value
-`(IteratedGradient.evalTupleL j (m ∘ Fin.rev)).compLp (iteratedGradient j (toOrderL _ u))`. -/
+{lean}`(IteratedGradient.evalTupleL j (m ∘ Fin.rev)).compLp (iteratedGradient j (toOrderL (Nat.le_add_left (j + 1) k) u))`. -/
 theorem value_iteratedLineDerivL_eq_evalTupleL_compLp (k j : ℕ) (m : Fin (j + 1) → E)
     (u : Wkp mu Omega p (k + (j + 1))) :
     value k (iteratedLineDerivL k (j + 1) m u) =

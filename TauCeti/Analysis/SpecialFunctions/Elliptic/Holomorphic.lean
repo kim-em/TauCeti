@@ -11,40 +11,50 @@ public import TauCeti.Geometry.Manifold.Algebra.Quotient
 public import TauCeti.Geometry.Manifold.Complex.Analytic
 public import TauCeti.Geometry.Manifold.Complex.Chart
 public import TauCeti.Topology.Algebra.Module.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex uniformization is biholomorphic
 
-For a period lattice `Λ`, the Weierstrass point map `z ↦ (℘(z), ℘'(z) / 2)`, extended by the point
-at infinity on `Λ`, is holomorphic from `ℂ` to the points of the Weierstrass curve
-`E_Λ : y² = x³ - (g₂ / 4) x - g₃ / 4`, with their complex manifold structure as a smooth plane
-cubic (`WeierstrassCurve.Projective.Point.instIsManifold`). Near every point it is given by
-holomorphic nonsingular homogeneous coordinates: `[℘ : ℘' / 2 : 1]` off the lattice and
-`[2 ℘ / ℘' : 1 : 2 / ℘']` near the lattice.
+For a period lattice $`\Lambda`, the Weierstrass point map
+$`z \mapsto (\mathcal{P}(z), \mathcal{P}'(z) / 2)`, extended by the point at infinity on $`\Lambda`,
+is holomorphic from $`\mathbb{C}` to the points of the Weierstrass curve
+$`E_{\Lambda} : y^2 = x^3 - (g_2 / 4) x - g_3 / 4`, with their complex manifold structure as a
+smooth plane cubic ({name}`WeierstrassCurve.Projective.Point.instIsManifold`). Near every point it
+is given by holomorphic nonsingular homogeneous coordinates: $`[\mathcal{P} : \mathcal{P}' / 2 : 1]`
+off the lattice and $`[2 \mathcal{P} / \mathcal{P}' : 1 : 2 / \mathcal{P}']` near the lattice.
 
-The point map descends to the isomorphism of topological groups `ℂ / Λ ≃ₜ+ E_Λ(ℂ)`
-(`PeriodPair.weierstrassPointContinuousAddEquiv`). The torus `ℂ / Λ` is a complex manifold whose
-projection from `ℂ` is a local biholomorphism, so this isomorphism is holomorphic, and its inverse,
-the inverse of a holomorphic homeomorphism of Riemann surfaces, is holomorphic as well. Hence the
-complex uniformization `ℂ / Λ ≃ E_Λ(ℂ)` is a biholomorphic group isomorphism.
+The point map descends to the isomorphism of topological groups
+$`\mathbb{C} / \Lambda \simeq_{t+} E_{\Lambda}(\mathbb{C})` (a homeomorphic additive group
+isomorphism) ({name}`PeriodPair.weierstrassPointContinuousAddEquiv`). The torus
+$`\mathbb{C} / \Lambda` is a complex manifold whose projection from $`\mathbb{C}` is a local
+biholomorphism, so this isomorphism is holomorphic, and its inverse, the inverse of a holomorphic
+homeomorphism of Riemann surfaces, is holomorphic as well. Hence the complex uniformization
+$`\mathbb{C} / \Lambda \simeq E_{\Lambda}(\mathbb{C})` is a biholomorphic group isomorphism.
 
-Every elliptic curve `E` over `ℂ` is the image of the curve `E_Λ` of its period lattice
-`Λ = E.periodLattice` under a change of variables, and changes of variables are biholomorphic
-(`WeierstrassCurve.Projective.Point.diffeomorphVariableChange`). Hence `E(ℂ)` is isomorphic to
-`ℂ / E.periodLattice` by a biholomorphic group isomorphism.
+Every elliptic curve $`E` over $`\mathbb{C}` is the image of the curve $`E_{\Lambda}` of its period
+lattice $`\Lambda`, the {name}`WeierstrassCurve.periodLattice` of $`E` under a change of variables,
+and changes of variables are biholomorphic
+({name}`WeierstrassCurve.Projective.Point.diffeomorphVariableChange`). Hence $`E(\mathbb{C})` is
+isomorphic to $`\mathbb{C}` modulo the {name}`WeierstrassCurve.periodLattice` of $`E` by a
+biholomorphic group isomorphism.
 
 ## Main results
 
-* `PeriodPair.contMDiff_weierstrassPoint_toProjective`: the Weierstrass point map `ℂ → E_Λ(ℂ)` is
-  holomorphic.
-* `PeriodPair.weierstrassPointDiffeomorph`: the biholomorphism `ℂ / Λ ≃ E_Λ(ℂ)`, whose underlying
-  map is the group isomorphism `PeriodPair.weierstrassPointContinuousAddEquiv`.
-* `WeierstrassCurve.exists_continuousAddEquiv_periodLattice_contMDiff`: every complex elliptic
-  curve `E` has a biholomorphic group isomorphism `ℂ / E.periodLattice ≃ E(ℂ)`.
+* {forward}`PeriodPair.contMDiff_weierstrassPoint_toProjective`: the Weierstrass point map
+  $`\mathbb{C} \to E_{\Lambda}(\mathbb{C})` is holomorphic.
+* {forward}`PeriodPair.weierstrassPointDiffeomorph`: the biholomorphism
+  $`\mathbb{C} / \Lambda \simeq E_{\Lambda}(\mathbb{C})`, whose underlying map is the group
+  isomorphism {name}`PeriodPair.weierstrassPointContinuousAddEquiv`.
+* {forward}`WeierstrassCurve.exists_continuousAddEquiv_periodLattice_contMDiff`: every complex
+  elliptic curve $`E` has a biholomorphic group isomorphism from $`\mathbb{C}` modulo the
+  {name}`WeierstrassCurve.periodLattice` of $`E` to $`E(\mathbb{C})`.
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Graduate Texts in Mathematics
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, 2nd ed., Graduate Texts in Mathematics
   106, Springer, 2009, Proposition VI.3.6.
 -/
 
@@ -57,27 +67,29 @@ namespace PeriodPair
 
 variable (L : PeriodPair)
 
-/-- **The Weierstrass point map is holomorphic.** The map `z ↦ (℘(z), ℘'(z) / 2)` from `ℂ` to the
-points of the Weierstrass curve of `Λ`, sending `Λ` to the point at infinity, is analytic, and so
-`C^r` for every `r`. -/
+/-- *The Weierstrass point map is holomorphic.* The map
+$`z \mapsto (\mathcal{P}(z), \mathcal{P}'(z) / 2)` from $`\mathbb{C}` to the points of the
+Weierstrass curve of $`\Lambda`, sending $`\Lambda` to the point at infinity, is analytic, and so
+$`C^r` for every {lean}`r`. -/
 theorem contMDiff_weierstrassPoint_toProjective (r : ℕ∞ω) :
     ContMDiff 𝓘(ℂ) 𝓘(ℂ) r (fun z ↦ (L.weierstrassPoint z).toProjective) := fun z₀ ↦ by
   obtain ⟨P, hP, h⟩ := L.exists_analyticAt_mk_eq_weierstrassPoint_toProjective z₀
   exact Projective.Point.contMDiffAt_of_eventually_eq_mk
     (hP.contDiffAt.contMDiffAt.of_le le_top) h
 
-/-- The isomorphism `ℂ / Λ ≃ₜ+ E_Λ(ℂ)` induced by the Weierstrass point map is holomorphic. -/
+/-- The isomorphism $`\mathbb{C} / \Lambda \simeq_{t+} E_{\Lambda}(\mathbb{C})` (of topological
+additive groups) induced by the Weierstrass point map is holomorphic. -/
 private theorem contMDiff_weierstrassPointContinuousAddEquiv (r : ℕ∞ω) :
     ContMDiff 𝓘(ℂ) 𝓘(ℂ) r L.weierstrassPointContinuousAddEquiv := by
   rw [L.lattice.toAddSubgroup.contMDiff_quotient_iff (n := ω) le_top]
   simpa only [Function.comp_def, weierstrassPointContinuousAddEquiv_mk] using
     L.contMDiff_weierstrassPoint_toProjective r
 
-/-- **Complex uniformization is biholomorphic.** The isomorphism of complex Lie groups
-`ℂ / Λ ≃ E_Λ(ℂ)` induced by the Weierstrass point map, as a `C^r` diffeomorphism for every `r`;
-for `r = ω` it is a biholomorphism. Its underlying map is the group isomorphism
-`PeriodPair.weierstrassPointContinuousAddEquiv`
-(`PeriodPair.coe_weierstrassPointDiffeomorph`). -/
+/-- *Complex uniformization is biholomorphic.* The isomorphism of complex Lie groups
+$`\mathbb{C} / \Lambda \simeq E_{\Lambda}(\mathbb{C})` induced by the Weierstrass point map, as a
+$`C^r` diffeomorphism for every {lean}`r`; for $`r = \omega` it is a biholomorphism. Its underlying
+map is the group isomorphism {name}`PeriodPair.weierstrassPointContinuousAddEquiv`
+({forward}`PeriodPair.coe_weierstrassPointDiffeomorph`). -/
 noncomputable def weierstrassPointDiffeomorph (r : ℕ∞ω) :
     (ℂ ⧸ L.lattice.toAddSubgroup) ≃ₘ^r⟮𝓘(ℂ), 𝓘(ℂ)⟯ L.weierstrassCurve.toProjective.Point where
   toEquiv := L.weierstrassPointContinuousAddEquiv.toEquiv
@@ -87,15 +99,15 @@ noncomputable def weierstrassPointDiffeomorph (r : ℕ∞ω) :
     (L.weierstrassPointContinuousAddEquiv.toHomeomorph.mdifferentiable_symm
       ((L.contMDiff_weierstrassPointContinuousAddEquiv 1).mdifferentiable one_ne_zero)).contMDiff
 
-/-- The biholomorphism `ℂ / Λ ≃ E_Λ(ℂ)` is the group isomorphism
-`PeriodPair.weierstrassPointContinuousAddEquiv`. -/
+/-- The biholomorphism $`\mathbb{C} / \Lambda \simeq E_{\Lambda}(\mathbb{C})` is the group
+isomorphism {name}`PeriodPair.weierstrassPointContinuousAddEquiv`. -/
 @[simp]
 theorem coe_weierstrassPointDiffeomorph (r : ℕ∞ω) :
     ⇑(L.weierstrassPointDiffeomorph r) = L.weierstrassPointContinuousAddEquiv :=
   (rfl)
 
-/-- The inverse of the biholomorphism `ℂ / Λ ≃ E_Λ(ℂ)` is the inverse of the group isomorphism
-`PeriodPair.weierstrassPointContinuousAddEquiv`. -/
+/-- The inverse of the biholomorphism $`\mathbb{C} / \Lambda \simeq E_{\Lambda}(\mathbb{C})` is the
+inverse of the group isomorphism {name}`PeriodPair.weierstrassPointContinuousAddEquiv`. -/
 @[simp]
 theorem coe_weierstrassPointDiffeomorph_symm (r : ℕ∞ω) :
     ⇑(L.weierstrassPointDiffeomorph r).symm = L.weierstrassPointContinuousAddEquiv.symm :=
@@ -105,9 +117,10 @@ end PeriodPair
 
 namespace WeierstrassCurve
 
-/-- **Holomorphic uniformization of a complex elliptic curve by its period lattice.** The points of
-an elliptic curve `E` over `ℂ` are isomorphic to `ℂ / E.periodLattice` by a group isomorphism which
-is biholomorphic, in both directions. -/
+/-- *Holomorphic uniformization of a complex elliptic curve by its period lattice.* The points of an
+elliptic curve {lean}`E` over $`\mathbb{C}` are isomorphic to $`\mathbb{C}` modulo the
+{name}`WeierstrassCurve.periodLattice` of $`E` by a group isomorphism which is biholomorphic, in
+both directions. -/
 theorem exists_continuousAddEquiv_periodLattice_contMDiff (E : WeierstrassCurve ℂ) [E.IsElliptic] :
     ∃ e : ℂ ⧸ E.periodLattice.toAddSubgroup ≃ₜ+ E.toProjective.Point,
       ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω e ∧ ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω e.symm := by

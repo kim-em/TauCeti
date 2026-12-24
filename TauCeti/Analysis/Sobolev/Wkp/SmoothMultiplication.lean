@@ -38,8 +38,8 @@ containing the compact set $`\operatorname{closure}(\Omega)` instead of on all o
 
 ## Main declarations
 
-* {forward}`TauCeti.Wkp.contDiffOnSMulL`: multiplication by $`\psi` as an element of
-  `W^{k,p}(Ω) →L[ℝ] W^{k,p}(Ω)`.
+* {forward}`TauCeti.Wkp.contDiffOnSMulL`: multiplication by $`\psi` as a continuous
+  $`\mathbb{R}`-linear map $`W^{k,p}(\Omega) \to W^{k,p}(\Omega)`.
 * {forward}`TauCeti.Wkp.value_contDiffOnSMulL_ae`: its value is $`\psi u` almost everywhere on
   $`\Omega`.
 * {forward}`TauCeti.Wkp.eq_contDiffOnSMulL_iff`: it is the unique element of $`W^{k,p}(\Omega)` with
@@ -202,7 +202,8 @@ theorem contDiffOnSMulL_add (hU : UniqueDiffOn ℝ U) (hΩ : IsCompact (closure 
     with x h₁ h₂ h₃
   rw [h₁, Pi.add_apply, h₂, h₃, add_mul]
 
-/-- Smooth multiplication is multiplicative in the multiplier: $`(\psi \varphi) u = \psi (\varphi u)`. -/
+/-- Smooth multiplication is multiplicative in the multiplier:
+$`(\psi \varphi) u = \psi (\varphi u)`. -/
 theorem contDiffOnSMulL_mul (hU : UniqueDiffOn ℝ U) (hΩ : IsCompact (closure (Omega : Set E)))
     (hΩU : closure (Omega : Set E) ⊆ U) (k : ℕ) {phi : E → ℝ} (hpsi : ContDiffOn ℝ ∞ psi U)
     (hphi : ContDiffOn ℝ ∞ phi U) :

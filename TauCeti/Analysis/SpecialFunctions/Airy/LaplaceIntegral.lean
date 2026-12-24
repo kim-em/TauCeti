@@ -14,36 +14,39 @@ import TauCeti.Analysis.Complex.Sector.Bounds
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 import Mathlib.Analysis.Analytic.IsolatedZeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Laplace integral for `Ai`
+# The Laplace integral for $`\operatorname{Ai}`
 
-For `z ≠ 0` with `|arg z| < 2π/3`, writing `ζ = (2/3) z^{3/2}` (principal branch), Airy's
-function has the Laplace integral representation (DLMF 9.5.8)
+For $`z \ne 0` with $`|\arg z| < 2\pi/3`, writing $`\zeta = (2/3) z^{3/2}` (principal branch),
+Airy's function has the Laplace integral representation (DLMF 9.5.8)
 
-`Ai(z) = e^{-ζ} ζ^{-1/6} / (√π 48^{1/6} Γ(5/6)) ∫₀^∞ e^{-t} t^{-1/6} (2 + t/ζ)^{-1/6} dt`.
+$`\operatorname{Ai}(z) = \frac{e^{-\zeta} \zeta^{-1/6}}{\sqrt{\pi}\, 48^{1/6}\, \Gamma(5/6)} \int_0^\infty e^{-t} t^{-1/6} (2 + t/\zeta)^{-1/6}\, dt`.
 
-On the positive axis `Ai(x)` is a multiple of the Macdonald integral
-`Q_{1/3}(x³/9) = ∫₀^∞ s^{-2/3} e^{-s - (x³/9)/s} ds`
-(`TauCeti.airyAi_ofReal_eq_integral_cpow_mul_exp_neg_add_div_Ioi`), and `x³/9 = ζ²/4`. The Laplace
-form of the Macdonald integral
-(`Complex.integral_cpow_mul_exp_neg_add_div_Ioi_eq_integral_two_add`) at `a = 1/3` is the
-identity for real `z > 0`, with `48^{1/6} = 2^{2/3} 3^{1/6}` absorbing the constants.
+On the positive axis $`\operatorname{Ai}(x)` is a multiple of the Macdonald integral
+$`Q_{1/3}(x^3/9) = \int_0^\infty s^{-2/3} e^{-s - (x^3/9)/s}\, ds`
+({name}`TauCeti.airyAi_ofReal_eq_integral_cpow_mul_exp_neg_add_div_Ioi`), and $`x^3/9 = \zeta^2/4`.
+The Laplace form of the Macdonald integral
+({name}`Complex.integral_cpow_mul_exp_neg_add_div_Ioi_eq_integral_two_add`) at $`a = 1/3` is the
+identity for real $`z > 0`, with $`48^{1/6} = 2^{2/3} 3^{1/6}` absorbing the constants.
 
-For `z` in the sector, `|arg ζ| = (3/2) |arg z| < π`, so `ζ` lies in the slit plane, where the
-integral is holomorphic in `ζ`
-(`Complex.analyticOnNhd_integral_exp_neg_mul_cpow_mul_two_add_div_cpow_Ioi`). Both sides are
+For $`z` in the sector, $`|\arg \zeta| = (3/2) |\arg z| < \pi`, so $`\zeta` lies in the slit plane,
+where the integral is holomorphic in $`\zeta`
+({name}`Complex.analyticOnNhd_integral_exp_neg_mul_cpow_mul_two_add_div_cpow_Ioi`). Both sides are
 therefore holomorphic on the sector, which is connected, and the identity theorem extends the
 formula from the positive axis.
 
 ## Main results
 
-* `TauCeti.airyAi_laplace_integral`: DLMF 9.5.8 for `z ≠ 0`, `|arg z| < 2π/3`.
+* {forward}`TauCeti.airyAi_laplace_integral`: DLMF 9.5.8 for $`z \ne 0`, $`|\arg z| < 2\pi/3`.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, equations 9.5.8 and 10.32.8,
-  <https://dlmf.nist.gov/9.5>, <https://dlmf.nist.gov/10.32>.
+  {url}`https://dlmf.nist.gov/9.5`, {url}`https://dlmf.nist.gov/10.32`.
 -/
 
 public section
@@ -53,7 +56,7 @@ open Complex hiding exp continuous_exp
 
 namespace TauCeti
 
-/-- For `z ≠ 0` with `|arg z| < 2π/3`, `(2/3) z^{3/2}` lies in the slit plane. -/
+/-- For $`z \ne 0` with $`|\arg z| < 2\pi/3`, $`(2/3) z^{3/2}` lies in the slit plane. -/
 private theorem two_thirds_mul_cpow_mem_slitPlane {z : ℂ} (hz : z ≠ 0)
     (harg : |arg z| < 2 * π / 3) : (2 / 3 : ℂ) * z ^ (3 / 2 : ℂ) ∈ slitPlane := by
   have h := ofReal_mul_mem_slitPlane (c := 2 / 3) (by norm_num) (z := z ^ (3 / 2 : ℂ)) ?_
@@ -67,7 +70,8 @@ private theorem two_thirds_mul_cpow_mem_slitPlane {z : ℂ} (hz : z ≠ 0)
   rw [him, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)]
   linarith
 
-/-- The constant of the Laplace integral: `(√3/(2π)) 3^{-2/3} 2^{1/3} √π = 1/(√π 48^{1/6})`. -/
+/-- The constant of the Laplace integral:
+$`(\sqrt{3}/(2\pi)) 3^{-2/3} 2^{1/3} \sqrt{\pi} = 1/(\sqrt{\pi} 48^{1/6})`. -/
 private theorem airyAi_laplace_const :
     √3 / (2 * π) * (3 : ℂ) ^ (-2 / 3 : ℂ) * (2 : ℂ) ^ (1 / 3 : ℂ) * √π =
       1 / (√π * (48 : ℂ) ^ (1 / 6 : ℂ)) := by
@@ -98,14 +102,14 @@ private theorem airyAi_laplace_const :
   rw [e3, e2, e48]
   exact_mod_cast hr
 
-/-- The right-hand side of the Laplace integral representation of `airyAi`. -/
+/-- The right-hand side of the Laplace integral representation of {name}`airyAi`. -/
 private noncomputable def airyAiLaplace (w : ℂ) : ℂ :=
   cexp (-((2 / 3 : ℂ) * w ^ (3 / 2 : ℂ))) * ((2 / 3 : ℂ) * w ^ (3 / 2 : ℂ)) ^ (-(1 / 6) : ℂ) /
       (√π * (48 : ℂ) ^ (1 / 6 : ℂ) * Complex.Gamma (5 / 6)) *
     ∫ t in Ioi (0 : ℝ), (Real.exp (-t) : ℂ) * (t : ℂ) ^ (-(1 / 6) : ℂ) *
       (2 + t / ((2 / 3 : ℂ) * w ^ (3 / 2 : ℂ))) ^ (-(1 / 6) : ℂ)
 
-/-- The Laplace integral for `Ai` on the positive axis. -/
+/-- The Laplace integral for $`\operatorname{Ai}` on the positive axis. -/
 private theorem airyAi_ofReal_eq_airyAiLaplace {x : ℝ} (hx : 0 < x) :
     airyAi x = airyAiLaplace x := by
   set ζ : ℝ := 2 / 3 * x ^ (3 / 2 : ℝ) with hζdef
@@ -129,9 +133,10 @@ private theorem airyAi_ofReal_eq_airyAiLaplace {x : ℝ} (hx : 0 < x) :
     ∫ t in Ioi (0 : ℝ), (Real.exp (-t) : ℂ) * (t : ℂ) ^ (-(1 / 6) : ℂ) *
       (2 + t / (ζ : ℂ)) ^ (-(1 / 6) : ℂ)) * airyAi_laplace_const
 
-/-- **Laplace integral for `Ai`** (DLMF 9.5.8). For `z ≠ 0` with `|arg z| < 2π/3`, writing
-`ζ = (2/3) z^(3/2)`,
-`Ai(z) = e^(-ζ) ζ^(-1/6) / (√π 48^(1/6) Γ(5/6)) ∫₀^∞ e^(-t) t^(-1/6) (2 + t/ζ)^(-1/6) dt`. -/
+/-- *Laplace integral for $`\operatorname{Ai}`* (DLMF 9.5.8). For $`z \ne 0` with
+$`|\arg z| < 2\pi/3`, writing $`\zeta = (2/3) z^{3/2}`,
+$`\operatorname{Ai}(z) = \frac{e^{-\zeta} \zeta^{-1/6}}{\sqrt{\pi}\, 48^{1/6}\, \Gamma(5/6)} \int_0^\infty e^{-t} t^{-1/6} (2 + t/\zeta)^{-1/6}\, dt`.
+-/
 theorem airyAi_laplace_integral {z : ℂ} (hz : z ≠ 0) (harg : |arg z| < 2 * π / 3) :
     airyAi z = cexp (-((2 / 3 : ℂ) * z ^ (3 / 2 : ℂ))) *
           ((2 / 3 : ℂ) * z ^ (3 / 2 : ℂ)) ^ (-(1 / 6) : ℂ) /

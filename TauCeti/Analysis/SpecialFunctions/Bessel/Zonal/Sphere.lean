@@ -10,44 +10,54 @@ public import TauCeti.Analysis.SpecialFunctions.Bessel.Zonal.Basic
 public import TauCeti.Probability.Distributions.Uniform.Sphere.Basic
 import TauCeti.Probability.Distributions.VonMisesFisher.Normalizer
 import TauCeti.Probability.Moments.ComplexMGF
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zonal Bessel functions as sphere means
 
-On a real inner product space `E` of finite dimension `n ≥ 1`, the zonal Bessel function
-`Ω_n(λ, |a|)` (`TauCeti.besselZonal`) is the mean of the plane wave `e^{iλ⟨a, ξ⟩}` over the unit
-sphere, against the uniform probability `Probability.uniformSphereMeasure E`
-(Vilenkin–Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 2, §9.3.2 (8)–(10),
-p. 48). In dimension `0` the sphere is empty, so the integral is `0`, and so is `Ω_0`, because
-`Γ(0) = 0` in Mathlib's totalized Gamma function; the identity therefore holds for every `n`.
+On a real inner product space $`E` of finite dimension $`n \ge 1`, the zonal Bessel function
+$`\Omega_n(\lambda, |a|)` ({name}`TauCeti.besselZonal`) is the mean of the plane wave
+$`e^{i\lambda\langle a, \xi\rangle}` over the unit sphere, against the uniform probability
+{name (full := TauCeti.Probability.uniformSphereMeasure)}`Probability.uniformSphereMeasure` on $`E`
+(Vilenkin–Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 2, §9.3.2 (8)–(10), p.
+48). In dimension $`0` the sphere is empty, so the integral is $`0`, and so is $`\Omega_0`, because
+$`\Gamma(0) = 0` in Mathlib's totalized Gamma function; the identity therefore holds for every $`n`.
 
 ## Main results
 
-* `TauCeti.besselZonal_finrank_eq_integral_uniformSphereMeasure`: `Ω_n(λ, |a|)` is the mean of
-  `e^{iλ⟨a, ξ⟩}` against the uniform sphere probability, for every complex `λ`.
-* `TauCeti.besselZonal_eq_integral_sphere`: the same for `ℝⁿ`, against the surface measure
-  divided by its total mass.
-* `TauCeti.integral_toSphere_exp_inner`: the surface integral of `e^{iλ⟨a, ξ⟩}` over the unit
-  sphere is `|S^{n-1}| Ω_n(λ, |a|)`.
-* `TauCeti.charFun_map_smul_uniformSphereMeasure` identifies the characteristic function
+* {forward}`TauCeti.besselZonal_finrank_eq_integral_uniformSphereMeasure`: $`\Omega_n(\lambda, |a|)`
+  is the mean of $`e^{i\lambda\langle a, \xi\rangle}` against the uniform sphere probability, for
+  every complex $`\lambda`.
+* {forward}`TauCeti.besselZonal_eq_integral_sphere`: the same for $`\mathbb{R}^n`, against the
+  surface measure divided by its total mass.
+* {forward}`TauCeti.integral_toSphere_exp_inner`: the surface integral of
+  $`e^{i\lambda\langle a, \xi\rangle}` over the unit sphere is
+  $`|S^{n-1}| \, \Omega_n(\lambda, |a|)`.
+* {forward}`TauCeti.charFun_map_smul_uniformSphereMeasure` identifies the characteristic function
   of a scaled uniform unit vector.
-* `TauCeti.norm_besselZonal_le_exp` gives `|Ω_n(λ, r)| ≤ e^{|Im λ| |r|}`.
-* `TauCeti.norm_besselZonal_le_one` gives `|Ω_n(λ, r)| ≤ 1` for real `λ`.
+* {forward}`TauCeti.norm_besselZonal_le_exp` gives
+  $`|\Omega_n(\lambda, r)| \le e^{|\operatorname{Im} \lambda| |r|}`.
+* {forward}`TauCeti.norm_besselZonal_le_one` gives $`|\Omega_n(\lambda, r)| \le 1` for real
+  $`\lambda`.
 
 ## Implementation notes
 
-Both sides are entire functions of `z = iλ`. On the real axis the mean of `exp (t ⟨a, ξ⟩)` is the
-von Mises–Fisher normalizer
-`TauCeti.Probability.integral_exp_inner_uniformSphereMeasure_eq_regularizedHGFun`, and the moment
-generating function of `⟨a, ξ⟩` extends to the complex plane by
-`TauCeti.eqOn_complexMGF_of_eqOn_mgf`.
+Both sides are entire functions of $`z = i\lambda`. On the real axis the mean of
+$`\exp (t \langle a, \xi\rangle)` is the von Mises–Fisher normalizer
+{name}`TauCeti.Probability.integral_exp_inner_uniformSphereMeasure_eq_regularizedHGFun`, and the
+moment generating function of $`\langle a, \xi\rangle` extends to the complex plane by
+{name}`TauCeti.eqOn_complexMGF_of_eqOn_mgf`.
 
-The proof is adapted from lean-SFVK (<https://github.com/bjbraams/lean-SFVK>),
-`SFVK/MotionGroups/Spherical.lean` (`besselZonal_eq_integral_sphere`). The real-frequency bound
-also follows `norm_besselZonal_le_one` from that file.
+The proof is adapted from lean-SFVK ({url}`https://github.com/bjbraams/lean-SFVK`),
+[SFVK/MotionGroups/Spherical.lean](https://github.com/bjbraams/lean-SFVK/blob/main/SFVK/MotionGroups/Spherical.lean)
+({forward (full := TauCeti.besselZonal_eq_integral_sphere)}`besselZonal_eq_integral_sphere`). The
+real-frequency bound also follows
+{forward (full := TauCeti.norm_besselZonal_le_one)}`norm_besselZonal_le_one` from that file.
 
 The growth estimates are adapted from the Tau Ceti contributors,
-<https://github.com/TauCetiProject/TauCeti/pull/54071>.
+{url}`https://github.com/TauCetiProject/TauCeti/pull/54071`.
 -/
 
 public section
@@ -60,10 +70,11 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **Integral over the sphere**: on a real inner product space `E` of dimension `n`,
-`Ω_n(λ, |a|)` is the mean of `e^{iλ⟨a, ξ⟩}` against the uniform sphere probability, for every
-complex `λ`. For `n ≥ 1` this is a probability mean; for `n = 0` both sides are `0` (the sphere
-is empty, and `Γ(0) = 0` in Mathlib's totalized Gamma function). -/
+/-- *Integral over the sphere*: on a real inner product space {lean}`E` of dimension $`n`,
+$`\Omega_n(\lambda, |a|)` is the mean of $`e^{i\lambda\langle a, \xi\rangle}` against the uniform
+sphere probability, for every complex $`\lambda`. For $`n \ge 1` this is a probability mean; for
+$`n = 0` both sides are $`0` (the sphere is empty, and $`\Gamma(0) = 0` in Mathlib's totalized Gamma
+function). -/
 theorem besselZonal_finrank_eq_integral_uniformSphereMeasure (lam : ℂ) (a : E) :
     besselZonal (Module.finrank ℝ E) lam ‖a‖ =
       ∫ ξ : Metric.sphere (0 : E) 1, cexp (I * lam * (⟪a, (ξ : E)⟫_ℝ : ℝ))
@@ -101,10 +112,10 @@ theorem besselZonal_finrank_eq_integral_uniformSphereMeasure (lam : ℂ) (a : E)
   simp only [G]
   rw [mul_comm I lam, mul_right_comm lam I]
 
-/-- **Integral over the sphere**: `Ω_n(λ, |a|)` is the mean of `e^{iλ⟨a, ξ⟩}` over the unit
-sphere of `ℝⁿ`, for every complex `λ`: the surface integral divided by the total mass. For
-`n = 0` both sides are `0` (the sphere is empty, and `Γ(0) = 0` in Mathlib's totalized Gamma
-function). -/
+/-- *Integral over the sphere*: $`\Omega_n(\lambda, |a|)` is the mean of
+$`e^{i\lambda\langle a, \xi\rangle}` over the unit sphere of $`\mathbb{R}^n`, for every complex
+$`\lambda`: the surface integral divided by the total mass. For $`n = 0` both sides are $`0` (the
+sphere is empty, and $`\Gamma(0) = 0` in Mathlib's totalized Gamma function). -/
 theorem besselZonal_eq_integral_sphere {n : ℕ} (lam : ℂ) (a : EuclideanSpace ℝ (Fin n)) :
     besselZonal n lam ‖a‖ =
       ((volume : Measure (EuclideanSpace ℝ (Fin n))).toSphere univ).toReal⁻¹ *
@@ -116,9 +127,10 @@ theorem besselZonal_eq_integral_sphere {n : ℕ} (lam : ℂ) (a : EuclideanSpace
   rw [h, Probability.uniformSphereMeasure_def, integral_smul_measure, ENNReal.toReal_inv,
     real_smul]
 
-/-- **Plane waves over the sphere.** On a real inner product space `E` of dimension `n`, the
-integral of `e^{iλ⟨a, ξ⟩}` over the unit sphere against the surface measure is
-`|S^{n-1}| Ω_n(λ, |a|)`, for every complex `λ`. In dimension `0` both sides are `0`. -/
+/-- *Plane waves over the sphere.* On a real inner product space {lean}`E` of dimension $`n`, the
+integral of $`e^{i\lambda\langle a, \xi\rangle}` over the unit sphere against the surface measure is
+$`|S^{n-1}| \, \Omega_n(\lambda, |a|)`, for every complex $`\lambda`. In dimension $`0` both sides
+are $`0`. -/
 theorem integral_toSphere_exp_inner (lam : ℂ) (a : E) :
     ∫ ξ : Metric.sphere (0 : E) 1, cexp (I * lam * (⟪a, (ξ : E)⟫_ℝ : ℝ))
         ∂(volume : Measure E).toSphere =
@@ -133,7 +145,7 @@ theorem integral_toSphere_exp_inner (lam : ℂ) (a : E) :
   field_simp
 
 /-- The characteristic function of the image of the uniform sphere measure under scaling
-by a real number `s` is the zonal Bessel function of frequency `s`. -/
+by a real number {lean}`s` is the zonal Bessel function of frequency {lean}`s`. -/
 theorem charFun_map_smul_uniformSphereMeasure (s : ℝ) (x : E) :
     charFun ((Probability.uniformSphereMeasure E).map
       (fun ξ : Metric.sphere (0 : E) 1 => s • (ξ : E))) x =
@@ -145,7 +157,8 @@ theorem charFun_map_smul_uniformSphereMeasure (s : ℝ) (x : E) :
   rw [real_inner_smul_left, real_inner_comm, ofReal_mul]
   ring_nf
 
-/-- `|Ω_n(λ, r)| ≤ e^{|Im λ| |r|}`, for every `n`, `λ` and `r`. -/
+/-- $`|\Omega_n(\lambda, r)| \le e^{|\operatorname{Im} \lambda| |r|}`, for every {lean}`n`,
+$`\lambda` and {lean}`r`. -/
 theorem norm_besselZonal_le_exp (n : ℕ) (lam : ℂ) (r : ℝ) :
     ‖besselZonal n lam r‖ ≤ Real.exp (|lam.im| * |r|) := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -168,7 +181,7 @@ theorem norm_besselZonal_le_exp (n : ℕ) (lam : ℂ) (r : ℝ) :
         exact neg_le_abs _
     _ ≤ |lam.im| * |r| := mul_le_mul_of_nonneg_left hξ (abs_nonneg _)
 
-/-- For real `λ`, the zonal Bessel function has norm at most one in every dimension. -/
+/-- For real $`\lambda`, the zonal Bessel function has norm at most one in every dimension. -/
 theorem norm_besselZonal_le_one (n : ℕ) {lam : ℂ} (hlam : lam.im = 0) (r : ℝ) :
     ‖besselZonal n lam r‖ ≤ 1 := by
   simpa [hlam] using norm_besselZonal_le_exp n lam r

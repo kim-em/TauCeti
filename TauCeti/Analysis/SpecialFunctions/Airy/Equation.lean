@@ -9,53 +9,64 @@ public import TauCeti.Analysis.SpecialFunctions.Airy.Basic
 public import Mathlib.Analysis.Complex.CauchyIntegral
 public import TauCeti.Analysis.ODE.Wronskian
 import TauCeti.Analysis.Calculus.Deriv.Second
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Airy's equation
 
-The Airy functions `Ai` and `Bi` solve Airy's equation `w'' = z w`, their Wronskian is `1/π`, and
-every entire solution of Airy's equation is a combination of them, with coefficients given by the
-values of the solution and its derivative at a single point. The logarithmic derivative of a
-solution satisfies the Riccati equation `W' = z − W²`.
+The Airy functions $`\operatorname{Ai}` and $`\operatorname{Bi}` solve Airy's equation $`w'' = z w`,
+their Wronskian is $`1/\pi`, and every entire solution of Airy's equation is a combination of them,
+with coefficients given by the values of the solution and its derivative at a single point. The
+logarithmic derivative of a solution satisfies the Riccati equation $`W' = z - W^2`.
 
 ## Main results
 
-* `TauCeti.deriv_airyAi`, `TauCeti.deriv_airyBi`: the derivatives as regularized `₀F₁` series;
-* `TauCeti.airyAi_ode`, `TauCeti.airyBi_ode`: Airy's equation (DLMF 9.2.1);
-* `TauCeti.hasDerivAt_deriv_of_airy_ode`: the derivative of an entire solution `w` has
-  derivative `z w(z)`;
-* `TauCeti.wronskian_airyAi_airyBi`: `𝒲{Ai, Bi} = 1/π` (DLMF 9.2.7), and
-  `TauCeti.pi_mul_wronskian_airyAi_airyBi`: `π 𝒲{Ai, Bi} = 1`;
-* `TauCeti.eq_airy_combination`: every entire solution is
-  `π (w(0) Bi′(0) − w′(0) Bi(0)) Ai + π (w′(0) Ai(0) − w(0) Ai′(0)) Bi`;
-* `TauCeti.eq_of_airy_ode`: two entire solutions with the same value and derivative at one point
-  are equal;
-* `TauCeti.hasDerivAt_deriv_div_of_airy_ode_at`, `TauCeti.hasDerivAt_deriv_div_of_airy_ode`: the
-  Riccati form (DLMF 9.2.16), pointwise and for entire solutions;
-* `TauCeti.airy_ode_comp_mul_left`: if `w'' = z w` and `ν³ = 1`, then `z ↦ w(νz)` solves the same
-  equation; `TauCeti.airyAi_ode_comp_mul_left`, `TauCeti.airyBi_ode_comp_mul_left`: in particular
-  `z ↦ Ai(νz)` and `z ↦ Bi(νz)` do (DLMF 9.2.2);
-* `TauCeti.airy_inhomogeneous_ode_rotation`: for a cube root of unity `ν`, the rotation
-  `f ↦ (z ↦ ν f(ν z))` preserves every equation `w'' = z w + c`;
-* `Differentiable.exists_eq_add_airy_combination`: every entire solution of `w'' = z w + g(z)`
-  is a given entire solution plus a combination of `Ai` and `Bi`.
+* {forward}`TauCeti.deriv_airyAi`, {forward}`TauCeti.deriv_airyBi`: the derivatives as regularized
+  $`{}_0F_1` series;
+* {forward}`TauCeti.airyAi_ode`, {forward}`TauCeti.airyBi_ode`: Airy's equation (DLMF 9.2.1);
+* {forward}`TauCeti.hasDerivAt_deriv_of_airy_ode`: the derivative of an entire solution $`w` has
+  derivative $`z w(z)`;
+* {forward}`TauCeti.wronskian_airyAi_airyBi`:
+  $`\mathcal{W}\{\operatorname{Ai}, \operatorname{Bi}\} = 1/\pi` (DLMF 9.2.7), and
+  {forward}`TauCeti.pi_mul_wronskian_airyAi_airyBi`:
+  $`\pi \mathcal{W}\{\operatorname{Ai}, \operatorname{Bi}\} = 1`;
+* {forward}`TauCeti.eq_airy_combination`: every entire solution is
+  $`\pi (w(0) \operatorname{Bi}'(0) - w'(0) \operatorname{Bi}(0)) \operatorname{Ai} + \pi (w'(0) \operatorname{Ai}(0) - w(0) \operatorname{Ai}'(0)) \operatorname{Bi}`;
+* {forward}`TauCeti.eq_of_airy_ode`: two entire solutions with the same value and derivative at one
+  point are equal;
+* {forward}`TauCeti.hasDerivAt_deriv_div_of_airy_ode_at`,
+  {forward}`TauCeti.hasDerivAt_deriv_div_of_airy_ode`: the Riccati form (DLMF 9.2.16), pointwise and
+  for entire solutions;
+* {forward}`TauCeti.airy_ode_comp_mul_left`: if $`w'' = z w` and $`\nu^3 = 1`, then
+  $`z \mapsto w(\nu z)` solves the same equation; {forward}`TauCeti.airyAi_ode_comp_mul_left`,
+  {forward}`TauCeti.airyBi_ode_comp_mul_left`: in particular $`z \mapsto \operatorname{Ai}(\nu z)`
+  and $`z \mapsto \operatorname{Bi}(\nu z)` do (DLMF 9.2.2);
+* {forward}`TauCeti.airy_inhomogeneous_ode_rotation`: for a cube root of unity $`\nu`, the rotation
+  $`f \mapsto (z \mapsto \nu f(\nu z))` preserves every equation $`w'' = z w + c`;
+* {forward}`Differentiable.exists_eq_add_airy_combination`: every entire solution of
+  $`w'' = z w + g(z)` is a given entire solution plus a combination of $`\operatorname{Ai}` and
+  $`\operatorname{Bi}`.
 
 ## Implementation notes
 
 Uniqueness is proved with Wronskians: the Wronskian of two entire solutions is constant
-(`TauCeti.wronskian_eq_of_hasDerivAt`), and
-`𝒲{Ai, Bi} ≠ 0`, so no general existence and uniqueness theorem for linear ODEs is needed.
+({name}`TauCeti.wronskian_eq_of_hasDerivAt`), and
+$`\mathcal{W}\{\operatorname{Ai}, \operatorname{Bi}\} \ne 0`, so no general existence and uniqueness
+theorem for linear ODEs is needed.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §9.2, <https://dlmf.nist.gov/9.2>.
-* NIST Digital Library of Mathematical Functions, §9.12, <https://dlmf.nist.gov/9.12>.
+* NIST Digital Library of Mathematical Functions, §9.2, {url}`https://dlmf.nist.gov/9.2`.
+* NIST Digital Library of Mathematical Functions, §9.12, {url}`https://dlmf.nist.gov/9.12`.
 
-The proofs are adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), files
-`DLMF/Airy/Basic/Properties.lean` and `DLMF/Bessel/Basic/RegularizedSeries.lean`;
-`TauCeti.airy_inhomogeneous_ode_rotation` is adapted from `IsAiryInhomSol.rotate` in
-`DLMF/Airy/Scorer/Representations.lean`, and `Differentiable.exists_eq_add_airy_combination` is
-adapted from `scorer_general_solution` in `DLMF/Airy/Basic/Scorer.lean`.
+The proofs are adapted from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`),
+files DLMF/Airy/Basic/Properties.lean and DLMF/Bessel/Basic/RegularizedSeries.lean;
+{forward}`TauCeti.airy_inhomogeneous_ode_rotation` is adapted from the source's lemma
+IsAiryInhomSol.rotate in DLMF/Airy/Scorer/Representations.lean, and
+{forward}`Differentiable.exists_eq_add_airy_combination` is adapted from the source's
+general-solution theorem for the Scorer equation in DLMF/Airy/Basic/Scorer.lean.
 -/
 
 public section
@@ -67,7 +78,7 @@ open scoped Real
 
 namespace TauCeti
 
-/-- The chain rule for `z ↦ ₀F₁(; b; z³/9)`. -/
+/-- The chain rule for $`z \mapsto {}_0F_1(; b; z^3/9)`. -/
 private theorem hasDerivAt_airy_hypergeometric (b z : ℂ) :
     HasDerivAt (fun z : ℂ => regularizedHGFun 0 {b} (z ^ 3 / 9))
       (z ^ 2 / 3 * regularizedHGFun 0 {b + 1} (z ^ 3 / 9)) z := by
@@ -77,13 +88,14 @@ private theorem hasDerivAt_airy_hypergeometric (b z : ℂ) :
   push_cast
   ring
 
-/-- `3 ^ s = 3 ^ t * 3` when `s = t + 1`. This relates the constants `3^{-1/3}` and `3^{1/6}` of
-`Ai′` and `Bi′` to the constants `3^{-4/3}` and `3^{-5/6}` of `Ai` and `Bi`. -/
+/-- $`3^s = 3^t \cdot 3` when $`s = t + 1`. This relates the constants $`3^{-1/3}` and $`3^{1/6}` of
+$`\operatorname{Ai}'` and $`\operatorname{Bi}'` to the constants $`3^{-4/3}` and $`3^{-5/6}` of
+$`\operatorname{Ai}` and $`\operatorname{Bi}`. -/
 private theorem three_cpow_of_eq_add_one {s t : ℂ} (h : s = t + 1) :
     (3 : ℂ) ^ s = 3 ^ t * 3 := by
   rw [h, cpow_add _ _ (by norm_num : (3 : ℂ) ≠ 0), cpow_one]
 
-/-- The derivative of `Ai` as a combination of regularized `₀F₁` series. -/
+/-- The derivative of $`\operatorname{Ai}` as a combination of regularized $`{}_0F_1` series. -/
 theorem hasDerivAt_airyAi (z : ℂ) :
     HasDerivAt airyAi (-(3 : ℂ) ^ (-1 / 3 : ℂ) * regularizedHGFun 0 {(1 / 3 : ℂ)} (z ^ 3 / 9) +
       (3 : ℂ) ^ (-2 / 3 : ℂ) * (z ^ 2 / 3) * regularizedHGFun 0 {(5 / 3 : ℂ)} (z ^ 3 / 9)) z := by
@@ -100,7 +112,7 @@ theorem hasDerivAt_airyAi (z : ℂ) :
     norm_num
     ring
 
-/-- The derivative of `Bi` as a combination of regularized `₀F₁` series. -/
+/-- The derivative of $`\operatorname{Bi}` as a combination of regularized $`{}_0F_1` series. -/
 theorem hasDerivAt_airyBi (z : ℂ) :
     HasDerivAt airyBi ((3 : ℂ) ^ (1 / 6 : ℂ) * regularizedHGFun 0 {(1 / 3 : ℂ)} (z ^ 3 / 9) +
       (3 : ℂ) ^ (-1 / 6 : ℂ) * (z ^ 2 / 3) * regularizedHGFun 0 {(5 / 3 : ℂ)} (z ^ 3 / 9)) z := by
@@ -117,20 +129,24 @@ theorem hasDerivAt_airyBi (z : ℂ) :
     norm_num
     ring
 
-/-- The derivative of `Ai`: `Ai′(z) = −3^{−1/3} 𝐅(⅓, z³/9) + 3^{−2/3} (z²/3) 𝐅(5/3, z³/9)`. -/
+/-- The derivative of $`\operatorname{Ai}`:
+$`\operatorname{Ai}'(z) = -3^{-1/3} \mathbf{F}(1/3, z^3/9) + 3^{-2/3} (z^2/3) \mathbf{F}(5/3, z^3/9)`.
+-/
 theorem deriv_airyAi (z : ℂ) :
     deriv airyAi z = -(3 : ℂ) ^ (-1 / 3 : ℂ) * regularizedHGFun 0 {(1 / 3 : ℂ)} (z ^ 3 / 9) +
       (3 : ℂ) ^ (-2 / 3 : ℂ) * (z ^ 2 / 3) * regularizedHGFun 0 {(5 / 3 : ℂ)} (z ^ 3 / 9) :=
   (hasDerivAt_airyAi z).deriv
 
-/-- The derivative of `Bi`: `Bi′(z) = 3^{1/6} 𝐅(⅓, z³/9) + 3^{−1/6} (z²/3) 𝐅(5/3, z³/9)`. -/
+/-- The derivative of $`\operatorname{Bi}`:
+$`\operatorname{Bi}'(z) = 3^{1/6} \mathbf{F}(1/3, z^3/9) + 3^{-1/6} (z^2/3) \mathbf{F}(5/3, z^3/9)`.
+-/
 theorem deriv_airyBi (z : ℂ) :
     deriv airyBi z = (3 : ℂ) ^ (1 / 6 : ℂ) * regularizedHGFun 0 {(1 / 3 : ℂ)} (z ^ 3 / 9) +
       (3 : ℂ) ^ (-1 / 6 : ℂ) * (z ^ 2 / 3) * regularizedHGFun 0 {(5 / 3 : ℂ)} (z ^ 3 / 9) :=
   (hasDerivAt_airyBi z).deriv
 
-/-- By the contiguous relation, `z ↦ (z²/3) ₀F₁(; 5/3; z³/9)` has derivative
-`z ₀F₁(; 2/3; z³/9)`. -/
+/-- By the contiguous relation, $`z \mapsto (z^2/3) \, {}_0F_1(; 5/3; z^3/9)` has derivative
+$`z \, {}_0F_1(; 2/3; z^3/9)`. -/
 private theorem hasDerivAt_airy_second (z : ℂ) :
     HasDerivAt (fun z : ℂ => z ^ 2 / 3 * regularizedHGFun 0 {(5 / 3 : ℂ)} (z ^ 3 / 9))
       (z * regularizedHGFun 0 {(2 / 3 : ℂ)} (z ^ 3 / 9)) z := by
@@ -140,7 +156,7 @@ private theorem hasDerivAt_airy_second (z : ℂ) :
   norm_num
   ring
 
-/-- **Airy's equation** for `Ai` (DLMF 9.2.1). -/
+/-- *Airy's equation* for $`\operatorname{Ai}` (DLMF 9.2.1). -/
 theorem airyAi_ode (z : ℂ) : deriv^[2] airyAi z = z * airyAi z := by
   have h := ((hasDerivAt_airy_hypergeometric (1 / 3) z).const_mul (-(3 : ℂ) ^ (-1 / 3 : ℂ))).add
     ((hasDerivAt_airy_second z).const_mul ((3 : ℂ) ^ (-2 / 3 : ℂ)))
@@ -154,7 +170,7 @@ theorem airyAi_ode (z : ℂ) : deriv^[2] airyAi z = z * airyAi z := by
     norm_num
     ring
 
-/-- **Airy's equation** for `Bi` (DLMF 9.2.1). -/
+/-- *Airy's equation* for $`\operatorname{Bi}` (DLMF 9.2.1). -/
 theorem airyBi_ode (z : ℂ) : deriv^[2] airyBi z = z * airyBi z := by
   have h := ((hasDerivAt_airy_hypergeometric (1 / 3) z).const_mul ((3 : ℂ) ^ (1 / 6 : ℂ))).add
     ((hasDerivAt_airy_second z).const_mul ((3 : ℂ) ^ (-1 / 6 : ℂ)))
@@ -168,7 +184,9 @@ theorem airyBi_ode (z : ℂ) : deriv^[2] airyBi z = z * airyBi z := by
     norm_num
     ring
 
-/-- For an entire solution `w` of Airy's equation, `w'` has derivative `z w(z)` at `z`. -/
+/-- For an entire solution {lean}`w` of Airy's equation, $`w'` has derivative $`z w(z)` at
+{lean}`z`.
+-/
 theorem hasDerivAt_deriv_of_airy_ode {w : ℂ → ℂ} (hw : Differentiable ℂ w)
     (hw' : ∀ z, deriv^[2] w z = z * w z) (z : ℂ) : HasDerivAt (deriv w) (z * w z) z := by
   rw [← hw' z, Function.iterate_succ_apply, Function.iterate_one]
@@ -185,7 +203,7 @@ theorem wronskian_eq_of_airy_ode {f g : ℂ → ℂ} (hf : Differentiable ℂ f)
     (Set.mem_univ z) (Set.mem_univ w)
   linear_combination h
 
-/-- **The Wronskian** `𝒲{Ai, Bi} = 1/π` (DLMF 9.2.7). -/
+/-- *The Wronskian* $`\mathcal{W}\{\operatorname{Ai}, \operatorname{Bi}\} = 1/\pi` (DLMF 9.2.7). -/
 theorem wronskian_airyAi_airyBi (z : ℂ) :
     airyAi z * deriv airyBi z - deriv airyAi z * airyBi z = (π : ℂ)⁻¹ := by
   rw [wronskian_eq_of_airy_ode differentiable_airyAi differentiable_airyBi airyAi_ode airyBi_ode
@@ -212,13 +230,14 @@ theorem wronskian_airyAi_airyBi (z : ℂ) :
         field_simp
         linear_combination -hG
 
-/-- The Wronskian `𝒲{Ai, Bi} = 1/π`, multiplied by `π`: `π (Ai Bi′ − Ai′ Bi) = 1`. -/
+/-- The Wronskian $`\mathcal{W}\{\operatorname{Ai}, \operatorname{Bi}\} = 1/\pi`, multiplied by
+$`\pi`: $`\pi (\operatorname{Ai} \operatorname{Bi}' - \operatorname{Ai}' \operatorname{Bi}) = 1`. -/
 theorem pi_mul_wronskian_airyAi_airyBi (z : ℂ) :
     π * (airyAi z * deriv airyBi z - deriv airyAi z * airyBi z) = 1 := by
   rw [wronskian_airyAi_airyBi, mul_inv_cancel₀ (ofReal_ne_zero.mpr Real.pi_ne_zero)]
 
-/-- An entire solution of Airy's equation is determined by the Wronskians with `Ai` and `Bi` at
-any one point `w`. -/
+/-- An entire solution of Airy's equation is determined by the Wronskians with $`\operatorname{Ai}`
+and $`\operatorname{Bi}` at any one point {lean}`w`. -/
 theorem eq_airy_combination_of_wronskian {f : ℂ → ℂ} (hf : Differentiable ℂ f)
     (hf' : ∀ z, deriv^[2] f z = z * f z) (w z : ℂ) :
     f z = π * (f w * deriv airyBi w - deriv f w * airyBi w) * airyAi z +
@@ -228,8 +247,9 @@ theorem eq_airy_combination_of_wronskian {f : ℂ → ℂ} (hf : Differentiable 
   linear_combination (π * airyAi z) * hB - (π * airyBi z) * hA -
     f z * pi_mul_wronskian_airyAi_airyBi z
 
-/-- **Uniqueness** (DLMF §9.2(i)): every entire solution of Airy's equation is
-`π (w(0) Bi′(0) − w′(0) Bi(0)) Ai + π (w′(0) Ai(0) − w(0) Ai′(0)) Bi`. -/
+/-- *Uniqueness* (DLMF §9.2(i)): every entire solution of Airy's equation is
+$`\pi (w(0) \operatorname{Bi}'(0) - w'(0) \operatorname{Bi}(0)) \operatorname{Ai} + \pi (w'(0) \operatorname{Ai}(0) - w(0) \operatorname{Ai}'(0)) \operatorname{Bi}`.
+-/
 theorem eq_airy_combination {w : ℂ → ℂ} (hw : Differentiable ℂ w)
     (hode : ∀ z, deriv^[2] w z = z * w z) :
     w = fun z => π * (w 0 * deriv airyBi 0 - deriv w 0 * airyBi 0) * airyAi z +
@@ -245,8 +265,9 @@ theorem eq_of_airy_ode {f g : ℂ → ℂ} (hf : Differentiable ℂ f) (hg : Dif
   rw [eq_airy_combination_of_wronskian hf hf' w z, eq_airy_combination_of_wronskian hg hg' w z,
     h0, h1]
 
-/-- **The Riccati form** (DLMF 9.2.16), pointwise: if `w` and `w′` are differentiable at `z`,
-`w′′(z) = z w(z)` and `w(z) ≠ 0`, then `W = w′/w` has derivative `z − W(z)²` at `z`. -/
+/-- *The Riccati form* (DLMF 9.2.16), pointwise: if {lean}`w` and $`w'` are differentiable at
+{lean}`z`, $`w''(z) = z w(z)` and $`w(z) \ne 0`, then $`W = w'/w` has derivative $`z - W(z)^2` at
+{lean}`z`. -/
 theorem hasDerivAt_deriv_div_of_airy_ode_at {w : ℂ → ℂ} {z : ℂ} (hw : DifferentiableAt ℂ w z)
     (hw' : DifferentiableAt ℂ (deriv w) z) (hode : deriv^[2] w z = z * w z) (hz : w z ≠ 0) :
     HasDerivAt (fun u => deriv w u / w u) (z - (deriv w z / w z) ^ 2) z := by
@@ -256,15 +277,15 @@ theorem hasDerivAt_deriv_div_of_airy_ode_at {w : ℂ → ℂ} {z : ℂ} (hw : Di
   refine (h2.div hw.hasDerivAt hz).congr_deriv ?_
   field_simp
 
-/-- **The Riccati form** (DLMF 9.2.16): if `w` is an entire solution of Airy's equation and
-`w(z) ≠ 0`, then `W = w′/w` has derivative `z − W(z)²` at `z`. -/
+/-- *The Riccati form* (DLMF 9.2.16): if {lean}`w` is an entire solution of Airy's equation and
+$`w(z) \ne 0`, then $`W = w'/w` has derivative $`z - W(z)^2` at {lean}`z`. -/
 theorem hasDerivAt_deriv_div_of_airy_ode {w : ℂ → ℂ} (hw : Differentiable ℂ w)
     (hode : ∀ z, deriv^[2] w z = z * w z) {z : ℂ} (hz : w z ≠ 0) :
     HasDerivAt (fun u => deriv w u / w u) (z - (deriv w z / w z) ^ 2) z :=
   hasDerivAt_deriv_div_of_airy_ode_at (hw z) (hw.deriv z) (hode z) hz
 
-/-- **Rotation symmetry** of Airy's equation: if `w'' = z w` and `ν³ = 1`, then `z ↦ w(νz)` solves
-the same equation. No differentiability of `w` is needed. -/
+/-- *Rotation symmetry* of Airy's equation: if $`w'' = z w` and $`\nu^3 = 1`, then
+$`z \mapsto w(\nu z)` solves the same equation. No differentiability of {lean}`w` is needed. -/
 theorem airy_ode_comp_mul_left {w : ℂ → ℂ} {ν : ℂ} (hw : ∀ z, deriv^[2] w z = z * w z)
     (hν : ν ^ 3 = 1) (z : ℂ) :
     deriv^[2] (fun u => w (ν * u)) z = z * w (ν * z) := by
@@ -272,19 +293,22 @@ theorem airy_ode_comp_mul_left {w : ℂ → ℂ} {ν : ℂ} (hw : ∀ z, deriv^[
   rw [iteratedDeriv_eq_iterate, hw]
   linear_combination z * w (ν * z) * hν
 
-/-- For a cube root of unity `ν`, `z ↦ Ai(νz)` solves Airy's equation (DLMF 9.2.2). -/
+/-- For a cube root of unity {lean}`ν`, $`z \mapsto \operatorname{Ai}(\nu z)` solves Airy's equation
+(DLMF 9.2.2). -/
 theorem airyAi_ode_comp_mul_left {ν : ℂ} (hν : ν ^ 3 = 1) (z : ℂ) :
     deriv^[2] (fun u => airyAi (ν * u)) z = z * airyAi (ν * z) :=
   airy_ode_comp_mul_left airyAi_ode hν z
 
-/-- For a cube root of unity `ν`, `z ↦ Bi(νz)` solves Airy's equation (DLMF 9.2.2). -/
+/-- For a cube root of unity {lean}`ν`, $`z \mapsto \operatorname{Bi}(\nu z)` solves Airy's equation
+(DLMF 9.2.2). -/
 theorem airyBi_ode_comp_mul_left {ν : ℂ} (hν : ν ^ 3 = 1) (z : ℂ) :
     deriv^[2] (fun u => airyBi (ν * u)) z = z * airyBi (ν * z) :=
   airy_ode_comp_mul_left airyBi_ode hν z
 
-/-- **Rotation symmetry** of the inhomogeneous Airy equation: if `f'' = z f + c` and `ν³ = 1`,
-then the rotated function `z ↦ ν f(ν z)` satisfies the same equation. No differentiability of `f`
-is needed. With `c = 0`, `z ↦ ν w(ν z)` solves Airy's equation whenever `w` does. -/
+/-- *Rotation symmetry* of the inhomogeneous Airy equation: if $`f'' = z f + c` and $`\nu^3 = 1`,
+then the rotated function $`z \mapsto \nu f(\nu z)` satisfies the same equation. No
+differentiability of {lean}`f` is needed. With $`c = 0`, $`z \mapsto \nu w(\nu z)` solves Airy's
+equation whenever $`w` does. -/
 theorem airy_inhomogeneous_ode_rotation {f : ℂ → ℂ} {c ν : ℂ}
     (hf : ∀ z, deriv^[2] f z = z * f z + c) (hν : ν ^ 3 = 1) (z : ℂ) :
     deriv^[2] (fun w => ν * f (ν * w)) z = z * (ν * f (ν * z)) + c := by
@@ -293,10 +317,11 @@ theorem airy_inhomogeneous_ode_rotation {f : ℂ → ℂ} {c ν : ℂ}
   rw [iteratedDeriv_eq_iterate, hf]
   linear_combination (ν * z * f (ν * z) + c) * hν
 
-/-- **The inhomogeneous Airy equation**: if `p` and `w` are entire solutions of
-`w'' = z w + g(z)` with the same forcing `g`, then `w` is `p` plus a combination of `Ai` and `Bi`.
-With `p = Hi` and `g = 1/π` this is DLMF 9.12.2: every entire solution of `w'' = z w + 1/π` is
-`Hi + c₁ Ai + c₂ Bi`. -/
+/-- *The inhomogeneous Airy equation*: if {lean}`p` and {lean}`w` are entire solutions of
+$`w'' = z w + g(z)` with the same forcing {lean}`g`, then {lean}`w` is {lean}`p` plus a combination
+of $`\operatorname{Ai}` and $`\operatorname{Bi}`. With $`p = \operatorname{Hi}` and $`g = 1/\pi`
+this is DLMF 9.12.2: every entire solution of $`w'' = z w + 1/\pi` is
+$`\operatorname{Hi} + c_1 \operatorname{Ai} + c_2 \operatorname{Bi}`. -/
 theorem _root_.Differentiable.exists_eq_add_airy_combination {g p w : ℂ → ℂ}
     (hp : Differentiable ℂ p) (hw : Differentiable ℂ w) (hp' : ∀ z, deriv^[2] p z = z * p z + g z)
     (hw' : ∀ z, deriv^[2] w z = z * w z + g z) :

@@ -10,41 +10,50 @@ import Mathlib.Analysis.Analytic.Polynomial
 import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
 import TauCeti.AlgebraicGeometry.EllipticCurve.OrderTwoForm
 import TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.WeierstrassModel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Theta functions as polynomials in the translated coordinates
 
-Let `(Λ, t, a₁)` be a normalised pointed lattice (`PeriodPair.IsNormalizedPointed`), with
-`θ = L.translatedTheta t`, `x = L.translatedX t` and `y = L.translatedY t a₁`. Every theta
-function `f` of degree `m` of `θ` has the normal form
+Let $`(\Lambda, t, a_1)` be a normalised pointed lattice ({name}`PeriodPair.IsNormalizedPointed`),
+with $`\theta = \operatorname{translatedTheta}(L, t)`, $`x = \operatorname{translatedX}(L, t)` and
+$`y = \operatorname{translatedY}(L, t, a_1)`. Every theta function $`f` of degree $`m` of $`\theta`
+has the normal form
 
-`f = θ ^ m (P₀(x) + y P₁(x))` off `-t + Λ`, where `2 i ≤ m` for every nonzero coefficient of
-`X ^ i` in `P₀` and `2 i + 3 ≤ m` for every nonzero coefficient of `X ^ i` in `P₁` (so `P₁ = 0`
-if `m < 3`)
+$`f = \theta^m (P_0(x) + y P_1(x))` off $`-t + \Lambda`, where $`2 i \le m` for every nonzero
+coefficient of $`X^i` in $`P_0` and $`2 i + 3 \le m` for every nonzero coefficient of $`X^i` in
+$`P_1` (so $`P_1 = 0` if $`m < 3`)
 
-(`PeriodPair.IsNormalizedPointed.exists_eq_translatedTheta_pow_mul_eval`), obtained by rewriting
-the spanning monomial sections `θ^a (σ²)^b G^c`, `c ≤ 1` (`PeriodPair.monomialSection`, with
-`σ = L.reducedSigma` and `G = L.cubicSection t a₁`), as `θ^m x^b y^c`. The two cosets `-t + Λ` and
-`t + Λ` agree, as `2 t ∈ Λ`. The polynomials `P₀`, `P₁` are what the integrality principle studies:
-for sections with integral torsion values their coefficients are integral. If `f` is even, then
-`P₁ = 0` (`PeriodPair.IsNormalizedPointed.exists_eq_translatedTheta_pow_mul_eval_of_even`): `θ`
-and `x` are even and `y(z) - y(-z) = x'(z)`, so `x' P₁(x) = 0`; as `x'² = Ψ₂Sq(x)` with
-`Ψ₂Sq = 4X³ + a₁²X² + 4X ≠ 0` the 2-division polynomial of `y² + a₁xy = x³ + x`
-(`WeierstrassCurve.orderTwoForm`), and `x` takes every value off `-t + Λ`
-(`PeriodPair.exists_translatedX_eq`), `P₁ = 0`. The Taylor series of `f` at `0` is
-`θ ^ m (P₀(x) + y P₁(x))` in the Taylor series of `θ`, `x` and `y`
-(`PeriodPair.taylorSeries_eq_translatedTheta_pow_mul_aeval_add`); this only needs `t ∉ Λ`.
+({forward}`PeriodPair.IsNormalizedPointed.exists_eq_translatedTheta_pow_mul_eval`), obtained by
+rewriting the spanning monomial sections $`\theta^a (\sigma^2)^b G^c`, $`c \le 1`
+({name}`PeriodPair.monomialSection`, with $`\sigma` = {name}`PeriodPair.reducedSigma` of $`L` and
+$`G = \operatorname{cubicSection}(L, t, a_1)`), as $`\theta^m x^b y^c`. The two cosets
+$`-t + \Lambda` and $`t + \Lambda` agree, as $`2 t \in \Lambda`. The polynomials $`P_0`, $`P_1` are
+what the integrality principle studies: for sections with integral torsion values their coefficients
+are integral. If $`f` is even, then $`P_1 = 0`
+({forward}`PeriodPair.IsNormalizedPointed.exists_eq_translatedTheta_pow_mul_eval_of_even`):
+$`\theta` and $`x` are even and $`y(z) - y(-z) = x'(z)`, so $`x' P_1(x) = 0`; as
+$`x'^2 = \Psi_2\mathrm{Sq}(x)` with $`\Psi_2\mathrm{Sq} = 4X^3 + a_1^2X^2 + 4X \ne 0` the 2-division
+polynomial of $`y^2 + a_1xy = x^3 + x` ({name}`WeierstrassCurve.orderTwoForm`), and $`x` takes every
+value off $`-t + \Lambda` ({name}`PeriodPair.exists_translatedX_eq`), $`P_1 = 0`. The Taylor series
+of $`f` at $`0` is $`\theta^m (P_0(x) + y P_1(x))` in the Taylor series of $`\theta`, $`x` and $`y`
+({forward}`PeriodPair.taylorSeries_eq_translatedTheta_pow_mul_aeval_add`); this only needs
+$`t \notin \Lambda`.
 
 ## References
 
-* The statements and proofs follow `New.CMLattice.exists_eq_theta_pow_mul_eval`,
-  `New.CMLattice.eq_zero_of_even_of_eq_theta_pow_mul_eval`,
-  `New.CMLattice.exists_eq_theta_pow_mul_eval_of_even`, `New.CMLattice.exists_translatedX_eq` and
-  `New.CMLattice.taylorVia_eq_of_eq_theta_pow_mul_eval`
-  in `grh/src/Lib/CM/Integrality/IntegralSections.lean` of
-  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207
-  (Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from `CMLattice d` to normalised
-  pointed lattices.
+* The statements and proofs follow the source's normal-form theorem for theta functions, the
+  source's lemma that the odd part of the normal form of an even function vanishes, the source's
+  normal-form theorem for even theta functions, the source's lemma that the translated $`x` takes
+  every value and the source's lemma on the Taylor series of the normal form in
+  [grh/src/Lib/CM/Integrality/IntegralSections.lean][IntegralSections] of
+  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207 (Apache
+  2.0, Copyright 2026 Anthropic, PBC), generalized from the source's CM lattices of discriminant
+  $`d` to normalised pointed lattices.
+
+[IntegralSections]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Integrality/IntegralSections.lean
 -/
 
 public section
@@ -57,9 +66,10 @@ namespace IsNormalizedPointed
 
 variable {L : PeriodPair} {t a₁ : ℂ}
 
-/-- **Normal form of theta functions.** A theta function `f` of degree `m` of `θ` is
-`θ ^ m (P₀(x) + y P₁(x))` off `-t + Λ`, where `x = L.translatedX t`, `y = L.translatedY t a₁`, and
-every term `x ^ i` of `P₀` and `y x ^ i` of `P₁` has `2 i ≤ m`, resp. `2 i + 3 ≤ m`. -/
+/-- *Normal form of theta functions.* A theta function {lean}`f` of degree {lean}`m` of $`\theta` is
+$`\theta^m (P_0(x) + y P_1(x))` off $`-t + \Lambda`, where $`x = \operatorname{translatedX}(L, t)`,
+$`y = \operatorname{translatedY}(L, t, a_1)`, and every term $`x^i` of $`P_0` and $`y x^i` of $`P_1`
+has $`2 i \le m`, resp. $`2 i + 3 \le m`. -/
 theorem exists_eq_translatedTheta_pow_mul_eval (h : L.IsNormalizedPointed t a₁) {m : ℕ}
     {f : ℂ → ℂ} (hf : f ∈ (m • (ZLattice.sigmaSignData L.lattice +
       TauCeti.AppellHumbertData.ofAddChar
@@ -94,8 +104,9 @@ theorem exists_eq_translatedTheta_pow_mul_eval (h : L.IsNormalizedPointed t a₁
     simp only [Pi.smul_apply, hF z hz, eval_smul, smul_eq_mul]
     ring
 
-/-- If an even function `f` is `θ ^ m (P₀(x) + y P₁(x))` off `-t + Λ`, where
-`x = L.translatedX t` and `y = L.translatedY t a₁`, then `P₁ = 0`. -/
+/-- If an even function {lean}`f` is $`\theta^m (P_0(x) + y P_1(x))` off $`-t + \Lambda`, where
+$`x = \operatorname{translatedX}(L, t)` and $`y = \operatorname{translatedY}(L, t, a_1)`, then
+$`P_1 = 0`. -/
 theorem eq_zero_of_even_of_eq_translatedTheta_pow_mul_eval (h : L.IsNormalizedPointed t a₁)
     {m : ℕ} {f : ℂ → ℂ} (hfe : f.Even) {P₀ P₁ : ℂ[X]}
     (hF : ∀ z, z + t ∉ L.lattice → f z = L.translatedTheta t z ^ m *
@@ -128,9 +139,9 @@ theorem eq_zero_of_even_of_eq_translatedTheta_pow_mul_eval (h : L.IsNormalizedPo
     rw [eval_mul, hΨ z hz, eval_zero, sq, mul_assoc, hodd z hz, mul_zero]
   exact (mul_eq_zero_iff_left (W.Ψ₂Sq_ne_zero (by norm_num))).1 hprod
 
-/-- **Normal form of even theta functions.** An even theta function `f` of degree `m` of `θ` is
-`θ ^ m P(x)` off `-t + Λ`, where `x = L.translatedX t` and every term `x ^ i` of `P` has
-`2 i ≤ m`. -/
+/-- *Normal form of even theta functions.* An even theta function {lean}`f` of degree {lean}`m` of
+$`\theta` is $`\theta^m P(x)` off $`-t + \Lambda`, where $`x = \operatorname{translatedX}(L, t)` and
+every term $`x^i` of $`P` has $`2 i \le m`. -/
 theorem exists_eq_translatedTheta_pow_mul_eval_of_even (h : L.IsNormalizedPointed t a₁) {m : ℕ}
     {f : ℂ → ℂ} (hf : f ∈ (m • (ZLattice.sigmaSignData L.lattice +
       TauCeti.AppellHumbertData.ofAddChar
@@ -143,8 +154,9 @@ theorem exists_eq_translatedTheta_pow_mul_eval_of_even (h : L.IsNormalizedPointe
 
 end IsNormalizedPointed
 
-/-- **Taylor series of the normal form.** If `t ∉ Λ` and `f = θ ^ m (P₀(x) + y P₁(x))` off
-`-t + Λ`, the Taylor series of `f` at `0` is that formula in the Taylor series of `θ`, `x`, `y`. -/
+/-- *Taylor series of the normal form.* If $`t \notin \Lambda` and
+$`f = \theta^m (P_0(x) + y P_1(x))` off $`-t + \Lambda`, the Taylor series of {lean}`f` at $`0` is
+that formula in the Taylor series of $`\theta`, $`x`, $`y`. -/
 theorem taylorSeries_eq_translatedTheta_pow_mul_aeval_add (L : PeriodPair) {t : ℂ} (a₁ : ℂ)
     (ht : t ∉ L.lattice) {m : ℕ} {f : ℂ → ℂ} {P₀ P₁ : ℂ[X]}
     (h_eq : ∀ z, z + t ∉ L.lattice → f z = L.translatedTheta t z ^ m *

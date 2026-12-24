@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors, OpenAI Codex
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmic Taylor polynomials at a negated argument
 
-The negative of `Complex.logTaylor (p + 1) (-z)` is the sum of the first `p` positive
+The negative of {forward_lean}`Complex.logTaylor (p + 1) (-z)` is the sum of the first $`p` positive
 logarithmic terms. Its derivative is the finite geometric sum. Both formulas hold for every
-complex argument, including the empty sum at `p = 0`.
+complex argument, including the empty sum at $`p = 0`.
 -/
 
 public section
 
 namespace Complex
 
-/-- The first `p` positive logarithmic terms, with no restriction on the argument. -/
+/-- The first {lean}`p` positive logarithmic terms, with no restriction on the argument. -/
 theorem neg_logTaylor_succ_neg_eq_sum (p : ℕ) (z : ℂ) :
     -logTaylor (p + 1) (-z) = ∑ k ∈ Finset.range p, z ^ (k + 1) / (k + 1) := by
   have hsign (j : ℕ) : (-1 : ℂ) ^ (j + 1) * (-z) ^ j = -z ^ j := by

@@ -12,36 +12,44 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.Topology.Algebra.Polynomial
 import TauCeti.Analysis.SpecialFunctions.Laguerre.Orthogonality
 import TauCeti.Analysis.SpecialFunctions.PolynomialExp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthonormality of the hydrogenic radial functions
 
-For fixed angular momentum `ℓ`, the hydrogenic radial functions `φ_{n,ℓ}` with `n > ℓ` are
-orthonormal on `(0, ∞)` (DLMF 33.14.15):
+For fixed angular momentum $`\mathcal{l}`, the hydrogenic radial functions
+$`\varphi_{n,\mathcal{l}}` with $`n > \mathcal{l}` are orthonormal on $`(0, \infty)` (DLMF
+33.14.15):
 
-`∫₀^∞ φ_{m,ℓ}(r) φ_{n,ℓ}(r) dr = δ_{mn}`.
+$`\int_0^\infty \varphi_{m,\mathcal{l}}(r) \varphi_{n,\mathcal{l}}(r)\, dr = \delta_{mn}`.
 
-For `m ≠ n` this is the Lagrange identity: `φ_{m,ℓ}` and `φ_{n,ℓ}` solve the radial equation
-`w'' + (ε + 2/r - ℓ(ℓ + 1)/r²) w = 0` (`TauCeti.hydrogenRadial_equation`) at the different
-energies `ε = -1/m²` and `ε = -1/n²`, so
-their Wronskian `𝒲 = φ_{m,ℓ} φ_{n,ℓ}' - φ_{m,ℓ}' φ_{n,ℓ}` has derivative
-`(1/n² - 1/m²) φ_{m,ℓ} φ_{n,ℓ}` on `(0, ∞)`. Both functions are a polynomial times a decaying
-exponential and vanish at `0`, so `𝒲` vanishes at `0` and at infinity. For `m = n` the
-substitution `x = 2r/n` turns the integral into the first moment
-`∫₀^∞ x Lₖ^{(α)}(x)² x^α e^{-x} dx = (2k + α + 1) Γ(k + α + 1)/k!` of the Laguerre polynomials at
-`α = 2ℓ + 1`, `k = n - ℓ - 1`.
+For $`m \ne n` this is the Lagrange identity: $`\varphi_{m,\mathcal{l}}` and
+$`\varphi_{n,\mathcal{l}}` solve the radial equation
+$`w'' + (\varepsilon + 2/r - \mathcal{l}(\mathcal{l} + 1)/r^2) w = 0`
+({name}`TauCeti.hydrogenRadial_equation`) at the different energies $`\varepsilon = -1/m^2` and
+$`\varepsilon = -1/n^2`, so their Wronskian
+$`\mathcal{W} = \varphi_{m,\mathcal{l}} \varphi_{n,\mathcal{l}}' - \varphi_{m,\mathcal{l}}' \varphi_{n,\mathcal{l}}`
+has derivative $`(1/n^2 - 1/m^2) \varphi_{m,\mathcal{l}} \varphi_{n,\mathcal{l}}` on $`(0, \infty)`.
+Both functions are a polynomial times a decaying exponential and vanish at $`0`, so $`\mathcal{W}`
+vanishes at $`0` and at infinity. For $`m = n` the substitution $`x = 2r/n` turns the integral into
+the first moment
+$`\int_0^\infty x L_k^{(\alpha)}(x)^2 x^\alpha e^{-x}\, dx = (2k + \alpha + 1) \Gamma(k + \alpha + 1)/k!`
+of the Laguerre polynomials at $`\alpha = 2\mathcal{l} + 1`, $`k = n - \mathcal{l} - 1`.
 
-The proofs are adapted from `DLMF/Coulomb/Energy/Properties.lean` (`hydrogenRadial_orthonormal`,
-`integral_hydrogenRadial_mul_of_ne`, `integral_hydrogenRadial_sq`) of the project
-[lean-DLMF](https://github.com/bjbraams/lean-DLMF).
+The proofs are adapted from
+[DLMF/Coulomb/Energy/Properties.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Coulomb/Energy/Properties.lean)
+(the source's orthonormality theorem, {forward}`TauCeti.integral_hydrogenRadial_mul_of_ne`, the
+source's normalisation lemma) of the project [lean-DLMF](https://github.com/bjbraams/lean-DLMF).
 
 ## Main statements
 
-* `TauCeti.integral_hydrogenRadial_mul`: the orthonormality relation (DLMF 33.14.15).
+* {forward}`TauCeti.integral_hydrogenRadial_mul`: the orthonormality relation (DLMF 33.14.15).
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [33.14.15](https://dlmf.nist.gov/33.14#E15).
+* _NIST Digital Library of Mathematical Functions_, [33.14.15](https://dlmf.nist.gov/33.14#E15).
 -/
 
 public section
@@ -53,7 +61,7 @@ open scoped Nat Topology
 
 namespace TauCeti
 
-/-- `φ_{n,ℓ}` and its derivative are polynomials times `e^{-r/n}`. -/
+/-- $`\varphi_{n,\mathcal{l}}` and its derivative are polynomials times $`e^{-r/n}`. -/
 private theorem exists_hydrogenRadial_eq_eval_mul_exp (n ℓ : ℕ) :
     ∃ Q D : ℝ[X], ∀ r, hydrogenRadial n ℓ r = Q.eval r * exp (-(n : ℝ)⁻¹ * r) ∧
       HasDerivAt (hydrogenRadial n ℓ) (D.eval r * exp (-(n : ℝ)⁻¹ * r)) r := by
@@ -72,15 +80,16 @@ private theorem exists_hydrogenRadial_eq_eval_mul_exp (n ℓ : ℕ) :
   simp only [eval_sub, eval_mul, eval_C]
   ring
 
-/-- `φ_{n,ℓ}'` is differentiable, with derivative `φ_{n,ℓ}''`. -/
+/-- $`\varphi_{n,\mathcal{l}}'` is differentiable, with derivative $`\varphi_{n,\mathcal{l}}''`. -/
 private theorem hasDerivAt_deriv_hydrogenRadial (n ℓ : ℕ) (x : ℝ) :
     HasDerivAt (deriv (hydrogenRadial n ℓ)) (deriv (deriv (hydrogenRadial n ℓ)) x) x := by
   obtain ⟨Q, D, hQ⟩ := exists_hydrogenRadial_eq_eval_mul_exp n ℓ
   rw [hasDerivAt_deriv_iff, funext fun r => (hQ r).2.deriv]
   fun_prop
 
-/-- **The Lagrange identity**: for `ℓ < m` and `ℓ < n`, the Wronskian
-`φ_{m,ℓ} φ_{n,ℓ}' - φ_{m,ℓ}' φ_{n,ℓ}` has derivative `(1/n² - 1/m²) φ_{m,ℓ} φ_{n,ℓ}`. -/
+/-- *The Lagrange identity*: for $`\mathcal{l} < m` and $`\mathcal{l} < n`, the Wronskian
+$`\varphi_{m,\mathcal{l}} \varphi_{n,\mathcal{l}}' - \varphi_{m,\mathcal{l}}' \varphi_{n,\mathcal{l}}`
+has derivative $`(1/n^2 - 1/m^2) \varphi_{m,\mathcal{l}} \varphi_{n,\mathcal{l}}`. -/
 private theorem hasDerivAt_wronskian_hydrogenRadial {ℓ m n : ℕ} (hm : ℓ < m) (hn : ℓ < n)
     (x : ℝ) :
     HasDerivAt (fun r => hydrogenRadial m ℓ r * deriv (hydrogenRadial n ℓ) r -
@@ -96,7 +105,8 @@ private theorem hasDerivAt_wronskian_hydrogenRadial {ℓ m n : ℕ} (hm : ℓ < 
   rw [hydrogenRadial_equation hm hx, hydrogenRadial_equation hn hx]
   ring
 
-/-- **Orthogonality** of `φ_{m,ℓ}` and `φ_{n,ℓ}` for `m ≠ n`, from the Lagrange identity. -/
+/-- *Orthogonality* of $`\varphi_{m,\mathcal{l}}` and $`\varphi_{n,\mathcal{l}}` for $`m \ne n`,
+from the Lagrange identity. -/
 private theorem integral_hydrogenRadial_mul_of_ne {ℓ m n : ℕ} (hm : ℓ < m) (hn : ℓ < n)
     (hmn : m ≠ n) :
     ∫ r in Ioi (0 : ℝ), hydrogenRadial m ℓ r * hydrogenRadial n ℓ r = 0 := by
@@ -145,8 +155,9 @@ private theorem integral_hydrogenRadial_mul_of_ne {ℓ m n : ℕ} (hm : ℓ < m)
     linarith
   exact_mod_cast (pow_left_inj₀ hm0.le hn0.le two_ne_zero).1 hsq
 
-/-- The scaling identity behind the normalisation: with `n = N + ℓ + 1`, the square of
-`φ_{n,ℓ}` at `n x / 2` is `N! / ((N + 2ℓ + 1)! n²)` times `x^{2ℓ+2} e^{-x} (L_N^{(2ℓ+1)}(x))²`. -/
+/-- The scaling identity behind the normalisation: with $`n = N + \mathcal{l} + 1`, the square of
+$`\varphi_{n,\mathcal{l}}` at $`n x / 2` is $`N! / ((N + 2\mathcal{l} + 1)! n^2)` times
+$`x^{2\mathcal{l}+2} e^{-x} (L_N^{(2\mathcal{l}+1)}(x))^2`. -/
 private theorem hydrogenRadial_mul_self_mul_div_two (N ℓ : ℕ) (x : ℝ) :
     hydrogenRadial (N + ℓ + 1) ℓ ((N + ℓ + 1 : ℕ) * x / 2) *
         hydrogenRadial (N + ℓ + 1) ℓ ((N + ℓ + 1 : ℕ) * x / 2) =
@@ -179,8 +190,8 @@ private theorem hydrogenRadial_mul_self_mul_div_two (N ℓ : ℕ) (x : ℝ) :
       L.eval x ^ 2) * hsg +
     (n ^ 2 * (n * x) ^ (2 * ℓ + 2) * L.eval x ^ 2) * (E ^ 2 * hs + N ! * hexp)
 
-/-- **Normalisation**: `∫₀^∞ φ_{n,ℓ}² dr = 1` for `ℓ < n`, by the substitution `x = 2r/n` and
-the first moment of `(Lₖ^{(2ℓ+1)})²`. -/
+/-- *Normalisation*: $`\int_0^\infty \varphi_{n,\mathcal{l}}^2\, dr = 1` for $`\mathcal{l} < n`, by
+the substitution $`x = 2r/n` and the first moment of $`(L_k^{(2\mathcal{l}+1)})^2`. -/
 private theorem integral_hydrogenRadial_mul_self {ℓ n : ℕ} (hn : ℓ < n) :
     ∫ r in Ioi (0 : ℝ), hydrogenRadial n ℓ r * hydrogenRadial n ℓ r = 1 := by
   obtain ⟨N, rfl⟩ : ∃ N, n = N + ℓ + 1 := ⟨n - ℓ - 1, by omega⟩
@@ -213,9 +224,10 @@ private theorem integral_hydrogenRadial_mul_self {ℓ n : ℕ} (hn : ℓ < n) :
     smul_eq_mul, hq]
   field_simp
 
-/-- **Orthonormality of the hydrogenic radial functions** (DLMF 33.14.15): for fixed `ℓ` and
-`m, n > ℓ`, `∫₀^∞ φ_{m,ℓ}(r) φ_{n,ℓ}(r) dr = δ_{mn}`. Functions with different `ℓ` need not be
-orthogonal. -/
+/-- *Orthonormality of the hydrogenic radial functions* (DLMF 33.14.15): for fixed {lean}`ℓ` and
+$`m, n > \mathcal{l}`,
+$`\int_0^\infty \varphi_{m,\mathcal{l}}(r) \varphi_{n,\mathcal{l}}(r)\, dr = \delta_{mn}`. Functions
+with different {lean}`ℓ` need not be orthogonal. -/
 theorem integral_hydrogenRadial_mul (ℓ : ℕ) {m n : ℕ} (hm : ℓ < m) (hn : ℓ < n) :
     ∫ r in Ioi (0 : ℝ), hydrogenRadial m ℓ r * hydrogenRadial n ℓ r = if m = n then 1 else 0 := by
   split_ifs with h

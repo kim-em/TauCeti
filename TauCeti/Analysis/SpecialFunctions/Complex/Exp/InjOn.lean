@@ -7,28 +7,34 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import TauCeti.Analysis.SpecialFunctions.Exp.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injectivity of the complex exponential on horizontal strips
 
-The complex exponential has period `2π i`, so it is injective on every horizontal strip
-`{x | x.im ∈ [a, b)}` of height `b - a ≤ 2π`. Mathlib's `Complex.exp_inj_of_neg_pi_lt_of_le_pi`
-is the case of the strip `-π < im ≤ π`, and `Circle.exp_injOn_Ico` is the real version for
-`t ↦ exp (t i)`. The strip version follows from `Complex.eq_of_exp_eq_of_abs_im_sub_lt`.
+The complex exponential has period $`2\pi i`, so it is injective on every horizontal strip
+$`\{x \mid \operatorname{im}(x) \in [a, b)\}` of height $`b - a \le 2\pi`. Mathlib's
+{name}`Complex.exp_inj_of_neg_pi_lt_of_le_pi` is the case of the strip $`-\pi < im \le \pi`, and
+{name (scope := "Mathlib.Analysis.SpecialFunctions.Complex.Circle")}`Circle.exp_injOn_Ico` is the
+real version for $`t \mapsto \exp(t i)`. The strip version follows from
+{name}`Complex.eq_of_exp_eq_of_abs_im_sub_lt`.
 
-After the change of variables `x = 2πi r`, the strip `[0, 2π)` says that a nonzero complex number
-is `exp(2πi r)` for exactly one `r` with real part in `[0, 1)`.
+After the change of variables $`x = 2\pi i r`, the strip $`[0, 2\pi)` says that a nonzero complex
+number is $`\exp(2\pi i r)` for exactly one $`r` with real part in $`[0, 1)`.
 
 ## Main results
 
-* `Complex.exp_injOn_im_mem_Ico`: `exp` is injective on `{x | x.im ∈ Set.Ico a b}` when
-  `b - a ≤ 2π`.
-* `Complex.existsUnique_re_mem_Ico_exp_two_pi_I_mul_eq`: for `z ≠ 0`, the equation
-  `exp(2πi r) = z` has exactly one solution `r` with `r.re ∈ Set.Ico 0 1`.
+* {forward}`Complex.exp_injOn_im_mem_Ico`: $`\exp` is injective on
+  {forward_lean (ns := Complex)}`{x : ℂ | x.im ∈ Set.Ico a b}` when $`b - a \le 2\pi`.
+* {forward}`Complex.existsUnique_re_mem_Ico_exp_two_pi_I_mul_eq`: for $`z \ne 0`, the equation
+  $`\exp(2\pi i r) = z` has exactly one solution $`r` with
+  {forward_lean (ns := Complex)}`(r : ℂ).re ∈ Set.Ico 0 1`.
 
-The statement for the strip `-π ≤ im < π` is adapted from the Lean project `lean-NASC`
-(https://github.com/bjbraams/lean-NASC), file `NASC/Support/Analysis.lean`
-(`exp_injOn_im_mem_Ico`).
+The statement for the strip $`-\pi \le im < \pi` is adapted from the Lean project lean-NASC
+(https://github.com/bjbraams/lean-NASC), file NASC/Support/Analysis.lean
+({forward (full := Complex.exp_injOn_im_mem_Ico)}`exp_injOn_im_mem_Ico`).
 -/
 
 public section
@@ -37,8 +43,8 @@ open Real
 
 namespace Complex
 
-/-- The complex exponential is injective on the horizontal strip `{x | x.im ∈ [a, b)}` of height
-`b - a ≤ 2π`. -/
+/-- The complex exponential is injective on the horizontal strip
+$`\{x \mid \operatorname{im}(x) \in [a, b)\}` of height $`b - a \le 2\pi`. -/
 theorem exp_injOn_im_mem_Ico {a b : ℝ} (h : b - a ≤ 2 * π) :
     Set.InjOn exp {x : ℂ | x.im ∈ Set.Ico a b} := fun x hx y hy hxy ↦
   -- The imaginary parts differ by less than `b - a ≤ 2π`.
@@ -46,8 +52,8 @@ theorem exp_injOn_im_mem_Ico {a b : ℝ} (h : b - a ≤ 2 * π) :
     rw [sub_im, abs_lt]
     constructor <;> linarith [hx.1, hx.2, hy.1, hy.2])
 
-/-- A nonzero complex number `z` is `exp(2πi r)` for a unique complex `r` with real part
-in `[0, 1)`. -/
+/-- A nonzero complex number {lean}`z` is $`\exp(2\pi i r)` for a unique complex $`r` with real part
+in $`[0, 1)`. -/
 theorem existsUnique_re_mem_Ico_exp_two_pi_I_mul_eq {z : ℂ} (hz : z ≠ 0) :
     ∃! r : ℂ, r.re ∈ Set.Ico 0 1 ∧ exp (2 * π * I * r) = z := by
   have hπ : (2 * π * I : ℂ) ≠ 0 := two_pi_I_ne_zero

@@ -6,24 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Complex.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An oscillation times a real exponential
 
-The product of an oscillation `exp (b x i)` and a real exponential `exp (c x)` is the single
-complex exponential `exp ((c + b i) x)`.
+The product of an oscillation $`\exp(b(x, i))` and a real exponential $`\exp(c(x))` is the single
+complex exponential $`\exp((c + b(i))(x))`.
 
 ## Main declarations
 
-* `TauCeti.exp_mul_I_mul_ofReal_exp_mul`: `exp (b x i) * exp (c x) = exp ((c + b i) x)`.
+* {forward}`TauCeti.exp_mul_I_mul_ofReal_exp_mul`:
+  $`\exp(b(x, i)) \cdot \exp(c(x)) = \exp((c + b(i))(x))`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- `exp (b x i) * exp (c x) = exp ((c + b i) x)`: an oscillation times a real exponential is a
-single complex exponential. -/
+/-- $`\exp(b(x, i)) \cdot \exp(c(x)) = \exp((c + b(i))(x))`: an oscillation times a real exponential
+is a single complex exponential. -/
 theorem exp_mul_I_mul_ofReal_exp_mul (b c x : ℝ) :
     Complex.exp ((b : ℂ) * x * Complex.I) * (Real.exp (c * x) : ℂ)
       = Complex.exp (((c : ℂ) + b * Complex.I) * x) := by

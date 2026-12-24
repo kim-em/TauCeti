@@ -10,19 +10,22 @@ import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential lattice series
 
-For a positive decay rate `a`, the two-sided exponential is summable over the
-integers, and its sum equals `(1 + exp (-a)) / (1 - exp (-a))`.
+For a positive decay rate $`a`, the two-sided exponential is summable over the
+integers, and its sum equals $`(1 + \exp (-a)) / (1 - \exp (-a))`.
 The analogous one-sided positive tail is an ordinary geometric series; for a complex
-exponential with `0 < Re z` it sums to `∑_{k ≥ 0} e^{−(k+1)z} = 1/(e^z − 1)`
-(`TauCeti.hasSum_exp_neg_natCast_add_one_mul`).
+exponential with $`0 < \operatorname{Re} z` it sums to $`\sum_{k \ge 0} e^{-(k+1)z} = 1/(e^z - 1)`
+({forward}`TauCeti.hasSum_exp_neg_natCast_add_one_mul`).
 
 ## Provenance
 
-Adapted from `ForTauCeti/Analysis/Fourier/Poisson/CauchyLattice.lean` in the
+Adapted from the source file ForTauCeti/Analysis/Fourier/Poisson/CauchyLattice.lean in the
 AIQ-Kitware DKPS formalization (Apache-2.0; Jon Crall and GPT 5.6 High).
 -/
 
@@ -109,8 +112,8 @@ namespace TauCeti
 
 open Complex
 
-/-- The one-sided geometric series of a complex exponential: for `0 < Re z`,
-`∑_{k ≥ 0} e^{−(k+1)z} = 1/(e^z − 1)`. -/
+/-- The one-sided geometric series of a complex exponential: for $`0 < \operatorname{Re} z`,
+$`\sum_{k \ge 0} e^{-(k+1)z} = 1/(e^z - 1)`. -/
 theorem hasSum_exp_neg_natCast_add_one_mul {z : ℂ} (hz : 0 < z.re) :
     HasSum (fun k : ℕ => exp (-((k + 1) * z))) (1 / (exp z - 1)) := by
   have hq : ‖exp (-z)‖ < 1 := by

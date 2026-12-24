@@ -11,43 +11,55 @@ import TauCeti.Analysis.Fourier.AngularMode
 import TauCeti.Analysis.Fourier.Monomial
 import TauCeti.Analysis.Normed.MulAction
 import TauCeti.MeasureTheory.Integral.EuclideanPlane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hankel transform and the Fourier transform of an angular mode
 
-The Hankel transform of order `ν` is `(H_ν φ)(R) = ∫₀^∞ φ(r) J_ν(R r) r dr`. On the plane, the
-Fourier transform carries the angular mode `x ↦ φ(|x|) (x/|x|)ⁿ`, with `x` read as the complex
-number `x₀ + x₁ i`, to an angular mode of the same order whose radial profile is the Hankel
-transform of order `n`: in Mathlib's normalization `𝓕f(ξ) = ∫ e^{−2πi⟨x, ξ⟩} f(x) dx`,
-`𝓕(φ(|x|) (x/|x|)ⁿ)(ρ e(ψ)) = 2π (−i)ⁿ e^{inψ} (Hₙφ)(2πρ)` for every real `ρ`, where
-`e(ψ) = (cos ψ, sin ψ)`, whenever `r ↦ φ(r) r` is Lebesgue integrable on `(0, ∞)`.
+The Hankel transform of order $`\nu` is
+$`(H_\nu \varphi)(R) = \int_0^\infty \varphi(r) J_\nu(R r) r \, dr`. On the plane, the Fourier
+transform carries the angular mode $`x \mapsto \varphi(|x|) (x/|x|)^n`, with $`x` read as the
+complex number $`x_0 + x_1 i`, to an angular mode of the same order whose radial profile is the
+Hankel transform of order $`n`: in Mathlib's normalization
+$`\mathcal{F}f(\xi) = \int e^{-2\pi i\langle x, \xi\rangle} f(x) \, dx`,
+$`\mathcal{F}\left(\varphi(|x|) (x/|x|)^n\right)(\rho e(\psi)) = 2\pi (-i)^n e^{in\psi} (H_n\varphi)(2\pi\rho)`
+for every real $`\rho`, where $`e(\psi) = (\cos \psi, \sin \psi)`, whenever
+$`r \mapsto \varphi(r) r` is Lebesgue integrable on $`(0, \infty)`.
 
 The proof writes the Fourier integral in polar coordinates
-(`MeasureTheory.Integrable.integral_eq_integral_circleSphereHomeomorph`) and evaluates the angular
-integral by Bessel's integral `TauCeti.intervalIntegral_exp_inner_fourier`.
+({name}`MeasureTheory.Integrable.integral_eq_integral_circleSphereHomeomorph`) and evaluates the
+angular integral by Bessel's integral {name}`TauCeti.intervalIntegral_exp_inner_fourier`.
 
 ## Main definitions
 
-* `TauCeti.hankelTransform`: the Hankel transform `(H_ν φ)(R) = ∫₀^∞ φ(r) J_ν(R r) r dr`.
+* {forward}`TauCeti.hankelTransform`: the Hankel transform
+  $`(H_\nu \varphi)(R) = \int_0^\infty \varphi(r) J_\nu(R r) r \, dr`.
 
 ## Main results
 
-* `TauCeti.hankelTransform_add`, `TauCeti.hankelTransform_smul`, `TauCeti.hankelTransform_neg`:
-  linearity in the profile, additivity where both integrals converge absolutely.
-* `TauCeti.hankelTransform_congr_ae`: the transform depends on the profile only up to equality
-  almost everywhere on `(0, ∞)`.
-* `TauCeti.hankelTransform_zero_right`: the value `J_ν(0) ∫₀^∞ φ(r) r dr` at `R = 0`.
-* `TauCeti.hankelTransform_int_neg`: for integer order, `(Hₙφ)(−R) = (−1)ⁿ (Hₙφ)(R)`.
-* `TauCeti.fourier_angularMode`: the Fourier transform of an angular mode.
+* {forward}`TauCeti.hankelTransform_add`, {forward}`TauCeti.hankelTransform_smul`,
+  {forward}`TauCeti.hankelTransform_neg`: linearity in the profile, additivity where both integrals
+  converge absolutely.
+* {forward}`TauCeti.hankelTransform_congr_ae`: the transform depends on the profile only up to
+  equality almost everywhere on $`(0, \infty)`.
+* {forward}`TauCeti.hankelTransform_zero_right`: the value
+  $`J_\nu(0) \int_0^\infty \varphi(r) r \, dr` at $`R = 0`.
+* {forward}`TauCeti.hankelTransform_int_neg`: for integer order,
+  $`(H_n\varphi)(-R) = (-1)^n (H_n\varphi)(R)`.
+* {forward}`TauCeti.fourier_angularMode`: the Fourier transform of an angular mode.
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
-  Kluwer, 1991, §4.4.2 (1)–(3), p. 196 (with the kernel `e^{+i⟨x, y⟩}`, so their `y` is our
-  `−2πξ`).
-* B. Braams, `lean-SFVK`, file `SFVK/MotionGroups/Hankel.lean` (`hankelTransform`,
-  `fourier_angularMode`), <https://github.com/bjbraams/lean-SFVK>: the definition and the polar
-  coordinate proof are adapted from there.
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
+  Kluwer, 1991, §4.4.2 (1)–(3), p. 196 (with the kernel $`e^{+i\langle x, y\rangle}`, so their $`y`
+  is our $`-2\pi\xi`).
+* B. Braams, [lean-SFVK](https://github.com/bjbraams/lean-SFVK), file SFVK/MotionGroups/Hankel.lean
+  ({forward (full := TauCeti.hankelTransform)}`hankelTransform`,
+  {forward (full := TauCeti.fourier_angularMode)}`fourier_angularMode`),
+  {url}`https://github.com/bjbraams/lean-SFVK`: the definition and the polar coordinate proof are
+  adapted from there.
 -/
 
 public section
@@ -59,9 +71,10 @@ open scoped Real InnerProductSpace FourierTransform
 
 namespace TauCeti
 
-/-- The Hankel transform of order `ν`, `(H_ν φ)(R) = ∫₀^∞ φ(r) J_ν(R r) r dr`, with
-`J_ν = Complex.besselJ ν`. It is the Bochner integral, so it is `0` when the integrand is not
-integrable on `(0, ∞)`. -/
+/-- The Hankel transform of order {lean}`ν`,
+$`(H_\nu \varphi)(R) = \int_0^\infty \varphi(r) J_\nu(R r) r \, dr`, with $`J_\nu` =
+{lean}`Complex.besselJ ν`. It is the Bochner integral, so it is $`0` when the integrand is not
+integrable on $`(0, \infty)`. -/
 def hankelTransform (ν : ℂ) (φ : ℝ → ℂ) (R : ℝ) : ℂ :=
   ∫ r in Ioi (0 : ℝ), φ r * besselJ ν (R * r) * r
 
@@ -94,7 +107,7 @@ theorem hankelTransform_neg (ν : ℂ) (φ : ℝ → ℂ) (R : ℝ) :
     hankelTransform ν (-φ) R = -hankelTransform ν φ R := by
   simp only [hankelTransform_def, ← integral_neg, Pi.neg_apply, neg_mul]
 
-/-- Profiles that agree almost everywhere on `(0, ∞)` have the same Hankel transform. -/
+/-- Profiles that agree almost everywhere on $`(0, \infty)` have the same Hankel transform. -/
 theorem hankelTransform_congr_ae (ν : ℂ) {φ χ : ℝ → ℂ}
     (h : φ =ᵐ[volume.restrict (Ioi 0)] χ) : hankelTransform ν φ = hankelTransform ν χ := by
   funext R
@@ -103,7 +116,7 @@ theorem hankelTransform_congr_ae (ν : ℂ) {φ χ : ℝ → ℂ}
   filter_upwards [h] with r hr
   rw [hr]
 
-/-- The Hankel transform at radius zero is `J_ν(0)` times the integral of `φ(r) r`. -/
+/-- The Hankel transform at radius zero is $`J_{\nu}(0)` times the integral of $`\varphi(r) r`. -/
 @[simp]
 theorem hankelTransform_zero_right (ν : ℂ) (φ : ℝ → ℂ) :
     hankelTransform ν φ 0 = besselJ ν 0 * ∫ r in Ioi (0 : ℝ), φ r * r := by
@@ -112,7 +125,7 @@ theorem hankelTransform_zero_right (ν : ℂ) (φ : ℝ → ℂ) :
   rw [ofReal_zero, zero_mul]
   ring
 
-/-- For integer order `n`, `(Hₙφ)(−R) = (−1)ⁿ (Hₙφ)(R)`. -/
+/-- For integer order {lean}`n`, $`(H_n\varphi)(-R) = (-1)^n (H_n\varphi)(R)`. -/
 theorem hankelTransform_int_neg (n : ℤ) (φ : ℝ → ℂ) (R : ℝ) :
     hankelTransform n φ (-R) = (-1) ^ n * hankelTransform n φ R := by
   simp only [hankelTransform_def, ← integral_const_mul]
@@ -120,8 +133,9 @@ theorem hankelTransform_int_neg (n : ℤ) (φ : ℝ → ℂ) (R : ℝ) :
   rw [ofReal_neg, neg_mul, besselJ_int_neg]
   ring
 
-/-- The angular factor of the polar Fourier integral in `fourier_angularMode`: at `p = (r, θ)`, the
-plane wave of frequency `−2πr` in direction `ρ e(ψ)` times the character of order `n`. -/
+/-- The angular factor of the polar Fourier integral in {forward}`fourier_angularMode`: at
+$`p = (r, \theta)`, the plane wave of frequency $`-2\pi r` in direction $`\rho e(\psi)` times the
+character of order {lean}`n`. -/
 private def angularModeKernel (n : ℤ) (ρ : ℝ) (ψ : AddCircle (2 * π)) (p : ℝ × ℝ) : ℂ :=
   exp (I * (-(2 * π * p.1) : ℂ) *
       (⟪ρ • (circleSphereHomeomorph ψ : EuclideanSpace ℝ (Fin 2)),
@@ -145,7 +159,9 @@ private theorem norm_angularModeKernel (n : ℤ) (ρ : ℝ) (ψ : AddCircle (2 *
     ring
   rw [angularModeKernel, norm_mul, norm_fourier_apply, hphase, norm_exp_I_mul_ofReal, one_mul]
 
-/-- Bessel's integral over the angles from `−π` to `π`, as the Hankel kernel at radius `−2πρ`. -/
+/-- Bessel's integral over the angles from $`-\pi` to $`\pi`, as the Hankel kernel at radius
+$`-2\pi\rho`.
+-/
 private theorem integral_angularModeKernel (n : ℤ) (ρ : ℝ) (ψ : AddCircle (2 * π)) (r : ℝ) :
     ∫ θ in -π..π, angularModeKernel n ρ ψ (r, θ) =
       2 * π * I ^ n * AddCircle.fourier n ψ * besselJ n ((-(2 * π * ρ) : ℝ) * r) := by
@@ -158,8 +174,8 @@ private theorem integral_angularModeKernel (n : ℤ) (ρ : ℝ) (ψ : AddCircle 
   simp only [angularModeKernel, h]
   ring
 
-/-- The integrand of the Fourier transform of an angular mode at the point of radius `r > 0` and
-angle `θ`. -/
+/-- The integrand of the Fourier transform of an angular mode at the point of radius $`r > 0` and
+angle {lean}`θ`. -/
 private theorem exp_smul_angularMode_smul_circleSphereHomeomorph (n : ℤ) (φ : ℝ → ℂ) (ρ : ℝ)
     (ψ : AddCircle (2 * π)) {r : ℝ} (hr : 0 < r) (θ : ℝ) :
     (fun x : EuclideanSpace ℝ (Fin 2) ↦
@@ -179,11 +195,12 @@ private theorem exp_smul_angularMode_smul_circleSphereHomeomorph (n : ℤ) (φ :
     norm_smul_of_mem_sphere hr.le, smul_eq_mul, angularModeKernel]
   ring
 
-/-- **Fourier transform of an angular mode** on the plane, in Mathlib's normalization: if
-`r ↦ φ(r) r` is Lebesgue integrable on `(0, ∞)`, then for every real `ρ`
-`𝓕(φ(|x|) (x/|x|)ⁿ)(ρ e(ψ)) = 2π (−i)ⁿ e^{inψ} (Hₙφ)(2πρ)`, with `x` read as the complex number
-`x₀ + x₁ i` and `e(ψ) = (cos ψ, sin ψ)`. At `x = 0` the mode takes the value given by Lean's
-conventions, which does not affect the integral. -/
+/-- *Fourier transform of an angular mode* on the plane, in Mathlib's normalization: if
+$`r \mapsto \varphi(r) r` is Lebesgue integrable on $`(0, \infty)`, then for every real {lean}`ρ`
+$`\mathcal{F}\left(\varphi(|x|) (x/|x|)^n\right)(\rho e(\psi)) = 2\pi (-i)^n e^{in\psi} (H_n\varphi)(2\pi\rho)`,
+with $`x` read as the complex number $`x_0 + x_1 i` and $`e(\psi) = (\cos \psi, \sin \psi)`. At
+$`x = 0` the mode takes the value given by Lean's conventions, which does not affect the integral.
+-/
 theorem fourier_angularMode (n : ℤ) (φ : ℝ → ℂ)
     (hφ : IntegrableOn (fun r => φ r * r) (Ioi 0)) (ρ : ℝ) (ψ : AddCircle (2 * π)) :
     𝓕 (fun x : EuclideanSpace ℝ (Fin 2) => φ ‖x‖ * ((x 0 + x 1 * I) / ‖x‖) ^ n)

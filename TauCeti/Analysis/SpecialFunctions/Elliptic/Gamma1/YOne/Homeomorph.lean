@@ -10,44 +10,49 @@ public import TauCeti.Topology.Algebra.PointTopology.Scheme.Basic
 import TauCeti.Analysis.Complex.Fuchsian.Arithmetic.ModularInvariant
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Gamma1.YOne.Holomorphic
 import TauCeti.Topology.Algebra.PointTopology.Scheme.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The uniformisation of `Y₁(N)` is a homeomorphism
+# The uniformisation of $`Y_1(N)` is a homeomorphism
 
-For `N ≥ 4`, sending `z ∈ ℍ` to the point `u₁(z) = (E_z, 1 / N)` of the fine moduli scheme
-`Y₁(N)`, where `E_z = ℂ / (ℤ z + ℤ)`, induces a bijection `Γ₁(N) \ ℍ ≃ Y₁(N)(ℂ)`
-(`TauCeti.gamma1QuotientEquivYOnePoints`), which is continuous for the topology of complex points
-(`TauCeti.continuous_gamma1QuotientEquivYOnePoints`). This file shows that it is a homeomorphism
-(`TauCeti.gamma1QuotientHomeomorphYOnePoints`).
+For $`N \ge 4`, sending $`z \in \mathbb{H}` to the point $`u_1(z) = (E_z, 1 / N)` of the fine moduli
+scheme $`Y_1(N)`, where $`E_z = \mathbb{C} / (\mathbb{Z} z + \mathbb{Z})`, induces a bijection
+$`\Gamma_1(N) \backslash \mathbb{H} \simeq Y_1(N)(\mathbb{C})`
+({name}`TauCeti.gamma1QuotientEquivYOnePoints`), which is continuous for the topology of complex
+points ({name}`TauCeti.continuous_gamma1QuotientEquivYOnePoints`). This file shows that it is a
+homeomorphism ({forward}`TauCeti.gamma1QuotientHomeomorphYOnePoints`).
 
-It suffices that `u₁` is proper. The `j`-invariant of the universal Tate normal form pulls back to
-a regular function `j_Y` on `Y₁(N)`, whose values are continuous on `Y₁(N)(ℂ)`, and
-`j_Y(u₁(z)) = j(z)` (`TauCeti.sectionValue_gamma1QuotientEquivYOnePoints_mk_j`). Indeed `u₁(z)`
-lies over the Tate normal form of `(E_z, 1 / N)`
-(`TauCeti.gamma1QuotientEquivYOnePoints_mk_comp_yOneι`), which has the `j`-invariant of the
-Weierstrass model of `E_z` (`TauCeti.PointedWeierstrassCurve.j_tateNormalForm`), and that is
-`j(z)` (`UpperHalfPlane.weierstrassCurve_j_periodPair`). The modular invariant is proper on
-`Γ₁(N) \ ℍ` (`Subgroup.isProperMap_jQuotient`): the identification of `Γ₁(N) \ ℍ` with the coarse
-quotient by the image of `Γ₁(N)` in `PSL(2, ℝ)` (`Subgroup.orbitRelQuotientHomeomorphMap`)
-transfers to it the properness of `j` on that quotient, whose compactification is compact. Since
-`Y₁(N)(ℂ)` is Hausdorff, as `Y₁(N)` is separated, `u₁` is proper, hence closed.
+It suffices that $`u_1` is proper. The $`j`-invariant of the universal Tate normal form pulls back
+to a regular function $`j_Y` on $`Y_1(N)`, whose values are continuous on $`Y_1(N)(\mathbb{C})`, and
+$`j_Y(u_1(z)) = j(z)` ({forward}`TauCeti.sectionValue_gamma1QuotientEquivYOnePoints_mk_j`). Indeed
+$`u_1(z)` lies over the Tate normal form of $`(E_z, 1 / N)`
+({name}`TauCeti.gamma1QuotientEquivYOnePoints_mk_comp_yOneι`), which has the $`j`-invariant of the
+Weierstrass model of $`E_z` ({name}`TauCeti.PointedWeierstrassCurve.j_tateNormalForm`), and that is
+$`j(z)` ({name}`UpperHalfPlane.weierstrassCurve_j_periodPair`). The modular invariant is proper on
+$`\Gamma_1(N) \backslash \mathbb{H}` ({name}`Subgroup.isProperMap_jQuotient`): the identification of
+$`\Gamma_1(N) \backslash \mathbb{H}` with the coarse quotient by the image of $`\Gamma_1(N)` in
+$`\operatorname{PSL}(2, \mathbb{R})` ({name}`Subgroup.orbitRelQuotientHomeomorphMap`) transfers to
+it the properness of $`j` on that quotient, whose compactification is compact. Since
+$`Y_1(N)(\mathbb{C})` is Hausdorff, as $`Y_1(N)` is separated, $`u_1` is proper, hence closed.
 
-The holomorphic charts of `Y₁(N)(ℂ)`, for which `u₁` is a biholomorphism, are not constructed
-here.
+The holomorphic charts of $`Y_1(N)(\mathbb{C})`, for which $`u_1` is a biholomorphism, are not
+constructed here.
 
 ## Main definitions
 
-* `TauCeti.gamma1QuotientHomeomorphYOnePoints`: for `N ≥ 4`, the uniformisation
-  `Γ₁(N) \ ℍ ≃ₜ Y₁(N)(ℂ)` as a homeomorphism.
+* {forward}`TauCeti.gamma1QuotientHomeomorphYOnePoints`: for $`N \ge 4`, the uniformisation
+  $`\Gamma_1(N) \backslash \mathbb{H} \simeq_{t} Y_1(N)(\mathbb{C})` as a homeomorphism.
 
 ## Main results
 
-* `TauCeti.sectionValue_gamma1QuotientEquivYOnePoints_mk_j`: the pullback to `Y₁(N)` of the
-  `j`-invariant of the universal Tate normal form takes the value `j(z)` at `u₁(z)`.
+* {forward}`TauCeti.sectionValue_gamma1QuotientEquivYOnePoints_mk_j`: the pullback to $`Y_1(N)` of
+  the $`j`-invariant of the universal Tate normal form takes the value $`j(z)` at $`u_1(z)`.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, Graduate Texts in Mathematics 228,
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, Graduate Texts in Mathematics 228,
   Springer, 2005, §§1.5, 2.1 and 7.7.
 -/
 
@@ -62,11 +67,11 @@ open SchemePointTopology AlgebraicGeometry.UniversalTate WeierstrassCurve.Univer
 
 variable (N : ℕ)
 
-/-- **The `j`-invariant of `u₁(z)` is `j(z)`.** For `N ≥ 4`, the pullback to `Y₁(N)` of the
-`j`-invariant of the universal Tate normal form, a regular function on `Y₁(N)`, takes the value
-`j(z)` at `u₁(z) = (E_z, 1 / N)`, the underlying point of
-`TauCeti.gamma1QuotientHomeomorphYOnePoints N hN ⟦z⟧`. So the uniformisation identifies the
-fibres of the two `j`-maps. -/
+/-- *The $`j`-invariant of $`u_1(z)` is $`j(z)`.* For $`N \ge 4`, the pullback to $`Y_1(N)` of the
+$`j`-invariant of the universal Tate normal form, a regular function on $`Y_1(N)`, takes the value
+$`j(z)` at $`u_1(z) = (E_z, 1 / N)`, the underlying point of
+{lean}`TauCeti.gamma1QuotientHomeomorphYOnePoints N hN ⟦z⟧`. So the uniformisation identifies the
+fibres of the two $`j`-maps. -/
 theorem sectionValue_gamma1QuotientEquivYOnePoints_mk_j (hN : 4 ≤ N) (z : ℍ) :
     (gamma1QuotientEquivYOnePoints N hN ⟦z⟧).sectionValue
       ((yOneι N).app ⊤ ((Scheme.ΓSpecIso (.of (ULift.{0} Ring))).inv curveULift.j)) =
@@ -87,7 +92,7 @@ theorem sectionValue_gamma1QuotientEquivYOnePoints_mk_j (hN : 4 ≤ N) (z : ℍ)
   simp_rw [pointedWeierstrassCurve_curve]
   exact weierstrassCurve_j_periodPair z
 
-/-- The uniformisation of `Y₁(N)` is a proper map. -/
+/-- The uniformisation of $`Y_1(N)` is a proper map. -/
 private theorem isProperMap_gamma1QuotientEquivYOnePoints (hN : 4 ≤ N) :
     IsProperMap fun q : orbitRel.Quotient (Gamma1 N) ℍ ↦
       (⟨gamma1QuotientEquivYOnePoints N hN q, specZIsTerminal.hom_ext _ _⟩ :
@@ -103,8 +108,9 @@ private theorem isProperMap_gamma1QuotientEquivYOnePoints (hN : 4 ≤ N) :
     rw [Function.comp_apply, Subgroup.jQuotient_mk]
     exact sectionValue_gamma1QuotientEquivYOnePoints_mk_j N hN z
 
-/-- The uniformisation of `Y₁(N)` followed by the identification of the morphisms
-`Spec ℂ ⟶ Y₁(N)` with the complex points of `Y₁(N)` over `ℤ`. -/
+/-- The uniformisation of $`Y_1(N)` followed by the identification of the morphisms
+$`\operatorname{Spec} \mathbb{C} \longrightarrow Y_1(N)` with the complex points of $`Y_1(N)` over
+$`\mathbb{Z}`. -/
 private theorem coe_gamma1QuotientEquivYOnePoints_trans (hN : 4 ≤ N) :
     ⇑((gamma1QuotientEquivYOnePoints N hN).trans
       (Equiv.subtypeUnivEquiv fun _ ↦ specZIsTerminal.hom_ext _ _).symm) =
@@ -114,10 +120,11 @@ private theorem coe_gamma1QuotientEquivYOnePoints_trans (hN : 4 ≤ N) :
   funext q
   rw [Equiv.trans_apply, Equiv.subtypeUnivEquiv_symm_apply]
 
-/-- **The uniformisation of `Y₁(N)` is a homeomorphism.** For `N ≥ 4`, the bijection
-`u₁ : Γ₁(N) \ ℍ ≃ Y₁(N)(ℂ)`, sending the orbit of `z` to the point `(E_z, 1 / N)`, is a
-homeomorphism for the topology of complex points (`TauCeti.SchemePointTopology.topology`). Here
-`Y₁(N)` is a scheme over `ℤ` through `Spec ℤ[A, B][Δ⁻¹]`. -/
+/-- *The uniformisation of $`Y_1(N)` is a homeomorphism.* For $`N \ge 4`, the bijection
+$`u_1 : \Gamma_1(N) \backslash \mathbb{H} \simeq Y_1(N)(\mathbb{C})`, sending the orbit of $`z` to
+the point $`(E_z, 1 / N)`, is a homeomorphism for the topology of complex points
+({name}`TauCeti.SchemePointTopology.topology`). Here $`Y_1(N)` is a scheme over $`\mathbb{Z}`
+through $`\operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`. -/
 noncomputable def gamma1QuotientHomeomorphYOnePoints (hN : 4 ≤ N) :
     orbitRel.Quotient (Gamma1 N) ℍ ≃ₜ
       Points (R := ℂ) (yOneι.{0} N ≫ Spec.algebraMap ℤ (ULift.{0} Ring)) :=
@@ -131,8 +138,8 @@ noncomputable def gamma1QuotientHomeomorphYOnePoints (hN : 4 ≤ N) :
       rw [coe_gamma1QuotientEquivYOnePoints_trans]
       exact (isProperMap_gamma1QuotientEquivYOnePoints N hN).isClosedMap)
 
-/-- The homeomorphism `TauCeti.gamma1QuotientHomeomorphYOnePoints` is the uniformisation
-`TauCeti.gamma1QuotientEquivYOnePoints`. -/
+/-- The homeomorphism {name}`TauCeti.gamma1QuotientHomeomorphYOnePoints` is the uniformisation
+{name}`TauCeti.gamma1QuotientEquivYOnePoints`. -/
 @[simp]
 theorem gamma1QuotientHomeomorphYOnePoints_apply_val (hN : 4 ≤ N)
     (q : orbitRel.Quotient (Gamma1 N) ℍ) :
@@ -140,8 +147,8 @@ theorem gamma1QuotientHomeomorphYOnePoints_apply_val (hN : 4 ≤ N)
   rw [gamma1QuotientHomeomorphYOnePoints, Equiv.toHomeomorphOfContinuousClosed_apply,
     Equiv.trans_apply, Equiv.subtypeUnivEquiv_symm_apply]
 
-/-- The inverse of the homeomorphism `TauCeti.gamma1QuotientHomeomorphYOnePoints` is the inverse
-of the uniformisation `TauCeti.gamma1QuotientEquivYOnePoints`. -/
+/-- The inverse of the homeomorphism {name}`TauCeti.gamma1QuotientHomeomorphYOnePoints` is the
+inverse of the uniformisation {name}`TauCeti.gamma1QuotientEquivYOnePoints`. -/
 @[simp]
 theorem gamma1QuotientHomeomorphYOnePoints_symm_apply (hN : 4 ≤ N)
     (x : Points (R := ℂ) (yOneι.{0} N ≫ Spec.algebraMap ℤ (ULift.{0} Ring))) :

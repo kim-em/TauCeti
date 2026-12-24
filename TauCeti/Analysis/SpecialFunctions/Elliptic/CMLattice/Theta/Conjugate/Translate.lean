@@ -11,67 +11,85 @@ import TauCeti.Algebra.Module.Torsion.Basic
 import TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Theta.Conjugate.Lattice
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.TranslatedTheta.Division
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.TranslatedTheta.TranslateCongruence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugate translates of the theta function of a CM lattice
 
-Let `(L, t, a₁)` and `(L', t', σ a₁)` be CM lattices for `ω = (1 + √-d) / 2`, `d ≡ 7 mod 8`
-(`PeriodPair.IsCMLattice`), where `σ` is a field automorphism of `ℂ` with `σ ω = ω`. Write `θ`,
-`θ'` for the translated theta functions `L.translatedTheta t`, `L'.translatedTheta t'`, `T_y`,
-`T'_y` for the twisted translations by `y` of `L` and `L'`, `σ(F)` for a power series `F` with `σ`
-applied to its coefficients, and `Θ_m`, `Θ'_m` for the theta functions of degree `m` of `θ`, `θ'`.
+Let $`(L, t, a_1)` and $`(L', t', \sigma a_1)` be CM lattices for $`\omega = (1 + \sqrt{-}d) / 2`,
+$`d \equiv 7 \pmod{8}` ({name}`PeriodPair.IsCMLattice`), where $`\sigma` is a field automorphism of
+$`\mathbb{C}` with $`\sigma \omega = \omega`. Write $`\theta`, $`\theta'` for the translated theta
+functions {forward_lean}`(L : PeriodPair).translatedTheta (t : ℂ)`,
+{forward_lean}`(L' : PeriodPair).translatedTheta (t' : ℂ)`, $`T_y`, $`T'_y` for the twisted
+translations by $`y` of $`L` and $`L'`, $`\sigma(F)` for a power series $`F` with $`\sigma` applied
+to its coefficients, and $`\Theta_m`, $`\Theta'_m` for the theta functions of degree $`m` of
+$`\theta`, $`\theta'`.
 
 ## Main results
 
-* `PeriodPair.IsCMLattice.exists_conjugate_section_eq_map`: for every `z` there are `u` and `μ`
-  giving a section transport (`PeriodPair.IsSectionTransport`) from `(L, t)` to `(L', t')` along
-  `σ` at `(z, u)` with scalar `μ` (nonzero by `PeriodPair.IsSectionTransport.ne_zero`), and with
-  `u = t` whenever `θ'(z) = 0`.
-* `PeriodPair.IsCMPoint.exists_forall_apply_mul_eq_pow_mul`: in this situation, if `σ a = a` and
-  `a Λ ⊆ Λ`, there is `N` such that every entire `g` whose Taylor series is `σ(f)` for some
-  `f ∈ Θ_m` satisfies `g(a z) = μ ^ (m N) σ(f(a u))`.
-* `PeriodPair.IsCMLattice.eq_one_of_taylorSeries_twistedTranslate_eq_map`: if `n s Λ ⊆ Λ`,
-  `σ(n s) = n s` and `2 n² u ∈ Λ`, and the Taylor series of `x ↦ c T'_{s (2 n² z)} θ'(n x)` is `σ`
-  applied to that of `x ↦ T_{s (2 n² u)} θ(n x)`, then `c = 1`.
-* `PeriodPair.IsCMLattice.exists_taylorSeries_twistedTranslate_eq_map`: for any period
-  `Ω ∈ L.lattice` and any finite `S ⊆ ℂ` of elements having a nonzero integer multiple in
-  `L.lattice.leftOrder`, there is `v ∈ L'.lattice` such that `σ` sends the Taylor series of
-  `T_{s Ω} θ` to that of `T'_{s v} θ'` for all `s ∈ S`.
+* {forward}`PeriodPair.IsCMLattice.exists_conjugate_section_eq_map`: for every $`z` there are $`u`
+  and $`\mu` giving a section transport ({name}`PeriodPair.IsSectionTransport`) from $`(L, t)` to
+  $`(L', t')` along $`\sigma` at $`(z, u)` with scalar $`\mu` (nonzero by
+  {name}`PeriodPair.IsSectionTransport.ne_zero`), and with $`u = t` whenever $`\theta'(z) = 0`.
+* {forward}`PeriodPair.IsCMPoint.exists_forall_apply_mul_eq_pow_mul`: in this situation, if
+  $`\sigma a = a` and $`a \Lambda \subseteq \Lambda`, there is $`N` such that every entire $`g`
+  whose Taylor series is $`\sigma(f)` for some $`f \in \Theta_m` satisfies
+  $`g(a z) = \mu^{m N} \sigma(f(a u))`.
+* {forward}`PeriodPair.IsCMLattice.eq_one_of_taylorSeries_twistedTranslate_eq_map`: if
+  $`n s \Lambda \subseteq \Lambda`, $`\sigma(n s) = n s` and $`2 n^2 u \in \Lambda`, and the Taylor
+  series of $`x \mapsto c\, T'_{s (2 n^2 z)} \theta'(n x)` is $`\sigma` applied to that of
+  $`x \mapsto T_{s (2 n^2 u)} \theta(n x)`, then $`c = 1`.
+* {forward}`PeriodPair.IsCMLattice.exists_taylorSeries_twistedTranslate_eq_map`: for any period
+  {forward_lean}`(Ω : ℂ) ∈ (L : PeriodPair).lattice` and any finite $`S \subseteq \mathbb{C}` of
+  elements having a nonzero integer multiple in {forward_lean}`(L : PeriodPair).lattice.leftOrder`,
+  there is {forward_lean}`(v : ℂ) ∈ (L' : PeriodPair).lattice` such that $`\sigma` sends the Taylor
+  series of $`T_{s \Omega} \theta` to that of $`T'_{s v} \theta'` for all $`s \in S`.
 
-This file establishes the finite-set complex multiplication theorem for twisted translates of `θ`:
-for any period `Ω ∈ L.lattice` of a CM lattice `L`, any finite set of `ℚ`-multiples of
-`L.lattice.leftOrder` admits a single period `v ∈ L'.lattice` such that `σ` conjugates the Taylor
-series of all translates `T_{s Ω} θ` to `T'_{s v} θ'`.
+This file establishes the finite-set complex multiplication theorem for twisted translates of
+$`\theta`: for any period {forward_lean}`(Ω : ℂ) ∈ (L : PeriodPair).lattice` of a CM lattice $`L`,
+any finite set of $`\mathbb{Q}`-multiples of {forward_lean}`(L : PeriodPair).lattice.leftOrder`
+admits a single period {forward_lean}`(v : ℂ) ∈ (L' : PeriodPair).lattice` such that $`\sigma`
+conjugates the Taylor series of all translates $`T_{s \Omega} \theta` to $`T'_{s v} \theta'`.
 
 ## Proof
 
-The first result is `PeriodPair.IsNormalizedPointed.exists_conjugate_section` with `Q = 1`
-(`PeriodPair.IsCMLattice.taylorSeries_translatedTheta_eq_map`). For the second, transport
-`x ↦ f(a x) ∈ Θ_{m N}` (`PeriodPair.IsCMPoint.comp_mul_mem_thetaSpace_of_isIsogeny`); its
-transport and `x ↦ g(a x)` are entire with the same Taylor series, so they are equal. For the
-third, put `p = n² s u` and `p' = n² s z`, and evaluate at `-n s z` with `a = -n s`: there the
-translates by `2 p`, `2 p'` take the values `θ(p)`, `θ'(p')`, and the transport of `x ↦ θ(n x)`
-relates `θ'(p')` to `θ(p)` with the same factor. So `c = 1` unless `θ(p) = 0`; then `θ'(p') = 0`,
-and the values at `0`, which are `-1` on both sides
-(`PeriodPair.twistedTranslate_translatedTheta_add_self_apply_zero`), give `c = 1`. For the fourth,
-when `Ω = 0` take `v = 0`; when `Ω ≠ 0`, pick a common nonzero integer `n` such that
-`n Λ ⊆ L.lattice.leftOrder · Ω` and `n s ∈ L.lattice.leftOrder` for all `s ∈ S`, set
-`w = Ω / (2 n²)`, and transport sections from `L'` to `L` along `σ.symm`; then `v = 2 n² w' ∈ Λ'`
-by `PeriodPair.IsSectionTransport.mul_mem_lattice_iff`, and for each `s ∈ S` the transported
-dilated translate vanishes at the simple zeros of `x ↦ T_{s Ω} θ(n x)`, so it is a scalar multiple
-whose factor is `1` by `eq_one_of_taylorSeries_twistedTranslate_eq_map`.
+The first result is {name}`PeriodPair.IsNormalizedPointed.exists_conjugate_section` with $`Q = 1`
+({name}`PeriodPair.IsCMLattice.taylorSeries_translatedTheta_eq_map`). For the second, transport
+$`x \mapsto f(a x) \in \Theta_{m N}`
+({name}`PeriodPair.IsCMPoint.comp_mul_mem_thetaSpace_of_isIsogeny`); its transport and
+$`x \mapsto g(a x)` are entire with the same Taylor series, so they are equal. For the third, put
+$`p = n^2 s u` and $`p' = n^2 s z`, and evaluate at $`-n s z` with $`a = -n s`: there the translates
+by $`2 p`, $`2 p'` take the values $`\theta(p)`, $`\theta'(p')`, and the transport of
+$`x \mapsto \theta(n x)` relates $`\theta'(p')` to $`\theta(p)` with the same factor. So $`c = 1`
+unless $`\theta(p) = 0`; then $`\theta'(p') = 0`, and the values at $`0`, which are $`-1` on both
+sides ({name}`PeriodPair.twistedTranslate_translatedTheta_add_self_apply_zero`), give $`c = 1`. For
+the fourth, when $`\Omega = 0` take $`v = 0`; when $`\Omega \ne 0`, pick a common nonzero integer
+$`n` such that $`n \Lambda` contained in {forward_lean}`(L : PeriodPair).lattice.leftOrder` times
+$`\Omega` and {forward_lean}`((n : ℤ) : ℂ) * (s : ℂ) ∈ (L : PeriodPair).lattice.leftOrder` for all
+$`s \in S`, set $`w = \Omega / (2 n^2)`, and transport sections from $`L'` to $`L` along
+{forward_lean}`(σ : ℂ ≃+* ℂ).symm`; then $`v = 2 n^2 w' \in \Lambda'` by
+{name}`PeriodPair.IsSectionTransport.mul_mem_lattice_iff`, and for each $`s \in S` the transported
+dilated translate vanishes at the simple zeros of $`x \mapsto T_{s \Omega} \theta(n x)`, so it is a
+scalar multiple whose factor is $`1` by
+{forward (full := PeriodPair.IsCMLattice.eq_one_of_taylorSeries_twistedTranslate_eq_map)}`eq_one_of_taylorSeries_twistedTranslate_eq_map`.
 
 ## References
 
-* G. Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Theorem 5.4;
-  J. S. Milne, *Complex Multiplication*, §9.17.
+* G. Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Theorem 5.4;
+  J. S. Milne, _Complex Multiplication_, §9.17.
 * Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
   72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `grh/src/Lib/CM/ConjugateCurve.lean`, declarations
-  `New.CMLattice.exists_forall_apply_mul_eq_pow_mul`,
-  `New.CMLattice.eq_one_of_taylorVia_twistedTranslate_theta`,
-  `New.CMLattice.exists_quadInt_of_twistedTranslate_theta_eq_zero`, and
-  `New.CMLattice.exists_taylorVia_twistedTranslate_theta`.
+  [grh/src/Lib/CM/ConjugateCurve.lean][ConjugateCurve], declarations the source's lemma on transport
+  evaluated at multiples (here {forward}`PeriodPair.IsCMPoint.exists_forall_apply_mul_eq_pow_mul`),
+  the source's lemma that the constant factor is $`1` (here
+  {forward}`PeriodPair.IsCMLattice.eq_one_of_taylorSeries_twistedTranslate_eq_map`), the source's
+  lemma producing a quadratic integer from a vanishing twisted translate of the theta function, and
+  the source's lemma on conjugate twisted translates of the theta function (here
+  {forward}`PeriodPair.IsCMLattice.exists_taylorSeries_twistedTranslate_eq_map`).
+
+[ConjugateCurve]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/ConjugateCurve.lean
 -/
 
 public section
@@ -82,9 +100,10 @@ namespace PeriodPair.IsCMLattice
 
 variable {L L' : PeriodPair} {d : ℕ} {t t' a₁ : ℂ}
 
-/-- **Conjugate sections of CM lattices.** Let `(L, t, a₁)` and `(L', t', σ a₁)` be CM lattices
-for `d ≡ 7 mod 8`, where `σ ω = ω`. For every `z` there are `u` and `μ`, with `u = t` if
-`θ'(z) = 0`, giving a section transport `PeriodPair.IsSectionTransport L L' t t' σ z u μ`. -/
+/-- *Conjugate sections of CM lattices.* Let $`(L, t, a_1)` and {lean}`(L', t', σ a₁)` be CM
+lattices for $`d \equiv 7 \pmod{8}`, where $`\sigma \omega = \omega`. For every {lean}`z` there are
+$`u` and $`\mu`, with $`u = t` if $`\theta'(z) = 0`, giving a section transport
+{forward_lean}`PeriodPair.IsSectionTransport L L' t t' σ z u μ`. -/
 theorem exists_conjugate_section_eq_map (hC : L.IsCMLattice d t a₁) (hd : d % 8 = 7)
     (σ : ℂ ≃+* ℂ) (hσ : σ (cmOmega d) = cmOmega d) (hC' : L'.IsCMLattice d t' (σ a₁)) (z : ℂ) :
     ∃ u μ : ℂ, (L'.translatedTheta t' z = 0 → u = t) ∧
@@ -102,12 +121,13 @@ namespace PeriodPair.IsCMPoint
 
 variable {L L' : PeriodPair} {d : ℕ} {t t' : ℂ}
 
-/-- **Transport evaluated at multiples.** Let `t` be a CM point of `L` for `d ≡ 7 mod 8`, and
-suppose that every theta function `f` of degree `m` of `L` has a theta function of degree `m` of
-`L'` whose Taylor series at `0` is `σ` applied to that of `f` and whose value at `z` is
-`μ ^ m σ(f(u))` (as given by `PeriodPair.IsCMLattice.exists_conjugate_section_eq_map`). If
-`σ a = a` and `a Λ ⊆ Λ`, there is `N` such that every entire `g` whose Taylor series at `0` is
-`σ` applied to that of such an `f` satisfies `g(a z) = μ ^ (m N) σ(f(a u))`. -/
+/-- *Transport evaluated at multiples.* Let {lean}`t` be a CM point of {lean}`L` for
+$`d \equiv 7 \pmod{8}`, and suppose that every theta function $`f` of degree $`m` of {lean}`L` has a
+theta function of degree $`m` of {lean}`L'` whose Taylor series at $`0` is {lean}`σ` applied to that
+of $`f` and whose value at {lean}`z` is $`\mu^m \sigma(f(u))` (as given by
+{name}`PeriodPair.IsCMLattice.exists_conjugate_section_eq_map`). If {lean}`σ a = a` and
+$`a \Lambda \subseteq \Lambda`, there is $`N` such that every entire $`g` whose Taylor series at
+$`0` is {lean}`σ` applied to that of such an $`f` satisfies $`g(a z) = \mu^{m N} \sigma(f(a u))`. -/
 theorem exists_forall_apply_mul_eq_pow_mul (hC : L.IsCMPoint d t) (hd : d % 8 = 7)
     {σ : ℂ →+* ℂ} {z u μ a : ℂ}
     (transport : IsSectionTransport L L' t t' σ z u μ)
@@ -130,13 +150,14 @@ namespace PeriodPair.IsCMLattice
 
 variable {L L' : PeriodPair} {d : ℕ} {t t' a₁ : ℂ}
 
-/-- **The constant factor is `1`.** Let `(L, t, a₁)` and `(L', t', σ a₁)` be CM lattices for
-`d ≡ 7 mod 8`, where `σ ω = ω`, and let `z`, `u`, `μ` give a section transport
-(`PeriodPair.IsSectionTransport`, as in `PeriodPair.IsCMLattice.exists_conjugate_section_eq_map`).
-Let `n : ℤ` and `s` with
-`n s Λ ⊆ Λ`, `σ(n s) = n s` and `2 n² u ∈ Λ`. If the Taylor series at `0` of
-`x ↦ c T'_{s (2 n² z)} θ'(n x)` is `σ` applied to that of `x ↦ T_{s (2 n² u)} θ(n x)`, where
-`T`, `T'` are the twisted translations of `L`, `L'`, then `c = 1`. -/
+/-- *The constant factor is $`1`.* Let $`(L, t, a_1)` and {lean}`(L', t', σ a₁)` be CM lattices for
+$`d \equiv 7 \pmod{8}`, where $`\sigma \omega = \omega`, and let {lean}`z`, {lean}`u`, {lean}`μ`
+give a section transport ({name}`PeriodPair.IsSectionTransport`, as in
+{name}`PeriodPair.IsCMLattice.exists_conjugate_section_eq_map`). Let $`n : \mathbb{Z}` and {lean}`s`
+with $`n s \Lambda \subseteq \Lambda`, $`\sigma(n s) = n s` and $`2 n^2 u \in \Lambda`. If the
+Taylor series at $`0` of $`x \mapsto c\, T'_{s (2 n^2 z)} \theta'(n x)` is {lean}`σ` applied to that
+of $`x \mapsto T_{s (2 n^2 u)} \theta(n x)`, where $`T`, $`T'` are the twisted translations of
+{lean}`L`, {lean}`L'`, then $`c = 1`. -/
 theorem eq_one_of_taylorSeries_twistedTranslate_eq_map (hC : L.IsCMLattice d t a₁)
     (hd : d % 8 = 7) (σ : ℂ ≃+* ℂ) (hσ : σ (cmOmega d) = cmOmega d)
     (hC' : L'.IsCMLattice d t' (σ a₁)) {n : ℤ} {s z u c μ : ℂ}
@@ -184,7 +205,7 @@ theorem eq_one_of_taylorSeries_twistedTranslate_eq_map (hC : L.IsCMLattice d t a
   · rw [← h_plain] at h_shift
     exact (mul_eq_right₀ (by rw [h_plain]; simp [transport.ne_zero, hp])).1 h_shift
 
-/-- Bundled `σ`-conjugation facts shared by the translate-transport helpers below. -/
+/-- Bundled {lean}`σ`-conjugation facts shared by the translate-transport helpers below. -/
 private structure ConjugateSetup (L L' : PeriodPair) (d : ℕ) (t t' a₁ : ℂ) (σ : ℂ ≃+* ℂ) where
   hC : L.IsCMLattice d t a₁
   hd : d % 8 = 7
@@ -207,12 +228,13 @@ private theorem ConjugateSetup.of (hC : L.IsCMLattice d t a₁) (hd : d % 8 = 7)
       (σ := (σ.symm : ℂ →+* ℂ)) hσ_symm ha
     hleft_eq := hC.leftOrder_eq_of_galConjugate hd σ h' }
 
-/-- Zero transfer for dilated translates: under a reverse section transport from `L'` to `L` along
-`σ.symm` matching `w` in `L` with `w'` in `L'`, if `n * L.lattice ⊆ L.lattice.leftOrder · (2 n² w)`
-and `n s ∈ L.lattice.leftOrder`, then any entire function `g` whose Taylor series at `0` is
-`σ.symm` applied to that of the dilated translate `z ↦ (T'_{s (2 n² w')} θ')(n z)` in the
-degree-`n.natAbs ^ 2` theta space for `(L', t')` vanishes at every zero of
-`z ↦ (T_{s (2 n² w)} θ)(n z)`. -/
+/-- Zero transfer for dilated translates: under a reverse section transport from {lean}`L'` to
+{lean}`L` along {lean}`σ.symm` matching {lean}`w` in {lean}`L` with {lean}`w'` in {lean}`L'`, if
+$`n \Lambda` contained in {lean}`L.lattice.leftOrder` times $`2 n^2 w` and
+{forward_lean}`((n : ℤ) : ℂ) * (s : ℂ) ∈ (L : PeriodPair).lattice.leftOrder`, then any entire
+function {lean}`g` whose Taylor series at $`0` is {lean}`σ.symm` applied to that of the dilated
+translate $`z \mapsto (T'_{s (2 n^2 w')} \theta')(n z)` in the degree-{lean}`n.natAbs ^ 2` theta
+space for $`(L', t')` vanishes at every zero of $`z \mapsto (T_{s (2 n^2 w)} \theta)(n z)`. -/
 private theorem apply_eq_zero_of_twistedTranslate_eq_zero {σ : ℂ ≃+* ℂ}
     (setup : ConjugateSetup L L' d t t' a₁ σ) {n : ℤ} (h2n2 : (2 * n ^ 2 : ℂ) ≠ 0) {s w w' μ : ℂ}
     (transport : IsSectionTransport L' L t' t (σ.symm : ℂ →+* ℂ) w w' μ)
@@ -260,10 +282,12 @@ private theorem apply_eq_zero_of_twistedTranslate_eq_zero {σ : ℂ ≃+* ℂ}
     hpt w']
   exact hbw'
 
-/-- Transporting a single translated theta function: given a reverse section transport from `L'`
-to `L` along `σ.symm` matching `w` in `L` with `w'` in `L'`, if `2 n² w ∈ L.lattice`,
-`n * L.lattice ⊆ L.lattice.leftOrder · (2 n² w)`, and `n s ∈ L.lattice.leftOrder`, then `σ` sends
-the Taylor series at `0` of `T_{s (2 n² w)} θ` to that of `T'_{s (2 n² w')} θ'`. -/
+/-- Transporting a single translated theta function: given a reverse section transport from
+{lean}`L'` to {lean}`L` along {lean}`σ.symm` matching {lean}`w` in {lean}`L` with {lean}`w'` in
+{lean}`L'`, if $`2 n^2 w \in \Lambda`, $`n \Lambda` contained in {lean}`L.lattice.leftOrder` times
+$`2 n^2 w`, and {forward_lean}`((n : ℤ) : ℂ) * (s : ℂ) ∈ (L : PeriodPair).lattice.leftOrder`, then
+{lean}`σ` sends the Taylor series at $`0` of $`T_{s (2 n^2 w)} \theta` to that of
+$`T'_{s (2 n^2 w')} \theta'`. -/
 private theorem taylorSeries_twistedTranslate_eq_map_of_transport {σ : ℂ ≃+* ℂ}
     (setup : ConjugateSetup L L' d t t' a₁ σ) {n : ℤ} (hn : n ≠ 0) (h2n2 : (2 * n ^ 2 : ℂ) ≠ 0)
     {s w w' μ : ℂ} (transport : IsSectionTransport L' L t' t (σ.symm : ℂ →+* ℂ) w w' μ)
@@ -311,11 +335,14 @@ private theorem taylorSeries_twistedTranslate_eq_map_of_transport {σ : ℂ ≃+
     id_eq] at hmap
   exact hmap.symm
 
-/-- **Conjugate translates on a finite set.** Let `(L, t, a₁)` be a CM lattice for `d ≡ 7 mod 8`,
-`σ` a field automorphism of `ℂ` with `σ ω = ω`, and `(L', t', σ a₁)` a normalised pointed lattice.
-For any period `Ω ∈ L.lattice` and every finite set `S ⊆ ℂ` of elements having a nonzero integer
-multiple in `L.lattice.leftOrder`, there is a period `v ∈ L'.lattice` such that, for all `s ∈ S`,
-the Taylor series at `0` of `T'_{s v} θ'` is `σ` applied to that of `T_{s Ω} θ`. -/
+/-- *Conjugate translates on a finite set.* Let $`(L, t, a_1)` be a CM lattice for
+$`d \equiv 7 \pmod{8}`, {lean}`σ` a field automorphism of $`\mathbb{C}` with
+$`\sigma \omega = \omega`, and {lean}`(L', t', σ a₁)` a normalised pointed lattice. For any period
+{lean}`Ω ∈ L.lattice` and every finite set $`S \subseteq \mathbb{C}` of elements having a nonzero
+integer multiple in {lean}`L.lattice.leftOrder`, there is a period
+{forward_lean}`(v : ℂ) ∈ (L' : PeriodPair).lattice` such that, for all $`s \in S`, the Taylor series
+at $`0` of $`T'_{s v} \theta'` is {lean}`σ` applied to that of $`T_{s \Omega} \theta`.
+-/
 theorem exists_taylorSeries_twistedTranslate_eq_map (hC : L.IsCMLattice d t a₁)
     (hd : d % 8 = 7) (σ : ℂ ≃+* ℂ) (hσ : σ (cmOmega d) = cmOmega d)
     (h' : L'.IsNormalizedPointed t' (σ a₁)) {Ω : ℂ} (hΩ : Ω ∈ L.lattice)

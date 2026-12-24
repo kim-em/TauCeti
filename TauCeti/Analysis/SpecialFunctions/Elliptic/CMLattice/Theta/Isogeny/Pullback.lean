@@ -8,46 +8,69 @@ module
 public import TauCeti.Analysis.Complex.AppellHumbert.ComplexLattice
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Basic
 import TauCeti.Analysis.Complex.AppellHumbert.Isogeny
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isogeny pullback of CM theta sections
 
-For a lattice `Λ` (`PeriodPair`) with a CM point `t` for `d ≡ 7 mod 8` (`PeriodPair.IsCMPoint`),
-the translated theta function `θ = L.translatedTheta t` lies in the theta space of the
-Appell–Humbert datum `D_θ = D + ofAddChar (D.riemannChar t)`, where
-`D = ZLattice.sigmaSignData L.lattice`.
+For a lattice $`\Lambda` ({name}`PeriodPair`) with a CM point $`t` for $`d \equiv 7 \pmod 8`
+({name}`PeriodPair.IsCMPoint`), the translated theta function
+$`\theta = \operatorname{translatedTheta}(L, t)` lies in the theta space of the Appell–Humbert datum
+$`D_{\theta} = D + \operatorname{ofAddChar}(\operatorname{riemannChar}(D, t))`, where
+$`D = \operatorname{sigmaSignData}(\Lambda)`.
 
-This file computes the semicharacter of `D_θ` on `Λ` and proves that pulling back a degree-`k`
-theta section along an isogeny `z ↦ a z` of degree `N` from `Λ` to `Λ'`
-(`ZLattice.IsIsogeny`: `a Λ ⊆ Λ'` and `‖a‖² area(Λ) = N area(Λ')`) produces a degree-`(k * N)`
-theta section for `D_θ`:
+This file computes the semicharacter of $`D_{\theta}` on $`\Lambda` and proves that pulling back a
+degree-$`k` theta section along an isogeny $`z \mapsto a z` of degree $`N` from $`\Lambda` to
+$`\Lambda'` ({name}`ZLattice.IsIsogeny`: $`a \Lambda \subseteq \Lambda'` and
+$`\|a\|^2 \operatorname{area}(\Lambda) = N \operatorname{area}(\Lambda')`) produces a
+degree-$`(k \cdot N)` theta section for $`D_{\theta}`:
 
-* `PeriodPair.IsCMPoint.semichar_translatedTheta_cmOmega_mul`: for `d ≡ 7 mod 8` and
-  `a ∈ {ω, conj(ω)}`, the semicharacter of `D_θ` equals `1` on `a * l` for every `l ∈ Λ`.
-* `PeriodPair.IsCMPoint.exists_int_semichar_translatedTheta_eq_neg_one_zpow`: for `d ≡ 7 mod 8`
-  and `l ∈ Λ`, `n = ‖l‖² √d / (2 area(Λ))` is an integer and `χ_θ(l) = (-1) ^ n`.
-* `PeriodPair.IsCMPoint.semichar_translatedTheta_eq_circleExp`: for `d ≡ 7 mod 8` and `l ∈ Λ`,
-  `χ_θ(l) = exp (π i E(l, conj(ω) l))`, the canonical semicharacter for multiplication by `conj(ω)`.
-* `PeriodPair.IsCMPoint.semichar_translatedTheta_mul_of_isIsogeny`: under a CM isogeny of
-  degree `N`, `χ'_{θ'}(a * l) = χ_θ(l) ^ N`.
-* `PeriodPair.IsCMPoint.comp_mul_mem_thetaSpace_of_isIsogeny`: pulling back a section in
-  `(k • D'_{θ'}).thetaSpace` along `z ↦ a * z` yields a section in `((k * N) • D_θ).thetaSpace`.
-* `PeriodPair.IsCMPoint.comp_mul_twistedTranslate_mem_thetaSpace_of_isIsogeny`: pulling back
-  `T_v g` for a degree-`1` section `g` along a CM self-isogeny `z ↦ conj δ * z` of degree `N`
-  with `δ * v ∈ Λ` yields a section in `(N • D_θ).thetaSpace`.
+* {forward}`PeriodPair.IsCMPoint.semichar_translatedTheta_cmOmega_mul`: for $`d \equiv 7 \pmod 8`
+  and $`a \in \{\omega, \operatorname{conj}(\omega)\}`, the semicharacter of $`D_{\theta}` equals
+  $`1` on $`a \cdot l` for every $`l \in \Lambda`.
+* {forward}`PeriodPair.IsCMPoint.exists_int_semichar_translatedTheta_eq_neg_one_zpow`: for
+  $`d \equiv 7 \pmod 8` and $`l \in \Lambda`,
+  $`n = \|l\|^2 \sqrt{d} / (2 \operatorname{area}(\Lambda))` is an integer and
+  $`\chi_{\theta}(l) = (-1)^n`.
+* {forward}`PeriodPair.IsCMPoint.semichar_translatedTheta_eq_circleExp`: for $`d \equiv 7 \pmod 8`
+  and $`l \in \Lambda`, $`\chi_{\theta}(l) = \exp(\pi i E(l, \operatorname{conj}(\omega) l))`, the
+  canonical semicharacter for multiplication by $`\operatorname{conj}(\omega)`.
+* {forward}`PeriodPair.IsCMPoint.semichar_translatedTheta_mul_of_isIsogeny`: under a CM isogeny of
+  degree $`N`, $`\chi'_{\theta'}(a \cdot l) = \chi_{\theta}(l)^N`.
+* {forward}`PeriodPair.IsCMPoint.comp_mul_mem_thetaSpace_of_isIsogeny`: pulling back a section in
+  the theta space of $`k \cdot D'_{\theta'}` along $`z \mapsto a \cdot z` yields a section in
+  the theta space of $`(k \cdot N) \cdot D_{\theta}`.
+* {forward}`PeriodPair.IsCMPoint.comp_mul_twistedTranslate_mem_thetaSpace_of_isIsogeny`: pulling
+  back $`T_v g` for a degree-$`1` section $`g` along a CM self-isogeny
+  $`z \mapsto \operatorname{conj}(\delta) \cdot z` of degree $`N` with $`\delta \cdot v \in \Lambda`
+  yields a section in the theta space of $`N \cdot D_{\theta}`.
 
 ## Provenance
 
-Adapted from `New.CMLattice.multiplier_quadGen_mul`,
-`New.CMLattice.multiplier_eq_canonicalMultiplier`,
-`New.CMLattice.exists_int_twistedTranslate_theta_eq_neg_one_zpow`,
-`New.CMLattice.multiplier_mul_of_isIsogeny`, `New.CMLattice.comp_mul_mem_sections`, and
-`New.CMLattice.twistedTranslate_comp_mem` in
-`grh/src/Lib/CM/Sigma/ThetaSections.lean` of grh-lean (https://github.com/lsernau/grh-lean, commit
-`72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from `CMLattice d` to
-`PeriodPair` and `PeriodPair.IsCMPoint`. The general pullback of twisted translations
-(`New.CMLattice.twistedTranslate_comp_isogeny`) is
-`ZLattice.twistedTranslate_nsmul_appellHumbertData_comp_mul_of_covolume_eq`.
+Adapted from the source's lemmas [multiplier\_quadGen\_mul][ThetaSections-444],
+[multiplier\_eq\_canonicalMultiplier][ThetaSections-488],
+[exists\_int\_twistedTranslate\_theta\_eq\_neg\_one\_zpow][ThetaSections-511],
+[multiplier\_mul\_of\_isIsogeny][ThetaSections-531],
+[comp\_mul\_mem\_sections][ThetaSections-553], and
+[twistedTranslate\_comp\_mem][ThetaSections-825] in
+[grh/src/Lib/CM/Sigma/ThetaSections.lean][ThetaSections] of grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC), generalized from the source's CM lattices for $`d` to {name}`PeriodPair` and
+{name}`PeriodPair.IsCMPoint`. The general pullback of twisted translations
+(the source's lemma [twistedTranslate\_comp\_isogeny][ThetaSections-428]) is
+{name}`ZLattice.twistedTranslate_nsmul_appellHumbertData_comp_mul_of_covolume_eq`.
+
+[ThetaSections]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Sigma/ThetaSections.lean
+[ThetaSections-444]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Sigma/ThetaSections.lean#L444
+[ThetaSections-488]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Sigma/ThetaSections.lean#L488
+[ThetaSections-511]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Sigma/ThetaSections.lean#L511
+[ThetaSections-531]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Sigma/ThetaSections.lean#L531
+[ThetaSections-553]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Sigma/ThetaSections.lean#L553
+[ThetaSections-825]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Sigma/ThetaSections.lean#L825
+[ThetaSections-428]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Sigma/ThetaSections.lean#L428
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -61,8 +84,8 @@ namespace IsCMPoint
 
 variable {L L' : PeriodPair} {d : ℕ} {t t' : ℂ}
 
-/-- For `d ≡ 7 mod 8` and `a ∈ {ω, conj(ω)}`, the translated-theta semicharacter equals `1` at
-`a * l` for every `l ∈ Λ`. -/
+/-- For $`d \equiv 7 \pmod 8` and $`a \in \{\omega, \operatorname{conj}(\omega)\}`, the
+translated-theta semicharacter equals $`1` at $`a \cdot l` for every $`l \in \Lambda`. -/
 theorem semichar_translatedTheta_cmOmega_mul (h : L.IsCMPoint d t) (hd : d % 8 = 7) {a l : ℂ}
     (ha : a = cmOmega d ∨ a = conj (cmOmega d)) (hl : l ∈ L.lattice) :
     (ZLattice.sigmaSignData L.lattice +
@@ -79,8 +102,9 @@ theorem semichar_translatedTheta_cmOmega_mul (h : L.IsCMPoint d t) (hd : d % 8 =
     ZLattice.sigmaSign_of_div_two_notMem (by simpa using h.notMem),
     ZLattice.sigmaSign_of_div_two_notMem hnotMem, neg_mul_neg, one_mul]
 
-/-- For `d ≡ 7 mod 8` and `l ∈ Λ`, the translated-theta semicharacter is the canonical
-semicharacter `exp (π i E(l, conj(ω) l))` for multiplication by `conj(ω)`. -/
+/-- For $`d \equiv 7 \pmod 8` and $`l \in \Lambda`, the translated-theta semicharacter is the
+canonical semicharacter $`\exp(\pi i E(l, \operatorname{conj}(\omega) l))` for multiplication by
+$`\operatorname{conj}(\omega)`. -/
 theorem semichar_translatedTheta_eq_circleExp (h : L.IsCMPoint d t) (hd : d % 8 = 7)
     (l : L.lattice) :
     (ZLattice.sigmaSignData L.lattice +
@@ -103,8 +127,9 @@ theorem semichar_translatedTheta_eq_circleExp (h : L.IsCMPoint d t) (hd : d % 8 
     h.semichar_translatedTheta_cmOmega_mul hd (.inr rfl) l.property, mul_one, mul_one] at hcoc
   exact hcoc
 
-/-- For `d ≡ 7 mod 8` and `l ∈ Λ`, `n = ‖l‖² * √d / (2 * covolume L)` is an integer and the
-translated-theta semicharacter satisfies `χ_θ(l) = (-1) ^ n`. -/
+/-- For $`d \equiv 7 \pmod 8` and $`l \in \Lambda`,
+$`n = \|l\|^2 \cdot \sqrt{d} / (2 \cdot \operatorname{covolume}(L))` is an integer and the
+translated-theta semicharacter satisfies $`\chi_{\theta}(l) = (-1)^n`. -/
 theorem exists_int_semichar_translatedTheta_eq_neg_one_zpow (h : L.IsCMPoint d t)
     (hd : d % 8 = 7) (l : L.lattice) :
     ∃ n : ℤ, (n : ℝ) = ‖(l : ℂ)‖ ^ 2 * √(d : ℝ) / (2 * ZLattice.covolume L.lattice) ∧
@@ -128,8 +153,9 @@ theorem exists_int_semichar_translatedTheta_eq_neg_one_zpow (h : L.IsCMPoint d t
   rw [h.semichar_translatedTheta_eq_circleExp hd l, hEeq, hn, mul_comm π, Circle.exp_intCast_mul,
     Circle.coe_zpow, Circle.coe_exp, Complex.exp_pi_mul_I]
 
-/-- Under a CM isogeny `a : ℂ` of degree `N` between two CM points for `d ≡ 7 mod 8`, the
-translated-theta semicharacters satisfy `χ'_{θ'}(a * l) = χ_θ(l) ^ N`. -/
+/-- Under a CM isogeny $`a : \mathbb{C}` of degree {lean}`N` between two CM points for
+$`d \equiv 7 \pmod 8`, the translated-theta semicharacters satisfy
+$`\chi'_{\theta'}(a \cdot l) = \chi_{\theta}(l)^N`. -/
 theorem semichar_translatedTheta_mul_of_isIsogeny (h : L.IsCMPoint d t) (h' : L'.IsCMPoint d t')
     (hd : d % 8 = 7) {a : ℂ} {N : ℕ} (hiso : ZLattice.IsIsogeny L.lattice L'.lattice a N)
     (l : L.lattice) :
@@ -185,8 +211,9 @@ private theorem semichar_translatedTheta_eq_circleExp_hermitianForm (h : L.IsCMP
     ZLattice.riemannForm_sigmaSignData_apply, ← ZLattice.im_hermitianForm] using
     h.semichar_translatedTheta_eq_circleExp hd l
 
-/-- Pulling back a degree-`k` theta section for `L'` along a CM isogeny `z ↦ a * z` of degree `N`
-yields a degree-`(k * N)` theta section for `L`. -/
+/-- Pulling back a degree-{lean}`k` theta section for {lean}`L'` along a CM isogeny
+$`z \mapsto a \cdot z` of degree {lean}`N` yields a degree-$`(k \cdot N)` theta section for
+{lean}`L`. -/
 theorem comp_mul_mem_thetaSpace_of_isIsogeny (h : L.IsCMPoint d t) (h' : L'.IsCMPoint d t')
     (hd : d % 8 = 7) {a : ℂ} {N k : ℕ} (hiso : ZLattice.IsIsogeny L.lattice L'.lattice a N)
     {g : ℂ → ℂ}
@@ -204,9 +231,9 @@ theorem comp_mul_mem_thetaSpace_of_isIsogeny (h : L.IsCMPoint d t) (h' : L'.IsCM
     (h.semichar_translatedTheta_eq_circleExp_hermitianForm hd)
     (h'.semichar_translatedTheta_eq_circleExp_hermitianForm hd) hg
 
-/-- Pulling back the twisted translate `T_v g` of a degree-`1` theta section `g` along a CM
-self-isogeny `z ↦ conj δ * z` of degree `N` with `δ * v ∈ L.lattice` yields a degree-`N` theta
-section for `L`. -/
+/-- Pulling back the twisted translate $`T_v g` of a degree-$`1` theta section {lean}`g` along a CM
+self-isogeny $`z \mapsto \operatorname{conj}(\delta) \cdot z` of degree {lean}`N` with
+{lean}`δ * v ∈ L.lattice` yields a degree-{lean}`N` theta section for {lean}`L`. -/
 theorem comp_mul_twistedTranslate_mem_thetaSpace_of_isIsogeny (h : L.IsCMPoint d t)
     (hd : d % 8 = 7) {δ v : ℂ} {N : ℕ} (hiso : ZLattice.IsIsogeny L.lattice L.lattice (conj δ) N)
     (hv : δ * v ∈ L.lattice) {g : ℂ → ℂ}

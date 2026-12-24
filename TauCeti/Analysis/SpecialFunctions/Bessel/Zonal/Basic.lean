@@ -8,63 +8,83 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.SpecialFunctions.Bessel
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.SquareArgument
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zonal Bessel functions
 
-Write `F(c; w) = ∑ₖ wᵏ / (k! Γ(k + c))` for the *regularized* confluent limit function, Mathlib's
-`Complex.regularizedHGFun 0 {c} w`; for `c` not a nonpositive integer it is `₀F₁(; c; w) / Γ(c)`,
-with `₀F₁` the ordinary (unregularized) function. The zonal Bessel function of `ℝⁿ` is
+Write $`F(c; w) = \sum_k w^k / (k!\, \Gamma(k + c))` for the _regularized_ confluent limit function,
+Mathlib's {forward_lean}`Complex.regularizedHGFun 0 {c} w`; for $`c` not a nonpositive integer it is
+$`{}_0F_1(; c; w) / \Gamma(c)`, with $`{}_0F_1` the ordinary (unregularized) function. The zonal
+Bessel function of $`\mathbb{R}^n` is
 
-`Ω_n(λ, r) = Γ(n/2) ∑ₖ (-λ²r²/4)ᵏ / (k! Γ(k + n/2)) = Γ(n/2) F(n/2; -(λr)²/4)`
+$`\Omega_n(\lambda, r) = \Gamma(n/2) \sum_k (-\lambda^2 r^2/4)^k / (k!\, \Gamma(k + n/2)) = \Gamma(n/2) F(n/2; -(\lambda r)^2/4)`
 
-(Vilenkin–Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 2, §9.3.2 (8)–(10),
-p. 48, and §9.3.3 (1)–(3), pp. 48–49; DLMF 10.9.4). It is entire in `λ`, and real analytic in the
-real radius `r`, the restriction of a function entire in a complex radius. For all `λ` and `r`,
-`(λr/2)^{n/2-1} Ω_n(λ, r) = Γ(n/2) J_{n/2-1}(λr)`, with the principal complex power; so for `λr`
-in the slit plane (for instance `λ` in the slit plane and `r > 0`) it is the normalized Bessel
-function `Γ(n/2) (2/(λr))^{n/2-1} J_{n/2-1}(λr)`. It satisfies the radial equation
-`r Ω'' + (n - 1) Ω' = -λ² r Ω` for every `r`, that is `Ω'' + ((n - 1)/r) Ω' = -λ² Ω` for `r ≠ 0`,
-and `Ω_n(λ, 0) = Ω_n(0, r) = 1` for `n ≥ 1`, while `Ω_0 = 0` because `Γ(0) = 0` in Mathlib's
-totalized Gamma function. It is even in `r` and depends on `λ` only through `λ²`. Its
-sphere-mean representation is in `TauCeti.Analysis.SpecialFunctions.Bessel.Zonal.Sphere`.
+(Vilenkin–Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 2, §9.3.2 (8)–(10), p.
+48, and §9.3.3 (1)–(3), pp. 48–49; DLMF 10.9.4). It is entire in $`\lambda`, and real analytic in
+the real radius $`r`, the restriction of a function entire in a complex radius. For all $`\lambda`
+and $`r`, $`(\lambda r/2)^{n/2-1} \Omega_n(\lambda, r) = \Gamma(n/2) J_{n/2-1}(\lambda r)`, with the
+principal complex power; so for $`\lambda r` in the slit plane (for instance $`\lambda` in the slit
+plane and $`r > 0`) it is the normalized Bessel function
+$`\Gamma(n/2) (2/(\lambda r))^{n/2-1} J_{n/2-1}(\lambda r)`. It satisfies the radial equation
+$`r \Omega'' + (n - 1) \Omega' = -\lambda^2 r \Omega` for every $`r`, that is
+$`\Omega'' + ((n - 1)/r) \Omega' = -\lambda^2 \Omega` for $`r \ne 0`, and
+$`\Omega_n(\lambda, 0) = \Omega_n(0, r) = 1` for $`n \ge 1`, while $`\Omega_0 = 0` because
+$`\Gamma(0) = 0` in Mathlib's totalized Gamma function. It is even in $`r` and depends on $`\lambda`
+only through $`\lambda^2`. Its sphere-mean representation is in
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Bessel.Zonal.Sphere`.
 
 ## Main definitions and results
 
-* `TauCeti.besselZonal n λ r`: the zonal Bessel function `Ω_n(λ, r)`.
-* `TauCeti.besselZonal_eq_gamma_mul_regularizedHGFun`: `Ω_n(λ, r) = Γ(n/2) F(n/2; -(λr)²/4)`, and
-  `TauCeti.besselZonal_eq_gamma_mul_regularizedHGFun_mul_I`: the same with argument
-  `(iλr)²/4`.
-* `TauCeti.cpow_mul_besselZonal_eq_gamma_mul_besselJ`: the Bessel form
-  `(λr/2)^{n/2-1} Ω_n(λ, r) = Γ(n/2) J_{n/2-1}(λr)`, for all `λ` and `r`;
-  `TauCeti.besselZonal_eq_gamma_mul_cpow_mul_besselJ`: solved for `Ω`, for `λr` in the slit
-  plane; `TauCeti.besselZonal_eq_gamma_mul_cpow_mul_besselJ_of_mem_slitPlane_of_pos`: its case
-  `λ` in the slit plane and `r > 0`.
-* `TauCeti.analyticAt_besselZonal`: `Ω_n(·, r)` is entire; `TauCeti.contDiff_besselZonal`:
-  `Ω_n(λ, ·)` is real analytic.
-* `TauCeti.hasDerivAt_besselZonal`: the first derivative
-  `Ω'(r) = -(λ²r/2) Γ(n/2) F(n/2 + 1; -(λr)²/4)`, so `Ω'(0) = 0`
-  (`TauCeti.deriv_besselZonal_zero`) and `Ω''(0) = -λ²/n` (`TauCeti.deriv_deriv_besselZonal_zero`;
-  both sides are `0` for `n = 0`). Thus for `n ≥ 1`, `Ω_n(λ, ·) = Ω_n(μ, ·)` exactly when
-  `λ² = μ²` (`TauCeti.besselZonal_eq_besselZonal_iff`).
-* `TauCeti.besselZonal_ode_mul`: the radial equation `r Ω'' + (n - 1) Ω' = -λ² r Ω`, for every
-  `r`; `TauCeti.besselZonal_ode`: the same divided by `r ≠ 0`.
-* `TauCeti.besselZonal_zero_right`, `TauCeti.besselZonal_zero_left`, `TauCeti.besselZonal_zero`,
-  `TauCeti.besselZonal_one`: `Ω_n(λ, 0) = Ω_n(0, r) = 1` for `n ≥ 1`, `Ω_0 = 0`, and
-  `Ω₁(λ, r) = cos(λr)`.
-* `TauCeti.besselZonal_neg_right`, `TauCeti.besselZonal_congr_sq`,
-  `TauCeti.besselZonal_neg_left`: evenness in `r`, and dependence on `λ` through `λ²` only.
-* `TauCeti.besselZonal_abs` and `TauCeti.besselZonal_mul_right` give `Ω_n(λ, |r|) = Ω_n(λ, r)` and
-  `Ω_n(λ, rs) = Ω_n(λr, s)`.
+* {forward}`TauCeti.besselZonal` (arguments $`n`, $`\lambda`, $`r`): the zonal Bessel function
+  $`\Omega_n(\lambda, r)`.
+* {forward}`TauCeti.besselZonal_eq_gamma_mul_regularizedHGFun`:
+  $`\Omega_n(\lambda, r) = \Gamma(n/2) F(n/2; -(\lambda r)^2/4)`, and
+  {forward}`TauCeti.besselZonal_eq_gamma_mul_regularizedHGFun_mul_I`: the same with argument
+  $`(i\lambda r)^2/4`.
+* {forward}`TauCeti.cpow_mul_besselZonal_eq_gamma_mul_besselJ`: the Bessel form
+  $`(\lambda r/2)^{n/2-1} \Omega_n(\lambda, r) = \Gamma(n/2) J_{n/2-1}(\lambda r)`, for all
+  $`\lambda` and $`r`; {forward}`TauCeti.besselZonal_eq_gamma_mul_cpow_mul_besselJ`: solved for
+  $`\Omega`, for $`\lambda r` in the slit plane;
+  {forward}`TauCeti.besselZonal_eq_gamma_mul_cpow_mul_besselJ_of_mem_slitPlane_of_pos`: its case
+  $`\lambda` in the slit plane and $`r > 0`.
+* {forward}`TauCeti.analyticAt_besselZonal`: $`\Omega_n(\cdot, r)` is entire;
+  {forward}`TauCeti.contDiff_besselZonal`: $`\Omega_n(\lambda, \cdot)` is real analytic.
+* {forward}`TauCeti.hasDerivAt_besselZonal`: the first derivative
+  $`\Omega'(r) = -(\lambda^2 r/2) \Gamma(n/2) F(n/2 + 1; -(\lambda r)^2/4)`, so $`\Omega'(0) = 0`
+  ({forward}`TauCeti.deriv_besselZonal_zero`) and $`\Omega''(0) = -\lambda^2/n`
+  ({forward}`TauCeti.deriv_deriv_besselZonal_zero`; both sides are $`0` for $`n = 0`). Thus for
+  $`n \ge 1`, $`\Omega_n(\lambda, \cdot) = \Omega_n(\mu, \cdot)` exactly when $`\lambda^2 = \mu^2`
+  ({forward}`TauCeti.besselZonal_eq_besselZonal_iff`).
+* {forward}`TauCeti.besselZonal_ode_mul`: the radial equation
+  $`r \Omega'' + (n - 1) \Omega' = -\lambda^2 r \Omega`, for every $`r`;
+  {forward}`TauCeti.besselZonal_ode`: the same divided by $`r \ne 0`.
+* {forward}`TauCeti.besselZonal_zero_right`, {forward}`TauCeti.besselZonal_zero_left`,
+  {forward}`TauCeti.besselZonal_zero`, {forward}`TauCeti.besselZonal_one`:
+  $`\Omega_n(\lambda, 0) = \Omega_n(0, r) = 1` for $`n \ge 1`, $`\Omega_0 = 0`, and
+  $`\Omega_1(\lambda, r) = \cos(\lambda r)`.
+* {forward}`TauCeti.besselZonal_neg_right`, {forward}`TauCeti.besselZonal_congr_sq`,
+  {forward}`TauCeti.besselZonal_neg_left`: evenness in $`r`, and dependence on $`\lambda` through
+  $`\lambda^2` only.
+* {forward}`TauCeti.besselZonal_abs` and {forward}`TauCeti.besselZonal_mul_right` give
+  $`\Omega_n(\lambda, |r|) = \Omega_n(\lambda, r)` and
+  $`\Omega_n(\lambda, rs) = \Omega_n(\lambda r, s)`.
 
 The definition and the proofs are adapted from lean-SFVK
-(<https://github.com/bjbraams/lean-SFVK>): `SFVK/MotionGroups/Basic/Zonal.lean`
-(`SFVK.MotionGroups.besselZonal`) and `SFVK/MotionGroups/Spherical.lean`
-(`besselZonal_eq_besselJ`, here `besselZonal_eq_gamma_mul_cpow_mul_besselJ_of_mem_slitPlane_of_pos`,
-`besselZonal_zero_right`, `contDiff_besselZonal`, `besselZonal_ode`).
+({url}`https://github.com/bjbraams/lean-SFVK`):
+[SFVK/MotionGroups/Basic/Zonal.lean](https://github.com/bjbraams/lean-SFVK/blob/main/SFVK/MotionGroups/Basic/Zonal.lean)
+(the source's definition SFVK.MotionGroups.besselZonal) and
+[SFVK/MotionGroups/Spherical.lean](https://github.com/bjbraams/lean-SFVK/blob/main/SFVK/MotionGroups/Spherical.lean)
+(the source's Bessel-form lemma, here
+{forward (full := TauCeti.besselZonal_eq_gamma_mul_cpow_mul_besselJ_of_mem_slitPlane_of_pos)}`besselZonal_eq_gamma_mul_cpow_mul_besselJ_of_mem_slitPlane_of_pos`,
+{forward (full := TauCeti.besselZonal_zero_right)}`besselZonal_zero_right`,
+{forward (full := TauCeti.contDiff_besselZonal)}`contDiff_besselZonal`,
+{forward (full := TauCeti.besselZonal_ode)}`besselZonal_ode`).
 
 The parameter comparison and scaling lemmas are adapted from the Tau Ceti contributors,
-<https://github.com/TauCetiProject/TauCeti/pull/54071>.
+{url}`https://github.com/TauCetiProject/TauCeti/pull/54071`.
 -/
 
 public section
@@ -74,13 +94,14 @@ open scoped ContDiff
 
 namespace TauCeti
 
-/-- The zonal Bessel function `Ω_n(λ, r) = Γ(n/2) ∑ₖ (-λ²r²/4)ᵏ / (k! Γ(k + n/2))`, entire in
-`λ` and real analytic in `r`. -/
+/-- The zonal Bessel function
+$`\Omega_n(\lambda, r) = \Gamma(n/2) \sum_k (-\lambda^2 r^2/4)^k / (k!\, \Gamma(k + n/2))`, entire
+in $`\lambda` and real analytic in {lean}`r`. -/
 noncomputable def besselZonal (n : ℕ) (lam : ℂ) (r : ℝ) : ℂ :=
   Complex.Gamma (n / 2) *
     ∑' k : ℕ, (-(lam ^ 2) * r ^ 2 / 4) ^ k / ((k.factorial : ℂ) * Complex.Gamma (k + n / 2))
 
-/-- The defining series of `besselZonal`. -/
+/-- The defining series of {name}`besselZonal`. -/
 theorem besselZonal_def (n : ℕ) (lam : ℂ) (r : ℝ) :
     besselZonal n lam r =
       Complex.Gamma (n / 2) *
@@ -88,8 +109,9 @@ theorem besselZonal_def (n : ℕ) (lam : ℂ) (r : ℝ) :
           ((k.factorial : ℂ) * Complex.Gamma (k + n / 2)) := by
   rw [besselZonal]
 
-/-- The zonal Bessel function is `Γ(n/2) F(n/2; -(λr)²/4)`, with the regularized function
-`F(c; w) = Complex.regularizedHGFun 0 {c} w = ∑ₖ wᵏ / (k! Γ(k + c))`. -/
+/-- The zonal Bessel function is $`\Gamma(n/2) F(n/2; -(\lambda r)^2/4)`, with the regularized
+function $`F(c; w) = \sum_k w^k / (k!\, \Gamma(k + c))`, that is
+{forward_lean}`Complex.regularizedHGFun 0 {c} w`. -/
 theorem besselZonal_eq_gamma_mul_regularizedHGFun (n : ℕ) (lam : ℂ) (r : ℝ) :
     besselZonal n lam r =
       Gamma (n / 2) * regularizedHGFun 0 {(n : ℂ) / 2} (-(lam * r) ^ 2 / 4) := by
@@ -100,29 +122,30 @@ theorem besselZonal_eq_gamma_mul_regularizedHGFun (n : ℕ) (lam : ℂ) (r : ℝ
   rw [regularizedHGFunCoeff_zero_singleton, add_comm ((n : ℂ) / 2)]
   ring
 
-/-- The zonal Bessel function is `Γ(n/2) F(n/2; (iλr)²/4)`, the form in which `F(n/2; w²/4)` is
-evaluated at the imaginary argument `w = λ r i`. -/
+/-- The zonal Bessel function is $`\Gamma(n/2) F(n/2; (i\lambda r)^2/4)`, the form in which
+$`F(n/2; w^2/4)` is evaluated at the imaginary argument $`w = \lambda r i`. -/
 theorem besselZonal_eq_gamma_mul_regularizedHGFun_mul_I (n : ℕ) (lam : ℂ) (r : ℝ) :
     besselZonal n lam r =
       Gamma (n / 2) * regularizedHGFun 0 {(n : ℂ) / 2} ((lam * r * I) ^ 2 / 4) := by
   rw [besselZonal_eq_gamma_mul_regularizedHGFun, mul_pow _ I, I_sq]
   ring_nf
 
-/-- `Ω_n(λ, 0) = 1` for `n ≥ 1`. -/
+/-- $`\Omega_n(\lambda, 0) = 1` for $`n \ge 1`. -/
 @[simp]
 theorem besselZonal_zero_right {n : ℕ} (hn : 1 ≤ n) (lam : ℂ) : besselZonal n lam 0 = 1 := by
   have hG := Gamma_natCast_div_two_ne_zero (Nat.one_le_iff_ne_zero.mp hn)
   rw [besselZonal_eq_gamma_mul_regularizedHGFun]
   simp [hG]
 
-/-- `Ω_n(0, r) = 1` for `n ≥ 1`. -/
+/-- $`\Omega_n(0, r) = 1` for $`n \ge 1`. -/
 @[simp]
 theorem besselZonal_zero_left {n : ℕ} (hn : 1 ≤ n) (r : ℝ) : besselZonal n 0 r = 1 := by
   have hG := Gamma_natCast_div_two_ne_zero (Nat.one_le_iff_ne_zero.mp hn)
   rw [besselZonal_eq_gamma_mul_regularizedHGFun]
   simp [hG]
 
-/-- `Ω_0 = 0`: the factor `Γ(0/2) = Γ(0)` is `0` in Mathlib's totalized Gamma function. -/
+/-- $`\Omega_0 = 0`: the factor $`\Gamma(0/2) = \Gamma(0)` is $`0` in Mathlib's totalized Gamma
+function. -/
 @[simp]
 theorem besselZonal_zero (lam : ℂ) (r : ℝ) : besselZonal 0 lam r = 0 := by
   simp [besselZonal_def]
@@ -145,14 +168,15 @@ theorem besselZonal_neg_left (n : ℕ) (lam : ℂ) (r : ℝ) :
     besselZonal n (-lam) r = besselZonal n lam r := by
   rw [besselZonal_congr_sq n (neg_sq lam)]
 
-/-- `Ω₁(λ, r) = cos(λr)`. -/
+/-- $`\Omega_1(\lambda, r) = \cos(\lambda r)`. -/
 @[simp]
 theorem besselZonal_one (lam : ℂ) (r : ℝ) : besselZonal 1 lam r = cos (lam * r) := by
   rw [besselZonal_eq_gamma_mul_regularizedHGFun_mul_I, Nat.cast_one,
     Gamma_one_half_mul_regularizedHGFun_sq_div_four, cosh_mul_I]
 
-/-- **Bessel form of the zonal function**, for all `λ` and `r`:
-`(λr/2)^{n/2-1} Ω_n(λ, r) = Γ(n/2) J_{n/2-1}(λr)`, with the principal complex power. -/
+/-- *Bessel form of the zonal function*, for all $`\lambda` and {lean}`r`:
+$`(\lambda r/2)^{n/2-1} \Omega_n(\lambda, r) = \Gamma(n/2) J_{n/2-1}(\lambda r)`, with the principal
+complex power. -/
 theorem cpow_mul_besselZonal_eq_gamma_mul_besselJ (n : ℕ) (lam : ℂ) (r : ℝ) :
     (lam * r / 2) ^ ((n : ℂ) / 2 - 1) * besselZonal n lam r =
       Gamma (n / 2) * besselJ ((n : ℂ) / 2 - 1) (lam * r) := by
@@ -160,8 +184,9 @@ theorem cpow_mul_besselZonal_eq_gamma_mul_besselJ (n : ℕ) (lam : ℂ) (r : ℝ
   rw [besselZonal_eq_gamma_mul_regularizedHGFun, besselJ, sub_add_cancel, div_pow, h4, neg_div]
   ring
 
-/-- **Bessel form of the zonal function**: for `λr` in the slit plane,
-`Ω_n(λ, r) = Γ(n/2) (2/(λr))^{n/2-1} J_{n/2-1}(λr)`, with the principal complex power. -/
+/-- *Bessel form of the zonal function*: for $`\lambda r` in the slit plane,
+$`\Omega_n(\lambda, r) = \Gamma(n/2) (2/(\lambda r))^{n/2-1} J_{n/2-1}(\lambda r)`, with the
+principal complex power. -/
 theorem besselZonal_eq_gamma_mul_cpow_mul_besselJ {n : ℕ} {lam : ℂ} {r : ℝ}
     (h : lam * r ∈ slitPlane) :
     besselZonal n lam r =
@@ -179,8 +204,8 @@ theorem besselZonal_eq_gamma_mul_cpow_mul_besselJ {n : ℕ} {lam : ℂ} {r : ℝ
   linear_combination (2 / (lam * r)) ^ ((n : ℂ) / 2 - 1) *
     cpow_mul_besselZonal_eq_gamma_mul_besselJ n lam r - besselZonal n lam r * hcancel
 
-/-- **Bessel form of the zonal function**: for `λ` in the slit plane and `r > 0`,
-`Ω_n(λ, r) = Γ(n/2) (2/(λr))^{n/2-1} J_{n/2-1}(λr)`. -/
+/-- *Bessel form of the zonal function*: for $`\lambda` in the slit plane and $`r > 0`,
+$`\Omega_n(\lambda, r) = \Gamma(n/2) (2/(\lambda r))^{n/2-1} J_{n/2-1}(\lambda r)`. -/
 theorem besselZonal_eq_gamma_mul_cpow_mul_besselJ_of_mem_slitPlane_of_pos {n : ℕ} {lam : ℂ}
     (hlam : lam ∈ slitPlane) {r : ℝ} (hr : 0 < r) :
     besselZonal n lam r =
@@ -191,25 +216,26 @@ theorem besselZonal_eq_gamma_mul_cpow_mul_besselJ_of_mem_slitPlane_of_pos {n : �
   exact ⟨(mem_slitPlane_iff_arg.mp hlam).1,
     mul_ne_zero (ofReal_ne_zero.mpr hr.ne') (slitPlane_ne_zero hlam)⟩
 
-/-- The argument `-(λr)²/4` of the zonal function as `A r²` with `A = -λ²/4`. -/
+/-- The argument $`-(\lambda r)^2/4` of the zonal function as $`A r^2` with $`A = -\lambda^2/4`. -/
 private theorem neg_mul_sq_div_four (lam : ℂ) (r : ℝ) :
     -(lam * r) ^ 2 / 4 = -(lam ^ 2) / 4 * (r : ℂ) ^ 2 := by
   ring
 
-/-- `Ω_n(λ, ·)` as `t ↦ Γ(n/2) F(n/2; A t²)` with `A = -λ²/4`. -/
+/-- $`\Omega_n(\lambda, \cdot)` as $`t \mapsto \Gamma(n/2) F(n/2; A t^2)` with $`A = -\lambda^2/4`.
+-/
 private theorem besselZonal_eq_fun (n : ℕ) (lam : ℂ) :
     besselZonal n lam = fun t : ℝ ↦
       Gamma (n / 2) * regularizedHGFun 0 {(n : ℂ) / 2} (-(lam ^ 2) / 4 * (t : ℂ) ^ 2) := by
   funext t
   rw [besselZonal_eq_gamma_mul_regularizedHGFun, neg_mul_sq_div_four]
 
-/-- **Analyticity of the zonal function** in the frequency: `Ω_n(·, r)` is entire. -/
+/-- *Analyticity of the zonal function* in the frequency: $`\Omega_n(\cdot, r)` is entire. -/
 theorem analyticAt_besselZonal (n : ℕ) (r : ℝ) (lam : ℂ) :
     AnalyticAt ℂ (fun mu ↦ besselZonal n mu r) lam := by
   simp only [besselZonal_eq_gamma_mul_regularizedHGFun]
   exact analyticAt_const.mul ((analyticAt_regularizedHGFun_zero _).comp (by fun_prop))
 
-/-- **Real-analyticity of the zonal function** in `r`. -/
+/-- *Real-analyticity of the zonal function* in $`r`. -/
 theorem contDiff_besselZonal (n : ℕ) (lam : ℂ) : ContDiff ℝ ω (besselZonal n lam) := by
   rw [besselZonal_eq_fun, contDiff_iff_contDiffAt]
   intro r
@@ -219,7 +245,7 @@ theorem contDiff_besselZonal (n : ℕ) (lam : ℂ) : ContDiff ℝ ω (besselZona
   exact (h.restrictScalars.comp (ofRealCLM.analyticAt r)).contDiffAt
 
 /-- The first derivative of the zonal function:
-`Ω'(r) = -(λ² r / 2) Γ(n/2) F(n/2 + 1; -(λr)²/4)`. -/
+$`\Omega'(r) = -(\lambda^2 r / 2) \Gamma(n/2) F(n/2 + 1; -(\lambda r)^2/4)`. -/
 theorem hasDerivAt_besselZonal (n : ℕ) (lam : ℂ) (r : ℝ) :
     HasDerivAt (besselZonal n lam)
       (-(lam ^ 2 * r) / 2 *
@@ -230,19 +256,19 @@ theorem hasDerivAt_besselZonal (n : ℕ) (lam : ℂ) (r : ℝ) :
   rw [neg_mul_sq_div_four]
   ring
 
-/-- The derivative of the zonal function in `r`, as a function. -/
+/-- The derivative of the zonal function in $`r`, as a function. -/
 theorem deriv_besselZonal (n : ℕ) (lam : ℂ) :
     deriv (besselZonal n lam) = fun t : ℝ ↦ -(lam ^ 2 * t) / 2 *
       (Gamma (n / 2) * regularizedHGFun 0 {(n : ℂ) / 2 + 1} (-(lam * t) ^ 2 / 4)) :=
   funext fun t ↦ (hasDerivAt_besselZonal n lam t).deriv
 
-/-- `Ω'_n(λ, 0) = 0`. -/
+/-- $`\Omega'_n(\lambda, 0) = 0`. -/
 @[simp]
 theorem deriv_besselZonal_zero (n : ℕ) (lam : ℂ) : deriv (besselZonal n lam) 0 = 0 := by
   simp [deriv_besselZonal]
 
-/-- The second derivative of `Ω_n(λ, ·)`, with `A = -λ²/4`, from the derivative of
-`t ↦ 2 A t F(n/2 + 1; A t²)`. -/
+/-- The second derivative of $`\Omega_n(\lambda, \cdot)`, with $`A = -\lambda^2/4`, from the
+derivative of $`t \mapsto 2 A t F(n/2 + 1; A t^2)`. -/
 private theorem hasDerivAt_deriv_besselZonal (n : ℕ) (lam : ℂ) (r : ℝ) :
     HasDerivAt (deriv (besselZonal n lam))
       (Gamma (n / 2) * (2 * (-(lam ^ 2) / 4) *
@@ -264,9 +290,9 @@ private theorem hasDerivAt_deriv_besselZonal (n : ℕ) (lam : ℂ) (r : ℝ) :
   rw [hd]
   exact h
 
-/-- `Ω''_n(λ, 0) = -λ²/n`: for `n ≥ 1`, with `Ω_n(λ, 0) = 1`, the radial equation at the origin
-reads `n Ω''(0) = -λ²`; for `n = 0` both sides are `0`, since `Ω_0 = 0` and division by zero
-gives `0`. -/
+/-- $`\Omega''_n(\lambda, 0) = -\lambda^2/n`: for $`n \ge 1`, with $`\Omega_n(\lambda, 0) = 1`, the
+radial equation at the origin reads $`n \Omega''(0) = -\lambda^2`; for $`n = 0` both sides are $`0`,
+since $`\Omega_0 = 0` and division by zero gives $`0`. -/
 @[simp]
 theorem deriv_deriv_besselZonal_zero (n : ℕ) (lam : ℂ) :
     deriv (deriv (besselZonal n lam)) 0 = -lam ^ 2 / n := by
@@ -282,8 +308,8 @@ theorem deriv_deriv_besselZonal_zero (n : ℕ) (lam : ℂ) :
   field_simp
   ring
 
-/-- For `n ≥ 1` the zonal Bessel function determines its parameter up to sign.
-`Ω_n(λ, ·) = Ω_n(μ, ·)` exactly when `λ² = μ²`. -/
+/-- For $`n \ge 1` the zonal Bessel function determines its parameter up to sign.
+$`\Omega_n(\lambda, \cdot) = \Omega_n(\mu, \cdot)` exactly when $`\lambda^2 = \mu^2`. -/
 @[simp]
 theorem besselZonal_eq_besselZonal_iff {n : ℕ} (hn : 1 ≤ n) {lam mu : ℂ} :
     besselZonal n lam = besselZonal n mu ↔ lam ^ 2 = mu ^ 2 := by
@@ -293,8 +319,8 @@ theorem besselZonal_eq_besselZonal_iff {n : ℕ} (hn : 1 ≤ n) {lam mu : ℂ} :
   simp only [deriv_deriv_besselZonal_zero] at h2
   rwa [div_left_inj₀ (Nat.cast_ne_zero.2 (by omega)), neg_inj] at h2
 
-/-- **Radial equation**, without denominators: `r Ω'' + (n - 1) Ω' = -λ² r Ω` for every real
-`r`. -/
+/-- *Radial equation*, without denominators: $`r \Omega'' + (n - 1) \Omega' = -\lambda^2 r \Omega`
+for every real {lean}`r`. -/
 theorem besselZonal_ode_mul (n : ℕ) (lam : ℂ) (r : ℝ) :
     r * deriv (deriv (besselZonal n lam)) r + ((n : ℂ) - 1) * deriv (besselZonal n lam) r =
       -lam ^ 2 * r * besselZonal n lam r := by
@@ -304,7 +330,7 @@ theorem besselZonal_ode_mul (n : ℕ) (lam : ℂ) (r : ℝ) :
     congrFun (besselZonal_eq_fun n lam) r, neg_mul_sq_div_four, hj]
   ring
 
-/-- **Radial equation**: `Ω'' + ((n - 1)/r) Ω' = -λ² Ω` for `r ≠ 0`. -/
+/-- *Radial equation*: $`\Omega'' + ((n - 1)/r) \Omega' = -\lambda^2 \Omega` for $`r \ne 0`. -/
 theorem besselZonal_ode (n : ℕ) (lam : ℂ) {r : ℝ} (hr : r ≠ 0) :
     deriv (deriv (besselZonal n lam)) r + ((n : ℂ) - 1) / r * deriv (besselZonal n lam) r =
       -lam ^ 2 * besselZonal n lam r := by
@@ -320,7 +346,7 @@ theorem besselZonal_abs (n : ℕ) (lam : ℂ) (r : ℝ) :
   rcases abs_choice r with h | h <;> simp [h]
 
 /-- The zonal Bessel function depends on the frequency and the radius only through their product.
-`Ω_n(λ, rs) = Ω_n(λr, s)`. -/
+$`\Omega_n(\lambda, rs) = \Omega_n(\lambda r, s)`. -/
 theorem besselZonal_mul_right (n : ℕ) (lam : ℂ) (r s : ℝ) :
     besselZonal n lam (r * s) = besselZonal n (lam * r) s := by
   rw [besselZonal_eq_gamma_mul_regularizedHGFun, besselZonal_eq_gamma_mul_regularizedHGFun,

@@ -11,35 +11,40 @@ public import TauCeti.Analysis.Complex.Sqrt
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Complex.SqrtDeriv
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The function `log (z + √(1 + z²))`
+# The function $`\log (z + \sqrt{1 + z^2})`
 
-With the principal square root and the principal logarithm, `z ↦ log (z + √(1 + z ^ 2))` is the
-principal inverse hyperbolic sine (DLMF 4.37.16). This file proves, for `1 + z ^ 2` in the slit
-plane (that is, for `z` off the two rays `i [1, ∞)` and `-i [1, ∞)`), that `z + √(1 + z ^ 2)` has
-positive real part and that the function has derivative `(√(1 + z ^ 2))⁻¹`.
+With the principal square root and the principal logarithm, $`z \mapsto \log (z + \sqrt{1 + z^2})`
+is the principal inverse hyperbolic sine (DLMF 4.37.16). This file proves, for $`1 + z^2` in the
+slit plane (that is, for $`z` off the two rays $`i [1, \infty)` and $`-i [1, \infty)`), that
+$`z + \sqrt{1 + z^2}` has positive real part and that the function has derivative
+$`(\sqrt{1 + z^2})^{-1}`.
 
 ## Main results
 
-* `Complex.add_sqrt_one_add_sq_re_pos`: `0 < re (z + √(1 + z ^ 2))`.
-* `Complex.hasDerivAt_log_add_sqrt_one_add_sq`: the derivative of `log (z + √(1 + z ^ 2))` is
-  `(√(1 + z ^ 2))⁻¹`.
+* {forward}`Complex.add_sqrt_one_add_sq_re_pos`: $`0 < re (z + \sqrt{1 + z^2})`.
+* {forward}`Complex.hasDerivAt_log_add_sqrt_one_add_sq`: the derivative of
+  $`\log (z + \sqrt{1 + z^2})` is $`(\sqrt{1 + z^2})^{-1}`.
 
 ## References
 
-* DLMF, *NIST Digital Library of Mathematical Functions*, 4.37.16 and 4.38.9.
+* DLMF, _NIST Digital Library of Mathematical Functions_, 4.37.16 and 4.38.9.
 
-The positivity argument follows `sqrt_one_add_sq_data` in B. Braams, `lean-DLMF`, file
-`DLMF/Hypergeometric/Elementary/ElementaryValueTools.lean`
-(<https://github.com/bjbraams/lean-DLMF>).
+The positivity argument follows the source's auxiliary lemma in B. Braams,
+[lean-DLMF](https://github.com/bjbraams/lean-DLMF), file
+DLMF/Hypergeometric/Elementary/ElementaryValueTools.lean
+({url}`https://github.com/bjbraams/lean-DLMF`).
 -/
 
 public section
 
 namespace Complex
 
-/-- If `1 + z ^ 2` is in the slit plane, then `z + √(1 + z ^ 2)` has positive real part. -/
+/-- If $`1 + z^2` is in the slit plane, then $`z + \sqrt{1 + z^2}` has positive real part. -/
 theorem add_sqrt_one_add_sq_re_pos {z : ℂ} (hz : 1 + z ^ 2 ∈ slitPlane) :
     0 < (z + sqrt (1 + z ^ 2)).re := by
   have hs : 0 < (sqrt (1 + z ^ 2)).re := (sqrt_re_pos_iff _).2 hz
@@ -57,8 +62,8 @@ theorem add_sqrt_one_add_sq_re_pos {z : ℂ} (hz : 1 + z ^ 2 ∈ slitPlane) :
   rw [sub_re] at h'
   linarith
 
-/-- If `1 + z ^ 2` is in the slit plane, then `log (z + √(1 + z ^ 2))`, the principal inverse
-hyperbolic sine, has derivative `(√(1 + z ^ 2))⁻¹` at `z`. -/
+/-- If $`1 + z^2` is in the slit plane, then $`\log (z + \sqrt{1 + z^2})`, the principal inverse
+hyperbolic sine, has derivative $`(\sqrt{1 + z^2})^{-1}` at {lean}`z`. -/
 theorem hasDerivAt_log_add_sqrt_one_add_sq {z : ℂ} (hz : 1 + z ^ 2 ∈ slitPlane) :
     HasDerivAt (fun w : ℂ => log (w + sqrt (1 + w ^ 2))) (sqrt (1 + z ^ 2))⁻¹ z := by
   have hpos := add_sqrt_one_add_sq_re_pos hz

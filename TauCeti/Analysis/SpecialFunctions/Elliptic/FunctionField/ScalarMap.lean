@@ -10,70 +10,84 @@ public import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Comap
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.FunctionField.Basic
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.ScalarMap
 import TauCeti.Topology.Codiscrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar isogenies of complex tori on function fields
 
-Let `L` and `L'` be period pairs with lattices `Λ` and `Λ'`, and let `c ∈ ℂ` be nonzero with
-`c Λ ⊆ Λ'`. On points, multiplication by `c` induces the analytic isogeny
-`PeriodPair.scalarPointHom : E_Λ(ℂ) →+ E_Λ'(ℂ)`, whose kernel has `[Λ' : c Λ]` elements
-(`PeriodPair.natCard_ker_scalarPointHom`). This file constructs the same isogeny on function
-fields and proves that its degree as a field extension is that index.
+Let $`L` and $`L'` be period pairs with lattices $`\Lambda` and $`\Lambda'`, and let
+$`c \in \mathbb{C}` be nonzero with $`c \Lambda \subseteq \Lambda'`. On points, multiplication by
+$`c` induces the analytic isogeny
+{name}`PeriodPair.scalarPointHom` $`\colon E_\Lambda(\mathbb{C}) \to_{+} E_{\Lambda'}(\mathbb{C})`,
+whose kernel has $`[\Lambda' : c \Lambda]` elements ({name}`PeriodPair.natCard_ker_scalarPointHom`).
+This file constructs the same isogeny on function fields and proves that its degree as a field
+extension is that index.
 
-For `a ≠ 0` with `a Λ ⊆ Λ'` and any `b`, the affine map `z ↦ a z + b` descends to a
-holomorphic map of tori `ℂ / Λ → ℂ / Λ'` (`PeriodPair.affineTorusMap`; every nonconstant
-holomorphic map of tori is of this form by `ContMDiff.exists_apply_mk_eq_mul_add`), and
-pulling back along it embeds the field of meromorphic functions on `ℂ / Λ'` into that on
-`ℂ / Λ` (`PeriodPair.affineComap`). On descents of elliptic functions it is `f ↦ f(a · +
-b)` (`PeriodPair.affineComap_toMeromorphicFunction`).
+For $`a \ne 0` with $`a \Lambda \subseteq \Lambda'` and any $`b`, the affine map
+$`z \mapsto a z + b` descends to a holomorphic map of tori
+$`\mathbb{C} / \Lambda \to \mathbb{C} / \Lambda'` ({name}`PeriodPair.affineTorusMap`; every
+nonconstant holomorphic map of tori is of this form by
+{name (scope := "TauCeti.Analysis.Complex.RiemannSurface.ComplexTorus")}`ContMDiff.exists_apply_mk_eq_mul_add`),
+and pulling back along it embeds the field of meromorphic functions on $`\mathbb{C} / \Lambda'` into
+that on $`\mathbb{C} / \Lambda` ({forward}`PeriodPair.affineComap`). On descents of elliptic
+functions it is $`f \mapsto f(a \cdot{} + b)`
+({forward}`PeriodPair.affineComap_toMeromorphicFunction`).
 
-The translations of `ℂ / Λ` act faithfully on its meromorphic functions
-(`PeriodPair.translateAlgEquiv`, `PeriodPair.translateAlgEquiv_eq_one_iff`): translation by
-`p ≠ 0` moves the pole of `℘`. The translations by the classes of the `t` with `c t ∈ Λ'` form the
-deck group of the covering `ℂ / Λ → ℂ / Λ'` (`PeriodPair.deckTranslations`), which has as many
-elements as the kernel of the scalar map (`PeriodPair.natCard_deckTranslations`). A meromorphic
-function on `ℂ / Λ` invariant under it is constant on the fibres of the covering and descends, so
-the pullbacks are exactly its fixed field (`PeriodPair.fieldRange_affineComap`). By Artin's theorem
-(`FixedPoints.finrank_eq_card`) the extension has degree `[Λ' : c Λ]`
-(`PeriodPair.finrank_fieldRange_affineComap`).
+The translations of $`\mathbb{C} / \Lambda` act faithfully on its meromorphic functions
+({forward}`PeriodPair.translateAlgEquiv`, {forward}`PeriodPair.translateAlgEquiv_eq_one_iff`):
+translation by $`p \ne 0` moves the pole of {forward_lean}`℘`. The translations by the classes of
+the $`t` with $`c t \in \Lambda'` form the deck group of the covering
+$`\mathbb{C} / \Lambda \to \mathbb{C} / \Lambda'` ({forward}`PeriodPair.deckTranslations`), which
+has as many elements as the kernel of the scalar map
+({forward}`PeriodPair.natCard_deckTranslations`). A meromorphic function on $`\mathbb{C} / \Lambda`
+invariant under it is constant on the fibres of the covering and descends, so the pullbacks are
+exactly its fixed field ({forward}`PeriodPair.fieldRange_affineComap`). By Artin's theorem
+({name}`FixedPoints.finrank_eq_card`) the extension has degree $`[\Lambda' : c \Lambda]`
+({forward}`PeriodPair.finrank_fieldRange_affineComap`).
 
-Through the identification `PeriodPair.functionFieldEquiv` of the meromorphic functions on `ℂ / Λ`
-with the function field of the Weierstrass curve `E_Λ`, the pullback along `z ↦ c z` is a
-homomorphism of `ℂ`-algebras `ℂ(E_Λ') → ℂ(E_Λ)` (`PeriodPair.scalarFunctionFieldHom`), the
-algebraic form of the scalar isogeny: it sends the coordinate `x` of `E_Λ'` to the elliptic
-function `z ↦ ℘_Λ'(c z)` for `Λ`, a rational function of `℘_Λ` and `℘'_Λ`. Its degree is the index
-`[Λ' : c Λ]`, the number of points in the kernel of the scalar map
-(`PeriodPair.finrank_fieldRange_scalarFunctionFieldHom`,
-`PeriodPair.finrank_fieldRange_scalarFunctionFieldHom_eq_natCard_ker`).
+Through the identification {name}`PeriodPair.functionFieldEquiv` of the meromorphic functions on
+$`\mathbb{C} / \Lambda` with the function field of the Weierstrass curve $`E_{\Lambda}`, the
+pullback along $`z \mapsto c z` is a homomorphism of $`\mathbb{C}`-algebras
+$`\mathbb{C}(E_{\Lambda}') \to \mathbb{C}(E_{\Lambda})`
+({forward}`PeriodPair.scalarFunctionFieldHom`), the algebraic form of the scalar isogeny: it sends
+the coordinate $`x` of $`E_{\Lambda}'` to the elliptic function
+$`z \mapsto \mathcal{P}_{\Lambda}'(c z)` for $`\Lambda`, a rational function of
+$`\mathcal{P}_{\Lambda}` and $`\mathcal{P}'_{\Lambda}`. Its degree is the index
+$`[\Lambda' : c \Lambda]`, the number of points in the kernel of the scalar map
+({forward}`PeriodPair.finrank_fieldRange_scalarFunctionFieldHom`,
+{forward}`PeriodPair.finrank_fieldRange_scalarFunctionFieldHom_eq_natCard_ker`).
 
 ## Main definitions
 
-* `PeriodPair.affineTorusMap`: the map of tori induced by `z ↦ a z + b`.
-* `PeriodPair.affineComap`: the pullback of meromorphic functions along it.
-* `PeriodPair.translateAlgEquiv`: translation by a point of the torus, as an automorphism of its
-  field of meromorphic functions.
-* `PeriodPair.deckTranslations`: the deck group of the covering induced by a scalar.
-* `PeriodPair.scalarFunctionFieldHom`: the scalar isogeny on the function fields of the
+* {name}`PeriodPair.affineTorusMap`: the map of tori induced by $`z \mapsto a z + b`.
+* {forward}`PeriodPair.affineComap`: the pullback of meromorphic functions along it.
+* {forward}`PeriodPair.translateAlgEquiv`: translation by a point of the torus, as an automorphism
+  of its field of meromorphic functions.
+* {forward}`PeriodPair.deckTranslations`: the deck group of the covering induced by a scalar.
+* {forward}`PeriodPair.scalarFunctionFieldHom`: the scalar isogeny on the function fields of the
   Weierstrass curves.
 
 ## Main results
 
-* `PeriodPair.fieldRange_affineComap`: the pullbacks are the fixed field of the deck group.
-* `PeriodPair.natCard_deckTranslations`: the deck group has as many elements as the kernel of the
-  scalar map.
-* `PeriodPair.functionFieldEquiv_scalarFunctionFieldHom_genericX`,
-  `PeriodPair.functionFieldEquiv_scalarFunctionFieldHom_genericY`: the algebraic isogeny sends the
-  coordinates `x`, `y` of `E_Λ'` to `℘_Λ'(c z)` and `℘'_Λ'(c z) / 2`.
-* `PeriodPair.finrank_fieldRange_affineComap`,
-  `PeriodPair.finrank_fieldRange_scalarFunctionFieldHom`: the degree of the pullback is the index
-  `[Λ' : c Λ]`.
+* {forward}`PeriodPair.fieldRange_affineComap`: the pullbacks are the fixed field of the deck group.
+* {forward}`PeriodPair.natCard_deckTranslations`: the deck group has as many elements as the kernel
+  of the scalar map.
+* {forward}`PeriodPair.functionFieldEquiv_scalarFunctionFieldHom_genericX`,
+  {forward}`PeriodPair.functionFieldEquiv_scalarFunctionFieldHom_genericY`: the algebraic isogeny
+  sends the coordinates $`x`, $`y` of $`E_{\Lambda}'` to $`\mathcal{P}_{\Lambda}'(c z)` and
+  $`\wp'_{\Lambda'}(c z) / 2`.
+* {forward}`PeriodPair.finrank_fieldRange_affineComap`,
+  {forward}`PeriodPair.finrank_fieldRange_scalarFunctionFieldHom`: the degree of the pullback is the
+  index $`[\Lambda' : c \Lambda]`.
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Graduate Texts in Mathematics
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, 2nd ed., Graduate Texts in Mathematics
   106, Springer, 2009, §VI.4 (Theorem VI.4.1: the analytic and algebraic isogenies of complex
   elliptic curves agree).
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §8 (the pullback of meromorphic functions along a nonconstant holomorphic map).
 -/
 
@@ -97,14 +111,16 @@ local notation "𝕋" L:max => AddAction.orbitRel.Quotient (PeriodPair.lattice L
 
 /-! ### Pulling back meromorphic functions -/
 
-/-- The pullback of meromorphic functions along the map of tori `ℂ / Λ → ℂ / Λ'` induced by
-`z ↦ a z + b` with `a ≠ 0` and `a Λ ⊆ Λ'`. -/
+/-- The pullback of meromorphic functions along the map of tori
+$`\mathbb{C} / \Lambda \to \mathbb{C} / \Lambda'` induced by $`z \mapsto a z + b` with $`a \ne 0`
+and $`a \Lambda \subseteq \Lambda'`. -/
 def affineComap (a : ℂˣ) (b : ℂ) (h : ∀ z ∈ L.lattice, (a : ℂ) * z ∈ L'.lattice) :
     MeromorphicFunction (𝕋 L') →ₐ[ℂ] MeromorphicFunction (𝕋 L) :=
   MeromorphicFunction.comap (affineTorusMap a b h) (mdifferentiable_affineTorusMap a b h)
     (exists_affineTorusMap_ne a.ne_zero b h)
 
-/-- The pullback of `F` takes at the class of `z` the value of `F` at the class of `a z + b`. -/
+/-- The pullback of {lean}`F` takes at the class of {lean}`z` the value of {lean}`F` at the class of
+{lean}`(a : ℂ) * z + b`. -/
 @[simp]
 theorem affineComap_apply_mk (a : ℂˣ) (b : ℂ) (h : ∀ z ∈ L.lattice, (a : ℂ) * z ∈ L'.lattice)
     (F : MeromorphicFunction (𝕋 L')) (z : ℂ) :
@@ -138,15 +154,15 @@ theorem affineComap_comp {L'' : PeriodPair} (a c : ℂˣ) (b d : ℂ)
     simp only [AlgHom.comp_apply, affineComap_apply_mk, Units.val_mul,
       mul_add, mul_assoc, add_assoc]
 
-/-- The finite part of the pullback of `F` at the class of `z` is the finite part of `F` at the
-class of `a z + b`. -/
+/-- The finite part of the pullback of {lean}`F` at the class of {lean}`z` is the finite part of
+{lean}`F` at the class of {lean}`(a : ℂ) * z + b`. -/
 theorem finitePart_affineComap_mk (a : ℂˣ) (b : ℂ)
     (h : ∀ z ∈ L.lattice, (a : ℂ) * z ∈ L'.lattice) (F : MeromorphicFunction (𝕋 L')) (z : ℂ) :
     (affineComap a b h F).finitePart (mk z) = F.finitePart (mk' (a * z + b)) := by
   rw [affineComap, MeromorphicFunction.finitePart_comap, comp_apply, affineTorusMap_mk]
 
-/-- The pullback of the descent of an elliptic function `f` is the descent of
-`z ↦ f (a z + b)`. -/
+/-- The pullback of the descent of an elliptic function {lean}`f` is the descent of
+{lean}`fun z ↦ f ((a : ℂ) * z + b)`. -/
 theorem affineComap_toMeromorphicFunction (a : ℂˣ) (b : ℂ)
     (h : ∀ z ∈ L.lattice, (a : ℂ) * z ∈ L'.lattice) {f : ℂ → ℂ} (hf : L'.IsEllipticFunction f) :
     affineComap a b h hf.toMeromorphicFunction = (hf.comp_mul_add a b h).toMeromorphicFunction := by
@@ -164,8 +180,8 @@ theorem affineComap_toMeromorphicFunction (a : ℂˣ) (b : ℂ)
 
 /-! ### Translations -/
 
-/-- Translation by a point `p` of the torus `ℂ / Λ`, as the automorphism `F ↦ F(· + p)` of its
-field of meromorphic functions. -/
+/-- Translation by a point {lean}`p` of the torus $`\mathbb{C} / \Lambda`, as the automorphism
+$`F \mapsto F(\cdot + p)` of its field of meromorphic functions. -/
 def translateAlgEquiv (p : 𝕋 L) : MeromorphicFunction (𝕋 L) ≃ₐ[ℂ] MeromorphicFunction (𝕋 L) :=
   AlgEquiv.ofAlgHom
     (MeromorphicFunction.comap (· + p) (mdifferentiable_add_const p) (exists_add_const_ne p))
@@ -173,7 +189,7 @@ def translateAlgEquiv (p : 𝕋 L) : MeromorphicFunction (𝕋 L) ≃ₐ[ℂ] Me
     (AlgHom.ext fun F ↦ MeromorphicFunction.ext fun x ↦ by simp)
     (AlgHom.ext fun F ↦ MeromorphicFunction.ext fun x ↦ by simp)
 
-/-- Translation by `p` sends `F` to `F(· + p)`. -/
+/-- Translation by {lean}`p` sends {lean}`F` to $`F(\cdot + p)`. -/
 @[simp]
 theorem translateAlgEquiv_apply (p : 𝕋 L) (F : MeromorphicFunction (𝕋 L)) (x : 𝕋 L) :
     translateAlgEquiv p F x = F (x + p) := by
@@ -193,19 +209,19 @@ theorem IsEllipticFunction.translateAlgEquiv_toMeromorphicFunction {f : ℂ → 
   · exact IsEllipticFunction.toMeromorphicFunction_congr _ _
       (Filter.Eventually.of_forall fun z ↦ by simp)
 
-/-- Translation by `p + q` is the composite of the translations by `p` and by `q`. -/
+/-- Translation by $`p + q` is the composite of the translations by {lean}`p` and by {lean}`q`. -/
 theorem translateAlgEquiv_add (p q : 𝕋 L) :
     translateAlgEquiv (p + q) = translateAlgEquiv p * translateAlgEquiv q :=
   AlgEquiv.ext fun F ↦ MeromorphicFunction.ext fun x ↦ by
     simp [AlgEquiv.mul_apply, add_assoc]
 
-/-- Translation by `0` is the identity. -/
+/-- Translation by $`0` is the identity. -/
 @[simp]
 theorem translateAlgEquiv_zero : translateAlgEquiv (0 : 𝕋 L) = 1 :=
   AlgEquiv.ext fun F ↦ MeromorphicFunction.ext fun x ↦ by simp
 
-/-- **Translations act faithfully**: only translation by `0` fixes every meromorphic function,
-since translation by `p ≠ 0` moves the pole of `℘`. -/
+/-- *Translations act faithfully*: only translation by $`0` fixes every meromorphic function,
+since translation by $`p \ne 0` moves the pole of {forward_lean}`℘`. -/
 @[simp]
 theorem translateAlgEquiv_eq_one_iff {p : 𝕋 L} : translateAlgEquiv p = 1 ↔ p = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ h ▸ translateAlgEquiv_zero⟩
@@ -222,9 +238,10 @@ theorem translateAlgEquiv_injective : Injective (translateAlgEquiv (L := L)) := 
 /-! ### The deck translations and the fixed field -/
 
 variable (L L') in
-/-- The subgroup of automorphisms of meromorphic functions on `ℂ / Λ` given by translations
-by the classes of the `t` with `c t ∈ Λ'`. If `c ≠ 0` and `c Λ ⊆ Λ'`, these are the deck
-translations of the covering induced by `z ↦ c z`, corresponding to its kernel. -/
+/-- The subgroup of automorphisms of meromorphic functions on $`\mathbb{C} / \Lambda` given by
+translations by the classes of the $`t` with $`c t \in \Lambda'`. If $`c \ne 0` and
+$`c \Lambda \subseteq \Lambda'`, these are the deck translations of the covering induced by
+$`z \mapsto c z`, corresponding to its kernel. -/
 def deckTranslations (c : ℂ) :
     Subgroup (MeromorphicFunction (𝕋 L) ≃ₐ[ℂ] MeromorphicFunction (𝕋 L)) where
   carrier := {σ | ∃ t, c * t ∈ L'.lattice ∧ translateAlgEquiv (mk t) = σ}
@@ -239,15 +256,16 @@ def deckTranslations (c : ℂ) :
     rw [← translateAlgEquiv_add, ← L.lattice.orbitRelQuotient_mk_add, neg_add_cancel,
       L.lattice.orbitRelQuotient_mk_zero, translateAlgEquiv_zero]
 
-/-- The deck translations of `c` are the translations by the classes of the `t` with
-`c t ∈ Λ'`. -/
+/-- The deck translations of {lean}`c` are the translations by the classes of the $`t` with
+$`c t \in \Lambda'`. -/
 theorem mem_deckTranslations {c : ℂ}
     {σ : MeromorphicFunction (𝕋 L) ≃ₐ[ℂ] MeromorphicFunction (𝕋 L)} :
     σ ∈ deckTranslations L L' c ↔ ∃ t, c * t ∈ L'.lattice ∧ translateAlgEquiv (mk t) = σ :=
   Iff.rfl
 
-/-- A meromorphic function `G` on `ℂ / Λ` invariant under the deck translations is the pullback
-along `z ↦ c z + b` of the function `w ↦ G(c⁻¹ (w - b))` on `ℂ / Λ'`. -/
+/-- A meromorphic function {name}`G` on $`\mathbb{C} / \Lambda` invariant under the deck
+translations is the pullback along $`z \mapsto c z + b` of the function
+$`w \mapsto G(c^{-1} (w - b))` on $`\mathbb{C} / \Lambda'`. -/
 private theorem exists_affineComap_eq (c : ℂˣ) (b : ℂ)
     (h : ∀ z ∈ L.lattice, (c : ℂ) * z ∈ L'.lattice) (G : MeromorphicFunction (𝕋 L))
     (hG : ∀ σ ∈ deckTranslations L L' c, σ G = G) : ∃ F, affineComap c b h F = G := by
@@ -274,9 +292,9 @@ private theorem exists_affineComap_eq (c : ℂˣ) (b : ℂ)
   · rw [affineComap_apply_mk]
     exact hg z
 
-/-- **The pullbacks along `z ↦ c z + b` are the functions invariant under the deck
-translations**: the image of the pullback from `ℂ / Λ'` is the fixed field of
-`PeriodPair.deckTranslations`. -/
+/-- *The pullbacks along $`z \mapsto c z + b` are the functions invariant under the deck
+translations*: the image of the pullback from $`\mathbb{C} / \Lambda'` is the fixed field of
+{name}`PeriodPair.deckTranslations`. -/
 theorem fieldRange_affineComap (c : ℂˣ) (b : ℂ) (h : ∀ z ∈ L.lattice, (c : ℂ) * z ∈ L'.lattice) :
     (affineComap c b h).fieldRange = IntermediateField.fixedField (deckTranslations L L' c) := by
   ext G
@@ -289,8 +307,8 @@ theorem fieldRange_affineComap (c : ℂˣ) (b : ℂ) (h : ∀ z ∈ L.lattice, (
       (L'.lattice.orbitRelQuotient_mk_eq_zero_iff).2 ht, add_zero]
   · exact exists_affineComap_eq c b h G
 
-/-- **The deck group is the kernel**: there are as many deck translations as points in the kernel
-of the scalar map of `E_Λ(ℂ)` induced by `c`. -/
+/-- *The deck group is the kernel*: there are as many deck translations as points in the kernel
+of the scalar map of $`E_{\Lambda}(\mathbb{C})` induced by {lean}`c`. -/
 theorem natCard_deckTranslations (c : ℂ) (h : ∀ z ∈ L.lattice, c * z ∈ L'.lattice) :
     Nat.card (deckTranslations L L' c) = Nat.card (scalarPointHom c h).ker := by
   let K := {t : ℂ // c * t ∈ L'.lattice}
@@ -311,10 +329,10 @@ theorem natCard_deckTranslations (c : ℂ) (h : ∀ z ∈ L.lattice, c * z ∈ L
 
 /-! ### The degree -/
 
-/-- **The degree of the pullback is the index.** The field of meromorphic functions on `ℂ / Λ` has
-degree `[Λ' : c Λ]` over the pullbacks of the meromorphic functions on `ℂ / Λ'` along
-`z ↦ c z + b`: by Artin's theorem it is the order of the group of deck translations, which acts
-faithfully with this fixed field. -/
+/-- *The degree of the pullback is the index.* The field of meromorphic functions on
+$`\mathbb{C} / \Lambda` has degree $`[\Lambda' : c \Lambda]` over the pullbacks of the meromorphic
+functions on $`\mathbb{C} / \Lambda'` along $`z \mapsto c z + b`: by Artin's theorem it is the order
+of the group of deck translations, which acts faithfully with this fixed field. -/
 theorem finrank_fieldRange_affineComap (c : ℂˣ) (b : ℂ)
     (h : ∀ z ∈ L.lattice, (c : ℂ) * z ∈ L'.lattice) :
     Module.finrank (affineComap c b h).fieldRange (MeromorphicFunction (𝕋 L)) =
@@ -329,16 +347,17 @@ theorem finrank_fieldRange_affineComap (c : ℂˣ) (b : ℂ)
 
 /-! ### The function fields of the Weierstrass curves -/
 
-/-- The **algebraic isogeny** of the scalar `c`, with `c ≠ 0` and `c Λ ⊆ Λ'`: the embedding of the
-function field of the Weierstrass curve `E_Λ'` into that of `E_Λ` which, through
-`PeriodPair.functionFieldEquiv`, is the pullback of meromorphic functions along `z ↦ c z`. -/
+/-- The *algebraic isogeny* of the scalar {lean}`c`, with $`c \ne 0` and
+$`c \Lambda \subseteq \Lambda'`: the embedding of the function field of the Weierstrass curve
+$`E_{\Lambda}'` into that of $`E_{\Lambda}` which, through {name}`PeriodPair.functionFieldEquiv`, is
+the pullback of meromorphic functions along $`z \mapsto c z`. -/
 def scalarFunctionFieldHom (c : ℂˣ) (h : ∀ z ∈ L.lattice, (c : ℂ) * z ∈ L'.lattice) :
     L'.weierstrassCurve.toAffine.FunctionField →ₐ[ℂ] L.weierstrassCurve.toAffine.FunctionField :=
   (L.functionFieldEquiv.symm : _ →ₐ[ℂ] _).comp
     ((affineComap c 0 h).comp (L'.functionFieldEquiv : _ →ₐ[ℂ] _))
 
-/-- Through `PeriodPair.functionFieldEquiv`, the algebraic isogeny of `c` is the pullback along
-`z ↦ c z`. -/
+/-- Through {name}`PeriodPair.functionFieldEquiv`, the algebraic isogeny of {lean}`c` is the
+pullback along $`z \mapsto c z`. -/
 @[simp]
 theorem functionFieldEquiv_scalarFunctionFieldHom (c : ℂˣ)
     (h : ∀ z ∈ L.lattice, (c : ℂ) * z ∈ L'.lattice)
@@ -347,7 +366,7 @@ theorem functionFieldEquiv_scalarFunctionFieldHom (c : ℂˣ)
       affineComap c 0 h (L'.functionFieldEquiv f) := by
   simp [scalarFunctionFieldHom]
 
-/-- The scalar `1` induces the identity on the function field of the Weierstrass curve. -/
+/-- The scalar $`1` induces the identity on the function field of the Weierstrass curve. -/
 @[simp]
 theorem scalarFunctionFieldHom_one :
     scalarFunctionFieldHom (L := L) 1 (fun z hz ↦ by simpa using hz) =
@@ -369,17 +388,17 @@ theorem scalarFunctionFieldHom_comp {L'' : PeriodPair} (c d : ℂˣ)
   apply L.functionFieldEquiv.injective
   simpa using congrArg (fun φ ↦ φ (L''.functionFieldEquiv f)) (affineComap_comp c d 0 0 h h')
 
-/-- The pullback along `z ↦ c z` of the descent of an elliptic function `f` is the descent of
-`z ↦ f (c z)`. -/
+/-- The pullback along $`z \mapsto c z` of the descent of an elliptic function {lean}`f` is the
+descent of {lean}`fun z ↦ f ((c : ℂ) * z)`. -/
 private theorem affineComap_zero_toMeromorphicFunction (c : ℂˣ)
     (h : ∀ z ∈ L.lattice, (c : ℂ) * z ∈ L'.lattice) {f : ℂ → ℂ} (hf : L'.IsEllipticFunction f) :
     affineComap c 0 h hf.toMeromorphicFunction = (hf.comp_mul c h).toMeromorphicFunction := by
   rw [affineComap_toMeromorphicFunction]
   exact IsEllipticFunction.toMeromorphicFunction_congr _ _ (.of_forall fun z ↦ by simp)
 
-/-- The algebraic isogeny of `c` sends the coordinate `x` of `E_Λ'` to the function
-`z ↦ ℘_Λ'(c z)`, which `PeriodPair.functionFieldEquiv` identifies with a rational function on
-`E_Λ`. -/
+/-- The algebraic isogeny of {lean}`c` sends the coordinate $`x` of $`E_{\Lambda}'` to the function
+$`z \mapsto \mathcal{P}_{\Lambda}'(c z)`, which {name}`PeriodPair.functionFieldEquiv` identifies
+with a rational function on $`E_{\Lambda}`. -/
 theorem functionFieldEquiv_scalarFunctionFieldHom_genericX (c : ℂˣ)
     (h : ∀ z ∈ L.lattice, (c : ℂ) * z ∈ L'.lattice) :
     L.functionFieldEquiv (scalarFunctionFieldHom c h L'.weierstrassCurve.toAffine.genericX) =
@@ -387,8 +406,8 @@ theorem functionFieldEquiv_scalarFunctionFieldHom_genericX (c : ℂˣ)
   rw [functionFieldEquiv_scalarFunctionFieldHom, functionFieldEquiv_genericX,
     ← toMeromorphicFunction_weierstrassP, affineComap_zero_toMeromorphicFunction]
 
-/-- The algebraic isogeny of `c` sends the coordinate `y` of `E_Λ'` to the function
-`z ↦ ℘'_Λ'(c z) / 2`. -/
+/-- The algebraic isogeny of {lean}`c` sends the coordinate $`y` of $`E_{\Lambda}'` to the function
+$`z \mapsto \wp'_{\Lambda'}(c z) / 2`. -/
 theorem functionFieldEquiv_scalarFunctionFieldHom_genericY (c : ℂˣ)
     (h : ∀ z ∈ L.lattice, (c : ℂ) * z ∈ L'.lattice) :
     L.functionFieldEquiv (scalarFunctionFieldHom c h L'.weierstrassCurve.toAffine.genericY) =
@@ -396,9 +415,10 @@ theorem functionFieldEquiv_scalarFunctionFieldHom_genericY (c : ℂˣ)
   rw [functionFieldEquiv_scalarFunctionFieldHom, functionFieldEquiv_genericY, map_div₀,
     map_ofNat, ← toMeromorphicFunction_derivWeierstrassP, affineComap_zero_toMeromorphicFunction]
 
-/-- **The degree of the algebraic isogeny is the index**: the function field of `E_Λ` has degree
-`[Λ' : c Λ]` over the image of the function field of `E_Λ'`. This is the number of points in the
-kernel of the scalar map (`PeriodPair.natCard_ker_scalarPointHom`). -/
+/-- *The degree of the algebraic isogeny is the index*: the function field of $`E_{\Lambda}` has
+degree $`[\Lambda' : c \Lambda]` over the image of the function field of $`E_{\Lambda}'`. This is
+the number of points in the kernel of the scalar map
+({name}`PeriodPair.natCard_ker_scalarPointHom`). -/
 theorem finrank_fieldRange_scalarFunctionFieldHom (c : ℂˣ)
     (h : ∀ z ∈ L.lattice, (c : ℂ) * z ∈ L'.lattice) :
     Module.finrank (scalarFunctionFieldHom c h).fieldRange
@@ -416,7 +436,7 @@ theorem finrank_fieldRange_scalarFunctionFieldHom (c : ℂˣ)
     ((IntermediateField.intermediateFieldMap e _).trans
       (IntermediateField.equivOfEq hK)).toRingEquiv e.toRingEquiv (RingHom.ext fun _ ↦ rfl)
 
-/-- **The degree of the algebraic isogeny is the number of points in its kernel.** -/
+/-- *The degree of the algebraic isogeny is the number of points in its kernel.* -/
 theorem finrank_fieldRange_scalarFunctionFieldHom_eq_natCard_ker (c : ℂˣ)
     (h : ∀ z ∈ L.lattice, (c : ℂ) * z ∈ L'.lattice) :
     Module.finrank (scalarFunctionFieldHom c h).fieldRange

@@ -21,54 +21,65 @@ import TauCeti.Analysis.Analytic.Order
 import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.SpecialFunctions.Gamma.GaussSeries
 import TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Barnes `G`-function
+# The Barnes $`G`-function
 
-The Barnes `G`-function is the entire function of order two defined by the canonical Weierstrass
-product
-`G(z + 1) = (2π) ^ (z / 2) exp(-z(z + 1) / 2 - γ z² / 2)`
-`  * ∏' k, (1 + z / (k + 1)) ^ (k + 1) exp(-z + z² / (2(k + 1)))`,
-where `γ` is the Euler–Mascheroni constant. Away from the poles of `Complex.Gamma`, it satisfies
-the functional recurrence `G(z + 1) = Γ(z) G(z)` with `G(1) = 1`, interpolating the superfactorials
-`G(n + 2) = sf n = ∏_{k = 1}^n k!`.
+The Barnes $`G`-function is the entire function of order two defined by the canonical Weierstrass
+product $`G(z + 1) = (2\pi)^{z / 2} \exp(-z(z + 1) / 2 - \gamma z^2 / 2)`
+$`\cdot \prod_{k} (1 + z / (k + 1))^{k + 1} \exp(-z + z^2 / (2(k + 1)))`, where $`\gamma` is the
+Euler–Mascheroni constant. Away from the poles of {name}`Complex.Gamma`, it satisfies the functional
+recurrence $`G(z + 1) = \Gamma(z) G(z)` with $`G(1) = 1`, interpolating the superfactorials
+$`G(n + 2) = sf n = \prod_{k = 1}^n k!`.
 
-Each factor in the infinite product is the `(k + 1)`-th power of the genus-two Weierstrass
-elementary factor evaluated at `-z / (k + 1)`. On compact sets its deviation from `1` is
-`O(‖z‖³ / (k + 1)²)` for large `k`, making `barnesG` entire with zeros precisely at the
-nonpositive integers `-n` (`n : ℕ`) of exact multiplicity `n + 1`. Its logarithmic derivative is
-expressed in terms of `Complex.digamma`, and the cleared recurrence `(Γ z)⁻¹ * G(z + 1) = G(z)`
-holds as an identity of entire functions on all of `ℂ`.
+Each factor in the infinite product is the $`(k + 1)`-th power of the genus-two Weierstrass
+elementary factor evaluated at $`-z / (k + 1)`. On compact sets its deviation from $`1` is
+$`O(\|z\|^3 / (k + 1)^2)` for large $`k`, making {forward (full := TauCeti.barnesG)}`barnesG` entire
+with zeros precisely at the nonpositive integers $`-n` ($`n : \mathbb{N}`) of exact multiplicity
+$`n + 1`. Its logarithmic derivative is expressed in terms of {name}`Complex.digamma`, and the
+cleared recurrence $`\Gamma(z)^{-1} G(z + 1) = G(z)` holds as an identity of entire functions on all
+of $`\mathbb{C}`.
 
 ## Main definitions
 
-* `TauCeti.barnesG`: the Barnes `G`-function on `ℂ`, defined by its canonical Weierstrass product
-  (`TauCeti.barnesG_def`; `TauCeti.barnesG_add_one_eq_tprod` writes it at `w + 1`).
+* {forward}`TauCeti.barnesG`: the Barnes $`G`-function on $`\mathbb{C}`, defined by its canonical
+  Weierstrass product ({forward}`TauCeti.barnesG_def`; {forward}`TauCeti.barnesG_add_one_eq_tprod`
+  writes it at $`w + 1`).
 
 ## Main results
 
-* `TauCeti.hasProdUniformlyOn_barnesG_factor`, `TauCeti.hasProdLocallyUniformlyOn_barnesG_factor`:
-  uniform convergence of the canonical Weierstrass product on compact sets.
-* `TauCeti.differentiable_barnesG`, `TauCeti.analyticAt_barnesG`: `barnesG` is entire.
-* `TauCeti.barnesG_eq_zero_iff`, `TauCeti.analyticOrderAt_barnesG_neg_natCast`: `barnesG` vanishes
-  precisely at `-n` (`n : ℕ`), with analytic order `n + 1` at `-n`.
-* `TauCeti.logDeriv_barnesG_one`, `TauCeti.logDeriv_barnesG_add_one`: logarithmic derivative of
-  `barnesG` at `1` and away from the nonpositive integers.
-* `TauCeti.deriv_barnesG_one`, `TauCeti.hasDerivAt_barnesG_one`: `G'(1) = log(2π) / 2 - 1 / 2`.
-* `TauCeti.barnesG_one`, `TauCeti.barnesG_two`, `TauCeti.inv_Gamma_mul_barnesG_add_one`,
-  `TauCeti.barnesG_add_one`: normalization and the Gamma recurrence, both in pole-cleared entire
-  form on all of `ℂ` and in standard form for every nonzero `z : ℂ`.
-* `TauCeti.barnesG_natCast_add_two`, `TauCeti.barnesG_natCast_add_one`,
-  `TauCeti.barnesG_natCast_of_two_le`: superfactorial values at positive integers.
-* `TauCeti.barnesG_conj`, `TauCeti.barnesG_ofReal_im`, `TauCeti.barnesG_ofReal_re_pos`: Schwarz
-  reflection and strict positivity on `(0, ∞)`.
+* {forward}`TauCeti.hasProdUniformlyOn_barnesG_factor`,
+  {forward}`TauCeti.hasProdLocallyUniformlyOn_barnesG_factor`: uniform convergence of the canonical
+  Weierstrass product on compact sets.
+* {forward}`TauCeti.differentiable_barnesG`, {forward}`TauCeti.analyticAt_barnesG`:
+  {forward (full := TauCeti.barnesG)}`barnesG` is entire.
+* {forward}`TauCeti.barnesG_eq_zero_iff`, {forward}`TauCeti.analyticOrderAt_barnesG_neg_natCast`:
+  {forward (full := TauCeti.barnesG)}`barnesG` vanishes precisely at $`-n` ($`n : \mathbb{N}`), with
+  analytic order $`n + 1` at $`-n`.
+* {forward}`TauCeti.logDeriv_barnesG_one`, {forward}`TauCeti.logDeriv_barnesG_add_one`: logarithmic
+  derivative of {forward (full := TauCeti.barnesG)}`barnesG` at $`1` and away from the nonpositive
+  integers.
+* {forward}`TauCeti.deriv_barnesG_one`, {forward}`TauCeti.hasDerivAt_barnesG_one`:
+  $`G'(1) = \log(2\pi) / 2 - 1 / 2`.
+* {forward}`TauCeti.barnesG_one`, {forward}`TauCeti.barnesG_two`,
+  {forward}`TauCeti.inv_Gamma_mul_barnesG_add_one`, {forward}`TauCeti.barnesG_add_one`:
+  normalization and the Gamma recurrence, both in pole-cleared entire form on all of $`\mathbb{C}`
+  and in standard form for every nonzero $`z : \mathbb{C}`.
+* {forward}`TauCeti.barnesG_natCast_add_two`, {forward}`TauCeti.barnesG_natCast_add_one`,
+  {forward}`TauCeti.barnesG_natCast_of_two_le`: superfactorial values at positive integers.
+* {forward}`TauCeti.barnesG_conj`, {forward}`TauCeti.barnesG_ofReal_im`,
+  {forward}`TauCeti.barnesG_ofReal_re_pos`: Schwarz reflection and strict positivity on
+  $`(0, \infty)`.
 
 ## References
 
-* E. W. Barnes, *The theory of the G-function*, Quart. J. Pure Appl. Math. **31** (1900), 264–314.
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, 4th ed., §12.14.
+* E. W. Barnes, _The theory of the G-function_, Quart. J. Pure Appl. Math. *31* (1900), 264–314.
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, 4th ed., §12.14.
 * [NIST DLMF, §5.17](https://dlmf.nist.gov/5.17), equations 5.17.1–5.17.3.
-* V. S. Adamchik, *Contributions to the theory of the Barnes function*, arXiv:math/0308086,
+* V. S. Adamchik, _Contributions to the theory of the Barnes function_, arXiv:math/0308086,
   the canonical product (20) and Proposition 3.1.
 -/
 
@@ -81,14 +92,15 @@ namespace TauCeti
 
 /-! ### Definition and elementary factor estimates -/
 
-/-- The Barnes `G`-function, defined on `ℂ` by its canonical Weierstrass product around `z = 1`. -/
+/-- The Barnes $`G`-function, defined on $`\mathbb{C}` by its canonical Weierstrass product around
+$`z = 1`. -/
 noncomputable def barnesG (z : ℂ) : ℂ :=
   let w := z - 1
   (2 * Real.pi : ℂ) ^ (w / 2) *
     Complex.exp (-(w * (w + 1)) / 2 - Real.eulerMascheroniConstant * w ^ 2 / 2) *
     ∏' k : ℕ, (1 + w / (k + 1)) ^ (k + 1) * Complex.exp (-w + w ^ 2 / (2 * (k + 1)))
 
-/-- The defining canonical Weierstrass product for `barnesG`. -/
+/-- The defining canonical Weierstrass product for {name}`barnesG`. -/
 theorem barnesG_def (z : ℂ) :
     barnesG z =
       let w := z - 1
@@ -97,7 +109,7 @@ theorem barnesG_def (z : ℂ) :
         ∏' k : ℕ, (1 + w / (k + 1)) ^ (k + 1) * Complex.exp (-w + w ^ 2 / (2 * (k + 1))) :=
   (rfl)
 
-/-- The canonical Weierstrass product of `barnesG`, written at `w + 1` (DLMF 5.17.3). -/
+/-- The canonical Weierstrass product of {name}`barnesG`, written at $`w + 1` (DLMF 5.17.3). -/
 theorem barnesG_add_one_eq_tprod (w : ℂ) :
     barnesG (w + 1) = (2 * Real.pi : ℂ) ^ (w / 2) *
       Complex.exp (-(w * (w + 1)) / 2 - Real.eulerMascheroniConstant * w ^ 2 / 2) *
@@ -231,8 +243,8 @@ private theorem exists_summable_norm_barnesFactor_sub_one_le {K : Set ℂ} (hK :
 
 /-! ### Uniform convergence of the canonical product and entireness -/
 
-/-- The infinite product in the canonical Weierstrass representation of `barnesG (w + 1)` converges
-uniformly on every compact subset of `ℂ`. -/
+/-- The infinite product in the canonical Weierstrass representation of
+{forward_lean}`barnesG (w + 1)` converges uniformly on every compact subset of $`\mathbb{C}`. -/
 theorem hasProdUniformlyOn_barnesG_factor {K : Set ℂ} (hK : IsCompact K) :
     HasProdUniformlyOn
       (fun (k : ℕ) (w : ℂ) ↦
@@ -248,8 +260,8 @@ theorem hasProdUniformlyOn_barnesG_factor {K : Set ℂ} (hK : IsCompact K) :
   simpa only [barnesFactor, ← add_sub_assoc, add_sub_cancel_left] using
     Summable.hasProdUniformlyOn_one_add hK hu hbound hcts
 
-/-- The infinite product in the canonical Weierstrass representation of `barnesG (w + 1)` converges
-locally uniformly on the whole complex plane. -/
+/-- The infinite product in the canonical Weierstrass representation of
+{forward_lean}`barnesG (w + 1)` converges locally uniformly on the whole complex plane. -/
 theorem hasProdLocallyUniformlyOn_barnesG_factor :
     HasProdLocallyUniformlyOn
       (fun (k : ℕ) (w : ℂ) ↦
@@ -284,30 +296,30 @@ private theorem differentiable_tprod_barnesFactor :
   unfold barnesFactor
   fun_prop
 
-/-- The Barnes `G`-function is complex differentiable on the whole plane (entire). -/
+/-- The Barnes $`G`-function is complex differentiable on the whole plane (entire). -/
 @[fun_prop]
 theorem differentiable_barnesG : Differentiable ℂ barnesG := by
   rw [funext barnesG_eq_prefactor_mul_tprod]
   exact (differentiable_barnesPrefactor.comp (differentiable_id.sub_const 1)).mul
     (differentiable_tprod_barnesFactor.comp (differentiable_id.sub_const 1))
 
-/-- The Barnes `G`-function is analytic at every complex point. -/
+/-- The Barnes $`G`-function is analytic at every complex point. -/
 @[fun_prop]
 theorem analyticAt_barnesG (z : ℂ) : AnalyticAt ℂ barnesG z :=
   differentiable_barnesG.analyticAt z
 
-/-- The Barnes `G`-function is analytic on every open neighborhood in `ℂ`. -/
+/-- The Barnes $`G`-function is analytic on every open neighborhood in $`\mathbb{C}`. -/
 theorem analyticOnNhd_barnesG : AnalyticOnNhd ℂ barnesG Set.univ :=
   fun z _ ↦ analyticAt_barnesG z
 
-/-- The Barnes `G`-function is continuous everywhere on `ℂ`. -/
+/-- The Barnes $`G`-function is continuous everywhere on $`\mathbb{C}`. -/
 @[fun_prop]
 theorem continuous_barnesG : Continuous barnesG :=
   differentiable_barnesG.continuous
 
-/-! ### Normalization at `1` and zero divisor -/
+/-! ### Normalization at $`1` and zero divisor -/
 
-/-- The Barnes `G`-function is normalized to `1` at `z = 1`. -/
+/-- The Barnes $`G`-function is normalized to $`1` at $`z = 1`. -/
 @[simp]
 theorem barnesG_one : barnesG 1 = 1 := by
   simp [barnesG_def]
@@ -349,7 +361,7 @@ private theorem tprod_barnesFactor_eq_zero_iff (w : ℂ) :
   · rintro ⟨k, rfl⟩
     exact tprod_of_exists_eq_zero ⟨k, barnesFactor_eq_zero_iff.mpr rfl⟩
 
-/-- The Barnes `G`-function vanishes precisely at the nonpositive integers. -/
+/-- The Barnes $`G`-function vanishes precisely at the nonpositive integers. -/
 theorem barnesG_eq_zero_iff {z : ℂ} :
     barnesG z = 0 ↔ ∃ n : ℕ, z = -(n : ℂ) := by
   rw [barnesG_eq_prefactor_mul_tprod, mul_eq_zero, or_iff_right (barnesPrefactor_ne_zero _),
@@ -360,28 +372,30 @@ theorem barnesG_eq_zero_iff {z : ℂ} :
   · rintro ⟨n, rfl⟩
     exact ⟨n, by ring⟩
 
-/-- The Barnes `G`-function vanishes at every nonpositive integer `-n`. -/
+/-- The Barnes $`G`-function vanishes at every nonpositive integer $`-n`. -/
 @[simp]
 theorem barnesG_neg_natCast (n : ℕ) : barnesG (-(n : ℂ)) = 0 :=
   barnesG_eq_zero_iff.mpr ⟨n, rfl⟩
 
-/-- The Barnes `G`-function vanishes at the origin. -/
+/-- The Barnes $`G`-function vanishes at the origin. -/
 @[simp]
 theorem barnesG_zero : barnesG 0 = 0 := by
   simpa using barnesG_neg_natCast 0
 
-/-- Away from the nonpositive integers, `barnesG` is nonzero. -/
+/-- Away from the nonpositive integers, {name}`barnesG` is nonzero. -/
 theorem barnesG_ne_zero {z : ℂ} (hz : ∀ n : ℕ, z ≠ -(n : ℂ)) : barnesG z ≠ 0 := by
   intro h
   rcases barnesG_eq_zero_iff.mp h with ⟨n, rfl⟩
   exact hz n rfl
 
-/-- On the slit plane `ℂ \ (-∞, 0]`, `barnesG` is everywhere nonzero. -/
+/-- On the slit plane $`\mathbb{C} \setminus (-\infty, 0]`, {name}`barnesG` is everywhere nonzero.
+-/
 theorem barnesG_ne_zero_of_mem_slitPlane {z : ℂ} (hz : z ∈ Complex.slitPlane) :
     barnesG z ≠ 0 :=
   barnesG_ne_zero (ne_neg_natCast_of_mem_slitPlane hz)
 
-/-- On the open right half-plane `Re z > 0`, `barnesG` is everywhere nonzero. -/
+/-- On the open right half-plane $`\operatorname{Re} z > 0`, {name}`barnesG` is everywhere nonzero.
+-/
 theorem barnesG_ne_zero_of_re_pos {z : ℂ} (hz : 0 < z.re) : barnesG z ≠ 0 :=
   barnesG_ne_zero_of_mem_slitPlane (Complex.mem_slitPlane_iff.mpr (Or.inl hz))
 
@@ -418,7 +432,8 @@ private theorem analyticOrderAt_barnesFactor_root (n : ℕ) :
         fun z : ℂ ↦ Complex.exp (-(z - 1) + (z - 1) ^ 2 / (2 * ((n : ℂ) + 1))) := rfl
   rw [hfac_eq, hmul, hpow, hexp_ord, add_zero]
 
-/-- At each nonpositive integer `-n` (`n : ℕ`), `barnesG` has a zero of exact order `n + 1`. -/
+/-- At each nonpositive integer $`-n` ($`n : \mathbb{N}`), {name}`barnesG` has a zero of exact order
+$`n + 1`. -/
 theorem analyticOrderAt_barnesG_neg_natCast (n : ℕ) :
     analyticOrderAt barnesG (-(n : ℂ)) = n + 1 := by
   let S : Set ℕ := ({n} : Finset ℕ)
@@ -466,7 +481,7 @@ theorem analyticOrderAt_barnesG_neg_natCast (n : ℕ) :
     htail_an.analyticOrderAt_eq_zero.mpr htail_ne,
     analyticOrderAt_barnesFactor_root n, zero_add, add_zero]
 
-/-- The zero of `barnesG` at `0` is simple. -/
+/-- The zero of {name}`barnesG` at $`0` is simple. -/
 theorem analyticOrderAt_barnesG_zero : analyticOrderAt barnesG 0 = 1 := by
   simpa using analyticOrderAt_barnesG_neg_natCast 0
 
@@ -547,8 +562,8 @@ private theorem logDeriv_barnesG_comp_add_one (z : ℂ) :
     logDeriv (fun w ↦ barnesG (w + 1)) z = logDeriv barnesG (z + 1) := by
   rw [logDeriv_apply, logDeriv_apply, deriv_comp_add_const]
 
-/-- Logarithmic derivative of `barnesG` at `z + 1` away from the negative integers `-(n + 1)`;
-this formula holds at `z = 0` as well as at every non-integer complex point. -/
+/-- Logarithmic derivative of {name}`barnesG` at $`z + 1` away from the negative integers
+$`-(n + 1)`; this formula holds at $`z = 0` as well as at every non-integer complex point. -/
 theorem logDeriv_barnesG_add_one_of_ne_neg_succ {z : ℂ}
     (hz : ∀ n : ℕ, z ≠ -((n : ℂ) + 1)) :
     logDeriv barnesG (z + 1) =
@@ -585,28 +600,29 @@ theorem logDeriv_barnesG_add_one_of_ne_neg_succ {z : ℂ}
     logDeriv_barnesPrefactor, htprod_ld, htsum_val]
   ring
 
-/-- The logarithmic derivative of `barnesG` at `1` is `log(2π) / 2 - 1 / 2`. -/
+/-- The logarithmic derivative of {name}`barnesG` at $`1` is $`\log(2\pi) / 2 - 1 / 2`. -/
 theorem logDeriv_barnesG_one :
     logDeriv barnesG 1 = (Real.log (2 * Real.pi) : ℂ) / 2 - 1 / 2 := by
   have hz0 : ∀ n : ℕ, (0 : ℂ) ≠ -((n : ℂ) + 1) := fun n h ↦
     Nat.cast_add_one_ne_zero n (by linear_combination h)
   simpa using logDeriv_barnesG_add_one_of_ne_neg_succ hz0
 
-/-- The derivative of `barnesG` at `1` is `log(2π) / 2 - 1 / 2`. -/
+/-- The derivative of {name}`barnesG` at $`1` is $`\log(2\pi) / 2 - 1 / 2`. -/
 theorem deriv_barnesG_one :
     deriv barnesG 1 = (Real.log (2 * Real.pi) : ℂ) / 2 - 1 / 2 := by
   have h := logDeriv_barnesG_one
   rwa [logDeriv_apply, barnesG_one, div_one] at h
 
-/-- `barnesG` has derivative `log(2π) / 2 - 1 / 2` at `1`. The formula of
-`logDeriv_barnesG_add_one` excludes `z = 0`: there `z * Complex.digamma z` is `0` for Mathlib's
-totalized `digamma`, not its limit `-1`, and the formula would give `log(2π) / 2 + 1 / 2`. -/
+/-- {name}`barnesG` has derivative $`\log(2\pi) / 2 - 1 / 2` at $`1`. The formula of
+{forward}`logDeriv_barnesG_add_one` excludes $`z = 0`: there {forward_lean}`z * Complex.digamma z`
+is $`0` for Mathlib's totalized {name}`digamma`, not its limit $`-1`, and the formula would give
+$`\log(2\pi) / 2 + 1 / 2`. -/
 theorem hasDerivAt_barnesG_one :
     HasDerivAt barnesG ((Real.log (2 * Real.pi) : ℂ) / 2 - 1 / 2) 1 :=
   deriv_barnesG_one ▸ (differentiable_barnesG 1).hasDerivAt
 
-/-- Away from the nonpositive integers, `logDeriv barnesG (z + 1)` equals
-`log(2π) / 2 + 1 / 2 - z + z * digamma z`. -/
+/-- Away from the nonpositive integers, {lean}`logDeriv barnesG (z + 1)` equals
+$`\log(2\pi) / 2 + 1 / 2 - z + z \cdot \operatorname{digamma}(z)`. -/
 theorem logDeriv_barnesG_add_one {z : ℂ} (hz : ∀ n : ℕ, z ≠ -(n : ℂ)) :
     logDeriv barnesG (z + 1) =
       (Real.log (2 * Real.pi) : ℂ) / 2 + 1 / 2 - z + z * Complex.digamma z := by
@@ -617,7 +633,7 @@ theorem logDeriv_barnesG_add_one {z : ℂ} (hz : ∀ n : ℕ, z ≠ -(n : ℂ)) 
     Complex.digamma_apply_add_one z hz, mul_add, mul_inv_cancel₀ hz0]
   ring
 
-/-! ### Evaluation at `2`, the Gamma recurrence, and superfactorial values -/
+/-! ### Evaluation at $`2`, the Gamma recurrence, and superfactorial values -/
 
 private theorem barnesPrefactor_one_mul_prod_barnesFactor (N : ℕ) :
     barnesPrefactor 1 * (∏ k ∈ Finset.range N, barnesFactor 1 k) =
@@ -667,7 +683,7 @@ private theorem barnesPrefactor_one_mul_prod_barnesFactor (N : ℕ) :
   push_cast
   ring
 
-/-- The Barnes `G`-function takes the value `1` at `z = 2`. -/
+/-- The Barnes $`G`-function takes the value $`1` at $`z = 2`. -/
 @[simp]
 theorem barnesG_two : barnesG 2 = 1 := by
   have hlu : HasProdLocallyUniformlyOn (fun k w ↦ barnesFactor w k)
@@ -751,8 +767,8 @@ private theorem inv_Gamma_mul_barnesG_add_one_of_re_pos {z : ℂ} (hz : 0 < z.re
   rw [div_eq_one_iff_eq (mul_ne_zero hΓ_ne hGz_ne)] at hQz
   rw [hQz, inv_mul_cancel_left₀ hΓ_ne]
 
-/-- Pole-cleared entire form of the Gamma recurrence, valid for every complex number `z`:
-`(Γ z)⁻¹ * G(z + 1) = G(z)`. -/
+/-- Pole-cleared entire form of the Gamma recurrence, valid for every complex number {lean}`z`:
+$`\Gamma(z)^{-1} G(z + 1) = G(z)`. -/
 theorem inv_Gamma_mul_barnesG_add_one (z : ℂ) :
     (Complex.Gamma z)⁻¹ * barnesG (z + 1) = barnesG z := by
   let F : ℂ → ℂ := fun w ↦ (Complex.Gamma w)⁻¹ * barnesG (w + 1)
@@ -765,8 +781,8 @@ theorem inv_Gamma_mul_barnesG_add_one (z : ℂ) :
   exact hF_an.eqOn_of_preconnected_of_eventuallyEq analyticOnNhd_barnesG
     isPreconnected_univ (mem_univ (1 : ℂ)) hev (mem_univ z)
 
-/-- **Gamma recurrence for the Barnes `G`-function**: for every nonzero complex number `z`,
-`barnesG (z + 1) = Complex.Gamma z * barnesG z`. At negative integers both sides vanish. -/
+/-- *Gamma recurrence for the Barnes $`G`-function*: for every nonzero complex number {lean}`z`,
+{lean}`barnesG (z + 1) = Complex.Gamma z * barnesG z`. At negative integers both sides vanish. -/
 theorem barnesG_add_one {z : ℂ} (hz : z ≠ 0) :
     barnesG (z + 1) = Complex.Gamma z * barnesG z := by
   by_cases hneg : ∃ n : ℕ, z = -(n : ℂ)
@@ -777,8 +793,8 @@ theorem barnesG_add_one {z : ℂ} (hz : z ≠ 0) :
   · have hΓ : Complex.Gamma z ≠ 0 := Complex.Gamma_ne_zero (not_exists.mp hneg)
     rw [← inv_Gamma_mul_barnesG_add_one z, mul_inv_cancel_left₀ hΓ]
 
-/-- Iterated Gamma recurrence for `barnesG` along natural shifts `n` avoiding `0` at every
-intermediate argument `z + j` (`j < n`). -/
+/-- Iterated Gamma recurrence for {name}`barnesG` along natural shifts {lean}`n` avoiding $`0` at
+every intermediate argument $`z + j` ($`j < n`). -/
 theorem barnesG_add_natCast {z : ℂ} {n : ℕ} (hz : ∀ j ∈ Finset.range n, z + j ≠ 0) :
     barnesG (z + n) = (∏ j ∈ Finset.range n, Complex.Gamma (z + j)) * barnesG z := by
   induction n with
@@ -791,7 +807,8 @@ theorem barnesG_add_natCast {z : ℂ} {n : ℕ} (hz : ∀ j ∈ Finset.range n, 
       Finset.prod_range_succ]
     ring
 
-/-- **Superfactorial values**: for every `n : ℕ`, `barnesG (n + 1) = ∏ k ∈ range n, k!`. -/
+/-- *Superfactorial values*: for every $`n : \mathbb{N}`,
+{lean}`barnesG (n + 1) = ∏ k ∈ Finset.range n, (k ! : ℂ)`. -/
 theorem barnesG_natCast_add_one (n : ℕ) :
     barnesG (n + 1) = ∏ k ∈ Finset.range n, (k ! : ℂ) := by
   induction n with
@@ -801,13 +818,14 @@ theorem barnesG_natCast_add_one (n : ℕ) :
       Complex.Gamma_nat_eq_factorial]
     ring
 
-/-- For every `n : ℕ`, `barnesG (n + 2)` equals the superfactorial `Nat.superFactorial n`. -/
+/-- For every $`n : \mathbb{N}`, {lean}`barnesG (n + 2)` equals the superfactorial
+{lean}`Nat.superFactorial n`. -/
 theorem barnesG_natCast_add_two (n : ℕ) :
     barnesG (n + 2) = (Nat.superFactorial n : ℂ) := by
   have hcast : (n : ℂ) + 2 = ((n + 1 : ℕ) : ℂ) + 1 := by push_cast; ring
   rw [hcast, barnesG_natCast_add_one (n + 1), ← Nat.cast_prod, Nat.prod_range_succ_factorial]
 
-/-- For every integer `n ≥ 2`, `barnesG n = ∏_{k = 1}^{n - 2} k!`. -/
+/-- For every integer $`n \ge 2`, $`\operatorname{barnesG}(n) = \prod_{k = 1}^{n - 2} k!`. -/
 theorem barnesG_natCast_of_two_le {n : ℕ} (hn : 2 ≤ n) :
     barnesG n = ∏ k ∈ Finset.Icc 1 (n - 2), (k ! : ℂ) := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hn
@@ -815,14 +833,14 @@ theorem barnesG_natCast_of_two_le {n : ℕ} (hn : 2 ≤ n) :
   rw [hcast, barnesG_natCast_add_two, Nat.add_sub_cancel_left, ← Nat.cast_prod,
     Nat.prod_Icc_factorial]
 
-/-- At `z = 3`, `barnesG 3 = 1`. -/
+/-- At $`z = 3`, {lean}`barnesG 3 = 1`. -/
 @[simp]
 theorem barnesG_three : barnesG 3 = 1 := by
   have h := barnesG_natCast_add_two 1
   norm_num at h ⊢
   exact h
 
-/-- At `z = 4`, `barnesG 4 = 2`. -/
+/-- At $`z = 4`, {lean}`barnesG 4 = 2`. -/
 @[simp]
 theorem barnesG_four : barnesG 4 = 2 := by
   have h := barnesG_natCast_add_two 2
@@ -844,7 +862,8 @@ private theorem barnesFactor_conj (w : ℂ) (k : ℕ) :
   · simp
   · simp [_root_.map_ofNat]
 
-/-- Schwarz reflection for the Barnes `G`-function: `G(conj z) = conj (G z)`. -/
+/-- Schwarz reflection for the Barnes $`G`-function:
+$`G(\operatorname{conj}(z)) = \operatorname{conj}(G(z))`. -/
 theorem barnesG_conj (z : ℂ) :
     barnesG (starRingEnd ℂ z) = starRingEnd ℂ (barnesG z) := by
   rw [barnesG_eq_prefactor_mul_tprod, barnesG_eq_prefactor_mul_tprod]
@@ -861,18 +880,18 @@ theorem barnesG_conj (z : ℂ) :
   simp_rw [← barnesFactor_conj] at hp_conj
   exact hp_conj.tprod_eq
 
-/-- On the real axis, `barnesG` has zero imaginary part. -/
+/-- On the real axis, {name}`barnesG` has zero imaginary part. -/
 @[simp]
 theorem barnesG_ofReal_im (x : ℝ) : (barnesG (x : ℂ)).im = 0 :=
   Complex.conj_eq_iff_im.mp (by simpa using (barnesG_conj (x : ℂ)).symm)
 
-/-- At every real argument `x`, `barnesG x` equals the coercion of its real part. -/
+/-- At every real argument {lean}`x`, {lean}`barnesG x` equals the coercion of its real part. -/
 theorem barnesG_ofReal_eq_re (x : ℝ) : barnesG (x : ℂ) = ((barnesG (x : ℂ)).re : ℂ) := by
   apply Complex.ext
   · simp
   · simp [barnesG_ofReal_im]
 
-/-- On the positive real axis `x > 0`, `barnesG x` has strictly positive real part. -/
+/-- On the positive real axis $`x > 0`, {lean}`barnesG x` has strictly positive real part. -/
 theorem barnesG_ofReal_re_pos {x : ℝ} (hx : 0 < x) : 0 < (barnesG (x : ℂ)).re := by
   by_contra! hle
   have hcont : ContinuousOn (fun t : ℝ ↦ (barnesG (t : ℂ)).re) (Ioi 0) :=

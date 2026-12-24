@@ -7,19 +7,25 @@ module
 
 public import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.Complex.ExponentialBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Certified bounds for `e^{-π √m}`
+# Certified bounds for $`e^{-\pi \sqrt{m}}`
 
-The nome `|q| = e^{-2π Im τ}` at a CM point with `Im τ = √m / 2` is `e^{-π √m}`. This file turns
-rational bounds on `√m` into rational bounds on `e^{-π √m}`, using the certified decimal
-enclosures of `π` and `e` and a partial sum of the exponential series. The hypotheses are exact
-rational inequalities, so `norm_num` discharges them for concrete `m`.
+The nome $`|q| = e^{-2\pi \operatorname{Im} \tau}` at a CM point with
+$`\operatorname{Im} \tau = \sqrt{m} / 2` is $`e^{-\pi \sqrt{m}}`. This file turns rational bounds on
+$`\sqrt{m}` into rational bounds on $`e^{-\pi \sqrt{m}}`, using the certified decimal enclosures of
+$`\pi` and $`e` and a partial sum of the exponential series. The hypotheses are exact rational
+inequalities, so {name}`norm_num` discharges them for concrete $`m`.
 
 ## Main results
 
-* `TauCeti.exp_neg_pi_mul_sqrt_le`: an upper bound for `e^{-π √m}` from a lower bound `s ≤ √m`.
-* `TauCeti.le_exp_neg_pi_mul_sqrt`: a lower bound for `e^{-π √m}` from an upper bound `√m ≤ s`.
+* {forward}`TauCeti.exp_neg_pi_mul_sqrt_le`: an upper bound for $`e^{-\pi \sqrt{m}}` from a lower
+  bound $`s \le \sqrt{m}`.
+* {forward}`TauCeti.le_exp_neg_pi_mul_sqrt`: a lower bound for $`e^{-\pi \sqrt{m}}` from an upper
+  bound $`\sqrt{m} \le s`.
 -/
 
 public section
@@ -28,7 +34,8 @@ open scoped Real
 
 namespace TauCeti
 
-/-- `e^{-x} ≤ (e₋ᵏ ∑_{i < 6} cⁱ / i!)⁻¹` for `k + c ≤ x` and `c ≥ 0`, with `e₋ = 2.7182818283`. -/
+/-- $`e^{-x} \le (e_-^k \sum_{i < 6} c^i / i!)^{-1}` for $`k + c \le x` and $`c \ge 0`, with
+$`e_- = 2.7182818283`. -/
 private theorem exp_neg_le_of_le {x c : ℝ} (k : ℕ) (hc : 0 ≤ c) (hx : k + c ≤ x) :
     Real.exp (-x) ≤ (2.7182818283 ^ k * ∑ i ∈ Finset.range 6, c ^ i / i.factorial)⁻¹ := by
   have hS : 0 < ∑ i ∈ Finset.range 6, c ^ i / i.factorial := by
@@ -40,7 +47,8 @@ private theorem exp_neg_le_of_le {x c : ℝ} (k : ℕ) (hc : 0 ≤ c) (hx : k + 
     _ ≤ _ := inv_anti₀ (by positivity) (mul_le_mul (pow_le_pow_left₀ (by norm_num)
       Real.exp_one_gt_d9.le k) (Real.sum_le_exp_of_nonneg hc 6) hS.le (by positivity))
 
-/-- `(∑_{i < 6} dⁱ / i!) / e₊ᵏ ≤ e^{-x}` for `x ≤ k - d` and `d ≥ 0`, with `e₊ = 2.7182818286`. -/
+/-- $`(\sum_{i < 6} d^i / i!) / e_+^k \le e^{-x}` for $`x \le k - d` and $`d \ge 0`, with
+$`e_+ = 2.7182818286`. -/
 private theorem le_exp_neg_of_le {x d : ℝ} (k : ℕ) (hd : 0 ≤ d) (hx : x ≤ k - d) :
     (∑ i ∈ Finset.range 6, d ^ i / i.factorial) / 2.7182818286 ^ k ≤ Real.exp (-x) := by
   calc (∑ i ∈ Finset.range 6, d ^ i / i.factorial) / 2.7182818286 ^ k
@@ -53,8 +61,9 @@ private theorem le_exp_neg_of_le {x d : ℝ} (k : ℕ) (hd : 0 ≤ d) (hx : x �
       ring_nf
     _ ≤ Real.exp (-x) := Real.exp_le_exp.2 (by linarith)
 
-/-- An upper bound for `e^{-π √m}` from a lower bound `s ≤ √m`: if `k + c ≤ 3.141592 s`, then
-`e^{-π √m} ≤ (e₋ᵏ ∑_{i < 6} cⁱ / i!)⁻¹` with `e₋ = 2.7182818283`. -/
+/-- An upper bound for $`e^{-\pi \sqrt{m}}` from a lower bound $`s \le \sqrt{m}`: if
+$`k + c \le 3.141592 s`, then $`e^{-\pi \sqrt{m}} \le (e_-^k \sum_{i < 6} c^i / i!)^{-1}` with
+$`e_- = 2.7182818283`. -/
 theorem exp_neg_pi_mul_sqrt_le {m s c α : ℝ} (k : ℕ) (hs₀ : 0 ≤ s) (hs : s ^ 2 ≤ m)
     (hc : 0 ≤ c) (hk : k + c ≤ 3.141592 * s)
     (hα : (2.7182818283 ^ k * ∑ i ∈ Finset.range 6, c ^ i / i.factorial)⁻¹ ≤ α) :
@@ -63,8 +72,9 @@ theorem exp_neg_pi_mul_sqrt_le {m s c α : ℝ} (k : ℕ) (hs₀ : 0 ≤ s) (hs 
   have h₂ : 3.141592 * s ≤ π * √m := mul_le_mul Real.pi_gt_d6.le h₁ hs₀ Real.pi_pos.le
   exact (exp_neg_le_of_le k hc (hk.trans h₂)).trans hα
 
-/-- A lower bound for `e^{-π √m}` from an upper bound `√m ≤ s`: if `3.141593 s ≤ k - d`, then
-`(∑_{i < 6} dⁱ / i!) / e₊ᵏ ≤ e^{-π √m}` with `e₊ = 2.7182818286`. -/
+/-- A lower bound for $`e^{-\pi \sqrt{m}}` from an upper bound $`\sqrt{m} \le s`: if
+$`3.141593 s \le k - d`, then $`(\sum_{i < 6} d^i / i!) / e_+^k \le e^{-\pi \sqrt{m}}` with
+$`e_+ = 2.7182818286`. -/
 theorem le_exp_neg_pi_mul_sqrt {m s d β : ℝ} (k : ℕ) (hs₀ : 0 ≤ s) (hs : m ≤ s ^ 2)
     (hd : 0 ≤ d) (hk : 3.141593 * s ≤ k - d)
     (hβ : β ≤ (∑ i ∈ Finset.range 6, d ^ i / i.factorial) / 2.7182818286 ^ k) :

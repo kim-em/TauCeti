@@ -12,16 +12,19 @@ import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 import TauCeti.Analysis.Complex.SlitPlane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint holomorphy of Carlson's first integral
 
-Carlson's `R_F` is jointly analytic when its three nodes lie in the complex slit plane.
+Carlson's $`R_F` is jointly analytic when its three nodes lie in the complex slit plane.
 Consequently, analytic node functions may be substituted simultaneously. This allows the
 identity principle to be applied to transformations whose three output nodes vary together,
-such as Carlson duplication. For differentiable nodes, `y ↦ R_F(f y, g y, h y)` has the
-derivative given by the chain rule `HasDerivAt.carlsonRF`, the sum of the three partial
-derivatives `-R_D / 6` (DLMF 19.18.1).
+such as Carlson duplication. For differentiable nodes, $`y \mapsto R_F(f y, g y, h y)` has the
+derivative given by the chain rule {forward}`HasDerivAt.carlsonRF`, the sum of the three partial
+derivatives $`-R_D / 6` (DLMF 19.18.1).
 
 Local uniform bounds for the three inverse square roots give continuity by dominated
 convergence. Osgood's lemma then combines continuity with the existing partial derivatives.
@@ -29,7 +32,7 @@ convergence. Osgood's lemma then combines continuity with the existing partial d
 ## References
 
 * NIST DLMF §§19.16 and 19.26.
-* B. C. Carlson, *Computing elliptic integrals by duplication*, Numer. Math. 33 (1979), 1–16.
+* B. C. Carlson, _Computing elliptic integrals by duplication_, Numer. Math. 33 (1979), 1–16.
 -/
 
 public section
@@ -131,10 +134,11 @@ theorem AnalyticAt.carlsonRF {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ
     · exact hgp
     · exact hhp)).comp (f := fun q => ![f q, g q, h q]) ha
 
-/-- **Chain rule for Carlson's first integral.** If three functions have derivatives `f'`, `g'`,
-`h'` at `x` and take values in the slit plane there, then `y ↦ R_F(f y, g y, h y)` has
-derivative `-(f' R_D(g, h, f) + g' R_D(f, h, g) + h' R_D(f, g, h)) / 6` at `x`, the sum of the
-three partial derivatives of `R_F` (DLMF 19.18.1). -/
+/-- *Chain rule for Carlson's first integral.* If three functions have derivatives {lean}`f'`,
+{lean}`g'`, {lean}`h'` at {lean}`x` and take values in the slit plane there, then
+$`y \mapsto R_F(f y, g y, h y)` has derivative
+$`-(f' R_D(g, h, f) + g' R_D(f, h, g) + h' R_D(f, g, h)) / 6` at {lean}`x`, the sum of the three
+partial derivatives of $`R_F` (DLMF 19.18.1). -/
 theorem HasDerivAt.carlsonRF {f g h : ℂ → ℂ} {f' g' h' x : ℂ} (hf : HasDerivAt f f' x)
     (hg : HasDerivAt g g' x) (hh : HasDerivAt h h' x) (hfx : f x ∈ Complex.slitPlane)
     (hgx : g x ∈ Complex.slitPlane) (hhx : h x ∈ Complex.slitPlane) :

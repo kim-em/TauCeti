@@ -15,59 +15,66 @@ import TauCeti.Analysis.Contour.Residue.Cycle
 import TauCeti.Analysis.Contour.Winding.StarConvex
 import TauCeti.Analysis.Green.Polygonal.Geometry
 import TauCeti.LinearAlgebra.Complex.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary of a period parallelogram as a contour
 
-For a period pair `L = (ω₁, ω₂)` and a corner `a`, the closed polygon
-`PeriodPair.parallelogramPolygon L a` runs through the corners `a`, `a + ω₁`, `a + ω₁ + ω₂`,
-`a + ω₂` of the period parallelogram `L.periodParallelogram a`. Its boundary is the topological
-frontier of the parallelogram, and its contour cycle is the contour along which the residue
-theorem is applied to elliptic functions (Whittaker–Watson, *A Course of Modern Analysis*,
-§20.12; Lang, *Elliptic Functions*, Chapter 1, §1; Freitag–Busam, *Complex Analysis*, V.1).
+For a period pair $`L = (\omega_1, \omega_2)` and a corner $`a`, the closed polygon
+{forward_lean}`PeriodPair.parallelogramPolygon L a` runs through the corners $`a`, $`a + \omega_1`,
+$`a + \omega_1 + \omega_2`, $`a + \omega_2` of the period parallelogram
+{forward_lean (ns := PeriodPair)}`PeriodPair.periodParallelogram L a`. Its boundary is the
+topological frontier of the parallelogram, and its contour cycle is the contour along which the
+residue theorem is applied to elliptic functions (Whittaker–Watson, _A Course of Modern Analysis_,
+§20.12; Lang, _Elliptic Functions_, Chapter 1, §1; Freitag–Busam, _Complex Analysis_, V.1).
 
 The cycle winds once around every interior point of the parallelogram, positively when
-`Im(ω₂ / ω₁) > 0` and negatively otherwise, and not at all around points outside its closure. The
-integrals along opposite edges combine into integrals of the changes `g(z + ω₁) - g(z)` and
-`g(z + ω₂) - g(z)` across them; these vanish for a function with `ω₁` and `ω₂` as periods, so
-such a function, if continuous on the boundary, has contour integral `0`. Combined with the residue
-theorem for null-homologous cycles, this is the computation behind Liouville's second theorem.
+$`\operatorname{Im}(\omega_2 / \omega_1) > 0` and negatively otherwise, and not at all around points
+outside its closure. The integrals along opposite edges combine into integrals of the changes
+$`g(z + \omega_1) - g(z)` and $`g(z + \omega_2) - g(z)` across them; these vanish for a function
+with $`\omega_1` and $`\omega_2` as periods, so such a function, if continuous on the boundary, has
+contour integral $`0`. Combined with the residue theorem for null-homologous cycles, this is the
+computation behind Liouville's second theorem.
 
 The interior winding number is computed as for the rectangles of
-`TauCeti.Contour.windingNumber_rectBoundary_eq_one`: an interior point lies strictly on the same
-side of each edge, on the left when `Im(ω₂ / ω₁) > 0` and on the right otherwise, so the
-quadrilateral winds once around it
-(`Polygon.windingNumber_contourCycle_eq_one_of_forall_triangleDet_pos` and
-`Polygon.windingNumber_contourCycle_eq_neg_one_of_forall_triangleDet_neg`).
+{name (scope := "TauCeti.Analysis.Contour.Winding.Number.Rectangle")}`TauCeti.Contour.windingNumber_rectBoundary_eq_one`:
+an interior point lies strictly on the same side of each edge, on the left when
+$`\operatorname{Im}(\omega_2 / \omega_1) > 0` and on the right otherwise, so the quadrilateral winds
+once around it ({name}`Polygon.windingNumber_contourCycle_eq_one_of_forall_triangleDet_pos` and
+{name}`Polygon.windingNumber_contourCycle_eq_neg_one_of_forall_triangleDet_neg`).
 
 ## Main definitions
 
-* `PeriodPair.parallelogramPolygon L a`: the polygon with vertices `a`, `a + ω₁`, `a + ω₁ + ω₂`,
-  `a + ω₂`.
+* {forward_lean}`PeriodPair.parallelogramPolygon L a`: the polygon with vertices $`a`,
+  $`a + \omega_1`, $`a + \omega_1 + \omega_2`, $`a + \omega_2`.
 
 ## Main results
 
-* `PeriodPair.interior_periodParallelogram`, `PeriodPair.closure_periodParallelogram`: the
-  interior and the closure of the parallelogram, in the coordinates of the basis `(ω₁, ω₂)`.
-* `PeriodPair.mem_frontier_periodParallelogram_iff`: the frontier of the parallelogram consists
-  of the points with coordinates in `[0, 1]`, not both in `(0, 1)`.
-* `PeriodPair.boundary_parallelogramPolygon`: the boundary of the polygon is the frontier of the
-  parallelogram.
-* `PeriodPair.windingNumber_parallelogramPolygon_eq_sign_of_mem_interior`: the winding number
-  about an interior point is the sign of `Im(ω₂ / ω₁)`.
-* `PeriodPair.windingNumber_parallelogramPolygon_eq_zero_of_notMem_closure`: it vanishes outside
-  the closure.
-* `PeriodPair.add_ofReal_mul_ω₁_mem_frontier_periodParallelogram`,
-  `PeriodPair.add_ofReal_mul_ω₂_mem_frontier_periodParallelogram`: the edges from the corner lie
-  on the frontier.
-* `PeriodPair.integral_parallelogramPolygon_eq_sub`: for a function continuous on the frontier,
-  the contour integral is expressed through the changes of the function across opposite edges.
-* `PeriodPair.integral_parallelogramPolygon_eq_zero`: a function with periods `ω₁` and `ω₂`,
-  continuous on the frontier, has contour integral `0`.
-* `PeriodPair.integral_parallelogramPolygon_eq_finsum_residue`: the residue theorem on the
+* {forward}`PeriodPair.interior_periodParallelogram`,
+  {forward}`PeriodPair.closure_periodParallelogram`: the interior and the closure of the
+  parallelogram, in the coordinates of the basis $`(\omega_1, \omega_2)`.
+* {forward}`PeriodPair.mem_frontier_periodParallelogram_iff`: the frontier of the parallelogram
+  consists of the points with coordinates in $`[0, 1]`, not both in $`(0, 1)`.
+* {forward}`PeriodPair.boundary_parallelogramPolygon`: the boundary of the polygon is the frontier
+  of the parallelogram.
+* {forward}`PeriodPair.windingNumber_parallelogramPolygon_eq_sign_of_mem_interior`: the winding
+  number about an interior point is the sign of $`\operatorname{Im}(\omega_2 / \omega_1)`.
+* {forward}`PeriodPair.windingNumber_parallelogramPolygon_eq_zero_of_notMem_closure`: it vanishes
+  outside the closure.
+* {forward}`PeriodPair.add_ofReal_mul_ω₁_mem_frontier_periodParallelogram`,
+  {forward}`PeriodPair.add_ofReal_mul_ω₂_mem_frontier_periodParallelogram`: the edges from the
+  corner lie on the frontier.
+* {forward}`PeriodPair.integral_parallelogramPolygon_eq_sub`: for a function continuous on the
+  frontier, the contour integral is expressed through the changes of the function across opposite
+  edges.
+* {forward}`PeriodPair.integral_parallelogramPolygon_eq_zero`: a function with periods $`\omega_1`
+  and $`\omega_2`, continuous on the frontier, has contour integral $`0`.
+* {forward}`PeriodPair.integral_parallelogramPolygon_eq_finsum_residue`: the residue theorem on the
   parallelogram, for a function analytic off a discrete set and on the frontier.
-* `PeriodPair.exists_frontier_periodParallelogram_subset`: a period parallelogram can be chosen
-  whose frontier avoids a given closed discrete set.
+* {forward}`PeriodPair.exists_frontier_periodParallelogram_subset`: a period parallelogram can be
+  chosen whose frontier avoids a given closed discrete set.
 -/
 
 public section
@@ -81,9 +88,9 @@ namespace PeriodPair
 
 variable (L : PeriodPair)
 
-/-- The boundary of the period parallelogram of `L` with corner `a`, as the polygon with vertices
-`a`, `a + ω₁`, `a + ω₁ + ω₂` and `a + ω₂`, in that order. It is counterclockwise exactly when
-`Im(ω₂ / ω₁) > 0`. -/
+/-- The boundary of the period parallelogram of {lean}`L` with corner {lean}`a`, as the polygon with
+vertices {lean}`a`, $`a + \omega_1`, $`a + \omega_1 + \omega_2` and $`a + \omega_2`, in that order.
+It is counterclockwise exactly when $`\operatorname{Im}(\omega_2 / \omega_1) > 0`. -/
 def parallelogramPolygon (a : ℂ) : Polygon ℂ 4 :=
   ⟨![a, a + L.ω₁, a + L.ω₁ + L.ω₂, a + L.ω₂]⟩
 
@@ -91,19 +98,19 @@ def parallelogramPolygon (a : ℂ) : Polygon ℂ 4 :=
 theorem parallelogramPolygon_apply (a : ℂ) (i : Fin 4) :
     L.parallelogramPolygon a i = ![a, a + L.ω₁, a + L.ω₁ + L.ω₂, a + L.ω₂] i := (rfl)
 
-/-- The first corner of the parallelogram polygon is `a`. -/
+/-- The first corner of the parallelogram polygon is {lean}`a`. -/
 @[simp]
 theorem parallelogramPolygon_zero (a : ℂ) : L.parallelogramPolygon a 0 = a := (rfl)
 
-/-- The second corner of the parallelogram polygon is `a + ω₁`. -/
+/-- The second corner of the parallelogram polygon is $`a + \omega_1`. -/
 @[simp]
 theorem parallelogramPolygon_one (a : ℂ) : L.parallelogramPolygon a 1 = a + L.ω₁ := (rfl)
 
-/-- The third corner of the parallelogram polygon is `a + ω₁ + ω₂`. -/
+/-- The third corner of the parallelogram polygon is $`a + \omega_1 + \omega_2`. -/
 @[simp]
 theorem parallelogramPolygon_two (a : ℂ) : L.parallelogramPolygon a 2 = a + L.ω₁ + L.ω₂ := (rfl)
 
-/-- The fourth corner of the parallelogram polygon is `a + ω₂`. -/
+/-- The fourth corner of the parallelogram polygon is $`a + \omega_2`. -/
 @[simp]
 theorem parallelogramPolygon_three (a : ℂ) : L.parallelogramPolygon a 3 = a + L.ω₂ := (rfl)
 
@@ -111,7 +118,7 @@ theorem parallelogramPolygon_three (a : ℂ) : L.parallelogramPolygon a 3 = a + 
 
 variable {L}
 
-/-- The coordinates of `z - a`, as a homeomorphism of `ℂ` with `Fin 2 → ℝ`. -/
+/-- The coordinates of $`z - a`, as a homeomorphism of $`\mathbb{C}` with {lean}`Fin 2 → ℝ`. -/
 private def coordHomeomorph (L : PeriodPair) (a : ℂ) : ℂ ≃ₜ (Fin 2 → ℝ) :=
   (Homeomorph.subRight a).trans L.basis.equivFunL.toHomeomorph
 
@@ -124,7 +131,7 @@ private theorem periodParallelogram_eq_preimage (a : ℂ) :
   ext z
   simp [mem_periodParallelogram, coordHomeomorph_apply]
 
-/-- The points whose coordinates relative to `a` lie in `[c, d]` form a compact set. -/
+/-- The points whose coordinates relative to {lean}`a` lie in $`[c, d]` form a compact set. -/
 private theorem isCompact_preimage_coordHomeomorph (a : ℂ) (c d : ℝ) :
     IsCompact (coordHomeomorph L a ⁻¹' univ.pi fun _ ↦ Icc c d) :=
   (coordHomeomorph L a).isCompact_preimage.2 (isCompact_univ_pi fun _ ↦ isCompact_Icc)
@@ -133,7 +140,7 @@ private theorem isCompact_preimage_coordHomeomorph (a : ℂ) (c d : ℝ) :
 
 variable (L) in
 /-- The interior of the period parallelogram consists of the points whose coordinates both lie
-in `(0, 1)`. -/
+in $`(0, 1)`. -/
 theorem interior_periodParallelogram (a : ℂ) :
     interior (L.periodParallelogram a) = {z | ∀ i, L.basis.repr (z - a) i ∈ Ioo (0 : ℝ) 1} := by
   rw [periodParallelogram_eq_preimage, ← Homeomorph.preimage_interior,
@@ -143,7 +150,7 @@ theorem interior_periodParallelogram (a : ℂ) :
 
 variable (L) in
 /-- The closure of the period parallelogram consists of the points whose coordinates both lie
-in `[0, 1]`. -/
+in $`[0, 1]`. -/
 theorem closure_periodParallelogram (a : ℂ) :
     closure (L.periodParallelogram a) = {z | ∀ i, L.basis.repr (z - a) i ∈ Icc (0 : ℝ) 1} := by
   rw [periodParallelogram_eq_preimage, ← Homeomorph.preimage_closure, closure_pi_set]
@@ -152,7 +159,7 @@ theorem closure_periodParallelogram (a : ℂ) :
     mem_ofPred_eq]
 
 /-- A point lies on the frontier of the period parallelogram exactly when its coordinates lie in
-`[0, 1]` and not both in `(0, 1)`. -/
+$`[0, 1]` and not both in $`(0, 1)`. -/
 theorem mem_frontier_periodParallelogram_iff {a z : ℂ} :
     z ∈ frontier (L.periodParallelogram a) ↔
       (∀ i, L.basis.repr (z - a) i ∈ Icc (0 : ℝ) 1) ∧
@@ -160,8 +167,8 @@ theorem mem_frontier_periodParallelogram_iff {a z : ℂ} :
   rw [frontier, closure_periodParallelogram, interior_periodParallelogram, Set.mem_sdiff]
   simp only [mem_ofPred_eq]
 
-/-- The point `a + s ω₁ + t ω₂` lies on the frontier of the period parallelogram with corner `a`
-exactly when `s, t ∈ [0, 1]` and not both lie in `(0, 1)`. -/
+/-- The point $`a + s \omega_1 + t \omega_2` lies on the frontier of the period parallelogram with
+corner {lean}`a` exactly when $`s, t \in [0, 1]` and not both lie in $`(0, 1)`. -/
 private theorem add_mem_frontier_periodParallelogram_iff {a : ℂ} {s t : ℝ} :
     a + ((s : ℂ) * L.ω₁ + t * L.ω₂) ∈ frontier (L.periodParallelogram a) ↔
       (s ∈ Icc (0 : ℝ) 1 ∧ t ∈ Icc (0 : ℝ) 1) ∧ ¬ (s ∈ Ioo (0 : ℝ) 1 ∧ t ∈ Ioo (0 : ℝ) 1) := by
@@ -233,7 +240,7 @@ private theorem frontier_periodParallelogram_subset (a : ℂ) :
     ring
 
 variable (L) in
-/-- **The boundary of the parallelogram polygon is the frontier of the period parallelogram.** -/
+/-- *The boundary of the parallelogram polygon is the frontier of the period parallelogram.* -/
 theorem boundary_parallelogramPolygon (a : ℂ) :
     (L.parallelogramPolygon a).boundary ℝ = frontier (L.periodParallelogram a) :=
   (boundary_parallelogramPolygon_subset a).antisymm (frontier_periodParallelogram_subset a)
@@ -246,9 +253,9 @@ private theorem trace_parallelogramPolygon_subset_closure (a : ℂ) :
 
 /-! ### Winding numbers -/
 
-/-- An interior point of the period parallelogram lies strictly on the same side of each edge of
-the polygon: the oriented determinant of the edge and the point is a positive multiple of the
-oriented area `Im(conj ω₁ · ω₂)` of the parallelogram. -/
+/-- An interior point of the period parallelogram lies strictly on the same side of each edge of the
+polygon: the oriented determinant of the edge and the point is a positive multiple of the oriented
+area $`\operatorname{Im}(\operatorname{conj}(\omega_1) \cdot \omega_2)` of the parallelogram. -/
 private theorem exists_pos_triangleDet_eq_mul {a z : ℂ}
     (hz : z ∈ interior (L.periodParallelogram a)) (i : Fin 4) :
     ∃ c : ℝ, 0 < c ∧ TauCeti.Green.triangleDet (L.parallelogramPolygon a i)
@@ -280,8 +287,9 @@ private theorem exists_pos_triangleDet_eq_mul {a z : ℂ}
     simp [TauCeti.Green.triangleDet_def]
     ring
 
-/-- **The boundary of a period parallelogram winds once around each interior point**,
-counterclockwise when `Im(ω₂ / ω₁) > 0` and clockwise when `Im(ω₂ / ω₁) < 0`. -/
+/-- *The boundary of a period parallelogram winds once around each interior point*, counterclockwise
+when $`\operatorname{Im}(\omega_2 / \omega_1) > 0` and clockwise when
+$`\operatorname{Im}(\omega_2 / \omega_1) < 0`. -/
 theorem windingNumber_parallelogramPolygon_eq_sign_of_mem_interior {a z : ℂ}
     (hz : z ∈ interior (L.periodParallelogram a)) :
     Cycle.windingNumber z (L.parallelogramPolygon a).contourCycle =
@@ -302,8 +310,8 @@ theorem windingNumber_parallelogramPolygon_eq_sign_of_mem_interior {a z : ℂ}
     obtain ⟨c, hc, h⟩ := exists_pos_triangleDet_eq_mul hz i
     exact h ▸ mul_pos hc hD
 
-/-- **The boundary of a period parallelogram does not wind around points outside its
-closure.** -/
+/-- *The boundary of a period parallelogram does not wind around points outside its
+closure.* -/
 theorem windingNumber_parallelogramPolygon_eq_zero_of_notMem_closure {a z : ℂ}
     (hz : z ∉ closure (L.periodParallelogram a)) :
     Cycle.windingNumber z (L.parallelogramPolygon a).contourCycle = 0 := by
@@ -319,9 +327,9 @@ theorem windingNumber_parallelogramPolygon_eq_zero_of_notMem_closure {a z : ℂ}
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- The two pairs of opposite edges of the period parallelogram: for `t ∈ [0, 1]`, the points
-`a + t ω₁`, `a + t ω₂`, `a + t ω₁ + ω₂` and `a + t ω₂ + ω₁` lie on its frontier, since they lie
-on the edges of the parallelogram polygon. -/
+/-- The two pairs of opposite edges of the period parallelogram: for $`t \in [0, 1]`, the points
+$`a + t \omega_1`, $`a + t \omega_2`, $`a + t \omega_1 + \omega_2` and $`a + t \omega_2 + \omega_1`
+lie on its frontier, since they lie on the edges of the parallelogram polygon. -/
 private theorem add_ofReal_mul_mem_frontier_periodParallelogram {a : ℂ} {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) :
     (a + t * L.ω₁ ∈ frontier (L.periodParallelogram a) ∧
@@ -342,19 +350,21 @@ private theorem add_ofReal_mul_mem_frontier_periodParallelogram {a : ℂ} {t : �
   · simp [Polygon.edgePath_apply, real_smul]
     ring
 
-/-- The edge `t ↦ a + t ω₁`, `t ∈ [0, 1]`, of the period parallelogram lies on its frontier. -/
+/-- The edge $`t \mapsto a + t \omega_1`, $`t \in [0, 1]`, of the period parallelogram lies on its
+frontier. -/
 theorem add_ofReal_mul_ω₁_mem_frontier_periodParallelogram (a : ℂ) {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) : a + t * L.ω₁ ∈ frontier (L.periodParallelogram a) :=
   (add_ofReal_mul_mem_frontier_periodParallelogram ht).1.1
 
-/-- The edge `t ↦ a + t ω₂`, `t ∈ [0, 1]`, of the period parallelogram lies on its frontier. -/
+/-- The edge $`t \mapsto a + t \omega_2`, $`t \in [0, 1]`, of the period parallelogram lies on its
+frontier. -/
 theorem add_ofReal_mul_ω₂_mem_frontier_periodParallelogram (a : ℂ) {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) : a + t * L.ω₂ ∈ frontier (L.periodParallelogram a) :=
   (add_ofReal_mul_mem_frontier_periodParallelogram ht).1.2
 
 omit [NormedSpace ℂ E] in
 /-- A function continuous on the frontier of the period parallelogram is interval integrable along
-an edge `t ↦ p + t v + c`, `t ∈ [0, 1]`, contained in the frontier. -/
+an edge $`t \mapsto p + t v + c`, $`t \in [0, 1]`, contained in the frontier. -/
 private theorem intervalIntegrable_comp_edge {g : ℂ → E} {a p v c : ℂ}
     (hg : ContinuousOn g (frontier (L.periodParallelogram a)))
     (hmem : ∀ t ∈ Icc (0 : ℝ) 1, p + t * v + c ∈ frontier (L.periodParallelogram a)) :
@@ -362,10 +372,11 @@ private theorem intervalIntegrable_comp_edge {g : ℂ → E} {a p v c : ℂ}
   ContinuousOn.intervalIntegrable_of_Icc zero_le_one <|
     hg.comp (by fun_prop) fun t ht ↦ hmem t ht
 
-/-- **The contour integral along the boundary of a period parallelogram through the defects of
-periodicity.** For a function continuous on the frontier of the period parallelogram with corner
-`a`, the integrals along opposite edges combine into
-`ω₂ ∫₀¹ (g(a + t ω₂ + ω₁) - g(a + t ω₂)) dt - ω₁ ∫₀¹ (g(a + t ω₁ + ω₂) - g(a + t ω₁)) dt`. -/
+/-- *The contour integral along the boundary of a period parallelogram through the defects of
+periodicity.* For a function continuous on the frontier of the period parallelogram with corner
+{lean}`a`, the integrals along opposite edges combine into
+$`\omega_2 \int_0^1 (g(a + t \omega_2 + \omega_1) - g(a + t \omega_2))\, dt - \omega_1 \int_0^1 (g(a + t \omega_1 + \omega_2) - g(a + t \omega_1))\, dt`.
+-/
 theorem integral_parallelogramPolygon_eq_sub {g : ℂ → E} {a : ℂ}
     (hg : ContinuousOn g (frontier (L.periodParallelogram a))) :
     Cycle.integral g (L.parallelogramPolygon a).contourCycle =
@@ -410,9 +421,9 @@ theorem integral_parallelogramPolygon_eq_sub {g : ℂ → E} {a : ℂ}
     intervalIntegral.integral_sub i₃ i₁, smul_sub, smul_sub, neg_smul, neg_smul]
   abel
 
-/-- **The contour integral of a function with periods `ω₁` and `ω₂`** along the boundary of a
-period parallelogram vanishes, provided the function is continuous on the boundary: the integrals
-along opposite edges cancel. -/
+/-- *The contour integral of a function with periods {name}`ω₁` and {name}`ω₂`* along the boundary
+of a period parallelogram vanishes, provided the function is continuous on the boundary: the
+integrals along opposite edges cancel. -/
 theorem integral_parallelogramPolygon_eq_zero {g : ℂ → E} {a : ℂ}
     (hg : ContinuousOn g (frontier (L.periodParallelogram a)))
     (h₁ : Function.Periodic g L.ω₁) (h₂ : Function.Periodic g L.ω₂) :
@@ -423,9 +434,9 @@ theorem integral_parallelogramPolygon_eq_zero {g : ℂ → E} {a : ℂ}
     intervalIntegral.integral_zero, smul_zero]
 
 /-- In the residue theorem on a period parallelogram, the winding numbers weight the residues at
-the singular points: a finite set `S` off the frontier that contains every point of the
+the singular points: a finite set {lean}`S` off the frontier that contains every point of the
 parallelogram with nonzero residue contributes the residue sum over the parallelogram, times the
-sign of `Im(ω₂ / ω₁)`. -/
+sign of $`\operatorname{Im}(\omega_2 / \omega_1)`. -/
 private theorem sum_windingNumber_smul_residue_eq {g : ℂ → E} {a : ℂ} {S : Finset ℂ}
     (hSfr : ∀ s ∈ S, s ∉ frontier (L.periodParallelogram a))
     (hS : ∀ z ∈ L.periodParallelogram a, residue g z ≠ 0 → z ∈ S) :
@@ -449,10 +460,11 @@ private theorem sum_windingNumber_smul_residue_eq {g : ℂ → E} {a : ℂ} {S :
   have hzS := hS z hz.1 hz.2
   exact Finset.mem_filter.2 ⟨hzS, closure_sdiff_frontier P ▸ ⟨subset_closure hz.1, hSfr z hzS⟩⟩
 
-/-- **The residue theorem on a period parallelogram.** If `g` is analytic off a closed discrete
-set and at every point of the frontier of the period parallelogram with corner `a`, its contour
-integral along the boundary is `2πi` times the sum of its residues in the parallelogram, with the
-sign of `Im(ω₂ / ω₁)` accounting for the orientation of the boundary. -/
+/-- *The residue theorem on a period parallelogram.* If {lean}`g` is analytic off a closed discrete
+set and at every point of the frontier of the period parallelogram with corner {lean}`a`, its
+contour integral along the boundary is $`2\pi i` times the sum of its residues in the parallelogram,
+with the sign of $`\operatorname{Im}(\omega_2 / \omega_1)` accounting for the orientation of the
+boundary. -/
 theorem integral_parallelogramPolygon_eq_finsum_residue {g : ℂ → E} {a : ℂ}
     (hg : ∀ᶠ z in codiscrete ℂ, AnalyticAt ℂ g z)
     (hfr : ∀ z ∈ frontier (L.periodParallelogram a), AnalyticAt ℂ g z) :
@@ -494,8 +506,8 @@ theorem integral_parallelogramPolygon_eq_finsum_residue {g : ℂ → E} {a : ℂ
     mul_smul (2 * π * I : ℂ)]
 
 variable (L) in
-/-- **Choice of a period parallelogram avoiding a discrete set.** If the complement of `s` is
-closed and discrete, some period parallelogram has its whole frontier in `s`. -/
+/-- *Choice of a period parallelogram avoiding a discrete set.* If the complement of {lean}`s` is
+closed and discrete, some period parallelogram has its whole frontier in {lean}`s`. -/
 theorem exists_frontier_periodParallelogram_subset {s : Set ℂ} (hs : s ∈ codiscrete ℂ) :
     ∃ b, frontier (L.periodParallelogram b) ⊆ s := by
   classical

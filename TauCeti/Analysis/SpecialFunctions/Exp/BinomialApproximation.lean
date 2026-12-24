@@ -9,19 +9,21 @@ public import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 
+set_option doc.verso true
+
 /-!
 # Error in the binomial approximation to the exponential
 
-For a step size `0 ≤ u < 1`, the error between `exp (-(m * u))` and `(1 - u) ^ m` is at most
-`m * u ^ 2 / (1 - u)`. Taking `u = t / m` gives a uniform error estimate for bounded `t ≥ 0`.
+For a step size $`0 \le u < 1`, the error between $`\exp (-(m \cdot u))` and $`(1 - u)^m` is at most
+$`m \cdot u^2 / (1 - u)`. Taking $`u = t / m` gives a uniform error estimate for bounded $`t \ge 0`.
 -/
 
 public section
 
 namespace Real
 
-/-- The error in approximating `exp (-(m * u))` by `(1 - u) ^ m` for a nonnegative step
-`u < 1` is bounded by `m * u ^ 2 / (1 - u)`. -/
+/-- The error in approximating {lean}`exp (-(m * u))` by $`(1 - u)^m` for a nonnegative step
+$`u < 1` is bounded by $`m \cdot u^2 / (1 - u)`. -/
 theorem exp_neg_mul_sub_one_sub_pow_le {u : ℝ} (hu : 0 ≤ u) (hu₁ : u < 1) (m : ℕ) :
     exp (-(m * u)) - (1 - u) ^ m ≤ m * u ^ 2 / (1 - u) := by
   have hpos : 0 < 1 - u := sub_pos.mpr hu₁

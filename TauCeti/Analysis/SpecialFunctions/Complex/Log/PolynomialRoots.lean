@@ -8,19 +8,22 @@ module
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.Complex.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monic complex polynomials and logarithms of their linear factors
 
-A monic complex polynomial `Q` of degree `n` with roots `α` satisfies
-`T ^ n / Q(T) = ∏_α (1 - α / T)⁻¹` at every `T ≠ 0`. Away from the roots of `Q` this is the
-exponential of the sum of the principal logarithms `-log (1 - α / T)`. With `T = q ^ s` this is the
-exponential form of an Euler factor of degree `n`.
+A monic complex polynomial $`Q` of degree $`n` with roots $`\alpha` satisfies
+$`T^n / Q(T) = \prod_{\alpha} (1 - \alpha / T)^{-1}` at every $`T \ne 0`. Away from the roots of
+$`Q` this is the exponential of the sum of the principal logarithms $`-\log (1 - \alpha / T)`. With
+$`T = q^s` this is the exponential form of an Euler factor of degree $`n`.
 
 ## Main results
 
-* `Polynomial.Monic.pow_natDegree_div_eval_eq_exp`:
-  `T ^ n / Q(T) = exp (∑_α -log (1 - α / T))` for `T ≠ 0` not a root of `Q`.
+* {forward}`Polynomial.Monic.pow_natDegree_div_eval_eq_exp`:
+  $`T^n / Q(T) = \exp (\sum_{\alpha} -\log (1 - \alpha / T))` for $`T \ne 0` not a root of $`Q`.
 -/
 
 public section
@@ -29,9 +32,10 @@ open Complex
 
 namespace Polynomial
 
-/-- For a monic complex polynomial `Q` and `T ≠ 0` with `1 - α / T ≠ 0` for every root `α`, that
-is, `T` is not a root, `T ^ deg Q / Q(T) = ∏_α (1 - α / T)⁻¹` is `exp (∑_α -log (1 - α / T))`, the
-roots counted with multiplicity. -/
+/-- For a monic complex polynomial {lean}`Q` and $`T \ne 0` with $`1 - \alpha / T \ne 0` for every
+root $`\alpha`, that is, {lean}`T` is not a root,
+$`T^{\deg Q} / Q(T) = \prod_{\alpha} (1 - \alpha / T)^{-1}` is
+$`\exp (\sum_{\alpha} -\log (1 - \alpha / T))`, the roots counted with multiplicity. -/
 theorem Monic.pow_natDegree_div_eval_eq_exp {Q : ℂ[X]} (hQ : Q.Monic) {T : ℂ} (hT : T ≠ 0)
     (hroots : ∀ α ∈ Q.roots, 1 - α / T ≠ 0) :
     T ^ Q.natDegree / Q.eval T = exp (Q.roots.map fun α ↦ -log (1 - α / T)).sum := by

@@ -17,82 +17,91 @@ import TauCeti.Analysis.ODE.Wronskian
 import TauCeti.Analysis.SpecialFunctions.Bessel.K.Equation
 import TauCeti.Analysis.SpecialFunctions.Bessel.K.Schlafli
 import TauCeti.Analysis.SpecialFunctions.Bessel.SolutionSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The solutions of the modified Bessel equation
 
-For a complex order `ν`, this file describes the solutions of the modified Bessel equation
+For a complex order $`\nu`, this file describes the solutions of the modified Bessel equation
 
-`z² w′′(z) + z w′(z) − (z² + ν²) w(z) = 0`          (DLMF 10.25.1)
+$`z^2 w''(z) + z w'(z) - (z^2 + \nu^2) w(z) = 0`          (DLMF 10.25.1)
 
-in terms of the modified Bessel functions `K_ν` and `I_ν`, first for holomorphic solutions on
-the principal slit plane and then for solutions `w : ℝ → ℂ` on the positive axis.
+in terms of the modified Bessel functions $`K_{\nu}` and $`I_{\nu}`, first for holomorphic solutions
+on the principal slit plane and then for solutions $`w : \mathbb{R} \to \mathbb{C}` on the positive
+axis.
 
 ## The slit plane
 
-For every complex order `ν`, the modified Bessel functions `Complex.besselK ν` and
-`Complex.besselI ν` span the holomorphic solutions of the modified Bessel equation on every
-preconnected open subset of the principal slit plane, including at integer orders, since their
-Wronskian `𝒲{K_ν, I_ν} = 1/z` (DLMF 10.28.2, `Complex.besselK_mul_deriv_besselI_sub`) vanishes
-nowhere. The span argument is `IsOpen.exists_eq_mul_add_mul_of_secondOrderLinearEquation`, as for
-the pair `J_ν`, `Y_ν` in `TauCeti.Analysis.SpecialFunctions.Bessel.SolutionSpace`.
+For every complex order $`\nu`, the modified Bessel functions {forward_lean}`Complex.besselK ν` and
+{forward_lean}`Complex.besselI ν` span the holomorphic solutions of the modified Bessel equation on
+every preconnected open subset of the principal slit plane, including at integer orders, since their
+Wronskian $`\mathcal{W}\{K_{\nu}, I_{\nu}\} = 1/z` (DLMF 10.28.2,
+{name}`Complex.besselK_mul_deriv_besselI_sub`) vanishes nowhere. The span argument is
+{name}`IsOpen.exists_eq_mul_add_mul_of_secondOrderLinearEquation`, as for the pair $`J_{\nu}`,
+$`Y_{\nu}` in {module}`TauCeti.Analysis.SpecialFunctions.Bessel.SolutionSpace`.
 
 ## The positive axis
 
-On the positive axis `u > 0`, the solutions `w : ℝ → ℂ` are described in terms of the decaying
-solution `K_ν(u)` (`Complex.positiveAxisBesselK`) and the solution `I_ν(u)` (`Complex.besselI`,
-restricted to the positive axis):
+On the positive axis $`u > 0`, the solutions $`w : \mathbb{R} \to \mathbb{C}` are described in terms
+of the decaying solution $`K_{\nu}(u)` ({name}`Complex.positiveAxisBesselK`) and the solution
+$`I_{\nu}(u)` ({name}`Complex.besselI`, restricted to the positive axis):
 
-* the Wronskian of the pair is `K_ν(u) I_ν′(u) − K_ν′(u) I_ν(u) = 1/u` (DLMF 10.28.2);
-* every solution is `α K_ν + β I_ν` on `(0, ∞)` for a unique pair of constants `α`, `β`, so the
-  solution space is two-dimensional;
-* `I_ν(u)` is not `O(e^{a u})` as `u → ∞` for any `a < 1`;
-* hence a solution that is `O(e^{a u})` as `u → ∞` for some `a < 1`, in particular one bounded by
-  `C e^{−u/2}` for large `u`, is a constant multiple of `K_ν`.
+* the Wronskian of the pair is $`K_{\nu}(u) I_{\nu}'(u) - K_{\nu}'(u) I_{\nu}(u) = 1/u` (DLMF
+  10.28.2);
+* every solution is $`\alpha K_{\nu} + \beta I_{\nu}` on $`(0, \infty)` for a unique pair of
+  constants $`\alpha`, $`\beta`, so the solution space is two-dimensional;
+* $`I_{\nu}(u)` is not $`O(e^{a u})` as $`u \to \infty` for any $`a < 1`;
+* hence a solution that is $`O(e^{a u})` as $`u \to \infty` for some $`a < 1`, in particular one
+  bounded by $`C e^{-u/2}` for large $`u`, is a constant multiple of $`K_{\nu}`.
 
-The last statement is the dichotomy used for the Fourier modes of a square-integrable
-eigenfunction of the hyperbolic Laplacian: such a mode is `√y` times a solution of the modified
-Bessel equation in `2π|n|y`, and square-integrability excludes the growing solution.
+The last statement is the dichotomy used for the Fourier modes of a square-integrable eigenfunction
+of the hyperbolic Laplacian: such a mode is $`\sqrt{y}` times a solution of the modified Bessel
+equation in $`2\pi|n|y`, and square-integrability excludes the growing solution.
 
 ## Proofs on the positive axis
 
-The equation is the Sturm–Liouville equation `(u w′)′ = (u + ν²/u) w`, so for two solutions `f`, `g`
-the product `u (f g′ − f′ g)` is constant on `(0, ∞)` (Abel's identity). For the pair `K_ν`, `I_ν`
-this constant is `1`, by the Wronskian of Macdonald's function `Complex.besselK` on the slit plane
-(`Complex.besselK_mul_deriv_besselI_sub`), which agrees with `K_ν` on the positive axis
-(`Complex.besselK_ofReal_eq_positiveAxisBesselK`). For a solution `w`, the constants
-`α = u (w I_ν′ − w′ I_ν)` and `β = u (K_ν w′ − K_ν′ w)` satisfy `w = α K_ν + β I_ν`, pointwise
-from the three Wronskian identities, with no appeal to an existence or uniqueness theorem for the
+The equation is the Sturm–Liouville equation $`(u w')' = (u + \nu^2/u) w`, so for two solutions
+$`f`, $`g` the product $`u (f g' - f' g)` is constant on $`(0, \infty)` (Abel's identity). For the
+pair $`K_{\nu}`, $`I_{\nu}` this constant is $`1`, by the Wronskian of Macdonald's function
+{name}`Complex.besselK` on the slit plane ({name}`Complex.besselK_mul_deriv_besselI_sub`), which
+agrees with $`K_{\nu}` on the positive axis ({name}`Complex.besselK_ofReal_eq_positiveAxisBesselK`).
+For a solution $`w`, the constants $`\alpha = u (w I_{\nu}' - w' I_{\nu})` and
+$`\beta = u (K_{\nu} w' - K_{\nu}' w)` satisfy $`w = \alpha K_{\nu} + \beta I_{\nu}`, pointwise from
+the three Wronskian identities, with no appeal to an existence or uniqueness theorem for the
 equation.
 
-For the growth of `I_ν`, write `G(u) = K_ν(u) I_ν(u) − log u`. By the Wronskian,
-`G′ = 2 K_ν′ I_ν`. If `I_ν(u) = O(e^{a u})` with `a < 1`, then, since `K_ν` and `K_ν′` are
-`O(e^{−u})`, the product `K_ν I_ν` tends to `0` and `K_ν′ I_ν` is integrable at infinity, so
-`log u = K_ν(u) I_ν(u) − G(u)` would have a finite limit.
+For the growth of $`I_{\nu}`, write $`G(u) = K_{\nu}(u) I_{\nu}(u) - \log u`. By the Wronskian,
+$`G' = 2 K_{\nu}' I_{\nu}`. If $`I_{\nu}(u) = O(e^{a u})` with $`a < 1`, then, since $`K_{\nu}` and
+$`K_{\nu}'` are $`O(e^{-u})`, the product $`K_{\nu} I_{\nu}` tends to $`0` and $`K_{\nu}' I_{\nu}`
+is integrable at infinity, so $`\log u = K_{\nu}(u) I_{\nu}(u) - G(u)` would have a finite limit.
 
 ## Main results
 
-* `IsOpen.exists_eq_mul_besselK_add_mul_besselI_of_modified_bessel_ode`: every holomorphic
+* {forward}`IsOpen.exists_eq_mul_besselK_add_mul_besselI_of_modified_bessel_ode`: every holomorphic
   solution of the modified Bessel equation on a preconnected open subset of the slit plane is
-  `a K_ν + b I_ν` there.
-* `IsOpen.exists_eq_mul_besselK_add_mul_besselI_of_normalized_modified_bessel_ode`: the same for
-  the equation in the normalized form `w′′ + w′/z + (−1 − ν²/z²) w = 0`.
-* `Complex.positiveAxisBesselK_mul_deriv_besselI_sub`: the Wronskian
-  `K_ν(u) I_ν′(u) − K_ν′(u) I_ν(u) = 1/u` on the positive axis.
-* `Complex.existsUnique_eqOn_mul_positiveAxisBesselK_add_mul_besselI_of_modified_bessel_ode`: every
-  solution on `(0, ∞)` is a unique combination `α K_ν + β I_ν`.
-* `Complex.not_isBigO_besselI_exp`: `I_ν(u)` is not `O(e^{a u})` as `u → ∞`, for `a < 1`.
-* `Complex.exists_eqOn_mul_positiveAxisBesselK_of_modified_bessel_ode_of_isBigO`: a solution that is
-  `O(e^{a u})` as `u → ∞`, for some `a < 1`, is a constant multiple of `K_ν` on `(0, ∞)`.
+  $`a K_{\nu} + b I_{\nu}` there.
+* {forward}`IsOpen.exists_eq_mul_besselK_add_mul_besselI_of_normalized_modified_bessel_ode`: the
+  same for the equation in the normalized form $`w'' + w'/z + (-1 - \nu^2/z^2) w = 0`.
+* {forward}`Complex.positiveAxisBesselK_mul_deriv_besselI_sub`: the Wronskian
+  $`K_{\nu}(u) I_{\nu}'(u) - K_{\nu}'(u) I_{\nu}(u) = 1/u` on the positive axis.
+* {forward}`Complex.existsUnique_eqOn_mul_positiveAxisBesselK_add_mul_besselI_of_modified_bessel_ode`:
+  every solution on $`(0, \infty)` is a unique combination $`\alpha K_{\nu} + \beta I_{\nu}`.
+* {forward}`Complex.not_isBigO_besselI_exp`: $`I_{\nu}(u)` is not $`O(e^{a u})` as $`u \to \infty`,
+  for $`a < 1`.
+* {forward}`Complex.exists_eqOn_mul_positiveAxisBesselK_of_modified_bessel_ode_of_isBigO`: a
+  solution that is $`O(e^{a u})` as $`u \to \infty`, for some $`a < 1`, is a constant multiple of
+  $`K_{\nu}` on $`(0, \infty)`.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, 10.25.1, 10.28.2 and §10.25(ii),
-  <https://dlmf.nist.gov/10.25>, <https://dlmf.nist.gov/10.28>.
+* NIST _Digital Library of Mathematical Functions_, 10.25.1, 10.28.2 and §10.25(ii),
+  {url}`https://dlmf.nist.gov/10.25`, {url}`https://dlmf.nist.gov/10.28`.
 
-The slit-plane results are adapted from B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>), file `DLMF/Struve/SeriesAndEquations.lean`
-(`eq_besselK_besselI_of_residual`), with the span argument replaced by Tau Ceti's span criterion
+The slit-plane results are adapted from B. Braams, lean-DLMF
+({url}`https://github.com/bjbraams/lean-DLMF`), file DLMF/Struve/SeriesAndEquations.lean
+(the source's auxiliary lemma), with the span argument replaced by Tau Ceti's span criterion
 for second-order linear equations.
 -/
 
@@ -104,9 +113,9 @@ open Set Filter Topology Asymptotics MeasureTheory
 
 /-! ### The slit plane -/
 
-/-- The modified Bessel functions `K_ν`, `I_ν` span the holomorphic solutions of the modified
-Bessel equation `z² w′′ + z w′ − (z² + ν²) w = 0` on every preconnected open subset of the slit
-plane, for every complex order `ν`. -/
+/-- The modified Bessel functions $`K_{\nu}`, $`I_{\nu}` span the holomorphic solutions of the
+modified Bessel equation $`z^2 w'' + z w' - (z^2 + \nu^2) w = 0` on every preconnected open subset
+of the slit plane, for every complex order {lean}`ν`. -/
 theorem IsOpen.exists_eq_mul_besselK_add_mul_besselI_of_modified_bessel_ode {U : Set ℂ}
     (hU : IsOpen U) (hUc : IsPreconnected U) (hUs : U ⊆ Complex.slitPlane)
     (ν : ℂ) {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f U)
@@ -133,8 +142,8 @@ theorem IsOpen.exists_eq_mul_besselK_add_mul_besselI_of_modified_bessel_ode {U :
       rw [Complex.besselK_mul_deriv_besselI_sub ν (hUs hz₀)]
       exact one_div_ne_zero (Complex.slitPlane_ne_zero (hUs hz₀)))
 
-/-- `K_ν`, `I_ν` span the solutions of `w′′ + w′/z + (−1 − ν²/z²) w = 0` on any preconnected
-open subset of the slit plane. -/
+/-- $`K_{\nu}`, $`I_{\nu}` span the solutions of $`w'' + w'/z + (-1 - \nu^2/z^2) w = 0` on any
+preconnected open subset of the slit plane. -/
 theorem IsOpen.exists_eq_mul_besselK_add_mul_besselI_of_normalized_modified_bessel_ode {U : Set ℂ}
     (hU : IsOpen U) (hUc : IsPreconnected U) (hUs : U ⊆ Complex.slitPlane)
     (ν : ℂ) (u : ℂ → ℂ) (hu : DifferentiableOn ℂ u U)
@@ -151,14 +160,14 @@ namespace Complex
 
 /-! ### Restriction to the positive axis -/
 
-/-- Near a point `u > 0`, `K_ν` agrees with the restriction of Macdonald's function
-`Complex.besselK ν` to the real axis. -/
+/-- Near a point $`u > 0`, $`K_{\nu}` agrees with the restriction of Macdonald's function
+{lean}`Complex.besselK ν` to the real axis. -/
 private lemma positiveAxisBesselK_eventuallyEq_besselK (ν : ℂ) {u : ℝ} (hu : 0 < u) :
     positiveAxisBesselK ν =ᶠ[𝓝 u] fun x : ℝ ↦ besselK ν x := by
   filter_upwards [Ioi_mem_nhds hu] with x hx
   exact (besselK_ofReal_eq_positiveAxisBesselK ν hx).symm
 
-/-- The restriction of `I_ν` to the positive axis solves the modified Bessel equation there. -/
+/-- The restriction of $`I_{\nu}` to the positive axis solves the modified Bessel equation there. -/
 private lemma besselI_ofReal_ode (ν : ℂ) {u : ℝ} (hu : 0 < u) :
     (u : ℂ) ^ 2 * deriv (deriv fun x : ℝ ↦ besselI ν x) u +
       u * deriv (fun x : ℝ ↦ besselI ν x) u - ((u : ℂ) ^ 2 + ν ^ 2) * besselI ν u = 0 := by
@@ -169,8 +178,8 @@ private lemma besselI_ofReal_ode (ν : ℂ) {u : ℝ} (hu : 0 < u) :
   rw [h₁.deriv, h₂.deriv]
   exact h
 
-/-- `K_ν` solves the modified Bessel equation on the positive axis, with the second derivative
-written as `deriv (deriv _)`. -/
+/-- $`K_{\nu}` solves the modified Bessel equation on the positive axis, with the second derivative
+written as {lean}`deriv (deriv (_ : ℝ → ℂ))`. -/
 private lemma positiveAxisBesselK_ode' (ν : ℂ) (u : ℝ) :
     (u : ℂ) ^ 2 * deriv (deriv (positiveAxisBesselK ν)) u +
       u * deriv (positiveAxisBesselK ν) u - ((u : ℂ) ^ 2 + ν ^ 2) * positiveAxisBesselK ν u =
@@ -178,8 +187,8 @@ private lemma positiveAxisBesselK_ode' (ν : ℂ) (u : ℝ) :
   have h := positiveAxisBesselK_ode ν u
   rwa [Function.iterate_succ_apply', Function.iterate_one] at h
 
-/-- **The Wronskian of `K_ν` and `I_ν` on the positive axis** (DLMF 10.28.2):
-`K_ν(u) I_ν′(u) − K_ν′(u) I_ν(u) = 1/u` for `u > 0`. -/
+/-- *The Wronskian of $`K_{\nu}` and $`I_{\nu}` on the positive axis* (DLMF 10.28.2):
+$`K_{\nu}(u) I_{\nu}'(u) - K_{\nu}'(u) I_{\nu}(u) = 1/u` for $`u > 0`. -/
 theorem positiveAxisBesselK_mul_deriv_besselI_sub (ν : ℂ) {u : ℝ} (hu : 0 < u) :
     positiveAxisBesselK ν u * deriv (fun x : ℝ ↦ besselI ν x) u -
       deriv (positiveAxisBesselK ν) u * besselI ν u = 1 / u := by
@@ -196,10 +205,10 @@ theorem positiveAxisBesselK_mul_deriv_besselI_sub (ν : ℂ) {u : ℝ} (hu : 0 <
 
 variable {ν : ℂ} {w : ℝ → ℂ}
 
-/-- **Abel's identity** for the modified Bessel equation on the positive axis: for two solutions
-`f`, `g`, the product `u (f g′ − f′ g)` of `u` with their Wronskian is constant on `(0, ∞)`.
-Divided by `u`, the equation is the Sturm–Liouville equation `(u w′)′ − (u + ν²/u) w = 0`, so
-this is `TauCeti.mul_wronskian_eq_of_sturmLiouville`. -/
+/-- *Abel's identity* for the modified Bessel equation on the positive axis: for two solutions
+{lean}`f`, {lean}`g`, the product $`u (f g' - f' g)` of $`u` with their Wronskian is constant on
+$`(0, \infty)`. Divided by $`u`, the equation is the Sturm–Liouville equation
+$`(u w')' - (u + \nu^2/u) w = 0`, so this is {name}`TauCeti.mul_wronskian_eq_of_sturmLiouville`. -/
 private lemma mul_wronskian_eq_of_modified_bessel_ode {f g : ℝ → ℂ}
     (hf : DifferentiableOn ℝ f (Ioi 0)) (hf' : DifferentiableOn ℝ (deriv f) (Ioi 0))
     (hg : DifferentiableOn ℝ g (Ioi 0)) (hg' : DifferentiableOn ℝ (deriv g) (Ioi 0))
@@ -221,9 +230,9 @@ private lemma mul_wronskian_eq_of_modified_bessel_ode {f g : ℝ → ℂ}
     isOpen_Ioi isPreconnected_Ioi (fun u _ ↦ (hasDerivAt_id u).ofReal_comp) hf hf' hg hg'
     (hSL hfo) (hSL hgo) hx hy
 
-/-- **The solution space of the modified Bessel equation on the positive axis.** Every solution
-`w : ℝ → ℂ` of `u² w′′ + u w′ − (u² + ν²) w = 0` on `(0, ∞)` is a combination `α K_ν + β I_ν`
-there, with unique constants `(α, β)`. -/
+/-- *The solution space of the modified Bessel equation on the positive axis.* Every solution
+$`w : \mathbb{R} \to \mathbb{C}` of $`u^2 w'' + u w' - (u^2 + \nu^2) w = 0` on $`(0, \infty)` is a
+combination $`\alpha K_{\nu} + \beta I_{\nu}` there, with unique constants $`(\alpha, \beta)`. -/
 theorem existsUnique_eqOn_mul_positiveAxisBesselK_add_mul_besselI_of_modified_bessel_ode
     (hw : DifferentiableOn ℝ w (Ioi 0)) (hw' : DifferentiableOn ℝ (deriv w) (Ioi 0))
     (hode : ∀ u : ℝ, 0 < u →
@@ -270,10 +279,11 @@ theorem existsUnique_eqOn_mul_positiveAxisBesselK_add_mul_besselI_of_modified_be
     · simp only [β, h1, hd]
       linear_combination -c.2 * hW1
 
-/-! ### The growth of `I_ν` and the decaying solutions -/
+/-! ### The growth of $`I_{\nu}` and the decaying solutions -/
 
-/-- If `f` is continuous on `(0, ∞)` and `O(e^{a u})` as `u → ∞` with `a < 1`, then `K_ν f → 0`
-and `K_ν′ f` is integrable on a half-line `(U, ∞)`, since `K_ν` and `K_ν′` are `O(e^{−u})`. -/
+/-- If {lean}`f` is continuous on $`(0, \infty)` and $`O(e^{a u})` as $`u \to \infty` with $`a < 1`,
+then $`K_{\nu} f \to 0` and $`K_{\nu}' f` is integrable on a half-line $`(U, \infty)`, since
+$`K_{\nu}` and $`K_{\nu}'` are $`O(e^{-u})`. -/
 private lemma tendsto_mul_and_integrableOn_of_isBigO (ν : ℂ) {f : ℝ → ℂ}
     (hf : ContinuousOn f (Ioi 0)) {a : ℝ} (ha : a < 1)
     (hO : f =O[atTop] fun u ↦ Real.exp (a * u)) :
@@ -310,8 +320,8 @@ private lemma tendsto_mul_and_integrableOn_of_isBigO (ν : ℂ) {f : ℝ → ℂ
   exact (ae_restrict_iff' measurableSet_Ioi).mpr
     (Eventually.of_forall fun u hu ↦ (hbound u (le_of_lt hu)).2)
 
-/-- **`I_ν` grows.** For every complex order `ν` and every `a < 1`, the restriction of `I_ν` to
-the positive axis is not `O(e^{a u})` as `u → ∞`. -/
+/-- *$`I_{\nu}` grows.* For every complex order {lean}`ν` and every $`a < 1`, the restriction of
+$`I_{\nu}` to the positive axis is not $`O(e^{a u})` as $`u \to \infty`. -/
 theorem not_isBigO_besselI_exp (ν : ℂ) {a : ℝ} (ha : a < 1) :
     ¬ (fun u : ℝ ↦ besselI ν u) =O[atTop] fun u ↦ Real.exp (a * u) := by
   intro hO
@@ -358,10 +368,10 @@ theorem not_isBigO_besselI_exp (ν : ℂ) {a : ℝ} (ha : a < 1) :
   exact not_tendsto_nhds_of_tendsto_atTop
     (tendsto_norm_atTop_atTop.comp Real.tendsto_log_atTop) _ h
 
-/-- **The decaying solutions of the modified Bessel equation.** A solution `w : ℝ → ℂ` of
-`u² w′′ + u w′ − (u² + ν²) w = 0` on `(0, ∞)` that is `O(e^{a u})` as `u → ∞` for some `a < 1`,
-for instance one bounded by `C e^{−u/2}` for large `u`, is a constant multiple of `K_ν` on
-`(0, ∞)`. -/
+/-- *The decaying solutions of the modified Bessel equation.* A solution
+$`w : \mathbb{R} \to \mathbb{C}` of $`u^2 w'' + u w' - (u^2 + \nu^2) w = 0` on $`(0, \infty)` that
+is $`O(e^{a u})` as $`u \to \infty` for some $`a < 1`, for instance one bounded by $`C e^{-u/2}` for
+large $`u`, is a constant multiple of $`K_{\nu}` on $`(0, \infty)`. -/
 theorem exists_eqOn_mul_positiveAxisBesselK_of_modified_bessel_ode_of_isBigO
     (hw : DifferentiableOn ℝ w (Ioi 0)) (hw' : DifferentiableOn ℝ (deriv w) (Ioi 0))
     (hode : ∀ u : ℝ, 0 < u →

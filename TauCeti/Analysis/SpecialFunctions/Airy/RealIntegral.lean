@@ -11,49 +11,61 @@ import Mathlib.Analysis.Complex.HasPrimitives
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Analysis.SpecialFunctions.Airy.RayIntegral
 import TauCeti.MeasureTheory.Integral.Exp.PowerDecay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real integrals of the Airy functions
 
-For real `x`, as improper integrals (DLMF 9.5.1–9.5.3):
+For real $`x`, as improper integrals (DLMF 9.5.1–9.5.3):
 
-* `Ai(x) = π⁻¹ ∫₀^∞ cos(t³/3 + x t) dt` (`TauCeti.airyAi_cos_integral`);
-* `Ai(−x) = (√x/π) ∫_{−1}^∞ cos(x^{3/2}(t³/3 + t² − 2/3)) dt` for `x > 0`
-  (`TauCeti.airyAi_neg_cos_integral`);
-* `Bi(x) = π⁻¹ ∫₀^∞ (exp(−t³/3 + x t) + sin(t³/3 + x t)) dt`, the first integral absolutely
-  convergent (`TauCeti.airyBi_real_integral`).
+* $`\operatorname{Ai}(x) = \pi^{-1} \int_0^{\infty} \cos(t^3/3 + x t)\, dt`
+  ({forward}`TauCeti.airyAi_cos_integral`);
+* $`\operatorname{Ai}(-x) = (\sqrt{x}/\pi) \int_{-1}^{\infty} \cos(x^{3/2}(t^3/3 + t^2 - 2/3))\, dt`
+  for $`x > 0` ({forward}`TauCeti.airyAi_neg_cos_integral`);
+* $`\operatorname{Bi}(x) = \pi^{-1} \int_0^{\infty} (\exp(-t^3/3 + x t) + \sin(t^3/3 + x t))\, dt`,
+  the first integral absolutely convergent ({forward}`TauCeti.airyBi_real_integral`).
 
-All three come from one complex limit: `∫₀^R exp(i(t³/3 + x t)) dt → π (Ai(x) + i Gi(x))` as
-`R → ∞`, locally uniformly in `x`
-(`TauCeti.tendstoLocallyUniformly_integral_cexp_I_mul_cube_div_three_add_mul`). The integrand is
-entire; the segment `[0, R]` is rotated onto the ray `arg t = π/6`, where
-`exp(i(t³/3 + x t))` decays like `exp(−r³/3)`, and the arc `|t| = R`, `0 ≤ arg t ≤ π/6`
-contributes at most `π/R²` by a Jordan-type bound. The rotated ray is the ray of the Airy contour
-integrals through `e^{−πi/3}` (`TauCeti.integral_cexp_cube_div_three_sub_mul_eq_scorerHi`), whose
-value is `π Hi(x e^{2πi/3})`, and the connection formula 9.12.13 of the Scorer functions turns
-`π e^{πi/6} Hi(x e^{2πi/3})` into `π (Ai(x) + i Gi(x))`. The real and imaginary parts give the
-cosine integral of `Ai` and the sine integral `Gi(x) = π⁻¹ ∫₀^∞ sin(t³/3 + x t) dt`
-(DLMF 9.12.19, `TauCeti.scorerGi_sin_integral`), whose sum with `Hi(x)` is 9.5.3.
+All three come from one complex limit:
+$`\int_0^R \exp(i(t^3/3 + x t))\, dt \to \pi (\operatorname{Ai}(x) + i \operatorname{Gi}(x))` as
+$`R \to \infty`, locally uniformly in $`x`
+({forward}`TauCeti.tendstoLocallyUniformly_integral_cexp_I_mul_cube_div_three_add_mul`). The
+integrand is entire; the segment $`[0, R]` is rotated onto the ray $`\arg t = \pi/6`, where
+$`\exp(i(t^3/3 + x t))` decays like $`\exp(-r^3/3)`, and the arc $`|t| = R`,
+$`0 \le \arg t \le \pi/6` contributes at most $`\pi/R^2` by a Jordan-type bound. The rotated ray is
+the ray of the Airy contour integrals through $`e^{-\pi i/3}`
+({name}`TauCeti.integral_cexp_cube_div_three_sub_mul_eq_scorerHi`), whose value is
+$`\pi \operatorname{Hi}(x e^{2\pi i/3})`, and the connection formula 9.12.13 of the Scorer functions
+turns $`\pi e^{\pi i/6} \operatorname{Hi}(x e^{2\pi i/3})` into
+$`\pi (\operatorname{Ai}(x) + i \operatorname{Gi}(x))`. The real and imaginary parts give the cosine
+integral of $`\operatorname{Ai}` and the sine integral
+$`\operatorname{Gi}(x) = \pi^{-1} \int_0^{\infty} \sin(t^3/3 + x t)\, dt` (DLMF 9.12.19,
+{forward}`TauCeti.scorerGi_sin_integral`), whose sum with $`\operatorname{Hi}(x)` is 9.5.3.
 
 ## Main results
 
-* `TauCeti.tendstoLocallyUniformly_integral_cexp_I_mul_cube_div_three_add_mul`;
-* `TauCeti.tendstoLocallyUniformly_integral_cos_cube_div_three_add_mul`,
-  `TauCeti.tendstoLocallyUniformly_integral_sin_cube_div_three_add_mul`: the cosine and sine
-  integrals converge locally uniformly in `x`;
-* `TauCeti.airyAi_cos_integral` (9.5.1), `TauCeti.scorerGi_sin_integral` (9.12.19),
-  `TauCeti.airyAi_neg_cos_integral` (9.5.2), `TauCeti.airyBi_real_integral` (9.5.3).
+* {forward}`TauCeti.tendstoLocallyUniformly_integral_cexp_I_mul_cube_div_three_add_mul`;
+* {forward}`TauCeti.tendstoLocallyUniformly_integral_cos_cube_div_three_add_mul`,
+  {forward}`TauCeti.tendstoLocallyUniformly_integral_sin_cube_div_three_add_mul`: the cosine and
+  sine integrals converge locally uniformly in $`x`;
+* {forward}`TauCeti.airyAi_cos_integral` (9.5.1), {forward}`TauCeti.scorerGi_sin_integral`
+  (9.12.19), {forward}`TauCeti.airyAi_neg_cos_integral` (9.5.2),
+  {forward}`TauCeti.airyBi_real_integral` (9.5.3).
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §9.5(i) and §9.12(vii),
-  <https://dlmf.nist.gov/9.5.i>, <https://dlmf.nist.gov/9.12.vii>.
+  {url}`https://dlmf.nist.gov/9.5.i`, {url}`https://dlmf.nist.gov/9.12.vii`.
 
-The rotation onto the ray `arg t = π/6`, the arc bound and the substitution for 9.5.2 are adapted
-from B. Braams, `lean-DLMF`, <https://github.com/bjbraams/lean-DLMF>, file
-`DLMF/Airy/IntegralRepresentations/Oscillatory.lean` (`tendsto_oscillatory`, `arc_bound`,
-`airyAi_cos_integral`, `airyBi_real_integral`, `airyAi_neg_cos_integral`); there the limit is
-identified through the contour integrals of `Ai` and `Bi`, here through the ray integral of `Hi`.
+The rotation onto the ray $`\arg t = \pi/6`, the arc bound and the substitution for 9.5.2 are
+adapted from B. Braams, lean-DLMF, {url}`https://github.com/bjbraams/lean-DLMF`, file
+DLMF/Airy/IntegralRepresentations/Oscillatory.lean (the source's oscillatory limit lemma, the
+source's arc bound lemma, {forward (full := TauCeti.airyAi_cos_integral)}`airyAi_cos_integral`,
+{forward (full := TauCeti.airyBi_real_integral)}`airyBi_real_integral`,
+{forward (full := TauCeti.airyAi_neg_cos_integral)}`airyAi_neg_cos_integral`); there the limit is
+identified through the contour integrals of $`\operatorname{Ai}` and $`\operatorname{Bi}`, here
+through the ray integral of $`\operatorname{Hi}`.
 -/
 
 public section
@@ -65,11 +77,11 @@ open scoped Real Topology
 
 namespace TauCeti
 
-/-! ### The rotation onto the ray `arg t = π/6` -/
+/-! ### The rotation onto the ray $`\arg t = \pi/6` -/
 
-/-- The integral of `exp(i(t³/3 + x t))` over `[0, R]` is the integral along the segment
-`[0, R e^{πi/6}]` minus the integral along the arc `|t| = R`, `0 ≤ arg t ≤ π/6`, since the
-integrand is entire. -/
+/-- The integral of $`\exp(i(t^3/3 + x t))` over $`[0, R]` is the integral along the segment
+$`[0, R e^{\pi i/6}]` minus the integral along the arc $`|t| = R`, $`0 \le \arg t \le \pi/6`, since
+the integrand is entire. -/
 private theorem integral_eq_ray_sub_arc (x R : ℝ) :
     ∫ t in (0 : ℝ)..R, cexp (I * ((t : ℂ) ^ 3 / 3 + x * t)) =
       (∫ r in (0 : ℝ)..R, cexp (π * I / 6) * cexp (I * (((r : ℂ) * cexp (π * I / 6)) ^ 3 / 3 +
@@ -112,8 +124,8 @@ private theorem integral_eq_ray_sub_arc (x R : ℝ) :
   rw [h1, h2, harc]
   ring
 
-/-- On the ray `arg t = π/6`, `e^{πi/6} exp(i(t³/3 + x t))` is `i` times the integrand of the
-Airy contour integrals along the ray through `e^{−πi/3}`. -/
+/-- On the ray $`\arg t = \pi/6`, $`e^{\pi i/6} \exp(i(t^3/3 + x t))` is $`i` times the integrand of
+the Airy contour integrals along the ray through $`e^{-\pi i/3}`. -/
 private theorem ray_integrand_eq (x r : ℝ) :
     cexp (π * I / 6) * cexp (I * (((r : ℂ) * cexp (π * I / 6)) ^ 3 / 3 +
         x * ((r : ℂ) * cexp (π * I / 6)))) =
@@ -129,7 +141,8 @@ private theorem ray_integrand_eq (x r : ℝ) :
   rw [he]
   ring
 
-/-- The integral along the ray `arg t = π/6` is `π (Ai(x) + i Gi(x))`. -/
+/-- The integral along the ray $`\arg t = \pi/6` is
+$`\pi (\operatorname{Ai}(x) + i \operatorname{Gi}(x))`. -/
 private theorem integral_ray_eq (x : ℝ) :
     ∫ r in Ioi (0 : ℝ), cexp (π * I / 6) * cexp (I * (((r : ℂ) * cexp (π * I / 6)) ^ 3 / 3 +
         x * ((r : ℂ) * cexp (π * I / 6)))) = π * (airyAi x + I * scorerGi x) := by
@@ -143,7 +156,7 @@ private theorem integral_ray_eq (x : ℝ) :
 
 /-! ### The arc and the tail of the ray -/
 
-/-- The norm of the integrand on the arc `|t| = R`. -/
+/-- The norm of the integrand on the arc $`|t| = R`. -/
 private theorem norm_arc_integrand (x R y : ℝ) :
     ‖I * R * cexp (y * I) *
         cexp (I * (((R : ℂ) * cexp (y * I)) ^ 3 / 3 + x * ((R : ℂ) * cexp (y * I))))‖ =
@@ -160,8 +173,8 @@ private theorem norm_arc_integrand (x R y : ℝ) :
     exp_ofReal_mul_I_re, exp_ofReal_mul_I_im, zero_mul, one_mul, add_re, div_ofNat_re]
   ring
 
-/-- **Jordan-type bound** for the arc `|t| = R`, `0 ≤ arg t ≤ π/6`: its contribution is at most
-`π/R²` once `R > 0` and `R² ≥ 6|x|`. -/
+/-- *Jordan-type bound* for the arc $`|t| = R`, $`0 \le \arg t \le \pi/6`: its contribution is at
+most $`\pi/R^2` once $`R > 0` and $`R^2 \ge 6|x|`. -/
 private theorem norm_integral_arc_le (x : ℝ) {R : ℝ} (hR0 : 0 < R) (hRx : 6 * |x| ≤ R ^ 2) :
     ‖∫ y in (0 : ℝ)..(π / 6), I * R * cexp (y * I) *
         cexp (I * (((R : ℂ) * cexp (y * I)) ^ 3 / 3 + x * ((R : ℂ) * cexp (y * I))))‖ ≤
@@ -207,8 +220,9 @@ private theorem norm_integral_arc_le (x : ℝ) {R : ℝ} (hR0 : 0 < R) (hRx : 6 
         nlinarith [mul_pos (one_div_pos.2 ha0) (Real.exp_pos (-(R ^ 3 / π) * (π / 6)))]
     _ = π / R ^ 2 := by field_simp
 
-/-- For all large `R` and all `|x| ≤ M`, the distance of `∫₀^R exp(i(t³/3 + x t)) dt` from
-its limit is at most the tail `∫_R^∞ exp(−t³/3 + M t) dt` plus the arc bound `π/R²`. -/
+/-- For all large $`R` and all $`|x| \le M`, the distance of $`\int_0^R \exp(i(t^3/3 + x t))\, dt`
+from its limit is at most the tail $`\int_R^{\infty} \exp(-t^3/3 + M t) dt` plus the arc bound
+$`\pi/R^2`. -/
 private theorem eventually_norm_integral_sub_le (M : ℝ) : ∀ᶠ R in atTop, ∀ x : ℝ, |x| ≤ M →
     ‖(∫ t in (0 : ℝ)..R, cexp (I * ((t : ℂ) ^ 3 / 3 + x * t))) -
         π * (airyAi x + I * scorerGi x)‖ ≤
@@ -256,8 +270,9 @@ private theorem eventually_norm_integral_sub_le (M : ℝ) : ∀ᶠ R in atTop, �
 
 /-! ### The limits -/
 
-/-- **The oscillatory Airy integral**: for real `x`,
-`∫₀^R exp(i(t³/3 + x t)) dt → π (Ai(x) + i Gi(x))` as `R → ∞`, locally uniformly in `x`. -/
+/-- *The oscillatory Airy integral*: for real {lean}`x`,
+$`\int_0^R \exp(i(t^3/3 + x t))\, dt \to \pi (\operatorname{Ai}(x) + i \operatorname{Gi}(x))` as
+$`R \to \infty`, locally uniformly in {lean}`x`. -/
 theorem tendstoLocallyUniformly_integral_cexp_I_mul_cube_div_three_add_mul :
     TendstoLocallyUniformly
       (fun (R : ℝ) (x : ℝ) => ∫ t in (0 : ℝ)..R, cexp (I * ((t : ℂ) ^ 3 / 3 + x * t)))
@@ -276,15 +291,16 @@ theorem tendstoLocallyUniformly_integral_cexp_I_mul_cube_div_three_add_mul :
   rw [dist_comm, dist_eq_norm]
   exact (hR x (by simpa using hM x hx)).trans_lt h
 
-/-- The real part of the oscillatory integrand is `cos(t³/3 + x t)`, its imaginary part
-`sin(t³/3 + x t)`. -/
+/-- The real part of the oscillatory integrand is $`\cos(t^3/3 + x t)`, its imaginary part
+$`\sin(t^3/3 + x t)`. -/
 private theorem cexp_I_mul_eq (x t : ℝ) :
     cexp (I * ((t : ℂ) ^ 3 / 3 + x * t)) = cexp (((t ^ 3 / 3 + x * t : ℝ) : ℂ) * I) := by
   push_cast
   ring_nf
 
-/-- **Locally uniform convergence of the cosine integral**: for real `x`,
-`∫₀^R cos(t³/3 + x t) dt → π Ai(x)` as `R → ∞`, locally uniformly in `x`. -/
+/-- *Locally uniform convergence of the cosine integral*: for real {lean}`x`,
+$`\int_0^R \cos(t^3/3 + x t)\, dt \to \pi \operatorname{Ai}(x)` as $`R \to \infty`, locally
+uniformly in {lean}`x`. -/
 theorem tendstoLocallyUniformly_integral_cos_cube_div_three_add_mul :
     TendstoLocallyUniformly (fun (R : ℝ) (x : ℝ) => ∫ t in (0 : ℝ)..R, Real.cos (t ^ 3 / 3 + x * t))
       (fun x : ℝ => π * Real.airyAi x) atTop := by
@@ -300,8 +316,9 @@ theorem tendstoLocallyUniformly_integral_cos_cube_div_three_add_mul :
     simp only [mul_re, mul_im, add_re, add_im, ofReal_re, ofReal_im, I_re, I_im]
     ring
 
-/-- **Locally uniform convergence of the sine integral**: for real `x`,
-`∫₀^R sin(t³/3 + x t) dt → π Gi(x)` as `R → ∞`, locally uniformly in `x`. -/
+/-- *Locally uniform convergence of the sine integral*: for real {lean}`x`,
+$`\int_0^R \sin(t^3/3 + x t)\, dt \to \pi \operatorname{Gi}(x)` as $`R \to \infty`, locally
+uniformly in {lean}`x`. -/
 theorem tendstoLocallyUniformly_integral_sin_cube_div_three_add_mul :
     TendstoLocallyUniformly (fun (R : ℝ) (x : ℝ) => ∫ t in (0 : ℝ)..R, Real.sin (t ^ 3 / 3 + x * t))
       (fun x : ℝ => π * Real.scorerGi x) atTop := by
@@ -317,25 +334,28 @@ theorem tendstoLocallyUniformly_integral_sin_cube_div_three_add_mul :
     simp only [mul_re, mul_im, add_re, add_im, ofReal_re, ofReal_im, I_re, I_im]
     ring
 
-/-- **The cosine integral of `Ai`** (DLMF 9.5.1): for real `x`,
-`Ai(x) = π⁻¹ ∫₀^∞ cos(t³/3 + x t) dt` as an improper integral. -/
+/-- *The cosine integral of $`\operatorname{Ai}`* (DLMF 9.5.1): for real {lean}`x`,
+$`\operatorname{Ai}(x) = \pi^{-1} \int_0^{\infty} \cos(t^3/3 + x t)\, dt` as an improper integral.
+-/
 theorem airyAi_cos_integral (x : ℝ) :
     Tendsto (fun R : ℝ => ∫ t in (0 : ℝ)..R, Real.cos (t ^ 3 / 3 + x * t)) atTop
       (𝓝 (π * Real.airyAi x)) :=
   (tendstoLocallyUniformlyOn_univ.mpr
     tendstoLocallyUniformly_integral_cos_cube_div_three_add_mul).tendsto_at (mem_univ x)
 
-/-- **The sine integral of `Gi`** (DLMF 9.12.19): for real `x`,
-`Gi(x) = π⁻¹ ∫₀^∞ sin(t³/3 + x t) dt` as an improper integral. -/
+/-- *The sine integral of $`\operatorname{Gi}`* (DLMF 9.12.19): for real {lean}`x`,
+$`\operatorname{Gi}(x) = \pi^{-1} \int_0^{\infty} \sin(t^3/3 + x t)\, dt` as an improper integral.
+-/
 theorem scorerGi_sin_integral (x : ℝ) :
     Tendsto (fun R : ℝ => ∫ t in (0 : ℝ)..R, Real.sin (t ^ 3 / 3 + x * t)) atTop
       (𝓝 (π * Real.scorerGi x)) :=
   (tendstoLocallyUniformlyOn_univ.mpr
     tendstoLocallyUniformly_integral_sin_cube_div_three_add_mul).tendsto_at (mem_univ x)
 
-/-- **The real integral of `Bi`** (DLMF 9.5.3): for real `x`,
-`Bi(x) = π⁻¹ ∫₀^∞ (exp(−t³/3 + x t) + sin(t³/3 + x t)) dt`, where the first integrand is
-integrable on `(0, ∞)` and the integral of the sum is improper. -/
+/-- *The real integral of $`\operatorname{Bi}`* (DLMF 9.5.3): for real {lean}`x`,
+$`\operatorname{Bi}(x) = \pi^{-1} \int_0^{\infty} (\exp(-t^3/3 + x t) + \sin(t^3/3 + x t))\, dt`,
+where the first integrand is integrable on $`(0, \infty)` and the integral of the sum is improper.
+-/
 theorem airyBi_real_integral (x : ℝ) :
     IntegrableOn (fun t : ℝ => Real.exp (-t ^ 3 / 3 + x * t)) (Ioi 0) ∧
       Tendsto (fun R : ℝ => ∫ t in (0 : ℝ)..R,
@@ -356,8 +376,9 @@ theorem airyBi_real_integral (x : ℝ) :
     (Continuous.intervalIntegrable (by fun_prop) _ _)]
   rfl
 
-/-- **The cosine integral of `Ai` on the negative axis** (DLMF 9.5.2): for `x > 0`,
-`Ai(−x) = (√x/π) ∫_{−1}^∞ cos(x^{3/2}(t³/3 + t² − 2/3)) dt` as an improper integral. -/
+/-- *The cosine integral of $`\operatorname{Ai}` on the negative axis* (DLMF 9.5.2): for $`x > 0`,
+$`\operatorname{Ai}(-x) = (\sqrt{x}/\pi) \int_{-1}^{\infty} \cos(x^{3/2}(t^3/3 + t^2 - 2/3))\, dt`
+as an improper integral. -/
 theorem airyAi_neg_cos_integral {x : ℝ} (hx : 0 < x) :
     Tendsto (fun R : ℝ => ∫ t in (-1 : ℝ)..R,
       Real.cos (x ^ (3 / 2 : ℝ) * (t ^ 3 / 3 + t ^ 2 - 2 / 3))) atTop

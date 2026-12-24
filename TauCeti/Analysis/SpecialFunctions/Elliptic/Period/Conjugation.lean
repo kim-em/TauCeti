@@ -6,23 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex conjugation of period lattices
 
-The complex conjugate of a period pair `(ω₁, ω₂)` is the period pair `(conj ω₁, conj ω₂)`
-(`PeriodPair.instInvolutiveStar`), whose lattice is the complex conjugate `conj Λ` of `Λ`, with
-`g₂(conj Λ) = conj g₂(Λ)` and `g₃(conj Λ) = conj g₃(Λ)` (`PeriodPair.g₂_star`,
-`PeriodPair.g₃_star`, all in `TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Pair`).
+The complex conjugate of a period pair $`(\omega_1, \omega_2)` is the period pair
+$`(\operatorname{conj}(\omega_1), \operatorname{conj}(\omega_2))`
+({name}`PeriodPair.instInvolutiveStar`), whose lattice is the complex conjugate
+$`\operatorname{conj}(\Lambda)` of $`\Lambda`, with
+$`g_2(\operatorname{conj}(\Lambda)) = \operatorname{conj}(g_2(\Lambda))` and
+$`g_3(\operatorname{conj}(\Lambda)) = \operatorname{conj}(g_3(\Lambda))`
+({name}`PeriodPair.g₂_star`, {name}`PeriodPair.g₃_star`, all in
+{module}`TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Pair`).
 
-For a complex elliptic curve `E`, the conjugate curve `Ē = E.map conj` has `c₄(Ē) = conj c₄(E)` and
-`c₆(Ē) = conj c₆(E)`. Since the period lattice is pinned by `g₂ = c₄ / 12` and `g₃ = c₆ / 216`
-(`WeierstrassCurve.periodLattice_eq_iff_g₂_eq_and_g₃_eq`), the period lattice of `Ē` is the
-complex conjugate of that of `E` (`WeierstrassCurve.mem_periodLattice_map_conj`). The two lattices
-have the same covolume (`WeierstrassCurve.covolume_periodLattice_map_conj`), since this holds for
-the lattice of every conjugate period pair (`PeriodPair.covolume_lattice_star`). For a curve
-defined over `ℝ` the conjugate curve is the curve itself, so its period lattice is stable under
-complex conjugation (`WeierstrassCurve.conj_mem_periodLattice_map_algebraMap_iff`).
+For a complex elliptic curve $`E`, the conjugate curve
+$`\bar{E} = E.\operatorname{map}(\operatorname{conj})` has
+$`c_4(\bar{E}) = \operatorname{conj}(c_4(E))` and $`c_6(\bar{E}) = \operatorname{conj}(c_6(E))`.
+Since the period lattice is pinned by $`g_2 = c_4 / 12` and $`g_3 = c_6 / 216`
+({name}`WeierstrassCurve.periodLattice_eq_iff_g₂_eq_and_g₃_eq`), the period lattice of
+{forward_lean}`Ē` is the complex conjugate of that of $`E`
+({forward}`WeierstrassCurve.mem_periodLattice_map_conj`). The two lattices have the same covolume
+({forward}`WeierstrassCurve.covolume_periodLattice_map_conj`), since this holds for the lattice of
+every conjugate period pair ({name}`PeriodPair.covolume_lattice_star`). For a curve defined over
+$`\mathbb{R}` the conjugate curve is the curve itself, so its period lattice is stable under complex
+conjugation ({forward}`WeierstrassCurve.conj_mem_periodLattice_map_algebraMap_iff`).
 
 For an elliptic curve over a number field and a complex place, the two conjugate embeddings give
 conjugate curves; the covolume statement says that the covolume of the period lattice does not
@@ -31,16 +41,18 @@ the shape of the period lattice of a real curve.
 
 ## Main results
 
-* `WeierstrassCurve.periodLattice_map_conj_eq`: the period lattice of `Ē` is spanned by the
-  conjugate of any period pair spanning that of `E`.
-* `WeierstrassCurve.mem_periodLattice_map_conj`: `z ∈ Λ(Ē) ↔ conj z ∈ Λ(E)`.
-* `WeierstrassCurve.covolume_periodLattice_map_conj`: `covol Λ(Ē) = covol Λ(E)`.
-* `WeierstrassCurve.conj_mem_periodLattice_map_algebraMap_iff`: the period lattice of a real
-  elliptic curve is stable under complex conjugation.
+* {forward}`WeierstrassCurve.periodLattice_map_conj_eq`: the period lattice of {forward_lean}`Ē` is
+  spanned by the conjugate of any period pair spanning that of $`E`.
+* {forward}`WeierstrassCurve.mem_periodLattice_map_conj`:
+  $`z \in \Lambda(\bar{E}) \iff \operatorname{conj}(z) \in \Lambda(E)`.
+* {forward}`WeierstrassCurve.covolume_periodLattice_map_conj`:
+  $`\operatorname{covol}(\Lambda(\bar{E})) = \operatorname{covol}(\Lambda(E))`.
+* {forward}`WeierstrassCurve.conj_mem_periodLattice_map_algebraMap_iff`: the period lattice of a
+  real elliptic curve is stable under complex conjugation.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, Graduate Texts in
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, Graduate Texts in
   Mathematics 151, Springer, 1994, §V.2.
 -/
 
@@ -53,16 +65,16 @@ namespace WeierstrassCurve
 
 variable {E : WeierstrassCurve ℂ} [E.IsElliptic]
 
-/-- The period lattice of the conjugate curve `E.map conj` is spanned by the conjugate of every
-period pair spanning the period lattice of `E`. -/
+/-- The period lattice of the conjugate curve {lean}`E.map conj` is spanned by the conjugate of
+every period pair spanning the period lattice of {lean}`E`. -/
 theorem periodLattice_map_conj_eq {L : PeriodPair} (h : E.periodLattice = L.lattice) :
     (E.map (starRingEnd ℂ)).periodLattice = (star L).lattice := by
   obtain ⟨h₂, h₃⟩ := periodLattice_eq_iff_g₂_eq_and_g₃_eq.mp h
   exact periodLattice_eq_iff_g₂_eq_and_g₃_eq.mpr
     ⟨by simp [h₂, map_c₄, map_ofNat], by simp [h₃, map_c₆, map_ofNat]⟩
 
-/-- **Complex conjugation of the period lattice**: the period lattice of the conjugate curve
-`E.map conj` is the complex conjugate of the period lattice of `E`. -/
+/-- *Complex conjugation of the period lattice*: the period lattice of the conjugate curve
+{lean}`E.map conj` is the complex conjugate of the period lattice of {lean}`E`. -/
 @[simp] theorem mem_periodLattice_map_conj {z : ℂ} :
     z ∈ (E.map (starRingEnd ℂ)).periodLattice ↔ conj z ∈ E.periodLattice := by
   obtain ⟨L, hL⟩ := E.exists_periodPair_lattice_eq_periodLattice
@@ -77,7 +89,7 @@ covolume. -/
   convert L.covolume_lattice_star using 2
   exacts [periodLattice_map_conj_eq hL.symm, hL.symm]
 
-/-- **The period lattice of a real elliptic curve is stable under complex conjugation.** -/
+/-- *The period lattice of a real elliptic curve is stable under complex conjugation.* -/
 @[simp] theorem conj_mem_periodLattice_map_algebraMap_iff (W : WeierstrassCurve ℝ) [W.IsElliptic]
     {z : ℂ} :
     conj z ∈ (W.map (algebraMap ℝ ℂ)).periodLattice ↔

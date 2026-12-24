@@ -8,75 +8,90 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.Topology
 import Mathlib.AlgebraicGeometry.EllipticCurve.IsomOfJ
 import Mathlib.Analysis.Complex.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The period lattice of a complex elliptic curve
 
-A period lattice `Λ` is recovered from its Weierstrass curve
-`E_Λ : y² = x³ - (g₂ / 4) x - g₃ / 4`: two lattices with the same invariants `g₂` and `g₃` are
-equal (`PeriodPair.lattice_eq_iff_g₂_eq_and_g₃_eq`). Homothetic lattices `Λ' = c Λ` have
-`g₂(Λ') = c⁻⁴ g₂(Λ)` and `g₃(Λ') = c⁻⁶ g₃(Λ)`, so the content is that a scalar `c` with
-`c⁴ g₂ = g₂` and `c⁶ g₃ = g₃` preserves `Λ`. When `g₂ g₃ ≠ 0` this forces `c = ±1`. When
-`g₃ = 0` the curve has `j = 1728`, so `Λ` is homothetic to `ℤ i + ℤ`, which is preserved by
-multiplication by `i` and hence by every fourth root of unity; when `g₂ = 0` the curve has `j = 0`
-and `Λ` is homothetic to `ℤ ρ + ℤ`, preserved by every sixth root of unity.
+A period lattice $`\Lambda` is recovered from its Weierstrass curve
+$`E_{\Lambda} : y^2 = x^3 - (g_2 / 4) x - g_3 / 4`: two lattices with the same invariants $`g_2` and
+$`g_3` are equal ({name}`PeriodPair.lattice_eq_iff_g₂_eq_and_g₃_eq`). Homothetic lattices
+$`\Lambda' = c \Lambda` have $`g_2(\Lambda') = c^{-4} g_2(\Lambda)` and
+$`g_3(\Lambda') = c^{-6} g_3(\Lambda)`, so the content is that a scalar $`c` with $`c^4 g_2 = g_2`
+and $`c^6 g_3 = g_3` preserves $`\Lambda`. When $`g_2 g_3 \ne 0` this forces $`c = \pm1`. When
+$`g_3 = 0` the curve has $`j = 1728`, so $`\Lambda` is homothetic to $`\mathbb{Z} i + \mathbb{Z}`,
+which is preserved by multiplication by $`i` and hence by every fourth root of unity; when
+$`g_2 = 0` the curve has $`j = 0` and $`\Lambda` is homothetic to $`\mathbb{Z} \rho + \mathbb{Z}`,
+preserved by every sixth root of unity.
 
-Consequently a change of variables between two lattice curves `E_Λ` and `E_{Λ'}` is a rescaling,
-and `Λ' = u Λ` for its scaling factor `u` (`PeriodPair.lattice_eq_smul_of_variableChange_smul_eq`).
-Every elliptic curve `E` over `ℂ` is the image of some `E_Λ` under a change of variables with
-`u = 1`, and by the above this `Λ` is unique: it is the **period lattice** `E.periodLattice` of `E`.
-The normalization `u = 1` is the one under which the invariant differential
-`dx / (2y + a₁x + a₃)` of `E` pulls back to `dz` along the lattice point map
-`z ↦ (℘(z), ℘'(z) / 2)` composed with the point isomorphism from `E_Λ` to `E` induced by
-the chosen change of variables with `u = 1`, so
-`E.periodLattice` is the lattice of periods of that differential; differentials themselves are not
-used here. A change of variables with `u = 1` preserves `c₄` and `c₆`, and `E_Λ` has
-`c₄ = 12 g₂(Λ)` and `c₆ = 216 g₃(Λ)`, so the period lattice is the unique lattice with
-`g₂ = c₄(E) / 12` and `g₃ = c₆(E) / 216`; its discriminant `g₂³ - 27 g₃²` is `Δ(E)`.
-The period lattice scales by `u` under a change of variables with scaling factor `u`
-(`WeierstrassCurve.variableChange_periodLattice`), and its covolume by `‖u‖²`; its complex scalar
-multiplier order `E.periodLattice.leftOrder` is invariant under coordinate changes and
-`j`-equivalence, and `E(ℂ)` is isomorphic as a topological group to `ℂ / E.periodLattice`.
+Consequently a change of variables between two lattice curves $`E_{\Lambda}` and $`E_{\Lambda'}` is
+a rescaling, and $`\Lambda' = u \Lambda` for its scaling factor $`u`
+({name}`PeriodPair.lattice_eq_smul_of_variableChange_smul_eq`). Every elliptic curve $`E` over
+$`\mathbb{C}` is the image of some $`E_{\Lambda}` under a change of variables with $`u = 1`, and by
+the above this $`\Lambda` is unique: it is the *period lattice* $`\operatorname{periodLattice}(E)`
+of $`E`. The normalization $`u = 1` is the one under which the invariant differential
+$`dx / (2y + a_1x + a_3)` of $`E` pulls back to $`dz` along the lattice point map
+$`z \mapsto (\mathcal{P}(z), \mathcal{P}'(z) / 2)` composed with the point isomorphism from
+$`E_{\Lambda}` to $`E` induced by the chosen change of variables with $`u = 1`, so
+{forward}`WeierstrassCurve.periodLattice` of $`E` is the lattice of periods of that differential;
+differentials themselves are not used here. A change of variables with $`u = 1` preserves $`c_4` and
+$`c_6`, and $`E_{\Lambda}` has $`c_4 = 12 g_2(\Lambda)` and $`c_6 = 216 g_3(\Lambda)`, so the period
+lattice is the unique lattice with $`g_2 = c_4(E) / 12` and $`g_3 = c_6(E) / 216`; its discriminant
+$`g_2^3 - 27 g_3^2` is $`\Delta(E)`. The period lattice scales by $`u` under a change of variables
+with scaling factor $`u` ({forward}`WeierstrassCurve.variableChange_periodLattice`), and its
+covolume by $`\|u\|^2`; its complex scalar multiplier order {name}`Submodule.leftOrder` of the
+period lattice {forward}`WeierstrassCurve.periodLattice` of $`E` is invariant under coordinate
+changes and $`j`-equivalence, and $`E(\mathbb{C})` is isomorphic as a topological group to
+$`\mathbb{C}` modulo the period lattice {forward}`WeierstrassCurve.periodLattice` of $`E`.
 
 ## Main definitions
 
-* `WeierstrassCurve.periodLattice`: the period lattice of an elliptic curve over `ℂ`.
+* {forward}`WeierstrassCurve.periodLattice`: the period lattice of an elliptic curve over
+  $`\mathbb{C}`.
 
 ## Main results
 
-* `PeriodPair.lattice_smul_eq_self_of_g₃_eq_zero`, `PeriodPair.lattice_smul_eq_self_of_g₂_eq_zero`:
-  a lattice with `g₃ = 0` is preserved by the fourth roots of unity, one with `g₂ = 0` by the
-  sixth roots of unity.
-* `PeriodPair.lattice_eq_iff_g₂_eq_and_g₃_eq`,
-  `PeriodPair.weierstrassCurve_eq_iff_lattice_eq`: **period-lattice recovery**, a lattice is
-  determined by `g₂` and `g₃`, equivalently by its Weierstrass curve.
-* `PeriodPair.lattice_eq_smul_of_variableChange_smul_eq`: a change of variables `C` taking `E_Λ`
-  to `E_{Λ'}` has `Λ' = C.u Λ`.
-* `WeierstrassCurve.periodLattice_eq_iff`: `E.periodLattice = Λ` exactly when `E` is the image of
-  `E_Λ` under a change of variables with `u = 1`.
-* `WeierstrassCurve.periodLattice_eq_iff_g₂_eq_and_g₃_eq`: `E.periodLattice` is the lattice with
-  `g₂ = c₄(E) / 12` and `g₃ = c₆(E) / 216`.
-* `WeierstrassCurve.Δ_eq_of_periodLattice_eq`, `WeierstrassCurve.j_eq_of_periodLattice_eq`: the
-  discriminant `g₂³ - 27 g₃²` and the `j`-invariant `1728 g₂³ / (g₂³ - 27 g₃²)` of the period
-  lattice are those of `E`.
-* `WeierstrassCurve.variableChange_periodLattice`: rescaling naturality of the period
+* {name}`PeriodPair.lattice_smul_eq_self_of_g₃_eq_zero`,
+  {name}`PeriodPair.lattice_smul_eq_self_of_g₂_eq_zero`: a lattice with $`g_3 = 0` is preserved by
+  the fourth roots of unity, one with $`g_2 = 0` by the sixth roots of unity.
+* {name}`PeriodPair.lattice_eq_iff_g₂_eq_and_g₃_eq`,
+  {name}`PeriodPair.weierstrassCurve_eq_iff_lattice_eq`: *period-lattice recovery*, a lattice is
+  determined by $`g_2` and $`g_3`, equivalently by its Weierstrass curve.
+* {name}`PeriodPair.lattice_eq_smul_of_variableChange_smul_eq`: a change of variables $`C` taking
+  $`E_{\Lambda}` to $`E_{\Lambda'}` has $`\Lambda' = u \Lambda` with $`u` the scaling factor of
+  $`C`.
+* {forward}`WeierstrassCurve.periodLattice_eq_iff`: $`\operatorname{periodLattice}(E) = \Lambda`
+  exactly when $`E` is the image of $`E_{\Lambda}` under a change of variables with $`u = 1`.
+* {forward}`WeierstrassCurve.periodLattice_eq_iff_g₂_eq_and_g₃_eq`:
+  {forward}`WeierstrassCurve.periodLattice` of $`E` is the lattice with $`g_2 = c_4(E) / 12` and
+  $`g_3 = c_6(E) / 216`.
+* {forward}`WeierstrassCurve.Δ_eq_of_periodLattice_eq`,
+  {forward}`WeierstrassCurve.j_eq_of_periodLattice_eq`: the discriminant $`g_2^3 - 27 g_3^2` and the
+  $`j`-invariant $`1728 g_2^3 / (g_2^3 - 27 g_3^2)` of the period lattice are those of $`E`.
+* {forward}`WeierstrassCurve.variableChange_periodLattice`: rescaling naturality of the period
   lattice.
-* `WeierstrassCurve.periodLattice_map_variableChange`: the same for a curve over a ring `R` and an
-  embedding `φ : R →+* ℂ`, where the lattice scales by `φ u`.
-* `WeierstrassCurve.covolume_variableChange_periodLattice`: a change of variables with scaling
-  factor `u` multiplies the covolume of the period lattice by `‖u‖²`.
-* `WeierstrassCurve.covolume_periodLattice_map_variableChange`: the same for a curve over a ring
-  `R` and an embedding `φ : R →+* ℂ`, where the covolume scales by `‖φ u‖²`.
-* `WeierstrassCurve.leftOrder_variableChange_periodLattice`,
-  `WeierstrassCurve.leftOrder_periodLattice_eq_of_j_eq`: coordinate-change and `j`-invariance of
-  the complex scalar multiplier order `leftOrder` of a period lattice.
-* `WeierstrassCurve.nonempty_continuousAddEquiv_periodLattice`: `E(ℂ) ≃ₜ+ ℂ / E.periodLattice`.
+* {forward}`WeierstrassCurve.periodLattice_map_variableChange`: the same for a curve over a ring
+  $`R` and an embedding a ring homomorphism $`\varphi` from $`R` to $`\mathbb{C}`, where the lattice
+  scales by $`\varphi u`.
+* {forward}`WeierstrassCurve.covolume_variableChange_periodLattice`: a change of variables with
+  scaling factor $`u` multiplies the covolume of the period lattice by $`\|u\|^2`.
+* {forward}`WeierstrassCurve.covolume_periodLattice_map_variableChange`: the same for a curve over a
+  ring $`R` and an embedding a ring homomorphism $`\varphi` from $`R` to $`\mathbb{C}`, where the
+  covolume scales by $`\|\varphi(u)\|^2`.
+* {forward}`WeierstrassCurve.leftOrder_variableChange_periodLattice`,
+  {forward}`WeierstrassCurve.leftOrder_periodLattice_eq_of_j_eq`: coordinate-change and
+  $`j`-invariance of the complex scalar multiplier order {name}`Submodule.leftOrder` of a period
+  lattice.
+* {forward}`WeierstrassCurve.nonempty_continuousAddEquiv_periodLattice`: $`E(\mathbb{C})` is
+  isomorphic as a topological additive group to $`\mathbb{C} / \operatorname{periodLattice}(E)`.
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Graduate Texts in Mathematics
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, 2nd ed., Graduate Texts in Mathematics
   106, Springer, 2009, §III.1, §VI.3–6.
-* J.-P. Serre, *A Course in Arithmetic*, Graduate Texts in Mathematics 7, Springer, 1973,
+* J.-P. Serre, _A Course in Arithmetic_, Graduate Texts in Mathematics 7, Springer, 1973,
   §VII.3.
 -/
 
@@ -91,19 +106,21 @@ namespace WeierstrassCurve
 
 variable (E : WeierstrassCurve ℂ) [E.IsElliptic]
 
-/-- The **period lattice** of an elliptic curve `E` over `ℂ`: the unique lattice `Λ` whose
-Weierstrass curve `y² = x³ - (g₂(Λ) / 4) x - g₃(Λ) / 4` is taken to `E` by a change of variables
-with scaling factor `u = 1` (`WeierstrassCurve.periodLattice_eq_iff`). The normalization `u = 1`
-makes it the lattice of periods of the invariant differential `dx / (2y + a₁x + a₃)` of `E`, which
-the lattice point map `z ↦ (℘(z), ℘'(z) / 2)`, composed with the point isomorphism from `E_Λ`
-to `E` induced by the chosen change of variables with `u = 1`, pulls back to `dz`. -/
+/-- The *period lattice* of an elliptic curve {lean}`E` over $`\mathbb{C}`: the unique lattice
+$`\Lambda` whose Weierstrass curve $`y^2 = x^3 - (g_2(\Lambda) / 4) x - g_3(\Lambda) / 4` is taken
+to {lean}`E` by a change of variables with scaling factor $`u = 1`
+({forward}`WeierstrassCurve.periodLattice_eq_iff`). The normalization $`u = 1` makes it the lattice
+of periods of the invariant differential $`dx / (2y + a_1x + a_3)` of {lean}`E`, which the lattice
+point map $`z \mapsto (\mathcal{P}(z), \mathcal{P}'(z) / 2)`, composed with the point isomorphism
+from $`E_{\Lambda}` to {lean}`E` induced by the chosen change of variables with $`u = 1`, pulls back
+to $`dz`. -/
 def periodLattice : Submodule ℤ ℂ :=
   E.exists_periodPair_variableChange_smul_eq.choose.lattice
 
 variable {E}
 
-/-- `E.periodLattice = Λ` exactly when `E` is the image of the Weierstrass curve of `Λ` under a
-change of variables with scaling factor `u = 1`. -/
+/-- $`\operatorname{periodLattice}(E) = \Lambda` exactly when {lean}`E` is the image of the
+Weierstrass curve of $`\Lambda` under a change of variables with scaling factor $`u = 1`. -/
 theorem periodLattice_eq_iff {L : PeriodPair} :
     E.periodLattice = L.lattice ↔
       ∃ C : VariableChange ℂ, C.u = 1 ∧ C • L.weierstrassCurve = E := by
@@ -126,21 +143,21 @@ instance : DiscreteTopology E.periodLattice := by
   rw [← hL]
   infer_instance
 
-/-- The period lattice of a complex elliptic curve spans `ℂ` over `ℝ`. -/
+/-- The period lattice of a complex elliptic curve spans $`\mathbb{C}` over $`\mathbb{R}`. -/
 instance : IsZLattice ℝ E.periodLattice where
   span_top := by
     obtain ⟨L, hL⟩ := E.exists_periodPair_lattice_eq_periodLattice
     rw [← hL]
     exact IsZLattice.span_top
 
-/-- The period lattice of the Weierstrass curve of `Λ` is `Λ`. -/
+/-- The period lattice of the Weierstrass curve of $`\Lambda` is $`\Lambda`. -/
 @[simp]
 theorem _root_.PeriodPair.periodLattice_weierstrassCurve (L : PeriodPair) :
     L.weierstrassCurve.periodLattice = L.lattice :=
   periodLattice_eq_iff.mpr ⟨1, rfl, one_smul _ _⟩
 
-/-- **Rescaling naturality of the period lattice**: a change of variables with scaling factor `u`
-multiplies the period lattice by `u`. -/
+/-- *Rescaling naturality of the period lattice*: a change of variables with scaling factor $`u`
+multiplies the period lattice by $`u`. -/
 theorem variableChange_periodLattice (C : VariableChange ℂ) :
     (C • E).periodLattice = E.periodLattice.map (LinearMap.mulLeft ℤ (C.u : ℂ)) := by
   obtain ⟨L, hL⟩ := E.exists_periodPair_lattice_eq_periodLattice
@@ -150,9 +167,10 @@ theorem variableChange_periodLattice (C : VariableChange ℂ) :
   · simp [VariableChange.mul_def, VariableChange.inv_def, hu₀]
   · rw [PeriodPair.weierstrassCurve_smul, mul_smul, inv_smul_smul, mul_smul, h₀]
 
-/-- **Rescaling naturality of the period lattice under an embedding**: if `W` is an elliptic curve
-over a ring `R` and `φ : R →+* ℂ`, a change of variables `C` over `R` with scaling factor `u`
-multiplies the period lattice of the complex curve `W.map φ` by `φ u`. -/
+/-- *Rescaling naturality of the period lattice under an embedding*: if {lean}`W` is an elliptic
+curve over a ring {lean}`R` and {lean}`φ : R →+* ℂ`, a change of variables {lean}`C` over {lean}`R`
+with scaling factor $`u` multiplies the period lattice of the complex curve {lean}`W.map φ` by
+$`\varphi u`. -/
 theorem periodLattice_map_variableChange {R : Type*} [CommRing R] (W : WeierstrassCurve R)
     [W.IsElliptic] (φ : R →+* ℂ) (C : VariableChange R) :
     ((C • W).map φ).periodLattice =
@@ -160,8 +178,8 @@ theorem periodLattice_map_variableChange {R : Type*} [CommRing R] (W : Weierstra
   simpa only [map_variableChange, VariableChange.map_u, Units.coe_map, MonoidHom.coe_ofClass]
     using variableChange_periodLattice (E := W.map φ) (C.map φ)
 
-/-- **The period lattice is pinned by `g₂` and `g₃`**: `E.periodLattice` is the lattice `Λ` with
-`g₂(Λ) = c₄(E) / 12` and `g₃(Λ) = c₆(E) / 216`. -/
+/-- *The period lattice is pinned by $`g_2` and $`g_3`*: {lean}`E.periodLattice` is the lattice
+$`\Lambda` with $`g_2(\Lambda) = c_4(E) / 12` and $`g_3(\Lambda) = c_6(E) / 216`. -/
 theorem periodLattice_eq_iff_g₂_eq_and_g₃_eq {L : PeriodPair} :
     E.periodLattice = L.lattice ↔ L.g₂ = E.c₄ / 12 ∧ L.g₃ = E.c₆ / 216 := by
   obtain ⟨L₀, hL₀⟩ := E.exists_periodPair_lattice_eq_periodLattice
@@ -178,22 +196,22 @@ theorem periodLattice_eq_iff_g₂_eq_and_g₃_eq {L : PeriodPair} :
   rw [← hL₀, PeriodPair.lattice_eq_iff_g₂_eq_and_g₃_eq, h₄, h₆, eq_comm (a := L₀.g₂),
     eq_comm (a := L₀.g₃)]
 
-/-- The discriminant of a complex elliptic curve is `g₂³ - 27 g₃²` for its period lattice. -/
+/-- The discriminant of a complex elliptic curve is $`g_2^3 - 27 g_3^2` for its period lattice. -/
 theorem Δ_eq_of_periodLattice_eq {L : PeriodPair} (h : E.periodLattice = L.lattice) :
     E.Δ = L.g₂ ^ 3 - 27 * L.g₃ ^ 2 := by
   obtain ⟨C, hu, rfl⟩ := periodLattice_eq_iff.mp h
   rw [variableChange_Δ, hu, PeriodPair.weierstrassCurve_Δ]
   simp
 
-/-- The `j`-invariant of a complex elliptic curve is `1728 g₂³ / (g₂³ - 27 g₃²)` for its period
-lattice. -/
+/-- The {name}`j`-invariant of a complex elliptic curve is $`1728 g_2^3 / (g_2^3 - 27 g_3^2)` for
+its period lattice. -/
 theorem j_eq_of_periodLattice_eq {L : PeriodPair} (h : E.periodLattice = L.lattice) :
     E.j = 1728 * L.g₂ ^ 3 / (L.g₂ ^ 3 - 27 * L.g₃ ^ 2) := by
   obtain ⟨C, -, rfl⟩ := periodLattice_eq_iff.mp h
   rw [variableChange_j, PeriodPair.weierstrassCurve_j]
 
-/-- **Scaling law of the covolume**: a change of variables with scaling factor `u` multiplies the
-covolume of the period lattice by `‖u‖²`. -/
+/-- *Scaling law of the covolume*: a change of variables with scaling factor $`u` multiplies the
+covolume of the period lattice by $`\|u\|^2`. -/
 theorem covolume_variableChange_periodLattice (C : VariableChange ℂ) :
     ZLattice.covolume (C • E).periodLattice =
       ‖(C.u : ℂ)‖ ^ 2 * ZLattice.covolume E.periodLattice := by
@@ -203,9 +221,10 @@ theorem covolume_variableChange_periodLattice (C : VariableChange ℂ) :
   ext z
   simp [variableChange_periodLattice, Submodule.mem_smul_pointwise_iff_exists]
 
-/-- **Scaling law of the covolume under an embedding**: if `W` is an elliptic curve over a ring `R`
-and `φ : R →+* ℂ`, a change of variables `C` over `R` with scaling factor `u` multiplies the
-covolume of the period lattice of the complex curve `W.map φ` by `‖φ u‖²`. -/
+/-- *Scaling law of the covolume under an embedding*: if {lean}`W` is an elliptic curve over a ring
+{lean}`R` and {lean}`φ : R →+* ℂ`, a change of variables {lean}`C` over {lean}`R` with scaling
+factor $`u` multiplies the covolume of the period lattice of the complex curve {lean}`W.map φ` by
+$`\|\varphi(u)\|^2`. -/
 theorem covolume_periodLattice_map_variableChange {R : Type*} [CommRing R] (W : WeierstrassCurve R)
     [W.IsElliptic] (φ : R →+* ℂ) (C : VariableChange R) :
     ZLattice.covolume ((C • W).map φ).periodLattice =
@@ -213,8 +232,10 @@ theorem covolume_periodLattice_map_variableChange {R : Type*} [CommRing R] (W : 
   simpa only [map_variableChange, VariableChange.map_u, Units.coe_map, MonoidHom.coe_ofClass]
     using covolume_variableChange_periodLattice (E := W.map φ) (C.map φ)
 
-/-- **Uniformization of a complex elliptic curve by its period lattice**: the points of an elliptic
-curve `E` over `ℂ` are isomorphic as a topological group to `ℂ / E.periodLattice`. -/
+/-- *Uniformization of a complex elliptic curve by its period lattice*: the points of an elliptic
+curve {lean}`E` over $`\mathbb{C}` are isomorphic as a topological group to $`\mathbb{C}` modulo the
+period lattice {forward}`WeierstrassCurve.periodLattice` of $`E`.
+-/
 theorem nonempty_continuousAddEquiv_periodLattice :
     Nonempty (ℂ ⧸ E.periodLattice.toAddSubgroup ≃ₜ+ E.toProjective.Point) := by
   obtain ⟨L, C, hu, rfl⟩ := E.exists_periodPair_variableChange_smul_eq
@@ -228,8 +249,8 @@ theorem nonempty_continuousAddEquiv_periodLattice :
   rw [variableChange_periodLattice]
   exact E.periodLattice.leftOrder_smul C.u.isUnit.isRegular.left (by simp)
 
-/-- Complex elliptic curves with the same `j`-invariant have the same period-lattice multiplier
-order. -/
+/-- Complex elliptic curves with the same {name}`j`-invariant have the same period-lattice
+multiplier order. -/
 theorem leftOrder_periodLattice_eq_of_j_eq {E E' : WeierstrassCurve ℂ} [E.IsElliptic]
     [E'.IsElliptic] (h : E.j = E'.j) : E.periodLattice.leftOrder = E'.periodLattice.leftOrder := by
   obtain ⟨C, rfl⟩ := exists_variableChange_of_j_eq E E' h

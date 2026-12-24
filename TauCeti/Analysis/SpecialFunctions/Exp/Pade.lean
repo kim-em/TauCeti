@@ -17,54 +17,62 @@ import TauCeti.Analysis.Calculus.Deriv.Polynomial
 import TauCeti.Data.Nat.Choose.Vandermonde
 import TauCeti.RingTheory.PowerSeries.Exp.Basic
 import TauCeti.RingTheory.PowerSeries.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Padé approximants of the exponential
 
-For `k m : ℕ` the `[k/m]` Padé approximant of `eᶻ` is `p_km / q_km` with
+For $`k m : \mathbb{N}` the $`[k/m]` Padé approximant of $`e^z` is $`p_{km} / q_{km}` with
 
-`p_km(z) = ∑_{j ≤ k} (k + m - j)! k! / ((k + m)! (k - j)! j!) zʲ` and `q_km(z) = p_mk(-z)`.
+$`p_{km}(z) = \sum_{j \le k} \frac{(k + m - j)!\, k!}{(k + m)!\, (k - j)!\, j!} z^j` and
+$`q_{km}(z) = p_{mk}(-z)`.
 
-It is the unique pair with `deg p ≤ k`, `deg q ≤ m`, `q(0) = 1` such that `q(z) eᶻ - p(z)`
-vanishes to order at least `k + m + 1` at `0`.
+It is the unique pair with $`\deg p \le k`, $`\deg q \le m`, $`q(0) = 1` such that
+$`q(z) e^z - p(z)` vanishes to order at least $`k + m + 1` at $`0`.
 
 ## Main definitions
 
-* `TauCeti.padeNum k m`, `TauCeti.padeDen k m`: the polynomials `p_km` and `q_km`.
+* {forward_lean}`TauCeti.padeNum k m`, {forward_lean}`TauCeti.padeDen k m`: the polynomials
+  $`p_{km}` and $`q_{km}`.
 
 ## Main results
 
-* `TauCeti.isBakerPade_exp_padeNum_padeDen`: `p_km / q_km` is the Baker approximant `[k/m]` of
-  the formal exponential series, in the sense of `PowerSeries.IsBakerPade`.
-* `Polynomial.natCast_le_analyticOrderAt_iff_X_pow_dvd`: `q(z) eᶻ - p(z)` vanishes to order at
-  least `n` at `0` exactly when `Xⁿ` divides the formal power series `p - exp · q`.
-* `TauCeti.le_analyticOrderAt_padeDen_mul_exp_sub_padeNum`: the order condition.
-* `PowerSeries.IsBakerPade.eq_padeNum_and_eq_padeDen`, `TauCeti.eq_padeNum_of_le_analyticOrderAt`:
-  uniqueness of the normalized pair.
-* `TauCeti.padeDen_eq_padeNum_comp_neg_X`: `q_km(z) = p_mk(-z)`.
-* `TauCeti.analyticAt_exp_neg_mul_padeNum_div_padeDen_sub_one`,
-  `TauCeti.le_analyticOrderAt_exp_neg_mul_padeNum_div_padeDen_sub_one`,
-  `TauCeti.padeResidualCoeff_eq_zero`: the residual `e^{-z} r_m(z) - 1` of the diagonal
-  approximant `r_m = p_mm / q_mm` vanishes to order `2m + 1` at `0`, so its Taylor coefficients
-  `cᵢ` vanish for `i ≤ 2m`. These coefficients control the backward error of scaling and squaring.
+* {forward}`TauCeti.isBakerPade_exp_padeNum_padeDen`: $`p_{km} / q_{km}` is the Baker approximant
+  $`[k/m]` of the formal exponential series, in the sense of {name}`PowerSeries.IsBakerPade`.
+* {forward}`Polynomial.natCast_le_analyticOrderAt_iff_X_pow_dvd`: $`q(z) e^z - p(z)` vanishes to
+  order at least $`n` at $`0` exactly when $`X^n` divides the formal power series
+  $`p - \exp \cdot q`.
+* {forward}`TauCeti.le_analyticOrderAt_padeDen_mul_exp_sub_padeNum`: the order condition.
+* {forward}`PowerSeries.IsBakerPade.eq_padeNum_and_eq_padeDen`,
+  {forward}`TauCeti.eq_padeNum_of_le_analyticOrderAt`: uniqueness of the normalized pair.
+* {forward}`TauCeti.padeDen_eq_padeNum_comp_neg_X`: $`q_{km}(z) = p_{mk}(-z)`.
+* {forward}`TauCeti.analyticAt_exp_neg_mul_padeNum_div_padeDen_sub_one`,
+  {forward}`TauCeti.le_analyticOrderAt_exp_neg_mul_padeNum_div_padeDen_sub_one`,
+  {forward}`TauCeti.padeResidualCoeff_eq_zero`: the residual $`e^{-z} r_m(z) - 1` of the diagonal
+  approximant $`r_m = p_{mm} / q_{mm}` vanishes to order $`2m + 1` at $`0`, so its Taylor
+  coefficients $`c_i` vanish for $`i \le 2m`. These coefficients control the backward error of
+  scaling and squaring.
 
 ## Implementation notes
 
-The order condition reduces, with `N = k + m` and `n ≤ N`, to the binomial identity
-`∑_j (-1)ʲ C(n, j) C(N - j, k) = C(N - n, m)` (`Nat.sum_range_neg_one_pow_mul_choose_mul_choose`).
+The order condition reduces, with $`N = k + m` and $`n \le N`, to the binomial identity
+$`\sum_j (-1)^j C(n, j) C(N - j, k) = C(N - n, m)`
+({name}`Nat.sum_range_neg_one_pow_mul_choose_mul_choose`).
 
-Uniqueness avoids the coprimality of `p_km` and `q_km`. If `(p, q)` satisfies the degree and order
-conditions, differentiating `p - q · exp` formally `k + 1` times removes `p` and leaves
-`((D + 1)^(k + 1) q) · exp` (`Polynomial.expDerivFactor`), which still vanishes to order `m`;
-hence `(D + 1)^(k + 1) q = a Xᵐ` for a scalar `a`. As `D + 1` is injective on polynomials, `q` is
-determined by `a`, and `q(0) = 1` fixes `a`. The numerators then agree by
-`PowerSeries.IsPadePair.mul_eq_mul`.
+Uniqueness avoids the coprimality of $`p_{km}` and $`q_{km}`. If $`(p, q)` satisfies the degree and
+order conditions, differentiating $`p - q \cdot \exp` formally $`k + 1` times removes $`p` and
+leaves $`((D + 1)^{k + 1} q) \cdot \exp` ({name}`Polynomial.expDerivFactor`), which still vanishes
+to order $`m`; hence $`(D + 1)^{k + 1} q = a X^m` for a scalar $`a`. As $`D + 1` is injective on
+polynomials, $`q` is determined by $`a`, and $`q(0) = 1` fixes $`a`. The numerators then agree by
+{name}`PowerSeries.IsPadePair.mul_eq_mul`.
 
 ## References
 
-* N. J. Higham, *Functions of Matrices: Theory and Computation*, SIAM, 2008, (10.23)–(10.24),
+* N. J. Higham, _Functions of Matrices: Theory and Computation_, SIAM, 2008, (10.23)–(10.24),
   p. 241, (4.12), p. 79, and (10.29), p. 243.
-* G. A. Baker and P. Graves-Morris, *Padé Approximants*, 2nd ed., CUP, 1996, §1.2, pp. 8–10, and
+* G. A. Baker and P. Graves-Morris, _Padé Approximants_, 2nd ed., CUP, 1996, §1.2, pp. 8–10, and
   Theorem 1.4.3, p. 28.
 -/
 
@@ -79,67 +87,67 @@ namespace TauCeti
 
 /-! ### The approximants -/
 
-/-- The numerator `p_km` of the `[k/m]` Padé approximant of the exponential. -/
+/-- The numerator $`p_{km}` of the $`[k/m]` Padé approximant of the exponential. -/
 def padeNum (k m : ℕ) : ℂ[X] :=
   ∑ j ∈ Finset.range (k + 1), C (((k + m - j).factorial * k.factorial : ℂ) /
     ((k + m).factorial * (k - j).factorial * j.factorial)) * X ^ j
 
-/-- The denominator `q_km` of the `[k/m]` Padé approximant of the exponential. -/
+/-- The denominator $`q_{km}` of the $`[k/m]` Padé approximant of the exponential. -/
 def padeDen (k m : ℕ) : ℂ[X] :=
   ∑ j ∈ Finset.range (m + 1), C (((k + m - j).factorial * m.factorial : ℂ) /
     ((k + m).factorial * (m - j).factorial * j.factorial) * (-1) ^ j) * X ^ j
 
-/-- The defining formula of `padeNum`. -/
+/-- The defining formula of {name}`padeNum`. -/
 theorem padeNum_def (k m : ℕ) : padeNum k m =
     ∑ j ∈ Finset.range (k + 1), C (((k + m - j).factorial * k.factorial : ℂ) /
       ((k + m).factorial * (k - j).factorial * j.factorial)) * X ^ j := (rfl)
 
-/-- The defining formula of `padeDen`. -/
+/-- The defining formula of {name}`padeDen`. -/
 theorem padeDen_def (k m : ℕ) : padeDen k m =
     ∑ j ∈ Finset.range (m + 1), C (((k + m - j).factorial * m.factorial : ℂ) /
       ((k + m).factorial * (m - j).factorial * j.factorial) * (-1) ^ j) * X ^ j := (rfl)
 
-/-- The coefficients of `p_km`. -/
+/-- The coefficients of $`p_{km}`. -/
 theorem coeff_padeNum (k m j : ℕ) : (padeNum k m).coeff j =
     if j ≤ k then ((k + m - j).factorial * k.factorial : ℂ) /
       ((k + m).factorial * (k - j).factorial * j.factorial) else 0 := by
   simp only [padeNum, finsetSum_coeff, coeff_C_mul_X_pow, Finset.sum_ite_eq, Finset.mem_range,
     Nat.lt_succ_iff]
 
-/-- The coefficients of `q_km`. -/
+/-- The coefficients of $`q_{km}`. -/
 theorem coeff_padeDen (k m j : ℕ) : (padeDen k m).coeff j =
     if j ≤ m then ((k + m - j).factorial * m.factorial : ℂ) /
       ((k + m).factorial * (m - j).factorial * j.factorial) * (-1) ^ j else 0 := by
   simp only [padeDen, finsetSum_coeff, coeff_C_mul_X_pow, Finset.sum_ite_eq, Finset.mem_range,
     Nat.lt_succ_iff]
 
-/-- `p_km` has degree at most `k`. -/
+/-- $`p_{km}` has degree at most {lean}`k`. -/
 theorem natDegree_padeNum_le (k m : ℕ) : (padeNum k m).natDegree ≤ k :=
   natDegree_le_iff_coeff_eq_zero.2 fun j hj ↦ by
     have hjk : ¬ j ≤ k := by exact_mod_cast hj.not_ge
     simp [coeff_padeNum, hjk]
 
-/-- `q_km` has degree at most `m`. -/
+/-- $`q_{km}` has degree at most {lean}`m`. -/
 theorem natDegree_padeDen_le (k m : ℕ) : (padeDen k m).natDegree ≤ m :=
   natDegree_le_iff_coeff_eq_zero.2 fun j hj ↦ by
     have hjm : ¬ j ≤ m := by exact_mod_cast hj.not_ge
     simp [coeff_padeDen, hjm]
 
-/-- `q_km(0) = 1`. -/
+/-- $`q_{km}(0) = 1`. -/
 @[simp]
 theorem eval_zero_padeDen (k m : ℕ) : (padeDen k m).eval 0 = 1 := by
   simp [← coeff_zero_eq_eval_zero, coeff_padeDen, Nat.factorial_ne_zero]
 
-/-- `p_km(0) = 1`. -/
+/-- $`p_{km}(0) = 1`. -/
 @[simp]
 theorem eval_zero_padeNum (k m : ℕ) : (padeNum k m).eval 0 = 1 := by
   simp [← coeff_zero_eq_eval_zero, coeff_padeNum, Nat.factorial_ne_zero]
 
-/-- `q_km ≠ 0`. -/
+/-- $`q_{km} \ne 0`. -/
 theorem padeDen_ne_zero (k m : ℕ) : padeDen k m ≠ 0 := fun h ↦ by
   simpa [h] using eval_zero_padeDen k m
 
-/-- `q_km(z) = p_mk(-z)`. -/
+/-- $`q_{km}(z) = p_{mk}(-z)`. -/
 theorem padeDen_eq_padeNum_comp_neg_X (k m : ℕ) : padeDen k m = (padeNum m k).comp (-X) := by
   refine Polynomial.funext fun z ↦ ?_
   simp only [padeDen, padeNum, eval_comp, eval_finsetSum, eval_mul, eval_C, eval_pow, eval_X,
@@ -150,7 +158,7 @@ theorem padeDen_eq_padeNum_comp_neg_X (k m : ℕ) : padeDen k m = (padeNum m k).
 
 /-! ### The order condition, formally -/
 
-/-- The coefficients of `q_km` through `k + m`, with binomial coefficients. -/
+/-- The coefficients of $`q_{km}` through $`k + m`, with binomial coefficients. -/
 private theorem coeff_padeDen_eq_choose {k m j : ℕ} (hj : j ≤ k + m) :
     (padeDen k m).coeff j =
       (-1) ^ j * (k + m - j).choose k / ((k + m).choose k * j.factorial) := by
@@ -164,7 +172,7 @@ private theorem coeff_padeDen_eq_choose {k m j : ℕ} (hj : j ≤ k + m) :
   · rw [Nat.choose_eq_zero_of_lt (by omega : k + m - j < k)]
     simp
 
-/-- The coefficients of `p_km` through `k + m`, with binomial coefficients. -/
+/-- The coefficients of $`p_{km}` through $`k + m`, with binomial coefficients. -/
 private theorem coeff_padeNum_eq_choose {k m j : ℕ} (hj : j ≤ k + m) :
     (padeNum k m).coeff j = (k + m - j).choose m / ((k + m).choose k * j.factorial) := by
   rw [coeff_padeNum]
@@ -177,7 +185,7 @@ private theorem coeff_padeNum_eq_choose {k m j : ℕ} (hj : j ≤ k + m) :
   · rw [Nat.choose_eq_zero_of_lt (by omega : k + m - j < m)]
     simp
 
-/-- **The order condition, formally**: `p_km / q_km` is the Baker approximant `[k/m]` of the
+/-- *The order condition, formally*: $`p_{km} / q_{km}` is the Baker approximant $`[k/m]` of the
 exponential series. -/
 theorem isBakerPade_exp_padeNum_padeDen (k m : ℕ) :
     PowerSeries.IsBakerPade (PowerSeries.exp ℂ) k m (padeNum k m) (padeDen k m) := by
@@ -195,8 +203,8 @@ theorem isBakerPade_exp_padeNum_padeDen (k m : ℕ) :
 
 /-! ### From the formal order to the analytic order -/
 
-/-- The `i`-th derivative at `0` of `q(z) eᶻ - p(z)` is `i!` times the `i`-th coefficient of the
-formal power series `q · exp - p`. -/
+/-- The {lean}`i`-th derivative at $`0` of $`q(z) e^z - p(z)` is $`i!` times the {lean}`i`-th
+coefficient of the formal power series $`q \cdot \exp - p`. -/
 private theorem iteratedDeriv_eval_mul_exp_sub_eval (p q : ℂ[X]) (i : ℕ) :
     iteratedDeriv i (fun z ↦ q.eval z * exp z - p.eval z) 0 =
       i.factorial * PowerSeries.coeff i
@@ -228,8 +236,8 @@ private theorem iteratedDeriv_eval_mul_exp_sub_eval (p q : ℂ[X]) (i : ℕ) :
   rw [Nat.cast_choose ℂ hj]
   field_simp
 
-/-- `q(z) eᶻ - p(z)` vanishes to order at least `n` at `0` exactly when `Xⁿ` divides the formal
-power series `p - exp · q`. -/
+/-- $`q(z) e^z - p(z)` vanishes to order at least {lean}`n` at $`0` exactly when $`X^n` divides the
+formal power series $`p - \exp \cdot q`. -/
 theorem _root_.Polynomial.natCast_le_analyticOrderAt_iff_X_pow_dvd (p q : ℂ[X]) (n : ℕ) :
     (n : ℕ∞) ≤ analyticOrderAt (fun z ↦ q.eval z * exp z - p.eval z) 0 ↔
       PowerSeries.X ^ n ∣ (p : PowerSeries ℂ) - PowerSeries.exp ℂ * (q : PowerSeries ℂ) := by
@@ -240,7 +248,8 @@ theorem _root_.Polynomial.natCast_le_analyticOrderAt_iff_X_pow_dvd (p q : ℂ[X]
     PowerSeries.X_pow_dvd_iff]
   simp [iteratedDeriv_eval_mul_exp_sub_eval, Nat.factorial_ne_zero]
 
-/-- **The order condition**: `q_km(z) eᶻ - p_km(z)` vanishes to order at least `k + m + 1` at `0`.
+/-- *The order condition*: $`q_{km}(z) e^z - p_{km}(z)` vanishes to order at least $`k + m + 1` at
+$`0`.
 -/
 theorem le_analyticOrderAt_padeDen_mul_exp_sub_padeNum (k m : ℕ) :
     ((k + m + 1 : ℕ) : ℕ∞) ≤
@@ -250,8 +259,8 @@ theorem le_analyticOrderAt_padeDen_mul_exp_sub_padeNum (k m : ℕ) :
 
 /-! ### Uniqueness -/
 
-/-- If `p / q` is a Baker approximant of type `(k, m)` of the exponential series, then
-`(D + 1)^(k + 1) q` is a scalar multiple of `Xᵐ`, where `D` is the derivative. -/
+/-- If $`p / q` is a Baker approximant of type $`(k, m)` of the exponential series, then
+$`(D + 1)^{k + 1} q` is a scalar multiple of $`X^m`, where $`D` is the derivative. -/
 theorem exists_expDerivFactor_eq_C_mul_X_pow_of_isBakerPade {k m : ℕ} {p q : ℂ[X]}
     (h : PowerSeries.IsBakerPade (PowerSeries.exp ℂ) k m p q) :
     ∃ a : ℂ, expDerivFactor 1 (k + 1) q = C a * X ^ m := by
@@ -290,8 +299,8 @@ theorem exists_expDerivFactor_eq_C_mul_X_pow_of_isBakerPade {k m : ℕ} {p q : �
   · simp
   · simp only [hi.ne', ↓reduceIte, coeff_eq_zero_of_natDegree_lt (hS.trans_lt hi)]
 
-/-- **Uniqueness, formally**: the only Baker approximant `[k/m]` of the exponential series is
-`p_km / q_km`. -/
+/-- *Uniqueness, formally*: the only Baker approximant $`[k/m]` of the exponential series is
+$`p_{km} / q_{km}`. -/
 theorem _root_.PowerSeries.IsBakerPade.eq_padeNum_and_eq_padeDen {k m : ℕ} {p q : ℂ[X]}
     (h : PowerSeries.IsBakerPade (PowerSeries.exp ℂ) k m p q) :
     p = padeNum k m ∧ q = padeDen k m := by
@@ -318,8 +327,8 @@ theorem _root_.PowerSeries.IsBakerPade.eq_padeNum_and_eq_padeDen {k m : ℕ} {p 
   rw [hqQ] at hx
   exact mul_right_cancel₀ (padeDen_ne_zero k m) hx
 
-/-- **Uniqueness**: a pair `(p, q)` with `deg p ≤ k`, `deg q ≤ m`, `q(0) = 1` such that
-`q(z) eᶻ - p(z)` vanishes to order at least `k + m + 1` at `0` is `(p_km, q_km)`. -/
+/-- *Uniqueness*: a pair $`(p, q)` with $`\deg p \le k`, $`\deg q \le m`, $`q(0) = 1` such that
+$`q(z) e^z - p(z)` vanishes to order at least $`k + m + 1` at $`0` is $`(p_{km}, q_{km})`. -/
 theorem eq_padeNum_of_le_analyticOrderAt {k m : ℕ} {p q : ℂ[X]} (hp : p.natDegree ≤ k)
     (hq : q.natDegree ≤ m) (hq0 : q.eval 0 = 1)
     (h : ((k + m + 1 : ℕ) : ℕ∞) ≤ analyticOrderAt (fun z ↦ q.eval z * exp z - p.eval z) 0) :
@@ -329,26 +338,26 @@ theorem eq_padeNum_of_le_analyticOrderAt {k m : ℕ} {p q : ℂ[X]} (hp : p.natD
 
 /-! ### The residual of the diagonal approximant -/
 
-/-- The Taylor coefficients `cᵢ` at `0` of the residual `e^{-z} r_m(z) - 1` of the diagonal Padé
-approximant `r_m = p_mm / q_mm` of the exponential. -/
+/-- The Taylor coefficients $`c_i` at $`0` of the residual $`e^{-z} r_m(z) - 1` of the diagonal Padé
+approximant $`r_m = p_{mm} / q_{mm}` of the exponential. -/
 def padeResidualCoeff (m i : ℕ) : ℂ :=
   iteratedDeriv i (fun z ↦ exp (-z) * ((padeNum m m).eval z / (padeDen m m).eval z) - 1) 0 /
     (i.factorial : ℂ)
 
-/-- The defining formula of `padeResidualCoeff`. -/
+/-- The defining formula of {name}`padeResidualCoeff`. -/
 theorem padeResidualCoeff_def (m i : ℕ) : padeResidualCoeff m i =
     iteratedDeriv i (fun z ↦ exp (-z) * ((padeNum m m).eval z / (padeDen m m).eval z) - 1) 0 /
       (i.factorial : ℂ) := (rfl)
 
-/-- The residual `e^{-z} r_m(z) - 1` of the diagonal approximant is analytic at `0`. -/
+/-- The residual $`e^{-z} r_m(z) - 1` of the diagonal approximant is analytic at $`0`. -/
 theorem analyticAt_exp_neg_mul_padeNum_div_padeDen_sub_one (m : ℕ) :
     AnalyticAt ℂ (fun z ↦ exp (-z) * ((padeNum m m).eval z / (padeDen m m).eval z) - 1) 0 :=
   ((analyticAt_cexp.comp analyticAt_id.neg).mul
     ((AnalyticOnNhd.eval_polynomial _ 0 trivial).div (AnalyticOnNhd.eval_polynomial _ 0 trivial)
       (by simp))).sub analyticAt_const
 
-/-- The residual `e^{-z} r_m(z) - 1` of the diagonal approximant vanishes to order at least
-`2m + 1` at `0`. -/
+/-- The residual $`e^{-z} r_m(z) - 1` of the diagonal approximant vanishes to order at least
+$`2m + 1` at $`0`. -/
 theorem le_analyticOrderAt_exp_neg_mul_padeNum_div_padeDen_sub_one (m : ℕ) :
     ((2 * m + 1 : ℕ) : ℕ∞) ≤ analyticOrderAt
       (fun z ↦ exp (-z) * ((padeNum m m).eval z / (padeDen m m).eval z) - 1) 0 := by
@@ -374,7 +383,7 @@ theorem le_analyticOrderAt_exp_neg_mul_padeNum_div_padeDen_sub_one (m : ℕ) :
     (he.div hq hq0).neg ((hq.mul analyticAt_cexp).sub hp)]
   exact hg.trans le_add_self
 
-/-- **The residual coefficients vanish to order `2m`**: `cᵢ = 0` for `i ≤ 2m`. -/
+/-- *The residual coefficients vanish to order $`2m`*: $`c_i = 0` for $`i \le 2m`. -/
 theorem padeResidualCoeff_eq_zero {m i : ℕ} (hi : i ≤ 2 * m) : padeResidualCoeff m i = 0 := by
   rw [padeResidualCoeff_def, (natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero
     (analyticAt_exp_neg_mul_padeNum_div_padeDen_sub_one m)).1

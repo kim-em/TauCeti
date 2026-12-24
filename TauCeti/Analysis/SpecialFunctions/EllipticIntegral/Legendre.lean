@@ -14,54 +14,65 @@ import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.LevelSet
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Legendre's elliptic integrals
 
 This file defines Legendre's incomplete elliptic integrals of the first, second and third kinds
-(DLMF 19.2.4, 19.2.5, 19.2.7), as functions of a real amplitude `φ`, a real modulus `k` and a real
-characteristic `α2` (written `α²` in prose; it may be negative):
+(DLMF 19.2.4, 19.2.5, 19.2.7), as functions of a real amplitude $`\varphi`, a real modulus $`k` and
+a real characteristic {forward_lean}`α2` (written $`\alpha^2` in prose; it may be negative):
 
-* `TauCeti.Real.legendreF φ k = ∫ θ in 0..φ, (1 - k ^ 2 * sin θ ^ 2) ^ (-1 / 2)`;
-* `TauCeti.Real.legendreE φ k = ∫ θ in 0..φ, (1 - k ^ 2 * sin θ ^ 2) ^ (1 / 2)`;
-* `TauCeti.Real.legendrePi φ k α2` is the integral over `[0, φ]` of
-  `(1 - α2 * sin θ ^ 2)⁻¹ * (1 - k ^ 2 * sin θ ^ 2) ^ (-1 / 2)`;
+* {forward_lean (ns := TauCeti.Real)}`TauCeti.Real.legendreF φ k = ∫ θ in (0 : ℝ)..φ, (1 - k ^ 2 * Real.sin θ ^ 2) ^ (-1 / 2 : ℝ)`;
+* {forward_lean (ns := TauCeti.Real)}`TauCeti.Real.legendreE φ k = ∫ θ in (0 : ℝ)..φ, (1 - k ^ 2 * Real.sin θ ^ 2) ^ (1 / 2 : ℝ)`;
+* {forward_lean}`TauCeti.Real.legendrePi φ k α2` is the integral over $`[0, \varphi]` of
+  $`(1 - \alpha^2 \sin^2 \theta)^{-1} (1 - k^2 \sin^2 \theta)^{-1/2}`;
 
-together with the complete integrals `legendreK k`, `legendreEc k` and `legendrePic k α2`, their
-values at `φ = π / 2`. The powers are `Real.rpow`. These are total functions of their real
-arguments; their values are meaningful for `k ^ 2 < 1` and `α2 < 1`, under which every integrand
-is continuous and bounded between two positive constants, and every theorem below states the
-hypotheses it needs. The integral of the second kind needs no hypothesis at all for the bounds on
-its integrand, nor for continuity, differentiability, positivity and quasi-periodicity in `φ`, and
-it is strictly increasing in `φ` for `k ^ 2 ≤ 1`.
+together with the complete integrals {forward_lean (ns := TauCeti.Real)}`legendreK k`,
+{forward_lean (ns := TauCeti.Real)}`legendreEc k` and
+{forward_lean (ns := TauCeti.Real)}`legendrePic k α2`, their values at $`\varphi = \pi / 2`. The
+powers are {name}`Real.rpow`. These are total functions of their real arguments; their values are
+meaningful for $`k^2 < 1` and {forward_lean}`α2 < 1`, under which every integrand is continuous and
+bounded between two positive constants, and every theorem below states the hypotheses it needs. The
+integral of the second kind needs no hypothesis at all for the bounds on its integrand, nor for
+continuity, differentiability, positivity and quasi-periodicity in $`\varphi`, and it is strictly
+increasing in $`\varphi` for $`k^2 \le 1`.
 
 We prove the basic theory in the amplitude:
 
 * the integrands are continuous, positive, bounded by explicit constants and interval integrable;
 * the fundamental theorem of calculus
-  `HasDerivAt (legendreF · k) ((1 - k ^ 2 * sin φ ^ 2) ^ (-1 / 2)) φ` and its analogues, so the
-  three integrals are continuous and strictly increasing in `φ`, and positive for `φ > 0`; in
-  particular the complete integrals are positive;
-* the integrals are odd in `φ` and even in `k`;
-* quasi-periodicity: `legendreF (φ + n * π) k = legendreF φ k + 2 * n * legendreK k` for integers
-  `n`, and likewise for the other two kinds; in particular the Lebesgue integral of the
-  integrand of the first kind over `(0, π)` is `2 * legendreK k`;
-* `legendreFOrderIso`: for `k ^ 2 < 1`, the map `φ ↦ legendreF φ k` is an order isomorphism of `ℝ`,
-  whose inverse is the Jacobi amplitude;
-* the degenerate modulus `k = 0`: `legendreF φ 0 = legendreE φ 0 = φ`, and
-  `legendreK 0 = legendreEc 0 = π / 2`;
-* the characteristic `α2 = 0`: `legendrePi φ k 0 = legendreF φ k`.
-* on `[0, π / 2]`, the integrals of the second and third kinds in terms of the first
-  (`legendreE_eq_legendreF_sub`, `legendrePi_eq_legendreF_add`).
+  {forward_lean (ns := TauCeti.Real)}`HasDerivAt (legendreF · k) ((1 - k ^ 2 * Real.sin φ ^ 2) ^ (-1 / 2 : ℝ)) φ`
+  and its analogues, so the three integrals are continuous and strictly increasing in $`\varphi`,
+  and positive for $`\varphi > 0`; in particular the complete integrals are positive;
+* the integrals are odd in $`\varphi` and even in $`k`;
+* quasi-periodicity:
+  {forward_lean (ns := TauCeti.Real)}`legendreF (φ + n * π) k = legendreF φ k + 2 * n * legendreK k`
+  for integers $`n`, and likewise for the other two kinds; in particular the Lebesgue integral of
+  the integrand of the first kind over $`(0, \pi)` is
+  {forward_lean (ns := TauCeti.Real)}`2 * legendreK k`;
+* {forward (full := TauCeti.Real.legendreFOrderIso)}`legendreFOrderIso`: for $`k^2 < 1`, the map
+  {forward_lean (ns := TauCeti.Real)}`fun φ ↦ legendreF φ k` is an order isomorphism of
+  $`\mathbb{R}`, whose inverse is the Jacobi amplitude;
+* the degenerate modulus $`k = 0`: $`F(\varphi, 0) = E(\varphi, 0) = \varphi`, and
+  $`K(0) = E(0) = \pi / 2`;
+* the characteristic {forward_lean}`α2 = 0`:
+  {forward_lean (ns := TauCeti.Real)}`legendrePi φ k 0 = legendreF φ k`.
+* on $`[0, \pi / 2]`, the integrals of the second and third kinds in terms of the first
+  ({forward (full := TauCeti.Real.legendreE_eq_legendreF_sub)}`legendreE_eq_legendreF_sub`,
+  {forward (full := TauCeti.Real.legendrePi_eq_legendreF_add)}`legendrePi_eq_legendreF_add`).
 
-The conventions (modulus rather than parameter, argument order `(φ, k)` and `(φ, k, α2)`) are
-those of DLMF Chapter 19 and of B. Braams' `lean-codes` formalization of B. C. Carlson's
-*Special Functions of Applied Mathematics*, so that the two developments stay interoperable.
+The conventions (modulus rather than parameter, argument order $`(\varphi, k)` and
+{forward_lean}`(φ, k, α2)`) are those of DLMF Chapter 19 and of B. Braams' lean-codes
+formalization of B. C. Carlson's _Special Functions of Applied Mathematics_, so that the two
+developments stay interoperable.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §19.2, <https://dlmf.nist.gov/19.2>.
-* B. C. Carlson, *Special Functions of Applied Mathematics*, Academic Press, 1977, Chapter 9.
+* NIST _Digital Library of Mathematical Functions_, §19.2, {url}`https://dlmf.nist.gov/19.2`.
+* B. C. Carlson, _Special Functions of Applied Mathematics_, Academic Press, 1977, Chapter 9.
 -/
 
 public section
@@ -75,31 +86,33 @@ open scoped Topology
 
 /-! ### Definitions -/
 
-/-- **Legendre's incomplete elliptic integral of the first kind** (DLMF 19.2.4),
-`F(φ, k) = ∫₀^φ (1 - k² sin² θ)^(-1/2) dθ`, with amplitude `φ` and modulus `k`. It is meaningful
-for `k ^ 2 < 1`. -/
+/-- *Legendre's incomplete elliptic integral of the first kind* (DLMF 19.2.4),
+$`F(\varphi, k) = \int_0^{\varphi} (1 - k^2 \sin^2 \theta)^{-1/2}\, d\theta`, with amplitude
+{lean}`φ` and modulus {lean}`k`. It is meaningful for $`k^2 < 1`. -/
 def legendreF (φ k : ℝ) : ℝ :=
   ∫ θ in (0 : ℝ)..φ, (1 - k ^ 2 * sin θ ^ 2) ^ (-1 / 2 : ℝ)
 
-/-- **Legendre's incomplete elliptic integral of the second kind** (DLMF 19.2.5),
-`E(φ, k) = ∫₀^φ (1 - k² sin² θ)^(1/2) dθ`, with amplitude `φ` and modulus `k`. It is meaningful
-for `k ^ 2 ≤ 1`. -/
+/-- *Legendre's incomplete elliptic integral of the second kind* (DLMF 19.2.5),
+$`E(\varphi, k) = \int_0^{\varphi} (1 - k^2 \sin^2 \theta)^{1/2}\, d\theta`, with amplitude
+{lean}`φ` and modulus {lean}`k`. It is meaningful for $`k^2 \le 1`. -/
 def legendreE (φ k : ℝ) : ℝ :=
   ∫ θ in (0 : ℝ)..φ, (1 - k ^ 2 * sin θ ^ 2) ^ (1 / 2 : ℝ)
 
-/-- **Legendre's incomplete elliptic integral of the third kind** (DLMF 19.2.7),
-`Π(φ, k, α²) = ∫₀^φ (1 - α² sin² θ)⁻¹ (1 - k² sin² θ)^(-1/2) dθ`, with amplitude `φ`, modulus `k`
-and characteristic `α2`, which may be negative. It is meaningful for `k ^ 2 < 1` and `α2 < 1`. -/
+/-- *Legendre's incomplete elliptic integral of the third kind* (DLMF 19.2.7),
+$`\Pi(\varphi, k, \alpha^2) = \int_0^{\varphi} (1 - \alpha^2 \sin^2 \theta)^{-1} (1 - k^2 \sin^2 \theta)^{-1/2}\, d\theta`,
+with amplitude {lean}`φ`, modulus {lean}`k` and characteristic {lean}`α2`, which may be negative. It
+is meaningful for $`k^2 < 1` and {lean}`α2 < 1`. -/
 def legendrePi (φ k α2 : ℝ) : ℝ :=
   ∫ θ in (0 : ℝ)..φ, (1 - α2 * sin θ ^ 2)⁻¹ * (1 - k ^ 2 * sin θ ^ 2) ^ (-1 / 2 : ℝ)
 
-/-- **The complete elliptic integral of the first kind**, `K(k) = F(π/2, k)`. -/
+/-- *The complete elliptic integral of the first kind*, $`K(k) = F(\pi/2, k)`. -/
 def legendreK (k : ℝ) : ℝ := legendreF (π / 2) k
 
-/-- **The complete elliptic integral of the second kind**, `E(k) = E(π/2, k)`. -/
+/-- *The complete elliptic integral of the second kind*, $`E(k) = E(\pi/2, k)`. -/
 def legendreEc (k : ℝ) : ℝ := legendreE (π / 2) k
 
-/-- **The complete elliptic integral of the third kind**, `Π(k, α²) = Π(π/2, k, α²)`. -/
+/-- *The complete elliptic integral of the third kind*,
+$`\Pi(k, \alpha^2) = \Pi(\pi/2, k, \alpha^2)`. -/
 def legendrePic (k α2 : ℝ) : ℝ := legendrePi (π / 2) k α2
 
 theorem legendreF_def (φ k : ℝ) :
@@ -127,18 +140,18 @@ theorem continuous_legendreF_integrand {k : ℝ} (hk : k ^ 2 < 1) :
   (continuous_const.sub (continuous_const.mul (continuous_sin.pow 2))).rpow_const fun θ ↦
     Or.inl (one_sub_mul_sin_sq_pos hk θ).ne'
 
-/-- The integrand of the first kind is at least `1`. -/
+/-- The integrand of the first kind is at least $`1`. -/
 theorem one_le_legendreF_integrand {k : ℝ} (hk : k ^ 2 < 1) (θ : ℝ) :
     1 ≤ (1 - k ^ 2 * sin θ ^ 2) ^ (-1 / 2 : ℝ) :=
   one_le_rpow_of_pos_of_le_one_of_nonpos (one_sub_mul_sin_sq_pos hk θ)
     (one_sub_sq_mul_sin_sq_le_one k θ) (by norm_num)
 
-/-- The integrand of the first kind is at most `(1 - k²)^(-1/2)`. -/
+/-- The integrand of the first kind is at most $`(1 - k^2)^{-1/2}`. -/
 theorem legendreF_integrand_le {k : ℝ} (hk : k ^ 2 < 1) (θ : ℝ) :
     (1 - k ^ 2 * sin θ ^ 2) ^ (-1 / 2 : ℝ) ≤ (1 - k ^ 2) ^ (-1 / 2 : ℝ) :=
   rpow_le_rpow_of_nonpos (by linarith) (one_sub_sq_le_one_sub_sq_mul_sin_sq k θ) (by norm_num)
 
-/-- The integrand of the first kind is the inverse square root of `1 - k² sin² θ`. -/
+/-- The integrand of the first kind is the inverse square root of $`1 - k^2 \sin^2 \theta`. -/
 theorem legendreF_integrand_eq_inv_sqrt (k θ : ℝ) :
     (1 - k ^ 2 * sin θ ^ 2) ^ (-1 / 2 : ℝ) = (√(1 - k ^ 2 * sin θ ^ 2))⁻¹ := by
   rw [inv_sqrt_eq_rpow]
@@ -147,8 +160,8 @@ theorem intervalIntegrable_legendreF_integrand {k : ℝ} (hk : k ^ 2 < 1) (a b :
     IntervalIntegrable (fun θ ↦ (1 - k ^ 2 * sin θ ^ 2) ^ (-1 / 2 : ℝ)) volume a b :=
   (continuous_legendreF_integrand hk).intervalIntegrable a b
 
-/-- The integrand of the first kind is continuous on `[0, φ]` when `0 ≤ φ ≤ π / 2` and
-`k² sin² φ < 1`. -/
+/-- The integrand of the first kind is continuous on $`[0, \varphi]` when
+$`0 \le \varphi \le \pi / 2` and $`k^2 \sin^2 \varphi < 1`. -/
 theorem continuousOn_legendreF_integrand {φ k : ℝ} (hφ0 : 0 ≤ φ) (hφ : φ ≤ π / 2)
     (hk : k ^ 2 * sin φ ^ 2 < 1) :
     ContinuousOn (fun θ ↦ (1 - k ^ 2 * sin θ ^ 2) ^ (-1 / 2 : ℝ)) (uIcc 0 φ) := by
@@ -174,13 +187,13 @@ theorem legendreE_integrand_nonneg (k θ : ℝ) : 0 ≤ (1 - k ^ 2 * sin θ ^ 2)
   rw [← sqrt_eq_rpow]
   exact sqrt_nonneg _
 
-/-- The integrand of the second kind is at least `(1 - k²)^(1/2)`, for every modulus. -/
+/-- The integrand of the second kind is at least $`(1 - k^2)^{1/2}`, for every modulus. -/
 theorem le_legendreE_integrand (k θ : ℝ) :
     (1 - k ^ 2) ^ (1 / 2 : ℝ) ≤ (1 - k ^ 2 * sin θ ^ 2) ^ (1 / 2 : ℝ) := by
   rw [← sqrt_eq_rpow, ← sqrt_eq_rpow]
   exact sqrt_le_sqrt (one_sub_sq_le_one_sub_sq_mul_sin_sq k θ)
 
-/-- The integrand of the second kind is at most `1`, for every modulus. -/
+/-- The integrand of the second kind is at most $`1`, for every modulus. -/
 theorem legendreE_integrand_le_one (k θ : ℝ) : (1 - k ^ 2 * sin θ ^ 2) ^ (1 / 2 : ℝ) ≤ 1 := by
   rw [← sqrt_eq_rpow]
   exact (sqrt_le_sqrt (one_sub_sq_mul_sin_sq_le_one k θ)).trans_eq sqrt_one
@@ -196,7 +209,7 @@ theorem continuous_legendrePi_integrand {k α2 : ℝ} (hk : k ^ 2 < 1) (hα : α
   ((continuous_const.sub (continuous_const.mul (continuous_sin.pow 2))).inv₀ fun θ ↦
     (one_sub_mul_sin_sq_pos hα θ).ne').mul (continuous_legendreF_integrand hk)
 
-/-- The integrand of the third kind is at least `(max 1 (1 - α²))⁻¹`. -/
+/-- The integrand of the third kind is at least $`(\max 1 (1 - \alpha^2))^{-1}`. -/
 theorem inv_max_le_legendrePi_integrand {k α2 : ℝ} (hk : k ^ 2 < 1) (hα : α2 < 1) (θ : ℝ) :
     (max 1 (1 - α2))⁻¹ ≤ (1 - α2 * sin θ ^ 2)⁻¹ * (1 - k ^ 2 * sin θ ^ 2) ^ (-1 / 2 : ℝ) := by
   have hpos := one_sub_mul_sin_sq_pos hα θ
@@ -213,7 +226,7 @@ theorem legendrePi_integrand_pos {k α2 : ℝ} (hk : k ^ 2 < 1) (hα : α2 < 1) 
     0 < (1 - α2 * sin θ ^ 2)⁻¹ * (1 - k ^ 2 * sin θ ^ 2) ^ (-1 / 2 : ℝ) :=
   lt_of_lt_of_le (inv_pos.2 (lt_max_of_lt_left one_pos)) (inv_max_le_legendrePi_integrand hk hα θ)
 
-/-- The integrand of the third kind is at most `(min 1 (1 - α²))⁻¹ (1 - k²)^(-1/2)`. -/
+/-- The integrand of the third kind is at most $`(\min 1 (1 - \alpha^2))^{-1} (1 - k^2)^{-1/2}`. -/
 theorem legendrePi_integrand_le {k α2 : ℝ} (hk : k ^ 2 < 1) (hα : α2 < 1) (θ : ℝ) :
     (1 - α2 * sin θ ^ 2)⁻¹ * (1 - k ^ 2 * sin θ ^ 2) ^ (-1 / 2 : ℝ) ≤
       (min 1 (1 - α2))⁻¹ * (1 - k ^ 2) ^ (-1 / 2 : ℝ) := by
@@ -244,20 +257,21 @@ theorem hasDerivAt_legendreF {k : ℝ} (hk : k ^ 2 < 1) (φ : ℝ) :
     ((continuous_legendreF_integrand hk).stronglyMeasurableAtFilter _ _)
     (continuous_legendreF_integrand hk).continuousAt
 
-/-- For `k ^ 2 < 1`, `F(φ, k)` is continuous in the amplitude `φ`. -/
+/-- For $`k^2 < 1`, $`F(\varphi, k)` is continuous in the amplitude $`\varphi`. -/
 theorem continuous_legendreF {k : ℝ} (hk : k ^ 2 < 1) : Continuous (legendreF · k) :=
   continuous_iff_continuousAt.2 fun φ ↦ (hasDerivAt_legendreF hk φ).continuousAt
 
-/-- For `k ^ 2 < 1`, `F(φ, k)` is strictly increasing in the amplitude `φ`. -/
+/-- For $`k^2 < 1`, $`F(\varphi, k)` is strictly increasing in the amplitude $`\varphi`. -/
 theorem strictMono_legendreF {k : ℝ} (hk : k ^ 2 < 1) : StrictMono (legendreF · k) :=
   strictMono_of_hasDerivAt_pos (hasDerivAt_legendreF hk) fun φ ↦
     one_pos.trans_le (one_le_legendreF_integrand hk φ)
 
-/-- For `k ^ 2 < 1`, `F(φ, k)` is positive for positive amplitude `φ`. -/
+/-- For $`k^2 < 1`, $`F(\varphi, k)` is positive for positive amplitude {lean}`φ`. -/
 theorem legendreF_pos {φ k : ℝ} (hk : k ^ 2 < 1) (hφ : 0 < φ) : 0 < legendreF φ k := by
   simpa using strictMono_legendreF hk hφ
 
-/-- For nonnegative amplitude, `φ ≤ F(φ, k)`, since the integrand is at least `1`. -/
+/-- For nonnegative amplitude, $`\varphi \le F(\varphi, k)`, since the integrand is at least $`1`.
+-/
 theorem self_le_legendreF {φ k : ℝ} (hk : k ^ 2 < 1) (hφ : 0 ≤ φ) : φ ≤ legendreF φ k := by
   have h := integral_mono_on hφ intervalIntegrable_const
     (intervalIntegrable_legendreF_integrand hk 0 φ) fun θ _ ↦ one_le_legendreF_integrand hk θ
@@ -275,23 +289,24 @@ theorem legendreF_le_div_sqrt {φ k : ℝ} (hk : k ^ 2 < 1) (hφ : 0 ≤ φ) :
   rw [hr] at h
   simpa [legendreF_def, div_eq_mul_inv] using h
 
-/-- `F(φ, k)` is odd in the amplitude. -/
+/-- $`F(\varphi, k)` is odd in the amplitude. -/
 @[simp]
 theorem legendreF_neg (φ k : ℝ) : legendreF (-φ) k = -legendreF φ k :=
   integral_comp_sin_sq_neg (fun s ↦ (1 - k ^ 2 * s) ^ (-1 / 2 : ℝ)) φ
 
-/-- `F(φ, k)` is even in the modulus. -/
+/-- $`F(\varphi, k)` is even in the modulus. -/
 @[simp]
 theorem legendreF_neg_modulus (φ k : ℝ) : legendreF φ (-k) = legendreF φ k := by
   simp only [legendreF_def, neg_sq]
 
-/-- For nonpositive amplitude, `F(φ, k) ≤ φ`. -/
+/-- For nonpositive amplitude, $`F(\varphi, k) \le \varphi`. -/
 theorem legendreF_le_self {φ k : ℝ} (hk : k ^ 2 < 1) (hφ : φ ≤ 0) : legendreF φ k ≤ φ := by
   have h := self_le_legendreF hk (neg_nonneg.2 hφ)
   rw [legendreF_neg] at h
   linarith
 
-/-- **Quasi-periodicity of `F`**: `F(φ + nπ, k) = F(φ, k) + 2 n K(k)` for every integer `n`. -/
+/-- *Quasi-periodicity of $`F`*: $`F(\varphi + n\pi, k) = F(\varphi, k) + 2 n K(k)` for every
+integer {lean}`n`. -/
 theorem legendreF_add_int_mul_pi {k : ℝ} (hk : k ^ 2 < 1) (φ : ℝ) (n : ℤ) :
     legendreF (φ + n * π) k = legendreF φ k + 2 * n * legendreK k :=
   integral_comp_sin_sq_add_int_mul_pi (fun s ↦ (1 - k ^ 2 * s) ^ (-1 / 2 : ℝ))
@@ -301,14 +316,14 @@ theorem legendreF_add_pi {k : ℝ} (hk : k ^ 2 < 1) (φ : ℝ) :
     legendreF (φ + π) k = legendreF φ k + 2 * legendreK k := by
   simpa using legendreF_add_int_mul_pi hk φ 1
 
-/-- `F(nπ, k) = 2 n K(k)` for every integer `n`, with no restriction on the modulus `k` (if the
-integrand is not integrable on `[0, π/2]`, both sides are `0`). -/
+/-- $`F(n\pi, k) = 2 n K(k)` for every integer {lean}`n`, with no restriction on the modulus
+{lean}`k` (if the integrand is not integrable on $`[0, \pi/2]`, both sides are $`0`). -/
 theorem legendreF_int_mul_pi (k : ℝ) (n : ℤ) :
     legendreF (n * π) k = 2 * n * legendreK k :=
   integral_comp_sin_sq_int_mul_pi (fun s ↦ (1 - k ^ 2 * s) ^ (-1 / 2 : ℝ)) n
 
-/-- For `k ^ 2 < 1`, the Lebesgue integral of the integrand of the first kind over `(0, π)` is
-`F(π, k) = 2 K(k)`, as an identity in `ℝ≥0∞`. -/
+/-- For $`k^2 < 1`, the Lebesgue integral of the integrand of the first kind over $`(0, \pi)` is
+$`F(\pi, k) = 2 K(k)`, as an identity in $`\mathbb{R}\ge0\infty`. -/
 theorem lintegral_Ioo_zero_pi_legendreF_integrand {k : ℝ} (hk : k ^ 2 < 1) :
     ∫⁻ θ in Ioo 0 π, ENNReal.ofReal ((1 - k ^ 2 * sin θ ^ 2) ^ (-1 / 2 : ℝ)) =
       ENNReal.ofReal (2 * legendreK k) := by
@@ -319,20 +334,22 @@ theorem lintegral_Ioo_zero_pi_legendreF_integrand {k : ℝ} (hk : k ^ 2 < 1) :
       ((continuous_legendreF_integrand hk).integrableOn_Icc.mono_set Ioo_subset_Icc_self)
       (ae_of_all _ fun θ ↦ zero_le_one.trans (one_le_legendreF_integrand hk θ))]
 
-/-- For `k ^ 2 < 1`, `F(φ, k)` tends to `+∞` as the amplitude `φ` tends to `+∞`. -/
+/-- For $`k^2 < 1`, $`F(\varphi, k)` tends to $`+\infty` as the amplitude $`\varphi` tends to
+$`+\infty`. -/
 theorem tendsto_legendreF_atTop {k : ℝ} (hk : k ^ 2 < 1) :
     Tendsto (legendreF · k) atTop atTop :=
   tendsto_atTop_mono' atTop ((eventually_ge_atTop 0).mono fun _ hφ ↦ self_le_legendreF hk hφ)
     tendsto_id
 
-/-- For `k ^ 2 < 1`, `F(φ, k)` tends to `-∞` as the amplitude `φ` tends to `-∞`. -/
+/-- For $`k^2 < 1`, $`F(\varphi, k)` tends to $`-\infty` as the amplitude $`\varphi` tends to
+$`-\infty`. -/
 theorem tendsto_legendreF_atBot {k : ℝ} (hk : k ^ 2 < 1) :
     Tendsto (legendreF · k) atBot atBot :=
   tendsto_atBot_mono' atBot ((eventually_le_atBot 0).mono fun _ hφ ↦ legendreF_le_self hk hφ)
     tendsto_id
 
-/-- For `k ^ 2 < 1`, the integral of the first kind `φ ↦ F(φ, k)` as an order isomorphism of `ℝ`.
-Its inverse is the Jacobi amplitude `u ↦ am(u, k)`. -/
+/-- For $`k^2 < 1`, the integral of the first kind $`\varphi \mapsto F(\varphi, k)` as an order
+isomorphism of $`\mathbb{R}`. Its inverse is the Jacobi amplitude $`u \mapsto am(u, k)`. -/
 def legendreFOrderIso {k : ℝ} (hk : k ^ 2 < 1) : ℝ ≃o ℝ :=
   StrictMono.orderIsoOfSurjective (legendreF · k) (strictMono_legendreF hk)
     ((continuous_legendreF hk).surjective (tendsto_legendreF_atTop hk)
@@ -342,12 +359,12 @@ def legendreFOrderIso {k : ℝ} (hk : k ^ 2 < 1) : ℝ ≃o ℝ :=
 theorem coe_legendreFOrderIso {k : ℝ} (hk : k ^ 2 < 1) :
     ⇑(legendreFOrderIso hk) = (legendreF · k) := (rfl)
 
-/-- At modulus `0` the integral of the first kind is the identity: `F(φ, 0) = φ`. -/
+/-- At modulus $`0` the integral of the first kind is the identity: $`F(\varphi, 0) = \varphi`. -/
 @[simp]
 theorem legendreF_zero_modulus (φ : ℝ) : legendreF φ 0 = φ := by
   simp [legendreF_def]
 
-/-- For `k ^ 2 < 1`, the complete integral of the first kind `K(k)` is positive. -/
+/-- For $`k^2 < 1`, the complete integral of the first kind $`K(k)` is positive. -/
 theorem legendreK_pos {k : ℝ} (hk : k ^ 2 < 1) : 0 < legendreK k :=
   legendreF_pos hk (by positivity)
 
@@ -381,11 +398,11 @@ theorem hasDerivAt_legendreE (k φ : ℝ) :
     ((continuous_legendreE_integrand k).stronglyMeasurableAtFilter _ _)
     (continuous_legendreE_integrand k).continuousAt
 
-/-- For every modulus `k`, `E(φ, k)` is continuous in the amplitude `φ`. -/
+/-- For every modulus {lean}`k`, $`E(\varphi, k)` is continuous in the amplitude $`\varphi`. -/
 theorem continuous_legendreE (k : ℝ) : Continuous (legendreE · k) :=
   continuous_iff_continuousAt.2 fun φ ↦ (hasDerivAt_legendreE k φ).continuousAt
 
-/-- For `k ^ 2 ≤ 1`, `E(φ, k)` is strictly increasing in the amplitude `φ`. -/
+/-- For $`k^2 \le 1`, $`E(\varphi, k)` is strictly increasing in the amplitude $`\varphi`. -/
 theorem strictMono_legendreE {k : ℝ} (hk : k ^ 2 ≤ 1) : StrictMono (legendreE · k) := by
   intro a b hab
   -- The integrand is positive wherever `cos θ ≠ 0`, which holds off a countable set.
@@ -404,23 +421,23 @@ theorem strictMono_legendreE {k : ℝ} (hk : k ^ 2 ≤ 1) : StrictMono (legendre
   exact intervalIntegral.integral_pos hab (continuous_legendreE_integrand k).continuousOn
     (fun θ _ ↦ legendreE_integrand_nonneg k θ) ⟨c, Ioo_subset_Icc_self hc, hc_pos⟩
 
-/-- For every modulus `k`, `E(φ, k)` is positive for positive amplitude `φ`. -/
+/-- For every modulus {lean}`k`, $`E(\varphi, k)` is positive for positive amplitude {lean}`φ`. -/
 theorem legendreE_pos {φ k : ℝ} (hφ : 0 < φ) : 0 < legendreE φ k :=
   intervalIntegral.integral_pos hφ (continuous_legendreE_integrand k).continuousOn
     (fun θ _ ↦ legendreE_integrand_nonneg k θ) ⟨0, left_mem_Icc.2 hφ.le, by simp⟩
 
-/-- `E(φ, k)` is odd in the amplitude. -/
+/-- $`E(\varphi, k)` is odd in the amplitude. -/
 @[simp]
 theorem legendreE_neg (φ k : ℝ) : legendreE (-φ) k = -legendreE φ k :=
   integral_comp_sin_sq_neg (fun s ↦ (1 - k ^ 2 * s) ^ (1 / 2 : ℝ)) φ
 
-/-- `E(φ, k)` is even in the modulus. -/
+/-- $`E(\varphi, k)` is even in the modulus. -/
 @[simp]
 theorem legendreE_neg_modulus (φ k : ℝ) : legendreE φ (-k) = legendreE φ k := by
   simp only [legendreE_def, neg_sq]
 
-/-- **Quasi-periodicity of `E`**: `E(φ + nπ, k) = E(φ, k) + 2 n E(k)` for every integer `n` and
-every modulus. -/
+/-- *Quasi-periodicity of $`E`*: $`E(\varphi + n\pi, k) = E(\varphi, k) + 2 n E(k)` for every
+integer {lean}`n` and every modulus. -/
 theorem legendreE_add_int_mul_pi (φ k : ℝ) (n : ℤ) :
     legendreE (φ + n * π) k = legendreE φ k + 2 * n * legendreEc k :=
   integral_comp_sin_sq_add_int_mul_pi (fun s ↦ (1 - k ^ 2 * s) ^ (1 / 2 : ℝ))
@@ -432,14 +449,14 @@ theorem legendreE_add_pi (φ k : ℝ) : legendreE (φ + π) k = legendreE φ k +
 theorem legendreE_int_mul_pi (k : ℝ) (n : ℤ) : legendreE (n * π) k = 2 * n * legendreEc k := by
   simpa using legendreE_add_int_mul_pi 0 k n
 
-/-- At modulus `0` the integral of the second kind is the identity: `E(φ, 0) = φ`. -/
+/-- At modulus $`0` the integral of the second kind is the identity: $`E(\varphi, 0) = \varphi`. -/
 @[simp]
 theorem legendreE_zero_modulus (φ : ℝ) : legendreE φ 0 = φ := by
   simp [legendreE_def]
 
 /-- The integral of the second kind in terms of the first:
-`E(φ, k) = F(φ, k) - k² ∫₀^φ sin² θ (1 - k² sin² θ)^(-1/2) dθ` for `0 ≤ φ ≤ π / 2` and
-`k² sin² φ < 1`. -/
+$`E(\varphi, k) = F(\varphi, k) - k^2 \int_0^{\varphi} \sin^2 \theta \, (1 - k^2 \sin^2 \theta)^{-1/2}\, d\theta`
+for $`0 \le \varphi \le \pi / 2` and $`k^2 \sin^2 \varphi < 1`. -/
 theorem legendreE_eq_legendreF_sub {φ k : ℝ} (hφ0 : 0 ≤ φ) (hφ : φ ≤ π / 2)
     (hk : k ^ 2 * sin φ ^ 2 < 1) :
     legendreE φ k = legendreF φ k -
@@ -461,7 +478,7 @@ theorem legendreE_eq_legendreF_sub {φ k : ℝ} (hφ0 : 0 ≤ φ) (hφ : φ ≤ 
   rw [hhalf]
   ring
 
-/-- For every modulus `k`, the complete integral of the second kind `E(k)` is positive. -/
+/-- For every modulus {lean}`k`, the complete integral of the second kind $`E(k)` is positive. -/
 theorem legendreEc_pos (k : ℝ) : 0 < legendreEc k :=
   legendreE_pos (by positivity)
 
@@ -481,8 +498,8 @@ theorem legendreEc_zero : legendreEc 0 = π / 2 := legendreE_zero_modulus _
 @[simp]
 theorem legendrePi_zero (k α2 : ℝ) : legendrePi 0 k α2 = 0 := integral_same
 
-/-- At characteristic `0` the integral of the third kind is that of the first kind:
-`Π(φ, k, 0) = F(φ, k)`. -/
+/-- At characteristic $`0` the integral of the third kind is that of the first kind:
+$`\Pi(\varphi, k, 0) = F(\varphi, k)`. -/
 @[simp]
 theorem legendrePi_zero_characteristic (φ k : ℝ) : legendrePi φ k 0 = legendreF φ k := by
   simp [legendrePi_def, legendreF_def]
@@ -495,33 +512,37 @@ theorem hasDerivAt_legendrePi {k α2 : ℝ} (hk : k ^ 2 < 1) (hα : α2 < 1) (φ
     ((continuous_legendrePi_integrand hk hα).stronglyMeasurableAtFilter _ _)
     (continuous_legendrePi_integrand hk hα).continuousAt
 
-/-- For `k ^ 2 < 1` and `α2 < 1`, `Π(φ, k, α²)` is continuous in the amplitude `φ`. -/
+/-- For $`k^2 < 1` and {lean}`α2 < 1`, $`\Pi(\varphi, k, \alpha^2)` is continuous in the amplitude
+$`\varphi`. -/
 theorem continuous_legendrePi {k α2 : ℝ} (hk : k ^ 2 < 1) (hα : α2 < 1) :
     Continuous (legendrePi · k α2) :=
   continuous_iff_continuousAt.2 fun φ ↦ (hasDerivAt_legendrePi hk hα φ).continuousAt
 
-/-- For `k ^ 2 < 1` and `α2 < 1`, `Π(φ, k, α²)` is strictly increasing in the amplitude `φ`. -/
+/-- For $`k^2 < 1` and {lean}`α2 < 1`, $`\Pi(\varphi, k, \alpha^2)` is strictly increasing in the
+amplitude $`\varphi`. -/
 theorem strictMono_legendrePi {k α2 : ℝ} (hk : k ^ 2 < 1) (hα : α2 < 1) :
     StrictMono (legendrePi · k α2) :=
   strictMono_of_hasDerivAt_pos (hasDerivAt_legendrePi hk hα) (legendrePi_integrand_pos hk hα)
 
-/-- For `k ^ 2 < 1` and `α2 < 1`, `Π(φ, k, α²)` is positive for positive amplitude `φ`. -/
+/-- For $`k^2 < 1` and {lean}`α2 < 1`, $`\Pi(\varphi, k, \alpha^2)` is positive for positive
+amplitude {lean}`φ`. -/
 theorem legendrePi_pos {φ k α2 : ℝ} (hk : k ^ 2 < 1) (hα : α2 < 1) (hφ : 0 < φ) :
     0 < legendrePi φ k α2 := by
   simpa using strictMono_legendrePi hk hα hφ
 
-/-- `Π(φ, k, α²)` is odd in the amplitude. -/
+/-- $`\Pi(\varphi, k, \alpha^2)` is odd in the amplitude. -/
 @[simp]
 theorem legendrePi_neg (φ k α2 : ℝ) : legendrePi (-φ) k α2 = -legendrePi φ k α2 :=
   integral_comp_sin_sq_neg (fun s ↦ (1 - α2 * s)⁻¹ * (1 - k ^ 2 * s) ^ (-1 / 2 : ℝ)) φ
 
-/-- `Π(φ, k, α²)` is even in the modulus. -/
+/-- $`\Pi(\varphi, k, \alpha^2)` is even in the modulus. -/
 @[simp]
 theorem legendrePi_neg_modulus (φ k α2 : ℝ) : legendrePi φ (-k) α2 = legendrePi φ k α2 := by
   simp only [legendrePi_def, neg_sq]
 
-/-- **Quasi-periodicity of `Π`**: `Π(φ + nπ, k, α²) = Π(φ, k, α²) + 2 n Π(k, α²)` for every
-integer `n`. -/
+/-- *Quasi-periodicity of $`\Pi`*:
+$`\Pi(\varphi + n\pi, k, \alpha^2) = \Pi(\varphi, k, \alpha^2) + 2 n \Pi(k, \alpha^2)` for every
+integer {lean}`n`. -/
 theorem legendrePi_add_int_mul_pi {k α2 : ℝ} (hk : k ^ 2 < 1) (hα : α2 < 1) (φ : ℝ) (n : ℤ) :
     legendrePi (φ + n * π) k α2 = legendrePi φ k α2 + 2 * n * legendrePic k α2 :=
   integral_comp_sin_sq_add_int_mul_pi (fun s ↦ (1 - α2 * s)⁻¹ * (1 - k ^ 2 * s) ^ (-1 / 2 : ℝ))
@@ -531,15 +552,16 @@ theorem legendrePi_add_pi {k α2 : ℝ} (hk : k ^ 2 < 1) (hα : α2 < 1) (φ : �
     legendrePi (φ + π) k α2 = legendrePi φ k α2 + 2 * legendrePic k α2 := by
   simpa using legendrePi_add_int_mul_pi hk hα φ 1
 
-/-- `Π(nπ, k, α²) = 2 n Π(k, α²)` for every integer `n`, with no restriction on the parameters (if
-the integrand is not integrable on `[0, π/2]`, both sides are `0`). -/
+/-- $`\Pi(n\pi, k, \alpha^2) = 2 n \Pi(k, \alpha^2)` for every integer {lean}`n`, with no
+restriction on the parameters (if the integrand is not integrable on $`[0, \pi/2]`, both sides are
+$`0`). -/
 theorem legendrePi_int_mul_pi (k α2 : ℝ) (n : ℤ) :
     legendrePi (n * π) k α2 = 2 * n * legendrePic k α2 :=
   integral_comp_sin_sq_int_mul_pi (fun s ↦ (1 - α2 * s)⁻¹ * (1 - k ^ 2 * s) ^ (-1 / 2 : ℝ)) n
 
 /-- The integral of the third kind in terms of the first:
-`Π(φ, k, α²) = F(φ, k) + α² ∫₀^φ sin² θ (1 - α² sin² θ)⁻¹ (1 - k² sin² θ)^(-1/2) dθ` for
-`0 ≤ φ ≤ π / 2`, `k² sin² φ < 1` and `α² sin² φ < 1`. -/
+$`\Pi(\varphi, k, \alpha^2) = F(\varphi, k) + \alpha^2 \int_0^{\varphi} \sin^2 \theta \, (1 - \alpha^2 \sin^2 \theta)^{-1} (1 - k^2 \sin^2 \theta)^{-1/2}\, d\theta`
+for $`0 \le \varphi \le \pi / 2`, $`k^2 \sin^2 \varphi < 1` and $`\alpha^2 \sin^2 \varphi < 1`. -/
 theorem legendrePi_eq_legendreF_add {φ k α2 : ℝ} (hφ0 : 0 ≤ φ) (hφ : φ ≤ π / 2)
     (hk : k ^ 2 * sin φ ^ 2 < 1) (hα : α2 * sin φ ^ 2 < 1) :
     legendrePi φ k α2 = legendreF φ k + α2 * ∫ θ in (0 : ℝ)..φ,
@@ -560,8 +582,8 @@ theorem legendrePi_eq_legendreF_add {φ k α2 : ℝ} (hφ0 : 0 ≤ φ) (hφ : φ
   field_simp
   ring
 
-/-- For `k ^ 2 < 1` and `α2 < 1`, the complete integral of the third kind `Π(k, α²)` is
-positive. -/
+/-- For $`k^2 < 1` and {lean}`α2 < 1`, the complete integral of the third kind $`\Pi(k, \alpha^2)`
+is positive. -/
 theorem legendrePic_pos {k α2 : ℝ} (hk : k ^ 2 < 1) (hα : α2 < 1) : 0 < legendrePic k α2 :=
   legendrePi_pos hk hα (by positivity)
 
@@ -569,7 +591,7 @@ theorem legendrePic_pos {k α2 : ℝ} (hk : k ^ 2 < 1) (hα : α2 < 1) : 0 < leg
 theorem legendrePic_neg_modulus (k α2 : ℝ) : legendrePic (-k) α2 = legendrePic k α2 :=
   legendrePi_neg_modulus _ k α2
 
-/-- `Π(k, 0) = K(k)`. -/
+/-- $`\Pi(k, 0) = K(k)`. -/
 @[simp]
 theorem legendrePic_zero_characteristic (k : ℝ) : legendrePic k 0 = legendreK k := by
   rw [legendrePic_def, legendreK_def, legendrePi_zero_characteristic]

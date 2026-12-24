@@ -9,17 +9,21 @@ public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A summable exponential series over the integers
 
-The decay `e^(-2π (|m| - 1))` is summable over `m ∈ ℤ`, being a two-sided geometric series. It is
-the summable majorant of the rows of lattice series in the coordinates of modular forms on
-`1 ≤ Im z`, shared by the Eisenstein series of weights one and two.
+The decay $`e^{-2\pi (|m| - 1)}` is summable over $`m \in \mathbb{Z}`, being a two-sided geometric
+series. It is the summable majorant of the rows of lattice series in the coordinates of modular
+forms on $`1 \le \operatorname{Im} z`, shared by the Eisenstein series of weights one and two.
 
 ## Main declarations
 
-* `TauCeti.summable_exp_neg_two_pi_mul_abs_sub_one`: `∑_{m ∈ ℤ} e^(-2π (|m| - 1))` converges.
+* {forward}`TauCeti.summable_exp_neg_two_pi_mul_abs_sub_one`:
+  $`\sum_{m \in \mathbb{Z}} e^{-2\pi (|m| - 1)}` converges.
 -/
 
 public section
@@ -28,7 +32,7 @@ open Real
 
 namespace TauCeti
 
-/-- The decay `e^(-2π (|m| - 1))` is summable over `m ∈ ℤ`. -/
+/-- The decay $`e^{-2\pi (|m| - 1)}` is summable over $`m \in \mathbb{Z}`. -/
 theorem summable_exp_neg_two_pi_mul_abs_sub_one :
     Summable fun m : ℤ ↦ Real.exp (-2 * π * (|(m : ℝ)| - 1)) := by
   have hg : Summable fun n : ℕ ↦ Real.exp (2 * π) * Real.exp (-2 * π) ^ n :=

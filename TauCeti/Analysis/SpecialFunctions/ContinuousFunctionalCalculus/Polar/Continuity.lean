@@ -10,25 +10,29 @@ public import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Pol
 
 import Mathlib.Analysis.Normed.Ring.Units
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the polar unitary factor
 
-When `A` is a complete normed real algebra with a continuous star, compatible star order, and an
+When $`A` is a complete normed real algebra with a continuous star, compatible star order, and an
 isometric real continuous functional calculus (for instance any unital C⋆-algebra), the unitary
-factor `Units.polarUnitary : Aˣ → unitary A` of the polar decomposition depends continuously on the
-unit (`Units.continuous_polarUnitary`).
+factor {name}`Units.polarUnitary`, a map $`A^\times \to \operatorname{unitary}(A)`, of the polar
+decomposition depends continuously on the unit ({forward}`Units.continuous_polarUnitary`).
 
 ## Main declarations
 
-* `Units.continuous_polarUnitary`: continuity of `a ↦ a.polarUnitary` under an isometric real
-  continuous functional calculus.
+* {forward}`Units.continuous_polarUnitary`: continuity of
+  $`a \mapsto \operatorname{polarUnitary}(a)` under an isometric real continuous functional
+  calculus.
 
 ## References
 
-* Brian C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition, Graduate Texts
+* Brian C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, Graduate Texts
   in Mathematics 222, Springer, 2015, Section 2.5.
-* Kenneth R. Davidson, *C⋆-Algebras by Example*, Fields Institute Monographs 6, American
+* Kenneth R. Davidson, _C⋆-Algebras by Example_, Fields Institute Monographs 6, American
   Mathematical Society, 1996, Section I.5.
 -/
 
@@ -44,7 +48,8 @@ variable {A : Type*} [NormedRing A] [StarRing A] [NormedAlgebra ℝ A] [Complete
 
 namespace Units
 
-/-- The polar unitary factor `a.polarUnitary` of a unit depends continuously on the unit. -/
+/-- The polar unitary factor $`\operatorname{polarUnitary}(a)` of a unit depends continuously on the
+unit. -/
 theorem continuous_polarUnitary : Continuous fun a : Aˣ ↦ a.polarUnitary := by
   refine Continuous.subtype_mk ?_ _
   have hsqrt : Continuous fun a : Aˣ ↦ CFC.sqrt ((a : A) * star (a : A)) :=

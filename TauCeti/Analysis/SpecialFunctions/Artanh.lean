@@ -11,75 +11,88 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 
 import Mathlib.Analysis.Convex.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The algebra and the calculus of the inverse hyperbolic tangent
 
-Mathlib's `Analysis/SpecialFunctions/Artanh.lean` introduces `Real.artanh` and proves that it
-inverts `Real.tanh` on `(-1, 1)`, that it is strictly monotone there, and the closed forms
-`Real.sinh_artanh`, `Real.cosh_artanh`. It records neither the *additive law* of `Real.artanh`
-nor any of its analytic properties: no addition formula, no oddness, and no continuity or
-differentiability statement appears anywhere in the pinned Mathlib.
+Mathlib's {module}`Mathlib.Analysis.SpecialFunctions.Artanh` introduces {name}`Real.artanh` and
+proves that it inverts {name}`Real.tanh` on $`(-1, 1)`, that it is strictly monotone there, and the
+closed forms {name}`Real.sinh_artanh`, {name}`Real.cosh_artanh`. It records neither the _additive
+law_ of {name}`Real.artanh` nor any of its analytic properties: no addition formula, no oddness, and
+no continuity or differentiability statement appears anywhere in the pinned Mathlib.
 
 This file supplies both. The analytic half follows from the logarithmic formula
-`Real.artanh_eq_half_log`, `artanh x = (1 / 2) * log ((1 + x) / (1 - x))`, which is valid on
-the open interval `(-1, 1)`; since that interval is open, the formula may be differentiated at
-each of its points and the result transported back to `Real.artanh` itself. The algebraic half
-follows from the inversion `Real.tanh_artanh` together with the addition formula for
-`Real.tanh`, which the pinned Mathlib does not state either and which is proved in
-`TauCeti/Analysis/SpecialFunctions/Hyperbolic.lean`.
+{name}`Real.artanh_eq_half_log`,
+{forward_lean (ns := Real)}`artanh x = (1 / 2) * log ((1 + x) / (1 - x))`, which is valid on the
+open interval $`(-1, 1)`; since that interval is open, the formula may be differentiated at each of
+its points and the result transported back to {name}`Real.artanh` itself. The algebraic half follows
+from the inversion {name}`Real.tanh_artanh` together with the addition formula for
+{name}`Real.tanh`, which the pinned Mathlib does not state either and which is proved in
+{module}`TauCeti.Analysis.SpecialFunctions.Hyperbolic`.
 
 ## Main declarations
 
 ### The additive law
 
-* `Real.artanh_add` and `Real.artanh_sub` — `artanh a ± artanh b = artanh ((a ± b) / (1 ± a * b))`
-  for `a` and `b` in `(-1, 1)`: `Real.artanh` is an isomorphism from the Möbius addition of
-  `(-1, 1)` onto `(ℝ, +)`.
-* `Real.add_div_one_add_mul_mem_Ioo` and `Real.sub_div_one_sub_mul_mem_Ioo` — that Möbius
-  addition and Möbius subtraction are closed on `(-1, 1)`, which is what lets the two formulae
-  be applied again to their own right-hand sides.
-* `Real.tanh_eq_iff_eq_artanh` — `tanh x = y ↔ x = artanh y` for `y ∈ (-1, 1)`.
-* `Real.artanh_neg_eq_neg_artanh` and `Real.artanh_abs` — `artanh (-x) = -artanh x` and
-  `artanh |x| = |artanh x|`, both for *every* real `x`, the values outside `(-1, 1)` being
-  handled by Mathlib's `Real.artanh_eq_zero_iff`.
+* {forward}`Real.artanh_add` and {forward}`Real.artanh_sub` —
+  $`\operatorname{artanh}(a) \pm \operatorname{artanh}(b) = \operatorname{artanh}((a \pm b) / (1 \pm a b))`
+  for $`a` and $`b` in $`(-1, 1)`: {name}`Real.artanh` is an isomorphism from the Möbius addition of
+  $`(-1, 1)` onto $`(\mathbb{R}, +)`.
+* {forward}`Real.add_div_one_add_mul_mem_Ioo` and {forward}`Real.sub_div_one_sub_mul_mem_Ioo` — that
+  Möbius addition and Möbius subtraction are closed on $`(-1, 1)`, which is what lets the two
+  formulae be applied again to their own right-hand sides.
+* {forward}`Real.tanh_eq_iff_eq_artanh` — {forward_lean (ns := Real)}`tanh x = y ↔ x = artanh y` for
+  $`y \in (-1, 1)`.
+* {forward}`Real.artanh_neg_eq_neg_artanh` and {forward}`Real.artanh_abs` —
+  {forward_lean (ns := Real)}`artanh (-x) = -artanh x` and
+  {forward_lean (ns := Real)}`artanh |x| = |artanh x|`, both for _every_ real $`x`, the values
+  outside $`(-1, 1)` being handled by Mathlib's {name}`Real.artanh_eq_zero_iff`.
 
 ### The calculus
 
-* `Real.hasDerivAt_artanh` — `Real.artanh` has derivative `(1 - x ^ 2)⁻¹` at each `x` of
-  `(-1, 1)`, with `Real.deriv_artanh`, `Real.differentiableAt_artanh`,
-  `Real.differentiableOn_artanh`, `Real.continuousAt_artanh` and `Real.continuousOn_artanh` as
-  companions, and `HasDerivAt.artanh` as the chain-rule form.
-* `Real.tendsto_artanh_div_nhdsNE_zero` — `artanh t / t` tends to `1` as `t` tends to
-  `0` through nonzero values: the derivative at the origin, read as a limit of slopes. This is
-  what turns a closed-form hyperbolic distance into an infinitesimal one.
-* `Real.integral_one_sub_sq_inv_eq_artanh` — `artanh` is the primitive of the density
-  `(1 - t ^ 2)⁻¹`: `∫ t in (0)..r, (1 - t ^ 2)⁻¹ = artanh r` for `r ∈ (-1, 1)`.
-* `Real.self_le_artanh` and `Real.artanh_le_self_div_one_sub_sq` — the two-sided comparison
-  `x ≤ artanh x ≤ x / (1 - x ^ 2)` on `[0, 1)`, obtained by bounding that integrand between
-  its values at the two endpoints.
-* `Real.add_pow_three_div_three_le_artanh` and `Real.self_lt_artanh` — the cubic lower bound
-  `x + x ^ 3 / 3 ≤ artanh x` on `[0, 1)`, and the strict form `x < artanh x` of the lower bound
-  on `(0, 1)` that it gives.
-* `Real.strictConvexOn_artanh` and `Real.strictMonoOn_artanh_div` — `Real.artanh` is strictly
-  convex on `[0, 1)`, so its slope `artanh x / x` from the origin is strictly increasing on
-  `(0, 1)`.
-* `Real.tanh_le_self` — the inverse form `tanh x ≤ x` of the lower bound, for `0 ≤ x`.
-* `Real.one_sub_mul_exp_le_one_add_mul_exp_neg` — the same bound written with exponentials,
-  `(1 - u) e^u ≤ (1 + u) e^{-u}` for `0 ≤ u`.
-* `Real.one_add_mul_exp_neg_le_exp_mul_one_sub_mul_exp` — a converse up to a cubic factor,
-  `(1 + u) e^{-u} ≤ e^{(8 / 3) u³} (1 - u) e^u` for `0 ≤ u ≤ 1 / 2`.
+* {forward}`Real.hasDerivAt_artanh` — {name}`Real.artanh` has derivative $`(1 - x^2)^{-1}` at each
+  $`x` of $`(-1, 1)`, with {forward}`Real.deriv_artanh`, {forward}`Real.differentiableAt_artanh`,
+  {forward}`Real.differentiableOn_artanh`, {forward}`Real.continuousAt_artanh` and
+  {forward}`Real.continuousOn_artanh` as companions, and {forward}`HasDerivAt.artanh` as the
+  chain-rule form.
+* {forward}`Real.tendsto_artanh_div_nhdsNE_zero` — {forward_lean (ns := Real)}`artanh t / t` tends
+  to $`1` as $`t` tends to $`0` through nonzero values: the derivative at the origin, read as a
+  limit of slopes. This is what turns a closed-form hyperbolic distance into an infinitesimal one.
+* {forward}`Real.integral_one_sub_sq_inv_eq_artanh` — {forward (full := HasDerivAt.artanh)}`artanh`
+  is the primitive of the density $`(1 - t^2)^{-1}`:
+  {forward_lean (ns := Real)}`∫ t in (0)..r, (1 - t ^ 2)⁻¹ = artanh r` for $`r \in (-1, 1)`.
+* {forward}`Real.self_le_artanh` and {forward}`Real.artanh_le_self_div_one_sub_sq` — the two-sided
+  comparison $`x \le \operatorname{artanh}(x) \le x / (1 - x^2)` on $`[0, 1)`, obtained by bounding
+  that integrand between its values at the two endpoints.
+* {forward}`Real.add_pow_three_div_three_le_artanh` and {forward}`Real.self_lt_artanh` — the cubic
+  lower bound {forward_lean (ns := Real)}`x + x ^ 3 / 3 ≤ artanh x` on $`[0, 1)`, and the strict
+  form {forward_lean (ns := Real)}`x < artanh x` of the lower bound on $`(0, 1)` that it gives.
+* {forward}`Real.strictConvexOn_artanh` and {forward}`Real.strictMonoOn_artanh_div` —
+  {name}`Real.artanh` is strictly convex on $`[0, 1)`, so its slope
+  {forward_lean (ns := Real)}`artanh x / x` from the origin is strictly increasing on $`(0, 1)`.
+* {forward}`Real.tanh_le_self` — the inverse form {forward_lean (ns := Real)}`tanh x ≤ x` of the
+  lower bound, for $`0 \le x`.
+* {forward}`Real.one_sub_mul_exp_le_one_add_mul_exp_neg` — the same bound written with exponentials,
+  $`(1 - u) e^u \le (1 + u) e^{-u}` for $`0 \le u`.
+* {forward}`Real.one_add_mul_exp_neg_le_exp_mul_one_sub_mul_exp` — a converse up to a cubic factor,
+  $`(1 + u) e^{-u} \le e^{(8 / 3) u^3} (1 - u) e^u` for $`0 \le u \le 1 / 2`.
 
 The motivation is the hyperbolic (Poincaré) metric on the unit disc. Tau Ceti's
-`TauCeti.hyperbolicDist` is `Real.artanh` of the pseudo-hyperbolic expression, so the additive
-law below is what makes it satisfy the triangle inequality
-(`TauCeti.hyperbolicDist_triangle`, in `Conformal/Hyperbolic/Triangle.lean`) and what measures
+{name (scope := "TauCeti.Analysis.Complex.Conformal.Hyperbolic.Distance")}`TauCeti.hyperbolicDist`
+is {name}`Real.artanh` of the pseudo-hyperbolic expression, so the additive law below is what makes
+it satisfy the triangle inequality
+({name (scope := "TauCeti.Analysis.Complex.Conformal.Hyperbolic.Triangle")}`TauCeti.hyperbolicDist_triangle`,
+in {module -checked}`TauCeti.Analysis.Complex.Conformal.Hyperbolic.Triangle`) and what measures
 hyperbolic arclength along a Euclidean diameter
-(`TauCeti.hyperbolicDist_mul_ofReal_of_norm_eq_one`, in `Conformal/Poincare/Geodesic.lean`),
-while its infinitesimal form — proved in
-`TauCeti/Analysis/Complex/Conformal/Hyperbolic/Density.lean` — is the derivative of
-`Real.artanh` at the origin transported along that expression. Nothing here is
-complex-analytic, so it is all stated for `Real.artanh` alone, at the natural generality of a
+({name (scope := "TauCeti.Analysis.Complex.Conformal.Poincare.Geodesic")}`TauCeti.hyperbolicDist_mul_ofReal_of_norm_eq_one`,
+in {module -checked}`TauCeti.Analysis.Complex.Conformal.Poincare.Geodesic`), while its
+infinitesimal form — proved in
+{module -checked}`TauCeti.Analysis.Complex.Conformal.Hyperbolic.Density` — is the derivative of
+{name}`Real.artanh` at the origin transported along that expression. Nothing here is
+complex-analytic, so it is all stated for {name}`Real.artanh` alone, at the natural generality of a
 real special function, rather than being buried in the disc files.
 -/
 
@@ -93,18 +106,21 @@ open scoped Topology
 
 /-! ### The additive law -/
 
-/-- **`Real.artanh` is odd**, at every real number: `artanh (-x) = -artanh x`.
+/-- *{name}`Real.artanh` is odd*, at every real number:
+{forward_lean (ns := Real)}`artanh (-x) = -artanh x`.
 
-No hypothesis is needed. On `(-1, 1)` this is the logarithmic formula
-`Real.artanh_eq_half_log` read through `Real.log_inv`, and outside it both sides vanish by
-`Real.artanh_eq_zero_iff` — the junk value forced by the defining formula
-`artanh x = log √((1 + x) / (1 - x))`, whose argument is there nonpositive, or, at `x = 1`, the
-value `2 / 0 = 0` of Lean's division convention.
+No hypothesis is needed. On $`(-1, 1)` this is the logarithmic formula
+{name}`Real.artanh_eq_half_log` read through {name}`Real.log_inv`, and outside it both sides vanish
+by {name}`Real.artanh_eq_zero_iff` — the junk value forced by the defining formula
+{lean}`Real.artanh x = Real.log √((1 + x) / (1 - x))`, whose argument is there nonpositive, or, at
+$`x = 1`, the value $`2 / 0 = 0` of Lean's division convention.
 
-The name `Real.artanh_neg`, which the Mathlib convention for oddness would suggest (compare
-`Real.arsinh_neg`, `Real.arctan_neg`), is taken in Mathlib by the sign lemma
-`artanh x < 0`; the `_eq_` form follows the precedent of `Real.log_neg_eq_log`, whose name is
-displaced by `Real.log_neg` for the same reason. -/
+The name {name}`Real.artanh_neg`, which the Mathlib convention for oddness would suggest (compare
+{name (scope := "Mathlib.Analysis.SpecialFunctions.Arsinh")}`Real.arsinh_neg`,
+{name (scope := "Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan")}`Real.arctan_neg`), is
+taken in Mathlib by the sign lemma {forward_lean (ns := Real)}`artanh x < 0`; the {lit}`_eq_` form
+follows the precedent of {name}`Real.log_neg_eq_log`, whose name is displaced by
+{name}`Real.log_neg` for the same reason. -/
 @[simp]
 theorem _root_.Real.artanh_neg_eq_neg_artanh (x : ℝ) : Real.artanh (-x) = -Real.artanh x := by
   rcases lt_or_ge |x| 1 with hx | hx
@@ -121,57 +137,61 @@ theorem _root_.Real.artanh_neg_eq_neg_artanh (x : ℝ) : Real.artanh (-x) = -Rea
       · exact Real.artanh_eq_zero_iff.mpr (Or.inl (by linarith))
     rw [hzero x hx, hzero (-x) (by rwa [abs_neg]), neg_zero]
 
-/-- **The absolute value passes through `Real.artanh`**, at every real number:
-`artanh |x| = |artanh x|`. Both sides are `artanh` of the larger of `x` and `-x`, by oddness and
-the sign lemmas `Real.artanh_nonneg`, `Real.artanh_nonpos`.
+/-- *The absolute value passes through {name}`Real.artanh`*, at every real number:
+{forward_lean (ns := Real)}`artanh |x| = |artanh x|`. Both sides are
+{forward (full := HasDerivAt.artanh)}`artanh` of the larger of {lean}`x` and $`-x`, by oddness and
+the sign lemmas {name}`Real.artanh_nonneg`, {name}`Real.artanh_nonpos`.
 
-Not a `simp` lemma: neither side is a normal form for the other, and rewriting in either
-direction merely moves the absolute value across `Real.artanh`. -/
+Not a {tactic}`simp` lemma: neither side is a normal form for the other, and rewriting in either
+direction merely moves the absolute value across {name}`Real.artanh`. -/
 theorem _root_.Real.artanh_abs (x : ℝ) : Real.artanh |x| = |Real.artanh x| := by
   rcases le_or_gt 0 x with hx | hx
   · rw [abs_of_nonneg hx, abs_of_nonneg (Real.artanh_nonneg hx)]
   · rw [abs_of_neg hx, Real.artanh_neg_eq_neg_artanh,
       abs_of_nonpos (Real.artanh_nonpos hx.le)]
 
-/-- **`Real.tanh` and `Real.artanh` are inverse on `(-1, 1)`**, stated as an equivalence of
-equations: `tanh x = y` exactly when `x = artanh y`, for `y ∈ (-1, 1)`. -/
+/-- *{name}`Real.tanh` and {name}`Real.artanh` are inverse on $`(-1, 1)`*, stated as an equivalence
+of equations: {forward_lean (ns := Real)}`tanh x = y` exactly when
+{forward_lean (ns := HasDerivAt)}`x = artanh y`, for $`y \in (-1, 1)`. -/
 theorem _root_.Real.tanh_eq_iff_eq_artanh {x y : ℝ} (hy : y ∈ Ioo (-1 : ℝ) 1) :
     Real.tanh x = y ↔ x = Real.artanh y :=
   ⟨fun h ↦ by rw [← h, Real.artanh_tanh], fun h ↦ by rw [h, Real.tanh_artanh hy]⟩
 
-/-- The `Real.tanh` of a sum of two inverse hyperbolic tangents is the Möbius sum of their
-arguments. This is `Real.tanh_add` with `Real.tanh_artanh` substituted twice, and is the single
-computation behind both the addition formula and the closure of Möbius addition below; kept
+/-- The {name}`Real.tanh` of a sum of two inverse hyperbolic tangents is the Möbius sum of their
+arguments. This is {name}`Real.tanh_add` with {name}`Real.tanh_artanh` substituted twice, and is the
+single computation behind both the addition formula and the closure of Möbius addition below; kept
 private, as each of those two is the form a consumer wants. -/
 private lemma tanh_artanh_add {a b : ℝ} (ha : a ∈ Ioo (-1 : ℝ) 1) (hb : b ∈ Ioo (-1 : ℝ) 1) :
     Real.tanh (Real.artanh a + Real.artanh b) = (a + b) / (1 + a * b) := by
   rw [Real.tanh_add, Real.tanh_artanh ha, Real.tanh_artanh hb]
 
-/-- **Addition formula for the inverse hyperbolic tangent.** For `a, b ∈ (-1, 1)`,
-`artanh a + artanh b = artanh ((a + b) / (1 + a * b))`: `Real.artanh` carries the Möbius
-addition of `(-1, 1)` — the one-dimensional relativistic velocity addition — to the addition of
-`ℝ`.
+/-- *Addition formula for the inverse hyperbolic tangent.* For $`a, b \in (-1, 1)`,
+{forward_lean (ns := Real)}`artanh a + artanh b = artanh ((a + b) / (1 + a * b))`:
+{name}`Real.artanh` carries the Möbius addition of $`(-1, 1)` — the one-dimensional relativistic
+velocity addition — to the addition of $`\mathbb{R}`.
 
-Both hypotheses are needed: outside `(-1, 1)` the left-hand side is a junk value while the
-right-hand side need not be. The proof applies `Real.artanh_tanh` to the sum, whose `Real.tanh`
-is computed by `Real.tanh_add`. -/
+Both hypotheses are needed: outside $`(-1, 1)` the left-hand side is a junk value while the
+right-hand side need not be. The proof applies {name}`Real.artanh_tanh` to the sum, whose
+{name}`Real.tanh` is computed by {name}`Real.tanh_add`. -/
 theorem _root_.Real.artanh_add {a b : ℝ} (ha : a ∈ Ioo (-1 : ℝ) 1) (hb : b ∈ Ioo (-1 : ℝ) 1) :
     Real.artanh a + Real.artanh b = Real.artanh ((a + b) / (1 + a * b)) := by
   rw [← tanh_artanh_add ha hb, Real.artanh_tanh]
 
-/-- **Möbius addition preserves the interval `(-1, 1)`**: for `a, b ∈ (-1, 1)` the Möbius sum
-`(a + b) / (1 + a * b)` again lies in `(-1, 1)`, so that `Real.artanh_add` may be applied to it.
+/-- *Möbius addition preserves the interval $`(-1, 1)`*: for $`a, b \in (-1, 1)` the Möbius sum
+$`(a + b) / (1 + a \cdot b)` again lies in $`(-1, 1)`, so that {name}`Real.artanh_add` may be
+applied to it.
 
-Elementary as the statement is, it is `Real.tanh_add` read backwards: the Möbius sum is
-`tanh (artanh a + artanh b)`, and `Real.tanh` takes its values in `(-1, 1)`. -/
+Elementary as the statement is, it is {name}`Real.tanh_add` read backwards: the Möbius sum is
+{forward_lean (ns := Real)}`tanh (artanh a + artanh b)`, and {name}`Real.tanh` takes its values in
+$`(-1, 1)`. -/
 theorem _root_.Real.add_div_one_add_mul_mem_Ioo {a b : ℝ} (ha : a ∈ Ioo (-1 : ℝ) 1)
     (hb : b ∈ Ioo (-1 : ℝ) 1) : (a + b) / (1 + a * b) ∈ Ioo (-1 : ℝ) 1 := by
   rw [← tanh_artanh_add ha hb]
   exact mem_Ioo.mpr ⟨Real.neg_one_lt_tanh _, Real.tanh_lt_one _⟩
 
-/-- **Subtraction formula for the inverse hyperbolic tangent.** For `a, b ∈ (-1, 1)`,
-`artanh a - artanh b = artanh ((a - b) / (1 - a * b))`: the addition formula
-`Real.artanh_add` with `b` negated, `Real.artanh` being odd. -/
+/-- *Subtraction formula for the inverse hyperbolic tangent.* For $`a, b \in (-1, 1)`,
+{forward_lean (ns := Real)}`artanh a - artanh b = artanh ((a - b) / (1 - a * b))`: the addition
+formula {name}`Real.artanh_add` with {lean}`b` negated, {name}`Real.artanh` being odd. -/
 theorem _root_.Real.artanh_sub {a b : ℝ} (ha : a ∈ Ioo (-1 : ℝ) 1) (hb : b ∈ Ioo (-1 : ℝ) 1) :
     Real.artanh a - Real.artanh b = Real.artanh ((a - b) / (1 - a * b)) := by
   have hb' : -b ∈ Ioo (-1 : ℝ) 1 := ⟨by linarith [hb.2], by linarith [hb.1]⟩
@@ -180,13 +200,13 @@ theorem _root_.Real.artanh_sub {a b : ℝ} (ha : a ∈ Ioo (-1 : ℝ) 1) (hb : b
   rw [sub_eq_add_neg a b, sub_eq_add_neg 1 (a * b), ← mul_neg, ← h]
   ring
 
-/-- **Möbius subtraction preserves the interval `(-1, 1)`**: for `a, b ∈ (-1, 1)` the Möbius
-difference `(a - b) / (1 - a * b)` again lies in `(-1, 1)`.
+/-- *Möbius subtraction preserves the interval $`(-1, 1)`*: for $`a, b \in (-1, 1)` the Möbius
+difference $`(a - b) / (1 - a \cdot b)` again lies in $`(-1, 1)`.
 
-This is the closure statement that `Real.artanh_sub` needs, exactly as
-`Real.add_div_one_add_mul_mem_Ioo` is the one that `Real.artanh_add` needs: without it a
+This is the closure statement that {name}`Real.artanh_sub` needs, exactly as
+{name}`Real.add_div_one_add_mul_mem_Ioo` is the one that {name}`Real.artanh_add` needs: without it a
 consumer of the subtraction formula could not feed its right-hand side back into the
-interval-only `Real.artanh` API. It is the addition statement at `-b`. -/
+interval-only {name}`Real.artanh` API. It is the addition statement at $`-b`. -/
 theorem _root_.Real.sub_div_one_sub_mul_mem_Ioo {a b : ℝ} (ha : a ∈ Ioo (-1 : ℝ) 1)
     (hb : b ∈ Ioo (-1 : ℝ) 1) : (a - b) / (1 - a * b) ∈ Ioo (-1 : ℝ) 1 := by
   have hb' : -b ∈ Ioo (-1 : ℝ) 1 := ⟨by linarith [hb.2], by linarith [hb.1]⟩
@@ -195,11 +215,11 @@ theorem _root_.Real.sub_div_one_sub_mul_mem_Ioo {a b : ℝ} (ha : a ∈ Ioo (-1 
 
 /-! ### Differentiability -/
 
-/-- **The derivative of the inverse hyperbolic tangent.** On the interval `(-1, 1)` where
-`Real.artanh` inverts `Real.tanh`, it has derivative `(1 - x ^ 2)⁻¹`.
+/-- *The derivative of the inverse hyperbolic tangent.* On the interval $`(-1, 1)` where
+{name}`Real.artanh` inverts {name}`Real.tanh`, it has derivative $`(1 - x^2)^{-1}`.
 
-Mathlib records no differentiability statement for `Real.artanh`; this is proved from the
-logarithmic formula `Real.artanh_eq_half_log`, which holds on all of `(-1, 1)` and hence on a
+Mathlib records no differentiability statement for {name}`Real.artanh`; this is proved from the
+logarithmic formula {name}`Real.artanh_eq_half_log`, which holds on all of $`(-1, 1)` and hence on a
 neighbourhood of each of its points. -/
 theorem _root_.Real.hasDerivAt_artanh {x : ℝ} (hx : x ∈ Ioo (-1 : ℝ) 1) :
     HasDerivAt Real.artanh (1 - x ^ 2)⁻¹ x := by
@@ -228,32 +248,34 @@ theorem _root_.Real.hasDerivAt_artanh {x : ℝ} (hx : x ∈ Ioo (-1 : ℝ) 1) :
   filter_upwards [isOpen_Ioo.mem_nhds hx] with y hy
   exact Real.artanh_eq_half_log (Ioo_subset_Icc_self hy)
 
-/-- `Real.artanh` is differentiable at each point of `(-1, 1)`. -/
+/-- {name}`Real.artanh` is differentiable at each point of $`(-1, 1)`. -/
 theorem _root_.Real.differentiableAt_artanh {x : ℝ} (hx : x ∈ Ioo (-1 : ℝ) 1) :
     DifferentiableAt ℝ Real.artanh x :=
   (Real.hasDerivAt_artanh hx).differentiableAt
 
-/-- The derivative of `Real.artanh` on `(-1, 1)`, in `deriv` form. -/
+/-- The derivative of {name}`Real.artanh` on $`(-1, 1)`, in {name}`deriv` form. -/
 theorem _root_.Real.deriv_artanh {x : ℝ} (hx : x ∈ Ioo (-1 : ℝ) 1) :
     deriv Real.artanh x = (1 - x ^ 2)⁻¹ :=
   (Real.hasDerivAt_artanh hx).deriv
 
-/-- `Real.artanh` is differentiable on `(-1, 1)`. -/
+/-- {name}`Real.artanh` is differentiable on $`(-1, 1)`. -/
 theorem _root_.Real.differentiableOn_artanh :
     DifferentiableOn ℝ Real.artanh (Ioo (-1 : ℝ) 1) := fun _ hx =>
   (Real.differentiableAt_artanh hx).differentiableWithinAt
 
-/-- `Real.artanh` is continuous at each point of `(-1, 1)`. -/
+/-- {name}`Real.artanh` is continuous at each point of $`(-1, 1)`. -/
 theorem _root_.Real.continuousAt_artanh {x : ℝ} (hx : x ∈ Ioo (-1 : ℝ) 1) :
     ContinuousAt Real.artanh x :=
   (Real.differentiableAt_artanh hx).continuousAt
 
-/-- `Real.artanh` is continuous on the interval `(-1, 1)` on which it inverts `Real.tanh`. -/
+/-- {name}`Real.artanh` is continuous on the interval $`(-1, 1)` on which it inverts
+{name}`Real.tanh`. -/
 theorem _root_.Real.continuousOn_artanh : ContinuousOn Real.artanh (Ioo (-1 : ℝ) 1) := fun _ hx =>
   (Real.continuousAt_artanh hx).continuousWithinAt
 
-/-- The chain rule for `Real.artanh`: composing with a function that is differentiable at `x`
-and takes a value in `(-1, 1)` there multiplies the derivative by `(1 - f x ^ 2)⁻¹`. -/
+/-- The chain rule for {name}`Real.artanh`: composing with a function that is differentiable at
+{lean}`x` and takes a value in $`(-1, 1)` there multiplies the derivative by
+{lean}`(1 - f x ^ 2)⁻¹`. -/
 theorem _root_.HasDerivAt.artanh {f : ℝ → ℝ} {f' x : ℝ} (hf : HasDerivAt f f' x)
     (hx : f x ∈ Ioo (-1 : ℝ) 1) :
     HasDerivAt (fun y => Real.artanh (f y)) ((1 - f x ^ 2)⁻¹ * f') x :=
@@ -261,13 +283,14 @@ theorem _root_.HasDerivAt.artanh {f : ℝ → ℝ} {f' x : ℝ} (hf : HasDerivAt
 
 /-! ### The derivative at the origin, as a limit of slopes -/
 
-/-- **The infinitesimal form of `Real.artanh` at the origin.** Since `artanh 0 = 0` and the
-derivative of `Real.artanh` at `0` is `1`, the quotient `artanh t / t` tends to `1` as `t`
-tends to `0` through nonzero values.
+/-- *The infinitesimal form of {name}`Real.artanh` at the origin.* Since
+{forward_lean (ns := Real)}`artanh 0 = 0` and the derivative of {name}`Real.artanh` at $`0` is $`1`,
+the quotient {forward_lean (ns := Real)}`artanh t / t` tends to $`1` as $`t` tends to $`0` through
+nonzero values.
 
 This is the one-variable input to the infinitesimal Poincaré density: on the unit disc the
-hyperbolic distance is `Real.artanh` of the pseudo-hyperbolic expression, and near the diagonal
-the latter is small, so this limit converts the closed form into a density. -/
+hyperbolic distance is {name}`Real.artanh` of the pseudo-hyperbolic expression, and near the
+diagonal the latter is small, so this limit converts the closed form into a density. -/
 theorem _root_.Real.tendsto_artanh_div_nhdsNE_zero :
     Filter.Tendsto (fun t : ℝ => Real.artanh t / t) (𝓝[≠] (0 : ℝ)) (𝓝 1) := by
   have h : Filter.Tendsto (slope Real.artanh 0) (𝓝[≠] (0 : ℝ)) (𝓝 1) := by
@@ -275,9 +298,9 @@ theorem _root_.Real.tendsto_artanh_div_nhdsNE_zero :
   refine Filter.Tendsto.congr (fun t => ?_) h
   rw [slope_def_field, Real.artanh_zero, sub_zero, sub_zero]
 
-/-! ### `Real.artanh` as the primitive of the Poincaré density -/
+/-! ### {name}`Real.artanh` as the primitive of the Poincaré density -/
 
-/-- On any closed interval inside `(-1, 1)` the Poincaré density `(1 - t ^ 2)⁻¹` is
+/-- On any closed interval inside $`(-1, 1)` the Poincaré density $`(1 - t^2)^{-1}` is
 continuous, since its denominator does not vanish there. -/
 private lemma continuousOn_one_sub_sq_inv {s : Set ℝ} (hs : s ⊆ Ioo (-1 : ℝ) 1) :
     ContinuousOn (fun t : ℝ => (1 - t ^ 2)⁻¹) s := by
@@ -286,12 +309,12 @@ private lemma continuousOn_one_sub_sq_inv {s : Set ℝ} (hs : s ⊆ Ioo (-1 : �
   have : (0 : ℝ) < 1 - t ^ 2 := by nlinarith
   exact this.ne'
 
-/-- **`Real.artanh` is the primitive of `(1 - t ^ 2)⁻¹`.** For `r` in `(-1, 1)`,
-`∫ t in (0)..r, (1 - t ^ 2)⁻¹ = artanh r`.
+/-- *{name}`Real.artanh` is the primitive of $`(1 - t^2)^{-1}`.* For {lean}`r` in $`(-1, 1)`,
+{forward_lean (ns := Real)}`∫ t in (0)..r, (1 - t ^ 2)⁻¹ = artanh r`.
 
 On the unit disc this says that the hyperbolic distance from the origin out to a point at
-Euclidean radius `r` is the length of that radius measured in the Poincaré density
-`|dz| / (1 - |z| ^ 2)`. -/
+Euclidean radius {lean}`r` is the length of that radius measured in the Poincaré density
+$`|dz| / (1 - |z|^2)`. -/
 theorem _root_.Real.integral_one_sub_sq_inv_eq_artanh {r : ℝ} (hr : r ∈ Ioo (-1 : ℝ) 1) :
     (∫ t in (0 : ℝ)..r, (1 - t ^ 2)⁻¹) = Real.artanh r := by
   have hsub : uIcc (0 : ℝ) r ⊆ Ioo (-1 : ℝ) 1 :=
@@ -302,8 +325,9 @@ theorem _root_.Real.integral_one_sub_sq_inv_eq_artanh {r : ℝ} (hr : r ∈ Ioo 
     (continuousOn_one_sub_sq_inv hsub).intervalIntegrable
   rw [hFTC, Real.artanh_zero, sub_zero]
 
-/-- **The elementary lower bound `x ≤ artanh x` on `[0, 1)`**: the Poincaré density
-`(1 - t ^ 2)⁻¹` is at least `1`, so the hyperbolic distance dominates the Euclidean one. -/
+/-- *The elementary lower bound {forward_lean (ns := Real)}`x ≤ artanh x` on $`[0, 1)`*: the
+Poincaré density $`(1 - t^2)^{-1}` is at least $`1`, so the hyperbolic distance dominates the
+Euclidean one. -/
 theorem _root_.Real.self_le_artanh {x : ℝ} (hx : 0 ≤ x) (hx₁ : x < 1) : x ≤ Real.artanh x := by
   have hmem : x ∈ Ioo (-1 : ℝ) 1 := ⟨by linarith, hx₁⟩
   have hsub : uIcc (0 : ℝ) x ⊆ Ioo (-1 : ℝ) 1 :=
@@ -317,21 +341,21 @@ theorem _root_.Real.self_le_artanh {x : ℝ} (hx : 0 ≤ x) (hx₁ : x < 1) : x 
         have hpos : (0 : ℝ) < 1 - t ^ 2 := by nlinarith [ht.1]
         exact (one_le_inv₀ hpos).2 (by nlinarith [ht.1])
 
-/-- **The cubic lower bound `x + x ^ 3 / 3 ≤ artanh x` on `[0, 1)`**: the first two terms of the
-power series of `Real.artanh` (`Real.sum_range_le_artanh`). -/
+/-- *The cubic lower bound {forward_lean (ns := Real)}`x + x ^ 3 / 3 ≤ artanh x` on $`[0, 1)`*: the
+first two terms of the power series of {name}`Real.artanh` ({name}`Real.sum_range_le_artanh`). -/
 theorem _root_.Real.add_pow_three_div_three_le_artanh {x : ℝ} (hx : 0 ≤ x) (hx₁ : x < 1) :
     x + x ^ 3 / 3 ≤ Real.artanh x := by
   have h := Real.sum_range_le_artanh hx hx₁ 2
   norm_num [Finset.sum_range_succ] at h
   exact h
 
-/-- **The strict lower bound `x < artanh x` on `(0, 1)`**, from the cubic lower bound
-`Real.add_pow_three_div_three_le_artanh`. -/
+/-- *The strict lower bound {forward_lean (ns := Real)}`x < artanh x` on $`(0, 1)`*, from the cubic
+lower bound {name}`Real.add_pow_three_div_three_le_artanh`. -/
 theorem _root_.Real.self_lt_artanh {x : ℝ} (hx : 0 < x) (hx₁ : x < 1) : x < Real.artanh x := by
   linarith [Real.add_pow_three_div_three_le_artanh hx.le hx₁, pow_pos hx 3]
 
-/-- **`Real.artanh` is strictly convex on `[0, 1)`**: its derivative `(1 - x ^ 2)⁻¹` is strictly
-increasing there. -/
+/-- *{name}`Real.artanh` is strictly convex on $`[0, 1)`*: its derivative $`(1 - x^2)^{-1}` is
+strictly increasing there. -/
 theorem _root_.Real.strictConvexOn_artanh : StrictConvexOn ℝ (Ico 0 1) Real.artanh := by
   refine StrictMonoOn.strictConvexOn_of_deriv (convex_Ico 0 1)
     (Real.continuousOn_artanh.mono fun x hx ↦ ⟨by linarith [hx.1], hx.2⟩) ?_
@@ -341,22 +365,24 @@ theorem _root_.Real.strictConvexOn_artanh : StrictConvexOn ℝ (Ico 0 1) Real.ar
   exact (inv_lt_inv₀ (by nlinarith [hx.1, hx.2]) (by nlinarith [hy.1, hy.2])).2
     (by nlinarith [hx.1])
 
-/-- **The slope `artanh x / x` is strictly increasing on `(0, 1)`**, by the strict convexity of
-`Real.artanh` on `[0, 1)` and `artanh 0 = 0`. -/
+/-- *The slope {forward_lean (ns := Real)}`artanh x / x` is strictly increasing on $`(0, 1)`*, by
+the strict convexity of {name}`Real.artanh` on $`[0, 1)` and
+{forward_lean (ns := Real)}`artanh 0 = 0`. -/
 theorem _root_.Real.strictMonoOn_artanh_div :
     StrictMonoOn (fun x ↦ Real.artanh x / x) (Ioo 0 1) := by
   intro x hx y hy hxy
   simpa [Real.artanh_zero] using Real.strictConvexOn_artanh.secant_strict_mono
     (a := 0) ⟨le_rfl, zero_lt_one⟩ ⟨hx.1.le, hx.2⟩ ⟨hy.1.le, hy.2⟩ hx.1.ne' hy.1.ne' hxy
 
-/-- **The hyperbolic tangent lies below the identity on `[0, ∞)`.** This is
-`Real.self_le_artanh` evaluated at `tanh x`, which lies in `[0, 1)`. -/
+/-- *The hyperbolic tangent lies below the identity on $`[0, \infty)`.* This is
+{name}`Real.self_le_artanh` evaluated at {forward_lean (ns := Real)}`tanh x`, which lies in
+$`[0, 1)`. -/
 theorem _root_.Real.tanh_le_self {x : ℝ} (hx : 0 ≤ x) : Real.tanh x ≤ x := by
   simpa only [Real.artanh_tanh] using
     Real.self_le_artanh (Real.tanh_nonneg_iff.2 hx) (Real.tanh_lt_one x)
 
-/-- For `0 ≤ u`, `(1 - u) e^u ≤ (1 + u) e^{-u}`: this is `sinh u ≤ u cosh u`, that is
-`Real.tanh_le_self`. -/
+/-- For $`0 \le u`, $`(1 - u) e^u \le (1 + u) e^{-u}`: this is
+{lean}`Real.sinh u ≤ u * Real.cosh u`, that is {name}`Real.tanh_le_self`. -/
 theorem _root_.Real.one_sub_mul_exp_le_one_add_mul_exp_neg {u : ℝ} (hu : 0 ≤ u) :
     (1 - u) * Real.exp u ≤ (1 + u) * Real.exp (-u) := by
   have h := Real.tanh_le_self hu
@@ -364,9 +390,9 @@ theorem _root_.Real.one_sub_mul_exp_le_one_add_mul_exp_neg {u : ℝ} (hu : 0 ≤
     Real.cosh_eq] at h
   linarith
 
-/-- For `0 ≤ u ≤ 1 / 2`, `(1 + u) e^{-u} ≤ e^{(8 / 3) u³} (1 - u) e^u`: a converse of
-`Real.one_sub_mul_exp_le_one_add_mul_exp_neg` up to the factor `e^{(8 / 3) u³}`, from the bound
-`log ((1 + u) / (1 - u)) ≤ 2 u + (8 / 3) u³` (`Real.log_div_le_sum_range_add`). -/
+/-- For $`0 \le u \le 1 / 2`, $`(1 + u) e^{-u} \le e^{(8 / 3) u^3} (1 - u) e^u`: a converse of
+{name}`Real.one_sub_mul_exp_le_one_add_mul_exp_neg` up to the factor $`e^{(8 / 3) u^3}`, from the
+bound $`\log ((1 + u) / (1 - u)) \le 2 u + (8 / 3) u^3` ({name}`Real.log_div_le_sum_range_add`). -/
 theorem _root_.Real.one_add_mul_exp_neg_le_exp_mul_one_sub_mul_exp {u : ℝ} (hu0 : 0 ≤ u)
     (hu1 : u ≤ 1 / 2) :
     (1 + u) * Real.exp (-u) ≤ Real.exp (8 / 3 * u ^ 3) * ((1 - u) * Real.exp u) := by
@@ -390,8 +416,9 @@ theorem _root_.Real.one_add_mul_exp_neg_le_exp_mul_one_sub_mul_exp {u : ℝ} (hu
     _ = Real.exp (8 / 3 * u ^ 3) * ((1 - u) * Real.exp u) := by
         rw [h2]; linear_combination (Real.exp (8 / 3 * u ^ 3) * (1 - u) * Real.exp u) * h1
 
-/-- **The elementary upper bound `artanh x ≤ x / (1 - x ^ 2)` on `[0, 1)`**: the Poincaré
-density `(1 - t ^ 2)⁻¹` is increasing, so on `[0, x]` it is at most its value at `x`. -/
+/-- *The elementary upper bound {forward_lean (ns := Real)}`artanh x ≤ x / (1 - x ^ 2)` on
+$`[0, 1)`*: the Poincaré density $`(1 - t^2)^{-1}` is increasing, so on $`[0, x]` it is at most its
+value at {lean}`x`. -/
 theorem _root_.Real.artanh_le_self_div_one_sub_sq {x : ℝ} (hx : 0 ≤ x) (hx₁ : x < 1) :
     Real.artanh x ≤ x / (1 - x ^ 2) := by
   have hmem : x ∈ Ioo (-1 : ℝ) 1 := ⟨by linarith, hx₁⟩

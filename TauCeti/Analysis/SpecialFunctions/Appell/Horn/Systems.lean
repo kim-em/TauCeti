@@ -7,50 +7,54 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Appell.Horn.Basic
 import TauCeti.Analysis.Complex.DoublePowerSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The differential systems of Horn's `G₂` and `G₃`
+# The differential systems of Horn's $`G_2` and $`G_3`
 
-With the Euler operators `ϑₓ = x ∂ₓ` and `ϑᵧ = y ∂ᵧ`, Horn's series satisfy the second-order
-systems
+With the Euler operators $`\vartheta_x = x \partial_x` and $`\vartheta_y = y \partial_y`, Horn's
+series satisfy the second-order systems
 
-```text
+```
 ϑₓ (β + ϑᵧ − ϑₓ) G₂ = x (α + ϑₓ)(β′ + ϑₓ − ϑᵧ) G₂,
 ϑᵧ (β′ + ϑₓ − ϑᵧ) G₂ = y (α′ + ϑᵧ)(β + ϑᵧ − ϑₓ) G₂,
 ϑₓ (α + 2ϑᵧ − ϑₓ) G₃ = x (α′ + 2ϑₓ − ϑᵧ)(α′ + 2ϑₓ − ϑᵧ + 1) G₃,
 ϑᵧ (α′ + 2ϑₓ − ϑᵧ) G₃ = y (α + 2ϑᵧ − ϑₓ)(α + 2ϑᵧ − ϑₓ + 1) G₃,
 ```
 
-for `G₂(α, α′; β, β′; x, y)` on the bidisc `max(‖x‖, ‖y‖) < 1` when neither `β` nor `β′` is a
-positive integer, and for `G₃(α, α′; x, y)` on `‖x‖ + ‖y‖ < 1/4` when neither `α` nor `α′` is a
-positive integer. DLMF §16.14(ii) records that Horn's series satisfy pairs of second-order
-equations; the systems are equivalent to the coefficient recurrences
-`(m + 1)(β + n − m − 1) c_{m+1,n} = (α + m)(β′ + m − n) c_{m,n}` of `G₂` and
-`(m + 1)(α + 2n − m − 1) c_{m+1,n} = (α′ + 2m − n)(α′ + 2m − n + 1) c_{m,n}` of `G₃` (and their
-mirror images in `n`), which follow from `Γ(z + 1) = z Γ(z)`. The hypotheses concern only the
-parameters entering through Gamma quotients, `β` and `β′` for `G₂` and `α` and `α′` for `G₃`.
-When one of them is a positive integer the recurrences can fail, and so can the systems: for
-instance at `β = 1` the coefficient of `x` is `0` on the left of the first equation and `α β′` on
-the right (for `β′` not a nonpositive integer). When one of them is a nonpositive integer the
-function is identically `0`, by Mathlib's convention `Γ = 0` at the poles, and the systems hold
-trivially.
+for $`G_2(\alpha, \alpha'; \beta, \beta'; x, y)` on the bidisc $`\max(\|x\|, \|y\|) < 1` when
+neither $`\beta` nor $`\beta'` is a positive integer, and for $`G_3(\alpha, \alpha'; x, y)` on
+$`\|x\| + \|y\| < 1/4` when neither $`\alpha` nor $`\alpha'` is a positive integer. DLMF §16.14(ii)
+records that Horn's series satisfy pairs of second-order equations; the systems are equivalent to
+the coefficient recurrences
+$`(m + 1)(\beta + n - m - 1) c_{m+1,n} = (\alpha + m)(\beta' + m - n) c_{m,n}` of $`G_2` and
+$`(m + 1)(\alpha + 2n - m - 1) c_{m+1,n} = (\alpha' + 2m - n)(\alpha' + 2m - n + 1) c_{m,n}` of
+$`G_3` (and their mirror images in $`n`), which follow from $`\Gamma(z + 1) = z \Gamma(z)`. The
+hypotheses concern only the parameters entering through Gamma quotients, $`\beta` and $`\beta'` for
+$`G_2` and $`\alpha` and $`\alpha'` for $`G_3`. When one of them is a positive integer the
+recurrences can fail, and so can the systems: for instance at $`\beta = 1` the coefficient of $`x`
+is $`0` on the left of the first equation and $`\alpha \beta'` on the right (for $`\beta'` not a
+nonpositive integer). When one of them is a nonpositive integer the function is identically $`0`, by
+Mathlib's convention $`\Gamma = 0` at the poles, and the systems hold trivially.
 
 The proofs apply the termwise Euler operators of
-`TauCeti.Analysis.Complex.DoublePowerSeries` to the coefficient recurrences
-`Complex.hornG2Coeff_recurrence_left` and `Complex.hornG3Coeff_recurrence_left` and their
-second-index counterparts. They are adapted from
-B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>),
-`DLMF/GeneralizedHypergeometric/Appell/HornDifferentialEquations.lean`.
+{module}`TauCeti.Analysis.Complex.DoublePowerSeries` to the coefficient recurrences
+{name}`Complex.hornG2Coeff_recurrence_left` and {name}`Complex.hornG3Coeff_recurrence_left` and
+their second-index counterparts. They are adapted from B. Braams,
+[lean-DLMF](https://github.com/bjbraams/lean-DLMF) ({url}`https://github.com/bjbraams/lean-DLMF`),
+the file DLMF/GeneralizedHypergeometric/Appell/HornDifferentialEquations.lean.
 
 ## Main results
 
-* `Complex.hornG2_pde_fst`, `Complex.hornG2_pde_snd`: the system of `G₂`.
-* `Complex.hornG3_pde_fst`, `Complex.hornG3_pde_snd`: the system of `G₃`.
+* {forward}`Complex.hornG2_pde_fst`, {forward}`Complex.hornG2_pde_snd`: the system of $`G_2`.
+* {forward}`Complex.hornG3_pde_fst`, {forward}`Complex.hornG3_pde_snd`: the system of $`G_3`.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §16.14 (16.14.5–16.14.6 and §16.14(ii)).
-* K. Aomoto and M. Kita, *Theory of Hypergeometric Functions*, Springer, 2011, §3.1.9.
+* NIST _Digital Library of Mathematical Functions_, §16.14 (16.14.5–16.14.6 and §16.14(ii)).
+* K. Aomoto and M. Kita, _Theory of Hypergeometric Functions_, Springer, 2011, §3.1.9.
 -/
 
 public section
@@ -61,9 +65,9 @@ open scoped Nat
 
 namespace Complex
 
-/-! ### The system of `G₂` -/
+/-! ### The system of $`G_2` -/
 
-/-- Both equations of the system of `G₂`, proved together since they share their setup. -/
+/-- Both equations of the system of $`G_2`, proved together since they share their setup. -/
 private theorem hornG2_pde {a a' b b' x y : ℂ} (hb : ∀ n : ℕ, b ≠ n + 1)
     (hb' : ∀ n : ℕ, b' ≠ n + 1) (h : (x, y) ∈ appellBidisc) :
     let G := hornG2 a a' b b'
@@ -94,9 +98,9 @@ private theorem hornG2_pde {a a' b b' x y : ℂ} (hb : ∀ n : ℕ, b ≠ n + 1)
     push_cast
     linear_combination hornG2Coeff_recurrence_right a a' hb hb' m n
 
-/-- The first equation of the system of Horn's `G₂`,
-`ϑₓ(β + ϑᵧ − ϑₓ) G₂ = x (α + ϑₓ)(β′ + ϑₓ − ϑᵧ) G₂`, on the bidisc `max(‖x‖, ‖y‖) < 1`, for `β`
-and `β′` not positive integers. -/
+/-- The first equation of the system of Horn's $`G_2`,
+$`\vartheta_x(\beta + \vartheta_y - \vartheta_x) G_2 = x (\alpha + \vartheta_x)(\beta' + \vartheta_x - \vartheta_y) G_2`,
+on the bidisc $`\max(\|x\|, \|y\|) < 1`, for $`\beta` and $`\beta'` not positive integers. -/
 theorem hornG2_pde_fst {a a' b b' x y : ℂ} (hb : ∀ n : ℕ, b ≠ n + 1) (hb' : ∀ n : ℕ, b' ≠ n + 1)
     (h : (x, y) ∈ appellBidisc) :
     let G := hornG2 a a' b b'
@@ -107,9 +111,9 @@ theorem hornG2_pde_fst {a a' b b' x y : ℂ} (hb : ∀ n : ℕ, b ≠ n + 1) (hb
     θx L₁ x y = x * (a * L₂ x y + θx L₂ x y) :=
   (hornG2_pde hb hb' h).1
 
-/-- The second equation of the system of Horn's `G₂`,
-`ϑᵧ(β′ + ϑₓ − ϑᵧ) G₂ = y (α′ + ϑᵧ)(β + ϑᵧ − ϑₓ) G₂`, on the bidisc `max(‖x‖, ‖y‖) < 1`, for `β`
-and `β′` not positive integers. -/
+/-- The second equation of the system of Horn's $`G_2`,
+$`\vartheta_y(\beta' + \vartheta_x - \vartheta_y) G_2 = y (\alpha' + \vartheta_y)(\beta + \vartheta_y - \vartheta_x) G_2`,
+on the bidisc $`\max(\|x\|, \|y\|) < 1`, for $`\beta` and $`\beta'` not positive integers. -/
 theorem hornG2_pde_snd {a a' b b' x y : ℂ} (hb : ∀ n : ℕ, b ≠ n + 1) (hb' : ∀ n : ℕ, b' ≠ n + 1)
     (h : (x, y) ∈ appellBidisc) :
     let G := hornG2 a a' b b'
@@ -120,9 +124,9 @@ theorem hornG2_pde_snd {a a' b b' x y : ℂ} (hb : ∀ n : ℕ, b ≠ n + 1) (hb
     θy L₂ x y = y * (a' * L₁ x y + θy L₁ x y) :=
   (hornG2_pde hb hb' h).2
 
-/-! ### The system of `G₃` -/
+/-! ### The system of $`G_3` -/
 
-/-- Both equations of the system of `G₃`, proved together since they share their setup. -/
+/-- Both equations of the system of $`G_3`, proved together since they share their setup. -/
 private theorem hornG3_pde {a a' x y : ℂ} (ha : ∀ n : ℕ, a ≠ n + 1)
     (ha' : ∀ n : ℕ, a' ≠ n + 1) (h : (x, y) ∈ hornG3Domain) :
     let G := hornG3 a a'
@@ -164,9 +168,9 @@ private theorem hornG3_pde {a a' x y : ℂ} (ha : ∀ n : ℕ, a ≠ n + 1)
     push_cast
     linear_combination hornG3Coeff_recurrence_right ha ha' m n
 
-/-- The first equation of the system of Horn's `G₃`,
-`ϑₓ(α + 2ϑᵧ − ϑₓ) G₃ = x (α′ + 2ϑₓ − ϑᵧ)(α′ + 2ϑₓ − ϑᵧ + 1) G₃`, on `‖x‖ + ‖y‖ < 1/4`, for `α`
-and `α′` not positive integers. -/
+/-- The first equation of the system of Horn's $`G_3`,
+$`\vartheta_x(\alpha + 2\vartheta_y - \vartheta_x) G_3 = x (\alpha' + 2\vartheta_x - \vartheta_y)(\alpha' + 2\vartheta_x - \vartheta_y + 1) G_3`,
+on $`\|x\| + \|y\| < 1/4`, for $`\alpha` and $`\alpha'` not positive integers. -/
 theorem hornG3_pde_fst {a a' x y : ℂ} (ha : ∀ n : ℕ, a ≠ n + 1) (ha' : ∀ n : ℕ, a' ≠ n + 1)
     (h : (x, y) ∈ hornG3Domain) :
     let G := hornG3 a a'
@@ -177,9 +181,9 @@ theorem hornG3_pde_fst {a a' x y : ℂ} (ha : ∀ n : ℕ, a ≠ n + 1) (ha' : �
     θx L₁ x y = x * (a' * L₂ x y + 2 * θx L₂ x y - θy L₂ x y) :=
   (hornG3_pde ha ha' h).1
 
-/-- The second equation of the system of Horn's `G₃`,
-`ϑᵧ(α′ + 2ϑₓ − ϑᵧ) G₃ = y (α + 2ϑᵧ − ϑₓ)(α + 2ϑᵧ − ϑₓ + 1) G₃`, on `‖x‖ + ‖y‖ < 1/4`, for `α`
-and `α′` not positive integers. -/
+/-- The second equation of the system of Horn's $`G_3`,
+$`\vartheta_y(\alpha' + 2\vartheta_x - \vartheta_y) G_3 = y (\alpha + 2\vartheta_y - \vartheta_x)(\alpha + 2\vartheta_y - \vartheta_x + 1) G_3`,
+on $`\|x\| + \|y\| < 1/4`, for $`\alpha` and $`\alpha'` not positive integers. -/
 theorem hornG3_pde_snd {a a' x y : ℂ} (ha : ∀ n : ℕ, a ≠ n + 1) (ha' : ∀ n : ℕ, a' ≠ n + 1)
     (h : (x, y) ∈ hornG3Domain) :
     let G := hornG3 a a'

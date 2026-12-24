@@ -8,43 +8,51 @@ module
 public import TauCeti.Analysis.Complex.Basic
 public import TauCeti.Analysis.SpecialFunctions.Erf.Complex
 public import TauCeti.Analysis.SpecialFunctions.Erf.Fresnel.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interrelations of the Fresnel and error functions
 
-This file proves DLMF 7.5.7–7.5.10 for both signs as identities of entire functions,
-expressing the Fresnel integrals and their auxiliary functions through `erf`, `erfc`, and
-the Faddeeva function.
+This file proves DLMF 7.5.7–7.5.10 for both signs as identities of entire functions, expressing the
+Fresnel integrals and their auxiliary functions through {name}`TauCeti.Complex.erf`,
+{name}`TauCeti.Complex.erfc`, and the Faddeeva function.
 
 ## Main results
 
-* `TauCeti.fresnelC_add_I_mul_fresnelS`, `TauCeti.fresnelC_sub_I_mul_fresnelS`:
-  `C(z) ± i S(z) = ((1 ± i)/2) erf ζ` with `ζ = (√π/2)(1 ∓ i) z` (DLMF 7.5.7–7.5.8).
-* `TauCeti.fresnelC_add_I_mul_fresnelS_eq_faddeeva`,
-  `TauCeti.fresnelC_sub_I_mul_fresnelS_eq_faddeeva`: the same through `w(iζ)` (DLMF 7.5.9).
-* `TauCeti.fresnelAuxG_add_I_mul_fresnelAuxF`, `TauCeti.fresnelAuxG_sub_I_mul_fresnelAuxF`:
-  `g(z) ± i f(z) = ((1 ± i)/2) e^{ζ²} erfc ζ` (DLMF 7.5.10).
+* {forward}`TauCeti.fresnelC_add_I_mul_fresnelS`, {forward}`TauCeti.fresnelC_sub_I_mul_fresnelS`:
+  $`C(z) \pm i S(z) = ((1 \pm i)/2) \operatorname{erf} \zeta` with
+  $`\zeta = (\sqrt{\pi}/2)(1 \mp i) z` (DLMF 7.5.7–7.5.8).
+* {forward}`TauCeti.fresnelC_add_I_mul_fresnelS_eq_faddeeva`,
+  {forward}`TauCeti.fresnelC_sub_I_mul_fresnelS_eq_faddeeva`: the same through $`w(i\zeta)` (DLMF
+  7.5.9).
+* {forward}`TauCeti.fresnelAuxG_add_I_mul_fresnelAuxF`,
+  {forward}`TauCeti.fresnelAuxG_sub_I_mul_fresnelAuxF`:
+  $`g(z) \pm i f(z) = ((1 \pm i)/2) e^{\zeta^2} \operatorname{erfc} \zeta` (DLMF 7.5.10).
 
 The error-function reflection formulas DLMF 7.4.1–7.4.3 and the Dawson relations 7.5.1
-are in `TauCeti.Analysis.SpecialFunctions.Erf.Complex`. Dawson's reflection formula 7.4.4
-is in `TauCeti.Analysis.SpecialFunctions.Dawson`. The Fresnel formulas 7.4.5–7.4.8,
+are in {module}`TauCeti.Analysis.SpecialFunctions.Erf.Complex`. Dawson's reflection formula 7.4.4
+is in {module}`TauCeti.Analysis.SpecialFunctions.Dawson`. The Fresnel formulas 7.4.5–7.4.8,
 7.5.2–7.5.6, and the real-axis modulus formulas 7.5.11–7.5.12 are in
-`TauCeti.Analysis.SpecialFunctions.Erf.Fresnel.Basic`. DLMF 7.5.13 is not included here.
+{module}`TauCeti.Analysis.SpecialFunctions.Erf.Fresnel.Basic`. DLMF 7.5.13 is not included here.
 
 ## Implementation notes
 
 DLMF 7.5.8 is proved by differentiation: the two sides have the same derivative and vanish at
-`0`. The lower sign follows from the upper one at `iz`.
+$`0`. The lower sign follows from the upper one at $`iz`.
 
-The statements and proofs are adapted from B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>), file `DLMF/ErrorFunctions/Relations.lean`.
+The statements and proofs are adapted from B. Braams,
+[bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF)
+({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMF/ErrorFunctions/Relations.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/ErrorFunctions/Relations.lean).
 
 ## References
 
-* [DLMF] *NIST Digital Library of Mathematical Functions*, §7.5, <https://dlmf.nist.gov/7.5>.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974, Ch. 2 §4.2, (4.07),
+* \[DLMF\] _NIST Digital Library of Mathematical Functions_, §7.5, {url}`https://dlmf.nist.gov/7.5`.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974, Ch. 2 §4.2, (4.07),
   p. 44.
-* N. N. Lebedev, *Special Functions and Their Applications*, Prentice-Hall, 1965, (2.4.6), p. 22.
+* N. N. Lebedev, _Special Functions and Their Applications_, Prentice-Hall, 1965, (2.4.6), p. 22.
 -/
 
 public section
@@ -57,15 +65,15 @@ open scoped Real ComplexConjugate
 
 namespace TauCeti
 
-/-- `((√π/2)(1 − i) z)² = −πiz²/2`. -/
+/-- $`((\sqrt{\pi}/2)(1 - i) z)^2 = -\pi i z^2/2`. -/
 private theorem sqrt_pi_mul_one_sub_I_sq (z : ℂ) :
     ((Real.sqrt π : ℂ) * (1 - I) / 2 * z) ^ 2 = -(π * I * z ^ 2 / 2) := by
   rw [mul_pow, div_pow, mul_pow, ← ofReal_pow, Real.sq_sqrt Real.pi_pos.le,
     Complex.one_sub_I_sq]
   ring
 
-/-- **The Fresnel integrals through the error function** (DLMF 7.5.7–7.5.8, upper signs):
-`C(z) + i S(z) = ((1 + i)/2) erf ζ` with `ζ = (√π/2)(1 − i) z`. -/
+/-- *The Fresnel integrals through the error function* (DLMF 7.5.7–7.5.8, upper signs):
+$`C(z) + i S(z) = ((1 + i)/2) \operatorname{erf} \zeta` with $`\zeta = (\sqrt{\pi}/2)(1 - i) z`. -/
 theorem fresnelC_add_I_mul_fresnelS (z : ℂ) :
     fresnelC z + I * fresnelS z =
       (1 + I) / 2 * Complex.erf ((Real.sqrt π : ℂ) * (1 - I) / 2 * z) := by
@@ -85,8 +93,8 @@ theorem fresnelC_add_I_mul_fresnelS (z : ℂ) :
   simp only [fresnelC_zero, fresnelS_zero, mul_zero, Complex.erf_zero, add_zero, sub_zero] at h
   linear_combination h
 
-/-- **The Fresnel integrals through the error function** (DLMF 7.5.7–7.5.8, lower signs):
-`C(z) − i S(z) = ((1 − i)/2) erf ζ` with `ζ = (√π/2)(1 + i) z`. -/
+/-- *The Fresnel integrals through the error function* (DLMF 7.5.7–7.5.8, lower signs):
+$`C(z) - i S(z) = ((1 - i)/2) \operatorname{erf} \zeta` with $`\zeta = (\sqrt{\pi}/2)(1 + i) z`. -/
 theorem fresnelC_sub_I_mul_fresnelS (z : ℂ) :
     fresnelC z - I * fresnelS z =
       (1 - I) / 2 * Complex.erf ((Real.sqrt π : ℂ) * (1 + I) / 2 * z) := by
@@ -97,8 +105,9 @@ theorem fresnelC_sub_I_mul_fresnelS (z : ℂ) :
   linear_combination -I * h + (fresnelC z - I * fresnelS z -
     Complex.erf ((Real.sqrt π : ℂ) * (1 + I) / 2 * z) / 2) * I_sq
 
-/-- **The Fresnel integrals through the Faddeeva function** (DLMF 7.5.9, upper signs):
-`C(z) + i S(z) = ((1 + i)/2)(1 − e^{πiz²/2} w(iζ))` with `ζ = (√π/2)(1 − i) z`. -/
+/-- *The Fresnel integrals through the Faddeeva function* (DLMF 7.5.9, upper signs):
+$`C(z) + i S(z) = ((1 + i)/2)(1 - e^{\pi i z^2/2} w(i\zeta))` with
+$`\zeta = (\sqrt{\pi}/2)(1 - i) z`. -/
 theorem fresnelC_add_I_mul_fresnelS_eq_faddeeva (z : ℂ) :
     fresnelC z + I * fresnelS z = (1 + I) / 2 *
       (1 - cexp (π * I * z ^ 2 / 2) * faddeeva (I * ((Real.sqrt π : ℂ) * (1 - I) / 2 * z))) := by
@@ -107,8 +116,9 @@ theorem fresnelC_add_I_mul_fresnelS_eq_faddeeva (z : ℂ) :
     Complex.erfc_def]
   ring
 
-/-- **The Fresnel integrals through the Faddeeva function** (DLMF 7.5.9, lower signs):
-`C(z) − i S(z) = ((1 − i)/2)(1 − e^{−πiz²/2} w(iζ))` with `ζ = (√π/2)(1 + i) z`. -/
+/-- *The Fresnel integrals through the Faddeeva function* (DLMF 7.5.9, lower signs):
+$`C(z) - i S(z) = ((1 - i)/2)(1 - e^{-\pi i z^2/2} w(i\zeta))` with
+$`\zeta = (\sqrt{\pi}/2)(1 + i) z`. -/
 theorem fresnelC_sub_I_mul_fresnelS_eq_faddeeva (z : ℂ) :
     fresnelC z - I * fresnelS z = (1 - I) / 2 *
       (1 - cexp (-(π * I * z ^ 2 / 2)) *
@@ -120,8 +130,9 @@ theorem fresnelC_sub_I_mul_fresnelS_eq_faddeeva (z : ℂ) :
   rw [← faddeeva_neg_conj] at h
   simpa [map_ofNat, neg_div, sub_eq_add_neg] using h
 
-/-- **The auxiliary Fresnel functions through `erfc`** (DLMF 7.5.10, upper signs):
-`g(z) + i f(z) = ((1 + i)/2) e^{ζ²} erfc ζ` with `ζ = (√π/2)(1 − i) z`. -/
+/-- *The auxiliary Fresnel functions through {name (full := TauCeti.Complex.erfc)}`erfc`* (DLMF
+7.5.10, upper signs): $`g(z) + i f(z) = ((1 + i)/2) e^{\zeta^2} \operatorname{erfc} \zeta` with
+$`\zeta = (\sqrt{\pi}/2)(1 - i) z`. -/
 theorem fresnelAuxG_add_I_mul_fresnelAuxF (z : ℂ) :
     fresnelAuxG z + I * fresnelAuxF z =
       (1 + I) / 2 * cexp (((Real.sqrt π : ℂ) * (1 - I) / 2 * z) ^ 2) *
@@ -130,8 +141,9 @@ theorem fresnelAuxG_add_I_mul_fresnelAuxF (z : ℂ) :
     sqrt_pi_mul_one_sub_I_sq, Complex.erfc_def]
   ring
 
-/-- **The auxiliary Fresnel functions through `erfc`** (DLMF 7.5.10, lower signs):
-`g(z) − i f(z) = ((1 − i)/2) e^{ζ²} erfc ζ` with `ζ = (√π/2)(1 + i) z`. -/
+/-- *The auxiliary Fresnel functions through {name (full := TauCeti.Complex.erfc)}`erfc`* (DLMF
+7.5.10, lower signs): $`g(z) - i f(z) = ((1 - i)/2) e^{\zeta^2} \operatorname{erfc} \zeta` with
+$`\zeta = (\sqrt{\pi}/2)(1 + i) z`. -/
 theorem fresnelAuxG_sub_I_mul_fresnelAuxF (z : ℂ) :
     fresnelAuxG z - I * fresnelAuxF z =
       (1 - I) / 2 * cexp (((Real.sqrt π : ℂ) * (1 + I) / 2 * z) ^ 2) *

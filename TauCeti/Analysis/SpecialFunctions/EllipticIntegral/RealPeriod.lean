@@ -7,47 +7,53 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.OneRealRoot
 public import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Cubic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real period of a Weierstrass curve in closed form
 
-This file evaluates the real period `WeierstrassCurve.realPeriod` of a Weierstrass curve `W` over
-`ℝ` by the complete elliptic integral of the first kind and by the arithmetic-geometric mean, in
-both cases of the factorization of its `2`-torsion polynomial `Ψ₂Sq` over `ℝ`. The AGM forms are
-how the real period in the Birch–Swinnerton-Dyer quotient is computed in practice, the AGM
-converging quadratically.
+This file evaluates the real period {name}`WeierstrassCurve.realPeriod` of a Weierstrass curve $`W`
+over $`\mathbb{R}` by the complete elliptic integral of the first kind and by the
+arithmetic-geometric mean, in both cases of the factorization of its $`2`-torsion polynomial
+{name}`WeierstrassCurve.Ψ₂Sq` over $`\mathbb{R}`. The AGM forms are how the real period in the
+Birch–Swinnerton-Dyer quotient is computed in practice, the AGM converging quadratically.
 
-**Three real roots.** If `Ψ₂Sq(x) = 4 (x - e₁)(x - e₂)(x - e₃)` with `e₃ < e₂ < e₁`, the case of
-a curve whose real points have two components, then `Ψ₂Sq` is positive exactly on
-`(e₃, e₂) ∪ (e₁, ∞)` (`TauCeti.Real.setOf_cubic_pos`), and the evaluation of the cubic integral
-over each of these intervals gives
+*Three real roots.* If $`\Psi_2^{\mathrm{Sq}}(x) = 4 (x - e_1)(x - e_2)(x - e_3)` with
+$`e_3 < e_2 < e_1`, the case of a curve whose real points have two components, then
+{name}`WeierstrassCurve.Ψ₂Sq` is positive exactly on $`(e_3, e_2) \cup (e_1, \infty)`
+({name}`TauCeti.Real.setOf_cubic_pos`), and the evaluation of the cubic integral over each of these
+intervals gives
 
-  `Ω(W) = 4 K(k) / √(e₁ - e₃) = 2π / M(√(e₁ - e₃), √(e₁ - e₂))`,
+  $`\Omega(W) = 4 K(k) / \sqrt{e_1 - e_3} = 2\pi / M(\sqrt{e_1 - e_3}, \sqrt{e_1 - e_2})`,
 
-where `k = √((e₂ - e₃) / (e₁ - e₃))` and `M` is the arithmetic-geometric mean.
+where {forward_lean}`k = √((e₂ - e₃) / (e₁ - e₃))` and $`M` is the arithmetic-geometric mean.
 
-**One real root.** If `Ψ₂Sq(x) = 4 (x - e₁)((x - a)² + b²)` with `b ≠ 0`, the case of a curve
-whose real points are connected, then `Ω(W)` is twice the cubic integral over `(e₁, ∞)`
-(`WeierstrassCurve.realPeriod_eq_integral_of_one_real_root`), and its evaluation gives
+*One real root.* If $`\Psi_2^{\mathrm{Sq}}(x) = 4 (x - e_1)((x - a)^2 + b^2)` with $`b \ne 0`, the
+case of a curve whose real points are connected, then $`\Omega(W)` is twice the cubic integral over
+$`(e_1, \infty)` ({name}`WeierstrassCurve.realPeriod_eq_integral_of_one_real_root`), and its
+evaluation gives
 
-  `Ω(W) = 2 K(k) / √A = 2π / M(2√A, √(2A + 2(e₁ - a)))`,
+  $`\Omega(W) = 2 K(k) / \sqrt{A} = 2\pi / M(2\sqrt{A}, \sqrt{2A + 2(e_1 - a)})`,
 
-where `A = √((e₁ - a)² + b²)` and `k = √((A + a - e₁) / (2A))`.
+where $`A = \sqrt{(e_1 - a)^2 + b^2}` and $`k = \sqrt{(A + a - e_1) / (2A)}`.
 
 ## Main results
 
-* `WeierstrassCurve.realPeriod_eq_four_mul_agmIntegral_of_three_real_roots`:
-  `Ω(W) = 4 · agmIntegral √(e₁ - e₂) √(e₁ - e₃)`.
-* `WeierstrassCurve.realPeriod_eq_of_three_real_roots`: `Ω(W) = 4 K(k) / √(e₁ - e₃)`.
-* `WeierstrassCurve.realPeriod_eq_two_mul_pi_div_agm_of_three_real_roots`:
-  `Ω(W) = 2π / M(√(e₁ - e₃), √(e₁ - e₂))`.
-* `WeierstrassCurve.realPeriod_eq_of_one_real_root`: `Ω(W) = 2 K(k) / √A`.
-* `WeierstrassCurve.realPeriod_eq_two_mul_pi_div_agm_of_one_real_root`:
-  `Ω(W) = 2π / M(2√A, √(2A + 2(e₁ - a)))`.
+* {forward}`WeierstrassCurve.realPeriod_eq_four_mul_agmIntegral_of_three_real_roots`:
+  $`\Omega(W) = 4 \cdot \operatorname{agmIntegral}(\sqrt{e_1 - e_2}, \sqrt{e_1 - e_3})`.
+* {forward}`WeierstrassCurve.realPeriod_eq_of_three_real_roots`:
+  $`\Omega(W) = 4 K(k) / \sqrt{e_1 - e_3}`.
+* {forward}`WeierstrassCurve.realPeriod_eq_two_mul_pi_div_agm_of_three_real_roots`:
+  $`\Omega(W) = 2\pi / M(\sqrt{e_1 - e_3}, \sqrt{e_1 - e_2})`.
+* {forward}`WeierstrassCurve.realPeriod_eq_of_one_real_root`: $`\Omega(W) = 2 K(k) / \sqrt{A}`.
+* {forward}`WeierstrassCurve.realPeriod_eq_two_mul_pi_div_agm_of_one_real_root`:
+  $`\Omega(W) = 2\pi / M(2\sqrt{A}, \sqrt{2A + 2(e_1 - a)})`.
 
 ## References
 
-* J. E. Cremona, *Algorithms for Modular Elliptic Curves*, 2nd ed., Cambridge, 1997, §3.7.
+* J. E. Cremona, _Algorithms for Modular Elliptic Curves_, 2nd ed., Cambridge, 1997, §3.7.
 -/
 
 public section
@@ -61,8 +67,8 @@ namespace WeierstrassCurve
 
 variable (W : WeierstrassCurve ℝ) {e₁ e₂ e₃ a b : ℝ}
 
-/-- With three real roots `e₃ < e₂ < e₁`, the real period integral splits as the cubic integrals
-over `(e₃, e₂)` and over `(e₁, ∞)`. -/
+/-- With three real roots $`e_3 < e_2 < e_1`, the real period integral splits as the cubic integrals
+over $`(e_3, e_2)` and over $`(e_1, \infty)`. -/
 private theorem realPeriodLIntegral_eq_add_of_three_real_roots (h₃₂ : e₃ < e₂) (h₂₁ : e₂ < e₁)
     (hW : ∀ x, W.Ψ₂Sq.eval x = 4 * (x - e₁) * (x - e₂) * (x - e₃)) :
     W.realPeriodLIntegral =
@@ -72,9 +78,10 @@ private theorem realPeriodLIntegral_eq_add_of_three_real_roots (h₃₂ : e₃ <
   rw [setOf_cubic_pos h₃₂ h₂₁, lintegral_union measurableSet_Ioi
     (disjoint_left.2 fun x hx hx' ↦ by linarith [hx.2, mem_Ioi.1 hx'])]
 
-/-- **The real period with three real roots, by the AGM integral.** If
-`Ψ₂Sq(x) = 4 (x - e₁)(x - e₂)(x - e₃)` with `e₃ < e₂ < e₁`, then `Ω(W)` is four times the AGM
-integral of the axes `√(e₁ - e₂)` and `√(e₁ - e₃)`. -/
+/-- *The real period with three real roots, by the AGM integral.* If
+$`\Psi_2^{\mathrm{Sq}}(x) = 4 (x - e_1)(x - e_2)(x - e_3)` with $`e_3 < e_2 < e_1`, then
+$`\Omega(W)` is four times the AGM integral of the axes $`\sqrt{e_1 - e_2}` and $`\sqrt{e_1 - e_3}`.
+-/
 theorem realPeriod_eq_four_mul_agmIntegral_of_three_real_roots (h₃₂ : e₃ < e₂) (h₂₁ : e₂ < e₁)
     (hW : ∀ x, W.Ψ₂Sq.eval x = 4 * (x - e₁) * (x - e₂) * (x - e₃)) :
     W.realPeriod = 4 * agmIntegral √(e₁ - e₂) √(e₁ - e₃) := by
@@ -86,18 +93,20 @@ theorem realPeriod_eq_four_mul_agmIntegral_of_three_real_roots (h₃₂ : e₃ <
     ENNReal.toReal_ofNat]
   ring
 
-/-- **The real period with three real roots, by the complete elliptic integral.** If
-`Ψ₂Sq(x) = 4 (x - e₁)(x - e₂)(x - e₃)` with `e₃ < e₂ < e₁`, then
-`Ω(W) = 4 K(k) / √(e₁ - e₃)` with modulus `k = √((e₂ - e₃) / (e₁ - e₃))`. -/
+/-- *The real period with three real roots, by the complete elliptic integral.* If
+$`\Psi_2^{\mathrm{Sq}}(x) = 4 (x - e_1)(x - e_2)(x - e_3)` with $`e_3 < e_2 < e_1`, then
+$`\Omega(W) = 4 K(k) / \sqrt{e_1 - e_3}` with modulus {forward_lean}`k = √((e₂ - e₃) / (e₁ - e₃))`.
+-/
 theorem realPeriod_eq_of_three_real_roots (h₃₂ : e₃ < e₂) (h₂₁ : e₂ < e₁)
     (hW : ∀ x, W.Ψ₂Sq.eval x = 4 * (x - e₁) * (x - e₂) * (x - e₃)) :
     W.realPeriod = 4 * legendreK √((e₂ - e₃) / (e₁ - e₃)) / √(e₁ - e₃) := by
   rw [W.realPeriod_eq_four_mul_agmIntegral_of_three_real_roots h₃₂ h₂₁ hW,
     agmIntegral_sqrt_sub_eq_legendreK h₃₂.le h₂₁, mul_div_assoc]
 
-/-- **The real period with three real roots, by the AGM.** If
-`Ψ₂Sq(x) = 4 (x - e₁)(x - e₂)(x - e₃)` with `e₃ < e₂ < e₁`, then
-`Ω(W) = 2π / M(√(e₁ - e₃), √(e₁ - e₂))`, where `M` is the arithmetic-geometric mean. -/
+/-- *The real period with three real roots, by the AGM.* If
+$`\Psi_2^{\mathrm{Sq}}(x) = 4 (x - e_1)(x - e_2)(x - e_3)` with $`e_3 < e_2 < e_1`, then
+$`\Omega(W) = 2\pi / M(\sqrt{e_1 - e_3}, \sqrt{e_1 - e_2})`, where $`M` is the arithmetic-geometric
+mean. -/
 theorem realPeriod_eq_two_mul_pi_div_agm_of_three_real_roots (h₃₂ : e₃ < e₂) (h₂₁ : e₂ < e₁)
     (hW : ∀ x, W.Ψ₂Sq.eval x = 4 * (x - e₁) * (x - e₂) * (x - e₃)) :
     W.realPeriod = 2 * π / agm (√(e₁ - e₃)).toNNReal (√(e₁ - e₂)).toNNReal := by
@@ -108,10 +117,11 @@ theorem realPeriod_eq_two_mul_pi_div_agm_of_three_real_roots (h₃₂ : e₃ < e
   rw [W.realPeriod_eq_four_mul_agmIntegral_of_three_real_roots h₃₂ h₂₁ hW, hagm]
   ring
 
-/-- **The real period with one real root, by the complete elliptic integral.** If
-`Ψ₂Sq(x) = 4 (x - e₁)((x - a)² + b²)` with `b ≠ 0`, then `Ω(W) = 2 K(k) / √A`, where
-`A = √((e₁ - a)² + b²)` is the distance from `e₁` to the nonreal roots `a ± b i` and the modulus
-is `k = √((A + a - e₁) / (2A))`. -/
+/-- *The real period with one real root, by the complete elliptic integral.* If
+$`\Psi_2^{\mathrm{Sq}}(x) = 4 (x - e_1)((x - a)^2 + b^2)` with $`b \ne 0`, then
+$`\Omega(W) = 2 K(k) / \sqrt{A}`, where $`A = \sqrt{(e_1 - a)^2 + b^2}` is the distance from
+{lean}`e₁` to the nonreal roots $`a \pm b i` and the modulus is $`k = \sqrt{(A + a - e_1) / (2A)}`.
+-/
 theorem realPeriod_eq_of_one_real_root (hb : b ≠ 0)
     (hW : ∀ x, W.Ψ₂Sq.eval x = 4 * (x - e₁) * ((x - a) ^ 2 + b ^ 2)) :
     W.realPeriod = 2 * legendreK √((√((e₁ - a) ^ 2 + b ^ 2) + a - e₁) /
@@ -122,10 +132,10 @@ theorem realPeriod_eq_of_one_real_root (hb : b ≠ 0)
     lintegral_Ioi_inv_sqrt_mul_sq_add_sq_eq_legendreK (Or.inl hb),
     ENNReal.toReal_ofReal (div_nonneg hK.le (sqrt_nonneg _)), mul_div_assoc]
 
-/-- **The real period with one real root, by the AGM.** If
-`Ψ₂Sq(x) = 4 (x - e₁)((x - a)² + b²)` with `b ≠ 0`, then
-`Ω(W) = 2π / M(2√A, √(2A + 2(e₁ - a)))`, where `A = √((e₁ - a)² + b²)` and `M` is the
-arithmetic-geometric mean. -/
+/-- *The real period with one real root, by the AGM.* If
+$`\Psi_2^{\mathrm{Sq}}(x) = 4 (x - e_1)((x - a)^2 + b^2)` with $`b \ne 0`, then
+$`\Omega(W) = 2\pi / M(2\sqrt{A}, \sqrt{2A + 2(e_1 - a)})`, where $`A = \sqrt{(e_1 - a)^2 + b^2}`
+and $`M` is the arithmetic-geometric mean. -/
 theorem realPeriod_eq_two_mul_pi_div_agm_of_one_real_root (hb : b ≠ 0)
     (hW : ∀ x, W.Ψ₂Sq.eval x = 4 * (x - e₁) * ((x - a) ^ 2 + b ^ 2)) :
     W.realPeriod = 2 * π / agm (2 * √(√((e₁ - a) ^ 2 + b ^ 2))).toNNReal

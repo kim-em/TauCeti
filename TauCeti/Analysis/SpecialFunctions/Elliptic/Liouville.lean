@@ -14,44 +14,48 @@ import Mathlib.Analysis.Meromorphic.RCLike
 import TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair
 import TauCeti.Analysis.Contour.Residue.ChangeOfVariables
 import TauCeti.Analysis.Meromorphic.NormalForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Liouville's first and second theorems for elliptic functions
 
 An elliptic function without poles is constant off a discrete set
-(`PeriodPair.IsEllipticFunction.exists_eventuallyEq_const`; Whittaker–Watson §20.12 (IV), p. 431;
-Freitag–Busam Theorem V.1.3, p. 253). Its normal form, which removes the removable singularities,
-is entire and periodic, hence has compact range and is constant by Liouville's theorem.
+({forward}`PeriodPair.IsEllipticFunction.exists_eventuallyEq_const`; Whittaker–Watson §20.12 (IV),
+p. 431; Freitag–Busam Theorem V.1.3, p. 253). Its normal form, which removes the removable
+singularities, is entire and periodic, hence has compact range and is constant by Liouville's
+theorem.
 
 Consequences:
 
 * an elliptic function without zeros is constant off a discrete set
-  (`PeriodPair.IsEllipticFunction.exists_eventuallyEq_const_of_meromorphicOrderAt_nonpos`);
-* two elliptic functions, neither vanishing off a discrete set, with the same divisor differ by
-  a nonzero constant factor
-  (`PeriodPair.IsEllipticFunction.exists_eventuallyEq_const_mul_of_divisor_eq`; Freitag–Busam
-  Exercise V.1.5 (b), p. 260; Lawden §8.11, p. 230);
+  ({forward}`PeriodPair.IsEllipticFunction.exists_eventuallyEq_const_of_meromorphicOrderAt_nonpos`);
+* two elliptic functions, neither vanishing off a discrete set, with the same divisor differ by a
+  nonzero constant factor
+  ({forward}`PeriodPair.IsEllipticFunction.exists_eventuallyEq_const_mul_of_divisor_eq`;
+  Freitag–Busam Exercise V.1.5 (b), p. 260; Lawden §8.11, p. 230);
 * two elliptic functions with the same principal parts, that is, whose difference has no poles,
-  differ by a constant (`PeriodPair.IsEllipticFunction.exists_eventuallyEq_add_const`;
+  differ by a constant ({forward}`PeriodPair.IsEllipticFunction.exists_eventuallyEq_add_const`;
   Freitag–Busam Exercise V.1.5 (a), p. 260; Lawden §8.11, p. 230).
 
-**Liouville's second theorem**: the residues of an elliptic function in a half-open period
-parallelogram add up to `0` (`PeriodPair.IsEllipticFunction.finsum_residue_eq_zero`;
-Whittaker–Watson §20.12 (III), p. 431; Lang, *Elliptic Functions*, Chapter 1, §1, Theorem 1,
+*Liouville's second theorem*: the residues of an elliptic function in a half-open period
+parallelogram add up to $`0` ({forward}`PeriodPair.IsEllipticFunction.finsum_residue_eq_zero`;
+Whittaker–Watson §20.12 (III), p. 431; Lang, _Elliptic Functions_, Chapter 1, §1, Theorem 1,
 p. 6; Freitag–Busam Theorem V.1.4, p. 256). Residues are periodic, so the sum does not depend on
 the corner of the parallelogram; for a corner whose frontier avoids the poles, the residue theorem
 expresses the sum through the contour integral along the boundary, in which the integrals along
 opposite edges cancel by periodicity.
 
-Identities between meromorphic functions are stated on the filter `Filter.codiscrete ℂ`, that
+Identities between meromorphic functions are stated on the filter {lean}`Filter.codiscrete ℂ`, that
 is, off a closed discrete set, since raw values at poles are junk.
 
 ## References
 
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, §20.12.
-* S. Lang, *Elliptic Functions*, Chapter 1, §1.
-* E. Freitag and R. Busam, *Complex Analysis*, Chapter V.1.
-* D. F. Lawden, *Elliptic Functions and Applications*, §8.11.
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, §20.12.
+* S. Lang, _Elliptic Functions_, Chapter 1, §1.
+* E. Freitag and R. Busam, _Complex Analysis_, Chapter V.1.
+* D. F. Lawden, _Elliptic Functions and Applications_, §8.11.
 -/
 
 public section
@@ -62,7 +66,7 @@ namespace PeriodPair.IsEllipticFunction
 
 variable {L : PeriodPair} {f g : ℂ → ℂ}
 
-/-- **Liouville's first theorem.** An elliptic function whose order is nonnegative at every
+/-- *Liouville's first theorem.* An elliptic function whose order is nonnegative at every
 point, that is, without poles, is constant off a discrete set. -/
 theorem exists_eventuallyEq_const (hf : L.IsEllipticFunction f)
     (hpole : ∀ z, 0 ≤ meromorphicOrderAt f z) :
@@ -140,8 +144,8 @@ theorem exists_eventuallyEq_const_mul_of_divisor_eq
   filter_upwards [hfg] with z hz
   rw [hz, h0, zero_mul, Pi.zero_apply]
 
-/-- **Liouville's second theorem.** The residues of an elliptic function in a period
-parallelogram add up to `0`. -/
+/-- *Liouville's second theorem.* The residues of an elliptic function in a period
+parallelogram add up to $`0`. -/
 theorem finsum_residue_eq_zero (hf : L.IsEllipticFunction f) (a : ℂ) :
     ∑ᶠ z ∈ L.periodParallelogram a, TauCeti.Contour.residue f z = 0 := by
   have hg : ∀ᶠ z in codiscrete ℂ, AnalyticAt ℂ f z :=

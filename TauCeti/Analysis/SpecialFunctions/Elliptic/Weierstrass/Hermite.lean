@@ -10,51 +10,57 @@ public import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.Zeta
 import TauCeti.Analysis.Contour.Residue.ChangeOfVariables
 import TauCeti.Analysis.Meromorphic.Order
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hermite's decomposition of elliptic functions
 
-The Weierstrass function `ζ` of a period pair `L` is meromorphic and quasi-periodic,
-`ζ(z + l) = ζ(z) + η(l)` for `l` in the lattice `Λ`, as functions of `z`. Its derivatives of
-order `j ≥ 1` are therefore `Λ`-periodic, and a combination
+The Weierstrass function $`\zeta` of a period pair $`L` is meromorphic and quasi-periodic,
+$`\zeta(z + l) = \zeta(z) + \eta(l)` for $`l` in the lattice $`\Lambda`, as functions of $`z`. Its
+derivatives of order $`j \ge 1` are therefore $`\Lambda`-periodic, and a combination
 
-`z ↦ C + ∑_{u ∈ s} ∑_{j < n} c(u, j) ζ^{(j)}(z - u)`
+$`z \mapsto C + \sum_{u \in s} \sum_{j < n} c(u, j) \zeta^{(j)}(z - u)`
 
-changes under `z ↦ z + l` only by `η(l) ∑_{u ∈ s} c(u, 0)`. When the coefficients of the
-undifferentiated terms add up to zero, the combination is an elliptic function. The meromorphy and
-periodicity of the derivatives of `ζ` are `PeriodPair.meromorphic_iteratedDeriv_weierstrassZeta`
-and `PeriodPair.periodic_iteratedDeriv_weierstrassZeta` in `Weierstrass/Zeta.lean`.
+changes under $`z \mapsto z + l` only by $`\eta(l) \sum_{u \in s} c(u, 0)`. When the coefficients of
+the undifferentiated terms add up to zero, the combination is an elliptic function. The meromorphy
+and periodicity of the derivatives of $`\zeta` are
+{name}`PeriodPair.meromorphic_iteratedDeriv_weierstrassZeta` and
+{name}`PeriodPair.periodic_iteratedDeriv_weierstrassZeta` in
+{module}`TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.Zeta`.
 
-**Hermite's decomposition** says that every elliptic function is of this form off a discrete set
-(Whittaker–Watson §20.52). Since `ζ^{(j)}(z - u)` has a pole of order exactly `j + 1` at `u`, with
-residue `1` for `j = 0` and `0` for `j ≥ 1`, the principal part of an elliptic function `f` at each
-of its poles `u` in a period parallelogram is that of such a combination at `u`, whose coefficient
-`c(u, 0)` is the residue of `f` at `u`. These residues add up to zero by Liouville's second
-theorem, so the combination over the poles is elliptic, and `f` minus it is an elliptic function
-without poles, hence constant by Liouville's first theorem. The decomposition is unique when the
-points `u` lie in one period parallelogram: they are then pairwise incongruent modulo `Λ`, so the
-principal part of the combination at `u` comes from the terms at `u` alone.
+*Hermite's decomposition* says that every elliptic function is of this form off a discrete set
+(Whittaker–Watson §20.52). Since $`\zeta^{(j)}(z - u)` has a pole of order exactly $`j + 1` at $`u`,
+with residue $`1` for $`j = 0` and $`0` for $`j \ge 1`, the principal part of an elliptic function
+$`f` at each of its poles $`u` in a period parallelogram is that of such a combination at $`u`,
+whose coefficient $`c(u, 0)` is the residue of $`f` at $`u`. These residues add up to zero by
+Liouville's second theorem, so the combination over the poles is elliptic, and $`f` minus it is an
+elliptic function without poles, hence constant by Liouville's first theorem. The decomposition is
+unique when the points $`u` lie in one period parallelogram: they are then pairwise incongruent
+modulo $`\Lambda`, so the principal part of the combination at $`u` comes from the terms at $`u`
+alone.
 
 ## Main results
 
-* `PeriodPair.isEllipticFunction_add_sum_iteratedDeriv_weierstrassZeta`: a constant plus a
-  combination of translates of `ζ` and its derivatives whose `ζ`-coefficients add up to zero is
-  elliptic.
-* `PeriodPair.IsEllipticFunction.exists_eventuallyEq_add_sum_iteratedDeriv_weierstrassZeta`:
-  **Hermite's decomposition**, every elliptic function is such a combination off a discrete set,
-  over its poles in a period parallelogram, with its residues as the `ζ`-coefficients.
-* `PeriodPair.eq_zero_of_add_sum_iteratedDeriv_weierstrassZeta_eventuallyEq_zero`: the
+* {forward}`PeriodPair.isEllipticFunction_add_sum_iteratedDeriv_weierstrassZeta`: a constant plus a
+  combination of translates of $`\zeta` and its derivatives whose $`\zeta`-coefficients add up to
+  zero is elliptic.
+* {forward}`PeriodPair.IsEllipticFunction.exists_eventuallyEq_add_sum_iteratedDeriv_weierstrassZeta`:
+  *Hermite's decomposition*, every elliptic function is such a combination off a discrete set, over
+  its poles in a period parallelogram, with its residues as the $`\zeta`-coefficients.
+* {forward}`PeriodPair.eq_zero_of_add_sum_iteratedDeriv_weierstrassZeta_eventuallyEq_zero`: the
   decomposition is unique.
-* `PeriodPair.residue_weierstrassZeta_zero`,
-  `PeriodPair.meromorphicTrailingCoeffAt_weierstrassZeta_zero`,
-  `PeriodPair.residue_iteratedDeriv_weierstrassZeta_zero`: the residue of `ζ^{(j)}` at `0` is `1`
-  for `j = 0` and `0` for `j ≥ 1`.
+* {forward}`PeriodPair.residue_weierstrassZeta_zero`,
+  {forward}`PeriodPair.meromorphicTrailingCoeffAt_weierstrassZeta_zero`,
+  {forward}`PeriodPair.residue_iteratedDeriv_weierstrassZeta_zero`: the residue of $`\zeta^{(j)}` at
+  $`0` is $`1` for $`j = 0` and $`0` for $`j \ge 1`.
 
 ## References
 
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, 4th ed., Cambridge University
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, 4th ed., Cambridge University
   Press (1927), §20.52, pp. 449–450.
-* D. F. Lawden, *Elliptic Functions and Applications*, Springer (1989), §8.11, pp. 230–231,
+* D. F. Lawden, _Elliptic Functions and Applications_, Springer (1989), §8.11, pp. 230–231,
   (8.11.4) and (8.11.6).
 -/
 
@@ -66,10 +72,11 @@ namespace PeriodPair
 
 variable (L : PeriodPair)
 
-/-- **Elliptic functions from `ζ`**: for a constant `C`, a finite set `s` of points and
-coefficients `c u j`, the function `z ↦ C + ∑_{u ∈ s} ∑_{j < n} c u j ζ^{(j)}(z - u)` is elliptic
-when the coefficients of the undifferentiated terms add up to zero, `∑_{u ∈ s} c u 0 = 0`
-(Whittaker–Watson §20.52; Lawden (8.11.4)). For `n = 0` it is the constant `C`. -/
+/-- *Elliptic functions from $`\zeta`*: for a constant {lean}`C`, a finite set {lean}`s` of points
+and coefficients $`c(u, j)`, the function
+$`z \mapsto C + \sum_{u \in s} \sum_{j < n} c u j \zeta^{(j)}(z - u)` is elliptic when the
+coefficients of the undifferentiated terms add up to zero, $`\sum_{u \in s} c u 0 = 0`
+(Whittaker–Watson §20.52; Lawden (8.11.4)). For $`n = 0` it is the constant {lean}`C`. -/
 theorem isEllipticFunction_add_sum_iteratedDeriv_weierstrassZeta (C : ℂ) (s : Finset ℂ) (n : ℕ)
     (c : ℂ → ℕ → ℂ) (hres : ∑ u ∈ s, c u 0 = 0) :
     L.IsEllipticFunction fun z ↦
@@ -93,10 +100,10 @@ theorem isEllipticFunction_add_sum_iteratedDeriv_weierstrassZeta (C : ℂ) (s : 
       ring
     simp only [key, Finset.sum_add_distrib, ← Finset.sum_mul, hres, zero_mul, add_zero]
 
-/-- The residue of `ζ` at `0` is `1`, since `ζ(z) - 1 / z` is holomorphic at `0`. As `ζ` has a
-simple pole at `0`, `simp` rewrites this residue to the leading Laurent coefficient
-`meromorphicTrailingCoeffAt L.weierstrassZeta 0`, which
-`PeriodPair.meromorphicTrailingCoeffAt_weierstrassZeta_zero` evaluates. -/
+/-- The residue of $`\zeta` at $`0` is $`1`, since $`\zeta(z) - 1 / z` is holomorphic at $`0`. As
+$`\zeta` has a simple pole at $`0`, {tactic}`simp` rewrites this residue to the leading Laurent
+coefficient {lean}`meromorphicTrailingCoeffAt L.weierstrassZeta 0`, which
+{forward}`PeriodPair.meromorphicTrailingCoeffAt_weierstrassZeta_zero` evaluates. -/
 theorem residue_weierstrassZeta_zero : TauCeti.Contour.residue L.weierstrassZeta 0 = 1 := by
   have ha := L.analyticAt_weierstrassZeta_sub_inv_zero
   have h : L.weierstrassZeta = (fun z : ℂ ↦ 1 / (z - 0) ^ (0 + 1)) +
@@ -111,15 +118,16 @@ theorem residue_weierstrassZeta_zero : TauCeti.Contour.residue L.weierstrassZeta
     TauCeti.Contour.residue_const_div_sub_pow, TauCeti.Contour.residue_eq_zero_of_analyticAt ha]
   simp
 
-/-- The leading Laurent coefficient of `ζ` at its simple pole `0` is `1`. -/
+/-- The leading Laurent coefficient of $`\zeta` at its simple pole $`0` is $`1`. -/
 @[simp]
 theorem meromorphicTrailingCoeffAt_weierstrassZeta_zero :
     meromorphicTrailingCoeffAt L.weierstrassZeta 0 = 1 := by
   rw [← TauCeti.Contour.residue_eq_meromorphicTrailingCoeffAt_of_order_eq_neg_one (by simp),
     residue_weierstrassZeta_zero]
 
-/-- The residue of the `j`-th derivative of `ζ` at `0` is `1` for `j = 0`, since `ζ(z) - 1 / z`
-is holomorphic at `0`, and `0` for `j ≥ 1`, since a derivative has no residue. -/
+/-- The residue of the {lean}`j`-th derivative of $`\zeta` at $`0` is $`1` for $`j = 0`, since
+$`\zeta(z) - 1 / z` is holomorphic at $`0`, and $`0` for $`j \ge 1`, since a derivative has no
+residue. -/
 @[simp]
 theorem residue_iteratedDeriv_weierstrassZeta_zero (j : ℕ) :
     TauCeti.Contour.residue (iteratedDeriv j L.weierstrassZeta) 0 = if j = 0 then 1 else 0 := by
@@ -127,14 +135,15 @@ theorem residue_iteratedDeriv_weierstrassZeta_zero (j : ℕ) :
   | succ j => simp [iteratedDeriv_succ]
   | zero => simp
 
-/-- The translate `z ↦ ζ^{(j)}(z - u)` has a pole of order exactly `j + 1` at `u`. -/
+/-- The translate $`z \mapsto \zeta^{(j)}(z - u)` has a pole of order exactly $`j + 1` at {lean}`u`.
+-/
 private theorem meromorphicOrderAt_iteratedDeriv_weierstrassZeta_sub_self (j : ℕ) (u : ℂ) :
     meromorphicOrderAt (fun z ↦ iteratedDeriv j L.weierstrassZeta (z - u)) u =
       ((-(j + 1) : ℤ) : WithTop ℤ) := by
   rw [meromorphicOrderAt_fun_comp_sub_const_eq_meromorphicOrderAt, sub_self,
     L.meromorphicOrderAt_iteratedDeriv_weierstrassZeta_zero]
 
-/-- A combination of the translates `z ↦ ζ^{(j)}(z - v)` is meromorphic. -/
+/-- A combination of the translates $`z \mapsto \zeta^{(j)}(z - v)` is meromorphic. -/
 private theorem meromorphic_sum_mul_iteratedDeriv_weierstrassZeta_sub (n : ℕ) (c : ℕ → ℂ)
     (v : ℂ) :
     Meromorphic fun z ↦ ∑ j ∈ Finset.range n, c j * iteratedDeriv j L.weierstrassZeta (z - v) :=
@@ -142,8 +151,8 @@ private theorem meromorphic_sum_mul_iteratedDeriv_weierstrassZeta_sub (n : ℕ) 
     (meromorphicAt_fun_comp_sub_const_iff_meromorphicAt.2
       (L.meromorphic_iteratedDeriv_weierstrassZeta j _))
 
-/-- A combination of the translates `z ↦ ζ^{(j)}(z - v)` is holomorphic at every `u` with
-`u - v ∉ Λ`. -/
+/-- A combination of the translates $`z \mapsto \zeta^{(j)}(z - v)` is holomorphic at every
+{lean}`u` with $`u - v \notin \Lambda`. -/
 private theorem analyticAt_sum_mul_iteratedDeriv_weierstrassZeta_sub (n : ℕ) (c : ℕ → ℂ)
     {u v : ℂ} (huv : u - v ∉ L.lattice) :
     AnalyticAt ℂ (fun z ↦ ∑ j ∈ Finset.range n, c j * iteratedDeriv j L.weierstrassZeta (z - v))
@@ -151,11 +160,11 @@ private theorem analyticAt_sum_mul_iteratedDeriv_weierstrassZeta_sub (n : ℕ) (
   Finset.analyticAt_fun_sum _ fun j _ ↦ analyticAt_const.mul <|
     (L.analyticAt_iteratedDeriv_weierstrassZeta j huv).comp (f := fun z ↦ z - v) (by fun_prop)
 
-/-- **Uniqueness in Hermite's decomposition.** If a constant plus a combination
-`∑_{u ∈ s} ∑_{j < n} c u j ζ^{(j)}(z - u)` over the points of a finite subset `s` of one period
-parallelogram vanishes off a discrete set, then the constant and every coefficient are `0`. The
-points of `s` are pairwise incongruent modulo `Λ`, so the principal part at `u ∈ s` comes from the
-terms at `u` alone. -/
+/-- *Uniqueness in Hermite's decomposition.* If a constant plus a combination
+$`\sum_{u \in s} \sum_{j < n} c u j \zeta^{(j)}(z - u)` over the points of a finite subset {lean}`s`
+of one period parallelogram vanishes off a discrete set, then the constant and every coefficient are
+$`0`. The points of {lean}`s` are pairwise incongruent modulo $`\Lambda`, so the principal part at
+$`u \in s` comes from the terms at $`u` alone. -/
 theorem eq_zero_of_add_sum_iteratedDeriv_weierstrassZeta_eventuallyEq_zero (a C : ℂ)
     (s : Finset ℂ) (n : ℕ) (c : ℂ → ℕ → ℂ) (hs : (s : Set ℂ) ⊆ L.periodParallelogram a)
     (h : (fun z ↦ C + ∑ u ∈ s, ∑ j ∈ Finset.range n,
@@ -194,8 +203,8 @@ theorem eq_zero_of_add_sum_iteratedDeriv_weierstrassZeta_eventuallyEq_zero (a C 
   rwa [Pi.zero_apply, Finset.sum_eq_zero fun u hu ↦ Finset.sum_eq_zero fun j hj ↦ by
     rw [hc u hu j (Finset.mem_range.1 hj), zero_mul], add_zero] at hz
 
-/-- The residue at `u` of a combination `∑_{j < n} c j ζ^{(j)}(z - u)` with `n > 0` is the
-coefficient `c 0` of `ζ(z - u)`. -/
+/-- The residue at {lean}`u` of a combination $`\sum_{j < n} c j \zeta^{(j)}(z - u)` with $`n > 0`
+is the coefficient {lean}`c 0` of $`\zeta(z - u)`. -/
 private theorem residue_sum_mul_iteratedDeriv_weierstrassZeta_sub_self {n : ℕ} (hn : 0 < n)
     (c : ℕ → ℂ) (u : ℂ) :
     TauCeti.Contour.residue
@@ -211,8 +220,9 @@ private theorem residue_sum_mul_iteratedDeriv_weierstrassZeta_sub_self {n : ℕ}
         fun _ h ↦ h.differentiableAt]
   simp [htr, hn]
 
-/-- If the principal part of `f` at `u` is that of `∑_{j < n} c j ζ^{(j)}(z - u)`, with `n > 0`,
-then the residue of `f` at `u` is `c 0`. -/
+/-- If the principal part of {lean}`f` at {lean}`u` is that of
+$`\sum_{j < n} c j \zeta^{(j)}(z - u)`, with $`n > 0`, then the residue of {lean}`f` at {lean}`u` is
+{lean}`c 0`. -/
 private theorem residue_eq_of_meromorphicOrderAt_sub_sum_nonneg {f : ℂ → ℂ} {u : ℂ}
     (hf : MeromorphicAt f u) {n : ℕ} (hn : 0 < n) {c : ℕ → ℂ} (hc : 0 ≤ meromorphicOrderAt
       (fun z ↦ f z - ∑ j ∈ Finset.range n, c j * iteratedDeriv j L.weierstrassZeta (z - u)) u) :
@@ -235,10 +245,11 @@ namespace IsEllipticFunction
 
 variable {L} {f : ℂ → ℂ}
 
-/-- Assembly of Hermite's decomposition: if a finite subset `s` of a period parallelogram contains
-the poles of `f` there, the principal part of `f` at each `u ∈ s` is that of the combination
-`∑_{j < n} c u j ζ^{(j)}(z - u)`, and the coefficients `c u 0` add up to `0`, then `f` is a constant
-plus the sum of these combinations, by Liouville's first theorem. -/
+/-- Assembly of Hermite's decomposition: if a finite subset {lean}`s` of a period parallelogram
+contains the poles of {lean}`f` there, the principal part of {lean}`f` at each $`u \in s` is that of
+the combination $`\sum_{j < n} c u j \zeta^{(j)}(z - u)`, and the coefficients $`c(u, 0)` add up to
+$`0`, then {lean}`f` is a constant plus the sum of these combinations, by Liouville's first theorem.
+-/
 private theorem exists_eventuallyEq_add_sum_of_meromorphicOrderAt_sub_nonneg
     (hf : L.IsEllipticFunction f) {a : ℂ} {s : Finset ℂ}
     (hs : (s : Set ℂ) ⊆ L.periodParallelogram a)
@@ -289,11 +300,11 @@ private theorem exists_eventuallyEq_add_sum_of_meromorphicOrderAt_sub_nonneg
   filter_upwards [hC] with z hz
   rw [hz, add_comm]
 
-/-- **Hermite's decomposition.** Every elliptic function `f` is, off a discrete set, a constant
-plus a combination `∑_{u ∈ s} ∑_{j < n} c u j ζ^{(j)}(z - u)` of translates of `ζ` and its
-derivatives, where `s` is a finite subset of the period parallelogram with corner `0` containing
-every pole of `f` there and the coefficient `c u 0` of `ζ(z - u)` is the residue of `f` at `u`
-(Whittaker–Watson §20.52; Lawden (8.11.6)). -/
+/-- *Hermite's decomposition.* Every elliptic function {lean}`f` is, off a discrete set, a constant
+plus a combination $`\sum_{u \in s} \sum_{j < n} c u j \zeta^{(j)}(z - u)` of translates of $`\zeta`
+and its derivatives, where $`s` is a finite subset of the period parallelogram with corner $`0`
+containing every pole of {lean}`f` there and the coefficient $`c(u, 0)` of $`\zeta(z - u)` is the
+residue of {lean}`f` at $`u` (Whittaker–Watson §20.52; Lawden (8.11.6)). -/
 theorem exists_eventuallyEq_add_sum_iteratedDeriv_weierstrassZeta (hf : L.IsEllipticFunction f) :
     ∃ (C : ℂ) (s : Finset ℂ) (n : ℕ) (c : ℂ → ℕ → ℂ),
       (s : Set ℂ) ⊆ L.periodParallelogram 0 ∧

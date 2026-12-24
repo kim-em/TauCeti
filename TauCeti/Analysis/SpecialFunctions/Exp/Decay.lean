@@ -10,59 +10,72 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Complex.Convex
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import TauCeti.Analysis.Complex.Sector.RealPart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-sided complex exponential decay
 
-For a complex rate `a` with positive real part, the function
-`x ↦ exp (-(a * |x|))` is little-o of every real power of `|x|` outside compact
-subsets of the real line. Its norm is the real exponential with rate `a.re`, so it is at most one
-for a nonnegative real part and a nonnegative parameter. In particular an oscillatory exponential
-with nonnegative frequency and parameter has norm at most one on the closed upper half-plane. On
-the closed left half-plane `Re z ≤ 0` the exponential is `1`-Lipschitz, so
-`‖1 - exp (-ζ)‖ ≤ ‖ζ‖` for `0 ≤ ζ.re`.
+For a complex rate $`a` with positive real part, the function $`x \mapsto \exp (-(a \cdot |x|))` is
+little-o of every real power of $`|x|` outside compact subsets of the real line. Its norm is the
+real exponential with rate $`\operatorname{Re} a`, so it is at most one for a nonnegative real part
+and a nonnegative parameter. In particular an oscillatory exponential with nonnegative frequency and
+parameter has norm at most one on the closed upper half-plane. On the closed left half-plane
+$`\operatorname{Re} z \le 0` the exponential is $`1`-Lipschitz, so
+$`\|1 - \exp (-\zeta)\| \le \|\zeta\|` for $`0 \le \operatorname{Re} \zeta`.
 
-As `z → ∞` in `ℂ`, `e^{-z} = o(1)` in every closed sector `|arg z| ≤ π/2 - δ` with `δ > 0`, but
-not in the open right half-plane `|arg z| < π/2` (DLMF §2.1(i), after 2.1.7). These follow the
-lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/AsymptoticApproximations/Basics/OrderSymbols.lean`.
+As $`z \to \infty` in $`\mathbb{C}`, $`e^{-z} = o(1)` in every closed sector
+$`|\arg z| \le \pi/2 - \delta` with $`\delta > 0`, but not in the open right half-plane
+$`|\arg z| < \pi/2` (DLMF §2.1(i), after 2.1.7). These follow the lean-DLMF project
+({url}`https://github.com/bjbraams/lean-DLMF`), file
+DLMF/AsymptoticApproximations/Basics/OrderSymbols.lean.
 
 ## Main results
 
-* `Complex.norm_exp_neg_mul_ofReal`: `‖exp (-(a r))‖ = exp (-(a.re r))` for real `r`.
-* `Complex.norm_exp_neg_mul_ofReal_le_one`: `‖exp (-w u)‖ ≤ 1` for `0 ≤ w.re` and `0 ≤ u`.
-* `Complex.norm_exp_mul_I_mul_ofReal_mul_le_one`: `‖exp (c i (u z))‖ ≤ 1` for `0 ≤ c`, `0 ≤ u`
-  and `0 ≤ z.im`.
-* `TauCeti.norm_cexp_neg_mul_lt_one`: `‖exp (-(h : ℂ) * z)‖ < 1` for `h > 0` and `0 < z.re`.
-* `TauCeti.cexp_neg_mul_abs_isLittleO_abs_rpow_cocompact`: two-sided decay with a
+* {forward}`Complex.norm_exp_neg_mul_ofReal`:
+  $`\|\exp (-(a r))\| = \exp (-(\operatorname{Re}(a)\, r))` for real $`r`.
+* {forward}`Complex.norm_exp_neg_mul_ofReal_le_one`: $`\|\exp (-w u)\| \le 1` for
+  $`0 \le \operatorname{Re} w` and $`0 \le u`.
+* {forward}`Complex.norm_exp_mul_I_mul_ofReal_mul_le_one`: $`\|\exp (c i (u z))\| \le 1` for
+  $`0 \le c`, $`0 \le u` and $`0 \le \operatorname{Im} z`.
+* {forward}`TauCeti.norm_cexp_neg_mul_lt_one`: $`\|\exp (-(h : \mathbb{C}) \cdot z)\| < 1` for
+  $`h > 0` and $`0 < \operatorname{Re} z`.
+* {forward}`TauCeti.cexp_neg_mul_abs_isLittleO_abs_rpow_cocompact`: two-sided decay with a
   complex rate of positive real part.
-* `TauCeti.log_pow_mul_cexp_neg_mul_isLittleO_rpow_atTop`: `(ln t)ʲ e^{−zt}` is little-o of every
-  real power of `t` as `t → ∞`, for `0 < z.re`.
-* `Complex.lipschitzOnWith_exp_setOf_re_nonpos`: `exp` is `1`-Lipschitz on `Re z ≤ 0`.
-* `Complex.norm_one_sub_exp_neg_le`: `‖1 - exp (-ζ)‖ ≤ ‖ζ‖` for `0 ≤ ζ.re`.
-* `TauCeti.cexp_neg_isLittleO_one_sector`, `TauCeti.not_cexp_neg_isLittleO_one_rightHalfPlane`:
-  `e^{-z} = o(1)` as `z → ∞` in `|arg z| ≤ π/2 - δ` with `δ > 0`, and not in `|arg z| < π/2`.
+* {forward}`TauCeti.log_pow_mul_cexp_neg_mul_isLittleO_rpow_atTop`: $`(ln t)^j e^{-zt}` is little-o
+  of every real power of $`t` as $`t \to \infty`, for $`0 < \operatorname{Re} z`.
+* {forward}`Complex.lipschitzOnWith_exp_setOf_re_nonpos`: $`\exp` is $`1`-Lipschitz on
+  $`\operatorname{Re} z \le 0`.
+* {forward}`Complex.norm_one_sub_exp_neg_le`: $`\|1 - \exp (-\zeta)\| \le \|\zeta\|` for
+  $`0 \le \operatorname{Re} \zeta`.
+* {forward}`TauCeti.cexp_neg_isLittleO_one_sector`,
+  {forward}`TauCeti.not_cexp_neg_isLittleO_one_rightHalfPlane`: $`e^{-z} = o(1)` as $`z \to \infty`
+  in $`|\arg z| \le \pi/2 - \delta` with $`\delta > 0`, and not in $`|\arg z| < \pi/2`.
 -/
 
 public section
 
 open Filter Asymptotics
 
-/-- For real `r`, the norm of `exp (-(a r))` is the real exponential `exp (-(a.re r))`. -/
+/-- For real {lean}`r`, the norm of $`\exp(-(a(r)))` is the real exponential
+{lean}`Real.exp (-(a.re * r))`. -/
 theorem Complex.norm_exp_neg_mul_ofReal (a : ℂ) (r : ℝ) :
     ‖Complex.exp (-(a * r))‖ = Real.exp (-(a.re * r)) := by
   simp only [Complex.norm_exp, Complex.neg_re, Complex.re_mul_ofReal]
 
-/-- For `0 ≤ w.re` and `0 ≤ u`, the exponential `exp (-w * u)` has norm at most one. -/
+/-- For {lean}`0 ≤ w.re` and $`0 \le u`, the exponential $`\exp (-w \cdot u)` has norm at most one.
+-/
 theorem Complex.norm_exp_neg_mul_ofReal_le_one {w : ℂ} (hw : 0 ≤ w.re) {u : ℝ} (hu : 0 ≤ u) :
     ‖Complex.exp (-w * u)‖ ≤ 1 := by
   rw [neg_mul, Complex.norm_exp_neg_mul_ofReal, Real.exp_le_one_iff, neg_nonpos]
   exact mul_nonneg hw hu
 
 open scoped ComplexOrder in
-/-- For `0 ≤ c` in the complex order and nonnegative `u` and imaginary part of `z`,
-`exp (c * I * (u * z))` has norm at most one: it is `exp (-w * u)` with `w = -(c * I * z)`, and
-`w.re = c.re * z.im`. -/
+/-- For $`0 \le c` in the complex order and nonnegative {lean}`u` and imaginary part of {lean}`z`,
+$`\exp (c \cdot I \cdot (u \cdot z))` has norm at most one: it is $`\exp (-w \cdot u)` with
+$`w = -(c \cdot I \cdot z)`, and
+$`\operatorname{Re} w = \operatorname{Re} c \cdot \operatorname{Im} z`. -/
 theorem Complex.norm_exp_mul_I_mul_ofReal_mul_le_one {c z : ℂ} {u : ℝ}
     (hc : 0 ≤ c) (hu : 0 ≤ u) (hz : 0 ≤ z.im) :
     ‖Complex.exp (c * Complex.I * (u * z))‖ ≤ 1 := by
@@ -75,8 +88,8 @@ theorem Complex.norm_exp_mul_I_mul_ofReal_mul_le_one {c z : ℂ} {u : ℝ}
   rw [hphase]
   exact Complex.norm_exp_neg_mul_ofReal_le_one (by rw [hw]; exact mul_nonneg hre hz) hu
 
-/-- On the closed left half-plane `Re z ≤ 0` the exponential is `1`-Lipschitz: its derivative
-`exp z` has norm `exp (Re z) ≤ 1` there. -/
+/-- On the closed left half-plane $`\operatorname{Re} z \le 0` the exponential is $`1`-Lipschitz:
+its derivative $`\exp z` has norm $`\exp(\operatorname{Re} z) \le 1` there. -/
 theorem Complex.lipschitzOnWith_exp_setOf_re_nonpos :
     LipschitzOnWith 1 Complex.exp {z : ℂ | z.re ≤ 0} :=
   (convex_halfSpace_re_le 0).lipschitzOnWith_of_nnNorm_hasDerivWithin_le
@@ -84,8 +97,8 @@ theorem Complex.lipschitzOnWith_exp_setOf_re_nonpos :
       simpa only [← NNReal.coe_le_coe, coe_nnNorm, NNReal.coe_one, Complex.norm_exp,
         Real.exp_le_one_iff, Set.mem_ofPred_eq] using hz
 
-/-- On the closed right half-plane, `‖1 - exp (-ζ)‖ ≤ ‖ζ‖`: the case `0`, `-ζ` of
-`Complex.lipschitzOnWith_exp_setOf_re_nonpos`. -/
+/-- On the closed right half-plane, $`\|1 - \exp (-\zeta)\| \le \|\zeta\|`: the case $`0`, $`-\zeta`
+of {name}`Complex.lipschitzOnWith_exp_setOf_re_nonpos`. -/
 theorem Complex.norm_one_sub_exp_neg_le {ζ : ℂ} (hζ : 0 ≤ ζ.re) :
     ‖1 - Complex.exp (-ζ)‖ ≤ ‖ζ‖ := by
   have h := Complex.lipschitzOnWith_exp_setOf_re_nonpos.norm_sub_le
@@ -94,20 +107,20 @@ theorem Complex.norm_one_sub_exp_neg_le {ζ : ℂ} (hζ : 0 ≤ ζ.re) :
 
 namespace TauCeti
 
-/-- For `h > 0` and `0 < z.re`, the complex exponential `exp (-(h : ℂ) * z)` has norm strictly less
-than `1`. -/
+/-- For $`h > 0` and {lean}`0 < z.re`, the complex exponential $`\exp (-(h : \mathbb{C}) \cdot z)`
+has norm strictly less than $`1`. -/
 theorem norm_cexp_neg_mul_lt_one {h : ℝ} (hh : 0 < h) {z : ℂ} (hz : 0 < z.re) :
     ‖Complex.exp (-(h : ℂ) * z)‖ < 1 := by
   rw [neg_mul, mul_comm (h : ℂ) z, Complex.norm_exp_neg_mul_ofReal]
   exact Real.exp_lt_one_iff.mpr (neg_lt_zero.mpr (mul_pos hz hh))
 
-/-- **Two-sided complex exponential decay beats every real power.** If a complex rate
-has positive real part, then `exp (-(a * |x|))` is little-o of `|x| ^ s` as
-`|x|` tends to infinity, for every real `s`.
+/-- *Two-sided complex exponential decay beats every real power.* If a complex rate
+has positive real part, then $`\exp (-(a \cdot |x|))` is little-o of $`|x|^s` as
+$`|x|` tends to infinity, for every real {lean}`s`.
 
-The real-valued estimate is `exp_neg_mul_abs_isLittleO_abs_rpow_cocompact`.
+The real-valued estimate is {name}`exp_neg_mul_abs_isLittleO_abs_rpow_cocompact`.
 
-Adapted from `ForTauCeti/Analysis/Fourier/ExponentialAbs.lean` in
+Adapted from ForTauCeti/Analysis/Fourier/ExponentialAbs.lean in
 [AIQ-Kitware/aiq-dkps-formalization](https://github.com/AIQ-Kitware/aiq-dkps-formalization)
 (Apache-2.0; copyright 2026 Kitware, Inc.; authors Jon Crall and GPT 5.6 High). -/
 theorem cexp_neg_mul_abs_isLittleO_abs_rpow_cocompact
@@ -118,8 +131,8 @@ theorem cexp_neg_mul_abs_isLittleO_abs_rpow_cocompact
   simpa only [Complex.norm_exp_neg_mul_ofReal] using
     (exp_neg_mul_abs_isLittleO_abs_rpow_cocompact ha s)
 
-/-- For a complex rate with positive real part, the kernel `(ln t)ʲ e^{−zt}` is little-o of every
-real power of `t` as `t → ∞`. -/
+/-- For a complex rate with positive real part, the kernel $`(ln t)^j e^{-zt}` is little-o of every
+real power of $`t` as $`t \to \infty`. -/
 theorem log_pow_mul_cexp_neg_mul_isLittleO_rpow_atTop (j : ℕ) {z : ℂ} (hz : 0 < z.re) (r : ℝ) :
     (fun t : ℝ => (Real.log t : ℂ) ^ j * Complex.exp (-(z * t))) =o[atTop] fun t => t ^ r := by
   have hlog : (fun t : ℝ => (Real.log t : ℂ) ^ j) =O[atTop] fun t => t ^ (j : ℝ) := by
@@ -142,8 +155,8 @@ section Sector
 open Complex
 open scoped Topology Real
 
-/-- DLMF §2.1(i), after 2.1.7: `e^{-z} = o(1)` as `z → ∞` in the closed sector
-`|arg z| ≤ π/2 - δ`, for every `δ > 0`. -/
+/-- DLMF §2.1(i), after 2.1.7: $`e^{-z} = o(1)` as $`z \to \infty` in the closed sector
+$`|\arg z| \le \pi/2 - \delta`, for every $`\delta > 0`. -/
 theorem cexp_neg_isLittleO_one_sector {δ : ℝ} (hδ : 0 < δ) :
     (fun z : ℂ => exp (-z)) =o[Bornology.cobounded ℂ ⊓ 𝓟 {z | |arg z| ≤ π / 2 - δ}]
       fun _ => (1 : ℂ) := by
@@ -152,8 +165,8 @@ theorem cexp_neg_isLittleO_one_sector {δ : ℝ} (hδ : 0 < δ) :
   exact tendsto_neg_atTop_atBot.comp
     (tendsto_re_cobounded_inf_principal_abs_arg_le (by linarith : π / 2 - δ < π / 2))
 
-/-- DLMF §2.1(i), after 2.1.7: `e^{-z} = o(1)` fails as `z → ∞` in the open half-plane
-`|arg z| < π/2`. Along `z = 1 + it`, `|e^{-z}| = e^{-1}`. -/
+/-- DLMF §2.1(i), after 2.1.7: $`e^{-z} = o(1)` fails as $`z \to \infty` in the open half-plane
+$`|\arg z| < \pi/2`. Along $`z = 1 + it`, $`|e^{-z}| = e^{-1}`. -/
 theorem not_cexp_neg_isLittleO_one_rightHalfPlane :
     ¬ (fun z : ℂ => exp (-z)) =o[Bornology.cobounded ℂ ⊓ 𝓟 {z | |arg z| < π / 2}]
       fun _ => (1 : ℂ) := by

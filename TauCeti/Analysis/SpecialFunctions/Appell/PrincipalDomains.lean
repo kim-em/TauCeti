@@ -9,47 +9,58 @@ public import Mathlib.Analysis.Convex.Star
 public import TauCeti.Analysis.SpecialFunctions.Appell.Domains
 import Mathlib.Analysis.Convex.PathConnected
 import TauCeti.Analysis.Complex.SlitPlane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal domains of the Appell functions
 
-The principal branches of Appell's `F₁` and `F₃` live on the set where neither `1 - x` nor
-`1 - y` lies on `(-∞, 0]`, and that of `F₂` on the set where `1 - u x - v y` avoids `(-∞, 0]` for
-all `u, v ∈ [0, 1]`, the set on which the integrand of the Euler integral of `F₂` over the unit
-square has no singularity (DLMF 16.15.1–16.15.3; Matsumoto, §3.5). This file defines both sets
-and proves their basic topology.
+The principal branches of Appell's $`F_1` and $`F_3` live on the set where neither $`1 - x` nor
+$`1 - y` lies on $`(-\infty, 0]`, and that of $`F_2` on the set where $`1 - u x - v y` avoids
+$`(-\infty, 0]` for all $`u, v \in [0, 1]`, the set on which the integrand of the Euler integral of
+$`F_2` over the unit square has no singularity (DLMF 16.15.1–16.15.3; Matsumoto, §3.5). This file
+defines both sets and proves their basic topology.
 
 ## Main definitions
 
-* `Complex.appellDomain1`: `{(x, y) | 1 - x ∈ slitPlane ∧ 1 - y ∈ slitPlane}`.
-* `Complex.appellDomain2`: `{(x, y) | ∀ u v ∈ [0, 1], 1 - u x - v y ∈ slitPlane}`.
+* {forward}`Complex.appellDomain1`:
+  $`\{(x, y) \mid 1 - x \in \operatorname{slitPlane} \land 1 - y \in \operatorname{slitPlane}\}`.
+* {forward}`Complex.appellDomain2`:
+  $`\{(x, y) \mid \forall u, v \in [0, 1],\ 1 - u x - v y \in \operatorname{slitPlane}\}`.
 
 ## Main results
 
-* `Complex.isOpen_appellDomain1`, `Complex.starConvex_appellDomain1`,
-  `Complex.isConnected_appellDomain1`: `appellDomain1` is open, star-shaped about `0` and
+* {forward}`Complex.isOpen_appellDomain1`, {forward}`Complex.starConvex_appellDomain1`,
+  {forward}`Complex.isConnected_appellDomain1`:
+  {forward (full := Complex.appellDomain1)}`appellDomain1` is open, star-shaped about $`0` and
   connected.
-* `Complex.appellBidisc_subset_appellDomain1`, `Complex.appellSimplex_subset_appellDomain1`:
-  the bidisc `max(‖x‖, ‖y‖) < 1`, and hence the simplex `‖x‖ + ‖y‖ < 1`, lie in `appellDomain1`.
-* `Complex.isOpen_appellDomain2`, `Complex.starConvex_appellDomain2`,
-  `Complex.isConnected_appellDomain2`: `appellDomain2` is open, star-shaped about `0` and
+* {forward}`Complex.appellBidisc_subset_appellDomain1`,
+  {forward}`Complex.appellSimplex_subset_appellDomain1`: the bidisc $`\max(\|x\|, \|y\|) < 1`, and
+  hence the simplex $`\|x\| + \|y\| < 1`, lie in
+  {forward (full := Complex.appellDomain1)}`appellDomain1`.
+* {forward}`Complex.isOpen_appellDomain2`, {forward}`Complex.starConvex_appellDomain2`,
+  {forward}`Complex.isConnected_appellDomain2`:
+  {forward (full := Complex.appellDomain2)}`appellDomain2` is open, star-shaped about $`0` and
   connected.
-* `Complex.appellSimplex_subset_appellDomain2`: the simplex `‖x‖ + ‖y‖ < 1` lies in
-  `appellDomain2`.
+* {forward}`Complex.appellSimplex_subset_appellDomain2`: the simplex $`\|x\| + \|y\| < 1` lies in
+  {forward (full := Complex.appellDomain2)}`appellDomain2`.
 
 So each principal domain contains the simplex, on which all three series converge.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, Release 1.2.8, §§16.13–16.15,
-  <https://dlmf.nist.gov/16>.
+* NIST _Digital Library of Mathematical Functions_, Release 1.2.8, §§16.13–16.15,
+  {url}`https://dlmf.nist.gov/16`.
 * K. Matsumoto, Appell and Lauricella hypergeometric functions, Chapter 3 of T. H. Koornwinder
-  and J. V. Stokman (eds.), *Encyclopedia of Special Functions: The Askey–Bateman Project*,
+  and J. V. Stokman (eds.), _Encyclopedia of Special Functions: The Askey–Bateman Project_,
   Vol. II, Cambridge University Press, 2020, §3.5.
 
-The openness of `appellDomain2` is adapted from B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/GeneralizedHypergeometric/Appell/EulerIntegrability.lean` (`isOpen_appellSquareSlit`).
+The openness of {forward (full := Complex.appellDomain2)}`appellDomain2` is adapted from B. Braams,
+[bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF)
+({url}`https://github.com/bjbraams/lean-DLMF`), file
+DLMF/GeneralizedHypergeometric/Appell/EulerIntegrability.lean (the source's openness lemma for the
+slit square).
 -/
 
 public section
@@ -58,48 +69,49 @@ open Set Topology
 
 namespace Complex
 
-/-- The principal domain of Appell's `F₁` and `F₃`: the pairs `(x, y)` with `1 - x` and `1 - y`
-off `(-∞, 0]`. -/
+/-- The principal domain of Appell's $`F_1` and $`F_3`: the pairs $`(x, y)` with $`1 - x` and
+$`1 - y` off $`(-\infty, 0]`. -/
 def appellDomain1 : Set (ℂ × ℂ) := {p | 1 - p.1 ∈ slitPlane ∧ 1 - p.2 ∈ slitPlane}
 
 @[simp] theorem mem_appellDomain1 {p : ℂ × ℂ} :
     p ∈ appellDomain1 ↔ 1 - p.1 ∈ slitPlane ∧ 1 - p.2 ∈ slitPlane := Iff.rfl
 
-/-- `appellDomain1` is the square of the principal cut plane `{z | 1 - z ∈ slitPlane}`. -/
+/-- {name}`appellDomain1` is the square of the principal cut plane {lean}`{z | 1 - z ∈ slitPlane}`.
+-/
 theorem appellDomain1_eq_prod :
     appellDomain1 = {z : ℂ | 1 - z ∈ slitPlane} ×ˢ {z : ℂ | 1 - z ∈ slitPlane} := by
   ext p
   simp
 
-/-- `appellDomain1` is open. -/
+/-- {name}`appellDomain1` is open. -/
 theorem isOpen_appellDomain1 : IsOpen appellDomain1 := by
   rw [appellDomain1_eq_prod]
   exact isOpen_setOf_one_sub_mem_slitPlane.prod isOpen_setOf_one_sub_mem_slitPlane
 
-/-- `appellDomain1` is star-shaped about the origin. -/
+/-- {name}`appellDomain1` is star-shaped about the origin. -/
 theorem starConvex_appellDomain1 : StarConvex ℝ 0 appellDomain1 := by
   rw [appellDomain1_eq_prod, ← Prod.mk_zero_zero]
   exact starConvex_zero_setOf_one_sub_mem_slitPlane.prod starConvex_zero_setOf_one_sub_mem_slitPlane
 
-/-- The origin lies in `appellDomain1`. -/
+/-- The origin lies in {name}`appellDomain1`. -/
 theorem zero_mem_appellDomain1 : (0 : ℂ × ℂ) ∈ appellDomain1 := by
   simp
 
-/-- `appellDomain1` is connected. -/
+/-- {name}`appellDomain1` is connected. -/
 theorem isConnected_appellDomain1 : IsConnected appellDomain1 :=
   (starConvex_appellDomain1.isPathConnected zero_mem_appellDomain1).isConnected
 
-/-- The bidisc `max(‖x‖, ‖y‖) < 1` lies in `appellDomain1`. -/
+/-- The bidisc $`\max(\|x\|, \|y\|) < 1` lies in {name}`appellDomain1`. -/
 theorem appellBidisc_subset_appellDomain1 : appellBidisc ⊆ appellDomain1 := fun _ hp => by
   rw [mem_appellBidisc] at hp
   exact ⟨one_sub_mem_slitPlane_of_norm_lt_one hp.1, one_sub_mem_slitPlane_of_norm_lt_one hp.2⟩
 
-/-- The simplex `‖x‖ + ‖y‖ < 1` lies in `appellDomain1`. -/
+/-- The simplex $`\|x\| + \|y\| < 1` lies in {name}`appellDomain1`. -/
 theorem appellSimplex_subset_appellDomain1 : appellSimplex ⊆ appellDomain1 :=
   appellSimplex_subset_appellBidisc.trans appellBidisc_subset_appellDomain1
 
-/-- The principal domain of Appell's `F₂`: the pairs `(x, y)` with `1 - u x - v y` off
-`(-∞, 0]` for all `u, v ∈ [0, 1]`. -/
+/-- The principal domain of Appell's $`F_2`: the pairs $`(x, y)` with $`1 - u x - v y` off
+$`(-\infty, 0]` for all $`u, v \in [0, 1]`. -/
 def appellDomain2 : Set (ℂ × ℂ) :=
   {p | ∀ u ∈ Icc (0 : ℝ) 1, ∀ v ∈ Icc (0 : ℝ) 1, 1 - u * p.1 - v * p.2 ∈ slitPlane}
 
@@ -108,7 +120,7 @@ def appellDomain2 : Set (ℂ × ℂ) :=
       ∀ u ∈ Icc (0 : ℝ) 1, ∀ v ∈ Icc (0 : ℝ) 1, 1 - u * p.1 - v * p.2 ∈ slitPlane :=
   Iff.rfl
 
-/-- `appellDomain2` is open. -/
+/-- {name}`appellDomain2` is open. -/
 theorem isOpen_appellDomain2 : IsOpen appellDomain2 := by
   -- The condition on the compact square `[0, 1]²` persists near each point of `appellDomain2`.
   refine isOpen_iff_mem_nhds.mpr fun p₀ hp₀ => ?_
@@ -123,7 +135,7 @@ theorem isOpen_appellDomain2 : IsOpen appellDomain2 := by
   rw [mem_appellDomain2]
   exact fun u hu v hv => hp (u, v) ⟨hu, hv⟩
 
-/-- `appellDomain2` is star-shaped about the origin. -/
+/-- {name}`appellDomain2` is star-shaped about the origin. -/
 theorem starConvex_appellDomain2 : StarConvex ℝ 0 appellDomain2 := by
   intro p hp a b _ hb hab
   rw [mem_appellDomain2] at hp ⊢
@@ -134,16 +146,16 @@ theorem starConvex_appellDomain2 : StarConvex ℝ 0 appellDomain2 := by
   simp only [smul_zero, zero_add, Prod.smul_fst, Prod.smul_snd, real_smul, ofReal_mul] at h ⊢
   convert h using 2 <;> ring
 
-/-- The origin lies in `appellDomain2`. -/
+/-- The origin lies in {name}`appellDomain2`. -/
 theorem zero_mem_appellDomain2 : (0 : ℂ × ℂ) ∈ appellDomain2 := by
   simp
 
-/-- `appellDomain2` is connected. -/
+/-- {name}`appellDomain2` is connected. -/
 theorem isConnected_appellDomain2 : IsConnected appellDomain2 :=
   (starConvex_appellDomain2.isPathConnected zero_mem_appellDomain2).isConnected
 
-/-- The simplex `‖x‖ + ‖y‖ < 1` lies in `appellDomain2`: there
-`‖u x + v y‖ ≤ ‖x‖ + ‖y‖ < 1` for `u, v ∈ [0, 1]`. -/
+/-- The simplex $`\|x\| + \|y\| < 1` lies in {name}`appellDomain2`: there
+$`\|u x + v y\| \le \|x\| + \|y\| < 1` for $`u, v \in [0, 1]`. -/
 theorem appellSimplex_subset_appellDomain2 : appellSimplex ⊆ appellDomain2 := fun p hp => by
   rw [mem_appellSimplex] at hp
   rw [mem_appellDomain2]

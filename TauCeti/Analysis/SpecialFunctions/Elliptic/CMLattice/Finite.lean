@@ -9,17 +9,21 @@ public import TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Basic
 import TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Ideal
 import Mathlib.RingTheory.RootsOfUnity.Basic
 
+set_option doc.verso true
+
 /-!
 # Finiteness of normalised CM lattices
 
-Finiteness up to homothety does not by itself give finiteness of the underlying subgroups of `ℂ`.
-The normalisation at the marked point eliminates all but the fourth roots of unity as scaling
-factors. This gives a finite set of lattices on which to bound the translated theta values.
+Finiteness up to homothety does not by itself give finiteness of the underlying subgroups of
+$`\mathbb{C}`. The normalisation at the marked point eliminates all but the fourth roots of unity as
+scaling factors. This gives a finite set of lattices on which to bound the translated theta values.
 
-The finiteness argument is that of `New.CMLattice.finite_range_latticeModule` in
+The finiteness argument is that of
+[New.CMLattice.finite_range_latticeModule][FiniteLattices-119] in
 [lsernau/grh-lean][short-proof], using the correspondence with ideal classes.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/FiniteLattices.lean
+[FiniteLattices-119]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/FiniteLattices.lean#L119
 -/
 
 public section
@@ -28,9 +32,9 @@ namespace PeriodPair
 
 open TauCeti.QuadraticOrder TauCeti.BinaryQuadraticForm TauCeti.GlobalNumberFields
 
-/-- For `d ≡ 7 mod 8`, there are only finitely many normalised CM lattices whose multiplier
-order is the order of discriminant `-d`. This counts actual subgroups of `ℂ`, not homothety
-classes or choices of period basis. -/
+/-- For $`d \equiv 7 \pmod{8}`, there are only finitely many normalised CM lattices whose multiplier
+order is the order of discriminant $`-d`. This counts actual subgroups of $`\mathbb{C}`, not
+homothety classes or choices of period basis. -/
 theorem finite_lattices_isCMLattice_of_leftOrder_eq {d : ℕ} (hd : d % 8 = 7)
     {hD : (-d : ℤ) % 4 = 0 ∨ (-d : ℤ) % 4 = 1} :
     {Λ : Submodule ℤ ℂ | ∃ (L : PeriodPair) (t a₁ : ℂ), L.IsCMLattice d t a₁ ∧
@@ -50,7 +54,7 @@ theorem finite_lattices_isCMLattice_of_leftOrder_eq {d : ℕ} (hd : d % 8 = 7)
   have hζ₄ := (hDcm c).pow_four_eq_one hd hL hζ.symm
   exact ⟨(c, ⟨ζ, (mem_rootsOfUnity' 4 ζ).mpr hζ₄⟩), hζ.symm⟩
 
-/-- For squarefree `d ≡ 7 mod 8`, the set of underlying lattices of normalised CM lattices
+/-- For squarefree $`d \equiv 7 \pmod{8}`, the set of underlying lattices of normalised CM lattices
 is finite. The multiplier order condition is then automatic. -/
 theorem finite_lattices_isCMLattice {d : ℕ} (hd : d % 8 = 7) (hs : Squarefree d) :
     {Λ : Submodule ℤ ℂ | ∃ (L : PeriodPair) (t a₁ : ℂ),

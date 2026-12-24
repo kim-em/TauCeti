@@ -9,39 +9,43 @@ public import TauCeti.Analysis.SpecialFunctions.Bessel.Y
 import TauCeti.Analysis.ODE.Complex.Wronskian
 import TauCeti.Analysis.ODE.Wronskian
 import TauCeti.Analysis.SpecialFunctions.Bessel.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental pair of Bessel solutions
 
-For every complex order `ν`, the functions `Complex.besselJ ν` and `Complex.besselY ν`
-span the holomorphic solutions of Bessel's equation on every preconnected open subset of
-the principal slit plane. On a nonempty such domain the two coefficients are unique.
-In particular, every solution on the slit plane has a unique representation as
-`c.1 * Complex.besselJ ν z + c.2 * Complex.besselY ν z`.
+For every complex order $`\nu`, the functions {forward_lean}`Complex.besselJ ν` and
+{forward_lean}`Complex.besselY ν` span the holomorphic solutions of Bessel's equation on every
+preconnected open subset of the principal slit plane. On a nonempty such domain the two coefficients
+are unique. In particular, every solution on the slit plane has a unique representation as
+{forward_lean}`(c : ℂ × ℂ).1 * Complex.besselJ ν z + c.2 * Complex.besselY ν z`.
 
-This includes integer orders: the pair `J_ν`, `J_{-ν}` becomes dependent there, whereas
-the Wronskian of `J_ν`, `Y_ν` is always `2 / (π * z)` on the slit plane.
-The span argument uses `IsOpen.exists_eq_mul_add_mul_of_secondOrderLinearEquation`
-with the Wronskian `Complex.besselJ_mul_deriv_besselY_sub`.
+This includes integer orders: the pair $`J_{\nu}`, $`J_{-\nu}` becomes dependent there, whereas
+the Wronskian of $`J_{\nu}`, $`Y_{\nu}` is always $`2 / (\pi \cdot z)` on the slit plane.
+The span argument uses {name}`IsOpen.exists_eq_mul_add_mul_of_secondOrderLinearEquation`
+with the Wronskian {name}`Complex.besselJ_mul_deriv_besselY_sub`.
 
-Bessel's equation is also used in the normalized form `w′′ + w′/z + (1 − ν²/z²) w = 0`, with the
-same span (`IsOpen.exists_eq_mul_besselJ_add_mul_besselY_of_normalized_bessel_ode`). For `z ≠ 0`
-the two forms are equivalent (`Ne.add_div_add_sub_div_sq_mul_eq_zero_iff`, for the equation
-`w′′ + w′/z + (σ − ν²/z²) w = 0` with any `σ`).
+Bessel's equation is also used in the normalized form $`w'' + w'/z + (1 - \nu^2/z^2) w = 0`, with
+the same span ({forward}`IsOpen.exists_eq_mul_besselJ_add_mul_besselY_of_normalized_bessel_ode`).
+For $`z \ne 0` the two forms are equivalent ({forward}`Ne.add_div_add_sub_div_sq_mul_eq_zero_iff`,
+for the equation $`w'' + w'/z + (\sigma - \nu^2/z^2) w = 0` with any $`\sigma`).
 
 ## References
 
 * N. M. Temme, *Special Functions: An Introduction to the Classical Functions of Mathematical
   Physics*, Wiley, 1996, §9.3, p. 226.
-* NIST *Digital Library of Mathematical Functions*, §10.2(ii), §10.5,
-  <https://dlmf.nist.gov/10.2>, <https://dlmf.nist.gov/10.5>.
+* NIST _Digital Library of Mathematical Functions_, §10.2(ii), §10.5,
+  {url}`https://dlmf.nist.gov/10.2`, {url}`https://dlmf.nist.gov/10.5`.
 -/
 
 public section
 
 open Set Filter Topology
 
-/-- Multiplying the Bessel-type equation `a + b/z + (σ − ν²/z²) c = 0` by `z²`, in any field. -/
+/-- Multiplying the Bessel-type equation $`a + b/z + (\sigma - \nu^2/z^2) c = 0` by $`z^2`, in any
+field. -/
 theorem Ne.add_div_add_sub_div_sq_mul_eq_zero_iff {K : Type*} [Field K]
     {σ ν z a b c : K} (hz : z ≠ 0) :
     a + b / z + (σ - ν ^ 2 / z ^ 2) * c = 0 ↔ z ^ 2 * a + z * b + (σ * z ^ 2 - ν ^ 2) * c = 0 := by
@@ -51,8 +55,8 @@ theorem Ne.add_div_add_sub_div_sq_mul_eq_zero_iff {K : Type*} [Field K]
   · field_simp
     linear_combination h
 
-/-- The Bessel functions `J_ν`, `Y_ν` span the holomorphic solutions of Bessel's equation on
-every preconnected open subset of the slit plane, for every complex order `ν`. -/
+/-- The Bessel functions $`J_{\nu}`, $`Y_{\nu}` span the holomorphic solutions of Bessel's equation
+on every preconnected open subset of the slit plane, for every complex order {lean}`ν`. -/
 theorem IsOpen.exists_eq_mul_besselJ_add_mul_besselY_of_bessel_ode {U : Set ℂ}
     (hU : IsOpen U) (hUc : IsPreconnected U) (hUs : U ⊆ Complex.slitPlane)
     (ν : ℂ) {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f U)
@@ -71,8 +75,8 @@ theorem IsOpen.exists_eq_mul_besselJ_add_mul_besselY_of_bessel_ode {U : Set ℂ}
     (fun z hz => hode z hz.1) hz₀
     (Complex.besselJ_mul_deriv_besselY_sub_ne_zero ν (hUs hz₀))
 
-/-- `J_ν`, `Y_ν` span the solutions of `w′′ + w′/z + (1 − ν²/z²) w = 0` on any preconnected
-open subset of the slit plane. -/
+/-- $`J_{\nu}`, $`Y_{\nu}` span the solutions of $`w'' + w'/z + (1 - \nu^2/z^2) w = 0` on any
+preconnected open subset of the slit plane. -/
 theorem IsOpen.exists_eq_mul_besselJ_add_mul_besselY_of_normalized_bessel_ode {U : Set ℂ}
     (hU : IsOpen U) (hUc : IsPreconnected U) (hUs : U ⊆ Complex.slitPlane)
     (ν : ℂ) (u : ℂ → ℂ) (hu : DifferentiableOn ℂ u U)
@@ -85,8 +89,8 @@ theorem IsOpen.exists_eq_mul_besselJ_add_mul_besselY_of_normalized_bessel_ode {U
       rw [Function.iterate_succ_apply', Function.iterate_one] at h'
       linear_combination h'
 
-/-- On a nonempty preconnected open subset of the slit plane, a holomorphic solution of
-Bessel's equation has unique constant coefficients in the fundamental pair `J_ν`, `Y_ν`. -/
+/-- On a nonempty preconnected open subset of the slit plane, a holomorphic solution of Bessel's
+equation has unique constant coefficients in the fundamental pair $`J_{\nu}`, $`Y_{\nu}`. -/
 theorem IsOpen.existsUnique_eqOn_mul_besselJ_add_mul_besselY_of_bessel_ode {U : Set ℂ}
     (hU : IsOpen U) (hUc : IsPreconnected U) (hUs : U ⊆ Complex.slitPlane)
     (hne : U.Nonempty) (ν : ℂ) {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f U)
@@ -109,7 +113,7 @@ theorem IsOpen.existsUnique_eqOn_mul_besselJ_add_mul_besselY_of_bessel_ode {U : 
 namespace Complex
 
 /-- Every holomorphic solution of Bessel's equation on the principal slit plane is a unique
-constant linear combination of `J_ν` and `Y_ν`, including at integer orders. -/
+constant linear combination of $`J_{\nu}` and $`Y_{\nu}`, including at integer orders. -/
 theorem existsUnique_eqOn_mul_besselJ_add_mul_besselY_of_bessel_ode (ν : ℂ) {f : ℂ → ℂ}
     (hf : DifferentiableOn ℂ f slitPlane)
     (hode : ∀ z ∈ slitPlane,

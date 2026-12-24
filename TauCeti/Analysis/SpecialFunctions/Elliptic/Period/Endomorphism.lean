@@ -8,24 +8,28 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.Isogeny
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic endomorphisms and period multipliers
 
-For any complex elliptic Weierstrass curve, its algebraic endomorphism ring is the multiplier
-ring of its period lattice. The identification is normalized by invariant differentials:
-the endomorphism associated to `α` pulls the invariant differential back to `α` times itself.
-Its degree is `Complex.normSq α`. Thus the identification records the actual complex embedding
-of the endomorphism ring, rather than only its abstract ring isomorphism class.
+For any complex elliptic Weierstrass curve, its algebraic endomorphism ring is the multiplier ring
+of its period lattice. The identification is normalized by invariant differentials: the endomorphism
+associated to $`\alpha` pulls the invariant differential back to $`\alpha` times itself. Its degree
+is {forward_lean}`Complex.normSq α`. Thus the identification records the actual complex embedding of
+the endomorphism ring, rather than only its abstract ring isomorphism class.
 
-`WeierstrassCurve.periodLatticeEquivHom` extends `PeriodPair.leftOrderEquivHom` from lattice
-Weierstrass models to every Weierstrass model over `ℂ`. Its differential formula determines the
-equivalence uniquely, independently of the chosen period basis and change of variables.
+{forward}`WeierstrassCurve.periodLatticeEquivHom` extends {name}`PeriodPair.leftOrderEquivHom` from
+lattice Weierstrass models to every Weierstrass model over $`\mathbb{C}`. Its differential formula
+determines the equivalence uniquely, independently of the chosen period basis and change of
+variables.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VI.4, Theorem VI.4.1.
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, §II.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VI.4, Theorem VI.4.1.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, §II.1.
 -/
 
 public noncomputable section

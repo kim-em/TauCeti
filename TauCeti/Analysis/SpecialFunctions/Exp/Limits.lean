@@ -6,34 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of the real exponential
 
-Mathlib records `Real.tendsto_exp_nhds_zero_nhds_one : exp u → 1` as `u → 0`. This file adds
-the scaled form `c e^{a u} → c`, which is how a discount factor `K e^{-r τ}` approaches the
-undiscounted amount `K` as the time `τ` tends to `0`, and the first-order limit
-`(e^{a t} - 1) / t → a`, the difference quotient of `t ↦ e^{a t}` at zero, which identifies the
-generator of an exponentially rescaled semigroup. At infinity, it records that an exponentially
-decaying bound `c e^{-κ s}`, `κ > 0`, tends to zero as `s → ∞`. Consequently a two-term bound
-`C (e^{-c v / u} + e^{-c √v})` with `c > 0` is below any `ε > 0` once `v ≥ L u` for a large
-enough `L`, uniformly in `u` bounded below. With `u = log q` and `v = log x` this is the
-relative error in Linnik's range, small once `x ≥ q ^ L`.
+Mathlib records {name}`Real.tendsto_exp_nhds_zero_nhds_one` : $`\exp(u) \to 1` as $`u \to 0`. This
+file adds the scaled form $`c e^{a u} \to c`, which is how a discount factor $`K e^{-r \tau}`
+approaches the undiscounted amount $`K` as the time $`\tau` tends to $`0`, and the first-order limit
+$`(e^{a t} - 1) / t \to a`, the difference quotient of $`t \mapsto e^{a t}` at zero, which
+identifies the generator of an exponentially rescaled semigroup. At infinity, it records that an
+exponentially decaying bound $`c e^{-\kappa s}`, $`\kappa > 0`, tends to zero as $`s \to \infty`.
+Consequently a two-term bound $`C (e^{-c v / u} + e^{-c \sqrt{v}})` with $`c > 0` is below any
+$`\varepsilon > 0` once $`v \ge L u` for a large enough $`L`, uniformly in $`u` bounded below. With
+$`u = \log q` and $`v = \log x` this is the relative error in Linnik's range, small once
+$`x \ge q^L`.
 
 ## Main declarations
 
-* `Real.tendsto_mul_exp_mul_nhds_zero`: `c e^{a u} → c` as `u → 0`.
-* `Real.tendsto_exp_mul_abs_sub_nhds`: `e^{a |t - s|} → 1` as `t → s`.
-* `Real.le_of_forall_pos_le_exp_mul`: a bound `a ≤ e^{δ c} N` for all `δ > 0` gives `a ≤ N`.
-* `Real.tendsto_exp_mul_sub_one_div`: `(e^{a t} - 1) / t → a` as `t → 0`, `t ≠ 0`.
-* `Real.eventually_mul_lt_and_exp_mul_sub_one_lt`: near `0`, both `a x` and `e^{b x} - 1` are
-  smaller than a given `ε > 0`.
-* `Real.isBigO_exp_comp_sub_one`: if `f → 0` and `f = O(g)` along a filter, then
-  `e^f - 1 = O(g)`.
-* `Real.tendsto_const_mul_exp_neg_mul_atTop`: `c e^{-κ s} → 0` as `s → ∞`, for `κ > 0`.
-* `Real.tendsto_const_mul_exp_mul_atBot`: `c e^{κ s} → 0` as `s → -∞`, for `κ > 0`.
-* `Real.exists_mul_exp_neg_div_add_exp_neg_sqrt_le`: `C (e^{-c v / u} + e^{-c √v}) ≤ ε` once
-  `L u ≤ v`, uniformly in `u ≥ δ > 0`.
+* {forward}`Real.tendsto_mul_exp_mul_nhds_zero`: $`c e^{a u} \to c` as $`u \to 0`.
+* {forward}`Real.tendsto_exp_mul_abs_sub_nhds`: $`e^{a |t - s|} \to 1` as $`t \to s`.
+* {forward}`Real.le_of_forall_pos_le_exp_mul`: a bound $`a \le e^{\delta c} N` for all $`\delta > 0`
+  gives $`a \le N`.
+* {forward}`Real.tendsto_exp_mul_sub_one_div`: $`(e^{a t} - 1) / t \to a` as $`t \to 0`, $`t \ne 0`.
+* {forward}`Real.eventually_mul_lt_and_exp_mul_sub_one_lt`: near $`0`, both $`a x` and
+  $`e^{b x} - 1` are smaller than a given $`\varepsilon > 0`.
+* {forward}`Real.isBigO_exp_comp_sub_one`: if $`f \to 0` and $`f = O(g)` along a filter, then
+  $`e^f - 1 = O(g)`.
+* {forward}`Real.tendsto_const_mul_exp_neg_mul_atTop`: $`c e^{-\kappa s} \to 0` as $`s \to \infty`,
+  for $`\kappa > 0`.
+* {forward}`Real.tendsto_const_mul_exp_mul_atBot`: $`c e^{\kappa s} \to 0` as $`s \to -\infty`, for
+  $`\kappa > 0`.
+* {forward}`Real.exists_mul_exp_neg_div_add_exp_neg_sqrt_le`:
+  $`C (e^{-c v / u} + e^{-c \sqrt{v}}) \le \varepsilon` once $`L u \le v`, uniformly in
+  $`u \ge \delta > 0`.
 -/
 
 public section
@@ -43,35 +51,36 @@ open scoped Topology
 
 namespace Real
 
-/-- For all `c` and `a`, `c e^{a u}` tends to `c` as `u → 0`. -/
+/-- For all {lean}`c` and {lean}`a`, $`c e^{a u}` tends to {lean}`c` as $`u \to 0`. -/
 theorem tendsto_mul_exp_mul_nhds_zero (c a : ℝ) :
     Tendsto (fun u => c * exp (a * u)) (𝓝 0) (𝓝 c) := by
   have h : Continuous fun u => c * exp (a * u) := by fun_prop
   simpa using h.tendsto 0
 
-/-- The exponential comparison factor `exp (a * |t - s|)` tends to one as `t` tends to `s`. -/
+/-- The exponential comparison factor $`\exp (a \cdot |t - s|)` tends to one as $`t` tends to
+{lean}`s`. -/
 theorem tendsto_exp_mul_abs_sub_nhds (a s : ℝ) :
     Tendsto (fun t : ℝ ↦ exp (a * |t - s|)) (𝓝 s) (𝓝 1) := by
   have h : Continuous (fun t : ℝ ↦ exp (a * |t - s|)) := by fun_prop
   simpa only [sub_self, abs_zero, mul_zero, exp_zero] using h.tendsto s
 
-/-- If `a ≤ e^{δ c} N` for every `δ > 0`, then `a ≤ N`: the limit `δ → 0` that removes a damping
-factor such as a Gaussian `e^{δ (z - θ)²}` from a norm bound. -/
+/-- If $`a \le e^{\delta c} N` for every $`\delta > 0`, then $`a \le N`: the limit $`\delta \to 0`
+that removes a damping factor such as a Gaussian $`e^{\delta (z - \theta)^2}` from a norm bound. -/
 theorem le_of_forall_pos_le_exp_mul {a c N : ℝ} (h : ∀ δ > 0, a ≤ exp (δ * c) * N) : a ≤ N :=
   ge_of_tendsto
     ((tendsto_mul_exp_mul_nhds_zero N c).mono_left (nhdsWithin_le_nhds (s := Set.Ioi 0)))
     (eventually_nhdsWithin_of_forall fun δ hδ =>
       (h δ hδ).trans_eq (by rw [mul_comm N, mul_comm c]))
 
-/-- The difference quotient `(e^{a t} - 1) / t` of `t ↦ e^{a t}` at zero tends to `a` as
-`t → 0` with `t ≠ 0`. -/
+/-- The difference quotient $`(e^{a t} - 1) / t` of $`t \mapsto e^{a t}` at zero tends to {lean}`a`
+as $`t \to 0` with $`t \ne 0`. -/
 theorem tendsto_exp_mul_sub_one_div (a : ℝ) :
     Tendsto (fun t => (exp (a * t) - 1) / t) (𝓝[≠] 0) (𝓝 a) := by
   simpa [div_eq_inv_mul] using ((hasDerivAt_id (0 : ℝ)).const_mul a).exp.tendsto_slope_zero
 
-/-- For `ε > 0`, both `a x` and `e^{b x} - 1` are smaller than `ε` for `x` near `0`: the choice
-of a small parameter making a linear displacement bound and an exponential derivative bound
-smaller than `ε`. -/
+/-- For $`\varepsilon > 0`, both $`a x` and $`e^{b x} - 1` are smaller than {lean}`ε` for $`x` near
+$`0`: the choice of a small parameter making a linear displacement bound and an exponential
+derivative bound smaller than {lean}`ε`. -/
 theorem eventually_mul_lt_and_exp_mul_sub_one_lt (a b : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ x in 𝓝 0, a * x < ε ∧ exp (b * x) - 1 < ε :=
   (ContinuousAt.eventually_lt (f := fun x ↦ a * x) (by fun_prop) continuousAt_const
@@ -79,27 +88,30 @@ theorem eventually_mul_lt_and_exp_mul_sub_one_lt (a b : ℝ) {ε : ℝ} (hε : 0
     (ContinuousAt.eventually_lt (f := fun x ↦ exp (b * x) - 1) (by fun_prop) continuousAt_const
       (by simpa using hε))
 
-/-- If `f` tends to zero and `f = O(g)` along a filter, then `e^f - 1 = O(g)`: near zero,
-`e^u - 1 = O(u)` (`HasDerivAt.isBigO_sub` for `exp` at `0`). -/
+/-- If {lean}`f` tends to zero and $`f = O(g)` along a filter, then $`e^f - 1 = O(g)`: near zero,
+$`e^u - 1 = O(u)` ({name}`HasDerivAt.isBigO_sub` for {name}`exp` at $`0`). -/
 theorem isBigO_exp_comp_sub_one {α F : Type*} [Norm F] {l : Filter α} {f : α → ℝ} {g : α → F}
     (hf : Tendsto f l (𝓝 0)) (hfg : f =O[l] g) : (fun x ↦ exp (f x) - 1) =O[l] g := by
   have h := (hasDerivAt_exp 0).isBigO_sub.comp_tendsto hf
   simp only [Function.comp_def, exp_zero, sub_zero] at h
   exact h.trans hfg
 
-/-- An exponentially decaying bound `c e^{-κ s}` with `κ > 0` tends to zero as `s → ∞`. -/
+/-- An exponentially decaying bound $`c e^{-\kappa s}` with $`\kappa > 0` tends to zero as
+$`s \to \infty`. -/
 theorem tendsto_const_mul_exp_neg_mul_atTop (c : ℝ) {κ : ℝ} (hκ : 0 < κ) :
     Tendsto (fun s => c * exp (-(κ * s))) atTop (𝓝 0) := by
   simpa using (tendsto_exp_neg_atTop_nhds_zero.comp (tendsto_id.const_mul_atTop hκ)).const_mul c
 
-/-- An exponentially decaying bound `c e^{κ s}` with `κ > 0` tends to zero as `s → -∞`. -/
+/-- An exponentially decaying bound $`c e^{\kappa s}` with $`\kappa > 0` tends to zero as
+$`s \to -\infty`. -/
 theorem tendsto_const_mul_exp_mul_atBot (c : ℝ) {κ : ℝ} (hκ : 0 < κ) :
     Tendsto (fun s => c * exp (κ * s)) atBot (𝓝 0) := by
   simpa using (tendsto_exp_atBot.comp (tendsto_id.const_mul_atBot hκ)).const_mul c
 
-/-- For `c > 0`, the two-term decay `C (e^{-c v / u} + e^{-c √v})` is at most `ε > 0` once
-`L u ≤ v`, for one `L` that works for every `u ≥ δ > 0`. With `u = log q` and `v = log x`, this
-makes the relative error in Linnik's range small once `x ≥ q ^ L`, uniformly in the modulus `q`. -/
+/-- For $`c > 0`, the two-term decay $`C (e^{-c v / u} + e^{-c \sqrt{v}})` is at most
+$`\varepsilon > 0` once $`L u \le v`, for one $`L` that works for every $`u \ge \delta > 0`. With
+$`u = \log q` and $`v = \log x`, this makes the relative error in Linnik's range small once
+$`x \ge q^L`, uniformly in the modulus $`q`. -/
 theorem exists_mul_exp_neg_div_add_exp_neg_sqrt_le (C : ℝ) {c δ ε : ℝ} (hc : 0 < c)
     (hδ : 0 < δ) (hε : 0 < ε) :
     ∃ L, ∀ {u v : ℝ}, δ ≤ u → L * u ≤ v → C * (exp (-c * (v / u)) + exp (-c * √v)) ≤ ε := by

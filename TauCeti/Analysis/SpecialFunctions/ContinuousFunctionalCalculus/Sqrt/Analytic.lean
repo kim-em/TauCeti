@@ -8,54 +8,60 @@ module
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric
 public import TauCeti.Analysis.Normed.Algebra.SquareRoot
 public import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Sqrt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analyticity of the square root of strictly positive elements
 
-Let `A` be a Banach algebra over `ℝ` with an isometric continuous functional calculus for its
-self-adjoint elements, for instance a C⋆-algebra such as the bounded operators on a Hilbert space,
-or the real or complex square matrices with the operator norm of `EuclideanSpace`. This file proves
-that the positive square root `CFC.sqrt` is real analytic at every strictly positive element, and so
-is the inverse square root `a ↦ (√a)⁻¹`. Since the strictly positive elements need not form an open
-subset of `A` (in a complex C⋆-algebra they lie in the real subspace of self-adjoint elements),
-analyticity is stated within the set of nonnegative elements: near a strictly positive `a₀`, the
-square root agrees on nonnegative elements with a function analytic on a neighbourhood of `a₀`.
-Unlike `CFC.contDiffOn_sqrt`, which goes through the logarithm and needs the derivative of the
-exponential to be invertible at every self-adjoint element, this needs no hypothesis beyond the
-functional calculus.
+Let $`A` be a Banach algebra over $`\mathbb{R}` with an isometric continuous functional calculus for
+its self-adjoint elements, for instance a C⋆-algebra such as the bounded operators on a Hilbert
+space, or the real or complex square matrices with the operator norm of {name}`EuclideanSpace`. This
+file proves that the positive square root {name}`CFC.sqrt` is real analytic at every strictly
+positive element, and so is the inverse square root $`a \mapsto (\sqrt{a})^{-1}`. Since the strictly
+positive elements need not form an open subset of $`A` (in a complex C⋆-algebra they lie in the real
+subspace of self-adjoint elements), analyticity is stated within the set of nonnegative elements:
+near a strictly positive $`a_0`, the square root agrees on nonnegative elements with a function
+analytic on a neighbourhood of $`a_0`. Unlike
+{name (scope := "TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog")}`CFC.contDiffOn_sqrt`,
+which goes through the logarithm and needs the derivative of the exponential to be invertible at
+every self-adjoint element, this needs no hypothesis beyond the functional calculus.
 
 The local analytic function is a rescaled binomial series. The square root near the identity
-`TauCeti.sqrtNearOne` is analytic on the open unit ball about `1`, and on the nonnegative elements
-of this ball it is the positive square root (`CFC.sqrt_eq_sqrtNearOne`): for the function `f = id`
-on the spectrum of `a`, the binomial series of `f` converges in the Banach algebra of continuous
-functions on the spectrum to the real square root, and the continuous functional calculus, a
-continuous algebra homomorphism, carries it to the binomial series of `a`. A strictly positive
-`a₀` has its spectrum in `(0, ‖a₀‖]`, so `c • a₀` lies in the unit ball about `1` for
-`c = (‖a₀‖ + 1)⁻¹` (`IsStrictlyPositive.exists_norm_smul_sub_one_lt_one`), and so does `c • a` for
-every `a` near `a₀`. On these elements `√a = (√c)⁻¹ • sqrtNearOne (c • a)`
-(`CFC.sqrt_eq_inv_sqrt_smul_sqrtNearOne`). Different choices of `c` give the same function on
-nonnegative elements, since each of them computes the positive square root; this uniqueness is what
-glues the local power series into the single map `CFC.sqrt`.
+{name}`TauCeti.sqrtNearOne` is analytic on the open unit ball about $`1`, and on the nonnegative
+elements of this ball it is the positive square root ({forward}`CFC.sqrt_eq_sqrtNearOne`): for the
+function $`f = \operatorname{id}` on the spectrum of $`a`, the binomial series of $`f` converges in
+the Banach algebra of continuous functions on the spectrum to the real square root, and the
+continuous functional calculus, a continuous algebra homomorphism, carries it to the binomial series
+of $`a`. A strictly positive $`a_0` has its spectrum in $`(0, \|a_0\|]`, so $`c \cdot a_0` lies in
+the unit ball about $`1` for $`c = (\|a_0\| + 1)^{-1}`
+({forward}`IsStrictlyPositive.exists_norm_smul_sub_one_lt_one`), and so does $`c \cdot a` for every
+$`a` near $`a_0`. On these elements
+$`\sqrt{a} = (\sqrt{c})^{-1} \cdot \operatorname{sqrtNearOne}(c \cdot a)`
+({forward}`CFC.sqrt_eq_inv_sqrt_smul_sqrtNearOne`). Different choices of $`c` give the same function
+on nonnegative elements, since each of them computes the positive square root; this uniqueness is
+what glues the local power series into the single map {name}`CFC.sqrt`.
 
-Analyticity gives smoothness of every order, and with it smooth families `y ↦ √(f y)` of strictly
-positive elements, such as the square roots of the Gram operators of smooth frames of a vector
-bundle with a fibre metric. No eigenvectors are chosen, so no smooth eigenbasis is needed.
+Analyticity gives smoothness of every order, and with it smooth families $`y \mapsto \sqrt{f y}` of
+strictly positive elements, such as the square roots of the Gram operators of smooth frames of a
+vector bundle with a fibre metric. No eigenvectors are chosen, so no smooth eigenbasis is needed.
 
 ## Main statements
 
-* `CFC.sqrt_eq_sqrtNearOne`: on nonnegative elements at distance less than `1` from `1`, the
-  positive square root is the binomial series.
-* `CFC.analyticWithinAt_sqrt`, `CFC.analyticOn_sqrt`: the positive square root is analytic at
-  strictly positive elements.
-* `CFC.contDiffWithinAt_sqrt`: it is smooth there, of every order.
-* `CFC.analyticWithinAt_ringInverse_sqrt`, `CFC.analyticOn_ringInverse_sqrt`: the same for the
-  inverse square root.
-* `ContDiffWithinAt.cfcSqrt`, `ContDiffOn.cfcSqrt`, `ContDiff.cfcSqrt`: square roots of smooth
-  families of strictly positive elements are smooth.
+* {forward}`CFC.sqrt_eq_sqrtNearOne`: on nonnegative elements at distance less than $`1` from $`1`,
+  the positive square root is the binomial series.
+* {forward}`CFC.analyticWithinAt_sqrt`, {forward}`CFC.analyticOn_sqrt`: the positive square root is
+  analytic at strictly positive elements.
+* {forward}`CFC.contDiffWithinAt_sqrt`: it is smooth there, of every order.
+* {forward}`CFC.analyticWithinAt_ringInverse_sqrt`, {forward}`CFC.analyticOn_ringInverse_sqrt`: the
+  same for the inverse square root.
+* {forward}`ContDiffWithinAt.cfcSqrt`, {forward}`ContDiffOn.cfcSqrt`, {forward}`ContDiff.cfcSqrt`:
+  square roots of smooth families of strictly positive elements are smooth.
 
 ## References
 
-* N. J. Higham, *Functions of Matrices: Theory and Computation*, SIAM (2008), Chapter 6.
+* N. J. Higham, _Functions of Matrices: Theory and Computation_, SIAM (2008), Chapter 6.
 -/
 
 public section
@@ -69,9 +75,9 @@ variable {A : Type*} [NormedRing A] [StarRing A] [NormedAlgebra ℝ A]
   [PartialOrder A] [StarOrderedRing A]
   [IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
-/-- **The positive square root is the binomial series near the identity.** For a nonnegative
-element `a` with `‖a - 1‖ < 1`, the positive square root `CFC.sqrt a` is the sum
-`TauCeti.sqrtNearOne A a = ∑ₙ (1/2 choose n) (a - 1)ⁿ` of the binomial series. -/
+/-- *The positive square root is the binomial series near the identity.* For a nonnegative
+element {lean}`a` with $`\|a - 1\| < 1`, the positive square root {lean}`CFC.sqrt a` is the sum
+{lean}`TauCeti.sqrtNearOne A a` $`= \sum_n \binom{1/2}{n} (a - 1)^n` of the binomial series. -/
 theorem sqrt_eq_sqrtNearOne {a : A} (ha : 0 ≤ a) (h : ‖a - 1‖ < 1) :
     sqrt a = TauCeti.sqrtNearOne A a := by
   have hsa : IsSelfAdjoint a := ha.isSelfAdjoint
@@ -98,8 +104,9 @@ theorem sqrt_eq_sqrtNearOne {a : A} (ha : 0 ≤ a) (h : ‖a - 1‖ < 1) :
         rfl
     _ = TauCeti.sqrtNearOne A a := by rw [← hsq, φ.map_sqrtNearOne hf, hφf]
 
-/-- **The positive square root as a rescaled binomial series.** If `c > 0` and the nonnegative
-element `a` satisfies `‖c • a - 1‖ < 1`, then `√a = (√c)⁻¹ • ∑ₙ (1/2 choose n) (c • a - 1)ⁿ`. -/
+/-- *The positive square root as a rescaled binomial series.* If $`c > 0` and the nonnegative
+element {lean}`a` satisfies $`\|c \cdot a - 1\| < 1`, then
+$`\sqrt{a} = (\sqrt{c})^{-1} \cdot \sum_n \binom{1/2}{n} (c \cdot a - 1)^n`. -/
 theorem sqrt_eq_inv_sqrt_smul_sqrtNearOne {a : A} (ha : 0 ≤ a) {c : ℝ} (hc : 0 < c)
     (h : ‖c • a - 1‖ < 1) : sqrt a = (√c)⁻¹ • TauCeti.sqrtNearOne A (c • a) := by
   rw [← sqrt_eq_sqrtNearOne (CFC.smul_nonneg hc.le ha) h, sqrt_smul hc.le, smul_smul,
@@ -113,8 +120,8 @@ variable {A : Type*} [NormedRing A] [StarRing A] [NormedAlgebra ℝ A]
   [PartialOrder A] [StarOrderedRing A]
   [IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
-/-- A strictly positive element has a positive multiple at distance less than `1` from `1`. One
-can take the multiple `(‖a‖ + 1)⁻¹`, which puts the spectrum into `(0, 1)`. -/
+/-- A strictly positive element has a positive multiple at distance less than $`1` from $`1`. One
+can take the multiple $`(\|a\| + 1)^{-1}`, which puts the spectrum into $`(0, 1)`. -/
 theorem exists_norm_smul_sub_one_lt_one {a : A} (ha : IsStrictlyPositive a) :
     ∃ c : ℝ, 0 < c ∧ ‖c • a - 1‖ < 1 := by
   have hsa : IsSelfAdjoint a := ha.nonneg.isSelfAdjoint
@@ -142,9 +149,9 @@ variable {A : Type*} [NormedRing A] [StarRing A] [NormedAlgebra ℝ A] [Complete
   [PartialOrder A] [StarOrderedRing A]
   [IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
-/-- **The positive square root is analytic at strictly positive elements**, within the
-nonnegative elements: near a strictly positive `a`, it agrees on nonnegative elements with a
-function analytic on a neighbourhood of `a`. -/
+/-- *The positive square root is analytic at strictly positive elements*, within the
+nonnegative elements: near a strictly positive {lean}`a`, it agrees on nonnegative elements with a
+function analytic on a neighbourhood of {lean}`a`. -/
 theorem analyticWithinAt_sqrt {a : A} (ha : IsStrictlyPositive a) :
     AnalyticWithinAt ℝ sqrt {b : A | 0 ≤ b} a := by
   obtain ⟨c, hc, hca⟩ := ha.exists_norm_smul_sub_one_lt_one
@@ -161,25 +168,25 @@ theorem analyticWithinAt_sqrt {a : A} (ha : IsStrictlyPositive a) :
   filter_upwards [nhdsWithin_le_nhds hev, self_mem_nhdsWithin] with b hb hb0
   exact sqrt_eq_inv_sqrt_smul_sqrtNearOne hb0 hc hb
 
-/-- **The positive square root is analytic on the strictly positive elements.** -/
+/-- *The positive square root is analytic on the strictly positive elements.* -/
 theorem analyticOn_sqrt : AnalyticOn ℝ sqrt {a : A | IsStrictlyPositive a} :=
   fun _ ha ↦ (analyticWithinAt_sqrt ha).mono fun _ hb ↦ hb.nonneg
 
-/-- **The positive square root is smooth at strictly positive elements**, of every order, within
+/-- *The positive square root is smooth at strictly positive elements*, of every order, within
 the nonnegative elements. -/
 theorem contDiffWithinAt_sqrt {n : WithTop ℕ∞} {a : A} (ha : IsStrictlyPositive a) :
     ContDiffWithinAt ℝ n sqrt {b : A | 0 ≤ b} a :=
   (analyticWithinAt_sqrt ha).contDiffWithinAt
 
-/-- **The inverse square root is analytic at strictly positive elements**, within the nonnegative
-elements. By `CFC.sqrt_ringInverse` it is also the square root of the inverse. -/
+/-- *The inverse square root is analytic at strictly positive elements*, within the nonnegative
+elements. By {name}`CFC.sqrt_ringInverse` it is also the square root of the inverse. -/
 theorem analyticWithinAt_ringInverse_sqrt {a : A} (ha : IsStrictlyPositive a) :
     AnalyticWithinAt ℝ (fun b : A ↦ (sqrt b)⁻¹ʳ) {b : A | 0 ≤ b} a := by
   have hinv : AnalyticAt ℝ Ring.inverse (sqrt a) := by
     simpa using analyticAt_inverse (𝕜 := ℝ) (ha.sqrt a).isUnit.unit
   exact hinv.comp_analyticWithinAt (analyticWithinAt_sqrt ha)
 
-/-- **The inverse square root is analytic on the strictly positive elements.** -/
+/-- *The inverse square root is analytic on the strictly positive elements.* -/
 theorem analyticOn_ringInverse_sqrt :
     AnalyticOn ℝ (fun a : A ↦ (sqrt a)⁻¹ʳ) {a : A | IsStrictlyPositive a} :=
   fun _ ha ↦ (analyticWithinAt_ringInverse_sqrt ha).mono fun _ hb ↦ hb.nonneg
@@ -194,8 +201,9 @@ variable {A : Type*} [NormedRing A] [StarRing A] [NormedAlgebra ℝ A] [Complete
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {n : WithTop ℕ∞} {f : E → A} {s : Set E}
   {x : E}
 
-/-- The square roots of a family of elements, smooth within `s` at `x`, are smooth within `s` at
-`x` when `f x` is strictly positive and `f` is nonnegative near `x` in `s`. -/
+/-- The square roots of a family of elements, smooth within {lean}`s` at {lean}`x`, are smooth
+within {lean}`s` at {lean}`x` when {lean}`f x` is strictly positive and {lean}`f` is nonnegative
+near {lean}`x` in {lean}`s`. -/
 theorem ContDiffWithinAt.cfcSqrt (hf : ContDiffWithinAt ℝ n f s x)
     (hs : ∀ᶠ y in 𝓝[s] x, 0 ≤ f y) (hx : IsStrictlyPositive (f x)) :
     ContDiffWithinAt ℝ n (fun y ↦ CFC.sqrt (f y)) s x :=

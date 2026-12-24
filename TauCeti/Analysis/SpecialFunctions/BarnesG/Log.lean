@@ -12,30 +12,40 @@ import Mathlib.Analysis.Convex.Contractible
 import TauCeti.Analysis.Complex.BranchLogRoot
 import TauCeti.Analysis.Complex.ContinuousLog.Basic
 import TauCeti.Analysis.Complex.SlitPlane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The normalized holomorphic logarithm of the Barnes `G`-function
+# The normalized holomorphic logarithm of the Barnes $`G`-function
 
-`TauCeti.barnesG` has no zeros on the slit plane `ℂ ∖ (-∞, 0]`, which is simply connected, so it
-has a holomorphic logarithm there. `TauCeti.logBarnesG` is the one normalized by
-`logBarnesG 1 = 0`. It is the logarithm `Ln G` in which the asymptotic expansion of `G(z + 1)` on
-the slit plane is stated: it is real on the positive real axis, where it equals the real logarithm
-of `G`, and it satisfies the logarithmic form `Ln G(z + 1) = Ln Γ(z) + Ln G(z)` of the Gamma
-recurrence, with `TauCeti.logGamma` the normalized logarithm of Gamma. Its derivative is the
-logarithmic derivative of `G`, computed in `TauCeti.logDeriv_barnesG_add_one_of_ne_neg_succ`.
+{name}`TauCeti.barnesG` has no zeros on the slit plane $`\mathbb{C} \setminus (-\infty, 0]`, which
+is simply connected, so it has a holomorphic logarithm there. {forward}`TauCeti.logBarnesG` is the
+one normalized by {forward_lean (ns := TauCeti)}`logBarnesG 1 = 0`. It is the logarithm
+$`\operatorname{Ln} G` in which the asymptotic expansion of $`G(z + 1)` on the slit plane is stated:
+it is real on the positive real axis, where it equals the real logarithm of $`G`, and it satisfies
+the logarithmic form
+$`\operatorname{Ln} G(z + 1) = \operatorname{Ln} \Gamma(z) + \operatorname{Ln} G(z)` of the Gamma
+recurrence, with {name}`TauCeti.logGamma` the normalized logarithm of Gamma. Its derivative is the
+logarithmic derivative of $`G`, computed in {name}`TauCeti.logDeriv_barnesG_add_one_of_ne_neg_succ`.
 
-This is not the principal logarithm `Complex.log ∘ barnesG`: the values of `G` on the slit plane
-wind around `0`, so `Complex.log (barnesG z)` jumps across the negative real axis.
+This is not the principal logarithm {forward_lean (ns := TauCeti)}`Complex.log ∘ barnesG`: the
+values of $`G` on the slit plane wind around $`0`, so
+{forward_lean (ns := TauCeti)}`Complex.log (barnesG z)` jumps across the negative real axis.
 
 ## Main declarations
 
-* `TauCeti.logBarnesG`: the holomorphic logarithm of `barnesG` on `slitPlane` with value `0` at `1`.
-* `TauCeti.exp_logBarnesG`, `TauCeti.eqOn_logBarnesG`: it is a logarithm of `barnesG`, and the only
-  continuous one on `slitPlane` vanishing at `1`.
-* `TauCeti.logBarnesG_ofReal`: on `(0, ∞)` it is the real logarithm of `G`.
-* `TauCeti.logBarnesG_add_one`: `logBarnesG (z + 1) = logGamma z + logBarnesG z`.
-* `TauCeti.hasDerivAt_logBarnesG_add_one`: the derivative of `z ↦ logBarnesG (z + 1)` is
-  `log (2π) / 2 - 1 / 2 - z + z ψ(z + 1)`.
+* {forward}`TauCeti.logBarnesG`: the holomorphic logarithm of
+  {forward_lean (ns := TauCeti)}`barnesG` on {name}`Complex.slitPlane` with value $`0` at $`1`.
+* {forward}`TauCeti.exp_logBarnesG`, {forward}`TauCeti.eqOn_logBarnesG`: it is a logarithm of
+  {forward_lean (ns := TauCeti)}`barnesG`, and the only continuous one on {name}`Complex.slitPlane`
+  vanishing at $`1`.
+* {forward}`TauCeti.logBarnesG_ofReal`: on $`(0, \infty)` it is the real logarithm of $`G`.
+* {forward}`TauCeti.logBarnesG_add_one`:
+  {forward_lean (ns := TauCeti)}`logBarnesG (z + 1) = logGamma z + logBarnesG z`.
+* {forward}`TauCeti.hasDerivAt_logBarnesG_add_one`: the derivative of
+  {forward_lean (ns := TauCeti)}`fun z ↦ logBarnesG (z + 1)` is
+  $`\log (2\pi) / 2 - 1 / 2 - z + z \psi(z + 1)`.
 
 ## References
 
@@ -62,30 +72,30 @@ private theorem exists_normalized_logBarnesG :
   refine ⟨fun z => L z - L 1, hL.sub_const _, fun z hz => ?_, sub_self _⟩
   simpa [Complex.exp_sub, hone] using he hz
 
-/-- The holomorphic logarithm of the Barnes `G`-function on the slit plane, normalized by
-`logBarnesG 1 = 0`. Outside the slit plane its values are unspecified. -/
+/-- The holomorphic logarithm of the Barnes $`G`-function on the slit plane, normalized by
+{lean}`logBarnesG 1 = 0`. Outside the slit plane its values are unspecified. -/
 noncomputable def logBarnesG : ℂ → ℂ := Classical.choose exists_normalized_logBarnesG
 
-/-- The normalized logarithm of `G` is holomorphic on the slit plane. -/
+/-- The normalized logarithm of $`G` is holomorphic on the slit plane. -/
 theorem differentiableOn_logBarnesG : DifferentiableOn ℂ logBarnesG slitPlane :=
   (Classical.choose_spec exists_normalized_logBarnesG).1
 
-/-- Exponentiating the normalized logarithm recovers `G`. -/
+/-- Exponentiating the normalized logarithm recovers $`G`. -/
 @[simp]
 theorem exp_logBarnesG {z : ℂ} (hz : z ∈ slitPlane) :
     Complex.exp (logBarnesG z) = barnesG z :=
   (Classical.choose_spec exists_normalized_logBarnesG).2.1 hz
 
-/-- The normalization of the logarithm of `G`. -/
+/-- The normalization of the logarithm of $`G`. -/
 @[simp]
 theorem logBarnesG_one : logBarnesG 1 = 0 :=
   (Classical.choose_spec exists_normalized_logBarnesG).2.2
 
-/-- The normalized logarithm of `G` is analytic on the slit plane. -/
+/-- The normalized logarithm of $`G` is analytic on the slit plane. -/
 theorem analyticOnNhd_logBarnesG : AnalyticOnNhd ℂ logBarnesG slitPlane :=
   differentiableOn_logBarnesG.analyticOnNhd isOpen_slitPlane
 
-/-- A continuous logarithm of `G` on the slit plane vanishing at `1` is `logBarnesG`. -/
+/-- A continuous logarithm of $`G` on the slit plane vanishing at $`1` is {name}`logBarnesG`. -/
 theorem eqOn_logBarnesG {L : ℂ → ℂ} (hL : ContinuousOn L slitPlane)
     (he : ∀ z ∈ slitPlane, Complex.exp (L z) = barnesG z) (h1 : L 1 = 0) :
     EqOn L logBarnesG slitPlane := by
@@ -102,12 +112,12 @@ theorem eqOn_logBarnesG {L : ℂ → ℂ} (hL : ContinuousOn L slitPlane)
     ⟨z, hz, rfl⟩ ⟨1, one_mem_slitPlane, rfl⟩
   simpa [h1, sub_eq_zero] using h
 
-/-- The real part of the normalized logarithm of `G` is the logarithm of `‖G‖`. -/
+/-- The real part of the normalized logarithm of $`G` is the logarithm of $`\|G\|`. -/
 theorem logBarnesG_re {z : ℂ} (hz : z ∈ slitPlane) :
     (logBarnesG z).re = Real.log ‖barnesG z‖ := by
   rw [← exp_logBarnesG hz, Complex.norm_exp, Real.log_exp]
 
-/-- On the positive real axis the normalized logarithm of `G` is the real logarithm of `G`. -/
+/-- On the positive real axis the normalized logarithm of $`G` is the real logarithm of $`G`. -/
 @[simp]
 theorem logBarnesG_ofReal {x : ℝ} (hx : 0 < x) :
     logBarnesG x = (Real.log (barnesG x).re : ℂ) := by
@@ -130,8 +140,9 @@ theorem logBarnesG_ofReal {x : ℝ} (hx : 0 < x) :
   have hd1 : d 1 = 0 := by simp [d, barnesG_one]
   exact sub_eq_zero.mp (hd.trans hd1)
 
-/-- The logarithmic form of the Gamma recurrence: `Ln G(z + 1) = Ln Γ(z) + Ln G(z)` on the slit
-plane, for the normalized logarithms of `G` and of `Γ`. -/
+/-- The logarithmic form of the Gamma recurrence:
+$`\operatorname{Ln} G(z + 1) = \operatorname{Ln} \Gamma(z) + \operatorname{Ln} G(z)` on the slit
+plane, for the normalized logarithms of $`G` and of $`\Gamma`. -/
 theorem logBarnesG_add_one {z : ℂ} (hz : z ∈ slitPlane) :
     logBarnesG (z + 1) = logGamma z + logBarnesG z := by
   have hadd {w : ℂ} (hw : w ∈ slitPlane) : w + 1 ∈ slitPlane := by
@@ -153,15 +164,15 @@ theorem logBarnesG_add_one {z : ℂ} (hz : z ∈ slitPlane) :
   rw [add_comm (logGamma z)]
   exact sub_eq_iff_eq_add.mp (eqOn_logBarnesG hL he h1 hz)
 
-/-- The derivative of the normalized logarithm of `G` is the logarithmic derivative of `G`. -/
+/-- The derivative of the normalized logarithm of $`G` is the logarithmic derivative of $`G`. -/
 theorem hasDerivAt_logBarnesG {z : ℂ} (hz : z ∈ slitPlane) :
     HasDerivAt logBarnesG (logDeriv barnesG z) z := by
   have h := deriv_eq_logDeriv_of_eqOn_exp_comp isOpen_slitPlane differentiableOn_logBarnesG
     (fun _ hw => exp_logBarnesG hw) hz
   exact h ▸ (differentiableOn_logBarnesG.differentiableAt (isOpen_slitPlane.mem_nhds hz)).hasDerivAt
 
-/-- The derivative of `z ↦ Ln G(z + 1)` on the slit plane is
-`log (2π) / 2 - 1 / 2 - z + z ψ(z + 1)`. -/
+/-- The derivative of $`z \mapsto \operatorname{Ln} G(z + 1)` on the slit plane is
+$`\log (2\pi) / 2 - 1 / 2 - z + z \psi(z + 1)`. -/
 theorem hasDerivAt_logBarnesG_add_one {z : ℂ} (hz : z ∈ slitPlane) :
     HasDerivAt (fun w ↦ logBarnesG (w + 1))
       ((Real.log (2 * Real.pi) : ℂ) / 2 - 1 / 2 - z + z * Complex.digamma (z + 1)) z := by

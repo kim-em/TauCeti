@@ -7,30 +7,35 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.ArithmeticGeometricMean
 import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic bounds for the arithmetic-geometric mean
 
-One arithmetic-geometric mean step bounds the new gap by the square of the old gap,
-divided by eight times the smaller input. For `0 < y ≤ x`, iterating this estimate
-gives the bound
-`(agmSequences x y n).2 - (agmSequences x y n).1 ≤
-  8 * y * ((x - y) / (8 * y)) ^ (2 ^ (n + 1))`.
-This upper bound decays to zero only when `x < 9 * y`, equivalently
-`(x - y) / (8 * y) < 1`. Mathlib's `NNReal.agmSequences` has its zeroth term
-already one step after the input pair.
+One arithmetic-geometric mean step bounds the new gap by the square of the old gap, divided by eight
+times the smaller input. For $`0 < y \le x`, iterating this estimate gives the bound
+{forward_lean (ns := NNReal)}`(agmSequences x y n).2 - (agmSequences x y n).1 ≤ 8 * y * ((x - y) / (8 * y)) ^ (2 ^ (n + 1))`.
+This upper bound decays to zero only when $`x < 9 \cdot y`, equivalently
+$`(x - y) / (8 \cdot y) < 1`. Mathlib's {name}`NNReal.agmSequences` has its zeroth term already one
+step after the input pair.
 
 We also show that the weighted differences of squares of the two means tend to zero.
 This controls the remainder in the AGM series for the second-kind elliptic integral.
 
-The quadratic estimate follows `Carlson.agmSeq_gap_succ` from Bastiaan J Braams'
-`lean-codes`, adapted to Mathlib's existing AGM sequences and their indexing.
+The quadratic estimate follows the source's lemma on the AGM gap at the successor step from Bastiaan
+J Braams' [lean-codes](https://github.com/bjbraams/lean-codes), adapted to Mathlib's existing AGM
+sequences and their indexing.
 
 ## References
 
-* J. M. Borwein and P. B. Borwein, *Pi and the AGM*, Wiley, 1987, Chapters 1–2.
-* Bastiaan J Braams, `Carlson/Elliptic/AGMSecondKind.lean` in `lean-codes`:
-  <https://github.com/bjbraams/lean-codes/blob/2b8cba1/Carlson/Elliptic/AGMSecondKind.lean>.
+* J. M. Borwein and P. B. Borwein, _Pi and the AGM_, Wiley, 1987, Chapters 1–2.
+* Bastiaan J Braams, [Carlson/Elliptic/AGMSecondKind.lean][AGMSecondKind] in
+  [lean-codes](https://github.com/bjbraams/lean-codes):
+  {url}`https://github.com/bjbraams/lean-codes/blob/2b8cba1/Carlson/Elliptic/AGMSecondKind.lean`.
+
+[AGMSecondKind]: https://github.com/bjbraams/lean-codes/blob/2b8cba1d020196cf18664614e15fb24dce0876e1/Carlson/Elliptic/AGMSecondKind.lean
 -/
 
 public section
@@ -71,10 +76,10 @@ theorem half_add_sub_sqrt_mul_le {a b : ℝ≥0} (hb : 0 < b) (hba : b ≤ a) :
     coe_pow, NNReal.coe_sub hba]
   exact Real.half_add_sub_sqrt_mul_le (by exact_mod_cast hb) (by exact_mod_cast hba)
 
-/-- For `0 < y ≤ x`, the gap between the arithmetic and geometric AGM sequences is
-at most `8 * y * ((x - y) / (8 * y)) ^ (2 ^ (n + 1))`. This upper bound decays to
-zero only when `x < 9 * y`, equivalently `(x - y) / (8 * y) < 1`.
-The index `0` already includes one AGM step. -/
+/-- For $`0 < y \le x`, the gap between the arithmetic and geometric AGM sequences is
+at most $`8 \cdot y \cdot ((x - y) / (8 \cdot y))^{2^{n + 1}}`. This upper bound decays to
+zero only when $`x < 9 \cdot y`, equivalently $`(x - y) / (8 \cdot y) < 1`.
+The index $`0` already includes one AGM step. -/
 theorem agmSequences_snd_sub_fst_le {x y : ℝ≥0} (hy : 0 < y) (hxy : y ≤ x) (n : ℕ) :
     (agmSequences x y n).2 - (agmSequences x y n).1 ≤
       8 * y * ((x - y) / (8 * y)) ^ (2 ^ (n + 1)) := by
@@ -126,8 +131,8 @@ theorem agmSequences_succ_snd_sq_sub_fst_sq (x y : ℝ≥0) (n : ℕ) :
   ring
 
 /-- The weighted difference of squares decays geometrically:
-`2ⁿ⁺¹ (aₙ₊₁² - gₙ₊₁²) ≤ dist x y ² / 8 · (1/2)ⁿ`, where
-`(gₙ₊₁, aₙ₊₁) = agmSequences x y (n + 1)`. -/
+$`2^{n+1} (a_{n+1}^2 - g_{n+1}^2) \le \operatorname{dist}(x, y)^2 / 8 \cdot (1/2)^n`, where
+$`(g_{n+1}, a_{n+1}) = \operatorname{agmSequences}(x, y, n + 1)`. -/
 theorem two_pow_mul_agmSequences_snd_sq_sub_fst_sq_le (x y : ℝ≥0) (n : ℕ) :
     (2 : ℝ) ^ (n + 1) * (((agmSequences x y (n + 1)).2 : ℝ) ^ 2 -
         ((agmSequences x y (n + 1)).1 : ℝ) ^ 2) ≤
@@ -146,7 +151,7 @@ theorem two_pow_mul_agmSequences_snd_sq_sub_fst_sq_le (x y : ℝ≥0) (n : ℕ) 
       ring
 
 /-- The differences of squares of the AGM means tend to zero even after multiplication
-by `2ⁿ`. This controls remainders in second-kind elliptic integral evaluation. -/
+by $`2^n`. This controls remainders in second-kind elliptic integral evaluation. -/
 theorem tendsto_two_pow_mul_agmSequences_snd_sq_sub_fst_sq (x y : ℝ≥0) :
     Filter.Tendsto (fun n ↦ (2 : ℝ) ^ n *
       (((agmSequences x y n).2 : ℝ) ^ 2 - ((agmSequences x y n).1 : ℝ) ^ 2))

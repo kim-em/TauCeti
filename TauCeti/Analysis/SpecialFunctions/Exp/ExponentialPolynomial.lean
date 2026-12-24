@@ -18,59 +18,69 @@ import Mathlib.Algebra.Polynomial.Roots
 import TauCeti.Algebra.Polynomial.Derivative
 import TauCeti.Analysis.Calculus.LocalExtr.Rolle
 import TauCeti.LinearAlgebra.Vandermonde
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zeros of exponential polynomials
 
-A real *exponential polynomial* is a function `f(x) = ∑ₖ pₖ(x) exp(γₖ x)` with real polynomials
-`pₖ` and real exponents `γₖ`, indexed by a finite set. If the index set is nonempty, the
-exponents are pairwise distinct and the `pₖ` are nonzero, then `f` has fewer than
-`∑ₖ (deg pₖ + 1)` real zeros (`TauCeti.card_lt_of_sum_eval_mul_exp_eq_zero`); in particular its
-zero set is finite. Nonemptiness is needed: the empty sum vanishes everywhere.
-For a single term this is the bound on the number of roots of a polynomial.
+A real _exponential polynomial_ is a function $`f(x) = \sum_k p_k(x) \exp(\gamma_k x)` with real
+polynomials $`p_k` and real exponents $`\gamma_k`, indexed by a finite set. If the index set is
+nonempty, the exponents are pairwise distinct and the $`p_k` are nonzero, then $`f` has fewer than
+$`\sum_k (\deg p_k + 1)` real zeros ({forward}`TauCeti.card_lt_of_sum_eval_mul_exp_eq_zero`); in
+particular its zero set is finite. Nonemptiness is needed: the empty sum vanishes everywhere. For a
+single term this is the bound on the number of roots of a polynomial.
 
-This zero estimate is used in Schneider's proof of the Gelfond–Schneider theorem for real
-numbers: an auxiliary function `∑ᵢⱼ aᵢⱼ zⁱ exp(j z log α)` cannot vanish at more real points
-than the number of its coefficients.
+This zero estimate is used in Schneider's proof of the Gelfond–Schneider theorem for real numbers:
+an auxiliary function $`\sum_{i,j} a_{ij} z^i \exp(j z \log \alpha)` cannot vanish at more real
+points than the number of its coefficients.
 
-Over the complex numbers, an *exponential sum* `E(z) = ∑ᵢ cᵢ exp(ρᵢ z)` with constant
-coefficients has derivatives `E⁽ᵏ⁾(z) = ∑ᵢ cᵢ ρᵢᵏ exp(ρᵢ z)`. If the frequencies `ρᵢ` are pairwise
-distinct and the coefficients are not all zero, then at every point `z₀` one of the first `N`
-derivatives is nonzero, `N` being the number of terms, because the Vandermonde matrix of the
-`ρᵢ` is invertible. So `E` vanishes to order less than `N` everywhere; in particular `E` is not
-identically zero. This bounds the order of the first nonvanishing derivative of Gelfond's
-auxiliary function `∑ₐ,ᵦ ηₐᵦ exp((a + bβ) λ z)` in his proof of the Gelfond–Schneider theorem.
+Over the complex numbers, an _exponential sum_ $`E(z) = \sum_i c_i \exp(\rho_i z)` with constant
+coefficients has derivatives $`E^{(k)}(z) = \sum_i c_i \rho_i^k \exp(\rho_i z)`. If the frequencies
+$`\rho_i` are pairwise distinct and the coefficients are not all zero, then at every point $`z_0`
+one of the first $`N` derivatives is nonzero, $`N` being the number of terms, because the
+Vandermonde matrix of the $`\rho_i` is invertible. So $`E` vanishes to order less than $`N`
+everywhere; in particular $`E` is not identically zero. This bounds the order of the first
+nonvanishing derivative of Gelfond's auxiliary function
+$`\sum_{a,b} \eta_{ab} \exp((a + b\beta) \lambda z)` in his proof of the Gelfond–Schneider theorem.
 
 ## Main results
 
-* `Finset.hasDerivAt_sum_eval_mul_exp`: the derivative of `∑ₖ pₖ(x) exp(γₖ x)` is again an
-  exponential polynomial, `∑ₖ (pₖ' + γₖ pₖ)(x) exp(γₖ x)`.
-* `Finset.sum_mul_exp_sub_mul`, `Finset.sum_mul_cexp_sub_mul`: shifting every exponent of a real
-  or complex sum `∑ₖ aₖ exp(γₖ x)` by `-c` multiplies it by `exp(-c x)`.
-* `TauCeti.card_lt_of_sum_eval_mul_exp_eq_zero`: for a nonempty finite index set, pairwise
-  distinct exponents `γₖ` and nonzero `pₖ`, a finite set of zeros of `∑ₖ pₖ(x) exp(γₖ x)` has
-  fewer than `∑ₖ (deg pₖ + 1)` points.
-* `TauCeti.finite_setOf_sum_eval_mul_exp_eq_zero`: under the same hypotheses, the zero set of
-  such a function is finite.
-* `Finset.iteratedDeriv_sum_mul_cexp`: the iterated derivatives of a complex exponential sum.
-* `TauCeti.exists_lt_card_iteratedDeriv_sum_mul_cexp_ne_zero`: with pairwise distinct frequencies
-  and coefficients not all zero, one of the first `N` derivatives of `∑ᵢ cᵢ exp(ρᵢ z)` is nonzero
-  at every point.
-* `TauCeti.analyticOrderAt_sum_mul_cexp_lt_card`: under the same hypotheses, the order of
-  vanishing of `∑ᵢ cᵢ exp(ρᵢ z)` at every point is less than the number `N` of terms.
-* `Finset.iteratedDeriv_sum_eval_mul_cexp`: the `n`-th derivative of a complex exponential
-  polynomial `∑ₖ pₖ(z) exp(γₖ z)` applies `r ↦ r' + γₖ r` `n` times to each `pₖ`.
-* `TauCeti.eq_zero_of_sum_eval_mul_cexp_eq_zero_of_injOn`,
-  `TauCeti.eq_zero_of_sum_eval_mul_cexp_eq_zero`: complex exponential polynomials with pairwise
-  distinct frequencies are linearly independent over `ℂ[X]`.
+* {forward}`Finset.hasDerivAt_sum_eval_mul_exp`: the derivative of $`\sum_k p_k(x) \exp(\gamma_k x)`
+  is again an exponential polynomial, $`\sum_k (p_k' + \gamma_k p_k)(x) \exp(\gamma_k x)`.
+* {forward}`Finset.sum_mul_exp_sub_mul`, {forward}`Finset.sum_mul_cexp_sub_mul`: shifting every
+  exponent of a real or complex sum $`\sum_k a_k \exp(\gamma_k x)` by $`-c` multiplies it by
+  $`\exp(-c x)`.
+* {forward}`TauCeti.card_lt_of_sum_eval_mul_exp_eq_zero`: for a nonempty finite index set, pairwise
+  distinct exponents $`\gamma_k` and nonzero $`p_k`, a finite set of zeros of
+  $`\sum_k p_k(x) \exp(\gamma_k x)` has fewer than $`\sum_k (\deg p_k + 1)` points.
+* {forward}`TauCeti.finite_setOf_sum_eval_mul_exp_eq_zero`: under the same hypotheses, the zero set
+  of such a function is finite.
+* {forward}`Finset.iteratedDeriv_sum_mul_cexp`: the iterated derivatives of a complex exponential
+  sum.
+* {forward}`TauCeti.exists_lt_card_iteratedDeriv_sum_mul_cexp_ne_zero`: with pairwise distinct
+  frequencies and coefficients not all zero, one of the first $`N` derivatives of
+  $`\sum_i c_i \exp(\rho_i z)` is nonzero at every point.
+* {forward}`TauCeti.analyticOrderAt_sum_mul_cexp_lt_card`: under the same hypotheses, the order of
+  vanishing of $`\sum_i c_i \exp(\rho_i z)` at every point is less than the number $`N` of terms.
+* {forward}`Finset.iteratedDeriv_sum_eval_mul_cexp`: the $`n`-th derivative of a complex exponential
+  polynomial $`\sum_k p_k(z) \exp(\gamma_k z)` applies $`r \mapsto r' + \gamma_k r` $`n` times to
+  each $`p_k`.
+* {forward}`TauCeti.eq_zero_of_sum_eval_mul_cexp_eq_zero_of_injOn`,
+  {forward}`TauCeti.eq_zero_of_sum_eval_mul_cexp_eq_zero`: complex exponential polynomials with
+  pairwise distinct frequencies are linearly independent over $`\mathbb{C}[X]`.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), ch. 4, §4.4, Lemma 4.23.
-* M. Karatarakis and F. Wiedijk, *A formalization of the Gelfond–Schneider theorem*,
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), ch. 4, §4.4, Lemma 4.23.
+* M. Karatarakis and F. Wiedijk, _A formalization of the Gelfond–Schneider theorem_,
   arXiv:2603.24823 (2026), §3.
-* M. Karatarakis, formalization of Baker's theorem (`mkaratarakis/mathlib4`, branch `baker`,
-  commit `1d51891b5b`, `Mathlib/NumberTheory/Transcendental/Baker/ExpIndep.lean`, Apache 2.0).
+* M. Karatarakis, formalization of Baker's theorem
+  ([mkaratarakis/mathlib4](https://github.com/mkaratarakis/mathlib4), branch
+  [baker](https://github.com/mkaratarakis/mathlib4/tree/baker), [commit 1d51891b5b](https://github.com/mkaratarakis/mathlib4/commit/1d51891b5b),
+  [Mathlib/NumberTheory/Transcendental/Baker/ExpIndep.lean](https://github.com/mkaratarakis/mathlib4/blob/1d51891b5b/Mathlib/NumberTheory/Transcendental/Baker/ExpIndep.lean),
+  Apache 2.0).
 -/
 
 public section
@@ -79,7 +89,8 @@ open Finset Polynomial
 
 namespace Finset
 
-/-- The derivative of `∑ₖ pₖ(x) exp(γₖ x)` is `∑ₖ (pₖ' + γₖ pₖ)(x) exp(γₖ x)`. -/
+/-- The derivative of $`\sum_k p_k(x) \exp(\gamma_k x)` is
+$`\sum_k (p_k' + \gamma_k p_k)(x) \exp(\gamma_k x)`. -/
 theorem hasDerivAt_sum_eval_mul_exp {ι : Type*} (s : Finset ι) (γ : ι → ℝ)
     (p : ι → ℝ[X]) (x : ℝ) :
     HasDerivAt (fun x ↦ ∑ i ∈ s, (p i).eval x * Real.exp (γ i * x))
@@ -89,7 +100,8 @@ theorem hasDerivAt_sum_eval_mul_exp {ι : Type*} (s : Finset ι) (γ : ι → �
   simp only [eval_add, eval_mul, eval_C, mul_one]
   ring
 
-/-- Shifting every exponent of `∑ₖ aₖ exp(γₖ x)` by `-c` multiplies it by `exp(-c x)`. -/
+/-- Shifting every exponent of $`\sum_k a_k \exp(\gamma_k x)` by $`-c` multiplies it by
+$`\exp(-c x)`. -/
 theorem sum_mul_exp_sub_mul {ι : Type*} (s : Finset ι) (γ a : ι → ℝ) (c x : ℝ) :
     ∑ i ∈ s, a i * Real.exp ((γ i - c) * x) =
       Real.exp (-(c * x)) * ∑ i ∈ s, a i * Real.exp (γ i * x) := by
@@ -103,10 +115,10 @@ end Finset
 
 namespace TauCeti
 
-/-- **Zero estimate for real exponential polynomials** (Evertse, Lemma 4.23). Let `s` be a
-nonempty finite index set, `γ` exponents that are pairwise distinct on `s`, and `p` nonzero real
-polynomials. Then every finite set `Z` of zeros of `x ↦ ∑ₖ pₖ(x) exp(γₖ x)` has fewer than
-`∑ₖ (deg pₖ + 1)` points. -/
+/-- *Zero estimate for real exponential polynomials* (Evertse, Lemma 4.23). Let {lean}`s` be a
+nonempty finite index set, {lean}`γ` exponents that are pairwise distinct on {lean}`s`, and
+{lean}`p` nonzero real polynomials. Then every finite set {lean}`Z` of zeros of
+$`x \mapsto \sum_k p_k(x) \exp(\gamma_k x)` has fewer than $`\sum_k (\deg p_k + 1)` points. -/
 theorem card_lt_of_sum_eval_mul_exp_eq_zero {ι : Type*} {s : Finset ι} (hs : s.Nonempty)
     {γ : ι → ℝ} (hγ : Set.InjOn γ s) {p : ι → ℝ[X]} (hp : ∀ i ∈ s, p i ≠ 0) {Z : Finset ℝ}
     (hZ : ∀ x ∈ Z, ∑ i ∈ s, (p i).eval x * Real.exp (γ i * x) = 0) :
@@ -160,9 +172,9 @@ theorem card_lt_of_sum_eval_mul_exp_eq_zero {ι : Type*} {s : Finset ι} (hs : s
     rw [sum_cons]
     omega
 
-/-- The zero set of a real exponential polynomial `x ↦ ∑ₖ pₖ(x) exp(γₖ x)`, with nonzero
-polynomials `pₖ` and exponents `γₖ` pairwise distinct on a nonempty finite index set, is
-finite. -/
+/-- The zero set of a real exponential polynomial $`x \mapsto \sum_k p_k(x) \exp(\gamma_k x)`, with
+nonzero polynomials $`p_k` and exponents $`\gamma_k` pairwise distinct on a nonempty finite index
+set, is finite. -/
 theorem finite_setOf_sum_eval_mul_exp_eq_zero {ι : Type*} {s : Finset ι} (hs : s.Nonempty)
     {γ : ι → ℝ} (hγ : Set.InjOn γ s) {p : ι → ℝ[X]} (hp : ∀ i ∈ s, p i ≠ 0) :
     {x : ℝ | ∑ i ∈ s, (p i).eval x * Real.exp (γ i * x) = 0}.Finite := by
@@ -176,7 +188,9 @@ end TauCeti
 
 namespace Finset
 
-/-- The `k`-th derivative of the exponential sum `∑ᵢ cᵢ exp(ρᵢ z)` is `∑ᵢ cᵢ ρᵢᵏ exp(ρᵢ z)`. -/
+/-- The {lean}`k`-th derivative of the exponential sum $`\sum_i c_i \exp(\rho_i z)` is
+$`\sum_i c_i \rho_i^k \exp(\rho_i z)`.
+-/
 @[simp]
 theorem iteratedDeriv_sum_mul_cexp {ι : Type*} (s : Finset ι) (c ρ : ι → ℂ) (k : ℕ) :
     iteratedDeriv k (fun z ↦ ∑ i ∈ s, c i * Complex.exp (ρ i * z)) =
@@ -190,9 +204,10 @@ end Finset
 
 namespace TauCeti
 
-/-- Let the frequencies `ρ` be pairwise distinct on a finite set `s` of indices, and let the
-coefficients `c` be nonzero somewhere on `s`. Then at every point `z₀` one of the first `#s`
-derivatives of `z ↦ ∑ i ∈ s, c i * exp (ρ i * z)` is nonzero. -/
+/-- Let the frequencies {lean}`ρ` be pairwise distinct on a finite set {lean}`s` of indices, and let
+the coefficients {lean}`c` be nonzero somewhere on {lean}`s`. Then at every point {lean}`z₀` one of
+the first {lean}`#s` derivatives of {lean}`fun z ↦ ∑ i ∈ s, c i * Complex.exp (ρ i * z)` is nonzero.
+-/
 theorem exists_lt_card_iteratedDeriv_sum_mul_cexp_ne_zero {ι : Type*} {s : Finset ι}
     {ρ : ι → ℂ} (hρ : Set.InjOn ρ s) {c : ι → ℂ} (hc : ∃ i ∈ s, c i ≠ 0) (z₀ : ℂ) :
     ∃ k < #s, iteratedDeriv k (fun z ↦ ∑ i ∈ s, c i * Complex.exp (ρ i * z)) z₀ ≠ 0 := by
@@ -204,10 +219,10 @@ theorem exists_lt_card_iteratedDeriv_sum_mul_cexp_ne_zero {ι : Type*} {s : Fins
   convert hne using 2 with i
   ring
 
-/-- Let the frequencies `ρ` be pairwise distinct on a finite set `s` of indices, and let the
-coefficients `c` be nonzero somewhere on `s`. Then the exponential sum
-`z ↦ ∑ i ∈ s, c i * exp (ρ i * z)` vanishes to order less than `#s` at every point. In particular
-it is not identically zero. -/
+/-- Let the frequencies {lean}`ρ` be pairwise distinct on a finite set {lean}`s` of indices, and let
+the coefficients {lean}`c` be nonzero somewhere on {lean}`s`. Then the exponential sum
+{lean}`fun z ↦ ∑ i ∈ s, c i * Complex.exp (ρ i * z)` vanishes to order less than {lean}`#s` at every
+point. In particular it is not identically zero. -/
 theorem analyticOrderAt_sum_mul_cexp_lt_card {ι : Type*} {s : Finset ι} {ρ : ι → ℂ}
     (hρ : Set.InjOn ρ s) {c : ι → ℂ} (hc : ∃ i ∈ s, c i ≠ 0) (z₀ : ℂ) :
     analyticOrderAt (fun z ↦ ∑ i ∈ s, c i * Complex.exp (ρ i * z)) z₀ < #s := by
@@ -222,7 +237,8 @@ end TauCeti
 
 namespace Finset
 
-/-- The derivative of `∑ₖ pₖ(z) exp(γₖ z)` is `∑ₖ (pₖ' + γₖ pₖ)(z) exp(γₖ z)`. -/
+/-- The derivative of $`\sum_k p_k(z) \exp(\gamma_k z)` is
+$`\sum_k (p_k' + \gamma_k p_k)(z) \exp(\gamma_k z)`. -/
 theorem hasDerivAt_sum_eval_mul_cexp {ι : Type*} (s : Finset ι) (γ : ι → ℂ)
     (p : ι → ℂ[X]) (z : ℂ) :
     HasDerivAt (fun z ↦ ∑ i ∈ s, (p i).eval z * Complex.exp (γ i * z))
@@ -232,7 +248,8 @@ theorem hasDerivAt_sum_eval_mul_cexp {ι : Type*} (s : Finset ι) (γ : ι → �
   simp only [eval_add, eval_mul, eval_C, mul_one]
   ring
 
-/-- Shifting every exponent of `∑ₖ aₖ exp(γₖ z)` by `-c` multiplies it by `exp(-c z)`. -/
+/-- Shifting every exponent of $`\sum_k a_k \exp(\gamma_k z)` by $`-c` multiplies it by
+$`\exp(-c z)`. -/
 theorem sum_mul_cexp_sub_mul {ι : Type*} (s : Finset ι) (γ a : ι → ℂ) (c z : ℂ) :
     ∑ i ∈ s, a i * Complex.exp ((γ i - c) * z) =
       Complex.exp (-(c * z)) * ∑ i ∈ s, a i * Complex.exp (γ i * z) := by
@@ -242,8 +259,8 @@ theorem sum_mul_cexp_sub_mul {ι : Type*} (s : Finset ι) (γ a : ι → ℂ) (c
   congr 2
   ring
 
-/-- Iterated differentiation of `∑ₖ pₖ(z) exp(γₖ z)` applies `r ↦ r' + γₖ r` to each coefficient
-polynomial `pₖ`. -/
+/-- Iterated differentiation of $`\sum_k p_k(z) \exp(\gamma_k z)` applies
+$`r \mapsto r' + \gamma_k r` to each coefficient polynomial $`p_k`. -/
 @[simp]
 theorem iteratedDeriv_sum_eval_mul_cexp {ι : Type*} (s : Finset ι) (γ : ι → ℂ)
     (p : ι → ℂ[X]) (n : ℕ) :
@@ -261,9 +278,9 @@ end Finset
 
 namespace TauCeti
 
-/-- **Linear independence of univariate complex exponential polynomials** for frequencies
-injective on `s`: if `∑ i ∈ s, (p i)(z) exp(γ i * z) = 0` for every `z : ℂ`, then every
-coefficient polynomial `p i` on `s` is zero. -/
+/-- *Linear independence of univariate complex exponential polynomials* for frequencies injective on
+{lean}`s`: if $`\sum_{i \in s} p(i)(z) \exp(\gamma(i) z) = 0` for every $`z : \mathbb{C}`, then
+every coefficient polynomial {lean}`p i` on {lean}`s` is zero. -/
 theorem eq_zero_of_sum_eval_mul_cexp_eq_zero_of_injOn {ι : Type*} {s : Finset ι}
     {γ : ι → ℂ} (hγ : Set.InjOn γ s) {p : ι → ℂ[X]}
     (h : ∀ z : ℂ, ∑ i ∈ s, (p i).eval z * Complex.exp (γ i * z) = 0) :
@@ -305,15 +322,16 @@ theorem eq_zero_of_sum_eval_mul_cexp_eq_zero_of_injOn {ι : Type*} {s : Finset �
       exact hz
     exact (forall_mem_cons _ _).2 ⟨hpa, ht⟩
 
-/-- **Linear independence of univariate complex exponential polynomials**: if
-`∑ c ∈ s, (p c)(z) exp(c z) = 0` for every `z : ℂ`, then `p c = 0` for all `c ∈ s`. -/
+/-- *Linear independence of univariate complex exponential polynomials*: if
+$`\sum_{c \in s} p(c)(z) \exp(c z) = 0` for every $`z : \mathbb{C}`, then {lean}`p c = 0` for all
+$`c \in s`. -/
 theorem eq_zero_of_sum_eval_mul_cexp_eq_zero {s : Finset ℂ} {p : ℂ → ℂ[X]}
     (h : ∀ z : ℂ, ∑ c ∈ s, (p c).eval z * Complex.exp (c * z) = 0) :
     ∀ c ∈ s, p c = 0 :=
   eq_zero_of_sum_eval_mul_cexp_eq_zero_of_injOn (fun _ _ _ _ ↦ id) h
 
-/-- A complex exponential polynomial with pairwise distinct frequencies on `s` vanishes everywhere
-if and only if all of its coefficient polynomials on `s` vanish. -/
+/-- A complex exponential polynomial with pairwise distinct frequencies on {lean}`s` vanishes
+everywhere if and only if all of its coefficient polynomials on {lean}`s` vanish. -/
 theorem sum_eval_mul_cexp_eq_zero_iff_of_injOn {ι : Type*} {s : Finset ι} {γ : ι → ℂ}
     (hγ : Set.InjOn γ s) {p : ι → ℂ[X]} :
     (∀ z : ℂ, ∑ i ∈ s, (p i).eval z * Complex.exp (γ i * z) = 0) ↔
@@ -329,7 +347,7 @@ theorem sum_eval_mul_cexp_eq_zero_iff {s : Finset ℂ} {p : ℂ → ℂ[X]} :
   sum_eval_mul_cexp_eq_zero_iff_of_injOn (fun _ _ _ _ ↦ id)
 
 /-- Uniqueness of polynomial coefficients in a univariate complex exponential polynomial expansion
-with pairwise distinct frequencies on `s`. -/
+with pairwise distinct frequencies on {lean}`s`. -/
 theorem sum_eval_mul_cexp_eq_iff_of_injOn {ι : Type*} {s : Finset ι} {γ : ι → ℂ}
     (hγ : Set.InjOn γ s) {p q : ι → ℂ[X]} :
     (∀ z : ℂ, ∑ i ∈ s, (p i).eval z * Complex.exp (γ i * z) =

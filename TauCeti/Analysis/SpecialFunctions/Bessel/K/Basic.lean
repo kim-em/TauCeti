@@ -13,67 +13,77 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Reciprocal.Reflection
 import TauCeti.Analysis.SpecialFunctions.Pow.TwoDivPi
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.DivSinPi
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.TwoMulIntMulPi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The modified Bessel function `K_ν` of a complex argument
+# The modified Bessel function $`K_{\nu}` of a complex argument
 
-For a complex order `ν` that is not an integer, the modified Bessel function of the second kind
+For a complex order $`\nu` that is not an integer, the modified Bessel function of the second kind
 (Macdonald's function) is
 
-`K_ν(z) = ½π (I_{−ν}(z) − I_ν(z)) / sin νπ`          (DLMF 10.27.4),
+$`K_{\nu}(z) = \tfrac{1}{2}\pi (I_{-\nu}(z) - I_{\nu}(z)) / \sin \nu\pi`          (DLMF 10.27.4),
 
-and, for `z ≠ 0`, at an integer order `n` it is
+and, for $`z \ne 0`, at an integer order $`n` it is
 
-`K_n(z) = ½ (−1)^{n−1} (∂_ν I_ν(z)|_{ν=n} + ∂_ν I_ν(z)|_{ν=−n})`          (DLMF 10.27.5),
+$`K_n(z) = \tfrac{1}{2} (-1)^{n-1} (\partial_{\nu} I_{\nu}(z)|_{\nu=n} + \partial_{\nu} I_{\nu}(z)|_{\nu=-n})`
+(DLMF 10.27.5),
 
-with the principal power in `Complex.besselI`. The Lean definition uses totalized `deriv`: at
-`z = 0`, `deriv` in the order returns `0` everywhere, including its default value at `ν = 0`,
-where `I_ν(0)` is discontinuous. Thus `K_n(0) = 0`. As for `Complex.besselY`, the two cases glue
-together: for `z ≠ 0`, the numerator `I_{−ν}(z) − I_ν(z)` vanishes at each integer `n`, and
-`sin νπ` has a simple zero there. The integer value of `K_ν(z)` is `π/2` times the ratio of their
-slopes, giving the holomorphic extension with value 10.27.5. Thus `ν ↦ K_ν(z)` is entire.
-For `z ≠ 0`, the product identity `I_ν K_{ν+1} + I_{ν+1} K_ν = 1/z` extends from noninteger to
-integer orders by continuity. At `z = 0`, `K_ν(0) = 0` is checked separately, as is the product
-identity with the totalized value `1/0 = 0`.
+with the principal power in {name}`Complex.besselI`. The Lean definition uses totalized
+{name}`deriv`: at $`z = 0`, {name}`deriv` in the order returns $`0` everywhere, including its
+default value at $`\nu = 0`, where $`I_{\nu}(0)` is discontinuous. Thus $`K_n(0) = 0`. As for
+{name}`Complex.besselY`, the two cases glue together: for $`z \ne 0`, the numerator
+$`I_{-\nu}(z) - I_{\nu}(z)` vanishes at each integer $`n`, and $`\sin \nu\pi` has a simple zero
+there. The integer value of $`K_{\nu}(z)` is $`\pi/2` times the ratio of their slopes, giving the
+holomorphic extension with value 10.27.5. Thus $`\nu \mapsto K_{\nu}(z)` is entire. For $`z \ne 0`,
+the product identity $`I_{\nu} K_{\nu+1} + I_{\nu+1} K_{\nu} = 1/z` extends from noninteger to
+integer orders by continuity. At $`z = 0`, $`K_{\nu}(0) = 0` is checked separately, as is the
+product identity with the totalized value $`1/0 = 0`.
 
 ## Main definitions
 
-* `Complex.besselK`: the modified Bessel function `K_ν(z)`.
+* {forward}`Complex.besselK`: the modified Bessel function $`K_{\nu}(z)`.
 
 ## Main results
 
-* `Complex.besselK_eq_div_sin`, `Complex.besselK_intCast`: the values 10.27.4 off the integers
-  and 10.27.5 at the integers.
-* `Complex.besselK_neg`: `K_{−ν} = K_ν` (DLMF 10.27.3).
-* `Complex.besselK_zero_right`: `K_ν(0) = 0`, a junk value.
-* `Complex.differentiable_besselK_left`: for every `z`, `ν ↦ K_ν(z)` is entire.
-* `Complex.besselI_mul_besselI_neg_sub_one_sub`,
-  `Complex.besselI_mul_deriv_besselI_neg_sub`: the Wronskian
-  `𝒲{I_ν, I_{−ν}} = I_ν I′_{−ν} − I′_ν I_{−ν} = −2 sin(νπ)/(πz)` (DLMF 10.28.1), in the cross
-  product form `I_ν I_{−ν−1} − I_{ν+1} I_{−ν}` for every `z`, and on the slit plane.
-* `Complex.besselI_mul_besselK_add`: `I_ν K_{ν+1} + I_{ν+1} K_ν = 1/z` (DLMF 10.28.2), for every
-  order and argument.
-* `Complex.besselK_one_half`: `K_{1/2}(z) = (π/(2z))^{1/2} e^{−z}` off the negative real axis
-  (DLMF 10.39.2).
+* {forward}`Complex.besselK_eq_div_sin`, {forward}`Complex.besselK_intCast`: the values 10.27.4 off
+  the integers and 10.27.5 at the integers.
+* {forward}`Complex.besselK_neg`: $`K_{-\nu} = K_{\nu}` (DLMF 10.27.3).
+* {forward}`Complex.besselK_zero_right`: $`K_{\nu}(0) = 0`, a junk value.
+* {forward}`Complex.differentiable_besselK_left`: for every $`z`, $`\nu \mapsto K_{\nu}(z)` is
+  entire.
+* {forward}`Complex.besselI_mul_besselI_neg_sub_one_sub`,
+  {forward}`Complex.besselI_mul_deriv_besselI_neg_sub`: the Wronskian
+  $`\mathscr{W}\{I_{\nu}, I_{-\nu}\} = I_{\nu} I'_{-\nu} - I'_{\nu} I_{-\nu} = -2 \sin(\nu\pi)/(\pi z)`
+  (DLMF 10.28.1), in the cross product form $`I_{\nu} I_{-\nu-1} - I_{\nu+1} I_{-\nu}` for every
+  $`z`, and on the slit plane.
+* {forward}`Complex.besselI_mul_besselK_add`: $`I_{\nu} K_{\nu+1} + I_{\nu+1} K_{\nu} = 1/z` (DLMF
+  10.28.2), for every order and argument.
+* {forward}`Complex.besselK_one_half`: $`K_{1/2}(z) = (\pi/(2z))^{1/2} e^{-z}` off the negative real
+  axis (DLMF 10.39.2).
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, §§10.27, 10.28 and 10.39,
-  <https://dlmf.nist.gov/10.27>.
+* _NIST Digital Library of Mathematical Functions_, §§10.27, 10.28 and 10.39,
+  {url}`https://dlmf.nist.gov/10.27`.
 * N. M. Temme, *Special Functions: An Introduction to the Classical Functions of Mathematical
   Physics*, Wiley, 1996, (9.25)–(9.31), pp. 232–233.
-* N. N. Lebedev, *Special Functions and Their Applications*, Dover, 1972, (5.7.1)–(5.7.5),
+* N. N. Lebedev, _Special Functions and Their Applications_, Dover, 1972, (5.7.1)–(5.7.5),
   pp. 108–109.
-* G. E. Andrews, R. Askey and R. Roy, *Special Functions*, Cambridge University Press, 1999,
+* G. E. Andrews, R. Askey and R. Roy, _Special Functions_, Cambridge University Press, 1999,
   (4.12.1)–(4.12.3), pp. 222–223.
 
-The statements follow B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/Bessel/Basic/SecondKind.lean` (`besselK_eq_dslope`, `wronskian_besselI_neg`,
-`besselK_mul_besselI_succ_add`, `besselK_neg`); the removable singularities at the integers are
-handled by `Complex.differentiable_of_eq_div_sin`, shared with Tau Ceti's `Complex.besselY`. The
-constancy argument for the product of regularized `₀F₁` series in
-`besselI_mul_besselI_neg_sub_one_sub` follows B. Braams'
-`Complex.regularizedHGFun_zero_singleton_mul_sub_mul`.
+The statements follow B. Braams, lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`), file
+DLMF/Bessel/Basic/SecondKind.lean (its lemmas writing $`K_{\mu}(z)` as a ratio of slopes near an
+integer, giving the Wronskian of $`I_{\nu}` and $`I_{-\nu}`, and proving
+$`K_{\nu}(z) I_{\nu+1}(z) + K_{\nu+1}(z) I_{\nu}(z) = 1/z`, and
+{forward (full := Complex.besselK_neg)}`besselK_neg`); the removable
+singularities at the integers are handled by {name}`Complex.differentiable_of_eq_div_sin`, shared
+with Tau Ceti's {name}`Complex.besselY`. The constancy argument for the product of regularized
+$`{}_0F_1` series in
+{forward (full := Complex.besselI_mul_besselI_neg_sub_one_sub)}`besselI_mul_besselI_neg_sub_one_sub`
+follows B. Braams' {name}`Complex.regularizedHGFun_zero_singleton_mul_sub_mul`.
 -/
 
 public section
@@ -86,32 +96,36 @@ open scoped Real Topology
 namespace Complex
 
 open scoped Classical in
-/-- The modified Bessel function `K_ν(z)`: DLMF 10.27.4 off the integers, and DLMF 10.27.5,
-`K_n = ½ (−1)^{n−1} (∂_ν I_ν|_{ν=n} + ∂_ν I_ν|_{ν=−n})`, at an integer order `n`, with `(−1)^{n−1}`
-written `−cos(nπ)`. This is the classical formula for `z ≠ 0`; at `z = 0`, totalized `deriv`
-gives `K_n(0) = 0`, even though the order derivative of `I_ν(0)` does not exist at `ν = 0`. -/
+/-- The modified Bessel function $`K_{\nu}(z)`: DLMF 10.27.4 off the integers, and DLMF 10.27.5,
+$`K_n = \tfrac{1}{2} (-1)^{n-1} (\partial_{\nu} I_{\nu}|_{\nu=n} + \partial_{\nu} I_{\nu}|_{\nu=-n})`,
+at an integer order $`n`, with $`(-1)^{n-1}` written $`-\cos(n\pi)`. This is the classical formula
+for $`z \ne 0`; at $`z = 0`, totalized {name}`deriv` gives $`K_n(0) = 0`, even though the order
+derivative of $`I_{\nu}(0)` does not exist at $`\nu = 0`. -/
 @[pp_nodot]
 def besselK (ν z : ℂ) : ℂ :=
   if ∃ n : ℤ, (n : ℂ) = ν then
     -cos (ν * π) / 2 * (deriv (fun μ => besselI μ z) ν + deriv (fun μ => besselI μ z) (-ν))
   else (π : ℂ) / 2 * (besselI (-ν) z - besselI ν z) / sin (ν * π)
 
-/-- Off the integers, `K_ν(z) = ½π (I_{−ν}(z) − I_ν(z)) / sin νπ` (DLMF 10.27.4). -/
+/-- Off the integers, $`K_{\nu}(z) = \tfrac{1}{2}\pi (I_{-\nu}(z) - I_{\nu}(z)) / \sin \nu\pi` (DLMF
+10.27.4). -/
 theorem besselK_eq_div_sin {ν : ℂ} (hν : ∀ n : ℤ, ν ≠ n) (z : ℂ) :
     besselK ν z = π / 2 * (besselI (-ν) z - besselI ν z) / sin (ν * π) := by
   rw [besselK, ite_eq_right]
   rintro ⟨n, rfl⟩
   exact hν n rfl
 
-/-- At an integer order, `K_n(z) = ½ (−1)^{n−1} (∂_ν I_ν(z)|_{ν=n} + ∂_ν I_ν(z)|_{ν=−n})`
-(DLMF 10.27.5 for `z ≠ 0`). The identity holds for all `z` with Lean’s totalized `deriv`; at
-`z = 0` the derivatives and `K_n(0)` are `0`. -/
+/-- At an integer order,
+$`K_n(z) = \tfrac{1}{2} (-1)^{n-1} (\partial_{\nu} I_{\nu}(z)|_{\nu=n} + \partial_{\nu} I_{\nu}(z)|_{\nu=-n})`
+(DLMF 10.27.5 for $`z \ne 0`). The identity holds for all {lean}`z` with Lean’s totalized
+{name}`deriv`; at $`z = 0` the derivatives and $`K_n(0)` are $`0`. -/
 theorem besselK_intCast (n : ℤ) (z : ℂ) :
     besselK n z = -(-1) ^ n / 2 *
       (deriv (fun μ => besselI μ z) n + deriv (fun μ => besselI μ z) (-n)) := by
   rw [besselK, ite_eq_left ⟨n, rfl⟩, cos_int_mul_pi]
 
-/-- `K_ν` is even in the order: `K_{−ν}(z) = K_ν(z)` (DLMF 10.27.3), for every `ν` and `z`. -/
+/-- $`K_{\nu}` is even in the order: $`K_{-\nu}(z) = K_{\nu}(z)` (DLMF 10.27.3), for every {lean}`ν`
+and {lean}`z`. -/
 @[simp]
 theorem besselK_neg (ν z : ℂ) : besselK (-ν) z = besselK ν z := by
   have hiff : (∃ n : ℤ, (n : ℂ) = -ν) ↔ ∃ n : ℤ, (n : ℂ) = ν :=
@@ -122,8 +136,8 @@ theorem besselK_neg (ν z : ℂ) : besselK (-ν) z = besselK ν z := by
   · simp [besselK, hiff, h]
     ring
 
-/-- At `z = 0`, `K_ν(0) = 0` for every order: a junk value, since `K_ν` has a singularity at
-`0` (DLMF 10.30.2–10.30.3). -/
+/-- At $`z = 0`, $`K_{\nu}(0) = 0` for every order: a junk value, since $`K_{\nu}` has a singularity
+at $`0` (DLMF 10.30.2–10.30.3). -/
 @[simp]
 theorem besselK_zero_right (ν : ℂ) : besselK ν 0 = 0 := by
   by_cases h : ∃ n : ℤ, (n : ℂ) = ν
@@ -131,9 +145,9 @@ theorem besselK_zero_right (ν : ℂ) : besselK ν 0 = 0 := by
   · have hν : ν ≠ 0 := fun h0 => h ⟨0, by rw [h0, Int.cast_zero]⟩
     simp [besselK, h, hν]
 
-/-- `K_ν(z)` is an entire function of the order `ν`: for `z ≠ 0`, the quotient DLMF 10.27.4 has
-removable singularities at the integers, where its values are DLMF 10.27.5; at `z = 0` it is
-the junk value `0`. -/
+/-- $`K_{\nu}(z)` is an entire function of the order $`\nu`: for $`z \ne 0`, the quotient DLMF
+10.27.4 has removable singularities at the integers, where its values are DLMF 10.27.5; at $`z = 0`
+it is the junk value $`0`. -/
 theorem differentiable_besselK_left (z : ℂ) : Differentiable ℂ fun ν => besselK ν z := by
   rcases eq_or_ne z 0 with rfl | hz
   · simp only [besselK_zero_right]
@@ -153,9 +167,9 @@ theorem differentiable_besselK_left (z : ℂ) : Differentiable ℂ fun ν => bes
 
 /-! ### Wronskians -/
 
-/-- The Wronskian of `I_ν` and `I_{−ν}` (DLMF 10.28.1) in cross-product form:
-`I_ν(z) I_{−ν−1}(z) − I_{ν+1}(z) I_{−ν}(z) = −2 sin(νπ)/(πz)`, for every `ν` and `z`; at `z = 0`
-both sides vanish. -/
+/-- The Wronskian of $`I_{\nu}` and $`I_{-\nu}` (DLMF 10.28.1) in cross-product form:
+$`I_{\nu}(z) I_{-\nu-1}(z) - I_{\nu+1}(z) I_{-\nu}(z) = -2 \sin(\nu\pi)/(\pi z)`, for every
+{lean}`ν` and {lean}`z`; at $`z = 0` both sides vanish. -/
 theorem besselI_mul_besselI_neg_sub_one_sub (ν z : ℂ) :
     besselI ν z * besselI (-ν - 1) z - besselI (ν + 1) z * besselI (-ν) z =
       -2 * sin (ν * π) / (π * z) := by
@@ -207,7 +221,8 @@ theorem besselI_mul_besselI_neg_sub_one_sub (ν z : ℂ) :
     _ = 2 / z * ((Gamma (ν + 1))⁻¹ * (Gamma (-ν))⁻¹) := by rw [hS]
     _ = _ := by rw [hΓ]; field_simp
 
-/-- **DLMF 10.28.1**, the Wronskian `𝒲{I_ν, I_{−ν}} = I_ν I′_{−ν} − I′_ν I_{−ν} = −2 sin(νπ)/(πz)`
+/-- *DLMF 10.28.1*, the Wronskian
+$`\mathscr{W}\{I_{\nu}, I_{-\nu}\} = I_{\nu} I'_{-\nu} - I'_{\nu} I_{-\nu} = -2 \sin(\nu\pi)/(\pi z)`
 on the slit plane. -/
 theorem besselI_mul_deriv_besselI_neg_sub (ν : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     besselI ν z * deriv (besselI (-ν)) z - deriv (besselI ν) z * besselI (-ν) z =
@@ -216,8 +231,8 @@ theorem besselI_mul_deriv_besselI_neg_sub (ν : ℂ) {z : ℂ} (hz : z ∈ slitP
     ← besselI_mul_besselI_neg_sub_one_sub ν z]
   ring
 
-/-- **DLMF 10.28.2**: `I_ν(z) K_{ν+1}(z) + I_{ν+1}(z) K_ν(z) = 1/z`, for every order `ν` and every
-`z`; at `z = 0` both sides vanish. -/
+/-- *DLMF 10.28.2*: $`I_{\nu}(z) K_{\nu+1}(z) + I_{\nu+1}(z) K_{\nu}(z) = 1/z`, for every order
+{lean}`ν` and every {lean}`z`; at $`z = 0` both sides vanish. -/
 theorem besselI_mul_besselK_add (ν z : ℂ) :
     besselI ν z * besselK (ν + 1) z + besselI (ν + 1) z * besselK ν z = 1 / z := by
   rcases eq_or_ne z 0 with rfl | hz
@@ -243,10 +258,10 @@ theorem besselI_mul_besselK_add (ν z : ℂ) :
   field_simp at hW ⊢
   linear_combination (-1 : ℂ) * hW
 
-/-! ### The order `1/2` -/
+/-! ### The order $`1/2` -/
 
-/-- Off the negative real axis, `K_{1/2}(z) = (π/(2z))^{1/2} e^{−z}` with the principal power
-(DLMF 10.39.2); at `z = 0` both sides are `0`. -/
+/-- Off the negative real axis, $`K_{1/2}(z) = (\pi/(2z))^{1/2} e^{-z}` with the principal power
+(DLMF 10.39.2); at $`z = 0` both sides are $`0`. -/
 theorem besselK_one_half {z : ℂ} (hz : z.arg ≠ π) :
     besselK (1 / 2) z = (π / (2 * z)) ^ (1 / 2 : ℂ) * exp (-z) := by
   have hsin : sin (1 / 2 * π) = 1 := by

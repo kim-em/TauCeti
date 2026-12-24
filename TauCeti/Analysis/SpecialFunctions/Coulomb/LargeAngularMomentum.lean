@@ -9,37 +9,43 @@ public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import TauCeti.Analysis.SpecialFunctions.Coulomb.RegularSolution
 import Mathlib.Analysis.SpecialFunctions.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The regular Coulomb function for large `ℓ`
+# The regular Coulomb function for large $`\mathcal{l}`
 
-For real `ε` and `r`, the regular Coulomb function `f(ε, ℓ; r) = r^{ℓ+1} ∑_k α_k r^k`
-(`TauCeti.coulombEnergyF`, DLMF 33.19.1) is asymptotic to its leading term as `ℓ → ∞`
-(DLMF 33.18.1):
+For real $`\varepsilon` and $`r`, the regular Coulomb function
+$`f(\varepsilon, \ell; r) = r^{\ell+1} \sum_k \alpha_k r^k` ({name}`TauCeti.coulombEnergyF`, DLMF
+33.19.1) is asymptotic to its leading term as $`\mathcal{l} \to \infty` (DLMF 33.18.1):
 
-`f(ε, ℓ; r) ∼ (2r)^{ℓ+1}/(2ℓ + 1)!`.
+$`f(\varepsilon, \ell; r) \sim (2r)^{\ell+1}/(2\ell + 1)!`.
 
-The proof is a bound on the coefficients that is uniform in `ℓ`. With `c = 2 + |ε|`, the recurrence
-`(k + 2)(k + 2ℓ + 3) α_{k+2} + 2 α_{k+1} + ε α_k = 0` gives `|α_k| ≤ α₀ c^k/k!` by induction, and
-then `|α_{k+1}| ≤ α₀ c^{k+1}/(k! (ℓ + 1))`, so that the terms after the first sum to at most
-`α₀ |r|^{ℓ+1} c|r| e^{c|r|}/(ℓ + 1)`.
+The proof is a bound on the coefficients that is uniform in $`\mathcal{l}`. With
+$`c = 2 + |\varepsilon|`, the recurrence
+$`(k + 2)(k + 2\mathcal{l} + 3) \alpha_{k+2} + 2 \alpha_{k+1} + \varepsilon \alpha_k = 0` gives
+$`|\alpha_k| \le \alpha_0 c^k/k!` by induction, and then
+$`|\alpha_{k+1}| \le \alpha_0 c^{k+1}/(k! (\mathcal{l} + 1))`, so that the terms after the first sum
+to at most $`\alpha_0 |r|^{\mathcal{l}+1} c|r| e^{c|r|}/(\mathcal{l} + 1)`.
 
 ## Main results
 
-* `TauCeti.abs_coulombEnergyF_sub_le`: for all `ε`, `ℓ` and `r`,
-  `|f(ε, ℓ; r) - (2r)^{ℓ+1}/(2ℓ + 1)!| ≤ (2|r|)^{ℓ+1}/(2ℓ + 1)! · c|r| e^{c|r|}/(ℓ + 1)` with
-  `c = 2 + |ε|`.
-* `TauCeti.isEquivalent_coulombEnergyF_atTop`: `f(ε, ℓ; r) ∼ (2r)^{ℓ+1}/(2ℓ + 1)!` as `ℓ → ∞`.
+* {forward}`TauCeti.abs_coulombEnergyF_sub_le`: for all $`\varepsilon`, $`\mathcal{l}` and $`r`,
+  $`|f(\varepsilon, \ell; r) - (2r)^{\ell+1}/(2\ell + 1)!| \le (2|r|)^{\ell+1}/(2\ell + 1)! \cdot c|r| e^{c|r|}/(\ell + 1)`
+  with $`c = 2 + |\varepsilon|`.
+* {forward}`TauCeti.isEquivalent_coulombEnergyF_atTop`:
+  $`f(\varepsilon, \ell; r) \sim (2r)^{\ell+1}/(2\ell + 1)!` as $`\mathcal{l} \to \infty`.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§33.18](https://dlmf.nist.gov/33.18),
+* _NIST Digital Library of Mathematical Functions_, [§33.18](https://dlmf.nist.gov/33.18),
   33.18.1.
 
-The coefficient bound and the asymptotic form are adapted from B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>), file `DLMF/Coulomb/Energy/Recurrence.lean`
-(`abs_coulombAlpha_succ_le`, `norm_coulombEnergyF_div_sub_one_le`,
-`coulombEnergyF_isEquivalent_atTop`).
+The coefficient bound and the asymptotic form are adapted from B. Braams,
+[lean-DLMF](https://github.com/bjbraams/lean-DLMF) ({url}`https://github.com/bjbraams/lean-DLMF`),
+file DLMF/Coulomb/Energy/Recurrence.lean (the source's coefficient bound lemma, the source's
+relative-error bound lemma, the source's asymptotic-equivalence lemma).
 -/
 
 public section
@@ -51,9 +57,9 @@ open scoped Nat Topology
 
 namespace TauCeti
 
-/-- One step of the recurrence of the coefficients: bounds `|α_k| k! ≤ A c^k` and
-`|α_{k+1}| (k + 1)! ≤ A c^{k+1}` with `c = 2 + |ε|` give
-`|α_{k+2}| (k + 1)! (k + 2ℓ + 3) ≤ A c^{k+2}`. -/
+/-- One step of the recurrence of the coefficients: bounds $`|\alpha_k| k! \le A c^k` and
+$`|\alpha_{k+1}| (k + 1)! \le A c^{k+1}` with $`c = 2 + |\varepsilon|` give
+$`|\alpha_{k+2}| (k + 1)! (k + 2\mathcal{l} + 3) \le A c^{k+2}`. -/
 private theorem abs_coulombEnergyCoeff_add_two_mul_le {ε A : ℝ} {ℓ k : ℕ}
     (h₀ : |coulombEnergyCoeff ε ℓ k| * k ! ≤ A * (2 + |ε|) ^ k)
     (h₁ : |coulombEnergyCoeff ε ℓ (k + 1)| * (k + 1)! ≤ A * (2 + |ε|) ^ (k + 1)) :
@@ -91,20 +97,20 @@ private theorem abs_coulombEnergyCoeff_add_two_mul_le {ε A : ℝ} {ℓ k : ℕ}
     _ ≤ A * (2 + |ε|) ^ k * ((k + 2) * (2 + |ε|) ^ 2) := by gcongr
     _ = (k + 2) * (A * (2 + |ε|) ^ (k + 2)) := by ring
 
-/-- `α₀ > 0`. -/
+/-- $`\alpha_0 > 0`. -/
 private theorem coulombEnergyCoeff_zero_pos (ε : ℝ) (ℓ : ℕ) : 0 < coulombEnergyCoeff ε ℓ 0 := by
   rw [coulombEnergyCoeff_zero]
   positivity
 
-/-- `|α₁| (ℓ + 1) = α₀`. -/
+/-- $`|\alpha_1| (\mathcal{l} + 1) = \alpha_0`. -/
 private theorem abs_coulombEnergyCoeff_one_mul (ε : ℝ) (ℓ : ℕ) :
     |coulombEnergyCoeff ε ℓ 1| * ((ℓ : ℝ) + 1) = coulombEnergyCoeff ε ℓ 0 := by
   have hℓ : (0 : ℝ) < (ℓ : ℝ) + 1 := by positivity
   rw [← abs_of_pos hℓ, ← abs_mul, mul_comm,
     coulombEnergyCoeff_one_mul, abs_neg, abs_of_pos (coulombEnergyCoeff_zero_pos ε ℓ)]
 
-/-- `|α_{k+1}| ≤ α₀ (2 + |ε|)^{k+1}/(k! (ℓ + 1))`: the factor `1/(ℓ + 1)` is explicit,
-with the dependence on `ε` and `k` retained. -/
+/-- $`|\alpha_{k+1}| \le \alpha_0 (2 + |\varepsilon|)^{k+1}/(k! (\mathcal{l} + 1))`: the factor
+$`1/(\mathcal{l} + 1)` is explicit, with the dependence on {lean}`ε` and {lean}`k` retained. -/
 private theorem abs_coulombEnergyCoeff_succ_mul_le (ε : ℝ) (ℓ k : ℕ) :
     |coulombEnergyCoeff ε ℓ (k + 1)| * k ! * (ℓ + 1) ≤
       coulombEnergyCoeff ε ℓ 0 * (2 + |ε|) ^ (k + 1) := by
@@ -119,8 +125,9 @@ private theorem abs_coulombEnergyCoeff_succ_mul_le (ε : ℝ) (ℓ k : ℕ) :
     exact mul_le_mul_of_nonneg_left
       (by linarith [Nat.cast_nonneg (α := ℝ) ℓ, Nat.cast_nonneg (α := ℝ) k]) (by positivity)
 
-/-- The regular Coulomb function differs from its leading term `(2r)^{ℓ+1}/(2ℓ + 1)!` by at most
-the absolute value of that term times `c|r| e^{c|r|}/(ℓ + 1)`, with `c = 2 + |ε|`. -/
+/-- The regular Coulomb function differs from its leading term
+$`(2r)^{\mathcal{l}+1}/(2\mathcal{l} + 1)!` by at most the absolute value of that term times
+$`c|r| e^{c|r|}/(\mathcal{l} + 1)`, with $`c = 2 + |\varepsilon|`. -/
 theorem abs_coulombEnergyF_sub_le (ε : ℝ) (ℓ : ℕ) (r : ℝ) :
     |coulombEnergyF ε ℓ r - (2 * r) ^ (ℓ + 1) / ((2 * ℓ + 1)! : ℝ)| ≤
       (2 * |r|) ^ (ℓ + 1) / ((2 * ℓ + 1)! : ℝ) *
@@ -156,8 +163,9 @@ theorem abs_coulombEnergyF_sub_le (ε : ℝ) (ℓ : ℕ) (r : ℝ) :
   rw [coulombEnergyCoeff_zero, mul_pow]
   ring
 
-/-- **The regular Coulomb function for large `ℓ`** (DLMF 33.18.1): for fixed real `ε` and `r`,
-`f(ε, ℓ; r) ∼ (2r)^{ℓ+1}/(2ℓ + 1)!` as `ℓ → ∞`. (At `r = 0` both sides vanish.) -/
+/-- *The regular Coulomb function for large $`\mathcal{l}`* (DLMF 33.18.1): for fixed real {lean}`ε`
+and {lean}`r`, $`f(\varepsilon, \ell; r) \sim (2r)^{\ell+1}/(2\ell + 1)!` as
+$`\mathcal{l} \to \infty`. (At $`r = 0` both sides vanish.) -/
 theorem isEquivalent_coulombEnergyF_atTop (ε r : ℝ) :
     (fun ℓ : ℕ ↦ coulombEnergyF ε ℓ r) ~[atTop]
       fun ℓ : ℕ ↦ (2 * r) ^ (ℓ + 1) / ((2 * ℓ + 1)! : ℝ) := by

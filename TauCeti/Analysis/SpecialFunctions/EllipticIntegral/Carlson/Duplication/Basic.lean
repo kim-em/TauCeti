@@ -9,44 +9,49 @@ public import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Carlson.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.MeasureTheory.Function.JacobianOneDim
 import Mathlib.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The duplication theorem for Carlson's `R_F`
+# The duplication theorem for Carlson's $`R_F`
 
-This file proves the duplication theorem for Carlson's symmetric integral of the first kind
-(DLMF 19.26.18) at nonnegative real arguments: with `λ = √x √y + √y √z + √z √x`,
+This file proves the duplication theorem for Carlson's symmetric integral of the first kind (DLMF
+19.26.18) at nonnegative real arguments: with
+$`\lambda = \sqrt{x} \sqrt{y} + \sqrt{y} \sqrt{z} + \sqrt{z} \sqrt{x}`,
 
-`R_F(x, y, z) = R_F((x + λ)/4, (y + λ)/4, (z + λ)/4)`.
+$`R_F(x, y, z) = R_F((x + \lambda)/4, (y + \lambda)/4, (z + \lambda)/4)`.
 
-Iterating it drives the three arguments together towards a common value, where `R_F` is given by
-its diagonal value `R_F(x, x, x) = x^(-1/2)`; this is the basis of Carlson's duplication algorithm
+Iterating it drives the three arguments together towards a common value, where $`R_F` is given by
+its diagonal value $`R_F(x, x, x) = x^{-1/2}`; this is the basis of Carlson's duplication algorithm
 for computing elliptic integrals.
 
 ## Main results
 
-* `Complex.carlsonRF_ofReal_duplication` — the duplication theorem for `R_F` at nonnegative real
-  arguments.
+* {forward}`Complex.carlsonRF_ofReal_duplication` — the duplication theorem for $`R_F` at
+  nonnegative real arguments.
 
 ## Implementation notes
 
-The proof is a change of variables in the defining integral. Write `a = √(t + x)`, `b = √(t + y)`,
-`c = √(t + z)` and `λ(t) = ab + bc + ca`, so that `λ = λ(0)`. The substitution
-`u = (t + λ(t) - λ)/4` maps `(0, ∞)` increasingly onto itself, and it satisfies
-`u + (x + λ)/4 = (a + b)(a + c)/4` together with its two cyclic companions. Since
-`du/dt · abc = (a + b)(b + c)(c + a)/8`, it carries the integrand of the right-hand side to that of
-the left-hand side. The identity holds as an equality of Bochner integrals, so no convergence
-hypothesis is needed.
+The proof is a change of variables in the defining integral. Write $`a = \sqrt{t + x}`,
+$`b = \sqrt{t + y}`, $`c = \sqrt{t + z}` and $`\lambda(t) = ab + bc + ca`, so that
+$`\lambda = \lambda(0)`. The substitution $`u = (t + \lambda(t) - \lambda)/4` maps $`(0, \infty)`
+increasingly onto itself, and it satisfies $`u + (x + \lambda)/4 = (a + b)(a + c)/4` together with
+its two cyclic companions. Since $`\frac{du}{dt} \cdot abc = (a + b)(b + c)(c + a)/8`, it carries
+the integrand of the right-hand side to that of the left-hand side. The identity holds as an
+equality of Bochner integrals, so no convergence hypothesis is needed.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §19.26(ii), <https://dlmf.nist.gov/19.26>.
-* B. C. Carlson, Computing elliptic integrals by duplication, *Numer. Math.* 33 (1979), 1–16.
-* B. C. Carlson, Numerical computation of real or complex elliptic integrals, *Numer. Algorithms*
+* NIST _Digital Library of Mathematical Functions_, §19.26(ii), {url}`https://dlmf.nist.gov/19.26`.
+* B. C. Carlson, Computing elliptic integrals by duplication, _Numer. Math._ 33 (1979), 1–16.
+* B. C. Carlson, Numerical computation of real or complex elliptic integrals, _Numer. Algorithms_
   10 (1995), 13–26.
 
-B. Braams' `lean-codes` (<https://github.com/bjbraams/lean-codes>) also proves the duplication
-theorem, on top of Carlson's general `R`-function. This file works directly from the integral
-definition of `Complex.carlsonRF` and is not ported from it.
+B. Braams' [bjbraams/lean-codes](https://github.com/bjbraams/lean-codes)
+({url}`https://github.com/bjbraams/lean-codes`) also proves the duplication theorem, on top of
+Carlson's general $`R`-function. This file works directly from the integral definition of
+{name}`Complex.carlsonRF` and is not ported from it.
 -/
 
 public section
@@ -55,9 +60,9 @@ open MeasureTheory Set Filter
 
 namespace Complex
 
-/-- The Jacobian identity behind the duplication theorem: for `a, b, c > 0`, the derivative
-`(1 + (ab + bc + ca)′)/4` of the substitution, computed with `a′ = 1/(2a)` and its companions,
-times `8/((a + b)(b + c)(c + a))` is `(abc)⁻¹`. -/
+/-- The Jacobian identity behind the duplication theorem: for $`a, b, c > 0`, the derivative
+$`(1 + (ab + bc + ca)')/4` of the substitution, computed with $`a' = 1/(2a)` and its companions,
+times $`8/((a + b)(b + c)(c + a))` is $`(abc)^{-1}`. -/
 private theorem duplication_jacobian {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
     (1 + (1 / (2 * a) * b + a * (1 / (2 * b)) + (1 / (2 * b) * c + b * (1 / (2 * c))) +
       (1 / (2 * c) * a + c * (1 / (2 * a))))) / 4 * ((a + b) * (b + c) * (c + a) / 8)⁻¹ =
@@ -65,8 +70,9 @@ private theorem duplication_jacobian {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc
   field_simp
   ring
 
-/-- The duplication theorem for the real integral `∫₀^∞ (√(t + x) √(t + y) √(t + z))⁻¹ dt`, proved
-by the substitution `u = (t + λ(t) - λ(0))/4` with `λ(t) = Σ √(t + x) √(t + y)`. -/
+/-- The duplication theorem for the real integral
+$`\int_0^\infty (\sqrt{t + x} \sqrt{t + y} \sqrt{t + z})^{-1} \, dt`, proved by the substitution
+$`u = (t + \lambda(t) - \lambda(0))/4` with $`\lambda(t) = \sum \sqrt{t + x} \sqrt{t + y}`. -/
 private theorem integral_inv_sqrt_mul_duplication {x y z : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y)
     (hz : 0 ≤ z) (l : ℝ) (hl : l = √x * √y + √y * √z + √z * √x) :
     ∫ u in Ioi (0 : ℝ), (√(u + (x + l) / 4) * √(u + (y + l) / 4) * √(u + (z + l) / 4))⁻¹ =
@@ -149,12 +155,12 @@ private theorem integral_inv_sqrt_mul_duplication {x y z : ℝ} (hx : 0 ≤ x) (
   rw [abs_of_pos hσ'pos, hprod]
   exact duplication_jacobian ha hb hc
 
-/-- **The duplication theorem for `R_F`** (DLMF 19.26.18) at nonnegative real arguments: for real
-`x, y, z ≥ 0`, with `λ = √x √y + √y √z + √z √x`,
-`R_F(x, y, z) = R_F((x + λ)/4, (y + λ)/4, (z + λ)/4)`.
+/-- *The duplication theorem for $`R_F`* (DLMF 19.26.18) at nonnegative real arguments: for real
+$`x, y, z \ge 0`, with $`\lambda = \sqrt{x} \sqrt{y} + \sqrt{y} \sqrt{z} + \sqrt{z} \sqrt{x}`,
+$`R_F(x, y, z) = R_F((x + \lambda)/4, (y + \lambda)/4, (z + \lambda)/4)`.
 
-No hypothesis beyond nonnegativity is needed. When two of `x, y, z` vanish, the defining integrals
-on both sides diverge and the identity is between the totalized values `0`. -/
+No hypothesis beyond nonnegativity is needed. When two of $`x, y, z` vanish, the defining integrals
+on both sides diverge and the identity is between the totalized values $`0`. -/
 theorem carlsonRF_ofReal_duplication {x y z : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z) :
     let l := √x * √y + √y * √z + √z * √x
     carlsonRF x y z = carlsonRF ((x + l) / 4 : ℝ) ((y + l) / 4 : ℝ) ((z + l) / 4 : ℝ) := by

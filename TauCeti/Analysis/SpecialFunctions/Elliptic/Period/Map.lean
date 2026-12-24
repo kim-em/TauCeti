@@ -7,18 +7,24 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
 public import Mathlib.Geometry.Manifold.Algebra.Structures
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The period map of a period pair
 
-A period pair `L = (ω₁, ω₂)` determines the `ℤ`-linear map `ℤ × ℤ → ℂ`,
-`(m, n) ↦ m ω₁ + n ω₂` (`PeriodPair.periodMap`). It is injective, and its range is the lattice
-`L.lattice`, so the range is a discrete subgroup of full rank. Unlike `L.lattice` itself, the
-domain `ℤ × ℤ` does not depend on `L`: a period pair `ω y` varying with a parameter `y` gives a
-family of period maps `y ↦ (ω y).periodMap` with one fixed lattice of marks, which is the input of
-the family of one-dimensional complex tori `ℂ / (ℤ ω₁(y) + ℤ ω₂(y))`. If the periods `ω₁(y)` and
-`ω₂(y)` are `C^n` in `y`, then so is every period `(ω y).periodMap l`
-(`TauCeti.contMDiff_periodMap_apply`).
+A period pair $`L = (\omega_1, \omega_2)` determines the $`\mathbb{Z}`-linear map
+$`\mathbb{Z} \times \mathbb{Z} \to \mathbb{C}`, $`(m, n) \mapsto m \omega_1 + n \omega_2`
+({forward}`PeriodPair.periodMap`). It is injective, and its range is the lattice
+{name}`PeriodPair.lattice` of $`L`, so the range is a discrete subgroup of full rank. Unlike
+{name}`PeriodPair.lattice` of $`L` itself, the domain $`\mathbb{Z} \times \mathbb{Z}` does not
+depend on $`L`: a period pair $`\omega y` varying with a parameter $`y` gives a family of period
+maps $`y \mapsto` {forward}`PeriodPair.periodMap` of $`\omega(y)` with one fixed lattice of marks,
+which is the input of the family of one-dimensional complex tori
+$`\mathbb{C} / (\mathbb{Z} \omega_1(y) + \mathbb{Z} \omega_2(y))`. If the periods $`\omega_1(y)` and
+$`\omega_2(y)` are $`C^n` in $`y`, then so is every period $`\operatorname{periodMap}(\omega(y))(l)`
+({forward}`TauCeti.contMDiff_periodMap_apply`).
 -/
 
 public section
@@ -29,19 +35,20 @@ namespace PeriodPair
 
 variable (L : PeriodPair)
 
-/-- The **period map** `(m, n) ↦ m ω₁ + n ω₂` of a period pair, an isomorphism of `ℤ × ℤ` onto the
-lattice `L.lattice` followed by the inclusion into `ℂ`. -/
+/-- The *period map* $`(m, n) \mapsto m \omega_1 + n \omega_2` of a period pair, an isomorphism of
+$`\mathbb{Z} \times \mathbb{Z}` onto the lattice {lean}`L.lattice` followed by the inclusion into
+$`\mathbb{C}`. -/
 noncomputable def periodMap : ℤ × ℤ →ₗ[ℤ] ℂ :=
   L.lattice.subtype ∘ₗ L.latticeEquivProd.symm.toLinearMap
 
 @[simp] theorem periodMap_apply (x : ℤ × ℤ) : L.periodMap x = x.1 * L.ω₁ + x.2 * L.ω₂ :=
   L.latticeEquiv_symm_apply x
 
-/-- The period map sends `(1, 0)` to the first period. -/
+/-- The period map sends $`(1, 0)` to the first period. -/
 theorem periodMap_one_zero : L.periodMap (1, 0) = L.ω₁ := by
   simp
 
-/-- The period map sends `(0, 1)` to the second period. -/
+/-- The period map sends $`(0, 1)` to the second period. -/
 theorem periodMap_zero_one : L.periodMap (0, 1) = L.ω₂ := by
   simp
 
@@ -70,7 +77,7 @@ variable {EY : Type*} [NormedAddCommGroup EY] [NormedSpace ℂ EY] {H : Type*} [
   {I : ModelWithCorners ℂ EY H} {Y : Type*} [TopologicalSpace Y] [ChartedSpace H Y]
   {n : WithTop ℕ∞}
 
-/-- The periods of a period pair varying `C^n` with a parameter are `C^n`. -/
+/-- The periods of a period pair varying $`C^n` with a parameter are $`C^n`. -/
 theorem contMDiff_periodMap_apply {ω : Y → PeriodPair} (hω₁ : ContMDiff I 𝓘(ℂ) n fun y ↦ (ω y).ω₁)
     (hω₂ : ContMDiff I 𝓘(ℂ) n fun y ↦ (ω y).ω₂) (l : ℤ × ℤ) :
     ContMDiff I 𝓘(ℂ) n fun y ↦ (ω y).periodMap l := by

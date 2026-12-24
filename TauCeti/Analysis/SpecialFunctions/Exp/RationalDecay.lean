@@ -10,44 +10,50 @@ public import Mathlib.FieldTheory.RatFunc.Basic
 import Mathlib.Topology.Algebra.Polynomial
 import TauCeti.FieldTheory.RatFunc.NumDenom
 import TauCeti.Topology.Algebra.Order.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Rational approximation of `e^{-x}` on the half-line
+# Rational approximation of $`e^{-x}` on the half-line
 
-The error of best uniform approximation of `e^{-x}` on `[0, ∞)` by real rational functions of
-type `(m, n)` is `E_{mn}(e^{-x})`, the infimum of the numbers `ε` for which some rational function
-`r = p / q`, in lowest terms with `deg p ≤ m`, `deg q ≤ n` and `q` without zeros on `[0, ∞)`,
-satisfies `|e^{-x} - r(x)| ≤ ε` for all `x ≥ 0`. No supremum over the unbounded interval is
-taken. The zero function shows that `ε = 1` is admissible, and every admissible `ε` is
-nonnegative, so the infimum is a genuine one. The condition on the zeros of `q` is automatic:
-a rational function in lowest terms with a pole in `[0, ∞)` is unbounded near it, so it has no
-finite error even with the junk value `p(x) / 0 = 0` at the pole.
+The error of best uniform approximation of $`e^{-x}` on $`[0, \infty)` by real rational functions of
+type $`(m, n)` is $`E_{mn}(e^{-x})`, the infimum of the numbers $`\varepsilon` for which some
+rational function $`r = p / q`, in lowest terms with $`\deg p \le m`, $`\deg q \le n` and $`q`
+without zeros on $`[0, \infty)`, satisfies $`|e^{-x} - r(x)| \le \varepsilon` for all $`x \ge 0`. No
+supremum over the unbounded interval is taken. The zero function shows that $`\varepsilon = 1` is
+admissible, and every admissible $`\varepsilon` is nonnegative, so the infimum is a genuine one. The
+condition on the zeros of $`q` is automatic: a rational function in lowest terms with a pole in
+$`[0, \infty)` is unbounded near it, so it has no finite error even with the junk value
+$`p(x) / 0 = 0` at the pole.
 
-Lowering the numerator degree to `n - 1` costs at most a factor two: a rational function of type
-`(m, n)` with finite error on `[0, ∞)` has a limit `α` at `+∞` with `|α| ≤ ε`, and `r - α` has a
-numerator of degree less than that of the denominator, with error at most `2ε`. Hence
-`E_{nn} ≤ E_{n-1,n} ≤ 2 E_{nn}` [Braess, Ch. V, (5.21), p. 144], and more generally
-`E_{n-1,n} ≤ 2 E_{mn}` for every `m`.
+Lowering the numerator degree to $`n - 1` costs at most a factor two: a rational function of type
+$`(m, n)` with finite error on $`[0, \infty)` has a limit $`\alpha` at $`+\infty` with
+$`|\alpha| \le \varepsilon`, and $`r - \alpha` has a numerator of degree less than that of the
+denominator, with error at most $`2\varepsilon`. Hence $`E_{nn} \le E_{n-1,n} \le 2 E_{nn}`
+\[Braess, Ch. V, (5.21), p. 144\], and more generally $`E_{n-1,n} \le 2 E_{mn}` for every $`m`.
 
 ## Main definitions
 
-* `TauCeti.expDecayError m n`: the error `E_{mn}(e^{-x})` of best rational approximation of type
-  `(m, n)` of `e^{-x}` on `[0, ∞)`.
+* {forward_lean}`TauCeti.expDecayError m n`: the error $`E_{mn}(e^{-x})` of best rational
+  approximation of type $`(m, n)` of $`e^{-x}` on $`[0, \infty)`.
 
 ## Main results
 
-* `TauCeti.expDecayError_le`: every admissible bound bounds the error from above; poles on
-  `[0, ∞)` need not be excluded by hand.
-* `TauCeti.le_expDecayError`: a common lower bound of the admissible bounds bounds the error.
-* `TauCeti.expDecayError_nonneg`, `TauCeti.expDecayError_le_one`: `0 ≤ E_{mn} ≤ 1`.
-* `TauCeti.expDecayError_anti`: `E_{mn}` decreases in `m` and in `n`.
-* `TauCeti.expDecayError_zero_right`: `E_{m0} = 1/2`: polynomials do not help.
-* `TauCeti.expDecayError_pred_le_two_mul`: `E_{n-1,n} ≤ 2 E_{mn}` for all `m` and `n`.
-* `TauCeti.expDecayError_le_pred_and_le_two_mul`: `E_{nn} ≤ E_{n-1,n} ≤ 2 E_{nn}`.
+* {forward}`TauCeti.expDecayError_le`: every admissible bound bounds the error from above; poles on
+  $`[0, \infty)` need not be excluded by hand.
+* {forward}`TauCeti.le_expDecayError`: a common lower bound of the admissible bounds bounds the
+  error.
+* {forward}`TauCeti.expDecayError_nonneg`, {forward}`TauCeti.expDecayError_le_one`:
+  $`0 \le E_{mn} \le 1`.
+* {forward}`TauCeti.expDecayError_anti`: $`E_{mn}` decreases in $`m` and in $`n`.
+* {forward}`TauCeti.expDecayError_zero_right`: $`E_{m_0} = 1/2`: polynomials do not help.
+* {forward}`TauCeti.expDecayError_pred_le_two_mul`: $`E_{n-1,n} \le 2 E_{mn}` for all $`m` and $`n`.
+* {forward}`TauCeti.expDecayError_le_pred_and_le_two_mul`: $`E_{nn} \le E_{n-1,n} \le 2 E_{nn}`.
 
 ## References
 
-* D. Braess, *Nonlinear Approximation Theory*, Springer Series in Computational Mathematics 7,
+* D. Braess, _Nonlinear Approximation Theory_, Springer Series in Computational Mathematics 7,
   Springer, 1986, Ch. V, §5, (5.21), p. 144.
 -/
 
@@ -58,25 +64,25 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The error `E_{mn}(e^{-x})` of best uniform approximation of `e^{-x}` on `[0, ∞)` by real
-rational functions of type `(m, n)` without poles there: the infimum of the bounds `ε ≥ 0` for
-which some rational function `r`, whose normalized numerator and denominator have degrees at most
-`m` and `n` and whose denominator has no zero on `[0, ∞)`, satisfies `|e^{-x} - r(x)| ≤ ε` for all
-`x ≥ 0`. -/
+/-- The error $`E_{mn}(e^{-x})` of best uniform approximation of $`e^{-x}` on $`[0, \infty)` by real
+rational functions of type $`(m, n)` without poles there: the infimum of the bounds
+$`\varepsilon \ge 0` for which some rational function $`r`, whose normalized numerator and
+denominator have degrees at most {lean}`m` and {lean}`n` and whose denominator has no zero on
+$`[0, \infty)`, satisfies $`|e^{-x} - r(x)| \le \varepsilon` for all $`x \ge 0`. -/
 noncomputable def expDecayError (m n : ℕ) : ℝ :=
   sInf {ε : ℝ | 0 ≤ ε ∧ ∃ r : RatFunc ℝ, r.num.natDegree ≤ m ∧ r.denom.natDegree ≤ n ∧
     (∀ x : ℝ, 0 ≤ x → r.denom.eval x ≠ 0) ∧
     ∀ x : ℝ, 0 ≤ x → |Real.exp (-x) - r.num.eval x / r.denom.eval x| ≤ ε}
 
-/-- The defining infimum of `expDecayError`. -/
+/-- The defining infimum of {name}`expDecayError`. -/
 theorem expDecayError_def (m n : ℕ) :
     expDecayError m n = sInf {ε : ℝ | 0 ≤ ε ∧ ∃ r : RatFunc ℝ, r.num.natDegree ≤ m ∧
       r.denom.natDegree ≤ n ∧ (∀ x : ℝ, 0 ≤ x → r.denom.eval x ≠ 0) ∧
       ∀ x : ℝ, 0 ≤ x → |Real.exp (-x) - r.num.eval x / r.denom.eval x| ≤ ε} :=
   (rfl)
 
-/-- If a rational function `r = p / q` approximates `e^{-x}` within `ε` on `[0, ∞)`, then
-`|r(x)| ≤ 1 + ε` there (with the junk value `p(x) / 0 = 0` at zeros of `q`). -/
+/-- If a rational function $`r = p / q` approximates $`e^{-x}` within {lean}`ε` on $`[0, \infty)`,
+then $`|r(x)| \le 1 + \varepsilon` there (with the junk value $`p(x) / 0 = 0` at zeros of $`q`). -/
 private theorem abs_div_le_one_add {r : RatFunc ℝ} {ε : ℝ}
     (hr : ∀ x : ℝ, 0 ≤ x → |Real.exp (-x) - r.num.eval x / r.denom.eval x| ≤ ε) {x : ℝ}
     (hx : 0 ≤ x) : |r.num.eval x / r.denom.eval x| ≤ 1 + ε := by
@@ -85,9 +91,9 @@ private theorem abs_div_le_one_add {r : RatFunc ℝ} {ε : ℝ}
   rw [abs_sub_comm, abs_of_pos (Real.exp_pos _)] at h2
   linarith [hr x hx]
 
-/-- If a rational function `r = p / q` in lowest terms approximates `e^{-x}` within `ε` on
-`[0, ∞)`, where the quotient takes the junk value `0` at zeros of `q`, then `q` has no zero on
-`[0, ∞)`: near a zero of `q` the function `r` is unbounded. -/
+/-- If a rational function $`r = p / q` in lowest terms approximates $`e^{-x}` within {lean}`ε` on
+$`[0, \infty)`, where the quotient takes the junk value $`0` at zeros of $`q`, then $`q` has no zero
+on $`[0, \infty)`: near a zero of $`q` the function {lean}`r` is unbounded. -/
 private theorem eval_denom_ne_zero_of_abs_exp_neg_sub_le {r : RatFunc ℝ} {ε : ℝ}
     (hr : ∀ x : ℝ, 0 ≤ x → |Real.exp (-x) - r.num.eval x / r.denom.eval x| ≤ ε) {x : ℝ}
     (hx : 0 ≤ x) : r.denom.eval x ≠ 0 := by
@@ -108,9 +114,9 @@ private theorem eval_denom_ne_zero_of_abs_exp_neg_sub_le {r : RatFunc ℝ} {ε :
   rw [h0, abs_zero, mul_zero] at h
   exact hp (abs_nonpos_iff.1 h)
 
-/-- If a rational function `r = p / q` in lowest terms approximates `e^{-x}` within `ε` on
-`[0, ∞)`, then `deg p ≤ deg q`, and the limit `α = p_{deg q}` of `r` at `+∞` satisfies
-`|α| ≤ ε`. -/
+/-- If a rational function $`r = p / q` in lowest terms approximates $`e^{-x}` within {lean}`ε` on
+$`[0, \infty)`, then $`\deg p \le \deg q`, and the limit $`\alpha = p_{\deg q}` of {lean}`r` at
+$`+\infty` satisfies $`|\alpha| \le \varepsilon`. -/
 private theorem degree_num_le_and_abs_coeff_le {r : RatFunc ℝ} {ε : ℝ}
     (hr : ∀ x : ℝ, 0 ≤ x → |Real.exp (-x) - r.num.eval x / r.denom.eval x| ≤ ε) :
     r.num.degree ≤ r.denom.degree ∧ |r.num.coeff r.denom.natDegree| ≤ ε := by
@@ -130,9 +136,9 @@ private theorem degree_num_le_and_abs_coeff_le {r : RatFunc ℝ} {ε : ℝ}
     le_of_tendsto (Real.tendsto_exp_neg_atTop_nhds_zero.sub hlim).abs
       ((eventually_ge_atTop 0).mono hr)
 
-/-- If a rational function `r` of type `(m, n)` approximates `e^{-x}` within `ε` on `[0, ∞)`,
-then `E_{mn}(e^{-x}) ≤ ε`. The quotient `p(x) / q(x)` takes the junk value `0` at zeros of `q`,
-but such an `r` has no pole on `[0, ∞)`. -/
+/-- If a rational function {lean}`r` of type $`(m, n)` approximates $`e^{-x}` within {lean}`ε` on
+$`[0, \infty)`, then $`E_{mn}(e^{-x}) \le \varepsilon`. The quotient $`p(x) / q(x)` takes the junk
+value $`0` at zeros of $`q`, but such an {lean}`r` has no pole on $`[0, \infty)`. -/
 theorem expDecayError_le {m n : ℕ} {ε : ℝ} {r : RatFunc ℝ} (hm : r.num.natDegree ≤ m)
     (hn : r.denom.natDegree ≤ n)
     (hr : ∀ x : ℝ, 0 ≤ x → |Real.exp (-x) - r.num.eval x / r.denom.eval x| ≤ ε) :
@@ -140,20 +146,21 @@ theorem expDecayError_le {m n : ℕ} {ε : ℝ} {r : RatFunc ℝ} (hm : r.num.na
   csInf_le ⟨0, fun _ hε ↦ hε.1⟩ ⟨(abs_nonneg _).trans (hr 0 le_rfl), r, hm, hn,
     fun _ ↦ eval_denom_ne_zero_of_abs_exp_neg_sub_le hr, hr⟩
 
-/-- The zero function approximates `e^{-x}` within `1` on `[0, ∞)`. -/
+/-- The zero function approximates $`e^{-x}` within $`1` on $`[0, \infty)`. -/
 private theorem abs_exp_neg_sub_zero_le_one {x : ℝ} (hx : 0 ≤ x) :
     |Real.exp (-x) - (0 : RatFunc ℝ).num.eval x / (0 : RatFunc ℝ).denom.eval x| ≤ 1 := by
   rw [RatFunc.num_zero, eval_zero, zero_div, sub_zero, abs_of_pos (Real.exp_pos _),
     Real.exp_le_one_iff, neg_nonpos]
   exact hx
 
-/-- The zero function approximates `e^{-x}` within `1` on `[0, ∞)`, so `E_{mn}(e^{-x}) ≤ 1`. -/
+/-- The zero function approximates $`e^{-x}` within $`1` on $`[0, \infty)`, so
+$`E_{mn}(e^{-x}) \le 1`. -/
 theorem expDecayError_le_one (m n : ℕ) : expDecayError m n ≤ 1 :=
   expDecayError_le (r := 0) (by simp) (by simp) fun _ ↦ abs_exp_neg_sub_zero_le_one
 
-/-- A common lower bound `c` of all errors `ε` with which a rational function of type `(m, n)`
-without poles on `[0, ∞)` approximates `e^{-x}` on `[0, ∞)` is a lower bound of
-`E_{mn}(e^{-x})`. -/
+/-- A common lower bound {lean}`c` of all errors $`\varepsilon` with which a rational function of
+type $`(m, n)` without poles on $`[0, \infty)` approximates $`e^{-x}` on $`[0, \infty)` is a lower
+bound of $`E_{mn}(e^{-x})`. -/
 theorem le_expDecayError {m n : ℕ} {c : ℝ}
     (h : ∀ (ε : ℝ) (r : RatFunc ℝ), r.num.natDegree ≤ m → r.denom.natDegree ≤ n →
       (∀ x : ℝ, 0 ≤ x → r.denom.eval x ≠ 0) →
@@ -162,18 +169,19 @@ theorem le_expDecayError {m n : ℕ} {c : ℝ}
   le_csInf ⟨1, zero_le_one, 0, by simp, by simp, by simp, fun _ ↦ abs_exp_neg_sub_zero_le_one⟩
     fun _ ⟨_, r, hm, hn, hpole, hr⟩ ↦ h _ r hm hn hpole hr
 
-/-- The error `E_{mn}(e^{-x})` is nonnegative. -/
+/-- The error $`E_{mn}(e^{-x})` is nonnegative. -/
 theorem expDecayError_nonneg (m n : ℕ) : 0 ≤ expDecayError m n :=
   le_expDecayError fun _ _ _ _ _ hr ↦ (abs_nonneg _).trans (hr 0 le_rfl)
 
-/-- The error `E_{mn}(e^{-x})` decreases as the degrees `m` and `n` increase. -/
+/-- The error $`E_{mn}(e^{-x})` decreases as the degrees {lean}`m` and {lean}`n` increase. -/
 theorem expDecayError_anti {m m' n n' : ℕ} (hm : m ≤ m') (hn : n ≤ n') :
     expDecayError m' n' ≤ expDecayError m n :=
   le_expDecayError fun _ _ hrm hrn _ hr ↦ expDecayError_le (hrm.trans hm) (hrn.trans hn) hr
 
-/-- If a rational function `r = p / q` in lowest terms approximates `e^{-x}` within `ε` on
-`[0, ∞)`, then `r - α`, with `α` the limit of `r` at `+∞`, has a numerator of degree at most
-`deg q - 1`, the same denominator `q`, and approximates `e^{-x}` within `2ε` on `[0, ∞)`. -/
+/-- If a rational function $`r = p / q` in lowest terms approximates $`e^{-x}` within {lean}`ε` on
+$`[0, \infty)`, then $`r - \alpha`, with $`\alpha` the limit of {lean}`r` at $`+\infty`, has a
+numerator of degree at most $`\deg q - 1`, the same denominator $`q`, and approximates $`e^{-x}`
+within $`2\varepsilon` on $`[0, \infty)`. -/
 private theorem exists_natDegree_num_le_pred_abs_exp_neg_sub_le {r : RatFunc ℝ} {ε : ℝ}
     (hr : ∀ x : ℝ, 0 ≤ x → |Real.exp (-x) - r.num.eval x / r.denom.eval x| ≤ ε) :
     ∃ r' : RatFunc ℝ, r'.num.natDegree ≤ r.denom.natDegree - 1 ∧ r'.denom = r.denom ∧
@@ -201,8 +209,8 @@ private theorem exists_natDegree_num_le_pred_abs_exp_neg_sub_le {r : RatFunc ℝ
     · rw [eval_sub, eval_mul, eval_C, sub_div, mul_div_cancel_right₀ _ hqx, ← sub_add]
       linarith [abs_add_le (Real.exp (-x) - r.num.eval x / r.denom.eval x) α, hr x hx]
 
-/-- Polynomials do not help on the half-line: `E_{m0}(e^{-x}) = 1/2` for every `m`, the error
-of the constant `1/2`. -/
+/-- Polynomials do not help on the half-line: $`E_{m_0}(e^{-x}) = 1/2` for every {lean}`m`, the
+error of the constant $`1/2`. -/
 @[simp]
 theorem expDecayError_zero_right (m : ℕ) : expDecayError m 0 = 2⁻¹ := by
   refine le_antisymm (expDecayError_le (r := RatFunc.C 2⁻¹)
@@ -219,8 +227,8 @@ theorem expDecayError_zero_right (m : ℕ) : expDecayError m 0 = 2⁻¹ := by
     rw [hq, eval_one, div_one, neg_zero, Real.exp_zero, ← coeff_zero_eq_eval_zero] at h0
     linarith [abs_le.1 hα, abs_le.1 h0]
 
-/-- Lowering the numerator degree to `n - 1` costs at most a factor two:
-`E_{n-1,n}(e^{-x}) ≤ 2 E_{mn}(e^{-x})` for all `m` and `n`. -/
+/-- Lowering the numerator degree to $`n - 1` costs at most a factor two:
+$`E_{n-1,n}(e^{-x}) \le 2 E_{mn}(e^{-x})` for all {lean}`m` and {lean}`n`. -/
 theorem expDecayError_pred_le_two_mul (m n : ℕ) :
     expDecayError (n - 1) n ≤ 2 * expDecayError m n := by
   rw [← div_le_iff₀' two_pos]
@@ -230,8 +238,8 @@ theorem expDecayError_pred_le_two_mul (m n : ℕ) :
   exact expDecayError_le (hnum.trans (Nat.sub_le_sub_right hn 1)) (hden ▸ hn) hr'
 
 /-- Lowering the numerator degree by one costs at most a factor two:
-`E_{nn}(e^{-x}) ≤ E_{n-1,n}(e^{-x}) ≤ 2 E_{nn}(e^{-x})`. For `n = 0` both inequalities are
-trivial, since `n - 1 = 0`. -/
+$`E_{nn}(e^{-x}) \le E_{n-1,n}(e^{-x}) \le 2 E_{nn}(e^{-x})`. For $`n = 0` both inequalities are
+trivial, since $`n - 1 = 0`. -/
 theorem expDecayError_le_pred_and_le_two_mul (n : ℕ) :
     expDecayError n n ≤ expDecayError (n - 1) n ∧
       expDecayError (n - 1) n ≤ 2 * expDecayError n n :=

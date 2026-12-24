@@ -9,49 +9,58 @@ public import Mathlib.Probability.Distributions.Beta
 public import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.ImaginaryModulus
 import TauCeti.Analysis.SpecialFunctions.Integrals.Trigonometric.Basic
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lemniscate constant
 
 This file defines Gauss's lemniscate constant
-`ϖ = 2 ∫₀¹ (1 - t⁴)^(-1/2) dt ≈ 2.62206`, half the arc length of the lemniscate of Bernoulli
-`(x² + y²)² = x² - y²`, and evaluates it by Euler's beta function, by the Gamma function, by the
-complete elliptic integral of the first kind at the modulus `1/√2`, and by the
-arithmetic-geometric mean.
+$`\varpi = 2 \int_0^1 (1 - t^4)^{-1/2} \, dt \approx 2.62206`, half the arc length of the lemniscate
+of Bernoulli $`(x^2 + y^2)^2 = x^2 - y^2`, and evaluates it by Euler's beta function, by the Gamma
+function, by the complete elliptic integral of the first kind at the modulus $`1/\sqrt{2}`, and by
+the arithmetic-geometric mean.
 
-The substitution `u = t⁴` turns the defining integral into the beta integral `Β(1/4, 1/2) / 4`,
-so `ϖ = Β(1/4, 1/2) / 2`. The reflection formula `Γ(1/4) Γ(3/4) = π / sin (π / 4) = π √2`
-and `Γ(1/2) = √π` then give the classical closed form `ϖ = Γ(1/4)² / (2 √(2π))`.
+The substitution $`u = t^4` turns the defining integral into the beta integral
+$`\mathrm{B}(1/4, 1/2) / 4`, so $`\varpi = \mathrm{B}(1/4, 1/2) / 2`. The reflection formula
+$`\Gamma(1/4) \Gamma(3/4) = \pi / \sin (\pi / 4) = \pi \sqrt{2}` and $`\Gamma(1/2) = \sqrt{\pi}`
+then give the classical closed form $`\varpi = \Gamma(1/4)^2 / (2 \sqrt{2\pi})`.
 
-The substitution `t = sin θ` turns the defining integral into `∫₀^{π/2} (1 + sin² θ)^(-1/2) dθ`,
-and the imaginary-modulus transformation identifies this with `K(1/√2) / √2`, so
-`ϖ = √2 K(1/√2)`.
-Together with the Gamma evaluation this gives `K(1/√2) = Γ(1/4)² / (4 √π)`, and together with
-Gauss's theorem `K(k) = π / (2 M(1, √(1 - k²)))` it gives **Gauss's identity**
-`ϖ = π / M(1, √2)`, where `M = NNReal.agm`.
+The substitution $`t = \sin \theta` turns the defining integral into
+$`\int_0^{\pi/2} (1 + \sin^2 \theta)^{-1/2} \, d\theta`, and the imaginary-modulus transformation
+identifies this with $`K(1/\sqrt{2}) / \sqrt{2}`, so $`\varpi = \sqrt{2} K(1/\sqrt{2})`. Together
+with the Gamma evaluation this gives $`K(1/\sqrt{2}) = \Gamma(1/4)^2 / (4 \sqrt{\pi})`, and together
+with Gauss's theorem $`K(k) = \pi / (2 M(1, \sqrt{1 - k^2}))` it gives *Gauss's identity*
+$`\varpi = \pi / M(1, \sqrt{2})`, where {forward_lean}`M = NNReal.agm`.
 
 ## Main definitions
 
-* `TauCeti.Real.lemniscateConstant` — the lemniscate constant
-  `ϖ = 2 ∫₀¹ (1 - t⁴)^(-1/2) dt`.
+* {forward}`TauCeti.Real.lemniscateConstant` — the lemniscate constant
+  $`\varpi = 2 \int_0^1 (1 - t^4)^{-1/2} \, dt`.
 
 ## Main results
 
-* `TauCeti.Real.lemniscateConstant_def` — the defining equation of `ϖ` as an integral;
-* `TauCeti.Real.intervalIntegrable_one_sub_pow_four_rpow` — the defining integrand is interval
-  integrable on `[0, 1]`, so the integral is a genuine (improper) integral and not a junk value;
-* `TauCeti.Real.lemniscateConstant_eq_beta` — `ϖ = Β(1/4, 1/2) / 2`;
-* `TauCeti.Real.lemniscateConstant_pos` — `0 < ϖ`;
-* `TauCeti.Real.lemniscateConstant_eq_Gamma` — `ϖ = Γ(1/4)² / (2 √(2π))`;
-* `TauCeti.Real.lemniscateConstant_eq_sqrt_two_mul_legendreK` — `ϖ = √2 K(1/√2)`;
-* `TauCeti.Real.legendreK_one_div_sqrt_two` — `K(1/√2) = Γ(1/4)² / (4 √π)`;
-* `TauCeti.Real.lemniscateConstant_eq_pi_div_agm` — Gauss's identity `ϖ = π / M(1, √2)`.
+* {forward}`TauCeti.Real.lemniscateConstant_def` — the defining equation of $`\varpi` as an
+  integral;
+* {forward}`TauCeti.Real.intervalIntegrable_one_sub_pow_four_rpow` — the defining integrand is
+  interval integrable on $`[0, 1]`, so the integral is a genuine (improper) integral and not a junk
+  value;
+* {forward}`TauCeti.Real.lemniscateConstant_eq_beta` — $`\varpi = \mathrm{B}(1/4, 1/2) / 2`;
+* {forward}`TauCeti.Real.lemniscateConstant_pos` — $`0 < \varpi`;
+* {forward}`TauCeti.Real.lemniscateConstant_eq_Gamma` — $`\varpi = \Gamma(1/4)^2 / (2 \sqrt{2\pi})`;
+* {forward}`TauCeti.Real.lemniscateConstant_eq_sqrt_two_mul_legendreK` —
+  $`\varpi = \sqrt{2} K(1/\sqrt{2})`;
+* {forward}`TauCeti.Real.legendreK_one_div_sqrt_two` —
+  $`K(1/\sqrt{2}) = \Gamma(1/4)^2 / (4 \sqrt{\pi})`;
+* {forward}`TauCeti.Real.lemniscateConstant_eq_pi_div_agm` — Gauss's identity
+  $`\varpi = \pi / M(1, \sqrt{2})`.
 
 ## References
 
-* J. M. Borwein and P. B. Borwein, *Pi and the AGM*, Wiley, 1987, Chapter 1.
-* NIST *Digital Library of Mathematical Functions*, §19.20(i), <https://dlmf.nist.gov/19.20>.
-* J. Todd, The lemniscate constants, *Comm. ACM* 18 (1975), 14–19.
+* J. M. Borwein and P. B. Borwein, _Pi and the AGM_, Wiley, 1987, Chapter 1.
+* NIST _Digital Library of Mathematical Functions_, §19.20(i), {url}`https://dlmf.nist.gov/19.20`.
+* J. Todd, The lemniscate constants, _Comm. ACM_ 18 (1975), 14–19.
 -/
 
 public section
@@ -60,28 +69,29 @@ open ProbabilityTheory Real MeasureTheory Set
 
 namespace TauCeti.Real
 
-/-- Gauss's lemniscate constant `ϖ = 2 ∫₀¹ (1 - t⁴)^(-1/2) dt`. -/
+/-- Gauss's lemniscate constant $`\varpi = 2 \int_0^1 (1 - t^4)^{-1/2} \, dt`. -/
 noncomputable def lemniscateConstant : ℝ :=
   2 * ∫ t in (0 : ℝ)..1, (1 - t ^ 4) ^ (-1 / 2 : ℝ)
 
-/-- The defining equation `ϖ = 2 ∫₀¹ (1 - t⁴)^(-1/2) dt` of the lemniscate constant. -/
+/-- The defining equation $`\varpi = 2 \int_0^1 (1 - t^4)^{-1/2} \, dt` of the lemniscate constant.
+-/
 theorem lemniscateConstant_def :
     lemniscateConstant = 2 * ∫ t in (0 : ℝ)..1, (1 - t ^ 4) ^ (-1 / 2 : ℝ) := (rfl)
 
-/-- The integrand `(1 - t⁴)^(-1/2)` is the case `p = 4`, `b = 1/2` of the integrand
-`(1 - t ^ p) ^ (b - 1)` of the power-substituted beta integral. -/
+/-- The integrand $`(1 - t^4)^{-1/2}` is the case $`p = 4`, $`b = 1/2` of the integrand
+$`(1 - t^p)^{b - 1}` of the power-substituted beta integral. -/
 private lemma one_sub_pow_four_rpow_eq (t : ℝ) :
     (1 - t ^ 4) ^ (-1 / 2 : ℝ) = (1 - t ^ (4 : ℝ)) ^ ((1 / 2 : ℝ) - 1) := by
   norm_num
 
-/-- The integrand `(1 - t⁴)^(-1/2)` defining the lemniscate constant is interval integrable on
-`[0, 1]`, despite its singularity at `t = 1`. -/
+/-- The integrand $`(1 - t^4)^{-1/2}` defining the lemniscate constant is interval integrable on
+$`[0, 1]`, despite its singularity at $`t = 1`. -/
 theorem intervalIntegrable_one_sub_pow_four_rpow :
     IntervalIntegrable (fun t : ℝ => (1 - t ^ 4) ^ (-1 / 2 : ℝ)) MeasureTheory.volume 0 1 := by
   simp_rw [one_sub_pow_four_rpow_eq]
   exact intervalIntegrable_one_sub_rpow_rpow (by norm_num) (by norm_num)
 
-/-- The lemniscate constant is half the beta value `Β(1/4, 1/2)`. -/
+/-- The lemniscate constant is half the beta value $`\mathrm{B}(1/4, 1/2)`. -/
 theorem lemniscateConstant_eq_beta : lemniscateConstant = beta (1 / 4) (1 / 2) / 2 := by
   rw [lemniscateConstant_def]
   simp_rw [one_sub_pow_four_rpow_eq]
@@ -94,7 +104,8 @@ theorem lemniscateConstant_pos : 0 < lemniscateConstant := by
   rw [lemniscateConstant_eq_beta]
   exact half_pos (beta_pos (by norm_num) (by norm_num))
 
-/-- **The Gamma evaluation of the lemniscate constant**: `ϖ = Γ(1/4)² / (2 √(2π))`. -/
+/-- *The Gamma evaluation of the lemniscate constant*: $`\varpi = \Gamma(1/4)^2 / (2 \sqrt{2\pi})`.
+-/
 theorem lemniscateConstant_eq_Gamma :
     lemniscateConstant = Gamma (1 / 4) ^ 2 / (2 * √(2 * π)) := by
   -- Euler's reflection formula at `1/4` gives `Γ(1/4) Γ(3/4) = π √2`.
@@ -113,8 +124,8 @@ theorem lemniscateConstant_eq_Gamma :
   field_simp
   exact Real.sq_sqrt pi_pos.le
 
-/-- The substitution `t = sin θ`:
-`∫₀¹ (1 - t⁴)^(-1/2) dt = ∫₀^{π/2} (1 + sin² θ)^(-1/2) dθ`. -/
+/-- The substitution $`t = \sin \theta`:
+$`\int_0^1 (1 - t^4)^{-1/2} \, dt = \int_0^{\pi/2} (1 + \sin^2 \theta)^{-1/2} \, d\theta`. -/
 private lemma integral_one_sub_pow_four_rpow_eq_integral_sin :
     ∫ t in (0 : ℝ)..1, (1 - t ^ 4) ^ (-1 / 2 : ℝ) =
       ∫ θ in (0 : ℝ)..π / 2, (1 + sin θ ^ 2) ^ (-1 / 2 : ℝ) := by
@@ -128,12 +139,12 @@ private lemma integral_one_sub_pow_four_rpow_eq_integral_sin :
   have hfac : 1 - t ^ 4 = (1 - t ^ 2) * (1 + t ^ 2) := by ring
   rw [hfac, mul_rpow (sub_nonneg.mpr ht2) (by positivity)]
 
-/-- The square of the modulus `1/√2`. -/
+/-- The square of the modulus $`1/\sqrt{2}`. -/
 private lemma one_div_sqrt_two_sq : (1 / √2 : ℝ) ^ 2 = 1 / 2 := by
   simp
 
-/-- The lemniscate constant is `√2` times the complete elliptic integral of the first kind at the
-modulus `1/√2`: `ϖ = √2 K(1/√2)`. -/
+/-- The lemniscate constant is $`\sqrt{2}` times the complete elliptic integral of the first kind at
+the modulus $`1/\sqrt{2}`: $`\varpi = \sqrt{2} K(1/\sqrt{2})`. -/
 theorem lemniscateConstant_eq_sqrt_two_mul_legendreK :
     lemniscateConstant = √2 * legendreK (1 / √2) := by
   have hrefl : ∫ θ in (0 : ℝ)..π / 2, (1 + sin θ ^ 2) ^ (-1 / 2 : ℝ) =
@@ -143,8 +154,8 @@ theorem lemniscateConstant_eq_sqrt_two_mul_legendreK :
   rw [lemniscateConstant_def, integral_one_sub_pow_four_rpow_eq_integral_sin, hrefl, ← mul_assoc,
     ← div_eq_mul_inv, div_sqrt]
 
-/-- **The Gamma evaluation of the complete elliptic integral of the first kind at the modulus
-`1/√2`**: `K(1/√2) = Γ(1/4)² / (4 √π)`. -/
+/-- *The Gamma evaluation of the complete elliptic integral of the first kind at the modulus
+$`1/\sqrt{2}`*: $`K(1/\sqrt{2}) = \Gamma(1/4)^2 / (4 \sqrt{\pi})`. -/
 theorem legendreK_one_div_sqrt_two : legendreK (1 / √2) = Gamma (1 / 4) ^ 2 / (4 * √π) := by
   have h2 : 0 < √2 := by positivity
   apply mul_left_cancel₀ h2.ne'
@@ -154,8 +165,8 @@ theorem legendreK_one_div_sqrt_two : legendreK (1 / √2) = Gamma (1 / 4) ^ 2 / 
   rw [sq_sqrt zero_le_two]
   ring
 
-/-- **Gauss's identity**: the lemniscate constant is `ϖ = π / M(1, √2)`, where `M` is the
-arithmetic-geometric mean `NNReal.agm`. -/
+/-- *Gauss's identity*: the lemniscate constant is $`\varpi = \pi / M(1, \sqrt{2})`, where $`M` is
+the arithmetic-geometric mean {name}`NNReal.agm`. -/
 theorem lemniscateConstant_eq_pi_div_agm :
     lemniscateConstant = π / NNReal.agm 1 (NNReal.sqrt 2) := by
   have h2 : 0 < √2 := by positivity

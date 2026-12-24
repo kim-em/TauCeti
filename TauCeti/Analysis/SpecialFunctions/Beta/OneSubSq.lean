@@ -12,34 +12,39 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.MeasureTheory.Function.Jacobian.OneDim
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.PowerSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrals against the weight `(1 − t²)^s` on `[0, 1]`
+# Integrals against the weight $`(1 - t^2)^s` on $`[0, 1]`
 
-For a complex exponent `s` with `Re s > −1` the weight `(1 − t²)^s` is integrable on `[0, 1]`,
-and its moments are Beta integrals:
+For a complex exponent $`s` with $`\operatorname{Re} s > -1` the weight $`(1 - t^2)^s` is integrable
+on $`[0, 1]`, and its moments are Beta integrals:
 
-`∫₀¹ (1 − t²)^s t^m dt = Γ((m + 1)/2) Γ(s + 1) / (2 Γ((m + 1)/2 + s + 1))`.
+$`\int_0^1 (1 - t^2)^s t^m \, dt = \frac{\Gamma((m + 1)/2) \Gamma(s + 1)}{2 \Gamma((m + 1)/2 + s + 1)}`.
 
 These are the integrals behind Poisson's integrals for Bessel-type functions (with
-`s = ν − 1/2`), which are computed by integrating a power series term by term.
+$`s = \nu - 1/2`), which are computed by integrating a power series term by term.
 
-This file uses the substitution `x = t²` from
-`TauCeti.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts` and `t = cos θ` from
-`TauCeti.MeasureTheory.Function.Jacobian.OneDim`.
+This file uses the substitution $`x = t^2` from
+{module}`TauCeti.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts` and $`t = \cos \theta`
+from {module}`TauCeti.MeasureTheory.Function.Jacobian.OneDim`.
 
 ## Main results
 
-* `Complex.intervalIntegrable_one_sub_sq_cpow`: integrability of `(1 − t²)^s` on `[0, 1]`.
-* `Complex.integral_one_sub_sq_cpow_mul_pow`, `Complex.integral_one_sub_sq_cpow_mul_pow_odd`:
-  the moments, through `Complex.betaIntegral`.
-* `Complex.hasSum_integral_one_sub_sq_cpow_mul`: term-by-term integration against the weight of
-  an absolutely convergent power series on `[0, 1]`.
-* `Complex.integral_one_sub_sq_cpow_mul_eq_integral_sin`: the trigonometric form
-  `∫₀¹ (1 − t²)^s f(t) dt = ∫₀^{π/2} f(cos θ) (sin θ)^{2s+1} dθ`.
+* {forward}`Complex.intervalIntegrable_one_sub_sq_cpow`: integrability of $`(1 - t^2)^s` on
+  $`[0, 1]`.
+* {forward}`Complex.integral_one_sub_sq_cpow_mul_pow`,
+  {forward}`Complex.integral_one_sub_sq_cpow_mul_pow_odd`: the moments, through
+  {name}`Complex.betaIntegral`.
+* {forward}`Complex.hasSum_integral_one_sub_sq_cpow_mul`: term-by-term integration against the
+  weight of an absolutely convergent power series on $`[0, 1]`.
+* {forward}`Complex.integral_one_sub_sq_cpow_mul_eq_integral_sin`: the trigonometric form
+  $`\int_0^1 (1 - t^2)^s f(t) \, dt = \int_0^{\pi/2} f(\cos \theta) (\sin \theta)^{2s+1} \, d\theta`.
 
-Adapted from `DLMF/Struve/Poisson.lean` in lean-DLMF (<https://github.com/bjbraams/lean-DLMF>),
-where the weight is `(1 − t²)^{ν−1/2}`.
+Adapted from the file DLMF/Struve/Poisson.lean in lean-DLMF
+({url}`https://github.com/bjbraams/lean-DLMF`), where the weight is $`(1 - t^2)^{\nu-1/2}`.
 -/
 
 public section
@@ -51,7 +56,7 @@ open scoped Nat Real Interval
 
 namespace Complex
 
-/-- For `Re s > −1` the weight `(1 − t²)^s` is integrable on `[0, 1]`. -/
+/-- For $`\operatorname{Re} s > -1` the weight $`(1 - t^2)^s` is integrable on $`[0, 1]`. -/
 theorem intervalIntegrable_one_sub_sq_cpow {s : ℂ} (hs : -1 < s.re) :
     IntervalIntegrable (fun t : ℝ => (1 - (t : ℂ) ^ 2) ^ s) volume 0 1 := by
   have h1 : IntervalIntegrable (fun t : ℝ => ((1 - t : ℝ) : ℂ) ^ s) volume 0 1 := by
@@ -70,8 +75,9 @@ theorem intervalIntegrable_one_sub_sq_cpow {s : ℂ} (hs : -1 < s.re) :
   push_cast
   ring_nf
 
-/-- The moments of the weight `(1 − t²)^s` on `[0, 1]`, for `Re s > −1`:
-`∫₀¹ (1 − t²)^s t^m dt = Γ((m + 1)/2) Γ(s + 1) / (2 Γ((m + 1)/2 + s + 1))`. -/
+/-- The moments of the weight $`(1 - t^2)^s` on $`[0, 1]`, for $`\operatorname{Re} s > -1`:
+$`\int_0^1 (1 - t^2)^s t^m \, dt = \frac{\Gamma((m + 1)/2) \Gamma(s + 1)}{2 \Gamma((m + 1)/2 + s + 1)}`.
+-/
 theorem integral_one_sub_sq_cpow_mul_pow {s : ℂ} (hs : -1 < s.re) (m : ℕ) :
     ∫ t in (0 : ℝ)..1, (1 - (t : ℂ) ^ 2) ^ s * (t : ℂ) ^ m =
       Gamma ((m + 1) / 2) * Gamma (s + 1) / (2 * Gamma ((m + 1) / 2 + (s + 1))) := by
@@ -92,17 +98,18 @@ theorem integral_one_sub_sq_cpow_mul_pow {s : ℂ} (hs : -1 < s.re) (m : ℕ) :
   push_cast
   ring
 
-/-- The odd moments of the weight `(1 − t²)^s` on `[0, 1]`, for `Re s > −1`:
-`∫₀¹ (1 − t²)^s t^{2k+1} dt = k! Γ(s + 1) / (2 Γ(k + s + 2))`. -/
+/-- The odd moments of the weight $`(1 - t^2)^s` on $`[0, 1]`, for $`\operatorname{Re} s > -1`:
+$`\int_0^1 (1 - t^2)^s t^{2k+1} \, dt = \frac{k! \, \Gamma(s + 1)}{2 \Gamma(k + s + 2)}`. -/
 theorem integral_one_sub_sq_cpow_mul_pow_odd {s : ℂ} (hs : -1 < s.re) (k : ℕ) :
     ∫ t in (0 : ℝ)..1, (1 - (t : ℂ) ^ 2) ^ s * (t : ℂ) ^ (2 * k + 1) =
       k ! * Gamma (s + 1) / (2 * Gamma (k + s + 2)) := by
   rw [integral_one_sub_sq_cpow_mul_pow hs, show (((2 * k + 1 : ℕ) : ℂ) + 1) / 2 = k + 1 by
     push_cast; ring, Gamma_nat_eq_factorial, show (k : ℂ) + 1 + (s + 1) = k + s + 2 by ring]
 
-/-- Term-by-term integration against the weight `(1 − t²)^s`, `Re s > −1`: if
-`f(t) = ∑ₖ cₖ t^{pₖ}` on `[0, 1]` (an unconditional sum, so that `∑ₖ ‖cₖ‖ < ∞`), then
-`∫₀¹ (1 − t²)^s f(t) dt = ∑ₖ cₖ ∫₀¹ (1 − t²)^s t^{pₖ} dt`. -/
+/-- Term-by-term integration against the weight $`(1 - t^2)^s`, $`\operatorname{Re} s > -1`: if
+$`f(t) = \sum_k c_k t^{p_k}` on $`[0, 1]` (an unconditional sum, so that
+$`\sum_k \|c_k\| < \infty`), then
+$`\int_0^1 (1 - t^2)^s f(t) \, dt = \sum_k c_k \int_0^1 (1 - t^2)^s t^{p_k} \, dt`. -/
 theorem hasSum_integral_one_sub_sq_cpow_mul {s : ℂ} (hs : -1 < s.re) {c : ℕ → ℂ}
     (p : ℕ → ℕ) {f : ℝ → ℂ}
     (hf : ∀ t ∈ Icc (0 : ℝ) 1, HasSum (fun k => c k * (t : ℂ) ^ p k) (f t)) :
@@ -112,8 +119,10 @@ theorem hasSum_integral_one_sub_sq_cpow_mul {s : ℂ} (hs : -1 < s.re) {c : ℕ 
     (intervalIntegrable_one_sub_sq_cpow hs).hasSum_integral_pow_mul
       continuousOn_id p (by simpa only [uIcc_of_le zero_le_one, id_eq] using hf)
 
-/-- The trigonometric form of an integral against the weight `(1 − t²)^s` (the substitution
-`t = cos θ`): `∫₀¹ (1 − t²)^s f(t) dt = ∫₀^{π/2} f(cos θ) (sin θ)^{2s+1} dθ`. -/
+/-- The trigonometric form of an integral against the weight $`(1 - t^2)^s` (the substitution
+$`t = \cos \theta`):
+$`\int_0^1 (1 - t^2)^s f(t) \, dt = \int_0^{\pi/2} f(\cos \theta) (\sin \theta)^{2s+1} \, d\theta`.
+-/
 theorem integral_one_sub_sq_cpow_mul_eq_integral_sin (s : ℂ) (f : ℝ → ℂ) :
     ∫ t in (0 : ℝ)..1, (1 - (t : ℂ) ^ 2) ^ s * f t =
       ∫ θ in (0 : ℝ)..π / 2, f (Real.cos θ) * (Real.sin θ : ℂ) ^ (2 * s + 1) := by

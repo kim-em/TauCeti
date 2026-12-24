@@ -11,57 +11,63 @@ import Mathlib.Analysis.Complex.TaylorSeries
 import TauCeti.Analysis.Calculus.IteratedDeriv.SymmetricSquare
 import TauCeti.Analysis.ODE.Complex.OrdinaryPoint
 import TauCeti.Analysis.SpecialFunctions.Airy.Equation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product equation of Airy's equation
 
-If `f` and `g` are entire solutions of Airy's equation `w'' = z w`, then their product
-`w = f g` solves the third-order linear equation
+If $`f` and $`g` are entire solutions of Airy's equation $`w'' = z w`, then their product
+$`w = f g` solves the third-order linear equation
 
-$$w''' - 4 z w' - 2 w = 0$$
+$$`w''' - 4 z w' - 2 w = 0`
 
-(DLMF 9.11.1). Differentiating this equation `n` times gives
-`w^{(n+3)}(z) = 4 z w^{(n+1)}(z) + (4 n + 2) w^{(n)}(z)`, so at the origin the derivatives of
-an entire solution satisfy `w^{(n+3)}(0) = (4 n + 2) w^{(n)}(0)`. An entire solution is
-therefore determined by `w(0)`, `w'(0)` and `w''(0)`: its Taylor series at the origin is fixed
+(DLMF 9.11.1). Differentiating this equation $`n` times gives
+$`w^{(n+3)}(z) = 4 z w^{(n+1)}(z) + (4 n + 2) w^{(n)}(z)`, so at the origin the derivatives of
+an entire solution satisfy $`w^{(n+3)}(0) = (4 n + 2) w^{(n)}(0)`. An entire solution is
+therefore determined by $`w(0)`, $`w'(0)` and $`w''(0)`: its Taylor series at the origin is fixed
 by them.
 
-The Wronskian of `f²`, `f g` and `g²`, the determinant of the matrix of their values and first
-two derivatives, is `2 𝒲³`, where `𝒲 = f g' - f' g`
-(`TauCeti.det_iteratedDeriv_sq_mul_sq`). For `Ai` and `Bi`, with `𝒲 = 1/π`, it is `2/π³`
-(DLMF 9.11.2). When `𝒲 ≠ 0` at the origin this matrix is invertible there, so a combination of
-`f²`, `f g` and `g²` matches any prescribed `w(0)`, `w'(0)` and `w''(0)`
-(`TauCeti.exists_iteratedDeriv_sq_mul_sq_combination_eq`). Writing the product
-equation as a `TauCeti.LinearEquation` on `ℂ`, whose solutions form a vector space and are
-determined by their initial values, and with the linear independence of `f²`, `f g`, `g²`
-(`TauCeti.linearIndependent_sq_mul_sq`), these three functions form a basis of the entire
+The Wronskian of $`f^2`, $`f g` and $`g^2`, the determinant of the matrix of their values and first
+two derivatives, is $`2 \mathcal{W}^3`, where $`\mathcal{W} = f g' - f' g`
+({name}`TauCeti.det_iteratedDeriv_sq_mul_sq`). For $`\operatorname{Ai}` and $`\operatorname{Bi}`,
+with $`\mathcal{W} = 1/\pi`, it is $`2/\pi^3` (DLMF 9.11.2). When $`\mathcal{W} \ne 0` at the origin
+this matrix is invertible there, so a combination of $`f^2`, $`f g` and $`g^2` matches any
+prescribed $`w(0)`, $`w'(0)` and $`w''(0)`
+({name}`TauCeti.exists_iteratedDeriv_sq_mul_sq_combination_eq`). Writing the product equation as a
+{name}`TauCeti.LinearEquation` on $`\mathbb{C}`, whose solutions form a vector space and are
+determined by their initial values, and with the linear independence of $`f^2`, $`f g`, $`g^2`
+({name}`TauCeti.linearIndependent_sq_mul_sq`), these three functions form a basis of the entire
 solutions of the product equation.
 
 ## Main results
 
-* `TauCeti.productEquation_mul_of_airy_ode`: the product of two entire solutions of Airy's
-  equation solves `w''' - 4 z w' - 2 w = 0` (DLMF 9.11.1).
-* `TauCeti.iteratedDeriv_add_three_of_productEquation`: the differentiated equation
-  `w^{(n+3)}(z) = 4 z w^{(n+1)}(z) + (4 n + 2) w^{(n)}(z)`.
-* `TauCeti.eq_of_productEquation`: two entire solutions with the same `w(0)`, `w'(0)` and
-  `w''(0)` are equal.
-* `TauCeti.wronskian_airyAi_sq_airyAi_mul_airyBi_airyBi_sq`: the Wronskian of `Ai²`, `Ai Bi`
-  and `Bi²` is `2/π³` (DLMF 9.11.2).
-* `TauCeti.exists_eq_product_combination_of_productEquation`: for entire solutions `f`, `g` of
-  Airy's equation with `𝒲 ≠ 0` at the origin, every entire solution of the product equation is
-  a combination of `f²`, `f g` and `g²`.
-* `TauCeti.linearIndependent_airyAi_sq_airyAi_mul_airyBi_airyBi_sq`,
-  `TauCeti.exists_eq_airy_product_combination_of_productEquation`: `Ai²`, `Ai Bi` and `Bi²`
-  form a basis of the entire solutions of the product equation.
+* {forward}`TauCeti.productEquation_mul_of_airy_ode`: the product of two entire solutions of Airy's
+  equation solves $`w''' - 4 z w' - 2 w = 0` (DLMF 9.11.1).
+* {forward}`TauCeti.iteratedDeriv_add_three_of_productEquation`: the differentiated equation
+  $`w^{(n+3)}(z) = 4 z w^{(n+1)}(z) + (4 n + 2) w^{(n)}(z)`.
+* {forward}`TauCeti.eq_of_productEquation`: two entire solutions with the same $`w(0)`, $`w'(0)` and
+  $`w''(0)` are equal.
+* {forward}`TauCeti.wronskian_airyAi_sq_airyAi_mul_airyBi_airyBi_sq`: the Wronskian of
+  $`\operatorname{Ai}^2`, $`\operatorname{Ai} \operatorname{Bi}` and $`\operatorname{Bi}^2` is
+  $`2/\pi^3` (DLMF 9.11.2).
+* {forward}`TauCeti.exists_eq_product_combination_of_productEquation`: for entire solutions $`f`,
+  $`g` of Airy's equation with $`\mathcal{W} \ne 0` at the origin, every entire solution of the
+  product equation is a combination of $`f^2`, $`f g` and $`g^2`.
+* {forward}`TauCeti.linearIndependent_airyAi_sq_airyAi_mul_airyBi_airyBi_sq`,
+  {forward}`TauCeti.exists_eq_airy_product_combination_of_productEquation`: $`\operatorname{Ai}^2`,
+  $`\operatorname{Ai} \operatorname{Bi}` and $`\operatorname{Bi}^2` form a basis of the entire
+  solutions of the product equation.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §9.11(i), <https://dlmf.nist.gov/9.11.i>.
+* NIST Digital Library of Mathematical Functions, §9.11(i), {url}`https://dlmf.nist.gov/9.11.i`.
 
 The proof of DLMF 9.11.1 is adapted from the lean-DLMF project
-(<https://github.com/bjbraams/lean-DLMF>), files `DLMFMathlib/Analysis/ODE/SymmetricSquare.lean`
-and `DLMF/Airy/Products.lean`, and that of DLMF 9.11.2 from `airy_product_wronskian` in
-`DLMF/Airy/Products.lean`; the uniqueness and basis proofs are new.
+({url}`https://github.com/bjbraams/lean-DLMF`), files DLMFMathlib/Analysis/ODE/SymmetricSquare.lean
+and DLMF/Airy/Products.lean, and that of DLMF 9.11.2 from the source's lemma on the Wronskian of
+Airy products in DLMF/Airy/Products.lean; the uniqueness and basis proofs are new.
 -/
 
 public section
@@ -70,8 +76,8 @@ open scoped Real
 
 namespace TauCeti
 
-/-- If `f` and `g` are entire solutions of Airy's equation `w'' = z w`, then their product
-`w = f g` satisfies `w''' - 4 z w' - 2 w = 0` (DLMF 9.11.1). -/
+/-- If {lean}`f` and {lean}`g` are entire solutions of Airy's equation $`w'' = z w`, then their
+product $`w = f g` satisfies $`w''' - 4 z w' - 2 w = 0` (DLMF 9.11.1). -/
 theorem productEquation_mul_of_airy_ode {f g : ℂ → ℂ} (hf : Differentiable ℂ f)
     (hg : Differentiable ℂ g) (hfe : ∀ z, deriv^[2] f z = z * f z)
     (hge : ∀ z, deriv^[2] g z = z * g z) (z : ℂ) :
@@ -95,8 +101,8 @@ theorem productEquation_mul_of_airy_ode {f g : ℂ → ℂ} (hf : Differentiable
     hd3]
   ring
 
-/-- Differentiating `w''' - 4 z w' - 2 w = 0` `n` times: for an entire solution `w`,
-`w^{(n+3)}(z) = 4 z w^{(n+1)}(z) + (4 n + 2) w^{(n)}(z)`. -/
+/-- Differentiating $`w''' - 4 z w' - 2 w = 0` {lean}`n` times: for an entire solution {lean}`w`,
+$`w^{(n+3)}(z) = 4 z w^{(n+1)}(z) + (4 n + 2) w^{(n)}(z)`. -/
 theorem iteratedDeriv_add_three_of_productEquation {w : ℂ → ℂ} (hw : Differentiable ℂ w)
     (hwe : ∀ z, deriv^[3] w z - 4 * z * deriv w z - 2 * w z = 0) (n : ℕ) (z : ℂ) :
     iteratedDeriv (n + 3) w z =
@@ -116,8 +122,8 @@ theorem iteratedDeriv_add_three_of_productEquation {w : ℂ → ℂ} (hw : Diffe
     simp only [id, Nat.cast_add, Nat.cast_one]
     ring
 
-/-- An entire solution of `w''' - 4 z w' - 2 w = 0` is determined by `w(0)`, `w'(0)` and
-`w''(0)` (DLMF §9.11(i)). -/
+/-- An entire solution of $`w''' - 4 z w' - 2 w = 0` is determined by $`w(0)`, $`w'(0)` and
+$`w''(0)` (DLMF §9.11(i)). -/
 theorem eq_of_productEquation {f g : ℂ → ℂ} (hf : Differentiable ℂ f) (hg : Differentiable ℂ g)
     (hfe : ∀ z, deriv^[3] f z - 4 * z * deriv f z - 2 * f z = 0)
     (hge : ∀ z, deriv^[3] g z - 4 * z * deriv g z - 2 * g z = 0)
@@ -144,8 +150,9 @@ theorem eq_of_productEquation {f g : ℂ → ℂ} (hf : Differentiable ℂ f) (h
   rw [← sub_eq_zero, ← Pi.sub_apply, ← Complex.taylorSeries_eq_of_entire' 0 z hw]
   simp [h0]
 
-/-- **The Wronskian** of `Ai²`, `Ai Bi` and `Bi²`, the determinant of the matrix of their values
-and first two derivatives, is `2/π³` (DLMF 9.11.2). -/
+/-- *The Wronskian* of $`\operatorname{Ai}^2`, $`\operatorname{Ai} \operatorname{Bi}` and
+$`\operatorname{Bi}^2`, the determinant of the matrix of their values and first two derivatives, is
+$`2/\pi^3` (DLMF 9.11.2). -/
 @[simp]
 theorem wronskian_airyAi_sq_airyAi_mul_airyBi_airyBi_sq (z : ℂ) :
     (Matrix.of fun i j : Fin 3 => iteratedDeriv i
@@ -155,9 +162,9 @@ theorem wronskian_airyAi_sq_airyAi_mul_airyBi_airyBi_sq (z : ℂ) :
     differentiable_airyBi.contDiff.contDiffAt, wronskian_airyAi_airyBi]
   ring
 
-/-- If `f` and `g` are entire solutions of Airy's equation with nonzero Wronskian
-`f g' - f' g` at the origin, then every entire solution of `w''' - 4 z w' - 2 w = 0` is a linear
-combination of `f²`, `f g` and `g²`. -/
+/-- If {lean}`f` and {lean}`g` are entire solutions of Airy's equation with nonzero Wronskian
+$`f g' - f' g` at the origin, then every entire solution of $`w''' - 4 z w' - 2 w = 0` is a linear
+combination of $`f^2`, $`f g` and $`g^2`. -/
 theorem exists_eq_product_combination_of_productEquation {f g w : ℂ → ℂ}
     (hf : Differentiable ℂ f) (hg : Differentiable ℂ g) (hfe : ∀ z, deriv^[2] f z = z * f z)
     (hge : ∀ z, deriv^[2] g z = z * g z) (hW : f 0 * deriv g 0 - deriv f 0 * g 0 ≠ 0)
@@ -197,17 +204,19 @@ theorem exists_eq_product_combination_of_productEquation {f g w : ℂ → ℂ}
   rw [h ⟨j, hj⟩]
   interval_cases j <;> simp
 
-/-- `Ai²`, `Ai Bi` and `Bi²` are linearly independent. -/
+/-- $`\operatorname{Ai}^2`, $`\operatorname{Ai} \operatorname{Bi}` and $`\operatorname{Bi}^2` are
+linearly independent. -/
 theorem linearIndependent_airyAi_sq_airyAi_mul_airyBi_airyBi_sq :
     LinearIndependent ℂ
       ![fun t => airyAi t ^ 2, fun t => airyAi t * airyBi t, fun t => airyBi t ^ 2] :=
   linearIndependent_sq_mul_sq (differentiable_airyAi 0) (differentiable_airyBi 0)
     (by rw [wronskian_airyAi_airyBi]; simp [Real.pi_ne_zero])
 
-/-- **The basis of the product equation**: every entire solution of `w''' - 4 z w' - 2 w = 0`
-(DLMF 9.11.1) is a linear combination of `Ai²`, `Ai Bi` and `Bi²`. With their linear
-independence, `TauCeti.linearIndependent_airyAi_sq_airyAi_mul_airyBi_airyBi_sq`, they form a
-basis of the entire solutions. -/
+/-- *The basis of the product equation*: every entire solution of $`w''' - 4 z w' - 2 w = 0` (DLMF
+9.11.1) is a linear combination of $`\operatorname{Ai}^2`, $`\operatorname{Ai} \operatorname{Bi}`
+and $`\operatorname{Bi}^2`. With their linear independence,
+{name}`TauCeti.linearIndependent_airyAi_sq_airyAi_mul_airyBi_airyBi_sq`, they form a basis of the
+entire solutions. -/
 theorem exists_eq_airy_product_combination_of_productEquation {w : ℂ → ℂ}
     (hw : Differentiable ℂ w) (hwe : ∀ z, deriv^[3] w z - 4 * z * deriv w z - 2 * w z = 0) :
     ∃ a b c : ℂ, w = fun z => a * airyAi z ^ 2 + b * (airyAi z * airyBi z) + c * airyBi z ^ 2 :=

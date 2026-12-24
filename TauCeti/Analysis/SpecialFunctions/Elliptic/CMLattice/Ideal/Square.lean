@@ -11,6 +11,8 @@ public import TauCeti.NumberTheory.QuadraticOrder.Field
 import TauCeti.NumberTheory.ComplexMultiplication.LatticeClass.Maximal
 import TauCeti.NumberTheory.NumberField.Quadratic.IdealLattice
 
+set_option doc.verso true
+
 /-!
 # Normalized square ideals for CM lattices
 
@@ -19,8 +21,10 @@ leaves the same complex factor Ω in the area formula and the period Ω N(𝔠).
 
 ## Provenance
 
-Adapted from [ShortProof], `New.CMLattice.complex_multiplication_theta` in
-`Lib/CM/ChowlaSelberg.lean` (lsernau/grh-lean, 72fead1, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from \[ShortProof\],
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Theta.Conjugate.FiniteAdele")}`New.CMLattice.complex_multiplication_theta`
+in the source file Lib/CM/ChowlaSelberg.lean (lsernau/grh-lean, 72fead1, Apache 2.0, Copyright 2026
+Anthropic, PBC).
 -/
 
 public section

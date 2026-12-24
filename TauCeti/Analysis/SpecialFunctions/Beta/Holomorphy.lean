@@ -7,27 +7,32 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 import TauCeti.Analysis.Complex.ParametricIntegralHolomorphy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphy of Beta-weighted integrals in parameters
 
-A Beta-weighted integral `∫₀¹ t^(b q - 1) (1-t)^(c q - b q - 1) K q t dt`, whose exponents and
-continuous kernel depend holomorphically on a parameter `q` in a finite-dimensional complex space,
-is holomorphic in `q` on the region `0 < re b q < re c q`. For each `t ∈ (0, 1)` the integrand is
-holomorphic in `q`. Near a point `q₀` of the region it is bounded by `C t^(β-1) (1-t)^(γ-1)`, a
-Beta integrand, with `β = re b q₀ / 2`, `γ = re (c q₀ - b q₀) / 2`, and `C` a bound for the kernel
-on a compact neighbourhood. Holomorphy then follows from
-`TauCeti.analyticOnNhd_integral_of_dominated`.
+A Beta-weighted integral $`\int_0^1 t^{b(q) - 1} (1-t)^{c(q) - b(q) - 1} K(q, t)\, dt`, whose
+exponents and continuous kernel depend holomorphically on a parameter $`q` in a finite-dimensional
+complex space, is holomorphic in $`q` on the region
+$`0 < \operatorname{re} b(q) < \operatorname{re} c(q)`. For each $`t \in (0, 1)` the integrand is
+holomorphic in $`q`. Near a point $`q_0` of the region it is bounded by
+$`C t^{\beta-1} (1-t)^{\gamma-1}`, a Beta integrand, with $`\beta = re b q_0 / 2`,
+$`\gamma = \operatorname{re}(c(q_0) - b(q_0)) / 2`, and $`C` a bound for the kernel on a compact
+neighbourhood. Holomorphy then follows from {name}`TauCeti.analyticOnNhd_integral_of_dominated`.
 
-Euler's integrals for the Gauss function and for Appell's `F₁` are such integrals.
+Euler's integrals for the Gauss function and for Appell's $`F_1` are such integrals.
 
-The proof is adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/Hypergeometric/ParameterHolomorphy.lean`.
+The proof is adapted from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMF/Hypergeometric/ParameterHolomorphy.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Hypergeometric/ParameterHolomorphy.lean).
 
 ## Main results
 
-* `Complex.analyticOnNhd_integral_betaIntegrand_mul`: a Beta-weighted integral with a continuous
-  kernel is holomorphic in parameters on which its exponents and kernel depend holomorphically.
+* {forward}`Complex.analyticOnNhd_integral_betaIntegrand_mul`: a Beta-weighted integral with a
+  continuous kernel is holomorphic in parameters on which its exponents and kernel depend
+  holomorphically.
 -/
 
 public section
@@ -39,9 +44,10 @@ namespace Complex
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
 
-/-- Near a point `q₀` of the region `0 < re b q < re c q`, `q ∈ U`, the Beta-weighted integrand
-`t ^ (b q - 1) (1 - t) ^ (c q - b q - 1) K q t` is bounded for `t ∈ (0, 1)`, uniformly in `q`, by
-an integrable function of `t`, when the kernel `K` is continuous on `[0, 1] × U`. -/
+/-- Near a point {lean}`q₀` of the region $`0 < \operatorname{re} b(q) < \operatorname{re} c(q)`,
+$`q \in U`, the Beta-weighted integrand $`t^{b q - 1} (1 - t)^{c q - b q - 1} K q t` is bounded for
+$`t \in (0, 1)`, uniformly in $`q`, by an integrable function of $`t`, when the kernel {lean}`K` is
+continuous on $`[0, 1] \times U`. -/
 private theorem exists_bound_betaIntegrand_mul {b c : V → ℂ} (hb : Continuous b)
     (hc : Continuous c) {K : V → ℝ → ℂ} {U : Set V} (hU : IsOpen U)
     (hK : ContinuousOn (fun p : ℝ × V ↦ K p.2 p.1) (Icc 0 1 ×ˢ U)) {q₀ : V}
@@ -85,11 +91,11 @@ private theorem exists_bound_betaIntegrand_mul {b c : V → ℂ} (hb : Continuou
     · exact hpow ht' hqc
     · exact hC (t, q) ⟨Ioo_subset_Icc_self ht, hq⟩
 
-/-- **Holomorphy of Beta-weighted integrals in parameters.** Let the exponents `b`, `c` depend
-holomorphically on `q` in a finite-dimensional space, and let the kernel `K` be continuous on
-`[0, 1] × U`, `U` open, and holomorphic in `q ∈ U` for each `t ∈ (0, 1)`. Then
-`q ↦ ∫₀¹ t ^ (b q - 1) (1 - t) ^ (c q - b q - 1) K q t dt` is analytic on the region
-`0 < re b q < re c q`, `q ∈ U`. -/
+/-- *Holomorphy of Beta-weighted integrals in parameters.* Let the exponents {lean}`b`, {lean}`c`
+depend holomorphically on $`q` in a finite-dimensional space, and let the kernel {lean}`K` be
+continuous on $`[0, 1] \times U`, {lean}`U` open, and holomorphic in $`q \in U` for each
+$`t \in (0, 1)`. Then $`q \mapsto \int_0^1 t^{b(q) - 1} (1 - t)^{c(q) - b(q) - 1} K(q, t)\, dt` is
+analytic on the region $`0 < \operatorname{re} b(q) < \operatorname{re} c(q)`, $`q \in U`. -/
 theorem analyticOnNhd_integral_betaIntegrand_mul {b c : V → ℂ} (hb : Differentiable ℂ b)
     (hc : Differentiable ℂ c) {K : V → ℝ → ℂ} {U : Set V} (hU : IsOpen U)
     (hK : ContinuousOn (fun p : ℝ × V ↦ K p.2 p.1) (Icc 0 1 ×ˢ U))

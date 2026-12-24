@@ -6,42 +6,63 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.TranslatedTheta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Twisted-translate congruences and integer dilations of `PeriodPair.translatedTheta`
+# Twisted-translate congruences and integer dilations of {name}`PeriodPair.translatedTheta`
 
-For a period pair `L` (`PeriodPair`) and `t : ℂ`, write `θ := L.translatedTheta t`,
-`T_u := (ZLattice.sigmaSignData L.lattice).twistedTranslate u`, and
-`D_θ := ZLattice.sigmaSignData L.lattice +`
-`AppellHumbertData.ofAddChar ((ZLattice.sigmaSignData L.lattice).riemannChar t)`.
-This file establishes the zero-value, congruence-invariance, and integer-dilation properties of
-`T_u θ` used in complex multiplication for translates of `θ` (the half-period hypothesis
-`2 * t ∈ L.lattice` is assumed only where the individual results state it):
+For a period pair $`L` ({name}`PeriodPair`) and $`t : \mathbb{C}`, write $`\theta` for
+{name}`PeriodPair.translatedTheta` of $`L` at $`t`, $`T_u` for
+{name}`TauCeti.AppellHumbertData.twistedTranslate` by $`u` with respect to
+{name}`ZLattice.sigmaSignData` of the lattice of $`L`, and
+$`D_\theta := \operatorname{sigmaSignData}(\operatorname{lattice}(L)) +` the image under
+{name}`TauCeti.AppellHumbertData.ofAddChar` of the {name}`TauCeti.AppellHumbertData.riemannChar` of
+that data at $`t`. This file establishes the zero-value, congruence-invariance, and integer-dilation
+properties of $`T_u \theta` used in complex multiplication for translates of $`\theta` (the
+half-period hypothesis {forward_lean (ns := PeriodPair)}`2 * (t : ℂ) ∈ (L : PeriodPair).lattice` is
+assumed only where the individual results state it):
 
-* `PeriodPair.twistedTranslate_translatedTheta_add_self_apply_zero`:
-  if `t ∉ L.lattice`, `2 * t ∈ L.lattice`, and `θ u = 0`, then `(T_{u + u} θ) 0 = -1`.
-* `PeriodPair.twistedTranslate_translatedTheta_add_two_mul`:
-  if `2 * t ∈ L.lattice`, `N * u ∈ L.lattice`, and `l ∈ L.lattice`, then
-  `T_{u + 2 * N * l} θ = T_u θ`.
-* `PeriodPair.twistedTranslate_translatedTheta_eq_of_sub_eq_two_mul`:
-  invariance `T_{u'} θ = T_u θ` whenever `2 * t ∈ L.lattice`, `N * u ∈ L.lattice`,
-  `l ∈ L.lattice`, and `u' - u = 2 * N * l`.
-* `PeriodPair.twistedTranslate_translatedTheta_comp_intCast_mul_mem_thetaSpace`:
-  if `2 * t ∈ L.lattice` and `n * u ∈ L.lattice` (`n : ℤ`), then `z ↦ (T_u θ) (n * z)` lies in
-  `(n.natAbs ^ 2 • D_θ).thetaSpace`.
-* `PeriodPair.twistedTranslate_translatedTheta_apply_eq_zero_iff`:
-  for `t ∉ L.lattice`, `(T_u θ) w = 0 ↔ w + u + t ∈ L.lattice`.
+* {forward}`PeriodPair.twistedTranslate_translatedTheta_add_self_apply_zero`: if
+  {forward_lean (ns := PeriodPair)}`(t : ℂ) ∉ (L : PeriodPair).lattice`,
+  {forward_lean (ns := PeriodPair)}`2 * (t : ℂ) ∈ (L : PeriodPair).lattice`, and $`\theta u = 0`,
+  then $`(T_{u + u} \theta) 0 = -1`.
+* {forward}`PeriodPair.twistedTranslate_translatedTheta_add_two_mul`: if
+  {forward_lean (ns := PeriodPair)}`2 * (t : ℂ) ∈ (L : PeriodPair).lattice`,
+  {forward_lean (ns := PeriodPair)}`((N : ℕ) : ℂ) * u ∈ (L : PeriodPair).lattice`, and
+  {forward_lean (ns := PeriodPair)}`(l : ℂ) ∈ (L : PeriodPair).lattice`, then
+  $`T_{u + 2 \cdot N \cdot l} \theta = T_u \theta`.
+* {forward}`PeriodPair.twistedTranslate_translatedTheta_eq_of_sub_eq_two_mul`: invariance
+  $`T_{u'} \theta = T_u \theta` whenever
+  {forward_lean (ns := PeriodPair)}`2 * (t : ℂ) ∈ (L : PeriodPair).lattice`,
+  {forward_lean (ns := PeriodPair)}`((N : ℕ) : ℂ) * u ∈ (L : PeriodPair).lattice`,
+  {forward_lean (ns := PeriodPair)}`(l : ℂ) ∈ (L : PeriodPair).lattice`, and
+  $`u' - u = 2 \cdot N \cdot l`.
+* {forward}`PeriodPair.twistedTranslate_translatedTheta_comp_intCast_mul_mem_thetaSpace`: if
+  {forward_lean (ns := PeriodPair)}`2 * (t : ℂ) ∈ (L : PeriodPair).lattice` and
+  {forward_lean (ns := PeriodPair)}`((n : ℤ) : ℂ) * u ∈ (L : PeriodPair).lattice`
+  ($`n : \mathbb{Z}`), then $`z \mapsto (T_u \theta)(n z)` lies in
+  $`\operatorname{thetaSpace}(|n|^2 \cdot D_\theta)`.
+* {forward}`PeriodPair.twistedTranslate_translatedTheta_apply_eq_zero_iff`: for
+  {forward_lean (ns := PeriodPair)}`(t : ℂ) ∉ (L : PeriodPair).lattice`,
+  $`(T_u \theta)(w) = 0 \iff w + u + t \in \operatorname{lattice}(L)`.
 
 ## Provenance
 
-Adapted from `New.CMLattice.twistedTranslate_add_self_apply_zero`,
-`New.CMLattice.twistedTranslate_theta_add_two_mul`,
-`New.CMLattice.twistedTranslate_theta_eq_of_isIntegral`, and
-`New.CMLattice.twistedTranslate_theta_comp_intCast_mul_mem` in
-`grh/src/Lib/CM/ConjugateCurve.lean` of grh-lean (https://github.com/lsernau/grh-lean, commit
-`72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC); the substantive congruence and
-integer-dilation proofs are generalized to `TauCeti.AppellHumbertData` in
-`TauCeti.Analysis.Complex.AppellHumbert.Translation` and specialized to `PeriodPair` here.
+Adapted from the source's lemma on the value at zero of the twisted translate by a doubled zero,
+the source's lemma on shifting the twisted translate of theta by twice a lattice multiple,
+the source's invariance lemma for twisted translates of theta under integral differences, and
+[`New.CMLattice.twistedTranslate_theta_comp_intCast_mul_mem`][ConjugateCurve-587] in
+[grh/src/Lib/CM/ConjugateCurve.lean][ConjugateCurve] of grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC); the substantive congruence and integer-dilation proofs are generalized to
+{name}`TauCeti.AppellHumbertData` in {module}`TauCeti.Analysis.Complex.AppellHumbert.Translation`
+and specialized to {name}`PeriodPair` here.
+
+[ConjugateCurve]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/ConjugateCurve.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[ConjugateCurve-587]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/ConjugateCurve.lean#L587
 -/
 
 public section
@@ -51,8 +72,8 @@ open scoped Real ComplexConjugate
 
 namespace PeriodPair
 
-/-- If `t ∉ L.lattice`, `2 * t ∈ L.lattice`, and `L.translatedTheta t u = 0`, then the twisted
-translate of `L.translatedTheta t` by `u + u` takes the value `-1` at `0`. -/
+/-- If {lean}`t ∉ L.lattice`, {lean}`2 * t ∈ L.lattice`, and {lean}`L.translatedTheta t u = 0`, then
+the twisted translate of {lean}`L.translatedTheta t` by $`u + u` takes the value $`-1` at $`0`. -/
 theorem twistedTranslate_translatedTheta_add_self_apply_zero (L : PeriodPair) {t u : ℂ}
     (ht : t ∉ L.lattice) (h2t : 2 * t ∈ L.lattice) (hu : L.translatedTheta t u = 0) :
     (ZLattice.sigmaSignData L.lattice).twistedTranslate (u + u) (L.translatedTheta t) 0 = -1 := by
@@ -88,8 +109,9 @@ theorem twistedTranslate_translatedTheta_add_self_apply_zero (L : PeriodPair) {t
       = (Dθ.semichar l : ℂ) := h0
     _ = -1 := by simp [Dθ, hsig, hrc]
 
-/-- If `2 * t ∈ L.lattice`, `N * u ∈ L.lattice`, and `l ∈ L.lattice`, then shifting the
-translation parameter `u` by `2 * N * l` leaves `T_u (L.translatedTheta t)` unchanged. -/
+/-- If {lean}`2 * t ∈ L.lattice`, {lean}`N * u ∈ L.lattice`, and {lean}`l ∈ L.lattice`, then
+shifting the translation parameter {lean}`u` by $`2 \cdot N \cdot l` leaves
+$`T_u` applied to {lean}`L.translatedTheta t` unchanged. -/
 theorem twistedTranslate_translatedTheta_add_two_mul (L : PeriodPair) {t u l : ℂ} {N : ℕ}
     (h2t : 2 * t ∈ L.lattice) (hu : (N : ℂ) * u ∈ L.lattice) (hl : l ∈ L.lattice) :
     (ZLattice.sigmaSignData L.lattice).twistedTranslate (u + 2 * N * l) (L.translatedTheta t) =
@@ -100,8 +122,9 @@ theorem twistedTranslate_translatedTheta_add_two_mul (L : PeriodPair) {t u l : �
     AppellHumbertData.twistedTranslate_add_two_mul_nsmul_of_mem_thetaSpace
       (L.translatedTheta_mem_thetaSpace t) hNu (L.semichar_translatedTheta_sq_eq_one h2t ⟨l, hl⟩)
 
-/-- Invariance of twisted translates of `L.translatedTheta t` under congruences `u' - u = 2 * N * l`
-when `2 * t ∈ L.lattice`, `N * u ∈ L.lattice`, and `l ∈ L.lattice`. -/
+/-- Invariance of twisted translates of {lean}`L.translatedTheta t` under congruences
+$`u' - u = 2 \cdot N \cdot l` when {lean}`2 * t ∈ L.lattice`, {lean}`N * u ∈ L.lattice`, and
+{lean}`l ∈ L.lattice`. -/
 theorem twistedTranslate_translatedTheta_eq_of_sub_eq_two_mul (L : PeriodPair) {t u u' l : ℂ}
     {N : ℕ} (h2t : 2 * t ∈ L.lattice) (hu : (N : ℂ) * u ∈ L.lattice) (hl : l ∈ L.lattice)
     (hsub : u' - u = 2 * N * l) :
@@ -110,10 +133,11 @@ theorem twistedTranslate_translatedTheta_eq_of_sub_eq_two_mul (L : PeriodPair) {
   have hu' : u' = u + 2 * N * l := eq_add_of_sub_eq' hsub
   rw [hu', L.twistedTranslate_translatedTheta_add_two_mul h2t hu hl]
 
-/-- For a half-period `t` (`2 * t ∈ L.lattice`) and `n : ℤ` with `n * u ∈ L.lattice`, the dilated
-twisted translate `z ↦ (T_u (L.translatedTheta t)) (n * z)` lies in
-`(n.natAbs ^ 2 • D_θ).thetaSpace`, where `D_θ = ZLattice.sigmaSignData L.lattice +`
-`AppellHumbertData.ofAddChar ((ZLattice.sigmaSignData L.lattice).riemannChar t)`. -/
+/-- For a half-period {lean}`t` ({lean}`2 * t ∈ L.lattice`) and $`n : \mathbb{Z}` with
+{lean}`n * u ∈ L.lattice`, the dilated twisted translate $`z \mapsto (T_u \theta)(n z)`, where
+$`\theta` is {lean}`L.translatedTheta t` lies in $`\operatorname{thetaSpace}(|n|^2 \cdot D_\theta)`,
+where $`D_\theta` is the sum of {lean}`ZLattice.sigmaSignData L.lattice` and
+{lean}`AppellHumbertData.ofAddChar ((ZLattice.sigmaSignData L.lattice).riemannChar t)`. -/
 theorem twistedTranslate_translatedTheta_comp_intCast_mul_mem_thetaSpace (L : PeriodPair) {t u : ℂ}
     (h2t : 2 * t ∈ L.lattice) {n : ℤ} (hu : (n : ℂ) * u ∈ L.lattice) :
     (fun z : ℂ ↦
@@ -133,8 +157,8 @@ theorem twistedTranslate_translatedTheta_comp_intCast_mul_mem_thetaSpace (L : Pe
   exact AppellHumbertData.twistedTranslate_comp_zsmul_mem_thetaSpace
     (L.translatedTheta_mem_thetaSpace t) (L.semichar_translatedTheta_sq_eq_one h2t) hnu
 
-/-- For `t ∉ L.lattice`, the twisted translate `T_u (L.translatedTheta t)` vanishes at `w` if and
-only if `w + u + t ∈ L.lattice`. -/
+/-- For {lean}`t ∉ L.lattice`, the twisted translate $`T_u` applied to {lean}`L.translatedTheta t`
+vanishes at {lean}`w` if and only if {lean}`w + u + t ∈ L.lattice`. -/
 theorem twistedTranslate_translatedTheta_apply_eq_zero_iff (L : PeriodPair) {t u : ℂ}
     (ht : t ∉ L.lattice) (w : ℂ) :
     (ZLattice.sigmaSignData L.lattice).twistedTranslate u (L.translatedTheta t) w = 0 ↔

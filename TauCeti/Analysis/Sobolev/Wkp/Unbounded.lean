@@ -14,68 +14,75 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Polynomial
 import TauCeti.Analysis.Sobolev.Dilation
 import TauCeti.MeasureTheory.Function.LpSeminorm.LpNorm
 import TauCeti.MeasureTheory.Function.LpSeminorm.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# No `W^{l,∞}` bound in the critical Sobolev embedding
+# No $`W^{l,\infty}` bound in the critical Sobolev embedding
 
-Let `E` be a real inner product space of dimension `n ≥ 1`, `Ω ⊆ E` a nonempty open set,
-`1 < p < ∞`, and `k > l ≥ 0` integers with `(k - l) p = n`. In this critical case of the Sobolev
-embedding the `l`-th derivatives of `W^{k,p}` functions lie locally in `L^q` for every finite `q`
-(Adams–Fournier, Theorem 4.12), but not in `L^∞`: the `l`-th derivative of a test function is not
-bounded by its `W^{k,p}(Ω)` norm
-(`TauCeti.Wkp.not_exists_forall_norm_iteratedFDeriv_le_mul_norm_ofTestFunctionₗ`). So no
-continuous linear map `W^{k,p}(Ω) → W^{l,∞}(Ω)` extends the identity of test functions
-(`TauCeti.Wkp.not_exists_continuousLinearMap_apply_ofTestFunctionₗ_eq_ofTestFunctionₗ`). For
-`p = 1` the situation is different: `W^{n+l,1}(E)` does embed into `W^{l,∞}(E)`
-(`TauCeti.Wkp.toWkpTopOne`).
+Let $`E` be a real inner product space of dimension $`n \ge 1`, $`\Omega \subseteq E` a nonempty
+open set, $`1 < p < \infty`, and $`k > l \ge 0` integers with $`(k - l) p = n`. In this critical
+case of the Sobolev embedding the $`l`-th derivatives of $`W^{k,p}` functions lie locally in $`L^q`
+for every finite $`q` (Adams–Fournier, Theorem 4.12), but not in $`L^{\infty}`: the $`l`-th
+derivative of a test function is not bounded by its $`W^{k,p}(\Omega)` norm
+({forward}`TauCeti.Wkp.not_exists_forall_norm_iteratedFDeriv_le_mul_norm_ofTestFunctionₗ`). So no
+continuous linear map $`W^{k,p}(\Omega) \to W^{l,\infty}(\Omega)` extends the identity of test
+functions
+({forward}`TauCeti.Wkp.not_exists_continuousLinearMap_apply_ofTestFunctionₗ_eq_ofTestFunctionₗ`).
+For $`p = 1` the situation is different: $`W^{n+l,1}(E)` does embed into $`W^{l,\infty}(E)`
+({name (scope := "TauCeti.Analysis.Sobolev.Wkp.CriticalEmbedding")}`TauCeti.Wkp.toWkpTopOne`).
 
 ## The construction
 
 The example is a dyadic sum of rescaled copies of one profile, the discrete form of
-`log log (1 / ‖x‖)`. Take a nonzero vector `v`, a smooth bump `φ` equal to `1` on
-`closedBall 0 (r / 4)` and vanishing off `ball 0 (r / 3)`, and the profile
+$`\log \log (1 / \|x\|)`. Take a nonzero vector $`v`, a smooth bump $`\varphi` equal to $`1` on
+$`\operatorname{closedBall}(0, r / 4)` and vanishing off $`\operatorname{ball}(0, r / 3)`, and the
+profile
 
-`g(z) = ⟪v, z⟫ ^ l φ(z)`.
+$`g(z) = \langle v, z \rangle^{l} \varphi(z)`.
 
-Near `0` it is the homogeneous polynomial `⟪v, z⟫ ^ l`, so `Dˡ g(0) ≠ 0` while every derivative of
-`g` of order above `l` vanishes on `ball 0 (r / 4)` (`TauCeti.iteratedFDeriv_prod_eq_zero`); in
-particular `Dᵏ g` is carried by the annulus `r / 4 ≤ ‖z‖ ≤ r / 3`. With `t_j = 2 ^ j` and
-`a_j = 1 / (j + 1)` put
+Near $`0` it is the homogeneous polynomial $`\langle v, z \rangle^{l}`, so $`D^l g(0) \ne 0` while
+every derivative of $`g` of order above $`l` vanishes on $`\operatorname{ball}(0, r / 4)`
+({name}`TauCeti.iteratedFDeriv_prod_eq_zero`); in particular $`D^k g` is carried by the annulus
+$`r / 4 \le \|z\| \le r / 3`. With $`t_j = 2^j` and $`a_j = 1 / (j + 1)` put
 
-`f_N(z) = ∑_{j < N} a_j t_j ^ (-l) g(t_j z)`.
+$`f_N(z) = \sum_{j < N} a_j t_j^{-l} g(t_j z)`.
 
-* At the origin the factors `t_j ^ (-l)` and `t_j ^ l` cancel, so
-  `Dˡ f_N(0) = (∑_{j < N} a_j) Dˡ g(0)`, which tends to infinity with the harmonic series.
-* The `Lᵖ` norm of `Dⁱ` of the `j`-th term is `a_j t_j ^ (i - l - n / p) ‖Dⁱ g‖_p
-  = a_j t_j ^ (i - k) ‖Dⁱ g‖_p` (`MeasureTheory.Measure.lpNorm_iteratedFDeriv_comp_smul`). For
-  `i < k` these form a geometric series.
-* For `i = k` the factor is `a_j`, and the triangle inequality only gives the divergent
-  `∑ a_j`. But the `k`-th derivatives of the terms are carried by the disjoint annuli
-  `r / 4 ≤ t_j ‖z‖ ≤ r / 3`, so the `p`-th powers of their `Lᵖ` norms add
-  (`MeasureTheory.eLpNorm_finsetSum_rpow_of_pairwise_aedisjoint`), and
-  `‖Dᵏ f_N‖_p ^ p ≤ ∑_j a_j ^ p ‖Dᵏ g‖_p ^ p` stays bounded since `p > 1`.
+* At the origin the factors $`t_j^{-l}` and $`t_j^l` cancel, so
+  $`D^l f_N(0) = (\sum_{j < N} a_j) D^l g(0)`, which tends to infinity with the harmonic series.
+* The $`L^p` norm of $`D^i` of the $`j`-th term is
+  $`a_j t_j^{i - l - n / p} \|D^i g\|_p = a_j t_j^{i - k} \|D^i g\|_p`
+  ({name}`MeasureTheory.Measure.lpNorm_iteratedFDeriv_comp_smul`). For $`i < k` these form a
+  geometric series.
+* For $`i = k` the factor is $`a_j`, and the triangle inequality only gives the divergent
+  $`\sum a_j`. But the $`k`-th derivatives of the terms are carried by the disjoint annuli
+  $`r / 4 \le t_j \|z\| \le r / 3`, so the $`p`-th powers of their $`L^p` norms add
+  ({name}`MeasureTheory.eLpNorm_finsetSum_rpow_of_pairwise_aedisjoint`), and
+  $`\|D^k f_N\|_p^p \le \sum_j a_j^p \|D^k g\|_p^p` stays bounded since $`p > 1`.
 
-Translated into a ball inside `Ω`, the `f_N` are test functions bounded in `W^{k,p}(Ω)` whose
-`l`-th derivatives at the centre tend to infinity
-(`TauCeti.Wkp.exists_seq_norm_ofTestFunctionₗ_le_and_tendsto_norm_iteratedFDeriv`).
+Translated into a ball inside $`\Omega`, the $`f_N` are test functions bounded in $`W^{k,p}(\Omega)`
+whose $`l`-th derivatives at the centre tend to infinity
+({forward}`TauCeti.Wkp.exists_seq_norm_ofTestFunctionₗ_le_and_tendsto_norm_iteratedFDeriv`).
 
 ## Main results
 
-* `TauCeti.Wkp.exists_seq_norm_ofTestFunctionₗ_le_and_tendsto_norm_iteratedFDeriv`: test functions
-  bounded in `W^{k,p}(Ω)`, supported in any given neighbourhood of a point of `Ω`, whose `l`-th
-  derivatives at that point tend to infinity.
-* `TauCeti.Wkp.not_exists_forall_norm_iteratedFDeriv_le_mul_norm_ofTestFunctionₗ`: no bound
-  `‖Dˡ φ(x)‖ ≤ C ‖φ‖_{W^{k,p}(Ω)}` for test functions.
-* `TauCeti.Wkp.not_exists_continuousLinearMap_apply_ofTestFunctionₗ_eq_ofTestFunctionₗ`: no
-  continuous linear map `W^{k,p}(Ω) → W^{l,∞}(Ω)` is the identity on test functions.
+* {forward}`TauCeti.Wkp.exists_seq_norm_ofTestFunctionₗ_le_and_tendsto_norm_iteratedFDeriv`: test
+  functions bounded in $`W^{k,p}(\Omega)`, supported in any given neighbourhood of a point of
+  $`\Omega`, whose $`l`-th derivatives at that point tend to infinity.
+* {forward}`TauCeti.Wkp.not_exists_forall_norm_iteratedFDeriv_le_mul_norm_ofTestFunctionₗ`: no bound
+  $`\|D^l \varphi(x)\| \le C \|\varphi\|_{W^{k,p}(\Omega)}` for test functions.
+* {forward}`TauCeti.Wkp.not_exists_continuousLinearMap_apply_ofTestFunctionₗ_eq_ofTestFunctionₗ`: no
+  continuous linear map $`W^{k,p}(\Omega) \to W^{l,\infty}(\Omega)` is the identity on test
+  functions.
 
 ## References
 
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Academic Press, 2003,
-  Theorem 4.12 (the critical case `mp = n` of the Sobolev embedding, into `L^q` for every finite
-  `q`, and the failure of the embedding into `L^∞` for `p > 1`).
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.6.3 (the example
-  `log log (1 / |x|)` of an unbounded function in `W^{1,n}`).
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Academic Press, 2003,
+  Theorem 4.12 (the critical case $`mp = n` of the Sobolev embedding, into $`L^q` for every finite
+  $`q`, and the failure of the embedding into $`L^{\infty}` for $`p > 1`).
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.6.3 (the example
+  $`\log \log (1 / |x|)` of an unbounded function in $`W^{1,n}`).
 -/
 
 public section
@@ -91,9 +98,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-! ### The profile -/
 
-/-- A smooth profile vanishing off `closedBall 0 (r / 3)` whose `l`-th derivative at `0` does not
-vanish, and whose derivatives of every order above `l` are carried by the annulus
-`r / 4 ≤ ‖z‖ ≤ r / 3`. -/
+/-- A smooth profile vanishing off {lean}`closedBall 0 (r / 3)` whose {lean}`l`-th derivative at
+$`0` does not vanish, and whose derivatives of every order above {lean}`l` are carried by the
+annulus $`r / 4 \le \|z\| \le r / 3`. -/
 private theorem exists_profile [Nontrivial E] {r : ℝ} (hr : 0 < r) (l : ℕ) :
     ∃ g : E → ℝ, ContDiff ℝ ∞ g ∧ (∀ z, r / 3 < ‖z‖ → g z = 0) ∧
       iteratedFDeriv ℝ l g 0 ≠ 0 ∧
@@ -127,11 +134,11 @@ private theorem exists_profile [Nontrivial E] {r : ℝ} (hr : 0 < r) (l : ℕ) :
 
 /-! ### The dyadic sums -/
 
-/-- The `j`-th term `z ↦ (j + 1)⁻¹ 2 ^ (-j l) g(2 ^ j z)` of the dyadic sums. -/
+/-- The {lean}`j`-th term $`z \mapsto (j + 1)^{-1} 2^{-j l} g(2^j z)` of the dyadic sums. -/
 private def dyadicTerm (g : E → ℝ) (l j : ℕ) : E → ℝ :=
   fun z => 1 / ((j : ℝ) + 1) * (((2 : ℝ) ^ j) ^ l)⁻¹ * g ((2 : ℝ) ^ j • z)
 
-/-- The `i`-th derivative of `z ↦ c g(t z)` is `c tⁱ Dⁱ g(t z)`. -/
+/-- The {lean}`i`-th derivative of $`z \mapsto c g(t z)` is $`c t^i D^i g(t z)`. -/
 private theorem iteratedFDeriv_const_mul_comp_smul {g : E → ℝ} (hg : ContDiff ℝ ∞ g) (c t : ℝ)
     (i : ℕ) (z : E) :
     iteratedFDeriv ℝ i (fun z => c * g (t • z)) z =
@@ -145,7 +152,7 @@ private theorem contDiff_dyadicTerm {g : E → ℝ} (hg : ContDiff ℝ ∞ g) (l
     ContDiff ℝ ∞ (dyadicTerm g l j) :=
   contDiff_const.mul (hg.comp (contDiff_const_smul _))
 
-/-- The terms vanish off `closedBall 0 (r / 3)` when `g` does. -/
+/-- The terms vanish off {lean}`closedBall 0 (r / 3)` when {lean}`g` does. -/
 private theorem dyadicTerm_eq_zero {g : E → ℝ} {r : ℝ} (hg0 : ∀ z, r / 3 < ‖z‖ → g z = 0)
     (l j : ℕ) {z : E} (hz : r / 3 < ‖z‖) : dyadicTerm g l j z = 0 := by
   have h1 : (1 : ℝ) ≤ 2 ^ j := one_le_pow₀ one_le_two
@@ -160,15 +167,16 @@ private theorem iteratedFDeriv_dyadicTerm {g : E → ℝ} (hg : ContDiff ℝ ∞
         iteratedFDeriv ℝ i g ((2 : ℝ) ^ j • z) :=
   iteratedFDeriv_const_mul_comp_smul hg _ _ i z
 
-/-- At the origin the factors `2 ^ (-j l)` and `2 ^ (j l)` cancel: the `l`-th derivative of the
-`j`-th term is `(j + 1)⁻¹ Dˡ g(0)`. -/
+/-- At the origin the factors $`2^{-j l}` and $`2^{j l}` cancel: the {lean}`l`-th derivative of the
+{lean}`j`-th term is $`(j + 1)^{-1} D^l g(0)`. -/
 private theorem iteratedFDeriv_dyadicTerm_zero {g : E → ℝ} (hg : ContDiff ℝ ∞ g) (l j : ℕ) :
     iteratedFDeriv ℝ l (dyadicTerm g l j) 0 = (1 / ((j : ℝ) + 1)) • iteratedFDeriv ℝ l g 0 := by
   rw [iteratedFDeriv_dyadicTerm hg, smul_zero,
     inv_mul_cancel_right₀ (pow_ne_zero l (by positivity))]
 
-/-- Where the `k`-th derivative of the `j`-th term does not vanish, `r / 4 ≤ 2 ^ j ‖z‖ ≤ r / 3`,
-if `Dᵏ g` is carried by the annulus `r / 4 ≤ ‖z‖ ≤ r / 3`. -/
+/-- Where the {lean}`k`-th derivative of the {lean}`j`-th term does not vanish,
+$`r / 4 \le 2^j \|z\| \le r / 3`, if $`D^k g` is carried by the annulus
+$`r / 4 \le \|z\| \le r / 3`. -/
 private theorem mem_annulus_of_iteratedFDeriv_dyadicTerm_ne_zero {g : E → ℝ}
     (hg : ContDiff ℝ ∞ g) {r : ℝ} {k : ℕ}
     (hgk : ∀ z, iteratedFDeriv ℝ k g z ≠ 0 → r / 4 ≤ ‖z‖ ∧ ‖z‖ ≤ r / 3) {l j : ℕ} {z : E}
@@ -178,8 +186,8 @@ private theorem mem_annulus_of_iteratedFDeriv_dyadicTerm_ne_zero {g : E → ℝ}
   have h := hgk _ hz.2
   rwa [norm_smul, Real.norm_of_nonneg (by positivity)] at h
 
-/-- The `k`-th derivatives of two different terms have disjoint supports: the annuli
-`r / 4 ≤ 2 ^ j ‖z‖ ≤ r / 3` are disjoint for different `j`. -/
+/-- The {lean}`k`-th derivatives of two different terms have disjoint supports: the annuli
+$`r / 4 \le 2^j \|z\| \le r / 3` are disjoint for different {lean}`j`. -/
 private theorem disjoint_support_iteratedFDeriv_dyadicTerm {g : E → ℝ} (hg : ContDiff ℝ ∞ g)
     {r : ℝ} (hr : 0 < r) {k : ℕ}
     (hgk : ∀ z, iteratedFDeriv ℝ k g z ≠ 0 → r / 4 ≤ ‖z‖ ∧ ‖z‖ ≤ r / 3) (l : ℕ) {i j : ℕ}
@@ -199,8 +207,8 @@ private theorem disjoint_support_iteratedFDeriv_dyadicTerm {g : E → ℝ} (hg :
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {mu : Measure E}
   [mu.IsAddHaarMeasure]
 
-/-- The `Lᵖ` norm of the `i`-th derivative of `z ↦ c g(t z)` is
-`|c| |t| ^ (i - n / p) ‖Dⁱ g‖_p`, for `t ≠ 0`. -/
+/-- The $`L^p` norm of the {lean}`i`-th derivative of $`z \mapsto c g(t z)` is
+$`|c| |t|^{i - n / p} \|D^i g\|_p`, for $`t \ne 0`. -/
 private theorem lpNorm_iteratedFDeriv_const_mul_comp_smul {g : E → ℝ} (hg : ContDiff ℝ ∞ g)
     (c : ℝ) {t : ℝ} (ht : t ≠ 0) (i : ℕ) (p : ℝ≥0∞) :
     lpNorm (iteratedFDeriv ℝ i fun z => c * g (t • z)) p mu =
@@ -221,8 +229,8 @@ private theorem memLp_iteratedFDeriv_dyadicTerm {g : E → ℝ} (hg : ContDiff �
       (HasCompactSupport.intro (isCompact_closedBall 0 (r / 3)) fun z hz =>
         dyadicTerm_eq_zero hg0 l j (by simpa using hz)).iteratedFDeriv i
 
-/-- If `(k - l) p = n`, the `Lᵖ` norm of the `i`-th derivative of the `j`-th term is
-`(j + 1)⁻¹ (2 ^ j) ^ (i - k) ‖Dⁱ g‖_p`. -/
+/-- If $`(k - l) p = n`, the $`L^p` norm of the {lean}`i`-th derivative of the {lean}`j`-th term is
+$`(j + 1)^{-1} (2^j)^{i - k} \|D^i g\|_p`. -/
 private theorem lpNorm_iteratedFDeriv_dyadicTerm {g : E → ℝ} (hg : ContDiff ℝ ∞ g) {p : ℝ≥0∞}
     (hp : 0 < p.toReal) {k l : ℕ} (hkl : ((k : ℝ) - l) * p.toReal = finrank ℝ E) (i j : ℕ) :
     lpNorm (iteratedFDeriv ℝ i (dyadicTerm g l j)) p mu =
@@ -242,8 +250,8 @@ private theorem lpNorm_iteratedFDeriv_dyadicTerm {g : E → ℝ} (hg : ContDiff 
   rw [hsplit]
   field_simp
 
-/-- Below order `k` the `Lᵖ` norms of the derivatives of the terms form a geometric series, so
-`‖Dⁱ f_N‖_p ≤ 2 ‖Dⁱ g‖_p` for `i < k`. -/
+/-- Below order {lean}`k` the $`L^p` norms of the derivatives of the terms form a geometric series,
+so $`\|D^i f_N\|_p \le 2 \|D^i g\|_p` for $`i < k`. -/
 private theorem lpNorm_iteratedFDeriv_sum_dyadicTerm_le_of_lt {g : E → ℝ} (hg : ContDiff ℝ ∞ g)
     {r : ℝ} (hg0 : ∀ z, r / 3 < ‖z‖ → g z = 0) {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : 0 < p.toReal)
     {k l : ℕ} (hkl : ((k : ℝ) - l) * p.toReal = finrank ℝ E) {i : ℕ} (hi : i < k) (N : ℕ) :
@@ -271,8 +279,9 @@ private theorem lpNorm_iteratedFDeriv_sum_dyadicTerm_le_of_lt {g : E → ℝ} (h
         rw [← Finset.sum_mul]
         exact mul_le_mul_of_nonneg_right (sum_geometric_two_le N) lpNorm_nonneg
 
-/-- At order `k` the derivatives of the terms are carried by disjoint annuli, so the `p`-th powers
-of their `Lᵖ` norms add, and `‖Dᵏ f_N‖_p ≤ (∑_j (j + 1) ^ (-p)) ^ (1 / p) ‖Dᵏ g‖_p`. -/
+/-- At order {lean}`k` the derivatives of the terms are carried by disjoint annuli, so the
+{lean}`p`-th powers of their $`L^p` norms add, and
+$`\|D^k f_N\|_p \le (\sum_j (j + 1)^{-p})^{1 / p} \|D^k g\|_p`. -/
 private theorem lpNorm_iteratedFDeriv_sum_dyadicTerm_le {g : E → ℝ} (hg : ContDiff ℝ ∞ g)
     {r : ℝ} (hr : 0 < r) (hg0 : ∀ z, r / 3 < ‖z‖ → g z = 0) {p : ℝ≥0∞} (hp1 : 1 < p)
     (hp : p ≠ ⊤) {k l : ℕ} (hkl : ((k : ℝ) - l) * p.toReal = finrank ℝ E)
@@ -323,17 +332,18 @@ private theorem lpNorm_iteratedFDeriv_sum_dyadicTerm_le {g : E → ℝ} (hg : Co
           Real.rpow_rpow_inv lpNorm_nonneg hq0.ne']
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- Since `n ≥ 1`, the relation `(k - l) p = n` forces `p ≠ ∞`, as `∞.toReal = 0`. -/
+/-- Since $`n \ge 1`, the relation $`(k - l) p = n` forces $`p \ne \infty`, as {lean}`∞.toReal = 0`.
+-/
 private theorem ne_top_of_sub_mul_toReal_eq [Nontrivial E] {p : ℝ≥0∞} {k l : ℕ}
     (hkl : ((k : ℝ) - l) * p.toReal = finrank ℝ E) : p ≠ ⊤ := by
   rintro rfl
   rw [ENNReal.toReal_top, mul_zero] at hkl
   exact (Nat.cast_pos.2 Module.finrank_pos).ne hkl
 
-/-- **The dyadic sums.** Let `1 < p` and `(k - l) p = n`, so that `p < ∞`. For every `r > 0`
-there are smooth functions `f_N` vanishing off `closedBall 0 (r / 3)` whose derivatives of order
-at most `k` are bounded in `Lᵖ` uniformly in `N`, and whose `l`-th derivatives at `0` tend to
-infinity. -/
+/-- *The dyadic sums.* Let $`1 < p` and $`(k - l) p = n`, so that $`p < \infty`. For every $`r > 0`
+there are smooth functions $`f_N` vanishing off {lean}`closedBall 0 (r / 3)` whose derivatives of
+order at most {lean}`k` are bounded in $`L^p` uniformly in $`N`, and whose {lean}`l`-th derivatives
+at $`0` tend to infinity. -/
 private theorem exists_seq_aux [Nontrivial E] {r : ℝ} (hr : 0 < r) {p : ℝ≥0∞} (hp1 : 1 < p)
     {k l : ℕ} (hkl : ((k : ℝ) - l) * p.toReal = finrank ℝ E) :
     ∃ (f : ℕ → E → ℝ) (C : ℝ), (∀ N, ContDiff ℝ ∞ (f N)) ∧ (∀ N z, r / 3 < ‖z‖ → f N z = 0) ∧
@@ -380,10 +390,11 @@ namespace Wkp
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Test functions bounded in `W^{k,p}(Ω)` with unbounded `l`-th derivatives.** Let `Ω` be an
-open subset of a space of dimension `n ≥ 1`, `x₀ ∈ Ω`, `1 < p`, and `(k - l) p = n` (so `p < ∞`).
-Then there are test functions on `Ω`, bounded in `W^{k,p}(Ω)` and supported in any given
-neighbourhood `K` of `x₀`, whose `l`-th derivatives at `x₀` tend to infinity. -/
+/-- *Test functions bounded in $`W^{k,p}(\Omega)` with unbounded {lean}`l`-th derivatives.* Let
+$`\Omega` be an open subset of a space of dimension $`n \ge 1`, $`x_0 \in \Omega`, $`1 < p`, and
+$`(k - l) p = n` (so $`p < \infty`). Then there are test functions on $`\Omega`, bounded in
+$`W^{k,p}(\Omega)` and supported in any given neighbourhood {lean}`K` of {lean}`x₀`, whose
+{lean}`l`-th derivatives at {lean}`x₀` tend to infinity. -/
 theorem exists_seq_norm_ofTestFunctionₗ_le_and_tendsto_norm_iteratedFDeriv [Nontrivial E]
     {Omega : Opens E} {x₀ : E} (hx₀ : x₀ ∈ Omega) {K : Set E} (hK : K ∈ 𝓝 x₀) (hp1 : 1 < p)
     {k l : ℕ} (hkl : ((k : ℝ) - l) * p.toReal = finrank ℝ E) :
@@ -408,9 +419,10 @@ theorem exists_seq_norm_ofTestFunctionₗ_le_and_tendsto_norm_iteratedFDeriv [No
   · simp only [u, TestFunction.coe_mk, iteratedFDeriv_comp_sub', lpNorm_comp_sub_right]
   · simpa [u, iteratedFDeriv_comp_sub] using hfl
 
-/-- **No `L^∞` bound for the `l`-th derivative in the critical case.** For a nonempty open set
-`Ω` in a space of dimension `n ≥ 1`, `1 < p` and `(k - l) p = n`, there is no constant `C`
-with `‖Dˡ φ(x)‖ ≤ C ‖φ‖_{W^{k,p}(Ω)}` for every test function `φ` on `Ω` and every point `x`. -/
+/-- *No $`L^{\infty}` bound for the {lean}`l`-th derivative in the critical case.* For a nonempty
+open set $`\Omega` in a space of dimension $`n \ge 1`, $`1 < p` and $`(k - l) p = n`, there is no
+constant $`C` with $`\|D^l \varphi(x)\| \le C \|\varphi\|_{W^{k,p}(\Omega)}` for every test function
+$`\varphi` on $`\Omega` and every point $`x`. -/
 theorem not_exists_forall_norm_iteratedFDeriv_le_mul_norm_ofTestFunctionₗ [Nontrivial E]
     {Omega : Opens E} (hΩ : (Omega : Set E).Nonempty) (hp1 : 1 < p) {k l : ℕ}
     (hkl : ((k : ℝ) - l) * p.toReal = finrank ℝ E) :
@@ -427,9 +439,9 @@ theorem not_exists_forall_norm_iteratedFDeriv_le_mul_norm_ofTestFunctionₗ [Non
       (mul_le_mul_of_nonneg_left (hB N) (le_max_right C 0))
   linarith
 
-/-- **The critical embedding misses `W^{l,∞}`.** For a nonempty open set `Ω` in a space of
-dimension `n ≥ 1`, `1 < p` and `(k - l) p = n`, no continuous linear map
-`W^{k,p}(Ω) → W^{l,∞}(Ω)` is the identity on test functions. -/
+/-- *The critical embedding misses $`W^{l,\infty}`.* For a nonempty open set $`\Omega` in a space of
+dimension $`n \ge 1`, $`1 < p` and $`(k - l) p = n`, no continuous linear map
+$`W^{k,p}(\Omega) \to W^{l,\infty}(\Omega)` is the identity on test functions. -/
 theorem not_exists_continuousLinearMap_apply_ofTestFunctionₗ_eq_ofTestFunctionₗ [Nontrivial E]
     {Omega : Opens E} (hΩ : (Omega : Set E).Nonempty) (hp1 : 1 < p) {k l : ℕ}
     (hkl : ((k : ℝ) - l) * p.toReal = finrank ℝ E) :

@@ -8,35 +8,43 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Airy.Basic
 import TauCeti.Analysis.SpecialFunctions.Airy.Equation
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.CubeArgument
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maclaurin series of the Airy functions
 
-The Maclaurin series of `Ai`, `Bi` and their derivatives in the Pochhammer form of
-DLMF 9.4.1–9.4.4:
+The Maclaurin series of $`\operatorname{Ai}`, $`\operatorname{Bi}` and their derivatives in the
+Pochhammer form of DLMF 9.4.1–9.4.4:
 
-`Ai(z) = Ai(0) ∑ₖ 3^k (⅓)_k z^{3k}/(3k)! + Ai′(0) ∑ₖ 3^k (⅔)_k z^{3k+1}/(3k + 1)!`,
+$`\operatorname{Ai}(z) = \operatorname{Ai}(0) \sum_k 3^k \left(\tfrac{1}{3}\right)_k \frac{z^{3k}}{(3k)!} + \operatorname{Ai}'(0) \sum_k 3^k \left(\tfrac{2}{3}\right)_k \frac{z^{3k+1}}{(3k + 1)!}`,
 
-`Ai′(z) = Ai′(0) ∑ₖ 3^k (⅔)_k z^{3k}/(3k)! + Ai(0) ∑ₖ 3^k (4/3)_k z^{3k+2}/(3k + 2)!`,
+$`\operatorname{Ai}'(z) = \operatorname{Ai}'(0) \sum_k 3^k \left(\tfrac{2}{3}\right)_k \frac{z^{3k}}{(3k)!} + \operatorname{Ai}(0) \sum_k 3^k \left(\tfrac{4}{3}\right)_k \frac{z^{3k+2}}{(3k + 2)!}`,
 
-and the same for `Bi` and `Bi′` with `Bi(0)`, `Bi′(0)` in place of `Ai(0)`, `Ai′(0)`. They follow
-from the hypergeometric definitions of `TauCeti.Analysis.SpecialFunctions.Airy.Basic`, the
-derivative formulas of `TauCeti.Analysis.SpecialFunctions.Airy.Equation`, and the Pochhammer-form
-series of `₀F₁(; b; z³/9)` for `b = ⅓, ⅔, 4/3, 5/3` of
-`TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.CubeArgument`.
+and the same for $`\operatorname{Bi}` and $`\operatorname{Bi}'` with $`\operatorname{Bi}(0)`,
+$`\operatorname{Bi}'(0)` in place of $`\operatorname{Ai}(0)`, $`\operatorname{Ai}'(0)`. They follow
+from the hypergeometric definitions of {module}`TauCeti.Analysis.SpecialFunctions.Airy.Basic`, the
+derivative formulas of {module}`TauCeti.Analysis.SpecialFunctions.Airy.Equation`, and the
+Pochhammer-form series of $`{}_0F_1(;\, b;\, z^3/9)` for
+$`b = \tfrac{1}{3}, \tfrac{2}{3}, \tfrac{4}{3}, \tfrac{5}{3}` of
+{module}`TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.CubeArgument`.
 
 ## Main results
 
-* `TauCeti.hasSum_airyAi`, `TauCeti.hasSum_airyBi`: DLMF 9.4.1 and 9.4.3.
-* `TauCeti.hasSum_deriv_airyAi`, `TauCeti.hasSum_deriv_airyBi`: DLMF 9.4.2 and 9.4.4.
+* {forward}`TauCeti.hasSum_airyAi`, {forward}`TauCeti.hasSum_airyBi`: DLMF 9.4.1 and 9.4.3.
+* {forward}`TauCeti.hasSum_deriv_airyAi`, {forward}`TauCeti.hasSum_deriv_airyBi`: DLMF 9.4.2 and
+  9.4.4.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §9.4, <https://dlmf.nist.gov/9.4>.
+* NIST Digital Library of Mathematical Functions, §9.4, {url}`https://dlmf.nist.gov/9.4`.
 
-The proofs are adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/Airy/Basic/Maclaurin.lean` (`hasSum_airyAi_maclaurin`, `hasSum_airyAiDeriv_maclaurin`,
-`hasSum_airyBi_maclaurin`, `hasSum_airyBiDeriv_maclaurin`).
+The proofs are adapted from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`),
+file
+[DLMF/Airy/Basic/Maclaurin.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Airy/Basic/Maclaurin.lean)
+(its series lemma for $`\operatorname{Ai}`, its series lemma for $`\operatorname{Ai}'`, its series
+lemma for $`\operatorname{Bi}`, its series lemma for $`\operatorname{Bi}'`).
 -/
 
 public section
@@ -48,7 +56,7 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- **The Maclaurin series of `Ai`** (DLMF 9.4.1). -/
+/-- *The Maclaurin series of $`\operatorname{Ai}`* (DLMF 9.4.1). -/
 theorem hasSum_airyAi (z : ℂ) :
     HasSum (fun k : ℕ =>
       airyAi 0 * (3 ^ k * (ascPochhammer ℂ k).eval (1 / 3) * z ^ (3 * k) / (3 * k)!) +
@@ -68,7 +76,7 @@ theorem hasSum_airyAi (z : ℂ) :
     rw [airyAi_def, h, cpow_add _ _ (by norm_num : (3 : ℂ) ≠ 0), cpow_one]
     ring
 
-/-- **The Maclaurin series of `Bi`** (DLMF 9.4.3). -/
+/-- *The Maclaurin series of $`\operatorname{Bi}`* (DLMF 9.4.3). -/
 theorem hasSum_airyBi (z : ℂ) :
     HasSum (fun k : ℕ =>
       airyBi 0 * (3 ^ k * (ascPochhammer ℂ k).eval (1 / 3) * z ^ (3 * k) / (3 * k)!) +
@@ -88,7 +96,7 @@ theorem hasSum_airyBi (z : ℂ) :
     rw [airyBi_def, h, cpow_add _ _ (by norm_num : (3 : ℂ) ≠ 0), cpow_one]
     ring
 
-/-- **The Maclaurin series of `Ai′`** (DLMF 9.4.2). -/
+/-- *The Maclaurin series of $`\operatorname{Ai}'`* (DLMF 9.4.2). -/
 theorem hasSum_deriv_airyAi (z : ℂ) :
     HasSum (fun k : ℕ =>
       deriv airyAi 0 * (3 ^ k * (ascPochhammer ℂ k).eval (2 / 3) * z ^ (3 * k) / (3 * k)!) +
@@ -101,7 +109,7 @@ theorem hasSum_deriv_airyAi (z : ℂ) :
       _)).congr_fun fun k => ?_
   ring
 
-/-- **The Maclaurin series of `Bi′`** (DLMF 9.4.4). -/
+/-- *The Maclaurin series of $`\operatorname{Bi}'`* (DLMF 9.4.4). -/
 theorem hasSum_deriv_airyBi (z : ℂ) :
     HasSum (fun k : ℕ =>
       deriv airyBi 0 * (3 ^ k * (ascPochhammer ℂ k).eval (2 / 3) * z ^ (3 * k) / (3 * k)!) +

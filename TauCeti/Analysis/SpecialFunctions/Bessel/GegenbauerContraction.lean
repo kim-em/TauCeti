@@ -14,50 +14,56 @@ import TauCeti.Analysis.SpecialFunctions.Bessel.J.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Pochhammer
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contraction of Gegenbauer polynomials to Bessel functions
 
-For `Re p > 0` and real `r ≠ 0`, the Gegenbauer polynomials at the angle `r / l`, normalized by
-`l! / Γ(2p + l)`, tend to a Bessel function as the degree `l` grows:
+For $`\operatorname{Re} p > 0` and real $`r \ne 0`, the Gegenbauer polynomials at the angle
+$`r / l`, normalized by $`l! / \Gamma(2p + l)`, tend to a Bessel function as the degree $`l` grows:
 
-`l! / Γ(2p + l) · C_l^{(p)}(cos (r / l)) → √π / ((2r)^{p - 1/2} Γ(p)) · J_{p - 1/2}(r)`,
+$`l! / \Gamma(2p + l) \cdot C_l^{(p)}(\cos (r / l)) \to \sqrt{\pi} / ((2r)^{p - 1/2} \Gamma(p)) \cdot J_{p - 1/2}(r)`,
 
-with the principal branch of the complex power (Vilenkin–Klimyk, Vol. 2, §9.3.4 (3), p. 51,
-with `(2r)` where the printed denominator has `(2p)`). At `p = 1/2` it is the Mehler–Heine limit
-`P_l(cos (r / l)) → J₀(r)`. Since `C_l^{(p)}(1) = Γ(2p + l) / (l! Γ(2p))`, at `p = (n - 1)/2`
-with `n ≥ 2` the polynomials normalized by their value at `1` tend to the zonal Bessel function:
-`C_l^{(p)}(cos (r / l)) / C_l^{(p)}(1) → Ω_n(1, r)` for every real `r`, the contraction of the
-zonal spherical functions of `SO(n + 1)` to those of the motion group `M(n)`.
+with the principal branch of the complex power (Vilenkin–Klimyk, Vol. 2, §9.3.4 (3), p. 51, with
+$`(2r)` where the printed denominator has $`(2p)`). At $`p = 1/2` it is the Mehler–Heine limit
+$`P_l(\cos (r / l)) \to J_0(r)`. Since $`C_l^{(p)}(1) = \Gamma(2p + l) / (l! \Gamma(2p))`, at
+$`p = (n - 1)/2` with $`n \ge 2` the polynomials normalized by their value at $`1` tend to the zonal
+Bessel function: $`C_l^{(p)}(\cos (r / l)) / C_l^{(p)}(1) \to \Omega_n(1, r)` for every real $`r`,
+the contraction of the zonal spherical functions of $`\operatorname{SO}(n + 1)` to those of the
+motion group $`M(n)`.
 
 ## Main results
 
-* `Polynomial.tendsto_gegenbauer_besselJ`: the contraction limit, for `Re p > 0` and `r ≠ 0`.
-* `Polynomial.tendsto_gegenbauer_div_eval_one_besselZonal`: the normalized form
-  `C_l^{(p)}(cos (r / l)) / C_l^{(p)}(1) → Ω_n(1, r)` at `p = (n - 1)/2`, `n ≥ 2`.
+* {forward}`Polynomial.tendsto_gegenbauer_besselJ`: the contraction limit, for
+  $`\operatorname{Re} p > 0` and $`r \ne 0`.
+* {forward}`Polynomial.tendsto_gegenbauer_div_eval_one_besselZonal`: the normalized form
+  $`C_l^{(p)}(\cos (r / l)) / C_l^{(p)}(1) \to \Omega_n(1, r)` at $`p = (n - 1)/2`, $`n \ge 2`.
 
 ## Implementation notes
 
-The expansion of `C_l^{(p)}` about `1` (`Polynomial.eval_one_add_gegenbauer`) at
-`cos (r / l) = 1 - 2 sin² (r / (2l))`, multiplied by `l! / Γ(2p + l)`, is the finite sum
-`∑_k (-1)ᵏ / (Γ(2p) k! (p + 1/2)_k) · l(l - 1)⋯(l - k + 1) (2p + l)_k sin^{2k} (r / (2l))`,
-by `Γ(2p + l) = Γ(2p) (2p)_l` and `(2p)_{2k} = 4ᵏ (p)_k (p + 1/2)_k`. Its `k`-th term tends to
-`(-1)ᵏ (r/2)^{2k} / (Γ(2p) k! (p + 1/2)_k)` and is bounded by
-`(2 (‖2p‖ + 2) (r/2)²)ᵏ / (‖Γ(2p)‖ k!)` uniformly in `l ≥ 1`, so the sums converge by dominated
-convergence (Tannery's theorem). For `r ≠ 0` the limit is the power series of `J_{p - 1/2}(r)`,
-by Legendre's duplication formula. The expansion about `1` is used instead of the explicit sum in
-powers of `2 cos (r / l)`, whose terms do not converge separately.
+The expansion of $`C_l^{(p)}` about $`1` ({name}`Polynomial.eval_one_add_gegenbauer`) at
+$`\cos (r / l) = 1 - 2 \sin^2 (r / (2l))`, multiplied by $`l! / \Gamma(2p + l)`, is the finite sum
+$`\sum_k (-1)^k / (\Gamma(2p) k! (p + 1/2)_k) \cdot l(l - 1)\cdots(l - k + 1) (2p + l)_k \sin^{2k} (r / (2l))`,
+by $`\Gamma(2p + l) = \Gamma(2p) (2p)_l` and $`(2p)_{2k} = 4^k (p)_k (p + 1/2)_k`. Its $`k`-th term
+tends to $`(-1)^k (r/2)^{2k} / (\Gamma(2p) k! (p + 1/2)_k)` and is bounded by
+$`(2 (\|2p\| + 2) (r/2)^2)^k / (\|\Gamma(2p)\| k!)` uniformly in $`l \ge 1`, so the sums converge by
+dominated convergence (Tannery's theorem). For $`r \ne 0` the limit is the power series of
+$`J_{p - 1/2}(r)`, by Legendre's duplication formula. The expansion about $`1` is used instead of
+the explicit sum in powers of $`2 \cos (r / l)`, whose terms do not converge separately.
 
-The statement follows the Gegenbauer limit in `SFVK/MotionGroups/Contraction.lean` of
-B. Braams, `lean-SFVK` (<https://github.com/bjbraams/lean-SFVK>), stated there for the
+The statement follows the Gegenbauer limit in
+[SFVK/MotionGroups/Contraction.lean](https://github.com/bjbraams/lean-SFVK/blob/HEAD/SFVK/MotionGroups/Contraction.lean)
+of B. Braams, lean-SFVK ({url}`https://github.com/bjbraams/lean-SFVK`), stated there for the
 ultraspherical polynomials of lean-DLMF; the proof is written for the Tau Ceti API, with AI
 assistance (Claude).
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_,
   Volume 2, Kluwer, 1993, §9.3.4 (3), p. 51, with §9.3.3 (1)–(3), pp. 48–49.
-* NIST *Digital Library of Mathematical Functions*, 18.11.5, <https://dlmf.nist.gov/18.11>.
+* NIST _Digital Library of Mathematical Functions_, 18.11.5, {url}`https://dlmf.nist.gov/18.11`.
 -/
 
 public section
@@ -67,28 +73,29 @@ open scoped Nat Real
 
 namespace Polynomial
 
-/-- For `Re p > 0`, also `Re (2p) > 0`. -/
+/-- For $`\operatorname{Re} p > 0`, also $`\operatorname{Re} (2p) > 0`. -/
 private theorem re_two_mul_pos {p : ℂ} (hp : 0 < p.re) : 0 < (2 * p).re := by
   simpa using mul_pos two_pos hp
 
-/-- For `Re p > 0`, also `Re (p + 1/2) > 0`. -/
+/-- For $`\operatorname{Re} p > 0`, also $`\operatorname{Re} (p + 1/2) > 0`. -/
 private theorem re_add_half_pos {p : ℂ} (hp : 0 < p.re) : 0 < (p + 1 / 2).re := by
   simpa using add_pos hp one_half_pos
 
-/-- The `k`-th term of the contraction sum in degree `l`:
-`(-1)ᵏ / (Γ(2p) k! (p + 1/2)_k) · l(l - 1)⋯(l - k + 1) (2p + l)_k sin^{2k} (r / (2l))`. -/
+/-- The {lean}`k`-th term of the contraction sum in degree {lean}`l`:
+$`(-1)^k / (\Gamma(2p) k! (p + 1/2)_k) \cdot l(l - 1)\cdots(l - k + 1) (2p + l)_k \sin^{2k} (r / (2l))`.
+-/
 private noncomputable def contractionTerm (p : ℂ) (r : ℝ) (l k : ℕ) : ℂ :=
   (-1) ^ k / (Complex.Gamma (2 * p) * k ! * (ascPochhammer ℂ k).eval (p + 1 / 2)) *
     ((l.descFactorial k : ℂ) * (ascPochhammer ℂ k).eval (2 * p + l) *
       (Real.sin (r / l / 2) : ℂ) ^ (2 * k))
 
-/-- The contraction terms of index `k > l` vanish with the falling factorial
-`l(l - 1)⋯(l - k + 1)`. -/
+/-- The contraction terms of index $`k > l` vanish with the falling factorial
+$`l(l - 1)\cdots(l - k + 1)`. -/
 private theorem contractionTerm_of_lt (p : ℂ) (r : ℝ) {l k : ℕ} (h : l < k) :
     contractionTerm p r l k = 0 := by
   simp [contractionTerm, Nat.descFactorial_eq_zero_iff_lt.2 h]
 
-/-- The normalized Gegenbauer polynomial at `cos (r / l)` is the finite sum of the contraction
+/-- The normalized Gegenbauer polynomial at $`\cos (r / l)` is the finite sum of the contraction
 terms. -/
 private theorem sum_contractionTerm {p : ℂ} (hp : 0 < p.re) (r : ℝ) (l : ℕ) :
     (l ! : ℂ) / Complex.Gamma (2 * p + l) * (gegenbauer p l).eval (Real.cos (r / l) : ℂ) =
@@ -129,7 +136,7 @@ private theorem sum_contractionTerm {p : ℂ} (hp : 0 < p.re) (r : ℝ) (l : ℕ
   rw [mul_pow, neg_pow (2 : ℂ) k, ← pow_mul]
   field_simp
 
-/-- The limit of one contraction term: `(-1)ᵏ (r/2)^{2k} / (Γ(2p) k! (p + 1/2)_k)`. -/
+/-- The limit of one contraction term: $`(-1)^k (r/2)^{2k} / (\Gamma(2p) k! (p + 1/2)_k)`. -/
 private theorem tendsto_contractionTerm (p : ℂ) (r : ℝ) (k : ℕ) :
     Tendsto (fun l ↦ contractionTerm p r l k) atTop
       (𝓝 ((-1) ^ k / (Complex.Gamma (2 * p) * k ! * (ascPochhammer ℂ k).eval (p + 1 / 2)) *
@@ -154,7 +161,7 @@ private theorem tendsto_contractionTerm (p : ℂ) (r : ℝ) (k : ℕ) :
   field_simp
   ring
 
-/-- A bound for one contraction term, uniform in the degree `l ≥ 1`. -/
+/-- A bound for one contraction term, uniform in the degree $`l \ge 1`. -/
 private theorem norm_contractionTerm_le {p : ℂ} (hp : 0 < p.re) (r : ℝ) {l : ℕ} (hl : l ≠ 0)
     (k : ℕ) : ‖contractionTerm p r l k‖ ≤
       (2 * (‖2 * p‖ + 2) * (r / 2) ^ 2) ^ k / (‖Complex.Gamma (2 * p)‖ * k !) := by
@@ -204,8 +211,9 @@ private theorem norm_contractionTerm_le {p : ℂ} (hp : 0 < p.re) (r : ℝ) {l :
         2 ^ k * ((‖2 * p‖ + 2) * (r / 2) ^ 2) ^ k by rw [mul_assoc, mul_pow], one_div_pow]
       field_simp
 
-/-- The limit series is the Bessel function: `∑_k (-1)ᵏ (r/2)^{2k} / (Γ(2p) k! (p + 1/2)_k)`
-equals `√π / ((2r)^{p - 1/2} Γ(p)) J_{p-1/2}(r)`, by Legendre's duplication formula. -/
+/-- The limit series is the Bessel function:
+$`\sum_k (-1)^k (r/2)^{2k} / (\Gamma(2p) k! (p + 1/2)_k)` equals
+$`\sqrt{\pi} / ((2r)^{p - 1/2} \Gamma(p)) J_{p-1/2}(r)`, by Legendre's duplication formula. -/
 private theorem hasSum_limit_contractionTerm {p : ℂ} (hp : 0 < p.re) {r : ℝ} (hr : r ≠ 0) :
     HasSum (fun k : ℕ ↦ (-1) ^ k / (Complex.Gamma (2 * p) * k ! *
         (ascPochhammer ℂ k).eval (p + 1 / 2)) * ((r / 2 : ℝ) : ℂ) ^ (2 * k))
@@ -255,8 +263,9 @@ private theorem hasSum_limit_contractionTerm {p : ℂ} (hp : 0 < p.re) {r : ℝ}
   generalize (2 : ℂ) ^ (p - 1 / 2) = T at h2ν ⊢
   field_simp
 
-/-- The contraction limit as a series: for `Re p > 0` and every real `r`, the normalized Gegenbauer
-polynomials tend to `∑_k (-1)ᵏ (r/2)^{2k} / (Γ(2p) k! (p + 1/2)_k)`, by dominated convergence. -/
+/-- The contraction limit as a series: for $`\operatorname{Re} p > 0` and every real {lean}`r`, the
+normalized Gegenbauer polynomials tend to $`\sum_k (-1)^k (r/2)^{2k} / (\Gamma(2p) k! (p + 1/2)_k)`,
+by dominated convergence. -/
 private theorem tendsto_gegenbauer_tsum {p : ℂ} (hp : 0 < p.re) (r : ℝ) :
     Tendsto (fun l : ℕ ↦ (l ! : ℂ) / Complex.Gamma (2 * p + l) *
         (gegenbauer p l).eval (Real.cos (r / l) : ℂ))
@@ -272,9 +281,9 @@ private theorem tendsto_gegenbauer_tsum {p : ℂ} (hp : 0 < p.re) (r : ℝ) :
   rw [sum_contractionTerm hp r l, tsum_eq_sum (s := range (l + 1)) fun k hk ↦
     contractionTerm_of_lt p r (by simpa using hk)]
 
-/-- **Contraction of Gegenbauer polynomials to Bessel functions** (Vilenkin–Klimyk, Vol. 2,
-§9.3.4 (3)): for `Re p > 0` and real `r ≠ 0`, as `l → ∞`,
-`l! / Γ(2p + l) · C_l^{(p)}(cos (r / l)) → √π / ((2r)^{p - 1/2} Γ(p)) · J_{p - 1/2}(r)`,
+/-- *Contraction of Gegenbauer polynomials to Bessel functions* (Vilenkin–Klimyk, Vol. 2, §9.3.4
+(3)): for $`\operatorname{Re} p > 0` and real $`r \ne 0`, as $`l \to \infty`,
+$`l! / \Gamma(2p + l) \cdot C_l^{(p)}(\cos (r / l)) \to \sqrt{\pi} / ((2r)^{p - 1/2} \Gamma(p)) \cdot J_{p - 1/2}(r)`,
 with the principal branch of the complex power. -/
 theorem tendsto_gegenbauer_besselJ {p : ℂ} (hp : 0 < p.re) {r : ℝ} (hr : r ≠ 0) :
     Tendsto (fun l : ℕ ↦ (l ! : ℂ) / Complex.Gamma (2 * p + l) *
@@ -283,9 +292,9 @@ theorem tendsto_gegenbauer_besselJ {p : ℂ} (hp : 0 < p.re) {r : ℝ} (hr : r �
         Complex.besselJ (p - 1 / 2) r)) := by
   simpa only [(hasSum_limit_contractionTerm hp hr).tsum_eq] using tendsto_gegenbauer_tsum hp r
 
-/-- **Contraction of the normalized Gegenbauer polynomials to the zonal Bessel functions**: for
-`n ≥ 2`, `p = (n - 1)/2` and every real `r`, `C_l^{(p)}(cos (r / l)) / C_l^{(p)}(1) → Ω_n(1, r)`
-as `l → ∞`. -/
+/-- *Contraction of the normalized Gegenbauer polynomials to the zonal Bessel functions*: for
+$`n \ge 2`, $`p = (n - 1)/2` and every real {lean}`r`,
+$`C_l^{(p)}(\cos (r / l)) / C_l^{(p)}(1) \to \Omega_n(1, r)` as $`l \to \infty`. -/
 theorem tendsto_gegenbauer_div_eval_one_besselZonal {n : ℕ} (hn : 2 ≤ n) (r : ℝ) :
     Tendsto (fun l : ℕ ↦ (gegenbauer (((n : ℂ) - 1) / 2) l).eval (Real.cos (r / l) : ℂ) /
         (gegenbauer (((n : ℂ) - 1) / 2) l).eval 1)

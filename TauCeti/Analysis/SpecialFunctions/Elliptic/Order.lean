@@ -9,55 +9,61 @@ public import TauCeti.Analysis.SpecialFunctions.Elliptic.Liouville
 import Mathlib.Analysis.Meromorphic.RCLike
 import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.Analysis.Contour.Residue.LogDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order of an elliptic function and Liouville's third theorem
 
-The **order** `PeriodPair.ellipticOrder L f` of a function `f : ℂ → ℂ` for a period pair `L` is
-the number of poles of `f` in the half-open period parallelogram with corner `0`, counted with
-multiplicity (Whittaker–Watson §20.13, p. 432; Freitag–Busam V.1.5, p. 257). It depends only on
-`f` up to equality off a discrete set (`PeriodPair.ellipticOrder_congr`) and is unchanged by adding
-a constant (`PeriodPair.ellipticOrder_add_const`). For a function periodic under `L.lattice`, such
-as an elliptic function, it can be computed in any period parallelogram
-(`PeriodPair.ellipticOrder_eq_finsum_mem_periodParallelogram`), because the divisor of such a
-function is periodic (`Function.Periodic.divisor`).
+The *order* {forward_lean}`PeriodPair.ellipticOrder L f` of a function
+$`f : \mathbb{C} \to \mathbb{C}` for a period pair $`L` is the number of poles of $`f` in the
+half-open period parallelogram with corner $`0`, counted with multiplicity (Whittaker–Watson §20.13,
+p. 432; Freitag–Busam V.1.5, p. 257). It depends only on $`f` up to equality off a discrete set
+({forward}`PeriodPair.ellipticOrder_congr`) and is unchanged by adding a constant
+({forward}`PeriodPair.ellipticOrder_add_const`). For a function periodic under
+{name}`PeriodPair.lattice` of $`L`, such as an elliptic function, it can be computed in any period
+parallelogram ({forward}`PeriodPair.ellipticOrder_eq_finsum_mem_periodParallelogram`), because the
+divisor of such a function is periodic ({name}`Function.Periodic.divisor`).
 
 ## Main results
 
-* `PeriodPair.IsEllipticFunction.finsum_divisor_eq_zero`: **Liouville's third theorem**, an
+* {forward}`PeriodPair.IsEllipticFunction.finsum_divisor_eq_zero`: *Liouville's third theorem*, an
   elliptic function has as many zeros as poles in a period parallelogram, counted with
-  multiplicity (Lang, *Elliptic Functions*, Chapter 1, §1, Theorem 2, p. 6; Freitag–Busam
-  Theorem V.1.7, p. 257; Stein–Shakarchi, *Complex Analysis*, Theorem 9.1.4, p. 266). The
-  residue of `f′ / f` at a point is the order of `f` there, and `f′ / f` is elliptic, so this is
-  Liouville's second theorem for `f′ / f`.
-* `PeriodPair.IsEllipticFunction.finsum_toNat_divisor_sub_const`: an elliptic function takes
-  every value `c` as often as its order in a period parallelogram, counted with multiplicity
-  (Whittaker–Watson §20.13, p. 432), since `f - c` has the poles of `f`.
-* `PeriodPair.IsEllipticFunction.ellipticOrder_eq_zero_iff_forall_meromorphicOrderAt_nonneg` and
-  `PeriodPair.IsEllipticFunction.ellipticOrder_eq_zero_iff`: an elliptic function has order `0`
-  exactly when it has no pole, and exactly when it is constant off a discrete set.
-* `PeriodPair.IsEllipticFunction.neg_ellipticOrder_le_meromorphicOrderAt`: every pole of an
+  multiplicity (Lang, _Elliptic Functions_, Chapter 1, §1, Theorem 2, p. 6; Freitag–Busam
+  Theorem V.1.7, p. 257; Stein–Shakarchi, _Complex Analysis_, Theorem 9.1.4, p. 266). The
+  residue of $`f' / f` at a point is the order of $`f` there, and $`f' / f` is elliptic, so this is
+  Liouville's second theorem for $`f' / f`.
+* {forward}`PeriodPair.IsEllipticFunction.finsum_toNat_divisor_sub_const`: an elliptic function
+  takes every value $`c` as often as its order in a period parallelogram, counted with multiplicity
+  (Whittaker–Watson §20.13, p. 432), since $`f - c` has the poles of $`f`.
+* {forward}`PeriodPair.IsEllipticFunction.ellipticOrder_eq_zero_iff_forall_meromorphicOrderAt_nonneg`
+  and {forward}`PeriodPair.IsEllipticFunction.ellipticOrder_eq_zero_iff`: an elliptic function has
+  order $`0` exactly when it has no pole, and exactly when it is constant off a discrete set.
+* {forward}`PeriodPair.IsEllipticFunction.neg_ellipticOrder_le_meromorphicOrderAt`: every pole of an
   elliptic function has order at most the order of the function.
-* `PeriodPair.IsEllipticFunction.two_le_ellipticOrder`: a non-constant elliptic function has
-  order at least `2` (Whittaker–Watson §20.13, p. 432; Freitag–Busam Proposition V.1.6, p. 257),
-  because a single simple pole would carry a nonzero residue, against Liouville's second theorem.
-* `PeriodPair.ellipticOrder_add_one_le_ellipticOrder_deriv` and
-  `PeriodPair.ellipticOrder_deriv_le_two_mul`: a meromorphic function of order `m ≠ 0` has a
-  derivative of order between `m + 1` and `2 m` (Freitag–Busam Exercise V.2.4, p. 267), since a
-  pole of order `k` of `f` is a pole of order `k + 1` of its derivative. With
-  `ellipticOrder_eq_zero_iff` this applies to every non-constant elliptic function
-  (`PeriodPair.IsEllipticFunction.ellipticOrder_deriv`).
+* {forward}`PeriodPair.IsEllipticFunction.two_le_ellipticOrder`: a non-constant elliptic function
+  has order at least $`2` (Whittaker–Watson §20.13, p. 432; Freitag–Busam Proposition V.1.6, p.
+  257), because a single simple pole would carry a nonzero residue, against Liouville's second
+  theorem.
+* {forward}`PeriodPair.ellipticOrder_add_one_le_ellipticOrder_deriv` and
+  {forward}`PeriodPair.ellipticOrder_deriv_le_two_mul`: a meromorphic function of order $`m \ne 0`
+  has a derivative of order between $`m + 1` and $`2 m` (Freitag–Busam Exercise V.2.4, p. 267),
+  since a pole of order $`k` of $`f` is a pole of order $`k + 1` of its derivative. With
+  {forward (full := PeriodPair.IsEllipticFunction.ellipticOrder_eq_zero_iff)}`ellipticOrder_eq_zero_iff`
+  this applies to every non-constant elliptic function
+  ({forward}`PeriodPair.IsEllipticFunction.ellipticOrder_deriv`).
 
-As everywhere for elliptic functions, orders are Mathlib's `meromorphicOrderAt` and divisors are
-`MeromorphicOn.divisor f Set.univ`, so the identically zero function has divisor `0` and the
-counts above need no hypothesis that `f` is not identically zero.
+As everywhere for elliptic functions, orders are Mathlib's {name}`meromorphicOrderAt` and divisors
+are {name}`MeromorphicOn.divisor` of $`f` on {name}`Set.univ`, so the identically zero function has
+divisor $`0` and the counts above need no hypothesis that $`f` is not identically zero.
 
 ## References
 
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, §20.13.
-* S. Lang, *Elliptic Functions*, Chapter 1, §1.
-* E. Freitag and R. Busam, *Complex Analysis*, Chapter V.1–V.2.
-* E. M. Stein and R. Shakarchi, *Complex Analysis*, Chapter 9, §1.
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, §20.13.
+* S. Lang, _Elliptic Functions_, Chapter 1, §1.
+* E. Freitag and R. Busam, _Complex Analysis_, Chapter V.1–V.2.
+* E. M. Stein and R. Shakarchi, _Complex Analysis_, Chapter 9, §1.
 -/
 
 public section
@@ -66,32 +72,32 @@ open Filter Set MeromorphicOn
 
 namespace PeriodPair
 
-/-- The **order** of `f` for `L`: the number of poles of `f` in the period parallelogram with
-corner `0`, counted with multiplicity. -/
+/-- The *order* of {lean}`f` for {lean}`L`: the number of poles of {lean}`f` in the period
+parallelogram with corner $`0`, counted with multiplicity. -/
 noncomputable def ellipticOrder (L : PeriodPair) (f : ℂ → ℂ) : ℕ :=
   ∑ᶠ z ∈ L.periodParallelogram 0, (-divisor f univ z).toNat
 
-/-- The order of `f` is the sum over the period parallelogram with corner `0` of the pole orders
-of `f`. -/
+/-- The order of {lean}`f` is the sum over the period parallelogram with corner $`0` of the pole
+orders of {lean}`f`. -/
 theorem ellipticOrder_def (L : PeriodPair) (f : ℂ → ℂ) :
     L.ellipticOrder f = ∑ᶠ z ∈ L.periodParallelogram 0, (-divisor f univ z).toNat :=
   (rfl)
 
-/-- A constant function has order `0`. -/
+/-- A constant function has order $`0`. -/
 @[simp]
 theorem ellipticOrder_const (L : PeriodPair) (c : ℂ) : L.ellipticOrder (fun _ ↦ c) = 0 := by
   simp [ellipticOrder_def]
 
-/-- The order of `f` is the sum of the pole orders of `f` over the finitely many zeros and poles of
-`f` in the period parallelogram with corner `0`. -/
+/-- The order of {lean}`f` is the sum of the pole orders of {lean}`f` over the finitely many zeros
+and poles of {lean}`f` in the period parallelogram with corner $`0`. -/
 theorem ellipticOrder_eq_sum (L : PeriodPair) (f : ℂ → ℂ)
     (hfin : (Function.support (divisor f univ) ∩ L.periodParallelogram 0).Finite) :
     L.ellipticOrder f = ∑ z ∈ hfin.toFinset, (-divisor f univ z).toNat :=
   (L.ellipticOrder_def f).trans
     (TauCeti.finsum_mem_eq_sum_of_support_inter_finite (fun z _ h ↦ by simp [h]) hfin)
 
-/-- The pole orders of `f` at the points of a finite subset of the period parallelogram with
-corner `0` add up to at most the order of `f`. -/
+/-- The pole orders of {lean}`f` at the points of a finite subset of the period parallelogram with
+corner $`0` add up to at most the order of {lean}`f`. -/
 theorem sum_toNat_neg_divisor_le_ellipticOrder (L : PeriodPair) (f : ℂ → ℂ) {t : Finset ℂ}
     (ht : ↑t ⊆ L.periodParallelogram 0) :
     ∑ z ∈ t, (-divisor f univ z).toNat ≤ L.ellipticOrder f := by
@@ -104,14 +110,14 @@ theorem sum_toNat_neg_divisor_le_ellipticOrder (L : PeriodPair) (f : ℂ → ℂ
     (by rw [Finset.coe_union, Finite.coe_toFinset]; exact union_subset ht inter_subset_right)]
   exact Finset.sum_le_sum_of_subset Finset.subset_union_left
 
-/-- The pole order of `f` at a point of the period parallelogram with corner `0` is at most the
-order of `f`. -/
+/-- The pole order of {lean}`f` at a point of the period parallelogram with corner $`0` is at most
+the order of {lean}`f`. -/
 theorem toNat_neg_divisor_le_ellipticOrder (L : PeriodPair) (f : ℂ → ℂ) {z : ℂ}
     (hz : z ∈ L.periodParallelogram 0) : (-divisor f univ z).toNat ≤ L.ellipticOrder f := by
   simpa using L.sum_toNat_neg_divisor_le_ellipticOrder f (t := {z}) (by simpa using hz)
 
-/-- Adding a constant to `f` does not change its order, since `f + c` has the poles of `f`, with
-the same orders. -/
+/-- Adding a constant to {lean}`f` does not change its order, since $`f + c` has the poles of
+{lean}`f`, with the same orders. -/
 @[simp]
 theorem ellipticOrder_add_const (L : PeriodPair) (f : ℂ → ℂ) (c : ℂ) :
     L.ellipticOrder (fun z ↦ f z + c) = L.ellipticOrder f := by
@@ -120,14 +126,14 @@ theorem ellipticOrder_add_const (L : PeriodPair) (f : ℂ → ℂ) (c : ℂ) :
   refine finsum_mem_congr rfl fun z _ ↦ ?_
   simpa only [negPart_divisor_apply_eq_toNat, Nat.cast_inj] using congrArg (· z) h
 
-/-- Subtracting a constant from `f` does not change its order, since `f - c` has the poles of `f`,
-with the same orders. -/
+/-- Subtracting a constant from {lean}`f` does not change its order, since $`f - c` has the poles of
+{lean}`f`, with the same orders. -/
 @[simp]
 theorem ellipticOrder_sub_const (L : PeriodPair) (f : ℂ → ℂ) (c : ℂ) :
     L.ellipticOrder (fun z ↦ f z - c) = L.ellipticOrder f := by
   simp [sub_eq_add_neg]
 
-/-- The order of `f` depends only on `f` up to equality off a discrete set. -/
+/-- The order of {lean}`f` depends only on {lean}`f` up to equality off a discrete set. -/
 theorem ellipticOrder_congr (L : PeriodPair) {f g : ℂ → ℂ} (h : f =ᶠ[codiscrete ℂ] g) :
     L.ellipticOrder f = L.ellipticOrder g := by
   rw [ellipticOrder_def, ellipticOrder_def, divisor_congr_codiscreteWithin h isOpen_univ]
@@ -144,8 +150,8 @@ namespace IsEllipticFunction
 
 variable {L : PeriodPair} {f : ℂ → ℂ}
 
-/-- **Liouville's third theorem.** An elliptic function has as many zeros as poles in a period
-parallelogram, counted with multiplicity: its divisor sums to `0` there. -/
+/-- *Liouville's third theorem.* An elliptic function has as many zeros as poles in a period
+parallelogram, counted with multiplicity: its divisor sums to $`0` there. -/
 theorem finsum_divisor_eq_zero (hf : L.IsEllipticFunction f) (a : ℂ) :
     ∑ᶠ z ∈ L.periodParallelogram a, divisor f univ z = 0 := by
   have hmo : MeromorphicOn f univ := meromorphicOn_univ.2 hf.meromorphic
@@ -164,9 +170,9 @@ theorem finsum_divisor_eq_zero (hf : L.IsEllipticFunction f) (a : ℂ) :
   rw [TauCeti.finsum_mem_eq_sum_of_support_inter_finite (fun _ _ h ↦ h) hfin]
   exact_mod_cast h
 
-/-- An elliptic function takes every value `c` as often as its order in a period parallelogram,
-counted with multiplicity: the zeros of `f - c` there number `ellipticOrder L f`. For a constant
-function both sides are `0`. -/
+/-- An elliptic function takes every value {lean}`c` as often as its order in a period
+parallelogram, counted with multiplicity: the zeros of $`f - c` there number
+{lean}`ellipticOrder L f`. For a constant function both sides are $`0`. -/
 theorem finsum_toNat_divisor_sub_const (hf : L.IsEllipticFunction f) (a c : ℂ) :
     ∑ᶠ z ∈ L.periodParallelogram a, (divisor (fun w ↦ f w - c) univ z).toNat =
       L.ellipticOrder f := by
@@ -189,7 +195,7 @@ theorem finsum_toNat_divisor_sub_const (hf : L.IsEllipticFunction f) (a c : ℂ)
   exact_mod_cast sub_eq_zero.1 hsub
 
 /-- Every pole of an elliptic function has order at most the order of the function: its pole
-order is that at the representative of the point in the period parallelogram with corner `0`. -/
+order is that at the representative of the point in the period parallelogram with corner $`0`. -/
 theorem neg_ellipticOrder_le_meromorphicOrderAt (hf : L.IsEllipticFunction f) (z : ℂ) :
     ((-L.ellipticOrder f : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt f z := by
   obtain ⟨⟨l, hl⟩, hzl, -⟩ := L.existsUnique_add_mem_periodParallelogram 0 z
@@ -203,7 +209,7 @@ theorem neg_ellipticOrder_le_meromorphicOrderAt (hf : L.IsEllipticFunction f) (z
     rw [WithTop.coe_le_coe]
     omega
 
-/-- An elliptic function has order `0` exactly when it has no pole at all. -/
+/-- An elliptic function has order $`0` exactly when it has no pole at all. -/
 theorem ellipticOrder_eq_zero_iff_forall_meromorphicOrderAt_nonneg
     (hf : L.IsEllipticFunction f) : L.ellipticOrder f = 0 ↔ ∀ z, 0 ≤ meromorphicOrderAt f z := by
   have hmo : MeromorphicOn f univ := meromorphicOn_univ.2 hf.meromorphic
@@ -217,14 +223,14 @@ theorem ellipticOrder_eq_zero_iff_forall_meromorphicOrderAt_nonneg
     exact finsum_mem_eq_zero_of_forall_eq_zero fun z _ ↦
       (hmo.toNat_neg_divisor_apply_eq_zero_iff (mem_univ z)).2 (h z)
 
-/-- An elliptic function has order `0` exactly when it is constant off a discrete set. -/
+/-- An elliptic function has order $`0` exactly when it is constant off a discrete set. -/
 theorem ellipticOrder_eq_zero_iff (hf : L.IsEllipticFunction f) :
     L.ellipticOrder f = 0 ↔ ∃ c : ℂ, f =ᶠ[codiscrete ℂ] fun _ ↦ c := by
   refine ⟨fun h ↦ hf.exists_eventuallyEq_const
     (hf.ellipticOrder_eq_zero_iff_forall_meromorphicOrderAt_nonneg.1 h), fun ⟨c, hc⟩ ↦ ?_⟩
   rw [L.ellipticOrder_congr hc, ellipticOrder_const]
 
-/-- A non-constant elliptic function has order at least `2`. -/
+/-- A non-constant elliptic function has order at least $`2`. -/
 theorem two_le_ellipticOrder (hf : L.IsEllipticFunction f)
     (hc : ¬ ∃ c : ℂ, f =ᶠ[codiscrete ℂ] fun _ ↦ c) : 2 ≤ L.ellipticOrder f := by
   have hmo : MeromorphicOn f univ := meromorphicOn_univ.2 hf.meromorphic
@@ -265,18 +271,18 @@ theorem two_le_ellipticOrder (hf : L.IsEllipticFunction f)
 
 end IsEllipticFunction
 
-/-- The order of the derivative of a meromorphic function `f` is a sum over the finitely many zeros
-and poles of `f` in the period parallelogram with corner `0`, since `deriv f` has no other
-poles. -/
+/-- The order of the derivative of a meromorphic function {lean}`f` is a sum over the finitely many
+zeros and poles of {lean}`f` in the period parallelogram with corner $`0`, since {lean}`deriv f` has
+no other poles. -/
 private theorem ellipticOrder_deriv_eq_sum (L : PeriodPair) {f : ℂ → ℂ} (hf : Meromorphic f)
     (hfin : (Function.support (divisor f univ) ∩ L.periodParallelogram 0).Finite) :
     L.ellipticOrder (deriv f) = ∑ z ∈ hfin.toFinset, (-divisor (deriv f) univ z).toNat :=
   (L.ellipticOrder_def _).trans (TauCeti.finsum_mem_eq_sum_of_support_inter_finite
     (fun z _ h ↦ by simp [(meromorphicOn_univ.2 hf).toNat_neg_divisor_deriv z, h]) hfin)
 
-/-- The derivative of a meromorphic function `f` has at most twice as many poles as `f` in the
-period parallelogram with corner `0`, counted with multiplicity: a pole of order `k` of `f` is a
-pole of order `k + 1 ≤ 2 k` of `deriv f`. -/
+/-- The derivative of a meromorphic function {lean}`f` has at most twice as many poles as {lean}`f`
+in the period parallelogram with corner $`0`, counted with multiplicity: a pole of order $`k` of
+{lean}`f` is a pole of order $`k + 1 \le 2 k` of {lean}`deriv f`. -/
 theorem ellipticOrder_deriv_le_two_mul (L : PeriodPair) {f : ℂ → ℂ} (hf : Meromorphic f) :
     L.ellipticOrder (deriv f) ≤ 2 * L.ellipticOrder f := by
   have hfin := L.finite_support_divisor_inter_periodParallelogram f 0
@@ -285,8 +291,9 @@ theorem ellipticOrder_deriv_le_two_mul (L : PeriodPair) {f : ℂ → ℂ} (hf : 
   rw [(meromorphicOn_univ.2 hf).toNat_neg_divisor_deriv z]
   split_ifs <;> omega
 
-/-- If a meromorphic function `f` has `m ≠ 0` poles in the period parallelogram with corner `0`,
-counted with multiplicity, then `deriv f` has at least `m + 1`: each pole gains one in order. -/
+/-- If a meromorphic function {lean}`f` has $`m \ne 0` poles in the period parallelogram with corner
+$`0`, counted with multiplicity, then {lean}`deriv f` has at least $`m + 1`: each pole gains one in
+order. -/
 theorem ellipticOrder_add_one_le_ellipticOrder_deriv (L : PeriodPair) {f : ℂ → ℂ}
     (hf : Meromorphic f) (h : L.ellipticOrder f ≠ 0) :
     L.ellipticOrder f + 1 ≤ L.ellipticOrder (deriv f) := by
@@ -303,8 +310,8 @@ theorem ellipticOrder_add_one_le_ellipticOrder_deriv (L : PeriodPair) {f : ℂ �
         rw [(meromorphicOn_univ.2 hf).toNat_neg_divisor_deriv z]
         split_ifs with h₁ h₂ <;> subst_vars <;> omega
 
-/-- The derivative of a non-constant elliptic function of order `m` has order between `m + 1` and
-`2 m`. -/
+/-- The derivative of a non-constant elliptic function of order $`m` has order between $`m + 1` and
+$`2 m`. -/
 theorem IsEllipticFunction.ellipticOrder_deriv {L : PeriodPair} {f : ℂ → ℂ}
     (hf : L.IsEllipticFunction f) (hc : ¬ ∃ c : ℂ, f =ᶠ[codiscrete ℂ] fun _ ↦ c) :
     L.ellipticOrder f + 1 ≤ L.ellipticOrder (deriv f) ∧

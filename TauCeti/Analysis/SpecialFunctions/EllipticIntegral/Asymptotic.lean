@@ -14,37 +14,42 @@ import TauCeti.Analysis.SpecialFunctions.Integrals.Trigonometric.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.HalfAngle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complete elliptic integrals near modulus one
 
-The complete integral of the first kind has a logarithmic singularity at `k = 1`
-(DLMF 19.12.1): with `k' = √(1 - k²)`,
+The complete integral of the first kind has a logarithmic singularity at $`k = 1`
+(DLMF 19.12.1): with $`k' = \sqrt{1 - k^2}`,
 
-`K(k) - log (4 / k') → 0` as `k → 1⁻`.
+$`K(k) - \log (4 / k') \to 0` as $`k \to 1^-`.
 
-The integral of the second kind stays bounded: `E(k) → E(1) = 1`. The product
-`(1 - k²) K(k)` tends to zero; for this the elementary bound `K(k) ≤ π / (2 k')` already
+The integral of the second kind stays bounded: $`E(k) \to E(1) = 1`. The product
+$`(1 - k^2) K(k)` tends to zero; for this the elementary bound $`K(k) \le \pi / (2 k')` already
 suffices, without the logarithmic expansion. These are the boundary values from which
-Legendre's relation `E K' + E' K - K K' = π / 2` is evaluated, in the limit `k → 0⁺` of its
+Legendre's relation $`E K' + E' K - K K' = \pi / 2` is evaluated, in the limit $`k \to 0^+` of its
 complementary modulus.
 
-The singularity is extracted by comparing `K(k)` with the elementary integral
-`∫₀^{π/2} k sin θ (1 - k² sin² θ)^(-1/2) dθ = log ((1 + k) / k')`. Their difference has the
-integrand `√((1 - k sin θ) / (1 + k sin θ))`, which is bounded by `1` and converges as `k → 1⁻`
-to `cos θ / (1 + sin θ)`, whose integral over `[0, π/2]` is `log 2`.
+The singularity is extracted by comparing $`K(k)` with the elementary integral
+$`\int_0^{\pi/2} k \sin \theta \, (1 - k^2 \sin^2 \theta)^{-1/2} \, d\theta = \log ((1 + k) / k')`.
+Their difference has the integrand $`\sqrt{(1 - k \sin \theta) / (1 + k \sin \theta)}`, which is
+bounded by $`1` and converges as $`k \to 1^-` to $`\cos \theta / (1 + \sin \theta)`, whose integral
+over $`[0, \pi/2]` is $`\log 2`.
 
 ## Main statements
 
-* `TauCeti.Real.tendsto_legendreK_sub_log_nhdsLT_one`: `K(k) - log (4 / √(1 - k²)) → 0` as
-  `k → 1⁻`.
-* `TauCeti.Real.tendsto_legendreEc_nhds_one`: `E(k) → 1` as `k → 1`.
-* `TauCeti.Real.tendsto_one_sub_sq_mul_legendreK_nhdsLT_one`: `(1 - k²) K(k) → 0` as `k → 1⁻`.
+* {forward}`TauCeti.Real.tendsto_legendreK_sub_log_nhdsLT_one`:
+  $`K(k) - \log (4 / \sqrt{1 - k^2}) \to 0` as $`k \to 1^-`.
+* {forward}`TauCeti.Real.tendsto_legendreEc_nhds_one`: $`E(k) \to 1` as $`k \to 1`.
+* {forward}`TauCeti.Real.tendsto_one_sub_sq_mul_legendreK_nhdsLT_one`: $`(1 - k^2) K(k) \to 0` as
+  $`k \to 1^-`.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §§19.7 and 19.12,
-  <https://dlmf.nist.gov/19.12>.
+* NIST _Digital Library of Mathematical Functions_, §§19.7 and 19.12,
+  {url}`https://dlmf.nist.gov/19.12`.
 -/
 
 public section
@@ -54,9 +59,9 @@ namespace TauCeti.Real
 open _root_.Real Filter MeasureTheory intervalIntegral Set
 open scoped Interval Topology
 
-/-- The elementary companion of `K(k)`: for `k ^ 2 < 1`,
-`∫₀^{π/2} k sin θ (1 - k² sin² θ)^(-1/2) dθ = log (1 + k) - log √(1 - k²)`, as
-`θ ↦ -log (k cos θ + √(1 - k² sin² θ))` is an antiderivative. -/
+/-- The elementary companion of $`K(k)`: for $`k^2 < 1`,
+$`\int_0^{\pi/2} k \sin \theta \, (1 - k^2 \sin^2 \theta)^{-1/2} \, d\theta = \log (1 + k) - \log \sqrt{1 - k^2}`,
+as $`\theta \mapsto -\log (k \cos \theta + \sqrt{1 - k^2 \sin^2 \theta})` is an antiderivative. -/
 private theorem integral_mul_sin_mul_legendreF_integrand {k : ℝ} (hk : k ^ 2 < 1) :
     ∫ θ in (0 : ℝ)..π / 2, k * sin θ * (1 - k ^ 2 * sin θ ^ 2) ^ (-1 / 2 : ℝ) =
       log (1 + k) - log √(1 - k ^ 2) := by
@@ -81,8 +86,9 @@ private theorem integral_mul_sin_mul_legendreF_integrand {k : ℝ} (hk : k ^ 2 <
   rw [integral_eq_sub_of_hasDerivAt (fun θ _ ↦ hderiv θ) (hcont.intervalIntegrable _ _)]
   simp [add_comm, sub_eq_add_neg]
 
-/-- The difference `K(k) - ∫₀^{π/2} k sin θ (1 - k² sin² θ)^(-1/2) dθ` tends to `log 2` as
-`k → 1⁻`, by dominated convergence. -/
+/-- The difference
+$`K(k) - \int_0^{\pi/2} k \sin \theta \, (1 - k^2 \sin^2 \theta)^{-1/2} \, d\theta` tends to
+{lean}`log 2` as $`k \to 1^-`, by dominated convergence. -/
 private theorem tendsto_integral_one_sub_mul_sin_mul_legendreF_integrand :
     Tendsto (fun k : ℝ ↦
         ∫ θ in (0 : ℝ)..π / 2, (1 - k * sin θ) * (1 - k ^ 2 * sin θ ^ 2) ^ (-1 / 2 : ℝ))
@@ -121,8 +127,8 @@ private theorem tendsto_integral_one_sub_mul_sin_mul_legendreF_integrand :
     filter_upwards with k
     rw [← mul_pow, one_sub_mul_one_sub_sq_rpow_neg_one_div_two]
 
-/-- **The logarithmic singularity of `K` at modulus one** (DLMF 19.12.1): as `k → 1⁻`,
-`K(k) - log (4 / √(1 - k²)) → 0`. -/
+/-- *The logarithmic singularity of $`K` at modulus one* (DLMF 19.12.1): as $`k \to 1^-`,
+$`K(k) - \log (4 / \sqrt{1 - k^2}) \to 0`. -/
 theorem tendsto_legendreK_sub_log_nhdsLT_one :
     Tendsto (fun k ↦ legendreK k - log (4 / √(1 - k ^ 2))) (𝓝[<] 1) (𝓝 0) := by
   have hmem : Ioo (0 : ℝ) 1 ∈ 𝓝[<] 1 := Ioo_mem_nhdsLT one_pos
@@ -150,11 +156,11 @@ theorem tendsto_legendreK_sub_log_nhdsLT_one :
   rw [hsplit, integral_mul_sin_mul_legendreF_integrand hk2, log_div (by norm_num) hc]
   ring
 
-/-- **The integral of the second kind at modulus one**: `E(k) → E(1) = 1` as `k → 1`. -/
+/-- *The integral of the second kind at modulus one*: $`E(k) \to E(1) = 1` as $`k \to 1`. -/
 theorem tendsto_legendreEc_nhds_one : Tendsto legendreEc (𝓝 1) (𝓝 1) := by
   simpa [legendreEc_one] using continuous_legendreEc.tendsto 1
 
-/-- The singularity of `K` at modulus one is killed by the factor `1 - k²`.
+/-- The singularity of $`K` at modulus one is killed by the factor $`1 - k^2`.
 This is the vanishing boundary term used in Legendre's relation. -/
 theorem tendsto_one_sub_sq_mul_legendreK_nhdsLT_one :
     Tendsto (fun k : ℝ ↦ (1 - k ^ 2) * legendreK k) (𝓝[<] 1) (𝓝 0) := by

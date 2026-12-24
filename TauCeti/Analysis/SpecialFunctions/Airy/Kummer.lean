@@ -10,39 +10,44 @@ import TauCeti.Analysis.SpecialFunctions.Airy.Equation
 import TauCeti.Analysis.SpecialFunctions.Airy.Zeta
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.SecondTransformation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Bi` and `Bi′` through Kummer's function
+# $`\operatorname{Bi}` and $`\operatorname{Bi}'` through Kummer's function
 
-With `ζ = (2/3) z^{3/2}` (principal power), `₁F₁(a; b; x) = Γ(b) 𝐌(a, b, x)` for Olver's
-regularized Kummer function `𝐌(a, b, x) = Complex.regularizedHGFun {a} {b} x`, and with `ζ^{2/3}`,
-`ζ^{4/3}` read as `(2/3)^{2/3} z` and `(2/3)^{4/3} z²`, DLMF 9.6.25–9.6.26 state, for every
-complex `z`,
+With $`\zeta = (2/3) z^{3/2}` (principal power),
+$`{}_1F_1(a; b; x) = \Gamma(b)\, \mathbf{M}(a, b, x)` for Olver's regularized Kummer function
+$`\mathbf{M}(a, b, x)`, i.e. {lean}`fun (a b x : ℂ) => Complex.regularizedHGFun {a} {b} x` at
+$`(a, b, x)`, and with $`\zeta^{2/3}`, $`\zeta^{4/3}` read as $`(2/3)^{2/3} z` and
+$`(2/3)^{4/3} z^2`, DLMF 9.6.25–9.6.26 state, for every complex $`z`,
 
-`Bi(z) = e^{−ζ} ₁F₁(1/6; 1/3; 2ζ) / (3^{1/6} Γ(⅔))
-  + 3^{5/6} ζ^{2/3} e^{−ζ} ₁F₁(5/6; 5/3; 2ζ) / (2^{2/3} Γ(⅓))`,
+$`\operatorname{Bi}(z) = e^{-\zeta}\, {}_1F_1(1/6; 1/3; 2\zeta) / (3^{1/6} \Gamma(2/3)) + 3^{5/6} \zeta^{2/3} e^{-\zeta}\, {}_1F_1(5/6; 5/3; 2\zeta) / (2^{2/3} \Gamma(1/3))`,
 
-`Bi′(z) = 3^{1/6} e^{−ζ} ₁F₁(−1/6; −1/3; 2ζ) / Γ(⅓)
-  + 3^{7/6} ζ^{4/3} e^{−ζ} ₁F₁(7/6; 7/3; 2ζ) / (2^{7/3} Γ(⅔))`.
+$`\operatorname{Bi}'(z) = 3^{1/6} e^{-\zeta}\, {}_1F_1(-1/6; -1/3; 2\zeta) / \Gamma(1/3) + 3^{7/6} \zeta^{4/3} e^{-\zeta}\, {}_1F_1(7/6; 7/3; 2\zeta) / (2^{7/3} \Gamma(2/3))`.
 
-Kummer's second transformation `e^{−x} 𝐌(a, 2a, 2x) = Γ(a + ½) Γ(2a)⁻¹ 𝐅(a + ½, x²/4)`
-(`Complex.exp_neg_mul_kummer_two_mul`), applied at `x = ζ`, where `ζ²/4 = z³/9` for every `z`,
-turns each term into the corresponding term of the Maclaurin series of `Bi` and `Bi′` through the
-regularized `₀F₁` (`TauCeti.airyBi_def`, `TauCeti.deriv_airyBi`).
+Kummer's second transformation
+$`e^{-x} \mathbf{M}(a, 2a, 2x) = \Gamma(a + \tfrac{1}{2}) \Gamma(2a)^{-1} \mathbf{F}(a + \tfrac{1}{2}, x^2/4)`
+({name}`Complex.exp_neg_mul_kummer_two_mul`), applied at $`x = \zeta`, where $`\zeta^2/4 = z^3/9`
+for every $`z`, turns each term into the corresponding term of the Maclaurin series of
+$`\operatorname{Bi}` and $`\operatorname{Bi}'` through the regularized $`{}_0F_1`
+({name}`TauCeti.airyBi_def`, {name}`TauCeti.deriv_airyBi`).
 
 ## Main results
 
-* `TauCeti.airyBi_eq_kummer`: DLMF 9.6.25.
-* `TauCeti.deriv_airyBi_eq_kummer`: DLMF 9.6.26.
+* {forward}`TauCeti.airyBi_eq_kummer`: DLMF 9.6.25.
+* {forward}`TauCeti.deriv_airyBi_eq_kummer`: DLMF 9.6.26.
 
 ## References
 
 * F. W. J. Olver, Chapter 9 of the NIST Digital Library of Mathematical Functions, Release 1.2.8
-  of 2026-09-15, 9.6.25–9.6.26, <https://dlmf.nist.gov/9.6.E25>.
+  of 2026-09-15, 9.6.25–9.6.26, {url}`https://dlmf.nist.gov/9.6.E25`.
 
-Adapted from B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/Airy/Relations/InverseBesselRelations.lean` (`airyBi_eq_kummerM`,
-`airyBiDeriv_eq_kummerM`), stated there for `z ≠ 0` with `ζ^{2/3}` through a logarithm.
+Adapted from B. Braams, [lean-DLMF](https://github.com/bjbraams/lean-DLMF)
+({url}`https://github.com/bjbraams/lean-DLMF`), file DLMF/Airy/Relations/InverseBesselRelations.lean
+(the source's lemma for $`\operatorname{Bi}`, the source's lemma for $`\operatorname{Bi}'`), stated
+there for $`z \ne 0` with $`\zeta^{2/3}` through a logarithm.
 -/
 
 public section
@@ -53,7 +58,7 @@ open Complex
 
 namespace TauCeti
 
-/-- Kummer's second transformation at `x = ζ = (2/3) z^{3/2}`, where `ζ²/4 = z³/9`. -/
+/-- Kummer's second transformation at $`x = \zeta = (2/3) z^{3/2}`, where $`\zeta^2/4 = z^3/9`. -/
 private theorem exp_neg_mul_kummer_airyZeta {a b c : ℂ} (hb : 2 * a = b) (hc : a + 1 / 2 = c)
     (hc' : ∀ k : ℕ, c ≠ -k) (z : ℂ) :
     cexp (-((2 / 3 : ℂ) * z ^ (3 / 2 : ℂ))) *
@@ -62,14 +67,15 @@ private theorem exp_neg_mul_kummer_airyZeta {a b c : ℂ} (hb : 2 * a = b) (hc :
   subst hb hc
   rw [exp_neg_mul_kummer_two_mul hc', two_thirds_mul_cpow_three_halves_sq_div_four]
 
-/-- `(2/3)^r = 2^r / 3^r` for the principal power. -/
+/-- $`(2/3)^r = 2^r / 3^r` for the principal power. -/
 private theorem two_div_three_cpow (r : ℂ) : (2 / 3 : ℂ) ^ r = (2 : ℂ) ^ r / (3 : ℂ) ^ r := by
   have h := div_cpow_ofReal_nonneg (a := 2) (b := 3) (by norm_num) (by norm_num) r
   push_cast at h
   exact h
 
-/-- **DLMF 9.6.25**: `Bi` through Kummer's function, with `ζ = (2/3) z^{3/2}`,
-`₁F₁(a; b; x) = Γ(b) 𝐌(a, b, x)` and `ζ^{2/3}` read as `(2/3)^{2/3} z`, for every complex `z`. -/
+/-- *DLMF 9.6.25*: $`\operatorname{Bi}` through Kummer's function, with $`\zeta = (2/3) z^{3/2}`,
+$`{}_1F_1(a; b; x) = \Gamma(b)\, \mathbf{M}(a, b, x)` and $`\zeta^{2/3}` read as $`(2/3)^{2/3} z`,
+for every complex {lean}`z`. -/
 theorem airyBi_eq_kummer (z : ℂ) :
     airyBi z =
       cexp (-((2 / 3 : ℂ) * z ^ (3 / 2 : ℂ))) *
@@ -108,8 +114,9 @@ theorem airyBi_eq_kummer (z : ℂ) :
     regularizedHGFun 0 {(2 / 3 : ℂ)} (z ^ 3 / 9) * c1 -
     z * regularizedHGFun 0 {(4 / 3 : ℂ)} (z ^ 3 / 9) * c2
 
-/-- **DLMF 9.6.26**: `Bi′` through Kummer's function, with `ζ = (2/3) z^{3/2}`,
-`₁F₁(a; b; x) = Γ(b) 𝐌(a, b, x)` and `ζ^{4/3}` read as `(2/3)^{4/3} z²`, for every complex `z`. -/
+/-- *DLMF 9.6.26*: $`\operatorname{Bi}'` through Kummer's function, with $`\zeta = (2/3) z^{3/2}`,
+$`{}_1F_1(a; b; x) = \Gamma(b)\, \mathbf{M}(a, b, x)` and $`\zeta^{4/3}` read as $`(2/3)^{4/3} z^2`,
+for every complex {lean}`z`. -/
 theorem deriv_airyBi_eq_kummer (z : ℂ) :
     deriv airyBi z =
       (3 : ℂ) ^ (1 / 6 : ℂ) * cexp (-((2 / 3 : ℂ) * z ^ (3 / 2 : ℂ))) *

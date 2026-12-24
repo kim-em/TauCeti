@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chord of the real exponential
@@ -14,30 +17,34 @@ By convexity, the real exponential lies below its chord over an interval.
 
 ## Main statements
 
-* `Real.exp_mul_le_add_mul`: for `x ∈ [a, b]` with `a < b`, `exp (t * x)` is at most the value at
-  `x` of the chord of `s ↦ exp (t * s)` through the points `a` and `b`.
-* `Real.exp_mul_le_one_sub_mul`: on `[0, 1]`, `exp (t x) ≤ 1 − x (1 − exp t)`, the chord through
-  `0` and `1`.
-* `Real.exp_mul_sub_one_lt_div_mul`: for `b ≠ 0` and `0 < t < s`,
-  `exp (b t) − 1 < (t / s) (exp (b s) − 1)`, by strict convexity.
-* `Real.chord_exp_mul_le_one`: for `0 ≤ a * b`, the chord value `(b e^{ta} - a e^{tb}) / (b - a)` is
-  at most `1`.
-* `Real.exists_chord_exp_mul`: for all real `c₁`, `c₂` there is an affine function above
-  `t ↦ exp (d t)` on `[c₁, c₂]` and below it outside `(c₁, c₂)`.
-* `Real.exists_chord_mul_exp_add_mul_exp`: for `a < b < c` and `c₁ ≤ c₂` a positive combination of
-  `exp (a t)` and `exp (c t)` lies below `exp (b t)` on `[c₁, c₂]` and above it outside `(c₁, c₂)`.
+* {forward}`Real.exp_mul_le_add_mul`: for $`x \in [a, b]` with $`a < b`, $`\exp (t \cdot x)` is at
+  most the value at $`x` of the chord of $`s \mapsto \exp (t \cdot s)` through the points $`a` and
+  $`b`.
+* {forward}`Real.exp_mul_le_one_sub_mul`: on $`[0, 1]`, $`\exp(t(x)) \le 1 - x(1 - \exp t)`, the
+  chord through $`0` and $`1`.
+* {forward}`Real.exp_mul_sub_one_lt_div_mul`: for $`b \ne 0` and $`0 < t < s`,
+  $`\exp(bt) - 1 < (t / s)(\exp(bs) - 1)`, by strict convexity.
+* {forward}`Real.chord_exp_mul_le_one`: for $`0 \le a \cdot b`, the chord value
+  $`(b e^{ta} - a e^{tb}) / (b - a)` is at most $`1`.
+* {forward}`Real.exists_chord_exp_mul`: for all real $`c_1`, $`c_2` there is an affine function
+  above $`t \mapsto \exp(dt)` on $`[c_1, c_2]` and below it outside $`(c_1, c_2)`.
+* {forward}`Real.exists_chord_mul_exp_add_mul_exp`: for $`a < b < c` and $`c_1 \le c_2` a positive
+  combination of $`\exp(a(t))` and $`\exp(c(t))` lies below $`\exp(b(t))` on $`[c_1, c_2]` and above
+  it outside $`(c_1, c_2)`.
 
-`Real.exists_chord_exp_mul` is adapted from the lean-CKSD project
-(<https://github.com/bjbraams/lean-CKSD>), file `CKSD/Inference/InvariantTesting.lean`, and
-`Real.exists_chord_mul_exp_add_mul_exp` follows `CKSD.exists_mul_exp_add_mul_exp_le_one_iff` in
-`CKSD/Inference/IntervalTestConstruction.lean`.
+{forward}`Real.exists_chord_exp_mul` is adapted from the lean-CKSD project
+({url}`https://github.com/bjbraams/lean-CKSD`), file
+[CKSD/Inference/InvariantTesting.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/Inference/InvariantTesting.lean),
+and {forward}`Real.exists_chord_mul_exp_add_mul_exp` follows the source's lemma characterising when
+a positive combination of two exponentials is at most one in
+[CKSD/Inference/IntervalTestConstruction.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/Inference/IntervalTestConstruction.lean).
 -/
 
 public section
 
 namespace Real
 
-/-- The chord of the exponential lies above it on `[a, b]`. -/
+/-- The chord of the exponential lies above it on $`[a, b]`. -/
 theorem exp_mul_le_add_mul {a b x : ℝ} (hab : a < b) (hx : x ∈ Set.Icc a b) (t : ℝ) :
     exp (t * x) ≤ (b * exp (t * a) - a * exp (t * b)) / (b - a) +
       (exp (t * b) - exp (t * a)) / (b - a) * x := by
@@ -52,16 +59,16 @@ theorem exp_mul_le_add_mul {a b x : ℝ} (hab : a < b) (hx : x ∈ Set.Icc a b) 
   refine hconv.trans_eq ?_
   field_simp; ring
 
-/-- The chord of the exponential over `[0, 1]` lies above it: `exp (t x) ≤ 1 − x (1 − exp t)` for
-`x ∈ [0, 1]`. -/
+/-- The chord of the exponential over $`[0, 1]` lies above it: $`\exp(t(x)) \le 1 - x(1 - \exp t)`
+for $`x \in [0, 1]`. -/
 theorem exp_mul_le_one_sub_mul {x : ℝ} (hx : x ∈ Set.Icc 0 1) (t : ℝ) :
     exp (t * x) ≤ 1 - x * (1 - exp t) := by
   have h := exp_mul_le_add_mul zero_lt_one hx t
   norm_num at h
   linarith
 
-/-- Strict convexity of the exponential along a chord from `0`: for `b ≠ 0` and `0 < t < s`,
-`exp (b t) − 1 < (t / s) (exp (b s) − 1)`. -/
+/-- Strict convexity of the exponential along a chord from $`0`: for $`b \ne 0` and $`0 < t < s`,
+$`\exp(bt) - 1 < (t / s)(\exp(bs) - 1)`. -/
 theorem exp_mul_sub_one_lt_div_mul {b t s : ℝ} (hb : b ≠ 0) (ht : 0 < t) (hts : t < s) :
     exp (b * t) - 1 < t / s * (exp (b * s) - 1) := by
   have hs : 0 < s := ht.trans hts
@@ -74,11 +81,11 @@ theorem exp_mul_sub_one_lt_div_mul {b t s : ℝ} (hb : b ≠ 0) (ht : 0 < t) (ht
   linarith
 
 
-/-- If `a` and `b` do not have strictly opposite signs (`0 ≤ a * b`), the chord value
-`(b e^{ta} - a e^{tb}) / (b - a)` is at most `1`. For `0 ≤ a < b` this is convexity of the
-exponential: `e^{ta}` lies below the chord of `exp` between `0` and `t b`
-(`Real.exp_mul_le_add_mul` on `[0, b]`); `b ≤ 0` reflects to `[-b, -a]` at `-t`, the value is
-symmetric in `a` and `b`, and for `a = b` it is `0 / 0 = 0`. -/
+/-- If {lean}`a` and {lean}`b` do not have strictly opposite signs ($`0 \le a \cdot b`), the chord
+value $`(b e^{ta} - a e^{tb}) / (b - a)` is at most $`1`. For $`0 \le a < b` this is convexity of
+the exponential: $`e^{ta}` lies below the chord of {name}`exp` between $`0` and $`t b`
+({name}`Real.exp_mul_le_add_mul` on $`[0, b]`); $`b \le 0` reflects to $`[-b, -a]` at $`-t`, the
+value is symmetric in {lean}`a` and {lean}`b`, and for $`a = b` it is $`0 / 0 = 0`. -/
 theorem chord_exp_mul_le_one {a b : ℝ} (hab : 0 ≤ a * b) (t : ℝ) :
     (b * exp (t * a) - a * exp (t * b)) / (b - a) ≤ 1 := by
   have key : ∀ {a b : ℝ}, 0 ≤ a → a < b → ∀ t : ℝ,
@@ -107,10 +114,10 @@ theorem chord_exp_mul_le_one {a b : ℝ} (hab : 0 ≤ a * b) (t : ℝ) :
     convert h using 2
     ring
 
-/-- **Chord of an exponential.** For real `c₁`, `c₂` there is an affine function `t ↦ k₀ + k₁ t`
-lying above `t ↦ exp (d t)` on `[c₁, c₂]` and below it outside `(c₁, c₂)`: the chord through the
-two endpoints when `c₁ < c₂`, the tangent line at `c₁` when `c₁ = c₂`, and the zero function when
-`c₂ < c₁`. -/
+/-- *Chord of an exponential.* For real {lean}`c₁`, {lean}`c₂` there is an affine function
+$`t \mapsto k_0 + k_1 t` lying above $`t \mapsto \exp(dt)` on $`[c_1, c_2]` and below it outside
+$`(c_1, c_2)`: the chord through the two endpoints when $`c_1 < c_2`, the tangent line at {lean}`c₁`
+when $`c_1 = c_2`, and the zero function when $`c_2 < c_1`. -/
 theorem exists_chord_exp_mul (d c₁ c₂ : ℝ) :
     ∃ k₀ k₁ : ℝ, ∀ t, (c₁ ≤ t → t ≤ c₂ → exp (d * t) ≤ k₀ + k₁ * t) ∧
       (t ≤ c₁ ∨ c₂ ≤ t → k₀ + k₁ * t ≤ exp (d * t)) := by
@@ -149,8 +156,8 @@ theorem exists_chord_exp_mul (d c₁ c₂ : ℝ) :
         _ ≤ exp (d * c₁) * exp (d * (t - c₁)) := by gcongr; exact add_one_le_exp _
         _ = exp (d * t) := by rw [← exp_add]; ring_nf
 
-/-- The two-exponential chord for `x < 0 < y` over `[c₁, c₂]` with `c₁ < c₂`: the convex
-combination `A exp (x t) + B exp (y t)` through `(c₁, 1)` and `(c₂, 1)`. -/
+/-- The two-exponential chord for $`x < 0 < y` over $`[c_1, c_2]` with $`c_1 < c_2`: the convex
+combination $`A \exp(xt) + B \exp(yt)` through $`(c_1, 1)` and $`(c_2, 1)`. -/
 private lemma exists_chord_mul_exp_add_mul_exp_of_lt {x y : ℝ} (hx : x < 0) (hy : 0 < y)
     {c₁ c₂ : ℝ} (hc : c₁ < c₂) :
     ∃ A B : ℝ, 0 < A ∧ 0 < B ∧ ∀ t,
@@ -205,8 +212,8 @@ private lemma exists_chord_mul_exp_add_mul_exp_of_lt {x y : ℝ} (hx : x < 0) (h
       linarith
   exact ⟨_, _, hA, hB, fun t ↦ ⟨hin t, hout t⟩⟩
 
-/-- The two-exponential chord for `x < 0 < y` at a double point `c`: the combination
-`A exp (x t) + B exp (y t)` with minimum `1` at `c`. -/
+/-- The two-exponential chord for $`x < 0 < y` at a double point {lean}`c`: the combination
+$`A \exp(xt) + B \exp(yt)` with minimum $`1` at {lean}`c`. -/
 private lemma exists_chord_mul_exp_add_mul_exp_self {x y : ℝ} (hx : x < 0) (hy : 0 < y)
     (c : ℝ) :
     ∃ A B : ℝ, 0 < A ∧ 0 < B ∧ ∀ t,
@@ -230,9 +237,9 @@ private lemma exists_chord_mul_exp_add_mul_exp_self {x y : ℝ} (hx : x < 0) (hy
     simp
   · nlinarith [add_one_le_exp (x * (t - c)), add_one_le_exp (y * (t - c))]
 
-/-- **Chord of a positive combination of two exponentials.** For exponents `a < b < c` and
-`c₁ ≤ c₂` there are `A, B > 0` such that `A exp (a t) + B exp (c t)` lies below `exp (b t)` on
-`[c₁, c₂]` and above it outside `(c₁, c₂)`. -/
+/-- *Chord of a positive combination of two exponentials.* For exponents $`a < b < c` and
+$`c_1 \le c_2` there are $`A, B > 0` such that $`A \exp(at) + B \exp(ct)` lies below $`\exp(b(t))`
+on $`[c_1, c_2]` and above it outside $`(c_1, c_2)`. -/
 theorem exists_chord_mul_exp_add_mul_exp {a b c : ℝ} (hab : a < b) (hbc : b < c) {c₁ c₂ : ℝ}
     (hc : c₁ ≤ c₂) :
     ∃ A B : ℝ, 0 < A ∧ 0 < B ∧ ∀ t,

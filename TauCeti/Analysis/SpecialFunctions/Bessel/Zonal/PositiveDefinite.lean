@@ -9,16 +9,18 @@ public import TauCeti.Analysis.SpecialFunctions.Bessel.Zonal.Growth
 public import TauCeti.Analysis.PositiveDefinite.AddGroup
 import TauCeti.Analysis.Bochner.CharFun.PositiveDefinite
 
+set_option doc.verso true
+
 /-!
 # Positive definiteness of the zonal Bessel kernel
 
-For a real frequency `s`, the radial function `x ↦ Ω_n(s, ‖x‖)` is the characteristic
-function of the law of `s ξ` for a uniform unit vector `ξ` in dimension `n ≥ 1`. This gives
+For a real frequency $`s`, the radial function $`x \mapsto \Omega_n(s, \|x\|)` is the characteristic
+function of the law of $`s \xi` for a uniform unit vector $`\xi` in dimension $`n \ge 1`. This gives
 positive definiteness, and conversely a positive-definite kernel is bounded by its diagonal.
 The distance kernel is also the kernel of the corresponding radial function on the Euclidean
 motion group, pulled back along the translation coordinate.
 
-See J. Dieudonné, *Special Functions and Linear Representations of Lie Groups*, §16.
+See J. Dieudonné, _Special Functions and Linear Representations of Lie Groups_, §16.
 -/
 
 public section

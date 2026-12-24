@@ -8,35 +8,48 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.OrderTwoForm.Doubling
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Theta.Duplication
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.WeierstrassModel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Quartic doubling forms on `θ²` and `σ²` for a normalised pointed lattice
+# Quartic doubling forms on $`\theta^2` and $`\sigma^2` for a normalised pointed lattice
 
-For a normalised pointed lattice `(Λ, t, a₁)` (`PeriodPair.IsNormalizedPointed`), the duplication
-formulas of `TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Theta.Duplication` express
-doubling on `(θ (z)², σ (z)²)` as the binary quartic form `WeierstrassCurve.orderTwoFormDoubling a₁`
-(`orderTwoFormDoubling_translatedTheta_sq_reducedSigma_sq`,
-`iterate_orderTwoFormDoubling_translatedTheta_sq_reducedSigma_sq`). By degree-`4` homogeneity and
-`exp (-(H (2 z, 2 z))) = exp (-(H (z, z)))⁴`, the same identities hold for the Gaussian-normalised
-values `((T_z θ) (0)², (T_z σ) (0)²)` (`orderTwoFormDoubling_twistedTranslate_zero_sq`,
-`iterate_orderTwoFormDoubling_twistedTranslate_zero_sq`).
+For a normalised pointed lattice $`(\Lambda, t, a_1)` ({name}`PeriodPair.IsNormalizedPointed`), the
+duplication formulas of
+{module}`TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Theta.Duplication` express doubling on
+$`(\theta (z)^2, \sigma (z)^2)` as the binary quartic form
+{name}`WeierstrassCurve.orderTwoFormDoubling` at $`a_1`
+({forward (full := PeriodPair.IsNormalizedPointed.orderTwoFormDoubling_translatedTheta_sq_reducedSigma_sq)}`orderTwoFormDoubling_translatedTheta_sq_reducedSigma_sq`,
+{forward (full := PeriodPair.IsNormalizedPointed.iterate_orderTwoFormDoubling_translatedTheta_sq_reducedSigma_sq)}`iterate_orderTwoFormDoubling_translatedTheta_sq_reducedSigma_sq`).
+By degree-$`4` homogeneity and $`\exp (-(H (2 z, 2 z))) = \exp (-(H (z, z)))^4`, the same identities
+hold for the Gaussian-normalised values $`((T_z \theta) (0)^2, (T_z \sigma) (0)^2)`
+({forward (full := PeriodPair.IsNormalizedPointed.orderTwoFormDoubling_twistedTranslate_zero_sq)}`orderTwoFormDoubling_twistedTranslate_zero_sq`,
+{forward (full := PeriodPair.IsNormalizedPointed.iterate_orderTwoFormDoubling_twistedTranslate_zero_sq)}`iterate_orderTwoFormDoubling_twistedTranslate_zero_sq`).
 
 Combining these doubling identities with the translated Weierstrass model of
-`TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.WeierstrassModel` expresses the translated
-coordinate `x(z)` and its derivative `x'(z)` in terms of the Gaussian-normalised `θ` and `σ`
-values (`twistedTranslate_reducedSigma_zero_sq_eq_mul_translatedX`,
-`twistedTranslate_reducedSigma_two_mul_zero_sq_eq_mul_deriv_translatedX_sq`), which
-`TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Theta.TorsionNorm` uses to derive ultrametric
-integrality and derivative-unit bounds.
+{module}`TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.WeierstrassModel` expresses the
+translated coordinate $`x(z)` and its derivative $`x'(z)` in terms of the Gaussian-normalised
+$`\theta` and $`\sigma` values
+({forward (full := PeriodPair.IsNormalizedPointed.twistedTranslate_reducedSigma_zero_sq_eq_mul_translatedX)}`twistedTranslate_reducedSigma_zero_sq_eq_mul_translatedX`,
+{forward (full := PeriodPair.IsNormalizedPointed.twistedTranslate_reducedSigma_two_mul_zero_sq_eq_mul_deriv_translatedX_sq)}`twistedTranslate_reducedSigma_two_mul_zero_sq_eq_mul_deriv_translatedX_sq`),
+which {module -checked}`TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Theta.TorsionNorm` uses
+to derive ultrametric integrality and derivative-unit bounds.
 
 ## Provenance
 
-Adapted from `New.CMLattice.doublingForms_theta_sigma`,
-`New.CMLattice.iterate_doublingForms_theta_sigma`, and the normalised twisted-translate doubling
-identities in `grh/src/Lib/CM/Integrality/Doubling.lean`, and from `New.CMLattice.squarePair_snd`
-in `grh/src/Lib/CM/Integrality/IntegralSections.lean`, of `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-stated directly for `PeriodPair.IsNormalizedPointed` and `WeierstrassCurve.orderTwoFormDoubling`.
+Adapted from the source's theta–sigma doubling-forms lemma, the source's iterated theta–sigma
+doubling-forms lemma, and the normalised twisted-translate doubling identities in
+[grh/src/Lib/CM/Integrality/Doubling.lean][Doubling], and from the source's lemma on the second
+component of the square pair in
+[grh/src/Lib/CM/Integrality/IntegralSections.lean][IntegralSections], of grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC), stated directly for {name}`PeriodPair.IsNormalizedPointed` and
+{name}`WeierstrassCurve.orderTwoFormDoubling`.
+
+[Doubling]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Integrality/Doubling.lean
+[IntegralSections]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Integrality/IntegralSections.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -47,8 +60,8 @@ namespace PeriodPair.IsNormalizedPointed
 
 variable {L : PeriodPair} {t a₁ : ℂ}
 
-/-- For a normalised pointed lattice, `orderTwoFormDoubling a₁` maps `(θ (z)², σ (z)²)` to
-`(θ (2 z)², σ (2 z)²)`. -/
+/-- For a normalised pointed lattice, {lean}`orderTwoFormDoubling a₁` maps
+$`(\theta (z)^2, \sigma (z)^2)` to $`(\theta (2 z)^2, \sigma (2 z)^2)`. -/
 theorem orderTwoFormDoubling_translatedTheta_sq_reducedSigma_sq
     (h : L.IsNormalizedPointed t a₁) (z : ℂ) :
     orderTwoFormDoubling a₁ (L.translatedTheta t z ^ 2, L.reducedSigma z ^ 2) =
@@ -59,8 +72,8 @@ theorem orderTwoFormDoubling_translatedTheta_sq_reducedSigma_sq
   · simp only [orderTwoFormDoubling_snd, h.reducedSigma_two_mul_sq]
     ring
 
-/-- Iterating `orderTwoFormDoubling a₁` `k` times sends `(θ (z)², σ (z)²)` to
-`(θ (2 ^ k * z)², σ (2 ^ k * z)²)`. -/
+/-- Iterating {lean}`orderTwoFormDoubling a₁` {lean}`k` times sends $`(\theta (z)^2, \sigma (z)^2)`
+to $`(\theta (2^k \cdot z)^2, \sigma (2^k \cdot z)^2)`. -/
 theorem iterate_orderTwoFormDoubling_translatedTheta_sq_reducedSigma_sq
     (h : L.IsNormalizedPointed t a₁) (k : ℕ) (z : ℂ) :
     (orderTwoFormDoubling a₁)^[k] (L.translatedTheta t z ^ 2, L.reducedSigma z ^ 2) =
@@ -71,8 +84,9 @@ theorem iterate_orderTwoFormDoubling_translatedTheta_sq_reducedSigma_sq
     rw [Function.iterate_succ_apply', ih, h.orderTwoFormDoubling_translatedTheta_sq_reducedSigma_sq,
       ← mul_assoc, ← pow_succ']
 
-/-- For a normalised pointed lattice, `orderTwoFormDoubling a₁` maps
-`((T_z θ) (0)², (T_z σ) (0)²)` to `((T_{2 z} θ) (0)², (T_{2 z} σ) (0)²)`. -/
+/-- For a normalised pointed lattice, {lean}`orderTwoFormDoubling a₁` maps
+$`((T_z \theta) (0)^2, (T_z \sigma) (0)^2)` to $`((T_{2 z} \theta) (0)^2, (T_{2 z} \sigma) (0)^2)`.
+-/
 theorem orderTwoFormDoubling_twistedTranslate_zero_sq
     (h : L.IsNormalizedPointed t a₁) (z : ℂ) :
     orderTwoFormDoubling a₁
@@ -95,8 +109,9 @@ theorem orderTwoFormDoubling_twistedTranslate_zero_sq
   rw [hsq, hsq, hsq, hsq, hpair, hpair, orderTwoFormDoubling_smul,
     h.orderTwoFormDoubling_translatedTheta_sq_reducedSigma_sq, h4]
 
-/-- Iterating `orderTwoFormDoubling a₁` `k` times sends `((T_z θ) (0)², (T_z σ) (0)²)` to
-`((T_{2 ^ k * z} θ) (0)², (T_{2 ^ k * z} σ) (0)²)`. -/
+/-- Iterating {lean}`orderTwoFormDoubling a₁` {lean}`k` times sends
+$`((T_z \theta) (0)^2, (T_z \sigma) (0)^2)` to
+$`((T_{2^k \cdot z} \theta) (0)^2, (T_{2^k \cdot z} \sigma) (0)^2)`. -/
 theorem iterate_orderTwoFormDoubling_twistedTranslate_zero_sq
     (h : L.IsNormalizedPointed t a₁) (k : ℕ) (z : ℂ) :
     (orderTwoFormDoubling a₁)^[k]
@@ -110,7 +125,7 @@ theorem iterate_orderTwoFormDoubling_twistedTranslate_zero_sq
     rw [Function.iterate_succ_apply', ih, h.orderTwoFormDoubling_twistedTranslate_zero_sq,
       ← mul_assoc, ← pow_succ']
 
-/-- For `z + t ∉ Λ`, `(T_z σ 0)² = (T_z θ 0)² * x(z)`. -/
+/-- For $`z + t \notin \Lambda`, $`(T_z \sigma)(0)^2 = (T_z \theta)(0)^2 \cdot x(z)`. -/
 theorem twistedTranslate_reducedSigma_zero_sq_eq_mul_translatedX
     (h : L.IsNormalizedPointed t a₁) {z : ℂ} (hzt : z + t ∉ L.lattice) :
     (ZLattice.sigmaSignData L.lattice).twistedTranslate z L.reducedSigma 0 ^ 2 =
@@ -120,7 +135,8 @@ theorem twistedTranslate_reducedSigma_zero_sq_eq_mul_translatedX
     h.reducedSigma_sq_eq_mul_translatedTheta_sq hzt, PeriodPair.translatedX_apply]
   ring
 
-/-- For `z + t ∉ Λ`, `(T_{2 * z} σ 0)² = (T_z θ 0)⁸ * x'(z)²`. -/
+/-- For $`z + t \notin \Lambda`, $`(T_{2 \cdot z} \sigma)(0)^2 = (T_z \theta)(0)^8 \cdot x'(z)^2`.
+-/
 theorem twistedTranslate_reducedSigma_two_mul_zero_sq_eq_mul_deriv_translatedX_sq
     (h : L.IsNormalizedPointed t a₁) {z : ℂ} (hzt : z + t ∉ L.lattice) :
     (ZLattice.sigmaSignData L.lattice).twistedTranslate (2 * z) L.reducedSigma 0 ^ 2 =

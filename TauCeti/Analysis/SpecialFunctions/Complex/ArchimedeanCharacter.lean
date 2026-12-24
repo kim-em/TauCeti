@@ -12,65 +12,79 @@ public import TauCeti.Geometry.Lie.Exponential.Units.Complex
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Data.SignType.Basic
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuous characters of `ℝˣ` and `ℂˣ`
+# Continuous characters of $`\mathbb{R}^x` and $`\mathbb{C}^x`
 
-This file classifies the continuous homomorphisms `ℝˣ → ℂˣ` and `ℂˣ → ℂˣ`, the quasi-characters
-of the two archimedean local fields. Every continuous character of `ℝˣ` is
-`x ↦ |x| ^ s * sgn(x) ^ ε` with `s : ℂ` and `ε : ZMod 2`, and every continuous character of `ℂˣ`
-is `z ↦ |z| ^ s * (z / |z|) ^ k` with `s : ℂ` and `k : ℤ`. In both cases the parameters are
-unique, and multiplying characters adds them. The exponents `s` are complex: the unitary
-characters `x ↦ |x| ^ (i t)` form a continuous family that no integer or sign data can record.
-These are the archimedean components of Hecke characters, and their parameters are the data of an
-infinity type at the real and complex places.
+This file classifies the continuous homomorphisms $`\mathbb{R}^x \to \mathbb{C}^x` and
+$`\mathbb{C}^x \to \mathbb{C}^x`, the quasi-characters of the two archimedean local fields. Every
+continuous character of $`\mathbb{R}^x` is
+$`x \mapsto |x|^s \cdot \operatorname{sgn}(x)^{\varepsilon}` with $`s : \mathbb{C}` and
+{forward_lean}`(ε : ZMod 2)`, and every continuous character of $`\mathbb{C}^x` is
+$`z \mapsto |z|^s \cdot (z / |z|)^k` with $`s : \mathbb{C}` and $`k : \mathbb{Z}`. In both cases the
+parameters are unique, and multiplying characters adds them. The exponents $`s` are complex: the
+unitary characters $`x \mapsto |x|^{i t}` form a continuous family that no integer or sign data can
+record. These are the archimedean components of Hecke characters, and their parameters are the data
+of an infinity type at the real and complex places.
 
-The analytic input is `TauCeti.existsUnique_eq_expUnitHom_complex`: every continuous homomorphism
-from the additive real line to `ℂˣ` is `t ↦ exp (t * s)`, with no differentiability hypothesis.
-It reads off the exponent `s` of a character from its restriction to the positive reals, and the
-angular frequency `k` of a character of `ℂˣ` from its restriction to the unit circle.
+The analytic input is {name}`TauCeti.existsUnique_eq_expUnitHom_complex`: every continuous
+homomorphism from the additive real line to $`\mathbb{C}^x` is $`t \mapsto \exp (t \cdot s)`, with
+no differentiability hypothesis. It reads off the exponent $`s` of a character from its restriction
+to the positive reals, and the angular frequency $`k` of a character of $`\mathbb{C}^x` from its
+restriction to the unit circle.
 
 ## Main definitions
 
-* `TauCeti.realSignCharacter`: the sign character of `ℝˣ`.
-* `TauCeti.complexAngularCharacter`: the character `z ↦ z / |z|` of `ℂˣ`.
-* `TauCeti.realUnitsCharacter s ε`: the character `x ↦ |x| ^ s * sgn(x) ^ ε` of `ℝˣ`.
-* `TauCeti.complexUnitsCharacter s k`: the character `z ↦ |z| ^ s * (z / |z|) ^ k` of `ℂˣ`.
-* `TauCeti.realUnitsCharacterEquiv`: `Multiplicative (ℂ × ZMod 2) ≃* (ℝˣ →ₜ* ℂˣ)`.
-* `TauCeti.complexUnitsCharacterEquiv`: `Multiplicative (ℂ × ℤ) ≃* (ℂˣ →ₜ* ℂˣ)`.
+* {forward}`TauCeti.realSignCharacter`: the sign character of $`\mathbb{R}^x`.
+* {forward}`TauCeti.complexAngularCharacter`: the character $`z \mapsto z / |z|` of $`\mathbb{C}^x`.
+* {forward_lean}`TauCeti.realUnitsCharacter s ε`: the character
+  $`x \mapsto |x|^s \cdot \operatorname{sgn}(x)^{\varepsilon}` of $`\mathbb{R}^x`.
+* {forward_lean}`TauCeti.complexUnitsCharacter s k`: the character
+  $`z \mapsto |z|^s \cdot (z / |z|)^k` of $`\mathbb{C}^x`.
+* {forward}`TauCeti.realUnitsCharacterEquiv`: {lean}`Multiplicative (ℂ × ZMod 2) ≃* (ℝˣ →ₜ* ℂˣ)`.
+* {forward}`TauCeti.complexUnitsCharacterEquiv`: {lean}`Multiplicative (ℂ × ℤ) ≃* (ℂˣ →ₜ* ℂˣ)`.
 
 ## Main results
 
-* `TauCeti.existsUnique_eq_expUnitHom_complex`: continuous homomorphisms `ℝ → ℂˣ` are
-  exponentials.
-* `TauCeti.realUnitsCharacter_comp_expUnitHom`, `TauCeti.realUnits_ext`: restriction to the
-  positive reals and extensionality for characters of `ℝˣ`.
-* `TauCeti.exists_eq_realUnitsCharacter`, `TauCeti.realUnitsCharacter_injective2`: the
-  classification of the continuous characters of `ℝˣ`.
-* `TauCeti.complexUnitsCharacter_comp_expUnitHom_one`,
-  `TauCeti.complexUnitsCharacter_comp_expUnitHom_I`, `TauCeti.complexUnits_ext`: restriction to
-  the positive reals and unit circle and extensionality for characters of `ℂˣ`.
-* `TauCeti.exists_eq_complexUnitsCharacter`, `TauCeti.complexUnitsCharacter_injective2`: the
-  classification of the continuous characters of `ℂˣ`.
-* `TauCeti.realUnitsCharacter_map_normSq`, `TauCeti.complexUnitsCharacter_map_conj`: the
-  pullbacks of these characters along the norm `ℂˣ → ℝˣ` and along complex conjugation.
-* `TauCeti.complexUnitsCharacter_comp_starMulAut_ne_iff`: `complexUnitsCharacter s k` is fixed
-  by complex conjugation exactly when `k = 0`.
-* `TauCeti.existsUnique_norm_coe_realUnits_eq_rpow`,
-  `TauCeti.existsUnique_norm_coe_complexUnits_eq_rpow`: every quasi-character has a unique real
-  exponent `σ` with `‖ω(x)‖ = |x| ^ σ`, for the normalized absolute values `|x|` of `ℝ` and
-  `z conj(z)` of `ℂ`.
-* `TauCeti.existsUnique_realUnits_eq_zpow_mul_abs_cpow`,
-  `TauCeti.existsUnique_complexUnits_eq_zpow_mul_zpow_mul_normSq_cpow`: Kudla's normal forms
-  `x ^ (-a) |x| ^ s` with `a ∈ {0, 1}` on `ℝˣ`, and `z ^ (-a) conj(z) ^ (-b) (z conj(z)) ^ s`
-  with `min a b = 0` on `ℂˣ`, each with unique parameters.
-* `TauCeti.coe_realSignCharacter_eq_zpow_mul_abs`: the sign character is `x ↦ x ^ (-1) |x|`.
+* {name}`TauCeti.existsUnique_eq_expUnitHom_complex`: continuous homomorphisms
+  $`\mathbb{R} \to \mathbb{C}^x` are exponentials.
+* {forward}`TauCeti.realUnitsCharacter_comp_expUnitHom`, {forward}`TauCeti.realUnits_ext`:
+  restriction to the positive reals and extensionality for characters of $`\mathbb{R}^x`.
+* {forward}`TauCeti.exists_eq_realUnitsCharacter`, {forward}`TauCeti.realUnitsCharacter_injective2`:
+  the classification of the continuous characters of $`\mathbb{R}^x`.
+* {forward}`TauCeti.complexUnitsCharacter_comp_expUnitHom_one`,
+  {forward}`TauCeti.complexUnitsCharacter_comp_expUnitHom_I`, {forward}`TauCeti.complexUnits_ext`:
+  restriction to the positive reals and unit circle and extensionality for characters of
+  $`\mathbb{C}^x`.
+* {forward}`TauCeti.exists_eq_complexUnitsCharacter`,
+  {forward}`TauCeti.complexUnitsCharacter_injective2`: the classification of the continuous
+  characters of $`\mathbb{C}^x`.
+* {forward}`TauCeti.realUnitsCharacter_map_normSq`,
+  {forward}`TauCeti.complexUnitsCharacter_map_conj`: the pullbacks of these characters along the
+  norm $`\mathbb{C}^x \to \mathbb{R}^x` and along complex conjugation.
+* {forward}`TauCeti.complexUnitsCharacter_comp_starMulAut_ne_iff`:
+  {forward_lean (ns := TauCeti)}`complexUnitsCharacter s k` is fixed by complex conjugation exactly
+  when $`k = 0`.
+* {forward}`TauCeti.existsUnique_norm_coe_realUnits_eq_rpow`,
+  {forward}`TauCeti.existsUnique_norm_coe_complexUnits_eq_rpow`: every quasi-character has a unique
+  real exponent $`\sigma` with $`\|\omega(x)\| = |x|^{\sigma}`, for the normalized absolute values
+  $`|x|` of $`\mathbb{R}` and $`z \operatorname{conj}(z)` of $`\mathbb{C}`.
+* {forward}`TauCeti.existsUnique_realUnits_eq_zpow_mul_abs_cpow`,
+  {forward}`TauCeti.existsUnique_complexUnits_eq_zpow_mul_zpow_mul_normSq_cpow`: Kudla's normal
+  forms $`x^{-a} |x|^s` with $`a \in \{0, 1\}` on $`\mathbb{R}^x`, and
+  $`z^{-a} \operatorname{conj}(z)^{-b} (z \operatorname{conj}(z))^{s}` with
+  {forward_lean}`min a b = 0` on $`\mathbb{C}^x`, each with unique parameters.
+* {forward}`TauCeti.coe_realSignCharacter_eq_zpow_mul_abs`: the sign character is
+  $`x \mapsto x^{-1} |x|`.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich, eds., *Algebraic Number Theory*, §2.3.
-* S. S. Kudla, *Tate's thesis*, in J. Bernstein and S. Gelbart, eds., *An Introduction to the
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich, eds., _Algebraic Number Theory_, §2.3.
+* S. S. Kudla, _Tate's thesis_, in J. Bernstein and S. Gelbart, eds., *An Introduction to the
   Langlands Program*, §3, (3.18) and (3.20).
 -/
 
@@ -83,7 +97,8 @@ open Complex
 
 /-! ### The basic characters -/
 
-/-- The sign character `x ↦ sgn x` of `ℝˣ`, with values `±1` in `ℂˣ`. -/
+/-- The sign character $`x \mapsto \operatorname{sgn} x` of $`\mathbb{R}^x`, with values $`\pm1` in
+$`\mathbb{C}^x`. -/
 def realSignCharacter : ℝˣ →ₜ* ℂˣ where
   toMonoidHom := Units.map ((SignType.castHom : SignType →*₀ ℂ).toMonoidHom.comp
     (signHom : ℝ →*₀ SignType).toMonoidHom)
@@ -97,13 +112,13 @@ def realSignCharacter : ℝˣ →ₜ* ℂˣ where
       Units.continuous_val.div (continuous_abs.comp Units.continuous_val) fun x ↦
         abs_ne_zero.2 x.ne_zero
 
-/-- Evaluating the sign character at `x` gives the sign of `x`. -/
+/-- Evaluating the sign character at {lean}`x` gives the sign of {lean}`x`. -/
 @[simp]
 theorem coe_realSignCharacter_apply (x : ℝˣ) :
     (realSignCharacter x : ℂ) = (SignType.sign (x : ℝ) : ℂ) :=
   by simp [realSignCharacter]
 
-/-- The angular character `z ↦ z / |z|` of `ℂˣ`. -/
+/-- The angular character $`z \mapsto z / |z|` of $`\mathbb{C}^x`. -/
 def complexAngularCharacter : ℂˣ →ₜ* ℂˣ where
   toFun z := Units.mk0 ((z : ℂ) / (‖(z : ℂ)‖ : ℂ)) <| by simp
   map_one' := Units.ext <| by simp
@@ -112,40 +127,42 @@ def complexAngularCharacter : ℂˣ →ₜ* ℂˣ where
     Units.continuous_val.div (continuous_ofReal.comp (continuous_norm.comp Units.continuous_val))
       fun z ↦ by simp
 
-/-- Evaluating the angular character at `z` gives `z / |z|`. -/
+/-- Evaluating the angular character at {lean}`z` gives $`z / |z|`. -/
 @[simp]
 theorem coe_complexAngularCharacter_apply (z : ℂˣ) :
     (complexAngularCharacter z : ℂ) = (z : ℂ) / (‖(z : ℂ)‖ : ℂ) :=
   (rfl)
 
-/-! ### Characters of `ℝˣ` -/
+/-! ### Characters of $`\mathbb{R}^x` -/
 
-/-- The character `x ↦ |x| ^ s * sgn(x) ^ ε` of `ℝˣ`, for a complex exponent `s` and a parity
-`ε : ZMod 2`. -/
+/-- The character $`x \mapsto |x|^s \cdot \operatorname{sgn}(x)^{\varepsilon}` of $`\mathbb{R}^x`,
+for a complex exponent {lean}`s` and a parity {lean}`ε : ZMod 2`. -/
 def realUnitsCharacter (s : ℂ) (ε : ZMod 2) : ℝˣ →ₜ* ℂˣ :=
   normCpowCharacter ℝ s * realSignCharacter ^ ε.val
 
-/-- Evaluating `realUnitsCharacter s ε` at `x` gives `|x| ^ s * sgn(x) ^ ε`. -/
+/-- Evaluating {lean}`realUnitsCharacter s ε` at {lean}`x` gives
+$`|x|^s \cdot \operatorname{sgn}(x)^{\varepsilon}`. -/
 @[simp]
 theorem coe_realUnitsCharacter_apply (s : ℂ) (ε : ZMod 2) (x : ℝˣ) :
     (realUnitsCharacter s ε x : ℂ) =
       ((|(x : ℝ)| : ℝ) : ℂ) ^ s * (SignType.sign (x : ℝ) : ℂ) ^ ε.val := by
   simp [realUnitsCharacter]
 
-/-- At a positive unit `x`, `realUnitsCharacter s ε` evaluates to `x ^ s`. -/
+/-- At a positive unit {lean}`x`, {lean}`realUnitsCharacter s ε` evaluates to $`x^s`. -/
 theorem coe_realUnitsCharacter_apply_of_pos (s : ℂ) (ε : ZMod 2) {x : ℝˣ} (hx : 0 < (x : ℝ)) :
     (realUnitsCharacter s ε x : ℂ) = ((x : ℝ) : ℂ) ^ s := by
   simp [abs_of_pos hx, hx]
 
-/-- The absolute value of `realUnitsCharacter s ε` at `x` is `|x| ^ re s`; the sign character
-contributes absolute value `1`. -/
+/-- The absolute value of {lean}`realUnitsCharacter s ε` at {lean}`x` is {lean}`|(x : ℝ)| ^ s.re`;
+the sign character contributes absolute value $`1`. -/
 theorem norm_coe_realUnitsCharacter_apply (s : ℂ) (ε : ZMod 2) (x : ℝˣ) :
     ‖(realUnitsCharacter s ε x : ℂ)‖ = |(x : ℝ)| ^ s.re := by
   rw [realUnitsCharacter, mul_apply, Units.val_mul, norm_mul,
     norm_coe_normCpowCharacter_apply]
   rcases lt_or_gt_of_ne x.ne_zero with h | h <;> simp [h]
 
-/-- An integer exponent `k` with its own parity gives the algebraic character `x ↦ x ^ k`. -/
+/-- An integer exponent {lean}`k` with its own parity gives the algebraic character
+$`x \mapsto x^k`. -/
 theorem coe_realUnitsCharacter_intCast (k : ℤ) (x : ℝˣ) :
     (realUnitsCharacter (k : ℂ) (k : ZMod 2) x : ℂ) = ((x : ℝ) : ℂ) ^ k := by
   rw [coe_realUnitsCharacter_apply, cpow_intCast]
@@ -157,12 +174,14 @@ theorem coe_realUnitsCharacter_intCast (k : ℤ) (x : ℝˣ) :
         mul_one]
   · simp [abs_of_pos hx, sign_pos hx]
 
-/-- With parity `0`, `realUnitsCharacter s 0` is the norm-power character `x ↦ |x| ^ s`. -/
+/-- With parity $`0`, {lean}`realUnitsCharacter s 0` is the norm-power character $`x \mapsto |x|^s`.
+-/
 @[simp]
 theorem realUnitsCharacter_zero_right (s : ℂ) : realUnitsCharacter s 0 = normCpowCharacter ℝ s := by
   simp [realUnitsCharacter]
 
-/-- With exponent `0`, `realUnitsCharacter 0 ε` is the power `sgn ^ ε` of the sign character. -/
+/-- With exponent $`0`, {lean}`realUnitsCharacter 0 ε` is the power
+$`\operatorname{sgn}^{\varepsilon}` of the sign character. -/
 @[simp]
 theorem realUnitsCharacter_zero_left (ε : ZMod 2) :
     realUnitsCharacter 0 ε = realSignCharacter ^ ε.val := by
@@ -175,7 +194,7 @@ theorem realSignCharacter_sq : realSignCharacter ^ 2 = 1 :=
   ContinuousMonoidHom.ext fun x ↦ Units.ext <| by
     rcases lt_or_gt_of_ne x.ne_zero with h | h <;> simp [h]
 
-/-- Adding parameters multiplies the characters of `ℝˣ`. -/
+/-- Adding parameters multiplies the characters of $`\mathbb{R}^x`. -/
 @[simp]
 theorem realUnitsCharacter_add (s t : ℂ) (ε η : ZMod 2) :
     realUnitsCharacter (s + t) (ε + η) = realUnitsCharacter s ε * realUnitsCharacter t η := by
@@ -183,8 +202,8 @@ theorem realUnitsCharacter_add (s t : ℂ) (ε η : ZMod 2) :
     ZMod.val_add, ← pow_eq_pow_mod _ realSignCharacter_sq, pow_add]
   exact mul_mul_mul_comm (normCpowCharacter ℝ s) _ _ _
 
-/-- Restricting `realUnitsCharacter s ε` to the positive reals gives `expUnitHom s`; the sign
-parameter is invisible on the identity component. -/
+/-- Restricting {lean}`realUnitsCharacter s ε` to the positive reals gives {lean}`expUnitHom s`; the
+sign parameter is invisible on the identity component. -/
 theorem realUnitsCharacter_comp_expUnitHom (s : ℂ) (ε : ZMod 2) :
     (realUnitsCharacter s ε).comp (expUnitHom (1 : ℝ)) = expUnitHom s := by
   refine ContinuousMonoidHom.ext fun t ↦ Units.ext ?_
@@ -193,13 +212,14 @@ theorem realUnitsCharacter_comp_expUnitHom (s : ℂ) (ε : ZMod 2) :
     coe_expUnitHom_complex]
   simp [Real.exp_pos, -ofReal_exp, ofReal_exp_cpow]
 
-/-- Evaluating `realUnitsCharacter s ε` at `-1` gives `(-1) ^ ε`; the exponent `s` is invisible
-there. -/
+/-- Evaluating {lean}`realUnitsCharacter s ε` at $`-1` gives $`(-1)^{\varepsilon}`; the exponent
+{lean}`s` is invisible there. -/
 theorem realUnitsCharacter_neg_one (s : ℂ) (ε : ZMod 2) :
     (realUnitsCharacter s ε (-1) : ℂ) = (-1) ^ ε.val := by
   simp
 
-/-- Continuous characters of `ℝˣ` agree once they agree at `-1` and on the positive reals. -/
+/-- Continuous characters of $`\mathbb{R}^x` agree once they agree at $`-1` and on the positive
+reals. -/
 theorem realUnits_ext {χ ψ : ℝˣ →ₜ* ℂˣ} (hneg : χ (-1) = ψ (-1))
     (hexp : χ.comp (expUnitHom (1 : ℝ)) = ψ.comp (expUnitHom 1)) : χ = ψ := by
   have hexp' (t : ℝ) : χ (expUnitHom (1 : ℝ) (.ofAdd t)) = ψ (expUnitHom (1 : ℝ) (.ofAdd t)) :=
@@ -214,7 +234,8 @@ theorem realUnits_ext {χ ψ : ℝˣ →ₜ* ℂˣ} (hneg : χ (-1) = ψ (-1))
       Units.ext (by rw [coe_expUnitHom_real, mul_one, habs, abs_of_pos h])
     rw [hx, hexp']
 
-/-- **Every continuous character of `ℝˣ` is `x ↦ |x| ^ s * sgn(x) ^ ε`.** -/
+/-- *Every continuous character of $`\mathbb{R}^x` is
+$`x \mapsto |x|^s \cdot \operatorname{sgn}(x)^{\varepsilon}`.* -/
 theorem exists_eq_realUnitsCharacter (χ : ℝˣ →ₜ* ℂˣ) :
     ∃ (s : ℂ) (ε : ZMod 2), χ = realUnitsCharacter s ε := by
   obtain ⟨s, hs, -⟩ := existsUnique_eq_expUnitHom_complex (χ.comp (expUnitHom 1))
@@ -227,8 +248,8 @@ theorem exists_eq_realUnitsCharacter (χ : ℝˣ →ₜ* ℂˣ) :
   · refine ⟨s, 1, realUnits_ext (Units.ext ?_) (by rw [hs, realUnitsCharacter_comp_expUnitHom])⟩
     rw [h, realUnitsCharacter_neg_one, ZMod.val_one, pow_one]
 
-/-- The exponent and the parity of `x ↦ |x| ^ s * sgn(x) ^ ε` are jointly determined by the
-character. -/
+/-- The exponent and the parity of $`x \mapsto |x|^s \cdot \operatorname{sgn}(x)^{\varepsilon}` are
+jointly determined by the character. -/
 theorem realUnitsCharacter_injective2 : Function.Injective2 realUnitsCharacter := by
   intro s t ε η h
   have hs : s = t := expUnitHom_injective <| by
@@ -240,15 +261,17 @@ theorem realUnitsCharacter_injective2 : Function.Injective2 realUnitsCharacter :
   rcases key ε with rfl | rfl <;> rcases key η with rfl | rfl
   all_goals first | rfl | norm_num [ZMod.val_one] at hε
 
-/-- Two characters `x ↦ |x| ^ s * sgn(x) ^ ε` agree exactly when their parameters do. -/
+/-- Two characters $`x \mapsto |x|^s \cdot \operatorname{sgn}(x)^{\varepsilon}` agree exactly when
+their parameters do. -/
 @[simp]
 theorem realUnitsCharacter_inj {s t : ℂ} {ε η : ZMod 2} :
     realUnitsCharacter s ε = realUnitsCharacter t η ↔ s = t ∧ ε = η := by
   exact realUnitsCharacter_injective2.eq_iff
 
-/-- **Classification of the continuous characters of `ℝˣ`.** The continuous characters of `ℝˣ`
-are exactly the characters `x ↦ |x| ^ s * sgn(x) ^ ε`, for unique `s : ℂ` and `ε : ZMod 2`,
-and multiplying characters adds their parameters. -/
+/-- *Classification of the continuous characters of $`\mathbb{R}^x`.* The continuous characters of
+$`\mathbb{R}^x` are exactly the characters
+$`x \mapsto |x|^s \cdot \operatorname{sgn}(x)^{\varepsilon}`, for unique $`s : \mathbb{C}` and
+{forward_lean}`(ε : ZMod 2)`, and multiplying characters adds their parameters. -/
 def realUnitsCharacterEquiv : Multiplicative (ℂ × ZMod 2) ≃* (ℝˣ →ₜ* ℂˣ) :=
   MulEquiv.ofBijective
     ({ toFun p := realUnitsCharacter p.toAdd.1 p.toAdd.2
@@ -258,7 +281,8 @@ def realUnitsCharacterEquiv : Multiplicative (ℂ × ZMod 2) ≃* (ℝˣ →ₜ*
       let ⟨s, ε, h⟩ := exists_eq_realUnitsCharacter χ
       ⟨.ofAdd (s, ε), h.symm⟩⟩
 
-/-- The classification equivalence sends `(s, ε)` to `x ↦ |x| ^ s * sgn(x) ^ ε`. -/
+/-- The classification equivalence sends $`(s, \varepsilon)` to
+$`x \mapsto |x|^s \cdot \operatorname{sgn}(x)^{\varepsilon}`. -/
 @[simp]
 theorem realUnitsCharacterEquiv_apply (s : ℂ) (ε : ZMod 2) :
     realUnitsCharacterEquiv (.ofAdd (s, ε)) = realUnitsCharacter s ε :=
@@ -270,34 +294,35 @@ theorem realUnitsCharacterEquiv_symm_apply (s : ℂ) (ε : ZMod 2) :
     realUnitsCharacterEquiv.symm (realUnitsCharacter s ε) = .ofAdd (s, ε) :=
   (MulEquiv.symm_apply_eq realUnitsCharacterEquiv).2 rfl
 
-/-! ### Characters of `ℂˣ` -/
+/-! ### Characters of $`\mathbb{C}^x` -/
 
-/-- The character `z ↦ |z| ^ s * (z / |z|) ^ k` of `ℂˣ`, for a complex exponent `s` and an
-angular frequency `k : ℤ`. -/
+/-- The character $`z \mapsto |z|^s \cdot (z / |z|)^k` of $`\mathbb{C}^x`, for a complex exponent
+{lean}`s` and an angular frequency $`k : \mathbb{Z}`. -/
 def complexUnitsCharacter (s : ℂ) (k : ℤ) : ℂˣ →ₜ* ℂˣ :=
   normCpowCharacter ℂ s * complexAngularCharacter ^ k
 
-/-- Evaluating `complexUnitsCharacter s k` at `z` gives `|z| ^ s * (z / |z|) ^ k`. -/
+/-- Evaluating {lean}`complexUnitsCharacter s k` at {lean}`z` gives $`|z|^s \cdot (z / |z|)^k`. -/
 @[simp]
 theorem coe_complexUnitsCharacter_apply (s : ℂ) (k : ℤ) (z : ℂˣ) :
     (complexUnitsCharacter s k z : ℂ) = (‖(z : ℂ)‖ : ℂ) ^ s * ((z : ℂ) / ‖(z : ℂ)‖) ^ k := by
   simp [complexUnitsCharacter]
 
-/-- At a positive real `r`, `complexUnitsCharacter s k` evaluates to `r ^ s`. -/
+/-- At a positive real {lean}`r`, {lean}`complexUnitsCharacter s k` evaluates to $`r^s`. -/
 theorem coe_complexUnitsCharacter_apply_of_pos_of_coe_eq_ofReal (s : ℂ) (k : ℤ) {z : ℂˣ}
     {r : ℝ} (hr : 0 < r) (hz : (z : ℂ) = r) : (complexUnitsCharacter s k z : ℂ) = (r : ℂ) ^ s := by
   simp [hz, abs_of_pos hr, hr.ne']
 
-/-- The absolute value of `complexUnitsCharacter s k` at `z` is `|z| ^ re s`; the angular
-character contributes absolute value `1`. -/
+/-- The absolute value of {lean}`complexUnitsCharacter s k` at {lean}`z` is
+{lean}`‖(z : ℂ)‖ ^ s.re`; the angular character contributes absolute value $`1`. -/
 theorem norm_coe_complexUnitsCharacter_apply (s : ℂ) (k : ℤ) (z : ℂˣ) :
     ‖(complexUnitsCharacter s k z : ℂ)‖ = ‖(z : ℂ)‖ ^ s.re := by
   rw [complexUnitsCharacter, mul_apply, Units.val_mul, norm_mul,
     norm_coe_normCpowCharacter_apply]
   simp [z.ne_zero]
 
-/-- Integer embedding exponents `a` and `b` give the algebraic character `z ↦ z^a conj(z)^b`.
-Their sum is the modulus exponent and their difference is the angular frequency. -/
+/-- Integer embedding exponents {lean}`a` and {lean}`b` give the algebraic character
+$`z \mapsto z^a \operatorname{conj}(z)^b`. Their sum is the modulus exponent and their difference is
+the angular frequency. -/
 theorem coe_complexUnitsCharacter_intCast (a b : ℤ) (z : ℂˣ) :
     (complexUnitsCharacter ((a + b : ℤ) : ℂ) (a - b) z : ℂ) =
       (z : ℂ) ^ a * (starRingEnd ℂ) (z : ℂ) ^ b := by
@@ -311,14 +336,14 @@ theorem coe_complexUnitsCharacter_intCast (a b : ℤ) (z : ℂˣ) :
     pow_two, mul_zpow]
   field_simp
 
-/-- With angular frequency `0`, `complexUnitsCharacter s 0` is the norm-power character
-`z ↦ |z| ^ s`. -/
+/-- With angular frequency $`0`, {lean}`complexUnitsCharacter s 0` is the norm-power character
+$`z \mapsto |z|^s`. -/
 @[simp]
 theorem complexUnitsCharacter_zero_right (s : ℂ) :
     complexUnitsCharacter s 0 = normCpowCharacter ℂ s := by
   simp [complexUnitsCharacter]
 
-/-- With exponent `0`, `complexUnitsCharacter 0 k` is the power `(z / |z|) ^ k` of the angular
+/-- With exponent $`0`, {lean}`complexUnitsCharacter 0 k` is the power $`(z / |z|)^k` of the angular
 character. -/
 @[simp]
 theorem complexUnitsCharacter_zero_left (k : ℤ) :
@@ -326,7 +351,7 @@ theorem complexUnitsCharacter_zero_left (k : ℤ) :
   rw [complexUnitsCharacter, normCpowCharacter_zero]
   exact one_mul (complexAngularCharacter ^ k)
 
-/-- Adding parameters multiplies the characters of `ℂˣ`. -/
+/-- Adding parameters multiplies the characters of $`\mathbb{C}^x`. -/
 @[simp]
 theorem complexUnitsCharacter_add (s t : ℂ) (k l : ℤ) :
     complexUnitsCharacter (s + t) (k + l) =
@@ -335,8 +360,9 @@ theorem complexUnitsCharacter_add (s t : ℂ) (k l : ℤ) :
     zpow_add]
   exact mul_mul_mul_comm (normCpowCharacter ℂ s) _ _ _
 
-/-- Pulling back `x ↦ |x| ^ s * sgn(x) ^ ε` along the norm `z ↦ |z|²` of `ℂ / ℝ` gives
-`z ↦ |z| ^ (2 * s)`: the sign character is trivial on the positive values of the norm. -/
+/-- Pulling back $`x \mapsto |x|^s \cdot \operatorname{sgn}(x)^{\varepsilon}` along the norm
+$`z \mapsto |z|^2` of $`\mathbb{C} / \mathbb{R}` gives $`z \mapsto |z|^{2 \cdot s}`: the sign
+character is trivial on the positive values of the norm. -/
 theorem realUnitsCharacter_map_normSq (s : ℂ) (ε : ZMod 2) (z : ℂˣ) :
     realUnitsCharacter s ε (Units.map (normSq : ℂ →* ℝ) z) =
       complexUnitsCharacter (2 * s) 0 z := by
@@ -347,7 +373,7 @@ theorem realUnitsCharacter_map_normSq (s : ℂ) (ε : ZMod 2) (z : ℂˣ) :
     ofReal_pow_cpow (norm_nonneg _)]
   simp
 
-/-- Precomposing `z ↦ |z| ^ s * (z / |z|) ^ k` with complex conjugation negates the angular
+/-- Precomposing $`z \mapsto |z|^s \cdot (z / |z|)^k` with complex conjugation negates the angular
 frequency. -/
 theorem complexUnitsCharacter_map_conj (s : ℂ) (k : ℤ) (z : ℂˣ) :
     complexUnitsCharacter s k (Units.map (starRingEnd ℂ : ℂ →* ℂ) z) =
@@ -362,8 +388,8 @@ theorem complexUnitsCharacter_map_conj (s : ℂ) (k : ℤ) (z : ℂˣ) :
   rw [coe_complexUnitsCharacter_apply, coe_complexUnitsCharacter_apply, Units.coe_map,
     MonoidHom.coe_ofClass, RCLike.norm_conj, hconj, inv_zpow', zpow_neg]
 
-/-- Restricting `complexUnitsCharacter s k` to the positive reals gives `expUnitHom s`; the
-angular frequency is invisible there. -/
+/-- Restricting {lean}`complexUnitsCharacter s k` to the positive reals gives {lean}`expUnitHom s`;
+the angular frequency is invisible there. -/
 theorem complexUnitsCharacter_comp_expUnitHom_one (s : ℂ) (k : ℤ) :
     (complexUnitsCharacter s k).comp (expUnitHom (1 : ℂ)) = expUnitHom s := by
   refine ContinuousMonoidHom.ext fun t ↦ Units.ext ?_
@@ -372,8 +398,8 @@ theorem complexUnitsCharacter_comp_expUnitHom_one (s : ℂ) (k : ℤ) :
     coe_expUnitHom_complex]
   simp [← ofReal_exp, ofReal_exp_cpow]
 
-/-- Restricting `complexUnitsCharacter s k` to the standard parametrization of the unit circle
-gives `expUnitHom (k * I)`; the modulus exponent is invisible there. -/
+/-- Restricting {lean}`complexUnitsCharacter s k` to the standard parametrization of the unit circle
+gives {lean}`expUnitHom (k * I)`; the modulus exponent is invisible there. -/
 theorem complexUnitsCharacter_comp_expUnitHom_I (s : ℂ) (k : ℤ) :
     (complexUnitsCharacter s k).comp (expUnitHom I) = expUnitHom (k * I) := by
   refine ContinuousMonoidHom.ext fun t ↦ Units.ext ?_
@@ -383,8 +409,8 @@ theorem complexUnitsCharacter_comp_expUnitHom_I (s : ℂ) (k : ℤ) :
   simp [← exp_intCast_mul]
   ring_nf
 
-/-- Continuous characters of `ℂˣ` agree once they agree on the positive reals and on the unit
-circle. -/
+/-- Continuous characters of $`\mathbb{C}^x` agree once they agree on the positive reals and on the
+unit circle. -/
 theorem complexUnits_ext {χ ψ : ℂˣ →ₜ* ℂˣ}
     (hpos : χ.comp (expUnitHom (1 : ℂ)) = ψ.comp (expUnitHom 1))
     (hcirc : χ.comp (expUnitHom I) = ψ.comp (expUnitHom I)) : χ = ψ := by
@@ -397,7 +423,7 @@ theorem complexUnits_ext {χ ψ : ℂˣ →ₜ* ℂˣ}
   rw [hz, map_mul, map_mul]
   exact congrArg₂ (· * ·) (DFunLike.congr_fun hpos _) (DFunLike.congr_fun hcirc _)
 
-/-- **Every continuous character of `ℂˣ` is `z ↦ |z| ^ s * (z / |z|) ^ k`.** -/
+/-- *Every continuous character of $`\mathbb{C}^x` is $`z \mapsto |z|^s \cdot (z / |z|)^k`.* -/
 theorem exists_eq_complexUnitsCharacter (χ : ℂˣ →ₜ* ℂˣ) :
     ∃ (s : ℂ) (k : ℤ), χ = complexUnitsCharacter s k := by
   obtain ⟨s, hs, -⟩ := existsUnique_eq_expUnitHom_complex (χ.comp (expUnitHom 1))
@@ -420,7 +446,7 @@ theorem exists_eq_complexUnitsCharacter (χ : ℂˣ →ₜ* ℂˣ) :
   · rw [hs, complexUnitsCharacter_comp_expUnitHom_one]
   · rw [ha, hak, complexUnitsCharacter_comp_expUnitHom_I]
 
-/-- The exponent and the angular frequency of `z ↦ |z| ^ s * (z / |z|) ^ k` are jointly
+/-- The exponent and the angular frequency of $`z \mapsto |z|^s \cdot (z / |z|)^k` are jointly
 determined by the character. -/
 theorem complexUnitsCharacter_injective2 : Function.Injective2 complexUnitsCharacter := by
   intro s t k l h
@@ -431,14 +457,14 @@ theorem complexUnitsCharacter_injective2 : Function.Injective2 complexUnitsChara
     rw [← complexUnitsCharacter_comp_expUnitHom_I s k, h, complexUnitsCharacter_comp_expUnitHom_I]
   exact ⟨hs, by exact_mod_cast mul_right_cancel₀ I_ne_zero hk⟩
 
-/-- Two characters `z ↦ |z| ^ s * (z / |z|) ^ k` agree exactly when their parameters do. -/
+/-- Two characters $`z \mapsto |z|^s \cdot (z / |z|)^k` agree exactly when their parameters do. -/
 @[simp]
 theorem complexUnitsCharacter_inj {s t : ℂ} {k l : ℤ} :
     complexUnitsCharacter s k = complexUnitsCharacter t l ↔ s = t ∧ k = l := by
   exact complexUnitsCharacter_injective2.eq_iff
 
-/-- Precomposing `complexUnitsCharacter s k` with complex conjugation gives
-`complexUnitsCharacter s (-k)`. -/
+/-- Precomposing {lean}`complexUnitsCharacter s k` with complex conjugation gives
+{lean}`complexUnitsCharacter s (-k)`. -/
 theorem complexUnitsCharacter_comp_starMulAut (s : ℂ) (k : ℤ) :
     (complexUnitsCharacter s k : ℂˣ →* ℂˣ).comp (starMulAut : MulAut ℂˣ).toMonoidHom =
       (complexUnitsCharacter s (-k) : ℂˣ →* ℂˣ) := by
@@ -448,8 +474,8 @@ theorem complexUnitsCharacter_comp_starMulAut (s : ℂ) (k : ℤ) :
   rw [hz] at h
   simp [h]
 
-/-- The character `complexUnitsCharacter s k` is fixed by complex conjugation exactly when
-`k = 0`. -/
+/-- The character {lean}`complexUnitsCharacter s k` is fixed by complex conjugation exactly when
+$`k = 0`. -/
 theorem complexUnitsCharacter_comp_starMulAut_ne_iff (s : ℂ) (k : ℤ) :
     (complexUnitsCharacter s k : ℂˣ →* ℂˣ).comp (starMulAut : MulAut ℂˣ).toMonoidHom ≠
       (complexUnitsCharacter s k : ℂˣ →* ℂˣ) ↔ k ≠ 0 := by
@@ -463,9 +489,9 @@ theorem complexUnitsCharacter_comp_starMulAut_ne_iff (s : ℂ) (k : ℤ) :
   · intro h
     simp [h]
 
-/-- **Classification of the continuous characters of `ℂˣ`.** The continuous characters of `ℂˣ`
-are exactly the characters `z ↦ |z| ^ s * (z / |z|) ^ k`, for unique `s : ℂ` and `k : ℤ`, and
-multiplying characters adds their parameters. -/
+/-- *Classification of the continuous characters of $`\mathbb{C}^x`.* The continuous characters of
+$`\mathbb{C}^x` are exactly the characters $`z \mapsto |z|^s \cdot (z / |z|)^k`, for unique
+$`s : \mathbb{C}` and $`k : \mathbb{Z}`, and multiplying characters adds their parameters. -/
 def complexUnitsCharacterEquiv : Multiplicative (ℂ × ℤ) ≃* (ℂˣ →ₜ* ℂˣ) :=
   MulEquiv.ofBijective
     ({ toFun p := complexUnitsCharacter p.toAdd.1 p.toAdd.2
@@ -475,7 +501,7 @@ def complexUnitsCharacterEquiv : Multiplicative (ℂ × ℤ) ≃* (ℂˣ →ₜ*
       let ⟨s, k, h⟩ := exists_eq_complexUnitsCharacter χ
       ⟨.ofAdd (s, k), h.symm⟩⟩
 
-/-- The classification equivalence sends `(s, k)` to `z ↦ |z| ^ s * (z / |z|) ^ k`. -/
+/-- The classification equivalence sends $`(s, k)` to $`z \mapsto |z|^s \cdot (z / |z|)^k`. -/
 @[simp]
 theorem complexUnitsCharacterEquiv_apply (s : ℂ) (k : ℤ) :
     complexUnitsCharacterEquiv (.ofAdd (s, k)) = complexUnitsCharacter s k :=
@@ -490,15 +516,18 @@ theorem complexUnitsCharacterEquiv_symm_apply (s : ℂ) (k : ℤ) :
 
 /-! ### Exponents and the normal forms of Weil and Kudla
 
-The normalized absolute value of `ℝ` is `|x|`, and that of `ℂ` is `|z|_ℂ = z conj(z) = normSq z`.
-Every quasi-character `ω` has a unique real exponent `σ` with `‖ω(x)‖ = |x| ^ σ` for the
-normalized absolute value. In terms of the integral algebraic characters, every quasi-character
-of `ℝˣ` is uniquely `x ↦ x ^ (-a) |x| ^ s` with `a ∈ {0, 1}`, and every quasi-character of `ℂˣ`
-is uniquely `z ↦ z ^ (-a) conj(z) ^ (-b) (z conj(z)) ^ s` with `a, b ∈ ℕ` and `min a b = 0`.
-In these forms the sign character is `x ↦ x ^ (-1) |x|`. -/
+The normalized absolute value of $`\mathbb{R}` is $`|x|`, and that of $`\mathbb{C}` is
+$`|z|_{\mathbb{C}} = z \operatorname{conj}(z) = \operatorname{normSq}(z)`. Every quasi-character
+$`\omega` has a unique real exponent $`\sigma` with $`\|\omega(x)\| = |x|^{\sigma}` for the
+normalized absolute value. In terms of the integral algebraic characters, every quasi-character of
+$`\mathbb{R}^x` is uniquely $`x \mapsto x^{-a} |x|^s` with $`a \in \{0, 1\}`, and every
+quasi-character of $`\mathbb{C}^x` is uniquely
+$`z \mapsto z^{-a} \operatorname{conj}(z)^{-b} (z \operatorname{conj}(z))^{s}` with
+$`a, b \in \mathbb{N}` and {forward_lean}`min a b = 0`. In these forms the sign character is
+$`x \mapsto x^{-1} |x|`. -/
 
-/-- **The exponent of a quasi-character of `ℝˣ`.** For every continuous character `χ` of `ℝˣ`
-there is a unique real `σ` with `‖χ(x)‖ = |x| ^ σ`. -/
+/-- *The exponent of a quasi-character of $`\mathbb{R}^x`.* For every continuous character {lean}`χ`
+of $`\mathbb{R}^x` there is a unique real $`\sigma` with $`\|\chi(x)\| = |x|^{\sigma}`. -/
 theorem existsUnique_norm_coe_realUnits_eq_rpow (χ : ℝˣ →ₜ* ℂˣ) :
     ∃! σ : ℝ, ∀ x : ℝˣ, ‖(χ x : ℂ)‖ = |(x : ℝ)| ^ σ := by
   obtain ⟨s, ε, rfl⟩ := exists_eq_realUnitsCharacter χ
@@ -507,9 +536,10 @@ theorem existsUnique_norm_coe_realUnits_eq_rpow (χ : ℝˣ →ₜ* ℂˣ) :
   rw [norm_coe_realUnitsCharacter_apply, Units.val_mk0, abs_two] at h
   exact (Real.rpow_right_inj two_pos (by norm_num)).1 h
 
-/-- **The exponent of a quasi-character of `ℂˣ`.** For every continuous character `χ` of `ℂˣ`
-there is a unique real `σ` with `‖χ(z)‖ = |z|_ℂ ^ σ`, for the normalized absolute value
-`|z|_ℂ = z conj(z) = normSq z`. -/
+/-- *The exponent of a quasi-character of $`\mathbb{C}^x`.* For every continuous character {lean}`χ`
+of $`\mathbb{C}^x` there is a unique real $`\sigma` with $`\|\chi(z)\| = |z|_{\mathbb{C}}^{\sigma}`,
+for the normalized absolute value
+$`|z|_{\mathbb{C}} = z \operatorname{conj}(z) = \operatorname{normSq}(z)`. -/
 theorem existsUnique_norm_coe_complexUnits_eq_rpow (χ : ℂˣ →ₜ* ℂˣ) :
     ∃! σ : ℝ, ∀ z : ℂˣ, ‖(χ z : ℂ)‖ = normSq (z : ℂ) ^ σ := by
   obtain ⟨s, k, rfl⟩ := exists_eq_complexUnitsCharacter χ
@@ -519,8 +549,8 @@ theorem existsUnique_norm_coe_complexUnits_eq_rpow (χ : ℂˣ →ₜ* ℂˣ) :
     rw [norm_coe_complexUnitsCharacter_apply, normSq_rpow, Units.val_mk0, norm_ofNat] at h
     linarith [(Real.rpow_right_inj two_pos (by norm_num)).1 h]
 
-/-- In Kudla's normal form, `realUnitsCharacter (s - a) a` is `x ↦ x ^ (-a) |x| ^ s` with
-`a ∈ {0, 1}` the value of the parity. -/
+/-- In Kudla's normal form, {name}`realUnitsCharacter` with parameters $`s - a` and $`a` is
+$`x \mapsto x^{-a} |x|^s` with $`a \in \{0, 1\}` the value of the parity. -/
 theorem coe_realUnitsCharacter_sub_val_apply (s : ℂ) (ε : ZMod 2) (x : ℝˣ) :
     (realUnitsCharacter (s - ε.val) ε x : ℂ) =
       ((x : ℝ) : ℂ) ^ (-(ε.val : ℤ)) * ((|(x : ℝ)| : ℝ) : ℂ) ^ s := by
@@ -531,8 +561,8 @@ theorem coe_realUnitsCharacter_sub_val_apply (s : ℂ) (ε : ZMod 2) (x : ℝˣ)
     coe_realUnitsCharacter_intCast]
   simp
 
-/-- The sign character is `x ↦ x ^ (-1) |x|`: in Kudla's normal form it has `a = 1` and
-`s = 1`. -/
+/-- The sign character is $`x \mapsto x^{-1} |x|`: in Kudla's normal form it has $`a = 1` and
+$`s = 1`. -/
 theorem coe_realSignCharacter_eq_zpow_mul_abs (x : ℝˣ) :
     (realSignCharacter x : ℂ) = ((x : ℝ) : ℂ) ^ (-1 : ℤ) * ((|(x : ℝ)| : ℝ) : ℂ) := by
   have h := coe_realUnitsCharacter_sub_val_apply 1 1 x
@@ -540,8 +570,9 @@ theorem coe_realSignCharacter_eq_zpow_mul_abs (x : ℝˣ) :
     pow_one, cpow_one] at h
   exact_mod_cast h
 
-/-- **Kudla's normal form for `ℝˣ`.** Every continuous character of `ℝˣ` is uniquely
-`x ↦ x ^ (-a) |x| ^ s` with `a ∈ {0, 1}`, recorded as `ZMod 2` through its value, and `s : ℂ`. -/
+/-- *Kudla's normal form for $`\mathbb{R}^x`.* Every continuous character of $`\mathbb{R}^x` is
+uniquely $`x \mapsto x^{-a} |x|^s` with $`a \in \{0, 1\}`, recorded as {lean}`ZMod 2` through its
+value, and $`s : \mathbb{C}`. -/
 theorem existsUnique_realUnits_eq_zpow_mul_abs_cpow (χ : ℝˣ →ₜ* ℂˣ) :
     ∃! p : ZMod 2 × ℂ, ∀ x : ℝˣ,
       (χ x : ℂ) = ((x : ℝ) : ℂ) ^ (-(p.1.val : ℤ)) * ((|(x : ℝ)| : ℝ) : ℂ) ^ p.2 := by
@@ -558,8 +589,8 @@ theorem existsUnique_realUnits_eq_zpow_mul_abs_cpow (χ : ℝˣ →ₜ* ℂˣ) :
     · exact h₂.symm
     · rw [h₁, h₂, sub_add_cancel]
 
-/-- In Kudla's normal form, `complexUnitsCharacter (2 s - (a + b)) (b - a)` is
-`z ↦ z ^ (-a) conj(z) ^ (-b) (z conj(z)) ^ s`. -/
+/-- In Kudla's normal form, {lean}`complexUnitsCharacter (2 * s - (a + b)) (b - a)` is
+$`z \mapsto z^{-a} \operatorname{conj}(z)^{-b} (z \operatorname{conj}(z))^{s}`. -/
 theorem coe_complexUnitsCharacter_two_mul_sub_apply (a b : ℕ) (s : ℂ) (z : ℂˣ) :
     (complexUnitsCharacter (2 * s - (a + b)) (b - a) z : ℂ) =
       (z : ℂ) ^ (-(a : ℤ)) * (starRingEnd ℂ) (z : ℂ) ^ (-(b : ℤ)) *
@@ -572,8 +603,9 @@ theorem coe_complexUnitsCharacter_two_mul_sub_apply (a b : ℕ) (s : ℂ) (z : �
     coe_realUnitsCharacter_apply]
   simp [abs_of_pos hz]
 
-/-- **Kudla's normal form for `ℂˣ`.** Every continuous character of `ℂˣ` is uniquely
-`z ↦ z ^ (-a) conj(z) ^ (-b) (z conj(z)) ^ s` with `a, b ∈ ℕ`, `min a b = 0` and `s : ℂ`. -/
+/-- *Kudla's normal form for $`\mathbb{C}^x`.* Every continuous character of $`\mathbb{C}^x` is
+uniquely $`z \mapsto z^{-a} \operatorname{conj}(z)^{-b} (z \operatorname{conj}(z))^{s}` with
+$`a, b \in \mathbb{N}`, {forward_lean}`min a b = 0` and $`s : \mathbb{C}`. -/
 theorem existsUnique_complexUnits_eq_zpow_mul_zpow_mul_normSq_cpow (χ : ℂˣ →ₜ* ℂˣ) :
     ∃! p : ℕ × ℕ × ℂ, min p.1 p.2.1 = 0 ∧ ∀ z : ℂˣ,
       (χ z : ℂ) = (z : ℂ) ^ (-(p.1 : ℤ)) * (starRingEnd ℂ) (z : ℂ) ^ (-(p.2.1 : ℤ)) *

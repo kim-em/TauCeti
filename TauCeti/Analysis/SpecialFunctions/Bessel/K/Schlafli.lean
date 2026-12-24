@@ -14,35 +14,39 @@ import TauCeti.Analysis.SpecialFunctions.Bessel.K.Equation
 import TauCeti.Analysis.SpecialFunctions.Bessel.K.Integral
 import TauCeti.Analysis.SpecialFunctions.MacdonaldIntegral
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Schläfli's integral for `K_ν`
+# Schläfli's integral for $`K_{\nu}`
 
-For `x > 0` and `0 < p < 1`, the integral `∫₀^∞ s^{p−1} e^{−s − x²/(4s)} ds` is the combination
-`(π / sin pπ)(𝐅(1 − p, x²/4) − (x²/4)^p 𝐅(1 + p, x²/4))` of `₀F₁` series
-(`Complex.integral_cpow_mul_exp_neg_add_div_Ioi`), and the substitution `s = (x/2) e^t` turns it
-into `2 (x/2)^p ∫₀^∞ e^{−x cosh t} cosh(pt) dt` (`Complex.integral_exp_neg_mul_cosh_mul_cosh_Ioi`).
-So the modified Bessel function `K_p(x) = ½π (I_{−p}(x) − I_p(x))/sin pπ` (DLMF 10.27.4) agrees
-with the positive-axis kernel `Complex.positiveAxisBesselK p x`. Both sides are entire in the
-order, so they agree for every `ν` (identity theorem); and since Schläfli's integral is
-holomorphic on the right half-plane, `K_ν(z) = ∫₀^∞ e^{−z cosh t} cosh(νt) dt` for `z ≠ 0`
-and `|ph z| < π/2` (DLMF 10.32.9).
+For $`x > 0` and $`0 < p < 1`, the integral $`\int_0^\infty s^{p-1} e^{-s - x^2/(4s)}\,ds` is the
+combination $`(\pi / \sin p\pi)(\mathbf{F}(1 - p, x^2/4) - (x^2/4)^p\,\mathbf{F}(1 + p, x^2/4))` of
+$`{}_0F_1` series ({name}`Complex.integral_cpow_mul_exp_neg_add_div_Ioi`), and the substitution
+$`s = (x/2) e^t` turns it into $`2 (x/2)^p \int_0^\infty e^{-x \cosh t} \cosh(pt)\,dt`
+({name}`Complex.integral_exp_neg_mul_cosh_mul_cosh_Ioi`). So the modified Bessel function
+$`K_p(x) = \tfrac{1}{2}\pi\,(I_{-p}(x) - I_p(x))/\sin p\pi` (DLMF 10.27.4) agrees with the
+positive-axis kernel {forward_lean}`Complex.positiveAxisBesselK p x`. Both sides are entire in the
+order, so they agree for every $`\nu` (identity theorem); and since Schläfli's integral is
+holomorphic on the right half-plane, $`K_{\nu}(z) = \int_0^\infty e^{-z \cosh t} \cosh(\nu t)\,dt`
+for $`z \ne 0` and $`|ph z| < \pi/2` (DLMF 10.32.9).
 
 ## Main results
 
-* `Complex.besselK_ofReal_eq_positiveAxisBesselK`: `K_ν(x) = Complex.positiveAxisBesselK ν x`
-  for `x > 0` and every complex `ν`.
-* `Complex.besselK_eq_integral`: DLMF 10.32.9.
+* {forward}`Complex.besselK_ofReal_eq_positiveAxisBesselK`: $`K_{\nu}(x)` $`=`
+  {forward_lean}`Complex.positiveAxisBesselK ν x` for $`x > 0` and every complex $`\nu`.
+* {forward}`Complex.besselK_eq_integral`: DLMF 10.32.9.
 
 ## References
 
-* G. N. Watson, *A Treatise on the Theory of Bessel Functions*, 2nd ed., Cambridge University
+* G. N. Watson, _A Treatise on the Theory of Bessel Functions_, 2nd ed., Cambridge University
   Press, 1944, §6.22.
-* NIST *Digital Library of Mathematical Functions*, 10.32.9, <https://dlmf.nist.gov/10.32.E9>.
+* NIST _Digital Library of Mathematical Functions_, 10.32.9, {url}`https://dlmf.nist.gov/10.32.E9`.
 
-Adapted from B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>),
-`DLMF/Bessel/KIntegralRep.lean` (`besselK_eq_integral_cosh`), here derived from Tau Ceti's
-Macdonald integrals and the identity theorem.
+Adapted from B. Braams, lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`), the file
+DLMF/Bessel/KIntegralRep.lean (the source's cosh-integral representation theorem for $`K`), here
+derived from Tau Ceti's Macdonald integrals and the identity theorem.
 -/
 
 public section
@@ -52,7 +56,7 @@ open scoped Real
 
 namespace Complex
 
-/-- For `x > 0` and `0 < p < 1`, `K_p(x) = Complex.positiveAxisBesselK p x`. -/
+/-- For $`x > 0` and $`0 < p < 1`, $`K_p(x)` $`=` {lean}`Complex.positiveAxisBesselK p x`. -/
 private theorem besselK_ofReal_eq_positiveAxisBesselK_of_mem_Ioo {p x : ℝ} (hp : p ∈ Ioo 0 1)
     (hx : 0 < x) : besselK p x = positiveAxisBesselK p x := by
   have hpZ : ∀ n : ℤ, (p : ℂ) ≠ n := fun n h ↦
@@ -78,8 +82,9 @@ private theorem besselK_ofReal_eq_positiveAxisBesselK_of_mem_Ioo {p x : ℝ} (hp
   linear_combination
     (π / 2 / sin (p * π) * regularizedHGFun 0 {1 + (p : ℂ)} (((x : ℂ) / 2) ^ 2)) * hpow
 
-/-- **`K_ν` on the positive axis** is the positive-axis kernel: `K_ν(x) = positiveAxisBesselK ν x`
-for every complex order `ν` and every `x > 0`. -/
+/-- *$`K_{\nu}` on the positive axis* is the positive-axis kernel:
+$`K_{\nu}(x) = \operatorname{positiveAxisBesselK}(\nu, x)` for every complex order {lean}`ν` and
+every $`x > 0`. -/
 theorem besselK_ofReal_eq_positiveAxisBesselK (ν : ℂ) {x : ℝ} (hx : 0 < x) :
     besselK ν x = positiveAxisBesselK ν x := by
   have h : ∃ᶠ p : ℝ in 𝓝[≠] (1 / 2), besselK p x = positiveAxisBesselK p x := by
@@ -90,8 +95,9 @@ theorem besselK_ofReal_eq_positiveAxisBesselK (ν : ℂ) {x : ℝ} (hx : 0 < x) 
   exact congrFun ((differentiable_besselK_left (x : ℂ)).eq_of_frequently_ofReal_eq
     (differentiable_positiveAxisBesselK x) h) ν
 
-/-- **Schläfli's integral for `K_ν`** (DLMF 10.32.9): `K_ν(z) = ∫₀^∞ e^{−z cosh t} cosh(νt) dt`
-for every complex order `ν` and every `z ≠ 0` with `|ph z| < π/2`. -/
+/-- *Schläfli's integral for $`K_{\nu}`* (DLMF 10.32.9):
+$`K_{\nu}(z) = \int_0^\infty e^{-z \cosh t} \cosh(\nu t)\,dt` for every complex order {lean}`ν` and
+every $`z \ne 0` with $`|ph z| < \pi/2`. -/
 theorem besselK_eq_integral (ν : ℂ) {z : ℂ} (hz : |arg z| < π / 2) (hz₀ : z ≠ 0) :
     besselK ν z = ∫ t in Ioi (0 : ℝ), cexp (-z * Real.cosh t) * cosh (ν * t) := by
   have hre : 0 < z.re := (abs_arg_lt_pi_div_two_iff.mp hz).resolve_right hz₀

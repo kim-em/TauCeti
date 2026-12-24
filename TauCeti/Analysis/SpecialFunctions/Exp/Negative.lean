@@ -7,16 +7,19 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLogExp
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative exponential on the extended nonnegative reals
 
-`ENNReal.expNeg` takes values in `ℝ≥0`, agrees with the negative exponential at finite
-arguments, and vanishes at infinity. It is continuous, antitone, and converts addition
-into multiplication, also for infinite sums and products. The value at infinity permits
-Laplace functionals of measures without assuming that every test integral is finite.
+{forward}`ENNReal.expNeg` takes values in $`\mathbb{R}\ge0`, agrees with the negative exponential at
+finite arguments, and vanishes at infinity. It is continuous, antitone, and converts addition into
+multiplication, also for infinite sums and products. The value at infinity permits Laplace
+functionals of measures without assuming that every test integral is finite.
 
-The construction uses Mathlib's `EReal.exp`, including its continuity at minus infinity.
+The construction uses Mathlib's {name}`EReal.exp`, including its continuity at minus infinity.
 -/
 
 public section
@@ -87,14 +90,14 @@ theorem monotone_one_sub_expNeg : Monotone fun x => 1 - (expNeg x : ℝ≥0∞) 
   | zero => simp
   | succ n hn => simp [Nat.cast_add, mul_add, hn, pow_succ]
 
-/-- Multiplying `e^r` by the negative exponential of a finite `b` gives `e^{r - b}`. -/
+/-- Multiplying $`e^r` by the negative exponential of a finite {lean}`b` gives $`e^{r - b}`. -/
 theorem ofReal_exp_mul_expNeg (r : ℝ) {b : ℝ≥0∞} (hb : b ≠ ∞) :
     ENNReal.ofReal (Real.exp r) * expNeg b = ENNReal.ofReal (Real.exp (r - b.toReal)) := by
   lift b to ℝ≥0 using hb
   rw [expNeg_coe, ofNNReal_toNNReal, coe_toReal, ← ofReal_mul (Real.exp_nonneg _), ← Real.exp_add,
     sub_eq_add_neg]
 
-/-- At a finite argument, the negative exponential is the inverse of `e^a`. -/
+/-- At a finite argument, the negative exponential is the inverse of $`e^a`. -/
 theorem ofReal_exp_toReal_mul_expNeg_self {a : ℝ≥0∞} (ha : a ≠ ∞) :
     ENNReal.ofReal (Real.exp a.toReal) * expNeg a = 1 := by
   rw [ofReal_exp_mul_expNeg _ ha, sub_self, Real.exp_zero, ofReal_one]
@@ -128,7 +131,7 @@ theorem coe_expNeg_tsum {ι : Type*} (a : ι → ℝ≥0∞) :
 @[fun_prop] theorem measurable_expNeg : Measurable expNeg := continuous_expNeg.measurable
 
 /-- Exponentiating the negated extended-real logarithm recovers any argument at most one,
-including zero (where `-log 0 = ∞` maps to `0`) and one. -/
+including zero (where $`-\log 0 = \infty` maps to $`0`) and one. -/
 theorem coe_expNeg_toENNReal_neg_log {x : ℝ≥0∞} (hx : x ≤ 1) :
     (expNeg (-log x).toENNReal : ℝ≥0∞) = x := by
   have hnn : 0 ≤ -log x := EReal.neg_nonneg.mpr (log_le_zero_iff.mpr hx)
@@ -138,7 +141,7 @@ theorem coe_expNeg_toENNReal_neg_log {x : ℝ≥0∞} (hx : x ≤ 1) :
     EReal.coe_toENNReal hnn, neg_neg, exp_log]
 
 /-- The extended-real logarithm of the coerced negative exponential negates the argument,
-including at `∞` (`log 0 = ⊥ = -(∞ : EReal)`). -/
+including at $`\infty` ({lean}`log 0 = ⊥` and {lean}`(⊥ : EReal) = -(∞ : EReal)`). -/
 @[simp] theorem log_coe_expNeg (x : ℝ≥0∞) : log (expNeg x : ℝ≥0∞) = -(x : EReal) := by
   rw [coe_expNeg, EReal.log_exp]
 

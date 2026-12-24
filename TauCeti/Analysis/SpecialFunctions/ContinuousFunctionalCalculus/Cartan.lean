@@ -11,76 +11,93 @@ public import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Pol
 public import TauCeti.Geometry.Lie.Exponential.Units.Basic
 import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Polar.Continuity
 import TauCeti.Topology.Algebra.Star.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cartan decomposition of the group of units
 
-Let `A` be a complete normed real algebra with a star-ordered involution and an isometric real
-continuous functional calculus, for instance a unital C⋆-algebra or the algebra `Matrix n n 𝕜` of
-square matrices over `ℝ` or `ℂ` with the `ℓ²` operator norm. The exponential of a self-adjoint
-element is strictly positive, and the functional-calculus logarithm `CFC.log` inverts it.
-Combined with the right polar decomposition `a = u √(a⋆ a)` of a unit
-(`Units.polarUnitary_mul_sqrt_star_mul`), this shows that every unit factors uniquely as
+Let $`A` be a complete normed real algebra with a star-ordered involution and an isometric real
+continuous functional calculus, for instance a unital C⋆-algebra or the algebra
+{forward_lean}`Matrix n n 𝕜` of square matrices over $`\mathbb{R}` or $`\mathbb{C}` with the
+$`\mathcal{l}^2` operator norm. The exponential of a self-adjoint element is strictly positive, and
+the functional-calculus logarithm {name}`CFC.log` inverts it. Combined with the right polar
+decomposition $`a = u \sqrt{a^\star a}` of a unit ({name}`Units.polarUnitary_mul_sqrt_star_mul`),
+this shows that every unit factors uniquely as
 
-`a = u * exp x`, with `u` unitary and `x` self-adjoint,
+$`a = u \cdot \exp x`, with $`u` unitary and $`x` self-adjoint,
 
-namely `u = a.polarUnitary` and `x = log √(a⋆ a)`. Both factors depend continuously on `a`, so the
-map `(u, x) ↦ u * exp x` is a homeomorphism `unitary A × selfAdjoint A ≃ₜ Aˣ`.
+namely $`u` the polar unitary factor {name}`Units.polarUnitary` of $`a` and
+$`x = \log \sqrt{a^\star a}`. Both factors depend continuously on $`a`, so the map
+$`(u, x) \mapsto u \cdot \exp x` is a homeomorphism
+$`\operatorname{unitary}(A) \times \operatorname{selfAdjoint}(A) \simeq_{t} A^\times`.
 
-For `A = Matrix n n ℝ` this is the global Cartan decomposition `GL(n, ℝ) = O(n) · exp 𝔭` of the
-general linear group, where `𝔭` is the space of symmetric matrices, the `-1` eigenspace of the
-Cartan involution `X ↦ -Xᵀ` of `𝔤𝔩(n, ℝ)`; over `ℂ` it is `GL(n, ℂ) = U(n) · exp 𝔭` with `𝔭` the
-Hermitian matrices. The matrix statement is `Matrix.GeneralLinearGroup.cartanHomeomorph`, in
-`TauCeti/Analysis/Matrix/Cartan/Basic.lean`. Topologically, the homeomorphism identifies `Aˣ` with
-the product of the unitary group and the real vector space `selfAdjoint A`.
+For {forward_lean}`A = Matrix n n ℝ` this is the global Cartan decomposition
+$`\operatorname{GL}(n, \mathbb{R}) = O(n) \cdot \exp \mathfrak{p}` of the general linear group,
+where $`\mathfrak{p}` is the space of symmetric matrices, the $`-1` eigenspace of the Cartan
+involution $`X \mapsto -X^T` of $`\mathfrak{gl}(n, \mathbb{R})`; over $`\mathbb{C}` it is
+$`\operatorname{GL}(n, \mathbb{C}) = U(n) \cdot \exp \mathfrak{p}` with $`\mathfrak{p}` the
+Hermitian matrices. The matrix statement is
+{name (scope := "TauCeti.Analysis.Matrix.Cartan.Basic")}`Matrix.GeneralLinearGroup.cartanHomeomorph`,
+in {module -checked}`TauCeti.Analysis.Matrix.Cartan.Basic`. Topologically, the homeomorphism
+identifies $`A^x` with the product of the unitary group and the real vector space
+$`\operatorname{selfAdjoint}(A)`.
 
-The decomposition restricts to a subgroup `G` of `Aˣ` that is closed under `a ↦ a⋆` and such that,
-for self-adjoint `x`, the line `t ↦ exp (t x)` lies in `G` as soon as `exp x` does. For `a ∈ G`,
-the element `a⋆ a = exp (2 x)` lies in `G`, hence so does the line through `x`, and then so does
-the unitary factor `a exp (-x)`. Thus `G` is homeomorphic to the product of its unitary elements
-and of the self-adjoint elements of its Lie algebra `{x | ∀ t, exp (t x) ∈ G}`. For a subgroup of
-`GL(n, ℝ)` or `GL(n, ℂ)` this is the global Cartan decomposition `G = K exp 𝔭`, with `K = G ∩ U(n)`
-and `𝔭` the Hermitian part of the Lie algebra of `G`. The hypotheses hold for the special linear
-groups (`Matrix.SpecialLinearGroup.cartanHomeomorph`) and, more generally, for real algebraic groups
-stable under conjugate transpose; they fail for a discrete subgroup such as the powers of a
-positive diagonal matrix, which is not a product of this form. For a closed subgroup of
-`GL(n, ℝ)` or `GL(n, ℂ)` with finitely many connected components, the line hypothesis is
-discharged in `TauCeti/Analysis/Matrix/Cartan/Closed/Basic.lean`
-(`Subgroup.cartanHomeomorphOfIsClosed`).
+The decomposition restricts to a subgroup $`G` of $`A^x` that is closed under $`a \mapsto a^\star`
+and such that, for self-adjoint $`x`, the line $`t \mapsto \exp(t x)` lies in $`G` as soon as
+$`\exp x` does. For $`a \in G`, the element $`a^\star a = \exp(2 x)` lies in $`G`, hence so does the
+line through $`x`, and then so does the unitary factor $`a \exp(-x)`. Thus $`G` is homeomorphic to
+the product of its unitary elements and of the self-adjoint elements of its Lie algebra
+$`\{x \mid \forall t, \exp(t x) \in G\}`. For a subgroup of $`\operatorname{GL}(n, \mathbb{R})` or
+$`\operatorname{GL}(n, \mathbb{C})` this is the global Cartan decomposition
+$`G = K \exp \mathfrak{p}`, with $`K = G \cap U(n)` and $`\mathfrak{p}` the Hermitian part of the
+Lie algebra of $`G`. The hypotheses hold for the special linear groups
+({name (scope := "TauCeti.Analysis.Matrix.Cartan.Basic")}`Matrix.SpecialLinearGroup.cartanHomeomorph`)
+and, more generally, for real algebraic groups stable under conjugate transpose; they fail for a
+discrete subgroup such as the powers of a positive diagonal matrix, which is not a product of this
+form. For a closed subgroup of $`\operatorname{GL}(n, \mathbb{R})` or
+$`\operatorname{GL}(n, \mathbb{C})` with finitely many connected components, the line hypothesis is
+discharged in {module -checked}`TauCeti.Analysis.Matrix.Cartan.Closed.Basic`
+({name (scope := "TauCeti.Analysis.Matrix.Cartan.Closed.Basic")}`Subgroup.cartanHomeomorphOfIsClosed`).
 
 ## Main declarations
 
-* `IsSelfAdjoint.isStrictlyPositive_exp`: the exponential of a self-adjoint element is strictly
-  positive.
-* `Units.polarUnitary_mul_exp_log_sqrt_star_mul`: the Cartan factorization
-  `a = a.polarUnitary * exp (log √(a⋆ a))` of a unit.
-* `Units.mul_exp_eq_iff_polarUnitary_eq_and_log_sqrt_star_mul_eq`: its uniqueness.
-* `Units.coe_polarUnitary_eq_mul_exp_neg_log_sqrt_star_mul`: the unitary factor is
-  `a * exp (-log √(a⋆ a))`.
-* `Units.continuous_log_sqrt_star_mul`: the self-adjoint factor depends continuously on the unit
-  (for `Units.continuous_polarUnitary`, see `Polar/Continuity.lean`).
-* `Unitary.joined_of_joined_toUnits`, `Unitary.joined_toUnits_iff`: two unitaries are joined by a
-  path of unitaries exactly when they are joined by a path of units.
-* `TauCeti.cartanHomeomorph`: the homeomorphism `unitary A × selfAdjoint A ≃ₜ Aˣ`,
-  `(u, x) ↦ u * exp x`, with `TauCeti.val_cartanHomeomorph_apply`,
-  `TauCeti.cartanHomeomorph_symm_apply_fst` and `TauCeti.coe_cartanHomeomorph_symm_apply_snd`
-  computing it and its inverse.
-* `TauCeti.cartanHomeomorph_mem_iff`: for a subgroup `G` as above, `u * exp x` lies in `G` exactly
-  when `u` does and the whole line `exp (t x)` does.
-* `Subgroup.cartanHomeomorph`: the Cartan decomposition of such a subgroup, the
-  homeomorphism `{u ∈ unitary A | u ∈ G} × {x ∈ selfAdjoint A | ∀ t, exp (t x) ∈ G} ≃ₜ G`, with
-  `Subgroup.val_cartanHomeomorph_apply`, `Subgroup.coe_cartanHomeomorph_symm_apply_fst` and
-  `Subgroup.coe_cartanHomeomorph_symm_apply_snd` computing it and its inverse, and
-  `Subgroup.existsUnique_unitary_mul_exp`, the uniqueness of the factorization.
+* {forward}`IsSelfAdjoint.isStrictlyPositive_exp`: the exponential of a self-adjoint element is
+  strictly positive.
+* {forward}`Units.polarUnitary_mul_exp_log_sqrt_star_mul`: the Cartan factorization
+  $`a = \operatorname{polarUnitary}(a) \cdot \exp(\log \sqrt{a^\star a})` of a unit.
+* {forward}`Units.mul_exp_eq_iff_polarUnitary_eq_and_log_sqrt_star_mul_eq`: its uniqueness.
+* {forward}`Units.coe_polarUnitary_eq_mul_exp_neg_log_sqrt_star_mul`: the unitary factor is
+  $`a \cdot \exp(-\log \sqrt{a^\star a})`.
+* {forward}`Units.continuous_log_sqrt_star_mul`: the self-adjoint factor depends continuously on the
+  unit (for {name}`Units.continuous_polarUnitary`, see
+  {module}`TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Polar.Continuity`).
+* {forward}`Unitary.joined_of_joined_toUnits`, {forward}`Unitary.joined_toUnits_iff`: two unitaries
+  are joined by a path of unitaries exactly when they are joined by a path of units.
+* {forward}`TauCeti.cartanHomeomorph`: the homeomorphism
+  $`\operatorname{unitary}(A) \times \operatorname{selfAdjoint}(A) \simeq_{t} A^\times`,
+  $`(u, x) \mapsto u \cdot \exp x`, with {forward}`TauCeti.val_cartanHomeomorph_apply`,
+  {forward}`TauCeti.cartanHomeomorph_symm_apply_fst` and
+  {forward}`TauCeti.coe_cartanHomeomorph_symm_apply_snd` computing it and its inverse.
+* {forward}`TauCeti.cartanHomeomorph_mem_iff`: for a subgroup $`G` as above, $`u \cdot \exp x` lies
+  in $`G` exactly when $`u` does and the whole line $`\exp(t(x))` does.
+* {forward}`Subgroup.cartanHomeomorph`: the Cartan decomposition of such a subgroup, the
+  homeomorphism
+  $`\{u \in \operatorname{unitary}(A) \mid u \in G\} \times \{x \in \operatorname{selfAdjoint}(A) \mid \forall t, \exp(t x) \in G\} \simeq_{t} G`,
+  with {forward}`Subgroup.val_cartanHomeomorph_apply`,
+  {forward}`Subgroup.coe_cartanHomeomorph_symm_apply_fst` and
+  {forward}`Subgroup.coe_cartanHomeomorph_symm_apply_snd` computing it and its inverse, and
+  {forward}`Subgroup.existsUnique_unitary_mul_exp`, the uniqueness of the factorization.
 
 ## References
 
-* Anthony W. Knapp, *Lie Groups Beyond an Introduction*, second edition, Progress in Mathematics
+* Anthony W. Knapp, _Lie Groups Beyond an Introduction_, second edition, Progress in Mathematics
   140, Birkhäuser, 2002, Chapter VI, Section 1 (the global Cartan decomposition).
-* Brian C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition, Graduate Texts
-  in Mathematics 222, Springer, 2015, Section 2.5 (the polar decomposition `A = U e^X` of
-  `GL(n, ℂ)` with `U` unitary and `X` self-adjoint).
-* G. D. Mostow, *Self-adjoint groups*, Annals of Mathematics (2) 62 (1955), 44–55 (the Cartan
+* Brian C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, Graduate Texts
+  in Mathematics 222, Springer, 2015, Section 2.5 (the polar decomposition $`A = U e^X` of
+  $`\operatorname{GL}(n, \mathbb{C})` with $`U` unitary and $`X` self-adjoint).
+* G. D. Mostow, _Self-adjoint groups_, Annals of Mathematics (2) 62 (1955), 44–55 (the Cartan
   decomposition of an algebraic group of matrices closed under conjugate transpose).
 -/
 
@@ -106,15 +123,17 @@ namespace Units
 
 variable (a : Aˣ)
 
-/-- **The Cartan factorization** `a = u * exp x` of a unit, with `u = a.polarUnitary` unitary and
-`x = log √(a⋆ a)` self-adjoint. -/
+/-- *The Cartan factorization* $`a = u \cdot \exp x` of a unit, with $`u` (that is,
+{lean}`a.polarUnitary`) unitary and $`x = \log \sqrt{a^\star a}` self-adjoint. -/
 @[simp]
 theorem polarUnitary_mul_exp_log_sqrt_star_mul :
     a.polarUnitary * exp (CFC.log (CFC.sqrt (star (a : A) * a))) = a := by
   rw [CFC.exp_log _ (isStrictlyPositive_sqrt_star_mul a), polarUnitary_mul_sqrt_star_mul]
 
-/-- **Uniqueness of the Cartan factorization.** A unit `a` is `u * exp x`, with `u` unitary and `x`
-self-adjoint, exactly when `u = a.polarUnitary` and `x = log √(a⋆ a)`. -/
+/-- *Uniqueness of the Cartan factorization.* A unit {lean}`a` is {lean}`u * exp x`, with {lean}`u`
+unitary and {lean}`x` self-adjoint, exactly when {lean}`u = a.polarUnitary` and
+$`x = \log \sqrt{a^\star a}`.
+-/
 theorem mul_exp_eq_iff_polarUnitary_eq_and_log_sqrt_star_mul_eq {u : unitary A} {x : A}
     (hx : IsSelfAdjoint x) :
     u * exp x = a ↔ a.polarUnitary = u ∧ CFC.log (CFC.sqrt (star (a : A) * a)) = x := by
@@ -123,7 +142,7 @@ theorem mul_exp_eq_iff_polarUnitary_eq_and_log_sqrt_star_mul_eq {u : unitary A} 
   rw [← h, CFC.exp_log _ (isStrictlyPositive_sqrt_star_mul a)]
 
 variable [CompleteSpace A] in
-/-- The unitary Cartan factor of a unit `a = u * exp x` is `u = a * exp (-x)`. -/
+/-- The unitary Cartan factor of a unit $`a = u \cdot \exp x` is $`u = a \cdot \exp (-x)`. -/
 theorem coe_polarUnitary_eq_mul_exp_neg_log_sqrt_star_mul :
     (a.polarUnitary : A) = a * exp (-CFC.log (CFC.sqrt (star (a : A) * a))) := by
   -- Mathlib's lemmas on `exp` in a Banach algebra are stated for normed `ℚ`-algebras.
@@ -148,7 +167,8 @@ variable {A : Type*} [NormedRing A] [StarRing A] [NormedAlgebra ℝ A] [Complete
 
 namespace Units
 
-/-- The self-adjoint Cartan factor `log √(a⋆ a)` of a unit depends continuously on the unit. -/
+/-- The self-adjoint Cartan factor $`\log \sqrt{a^\star a}` of a unit depends continuously on the
+unit. -/
 theorem continuous_log_sqrt_star_mul :
     Continuous fun a : Aˣ ↦ CFC.log (CFC.sqrt (star (a : A) * a)) := by
   have hval : Continuous fun a : Aˣ ↦ star (a : A) * a :=
@@ -185,13 +205,16 @@ variable {A : Type*} [NormedRing A] [StarRing A] [NormedAlgebra ℝ A] [Complete
   [ContinuousStar A]
 
 variable (A) in
-/-- **The Cartan decomposition** of the group of units: the map `(u, x) ↦ u * exp x` is a
+/-- *The Cartan decomposition* of the group of units: the map $`(u, x) \mapsto u \cdot \exp x` is a
 homeomorphism from the product of the unitary group and the self-adjoint elements onto the group of
-units. Its inverse sends a unit `a` to its polar unitary factor `a.polarUnitary` and the logarithm
-`log √(a⋆ a)` of its positive factor.
+units. Its inverse sends a unit $`a` to its polar unitary factor {name}`Units.polarUnitary` of $`a`
+and the logarithm $`\log \sqrt{a^\star a}` of its positive factor.
 
-For matrices, see `Matrix.GeneralLinearGroup.cartanHomeomorph`, which specializes over `ℝ` to
-`O(n) × Sym(n) ≃ₜ GL(n, ℝ)` using the default entrywise topology. -/
+For matrices, see
+{name (scope := "TauCeti.Analysis.Matrix.Cartan.Basic")}`Matrix.GeneralLinearGroup.cartanHomeomorph`,
+which specializes over $`\mathbb{R}` to
+$`O(n) \times \operatorname{Sym}(n) \simeq_{t} \operatorname{GL}(n, \mathbb{R})` using the default
+entrywise topology. -/
 def cartanHomeomorph : unitary A × selfAdjoint A ≃ₜ Aˣ where
   toFun p := Unitary.toUnits p.1 * (p.2.prop.isStrictlyPositive_exp).isUnit.unit
   invFun a := (a.polarUnitary, ⟨CFC.log (CFC.sqrt (star (a : A) * a)), IsSelfAdjoint.log⟩)
@@ -211,19 +234,19 @@ def cartanHomeomorph : unitary A × selfAdjoint A ≃ₜ Aˣ where
   continuous_invFun :=
     Units.continuous_polarUnitary.prodMk (Units.continuous_log_sqrt_star_mul.subtype_mk _)
 
-/-- The Cartan decomposition map sends `(u, x)` to `u * exp x`. -/
+/-- The Cartan decomposition map sends $`(u, x)` to $`u \cdot \exp x`. -/
 @[simp]
 theorem val_cartanHomeomorph_apply (p : unitary A × selfAdjoint A) :
     (cartanHomeomorph A p : A) = p.1 * exp (p.2 : A) := by
   simp [cartanHomeomorph]
 
-/-- The unitary factor of the Cartan decomposition of `a` is its polar unitary factor. -/
+/-- The unitary factor of the Cartan decomposition of {lean}`a` is its polar unitary factor. -/
 @[simp]
 theorem cartanHomeomorph_symm_apply_fst (a : Aˣ) :
     ((cartanHomeomorph A).symm a).1 = a.polarUnitary :=
   (rfl)
 
-/-- The self-adjoint factor of the Cartan decomposition of `a` is `log √(a⋆ a)`. -/
+/-- The self-adjoint factor of the Cartan decomposition of {lean}`a` is $`\log \sqrt{a^\star a}`. -/
 @[simp]
 theorem coe_cartanHomeomorph_symm_apply_snd (a : Aˣ) :
     (((cartanHomeomorph A).symm a).2 : A) = CFC.log (CFC.sqrt (star (a : A) * a)) :=
@@ -235,17 +258,18 @@ section Subgroup
 
 attribute [local instance] TauCeti.normedAlgebraRatOfReal
 
-/-- The Cartan decomposition map sends `(u, x)` to the product of the units `u` and `exp x`. -/
+/-- The Cartan decomposition map sends $`(u, x)` to the product of the units $`u` and $`\exp x`. -/
 theorem cartanHomeomorph_apply (p : unitary A × selfAdjoint A) :
     cartanHomeomorph A p = Unitary.toUnits p.1 * expUnit (p.2 : A) :=
   Units.ext (by simp)
 
 variable {G : Subgroup Aˣ}
 
-/-- Let `G` be a subgroup of the units closed under the involution, such that the exponential
-line `t ↦ exp (t x)` stays in `G` as soon as `exp x` does, for self-adjoint `x`. Then for `u`
-unitary and `x` self-adjoint, `u * exp x` lies in `G` exactly when `u` lies in `G` and `x` lies in
-the Lie algebra `{x | ∀ t, exp (t x) ∈ G}` of `G`. -/
+/-- Let {lean}`G` be a subgroup of the units closed under the involution, such that the exponential
+line $`t \mapsto \exp(t x)` stays in {lean}`G` as soon as $`\exp x` does, for self-adjoint $`x`.
+Then for $`u` unitary and $`x` self-adjoint, $`u \cdot \exp x` lies in {lean}`G` exactly when $`u`
+lies in {lean}`G` and $`x` lies in the Lie algebra $`\{x \mid \forall t, \exp(t x) \in G\}` of
+{lean}`G`. -/
 theorem cartanHomeomorph_mem_iff (hstar : ∀ a ∈ G, star a ∈ G)
     (hexp : ∀ x : A, IsSelfAdjoint x → expUnit x ∈ G → ∀ t : ℝ, expUnit (t • x) ∈ G)
     (p : unitary A × selfAdjoint A) :
@@ -277,15 +301,18 @@ theorem cartanHomeomorph_mem_iff (hstar : ∀ a ∈ G, star a ∈ G)
     exact G.mul_mem hu (by simpa using hx' 1)
 
 variable (G) in
-/-- **The Cartan decomposition of a subgroup closed under the involution.** Let `G` be a subgroup
-of the units closed under `a ↦ a⋆`, such that for self-adjoint `x` with `exp x ∈ G` the whole line
-`exp (t x)` lies in `G`. Then `(u, x) ↦ u * exp x` is a homeomorphism from the product of the
-unitary elements of `G` and the self-adjoint elements `x` of the Lie algebra of `G`, those with
-`exp (t x) ∈ G` for every real `t`, onto `G`.
+/-- *The Cartan decomposition of a subgroup closed under the involution.* Let {lean}`G` be a
+subgroup of the units closed under $`a \mapsto a^\star`, such that for self-adjoint $`x` with
+$`\exp x \in G` the whole line $`\exp(t(x))` lies in {lean}`G`. Then
+$`(u, x) \mapsto u \cdot \exp x` is a homeomorphism from the product of the unitary elements of
+{lean}`G` and the self-adjoint elements $`x` of the Lie algebra of {lean}`G`, those with
+$`\exp(t(x)) \in G` for every real $`t`, onto {lean}`G`.
 
-For a subgroup of `GL(n, ℝ)` or `GL(n, ℂ)` satisfying these hypotheses, such as `SL(n, ℝ)` or
-`SL(n, ℂ)`, this is the global Cartan decomposition `G = K exp 𝔭`, with `K = G ∩ U(n)` and `𝔭` the
-Hermitian part of the Lie algebra of `G`. -/
+For a subgroup of $`\operatorname{GL}(n, \mathbb{R})` or $`\operatorname{GL}(n, \mathbb{C})`
+satisfying these hypotheses, such as $`\operatorname{SL}(n, \mathbb{R})` or
+$`\operatorname{SL}(n, \mathbb{C})`, this is the global Cartan decomposition
+$`G = K \exp \mathfrak{p}`, with $`K = G \cap U(n)` and $`\mathfrak{p}` the Hermitian part of the
+Lie algebra of {lean}`G`. -/
 def _root_.Subgroup.cartanHomeomorph (hstar : ∀ a ∈ G, star a ∈ G)
     (hexp : ∀ x : A, IsSelfAdjoint x → expUnit x ∈ G → ∀ t : ℝ, expUnit (t • x) ∈ G) :
     {u : unitary A // Unitary.toUnits u ∈ G} ×
@@ -294,7 +321,7 @@ def _root_.Subgroup.cartanHomeomorph (hstar : ∀ a ∈ G, star a ∈ G)
       {x : selfAdjoint A | ∀ t : ℝ, expUnit (t • (x : A)) ∈ G}).symm.trans <|
     (TauCeti.cartanHomeomorph A).subtype fun p ↦ (cartanHomeomorph_mem_iff hstar hexp p).symm
 
-/-- The Cartan decomposition of a subgroup sends `(u, x)` to `u * exp x`. -/
+/-- The Cartan decomposition of a subgroup sends $`(u, x)` to $`u \cdot \exp x`. -/
 @[simp]
 theorem _root_.Subgroup.val_cartanHomeomorph_apply (hstar : ∀ a ∈ G, star a ∈ G)
     (hexp : ∀ x : A, IsSelfAdjoint x → expUnit x ∈ G → ∀ t : ℝ, expUnit (t • x) ∈ G)
@@ -304,16 +331,16 @@ theorem _root_.Subgroup.val_cartanHomeomorph_apply (hstar : ∀ a ∈ G, star a 
       (p.1 : A) * exp ((p.2 : selfAdjoint A) : A) :=
   TauCeti.val_cartanHomeomorph_apply _
 
-/-- The unitary factor of the Cartan decomposition of an element `a` of a subgroup is its polar
-unitary factor. -/
+/-- The unitary factor of the Cartan decomposition of an element {lean}`a` of a subgroup is its
+polar unitary factor. -/
 @[simp]
 theorem _root_.Subgroup.coe_cartanHomeomorph_symm_apply_fst (hstar : ∀ a ∈ G, star a ∈ G)
     (hexp : ∀ x : A, IsSelfAdjoint x → expUnit x ∈ G → ∀ t : ℝ, expUnit (t • x) ∈ G) (a : G) :
     (((G.cartanHomeomorph hstar hexp).symm a).1 : unitary A) = (a : Aˣ).polarUnitary :=
   (rfl)
 
-/-- The self-adjoint factor of the Cartan decomposition of an element `a` of a subgroup is
-`log √(a⋆ a)`. -/
+/-- The self-adjoint factor of the Cartan decomposition of an element {lean}`a` of a subgroup is
+$`\log \sqrt{a^\star a}`. -/
 @[simp]
 theorem _root_.Subgroup.coe_cartanHomeomorph_symm_apply_snd (hstar : ∀ a ∈ G, star a ∈ G)
     (hexp : ∀ x : A, IsSelfAdjoint x → expUnit x ∈ G → ∀ t : ℝ, expUnit (t • x) ∈ G) (a : G) :
@@ -321,9 +348,9 @@ theorem _root_.Subgroup.coe_cartanHomeomorph_symm_apply_snd (hstar : ∀ a ∈ G
       CFC.log (CFC.sqrt (star ((a : Aˣ) : A) * (a : Aˣ))) :=
   (rfl)
 
-/-- **Uniqueness of the Cartan factorization in a subgroup**: under the hypotheses of
-`Subgroup.cartanHomeomorph`, every `a ∈ G` is `u * exp x` for exactly one unitary `u ∈ G` and one
-self-adjoint `x` in the Lie algebra of `G`. -/
+/-- *Uniqueness of the Cartan factorization in a subgroup*: under the hypotheses of
+{name}`Subgroup.cartanHomeomorph`, every $`a \in G` is $`u \cdot \exp x` for exactly one unitary
+$`u \in G` and one self-adjoint $`x` in the Lie algebra of {lean}`G`. -/
 theorem _root_.Subgroup.existsUnique_unitary_mul_exp (hstar : ∀ a ∈ G, star a ∈ G)
     (hexp : ∀ x : A, IsSelfAdjoint x → expUnit x ∈ G → ∀ t : ℝ, expUnit (t • x) ∈ G) {a : Aˣ}
     (ha : a ∈ G) :

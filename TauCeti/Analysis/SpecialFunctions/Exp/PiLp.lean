@@ -9,11 +9,13 @@ public import TauCeti.Analysis.Matrix.EuclideanLin
 public import Mathlib.Analysis.Calculus.FDeriv.WithLp
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
+set_option doc.verso true
+
 /-!
 # Coordinatewise exponential and logarithmic Jacobians
 
 On finite real Euclidean spaces, coordinatewise exponentiation has diagonal derivative with
-entries `exp (x i)`. Coordinatewise logarithms have diagonal derivative with entries `(x i)⁻¹`
+entries $`\exp(x(i))`. Coordinatewise logarithms have diagonal derivative with entries $`(x i)^{-1}`
 where the coordinates are nonzero. Their determinant formulas provide the Jacobian factors
 for transporting densities between Euclidean space and the positive orthant.
 Coordinatewise exponentiation is injective with range the positive orthant.
@@ -81,8 +83,8 @@ theorem hasFDerivAt_log (x : EuclideanSpace ℝ ι) (hx : ∀ i, x i ≠ 0) :
   simp [ContinuousLinearMap.comp_apply, Matrix.toLpLin_apply, Matrix.mulVec_diagonal]
 
 omit [DecidableEq ι] in
-/-- The Jacobian determinant of coordinatewise logarithms is the reciprocal coordinate product.
-If a coordinate vanishes, both sides are `0`, since `Real.log` is not differentiable at `0`. -/
+/-- The Jacobian determinant of coordinatewise logarithms is the reciprocal coordinate product. If a
+coordinate vanishes, both sides are $`0`, since {name}`Real.log` is not differentiable at $`0`. -/
 @[simp]
 theorem det_fderiv_log (x : EuclideanSpace ℝ ι) :
     (fderiv ℝ (fun y : EuclideanSpace ℝ ι ↦ WithLp.toLp 2 (fun i ↦ Real.log (y i))) x).det =

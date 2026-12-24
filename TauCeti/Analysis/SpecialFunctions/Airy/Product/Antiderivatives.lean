@@ -13,52 +13,69 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import TauCeti.Analysis.SpecialFunctions.Airy.Equation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Antiderivatives of products of solutions of Airy's equation
 
-Let `f` and `g` be entire solutions of Airy's equation `w'' = z w`, and let
-`𝒲 = f g' - f' g` be their Wronskian, which is constant. Then closed-form antiderivatives exist
-for the products `f g`, `f g'`, `f' g'`, `z f g`, `z f g'` and `z f' g'` (DLMF 9.11.5–9.11.10).
-For the quotient `g / f` there is a substitution formula (DLMF 9.11.11): if `𝒲 ≠ 0`, `f(z) ≠ 0`
-and `F` has derivative `F'` at `g(z) / f(z)`, then `F(g / f) / 𝒲` has derivative `F' / f(z)²` at
-`z`. In the statements the Wronskian is written out at the origin as
-`f 0 * deriv g 0 - deriv f 0 * g 0`; its constancy is `TauCeti.wronskian_eq_of_airy_ode`.
-For `f = Ai`, `g = Bi`, whose Wronskian is `1/π`, it gives antiderivatives of `1/Ai²` and
-`1/(Ai Bi)`; a direct computation gives one of `Ai Bi/(Ai² + Bi²)²` (DLMF 9.11.12–9.11.14).
+Let $`f` and $`g` be entire solutions of Airy's equation $`w'' = z w`, and let
+$`\mathcal{W} = f g' - f' g` be their Wronskian, which is constant. Then closed-form antiderivatives
+exist for the products $`f g`, $`f g'`, $`f' g'`, $`z f g`, $`z f g'` and $`z f' g'` (DLMF
+9.11.5–9.11.10). For the quotient $`g / f` there is a substitution formula (DLMF 9.11.11): if
+$`\mathcal{W} \ne 0`, $`f(z) \ne 0` and $`F` has derivative $`F'` at $`g(z) / f(z)`, then
+$`F(g / f) / \mathcal{W}` has derivative $`F' / f(z)^2` at $`z`. In the statements the Wronskian is
+written out at the origin as
+$`f(0) \cdot \operatorname{deriv}(g, 0) - \operatorname{deriv}(f, 0) \cdot g(0)`; its constancy is
+{name}`TauCeti.wronskian_eq_of_airy_ode`. For $`f = \operatorname{Ai}`, $`g = \operatorname{Bi}`,
+whose Wronskian is $`1/\pi`, it gives antiderivatives of $`1/\operatorname{Ai}^2` and
+$`1/(\operatorname{Ai} \operatorname{Bi})`; a direct computation gives one of
+$`\operatorname{Ai} \operatorname{Bi}/(\operatorname{Ai}^2 + \operatorname{Bi}^2)^2` (DLMF
+9.11.12–9.11.14).
 
 ## Main results
 
-* `TauCeti.hasDerivAt_antiderivative_mul_of_airy_ode`: `-f' g' + z f g` is an antiderivative
-  of `f g` (DLMF 9.11.5);
-* `TauCeti.hasDerivAt_antiderivative_mul_deriv_of_airy_ode`: `(f g + 𝒲 z) / 2` is an
-  antiderivative of `f g'` (DLMF 9.11.6);
-* `TauCeti.hasDerivAt_antiderivative_deriv_mul_deriv_of_airy_ode`:
-  `(f g' + f' g + z f' g' - z² f g) / 3` is an antiderivative of `f' g'` (DLMF 9.11.7);
-* `TauCeti.hasDerivAt_antiderivative_id_mul_mul_of_airy_ode`:
-  `(f g' + f' g) / 6 - (z f' g' - z² f g) / 3` is an antiderivative of `z f g` (DLMF 9.11.8);
-* `TauCeti.hasDerivAt_antiderivative_id_mul_mul_deriv_of_airy_ode`: `f' g' / 2 + 𝒲 z² / 4` is
-  an antiderivative of `z f g'` (DLMF 9.11.9);
-* `TauCeti.hasDerivAt_antiderivative_id_mul_deriv_mul_deriv_of_airy_ode`:
-  `(3/10)(-f g + z f g' + z f' g) + (z² f' g' - z³ f g) / 5` is an antiderivative of `z f' g'`
+* {forward}`TauCeti.hasDerivAt_antiderivative_mul_of_airy_ode`: $`-f' g' + z f g` is an
+  antiderivative of $`f g` (DLMF 9.11.5);
+* {forward}`TauCeti.hasDerivAt_antiderivative_mul_deriv_of_airy_ode`: $`(f g + \mathcal{W} z) / 2`
+  is an antiderivative of $`f g'` (DLMF 9.11.6);
+* {forward}`TauCeti.hasDerivAt_antiderivative_deriv_mul_deriv_of_airy_ode`:
+  $`(f g' + f' g + z f' g' - z^2 f g) / 3` is an antiderivative of $`f' g'` (DLMF 9.11.7);
+* {forward}`TauCeti.hasDerivAt_antiderivative_id_mul_mul_of_airy_ode`:
+  $`(f g' + f' g) / 6 - (z f' g' - z^2 f g) / 3` is an antiderivative of $`z f g` (DLMF 9.11.8);
+* {forward}`TauCeti.hasDerivAt_antiderivative_id_mul_mul_deriv_of_airy_ode`:
+  $`f' g' / 2 + \mathcal{W} z^2 / 4` is an antiderivative of $`z f g'` (DLMF 9.11.9);
+* {forward}`TauCeti.hasDerivAt_antiderivative_id_mul_deriv_mul_deriv_of_airy_ode`:
+  $`(3/10)(-f g + z f g' + z f' g) + (z^2 f' g' - z^3 f g) / 5` is an antiderivative of $`z f' g'`
   (DLMF 9.11.10);
-* `TauCeti.hasDerivAt_comp_div_div_wronskian_of_airy_ode`: if `𝒲 ≠ 0`, `f(z) ≠ 0` and `F` has
-  derivative `F'` at `g(z) / f(z)`, then `F(g / f) / 𝒲` has derivative `F' / f(z)²` at `z`
-  (DLMF 9.11.11);
-* `TauCeti.hasDerivAt_antiderivative_inv_airyAi_sq`: where `Ai(z) ≠ 0`, `π Bi/Ai` is an
-  antiderivative of `1/Ai²` (DLMF 9.11.12);
-* `TauCeti.hasDerivAt_antiderivative_inv_airyAi_mul_airyBi`: where `Bi(z)/Ai(z)` lies in the slit
-  plane, `π log(Bi/Ai)` is an antiderivative of `1/(Ai Bi)` (DLMF 9.11.13);
-* `TauCeti.hasDerivAt_antiderivative_airyAi_mul_airyBi_div_sq`: where `Ai(z)² + Bi(z)² ≠ 0`,
-  `(π/2) Bi²/(Ai² + Bi²)` is an antiderivative of `Ai Bi/(Ai² + Bi²)²` (DLMF 9.11.14).
+* {forward}`TauCeti.hasDerivAt_comp_div_div_wronskian_of_airy_ode`: if $`\mathcal{W} \ne 0`,
+  $`f(z) \ne 0` and $`F` has derivative $`F'` at $`g(z) / f(z)`, then $`F(g / f) / \mathcal{W}` has
+  derivative $`F' / f(z)^2` at $`z` (DLMF 9.11.11);
+* {forward}`TauCeti.hasDerivAt_antiderivative_inv_airyAi_sq`: where $`\operatorname{Ai}(z) \ne 0`,
+  $`\pi \operatorname{Bi}/\operatorname{Ai}` is an antiderivative of $`1/\operatorname{Ai}^2` (DLMF
+  9.11.12);
+* {forward}`TauCeti.hasDerivAt_antiderivative_inv_airyAi_mul_airyBi`: where
+  $`\operatorname{Bi}(z)/\operatorname{Ai}(z)` lies in the slit plane,
+  $`\pi \log(\operatorname{Bi}/\operatorname{Ai})` is an antiderivative of
+  $`1/(\operatorname{Ai} \operatorname{Bi})` (DLMF 9.11.13);
+* {forward}`TauCeti.hasDerivAt_antiderivative_airyAi_mul_airyBi_div_sq`: where
+  $`\operatorname{Ai}(z)^2 + \operatorname{Bi}(z)^2 \ne 0`,
+  $`(\pi/2) \operatorname{Bi}^2/(\operatorname{Ai}^2 + \operatorname{Bi}^2)` is an antiderivative of
+  $`\operatorname{Ai} \operatorname{Bi}/(\operatorname{Ai}^2 + \operatorname{Bi}^2)^2` (DLMF
+  9.11.14).
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §9.11(iv), <https://dlmf.nist.gov/9.11.iv>.
+* NIST Digital Library of Mathematical Functions, §9.11(iv), {url}`https://dlmf.nist.gov/9.11.iv`.
 
-The proofs are adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/Airy/Products.lean` (for DLMF 9.11.12–9.11.14: `airyAi_recip_sq_antiderivative`,
-`airyAiBi_recip_antiderivative` and `airy_modulus_rational_antiderivative`).
+The proofs are adapted from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`),
+file
+[DLMF/Airy/Products.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Airy/Products.lean)
+(for DLMF 9.11.12–9.11.14: the source's antiderivative lemma for $`1/\operatorname{Ai}^2`, the
+source's antiderivative lemma for $`1/(\operatorname{Ai} \operatorname{Bi})` and the source's
+antiderivative lemma for
+$`\operatorname{Ai} \operatorname{Bi}/(\operatorname{Ai}^2 + \operatorname{Bi}^2)^2`).
 -/
 
 public section
@@ -70,8 +87,8 @@ namespace TauCeti
 
 variable {f g : ℂ → ℂ}
 
-/-- For entire solutions `f`, `g` of Airy's equation, `-f' g' + z f g` is an antiderivative of
-`f g` (DLMF 9.11.5). -/
+/-- For entire solutions {lean}`f`, {lean}`g` of Airy's equation, $`-f' g' + z f g` is an
+antiderivative of $`f g` (DLMF 9.11.5). -/
 theorem hasDerivAt_antiderivative_mul_of_airy_ode (hf : Differentiable ℂ f)
     (hg : Differentiable ℂ g) (hf' : ∀ z, deriv^[2] f z = z * f z)
     (hg' : ∀ z, deriv^[2] g z = z * g z) (z : ℂ) :
@@ -81,8 +98,9 @@ theorem hasDerivAt_antiderivative_mul_of_airy_ode (hf : Differentiable ℂ f)
       (((hasDerivAt_id z).mul (hf z).hasDerivAt).mul (hg z).hasDerivAt)
   exact h.congr_deriv (by simp only [id, Pi.mul_apply, Pi.neg_apply]; ring)
 
-/-- For entire solutions `f`, `g` of Airy's equation with Wronskian `𝒲 = f g' - f' g`,
-`(f g + 𝒲 z) / 2` is an antiderivative of `f g'` (DLMF 9.11.6). -/
+/-- For entire solutions {lean}`f`, {lean}`g` of Airy's equation with Wronskian
+$`\mathcal{W} = f g' - f' g`, $`(f g + \mathcal{W} z) / 2` is an antiderivative of $`f g'` (DLMF
+9.11.6). -/
 theorem hasDerivAt_antiderivative_mul_deriv_of_airy_ode (hf : Differentiable ℂ f)
     (hg : Differentiable ℂ g) (hf' : ∀ z, deriv^[2] f z = z * f z)
     (hg' : ∀ z, deriv^[2] g z = z * g z) (z : ℂ) :
@@ -93,8 +111,8 @@ theorem hasDerivAt_antiderivative_mul_deriv_of_airy_ode (hf : Differentiable ℂ
   have hW := wronskian_eq_of_airy_ode hf hg hf' hg' z 0
   exact h.congr_deriv (by linear_combination -hW / 2)
 
-/-- For entire solutions `f`, `g` of Airy's equation, `(f g' + f' g + z f' g' - z² f g) / 3` is an
-antiderivative of `f' g'` (DLMF 9.11.7). -/
+/-- For entire solutions {lean}`f`, {lean}`g` of Airy's equation,
+$`(f g' + f' g + z f' g' - z^2 f g) / 3` is an antiderivative of $`f' g'` (DLMF 9.11.7). -/
 theorem hasDerivAt_antiderivative_deriv_mul_deriv_of_airy_ode (hf : Differentiable ℂ f)
     (hg : Differentiable ℂ g) (hf' : ∀ z, deriv^[2] f z = z * f z)
     (hg' : ∀ z, deriv^[2] g z = z * g z) (z : ℂ) :
@@ -108,8 +126,8 @@ theorem hasDerivAt_antiderivative_deriv_mul_deriv_of_airy_ode (hf : Differentiab
     (((hasDerivAt_pow 2 z).mul hf₁).mul hg₁)).div_const 3
   exact h.congr_deriv (by simp only [id, Pi.mul_apply]; ring)
 
-/-- For entire solutions `f`, `g` of Airy's equation, `(f g' + f' g) / 6 - (z f' g' - z² f g) / 3`
-is an antiderivative of `z f g` (DLMF 9.11.8). -/
+/-- For entire solutions {lean}`f`, {lean}`g` of Airy's equation,
+$`(f g' + f' g) / 6 - (z f' g' - z^2 f g) / 3` is an antiderivative of $`z f g` (DLMF 9.11.8). -/
 theorem hasDerivAt_antiderivative_id_mul_mul_of_airy_ode (hf : Differentiable ℂ f)
     (hg : Differentiable ℂ g) (hf' : ∀ z, deriv^[2] f z = z * f z)
     (hg' : ∀ z, deriv^[2] g z = z * g z) (z : ℂ) :
@@ -124,8 +142,9 @@ theorem hasDerivAt_antiderivative_id_mul_mul_of_airy_ode (hf : Differentiable �
       (((hasDerivAt_pow 2 z).mul hf₁).mul hg₁)).div_const 3)
   exact h.congr_deriv (by simp only [id, Pi.mul_apply]; ring)
 
-/-- For entire solutions `f`, `g` of Airy's equation with Wronskian `𝒲 = f g' - f' g`,
-`f' g' / 2 + 𝒲 z² / 4` is an antiderivative of `z f g'` (DLMF 9.11.9). -/
+/-- For entire solutions {lean}`f`, {lean}`g` of Airy's equation with Wronskian
+$`\mathcal{W} = f g' - f' g`, $`f' g' / 2 + \mathcal{W} z^2 / 4` is an antiderivative of $`z f g'`
+(DLMF 9.11.9). -/
 theorem hasDerivAt_antiderivative_id_mul_mul_deriv_of_airy_ode (hf : Differentiable ℂ f)
     (hg : Differentiable ℂ g) (hf' : ∀ z, deriv^[2] f z = z * f z)
     (hg' : ∀ z, deriv^[2] g z = z * g z) (z : ℂ) :
@@ -137,8 +156,8 @@ theorem hasDerivAt_antiderivative_id_mul_mul_deriv_of_airy_ode (hf : Differentia
   have hW := wronskian_eq_of_airy_ode hf hg hf' hg' z 0
   exact h.congr_deriv (by linear_combination -(z / 2) * hW)
 
-/-- For entire solutions `f`, `g` of Airy's equation,
-`(3/10)(-f g + z f g' + z f' g) + (z² f' g' - z³ f g) / 5` is an antiderivative of `z f' g'`
+/-- For entire solutions {lean}`f`, {lean}`g` of Airy's equation,
+$`(3/10)(-f g + z f g' + z f' g) + (z^2 f' g' - z^3 f g) / 5` is an antiderivative of $`z f' g'`
 (DLMF 9.11.10). -/
 theorem hasDerivAt_antiderivative_id_mul_deriv_mul_deriv_of_airy_ode (hf : Differentiable ℂ f)
     (hg : Differentiable ℂ g) (hf' : ∀ z, deriv^[2] f z = z * f z)
@@ -156,9 +175,10 @@ theorem hasDerivAt_antiderivative_id_mul_deriv_mul_deriv_of_airy_ode (hf : Diffe
   have h := (h₁.const_mul (3 / 10 : ℂ)).add (h₂.div_const 5)
   exact h.congr_deriv (by simp only [id, Pi.mul_apply, Pi.neg_apply]; ring)
 
-/-- For entire solutions `f`, `g` of Airy's equation with nonzero Wronskian `𝒲 = f g' - f' g`, if
-`f(z) ≠ 0` and `F` has derivative `F'` at `g(z) / f(z)`, then `F(g / f) / 𝒲` has derivative
-`F' / f(z)²` at `z` (DLMF 9.11.11). -/
+/-- For entire solutions {lean}`f`, {lean}`g` of Airy's equation with nonzero Wronskian
+$`\mathcal{W} = f g' - f' g`, if $`f(z) \ne 0` and {lean}`F` has derivative {lean}`F'` at
+$`g(z) / f(z)`, then $`F(g / f) / \mathcal{W}` has derivative $`F' / f(z)^2` at {lean}`z` (DLMF
+9.11.11). -/
 theorem hasDerivAt_comp_div_div_wronskian_of_airy_ode (hf : Differentiable ℂ f)
     (hg : Differentiable ℂ g) (hf' : ∀ z, deriv^[2] f z = z * f z)
     (hg' : ∀ z, deriv^[2] g z = z * g z) {F : ℂ → ℂ} {F' z : ℂ}
@@ -172,7 +192,8 @@ theorem hasDerivAt_comp_div_div_wronskian_of_airy_ode (hf : Differentiable ℂ f
     linear_combination wronskian_eq_of_airy_ode hf hg hf' hg' z 0
   exact h.congr_deriv (by rw [he]; field_simp)
 
-/-- Where `Ai(z) ≠ 0`, `π Bi/Ai` is an antiderivative of `1/Ai²` (DLMF 9.11.12). -/
+/-- Where $`\operatorname{Ai}(z) \ne 0`, $`\pi \operatorname{Bi}/\operatorname{Ai}` is an
+antiderivative of $`1/\operatorname{Ai}^2` (DLMF 9.11.12). -/
 theorem hasDerivAt_antiderivative_inv_airyAi_sq {z : ℂ} (hz : airyAi z ≠ 0) :
     HasDerivAt (fun t => π * airyBi t / airyAi t) (airyAi z ^ 2)⁻¹ z := by
   -- DLMF 9.11.11 with `F = id`, since `𝒲{Ai, Bi} = 1/π`.
@@ -182,8 +203,10 @@ theorem hasDerivAt_antiderivative_inv_airyAi_sq {z : ℂ} (hz : airyAi z ≠ 0) 
   simp only [id, wronskian_airyAi_airyBi, one_div] at h
   exact h.congr_of_eventuallyEq (.of_eq (funext fun t => by field_simp))
 
-/-- Where `Bi(z)/Ai(z)` lies in the slit plane, `π log(Bi/Ai)` is an antiderivative of
-`1/(Ai Bi)` (DLMF 9.11.13). The slit-plane condition forces `Ai(z) ≠ 0` and `Bi(z) ≠ 0`. -/
+/-- Where $`\operatorname{Bi}(z)/\operatorname{Ai}(z)` lies in the slit plane,
+$`\pi \log(\operatorname{Bi}/\operatorname{Ai})` is an antiderivative of
+$`1/(\operatorname{Ai} \operatorname{Bi})` (DLMF 9.11.13). The slit-plane condition forces
+$`\operatorname{Ai}(z) \ne 0` and $`\operatorname{Bi}(z) \ne 0`. -/
 theorem hasDerivAt_antiderivative_inv_airyAi_mul_airyBi {z : ℂ}
     (hz : airyBi z / airyAi z ∈ slitPlane) :
     HasDerivAt (fun t => π * log (airyBi t / airyAi t)) (airyAi z * airyBi z)⁻¹ z := by
@@ -197,8 +220,10 @@ theorem hasDerivAt_antiderivative_inv_airyAi_mul_airyBi {z : ℂ}
     rw [div_inv_eq_mul, mul_comm]))).congr_deriv ?_
   field_simp
 
-/-- Where `Ai(z)² + Bi(z)² ≠ 0`, `(π/2) Bi²/(Ai² + Bi²)` is an antiderivative of
-`Ai Bi/(Ai² + Bi²)²` (DLMF 9.11.14). -/
+/-- Where $`\operatorname{Ai}(z)^2 + \operatorname{Bi}(z)^2 \ne 0`,
+$`(\pi/2) \operatorname{Bi}^2/(\operatorname{Ai}^2 + \operatorname{Bi}^2)` is an antiderivative of
+$`\operatorname{Ai} \operatorname{Bi}/(\operatorname{Ai}^2 + \operatorname{Bi}^2)^2` (DLMF 9.11.14).
+-/
 theorem hasDerivAt_antiderivative_airyAi_mul_airyBi_div_sq {z : ℂ}
     (hz : airyAi z ^ 2 + airyBi z ^ 2 ≠ 0) :
     HasDerivAt (fun t => π / 2 * airyBi t ^ 2 / (airyAi t ^ 2 + airyBi t ^ 2))

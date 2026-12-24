@@ -12,53 +12,58 @@ import TauCeti.Analysis.SpecialFunctions.Bessel.Generating
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
 import TauCeti.RingTheory.Binomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weisner's generating function for the Bessel functions
 
-For a complex parameter `m`, the entire function
+For a complex parameter $`m`, the entire function
 
-`E_m(y) = ∑ₖ (-y/4)ᵏ / (2ᵐ k! Γ(m + k + 1)) = 2⁻ᵐ ₀𝐅₁(; m + 1; -y/4)`
+$`E_m(y) = \sum_k (-y/4)^k / (2^m k! \Gamma(m + k + 1)) = 2^{-m} {}_0\mathbf{F}_1(; m + 1; -y/4)`
 
-(`Complex.besselJEntire`, defined in `TauCeti.Analysis.SpecialFunctions.Bessel.J.Basic`), where
-`₀𝐅₁(; b; z) = ∑ₖ zᵏ / (k! Γ(b + k))` is Mathlib's regularized hypergeometric function
-`Complex.regularizedHGFun 0 {b}`, is `J_m` with the power `uᵐ` split off, as a function of `u²`:
-`J_m(u) = uᵐ E_m(u²)` for every complex `u`.
-Weisner's generating function (Miller (3.38)) weights the Bessel functions of integer order by
-the reciprocal Gamma function: for `t ≠ 0` and `‖x t‖ < 2`,
+({name}`Complex.besselJEntire`, defined in
+{module}`TauCeti.Analysis.SpecialFunctions.Bessel.J.Basic`), where
+$`{}_0\mathbf{F}_1(; b; z) = \sum_k z^k / (k! \Gamma(b + k))` is Mathlib's regularized
+hypergeometric function {forward_lean}`Complex.regularizedHGFun 0 {b}`, is $`J_m` with the power
+$`u^m` split off, as a function of $`u^2`: $`J_m(u) = u^m E_m(u^2)` for every complex $`u`.
+Weisner's generating function (Miller (3.38)) weights the Bessel functions of integer order by the
+reciprocal Gamma function: for $`t \ne 0` and $`\|x t\| < 2`,
 
-`∑_{n ∈ ℤ} J_n(x) tⁿ / Γ(m - n + 1) = (2 + x t)ᵐ E_m(x² + 2x/t)`,
+$`\sum_{n \in \mathbb{Z}} J_n(x) t^n / \Gamma(m - n + 1) = (2 + x t)^m E_m(x^2 + 2x/t)`,
 
-where `1 / Γ` vanishes at the poles of `Γ`, as Mathlib's `(Complex.Gamma s)⁻¹` does. At
-`m = 0` only the terms `n ≤ 0` survive, and the identity is the multiplication theorem
-`∑_{n ≥ 0} J_{-n}(x) t⁻ⁿ / n! = J₀(√(x² + 2x/t))`. Unlike the generating function
-`e^{x(t − t⁻¹)/2} = ∑ J_n(x) tⁿ` (`Complex.hasSum_besselJ_generating`), which holds for every
-`t ≠ 0`, the identity is stated on the punctured disc `0 < ‖t‖ < 2 / ‖x‖`, where
-`(2 + x t)ᵐ = 2ᵐ (1 + x t / 2)ᵐ` is the sum of its binomial series.
+where $`1 / \Gamma` vanishes at the poles of $`\Gamma`, as Mathlib's
+{forward_lean}`(Complex.Gamma s)⁻¹` does. At $`m = 0` only the terms $`n \le 0` survive, and the
+identity is the multiplication theorem
+$`\sum_{n \ge 0} J_{-n}(x) t^{-n} / n! = J_0(\sqrt{x^2 + 2x/t})`. Unlike the generating function
+$`e^{x(t - t^{-1})/2} = \sum J_n(x) t^n` ({name}`Complex.hasSum_besselJ_generating`), which holds
+for every $`t \ne 0`, the identity is stated on the punctured disc $`0 < \|t\| < 2 / \|x\|`, where
+$`(2 + x t)^m = 2^m (1 + x t / 2)^m` is the sum of its binomial series.
 
 ## Main results
 
-* `Complex.hasSum_besselJ_weisner`: Weisner's generating function.
+* {forward}`Complex.hasSum_besselJ_weisner`: Weisner's generating function.
 
 ## Implementation notes
 
-Miller derives the identity from the Casimir operator of his two-variable realization of the
-complex Euclidean group `T₃`, which forces every Laurent coefficient of the right-hand side to be
-a multiple of a Bessel function. The proof here is a direct rearrangement of an absolutely
-convergent double series, with `X = x t / 2` and `Y = -x / (2t)`. Since `x² + 2x/t = -4Y(1 + X)`
-and `(2 + x t)ᵐ = 2ᵐ (1 + X)ᵐ`, the right-hand side is
-`∑ₖ Yᵏ (1 + X)ᵐ⁺ᵏ / (k! Γ(m + k + 1))`; the binomial series of `(1 + X)ᵐ⁺ᵏ` (`‖X‖ < 1`) and
-`C(m + k, j) / Γ(m + k + 1) = 1 / (j! Γ(m + k - j + 1))` turn it into
-`∑_{j, k} Xʲ Yᵏ / (j! k! Γ(m - (j - k) + 1))`. Grouped by `n = j - k`, the weight is constant on
-each group and the rest is the `n`-th Laurent coefficient `tⁿ J_n(x)` of the generating function
-(`Complex.hasSum_besselJ_generating_fiber`). Absolute convergence follows from
-`‖C(a, j)‖ ≤ C(‖a‖ + j - 1, j)`, the binomial series of `(1 - ‖X‖)^{-(‖m‖ + k)}`, and the
-absolute convergence of the series of `₀𝐅₁`.
+Miller derives the identity from the Casimir operator of his two-variable realization of the complex
+Euclidean group $`T_3`, which forces every Laurent coefficient of the right-hand side to be a
+multiple of a Bessel function. The proof here is a direct rearrangement of an absolutely convergent
+double series, with $`X = x t / 2` and $`Y = -x / (2t)`. Since $`x^2 + 2x/t = -4Y(1 + X)` and
+$`(2 + x t)^m = 2^m (1 + X)^m`, the right-hand side is
+$`\sum_k Y^k (1 + X)^{m+k} / (k! \Gamma(m + k + 1))`; the binomial series of $`(1 + X)^{m+k}`
+($`\|X\| < 1`) and $`C(m + k, j) / \Gamma(m + k + 1) = 1 / (j! \Gamma(m + k - j + 1))` turn it into
+$`\sum_{j, k} X^j Y^k / (j! k! \Gamma(m - (j - k) + 1))`. Grouped by $`n = j - k`, the weight is
+constant on each group and the rest is the $`n`-th Laurent coefficient $`t^n J_n(x)` of the
+generating function ({name}`Complex.hasSum_besselJ_generating_fiber`). Absolute convergence follows
+from $`\|C(a, j)\| \le C(\|a\| + j - 1, j)`, the binomial series of $`(1 - \|X\|)^{-(\|m\| + k)}`,
+and the absolute convergence of the series of $`{}_0\mathbf{F}_1`.
 
 ## References
 
-* W. Miller, Jr., *Lie Theory and Special Functions*, Academic Press, 1968, §3-4, (3.33)–(3.38).
-* L. Weisner, *Group-theoretic origin of certain generating functions*, Pacific J. Math. 5 (1955),
+* W. Miller, Jr., _Lie Theory and Special Functions_, Academic Press, 1968, §3-4, (3.33)–(3.38).
+* L. Weisner, _Group-theoretic origin of certain generating functions_, Pacific J. Math. 5 (1955),
   1033–1039.
 -/
 
@@ -72,13 +77,13 @@ namespace Complex
 
 /-! ### The double series -/
 
-/-- The term `Xʲ Yᵏ / (j! k! Γ(m - (j - k) + 1))` of the double series that is rearranged into
-both sides of Weisner's generating function. -/
+/-- The term $`X^j Y^k / (j! k! \Gamma(m - (j - k) + 1))` of the double series that is rearranged
+into both sides of Weisner's generating function. -/
 private def weisnerTerm (m X Y : ℂ) (p : ℕ × ℕ) : ℂ :=
   X ^ p.1 / p.1 ! * (Y ^ p.2 / p.2 !) * (Gamma (m - (((p.1 : ℤ) - p.2 : ℤ) : ℂ) + 1))⁻¹
 
-/-- `Xʲ Yᵏ / (j! k! Γ(m + k - j + 1)) = Yᵏ / (k! Γ(m + k + 1)) · C(m + k, j) Xʲ`, including at the
-poles of `Γ`. -/
+/-- $`X^j Y^k / (j! k! \Gamma(m + k - j + 1)) = Y^k / (k! \Gamma(m + k + 1)) \cdot C(m + k, j) X^j`,
+including at the poles of $`\Gamma`. -/
 private theorem weisnerTerm_eq (m X Y : ℂ) (j k : ℕ) : weisnerTerm m X Y (j, k) =
     Y ^ k / k ! * (Gamma (m + k + 1))⁻¹ * (Ring.choose (m + k) j * X ^ j) := by
   have hΓ : (Gamma (m - (((j : ℤ) - k : ℤ) : ℂ) + 1))⁻¹ =
@@ -90,8 +95,8 @@ private theorem weisnerTerm_eq (m X Y : ℂ) (j k : ℕ) : weisnerTerm m X Y (j,
   rw [weisnerTerm, hΓ, TauCeti.Ring.choose_eq_inv_factorial_mul_eval_descPochhammer]
   field_simp
 
-/-- For `‖X‖ < 1`, the row `k` of the double series is `Yᵏ / (k! Γ(m + k + 1))` times the binomial
-series of `(1 + X) ^ (m + k)`. -/
+/-- For $`\|X\| < 1`, the row {lean}`k` of the double series is $`Y^k / (k! \Gamma(m + k + 1))`
+times the binomial series of $`(1 + X)^{m + k}`. -/
 private theorem hasSum_weisnerTerm_row (m Y : ℂ) {X : ℂ} (hX : ‖X‖ < 1) (k : ℕ) :
     HasSum (fun j => weisnerTerm m X Y (j, k))
       (Y ^ k / k ! * (Gamma (m + k + 1))⁻¹ * (1 + X) ^ (m + k)) := by
@@ -102,10 +107,11 @@ private theorem hasSum_weisnerTerm_row (m Y : ℂ) {X : ℂ} (hX : ‖X‖ < 1) 
   refine ((TauCeti.hasSum_binomialSeries (m + k) hX).mul_left _).congr_fun fun j => ?_
   rw [weisnerTerm_eq, smul_eq_mul]
 
-/-- For `‖X‖ < 1`, the double series converges absolutely. Its row `k` is dominated by
-`‖Y‖ᵏ ‖1 / Γ(m + k + 1)‖ / k!` times the binomial series of `(1 - ‖X‖) ^ (-(‖m‖ + k))`, and these
-row bounds are the terms of the absolutely convergent series of `₀𝐅₁(; m + 1; z)` at
-`z = ‖Y‖ / (1 - ‖X‖)`, times `(1 - ‖X‖) ^ (-‖m‖)`. -/
+/-- For $`\|X\| < 1`, the double series converges absolutely. Its row $`k` is dominated by
+$`\|Y\|^k \|1 / \Gamma(m + k + 1)\| / k!` times the binomial series of
+$`(1 - \|X\|)^{-(\|m\| + k)}`, and these row bounds are the terms of the absolutely convergent
+series of $`{}_0\mathbf{F}_1(; m + 1; z)` at $`z = \|Y\| / (1 - \|X\|)`, times
+$`(1 - \|X\|)^{-\|m\|}`. -/
 private theorem summable_norm_weisnerTerm (m Y : ℂ) {X : ℂ} (hX : ‖X‖ < 1) :
     Summable fun p => ‖weisnerTerm m X Y p‖ := by
   have hX0 : |‖X‖| < 1 := by rwa [abs_norm]
@@ -143,9 +149,10 @@ private theorem summable_norm_weisnerTerm (m Y : ℂ) {X : ℂ} (hX : ‖X‖ < 
 
 /-! ### Weisner's generating function -/
 
-/-- **Weisner's generating function** (Miller (3.38)): for every complex `m`, `t ≠ 0` and
-`‖x t‖ < 2`, `∑_{n ∈ ℤ} J_n(x) tⁿ / Γ(m - n + 1) = (2 + x t)ᵐ E_m(x² + 2x/t)`, where
-`1 / Γ(m - n + 1)` is `0` at the poles of `Γ`. -/
+/-- *Weisner's generating function* (Miller (3.38)): for every complex {lean}`m`, $`t \ne 0` and
+$`\|x t\| < 2`,
+$`\sum_{n \in \mathbb{Z}} J_n(x) t^n / \Gamma(m - n + 1) = (2 + x t)^m E_m(x^2 + 2x/t)`, where
+$`1 / \Gamma(m - n + 1)` is $`0` at the poles of $`\Gamma`. -/
 theorem hasSum_besselJ_weisner (m x t : ℂ) (ht : t ≠ 0) (hxt : ‖x * t‖ < 2) :
     HasSum (fun n : ℤ => besselJ n x * t ^ n * (Gamma (m - n + 1))⁻¹)
       ((2 + x * t) ^ m * besselJEntire m (x ^ 2 + 2 * x / t)) := by

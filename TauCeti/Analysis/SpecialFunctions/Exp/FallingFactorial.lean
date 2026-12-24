@@ -9,11 +9,13 @@ public import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Exponential generating function of falling factorials
 
-The exponential generating function of the falling factorial of order `k` is `r ^ k * exp r`.
-Shifting the index by `k` reduces the coefficients to those of the exponential series. This
+The exponential generating function of the falling factorial of order $`k` is $`r^k \cdot \exp r`.
+Shifting the index by $`k` reduces the coefficients to those of the exponential series. This
 identity supplies the falling-factorial expansion for Dobiński's formula and the factorial
 moments of the Poisson distribution.
 -/
@@ -24,7 +26,7 @@ open Finset
 
 namespace Real
 
-/-- The exponential generating function of the falling factorial of order `k`. -/
+/-- The exponential generating function of the falling factorial of order {lean}`k`. -/
 theorem hasSum_descFactorial_mul_pow_div_factorial (r : ℝ) (k : ℕ) :
     HasSum (fun j : ℕ ↦ (j.descFactorial k : ℝ) * r ^ j / j.factorial) (r ^ k * exp r) := by
   rw [← hasSum_nat_add_iff' k, sum_eq_zero, sub_zero, exp_eq_exp_ℝ]

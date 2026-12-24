@@ -12,37 +12,42 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.Asymptotics.Lemmas
 import TauCeti.Analysis.SpecialFunctions.Pow.Sector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stretched exponential decay implies rapid power decay
 
-For positive `c` and `α`, the stretched exponential `exp (-c * t ^ α)` decays faster
-than every real power of `t` at infinity. Consequently an error bounded by this
-exponential satisfies the power-decay hypotheses in `WeakFEPair` and hence in the
-Mellin-transform construction of completed zeta and L-functions.
+For positive $`c` and $`\alpha`, the stretched exponential $`\exp (-c \cdot t^{\alpha})` decays
+faster than every real power of $`t` at infinity. Consequently an error bounded by this exponential
+satisfies the power-decay hypotheses in `WeakFEPair` and hence in the Mellin-transform construction
+of completed zeta and L-functions.
 
-The estimate is obtained from Mathlib's `isLittleO_exp_neg_mul_rpow_atTop` by the
-substitution `u = t ^ α`. No regularity of the dominated function is needed, and its
-values may lie in any type carrying a norm. In particular a power times a stretched exponential
-is summable over the natural numbers, extending Mathlib's `Real.summable_pow_mul_exp_neg_nat_mul`
-from the exponent `α = 1` to every `α > 0`.
+The estimate is obtained from Mathlib's {name}`isLittleO_exp_neg_mul_rpow_atTop` by the substitution
+$`u = t^{\alpha}`. No regularity of the dominated function is needed, and its values may lie in any
+type carrying a norm. In particular a power times a stretched exponential is summable over the
+natural numbers, extending Mathlib's {name}`Real.summable_pow_mul_exp_neg_nat_mul` from the exponent
+$`\alpha = 1` to every $`\alpha > 0`.
 
-In addition, for any function continuous on a ray `[a, ∞)` with `0 < a ∨ 0 ≤ α`, an eventual
-big-O or pointwise bound by `exp (-p * u ^ α)` at infinity upgrades to a uniform bound
-`C * exp (-p * u ^ α)` on all of `[a, ∞)`, with `C ≥ 0`. Dividing the argument by a positive
-real `N` preserves stretched-exponential asymptotic bounds `f =O[atTop] fun u ↦ exp (-c * u ^ α)`,
-rescaling the coefficient from `c` to `c / N ^ α`.
+In addition, for any function continuous on a ray $`[a, \infty)` with $`0 < a \lor 0 \le \alpha`, an
+eventual big-O or pointwise bound by $`\exp (-p \cdot u^{\alpha})` at infinity upgrades to a uniform
+bound $`C \cdot \exp (-p \cdot u^{\alpha})` on all of $`[a, \infty)`, with $`C \ge 0`. Dividing the
+argument by a positive real $`N` preserves stretched-exponential asymptotic bounds
+`f =O[atTop] fun u ↦ exp (-c * u ^ α)`, rescaling the coefficient from $`c` to $`c / N^{\alpha}`.
 
-On the complex side, for `c ≥ 0` and `|α| ≤ 1` the principal power satisfies
-`c cos (α π) ‖z‖ ^ α ≤ Re (c z ^ α)` on the whole plane, which gives the pointwise bound
-`TauCeti.norm_cexp_neg_mul_cpow_le`. In any closed sector `|α * arg z| ≤ θ` with `θ < π / 2`,
-`exp (-c z ^ α)` is little-o of every real power of `‖z‖` for any `α > 0`:
-`TauCeti.isLittleO_cexp_neg_mul_cpow_sector`. Specializing to `θ = α π` for `0 < α < 1/2`
-yields decay along `cobounded ℂ`: `TauCeti.isLittleO_cexp_neg_mul_cpow_cobounded`. At `α = 1/2`
-this whole-plane decay fails along `cobounded ℂ`, because `exp (-c z ^ (1/2))` has norm one on the
-negative real axis. The function `exp (-c z ^ α)` is holomorphic on the slit plane:
-`TauCeti.differentiableAt_cexp_neg_mul_cpow`. These estimates generalize the
-fourth-root case of the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), file
+On the complex side, for $`c \ge 0` and $`|\alpha| \le 1` the principal power satisfies
+$`c \cos (\alpha \pi) \|z\|^{\alpha} \le \operatorname{Re} (c z^{\alpha})` on the whole plane, which
+gives the pointwise bound {forward}`TauCeti.norm_cexp_neg_mul_cpow_le`. In any closed sector
+$`|\alpha \cdot \arg z| \le \theta` with $`\theta < \pi / 2`, $`\exp(-c(z)^{\alpha})` is little-o of
+every real power of $`\|z\|` for any $`\alpha > 0`:
+{forward}`TauCeti.isLittleO_cexp_neg_mul_cpow_sector`. Specializing to $`\theta = \alpha \pi` for
+$`0 < \alpha < 1/2` yields decay along $`\operatorname{cobounded}(\mathbb{C})`:
+{forward}`TauCeti.isLittleO_cexp_neg_mul_cpow_cobounded`. At $`\alpha = 1/2` this whole-plane decay
+fails along $`\operatorname{cobounded}(\mathbb{C})`, because $`\exp (-c z^{1/2})` has norm one on
+the negative real axis. The function $`\exp(-c(z)^{\alpha})` is holomorphic on the slit plane:
+{forward}`TauCeti.differentiableAt_cexp_neg_mul_cpow`. These estimates generalize the fourth-root
+case of the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`), file
 `DLMF/AsymptoticApproximations/Basics/OrderSymbols.lean`.
 -/
 
@@ -53,7 +58,7 @@ open Asymptotics Filter Real Set
 namespace TauCeti
 
 /-- A stretched exponential with positive rate and exponent is little-o of every real
-power at infinity. The power `r` may be negative. -/
+power at infinity. The power {lean}`r` may be negative. -/
 theorem isLittleO_exp_neg_mul_rpow_rpow_atTop {c α : ℝ} (hc : 0 < c) (hα : 0 < α) (r : ℝ) :
     (fun t : ℝ ↦ Real.exp (-c * t ^ α)) =o[atTop] fun t ↦ t ^ r := by
   have h := (isLittleO_exp_neg_mul_rpow_atTop hc (r / α)).comp_tendsto
@@ -63,15 +68,16 @@ theorem isLittleO_exp_neg_mul_rpow_rpow_atTop {c α : ℝ} (hc : 0 < c) (hα : 0
   simp only [Function.comp_apply, ← Real.rpow_mul ht, mul_div_cancel₀ r hα.ne']
 
 /-- Exponential decay supplies the rapid power bounds required by the Mellin principle:
-`f = O(exp (-c t^α))` implies `f = O(t^r)` for every real `r`, when `c, α > 0`. -/
+$`f = O(\exp(-c(t)^{\alpha}))` implies $`f = O(t^r)` for every real {lean}`r`, when
+$`c, \alpha > 0`. -/
 theorem isBigO_rpow_of_isBigO_exp_neg {E : Type*} [Norm E] {f : ℝ → E} {c α : ℝ}
     (hc : 0 < c) (hα : 0 < α)
     (hf : f =O[atTop] fun t ↦ Real.exp (-c * t ^ α)) (r : ℝ) :
     f =O[atTop] fun t ↦ t ^ r :=
   (hf.trans_isLittleO (isLittleO_exp_neg_mul_rpow_rpow_atTop hc hα r)).isBigO
 
-/-- A power times a stretched exponential with positive rate `c` and exponent `α` is summable over
-the natural numbers: `∑ n ^ k exp (-c n ^ α) < ∞`. -/
+/-- A power times a stretched exponential with positive rate {lean}`c` and exponent {lean}`α` is
+summable over the natural numbers: `∑ n ^ k exp (-c n ^ α) < ∞`. -/
 theorem summable_pow_mul_exp_neg_mul_rpow {c α : ℝ} (hc : 0 < c) (hα : 0 < α) (k : ℕ) :
     Summable fun n : ℕ ↦ (n : ℝ) ^ k * exp (-c * (n : ℝ) ^ α) := by
   -- `exp (-c n ^ α) = O(n ^ (-(k + 2)))`, so the terms are `O(n ^ (-2))`.
@@ -83,8 +89,8 @@ theorem summable_pow_mul_exp_neg_mul_rpow {c α : ℝ} (hc : 0 < c) (hα : 0 < �
   rw [Function.comp_apply, ← Real.rpow_natCast, ← Real.rpow_add (Nat.cast_pos.2 hn)]
   ring_nf
 
-/-- Dividing the argument by a positive real `N` preserves stretched-exponential asymptotic bounds,
-rescaling the coefficient `c` to `c / N ^ α`. -/
+/-- Dividing the argument by a positive real {lean}`N` preserves stretched-exponential asymptotic
+bounds, rescaling the coefficient {lean}`c` to $`c / N^{\alpha}`. -/
 theorem isBigO_comp_div_exp_neg_mul_rpow {E : Type*} [Norm E] {f : ℝ → E} {N c α : ℝ}
     (hN : 0 < N) (hf : f =O[atTop] fun u ↦ exp (-c * u ^ α)) :
     (fun u ↦ f (u / N)) =O[atTop] fun u ↦ exp (-(c / N ^ α) * u ^ α) := by
@@ -95,9 +101,10 @@ theorem isBigO_comp_div_exp_neg_mul_rpow {E : Type*} [Norm E] {f : ℝ → E} {N
   rw [div_rpow hu hN.le]
   ring
 
-/-- A function continuous on `[a, ∞)` with `0 < a ∨ 0 ≤ α` and an eventual bound
-`O(exp (-p u ^ α))` satisfies `‖f u‖ ≤ C exp (-p u ^ α)` for every `u ≥ a`, with `C ≥ 0`.
-The condition `0 < a ∨ 0 ≤ α` ensures continuity of `u ↦ u ^ α` on `[a, ∞)`. -/
+/-- A function continuous on $`[a, \infty)` with $`0 < a \lor 0 \le \alpha` and an eventual bound
+$`O(\exp(-p(u)^{\alpha}))` satisfies $`\|f u\| \le C \exp (-p u^{\alpha})` for every $`u \ge a`,
+with $`C \ge 0`. The condition $`0 < a \lor 0 \le \alpha` ensures continuity of
+$`u \mapsto u^{\alpha}` on $`[a, \infty)`. -/
 theorem exists_norm_le_mul_exp_neg_mul_rpow_Ici_of_isBigO {F : Type*} [SeminormedAddGroup F]
     {f : ℝ → F} {a p α : ℝ} (ha : 0 < a ∨ 0 ≤ α) (hf : ContinuousOn f (Ici a))
     (h : f =O[atTop] fun u ↦ exp (-p * u ^ α)) :
@@ -112,8 +119,8 @@ theorem exists_norm_le_mul_exp_neg_mul_rpow_Ici_of_isBigO {F : Type*} [Seminorme
   rw [Real.norm_eq_abs, abs_of_pos (exp_pos _)] at hCu
   exact hCu.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (exp_pos _).le)
 
-/-- Promotes an eventual pointwise stretched-exponential bound at `∞` on a function continuous on
-`[a, ∞)` (with `0 < a ∨ 0 ≤ α`) to a uniform bound on all of `[a, ∞)`. -/
+/-- Promotes an eventual pointwise stretched-exponential bound at $`\infty` on a function continuous
+on $`[a, \infty)` (with $`0 < a \lor 0 \le \alpha`) to a uniform bound on all of $`[a, \infty)`. -/
 theorem exists_norm_le_mul_exp_neg_mul_rpow_Ici_of_eventually {F : Type*} [SeminormedAddGroup F]
     {f : ℝ → F} {a C₀ p α : ℝ} (ha : 0 < a ∨ 0 ≤ α) (hf : ContinuousOn f (Ici a))
     (h : ∀ᶠ u in atTop, ‖f u‖ ≤ C₀ * exp (-p * u ^ α)) :
@@ -126,8 +133,8 @@ section Cpow
 
 open Complex Bornology
 
-/-- For `c ≥ 0` and `|α| ≤ 1`, the principal power gives the pointwise bound
-`‖exp (-c z ^ α)‖ ≤ exp (-(c cos (α π)) ‖z‖ ^ α)` on the whole plane. -/
+/-- For $`c \ge 0` and $`|\alpha| \le 1`, the principal power gives the pointwise bound
+$`\|\exp (-c z^{\alpha})\| \le \exp (-(c \cos (\alpha \pi)) \|z\|^{\alpha})` on the whole plane. -/
 theorem norm_cexp_neg_mul_cpow_le {c α : ℝ} (hc : 0 ≤ c) (hα : |α| ≤ 1) (z : ℂ) :
     ‖cexp (-(c * z ^ (α : ℂ)))‖ ≤ Real.exp (-(c * Real.cos (α * π)) * ‖z‖ ^ α) := by
   simp only [Complex.norm_exp, neg_re, re_ofReal_mul]
@@ -136,8 +143,8 @@ theorem norm_cexp_neg_mul_cpow_le {c α : ℝ} (hc : 0 ≤ c) (hα : |α| ≤ 1)
   rw [neg_mul, mul_assoc]
   exact neg_le_neg h
 
-/-- For `c > 0`, `α > 0`, and `θ < π / 2`, the function `exp (-c z ^ α)` is little-o of every
-real power of `‖z‖` along `cobounded ℂ ⊓ 𝓟 {z : ℂ | |α * z.arg| ≤ θ}`. -/
+/-- For $`c > 0`, $`\alpha > 0`, and $`\theta < \pi / 2`, the function $`\exp(-c(z)^{\alpha})` is
+little-o of every real power of $`\|z\|` along {lean}`cobounded ℂ ⊓ 𝓟 {z : ℂ | |α * z.arg| ≤ θ}`. -/
 theorem isLittleO_cexp_neg_mul_cpow_sector {c α θ : ℝ} (hc : 0 < c) (hα : 0 < α)
     (hθ : θ < π / 2) (r : ℝ) :
     (fun z : ℂ => cexp (-(c * z ^ (α : ℂ)))) =o[
@@ -168,8 +175,8 @@ theorem isLittleO_cexp_neg_mul_cpow_sector {c α θ : ℝ} (hc : 0 < c) (hα : 0
     rw [hemp, principal_empty, inf_bot_eq]
     exact isLittleO_bot _ _
 
-/-- For `c > 0` and `0 < α < 1/2`, the function `exp (-c z ^ α)` is little-o of every real power
-of `‖z‖` along `cobounded ℂ`. -/
+/-- For $`c > 0` and $`0 < \alpha < 1/2`, the function $`\exp(-c(z)^{\alpha})` is little-o of every
+real power of $`\|z\|` along {lean}`cobounded ℂ`. -/
 theorem isLittleO_cexp_neg_mul_cpow_cobounded {c α : ℝ} (hc : 0 < c) (hα : 0 < α)
     (hα2 : α < 1 / 2) (r : ℝ) :
     (fun z : ℂ => cexp (-(c * z ^ (α : ℂ)))) =o[cobounded ℂ] fun z => ‖z‖ ^ r := by
@@ -178,8 +185,8 @@ theorem isLittleO_cexp_neg_mul_cpow_cobounded {c α : ℝ} (hc : 0 < c) (hα : 0
   rw [abs_mul, abs_of_pos hα]
   exact mul_le_mul_of_nonneg_left (abs_arg_le_pi z) hα.le
 
-/-- The damping exponential `exp (-b z ^ α)` is holomorphic on the slit plane, for all complex
-`b` and `α`. -/
+/-- The damping exponential $`\exp(-b(z)^{\alpha})` is holomorphic on the slit plane, for all
+complex {lean}`b` and {lean}`α`. -/
 theorem differentiableAt_cexp_neg_mul_cpow (b α : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     DifferentiableAt ℂ (fun w : ℂ => cexp (-(b * w ^ α))) z :=
   ((differentiableAt_id.cpow_const hz).const_mul _).neg.cexp

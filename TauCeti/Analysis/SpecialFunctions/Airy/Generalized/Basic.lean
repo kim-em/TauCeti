@@ -9,47 +9,56 @@ public import TauCeti.Analysis.SpecialFunctions.Airy.Basic
 import TauCeti.Analysis.Calculus.Deriv.Second
 import TauCeti.Analysis.Complex.Sqrt
 import TauCeti.Analysis.ODE.Wronskian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generalized Airy functions: the equation, the values at the origin and the Wronskian
 
-Swanson and Headley's generalized Airy functions `A_n` and `B_n` are the entire solutions of
-`w′′ = zⁿ w` given, with `p = 1/(n + 2)` and Mathlib's regularized series
-`𝐅(b; x) = ₀F₁(; b; x)/Γ(b)`, by
-`A_n(z) = p^{1−p} 𝐅(1 − p; p² z^{n+2}) − p^{1+p} z 𝐅(1 + p; p² z^{n+2})` and
-`B_n(z) = p^{1/2} (p^{−p} 𝐅(1 − p; p² z^{n+2}) + p^{p} z 𝐅(1 + p; p² z^{n+2}))`.
-At `n = 1` they are Airy's `Ai` and `Bi`.
+Swanson and Headley's generalized Airy functions $`A_n` and $`B_n` are the entire solutions of
+$`w'' = z^n w` given, with $`p = 1/(n + 2)` and Mathlib's regularized series
+$`\mathbf{F}(b; x) = {}_0F_1(; b; x)/\Gamma(b)`, by
+$`A_n(z) = p^{1-p} \mathbf{F}(1 - p; p^2 z^{n+2}) - p^{1+p} z \mathbf{F}(1 + p; p^2 z^{n+2})` and
+$`B_n(z) = p^{1/2} (p^{-p} \mathbf{F}(1 - p; p^2 z^{n+2}) + p^{p} z \mathbf{F}(1 + p; p^2 z^{n+2}))`.
+At $`n = 1` they are Airy's $`\operatorname{Ai}` and $`\operatorname{Bi}`.
 
 ## Main definitions
 
-* `TauCeti.generalizedAiryOrder`: the order `p = 1/(n + 2)` (DLMF 9.13.3).
-* `TauCeti.generalizedAiryA`, `TauCeti.generalizedAiryB`: `A_n` and `B_n`.
+* {forward}`TauCeti.generalizedAiryOrder`: the order $`p = 1/(n + 2)` (DLMF 9.13.3).
+* {forward}`TauCeti.generalizedAiryA`, {forward}`TauCeti.generalizedAiryB`: $`A_n` and $`B_n`.
 
 ## Main results
 
-* `TauCeti.differentiable_generalizedAiryA`, `TauCeti.differentiable_generalizedAiryB`: `A_n`
-  and `B_n` are entire.
-* `TauCeti.generalizedAiryA_ode`, `TauCeti.generalizedAiryB_ode`: `w′′ = zⁿ w` (DLMF 9.13.1).
-* `TauCeti.generalizedAiry_ode_comp_mul_left`: rotation symmetry for any solution.
-* `TauCeti.generalizedAiryA_zero`, `TauCeti.generalizedAiryB_zero`,
-  `TauCeti.deriv_generalizedAiryA_zero`, `TauCeti.deriv_generalizedAiryB_zero`,
-  `TauCeti.generalizedAiryA_zero_eq_cpow_mul_generalizedAiryB_zero`,
-  `TauCeti.neg_deriv_generalizedAiryA_zero_eq_cpow_mul_deriv_generalizedAiryB_zero`: the values
-  and first derivatives at the origin (DLMF 9.13.5).
-* `TauCeti.generalizedAiry_wronskian`: `𝒲{A_n, B_n} = (2/π) p^{1/2} sin(pπ)` (DLMF 9.13.8).
-* `TauCeti.generalizedAiryA_one`, `TauCeti.generalizedAiryB_one`: `A₁ = Ai` and `B₁ = Bi`.
+* {forward}`TauCeti.differentiable_generalizedAiryA`,
+  {forward}`TauCeti.differentiable_generalizedAiryB`: $`A_n` and $`B_n` are entire.
+* {forward}`TauCeti.generalizedAiryA_ode`, {forward}`TauCeti.generalizedAiryB_ode`: $`w'' = z^n w`
+  (DLMF 9.13.1).
+* {forward}`TauCeti.generalizedAiry_ode_comp_mul_left`: rotation symmetry for any solution.
+* {forward}`TauCeti.generalizedAiryA_zero`, {forward}`TauCeti.generalizedAiryB_zero`,
+  {forward}`TauCeti.deriv_generalizedAiryA_zero`, {forward}`TauCeti.deriv_generalizedAiryB_zero`,
+  {forward}`TauCeti.generalizedAiryA_zero_eq_cpow_mul_generalizedAiryB_zero`,
+  {forward}`TauCeti.neg_deriv_generalizedAiryA_zero_eq_cpow_mul_deriv_generalizedAiryB_zero`: the
+  values and first derivatives at the origin (DLMF 9.13.5).
+* {forward}`TauCeti.generalizedAiry_wronskian`:
+  $`\mathcal{W}\{A_n, B_n\} = (2/\pi) p^{1/2} \sin(p\pi)` (DLMF 9.13.8).
+* {forward}`TauCeti.generalizedAiryA_one`, {forward}`TauCeti.generalizedAiryB_one`:
+  $`A_1 = \operatorname{Ai}` and $`B_1 = \operatorname{Bi}`.
 
-All results hold for every `n : ℕ`, including `n = 0`, where `w′′ = w`.
+All results hold for every $`n : \mathbb{N}`, including $`n = 0`, where $`w'' = w`.
 
 ## References
 
-* C. A. Swanson and V. B. Headley, *An extension of Airy's equation*, SIAM J. Appl. Math. 15
+* C. A. Swanson and V. B. Headley, _An extension of Airy's equation_, SIAM J. Appl. Math. 15
   (1967), 1400–1412.
-* NIST Digital Library of Mathematical Functions, §9.13(i), <https://dlmf.nist.gov/9.13>.
-* B. Braams, `lean-DLMF`, file `DLMF/Airy/Generalized/Properties.lean`,
-  <https://github.com/bjbraams/lean-DLMF>: the proofs here are adapted from
-  `isGeneralizedAirySolution_F`, `isGeneralizedAirySolution_G`, `generalizedAiry_initial_values`,
-  `generalizedAiry_wronskian`, `generalizedAiryA_one` and `generalizedAiryB_one` there.
+* NIST Digital Library of Mathematical Functions, §9.13(i), {url}`https://dlmf.nist.gov/9.13`.
+* B. Braams, [bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF), file
+  DLMF/Airy/Generalized/Properties.lean, {url}`https://github.com/bjbraams/lean-DLMF`: the proofs
+  here are adapted from the source's lemma that F solves the equation, the source's lemma that G
+  solves the equation, the source's initial-values lemma,
+  {forward (full := TauCeti.generalizedAiry_wronskian)}`generalizedAiry_wronskian`,
+  {forward (full := TauCeti.generalizedAiryA_one)}`generalizedAiryA_one` and
+  {forward (full := TauCeti.generalizedAiryB_one)}`generalizedAiryB_one` there.
 -/
 
 public section
@@ -61,45 +70,45 @@ open scoped Real
 
 namespace TauCeti
 
-/-- The order `p = 1/(n + 2)` of the generalized Airy functions (DLMF 9.13.3). -/
+/-- The order $`p = 1/(n + 2)` of the generalized Airy functions (DLMF 9.13.3). -/
 def generalizedAiryOrder (n : ℕ) : ℝ := 1 / (n + 2)
 
-/-- The defining formula of `generalizedAiryOrder`. -/
+/-- The defining formula of {name}`generalizedAiryOrder`. -/
 theorem generalizedAiryOrder_def (n : ℕ) : generalizedAiryOrder n = 1 / (n + 2) := (rfl)
 
-/-- The order `p = 1/(n + 2)` is positive. -/
+/-- The order $`p = 1/(n + 2)` is positive. -/
 theorem generalizedAiryOrder_pos (n : ℕ) : 0 < generalizedAiryOrder n := by
   rw [generalizedAiryOrder_def]
   positivity
 
-/-- The order `p = 1/(n + 2)` is less than `1`. -/
+/-- The order $`p = 1/(n + 2)` is less than $`1`. -/
 theorem generalizedAiryOrder_lt_one (n : ℕ) : generalizedAiryOrder n < 1 := by
   rw [generalizedAiryOrder_def, div_lt_one (by positivity)]
   linarith [n.cast_nonneg (α := ℝ)]
 
-/-- At `n = 1` the order is `1/3`. -/
+/-- At $`n = 1` the order is $`1/3`. -/
 @[simp]
 theorem generalizedAiryOrder_one : generalizedAiryOrder 1 = 3⁻¹ := by
   rw [generalizedAiryOrder_def]
   norm_num
 
 /-- Swanson and Headley's generalized Airy function
-`A_n(z) = p^{1−p} 𝐅(1 − p; p² z^{n+2}) − p^{1+p} z 𝐅(1 + p; p² z^{n+2})`, with `p = 1/(n + 2)`
-and principal complex powers of `p > 0` (DLMF 9.13.4). -/
+$`A_n(z) = p^{1-p} \mathbf{F}(1 - p; p^2 z^{n+2}) - p^{1+p} z \mathbf{F}(1 + p; p^2 z^{n+2})`, with
+$`p = 1/(n + 2)` and principal complex powers of $`p > 0` (DLMF 9.13.4). -/
 def generalizedAiryA (n : ℕ) (z : ℂ) : ℂ :=
   let p : ℂ := generalizedAiryOrder n
   p ^ (1 - p) * regularizedHGFun 0 {1 - p} (p ^ 2 * z ^ (n + 2)) -
     p ^ (1 + p) * z * regularizedHGFun 0 {1 + p} (p ^ 2 * z ^ (n + 2))
 
 /-- Swanson and Headley's generalized Airy function
-`B_n(z) = p^{1/2} (p^{−p} 𝐅(1 − p; p² z^{n+2}) + p^{p} z 𝐅(1 + p; p² z^{n+2}))`, with
-`p = 1/(n + 2)` and principal complex powers of `p > 0` (DLMF 9.13.4). -/
+$`B_n(z) = p^{1/2} (p^{-p} \mathbf{F}(1 - p; p^2 z^{n+2}) + p^{p} z \mathbf{F}(1 + p; p^2 z^{n+2}))`,
+with $`p = 1/(n + 2)` and principal complex powers of $`p > 0` (DLMF 9.13.4). -/
 def generalizedAiryB (n : ℕ) (z : ℂ) : ℂ :=
   let p : ℂ := generalizedAiryOrder n
   p ^ (1 / 2 : ℂ) * (p ^ (-p) * regularizedHGFun 0 {1 - p} (p ^ 2 * z ^ (n + 2)) +
     p ^ p * z * regularizedHGFun 0 {1 + p} (p ^ 2 * z ^ (n + 2)))
 
-/-- The defining series formula of `generalizedAiryA`. -/
+/-- The defining series formula of {name}`generalizedAiryA`. -/
 theorem generalizedAiryA_def (n : ℕ) (z : ℂ) :
     generalizedAiryA n z =
       (generalizedAiryOrder n : ℂ) ^ (1 - (generalizedAiryOrder n : ℂ)) *
@@ -109,7 +118,7 @@ theorem generalizedAiryA_def (n : ℕ) (z : ℂ) :
           regularizedHGFun 0 {1 + (generalizedAiryOrder n : ℂ)}
             ((generalizedAiryOrder n : ℂ) ^ 2 * z ^ (n + 2)) := (rfl)
 
-/-- The defining series formula of `generalizedAiryB`. -/
+/-- The defining series formula of {name}`generalizedAiryB`. -/
 theorem generalizedAiryB_def (n : ℕ) (z : ℂ) :
     generalizedAiryB n z =
       (generalizedAiryOrder n : ℂ) ^ (1 / 2 : ℂ) *
@@ -120,22 +129,22 @@ theorem generalizedAiryB_def (n : ℕ) (z : ℂ) :
             regularizedHGFun 0 {1 + (generalizedAiryOrder n : ℂ)}
               ((generalizedAiryOrder n : ℂ) ^ 2 * z ^ (n + 2))) := (rfl)
 
-/-- `p (n + 2) = 1` for the real order `p`. -/
+/-- $`p(n + 2) = 1` for the real order $`p`. -/
 theorem generalizedAiryOrder_mul (n : ℕ) :
     generalizedAiryOrder n * ((n : ℝ) + 2) = 1 := by
   rw [generalizedAiryOrder_def]
   exact one_div_mul_cancel (by positivity)
 
-/-- `p (n + 2) = 1` for the complex order `p`. -/
+/-- $`p(n + 2) = 1` for the complex order $`p`. -/
 theorem ofReal_generalizedAiryOrder_mul (n : ℕ) :
     (generalizedAiryOrder n : ℂ) * ((n : ℂ) + 2) = 1 := by
   exact_mod_cast generalizedAiryOrder_mul n
 
-/-- The complex order `p` is nonzero. -/
+/-- The complex order $`p` is nonzero. -/
 private theorem generalizedAiryOrder_ne_zero (n : ℕ) : (generalizedAiryOrder n : ℂ) ≠ 0 :=
   ofReal_ne_zero.2 (generalizedAiryOrder_pos n).ne'
 
-/-- The chain rule for `z ↦ 𝐅(b; p² z^{n+2})` when `p (n + 2) = 1`. -/
+/-- The chain rule for $`z \mapsto \mathbf{F}(b; p^2 z^{n+2})` when $`p(n + 2) = 1`. -/
 private theorem hasDerivAt_regularizedHGFun_sq_mul_pow {n : ℕ} {p : ℂ} (hp : p * (n + 2) = 1)
     {b c : ℂ} (hc : b + 1 = c) (z : ℂ) :
     HasDerivAt (fun z : ℂ => regularizedHGFun 0 {b} (p ^ 2 * z ^ (n + 2)))
@@ -147,9 +156,10 @@ private theorem hasDerivAt_regularizedHGFun_sq_mul_pow {n : ℕ} {p : ℂ} (hp :
   linear_combination
     (p * z ^ (n + 1) * regularizedHGFun 0 {b + 1} (p ^ 2 * z ^ (n + 2))) * hp
 
-/-- For `p (n + 2) = 1`, the combination `a 𝐅(1 − p; p² z^{n+2}) + b z 𝐅(1 + p; p² z^{n+2})` has
-the derivative `a p z^{n+1} 𝐅(2 − p; ·) + b (𝐅(1 + p; ·) + p z^{n+2} 𝐅(2 + p; ·))`, and this
-derivative has derivative `zⁿ` times the combination. -/
+/-- For $`p(n + 2) = 1`, the combination
+$`a \mathbf{F}(1 - p; p^2 z^{n+2}) + b z \mathbf{F}(1 + p; p^2 z^{n+2})` has the derivative
+$`a p z^{n+1} \mathbf{F}(2 - p; \cdot) + b (\mathbf{F}(1 + p; \cdot) + p z^{n+2} \mathbf{F}(2 + p; \cdot))`,
+and this derivative has derivative $`z^n` times the combination. -/
 private theorem hasDerivAt_generalizedAiry_combination {n : ℕ} {p : ℂ} (hp : p * (n + 2) = 1)
     (a b z : ℂ) :
     HasDerivAt (fun z : ℂ => a * regularizedHGFun 0 {1 - p} (p ^ 2 * z ^ (n + 2)) +
@@ -181,8 +191,8 @@ private theorem hasDerivAt_generalizedAiry_combination {n : ℕ} {p : ℂ} (hp :
       (z ^ n * (a * regularizedHGFun 0 {2 - p} (p ^ 2 * z ^ (n + 2)) +
         b * z * regularizedHGFun 0 {2 + p} (p ^ 2 * z ^ (n + 2)))) * hp
 
-/-- An entire function equal to a combination as in `hasDerivAt_generalizedAiry_combination` has
-the derivative given there, and that derivative has derivative `zⁿ f(z)`. -/
+/-- An entire function equal to a combination as in {name}`hasDerivAt_generalizedAiry_combination`
+has the derivative given there, and that derivative has derivative $`z^n f(z)`. -/
 private theorem deriv_eq_and_hasDerivAt_deriv_of_eq_combination {n : ℕ} {f : ℂ → ℂ}
     {a b : ℂ} (hf : f = fun z : ℂ =>
       a * regularizedHGFun 0 {1 - (generalizedAiryOrder n : ℂ)}
@@ -205,7 +215,7 @@ private theorem deriv_eq_and_hasDerivAt_deriv_of_eq_combination {n : ℕ} {f : �
   rw [funext fun z => (h z).1.deriv]
   exact (h z).2
 
-/-- `A_n` as a combination of the two fundamental solutions. -/
+/-- $`A_n` as a combination of the two fundamental solutions. -/
 private theorem generalizedAiryA_eq_combination (n : ℕ) :
     generalizedAiryA n = fun z : ℂ =>
       (generalizedAiryOrder n : ℂ) ^ (1 - (generalizedAiryOrder n : ℂ)) *
@@ -218,7 +228,7 @@ private theorem generalizedAiryA_eq_combination (n : ℕ) :
   rw [generalizedAiryA_def]
   ring
 
-/-- `B_n` as a combination of the two fundamental solutions. -/
+/-- $`B_n` as a combination of the two fundamental solutions. -/
 private theorem generalizedAiryB_eq_combination (n : ℕ) :
     generalizedAiryB n = fun z : ℂ =>
       (generalizedAiryOrder n : ℂ) ^ (1 / 2 : ℂ) *
@@ -233,38 +243,38 @@ private theorem generalizedAiryB_eq_combination (n : ℕ) :
   rw [generalizedAiryB_def]
   ring
 
-/-- `A_n` is entire. -/
+/-- $`A_n` is entire. -/
 theorem differentiable_generalizedAiryA (n : ℕ) : Differentiable ℂ (generalizedAiryA n) :=
   (deriv_eq_and_hasDerivAt_deriv_of_eq_combination (generalizedAiryA_eq_combination n)).1
 
-/-- `B_n` is entire. -/
+/-- $`B_n` is entire. -/
 theorem differentiable_generalizedAiryB (n : ℕ) : Differentiable ℂ (generalizedAiryB n) :=
   (deriv_eq_and_hasDerivAt_deriv_of_eq_combination (generalizedAiryB_eq_combination n)).1
 
-/-- The derivative `A_n′` has derivative `zⁿ A_n(z)` (DLMF 9.13.1). -/
+/-- The derivative $`A_n'` has derivative $`z^n A_n(z)` (DLMF 9.13.1). -/
 theorem hasDerivAt_deriv_generalizedAiryA (n : ℕ) (z : ℂ) :
     HasDerivAt (deriv (generalizedAiryA n)) (z ^ n * generalizedAiryA n z) z :=
   (deriv_eq_and_hasDerivAt_deriv_of_eq_combination (generalizedAiryA_eq_combination n)).2.2 z
 
-/-- The derivative `B_n′` has derivative `zⁿ B_n(z)` (DLMF 9.13.1). -/
+/-- The derivative $`B_n'` has derivative $`z^n B_n(z)` (DLMF 9.13.1). -/
 theorem hasDerivAt_deriv_generalizedAiryB (n : ℕ) (z : ℂ) :
     HasDerivAt (deriv (generalizedAiryB n)) (z ^ n * generalizedAiryB n z) z :=
   (deriv_eq_and_hasDerivAt_deriv_of_eq_combination (generalizedAiryB_eq_combination n)).2.2 z
 
-/-- **The generalized Airy equation** `A_n′′ = zⁿ A_n` (DLMF 9.13.1). -/
+/-- *The generalized Airy equation* $`A_n'' = z^n A_n` (DLMF 9.13.1). -/
 theorem generalizedAiryA_ode (n : ℕ) (z : ℂ) :
     deriv^[2] (generalizedAiryA n) z = z ^ n * generalizedAiryA n z := by
   rw [Function.iterate_succ_apply', Function.iterate_one]
   exact (hasDerivAt_deriv_generalizedAiryA n z).deriv
 
-/-- **The generalized Airy equation** `B_n′′ = zⁿ B_n` (DLMF 9.13.1). -/
+/-- *The generalized Airy equation* $`B_n'' = z^n B_n` (DLMF 9.13.1). -/
 theorem generalizedAiryB_ode (n : ℕ) (z : ℂ) :
     deriv^[2] (generalizedAiryB n) z = z ^ n * generalizedAiryB n z := by
   rw [Function.iterate_succ_apply', Function.iterate_one]
   exact (hasDerivAt_deriv_generalizedAiryB n z).deriv
 
-/-- **Rotation symmetry** of the generalized Airy equation: if `w′′ = zⁿ w` and
-`ε^{n+2} = 1`, then `z ↦ w(εz)` solves the same equation. -/
+/-- *Rotation symmetry* of the generalized Airy equation: if $`w'' = z^n w` and
+$`\varepsilon^{n+2} = 1`, then $`z \mapsto w(\varepsilon z)` solves the same equation. -/
 theorem generalizedAiry_ode_comp_mul_left {n : ℕ} {w : ℂ → ℂ}
     (hode : ∀ z, deriv^[2] w z = z ^ n * w z) {ε : ℂ} (hε : ε ^ (n + 2) = 1) (z : ℂ) :
     deriv^[2] (fun z => w (ε * z)) z = z ^ n * w (ε * z) := by
@@ -272,14 +282,14 @@ theorem generalizedAiry_ode_comp_mul_left {n : ℕ} {w : ℂ → ℂ}
   rw [iteratedDeriv_eq_iterate, hode, mul_pow]
   linear_combination z ^ n * w (ε * z) * hε
 
-/-- DLMF 9.13.5: `A_n(0) = p^{1−p}/Γ(1 − p)`. -/
+/-- DLMF 9.13.5: $`A_n(0) = p^{1-p}/\Gamma(1 - p)`. -/
 @[simp]
 theorem generalizedAiryA_zero (n : ℕ) :
     generalizedAiryA n 0 = (generalizedAiryOrder n : ℂ) ^ (1 - (generalizedAiryOrder n : ℂ)) /
       Gamma (1 - (generalizedAiryOrder n : ℂ)) := by
   simp [generalizedAiryA_def, div_eq_mul_inv]
 
-/-- DLMF 9.13.5: `B_n(0) = p^{1/2 − p}/Γ(1 − p)`. -/
+/-- DLMF 9.13.5: $`B_n(0) = p^{1/2 - p}/\Gamma(1 - p)`. -/
 @[simp]
 theorem generalizedAiryB_zero (n : ℕ) :
     generalizedAiryB n 0 = (generalizedAiryOrder n : ℂ) ^ (2⁻¹ - (generalizedAiryOrder n : ℂ)) /
@@ -287,7 +297,7 @@ theorem generalizedAiryB_zero (n : ℕ) :
   rw [sub_eq_add_neg, cpow_add _ _ (generalizedAiryOrder_ne_zero n)]
   simp [generalizedAiryB_def, div_eq_mul_inv, mul_assoc]
 
-/-- DLMF 9.13.5: `A_n′(0) = −p^p/Γ(p)`. -/
+/-- DLMF 9.13.5: $`A_n'(0) = -p^p/\Gamma(p)`. -/
 @[simp]
 theorem deriv_generalizedAiryA_zero (n : ℕ) :
     deriv (generalizedAiryA n) 0 =
@@ -303,7 +313,7 @@ theorem deriv_generalizedAiryA_zero (n : ℕ) :
     (generalizedAiryA_eq_combination n)).2.1 0, key]
   simp
 
-/-- DLMF 9.13.5: `B_n′(0) = p^{p − 1/2}/Γ(p)`. -/
+/-- DLMF 9.13.5: $`B_n'(0) = p^{p - 1/2}/\Gamma(p)`. -/
 @[simp]
 theorem deriv_generalizedAiryB_zero (n : ℕ) :
     deriv (generalizedAiryB n) 0 =
@@ -321,14 +331,14 @@ theorem deriv_generalizedAiryB_zero (n : ℕ) :
     (generalizedAiryB_eq_combination n)).2.1 0, key]
   simp
 
-/-- DLMF 9.13.5: `A_n(0) = p^{1/2} B_n(0)`. -/
+/-- DLMF 9.13.5: $`A_n(0) = p^{1/2} B_n(0)`. -/
 theorem generalizedAiryA_zero_eq_cpow_mul_generalizedAiryB_zero (n : ℕ) :
     generalizedAiryA n 0 = (generalizedAiryOrder n : ℂ) ^ (1 / 2 : ℂ) * generalizedAiryB n 0 := by
   rw [generalizedAiryA_zero, generalizedAiryB_zero, ← mul_div_assoc,
     ← cpow_add _ _ (generalizedAiryOrder_ne_zero n)]
   ring_nf
 
-/-- DLMF 9.13.5: `−A_n′(0) = p^{1/2} B_n′(0)`. -/
+/-- DLMF 9.13.5: $`-A_n'(0) = p^{1/2} B_n'(0)`. -/
 theorem neg_deriv_generalizedAiryA_zero_eq_cpow_mul_deriv_generalizedAiryB_zero (n : ℕ) :
     -deriv (generalizedAiryA n) 0 =
       (generalizedAiryOrder n : ℂ) ^ (1 / 2 : ℂ) * deriv (generalizedAiryB n) 0 := by
@@ -336,8 +346,8 @@ theorem neg_deriv_generalizedAiryA_zero_eq_cpow_mul_deriv_generalizedAiryB_zero 
     ← cpow_add _ _ (generalizedAiryOrder_ne_zero n)]
   ring_nf
 
-/-- The Wronskian of `A_n` and `B_n` at the origin, from the values there and the reflection
-formula `Γ(p) Γ(1 − p) sin(pπ) = π`. -/
+/-- The Wronskian of $`A_n` and $`B_n` at the origin, from the values there and the reflection
+formula $`\Gamma(p) \Gamma(1 - p) \sin(p\pi) = \pi`. -/
 private theorem generalizedAiry_wronskian_zero (n : ℕ) :
     generalizedAiryA n 0 * deriv (generalizedAiryB n) 0 -
         generalizedAiryB n 0 * deriv (generalizedAiryA n) 0 =
@@ -375,7 +385,7 @@ private theorem generalizedAiry_wronskian_zero (n : ℕ) :
         field_simp
         linear_combination (-2 * (p : ℂ) ^ (1 / 2 : ℂ)) * hrefl
 
-/-- **The Wronskian** `𝒲{A_n, B_n} = (2/π) p^{1/2} sin(pπ)` (DLMF 9.13.8). -/
+/-- *The Wronskian* $`\mathcal{W}\{A_n, B_n\} = (2/\pi) p^{1/2} \sin(p\pi)` (DLMF 9.13.8). -/
 theorem generalizedAiry_wronskian (n : ℕ) (z : ℂ) :
     generalizedAiryA n z * deriv (generalizedAiryB n) z -
         deriv (generalizedAiryA n) z * generalizedAiryB n z =
@@ -387,19 +397,22 @@ theorem generalizedAiry_wronskian (n : ℕ) (z : ℂ) :
     (fun t _ => hasDerivAt_deriv_generalizedAiryA n t) (Set.mem_univ z) (Set.mem_univ 0)
   linear_combination h + generalizedAiry_wronskian_zero n
 
-/-- The powers of the order `p = 1/3` of `A₁` and `B₁` are powers of `3`: `(1/3)^a = 3^(−a)`. -/
+/-- The powers of the order $`p = 1/3` of $`A_1` and $`B_1` are powers of $`3`: $`(1/3)^a = 3^{-a}`.
+-/
 private theorem ofReal_inv_three_cpow (a : ℂ) :
     ((3⁻¹ : ℝ) : ℂ) ^ a = (3 : ℂ) ^ (-a) := by
   have h3 : arg 3 ≠ π := by simpa using Real.pi_ne_zero.symm
   rw [ofReal_inv, ofReal_ofNat, inv_cpow _ _ h3, ← cpow_neg]
 
-/-- The parameters and the argument of the series in `A₁` and `B₁` are those of `Ai` and `Bi`. -/
+/-- The parameters and the argument of the series in $`A_1` and $`B_1` are those of
+$`\operatorname{Ai}` and $`\operatorname{Bi}`.
+-/
 private theorem generalizedAiry_one_args (z : ℂ) :
     1 - ((3⁻¹ : ℝ) : ℂ) = 2 / 3 ∧ 1 + ((3⁻¹ : ℝ) : ℂ) = 4 / 3 ∧
       ((3⁻¹ : ℝ) : ℂ) ^ 2 * z ^ (1 + 2) = z ^ 3 / 9 := by
   refine ⟨?_, ?_, ?_⟩ <;> push_cast <;> ring
 
-/-- At `n = 1`, `A₁ = Ai`. -/
+/-- At $`n = 1`, $`A_1 = \operatorname{Ai}`. -/
 @[simp]
 theorem generalizedAiryA_one : generalizedAiryA 1 = airyAi := by
   funext z
@@ -407,7 +420,7 @@ theorem generalizedAiryA_one : generalizedAiryA 1 = airyAi := by
   rw [generalizedAiryA_def, airyAi_def, generalizedAiryOrder_one, hb, hc, hx,
     ofReal_inv_three_cpow, ofReal_inv_three_cpow, neg_div, neg_div]
 
-/-- At `n = 1`, `B₁ = Bi`. -/
+/-- At $`n = 1`, $`B_1 = \operatorname{Bi}`. -/
 @[simp]
 theorem generalizedAiryB_one : generalizedAiryB 1 = airyBi := by
   funext z
