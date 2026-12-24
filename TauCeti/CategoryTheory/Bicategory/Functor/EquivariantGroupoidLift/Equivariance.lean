@@ -7,26 +7,31 @@ module
 
 public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.Normalized
 
+set_option doc.verso true
+
 /-!
 # Equivariance of the normalized transport return comparison
 
-Reconstructing a lift from normalized transport inserts identity action functors and chosen
-inverse fiber comparisons. The canonical natural isomorphism `toLiftTransportIso` removes
-these choices. This file proves that it also intertwines the commuting isomorphisms with the
-prescribed actions. Thus its forward and inverse natural transformations are equivariant,
-and the mixed square is an equality of actual natural isomorphisms between functors on the
-prescribed fibers.
+Reconstructing a lift from normalized transport inserts identity action functors and chosen inverse
+fiber comparisons. The canonical natural isomorphism
+{name (full := TauCeti.EquivariantGroupoidLift.NormalizedTransport.toLiftTransportIso)}`toLiftTransportIso`
+removes these choices. This file proves that it also intertwines the commuting isomorphisms with the
+prescribed actions. Thus its forward and inverse natural transformations are equivariant, and the
+mixed square is an equality of actual natural isomorphisms between functors on the prescribed
+fibers.
 
 The proof uses the normalized reconstruction and characteristic equations from
-`EquivariantGroupoidLift.Normalized`, the two factorizations defining
-`EquivariantGroupoidLift.jointActCommIso`, and the mate equation
-`EquivariantGroupoidLift.functor_map_actInverseIso_hom_app_comp` for inverse fiber comparisons.
-This supplies the action compatibility of the return comparison; it does not construct a
-biequivalence of the bicategories of lift packages and normalized data.
+{module}`TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.Normalized`, the two
+factorizations defining
+{name (full := TauCeti.EquivariantGroupoidLift.jointActCommIso)}`EquivariantGroupoidLift.jointActCommIso`,
+and the mate equation
+{name (full := TauCeti.EquivariantGroupoidLift.functor_map_actInverseIso_hom_app_comp)}`EquivariantGroupoidLift.functor_map_actInverseIso_hom_app_comp`
+for inverse fiber comparisons. This supplies the action compatibility of the return comparison; it
+does not construct a biequivalence of the bicategories of lift packages and normalized data.
 
 ## References
 
-* Niles Johnson and Donald Yau, *2-Dimensional Categories*, arXiv:2002.06055, Chapter 4:
+* Niles Johnson and Donald Yau, _2-Dimensional Categories_, arXiv:2002.06055, Chapter 4:
   strong transformations and their naturality isomorphisms.
 -/
 
@@ -120,7 +125,7 @@ private lemma jointActCommIso_hom_app_comp_return {p q : Γ} (g : p ⟶ q)
 
 /-- The inverse comparison of the action on a fiber, followed by the unit transport and the
 action of the counit, is the counit at the acted-on object: the mate equation for
-`actInverseIso`. -/
+{name}`actInverseIso`. -/
 private lemma actInverseIso_hom_app_comp_transportId_comp_map_counit {p : Γ}
     (a : SingleObj.star H ⟶ SingleObj.star H) (x : fiber actions p) :
     (N.toLift.actInverseIso p a).hom.app x ≫

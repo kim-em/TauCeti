@@ -13,32 +13,37 @@ import Mathlib.CategoryTheory.Abelian.Subobject
 import Mathlib.CategoryTheory.Category.GaloisConnection
 import TauCeti.CategoryTheory.Abelian.ImageSubobject
 import TauCeti.CategoryTheory.Subobject.Image
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Preimages and images of subobjects in an abelian category
 
-Let `p : Y ⟶ X` be a morphism in an abelian category. The preimage along `p`
-(`Subobject.pullback p`) of the image along `p` (`Subobject.exists p`) of a subobject of `Y`
-containing the kernel of `p` is that subobject; when `p` is an epimorphism, the image of the
-preimage of a subobject of `X` is that subobject. So for an epimorphism `p`, preimages and images
-are mutually inverse between the subobjects of `X` and the subobjects of `Y` containing the kernel
-of `p`. This is the correspondence theorem for quotients, in the form used to transport subobjects
+Let $`p : Y \longrightarrow X` be a morphism in an abelian category. The preimage along $`p`
+({name (full := CategoryTheory.Subobject.pullback)}`Subobject.pullback` $`p`) of the image along
+$`p` ({name (full := CategoryTheory.Subobject.exists)}`Subobject.exists` $`p`) of a subobject of
+$`Y` containing the kernel of $`p` is that subobject; when $`p` is an epimorphism, the image of the
+preimage of a subobject of $`X` is that subobject. So for an epimorphism $`p`, preimages and images
+are mutually inverse between the subobjects of $`X` and the subobjects of $`Y` containing the kernel
+of $`p`. This is the correspondence theorem for quotients, in the form used to transport subobjects
 of a subquotient back to the ambient object.
 
 ## Main results
 
-* `CategoryTheory.Subobject.exists_pullback_eq_self_of_epi`: the image of the preimage of a
-  subobject of `X` along `p` is that subobject.
-* `CategoryTheory.Subobject.pullback_exists_eq_self_of_kernelSubobject_le`: the preimage of the
-  image of a subobject of `Y` containing the kernel of `p` is that subobject.
-* `CategoryTheory.Subobject.pullback_exists_eq_kernelSubobject_sup`: for an arbitrary subobject,
-  taking its image and then its preimage joins it with the kernel.
-* `CategoryTheory.epi_comp_iff_kernelSubobject_sup_imageSubobject_eq_top` says that for an
-  epimorphism `p`, the composite `f ≫ p` is epic exactly when
-  `kernelSubobject p ⊔ imageSubobject f = ⊤`.
-* `CategoryTheory.ShortComplex.Exact.imageSubobject_comp_inv_eq_kernelSubobject_hom_comp`: the
-  exactness of a short complex, as an equality of subobjects, transported along an isomorphism
-  `A ≅ S.X₂`.
+* {forward}`CategoryTheory.Subobject.exists_pullback_eq_self_of_epi`: the image of the preimage of a
+  subobject of $`X` along $`p` is that subobject.
+* {forward}`CategoryTheory.Subobject.pullback_exists_eq_self_of_kernelSubobject_le`: the preimage of
+  the image of a subobject of $`Y` containing the kernel of $`p` is that subobject.
+* {forward}`CategoryTheory.Subobject.pullback_exists_eq_kernelSubobject_sup`: for an arbitrary
+  subobject, taking its image and then its preimage joins it with the kernel.
+* {forward}`CategoryTheory.epi_comp_iff_kernelSubobject_sup_imageSubobject_eq_top` says that for an
+  epimorphism $`p`, the composite $`f \gg p` is epic exactly when
+  $`\operatorname{kernelSubobject}(p) \sqcup \operatorname{imageSubobject}(f) = \top`.
+* {forward}`CategoryTheory.ShortComplex.Exact.imageSubobject_comp_inv_eq_kernelSubobject_hom_comp`:
+  the exactness of a short complex, as an equality of subobjects, transported along an isomorphism
+  $`A \cong X_2`, where $`X_2` ({name}`CategoryTheory.ShortComplex.X₂`) is the middle object of the
+  short complex $`S`.
 -/
 
 public section
@@ -51,8 +56,9 @@ variable {C : Type u} [Category.{v} C] [Abelian C] {X Y : C}
 
 namespace CategoryTheory.ShortComplex
 
-/-- For an exact short complex `S` and an isomorphism `φ : A ≅ S.X₂`, the image of
-`S.f ≫ φ.inv` is the kernel of `φ.hom ≫ S.g`: exactness of `S` at `S.X₂`, transported to `A`. -/
+/-- For an exact short complex {lean}`S` and an isomorphism {lean}`φ : A ≅ S.X₂`, the image of
+{lean}`S.f ≫ φ.inv` is the kernel of {lean}`φ.hom ≫ S.g`: exactness of {lean}`S` at {lean}`S.X₂`,
+transported to {lean}`A`. -/
 lemma Exact.imageSubobject_comp_inv_eq_kernelSubobject_hom_comp {S : ShortComplex C}
     (hS : S.Exact) {A : C} (φ : A ≅ S.X₂) :
     imageSubobject (S.f ≫ φ.inv) = kernelSubobject (φ.hom ≫ S.g) := by

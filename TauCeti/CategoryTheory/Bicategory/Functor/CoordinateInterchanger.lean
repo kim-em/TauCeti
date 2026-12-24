@@ -7,11 +7,13 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Product
 
+set_option doc.verso true
+
 /-!
 # Interchanging coordinate arrows under a pseudofunctor
 
 A pseudofunctor on a product of bicategories compares the two orders of applying
-one arrow from each factor. In diagrammatic `≫` order, it goes from the
+one arrow from each factor. In diagrammatic $`\gg` order, it goes from the
 second-coordinate-then-first-coordinate composite to the
 first-coordinate-then-second-coordinate composite. The comparison uses both
 compositors and the source unitors. No source or target strictness is required.

@@ -9,20 +9,25 @@ public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
 public import TauCeti.CategoryTheory.Bicategory.Functor.Pseudofunctor
 public import TauCeti.CategoryTheory.Bicategory.Functor.StrictlyUnitary
 import TauCeti.CategoryTheory.Iso.HEq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Postcomposition of strong transformations and modifications
 
-For arbitrary bicategories and a weak pseudofunctor `H : B ⥤ᵖ C`,
-postcomposition sends a strong transformation `F ⟶ G` to a strong
-transformation `F.comp H ⟶ G.comp H`. Its components are mapped by `H`,
-and its naturality squares retain both composition comparison isomorphisms
-of `H`. Naturality, unit and composition coherence hold without strictness.
+For arbitrary bicategories and a weak pseudofunctor $`H` from $`B` to $`C`, postcomposition sends a
+strong transformation $`F \longrightarrow G` to a strong transformation
+$`\operatorname{comp}(F, H) \longrightarrow \operatorname{comp}(G, H)`. Its components are mapped by
+$`H`, and its naturality squares retain both composition comparison isomorphisms of $`H`.
+Naturality, unit and composition coherence hold without strictness.
 
-Mapping modification components gives a functor between the canonical
-hom categories. In particular, invertible modifications remain invertible.
-The identity and composition comparisons `whiskerRightId` and `whiskerRightComp` have
-components `H.mapId` and `H.mapComp`. Together with this hom-category functor they support
-the bundled construction in `FunctorBicategory.Postcomposition`.
+Mapping modification components gives a functor between the canonical hom categories. In particular,
+invertible modifications remain invertible. The identity and composition comparisons
+{forward (full := CategoryTheory.Pseudofunctor.whiskerRightId)}`whiskerRightId` and
+{forward (full := CategoryTheory.Pseudofunctor.whiskerRightComp)}`whiskerRightComp` have components
+{name}`CategoryTheory.Pseudofunctor.mapId` of $`H` and {name}`CategoryTheory.Pseudofunctor.mapComp`
+of $`H`. Together with this hom-category functor they support the bundled construction in the
+functor-bicategory postcomposition module.
 -/
 
 public section
@@ -239,7 +244,7 @@ section
 variable (H : B ⥤ᵖ C)
 
 /-- Postcomposing the identity strong transformation gives the identity, up to the invertible
-modification with components `H.mapId`. -/
+modification with components {lean}`H.mapId`. -/
 def whiskerRightId (F : A ⥤ᵖ B) : H.whiskerRight (𝟙 F) ≅ 𝟙 (F.comp H) :=
   StrongTrans.isoMk (fun a ↦ H.mapId (F.obj a)) (fun {a b} f ↦ by
     have hleft : H.map₂ (λ_ (F.map f)).inv = (λ_ (H.map (F.map f))).inv ≫
@@ -269,7 +274,7 @@ theorem whiskerRightId_inv_as_app (F : A ⥤ᵖ B) (a : A) :
   (rfl)
 
 /-- Postcomposing a composite of strong transformations gives the composite of the
-postcompositions, up to the invertible modification with components `H.mapComp`. -/
+postcompositions, up to the invertible modification with components {lean}`H.mapComp`. -/
 def whiskerRightComp {F G K : A ⥤ᵖ B} (η : F ⟶ G) (θ : G ⟶ K) :
     H.whiskerRight (η ≫ θ) ≅ H.whiskerRight η ≫ H.whiskerRight θ :=
   StrongTrans.isoMk (fun a ↦ H.mapComp (η.app a) (θ.app a)) (fun {a b} f ↦ by

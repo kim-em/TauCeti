@@ -7,31 +7,37 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Basic
 public import Mathlib.CategoryTheory.IsomorphismClasses
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The 1-truncation of a bicategory
 
-Every bicategory `B` has an underlying category `Truncation B` with the same objects, whose
-morphisms `a ⟶ b` are the isomorphism classes of 1-morphisms `a ⟶ b` in `B`. Composition is
-induced by composition of 1-morphisms: whiskering carries 2-isomorphisms to 2-isomorphisms, the
-associator makes it associative and the unitors make the classes of identities into identities.
+Every bicategory $`B` has an underlying category
+{forward_lean (ns := TauCeti.CategoryTheory.Bicategory.Truncation)}`Truncation B` with the same
+objects, whose morphisms $`a \longrightarrow b` are the isomorphism classes of 1-morphisms
+$`a \longrightarrow b` in $`B`. Composition is induced by composition of 1-morphisms: whiskering
+carries 2-isomorphisms to 2-isomorphisms, the associator makes it associative and the unitors make
+the classes of identities into identities.
 
 This is how categories whose morphisms are spans or cospans up to isomorphism of their apex,
-such as Quillen's `Q`-construction of an exact category, arise from Mathlib's span bicategory.
+such as Quillen's $`Q`-construction of an exact category, arise from Mathlib's span bicategory.
 
 ## Main definitions
 
-* `TauCeti.CategoryTheory.Bicategory.Truncation B`: the 1-truncation of the bicategory `B`.
-* `TauCeti.CategoryTheory.Bicategory.Truncation.homMk`: the class of a 1-morphism.
-* `TauCeti.CategoryTheory.Bicategory.Truncation.homLift`: a function on 1-morphisms invariant
-  under isomorphism, descended to the truncation.
+* {forward_lean}`TauCeti.CategoryTheory.Bicategory.Truncation B`: the 1-truncation of the bicategory
+  $`B`.
+* {forward}`TauCeti.CategoryTheory.Bicategory.Truncation.homMk`: the class of a 1-morphism.
+* {forward}`TauCeti.CategoryTheory.Bicategory.Truncation.homLift`: a function on 1-morphisms
+  invariant under isomorphism, descended to the truncation.
 
 ## Main results
 
-* `TauCeti.CategoryTheory.Bicategory.Truncation.homMk_eq_homMk_iff`: two 1-morphisms have the
-  same class exactly when they are isomorphic.
-* `TauCeti.CategoryTheory.Bicategory.Truncation.homMk_comp` and
-  `TauCeti.CategoryTheory.Bicategory.Truncation.homMk_id`: the class of a composite is the
+* {forward}`TauCeti.CategoryTheory.Bicategory.Truncation.homMk_eq_homMk_iff`: two 1-morphisms have
+  the same class exactly when they are isomorphic.
+* {forward}`TauCeti.CategoryTheory.Bicategory.Truncation.homMk_comp` and
+  {forward}`TauCeti.CategoryTheory.Bicategory.Truncation.homMk_id`: the class of a composite is the
   composite of the classes, and the class of an identity is an identity.
 -/
 
@@ -43,10 +49,10 @@ open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 universe w v u
 
-/-- The 1-truncation of a bicategory `B`: the category with the objects of `B` whose morphisms
-are the isomorphism classes of 1-morphisms of `B`. -/
+/-- The 1-truncation of a bicategory {lean}`B`: the category with the objects of {lean}`B` whose
+morphisms are the isomorphism classes of 1-morphisms of {lean}`B`. -/
 structure Truncation (B : Type u) where
-  /-- The object of `B` underlying an object of the truncation. -/
+  /-- The object of {lean}`B` underlying an object of the truncation. -/
   as : B
 
 namespace Truncation
@@ -70,7 +76,8 @@ instance : Category.{v} (Truncation B) where
     rintro _ _ _ _ ⟨f⟩ ⟨g⟩ ⟨h⟩
     exact Quotient.sound ⟨α_ f g h⟩
 
-/-- The class of a 1-morphism `f : a ⟶ b` of `B`, as a morphism of the 1-truncation. -/
+/-- The class of a 1-morphism $`f : a \longrightarrow b` of {lean}`B`, as a morphism of the
+1-truncation. -/
 def homMk {a b : B} (f : a ⟶ b) : (⟨a⟩ : Truncation B) ⟶ ⟨b⟩ :=
   (⟦f⟧ : Quotient (isIsomorphicSetoid (a ⟶ b)))
 
@@ -93,8 +100,8 @@ theorem hom_induction {a b : Truncation B} {motive : (a ⟶ b) → Prop}
     (h : ∀ f : a.as ⟶ b.as, motive (homMk f)) (φ : a ⟶ b) : motive φ :=
   Quotient.ind h φ
 
-/-- A function on 1-morphisms `a ⟶ b` that takes the same value on isomorphic 1-morphisms
-descends to the morphisms of the truncation. -/
+/-- A function on 1-morphisms $`a \longrightarrow b` that takes the same value on isomorphic
+1-morphisms descends to the morphisms of the truncation. -/
 def homLift {a b : B} {α : Sort*} (F : (a ⟶ b) → α) (hF : ∀ ⦃f g : a ⟶ b⦄, (f ≅ g) → F f = F g) :
     ((⟨a⟩ : Truncation B) ⟶ ⟨b⟩) → α :=
   Quotient.lift F fun _ _ ⟨e⟩ => hF e

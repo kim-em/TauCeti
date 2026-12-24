@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Adjunction.Mates
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Calculus.BeckChevalley
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Calculus.Functor
 
+set_option doc.verso true
+
 /-!
 # Beck–Chevalley comparison as a mate
 
@@ -18,14 +20,14 @@ Beck–Chevalley comparison defined by pasting universal cells. This identifies 
 universal-cell construction with the adjunction calculus without an invertibility
 assumption on the Beck–Chevalley comparison.
 
-The argument uses Mathlib's `CategoryTheory.mateEquiv` and its counit characterization,
+The argument uses Mathlib's {name}`CategoryTheory.mateEquiv` and its counit characterization,
 as in the bifibration construction in
-`TauCeti.CategoryTheory.FiberedCategory.Bifibration`.
+{module -checked}`TauCeti.CategoryTheory.FiberedCategory.Bifibration`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of
-  Categories **20** (2008), no. 18, 650–738, Theorem 4.1 and §5.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of
+  Categories *20* (2008), no. 18, 650–738, Theorem 4.1 and §5.
 -/
 
 public section

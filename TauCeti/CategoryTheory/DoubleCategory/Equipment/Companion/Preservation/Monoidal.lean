@@ -8,20 +8,24 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Monoidal
 import TauCeti.CategoryTheory.DoubleCategory.Equipment.Instances
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Internal-monoid obstructions to companion and conjoint preservation
 
-An internal monoid `A : Mon C` whose underlying object is not isomorphic to `𝟙_ C` yields a
-non-normal lax double functor `A.toLaxDoubleFunctor` between monoidal double categories that fails
+An internal monoid $`A`, an object of {name (full := CategoryTheory.Mon)}`Mon` $`C`, whose
+underlying object is not isomorphic to $`𝟙_C` yields a non-normal lax double functor
+{name}`CategoryTheory.Mon.toLaxDoubleFunctor` of $`A` between monoidal double categories that fails
 to preserve the unit companion and unit conjoint
-(`CategoryTheory.Mon.not_exists_companion_mapLoose_looseId`,
-`CategoryTheory.Mon.not_exists_conjoint_mapLoose_looseId`).
+({forward}`CategoryTheory.Mon.not_exists_companion_mapLoose_looseId`,
+{forward}`CategoryTheory.Mon.not_exists_conjoint_mapLoose_looseId`).
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   §2 and §6.
 -/
 
@@ -36,8 +40,8 @@ universe u₁ u₂ v₁ w₁ w₂
 
 variable {C : Type w₁} [Category.{v₁} C] [MonoidalCategory C]
 
-/-- If `A.X` is not isomorphic to `𝟙_ C`, no companion of `𝟙 (MonoidalDouble.star C)` can have
-underlying loose arrow `A.toLaxDoubleFunctor.mapLoose (looseId _)`. -/
+/-- If {lean}`A.X` is not isomorphic to $`𝟙_C`, no companion of {lean}`𝟙 (MonoidalDouble.star C)`
+can have underlying loose arrow {lean}`A.toLaxDoubleFunctor.mapLoose (looseId _)`. -/
 theorem not_exists_companion_mapLoose_looseId (A : Mon C) (h : IsEmpty (A.X ≅ 𝟙_ C)) :
     ¬ ∃ F : Companion (𝟙 (MonoidalDouble.star.{u₂} C)),
       F.loose = (A.toLaxDoubleFunctor.{u₁, u₂, v₁, w₁, w₂}).mapLoose
@@ -47,8 +51,8 @@ theorem not_exists_companion_mapLoose_looseId (A : Mon C) (h : IsEmpty (A.X ≅ 
   rw [toLaxDoubleFunctor_mapLoose] at hF
   exact h.false (hF ▸ iso)
 
-/-- If `A.X` is not isomorphic to `𝟙_ C`, no conjoint of `𝟙 (MonoidalDouble.star C)` can have
-underlying loose arrow `A.toLaxDoubleFunctor.mapLoose (looseId _)`. -/
+/-- If {lean}`A.X` is not isomorphic to $`𝟙_C`, no conjoint of {lean}`𝟙 (MonoidalDouble.star C)` can
+have underlying loose arrow {lean}`A.toLaxDoubleFunctor.mapLoose (looseId _)`. -/
 theorem not_exists_conjoint_mapLoose_looseId (A : Mon C) (h : IsEmpty (A.X ≅ 𝟙_ C)) :
     ¬ ∃ F : Conjoint (𝟙 (MonoidalDouble.star.{u₂} C)),
       F.loose = (A.toLaxDoubleFunctor.{u₁, u₂, v₁, w₁, w₂}).mapLoose

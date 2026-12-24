@@ -9,46 +9,55 @@ public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.LocallyDiscrete
 
 import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Cat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back equivariant groupoid lifts along functors
 
-Let `L : EquivariantGroupoidLift Γ actions` be a coherent equivariant lift of a family of
-categorical actions of a monoid `H` along a category `Γ`, and let `ψ : Λ ⥤ Γ` be a functor. This
-file constructs the pulled-back lift `L.pullback ψ`, a lift along `Λ` of the actions
-`actions (ψ l)`. Its joint pseudofunctor is the composite of `L.joint` with
-`ψ × 𝟭 : Λ × SingleObj H ⥤ Γ × SingleObj H`, and its fiber comparison at `l` is the fiber
-comparison of `L` at `ψ l`, precomposed with `Pseudofunctor.restrictFiberPullback`. So the
-pulled-back lift has the prescribed fibers and actions of `L` at the points of the image of `ψ`,
-with the same component fiber equivalences.
+Let $`L : \operatorname{EquivariantGroupoidLift}(\Gamma, \operatorname{actions})` be a coherent
+equivariant lift of a family of categorical actions of a monoid $`H` along a category $`\Gamma`, and
+let $`\psi : \Lambda \to \Gamma` be a functor. This file constructs the pulled-back lift
+$`\operatorname{pullback}(L, \psi)`, a lift along $`\Lambda` of the actions
+$`\operatorname{actions}(\psi(l))`. Its joint pseudofunctor is the composite of
+$`\operatorname{joint}(L)` with
+$`\psi \times \mathbb{1} : \Lambda \times \operatorname{SingleObj}(H) \to \Gamma \times \operatorname{SingleObj}(H)`,
+and its fiber comparison at $`l` is the fiber comparison of $`L` at $`\psi l`, precomposed with
+{name (full := CategoryTheory.Pseudofunctor.restrictFiberPullback)}`Pseudofunctor.restrictFiberPullback`.
+So the pulled-back lift has the prescribed fibers and actions of $`L` at the points of the image of
+$`\psi`, with the same component fiber equivalences.
 
-The restriction of the composite pseudofunctor to the fiber `{l} × SingleObj H` sends `a : H` to
-the value of `L.joint` at `(ψ.map (𝟙 l), a)`. This is equal, but not definitionally equal, to the
-value at `(𝟙 (ψ l), a)` of the restriction of `L.joint` to the fiber `{ψ l} × SingleObj H`. The
-strong transformation `Pseudofunctor.restrictFiberPullback` compares the two restrictions; its
-components are identities and its naturality isomorphisms are induced by `ψ.map_id` and the
-unitors.
+The restriction of the composite pseudofunctor to the fiber
+$`\{l\} \times \operatorname{SingleObj}(H)` sends $`a : H` to the value of
+$`\operatorname{joint}(L)` at $`(\psi(\mathbb{1}_l), a)`. This is equal, but not definitionally
+equal, to the value at $`(𝟙 (\psi l), a)` of the restriction of $`\operatorname{joint}(L)` to the
+fiber $`\{\psi l\} \times \operatorname{SingleObj}(H)`. The strong transformation
+{name (full := CategoryTheory.Pseudofunctor.restrictFiberPullback)}`Pseudofunctor.restrictFiberPullback`
+compares the two restrictions; its components are identities and its naturality isomorphisms are
+induced by {name}`CategoryTheory.Functor.map_id` for ψ and the unitors.
 
-The normalized transport data of `L.pullback ψ` on the prescribed fibers are those of `L` along
-the image of `ψ`: the transport functor along `g` is `L.transport (ψ.map g)`, the composition
-isomorphisms and the isomorphisms commuting transport with the actions are those of `L`, and the
-unit isomorphism is that of `L` after identifying `ψ.map (𝟙 l)` with `𝟙 (ψ l)`.
+The normalized transport data of $`\operatorname{pullback}(L, \psi)` on the prescribed fibers are
+those of $`L` along the image of $`\psi`: the transport functor along $`g` is
+$`\operatorname{transport}_L(\psi(g))`, the composition isomorphisms and the isomorphisms commuting
+transport with the actions are those of $`L`, and the unit isomorphism is that of $`L` after
+identifying $`\psi(\mathbb{1}_l)` with $`𝟙 (\psi l)`.
 
-Applied to a quasi-inverse `Λ ⥤ Γ` of an equivalence of parameter groupoids, this transports a
-lift along the equivalence, as in the descent of the families of local categories from the
-groupoid of opers to the groupoid of local systems.
+Applied to a quasi-inverse $`\Lambda \to \Gamma` of an equivalence of parameter groupoids, this
+transports a lift along the equivalence, as in the descent of the families of local categories from
+the groupoid of opers to the groupoid of local systems.
 
 ## Main declarations
 
-* `TauCeti.EquivariantGroupoidLift.pullback`: the pullback of a lift along a functor;
-* `TauCeti.EquivariantGroupoidLift.pullback_fiberEquivalence`,
-  `TauCeti.EquivariantGroupoidLift.pullback_transport`: the pullback has the same fiber
-  equivalences, and its transport functors are those of `L` along `ψ`;
-* `TauCeti.EquivariantGroupoidLift.pullback_transportComp`,
-  `TauCeti.EquivariantGroupoidLift.pullback_transportId_hom_app`,
-  `TauCeti.EquivariantGroupoidLift.pullback_transportCommIso`: its composition and unit
+* {forward}`TauCeti.EquivariantGroupoidLift.pullback`: the pullback of a lift along a functor;
+* {forward}`TauCeti.EquivariantGroupoidLift.pullback_fiberEquivalence`,
+  {forward}`TauCeti.EquivariantGroupoidLift.pullback_transport`: the pullback has the same fiber
+  equivalences, and its transport functors are those of $`L` along $`\psi`;
+* {forward}`TauCeti.EquivariantGroupoidLift.pullback_transportComp`,
+  {forward}`TauCeti.EquivariantGroupoidLift.pullback_transportId_hom_app`,
+  {forward}`TauCeti.EquivariantGroupoidLift.pullback_transportCommIso`: its composition and unit
   isomorphisms of transport, and its isomorphisms commuting transport with the actions, are those
-  of `L`.
+  of $`L`.
 
 ## References
 
@@ -71,10 +80,12 @@ variable {Γ : Type u₁} [Category.{v₁} Γ] {H : Type u₂} [Monoid H]
   {actions : Γ → LocallyDiscrete (SingleObj H) ⥤ᵖ Cat.{v, w}}
   (L : EquivariantGroupoidLift Γ actions) (ψ : Λ ⥤ Γ)
 
-/-- The pullback of a coherent equivariant lift `L` along a functor `ψ : Λ ⥤ Γ`: a lift along `Λ`
-of the actions `actions (ψ l)`. Its joint pseudofunctor is the composite of `L.joint` with
-`ψ × 𝟭 : Λ × SingleObj H ⥤ Γ × SingleObj H`, and its fiber comparison at `l` is the fiber
-comparison of `L` at `ψ l`, precomposed with `Pseudofunctor.restrictFiberPullback`. -/
+/-- The pullback of a coherent equivariant lift {lean}`L` along a functor {lean}`ψ : Λ ⥤ Γ`: a lift
+along {lean}`Λ` of the actions $`\operatorname{actions}(\psi(l))`. Its joint pseudofunctor is the
+composite of {lean}`L.joint` with
+$`\psi \times \mathbb{1} : \Lambda \times \operatorname{SingleObj}(H) \to \Gamma \times \operatorname{SingleObj}(H)`,
+and its fiber comparison at $`l` is the fiber comparison of {lean}`L` at $`\psi l`, precomposed with
+{name}`Pseudofunctor.restrictFiberPullback`. -/
 -- The body is exposed so that the fiber equivalences and transport functors of the pullback are
 -- definitionally those of `L`, as stated by `pullback_fiberEquivalence` and `pullback_transport`.
 @[expose] noncomputable def pullback : EquivariantGroupoidLift Λ (fun l ↦ actions (ψ.obj l)) where
@@ -83,38 +94,42 @@ comparison of `L` at `ψ l`, precomposed with `Pseudofunctor.restrictFiberPullba
     (Pseudofunctor.restrictFiberPullback L.joint ψ l).vcomp (L.comparison (ψ.obj l))
   isEquivalence_comparison l := L.isEquivalence_comparison (ψ.obj l)
 
-/-- The joint pseudofunctor of the pullback along `ψ` is the composite of `L.joint` with
-`ψ × 𝟭`. -/
+/-- The joint pseudofunctor of the pullback along {lean}`ψ` is the composite of {lean}`L.joint` with
+$`\psi \times 𝟭`. -/
 lemma pullback_joint :
     (L.pullback ψ).joint = (ψ.prod (𝟭 (SingleObj H))).toPseudofunctor.comp L.joint :=
   rfl
 
-/-- The fiber comparison of the pullback along `ψ` at `l` is the fiber comparison of `L` at `ψ l`,
-precomposed with `Pseudofunctor.restrictFiberPullback`. -/
+/-- The fiber comparison of the pullback along {lean}`ψ` at {lean}`l` is the fiber comparison of
+{lean}`L` at $`\psi l`, precomposed with {name}`Pseudofunctor.restrictFiberPullback`. -/
 lemma pullback_comparison (l : Λ) :
     (L.pullback ψ).comparison l =
       (Pseudofunctor.restrictFiberPullback L.joint ψ l).vcomp (L.comparison (ψ.obj l)) :=
   rfl
 
-/-- The fiber equivalences of the pullback along `ψ` are those of `L` at the image of `ψ`. -/
+/-- The fiber equivalences of the pullback along {lean}`ψ` are those of {lean}`L` at the image of
+{lean}`ψ`. -/
 @[simp]
 lemma pullback_fiberEquivalence (l : Λ) :
     (L.pullback ψ).fiberEquivalence l = L.fiberEquivalence (ψ.obj l) :=
   rfl
 
-/-- The joint functors `F (g, 1)` of the pullback along `ψ` are those of `L` at `ψ.map g`. -/
+/-- The joint functors $`F(g, 1)` of the pullback along {lean}`ψ` are those of {lean}`L` at
+{lean}`ψ.map g`. -/
 @[simp]
 lemma pullback_jointMap {l l' : Λ} (g : l ⟶ l') :
     (L.pullback ψ).jointMap g = L.jointMap (ψ.map g) :=
   rfl
 
-/-- The joint functors `F (𝟙 l, a)` of the pullback along `ψ` are those of `L` at `ψ l`; they are
-equal, but not definitionally equal, since `ψ.map (𝟙 l)` is not definitionally `𝟙 (ψ l)`. -/
+/-- The joint functors $`F(\mathbb{1}_l, a)` of the pullback along {lean}`ψ` are those of {lean}`L`
+at $`\psi l`; they are equal, but not definitionally equal, since {lean}`ψ.map (𝟙 l)` is not
+definitionally $`𝟙 (\psi l)`. -/
 lemma pullback_jointAct (l : Λ) (a : SingleObj.star H ⟶ SingleObj.star H) :
     (L.pullback ψ).jointAct l a = L.jointAct (ψ.obj l) a :=
   congrArg Cat.Hom.toFunctor (Pseudofunctor.restrictFiber_comp_prod_map L.joint ψ l a.toLoc)
 
-/-- The transport functors of the pullback along `ψ` are those of `L` along the image of `ψ`. -/
+/-- The transport functors of the pullback along {lean}`ψ` are those of {lean}`L` along the image of
+{lean}`ψ`. -/
 @[simp]
 lemma pullback_transport {l l' : Λ} (g : l ⟶ l') :
     (L.pullback ψ).transport g = L.transport (ψ.map g) :=
@@ -122,8 +137,8 @@ lemma pullback_transport {l l' : Λ} (g : l ⟶ l') :
 
 /-! ### The unit and composition isomorphisms of transport -/
 
-/-- The unit comparison of the joint functors of the pullback along `ψ` is the unit comparison
-`mapId'` of `L.joint` at `ψ.map (𝟙 l)`. -/
+/-- The unit comparison of the joint functors of the pullback along {lean}`ψ` is the unit comparison
+{name}`CategoryTheory.Pseudofunctor.mapId'` of {lean}`L.joint` at {lean}`ψ.map (𝟙 l)`. -/
 @[simp]
 lemma pullback_jointMapId (l : Λ) :
     (L.pullback ψ).jointMapId l = Cat.Hom.toNatIso
@@ -133,8 +148,8 @@ lemma pullback_jointMapId (l : Λ) :
     (congrArg (fun α ↦ Cat.Hom₂.toNatTrans α |>.app Y)
       (PrelaxFunctor.map₂_comp_map₂_assoc L.joint.toPrelaxFunctor _ _ _ _))
 
-/-- The composition comparisons of the joint functors of the pullback along `ψ` are those of `L`
-along the image of `ψ`. -/
+/-- The composition comparisons of the joint functors of the pullback along {lean}`ψ` are those of
+{lean}`L` along the image of {lean}`ψ`. -/
 @[simp]
 lemma pullback_jointMapComp {l l' l'' : Λ} (g : l ⟶ l') (h : l' ⟶ l'') (gh : l ⟶ l'')
     (hgh : g ≫ h = gh) :
@@ -146,8 +161,8 @@ lemma pullback_jointMapComp {l l' l'' : Λ} (g : l ⟶ l') (h : l' ⟶ l'') (gh 
       (PrelaxFunctor.map₂_comp_map₂_assoc L.joint.toPrelaxFunctor _ _ _ _)).trans
         (L.jointMapComp_hom_app _ _ _ _ Y).symm)
 
-/-- The composition isomorphisms of transport for the pullback along `ψ` are those of `L`
-along the image of `ψ`. -/
+/-- The composition isomorphisms of transport for the pullback along {lean}`ψ` are those of
+{lean}`L` along the image of {lean}`ψ`. -/
 @[simp]
 lemma pullback_transportComp {l l' l'' : Λ} (g : l ⟶ l') (h : l' ⟶ l'') (gh : l ⟶ l'')
     (hgh : g ≫ h = gh) :
@@ -170,8 +185,8 @@ private lemma map_mapId'_comp_counit {p : Γ} (x : p ⟶ p) (hx : x = 𝟙 p) (X
   subst hx
   rw [eqToHom_refl, Category.id_comp, transportId_hom_app, jointMapId_hom_app]
 
-/-- The unit isomorphism of transport for the pullback along `ψ` is the unit isomorphism of `L`
-at `ψ l`, after identifying `ψ.map (𝟙 l)` with `𝟙 (ψ l)`. -/
+/-- The unit isomorphism of transport for the pullback along {lean}`ψ` is the unit isomorphism of
+{lean}`L` at $`\psi l`, after identifying {lean}`ψ.map (𝟙 l)` with $`𝟙 (\psi l)`. -/
 lemma pullback_transportId_hom_app (l : Λ) (X : fiber actions (ψ.obj l)) :
     ((L.pullback ψ).transportId l).hom.app X =
       eqToHom (by rw [pullback_transport, ψ.map_id]) ≫ (L.transportId (ψ.obj l)).hom.app X := by
@@ -181,8 +196,8 @@ lemma pullback_transportId_hom_app (l : Λ) (X : fiber actions (ψ.obj l)) :
 
 /-! ### Commuting transport with the actions -/
 
-/-- The naturality isomorphisms of the fiber comparisons of the pullback along `ψ` are those of
-`L` at `ψ l`, after identifying `ψ.map (𝟙 l)` with `𝟙 (ψ l)`. -/
+/-- The naturality isomorphisms of the fiber comparisons of the pullback along {lean}`ψ` are those
+of {lean}`L` at $`\psi l`, after identifying {lean}`ψ.map (𝟙 l)` with $`𝟙 (\psi l)`. -/
 lemma pullback_comparisonNaturality_hom_app (l : Λ) (a : SingleObj.star H ⟶ SingleObj.star H)
     (Y : L.jointFiber (ψ.obj l)) :
     ((L.pullback ψ).comparisonNaturality l a).hom.app Y =
@@ -203,7 +218,8 @@ lemma pullback_comparisonNaturality_hom_app (l : Λ) (a : SingleObj.star H ⟶ S
     (L.comparisonNaturality_hom_app (ψ.obj l) a Y).symm
 
 /-- The inverses of the naturality isomorphisms of the fiber comparisons of the pullback along
-`ψ` are those of `L` at `ψ l`, after identifying `ψ.map (𝟙 l)` with `𝟙 (ψ l)`. -/
+{lean}`ψ` are those of {lean}`L` at $`\psi l`, after identifying {lean}`ψ.map (𝟙 l)` with
+$`𝟙 (\psi l)`. -/
 lemma pullback_comparisonNaturality_inv_app (l : Λ) (a : SingleObj.star H ⟶ SingleObj.star H)
     (Y : L.jointFiber (ψ.obj l)) :
     ((L.pullback ψ).comparisonNaturality l a).inv.app Y =
@@ -223,8 +239,8 @@ lemma pullback_comparisonNaturality_inv_app (l : Λ) (a : SingleObj.star H ⟶ S
       ((Cat.rightUnitor_trans_leftUnitor_symm_inv_app (eqToIso h) Y).trans
         (Cat.eqToHom_app _ _ h.symm Y)))
 
-/-- The commuting isomorphisms of the joint functors of the pullback along `ψ` are those of `L`
-along the image of `ψ`, after identifying `ψ.map (𝟙 l)` with `𝟙 (ψ l)`. -/
+/-- The commuting isomorphisms of the joint functors of the pullback along {lean}`ψ` are those of
+{lean}`L` along the image of {lean}`ψ`, after identifying {lean}`ψ.map (𝟙 l)` with $`𝟙 (\psi l)`. -/
 lemma pullback_jointActCommIso_hom_app {l l' : Λ} (g : l ⟶ l')
     (a : SingleObj.star H ⟶ SingleObj.star H) (Y : L.jointFiber (ψ.obj l)) :
     ((L.pullback ψ).jointActCommIso g a).hom.app Y =
@@ -243,8 +259,8 @@ lemma pullback_jointActCommIso_hom_app {l l' : Λ} (g : l ⟶ l')
         (PrelaxFunctor.map₂_comp_map₂_assoc L.joint.toPrelaxFunctor _ _ _ _))).trans
       (L.mapComp'_inv_comp_mapComp'_hom_app (ψ.map g) _ _ (ψ.map_id l) (ψ.map_id l') a Y))
 
-/-- The isomorphisms commuting transport with the actions for the pullback along `ψ` are those
-of `L` along the image of `ψ`. -/
+/-- The isomorphisms commuting transport with the actions for the pullback along {lean}`ψ` are those
+of {lean}`L` along the image of {lean}`ψ`. -/
 @[simp]
 lemma pullback_transportCommIso {l l' : Λ} (g : l ⟶ l')
     (a : SingleObj.star H ⟶ SingleObj.star H) :

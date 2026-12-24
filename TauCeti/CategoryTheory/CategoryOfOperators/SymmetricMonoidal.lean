@@ -10,46 +10,56 @@ public import Mathlib.CategoryTheory.FiberedCategory.Fiber
 public import Mathlib.CategoryTheory.IsoCat
 public import TauCeti.CategoryTheory.Category.Pointed.Fin
 public import TauCeti.CategoryTheory.Monoidal.Braided.ListTensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of operators of a symmetric monoidal category
 
-For a symmetric monoidal category `C`, the category of operators `C^⊗` has as objects the finite
-families `(X₁, …, Xₙ)` of objects of `C`, lying over the objects `⟨n⟩` of the category `Fin_*`
-of finite pointed sets (`TauCeti.FinPointed`). A morphism `(X_i) ⟶ (Y_j)` over a pointed map
-`f : ⟨m⟩ ⟶ ⟨n⟩` is a family of maps `⊗_{f(i) = j} X_i ⟶ Y_j`, one for each `j` other than the
-basepoint, out of the ordered tensor products over the fibers of `f` (`TauCeti.listTensor`).
-Composition reorders and regroups the factors by the canonical isomorphisms of symmetric
-monoidal coherence (`TauCeti.listTensorPermIso`, `TauCeti.listTensorFlatMapIso`). The nerve of
-the functor `C^⊗ ⥤ Fin_*` is the symmetric monoidal quasicategory underlying `C`.
+For a symmetric monoidal category $`C`, the category of operators $`C^{\otimes}` has as objects the
+finite families $`(X_1, \ldots, X_n)` of objects of $`C`, lying over the objects $`\langle n\rangle`
+of the category $`\operatorname{Fin}_*` of finite pointed sets ({name}`TauCeti.FinPointed`). A
+morphism $`(X_i) \longrightarrow (Y_j)` over a pointed map
+$`f : \langle m\rangle \longrightarrow \langle n\rangle` is a family of maps
+$`\bigotimes_{f(i) = j} X_i \longrightarrow Y_j`, one for each $`j` other than the basepoint, out of
+the ordered tensor products over the fibers of $`f` ({name}`TauCeti.listTensor`). Composition
+reorders and regroups the factors by the canonical isomorphisms of symmetric monoidal coherence
+({name}`TauCeti.listTensorPermIso`, {name}`TauCeti.listTensorFlatMapIso`). The nerve of the functor
+$`C^{\otimes} \longrightarrow \operatorname{Fin}_*` is the symmetric monoidal quasicategory
+underlying $`C`.
 
-The functor `C^⊗ ⥤ Fin_*` is a cofibered category in the sense of Mathlib's
-`CategoryTheory.Functor.IsStronglyCocartesian`: every map `f : ⟨m⟩ ⟶ ⟨n⟩` has, at every family
-`X` over `⟨m⟩`, the strongly coCartesian lift `X ⟶ f_! X` whose target is the family of the
-tensor products over the fibers of `f` and whose components are identities. Its fiber over `⟨n⟩`
-is equivalent to `C^n` by the inclusion of families: a morphism over the identity of `⟨n⟩` is a
-family of maps of the members.
+The functor $`C^{\otimes} \longrightarrow \operatorname{Fin}_*` is a cofibered category in the sense
+of Mathlib's {name}`CategoryTheory.Functor.IsStronglyCocartesian`: every map
+$`f : \langle m\rangle \longrightarrow \langle n\rangle` has, at every family $`X` over
+$`\langle m\rangle`, the strongly coCartesian lift $`X \longrightarrow f_! X` whose target is the
+family of the tensor products over the fibers of $`f` and whose components are identities. Its fiber
+over $`\langle n\rangle` is equivalent to $`C^n` by the inclusion of families: a morphism over the
+identity of $`\langle n\rangle` is a family of maps of the members.
 
 ## Main definitions
 
-* `TauCeti.CategoryOfOperators C`: the category of operators `C^⊗`.
-* `TauCeti.CategoryOfOperators.toFinPointed C`: the functor `C^⊗ ⥤ Fin_*`.
-* `TauCeti.CategoryOfOperators.pushforward`, `TauCeti.CategoryOfOperators.toPushforward`: the
-  pushforward `f_! X` of a family and the coCartesian lift `X ⟶ f_! X`.
-* `TauCeti.CategoryOfOperators.ι C n`: the inclusion `C^n ⥤ C^⊗` of the families over `⟨n⟩`.
+* {forward_lean}`TauCeti.CategoryOfOperators C`: the category of operators $`C^{\otimes}`.
+* {forward}`TauCeti.CategoryOfOperators.toFinPointed` applied to $`C`: the functor
+  $`C^{\otimes} \longrightarrow \operatorname{Fin}_*`.
+* {forward}`TauCeti.CategoryOfOperators.pushforward`,
+  {forward}`TauCeti.CategoryOfOperators.toPushforward`: the pushforward $`f_! X` of a family and the
+  coCartesian lift $`X \longrightarrow f_! X`.
+* {forward}`TauCeti.CategoryOfOperators.ι` applied to $`C` and $`n`: the inclusion
+  $`C^n \longrightarrow C^{\otimes}` of the families over $`\langle n\rangle`.
 
 ## Main results
 
-* `TauCeti.CategoryOfOperators.isStronglyCocartesian_toPushforward`: the lift `X ⟶ f_! X` is
-  strongly coCartesian.
-* `TauCeti.CategoryOfOperators.isStronglyCocartesian_of_isIso_app`: a morphism all of whose
+* {forward}`TauCeti.CategoryOfOperators.isStronglyCocartesian_toPushforward`: the lift
+  $`X \longrightarrow f_! X` is strongly coCartesian.
+* {forward}`TauCeti.CategoryOfOperators.isStronglyCocartesian_of_isIso_app`: a morphism all of whose
   components are isomorphisms is strongly coCartesian.
-* `TauCeti.CategoryOfOperators.fiberEquivalence`: the fiber of `C^⊗` over `⟨n⟩` is equivalent to
-  `C^n`.
+* {forward}`TauCeti.CategoryOfOperators.fiberEquivalence`: the fiber of $`C^{\otimes}` over
+  $`\langle n\rangle` is equivalent to $`C^n`.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Construction 2.0.0.1.
+* J. Lurie, _Higher Algebra_, Construction 2.0.0.1.
 -/
 
 public section
@@ -60,15 +70,16 @@ open CategoryTheory MonoidalCategory
 
 namespace TauCeti
 
-/-- The category of operators `C^⊗` of a symmetric monoidal category `C` (Lurie, *Higher
-Algebra*, Construction 2.0.0.1). An object is a finite family of objects of `C`, lying over the
-object `⟨n⟩` of `Fin_*` that counts its members; the family is indexed by the elements
-`1, …, n` of `⟨n⟩` other than the basepoint, numbered by `Fin n`. The objects live in an
-arbitrary universe `w`, that of `Fin_*`. -/
+/-- The category of operators $`C^{\otimes}` of a symmetric monoidal category {lean}`C` (Lurie,
+*Higher Algebra*, Construction 2.0.0.1). An object is a finite family of objects of {lean}`C`, lying
+over the object $`\langle n\rangle` of $`\operatorname{Fin}_*` that counts its members; the family
+is indexed by the elements $`1, \ldots, n` of $`\langle n\rangle` other than the basepoint, numbered
+by {forward_lean}`Fin n`. The objects live in an arbitrary universe $`w`, that of
+$`\operatorname{Fin}_*`. -/
 structure CategoryOfOperators (C : Type u) : Type (max u w) where
-  /-- The family over `base` with members `obj`. -/
+  /-- The family over {lean}`base` with members {lean}`obj`. -/
   mk ::
-  /-- The object `⟨n⟩` of `Fin_*` over which the family lies. -/
+  /-- The object $`\langle n\rangle` of $`\operatorname{Fin}_*` over which the family lies. -/
   base : FinPointed.{w}
   /-- The members of the family. -/
   obj : Fin base.len → C
@@ -77,19 +88,20 @@ namespace CategoryOfOperators
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
-/-- A morphism of `C^⊗` from `X` to `Y`: a map `f : X.base ⟶ Y.base` of `Fin_*`, and for each
-element `j` of `Y.base` other than the basepoint, a map to `Y.obj j` from the ordered tensor
-product of the `X.obj i` over the fiber of `f` over `j`. The members of `X` sent to the basepoint
-are forgotten. -/
+/-- A morphism of $`C^{\otimes}` from {lean}`X` to {lean}`Y`: a map $`f` : {lean}`X.base ⟶ Y.base`
+of $`\operatorname{Fin}_*`, and for each element $`j` of {lean}`Y.base` other than the basepoint, a
+map to {lean}`Y.obj` at $`j` from the ordered tensor product of the {lean}`X.obj` at $`i` over the
+fiber of $`f` over $`j`. The members of {lean}`X` sent to the basepoint are forgotten. -/
 structure Hom (X Y : CategoryOfOperators.{w} C) : Type (max v w) where
-  /-- The underlying map of `Fin_*`. -/
+  /-- The underlying map of $`\operatorname{Fin}_*`. -/
   base : X.base ⟶ Y.base
-  /-- The component at `j`, out of the tensor product over the fiber of `base` over `j`. -/
+  /-- The component at {lean}`j`, out of the tensor product over the fiber of {name}`base` over
+  {lean}`j`. -/
   app (j : Fin Y.base.len) : listTensor X.obj (base.fiber j) ⟶ Y.obj j
 
-/-- The pushforward `f_! X` of a family `X` along `f : X.base ⟶ n`: the family over `n` of the
-ordered tensor products of the members of `X` over the fibers of `f`. It is the target of the
-coCartesian lift `X.toPushforward f` of `f`. -/
+/-- The pushforward $`f_! X` of a family {lean}`X` along {lean}`f : X.base ⟶ n`: the family over
+{lean}`n` of the ordered tensor products of the members of {lean}`X` over the fibers of {lean}`f`.
+It is the target of the coCartesian lift {forward_lean}`X.toPushforward f` of {lean}`f`. -/
 @[expose, implicit_reducible, simps]
 def pushforward (X : CategoryOfOperators.{w} C) {n : FinPointed.{w}} (f : X.base ⟶ n) :
     CategoryOfOperators.{w} C :=
@@ -99,17 +111,18 @@ variable [SymmetricCategory C]
 
 namespace Hom
 
-/-- The identity of a family: its component at `j` identifies the tensor product over the fiber
-`[j]` of the identity with `X.obj j`. -/
+/-- The identity of a family: its component at $`j` identifies the tensor product over the fiber
+$`[j]` of the identity with {lean}`X.obj` at $`j`. -/
 @[expose, reducible]
 noncomputable def id (X : CategoryOfOperators.{w} C) : Hom X X where
   base := 𝟙 X.base
   app j := (listTensorPermIso X.obj (.of_eq (FinPointed.fiber_id j))).hom ≫ (ρ_ (X.obj j)).hom
 
-/-- The composite of `f : X ⟶ Y` and `g : Y ⟶ Z`: its component at `l` reorders the factors over
-the fiber of `f.base ≫ g.base` over `l` into the concatenation of the fibers of `f` over the fiber
-of `g` over `l`, groups them along that concatenation, applies the components of `f` to the groups
-and then the component of `g` at `l`. -/
+/-- The composite of $`f : X \longrightarrow Y` and $`g : Y \longrightarrow Z`: its component at
+$`l` reorders the factors over the fiber of {lean}`f.base ≫ g.base` over $`l` into the concatenation
+of the fibers of {lean}`f` over the fiber of {lean}`g` over $`l`, groups them along that
+concatenation, applies the components of {lean}`f` to the groups and then the component of {lean}`g`
+at $`l`. -/
 @[expose, reducible]
 noncomputable def comp {X Y Z : CategoryOfOperators.{w} C} (f : Hom X Y) (g : Hom Y Z) :
     Hom X Z where
@@ -118,8 +131,8 @@ noncomputable def comp {X Y Z : CategoryOfOperators.{w} C} (f : Hom X Y) (g : Ho
     (listTensorFlatMapIso X.obj f.base.fiber (g.base.fiber l)).hom ≫
     listTensorMap f.app (g.base.fiber l) ≫ g.app l
 
-/-- The morphism over the identity of `X.base` given by a family of maps out of the members of
-`X`. -/
+/-- The morphism over the identity of {lean}`X.base` given by a family of maps out of the members of
+{lean}`X`. -/
 @[expose, reducible]
 noncomputable def ofFamily (X : CategoryOfOperators.{w} C) {Y : Fin X.base.len → C}
     (φ : ∀ j, X.obj j ⟶ Y j) : Hom X ⟨X.base, Y⟩ where
@@ -131,8 +144,8 @@ lemma ofFamily_base (X : CategoryOfOperators.{w} C) {Y : Fin X.base.len → C}
     (φ : ∀ j, X.obj j ⟶ Y j) : (ofFamily X φ).base = 𝟙 X.base :=
   rfl
 
-/-- The components of `ofFamily X φ`. Not a `simp` lemma: `simp` already reduces the projections
-of the reducible `ofFamily`. -/
+/-- The components of {lean}`ofFamily X φ`. Not a {tactic}`simp` lemma: {tactic}`simp` already
+reduces the projections of the reducible {name}`ofFamily`. -/
 lemma ofFamily_app (X : CategoryOfOperators.{w} C) {Y : Fin X.base.len → C}
     (φ : ∀ j, X.obj j ⟶ Y j) (j : Fin X.base.len) :
     (ofFamily X φ).app j =
@@ -209,15 +222,15 @@ noncomputable instance : Category.{max v w} (CategoryOfOperators.{w} C) where
 
 variable {X Y Z : CategoryOfOperators.{w} C}
 
-/-- Two morphisms of `C^⊗` are equal when their underlying maps of `Fin_*` are, and their
-components agree up to the reordering identifying the fibers of these maps. -/
+/-- Two morphisms of $`C^{\otimes}` are equal when their underlying maps of $`\operatorname{Fin}_*`
+are, and their components agree up to the reordering identifying the fibers of these maps. -/
 @[ext (iff := false)]
 lemma hom_ext {f g : X ⟶ Y} (h : f.base = g.base)
     (h' : ∀ j, f.app j = (listTensorPermIso X.obj (.of_eq (by rw [h]))).hom ≫ g.app j) :
     f = g :=
   Hom.ext' h h'
 
-/-- The components of equal morphisms of `C^⊗` agree up to the reordering identifying the
+/-- The components of equal morphisms of $`C^{\otimes}` agree up to the reordering identifying the
 fibers of their underlying maps. -/
 lemma congr_app {f g : X ⟶ Y} (h : f = g) (j : Fin Y.base.len) :
     f.app j = (listTensorPermIso X.obj (.of_eq (by rw [h]))).hom ≫ g.app j := by
@@ -276,20 +289,22 @@ lemma ofFamily_comp_app {Y' : Fin X.base.len → C} (φ : ∀ j, X.obj j ⟶ Y' 
     listTensorPermIso_hom_eqToHom_assoc X.obj _ (List.flatMap_singleton' _)]
   simp only [listTensorPermIso_hom_listTensorPermIso_hom_assoc]
 
-/-! ### The functor to `Fin_*` -/
+/-! ### The functor to $`\operatorname{Fin}_*` -/
 
 variable (C) in
-/-- The functor `C^⊗ ⥤ Fin_*` sending a family over `⟨n⟩` to `⟨n⟩`. -/
+/-- The functor $`C^{\otimes} \longrightarrow \operatorname{Fin}_*` sending a family over
+$`\langle n\rangle` to $`\langle n\rangle`. -/
 @[expose, implicit_reducible, simps]
 def toFinPointed : CategoryOfOperators.{w} C ⥤ FinPointed.{w} where
   obj X := X.base
   map f := f.base
 
-/-- Every morphism of `C^⊗` lifts its underlying map of `Fin_*`. -/
+/-- Every morphism of $`C^{\otimes}` lifts its underlying map of $`\operatorname{Fin}_*`. -/
 instance isHomLift_base (f : X ⟶ Y) : (toFinPointed C).IsHomLift f.base f :=
   inferInstanceAs ((toFinPointed C).IsHomLift ((toFinPointed C).map f) f)
 
-/-- A morphism `f` lifts a map `g` of `Fin_*` exactly when `g` is its underlying map. -/
+/-- A morphism {lean}`f` lifts a map {lean}`g` of $`\operatorname{Fin}_*` exactly when {lean}`g` is
+its underlying map. -/
 lemma isHomLift_iff {f : X ⟶ Y} {g : X.base ⟶ Y.base} :
     (toFinPointed C).IsHomLift g f ↔ f.base = g :=
   ⟨fun h ↦ (@IsHomLift.eq_of_isHomLift _ _ _ _ (toFinPointed C) X Y g f h).symm,
@@ -297,8 +312,8 @@ lemma isHomLift_iff {f : X ⟶ Y} {g : X.base ⟶ Y.base} :
 
 /-! ### CoCartesian lifts -/
 
-/-- The coCartesian lift of `f : X.base ⟶ n` starting at `X`: the morphism
-`X ⟶ X.pushforward f` over `f` all of whose components are identities. -/
+/-- The coCartesian lift of {lean}`f : X.base ⟶ n` starting at {lean}`X`: the morphism
+{lean}`X ⟶ X.pushforward f` over {lean}`f` all of whose components are identities. -/
 @[expose, reducible]
 noncomputable def toPushforward (X : CategoryOfOperators.{w} C) {n : FinPointed.{w}}
     (f : X.base ⟶ n) : X ⟶ X.pushforward f :=
@@ -315,7 +330,8 @@ lemma toPushforward_app (X : CategoryOfOperators.{w} C) {n : FinPointed.{w}}
     (X.toPushforward f).app j = 𝟙 (listTensor X.obj (f.fiber j)) :=
   rfl
 
-/-- The components of a composite with the coCartesian lift `X ⟶ f_! X` of `f`. -/
+/-- The components of a composite with the coCartesian lift $`X \longrightarrow f_! X` of {lean}`f`.
+-/
 lemma toPushforward_comp_app {n : FinPointed.{w}} (f : X.base ⟶ n) (g : X.pushforward f ⟶ Y)
     (l : Fin Y.base.len) :
     (X.toPushforward f ≫ g).app l =
@@ -326,7 +342,8 @@ lemma toPushforward_comp_app {n : FinPointed.{w}} (f : X.base ⟶ n) (g : X.push
       (Category.id_comp _)
   rw [comp_app, h]
 
-/-- A morphism out of `X` over `f ≫ g` factors through the coCartesian lift of `f`. -/
+/-- A morphism out of {lean}`X` over $`f \gg g` factors through the coCartesian lift of {lean}`f`.
+-/
 @[implicit_reducible]
 private noncomputable def pushforwardDesc {n : FinPointed.{w}} (f : X.base ⟶ n) (g : n ⟶ Y.base)
     (φ : X ⟶ Y) (hφ : φ.base = f ≫ g) : X.pushforward f ⟶ Y :=
@@ -351,9 +368,9 @@ private lemma pushforwardDesc_toPushforward_comp {n : FinPointed.{w}} (f : X.bas
     listTensorPermIso_self, Iso.refl_hom, Category.id_comp, Iso.inv_hom_id_assoc,
     listTensorPermIso_self, Iso.refl_hom, Category.id_comp]
 
-/-- **The coCartesian lifts of the category of operators.** The morphism `X ⟶ f_! X` over `f`
-whose components are identities is strongly coCartesian: a morphism out of `X` over `f ≫ g`
-factors uniquely through it by a morphism over `g`. -/
+/-- *The coCartesian lifts of the category of operators.* The morphism $`X \longrightarrow f_! X`
+over {lean}`f` whose components are identities is strongly coCartesian: a morphism out of {lean}`X`
+over $`f \gg g` factors uniquely through it by a morphism over $`g`. -/
 instance isStronglyCocartesian_toPushforward (X : CategoryOfOperators.{w} C)
     {n : FinPointed.{w}} (f : X.base ⟶ n) :
     (toFinPointed C).IsStronglyCocartesian f (X.toPushforward f) where
@@ -369,8 +386,8 @@ instance isStronglyCocartesian_toPushforward (X : CategoryOfOperators.{w} C)
 /-! ### The fibers -/
 
 variable (C) in
-/-- The inclusion `C^n ⥤ C^⊗` of the families over `⟨n⟩`, sending a family of maps to the
-morphism over the identity of `⟨n⟩` that they give. -/
+/-- The inclusion $`C^n \longrightarrow C^{\otimes}` of the families over $`\langle n\rangle`,
+sending a family of maps to the morphism over the identity of $`\langle n\rangle` that they give. -/
 @[expose, implicit_reducible, simps obj]
 noncomputable def ι (n : FinPointed.{w}) :
     (Fin n.len → C) ⥤ CategoryOfOperators.{w} C where
@@ -394,22 +411,22 @@ lemma ι_map_app {n : FinPointed.{w}} {Y Y' : Fin n.len → C} (φ : Y ⟶ Y')
       (listTensorPermIso Y (.of_eq (FinPointed.fiber_id j))).hom ≫ (ρ_ (Y j)).hom ≫ φ j := by
   simp [ι]
 
-/-- The families over `⟨n⟩` lie over `⟨n⟩`. -/
+/-- The families over $`\langle n\rangle` lie over $`\langle n\rangle`. -/
 lemma ι_comp_toFinPointed (n : FinPointed.{w}) :
     ι C n ⋙ toFinPointed C = (Functor.const _).obj n :=
   rfl
 
-/-- A morphism of `C^⊗` is the coCartesian lift `X ⟶ f_! X` of its underlying map followed by the
-morphism over the identity given by its components. -/
+/-- A morphism of $`C^{\otimes}` is the coCartesian lift $`X \longrightarrow f_! X` of its
+underlying map followed by the morphism over the identity given by its components. -/
 lemma toPushforward_comp_ι_map (f : X ⟶ Y) :
     X.toPushforward f.base ≫ (ι C Y.base).map (X := (X.pushforward f.base).obj) f.app = f :=
   -- The map `(ι C n).map φ` is `Hom.ofFamily _ φ`.
   hom_ext (Category.comp_id f.base) fun j ↦
     (comp_ofFamily_app (X.toPushforward f.base) f.app j).trans (by simp)
 
-/-- **Morphisms with invertible components are strongly coCartesian.** A morphism of `C^⊗` all of
-whose components are isomorphisms is the coCartesian lift `X ⟶ f_! X` of its underlying map
-followed by an isomorphism over the identity. -/
+/-- *Morphisms with invertible components are strongly coCartesian.* A morphism of $`C^{\otimes}`
+all of whose components are isomorphisms is the coCartesian lift $`X \longrightarrow f_! X` of its
+underlying map followed by an isomorphism over the identity. -/
 lemma isStronglyCocartesian_of_isIso_app (f : X ⟶ Y) (hf : ∀ j, IsIso (f.app j)) :
     (toFinPointed C).IsStronglyCocartesian f.base f := by
   have : IsIso (Y := Y.obj) (X := (X.pushforward f.base).obj) f.app := (isIso_pi_iff _).2 hf
@@ -428,8 +445,9 @@ instance (n : FinPointed.{w}) : (ι C n).Faithful where
     simpa using h'
 
 variable (C) in
-/-- The inclusion of the families over `⟨n⟩`, as a functor `C^n ⥤ (C^⊗)_⟨n⟩` to the fiber
-of `toFinPointed C` over `⟨n⟩`. It is an equivalence (`fiberEquivalence`). -/
+/-- The inclusion of the families over $`\langle n\rangle`, as a functor
+$`C^n \longrightarrow (C^{\otimes})_{\langle n\rangle}` to the fiber of {lean}`toFinPointed C` over
+$`\langle n\rangle`. It is an equivalence ({forward}`fiberEquivalence`). -/
 @[expose]
 noncomputable def toFiber (n : FinPointed.{w}) : (Fin n.len → C) ⥤ (toFinPointed C).Fiber n :=
   Functor.Fiber.inducedFunctor (ι_comp_toFinPointed n)
@@ -453,8 +471,8 @@ lemma toFiber_comp_fiberInclusion_map {n : FinPointed.{w}} {Y Y' : Fin n.len →
 instance (n : FinPointed.{w}) : (toFiber C n).Faithful :=
   Functor.Faithful.of_comp_eq (Functor.Fiber.inducedFunctor_comp _)
 
-/-- A morphism of families over `⟨n⟩` lying over the identity is a family of maps of their
-members. -/
+/-- A morphism of families over $`\langle n\rangle` lying over the identity is a family of maps of
+their members. -/
 lemma exists_ι_map_eq {n : FinPointed.{w}} {Y Y' : Fin n.len → C}
     (χ : (ι C n).obj Y ⟶ (ι C n).obj Y') (hχ : χ.base = 𝟙 n) :
     ∃ φ : Y ⟶ Y', (ι C n).map φ = χ := by
@@ -478,8 +496,8 @@ instance (n : FinPointed.{w}) : (toFiber C n).EssSurj where
 instance (n : FinPointed.{w}) : (toFiber C n).IsEquivalence where
 
 variable (C) in
-/-- The fiber of `C^⊗` over `⟨n⟩` is equivalent to `C^n`, by the inclusion of the families
-over `⟨n⟩`. -/
+/-- The fiber of $`C^{\otimes}` over $`\langle n\rangle` is equivalent to $`C^n`, by the inclusion
+of the families over $`\langle n\rangle`. -/
 noncomputable def fiberEquivalence (n : FinPointed.{w}) :
     (Fin n.len → C) ≌ (toFinPointed C).Fiber n :=
   (toFiber C n).asEquivalence

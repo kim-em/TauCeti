@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Free
 public import Mathlib.CategoryTheory.Bicategory.Strict.Basic
 
+set_option doc.verso true
+
 /-!
 # Non-strictness of free bicategories
 
@@ -19,12 +21,12 @@ even its formal identity does not satisfy the strict left identity law.
 This distinction explains the strictness hypothesis when extracting ordinary double
 categories from represented path double categories.
 
-The construction used here is Yuma Mizuno's `CategoryTheory.FreeBicategory` in Mathlib.
+The construction used here is Yuma Mizuno's {name}`CategoryTheory.FreeBicategory` in Mathlib.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Proposition 3.13.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Proposition 3.13.
 -/
 
 public section

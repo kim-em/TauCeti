@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Bicategory.CatEnriched
 public import Mathlib.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 public import TauCeti.CategoryTheory.DoubleCategory.Globular.Pasting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The globular strict bicategories of a double category
@@ -18,16 +21,19 @@ associators and unitors are induced by the equalities in the horizontal edge cat
 Interchange supplies the exchange law. Applying the construction to the transpose gives the
 vertical strict bicategory, with globular cells read from left to right.
 
-Mathlib's `CatEnriched` construction supplies the `Bicategory` and `Bicategory.Strict`
-instances from the globular hom-categories and horizontal pasting. Object wrappers keep the
-two directions separate from the explicitly supplied edge category structures.
-`StrictDoubleFunctor.mapHorizontalBicategory` sends a strict double functor to a strict
-pseudofunctor, including its action on globular cells and coherence maps.
+Mathlib's {forward_lean (ns := CategoryTheory.StrictPseudofunctor)}`CatEnriched` construction
+supplies the {forward_lean (ns := CategoryTheory.StrictPseudofunctor)}`Bicategory` and
+{name (full := CategoryTheory.Bicategory.Strict)}`Bicategory.Strict` instances from the globular
+hom-categories and horizontal pasting. Object wrappers keep the two directions separate from the
+explicitly supplied edge category structures.
+{forward (full := TauCeti.StrictDoubleFunctor.mapHorizontalBicategory)}`StrictDoubleFunctor.mapHorizontalBicategory`
+sends a strict double functor to a strict pseudofunctor, including its action on globular cells and
+coherence maps.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; arXiv:2506.23651, Definitions 3.1–3.3.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; arXiv:2506.23651, Definitions 3.1–3.3.
 -/
 
 public section
@@ -41,7 +47,7 @@ open CategoryTheory DoubleCategoryStruct
 variable {O : Type u} {H : Category.{h} O} {V : Category.{v} O}
   (D : StrictDoubleCategory.{s} O H V)
 
-/-- The objects of the horizontal globular bicategory of `D`. Its 1-cells are horizontal
+/-- The objects of the horizontal globular bicategory of {lean}`D`. Its 1-cells are horizontal
 edges and its 2-cells are horizontal globular cells. -/
 @[ext]
 structure HorizontalBicategory (D : StrictDoubleCategory.{s} O H V) where
@@ -157,7 +163,8 @@ theorem hCompIso_hom_eq_whisker {a b c : D.HorizontalBicategory}
     (HorizontalBicategory.hComp_cell e.hom e'.hom).symm
 
 /-- The vertical globular bicategory, obtained by applying the horizontal construction to the
-transpose. Its 2-cells are read from left to right and composed by horizontal pasting in `D`. -/
+transpose. Its 2-cells are read from left to right and composed by horizontal pasting in {lean}`D`.
+-/
 abbrev VerticalBicategory := D.transpose.HorizontalBicategory
 
 namespace VerticalBicategory
@@ -255,7 +262,7 @@ theorem mapHorizontalBicategory_map₂_cell (F : StrictDoubleFunctor D₁ D₂)
       (F.map α.cell).cast rfl rfl (F.vMap_id a.obj) (F.vMap_id b.obj) :=
   (horizontalGlobularFunctor_map_cell F α)
 
-/-- A 2-cell mapped by `F.mapHorizontalBicategory` agrees heterogeneously with a target
+/-- A 2-cell mapped by {lean}`F.mapHorizontalBicategory` agrees heterogeneously with a target
 2-cell between equal 1-cells if and only if their underlying double-category cells agree
 heterogeneously. -/
 theorem mapHorizontalBicategory_map₂_heq_iff (F : StrictDoubleFunctor D₁ D₂)

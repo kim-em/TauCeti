@@ -9,23 +9,30 @@ public import Mathlib.Algebra.Algebra.Hom
 public import Mathlib.CategoryTheory.Center.Linear
 public import TauCeti.CategoryTheory.Linear.Endomorphism
 public import TauCeti.CategoryTheory.Linear.FunctorCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The centre of a preadditive or linear category and its scalar action
 
-Mathlib makes the centre `CatCenter C` of a preadditive category `C` a ring and records that it is
-commutative (`IsMulCommutative (CatCenter C)`). This file bundles the two into a `CommRing`
-instance. For an `R`-linear category `C`, the centre is the endomorphism ring of the identity
-functor in the `R`-linear category `C ⥤ C`, so Mathlib makes it an `R`-module, and for a
-commutative semiring `R` an `R`-algebra (`CategoryTheory.Linear.instAlgebraEnd`), in which `a : R`
-acts on every object as the scalar `a`. The lemmas `CatCenter.app_smul` and
-`CatCenter.algebraMap_app` evaluate scalar multiples and scalars on an object. The evaluation at an
-object is the homomorphism of algebras `CatCenter.appAlgHom`.
+Mathlib makes the centre {name (full := CategoryTheory.CatCenter)}`CatCenter` of a preadditive
+category $`C` a ring and records that it is commutative ({name}`IsMulCommutative` for
+{name}`CategoryTheory.CatCenter` of $`C`). This file bundles the two into a {name}`CommRing`
+instance. For an $`R`-linear category $`C`, the centre is the endomorphism ring of the identity
+functor in the $`R`-linear category of functors from $`C` to $`C`, so Mathlib makes it an
+$`R`-module, and for a commutative semiring $`R` an $`R`-algebra
+({name}`CategoryTheory.Linear.instAlgebraEnd`), in which $`a : R` acts on every object as the scalar
+$`a`. The lemmas {forward (full := CategoryTheory.CatCenter.app_smul)}`CatCenter.app_smul` and
+{forward (full := CategoryTheory.CatCenter.algebraMap_app)}`CatCenter.algebraMap_app` evaluate
+scalar multiples and scalars on an object. The evaluation at an object is the homomorphism of
+algebras {forward (full := CategoryTheory.CatCenter.appAlgHom)}`CatCenter.appAlgHom`.
 
-Conversely, every preadditive category is linear over its centre. Mathlib's `CatCenter.smul_eq`
-uses postcomposition, whereas `Linear.ofRingMorphism` uses precomposition. We use naturality to
-transport the module structure along the identity, preserving the existing action on morphisms
-definitionally.
+Conversely, every preadditive category is linear over its centre. Mathlib's
+{name (full := CategoryTheory.CatCenter.smul_eq)}`CatCenter.smul_eq` uses postcomposition, whereas
+{name (full := CategoryTheory.Linear.ofRingMorphism)}`Linear.ofRingMorphism` uses precomposition. We
+use naturality to transport the module structure along the identity, preserving the existing action
+on morphisms definitionally.
 -/
 
 @[expose] public section
@@ -51,14 +58,14 @@ instance instLinear : Linear (CatCenter C) C where
 
 variable {R : Type w}
 
-/-- A scalar multiple of an element of the centre acts on every object `X` as the scalar multiple
-of its component at `X`. -/
+/-- A scalar multiple of an element of the centre acts on every object {lean}`X` as the scalar
+multiple of its component at {lean}`X`. -/
 @[simp]
 lemma app_smul [Semiring R] [Linear R C] (r : R) (z : CatCenter C) (X : C) :
     (r • z).app X = r • z.app X := by
   rw [CatCenter.app, End.smul_asHom, NatTrans.app_smul]
 
-/-- The image of `a : R` in the centre acts on every object `X` as `a • 𝟙 X`.
+/-- The image of $`a : R` in the centre acts on every object {lean}`X` as $`a \cdot 𝟙 X`.
 
 This is not a simp lemma: categories of concrete objects state the action on elements instead. -/
 lemma algebraMap_app [CommSemiring R] [Linear R C] (a : R) (X : C) :

@@ -8,13 +8,16 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Adjunction.Mate
 public import Mathlib.CategoryTheory.Adjunction.Basic
 
+set_option doc.verso true
+
 /-!
 # Precomposition adjunctions on hom-categories
 
-Precomposition with a right adjoint is left adjoint to precomposition with its
-left adjoint. The hom-set equivalence is the inverse of Mathlib's
-`Bicategory.Adjunction.homEquiv₁`. Its unit inserts the original unit before a
-1-cell, and its counit removes the original counit before a 1-cell.
+Precomposition with a right adjoint is left adjoint to precomposition with its left adjoint. The
+hom-set equivalence is the inverse of Mathlib's
+{name (full := CategoryTheory.Bicategory.Adjunction.homEquiv₁)}`Bicategory.Adjunction.homEquiv₁`.
+Its unit inserts the original unit before a 1-cell, and its counit removes the original counit
+before a 1-cell.
 -/
 
 public section

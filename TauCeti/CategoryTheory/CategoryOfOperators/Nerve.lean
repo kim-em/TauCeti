@@ -8,22 +8,27 @@ module
 public import TauCeti.CategoryTheory.CategoryOfOperators.SymmetricMonoidal
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Fiber
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibers of the symmetric operator nerve
 
-The strict fiber over `⟨n⟩` of the nerve of the category of operators of `C` is the nerve
-of the category of `n`-tuples in `C`. Coordinate evaluation therefore identifies it with
-the product of `n` copies of `nerve C`. In particular, the fiber over `⟨1⟩` is strictly
-isomorphic to `nerve C`, and the fiber over `⟨0⟩` is terminal.
+The strict fiber over $`\langle n\rangle` of the nerve of the category of operators of $`C` is the
+nerve of the category of $`n`-tuples in $`C`. Coordinate evaluation therefore identifies it with the
+product of $`n` copies of $`\operatorname{nerve}(C)`. In particular, the fiber over
+$`\langle1\rangle` is strictly isomorphic to $`\operatorname{nerve}(C)`, and the fiber over
+$`\langle0\rangle` is terminal.
 
-The comparisons are degreewise comparisons of composable strings. This keeps the natural
-universe `max u v` for a category with objects in `Type u` and morphisms in `Type v`:
-the operator base `FinPointed` is taken in that universe.
+The comparisons are degreewise comparisons of composable strings. This keeps the natural universe
+$`\max(u, v)` for a category with objects in {forward_lean}`Type u` and morphisms in
+{forward_lean}`Type v`: the operator base
+{forward_lean (ns := TauCeti.CategoryOfOperators)}`FinPointed` is taken in that universe.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Construction 2.0.0.1.
+* J. Lurie, _Higher Algebra_, Construction 2.0.0.1.
 -/
 
 public section
@@ -136,7 +141,7 @@ lemma nerveFiberIso_hom_eval (b : FinPointed.{max u v}) (i : Fin b.len) :
       nerveMap (CategoryTheory.Pi.eval (fun _ : Fin b.len ↦ C) i) := by
   simp [nerveFiberEval]
 
-/-- The coordinate comparison from the strict fiber to the product of copies of `nerve C`. -/
+/-- The coordinate comparison from the strict fiber to the product of copies of {lean}`nerve C`. -/
 noncomputable def nerveFiberPiIso (b : FinPointed.{max u v}) :
     (fiber (nerveMap (toFinPointed C)) (nerveEquiv.symm b) : SSet) ≅
       ∏ᶜ (fun _ : Fin b.len ↦ nerve C) :=
@@ -156,7 +161,8 @@ lemma nerveFiberPiIso_inv_eval (b : FinPointed.{max u v}) (i : Fin b.len) :
       Pi.π (fun _ : Fin b.len ↦ nerve C) i := by
   rw [← nerveFiberPiIso_hom_π, Iso.inv_hom_id_assoc]
 
-/-- The fiber over `⟨1⟩` is strictly isomorphic to the nerve of the original category. -/
+/-- The fiber over $`\langle1\rangle` is strictly isomorphic to the nerve of the original category.
+-/
 noncomputable def nerveFiberOneIso :
     (fiber (nerveMap (toFinPointed C)) (nerveEquiv.symm (FinPointed.mk 1)) : SSet) ≅ nerve C :=
   nerveFiberPiIso C (FinPointed.mk 1) ≪≫
@@ -179,7 +185,7 @@ noncomputable def isTerminalNerveFiberZero :
     (nerveFiberPiIso C (FinPointed.mk 0)).symm
 
 /-- The operator nerve of a monoidal category with one object and one morphism is the
-nerve of `FinPointed`, with its given projection as the forward map. -/
+nerve of {name}`FinPointed`, with its given projection as the forward map. -/
 noncomputable def nerveIsoOfSubsingleton [Subsingleton C] [Quiver.IsThin C] :
     nerve (CategoryOfOperators.{max u v} C) ≅ nerve FinPointed.{max u v} :=
   let e := (toFinPointed.{max u v} C).asIsomorphism

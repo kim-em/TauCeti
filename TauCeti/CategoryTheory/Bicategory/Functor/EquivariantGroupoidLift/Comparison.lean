@@ -9,27 +9,38 @@ public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Cat
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
 public import Mathlib.CategoryTheory.Bicategory.Modification.Pseudo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherence of the normalized transport comparison
 
-Reconstructing a lift from normalized transport inserts the identity action functor and
-chosen inverse fiber comparisons. The canonical isomorphisms `toLiftTransportIso` remove
-these extra functors. Here we prove that they also preserve the unit and composition
-comparisons, so that reconstruction recovers coherent transport rather than just its
-individual functors.
+Reconstructing a lift from normalized transport inserts the identity action functor and chosen
+inverse fiber comparisons. The canonical isomorphisms
+{forward (full := TauCeti.EquivariantGroupoidLift.NormalizedTransport.toLiftTransportIso)}`toLiftTransportIso`
+remove these extra functors. Here we prove that they also preserve the unit and composition
+comparisons, so that reconstruction recovers coherent transport rather than just its individual
+functors.
 
-The prescribed transports form `transportPseudofunctor`. The strong transformations
-`toLiftTransportHom` and `toLiftTransportInv` compare it with the transport pseudofunctor
-of the reconstructed lift, and their composites are identities up to invertible modifications.
-This compares transport along the parameter category; it does not yet construct a
-biequivalence of the bicategories of equivariant lifts and normalized data.
+The prescribed transports form
+{forward (full := TauCeti.EquivariantGroupoidLift.NormalizedTransport.transportPseudofunctor)}`transportPseudofunctor`.
+The strong transformations
+{forward (full := TauCeti.EquivariantGroupoidLift.NormalizedTransport.toLiftTransportHom)}`toLiftTransportHom`
+and
+{forward (full := TauCeti.EquivariantGroupoidLift.NormalizedTransport.toLiftTransportInv)}`toLiftTransportInv`
+compare it with the transport pseudofunctor of the reconstructed lift, and their composites are
+identities up to invertible modifications. This compares transport along the parameter category; it
+does not yet construct a biequivalence of the bicategories of equivariant lifts and normalized data.
 
-The constructions use `NormalizedTransport.toLift` and its canonical comparison.
-The pseudofunctor assembly follows `EquivariantGroupoidLift.transportPseudofunctor`,
-and the strong transformations and modifications follow the identity-component constructions
-in `CategoryTheory.Pseudofunctor.toEquivariantGroupoidLiftTransportHom` and its inverse.
-The coherence conventions are those of Johnson–Yau, *2-Dimensional Categories*, Chapter 4.
+The constructions use
+{name (full := TauCeti.EquivariantGroupoidLift.NormalizedTransport.toLift)}`NormalizedTransport.toLift`
+and its canonical comparison. The pseudofunctor assembly follows
+{name (full := TauCeti.EquivariantGroupoidLift.transportPseudofunctor)}`EquivariantGroupoidLift.transportPseudofunctor`,
+and the strong transformations and modifications follow the identity-component constructions in
+{name (scope := "TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.Trivial")}`CategoryTheory.Pseudofunctor.toEquivariantGroupoidLiftTransportHom`
+and its inverse. The coherence conventions are those of Johnson–Yau, _2-Dimensional Categories_,
+Chapter 4.
 -/
 
 public section

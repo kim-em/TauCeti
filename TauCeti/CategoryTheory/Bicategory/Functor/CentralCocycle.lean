@@ -11,58 +11,70 @@ public import Mathlib.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
 public import Mathlib.CategoryTheory.Center.Basic
 public import Mathlib.CategoryTheory.SingleObj
 public import TauCeti.CategoryTheory.Category.Cat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Central compositors of pseudofunctors and `2`-cocycles
+# Central compositors of pseudofunctors and $`2`-cocycles
 
-Let a monoid `G` act on a category `C` by the identity functor at every `g : G`, and choose the
-comparison isomorphisms of this action among the central automorphisms of `C`, that is, among
-the units of the center `CatCenter C = End (𝟭 C)`. Such a choice is a function
-`c : G × G → (CatCenter C)ˣ`, the compositor `T_(h * g) ≅ T_g ⋙ T_h` being `c (h, g)`. This file
-shows that the coherence of the compositors has mathematical content: the associativity
-condition is the multiplicative `2`-cocycle identity, and changing the identifications of the
-transport functors with the identity by central units `b : G → (CatCenter C)ˣ` multiplies `c`
-by the coboundary of `b`.
+Let a monoid $`G` act on a category $`C` by the identity functor at every $`g : G`, and choose the
+comparison isomorphisms of this action among the central automorphisms of $`C`, that is, among the
+units of the center $`\operatorname{CatCenter}(C) = \operatorname{End}(\mathbb{1}_C)`. Such a choice
+is a function $`c : G \times G \to \operatorname{CatCenter}(C)^\times`, the compositor
+$`T_{h \cdot g} \cong T_g \ggg T_h` being $`c(h, g)`. This file shows that the coherence of the
+compositors has mathematical content: the associativity condition is the multiplicative $`2`-cocycle
+identity, and changing the identifications of the transport functors with the identity by central
+units $`b : G \to \operatorname{CatCenter}(C)^\times` multiplies $`c` by the coboundary of $`b`.
 
-Since the center of `C` is commutative and the action functors are identities, `G` acts
-trivially on the coefficients. The cocycle identity is therefore that of
-`groupCohomology.IsMulCocycle₂` for the trivial action,
-`c (g * h, j) * c (g, h) = c (h, j) * c (g, h * j)`, and the coboundary that of
-`groupCohomology.IsMulCoboundary₂`. They are stated explicitly, since Mathlib has no
-trivial-action instance on an arbitrary commutative group. The same identity, for central units
-indexed by an additive monoid, is the associativity axiom of Mathlib's
-`CategoryTheory.TwistShiftData`, which twists the compositors of a shift by central units.
+Since the center of $`C` is commutative and the action functors are identities, $`G` acts trivially
+on the coefficients. The cocycle identity is therefore that of
+{name (scope := "Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree")}`groupCohomology.IsMulCocycle₂`
+for the trivial action, $`c(g \cdot h, j) \cdot c(g, h) = c(h, j) \cdot c(g, h \cdot j)`, and the
+coboundary that of
+{name (scope := "Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree")}`groupCohomology.IsMulCoboundary₂`.
+They are stated explicitly, since Mathlib has no trivial-action instance on an arbitrary commutative
+group. The same identity, for central units indexed by an additive monoid, is the associativity
+axiom of Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Shift.Twist")}`CategoryTheory.TwistShiftData`, which twists
+the compositors of a shift by central units.
 
 ## Main declarations
 
-* `TauCeti.centralUnitIso C z`: the invertible `2`-cell of `Cat` on the identity functor of `C`
-  whose components are those of the central unit `z`.
-* `TauCeti.centralUnitIso_associativity_iff`: the associativity condition of a pseudofunctor out
-  of `LocallyDiscrete (SingleObj G)` whose `1`-cells are identities and whose compositors are
-  `centralUnitIso C (c (h, g))` holds at `(g, h, j)` if and only if `c` satisfies the `2`-cocycle
-  identity there. `TauCeti.centralUnitIso_left_unitor_iff` and
-  `TauCeti.centralUnitIso_right_unitor_iff` treat the unit conditions.
-* `TauCeti.centralCocyclePseudofunctor c hc`: the pseudofunctor
-  `LocallyDiscrete (SingleObj G) ⥤ᵖ Cat` attached to a `2`-cocycle `c`, with identity `1`-cells,
-  compositors `c` and unit comparison `(c (1, 1))⁻¹`.
-* `TauCeti.centralUnitIso_naturality_comp_iff`: the composition condition of a strong
-  transformation with identity components and naturality `2`-cells `centralUnitIso C (b g)`
-  between two such pseudofunctors holds if and only if the compositors differ by the coboundary
-  of `b`.
-* `TauCeti.centralCocycleStrongTrans b hb`: the resulting strong transformation
-  `centralCocyclePseudofunctor c hc ⟶ centralCocyclePseudofunctor c' hc'` when
-  `c' (g, h) = b g * b h / b (g * h) * c (g, h)`.
+* {forward}`TauCeti.centralUnitIso` applied to $`C` and $`z`: the invertible $`2`-cell of
+  {name (full := CategoryTheory.Cat)}`Cat` on the identity functor of $`C` whose components are
+  those of the central unit $`z`.
+* {forward}`TauCeti.centralUnitIso_associativity_iff`: the associativity condition of a
+  pseudofunctor out of {forward_lean (ns := CategoryTheory)}`LocallyDiscrete (SingleObj G)` whose
+  $`1`-cells are identities and whose compositors are
+  {name (full := TauCeti.centralUnitIso)}`centralUnitIso` applied to $`C` and $`c(h, g)` holds at
+  $`(g, h, j)` if and only if $`c` satisfies the $`2`-cocycle identity there.
+  {forward}`TauCeti.centralUnitIso_left_unitor_iff` and
+  {forward}`TauCeti.centralUnitIso_right_unitor_iff` treat the unit conditions.
+* {forward}`TauCeti.centralCocyclePseudofunctor` applied to $`c` and $`hc`: the pseudofunctor from
+  {name (full := CategoryTheory.LocallyDiscrete)}`LocallyDiscrete` of
+  {name (full := CategoryTheory.SingleObj)}`SingleObj` $`G` to
+  {name (full := CategoryTheory.Cat)}`Cat` attached to a $`2`-cocycle $`c`, with identity
+  $`1`-cells, compositors $`c` and unit comparison $`(c (1, 1))^{-1}`.
+* {forward}`TauCeti.centralUnitIso_naturality_comp_iff`: the composition condition of a strong
+  transformation with identity components and naturality $`2`-cells
+  {name (full := TauCeti.centralUnitIso)}`centralUnitIso` applied to $`C` and $`b(g)` between two
+  such pseudofunctors holds if and only if the compositors differ by the coboundary of $`b`.
+* {forward}`TauCeti.centralCocycleStrongTrans` applied to $`b` and $`hb`: the resulting strong
+  transformation from {forward}`TauCeti.centralCocyclePseudofunctor` applied to $`c` and $`hc` to
+  {forward}`TauCeti.centralCocyclePseudofunctor` applied to $`c'` and $`hc'` when
+  $`c'(g, h) = b(g) \cdot b(h) / b(g \cdot h) \cdot c(g, h)`.
 
 ## References
 
 Choices of transport functors whose composition isomorphisms need not be coherent, and the
 resulting role of coherence for categorical actions, are discussed in
 
-* Edward Frenkel, [Langlands Correspondence for Loop Groups](https://math.berkeley.edu/~frenkel/loop.pdf),
-  §1.3.
+* Edward Frenkel, [Langlands Correspondence for Loop
+  Groups](https://math.berkeley.edu/~frenkel/loop.pdf), §1.3.
 
 The pseudofunctor and strong-transformation axioms are those of
-* Niles Johnson and Donald Yau, *2-Dimensional Categories*, arXiv:2002.06055, Chapter 4.
+* Niles Johnson and Donald Yau, _2-Dimensional Categories_, arXiv:2002.06055, Chapter 4.
 -/
 
 public section
@@ -79,8 +91,9 @@ section CentralUnitIso
 
 variable (C : Type w) [Category.{v} C]
 
-/-- The invertible `2`-cell of `Cat` on the identity functor of `C` given by a unit `z` of the
-center of `C`: its components are the automorphisms `z.app X` of the objects `X` of `C`. -/
+/-- The invertible $`2`-cell of {name}`Cat` on the identity functor of {lean}`C` given by a unit
+{lean}`z` of the center of {lean}`C`: its components are the automorphisms
+{lean}`(z : CatCenter C).app` at $`X` of the objects $`X` of {lean}`C`. -/
 def centralUnitIso (z : (CatCenter C)ˣ) : 𝟙 (Cat.of C) ≅ 𝟙 (Cat.of C) :=
   Cat.Hom.isoMk (Aut.unitsEndEquivAut (𝟭 C) z).asIso
 
@@ -138,10 +151,10 @@ end CentralUnitIso
 
 variable {G : Type u} [Monoid G] (C : Type w) [Category.{v} C]
 
-/-- The associativity condition of a pseudofunctor out of `LocallyDiscrete (SingleObj G)` with
-identity `1`-cells and central compositors `centralUnitIso C (c (h, g))` at `g ≫ h = h * g`,
-evaluated at `(g, h, j)`, is the `2`-cocycle identity
-`c (j * h, g) * c (j, h) = c (h, g) * c (j, h * g)` of `c` at `(j, h, g)`. -/
+/-- The associativity condition of a pseudofunctor out of {lean}`LocallyDiscrete (SingleObj G)` with
+identity $`1`-cells and central compositors {lean}`centralUnitIso C (c (h, g))` at
+$`g \gg h = h \cdot g`, evaluated at $`(g, h, j)`, is the $`2`-cocycle identity
+{lean}`c (j * h, g) * c (j, h) = c (h, g) * c (j, h * g)` of {lean}`c` at $`(j, h, g)`. -/
 lemma centralUnitIso_associativity_iff (c : G × G → (CatCenter C)ˣ) (g h j : G) :
     (centralUnitIso C (c (j, h * g))).hom ≫ (centralUnitIso C (c (h, g))).hom ▷ 𝟙 (Cat.of C) ≫
         (α_ (𝟙 (Cat.of C)) (𝟙 (Cat.of C)) (𝟙 (Cat.of C))).hom ≫
@@ -158,18 +171,20 @@ lemma centralUnitIso_associativity_iff (c : G × G → (CatCenter C)ˣ) (g h j :
   rw [centralUnitIso_hom_eq_id_iff, ← mul_assoc, ← mul_inv_rev, mul_inv_eq_one,
     eq_comm, mul_comm (c (j, h * g)) (c (h, g))]
 
-/-- The left unit condition of a pseudofunctor out of `LocallyDiscrete (SingleObj G)` with
-identity `1`-cells, central compositors `centralUnitIso C (c (h, g))` at `g ≫ h = h * g` and
-unit comparison `centralUnitIso C u`, evaluated at `g`, is `c (g, 1) * u = 1`. -/
+/-- The left unit condition of a pseudofunctor out of {lean}`LocallyDiscrete (SingleObj G)` with
+identity $`1`-cells, central compositors {name (full := TauCeti.centralUnitIso)}`centralUnitIso`
+applied to $`C` and $`c(h, g)` at $`g \gg h = h \cdot g` and unit comparison
+{lean}`centralUnitIso C u`, evaluated at {lean}`g`, is {lean}`c (g, 1) * u = 1`. -/
 lemma centralUnitIso_left_unitor_iff (c : G × G → (CatCenter C)ˣ) (u : (CatCenter C)ˣ) (g : G) :
     (centralUnitIso C (c (g, 1))).hom ≫ (centralUnitIso C u).hom ▷ 𝟙 (Cat.of C) ≫
         (λ_ (𝟙 (Cat.of C))).hom = 𝟙 _ ↔ c (g, 1) * u = 1 := by
   simp only [centralUnitIso_hom_whiskerRight_id, Cat.leftUnitor_hom, Category.comp_id,
     centralUnitIso_hom_comp_hom, centralUnitIso_hom_eq_id_iff]
 
-/-- The right unit condition of a pseudofunctor out of `LocallyDiscrete (SingleObj G)` with
-identity `1`-cells, central compositors `centralUnitIso C (c (h, g))` at `g ≫ h = h * g` and
-unit comparison `centralUnitIso C u`, evaluated at `g`, is `c (1, g) * u = 1`. -/
+/-- The right unit condition of a pseudofunctor out of {lean}`LocallyDiscrete (SingleObj G)` with
+identity $`1`-cells, central compositors {name (full := TauCeti.centralUnitIso)}`centralUnitIso`
+applied to $`C` and $`c(h, g)` at $`g \gg h = h \cdot g` and unit comparison
+{lean}`centralUnitIso C u`, evaluated at {lean}`g`, is {lean}`c (1, g) * u = 1`. -/
 lemma centralUnitIso_right_unitor_iff (c : G × G → (CatCenter C)ˣ) (u : (CatCenter C)ˣ)
     (g : G) :
     (centralUnitIso C (c (1, g))).hom ≫ 𝟙 (Cat.of C) ◁ (centralUnitIso C u).hom ≫
@@ -177,11 +192,11 @@ lemma centralUnitIso_right_unitor_iff (c : G × G → (CatCenter C)ˣ) (u : (Cat
   simp only [centralUnitIso_id_whiskerLeft_hom, Cat.rightUnitor_hom,
     Category.comp_id, centralUnitIso_hom_comp_hom, centralUnitIso_hom_eq_id_iff]
 
-/-- The pseudofunctor `LocallyDiscrete (SingleObj G) ⥤ᵖ Cat` attached to a `2`-cocycle `c` of
-`G` with coefficients in the central units of `C`, for the trivial action. It sends the unique
-object to `C` and every `g` to the identity functor; its composition comparison at
-`g ≫ h = h * g` is `centralUnitIso C (c (h, g))`, and its unit comparison is
-`centralUnitIso C (c (1, 1))⁻¹`. -/
+/-- The pseudofunctor {lean}`LocallyDiscrete (SingleObj G) ⥤ᵖ Cat` attached to a $`2`-cocycle
+{lean}`c` of {lean}`G` with coefficients in the central units of {lean}`C`, for the trivial action.
+It sends the unique object to {lean}`C` and every $`g` to the identity functor; its composition
+comparison at $`g \gg h = h \cdot g` is $`\operatorname{centralUnitIso}(C, c(h, g))`, and its unit
+comparison is {lean}`centralUnitIso C (c (1, 1))⁻¹`. -/
 -- Expose the object assignment so the public map and comparison projections
 -- have their stated types.
 @[expose] def centralCocyclePseudofunctor (c : G × G → (CatCenter C)ˣ)
@@ -230,9 +245,10 @@ end Pseudofunctor
 
 variable (C)
 
-/-- The unit condition of a strong transformation with identity components and naturality
-`2`-cells `centralUnitIso C (b g)`, between pseudofunctors with identity `1`-cells and unit
-comparisons `centralUnitIso C u` and `centralUnitIso C u'`, is `b 1 * u' = u`. -/
+/-- The unit condition of a strong transformation with identity components and naturality $`2`-cells
+{name (full := TauCeti.centralUnitIso)}`centralUnitIso` applied to $`C` and $`b(g)`, between
+pseudofunctors with identity $`1`-cells and unit comparisons {lean}`centralUnitIso C u` and
+{lean}`centralUnitIso C u'`, is {lean}`b 1 * u' = u`. -/
 lemma centralUnitIso_naturality_id_iff (b : G → (CatCenter C)ˣ) (u u' : (CatCenter C)ˣ) :
     (centralUnitIso C (b 1)).hom ≫ 𝟙 (Cat.of C) ◁ (centralUnitIso C u').hom =
         (centralUnitIso C u).hom ▷ 𝟙 (Cat.of C) ≫ (λ_ (𝟙 (Cat.of C))).hom ≫
@@ -242,11 +258,11 @@ lemma centralUnitIso_naturality_id_iff (b : G → (CatCenter C)ˣ) (u u' : (CatC
     Cat.leftUnitor_hom, Cat.rightUnitor_inv, Category.comp_id, centralUnitIso_hom_comp_hom]
   rw [centralUnitIso_hom_inj]
 
-/-- The composition condition of a strong transformation with identity components and
-naturality `2`-cells `centralUnitIso C (b g)`, between pseudofunctors with identity `1`-cells
-and central compositors `centralUnitIso C (c (h, g))` and `centralUnitIso C (c' (h, g))` at
-`g ≫ h = h * g`, evaluated at `(g, h)`, states that `c'` is `c` multiplied by the coboundary of
-`b` at `(h, g)`. -/
+/-- The composition condition of a strong transformation with identity components and naturality
+$`2`-cells {lean}`centralUnitIso C (b g)`, between pseudofunctors with identity $`1`-cells and
+central compositors {lean}`centralUnitIso C (c (h, g))` and {lean}`centralUnitIso C (c' (h, g))` at
+$`g \gg h = h \cdot g`, evaluated at $`(g, h)`, states that {lean}`c'` is {lean}`c` multiplied by
+the coboundary of {lean}`b` at $`(h, g)`. -/
 lemma centralUnitIso_naturality_comp_iff (b : G → (CatCenter C)ˣ) (c c' : G × G → (CatCenter C)ˣ)
     (g h : G) :
     (centralUnitIso C (b (h * g))).hom ≫ 𝟙 (Cat.of C) ◁ (centralUnitIso C (c' (h, g))).hom =
@@ -275,12 +291,14 @@ lemma centralUnitIso_naturality_comp_iff (b : G → (CatCenter C)ˣ) (c c' : G �
 
 variable {C}
 
-/-- The strong transformation `centralCocyclePseudofunctor C c hc ⟶
-centralCocyclePseudofunctor C c' hc'` with identity components whose naturality `2`-cell at `g`
-is `centralUnitIso C (b g)`, when `c'` is `c` multiplied by the coboundary of
-`b : G → (CatCenter C)ˣ`. By `centralUnitIso_naturality_comp_iff`, this coboundary relation is
-also necessary for the identity components and the `2`-cells `centralUnitIso C (b g)` to form a
-strong transformation. -/
+/-- The strong transformation
+{lean}`Pseudofunctor.StrongTrans (centralCocyclePseudofunctor C c hc) (centralCocyclePseudofunctor C c' hc')`
+with identity components whose naturality $`2`-cell at $`g` is
+{name (full := TauCeti.centralUnitIso)}`centralUnitIso` applied to $`C` and $`b(g)`, when {lean}`c'`
+is {lean}`c` multiplied by the coboundary of {lean}`b : G → (CatCenter C)ˣ`. By
+{name}`centralUnitIso_naturality_comp_iff`, this coboundary relation is also necessary for the
+identity components and the $`2`-cells $`\operatorname{centralUnitIso}(C, b(g))` to form a strong
+transformation. -/
 -- Expose the component assignment so the public naturality projection has its stated type.
 @[expose] def centralCocycleStrongTrans {c c' : G × G → (CatCenter C)ˣ}
     {hc : ∀ g h j : G, c (g * h, j) * c (g, h) = c (h, j) * c (g, h * j)}

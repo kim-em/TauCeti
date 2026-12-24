@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.CodiscreteCategory
 public import Mathlib.CategoryTheory.Groupoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Codiscrete categories are groupoids
@@ -15,7 +18,7 @@ The unique morphism in the reverse direction inverts every morphism of a codiscr
 category. This lets the native pair category be used wherever a groupoid is required,
 without replacing its category structure.
 
-`CategoryTheory.Codiscrete.functorOfFun_obj` computes the action on objects of the
+{forward}`CategoryTheory.Codiscrete.functorOfFun_obj` computes the action on objects of the
 functor induced by a function.
 -/
 

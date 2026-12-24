@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.Bicategory.Co
 public import TauCeti.CategoryTheory.Bicategory.SemistrictMonoidal.Basic
 public import TauCeti.Basic.Opposite
 
+set_option doc.verso true
+
 /-!
 # The 2-cell dual of a Gray monoid
 
@@ -22,9 +24,9 @@ strictness does not make associativity of object tensor definitionally true.
 
 ## References
 
-* J. Baez, M. Neuchl, *Higher dimensional algebra I: braided monoidal 2-categories*,
+* J. Baez, M. Neuchl, _Higher dimensional algebra I: braided monoidal 2-categories_,
   Adv. Math. 121 (1996), §2.1.
-* G. M. Kelly, R. Street, *Review of the elements of 2-categories*, Category Seminar,
+* G. M. Kelly, R. Street, _Review of the elements of 2-categories_, Category Seminar,
   Lecture Notes in Mathematics 420 (1974), 75–103.
 -/
 

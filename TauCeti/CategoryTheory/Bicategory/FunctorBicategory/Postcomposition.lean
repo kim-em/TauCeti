@@ -9,30 +9,42 @@ public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Postcompos
 public import TauCeti.CategoryTheory.Bicategory.FunctorBicategory.Precomposition
 import TauCeti.CategoryTheory.Bicategory.Functor.Prelax
 
+set_option doc.verso true
+
 /-!
 # Postcomposition on bicategories of pseudofunctors
 
-Postcomposition by `H : B ⥤ᵖ C` acts on pseudofunctors, strong transformations and
-modifications. The construction `H.postcomposition A` packages these operations as a
-pseudofunctor `(A ⥤ᵖ B) ⥤ᵖ (A ⥤ᵖ C)`. Its unit and composition comparisons are the
-invertible modifications `H.whiskerRightId` and `H.whiskerRightComp`, with components given
-by `H.mapId` and `H.mapComp`.
+Postcomposition by a pseudofunctor $`H` from $`B` to $`C` acts on pseudofunctors, strong
+transformations and modifications. The construction
+{forward}`CategoryTheory.Pseudofunctor.postcomposition` applied to $`H` and $`A` packages these
+operations as a pseudofunctor from the bicategory of pseudofunctors from $`A` to $`B` to the
+bicategory of pseudofunctors from $`A` to $`C`. Its unit and composition comparisons are the
+invertible modifications
+{name (scope := "TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Postcomposition")}`CategoryTheory.Pseudofunctor.whiskerRightId`
+of $`H` and
+{name (scope := "TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Postcomposition")}`CategoryTheory.Pseudofunctor.whiskerRightComp`
+of $`H`, with components given by {name}`CategoryTheory.Pseudofunctor.mapId` of $`H` and
+{name}`CategoryTheory.Pseudofunctor.mapComp` of $`H`.
 
-This follows the packaging of `Pseudofunctor.precomposition`, using
-`Pseudofunctor.whiskerRight` and `Pseudofunctor.whiskerRight₂` from the transformation API
-and Mathlib's bicategory of pseudofunctors, strong transformations, and modifications.
+This follows the packaging of
+{name (full := CategoryTheory.Pseudofunctor.precomposition)}`Pseudofunctor.precomposition`, using
+{name (full := CategoryTheory.Pseudofunctor.whiskerRight)}`Pseudofunctor.whiskerRight` and
+{name (full := CategoryTheory.Pseudofunctor.whiskerRight₂)}`Pseudofunctor.whiskerRight₂` from the
+transformation API and Mathlib's bicategory of pseudofunctors, strong transformations, and
+modifications.
 
-For a strictly unitary pseudofunctor `H : StrictlyUnitaryPseudofunctor B C`,
-postcomposition and precomposition
-on the identity pseudofunctors agree heterogeneously on the identity strong transformation
-and the identity adjoint equivalence, and postcomposing a unitor-flanked isomorphism reduces
-to the mapped isomorphism flanked by unitors after inserting the two `mapComp`
-comparisons. The mapped identity equivalence includes both `mapId` and `mapComp` in
+For a strictly unitary pseudofunctor $`H` of type
+{name}`CategoryTheory.StrictlyUnitaryPseudofunctor` from $`B` to $`C`, postcomposition and
+precomposition on the identity pseudofunctors agree heterogeneously on the identity strong
+transformation and the identity adjoint equivalence, and postcomposing a unitor-flanked isomorphism
+reduces to the mapped isomorphism flanked by unitors after inserting the two
+{name}`CategoryTheory.Pseudofunctor.mapComp` comparisons. The mapped identity equivalence includes
+both {name}`CategoryTheory.Pseudofunctor.mapId` and {name}`CategoryTheory.Pseudofunctor.mapComp` in
 its unit and counit components.
 
 ## References
 
-* Niles Johnson and Donald Yau, *2-Dimensional Categories*, Oxford University Press (2021),
+* Niles Johnson and Donald Yau, _2-Dimensional Categories_, Oxford University Press (2021),
   for the bicategory of pseudofunctors and postcomposition.
 -/
 

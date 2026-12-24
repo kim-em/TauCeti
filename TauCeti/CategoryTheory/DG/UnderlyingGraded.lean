@@ -8,12 +8,14 @@ module
 public import TauCeti.Algebra.Homology.Monoidal.Forget
 public import TauCeti.CategoryTheory.DG.Basic
 
+set_option doc.verso true
+
 /-!
 # The underlying graded category of a differential graded category
 
 Forgetting the differentials of the Hom complexes leaves a category enriched in graded modules.
-Mathlib's `CategoryTheory.TransportEnrichment` supplies this enrichment along the monoidal
-forgetful functor. The degree-`n` Hom module is definitionally the module of degree-`n` DG
+Mathlib's {name}`CategoryTheory.TransportEnrichment` supplies this enrichment along the monoidal
+forgetful functor. The degree-$`n` Hom module is definitionally the module of degree-$`n` DG
 morphisms. The formulas for composition and identity let calculations in the graded enrichment
 use those morphisms directly.
 -/
@@ -45,8 +47,8 @@ noncomputable abbrev underlying (X : DGUnderlyingGradedCategory R C) : C := X
 
 variable [DGCategory R C]
 
-/-- Graded composition on the pure tensor of homogeneous DG morphisms `f` and `g` gives
-their DG composite in degree `n = p + q`, with `f` as the first tensor factor. -/
+/-- Graded composition on the pure tensor of homogeneous DG morphisms {lean}`f` and {lean}`g` gives
+their DG composite in degree $`n = p + q`, with {lean}`f` as the first tensor factor. -/
 -- The pure tensor must still be present when one of the inputs is zero.
 @[simp↓]
 theorem eComp_tmul {X Y Z : C} {p q n : ℤ} (h : p + q = n)

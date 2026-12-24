@@ -9,28 +9,32 @@ public import TauCeti.CategoryTheory.DG.Functor.Basic
 public import TauCeti.CategoryTheory.DG.FullSubcategory
 public import TauCeti.Algebra.Homology.Monoidal.Braiding
 public import TauCeti.CategoryTheory.Enriched.NaturalTransformation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # DG natural transformations and their components
 
 A DG natural transformation has closed degree-zero components that commute with every homogeneous
-arrow. Mathlib's unit-graded `GradedNatTrans` supplies closed degree-zero components and naturality
-on all degrees. Passing the components to cohomology gives a natural transformation between the
-induced functors on `H⁰`.
+arrow. Mathlib's unit-graded {name (full := CategoryTheory.GradedNatTrans)}`GradedNatTrans` supplies
+closed degree-zero components and naturality on all degrees. Passing the components to cohomology
+gives a natural transformation between the induced functors on $`H^0`.
 
-The enriched naturality square is equivalent to its elementwise form: for every homogeneous
-morphism `f` of degree `n`, `F f` followed by the component at the target equals the component at
-the source followed by `G f`, with no sign since the components have degree zero
-(`TauCeti.DGNatTrans.dgComp_dgMap_dgApp`).  Conversely, closed degree-zero components satisfying
-this condition define a DG natural transformation (`TauCeti.DGNatTrans.ofDGApp`), and a DG
-natural transformation is determined by its components (`TauCeti.DGNatTrans.ext_dgApp`).
-DG natural transformations and isomorphisms restrict to full DG subcategories which the functors
-map into one another (`TauCeti.DGFullSubcategory.restrictNatTrans` and
-`TauCeti.DGFullSubcategory.restrictIso`), with the ambient components.
+The enriched naturality square is equivalent to its elementwise form: for every homogeneous morphism
+$`f` of degree $`n`, $`F(f)` followed by the component at the target equals the component at the
+source followed by $`G(f)`, with no sign since the components have degree zero
+({forward}`TauCeti.DGNatTrans.dgComp_dgMap_dgApp`). Conversely, closed degree-zero components
+satisfying this condition define a DG natural transformation
+({forward}`TauCeti.DGNatTrans.ofDGApp`), and a DG natural transformation is determined by its
+components ({forward}`TauCeti.DGNatTrans.ext_dgApp`). DG natural transformations and isomorphisms
+restrict to full DG subcategories which the functors map into one another
+({forward}`TauCeti.DGFullSubcategory.restrictNatTrans` and
+{forward}`TauCeti.DGFullSubcategory.restrictIso`), with the ambient components.
 
 ## Reference
 
-* B. Keller, *Deriving DG categories*, Section 1.
+* B. Keller, _Deriving DG categories_, Section 1.
 -/
 
 public section
@@ -85,7 +89,7 @@ private noncomputable def unitElem {K : CochainComplex (ModuleCat.{v} R) ℤ}
   (a.f 0).hom ((HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
     (𝟙_ (ModuleCat.{v} R))).inv 1)
 
-/-- On a degree-`n` element, the right unitor followed by composition with a map out of the
+/-- On a degree-{lean}`n` element, the right unitor followed by composition with a map out of the
 tensor unit is composition with the closed degree-zero morphism that map names. -/
 private theorem rightUnitor_inv_tensorHom_eComp_apply {X Y Z : D}
     {W : CochainComplex (ModuleCat.{v} R) ℤ} (φ : W ⟶ dgHomComplex R X Y)
@@ -100,7 +104,7 @@ private theorem rightUnitor_inv_tensorHom_eComp_apply {X Y Z : D}
   rw [unitElem, ← dgCompMap_tmul, dgCompMap_def]
   rfl
 
-/-- On a degree-`n` element, the left unitor followed by composition after a map out of the
+/-- On a degree-{lean}`n` element, the left unitor followed by composition after a map out of the
 tensor unit is composition after the closed degree-zero morphism that map names. -/
 private theorem leftUnitor_inv_tensorHom_eComp_apply {X Y Z : D}
     {W : CochainComplex (ModuleCat.{v} R) ℤ}
@@ -151,7 +155,7 @@ private theorem unitElem_eHomEquiv_dgClosedHomOf {X Y : D} (f : DGHom R 0 X Y)
 
 variable {F G : EnrichedFunctor (CochainComplex (ModuleCat.{v} R) ℤ) C D}
 
-/-- The **component** of a DG natural transformation at an object, as a closed degree-zero
+/-- The *component* of a DG natural transformation at an object, as a closed degree-zero
 morphism. -/
 noncomputable def dgApp (α : DGNatTrans F G) (X : C) : DGHom R 0 (F.obj X) (G.obj X) :=
   unitElem (α.app X)
@@ -168,9 +172,9 @@ theorem dgApp_mem_dgCycles (α : DGNatTrans F G) (X : C) :
   rw [dgApp_eq_dgClosedHom]
   exact dgClosedHom_mem_dgCycles R _
 
-/-- **Naturality of a DG natural transformation** on homogeneous morphisms of every degree: for
-`f` of degree `n`, `F f` followed by the component at the target is the component at the source
-followed by `G f`. -/
+/-- *Naturality of a DG natural transformation* on homogeneous morphisms of every degree: for
+{lean}`f` of degree {lean}`n`, $`F(f)` followed by the component at the target is the component at
+the source followed by $`G(f)`. -/
 theorem dgComp_dgMap_dgApp (α : DGNatTrans F G) {X Y : C} {n : ℤ} (f : DGHom R n X Y) :
     dgComp R (F.dgMap n f) (α.dgApp Y) (add_zero n) =
       dgComp R (α.dgApp X) (G.dgMap n f) (zero_add n) :=
@@ -185,9 +189,9 @@ theorem ext_dgApp {α β : DGNatTrans F G} (h : ∀ X, α.dgApp X = β.dgApp X) 
   -- `homTo` and `homOf` are mutually inverse identifications of the same morphisms.
   exact this
 
-/-- The **DG natural transformation with prescribed components**: closed degree-zero morphisms
-`η X : F X ⟶ G X` which commute with the actions of `F` and `G` on homogeneous morphisms of every
-degree. -/
+/-- The *DG natural transformation with prescribed components*: closed degree-zero morphisms
+$`\eta X : F X \longrightarrow G X` which commute with the actions of {lean}`F` and {lean}`G` on
+homogeneous morphisms of every degree. -/
 noncomputable def ofDGApp (η : ∀ X, DGHom R 0 (F.obj X) (G.obj X))
     (hη : ∀ X, η X ∈ dgCycles R (F.obj X) (G.obj X))
     (naturality : ∀ {X Y : C} (n : ℤ) (f : DGHom R n X Y),
@@ -389,7 +393,7 @@ theorem mapDGHomotopyCategory_app
   exact TauCeti.dgClosedToHomotopy_map R _
 
 /-- On an object, the induced transformation is the homotopy class of the component
-`TauCeti.DGNatTrans.dgApp`. -/
+{name}`TauCeti.DGNatTrans.dgApp`. -/
 theorem mapDGHomotopyCategory_app_eq_homOf_dgApp
     {F G : EnrichedFunctor (CochainComplex (ModuleCat.{v} R) ℤ) C D}
     (α : DGNatTrans F G) (X : C) :
@@ -415,7 +419,7 @@ theorem mapDGHomotopyCategory_app_eq_zero_iff
   dsimp only [TauCeti.DGHomotopyCategory.underlying_of]
   exact TauCeti.dgClosedToHomotopy_map_eq_zero_iff (C := D) R _
 
-/-- Passing the identity DG transformation to `H⁰` gives the identity transformation. -/
+/-- Passing the identity DG transformation to $`H^0` gives the identity transformation. -/
 @[simp]
 theorem mapDGHomotopyCategory_id
     (F : EnrichedFunctor (CochainComplex (ModuleCat.{v} R) ℤ) C D) :
@@ -426,7 +430,7 @@ theorem mapDGHomotopyCategory_id
   -- The identity component is the enriched identity after forgetting enrichment.
   exact (TauCeti.dgClosedToHomotopy (C := D) R).map_id _
 
-/-- Passing a composite of DG transformations to `H⁰` composes their images. -/
+/-- Passing a composite of DG transformations to $`H^0` composes their images. -/
 @[simp]
 theorem mapDGHomotopyCategory_comp
     {F G H : EnrichedFunctor (CochainComplex (ModuleCat.{v} R) ℤ) C D}
@@ -441,7 +445,7 @@ theorem mapDGHomotopyCategory_comp
 
 end DGNatTrans
 
-/-- Taking `H⁰` sends DG functors and DG natural transformations to ordinary functors and
+/-- Taking $`H^0` sends DG functors and DG natural transformations to ordinary functors and
 natural transformations. -/
 -- Its values on objects must unfold at implicit transparency, so that the image of a DG natural
 -- isomorphism composes with the comparisons `mapDGHomotopyCategoryIdIso` and
@@ -455,13 +459,13 @@ noncomputable def mapDGHomotopyCategoryFunctor :
   map_id F := DGNatTrans.mapDGHomotopyCategory_id F.toEnrichedFunctor
   map_comp α β := DGNatTrans.mapDGHomotopyCategory_comp α β
 
-/-- On objects, the functor takes a DG functor to its induced functor on `H⁰`. -/
+/-- On objects, the functor takes a DG functor to its induced functor on $`H^0`. -/
 @[simp]
 theorem mapDGHomotopyCategoryFunctor_obj (F : DGFunctor R C D) :
     mapDGHomotopyCategoryFunctor.obj F = F.toEnrichedFunctor.mapDGHomotopyCategory :=
   (rfl)
 
-/-- On morphisms, the functor takes a DG transformation to its induced transformation on `H⁰`. -/
+/-- On morphisms, the functor takes a DG transformation to its induced transformation on $`H^0`. -/
 @[simp]
 theorem mapDGHomotopyCategoryFunctor_map {F G : DGFunctor R C D} (α : F ⟶ G) :
     mapDGHomotopyCategoryFunctor.map α = DGNatTrans.mapDGHomotopyCategory α :=

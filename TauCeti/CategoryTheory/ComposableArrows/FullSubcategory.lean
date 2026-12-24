@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.CategoryTheory.ObjectProperty.ClosedUnderIsomorphisms
 public import Mathlib.CategoryTheory.Groupoid
 
+set_option doc.verso true
+
 /-!
 # Strings in full subcategories
 

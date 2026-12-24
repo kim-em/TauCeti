@@ -8,44 +8,51 @@ module
 public import TauCeti.CategoryTheory.Abelian.Replete
 public import TauCeti.CategoryTheory.Abelian.Tower.SixTerm
 public import TauCeti.CategoryTheory.Functor.StableImageSubtower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `lim¹` of Mittag–Leffler towers in a replete abelian category
+# $`\lim^1` of Mittag–Leffler towers in a replete abelian category
 
-Let `C` be a replete abelian category with countable products (`TauCeti.IsReplete`). Every tower
-`F : ℕᵒᵖ ⥤ C` satisfying the Mittag–Leffler condition
-(`CategoryTheory.Functor.IsMittagLefflerTower`) has vanishing `lim¹`: the product–difference map
-`1 - s` of `∏ₙ Fₙ` is an epimorphism. Consequently a short exact sequence of towers
-`0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` whose first term is Mittag–Leffler gives a short exact sequence of limits
-`0 ⟶ lim F₁ ⟶ lim F₂ ⟶ lim F₃ ⟶ 0`.
+Let $`C` be a replete abelian category with countable products ({name}`TauCeti.IsReplete`). Every
+tower $`F \colon \mathbb{N}^{\mathrm{op}} \to C` (a functor) satisfying the Mittag–Leffler condition
+({name}`CategoryTheory.Functor.IsMittagLefflerTower`) has vanishing $`\lim^1`: the
+product–difference map $`1 - s` of $`\prod_n F_n` is an epimorphism. Consequently a short exact
+sequence of towers
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` whose first term
+is Mittag–Leffler gives a short exact sequence of limits
+$`0 \longrightarrow \lim F_1 \longrightarrow \lim F_2 \longrightarrow \lim F_3 \longrightarrow 0`.
 
-The stable images `F′ₙ` of a Mittag–Leffler tower form a subtower with epimorphic transitions
-(`CategoryTheory.Functor.IsMittagLefflerTower.epi_stableSubtower_map`), so `lim¹ F′ = 0` by
-repleteness (`CategoryTheory.Functor.epi_towerDifference`), and the quotient `F / F′` is pro-zero
-(`CategoryTheory.Functor.IsMittagLefflerTower.isProZero_cokernel_stableSubtowerι`), so
-`lim¹ (F / F′) = 0`. The six-term exact sequence of `lim` and `lim¹` of
-`0 ⟶ F′ ⟶ F ⟶ F / F′ ⟶ 0`, which applies because countable products are exact in a replete
-abelian category (`TauCeti.IsReplete.countableAB4Star`), then gives `lim¹ F = 0`.
+The stable images $`F'_n` of a Mittag–Leffler tower form a subtower with epimorphic transitions
+({name}`CategoryTheory.Functor.IsMittagLefflerTower.epi_stableSubtower_map`), so $`\lim^1 F' = 0` by
+repleteness ({name}`CategoryTheory.Functor.epi_towerDifference`), and the quotient $`F / F'` is
+pro-zero ({name}`CategoryTheory.Functor.IsMittagLefflerTower.isProZero_cokernel_stableSubtowerι`),
+so $`\lim^1 (F / F') = 0`. The six-term exact sequence of $`\lim` and $`\lim^1` of
+$`0 \longrightarrow F' \longrightarrow F \longrightarrow F / F' \longrightarrow 0`, which applies
+because countable products are exact in a replete abelian category
+({name}`TauCeti.IsReplete.countableAB4Star`), then gives $`\lim^1 F = 0`.
 
 Repleteness cannot be weakened to the exactness of countable products: Neeman constructs an
 abelian category with exact countable products in which some Mittag–Leffler tower has nonzero
-`lim¹`, as the Stacks project records after Tag 02N0.
+$`\lim^1`, as the Stacks project records after Tag 02N0.
 
 ## Main results
 
-* `CategoryTheory.Functor.IsMittagLefflerTower.isZero_towerLimOne`: a Mittag–Leffler tower in a
-  replete abelian category with countable products has `lim¹ F = 0`.
-* `CategoryTheory.Functor.IsMittagLefflerTower.epi_towerDifference`: equivalently, its
+* {forward}`CategoryTheory.Functor.IsMittagLefflerTower.isZero_towerLimOne`: a Mittag–Leffler tower
+  in a replete abelian category with countable products has $`\lim^1 F = 0`.
+* {forward}`CategoryTheory.Functor.IsMittagLefflerTower.epi_towerDifference`: equivalently, its
   product–difference map is an epimorphism.
-* `CategoryTheory.ShortComplex.ShortExact.towerLim_shortExact_of_isMittagLefflerTower`: a short
-  exact sequence of towers with Mittag–Leffler first term gives a short exact sequence of limits.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.towerLim_shortExact_of_isMittagLefflerTower`: a
+  short exact sequence of towers with Mittag–Leffler first term gives a short exact sequence of
+  limits.
 
 ## References
 
 * [Stacks, Tag 02N1](https://stacks.math.columbia.edu/tag/02N1), for abelian groups.
-* A. Neeman, *A counterexample to a 1961 theorem in homological algebra*, Invent. Math. 148
+* A. Neeman, _A counterexample to a 1961 theorem in homological algebra_, Invent. Math. 148
   (2002), for the failure without repleteness.
-* B. Bhatt and P. Scholze, *The pro-étale topology for schemes*, Astérisque 369 (2015), §3.1, for
+* B. Bhatt and P. Scholze, _The pro-étale topology for schemes_, Astérisque 369 (2015), §3.1, for
   replete topoi.
 -/
 
@@ -66,8 +73,8 @@ namespace Functor.IsMittagLefflerTower
 variable {F : ℕᵒᵖ ⥤ C} (hF : F.IsMittagLefflerTower)
 include hF
 
-/-- **Mittag–Leffler towers have vanishing `lim¹` in a replete abelian category.** In a replete
-abelian category with countable products, a Mittag–Leffler tower `F` has `lim¹ F = 0`. -/
+/-- *Mittag–Leffler towers have vanishing $`\lim^1` in a replete abelian category.* In a replete
+abelian category with countable products, a Mittag–Leffler tower {lean}`F` has $`\lim^1 F = 0`. -/
 theorem isZero_towerLimOne : IsZero F.towerLimOne := by
   -- The short exact sequence `0 ⟶ F′ ⟶ F ⟶ F / F′ ⟶ 0` of the stable-image subtower.
   have hS : (ShortComplex.mk _ _ (cokernel.condition hF.stableSubtowerι)).ShortExact :=
@@ -77,8 +84,8 @@ theorem isZero_towerLimOne : IsZero F.towerLimOne := by
   exact hS.isZero_towerLimOne_of_isZero_towerLimOne_of_isZero_towerLimOne
     (isZero_cokernel_of_epi _) hF.isProZero_cokernel_stableSubtowerι.isZero_towerLimOne
 
-/-- **The product–difference map of a Mittag–Leffler tower is an epimorphism** in a replete
-abelian category with countable products: this restates `isZero_towerLimOne`. -/
+/-- *The product–difference map of a Mittag–Leffler tower is an epimorphism* in a replete
+abelian category with countable products: this restates {name}`isZero_towerLimOne`. -/
 theorem epi_towerDifference : Epi F.towerDifference :=
   Abelian.epi_of_cokernel_π_eq_zero _ (hF.isZero_towerLimOne.eq_of_tgt _ _)
 
@@ -89,10 +96,12 @@ namespace ShortComplex.ShortExact
 variable {S : ShortComplex (ℕᵒᵖ ⥤ C)} (hS : S.ShortExact)
 include hS
 
-/-- **Limits are exact on short exact sequences with Mittag–Leffler first term.** In a replete
-abelian category with countable products, a short exact sequence of towers
-`0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` with `F₁` Mittag–Leffler gives a short exact sequence
-`0 ⟶ lim F₁ ⟶ lim F₂ ⟶ lim F₃ ⟶ 0`. -/
+/-- *Limits are exact on short exact sequences with Mittag–Leffler first term.* In a replete abelian
+category with countable products, a short exact sequence of towers
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` with $`F_1`
+Mittag–Leffler gives a short exact sequence
+$`0 \longrightarrow \lim F_1 \longrightarrow \lim F_2 \longrightarrow \lim F_3 \longrightarrow 0`.
+-/
 theorem towerLim_shortExact_of_isMittagLefflerTower (h : S.X₁.IsMittagLefflerTower) :
     S.towerLim.ShortExact :=
   hS.towerLim_shortExact_of_isZero_towerLimOne h.isZero_towerLimOne

@@ -13,70 +13,78 @@ public import TauCeti.CategoryTheory.DG.CochainComplex.HomotopyCategory
 public import TauCeti.CategoryTheory.DG.QuasiEquivalence
 import TauCeti.Algebra.Homology.Homotopy
 import TauCeti.Algebra.Homology.HomotopyCategory.KInjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The K-injective DG model of the derived category
 
-Let `C` be an `R`-linear abelian category. The K-injective cochain complexes in `C` form a full
-DG subcategory `TauCeti.KInjectiveDGCategory C` of the DG category of cochain complexes. Its
-homotopy category `H⁰` embeds fully faithfully into Mathlib's homotopy category `K(C)`, with
-the K-injective complexes as image. Morphisms in `K(C)` into a K-injective complex are the
-morphisms in the derived category (`CochainComplex.IsKInjective.Qh_map_bijective`), so the
-localization functor `DerivedCategory.Qh` restricts to a fully faithful functor
-`TauCeti.KInjectiveDGCategory.toDerivedCategory R C : H⁰ ⥤ D(C)`. When every complex, bounded or
-not, has a K-injective resolution (`TauCeti.HasKInjectiveResolutions C`), it is essentially
-surjective, hence an equivalence.
+Let $`C` be an $`R`-linear abelian category. The K-injective cochain complexes in $`C` form a full
+DG subcategory {forward_lean}`TauCeti.KInjectiveDGCategory C` of the DG category of cochain
+complexes. Its homotopy category $`H^0` embeds fully faithfully into Mathlib's homotopy category
+$`K(C)`, with the K-injective complexes as image. Morphisms in $`K(C)` into a K-injective complex
+are the morphisms in the derived category ({name}`CochainComplex.IsKInjective.Qh_map_bijective`),
+so the localization functor {name}`DerivedCategory.Qh` restricts to a fully faithful functor
+{forward_lean}`TauCeti.KInjectiveDGCategory.toDerivedCategory R C` from $`H^0` to $`D(C)`. When
+every complex, bounded or not, has a K-injective resolution
+({name}`TauCeti.HasKInjectiveResolutions` of $`C`), it is essentially surjective, hence an
+equivalence.
 
-Combined with the identification of the homotopy category of a differential graded nerve with
-`H⁰` (`TauCeti.dgNerve.homotopyCategoryEquiv`), under `TauCeti.HasKInjectiveResolutions C` this
-shows that the differential graded nerve of the K-injective complexes, which is a quasicategory,
-has homotopy category `D(C)`
-(`TauCeti.KInjectiveDGCategory.dgNerveHomotopyCategoryEquiv`). This is the classical
-enhancement of an unbounded derived category: its higher simplices record homotopies between
-chain maps and the coherences among them, which the derived category forgets.
+Combined with the identification of the homotopy category of a differential graded nerve with $`H^0`
+({name}`TauCeti.dgNerve.homotopyCategoryEquiv`), under {name}`TauCeti.HasKInjectiveResolutions` of
+$`C` this shows that the differential graded nerve of the K-injective complexes, which is a
+quasicategory, has homotopy category $`D(C)`
+({forward}`TauCeti.KInjectiveDGCategory.dgNerveHomotopyCategoryEquiv`). This is the classical
+enhancement of an unbounded derived category: its higher simplices record homotopies between chain
+maps and the coherences among them, which the derived category forgets.
 
-The mapping spaces of this enhancement compute derived Hom groups. For K-injective complexes `K`
-and `L`, the path components of the right mapping space from `K` to `L` are the morphisms
-`K ⟶ L` in `D(C)`, and its `(n + 1)`-st homotopy group at zero is `K ⟶ L⟦-(n + 1)⟧`, so
-`πᵢ Map(K, L) = H⁻ⁱ RHom(K, L)` for all `i ≥ 0`. This combines the Dold–Kan description of the
-mapping spaces of a differential graded nerve with the computation of morphisms into a K-injective
-complex (`TauCeti.linearHomComplexHomologyLinearEquivOfIsKInjective`). It needs no K-injective
+The mapping spaces of this enhancement compute derived Hom groups. For K-injective complexes $`K`
+and $`L`, the path components of the right mapping space from $`K` to $`L` are the morphisms
+$`K \longrightarrow L` in $`D(C)`, and its $`(n + 1)`-st homotopy group at zero is
+$`K \longrightarrow L[\![ -(n + 1) ]\!]`, so
+$`\pi_i \operatorname{Map}(K, L) = H^{-i} \operatorname{RHom}(K, L)` for all $`i \ge 0`. This
+combines the Dold–Kan description of the mapping spaces of a differential graded nerve with the
+computation of morphisms into a K-injective complex
+({name}`TauCeti.linearHomComplexHomologyLinearEquivOfIsKInjective`). It needs no K-injective
 resolutions of other complexes.
 
-The zero objects of the enhancement are the acyclic K-injective complexes, which are
-contractible: a K-injective complex is a zero vertex of the differential graded nerve exactly when
-it is acyclic (`TauCeti.KInjectiveDGCategory.isZeroVertex_iff_acyclic`), so this nerve is pointed
-(`TauCeti.KInjectiveDGCategory.hasZeroVertex`).
+The zero objects of the enhancement are the acyclic K-injective complexes, which are contractible: a
+K-injective complex is a zero vertex of the differential graded nerve exactly when it is acyclic
+({forward}`TauCeti.KInjectiveDGCategory.isZeroVertex_iff_acyclic`), so this nerve is pointed
+({forward}`TauCeti.KInjectiveDGCategory.hasZeroVertex`).
 
 ## Main definitions
 
-* `TauCeti.KInjectiveDGCategory C`: the full DG subcategory of K-injective cochain complexes.
-* `TauCeti.KInjectiveDGCategory.toDerivedCategory R C`: the comparison functor from its homotopy
-  category to `DerivedCategory C`, sending a K-injective complex `K` to `Qh` of its class.
-* `TauCeti.KInjectiveDGCategory.dgNerveHomotopyCategoryEquiv R C`: the equivalence between the
-  homotopy category of the differential graded nerve of K-injective complexes and
-  `DerivedCategory C`.
+* {forward}`TauCeti.KInjectiveDGCategory` of $`C`: the full DG subcategory of K-injective cochain
+  complexes.
+* {forward}`TauCeti.KInjectiveDGCategory.toDerivedCategory` of $`R` and $`C`: the comparison functor
+  from its homotopy category to {name}`DerivedCategory` of $`C`, sending a K-injective complex $`K`
+  to {name}`DerivedCategory.Qh` of its class.
+* {forward}`TauCeti.KInjectiveDGCategory.dgNerveHomotopyCategoryEquiv` of $`R` and $`C`: the
+  equivalence between the homotopy category of the differential graded nerve of K-injective
+  complexes and {name}`DerivedCategory` of $`C`.
 
 ## Main results
 
-* `TauCeti.KInjectiveDGCategory.toDerivedCategory_map_homOf`: the comparison functor sends the class
-  of a chain map `f` to `Qh` of its homotopy class.
-* The comparison functor is full and faithful, and, under `TauCeti.HasKInjectiveResolutions C`,
-  essentially surjective, so it is an equivalence.
-* `TauCeti.KInjectiveDGCategory.isEquivalence_edgeMk_iff_quasiIso`: an edge represented by a
-  chain map is an equivalence precisely when that map is a quasi-isomorphism. Equivalently,
-  every integer cohomology map is invertible.
-* `TauCeti.KInjectiveDGCategory.rightMappingSpacePiZeroEquiv` and
-  `TauCeti.KInjectiveDGCategory.rightMappingSpacePiAddEquiv`: the homotopy groups of the mapping
-  spaces are the morphisms `K ⟶ L⟦-i⟧` in the derived category.
-* `TauCeti.KInjectiveDGCategory.isZeroVertex_iff_acyclic`: the zero vertices are the acyclic
-  K-injective complexes.
+* {forward}`TauCeti.KInjectiveDGCategory.toDerivedCategory_map_homOf`: the comparison functor sends
+  the class of a chain map $`f` to {name}`DerivedCategory.Qh` of its homotopy class.
+* The comparison functor is full and faithful, and, under {name}`TauCeti.HasKInjectiveResolutions`
+  of $`C`, essentially surjective, so it is an equivalence.
+* {forward}`TauCeti.KInjectiveDGCategory.isEquivalence_edgeMk_iff_quasiIso`: an edge represented by
+  a chain map is an equivalence precisely when that map is a quasi-isomorphism. Equivalently, every
+  integer cohomology map is invertible.
+* {forward}`TauCeti.KInjectiveDGCategory.rightMappingSpacePiZeroEquiv` and
+  {forward}`TauCeti.KInjectiveDGCategory.rightMappingSpacePiAddEquiv`: the homotopy groups of the
+  mapping spaces are the morphisms $`K \longrightarrow L[\![ -i ]\!]` in the derived category.
+* {forward}`TauCeti.KInjectiveDGCategory.isZeroVertex_iff_acyclic`: the zero vertices are the
+  acyclic K-injective complexes.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Definition 1.3.5.8, Remark 1.3.1.12 and Proposition 1.3.5.15.
-* N. Spaltenstein, *Resolutions of unbounded complexes*, Compositio Math. 65 (1988), 121–154.
-* B. Keller, *Deriving DG categories*, Section 2.
+* J. Lurie, _Higher Algebra_, Definition 1.3.5.8, Remark 1.3.1.12 and Proposition 1.3.5.15.
+* N. Spaltenstein, _Resolutions of unbounded complexes_, Compositio Math. 65 (1988), 121–154.
+* B. Keller, _Deriving DG categories_, Section 2.
 -/
 
 public section
@@ -91,7 +99,7 @@ universe w v u
 
 variable (R : Type v) [CommRing R] (C : Type u) [Category.{v} C] [Abelian C]
 
-/-- The full DG subcategory of the DG category of cochain complexes in `C` on the K-injective
+/-- The full DG subcategory of the DG category of cochain complexes in {lean}`C` on the K-injective
 complexes. -/
 abbrev KInjectiveDGCategory :=
   DGFullSubcategory (fun K : CochainComplex C ℤ ↦ K.IsKInjective)
@@ -115,7 +123,7 @@ theorem ofHom_mem_dgCycles {K L : CochainComplex C ℤ} [K.IsKInjective]
   rw [DGFullSubcategory.dgDifferential_eq, dgDifferential_linearHomComplex]
   exact CochainComplex.HomComplex.δ_ofHom f
 
-/-- The class in `H⁰` of a composite of chain maps between K-injective complexes is the composite
+/-- The class in $`H^0` of a composite of chain maps between K-injective complexes is the composite
 of their classes. -/
 theorem homOf_ofHom_comp {K L M : CochainComplex C ℤ} [K.IsKInjective] [L.IsKInjective]
     [M.IsKInjective] (f : K ⟶ L) (g : L ⟶ M) :
@@ -126,7 +134,7 @@ theorem homOf_ofHom_comp {K L M : CochainComplex C ℤ} [K.IsKInjective] [L.IsKI
   refine DGHomotopyCategory.homOf_congr R _ _ ?_
   rw [dgCompZero_def, DGFullSubcategory.dgComp_eq, ← dgCompZero_def, dgCompZero_ofHom]
 
-/-- The class in `H⁰` of the identity chain map of a K-injective complex is the identity. -/
+/-- The class in $`H^0` of the identity chain map of a K-injective complex is the identity. -/
 theorem homOf_ofHom_id (K : CochainComplex C ℤ) [K.IsKInjective] :
     DGHomotopyCategory.homOf R _ (ofHom_mem_dgCycles R C (𝟙 K)) =
       𝟙 (DGHomotopyCategory.of R (⟨K, ‹_›⟩ : KInjectiveDGCategory C)) := by
@@ -135,9 +143,10 @@ theorem homOf_ofHom_id (K : CochainComplex C ℤ) [K.IsKInjective] :
 
 variable [HasDerivedCategory.{w} C]
 
-/-- The comparison functor from the homotopy category `H⁰` of the K-injective complexes to the
-derived category. It sends a K-injective complex `K` to `Qh` of its class in `K(C)`, and the class
-of a closed degree-zero morphism to `Qh` of the corresponding homotopy class of chain maps. -/
+/-- The comparison functor from the homotopy category $`H^0` of the K-injective complexes to the
+derived category. It sends a K-injective complex $`K` to {name}`Qh` of its class in $`K(C)`, and the
+class of a closed degree-zero morphism to {name}`Qh` of the corresponding homotopy class of chain
+maps. -/
 @[expose]
 def toDerivedCategory : DGHomotopyCategory R (KInjectiveDGCategory C) ⥤ DerivedCategory C where
   obj X := Qh.obj ((HomotopyCategory.quotient C _).obj (DGHomotopyCategory.underlying R X).obj)
@@ -150,7 +159,7 @@ def toDerivedCategory : DGHomotopyCategory R (KInjectiveDGCategory C) ⥤ Derive
     rw [← Functor.map_comp, ← Functor.preimage_comp]
     simp
 
-/-- The comparison functor sends a K-injective complex to `Qh` of its class in `K(C)`. -/
+/-- The comparison functor sends a K-injective complex to {name}`Qh` of its class in $`K(C)`. -/
 @[simp]
 theorem toDerivedCategory_obj (X : DGHomotopyCategory R (KInjectiveDGCategory C)) :
     (toDerivedCategory R C).obj X =
@@ -158,7 +167,7 @@ theorem toDerivedCategory_obj (X : DGHomotopyCategory R (KInjectiveDGCategory C)
   (rfl)
 
 variable {C} in
-/-- The comparison functor acts on a morphism through its image in `H⁰` of all cochain complexes,
+/-- The comparison functor acts on a morphism through its image in $`H^0` of all cochain complexes,
 identified with a morphism of Mathlib's homotopy category. -/
 theorem toDerivedCategory_map {X Y : DGHomotopyCategory R (KInjectiveDGCategory C)}
     (f : X ⟶ Y) :
@@ -168,8 +177,9 @@ theorem toDerivedCategory_map {X Y : DGHomotopyCategory R (KInjectiveDGCategory 
           eqToHom (DGFullSubcategory.homotopyCategoryToDGHomotopyCategory_obj_eq R Y).symm)) :=
   (rfl)
 
-/-- The comparison functor sends the class of the closed degree-zero morphism `Cochain.ofHom f`
-given by a chain map `f : K ⟶ L` of K-injective complexes to `Qh` of the homotopy class of `f`. -/
+/-- The comparison functor sends the class of the closed degree-zero morphism
+{lean}`CochainComplex.HomComplex.Cochain.ofHom f` given by a chain map $`f : K \longrightarrow L` of
+K-injective complexes to {name}`Qh` of the homotopy class of {lean}`f`. -/
 @[simp]
 theorem toDerivedCategory_map_homOf {K L : CochainComplex C ℤ} [K.IsKInjective]
     [L.IsKInjective] (f : K ⟶ L)
@@ -226,17 +236,18 @@ instance [HasKInjectiveResolutions C] : (toDerivedCategory R C).EssSurj where
 between the homotopy category of the K-injective complexes and the derived category. -/
 instance [HasKInjectiveResolutions C] : (toDerivedCategory R C).IsEquivalence where
 
-/-- **The homotopy category of the differential graded nerve of K-injective complexes is the
-derived category.** When every complex has a K-injective resolution, the quasicategory
-`dgNerve R (KInjectiveDGCategory C)` enhances `DerivedCategory C`. The functor is the inverse
-`TauCeti.dgNerve.fromHomotopyCategory` of the identification of the homotopy category of the nerve
-with `H⁰`, followed by the comparison functor `TauCeti.KInjectiveDGCategory.toDerivedCategory`. -/
+/-- *The homotopy category of the differential graded nerve of K-injective complexes is the derived
+category.* When every complex has a K-injective resolution, the quasicategory
+{lean}`dgNerve R (KInjectiveDGCategory C)` enhances {lean}`DerivedCategory C`. The functor is the
+inverse {name}`TauCeti.dgNerve.fromHomotopyCategory` of the identification of the homotopy category
+of the nerve with $`H^0`, followed by the comparison functor
+{name}`TauCeti.KInjectiveDGCategory.toDerivedCategory`. -/
 def dgNerveHomotopyCategoryEquiv [HasKInjectiveResolutions C] :
     (dgNerve R (KInjectiveDGCategory C)).HomotopyCategory ≌ DerivedCategory C :=
   (dgNerve.homotopyCategoryEquiv R _).symm.trans (toDerivedCategory R C).asEquivalence
 
-/-- The functor of `TauCeti.KInjectiveDGCategory.dgNerveHomotopyCategoryEquiv` sends an edge of
-the differential graded nerve to the image of its homotopy class under the comparison functor. -/
+/-- The functor of {name}`TauCeti.KInjectiveDGCategory.dgNerveHomotopyCategoryEquiv` sends an edge
+of the differential graded nerve to the image of its homotopy class under the comparison functor. -/
 @[simp]
 theorem dgNerveHomotopyCategoryEquiv_functor [HasKInjectiveResolutions C] :
     (dgNerveHomotopyCategoryEquiv R C).functor =
@@ -278,11 +289,11 @@ theorem isEquivalence_edgeMk_iff_isIso_homologyMap {K L : CochainComplex C ℤ}
 
 variable {C}
 
-/-- **Higher homotopy groups of mapping spaces in the K-injective enhancement.** For K-injective
-complexes `K` and `L`, the `(n + 1)`-st homotopy group, based at zero, of the right mapping space
-from `K` to `L` in the differential graded nerve is the group of morphisms
-`K ⟶ L⟦-(n + 1)⟧` in the derived category. These groups are invisible in the derived category's
-morphisms `K ⟶ L` themselves. -/
+/-- *Higher homotopy groups of mapping spaces in the K-injective enhancement.* For K-injective
+complexes {lean}`K` and {lean}`L`, the $`(n + 1)`-st homotopy group, based at zero, of the right
+mapping space from {lean}`K` to {lean}`L` in the differential graded nerve is the group of morphisms
+$`K \longrightarrow L[\![ -(n + 1) ]\!]` in the derived category. These groups are invisible in the
+derived category's morphisms $`K \longrightarrow L` themselves. -/
 def rightMappingSpacePiAddEquiv (K L : KInjectiveDGCategory C) (n : ℕ) :
     Additive (SSet.KanComplex.π (n + 1)
       ((dgNerve R (KInjectiveDGCategory C)).rightMappingSpace
@@ -297,11 +308,11 @@ def rightMappingSpacePiAddEquiv (K L : KInjectiveDGCategory C) (n : ℕ) :
   (dgNerve.rightMappingSpacePiAddEquivHomology K L n).trans
     (linearHomComplexHomologyLinearEquivOfIsKInjective R K.obj L.obj _).toAddEquiv
 
-/-- `rightMappingSpacePiAddEquiv` is the Dold–Kan comparison
-`dgNerve.rightMappingSpacePiAddEquivHomology` followed by the K-injective cohomology comparison
-`linearHomComplexHomologyLinearEquivOfIsKInjective`. Together with
-`linearHomComplexHomologyLinearEquivOfIsKInjective_symm_mk`, this computes it on any element whose
-cohomology class is represented by a cocycle. -/
+/-- {name}`rightMappingSpacePiAddEquiv` is the Dold–Kan comparison
+{name}`dgNerve.rightMappingSpacePiAddEquivHomology` followed by the K-injective cohomology
+comparison {name}`linearHomComplexHomologyLinearEquivOfIsKInjective`. Together with
+{name}`linearHomComplexHomologyLinearEquivOfIsKInjective_symm_mk`, this computes it on any element
+whose cohomology class is represented by a cocycle. -/
 theorem rightMappingSpacePiAddEquiv_apply (K L : KInjectiveDGCategory C) (n : ℕ)
     (a : Additive (SSet.KanComplex.π (n + 1)
       ((dgNerve R (KInjectiveDGCategory C)).rightMappingSpace
@@ -314,9 +325,10 @@ theorem rightMappingSpacePiAddEquiv_apply (K L : KInjectiveDGCategory C) (n : �
         (dgNerve.rightMappingSpacePiAddEquivHomology K L n a) :=
   (rfl)
 
-/-- **Path components of mapping spaces in the K-injective enhancement.** For K-injective
-complexes `K` and `L`, the path components of the right mapping space from `K` to `L` in the
-differential graded nerve are the morphisms `K ⟶ L` in the derived category. -/
+/-- *Path components of mapping spaces in the K-injective enhancement.* For K-injective complexes
+{lean}`K` and {lean}`L`, the path components of the right mapping space from {lean}`K` to {lean}`L`
+in the differential graded nerve are the morphisms $`K \longrightarrow L` in the derived category.
+-/
 def rightMappingSpacePiZeroEquiv (K L : KInjectiveDGCategory C) :
     SSet.KanComplex.π 0
       ((dgNerve R (KInjectiveDGCategory C)).rightMappingSpace
@@ -331,11 +343,12 @@ def rightMappingSpacePiZeroEquiv (K L : KInjectiveDGCategory C) :
     ((linearHomComplexHomologyLinearEquivOfIsKInjective R K.obj L.obj 0).toEquiv.trans
       ((Iso.refl _).homCongr ((shiftFunctorZero (DerivedCategory C) ℤ).app _)))
 
-/-- `rightMappingSpacePiZeroEquiv` is the Dold–Kan comparison
-`dgNerve.rightMappingSpacePiZeroEquivHomology` followed by the K-injective cohomology comparison
-`linearHomComplexHomologyLinearEquivOfIsKInjective` in degree zero and the identification
-`L⟦0⟧ ≅ L`. Together with `linearHomComplexHomologyLinearEquivOfIsKInjective_symm_mk`, this
-computes it on any element whose cohomology class is represented by a cocycle. -/
+/-- {name}`rightMappingSpacePiZeroEquiv` is the Dold–Kan comparison
+{name}`dgNerve.rightMappingSpacePiZeroEquivHomology` followed by the K-injective cohomology
+comparison {name}`linearHomComplexHomologyLinearEquivOfIsKInjective` in degree zero and the
+identification $`L[\![ 0 ]\!] \cong L`. Together with
+{name}`linearHomComplexHomologyLinearEquivOfIsKInjective_symm_mk`, this computes it on any element
+whose cohomology class is represented by a cocycle. -/
 theorem rightMappingSpacePiZeroEquiv_apply (K L : KInjectiveDGCategory C)
     (a : SSet.KanComplex.π 0
       ((dgNerve R (KInjectiveDGCategory C)).rightMappingSpace
@@ -356,8 +369,9 @@ open scoped ZeroObject
 omit [HasDerivedCategory.{w} C] in
 /-- A K-injective complex is a zero vertex of the differential graded nerve of the K-injective
 complexes exactly when it is acyclic. An acyclic K-injective complex is contractible, so all Hom
-complexes into and out of it are acyclic; conversely, if `K` is a terminal vertex, then
-`Hom(K, K)` is exact in degree `0`, so the identity of `K` is null-homotopic. -/
+complexes into and out of it are acyclic; conversely, if {lean}`K` is a terminal vertex, then
+$`\operatorname{Hom}(K, K)` is exact in degree $`0`, so the identity of {lean}`K` is null-homotopic.
+-/
 theorem isZeroVertex_iff_acyclic (K : KInjectiveDGCategory C) :
     (dgNerve R (KInjectiveDGCategory C)).IsZeroVertex
       ((dgNerveEquiv R (KInjectiveDGCategory C)).symm K) ↔ K.obj.Acyclic := by

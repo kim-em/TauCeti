@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Conj
 public import Mathlib.CategoryTheory.Endomorphism
 public import Mathlib.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automorphisms in a category
@@ -16,17 +19,18 @@ This file contains general bookkeeping lemmas for automorphisms of objects in a 
 
 ## Main results
 
-* `CategoryTheory.Aut.comp_pow_hom_of_comp`: iterating an automorphism that reindexes a
+* {forward}`CategoryTheory.Aut.comp_pow_hom_of_comp`: iterating an automorphism that reindexes a
   family of morphisms reindexes that family by the corresponding function iterate.
-* `CategoryTheory.Iso.conjAut_symm_apply`: the inverse of conjugation by `α` is conjugation by
-  `α.symm`.
-* `CategoryTheory.Iso.natCard_aut_eq`: isomorphic objects have automorphism groups of the same
-  cardinality.
-* `CategoryTheory.Functor.FullyFaithful.natCard_aut_obj`: a fully faithful functor preserves the
-  cardinality of automorphism groups.
-* `TauCeti.small_iso`, `TauCeti.small_aut`: if the morphisms `X ⟶ Y` form a `w`-small type, so do
-  the isomorphisms `X ≅ Y`; in particular `Aut X` is `w`-small when `X ⟶ X` is, for instance in a
-  `w`-locally small category.
+* {forward}`CategoryTheory.Iso.conjAut_symm_apply`: the inverse of conjugation by $`\alpha` is
+  conjugation by $`\alpha^{-1}` (that is, {name}`CategoryTheory.Iso.symm` of $`\alpha`).
+* {forward}`CategoryTheory.Iso.natCard_aut_eq`: isomorphic objects have automorphism groups of the
+  same cardinality.
+* {forward}`CategoryTheory.Functor.FullyFaithful.natCard_aut_obj`: a fully faithful functor
+  preserves the cardinality of automorphism groups.
+* {forward}`TauCeti.small_iso`, {forward}`TauCeti.small_aut`: if the morphisms
+  $`X \longrightarrow Y` form a $`w`-small type, so do the isomorphisms $`X \cong Y`; in particular
+  $`\operatorname{Aut} X` is $`w`-small when $`X \longrightarrow X` is, for instance in a
+  $`w`-locally small category.
 -/
 
 public section
@@ -54,7 +58,8 @@ universe v₁ v₂ u₁ u₂
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
-/-- The inverse of conjugation by `α` on automorphism groups is conjugation by `α.symm`. -/
+/-- The inverse of conjugation by {lean}`α` on automorphism groups is conjugation by {lean}`α.symm`.
+-/
 @[simp]
 lemma Iso.conjAut_symm_apply {X Y : C} (α : X ≅ Y) (f : Aut Y) :
     α.conjAut.symm f = α.symm.conjAut f := by
@@ -62,8 +67,8 @@ lemma Iso.conjAut_symm_apply {X Y : C} (α : X ≅ Y) (f : Aut Y) :
   ext1
   simp [Iso.conjAut_apply]
 
-/-- Isomorphic objects have automorphism groups of the same cardinality: an isomorphism `x ≅ y`
-conjugates `Aut x` onto `Aut y`. -/
+/-- Isomorphic objects have automorphism groups of the same cardinality: an isomorphism $`x \cong y`
+conjugates $`\operatorname{Aut} x` onto $`\operatorname{Aut} y`. -/
 theorem Iso.natCard_aut_eq {X Y : C} (e : X ≅ Y) : Nat.card (Aut X) = Nat.card (Aut Y) :=
   Nat.card_congr (Aut.autMulEquivOfIso e).toEquiv
 
@@ -82,12 +87,13 @@ universe w v u
 
 variable {C : Type u} [Category.{v} C]
 
-/-- If the morphisms `X ⟶ Y` form a `w`-small type, so do the isomorphisms `X ≅ Y`. -/
+/-- If the morphisms $`X \longrightarrow Y` form a $`w`-small type, so do the isomorphisms
+$`X \cong Y`. -/
 instance small_iso (X Y : C) [Small.{w} (X ⟶ Y)] : Small.{w} (X ≅ Y) :=
   small_of_injective (f := Iso.hom) fun _ _ h ↦ Iso.ext h
 
-/-- If the endomorphisms of `X` form a `w`-small type, so does its automorphism group. In
-particular automorphism groups in a `w`-locally small category are `w`-small. -/
+/-- If the endomorphisms of {lean}`X` form a $`w`-small type, so does its automorphism group. In
+particular automorphism groups in a $`w`-locally small category are $`w`-small. -/
 instance small_aut (X : C) [Small.{w} (X ⟶ X)] : Small.{w} (Aut X) :=
   small_map Aut.isoEquiv
 

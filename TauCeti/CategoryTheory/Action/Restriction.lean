@@ -8,32 +8,37 @@ module
 public import Mathlib.CategoryTheory.Action.Limits
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import TauCeti.CategoryTheory.Linear.FullyFaithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of actions
 
 Restriction along a composite monoid homomorphism is successive restriction, as an equality
 of functors, and restriction along the identity is the identity functor. These equality forms
-complement Mathlib's natural isomorphisms `Action.resComp` and `Action.resId`.
+complement Mathlib's natural isomorphisms {name}`Action.resComp` and {name}`Action.resId`.
 
-For homomorphisms related by conjugation by `g`, `Action.ρAut A g` intertwines the
-restricted actions, giving the compatibility condition used by `Action.mkIso`.
+For homomorphisms related by conjugation by $`g`, {name}`Action.ρAut` of $`A` at $`g` intertwines
+the restricted actions, giving the compatibility condition used by {name}`Action.mkIso`.
 
-For actions in a linear category, restriction along a surjective monoid homomorphism preserves
-the finrank of morphism spaces. This uses Mathlib's fullness result `Action.full_res` and
-`Functor.homLinearEquiv`, and in particular applies to intertwining spaces of finite-dimensional
-representations over a commutative ring.
+For actions in a linear category, restriction along a surjective monoid homomorphism preserves the
+finrank of morphism spaces. This uses Mathlib's fullness result {name}`Action.full_res` and
+{name (full := CategoryTheory.Functor.homLinearEquiv)}`Functor.homLinearEquiv`, and in particular
+applies to intertwining spaces of finite-dimensional representations over a commutative ring.
 
 ## Main results
 
-* `MonoidHom.actionRes_comp`: restriction along a composite is successive restriction.
-* `MonoidHom.actionRes_id`: restriction along the identity is the identity functor.
-* `Action.res_ρ_comm_ρAut_hom`: conjugation by `g` intertwines restrictions along
-  `σ ∘ φ` and `σ'`, with the compatibility required by `Action.mkIso`.
-* `CategoryTheory.Functor.mapActionResIso`: restriction of actions along `f` commutes with
-  `F.mapAction`, up to a natural isomorphism, with the lemmas `mapActionResIso_hom_app_hom` and
-  `mapActionResIso_inv_app_hom`.
-* `MonoidHom.finrank_hom_actionRes_of_surjective`: restriction along a surjective monoid
+* {forward}`MonoidHom.actionRes_comp`: restriction along a composite is successive restriction.
+* {forward}`MonoidHom.actionRes_id`: restriction along the identity is the identity functor.
+* {forward}`Action.res_ρ_comm_ρAut_hom`: conjugation by $`g` intertwines restrictions along
+  $`\sigma \circ \varphi` and $`\sigma'`, with the compatibility required by {name}`Action.mkIso`.
+* {forward}`CategoryTheory.Functor.mapActionResIso`: restriction of actions along $`f` commutes with
+  {name}`CategoryTheory.Functor.mapAction` of $`F`, up to a natural isomorphism, with the lemmas
+  {forward (full := CategoryTheory.Functor.mapActionResIso_hom_app_hom)}`mapActionResIso_hom_app_hom`
+  and
+  {forward (full := CategoryTheory.Functor.mapActionResIso_inv_app_hom)}`mapActionResIso_inv_app_hom`.
+* {forward}`MonoidHom.finrank_hom_actionRes_of_surjective`: restriction along a surjective monoid
   homomorphism preserves the finrank of morphism spaces in a linear category.
 -/
 
@@ -44,21 +49,22 @@ open CategoryTheory
 variable {V : Type*} [Category V] {H K L : Type*} [Monoid H] [Monoid K] [Monoid L]
 
 /-- Restriction of actions along a composite is successive restriction. This is the equality
-form of Mathlib's natural isomorphism `Action.resComp`. -/
+form of Mathlib's natural isomorphism {name}`Action.resComp`. -/
 theorem MonoidHom.actionRes_comp (φ : K →* L) (ψ : H →* K) :
     Action.res V (φ.comp ψ) = Action.res V φ ⋙ Action.res V ψ :=
   rfl
 
 /-- Restriction of actions along the identity is the identity functor. This is the equality
-form of Mathlib's natural isomorphism `Action.resId`. -/
+form of Mathlib's natural isomorphism {name}`Action.resId`. -/
 @[simp]
 theorem MonoidHom.actionRes_id :
     Action.res V (MonoidHom.id H) = 𝟭 (Action V H) :=
   rfl
 
-/-- If `g * σ (φ y) = σ' y * g` for every `y`, then `(Action.ρAut A g).asIso.hom`
-intertwines the restrictions of `A` along `σ ∘ φ` and `σ'`. This is the compatibility
-condition for `Action.mkIso`, with the first restriction written as successive restrictions. -/
+/-- If {lean}`g * σ (φ y) = σ' y * g` for every {lean}`y`, then {lean}`(Action.ρAut A g).asIso.hom`
+intertwines the restrictions of {lean}`A` along $`\sigma \circ \varphi` and {lean}`σ'`. This is the
+compatibility condition for {name}`Action.mkIso`, with the first restriction written as successive
+restrictions. -/
 theorem Action.res_ρ_comm_ρAut_hom {L M N : Type*} [Group L] [Monoid M] [Monoid N]
     (A : Action V L) (g : L) (φ : M →* N) (σ : N →* L) (σ' : M →* L)
     (hg : ∀ y : M, g * σ (φ y) = σ' y * g) (y : M) :
@@ -82,8 +88,8 @@ theorem MonoidHom.finrank_hom_actionRes_of_surjective {k : Type*} [Semiring k]
   let : (Action.res V f).Full := Action.full_res V f hf
   exact ((Action.res V f).homLinearEquiv k X Y).finrank_eq.symm
 
-/-- For a functor `F : V ⥤ W`, restriction of actions along `f : G →* H` commutes with
-`F.mapAction`, up to a natural isomorphism. -/
+/-- For a functor {lean}`F : V ⥤ W`, restriction of actions along {lean}`f : G →* H` commutes with
+{lean}`F.mapAction`, up to a natural isomorphism. -/
 def CategoryTheory.Functor.mapActionResIso {V W : Type*} [Category V] [Category W]
     {G H : Type*} [Monoid G] [Monoid H] (F : V ⥤ W) (f : G →* H) :
     F.mapAction H ⋙ Action.res W f ≅ Action.res V f ⋙ F.mapAction G :=
@@ -92,14 +98,17 @@ def CategoryTheory.Functor.mapActionResIso {V W : Type*} [Category V] [Category 
       (Category.comp_id _).trans (Category.id_comp _).symm)
     fun _ => Action.hom_ext _ _ ((Category.comp_id _).trans (Category.id_comp _).symm)
 
-/-- The underlying morphism of the component of `mapActionResIso` at `X` is the identity. -/
+/-- The underlying morphism of the component of
+{name (full := CategoryTheory.Functor.mapActionResIso)}`mapActionResIso` at {lean}`X` is the
+identity. -/
 @[simp]
 theorem CategoryTheory.Functor.mapActionResIso_hom_app_hom {V W : Type*} [Category V] [Category W]
     {G H : Type*} [Monoid G] [Monoid H] (F : V ⥤ W) (f : G →* H) (X : Action V H) :
     ((F.mapActionResIso f).hom.app X).hom = 𝟙 (F.obj X.V) :=
   (rfl)
 
-/-- The underlying morphism of the inverse component of `mapActionResIso` at `X` is the
+/-- The underlying morphism of the inverse component of
+{name (full := CategoryTheory.Functor.mapActionResIso)}`mapActionResIso` at {lean}`X` is the
 identity. -/
 @[simp]
 theorem CategoryTheory.Functor.mapActionResIso_inv_app_hom {V W : Type*} [Category V] [Category W]

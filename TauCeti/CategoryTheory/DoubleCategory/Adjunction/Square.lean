@@ -10,6 +10,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Representation
 public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Vertical.Pasting
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.Square
 
+set_option doc.verso true
+
 /-!
 # Represented adjoint squares
 
@@ -21,10 +23,10 @@ They hold in an arbitrary bicategory, before any strictness assumption needed fo
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Example 3.10 and Proposition 3.13.
-* G. M. Kelly and R. Street, *Review of the elements of 2-categories*, Category Seminar,
-  Lecture Notes in Mathematics **420** (1974), Proposition 2.2. Vertical edges here point
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Example 3.10 and Proposition 3.13.
+* G. M. Kelly and R. Street, _Review of the elements of 2-categories_, Category Seminar,
+  Lecture Notes in Mathematics *420* (1974), Proposition 2.2. Vertical edges here point
   along left adjoints; their displayed arrows point along right adjoints.
 -/
 

@@ -9,19 +9,23 @@ public import Mathlib.CategoryTheory.Bicategory.SingleObj
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import TauCeti.CategoryTheory.Bicategory.SemistrictMonoidal.Basic
 
+set_option doc.verso true
+
 /-!
 # One-object semistrict monoidal 2-categories from braidings
 
-A braided monoidal category `C` whose one-object bicategory `MonoidalSingleObj C` is strict
-(a strict braided monoidal category) is a semistrict monoidal 2-category with one object.
-Tensoring by the object is the identity on 1- and 2-morphisms, and the tensorator of
-`f` and `g` is the braiding `β_ g f : g ⊗ f ≅ f ⊗ g`, since composition of 1-morphisms
-in `MonoidalSingleObj C` is the tensor product of `C`. Its naturality is the naturality of the
-braiding, and its compatibility with composition in either variable is a hexagon identity.
+A braided monoidal category $`C` whose one-object bicategory
+{name}`CategoryTheory.MonoidalSingleObj` of $`C` is strict (a strict braided monoidal category) is a
+semistrict monoidal 2-category with one object. Tensoring by the object is the identity on 1- and
+2-morphisms, and the tensorator of $`f` and $`g` is the braiding
+$`\beta_g f : g \otimes f \cong f \otimes g`, since composition of 1-morphisms in
+{name}`CategoryTheory.MonoidalSingleObj` of $`C` is the tensor product of $`C`. Its naturality is
+the naturality of the braiding, and its compatibility with composition in either variable is a
+hexagon identity.
 
 ## References
 
-* J. Baez, M. Neuchl, *Higher dimensional algebra I: braided monoidal 2-categories*,
+* J. Baez, M. Neuchl, _Higher dimensional algebra I: braided monoidal 2-categories_,
   Adv. Math. 121 (1996), §2.1.
 -/
 

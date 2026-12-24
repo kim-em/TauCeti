@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Strict
 public import TauCeti.CategoryTheory.DoubleCategory.Extraction.Functor
 
+set_option doc.verso true
+
 /-!
 # Extracting the double isomorphism of mates
 
@@ -23,11 +25,11 @@ chosen representations and the maps on cells with arbitrary path boundaries.
 
 ## References
 
-* G. M. Kelly and R. Street, *Review of the elements of 2-categories*, Category Seminar,
-  Lecture Notes in Mathematics **420** (1974), Proposition 2.2. Our vertical edges point
+* G. M. Kelly and R. Street, _Review of the elements of 2-categories_, Category Seminar,
+  Lecture Notes in Mathematics *420* (1974), Proposition 2.2. Our vertical edges point
   along left adjoints, whereas their displayed vertical arrows point along right adjoints.
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Example 3.10 and Corollary 3.14.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Example 3.10 and Corollary 3.14.
 
 The cell correspondence reuses Yuma Mizuno and Joël Riou's Mathlib mate equivalence.
 -/

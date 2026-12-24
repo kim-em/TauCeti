@@ -8,47 +8,54 @@ module
 public import Mathlib.CategoryTheory.Bicategory.EqToHom
 public import TauCeti.CategoryTheory.Iso.HEq
 public import TauCeti.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semistrict monoidal 2-categories
 
-A semistrict monoidal 2-category, or Gray monoid, is a strict 2-category `B` with a strictly
-associative and unital tensor product of objects, together with strict 2-functors `s ⊠ -` and
-`- ⊠ t` of left and right tensoring by an object. The two orders of tensoring independent
-1-morphisms `f : s ⟶ t` and `g : s' ⟶ t'` are compared by a specified invertible 2-morphism,
-the tensorator
+A semistrict monoidal 2-category, or Gray monoid, is a strict 2-category $`B` with a strictly
+associative and unital tensor product of objects, together with strict 2-functors $`s \boxtimes -`
+and $`- \boxtimes t` of left and right tensoring by an object. The two orders of tensoring
+independent 1-morphisms $`f : s \longrightarrow t` and $`g : s' \longrightarrow t'` are compared by
+a specified invertible 2-morphism, the tensorator
 
-`(s ⊠ g) ≫ (f ⊠ t') ≅ (f ⊠ s') ≫ (t ⊠ g)`,
+$`(s \boxtimes g) \gg (f \boxtimes t') \cong (f \boxtimes s') \gg (t \boxtimes g)`,
 
-which is natural, compatible with composition in each variable and with tensoring by objects.
-The composition normal forms `tensorator_hom_comp_left_heq`, `tensorator_hom_comp_right_heq`,
-`tensorator_inv_comp_left_heq` and `tensorator_inv_comp_right_heq` omit the outer equality
-transports and retain the associator between elementary crossings. These forms can be whiskered
-into longer tensor comparisons.
-Semistrictness does not make the tensorator an identity: for a one-object Gray monoid it is a
-braiding.
+which is natural, compatible with composition in each variable and with tensoring by objects. The
+composition normal forms
+{forward (full := TauCeti.SemistrictMonoidal.tensorator_hom_comp_left_heq)}`tensorator_hom_comp_left_heq`,
+{forward (full := TauCeti.SemistrictMonoidal.tensorator_hom_comp_right_heq)}`tensorator_hom_comp_right_heq`,
+{forward (full := TauCeti.SemistrictMonoidal.tensorator_inv_comp_left_heq)}`tensorator_inv_comp_left_heq`
+and
+{forward (full := TauCeti.SemistrictMonoidal.tensorator_inv_comp_right_heq)}`tensorator_inv_comp_right_heq`
+omit the outer equality transports and retain the associator between elementary crossings. These
+forms can be whiskered into longer tensor comparisons. Semistrictness does not make the tensorator
+an identity: for a one-object Gray monoid it is a braiding.
 
-`TauCeti.SemistrictMonoidal` records this structure on a Mathlib bicategory, including its
-strictness (`Bicategory.Strict`), in the left and right tensoring presentation, with the
-tensorator from `s ⊠ g` followed by `f ⊠ t'` to `f ⊠ s'` followed by `t ⊠ g`. Composition is
-diagrammatic throughout, as in Mathlib's bicategories. The equations relating tensoring by
-`s ⊠ t` with tensoring by `s` and by `t` compare 1- and 2-morphisms whose endpoints agree only up
-to the associativity of the object tensor; they are stated as heterogeneous equalities, and
-assembled into equalities of strict 2-functors in
-`TauCeti.SemistrictMonoidal.tensorLeft_tensorObj` and its companions.
+{forward}`TauCeti.SemistrictMonoidal` records this structure on a Mathlib bicategory, including its
+strictness ({name (full := CategoryTheory.Bicategory.Strict)}`Bicategory.Strict`), in the left and
+right tensoring presentation, with the tensorator from $`s \boxtimes g` followed by
+$`f \boxtimes t'` to $`f \boxtimes s'` followed by $`t \boxtimes g`. Composition is diagrammatic
+throughout, as in Mathlib's bicategories. The equations relating tensoring by $`s \boxtimes t` with
+tensoring by $`s` and by $`t` compare 1- and 2-morphisms whose endpoints agree only up to the
+associativity of the object tensor; they are stated as heterogeneous equalities, and assembled into
+equalities of strict 2-functors in {forward}`TauCeti.SemistrictMonoidal.tensorLeft_tensorObj` and
+its companions.
 
 The tensorator of a pair in which either 1-morphism is an identity is the identity, up to the strict
-unit laws (`TauCeti.SemistrictMonoidal.tensorator_hom_id_left` and
-`TauCeti.SemistrictMonoidal.tensorator_hom_id_right`); this is a consequence of the axioms.
+unit laws ({forward}`TauCeti.SemistrictMonoidal.tensorator_hom_id_left` and
+{forward}`TauCeti.SemistrictMonoidal.tensorator_hom_id_right`); this is a consequence of the axioms.
 
 ## References
 
-* M. Kapranov, V. Voevodsky, *2-categories and Zamolodchikov tetrahedra equations*, §4.
-* J. Baez, M. Neuchl, *Higher dimensional algebra I: braided monoidal 2-categories*,
+* M. Kapranov, V. Voevodsky, _2-categories and Zamolodchikov tetrahedra equations_, §4.
+* J. Baez, M. Neuchl, _Higher dimensional algebra I: braided monoidal 2-categories_,
   Adv. Math. 121 (1996), §2.1, Definition 2.
 * C. Schommer-Pries, *The classification of two-dimensional extended topological field
   theories*, arXiv:1112.1000v2, Definition 2.26.
-* F. Goertz, L. Marino, P. Wedrich, *Monoidal 2-categories from foam evaluation*,
+* F. Goertz, L. Marino, P. Wedrich, _Monoidal 2-categories from foam evaluation_,
   arXiv:2602.11120v1, Construction 4.28.
 -/
 
@@ -60,28 +67,32 @@ namespace TauCeti
 
 open CategoryTheory Bicategory
 
-/-- A semistrict monoidal structure, or Gray monoid structure, on a bicategory `B`. It includes
-the strictness of `B`.
+/-- A semistrict monoidal structure, or Gray monoid structure, on a bicategory {lean}`B`. It
+includes the strictness of {lean}`B`.
 
-The data are a tensor product `tensorObj s t` of objects with unit `tensorUnit`, left and right
-tensoring `tensorLeftMap s g` and `tensorRightMap f t` of 1-morphisms by objects, their actions
-`tensorLeftMap₂` and `tensorRightMap₂` on 2-morphisms, and the invertible tensorator
-`tensorLeftMap s g ≫ tensorRightMap f t' ≅ tensorRightMap f s' ≫ tensorLeftMap t g` for
-`f : s ⟶ t` and `g : s' ⟶ t'`.
+The data are a tensor product $`\operatorname{tensorObj}(s, t)` of objects with unit
+{forward (full := TauCeti.SemistrictMonoidal.tensorUnit)}`tensorUnit`, left and right tensoring
+$`\operatorname{tensorLeftMap}(s, g)` and $`\operatorname{tensorRightMap}(f, t)` of 1-morphisms by
+objects, their actions {forward (full := TauCeti.SemistrictMonoidal.tensorLeftMap₂)}`tensorLeftMap₂`
+and {forward (full := TauCeti.SemistrictMonoidal.tensorRightMap₂)}`tensorRightMap₂` on 2-morphisms,
+and the invertible tensorator
+$`\operatorname{tensorLeftMap}(s, g) \gg \operatorname{tensorRightMap}(f, t') \cong \operatorname{tensorRightMap}(f, s') \gg \operatorname{tensorLeftMap}(t, g)`
+for $`f : s \longrightarrow t` and $`g : s' \longrightarrow t'`.
 
 The axioms say that left and right tensoring by each object are strict 2-functors, that the object
-tensor is a monoid, and that tensoring by the unit is the identity. Left tensoring by `s ⊠ t`
-is left tensoring by `t` followed by `s`; right tensoring by `s ⊠ t` is right tensoring by `s`
-followed by `t`. Left and right tensoring commute (as heterogeneous equalities). The tensorator
-is natural, compatible with composition in each variable and with tensoring by objects. -/
+tensor is a monoid, and that tensoring by the unit is the identity. Left tensoring by
+$`s \boxtimes t` is left tensoring by $`t` followed by $`s`; right tensoring by $`s \boxtimes t` is
+right tensoring by $`s` followed by $`t`. Left and right tensoring commute (as heterogeneous
+equalities). The tensorator is natural, compatible with composition in each variable and with
+tensoring by objects. -/
 class SemistrictMonoidal (B : Type u) [Bicategory.{w, v} B] extends Bicategory.Strict B where
   /-- The tensor product of two objects. -/
   tensorObj : B → B → B
   /-- The tensor unit. -/
   tensorUnit : B
-  /-- Left tensoring `s ⊠ g` of a 1-morphism `g` by an object `s`. -/
+  /-- Left tensoring $`s \boxtimes g` of a 1-morphism {lean}`g` by an object {lean}`s`. -/
   tensorLeftMap (s : B) {t t' : B} (g : t ⟶ t') : tensorObj s t ⟶ tensorObj s t'
-  /-- Right tensoring `f ⊠ t` of a 1-morphism `f` by an object `t`. -/
+  /-- Right tensoring $`f \boxtimes t` of a 1-morphism {lean}`f` by an object {lean}`t`. -/
   tensorRightMap {s s' : B} (f : s ⟶ s') (t : B) : tensorObj s t ⟶ tensorObj s' t
   /-- Left tensoring of a 2-morphism by an object. -/
   tensorLeftMap₂ (s : B) {t t' : B} {g g' : t ⟶ t'} (η : g ⟶ g') :
@@ -185,7 +196,7 @@ variable {B : Type u} [Bicategory.{w, v} B] [SemistrictMonoidal B]
 
 @[inherit_doc] scoped infixr:70 " ⊠ " => SemistrictMonoidal.tensorObj
 
-/-- Left tensoring by an object `s`, the strict 2-functor `s ⊠ -`. -/
+/-- Left tensoring by an object {lean}`s`, the strict 2-functor $`s \boxtimes -`. -/
 @[expose] def tensorLeft (s : B) : StrictPseudofunctor B B :=
   .mk'' { obj := tensorObj s
           map := tensorLeftMap s
@@ -197,7 +208,7 @@ variable {B : Type u} [Bicategory.{w, v} B] [SemistrictMonoidal B]
           map₂_whisker_left := tensorLeftMap₂_whiskerLeft s
           map₂_whisker_right := tensorLeftMap₂_whiskerRight s }
 
-/-- Right tensoring by an object `t`, the strict 2-functor `- ⊠ t`. -/
+/-- Right tensoring by an object {lean}`t`, the strict 2-functor $`- \boxtimes t`. -/
 @[expose] def tensorRight (t : B) : StrictPseudofunctor B B :=
   .mk'' { obj := (· ⊠ t)
           map f := tensorRightMap f t
@@ -241,19 +252,22 @@ theorem tensorRight_tensorUnit : tensorRight (tensorUnit : B) = StrictPseudofunc
   StrictPseudofunctor.hext tensorObj_tensorUnit tensorRightMap_tensorUnit
     tensorRightMap₂_tensorUnit
 
-/-- Left tensoring by `s ⊠ t` is left tensoring by `t` followed by left tensoring by `s`. -/
+/-- Left tensoring by $`s \boxtimes t` is left tensoring by {lean}`t` followed by left tensoring by
+{lean}`s`. -/
 theorem tensorLeft_tensorObj (s t : B) :
     tensorLeft (s ⊠ t) = (tensorLeft t).comp (tensorLeft s) :=
   StrictPseudofunctor.hext (tensorObj_assoc s t) (tensorLeftMap_tensorObj s t)
     (tensorLeftMap₂_tensorObj s t)
 
-/-- Right tensoring by `s ⊠ t` is right tensoring by `s` followed by right tensoring by `t`. -/
+/-- Right tensoring by $`s \boxtimes t` is right tensoring by {lean}`s` followed by right tensoring
+by {lean}`t`. -/
 theorem tensorRight_tensorObj (s t : B) :
     tensorRight (s ⊠ t) = (tensorRight s).comp (tensorRight t) :=
   StrictPseudofunctor.hext (fun u ↦ (tensorObj_assoc u s t).symm)
     (fun f ↦ tensorRightMap_tensorObj f s t) (fun η ↦ tensorRightMap₂_tensorObj η s t)
 
-/-- Left and right tensoring by objects commute: `s ⊠ (- ⊠ u) = (s ⊠ -) ⊠ u`. -/
+/-- Left and right tensoring by objects commute:
+$`s \boxtimes (- \boxtimes u) = (s \boxtimes -) \boxtimes u`. -/
 theorem tensorRight_comp_tensorLeft (s u : B) :
     (tensorRight u).comp (tensorLeft s) = (tensorLeft s).comp (tensorRight u) :=
   StrictPseudofunctor.hext (fun t ↦ (tensorObj_assoc s t u).symm)

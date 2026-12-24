@@ -10,6 +10,9 @@ public import TauCeti.CategoryTheory.DoubleCategory.Expansion.Naturality
 import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Boundary
 import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Left.Bicategory
 import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Vertical.Pasting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Expansion and extraction compatibility for strict double mates
@@ -27,15 +30,15 @@ is a specialization of the general bicategorical mates isomorphism.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Example 3.10, Definition 3.12, Proposition 3.13,
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Example 3.10, Definition 3.12, Proposition 3.13,
   and Corollary 3.14.
-* G. M. Kelly and R. Street, *Review of the elements of 2-categories*, Category Seminar,
-  Lecture Notes in Mathematics **420** (1974), Proposition 2.2. Vertical edges here point
+* G. M. Kelly and R. Street, _Review of the elements of 2-categories_, Category Seminar,
+  Lecture Notes in Mathematics *420* (1974), Proposition 2.2. Vertical edges here point
   along left adjoints; their displayed vertical arrows point along right adjoints.
 
 The mate correspondence and bicategory of specified adjunctions reuse Mathlib's
-`CategoryTheory.Bicategory.mateEquiv` and `CategoryTheory.Bicategory.Adj` by Yuma Mizuno
+{name}`CategoryTheory.Bicategory.mateEquiv` and {name}`CategoryTheory.Bicategory.Adj` by Yuma Mizuno
 and Joël Riou.
 -/
 
@@ -178,7 +181,7 @@ theorem expandOrdinaryIso_hom_map_inv_map
     (expandOrdinaryIso B).hom.map ((expandOrdinaryIso B).inv.map α) = α :=
   eq_of_heq ((expandOrdinaryIso B).toStrictDoubleIso.hom_map_inv_map_heq α)
 
-/-- Mapping an arbitrary left-adjoint path cell across `expandOrdinaryIso` evaluates to
+/-- Mapping an arbitrary left-adjoint path cell across {name}`expandOrdinaryIso` evaluates to
 the same ambient 2-cell up to the strict path-evaluation equalities. -/
 theorem cellEquiv_expandOrdinaryIso_hom_map
     (α : (leftAdjointDoubleCategory B).Cell p q l r) :
@@ -279,7 +282,7 @@ theorem expandOrdinaryIso_hom_map_inv_map
     (expandOrdinaryIso B).hom.map ((expandOrdinaryIso B).inv.map β) = β :=
   eq_of_heq ((expandOrdinaryIso B).toStrictDoubleIso.hom_map_inv_map_heq β)
 
-/-- Mapping an arbitrary right-adjoint path cell across `expandOrdinaryIso` retains the
+/-- Mapping an arbitrary right-adjoint path cell across {name}`expandOrdinaryIso` retains the
 same ambient 2-cell up to the strict path-evaluation equalities. -/
 theorem expandOrdinaryIso_hom_map
     (β : (rightAdjointDoubleCategory B).Cell p q l r) :
@@ -363,8 +366,9 @@ theorem representedMates_trans_expandOrdinaryIso :
     StrictDoubleIso.expandRepresented_trans]
   rfl
 
-/-- Conjugating the expanded ordinary Kelly–Street isomorphism by `expandOrdinaryIso`
-recovers the general represented mates isomorphism. -/
+/-- Conjugating the expanded ordinary Kelly–Street isomorphism by
+{forward_lean (ns := TauCeti.Bicategory.rightAdjointDoubleCategory)}`expandOrdinaryIso` recovers the
+general represented mates isomorphism. -/
 @[simp]
 theorem expandOrdinaryIso_trans_expandRepresented_ordinaryMates_trans_symm :
     (leftAdjointDoubleCategory.expandOrdinaryIso B).trans
@@ -375,7 +379,8 @@ theorem expandOrdinaryIso_trans_expandRepresented_ordinaryMates_trans_symm :
     RepresentedImplicitDoubleIso.trans_assoc, RepresentedImplicitDoubleIso.self_trans_symm,
     RepresentedImplicitDoubleIso.trans_refl]
 
-/-- Conjugating the represented mates isomorphism by `expandOrdinaryIso` recovers the
+/-- Conjugating the represented mates isomorphism by
+{forward_lean (ns := TauCeti.Bicategory.rightAdjointDoubleCategory)}`expandOrdinaryIso` recovers the
 expanded ordinary Kelly–Street isomorphism. -/
 @[simp]
 theorem expandOrdinaryIso_symm_trans_representedMates_trans :
@@ -392,7 +397,8 @@ variable {B} {a b c d : B} {p : Path a b} {q : Path c d}
   {l : @Path B (adjunctionQuiver B) a c} {r : @Path B (adjunctionQuiver B) b d}
 
 /-- On any path boundary, comparing the forward represented mate with the ordinary mate via
-`expandOrdinaryIso` is an equality of expanded cells. -/
+{forward_lean (ns := TauCeti.Bicategory.rightAdjointDoubleCategory)}`expandOrdinaryIso` is an
+equality of expanded cells. -/
 theorem expandOrdinaryIso_hom_map_representedMates_map
     (α : (leftAdjointDoubleCategory B).Cell p q l r) :
     (rightAdjointDoubleCategory.expandOrdinaryIso B).hom.map
@@ -415,8 +421,9 @@ theorem expandOrdinaryIso_hom_map_representedMates_map
     StrictDoubleFunctor.expand_map] at hc
   exact eq_of_heq (hc.trans (DoubleCategoryStruct.Cell.cast_heq ..))
 
-/-- On any path boundary, comparing the inverse represented mate with the inverse ordinary mate
-via `expandOrdinaryIso` is an equality of expanded cells. -/
+/-- On any path boundary, comparing the inverse represented mate with the inverse ordinary mate via
+{forward_lean (ns := TauCeti.Bicategory.rightAdjointDoubleCategory)}`expandOrdinaryIso` is an
+equality of expanded cells. -/
 theorem expandOrdinaryIso_hom_map_representedMates_inv_map
     (β : (rightAdjointDoubleCategory B).Cell p q l r) :
     (leftAdjointDoubleCategory.expandOrdinaryIso B).hom.map

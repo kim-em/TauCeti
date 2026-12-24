@@ -10,15 +10,22 @@ public import Mathlib.CategoryTheory.NatIso
 public import TauCeti.CategoryTheory.Dagger.Basic
 public import TauCeti.CategoryTheory.Functor.RingEquivEnd
 public import TauCeti.CategoryTheory.Linear.Endomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dagger-preserving functors and natural transformations
 
 Preserving a chosen dagger is a property of a native functor. Induced and full-subcategory
-inclusions preserve the inherited dagger, and fully faithful dagger-preserving functors commute
-with daggers on preimages. When the categories and functor are additive and scalar-linear,
-`Functor.mapEndAlgHom` upgrades to a unital star-algebra homomorphism `Functor.mapEndStarAlgHom`
-(and a star-algebra equivalence `Functor.mapEndStarAlgEquiv` when the functor is fully faithful).
+inclusions preserve the inherited dagger, and fully faithful dagger-preserving functors commute with
+daggers on preimages. When the categories and functor are additive and scalar-linear,
+{name (full := CategoryTheory.Functor.mapEndAlgHom)}`Functor.mapEndAlgHom` upgrades to a unital
+star-algebra homomorphism
+{forward (full := CategoryTheory.Functor.mapEndStarAlgHom)}`Functor.mapEndStarAlgHom` (and a
+star-algebra equivalence
+{forward (full := CategoryTheory.Functor.mapEndStarAlgEquiv)}`Functor.mapEndStarAlgEquiv` when the
+functor is fully faithful).
 
 Natural transformations between dagger-preserving functors admit a pointwise dagger, and
 pointwise unitary transformations give natural isomorphisms.
@@ -97,13 +104,14 @@ variable (F : C ⥤ D) [F.Additive] [F.Linear R] [F.PreservesDagger]
 
 variable (R) in
 /-- A linear dagger-preserving functor as a unital star algebra homomorphism between
-endomorphism algebras: the algebra homomorphism `CategoryTheory.Functor.mapEndAlgHom`, which
+endomorphism algebras: the algebra homomorphism {name}`CategoryTheory.Functor.mapEndAlgHom`, which
 also preserves the star. -/
 def mapEndStarAlgHom (X : C) : End X →⋆ₐ[R] End (F.obj X) where
   __ := F.mapEndAlgHom R X
   map_star' a := by ext; simp
 
-/-- The underlying algebra homomorphism of `F.mapEndStarAlgHom R X` is `F.mapEndAlgHom R X`. -/
+/-- The underlying algebra homomorphism of {lean}`F.mapEndStarAlgHom R X` is
+{lean}`F.mapEndAlgHom R X`. -/
 @[simp] theorem toAlgHom_mapEndStarAlgHom (X : C) :
     (F.mapEndStarAlgHom R X).toAlgHom = F.mapEndAlgHom R X := (rfl)
 
@@ -121,33 +129,33 @@ variable (F : C ⥤ D) (R : Type w) [Semiring R]
   [F.Additive] [F.Linear R] [F.PreservesDagger] [F.Full] [F.Faithful]
 
 /-- A fully faithful linear dagger functor induces a star-algebra equivalence on endomorphism
-algebras over any `Semiring R`. -/
+algebras over any {lean}`Semiring R`. -/
 noncomputable def mapEndStarAlgEquiv (X : C) :
     End X ≃⋆ₐ[R] End (F.obj X) :=
   { (FullyFaithful.ofFullyFaithful F).ringEquivEnd X with
     map_smul' r f := by ext; simp
     map_star' f := by ext; simp }
 
-/-- Forgetting linearity and star from `CategoryTheory.Functor.mapEndStarAlgEquiv` recovers
-`CategoryTheory.Functor.FullyFaithful.ringEquivEnd`. -/
+/-- Forgetting linearity and star from {name}`CategoryTheory.Functor.mapEndStarAlgEquiv` recovers
+{name}`CategoryTheory.Functor.FullyFaithful.ringEquivEnd`. -/
 @[simp] theorem toRingEquiv_mapEndStarAlgEquiv (X : C) :
     (F.mapEndStarAlgEquiv R X).toRingEquiv = (FullyFaithful.ofFullyFaithful F).ringEquivEnd X :=
   (rfl)
 
-/-- Forward evaluation of `CategoryTheory.Functor.mapEndStarAlgEquiv` on underlying arrows. -/
+/-- Forward evaluation of {name}`CategoryTheory.Functor.mapEndStarAlgEquiv` on underlying arrows. -/
 @[simp, grind =] theorem mapEndStarAlgEquiv_apply_asHom (X : C) (f : End X) :
     (F.mapEndStarAlgEquiv R X f).asHom = F.map f.asHom :=
   (FullyFaithful.ofFullyFaithful F).ringEquivEnd_apply_asHom X f
 
-/-- Inverse evaluation of `CategoryTheory.Functor.mapEndStarAlgEquiv` on underlying arrows. -/
+/-- Inverse evaluation of {name}`CategoryTheory.Functor.mapEndStarAlgEquiv` on underlying arrows. -/
 @[simp, grind =] theorem mapEndStarAlgEquiv_symm_apply_asHom (X : C) (g : End (F.obj X)) :
     ((F.mapEndStarAlgEquiv R X).symm g).asHom = F.preimage g.asHom :=
   (FullyFaithful.ofFullyFaithful F).ringEquivEnd_symm_apply_asHom X g
 
 end EndStarAlgEquiv
 
-/-- Forgetting invertibility from `CategoryTheory.Functor.mapEndStarAlgEquiv` recovers
-`CategoryTheory.Functor.mapEndStarAlgHom`. -/
+/-- Forgetting invertibility from {name}`CategoryTheory.Functor.mapEndStarAlgEquiv` recovers
+{name}`CategoryTheory.Functor.mapEndStarAlgHom`. -/
 @[simp] theorem toStarAlgHom_mapEndStarAlgEquiv {R : Type w} [CommSemiring R]
     [Preadditive C] [Preadditive D] [CategoryTheory.Linear R C] [CategoryTheory.Linear R D]
     (F : C ⥤ D) [F.Additive] [F.Linear R] [F.PreservesDagger] [F.Full] [F.Faithful] (X : C) :
@@ -162,8 +170,9 @@ variable {C : Type u₁} [Category.{v₁} C] [DaggerCategory C]
 variable {D : Type u₂} [Category.{v₂} D] [DaggerCategory D]
 variable {F G H : C ⥤ D} [F.PreservesDagger] [G.PreservesDagger]
 
-/-- The pointwise dagger of a natural transformation between dagger-preserving functors.
-For `α : F ⟶ G`, this gives `G ⟶ F` with components `dagger (α.app X)`. -/
+/-- The pointwise dagger of a natural transformation between dagger-preserving functors. For
+$`\alpha : F \longrightarrow G`, this gives $`G \longrightarrow F` with components
+{lean}`fun X => TauCeti.dagger (α.app X)`. -/
 def dagger (α : F ⟶ G) : G ⟶ F where
   app X := TauCeti.dagger (α.app X)
   naturality X Y f := by

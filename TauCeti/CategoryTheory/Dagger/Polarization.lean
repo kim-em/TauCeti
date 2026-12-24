@@ -9,18 +9,21 @@ public import Mathlib.Basic.Complex.Basic
 public import TauCeti.CategoryTheory.Dagger.Basic
 import Mathlib.Tactic.Module
 
+set_option doc.verso true
+
 /-!
 # Polarization in complex linear dagger categories
 
-In a complex linear dagger category, the pairing `(f, g) ↦ f†g` of two parallel arrows
-`f g : X ⟶ Y` is an `End X`-valued form, linear in `g` and conjugate-linear in `f`. Written
-categorically, `f†g` is `g ≫ dagger f`. Like any sesquilinear form, it is determined by its
-diagonal values `h†h`, through the polarization identity
+In a complex linear dagger category, the pairing $`(f, g) \mapsto f^{\dagger} g` of two parallel
+arrows $`f, g : X \longrightarrow Y` is an $`\operatorname{End}(X)`-valued form, linear in $`g` and
+conjugate-linear in $`f`. Written categorically, $`f^{\dagger} g` is
+$`g \gg \operatorname{dagger}(f)`. Like any sesquilinear form, it is determined by its diagonal
+values $`h^{\dagger} h`, through the polarization identity
 
-`4 f†g = (f + g)†(f + g) - (f - g)†(f - g) - i (f + ig)†(f + ig) + i (f - ig)†(f - ig)`.
+$$`4 f^{\dagger} g = (f + g)^{\dagger}(f + g) - (f - g)^{\dagger}(f - g) - i (f + i g)^{\dagger}(f + i g) + i (f - i g)^{\dagger}(f - i g)`
 
-No norm or positivity is involved. In a C*-category this is the polarization identity of the
-Hilbert `End X`-module `X ⟶ Y`.
+No norm or positivity is involved. In a C\*-category this is the polarization identity of the
+Hilbert $`\operatorname{End}(X)`-module $`X \longrightarrow Y`.
 -/
 
 public section
@@ -34,9 +37,9 @@ namespace TauCeti
 variable {C : Type u} [Category.{v} C] [DaggerCategory C] [Preadditive C] [DaggerPreadditive C]
   [Linear ℂ C] [DaggerLinear ℂ C] {X Y : C}
 
-/-- The polarization identity: for parallel arrows `f g : X ⟶ Y`, the composite `f†g`, that is
-`g ≫ dagger f`, is determined by the composites `h ≫ dagger h` for `h` among `f + g`, `f - g`,
-`f + i g` and `f - i g`. -/
+/-- The polarization identity: for parallel arrows $`f g : X \longrightarrow Y`, the composite
+$`f^{\dagger} g`, that is {lean}`g ≫ dagger f`, is determined by the composites
+$`h \gg \operatorname{dagger}(h)` for $`h` among $`f + g`, $`f - g`, $`f + i g` and $`f - i g`. -/
 theorem comp_dagger_polarization (f g : X ⟶ Y) :
     g ≫ dagger f = (4 : ℂ)⁻¹ • ((f + g) ≫ dagger (f + g) - (f - g) ≫ dagger (f - g) -
       I • ((f + I • g) ≫ dagger (f + I • g)) + I • ((f - I • g) ≫ dagger (f - I • g))) := by

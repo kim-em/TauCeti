@@ -10,6 +10,8 @@ public import TauCeti.CategoryTheory.Bicategory.Path.Adjunction.Basic
 public import TauCeti.CategoryTheory.Bicategory.Path.Functor
 public import TauCeti.CategoryTheory.Bicategory.Adj.Functor
 
+set_option doc.verso true
+
 /-!
 # Specified adjunctions under path evaluation
 
@@ -22,15 +24,16 @@ The inverse reflects the adjunction along the locally fully faithful evaluation 
 No strictness of the ambient bicategory is assumed.
 
 Evaluation also lifts to the bicategory of specified path adjunctions, using
-`Pseudofunctor.mapAdj`. Its local functors are equivalences on the categories of
-specified adjunctions and conjugate pairs, not just on adjunctions with fixed adjoints.
-The singleton pseudofunctor's action on specified adjunctions agrees with `toPaths`,
-so its identity and composite comparisons apply to transferred singleton adjunctions.
+{name (full := CategoryTheory.Pseudofunctor.mapAdj)}`Pseudofunctor.mapAdj`. Its local functors are
+equivalences on the categories of specified adjunctions and conjugate pairs, not just on adjunctions
+with fixed adjoints. The singleton pseudofunctor's action on specified adjunctions agrees with
+{name (full := CategoryTheory.Bicategory.Adjunction.toPaths)}`Adjunction.toPaths`, so its identity
+and composite comparisons apply to transferred singleton adjunctions.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Proposition 2.5 and comparisons 2.7, 2.9–2.10.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Proposition 2.5 and comparisons 2.7, 2.9–2.10.
 -/
 
 public section

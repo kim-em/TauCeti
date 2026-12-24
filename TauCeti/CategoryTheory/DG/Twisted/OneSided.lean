@@ -8,90 +8,100 @@ module
 public import TauCeti.CategoryTheory.DG.Twisted.Restrict
 public import TauCeti.CategoryTheory.DG.Twisted.Triangulated
 public import Mathlib.CategoryTheory.Triangulated.Subcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-sided twisted objects and the pretriangulated envelope
 
-A twisted object `(⊕ᵢ Xᵢ, δ)` of the additive closure of a differential graded category is
-**one-sided** when its twisting matrix is strictly triangular for some grading of its summands by
-natural numbers: there is a function `level` on the summands such that the entry `δᵢⱼ` of `δ`
-from `Xᵢ` to `Xⱼ` vanishes whenever `level i ≤ level j`
-(`TauCeti.DGTwistedObject.IsOneSided`).  So `δ` only lowers the level, and in particular has no
-diagonal entries.  The entries of `δ` lie in different Hom complexes, so this is a dependent
-analogue of Mathlib's `Matrix.BlockTriangular` rather than an instance of it.  Over the additive
-closure of the shift closure of a DG category `C`, the one-sided twisted objects
-`(⊕ᵢ Xᵢ[rᵢ], δ)` are the one-sided twisted complexes of Bondal and Kapranov, the objects of the
-pretriangulated envelope `pretr(C)`.
+A twisted object $`(\bigoplus_i X_i, \delta)` of the additive closure of a differential graded
+category is *one-sided* when its twisting matrix is strictly triangular for some grading of its
+summands by natural numbers: there is a function $`\operatorname{level}` on the summands such that
+the entry $`\delta_{ij}` of $`\delta` from $`X_i` to $`X_j` vanishes whenever
+$`\operatorname{level}(i) \le \operatorname{level}(j)`
+({forward}`TauCeti.DGTwistedObject.IsOneSided`). So $`\delta` only lowers the level, and in
+particular has no diagonal entries. The entries of $`\delta` lie in different Hom complexes, so this
+is a dependent analogue of Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.Matrix.Block")}`Matrix.BlockTriangular` rather than an
+instance of it. Over the additive closure of the shift closure of a DG category $`C`, the one-sided
+twisted objects $`(\bigoplus_i X_i[r_i], \delta)` are the one-sided twisted complexes of Bondal and
+Kapranov, the objects of the pretriangulated envelope $`\operatorname{pretr}(C)`.
 
-The homotopy category `H⁰` of all twisted objects of the additive closure of the shift closure of
-`C` is triangulated (`TauCeti.DGTwistedObject.isTriangulated`), with the cone triangles
-`P ⟶ Q ⟶ cone u ⟶ P⟦1⟧` as distinguished triangles.  This file shows that the one-sided twisted
-objects form a **triangulated subcategory** of `H⁰`, in the sense of Mathlib's
-`CategoryTheory.ObjectProperty.IsTriangulated`
-(`TauCeti.DGTwistedObject.isTriangulated_oneSided`):
+The homotopy category $`H^0` of all twisted objects of the additive closure of the shift closure of
+$`C` is triangulated ({name}`TauCeti.DGTwistedObject.isTriangulated`), with the cone triangles
+$`P \longrightarrow Q \longrightarrow \operatorname{cone}(u) \longrightarrow P[1]` as distinguished
+triangles. This file shows that the one-sided twisted objects form a *triangulated subcategory* of
+$`H^0`, in the sense of Mathlib's {name}`CategoryTheory.ObjectProperty.IsTriangulated`
+({forward}`TauCeti.DGTwistedObject.isTriangulated_oneSided`):
 
-* the twisted object with no summands is one-sided, and is a zero object of `H⁰`;
-* the shift `(⊕ᵢ Xᵢ[rᵢ + n], δ)` of a one-sided twisted object is one-sided, for the same levels;
-* the extension of two one-sided twisted objects along any closed degree-one morphism is
-  one-sided, by placing every summand of the quotient above every summand of the sub-object; in
-  particular the cone `Q ⊕ P⟦1⟧` of a closed degree-zero morphism `P ⟶ Q` of one-sided twisted
+* the twisted object with no summands is one-sided, and is a zero object of $`H^0`;
+* the shift $`(\bigoplus_i X_i[r_i + n], \delta)` of a one-sided twisted object is one-sided, for
+  the same levels;
+* the extension of two one-sided twisted objects along any closed degree-one morphism is one-sided,
+  by placing every summand of the quotient above every summand of the sub-object; in particular the
+  cone $`Q \oplus P[1]` of a closed degree-zero morphism $`P \longrightarrow Q` of one-sided twisted
   objects is one-sided.
 
 The third object of a distinguished triangle whose first two objects are one-sided is therefore
 isomorphic to a one-sided twisted object: a distinguished triangle is isomorphic to the cone
 triangle of any closed representative of its first morphism.  Every twisted object with zero
-twist, such as the image of an object `X` of `C` as the one-term sum `X[0]`, is one-sided.
+twist, such as the image of an object $`X` of $`C` as the one-term sum $`X[0]`, is one-sided.
 
-Mathlib then equips the full subcategory `(TauCeti.DGTwistedObject.oneSided R C).FullSubcategory`,
-the homotopy category `H⁰(pretr C)` of the pretriangulated envelope, with a triangulated structure
-whose inclusion into `H⁰` is a triangulated functor.
+Mathlib then equips the full subcategory {name}`CategoryTheory.ObjectProperty.FullSubcategory` of
+{forward}`TauCeti.DGTwistedObject.oneSided` for $`R` and $`C`, the homotopy category
+$`H^0(\operatorname{pretr}(C))` of the pretriangulated envelope, with a triangulated structure whose
+inclusion into $`H^0` is a triangulated functor.
 
-Conversely, `H⁰(pretr C)` is generated by the objects of `C`: every one-sided twisted object lies
-in every triangulated subcategory `S` of `H⁰` which is closed under isomorphisms and contains the
-image `X[0]` of every object `X` of `C` (`TauCeti.DGTwistedObject.IsOneSided.prop`).  Indeed:
+Conversely, $`H^0(\operatorname{pretr}(C))` is generated by the objects of $`C`: every one-sided
+twisted object lies in every triangulated subcategory $`S` of $`H^0` which is closed under
+isomorphisms and contains the image $`X[0]` of every object $`X` of $`C`
+({forward}`TauCeti.DGTwistedObject.IsOneSided.prop`). Indeed:
 
-* `S` is closed under extensions of twisted objects, since the extension of `Q` by `P` along `g` is
-  isomorphic to the cone of the morphism `Q⟦-1⟧ ⟶ P` underlying `g`
-  (`TauCeti.DGTwistedObject.prop_extension`);
-* `S` contains every twisted object `X[r]` with one summand and zero twist, the shift by `r` of the
-  image of `X`;
-* a summand `i₀` of maximal level of a one-sided twisted object receives no entry of the twist, so
-  the twisted object is the extension of its summand `i₀`, which has zero twist, by the one-sided
-  twisted object formed by its other summands (`TauCeti.DGTwistedObject.extensionRestrictIso`),
-  and induction on the number of summands applies.
+* $`S` is closed under extensions of twisted objects, since the extension of $`Q` by $`P` along $`g`
+  is isomorphic to the cone of the morphism $`Q[-1] \longrightarrow P` underlying $`g`
+  ({name}`TauCeti.DGTwistedObject.prop_extension`);
+* $`S` contains every twisted object $`X[r]` with one summand and zero twist, the shift by $`r` of
+  the image of $`X`;
+* a summand $`i_0` of maximal level of a one-sided twisted object receives no entry of the twist, so
+  the twisted object is the extension of its summand $`i_0`, which has zero twist, by the one-sided
+  twisted object formed by its other summands
+  ({name}`TauCeti.DGTwistedObject.extensionRestrictIso`), and induction on the number of summands
+  applies.
 
 Hence the closure under isomorphisms of the one-sided twisted objects is the smallest triangulated
-subcategory of `H⁰` closed under isomorphisms and containing the objects of `C`
-(`TauCeti.DGTwistedObject.isLeast_isoClosure_oneSided`): `H⁰(pretr C)` is the triangulated
-subcategory generated by `C`.
+subcategory of $`H^0` closed under isomorphisms and containing the objects of $`C`
+({forward}`TauCeti.DGTwistedObject.isLeast_isoClosure_oneSided`): $`H^0(\operatorname{pretr}(C))` is
+the triangulated subcategory generated by $`C`.
 
 ## Main definitions
 
-* `TauCeti.DGTwistedObject.IsOneSided`: a twisted object of an additive closure whose twisting
-  matrix is strictly triangular for some levels of its summands.
-* `TauCeti.DGTwistedObject.oneSided`: the one-sided twisted objects of the additive closure of
-  the shift closure, as a property of objects of the homotopy category.
+* {forward}`TauCeti.DGTwistedObject.IsOneSided`: a twisted object of an additive closure whose
+  twisting matrix is strictly triangular for some levels of its summands.
+* {forward}`TauCeti.DGTwistedObject.oneSided`: the one-sided twisted objects of the additive closure
+  of the shift closure, as a property of objects of the homotopy category.
 
 ## Main results
 
-* `TauCeti.DGTwistedObject.IsOneSided.extension`: extensions of one-sided twisted objects are
-  one-sided.
-* `TauCeti.DGTwistedObject.IsOneSided.shift` and `TauCeti.DGTwistedObject.IsOneSided.cone`:
-  shifts and cones of one-sided twisted objects are one-sided.
-* `TauCeti.DGTwistedObject.IsOneSided.map`: images of one-sided twisted objects under the DG
-  functor induced by a DG functor are one-sided.
-* `TauCeti.DGTwistedObject.isTriangulated_oneSided`: the one-sided twisted objects form a
+* {forward}`TauCeti.DGTwistedObject.IsOneSided.extension`: extensions of one-sided twisted objects
+  are one-sided.
+* {forward}`TauCeti.DGTwistedObject.IsOneSided.shift` and
+  {forward}`TauCeti.DGTwistedObject.IsOneSided.cone`: shifts and cones of one-sided twisted objects
+  are one-sided.
+* {forward}`TauCeti.DGTwistedObject.IsOneSided.map`: images of one-sided twisted objects under the
+  DG functor induced by a DG functor are one-sided.
+* {forward}`TauCeti.DGTwistedObject.isTriangulated_oneSided`: the one-sided twisted objects form a
   triangulated subcategory of the homotopy category of twisted objects.
-* `TauCeti.DGTwistedObject.IsOneSided.prop` and `TauCeti.DGTwistedObject.oneSided_le`: the
-  one-sided twisted objects lie in every triangulated subcategory closed under isomorphisms which
-  contains the objects of `C`.
-* `TauCeti.DGTwistedObject.isLeast_isoClosure_oneSided`: `H⁰(pretr C)` is the triangulated
-  subcategory generated by the objects of `C`.
+* {forward}`TauCeti.DGTwistedObject.IsOneSided.prop` and
+  {forward}`TauCeti.DGTwistedObject.oneSided_le`: the one-sided twisted objects lie in every
+  triangulated subcategory closed under isomorphisms which contains the objects of $`C`.
+* {forward}`TauCeti.DGTwistedObject.isLeast_isoClosure_oneSided`: $`H^0(\operatorname{pretr}(C))` is
+  the triangulated subcategory generated by the objects of $`C`.
 
 ## References
 
-* A. I. Bondal and M. M. Kapranov, *Enhanced triangulated categories*, Section 1.
-* V. Drinfeld, *DG quotients of DG categories*, Section 2.4.
+* A. I. Bondal and M. M. Kapranov, _Enhanced triangulated categories_, Section 1.
+* V. Drinfeld, _DG quotients of DG categories_, Section 2.4.
 -/
 
 public section
@@ -117,10 +127,11 @@ section additiveClosure
 
 variable {E : Type u} [DGCategory R E]
 
-/-- A twisted object `(⊕ᵢ Xᵢ, δ)` of the additive closure is **one-sided** when its twisting
-matrix is strictly triangular for some levels of its summands: there is a function `level` from
-the summands to `ℕ` such that the entry `δᵢⱼ : Xᵢ ⟶ Xⱼ` vanishes whenever
-`level i ≤ level j`. -/
+/-- A twisted object $`(\bigoplus_i X_i, \delta)` of the additive closure is *one-sided* when its
+twisting matrix is strictly triangular for some levels of its summands: there is a function
+$`\operatorname{level}` from the summands to $`\mathbb{N}` such that the entry
+$`\delta_{ij} : X_i \longrightarrow X_j` vanishes whenever
+$`\operatorname{level}(i) \le \operatorname{level}(j)`. -/
 def IsOneSided (P : DGTwistedObject R (DGAdditiveClosure E)) : Prop :=
   ∃ level : P.obj.ι → ℕ, ∀ i j, level i ≤ level j → matrixEquiv R _ _ 1 P.twist i j = 0
 
@@ -146,10 +157,11 @@ theorem isOneSided_of_isEmpty (P : DGTwistedObject R (DGAdditiveClosure E)) [IsE
 theorem isOneSided_ofObj (M : DGAdditiveClosure E) : (ofObj R M).IsOneSided :=
   ⟨fun _ ↦ 0, fun i j _ ↦ by simp⟩
 
-/-- **Extensions of one-sided twisted objects are one-sided**: if `P` and `Q` are one-sided, so is
-the extension `(P ⊕ Q, δ)` along any closed degree-one morphism `Q ⟶ P`.  The levels of the
-summands of `P` are kept, and those of the summands of `Q` are raised above all of them, so that
-the off-diagonal block of `δ`, which runs from `Q` to `P`, lowers the level. -/
+/-- *Extensions of one-sided twisted objects are one-sided*: if {lean}`P` and {lean}`Q` are
+one-sided, so is the extension $`(P \oplus Q, \delta)` along any closed degree-one morphism
+$`Q \longrightarrow P`. The levels of the summands of {lean}`P` are kept, and those of the summands
+of {lean}`Q` are raised above all of them, so that the off-diagonal block of $`\delta`, which runs
+from {lean}`Q` to {lean}`P`, lowers the level. -/
 theorem IsOneSided.extension {P Q : DGTwistedObject R (DGAdditiveClosure E)}
     (hP : P.IsOneSided) (hQ : Q.IsOneSided) {g : DGHom R 1 Q P} (hg : dgDifferential R 1 g = 0) :
     (DGTwistedObject.extension P Q g hg).IsOneSided := by
@@ -166,8 +178,8 @@ theorem IsOneSided.extension {P Q : DGTwistedObject R (DGAdditiveClosure E)}
     omega
   · simpa using hlevelQ i j (by omega)
 
-/-- The image of a one-sided twisted object under the DG functor induced by a DG functor `G` is
-one-sided, for the same levels. -/
+/-- The image of a one-sided twisted object under the DG functor induced by a DG functor {lean}`G`
+is one-sided, for the same levels. -/
 theorem IsOneSided.map {E' : Type u₂} [DGCategory R E']
     {G : EnrichedFunctor (CochainComplex (ModuleCat.{v} R) ℤ) E E'}
     {P : DGTwistedObject R (DGAdditiveClosure E)} (hP : P.IsOneSided) :
@@ -186,17 +198,17 @@ section shiftClosure
 
 variable {C : Type u} [DGCategory R C]
 
-/-- **Shifts of one-sided twisted objects are one-sided**: shifting every summand by `n` does not
-change the entries of the twisting matrix, so the same levels work. -/
+/-- *Shifts of one-sided twisted objects are one-sided*: shifting every summand by {lean}`n` does
+not change the entries of the twisting matrix, so the same levels work. -/
 theorem IsOneSided.shift {P : DGTwistedObject R (DGAdditiveClosure (DGShiftClosure C))}
     (hP : P.IsOneSided) (n : ℤ) : ((shiftFunctor R n).obj P).IsOneSided := by
   obtain ⟨level, h⟩ := hP
   refine ⟨level, fun i j hij ↦ ?_⟩
   rw [dgHomEquiv_twist_shiftFunctor_obj, h i j hij, map_zero]
 
-/-- **Cones of morphisms of one-sided twisted objects are one-sided**: the cone `Q ⊕ P⟦1⟧` of a
-closed degree-zero morphism `P ⟶ Q` is the extension of the one-sided twisted objects `Q` and
-`P⟦1⟧`. -/
+/-- *Cones of morphisms of one-sided twisted objects are one-sided*: the cone $`Q \oplus P[1]` of a
+closed degree-zero morphism $`P \longrightarrow Q` is the extension of the one-sided twisted objects
+{lean}`Q` and $`P[1]`. -/
 theorem IsOneSided.cone {P Q : DGTwistedObject R (DGAdditiveClosure (DGShiftClosure C))}
     (hP : P.IsOneSided) (hQ : Q.IsOneSided) {u : DGHom R 0 P Q} (hu : dgDifferential R 0 u = 0) :
     (DGTwistedObject.cone u hu).IsOneSided :=
@@ -207,9 +219,10 @@ theorem IsOneSided.cone {P Q : DGTwistedObject R (DGAdditiveClosure (DGShiftClos
 open DGHomotopyCategory
 
 variable (R C) in
-/-- The **one-sided twisted objects** of the additive closure of the shift closure of `C`, as a
-property of objects of the homotopy category of twisted objects.  The full subcategory it defines
-is the homotopy category `H⁰(pretr C)` of the pretriangulated envelope of Bondal and Kapranov. -/
+/-- The *one-sided twisted objects* of the additive closure of the shift closure of {lean}`C`, as a
+property of objects of the homotopy category of twisted objects. The full subcategory it defines is
+the homotopy category $`H^0(\operatorname{pretr}(C))` of the pretriangulated envelope of Bondal and
+Kapranov. -/
 def oneSided :
     ObjectProperty
       (DGHomotopyCategory R (DGTwistedObject R (DGAdditiveClosure (DGShiftClosure C)))) :=
@@ -239,8 +252,8 @@ instance : (oneSided R C).IsStableUnderShift ℤ where
     rw [ObjectProperty.prop_shift_iff, ← of_underlying R X, shiftFunctor_obj_of, oneSided_of_iff]
     exact ((oneSided_iff X).mp hX).shift n⟩
 
-/-- **The third object of a distinguished triangle whose first two objects are one-sided is
-isomorphic to a one-sided twisted object**: the triangle is isomorphic to the cone triangle of a
+/-- *The third object of a distinguished triangle whose first two objects are one-sided is
+isomorphic to a one-sided twisted object*: the triangle is isomorphic to the cone triangle of a
 closed representative of its first morphism, and that cone is one-sided. -/
 instance : (oneSided R C).IsTriangulatedClosed₃ where
   ext₃' T hT h₁ h₂ := by
@@ -254,14 +267,14 @@ instance : (oneSided R C).IsTriangulatedClosed₃ where
     exact ⟨_, ((oneSided_of_iff P).mp h₁).cone ((oneSided_of_iff Q).mp h₂) hu',
       ⟨(Triangle.π₃.mapIso e).symm⟩⟩
 
-/-- **The one-sided twisted objects form a triangulated subcategory** of the homotopy category of
+/-- *The one-sided twisted objects form a triangulated subcategory* of the homotopy category of
 twisted objects: they contain a zero object, are stable under shifts, and are closed under
 extensions up to isomorphism.  Its full subcategory, the homotopy category of the pretriangulated
 envelope, is therefore triangulated. -/
 instance isTriangulated_oneSided : (oneSided R C).IsTriangulated where
   toIsTriangulatedClosed₂ := .of_isTriangulatedClosed₃
 
-/-! ### The pretriangulated envelope is generated by the objects of `C` -/
+/-! ### The pretriangulated envelope is generated by the objects of $`C` -/
 
 section generation
 
@@ -275,10 +288,10 @@ variable (hrep : ∀ X : C, S (of R ((DGTwistedObject.embedding R).obj
   ((DGAdditiveClosure.embedding R).obj ((DGShiftClosure.ι R).obj X)))))
 include hrep
 
-/-- **A triangulated subcategory closed under isomorphisms and containing the objects of `C`
-contains every twisted object with zero twist and at most one summand**: with no summand it is a
-zero object, and with one summand `X[r]` it is isomorphic to the shift by `r` of the object `X` of
-`C`. -/
+/-- *A triangulated subcategory closed under isomorphisms and containing the objects of {lean}`C`
+contains every twisted object with zero twist and at most one summand*: with no summand it is a zero
+object, and with one summand $`X[r]` it is isomorphic to the shift by $`r` of the object $`X` of
+{lean}`C`. -/
 theorem prop_ofObj_of_subsingleton (M : DGAdditiveClosure (DGShiftClosure C)) [Subsingleton M.ι] :
     S (of R (ofObj R M)) := by
   rcases isEmpty_or_nonempty M.ι with hM | hM
@@ -304,10 +317,10 @@ theorem prop_ofObj_of_subsingleton (M : DGAdditiveClosure (DGShiftClosure C)) [S
         (DGAdditiveClosure.dgComp_proj_single_of_subsingleton R M i) }
   exact S.prop_of_iso ((DGTwistedObject.embedding R).mapDGHomotopyCategory.mapIso e) hX
 
-/-- **Every one-sided twisted complex lies in any triangulated subcategory closed under
-isomorphisms and containing the objects of `C`**.  By induction on the number of summands: a
-summand `i₀` of maximal level receives no entry of the twist, so the twisted complex is the
-extension of its summand `i₀`, which has zero twist, by the one-sided twisted complex formed by
+/-- *Every one-sided twisted complex lies in any triangulated subcategory closed under
+isomorphisms and containing the objects of {lean}`C`*.  By induction on the number of summands: a
+summand $`i_0` of maximal level receives no entry of the twist, so the twisted complex is the
+extension of its summand $`i_0`, which has zero twist, by the one-sided twisted complex formed by
 the other summands. -/
 theorem IsOneSided.prop {T : DGTwistedObject R (DGAdditiveClosure (DGShiftClosure C))}
     (hT : T.IsOneSided) : S (of R T) := by
@@ -343,8 +356,8 @@ theorem IsOneSided.prop {T : DGTwistedObject R (DGAdditiveClosure (DGShiftClosur
     rw [eq_ofObj_of_twist_eq_zero R htwist]
     exact prop_ofObj_of_subsingleton hrep _
 
-/-- **The one-sided twisted complexes lie in every triangulated subcategory closed under
-isomorphisms and containing the objects of `C`.** -/
+/-- *The one-sided twisted complexes lie in every triangulated subcategory closed under
+isomorphisms and containing the objects of {lean}`C`.* -/
 theorem oneSided_le : oneSided R C ≤ S := fun X hX ↦ by
   rw [← of_underlying R X]
   exact IsOneSided.prop hrep hX
@@ -352,10 +365,10 @@ theorem oneSided_le : oneSided R C ≤ S := fun X hX ↦ by
 end generation
 
 variable (R C) in
-/-- **The homotopy category of the pretriangulated envelope is the triangulated subcategory
-generated by the objects of `C`**: the closure under isomorphisms of the one-sided twisted
-complexes is the smallest triangulated subcategory of the homotopy category of twisted objects
-which is closed under isomorphisms and contains the image `X[0]` of every object `X` of `C`. -/
+/-- *The homotopy category of the pretriangulated envelope is the triangulated subcategory generated
+by the objects of {lean}`C`*: the closure under isomorphisms of the one-sided twisted complexes is
+the smallest triangulated subcategory of the homotopy category of twisted objects which is closed
+under isomorphisms and contains the image $`X[0]` of every object $`X` of {lean}`C`. -/
 theorem isLeast_isoClosure_oneSided :
     IsLeast {S : ObjectProperty
         (DGHomotopyCategory R (DGTwistedObject R (DGAdditiveClosure (DGShiftClosure C)))) |

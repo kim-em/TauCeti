@@ -13,17 +13,22 @@ public import TauCeti.CategoryTheory.Monoidal.Preadditive
 public import TauCeti.CategoryTheory.Preadditive.Schur
 import TauCeti.CategoryTheory.Monoidal.Rigid.Simple
 
+set_option doc.verso true
+
 /-!
 # Signed self-dual cups
 
-A cup `R : 𝟙_ C ⟶ X ⊗ X` has zigzag sign `s : ℤˣ` if inserting it to the right of `X`
-and contracting the first two factors against its adjoint acts as `s` on `X`. Taking daggers
-gives the other zigzag. Thus `R` and `s • dagger R` are the coevaluation and evaluation of
-a native `ExactPairing X X`. Its closed loop is the signed multiple of `R ≫ dagger R`.
+A cup $`R : 𝟙_C \longrightarrow X \otimes X` has zigzag sign $`s : \mathbb{Z}^x` if inserting it to
+the right of $`X` and contracting the first two factors against its adjoint acts as $`s` on $`X`.
+Taking daggers gives the other zigzag. Thus $`R` and $`s \cdot \operatorname{dagger}(R)` are the
+coevaluation and evaluation of a native {name (full := CategoryTheory.ExactPairing)}`ExactPairing`
+of $`X` with $`X`. Its closed loop is the signed multiple of $`R \gg \operatorname{dagger}(R)`.
 
-The sign is preserved by unitary changes of object and by additive dagger functors
-with unitary monoidal constraints. The functor transport applies the unit and tensor
-comparisons to the signed zigzag, as in `Functor.mapExactPairing` for an exact pairing.
+The sign is preserved by unitary changes of object and by additive dagger functors with unitary
+monoidal constraints. The functor transport applies the unit and tensor comparisons to the signed
+zigzag, as in
+{name (scope := "TauCeti.CategoryTheory.Monoidal.Rigid.Functor")}`CategoryTheory.Functor.mapExactPairing`
+for an exact pairing.
 
 Given one signed cup on a nonzero object with scalar endomorphisms, every other
 signed cup has its sign and differs from it by a norm-one scalar. In particular,
@@ -32,7 +37,7 @@ endomorphisms in a category with kernels.
 
 ## References
 
-* S. Neshveyev and L. Tuset, *Compact Quantum Groups and Their Representation Categories*,
+* S. Neshveyev and L. Tuset, _Compact Quantum Groups and Their Representation Categories_,
   §2.5. Our sign is the scalar in the zigzag equation, the negative of their sign parameter.
 -/
 
@@ -46,14 +51,16 @@ namespace TauCeti
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C] [DaggerCategory C]
 
-/-- The cup `R` has zigzag sign `s` when `(R† ⊗ 1)(1 ⊗ R) = s 1`, with the
-associator and unitors inserted. The two signs are the units of the integers. -/
+/-- The cup {lean}`R` has zigzag sign {lean}`s` when
+$`(R^\dagger \otimes 1)(1 \otimes R) = s \cdot 1`, with the associator and unitors inserted. The two
+signs are the units of the integers. -/
 def IsSignedCup {X : C} (s : ℤˣ) (R : 𝟙_ C ⟶ X ⊗ X) : Prop :=
   X ◁ R ≫ (α_ X X X).inv ≫ dagger R ▷ X = (s : ℤ) • ((ρ_ X).hom ≫ (λ_ X).inv)
 
 variable {X Y : C} {s : ℤˣ} {R : 𝟙_ C ⟶ X ⊗ X}
 
-/-- A cup has sign `s` exactly when its contraction on the right is the signed unitor composite. -/
+/-- A cup has sign {lean}`s` exactly when its contraction on the right is the signed unitor
+composite. -/
 theorem isSignedCup_iff :
     IsSignedCup s R ↔
       X ◁ R ≫ (α_ X X X).inv ≫ dagger R ▷ X = (s : ℤ) • ((ρ_ X).hom ≫ (λ_ X).inv) :=
@@ -81,7 +88,7 @@ variable [DaggerPreadditive C]
 
 variable [MonoidalPreadditive C]
 
-/-- A signed self-duality with coevaluation `R` and evaluation `s • dagger R`. -/
+/-- A signed self-duality with coevaluation {lean}`R` and evaluation {lean}`s • dagger R`. -/
 @[instance_reducible]
 def exactPairing (h : IsSignedCup s R) : ExactPairing X X where
   coevaluation' := R
@@ -100,8 +107,8 @@ def exactPairing (h : IsSignedCup s R) : ExactPairing X X where
     @ExactPairing.evaluation C _ _ X X h.exactPairing = (s : ℤ) • dagger R := (rfl)
 
 omit [DaggerMonoidalCategory C] [DaggerPreadditive C] in
-/-- For an existing self-pairing with cup `R`, the sign is `s` exactly when its evaluation
-is the signed adjoint of `R`. -/
+/-- For an existing self-pairing with cup {lean}`R`, the sign is {lean}`s` exactly when its
+evaluation is the signed adjoint of {lean}`R`. -/
 theorem iff_evaluation_eq [P : ExactPairing X X] (hη : η_ X X = R) :
     IsSignedCup s R ↔ ε_ X X = (s : ℤ) • dagger R := by
   subst R

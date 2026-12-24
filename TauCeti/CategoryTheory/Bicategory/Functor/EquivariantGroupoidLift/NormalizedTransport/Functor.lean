@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.NormalizedTransport.Normalization
 
+set_option doc.verso true
+
 /-!
 # The normalization pseudofunctor
 
@@ -16,7 +18,7 @@ the prescribed fibers. Compatible modifications become equalities of those compa
 
 This is the forward normalization construction. The target is locally discrete because the
 prescribed fiber comparisons leave no independent modification components after normalization.
-The conventions follow Johnson–Yau, *2-Dimensional Categories*, Chapter 4.
+The conventions follow Johnson–Yau, _2-Dimensional Categories_, Chapter 4.
 -/
 
 public section
@@ -31,7 +33,7 @@ variable {Γ : Type u₁} [Category.{v₁} Γ] {H : Type u₂} [Monoid H]
   (actions : Γ → LocallyDiscrete (SingleObj H) ⥤ᵖ Cat.{v, w})
 
 /-- Normalize equivariant lifts, their morphisms and compatible modifications on the
-prescribed fibers. The target has only identity `2`-morphisms between equal comparisons. -/
+prescribed fibers. The target has only identity $`2`-morphisms between equal comparisons. -/
 -- The map and map₂ characteristic equations use the literal prescribed endpoints.
 -- Keeping these carriers opaque would require conjugation by object equalities.
 @[expose] noncomputable def normalizationPseudofunctor :

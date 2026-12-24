@@ -8,21 +8,24 @@ module
 public import TauCeti.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 public import TauCeti.CategoryTheory.Bicategory.LocallyInduced.Basic
 
+set_option doc.verso true
+
 /-!
 # Locally induced bicategories from ordinary functors
 
-Let `B` be a strict bicategory and `F : C ⥤ B` a functor to its underlying category.
-The arrows of `C`, with their existing identities and composition, supply chosen
-generators for a locally induced bicategory. Its 2-morphisms are all the ambient
-2-morphisms between the images of those arrows. The comparisons are the equality
-isomorphisms determined by `F.map_id` and `F.map_comp`.
+Let $`B` be a strict bicategory and $`F : C \to B` a functor to its underlying category. The arrows
+of $`C`, with their existing identities and composition, supply chosen generators for a locally
+induced bicategory. Its 2-morphisms are all the ambient 2-morphisms between the images of those
+arrows. The comparisons are the equality isomorphisms determined by
+{name}`CategoryTheory.Functor.map_id` for $`F` and {name}`CategoryTheory.Functor.map_comp` for $`F`.
 
-This specializes `TauCeti.BicategoryInductionData`. Its map to `B` is a locally
-fully faithful strict 2-functor; `StrictPseudofunctor.strict_of_faithful` and the
-category laws of `C` supply strictness of the source. Faithfulness of the ordinary
-functor `F` is not required, and the resulting map need not be injective on objects
-or 1-morphisms. For the inclusion of a wide subcategory it is a genuine inclusion,
-retaining all ambient 2-morphisms between the selected 1-morphisms.
+This specializes {name}`TauCeti.BicategoryInductionData`. Its map to $`B` is a locally fully
+faithful strict 2-functor;
+{name (full := CategoryTheory.StrictPseudofunctor.strict_of_faithful)}`StrictPseudofunctor.strict_of_faithful`
+and the category laws of $`C` supply strictness of the source. Faithfulness of the ordinary functor
+$`F` is not required, and the resulting map need not be injective on objects or 1-morphisms. For the
+inclusion of a wide subcategory it is a genuine inclusion, retaining all ambient 2-morphisms between
+the selected 1-morphisms.
 -/
 
 public section
@@ -36,8 +39,8 @@ open TauCeti
 variable {B : Type u} [Bicategory.{w, v} B] [Bicategory.Strict B]
   {C : Type u'} [Category.{v'} C]
 
-/-- Use the arrows and category operations of `C` as generators, with their images under `F`.
-The equality comparisons are the ordinary functor laws. -/
+/-- Use the arrows and category operations of {lean}`C` as generators, with their images under
+{lean}`F`. The equality comparisons are the ordinary functor laws. -/
 @[expose]
 def toBicategoryInductionData (F : C ⥤ B) :
     BicategoryInductionData B C (inferInstance : Quiver C) where
@@ -110,7 +113,7 @@ instance instFaithfulInducedBicategoryStrictPseudofunctorMapFunctor (F : C ⥤ B
   infer_instance
 
 /-- The locally induced bicategory is strict: its 1-morphism identities and composition
-come from `C`, and its associators and unitors are equality transports. -/
+come from {lean}`C`, and its associators and unitors are equality transports. -/
 instance instStrictInducedBicategory (F : C ⥤ B) :
     Bicategory.Strict F.toBicategoryInductionData.Obj := by
   let E := F.inducedBicategoryStrictPseudofunctor

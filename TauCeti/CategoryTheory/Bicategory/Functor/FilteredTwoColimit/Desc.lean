@@ -7,34 +7,39 @@ module
 
 public import TauCeti.CategoryTheory.Bicategory.Functor.FilteredTwoColimit
 public import TauCeti.CategoryTheory.Bicategory.Functor.LocallyDiscrete.Cocone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal property of the 2-colimit of a filtered diagram of categories
 
-Let `F` be a pseudofunctor from a filtered category `J` to `Cat`. A pseudo-cocone on `F` with values
-in a category `D` consists of functors `G j : F j ⥤ D` and of coherent isomorphisms
-`F a ⋙ G j ≅ G i` for `a : i ⟶ j`. This file constructs the induced functor `desc` from the
-2-colimit `FilteredTwoColimit F` to `D`, proves that it is unique up to isomorphism, and
-characterizes when it is faithful, full, essentially surjective, and an equivalence. The criteria
-are the statements on descent to a finite stage.
+Let $`F` be a pseudofunctor from a filtered category $`J` to {name}`CategoryTheory.Cat`. A
+pseudo-cocone on $`F` with values in a category $`D` consists of functors $`G(j) : F(j) \to D` and
+of coherent isomorphisms $`G(j) \circ F(a) \cong G(i)` for $`a : i \longrightarrow j`. This file
+constructs the induced functor
+{forward (full := TauCeti.CategoryTheory.FilteredTwoColimit.desc)}`desc` from the 2-colimit
+{forward}`TauCeti.CategoryTheory.FilteredTwoColimit` of $`F` to $`D`, proves that it is unique up to
+isomorphism, and characterizes when it is faithful, full, essentially surjective, and an
+equivalence. The criteria are the statements on descent to a finite stage.
 
 ## Main definitions
 
-* `TauCeti.CategoryTheory.FilteredTwoColimit.desc`: the induced functor.
-* `TauCeti.CategoryTheory.FilteredTwoColimit.ιCompDescIso`: the isomorphism
-  `ι j ⋙ desc c ≅ c.app j`.
-* `TauCeti.CategoryTheory.FilteredTwoColimit.descUniqueIso`: a functor that restricts to the
-  pseudo-cocone is isomorphic to `desc c`.
+* {forward}`TauCeti.CategoryTheory.FilteredTwoColimit.desc`: the induced functor.
+* {forward}`TauCeti.CategoryTheory.FilteredTwoColimit.ιCompDescIso`: the isomorphism
+  $`\operatorname{desc}(c) \circ \iota(j) \cong c(j)`.
+* {forward}`TauCeti.CategoryTheory.FilteredTwoColimit.descUniqueIso`: a functor that restricts to
+  the pseudo-cocone is isomorphic to $`\operatorname{desc}(c)`.
 
 ## Main results
 
-* `TauCeti.CategoryTheory.FilteredTwoColimit.faithful_desc_iff`,
-  `TauCeti.CategoryTheory.FilteredTwoColimit.full_desc_iff`,
-  `TauCeti.CategoryTheory.FilteredTwoColimit.essSurj_desc_iff`: the criteria.
+* {forward}`TauCeti.CategoryTheory.FilteredTwoColimit.faithful_desc_iff`,
+  {forward}`TauCeti.CategoryTheory.FilteredTwoColimit.full_desc_iff`,
+  {forward}`TauCeti.CategoryTheory.FilteredTwoColimit.essSurj_desc_iff`: the criteria.
 
 ## References
 
-* P. Scholze and J. Weinstein, *Berkeley lectures on p-adic geometry*, Annals of Mathematics Studies
+* P. Scholze and J. Weinstein, _Berkeley lectures on p-adic geometry_, Annals of Mathematics Studies
   207, 2020, Lecture 7, Remark 7.4.7.
 -/
 
@@ -76,7 +81,8 @@ theorem desc_map_homMk {X Y : FilteredTwoColimit F} {k : J} (a : X.stage ⟶ k) 
       (c.iso a).inv.app X.obj ≫ (c.app k).map φ ≫ (c.iso b).hom.app Y.obj :=
   liftHom_homMk _ _ a b φ
 
-/-- The induced functor sends the image of a morphism `f` of a stage to the value on `f`. -/
+/-- The induced functor sends the image of a morphism {lean}`f` of a stage to the value on
+{lean}`f`. -/
 @[simp]
 theorem desc_map_ι_map {j : J} {X Y : F.obj (.mk j)} (f : X ⟶ Y) :
     (desc c).map ((ι F j).map f) = (c.app j).map f := by
@@ -89,19 +95,19 @@ noncomputable def ιCompDescIso (j : J) : ι F j ⋙ desc c ≅ c.app j :=
     rw [Iso.refl_hom, Iso.refl_hom, Category.comp_id, Category.id_comp]
     exact desc_map_ι_map c f
 
-/-- The component of `ιCompDescIso` at an object is the identity. -/
+/-- The component of {name}`ιCompDescIso` at an object is the identity. -/
 @[simp]
 theorem ιCompDescIso_hom_app (j : J) (X : F.obj (.mk j)) :
     (ιCompDescIso c j).hom.app X = 𝟙 ((c.app j).obj X) :=
   (rfl)
 
-/-- The inverse components of `ιCompDescIso`. -/
+/-- The inverse components of {name}`ιCompDescIso`. -/
 @[simp]
 theorem ιCompDescIso_inv_app (j : J) (X : F.obj (.mk j)) :
     (ιCompDescIso c j).inv.app X = 𝟙 ((c.app j).obj X) :=
   (rfl)
 
-/-- The induced functor sends the isomorphisms `ιCompIso` to those of the pseudo-cocone. -/
+/-- The induced functor sends the isomorphisms {name}`ιCompIso` to those of the pseudo-cocone. -/
 @[simp]
 theorem desc_map_ιCompIso_hom_app {i j : J} (a : i ⟶ j) (X : F.obj (.mk i)) :
     (desc c).map ((ιCompIso a).hom.app X) = (c.iso a).hom.app X := by
@@ -118,10 +124,11 @@ theorem desc_map_ιCompIso_inv_app {i j : J} (a : i ⟶ j) (X : F.obj (.mk i)) :
     Iso.ext (desc_map_ιCompIso_hom_app c a X)
   exact congrArg Iso.inv h
 
-/-- **Uniqueness of the induced functor.** A functor on the 2-colimit that restricts to the functors
+/-- *Uniqueness of the induced functor.* A functor on the 2-colimit that restricts to the functors
 of a pseudo-cocone, compatibly with the comparison isomorphisms, is isomorphic to the induced
-functor. By `TauCeti.CategoryTheory.FilteredTwoColimit.natTrans_ext` the isomorphism is the only one
-with the components `TauCeti.CategoryTheory.FilteredTwoColimit.descUniqueIso_hom_app`. -/
+functor. By {name}`TauCeti.CategoryTheory.FilteredTwoColimit.natTrans_ext` the isomorphism is the
+only one with the components
+{forward}`TauCeti.CategoryTheory.FilteredTwoColimit.descUniqueIso_hom_app`. -/
 noncomputable def descUniqueIso (H : FilteredTwoColimit F ⥤ D) (α : ∀ j, ι F j ⋙ H ≅ c.app j)
     (hα : ∀ ⦃i j : J⦄ (a : i ⟶ j) (X : F.obj (.mk i)),
       H.map ((ιCompIso a).hom.app X) ≫ (α i).hom.app X =
@@ -135,7 +142,7 @@ noncomputable def descUniqueIso (H : FilteredTwoColimit F ⥤ D) (α : ∀ j, ι
     rw [desc_map_homMk, homMk_eq_ιCompIso_comp, H.map_comp, H.map_comp]
     exact (ha.horiz_comp ((CommSq.mk hφ).horiz_comp (CommSq.mk (hα b Y.obj)))).w
 
-/-- The components of `descUniqueIso`. -/
+/-- The components of {name}`descUniqueIso`. -/
 @[simp]
 theorem descUniqueIso_hom_app (H : FilteredTwoColimit F ⥤ D) (α : ∀ j, ι F j ⋙ H ≅ c.app j)
     (hα : ∀ ⦃i j : J⦄ (a : i ⟶ j) (X : F.obj (.mk i)),
@@ -145,7 +152,7 @@ theorem descUniqueIso_hom_app (H : FilteredTwoColimit F ⥤ D) (α : ∀ j, ι F
     (descUniqueIso c H α hα).hom.app ((ι F j).obj X) = (α j).hom.app X :=
   (rfl)
 
-/-- The inverse components of `descUniqueIso`. -/
+/-- The inverse components of {name}`descUniqueIso`. -/
 @[simp]
 theorem descUniqueIso_inv_app (H : FilteredTwoColimit F ⥤ D) (α : ∀ j, ι F j ⋙ H ≅ c.app j)
     (hα : ∀ ⦃i j : J⦄ (a : i ⟶ j) (X : F.obj (.mk i)),

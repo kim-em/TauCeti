@@ -9,56 +9,69 @@ public import Mathlib.CategoryTheory.FiberedCategory.Cocartesian
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import TauCeti.CategoryTheory.Category.Pointed.Fin
 public import TauCeti.CategoryTheory.FiberedCategory.HomLift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of operators of the associative operad
 
-The category `Assoc^⊗` has one object `⟨n⟩` for each natural number `n`, like `Fin_*`. A morphism
-`⟨m⟩ ⟶ ⟨n⟩` is a pointed map `f : ⟨m⟩ ⟶ ⟨n⟩` of `Fin_*` together with a linear order on each
-fibre `f⁻¹{j}` over an element `j` of `⟨n⟩` other than the basepoint, and composites carry the
-lexicographic orders. This is the category of operators of the associative operad: its nerve over
-`N(Fin_*)` is the associative `∞`-operad, over which monoidal quasicategories are coCartesian
-fibrations of `∞`-operads.
+The category $`\operatorname{Assoc}^{\otimes}` has one object $`\langle n\rangle` for each natural
+number $`n`, like $`\operatorname{Fin}_*`. A morphism
+$`\langle m\rangle \longrightarrow \langle n\rangle` is a pointed map
+$`f : \langle m\rangle \longrightarrow \langle n\rangle` of $`\operatorname{Fin}_*` together with a
+linear order on each fibre $`f^{-1}\{j\}` over an element $`j` of $`\langle n\rangle` other than the
+basepoint, and composites carry the lexicographic orders. This is the category of operators of the
+associative operad: its nerve over $`N(\operatorname{Fin}_*)` is the associative $`\infty`-operad,
+over which monoidal quasicategories are coCartesian fibrations of $`\infty`-operads.
 
 A linear order on a finite set is the same as a list enumerating it without repetitions. So we
-record a morphism by its underlying map `Hom.base` together with, for each `j`, the word
-`Hom.word j` listing the fibre over `j` (indexing the elements of `⟨n⟩` other than the basepoint
-by `Fin n`, the element `j : Fin n` standing for `j.succ`). Composition concatenates words: the
-word of `f ≫ g` over `k` is the concatenation, along the word of `g` over `k`, of the words of
-`f`. This is exactly the lexicographic order of Lurie's definition.
+record a morphism by its underlying map {forward (full := TauCeti.Assoc.Hom.base)}`Hom.base`
+together with, for each $`j`, the word {forward_lean (ns := TauCeti.Assoc.Hom)}`Hom.word j` listing
+the fibre over $`j` (indexing the elements of $`\langle n\rangle` other than the basepoint by
+{forward_lean}`Fin n`, the element {forward_lean}`(j : Fin n)` standing for
+{forward_lean}`(j : Fin n).succ`). Composition concatenates words: the word of $`f \gg g` over $`k`
+is the concatenation, along the word of $`g` over $`k`, of the words of $`f`. This is exactly the
+lexicographic order of Lurie's definition.
 
-The forgetful functor `Assoc.toFinPointed : Assoc^⊗ ⥤ Fin_*` is full, since every fibre over an
-element other than the basepoint can be ordered (`Assoc.Hom.ofBase` orders them increasingly).
-Over an inert map every fibre over an element other than the basepoint has exactly one element,
-so the order is unique, and every morphism over an inert map is strongly coCartesian for
-`Assoc.toFinPointed`: these are the coCartesian lifts of inert maps required of an `∞`-operad.
-The fibre over the basepoint carries no order: it always contains the basepoint of the source,
-but need not be a singleton.
+The forgetful functor
+{forward (full := TauCeti.Assoc.toFinPointed)}`Assoc.toFinPointed`
+$`\colon \operatorname{Assoc}^{\otimes} \to \operatorname{Fin}_*` is full, since every fibre
+over an element other than the basepoint can be ordered
+({forward (full := TauCeti.Assoc.Hom.ofBase)}`Assoc.Hom.ofBase` orders them increasingly). Over an
+inert map every fibre over an element other than the basepoint has exactly one element, so the order
+is unique, and every morphism over an inert map is strongly coCartesian for
+{forward (full := TauCeti.Assoc.toFinPointed)}`Assoc.toFinPointed`: these are the coCartesian lifts
+of inert maps required of an $`\infty`-operad. The fibre over the basepoint carries no order: it
+always contains the basepoint of the source, but need not be a singleton.
 
 ## Main definitions
 
-* `TauCeti.Assoc`: the category of operators `Assoc^⊗` of the associative operad.
-* `TauCeti.Assoc.Hom.word`: the word, that is the ordered fibre, of a morphism over an element
-  other than the basepoint.
-* `TauCeti.Assoc.toFinPointed`: the forgetful functor `Assoc^⊗ ⥤ Fin_*`.
-* `TauCeti.Assoc.Hom.ofBase`: the lift of a map of `Fin_*` ordering increasingly every fibre over
-  an element other than the basepoint.
+* {forward}`TauCeti.Assoc`: the category of operators $`\operatorname{Assoc}^{\otimes}` of the
+  associative operad.
+* {forward}`TauCeti.Assoc.Hom.word`: the word, that is the ordered fibre, of a morphism over an
+  element other than the basepoint.
+* {forward}`TauCeti.Assoc.toFinPointed`: the forgetful functor
+  $`\operatorname{Assoc}^{\otimes} \to \operatorname{Fin}_*`.
+* {forward}`TauCeti.Assoc.Hom.ofBase`: the lift of a map of $`\operatorname{Fin}_*` ordering
+  increasingly every fibre over an element other than the basepoint.
 
 ## Main results
 
-* `TauCeti.Assoc.homLiftEquiv`: lifts over a fixed pointed map decompose into single-output lifts.
-* `TauCeti.Assoc.Hom.ext_of_base_eq`: a morphism whose fibres over the elements other than the
-  basepoint have at most one element is determined by its underlying map; in particular so is a
-  morphism over an inert map (`TauCeti.Assoc.Hom.ext_of_isInert`).
-* `TauCeti.Assoc.Hom.isSplitEpi_of_surjective`: a morphism over a surjective map is a split
-  epimorphism, hence an epimorphism (`TauCeti.Assoc.Hom.epi_of_surjective`); in particular so is
-  a morphism over an inert map (`TauCeti.Assoc.Hom.epi_of_isInert`).
-* `TauCeti.Assoc.isStronglyCocartesian_of_isInert`: every morphism over an inert map is strongly
-  coCartesian for `Assoc.toFinPointed`.
+* {forward}`TauCeti.Assoc.homLiftEquiv`: lifts over a fixed pointed map decompose into single-output
+  lifts.
+* {forward}`TauCeti.Assoc.Hom.ext_of_base_eq`: a morphism whose fibres over the elements other than
+  the basepoint have at most one element is determined by its underlying map; in particular so is a
+  morphism over an inert map ({forward}`TauCeti.Assoc.Hom.ext_of_isInert`).
+* {forward}`TauCeti.Assoc.Hom.isSplitEpi_of_surjective`: a morphism over a surjective map is a split
+  epimorphism, hence an epimorphism ({forward}`TauCeti.Assoc.Hom.epi_of_surjective`); in particular
+  so is a morphism over an inert map ({forward}`TauCeti.Assoc.Hom.epi_of_isInert`).
+* {forward}`TauCeti.Assoc.isStronglyCocartesian_of_isInert`: every morphism over an inert map is
+  strongly coCartesian for {forward (full := TauCeti.Assoc.toFinPointed)}`Assoc.toFinPointed`.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Definition 4.1.1.3.
+* J. Lurie, _Higher Algebra_, Definition 4.1.1.3.
 -/
 
 public section
@@ -69,11 +82,12 @@ open CategoryTheory Functor
 
 namespace TauCeti
 
-/-- The category of operators `Assoc^⊗` of the associative operad: an object `⟨n⟩` is a natural
-number `n`, standing for the pointed set `Fin (n + 1)` of `Fin_*`. -/
+/-- The category of operators $`\operatorname{Assoc}^{\otimes}` of the associative operad: an object
+$`\langle n\rangle` is a natural number $`n`, standing for the pointed set
+{forward_lean}`Fin (n + 1)` of $`\operatorname{Fin}_*`. -/
 @[ext]
 structure Assoc : Type u where
-  /-- The object `⟨n⟩` of `Assoc^⊗`. -/
+  /-- The object $`\langle n\rangle` of $`\operatorname{Assoc}^{\otimes}`. -/
   mk ::
   /-- The number of elements of the pointed set other than its basepoint. -/
   len : ℕ
@@ -83,16 +97,19 @@ namespace Assoc
 @[simp]
 lemma mk_len (X : Assoc.{u}) : mk X.len = X := rfl
 
-/-- A morphism `⟨m⟩ ⟶ ⟨n⟩` of `Assoc^⊗`: a pointed map `base` of `Fin_*` together with a linear
-order on each fibre over an element `j.succ` other than the basepoint, given as the word
-`word j` listing that fibre without repetitions. -/
+/-- A morphism $`\langle m\rangle \longrightarrow \langle n\rangle` of
+$`\operatorname{Assoc}^{\otimes}`: a pointed map {forward (full := TauCeti.Assoc.Hom.base)}`base` of
+$`\operatorname{Fin}_*` together with a linear order on each fibre over an element
+{forward_lean}`(j : Fin n).succ` other than the basepoint, given as the word
+{forward_lean (ns := TauCeti.Assoc.Hom)}`word j` listing that fibre without repetitions. -/
 structure Hom (X Y : Assoc.{u}) : Type u where
-  /-- The morphism given by a map of `Fin_*` and an enumeration of each of its fibres over the
-  elements other than the basepoint. -/
+  /-- The morphism given by a map of $`\operatorname{Fin}_*` and an enumeration of each of its
+  fibres over the elements other than the basepoint. -/
   mk ::
   /-- The underlying map of finite pointed sets. -/
   base : FinPointed.mk.{u} X.len ⟶ FinPointed.mk Y.len
-  /-- The fibre of `base` over `j.succ`, listed in its chosen order. -/
+  /-- The fibre of {name (full := TauCeti.Assoc.Hom.base)}`base` over
+  {forward_lean}`(j : Fin n).succ`, listed in its chosen order. -/
   word : Fin Y.len → List (Fin X.len)
   mem_word_iff (i : Fin X.len) (j : Fin Y.len) : i ∈ word j ↔ base.toFun i.succ = j.succ
   nodup_word (j : Fin Y.len) : (word j).Nodup
@@ -129,8 +146,9 @@ private lemma ext {f g : Hom X Y} (h : ∀ j, f.word j = g.word j) : f = g := by
 
 end Hom
 
-/-- The composition of `Assoc^⊗`: the word of `f ≫ g` over `k` concatenates, along the word of
-`g` over `k`, the words of `f`; the identity has the one-letter word `j` over `j`. -/
+/-- The composition of $`\operatorname{Assoc}^{\otimes}`: the word of $`f \gg g` over $`k`
+concatenates, along the word of $`g` over $`k`, the words of $`f`; the identity has the one-letter
+word $`j` over $`j`. -/
 instance : SmallCategory Assoc.{u} where
   Hom := Hom
   id _ :=
@@ -158,8 +176,9 @@ instance : SmallCategory Assoc.{u} where
 
 variable {X Y Z : Assoc.{u}}
 
-/-- Two morphisms of `Assoc^⊗` with the same words over every output other than the basepoint are
-equal: the words also determine the underlying pointed maps, so these need not be compared. -/
+/-- Two morphisms of $`\operatorname{Assoc}^{\otimes}` with the same words over every output other
+than the basepoint are equal: the words also determine the underlying pointed maps, so these need
+not be compared. -/
 @[ext]
 lemma hom_ext {f g : X ⟶ Y} (h : ∀ j, f.word j = g.word j) : f = g :=
   Hom.ext h
@@ -178,10 +197,11 @@ lemma comp_word (f : X ⟶ Y) (g : Y ⟶ Z) (k : Fin Z.len) :
     (f ≫ g).word k = (g.word k).flatMap f.word :=
   rfl
 
-/-- The forgetful functor `Assoc^⊗ ⥤ Fin_*`, sending `⟨n⟩` to `⟨n⟩` and a morphism to its
-underlying map, forgetting the orders of the fibres over the elements other than the basepoint.
-The body is exposed so that `toFinPointed.obj X` is visibly `FinPointed.mk X.len`, the type of the
-underlying maps. -/
+/-- The forgetful functor $`\operatorname{Assoc}^{\otimes} \to \operatorname{Fin}_*`, sending
+$`\langle n\rangle` to $`\langle n\rangle` and a morphism to its underlying map, forgetting the
+orders of the fibres over the elements other than the basepoint. The body is exposed so that
+{forward_lean}`toFinPointed.obj X` is visibly {forward_lean}`FinPointed.mk (X : Assoc).len`, the
+type of the underlying maps. -/
 @[expose]
 def toFinPointed : Assoc.{u} ⥤ FinPointed.{u} where
   obj X := FinPointed.mk X.len
@@ -197,7 +217,8 @@ lemma toFinPointed_map (f : X ⟶ Y) : toFinPointed.map f = f.base := (rfl)
 instance isHomLift_base (f : X ⟶ Y) : toFinPointed.IsHomLift f.base f :=
   inferInstanceAs (toFinPointed.IsHomLift (toFinPointed.map f) f)
 
-/-- A morphism lies over a map of `Fin_*` exactly when that map is its underlying map. -/
+/-- A morphism lies over a map of $`\operatorname{Fin}_*` exactly when that map is its underlying
+map. -/
 lemma isHomLift_iff {f : X ⟶ Y} {g : FinPointed.mk.{u} X.len ⟶ FinPointed.mk Y.len} :
     toFinPointed.IsHomLift g f ↔ f.base = g :=
   -- The endpoints are fixed explicitly, since `g` mentions `X` and `Y` only through their
@@ -206,8 +227,8 @@ lemma isHomLift_iff {f : X ⟶ Y} {g : FinPointed.mk.{u} X.len ⟶ FinPointed.mk
 
 namespace Hom
 
-/-- The lift of a map of `Fin_*` to `Assoc^⊗` ordering increasingly every fibre over an element
-other than the basepoint. -/
+/-- The lift of a map of $`\operatorname{Fin}_*` to $`\operatorname{Assoc}^{\otimes}` ordering
+increasingly every fibre over an element other than the basepoint. -/
 def ofBase (f : FinPointed.mk.{u} X.len ⟶ FinPointed.mk Y.len) : X ⟶ Y where
   base := f
   word j := (List.finRange X.len).filter fun i ↦ f.toFun i.succ = j.succ
@@ -222,8 +243,8 @@ lemma ofBase_word (f : FinPointed.mk.{u} X.len ⟶ FinPointed.mk Y.len) (j : Fin
     (ofBase f).word j = (List.finRange X.len).filter fun i ↦ f.toFun i.succ = j.succ :=
   (rfl)
 
-/-- The word over `j` is the one-letter word `i` exactly when `i.succ` is the only element sent to
-`j.succ`. -/
+/-- The word over {lean}`j` is the one-letter word {lean}`i` exactly when {lean}`i.succ` is the only
+element sent to {lean}`j.succ`. -/
 lemma word_eq_singleton_iff {f : X ⟶ Y} {i : Fin X.len} {j : Fin Y.len} :
     f.word j = [i] ↔ ∀ i', f.base.toFun i'.succ = j.succ ↔ i' = i := by
   refine ⟨fun h i' ↦ by rw [← f.mem_word_iff, h, List.mem_singleton], fun h ↦ ?_⟩
@@ -232,8 +253,8 @@ lemma word_eq_singleton_iff {f : X ⟶ Y} {i : Fin X.len} {j : Fin Y.len} :
 
 end Hom
 
-/-- The canonical inert projection selecting the output `j`: the lift `Hom.ofBase` of the inert
-projection `FinPointed.ρ j`. -/
+/-- The canonical inert projection selecting the output {lean}`j`: the lift {name}`Hom.ofBase` of
+the inert projection {forward_lean}`FinPointed.ρ j`. -/
 def ρ (j : Fin Y.len) : Y ⟶ mk 1 :=
   Hom.ofBase (FinPointed.ρ j)
 
@@ -287,7 +308,7 @@ lemma homLiftEquiv_symm_apply_word
 
 namespace Hom
 
-/-- A fibre over an element `j.succ` other than the basepoint with exactly one element is a
+/-- A fibre over an element {lean}`j.succ` other than the basepoint with exactly one element is a
 one-letter word. -/
 lemma exists_word_eq_singleton {f : X ⟶ Y} {j : Fin Y.len}
     (hf : ∃! i, f.base.toFun i = j.succ) : ∃ i, f.word j = [i] :=
@@ -299,8 +320,9 @@ lemma exists_word_eq_singleton_of_isInert {f : X ⟶ Y} (hf : f.base.IsInert) (j
     ∃ i, f.word j = [i] :=
   exists_word_eq_singleton (hf.existsUnique (Fin.succ_ne_zero j))
 
-/-- A morphism of `Assoc^⊗` whose fibres over the elements other than the basepoint have at most
-one element each is determined by its underlying map, since such fibres carry only one order. -/
+/-- A morphism of $`\operatorname{Assoc}^{\otimes}` whose fibres over the elements other than the
+basepoint have at most one element each is determined by its underlying map, since such fibres carry
+only one order. -/
 lemma ext_of_base_eq {f g : X ⟶ Y} (h : f.base = g.base)
     (hf : ∀ (j : Fin Y.len) (i i' : Fin X.len),
       f.base.toFun i.succ = j.succ → f.base.toFun i'.succ = j.succ → i = i') :
@@ -317,21 +339,23 @@ lemma ext_of_base_eq {f g : X ⟶ Y} (h : f.base = g.base)
     rw [hw, hrep] at hperm
     rw [hrep, ← List.perm_replicate.1 hperm.symm]
 
-/-- A morphism of `Assoc^⊗` over an inert map is determined by that map: its fibres over the
-elements other than the basepoint have one element each, so they carry only one order. -/
+/-- A morphism of $`\operatorname{Assoc}^{\otimes}` over an inert map is determined by that map: its
+fibres over the elements other than the basepoint have one element each, so they carry only one
+order. -/
 lemma ext_of_isInert {f g : X ⟶ Y} (h : f.base = g.base) (hf : f.base.IsInert) : f = g :=
   ext_of_base_eq h fun _ _ _ ↦ hf.eq_of_toFun_succ_eq
 
-/-- Precomposing with a morphism whose words are the letters `σ j` relabels words along `σ`. -/
+/-- Precomposing with a morphism whose words are the letters $`\sigma j` relabels words along
+{lean}`σ`. -/
 lemma comp_word_of_word_eq_singleton {φ : X ⟶ Y} {σ : Fin Y.len → Fin X.len}
     (hσ : ∀ j, φ.word j = [σ j]) (ψ : Y ⟶ Z) (k : Fin Z.len) :
     (φ ≫ ψ).word k = (ψ.word k).map σ := by
   rw [comp_word, List.map_eq_flatMap]
   exact List.flatMap_congr fun j _ ↦ hσ j
 
-/-- A morphism of `Assoc^⊗` over a surjective map is a split epimorphism: a pointed section of the
-map lifts by `Hom.ofBase`, and its composite with the morphism lies over the identity, so it is
-the identity. -/
+/-- A morphism of $`\operatorname{Assoc}^{\otimes}` over a surjective map is a split epimorphism: a
+pointed section of the map lifts by {name}`Hom.ofBase`, and its composite with the morphism lies
+over the identity, so it is the identity. -/
 lemma isSplitEpi_of_surjective {φ : X ⟶ Y} (hφ : Function.Surjective φ.base.toFun) :
     IsSplitEpi φ := by
   choose s hs using hφ
@@ -345,22 +369,23 @@ lemma isSplitEpi_of_surjective {φ : X ⟶ Y} (hφ : Function.Surjective φ.base
     exact Fin.succ_injective _ (hi.trans hi'.symm)
   exact ⟨⟨ofBase t, hsec⟩⟩
 
-/-- A morphism of `Assoc^⊗` over a surjective map is an epimorphism, being a split epimorphism
-(`Hom.isSplitEpi_of_surjective`). -/
+/-- A morphism of $`\operatorname{Assoc}^{\otimes}` over a surjective map is an epimorphism, being a
+split epimorphism ({name}`Hom.isSplitEpi_of_surjective`). -/
 lemma epi_of_surjective {φ : X ⟶ Y} (hφ : Function.Surjective φ.base.toFun) : Epi φ :=
   have := isSplitEpi_of_surjective hφ
   inferInstance
 
-/-- A morphism of `Assoc^⊗` over an inert map is an epimorphism, since inert maps are
-surjective. -/
+/-- A morphism of $`\operatorname{Assoc}^{\otimes}` over an inert map is an epimorphism, since inert
+maps are surjective. -/
 lemma epi_of_isInert {φ : X ⟶ Y} (hφ : φ.base.IsInert) : Epi φ :=
   epi_of_surjective fun j ↦ if hj : j = 0 then ⟨0, hj ▸ φ.base.map_zero⟩ else
     (hφ.existsUnique hj).exists
 
 end Hom
 
-/-- Every morphism of `Assoc^⊗` over an inert map of `Fin_*` is strongly coCartesian for the
-forgetful functor `Assoc^⊗ ⥤ Fin_*`. -/
+/-- Every morphism of $`\operatorname{Assoc}^{\otimes}` over an inert map of $`\operatorname{Fin}_*`
+is strongly coCartesian for the forgetful functor
+$`\operatorname{Assoc}^{\otimes} \to \operatorname{Fin}_*`. -/
 theorem isStronglyCocartesian_of_isInert (φ : X ⟶ Y) (hφ : φ.base.IsInert) :
     toFinPointed.IsStronglyCocartesian φ.base φ := by
   choose σ hσ using Hom.exists_word_eq_singleton_of_isInert hφ

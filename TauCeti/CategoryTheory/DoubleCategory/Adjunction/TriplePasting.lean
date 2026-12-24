@@ -8,27 +8,33 @@ module
 import TauCeti.CategoryTheory.Bicategory.Adjunction.Mate
 public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Square
 
+set_option doc.verso true
+
 /-!
 # Triple pasting and concatenation comparisons for mates
 
 In an arbitrary bicategory without strictness, triple horizontal and vertical pasting in both
-`leftAdjointDoubleCategory B` and `rightAdjointDoubleCategory B` evaluates to bicategorical
-triple pasting conjugated by the parenthesized path concatenation comparisons `Path.evalComp` and
-`Path.evalAdjunctionComp`. Taking mates along `matesDoubleIso B` intertwines both bracketings and
-respects path associativity.
+$`\operatorname{leftAdjointDoubleCategory}(B)` and $`\operatorname{rightAdjointDoubleCategory}(B)`
+evaluates to bicategorical triple pasting conjugated by the parenthesized path concatenation
+comparisons {name (full := Quiver.Path.evalComp)}`Path.evalComp` and
+{name (full := Quiver.Path.evalAdjunctionComp)}`Path.evalAdjunctionComp`. Taking mates along
+$`\operatorname{matesDoubleIso}(B)` intertwines both bracketings and respects path associativity.
 
 For singleton squares under the represented operations
-`(leftAdjointDoubleCategory.representation B)` and `(rightAdjointDoubleCategory.representation B)`,
-triple horizontal and vertical pasting satisfy weak associativity up to the ambient bicategory
-associators, without strictness.
+{name}`TauCeti.Bicategory.leftAdjointDoubleCategory.representation` applied to $`B` and
+{name}`TauCeti.Bicategory.rightAdjointDoubleCategory.representation` applied to $`B`, triple
+horizontal and vertical pasting satisfy weak associativity up to the ambient bicategory associators,
+without strictness.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Example 3.10 and Proposition 3.13.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Example 3.10 and Proposition 3.13.
 
-Reuse Mathlib's `CategoryTheory.Bicategory.mateEquiv`, `leftAdjointSquare`,
-`rightAdjointSquare`, and `Adj` (by Yuma Mizuno and Joël Riou).
+Reuse Mathlib's {name}`CategoryTheory.Bicategory.mateEquiv`, the square pastings
+{name}`CategoryTheory.Bicategory.leftAdjointSquare.vcomp` and
+{name}`CategoryTheory.Bicategory.rightAdjointSquare.vcomp`, and
+{name}`CategoryTheory.Bicategory.Adj` (by Yuma Mizuno and Joël Riou).
 -/
 
 public section
@@ -40,14 +46,14 @@ namespace TauCeti.Bicategory
 open CategoryTheory CategoryTheory.Bicategory Quiver StrictDoubleCategory
 open scoped Bicategory
 
-/-! ### Horizontal triple pasting with `Path.evalComp` -/
+/-! ### Horizontal triple pasting with {name}`Path.evalComp` -/
 
 namespace leftAdjointDoubleCategory
 
 variable {B : Type u} [CategoryTheory.Bicategory.{w, v} B]
 
 /-- Evaluating a left-associated triple horizontal pasting expands to bicategorical triple
-pasting conjugated by the left-associated `Path.evalComp` comparisons. -/
+pasting conjugated by the left-associated {name}`Path.evalComp` comparisons. -/
 theorem cellEquiv_hComp_hComp_left {a b c d x y z w : B}
     {p : Path a b} {q : Path b c} {r : Path c d}
     {p' : Path x y} {q' : Path y z} {r' : Path z w}
@@ -68,7 +74,7 @@ theorem cellEquiv_hComp_hComp_left {a b c d x y z w : B}
   simp only [comp_whiskerRight, whiskerLeft_comp, Category.assoc]
 
 /-- Evaluating a right-associated triple horizontal pasting expands to bicategorical triple
-pasting conjugated by the right-associated `Path.evalComp` comparisons. -/
+pasting conjugated by the right-associated {name}`Path.evalComp` comparisons. -/
 theorem cellEquiv_hComp_hComp_right {a b c d x y z w : B}
     {p : Path a b} {q : Path b c} {r : Path c d}
     {p' : Path x y} {q' : Path y z} {r' : Path z w}
@@ -93,8 +99,8 @@ namespace rightAdjointDoubleCategory
 
 variable {B : Type u} [CategoryTheory.Bicategory.{w, v} B]
 
-/-- Left-associated triple horizontal pasting in `rightAdjointDoubleCategory B` expands with
-the left-associated `Path.evalComp` comparisons. -/
+/-- Left-associated triple horizontal pasting in {lean}`rightAdjointDoubleCategory B` expands with
+the left-associated {name}`Path.evalComp` comparisons. -/
 theorem hComp_hComp_left {a b c d x y z w : B}
     {p : Path a b} {q : Path b c} {r : Path c d}
     {p' : Path x y} {q' : Path y z} {r' : Path z w}
@@ -115,8 +121,8 @@ theorem hComp_hComp_left {a b c d x y z w : B}
   -- `edgeComp (pathCategory B _)` is definitionally `Path.comp` in the outer comparison.
   rfl
 
-/-- Right-associated triple horizontal pasting in `rightAdjointDoubleCategory B` expands with
-the right-associated `Path.evalComp` comparisons. -/
+/-- Right-associated triple horizontal pasting in {lean}`rightAdjointDoubleCategory B` expands with
+the right-associated {name}`Path.evalComp` comparisons. -/
 theorem hComp_hComp_right {a b c d x y z w : B}
     {p : Path a b} {q : Path b c} {r : Path c d}
     {p' : Path x y} {q' : Path y z} {r' : Path z w}
@@ -138,7 +144,7 @@ theorem hComp_hComp_right {a b c d x y z w : B}
   rfl
 
 /-- Taking mates sends a left-associated triple horizontal pasting to right-adjoint triple pasting
-with the left-associated `Path.evalComp` comparisons. -/
+with the left-associated {name}`Path.evalComp` comparisons. -/
 theorem mates_map_hComp_hComp_left {a b c d x y z w : B}
     {p : Path a b} {q : Path b c} {r : Path c d}
     {p' : Path x y} {q' : Path y z} {r' : Path z w}
@@ -159,7 +165,7 @@ theorem mates_map_hComp_hComp_left {a b c d x y z w : B}
   exact hComp_hComp_left _ _ _
 
 /-- Taking mates sends a right-associated triple horizontal pasting to right-adjoint triple pasting
-with the right-associated `Path.evalComp` comparisons. -/
+with the right-associated {name}`Path.evalComp` comparisons. -/
 theorem mates_map_hComp_hComp_right {a b c d x y z w : B}
     {p : Path a b} {q : Path b c} {r : Path c d}
     {p' : Path x y} {q' : Path y z} {r' : Path z w}
@@ -178,8 +184,8 @@ theorem mates_map_hComp_hComp_right {a b c d x y z w : B}
   rw [mates_map_hComp, mates_map_hComp]
   exact hComp_hComp_right _ _ _
 
-/-- Casting a left-associated triple horizontal pasting along `Path.comp_assoc` and taking mates
-recovers the right-associated triple pasting with `Path.evalComp` comparisons. -/
+/-- Casting a left-associated triple horizontal pasting along {name}`Path.comp_assoc` and taking
+mates recovers the right-associated triple pasting with {name}`Path.evalComp` comparisons. -/
 theorem mates_map_hComp_hComp_cast_assoc {a b c d x y z w : B}
     {p : Path a b} {q : Path b c} {r : Path c d}
     {p' : Path x y} {q' : Path y z} {r' : Path z w}
@@ -209,14 +215,15 @@ theorem mates_map_hComp_hComp_cast_assoc {a b c d x y z w : B}
 
 end rightAdjointDoubleCategory
 
-/-! ### Vertical triple pasting with `Path.evalAdjunctionComp` -/
+/-! ### Vertical triple pasting with {name}`Path.evalAdjunctionComp` -/
 
 namespace leftAdjointDoubleCategory
 
 variable {B : Type u} [CategoryTheory.Bicategory.{w, v} B]
 
 /-- Evaluating a left-associated triple vertical pasting expands to bicategorical triple pasting
-conjugated by the left-adjoint concatenation comparisons `Adj.lIso (Path.evalAdjunctionComp)`. -/
+conjugated by the left-adjoint concatenation comparisons {name}`Adj.lIso` applied to
+{name}`Path.evalAdjunctionComp`. -/
 theorem cellEquiv_vComp_vComp_left {a b c d x y z w : B}
     {p : Path a b} {q : Path c d} {r : Path x y} {t : Path z w}
     {l : @Path B (adjunctionQuiver B) a c} {m : @Path B (adjunctionQuiver B) c x}
@@ -244,7 +251,8 @@ theorem cellEquiv_vComp_vComp_left {a b c d x y z w : B}
   simp only [whiskerLeft_comp, comp_whiskerRight, Category.assoc]
 
 /-- Evaluating a right-associated triple vertical pasting expands to bicategorical triple pasting
-conjugated by the right-associated `Adj.lIso (Path.evalAdjunctionComp)` comparisons. -/
+conjugated by the right-associated {name}`Adj.lIso` applied to {name}`Path.evalAdjunctionComp`
+comparisons. -/
 theorem cellEquiv_vComp_vComp_right {a b c d x y z w : B}
     {p : Path a b} {q : Path c d} {r : Path x y} {t : Path z w}
     {l : @Path B (adjunctionQuiver B) a c} {m : @Path B (adjunctionQuiver B) c x}
@@ -276,8 +284,9 @@ namespace rightAdjointDoubleCategory
 
 variable {B : Type u} [CategoryTheory.Bicategory.{w, v} B]
 
-/-- Left-associated triple vertical pasting in `rightAdjointDoubleCategory B` expands with the
-reversed right-adjoint concatenation comparisons `Adj.rIso (Path.evalAdjunctionComp)`. -/
+/-- Left-associated triple vertical pasting in {lean}`rightAdjointDoubleCategory B` expands with the
+reversed right-adjoint concatenation comparisons {name}`Adj.rIso` applied to
+{name}`Path.evalAdjunctionComp`. -/
 theorem vComp_vComp_left {a b c d x y z w : B}
     {p : Path a b} {q : Path c d} {r : Path x y} {t : Path z w}
     {l : @Path B (adjunctionQuiver B) a c} {m : @Path B (adjunctionQuiver B) c x}
@@ -302,8 +311,9 @@ theorem vComp_vComp_left {a b c d x y z w : B}
   -- `edgeComp (pathCategory B _)` is definitionally `Path.comp` in the outer comparison.
   rfl
 
-/-- Right-associated triple vertical pasting in `rightAdjointDoubleCategory B` expands with the
-reversed right-adjoint concatenation comparisons `Adj.rIso (Path.evalAdjunctionComp)`. -/
+/-- Right-associated triple vertical pasting in {lean}`rightAdjointDoubleCategory B` expands with
+the reversed right-adjoint concatenation comparisons {name}`Adj.rIso` applied to
+{name}`Path.evalAdjunctionComp`. -/
 theorem vComp_vComp_right {a b c d x y z w : B}
     {p : Path a b} {q : Path c d} {r : Path x y} {t : Path z w}
     {l : @Path B (adjunctionQuiver B) a c} {m : @Path B (adjunctionQuiver B) c x}
@@ -329,7 +339,7 @@ theorem vComp_vComp_right {a b c d x y z w : B}
   rfl
 
 /-- Taking mates sends a left-associated triple vertical pasting to right-adjoint triple pasting
-with the left-associated `Adj.rIso (Path.evalAdjunctionComp)` comparisons. -/
+with the left-associated {name}`Adj.rIso` applied to {name}`Path.evalAdjunctionComp` comparisons. -/
 theorem mates_map_vComp_vComp_left {a b c d x y z w : B}
     {p : Path a b} {q : Path c d} {r : Path x y} {t : Path z w}
     {l : @Path B (adjunctionQuiver B) a c} {m : @Path B (adjunctionQuiver B) c x}
@@ -354,7 +364,8 @@ theorem mates_map_vComp_vComp_left {a b c d x y z w : B}
   exact vComp_vComp_left _ _ _
 
 /-- Taking mates sends a right-associated triple vertical pasting to right-adjoint triple pasting
-with the right-associated `Adj.rIso (Path.evalAdjunctionComp)` comparisons. -/
+with the right-associated {name}`Adj.rIso` applied to {name}`Path.evalAdjunctionComp` comparisons.
+-/
 theorem mates_map_vComp_vComp_right {a b c d x y z w : B}
     {p : Path a b} {q : Path c d} {r : Path x y} {t : Path z w}
     {l : @Path B (adjunctionQuiver B) a c} {m : @Path B (adjunctionQuiver B) c x}
@@ -377,8 +388,9 @@ theorem mates_map_vComp_vComp_right {a b c d x y z w : B}
   rw [mates_map_vComp, mates_map_vComp]
   exact vComp_vComp_right _ _ _
 
-/-- Casting a left-associated triple vertical pasting along `Path.comp_assoc` and taking mates
-recovers the right-associated triple vertical pasting with `Path.evalAdjunctionComp` comparisons. -/
+/-- Casting a left-associated triple vertical pasting along {name}`Path.comp_assoc` and taking mates
+recovers the right-associated triple vertical pasting with {name}`Path.evalAdjunctionComp`
+comparisons. -/
 theorem mates_map_vComp_vComp_cast_assoc {a b c d x y z w : B}
     {p : Path a b} {q : Path c d} {r : Path x y} {t : Path z w}
     {l : @Path B (adjunctionQuiver B) a c} {m : @Path B (adjunctionQuiver B) c x}
@@ -420,7 +432,7 @@ namespace leftAdjointDoubleCategory
 
 variable {B : Type u} [CategoryTheory.Bicategory.{w, v} B]
 
-/-- Represented triple horizontal pasting in `leftAdjointDoubleCategory B` evaluates to
+/-- Represented triple horizontal pasting in {lean}`leftAdjointDoubleCategory B` evaluates to
 right-associated represented pasting conjugated by the ambient bicategory associators. -/
 theorem cellEquiv_representation_hComp_assoc {a b c d x y z w : B}
     {p : a ⟶ b} {q : b ⟶ c} {r : c ⟶ d}
@@ -445,7 +457,7 @@ theorem cellEquiv_representation_hComp_assoc {a b c d x y z w : B}
     cellEquiv_representation_hComp, cellEquiv_representation_hComp]
   exact leftAdjointSquare.vcomp_assoc _ _ _
 
-/-- Represented triple vertical pasting in `leftAdjointDoubleCategory B` evaluates to
+/-- Represented triple vertical pasting in {lean}`leftAdjointDoubleCategory B` evaluates to
 right-associated represented pasting conjugated by the ambient bicategory associators on the
 left adjoints. -/
 theorem cellEquiv_representation_vComp_assoc {a b c d x y z w : B}
@@ -483,8 +495,8 @@ namespace rightAdjointDoubleCategory
 
 variable {B : Type u} [CategoryTheory.Bicategory.{w, v} B]
 
-/-- Represented triple horizontal pasting in `rightAdjointDoubleCategory B` is weakly associative
-up to the ambient bicategory associators. -/
+/-- Represented triple horizontal pasting in {lean}`rightAdjointDoubleCategory B` is weakly
+associative up to the ambient bicategory associators. -/
 theorem representation_hComp_assoc {a b c d x y z w : B}
     {p : a ⟶ b} {q : b ⟶ c} {r : c ⟶ d}
     {p' : x ⟶ y} {q' : y ⟶ z} {r' : z ⟶ w}
@@ -498,8 +510,8 @@ theorem representation_hComp_assoc {a b c d x y z w : B}
   rw [representation_hComp, representation_hComp, representation_hComp, representation_hComp]
   exact rightAdjointSquare.vcomp_assoc α β γ
 
-/-- Represented triple vertical pasting in `rightAdjointDoubleCategory B` is weakly associative up
-to the ambient bicategory associators on the reversed right adjoints. -/
+/-- Represented triple vertical pasting in {lean}`rightAdjointDoubleCategory B` is weakly
+associative up to the ambient bicategory associators on the reversed right adjoints. -/
 theorem representation_vComp_assoc {a b c d x y z w : B}
     {p : a ⟶ b} {q : c ⟶ d} {r : x ⟶ y} {t : z ⟶ w}
     {l : Adj.Hom a c} {m : Adj.Hom c x} {n : Adj.Hom x z}

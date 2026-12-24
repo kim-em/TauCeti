@@ -7,36 +7,41 @@ module
 
 public import Mathlib.CategoryTheory.Discrete.Basic
 public import Mathlib.CategoryTheory.Limits.IsLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete categories
 
-Basic facts about the class `CategoryTheory.IsDiscrete` of categories with at most one morphism
-between two objects, which then are equal. For diagrams `Discrete.functor F`, we also
-compute the components of the limit and colimit Hom equivalences.
+Basic facts about the class {name}`CategoryTheory.IsDiscrete` of categories with at most one
+morphism between two objects, which then are equal. For diagrams
+{name}`CategoryTheory.Discrete.functor` applied to $`F`, we also compute the components of the limit
+and colimit Hom equivalences.
 
 ## Main declarations
 
-* `CategoryTheory.IsDiscrete.homRec`: dependent elimination of morphisms of a discrete
+* {forward}`CategoryTheory.IsDiscrete.homRec`: dependent elimination of morphisms of a discrete
   category to identities.
-* `CategoryTheory.IsDiscrete.nonempty_hom_iff`: in a discrete category there is a morphism
+* {forward}`CategoryTheory.IsDiscrete.nonempty_hom_iff`: in a discrete category there is a morphism
   between two objects if and only if they are equal.
-* `CategoryTheory.Functor.map_eq_eqToHom_of_isDiscrete`: a functor out of a discrete category
-  sends every morphism to an `eqToHom`.
-* `CategoryTheory.IsDiscrete.naturality`, `CategoryTheory.IsDiscrete.natTrans`,
-  `CategoryTheory.IsDiscrete.natIso`: every family of morphisms between two functors out of a
-  discrete category is natural, so it is a natural transformation, and a family of isomorphisms is
+* {forward}`CategoryTheory.Functor.map_eq_eqToHom_of_isDiscrete`: a functor out of a discrete
+  category sends every morphism to an {name}`CategoryTheory.eqToHom`.
+* {forward}`CategoryTheory.IsDiscrete.naturality`, {forward}`CategoryTheory.IsDiscrete.natTrans`,
+  {forward}`CategoryTheory.IsDiscrete.natIso`: every family of morphisms between two functors out of
+  a discrete category is natural, so it is a natural transformation, and a family of isomorphisms is
   a natural isomorphism.
-* `CategoryTheory.IsDiscrete.equivalenceOfEquiv`: a discrete category whose objects are in
-  bijection with a type `α` is equivalent to `Discrete α`.
-* `CategoryTheory.isDiscrete_ulift`: lifting the objects of a discrete category to a larger
+* {forward}`CategoryTheory.IsDiscrete.equivalenceOfEquiv`: a discrete category whose objects are in
+  bijection with a type $`\alpha` is equivalent to
+  {forward_lean (ns := CategoryTheory.Limits.IsLimit)}`Discrete α`.
+* {forward}`CategoryTheory.isDiscrete_ulift`: lifting the objects of a discrete category to a larger
   universe gives a discrete category.
-* `CategoryTheory.piEquivalenceFunctorDiscrete_homEquiv_symm_apply`: the inverse of
+* {forward}`CategoryTheory.piEquivalenceFunctorDiscrete_homEquiv_symm_apply`: the inverse of
   the discrete-diagram Hom equivalence gives the components of a natural transformation.
-* `CategoryTheory.Limits.IsLimit.piEquivalenceFunctorDiscrete_homEquiv_apply`: the limit
+* {forward}`CategoryTheory.Limits.IsLimit.piEquivalenceFunctorDiscrete_homEquiv_apply`: the limit
   Hom equivalence gives the composites with the cone projections.
-* `CategoryTheory.Limits.IsColimit.piEquivalenceFunctorDiscrete_homEquiv_apply`: the colimit
-  Hom equivalence gives the composites with the cocone inclusions.
+* {forward}`CategoryTheory.Limits.IsColimit.piEquivalenceFunctorDiscrete_homEquiv_apply`: the
+  colimit Hom equivalence gives the composites with the cocone inclusions.
 -/
 
 public section
@@ -110,7 +115,7 @@ lemma IsDiscrete.naturality {D E : Type*} [Category* D] [Category* E] [IsDiscret
   obtain rfl := Subsingleton.elim φ (𝟙 a)
   simp
 
-/-- A functor out of a discrete category sends every morphism to an `eqToHom`. -/
+/-- A functor out of a discrete category sends every morphism to an {name}`eqToHom`. -/
 lemma Functor.map_eq_eqToHom_of_isDiscrete {D E : Type*} [Category* D] [Category* E]
     [IsDiscrete D] (P : D ⥤ E) {a b : D} (φ : a ⟶ b) :
     P.map φ = eqToHom (congrArg P.obj (IsDiscrete.eq_of_hom φ)) := by
@@ -119,14 +124,14 @@ lemma Functor.map_eq_eqToHom_of_isDiscrete {D E : Type*} [Category* D] [Category
   simp
 
 /-- The natural transformation between two functors out of a discrete category given by a family
-of morphisms; naturality is automatic by `IsDiscrete.naturality`. -/
+of morphisms; naturality is automatic by {name}`IsDiscrete.naturality`. -/
 @[expose, simps] def IsDiscrete.natTrans {D E : Type*} [Category* D] [Category* E] [IsDiscrete D]
     {G H : D ⥤ E} (app : ∀ a, G.obj a ⟶ H.obj a) : G ⟶ H where
   app := app
   naturality _ _ φ := IsDiscrete.naturality app φ
 
 /-- The natural isomorphism between two functors out of a discrete category given by a family of
-isomorphisms; naturality is automatic by `IsDiscrete.naturality`. -/
+isomorphisms; naturality is automatic by {name}`IsDiscrete.naturality`. -/
 @[expose] def IsDiscrete.natIso {D E : Type*} [Category* D] [Category* E] [IsDiscrete D]
     {G H : D ⥤ E} (app : ∀ a, G.obj a ≅ H.obj a) : G ≅ H :=
   NatIso.ofComponents app fun φ ↦ IsDiscrete.naturality (fun a ↦ (app a).hom) φ
@@ -143,8 +148,9 @@ lemma IsDiscrete.natIso_inv_app {D E : Type*} [Category* D] [Category* E] [IsDis
     (IsDiscrete.natIso app).inv.app a = (app a).inv := by
   simp [IsDiscrete.natIso]
 
-/-- A discrete category whose objects are in bijection with a type `α` is equivalent to
-`Discrete α`. The functor sends `⟨a⟩` to `e a` and the inverse sends `d` to `⟨e.symm d⟩`. -/
+/-- A discrete category whose objects are in bijection with a type {lean}`α` is equivalent to
+{lean}`Discrete α`. The functor sends $`\langle a\rangle` to $`e(a)` and the inverse sends $`d` to
+$`\langle e^{-1}(d)\rangle`. -/
 @[expose] def IsDiscrete.equivalenceOfEquiv {α D : Type*} [Category* D] [IsDiscrete D]
     (e : α ≃ D) : Discrete α ≌ D where
   functor := Discrete.functor e

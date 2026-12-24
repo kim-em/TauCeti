@@ -8,20 +8,23 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Comp
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Lax
 
+set_option doc.verso true
+
 /-!
 # Preservation of companions and conjoints by normal lax double functors
 
-A normal lax double functor `F : LaxDoubleFunctor D E` (`[F.IsNormal]`) carries a companion
-`C : Companion f` of a tight arrow `f : a ⟶ b` to a companion `F.mapCompanion C` of `F.map f`,
-whose unit and counit are obtained by composing `F.mapCell C.unit` and `F.mapCell C.counit` with
-`F.mapUnit a` and `(F.mapUnitIso b).inv`. Dually, `F` carries a conjoint `C : Conjoint f` to a
-conjoint `F.mapConjoint C` of `F.map f`. Moreover, `F.mapComp` on a pair of companions (or
-conjoints) coincides with the canonical `uniqueUpToIso` comparison and is therefore invertible.
+A normal lax double functor $`F` : {name}`TauCeti.LaxDoubleFunctor` $`D` $`E` ({name}`TauCeti.LaxDoubleFunctor.IsNormal` for $`F`) carries a companion
+$`C` : {name}`TauCeti.Companion` $`f` of a tight arrow $`f : a \longrightarrow b` to a companion $`\operatorname{mapCompanion}(F, C)` of
+$`F(f)`, whose unit and counit are obtained by composing {name}`TauCeti.LaxDoubleFunctor.mapCell` of $`F` applied to {name}`TauCeti.Companion.unit` of $`C` and
+{name}`TauCeti.LaxDoubleFunctor.mapCell` of $`F` applied to {name}`TauCeti.Companion.counit` of $`C` with {name}`TauCeti.LaxDoubleFunctor.mapUnit` of $`F` at $`a` and {name}`CategoryTheory.Iso.inv` of {name}`TauCeti.LaxDoubleFunctor.mapUnitIso` of $`F` at $`b`. Dually, $`F` carries a conjoint
+$`C` : {name}`TauCeti.Conjoint` $`f` to a conjoint $`\operatorname{mapConjoint}(F, C)` of $`F(f)`. Moreover, {name}`TauCeti.LaxDoubleFunctor.mapComp` of $`F` on a pair of
+companions (or conjoints) coincides with the canonical {name}`TauCeti.Companion.uniqueUpToIso` (resp. {name}`TauCeti.Conjoint.uniqueUpToIso`) comparison and is therefore
+invertible.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   §6 (paragraph after Example 6.4).
 -/
 
@@ -168,8 +171,8 @@ theorem mapGlobular_companion_uniqueUpToIso_hom (F : LaxDoubleFunctor D E) [F.Is
   rw [vcomp_assoc_right_globular_right, PrelaxDoubleFunctor.vcomp_mapGlobular,
     Companion.unit_vcomp_uniqueUpToIso_hom]
 
-/-- The canonical comparison between `F.mapCompanion (Companion.id a)` and `Companion.id (F.obj a)`
-is `(F.mapUnitIso a).inv`. -/
+/-- The canonical comparison between {lean}`F.mapCompanion (Companion.id a)` and
+{lean}`Companion.id (F.obj a)` is {lean}`(F.mapUnitIso a).inv`. -/
 @[simp]
 theorem mapCompanion_id_uniqueUpToIso_hom (F : LaxDoubleFunctor D E) [F.IsNormal] (a : D) :
     ((F.mapCompanion (Companion.id a)).uniqueUpToIso
@@ -184,9 +187,9 @@ theorem mapCompanion_id_uniqueUpToIso_hom (F : LaxDoubleFunctor D E) [F.IsNormal
   exact (PseudoDoubleCategory.vcomp_heq_vcomp _ _ _ _
     (Category.comp_id _) (Category.comp_id _)).trans (heq_of_eq (F.mapUnitIso a).hom_inv_id)
 
-/-- Under a normal lax double functor, the composition comparison `F.mapComp` on two companions
-is the canonical comparison isomorphism between `(F.mapCompanion C₁).comp (F.mapCompanion C₂)` and
-`F.mapCompanion (C₁.comp C₂)`. -/
+/-- Under a normal lax double functor, the composition comparison {lean}`F.mapComp` on two
+companions is the canonical comparison isomorphism between
+{lean}`(F.mapCompanion C₁).comp (F.mapCompanion C₂)` and {lean}`F.mapCompanion (C₁.comp C₂)`. -/
 theorem mapCompanion_comp_uniqueUpToIso_hom (F : LaxDoubleFunctor D E) [F.IsNormal]
     {a b c : D} {f : a ⟶ b} {g : b ⟶ c} (C₁ : Companion f) (C₂ : Companion g) :
     ((((F.mapCompanion C₁).comp (F.mapCompanion C₂)).cast (F.map_comp f g).symm).uniqueUpToIso
@@ -215,7 +218,7 @@ theorem mapCompanion_comp_uniqueUpToIso_hom (F : LaxDoubleFunctor D E) [F.IsNorm
         vcomp_cast_left, Cell.eq_cast_iff_heq]
       exact vcomp_heq_vcomp _ _ _ _ _ _
 
-/-- The composition comparison `F.mapComp` of a normal lax double functor is invertible on any
+/-- The composition comparison {lean}`F.mapComp` of a normal lax double functor is invertible on any
 pair of companions. -/
 instance isIsoCell_mapComp_of_companion (F : LaxDoubleFunctor D E) [F.IsNormal]
     {a b c : D} {f : a ⟶ b} {g : b ⟶ c} (C₁ : Companion f) (C₂ : Companion g) :
@@ -377,8 +380,8 @@ theorem mapGlobular_conjoint_uniqueUpToIso_hom (F : LaxDoubleFunctor D E) [F.IsN
   rw [vcomp_assoc_right_globular_right, PrelaxDoubleFunctor.vcomp_mapGlobular,
     Conjoint.unit_vcomp_uniqueUpToIso_hom]
 
-/-- The canonical comparison between `F.mapConjoint (Conjoint.id a)` and `Conjoint.id (F.obj a)`
-is `(F.mapUnitIso a).inv`. -/
+/-- The canonical comparison between {lean}`F.mapConjoint (Conjoint.id a)` and
+{lean}`Conjoint.id (F.obj a)` is {lean}`(F.mapUnitIso a).inv`. -/
 @[simp]
 theorem mapConjoint_id_uniqueUpToIso_hom (F : LaxDoubleFunctor D E) [F.IsNormal] (a : D) :
     ((F.mapConjoint (Conjoint.id a)).uniqueUpToIso
@@ -393,9 +396,9 @@ theorem mapConjoint_id_uniqueUpToIso_hom (F : LaxDoubleFunctor D E) [F.IsNormal]
   exact (PseudoDoubleCategory.vcomp_heq_vcomp _ _ _ _
     (Category.comp_id _) (Category.comp_id _)).trans (heq_of_eq (F.mapUnitIso a).hom_inv_id)
 
-/-- Under a normal lax double functor, the composition comparison `F.mapComp` on two conjoints
-is the canonical comparison isomorphism between `(F.mapConjoint C₁).comp (F.mapConjoint C₂)` and
-`F.mapConjoint (C₁.comp C₂)`. -/
+/-- Under a normal lax double functor, the composition comparison {lean}`F.mapComp` on two conjoints
+is the canonical comparison isomorphism between {lean}`(F.mapConjoint C₁).comp (F.mapConjoint C₂)`
+and {lean}`F.mapConjoint (C₁.comp C₂)`. -/
 theorem mapConjoint_comp_uniqueUpToIso_hom (F : LaxDoubleFunctor D E) [F.IsNormal]
     {a b c : D} {f : a ⟶ b} {g : b ⟶ c} (C₁ : Conjoint f) (C₂ : Conjoint g) :
     ((((F.mapConjoint C₁).comp (F.mapConjoint C₂)).cast (F.map_comp f g).symm).uniqueUpToIso
@@ -424,7 +427,7 @@ theorem mapConjoint_comp_uniqueUpToIso_hom (F : LaxDoubleFunctor D E) [F.IsNorma
         vcomp_cast_left, Cell.eq_cast_iff_heq]
       exact vcomp_heq_vcomp _ _ _ _ _ _
 
-/-- The composition comparison `F.mapComp` of a normal lax double functor is invertible on any
+/-- The composition comparison {lean}`F.mapComp` of a normal lax double functor is invertible on any
 pair of conjoints. -/
 instance isIsoCell_mapComp_of_conjoint (F : LaxDoubleFunctor D E) [F.IsNormal]
     {a b c : D} {f : a ⟶ b} {g : b ⟶ c} (C₁ : Conjoint f) (C₂ : Conjoint g) :

@@ -7,41 +7,55 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.LooseArrow.Basic
 public import TauCeti.CategoryTheory.FiberedCategory.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartesian and opcartesian cells in pseudo double categories
 
-A cell `α : Cell m n f g` in a pseudo double category `D` is *cartesian* (`TauCeti.IsCartesianCell`)
-when every cell `θ : Cell p n f' g'` with `h ≫ f = f'` and `k ≫ g = g'` factors uniquely through
-`α` as `vcomp φ α`. Dually, `α` is *opcartesian* (`TauCeti.IsOpcartesianCell`) when every cell
-`θ : Cell m p f' g'` with `f ≫ h = f'` and `g ≫ k = g'` factors uniquely as `vcomp α φ`.
+A cell $`\alpha : \operatorname{Cell}(m, n, f, g)` in a pseudo double category $`D` is _cartesian_
+({forward}`TauCeti.IsCartesianCell`) when every cell $`\theta : \operatorname{Cell}(p, n, f', g')`
+with $`h \gg f = f'` and $`k \gg g = g'` factors uniquely through $`\alpha` as
+$`\operatorname{vcomp}(\varphi, \alpha)`. Dually, $`\alpha` is _opcartesian_
+({forward}`TauCeti.IsOpcartesianCell`) when every cell $`\theta : \operatorname{Cell}(m, p, f', g')`
+with $`f \gg h = f'` and $`g \gg k = g'` factors uniquely as
+$`\operatorname{vcomp}(\alpha, \varphi)`.
 
-Under `TauCeti.PseudoDoubleCategory.srcTgt D : LooseArrow D ⥤ D × D`, cartesian cells are
-precisely the strongly cartesian morphisms (`Functor.IsStronglyCartesian`) and opcartesian cells are
-precisely the strongly cocartesian morphisms (`Functor.IsStronglyCocartesian`), equivalently the
-strongly cartesian morphisms for `(srcTgt D).op`. Composition, cancellation, stability under
-invertible cells, and invertibility over tight isomorphisms all follow from Mathlib's fibered
-category API via this correspondence.
+Under {name}`TauCeti.PseudoDoubleCategory.srcTgt` $`D`, the functor from
+$`\operatorname{LooseArrow}(D)` to $`D \times D`, cartesian cells are precisely the strongly
+cartesian morphisms
+({name (full := CategoryTheory.Functor.IsStronglyCartesian)}`Functor.IsStronglyCartesian`) and
+opcartesian cells are precisely the strongly cocartesian morphisms
+({name (full := CategoryTheory.Functor.IsStronglyCocartesian)}`Functor.IsStronglyCocartesian`),
+equivalently the strongly cartesian morphisms for {name}`CategoryTheory.Functor.op` of
+$`\operatorname{srcTgt}(D)`. Composition, cancellation, stability under invertible cells, and
+invertibility over tight isomorphisms all follow from Mathlib's fibered category API via this
+correspondence.
 
 ## Main declarations
 
-* `TauCeti.IsCartesianCell` and `TauCeti.IsOpcartesianCell`: cartesian and opcartesian cell
-  predicates, with universal factorizations `IsCartesianCell.lift` and `IsOpcartesianCell.desc`.
-* `TauCeti.isCartesianCell_iff_isStronglyCartesian`,
-  `TauCeti.isOpcartesianCell_iff_isStronglyCocartesian`, and
-  `TauCeti.isOpcartesianCell_iff_isStronglyCartesian_op`: equivalence with strongly
-  cartesian/cocartesian morphisms for `srcTgt D`.
-* `TauCeti.isCartesianCell_vcomp`, `TauCeti.IsCartesianCell.of_vcomp`,
-  `TauCeti.isCartesianCell_of_isIsoCell`, `TauCeti.isIsoCell_iff_isCartesianCell`, and their duals
-  for `IsOpcartesianCell`: composition, cancellation, and invertibility properties.
-* `TauCeti.isFibered_srcTgt_iff_exists_isCartesianCell` and
-  `TauCeti.isFibered_srcTgt_op_iff_exists_isOpcartesianCell`: characterization of when `srcTgt D`
-  or `(srcTgt D).op` is fibered in terms of cartesian and opcartesian lifts.
+* {forward}`TauCeti.IsCartesianCell` and {forward}`TauCeti.IsOpcartesianCell`: cartesian and
+  opcartesian cell predicates, with universal factorizations
+  {forward (full := TauCeti.IsCartesianCell.lift)}`IsCartesianCell.lift` and
+  {forward (full := TauCeti.IsOpcartesianCell.desc)}`IsOpcartesianCell.desc`.
+* {forward}`TauCeti.isCartesianCell_iff_isStronglyCartesian`,
+  {forward}`TauCeti.isOpcartesianCell_iff_isStronglyCocartesian`, and
+  {forward}`TauCeti.isOpcartesianCell_iff_isStronglyCartesian_op`: equivalence with strongly
+  cartesian/cocartesian morphisms for $`\operatorname{srcTgt}(D)`.
+* {forward}`TauCeti.isCartesianCell_vcomp`, {forward}`TauCeti.IsCartesianCell.of_vcomp`,
+  {forward}`TauCeti.isCartesianCell_of_isIsoCell`, {forward}`TauCeti.isIsoCell_iff_isCartesianCell`,
+  and their duals for {forward (full := TauCeti.IsOpcartesianCell)}`IsOpcartesianCell`: composition,
+  cancellation, and invertibility properties.
+* {forward}`TauCeti.isFibered_srcTgt_iff_exists_isCartesianCell` and
+  {forward}`TauCeti.isFibered_srcTgt_op_iff_exists_isOpcartesianCell`: characterization of when
+  $`\operatorname{srcTgt}(D)` or {name}`CategoryTheory.Functor.op` of $`\operatorname{srcTgt}(D)` is
+  fibered in terms of cartesian and opcartesian lifts.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §4.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §4.
 -/
 
 public section
@@ -59,8 +73,9 @@ section Predicates
 
 variable {D : Type u} [Category.{v} D] [PseudoDoubleCategoryStruct.{u, v, w, x} D]
 
-/-- A cell `α : Cell m n f g` is cartesian if every cell `θ : Cell p n f' g'` with `h ≫ f = f'`
-and `k ≫ g = g'` factors uniquely as `vcomp φ α`. -/
+/-- A cell {lean}`α : Cell m n f g` is cartesian if every cell
+$`\theta : \operatorname{Cell}(p, n, f', g')` with $`h \gg f = f'` and $`k \gg g = g'` factors
+uniquely as $`\operatorname{vcomp}(\varphi, \alpha)`. -/
 class IsCartesianCell {a b c d : D} {m : Loose a b} {n : Loose c d} {f : a ⟶ c} {g : b ⟶ d}
     (α : Cell m n f g) : Prop where
   universal_property : ∀ {a' b' : D} {p : Loose a' b'} {h : a' ⟶ a} {k : b' ⟶ b}
@@ -68,8 +83,8 @@ class IsCartesianCell {a b c d : D} {m : Loose a b} {n : Loose c d} {f : a ⟶ c
     (hf : h ≫ f = f' := by cat_disch) (hg : k ≫ g = g' := by cat_disch),
     ∃! φ : Cell p m h k, vcomp φ α hf hg = θ
 
-/-- Convenience constructor for `IsCartesianCell` using composite frames `h ≫ f` and `k ≫ g`
-directly. -/
+/-- Convenience constructor for {name}`IsCartesianCell` using composite frames $`h \gg f` and
+$`k \gg g` directly. -/
 theorem IsCartesianCell.mk' {a b c d : D} {m : Loose a b} {n : Loose c d} {f : a ⟶ c} {g : b ⟶ d}
     (α : Cell m n f g)
     (h : ∀ {a' b' : D} {p : Loose a' b'} {h : a' ⟶ a} {k : b' ⟶ b}
@@ -82,7 +97,7 @@ theorem IsCartesianCell.mk' {a b c d : D} {m : Loose a b} {n : Loose c d} {f : a
 
 namespace IsCartesianCell
 
-/-- The unique cell factoring `θ` through a cartesian cell `α`. -/
+/-- The unique cell factoring {lean}`θ` through a cartesian cell {lean}`α`. -/
 noncomputable def lift {a b c d : D} {m : Loose a b} {n : Loose c d} {f : a ⟶ c} {g : b ⟶ d}
     (α : Cell m n f g) [IsCartesianCell α] {a' b' : D} {p : Loose a' b'}
     {h : a' ⟶ a} {k : b' ⟶ b} {f' : a' ⟶ c} {g' : b' ⟶ d} (θ : Cell p n f' g')
@@ -137,8 +152,9 @@ theorem cast_iff {a b c d : D} {m : Loose a b} {n : Loose c d} {f f' : a ⟶ c} 
 
 end IsCartesianCell
 
-/-- A cell `α : Cell m n f g` is opcartesian if every cell `θ : Cell m p f' g'` with `f ≫ h = f'`
-and `g ≫ k = g'` factors uniquely as `vcomp α φ`. -/
+/-- A cell {lean}`α : Cell m n f g` is opcartesian if every cell
+$`\theta : \operatorname{Cell}(m, p, f', g')` with $`f \gg h = f'` and $`g \gg k = g'` factors
+uniquely as $`\operatorname{vcomp}(\alpha, \varphi)`. -/
 class IsOpcartesianCell {a b c d : D} {m : Loose a b} {n : Loose c d} {f : a ⟶ c} {g : b ⟶ d}
     (α : Cell m n f g) : Prop where
   universal_property : ∀ {c' d' : D} {p : Loose c' d'} {h : c ⟶ c'} {k : d ⟶ d'}
@@ -146,8 +162,8 @@ class IsOpcartesianCell {a b c d : D} {m : Loose a b} {n : Loose c d} {f : a ⟶
     (hf : f ≫ h = f' := by cat_disch) (hg : g ≫ k = g' := by cat_disch),
     ∃! φ : Cell n p h k, vcomp α φ hf hg = θ
 
-/-- Convenience constructor for `IsOpcartesianCell` using composite frames `f ≫ h` and `g ≫ k`
-directly. -/
+/-- Convenience constructor for {name}`IsOpcartesianCell` using composite frames $`f \gg h` and
+$`g \gg k` directly. -/
 theorem IsOpcartesianCell.mk' {a b c d : D} {m : Loose a b} {n : Loose c d}
     {f : a ⟶ c} {g : b ⟶ d} (α : Cell m n f g)
     (h : ∀ {c' d' : D} {p : Loose c' d'} {h : c ⟶ c'} {k : d ⟶ d'}
@@ -160,7 +176,7 @@ theorem IsOpcartesianCell.mk' {a b c d : D} {m : Loose a b} {n : Loose c d}
 
 namespace IsOpcartesianCell
 
-/-- The unique cell factoring `θ` through an opcartesian cell `α`. -/
+/-- The unique cell factoring {lean}`θ` through an opcartesian cell {lean}`α`. -/
 noncomputable def desc {a b c d : D} {m : Loose a b} {n : Loose c d} {f : a ⟶ c} {g : b ⟶ d}
     (α : Cell m n f g) [IsOpcartesianCell α] {c' d' : D} {p : Loose c' d'}
     {h : c ⟶ c'} {k : d ⟶ d'} {f' : a ⟶ c'} {g' : b ⟶ d'} (θ : Cell m p f' g')
@@ -217,7 +233,7 @@ end IsOpcartesianCell
 
 end Predicates
 
-/-! ### Correspondence with `srcTgt D` -/
+/-! ### Correspondence with $`\operatorname{srcTgt}(D)` -/
 
 section SrcTgt
 
@@ -237,8 +253,8 @@ theorem IsOpcartesianCell.desc_self {a b c d : D} {m : Loose a b} {n : Loose c d
     IsOpcartesianCell.desc α α hf hg = cellId n :=
   (IsOpcartesianCell.desc_unique α α hf hg (cellId n) (PseudoDoubleCategory.vcomp_id α)).symm
 
-/-- A cell `α : Cell m n f g` is cartesian iff its morphism `⟨f, g, α⟩` in `LooseArrow D` is
-strongly cartesian for `PseudoDoubleCategory.srcTgt D`. -/
+/-- A cell {lean}`α : Cell m n f g` is cartesian iff its morphism $`\langle f, g, \alpha\rangle` in
+{lean}`LooseArrow D` is strongly cartesian for {lean}`PseudoDoubleCategory.srcTgt D`. -/
 theorem isCartesianCell_iff_isStronglyCartesian {a b c d : D} {m : Loose a b} {n : Loose c d}
     {f : a ⟶ c} {g : b ⟶ d} (α : Cell m n f g) :
     IsCartesianCell α ↔
@@ -301,8 +317,8 @@ theorem IsCartesianCell.of_isStronglyCartesian {a b c d : D} {m : Loose a b} {n 
     IsCartesianCell α :=
   (isCartesianCell_iff_isStronglyCartesian α).mpr h
 
-/-- A morphism `φ` in `LooseArrow D` lifting `(f, g)` along `srcTgt D` is strongly cartesian iff
-its underlying cell is cartesian. -/
+/-- A morphism {lean}`φ` in {lean}`LooseArrow D` lifting $`(f, g)` along $`\operatorname{srcTgt}(D)`
+is strongly cartesian iff its underlying cell is cartesian. -/
 theorem isStronglyCartesian_srcTgt_iff {X Y : LooseArrow.{u, v, w, x} D}
     {f : X.src ⟶ Y.src} {g : X.tgt ⟶ Y.tgt} (φ : X ⟶ Y)
     [(PseudoDoubleCategory.srcTgt D).IsHomLift (CategoryTheory.Prod.mkHom f g) φ] :
@@ -314,8 +330,8 @@ theorem isStronglyCartesian_srcTgt_iff {X Y : LooseArrow.{u, v, w, x} D}
   obtain ⟨rfl, rfl⟩ := (LooseArrow.isHomLift_srcTgt_iff f g ⟨f', g', α⟩).mp inferInstance
   simpa using (isCartesianCell_iff_isStronglyCartesian α).symm
 
-/-- A cell `α : Cell m n f g` is opcartesian iff its morphism `⟨f, g, α⟩` in `LooseArrow D` is
-strongly cocartesian for `PseudoDoubleCategory.srcTgt D`. -/
+/-- A cell {lean}`α : Cell m n f g` is opcartesian iff its morphism $`\langle f, g, \alpha\rangle`
+in {lean}`LooseArrow D` is strongly cocartesian for {lean}`PseudoDoubleCategory.srcTgt D`. -/
 theorem isOpcartesianCell_iff_isStronglyCocartesian {a b c d : D} {m : Loose a b} {n : Loose c d}
     {f : a ⟶ c} {g : b ⟶ d} (α : Cell m n f g) :
     IsOpcartesianCell α ↔
@@ -365,8 +381,9 @@ theorem isOpcartesianCell_iff_isStronglyCocartesian {a b c d : D} {m : Loose a b
           (LooseArrow.mk_comp_mk_eq_mk_iff rfl rfl).mpr hψ⟩
       simpa using LooseArrow.cell_cast_eq_of_eq hχψ
 
-/-- A cell `α : Cell m n f g` is opcartesian iff the opposite of `⟨f, g, α⟩` in `(LooseArrow D)ᵒᵖ`
-is strongly cartesian for `(PseudoDoubleCategory.srcTgt D).op`. -/
+/-- A cell {lean}`α : Cell m n f g` is opcartesian iff the opposite of
+$`\langle f, g, \alpha\rangle` in {lean}`(LooseArrow D)ᵒᵖ` is strongly cartesian for
+{lean}`(PseudoDoubleCategory.srcTgt D).op`. -/
 theorem isOpcartesianCell_iff_isStronglyCartesian_op {a b c d : D} {m : Loose a b} {n : Loose c d}
     {f : a ⟶ c} {g : b ⟶ d} (α : Cell m n f g) :
     IsOpcartesianCell α ↔
@@ -407,8 +424,8 @@ theorem IsOpcartesianCell.of_isStronglyCartesian_op {a b c d : D} {m : Loose a b
     IsOpcartesianCell α :=
   (isOpcartesianCell_iff_isStronglyCartesian_op α).mpr h
 
-/-- A morphism `φ` in `LooseArrow D` lifting `(f, g)` along `srcTgt D` is strongly cocartesian
-iff its underlying cell is opcartesian. -/
+/-- A morphism {lean}`φ` in {lean}`LooseArrow D` lifting $`(f, g)` along $`\operatorname{srcTgt}(D)`
+is strongly cocartesian iff its underlying cell is opcartesian. -/
 theorem isStronglyCocartesian_srcTgt_iff {X Y : LooseArrow.{u, v, w, x} D}
     {f : X.src ⟶ Y.src} {g : X.tgt ⟶ Y.tgt} (φ : X ⟶ Y)
     [(PseudoDoubleCategory.srcTgt D).IsHomLift (CategoryTheory.Prod.mkHom f g) φ] :
@@ -450,7 +467,7 @@ instance isCartesianCell_vcomp {a b c d e e' : D} {m : Loose a b} {n : Loose c d
     IsCartesianCell (vcomp α β rfl rfl) :=
   isCartesianCell_vcomp_of_eq α β rfl rfl
 
-/-- If `vcomp α β` and `β` are cartesian, then `α` is cartesian. -/
+/-- If {lean}`vcomp α β` and {lean}`β` are cartesian, then {lean}`α` is cartesian. -/
 theorem IsCartesianCell.of_vcomp {a b c d e e' : D} {m : Loose a b} {n : Loose c d}
     {p : Loose e e'} {f : a ⟶ c} {g : b ⟶ d} {f' : c ⟶ e} {g' : d ⟶ e'}
     {f'' : a ⟶ e} {g'' : b ⟶ e'} (α : Cell m n f g) (β : Cell n p f' g')
@@ -551,7 +568,7 @@ instance isOpcartesianCell_vcomp {a b c d e e' : D} {m : Loose a b} {n : Loose c
     IsOpcartesianCell (vcomp α β rfl rfl) :=
   isOpcartesianCell_vcomp_of_eq α β rfl rfl
 
-/-- If `α` and `vcomp α β` are opcartesian, then `β` is opcartesian. -/
+/-- If {lean}`α` and {lean}`vcomp α β` are opcartesian, then {lean}`β` is opcartesian. -/
 theorem IsOpcartesianCell.of_vcomp {a b c d e e' : D} {m : Loose a b} {n : Loose c d}
     {p : Loose e e'} {f : a ⟶ c} {g : b ⟶ d} {f' : c ⟶ e} {g' : d ⟶ e'}
     {f'' : a ⟶ e} {g'' : b ⟶ e'} (α : Cell m n f g) (β : Cell n p f' g')
@@ -633,14 +650,14 @@ theorem isIsoCell_iff_isOpcartesianCell {a b c d : D} {m : Loose a b} {n : Loose
 
 end CompositionAndIso
 
-/-! ### Fibered and opfibered characterizations of `srcTgt D` -/
+/-! ### Fibered and opfibered characterizations of $`\operatorname{srcTgt}(D)` -/
 
 section Fibered
 
 variable (D : Type u) [Category.{v} D] [PseudoDoubleCategory.{u, v, w, x} D]
 
-/-- `srcTgt D` is a fibration iff every loose arrow admits a cartesian cell along every pair of
-target tight arrows. -/
+/-- $`\operatorname{srcTgt}(D)` is a fibration iff every loose arrow admits a cartesian cell along
+every pair of target tight arrows. -/
 theorem isFibered_srcTgt_iff_exists_isCartesianCell :
     (PseudoDoubleCategory.srcTgt.{u, v, w, x} D).IsFibered ↔
       ∀ {a b c d : D} (f : a ⟶ c) (n : Loose c d) (g : b ⟶ d),
@@ -662,8 +679,8 @@ theorem isFibered_srcTgt_iff_exists_isCartesianCell :
     obtain ⟨m, α, hα⟩ := h f n g
     exact ⟨⟨a, b, m⟩, ⟨f, g, α⟩, IsCartesianCell.isStronglyCartesian α⟩
 
-/-- `(srcTgt D).op` is a fibration iff every loose arrow admits an opcartesian cell along every
-pair of source tight arrows. -/
+/-- {name}`CategoryTheory.Functor.op` of $`\operatorname{srcTgt}(D)` is a fibration iff every loose
+arrow admits an opcartesian cell along every pair of source tight arrows. -/
 theorem isFibered_srcTgt_op_iff_exists_isOpcartesianCell :
     (PseudoDoubleCategory.srcTgt.{u, v, w, x} D).op.IsFibered ↔
       ∀ {a b c d : D} (f : a ⟶ c) (m : Loose a b) (g : b ⟶ d),

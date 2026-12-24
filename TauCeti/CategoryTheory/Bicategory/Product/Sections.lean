@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Product
 
+set_option doc.verso true
+
 /-!
 # Strict product sections at an object with normalized unit coherence
 

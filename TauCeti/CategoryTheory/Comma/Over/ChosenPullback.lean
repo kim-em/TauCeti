@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.ChosenPullback
 public import TauCeti.CategoryTheory.Comma.Over
 
+set_option doc.verso true
+
 /-!
 # Base change of chosen pullbacks in over categories
 

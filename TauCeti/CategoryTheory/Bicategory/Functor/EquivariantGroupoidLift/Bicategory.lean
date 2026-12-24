@@ -6,36 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bicategory of equivariant groupoid lifts
 
-Fix a category `Γ`, a monoid `H` and a family `actions p` of categorical actions of `H`, presented
-as pseudofunctors `LocallyDiscrete (SingleObj H) ⥤ᵖ Cat`. This file makes the coherent
-equivariant lifts `EquivariantGroupoidLift Γ actions` of these actions into a bicategory, whose
-`1`-morphisms are the morphisms of lifts `EquivariantGroupoidLift.Hom` and whose `2`-morphisms
-are the compatible modifications `EquivariantGroupoidLift.Hom.Hom₂`, with the identities
-`Hom.id` and composites `Hom.comp`.
+Fix a category $`\Gamma`, a monoid $`H` and a family $`\operatorname{actions}(p)` of categorical
+actions of $`H`, presented as pseudofunctors from
+$`\operatorname{LocallyDiscrete}(\operatorname{SingleObj}(H))` to $`\operatorname{Cat}`. This file
+makes the coherent equivariant lifts
+$`\operatorname{EquivariantGroupoidLift}(\Gamma, \operatorname{actions})` of these actions into a
+bicategory, whose $`1`-morphisms are the morphisms of lifts
+{name (full := TauCeti.EquivariantGroupoidLift.Hom)}`EquivariantGroupoidLift.Hom` and whose
+$`2`-morphisms are the compatible modifications
+{name (full := TauCeti.EquivariantGroupoidLift.Hom.Hom₂)}`EquivariantGroupoidLift.Hom.Hom₂`, with
+the identities {name (full := TauCeti.EquivariantGroupoidLift.Hom.id)}`Hom.id` and composites
+{name (full := TauCeti.EquivariantGroupoidLift.Hom.comp)}`Hom.comp`.
 
-Whiskerings, associators and unitors are those of the bicategory of pseudofunctors
-`LocallyDiscrete (Γ × SingleObj H) ⥤ᵖ Cat` on the joint strong transformations. Their
-compatibility with the fiber isomorphisms is checked componentwise, where it follows from the
-compatibility of the whiskered `2`-morphism and the coherence theorem for bicategories. A
-`2`-morphism is determined by its joint modification, so the coherence axioms are inherited from
-the bicategory of pseudofunctors.
+Whiskerings, associators and unitors are those of the bicategory of pseudofunctors from
+$`\operatorname{LocallyDiscrete}(\Gamma \times \operatorname{SingleObj}(H))` to
+$`\operatorname{Cat}` on the joint strong transformations. Their compatibility with the fiber
+isomorphisms is checked componentwise, where it follows from the compatibility of the whiskered
+$`2`-morphism and the coherence theorem for bicategories. A $`2`-morphism is determined by its joint
+modification, so the coherence axioms are inherited from the bicategory of pseudofunctors.
 
 ## Main declarations
 
-* `TauCeti.EquivariantGroupoidLift.Hom.whiskerLeft`,
-  `TauCeti.EquivariantGroupoidLift.Hom.whiskerRight`: whiskering of compatible modifications by
+* {forward}`TauCeti.EquivariantGroupoidLift.Hom.whiskerLeft`,
+  {forward}`TauCeti.EquivariantGroupoidLift.Hom.whiskerRight`: whiskering of compatible
+  modifications by morphisms of lifts;
+* {forward}`TauCeti.EquivariantGroupoidLift.Hom.associator`,
+  {forward}`TauCeti.EquivariantGroupoidLift.Hom.leftUnitor`,
+  {forward}`TauCeti.EquivariantGroupoidLift.Hom.rightUnitor`: the associator and unitors of
   morphisms of lifts;
-* `TauCeti.EquivariantGroupoidLift.Hom.associator`,
-  `TauCeti.EquivariantGroupoidLift.Hom.leftUnitor`,
-  `TauCeti.EquivariantGroupoidLift.Hom.rightUnitor`: the associator and unitors of morphisms of
-  lifts;
-* `TauCeti.EquivariantGroupoidLift.instBicategory`: the bicategory of lifts, with the
-  characterizing lemmas `comp_joint`, `comp_fiberIso`, `whiskerLeft_joint`,
-  `associator_hom_joint` and their siblings.
+* {forward}`TauCeti.EquivariantGroupoidLift.instBicategory`: the bicategory of lifts, with the
+  characterizing lemmas {forward (full := TauCeti.EquivariantGroupoidLift.comp_joint)}`comp_joint`,
+  {forward (full := TauCeti.EquivariantGroupoidLift.comp_fiberIso)}`comp_fiberIso`,
+  {forward (full := TauCeti.EquivariantGroupoidLift.whiskerLeft_joint)}`whiskerLeft_joint`,
+  {forward (full := TauCeti.EquivariantGroupoidLift.associator_hom_joint)}`associator_hom_joint` and
+  their siblings.
 
 ## References
 
@@ -43,10 +54,10 @@ the bicategory of pseudofunctors.
   Oxford University Press (2021): the bicategory of pseudofunctors, strong transformations and
   modifications.
 * Mathlib's bicategory of pseudofunctors,
-  `Mathlib/CategoryTheory/Bicategory/FunctorBicategory/Pseudo.lean`: its scoped bicategory of
+  {module}`Mathlib.CategoryTheory.Bicategory.FunctorBicategory.Pseudo`: its scoped bicategory of
   pseudofunctors and strong transformations supplies the whiskerings, associators and unitors of
   the joint transformations, together with the coherence laws inherited here.
-* Mathlib's bicategory of adjunctions, `Mathlib/CategoryTheory/Bicategory/Adjunction/Adj.lean`:
+* Mathlib's bicategory of adjunctions, {module}`Mathlib.CategoryTheory.Bicategory.Adjunction.Adj`:
   the pattern of 2-morphisms carrying a compatibility condition, with a bicategory structure
   whose axioms are checked on the underlying 2-morphisms.
 * Edward Frenkel,
@@ -70,14 +81,14 @@ namespace Hom
 
 variable {L L' L'' L''' : EquivariantGroupoidLift Γ actions}
 
-/-- Left whiskering of a `2`-morphism of lifts by a morphism of lifts. -/
+/-- Left whiskering of a $`2`-morphism of lifts by a morphism of lifts. -/
 def whiskerLeft (φ : L.Hom L') {ψ ψ' : L'.Hom L''} (Θ : ψ ⟶ ψ') : φ.comp ψ ⟶ φ.comp ψ' :=
   ⟨φ.joint ◁ Θ.joint, fun p a => by
     simp only [comp_fiberIso_hom_as_app, whiskerLeft_as_app]
     rw [← Θ.comm p a]
     bicategory⟩
 
-/-- Right whiskering of a `2`-morphism of lifts by a morphism of lifts. -/
+/-- Right whiskering of a $`2`-morphism of lifts by a morphism of lifts. -/
 def whiskerRight {φ φ' : L.Hom L'} (Θ : φ ⟶ φ') (ψ : L'.Hom L'') : φ.comp ψ ⟶ φ'.comp ψ :=
   ⟨Θ.joint ▷ ψ.joint, fun p a => by
     simp only [comp_fiberIso_hom_as_app, whiskerRight_as_app]
@@ -138,8 +149,8 @@ lemma rightUnitor_inv_joint (φ : L.Hom L') : (rightUnitor φ).inv.joint = (ρ_ 
 end Hom
 
 /-- The bicategory of coherent equivariant lifts of a family of categorical actions. Its
-`1`-morphisms are the morphisms of lifts `EquivariantGroupoidLift.Hom` and its `2`-morphisms are
-the compatible modifications `EquivariantGroupoidLift.Hom.Hom₂`. Since a `2`-morphism is
+$`1`-morphisms are the morphisms of lifts {name}`EquivariantGroupoidLift.Hom` and its $`2`-morphisms
+are the compatible modifications {name}`EquivariantGroupoidLift.Hom.Hom₂`. Since a $`2`-morphism is
 determined by its joint modification, the coherence axioms are those of the bicategory of
 pseudofunctors. -/
 noncomputable instance instBicategory : Bicategory (EquivariantGroupoidLift Γ actions) where
@@ -203,7 +214,7 @@ lemma id_eq (L : EquivariantGroupoidLift Γ actions) : (𝟙 L : L ⟶ L) = Hom.
 lemma comp_eq (φ : L ⟶ L') (ψ : L' ⟶ L'') : φ ≫ ψ = Hom.comp φ ψ :=
   rfl
 
-/-- `2`-morphisms of the bicategory of lifts are determined by their joint modifications. -/
+/-- $`2`-morphisms of the bicategory of lifts are determined by their joint modifications. -/
 @[ext]
 lemma hom₂_ext {φ ψ : L ⟶ L'} {Θ Ξ : φ ⟶ ψ} (h : Θ.joint = Ξ.joint) : Θ = Ξ :=
   Hom.hom₂_ext h
@@ -225,12 +236,12 @@ lemma id_joint (L : EquivariantGroupoidLift Γ actions) : Hom.joint (𝟙 L) = �
 lemma comp_joint (φ : L ⟶ L') (ψ : L' ⟶ L'') : (φ ≫ ψ).joint = φ.joint ≫ ψ.joint :=
   (rfl)
 
-/-- The fiber isomorphisms of the identity `1`-morphism are those of `Hom.id`. -/
+/-- The fiber isomorphisms of the identity $`1`-morphism are those of {name}`Hom.id`. -/
 lemma id_fiberIso (L : EquivariantGroupoidLift Γ actions) (p : Γ) :
     Hom.fiberIso (𝟙 L) p = (Hom.id L).fiberIso p :=
   rfl
 
-/-- The fiber isomorphisms of a composite `1`-morphism are those of `Hom.comp`. -/
+/-- The fiber isomorphisms of a composite $`1`-morphism are those of {name}`Hom.comp`. -/
 lemma comp_fiberIso (φ : L ⟶ L') (ψ : L' ⟶ L'') (p : Γ) :
     (φ ≫ ψ).fiberIso p = (Hom.comp φ ψ).fiberIso p :=
   rfl

@@ -7,43 +7,50 @@ module
 
 public import TauCeti.CategoryTheory.DG.Twisted.Shift
 public import Mathlib.CategoryTheory.Shift.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shift on the homotopy category of twisted objects
 
-Let `C` be a differential graded category and let `H⁰` be the homotopy category of the twisted
-objects `(⊕ᵢ Xᵢ[rᵢ], δ)` of the additive closure of the shift closure of `C`.  The DG shift
-functors `TauCeti.DGTwistedObject.shiftFunctor n`, which send `(⊕ᵢ Xᵢ[rᵢ], δ)` to
-`(⊕ᵢ Xᵢ[rᵢ + n], δ)`, induce functors on `H⁰`.  This file makes them a shift `HasShift H⁰ ℤ` in
-the sense of Mathlib, the structure that Mathlib's triangles `X ⟶ Y ⟶ Z ⟶ X⟦1⟧` and
-pretriangulated categories are formulated with.
+Let $`C` be a differential graded category and let $`H^0` be the homotopy category of the twisted
+objects $`(\bigoplus_i X_i[r_i], \delta)` of the additive closure of the shift closure of $`C`. The
+DG shift functors {name}`TauCeti.DGTwistedObject.shiftFunctor` $`n`, which send
+$`(\bigoplus_i X_i[r_i], \delta)` to $`(\bigoplus_i X_i[r_i + n], \delta)`, induce functors on
+$`H^0`. This file makes them a shift $`\operatorname{HasShift}(H^0, \mathbb{Z})` in the sense of
+Mathlib, the structure that Mathlib's triangles $`X \to Y \to Z \to X[1]` and pretriangulated
+categories are formulated with.
 
-The shifts do not compose strictly: `P⟦a⟧⟦b⟧` has summands `Xᵢ[rᵢ + a + b]` and `P⟦a + b⟧` has
-summands `Xᵢ[rᵢ + (a + b)]`.  The isomorphisms `P⟦0⟧ ≅ P` and `P⟦a + b⟧ ≅ P⟦a⟧⟦b⟧` of the shift are
-the classes of the comparison morphism `TauCeti.DGTwistedObject.fromShift P 0` and of the closed
-degree-zero isomorphism `TauCeti.DGTwistedObject.shiftAddHom P a b` of
-`TauCeti/CategoryTheory/DG/Twisted/Shift.lean`, whose associativity and unit coherences hold already
-at the level of DG morphisms.
+The shifts do not compose strictly: $`P[a][b]` has summands $`X_i[r_i + a + b]` and $`P[a + b]` has
+summands $`X_i[r_i + (a + b)]`. The isomorphisms $`P[0] \cong P` and $`P[a + b] \cong P[a][b]` of
+the shift are the classes of the comparison morphism {name}`TauCeti.DGTwistedObject.fromShift`
+for $`P` and $`n = 0` and of the closed degree-zero isomorphism
+{name}`TauCeti.DGTwistedObject.shiftAddHom` for $`P`, $`a` and $`b` of
+{module}`TauCeti.CategoryTheory.DG.Twisted.Shift`, whose associativity and unit coherences
+hold already at the level of DG morphisms.
 
 ## Main definitions
 
-* `TauCeti.DGTwistedObject.homotopyCategoryShiftMkCore`: the shift functors on `H⁰` and their
-  compatibility isomorphisms.
-* `TauCeti.DGTwistedObject.hasShiftHomotopyCategory`: the shift `HasShift H⁰ ℤ`.
+* {forward}`TauCeti.DGTwistedObject.homotopyCategoryShiftMkCore`: the shift functors on $`H^0` and
+  their compatibility isomorphisms.
+* {forward}`TauCeti.DGTwistedObject.hasShiftHomotopyCategory`: the shift
+  $`\operatorname{HasShift}(H^0, \mathbb{Z})`.
 
 ## Main results
 
-* `TauCeti.DGTwistedObject.shiftFunctor_map_homOf`,
-  `TauCeti.DGTwistedObject.shiftFunctorZero_hom_app_of` and
-  `TauCeti.DGTwistedObject.shiftFunctorAdd_hom_app_of`: the shift of `H⁰` and its isomorphisms
-  are induced by the DG shift and the comparison morphisms.
-* `TauCeti.DGTwistedObject.shiftFunctorComm_hom_app_of`: the isomorphism `P⟦a⟧⟦b⟧ ≅ P⟦b⟧⟦a⟧`
-  commuting the shifts is the class of `TauCeti.DGTwistedObject.shiftCommHom`.
+* {forward}`TauCeti.DGTwistedObject.shiftFunctor_map_homOf`,
+  {forward}`TauCeti.DGTwistedObject.shiftFunctorZero_hom_app_of` and
+  {forward}`TauCeti.DGTwistedObject.shiftFunctorAdd_hom_app_of`: the shift of $`H^0` and its
+  isomorphisms are induced by the DG shift and the comparison morphisms.
+* {forward}`TauCeti.DGTwistedObject.shiftFunctorComm_hom_app_of`: the isomorphism
+  $`P[a][b] \cong P[b][a]` commuting the shifts is the class of
+  {name}`TauCeti.DGTwistedObject.shiftCommHom`.
 
 ## References
 
-* A. I. Bondal and M. M. Kapranov, *Enhanced triangulated categories*, Section 1.
-* V. Drinfeld, *DG quotients of DG categories*, Section 2.4.
+* A. I. Bondal and M. M. Kapranov, _Enhanced triangulated categories_, Section 1.
+* V. Drinfeld, _DG quotients of DG categories_, Section 2.4.
 -/
 
 public section
@@ -72,8 +79,8 @@ private theorem dgDifferential_dgComp_fromShift_toShift (a b : ℤ) (h : a + -b 
     zero_dgComp, dgComp_zero, smul_zero, add_zero]
 
 variable {P} in
-/-- An identity `P⟦a⟧ = P⟦b⟧` in the homotopy category, for `a = b`, is represented by the
-comparison morphisms `P⟦a⟧ ⟶ P ⟶ P⟦b⟧`. -/
+/-- An identity $`P[a] = P[b]` in the homotopy category, for $`a = b`, is represented by the
+comparison morphisms $`P[a] \to P \to P[b]`. -/
 private theorem eqToHom_mapDGHomotopyCategory_shiftFunctor {a b : ℤ} (h : a = b)
     (h' : (shiftFunctor R a).mapDGHomotopyCategory.obj (DGHomotopyCategory.of R P) =
       (shiftFunctor R b).mapDGHomotopyCategory.obj (DGHomotopyCategory.of R P)) :
@@ -143,10 +150,10 @@ private theorem homOf_shiftAddHom_add_zero (n : ℤ) :
   (homOf_comp_eq_homOf_of_dgComp_eq R _ _ _ (shiftAddHom_add_zero P n).symm).symm
 
 variable (R C) in
-/-- The shift of the homotopy category of twisted objects: the shift by `n` is induced by the DG
-shift functor `TauCeti.DGTwistedObject.shiftFunctor n`, and the isomorphisms `P⟦0⟧ ≅ P` and
-`P⟦a + b⟧ ≅ P⟦a⟧⟦b⟧` are the classes of the comparison morphism `P⟦0⟧ ⟶ P` and of
-`TauCeti.DGTwistedObject.shiftAddHom`. -/
+/-- The shift of the homotopy category of twisted objects: the shift by $`n` is induced by the DG
+shift functor {name}`TauCeti.DGTwistedObject.shiftFunctor` $`n`, and the isomorphisms
+$`P[0] \cong P` and $`P[a + b] \cong P[a][b]` are the classes of the comparison morphism
+$`P[0] \to P` and of {name}`TauCeti.DGTwistedObject.shiftAddHom`. -/
 @[expose]
 noncomputable def homotopyCategoryShiftMkCore :
     ShiftMkCore
@@ -203,15 +210,15 @@ noncomputable def homotopyCategoryShiftMkCore :
     exact (homOf_shiftAddHom_add_zero P n).trans (congrArg (· ≫ _)
       (eqToHom_mapDGHomotopyCategory_shiftFunctor (add_zero n) _).symm)
 
-/-- **The homotopy category of twisted objects has a shift by `ℤ`**, induced by the DG shift
-functors `TauCeti.DGTwistedObject.shiftFunctor`. -/
+/-- *The homotopy category of twisted objects has a shift by $`\mathbb{Z}`*, induced by the DG shift
+functors {name}`TauCeti.DGTwistedObject.shiftFunctor`. -/
 noncomputable instance hasShiftHomotopyCategory :
     HasShift (DGHomotopyCategory R (DGTwistedObject R (DGAdditiveClosure (DGShiftClosure C)))) ℤ :=
   hasShiftMk _ _ (homotopyCategoryShiftMkCore R C)
 
 variable (R C) in
-/-- The shift by `n` of the homotopy category of twisted objects is the functor induced by the DG
-shift functor `TauCeti.DGTwistedObject.shiftFunctor n`. -/
+/-- The shift by {lean}`n` of the homotopy category of twisted objects is the functor induced by the
+DG shift functor {name}`TauCeti.DGTwistedObject.shiftFunctor` $`n`. -/
 theorem shiftFunctor_eq_mapDGHomotopyCategory (n : ℤ) :
     CategoryTheory.shiftFunctor
         (DGHomotopyCategory R (DGTwistedObject R (DGAdditiveClosure (DGShiftClosure C)))) n =
@@ -250,7 +257,7 @@ theorem shiftFunctor_map_homOf {Q : DGTwistedObject R (DGAdditiveClosure (DGShif
       homOf R ((shiftFunctor R n).dgMap 0 f) ((shiftFunctor R n).dgMap_mem_dgCycles hf) :=
   EnrichedFunctor.mapDGHomotopyCategory_map_homOf _ f hf
 
-/-- The isomorphism `P⟦0⟧ ≅ P` of the shift is the class of the comparison morphism. -/
+/-- The isomorphism $`P[0] \cong P` of the shift is the class of the comparison morphism. -/
 @[simp]
 theorem shiftFunctorZero_hom_app_of :
     (shiftFunctorZero
@@ -260,7 +267,7 @@ theorem shiftFunctorZero_hom_app_of :
   rw [ShiftMkCore.shiftFunctorZero_eq]
   rfl
 
-/-- The inverse isomorphism `P ≅ P⟦0⟧` of the shift is the class of the comparison morphism. -/
+/-- The inverse isomorphism $`P \cong P[0]` of the shift is the class of the comparison morphism. -/
 @[simp]
 theorem shiftFunctorZero_inv_app_of :
     (shiftFunctorZero
@@ -270,8 +277,8 @@ theorem shiftFunctorZero_inv_app_of :
   rw [ShiftMkCore.shiftFunctorZero_eq]
   rfl
 
-/-- The isomorphism `P⟦a + b⟧ ≅ P⟦a⟧⟦b⟧` of the shift is the class of
-`TauCeti.DGTwistedObject.shiftAddHom`. -/
+/-- The isomorphism $`P[a + b] \cong P[a][b]` of the shift is the class of
+{name}`TauCeti.DGTwistedObject.shiftAddHom`. -/
 @[simp]
 theorem shiftFunctorAdd_hom_app_of (a b : ℤ) :
     (shiftFunctorAdd
@@ -281,8 +288,8 @@ theorem shiftFunctorAdd_hom_app_of (a b : ℤ) :
   rw [ShiftMkCore.shiftFunctorAdd_eq]
   rfl
 
-/-- The isomorphism `P⟦a⟧⟦b⟧ ≅ P⟦a + b⟧` of the shift is the class of
-`TauCeti.DGTwistedObject.shiftAddInv`. -/
+/-- The isomorphism $`P[a][b] \cong P[a + b]` of the shift is the class of
+{name}`TauCeti.DGTwistedObject.shiftAddInv`. -/
 @[simp]
 theorem shiftFunctorAdd_inv_app_of (a b : ℤ) :
     (shiftFunctorAdd
@@ -292,8 +299,8 @@ theorem shiftFunctorAdd_inv_app_of (a b : ℤ) :
   rw [ShiftMkCore.shiftFunctorAdd_eq]
   rfl
 
-/-- The isomorphism `P⟦a⟧⟦b⟧ ≅ P⟦b⟧⟦a⟧` commuting the shifts is the class of
-`TauCeti.DGTwistedObject.shiftCommHom`. -/
+/-- The isomorphism $`P[a][b] \cong P[b][a]` commuting the shifts is the class of
+{name}`TauCeti.DGTwistedObject.shiftCommHom`. -/
 @[simp]
 theorem shiftFunctorComm_hom_app_of (a b : ℤ) :
     (shiftFunctorComm
@@ -316,8 +323,8 @@ theorem shiftFunctorComm_hom_app_of (a b : ℤ) :
   exact (congrArg (fun t ↦ _ ≫ t ≫ _)
     (eqToHom_mapDGHomotopyCategory_shiftFunctor (add_comm a b) _)).trans h
 
-/-- The inverse of the isomorphism `P⟦a⟧⟦b⟧ ≅ P⟦b⟧⟦a⟧` commuting the shifts is the class of
-`TauCeti.DGTwistedObject.shiftCommHom P b a`. -/
+/-- The inverse of the isomorphism $`P[a][b] \cong P[b][a]` commuting the shifts is the class of
+{lean}`TauCeti.DGTwistedObject.shiftCommHom P b a`. -/
 @[simp]
 theorem shiftFunctorComm_inv_app_of (a b : ℤ) :
     (shiftFunctorComm

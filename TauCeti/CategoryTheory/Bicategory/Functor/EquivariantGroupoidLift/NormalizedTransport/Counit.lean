@@ -11,28 +11,35 @@ public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.
 public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.Equivariance
 public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.NormalizedTransport.Functor
 public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.NormalizedTransport.Reconstruction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalizing a reconstructed lift recovers the normalized transport
 
-Normalized transport data `N` reconstruct a lift `N.toLift` whose fiber comparisons have
-identity components, and normalizing it gives back transport functors `N.toLift.transport g`
-that differ from `N.transport g` only by the chosen inverse fiber comparisons and the identity
-action. The canonical isomorphisms `N.toLiftTransportIso g` remove these choices. Since they
-preserve the units, compositors and commuting isomorphisms with the actions, they form an
-isomorphism `N.toLiftNormalizedTransportIso : N.toLift.normalizedTransport ≅ N` in the groupoid
-of normalized transports.
+Normalized transport data $`N` reconstruct a lift
+{name}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.toLift` of $`N` whose fiber comparisons
+have identity components, and normalizing it gives back transport functors
+{name}`TauCeti.EquivariantGroupoidLift.transport` of
+{name}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.toLift` of $`N` at $`g` that differ from
+{name}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.transport` of $`N` at $`g` only by the
+chosen inverse fiber comparisons and the identity action. The canonical isomorphisms
+{forward}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.toLiftTransportIso` of $`N` at $`g`
+remove these choices. Since they preserve the units, compositors and commuting isomorphisms with the
+actions, they form an isomorphism
+$`\operatorname{toLiftNormalizedTransportIso}(N) : \operatorname{normalizedTransport}(\operatorname{toLift}(N)) \cong N`
+in the groupoid of normalized transports.
 
-These isomorphisms are natural for comparisons `φ : N ⟶ N'` of normalized transports: the
-normalization of the reconstructed lift morphism `φ.toLiftHom`, followed by the isomorphism at
-`N'`, is the isomorphism at `N` followed by `φ`. Hence they assemble into a strong
-transformation `normalizationCounitHom actions` from reconstruction followed by
-normalization to the identity pseudofunctor of the locally discrete bicategory of
-normalized transports, and with their inverses into an equivalence
+These isomorphisms are natural for comparisons $`\varphi : N \longrightarrow N'` of normalized
+transports: the normalization of the reconstructed lift morphism
+$`\operatorname{toLiftHom}(\varphi)`, followed by the isomorphism at $`N'`, is the isomorphism at
+$`N` followed by $`\varphi`. Hence they assemble into a strong transformation
+{forward}`TauCeti.EquivariantGroupoidLift.normalizationCounitHom` for $`\mathrm{actions}` from
+reconstruction followed by normalization to the identity pseudofunctor of the locally discrete
+bicategory of normalized transports, and with their inverses into an equivalence
 
-`normalizationCounitEquiv actions :
-  (reconstructionPseudofunctor actions).comp (normalizationPseudofunctor actions) ≌
-    Pseudofunctor.id (LocallyDiscrete (NormalizedTransport Γ actions))`
+$`\operatorname{normalizationCounitEquiv}(\mathrm{actions}) : \operatorname{comp}(\operatorname{reconstructionPseudofunctor}(\mathrm{actions}), \operatorname{normalizationPseudofunctor}(\mathrm{actions})) \simeq \operatorname{id}(\operatorname{LocallyDiscrete}(\operatorname{NormalizedTransport}(\Gamma, \mathrm{actions})))`
 
 in the bicategory of pseudofunctors, strong transformations and modifications. This is the
 counit of the comparison between the bicategory of equivariant lifts and normalized transport;
@@ -42,19 +49,20 @@ transformations and the components of their modifications are equalities.
 
 ## Main declarations
 
-* `TauCeti.EquivariantGroupoidLift.NormalizedTransport.toLiftNormalizedTransportIso`: the
-  isomorphism of normalized transports with transport components `toLiftTransportIso`;
-* `TauCeti.EquivariantGroupoidLift.NormalizedTransport.toLiftNormalizedTransportIso_hom_naturality`:
+* {forward}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.toLiftNormalizedTransportIso`: the
+  isomorphism of normalized transports with transport components
+  {forward}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.toLiftTransportIso`;
+* {forward}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.toLiftNormalizedTransportIso_hom_naturality`:
   its naturality for comparisons of normalized transports;
-* `TauCeti.EquivariantGroupoidLift.normalizationCounitHom`,
-  `TauCeti.EquivariantGroupoidLift.normalizationCounitInv`: the strong transformations between
-  normalization after reconstruction and the identity;
-* `TauCeti.EquivariantGroupoidLift.normalizationCounitEquiv`: the resulting equivalence of
+* {forward}`TauCeti.EquivariantGroupoidLift.normalizationCounitHom`,
+  {forward}`TauCeti.EquivariantGroupoidLift.normalizationCounitInv`: the strong transformations
+  between normalization after reconstruction and the identity;
+* {forward}`TauCeti.EquivariantGroupoidLift.normalizationCounitEquiv`: the resulting equivalence of
   pseudofunctors.
 
 ## References
 
-* Niles Johnson and Donald Yau, *2-Dimensional Categories*, Oxford University Press (2021),
+* Niles Johnson and Donald Yau, _2-Dimensional Categories_, Oxford University Press (2021),
   [arXiv:2002.06055](https://arxiv.org/abs/2002.06055), Chapter 4: strong transformations,
   modifications and biequivalences.
 -/
@@ -71,7 +79,7 @@ variable {Γ : Type u₁} [Category.{v₁} Γ] {H : Type u₂} [Monoid H]
   {actions : Γ → LocallyDiscrete (SingleObj H) ⥤ᵖ Cat.{v, w}}
 
 /-- Normalizing the reconstructed lift recovers the normalized transport. The comparison of
-transport functors along each arrow is the canonical isomorphism `toLiftTransportIso`, which
+transport functors along each arrow is the canonical isomorphism {name}`toLiftTransportIso`, which
 removes the chosen inverse fiber comparisons and the identity action. -/
 noncomputable def toLiftNormalizedTransportIso (N : NormalizedTransport Γ actions) :
     N.toLift.normalizedTransport ≅ N :=
@@ -103,7 +111,7 @@ namespace Hom
 variable {N N' : NormalizedTransport Γ actions}
 
 /-- The transport comparison of the reconstructed lift morphism, followed by the canonical
-return comparison of the target, is the return comparison of the source followed by `φ`. -/
+return comparison of the target, is the return comparison of the source followed by {lean}`φ`. -/
 @[reassoc]
 lemma toLiftHom_transportIso_hom_app_comp_toLiftTransportIso_hom_app (φ : N ⟶ N') {p q : Γ}
     (g : p ⟶ q) (x : fiber actions p) :
@@ -145,9 +153,9 @@ lemma toLiftHom_transportIso_hom_app_comp_toLiftTransportIso_hom_app (φ : N ⟶
 
 end Hom
 
-/-- The return comparisons are natural for comparisons `φ` of normalized transports: normalizing
-the reconstructed lift morphism `φ.toLiftHom` and then returning to `N'` agrees with returning to
-`N` and then applying `φ`. -/
+/-- The return comparisons are natural for comparisons {lean}`φ` of normalized transports:
+normalizing the reconstructed lift morphism {lean}`φ.toLiftHom` and then returning to {lean}`N'`
+agrees with returning to {lean}`N` and then applying {lean}`φ`. -/
 @[reassoc]
 lemma toLiftNormalizedTransportIso_hom_naturality {N N' : NormalizedTransport Γ actions}
     (φ : N ⟶ N') :
@@ -178,7 +186,7 @@ variable {Γ : Type u₁} [Category.{v₁} Γ] {H : Type u₂} [Monoid H]
 
 /-- The return comparisons form a strong transformation from reconstruction followed by
 normalization to the identity. Its naturality cells are the equalities
-`toLiftNormalizedTransportIso_hom_naturality` in the locally discrete target. -/
+{name}`toLiftNormalizedTransportIso_hom_naturality` in the locally discrete target. -/
 noncomputable def normalizationCounitHom :
     (reconstructionPseudofunctor actions).comp (normalizationPseudofunctor actions) ⟶
       Pseudofunctor.id (LocallyDiscrete (NormalizedTransport Γ actions)) where

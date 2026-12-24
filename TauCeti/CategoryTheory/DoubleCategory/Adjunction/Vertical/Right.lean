@@ -9,30 +9,36 @@ public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Representation
 public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Vertical.Bicategory
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.RepresentedFunctor.Biequivalence
 import TauCeti.CategoryTheory.DoubleCategory.Implicit.RepresentedFunctor.Reduction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vertical bicategory of right-adjoint squares
 
-Vertical generators and globular right-adjoint squares recover the 2-cell dual
-of the bicategory of specified adjunctions. Evaluation and insertion are strictly
-inverse strict 2-functors, so the identification preserves whiskering, unitors
-and associators without assuming the ambient bicategory strict. Taking mates
-commutes with this identification: it retains the full conjugate pair, with its
-reversed left component and its right component. In particular, `verticalGeneratorInclusion`
-inserts the right and inverse left unitors around the right component, the recursive
-vertical path comparisons `repIso` evaluate to equality transports, the vertical
-concatenation comparisons `repCompIso` evaluate to the reversed opposite of
-`Quiver.Path.evalAdjunctionComp`, and the generator
-unitors and associator agree with those in the 2-cell dual of `Adj B`.
+Vertical generators and globular right-adjoint squares recover the 2-cell dual of the bicategory of
+specified adjunctions. Evaluation and insertion are strictly inverse strict 2-functors, so the
+identification preserves whiskering, unitors and associators without assuming the ambient bicategory
+strict. Taking mates commutes with this identification: it retains the full conjugate pair, with its
+reversed left component and its right component. In particular,
+{forward (full := TauCeti.Bicategory.rightAdjointDoubleCategory.verticalGeneratorInclusion)}`verticalGeneratorInclusion`
+inserts the right and inverse left unitors around the right component, the recursive vertical path
+comparisons {name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repIso)}`repIso`
+evaluate to equality transports, the vertical concatenation comparisons
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso`
+evaluate to the reversed opposite of {name}`Quiver.Path.evalAdjunctionComp`, and the generator
+unitors and associator agree with those in the 2-cell dual of
+{name (full := CategoryTheory.Bicategory.Adj)}`Adj` $`B`.
 
-The construction uses the represented double isomorphism of mates and the vertical
-comparison for left-adjoint squares, and extends to compatibility with recursive path
-reduction (`repPseudofunctor`) at the full pseudofunctor level.
+The construction uses the represented double isomorphism of mates and the vertical comparison for
+left-adjoint squares, and extends to compatibility with recursive path reduction
+({name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repPseudofunctor)}`repPseudofunctor`)
+at the full pseudofunctor level.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Example 3.10.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Example 3.10.
 * Mathlib's mate equivalence, by Yuma Mizuno and Joël Riou, and strict pseudofunctors,
   by Calle Sönne.
 -/
@@ -166,8 +172,8 @@ theorem representedMatesDoubleIso_hom_toStrictDoubleFunctor_transpose :
     ((representedMatesDoubleIso B).toStrictDoubleIso_hom.symm.trans
       (congrArg StrictDoubleIso.hom (representedMatesDoubleIso_toStrictDoubleIso B)))
 
-/-- Reducing vertical paths in `L(B)` and evaluating into `Co (Adj B)` equals taking
-mates on vertical globular paths followed by reducing and evaluating in `R(B)`, as an
+/-- Reducing vertical paths in $`L(B)` and evaluating into {lean}`Co (Adj B)` equals taking
+mates on vertical globular paths followed by reducing and evaluating in $`R(B)`, as an
 equality of complete pseudofunctors. -/
 theorem mates_vertical_repPseudofunctor_comp_verticalGeneratorEvaluation :
     (leftAdjointDoubleCategory.verticalRepresentation B).repPseudofunctor.comp
@@ -181,7 +187,9 @@ theorem mates_vertical_repPseudofunctor_comp_verticalGeneratorEvaluation :
   exact h
 
 /-- Taking mates on vertical globular paths intertwines the recursive comparison strong
-transformations `repComparisonStrongTrans` of `L(B)` and `R(B)`. -/
+transformations
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repComparisonStrongTrans)}`repComparisonStrongTrans`
+of $`L(B)` and $`R(B)`. -/
 theorem mates_vertical_whiskerRight_repComparisonStrongTrans_heq_whiskerLeft :
     HEq ((matesDoubleIso B).hom.transpose.mapHorizontalBicategory.toPseudofunctor.whiskerRight
           (leftAdjointDoubleCategory.verticalRepresentation B).repComparisonStrongTrans)
@@ -193,7 +201,8 @@ theorem mates_vertical_whiskerRight_repComparisonStrongTrans_heq_whiskerLeft :
   exact h
 
 /-- Taking mates intertwines the vertical generator-level unit adjoint equivalences
-`pathBiequivalence.unitEquiv` of `L(B)` and `R(B)`. -/
+{lean}`(leftAdjointDoubleCategory.verticalRepresentation B).pathBiequivalence.unitEquiv` and
+{lean}`(verticalRepresentation B).pathBiequivalence.unitEquiv` of $`L(B)` and $`R(B)`. -/
 theorem mates_vertical_pathBiequivalence_unitEquiv_naturality :
     HEq (((representedMatesDoubleIso B).hom.verticalGeneratorPseudofunctor.toPseudofunctor
             |>.postcomposition
@@ -206,7 +215,8 @@ theorem mates_vertical_pathBiequivalence_unitEquiv_naturality :
   (representedMatesDoubleIso B).hom.vertical.pathBiequivalence_unitEquiv_naturality
 
 /-- Taking mates intertwines the vertical path-level counit adjoint equivalences
-`pathBiequivalence.counitEquiv` of `L(B)` and `R(B)`. -/
+{lean}`(leftAdjointDoubleCategory.verticalRepresentation B).pathBiequivalence.counitEquiv` and
+{lean}`(verticalRepresentation B).pathBiequivalence.counitEquiv` of $`L(B)` and $`R(B)`. -/
 theorem mates_vertical_pathBiequivalence_counitEquiv_naturality :
     HEq (((matesDoubleIso B).hom.transpose.mapHorizontalBicategory.toPseudofunctor.postcomposition
           (leftAdjointDoubleCategory B).transpose.HorizontalBicategory).mapEquivalence
@@ -218,7 +228,7 @@ theorem mates_vertical_pathBiequivalence_counitEquiv_naturality :
   rw [representedMatesDoubleIso_hom_toStrictDoubleFunctor_transpose] at h
   exact h
 
-/-- Inserting a reversed conjugate pair into `rightAdjointDoubleCategory` wraps its right
+/-- Inserting a reversed conjugate pair into {name}`rightAdjointDoubleCategory` wraps its right
 component in the right and inverse left unitors. -/
 theorem verticalGeneratorInclusion_map₂_cell
     {a b : Co (Adj B)} {f g : a ⟶ b} (α : f ⟶ g) :
@@ -234,8 +244,9 @@ theorem verticalGeneratorInclusion_map₂_cell
 
 variable {B}
 
-/-- Evaluating the recursive vertical representation isomorphism in `rightAdjointDoubleCategory`
-gives the opposite equality map from the evaluated adjunction to its representative. -/
+/-- Evaluating the recursive vertical representation isomorphism in
+{name}`rightAdjointDoubleCategory` gives the opposite equality map from the evaluated adjunction to
+its representative. -/
 @[simp]
 theorem verticalEvaluation_repIso_hom {a b : B}
     (l : @Quiver.Path B (adjunctionQuiver B) a b) :
@@ -272,7 +283,8 @@ theorem verticalEvaluation_repIso_inv {a b : B}
   exact congrArg Iso.inv h
 
 /-- The underlying cell of the recursive vertical representation isomorphism in
-`rightAdjointDoubleCategory` is the equality transport on right adjoints flanked by unitors. -/
+{name}`rightAdjointDoubleCategory` is the equality transport on right adjoints flanked by unitors.
+-/
 theorem verticalRepresentation_repIso_hom_cell {a b : B}
     (l : @Quiver.Path B (adjunctionQuiver B) a b) :
     ((verticalRepresentation B).repIso l).hom.cell =
@@ -297,7 +309,7 @@ theorem verticalRepresentation_repIso_inv_cell {a b : B}
   erw [verticalEvaluation_repIso_inv, eqToHom_unop, Adj.eqToHom_τr] at h
   exact h
 
-/-- Vertical singleton evaluation sends the generator left unitor of `R(B)` to the left
+/-- Vertical singleton evaluation sends the generator left unitor of $`R(B)` to the left
 unitor in the 2-cell dual of specified adjunctions. -/
 theorem verticalEvaluation_map_leftUnitor_hom {a b : B} (F : Adj.Hom a b) :
     (verticalEvaluation B a b).map
@@ -310,7 +322,7 @@ theorem verticalEvaluation_map_leftUnitor_hom {a b : B} (F : Adj.Hom a b) :
     ((representedMatesDoubleIso B).hom.vertical.map_generator_leftUnitor_heq F))).trans
     (leftAdjointDoubleCategory.verticalEvaluation_map_leftUnitor_hom F)
 
-/-- Vertical singleton evaluation sends the generator right unitor of `R(B)` to the right
+/-- Vertical singleton evaluation sends the generator right unitor of $`R(B)` to the right
 unitor in the 2-cell dual of specified adjunctions. -/
 theorem verticalEvaluation_map_rightUnitor_hom {a b : B} (F : Adj.Hom a b) :
     (verticalEvaluation B a b).map
@@ -323,7 +335,7 @@ theorem verticalEvaluation_map_rightUnitor_hom {a b : B} (F : Adj.Hom a b) :
     ((representedMatesDoubleIso B).hom.vertical.map_generator_rightUnitor_heq F))).trans
     (leftAdjointDoubleCategory.verticalEvaluation_map_rightUnitor_hom F)
 
-/-- Vertical singleton evaluation sends the generator associator of `R(B)` to the associator
+/-- Vertical singleton evaluation sends the generator associator of $`R(B)` to the associator
 in the 2-cell dual of specified adjunctions. -/
 theorem verticalEvaluation_map_associator_hom {a b c d : B}
     (F₁ : Adj.Hom a b) (F₂ : Adj.Hom b c) (F₃ : Adj.Hom c d) :
@@ -339,8 +351,8 @@ theorem verticalEvaluation_map_associator_hom {a b c d : B}
       F₁ F₂ F₃))).trans
     (leftAdjointDoubleCategory.verticalEvaluation_map_associator_hom F₁ F₂ F₃)
 
-/-- The vertical left unitor cell in `R(B)` is `(ρ_ F.r).hom` flanked by the right unitor of
-`(𝟙 ⟨a⟩ ≫ F).r` and the inverse left unitor of `F.r`. -/
+/-- The vertical left unitor cell in $`R(B)` is {lean}`(ρ_ F.r).hom` flanked by the right unitor of
+{lean}`(𝟙 (⟨a⟩ : Adj B) ≫ F : (⟨a⟩ : Adj B) ⟶ ⟨b⟩).r` and the inverse left unitor of {lean}`F.r`. -/
 theorem verticalLeftUnitor_hom_cell {a b : B} (F : Adj.Hom a b) :
     (((rightAdjointDoubleCategory B).transpose.singletonFunctor a b).map
         (@CategoryTheory.Bicategory.leftUnitor
@@ -356,7 +368,7 @@ theorem verticalLeftUnitor_hom_cell {a b : B} (F : Adj.Hom a b) :
     Adj.leftUnitor_inv_τr] at h
   exact h
 
-/-- The vertical right unitor cell in `R(B)` reduces to the outer right unitor of the
+/-- The vertical right unitor cell in $`R(B)` reduces to the outer right unitor of the
 composite right adjoint. -/
 theorem verticalRightUnitor_hom_cell {a b : B} (F : Adj.Hom a b) :
     (((rightAdjointDoubleCategory B).transpose.singletonFunctor a b).map
@@ -372,8 +384,9 @@ theorem verticalRightUnitor_hom_cell {a b : B} (F : Adj.Hom a b) :
     Adj.rightUnitor_inv_τr, Iso.hom_inv_id, Category.comp_id] at h
   exact h
 
-/-- Right-adjoint vertical evaluation sends `repCompIso` of arbitrary adjunction paths to the
-reversed opposite of `Quiver.Path.evalAdjunctionComp`. -/
+/-- Right-adjoint vertical evaluation sends
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso` of
+arbitrary adjunction paths to the reversed opposite of {name}`Quiver.Path.evalAdjunctionComp`. -/
 theorem verticalEvaluation_repCompIso_hom {a b c : B}
     (p : @Quiver.Path B (adjunctionQuiver B) a b)
     (q : @Quiver.Path B (adjunctionQuiver B) b c) :
@@ -399,7 +412,7 @@ theorem verticalEvaluation_repCompIso_hom {a b c : B}
     (hev.trans ((conj_eqToHom_iff_heq' _ (Quiver.Path.evalAdjunctionComp p q).symm.op.hom _ _).1
       (leftAdjointDoubleCategory.verticalEvaluation_repCompIso_hom p q)))
 
-/-- Isomorphism form of `rightAdjointDoubleCategory.verticalEvaluation_repCompIso_hom`. -/
+/-- Isomorphism form of {name}`rightAdjointDoubleCategory.verticalEvaluation_repCompIso_hom`. -/
 theorem verticalEvaluation_repCompIso {a b c : B}
     (p : @Quiver.Path B (adjunctionQuiver B) a b)
     (q : @Quiver.Path B (adjunctionQuiver B) b c) :
@@ -415,8 +428,9 @@ theorem verticalEvaluation_repCompIso {a b c : B}
             (verticalRepresentation_rep B q).symm)) :=
   Iso.ext (verticalEvaluation_repCompIso_hom p q)
 
-/-- Evaluating the inverse right-adjoint vertical `repCompIso` yields the opposite of
-`Quiver.Path.evalAdjunctionComp`. -/
+/-- Evaluating the inverse right-adjoint vertical
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso` yields
+the opposite of {name}`Quiver.Path.evalAdjunctionComp`. -/
 theorem verticalEvaluation_repCompIso_inv {a b c : B}
     (p : @Quiver.Path B (adjunctionQuiver B) a b)
     (q : @Quiver.Path B (adjunctionQuiver B) b c) :
@@ -435,9 +449,10 @@ theorem verticalEvaluation_repCompIso_inv {a b c : B}
   simpa only [Functor.mapIso_inv, CategoryTheory.inducedFunctor_map, Iso.trans_inv,
     Iso.op_inv, Iso.op_hom, Iso.symm_hom, Iso.symm_inv, eqToIso.inv, Category.assoc] using h
 
-/-- The underlying cell of the forward vertical `repCompIso` in `rightAdjointDoubleCategory`
-is `(Adj.rIso (Quiver.Path.evalAdjunctionComp p q)).hom` flanked by the right-adjoint evaluation
-equalities and vertical globular unitors. -/
+/-- The underlying cell of the forward vertical
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso` in
+{name}`rightAdjointDoubleCategory` is {lean}`(Adj.rIso (Quiver.Path.evalAdjunctionComp p q)).hom`
+flanked by the right-adjoint evaluation equalities and vertical globular unitors. -/
 theorem verticalRepresentation_repCompIso_hom_cell {a b c : B}
     (p : @Quiver.Path B (adjunctionQuiver B) a b)
     (q : @Quiver.Path B (adjunctionQuiver B) b c) :
@@ -463,9 +478,10 @@ theorem verticalRepresentation_repCompIso_hom_cell {a b c : B}
   simp only [Iso.op_hom, Iso.symm_hom, Quiver.Hom.unop_op, ← Adj.rIso_hom] at h
   exact h
 
-/-- The underlying cell of the inverse vertical `repCompIso` in `rightAdjointDoubleCategory`
-is `(Adj.rIso (Quiver.Path.evalAdjunctionComp p q)).inv` flanked by the right-adjoint evaluation
-equalities and vertical globular unitors. -/
+/-- The underlying cell of the inverse vertical
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso` in
+{name}`rightAdjointDoubleCategory` is {lean}`(Adj.rIso (Quiver.Path.evalAdjunctionComp p q)).inv`
+flanked by the right-adjoint evaluation equalities and vertical globular unitors. -/
 theorem verticalRepresentation_repCompIso_inv_cell {a b c : B}
     (p : @Quiver.Path B (adjunctionQuiver B) a b)
     (q : @Quiver.Path B (adjunctionQuiver B) b c) :

@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Bicategory.Co
 public import Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor
 
+set_option doc.verso true
+
 /-!
 # Pseudofunctors on 2-cell duals
 
@@ -20,8 +22,8 @@ its full compatibility with whiskering and bicategory coherence.
 
 ## References
 
-* G. M. Kelly and R. Street, *Review of the elements of 2-categories*, Category Seminar,
-  Lecture Notes in Mathematics **420** (1974), 75–103: duals of 2-categories.
+* G. M. Kelly and R. Street, _Review of the elements of 2-categories_, Category Seminar,
+  Lecture Notes in Mathematics *420* (1974), 75–103: duals of 2-categories.
 * Mathlib's pseudofunctors, by Yuma Mizuno and Calle Sönne.
 -/
 

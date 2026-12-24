@@ -8,17 +8,19 @@ module
 public import TauCeti.CategoryTheory.Abelian.Projective.Cover
 public import TauCeti.CategoryTheory.Preadditive.Projective.Cover
 
+set_option doc.verso true
+
 /-!
 # Endomorphisms of a simple head
 
 In an abelian category every morphism to a simple object kills the kernel of an essential
-epimorphism with the same source. Indeed, a superfluous subobject lies in every maximal
-subobject. Thus an essential epimorphism `π : P ⟶ S` onto a simple object induces a ring
-homomorphism `End P →+* End S`.
+epimorphism with the same source. Indeed, a superfluous subobject lies in every maximal subobject.
+Thus an essential epimorphism $`\pi : P \longrightarrow S` onto a simple object induces a ring
+homomorphism from $`\operatorname{End}(P)` to $`\operatorname{End}(S)`.
 
-An endomorphism of `P` acts trivially on the head exactly when its composite with `π` vanishes.
-The action is surjective if every endomorphism of `S` lifts through `π`. When `P` is projective,
-such lifts exist and the kernel consists precisely of the nonunits.
+An endomorphism of $`P` acts trivially on the head exactly when its composite with $`\pi` vanishes.
+The action is surjective if every endomorphism of $`S` lifts through $`\pi`. When $`P` is
+projective, such lifts exist and the kernel consists precisely of the nonunits.
 -/
 
 public section

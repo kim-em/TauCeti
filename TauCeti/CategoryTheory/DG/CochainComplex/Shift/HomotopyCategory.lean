@@ -7,39 +7,45 @@ module
 
 public import TauCeti.CategoryTheory.DG.CochainComplex.Shift.Basic
 public import Mathlib.CategoryTheory.Shift.CommShift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shift of the homotopy category of K-injective complexes
 
-The DG shift functors `TauCeti.KInjectiveDGCategory.shiftFunctor` of K-injective complexes carry
-DG natural isomorphisms `K⟦0⟧ ≅ K` and `K⟦a + b⟧ ≅ K⟦a⟧⟦b⟧`, the restrictions of the ambient
-comparisons `TauCeti.CochainComplexDG.shiftZeroIso` and `TauCeti.CochainComplexDG.shiftAddIso`.
-Their components are the ambient components, Mathlib's cochain shift isomorphisms, so their unit
-and associativity laws at the DG level are those of `TauCeti.CochainComplexDG.shiftAddIso`. On
-the homotopy category `H⁰` they make the induced functors a shift `HasShift H⁰ ℤ` in the sense of
-Mathlib, whose zero and addition isomorphisms are the classes of Mathlib's cochain comparisons.
+The DG shift functors {name}`TauCeti.KInjectiveDGCategory.shiftFunctor` of K-injective complexes
+carry DG natural isomorphisms $`K[\![0]\!] \cong K` and $`K[\![a + b]\!] \cong K[\![a]\!][\![b]\!]`,
+the restrictions of the ambient comparisons {name}`TauCeti.CochainComplexDG.shiftZeroIso` and
+{name}`TauCeti.CochainComplexDG.shiftAddIso`. Their components are the ambient components, Mathlib's
+cochain shift isomorphisms, so their unit and associativity laws at the DG level are those of
+{name}`TauCeti.CochainComplexDG.shiftAddIso`. On the homotopy category $`H^0` they make the induced
+functors a shift $`\operatorname{HasShift}(H^0, \mathbb{Z})` in the sense of Mathlib, whose zero and
+addition isomorphisms are the classes of Mathlib's cochain comparisons.
 
-Two checks close the file: the DG shift by `1` negates degree-one cochains, and the shift by `1`
-of `H⁰` moves a complex concentrated in degree `0` to degree `-1`.
+Two checks close the file: the DG shift by $`1` negates degree-one cochains, and the shift by $`1`
+of $`H^0` moves a complex concentrated in degree $`0` to degree $`-1`.
 
-The comparison `TauCeti.KInjectiveDGCategory.toDerivedCategory` with the derived category
+The comparison {name}`TauCeti.KInjectiveDGCategory.toDerivedCategory` with the derived category
 commutes with these shifts: its commutation isomorphisms are
-`TauCeti.KInjectiveDGCategory.toDerivedCategoryShiftIso`, and they are compatible with the zero
-and addition isomorphisms of both shifts (`Functor.CommShift`). When K-injective resolutions
-exist, the comparison is an equivalence, so the cohomological shift of K-injective complexes
-models the shift of the derived category.
+{name}`TauCeti.KInjectiveDGCategory.toDerivedCategoryShiftIso`, and they are compatible with the
+zero and addition isomorphisms of both shifts
+({name (full := CategoryTheory.Functor.CommShift)}`Functor.CommShift`). When K-injective resolutions
+exist, the comparison is an equivalence, so the cohomological shift of K-injective complexes models
+the shift of the derived category.
 
 ## Main definitions
 
-* `TauCeti.KInjectiveDGCategory.shiftZeroIso`, `TauCeti.KInjectiveDGCategory.shiftAddIso`: the
-  zero and addition isomorphisms of the DG shift of K-injective complexes.
-* `TauCeti.KInjectiveDGCategory.homotopyCategoryShiftMkCore`: the shift of `H⁰`.
-* `TauCeti.KInjectiveDGCategory.commShiftToDerivedCategory`: the comparison with the derived
-  category commutes with the shifts.
+* {forward}`TauCeti.KInjectiveDGCategory.shiftZeroIso`,
+  {forward}`TauCeti.KInjectiveDGCategory.shiftAddIso`: the zero and addition isomorphisms of the DG
+  shift of K-injective complexes.
+* {forward}`TauCeti.KInjectiveDGCategory.homotopyCategoryShiftMkCore`: the shift of $`H^0`.
+* {forward}`TauCeti.KInjectiveDGCategory.commShiftToDerivedCategory`: the comparison with the
+  derived category commutes with the shifts.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, §1 and §2.
+* B. Keller, _Deriving DG categories_, §1 and §2.
 -/
 
 public section
@@ -107,7 +113,7 @@ open DGHomotopyCategory
 
 variable {R}
 
-/-- An identity of shifts in `H⁰` is the class of the corresponding identity of complexes. -/
+/-- An identity of shifts in $`H^0` is the class of the corresponding identity of complexes. -/
 private theorem eqToHom_eq_homOf (K : CochainComplex A ℤ) [K.IsKInjective] {n m : ℤ}
     (h : n = m)
     (h' : of R (⟨K⟦n⟧, inferInstance⟩ : KInjectiveDGCategory A) = of R ⟨K⟦m⟧, inferInstance⟩) :
@@ -169,10 +175,11 @@ private theorem shiftAddIso_inv_app (a b : ℤ) (K : CochainComplex A ℤ) [K.Is
   rw [dgApp_shiftAddIso_inv, CochainComplexDG.dgApp_shiftAddIso_inv]
 
 variable (R A) in
-/-- The shift of the homotopy category `H⁰` of K-injective complexes. The shift by `a` is induced
-by the DG shift `TauCeti.KInjectiveDGCategory.shiftFunctor R a`, and the isomorphisms
-`K⟦0⟧ ≅ K` and `K⟦a + b⟧ ≅ K⟦a⟧⟦b⟧` are induced by the DG isomorphisms
-`TauCeti.KInjectiveDGCategory.shiftZeroIso` and `TauCeti.KInjectiveDGCategory.shiftAddIso`. -/
+/-- The shift of the homotopy category $`H^0` of K-injective complexes. The shift by $`a` is induced
+by the DG shift {name}`TauCeti.KInjectiveDGCategory.shiftFunctor` R a (over $`R`, by $`a`), and the
+isomorphisms $`K[\![0]\!] \cong K` and $`K[\![a + b]\!] \cong K[\![a]\!][\![b]\!]` are induced by
+the DG isomorphisms {name}`TauCeti.KInjectiveDGCategory.shiftZeroIso` and
+{name}`TauCeti.KInjectiveDGCategory.shiftAddIso`. -/
 -- The shift functors of `H⁰` must compute to the induced functors for the component lemmas and
 -- the commutation isomorphisms with the derived category.
 @[expose]
@@ -216,14 +223,15 @@ def homotopyCategoryShiftMkCore :
       ← shiftZeroIso_inv_app (K⟦n⟧)] at key
     exact key.trans (congrArg (· ≫ _) (eqToHom_eq_homOf K (add_zero n) _).symm)
 
-/-- **The homotopy category of K-injective complexes has a shift by `ℤ`**, induced by the DG
-shift functors `TauCeti.KInjectiveDGCategory.shiftFunctor`. -/
+/-- *The homotopy category of K-injective complexes has a shift by $`\mathbb{Z}`*, induced by the DG
+shift functors {name}`TauCeti.KInjectiveDGCategory.shiftFunctor`. -/
 instance hasShiftHomotopyCategory :
     HasShift (DGHomotopyCategory R (KInjectiveDGCategory A)) ℤ :=
   hasShiftMk _ _ (homotopyCategoryShiftMkCore R A)
 
 variable (R A) in
-/-- The shift by `a` of `H⁰` of K-injective complexes is the functor induced by the DG shift. -/
+/-- The shift by {lean}`a` of $`H^0` of K-injective complexes is the functor induced by the DG
+shift. -/
 theorem shiftFunctor_eq_mapDGHomotopyCategory (a : ℤ) :
     CategoryTheory.shiftFunctor (DGHomotopyCategory R (KInjectiveDGCategory A)) a =
       (shiftFunctor R a).mapDGHomotopyCategory :=
@@ -237,7 +245,7 @@ instance (a : ℤ) :
     (CategoryTheory.shiftFunctor (DGHomotopyCategory R (KInjectiveDGCategory A)) a).Linear R :=
   inferInstanceAs ((shiftFunctor R a).mapDGHomotopyCategory.Linear R)
 
-/-- The shift of a K-injective complex in `H⁰` is its shifted complex. -/
+/-- The shift of a K-injective complex in $`H^0` is its shifted complex. -/
 @[simp]
 theorem shiftFunctor_obj_of (a : ℤ) (K : KInjectiveDGCategory A) :
     (CategoryTheory.shiftFunctor (DGHomotopyCategory R (KInjectiveDGCategory A)) a).obj
@@ -254,7 +262,7 @@ theorem shiftFunctor_map_homOf (a : ℤ) {K L : KInjectiveDGCategory A} (f : DGH
       homOf R ((shiftFunctor R a).dgMap 0 f) ((shiftFunctor R a).dgMap_mem_dgCycles hf) :=
   EnrichedFunctor.mapDGHomotopyCategory_map_homOf _ f hf
 
-/-- The isomorphism `K⟦0⟧ ≅ K` of the shift of `H⁰` is the class of Mathlib's cochain
+/-- The isomorphism $`K[\![0]\!] \cong K` of the shift of $`H^0` is the class of Mathlib's cochain
 comparison. -/
 @[simp]
 theorem shiftFunctorZero_hom_app_of (K : KInjectiveDGCategory A) :
@@ -265,7 +273,7 @@ theorem shiftFunctorZero_hom_app_of (K : KInjectiveDGCategory A) :
   rw [ShiftMkCore.shiftFunctorZero_eq]
   exact shiftZeroIso_hom_app K.obj
 
-/-- The isomorphism `K ≅ K⟦0⟧` of the shift of `H⁰` is the class of Mathlib's cochain
+/-- The isomorphism $`K \cong K[\![0]\!]` of the shift of $`H^0` is the class of Mathlib's cochain
 comparison. -/
 @[simp]
 theorem shiftFunctorZero_inv_app_of (K : KInjectiveDGCategory A) :
@@ -276,8 +284,8 @@ theorem shiftFunctorZero_inv_app_of (K : KInjectiveDGCategory A) :
   rw [ShiftMkCore.shiftFunctorZero_eq]
   exact shiftZeroIso_inv_app K.obj
 
-/-- The isomorphism `K⟦a + b⟧ ≅ K⟦a⟧⟦b⟧` of the shift of `H⁰` is the class of Mathlib's cochain
-comparison. -/
+/-- The isomorphism $`K[\![a + b]\!] \cong K[\![a]\!][\![b]\!]` of the shift of $`H^0` is the class
+of Mathlib's cochain comparison. -/
 @[simp]
 theorem shiftFunctorAdd_hom_app_of (a b : ℤ) (K : KInjectiveDGCategory A) :
     (shiftFunctorAdd (DGHomotopyCategory R (KInjectiveDGCategory A)) a b).hom.app (of R K) =
@@ -288,8 +296,8 @@ theorem shiftFunctorAdd_hom_app_of (a b : ℤ) (K : KInjectiveDGCategory A) :
   rw [ShiftMkCore.shiftFunctorAdd_eq]
   exact shiftAddIso_hom_app a b K.obj
 
-/-- The isomorphism `K⟦a⟧⟦b⟧ ≅ K⟦a + b⟧` of the shift of `H⁰` is the class of Mathlib's cochain
-comparison. -/
+/-- The isomorphism $`K[\![a]\!][\![b]\!] \cong K[\![a + b]\!]` of the shift of $`H^0` is the class
+of Mathlib's cochain comparison. -/
 @[simp]
 theorem shiftFunctorAdd_inv_app_of (a b : ℤ) (K : KInjectiveDGCategory A) :
     (shiftFunctorAdd (DGHomotopyCategory R (KInjectiveDGCategory A)) a b).inv.app (of R K) =
@@ -304,9 +312,10 @@ theorem shiftFunctorAdd_inv_app_of (a b : ℤ) (K : KInjectiveDGCategory A) :
 
 variable [HasDerivedCategory.{w} A]
 
-/-- **The comparison with the derived category commutes with the shifts.** Its commutation
-isomorphisms are `TauCeti.KInjectiveDGCategory.toDerivedCategoryShiftIso`, which are compatible
-with the zero and addition isomorphisms of the shifts of `H⁰` and of the derived category. -/
+/-- *The comparison with the derived category commutes with the shifts.* Its commutation
+isomorphisms are {name}`TauCeti.KInjectiveDGCategory.toDerivedCategoryShiftIso`, which are
+compatible with the zero and addition isomorphisms of the shifts of $`H^0` and of the derived
+category. -/
 instance commShiftToDerivedCategory : (toDerivedCategory R A).CommShift ℤ where
   commShiftIso a := toDerivedCategoryShiftIso R a
   commShiftIso_zero := by
@@ -334,7 +343,7 @@ instance commShiftToDerivedCategory : (toDerivedCategory R A).CommShift ℤ wher
       (L := K.obj⟦a⟧⟦b⟧) ((CategoryTheory.shiftFunctorAdd _ a b).hom.app K.obj) _).symm
 
 /-- The commutation isomorphisms of the comparison with the derived category are
-`TauCeti.KInjectiveDGCategory.toDerivedCategoryShiftIso`. -/
+{name}`TauCeti.KInjectiveDGCategory.toDerivedCategoryShiftIso`. -/
 @[simp]
 theorem toDerivedCategory_commShiftIso (a : ℤ) :
     (toDerivedCategory R A).commShiftIso a = toDerivedCategoryShiftIso R a :=

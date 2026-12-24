@@ -8,21 +8,23 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Adjunction.Cat
 public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Extraction.Basic
 
+set_option doc.verso true
+
 /-!
-# Extracted double mates in `Cat`
+# Extracted double mates in {name}`CategoryTheory.Cat`
 
-The strict double isomorphism extracted from represented mates acts on natural
-transformations by ordinary categorical mates. Both directions use the specified
-adjunctions on the vertical edges and have no remaining path comparison factors.
-The categories here lie in fixed universes, as required to form `Cat`; the ordinary
-mate equivalence itself retains its independently universe-polymorphic API.
+The strict double isomorphism extracted from represented mates acts on natural transformations by
+ordinary categorical mates. Both directions use the specified adjunctions on the vertical edges and
+have no remaining path comparison factors. The categories here lie in fixed universes, as required
+to form {name}`CategoryTheory.Cat`; the ordinary mate equivalence itself retains its independently
+universe-polymorphic API.
 
-The comparison uses Joël Riou's `CategoryTheory.Bicategory.toNatTrans_mateEquiv`.
+The comparison uses Joël Riou's {name}`CategoryTheory.Bicategory.toNatTrans_mateEquiv`.
 
 ## References
 
-* G. M. Kelly and R. Street, *Review of the elements of 2-categories*, Category Seminar,
-  Lecture Notes in Mathematics **420** (1974), Proposition 2.2.
+* G. M. Kelly and R. Street, _Review of the elements of 2-categories_, Category Seminar,
+  Lecture Notes in Mathematics *420* (1974), Proposition 2.2.
 -/
 
 public section
@@ -36,7 +38,7 @@ open CategoryTheory CategoryTheory.Bicategory Quiver
 variable {a b c d : Cat.{v, u}} {p : a ⟶ b} {q : c ⟶ d}
   {l : Adj.Hom a c} {r : Adj.Hom b d}
 
-/-- The extracted strict double isomorphism in fixed `Cat` takes the ordinary mate
+/-- The extracted strict double isomorphism in fixed {name}`Cat` takes the ordinary mate
 of the natural transformation carried by its left-adjoint square. -/
 @[simp]
 theorem toNatTrans_hom_map

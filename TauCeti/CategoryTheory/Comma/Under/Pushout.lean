@@ -8,11 +8,13 @@ module
 public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 
+set_option doc.verso true
+
 /-!
 # Comparing pushout functor maps with chosen pushouts
 
-The map induced by `Under.pushout` agrees with a given map between any chosen pushout
-presentations when it agrees on both injections.
+The map induced by {name (full := CategoryTheory.Under.pushout)}`Under.pushout` agrees with a given
+map between any chosen pushout presentations when it agrees on both injections.
 -/
 
 public section
@@ -25,8 +27,8 @@ namespace CategoryTheory.Under
 
 variable {C : Type u} [Category.{v} C]
 
-/-- A map between chosen pushouts represents the corresponding `Under.pushout` map if
-it commutes with both injections. Only pushouts along the base arrow `a` are required. -/
+/-- A map between chosen pushouts represents the corresponding {name}`Under.pushout` map if
+it commutes with both injections. Only pushouts along the base arrow {lean}`a` are required. -/
 theorem pushout_map_right_isoPushout_inv {E F X Y X' Y' : C}
     {a : E ⟶ F} [HasPushoutsAlong a] {x : E ⟶ X} {y : E ⟶ Y}
     (u : Under.mk x ⟶ Under.mk y)

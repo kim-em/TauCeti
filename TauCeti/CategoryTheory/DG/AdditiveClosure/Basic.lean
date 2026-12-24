@@ -7,68 +7,81 @@ module
 
 public import TauCeti.CategoryTheory.DG.Functor.Basic
 public import TauCeti.CategoryTheory.DG.HomComplexData
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The additive closure of a differential graded category
 
-For a differential graded category `C`, the additive closure `TauCeti.DGAdditiveClosure C` adjoins
-formal finite direct sums `⊕ᵢ Xᵢ` of objects of `C`.  An object is a finite family of objects of
-`C`, and the Hom complex between two of them is the complex of matrices of morphisms,
+For a differential graded category $`C`, the additive closure
+{forward_lean}`TauCeti.DGAdditiveClosure C` adjoins formal finite direct sums $`\bigoplus_i X_i` of
+objects of $`C`. An object is a finite family of objects of $`C`, and the Hom complex between two of
+them is the complex of matrices of morphisms,
 
-`Hom(⊕ᵢ Xᵢ, ⊕ⱼ Yⱼ) = ∏ᵢ ∏ⱼ Hom(Xᵢ, Yⱼ)`,
+$`\operatorname{Hom}(\bigoplus_i X_i, \bigoplus_j Y_j) = \prod_i \prod_j \operatorname{Hom}(X_i, Y_j)`,
 
-with the differential applied entrywise.  Composition is matrix multiplication,
-`(f ≫ g)ᵢₖ = ∑ⱼ fᵢⱼ ≫ gⱼₖ`, in Mathlib's enriched factor order, and the identity is the diagonal
-matrix of identities.  Since composition in `C` is bilinear, the Leibniz rule, associativity and
-the unit laws hold entrywise; no Koszul sign is introduced.  This is the DG analogue of Mathlib's
-`CategoryTheory.Mat_`.
+with the differential applied entrywise. Composition is matrix multiplication,
+$`(f \gg g)_{ik} = \sum_j f_{ij} \gg g_{jk}`, in Mathlib's enriched factor order, and the identity
+is the diagonal matrix of identities. Since composition in $`C` is bilinear, the Leibniz rule,
+associativity and the unit laws hold entrywise; no Koszul sign is introduced. This is the DG
+analogue of Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Preadditive.Mat")}`CategoryTheory.Mat_`.
 
-Every object of `C` is a one-term sum, and `X ↦ X` is a DG functor
-`TauCeti.DGAdditiveClosure.embedding` which is an isomorphism on Hom complexes.  Every object
-`M = ⊕ᵢ Xᵢ` of the additive closure is the direct sum of its summands in the DG sense: the
-inclusions `TauCeti.DGAdditiveClosure.single` and projections `TauCeti.DGAdditiveClosure.proj`
-are closed of degree zero, `proj j ∘ single i` is the identity for `i = j` and zero otherwise, and
-`∑ᵢ single i ∘ proj i` is the identity of `M`.
+Every object of $`C` is a one-term sum, and $`X \mapsto X` is a DG functor
+{forward}`TauCeti.DGAdditiveClosure.embedding` which is an isomorphism on Hom complexes. Every
+object $`M = \bigoplus_i X_i` of the additive closure is the direct sum of its summands in the DG
+sense: the inclusions {forward}`TauCeti.DGAdditiveClosure.single` and projections
+{forward}`TauCeti.DGAdditiveClosure.proj` are closed of degree zero,
+$`\operatorname{proj}_j \circ \operatorname{single}_i` is the identity for $`i = j` and zero
+otherwise, and $`\sum_i \operatorname{single}_i \circ \operatorname{proj}_i` is the identity of
+$`M`.
 
-A DG functor `F : C ⥤ D` induces a DG functor `F.mapDGAdditiveClosure` between the additive
-closures, sending `⊕ᵢ Xᵢ` to `⊕ᵢ F Xᵢ` and applying `F` to every matrix entry.
+A DG functor $`F \colon C \to D` induces a DG functor
+{forward}`CategoryTheory.EnrichedFunctor.mapDGAdditiveClosure` of $`F` between the additive
+closures, sending $`\bigoplus_i X_i` to $`\bigoplus_i F(X_i)` and applying $`F` to every matrix
+entry.
 
-The additive closure of the shift closure is the home of the underlying objects `⊕ᵢ Xᵢ[rᵢ]` of
-the one-sided twisted complexes of Bondal and Kapranov, whose twisting differential is a
-degree-one matrix of this kind.
+The additive closure of the shift closure is the home of the underlying objects
+$`\bigoplus_i X_i[r_i]` of the one-sided twisted complexes of Bondal and Kapranov, whose twisting
+differential is a degree-one matrix of this kind.
 
 ## Main definitions
 
-* `TauCeti.DGAdditiveClosure`: the objects `⊕ᵢ Xᵢ` of the additive closure.
-* `TauCeti.DGAdditiveClosure.homComplexData`: its explicit Hom-complex data.
-* `TauCeti.DGAdditiveClosure.dgHomEquiv`: degree-`n` morphisms `⊕ᵢ Xᵢ ⟶ ⊕ⱼ Yⱼ` are matrices of
-  degree-`n` morphisms `Xᵢ ⟶ Yⱼ`.
-* `TauCeti.DGAdditiveClosure.embedding`: the DG functor sending `X` to the one-term sum.
-* `TauCeti.DGAdditiveClosure.single`, `TauCeti.DGAdditiveClosure.proj`: the inclusion of and the
-  projection to a summand.
-* `TauCeti.DGAdditiveClosure.sum`: the direct sum `M ⊕ N` of two objects, the concatenation of
-  their families of summands.
-* `CategoryTheory.EnrichedFunctor.mapDGAdditiveClosure`: the DG functor between additive closures
-  induced by a DG functor, applied summandwise and entrywise.
+* {forward}`TauCeti.DGAdditiveClosure`: the objects $`\bigoplus_i X_i` of the additive closure.
+* {forward}`TauCeti.DGAdditiveClosure.homComplexData`: its explicit Hom-complex data.
+* {forward}`TauCeti.DGAdditiveClosure.dgHomEquiv`: degree-$`n` morphisms
+  $`\bigoplus_i X_i \longrightarrow \bigoplus_j Y_j` are matrices of degree-$`n` morphisms
+  $`X_i \longrightarrow Y_j`.
+* {forward}`TauCeti.DGAdditiveClosure.embedding`: the DG functor sending
+  {forward (full := TauCeti.DGAdditiveClosure.X)}`X` to the one-term sum.
+* {forward}`TauCeti.DGAdditiveClosure.single`, {forward}`TauCeti.DGAdditiveClosure.proj`: the
+  inclusion of and the projection to a summand.
+* {forward}`TauCeti.DGAdditiveClosure.sum`: the direct sum $`M \oplus N` of two objects, the
+  concatenation of their families of summands.
+* {forward}`CategoryTheory.EnrichedFunctor.mapDGAdditiveClosure`: the DG functor between additive
+  closures induced by a DG functor, applied summandwise and entrywise.
 
 ## Main results
 
-* `TauCeti.DGAdditiveClosure.dgHomEquiv_dgDifferential`: the differential is entrywise.
-* `TauCeti.DGAdditiveClosure.dgHomEquiv_dgComp`: composition is matrix multiplication.
-* `TauCeti.DGAdditiveClosure.dgHomEquiv_dgId`: the identity is the diagonal matrix of identities.
-* `TauCeti.DGAdditiveClosure.isIso_embedding_map`: the embedding is an isomorphism on Hom
+* {forward}`TauCeti.DGAdditiveClosure.dgHomEquiv_dgDifferential`: the differential is entrywise.
+* {forward}`TauCeti.DGAdditiveClosure.dgHomEquiv_dgComp`: composition is matrix multiplication.
+* {forward}`TauCeti.DGAdditiveClosure.dgHomEquiv_dgId`: the identity is the diagonal matrix of
+  identities.
+* {forward}`TauCeti.DGAdditiveClosure.isIso_embedding_map`: the embedding is an isomorphism on Hom
   complexes.
-* `TauCeti.DGAdditiveClosure.dgComp_single_proj_self`,
-  `TauCeti.DGAdditiveClosure.dgComp_single_proj_of_ne` and
-  `TauCeti.DGAdditiveClosure.sum_dgComp_proj_single`: the biproduct equations.
+* {forward}`TauCeti.DGAdditiveClosure.dgComp_single_proj_self`,
+  {forward}`TauCeti.DGAdditiveClosure.dgComp_single_proj_of_ne` and
+  {forward}`TauCeti.DGAdditiveClosure.sum_dgComp_proj_single`: the biproduct equations.
 
 ## References
 
-* A. I. Bondal and M. M. Kapranov, *Enhanced triangulated categories*, Section 1.
-* V. Drinfeld, *DG quotients of DG categories*, Section 2.4.
-* Kim Morrison and the Mathlib contributors, `Mathlib.CategoryTheory.Preadditive.Mat`, for the
-  matrix category `CategoryTheory.Mat_` of a preadditive category, whose object structure and
-  matrix composition are followed here.
+* A. I. Bondal and M. M. Kapranov, _Enhanced triangulated categories_, Section 1.
+* V. Drinfeld, _DG quotients of DG categories_, Section 2.4.
+* Kim Morrison and the Mathlib contributors,
+  {module -checked}`Mathlib.CategoryTheory.Preadditive.Mat`, for the matrix category
+  {name (scope := "Mathlib.CategoryTheory.Preadditive.Mat")}`CategoryTheory.Mat_` of a preadditive
+  category, whose object structure and matrix composition are followed here.
 -/
 
 public section
@@ -79,9 +92,10 @@ namespace TauCeti
 
 universe v u
 
-/-- The objects of the **additive closure** of a differential graded category on the objects
-`C`: a finite family `X : ι → C`, standing for the formal direct sum `⊕ᵢ Xᵢ`.  The Hom complexes
-are the complexes of matrices of morphisms; see `TauCeti.DGAdditiveClosure.homComplexData`. -/
+/-- The objects of the *additive closure* of a differential graded category on the objects
+{lean}`C`: a finite family $`X : \iota \to C`, standing for the formal direct sum
+$`\bigoplus_i X_i`. The Hom complexes are the complexes of matrices of morphisms; see
+{forward}`TauCeti.DGAdditiveClosure.homComplexData`. -/
 structure DGAdditiveClosure (C : Type u) where
   /-- The index type of the summands. -/
   ι : Type
@@ -97,8 +111,9 @@ variable (R : Type v) [CommRing R] {C : Type u} [DGCategory R C]
 
 /-! ### The Hom-complex data -/
 
-/-- The Hom complex `Hom(⊕ᵢ Xᵢ, ⊕ⱼ Yⱼ) = ∏ᵢ ∏ⱼ Hom(Xᵢ, Yⱼ)` of the additive closure, with the
-entrywise differential. -/
+/-- The Hom complex
+$`\operatorname{Hom}(\bigoplus_i X_i, \bigoplus_j Y_j) = \prod_i \prod_j \operatorname{Hom}(X_i, Y_j)`
+of the additive closure, with the entrywise differential. -/
 private noncomputable def homComplex (M N : DGAdditiveClosure C) :
     CochainComplex (ModuleCat.{v} R) ℤ where
   X n := ModuleCat.of R (∀ i j, DGHom R n (M.X i) (N.X j))
@@ -152,7 +167,7 @@ private theorem dgDifferential_comp_apply {M N K : DGAdditiveClosure C} {p q n :
   exact Finset.sum_congr rfl fun j _ ↦ dgDifferential_dgComp R (f i j) (g j k) h
 
 open scoped Classical in
-/-- The identity of `⊕ᵢ Xᵢ`: the diagonal matrix of identities. -/
+/-- The identity of $`\bigoplus_i X_i`: the diagonal matrix of identities. -/
 private noncomputable def id (M : DGAdditiveClosure C) : ∀ i j, DGHom R 0 (M.X i) (M.X j) :=
   fun i ↦ Pi.single i (dgId R (M.X i))
 
@@ -193,7 +208,7 @@ private theorem comp_id' {M N : DGAdditiveClosure C} {p : ℤ}
     rw [id_apply, Pi.single_eq_of_ne (Ne.symm hj), dgComp_zero]
   · simp
 
-/-- The **explicit Hom-complex data of the additive closure**: matrices of morphisms with the
+/-- The *explicit Hom-complex data of the additive closure*: matrices of morphisms with the
 entrywise differential, matrix multiplication as composition, and the diagonal matrix of
 identities as identity. -/
 noncomputable def homComplexData : DGCategoryData R (DGAdditiveClosure C) where
@@ -207,15 +222,16 @@ noncomputable def homComplexData : DGCategoryData R (DGAdditiveClosure C) where
   id_comp g := id_comp' R g
   comp_id f := comp_id' R f
 
-/-- The **additive closure** of a differential graded category: formal finite direct sums
-`⊕ᵢ Xᵢ`, with the complexes of matrices of morphisms as Hom complexes. -/
+/-- The *additive closure* of a differential graded category: formal finite direct sums
+$`\bigoplus_i X_i`, with the complexes of matrices of morphisms as Hom complexes. -/
 noncomputable instance : DGCategory R (DGAdditiveClosure C) :=
   (homComplexData R).toDGCategory
 
 /-! ### Morphisms, differential, composition and identity -/
 
-/-- A morphism `⊕ᵢ Xᵢ ⟶ ⊕ⱼ Yⱼ` of degree `n` in the additive closure is a matrix of morphisms
-`Xᵢ ⟶ Yⱼ` of degree `n` in `C`. -/
+/-- A morphism $`\bigoplus_i X_i \longrightarrow \bigoplus_j Y_j` of degree {lean}`n` in the
+additive closure is a matrix of morphisms $`X_i \longrightarrow Y_j` of degree {lean}`n` in
+{lean}`C`. -/
 noncomputable def dgHomEquiv (M N : DGAdditiveClosure C) (n : ℤ) :
     DGHom R n M N ≃ₗ[R] ∀ i j, DGHom R n (M.X i) (N.X j) :=
   LinearEquiv.refl R _
@@ -225,7 +241,7 @@ theorem dgHom_ext {M N : DGAdditiveClosure C} {n : ℤ} {f g : DGHom R n M N}
     (h : ∀ i j, dgHomEquiv R M N n f i j = dgHomEquiv R M N n g i j) : f = g :=
   (dgHomEquiv R M N n).injective (funext fun i ↦ funext (h i))
 
-/-- The differential of the additive closure is the differential of `C`, applied entrywise. -/
+/-- The differential of the additive closure is the differential of {lean}`C`, applied entrywise. -/
 @[simp↓]
 theorem dgHomEquiv_dgDifferential {M N : DGAdditiveClosure C} (n : ℤ) (f : DGHom R n M N)
     (i : M.ι) (j : N.ι) :
@@ -233,8 +249,8 @@ theorem dgHomEquiv_dgDifferential {M N : DGAdditiveClosure C} (n : ℤ) (f : DGH
       dgDifferential R n (dgHomEquiv R M N n f i j) :=
   congrFun (congrFun ((homComplexData R).dgDifferential_toDGCategory n f) i) j
 
-/-- **Composition in the additive closure is matrix multiplication**: the `(i, k)` entry of `f`
-followed by `g` is `∑ⱼ fᵢⱼ` followed by `gⱼₖ`. -/
+/-- *Composition in the additive closure is matrix multiplication*: the $`(i, k)` entry of {lean}`f`
+followed by {lean}`g` is $`\sum_j f_{ij}` followed by $`g_{jk}`. -/
 @[simp↓]
 theorem dgHomEquiv_dgComp {M N K : DGAdditiveClosure C} {p q n : ℤ} (f : DGHom R p M N)
     (g : DGHom R q N K) (h : p + q = n) (i : M.ι) (k : K.ι) :
@@ -242,7 +258,7 @@ theorem dgHomEquiv_dgComp {M N K : DGAdditiveClosure C} {p q n : ℤ} (f : DGHom
       ∑ j, dgComp R (dgHomEquiv R M N p f i j) (dgHomEquiv R N K q g j k) h :=
   congrFun (congrFun ((homComplexData R).dgComp_toDGCategory f g h) i) k
 
-/-- **The identity of the additive closure is the diagonal matrix of identities.** -/
+/-- *The identity of the additive closure is the diagonal matrix of identities.* -/
 theorem dgHomEquiv_dgId (M : DGAdditiveClosure C) [DecidableEq M.ι] (i : M.ι) :
     dgHomEquiv R M M 0 (dgId R M) i = Pi.single i (dgId R (M.X i)) := by
   have e : dgHomEquiv R M M 0 (dgId R M) = id R M := (homComplexData R).dgId_toDGCategory M
@@ -264,10 +280,10 @@ theorem dgHomEquiv_dgId_of_ne (M : DGAdditiveClosure C) {i j : M.ι} (h : i ≠ 
   classical
   rw [dgHomEquiv_dgId, Pi.single_eq_of_ne (Ne.symm h)]
 
-/-! ### The embedding of `C` -/
+/-! ### The embedding of $`C` -/
 
-/-- The action of the embedding on morphisms of degree `n`: a degree-`n` morphism `X ⟶ Y` of `C`
-is the one-by-one matrix it fills. -/
+/-- The action of the embedding on morphisms of degree {lean}`n`: a degree-{lean}`n` morphism
+$`X \longrightarrow Y` of {lean}`C` is the one-by-one matrix it fills. -/
 noncomputable def embeddingHomEquiv (X Y : C) (n : ℤ) :
     DGHom R n X Y ≃ₗ[R]
       DGHom R n (⟨PUnit, fun _ ↦ X⟩ : DGAdditiveClosure C) ⟨PUnit, fun _ ↦ Y⟩ :=
@@ -302,7 +318,7 @@ theorem embeddingHomEquiv_dgComp {X Y Z : C} {p q n : ℤ} (f : DGHom R p X Y)
     rw [dgHomEquiv_dgComp, Fintype.sum_unique, dgHomEquiv_embeddingHomEquiv,
       dgHomEquiv_embeddingHomEquiv, dgHomEquiv_embeddingHomEquiv]
 
-/-- The DG functor from a differential graded category to its additive closure sending `X` to
+/-- The DG functor from a differential graded category to its additive closure sending {name}`X` to
 the one-term sum. -/
 -- The body is exposed so that `(embedding R).obj X` is definitionally the one-term sum, as for
 -- `CategoryTheory.EnrichedFunctor.ofDGMap`.
@@ -315,18 +331,18 @@ noncomputable def embedding :
     (fun X ↦ embeddingHomEquiv_dgId R X)
     (fun f g h ↦ embeddingHomEquiv_dgComp R f g h)
 
-/-- The embedding sends `X` to the one-term sum. -/
+/-- The embedding sends {name}`X` to the one-term sum. -/
 @[simp]
 theorem embedding_obj (X : C) : (embedding R).obj X = ⟨PUnit, fun _ ↦ X⟩ :=
   (rfl)
 
-/-- The embedding acts on morphisms by `TauCeti.DGAdditiveClosure.embeddingHomEquiv`. -/
+/-- The embedding acts on morphisms by {name}`TauCeti.DGAdditiveClosure.embeddingHomEquiv`. -/
 @[simp]
 theorem dgMap_embedding {X Y : C} {n : ℤ} (f : DGHom R n X Y) :
     (embedding R).dgMap n f = embeddingHomEquiv R X Y n f :=
   (EnrichedFunctor.dgMap_apply _ f).trans rfl
 
-/-- The embedding is an isomorphism on Hom complexes: `C` is a full DG subcategory of its
+/-- The embedding is an isomorphism on Hom complexes: {lean}`C` is a full DG subcategory of its
 additive closure. -/
 instance isIso_embedding_map (X Y : C) : IsIso ((embedding R).map X Y) :=
   have (n : ℤ) : IsIso (((embedding R).map X Y).f n) :=
@@ -335,27 +351,27 @@ instance isIso_embedding_map (X Y : C) : IsIso ((embedding R).map X Y) :=
 
 /-! ### Summands -/
 
-/-- The inclusion of the summand `Xᵢ`, as the one-term sum `(embedding R).obj (M.X i)`, into
-`⊕ᵢ Xᵢ`: the `i`-th row of the identity matrix. -/
+/-- The inclusion of the summand $`X_i`, as the one-term sum (the image of $`X_i` under
+{name}`embedding`), into $`\bigoplus_i X_i`: the {lean}`i`-th row of the identity matrix. -/
 noncomputable def single (M : DGAdditiveClosure C) (i : M.ι) :
     DGHom R 0 (⟨PUnit, fun _ ↦ M.X i⟩ : DGAdditiveClosure C) M :=
   (dgHomEquiv R _ M 0).symm fun _ ↦ dgHomEquiv R M M 0 (dgId R M) i
 
-/-- The projection of `⊕ᵢ Xᵢ` onto the summand `Xᵢ`, as the one-term sum
-`(embedding R).obj (M.X i)`: the `i`-th column of the identity matrix. -/
+/-- The projection of $`\bigoplus_i X_i` onto the summand $`X_i`, as the one-term sum
+{lean}`(embedding R).obj (M.X i)`: the {lean}`i`-th column of the identity matrix. -/
 noncomputable def proj (M : DGAdditiveClosure C) (i : M.ι) :
     DGHom R 0 M (⟨PUnit, fun _ ↦ M.X i⟩ : DGAdditiveClosure C) :=
   (dgHomEquiv R M _ 0).symm fun j _ ↦ dgHomEquiv R M M 0 (dgId R M) j i
 
-/-- The entries of the inclusion of the summand `Xᵢ` are the entries of the `i`-th row of the
-identity. -/
+/-- The entries of the inclusion of the summand $`X_i` are the entries of the {lean}`i`-th row of
+the identity. -/
 @[simp]
 theorem dgHomEquiv_single (M : DGAdditiveClosure C) (i : M.ι) (u : PUnit) (j : M.ι) :
     dgHomEquiv R _ M 0 (single R M i) u j = dgHomEquiv R M M 0 (dgId R M) i j :=
   (rfl)
 
-/-- The entries of the projection onto the summand `Xᵢ` are the entries of the `i`-th column of
-the identity. -/
+/-- The entries of the projection onto the summand $`X_i` are the entries of the {lean}`i`-th column
+of the identity. -/
 @[simp]
 theorem dgHomEquiv_proj (M : DGAdditiveClosure C) (i : M.ι) (j : M.ι) (u : PUnit) :
     dgHomEquiv R M _ 0 (proj R M i) j u = dgHomEquiv R M M 0 (dgId R M) j i :=
@@ -367,8 +383,8 @@ theorem dgDifferential_dgHomEquiv_dgId (M : DGAdditiveClosure C) (i j : M.ι) :
     dgDifferential R 0 (dgHomEquiv R M M 0 (dgId R M) i j) = 0 := by
   rw [← dgHomEquiv_dgDifferential, dgDifferential_dgId, map_zero, Pi.zero_apply, Pi.zero_apply]
 
-/-- Multiplying a row of morphisms out of the summands of `M` on the left by a row of the identity
-of `M` picks out one of them. -/
+/-- Multiplying a row of morphisms out of the summands of {lean}`M` on the left by a row of the
+identity of {lean}`M` picks out one of them. -/
 @[simp↓]
 theorem sum_dgHomEquiv_dgId_dgComp {M : DGAdditiveClosure C} {Z : C} {q : ℤ}
     (F : ∀ j, DGHom R q (M.X j) Z) (i : M.ι) :
@@ -377,8 +393,8 @@ theorem sum_dgHomEquiv_dgId_dgComp {M : DGAdditiveClosure C} {Z : C} {q : ℤ}
   rw [Finset.sum_eq_single i (fun j _ hj ↦ by rw [dgHomEquiv_dgId_of_ne R M (Ne.symm hj),
     zero_dgComp]) (by simp), dgHomEquiv_dgId_self, dgId_dgComp]
 
-/-- Multiplying a column of morphisms into the summands of `M` on the right by a column of the
-identity of `M` picks out one of them. -/
+/-- Multiplying a column of morphisms into the summands of {lean}`M` on the right by a column of the
+identity of {lean}`M` picks out one of them. -/
 @[simp↓]
 theorem sum_dgComp_dgHomEquiv_dgId {M : DGAdditiveClosure C} {Z : C} {p : ℤ}
     (F : ∀ j, DGHom R p Z (M.X j)) (k : M.ι) :
@@ -428,8 +444,8 @@ theorem dgComp_single_proj_of_ne (M : DGAdditiveClosure C) {i j : M.ι} (h : i �
     exact (sum_dgComp_dgHomEquiv_dgId R (dgHomEquiv R M M 0 (dgId R M) i) j).trans
       (dgHomEquiv_dgId_of_ne R M h)
 
-/-- **`⊕ᵢ Xᵢ` is the direct sum of its summands**: the sum over all summands of the projection
-followed by the inclusion is the identity. -/
+/-- *$`\bigoplus_i X_i` is the direct sum of its summands*: the sum over all summands of the
+projection followed by the inclusion is the identity. -/
 theorem sum_dgComp_proj_single (M : DGAdditiveClosure C) :
     ∑ i, dgComp R (proj R M i) (single R M i) (add_zero 0) = dgId R M :=
   dgHom_ext R fun j k ↦ by
@@ -437,8 +453,8 @@ theorem sum_dgComp_proj_single (M : DGAdditiveClosure C) :
     simp only [dgHomEquiv_dgComp, Fintype.sum_unique]
     exact sum_dgComp_dgHomEquiv_dgId R (dgHomEquiv R M M 0 (dgId R M) j) k
 
-/-- If `M` has at most one summand, the projection onto the summand `Xᵢ` followed by the
-inclusion of it is the identity of `M`. -/
+/-- If {lean}`M` has at most one summand, the projection onto the summand $`X_i` followed by the
+inclusion of it is the identity of {lean}`M`. -/
 theorem dgComp_proj_single_of_subsingleton (M : DGAdditiveClosure C) [Subsingleton M.ι]
     (i : M.ι) : dgComp R (proj R M i) (single R M i) (add_zero 0) = dgId R M :=
   (Fintype.sum_subsingleton (fun j ↦ dgComp R (proj R M j) (single R M j) (add_zero 0))
@@ -446,8 +462,8 @@ theorem dgComp_proj_single_of_subsingleton (M : DGAdditiveClosure C) [Subsinglet
 
 /-! ### Restriction to a set of summands -/
 
-/-- The identity of the sum of the summands of `M` satisfying `q` is the restriction of the
-identity of `M`. -/
+/-- The identity of the sum of the summands of {lean}`M` satisfying {lean}`q` is the restriction of
+the identity of {lean}`M`. -/
 @[simp↓]
 theorem dgHomEquiv_dgId_subtype (M : DGAdditiveClosure C) (q : M.ι → Prop) [DecidablePred q]
     (i j : {i // q i}) :
@@ -459,15 +475,16 @@ theorem dgHomEquiv_dgId_subtype (M : DGAdditiveClosure C) (q : M.ι → Prop) [D
 
 /-! ### Binary sums -/
 
-/-- The **direct sum** `M ⊕ N` of two objects of the additive closure: the concatenation of their
-families of summands. -/
+/-- The *direct sum* $`M \oplus N` of two objects of the additive closure: the concatenation of
+their families of summands. -/
 -- The family is defined by pattern matching rather than by `Sum.elim`, so that its values at
 -- `Sum.inl i` and `Sum.inr j` reduce at reducible transparency: the matrix entries of morphisms
 -- out of and into `M ⊕ N` are then reducibly morphisms between summands of `M` and `N`.
 abbrev sum (M N : DGAdditiveClosure C) : DGAdditiveClosure C :=
   ⟨M.ι ⊕ N.ι, fun | .inl i => M.X i | .inr j => N.X j⟩
 
-/-- The block of the identity of `M ⊕ N` on the summands of `M` is the identity of `M`. -/
+/-- The block of the identity of $`M \oplus N` on the summands of {lean}`M` is the identity of
+{lean}`M`. -/
 @[simp↓]
 theorem dgHomEquiv_dgId_sum_inl_inl (M N : DGAdditiveClosure C) (i j : M.ι) :
     dgHomEquiv R _ _ 0 (dgId R (M.sum N)) (.inl i) (.inl j) =
@@ -476,19 +493,22 @@ theorem dgHomEquiv_dgId_sum_inl_inl (M N : DGAdditiveClosure C) (i j : M.ι) :
   · rw [dgHomEquiv_dgId_self, dgHomEquiv_dgId_self]
   · rw [dgHomEquiv_dgId_of_ne R _ (Sum.inl_injective.ne h), dgHomEquiv_dgId_of_ne R _ h]
 
-/-- The block of the identity of `M ⊕ N` from the summands of `M` to those of `N` vanishes. -/
+/-- The block of the identity of $`M \oplus N` from the summands of {lean}`M` to those of {lean}`N`
+vanishes. -/
 @[simp↓]
 theorem dgHomEquiv_dgId_sum_inl_inr (M N : DGAdditiveClosure C) (i : M.ι) (j : N.ι) :
     dgHomEquiv R _ _ 0 (dgId R (M.sum N)) (.inl i) (.inr j) = 0 :=
   dgHomEquiv_dgId_of_ne R _ Sum.inl_ne_inr
 
-/-- The block of the identity of `M ⊕ N` from the summands of `N` to those of `M` vanishes. -/
+/-- The block of the identity of $`M \oplus N` from the summands of {lean}`N` to those of {lean}`M`
+vanishes. -/
 @[simp↓]
 theorem dgHomEquiv_dgId_sum_inr_inl (M N : DGAdditiveClosure C) (i : N.ι) (j : M.ι) :
     dgHomEquiv R _ _ 0 (dgId R (M.sum N)) (.inr i) (.inl j) = 0 :=
   dgHomEquiv_dgId_of_ne R _ Sum.inr_ne_inl
 
-/-- The block of the identity of `M ⊕ N` on the summands of `N` is the identity of `N`. -/
+/-- The block of the identity of $`M \oplus N` on the summands of {lean}`N` is the identity of
+{lean}`N`. -/
 @[simp↓]
 theorem dgHomEquiv_dgId_sum_inr_inr (M N : DGAdditiveClosure C) (i j : N.ι) :
     dgHomEquiv R _ _ 0 (dgId R (M.sum N)) (.inr i) (.inr j) =
@@ -512,7 +532,8 @@ universe v u u₂
 variable {R : Type v} [CommRing R] {C : Type u} {D : Type u₂} [DGCategory R C] [DGCategory R D]
   (F : EnrichedFunctor (CochainComplex (ModuleCat.{v} R) ℤ) C D)
 
-/-- The action of a DG functor on matrices of morphisms of degree `n`: it is applied entrywise. -/
+/-- The action of a DG functor on matrices of morphisms of degree {lean}`n`: it is applied
+entrywise. -/
 noncomputable def mapDGAdditiveClosureHom (M N : DGAdditiveClosure C) (n : ℤ) :
     DGHom R n M N →ₗ[R]
       DGHom R n (⟨M.ι, fun i ↦ F.obj (M.X i)⟩ : DGAdditiveClosure D) ⟨N.ι, fun j ↦ F.obj (N.X j)⟩ :=
@@ -528,8 +549,8 @@ theorem dgHomEquiv_mapDGAdditiveClosureHom {M N : DGAdditiveClosure C} {n : ℤ}
       F.dgMap n (dgHomEquiv R M N n f i j) := by
   simp [mapDGAdditiveClosureHom]
 
-/-- The DG functor between additive closures induced by a DG functor `F`, sending `⊕ᵢ Xᵢ` to
-`⊕ᵢ F Xᵢ` and applying `F` to every matrix entry. -/
+/-- The DG functor between additive closures induced by a DG functor {lean}`F`, sending
+$`\bigoplus_i X_i` to $`\bigoplus_i F(X_i)` and applying {lean}`F` to every matrix entry. -/
 -- This is reducible, with the object map given explicitly, so that the index type of the image of
 -- `M` is reducibly `M.ι`: the matrix entries of morphisms between images are then indexed by the
 -- summands of the original objects.
@@ -561,7 +582,7 @@ noncomputable abbrev mapDGAdditiveClosure :
     map_comp := G.map_comp }
 
 /-- The induced DG functor acts on matrices by
-`CategoryTheory.EnrichedFunctor.mapDGAdditiveClosureHom`. -/
+{name}`CategoryTheory.EnrichedFunctor.mapDGAdditiveClosureHom`. -/
 @[simp]
 theorem dgMap_mapDGAdditiveClosure {M N : DGAdditiveClosure C} {n : ℤ} (f : DGHom R n M N) :
     F.mapDGAdditiveClosure.dgMap n f = F.mapDGAdditiveClosureHom M N n f :=

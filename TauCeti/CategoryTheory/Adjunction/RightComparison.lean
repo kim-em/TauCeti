@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Adjunction.Basic
 
+set_option doc.verso true
+
 /-!
 # Transitions from right-adjoint comparisons
 
@@ -77,8 +79,8 @@ theorem transitionOfRightComparison_comp (e : R₂ ⟶ U ⋙ R₁) (d : R₃ ⟶
     R₂.map (adj₂.transitionOfRightComparison adj₃ d P) ≫ e.app (V.obj (L₃.obj P)) at hn
   rw [reassoc_of% hn, unit_map_transitionOfRightComparison_assoc]
 
-/-- If the right comparison at `L₁.obj P` is the image under `R₁` of the component
-of `k`, then the induced transition is that component of `k`. -/
+/-- If the right comparison at {lean}`L₁.obj P` is the image under {lean}`R₁` of the component
+of {lean}`k`, then the induced transition is that component of {lean}`k`. -/
 theorem transitionOfRightComparison_id {U : C₁ ⥤ C₁}
     (e : R₁ ⟶ U ⋙ R₁) (k : 𝟭 C₁ ⟶ U) (P : B)
     (h : e.app (L₁.obj P) = R₁.map (k.app (L₁.obj P))) :

@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.Pseudofunctor
 public import TauCeti.CategoryTheory.Bicategory.Adj.Basic
 
+set_option doc.verso true
+
 /-!
 # Pseudofunctors on specified adjunctions
 
@@ -19,13 +21,14 @@ adjunctions to retain its bicategorical coherence, rather than only its local ac
 A strictly unitary pseudofunctor preserves identity adjunction arrows by equality;
 a strict 2-functor also preserves their composition by equality.
 
-The construction uses Mathlib's `Pseudofunctor.mapAdjunction` and Joël Riou's
-bicategory `Bicategory.Adj`.
+The construction uses Mathlib's
+{name (full := CategoryTheory.Pseudofunctor.mapAdjunction)}`Pseudofunctor.mapAdjunction` and Joël
+Riou's bicategory {name (full := CategoryTheory.Bicategory.Adj)}`Bicategory.Adj`.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Example 3.10.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Example 3.10.
 -/
 
 public section

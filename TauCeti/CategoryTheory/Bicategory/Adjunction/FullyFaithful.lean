@@ -9,25 +9,33 @@ public import TauCeti.CategoryTheory.Bicategory.Adjunction.Basic
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.Pseudofunctor
 public import Mathlib.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 import TauCeti.CategoryTheory.Bicategory.Functor.Pseudofunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Specified adjunctions along locally fully faithful pseudofunctors
 
-A pseudofunctor that is fully faithful on each hom-category reflects specified adjunctions.
-Take preimages of the unit and counit after inserting the identity and composition constraints;
-faithfulness reflects the triangle identities. This generalizes the transfer for locally
-induced bicategories in `TauCeti.BicategoryInductionData.liftAdjunction`. It is inverse to Mathlib's
-`CategoryTheory.Pseudofunctor.mapAdjunction` on the full specified data.
+A pseudofunctor that is fully faithful on each hom-category reflects specified adjunctions. Take
+preimages of the unit and counit after inserting the identity and composition constraints;
+faithfulness reflects the triangle identities. This generalizes the transfer for locally induced
+bicategories in
+{name (scope := "TauCeti.CategoryTheory.Bicategory.LocallyInduced.Adjunction")}`TauCeti.BicategoryInductionData.liftAdjunction`.
+It is inverse to Mathlib's {name}`CategoryTheory.Pseudofunctor.mapAdjunction` on the full specified
+data.
 
-When a locally fully faithful pseudofunctor `F` has a left inverse `G` (`F.comp G = id`), the
-lifted adjunction along `F` agrees heterogeneously with `G.mapAdjunction`
-(`CategoryTheory.Pseudofunctor.liftAdjunction_heq_mapAdjunction`); the strict `2`-functor case
-is `CategoryTheory.StrictPseudofunctor.liftAdjunction_heq_mapAdjunction`. In a strictly
-commuting square of pseudofunctors `F₁.comp H = G.comp F₂` with locally fully faithful horizontal
-legs `F₁` and `F₂`, given an adjunction `adj₁` in the codomain of `F₁`, mapping its lift along
-`F₁` by the vertical leg `G` agrees with lifting along `F₂` any adjunction of the required target
-type that is heterogeneously equal to `H.mapAdjunction adj₁`
-(`CategoryTheory.Pseudofunctor.mapAdjunction_liftAdjunction_of_comp_eq`).
+When a locally fully faithful pseudofunctor $`F` has a left inverse $`G`
+($`\operatorname{comp}(F, G) = \operatorname{id}`), the lifted adjunction along $`F` agrees
+heterogeneously with {name}`CategoryTheory.Pseudofunctor.mapAdjunction` of $`G`
+({forward}`CategoryTheory.Pseudofunctor.liftAdjunction_heq_mapAdjunction`); the strict $`2`-functor
+case is {forward}`CategoryTheory.StrictPseudofunctor.liftAdjunction_heq_mapAdjunction`. In a
+strictly commuting square of pseudofunctors
+$`\operatorname{comp}(F_1, H) = \operatorname{comp}(G, F_2)` with locally fully faithful horizontal
+legs $`F_1` and $`F_2`, given an adjunction $`\mathrm{adj}_1` in the codomain of $`F_1`, mapping its
+lift along $`F_1` by the vertical leg $`G` agrees with lifting along $`F_2` any adjunction of the
+required target type that is heterogeneously equal to the image of $`\mathrm{adj}_1` under
+{name}`CategoryTheory.Pseudofunctor.mapAdjunction` of $`H`
+({forward}`CategoryTheory.Pseudofunctor.mapAdjunction_liftAdjunction_of_comp_eq`).
 -/
 
 public section
@@ -102,9 +110,9 @@ theorem adjunctionEquiv_apply (adj : f ⊣ g) :
 theorem adjunctionEquiv_symm_apply (adj : F.map f ⊣ F.map g) :
     (F.adjunctionEquiv h).symm adj = F.liftAdjunction h adj := (rfl)
 
-/-- If a locally fully faithful pseudofunctor `F` has a strict retraction `G`
-(`F.comp G = Pseudofunctor.id B`), lifting a specified adjunction along `F` is heterogeneously
-equal to mapping it along `G`. -/
+/-- If a locally fully faithful pseudofunctor {lean}`F` has a strict retraction {lean}`G`
+({lean}`F.comp G = Pseudofunctor.id B`), lifting a specified adjunction along {lean}`F` is
+heterogeneously equal to mapping it along {lean}`G`. -/
 theorem liftAdjunction_heq_mapAdjunction (G : C ⥤ᵖ B) (hFG : F.comp G = Pseudofunctor.id B)
     (adj : F.map f ⊣ F.map g) :
     HEq (F.liftAdjunction h adj) (G.mapAdjunction adj) := by
@@ -118,10 +126,11 @@ end CategoryTheory.Pseudofunctor
 
 namespace CategoryTheory.Pseudofunctor
 
-/-- In a strictly commuting square of pseudofunctors `F₁.comp H = G.comp F₂` whose horizontal
-legs `F₁` and `F₂` are locally fully faithful, given an adjunction `adj₁` in the codomain of
-`F₁`, mapping `F₁.liftAdjunction h₁ adj₁` by `G` agrees with lifting along `F₂` any adjunction
-of the required target type heterogeneously equal to `H.mapAdjunction adj₁`. -/
+/-- In a strictly commuting square of pseudofunctors {lean}`F₁.comp H = G.comp F₂` whose horizontal
+legs {lean}`F₁` and {lean}`F₂` are locally fully faithful, given an adjunction {lean}`adj₁` in the
+codomain of {lean}`F₁`, mapping {lean}`F₁.liftAdjunction h₁ adj₁` by {lean}`G` agrees with lifting
+along {lean}`F₂` any adjunction of the required target type heterogeneously equal to
+{lean}`H.mapAdjunction adj₁`. -/
 theorem mapAdjunction_liftAdjunction_of_comp_eq
     {B₁ : Type u₁} [Bicategory.{w₁, v₁} B₁] {C₁ : Type u₂} [Bicategory.{w₂, v₂} C₁]
     {B₂ : Type u₃} [Bicategory.{w₃, v₃} B₂] {C₂ : Type u₄} [Bicategory.{w₄, v₄} C₂]
@@ -146,9 +155,9 @@ namespace CategoryTheory.StrictPseudofunctor
 
 variable {B : Type u₁} [Bicategory.{w₁, v₁} B] {C : Type u₂} [Bicategory.{w₂, v₂} C]
 
-/-- For a locally fully faithful strict `2`-functor `F` with strict left inverse `G`
-(`F.comp G = StrictPseudofunctor.id B`), lifting a specified adjunction along `F` agrees
-heterogeneously with applying `G.mapAdjunction`. -/
+/-- For a locally fully faithful strict $`2`-functor {lean}`F` with strict left inverse {lean}`G`
+({lean}`F.comp G = StrictPseudofunctor.id B`), lifting a specified adjunction along {lean}`F` agrees
+heterogeneously with applying {lean}`G.mapAdjunction`. -/
 theorem liftAdjunction_heq_mapAdjunction
     (F : StrictPseudofunctor B C) (G : StrictPseudofunctor C B)
     (hF : ∀ a b, (F.mapFunctor a b).FullyFaithful)

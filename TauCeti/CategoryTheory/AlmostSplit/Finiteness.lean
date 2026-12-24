@@ -10,36 +10,40 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Biproducts
 public import TauCeti.CategoryTheory.AlmostSplit.Basic
 import TauCeti.CategoryTheory.IrreducibleMorphism
 import TauCeti.CategoryTheory.Preadditive.Radical.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness from left almost split maps and vanishing chains
 
-Let `T` be a class of objects of a preadditive category with finite biproducts, with local
-endomorphism rings, such that every object of `T` has a left almost split map into a finite
-biproduct of objects of `T`. A nonzero morphism `W ⟶ Y` between objects of `T` that is not an
-isomorphism factors through this map, so a component of the map, followed by some morphism to `Y`,
-is again nonzero after `W`. Iterating produces a chain of non-isomorphisms out of `W` along which
-the composite stays nonzero, with objects taken from a finite collection at each step.
+Let $`T` be a class of objects of a preadditive category with finite biproducts, with local
+endomorphism rings, such that every object of $`T` has a left almost split map into a finite
+biproduct of objects of $`T`. A nonzero morphism $`W \longrightarrow Y` between objects of $`T` that
+is not an isomorphism factors through this map, so a component of the map, followed by some morphism
+to $`Y`, is again nonzero after $`W`. Iterating produces a chain of non-isomorphisms out of $`W`
+along which the composite stays nonzero, with objects taken from a finite collection at each step.
 
-If every composite of `N` non-isomorphisms between objects of `T` vanishes, the process has to stop
-within `N` steps, and it stops only when the morphism to `Y` is an isomorphism. Hence only finitely
-many objects of `T`, up to isomorphism, receive a nonzero morphism from a given finite collection
-(`TauCeti.exists_finite_forall_iso_of_hom_ne_zero`). This is the argument behind the first
-Brauer–Thrall conjecture, where `T` is the class of indecomposable modules of bounded length, the
-vanishing of chains is the Harada–Sai lemma, and the finite collection consists of the
+If every composite of $`N` non-isomorphisms between objects of $`T` vanishes, the process has to
+stop within $`N` steps, and it stops only when the morphism to $`Y` is an isomorphism. Hence only
+finitely many objects of $`T`, up to isomorphism, receive a nonzero morphism from a given finite
+collection ({forward}`TauCeti.exists_finite_forall_iso_of_hom_ne_zero`). This is the argument behind
+the first Brauer–Thrall conjecture, where $`T` is the class of indecomposable modules of bounded
+length, the vanishing of chains is the Harada–Sai lemma, and the finite collection consists of the
 indecomposable summands of the ring.
 
-The same iteration, without the finiteness bookkeeping, shows that the target of a nonzero
-morphism out of an object of `T` is isomorphic to an object of `T`, as soon as morphisms out of
-objects of `T` can be pushed along non-isomorphisms that stay inside `T`
-(`CategoryTheory.ObjectProperty.exists_nonempty_iso_target_of_ne_zero`); dually for the source of
-a nonzero morphism into an object of `T`, with descending chains
-(`CategoryTheory.ObjectProperty.exists_nonempty_iso_source_of_ne_zero`). This is the argument
-behind Auslander's theorem on classes of modules of bounded length closed under irreducible maps.
+The same iteration, without the finiteness bookkeeping, shows that the target of a nonzero morphism
+out of an object of $`T` is isomorphic to an object of $`T`, as soon as morphisms out of objects of
+$`T` can be pushed along non-isomorphisms that stay inside $`T`
+({forward}`CategoryTheory.ObjectProperty.exists_nonempty_iso_target_of_ne_zero`); dually for the
+source of a nonzero morphism into an object of $`T`, with descending chains
+({forward}`CategoryTheory.ObjectProperty.exists_nonempty_iso_source_of_ne_zero`). This is the
+argument behind Auslander's theorem on classes of modules of bounded length closed under irreducible
+maps.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section VI.1.
 -/
 
@@ -57,10 +61,11 @@ section Preadditive
 
 variable [Preadditive C]
 
-/-- Let `i` be a left almost split map into a finite biproduct, and `c ≫ g ≠ 0` with `g` not a split
-monomorphism. Then `g` can be replaced by a component of `i` followed by a morphism out of that
-summand, keeping the composite with `c` nonzero. Such a component of `i` is never a split
-monomorphism, by `TauCeti.isSplitMono_of_isSplitMono_comp`. -/
+/-- Let {lean}`i` be a left almost split map into a finite biproduct, and $`c \gg g \ne 0` with
+{lean}`g` not a split monomorphism. Then {lean}`g` can be replaced by a component of {lean}`i`
+followed by a morphism out of that summand, keeping the composite with {lean}`c` nonzero. Such a
+component of {lean}`i` is never a split monomorphism, by
+{name}`TauCeti.isSplitMono_of_isSplitMono_comp`. -/
 theorem IsLeftAlmostSplit.exists_comp_π_comp_ne_zero {J : Type*} [Finite J] {X Y W : C} {F : J → C}
     [HasBiproduct F] {i : X ⟶ ⨁ F} (hi : IsLeftAlmostSplit i) {c : W ⟶ X} {g : X ⟶ Y}
     (hg : ¬ IsSplitMono g) (hc : c ≫ g ≠ 0) :
@@ -75,10 +80,10 @@ theorem IsLeftAlmostSplit.exists_comp_π_comp_ne_zero {J : Type*} [Finite J] {X 
   simp only [Preadditive.comp_sum]
   exact Finset.sum_eq_zero fun j _ ↦ by simpa using hzero j (biproduct.ι F j ≫ t)
 
-/-- Let `p` be a right almost split map out of a finite biproduct, and `g ≫ c ≠ 0` with `g` not a
-split epimorphism. Then `g` can be replaced by a morphism into a summand followed by the component
-of `p` on that summand, keeping the composite with `c` nonzero. This is the dual of
-`TauCeti.IsLeftAlmostSplit.exists_comp_π_comp_ne_zero`. -/
+/-- Let {lean}`p` be a right almost split map out of a finite biproduct, and $`g \gg c \ne 0` with
+{lean}`g` not a split epimorphism. Then {lean}`g` can be replaced by a morphism into a summand
+followed by the component of {lean}`p` on that summand, keeping the composite with {lean}`c`
+nonzero. This is the dual of {name}`TauCeti.IsLeftAlmostSplit.exists_comp_π_comp_ne_zero`. -/
 theorem IsRightAlmostSplit.exists_ι_comp_comp_ne_zero {J : Type*} [Finite J] {X Y W : C}
     {F : J → C} [HasBiproduct F] {p : ⨁ F ⟶ X} (hp : IsRightAlmostSplit p) {c : X ⟶ W}
     {g : Y ⟶ X} (hg : ¬ IsSplitEpi g) (hc : g ≫ c ≠ 0) :
@@ -97,17 +102,17 @@ end Preadditive
 
 section Chain
 
-/-- The objects reached from `S₀` in `m` steps along the relation `succ`. -/
+/-- The objects reached from {lean}`S₀` in $`m` steps along the relation {lean}`succ`. -/
 private def chainLevel (succ : C → Set C) (S₀ : Set C) : ℕ → Set C
   | 0 => S₀
   | m + 1 => ⋃ X ∈ chainLevel succ S₀ m, succ X
 
-/-- The state of the chain construction in `TauCeti.exists_mem_chainLevel_iso`: an object of `T`
-with a morphism from `W` and a morphism to `Y`. -/
+/-- The state of the chain construction in {forward}`TauCeti.exists_mem_chainLevel_iso`: an object
+of {lean}`T` with a morphism from {lean}`W` and a morphism to {lean}`Y`. -/
 private structure ChainState [HasZeroMorphisms C] (T : ObjectProperty C) (W Y : C) where
   /-- The current object. -/
   obj : C
-  /-- The current object lies in `T`. -/
+  /-- The current object lies in {lean}`T`. -/
   prop : T obj
   /-- The current object is nonzero. -/
   not_isZero : ¬ IsZero obj
@@ -122,9 +127,10 @@ section HasZeroMorphisms
 
 variable [HasZeroMorphisms C]
 
-/-- Starting from a nonzero morphism `f : W ⟶ Y`, keep replacing the morphism to `Y` through the
-steps provided by `hsucc`, as long as it is not an isomorphism. By the vanishing of composites of
-`N` non-isomorphisms, it becomes an isomorphism within `N` steps. -/
+/-- Starting from a nonzero morphism $`f : W \longrightarrow Y`, keep replacing the morphism to
+{lean}`Y` through the steps provided by {lean}`hsucc`, as long as it is not an isomorphism. By the
+vanishing of composites of {lean}`N` non-isomorphisms, it becomes an isomorphism within {lean}`N`
+steps. -/
 private theorem exists_mem_chainLevel_iso {W Y : C} (succ : C → Set C)
     (hsucc : ∀ X, T X → ∀ (c : W ⟶ X) (g : X ⟶ Y), ¬ IsIso g → c ≫ g ≠ 0 →
       ∃ E ∈ succ X, T E ∧ ∃ (ι : X ⟶ E) (t : E ⟶ Y), ¬ IsIso ι ∧ c ≫ ι ≫ t ≠ 0)
@@ -176,13 +182,14 @@ private theorem exists_mem_chainLevel_iso {W Y : C} (succ : C → Set C)
       (hmap.trans ((congrArg ((s 0).fromBase ≫ ·) hvanish).trans comp_zero))
   exact (hinv N le_rfl).2 (by rw [hc, zero_comp])
 
-/-- **A nonzero morphism out of a class ends at a member of the class**, provided morphisms can
-be pushed along non-isomorphisms inside the class and long chains vanish. Let `T` be a class of
-objects such that whenever `c ≫ g ≠ 0` for `c : W ⟶ X` with `X` in `T` and a
-non-isomorphism `g : X ⟶ Y`, there are a non-isomorphism `ι : X ⟶ E` with `E` in `T` and
-`t : E ⟶ Y` with `c ≫ ι ≫ t ≠ 0`. If the composite of the first `N` links of any sequence of
-non-isomorphisms between objects of `T` vanishes, then the target of a nonzero morphism out of a
-member of `T` is isomorphic to a member of `T`. -/
+/-- *A nonzero morphism out of a class ends at a member of the class*, provided morphisms can be
+pushed along non-isomorphisms inside the class and long chains vanish. Let {lean}`T` be a class of
+objects such that whenever $`c \gg g \ne 0` for $`c : W \longrightarrow X` with $`X` in {lean}`T`
+and a non-isomorphism $`g : X \longrightarrow Y`, there are a non-isomorphism
+$`\iota : X \longrightarrow E` with $`E` in {lean}`T` and $`t : E \longrightarrow Y` with
+$`c \gg \iota \gg t \ne 0`. If the composite of the first {lean}`N` links of any sequence of
+non-isomorphisms between objects of {lean}`T` vanishes, then the target of a nonzero morphism out of
+a member of {lean}`T` is isomorphic to a member of {lean}`T`. -/
 theorem _root_.CategoryTheory.ObjectProperty.exists_nonempty_iso_target_of_ne_zero {W Y : C}
     (hstep : ∀ X, T X → ∀ (c : W ⟶ X) (g : X ⟶ Y), ¬ IsIso g → c ≫ g ≠ 0 →
       ∃ E, T E ∧ ∃ (ι : X ⟶ E) (t : E ⟶ Y), ¬ IsIso ι ∧ c ≫ ι ≫ t ≠ 0)
@@ -200,9 +207,9 @@ theorem _root_.CategoryTheory.ObjectProperty.exists_nonempty_iso_target_of_ne_ze
     obtain ⟨_, _, hQ⟩ := Set.mem_iUnion₂.mp hQ
     exact hQ
 
-/-- **A nonzero morphism into a class starts at a member of the class**, the dual of
-`CategoryTheory.ObjectProperty.exists_nonempty_iso_target_of_ne_zero`: morphisms are pulled back
-along non-isomorphisms inside the class, and the chains descend. -/
+/-- *A nonzero morphism into a class starts at a member of the class*, the dual of
+{name}`CategoryTheory.ObjectProperty.exists_nonempty_iso_target_of_ne_zero`: morphisms are pulled
+back along non-isomorphisms inside the class, and the chains descend. -/
 theorem _root_.CategoryTheory.ObjectProperty.exists_nonempty_iso_source_of_ne_zero {W Y : C}
     (hstep : ∀ X, T X → ∀ (c : X ⟶ W) (g : Y ⟶ X), ¬ IsIso g → g ≫ c ≠ 0 →
       ∃ E, T E ∧ ∃ (ι : E ⟶ X) (t : Y ⟶ E), ¬ IsIso ι ∧ t ≫ ι ≫ c ≠ 0)
@@ -226,11 +233,12 @@ end HasZeroMorphisms
 
 variable [Preadditive C] [HasFiniteBiproducts C]
 
-/-- **Finitely many objects are reached by nonzero morphisms.** Let `T` be a class of objects with
-local endomorphism rings, each having a left almost split map into a finite biproduct of objects of
-`T`, and suppose that the composite of the first `N` links of any sequence of non-isomorphisms
-between objects of `T` vanishes. Then the objects of `T` receiving a nonzero morphism from a finite
-collection of objects of `T` lie, up to isomorphism, in a finite collection of objects of `T`. -/
+/-- *Finitely many objects are reached by nonzero morphisms.* Let {lean}`T` be a class of objects
+with local endomorphism rings, each having a left almost split map into a finite biproduct of
+objects of {lean}`T`, and suppose that the composite of the first {lean}`N` links of any sequence of
+non-isomorphisms between objects of {lean}`T` vanishes. Then the objects of {lean}`T` receiving a
+nonzero morphism from a finite collection of objects of {lean}`T` lie, up to isomorphism, in a
+finite collection of objects of {lean}`T`. -/
 theorem exists_finite_forall_iso_of_hom_ne_zero (hlocal : ∀ X, T X → IsLocalRing (End X))
     (hsrc : ∀ X, T X → ∃ (n : ℕ) (F : Fin n → C) (i : X ⟶ ⨁ F),
       (∀ j, T (F j)) ∧ IsLeftAlmostSplit i)

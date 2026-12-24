@@ -10,20 +10,23 @@ public import TauCeti.CategoryTheory.DoubleCategory.Quintet.Bicategory
 public import TauCeti.CategoryTheory.DoubleCategory.Representation.Path.Evaluation
 public import TauCeti.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 
+set_option doc.verso true
+
 /-!
 # The horizontal bicategory of left-adjoint squares
 
-The horizontal generators and globular squares of the left-adjoint double category
-recover the original bicategory. Evaluation strictly preserves the chosen generator
-identities and composites, and hence their whiskering, associators and unitors. It is
-bijective on 2-cells and retains every original arrow, and evaluates the horizontal
-concatenation comparisons `repCompIso` to `Quiver.Path.evalComp`. No strictness of the
-original bicategory is assumed: only the intervening path bicategory is strict.
+The horizontal generators and globular squares of the left-adjoint double category recover the
+original bicategory. Evaluation strictly preserves the chosen generator identities and composites,
+and hence their whiskering, associators and unitors. It is bijective on 2-cells and retains every
+original arrow, and evaluates the horizontal concatenation comparisons
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso` to
+{name}`Quiver.Path.evalComp`. No strictness of the original bicategory is assumed: only the
+intervening path bicategory is strict.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Example 3.10.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Example 3.10.
 * Calle Sönne's strict pseudofunctor constructors in Mathlib.
 -/
 
@@ -227,8 +230,9 @@ theorem generatorInclusion_obj (a : B) : ((generatorInclusion B).obj a).obj = a 
 theorem generatorInclusion_map {a b : B} (f : a ⟶ b) :
     (generatorInclusion B).map f = f := (rfl)
 
-/-- Inserting a `2`-cell of `B` into `GeneratorBicategory` acts by the preimage under
-`fullyFaithfulGeneratorEvaluation` with singleton boundaries. -/
+/-- Inserting a $`2`-cell of {lean}`B` into
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.GeneratorBicategory)}`GeneratorBicategory`
+acts by the preimage under {name}`fullyFaithfulGeneratorEvaluation` with singleton boundaries. -/
 @[simp]
 theorem generatorInclusion_map₂ {a b : B} {f g : a ⟶ b} (α : f ⟶ g) :
     (generatorInclusion B).map₂ α =
@@ -316,8 +320,10 @@ theorem horizontalRepresentation_repIso_inv {B : Type u} [Bicategory.{w, v} B]
 
 variable {B}
 
-/-- Horizontal globular evaluation sends `repCompIso` of arbitrary horizontal paths to
-`Path.evalComp`, flanked by the canonical path-evaluation equalities. -/
+/-- Horizontal globular evaluation sends
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso` of
+arbitrary horizontal paths to {name}`Path.evalComp`, flanked by the canonical path-evaluation
+equalities. -/
 theorem horizontalEvaluation_repCompIso_hom {a b c : B}
     (p : Path a b) (q : Path b c) :
     (horizontalEvaluation B a c).map
@@ -329,7 +335,7 @@ theorem horizontalEvaluation_repCompIso_hom {a b c : B}
           (horizontalRepresentation_rep q).symm) :=
   (horizontalPathEvaluation B).map_repCompIso_hom p q
 
-/-- Isomorphism form of `leftAdjointDoubleCategory.horizontalEvaluation_repCompIso_hom`. -/
+/-- Isomorphism form of {name}`leftAdjointDoubleCategory.horizontalEvaluation_repCompIso_hom`. -/
 theorem horizontalEvaluation_repCompIso {a b c : B}
     (p : Path a b) (q : Path b c) :
     (horizontalEvaluation B a c).mapIso
@@ -342,7 +348,9 @@ theorem horizontalEvaluation_repCompIso {a b c : B}
           (horizontalRepresentation_rep q).symm) :=
   Iso.ext (horizontalEvaluation_repCompIso_hom p q)
 
-/-- Evaluating the inverse horizontal `repCompIso` yields the inverse `Path.evalComp`. -/
+/-- Evaluating the inverse horizontal
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso` yields
+the inverse {name}`Path.evalComp`. -/
 theorem horizontalEvaluation_repCompIso_inv {a b c : B}
     (p : Path a b) (q : Path b c) :
     (horizontalEvaluation B a c).map
@@ -354,8 +362,11 @@ theorem horizontalEvaluation_repCompIso_inv {a b c : B}
         eqToHom (horizontalRepresentation_rep (p.comp q)).symm :=
   (horizontalPathEvaluation B).map_repCompIso_inv p q
 
-/-- Under `cellEquiv`, the forward horizontal `repCompIso` cell evaluates to `Path.evalComp.hom`
-flanked by the evaluation equalities and horizontal globular unitors. -/
+/-- Under {name}`cellEquiv`, the forward horizontal
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso` cell
+evaluates to the {name (full := CategoryTheory.Iso.hom)}`hom` component of
+{name (full := Quiver.Path.evalComp)}`Path.evalComp` flanked by the evaluation equalities and
+horizontal globular unitors. -/
 theorem cellEquiv_horizontalRepresentation_repCompIso_hom {a b c : B}
     (p : Path a b) (q : Path b c) :
     cellEquiv ((horizontalRepresentation B).rep (p.comp q)).toPath
@@ -376,8 +387,11 @@ theorem cellEquiv_horizontalRepresentation_repCompIso_hom {a b c : B}
   erw [horizontalEvaluation_repCompIso_hom] at h
   exact h
 
-/-- Under `cellEquiv`, the inverse horizontal `repCompIso` cell evaluates to `Path.evalComp.inv`
-flanked by the evaluation equalities and horizontal globular unitors. -/
+/-- Under {name}`cellEquiv`, the inverse horizontal
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso` cell
+evaluates to the {name (full := CategoryTheory.Iso.inv)}`inv` component of
+{name (full := Quiver.Path.evalComp)}`Path.evalComp` flanked by the evaluation equalities and
+horizontal globular unitors. -/
 theorem cellEquiv_horizontalRepresentation_repCompIso_inv {a b c : B}
     (p : Path a b) (q : Path b c) :
     cellEquiv (((horizontalRepresentation B).rep p).toPath.eval ≫

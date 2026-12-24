@@ -7,48 +7,57 @@ module
 
 public import Mathlib.CategoryTheory.Filtered.Basic
 public import TauCeti.CategoryTheory.Bicategory.Functor.LocallyDiscrete.PushHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of the 2-colimit of a filtered diagram of categories
 
-Let `J` be a filtered category and let `F` be a pseudofunctor from `J` to `Cat`: a category `F j`
-for each `j`, a functor `F a : F i ⥤ F j` for each `a : i ⟶ j`, and coherent isomorphisms
-`F (a ≫ b) ≅ F a ⋙ F b` and `F (𝟙 i) ≅ 𝟭`. This file constructs the category
-`FilteredTwoColimit F` that models the 2-colimit, with the functors from the stages and their
-comparison isomorphisms. The universal property is not proved in this file.
+Let $`J` be a filtered category and let $`F` be a pseudofunctor from $`J` to
+{name}`CategoryTheory.Cat`: a category $`F(j)` for each $`j`, a functor $`F(a) : F(i) \to F(j)` for
+each $`a : i \longrightarrow j`, and coherent isomorphisms $`F(a \gg b) \cong F(a) \ggg F(b)` and
+$`F (𝟙 i) \cong 𝟭`. This file constructs the category
+{forward}`TauCeti.CategoryTheory.FilteredTwoColimit` of $`F` that models the 2-colimit, with the
+functors from the stages and their comparison isomorphisms. The universal property is not proved in
+this file.
 
-An object is a pair `(i, X)` with `X` in `F i`. A morphism `(i, X) ⟶ (j, Y)` is given by arrows
-`a : i ⟶ k` and `b : j ⟶ k` and a morphism `F a X ⟶ F b Y` in `F k`. Two such data give the same
-morphism when they agree at a later stage.
+An object is a pair $`(i, X)` with $`X` in $`F(i)`. A morphism $`(i, X) \longrightarrow (j, Y)` is
+given by arrows $`a : i \longrightarrow k` and $`b : j \longrightarrow k` and a morphism
+$`F a X \longrightarrow F b Y` in $`F(k)`. Two such data give the same morphism when they agree at a
+later stage.
 
 This is the language of descent to a finite stage, for instance for the finite étale algebras over a
 filtered colimit of rings, where base change is functorial only up to isomorphism.
 
 ## Main definitions
 
-* `TauCeti.CategoryTheory.FilteredTwoColimit`: the category that models the 2-colimit.
-* `TauCeti.CategoryTheory.FilteredTwoColimit.homMk`: the morphism given by a morphism at a stage.
-* `TauCeti.CategoryTheory.FilteredTwoColimit.liftHom`: a function on morphisms, given at the
-  stages.
-* `TauCeti.CategoryTheory.FilteredTwoColimit.ι`: the functor from a stage to the 2-colimit.
-* `TauCeti.CategoryTheory.FilteredTwoColimit.ιCompIso`: the isomorphism `F a ⋙ ι j ≅ ι i` for
-  `a : i ⟶ j`.
+* {forward}`TauCeti.CategoryTheory.FilteredTwoColimit`: the category that models the 2-colimit.
+* {forward}`TauCeti.CategoryTheory.FilteredTwoColimit.homMk`: the morphism given by a morphism at a
+  stage.
+* {forward}`TauCeti.CategoryTheory.FilteredTwoColimit.liftHom`: a function on morphisms, given at
+  the stages.
+* {forward}`TauCeti.CategoryTheory.FilteredTwoColimit.ι`: the functor from a stage to the 2-colimit.
+* {forward}`TauCeti.CategoryTheory.FilteredTwoColimit.ιCompIso`: the isomorphism
+  $`F(a) \ggg \iota(j) \cong \iota(i)` for $`a : i \longrightarrow j`.
 
 ## Main results
 
-* `TauCeti.CategoryTheory.FilteredTwoColimit.exists_homMk`: every morphism comes from a stage.
-* `TauCeti.CategoryTheory.FilteredTwoColimit.homMk_eq_homMk_iff`: two morphisms given at stages are
-  equal exactly when they agree at a later stage.
-* `TauCeti.CategoryTheory.FilteredTwoColimit.ιCompIso_id_hom_app`,
-  `TauCeti.CategoryTheory.FilteredTwoColimit.ιCompIso_comp_hom_app`: the isomorphisms `ιCompIso` are
-  compatible with the coherence isomorphisms of `F`.
-* `TauCeti.CategoryTheory.FilteredTwoColimit.faithful_ι`,
-  `TauCeti.CategoryTheory.FilteredTwoColimit.full_ι`: the functor from a stage is faithful (full) if
-  the transition functors out of that stage are.
+* {forward}`TauCeti.CategoryTheory.FilteredTwoColimit.exists_homMk`: every morphism comes from a
+  stage.
+* {forward}`TauCeti.CategoryTheory.FilteredTwoColimit.homMk_eq_homMk_iff`: two morphisms given at
+  stages are equal exactly when they agree at a later stage.
+* {forward}`TauCeti.CategoryTheory.FilteredTwoColimit.ιCompIso_id_hom_app`,
+  {forward}`TauCeti.CategoryTheory.FilteredTwoColimit.ιCompIso_comp_hom_app`: the isomorphisms
+  {forward (full := TauCeti.CategoryTheory.FilteredTwoColimit.ιCompIso)}`ιCompIso` are compatible
+  with the coherence isomorphisms of $`F`.
+* {forward}`TauCeti.CategoryTheory.FilteredTwoColimit.faithful_ι`,
+  {forward}`TauCeti.CategoryTheory.FilteredTwoColimit.full_ι`: the functor from a stage is faithful
+  (full) if the transition functors out of that stage are.
 
 ## References
 
-* P. Scholze and J. Weinstein, *Berkeley lectures on p-adic geometry*, Annals of Mathematics Studies
+* P. Scholze and J. Weinstein, _Berkeley lectures on p-adic geometry_, Annals of Mathematics Studies
   207, 2020, Lecture 7, Remark 7.4.7.
 -/
 
@@ -63,9 +72,9 @@ open _root_.CategoryTheory Bicategory Pseudofunctor
 variable {J : Type u} [Category.{v} J] {F : LocallyDiscrete J ⥤ᵖ Cat.{v', u'}}
 
 variable (F) in
-/-- The type of objects of the category that models the 2-colimit of a pseudofunctor `F` from a
-filtered category `J` to `Cat`: pairs of a stage `j` and an object of `F j`. The category structure
-is `TauCeti.CategoryTheory.FilteredTwoColimit.instCategory`. -/
+/-- The type of objects of the category that models the 2-colimit of a pseudofunctor {lean}`F` from
+a filtered category {lean}`J` to {name}`Cat`: pairs of a stage $`j` and an object of $`F(j)`. The
+category structure is {forward}`TauCeti.CategoryTheory.FilteredTwoColimit.instCategory`. -/
 structure FilteredTwoColimit where
   /-- The stage at which the object is given. -/
   stage : J
@@ -82,7 +91,8 @@ structure HomRep (X Y : FilteredTwoColimit F) where
   a : X.stage ⟶ k
   /-- The arrow from the stage of the target. -/
   b : Y.stage ⟶ k
-  /-- The morphism at the stage `k`. -/
+  /-- The morphism at the stage
+  {name (full := TauCeti.CategoryTheory.FilteredTwoColimit.HomRep.k)}`k`. -/
   φ : (F.map a.toLoc).toFunctor.obj X.obj ⟶ (F.map b.toLoc).toFunctor.obj Y.obj
 
 namespace HomRep
@@ -115,7 +125,7 @@ lemma Rel.symm {r s : HomRep X Y} : Rel r s → Rel s r :=
 
 variable [IsFilteredOrEmpty J]
 
-/-- Equivalence of representatives is transitive, because `J` is filtered. -/
+/-- Equivalence of representatives is transitive, because {lean}`J` is filtered. -/
 lemma Rel.trans {r s t : HomRep X Y} : Rel r s → Rel s t → Rel r t := by
   rintro ⟨l, c, d, ac, bc, hr, hr', hs, hs', h⟩ ⟨l', c', d', ac', bc', ks, ks', kt, kt', h'⟩
   obtain ⟨m, e, e', w⟩ := IsFiltered.span d c'
@@ -345,8 +355,8 @@ theorem hom_induction_on {P : (X ⟶ Y) → Prop} (f : X ⟶ Y)
   obtain ⟨k, a, b, φ, rfl⟩ := exists_homMk f
   exact h a b φ
 
-/-- A function on the morphisms `X ⟶ Y` of the 2-colimit, given by a function on the morphisms at
-the stages that does not change under transport to a later stage. -/
+/-- A function on the morphisms $`X \longrightarrow Y` of the 2-colimit, given by a function on the
+morphisms at the stages that does not change under transport to a later stage. -/
 def liftHom {α : Sort*}
     (g : ∀ ⦃k : J⦄ (a : X.stage ⟶ k) (b : Y.stage ⟶ k),
       ((F.map a.toLoc).toFunctor.obj X.obj ⟶ (F.map b.toLoc).toFunctor.obj Y.obj) → α)
@@ -358,7 +368,7 @@ def liftHom {α : Sort*}
     rintro r s ⟨l, c, d, ac, bc, hr, hr', hs, hs', h⟩
     rw [← hg r.a r.b r.φ c ac bc hr hr', h, hg])
 
-/-- The value of `TauCeti.CategoryTheory.FilteredTwoColimit.liftHom` on a morphism given at a
+/-- The value of {name}`TauCeti.CategoryTheory.FilteredTwoColimit.liftHom` on a morphism given at a
 stage. -/
 @[simp]
 theorem liftHom_homMk {α : Sort*}
@@ -397,14 +407,14 @@ def isoMk (a : X.stage ⟶ k) (b : Y.stage ⟶ k)
   hom := homMk a b e.hom
   inv := homMk b a e.inv
 
-/-- The forward morphism of `isoMk`. -/
+/-- The forward morphism of {name}`isoMk`. -/
 @[simp]
 theorem isoMk_hom (a : X.stage ⟶ k) (b : Y.stage ⟶ k)
     (e : (F.map a.toLoc).toFunctor.obj X.obj ≅ (F.map b.toLoc).toFunctor.obj Y.obj) :
     (isoMk a b e).hom = homMk a b e.hom :=
   (rfl)
 
-/-- The inverse morphism of `isoMk`. -/
+/-- The inverse morphism of {name}`isoMk`. -/
 @[simp]
 theorem isoMk_inv (a : X.stage ⟶ k) (b : Y.stage ⟶ k)
     (e : (F.map a.toLoc).toFunctor.obj X.obj ≅ (F.map b.toLoc).toFunctor.obj Y.obj) :
@@ -412,8 +422,8 @@ theorem isoMk_inv (a : X.stage ⟶ k) (b : Y.stage ⟶ k)
   (rfl)
 
 variable (F) in
-/-- The functor from the stage `j` to the 2-colimit. It is exposed because the types of the
-morphisms out of `(ι F j).obj X` mention the stage and the object of `(ι F j).obj X`. -/
+/-- The functor from the stage {lean}`j` to the 2-colimit. It is exposed because the types of the
+morphisms out of $`\iota(F, j)(X)` mention the stage and the object of $`\iota(F, j)(X)`. -/
 @[expose, implicit_reducible, simps obj_stage obj_obj]
 def ι (j : J) : F.obj (.mk j) ⥤ FilteredTwoColimit F where
   obj X := ⟨j, X⟩
@@ -423,14 +433,14 @@ def ι (j : J) : F.obj (.mk j) ⥤ FilteredTwoColimit F where
 
 variable {i j : J}
 
-/-- The image of a morphism of `F j` is given by its image at any later stage. -/
+/-- The image of a morphism of $`F(j)` is given by its image at any later stage. -/
 theorem ι_map_eq_homMk {X Y : F.obj (.mk j)} (f : X ⟶ Y) (a : j ⟶ k) :
     (ι F j).map f = homMk (X := (ι F j).obj X) (Y := (ι F j).obj Y) a a
       ((F.map a.toLoc).toFunctor.map f) := by
   rw [← pushHom_map f a a (Category.id_comp a)]
   exact (homMk_pushHom (X := ⟨j, X⟩) (Y := ⟨j, Y⟩) _ a a a _ _).symm
 
-/-- Two morphisms of `F j` have the same image exactly when they agree at a later stage. -/
+/-- Two morphisms of $`F(j)` have the same image exactly when they agree at a later stage. -/
 theorem ι_map_eq_ι_map_iff {X Y : F.obj (.mk j)} {f g : X ⟶ Y} :
     (ι F j).map f = (ι F j).map g ↔
       ∃ (k : J) (a : j ⟶ k),
@@ -443,16 +453,16 @@ theorem ι_map_eq_ι_map_iff {X Y : F.obj (.mk j)} {f g : X ⟶ Y} :
   · rintro ⟨k, a, h⟩
     rw [ι_map_eq_homMk f a, ι_map_eq_homMk g a, h]
 
-/-- If the transition functors out of the stage `j` are faithful, so is the functor from `F j` to
-the 2-colimit. -/
+/-- If the transition functors out of the stage {lean}`j` are faithful, so is the functor from
+$`F(j)` to the 2-colimit. -/
 theorem faithful_ι (h : ∀ ⦃k : J⦄ (a : j ⟶ k), (F.map a.toLoc).toFunctor.Faithful) :
     (ι F j).Faithful where
   map_injective hfg := by
     obtain ⟨k, a, ha⟩ := ι_map_eq_ι_map_iff.1 hfg
     exact (h a).map_injective ha
 
-/-- If the transition functors out of the stage `j` are full, so is the functor from `F j` to the
-2-colimit. -/
+/-- If the transition functors out of the stage {lean}`j` are full, so is the functor from $`F(j)`
+to the 2-colimit. -/
 theorem full_ι (h : ∀ ⦃k : J⦄ (a : j ⟶ k), (F.map a.toLoc).toFunctor.Full) :
     (ι F j).Full where
   map_surjective {X Y} f := by
@@ -474,21 +484,23 @@ noncomputable def ιCompIso (a : i ⟶ j) : (F.map a.toLoc).toFunctor ⋙ ι F j
       exact congrArg (homMk (X := ⟨j, (F.map a.toLoc).toFunctor.obj X⟩) (Y := ⟨i, Y⟩) (𝟙 j) a)
         (F.compIso_inv_naturality a (𝟙 j) a (Category.comp_id a) f))
 
-/-- The component of `ιCompIso a` at `X`, given at the stage `j`. -/
+/-- The component of {lean}`ιCompIso a` at {lean}`X`, given at the stage {lean}`j`. -/
 theorem ιCompIso_hom_app (a : i ⟶ j) (X : F.obj (.mk i)) :
     (ιCompIso a).hom.app X =
       homMk (X := ⟨j, (F.map a.toLoc).toFunctor.obj X⟩) (Y := ⟨i, X⟩) (𝟙 j) a
         (F.compIso a (𝟙 j) a (Category.comp_id a) X).inv :=
   (rfl)
 
-/-- The component of the inverse of `ιCompIso a` at `X`, given at the stage `j`. -/
+/-- The component of the inverse of {lean}`ιCompIso a` at {lean}`X`, given at the stage {lean}`j`.
+-/
 theorem ιCompIso_inv_app (a : i ⟶ j) (X : F.obj (.mk i)) :
     (ιCompIso a).inv.app X =
       homMk (X := ⟨i, X⟩) (Y := ⟨j, (F.map a.toLoc).toFunctor.obj X⟩) a (𝟙 j)
         (F.compIso a (𝟙 j) a (Category.comp_id a) X).hom :=
   (rfl)
 
-/-- The component of `ιCompIso a` at `X`, given at any stage `k` after `j`. -/
+/-- The component of {lean}`ιCompIso a` at {lean}`X`, given at any stage {lean}`k` after {lean}`j`.
+-/
 theorem ιCompIso_hom_app_eq_homMk (a : i ⟶ j) (b : j ⟶ k) (ab : i ⟶ k) (h : a ≫ b = ab)
     (X : F.obj (.mk i)) :
     (ιCompIso a).hom.app X =
@@ -501,13 +513,15 @@ theorem ιCompIso_hom_app_eq_homMk (a : i ⟶ j) (b : j ⟶ k) (ab : i ⟶ k) (h
   rw [pushHom_eq, F.map_compIso_inv_comp_compIso_inv a (𝟙 j) b a b ab (Category.comp_id a)
     (Category.id_comp b) h h, Iso.hom_inv_id_assoc]
 
-/-- The isomorphism for an identity is given by the coherence isomorphism `F (𝟙 i) ≅ 𝟭` of `F`. -/
+/-- The isomorphism for an identity is given by the coherence isomorphism $`F (𝟙 i) \cong 𝟭` of
+{lean}`F`. -/
 theorem ιCompIso_id_hom_app (X : F.obj (.mk i)) :
     (ιCompIso (𝟙 i)).hom.app X = (ι F i).map (F.idIso X).hom := by
   rw [ιCompIso_hom_app, compIso_id_comp_inv, ι_map_eq_homMk _ (𝟙 i)]
 
-/-- The isomorphism for a composite `a ≫ b` is the composite of the isomorphisms for `b` and for
-`a`, up to the coherence isomorphism `F (a ≫ b) ≅ F a ⋙ F b` of `F`. -/
+/-- The isomorphism for a composite $`a \gg b` is the composite of the isomorphisms for {lean}`b`
+and for {lean}`a`, up to the coherence isomorphism $`F(a \gg b) \cong F(a) \ggg F(b)` of {lean}`F`.
+-/
 theorem ιCompIso_comp_hom_app (a : i ⟶ j) (b : j ⟶ k) (ab : i ⟶ k) (h : a ≫ b = ab)
     (X : F.obj (.mk i)) :
     (ιCompIso ab).hom.app X =
@@ -544,8 +558,8 @@ theorem exists_homMk_comp (f : X ⟶ Y) (g : Y ⟶ Z) :
   exact ⟨m, a ≫ d, b ≫ d, c ≫ e, pushHom φ d _ _ rfl rfl, pushHom ψ e _ _ h.symm rfl,
     homMk_pushHom φ d _ _ rfl rfl, homMk_pushHom ψ e _ _ h.symm rfl⟩
 
-/-- A morphism given by `φ` at a stage is the image of `φ`, composed with the isomorphisms between
-the objects and their images at that stage. -/
+/-- A morphism given by {lean}`φ` at a stage is the image of {lean}`φ`, composed with the
+isomorphisms between the objects and their images at that stage. -/
 theorem homMk_eq_ιCompIso_comp (a : X.stage ⟶ k) (b : Y.stage ⟶ k)
     (φ : (F.map a.toLoc).toFunctor.obj X.obj ⟶ (F.map b.toLoc).toFunctor.obj Y.obj) :
     homMk a b φ =

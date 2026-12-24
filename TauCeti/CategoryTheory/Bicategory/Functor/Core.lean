@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Bicategory.LocallyGroupoid
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Cat
 
+set_option doc.verso true
+
 /-!
 # The fibrewise core of a pseudofunctor
 
@@ -40,9 +42,10 @@ universe u v w u' v'
 
 variable {B : Type u} [Bicategory.{w, v} B] [IsLocallyGroupoid B] (F : B ⥤ᵖ Cat.{v', u'})
 
-/-- The pseudofunctor retaining the objects and isomorphisms in each fibre.
-Its fibre over `X` is `Core (F.obj X)`. Its action on a 1-cell `f` is
-`(F.map f).toFunctor.core`. -/
+/-- The pseudofunctor retaining the objects and isomorphisms in each fibre. Its fibre over $`X` is
+{name (full := CategoryTheory.Core)}`Core` of {lean}`F.obj` at $`X`. Its action on a 1-cell $`f` is
+{name (full := CategoryTheory.Functor.core)}`core` of the functor
+{name (full := CategoryTheory.Cat.Hom.toFunctor)}`toFunctor` underlying {lean}`F.map` at $`f`. -/
 @[expose, implicit_reducible]
 noncomputable def core : B ⥤ᵖ Cat.{v', u'} :=
   { (Pith.pseudofunctorToPith F).comp TauCeti.CategoryTheory.Cat.corePseudofunctor with

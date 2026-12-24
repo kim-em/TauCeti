@@ -6,19 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Comma.Over.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms under an object in opposite-valued functors
 
-An opposite-valued functor `D : I ⥤ Cᵒᵖ` reverses the compatibility triangle of a morphism
-under an object. This is the compatibility needed to pull morphisms back along the right side of
-the square when diagrams on `Under i` are reindexed along
-`(Over.opEquivOpUnder i).symm.rightOp : Under i ≌ (Over (op i))ᵒᵖ`.
+An opposite-valued functor $`D \colon I \to C^{\mathrm{op}}` reverses the compatibility triangle of
+a morphism under an object. This is the compatibility needed to pull morphisms back along the right
+side of the square when diagrams on {name (full := CategoryTheory.Under)}`Under` $`i` are reindexed
+along the equivalence $`\mathrm{Under}(i) \simeq \mathrm{Over}(i^{\mathrm{op}})^{\mathrm{op}}`, the
+{name (full := CategoryTheory.Equivalence.rightOp)}`rightOp` of the inverse of
+{name (full := CategoryTheory.Over.opEquivOpUnder)}`Over.opEquivOpUnder` $`i`.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.map_under_w_unop`: the compatibility of a morphism under an object,
-  after an opposite-valued functor and `unop`.
+* {forward}`CategoryTheory.Functor.map_under_w_unop`: the compatibility of a morphism under an
+  object, after an opposite-valued functor and {name (full := Opposite.unop)}`unop`.
 -/
 
 @[expose] public section

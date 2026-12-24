@@ -7,38 +7,46 @@ module
 
 public import TauCeti.CategoryTheory.Bicategory.Span.Framed
 public import Mathlib.CategoryTheory.Bicategory.Adjunction.Mate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Companion and conjoint spans, adjunctions, and Beck–Chevalley squares
 
-This file develops companion spans `ofHom f` (`a ← a → b`), conjoint spans `ofHomRev f`
-(`b ← a → a`), their framed unit/counit identities, the bicategorical adjunction
-`ofHom f ⊣ ofHomRev f` in `SpanBicat C Wₗ Wᵣ`, and the complete classification of all adjunctions
-in `SpanBicat C Wₗ Wᵣ`: every adjunction `L ⊣ R` is isomorphic to `ofHom f ⊣ ofHomRev f` for a
-morphism `f` (under `RespectsIso`). It also proves that the Beck–Chevalley comparison cell
-for a commutative square is an isomorphism iff the square is a pullback.
+This file develops companion spans {forward}`CategoryTheory.Span.ofHom` $`f`
+($`a \leftarrow a \to b`), conjoint spans {forward}`CategoryTheory.Span.ofHomRev` $`f`
+($`b \leftarrow a \to a`), their framed unit/counit identities, the bicategorical adjunction
+{forward}`CategoryTheory.Span.ofHom` $`f` $`\dashv` {forward}`CategoryTheory.Span.ofHomRev` $`f` in
+$`\operatorname{SpanBicat}(C, W_l, W_r)`, and the complete classification of all adjunctions in
+$`\operatorname{SpanBicat}(C, W_l, W_r)`: every adjunction $`L \dashv R` is isomorphic to
+{forward}`CategoryTheory.Span.ofHom` $`f` $`\dashv` {forward}`CategoryTheory.Span.ofHomRev` $`f` for
+a morphism $`f` (under {name}`CategoryTheory.MorphismProperty.RespectsIso`). It also proves that the
+Beck–Chevalley comparison cell for a commutative square is an isomorphism iff the square is a
+pullback.
 
 ## Main declarations
 
-* `CategoryTheory.Span.ofHom`, `CategoryTheory.Span.ofHomRev`: companion and conjoint spans of a
-  morphism `f : a ⟶ b`.
-* `CategoryTheory.Span.SpanBicat.ofHomCompIso`,
-  `CategoryTheory.Span.SpanBicat.ofHomRevCompIso`: composition laws for companion and conjoint
-  spans.
-* `CategoryTheory.Span.SpanBicat.ofHomAdjunction`: the bicategorical adjunction
-  `ofHom f ⊣ ofHomRev f`.
-* `CategoryTheory.Span.SpanBicat.nonempty_adjunction_iff`,
-  `CategoryTheory.Span.SpanBicat.nonempty_adjunction_top_iff`: every adjunction in `SpanBicat` is
-  isomorphic to `ofHom f ⊣ ofHomRev f`.
-* `CategoryTheory.Span.SpanBicat.commSqComparison`,
-  `CategoryTheory.Span.SpanBicat.isIso_commSqComparison_iff_isPullback`,
-  `CategoryTheory.Span.SpanBicat.mateEquiv_commSqCompIso`: the Beck–Chevalley comparison cell of a
-  commutative square is the mate of the square isomorphism and is invertible iff the square is a
-  pullback.
+* {forward}`CategoryTheory.Span.ofHom`, {forward}`CategoryTheory.Span.ofHomRev`: companion and
+  conjoint spans of a morphism $`f : a \longrightarrow b`.
+* {forward}`CategoryTheory.Span.SpanBicat.ofHomCompIso`,
+  {forward}`CategoryTheory.Span.SpanBicat.ofHomRevCompIso`: composition laws for companion and
+  conjoint spans.
+* {forward}`CategoryTheory.Span.SpanBicat.ofHomAdjunction`: the bicategorical adjunction
+  {forward}`CategoryTheory.Span.ofHom` $`f` $`\dashv` {forward}`CategoryTheory.Span.ofHomRev` $`f`.
+* {forward}`CategoryTheory.Span.SpanBicat.nonempty_adjunction_iff`,
+  {forward}`CategoryTheory.Span.SpanBicat.nonempty_adjunction_top_iff`: every adjunction in
+  {forward_lean (ns := CategoryTheory.Span.SpanBicat)}`SpanBicat` is isomorphic to
+  {forward}`CategoryTheory.Span.ofHom` $`f` $`\dashv` {forward}`CategoryTheory.Span.ofHomRev` $`f`.
+* {forward}`CategoryTheory.Span.SpanBicat.commSqComparison`,
+  {forward}`CategoryTheory.Span.SpanBicat.isIso_commSqComparison_iff_isPullback`,
+  {forward}`CategoryTheory.Span.SpanBicat.mateEquiv_commSqCompIso`: the Beck–Chevalley comparison
+  cell of a commutative square is the mate of the square isomorphism and is invertible iff the
+  square is a pullback.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of
   Categories 20 (2008), no. 18, 650–738, [arXiv:0706.1286v2](https://arxiv.org/abs/0706.1286v2),
   Examples 2.4, 4.15, 5.6(ii), 6.4, 6.20 (Example 2.3 in the published version).
 -/
@@ -53,7 +61,8 @@ variable {C : Type*} [Category* C] {Wₗ Wᵣ : MorphismProperty C}
 
 section OfHom
 
-/-- The companion span `a ← a → b` of a morphism `f : a ⟶ b`, with legs `𝟙 a` and `f`. -/
+/-- The companion span $`a \leftarrow a \to b` of a morphism $`f : a \longrightarrow b`, with legs
+{lean}`𝟙 a` and {lean}`f`. -/
 @[expose, implicit_reducible, simps (attr := grind =)]
 def ofHom [Wₗ.ContainsIdentities] {a b : C} (f : a ⟶ b) (hf : Wᵣ f := by trivial) :
     Span Wₗ Wᵣ a b where
@@ -63,7 +72,8 @@ def ofHom [Wₗ.ContainsIdentities] {a b : C} (f : a ⟶ b) (hf : Wᵣ f := by t
   wl := MorphismProperty.ContainsIdentities.id_mem _
   wr := hf
 
-/-- The conjoint span `b ← a → a` of a morphism `f : a ⟶ b`, with legs `f` and `𝟙 a`. -/
+/-- The conjoint span $`b \leftarrow a \to a` of a morphism $`f : a \longrightarrow b`, with legs
+{lean}`f` and {lean}`𝟙 a`. -/
 @[expose, implicit_reducible, simps (attr := grind =)]
 def ofHomRev [Wᵣ.ContainsIdentities] {a b : C} (f : a ⟶ b) (hf : Wₗ f := by trivial) :
     Span Wₗ Wᵣ b a where
@@ -111,13 +121,15 @@ section CompanionConjoint
 
 variable [Wₗ.ContainsIdentities] [Wᵣ.ContainsIdentities]
 
-/-- The companion unit framed cell `Span.id a ⟶ ofHom f` with frames `(𝟙 a, f)`. -/
+/-- The companion unit framed cell from {name (full := CategoryTheory.Span.id)}`Span.id` $`a` to
+{name (full := CategoryTheory.Span.ofHom)}`ofHom` $`f` with frames {lean}`(𝟙 a, f)`. -/
 @[expose, simps]
 def ofHomUnit {a b : C} (f : a ⟶ b) (hf : Wᵣ f := by trivial) :
     FramedHom (Span.id (Wₗ := Wₗ) (Wᵣ := Wᵣ) a) (ofHom f hf) (𝟙 a) f where
   hom := 𝟙 a
 
-/-- The companion counit framed cell `ofHom f ⟶ Span.id b` with frames `(f, 𝟙 b)`. -/
+/-- The companion counit framed cell from {name (full := CategoryTheory.Span.ofHom)}`ofHom` $`f` to
+{name (full := CategoryTheory.Span.id)}`Span.id` $`b` with frames {lean}`(f, 𝟙 b)`. -/
 @[expose, simps]
 def ofHomCounit {a b : C} (f : a ⟶ b) (hf : Wᵣ f := by trivial) :
     FramedHom (ofHom (Wₗ := Wₗ) f hf) (Span.id (Wₗ := Wₗ) (Wᵣ := Wᵣ) b) f (𝟙 b) where
@@ -128,13 +140,15 @@ lemma ofHomUnit_vcomp_ofHomCounit {a b : C} (f : a ⟶ b) (hf : Wᵣ f := by tri
       unitCell f := by
   ext; simp
 
-/-- The conjoint unit framed cell `Span.id a ⟶ ofHomRev f` with frames `(f, 𝟙 a)`. -/
+/-- The conjoint unit framed cell from {name (full := CategoryTheory.Span.id)}`Span.id` $`a` to
+{name (full := CategoryTheory.Span.ofHomRev)}`ofHomRev` $`f` with frames {lean}`(f, 𝟙 a)`. -/
 @[expose, simps]
 def ofHomRevUnit {a b : C} (f : a ⟶ b) (hf : Wₗ f := by trivial) :
     FramedHom (Span.id (Wₗ := Wₗ) (Wᵣ := Wᵣ) a) (ofHomRev f hf) f (𝟙 a) where
   hom := 𝟙 a
 
-/-- The conjoint counit framed cell `ofHomRev f ⟶ Span.id b` with frames `(𝟙 b, f)`. -/
+/-- The conjoint counit framed cell from {name (full := CategoryTheory.Span.ofHomRev)}`ofHomRev`
+$`f` to {name (full := CategoryTheory.Span.id)}`Span.id` $`b` with frames {lean}`(𝟙 b, f)`. -/
 @[expose, simps]
 def ofHomRevCounit {a b : C} (f : a ⟶ b) (hf : Wₗ f := by trivial) :
     FramedHom (ofHomRev (Wᵣ := Wᵣ) f hf) (Span.id (Wₗ := Wₗ) (Wᵣ := Wᵣ) b) (𝟙 b) f where
@@ -222,12 +236,14 @@ variable [Wₗ.ContainsIdentities] [Wᵣ.ContainsIdentities] [Wₗ.HasPullbacksA
   [Wₗ.IsStableUnderBaseChangeAgainst Wᵣ] [Wᵣ.IsStableUnderBaseChangeAgainst Wₗ]
   [Wₗ.IsStableUnderComposition] [Wᵣ.IsStableUnderComposition]
 
-/-- Companion span of a morphism `f : X.of ⟶ Y.of` viewed as a 1-morphism in `SpanBicat`. -/
+/-- Companion span of a morphism {lean}`f : X.of ⟶ Y.of` viewed as a 1-morphism in
+{name}`SpanBicat`. -/
 abbrev ofHom {X Y : SpanBicat C Wₗ Wᵣ} (f : X.of ⟶ Y.of) (hf : Wᵣ f := by trivial) :
     X ⟶ Y :=
   Span.ofHom f hf
 
-/-- Conjoint span of a morphism `f : X.of ⟶ Y.of` viewed as a 1-morphism in `SpanBicat`. -/
+/-- Conjoint span of a morphism {lean}`f : X.of ⟶ Y.of` viewed as a 1-morphism in {name}`SpanBicat`.
+-/
 abbrev ofHomRev {X Y : SpanBicat C Wₗ Wᵣ} (f : X.of ⟶ Y.of) (hf : Wₗ f := by trivial) :
     Y ⟶ X :=
   Span.ofHomRev f hf
@@ -239,7 +255,8 @@ lemma πₗ_ofHomRev_comp {X Y Z : SpanBicat C Wₗ Wᵣ} (f : Y.of ⟶ X.of)
     πₗ (ofHomRev (Wᵣ := Wᵣ) f hf) S = πᵣ (ofHomRev (Wᵣ := Wᵣ) f hf) S ≫ S.l := by
   simpa using comp_comm (ofHomRev (Wᵣ := Wᵣ) f hf) S
 
-/-- Composition of companion spans: `ofHom f ≫ ofHom g ≅ ofHom (f ≫ g)`. -/
+/-- Composition of companion spans:
+{lean}`ofHom f hf ≫ ofHom g hg ≅ ofHom (f ≫ g) (Wᵣ.comp_mem _ _ hf hg)`. -/
 noncomputable def ofHomCompIso {X Y Z : SpanBicat C Wₗ Wᵣ} (f : X.of ⟶ Y.of) (g : Y.of ⟶ Z.of)
     (hf : Wᵣ f := by trivial) (hg : Wᵣ g := by trivial) :
     ofHom (Wₗ := Wₗ) (Wᵣ := Wᵣ) f hf ≫ ofHom (Wₗ := Wₗ) (Wᵣ := Wᵣ) g hg ≅
@@ -269,7 +286,8 @@ lemma ofHomCompIso_inv_hom {X Y Z : SpanBicat C Wₗ Wᵣ} (f : X.of ⟶ Y.of) (
         (S₂ := ofHom (Wₗ := Wₗ) (Wᵣ := Wᵣ) g hg) (𝟙 X.of) f (by simp) :=
   (rfl)
 
-/-- Composition of conjoint spans: `ofHomRev g ≫ ofHomRev f ≅ ofHomRev (f ≫ g)`. -/
+/-- Composition of conjoint spans:
+{lean}`ofHomRev g hg ≫ ofHomRev f hf ≅ ofHomRev (f ≫ g) (Wₗ.comp_mem _ _ hf hg)`. -/
 noncomputable def ofHomRevCompIso {X Y Z : SpanBicat C Wₗ Wᵣ} (f : X.of ⟶ Y.of) (g : Y.of ⟶ Z.of)
     (hf : Wₗ f := by trivial) (hg : Wₗ g := by trivial) :
     ofHomRev (Wₗ := Wₗ) (Wᵣ := Wᵣ) g hg ≫ ofHomRev (Wₗ := Wₗ) (Wᵣ := Wᵣ) f hf ≅
@@ -296,8 +314,8 @@ lemma ofHomRevCompIso_inv_hom {X Y Z : SpanBicat C Wₗ Wᵣ} (f : X.of ⟶ Y.of
         (S₂ := ofHomRev (Wₗ := Wₗ) (Wᵣ := Wᵣ) f hf) f (𝟙 X.of) (by simp) :=
   (rfl)
 
-/-- Extending a span `S` by postcomposing its legs agrees up to isomorphism with composing with
-`ofHomRev f` on the left and `ofHom g` on the right. -/
+/-- Extending a span {lean}`S` by postcomposing its legs agrees up to isomorphism with composing
+with {lean}`ofHomRev f` on the left and {lean}`ofHom g` on the right. -/
 noncomputable def postcompIso {X Y Z W : SpanBicat C Wₗ Wᵣ}
     (f : X.of ⟶ Z.of) (S : X ⟶ Y) (g : Y.of ⟶ W.of)
     (hf : Wₗ f := by trivial) (hg : Wᵣ g := by trivial) :
@@ -342,8 +360,8 @@ lemma postcompIso_inv_hom {X Y Z W : SpanBicat C Wₗ Wᵣ}
           S.l (𝟙 S.apex) (by simp)) S.r (by simp) :=
   (rfl)
 
-/-- Construct a bicategorical adjunction `L ⊣ R` from isomorphisms `L ≅ ofHom f` and
-`R ≅ ofHomRev f`. -/
+/-- Construct a bicategorical adjunction {lean}`L ⊣ R` from isomorphisms {lean}`L ≅ ofHom f` and
+{lean}`R ≅ ofHomRev f`. -/
 noncomputable def adjunctionOfIso {X Y : SpanBicat C Wₗ Wᵣ} {L : X ⟶ Y} {R : Y ⟶ X}
     {f : X.of ⟶ Y.of} {hᵣ : Wᵣ f} {hₗ : Wₗ f}
     (eL : L ≅ ofHom (Wₗ := Wₗ) (Wᵣ := Wᵣ) f hᵣ)
@@ -400,8 +418,8 @@ lemma adjunctionOfIso_counit_hom {X Y : SpanBicat C Wₗ Wᵣ} {L : X ⟶ Y} {R 
     (adjunctionOfIso eL eR).counit.hom = πₗ R L ≫ R.l :=
   (rfl)
 
-/-- Every companion span `ofHom f` is left adjoint to the conjoint span `ofHomRev f` in
-`SpanBicat`. -/
+/-- Every companion span {lean}`ofHom f` is left adjoint to the conjoint span {lean}`ofHomRev f` in
+{name}`SpanBicat`. -/
 noncomputable def ofHomAdjunction {X Y : SpanBicat C Wₗ Wᵣ} (f : X.of ⟶ Y.of)
     (hᵣ : Wᵣ f := by trivial) (hₗ : Wₗ f := by trivial) :
     Bicategory.Adjunction (ofHom (Wₗ := Wₗ) (Wᵣ := Wᵣ) f hᵣ)
@@ -433,8 +451,8 @@ section AdjunctionClassification
 
 variable {X Y : SpanBicat C Wₗ Wᵣ} {L : X ⟶ Y} {R : Y ⟶ X}
 
-/-- For any adjunction `L ⊣ R` in `SpanBicat`, the left leg of `L` has retraction
-`adj.unit.hom ≫ πₗ L R`. -/
+/-- For any adjunction {lean}`L ⊣ R` in {name}`SpanBicat`, the left leg of {lean}`L` has retraction
+{lean}`adj.unit.hom ≫ πₗ L R`. -/
 @[reassoc]
 lemma left_l_comp_unit_πₗ (adj : Bicategory.Adjunction L R) :
     L.l ≫ adj.unit.hom ≫ πₗ L R = 𝟙 L.apex := by
@@ -444,8 +462,8 @@ lemma left_l_comp_unit_πₗ (adj : Bicategory.Adjunction L R) :
   simp at h
   simpa [← Category.assoc] using h
 
-/-- For any adjunction `L ⊣ R` in `SpanBicat`, `adj.unit.hom ≫ πₗ L R` is a section of
-`L.l`. -/
+/-- For any adjunction {lean}`L ⊣ R` in {name}`SpanBicat`, {lean}`adj.unit.hom ≫ πₗ L R` is a
+section of {lean}`L.l`. -/
 lemma unit_πₗ_comp_left_l (adj : Bicategory.Adjunction L R) :
     (adj.unit.hom ≫ πₗ L R) ≫ L.l = 𝟙 X.of := by
   simpa using adj.unit.hom_l
@@ -454,8 +472,8 @@ lemma unit_πₗ_comp_left_l (adj : Bicategory.Adjunction L R) :
 lemma isIso_left_l (adj : Bicategory.Adjunction L R) : IsIso L.l :=
   ⟨adj.unit.hom ≫ πₗ L R, left_l_comp_unit_πₗ adj, unit_πₗ_comp_left_l adj⟩
 
-/-- For any adjunction `L ⊣ R` in `SpanBicat`, the right leg of `R` has retraction
-`adj.unit.hom ≫ πᵣ L R`. -/
+/-- For any adjunction {lean}`L ⊣ R` in {name}`SpanBicat`, the right leg of {lean}`R` has retraction
+{lean}`adj.unit.hom ≫ πᵣ L R`. -/
 @[reassoc]
 lemma right_r_comp_unit_πᵣ (adj : Bicategory.Adjunction L R) :
     R.r ≫ adj.unit.hom ≫ πᵣ L R = 𝟙 R.apex := by
@@ -465,8 +483,8 @@ lemma right_r_comp_unit_πᵣ (adj : Bicategory.Adjunction L R) :
   simp at h
   simpa [← Category.assoc] using h
 
-/-- For any adjunction `L ⊣ R` in `SpanBicat`, `adj.unit.hom ≫ πᵣ L R` is a section of
-`R.r`. -/
+/-- For any adjunction {lean}`L ⊣ R` in {name}`SpanBicat`, {lean}`adj.unit.hom ≫ πᵣ L R` is a
+section of {lean}`R.r`. -/
 lemma unit_πᵣ_comp_right_r (adj : Bicategory.Adjunction L R) :
     (adj.unit.hom ≫ πᵣ L R) ≫ R.r = 𝟙 X.of := by
   simpa using adj.unit.hom_r
@@ -475,7 +493,8 @@ lemma unit_πᵣ_comp_right_r (adj : Bicategory.Adjunction L R) :
 lemma isIso_right_r (adj : Bicategory.Adjunction L R) : IsIso R.r :=
   ⟨adj.unit.hom ≫ πᵣ L R, right_r_comp_unit_πᵣ adj, unit_πᵣ_comp_right_r adj⟩
 
-/-- The underlying morphism `X.of ⟶ Y.of` extracted from an adjunction `L ⊣ R` in `SpanBicat`. -/
+/-- The underlying morphism {lean}`X.of ⟶ Y.of` extracted from an adjunction {lean}`L ⊣ R` in
+{name}`SpanBicat`. -/
 noncomputable def adjToHom (adj : Bicategory.Adjunction L R) : X.of ⟶ Y.of :=
   adj.unit.hom ≫ πₗ L R ≫ L.r
 
@@ -514,7 +533,7 @@ lemma adjToHom_mem_left (adj : Bicategory.Adjunction L R) : Wₗ (adjToHom adj) 
   rw [← Wₗ.cancel_left_of_respectsIso R.r (adjToHom adj), right_r_comp_adjToHom adj]
   exact R.wl
 
-/-- The canonical isomorphism `L ≅ ofHom (adjToHom adj)`. -/
+/-- The canonical isomorphism {lean}`L ≅ ofHom (adjToHom adj) (adjToHom_mem_right adj)`. -/
 noncomputable def leftIsoOfHom (adj : Bicategory.Adjunction L R) :
     L ≅ ofHom (Wₗ := Wₗ) (adjToHom adj) (adjToHom_mem_right adj) :=
   mkIso₂
@@ -524,7 +543,7 @@ noncomputable def leftIsoOfHom (adj : Bicategory.Adjunction L R) :
       inv_hom_id := unit_πₗ_comp_left_l adj }
     (by simp) (by simp [left_l_comp_adjToHom adj])
 
-/-- The canonical isomorphism `R ≅ ofHomRev (adjToHom adj)`. -/
+/-- The canonical isomorphism {lean}`R ≅ ofHomRev (adjToHom adj) (adjToHom_mem_left adj)`. -/
 noncomputable def rightIsoOfHomRev (adj : Bicategory.Adjunction L R) :
     R ≅ ofHomRev (Wᵣ := Wᵣ) (adjToHom adj) (adjToHom_mem_left adj) :=
   mkIso₂
@@ -559,7 +578,7 @@ lemma rightIsoOfHomRev_inv_hom (adj : Bicategory.Adjunction L R) :
   (rfl)
 
 /-- The canonical companion and conjoint isomorphisms carry the adjunction unit to the
-unit of `ofHomAdjunction (adjToHom adj)`. -/
+unit of {lean}`ofHomAdjunction (adjToHom adj) (adjToHom_mem_right adj) (adjToHom_mem_left adj)`. -/
 lemma unit_comp_leftIsoOfHom_rightIsoOfHomRev (adj : Bicategory.Adjunction L R) :
     adj.unit ≫ ((leftIsoOfHom adj).hom ▷ R) ≫
         (ofHom (Wₗ := Wₗ) (adjToHom adj) (adjToHom_mem_right adj) ◁
@@ -573,7 +592,8 @@ lemma unit_comp_leftIsoOfHom_rightIsoOfHomRev (adj : Bicategory.Adjunction L R) 
     simpa only [Category.assoc] using unit_πᵣ_comp_right_r adj
 
 /-- The canonical companion and conjoint isomorphisms carry the counit of
-`ofHomAdjunction (adjToHom adj)` to the original adjunction counit. -/
+{lean}`ofHomAdjunction (adjToHom adj) (adjToHom_mem_right adj) (adjToHom_mem_left adj)` to the
+original adjunction counit. -/
 lemma rightIsoOfHomRev_leftIsoOfHom_comp_ofHomAdjunction_counit (adj : Bicategory.Adjunction L R) :
     ((rightIsoOfHomRev adj).hom ▷ L) ≫
         (ofHomRev (Wᵣ := Wᵣ) (adjToHom adj) (adjToHom_mem_left adj) ◁
@@ -590,8 +610,10 @@ end RespectsIso
 
 end AdjunctionClassification
 
-/-- An adjunction `L ⊣ R` exists in `SpanBicat C Wₗ Wᵣ` iff `L` is isomorphic to a companion
-`ofHom f` and `R` is isomorphic to the conjoint `ofHomRev f` for some morphism `f`. -/
+/-- An adjunction {lean}`L ⊣ R` exists in {lean}`SpanBicat C Wₗ Wᵣ` iff {lean}`L` is isomorphic to a
+companion {forward}`CategoryTheory.Span.ofHom` $`f` and {lean}`R` is isomorphic to the conjoint
+{forward}`CategoryTheory.Span.ofHomRev` $`f` for some morphism $`f`.
+-/
 theorem nonempty_adjunction_iff [Wₗ.RespectsIso] [Wᵣ.RespectsIso]
     {X Y : SpanBicat C Wₗ Wᵣ} (L : X ⟶ Y) (R : Y ⟶ X) :
     Nonempty (Bicategory.Adjunction L R) ↔
@@ -605,8 +627,10 @@ theorem nonempty_adjunction_iff [Wₗ.RespectsIso] [Wᵣ.RespectsIso]
   · rintro ⟨f, hᵣ, hₗ, ⟨eL⟩, ⟨eR⟩⟩
     exact ⟨adjunctionOfIso eL eR⟩
 
-/-- In the unrestricted span bicategory `SpanBicat C ⊤ ⊤` (in particular for `Type u`),
-adjunctions are precisely the pairs isomorphic to `ofHom f ⊣ ofHomRev f`. -/
+/-- In the unrestricted span bicategory {lean}`SpanBicat C ⊤ ⊤` (in particular for
+{forward_lean}`Type u`), adjunctions are precisely the pairs isomorphic to
+{forward}`CategoryTheory.Span.ofHom` $`f` $`\dashv` {forward}`CategoryTheory.Span.ofHomRev` $`f`.
+-/
 theorem nonempty_adjunction_top_iff [HasPullbacks C]
     {X Y : SpanBicat C ⊤ ⊤} (L : X ⟶ Y) (R : Y ⟶ X) :
     Nonempty (Bicategory.Adjunction L R) ↔
@@ -621,8 +645,9 @@ section BeckChevalley
 variable {X' X A' A : SpanBicat C Wₗ Wᵣ}
   {f : A'.of ⟶ X'.of} {h : A'.of ⟶ A.of} {u : X'.of ⟶ X.of} {p : A.of ⟶ X.of}
 
-/-- The canonical Beck–Chevalley comparison 2-cell `ofHomRev f ≫ ofHom h ⟶ ofHom u ≫ ofHomRev p`
-associated to a commutative square `f ≫ u = h ≫ p`. -/
+/-- The canonical Beck–Chevalley comparison 2-cell
+{lean}`ofHomRev f ≫ ofHom h ⟶ ofHom u ≫ ofHomRev p` associated to a commutative square
+$`f \gg u = h \gg p`. -/
 noncomputable def commSqComparison (hf : Wₗ f) (hh : Wᵣ h) (hu : Wᵣ u) (hp : Wₗ p)
     (w : f ≫ u = h ≫ p) :
     ofHomRev (Wₗ := Wₗ) (Wᵣ := Wᵣ) f hf ≫ ofHom (Wₗ := Wₗ) (Wᵣ := Wᵣ) h hh ⟶
@@ -648,8 +673,8 @@ lemma commSqComparison_hom_πᵣ (hf : Wₗ f) (hh : Wᵣ h) (hu : Wᵣ u) (hp :
       πᵣ (ofHomRev (Wₗ := Wₗ) (Wᵣ := Wᵣ) f hf) (ofHom (Wₗ := Wₗ) (Wᵣ := Wᵣ) h hh) ≫ h :=
   compLiftApex_πᵣ _ _ _
 
-/-- The Beck–Chevalley comparison cell `ofHomRev f ≫ ofHom h ⟶ ofHom u ≫ ofHomRev p` is an
-isomorphism iff the commutative square `f ≫ u = h ≫ p` is a pullback. -/
+/-- The Beck–Chevalley comparison cell {lean}`ofHomRev f ≫ ofHom h ⟶ ofHom u ≫ ofHomRev p` is an
+isomorphism iff the commutative square $`f \gg u = h \gg p` is a pullback. -/
 theorem isIso_commSqComparison_iff_isPullback (hf : Wₗ f) (hh : Wᵣ h) (hu : Wᵣ u) (hp : Wₗ p)
     (w : f ≫ u = h ≫ p) :
     IsIso (commSqComparison (Wₗ := Wₗ) (Wᵣ := Wᵣ) hf hh hu hp w) ↔ IsPullback f h u p := by
@@ -677,8 +702,8 @@ theorem isIso_commSqComparison_iff_isPullback (hf : Wₗ f) (hh : Wᵣ h) (hu : 
     (S₁ := ofHom (Wₗ := Wₗ) (Wᵣ := Wᵣ) u hu)
     (S₂ := ofHomRev (Wₗ := Wₗ) (Wᵣ := Wᵣ) p hp) f h hw
 
-/-- The composite isomorphism `ofHom h ≫ ofHom p ≅ ofHom f ≫ ofHom u` induced by a commutative
-square `f ≫ u = h ≫ p`. -/
+/-- The composite isomorphism {lean}`ofHom h ≫ ofHom p ≅ ofHom f ≫ ofHom u` induced by a commutative
+square $`f \gg u = h \gg p`. -/
 noncomputable def commSqCompIso (hh : Wᵣ h) (hp : Wᵣ p) (hf : Wᵣ f) (hu : Wᵣ u)
     (w : f ≫ u = h ≫ p) :
     ofHom (Wₗ := Wₗ) (Wᵣ := Wᵣ) h hh ≫ ofHom (Wₗ := Wₗ) (Wᵣ := Wᵣ) p hp ≅
@@ -707,8 +732,9 @@ lemma commSqCompIso_inv_hom (hh : Wᵣ h) (hp : Wᵣ p) (hf : Wᵣ f) (hu : Wᵣ
           (S₂ := ofHom (Wₗ := Wₗ) p hp) (𝟙 A'.of) h (by simp) := by
   simp [commSqCompIso]
 
-/-- The Beck–Chevalley comparison cell `commSqComparison` is the mate of `commSqCompIso` under the
-companion–conjoint adjunctions `ofHom f ⊣ ofHomRev f` and `ofHom p ⊣ ofHomRev p`. -/
+/-- The Beck–Chevalley comparison cell {name}`commSqComparison` is the mate of {name}`commSqCompIso`
+under the companion–conjoint adjunctions {lean}`ofHom f ⊣ ofHomRev f` and
+{lean}`ofHom p ⊣ ofHomRev p`. -/
 theorem mateEquiv_commSqCompIso (hfᵣ : Wᵣ f) (hfₗ : Wₗ f) (hh : Wᵣ h) (hu : Wᵣ u)
     (hpᵣ : Wᵣ p) (hpₗ : Wₗ p) (w : f ≫ u = h ≫ p) :
     Bicategory.mateEquiv (ofHomAdjunction (Wₗ := Wₗ) (Wᵣ := Wᵣ) f hfᵣ hfₗ)

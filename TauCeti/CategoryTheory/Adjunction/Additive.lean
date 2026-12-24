@@ -10,17 +10,21 @@ public import Mathlib.CategoryTheory.Adjunction.Limits
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Zero
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
+set_option doc.verso true
+
 /-!
 # Right adjoints between preadditive categories are additive
 
-A right adjoint between preadditive categories preserves binary products and zero morphisms, so
-it is additive as soon as its source has binary products. Mathlib records this fact only for the
-functor of a `MoritaEquivalence`; this file records it as an instance for every right adjoint. In
+A right adjoint between preadditive categories preserves binary products and zero morphisms, so it
+is additive as soon as its source has binary products. Mathlib records this fact only for the
+functor of a Morita equivalence; this file records it as an instance for every right adjoint. In
 particular it applies to every functor that is an equivalence, through Mathlib's
-`CategoryTheory.Functor.isRightAdjoint_of_isEquivalence`, and so to both directions `e.functor`
-and `e.inverse` of an equivalence `e`. This makes the Grothendieck groups of module categories and
-the Cartan map functorial along equivalences of module categories, and lets finite biproducts be
-transported along them, as in the Krull-Schmidt theorem for quiver representations.
+{name}`CategoryTheory.Functor.isRightAdjoint_of_isEquivalence`, and so to both directions
+{name}`CategoryTheory.Equivalence.functor` of $`e` and
+{name}`CategoryTheory.Equivalence.inverse` of an equivalence $`e`. This makes the Grothendieck
+groups of module categories and the Cartan map functorial along equivalences of module categories,
+and lets finite biproducts be transported along them, as in the Krull-Schmidt theorem for quiver
+representations.
 
 Some hypothesis on the source is needed: an equivalence between one-object preadditive categories
 is an isomorphism of the multiplicative monoids of their endomorphism rings, which need not be
@@ -28,10 +32,12 @@ additive.
 
 ## Additive coyoneda
 
-For an additive adjunction `L ⊣ R` between preadditive categories with the same morphism
-universe, the additive Hom equivalence identifies `R ⋙ preadditiveCoyoneda.obj (op G)` with
-`preadditiveCoyoneda.obj (op (L.obj G))`, naturally in the target object. This is the covariant,
-single-object counterpart of Mathlib's `CategoryTheory.Adjunction.compPreadditiveYonedaIso`.
+For an additive adjunction $`L \dashv R` between preadditive categories with the same morphism
+universe, the additive Hom equivalence identifies
+$`R \ggg \operatorname{preadditiveCoyoneda}(\operatorname{op}(G))` with
+$`\operatorname{preadditiveCoyoneda}(\operatorname{op}(L(G)))`, naturally in the target object. This
+is the covariant, single-object counterpart of Mathlib's
+{name}`CategoryTheory.Adjunction.compPreadditiveYonedaIso`.
 -/
 
 public section
@@ -62,7 +68,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
   {D : Type u'} [Category.{v} D] [Preadditive D] {L : C ⥤ D} {R : D ⥤ C}
 
 /-- The additive Hom equivalence of an adjunction, natural in the target object: additive Hom
-from `G` composed with the right adjoint is additive Hom from `L.obj G`. -/
+from {lean}`G` composed with the right adjoint is additive Hom from {lean}`L.obj G`. -/
 def compPreadditiveCoyonedaObjIso (adj : L ⊣ R) [L.Additive] (G : C) :
     R ⋙ preadditiveCoyoneda.obj (op G) ≅ preadditiveCoyoneda.obj (op (L.obj G)) :=
   NatIso.ofComponents

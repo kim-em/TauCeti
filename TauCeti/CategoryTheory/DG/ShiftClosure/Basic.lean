@@ -8,83 +8,96 @@ module
 public import Mathlib.Algebra.Homology.HomotopyCategory.Shift
 public import TauCeti.CategoryTheory.DG.Functor.Basic
 public import TauCeti.CategoryTheory.DG.HomComplexData
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shift closure of a differential graded category
 
-For a differential graded category `C`, the shift closure `TauCeti.DGShiftClosure C` adjoins a
-formal shift `X[r]` of every object `X` by every integer `r`.  Its Hom complexes are shifts of
-those of `C`:
+For a differential graded category $`C`, the shift closure {forward_lean}`TauCeti.DGShiftClosure C`
+adjoins a formal shift $`X[r]` of every object $`X` by every integer $`r`. Its Hom complexes are
+shifts of those of $`C`:
 
-`Hom(X[r], Y[s]) = Hom(X, Y)[s - r]`,
+$`\operatorname{Hom}(X[r], Y[s]) = \operatorname{Hom}(X, Y)[s - r]`,
 
-with Mathlib's cochain-shift convention `K[a]^p = K^(p + a)` and differential `(-1)^a d_K`.  So a
-morphism `X[r] ⟶ Y[s]` of degree `p` is a morphism `X ⟶ Y` of degree `p + s - r`
-(`TauCeti.DGShiftClosure.dgHomEquiv`), and the differential of the shift closure is
-`(-1)^(s - r)` times the differential of `C`.
+with Mathlib's cochain-shift convention $`K[a]^p = K^{p + a}` and differential $`(-1)^a d_K`. So a
+morphism $`X[r] \longrightarrow Y[s]` of degree $`p` is a morphism $`X \longrightarrow Y` of degree
+$`p + s - r` ({forward}`TauCeti.DGShiftClosure.dgHomEquiv`), and the differential of the shift
+closure is $`(-1)^{s - r}` times the differential of $`C`.
 
-Composition carries a sign.  In Mathlib's enriched factor order, a degree-`p` morphism
-`f : X[r] ⟶ Y[s]` followed by `g : Y[s] ⟶ Z[t]` composes to
-`(-1)^((t - s) * (p + s - r)) • dgComp f g`.  In Keller's order, where
-`g ∘ f = (-1)^(p * q) • dgComp f g` for `g` of degree `q`, the sign becomes `(-1)^((s - r) * q)`.
-These are the signs for which the formal shifts of cochain complexes are Mathlib's shifted
-complexes `K⟦r⟧`, with `Hom(K, L)[s - r] ≅ Hom(K⟦r⟧, L⟦s⟧)` multiplying the underlying cochain
-by `(-1)^(r * p)`: see `TauCeti/CategoryTheory/DG/ShiftClosure/CochainComplex.lean`.
+Composition carries a sign. In Mathlib's enriched factor order, a degree-$`p` morphism
+$`f : X[r] \longrightarrow Y[s]` followed by $`g : Y[s] \longrightarrow Z[t]` composes to
+$`(-1)^{(t - s) \cdot (p + s - r)} \cdot \operatorname{dgComp}(f, g)`. In Keller's order, where
+$`g \circ f = (-1)^{p \cdot q} \cdot \operatorname{dgComp}(f, g)` for $`g` of degree $`q`, the sign
+becomes $`(-1)^{(s - r) \cdot q}`. These are the signs for which the formal shifts of cochain
+complexes are Mathlib's shifted complexes $`K[\![r]\!]`, with
+$`\operatorname{Hom}(K, L)[s - r] \cong \operatorname{Hom}(K[\![r]\!], L[\![s]\!])` multiplying the
+underlying cochain by $`(-1)^{r \cdot p}`: see
+{module -checked}`TauCeti.CategoryTheory.DG.ShiftClosure.CochainComplex`.
 
-Shifting every object by the same integer `n` does not change the Hom complexes, so
-`X[r] ↦ X[r + n]` is a DG functor `TauCeti.DGShiftClosure.shiftFunctor n` which is the identity on
-underlying morphisms of `C`.  The objects `X[r]` and `X[r + n]` are related by the closed
-morphism `TauCeti.DGShiftClosure.toShift : X[r] ⟶ X[r + n]` of degree `-n` and its inverse
-`TauCeti.DGShiftClosure.fromShift` of degree `n`, whose underlying morphisms are `(-1)^(n * r)`
-times the identity of `X`.  With this sign, `toShift` is natural up to the Koszul sign:
-`f ≫ toShift = (-1)^(n * p) • toShift ≫ f[n]` for `f` of degree `p`, and so is `fromShift`.
+Shifting every object by the same integer $`n` does not change the Hom complexes, so
+$`X[r] \mapsto X[r + n]` is a DG functor {forward}`TauCeti.DGShiftClosure.shiftFunctor` $`n` which
+is the identity on underlying morphisms of $`C`. The objects $`X[r]` and $`X[r + n]` are related by
+the closed morphism {forward}`TauCeti.DGShiftClosure.toShift` $`: X[r] \longrightarrow X[r + n]` of
+degree $`-n` and its inverse {forward}`TauCeti.DGShiftClosure.fromShift` of degree $`n`, whose
+underlying morphisms are $`(-1)^{n \cdot r}` times the identity of $`X`. With this sign,
+{forward (full := TauCeti.DGShiftClosure.toShift)}`toShift` is natural up to the Koszul sign:
+$`f \gg \operatorname{toShift} = (-1)^{n \cdot p} \cdot \operatorname{toShift} \gg f[n]` for $`f` of
+degree $`p`, and so is {forward (full := TauCeti.DGShiftClosure.fromShift)}`fromShift`.
 
-A DG functor `F : C ⥤ D` induces a DG functor `F.mapDGShiftClosure` between the shift closures,
-sending `X[r]` to `(F X)[r]` and applying `F` to the underlying morphisms; it commutes with the
+A DG functor $`F : C \to D` induces a DG functor
+{forward}`CategoryTheory.EnrichedFunctor.mapDGShiftClosure` of $`F` between the shift closures,
+sending $`X[r]` to $`F(X)[r]` and applying $`F` to the underlying morphisms; it commutes with the
 shifts and preserves the comparison morphisms.
 
 The shift closure is the home of the matrix entries of one-sided twisted complexes, the objects
-`(⊕ᵢ Xᵢ[rᵢ], δ)` of the pretriangulated envelope of Bondal and Kapranov.
+$`(\bigoplus_i X_i[r_i], \delta)` of the pretriangulated envelope of Bondal and Kapranov.
 
 ## Main definitions
 
-* `TauCeti.DGShiftClosure`: the objects `X[r]` of the shift closure.
-* `TauCeti.DGShiftClosure.homComplexData`: its explicit Hom-complex data.
-* `TauCeti.DGShiftClosure.dgHomEquiv`: degree-`n` morphisms `X[r] ⟶ Y[s]` are degree-`n + s - r`
-  morphisms `X ⟶ Y`.
-* `TauCeti.DGShiftClosure.dgHomComplexIso`: the isomorphism
-  `Hom(X[r], Y[s]) ≅ Hom(X, Y)[s - r]` of Hom complexes.
-* `TauCeti.DGShiftClosure.ι`: the DG functor `X ↦ X[0]`.
-* `TauCeti.DGShiftClosure.shiftFunctor`: the DG functor `X[r] ↦ X[r + n]`.
-* `TauCeti.DGShiftClosure.toShift` and `TauCeti.DGShiftClosure.fromShift`: the closed comparison
-  morphisms `X[r] ⟶ X[r + n]` of degree `-n` and `X[r + n] ⟶ X[r]` of degree `n`.
-* `CategoryTheory.EnrichedFunctor.mapDGShiftClosure`: the DG functor `X[r] ↦ (F X)[r]` induced by
-  a DG functor `F`.
+* {forward}`TauCeti.DGShiftClosure`: the objects $`X[r]` of the shift closure.
+* {forward}`TauCeti.DGShiftClosure.homComplexData`: its explicit Hom-complex data.
+* {forward}`TauCeti.DGShiftClosure.dgHomEquiv`: degree-$`n` morphisms $`X[r] \longrightarrow Y[s]`
+  are degree-$`n + s - r` morphisms $`X \longrightarrow Y`.
+* {forward}`TauCeti.DGShiftClosure.dgHomComplexIso`: the isomorphism
+  $`\operatorname{Hom}(X[r], Y[s]) \cong \operatorname{Hom}(X, Y)[s - r]` of Hom complexes.
+* {forward}`TauCeti.DGShiftClosure.ι`: the DG functor $`X \mapsto X[0]`.
+* {forward}`TauCeti.DGShiftClosure.shiftFunctor`: the DG functor $`X[r] \mapsto X[r + n]`.
+* {forward}`TauCeti.DGShiftClosure.toShift` and {forward}`TauCeti.DGShiftClosure.fromShift`: the
+  closed comparison morphisms $`X[r] \longrightarrow X[r + n]` of degree $`-n` and
+  $`X[r + n] \longrightarrow X[r]` of degree $`n`.
+* {forward}`CategoryTheory.EnrichedFunctor.mapDGShiftClosure`: the DG functor
+  $`X[r] \mapsto (F X)[r]` induced by a DG functor $`F`.
 
 ## Main results
 
-* `TauCeti.DGShiftClosure.dgHomEquiv_dgDifferential`: the differential is `(-1)^(s - r) d`.
-* `TauCeti.DGShiftClosure.dgHomEquiv_dgComp`: composition carries the sign
-  `(-1)^((t - s) * (p + s - r))`.
-* `TauCeti.DGShiftClosure.dgHomEquiv_negOnePow_smul_dgComp`: in Keller's order the sign is
-  `(-1)^((s - r) * q)`.
-* `TauCeti.DGShiftClosure.dgHomEquiv_dgId`: the identity of `X[r]` is the identity of `X`.
-* `TauCeti.DGShiftClosure.isIso_ι_map`: `X ↦ X[0]` is an isomorphism on Hom complexes.
-* `TauCeti.DGShiftClosure.dgComp_toShift_fromShift` and
-  `TauCeti.DGShiftClosure.dgComp_fromShift_toShift`: the comparison morphisms are mutually
+* {forward}`TauCeti.DGShiftClosure.dgHomEquiv_dgDifferential`: the differential is
+  $`(-1)^{s - r} d`.
+* {forward}`TauCeti.DGShiftClosure.dgHomEquiv_dgComp`: composition carries the sign
+  $`(-1)^{(t - s) \cdot (p + s - r)}`.
+* {forward}`TauCeti.DGShiftClosure.dgHomEquiv_negOnePow_smul_dgComp`: in Keller's order the sign is
+  $`(-1)^{(s - r) \cdot q}`.
+* {forward}`TauCeti.DGShiftClosure.dgHomEquiv_dgId`: the identity of $`X[r]` is the identity of
+  $`X`.
+* {forward}`TauCeti.DGShiftClosure.isIso_ι_map`: $`X \mapsto X[0]` is an isomorphism on Hom
+  complexes.
+* {forward}`TauCeti.DGShiftClosure.dgComp_toShift_fromShift` and
+  {forward}`TauCeti.DGShiftClosure.dgComp_fromShift_toShift`: the comparison morphisms are mutually
   inverse.
-* `TauCeti.DGShiftClosure.dgComp_toShift` and `TauCeti.DGShiftClosure.dgComp_fromShift`: the
-  comparison morphisms are natural up to the Koszul sign.
-* `CategoryTheory.EnrichedFunctor.mapDGShiftClosureHom_shiftHomEquiv`,
-  `CategoryTheory.EnrichedFunctor.mapDGShiftClosureHom_toShift` and
-  `CategoryTheory.EnrichedFunctor.mapDGShiftClosureHom_fromShift`: the DG functor induced by `F`
-  commutes with shifting every object and preserves the comparison morphisms.
+* {forward}`TauCeti.DGShiftClosure.dgComp_toShift` and
+  {forward}`TauCeti.DGShiftClosure.dgComp_fromShift`: the comparison morphisms are natural up to the
+  Koszul sign.
+* {forward}`CategoryTheory.EnrichedFunctor.mapDGShiftClosureHom_shiftHomEquiv`,
+  {forward}`CategoryTheory.EnrichedFunctor.mapDGShiftClosureHom_toShift` and
+  {forward}`CategoryTheory.EnrichedFunctor.mapDGShiftClosureHom_fromShift`: the DG functor induced
+  by $`F` commutes with shifting every object and preserves the comparison morphisms.
 
 ## References
 
-* A. I. Bondal and M. M. Kapranov, *Enhanced triangulated categories*, Section 1.
-* V. Drinfeld, *DG quotients of DG categories*, Section 2.4.
-* B. Keller, *Deriving DG categories*, Section 1.
+* A. I. Bondal and M. M. Kapranov, _Enhanced triangulated categories_, Section 1.
+* V. Drinfeld, _DG quotients of DG categories_, Section 2.4.
+* B. Keller, _Deriving DG categories_, Section 1.
 -/
 
 public section
@@ -95,15 +108,15 @@ namespace TauCeti
 
 universe v u
 
-/-- The objects of the **shift closure** of a differential graded category on the objects `C`:
-an object `X` of `C` together with an integer `r`, standing for the formal shift `X[r]`.  The
-Hom complexes are `Hom(X[r], Y[s]) = Hom(X, Y)[s - r]`; see
-`TauCeti.DGShiftClosure.homComplexData`. -/
+/-- The objects of the *shift closure* of a differential graded category on the objects {lean}`C`:
+an object {name}`X` of {lean}`C` together with an integer $`r`, standing for the formal shift
+$`X[r]`. The Hom complexes are $`\operatorname{Hom}(X[r], Y[s]) = \operatorname{Hom}(X, Y)[s - r]`;
+see {forward}`TauCeti.DGShiftClosure.homComplexData`. -/
 @[ext]
 structure DGShiftClosure (C : Type u) where
-  /-- The underlying object `X` of the shifted object `X[r]`. -/
+  /-- The underlying object {name}`X` of the shifted object $`X[r]`. -/
   obj : C
-  /-- The shift `r` of the shifted object `X[r]`. -/
+  /-- The shift $`r` of the shifted object $`X[r]`. -/
   shift : ℤ
 
 namespace DGShiftClosure
@@ -112,17 +125,18 @@ variable (R : Type v) [CommRing R] {C : Type u} [DGCategory R C]
 
 /-! ### The Hom-complex data -/
 
-/-- The Hom complex `Hom(X[r], Y[s]) = Hom(X, Y)[s - r]` of the shift closure. -/
+/-- The Hom complex $`\operatorname{Hom}(X[r], Y[s]) = \operatorname{Hom}(X, Y)[s - r]` of the shift
+closure. -/
 private abbrev homComplex (X Y : DGShiftClosure C) : CochainComplex (ModuleCat.{v} R) ℤ :=
   (dgHomComplex R X.obj Y.obj)⟦Y.shift - X.shift⟧
 
-/-- The sign `(-1)^((t - s) * (p + s - r))` of the composite of a degree-`p` morphism
-`X[r] ⟶ Y[s]` followed by a morphism `Y[s] ⟶ Z[t]`. -/
+/-- The sign $`(-1)^{(t - s) \cdot (p + s - r)}` of the composite of a degree-{lean}`p` morphism
+$`X[r] \longrightarrow Y[s]` followed by a morphism $`Y[s] \longrightarrow Z[t]`. -/
 private abbrev compSign (X Y Z : DGShiftClosure C) (p : ℤ) : ℤˣ :=
   ((Z.shift - Y.shift) * (p + (Y.shift - X.shift))).negOnePow
 
-/-- Composition in the shift closure: the composition of `C` on the underlying morphisms, with
-the sign `TauCeti.DGShiftClosure.compSign`. -/
+/-- Composition in the shift closure: the composition of {lean}`C` on the underlying morphisms, with
+the sign {name}`TauCeti.DGShiftClosure.compSign`. -/
 private noncomputable def comp {X Y Z : DGShiftClosure C} (p q n : ℤ) (h : p + q = n) :
     (homComplex R X Y).X p →ₗ[R] (homComplex R Y Z).X q →ₗ[R] (homComplex R X Z).X n :=
   compSign X Y Z p • TensorProduct.curry
@@ -136,9 +150,10 @@ private theorem comp_apply {X Y Z : DGShiftClosure C} (p q n : ℤ) (h : p + q =
   rw [comp, LinearMap.smul_apply, LinearMap.smul_apply, TensorProduct.curry_apply,
     dgCompMap_tmul]
 
-/-- The **explicit Hom-complex data of the shift closure**: `Hom(X[r], Y[s]) = Hom(X, Y)[s - r]`,
-whose differential is `(-1)^(s - r) d`, with composition the composition of `C` multiplied by
-`(-1)^((t - s) * (p + s - r))` and identity the identity of `C`. -/
+/-- The *explicit Hom-complex data of the shift closure*:
+$`\operatorname{Hom}(X[r], Y[s]) = \operatorname{Hom}(X, Y)[s - r]`, whose differential is
+$`(-1)^{s - r} d`, with composition the composition of {lean}`C` multiplied by
+$`(-1)^{(t - s) \cdot (p + s - r)}` and identity the identity of {lean}`C`. -/
 noncomputable def homComplexData : DGCategoryData R (DGShiftClosure C) where
   hom := homComplex R
   comp := comp R
@@ -171,26 +186,26 @@ noncomputable def homComplexData : DGCategoryData R (DGShiftClosure C) where
       (n := p + (Y.shift - X.shift)) (by rw [sub_self, add_zero]) rfl, dgComp_dgId, castDeg_self]
     simp [compSign]
 
-/-- The **shift closure** of a differential graded category: the objects `X[r]`, with Hom
-complexes `Hom(X[r], Y[s]) = Hom(X, Y)[s - r]`. -/
+/-- The *shift closure* of a differential graded category: the objects $`X[r]`, with Hom
+complexes $`\operatorname{Hom}(X[r], Y[s]) = \operatorname{Hom}(X, Y)[s - r]`. -/
 noncomputable instance : DGCategory R (DGShiftClosure C) :=
   (homComplexData R).toDGCategory
 
 /-! ### Morphisms, differential, composition and identity -/
 
-/-- The Hom complex `Hom(X[r], Y[s])` of the shift closure is the shifted Hom complex
-`Hom(X, Y)[s - r]`. -/
+/-- The Hom complex $`\operatorname{Hom}(X[r], Y[s])` of the shift closure is the shifted Hom
+complex $`\operatorname{Hom}(X, Y)[s - r]`. -/
 theorem dgHomComplex_eq (X Y : DGShiftClosure C) :
     dgHomComplex R X Y = (dgHomComplex R X.obj Y.obj)⟦Y.shift - X.shift⟧ :=
   (rfl)
 
-/-- A morphism `X[r] ⟶ Y[s]` of degree `n` in the shift closure is a morphism `X ⟶ Y` of degree
-`n + (s - r)` in `C`. -/
+/-- A morphism $`X[r] \longrightarrow Y[s]` of degree {lean}`n` in the shift closure is a morphism
+$`X \longrightarrow Y` of degree $`n + (s - r)` in {lean}`C`. -/
 noncomputable def dgHomEquiv (X Y : DGShiftClosure C) (n : ℤ) :
     DGHom R n X Y ≃ₗ[R] DGHom R (n + (Y.shift - X.shift)) X.obj Y.obj :=
   LinearEquiv.refl R _
 
-/-- The differential of the shift closure is `(-1)^(s - r)` times the differential of `C`. -/
+/-- The differential of the shift closure is $`(-1)^{s - r}` times the differential of {lean}`C`. -/
 @[simp↓]
 theorem dgHomEquiv_dgDifferential {X Y : DGShiftClosure C} (n : ℤ) (f : DGHom R n X Y) :
     dgHomEquiv R X Y (n + 1) (dgDifferential R n f) =
@@ -201,21 +216,22 @@ theorem dgHomEquiv_dgDifferential {X Y : DGShiftClosure C} (n : ℤ) (f : DGHom 
     (CochainComplex.shiftFunctor_obj_d' (dgHomComplex R X.obj Y.obj) (Y.shift - X.shift) n
       (n + 1))) f
 
-/-- The Hom complex `Hom(X[r], Y[s])` of the shift closure is the shifted Hom complex
-`Hom(X, Y)[s - r]`, as an isomorphism which is degreewise `TauCeti.DGShiftClosure.dgHomEquiv`. -/
+/-- The Hom complex $`\operatorname{Hom}(X[r], Y[s])` of the shift closure is the shifted Hom
+complex $`\operatorname{Hom}(X, Y)[s - r]`, as an isomorphism which is degreewise
+{name}`TauCeti.DGShiftClosure.dgHomEquiv`. -/
 noncomputable def dgHomComplexIso (X Y : DGShiftClosure C) :
     dgHomComplex R X Y ≅ (dgHomComplex R X.obj Y.obj)⟦Y.shift - X.shift⟧ :=
   eqToIso (dgHomComplex_eq R X Y)
 
-/-- The isomorphism `TauCeti.DGShiftClosure.dgHomComplexIso` is
-`TauCeti.DGShiftClosure.dgHomEquiv` in each degree. -/
+/-- The isomorphism {name}`TauCeti.DGShiftClosure.dgHomComplexIso` is
+{name}`TauCeti.DGShiftClosure.dgHomEquiv` in each degree. -/
 theorem dgHomComplexIso_hom_f_apply (X Y : DGShiftClosure C) (n : ℤ) (f : DGHom R n X Y) :
     ((dgHomComplexIso R X Y).hom.f n).hom f = dgHomEquiv R X Y n f :=
   (rfl)
 
-/-- Composition in the shift closure: a degree-`p` morphism `f : X[r] ⟶ Y[s]` followed by
-`g : Y[s] ⟶ Z[t]` is the composite of the underlying morphisms of `C`, with the sign
-`(-1)^((t - s) * (p + s - r))`. -/
+/-- Composition in the shift closure: a degree-{lean}`p` morphism $`f : X[r] \longrightarrow Y[s]`
+followed by $`g : Y[s] \longrightarrow Z[t]` is the composite of the underlying morphisms of
+{lean}`C`, with the sign $`(-1)^{(t - s) \cdot (p + s - r)}`. -/
 @[simp↓]
 theorem dgHomEquiv_dgComp {X Y Z : DGShiftClosure C} {p q n : ℤ} (f : DGHom R p X Y)
     (g : DGHom R q Y Z) (h : p + q = n) :
@@ -224,10 +240,11 @@ theorem dgHomEquiv_dgComp {X Y Z : DGShiftClosure C} {p q n : ℤ} (f : DGHom R 
         dgComp R (dgHomEquiv R X Y p f) (dgHomEquiv R Y Z q g) (by omega) :=
   ((homComplexData R).dgComp_toDGCategory f g h).trans (comp_apply R p q n h f g)
 
-/-- **The shift-closure composition sign in Keller's order**: for `f : X[r] ⟶ Y[s]` of degree
-`p` and `g : Y[s] ⟶ Z[t]` of degree `q`, the Keller-ordered composite
-`g ∘ f = (-1)^(p * q) • dgComp f g` is the Keller-ordered composite of the underlying morphisms
-of `C`, of degrees `p + s - r` and `q + t - s`, multiplied by `(-1)^((s - r) * q)`. -/
+/-- *The shift-closure composition sign in Keller's order*: for $`f : X[r] \longrightarrow Y[s]` of
+degree {lean}`p` and $`g : Y[s] \longrightarrow Z[t]` of degree {lean}`q`, the Keller-ordered
+composite $`g \circ f = (-1)^{p \cdot q} \cdot \operatorname{dgComp}(f, g)` is the Keller-ordered
+composite of the underlying morphisms of {lean}`C`, of degrees $`p + s - r` and $`q + t - s`,
+multiplied by $`(-1)^{(s - r) \cdot q}`. -/
 theorem dgHomEquiv_negOnePow_smul_dgComp {X Y Z : DGShiftClosure C} {p q n : ℤ} (f : DGHom R p X Y)
     (g : DGHom R q Y Z) (h : p + q = n) :
     dgHomEquiv R X Z n ((p * q).negOnePow • dgComp R f g h) =
@@ -240,30 +257,31 @@ theorem dgHomEquiv_negOnePow_smul_dgComp {X Y Z : DGShiftClosure C} {p q n : ℤ
   rw [Int.negOnePow_eq_iff]
   exact ⟨-((Y.shift - X.shift) * q), by ring⟩
 
-/-- The identity of `X[r]` in the shift closure is the identity of `X`. -/
+/-- The identity of $`X[r]` in the shift closure is the identity of {name}`X`. -/
 @[simp↓]
 theorem dgHomEquiv_dgId (X : DGShiftClosure C) :
     dgHomEquiv R X X 0 (dgId R X) =
       ((dgHomComplex R X.obj X.obj).XIsoOfEq (by rw [sub_self, add_zero])).hom (dgId R X.obj) :=
   ((homComplexData R).dgId_toDGCategory X).trans (LinearMap.congr_fun (castDeg_def R _) _)
 
-/-! ### The inclusion `X ↦ X[0]` -/
+/-! ### The inclusion $`X \mapsto X[0]` -/
 
-/-- The action of the inclusion `X ↦ X[0]` on morphisms of degree `n`: a degree-`n` morphism
-`X ⟶ Y` of `C` is a degree-`n` morphism `X[0] ⟶ Y[0]` of the shift closure. -/
+/-- The action of the inclusion $`X \mapsto X[0]` on morphisms of degree {lean}`n`: a
+degree-{lean}`n` morphism $`X \longrightarrow Y` of {lean}`C` is a degree-{lean}`n` morphism
+$`X[0] \longrightarrow Y[0]` of the shift closure. -/
 noncomputable def ιHomEquiv (X Y : C) (n : ℤ) :
     DGHom R n X Y ≃ₗ[R] DGHom R n (⟨X, 0⟩ : DGShiftClosure C) ⟨Y, 0⟩ :=
   ((dgHomComplex R X Y).XIsoOfEq (by rw [sub_self, add_zero])).toLinearEquiv.trans
     (dgHomEquiv R ⟨X, 0⟩ ⟨Y, 0⟩ n).symm
 
-/-- The inclusion `X ↦ X[0]` does not change the underlying morphism. -/
+/-- The inclusion $`X \mapsto X[0]` does not change the underlying morphism. -/
 @[simp]
 theorem dgHomEquiv_ιHomEquiv {X Y : C} {n : ℤ} (f : DGHom R n X Y) :
     dgHomEquiv R ⟨X, 0⟩ ⟨Y, 0⟩ n (ιHomEquiv R X Y n f) =
       ((dgHomComplex R X Y).XIsoOfEq (by rw [sub_self, add_zero])).hom f := by
   simp [ιHomEquiv]
 
-/-- The DG functor `X ↦ X[0]` from a differential graded category to its shift closure. -/
+/-- The DG functor $`X \mapsto X[0]` from a differential graded category to its shift closure. -/
 -- The body is exposed so that `(ι R).obj X` is definitionally `⟨X, 0⟩`, as for
 -- `CategoryTheory.EnrichedFunctor.ofDGMap`.
 @[expose]
@@ -286,41 +304,41 @@ noncomputable def ι : EnrichedFunctor (CochainComplex (ModuleCat.{v} R) ℤ) C 
       exact ((castDeg_dgComp R _ (by rw [sub_self, add_zero]) f _ _).trans
         (congrArg _ ((dgComp_castDeg R _ rfl f g _).trans (castDeg_self R _ _)))).symm)
 
-/-- The inclusion sends `X` to `X[0]`. -/
+/-- The inclusion sends {name}`X` to $`X[0]`. -/
 @[simp]
 theorem ι_obj (X : C) : (ι R).obj X = ⟨X, 0⟩ :=
   rfl
 
-/-- The inclusion acts on morphisms by `TauCeti.DGShiftClosure.ιHomEquiv`. -/
+/-- The inclusion acts on morphisms by {name}`TauCeti.DGShiftClosure.ιHomEquiv`. -/
 theorem dgMap_ι {X Y : C} {n : ℤ} (f : DGHom R n X Y) : (ι R).dgMap n f = ιHomEquiv R X Y n f :=
   (EnrichedFunctor.dgMap_apply _ f).trans rfl
 
-/-- The inclusion `X ↦ X[0]` is an isomorphism on Hom complexes: `C` is a full DG subcategory of
-its shift closure. -/
+/-- The inclusion $`X \mapsto X[0]` is an isomorphism on Hom complexes: {lean}`C` is a full DG
+subcategory of its shift closure. -/
 instance isIso_ι_map (X Y : C) : IsIso ((ι R).map X Y) :=
   have (n : ℤ) : IsIso (((ι R).map X Y).f n) := (ιHomEquiv R X Y n).toModuleIso.isIso_hom
   HomologicalComplex.Hom.isIso_of_components _
 
 /-! ### Shifting every object -/
 
-/-- Shifting both objects by `n` does not change the morphisms: a degree-`p` morphism
-`X[r] ⟶ Y[s]` and a degree-`p` morphism `X[r + n] ⟶ Y[s + n]` are both morphisms `X ⟶ Y` of
-degree `p + (s - r)`. -/
+/-- Shifting both objects by {lean}`n` does not change the morphisms: a degree-{lean}`p` morphism
+$`X[r] \longrightarrow Y[s]` and a degree-{lean}`p` morphism $`X[r + n] \longrightarrow Y[s + n]`
+are both morphisms $`X \longrightarrow Y` of degree $`p + (s - r)`. -/
 noncomputable def shiftHomEquiv (X Y : DGShiftClosure C) (n p : ℤ) :
     DGHom R p X Y ≃ₗ[R] DGHom R p (⟨X.obj, X.shift + n⟩ : DGShiftClosure C) ⟨Y.obj, Y.shift + n⟩ :=
   ((dgHomEquiv R X Y p).trans ((dgHomComplex R X.obj Y.obj).XIsoOfEq
     (by omega : p + (Y.shift - X.shift) = p + (Y.shift + n - (X.shift + n)))).toLinearEquiv).trans
       (dgHomEquiv R ⟨X.obj, X.shift + n⟩ ⟨Y.obj, Y.shift + n⟩ p).symm
 
-/-- Shifting both objects does not change the underlying morphism of `C`. -/
+/-- Shifting both objects does not change the underlying morphism of {lean}`C`. -/
 @[simp]
 theorem dgHomEquiv_shiftHomEquiv {X Y : DGShiftClosure C} {n p : ℤ} (f : DGHom R p X Y) :
     dgHomEquiv R _ _ p (shiftHomEquiv R X Y n p f) =
       castDeg R (by dsimp only; omega) (dgHomEquiv R X Y p f) := by
   simp [shiftHomEquiv, castDeg_def]
 
-/-- Shifting both objects commutes with the differential: both differentials are `(-1)^(s - r)`
-times the differential of `C`. -/
+/-- Shifting both objects commutes with the differential: both differentials are $`(-1)^{s - r}`
+times the differential of {lean}`C`. -/
 theorem shiftHomEquiv_dgDifferential {X Y : DGShiftClosure C} (n p : ℤ) (f : DGHom R p X Y) :
     shiftHomEquiv R X Y n (p + 1) (dgDifferential R p f) =
       dgDifferential R p (shiftHomEquiv R X Y n p f) :=
@@ -338,7 +356,7 @@ theorem shiftHomEquiv_dgId (X : DGShiftClosure C) (n : ℤ) :
       ← ModuleCat.comp_apply, XIsoOfEq_hom_comp_XIsoOfEq_hom]
 
 /-- Shifting both objects preserves composition: the composition signs
-`(-1)^((t - s) * (p + s - r))` do not change when `r`, `s` and `t` are shifted by the same
+$`(-1)^{(t - s) \cdot (p + s - r)}` do not change when $`r`, $`s` and $`t` are shifted by the same
 integer. -/
 theorem shiftHomEquiv_dgComp {X Y Z : DGShiftClosure C} (n : ℤ) {p q m : ℤ} (f : DGHom R p X Y)
     (g : DGHom R q Y Z) (h : p + q = m) :
@@ -352,8 +370,9 @@ theorem shiftHomEquiv_dgComp {X Y Z : DGShiftClosure C} (n : ℤ) {p q m : ℤ} 
       dgComp_castDeg R _ rfl, castDeg_self]
     simp only [add_sub_add_right_eq_sub]
 
-/-- The DG functor shifting every object of the shift closure by `n`, `X[r] ↦ X[r + n]`.  It
-does not change the underlying morphisms of `C` (`TauCeti.DGShiftClosure.shiftHomEquiv`). -/
+/-- The DG functor shifting every object of the shift closure by {lean}`n`,
+$`X[r] \mapsto X[r + n]`. It does not change the underlying morphisms of {lean}`C`
+({name}`TauCeti.DGShiftClosure.shiftHomEquiv`). -/
 -- This is reducible, with the object map given explicitly, so that the image of `X[r]` is
 -- reducibly `X[r + n]`.
 noncomputable abbrev shiftFunctor (n : ℤ) :
@@ -364,7 +383,7 @@ noncomputable abbrev shiftFunctor (n : ℤ) :
     (fun p f ↦ shiftHomEquiv_dgDifferential R n p f) (fun X ↦ shiftHomEquiv_dgId R X n)
     (fun f g h ↦ shiftHomEquiv_dgComp R n f g h)
 
-/-- The shift by `n` acts on morphisms by `TauCeti.DGShiftClosure.shiftHomEquiv`. -/
+/-- The shift by {lean}`n` acts on morphisms by {name}`TauCeti.DGShiftClosure.shiftHomEquiv`. -/
 @[simp]
 theorem dgMap_shiftFunctor (n : ℤ) {X Y : DGShiftClosure C} {p : ℤ} (f : DGHom R p X Y) :
     (shiftFunctor R n).dgMap p f = shiftHomEquiv R X Y n p f :=
@@ -377,35 +396,37 @@ instance isIso_shiftFunctor_map (n : ℤ) (X Y : DGShiftClosure C) :
     (shiftHomEquiv R X Y n p).toModuleIso.isIso_hom
   HomologicalComplex.Hom.isIso_of_components _
 
-/-- The comparison morphism `X[r] ⟶ X[r + n]` of degree `-n`, whose underlying morphism is
-`(-1)^(n * r)` times the identity of `X`. -/
+/-- The comparison morphism $`X[r] \longrightarrow X[r + n]` of degree $`-n`, whose underlying
+morphism is $`(-1)^{n \cdot r}` times the identity of {name}`X`. -/
 noncomputable def toShift (X : DGShiftClosure C) (n : ℤ) :
     DGHom R (-n) X ((shiftFunctor R n).obj X) :=
   (dgHomEquiv R _ _ (-n)).symm ((n * X.shift).negOnePow • castDeg R (by dsimp only; omega)
     (dgId R X.obj))
 
-/-- The comparison morphism `X[r + n] ⟶ X[r]` of degree `n`, whose underlying morphism is
-`(-1)^(n * r)` times the identity of `X`. -/
+/-- The comparison morphism $`X[r + n] \longrightarrow X[r]` of degree {lean}`n`, whose underlying
+morphism is $`(-1)^{n \cdot r}` times the identity of {name}`X`. -/
 noncomputable def fromShift (X : DGShiftClosure C) (n : ℤ) :
     DGHom R n ((shiftFunctor R n).obj X) X :=
   (dgHomEquiv R _ _ n).symm ((n * X.shift).negOnePow • castDeg R (by dsimp only; omega)
     (dgId R X.obj))
 
-/-- The underlying morphism of `X[r] ⟶ X[r + n]` is `(-1)^(n * r)` times the identity of `X`. -/
+/-- The underlying morphism of $`X[r] \longrightarrow X[r + n]` is $`(-1)^{n \cdot r}` times the
+identity of {name}`X`. -/
 @[simp]
 theorem dgHomEquiv_toShift (X : DGShiftClosure C) (n : ℤ) :
     dgHomEquiv R _ _ (-n) (toShift R X n) =
       (n * X.shift).negOnePow • castDeg R (by dsimp only; omega) (dgId R X.obj) := by
   simp [toShift]
 
-/-- The underlying morphism of `X[r + n] ⟶ X[r]` is `(-1)^(n * r)` times the identity of `X`. -/
+/-- The underlying morphism of $`X[r + n] \longrightarrow X[r]` is $`(-1)^{n \cdot r}` times the
+identity of {name}`X`. -/
 @[simp]
 theorem dgHomEquiv_fromShift (X : DGShiftClosure C) (n : ℤ) :
     dgHomEquiv R _ _ n (fromShift R X n) =
       (n * X.shift).negOnePow • castDeg R (by dsimp only; omega) (dgId R X.obj) := by
   simp [fromShift]
 
-/-- The comparison morphism `X[r] ⟶ X[r + n]` is closed. -/
+/-- The comparison morphism $`X[r] \longrightarrow X[r + n]` is closed. -/
 @[simp↓]
 theorem dgDifferential_toShift (X : DGShiftClosure C) (n : ℤ) :
     dgDifferential R (-n) (toShift R X n) = 0 :=
@@ -413,9 +434,10 @@ theorem dgDifferential_toShift (X : DGShiftClosure C) (n : ℤ) :
     rw [dgHomEquiv_dgDifferential, dgHomEquiv_toShift, map_zsmul_unit, d_castDeg_dgId,
       smul_zero, smul_zero, map_zero]
 
-/-- Two morphisms `X[r] ⟶ X[s] ⟶ X[r]` whose underlying morphisms are the same sign `u` times
-the identity of `X` compose to the identity of `X[r]`: the composition sign is trivial because the
-first underlying morphism has degree `0`, and `u * u = 1`. -/
+/-- Two morphisms $`X[r] \longrightarrow X[s] \longrightarrow X[r]` whose underlying morphisms are
+the same sign {lean}`u` times the identity of {name}`X` compose to the identity of $`X[r]`: the
+composition sign is trivial because the first underlying morphism has degree $`0`, and
+$`u \cdot u = 1`. -/
 private theorem dgComp_eq_dgId_of_units_smul (X : DGShiftClosure C) (s : ℤ) (u : ℤˣ) {p q : ℤ}
     {f : DGHom R p X (⟨X.obj, s⟩ : DGShiftClosure C)} {g : DGHom R q ⟨X.obj, s⟩ X}
     {hp : 0 = p + (s - X.shift)} {hq : 0 = q + (X.shift - s)}
@@ -428,14 +450,15 @@ private theorem dgComp_eq_dgId_of_units_smul (X : DGShiftClosure C) (s : ℤ) (u
       castDeg_dgId_dgComp, castDeg_castDeg, smul_smul, Int.units_mul_self]
     exact LinearMap.congr_fun (castDeg_def (C := C) R _) _
 
-/-- The comparison morphisms `X[r] ⟶ X[r + n] ⟶ X[r]` compose to the identity of `X[r]`. -/
+/-- The comparison morphisms $`X[r] \longrightarrow X[r + n] \longrightarrow X[r]` compose to the
+identity of $`X[r]`. -/
 @[simp↓]
 theorem dgComp_toShift_fromShift (X : DGShiftClosure C) (n : ℤ) :
     dgComp R (toShift R X n) (fromShift R X n) (neg_add_cancel n) = dgId R X :=
   dgComp_eq_dgId_of_units_smul R X _ _ (dgHomEquiv_toShift R X n) (dgHomEquiv_fromShift R X n) _
 
-/-- The comparison morphisms `X[r + n] ⟶ X[r] ⟶ X[r + n]` compose to the identity of
-`X[r + n]`. -/
+/-- The comparison morphisms $`X[r + n] \longrightarrow X[r] \longrightarrow X[r + n]` compose to
+the identity of $`X[r + n]`. -/
 @[simp↓]
 theorem dgComp_fromShift_toShift (X : DGShiftClosure C) (n : ℤ) :
     dgComp R (fromShift R X n) (toShift R X n) (add_neg_cancel n) =
@@ -443,16 +466,17 @@ theorem dgComp_fromShift_toShift (X : DGShiftClosure C) (n : ℤ) :
   dgComp_eq_dgId_of_units_smul R _ X.shift _ (dgHomEquiv_fromShift R X n)
     (dgHomEquiv_toShift R X n) _
 
-/-- The comparison morphism `X[r + n] ⟶ X[r]` is closed. -/
+/-- The comparison morphism $`X[r + n] \longrightarrow X[r]` is closed. -/
 @[simp↓]
 theorem dgDifferential_fromShift (X : DGShiftClosure C) (n : ℤ) :
     dgDifferential R n (fromShift R X n) = 0 :=
   dgDifferential_eq_zero_of_dgComp_eq_dgId R (dgDifferential_toShift R X n) (neg_add_cancel n)
     (dgComp_toShift_fromShift R X n) (dgComp_fromShift_toShift R X n)
 
-/-- **The comparison morphisms are natural up to the Koszul sign**: for `f : X[r] ⟶ Y[s]` of
-degree `p`, `f` followed by `Y[s] ⟶ Y[s + n]` is `(-1)^(n * p)` times `X[r] ⟶ X[r + n]` followed
-by the shift of `f`. -/
+/-- *The comparison morphisms are natural up to the Koszul sign*: for
+$`f : X[r] \longrightarrow Y[s]` of degree {lean}`p`, {lean}`f` followed by
+$`Y[s] \longrightarrow Y[s + n]` is $`(-1)^{n \cdot p}` times $`X[r] \longrightarrow X[r + n]`
+followed by the shift of {lean}`f`. -/
 theorem dgComp_toShift {X Y : DGShiftClosure C} (n : ℤ) {p m : ℤ} (f : DGHom R p X Y)
     (h : p + -n = m) :
     dgComp R f (toShift R Y n) h =
@@ -466,9 +490,10 @@ theorem dgComp_toShift {X Y : DGShiftClosure C} (n : ℤ) {p m : ℤ} (f : DGHom
     simp only [← Int.negOnePow_add, Int.negOnePow_eq_iff]
     exact ⟨n * (Y.shift - X.shift), by ring⟩
 
-/-- **The inverse comparison morphisms are natural up to the Koszul sign**: for
-`f : X[r] ⟶ Y[s]` of degree `p`, the shift of `f` followed by `Y[s + n] ⟶ Y[s]` is
-`(-1)^(n * p)` times `X[r + n] ⟶ X[r]` followed by `f`. -/
+/-- *The inverse comparison morphisms are natural up to the Koszul sign*: for
+$`f : X[r] \longrightarrow Y[s]` of degree {lean}`p`, the shift of {lean}`f` followed by
+$`Y[s + n] \longrightarrow Y[s]` is $`(-1)^{n \cdot p}` times $`X[r + n] \longrightarrow X[r]`
+followed by {lean}`f`. -/
 theorem dgComp_fromShift {X Y : DGShiftClosure C} (n : ℤ) {p m : ℤ} (f : DGHom R p X Y)
     (h : p + n = m) :
     dgComp R ((shiftFunctor R n).dgMap p f) (fromShift R Y n) h =
@@ -497,8 +522,8 @@ universe u₂
 variable {R : Type v} [CommRing R] {C : Type u} {D : Type u₂} [DGCategory R C] [DGCategory R D]
   (F : EnrichedFunctor (CochainComplex (ModuleCat.{v} R) ℤ) C D)
 
-/-- The action of a DG functor on morphisms `X[r] ⟶ Y[s]` of degree `n`: its action on the
-underlying morphisms `X ⟶ Y` of degree `n + (s - r)`. -/
+/-- The action of a DG functor on morphisms $`X[r] \longrightarrow Y[s]` of degree {lean}`n`: its
+action on the underlying morphisms $`X \longrightarrow Y` of degree $`n + (s - r)`. -/
 noncomputable def mapDGShiftClosureHom (X Y : DGShiftClosure C) (n : ℤ) :
     DGHom R n X Y →ₗ[R]
       DGHom R n (⟨F.obj X.obj, X.shift⟩ : DGShiftClosure D) ⟨F.obj Y.obj, Y.shift⟩ :=
@@ -513,8 +538,8 @@ theorem dgHomEquiv_mapDGShiftClosureHom {X Y : DGShiftClosure C} {n : ℤ} (f : 
       F.dgMap (n + (Y.shift - X.shift)) (dgHomEquiv R X Y n f) := by
   simp [mapDGShiftClosureHom]
 
-/-- The DG functor between shift closures induced by a DG functor `F`, sending `X[r]` to
-`(F X)[r]` and applying `F` to the underlying morphisms. -/
+/-- The DG functor between shift closures induced by a DG functor {lean}`F`, sending $`X[r]` to
+$`F(X)[r]` and applying {lean}`F` to the underlying morphisms. -/
 -- This is reducible, with the object map given explicitly, so that the image of `X[r]` is
 -- reducibly `(F X)[r]`.
 noncomputable abbrev mapDGShiftClosure :
@@ -533,14 +558,14 @@ noncomputable abbrev mapDGShiftClosure :
         dgMap_dgComp, dgHomEquiv_mapDGShiftClosureHom, dgHomEquiv_mapDGShiftClosureHom])
 
 /-- The induced DG functor acts on morphisms by
-`CategoryTheory.EnrichedFunctor.mapDGShiftClosureHom`. -/
+{name}`CategoryTheory.EnrichedFunctor.mapDGShiftClosureHom`. -/
 @[simp]
 theorem dgMap_mapDGShiftClosure {X Y : DGShiftClosure C} {n : ℤ} (f : DGHom R n X Y) :
     F.mapDGShiftClosure.dgMap n f = F.mapDGShiftClosureHom X Y n f :=
   (EnrichedFunctor.dgMap_apply _ f).trans rfl
 
 /-- The induced DG functor commutes with shifting every object: the images of a morphism under the
-two composites have the same underlying morphism of `D`. -/
+two composites have the same underlying morphism of {lean}`D`. -/
 theorem mapDGShiftClosureHom_shiftHomEquiv {X Y : DGShiftClosure C} (n : ℤ) {p : ℤ}
     (f : DGHom R p X Y) :
     F.mapDGShiftClosureHom _ _ p (shiftHomEquiv R X Y n p f) =
@@ -553,8 +578,8 @@ theorem mapDGShiftClosureHom_shiftHomEquiv {X Y : DGShiftClosure C} (n : ℤ) {p
       dgHomEquiv_shiftHomEquiv R (X := ⟨F.obj X.obj, X.shift⟩) (Y := ⟨F.obj Y.obj, Y.shift⟩),
       dgHomEquiv_mapDGShiftClosureHom, dgMap_castDeg]
 
-/-- The induced DG functor sends the comparison morphism `X[r] ⟶ X[r + n]` to the comparison
-morphism `(F X)[r] ⟶ (F X)[r + n]`. -/
+/-- The induced DG functor sends the comparison morphism $`X[r] \longrightarrow X[r + n]` to the
+comparison morphism $`(F X)[r] \longrightarrow (F X)[r + n]`. -/
 @[simp]
 theorem mapDGShiftClosureHom_toShift (X : DGShiftClosure C) (n : ℤ) :
     F.mapDGShiftClosureHom _ _ (-n) (toShift R X n) = toShift R ⟨F.obj X.obj, X.shift⟩ n :=
@@ -562,8 +587,8 @@ theorem mapDGShiftClosureHom_toShift (X : DGShiftClosure C) (n : ℤ) :
     rw [dgHomEquiv_mapDGShiftClosureHom, dgHomEquiv_toShift,
       dgHomEquiv_toShift R ⟨F.obj X.obj, X.shift⟩ n, map_zsmul_unit, dgMap_castDeg, dgMap_dgId]
 
-/-- The induced DG functor sends the comparison morphism `X[r + n] ⟶ X[r]` to the comparison
-morphism `(F X)[r + n] ⟶ (F X)[r]`. -/
+/-- The induced DG functor sends the comparison morphism $`X[r + n] \longrightarrow X[r]` to the
+comparison morphism $`(F X)[r + n] \longrightarrow (F X)[r]`. -/
 @[simp]
 theorem mapDGShiftClosureHom_fromShift (X : DGShiftClosure C) (n : ℤ) :
     F.mapDGShiftClosureHom _ _ n (fromShift R X n) = fromShift R ⟨F.obj X.obj, X.shift⟩ n :=

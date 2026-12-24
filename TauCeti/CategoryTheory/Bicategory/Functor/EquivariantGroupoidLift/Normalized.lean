@@ -6,43 +6,56 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized transport data of equivariant groupoid lifts
 
-Let `Γ` be a category and `H` a monoid, and let `actions p` be a categorical action of `H` on a
-category `C p` for each `p : Γ`. An `EquivariantGroupoidLift` of these actions is a pseudofunctor
-`F : LocallyDiscrete (Γ × SingleObj H) ⥤ᵖ Cat` whose fibers are identified with the prescribed
-actions only up to equivariant equivalence. Its *normalized* form lives on the prescribed fibers
-themselves. It consists of transport functors `E_g : C p ⥤ C q`, unit isomorphisms
-`E_(𝟙 p) ≅ 𝟭`, composition isomorphisms `E_g ⋙ E_h ≅ E_gh` and isomorphisms
-`T_a ⋙ E_g ≅ E_g ⋙ T_a` commuting transport with the actions. They are subject to the
-associativity and unit conditions along `Γ` and to the mixed conditions relating the commuting
-isomorphisms to the comparisons of transport along `Γ` and of the actions along `H`. This file
-compares the two forms in both directions.
+Let $`\Gamma` be a category and $`H` a monoid, and let $`\operatorname{actions}(p)` be a categorical
+action of $`H` on a category $`C(p)` for each $`p : \Gamma`. An
+{forward_lean (ns := TauCeti.EquivariantGroupoidLift.NormalizedTransport)}`EquivariantGroupoidLift`
+of these actions is a pseudofunctor
+$`F \colon \operatorname{LocallyDiscrete}(\Gamma \times \operatorname{SingleObj}(H)) \to \mathrm{Cat}`
+whose fibers are identified with the prescribed actions only up to equivariant equivalence. Its
+_normalized_ form lives on the prescribed fibers themselves. It consists of transport functors
+$`E_g : C(p) \to C(q)`, unit isomorphisms $`E_{𝟙 p} \cong 𝟭`, composition isomorphisms
+$`E_g \ggg E_h \cong E_{gh}` and isomorphisms $`T_a \ggg E_g \cong E_g \ggg T_a` commuting transport
+with the actions. They are subject to the associativity and unit conditions along $`\Gamma` and to
+the mixed conditions relating the commuting isomorphisms to the comparisons of transport along
+$`\Gamma` and of the actions along $`H`. This file compares the two forms in both directions.
 
-* `TauCeti.EquivariantGroupoidLift.NormalizedTransport`: the type of normalized transport data.
-* `TauCeti.EquivariantGroupoidLift.normalizedTransport`: the normalized data of a lift, whose
-  transport functors `e_p⁻¹ ⋙ F (g, 1) ⋙ e_q` conjugate the joint functors by the fiber
-  comparisons `e_p`.
-* `TauCeti.EquivariantGroupoidLift.NormalizedTransport.joint`: conversely, normalized data
-  assemble into a pseudofunctor out of `LocallyDiscrete (Γ × SingleObj H)` with value `C p` at
-  `(p, ⋆)`. It sends `(g, a)` to `T_a ⋙ E_g`, following the factorization
-  `(g, a) = (𝟙 p, a) ≫ (g, 1)`. Its composition comparison at `(g, a) ≫ (h, b)` combines the
-  comparison `T_(a ≫ b) ≅ T_a ⋙ T_b` of the action, the inverse composition isomorphism of
-  transport and the commuting isomorphism `T_b ⋙ E_g ≅ E_g ⋙ T_b`; its coherence is
-  `jointComp_associativity`, `jointComp_left_unitality` and `jointComp_right_unitality`.
-* `TauCeti.EquivariantGroupoidLift.NormalizedTransport.transportPseudofunctor`: the prescribed
-  parameter transports with their unit and composition comparisons.
-* `TauCeti.EquivariantGroupoidLift.NormalizedTransport.toLift`: the lift with joint pseudofunctor
-  `joint` whose fiber comparisons `comparison p` have identity components. Their naturality
-  isomorphisms are the unit isomorphisms `E_(𝟙 p) ≅ 𝟭`.
-* `TauCeti.EquivariantGroupoidLift.NormalizedTransport.toLiftTransportIso`: the transport functors
-  of this lift are isomorphic to the given ones.
+* {forward}`TauCeti.EquivariantGroupoidLift.NormalizedTransport`: the type of normalized transport
+  data.
+* {forward}`TauCeti.EquivariantGroupoidLift.normalizedTransport`: the normalized data of a lift,
+  whose transport functors $`e_p^{-1} \ggg F(g, 1) \ggg e_q` conjugate the joint functors by the
+  fiber comparisons $`e_p`.
+* {forward}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.joint`: conversely, normalized data
+  assemble into a pseudofunctor out of
+  $`\operatorname{LocallyDiscrete}(\Gamma \times \operatorname{SingleObj}(H))` with value $`C(p)` at
+  $`(p, \star)`. It sends $`(g, a)` to $`T_a \ggg E_g`, following the factorization
+  $`(g, a) = (𝟙 p, a) \gg (g, 1)`. Its composition comparison at $`(g, a) \gg (h, b)` combines the
+  comparison $`T_{a \gg b} \cong T_a \ggg T_b` of the action, the inverse composition isomorphism of
+  transport and the commuting isomorphism $`T_b \ggg E_g \cong E_g \ggg T_b`; its coherence is
+  {forward (full := TauCeti.EquivariantGroupoidLift.NormalizedTransport.jointComp_associativity)}`jointComp_associativity`,
+  {forward (full := TauCeti.EquivariantGroupoidLift.NormalizedTransport.jointComp_left_unitality)}`jointComp_left_unitality`
+  and
+  {forward (full := TauCeti.EquivariantGroupoidLift.NormalizedTransport.jointComp_right_unitality)}`jointComp_right_unitality`.
+* {forward}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.transportPseudofunctor`: the
+  prescribed parameter transports with their unit and composition comparisons.
+* {forward}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.toLift`: the lift with joint
+  pseudofunctor {forward (full := TauCeti.EquivariantGroupoidLift.NormalizedTransport.joint)}`joint`
+  whose fiber comparisons
+  {forward (full := TauCeti.EquivariantGroupoidLift.NormalizedTransport.comparison)}`comparison` at
+  $`p` have identity components. Their naturality isomorphisms are the unit isomorphisms
+  $`E_{𝟙 p} \cong 𝟭`.
+* {forward}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.toLiftTransportIso`: the transport
+  functors of this lift are isomorphic to the given ones.
 
-These constructions concern single lifts and single normalized data; morphisms between them are
-not treated here. The composition order follows `Γ × SingleObj H`: in `SingleObj H` the
-composite `a ≫ b` is the product `b * a`.
+These constructions concern single lifts and single normalized data; morphisms between them are not
+treated here. The composition order follows $`\Gamma \times \operatorname{SingleObj}(H)`: in
+$`\operatorname{SingleObj}(H)` the composite $`a \gg b` is the product $`b \cdot a`.
 
 ## References
 
@@ -50,7 +63,7 @@ composite `a ≫ b` is the product `b * a`.
   [Langlands Correspondence for Loop Groups](https://math.berkeley.edu/~frenkel/loop.pdf),
   Cambridge Studies in Advanced Mathematics 103 (2007): the families of local categories over
   the groupoid of local Langlands parameters, with their loop group actions.
-* Niles Johnson and Donald Yau, *2-Dimensional Categories*, arXiv:2002.06055, Chapter 4:
+* Niles Johnson and Donald Yau, _2-Dimensional Categories_, arXiv:2002.06055, Chapter 4:
   pseudofunctors and strong transformations.
 -/
 
@@ -65,20 +78,20 @@ open CategoryTheory Bicategory CategoryTheory.Prod
 variable {Γ : Type u₁} [Category.{v₁} Γ] {H : Type u₂} [Monoid H]
 
 variable (Γ) in
-/-- Normalized transport data for a family `actions` of categorical actions of `H` along `Γ`:
-transport functors between the prescribed fibers, with unit and composition isomorphisms and
-isomorphisms commuting transport with the actions, satisfying the coherence conditions of a
+/-- Normalized transport data for a family {lean}`actions` of categorical actions of {lean}`H` along
+{lean}`Γ`: transport functors between the prescribed fibers, with unit and composition isomorphisms
+and isomorphisms commuting transport with the actions, satisfying the coherence conditions of a
 coherent equivariant transport. -/
 structure NormalizedTransport (actions : Γ → LocallyDiscrete (SingleObj H) ⥤ᵖ Cat.{v, w}) where
-  /-- The transport functor `E_g : C p ⥤ C q` of an arrow `g : p ⟶ q`. -/
+  /-- The transport functor $`E_g : C(p) \to C(q)` of an arrow $`g : p \longrightarrow q`. -/
   transport {p q : Γ} (g : p ⟶ q) : fiber actions p ⥤ fiber actions q
-  /-- The unit isomorphism `E_(𝟙 p) ≅ 𝟭`. -/
+  /-- The unit isomorphism $`E_{𝟙 p} \cong 𝟭`. -/
   transportId (p : Γ) : transport (𝟙 p) ≅ 𝟭 (fiber actions p)
-  /-- The composition isomorphism `E_g ⋙ E_h ≅ E_gh` for `g ≫ h = gh`. -/
+  /-- The composition isomorphism $`E_g \ggg E_h \cong E_{gh}` for $`g \gg h = gh`. -/
   transportComp {p q r : Γ} (g : p ⟶ q) (h : q ⟶ r) (gh : p ⟶ r)
     (hgh : g ≫ h = gh := by cat_disch) :
     transport g ⋙ transport h ≅ transport gh
-  /-- The isomorphism `T_a ⋙ E_g ≅ E_g ⋙ T_a` commuting transport with the actions. -/
+  /-- The isomorphism $`T_a \ggg E_g \cong E_g \ggg T_a` commuting transport with the actions. -/
   transportCommIso {p q : Γ} (g : p ⟶ q) (a : SingleObj.star H ⟶ SingleObj.star H) :
     act actions p a ⋙ transport g ≅ transport g ⋙ act actions q a
   /-- Associativity of the composition isomorphisms. -/
@@ -95,7 +108,7 @@ structure NormalizedTransport (actions : Γ → LocallyDiscrete (SingleObj H) �
   /-- Right unitality of the composition isomorphisms. -/
   transportComp_right_unitality {p q : Γ} (g : p ⟶ q) (X : fiber actions p) :
     (transportComp g (𝟙 q) g).hom.app X = (transportId q).hom.app ((transport g).obj X)
-  /-- The commuting isomorphism of `E_gh` is the composite of those of `E_g` and `E_h`. -/
+  /-- The commuting isomorphism of $`E_{gh}` is the composite of those of $`E_g` and $`E_h`. -/
   transportCommIso_comp {p q r : Γ} (g : p ⟶ q) (h : q ⟶ r) (gh : p ⟶ r) (hgh : g ≫ h = gh)
     (a : SingleObj.star H ⟶ SingleObj.star H) (X : fiber actions p) :
     (transport h).map ((transportCommIso g a).hom.app X) ≫
@@ -103,7 +116,7 @@ structure NormalizedTransport (actions : Γ → LocallyDiscrete (SingleObj H) �
           (act actions r a).map ((transportComp g h gh hgh).hom.app X) =
       (transportComp g h gh hgh).hom.app ((act actions p a).obj X) ≫
         (transportCommIso gh a).hom.app X
-  /-- The commuting isomorphism with `T_ab` is the composite of those with `T_a` and `T_b`. -/
+  /-- The commuting isomorphism with $`T_{ab}` is the composite of those with $`T_a` and $`T_b`. -/
   transportCommIso_actComp {p q : Γ} (g : p ⟶ q)
     (a b ab : SingleObj.star H ⟶ SingleObj.star H) (hab : a ≫ b = ab) (X : fiber actions p) :
     (transport g).map ((actComp actions p a b ab hab).hom.app X) ≫
@@ -111,12 +124,12 @@ structure NormalizedTransport (actions : Γ → LocallyDiscrete (SingleObj H) �
           (act actions q b).map ((transportCommIso g a).hom.app X) =
       (transportCommIso g ab).hom.app X ≫
         (actComp actions q a b ab hab).hom.app ((transport g).obj X)
-  /-- The commuting isomorphism of `E_(𝟙 p)` is induced by the unit isomorphism. -/
+  /-- The commuting isomorphism of $`E_{𝟙 p}` is induced by the unit isomorphism. -/
   transportCommIso_id (p : Γ) (a : SingleObj.star H ⟶ SingleObj.star H)
     (X : fiber actions p) :
     (transportCommIso (𝟙 p) a).hom.app X ≫ (act actions p a).map ((transportId p).hom.app X) =
       (transportId p).hom.app ((act actions p a).obj X)
-  /-- The commuting isomorphism with `T_1` is induced by the unit comparisons of the actions. -/
+  /-- The commuting isomorphism with $`T_1` is induced by the unit comparisons of the actions. -/
   transportCommIso_actId {p q : Γ} (g : p ⟶ q) (X : fiber actions p) :
     (transportCommIso g (𝟙 (SingleObj.star H))).hom.app X ≫
         (actId actions q).hom.app ((transport g).obj X) =
@@ -124,9 +137,10 @@ structure NormalizedTransport (actions : Γ → LocallyDiscrete (SingleObj H) �
 
 variable {actions : Γ → LocallyDiscrete (SingleObj H) ⥤ᵖ Cat.{v, w}}
 
-/-- The normalized transport data of a lift `L`: its transport functors `L.transport g`, with the
-unit, composition and commuting isomorphisms `L.transportId`, `L.transportComp` and
-`L.transportCommIso`. -/
+/-- The normalized transport data of a lift {lean}`L`: its transport functors {lean}`L.transport` of
+arrows $`g`, with the unit, composition and commuting isomorphisms {lean}`L.transportId`,
+{name (full := TauCeti.EquivariantGroupoidLift.transportComp)}`transportComp` and
+{lean}`L.transportCommIso`. -/
 -- The body is exposed so that the data of `L.normalizedTransport` are definitionally those of `L`,
 -- as needed to state `normalizedTransport_transportId` and its siblings.
 @[expose] noncomputable def normalizedTransport (L : EquivariantGroupoidLift Γ actions) :
@@ -175,20 +189,20 @@ namespace NormalizedTransport
 
 variable (N : NormalizedTransport Γ actions)
 
-/-- The functor `T_a ⋙ E_g` attached to an arrow `(g, a)` of `Γ × SingleObj H`. -/
+/-- The functor $`T_a \ggg E_g` attached to an arrow $`(g, a)` of {lean}`Γ × SingleObj H`. -/
 abbrev jointFunctor {X Y : Γ × SingleObj H} (f : X ⟶ Y) : fiber actions X.1 ⥤ fiber actions Y.1 :=
   act actions X.1 f.2 ⋙ N.transport f.1
 
-/-- The unit comparison `T_1 ⋙ E_(𝟙 p) ≅ 𝟭` of the joint functors, built from the unit
+/-- The unit comparison $`T_1 \ggg E_{𝟙 p} \cong 𝟭` of the joint functors, built from the unit
 comparison of the action and the unit isomorphism of transport. -/
 noncomputable def jointId (X : Γ × SingleObj H) : N.jointFunctor (𝟙 X) ≅ 𝟭 _ :=
   Functor.isoWhiskerRight (actId actions X.1) (N.transport (𝟙 X.1)) ≪≫ Functor.leftUnitor _ ≪≫
     N.transportId X.1
 
-/-- The composition comparison `T_(a ≫ b) ⋙ E_gh ≅ (T_a ⋙ E_g) ⋙ (T_b ⋙ E_h)` of the joint
-functors at a factorization `(g, a) ≫ (h, b) = (gh, a ≫ b)`. It combines the composition
-comparison of the action, the inverse composition isomorphism of transport and the commuting
-isomorphism `T_b ⋙ E_g ≅ E_g ⋙ T_b`. -/
+/-- The composition comparison $`T_{a \gg b} \ggg E_{gh} \cong (T_a \ggg E_g) \ggg (T_b \ggg E_h)`
+of the joint functors at a factorization $`(g, a) \gg (h, b) = (gh, a \gg b)`. It combines the
+composition comparison of the action, the inverse composition isomorphism of transport and the
+commuting isomorphism $`T_b \ggg E_g \cong E_g \ggg T_b`. -/
 noncomputable def jointComp {X Y Z : Γ × SingleObj H} (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z)
     (hfg : f ≫ g = fg := by cat_disch) : N.jointFunctor fg ≅ N.jointFunctor f ⋙ N.jointFunctor g :=
   Functor.isoWhiskerRight (actComp actions X.1 f.2 g.2 fg.2 (congrArg Prod.snd hfg))
@@ -240,13 +254,13 @@ attribute [reassoc] transportComp_associativity transportComp_left_unitality
   transportComp_right_unitality transportCommIso_comp transportCommIso_actComp
   transportCommIso_id transportCommIso_actId
 
-/-- Naturality of the unit isomorphism `E_(𝟙 p) ≅ 𝟭`. -/
+/-- Naturality of the unit isomorphism $`E_{𝟙 p} \cong 𝟭`. -/
 @[reassoc]
 lemma transportId_hom_naturality (p : Γ) {x y : fiber actions p} (φ : x ⟶ y) :
     (N.transport (𝟙 p)).map φ ≫ (N.transportId p).hom.app y = (N.transportId p).hom.app x ≫ φ :=
   (N.transportId p).hom.naturality φ
 
-/-- Naturality of the inverse composition isomorphism `E_gh ≅ E_g ⋙ E_h`. -/
+/-- Naturality of the inverse composition isomorphism $`E_{gh} \cong E_g \ggg E_h`. -/
 @[reassoc]
 lemma transportComp_inv_naturality {p q r : Γ} (g : p ⟶ q) (h : q ⟶ r) (gh : p ⟶ r)
     (hgh : g ≫ h = gh) {x y : fiber actions p} (φ : x ⟶ y) :
@@ -254,7 +268,7 @@ lemma transportComp_inv_naturality {p q r : Γ} (g : p ⟶ q) (h : q ⟶ r) (gh 
       (N.transportComp g h gh hgh).inv.app x ≫ (N.transport h).map ((N.transport g).map φ) :=
   (N.transportComp g h gh hgh).inv.naturality φ
 
-/-- Naturality of the commuting isomorphism `T_a ⋙ E_g ≅ E_g ⋙ T_a`. -/
+/-- Naturality of the commuting isomorphism $`T_a \ggg E_g \cong E_g \ggg T_a`. -/
 @[reassoc]
 lemma transportCommIso_hom_naturality {p q : Γ} (g : p ⟶ q)
     (a : SingleObj.star H ⟶ SingleObj.star H) {x y : fiber actions p} (φ : x ⟶ y) :
@@ -262,8 +276,8 @@ lemma transportCommIso_hom_naturality {p q : Γ} (g : p ⟶ q)
       (N.transportCommIso g a).hom.app x ≫ (act actions q a).map ((N.transport g).map φ) :=
   (N.transportCommIso g a).hom.naturality φ
 
-/-- The commuting isomorphism of `E_gh`, followed by the inverse composition isomorphism, is the
-inverse composition isomorphism followed by the commuting isomorphisms of `E_g` and `E_h`. -/
+/-- The commuting isomorphism of $`E_{gh}`, followed by the inverse composition isomorphism, is the
+inverse composition isomorphism followed by the commuting isomorphisms of $`E_g` and $`E_h`. -/
 @[reassoc]
 lemma transportCommIso_comp_inv {p q r : Γ} (g : p ⟶ q) (h : q ⟶ r) (gh : p ⟶ r)
     (hgh : g ≫ h = gh) (a : SingleObj.star H ⟶ SingleObj.star H) (X : fiber actions p) :
@@ -276,8 +290,8 @@ lemma transportCommIso_comp_inv {p q r : Γ} (g : p ⟶ q) (h : q ⟶ r) (gh : p
     Iso.hom_inv_id_app_assoc]
   simp [← Functor.map_comp]
 
-/-- Associativity of the inverse composition isomorphisms `E_gh ≅ E_g ⋙ E_h` of transport, in
-the form of the associativity condition of `LocallyDiscrete.mkCatPseudofunctor`. -/
+/-- Associativity of the inverse composition isomorphisms $`E_{gh} \cong E_g \ggg E_h` of transport,
+in the form of the associativity condition of {name}`LocallyDiscrete.mkCatPseudofunctor`. -/
 @[reassoc]
 lemma transportComp_inv_associativity {p q r s : Γ} (f : p ⟶ q) (g : q ⟶ r) (h : r ⟶ s)
     (fg : p ⟶ r) (gh : q ⟶ s) (fgh : p ⟶ s) (hfg : f ≫ g = fg) (hgh : g ≫ h = gh)
@@ -292,7 +306,7 @@ lemma transportComp_inv_associativity {p q r s : Γ} (f : p ⟶ q) (g : q ⟶ r)
     f g h fg gh fgh hfg hgh hfgh X
 
 /-- Associativity of the composition comparisons of the joint functors, for arbitrary composites
-`fg`, `gh` and `fgh`. -/
+{lean}`fg`, {lean}`gh` and {lean}`fgh`. -/
 lemma jointComp_associativity {X Y Z W : Γ × SingleObj H} (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ W)
     (fg : X ⟶ Z) (gh : Y ⟶ W) (fgh : X ⟶ W) (hfg : f ≫ g = fg) (hgh : g ≫ h = gh)
     (hfgh : fg ≫ h = fgh) (x : fiber actions X.1) :
@@ -374,9 +388,10 @@ lemma jointComp_right_unitality {X Y : Γ × SingleObj H} (f : X ⟶ Y) (x : fib
     actComp_right_unitality]
   exact (N.transport f.1).map_id _
 
-/-- The joint pseudofunctor `LocallyDiscrete (Γ × SingleObj H) ⥤ᵖ Cat` of normalized transport
-data. Its value at `(p, ⋆)` is the prescribed fiber `C p`, its value at `(g, a)` is
-`T_a ⋙ E_g`, and its unit and composition comparisons are `jointId` and `jointComp`. -/
+/-- The joint pseudofunctor {lean}`LocallyDiscrete (Γ × SingleObj H) ⥤ᵖ Cat` of normalized transport
+data. Its value at $`(p, \star)` is the prescribed fiber $`C(p)`, its value at $`(g, a)` is
+$`T_a \ggg E_g`, and its unit and composition comparisons are {name}`jointId` and {name}`jointComp`.
+-/
 -- The body is exposed so that the value `N.joint.obj X` is definitionally the fiber
 -- `fiber actions X.as.1`, as needed to state the component formulas below in terms of its objects.
 @[expose] noncomputable def joint : LocallyDiscrete (Γ × SingleObj H) ⥤ᵖ Cat.{v, w} :=
@@ -419,15 +434,17 @@ lemma joint_mapComp_inv_app {X Y Z : LocallyDiscrete (Γ × SingleObj H)} (f : X
       (N.jointComp f.as g.as (f ≫ g).as rfl).inv.app x :=
   LocallyDiscrete.mkCatPseudofunctor_mapComp_inv_toNatTrans_app ..
 
-/-- Left unitality of the inverse composition isomorphisms `E_gh ≅ E_g ⋙ E_h` of transport, in
-the form of the left unitality condition of `LocallyDiscrete.mkCatPseudofunctor`. -/
+/-- Left unitality of the inverse composition isomorphisms $`E_{gh} \cong E_g \ggg E_h` of
+transport, in the form of the left unitality condition of
+{name}`LocallyDiscrete.mkCatPseudofunctor`. -/
 lemma transportComp_inv_left_unitality {p q : Γ} (g : p ⟶ q) (X : fiber actions p) :
     (N.transportComp (𝟙 p) g g).inv.app X ≫ (N.transport g).map ((N.transportId p).hom.app X) =
       𝟙 _ := by
   rw [← N.transportComp_left_unitality g X, Iso.inv_hom_id_app]
 
-/-- Right unitality of the inverse composition isomorphisms `E_gh ≅ E_g ⋙ E_h` of transport, in
-the form of the right unitality condition of `LocallyDiscrete.mkCatPseudofunctor`. -/
+/-- Right unitality of the inverse composition isomorphisms $`E_{gh} \cong E_g \ggg E_h` of
+transport, in the form of the right unitality condition of
+{name}`LocallyDiscrete.mkCatPseudofunctor`. -/
 lemma transportComp_inv_right_unitality {p q : Γ} (g : p ⟶ q) (X : fiber actions p) :
     (N.transportComp g (𝟙 q) g).inv.app X ≫ (N.transportId q).hom.app ((N.transport g).obj X) =
       𝟙 _ := by
@@ -479,8 +496,8 @@ lemma transportPseudofunctor_mapComp_inv_toNatTrans_app {b₀ b₁ b₂ : Locall
       (N.transportComp g.as h.as (g.as ≫ h.as) rfl).hom.app X :=
   LocallyDiscrete.mkCatPseudofunctor_mapComp_inv_toNatTrans_app ..
 
-/-- A composition comparison of `N.joint` preceded by a `2`-cell of the locally discrete source
-is the composition comparison `jointComp` at the corresponding factorization. -/
+/-- A composition comparison of {lean}`N.joint` preceded by a $`2`-cell of the locally discrete
+source is the composition comparison {name}`jointComp` at the corresponding factorization. -/
 lemma joint_map₂_comp_mapComp_hom_app {X Y Z : LocallyDiscrete (Γ × SingleObj H)} (u : X ⟶ Y)
     (v : Y ⟶ Z) (w : X ⟶ Z) (θ : w ⟶ u ≫ v) (x : fiber actions X.as.1) :
     (N.joint.map₂ θ).toNatTrans.app x ≫ (N.joint.mapComp u v).hom.toNatTrans.app x =
@@ -491,7 +508,7 @@ lemma joint_map₂_comp_mapComp_hom_app {X Y Z : LocallyDiscrete (Γ × SingleOb
   -- The composition comparison of `joint` at `u` and `v` is `jointComp` by definition.
   exact Category.id_comp _
 
-/-- The unit comparison of the joint functors at `(p, ⋆)` is the unit isomorphism of transport
+/-- The unit comparison of the joint functors at $`(p, \star)` is the unit isomorphism of transport
 followed by the unit comparison of the action. -/
 lemma transportId_hom_app_comp_actId (p : Γ) (x : fiber actions p) :
     (N.transportId p).hom.app ((act actions p (𝟙 _)).obj x) ≫ (actId actions p).hom.app x =
@@ -499,8 +516,8 @@ lemma transportId_hom_app_comp_actId (p : Γ) (x : fiber actions p) :
   rw [jointId_hom_app]
   exact (N.transportId_hom_naturality p _).symm
 
-/-- Over a single object `p`, the composition comparison of the joint functors followed by unit
-isomorphisms of transport is the unit isomorphism of transport followed by the composition
+/-- Over a single object {lean}`p`, the composition comparison of the joint functors followed by
+unit isomorphisms of transport is the unit isomorphism of transport followed by the composition
 comparison of the action. -/
 lemma jointComp_hom_app_comp_transportId (p : Γ) (a b ab : SingleObj.star H ⟶ SingleObj.star H)
     (hab : a ≫ b = ab) (x : fiber actions p) :
@@ -519,9 +536,10 @@ lemma jointComp_hom_app_comp_transportId (p : Γ) (a b ab : SingleObj.star H ⟶
     ← N.transportComp_right_unitality (𝟙 p), Iso.inv_hom_id_app_assoc]
   exact N.transportId_hom_naturality p _
 
-/-- The comparison of the restriction of `N.joint` to the fiber `{p} × SingleObj H` with the
-prescribed action at `p`. Its component is the identity of `C p`, and its naturality
-isomorphism at `a` is `T_a ⋙ E_(𝟙 p) ≅ T_a`, induced by the unit isomorphism of transport. -/
+/-- The comparison of the restriction of {lean}`N.joint` to the fiber
+$`\{p\} \times \operatorname{SingleObj}(H)` with the prescribed action at {lean}`p`. Its component
+is the identity of $`C(p)`, and its naturality isomorphism at $`a` is $`T_a \ggg E_{𝟙 p} \cong T_a`,
+induced by the unit isomorphism of transport. -/
 -- The body is exposed so that the components of the comparison are definitionally identities, as
 -- needed to state the formula `comparison_naturality_hom_app` for its naturality isomorphisms.
 @[expose] noncomputable def comparison (p : Γ) :
@@ -587,8 +605,8 @@ lemma comparison_naturality_hom_app (p : Γ) {a b : LocallyDiscrete (SingleObj H
       (N.transportId p).hom.app ((act actions p f.as).obj x) :=
   rfl
 
-/-- The coherent equivariant lift generated by normalized transport data: its joint pseudofunctor
-is `N.joint` and its fiber comparisons `N.comparison p` have identity components. -/
+/-- The coherent equivariant lift generated by normalized transport data: its joint pseudofunctor is
+{lean}`N.joint` and its fiber comparisons {lean}`N.comparison` at $`p` have identity components. -/
 -- The body is exposed so that the joint pseudofunctor and the fiber comparisons of the lift are
 -- definitionally `N.joint` and `N.comparison`, as stated by `toLift_joint` and `toLift_comparison`.
 @[expose] noncomputable def toLift : EquivariantGroupoidLift Γ actions where
@@ -642,9 +660,9 @@ lemma toLift_jointMapComp_inv_app {p q r : Γ} (g : p ⟶ q) (h : q ⟶ r)
     (N.toLift.jointMapComp g h gh hgh).app x =
       (N.jointComp (g ×ₘ 𝟙 _) (h ×ₘ 𝟙 _) (gh ×ₘ 𝟙 _) (by simp [hgh])).app x)
 
-/-- The transport functor of `N.toLift` along `g` is isomorphic to the transport functor `E_g` of
-`N`. The isomorphism removes the chosen inverse of the identity fiber comparison and the unit
-comparison `T_1 ≅ 𝟭` of the action. -/
+/-- The transport functor of {lean}`N.toLift` along {lean}`g` is isomorphic to the transport functor
+$`E_g` of {lean}`N`. The isomorphism removes the chosen inverse of the identity fiber comparison and
+the unit comparison $`T_1 \cong 𝟭` of the action. -/
 -- `N.toLift.transport g` is by definition `e_p⁻¹ ⋙ N.jointFunctor (g, 1) ⋙ e_q`, where the
 -- fiber comparisons `e_p = (N.toLift.fiberEquivalence p).functor` are `𝟭` by `comparison_app` and
 -- `N.jointFunctor (g, 1)` is `T_1 ⋙ E_g` by `jointFunctor`. Composition of functors is

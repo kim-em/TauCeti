@@ -8,20 +8,23 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Comp
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Oplax
 
+set_option doc.verso true
+
 /-!
 # Preservation of companions and conjoints by normal oplax double functors
 
 A normal oplax double functor `F : OplaxDoubleFunctor D E` (`[F.IsNormal]`) carries a companion
-`C : Companion f` of a tight arrow `f : a ⟶ b` to a companion `F.mapCompanion C` of `F.map f`,
-whose unit and counit are obtained by composing `F.mapCell C.unit` and `F.mapCell C.counit` with
-`(F.mapUnitIso a).inv` and `F.mapUnit b`. Dually, `F` carries a conjoint `C : Conjoint f` to a
-conjoint `F.mapConjoint C` of `F.map f`. Moreover, `F.mapComp` on a pair of companions (or
-conjoints) coincides with the canonical `uniqueUpToIso` comparison and is therefore invertible.
+`C : Companion f` of a tight arrow $`f : a \longrightarrow b` to a companion `F.mapCompanion C` of
+`F.map f`, whose unit and counit are obtained by composing `F.mapCell C.unit` and
+`F.mapCell C.counit` with `(F.mapUnitIso a).inv` and `F.mapUnit b`. Dually, $`F` carries a conjoint
+`C : Conjoint f` to a conjoint `F.mapConjoint C` of `F.map f`. Moreover, `F.mapComp` on a pair of
+companions (or conjoints) coincides with the canonical `uniqueUpToIso` comparison and is therefore
+invertible.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   §6 (paragraph after Example 6.4).
 -/
 
@@ -169,8 +172,8 @@ theorem mapGlobular_companion_uniqueUpToIso_hom (F : OplaxDoubleFunctor D E) [F.
   rw [vcomp_assoc_right_globular_right, PrelaxDoubleFunctor.vcomp_mapGlobular,
     Companion.unit_vcomp_uniqueUpToIso_hom]
 
-/-- The canonical comparison between `F.mapCompanion (Companion.id a)` and `Companion.id (F.obj a)`
-is `F.mapUnit a`. -/
+/-- The canonical comparison between {lean}`F.mapCompanion (Companion.id a)` and
+{lean}`Companion.id (F.obj a)` is {lean}`F.mapUnit a`. -/
 @[simp]
 theorem mapCompanion_id_uniqueUpToIso_hom (F : OplaxDoubleFunctor D E) [F.IsNormal] (a : D) :
     ((F.mapCompanion (Companion.id a)).uniqueUpToIso
@@ -185,9 +188,9 @@ theorem mapCompanion_id_uniqueUpToIso_hom (F : OplaxDoubleFunctor D E) [F.IsNorm
   exact (PseudoDoubleCategory.vcomp_heq_vcomp _ _ _ _
     (Category.comp_id _) (Category.comp_id _)).trans (heq_of_eq (F.mapUnitIso a).inv_hom_id)
 
-/-- Under a normal oplax double functor, the composition comparison `F.mapComp` on two companions
-is the canonical comparison isomorphism between `F.mapCompanion (C₁.comp C₂)` and
-`(F.mapCompanion C₁).comp (F.mapCompanion C₂)`. -/
+/-- Under a normal oplax double functor, the composition comparison {lean}`F.mapComp` on two
+companions is the canonical comparison isomorphism between {lean}`F.mapCompanion (C₁.comp C₂)` and
+{lean}`(F.mapCompanion C₁).comp (F.mapCompanion C₂)`. -/
 theorem mapCompanion_comp_uniqueUpToIso_hom (F : OplaxDoubleFunctor D E) [F.IsNormal]
     {a b c : D} {f : a ⟶ b} {g : b ⟶ c} (C₁ : Companion f) (C₂ : Companion g) :
     ((F.mapCompanion (C₁.comp C₂)).uniqueUpToIso
@@ -228,8 +231,8 @@ theorem mapCompanion_comp_uniqueUpToIso_hom (F : OplaxDoubleFunctor D E) [F.IsNo
         vcomp_assoc_globular_middle, Cell.eq_cast_iff_heq]
       exact vcomp_heq_vcomp (D := E) _ _ _ _ _ _
 
-/-- The composition comparison `F.mapComp` of a normal oplax double functor is invertible on any
-pair of companions. -/
+/-- The composition comparison {lean}`F.mapComp` of a normal oplax double functor is invertible on
+any pair of companions. -/
 instance isIsoCell_mapComp_of_companion (F : OplaxDoubleFunctor D E) [F.IsNormal]
     {a b c : D} {f : a ⟶ b} {g : b ⟶ c} (C₁ : Companion f) (C₂ : Companion g) :
     IsIsoCell (F.mapComp C₁.loose C₂.loose) := by
@@ -392,8 +395,8 @@ theorem mapGlobular_conjoint_uniqueUpToIso_hom (F : OplaxDoubleFunctor D E) [F.I
   rw [vcomp_assoc_right_globular_right, PrelaxDoubleFunctor.vcomp_mapGlobular,
     Conjoint.unit_vcomp_uniqueUpToIso_hom]
 
-/-- The canonical comparison between `F.mapConjoint (Conjoint.id a)` and `Conjoint.id (F.obj a)`
-is `F.mapUnit a`. -/
+/-- The canonical comparison between {lean}`F.mapConjoint (Conjoint.id a)` and
+{lean}`Conjoint.id (F.obj a)` is {lean}`F.mapUnit a`. -/
 @[simp]
 theorem mapConjoint_id_uniqueUpToIso_hom (F : OplaxDoubleFunctor D E) [F.IsNormal] (a : D) :
     ((F.mapConjoint (Conjoint.id a)).uniqueUpToIso
@@ -408,9 +411,9 @@ theorem mapConjoint_id_uniqueUpToIso_hom (F : OplaxDoubleFunctor D E) [F.IsNorma
   exact (PseudoDoubleCategory.vcomp_heq_vcomp _ _ _ _
     (Category.comp_id _) (Category.comp_id _)).trans (heq_of_eq (F.mapUnitIso a).inv_hom_id)
 
-/-- Under a normal oplax double functor, the composition comparison `F.mapComp` on two conjoints
-is the canonical comparison isomorphism between `F.mapConjoint (C₁.comp C₂)` and
-`(F.mapConjoint C₁).comp (F.mapConjoint C₂)`. -/
+/-- Under a normal oplax double functor, the composition comparison {lean}`F.mapComp` on two
+conjoints is the canonical comparison isomorphism between {lean}`F.mapConjoint (C₁.comp C₂)` and
+{lean}`(F.mapConjoint C₁).comp (F.mapConjoint C₂)`. -/
 theorem mapConjoint_comp_uniqueUpToIso_hom (F : OplaxDoubleFunctor D E) [F.IsNormal]
     {a b c : D} {f : a ⟶ b} {g : b ⟶ c} (C₁ : Conjoint f) (C₂ : Conjoint g) :
     ((F.mapConjoint (C₁.comp C₂)).uniqueUpToIso
@@ -452,8 +455,8 @@ theorem mapConjoint_comp_uniqueUpToIso_hom (F : OplaxDoubleFunctor D E) [F.IsNor
         vcomp_assoc_globular_middle, Cell.eq_cast_iff_heq]
       exact vcomp_heq_vcomp (D := E) _ _ _ _ _ _
 
-/-- The composition comparison `F.mapComp` of a normal oplax double functor is invertible on any
-pair of conjoints. -/
+/-- The composition comparison {lean}`F.mapComp` of a normal oplax double functor is invertible on
+any pair of conjoints. -/
 instance isIsoCell_mapComp_of_conjoint (F : OplaxDoubleFunctor D E) [F.IsNormal]
     {a b c : D} {f : a ⟶ b} {g : b ⟶ c} (C₁ : Conjoint f) (C₂ : Conjoint g) :
     IsIsoCell (F.mapComp C₂.loose C₁.loose) := by

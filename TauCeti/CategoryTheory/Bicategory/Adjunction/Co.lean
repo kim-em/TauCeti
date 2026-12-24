@@ -7,15 +7,21 @@ module
 
 public import TauCeti.CategoryTheory.Bicategory.Co
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjunctions in the 2-cell dual
 
-Reversing the 2-cells of a bicategory exchanges left and right adjoints. An adjunction
-`f ⊣ g` gives an adjunction `op g ⊣ op f` in `TauCeti.Bicategory.Co B`, whose unit is the
-opposite of the original counit and whose counit is the opposite of the original unit.
-The constructions `Adjunction.co` and `Adjunction.unco` are mutually inverse on specified
-adjunctions, including their units and counits, and are bundled as `Adjunction.coEquiv`.
+Reversing the 2-cells of a bicategory exchanges left and right adjoints. An adjunction $`f \dashv g`
+gives an adjunction $`\operatorname{op}(g) \dashv \operatorname{op}(f)` in
+{forward_lean}`TauCeti.Bicategory.Co B`, whose unit is the opposite of the original counit and whose
+counit is the opposite of the original unit. The constructions
+{forward (full := CategoryTheory.Bicategory.Adjunction.co)}`Adjunction.co` and
+{forward (full := CategoryTheory.Bicategory.Adjunction.unco)}`Adjunction.unco` are mutually inverse
+on specified adjunctions, including their units and counits, and are bundled as
+{forward (full := CategoryTheory.Bicategory.Adjunction.coEquiv)}`Adjunction.coEquiv`.
 
 This duality allows results about right adjoints to be used for left adjoints while retaining
 the specified adjunction data, for example when tight duality exchanges companions and
@@ -23,10 +29,10 @@ conjoints in a pseudo double category.
 
 ## References
 
-* G. M. Kelly and R. Street, *Review of the elements of 2-categories*, Category Seminar,
-  Lecture Notes in Mathematics **420** (1974), 75–103: duality of 2-categories.
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of
-  Categories **20** (2008), no. 18, 650–738, §5: companion–conjoint adjunctions.
+* G. M. Kelly and R. Street, _Review of the elements of 2-categories_, Category Seminar,
+  Lecture Notes in Mathematics *420* (1974), 75–103: duality of 2-categories.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of
+  Categories *20* (2008), no. 18, 650–738, §5: companion–conjoint adjunctions.
 -/
 
 public section

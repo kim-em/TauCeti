@@ -6,21 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Bicategory.CatEnriched
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Invertible `2`-cells of `Cat`-enriched ordinary categories
+# Invertible $`2`-cells of {forward_lean (ns := CategoryTheory.CatEnrichedOrdinary)}`Cat`-enriched
+ordinary categories
 
-In the strict bicategory `CatEnrichedOrdinary C` of a `Cat`-enriched ordinary category `C`, the
-`2`-cells `f ⟶ g` are by definition the morphisms `homEquiv f ⟶ homEquiv g` of the hom-category.
-Accordingly, the invertible `2`-cells `f ≅ g` are the isomorphisms `homEquiv f ≅ homEquiv g`
-(`CategoryTheory.CatEnrichedOrdinary.isoEquiv`). This identifies, for instance, the invertible
-natural transformations of the bicategory of quasicategories with the isomorphisms of the homotopy
-categories of their functor quasicategories.
+In the strict bicategory
+{forward_lean (ns := CategoryTheory.CatEnrichedOrdinary)}`CatEnrichedOrdinary C` of a
+{forward_lean (ns := CategoryTheory.CatEnrichedOrdinary)}`Cat`-enriched ordinary category $`C`, the
+$`2`-cells $`f \longrightarrow g` are by definition the morphisms
+$`\operatorname{homEquiv}(f) \longrightarrow \operatorname{homEquiv}(g)` of the hom-category.
+Accordingly, the invertible $`2`-cells $`f \cong g` are the isomorphisms
+$`\operatorname{homEquiv}(f) \cong \operatorname{homEquiv}(g)`
+({forward}`CategoryTheory.CatEnrichedOrdinary.isoEquiv`). This identifies, for instance, the
+invertible natural transformations of the bicategory of quasicategories with the isomorphisms of the
+homotopy categories of their functor quasicategories.
 
 ## Main declarations
 
-* `CategoryTheory.CatEnrichedOrdinary.isoEquiv`: invertible `2`-cells `f ≅ g` are isomorphisms
-  `homEquiv f ≅ homEquiv g`.
+* {forward}`CategoryTheory.CatEnrichedOrdinary.isoEquiv`: invertible $`2`-cells $`f \cong g` are
+  isomorphisms $`\operatorname{homEquiv}(f) \cong \operatorname{homEquiv}(g)`.
 -/
 
 public section
@@ -31,8 +39,8 @@ namespace CategoryTheory.CatEnrichedOrdinary
 
 variable {C : Type u} [Category.{v} C] [EnrichedOrdinaryCategory Cat.{v', u'} C]
 
-/-- The invertible `2`-cells `f ≅ g` of `CatEnrichedOrdinary C` are the isomorphisms
-`homEquiv f ≅ homEquiv g` of the hom-category. -/
+/-- The invertible $`2`-cells $`f \cong g` of {lean}`CatEnrichedOrdinary C` are the isomorphisms
+{lean}`homEquiv f ≅ homEquiv g` of the hom-category. -/
 def isoEquiv {X Y : CatEnrichedOrdinary C} {f g : X ⟶ Y} :
     (f ≅ g) ≃ (homEquiv f ≅ homEquiv g) where
   toFun α :=

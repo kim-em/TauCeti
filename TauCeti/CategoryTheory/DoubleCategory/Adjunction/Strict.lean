@@ -11,6 +11,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.Implicit.RepresentedFunctor.
 public import TauCeti.CategoryTheory.Bicategory.Adj.Strict
 import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Vertical.Bicategory
 
+set_option doc.verso true
+
 /-!
 # Strictness of represented adjoint squares
 
@@ -20,19 +22,21 @@ their derived unitors and associators, not only associativity and units of the c
 composition of generators. Together these instances supply the strictness
 hypotheses required to extract ordinary double categories from represented adjoint squares.
 
-Both left-adjoint strictness instances use the strictly inverse evaluation and
-inclusion 2-functors identifying the horizontal generator bicategory with `B` and the
-vertical generator bicategory with `Co (Adj B)`, the 2-cell dual of the bicategory of
-specified adjunctions (whose strictness comes from `Adj.instStrict` and `Co.instStrict`).
-The represented double isomorphism of mates transfers both instances to right-adjoint
-squares, so no separate coherence calculation is needed there.
+Both left-adjoint strictness instances use the strictly inverse evaluation and inclusion 2-functors
+identifying the horizontal generator bicategory with $`B` and the vertical generator bicategory with
+{name (full := TauCeti.Bicategory.Co)}`Co` ({name (full := CategoryTheory.Bicategory.Adj)}`Adj`
+$`B`), the 2-cell dual of the bicategory of specified adjunctions (whose strictness comes from
+{name (full := CategoryTheory.Bicategory.Adj.instStrict)}`Adj.instStrict` and
+{name (full := TauCeti.Bicategory.Co.instStrict)}`Co.instStrict`). The represented double
+isomorphism of mates transfers both instances to right-adjoint squares, so no separate coherence
+calculation is needed there.
 
 ## References
 
-* G. M. Kelly and R. Street, *Review of the elements of 2-categories*, Category
-  Seminar, Lecture Notes in Mathematics **420** (1974), Proposition 2.2.
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied
-  Categorical Structures **34** (2026), article 26; Example 3.10.
+* G. M. Kelly and R. Street, _Review of the elements of 2-categories_, Category
+  Seminar, Lecture Notes in Mathematics *420* (1974), Proposition 2.2.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied
+  Categorical Structures *34* (2026), article 26; Example 3.10.
 -/
 
 public section

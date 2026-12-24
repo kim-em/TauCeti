@@ -11,6 +11,8 @@ public import TauCeti.CategoryTheory.Bicategory.FunctorBicategory.Precomp
 
 import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Cat
 
+set_option doc.verso true
+
 /-!
 # Pullback of morphisms of equivariant lifts
 
@@ -22,15 +24,17 @@ symmetry category. The fiber comparison retains the original
 invertible modification, evaluated at the image parameter.
 
 This construction uses the whiskering of strong transformations and modifications in
-`Pseudofunctor.precomp`, and the fiber comparison of `EquivariantGroupoidLift.pullback`.
-The unit and composition modifications have identity joint components; all five
-pseudofunctor coherence laws are inherited from native precomposition. Thus reindexing retains
-compatibility with the prescribed symmetry actions, not just the joint functors.
+{name (full := CategoryTheory.Pseudofunctor.precomp)}`Pseudofunctor.precomp`, and the fiber
+comparison of
+{name (full := TauCeti.EquivariantGroupoidLift.pullback)}`EquivariantGroupoidLift.pullback`. The
+unit and composition modifications have identity joint components; all five pseudofunctor coherence
+laws are inherited from native precomposition. Thus reindexing retains compatibility with the
+prescribed symmetry actions, not just the joint functors.
 
 ## References
 
-* Niles Johnson and Donald Yau, *2-Dimensional Categories*, Chapter 4.
-* Edward Frenkel, *Langlands Correspondence for Loop Groups*: descent of families of local
+* Niles Johnson and Donald Yau, _2-Dimensional Categories_, Chapter 4.
+* Edward Frenkel, _Langlands Correspondence for Loop Groups_: descent of families of local
   categories along equivalences of parameter groupoids.
 -/
 

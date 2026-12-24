@@ -6,17 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Bicategory.Opposites
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The 1-cell opposite of a bicategory
 
-Mathlib's `Bᵒᵖ` reverses the 1-morphisms of a bicategory `B` and keeps the direction of the
-2-morphisms. Its 2-morphisms are wrapped in the structure `Bicategory.Opposite.Hom2`. This file
-gives the extensionality lemma that reduces an equation in `Bᵒᵖ` to an equation in `B`.
+Mathlib's $`B^{\mathrm{op}}` reverses the 1-morphisms of a bicategory $`B` and keeps the direction
+of the 2-morphisms. Its 2-morphisms are wrapped in the structure {name}`Bicategory.Opposite.Hom2`.
+This file gives the extensionality lemma that reduces an equation in $`B^{\mathrm{op}}` to an
+equation in $`B`.
 
 ## Main results
 
-* `Bicategory.Opposite.hom2_ext`: 2-morphisms of `Bᵒᵖ` with equal unwrappings are equal.
+* {forward}`Bicategory.Opposite.hom2_ext`: 2-morphisms of $`B^{\mathrm{op}}` with equal unwrappings
+  are equal.
 -/
 
 public section

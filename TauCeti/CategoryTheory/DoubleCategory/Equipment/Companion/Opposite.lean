@@ -8,36 +8,47 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Comp
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Opposite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Companions and conjoints under tight and loose opposites
 
-In a pseudo double category `D`, passing to the loose opposite `LooseOp D` (`Dˡᵒᵖ`) or to the
-tight opposite `Dᵒᵖ` exchanges companions and conjoints:
+In a pseudo double category $`D`, passing to the loose opposite
+{forward_lean (ns := TauCeti.LooseOp)}`LooseOp D` ($`D^{lop}`) or to the tight opposite
+$`D^{\mathrm{op}}` exchanges companions and conjoints:
 
-* A companion of `LooseOp.lopHom f` in `LooseOp D` is the same as a conjoint of `f` in `D`, and a
-  conjoint of `LooseOp.lopHom f` in `LooseOp D` is the same as a companion of `f` in `D`.
-* A companion of `f.op` in `Dᵒᵖ` is the same as a conjoint of `f` in `D` (with unit and counit
-  swapped), and a conjoint of `f.op` in `Dᵒᵖ` is the same as a companion of `f` in `D`.
+* A companion of {name}`TauCeti.LooseOp.lopHom` applied to $`f` in
+  {forward_lean (ns := TauCeti.LooseOp)}`LooseOp D` is the same as a conjoint of $`f` in $`D`, and a
+  conjoint of {name}`TauCeti.LooseOp.lopHom` applied to $`f` in
+  {forward_lean (ns := TauCeti.LooseOp)}`LooseOp D` is the same as a companion of $`f` in $`D`.
+* A companion of $`f^{\mathrm{op}}` in $`D^{\mathrm{op}}` is the same as a conjoint of $`f` in $`D`
+  (with unit and counit swapped), and a conjoint of $`f^{\mathrm{op}}` in $`D^{\mathrm{op}}` is the
+  same as a companion of $`f` in $`D`.
 
 ## Main declarations
 
-* `TauCeti.Companion.looseOpEquivConjoint` and `TauCeti.Conjoint.looseOpEquivCompanion`:
-  equivalences exchanging companions and conjoints under `LooseOp D`.
-* `TauCeti.LooseOp.hasCompanions`, `TauCeti.LooseOp.hasConjoints`,
-  `TauCeti.hasCompanions_looseOp_iff`, and `TauCeti.hasConjoints_looseOp_iff`.
-* `TauCeti.Companion.tightOpEquivConjoint` and `TauCeti.Conjoint.tightOpEquivCompanion`:
-  equivalences exchanging companions and conjoints under `Dᵒᵖ`, together with compatibility
-  lemmas for `idIso`, `comp`, and `compIso`.
-* `TauCeti.TightOp.hasCompanions`, `TauCeti.TightOp.hasConjoints`,
-  `TauCeti.hasCompanions_tightOp_iff`, and `TauCeti.hasConjoints_tightOp_iff`.
+* {forward}`TauCeti.Companion.looseOpEquivConjoint` and
+  {forward}`TauCeti.Conjoint.looseOpEquivCompanion`: equivalences exchanging companions and
+  conjoints under {forward_lean (ns := TauCeti.LooseOp)}`LooseOp D`.
+* {forward}`TauCeti.LooseOp.hasCompanions`, {forward}`TauCeti.LooseOp.hasConjoints`,
+  {forward}`TauCeti.hasCompanions_looseOp_iff`, and {forward}`TauCeti.hasConjoints_looseOp_iff`.
+* {forward}`TauCeti.Companion.tightOpEquivConjoint` and
+  {forward}`TauCeti.Conjoint.tightOpEquivCompanion`: equivalences exchanging companions and
+  conjoints under $`D^{\mathrm{op}}`, together with compatibility lemmas for
+  {name}`TauCeti.Companion.idIso`/{name}`TauCeti.Conjoint.idIso`,
+  {name}`TauCeti.Companion.comp`/{name}`TauCeti.Conjoint.comp`, and
+  {name}`TauCeti.Companion.compIso`/{name}`TauCeti.Conjoint.compIso`.
+* {forward}`TauCeti.TightOp.hasCompanions`, {forward}`TauCeti.TightOp.hasConjoints`,
+  {forward}`TauCeti.hasCompanions_tightOp_iff`, and {forward}`TauCeti.hasConjoints_tightOp_iff`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §4.
-* M. Grandis and R. Paré, *Adjoints for double categories*, Cahiers de Topologie et Géométrie
-  Différentielle Catégoriques **45** (2004), no. 3, 193–240, §1.2.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §4.
+* M. Grandis and R. Paré, _Adjoints for double categories_, Cahiers de Topologie et Géométrie
+  Différentielle Catégoriques *45* (2004), no. 3, 193–240, §1.2.
 -/
 
 public section
@@ -55,8 +66,10 @@ section LooseOp
 
 variable {D : Type u} [Category.{v} D] [PseudoDoubleCategoryStruct.{u, v, w, x} D]
 
-/-- A companion of `LooseOp.lopHom f` in `LooseOp D` is equivalently a conjoint of `f` in `D`.
-Exposed so consumers can compute `unit`/`counit` types from the underlying loose arrow. -/
+/-- A companion of {lean}`LooseOp.lopHom f` in {lean}`LooseOp D` is equivalently a conjoint of
+{lean}`f` in {lean}`D`. Exposed so consumers can compute
+{name (full := CategoryTheory.Equivalence.unit)}`unit`/{name (full := CategoryTheory.Equivalence.counit)}`counit`
+types from the underlying loose arrow. -/
 @[expose]
 def Companion.looseOpEquivConjoint {a b : D} (f : a ⟶ b) :
     Companion (LooseOp.lopHom f) ≃ Conjoint f where
@@ -108,8 +121,10 @@ theorem Companion.looseOpEquivConjoint_symm_counit {a b : D} {f : a ⟶ b} (G : 
 theorem Companion.looseOpEquivConjoint_symm_unit {a b : D} {f : a ⟶ b} (G : Conjoint f) :
     ((Companion.looseOpEquivConjoint f).symm G).unit = LooseOp.Cell.lop G.unit := (rfl)
 
-/-- A conjoint of `LooseOp.lopHom f` in `LooseOp D` is equivalently a companion of `f` in `D`.
-Exposed so consumers can compute `unit`/`counit` types from the underlying loose arrow. -/
+/-- A conjoint of {lean}`LooseOp.lopHom f` in {lean}`LooseOp D` is equivalently a companion of
+{lean}`f` in {lean}`D`. Exposed so consumers can compute
+{name (full := CategoryTheory.Equivalence.unit)}`unit`/{name (full := CategoryTheory.Equivalence.counit)}`counit`
+types from the underlying loose arrow. -/
 @[expose]
 def Conjoint.looseOpEquivCompanion {a b : D} (f : a ⟶ b) :
     Conjoint (LooseOp.lopHom f) ≃ Companion f where
@@ -195,9 +210,10 @@ section TightOp
 
 variable {D : Type u} [Category.{v} D] [PseudoDoubleCategory.{u, v, w, x} D]
 
-/-- A companion of `f.op` in `Dᵒᵖ` is equivalently a conjoint of `f` in `D`, with unit and counit
-interchanged. Exposed so consumers can compute `unit`/`counit` types from the underlying loose
-arrow. -/
+/-- A companion of {lean}`f.op` in $`D^{\mathrm{op}}` is equivalently a conjoint of {lean}`f` in
+{lean}`D`, with unit and counit interchanged. Exposed so consumers can compute
+{name (full := CategoryTheory.Equivalence.unit)}`unit`/{name (full := CategoryTheory.Equivalence.counit)}`counit`
+types from the underlying loose arrow. -/
 @[expose]
 def Companion.tightOpEquivConjoint {a b : D} (f : a ⟶ b) :
     Companion f.op ≃ Conjoint f where
@@ -255,9 +271,10 @@ theorem Companion.tightOpEquivConjoint_symm_counit {a b : D} {f : a ⟶ b} (G : 
 theorem Companion.tightOpEquivConjoint_symm_unit {a b : D} {f : a ⟶ b} (G : Conjoint f) :
     ((Companion.tightOpEquivConjoint f).symm G).unit = TightOp.Cell.op G.counit := (rfl)
 
-/-- A conjoint of `f.op` in `Dᵒᵖ` is equivalently a companion of `f` in `D`, with unit and counit
-interchanged. Exposed so consumers can compute `unit`/`counit` types from the underlying loose
-arrow. -/
+/-- A conjoint of {lean}`f.op` in $`D^{\mathrm{op}}` is equivalently a companion of {lean}`f` in
+{lean}`D`, with unit and counit interchanged. Exposed so consumers can compute
+{name (full := CategoryTheory.Equivalence.unit)}`unit`/{name (full := CategoryTheory.Equivalence.counit)}`counit`
+types from the underlying loose arrow. -/
 @[expose]
 def Conjoint.tightOpEquivCompanion {a b : D} (f : a ⟶ b) :
     Conjoint f.op ≃ Companion f where
@@ -315,8 +332,8 @@ theorem Conjoint.tightOpEquivCompanion_symm_counit {a b : D} {f : a ⟶ b} (F : 
 theorem Conjoint.tightOpEquivCompanion_symm_unit {a b : D} {f : a ⟶ b} (F : Companion f) :
     ((Conjoint.tightOpEquivCompanion f).symm F).unit = TightOp.Cell.op F.counit := (rfl)
 
-/-- Under tight duality, the `idIso` hom of a dualized conjoint `F : Conjoint (𝟙 a)` unwraps to
-`F.idIso.inv`. -/
+/-- Under tight duality, the {name}`TauCeti.Companion.idIso`/{name}`TauCeti.Conjoint.idIso` hom of a
+dualized conjoint {lean}`F : Conjoint (𝟙 a)` unwraps to {lean}`F.idIso.inv`. -/
 theorem Companion.tightOpEquivConjoint_symm_idIso_hom {a : D} (F : Conjoint (𝟙 a)) :
     TightOp.Cell.unop (((Companion.tightOpEquivConjoint (𝟙 a)).symm F).idIso).hom =
       F.idIso.inv := by
@@ -328,8 +345,8 @@ theorem Companion.tightOpEquivConjoint_symm_idIso_hom {a : D} (F : Conjoint (�
   rw [TightOp.unop_vcomp] at hc'
   exact hc'
 
-/-- Under tight duality, the `idIso` hom of a dualized companion `G : Companion (𝟙 a)` unwraps to
-`G.idIso.inv`. -/
+/-- Under tight duality, the {name}`TauCeti.Companion.idIso`/{name}`TauCeti.Conjoint.idIso` hom of a
+dualized companion {lean}`G : Companion (𝟙 a)` unwraps to {lean}`G.idIso.inv`. -/
 theorem Conjoint.tightOpEquivCompanion_symm_idIso_hom {a : D} (G : Companion (𝟙 a)) :
     TightOp.Cell.unop (((Conjoint.tightOpEquivCompanion (𝟙 a)).symm G).idIso).hom =
       G.idIso.inv := by
@@ -369,8 +386,8 @@ theorem Conjoint.tightOpEquivCompanion_symm_comp_counit {a b c : D} {f : a ⟶ b
   exact PseudoDoubleCategory.vcomp_assoc F.unit (rightUnitorInv F.loose)
     (hcomp (cellId F.loose) G.unit)
 
-/-- Under tight duality, the inverse of `Companion.compIso` on dualized conjoints unwraps to the
-forward `Conjoint.compIso` hom. -/
+/-- Under tight duality, the inverse of {name}`Companion.compIso` on dualized conjoints unwraps to
+the forward {name}`Conjoint.compIso` hom. -/
 theorem Companion.tightOpEquivConjoint_symm_compIso_inv {a b c : D} {f : a ⟶ b} {g : b ⟶ c}
     (FG : Conjoint (f ≫ g)) (F : Conjoint f) (G : Conjoint g) :
     TightOp.Cell.unop (((Companion.tightOpEquivConjoint (f ≫ g)).symm FG).compIso
@@ -393,8 +410,8 @@ theorem Companion.tightOpEquivConjoint_symm_compIso_inv {a b c : D} {f : a ⟶ b
   rw [TightOp.unop_vcomp] at hu
   exact hu
 
-/-- Under tight duality, the inverse of `Conjoint.compIso` on dualized companions unwraps to the
-forward `Companion.compIso` hom. -/
+/-- Under tight duality, the inverse of {name}`Conjoint.compIso` on dualized companions unwraps to
+the forward {name}`Companion.compIso` hom. -/
 theorem Conjoint.tightOpEquivCompanion_symm_compIso_inv {a b c : D} {f : a ⟶ b} {g : b ⟶ c}
     (FG : Companion (f ≫ g)) (F : Companion f) (G : Companion g) :
     TightOp.Cell.unop (((Conjoint.tightOpEquivCompanion (f ≫ g)).symm FG).compIso

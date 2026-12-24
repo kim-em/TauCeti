@@ -8,25 +8,28 @@ module
 public import Mathlib.CategoryTheory.Galois.Examples
 public import Mathlib.CategoryTheory.Galois.IsFundamentalgroup
 public import TauCeti.Topology.Algebra.Group.Profinite.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Profinite completion and finite group actions
 
-The action of an abstract group `G` on a finite set extends uniquely and continuously to the
-profinite completion of `G`. These extensions are natural in the finite `G`-set, and together
+The action of an abstract group $`G` on a finite set extends uniquely and continuously to the
+profinite completion of $`G`. These extensions are natural in the finite $`G`-set, and together
 exhibit the profinite completion as the fundamental group of the forgetful fibre functor from
-finite `G`-sets.
+finite $`G`-sets.
 
 ## Main declarations
 
-* `TauCeti.ProfiniteCompletion.actionHom`: the continuous permutation representation
-  extending a finite `G`-action.
-* `TauCeti.ProfiniteCompletion.etaFn_smul`: the extended action restricts to the original action
-  along the canonical map from `G`.
-* `TauCeti.ProfiniteCompletion.instIsFundamentalGroup`: the profinite completion is a fundamental
-  group of the forgetful functor on finite `G`-sets. Consequently
-  `CategoryTheory.PreGaloisCategory.toAutMulEquiv` identifies the profinite completion with the
-  automorphism group of that functor.
+* {forward}`TauCeti.ProfiniteCompletion.actionHom`: the continuous permutation representation
+  extending a finite $`G`-action.
+* {forward}`TauCeti.ProfiniteCompletion.etaFn_smul`: the extended action restricts to the original
+  action along the canonical map from $`G`.
+* {forward}`TauCeti.ProfiniteCompletion.instIsFundamentalGroup`: the profinite completion is a
+  fundamental group of the forgetful functor on finite $`G`-sets. Consequently
+  {name}`CategoryTheory.PreGaloisCategory.toAutMulEquiv` identifies the profinite completion with
+  the automorphism group of that functor.
 
 The construction uses Mathlib's profinite completion and its universal property.
 -/
@@ -45,7 +48,7 @@ namespace TauCeti.ProfiniteCompletion
 variable (G : Type u) [Group G]
 
 /-- The continuous permutation representation of the profinite completion extending a finite
-`G`-action. -/
+{lean}`G`-action. -/
 private def continuousActionHom (A : Action FintypeCat.{u} G) :
     ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of G) ⟶
       ProfiniteGrp.ofFiniteGrp (FiniteGrp.of (Equiv.Perm A.V)) :=
@@ -53,7 +56,8 @@ private def continuousActionHom (A : Action FintypeCat.{u} G) :
     (P := ProfiniteGrp.ofFiniteGrp (FiniteGrp.of (Equiv.Perm A.V)))
     (GrpCat.ofHom (MulAction.toPermHom G A.V))
 
-/-- The permutation representation of the profinite completion extending a finite `G`-action. -/
+/-- The permutation representation of the profinite completion extending a finite {lean}`G`-action.
+-/
 def actionHom (A : Action FintypeCat.{u} G) :
     ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of G) →* Equiv.Perm A.V := by
   let f := (continuousActionHom G A).hom.toMonoidHom
@@ -61,7 +65,7 @@ def actionHom (A : Action FintypeCat.{u} G) :
   change ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of G) →* Equiv.Perm A.V at f
   exact f
 
-/-- The profinite completion acts on every finite `G`-set. -/
+/-- The profinite completion acts on every finite {lean}`G`-set. -/
 @[instance_reducible]
 instance instMulAction (A : Action FintypeCat.{u} G) : MulAction
     (ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of G)) A.V where
@@ -77,14 +81,15 @@ instance instMulAction (A : Action FintypeCat.{u} G) : MulAction
     rw [map_mul (actionHom G A) g h]
     rfl
 
-/-- Specialize `instMulAction` to assist typeclass inference: `Action.forget` is not reducible,
-so instance synthesis does not see `(Action.forget FintypeCat G).obj A` as `A.V`. -/
+/-- Specialize {name}`instMulAction` to assist typeclass inference: {name}`Action.forget` is not
+reducible, so instance synthesis does not see {lean}`(Action.forget FintypeCat G).obj A` as
+{lean}`A.V`. -/
 instance instMulActionForgetObj (A : Action FintypeCat.{u} G) : MulAction
     (ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of G))
     ((Action.forget FintypeCat G).obj A) :=
   instMulAction G A
 
-/-- The extended permutation representation restricts along `G → Ĝ` to the original one. -/
+/-- The extended permutation representation restricts along $`G \to \hat{G}` to the original one. -/
 @[simp]
 theorem actionHom_etaFn (A : Action FintypeCat.{u} G) (g : G) :
     actionHom G A (ProfiniteGrp.ProfiniteCompletion.etaFn (GrpCat.of G) g) =
@@ -97,7 +102,8 @@ theorem actionHom_etaFn (A : Action FintypeCat.{u} G) (g : G) :
     MulAction.toPermHom G A.V g at h
   exact h
 
-/-- The extended action restricts along the canonical map `G → Ĝ` to the original action. -/
+/-- The extended action restricts along the canonical map $`G \to \hat{G}` to the original action.
+-/
 @[simp]
 theorem etaFn_smul (A : Action FintypeCat.{u} G) (g : G) (x : A.V) :
     ProfiniteGrp.ProfiniteCompletion.etaFn (GrpCat.of G) g • x = g • x := by
@@ -114,7 +120,7 @@ theorem continuous_actionHom (A : Action FintypeCat.{u} G) :
   -- `ofFiniteGrp` hides its discrete underlying permutation group.
   (continuousActionHom G A).hom.continuous_toFun
 
-/-- The extended action on a finite `G`-set is continuous when the set has the discrete
+/-- The extended action on a finite {lean}`G`-set is continuous when the set has the discrete
 topology. -/
 theorem continuousSMul (A : Action FintypeCat.{u} G) :
     @ContinuousSMul
@@ -134,7 +140,7 @@ theorem continuousSMul (A : Action FintypeCat.{u} G) :
     continuous_of_discreteTopology
   exact heval.comp (hf.prodMap (continuous_id : Continuous (id : A.V → A.V)))
 
-/-- The profinite-completion actions on finite `G`-sets are natural in equivariant maps. -/
+/-- The profinite-completion actions on finite {lean}`G`-sets are natural in equivariant maps. -/
 instance instIsNaturalSMul : CategoryTheory.PreGaloisCategory.IsNaturalSMul
     (Action.forget FintypeCat.{u} G)
     (ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of G)) where
@@ -164,7 +170,7 @@ instance instIsNaturalSMul : CategoryTheory.PreGaloisCategory.IsNaturalSMul
           exact ConcreteCategory.congr_hom (f.comm a) x)
     exact congrFun hfun g
 
-/-- On a connected finite `G`-set, the profinite-completion action is transitive. -/
+/-- On a connected finite {lean}`G`-set, the profinite-completion action is transitive. -/
 theorem isPretransitive_of_isConnected (A : Action FintypeCat.{u} G)
     [CategoryTheory.PreGaloisCategory.IsConnected A] :
     MulAction.IsPretransitive
@@ -176,8 +182,8 @@ theorem isPretransitive_of_isConnected (A : Action FintypeCat.{u} G)
       rw [etaFn_smul]
       exact hg⟩
 
-/-- On the finite quotient by `H`, acting on the identity coset reads the `H`-coordinate of
-an element of the profinite completion. -/
+/-- On the finite quotient by {lean}`H`, acting on the identity coset reads the {lean}`H`-coordinate
+of an element of the profinite completion. -/
 theorem actionHom_one_quotient (H : FiniteIndexNormalSubgroup G)
     (g : ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of G)) :
     let A : Action FintypeCat.{u} G := G ⧸ₐ H.toSubgroup
@@ -210,7 +216,7 @@ theorem actionHom_one_quotient (H : FiniteIndexNormalSubgroup G)
       exact mul_one (QuotientGroup.mk a : G ⧸ H.toSubgroup))
   exact congrFun hfun g
 
-/-- An element of the profinite completion acting trivially on every finite `G`-set is the
+/-- An element of the profinite completion acting trivially on every finite {lean}`G`-set is the
 identity. The regular actions on the finite quotients detect all coordinates of the limit. -/
 theorem eq_one_of_forall_smul_eq
     (g : ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of G))
@@ -230,8 +236,8 @@ theorem eq_one_of_forall_smul_eq
   rw [← coordinateHom_apply G H g, ← coordinateHom_apply G H 1, map_one]
   exact hg'
 
-/-- The profinite completion of `G` is a fundamental group of the forgetful fibre functor on
-finite `G`-sets. -/
+/-- The profinite completion of {lean}`G` is a fundamental group of the forgetful fibre functor on
+finite {lean}`G`-sets. -/
 instance instIsFundamentalGroup : CategoryTheory.PreGaloisCategory.IsFundamentalGroup
     (Action.forget FintypeCat.{u} G)
     (ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of G)) where

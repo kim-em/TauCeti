@@ -10,40 +10,63 @@ public import Mathlib.CategoryTheory.Bicategory.FunctorBicategory.Pseudo
 public import Mathlib.CategoryTheory.Bicategory.Strict.Pseudofunctor
 public import Mathlib.CategoryTheory.Groupoid
 public import TauCeti.CategoryTheory.Category.Cat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Whiskering strong transformations by a pseudofunctor
 
-For a pseudofunctor `P : B ⥤ᵖ B'` and a strong transformation `η : F ⟶ G` between pseudofunctors
-`F G : B' ⥤ᵖ C`, the strong transformation `P.whiskerLeft η : P.comp F ⟶ P.comp G` has
-components `η.app (P.obj a)` and naturality isomorphisms `η.naturality (P.map f)`. This is the
-bicategorical analogue of `Functor.whiskerLeft`. Restricting a strong transformation along an
-inclusion of bicategories, for instance to a fiber of a product of locally discrete
-bicategories, is an instance of this construction. Extensionality for strong transformations and
-invertible modifications (`StrongTrans.ext`, `StrongTrans.hext`,
-`StrongTrans.hext_of_naturality_hom`, `StrongTrans.iso_hext`)
+For a pseudofunctor $`P` from $`B` to $`B'` and a strong transformation
+$`\eta : F \longrightarrow G` between pseudofunctors $`F, G` from $`B'` to $`C`, the strong
+transformation
+$`\operatorname{whiskerLeft}(P, \eta) : \operatorname{comp}(P, F) \longrightarrow \operatorname{comp}(P, G)`
+has components $`\operatorname{app}(\eta, \operatorname{obj}(P, a))` and naturality isomorphisms
+$`\operatorname{naturality}(\eta, \operatorname{map}(P, f))`. This is the bicategorical analogue of
+{name (full := CategoryTheory.Functor.whiskerLeft)}`Functor.whiskerLeft`. Restricting a strong
+transformation along an inclusion of bicategories, for instance to a fiber of a product of locally
+discrete bicategories, is an instance of this construction. Extensionality for strong
+transformations and invertible modifications
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.ext)}`StrongTrans.ext`,
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.hext)}`StrongTrans.hext`,
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.hext_of_naturality_hom)}`StrongTrans.hext_of_naturality_hom`,
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.iso_hext)}`StrongTrans.iso_hext`)
 supports reasoning across equal pseudofunctors.
 
 Whiskering preserves identities and composites up to the invertible modifications
-`Pseudofunctor.whiskerLeftId` and `Pseudofunctor.whiskerLeftComp`, whose components are
-identities. The file also records `Pseudofunctor.StrongTrans.isoApp`, the component
-`η.app a ≅ θ.app a` of an invertible modification `η ≅ θ`, analogous to `Iso.app` for natural
-isomorphisms. Conversely, `StrongTrans.isIso_of_isIso_app` proves that a modification is
-invertible whenever all its components are invertible. Consequently, strong transformations into
-a `Cat`-valued pseudofunctor whose fibres are groupoids form a groupoid
-(`Pseudofunctor.isGroupoid_hom`).
+{forward (full := CategoryTheory.Pseudofunctor.whiskerLeftId)}`Pseudofunctor.whiskerLeftId` and
+{forward (full := CategoryTheory.Pseudofunctor.whiskerLeftComp)}`Pseudofunctor.whiskerLeftComp`,
+whose components are identities. The file also records
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.isoApp)}`Pseudofunctor.StrongTrans.isoApp`,
+the component $`\operatorname{app}(\eta, a) \cong \operatorname{app}(\theta, a)` of an invertible
+modification $`\eta \cong \theta`, analogous to {name (full := CategoryTheory.Iso.app)}`Iso.app` for
+natural isomorphisms. Conversely,
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.isIso_of_isIso_app)}`StrongTrans.isIso_of_isIso_app`
+proves that a modification is invertible whenever all its components are invertible. Consequently,
+strong transformations into a
+{forward_lean (ns := CategoryTheory.Pseudofunctor.StrongTrans)}`Cat`-valued pseudofunctor whose
+fibres are groupoids form a groupoid
+({forward (full := CategoryTheory.Pseudofunctor.isGroupoid_hom)}`Pseudofunctor.isGroupoid_hom`).
 
 The last section restates the unit and composition conditions of a strong transformation for the
-comparisons `F.mapId'` and `F.mapComp'` at `1`-morphisms that are only propositionally identities
-or composites (`StrongTrans.naturality_id'_inv`, `StrongTrans.naturality_comp'_hom`,
-`StrongTrans.naturality_comp'_inv`). Over a strict bicategory, it deduces that a strong
-transformation is compatible with the isomorphisms `F t ≫ F r ≅ F l ≫ F b` of a commutative
-square (`StrongTrans.naturality_isoMapOfCommSq`). It also records the naturality condition of a
-strong transformation at an identity `2`-cell for arbitrary `1`-morphisms
-(`Bicategory.id_whiskerRight_comp_eq_comp_whiskerLeft_id`), which applies by unification to goals
-whose `1`-morphisms are values of composite pseudofunctors. For a locally discrete source,
-`Pseudofunctor.naturality_naturality_of_locallyDiscrete` shows that any family of naturality
-isomorphisms satisfies naturality with respect to `2`-cells.
+comparisons
+{name (scope := "Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor")}`CategoryTheory.Pseudofunctor.mapId'`
+of $`F` and
+{name (scope := "Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor")}`CategoryTheory.Pseudofunctor.mapComp'`
+of $`F` at $`1`-morphisms that are only propositionally identities or composites
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.naturality_id'_inv)}`StrongTrans.naturality_id'_inv`,
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.naturality_comp'_hom)}`StrongTrans.naturality_comp'_hom`,
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.naturality_comp'_inv)}`StrongTrans.naturality_comp'_inv`).
+Over a strict bicategory, it deduces that a strong transformation is compatible with the
+isomorphisms $`F t \gg F r \cong F l \gg F b` of a commutative square
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.naturality_isoMapOfCommSq)}`StrongTrans.naturality_isoMapOfCommSq`).
+It also records the naturality condition of a strong transformation at an identity $`2`-cell for
+arbitrary $`1`-morphisms
+({forward (full := CategoryTheory.Bicategory.id_whiskerRight_comp_eq_comp_whiskerLeft_id)}`Bicategory.id_whiskerRight_comp_eq_comp_whiskerLeft_id`),
+which applies by unification to goals whose $`1`-morphisms are values of composite pseudofunctors.
+For a locally discrete source,
+{forward (full := CategoryTheory.Pseudofunctor.naturality_naturality_of_locallyDiscrete)}`Pseudofunctor.naturality_naturality_of_locallyDiscrete`
+shows that any family of naturality isomorphisms satisfies naturality with respect to $`2`-cells.
 -/
 
 public section
@@ -57,9 +80,10 @@ universe w₁ w₂ w₃ v₁ v₂ v₃ u₁ u₂ u₃
 variable {B : Type u₁} [Bicategory.{w₁, v₁} B] {B' : Type u₂} [Bicategory.{w₂, v₂} B']
   {C : Type u₃} [Bicategory.{w₃, v₃} C]
 
-/-- The whiskering `P.whiskerLeft η : P.comp F ⟶ P.comp G` of a strong transformation
-`η : F ⟶ G` by a pseudofunctor `P`. Its component at `a` is `η.app (P.obj a)` and its
-naturality isomorphism at `f` is `η.naturality (P.map f)`. -/
+/-- The whiskering {lean}`P.whiskerLeft η : P.comp F ⟶ P.comp G` of a strong transformation
+$`\eta : F \longrightarrow G` by a pseudofunctor {lean}`P`. Its component at $`a` is
+$`\operatorname{app}(\eta, \operatorname{obj}(P, a))` and its naturality isomorphism at $`f` is
+$`\operatorname{naturality}(\eta, \operatorname{map}(P, f))`. -/
 -- The body is exposed so that the components and naturality isomorphisms of the whiskering are
 -- definitionally those of `η`; otherwise `whiskerLeft_naturality` cannot even be stated.
 @[expose, simps]
@@ -88,7 +112,8 @@ def whiskerLeft (P : B ⥤ᵖ B') {F G : B' ⥤ᵖ C} (η : F ⟶ G) : P.comp F 
         Category.assoc]
     exact h
 
-/-- The component `η.app a ≅ θ.app a` at `a` of an invertible modification `e : η ≅ θ`. -/
+/-- The component {lean}`η.app a ≅ θ.app a` at {lean}`a` of an invertible modification
+$`e : \eta \cong \theta`. -/
 def StrongTrans.isoApp {F G : B ⥤ᵖ C} {η θ : F ⟶ G} (e : η ≅ θ) (a : B) : η.app a ≅ θ.app a where
   hom := e.hom.as.app a
   inv := e.inv.as.app a
@@ -113,7 +138,7 @@ lemma StrongTrans.isIso_of_isIso_app {F G : B ⥤ᵖ C} {η θ : F ⟶ G} (Θ : 
   rw [← he]
   infer_instance
 
-/-- Strong transformations into a `Cat`-valued pseudofunctor whose fibres are groupoids form a
+/-- Strong transformations into a {name}`Cat`-valued pseudofunctor whose fibres are groupoids form a
 groupoid, with modifications as morphisms: the components of a modification are natural
 transformations between functors into groupoids, hence invertible. -/
 instance isGroupoid_hom {F G : B ⥤ᵖ Cat.{v₃, w₃}} [∀ a, IsGroupoid (G.obj a)] :
@@ -122,8 +147,8 @@ instance isGroupoid_hom {F G : B ⥤ᵖ Cat.{v₃, w₃}} [∀ a, IsGroupoid (G.
     have (a : B) : IsIso (Θ.as.app a) := Cat.Hom₂.isIso_of_isIso_app _
     exact StrongTrans.isIso_of_isIso_app Θ
 
-/-- The components of the modification `eqToHom e` between equal strong transformations are the
-`eqToHom` of the equality of their components. -/
+/-- The components of the modification {lean}`eqToHom e` between equal strong transformations are
+the {name}`eqToHom` of the equality of their components. -/
 @[simp]
 lemma StrongTrans.eqToHom_as_app {F G : B ⥤ᵖ C} {η θ : F ⟶ G} (e : η = θ) (a : B) :
     (eqToHom e).as.app a = eqToHom (congrArg (fun η ↦ η.app a) e) := by
@@ -180,7 +205,7 @@ lemma whiskerLeftComp_inv_as_app {F G H : B' ⥤ᵖ C} (η : F ⟶ G) (θ : G �
     (P.whiskerLeftComp η θ).inv.as.app a = 𝟙 _ :=
   (rfl)
 
-/-! ### Naturality at identities and composites up to equality -/
+/-! ## Naturality at identities and composites up to equality -/
 
 namespace StrongTrans
 
@@ -214,8 +239,8 @@ theorem hext {F₁ F₂ G₁ G₂ : B ⥤ᵖ C} (hF : F₁ = F₂) (hG : G₁ = 
 
 /-- Two strong transformations between equal pseudofunctors are heterogeneously equal when their
 object components and the forward 2-cells of their naturality isomorphisms agree heterogeneously.
-This weakens the naturality hypothesis of `StrongTrans.hext` from isomorphisms to their forward
-2-cells. -/
+This weakens the naturality hypothesis of {name}`StrongTrans.hext` from isomorphisms to their
+forward 2-cells. -/
 theorem hext_of_naturality_hom {F₁ F₂ G₁ G₂ : B ⥤ᵖ C} (hF : F₁ = F₂) (hG : G₁ = G₂)
     {η : F₁ ⟶ G₁} {θ : F₂ ⟶ G₂} (happ : ∀ a : B, HEq (η.app a) (θ.app a))
     (hnat : ∀ {a b : B} (f : a ⟶ b), HEq (η.naturality f).hom (θ.naturality f).hom) :
@@ -253,9 +278,10 @@ theorem iso_hext {F₁ F₂ G₁ G₂ : B ⥤ᵖ C} (hF : F₁ = F₂) (hG : G�
   cases eq_of_heq hθ
   exact heq_of_eq (Iso.ext (homCategory.ext fun a ↦ eq_of_heq (happ a)))
 
-/-- The unit condition of a strong transformation, for a `1`-morphism `f` equal to an identity:
-the inverse naturality isomorphism at `f` is determined by the comparisons `F.mapId' f` and
-`G.mapId' f`. This generalizes `StrongTrans.naturality_id_inv`. -/
+/-- The unit condition of a strong transformation, for a $`1`-morphism {lean}`f` equal to an
+identity: the inverse naturality isomorphism at {lean}`f` is determined by the comparisons
+{lean}`F.mapId' f` and {lean}`G.mapId' f`. This generalizes {name}`StrongTrans.naturality_id_inv`.
+-/
 @[to_app]
 lemma naturality_id'_inv (η : F ⟶ G) {a : B} (f : a ⟶ a) (hf : f = 𝟙 a) :
     (η.naturality f).inv = η.app a ◁ (G.mapId' f hf).hom ≫ (ρ_ (η.app a)).hom ≫
@@ -263,9 +289,9 @@ lemma naturality_id'_inv (η : F ⟶ G) {a : B} (f : a ⟶ a) (hf : f = 𝟙 a) 
   subst hf
   simp [mapId'_eq_mapId, naturality_id_inv]
 
-/-- The composition condition of a strong transformation, for a `1`-morphism `fg` equal to a
-composite `f ≫ g`, stated with the comparisons `F.mapComp' f g fg` and `G.mapComp' f g fg`. This
-generalizes `StrongTrans.naturality_comp_hom`. -/
+/-- The composition condition of a strong transformation, for a $`1`-morphism {lean}`fg` equal to a
+composite $`f \gg g`, stated with the comparisons {lean}`F.mapComp' f g fg` and
+{lean}`G.mapComp' f g fg`. This generalizes {name}`StrongTrans.naturality_comp_hom`. -/
 @[to_app]
 lemma naturality_comp'_hom (η : F ⟶ G) {a b c : B} (f : a ⟶ b) (g : b ⟶ c) (fg : a ⟶ c)
     (h : f ≫ g = fg) :
@@ -276,8 +302,8 @@ lemma naturality_comp'_hom (η : F ⟶ G) {a b c : B} (f : a ⟶ b) (g : b ⟶ c
   subst h
   simp [mapComp'_eq_mapComp, naturality_comp_hom]
 
-/-- The inverse form of `StrongTrans.naturality_comp'_hom`, generalizing
-`StrongTrans.naturality_comp_inv`. -/
+/-- The inverse form of {name}`StrongTrans.naturality_comp'_hom`, generalizing
+{name}`StrongTrans.naturality_comp_inv`. -/
 @[to_app]
 lemma naturality_comp'_inv (η : F ⟶ G) {a b c : B} (f : a ⟶ b) (g : b ⟶ c) (fg : a ⟶ c)
     (h : f ≫ g = fg) :
@@ -288,12 +314,14 @@ lemma naturality_comp'_inv (η : F ⟶ G) {a b c : B} (f : a ⟶ b) (g : b ⟶ c
   subst h
   simp [mapComp'_eq_mapComp, naturality_comp_inv]
 
-/-- A strong transformation `η` is compatible with the isomorphisms
-`F t ≫ F r ≅ F l ≫ F b` of a commutative square `t ≫ r = l ≫ b` in a strict bicategory: the
-naturality isomorphisms of `η` along the two sides of the square, composed with the square
-isomorphisms of `F` and of `G`, agree. The two sides are arranged as the naturality isomorphisms
-of the composites of `η` with strong transformations whose naturality isomorphisms are the square
-isomorphisms, as in `CategoryTheory.Pseudofunctor.mapNatTrans`. -/
+/-- A strong transformation {lean}`η` is compatible with the isomorphisms
+$`F t \gg F r \cong F l \gg F b` of a commutative square $`t \gg r = l \gg b` in a strict
+bicategory: the naturality isomorphisms of {lean}`η` along the two sides of the square, composed
+with the square isomorphisms of {lean}`F` and of {lean}`G`, agree. The two sides are arranged as the
+naturality isomorphisms of the composites of {lean}`η` with strong transformations whose naturality
+isomorphisms are the square isomorphisms, as in
+{name (scope := "TauCeti.CategoryTheory.Bicategory.NaturalTransformation.LocallyDiscrete")}`CategoryTheory.Pseudofunctor.mapNatTrans`.
+-/
 @[to_app]
 lemma naturality_isoMapOfCommSq [Strict B] (η : F ⟶ G) {X₁ X₂ Y₁ Y₂ : B} {t : X₁ ⟶ Y₁}
     {l : X₁ ⟶ X₂} {r : Y₁ ⟶ Y₂} {b : X₂ ⟶ Y₂} (sq : CommSq t l r b) :
@@ -317,9 +345,10 @@ lemma naturality_isoMapOfCommSq [Strict B] (η : F ⟶ G) {X₁ X₂ Y₁ Y₂ :
   rw [key l b sq.w.symm, reassoc_of% h₁]
   simp
 
-/-- The inverse form of `StrongTrans.naturality_isoMapOfCommSq_app`, for pseudofunctors into `Cat`:
-the inverse naturality isomorphisms of `η` along the two sides of a commutative square, composed
-with the square isomorphisms of `F` and of `G`, agree on every object. -/
+/-- The inverse form of {name}`StrongTrans.naturality_isoMapOfCommSq_app`, for pseudofunctors into
+{name}`Cat`: the inverse naturality isomorphisms of {lean}`η` along the two sides of a commutative
+square, composed with the square isomorphisms of {lean}`F` and of {lean}`G`, agree on every object.
+-/
 @[reassoc]
 lemma naturality_inv_isoMapOfCommSq_app [Strict B] {F G : B ⥤ᵖ Cat.{v₃, u₃}} (η : F ⟶ G)
     {X₁ X₂ Y₁ Y₂ : B} {t : X₁ ⟶ Y₁} {l : X₁ ⟶ X₂} {r : Y₁ ⟶ Y₂} {b : X₂ ⟶ Y₂}
@@ -341,9 +370,9 @@ lemma naturality_inv_isoMapOfCommSq_app [Strict B] {F G : B ⥤ᵖ Cat.{v₃, u�
 
 end StrongTrans
 
-/-- Naturality with respect to `2`-cells is automatic for a family of naturality
+/-- Naturality with respect to $`2`-cells is automatic for a family of naturality
 isomorphisms between pseudofunctors out of a locally discrete bicategory, such as
-`LocallyDiscrete B₀` for a category `B₀`. -/
+{forward_lean}`LocallyDiscrete B₀` for a category $`B_0`. -/
 lemma naturality_naturality_of_locallyDiscrete
     [IsLocallyDiscrete B] (F G : B ⥤ᵖ C)
     (app : ∀ a, F.obj a ⟶ G.obj a)
@@ -359,7 +388,7 @@ end CategoryTheory.Pseudofunctor
 
 namespace CategoryTheory.Bicategory
 
-/-- The naturality condition of a strong transformation at an identity `2`-cell. -/
+/-- The naturality condition of a strong transformation at an identity $`2`-cell. -/
 lemma id_whiskerRight_comp_eq_comp_whiskerLeft_id {B : Type*} [Bicategory B] {a b b' c : B}
     (u : a ⟶ b) (v : b ⟶ c) (u' : a ⟶ b') (v' : b' ⟶ c) (θ : u ≫ v ⟶ u' ≫ v') :
     𝟙 u ▷ v ≫ θ = θ ≫ u' ◁ 𝟙 v' := by

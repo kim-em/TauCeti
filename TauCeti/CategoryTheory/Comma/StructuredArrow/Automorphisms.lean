@@ -9,12 +9,14 @@ public import Mathlib.CategoryTheory.Comma.StructuredArrow.Basic
 public import Mathlib.CategoryTheory.Endomorphism
 public import Mathlib.Algebra.Group.Subgroup.Ker
 
+set_option doc.verso true
+
 /-!
 # Automorphisms in a fibre of a functor
 
-For a monic costructured arrow `F.obj x ⟶ y`, its automorphisms are exactly the
-kernel of `Aut x → Aut (F.obj x)`. This describes the inertia of a fibre groupoid, for
-example the groupoid of roots of a line bundle under the tensor-power functor.
+For a monic costructured arrow $`F(x) \longrightarrow y`, its automorphisms are exactly the kernel
+of $`\operatorname{Aut}(x) \to \operatorname{Aut}(F(x))`. This describes the inertia of a fibre
+groupoid, for example the groupoid of roots of a line bundle under the tensor-power functor.
 -/
 
 public section

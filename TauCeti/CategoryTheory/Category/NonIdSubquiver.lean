@@ -7,11 +7,14 @@ module
 
 public import Mathlib.CategoryTheory.Category.Basic
 public import TauCeti.Combinatorics.Quiver.Subquiver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The wide subquiver of nonidentity morphisms
 
-`CategoryTheory.Category.nonIdSubquiver` retains precisely the nonidentity morphisms of a
+{forward}`CategoryTheory.Category.nonIdSubquiver` retains precisely the nonidentity morphisms of a
 category. Its hom-types are empty at objects with subsingleton endomorphisms.
 -/
 
@@ -23,7 +26,7 @@ namespace CategoryTheory.Category
 
 variable {O : Type u}
 
-/-- The wide subquiver of nonidentity morphisms in an explicitly supplied category `C`:
+/-- The wide subquiver of nonidentity morphisms in an explicitly supplied category {lean}`C`:
 every morphism between distinct objects is retained, and an endomorphism is retained if and
 only if it is not the identity. -/
 def nonIdSubquiver (C : Category.{h} O) : @WideSubquiver O C.toQuiver :=
@@ -64,7 +67,7 @@ instance isEmpty_wideSubquiver_nonIdSubquiver_self (C : Category.{h} O) (a : O)
     (nonIdSubquiver_self_eq_empty_of_subsingleton C a)
 
 /-- On a subsingleton object type with subsingleton hom-types, the nonidentity subquiver
-has empty hom-type from `a` to `b`. -/
+has empty hom-type from {lean}`a` to {lean}`b`. -/
 instance isEmpty_wideSubquiver_nonIdSubquiver (C : Category.{h} O) [Subsingleton O] (a b : O)
     [Subsingleton (@Quiver.Hom O C.toQuiver a b)] :
     IsEmpty (@Quiver.Hom O (Quiver.wideSubquiver C.toQuiver (nonIdSubquiver C)) a b) := by

@@ -7,15 +7,20 @@ module
 
 public import Mathlib.CategoryTheory.Adjunction.Mates
 public import Mathlib.CategoryTheory.Adjunction.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of adjoints
 
-This file supplements `Mathlib.CategoryTheory.Adjunction.Unique` with compatibility of the
-adjunction hom-set bijection under `Adjunction.rightAdjointUniq`
-(`CategoryTheory.Adjunction.homEquiv_comp_rightAdjointUniq_hom_app`), and with invariance of
-mates when both left adjoints are replaced through `Adjunction.leftAdjointUniq`
-(`CategoryTheory.Adjunction.mateEquiv_leftAdjointUniq`).
+This file supplements {module}`Mathlib.CategoryTheory.Adjunction.Unique` with compatibility of the
+adjunction hom-set bijection under
+{name (full := CategoryTheory.Adjunction.rightAdjointUniq)}`Adjunction.rightAdjointUniq`
+({forward}`CategoryTheory.Adjunction.homEquiv_comp_rightAdjointUniq_hom_app`), and with invariance
+of mates when both left adjoints are replaced through
+{name (full := CategoryTheory.Adjunction.leftAdjointUniq)}`Adjunction.leftAdjointUniq`
+({forward}`CategoryTheory.Adjunction.mateEquiv_leftAdjointUniq`).
 -/
 
 public section
@@ -29,7 +34,7 @@ universe v₁ v₂ u₁ u₂
 variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
 
 /-- For any two right adjoints to the same left adjoint, postcomposing the hom-set bijection with
-the comparison `rightAdjointUniq` yields the second adjunction's hom-set bijection. -/
+the comparison {name}`rightAdjointUniq` yields the second adjunction's hom-set bijection. -/
 @[reassoc (attr := simp)]
 theorem homEquiv_comp_rightAdjointUniq_hom_app {F : C ⥤ D} {G G' : D ⥤ C}
     (adj1 : F ⊣ G) (adj2 : F ⊣ G') {x : C} {y : D} (f : F.obj x ⟶ y) :

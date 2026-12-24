@@ -7,63 +7,71 @@ module
 
 public import TauCeti.CategoryTheory.DG.Twisted.OneSided
 public import Mathlib.CategoryTheory.Triangulated.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triangulated functors between homotopy categories of twisted complexes
 
-Let `F : C ⥤ D` be a DG functor.  It induces DG functors between the shift closures
-(`CategoryTheory.EnrichedFunctor.mapDGShiftClosure`), their additive closures, and the twisted
-objects of those; the composite `F.mapDGTwistedComplex` sends a twisted complex
-`(⊕ᵢ Xᵢ[rᵢ], δ)` to `(⊕ᵢ (F Xᵢ)[rᵢ], F δ)`.  This file shows that the induced functor
-`H⁰(F)` between the homotopy categories of twisted complexes is a **triangulated functor** for the
-triangulated structures of `TauCeti/CategoryTheory/DG/Twisted/Triangulated.lean`, and that it
-preserves one-sided twisted complexes, the objects of the pretriangulated envelope.
+Let $`F : C \to D` be a DG functor. It induces DG functors between the shift closures
+({name}`CategoryTheory.EnrichedFunctor.mapDGShiftClosure`), their additive closures, and the twisted
+objects of those; the composite {forward}`CategoryTheory.EnrichedFunctor.mapDGTwistedComplex` of
+$`F` sends a twisted complex $`(\bigoplus_i X_i[r_i], \delta)` to
+$`(\bigoplus_i F(X_i)[r_i], F(\delta))`. This file shows that the induced functor $`H^0(F)` between
+the homotopy categories of twisted complexes is a *triangulated functor* for the triangulated
+structures of {module}`TauCeti.CategoryTheory.DG.Twisted.Triangulated`, and that it preserves
+one-sided twisted complexes, the objects of the pretriangulated envelope.
 
-* **Shifts.** The twisted complexes `F (P⟦n⟧)` and `(F P)⟦n⟧` have the same underlying object, and
-  their twists agree because the induced functor commutes with shifting every summand.  The closed
-  degree-zero morphism whose matrix is the identity
-  (`CategoryTheory.EnrichedFunctor.mapDGTwistedComplexShiftHom`) is therefore an isomorphism,
-  natural in `P`; it carries the images of the comparison morphisms of shifts to the comparison
-  morphisms of the images.  Its classes make `H⁰(F)` commute with the shift of the homotopy
-  categories (`Functor.CommShift`).
-* **Extensions and cones.** A DG functor preserves extensions up to a closed isomorphism built
-  from the biproduct structure maps (`CategoryTheory.EnrichedFunctor.mapExtensionIso`, in
-  `TauCeti/CategoryTheory/DG/Twisted/Extension.lean`), for any DG functor between the underlying
-  categories, not only for functors on shift closures.  Applied to
-  a cone, which is an extension along `P⟦1⟧ ⟶ P ⟶ Q`, and combined with the shift isomorphism,
-  this identifies the image of the cone triangle of `u` with the cone triangle of `F u`
-  (`CategoryTheory.EnrichedFunctor.mapConeTriangleIso`).  Since the distinguished triangles are
-  the triangles isomorphic to cone triangles, `H⁰(F)` is triangulated.
+* *Shifts.* The twisted complexes $`F(P[\![ n ]\!])` and $`F(P)[\![ n ]\!]` have the same underlying
+  object, and their twists agree because the induced functor commutes with shifting every summand.
+  The closed degree-zero morphism whose matrix is the identity
+  ({forward}`CategoryTheory.EnrichedFunctor.mapDGTwistedComplexShiftHom`) is therefore an
+  isomorphism, natural in $`P`; it carries the images of the comparison morphisms of shifts to the
+  comparison morphisms of the images. Its classes make $`H^0(F)` commute with the shift of the
+  homotopy categories ({name (full := CategoryTheory.Functor.CommShift)}`Functor.CommShift`).
+* *Extensions and cones.* A DG functor preserves extensions up to a closed isomorphism built from
+  the biproduct structure maps ({name}`CategoryTheory.EnrichedFunctor.mapExtensionIso`, in
+  {module}`TauCeti.CategoryTheory.DG.Twisted.Extension`), for any DG functor between the underlying
+  categories, not only for functors on shift closures. Applied to a cone, which is an extension
+  along $`P[\![ 1 ]\!] \to P \to Q`, and combined with the shift isomorphism, this identifies the
+  image of the cone triangle of $`u` with the cone triangle of $`F(u)`
+  ({forward}`CategoryTheory.EnrichedFunctor.mapConeTriangleIso`). Since the distinguished triangles
+  are the triangles isomorphic to cone triangles, $`H^0(F)` is triangulated.
 
 This functoriality is what is needed to compare the pretriangulated envelopes of two DG categories
 along a DG functor between them, for instance along a quasi-equivalence.
 
 ## Main definitions
 
-* `CategoryTheory.EnrichedFunctor.mapDGTwistedComplex`: the DG functor induced by a DG functor on
-  twisted objects of the additive closure of the shift closure.
-* `CategoryTheory.EnrichedFunctor.mapDGTwistedComplexShiftHom`: the closed isomorphism
-  `F (P⟦n⟧) ⟶ (F P)⟦n⟧`.
-* `CategoryTheory.EnrichedFunctor.mapDGTwistedComplexShiftIso`: the induced natural isomorphism
-  of functors on homotopy categories, the data of `Functor.CommShift`.
-* `CategoryTheory.EnrichedFunctor.mapConeTriangleIso`: the image of a cone triangle is isomorphic
-  to the cone triangle of the image.
+* {forward}`CategoryTheory.EnrichedFunctor.mapDGTwistedComplex`: the DG functor induced by a DG
+  functor on twisted objects of the additive closure of the shift closure.
+* {forward}`CategoryTheory.EnrichedFunctor.mapDGTwistedComplexShiftHom`: the closed isomorphism
+  $`F(P[\![ n ]\!]) \to F(P)[\![ n ]\!]`.
+* {forward}`CategoryTheory.EnrichedFunctor.mapDGTwistedComplexShiftIso`: the induced natural
+  isomorphism of functors on homotopy categories, the data of
+  {name (full := CategoryTheory.Functor.CommShift)}`Functor.CommShift`.
+* {forward}`CategoryTheory.EnrichedFunctor.mapConeTriangleIso`: the image of a cone triangle is
+  isomorphic to the cone triangle of the image.
 
 ## Main results
 
-* `CategoryTheory.EnrichedFunctor.dgComp_dgMap_shiftFunctor_mapDGTwistedComplexShiftHom`: the
-  shift isomorphism is natural.
-* `CategoryTheory.EnrichedFunctor.dgHomEquiv_dgMap_mapDGTwistedComplex_shiftAddHom`: the induced
-  functor preserves the comparison `P⟦a + b⟧ ⟶ P⟦a⟧⟦b⟧` of iterated shifts.
-* The instances `Functor.CommShift ℤ` and `Functor.IsTriangulated` for
-  `F.mapDGTwistedComplex.mapDGHomotopyCategory`.
-* `CategoryTheory.EnrichedFunctor.oneSided_mapDGHomotopyCategory_obj`: `H⁰(F)` sends the
-  pretriangulated envelope of `C` into that of `D`.
+* {forward}`CategoryTheory.EnrichedFunctor.dgComp_dgMap_shiftFunctor_mapDGTwistedComplexShiftHom`:
+  the shift isomorphism is natural.
+* {forward}`CategoryTheory.EnrichedFunctor.dgHomEquiv_dgMap_mapDGTwistedComplex_shiftAddHom`: the
+  induced functor preserves the comparison $`P[\![ a + b ]\!] \to P[\![ a ]\!][\![ b ]\!]` of
+  iterated shifts.
+* The instances {name (full := CategoryTheory.Functor.CommShift)}`Functor.CommShift` over {lean}`ℤ`
+  and {name (full := CategoryTheory.Functor.IsTriangulated)}`Functor.IsTriangulated` for
+  {name}`CategoryTheory.EnrichedFunctor.mapDGHomotopyCategory` of
+  {forward}`CategoryTheory.EnrichedFunctor.mapDGTwistedComplex` of $`F`.
+* {forward}`CategoryTheory.EnrichedFunctor.oneSided_mapDGHomotopyCategory_obj`: $`H^0(F)` sends the
+  pretriangulated envelope of $`C` into that of $`D`.
 
 ## References
 
-* A. I. Bondal and M. M. Kapranov, *Enhanced triangulated categories*, Section 1.
-* V. Drinfeld, *DG quotients of DG categories*, Section 2.4.
+* A. I. Bondal and M. M. Kapranov, _Enhanced triangulated categories_, Section 1.
+* V. Drinfeld, _DG quotients of DG categories_, Section 2.4.
 -/
 
 public section
@@ -81,9 +89,9 @@ variable {R : Type v} [CommRing R] {C : Type u} {D : Type u₂} [DGCategory R C]
 
 /-! ### Twisted complexes -/
 
-/-- The DG functor induced by `F` on twisted complexes, the twisted objects of the additive closure
-of the shift closure: it sends `(⊕ᵢ Xᵢ[rᵢ], δ)` to `(⊕ᵢ (F Xᵢ)[rᵢ], F δ)` and applies `F` to every
-matrix entry. -/
+/-- The DG functor induced by {lean}`F` on twisted complexes, the twisted objects of the additive
+closure of the shift closure: it sends $`(\bigoplus_i X_i[r_i], \delta)` to
+$`(\bigoplus_i F(X_i)[r_i], F(\delta))` and applies {lean}`F` to every matrix entry. -/
 -- This is reducible so that the image of a twisted complex is reducibly the image under the
 -- composite of the induced functors, whose API then applies.
 noncomputable abbrev mapDGTwistedComplex :
@@ -96,8 +104,8 @@ section shift
 
 variable (P : DGTwistedObject R (DGAdditiveClosure (DGShiftClosure C))) (n : ℤ)
 
-/-- The DG functor induced by `F` commutes with the shift of twisted complexes: a morphism has the
-same matrix under the two composites. -/
+/-- The DG functor induced by {lean}`F` commutes with the shift of twisted complexes: a morphism has
+the same matrix under the two composites. -/
 theorem dgHomEquiv_dgMap_mapDGTwistedComplex_dgMap_shiftFunctor
     {P Q : DGTwistedObject R (DGAdditiveClosure (DGShiftClosure C))} {p : ℤ}
     (f : DGHom R p P Q) :
@@ -109,9 +117,10 @@ theorem dgHomEquiv_dgMap_mapDGTwistedComplex_dgMap_shiftFunctor
     dgHomEquiv_dgMap_mapDGTwistedObject, dgHomEquiv_dgMap_mapDGTwistedObject,
     mapDGShiftClosure_mapDGAdditiveClosure_dgMap_shiftFunctor]
 
-/-- The closed isomorphism `F (P⟦n⟧) ⟶ (F P)⟦n⟧` whose matrix is the identity.  The two twisted
-complexes have the same underlying object `⊕ᵢ (F Xᵢ)[rᵢ + n]`, and the same twist by
-`CategoryTheory.EnrichedFunctor.dgHomEquiv_dgMap_mapDGTwistedComplex_dgMap_shiftFunctor`. -/
+/-- The closed isomorphism $`F(P[\![ n ]\!]) \to F(P)[\![ n ]\!]` whose matrix is the identity. The
+two twisted complexes have the same underlying object $`\bigoplus_i F(X_i)[r_i + n]`, and the same
+twist by
+{name}`CategoryTheory.EnrichedFunctor.dgHomEquiv_dgMap_mapDGTwistedComplex_dgMap_shiftFunctor`. -/
 -- The identity of the underlying object of `F (P⟦n⟧)` is a matrix between the underlying objects
 -- of the two twisted complexes because both are reducibly `⊕ᵢ (F Xᵢ)[rᵢ + n]`, built from the
 -- reducible induced functors.
@@ -120,27 +129,27 @@ noncomputable def mapDGTwistedComplexShiftHom :
       ((DGTwistedObject.shiftFunctor R n).obj (F.mapDGTwistedComplex.obj P)) :=
   (DGTwistedObject.dgHomEquiv R _ _ 0).symm (dgId R _)
 
-/-- The inverse `(F P)⟦n⟧ ⟶ F (P⟦n⟧)` of
-`CategoryTheory.EnrichedFunctor.mapDGTwistedComplexShiftHom`, whose matrix is the identity. -/
+/-- The inverse $`F(P)[\![ n ]\!] \to F(P[\![ n ]\!])` of
+{name}`CategoryTheory.EnrichedFunctor.mapDGTwistedComplexShiftHom`, whose matrix is the identity. -/
 noncomputable def mapDGTwistedComplexShiftInv :
     DGHom R 0 ((DGTwistedObject.shiftFunctor R n).obj (F.mapDGTwistedComplex.obj P))
       (F.mapDGTwistedComplex.obj ((DGTwistedObject.shiftFunctor R n).obj P)) :=
   (DGTwistedObject.dgHomEquiv R _ _ 0).symm (dgId R _)
 
-/-- The matrix of `F (P⟦n⟧) ⟶ (F P)⟦n⟧` is the identity. -/
+/-- The matrix of $`F(P[\![ n ]\!]) \to F(P)[\![ n ]\!]` is the identity. -/
 @[simp]
 theorem dgHomEquiv_mapDGTwistedComplexShiftHom :
     DGTwistedObject.dgHomEquiv R _ _ 0 (F.mapDGTwistedComplexShiftHom P n) = dgId R _ :=
   LinearEquiv.apply_symm_apply _ _
 
-/-- The matrix of `(F P)⟦n⟧ ⟶ F (P⟦n⟧)` is the identity. -/
+/-- The matrix of $`F(P)[\![ n ]\!] \to F(P[\![ n ]\!])` is the identity. -/
 @[simp]
 theorem dgHomEquiv_mapDGTwistedComplexShiftInv :
     DGTwistedObject.dgHomEquiv R _ _ 0 (F.mapDGTwistedComplexShiftInv P n) = dgId R _ :=
   LinearEquiv.apply_symm_apply _ _
 
-/-- The isomorphism `F (P⟦n⟧) ⟶ (F P)⟦n⟧` is closed: the twists of the two twisted complexes
-agree. -/
+/-- The isomorphism $`F(P[\![ n ]\!]) \to F(P)[\![ n ]\!]` is closed: the twists of the two twisted
+complexes agree. -/
 @[simp↓]
 theorem dgDifferential_mapDGTwistedComplexShiftHom :
     dgDifferential R 0 (F.mapDGTwistedComplexShiftHom P n) = 0 :=
@@ -151,7 +160,7 @@ theorem dgDifferential_mapDGTwistedComplexShiftHom :
     exact sub_eq_zero.mpr
       (F.mapDGShiftClosure_mapDGAdditiveClosure_dgMap_shiftFunctor n P.twist).symm
 
-/-- `F (P⟦n⟧) ⟶ (F P)⟦n⟧ ⟶ F (P⟦n⟧)` is the identity. -/
+/-- $`F(P[\![ n ]\!]) \to F(P)[\![ n ]\!] \to F(P[\![ n ]\!])` is the identity. -/
 @[simp↓]
 theorem dgComp_mapDGTwistedComplexShiftHom_mapDGTwistedComplexShiftInv :
     dgComp R (F.mapDGTwistedComplexShiftHom P n) (F.mapDGTwistedComplexShiftInv P n)
@@ -160,7 +169,7 @@ theorem dgComp_mapDGTwistedComplexShiftHom_mapDGTwistedComplexShiftInv :
     rw [DGTwistedObject.dgHomEquiv_dgComp, dgHomEquiv_mapDGTwistedComplexShiftHom,
       dgHomEquiv_mapDGTwistedComplexShiftInv, dgId_dgComp, DGTwistedObject.dgHomEquiv_dgId]
 
-/-- `(F P)⟦n⟧ ⟶ F (P⟦n⟧) ⟶ (F P)⟦n⟧` is the identity. -/
+/-- $`F(P)[\![ n ]\!] \to F(P[\![ n ]\!]) \to F(P)[\![ n ]\!]` is the identity. -/
 @[simp↓]
 theorem dgComp_mapDGTwistedComplexShiftInv_mapDGTwistedComplexShiftHom :
     dgComp R (F.mapDGTwistedComplexShiftInv P n) (F.mapDGTwistedComplexShiftHom P n)
@@ -169,7 +178,7 @@ theorem dgComp_mapDGTwistedComplexShiftInv_mapDGTwistedComplexShiftHom :
     rw [DGTwistedObject.dgHomEquiv_dgComp, dgHomEquiv_mapDGTwistedComplexShiftHom,
       dgHomEquiv_mapDGTwistedComplexShiftInv, dgId_dgComp, DGTwistedObject.dgHomEquiv_dgId]
 
-/-- The isomorphism `(F P)⟦n⟧ ⟶ F (P⟦n⟧)` is closed. -/
+/-- The isomorphism $`F(P)[\![ n ]\!] \to F(P[\![ n ]\!])` is closed. -/
 @[simp↓]
 theorem dgDifferential_mapDGTwistedComplexShiftInv :
     dgDifferential R 0 (F.mapDGTwistedComplexShiftInv P n) = 0 :=
@@ -178,7 +187,7 @@ theorem dgDifferential_mapDGTwistedComplexShiftInv :
     (F.dgComp_mapDGTwistedComplexShiftInv_mapDGTwistedComplexShiftHom P n)
 
 variable {P} in
-/-- **The isomorphism `F (P⟦n⟧) ⟶ (F P)⟦n⟧` is natural in `P`.** -/
+/-- *The isomorphism $`F(P[\![ n ]\!]) \to F(P)[\![ n ]\!]` is natural in {lean}`P`.* -/
 theorem dgComp_dgMap_shiftFunctor_mapDGTwistedComplexShiftHom
     {Q : DGTwistedObject R (DGAdditiveClosure (DGShiftClosure C))} {p : ℤ} (f : DGHom R p P Q) :
     dgComp R (F.mapDGTwistedComplex.dgMap p ((DGTwistedObject.shiftFunctor R n).dgMap p f))
@@ -192,24 +201,25 @@ theorem dgComp_dgMap_shiftFunctor_mapDGTwistedComplexShiftHom
       dgId_dgComp]
     exact F.dgHomEquiv_dgMap_mapDGTwistedComplex_dgMap_shiftFunctor n f
 
-/-- The image of the comparison morphism `P⟦n⟧ ⟶ P` has the matrix of the comparison morphism
-`(F P)⟦n⟧ ⟶ F P`. -/
+/-- The image of the comparison morphism $`P[\![ n ]\!] \to P` has the matrix of the comparison
+morphism $`F(P)[\![ n ]\!] \to F(P)`. -/
 theorem dgHomEquiv_dgMap_mapDGTwistedComplex_fromShift :
     DGTwistedObject.dgHomEquiv R _ _ n (F.mapDGTwistedComplex.dgMap n (fromShift P n)) =
       DGTwistedObject.dgHomEquiv R _ _ n (fromShift (F.mapDGTwistedComplex.obj P) n) := by
   rw [dgHomEquiv_dgMap_mapDGTwistedObject, DGTwistedObject.dgHomEquiv_fromShift,
     DGTwistedObject.dgHomEquiv_fromShift, mapDGShiftClosure_mapDGAdditiveClosure_dgMap_fromShift]
 
-/-- The image of the comparison morphism `P ⟶ P⟦n⟧` has the matrix of the comparison morphism
-`F P ⟶ (F P)⟦n⟧`. -/
+/-- The image of the comparison morphism $`P \to P[\![ n ]\!]` has the matrix of the comparison
+morphism $`F(P) \to F(P)[\![ n ]\!]`. -/
 theorem dgHomEquiv_dgMap_mapDGTwistedComplex_toShift :
     DGTwistedObject.dgHomEquiv R _ _ (-n) (F.mapDGTwistedComplex.dgMap (-n) (toShift P n)) =
       DGTwistedObject.dgHomEquiv R _ _ (-n) (toShift (F.mapDGTwistedComplex.obj P) n) := by
   rw [dgHomEquiv_dgMap_mapDGTwistedObject, DGTwistedObject.dgHomEquiv_toShift,
     DGTwistedObject.dgHomEquiv_toShift, mapDGShiftClosure_mapDGAdditiveClosure_dgMap_toShift]
 
-/-- The image of the comparison morphism `P⟦n⟧ ⟶ P` is the isomorphism `F (P⟦n⟧) ⟶ (F P)⟦n⟧`
-followed by the comparison morphism `(F P)⟦n⟧ ⟶ F P`. -/
+/-- The image of the comparison morphism $`P[\![ n ]\!] \to P` is the isomorphism
+$`F(P[\![ n ]\!]) \to F(P)[\![ n ]\!]` followed by the comparison morphism
+$`F(P)[\![ n ]\!] \to F(P)`. -/
 theorem dgComp_mapDGTwistedComplexShiftHom_fromShift :
     dgComp R (F.mapDGTwistedComplexShiftHom P n) (fromShift (F.mapDGTwistedComplex.obj P) n)
       (zero_add n) = F.mapDGTwistedComplex.dgMap n (fromShift P n) :=
@@ -217,8 +227,8 @@ theorem dgComp_mapDGTwistedComplexShiftHom_fromShift :
     rw [DGTwistedObject.dgHomEquiv_dgComp, dgHomEquiv_mapDGTwistedComplexShiftHom, dgId_dgComp,
       dgHomEquiv_dgMap_mapDGTwistedComplex_fromShift]
 
-/-- The image of the comparison morphism `P ⟶ P⟦n⟧`, followed by the isomorphism
-`F (P⟦n⟧) ⟶ (F P)⟦n⟧`, is the comparison morphism `F P ⟶ (F P)⟦n⟧`. -/
+/-- The image of the comparison morphism $`P \to P[\![ n ]\!]`, followed by the isomorphism
+$`F(P[\![ n ]\!]) \to F(P)[\![ n ]\!]`, is the comparison morphism $`F(P) \to F(P)[\![ n ]\!]`. -/
 theorem dgComp_dgMap_toShift_mapDGTwistedComplexShiftHom :
     dgComp R (F.mapDGTwistedComplex.dgMap (-n) (toShift P n))
       (F.mapDGTwistedComplexShiftHom P n) (add_zero (-n)) =
@@ -235,8 +245,8 @@ private theorem dgHomEquiv_dgMap_shiftFunctor_dgMap_mapDGTwistedComplex_toShift 
   rw [dgHomEquiv_dgMap_mapDGTwistedObject, F.dgHomEquiv_dgMap_mapDGTwistedComplex_toShift P a,
     dgHomEquiv_dgMap_mapDGTwistedObject]
 
-/-- The image of the comparison `P⟦a + b⟧ ⟶ P⟦a⟧⟦b⟧` of iterated shifts has the matrix of the
-comparison `(F P)⟦a + b⟧ ⟶ (F P)⟦a⟧⟦b⟧`. -/
+/-- The image of the comparison $`P[\![ a + b ]\!] \to P[\![ a ]\!][\![ b ]\!]` of iterated shifts
+has the matrix of the comparison $`F(P)[\![ a + b ]\!] \to F(P)[\![ a ]\!][\![ b ]\!]`. -/
 theorem dgHomEquiv_dgMap_mapDGTwistedComplex_shiftAddHom (a b : ℤ) :
     DGTwistedObject.dgHomEquiv R _ _ 0 (F.mapDGTwistedComplex.dgMap 0 (shiftAddHom P a b)) =
       DGTwistedObject.dgHomEquiv R _ _ 0 (shiftAddHom (F.mapDGTwistedComplex.obj P) a b) := by
@@ -256,9 +266,10 @@ section commShift
 
 variable (n : ℤ)
 
-/-- The natural isomorphism `F (P⟦n⟧) ≅ (F P)⟦n⟧` of functors between the homotopy categories of
-twisted complexes, the classes of `CategoryTheory.EnrichedFunctor.mapDGTwistedComplexShiftHom`.
-It is the isomorphism `Functor.commShiftIso` of the `Functor.CommShift` instance. -/
+/-- The natural isomorphism $`F(P[\![ n ]\!]) \cong F(P)[\![ n ]\!]` of functors between the
+homotopy categories of twisted complexes, the classes of
+{name}`CategoryTheory.EnrichedFunctor.mapDGTwistedComplexShiftHom`. It is the isomorphism
+{name}`Functor.commShiftIso` of the {name}`Functor.CommShift` instance. -/
 noncomputable def mapDGTwistedComplexShiftIso :
     shiftFunctor
         (DGHomotopyCategory R (DGTwistedObject R (DGAdditiveClosure (DGShiftClosure C)))) n ⋙
@@ -322,7 +333,8 @@ theorem mapDGTwistedComplexShiftIso_inv_app_of
         ((mem_dgCycles R).mpr (F.dgDifferential_mapDGTwistedComplexShiftInv P n)) :=
   (rfl)
 
-/-- The shift isomorphism by zero is the canonical one, given by the isomorphisms `P⟦0⟧ ≅ P`. -/
+/-- The shift isomorphism by zero is the canonical one, given by the isomorphisms
+$`P[\![ 0 ]\!] \cong P`. -/
 theorem mapDGTwistedComplexShiftIso_zero :
     F.mapDGTwistedComplexShiftIso 0 =
       Functor.CommShift.isoZero F.mapDGTwistedComplex.mapDGHomotopyCategory ℤ := by
@@ -349,8 +361,8 @@ theorem mapDGTwistedComplexShiftIso_zero :
     ← DGTwistedObject.dgHomEquiv_dgComp, dgComp_fromShift_toShift,
     dgHomEquiv_mapDGTwistedComplexShiftHom, DGTwistedObject.dgHomEquiv_dgId]
 
-/-- The class of `F (P⟦a + b⟧) ⟶ (F P)⟦a + b⟧` factors through the images of the comparisons of
-iterated shifts. -/
+/-- The class of $`F(P[\![ a + b ]\!]) \to F(P)[\![ a + b ]\!]` factors through the images of the
+comparisons of iterated shifts. -/
 private theorem homOf_comp_homOf_comp_homOf_comp_homOf (P : DGTwistedObject R
     (DGAdditiveClosure (DGShiftClosure C))) (a b : ℤ) :
     homOf R (F.mapDGTwistedComplex.dgMap 0 (shiftAddHom P a b))
@@ -377,8 +389,8 @@ private theorem homOf_comp_homOf_comp_homOf_comp_homOf (P : DGTwistedObject R
     ← DGTwistedObject.dgHomEquiv_dgComp, dgComp_shiftAddHom_shiftAddInv,
     DGTwistedObject.dgHomEquiv_dgId, F.dgHomEquiv_mapDGTwistedComplexShiftHom P (a + b)]
 
-/-- The shift isomorphism by `a + b` is obtained from those by `a` and by `b` through the
-isomorphisms `P⟦a + b⟧ ≅ P⟦a⟧⟦b⟧`. -/
+/-- The shift isomorphism by $`a + b` is obtained from those by {lean}`a` and by {lean}`b` through
+the isomorphisms $`P[\![ a + b ]\!] \cong P[\![ a ]\!][\![ b ]\!]`. -/
 theorem mapDGTwistedComplexShiftIso_add (a b : ℤ) :
     F.mapDGTwistedComplexShiftIso (a + b) =
       Functor.CommShift.isoAdd (F.mapDGTwistedComplexShiftIso a)
@@ -405,15 +417,15 @@ theorem mapDGTwistedComplexShiftIso_add (a b : ℤ) :
   exact (F.homOf_comp_homOf_comp_homOf_comp_homOf P a b).symm.trans
     (congrArg (_ ≫ _ ≫ _ ≫ ·) (DGTwistedObject.shiftFunctorAdd_inv_app_of _ a b).symm)
 
-/-- **The functor induced by a DG functor on homotopy categories of twisted complexes commutes
-with the shifts.** -/
+/-- *The functor induced by a DG functor on homotopy categories of twisted complexes commutes
+with the shifts.* -/
 noncomputable instance : F.mapDGTwistedComplex.mapDGHomotopyCategory.CommShift ℤ where
   commShiftIso := F.mapDGTwistedComplexShiftIso
   commShiftIso_zero := F.mapDGTwistedComplexShiftIso_zero
   commShiftIso_add := F.mapDGTwistedComplexShiftIso_add
 
-/-- The isomorphism `H⁰(F) (P⟦n⟧) ≅ (H⁰(F) P)⟦n⟧` of the shift structure is the class of
-`CategoryTheory.EnrichedFunctor.mapDGTwistedComplexShiftHom`. -/
+/-- The isomorphism $`H^0(F)(P[\![ n ]\!]) \cong (H^0(F)(P))[\![ n ]\!]` of the shift structure is
+the class of {name}`CategoryTheory.EnrichedFunctor.mapDGTwistedComplexShiftHom`. -/
 @[simp]
 theorem commShiftIso_mapDGTwistedComplex_hom_app_of
     (P : DGTwistedObject R (DGAdditiveClosure (DGShiftClosure C))) :
@@ -422,8 +434,8 @@ theorem commShiftIso_mapDGTwistedComplex_hom_app_of
         ((mem_dgCycles R).mpr (F.dgDifferential_mapDGTwistedComplexShiftHom P n)) :=
   (rfl)
 
-/-- The inverse isomorphism `(H⁰(F) P)⟦n⟧ ≅ H⁰(F) (P⟦n⟧)` of the shift structure is the class of
-`CategoryTheory.EnrichedFunctor.mapDGTwistedComplexShiftInv`. -/
+/-- The inverse isomorphism $`(H^0(F)(P))[\![ n ]\!] \cong H^0(F)(P[\![ n ]\!])` of the shift
+structure is the class of {name}`CategoryTheory.EnrichedFunctor.mapDGTwistedComplexShiftInv`. -/
 @[simp]
 theorem commShiftIso_mapDGTwistedComplex_inv_app_of
     (P : DGTwistedObject R (DGAdditiveClosure (DGShiftClosure C))) :
@@ -441,8 +453,9 @@ section cone
 variable {P Q : DGTwistedObject R (DGAdditiveClosure (DGShiftClosure C))} {u : DGHom R 0 P Q}
   (hu : dgDifferential R 0 u = 0)
 
-/-- The isomorphism `F (P⟦1⟧) ⟶ (F P)⟦1⟧` followed by the degree-one morphism underlying `F u` is
-the image of the degree-one morphism underlying `u`, the gluing morphism of its cone. -/
+/-- The isomorphism $`F(P[\![ 1 ]\!]) \to F(P)[\![ 1 ]\!]` followed by the degree-one morphism
+underlying $`F(u)` is the image of the degree-one morphism underlying {lean}`u`, the gluing morphism
+of its cone. -/
 theorem dgComp_mapDGTwistedComplexShiftHom_coneMorphism (u : DGHom R 0 P Q) :
     dgComp R (F.mapDGTwistedComplexShiftHom P 1) (coneMorphism R (F.mapDGTwistedComplex.dgMap 0 u))
       (zero_add 1) = F.mapDGTwistedComplex.dgMap 1 (coneMorphism R u) :=
@@ -452,8 +465,8 @@ theorem dgComp_mapDGTwistedComplexShiftHom_coneMorphism (u : DGHom R 0 P Q) :
       DGTwistedObject.dgHomEquiv_dgComp, dgHomEquiv_mapDGTwistedComplexShiftHom, dgId_dgComp,
       F.dgHomEquiv_dgMap_mapDGTwistedComplex_fromShift P 1]
 
-/-- **A DG functor preserves cones**: the image of the cone of a closed morphism `u` is isomorphic
-in the homotopy category to the cone of `F u`. -/
+/-- *A DG functor preserves cones*: the image of the cone of a closed morphism {lean}`u` is
+isomorphic in the homotopy category to the cone of $`F(u)`. -/
 noncomputable def mapConeIso :
     of R (F.mapDGTwistedComplex.obj (cone u hu)) ≅
       of R (cone (F.mapDGTwistedComplex.dgMap 0 u)
@@ -465,7 +478,8 @@ noncomputable def mapConeIso :
       (F.dgComp_mapDGTwistedComplexShiftHom_coneMorphism u)
 
 /-- The isomorphism of cones is the comparison of the image of an extension with the extension of
-the images, followed by the isomorphism of extensions induced by `F (P⟦1⟧) ⟶ (F P)⟦1⟧`. -/
+the images, followed by the isomorphism of extensions induced by
+$`F(P[\![ 1 ]\!]) \to F(P)[\![ 1 ]\!]`. -/
 @[simp]
 theorem mapConeIso_hom :
     (F.mapConeIso hu).hom =
@@ -477,8 +491,8 @@ theorem mapConeIso_hom :
   (rfl)
 
 /-- The inverse of the isomorphism of cones is the isomorphism of extensions induced by
-`(F P)⟦1⟧ ⟶ F (P⟦1⟧)`, followed by the comparison of the extension of the images with the image of
-an extension. -/
+$`F(P)[\![ 1 ]\!] \to F(P[\![ 1 ]\!])`, followed by the comparison of the extension of the images
+with the image of an extension. -/
 @[simp]
 theorem mapConeIso_inv :
     (F.mapConeIso hu).inv =
@@ -489,8 +503,8 @@ theorem mapConeIso_inv :
         (F.mapDGShiftClosure.mapExtensionIso (dgDifferential_coneMorphism hu)).inv :=
   (rfl)
 
-/-- The image of the inclusion `Q ⟶ cone u`, followed by the isomorphism of cones, is the inclusion
-`F Q ⟶ cone (F u)`. -/
+/-- The image of the inclusion $`Q \longrightarrow \operatorname{cone}(u)`, followed by the
+isomorphism of cones, is the inclusion $`F(Q) \longrightarrow \operatorname{cone}(F(u))`. -/
 @[reassoc]
 theorem homOf_dgMap_extensionInl_comp_mapConeIso_hom :
     homOf R (F.mapDGTwistedComplex.dgMap 0 (extensionInl R (dgDifferential_coneMorphism hu)))
@@ -505,8 +519,10 @@ theorem homOf_dgMap_extensionInl_comp_mapConeIso_hom :
   rw [← dgComp_assoc R _ _ _ (add_zero 0) (add_zero 0) (add_zero 0),
     dgComp_dgMap_extensionInl_mapExtensionHom, dgComp_extensionInl_extensionMap]
 
-/-- The isomorphism of cones, followed by the projection `cone (F u) ⟶ (F P)⟦1⟧`, is the image of
-the projection `cone u ⟶ P⟦1⟧` followed by the isomorphism `F (P⟦1⟧) ⟶ (F P)⟦1⟧`. -/
+/-- The isomorphism of cones, followed by the projection
+$`\operatorname{cone}(F(u)) \to F(P)[\![ 1 ]\!]`, is the image of the projection
+$`\operatorname{cone}(u) \to P[\![ 1 ]\!]` followed by the isomorphism
+$`F(P[\![ 1 ]\!]) \to F(P)[\![ 1 ]\!]`. -/
 @[reassoc]
 theorem mapConeIso_hom_comp_homOf_extensionSnd :
     (F.mapConeIso hu).hom ≫ homOf R (extensionSnd R (dgDifferential_coneMorphism
@@ -525,9 +541,9 @@ theorem mapConeIso_hom_comp_homOf_extensionSnd :
     ← dgComp_assoc R _ _ _ (add_zero 0) (add_zero 0) (add_zero 0),
     dgComp_mapExtensionHom_extensionSnd]
 
-/-- **The image of a cone triangle is the cone triangle of the image**: the image under `H⁰(F)` of
-the cone triangle `P ⟶ Q ⟶ cone u ⟶ P⟦1⟧` is isomorphic to the cone triangle of `F u`, by the
-identities of `F P` and `F Q` and the isomorphism of cones. -/
+/-- *The image of a cone triangle is the cone triangle of the image*: the image under $`H^0(F)` of
+the cone triangle $`P \to Q \to \operatorname{cone}(u) \to P[\![ 1 ]\!]` is isomorphic to the cone
+triangle of $`F(u)`, by the identities of $`F(P)` and $`F(Q)` and the isomorphism of cones. -/
 noncomputable def mapConeTriangleIso :
     F.mapDGTwistedComplex.mapDGHomotopyCategory.mapTriangle.obj (coneTriangle u hu) ≅
       coneTriangle (F.mapDGTwistedComplex.dgMap 0 u)
@@ -560,8 +576,8 @@ theorem mapConeTriangleIso_inv_hom₃ :
     (F.mapConeTriangleIso hu).inv.hom₃ = (F.mapConeIso hu).inv :=
   (rfl)
 
-/-- **The functor induced by a DG functor on homotopy categories of twisted complexes is
-triangulated**: it sends cone triangles to triangles isomorphic to cone triangles. -/
+/-- *The functor induced by a DG functor on homotopy categories of twisted complexes is
+triangulated*: it sends cone triangles to triangles isomorphic to cone triangles. -/
 instance : F.mapDGTwistedComplex.mapDGHomotopyCategory.IsTriangulated where
   map_distinguished T hT := by
     obtain ⟨P, Q, u, hu, ⟨e⟩⟩ := mem_distinguishedTriangles_iff.mp hT
@@ -572,7 +588,7 @@ instance : F.mapDGTwistedComplex.mapDGHomotopyCategory.IsTriangulated where
 end cone
 
 
-/-- **`H⁰(F)` preserves the pretriangulated envelope**: it sends one-sided twisted complexes to
+/-- *$`H^0(F)` preserves the pretriangulated envelope*: it sends one-sided twisted complexes to
 one-sided twisted complexes. -/
 theorem oneSided_mapDGHomotopyCategory_obj
     {X : DGHomotopyCategory R (DGTwistedObject R (DGAdditiveClosure (DGShiftClosure C)))}

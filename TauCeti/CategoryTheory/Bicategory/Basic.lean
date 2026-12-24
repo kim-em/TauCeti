@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.EqToHom
 public import Mathlib.Tactic.CategoryTheory.Bicategory.Basic
 public import Mathlib.CategoryTheory.Functor.Currying
 public import Mathlib.CategoryTheory.Products.Associator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Congruence and horizontal coherence in bicategories
@@ -17,45 +20,54 @@ The associator is natural simultaneously in its three arguments. We bundle this 
 natural isomorphism between the two bracketings of the horizontal-composition functor
 on a product of three hom-categories.
 
-For a `1`-morphism `X : a ⟶ b` in a bicategory, `ρ_ X ≪≫ (λ_ X).symm : X ≫ 𝟙 b ≅ 𝟙 a ≫ X` is
-the naturality isomorphism of an identity component. This file records the coherence
-conditions it satisfies when it serves as the naturality isomorphisms of a strong
-transformation with identity components, or as the components of a modification between
-whiskerings of such transformations.
+For a $`1`-morphism $`X : a \longrightarrow b` in a bicategory,
+$`\rho_X \ll\!\gg (\lambda_X)^{-1} : X \gg \mathbb{1}_b \cong \mathbb{1}_a \gg X` is the naturality
+isomorphism of an identity component. This file records the coherence conditions it satisfies when
+it serves as the naturality isomorphisms of a strong transformation with identity components, or as
+the components of a modification between whiskerings of such transformations.
 
-These conditions are equations between composites of unitors and associators, which `simp`
-or `bicategory` prove for `1`-morphisms of `B`. They are stated separately for goals whose
-sources and targets agree with those of `B` only after unfolding definitions, such as
-`((𝟭 Γ).toPseudofunctor.comp F).obj x` and `F.obj x`; there `simp` cannot rewrite, while these
+These conditions are equations between composites of unitors and associators, which {tactic}`simp`
+or {tactic}`bicategory` prove for $`1`-morphisms of $`B`. They are stated separately for goals whose
+sources and targets agree with those of $`B` only after unfolding definitions, such as the object at
+$`x` of the composite of the identity pseudofunctor $`\mathbb{1}_\Gamma` with $`F`, that is
+$`(F \circ \mathbb{1}_\Gamma)(x)` and $`F(x)`; there {tactic}`simp` cannot rewrite, while these
 lemmas apply by unification. For the same reason the unit and composition conditions take the
-comparison `2`-cells `e` and `e'` as arguments, with hypotheses that they are identities.
-In the same way, `whiskerRight_comp_comp_whiskerLeft_eq` and
-`whiskerLeft_comp_comp_whiskerRight_eq` remove whiskered identity comparisons on both sides of a
-2-cell.
+comparison $`2`-cells $`e` and $`e'` as arguments, with hypotheses that they are identities. In the
+same way,
+{forward (full := CategoryTheory.Bicategory.whiskerRight_comp_comp_whiskerLeft_eq)}`whiskerRight_comp_comp_whiskerLeft_eq`
+and
+{forward (full := CategoryTheory.Bicategory.whiskerLeft_comp_comp_whiskerRight_eq)}`whiskerLeft_comp_comp_whiskerRight_eq`
+remove whiskered identity comparisons on both sides of a 2-cell.
 
-The formulas `Iso.inv_whiskerRight_whiskerLeft_eq_leftUnitor` and
-`Iso.whiskerLeft_inv_whiskerRight_eq_rightUnitor` reduce whiskering by an arrow isomorphic to an
-identity to left and right unitors.
+The formulas
+{forward (full := CategoryTheory.Iso.inv_whiskerRight_whiskerLeft_eq_leftUnitor)}`Iso.inv_whiskerRight_whiskerLeft_eq_leftUnitor`
+and
+{forward (full := CategoryTheory.Iso.whiskerLeft_inv_whiskerRight_eq_rightUnitor)}`Iso.whiskerLeft_inv_whiskerRight_eq_rightUnitor`
+reduce whiskering by an arrow isomorphic to an identity to left and right unitors.
 
-Endpoint transports `castHom` and `castHom₂` preserve composition, whiskering and coherence.
-The whiskering, unitor and associator congruence lemmas also compare 2-cells whose boundaries
-agree propositionally, without requiring explicit equality transports, and
-`hom_type_eq_of_heq`, `cast_id_of_heq` and `cast_comp_of_heq` transport identity and composite
-2-cells across heterogeneously equal `1`-cell boundaries.
+Endpoint transports {forward (full := CategoryTheory.Bicategory.castHom)}`castHom` and
+{forward (full := CategoryTheory.Bicategory.castHom₂)}`castHom₂` preserve composition, whiskering
+and coherence. The whiskering, unitor and associator congruence lemmas also compare 2-cells whose
+boundaries agree propositionally, without requiring explicit equality transports, and
+{forward (full := CategoryTheory.Bicategory.hom_type_eq_of_heq)}`hom_type_eq_of_heq`,
+{forward (full := CategoryTheory.Bicategory.cast_id_of_heq)}`cast_id_of_heq` and
+{forward (full := CategoryTheory.Bicategory.cast_comp_of_heq)}`cast_comp_of_heq` transport identity
+and composite 2-cells across heterogeneously equal $`1`-cell boundaries.
 
 ## Main statements
 
-* `CategoryTheory.Bicategory.associatorNatIso`: joint naturality of the associator;
-* `CategoryTheory.Bicategory.rightUnitor_trans_leftUnitor_symm_naturality`: naturality in `X`;
-* `CategoryTheory.Bicategory.rightUnitor_trans_leftUnitor_symm_naturality_id`,
-  `CategoryTheory.Bicategory.rightUnitor_trans_leftUnitor_symm_naturality_comp`: the unit and
-  composition conditions of a strong transformation with identity components;
-* `CategoryTheory.Bicategory.whiskerLeft_whiskerRight_heq`: double whiskering respects
-  equalities of `1`-cells and heterogeneous equality of `2`-cells.
+* {forward}`CategoryTheory.Bicategory.associatorNatIso`: joint naturality of the associator;
+* {forward}`CategoryTheory.Bicategory.rightUnitor_trans_leftUnitor_symm_naturality`: naturality in
+  $`X`;
+* {forward}`CategoryTheory.Bicategory.rightUnitor_trans_leftUnitor_symm_naturality_id`,
+  {forward}`CategoryTheory.Bicategory.rightUnitor_trans_leftUnitor_symm_naturality_comp`: the unit
+  and composition conditions of a strong transformation with identity components;
+* {forward}`CategoryTheory.Bicategory.whiskerLeft_whiskerRight_heq`: double whiskering respects
+  equalities of $`1`-cells and heterogeneous equality of $`2`-cells.
 
 ## References
 
-* Niles Johnson and Donald Yau, *2-Dimensional Categories*, Oxford University Press (2021),
+* Niles Johnson and Donald Yau, _2-Dimensional Categories_, Oxford University Press (2021),
   [arXiv:2002.06055](https://arxiv.org/abs/2002.06055): strong transformations and
   modifications.
 -/
@@ -192,8 +204,8 @@ theorem castHom₂_associator {x x' y y' z z' w w' : B}
   subst hx hy hz hw
   simp
 
-/-- Double whiskering in a bicategory respects equalities of `1`-cells and heterogeneous
-equality of `2`-cells. -/
+/-- Double whiskering in a bicategory respects equalities of $`1`-cells and heterogeneous
+equality of $`2`-cells. -/
 theorem whiskerLeft_whiskerRight_heq {a b c d : B}
     {l₁ l₂ : a ⟶ b} {u₁ v₁ u₂ v₂ : b ⟶ c} {r₁ r₂ : c ⟶ d}
     {α₁ : u₁ ⟶ v₁} {α₂ : u₂ ⟶ v₂}
@@ -203,8 +215,8 @@ theorem whiskerLeft_whiskerRight_heq {a b c d : B}
   obtain rfl := eq_of_heq hα
   rfl
 
-/-- Transporting the unitor comparison for `u` to a comparison from `v ≫ 𝟙 b` to `𝟙 a ≫ w`
-inserts the isomorphism induced by `v = w` between the two unitors. -/
+/-- Transporting the unitor comparison for {lean}`u` to a comparison from $`v \gg 𝟙 b` to
+$`𝟙 a \gg w` inserts the isomorphism induced by $`v = w` between the two unitors. -/
 lemma cast_rightUnitor_trans_leftUnitor_symm {a b : B} {u v w : a ⟶ b}
     (hv : u = v) (hw : u = w) :
     cast (by subst hv hw; rfl) (ρ_ u ≪≫ (λ_ u).symm) =
@@ -212,13 +224,15 @@ lemma cast_rightUnitor_trans_leftUnitor_symm {a b : B} {u v w : a ⟶ b}
   subst hv hw
   simp
 
-/-- The isomorphisms `ρ_ X ≪≫ (λ_ X).symm : X ≫ 𝟙 b ≅ 𝟙 a ≫ X` are natural in `X`. -/
+/-- The isomorphisms {lean}`ρ_ X ≪≫ (λ_ X).symm : X ≫ 𝟙 b ≅ 𝟙 a ≫ X` are natural in {lean}`X`. -/
 lemma rightUnitor_trans_leftUnitor_symm_naturality {a b : B} {X Y : a ⟶ b} (Θ : X ⟶ Y) :
     Θ ▷ 𝟙 b ≫ (ρ_ Y ≪≫ (λ_ Y).symm).hom = (ρ_ X ≪≫ (λ_ X).symm).hom ≫ 𝟙 a ◁ Θ := by
   simp
 
 /-- The unit condition of a strong transformation with identity components and naturality
-isomorphisms `ρ_ ≪≫ (λ_).symm`, for unit comparisons `e` and `e'` that are identities. -/
+isomorphisms $`\rho_{\_} \ll\!\gg (\lambda_{\_})^{-1}`, for unit comparisons {lean}`e` and
+{lean}`e'` that are identities.
+-/
 lemma rightUnitor_trans_leftUnitor_symm_naturality_id {a : B} (e e' : 𝟙 a ⟶ 𝟙 a)
     (he : e = 𝟙 _) (he' : e' = 𝟙 _) :
     (ρ_ (𝟙 a) ≪≫ (λ_ (𝟙 a)).symm).hom ≫ 𝟙 a ◁ e =
@@ -226,9 +240,9 @@ lemma rightUnitor_trans_leftUnitor_symm_naturality_id {a : B} (e e' : 𝟙 a ⟶
   subst he he'
   simp [unitors_equal]
 
-/-- The composition condition of a strong transformation with identity components and
-naturality isomorphisms `ρ_ ≪≫ (λ_).symm`, for composition comparisons `e` and `e'` that are
-identities. -/
+/-- The composition condition of a strong transformation with identity components and naturality
+isomorphisms $`\rho_{\_} \ll\!\gg (\lambda_{\_})^{-1}`, for composition comparisons {lean}`e` and
+{lean}`e'` that are identities. -/
 lemma rightUnitor_trans_leftUnitor_symm_naturality_comp {a b c : B} (u : a ⟶ b) (v : b ⟶ c)
     (e e' : u ≫ v ⟶ u ≫ v) (he : e = 𝟙 _) (he' : e' = 𝟙 _) :
     (ρ_ (u ≫ v) ≪≫ (λ_ (u ≫ v)).symm).hom ≫ 𝟙 a ◁ e =
@@ -237,10 +251,10 @@ lemma rightUnitor_trans_leftUnitor_symm_naturality_comp {a b c : B} (u : a ⟶ b
   subst he he'
   simp
 
-/-- The isomorphisms `ρ_ ≪≫ (λ_).symm` are compatible with a `2`-morphism
-`N : X ≫ v ⟶ u ≫ Y` whiskered by identities: this is the naturality condition of the
-modification with these components between whiskerings by strong transformations with
-identity components. -/
+/-- The isomorphisms $`\rho_{\_} \ll\!\gg (\lambda_{\_})^{-1}` are compatible with a $`2`-morphism
+$`N : X \gg v \longrightarrow u \gg Y` whiskered by identities: this is the naturality condition of
+the modification with these components between whiskerings by strong transformations with identity
+components. -/
 lemma rightUnitor_trans_leftUnitor_symm_naturality_whisker {a b a' b' : B} (X : a ⟶ b)
     (Y : a' ⟶ b') (u : a ⟶ a') (v : b ⟶ b') (N : X ≫ v ⟶ u ≫ Y) :
     X ◁ (ρ_ v ≪≫ (λ_ v).symm).hom ≫ ((α_ _ _ _).inv ≫ (ρ_ X ≪≫ (λ_ X).symm).hom ▷ v ≫
@@ -249,9 +263,10 @@ lemma rightUnitor_trans_leftUnitor_symm_naturality_whisker {a b a' b' : B} (X : 
         (α_ _ _ _).inv) ≫ (ρ_ u ≪≫ (λ_ u).symm).hom ▷ Y := by
   simp
 
-/-- The isomorphisms `ρ_ ≪≫ (λ_).symm` are compatible with `(λ_ (𝟙 _)).inv`: this is the
-naturality condition of the modification `𝟙 _ ≅ τ ≫ σ` with components `(λ_ (𝟙 _)).symm`, for
-strong transformations `τ` and `σ` with identity components. -/
+/-- The isomorphisms $`\rho_{\_} \ll\!\gg (\lambda_{\_})^{-1}` are compatible with
+$`(\lambda_{\mathbb{1}_{\_}})^{-1}`: this is the naturality condition of the modification
+$`\mathbb{1}_{\_} \cong \tau \gg \sigma` with components $`(\lambda_{\mathbb{1}_{\_}})^{-1}`, for
+strong transformations $`\tau` and $`\sigma` with identity components. -/
 lemma rightUnitor_trans_leftUnitor_symm_naturality_leftUnitor_inv {a b : B} (X : a ⟶ b) :
     X ◁ (λ_ (𝟙 b)).inv ≫ ((α_ _ _ _).inv ≫ (ρ_ X ≪≫ (λ_ X).symm).hom ▷ 𝟙 b ≫
         (α_ _ _ _).hom ≫ 𝟙 a ◁ (ρ_ X ≪≫ (λ_ X).symm).hom ≫ (α_ _ _ _).inv) =
@@ -259,9 +274,10 @@ lemma rightUnitor_trans_leftUnitor_symm_naturality_leftUnitor_inv {a b : B} (X :
   simp only [Iso.trans_hom, Iso.symm_hom]
   bicategory
 
-/-- The isomorphisms `ρ_ ≪≫ (λ_).symm` are compatible with `(λ_ (𝟙 _)).hom`: this is the
-naturality condition of the modification `σ ≫ τ ≅ 𝟙 _` with components `λ_ (𝟙 _)`, for
-strong transformations `τ` and `σ` with identity components. -/
+/-- The isomorphisms $`\rho_{\_} \ll\!\gg (\lambda_{\_})^{-1}` are compatible with
+$`\lambda_{\mathbb{1}_{\_}}`: this is the naturality condition of the modification
+$`\sigma \gg \tau \cong \mathbb{1}_{\_}` with components $`\lambda_{\mathbb{1}_{\_}}`, for strong
+transformations $`\tau` and $`\sigma` with identity components. -/
 lemma rightUnitor_trans_leftUnitor_symm_naturality_leftUnitor {a b : B} (X : a ⟶ b) :
     X ◁ (λ_ (𝟙 b)).hom ≫ (ρ_ X ≪≫ (λ_ X).symm).hom =
       ((α_ _ _ _).inv ≫ (ρ_ X ≪≫ (λ_ X).symm).hom ▷ 𝟙 b ≫
@@ -329,7 +345,7 @@ theorem associator_hom_heq {X : Type*} [Bicategory X]
   cases eq_of_heq hh
   rfl
 
-/-- Hom-types of `2`-cells are equal when their object endpoints and bounding `1`-cells agree
+/-- Hom-types of $`2`-cells are equal when their object endpoints and bounding $`1`-cells agree
 heterogeneously. -/
 theorem hom_type_eq_of_heq {C : Type*} [Bicategory C] {a₁ a₂ b₁ b₂ : C}
     (ha : a₁ = a₂) (hb : b₁ = b₂)
@@ -338,15 +354,15 @@ theorem hom_type_eq_of_heq {C : Type*} [Bicategory C] {a₁ a₂ b₁ b₂ : C}
     (f₁ ⟶ g₁) = (f₂ ⟶ g₂) := by
   subst ha hb; cases hf; cases hg; rfl
 
-/-- Casting an identity `2`-cell across heterogeneously equal `1`-cell boundaries yields the
-corresponding identity `2`-cell. -/
+/-- Casting an identity $`2`-cell across heterogeneously equal $`1`-cell boundaries yields the
+corresponding identity $`2`-cell. -/
 theorem cast_id_of_heq {C : Type*} [Bicategory C] {a₁ a₂ b₁ b₂ : C}
     (ha : a₁ = a₂) (hb : b₁ = b₂) {f₁ : a₁ ⟶ b₁} {f₂ : a₂ ⟶ b₂} (hf : HEq f₁ f₂)
     (hh : (f₁ ⟶ f₁) = (f₂ ⟶ f₂)) :
     cast hh (𝟙 f₁) = 𝟙 f₂ := by
   subst ha hb; cases hf; rfl
 
-/-- Casting a vertical composite of `2`-cells across heterogeneously equal `1`-cell boundaries
+/-- Casting a vertical composite of $`2`-cells across heterogeneously equal $`1`-cell boundaries
 distributes over composition. -/
 theorem cast_comp_of_heq {C : Type*} [Bicategory C] {a₁ a₂ b₁ b₂ : C}
     (ha : a₁ = a₂) (hb : b₁ = b₂) {f₁ g₁ k₁ : a₁ ⟶ b₁} {f₂ g₂ k₂ : a₂ ⟶ b₂}
@@ -356,7 +372,7 @@ theorem cast_comp_of_heq {C : Type*} [Bicategory C] {a₁ a₂ b₁ b₂ : C}
     cast h₃ (α' ≫ β') = cast h₁ α' ≫ cast h₂ β' := by
   subst ha hb; cases hf; cases hg; cases hk; rfl
 
-/-- Composition of `1`-morphisms respects heterogeneous equality of their boundaries
+/-- Composition of $`1`-morphisms respects heterogeneous equality of their boundaries
 and factors. This applies without strict associativity of the bicategory. -/
 theorem comp_heq {C : Type*} [Bicategory C] {X Y Z X' Y' Z' : C}
     {f : X ⟶ Y} {g : Y ⟶ Z} {f' : X' ⟶ Y'} {g' : Y' ⟶ Z'}
@@ -377,7 +393,7 @@ theorem rightUnitor_trans_iso_trans_leftUnitor_symm_congr_heq
   cases eq_of_heq hσ
   rfl
 
-/-- Whiskered identity comparisons disappear around a 2-cell `X ≫ g ⟶ f ≫ Z`. -/
+/-- Whiskered identity comparisons disappear around a 2-cell $`X \gg g \longrightarrow f \gg Z`. -/
 theorem whiskerRight_comp_comp_whiskerLeft_eq {a b c d : B} {g : b ⟶ d} {f : a ⟶ c}
     {X : a ⟶ b} {Z : c ⟶ d} {φ₁ : X ⟶ X} {φ₂ : Z ⟶ Z} (γ : X ≫ g ⟶ f ≫ Z)
     (h₁ : φ₁ = 𝟙 X) (h₂ : φ₂ = 𝟙 Z) : φ₁ ▷ g ≫ γ ≫ f ◁ φ₂ = γ := by
@@ -387,7 +403,7 @@ theorem whiskerRight_comp_comp_whiskerLeft_eq {a b c d : B} {g : b ⟶ d} {f : a
   subst h₁ h₂
   simp
 
-/-- Whiskered identity comparisons disappear around a 2-cell `f ≫ X ⟶ Y ≫ g`. -/
+/-- Whiskered identity comparisons disappear around a 2-cell $`f \gg X \longrightarrow Y \gg g`. -/
 theorem whiskerLeft_comp_comp_whiskerRight_eq {a b c d : B} {f : a ⟶ b} {g : c ⟶ d}
     {X : b ⟶ d} {Y : a ⟶ c} {φ₁ : X ⟶ X} {φ₂ : Y ⟶ Y} (γ : f ≫ X ⟶ Y ≫ g)
     (h₁ : φ₁ = 𝟙 X) (h₂ : φ₂ = 𝟙 Y) : f ◁ φ₁ ≫ γ ≫ φ₂ ▷ g = γ := by
@@ -402,7 +418,7 @@ namespace CategoryTheory.Iso
 
 open Bicategory
 
-/-- Transporting left whiskering along an isomorphism `e : i ≅ 𝟙 a` reduces to left unitors. -/
+/-- Transporting left whiskering along an isomorphism $`e : i \cong 𝟙 a` reduces to left unitors. -/
 theorem inv_whiskerRight_whiskerLeft_eq_leftUnitor {B : Type*} [Bicategory B] {a d : B}
     {i : a ⟶ a} (e : i ≅ 𝟙 a) {x y : a ⟶ d} (θ : x ⟶ y) :
     e.inv ▷ x ≫ i ◁ θ ≫ e.hom ▷ y =
@@ -410,7 +426,8 @@ theorem inv_whiskerRight_whiskerLeft_eq_leftUnitor {B : Type*} [Bicategory B] {a
   rw [← whisker_exchange_assoc, ← comp_whiskerRight, Iso.inv_hom_id]
   bicategory
 
-/-- Transporting right whiskering along an isomorphism `e : i ≅ 𝟙 d` reduces to right unitors. -/
+/-- Transporting right whiskering along an isomorphism $`e : i \cong 𝟙 d` reduces to right unitors.
+-/
 theorem whiskerLeft_inv_whiskerRight_eq_rightUnitor {B : Type*} [Bicategory B] {a d : B}
     {i : d ⟶ d} (e : i ≅ 𝟙 d) {x y : a ⟶ d} (θ : x ⟶ y) :
     x ◁ e.inv ≫ θ ▷ i ≫ y ◁ e.hom =

@@ -9,16 +9,22 @@ public import TauCeti.CategoryTheory.Bicategory.Functor.LocallyDiscrete
 public import TauCeti.CategoryTheory.Bicategory.Strict.Pseudofunctor
 public import Mathlib.CategoryTheory.Comma.Arrow
 public import Mathlib.CategoryTheory.Limits.Cones
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stage functors of a pseudofunctor
 
-A diagram `D : I ⥤ B` and a category-valued pseudofunctor on `LocallyDiscrete B` give a
-category at each stage `i` and a transition functor along each arrow of `I`, with the unit and
-composition comparisons of the pseudofunctor. A square in the arrow category of `I` gives a
-comparison between the transitions around it, compatible with these unit and composition
-comparisons. A cocone over `D` adds the base change from each stage to the cone point, and its
-comparison with a transition followed by base change.
+A diagram
+{forward_lean (ns := CategoryTheory)}`∀ {I B : Type} [Category I] [Category B] (D : I ⥤ B), True`
+and a category-valued pseudofunctor on
+{forward_lean (ns := CategoryTheory.Pseudofunctor)}`LocallyDiscrete B` give a category at each stage
+$`i` and a transition functor along each arrow of $`I`, with the unit and composition comparisons of
+the pseudofunctor. A square in the arrow category of $`I` gives a comparison between the transitions
+around it, compatible with these unit and composition comparisons. A cocone over $`D` adds the base
+change from each stage to the cone point, and its comparison with a transition followed by base
+change.
 
 These are the functors on the stage categories themselves. The presheaf-domain functors used for
 stage recovery are their opposites.
@@ -113,7 +119,7 @@ lemma stageArrowSquareIso_comp_app {a b c : Arrow I} (f : a ⟶ b) (g : b ⟶ c)
     (congrArg Quiver.Hom.toLoc (D.map_comp f.left g.left).symm)
     (congrArg Quiver.Hom.toLoc (D.map_comp f.right g.right).symm) X
 
-/-- Over the square between identity arrows given by `f` on both sides, the square comparison
+/-- Over the square between identity arrows given by {lean}`f` on both sides, the square comparison
 followed by the target unit comparison is the transition of the source unit comparison. -/
 theorem stageArrowSquareIso_diagonal {i j : I} (f : i ⟶ j)
     (V : F.obj (.mk (D.obj i))) :

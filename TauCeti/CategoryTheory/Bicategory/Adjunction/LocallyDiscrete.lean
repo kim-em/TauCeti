@@ -7,15 +7,19 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.LocallyDiscrete
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.Pseudofunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoints in locally discrete bicategories
 
-An isomorphism of a category gives an adjoint equivalence (`CategoryTheory.Iso.toLocEquivalence`)
-and in particular a left adjoint (`Quiver.Hom.isLeftAdjoint_toLoc`) in its locally discrete
-bicategory. This provides the adjoint and equivalence witnesses for pseudofunctors out of or
-between locally discrete bicategories, such as proarrow equipments built from groupoids and core
-inclusions, or transport equivalences along parameter isomorphisms.
+An isomorphism of a category gives an adjoint equivalence
+({forward}`CategoryTheory.Iso.toLocEquivalence`) and in particular a left adjoint
+({forward}`Quiver.Hom.isLeftAdjoint_toLoc`) in its locally discrete bicategory. This provides the
+adjoint and equivalence witnesses for pseudofunctors out of or between locally discrete
+bicategories, such as proarrow equipments built from groupoids and core inclusions, or transport
+equivalences along parameter isomorphisms.
 -/
 
 public section
@@ -55,8 +59,8 @@ namespace CategoryTheory.Pseudofunctor
 
 open Bicategory
 
-/-- The unit of `F.mapEquivalence g.toLocEquivalence` expresses the composition comparison at
-`g.hom ≫ g.inv = 𝟙 p` via `F.mapComp'`. -/
+/-- The unit of {lean}`F.mapEquivalence g.toLocEquivalence` expresses the composition comparison at
+{lean}`g.hom ≫ g.inv = 𝟙 p` via {name}`Pseudofunctor.mapComp'`. -/
 lemma mapEquivalence_toLocEquivalence_unit {Γ : Type*} [Category* Γ] {B : Type*} [Bicategory B]
     (F : LocallyDiscrete Γ ⥤ᵖ B) {p q : Γ} (g : p ≅ q) :
     (F.mapEquivalence g.toLocEquivalence).unit =
@@ -65,8 +69,8 @@ lemma mapEquivalence_toLocEquivalence_unit {Γ : Type*} [Category* Γ] {B : Type
           (Discrete.ext g.hom_inv_id) :=
   rfl
 
-/-- The counit of `F.mapEquivalence g.toLocEquivalence` expresses the composition comparison at
-`g.inv ≫ g.hom = 𝟙 q` via `F.mapComp'`. -/
+/-- The counit of {lean}`F.mapEquivalence g.toLocEquivalence` expresses the composition comparison
+at {lean}`g.inv ≫ g.hom = 𝟙 q` via {name}`Pseudofunctor.mapComp'`. -/
 lemma mapEquivalence_toLocEquivalence_counit {Γ : Type*} [Category* Γ] {B : Type*} [Bicategory B]
     (F : LocallyDiscrete Γ ⥤ᵖ B) {p q : Γ} (g : p ≅ q) :
     (F.mapEquivalence g.toLocEquivalence).counit =

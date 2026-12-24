@@ -8,21 +8,23 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Globular
 public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Left.Pasting
 
+set_option doc.verso true
+
 /-!
 # Pasting vertical globular adjunction squares
 
-Vertical globular evaluation reverses the left components of adjunction maps.
-Pasting along consecutive paths therefore evaluates to horizontal composition
-of conjugate pairs, conjugated by the specified-adjunction path comparisons, and
-the vertical concatenation comparisons `repCompIso` evaluate to the reversed
-opposite of `Path.evalAdjunctionComp`.
-These comparisons retain the units and counits and reverse the right components.
-Empty paths are allowed throughout.
+Vertical globular evaluation reverses the left components of adjunction maps. Pasting along
+consecutive paths therefore evaluates to horizontal composition of conjugate pairs, conjugated by
+the specified-adjunction path comparisons, and the vertical concatenation comparisons
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso`
+evaluate to the reversed opposite of
+{name (full := Quiver.Path.evalAdjunctionComp)}`Path.evalAdjunctionComp`. These comparisons retain
+the units and counits and reverse the right components. Empty paths are allowed throughout.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Example 3.10.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Example 3.10.
 * Mathlib's bicategory of specified adjunctions, by Joël Riou.
 -/
 
@@ -164,7 +166,7 @@ theorem verticalRepresentation_repIso_inv
     Iso.ext (verticalRepresentation_repIso_hom l)
   exact congrArg Iso.inv h
 
-/-- Under `verticalCellEquiv`, the forward recursive vertical comparison is the equality
+/-- Under {name}`verticalCellEquiv`, the forward recursive vertical comparison is the equality
 transport on left adjoints. -/
 theorem verticalCellEquiv_verticalRepresentation_repIso_hom
     (r : @Path B (adjunctionQuiver B) a b) :
@@ -178,7 +180,7 @@ theorem verticalCellEquiv_verticalRepresentation_repIso_hom
     (by simpa only [Path.evalAdjunction_toPath] using verticalRepresentation_rep B r)
     (verticalRepresentation_repIso_hom r)
 
-/-- Under `verticalCellEquiv`, the inverse recursive vertical comparison is the opposite
+/-- Under {name}`verticalCellEquiv`, the inverse recursive vertical comparison is the opposite
 equality transport on left adjoints. -/
 theorem verticalCellEquiv_verticalRepresentation_repIso_inv
     (l : @Path B (adjunctionQuiver B) a b) :
@@ -192,7 +194,7 @@ theorem verticalCellEquiv_verticalRepresentation_repIso_inv
     (by simpa only [Path.evalAdjunction_toPath] using (verticalRepresentation_rep B l).symm)
     (verticalRepresentation_repIso_inv l)
 
-/-- Under `cellEquiv`, the forward recursive vertical comparison is the equality transport on
+/-- Under {name}`cellEquiv`, the forward recursive vertical comparison is the equality transport on
 left adjoints flanked by horizontal unitors. -/
 theorem cellEquiv_verticalRepresentation_repIso_hom
     (r : @Path B (adjunctionQuiver B) a b) :
@@ -207,7 +209,7 @@ theorem cellEquiv_verticalRepresentation_repIso_hom
   erw [verticalRepresentation_repIso_hom, eqToHom_unop, Adj.eqToHom_τl] at h
   exact h
 
-/-- Under `cellEquiv`, the inverse recursive vertical comparison is the opposite equality
+/-- Under {name}`cellEquiv`, the inverse recursive vertical comparison is the opposite equality
 transport on left adjoints flanked by horizontal unitors. -/
 theorem cellEquiv_verticalRepresentation_repIso_inv
     (l : @Path B (adjunctionQuiver B) a b) :
@@ -311,8 +313,10 @@ private theorem verticalEvaluation_hCompIso_repIso_hom
       simp only [Category.id_comp, Bicategory.eqToHom_whiskerRight,
         Bicategory.whiskerLeft_eqToHom, eqToHom_trans_assoc]
 
-/-- Vertical globular evaluation sends `repCompIso` of arbitrary adjunction paths to the
-reversed opposite of `Path.evalAdjunctionComp`, flanked by the path-evaluation equalities. -/
+/-- Vertical globular evaluation sends
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso` of
+arbitrary adjunction paths to the reversed opposite of {name}`Path.evalAdjunctionComp`, flanked by
+the path-evaluation equalities. -/
 theorem verticalEvaluation_repCompIso_hom
     (p : @Path B (adjunctionQuiver B) a b) (q : @Path B (adjunctionQuiver B) b c) :
     (verticalEvaluation B a c).map
@@ -365,7 +369,7 @@ theorem verticalEvaluation_repCompIso_hom
     _ = _ := by
       simp only [Category.id_comp, Category.assoc]
 
-/-- Isomorphism form of `leftAdjointDoubleCategory.verticalEvaluation_repCompIso_hom`. -/
+/-- Isomorphism form of {name}`leftAdjointDoubleCategory.verticalEvaluation_repCompIso_hom`. -/
 theorem verticalEvaluation_repCompIso
     (p : @Path B (adjunctionQuiver B) a b) (q : @Path B (adjunctionQuiver B) b c) :
     (verticalEvaluation B a c).mapIso
@@ -380,8 +384,9 @@ theorem verticalEvaluation_repCompIso
             (verticalRepresentation_rep B q).symm)) :=
   Iso.ext (verticalEvaluation_repCompIso_hom p q)
 
-/-- Evaluating the inverse vertical `repCompIso` yields the opposite of
-`Path.evalAdjunctionComp`. -/
+/-- Evaluating the inverse vertical
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso` yields
+the opposite of {name}`Path.evalAdjunctionComp`. -/
 theorem verticalEvaluation_repCompIso_inv
     (p : @Path B (adjunctionQuiver B) a b) (q : @Path B (adjunctionQuiver B) b c) :
     (verticalEvaluation B a c).map
@@ -398,9 +403,10 @@ theorem verticalEvaluation_repCompIso_inv
   simpa only [Functor.mapIso_inv, CategoryTheory.inducedFunctor_map, Iso.trans_inv,
     Iso.op_inv, Iso.op_hom, Iso.symm_hom, Iso.symm_inv, eqToIso.inv, Category.assoc] using h
 
-/-- The reversed left component of the forward vertical `repCompIso` cell is the inverse
-left-adjoint comparison `(Adj.lIso (Path.evalAdjunctionComp p q)).inv` flanked by the
-left-adjoint evaluation equalities. -/
+/-- The reversed left component of the forward vertical
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso` cell
+is the inverse left-adjoint comparison {lean}`(Adj.lIso (Path.evalAdjunctionComp p q)).inv` flanked
+by the left-adjoint evaluation equalities. -/
 theorem verticalCellEquiv_verticalRepresentation_repCompIso_hom
     (p : @Path B (adjunctionQuiver B) a b) (q : @Path B (adjunctionQuiver B) b c) :
     verticalCellEquiv
@@ -426,9 +432,10 @@ theorem verticalCellEquiv_verticalRepresentation_repCompIso_hom
   simp only [Iso.op_hom, Iso.symm_hom, Quiver.Hom.unop_op, ← Adj.lIso_inv] at h
   exact h
 
-/-- The reversed left component of the inverse vertical `repCompIso` cell is the forward
-left-adjoint comparison `(Adj.lIso (Path.evalAdjunctionComp p q)).hom` flanked by the
-left-adjoint evaluation equalities. -/
+/-- The reversed left component of the inverse vertical
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso` cell
+is the forward left-adjoint comparison {lean}`(Adj.lIso (Path.evalAdjunctionComp p q)).hom` flanked
+by the left-adjoint evaluation equalities. -/
 theorem verticalCellEquiv_verticalRepresentation_repCompIso_inv
     (p : @Path B (adjunctionQuiver B) a b) (q : @Path B (adjunctionQuiver B) b c) :
     verticalCellEquiv

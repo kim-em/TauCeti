@@ -7,49 +7,61 @@ module
 
 public import TauCeti.CategoryTheory.Bicategory.Biequivalence
 public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.Hom.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the prescribed actions of an equivariant lift
 
-Let `L : EquivariantGroupoidLift Γ actions` be a coherent equivariant lift along a category `Γ`
-of a family of categorical actions `actions p : LocallyDiscrete (SingleObj H) ⥤ᵖ Cat` of a monoid
-`H`, and let `φ p : actions p ⟶ actions' p` be strong transformations whose component functors
-are equivalences of categories, that is, equivariant equivalences to a second family of actions.
-Following each fiber comparison of `L` by `φ p` gives the lift `L.mapActions φ hφ` of `actions'`,
-with the same joint pseudofunctor. Its transport functors on the new prescribed fibers are
-intertwined with those of `L` by the components of `φ` (`mapActionsTransportIso`).
+Let $`L` in {name}`TauCeti.EquivariantGroupoidLift` $`\Gamma` $`\operatorname{actions}` be a
+coherent equivariant lift along a category $`\Gamma` of a family of categorical actions
+$`\operatorname{actions}(p)`, a pseudofunctor from
+$`\operatorname{LocallyDiscrete}(\operatorname{SingleObj}(H))` to $`\operatorname{Cat}` of a monoid
+$`H`, and let $`\varphi(p) : \operatorname{actions}(p) \longrightarrow \operatorname{actions}'(p)`
+be strong transformations whose component functors are equivalences of categories, that is,
+equivariant equivalences to a second family of actions. Following each fiber comparison of $`L` by
+$`\varphi p` gives the lift $`\operatorname{mapActions}(L, \varphi, h\varphi)` of
+$`\operatorname{actions}'`, with the same joint pseudofunctor. Its transport functors on the new
+prescribed fibers are intertwined with those of $`L` by the components of $`\varphi`
+({forward (full := TauCeti.EquivariantGroupoidLift.mapActionsTransportIso)}`mapActionsTransportIso`).
 
-The construction applies to morphisms and compatible modifications of lifts without changing
-their joint data, giving a pseudofunctor `mapActionsPseudofunctor` between the bicategories of
-lifts; its coherence is automatic since the categories of morphisms of lifts are thin. Given
-equivalences `e p : actions p ≌ actions' p` in the bicategory of pseudofunctors, the morphisms of
-lifts with identity joint transformation whose fiber isomorphisms are built from the units and
-counits of `e p` assemble into the unit and counit of a biequivalence
-`mapActionsBiequivalence e` between the bicategories of lifts of `actions` and of `actions'`.
+The construction applies to morphisms and compatible modifications of lifts without changing their
+joint data, giving a pseudofunctor
+{forward (full := TauCeti.EquivariantGroupoidLift.mapActionsPseudofunctor)}`mapActionsPseudofunctor`
+between the bicategories of lifts; its coherence is automatic since the categories of morphisms of
+lifts are thin. Given equivalences
+$`e(p) : \operatorname{actions}(p) \simeq \operatorname{actions}'(p)` in the bicategory of
+pseudofunctors, the morphisms of lifts with identity joint transformation whose fiber isomorphisms
+are built from the units and counits of $`e(p)` assemble into the unit and counit of a biequivalence
+$`\operatorname{mapActionsBiequivalence}(e)` between the bicategories of lifts of
+$`\operatorname{actions}` and of $`\operatorname{actions}'`.
 
-Reindexing a lift along two isomorphic functors `ψ ψ' : Λ ⥤ Γ`, as when descending a family of
-local categories along two quasi-inverses of an equivalence of parameter groupoids, produces
-lifts whose prescribed actions `actions (ψ l)` and `actions (ψ' l)` are related by equivariant
-transport equivalences of the lift itself. Changing the prescribed actions along these
-equivalences puts the two reindexed lifts in the same bicategory, where they can be compared.
+Reindexing a lift along two isomorphic functors $`\psi, \psi' : \Lambda \to \Gamma`, as when
+descending a family of local categories along two quasi-inverses of an equivalence of parameter
+groupoids, produces lifts whose prescribed actions $`\operatorname{actions}(\psi(l))` and
+$`\operatorname{actions}(\psi'(l))` are related by equivariant transport equivalences of the lift
+itself. Changing the prescribed actions along these equivalences puts the two reindexed lifts in the
+same bicategory, where they can be compared.
 
 ## Main declarations
 
-* `TauCeti.EquivariantGroupoidLift.mapActions`: following the fiber comparisons of a lift by
-  equivariant equivalences;
-* `TauCeti.EquivariantGroupoidLift.mapActionsTransportIso`: the intertwining
-  `φ_p ⋙ E'_g ≅ E_g ⋙ φ_q` of the transport functors;
-* `TauCeti.EquivariantGroupoidLift.mapActionsPseudofunctor`: the induced pseudofunctor between
-  the bicategories of lifts;
-* `TauCeti.EquivariantGroupoidLift.mapActionsUnitEquiv`,
-  `TauCeti.EquivariantGroupoidLift.mapActionsCounitEquiv`: for isomorphisms `𝟙 ≅ φ ≫ ψ` and
-  `ψ ≫ φ ≅ 𝟙`, the equivalences between the identity and the composite pseudofunctors;
-* `TauCeti.EquivariantGroupoidLift.mapActionsBiequivalence`: the biequivalence induced by
+* {forward}`TauCeti.EquivariantGroupoidLift.mapActions`: following the fiber comparisons of a lift
+  by equivariant equivalences;
+* {forward}`TauCeti.EquivariantGroupoidLift.mapActionsTransportIso`: the intertwining
+  $`\varphi_p \ggg E'_g \cong E_g \ggg \varphi_q` of the transport functors;
+* {forward}`TauCeti.EquivariantGroupoidLift.mapActionsPseudofunctor`: the induced pseudofunctor
+  between the bicategories of lifts;
+* {forward}`TauCeti.EquivariantGroupoidLift.mapActionsUnitEquiv`,
+  {forward}`TauCeti.EquivariantGroupoidLift.mapActionsCounitEquiv`: for isomorphisms
+  $`𝟙 \cong \varphi \gg \psi` and $`\psi \gg \varphi \cong 𝟙`, the equivalences between the identity
+  and the composite pseudofunctors;
+* {forward}`TauCeti.EquivariantGroupoidLift.mapActionsBiequivalence`: the biequivalence induced by
   equivalences of the prescribed actions.
 
 ## References
 
-* Niles Johnson and Donald Yau, *2-Dimensional Categories*, Oxford University Press (2021),
+* Niles Johnson and Donald Yau, _2-Dimensional Categories_, Oxford University Press (2021),
   [arXiv:2002.06055](https://arxiv.org/abs/2002.06055): pseudofunctors, strong transformations,
   modifications and biequivalences.
 * Edward Frenkel,
@@ -69,8 +81,9 @@ open CategoryTheory Bicategory CategoryTheory.Prod Pseudofunctor.StrongTrans
 variable {Γ : Type u₁} [Category.{v₁} Γ] {H : Type u₂} [Monoid H]
   {actions actions' : Γ → LocallyDiscrete (SingleObj H) ⥤ᵖ Cat.{v, w}}
 
-/-- The lift of `actions'` with the joint pseudofunctor of `L` whose fiber comparison at `p` is
-the fiber comparison of `L` followed by `φ p : actions p ⟶ actions' p`. -/
+/-- The lift of {lean}`actions'` with the joint pseudofunctor of {lean}`L` whose fiber comparison at
+$`p` is the fiber comparison of {lean}`L` followed by
+$`\varphi(p) : \operatorname{actions}(p) \longrightarrow \operatorname{actions}'(p)`. -/
 -- Exposed so that the joint pseudofunctor and fiber comparisons of `L.mapActions φ hφ` are
 -- definitionally those of `L` and `L.comparison p ≫ φ p`, as the morphisms built on it require.
 @[expose] noncomputable def mapActions (L : EquivariantGroupoidLift Γ actions)
@@ -103,16 +116,17 @@ lemma mapActions_fiberEquivalence_functor (p : Γ) :
       (L.fiberEquivalence p).functor ⋙ ((φ p).app ⟨SingleObj.star H⟩).toFunctor :=
   (rfl)
 
-/-- The inverse fiber comparison of `L.mapActions φ hφ` after the component of `φ p` is the
-inverse fiber comparison of `L`. -/
+/-- The inverse fiber comparison of {lean}`L.mapActions φ hφ` after the component of {lean}`φ p` is
+the inverse fiber comparison of {lean}`L`. -/
 noncomputable def mapActionsInverseFiberIso (p : Γ) :
     ((φ p).app ⟨SingleObj.star H⟩).toFunctor ⋙ ((L.mapActions φ hφ).fiberEquivalence p).inverse ≅
       (L.fiberEquivalence p).inverse :=
   (Iso.isoCompInverse (H := (L.mapActions φ hφ).fiberEquivalence p)
     (Iso.inverseCompIso (G := L.fiberEquivalence p) (Iso.refl _))).symm
 
-/-- For equivalences `e : C ≌ D`, `E : C ≌ D'` and an isomorphism `i : E.functor ≅ e.functor ⋙ F`,
-the induced isomorphism `e.inverse ≅ F ⋙ E.inverse` is characterized by the counits. -/
+/-- For equivalences {lean}`e : C ≌ D`, {lean}`E : C ≌ D'` and an isomorphism
+{lean}`i : E.functor ≅ e.functor ⋙ F`, the induced isomorphism {lean}`e.inverse ≅ F ⋙ E.inverse` is
+characterized by the counits. -/
 private lemma functor_map_isoCompInverse_hom_app_comp_counit {C D D' : Type*} [Category* C]
     [Category* D] [Category* D'] (e : C ≌ D) (E : C ≌ D') (F : D ⥤ D')
     (i : E.functor ≅ e.functor ⋙ F) (X : D) :
@@ -121,7 +135,7 @@ private lemma functor_map_isoCompInverse_hom_app_comp_counit {C D D' : Type*} [C
       i.hom.app (e.inverse.obj X) ≫ F.map (e.counit.app X) := by
   simp
 
-/-- The inverse fiber comparison of `L.mapActions φ hφ` is characterized by the counits of the
+/-- The inverse fiber comparison of {lean}`L.mapActions φ hφ` is characterized by the counits of the
 two fiber comparisons. -/
 @[reassoc]
 lemma functor_map_mapActionsInverseFiberIso_inv_app_comp_counit (p : Γ) (X : fiber actions p) :
@@ -136,8 +150,8 @@ lemma functor_map_mapActionsInverseFiberIso_inv_app_comp_counit (p : Γ) (X : fi
     ((L.mapActions φ hφ).fiberEquivalence p) ((φ p).app ⟨SingleObj.star H⟩).toFunctor
     (Iso.refl _) X).trans (Category.id_comp _)
 
-/-- The transport functors of `L.mapActions φ hφ` are intertwined with those of `L` by the
-components of `φ`. -/
+/-- The transport functors of {lean}`L.mapActions φ hφ` are intertwined with those of {lean}`L` by
+the components of {lean}`φ`. -/
 noncomputable def mapActionsTransportIso {p q : Γ} (g : p ⟶ q) :
     ((φ p).app ⟨SingleObj.star H⟩).toFunctor ⋙ (L.mapActions φ hφ).transport g ≅
       L.transport g ⋙ ((φ q).app ⟨SingleObj.star H⟩).toFunctor :=
@@ -160,8 +174,8 @@ lemma mapActionsTransportIso_inv_app {p q : Γ} (g : p ⟶ q) (X : fiber actions
 
 namespace Hom
 
-/-- Whiskering a commutative triangle `x ▷ c ≫ m' = m` on the right by `d` gives a commutative
-triangle with the associators inserted. -/
+/-- Whiskering a commutative triangle $`x \triangleright c \gg m' = m` on the right by {lean}`d`
+gives a commutative triangle with the associators inserted. -/
 private lemma whiskerRight_comp_inv_associator_whiskerRight {B : Type*} [Bicategory B]
     {a b c d : B} {f g : a ⟶ b} {k : b ⟶ c} {e : a ⟶ c} {l : c ⟶ d} {x : f ⟶ g}
     {m : f ≫ k ⟶ e} {m' : g ≫ k ⟶ e} (h : x ▷ k ≫ m' = m) :
@@ -171,8 +185,8 @@ private lemma whiskerRight_comp_inv_associator_whiskerRight {B : Type*} [Bicateg
 
 variable {L L' L'' : EquivariantGroupoidLift Γ actions}
 
-/-- A morphism of lifts of `actions` induces a morphism of the lifts of `actions'` obtained by
-following the fiber comparisons by `φ`. The joint transformation is unchanged. -/
+/-- A morphism of lifts of {lean}`actions` induces a morphism of the lifts of {lean}`actions'`
+obtained by following the fiber comparisons by {lean}`φ`. The joint transformation is unchanged. -/
 -- Exposed so that the joint transformation is definitionally `f.joint`, which the statements of
 -- the compatible modifications and of `mapActions_fiberIso_hom_as_app` require.
 @[expose] noncomputable def mapActions (f : L.Hom L') :
@@ -198,8 +212,8 @@ lemma mapActions_fiberIso_inv_as_app (f : L.Hom L') (p : Γ)
       (f.fiberIso p).inv.as.app a ▷ (φ p).app a ≫ (α_ _ _ _).hom :=
   (rfl)
 
-/-- A compatible modification of morphisms of lifts of `actions` remains compatible after
-following the fiber comparisons by `φ`. -/
+/-- A compatible modification of morphisms of lifts of {lean}`actions` remains compatible after
+following the fiber comparisons by {lean}`φ`. -/
 noncomputable def Hom₂.mapActions {f f' : L.Hom L'} (Θ : f ⟶ f') :
     f.mapActions φ hφ ⟶ f'.mapActions φ hφ where
   joint := Θ.joint
@@ -227,7 +241,7 @@ private lemma id_whiskerRight_leftUnitor_comp {B : Type*} [Bicategory B] {a b c 
     𝟙 (𝟙 a) ▷ (f ≫ g) ≫ (λ_ (f ≫ g)).hom = (α_ (𝟙 a) f g).inv ≫ (λ_ f).hom ▷ g := by
   simp
 
-/-- Following the fiber comparisons by `φ` preserves the identity morphism of a lift. -/
+/-- Following the fiber comparisons by {lean}`φ` preserves the identity morphism of a lift. -/
 noncomputable def mapActionsIdIso (L : EquivariantGroupoidLift Γ actions) :
     (id L).mapActions φ hφ ≅ id (L.mapActions φ hφ) :=
   isoMk (Iso.refl _) (fun p a ↦ by
@@ -235,7 +249,7 @@ noncomputable def mapActionsIdIso (L : EquivariantGroupoidLift Γ actions) :
     exact id_whiskerRight_leftUnitor_comp _ _)
 
 variable {L'' : EquivariantGroupoidLift Γ actions} in
-/-- Following the fiber comparisons by `φ` preserves composition of morphisms of lifts. -/
+/-- Following the fiber comparisons by {lean}`φ` preserves composition of morphisms of lifts. -/
 noncomputable def mapActionsCompIso (f : L.Hom L') (g : L'.Hom L'') :
     (f.comp g).mapActions φ hφ ≅ (f.mapActions φ hφ).comp (g.mapActions φ hφ) :=
   isoMk (Iso.refl _) (fun p a ↦ by
@@ -245,9 +259,10 @@ noncomputable def mapActionsCompIso (f : L.Hom L') (g : L'.Hom L'') :
 
 end Hom
 
-/-- Following the fiber comparisons by a family `φ p : actions p ⟶ actions' p` of strong
-transformations with equivalence components, as a pseudofunctor between the bicategories of
-lifts. It does not change joint pseudofunctors, joint transformations or joint modifications. -/
+/-- Following the fiber comparisons by a family
+$`\varphi(p) : \operatorname{actions}(p) \longrightarrow \operatorname{actions}'(p)` of strong
+transformations with equivalence components, as a pseudofunctor between the bicategories of lifts.
+It does not change joint pseudofunctors, joint transformations or joint modifications. -/
 -- Exposed so that its values reduce to `mapActions`, `Hom.mapActions` and `Hom.Hom₂.mapActions`
 -- in the types of the unit and counit transformations below.
 @[expose, simps obj map map₂] noncomputable def mapActionsPseudofunctor :
@@ -270,9 +285,9 @@ section Unit
 variable (ψ : ∀ p, actions' p ⟶ actions p)
   (hψ : ∀ p, ((ψ p).app ⟨SingleObj.star H⟩).toFunctor.IsEquivalence)
 
-/-- For isomorphisms `𝟙 ≅ φ p ≫ ψ p`, the morphism from a lift `L` to the lift obtained by
-following its fiber comparisons by `φ` and then by `ψ`. Its joint transformation is the
-identity. -/
+/-- For isomorphisms $`𝟙 \cong \varphi p \gg \psi p`, the morphism from a lift {lean}`L` to the lift
+obtained by following its fiber comparisons by {lean}`φ` and then by {lean}`ψ`. Its joint
+transformation is the identity. -/
 -- Exposed so that the joint transformation is definitionally `𝟙 L.joint`, which the statement of
 -- `mapActionsUnitHom_fiberIso_hom_as_app` requires.
 @[expose] noncomputable def mapActionsUnitHom (θ : ∀ p, 𝟙 (actions p) ≅ φ p ≫ ψ p) :
@@ -308,9 +323,9 @@ lemma mapActionsUnitHom_fiberIso_hom_as_app (θ : ∀ p, 𝟙 (actions p) ≅ φ
     whiskerLeftIso_hom, whiskerLeft_as_app]
   exact leftUnitor_naturality _
 
-/-- For isomorphisms `ψ p ≫ φ p ≅ 𝟙`, the morphism to a lift `L` of `actions'` from the lift
-obtained by following its fiber comparisons by `ψ` and then by `φ`. Its joint transformation is
-the identity. -/
+/-- For isomorphisms $`\psi p \gg \varphi p \cong 𝟙`, the morphism to a lift {lean}`L` of
+{lean}`actions'` from the lift obtained by following its fiber comparisons by {lean}`ψ` and then by
+{lean}`φ`. Its joint transformation is the identity. -/
 -- Exposed so that the joint transformation is definitionally `𝟙 L.joint`, which the statement of
 -- `mapActionsCounitHom_fiberIso_hom_as_app` requires.
 @[expose] noncomputable def mapActionsCounitHom (L : EquivariantGroupoidLift Γ actions')
@@ -346,9 +361,9 @@ lemma mapActionsCounitHom_fiberIso_hom_as_app (L : EquivariantGroupoidLift Γ ac
     homCategory_comp_as_app, rightUnitor_inv_as_app, whiskerLeft_as_app, associator_inv_as_app]
   exact congrArg (· ≫ _) (Hom.id_fiberIso_hom_as_app L p a)
 
-/-- The coherence condition on the naturality isomorphisms of `mapActionsUnit`, in an arbitrary
-bicategory: `F` is the component of a joint transformation, `mf` its fiber isomorphism, and `t`
-the inverse of the unit `𝟙 ≅ φ ≫ ψ`. -/
+/-- The coherence condition on the naturality isomorphisms of {forward}`mapActionsUnit`, in an
+arbitrary bicategory: {lean}`F` is the component of a joint transformation, {lean}`mf` its fiber
+isomorphism, and {lean}`t` the inverse of the unit $`𝟙 \cong \varphi \gg \psi`. -/
 private lemma mapActionsUnit_naturality_comm {B : Type*} [Bicategory B] {X X' A A' : B}
     (F : X ⟶ X') (c : X ⟶ A) (c' : X' ⟶ A) (mf : F ≫ c' ⟶ c) (φa : A ⟶ A') (ψa : A' ⟶ A)
     (t : φa ≫ ψa ⟶ 𝟙 A) :
@@ -364,8 +379,8 @@ private lemma mapActionsUnit_naturality_comm {B : Type*} [Bicategory B] {X X' A 
   rw [associator_naturality_left_assoc, ← whisker_exchange_assoc]
   simp
 
-/-- The strong transformation from the identity to following fiber comparisons by `φ` and then
-by `ψ`, with components `mapActionsUnitHom`. -/
+/-- The strong transformation from the identity to following fiber comparisons by {lean}`φ` and then
+by {lean}`ψ`, with components {name}`mapActionsUnitHom`. -/
 noncomputable def mapActionsUnit (θ : ∀ p, 𝟙 (actions p) ≅ φ p ≫ ψ p) :
     Pseudofunctor.StrongTrans (Pseudofunctor.id (EquivariantGroupoidLift Γ actions))
       ((mapActionsPseudofunctor φ hφ).comp (mapActionsPseudofunctor ψ hψ)) where
@@ -389,9 +404,9 @@ lemma mapActionsUnit_app (θ : ∀ p, 𝟙 (actions p) ≅ φ p ≫ ψ p)
     (mapActionsUnit φ hφ ψ hψ θ).app L = L.mapActionsUnitHom φ hφ ψ hψ θ :=
   (rfl)
 
-/-- The coherence condition on the naturality isomorphisms of `mapActionsCounit`, in an
-arbitrary bicategory: `F` is the component of a joint transformation, `mf` its fiber isomorphism,
-and `t` the inverse of the counit `ψ ≫ φ ≅ 𝟙`. -/
+/-- The coherence condition on the naturality isomorphisms of {forward}`mapActionsCounit`, in an
+arbitrary bicategory: {lean}`F` is the component of a joint transformation, {lean}`mf` its fiber
+isomorphism, and {lean}`t` the inverse of the counit $`\psi \gg \varphi \cong 𝟙`. -/
 private lemma mapActionsCounit_naturality_comm {B : Type*} [Bicategory B] {X X' A A' : B}
     (F : X ⟶ X') (c : X ⟶ A') (c' : X' ⟶ A') (mf : F ≫ c' ⟶ c) (ψa : A' ⟶ A) (φa : A ⟶ A')
     (t : 𝟙 A' ⟶ ψa ≫ φa) :
@@ -406,8 +421,8 @@ private lemma mapActionsCounit_naturality_comm {B : Type*} [Bicategory B] {X X' 
   rw [rightUnitor_inv_naturality_assoc, ← whisker_exchange_assoc, associator_inv_naturality_left]
   simp
 
-/-- The strong transformation to the identity from following fiber comparisons by `ψ` and then
-by `φ`, with components `mapActionsCounitHom`. -/
+/-- The strong transformation to the identity from following fiber comparisons by {lean}`ψ` and then
+by {lean}`φ`, with components {name}`mapActionsCounitHom`. -/
 noncomputable def mapActionsCounit (θ : ∀ p, ψ p ≫ φ p ≅ 𝟙 (actions' p)) :
     Pseudofunctor.StrongTrans
       ((mapActionsPseudofunctor ψ hψ).comp (mapActionsPseudofunctor φ hφ))
@@ -433,8 +448,8 @@ lemma mapActionsCounit_app (θ : ∀ p, ψ p ≫ φ p ≅ 𝟙 (actions' p))
     (mapActionsCounit φ hφ ψ hψ θ).app L = L.mapActionsCounitHom φ hφ ψ hψ θ :=
   (rfl)
 
-/-- For isomorphisms `𝟙 ≅ φ p ≫ ψ p`, the identity of the bicategory of lifts of `actions` is
-equivalent to following fiber comparisons by `φ` and then by `ψ`. -/
+/-- For isomorphisms $`𝟙 \cong \varphi p \gg \psi p`, the identity of the bicategory of lifts of
+{lean}`actions` is equivalent to following fiber comparisons by {lean}`φ` and then by {lean}`ψ`. -/
 noncomputable def mapActionsUnitEquiv (θ : ∀ p, 𝟙 (actions p) ≅ φ p ≫ ψ p) :
     Bicategory.Equivalence (Pseudofunctor.id (EquivariantGroupoidLift Γ actions))
       ((mapActionsPseudofunctor φ hφ).comp (mapActionsPseudofunctor ψ hψ)) :=
@@ -444,8 +459,8 @@ noncomputable def mapActionsUnitEquiv (θ : ∀ p, 𝟙 (actions p) ≅ φ p ≫
     (fun L ↦ (L.mapActionsUnitHom φ hφ ψ hψ θ).equivalence.counit)
     (fun L ↦ (L.mapActionsUnitHom φ hφ ψ hψ θ).equivalence.left_triangle)
 
-/-- For isomorphisms `ψ p ≫ φ p ≅ 𝟙`, following fiber comparisons by `ψ` and then by `φ` is
-equivalent to the identity of the bicategory of lifts of `actions'`. -/
+/-- For isomorphisms $`\psi p \gg \varphi p \cong 𝟙`, following fiber comparisons by {lean}`ψ` and
+then by {lean}`φ` is equivalent to the identity of the bicategory of lifts of {lean}`actions'`. -/
 noncomputable def mapActionsCounitEquiv (θ : ∀ p, ψ p ≫ φ p ≅ 𝟙 (actions' p)) :
     Bicategory.Equivalence
       ((mapActionsPseudofunctor ψ hψ).comp (mapActionsPseudofunctor φ hφ))
@@ -468,9 +483,9 @@ lemma mapActionsCounitEquiv_hom (θ : ∀ p, ψ p ≫ φ p ≅ 𝟙 (actions' p)
 
 end Unit
 
-/-- Equivalences `actions p ≌ actions' p` of the prescribed actions induce a biequivalence of
-the bicategories of lifts, whose pseudofunctors follow the fiber comparisons by the forward and
-by the inverse equivalences. -/
+/-- Equivalences $`\operatorname{actions}(p) \simeq \operatorname{actions}'(p)` of the prescribed
+actions induce a biequivalence of the bicategories of lifts, whose pseudofunctors follow the fiber
+comparisons by the forward and by the inverse equivalences. -/
 -- Exposed so that the unit and counit equivalences are typed against the stated pseudofunctors.
 @[expose] noncomputable def mapActionsBiequivalence
     (e : ∀ p, Bicategory.Equivalence (actions p) (actions' p)) :

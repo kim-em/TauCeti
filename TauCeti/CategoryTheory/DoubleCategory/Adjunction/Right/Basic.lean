@@ -9,11 +9,13 @@ public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Left.Pasting
 public import TauCeti.CategoryTheory.DoubleCategory.Transport
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.Functor
 
+set_option doc.verso true
+
 /-!
 # Right-adjoint squares and the strict double isomorphism of mates
 
 The right-adjoint square on a path boundary is a genuine 2-cell
-`G₁ ≫ S ⟶ T ≫ G₂` of the ambient bicategory. Its external vertical boundaries
+$`G_1 \gg S \longrightarrow T \gg G_2` of the ambient bicategory. Its external vertical boundaries
 remain paths of specified adjunctions oriented along their left adjoints.
 Transporting the left-adjoint double-category structure through Mathlib's mate
 equivalence supplies the strict pastings, including interchange. Taking mates is
@@ -27,13 +29,13 @@ ambient bicategory. No strictness assumption on that bicategory is used.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Example 3.10.
-* G. M. Kelly and R. Street, *Review of the elements of 2-categories*, Category Seminar,
-  Lecture Notes in Mathematics **420** (1974), Proposition 2.2. Vertical generators
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Example 3.10.
+* G. M. Kelly and R. Street, _Review of the elements of 2-categories_, Category Seminar,
+  Lecture Notes in Mathematics *420* (1974), Proposition 2.2. Vertical generators
   here point along left adjoints; their displayed arrows point along right adjoints.
 
-The cell correspondence is Mathlib's `CategoryTheory.Bicategory.mateEquiv`, by
+The cell correspondence is Mathlib's {name}`CategoryTheory.Bicategory.mateEquiv`, by
 Yuma Mizuno and Joël Riou.
 -/
 

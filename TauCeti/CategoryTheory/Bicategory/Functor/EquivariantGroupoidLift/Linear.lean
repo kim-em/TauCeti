@@ -7,28 +7,33 @@ module
 
 public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.Pullback.Basic
 public import TauCeti.CategoryTheory.Linear.LinearFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar-linear equivariant groupoid transport
 
-`EquivariantGroupoidLift.IsLinear` requires the transport functors on the prescribed fibers
-to be scalar-linear. It imposes no linear structure on the auxiliary categories of the joint
-pseudofunctor. Thus it constrains the actual fiber transport, not a choice of presentation.
+{forward (full := TauCeti.EquivariantGroupoidLift.IsLinear)}`EquivariantGroupoidLift.IsLinear`
+requires the transport functors on the prescribed fibers to be scalar-linear. It imposes no linear
+structure on the auxiliary categories of the joint pseudofunctor. Thus it constrains the actual
+fiber transport, not a choice of presentation.
 
 A strong transformation between the normalized transport pseudofunctors, with scalar-linear
 component equivalences, preserves and reflects this condition. Pullback along a functor of
 parameter categories also preserves linearity.
 
 The underlying coherent transport and fiber comparisons are those of
-`EquivariantGroupoidLift`; no new coherence data or choices of inverse equivalences are added.
-The scalar-linear refinement is needed when the fibers are complex representation categories,
-where an arbitrary equivalence could instead be semilinear.
+{forward_lean (ns := TauCeti.EquivariantGroupoidLift.IsLinear)}`EquivariantGroupoidLift`; no new
+coherence data or choices of inverse equivalences are added. The scalar-linear refinement is needed
+when the fibers are complex representation categories, where an arbitrary equivalence could instead
+be semilinear.
 
 ## References
 
-* Edward Frenkel, *Langlands Correspondence for Loop Groups*, §1.3: families of local
+* Edward Frenkel, _Langlands Correspondence for Loop Groups_, §1.3: families of local
   representation categories.
-* Niles Johnson and Donald Yau, *2-Dimensional Categories*: strong transformations and
+* Niles Johnson and Donald Yau, _2-Dimensional Categories_: strong transformations and
   their naturality isomorphisms.
 -/
 
@@ -85,7 +90,7 @@ lemma linear_transport_iff_jointMap {p q : Γ} (g : p ⟶ q) :
   exact (Functor.linear_iff_of_comp_iso R _ _ _ _ e).symm
 
 /-- If the joint fibers are scalar-linear and the fiber comparisons are scalar-linear
-functors, `L` is scalar-linear if and only if every `jointMap` is. -/
+functors, {lean}`L` is scalar-linear if and only if every {name}`jointMap` is. -/
 lemma isLinear_iff_jointMap : IsLinear R L ↔
     ∀ (p q : Γ) (g : p ⟶ q), (L.jointMap g).Linear R := by
   simp only [isLinear_iff]

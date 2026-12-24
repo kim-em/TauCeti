@@ -7,23 +7,31 @@ module
 
 public import TauCeti.CategoryTheory.Bicategory.Functor.TwoFiberProduct
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Categorical.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative diagonal of a strong transformation
 
-For a strong transformation `α : F ⟶ H` of pseudofunctors `LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat`, the
-relative diagonal `TauCeti.Stack.twoFiberProduct.diagonal α : F ⟶ F ×_H F` is induced by the
-identities of `F` and the identity `2`-cell of `α`. Its component over `X` is the diagonal
-functor `CategoricalPullback.diag (α.app X)`. When the fibres of `H` are groupoids, the
-component of the diagonal over `X` is an equivalence exactly when the component of `α` is fully
-faithful (Stacks, Lemma 100.8.4).
+For a strong transformation $`\alpha : F \longrightarrow H` of pseudofunctors from
+$`\operatorname{LocallyDiscrete}(C^{\mathrm{op}})` to $`\operatorname{Cat}`, the relative diagonal
+$`\operatorname{diagonal}(\alpha) : F \longrightarrow F \times_H F` is induced by the identities of
+$`F` and the identity $`2`-cell of $`\alpha`. Its component over $`X` is the diagonal functor
+{name (full := CategoryTheory.Limits.CategoricalPullback.diag)}`CategoricalPullback.diag` of
+$`\alpha_X`. When the fibres of $`H` are groupoids, the component of the diagonal over $`X` is an
+equivalence exactly when the component of $`\alpha` is fully faithful (Stacks, Lemma 100.8.4).
 
 ## Main declarations
 
-* `TauCeti.Stack.twoFiberProduct.diagonal`: the relative diagonal `F ⟶ twoFiberProduct α α`,
-  with `diagonalCompFst` and `diagonalCompSnd` identifying its projections with the identity.
-* `TauCeti.Stack.twoFiberProduct.isEquivalence_diagonal_app_iff`: over a groupoid fibre of `H`,
-  the component of the diagonal is an equivalence exactly when that of `α` is fully faithful.
+* {forward}`TauCeti.Stack.twoFiberProduct.diagonal`: the relative diagonal
+  $`F \longrightarrow \operatorname{twoFiberProduct}(\alpha, \alpha)`, with
+  {forward (full := TauCeti.Stack.twoFiberProduct.diagonalCompFst)}`diagonalCompFst` and
+  {forward (full := TauCeti.Stack.twoFiberProduct.diagonalCompSnd)}`diagonalCompSnd` identifying its
+  projections with the identity.
+* {forward}`TauCeti.Stack.twoFiberProduct.isEquivalence_diagonal_app_iff`: over a groupoid fibre of
+  $`H`, the component of the diagonal is an equivalence exactly when that of $`\alpha` is fully
+  faithful.
 
 ## References
 
@@ -42,22 +50,22 @@ universe u' v' v u
 variable {C : Type u} [Category.{v} C]
   {F H : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', max u' v'}} (α : F ⟶ H)
 
-/-- The relative diagonal `F ⟶ F ×_H F` of a strong transformation `α : F ⟶ H`: the morphism
-into the 2-fibre product of `α` with itself induced by the identities of `F` and the identity
-`2`-cell of `α`. -/
+/-- The relative diagonal $`F \longrightarrow F \times_H F` of a strong transformation
+$`\alpha : F \longrightarrow H`: the morphism into the 2-fibre product of {lean}`α` with itself
+induced by the identities of {lean}`F` and the identity $`2`-cell of {lean}`α`. -/
 @[expose]
 def diagonal : F ⟶ twoFiberProduct α α :=
   lift α α (𝟙 F) (𝟙 F) (Iso.refl _)
 
-/-- The component over `X` of the relative diagonal is the diagonal functor of the component of
-`α` into its categorical self-pullback. -/
+/-- The component over {lean}`X` of the relative diagonal is the diagonal functor of the component
+of {lean}`α` into its categorical self-pullback. -/
 @[simp]
 lemma diagonal_app_toFunctor (X : LocallyDiscrete Cᵒᵖ) :
     ((diagonal α).app X).toFunctor = CategoricalPullback.diag (α.app X).toFunctor :=
   (rfl)
 
-/-- The structure isomorphism of the image of `x` under the relative diagonal is the identity of
-the image of `x` under `α`. -/
+/-- The structure isomorphism of the image of {lean}`x` under the relative diagonal is the identity
+of the image of {lean}`x` under {lean}`α`. -/
 lemma diagonal_app_obj_iso_hom (X : LocallyDiscrete Cᵒᵖ) (x : F.obj X) :
     (((diagonal α).app X).toFunctor.obj x).iso.hom = 𝟙 ((α.app X).toFunctor.obj x) :=
   (rfl)
@@ -72,8 +80,9 @@ def diagonalCompFst : diagonal α ≫ fst α α ≅ 𝟙 F :=
 def diagonalCompSnd : diagonal α ≫ snd α α ≅ 𝟙 F :=
   liftCompSnd α α (𝟙 F) (𝟙 F) (Iso.refl _)
 
-/-- When the fibre of `H` over `X` is a groupoid, the component over `X` of the relative diagonal
-of `α` is an equivalence exactly when the component of `α` is fully faithful. -/
+/-- When the fibre of {lean}`H` over {lean}`X` is a groupoid, the component over {lean}`X` of the
+relative diagonal of {lean}`α` is an equivalence exactly when the component of {lean}`α` is fully
+faithful. -/
 theorem isEquivalence_diagonal_app_iff (X : LocallyDiscrete Cᵒᵖ) [IsGroupoid (H.obj X)] :
     ((diagonal α).app X).toFunctor.IsEquivalence ↔
       (α.app X).toFunctor.Full ∧ (α.app X).toFunctor.Faithful := by

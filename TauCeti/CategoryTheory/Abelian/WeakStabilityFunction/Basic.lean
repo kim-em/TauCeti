@@ -10,67 +10,90 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 public import Mathlib.CategoryTheory.Abelian.SerreClass.Basic
 import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak stability functions on abelian categories
 
-A `CategoryTheory.WeakStabilityFunction` on an abelian category `C` is a central charge
-`Z : AbelianK0 C →+ ℂ` that sends every nonzero object into `ℍ ∪ {0}`, where `ℍ` is the
-semi-closed upper half-plane `{z : Im z > 0} ∪ ℝ_{<0}` of a stability function
-(`CategoryTheory.StabilityFunction`). Unlike a stability function, it may vanish on nonzero
-objects: on a polarized surface, slope stability sends a skyscraper sheaf to `0`
-(Bayer–Lahoz–Macrì–Nuer–Perry–Stellari, *Stability conditions in families*, Definition 14.2).
+A {forward}`CategoryTheory.WeakStabilityFunction` on an abelian category $`C` is a central charge
+$`Z`, an additive map from {name (full := TauCeti.AbelianK0)}`AbelianK0` of $`C` to $`\mathbb{C}`
+that sends every nonzero object into $`\mathbb{H} \cup \{0\}`, where $`\mathbb{H}` is the
+semi-closed upper half-plane $`\{z : \operatorname{Im} z > 0\} \cup \mathbb{R}_{<0}` of a stability
+function
+({name (scope := "TauCeti.CategoryTheory.Abelian.StabilityFunction.Basic")}`CategoryTheory.StabilityFunction`).
+Unlike a stability function, it may vanish on nonzero objects: on a polarized surface, slope
+stability sends a skyscraper sheaf to $`0` (Bayer–Lahoz–Macrì–Nuer–Perry–Stellari, _Stability
+conditions in families_, Definition 14.2).
 
-Since `Z` may vanish, phases are replaced by slopes `μ(E) = −Re Z(E) / Im Z(E)` in `WithTop ℝ`,
-with `μ(E) = +∞` when `Im Z(E) = 0`. A nonzero object `E` is semistable when every nonzero proper
-subobject `F ⊂ E` has `μ(F) ≤ μ(E/F)`, and stable when `μ(F) < μ(E/F)` (Piyaratne–Toda,
-Definition 2.1).
+Since $`Z` may vanish, phases are replaced by slopes
+$`\mu(E) = -\operatorname{Re} Z(E) / \operatorname{Im} Z(E)` in {lean}`WithTop ℝ`, with
+$`\mu(E) = +\infty` when $`\operatorname{Im} Z(E) = 0`. A nonzero object $`E` is semistable when
+every nonzero proper subobject $`F \subset E` has $`\mu(F) \le \mu(E/F)`, and stable when
+$`\mu(F) < \mu(E/F)` (Piyaratne–Toda, Definition 2.1).
 
 ## Main definitions
 
-* `Complex.chargeSlope`: the slope `−Re z / Im z` of a complex
-  number `z`, and `⊤` when `Im z ≤ 0`.
-* `CategoryTheory.WeakStabilityFunction.slope`: the slope of an object.
-* `CategoryTheory.WeakStabilityFunction.zeroCharge`: the objects of central charge zero, the
-  subcategory `A⁰` of BLMNPS, Definition 14.3.
-* `CategoryTheory.WeakStabilityFunction.IsSemistable`,
-  `CategoryTheory.WeakStabilityFunction.IsStable`: semistable and stable objects.
+* {forward}`Complex.chargeSlope`: the slope $`-\operatorname{Re} z / \operatorname{Im} z` of a
+  complex number $`z`, and {lean}`(⊤ : WithTop ℝ)` when $`\operatorname{Im} z \le 0`.
+* {forward}`CategoryTheory.WeakStabilityFunction.slope`: the slope of an object.
+* {forward}`CategoryTheory.WeakStabilityFunction.zeroCharge`: the objects of central charge zero,
+  the subcategory $`A^0` of BLMNPS, Definition 14.3.
+* {forward}`CategoryTheory.WeakStabilityFunction.IsSemistable`,
+  {forward}`CategoryTheory.WeakStabilityFunction.IsStable`: semistable and stable objects.
 
 ## Main results
 
-* `CategoryTheory.WeakStabilityFunction.slope_le_iff_determinant`: for `X` of nonzero charge,
-  `μ(X) ≤ μ(Y)` exactly when the oriented determinant of `Z(X)` and `Z(Y)` is nonnegative.
-* `CategoryTheory.WeakStabilityFunction.instIsSerreClassZeroCharge`: `A⁰` is a Serre class.
-* The weak see-saw for a short exact sequence `0 → A → E → B → 0`:
-  `μ(A) ≤ μ(E) ↔ μ(A) ≤ μ(B)` (`slope_X₁_le_slope_X₂_iff`), and these imply `μ(E) ≤ μ(B)`
-  (`slope_X₂_le_slope_X₃_of_le`), with the converse when `Z(A) ≠ 0` (`slope_X₂_le_slope_X₃_iff`);
-  `μ(A) < μ(B) ↔ μ(E) < μ(B)` (`slope_X₁_lt_slope_X₃_iff`), and `μ(A) < μ(E)` implies both
-  (`slope_X₁_lt_slope_X₃_of_lt`, `slope_X₂_lt_slope_X₃_of_lt`), with the converse when
-  `Z(B) ≠ 0` (`slope_X₁_lt_slope_X₂_iff`). The sequence need not have nonzero ends. Unlike for a
-  stability function, `μ(A) < μ(B)` does not imply `μ(A) < μ(E)` when `Z(B) = 0`.
-* `CategoryTheory.WeakStabilityFunction.slope_X₂_eq_slope_X₃_of_centralCharge_X₁_eq_zero`,
-  `CategoryTheory.WeakStabilityFunction.slope_X₂_eq_slope_X₁_of_centralCharge_X₃_eq_zero`: an end
-  of central charge zero does not change the slope of the middle term.
-* `CategoryTheory.WeakStabilityFunction.isSemistable_iff`: a nonzero object is semistable exactly
-  when every nonzero subobject has slope at most its own (Piyaratne–Toda, Remark 2.2).
-* `CategoryTheory.WeakStabilityFunction.isSemistable_of_im_eq_zero`: a nonzero object with
-  `Im Z = 0`, in particular a nonzero object of `A⁰`, is semistable; its slope is `⊤` by
-  `CategoryTheory.WeakStabilityFunction.slope_eq_top_iff`.
-* `CategoryTheory.WeakStabilityFunction.IsSemistable.hom_eq_zero_of_slope_lt`: there are no
+* {forward}`CategoryTheory.WeakStabilityFunction.slope_le_iff_determinant`: for $`X` of nonzero
+  charge, $`\mu(X) \le \mu(Y)` exactly when the oriented determinant of $`Z(X)` and $`Z(Y)` is
+  nonnegative.
+* {forward}`CategoryTheory.WeakStabilityFunction.instIsSerreClassZeroCharge`: $`A^0` is a Serre
+  class.
+* The weak see-saw for a short exact sequence $`0 \to A \to E \to B \to 0`:
+  $`\mu(A) \le \mu(E) \leftrightarrow \mu(A) \le \mu(B)`
+  ({forward (full := CategoryTheory.WeakStabilityFunction.slope_X₁_le_slope_X₂_iff)}`slope_X₁_le_slope_X₂_iff`),
+  and these imply $`\mu(E) \le \mu(B)`
+  ({forward (full := CategoryTheory.WeakStabilityFunction.slope_X₂_le_slope_X₃_of_le)}`slope_X₂_le_slope_X₃_of_le`),
+  with the converse when $`Z(A) \ne 0`
+  ({forward (full := CategoryTheory.WeakStabilityFunction.slope_X₂_le_slope_X₃_iff)}`slope_X₂_le_slope_X₃_iff`);
+  $`\mu(A) < \mu(B) \leftrightarrow \mu(E) < \mu(B)`
+  ({forward (full := CategoryTheory.WeakStabilityFunction.slope_X₁_lt_slope_X₃_iff)}`slope_X₁_lt_slope_X₃_iff`),
+  and $`\mu(A) < \mu(E)` implies both
+  ({forward (full := CategoryTheory.WeakStabilityFunction.slope_X₁_lt_slope_X₃_of_lt)}`slope_X₁_lt_slope_X₃_of_lt`,
+  {forward (full := CategoryTheory.WeakStabilityFunction.slope_X₂_lt_slope_X₃_of_lt)}`slope_X₂_lt_slope_X₃_of_lt`),
+  with the converse when $`Z(B) \ne 0`
+  ({forward (full := CategoryTheory.WeakStabilityFunction.slope_X₁_lt_slope_X₂_iff)}`slope_X₁_lt_slope_X₂_iff`).
+  The sequence need not have nonzero ends. Unlike for a stability function, $`\mu(A) < \mu(B)` does
+  not imply $`\mu(A) < \mu(E)` when $`Z(B) = 0`.
+* {forward}`CategoryTheory.WeakStabilityFunction.slope_X₂_eq_slope_X₃_of_centralCharge_X₁_eq_zero`,
+  {forward}`CategoryTheory.WeakStabilityFunction.slope_X₂_eq_slope_X₁_of_centralCharge_X₃_eq_zero`:
+  an end of central charge zero does not change the slope of the middle term.
+* {forward}`CategoryTheory.WeakStabilityFunction.isSemistable_iff`: a nonzero object is semistable
+  exactly when every nonzero subobject has slope at most its own (Piyaratne–Toda, Remark 2.2).
+* {forward}`CategoryTheory.WeakStabilityFunction.isSemistable_of_im_eq_zero`: a nonzero object with
+  $`\operatorname{Im} Z = 0`, in particular a nonzero object of $`A^0`, is semistable; its slope is
+  {lean}`(⊤ : WithTop ℝ)` by {forward}`CategoryTheory.WeakStabilityFunction.slope_eq_top_iff`.
+* {forward}`CategoryTheory.WeakStabilityFunction.IsSemistable.hom_eq_zero_of_slope_lt`: there are no
   nonzero morphisms from a semistable object to a semistable object of smaller slope.
 
 ## References
 
 * Arend Bayer, Martí Lahoz, Emanuele Macrì, Howard Nuer, Alexander Perry and Paolo Stellari,
-  *Stability conditions in families*, Publ. Math. IHÉS 133 (2021), §14.1, Definitions 14.2
+  _Stability conditions in families_, Publ. Math. IHÉS 133 (2021), §14.1, Definitions 14.2
   and 14.3.
 * Dulip Piyaratne and Yukinobu Toda, *Moduli of Bridgeland semistable objects on 3-folds and
   Donaldson–Thomas invariants*, J. reine angew. Math. 747 (2019), §2.1, Definition 2.1 and
   Remark 2.2.
-* `derived-alg-geo-lean`, https://github.com/chris-dare-dev/derived-alg-geo-lean, at commit
-  `0f72cbc2`, file `DerivedAlgGeo/CategoryTheory/Abelian/Stability/Weak/SlopeGeometry.lean`
-  (MIT licence), for `Complex.chargeSlope`, the slope of an object and the order of the
-  semistability lemmas; the statements and proofs here are redone on `AbelianK0`.
+* derived-alg-geo-lean, https://github.com/chris-dare-dev/derived-alg-geo-lean, at commit
+  [0f72cbc2][derivedalggeolean-0f72cbc], file
+  [DerivedAlgGeo/CategoryTheory/Abelian/Stability/Weak/SlopeGeometry.lean][SlopeGeometry] (MIT
+  licence), for {forward}`Complex.chargeSlope`, the slope of an object and the order of the
+  semistability lemmas; the statements and proofs here are redone on
+  {name (full := TauCeti.AbelianK0)}`AbelianK0`.
+
+[derivedalggeolean-0f72cbc]: https://github.com/chris-dare-dev/derived-alg-geo-lean/tree/0f72cbc21799dac75b232d0eaa8e4ca1561ef828
+[SlopeGeometry]: https://github.com/chris-dare-dev/derived-alg-geo-lean/blob/0f72cbc21799dac75b232d0eaa8e4ca1561ef828/DerivedAlgGeo/CategoryTheory/Abelian/Stability/Weak/SlopeGeometry.lean
 -/
 
 public section
@@ -81,40 +104,46 @@ namespace Complex
 
 /-! ### The slope of a complex number -/
 
-/-- The slope of a complex number `z`: `−Re z / Im z` when `Im z > 0`, and `⊤` otherwise
-(BLMNPS, Definition 14.2). On the values `ℍ ∪ {0}` of a weak stability function, the second case
-is the ray `ℝ_{≤0}`, where the phase is `1` or undefined. -/
+/-- The slope of a complex number {lean}`z`: $`-\operatorname{Re} z / \operatorname{Im} z` when
+$`\operatorname{Im} z > 0`, and {lean}`(⊤ : WithTop ℝ)` otherwise (BLMNPS, Definition 14.2). On the
+values $`\mathbb{H} \cup \{0\}` of a weak stability function, the second case is the ray
+$`\mathbb{R}_{\le0}`, where the phase is $`1` or undefined. -/
 noncomputable def chargeSlope (z : ℂ) : WithTop ℝ :=
   if 0 < z.im then ((-z.re / z.im : ℝ) : WithTop ℝ) else ⊤
 
-/-- The slope of `z` is `−Re z / Im z` when `Im z > 0`, and `⊤` otherwise. -/
+/-- The slope of {lean}`z` is $`-\operatorname{Re} z / \operatorname{Im} z` when
+$`\operatorname{Im} z > 0`, and {lean}`(⊤ : WithTop ℝ)` otherwise. -/
 lemma chargeSlope_def (z : ℂ) :
     chargeSlope z = if 0 < z.im then ((-z.re / z.im : ℝ) : WithTop ℝ) else ⊤ :=
   (rfl)
 
-/-- A complex number with positive imaginary part has the finite slope `−Re z / Im z`. -/
+/-- A complex number with positive imaginary part has the finite slope
+$`-\operatorname{Re} z / \operatorname{Im} z`. -/
 lemma chargeSlope_of_im_pos {z : ℂ} (hz : 0 < z.im) :
     chargeSlope z = ((-z.re / z.im : ℝ) : WithTop ℝ) :=
   ite_eq_left hz
 
-/-- A complex number with nonpositive imaginary part has slope `⊤`. -/
+/-- A complex number with nonpositive imaginary part has slope {lean}`(⊤ : WithTop ℝ)`. -/
 lemma chargeSlope_of_im_nonpos {z : ℂ} (hz : z.im ≤ 0) : chargeSlope z = ⊤ :=
   ite_eq_right hz.not_gt
 
-/-- The slope of a complex number is `⊤` exactly when its imaginary part is nonpositive. -/
+/-- The slope of a complex number is {lean}`(⊤ : WithTop ℝ)` exactly when its imaginary part is
+nonpositive. -/
 lemma chargeSlope_eq_top_iff {z : ℂ} : chargeSlope z = ⊤ ↔ z.im ≤ 0 := by
   refine ⟨fun h ↦ not_lt.1 fun hz ↦ ?_, chargeSlope_of_im_nonpos⟩
   rw [chargeSlope_of_im_pos hz] at h
   exact WithTop.coe_ne_top h
 
-/-- The slope of `0` is `⊤`. -/
+/-- The slope of $`0` is {lean}`(⊤ : WithTop ℝ)`. -/
 @[simp]
 lemma chargeSlope_zero : chargeSlope 0 = ⊤ :=
   chargeSlope_of_im_nonpos le_rfl
 
-/-- **Slopes and the oriented determinant.** For `z ∈ ℍ` and `w ∈ ℍ ∪ {0}`, the slope of `z` is
-at most that of `w` exactly when `Re z · Im w − Im z · Re w ≥ 0`. The lemma is false for `z = 0`:
-`chargeSlope 0 = ⊤`, while the determinant of `0` and `w` vanishes. -/
+/-- *Slopes and the oriented determinant.* For $`z \in \mathbb{H}` and
+$`w \in \mathbb{H} \cup \{0\}`, the slope of {lean}`z` is at most that of {lean}`w` exactly when
+$`\operatorname{Re} z \cdot \operatorname{Im} w - \operatorname{Im} z \cdot \operatorname{Re} w \ge 0`.
+The lemma is false for $`z = 0`: {lean}`chargeSlope 0 = ⊤`, while the determinant of $`0` and
+{lean}`w` vanishes. -/
 theorem chargeSlope_le_chargeSlope_iff {z w : ℂ} (hz : 0 < z.arg) (hw : w ≠ 0 → 0 < w.arg) :
     chargeSlope z ≤ chargeSlope w ↔ 0 ≤ z.re * w.im - z.im * w.re := by
   rcases eq_or_ne w 0 with rfl | hw₀
@@ -140,10 +169,11 @@ open Limits
 
 universe w v u
 
-/-- A weak stability function on an abelian category: a central charge on `AbelianK0 C` sending
-every object of nonzero central charge into the semi-closed upper half-plane `ℍ`, expressed by
-positivity of `Complex.arg` as for `CategoryTheory.StabilityFunction`. So every nonzero object is
-sent into `ℍ ∪ {0}` (BLMNPS, Definition 14.2). -/
+/-- A weak stability function on an abelian category: a central charge on {lean}`AbelianK0 C`
+sending every object of nonzero central charge into the semi-closed upper half-plane $`\mathbb{H}`,
+expressed by positivity of {name}`Complex.arg` as for
+{name (scope := "TauCeti.CategoryTheory.Abelian.StabilityFunction.Basic")}`CategoryTheory.StabilityFunction`.
+So every nonzero object is sent into $`\mathbb{H} \cup \{0\}` (BLMNPS, Definition 14.2). -/
 @[ext]
 structure WeakStabilityFunction (C : Type u) [Category.{v} C] [Abelian C]
     [EssentiallySmall.{w} C] where
@@ -180,8 +210,8 @@ private lemma centralCharge_eq_zero_of_shortExact {S : ShortComplex C} (hS : S.S
 
 /-! ### Slopes -/
 
-/-- The slope `μ(X) = −Re Z(X) / Im Z(X)` of an object, and `⊤` when `Im Z(X) = 0` (BLMNPS,
-Definition 14.2). -/
+/-- The slope $`\mu(X) = -\operatorname{Re} Z(X) / \operatorname{Im} Z(X)` of an object, and
+{lean}`(⊤ : WithTop ℝ)` when $`\operatorname{Im} Z(X) = 0` (BLMNPS, Definition 14.2). -/
 noncomputable def slope (X : C) : WithTop ℝ :=
   (W.centralCharge (AbelianK0.of X)).chargeSlope
 
@@ -189,7 +219,7 @@ noncomputable def slope (X : C) : WithTop ℝ :=
 lemma slope_def (X : C) : W.slope X = (W.centralCharge (AbelianK0.of X)).chargeSlope :=
   (rfl)
 
-/-- An object has slope `⊤` exactly when its central charge is real. -/
+/-- An object has slope {lean}`(⊤ : WithTop ℝ)` exactly when its central charge is real. -/
 theorem slope_eq_top_iff {X : C} : W.slope X = ⊤ ↔ (W.centralCharge (AbelianK0.of X)).im = 0 := by
   rw [slope_def, Complex.chargeSlope_eq_top_iff]
   exact ⟨fun h ↦ le_antisymm h (W.im_centralCharge_nonneg X), le_of_eq⟩
@@ -198,8 +228,10 @@ theorem slope_eq_top_iff {X : C} : W.slope X = ⊤ ↔ (W.centralCharge (Abelian
 theorem slope_eq_of_iso {X Y : C} (e : X ≅ Y) : W.slope X = W.slope Y := by
   rw [slope_def, slope_def, AbelianK0.of_congr e]
 
-/-- **Slopes and the oriented determinant.** For `X` of nonzero central charge, `μ(X) ≤ μ(Y)`
-exactly when `Re Z(X) · Im Z(Y) − Im Z(X) · Re Z(Y) ≥ 0`. -/
+/-- *Slopes and the oriented determinant.* For {lean}`X` of nonzero central charge,
+$`\mu(X) \le \mu(Y)` exactly when
+$`\operatorname{Re} Z(X) \cdot \operatorname{Im} Z(Y) - \operatorname{Im} Z(X) \cdot \operatorname{Re} Z(Y) \ge 0`.
+-/
 theorem slope_le_iff_determinant {X Y : C} (hX : W.centralCharge (AbelianK0.of X) ≠ 0) :
     W.slope X ≤ W.slope Y ↔
       0 ≤ (W.centralCharge (AbelianK0.of X)).re * (W.centralCharge (AbelianK0.of Y)).im -
@@ -260,33 +292,34 @@ theorem slope_X₂_eq_slope_X₁_of_centralCharge_X₃_eq_zero (hS : S.ShortExac
     (h : W.centralCharge (AbelianK0.of S.X₃) = 0) : W.slope S.X₂ = W.slope S.X₁ := by
   rw [slope_def, slope_def, AbelianK0.map_of_shortExact W.centralCharge hS, h, add_zero]
 
-/-- **The weak see-saw, first form.** In a short exact sequence `0 → A → E → B → 0`,
-`μ(A) ≤ μ(E)` exactly when `μ(A) ≤ μ(B)`. -/
+/-- *The weak see-saw, first form.* In a short exact sequence $`0 \to A \to E \to B \to 0`,
+$`\mu(A) \le \mu(E)` exactly when $`\mu(A) \le \mu(B)`. -/
 theorem slope_X₁_le_slope_X₂_iff (hS : S.ShortExact) :
     W.slope S.X₁ ≤ W.slope S.X₂ ↔ W.slope S.X₁ ≤ W.slope S.X₃ := by
   by_cases h₁ : W.centralCharge (AbelianK0.of S.X₁) = 0
   · rw [slope_X₂_eq_slope_X₃_of_centralCharge_X₁_eq_zero hS h₁]
   rw [W.slope_le_iff_determinant h₁, W.slope_le_iff_determinant h₁, det_X₁_X₂ hS]
 
-/-- **The weak see-saw, converse of the first form.** In a short exact sequence
-`0 → A → E → B → 0` with `Z(A) ≠ 0`, `μ(E) ≤ μ(B)` exactly when `μ(A) ≤ μ(B)`. Without
-`Z(A) ≠ 0` this can fail: if `Z(A) = 0` then `μ(E) = μ(B)`, while `μ(A) = ⊤`. -/
+/-- *The weak see-saw, converse of the first form.* In a short exact sequence
+$`0 \to A \to E \to B \to 0` with $`Z(A) \ne 0`, $`\mu(E) \le \mu(B)` exactly when
+$`\mu(A) \le \mu(B)`. Without $`Z(A) \ne 0` this can fail: if $`Z(A) = 0` then $`\mu(E) = \mu(B)`,
+while $`\mu(A) = \top`. -/
 theorem slope_X₂_le_slope_X₃_iff (hS : S.ShortExact)
     (h₁ : W.centralCharge (AbelianK0.of S.X₁) ≠ 0) :
     W.slope S.X₂ ≤ W.slope S.X₃ ↔ W.slope S.X₁ ≤ W.slope S.X₃ := by
   rw [W.slope_le_iff_determinant (centralCharge_X₂_ne_zero hS (.inl h₁)),
     W.slope_le_iff_determinant h₁, det_X₂_X₃ hS]
 
-/-- **The weak see-saw, first form, continued.** In a short exact sequence `0 → A → E → B → 0`,
-`μ(A) ≤ μ(B)` implies `μ(E) ≤ μ(B)`. -/
+/-- *The weak see-saw, first form, continued.* In a short exact sequence
+$`0 \to A \to E \to B \to 0`, $`\mu(A) \le \mu(B)` implies $`\mu(E) \le \mu(B)`. -/
 theorem slope_X₂_le_slope_X₃_of_le (hS : S.ShortExact) (h : W.slope S.X₁ ≤ W.slope S.X₃) :
     W.slope S.X₂ ≤ W.slope S.X₃ := by
   by_cases h₁ : W.centralCharge (AbelianK0.of S.X₁) = 0
   · rw [slope_X₂_eq_slope_X₃_of_centralCharge_X₁_eq_zero hS h₁]
   exact (slope_X₂_le_slope_X₃_iff hS h₁).2 h
 
-/-- **The weak see-saw, strict form.** In a short exact sequence `0 → A → E → B → 0`,
-`μ(A) < μ(B)` exactly when `μ(E) < μ(B)`. -/
+/-- *The weak see-saw, strict form.* In a short exact sequence $`0 \to A \to E \to B \to 0`,
+$`\mu(A) < \mu(B)` exactly when $`\mu(E) < \mu(B)`. -/
 theorem slope_X₁_lt_slope_X₃_iff (hS : S.ShortExact) :
     W.slope S.X₁ < W.slope S.X₃ ↔ W.slope S.X₂ < W.slope S.X₃ := by
   by_cases h₃ : W.centralCharge (AbelianK0.of S.X₃) = 0
@@ -294,9 +327,10 @@ theorem slope_X₁_lt_slope_X₃_iff (hS : S.ShortExact) :
   rw [← not_le, ← not_le, W.slope_le_iff_determinant h₃, W.slope_le_iff_determinant h₃,
     det_X₃_X₂ hS]
 
-/-- **The weak see-saw, converse of the strict form.** In a short exact sequence
-`0 → A → E → B → 0` with `Z(B) ≠ 0`, `μ(A) < μ(E)` exactly when `μ(A) < μ(B)`. Without
-`Z(B) ≠ 0` this can fail: if `Z(B) = 0` then `μ(E) = μ(A)`, while `μ(B) = ⊤`. -/
+/-- *The weak see-saw, converse of the strict form.* In a short exact sequence
+$`0 \to A \to E \to B \to 0` with $`Z(B) \ne 0`, $`\mu(A) < \mu(E)` exactly when $`\mu(A) < \mu(B)`.
+Without $`Z(B) \ne 0` this can fail: if $`Z(B) = 0` then $`\mu(E) = \mu(A)`, while $`\mu(B) = \top`.
+-/
 theorem slope_X₁_lt_slope_X₂_iff (hS : S.ShortExact)
     (h₃ : W.centralCharge (AbelianK0.of S.X₃) ≠ 0) :
     W.slope S.X₁ < W.slope S.X₂ ↔ W.slope S.X₁ < W.slope S.X₃ := by
@@ -305,8 +339,8 @@ theorem slope_X₁_lt_slope_X₂_iff (hS : S.ShortExact)
     W.slope_le_iff_determinant h₃]
   constructor <;> intro h' h'' <;> apply h' <;> linarith
 
-/-- **The weak see-saw, strict form, continued.** In a short exact sequence `0 → A → E → B → 0`,
-`μ(A) < μ(E)` implies `μ(A) < μ(B)`. -/
+/-- *The weak see-saw, strict form, continued.* In a short exact sequence
+$`0 \to A \to E \to B \to 0`, $`\mu(A) < \mu(E)` implies $`\mu(A) < \mu(B)`. -/
 theorem slope_X₁_lt_slope_X₃_of_lt (hS : S.ShortExact) (h : W.slope S.X₁ < W.slope S.X₂) :
     W.slope S.X₁ < W.slope S.X₃ := by
   by_cases h₃ : W.centralCharge (AbelianK0.of S.X₃) = 0
@@ -314,8 +348,8 @@ theorem slope_X₁_lt_slope_X₃_of_lt (hS : S.ShortExact) (h : W.slope S.X₁ <
     exact absurd h (lt_irrefl _)
   exact (slope_X₁_lt_slope_X₂_iff hS h₃).1 h
 
-/-- **The weak see-saw, strict form, continued.** In a short exact sequence `0 → A → E → B → 0`,
-`μ(A) < μ(E)` implies `μ(E) < μ(B)`. -/
+/-- *The weak see-saw, strict form, continued.* In a short exact sequence
+$`0 \to A \to E \to B \to 0`, $`\mu(A) < \mu(E)` implies $`\mu(E) < \mu(B)`. -/
 theorem slope_X₂_lt_slope_X₃_of_lt (hS : S.ShortExact) (h : W.slope S.X₁ < W.slope S.X₂) :
     W.slope S.X₂ < W.slope S.X₃ :=
   (slope_X₁_lt_slope_X₃_iff hS).1 (slope_X₁_lt_slope_X₃_of_lt hS h)
@@ -324,17 +358,18 @@ end SeeSaw
 
 /-! ### The zero-charge subcategory -/
 
-/-- The zero-charge subcategory `A⁰` (BLMNPS, Definition 14.3): the objects of central charge
-zero. It is a Serre class (`CategoryTheory.WeakStabilityFunction.instIsSerreClassZeroCharge`). -/
+/-- The zero-charge subcategory $`A^0` (BLMNPS, Definition 14.3): the objects of central charge
+zero. It is a Serre class
+({forward}`CategoryTheory.WeakStabilityFunction.instIsSerreClassZeroCharge`). -/
 def zeroCharge : ObjectProperty C :=
   fun X ↦ W.centralCharge (AbelianK0.of X) = 0
 
-/-- An object lies in `A⁰` exactly when its central charge is zero. -/
+/-- An object lies in $`A^0` exactly when its central charge is zero. -/
 @[simp]
 lemma zeroCharge_def {X : C} : W.zeroCharge X ↔ W.centralCharge (AbelianK0.of X) = 0 :=
   Iff.rfl
 
-/-- **`A⁰` is a Serre class**: it contains the zero objects and is closed under subobjects,
+/-- *$`A^0` is a Serre class*: it contains the zero objects and is closed under subobjects,
 quotients and extensions. -/
 instance instIsSerreClassZeroCharge : W.zeroCharge.IsSerreClass where
   exists_zero := ⟨_, isZero_zero C, by
@@ -349,27 +384,27 @@ instance instIsSerreClassZeroCharge : W.zeroCharge.IsSerreClass where
     rw [zeroCharge_def, AbelianK0.map_of_shortExact W.centralCharge hS, W.zeroCharge_def.1 h₁,
       W.zeroCharge_def.1 h₃, add_zero]
 
-/-- An object of `A⁰` has slope `⊤`. -/
+/-- An object of $`A^0` has slope {lean}`(⊤ : WithTop ℝ)`. -/
 theorem slope_eq_top_of_zeroCharge {X : C} (hX : W.zeroCharge X) : W.slope X = ⊤ := by
   rw [slope_def, W.zeroCharge_def.1 hX, Complex.chargeSlope_zero]
 
-/-- A zero object has slope `⊤`. -/
+/-- A zero object has slope {lean}`(⊤ : WithTop ℝ)`. -/
 theorem slope_eq_top_of_isZero {X : C} (hX : IsZero X) : W.slope X = ⊤ :=
   W.slope_eq_top_of_zeroCharge (W.zeroCharge.prop_of_isZero hX)
 
 open ZeroObject in
-/-- The zero object has slope `⊤`. -/
+/-- The zero object has slope {lean}`(⊤ : WithTop ℝ)`. -/
 @[simp]
 theorem slope_zero : W.slope (0 : C) = ⊤ :=
   W.slope_eq_top_of_isZero (isZero_zero C)
 
 /-! ### Semistable and stable objects -/
 
-/-- A nonzero object `X` is semistable when every nonzero proper subobject `Y` has slope at most
-that of `X / Y` (BLMNPS, Definition 14.2; Piyaratne–Toda, Definition 2.1). Subobjects are given
-by monomorphisms `i : Y ⟶ X`, and `Y` is proper when `cokernel i` is nonzero.
-Equivalently, every nonzero subobject has slope at most that of `X`
-(`CategoryTheory.WeakStabilityFunction.isSemistable_iff`). -/
+/-- A nonzero object {lean}`X` is semistable when every nonzero proper subobject $`Y` has slope at
+most that of $`X / Y` (BLMNPS, Definition 14.2; Piyaratne–Toda, Definition 2.1). Subobjects are
+given by monomorphisms $`i : Y \longrightarrow X`, and $`Y` is proper when
+$`\operatorname{cokernel}(i)` is nonzero. Equivalently, every nonzero subobject has slope at most
+that of {lean}`X` ({forward}`CategoryTheory.WeakStabilityFunction.isSemistable_iff`). -/
 structure IsSemistable (X : C) : Prop where
   /-- A semistable object is nonzero. -/
   not_isZero : ¬ IsZero X
@@ -377,9 +412,9 @@ structure IsSemistable (X : C) : Prop where
   slope_le_slope_cokernel ⦃Y : C⦄ (i : Y ⟶ X) [Mono i] (hY : ¬ IsZero Y)
     (hQ : ¬ IsZero (cokernel i)) : W.slope Y ≤ W.slope (cokernel i)
 
-/-- A nonzero object `X` is stable when every nonzero proper subobject `Y` has slope smaller than
-that of `X / Y` (Piyaratne–Toda, Definition 2.1). Unlike semistability, this is not the same as
-every nonzero proper subobject having slope smaller than that of `X`. -/
+/-- A nonzero object {lean}`X` is stable when every nonzero proper subobject $`Y` has slope smaller
+than that of $`X / Y` (Piyaratne–Toda, Definition 2.1). Unlike semistability, this is not the same
+as every nonzero proper subobject having slope smaller than that of {lean}`X`. -/
 structure IsStable (X : C) : Prop where
   /-- A stable object is nonzero. -/
   not_isZero : ¬ IsZero X
@@ -393,7 +428,7 @@ variable {W}
 theorem IsStable.isSemistable {X : C} (h : W.IsStable X) : W.IsSemistable X :=
   ⟨h.not_isZero, fun _ i _ hY hQ ↦ (h.slope_lt_slope_cokernel i hY hQ).le⟩
 
-/-- **Semistability through subobjects** (Piyaratne–Toda, Remark 2.2): a nonzero object is
+/-- *Semistability through subobjects* (Piyaratne–Toda, Remark 2.2): a nonzero object is
 semistable exactly when every nonzero subobject has slope at most its own. -/
 theorem isSemistable_iff {X : C} :
     W.IsSemistable X ↔
@@ -422,7 +457,7 @@ theorem IsSemistable.slope_le_of_epi {X Y : C} (h : W.IsSemistable X) (p : X ⟶
   · simpa using slope_X₂_le_slope_X₃_of_le hS
       ((slope_X₁_le_slope_X₂_iff hS).1 (by simpa using h.slope_le_of_mono (kernel.ι p) hK))
 
-/-- The predicate `IsSemistable` is invariant under isomorphism of objects. -/
+/-- The predicate {name}`IsSemistable` is invariant under isomorphism of objects. -/
 theorem isSemistable_iff_of_iso {X Y : C} (e : X ≅ Y) : W.IsSemistable X ↔ W.IsSemistable Y := by
   have transport {A B : C} (e : A ≅ B) (hA : W.IsSemistable A) : W.IsSemistable B := by
     refine isSemistable_iff.2 ⟨fun hB ↦ hA.not_isZero (hB.of_iso e), fun Y i _ hY ↦ ?_⟩
@@ -430,7 +465,7 @@ theorem isSemistable_iff_of_iso {X Y : C} (e : X ≅ Y) : W.IsSemistable X ↔ W
     exact hA.slope_le_of_mono (i ≫ e.inv) hY
   exact ⟨transport e, transport e.symm⟩
 
-/-- The predicate `IsStable` is invariant under isomorphism of objects. -/
+/-- The predicate {name}`IsStable` is invariant under isomorphism of objects. -/
 theorem isStable_iff_of_iso {X Y : C} (e : X ≅ Y) : W.IsStable X ↔ W.IsStable Y := by
   have transport {A B : C} (e : A ≅ B) (hA : W.IsStable A) : W.IsStable B := by
     refine ⟨fun hB ↦ hA.not_isZero (hB.of_iso e), fun Y i _ hY hQ ↦ ?_⟩
@@ -447,16 +482,16 @@ theorem IsSemistable.slope_le_of_ne_zero {X Y : C} (hX : W.IsSemistable X)
   exact (hX.slope_le_of_epi (Abelian.coimage.π f)).trans
     (hY.slope_le_of_mono (Abelian.factorThruCoimage f) hI)
 
-/-- **Hom-vanishing**: there are no nonzero morphisms from a semistable object to a semistable
+/-- *Hom-vanishing*: there are no nonzero morphisms from a semistable object to a semistable
 object of strictly smaller slope. -/
 theorem IsSemistable.hom_eq_zero_of_slope_lt {X Y : C} (hX : W.IsSemistable X)
     (hY : W.IsSemistable Y) (h : W.slope Y < W.slope X) (f : X ⟶ Y) : f = 0 := by
   by_contra hf
   exact h.not_ge (hX.slope_le_of_ne_zero hY hf)
 
-/-- **Objects of real central charge are semistable**: a nonzero object `X` with
-`Im Z(X) = 0` is semistable; its slope is `⊤` by
-`CategoryTheory.WeakStabilityFunction.slope_eq_top_iff`. -/
+/-- *Objects of real central charge are semistable*: a nonzero object {lean}`X` with
+$`\operatorname{Im} Z(X) = 0` is semistable; its slope is {lean}`(⊤ : WithTop ℝ)` by
+{name}`CategoryTheory.WeakStabilityFunction.slope_eq_top_iff`. -/
 theorem isSemistable_of_im_eq_zero {X : C} (hX : ¬ IsZero X)
     (h : (W.centralCharge (AbelianK0.of X)).im = 0) : W.IsSemistable X := by
   refine ⟨hX, fun Y i _ _ _ ↦ ?_⟩
@@ -467,8 +502,8 @@ theorem isSemistable_of_im_eq_zero {X : C} (hX : ¬ IsZero X)
   rw [hQ]
   exact le_top
 
-/-- A nonzero object of `A⁰` is semistable; its slope is `⊤` by
-`CategoryTheory.WeakStabilityFunction.slope_eq_top_of_zeroCharge`. -/
+/-- A nonzero object of $`A^0` is semistable; its slope is {lean}`(⊤ : WithTop ℝ)` by
+{name}`CategoryTheory.WeakStabilityFunction.slope_eq_top_of_zeroCharge`. -/
 theorem isSemistable_of_zeroCharge {X : C} (hX : ¬ IsZero X) (h : W.zeroCharge X) :
     W.IsSemistable X :=
   isSemistable_of_im_eq_zero hX (by rw [W.zeroCharge_def.1 h, Complex.zero_im])

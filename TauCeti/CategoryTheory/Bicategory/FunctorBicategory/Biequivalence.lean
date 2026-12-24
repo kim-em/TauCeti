@@ -11,50 +11,69 @@ public import TauCeti.CategoryTheory.Bicategory.Biequivalence
 public import TauCeti.CategoryTheory.Bicategory.FunctorBicategory.Precomp
 
 import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Adjunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The biequivalence of families induced by an equivalence of indexing categories
 
-For a bicategory `B` and a functor `f : Γ ⥤ Λ`, the pseudofunctor
-`precomp B f.toPseudofunctor : (LocallyDiscrete Λ ⥤ᵖ B) ⥤ᵖ (LocallyDiscrete Γ ⥤ᵖ B)` pulls
-families of objects of `B` indexed by `Λ` back to `Γ`. This file shows that pulling back is
-pseudofunctorial in `f`, and deduces that an equivalence `e : Γ ≌ Λ` induces a biequivalence
+For a bicategory $`B` and a functor $`f \colon \Gamma \to \Lambda`, the pseudofunctor
+{name}`CategoryTheory.Pseudofunctor.precomp` of $`B` and $`f`, from
+$`\operatorname{LocallyDiscrete}(\Lambda) \Rightarrow_{\mathrm{ps}} B` to
+$`\operatorname{LocallyDiscrete}(\Gamma) \Rightarrow_{\mathrm{ps}} B`, pulls families of objects
+of $`B` indexed by $`\Lambda` back to $`\Gamma`. This file shows that pulling back is
+pseudofunctorial in $`f`, and deduces that an equivalence $`e \colon \Gamma \simeq \Lambda` induces
+a biequivalence ({name}`TauCeti.Biequivalence`)
 
-`precompBiequivalence B e :
-  TauCeti.Biequivalence (LocallyDiscrete Γ ⥤ᵖ B) (LocallyDiscrete Λ ⥤ᵖ B)`
+{forward}`CategoryTheory.Pseudofunctor.precompBiequivalence` of $`B` and $`e`, between
+$`\operatorname{LocallyDiscrete}(\Gamma) \Rightarrow_{\mathrm{ps}} B` and
+$`\operatorname{LocallyDiscrete}(\Lambda) \Rightarrow_{\mathrm{ps}} B`,
 
-whose pseudofunctors pull back along `e.inverse` and `e.functor`. For `B = Cat` this transports
-families of categories, with their transport functors and all coherence data, along an
-equivalence of parameter groupoids. Applied to `e.prod (Equivalence.refl)`, it relates
-pseudofunctors on `Γ × SingleObj H` and on `Λ × SingleObj H`, the joint pseudofunctors of
-equivariant families of categories.
+whose pseudofunctors pull back along {name}`CategoryTheory.Equivalence.inverse` of $`e` and
+{name}`CategoryTheory.Equivalence.functor` of $`e`. For
+{forward_lean (ns := CategoryTheory.Pseudofunctor)}`B = Cat` this transports families of categories,
+with their transport functors and all coherence data, along an equivalence of parameter groupoids.
+Applied to {name}`CategoryTheory.Equivalence.prod` of $`e` and
+{name}`CategoryTheory.Equivalence.refl`, it relates pseudofunctors on
+$`\Gamma \times \operatorname{SingleObj}(H)` and on $`\Lambda \times \operatorname{SingleObj}(H)`,
+the joint pseudofunctors of equivariant families of categories.
 
-Pulling a family `F` back along `𝟭 Γ` gives a pseudofunctor with the same objects, `1`-morphisms
-and `2`-morphisms as `F`, but with unit and composition comparisons that are equal to those of
-`F` only after a computation. The strong transformations `F.pullbackIdHom` and
-`F.pullbackIdInv` between the two have identity components; so do `F.pullbackCompHom f g` and
-`F.pullbackCompInv f g` between the pullbacks along `f ⋙ g` and along `g` then `f`. They are
-natural in `F`, giving the adjoint equivalences
+Pulling a family $`F` back along $`𝟭 \Gamma` gives a pseudofunctor with the same objects,
+$`1`-morphisms and $`2`-morphisms as $`F`, but with unit and composition comparisons that are equal
+to those of $`F` only after a computation. The strong transformations
+{name}`CategoryTheory.Pseudofunctor.pullbackIdHom` of $`F` and
+{name}`CategoryTheory.Pseudofunctor.pullbackIdInv` of $`F` between the two have identity components;
+so do {name}`CategoryTheory.Pseudofunctor.pullbackCompHom` and
+{name}`CategoryTheory.Pseudofunctor.pullbackCompInv` of $`f`, $`g` and $`F` between the
+pullbacks along $`f \ggg g` and along $`g` then $`f`. They are natural in $`F`, giving the adjoint
+equivalences
 
-* `precompIdEquiv B Γ : precomp B (𝟭 Γ).toPseudofunctor ≌ Pseudofunctor.id _`,
-* `precompCompEquiv B f g : precomp B (f ⋙ g).toPseudofunctor ≌
-  (precomp B g.toPseudofunctor).comp (precomp B f.toPseudofunctor)`
+* {forward}`CategoryTheory.Pseudofunctor.precompIdEquiv` of $`B` and $`\Gamma`, between
+  $`\operatorname{precomp}_B(𝟭 \Gamma)` and the identity pseudofunctor,
+* {forward}`CategoryTheory.Pseudofunctor.precompCompEquiv` of $`B`, $`f` and $`g`, between
+  $`\operatorname{precomp}_B(f \ggg g)` and the composite
+  $`\operatorname{precomp}_B(f) \circ \operatorname{precomp}_B(g)` (pull back along $`g`, then
+  along $`f`),
 
-in bicategories of pseudofunctors. With the equivalences `precompNatIso B e.unitIso` and
-`precompNatIso B e.counitIso` they assemble into the unit and counit of `precompBiequivalence`.
+in bicategories of pseudofunctors. With the equivalences that
+{name}`CategoryTheory.Pseudofunctor.precompNatIso` gives from
+{name}`CategoryTheory.Equivalence.unitIso` and {name}`CategoryTheory.Equivalence.counitIso` of $`e`,
+they assemble into the unit and counit of
+{forward (full := CategoryTheory.Pseudofunctor.precompBiequivalence)}`precompBiequivalence`.
 
 ## Main definitions
 
-* `CategoryTheory.Pseudofunctor.precompIdEquiv`: pulling back along the identity functor is
+* {forward}`CategoryTheory.Pseudofunctor.precompIdEquiv`: pulling back along the identity functor is
   equivalent to the identity pseudofunctor;
-* `CategoryTheory.Pseudofunctor.precompCompEquiv`: pulling back along a composite functor is
-  equivalent to the composite of the pullbacks;
-* `CategoryTheory.Pseudofunctor.precompBiequivalence`: the biequivalence induced by an
+* {forward}`CategoryTheory.Pseudofunctor.precompCompEquiv`: pulling back along a composite functor
+  is equivalent to the composite of the pullbacks;
+* {forward}`CategoryTheory.Pseudofunctor.precompBiequivalence`: the biequivalence induced by an
   equivalence of indexing categories.
 
 ## References
 
-* Niles Johnson and Donald Yau, *2-Dimensional Categories*, Oxford University Press (2021),
+* Niles Johnson and Donald Yau, _2-Dimensional Categories_, Oxford University Press (2021),
   [arXiv:2002.06055](https://arxiv.org/abs/2002.06055): pseudofunctors, strong
   transformations, modifications and biequivalences.
 * Edward Frenkel,
@@ -77,8 +96,9 @@ variable {B : Type u₃} [Bicategory.{w₃, v₃} B] {Γ : Type u₁} [Category.
 /-! ### Pulling back along the identity functor -/
 
 variable (B Γ) in
-/-- The strong transformation `precomp B (𝟭 Γ).toPseudofunctor ⟶ Pseudofunctor.id _` with
-components `F.pullbackIdHom`. Its naturality isomorphisms are given by the unitors. -/
+/-- The strong transformation {lean}`precomp B (𝟭 Γ).toPseudofunctor ⟶ Pseudofunctor.id _` with
+components {name}`CategoryTheory.Pseudofunctor.pullbackIdHom` of $`F`. Its naturality isomorphisms
+are given by the unitors. -/
 -- The body is exposed so that the components of the unit and counit of `precompIdEquiv`, whose
 -- types mention the components of this transformation, can be stated.
 @[expose] def precompIdHom :
@@ -117,8 +137,9 @@ lemma precompIdHom_naturality_inv_as_app {F G : LocallyDiscrete Γ ⥤ᵖ B} (η
   (rfl)
 
 variable (B Γ) in
-/-- The strong transformation `Pseudofunctor.id _ ⟶ precomp B (𝟭 Γ).toPseudofunctor` with
-components `F.pullbackIdInv`. Its naturality isomorphisms are given by the unitors. -/
+/-- The strong transformation {lean}`Pseudofunctor.id _ ⟶ precomp B (𝟭 Γ).toPseudofunctor` with
+components {name}`CategoryTheory.Pseudofunctor.pullbackIdInv` of $`F`. Its naturality isomorphisms
+are given by the unitors. -/
 -- The body is exposed so that the components of the unit and counit of `precompIdEquiv`, whose
 -- types mention the components of this transformation, can be stated.
 @[expose] def precompIdInv :
@@ -158,8 +179,9 @@ lemma precompIdInv_naturality_inv_as_app {F G : LocallyDiscrete Γ ⥤ᵖ B} (η
 
 variable (B Γ) in
 /-- Pulling back along the identity functor is equivalent to the identity pseudofunctor of the
-bicategory of families indexed by `Γ`, through `precompIdHom` and `precompIdInv`. The unit and
-counit at `F` and `x` are the inverse and forward left unitor of `𝟙 (F.obj x)`, respectively. -/
+bicategory of families indexed by {lean}`Γ`, through {name}`precompIdHom` and {name}`precompIdInv`.
+The unit and counit at $`F` and $`x` are the inverse and forward left unitor of
+$`\mathbb{1}_{F(x)}`, respectively. -/
 -- The body is exposed so that the types of the components of its unit and counit, which
 -- mention its `1`-morphisms, can be computed.
 @[expose] def precompIdEquiv :
@@ -243,9 +265,10 @@ private lemma precomp_comp_mapComp_hom_as_app (f : Γ ⥤ Λ) (g : Λ ⥤ Λ')
       (g.toPseudofunctor.whiskerLeft θ) x)).trans (Category.comp_id _)
 
 variable (B) in
-/-- The strong transformation from pulling back along `f ⋙ g` to the composite of pulling back
-along `g` and along `f`, with components `F.pullbackCompHom f g`. Its naturality isomorphisms
-are given by the unitors. -/
+/-- The strong transformation from pulling back along {lean}`f ⋙ g` to the composite of pulling back
+along {lean}`g` and along {lean}`f`, with components
+{name}`CategoryTheory.Pseudofunctor.pullbackCompHom` of $`F`, $`f` and $`g`. Its naturality
+isomorphisms are given by the unitors. -/
 -- The body is exposed so that the components of the unit and counit of `precompCompEquiv`, whose
 -- types mention the components of this transformation, can be stated.
 @[expose] def precompCompHom (f : Γ ⥤ Λ) (g : Λ ⥤ Λ') :
@@ -289,8 +312,9 @@ lemma precompCompHom_naturality_inv_as_app (f : Γ ⥤ Λ) (g : Λ ⥤ Λ')
   (rfl)
 
 variable (B) in
-/-- The strong transformation from the composite of pulling back along `g` and along `f` to
-pulling back along `f ⋙ g`, with components `F.pullbackCompInv f g`. Its naturality
+/-- The strong transformation from the composite of pulling back along {lean}`g` and along {lean}`f`
+to pulling back along {lean}`f ⋙ g`, with components
+{name}`CategoryTheory.Pseudofunctor.pullbackCompInv` of $`F`, $`f` and $`g`. Its naturality
 isomorphisms are given by the unitors. -/
 -- The body is exposed so that the components of the unit and counit of `precompCompEquiv`, whose
 -- types mention the components of this transformation, can be stated.
@@ -335,9 +359,9 @@ lemma precompCompInv_naturality_inv_as_app (f : Γ ⥤ Λ) (g : Λ ⥤ Λ')
   (rfl)
 
 variable (B) in
-/-- Pulling back along a composite functor `f ⋙ g` is equivalent to pulling back along `g` and
-then along `f`, through `precompCompHom` and `precompCompInv`. The unit and counit at `F` are
-those of `pullbackCompEquiv f g F`. -/
+/-- Pulling back along a composite functor {lean}`f ⋙ g` is equivalent to pulling back along
+{lean}`g` and then along {lean}`f`, through {name}`precompCompHom` and {name}`precompCompInv`. The
+unit and counit at $`F` are those of $`\operatorname{pullbackCompEquiv}(f, g, F)`. -/
 -- The body is exposed so that the types of the components of its unit and counit, which
 -- mention its `1`-morphisms, can be computed.
 @[expose] def precompCompEquiv (f : Γ ⥤ Λ) (g : Λ ⥤ Λ') :
@@ -399,12 +423,13 @@ lemma precompCompEquiv_counit_inv_as_app_as_app (f : Γ ⥤ Λ) (g : Λ ⥤ Λ')
 /-! ### The biequivalence induced by an equivalence of indexing categories -/
 
 variable (B) in
-/-- An equivalence `e : Γ ≌ Λ` induces a biequivalence between the bicategories of families
-`LocallyDiscrete Γ ⥤ᵖ B` and `LocallyDiscrete Λ ⥤ᵖ B`, with pseudofunctors pulling back along
-`e.inverse` and along `e.functor`. Its unit is the composite of `(precompIdEquiv B Γ).symm`,
-the equivalence `precompNatIso B e.unitIso` and `precompCompEquiv B e.functor e.inverse`; its
-counit is the composite of `(precompCompEquiv B e.inverse e.functor).symm`,
-`precompNatIso B e.counitIso` and `precompIdEquiv B Λ`. -/
+/-- An equivalence {lean}`e : Γ ≌ Λ` induces a biequivalence between the bicategories of families
+{lean}`LocallyDiscrete Γ ⥤ᵖ B` and {lean}`LocallyDiscrete Λ ⥤ᵖ B`, with pseudofunctors pulling back
+along {lean}`e.inverse` and along {lean}`e.functor`. Its unit is the composite of
+{lean}`(precompIdEquiv B Γ).symm`, the equivalence {lean}`precompNatIso B e.unitIso` and
+{lean}`precompCompEquiv B e.functor e.inverse`; its counit is the composite of
+{lean}`(precompCompEquiv B e.inverse e.functor).symm`, {lean}`precompNatIso B e.counitIso` and
+{lean}`precompIdEquiv B Λ`. -/
 -- The body is exposed so that the types of the unit and counit equivalences, which mention the
 -- two pseudofunctors, can be computed in `precompBiequivalence_unitEquiv_hom` and its siblings.
 @[expose] def precompBiequivalence (e : Γ ≌ Λ) :

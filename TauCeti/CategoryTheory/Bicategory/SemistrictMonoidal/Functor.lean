@@ -9,40 +9,48 @@ public import TauCeti.CategoryTheory.Bicategory.Functor.Prelax
 public import TauCeti.CategoryTheory.Bicategory.SemistrictMonoidal.Basic
 public import TauCeti.CategoryTheory.Iso.HEq
 public import TauCeti.Combinatorics.Quiver.Prefunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Structure-preserving maps of semistrict monoidal 2-categories
 
-A structure-preserving map `F : B ⥤ C` of semistrict monoidal 2-categories (a homomorphism of
-Gray monoids) is a strict 2-functor which strictly preserves the tensor product of objects and
+A structure-preserving map $`F \colon B \to C` of semistrict monoidal 2-categories (a homomorphism
+of Gray monoids) is a strict 2-functor which strictly preserves the tensor product of objects and
 its unit, left and right tensoring of 1- and 2-morphisms by objects, and the tensorator:
-`F (s ⊠ t) = F s ⊠ F t`, `F (s ⊠ g) = F s ⊠ F g`, `F (f ⊠ t) = F f ⊠ F t`, the same on
-2-morphisms, and `F (tensorator f g) = tensorator (F f) (F g)`.
+$`F (s \boxtimes t) = F s \boxtimes F t`, $`F (s \boxtimes g) = F s \boxtimes F g`,
+$`F (f \boxtimes t) = F f \boxtimes F t`, the same on 2-morphisms, and
+$`F(\operatorname{tensorator}(f, g)) = \operatorname{tensorator}(F(f), F(g))`.
 
-Since `F (s ⊠ t) = F s ⊠ F t` holds only as a propositional equality of objects, the equations
-for 1- and 2-morphisms are heterogeneous equalities, as in the definition of
-`TauCeti.SemistrictMonoidal`. They are assembled into equalities of strict
-2-functors: `F` intertwines left and right tensoring by `s` with left and right tensoring by
-`F s` (`TauCeti.SemistrictMonoidalFunctor.tensorLeft_comp` and
-`TauCeti.SemistrictMonoidalFunctor.tensorRight_comp`).
+Since $`F (s \boxtimes t) = F s \boxtimes F t` holds only as a propositional equality of objects,
+the equations for 1- and 2-morphisms are heterogeneous equalities, as in the definition of
+{name}`TauCeti.SemistrictMonoidal`. They are assembled into equalities of strict 2-functors: $`F`
+intertwines left and right tensoring by $`s` with left and right tensoring by $`F s`
+({forward}`TauCeti.SemistrictMonoidalFunctor.tensorLeft_comp` and
+{forward}`TauCeti.SemistrictMonoidalFunctor.tensorRight_comp`).
 
 Structure-preserving maps contain the identity and are closed under composition, which is
-associative and unital. Preservation of the tensorator is not implied by the other conditions:
-in the one-object semistrict monoidal 2-category of braids modulo exponent sum, scaling the
-exponents by an integer other than the square of the scaling of the strands commutes with
-tensoring (`TauCeti.BraidExponent.tensorLeft_comp_scale` and
-`TauCeti.BraidExponent.tensorRight_comp_scale`) but underlies no structure-preserving map
-(`TauCeti.BraidExponent.exists_toStrictPseudofunctor_eq_scale_iff`).
+associative and unital. Preservation of the tensorator is not implied by the other conditions: in
+the one-object semistrict monoidal 2-category of braids modulo exponent sum, scaling the exponents
+by an integer other than the square of the scaling of the strands commutes with tensoring
+({name (scope := "TauCeti.CategoryTheory.Bicategory.SemistrictMonoidal.BraidExponent")}`TauCeti.BraidExponent.tensorLeft_comp_scale`
+and
+{name (scope := "TauCeti.CategoryTheory.Bicategory.SemistrictMonoidal.BraidExponent")}`TauCeti.BraidExponent.tensorRight_comp_scale`)
+but underlies no structure-preserving map
+({name (scope := "TauCeti.CategoryTheory.Bicategory.SemistrictMonoidal.BraidExponent")}`TauCeti.BraidExponent.exists_toStrictPseudofunctor_eq_scale_iff`).
 
 ## Main definitions
 
-* `TauCeti.SemistrictMonoidalFunctor B C`: structure-preserving maps from `B` to `C`.
-* `TauCeti.SemistrictMonoidalFunctor.id` and `TauCeti.SemistrictMonoidalFunctor.comp`: the
-  identity and the composite (first `F`, then `G`) of structure-preserving maps.
+* {forward}`TauCeti.SemistrictMonoidalFunctor` $`B` $`C`: structure-preserving maps from $`B` to
+  $`C`.
+* {forward}`TauCeti.SemistrictMonoidalFunctor.id` and
+  {forward}`TauCeti.SemistrictMonoidalFunctor.comp`: the identity and the composite (first $`F`,
+  then $`G`) of structure-preserving maps.
 
 ## References
 
-* J. Baez, M. Neuchl, *Higher dimensional algebra I: braided monoidal 2-categories*,
+* J. Baez, M. Neuchl, _Higher dimensional algebra I: braided monoidal 2-categories_,
   Adv. Math. 121 (1996), §2.1.
 * C. Schommer-Pries, *The classification of two-dimensional extended topological field
   theories*, arXiv:1112.1000v2, §2.3.
@@ -61,10 +69,11 @@ variable (B : Type u₁) [Bicategory.{w₁, v₁} B] [SemistrictMonoidal B]
   (D : Type u₃) [Bicategory.{w₃, v₃} D] [SemistrictMonoidal D]
 
 /-- A structure-preserving map of semistrict monoidal 2-categories: a strict 2-functor which
-strictly preserves the tensor product of objects and its unit, left and right tensoring of
-1- and 2-morphisms by objects, and the tensorator. The equations for 1- and 2-morphisms hold up
-to the equality `obj (s ⊠ t) = obj s ⊠ obj t` of their endpoints, so they are heterogeneous
-equalities. -/
+strictly preserves the tensor product of objects and its unit, left and right tensoring of 1- and
+2-morphisms by objects, and the tensorator. The equations for 1- and 2-morphisms hold up to the
+equality
+$`\operatorname{obj}(s \boxtimes t) = \operatorname{obj}(s) \boxtimes \operatorname{obj}(t)` of
+their endpoints, so they are heterogeneous equalities. -/
 structure SemistrictMonoidalFunctor extends StrictPseudofunctor B C where
   obj_tensorObj (s t : B) : obj (s ⊠ t) = obj s ⊠ obj t
   obj_tensorUnit : obj tensorUnit = tensorUnit
@@ -98,24 +107,25 @@ section Tensor
 
 variable (F : SemistrictMonoidalFunctor B C)
 
-/-- A structure-preserving map intertwines left tensoring by `s` with left tensoring by
-`F s`: `F (s ⊠ -) = F s ⊠ F (-)`. -/
+/-- A structure-preserving map intertwines left tensoring by {lean}`s` with left tensoring by
+$`F s`: $`F (s \boxtimes -) = F s \boxtimes F (-)`. -/
 theorem tensorLeft_comp (s : B) :
     (tensorLeft s).comp F.toStrictPseudofunctor =
       F.toStrictPseudofunctor.comp (tensorLeft (F.obj s)) :=
   StrictPseudofunctor.hext (F.obj_tensorObj s) (F.map_tensorLeftMap s)
     (F.map₂_tensorLeftMap₂ s)
 
-/-- A structure-preserving map intertwines right tensoring by `t` with right tensoring by
-`F t`: `F (- ⊠ t) = F (-) ⊠ F t`. -/
+/-- A structure-preserving map intertwines right tensoring by {lean}`t` with right tensoring by
+{lean}`F.obj t`: $`F (- \boxtimes t) = F (-) \boxtimes F t`. -/
 theorem tensorRight_comp (t : B) :
     (tensorRight t).comp F.toStrictPseudofunctor =
       F.toStrictPseudofunctor.comp (tensorRight (F.obj t)) :=
   StrictPseudofunctor.hext (fun s ↦ F.obj_tensorObj s t) (fun f ↦ F.map_tensorRightMap f t)
     (fun η ↦ F.map₂_tensorRightMap₂ η t)
 
-/-- A structure-preserving map sends the source `(s ⊠ g) ≫ (f ⊠ t')` of the tensorator of `f`
-and `g` to the source of the tensorator of `F f` and `F g`. -/
+/-- A structure-preserving map sends the source $`(s \boxtimes g) \gg (f \boxtimes t')` of the
+tensorator of {lean}`f` and {lean}`g` to the source of the tensorator of {lean}`F.map f` and
+{lean}`F.map g`. -/
 theorem map_tensorLeftMap_comp_tensorRightMap {s t s' t' : B} (f : s ⟶ t) (g : s' ⟶ t') :
     F.map (tensorLeftMap s g ≫ tensorRightMap f t') ≍
       tensorLeftMap (F.obj s) (F.map g) ≫ tensorRightMap (F.map f) (F.obj t') := by
@@ -123,8 +133,9 @@ theorem map_tensorLeftMap_comp_tensorRightMap {s t s' t' : B} (f : s ⟶ t) (g :
   exact heq_comp (F.obj_tensorObj s s') (F.obj_tensorObj s t') (F.obj_tensorObj t t')
     (F.map_tensorLeftMap s g) (F.map_tensorRightMap f t')
 
-/-- A structure-preserving map sends the target `(f ⊠ s') ≫ (t ⊠ g)` of the tensorator of `f`
-and `g` to the target of the tensorator of `F f` and `F g`. -/
+/-- A structure-preserving map sends the target $`(f \boxtimes s') \gg (t \boxtimes g)` of the
+tensorator of {lean}`f` and {lean}`g` to the target of the tensorator of {lean}`F.map f` and
+{lean}`F.map g`. -/
 theorem map_tensorRightMap_comp_tensorLeftMap {s t s' t' : B} (f : s ⟶ t) (g : s' ⟶ t') :
     F.map (tensorRightMap f s' ≫ tensorLeftMap t g) ≍
       tensorRightMap (F.map f) (F.obj s') ≫ tensorLeftMap (F.obj t) (F.map g) := by
@@ -157,7 +168,7 @@ def id : SemistrictMonoidalFunctor B B where
   map₂_tensorRightMap₂ _ _ := HEq.rfl
   map₂_tensorator_hom _ _ := HEq.rfl
 
-/-- The composite of two structure-preserving maps, first `F` and then `G`. -/
+/-- The composite of two structure-preserving maps, first {lean}`F` and then {lean}`G`. -/
 def comp (F : SemistrictMonoidalFunctor B C) (G : SemistrictMonoidalFunctor C D) :
     SemistrictMonoidalFunctor B D where
   toStrictPseudofunctor := F.toStrictPseudofunctor.comp G.toStrictPseudofunctor

@@ -13,113 +13,128 @@ public import Mathlib.RingTheory.LocalRing.Basic
 public import TauCeti.CategoryTheory.IrreducibleMorphism
 public import TauCeti.CategoryTheory.Preadditive.Radical.Basic
 import TauCeti.CategoryTheory.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right and left almost split morphisms
 
-A morphism `f : X ⟶ Y` is **right almost split** when it is not a split epimorphism and *every*
-morphism `Z ⟶ Y` that is not a split epimorphism factors through it. Dually `f` is **left almost
-split** when it is not a split monomorphism and every morphism `X ⟶ Z` that is not a split
-monomorphism factors through it. So a right almost split morphism into `Y` is a single map that
-absorbs all the "inessential" maps into `Y` at once, and a left almost split morphism out of `X`
-absorbs all the inessential maps out of `X`.
+A morphism $`f : X \longrightarrow Y` is *right almost split* when it is not a split epimorphism and
+_every_ morphism $`Z \longrightarrow Y` that is not a split epimorphism factors through it. Dually
+$`f` is *left almost split* when it is not a split monomorphism and every morphism
+$`X \longrightarrow Z` that is not a split monomorphism factors through it. So a right almost split
+morphism into $`Y` is a single map that absorbs all the "inessential" maps into $`Y` at once, and a
+left almost split morphism out of $`X` absorbs all the inessential maps out of $`X`.
 
-These are the two lifting properties an **almost-split (Auslander-Reiten) sequence**
-`0 → τM → E → M → 0` carries: `E ⟶ M` is right almost split and `τM ⟶ E` is left almost split.
-This file builds them as conditions on a single morphism of an arbitrary category, so that the
-sequence-level notion can be assembled from them — it is, as
-`CategoryTheory.ShortComplex.IsAlmostSplit` in `TauCeti/CategoryTheory/AlmostSplit/Sequence.lean` —
-and proves the two facts that make the indecomposability clauses in the definition of an
-almost-split sequence redundant: **the target of a right almost split morphism is indecomposable**,
-and dually **the source of a left almost split morphism is indecomposable**. Neither end of an
-almost-split sequence has to be *assumed* indecomposable — the lifting properties already force
-it.
+These are the two lifting properties an *almost-split (Auslander-Reiten) sequence*
+$`0 \to \tau M \to E \to M \to 0` carries: $`E \longrightarrow M` is right almost split and
+$`\tau M \longrightarrow E` is left almost split. This file builds them as conditions on a single
+morphism of an arbitrary category, so that the sequence-level notion can be assembled from them — it
+is, as
+{name (scope := "TauCeti.CategoryTheory.AlmostSplit.Sequence")}`CategoryTheory.ShortComplex.IsAlmostSplit`
+in {module -checked}`TauCeti.CategoryTheory.AlmostSplit.Sequence` — and proves the two facts that
+make the indecomposability clauses in the definition of an almost-split sequence redundant: *the
+target of a right almost split morphism is indecomposable*, and dually *the source of a left almost
+split morphism is indecomposable*. Neither end of an almost-split sequence has to be _assumed_
+indecomposable — the lifting properties already force it.
 
-The connection to `TauCeti.IsIrreducibleMorphism` is the sharpened factorization
-`TauCeti.IsRightAlmostSplit.exists_isSplitMono_of_isIrreducibleMorphism`: an irreducible morphism
-into `Y` not only factors through a right almost split `f : X ⟶ Y`, it factors through it by a
-**split monomorphism**, exhibiting its source as a retract of `X`. This is what makes the middle
-term of an almost-split sequence the receptacle of the irreducible morphisms into `M`, and hence
-what ties the sequence to the arrows of the Auslander-Reiten quiver.
+The connection to {name}`TauCeti.IsIrreducibleMorphism` is the sharpened factorization
+{forward}`TauCeti.IsRightAlmostSplit.exists_isSplitMono_of_isIrreducibleMorphism`: an irreducible
+morphism into $`Y` not only factors through a right almost split $`f : X \longrightarrow Y`, it
+factors through it by a *split monomorphism*, exhibiting its source as a retract of $`X`. This is
+what makes the middle term of an almost-split sequence the receptacle of the irreducible morphisms
+into $`M`, and hence what ties the sequence to the arrows of the Auslander-Reiten quiver.
 
 ## Main results
 
-* `TauCeti.IsRightAlmostSplit` and `TauCeti.IsLeftAlmostSplit`: the definitions, with
-  `TauCeti.isRightAlmostSplit_iff` and `TauCeti.isLeftAlmostSplit_iff` as the introduction rules
-  and the projections `not_isSplitEpi` / `not_isSplitMono` and `factors`.
-* `TauCeti.isRightAlmostSplit_op_iff` and `TauCeti.isLeftAlmostSplit_op_iff`: **the two notions are
-  exchanged by passage to the opposite category**, so every result about one transports to the
-  other.
-* `TauCeti.IsRightAlmostSplit.indecomposable`: **the target of a right almost split morphism is
-  indecomposable**, and `TauCeti.IsLeftAlmostSplit.indecomposable`: the source of a left almost
-  split morphism is indecomposable.
-* `TauCeti.IsRightAlmostSplit.exists_isSplitMono_of_isIrreducibleMorphism` and
-  `TauCeti.IsLeftAlmostSplit.exists_isSplitEpi_of_isIrreducibleMorphism`: **an irreducible
-  morphism factors through an almost split morphism by a split mono, resp. a split epi.**
-* `TauCeti.IsRightAlmostSplit.epi_of_epi` and `TauCeti.IsLeftAlmostSplit.mono_of_mono`: a right
-  almost split morphism is an epimorphism as soon as *some* non-split-epi into its target is one.
-* `TauCeti.IsRightAlmostSplit.epi_iff_not_projective` and
-  `TauCeti.IsLeftAlmostSplit.mono_iff_not_injective`: with enough projectives or injectives,
-  epimorphicity or monomorphicity is equivalent to non-projectivity or non-injectivity of the end.
-* `TauCeti.IsRightAlmostSplit.not_projective` and `TauCeti.IsLeftAlmostSplit.not_injective`: **the
-  target of an epimorphic right almost split morphism is not projective**, and dually the source of
-  a monomorphic left almost split morphism is not injective.
-* `TauCeti.IsRightAlmostSplit.not_isSplitMono`, `.not_mono` and `.ne_zero` and their left-hand
-  duals: **an epimorphic right almost split morphism is neither a split monomorphism nor — in a
-  balanced category — a monomorphism, and it is nonzero.**
-* `TauCeti.IsLeftAlmostSplit.isLocalRing_end` and `TauCeti.IsRightAlmostSplit.isLocalRing_end`:
-  in a preadditive category, **the source of a left almost split morphism and the target of a
-  right almost split morphism have local endomorphism rings**, with no finiteness hypothesis.
-* `TauCeti.IsRightAlmostSplit.mem_jacobsonRadical` and
-  `TauCeti.isRightAlmostSplit_iff_mem_jacobsonRadical_and_forall`: a right almost split morphism is
-  radical, and if the target has a local endomorphism ring, a morphism into it is right almost split
-  exactly when it is radical and every radical morphism into the target factors through it.
-* `TauCeti.IsLeftAlmostSplit.isIso_of_isSplitMono_of_comm` and
-  `TauCeti.IsRightAlmostSplit.isIso_of_isSplitEpi_of_comm`: in a commutative square whose lower
-  map is left almost split and whose upper map is not a split monomorphism, a split monomorphism
-  on sources is invertible, and dually on targets.
+* {forward}`TauCeti.IsRightAlmostSplit` and {forward}`TauCeti.IsLeftAlmostSplit`: the definitions,
+  with {forward}`TauCeti.isRightAlmostSplit_iff` and {forward}`TauCeti.isLeftAlmostSplit_iff` as the
+  introduction rules and the projections {forward}`TauCeti.IsRightAlmostSplit.not_isSplitEpi` /
+  {forward}`TauCeti.IsLeftAlmostSplit.not_isSplitMono` and
+  {forward}`TauCeti.IsRightAlmostSplit.factors` / {forward}`TauCeti.IsLeftAlmostSplit.factors`.
+* {forward}`TauCeti.isRightAlmostSplit_op_iff` and {forward}`TauCeti.isLeftAlmostSplit_op_iff`: *the
+  two notions are exchanged by passage to the opposite category*, so every result about one
+  transports to the other.
+* {forward}`TauCeti.IsRightAlmostSplit.indecomposable`: *the target of a right almost split morphism
+  is indecomposable*, and {forward}`TauCeti.IsLeftAlmostSplit.indecomposable`: the source of a left
+  almost split morphism is indecomposable.
+* {forward}`TauCeti.IsRightAlmostSplit.exists_isSplitMono_of_isIrreducibleMorphism` and
+  {forward}`TauCeti.IsLeftAlmostSplit.exists_isSplitEpi_of_isIrreducibleMorphism`: *an irreducible
+  morphism factors through an almost split morphism by a split mono, resp. a split epi.*
+* {forward}`TauCeti.IsRightAlmostSplit.epi_of_epi` and
+  {forward}`TauCeti.IsLeftAlmostSplit.mono_of_mono`: a right almost split morphism is an epimorphism
+  as soon as _some_ non-split-epi into its target is one.
+* {forward}`TauCeti.IsRightAlmostSplit.epi_iff_not_projective` and
+  {forward}`TauCeti.IsLeftAlmostSplit.mono_iff_not_injective`: with enough projectives or
+  injectives, epimorphicity or monomorphicity is equivalent to non-projectivity or non-injectivity
+  of the end.
+* {forward}`TauCeti.IsRightAlmostSplit.not_projective` and
+  {forward}`TauCeti.IsLeftAlmostSplit.not_injective`: *the target of an epimorphic right almost
+  split morphism is not projective*, and dually the source of a monomorphic left almost split
+  morphism is not injective.
+* {forward}`TauCeti.IsRightAlmostSplit.not_isSplitMono`,
+  {forward}`TauCeti.IsRightAlmostSplit.not_mono` and {forward}`TauCeti.IsRightAlmostSplit.ne_zero`
+  and their left-hand duals: *an epimorphic right almost split morphism is neither a split
+  monomorphism nor — in a balanced category — a monomorphism, and it is nonzero.*
+* {forward}`TauCeti.IsLeftAlmostSplit.isLocalRing_end` and
+  {forward}`TauCeti.IsRightAlmostSplit.isLocalRing_end`: in a preadditive category, *the source of a
+  left almost split morphism and the target of a right almost split morphism have local endomorphism
+  rings*, with no finiteness hypothesis.
+* {forward}`TauCeti.IsRightAlmostSplit.mem_jacobsonRadical` and
+  {forward}`TauCeti.isRightAlmostSplit_iff_mem_jacobsonRadical_and_forall`: a right almost split
+  morphism is radical, and if the target has a local endomorphism ring, a morphism into it is right
+  almost split exactly when it is radical and every radical morphism into the target factors through
+  it.
+* {forward}`TauCeti.IsLeftAlmostSplit.isIso_of_isSplitMono_of_comm` and
+  {forward}`TauCeti.IsRightAlmostSplit.isIso_of_isSplitEpi_of_comm`: in a commutative square whose
+  lower map is left almost split and whose upper map is not a split monomorphism, a split
+  monomorphism on sources is invertible, and dually on targets.
 * Invariance under isomorphisms of the source and the target,
-  `TauCeti.isRightAlmostSplit_comp_iso_iff`, `TauCeti.isRightAlmostSplit_iso_comp_iff` and their
-  left-hand analogues, so the notions descend to a skeleton.
+  {forward}`TauCeti.isRightAlmostSplit_comp_iso_iff`,
+  {forward}`TauCeti.isRightAlmostSplit_iso_comp_iff` and their left-hand analogues, so the notions
+  descend to a skeleton.
 
 ## Implementation notes
 
 The definitions are conjunctions rather than structures, matching the shape of
-`TauCeti.IsIrreducibleMorphism`; their bodies are not exposed outside this module, so
-`TauCeti.isRightAlmostSplit_iff` and `TauCeti.isLeftAlmostSplit_iff` are the introduction rules.
+{name}`TauCeti.IsIrreducibleMorphism`; their bodies are not exposed outside this module, so
+{forward}`TauCeti.isRightAlmostSplit_iff` and {forward}`TauCeti.isLeftAlmostSplit_iff` are the
+introduction rules.
 
-Both predicates are stated for `f : X ⟶ Y` in the same category, the right-hand notion being a
-condition at the target `Y` and the left-hand one a condition at the source `X`. The lifting
-quantifiers range over *all* objects of the ambient category. For the Auslander-Reiten theory of a
-finite-dimensional algebra that is the intended reading: the ambient category there is the
-finite-dimensional one, as it already is for `TauCeti.IsIrreducibleMorphism`. The distinction is
-not cosmetic — quantifying an almost-split sequence's lifting properties over a category of
-representations with no finiteness restriction states a strictly stronger condition, and the
-existence theorem for such sequences is false in that form (Paquette, *A non-existence theorem for
-almost split sequences*, arXiv:1104.1195, exhibits infinite-dimensional indecomposable
-representations of the Kronecker quiver that end no almost-split sequence). Instantiating `C` at
+Both predicates are stated for $`f : X \longrightarrow Y` in the same category, the right-hand
+notion being a condition at the target $`Y` and the left-hand one a condition at the source $`X`.
+The lifting quantifiers range over _all_ objects of the ambient category. For the Auslander-Reiten
+theory of a finite-dimensional algebra that is the intended reading: the ambient category there is
+the finite-dimensional one, as it already is for {name}`TauCeti.IsIrreducibleMorphism`. The
+distinction is not cosmetic — quantifying an almost-split sequence's lifting properties over a
+category of representations with no finiteness restriction states a strictly stronger condition, and
+the existence theorem for such sequences is false in that form (Paquette, *A non-existence theorem
+for almost split sequences*, arXiv:1104.1195, exhibits infinite-dimensional indecomposable
+representations of the Kronecker quiver that end no almost-split sequence). Instantiating $`C` at
 the finite-dimensional subcategory is what recovers the intended notion.
 
-A right almost split morphism may well be zero: over a field, the map `0 ⟶ k` is right almost
-split, every non-split-epi into the simple projective `k` being zero. So there is no unconditional
-analogue here of `TauCeti.IsIrreducibleMorphism.ne_zero`, and this is not an oversight — it is the
-boundary case of a projective target, where the almost split morphism is the inclusion of the
-radical. `TauCeti.IsRightAlmostSplit.ne_zero` therefore assumes `[Epi f]`, which is exactly what
-that boundary case fails.
+A right almost split morphism may well be zero: over a field, the map $`0 \longrightarrow k` is
+right almost split, every non-split-epi into the simple projective $`k` being zero. So there is no
+unconditional analogue here of {name}`TauCeti.IsIrreducibleMorphism.ne_zero`, and this is not an
+oversight — it is the boundary case of a projective target, where the almost split morphism is the
+inclusion of the radical. {forward}`TauCeti.IsRightAlmostSplit.ne_zero` therefore assumes an
+instance {name}`CategoryTheory.Epi` for $`f`, which is exactly what that boundary case fails.
 
 Indecomposability of the target is proved directly from the definition rather than through
-endomorphism rings, so it needs no additivity, no finiteness and no field: given `Y ≅ A ⊞ B` with
-both summands nonzero, neither inclusion `A ⟶ Y` nor `B ⟶ Y` is a split epimorphism (a section of
-one of them retracts `A ⊞ B` onto that summand along its inclusion, and the two complementary
-structure maps then compose to `0`, collapsing the other summand), so both factor through `f`, and
-`CategoryTheory.Limits.biprod.desc` assembles the two factorizations into a section of `f`.
+endomorphism rings, so it needs no additivity, no finiteness and no field: given
+$`Y \cong A \boxplus B` with both summands nonzero, neither inclusion $`A \longrightarrow Y` nor
+$`B \longrightarrow Y` is a split epimorphism (a section of one of them retracts $`A \boxplus B`
+onto that summand along its inclusion, and the two complementary structure maps then compose to
+$`0`, collapsing the other summand), so both factor through $`f`, and
+{name}`CategoryTheory.Limits.biprod.desc` assembles the two factorizations into a section of $`f`.
 
 ## References
 
-* M. Auslander, I. Reiten, S. Smalø, *Representation Theory of Artin Algebras*, CUP (1995), V.1.
+* M. Auslander, I. Reiten, S. Smalø, _Representation Theory of Artin Algebras_, CUP (1995), V.1.
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras, Vol. 1*, LMS Student Texts 65, CUP (2006), IV.1.
-* C. Paquette, *A non-existence theorem for almost split sequences*, arXiv:1104.1195 (2011).
+* C. Paquette, _A non-existence theorem for almost split sequences_, arXiv:1104.1195 (2011).
 -/
 
 public section
@@ -134,36 +149,37 @@ variable {C : Type u} [Category.{v} C]
 
 /-! ### The definitions -/
 
-/-- **A right almost split morphism**: one that is not a split epimorphism, and through which
+/-- *A right almost split morphism*: one that is not a split epimorphism, and through which
 every morphism to its target that is not a split epimorphism factors.
 
 The negative clause is what makes the notion nonvacuous: without it every split epimorphism would
 qualify, the identity among them. With it, a right almost split morphism is in particular not an
-isomorphism (`TauCeti.IsRightAlmostSplit.not_isIso`) and its target is indecomposable
-(`TauCeti.IsRightAlmostSplit.indecomposable`). -/
+isomorphism ({forward}`TauCeti.IsRightAlmostSplit.not_isIso`) and its target is indecomposable
+({forward}`TauCeti.IsRightAlmostSplit.indecomposable`). -/
 def IsRightAlmostSplit {X Y : C} (f : X ⟶ Y) : Prop :=
   ¬ IsSplitEpi f ∧ ∀ (Z : C) (g : Z ⟶ Y), ¬ IsSplitEpi g → ∃ h : Z ⟶ X, h ≫ f = g
 
-/-- **A left almost split morphism**: one that is not a split monomorphism, and through which
+/-- *A left almost split morphism*: one that is not a split monomorphism, and through which
 every morphism out of its source that is not a split monomorphism factors. This is the condition
-of `TauCeti.IsRightAlmostSplit` read in the opposite category
-(`TauCeti.isRightAlmostSplit_op_iff`). -/
+of {name}`TauCeti.IsRightAlmostSplit` read in the opposite category
+({forward}`TauCeti.isRightAlmostSplit_op_iff`). -/
 def IsLeftAlmostSplit {X Y : C} (f : X ⟶ Y) : Prop :=
   ¬ IsSplitMono f ∧ ∀ (Z : C) (g : X ⟶ Z), ¬ IsSplitMono g → ∃ h : Y ⟶ Z, f ≫ h = g
 
 variable {X Y : C} {f : X ⟶ Y}
 
-/-- **The two clauses of being right almost split**, spelled out. This is both the introduction
-rule — the body of `TauCeti.IsRightAlmostSplit` is not exposed outside this module — and the
+/-- *The two clauses of being right almost split*, spelled out. This is both the introduction rule —
+the body of {name}`TauCeti.IsRightAlmostSplit` is not exposed outside this module — and the
 elimination rule; the components are also available as
-`TauCeti.IsRightAlmostSplit.not_isSplitEpi` and `TauCeti.IsRightAlmostSplit.factors`. -/
+{forward}`TauCeti.IsRightAlmostSplit.not_isSplitEpi` and
+{forward}`TauCeti.IsRightAlmostSplit.factors`. -/
 theorem isRightAlmostSplit_iff :
     IsRightAlmostSplit f ↔
       ¬ IsSplitEpi f ∧ ∀ (Z : C) (g : Z ⟶ Y), ¬ IsSplitEpi g → ∃ h : Z ⟶ X, h ≫ f = g :=
   Iff.rfl
 
-/-- **The two clauses of being left almost split**, spelled out; the introduction and elimination
-rule for `TauCeti.IsLeftAlmostSplit`. -/
+/-- *The two clauses of being left almost split*, spelled out; the introduction and elimination
+rule for {name}`TauCeti.IsLeftAlmostSplit`. -/
 theorem isLeftAlmostSplit_iff :
     IsLeftAlmostSplit f ↔
       ¬ IsSplitMono f ∧ ∀ (Z : C) (g : X ⟶ Z), ¬ IsSplitMono g → ∃ h : Y ⟶ Z, f ≫ h = g :=
@@ -172,7 +188,7 @@ theorem isLeftAlmostSplit_iff :
 /-- A right almost split morphism is not a split epimorphism. -/
 theorem IsRightAlmostSplit.not_isSplitEpi (hf : IsRightAlmostSplit f) : ¬ IsSplitEpi f := hf.1
 
-/-- **The factorization property**: every morphism to the target of a right almost split morphism
+/-- *The factorization property*: every morphism to the target of a right almost split morphism
 that is not itself a split epimorphism factors through it. -/
 theorem IsRightAlmostSplit.factors (hf : IsRightAlmostSplit f) (Z : C) (g : Z ⟶ Y)
     (hg : ¬ IsSplitEpi g) : ∃ h : Z ⟶ X, h ≫ f = g := hf.2 Z g hg
@@ -180,16 +196,16 @@ theorem IsRightAlmostSplit.factors (hf : IsRightAlmostSplit f) (Z : C) (g : Z �
 /-- A left almost split morphism is not a split monomorphism. -/
 theorem IsLeftAlmostSplit.not_isSplitMono (hf : IsLeftAlmostSplit f) : ¬ IsSplitMono f := hf.1
 
-/-- **The factorization property**: every morphism out of the source of a left almost split
+/-- *The factorization property*: every morphism out of the source of a left almost split
 morphism that is not itself a split monomorphism factors through it. -/
 theorem IsLeftAlmostSplit.factors (hf : IsLeftAlmostSplit f) (Z : C) (g : X ⟶ Z)
     (hg : ¬ IsSplitMono g) : ∃ h : Y ⟶ Z, f ≫ h = g := hf.2 Z g hg
 
-/-- **A right almost split morphism is not an isomorphism**, an isomorphism being a split epi. -/
+/-- *A right almost split morphism is not an isomorphism*, an isomorphism being a split epi. -/
 theorem IsRightAlmostSplit.not_isIso (hf : IsRightAlmostSplit f) : ¬ IsIso f :=
   fun _ ↦ hf.not_isSplitEpi inferInstance
 
-/-- **A left almost split morphism is not an isomorphism**, an isomorphism being a split mono. -/
+/-- *A left almost split morphism is not an isomorphism*, an isomorphism being a split mono. -/
 theorem IsLeftAlmostSplit.not_isIso (hf : IsLeftAlmostSplit f) : ¬ IsIso f :=
   fun _ ↦ hf.not_isSplitMono inferInstance
 
@@ -205,7 +221,7 @@ theorem not_isLeftAlmostSplit_id (X : C) : ¬ IsLeftAlmostSplit (𝟙 X) :=
 
 /-! ### Duality -/
 
-/-- **The opposite of a left almost split morphism is right almost split**, and conversely: the
+/-- *The opposite of a left almost split morphism is right almost split*, and conversely: the
 two notions are exchanged by passage to the opposite category. -/
 @[simp]
 theorem isRightAlmostSplit_op_iff : IsRightAlmostSplit f.op ↔ IsLeftAlmostSplit f := by
@@ -220,7 +236,7 @@ theorem isRightAlmostSplit_op_iff : IsRightAlmostSplit f.op ↔ IsLeftAlmostSpli
     obtain ⟨h, hh⟩ := hf.factors Z.unop g.unop hg'
     exact ⟨h.op, Quiver.Hom.unop_inj (by simpa using hh)⟩
 
-/-- **The opposite of a right almost split morphism is left almost split**, and conversely. -/
+/-- *The opposite of a right almost split morphism is left almost split*, and conversely. -/
 @[simp]
 theorem isLeftAlmostSplit_op_iff : IsLeftAlmostSplit f.op ↔ IsRightAlmostSplit f := by
   constructor
@@ -236,31 +252,31 @@ theorem isLeftAlmostSplit_op_iff : IsLeftAlmostSplit f.op ↔ IsRightAlmostSplit
 
 /-! ### Invariance under isomorphisms of the source and the target -/
 
-/-- **Postcomposing a right almost split morphism with an isomorphism keeps it right almost
-split.** -/
+/-- *Postcomposing a right almost split morphism with an isomorphism keeps it right almost
+split.* -/
 theorem IsRightAlmostSplit.comp_iso (hf : IsRightAlmostSplit f) {Y' : C} (g : Y ⟶ Y')
     [IsIso g] : IsRightAlmostSplit (f ≫ g) := by
   refine ⟨by simpa using hf.not_isSplitEpi, fun Z a ha ↦ ?_⟩
   obtain ⟨h, hh⟩ := hf.factors Z (a ≫ inv g) (by simpa using ha)
   exact ⟨h, by simp [reassoc_of% hh]⟩
 
-/-- **Precomposing a right almost split morphism with an isomorphism keeps it right almost
-split.** -/
+/-- *Precomposing a right almost split morphism with an isomorphism keeps it right almost
+split.* -/
 theorem IsRightAlmostSplit.iso_comp (hf : IsRightAlmostSplit f) {X' : C} (g : X' ⟶ X)
     [IsIso g] : IsRightAlmostSplit (g ≫ f) := by
   refine ⟨fun _ ↦ hf.not_isSplitEpi (isSplitEpi_of_isSplitEpi_comp g f), fun Z a ha ↦ ?_⟩
   obtain ⟨h, hh⟩ := hf.factors Z a ha
   exact ⟨h ≫ inv g, by simp [hh]⟩
 
-/-- **Precomposing a left almost split morphism with an isomorphism keeps it left almost
-split.** -/
+/-- *Precomposing a left almost split morphism with an isomorphism keeps it left almost
+split.* -/
 theorem IsLeftAlmostSplit.iso_comp (hf : IsLeftAlmostSplit f) {X' : C} (g : X' ⟶ X)
     [IsIso g] : IsLeftAlmostSplit (g ≫ f) := by
   rw [← isRightAlmostSplit_op_iff, op_comp]
   exact (isRightAlmostSplit_op_iff.mpr hf).comp_iso g.op
 
-/-- **Postcomposing a left almost split morphism with an isomorphism keeps it left almost
-split.** -/
+/-- *Postcomposing a left almost split morphism with an isomorphism keeps it left almost
+split.* -/
 theorem IsLeftAlmostSplit.comp_iso (hf : IsLeftAlmostSplit f) {Y' : C} (g : Y ⟶ Y')
     [IsIso g] : IsLeftAlmostSplit (f ≫ g) := by
   rw [← isRightAlmostSplit_op_iff, op_comp]
@@ -337,8 +353,8 @@ theorem IsRightAlmostSplit.isIso_of_isSplitEpi_of_comm {X' Y' : C} {g : X' ⟶ Y
 
 /-! ### Interaction with epimorphisms, monomorphisms, and irreducible morphisms -/
 
-/-- **A right almost split morphism is an epimorphism as soon as some non-split epimorphism into
-its target is one.** For a module category this is how the almost split morphism onto a
+/-- *A right almost split morphism is an epimorphism as soon as some non-split epimorphism into
+its target is one.* For a module category this is how the almost split morphism onto a
 non-projective module is seen to be surjective: a projective cover of it is an epimorphism and,
 the module being non-projective, not a split one. -/
 theorem IsRightAlmostSplit.epi_of_epi (hf : IsRightAlmostSplit f) {Z : C} (g : Z ⟶ Y) [Epi g]
@@ -347,21 +363,21 @@ theorem IsRightAlmostSplit.epi_of_epi (hf : IsRightAlmostSplit f) {Z : C} (g : Z
   have : Epi (h ≫ f) := hh ▸ ‹Epi g›
   exact _root_.CategoryTheory.epi_of_epi h f
 
-/-- **A left almost split morphism is a monomorphism as soon as some non-split monomorphism out of
-its source is one.** -/
+/-- *A left almost split morphism is a monomorphism as soon as some non-split monomorphism out of
+its source is one.* -/
 theorem IsLeftAlmostSplit.mono_of_mono (hf : IsLeftAlmostSplit f) {Z : C} (g : X ⟶ Z) [Mono g]
     (hg : ¬ IsSplitMono g) : Mono f := by
   obtain ⟨h, hh⟩ := hf.factors Z g hg
   have : Mono (f ≫ h) := hh ▸ ‹Mono g›
   exact _root_.CategoryTheory.mono_of_mono f h
 
-/-- **An epimorphic right almost split morphism is not a split monomorphism**: a splitting on that
+/-- *An epimorphic right almost split morphism is not a split monomorphism*: a splitting on that
 side would make it an isomorphism. -/
 theorem IsRightAlmostSplit.not_isSplitMono (hf : IsRightAlmostSplit f) [Epi f] :
     ¬ IsSplitMono f := fun _ ↦ hf.not_isIso (isIso_of_epi_of_isSplitMono f)
 
-/-- **A monomorphic left almost split morphism is not a split epimorphism**, dually to
-`TauCeti.IsRightAlmostSplit.not_isSplitMono`. -/
+/-- *A monomorphic left almost split morphism is not a split epimorphism*, dually to
+{name}`TauCeti.IsRightAlmostSplit.not_isSplitMono`. -/
 theorem IsLeftAlmostSplit.not_isSplitEpi (hf : IsLeftAlmostSplit f) [Mono f] :
     ¬ IsSplitEpi f := fun _ ↦ hf.not_isIso (isIso_of_mono_of_isSplitEpi f)
 
@@ -371,26 +387,26 @@ theorem IsRightAlmostSplit.not_mono [Balanced C] (hf : IsRightAlmostSplit f) [Ep
     ¬ Mono f := fun _ ↦ hf.not_isIso (isIso_of_mono_of_epi f)
 
 /-- In a balanced category a monomorphic left almost split morphism is not an epimorphism, dually
-to `TauCeti.IsRightAlmostSplit.not_mono`. -/
+to {name}`TauCeti.IsRightAlmostSplit.not_mono`. -/
 theorem IsLeftAlmostSplit.not_epi [Balanced C] (hf : IsLeftAlmostSplit f) [Mono f] :
     ¬ Epi f := fun _ ↦ hf.not_isIso (isIso_of_mono_of_epi f)
 
-/-- **An epimorphic right almost split morphism is nonzero.** A zero epimorphism forces its target
+/-- *An epimorphic right almost split morphism is nonzero.* A zero epimorphism forces its target
 to be a zero object, and the zero morphism into a zero object is a split epimorphism. -/
 theorem IsRightAlmostSplit.ne_zero [HasZeroMorphisms C] (hf : IsRightAlmostSplit f) [Epi f] :
     f ≠ 0 := fun h ↦ by
   have hid : 𝟙 Y = 0 := (cancel_epi f).mp (by simp [h])
   exact hf.not_isSplitEpi (IsSplitEpi.mk' ⟨0, by simp [hid]⟩)
 
-/-- **A monomorphic left almost split morphism is nonzero**, dually to
-`TauCeti.IsRightAlmostSplit.ne_zero`. -/
+/-- *A monomorphic left almost split morphism is nonzero*, dually to
+{name}`TauCeti.IsRightAlmostSplit.ne_zero`. -/
 theorem IsLeftAlmostSplit.ne_zero [HasZeroMorphisms C] (hf : IsLeftAlmostSplit f) [Mono f] :
     f ≠ 0 := fun h ↦ by
   have hid : 𝟙 X = 0 := (cancel_mono f).mp (by simp [h])
   exact hf.not_isSplitMono (IsSplitMono.mk' ⟨0, by simp [hid]⟩)
 
-/-- **An irreducible morphism into the target of a right almost split morphism factors through it
-by a split monomorphism**, so its source is a retract of the source of the almost split morphism.
+/-- *An irreducible morphism into the target of a right almost split morphism factors through it
+by a split monomorphism*, so its source is a retract of the source of the almost split morphism.
 
 This is why the middle term of an almost-split sequence receives all the irreducible morphisms
 into its right-hand end. -/
@@ -400,8 +416,8 @@ theorem IsRightAlmostSplit.exists_isSplitMono_of_isIrreducibleMorphism (hf : IsR
   obtain ⟨h, hh⟩ := hf.factors Z g hg.not_isSplitEpi
   exact ⟨h, hg.isSplitMono_of_not_isSplitEpi hh hf.not_isSplitEpi, hh⟩
 
-/-- **An irreducible morphism out of the source of a left almost split morphism factors through it
-by a split epimorphism**, so its target is a retract of the target of the almost split
+/-- *An irreducible morphism out of the source of a left almost split morphism factors through it
+by a split epimorphism*, so its target is a retract of the target of the almost split
 morphism. -/
 theorem IsLeftAlmostSplit.exists_isSplitEpi_of_isIrreducibleMorphism (hf : IsLeftAlmostSplit f)
     {Z : C} {g : X ⟶ Z} (hg : IsIrreducibleMorphism g) :
@@ -411,16 +427,16 @@ theorem IsLeftAlmostSplit.exists_isSplitEpi_of_isIrreducibleMorphism (hf : IsLef
 
 /-! ### Projectivity and injectivity of the almost split end -/
 
-/-- **The target of an epimorphic right almost split morphism is not projective.** Were it
-projective, its identity would factor through the epimorphism `f`, which is exactly a section of
-`f`, and `f` is not a split epimorphism. -/
+/-- *The target of an epimorphic right almost split morphism is not projective.* Were it projective,
+its identity would factor through the epimorphism {lean}`f`, which is exactly a section of
+{lean}`f`, and {lean}`f` is not a split epimorphism. -/
 theorem IsRightAlmostSplit.not_projective (hf : IsRightAlmostSplit f) [Epi f] : ¬ Projective Y :=
   fun _ ↦ hf.not_isSplitEpi
     (IsSplitEpi.mk' ⟨Projective.factorThru (𝟙 Y) f, Projective.factorThru_comp _ _⟩)
 
-/-- **The source of a monomorphic left almost split morphism is not injective**, dually to
-`TauCeti.IsRightAlmostSplit.not_projective`: its identity would factor through the monomorphism
-`f`, retracting it. -/
+/-- *The source of a monomorphic left almost split morphism is not injective*, dually to
+{name}`TauCeti.IsRightAlmostSplit.not_projective`: its identity would factor through the
+monomorphism {lean}`f`, retracting it. -/
 theorem IsLeftAlmostSplit.not_injective (hf : IsLeftAlmostSplit f) [Mono f] : ¬ Injective X :=
   fun _ ↦ hf.not_isSplitMono
     (IsSplitMono.mk' ⟨Injective.factorThru (𝟙 X) f, Injective.comp_factorThru _ _⟩)
@@ -459,7 +475,7 @@ section Indecomposable
 
 variable [HasZeroMorphisms C] [HasBinaryBiproducts C]
 
-/-- **The target of a right almost split morphism is indecomposable.** So the indecomposability of
+/-- *The target of a right almost split morphism is indecomposable.* So the indecomposability of
 the right-hand end of an almost-split sequence is a consequence of its lifting property rather
 than a hypothesis on it. -/
 theorem IsRightAlmostSplit.indecomposable (hf : IsRightAlmostSplit f) : Indecomposable Y := by
@@ -498,8 +514,8 @@ theorem IsRightAlmostSplit.indecomposable (hf : IsRightAlmostSplit f) : Indecomp
     apply biprod.hom_ext' <;> simp [hu, hv]
   rw [Category.assoc, key, e.hom_inv_id]
 
-/-- **The source of a left almost split morphism is indecomposable**, dually to
-`TauCeti.IsRightAlmostSplit.indecomposable`. -/
+/-- *The source of a left almost split morphism is indecomposable*, dually to
+{name}`TauCeti.IsRightAlmostSplit.indecomposable`. -/
 theorem IsLeftAlmostSplit.indecomposable (hf : IsLeftAlmostSplit f) : Indecomposable X := by
   have h := (isRightAlmostSplit_op_iff.mpr hf).indecomposable
   refine ⟨fun hX ↦ h.1 hX.op, fun A B e ↦ ?_⟩
@@ -514,8 +530,9 @@ section LocalRing
 
 variable [Preadditive C]
 
-/-- For an endomorphism `a` of the source of a left almost split morphism `f`, either `a` or
-`𝟙 X - a` is a split monomorphism: otherwise both factor through `f`, and so does their sum. -/
+/-- For an endomorphism {lean}`a` of the source of a left almost split morphism {lean}`f`, either
+{lean}`a` or {lean}`𝟙 X - a` is a split monomorphism: otherwise both factor through {lean}`f`, and
+so does their sum. -/
 private theorem IsLeftAlmostSplit.isSplitMono_or_isSplitMono_id_sub (hf : IsLeftAlmostSplit f)
     (a : X ⟶ X) : IsSplitMono a ∨ IsSplitMono (𝟙 X - a) := by
   by_contra h
@@ -525,8 +542,9 @@ private theorem IsLeftAlmostSplit.isSplitMono_or_isSplitMono_id_sub (hf : IsLeft
   exact hf.not_isSplitMono
     (IsSplitMono.mk' ⟨t + t', by rw [Preadditive.comp_add, ht, ht', add_sub_cancel]⟩)
 
-/-- For an endomorphism `a` of the target of a right almost split morphism `f`, either `a` or
-`𝟙 Y - a` is a split epimorphism: otherwise both factor through `f`, and so does their sum. -/
+/-- For an endomorphism {lean}`a` of the target of a right almost split morphism {lean}`f`, either
+{lean}`a` or {lean}`𝟙 Y - a` is a split epimorphism: otherwise both factor through {lean}`f`, and so
+does their sum. -/
 private theorem IsRightAlmostSplit.isSplitEpi_or_isSplitEpi_id_sub (hf : IsRightAlmostSplit f)
     (a : Y ⟶ Y) : IsSplitEpi a ∨ IsSplitEpi (𝟙 Y - a) := by
   by_contra h
@@ -536,9 +554,10 @@ private theorem IsRightAlmostSplit.isSplitEpi_or_isSplitEpi_id_sub (hf : IsRight
   exact hf.not_isSplitEpi
     (IsSplitEpi.mk' ⟨t + t', by rw [Preadditive.add_comp, ht, ht', add_sub_cancel]⟩)
 
-/-- A split monic endomorphism `a` of the source of a left almost split morphism is invertible.
-The idempotent `retraction a ≫ a` cannot have `𝟙 X - retraction a ≫ a` split monic, since `a`
-annihilates the latter and is nonzero; so it is split monic, and hence so is `retraction a`. -/
+/-- A split monic endomorphism {lean}`a` of the source of a left almost split morphism is
+invertible. The idempotent {lean}`retraction a ≫ a` cannot have {lean}`𝟙 X - retraction a ≫ a` split
+monic, since {lean}`a` annihilates the latter and is nonzero; so it is split monic, and hence so is
+{lean}`retraction a`. -/
 private theorem IsLeftAlmostSplit.isIso_of_isSplitMono (hf : IsLeftAlmostSplit f) (a : X ⟶ X)
     [IsSplitMono a] : IsIso a := by
   have h0 : a ≫ (𝟙 X - retraction a ≫ a) = 0 := by
@@ -554,9 +573,10 @@ private theorem IsLeftAlmostSplit.isIso_of_isSplitMono (hf : IsLeftAlmostSplit f
       _ = 0 := by rw [← Category.assoc a, h0, zero_comp, zero_comp]
     exact hf.not_isSplitMono (IsSplitMono.mk' ⟨0, by rw [comp_zero, h1]⟩)
 
-/-- A split epic endomorphism `a` of the target of a right almost split morphism is invertible.
-The idempotent `a ≫ section_ a` cannot have `𝟙 Y - a ≫ section_ a` split epic, since the latter
-annihilates `a`, which is nonzero; so it is split epic, and hence so is `section_ a`. -/
+/-- A split epic endomorphism {lean}`a` of the target of a right almost split morphism is
+invertible. The idempotent {lean}`a ≫ section_ a` cannot have {lean}`𝟙 Y - a ≫ section_ a` split
+epic, since the latter annihilates {lean}`a`, which is nonzero; so it is split epic, and hence so is
+{lean}`section_ a`. -/
 private theorem IsRightAlmostSplit.isIso_of_isSplitEpi (hf : IsRightAlmostSplit f) (a : Y ⟶ Y)
     [IsSplitEpi a] : IsIso a := by
   have h0 : (𝟙 Y - a ≫ section_ a) ≫ a = 0 := by
@@ -572,7 +592,7 @@ private theorem IsRightAlmostSplit.isIso_of_isSplitEpi (hf : IsRightAlmostSplit 
       _ = 0 := by rw [Category.assoc, h0, comp_zero, comp_zero]
     exact hf.not_isSplitEpi (IsSplitEpi.mk' ⟨0, by rw [zero_comp, h1]⟩)
 
-/-- **The source of a left almost split morphism has a local endomorphism ring.** The
+/-- *The source of a left almost split morphism has a local endomorphism ring.* The
 endomorphisms that are not split monomorphisms are exactly those factoring through the left
 almost split morphism, so they are closed under addition. No finiteness hypothesis is needed. -/
 theorem IsLeftAlmostSplit.isLocalRing_end (hf : IsLeftAlmostSplit f) : IsLocalRing (End X) := by
@@ -585,7 +605,7 @@ theorem IsLeftAlmostSplit.isLocalRing_end (hf : IsLeftAlmostSplit f) : IsLocalRi
   · have : IsSplitMono (1 - a).asHom := h
     exact Or.inr (hf.isIso_of_isSplitMono _)
 
-/-- **The target of a right almost split morphism has a local endomorphism ring.** The
+/-- *The target of a right almost split morphism has a local endomorphism ring.* The
 endomorphisms that are not split epimorphisms are exactly those factoring through the right
 almost split morphism, so they are closed under addition. No finiteness hypothesis is needed. -/
 theorem IsRightAlmostSplit.isLocalRing_end (hf : IsRightAlmostSplit f) :
@@ -619,9 +639,9 @@ theorem IsLeftAlmostSplit.mem_jacobsonRadical (hf : IsLeftAlmostSplit f) :
   have := hf.isLocalRing_end
   mem_jacobsonRadical_iff_not_isSplitMono.2 hf.not_isSplitMono
 
-/-- If `End Y` is local, then `f : X ⟶ Y` is right almost split exactly when it is radical and every
-radical morphism into `Y` factors through it: the morphisms factoring through `f` are the radical
-morphisms into `Y`. -/
+/-- If {lean}`End Y` is local, then $`f : X \longrightarrow Y` is right almost split exactly when it
+is radical and every radical morphism into {lean}`Y` factors through it: the morphisms factoring
+through {lean}`f` are the radical morphisms into {lean}`Y`. -/
 theorem isRightAlmostSplit_iff_mem_jacobsonRadical_and_forall [IsLocalRing (End Y)] :
     IsRightAlmostSplit f ↔ f ∈ jacobsonRadical X Y ∧
       ∀ ⦃Z : C⦄ (g : Z ⟶ Y), g ∈ jacobsonRadical Z Y → ∃ h : Z ⟶ X, h ≫ f = g := by

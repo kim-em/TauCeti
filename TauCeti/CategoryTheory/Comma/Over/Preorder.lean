@@ -6,16 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Comma.Over.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The lower interval `Over U` of a preordered set
+# The lower interval {name (full := CategoryTheory.Over)}`Over` $`U` of a preordered set
 
-For an element `U` of a preordered set `P`, the category `Over U` is the lower interval of `U`.
-This file records that the forgetful functor `Over.forget U` is full, so fully faithful.
+For an element $`U` of a preordered set $`P`, the category
+{name (full := CategoryTheory.Over)}`Over` $`U` is the lower interval of $`U`. This file records
+that the forgetful functor {name (full := CategoryTheory.Over.forget)}`Over.forget` $`U` is full, so
+fully faithful.
 
 ## Main results
 
-* `TauCeti.CategoryTheory.full_overForget`: `Over.forget U` is full.
+* {forward}`TauCeti.CategoryTheory.full_overForget`:
+  {name (full := CategoryTheory.Over.forget)}`Over.forget` $`U` is full.
 -/
 
 public section
@@ -26,7 +32,7 @@ namespace TauCeti.CategoryTheory
 
 universe u
 
-/-- In a preordered set, the forgetful functor from the lower interval `Over U` is full. -/
+/-- In a preordered set, the forgetful functor from the lower interval {lean}`Over U` is full. -/
 instance full_overForget {P : Type u} [Preorder P] (U : P) : (Over.forget U).Full where
   map_surjective f := ⟨Over.homMk f (Subsingleton.elim _ _), rfl⟩
 

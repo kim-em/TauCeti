@@ -8,49 +8,66 @@ module
 public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.Basic
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Cat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of equivariant groupoid lifts
 
-Let `L L' : EquivariantGroupoidLift Γ actions` be two coherent equivariant lifts of the same
-family of categorical actions of a monoid `H` along a category `Γ`. A morphism `φ : L.Hom L'`
-consists of a strong transformation `φ.joint : L.joint ⟶ L'.joint` of the joint pseudofunctors
-together with, for each `p : Γ`, an invertible modification
+Let $`L, L' : \operatorname{EquivariantGroupoidLift}(\Gamma, \operatorname{actions})` be two
+coherent equivariant lifts of the same family of categorical actions of a monoid $`H` along a
+category $`\Gamma`. A morphism $`\varphi : \operatorname{Hom}(L, L')` consists of a strong
+transformation
+$`\operatorname{joint}(\varphi) : \operatorname{joint}(L) \longrightarrow \operatorname{joint}(L')`
+of the joint pseudofunctors together with, for each $`p : \Gamma`, an invertible modification
 
-`φ.fiberIso p : φ.joint|_p ≫ L'.comparison p ≅ L.comparison p`
+$`\operatorname{fiberIso}(\varphi, p) : \operatorname{joint}(\varphi)|_p \gg \operatorname{comparison}(L', p) \cong \operatorname{comparison}(L, p)`
 
-between strong transformations from the restriction of `L.joint` to the fiber
-`{p} × SingleObj H` to the prescribed action `actions p`. Here `φ.joint|_p` is the whiskering of
-`φ.joint` by `Prod.sectR p (SingleObj H)`. So `φ` is compatible with the fiber comparisons,
-equivariantly for the actions of `H`.
+between strong transformations from the restriction of $`\operatorname{joint}(L)` to the fiber
+$`\{p\} \times \operatorname{SingleObj}(H)` to the prescribed action $`\operatorname{actions}(p)`.
+Here $`\operatorname{joint}(\varphi)|_p` is the whiskering of $`\operatorname{joint}(\varphi)` by
+{name (full := CategoryTheory.Prod.sectR)}`Prod.sectR` applied to $`p` and
+$`\operatorname{SingleObj}(H)`. So $`\varphi` is compatible with the fiber comparisons,
+equivariantly for the actions of $`H`.
 
-A `2`-morphism `Θ : φ ⟶ ψ` is a modification `Θ.joint : φ.joint ⟶ ψ.joint` compatible with the
-fiber isomorphisms of `φ` and `ψ`. These form a category `L.Hom L'`, whose isomorphisms are the
-invertible modifications compatible with the fiber isomorphisms (`Hom.isoMk`). Morphisms have an
-identity `Hom.id` and a composite `Hom.comp`, whose fiber isomorphisms are assembled from those of
-the factors with the associator and unitors of the bicategory of pseudofunctors.
+A $`2`-morphism $`\Theta : \varphi \longrightarrow \psi` is a modification
+$`\operatorname{joint}(\Theta) : \operatorname{joint}(\varphi) \longrightarrow \operatorname{joint}(\psi)`
+compatible with the fiber isomorphisms of $`\varphi` and $`\psi`. These form a category
+$`\operatorname{Hom}(L, L')`, whose isomorphisms are the invertible modifications compatible with
+the fiber isomorphisms ({forward (full := TauCeti.EquivariantGroupoidLift.Hom.isoMk)}`Hom.isoMk`).
+Morphisms have an identity {forward (full := TauCeti.EquivariantGroupoidLift.Hom.id)}`Hom.id` and a
+composite {forward (full := TauCeti.EquivariantGroupoidLift.Hom.comp)}`Hom.comp`, whose fiber
+isomorphisms are assembled from those of the factors with the associator and unitors of the
+bicategory of pseudofunctors.
 
-On the prescribed fibers, a morphism `φ` compares the transport functors of `L` and `L'`:
-`Hom.transportIso φ g : L.transport g ≅ L'.transport g` combines the naturality isomorphism of
-`φ.joint` at `(g, 1)` with the components of the fiber isomorphisms at `p` and `q`.
+On the prescribed fibers, a morphism $`\varphi` compares the transport functors of $`L` and $`L'`:
+for $`g : p \to q`, the natural isomorphism
+{forward (full := TauCeti.EquivariantGroupoidLift.Hom.transportIso)}`Hom.transportIso` from the
+transport functor {name}`TauCeti.EquivariantGroupoidLift.transport` of $`L` along $`g` to that of
+$`L'` combines the naturality isomorphism of $`\operatorname{joint}(\varphi)` at $`(g, 1)` with the
+components of the fiber isomorphisms at $`p` and $`q`.
 
 ## Main declarations
 
-* `TauCeti.EquivariantGroupoidLift.Hom`: morphisms of lifts;
-* `TauCeti.EquivariantGroupoidLift.Hom.id`, `TauCeti.EquivariantGroupoidLift.Hom.comp`: the
-  identity and composite morphisms;
-* `TauCeti.EquivariantGroupoidLift.Hom.Hom₂`: compatible modifications, the morphisms of the
-  category `L.Hom L'`, with extensionality `Hom.hom₂_ext` on the joint modification;
-* `TauCeti.EquivariantGroupoidLift.Hom.isoMk`: invertible compatible modifications as
-  isomorphisms of `L.Hom L'`;
-* `TauCeti.EquivariantGroupoidLift.Hom.fiberFunctorIso`: the component
-  `φ_p ⋙ e'_p ≅ e_p` of the fiber isomorphism at the unique object;
-* `TauCeti.EquivariantGroupoidLift.Hom.jointMapIso`,
-  `TauCeti.EquivariantGroupoidLift.Hom.inverseFiberIso`: the naturality isomorphism of the joint
-  transformation at `(g, 1)`, and the comparison `e_p⁻¹ ⋙ φ_p ≅ e'_p⁻¹` of inverse fiber
-  comparisons;
-* `TauCeti.EquivariantGroupoidLift.Hom.transportIso`: the induced isomorphisms
-  `L.transport g ≅ L'.transport g` of transport functors on the prescribed fibers.
+* {forward}`TauCeti.EquivariantGroupoidLift.Hom`: morphisms of lifts;
+* {forward}`TauCeti.EquivariantGroupoidLift.Hom.id`,
+  {forward}`TauCeti.EquivariantGroupoidLift.Hom.comp`: the identity and composite morphisms;
+* {forward}`TauCeti.EquivariantGroupoidLift.Hom.Hom₂`: compatible modifications, the morphisms of
+  the category $`\operatorname{Hom}(L, L')`, with extensionality
+  {forward (full := TauCeti.EquivariantGroupoidLift.Hom.hom₂_ext)}`Hom.hom₂_ext` on the joint
+  modification;
+* {forward}`TauCeti.EquivariantGroupoidLift.Hom.isoMk`: invertible compatible modifications as
+  isomorphisms of $`\operatorname{Hom}(L, L')`;
+* {forward}`TauCeti.EquivariantGroupoidLift.Hom.fiberFunctorIso`: the component
+  $`\varphi_p \ggg e'_p \cong e_p` of the fiber isomorphism at the unique object;
+* {forward}`TauCeti.EquivariantGroupoidLift.Hom.jointMapIso`,
+  {forward}`TauCeti.EquivariantGroupoidLift.Hom.inverseFiberIso`: the naturality isomorphism of the
+  joint transformation at $`(g, 1)`, and the comparison $`e_p^{-1} \ggg \varphi_p \cong {e'_p}^{-1}`
+  of inverse fiber comparisons;
+* {forward}`TauCeti.EquivariantGroupoidLift.Hom.transportIso`: the induced isomorphisms
+  $`\operatorname{transport}(L, g) \cong \operatorname{transport}(L', g)` of transport functors on
+  the prescribed fibers.
 
 ## References
 
@@ -73,14 +90,15 @@ open CategoryTheory Bicategory CategoryTheory.Prod Pseudofunctor.StrongTrans
 variable {Γ : Type u₁} [Category.{v₁} Γ] {H : Type u₂} [Monoid H]
   {actions : Γ → LocallyDiscrete (SingleObj H) ⥤ᵖ Cat.{v, w}}
 
-/-- A morphism of coherent equivariant lifts `L ⟶ L'` of the same family of actions: a strong
-transformation `joint` of the joint pseudofunctors, together with, for each `p : Γ`, an invertible
-modification identifying the restriction of `joint` to the fiber `{p} × SingleObj H`, followed by
-the fiber comparison of `L'`, with the fiber comparison of `L`. -/
+/-- A morphism of coherent equivariant lifts $`L \longrightarrow L'` of the same family of actions:
+a strong transformation {name}`joint` of the joint pseudofunctors, together with, for each
+$`p : \Gamma`, an invertible modification identifying the restriction of {name}`joint` to the fiber
+$`\{p\} \times \operatorname{SingleObj}(H)`, followed by the fiber comparison of {lean}`L'`, with
+the fiber comparison of {lean}`L`. -/
 structure Hom (L L' : EquivariantGroupoidLift Γ actions) where
   /-- The strong transformation of joint pseudofunctors. -/
   joint : L.joint ⟶ L'.joint
-  /-- The compatibility of `joint` with the fiber comparisons at `p`. -/
+  /-- The compatibility of {name}`joint` with the fiber comparisons at {lean}`p`. -/
   fiberIso (p : Γ) :
     (Prod.sectR p (SingleObj H)).toPseudofunctor.whiskerLeft joint ≫ L'.comparison p ≅
       L.comparison p
@@ -89,8 +107,8 @@ namespace Hom
 
 variable {L L' L'' : EquivariantGroupoidLift Γ actions}
 
-/-- The identity morphism of a lift. Its fiber isomorphism at `p` is the left unitor of the fiber
-comparison of `L`. -/
+/-- The identity morphism of a lift. Its fiber isomorphism at $`p` is the left unitor of the fiber
+comparison of {lean}`L`. -/
 -- The body is exposed so that the joint transformation of `id L` is definitionally `𝟙 L.joint`,
 -- which the statement of `id_fiberIso_hom_as_app` requires.
 @[expose] noncomputable def id (L : EquivariantGroupoidLift Γ actions) : L.Hom L where
@@ -118,7 +136,7 @@ lemma id_fiberIso_inv_as_app (L : EquivariantGroupoidLift Γ actions) (p : Γ)
   (congrArg (_ ≫ ·) ((congrArg (· ▷ _) (Pseudofunctor.whiskerLeftId_inv_as_app _ _ _)).trans
     (id_whiskerRight _ _))).trans (Category.comp_id _)
 
-/-- The composite of two morphisms of lifts. Its fiber isomorphism at `p` whiskers the fiber
+/-- The composite of two morphisms of lifts. Its fiber isomorphism at $`p` whiskers the fiber
 isomorphism of the second morphism by the restriction of the first, and follows it by the fiber
 isomorphism of the first. -/
 -- The body is exposed so that the joint transformation of `φ.comp ψ` is definitionally
@@ -176,13 +194,13 @@ lemma comp_fiberIso_inv_as_app (φ : L.Hom L') (ψ : L'.Hom L'') (p : Γ)
   rw [h]
   exact (Category.comp_id _).trans (Category.assoc _ _ _)
 
-/-- A `2`-morphism `φ ⟶ ψ` of morphisms of lifts: a modification of the joint strong
-transformations, compatible with the fiber isomorphisms of `φ` and `ψ` at every object of every
-fiber. -/
+/-- A $`2`-morphism $`\varphi \longrightarrow \psi` of morphisms of lifts: a modification of the
+joint strong transformations, compatible with the fiber isomorphisms of {lean}`φ` and {lean}`ψ` at
+every object of every fiber. -/
 structure Hom₂ (φ ψ : L.Hom L') where
   /-- The modification of joint strong transformations. -/
   joint : φ.joint ⟶ ψ.joint
-  /-- The compatibility of `joint` with the fiber isomorphisms. -/
+  /-- The compatibility of {name}`joint` with the fiber isomorphisms. -/
   comm (p : Γ) (a : LocallyDiscrete (SingleObj H)) :
     joint.as.app ((Prod.sectR p (SingleObj H)).toPseudofunctor.obj a) ▷ (L'.comparison p).app a ≫
       (ψ.fiberIso p).hom.as.app a = (φ.fiberIso p).hom.as.app a
@@ -271,8 +289,8 @@ lemma jointIso_inv {φ ψ : L.Hom L'} (e : φ ≅ ψ) : (jointIso e).inv = e.inv
 
 /-! ### Components on the prescribed fibers -/
 
-/-- The functor `φ_p : F (p, ⋆) ⥤ F' (p, ⋆)` given by the component of the joint strong
-transformation at `(p, ⋆)`. -/
+/-- The functor $`\varphi_p : F(p, \star) \longrightarrow F'(p, \star)` given by the component of
+the joint strong transformation at $`(p, \star)`. -/
 abbrev jointFunctor (φ : L.Hom L') (p : Γ) : L.jointFiber p ⥤ L'.jointFiber p :=
   (φ.joint.app ⟨(p, SingleObj.star H)⟩).toFunctor
 
@@ -286,8 +304,9 @@ lemma comp_jointFunctor (φ : L.Hom L') (ψ : L'.Hom L'') (p : Γ) :
     (φ.comp ψ).jointFunctor p = φ.jointFunctor p ⋙ ψ.jointFunctor p := by
   simp [jointFunctor, comp_app]
 
-/-- The component `φ_p ⋙ e'_p ≅ e_p` of the fiber isomorphism of `φ` at the unique object of the
-fiber, where `e_p` and `e'_p` are the fiber comparisons of `L` and `L'`. -/
+/-- The component $`\varphi_p \ggg e'_p \cong e_p` of the fiber isomorphism of {lean}`φ` at the
+unique object of the fiber, where $`e_p` and $`e'_p` are the fiber comparisons of {lean}`L` and
+{lean}`L'`. -/
 noncomputable def fiberFunctorIso (φ : L.Hom L') (p : Γ) :
     φ.jointFunctor p ⋙ (L'.fiberEquivalence p).functor ≅ (L.fiberEquivalence p).functor :=
   Cat.Hom.toNatIso (isoApp (φ.fiberIso p) ⟨SingleObj.star H⟩)
@@ -377,8 +396,8 @@ lemma comp_fiberFunctorIso (φ : L.Hom L') (ψ : L'.Hom L'') (p : Γ) :
   ext Y
   exact comp_fiberFunctorIso_hom_app φ ψ p Y
 
-/-- The naturality isomorphism `F (g, 1) ⋙ φ_q ≅ φ_p ⋙ F' (g, 1)` of the joint strong
-transformation at the arrow `(g, 1)`. -/
+/-- The naturality isomorphism $`F(g, 1) \ggg \varphi_q \cong \varphi_p \ggg F'(g, 1)` of the joint
+strong transformation at the arrow $`(g, 1)`. -/
 noncomputable def jointMapIso (φ : L.Hom L') {p q : Γ} (g : p ⟶ q) :
     L.jointMap g ⋙ φ.jointFunctor q ≅ φ.jointFunctor p ⋙ L'.jointMap g :=
   Cat.Hom.toNatIso (φ.joint.naturality (g ×ₘ 𝟙 (SingleObj.star H)).toLoc)
@@ -463,8 +482,8 @@ lemma jointMapIso_comp_inv_app (φ : L.Hom L') {p q r : Γ} (g : p ⟶ q) (h : q
   exact (Category.comp_id _).trans
     (((congrArg (· ≫ _) ((φ.jointFunctor r).map_id _)).trans (Category.id_comp _)).symm)
 
-/-- The isomorphism `e_p⁻¹ ⋙ φ_p ≅ e'_p⁻¹` between inverse fiber comparisons, obtained from the
-fiber isomorphism `φ_p ⋙ e'_p ≅ e_p`. -/
+/-- The isomorphism $`e_p^{-1} \ggg \varphi_p \cong {e'_p}^{-1}` between inverse fiber comparisons,
+obtained from the fiber isomorphism $`\varphi_p \ggg e'_p \cong e_p`. -/
 noncomputable def inverseFiberIso (φ : L.Hom L') (p : Γ) :
     (L.fiberEquivalence p).inverse ⋙ φ.jointFunctor p ≅ (L'.fiberEquivalence p).inverse :=
   Iso.inverseCompIso (Iso.isoCompInverse (φ.fiberFunctorIso p))
@@ -552,10 +571,12 @@ lemma comp_inverseFiberIso (φ : L.Hom L') (ψ : L'.Hom L'') (p : Γ) :
   ext X
   exact comp_inverseFiberIso_hom_app φ ψ p X
 
-/-- A morphism of lifts `φ : L ⟶ L'` identifies the transport functors of `L` and `L'` on the
-prescribed fibers: `E_g = e_p⁻¹ ⋙ F (g, 1) ⋙ e_q` is isomorphic to
-`E'_g = e'_p⁻¹ ⋙ F' (g, 1) ⋙ e'_q`, through the fiber isomorphism `φ_q ⋙ e'_q ≅ e_q`, the
-naturality isomorphism `F (g, 1) ⋙ φ_q ≅ φ_p ⋙ F' (g, 1)` and `e_p⁻¹ ⋙ φ_p ≅ e'_p⁻¹`. -/
+/-- A morphism of lifts $`\varphi : L \longrightarrow L'` identifies the transport functors of
+{lean}`L` and {lean}`L'` on the prescribed fibers: $`E_g = e_p^{-1} \ggg F(g, 1) \ggg e_q` is
+isomorphic to $`E'_g = {e'_p}^{-1} \ggg F'(g, 1) \ggg e'_q`, through the fiber isomorphism
+$`\varphi_q \ggg e'_q \cong e_q`, the naturality isomorphism
+$`F(g, 1) \ggg \varphi_q \cong \varphi_p \ggg F'(g, 1)` and
+$`e_p^{-1} \ggg \varphi_p \cong {e'_p}^{-1}`. -/
 noncomputable def transportIso (φ : L.Hom L') {p q : Γ} (g : p ⟶ q) :
     L.transport g ≅ L'.transport g :=
   Functor.isoWhiskerLeft ((L.fiberEquivalence p).inverse ⋙ L.jointMap g)

@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Vertical.Pasting
 public import TauCeti.CategoryTheory.DoubleCategory.Representation.Bicategory
 
+set_option doc.verso true
+
 /-!
 # The vertical bicategory of adjunction squares
 
@@ -21,8 +23,8 @@ belong to one comparison, retaining the specified units and counits.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied
-  Categorical Structures **34** (2026), article 26; Example 3.10.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied
+  Categorical Structures *34* (2026), article 26; Example 3.10.
 * Mathlib's bicategory of specified adjunctions, by Joël Riou, and its strict
   pseudofunctor constructors, by Calle Sönne.
 -/
@@ -348,8 +350,8 @@ theorem verticalEvaluation_map_rightUnitor_hom {a b : B} (F : Adj.Hom a b) :
       (heq_of_eq (verticalGeneratorEvaluation_map (B := B) (a := ⟨a⟩) (b := ⟨b⟩) F)))
   exact (verticalGeneratorEvaluation_map₂ B _).symm.trans (eq_of_heq ha)
 
-/-- The reversed left component of the vertical left unitor cell of `L(B)` on a specified
-adjunction `F` is `(λ_ F.l).inv`. -/
+/-- The reversed left component of the vertical left unitor cell of $`L(B)` on a specified
+adjunction {lean}`F` is {lean}`(λ_ F.l).inv`. -/
 theorem verticalCellEquiv_verticalLeftUnitor_hom {a b : B} (F : Adj.Hom a b) :
     verticalCellEquiv
         (@Quiver.Hom.toPath B (adjunctionQuiver B) _ _
@@ -365,8 +367,8 @@ theorem verticalCellEquiv_verticalLeftUnitor_hom {a b : B} (F : Adj.Hom a b) :
     Co.unop_leftUnitor_hom, Adj.leftUnitor_inv_τl] at hτ
   exact hτ
 
-/-- The reversed left component of the vertical right unitor cell of `L(B)` on a specified
-adjunction `F` is `(ρ_ F.l).inv`. -/
+/-- The reversed left component of the vertical right unitor cell of $`L(B)` on a specified
+adjunction {lean}`F` is {lean}`(ρ_ F.l).inv`. -/
 theorem verticalCellEquiv_verticalRightUnitor_hom {a b : B} (F : Adj.Hom a b) :
     verticalCellEquiv
         (@Quiver.Hom.toPath B (adjunctionQuiver B) _ _

@@ -11,6 +11,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.Quintet.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Comap
 public import TauCeti.CategoryTheory.DoubleCategory.Transport
 
+set_option doc.verso true
+
 /-!
 # Ordinary double categories of adjoint squares
 
@@ -25,8 +27,8 @@ from quintet squares and transported through Mathlib's mate equivalence.
 
 ## References
 
-* G. M. Kelly and R. Street, *Review of the elements of 2-categories*, Category Seminar,
-  Lecture Notes in Mathematics **420** (1974), Proposition 2.2. Our vertical edges point
+* G. M. Kelly and R. Street, _Review of the elements of 2-categories_, Category Seminar,
+  Lecture Notes in Mathematics *420* (1974), Proposition 2.2. Our vertical edges point
   along left adjoints; their displayed vertical arrows point along right adjoints.
 * Yuma Mizuno and Joël Riou's mate equivalence and pasting theorems in Mathlib.
 -/

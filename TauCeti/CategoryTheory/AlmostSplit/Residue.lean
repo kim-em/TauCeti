@@ -11,60 +11,67 @@ public import TauCeti.CategoryTheory.AlmostSplit.Uniqueness
 public import TauCeti.CategoryTheory.AlmostSplit.Valuation
 public import TauCeti.RingTheory.Jacobson.MulOpposite
 public import TauCeti.RingTheory.LocalRing.Residue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residue division rings of the end terms of an almost-split sequence
 
-Let `0 → A → B → C → 0` be an almost-split sequence in a balanced preadditive category; its end
-terms `A` and `C` have local endomorphism rings. Every endomorphism `e` of `C` is the third
-component of an endomorphism `φ` of the sequence, and the class of its first component `φ.τ₁`
-modulo the radical of `End A` depends only on `e`: an endomorphism of the sequence vanishing at
-`C` is a non-isomorphism at `A`, since otherwise it would split the first map
-(`CategoryTheory.ShortComplex.not_isIso_τ₁_of_τ₃_eq_zero`). This defines a ring
+Let $`0 \to A \to B \to C \to 0` be an almost-split sequence in a balanced preadditive category; its
+end terms $`A` and $`C` have local endomorphism rings. Every endomorphism $`e` of $`C` is the third
+component of an endomorphism $`\varphi` of the sequence, and the class of its first component
+$`\varphi_1` modulo the radical of $`\operatorname{End} A` depends only on $`e`: an endomorphism of
+the sequence vanishing at $`C` is a non-isomorphism at $`A`, since otherwise it would split the
+first map ({name}`CategoryTheory.ShortComplex.not_isIso_τ₁_of_τ₃_eq_zero`). This defines a ring
 isomorphism between the residue division rings
 
-`End C / rad(End C) ≃+* End A / rad(End A)`
+$`\operatorname{End} C / \operatorname{rad}(\operatorname{End} C) \simeq_{+*} \operatorname{End} A / \operatorname{rad}(\operatorname{End} A)`
 
-(`CategoryTheory.ShortComplex.IsAlmostSplit.residueRingEquiv`), characterized by sending the class
-of `φ.τ₃` to the class of `φ.τ₁` for every endomorphism `φ` of the sequence. It is an isomorphism
-of algebras over the base ring of a linear category
-(`CategoryTheory.ShortComplex.IsAlmostSplit.residueAlgEquiv`).
+({forward}`CategoryTheory.ShortComplex.IsAlmostSplit.residueRingEquiv`), characterized by sending
+the class of $`\varphi_3` to the class of $`\varphi_1` for every endomorphism $`\varphi` of the
+sequence. It is an isomorphism of algebras over the base ring of a linear category
+({forward}`CategoryTheory.ShortComplex.IsAlmostSplit.residueAlgEquiv`).
 
-The two residue division rings therefore have the same length over the base ring. When that
-length is finite, the length formula for free modules in a scalar tower and the multiplicity
-count of `TauCeti/CategoryTheory/AlmostSplit/Valuation.lean` give the second half of the valued
-mesh relation. For every object `X` with a local endomorphism ring, the first
-entry of the valuation of `Irr(X, C)` is the second entry of the valuation of `Irr(A, X)`
-(`CategoryTheory.ShortComplex.IsAlmostSplit.irreducibleMorphismValuation_fst_eq_snd`). Together
-with `CategoryTheory.ShortComplex.IsAlmostSplit.irreducibleMorphismValuation_snd_eq_fst`, the
-valuation of `A → X` is the valuation of `X → C` with its two entries exchanged.
+The two residue division rings therefore have the same length over the base ring. When that length
+is finite, the length formula for free modules in a scalar tower and the multiplicity count of
+{module}`TauCeti.CategoryTheory.AlmostSplit.Valuation` give the second half of the valued mesh
+relation. For every object $`X` with a local endomorphism ring, the first entry of the valuation of
+$`\operatorname{Irr}(X, C)` is the second entry of the valuation of $`\operatorname{Irr}(A, X)`
+({forward}`CategoryTheory.ShortComplex.IsAlmostSplit.irreducibleMorphismValuation_fst_eq_snd`).
+Together with
+{name}`CategoryTheory.ShortComplex.IsAlmostSplit.irreducibleMorphismValuation_snd_eq_fst`, the
+valuation of $`A \to X` is the valuation of $`X \to C` with its two entries exchanged.
 
 ## Main definitions
 
-* `CategoryTheory.ShortComplex.IsAlmostSplit.residueRingEquiv`: the isomorphism
-  `End C / rad(End C) ≃+* End A / rad(End A)`.
-* `CategoryTheory.ShortComplex.IsAlmostSplit.residueAlgEquiv`: the same isomorphism, as an
+* {forward}`CategoryTheory.ShortComplex.IsAlmostSplit.residueRingEquiv`: the isomorphism
+  $`\operatorname{End} C / \operatorname{rad}(\operatorname{End} C) \simeq_{+*} \operatorname{End} A / \operatorname{rad}(\operatorname{End} A)`.
+* {forward}`CategoryTheory.ShortComplex.IsAlmostSplit.residueAlgEquiv`: the same isomorphism, as an
   isomorphism of algebras over the base ring.
 
 ## Main results
 
-* `CategoryTheory.ShortComplex.IsAlmostSplit.exists_hom_self_τ₃_eq`: every endomorphism of
-  `C` extends to an endomorphism of the sequence, and
-  `CategoryTheory.ShortComplex.IsAlmostSplit.exists_hom_self_τ₁_eq`: so does every endomorphism
-  of `A`.
-* `CategoryTheory.ShortComplex.IsAlmostSplit.isIso_τ₁_iff_isIso_τ₃`: an endomorphism of the
-  sequence is invertible at `A` exactly when it is invertible at `C`.
-* `CategoryTheory.ShortComplex.IsAlmostSplit.residueRingEquiv_mk`: the characterizing equation.
-* `CategoryTheory.ShortComplex.IsAlmostSplit.length_residue_X₁_eq_length_residue_X₃`: the
-  residue division rings of `A` and `C` have the same length over the base ring.
-* `CategoryTheory.ShortComplex.IsAlmostSplit.irreducibleMorphismValuation_fst_eq_snd`: the first
-  entry of the valuation of `Irr(X, C)` is the second entry of the valuation of `Irr(A, X)`, and
-  `CategoryTheory.ShortComplex.IsAlmostSplit.irreducibleMorphismValuation_X₁_eq_swap`: the
-  valuation of `Irr(A, X)` is that of `Irr(X, C)` with its entries exchanged.
+* {forward}`CategoryTheory.ShortComplex.IsAlmostSplit.exists_hom_self_τ₃_eq`: every endomorphism of
+  $`C` extends to an endomorphism of the sequence, and
+  {forward}`CategoryTheory.ShortComplex.IsAlmostSplit.exists_hom_self_τ₁_eq`: so does every
+  endomorphism of $`A`.
+* {forward}`CategoryTheory.ShortComplex.IsAlmostSplit.isIso_τ₁_iff_isIso_τ₃`: an endomorphism of the
+  sequence is invertible at $`A` exactly when it is invertible at $`C`.
+* {forward}`CategoryTheory.ShortComplex.IsAlmostSplit.residueRingEquiv_mk`: the characterizing
+  equation.
+* {forward}`CategoryTheory.ShortComplex.IsAlmostSplit.length_residue_X₁_eq_length_residue_X₃`: the
+  residue division rings of $`A` and $`C` have the same length over the base ring.
+* {forward}`CategoryTheory.ShortComplex.IsAlmostSplit.irreducibleMorphismValuation_fst_eq_snd`: the
+  first entry of the valuation of $`\operatorname{Irr}(X, C)` is the second entry of the valuation
+  of $`\operatorname{Irr}(A, X)`, and
+  {forward}`CategoryTheory.ShortComplex.IsAlmostSplit.irreducibleMorphismValuation_X₁_eq_swap`: the
+  valuation of $`\operatorname{Irr}(A, X)` is that of $`\operatorname{Irr}(X, C)` with its entries
+  exchanged.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Section VII.1, in particular Lemma VII.1.4 and Proposition VII.1.5.
 -/
 
@@ -91,8 +98,8 @@ private theorem mk_τ₁_eq_mk_τ₁ (hS : S.IsAlmostSplit) {φ ψ : S ⟶ S} (h
   simpa [isUnit_iff_isIso] using ShortComplex.not_isIso_τ₁_of_τ₃_eq_zero hS.shortExact.fIsKernel
     hS.isLeftAlmostSplit_f.not_isSplitMono (φ - ψ) h0
 
-/-- **Every endomorphism of the left-hand end of an almost-split sequence extends to an
-endomorphism of the sequence.** -/
+/-- *Every endomorphism of the left-hand end of an almost-split sequence extends to an
+endomorphism of the sequence.* -/
 theorem exists_hom_self_τ₁_eq (hS : S.IsAlmostSplit) (a : S.X₁ ⟶ S.X₁) :
     ∃ φ : S ⟶ S, φ.τ₁ = a := by
   have := hS.isLeftAlmostSplit_f.isLocalRing_end
@@ -108,8 +115,8 @@ theorem exists_hom_self_τ₁_eq (hS : S.IsAlmostSplit) (a : S.X₁ ⟶ S.X₁) 
     (by rw [← Category.assoc, hβ, Category.assoc, S.zero, comp_zero])
   exact ⟨⟨a, β, γ, hβ.symm, hγ.symm⟩, rfl⟩
 
-/-- **Every endomorphism of the right-hand end of an almost-split sequence extends to an
-endomorphism of the sequence.** -/
+/-- *Every endomorphism of the right-hand end of an almost-split sequence extends to an
+endomorphism of the sequence.* -/
 theorem exists_hom_self_τ₃_eq (hS : S.IsAlmostSplit) (e : S.X₃ ⟶ S.X₃) :
     ∃ φ : S ⟶ S, φ.τ₃ = e := by
   have := hS.isRightAlmostSplit_g.isLocalRing_end
@@ -122,8 +129,8 @@ theorem exists_hom_self_τ₃_eq (hS : S.IsAlmostSplit) (e : S.X₃ ⟶ S.X₃) 
       this
   exact (hS.isRightAlmostSplit_g.comp_iso e).not_isSplitEpi h
 
-/-- **An endomorphism of an almost-split sequence is invertible at the left-hand end exactly when
-it is invertible at the right-hand end.** -/
+/-- *An endomorphism of an almost-split sequence is invertible at the left-hand end exactly when
+it is invertible at the right-hand end.* -/
 theorem isIso_τ₁_iff_isIso_τ₃ (hS : S.IsAlmostSplit) (φ : S ⟶ S) : IsIso φ.τ₁ ↔ IsIso φ.τ₃ := by
   have := hS.isRightAlmostSplit_g.isLocalRing_end
   refine ⟨fun hφ ↦ by_contra fun he ↦ ?_, fun _ ↦ hS.isIso_τ₁_of_isIso_τ₃ hS
@@ -144,8 +151,9 @@ theorem isIso_τ₁_iff_isIso_τ₃ (hS : S.IsAlmostSplit) (φ : S ⟶ S) : IsIs
 
 /-! ### The residue isomorphism -/
 
-/-- The ring homomorphism `End C → End A / rad(End A)` sending `e` to the class of the first
-component of any endomorphism of the sequence extending `e`. -/
+/-- The ring homomorphism
+$`\operatorname{End} C \to \operatorname{End} A / \operatorname{rad}(\operatorname{End} A)` sending
+$`e` to the class of the first component of any endomorphism of the sequence extending $`e`. -/
 private noncomputable def residueEndHom (hS : S.IsAlmostSplit) :
     End S.X₃ →+* End S.X₁ ⧸ Ring.jacobson (End S.X₁) where
   toFun e := Ideal.Quotient.mk _ (.of (hS.exists_hom_self_τ₃_eq e.asHom).choose.τ₁)
@@ -173,7 +181,7 @@ private theorem residueEndHom_of_τ₃ (hS : S.IsAlmostSplit) (φ : S ⟶ S) :
     hS.residueEndHom (.of φ.τ₃) = Ideal.Quotient.mk _ (.of φ.τ₁) :=
   hS.mk_τ₁_eq_mk_τ₁ (hS.exists_hom_self_τ₃_eq _).choose_spec
 
-/-- An endomorphism in the radical of `End C` is sent to zero. -/
+/-- An endomorphism in the radical of {lean}`End C` is sent to zero. -/
 private theorem residueEndHom_eq_zero_of_mem (hS : S.IsAlmostSplit) {e : End S.X₃}
     (he : e ∈ Ring.jacobson (End S.X₃)) : hS.residueEndHom e = 0 := by
   have := hS.isLeftAlmostSplit_f.isLocalRing_end
@@ -184,10 +192,10 @@ private theorem residueEndHom_eq_zero_of_mem (hS : S.IsAlmostSplit) {e : End S.X
   rw [residueEndHom_of_τ₃, IsLocalRing.mk_jacobson_eq_zero_iff, isUnit_iff_isIso]
   exact he
 
-/-- **The residue division rings of the two end terms of an almost-split sequence are
-isomorphic**: `End C / rad(End C) ≃+* End A / rad(End A)`, sending the class of the third
-component of an endomorphism of the sequence to the class of its first component
-(`CategoryTheory.ShortComplex.IsAlmostSplit.residueRingEquiv_mk`). -/
+/-- *The residue division rings of the two end terms of an almost-split sequence are isomorphic*:
+$`\operatorname{End} C / \operatorname{rad}(\operatorname{End} C) \simeq_{+*} \operatorname{End} A / \operatorname{rad}(\operatorname{End} A)`,
+sending the class of the third component of an endomorphism of the sequence to the class of its
+first component ({forward}`CategoryTheory.ShortComplex.IsAlmostSplit.residueRingEquiv_mk`). -/
 noncomputable def residueRingEquiv (hS : S.IsAlmostSplit) :
     End S.X₃ ⧸ Ring.jacobson (End S.X₃) ≃+* End S.X₁ ⧸ Ring.jacobson (End S.X₁) :=
   have := hS.isLeftAlmostSplit_f.isLocalRing_end
@@ -200,8 +208,8 @@ noncomputable def residueRingEquiv (hS : S.IsAlmostSplit) :
       rw [Ideal.Quotient.lift_mk, residueEndHom_of_τ₃]
       exact congrArg _ (End.ext hφ)⟩
 
-/-- **The characterizing equation of the residue isomorphism**: for every endomorphism `φ` of the
-almost-split sequence, the class of `φ.τ₃` is sent to the class of `φ.τ₁`. -/
+/-- *The characterizing equation of the residue isomorphism*: for every endomorphism {lean}`φ` of
+the almost-split sequence, the class of {lean}`φ.τ₃` is sent to the class of {lean}`φ.τ₁`. -/
 @[simp]
 theorem residueRingEquiv_mk (hS : S.IsAlmostSplit) (φ : S ⟶ S) :
     hS.residueRingEquiv (Ideal.Quotient.mk (Ring.jacobson (End S.X₃)) (.of φ.τ₃)) =
@@ -221,8 +229,8 @@ section Linear
 
 variable (k : Type*) [CommRing k] [Linear k C]
 
-/-- The residue isomorphism of an almost-split sequence in a `k`-linear category is an isomorphism
-of `k`-algebras. -/
+/-- The residue isomorphism of an almost-split sequence in a {lean}`k`-linear category is an
+isomorphism of {lean}`k`-algebras. -/
 noncomputable def residueAlgEquiv (hS : S.IsAlmostSplit) :
     (End S.X₃ ⧸ Ring.jacobson (End S.X₃)) ≃ₐ[k] End S.X₁ ⧸ Ring.jacobson (End S.X₁) :=
   .ofCommutes (e := hS.residueRingEquiv) fun c ↦ by
@@ -237,8 +245,8 @@ theorem residueAlgEquiv_apply (hS : S.IsAlmostSplit) (x : End S.X₃ ⧸ Ring.ja
     hS.residueAlgEquiv k x = hS.residueRingEquiv x :=
   (rfl)
 
-/-- **The residue division rings of the two end terms of an almost-split sequence have the same
-length** over the base ring of a linear category. -/
+/-- *The residue division rings of the two end terms of an almost-split sequence have the same
+length* over the base ring of a linear category. -/
 theorem length_residue_X₁_eq_length_residue_X₃ (hS : S.IsAlmostSplit) :
     length k (End S.X₁ ⧸ Ring.jacobson (End S.X₁)) =
       length k (End S.X₃ ⧸ Ring.jacobson (End S.X₃)) :=
@@ -256,10 +264,11 @@ variable (k : Type*) [CommRing k] [Linear k C]
 
 variable {J : Type*} [Finite J] (P : J → C) [HasBiproduct P] [∀ j, IsLocalRing (End (P j))]
 
-/-- In an almost-split sequence `0 → A → B → C → 0`, suppose the residue division ring of
-`End C` has finite length over the base ring and `B ≅ ⨁ P` is a finite biproduct of objects
-with local endomorphism rings. For every object `X` with a local endomorphism ring, the first
-entry of the valuation of `Irr(X, C)` equals the second entry of the valuation of `Irr(A, X)`. -/
+/-- In an almost-split sequence $`0 \to A \to B \to C \to 0`, suppose the residue division ring of
+{lean}`End C` has finite length over the base ring and $`B \cong \bigoplus P` is a finite biproduct
+of objects with local endomorphism rings. For every object {lean}`X` with a local endomorphism ring,
+the first entry of the valuation of $`\operatorname{Irr}(X, C)` equals the second entry of the
+valuation of $`\operatorname{Irr}(A, X)`. -/
 theorem irreducibleMorphismValuation_fst_eq_snd
     (hS : S.IsAlmostSplit) (e : S.X₂ ≅ ⨁ P) (X : C) [IsLocalRing (End X)] :
     (irreducibleMorphismValuation k X S.X₃).1 = (irreducibleMorphismValuation k S.X₁ X).2 := by
@@ -285,8 +294,9 @@ theorem irreducibleMorphismValuation_fst_eq_snd
           (length k (End S.X₃ ⧸ Ring.jacobson _)).toNat := by
         rw [Ring.length_quotient_jacobson_mulOpposite, hS.length_residue_X₁_eq_length_residue_X₃ k]
 
-/-- Under the hypotheses of `irreducibleMorphismValuation_fst_eq_snd`, the valuation of
-`Irr(A, X)` is the valuation of `Irr(X, C)` with its two entries exchanged. -/
+/-- Under the hypotheses of {name}`irreducibleMorphismValuation_fst_eq_snd`, the valuation of
+$`\operatorname{Irr}(A, X)` is the valuation of $`\operatorname{Irr}(X, C)` with its two entries
+exchanged. -/
 theorem irreducibleMorphismValuation_X₁_eq_swap
     (hS : S.IsAlmostSplit) (e : S.X₂ ≅ ⨁ P) (X : C) [IsLocalRing (End X)] :
     irreducibleMorphismValuation k S.X₁ X = (irreducibleMorphismValuation k X S.X₃).swap :=

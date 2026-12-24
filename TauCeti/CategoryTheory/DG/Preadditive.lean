@@ -8,18 +8,20 @@ module
 public import TauCeti.CategoryTheory.DG.Functor.Basic
 public import Mathlib.Algebra.Module.TransferInstance
 
+set_option doc.verso true
+
 /-!
 # Additive structure on the closed category of a DG category
 
 The canonical equivalence between closed morphisms and degree-zero cocycles transports the
 additive group and base-ring module structures to the existing underlying category. Composition
 is bilinear by the DG composition laws. Taking closed components and passing to their homotopy
-classes preserve these operations, so the canonical functor to `H⁰` is additive and linear.
+classes preserve these operations, so the canonical functor to $`H^0` is additive and linear.
 DG functors also induce additive linear functors between the closed categories.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 1.
+* B. Keller, _Deriving DG categories_, Section 1.
 -/
 
 public section

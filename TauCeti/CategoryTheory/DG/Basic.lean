@@ -11,59 +11,65 @@ public import Mathlib.CategoryTheory.Monoidal.Closed.Braided
 public import Mathlib.CategoryTheory.Enriched.Basic
 public import TauCeti.Algebra.Homology.Monoidal.Summand
 public import TauCeti.Algebra.Homology.Monoidal.Tensor.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential graded categories
 
-A differential graded category over a commutative ring `R` is a category enriched in cochain
-complexes of `R`-modules: every Hom object is a complex `Hom(X, Y)`, and composition is a closed
-degree-zero map out of the tensor product of two Hom complexes.
+A differential graded category over a commutative ring $`R` is a category enriched in cochain
+complexes of $`R`-modules: every Hom object is a complex $`\operatorname{Hom}(X, Y)`, and
+composition is a closed degree-zero map out of the tensor product of two Hom complexes.
 
 This file fixes that definition and unpacks the enriched data into the calculus one actually
-computes with: the `R`-module `DGHom R n X Y` of morphisms of degree `n`, the differential raising
-the degree by one, the composition of two homogeneous morphisms, and the identity.  The enriched
-axioms then become the associativity and unit laws for that composition, and the fact that
-composition is a chain map out of the tensor product becomes the graded Leibniz rule
+computes with: the $`R`-module $`\operatorname{DGHom}(R, n, X, Y)` of morphisms of degree $`n`, the
+differential raising the degree by one, the composition of two homogeneous morphisms, and the
+identity. The enriched axioms then become the associativity and unit laws for that composition, and
+the fact that composition is a chain map out of the tensor product becomes the graded Leibniz rule
 
-`d (dgComp f g) = dgComp (d f) g + (-1) ^ |f| • dgComp f (d g)`.
+$`d(\operatorname{dgComp}(f, g)) = \operatorname{dgComp}(d(f), g) + (-1)^{|f|} \cdot \operatorname{dgComp}(f, d(g))`.
 
-The factor order is Mathlib's: `CategoryTheory.eComp` composes
-`Hom(X, Y) ⊗ Hom(Y, Z) ⟶ Hom(X, Z)`, so `dgComp f g` is `f` followed by `g` and the Leibniz sign
-is carried by the degree of the *first* argument, exactly as in
-`CochainComplex.HomComplex.δ_comp`.
+The factor order is Mathlib's: {name}`CategoryTheory.eComp` composes
+$`\operatorname{Hom}(X, Y) \otimes \operatorname{Hom}(Y, Z) \longrightarrow \operatorname{Hom}(X, Z)`,
+so $`\operatorname{dgComp}(f, g)` is $`f` followed by $`g` and the Leibniz sign is carried by the
+degree of the _first_ argument, exactly as in
+{name (scope := "Mathlib.Algebra.Homology.HomotopyCategory.HomComplex")}`CochainComplex.HomComplex.δ_comp`.
 
 The identity is a degree-zero cycle, so the closed degree-zero morphisms form an ordinary
 category; that category and its quotient by homotopy are not built here.
 
 ## Main definitions
 
-* `TauCeti.DGCategory`: a differential graded category over `R`.
-* `TauCeti.dgHomComplex`: its Hom complex.
-* `TauCeti.DGHom`: the `R`-module of morphisms of a fixed degree.
-* `TauCeti.dgDifferential`: the differential of the Hom complex.
-* `TauCeti.dgComp`: composition of two homogeneous morphisms.
-* `TauCeti.dgId`: the identity, a degree-zero morphism.
+* {forward}`TauCeti.DGCategory`: a differential graded category over $`R`.
+* {forward}`TauCeti.dgHomComplex`: its Hom complex.
+* {forward}`TauCeti.DGHom`: the $`R`-module of morphisms of a fixed degree.
+* {forward}`TauCeti.dgDifferential`: the differential of the Hom complex.
+* {forward}`TauCeti.dgComp`: composition of two homogeneous morphisms.
+* {forward}`TauCeti.dgId`: the identity, a degree-zero morphism.
 
 ## Main results
 
-* `TauCeti.dgDifferential_dgComp`: the graded Leibniz rule.
-* `TauCeti.dgComp_assoc`: composition of homogeneous morphisms is associative.
-* `TauCeti.dgDifferential_negOnePow_smul_dgComp` and `TauCeti.negOnePow_smul_dgComp_assoc`: the
-  Leibniz rule and associativity for Keller-ordered composition
-  `g ∘ f = (-1) ^ (p * q) • dgComp f g`.
-* `TauCeti.dgId_dgComp` and `TauCeti.dgComp_dgId`: the identity is a two-sided unit.
-* `TauCeti.dgDifferential_dgId`: the identity is a cycle.
-* `TauCeti.dgDifferential_eq_zero_of_dgComp_eq_dgId`: a two-sided inverse of a cycle is a cycle.
-* `TauCeti.castDeg`: transport a homogeneous morphism along an equality of degrees.
-* `TauCeti.castDeg_dgId_dgComp` and `TauCeti.dgComp_castDeg_dgId`: a degree transport of the
-  identity is still a unit for composition.
+* {forward}`TauCeti.dgDifferential_dgComp`: the graded Leibniz rule.
+* {forward}`TauCeti.dgComp_assoc`: composition of homogeneous morphisms is associative.
+* {forward}`TauCeti.dgDifferential_negOnePow_smul_dgComp` and
+  {forward}`TauCeti.negOnePow_smul_dgComp_assoc`: the Leibniz rule and associativity for
+  Keller-ordered composition $`g \circ f = (-1)^{p q} \cdot \operatorname{dgComp}(f, g)`.
+* {forward}`TauCeti.dgId_dgComp` and {forward}`TauCeti.dgComp_dgId`: the identity is a two-sided
+  unit.
+* {forward}`TauCeti.dgDifferential_dgId`: the identity is a cycle.
+* {forward}`TauCeti.dgDifferential_eq_zero_of_dgComp_eq_dgId`: a two-sided inverse of a cycle is a
+  cycle.
+* {forward}`TauCeti.castDeg`: transport a homogeneous morphism along an equality of degrees.
+* {forward}`TauCeti.castDeg_dgId_dgComp` and {forward}`TauCeti.dgComp_castDeg_dgId`: a degree
+  transport of the identity is still a unit for composition.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 1.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1, for the sign
+* B. Keller, _Deriving DG categories_, Section 1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1, for the sign
   conventions.
-* V. Drinfeld, *DG quotients of DG categories*, Section 2.
+* V. Drinfeld, _DG quotients of DG categories_, Section 2.
 -/
 
 public section
@@ -74,10 +80,10 @@ namespace TauCeti
 
 universe v u
 
-/-- A **differential graded category** over a commutative ring `R`: a category enriched in
-cochain complexes of `R`-modules.  Its Hom complexes are `TauCeti.dgHomComplex`, and the
-morphisms of a fixed degree, their differential, and their composition are `TauCeti.DGHom`,
-`TauCeti.dgDifferential` and `TauCeti.dgComp`. -/
+/-- A *differential graded category* over a commutative ring {lean}`R`: a category enriched in
+cochain complexes of {lean}`R`-modules. Its Hom complexes are {forward}`TauCeti.dgHomComplex`, and
+the morphisms of a fixed degree, their differential, and their composition are
+{forward}`TauCeti.DGHom`, {forward}`TauCeti.dgDifferential` and {forward}`TauCeti.dgComp`. -/
 abbrev DGCategory (R : Type v) [CommRing R] (C : Type u) :=
   EnrichedCategory (CochainComplex (ModuleCat.{v} R) ℤ) C
 
@@ -87,7 +93,8 @@ variable (R : Type v) [CommRing R] {C : Type u} [DGCategory R C]
 abbrev dgHomComplex (X Y : C) : CochainComplex (ModuleCat.{v} R) ℤ :=
   X ⟶[CochainComplex (ModuleCat.{v} R) ℤ] Y
 
-/-- The `R`-module of morphisms `X ⟶ Y` of degree `n` in a differential graded category. -/
+/-- The {lean}`R`-module of morphisms $`X \longrightarrow Y` of degree {lean}`n` in a differential
+graded category. -/
 abbrev DGHom (n : ℤ) (X Y : C) : Type v := (dgHomComplex R X Y).X n
 
 /-- The differential of a differential graded category, raising the degree of a morphism by
@@ -110,7 +117,7 @@ noncomputable def castDeg {X Y : C} {p p' : ℤ} (hp : p = p') :
     DGHom R p X Y →ₗ[R] DGHom R p' X Y :=
   ((dgHomComplex R X Y).XIsoOfEq hp).hom.hom
 
-/-- Degree transport is the isomorphism `HomologicalComplex.XIsoOfEq` between the two degree
+/-- Degree transport is the isomorphism {name}`HomologicalComplex.XIsoOfEq` between the two degree
 components of the Hom complex. -/
 theorem castDeg_def {X Y : C} {p p' : ℤ} (hp : p = p') :
     castDeg R (X := X) (Y := Y) hp = ((dgHomComplex R X Y).XIsoOfEq hp).hom.hom :=
@@ -139,8 +146,8 @@ theorem d_castDeg {X Y : C} {a b a' b' : ℤ} (h : a = b) (h' : a' = b')
 
 /-! ### Composition -/
 
-/-- The bidegree-`(p, q)` component of the enriched composition of a differential graded
-category: it computes `TauCeti.dgComp` on a pure tensor. -/
+/-- The bidegree-$`(p, q)` component of the enriched composition of a differential graded
+category: it computes {forward}`TauCeti.dgComp` on a pure tensor. -/
 noncomputable def dgCompMap (X Y Z : C) (p q n : ℤ) (h : p + q = n) :
     (dgHomComplex R X Y).X p ⊗ (dgHomComplex R Y Z).X q ⟶ (dgHomComplex R X Z).X n :=
   ιTensorObj (dgHomComplex R X Y) (dgHomComplex R Y Z) p q n h ≫
@@ -154,8 +161,9 @@ theorem dgCompMap_def (X Y Z : C) (p q n : ℤ) (h : p + q = n) :
         (eComp (CochainComplex (ModuleCat.{v} R) ℤ) X Y Z).f n :=
   (rfl)
 
-/-- Composition of a morphism of degree `p` from `X` to `Y` with a morphism of degree `q` from
-`Y` to `Z`, in Mathlib's enriched factor order: `dgComp f g` is `f` followed by `g`. -/
+/-- Composition of a morphism of degree {lean}`p` from {name}`X` to {lean}`Y` with a morphism of
+degree {lean}`q` from {lean}`Y` to {lean}`Z`, in Mathlib's enriched factor order:
+$`\operatorname{dgComp}(f, g)` is {lean}`f` followed by {lean}`g`. -/
 noncomputable def dgComp {X Y Z : C} {p q n : ℤ} (f : DGHom R p X Y) (g : DGHom R q Y Z)
     (h : p + q = n) : DGHom R n X Z :=
   (dgCompMap R X Y Z p q n h).hom (f ⊗ₜ g)
@@ -206,12 +214,12 @@ theorem dgComp_smul {X Y Z : C} {p q n : ℤ} (r : R) (f : DGHom R p X Y) (g : D
     (h : p + q = n) : dgComp R f (r • g) h = r • dgComp R f g h := by
   rw [dgComp, dgComp, TensorProduct.tmul_smul, map_smul]
 
-/-- Composition commutes with a sign `u : ℤˣ` on its first factor. -/
+/-- Composition commutes with a sign $`u : \mathbb{Z}^x` on its first factor. -/
 theorem units_smul_dgComp {X Y Z : C} {p q n : ℤ} (u : ℤˣ) (f : DGHom R p X Y)
     (g : DGHom R q Y Z) (h : p + q = n) : dgComp R (u • f) g h = u • dgComp R f g h := by
   simp only [Units.smul_def, ← Int.cast_smul_eq_zsmul R, smul_dgComp]
 
-/-- Composition commutes with a sign `u : ℤˣ` on its second factor. -/
+/-- Composition commutes with a sign $`u : \mathbb{Z}^x` on its second factor. -/
 theorem dgComp_units_smul {X Y Z : C} {p q n : ℤ} (u : ℤˣ) (f : DGHom R p X Y)
     (g : DGHom R q Y Z) (h : p + q = n) : dgComp R f (u • g) h = u • dgComp R f g h := by
   simp only [Units.smul_def, ← Int.cast_smul_eq_zsmul R, dgComp_smul]
@@ -278,7 +286,7 @@ private lemma dgCompMap_comp_d (X Y Z : C) (p q n : ℤ) (h : p + q = n) :
     ιTensorObj_tensor_d]
   simp [dgCompMap]
 
-/-- **The graded Leibniz rule** in a differential graded category: the differential of a
+/-- *The graded Leibniz rule* in a differential graded category: the differential of a
 composite differentiates each factor, with the Koszul sign carried by the degree of the first
 factor. -/
 theorem dgDifferential_dgComp {X Y Z : C} {p q n : ℤ} (f : DGHom R p X Y) (g : DGHom R q Y Z)
@@ -294,7 +302,8 @@ theorem dgDifferential_dgComp {X Y Z : C} {p q n : ℤ} (f : DGHom R p X Y) (g :
     ModuleCat.MonoidalCategory.whiskerLeft_apply] using key
 
 /-- The graded Leibniz rule for the differentials of the Hom complexes between arbitrary consecutive
-indices `p ⟶ p'`, `q ⟶ q'` and `n ⟶ n'`, so that the degrees need not be written as `p + 1`. -/
+indices $`p \longrightarrow p'`, $`q \longrightarrow q'` and $`n \longrightarrow n'`, so that the
+degrees need not be written as $`p + 1`. -/
 theorem dgHomComplex_d_dgComp {X Y Z : C} {p q n p' q' n' : ℤ} (hp : p + 1 = p')
     (hq : q + 1 = q') (hn : n + 1 = n') (f : DGHom R p X Y) (g : DGHom R q Y Z) (h : p + q = n) :
     ((dgHomComplex R X Z).d n n').hom (dgComp R f g h) =
@@ -362,12 +371,14 @@ theorem dgComp_assoc_eq_castDeg {W X Y Z : C} {p q r pq n : ℤ} (f : DGHom R p 
 
 /-! ### Keller-ordered composition
 
-Composition in Keller's order, `g ∘ f` for `f` of degree `p` followed by `g` of degree `q`, is
-the enriched composite twisted by the Koszul sign: `g ∘ f = (-1) ^ (p * q) • dgComp f g`.  The
-two lemmas below state the Leibniz rule and associativity for these signed composites. -/
+Composition in Keller's order, $`g \circ f` for $`f` of degree $`p` followed by $`g` of degree $`q`,
+is the enriched composite twisted by the Koszul sign:
+$`g \circ f = (-1)^{p q} \cdot \operatorname{dgComp}(f, g)`. The two lemmas below state the Leibniz
+rule and associativity for these signed composites. -/
 
-/-- **The Leibniz rule in Keller's order**: for the Keller-ordered composite
-`g ∘ f = (-1) ^ (p * q) • dgComp f g`, `d (g ∘ f) = d g ∘ f + (-1) ^ |g| • g ∘ d f`. -/
+/-- *The Leibniz rule in Keller's order*: for the Keller-ordered composite
+$`g \circ f = (-1)^{p q} \cdot \operatorname{dgComp}(f, g)`,
+$`d(g \circ f) = d(g) \circ f + (-1)^{|g|} \cdot g \circ d(f)`. -/
 theorem dgDifferential_negOnePow_smul_dgComp {X Y Z : C} {p q n : ℤ} (f : DGHom R p X Y)
     (g : DGHom R q Y Z) (h : p + q = n) :
     dgDifferential R n ((p * q).negOnePow • dgComp R f g h) =
@@ -383,8 +394,8 @@ theorem dgDifferential_negOnePow_smul_dgComp {X Y Z : C} {p q n : ℤ} (f : DGHo
   rw [e₁, e₂]
   exact add_comm _ _
 
-/-- **Keller-ordered composition is associative**: the Koszul signs of the two bracketings
-`(k ∘ g) ∘ f` and `k ∘ (g ∘ f)` agree. -/
+/-- *Keller-ordered composition is associative*: the Koszul signs of the two bracketings
+$`(k \circ g) \circ f` and $`k \circ (g \circ f)` agree. -/
 theorem negOnePow_smul_dgComp_assoc {W X Y Z : C} {p q r pq qr n : ℤ} (f : DGHom R p W X)
     (g : DGHom R q X Y) (k : DGHom R r Y Z) (hpq : p + q = pq) (hqr : q + r = qr)
     (hn : p + q + r = n) :
@@ -404,13 +415,13 @@ theorem negOnePow_smul_dgComp_assoc {W X Y Z : C} {p q r pq qr n : ℤ} (f : DGH
 /-! ### The identity -/
 
 /-- The identity morphism of an object of a differential graded category: the degree-zero
-morphism named by the enriched identity, that is, the image of `1` under the degree-zero
-component of `CategoryTheory.eId`. -/
+morphism named by the enriched identity, that is, the image of $`1` under the degree-zero
+component of {name}`CategoryTheory.eId`. -/
 noncomputable def dgId (X : C) : DGHom R 0 X X :=
   ((eId (CochainComplex (ModuleCat.{v} R) ℤ) X).f 0).hom
     ((singleObjXSelf (ComplexShape.up ℤ) 0 (𝟙_ (ModuleCat.{v} R))).inv 1)
 
-/-- The identity is the image of `1` under the degree-zero component of the enriched identity. -/
+/-- The identity is the image of $`1` under the degree-zero component of the enriched identity. -/
 theorem dgId_def (X : C) :
     dgId R X = ((eId (CochainComplex (ModuleCat.{v} R) ℤ) X).f 0).hom
       ((singleObjXSelf (ComplexShape.up ℤ) 0 (𝟙_ (ModuleCat.{v} R))).inv 1) :=
@@ -517,8 +528,9 @@ theorem dgComp_dgId_eq_castDeg {X Y : C} {p n : ℤ} (f : DGHom R p X Y) (h : p 
     dgComp R f (dgId R Y) h = castDeg R (by omega) f := by
   simpa only [castDeg_self] using dgComp_castDeg_dgId R rfl f h
 
-/-- **A two-sided inverse of a closed morphism is closed**: if `f : X ⟶ Y` of degree `p` is a
-cycle and `g : Y ⟶ X` of degree `q` is inverse to it on both sides, then `g` is a cycle. -/
+/-- *A two-sided inverse of a closed morphism is closed*: if $`f : X \longrightarrow Y` of degree
+{lean}`p` is a cycle and $`g : Y \longrightarrow X` of degree {lean}`q` is inverse to it on both
+sides, then {lean}`g` is a cycle. -/
 theorem dgDifferential_eq_zero_of_dgComp_eq_dgId {X Y : C} {p q : ℤ} {f : DGHom R p X Y}
     {g : DGHom R q Y X} (hf : dgDifferential R p f = 0) (hpq : p + q = 0)
     (hfg : dgComp R f g hpq = dgId R X) (hgf : dgComp R g f (by omega) = dgId R Y) :

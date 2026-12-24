@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Adjunction.Adj
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.Mate
 
+set_option doc.verso true
+
 /-!
 # Changing the adjunction boundaries of a mate
 
@@ -20,13 +22,13 @@ associators and path comparisons in the bicategory of adjunctions, including the
 units and counits.
 
 The proofs reuse Yuma Mizuno and Joël Riou's mixed square/conjugate pasting theorems in
-`Mathlib.CategoryTheory.Bicategory.Adjunction.Mate`, and Riou's conjugate pairs and their
-component isomorphisms in `Mathlib.CategoryTheory.Bicategory.Adjunction.Adj`.
+{module}`Mathlib.CategoryTheory.Bicategory.Adjunction.Mate`, and Riou's conjugate pairs and their
+component isomorphisms in {module}`Mathlib.CategoryTheory.Bicategory.Adjunction.Adj`.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Example 3.10.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Example 3.10.
 -/
 
 public section

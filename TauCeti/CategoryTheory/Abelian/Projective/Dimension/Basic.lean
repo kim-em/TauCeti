@@ -12,47 +12,54 @@ public import TauCeti.CategoryTheory.Preadditive.Projective.Basic
 import Mathlib.Algebra.Homology.DerivedCategory.Ext.MapBijective
 import Mathlib.CategoryTheory.ObjectProperty.HasFiniteResolution.Projective
 import TauCeti.Algebra.Homology.ShortComplex.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing projective dimensions, and subobjects of projectives
 
-The projective dimension of an object `Y` is at most that of an object `X`, possibly in a
-different abelian category, exactly when every bound `HasProjectiveDimensionLT X n` implies the
-same bound on `Y` (`CategoryTheory.projectiveDimension_le_projectiveDimension_iff`). This compares
-projective dimensions degree by degree without unfolding their definition as an infimum.
+The projective dimension of an object $`Y` is at most that of an object $`X`, possibly in a
+different abelian category, exactly when every bound {name}`CategoryTheory.HasProjectiveDimensionLT`
+for $`X` and $`n` implies the same bound on $`Y`
+({forward}`CategoryTheory.projectiveDimension_le_projectiveDimension_iff`). This compares projective
+dimensions degree by degree without unfolding their definition as an infimum.
 
 A fully faithful exact functor preserving projectives, out of an abelian category with enough
 projectives, preserves and reflects strict projective-dimension bounds
-(`CategoryTheory.Functor.hasProjectiveDimensionLT_obj_iff`) and hence preserves projective
-dimension (`CategoryTheory.Functor.projectiveDimension_obj`).
+({forward}`CategoryTheory.Functor.hasProjectiveDimensionLT_obj_iff`) and hence preserves projective
+dimension ({forward}`CategoryTheory.Functor.projectiveDimension_obj`).
 
 In an abelian category with enough projectives, every object has projective dimension at most one
 if and only if every subobject of a projective object is projective. This is the hereditary
 condition, expressed using Mathlib's existing projective-dimension predicate.
 
-A morphism `f` of projective objects shifts dimension by two between its kernel and its cokernel
-(`CategoryTheory.hasProjectiveDimensionLT_cokernel_iff_kernel`).
+A morphism $`f` of projective objects shifts dimension by two between its kernel and its cokernel
+({forward}`CategoryTheory.hasProjectiveDimensionLT_cokernel_iff_kernel`).
 
-A nonzero endomorphism `e` of a projective object `P` with `e ≫ e = 0`, exact in the middle of
-`P ⟶ P ⟶ P`, has a cokernel of infinite projective dimension when `0` and `1` are the only
-idempotents of `End P` (`CategoryTheory.not_hasProjectiveDimensionLT_cokernel_of_exact`).
+A nonzero endomorphism $`e` of a projective object $`P` with $`e \gg e = 0`, exact in the middle of
+$`P \longrightarrow P \longrightarrow P`, has a cokernel of infinite projective dimension when $`0`
+and $`1` are the only idempotents of $`\operatorname{End} P`
+({forward}`CategoryTheory.not_hasProjectiveDimensionLT_cokernel_of_exact`).
 
-If a morphism `g : X ⟶ Y` has projective kernel and projective target, and its cokernel has
-projective dimension at most one, for instance in a hereditary abelian category, then `X` is
-projective (`Quiver.Hom.projective_of_projective_kernel_of_hasProjectiveDimensionLE_one`).
+If a morphism $`g : X \longrightarrow Y` has projective kernel and projective target, and its
+cokernel has projective dimension at most one, for instance in a hereditary abelian category, then
+$`X` is projective
+({forward}`Quiver.Hom.projective_of_projective_kernel_of_hasProjectiveDimensionLE_one`).
 
-The chosen projective presentation `0 ⟶ ker π ⟶ P ⟶ X ⟶ 0` of an object is short exact
-(`CategoryTheory.Projective.kernelShortComplex_shortExact`), and `ker π` is projective when the
-object has projective dimension at most one.
+The chosen projective presentation
+$`0 \longrightarrow \ker \pi \longrightarrow P \longrightarrow X \longrightarrow 0` of an object is
+short exact ({forward}`CategoryTheory.Projective.kernelShortComplex_shortExact`), and $`\ker \pi` is
+projective when the object has projective dimension at most one.
 
-When coproducts indexed by `ι` are exact, for instance for direct sums of modules, a coproduct of
-objects of projective dimension at most `n` has projective dimension at most `n`
-(`CategoryTheory.hasProjectiveDimensionLT_of_isColimit_cofan`). The index type is arbitrary, so
-this also covers countable direct sums in a category of modules in any universe.
+When coproducts indexed by $`\iota` are exact, for instance for direct sums of modules, a coproduct
+of objects of projective dimension at most $`n` has projective dimension at most $`n`
+({forward}`CategoryTheory.hasProjectiveDimensionLT_of_isColimit_cofan`). The index type is
+arbitrary, so this also covers countable direct sums in a category of modules in any universe.
 
 ## References
 
-* C. Weibel, *An Introduction to Homological Algebra*, Section 4.2 (hereditary rings).
+* C. Weibel, _An Introduction to Homological Algebra_, Section 4.2 (hereditary rings).
 -/
 
 public section
@@ -63,9 +70,9 @@ namespace CategoryTheory
 
 variable {C : Type*} [Category* C] [Abelian C]
 
-/-- The projective dimension of `Y` is at most that of `X` exactly when every bound on the
-projective dimension of `X` is also a bound for `Y`. The objects may lie in different abelian
-categories. -/
+/-- The projective dimension of {lean}`Y` is at most that of {lean}`X` exactly when every bound on
+the projective dimension of {lean}`X` is also a bound for {lean}`Y`. The objects may lie in
+different abelian categories. -/
 theorem projectiveDimension_le_projectiveDimension_iff {D : Type*} [Category* D] [Abelian D]
     {X : C} {Y : D} :
     projectiveDimension Y ≤ projectiveDimension X ↔
@@ -113,9 +120,9 @@ theorem Functor.projectiveDimension_obj {D : Type*} [Category* D] [Abelian D]
     (projectiveDimension_le_projectiveDimension_iff.2 fun n ↦
       (F.hasProjectiveDimensionLT_obj_iff X n).1)
 
-/-- If `g : X ⟶ Y` has projective kernel and projective target, and its cokernel has projective
-dimension at most one (for instance in an abelian category of projective dimension at most one),
-then `X` is projective. -/
+/-- If $`g : X \longrightarrow Y` has projective kernel and projective target, and its cokernel has
+projective dimension at most one (for instance in an abelian category of projective dimension at
+most one), then {lean}`X` is projective. -/
 theorem _root_.Quiver.Hom.projective_of_projective_kernel_of_hasProjectiveDimensionLE_one
     {X Y : C} (g : X ⟶ Y) [Projective (kernel g)] [Projective Y]
     [HasProjectiveDimensionLE (cokernel g) 1] : Projective X := by
@@ -137,10 +144,11 @@ theorem projective_of_mono_of_hasProjectiveDimensionLE_one {X Y : C} (f : X ⟶ 
   have : Projective (kernel f) := (isZero_kernel_of_mono f).projective
   f.projective_of_projective_kernel_of_hasProjectiveDimensionLE_one
 
-/-- **Dimension shifting along a morphism of projectives.** For a morphism `f : P ⟶ Q` of
-projective objects, the exact sequence `0 ⟶ ker f ⟶ P ⟶ Q ⟶ coker f ⟶ 0` lowers the projective
-dimension of `coker f` by two: it is less than `n + 3` exactly when that of `ker f` is less than
-`n + 1`. -/
+/-- *Dimension shifting along a morphism of projectives.* For a morphism $`f : P \longrightarrow Q`
+of projective objects, the exact sequence
+$`0 \longrightarrow \ker f \longrightarrow P \longrightarrow Q \longrightarrow \operatorname{coker}(f) \longrightarrow 0`
+lowers the projective dimension of $`\operatorname{coker}(f)` by two: it is less than $`n + 3`
+exactly when that of $`\ker f` is less than $`n + 1`. -/
 theorem hasProjectiveDimensionLT_cokernel_iff_kernel {P Q : C} (f : P ⟶ Q) [Projective P]
     [Projective Q] (n : ℕ) :
     HasProjectiveDimensionLT (cokernel f) (n + 3) ↔
@@ -156,10 +164,11 @@ theorem hasProjectiveDimensionLT_cokernel_iff_kernel {P Q : C} (f : P ⟶ Q) [Pr
   exact (h₂.hasProjectiveDimensionLT_X₃_iff (n + 1) ‹_›).trans
     (h₁.hasProjectiveDimensionLT_X₃_iff n ‹_›)
 
-/-- **A square-zero endomorphism with periodic resolution.** Let `e : P ⟶ P` be a nonzero
-endomorphism of a projective object with `e ≫ e = 0`, exact in the middle of `P ⟶ P ⟶ P`, and
-suppose that the only idempotents of `End P` are `0` and `1` (e.g. `End P` is local). Then
-`coker e` has infinite projective dimension. -/
+/-- *A square-zero endomorphism with periodic resolution.* Let $`e : P \longrightarrow P` be a
+nonzero endomorphism of a projective object with $`e \gg e = 0`, exact in the middle of
+$`P \longrightarrow P \longrightarrow P`, and suppose that the only idempotents of {lean}`End P` are
+$`0` and $`1` (e.g. {lean}`End P` is local). Then $`\operatorname{coker}(e)` has infinite projective
+dimension. -/
 theorem not_hasProjectiveDimensionLT_cokernel_of_exact {P : C} [Projective P]
     (hP : ∀ q : End P, IsIdempotentElem q → q = 0 ∨ q = 1) {e : P ⟶ P} (he : e ≠ 0)
     (hee : e ≫ e = 0) (hS : (ShortComplex.mk e e hee).Exact) (n : ℕ) :
@@ -213,12 +222,15 @@ theorem not_hasProjectiveDimensionLT_cokernel_of_exact {P : C} [Projective P]
 variable (C) [EnoughProjectives C]
 
 variable {C} in
-/-- The short complex `ker π ⟶ P ⟶ X` of the chosen projective presentation `π : P ⟶ X`. -/
+/-- The short complex $`\ker \pi \longrightarrow P \longrightarrow X` of the chosen projective
+presentation $`\pi : P \longrightarrow X`. -/
 noncomputable abbrev Projective.kernelShortComplex (X : C) : ShortComplex C :=
   ShortComplex.mk (kernel.ι (Projective.π X)) (Projective.π X) (kernel.condition _)
 
 variable {C} in
-/-- The chosen projective presentation `0 ⟶ ker π ⟶ P ⟶ X ⟶ 0` is short exact. -/
+/-- The chosen projective presentation
+$`0 \longrightarrow \ker \pi \longrightarrow P \longrightarrow X \longrightarrow 0` is short exact.
+-/
 theorem Projective.kernelShortComplex_shortExact (X : C) :
     (Projective.kernelShortComplex X).ShortExact :=
   { exact := ShortComplex.exact_of_f_is_kernel _ (kernelIsKernel _) }
@@ -251,8 +263,8 @@ section Coproducts
 variable {C} {ι : Type*} [HasColimitsOfShape (Discrete ι) C]
   [HasExactColimitsOfShape (Discrete ι) C]
 
-/-- When coproducts indexed by `ι` are exact, the point of a colimit cofan of objects of
-projective dimension `< n` has projective dimension `< n`. -/
+/-- When coproducts indexed by {lean}`ι` are exact, the point of a colimit cofan of objects of
+projective dimension $`< n` has projective dimension $`< n`. -/
 theorem hasProjectiveDimensionLT_of_isColimit_cofan {X : ι → C} {c : Cofan X} (hc : IsColimit c)
     (n : ℕ) (h : ∀ i, HasProjectiveDimensionLT (X i) n) : HasProjectiveDimensionLT c.pt n := by
   induction n generalizing X c with
@@ -282,8 +294,8 @@ theorem hasProjectiveDimensionLT_of_isColimit_cofan {X : ι → C} {c : Cofan X}
         (hasProjectiveDimensionLT_of_ge (colimit T.X₂) 1 _ (by lia))
     exact hasProjectiveDimensionLT_of_iso (colimit.isoColimitCocone ⟨c, hc⟩) _
 
-/-- When coproducts indexed by `ι` are exact, a coproduct of objects of projective dimension
-`< n` has projective dimension `< n`. -/
+/-- When coproducts indexed by {lean}`ι` are exact, a coproduct of objects of projective dimension
+$`< n` has projective dimension $`< n`. -/
 instance (X : ι → C) (n : ℕ) [∀ i, HasProjectiveDimensionLT (X i) n] :
     HasProjectiveDimensionLT (∐ X) n :=
   hasProjectiveDimensionLT_of_isColimit_cofan (coproductIsCoproduct X) n inferInstance

@@ -7,18 +7,24 @@ module
 
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 
+set_option doc.verso true
+
 /-!
 # Slices as costructured arrows along a fully faithful functor
 
-For a fully faithful functor `F : C ⥤ D` and an object `X` of `C`, the slice category `Over X` is
-equivalent to the category `CostructuredArrow F (F.obj X)` of costructured arrows from `F` to
-`F.obj X`, via `f ↦ F.map f`. It is the composite of Mathlib's `CostructuredArrow.post` and
-`CostructuredArrow.pre`, both equivalences when `F` is fully faithful.
+For a fully faithful functor $`F \colon C \to D` and an object $`X` of $`C`, the slice category
+{name (full := CategoryTheory.Over)}`Over` $`X` is equivalent to the category
+$`\operatorname{CostructuredArrow}(F, F(X))` of costructured arrows from $`F` to $`F(X)`, via
+$`f \mapsto F(f)`. It is the composite of Mathlib's
+{name (full := CategoryTheory.CostructuredArrow.post)}`CostructuredArrow.post` and
+{name (full := CategoryTheory.CostructuredArrow.pre)}`CostructuredArrow.pre`, both equivalences when
+$`F` is fully faithful.
 
 ## Main definitions
 
-* `CategoryTheory.Functor.FullyFaithful.overEquivCostructuredArrow hF X`: for a fully faithful
-  functor `F`, the equivalence between `Over X` and `CostructuredArrow F (F.obj X)`.
+* {forward}`CategoryTheory.Functor.FullyFaithful.overEquivCostructuredArrow` applied to $`hF` and
+  $`X`: for a fully faithful functor $`F`, the equivalence between
+  {name (full := CategoryTheory.Over)}`Over` $`X` and $`\operatorname{CostructuredArrow}(F, F(X))`.
 -/
 
 public section
@@ -29,8 +35,9 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C]
 
-/-- For a fully faithful functor `F : C ⥤ D`, the slice category `Over X` is equivalent to the
-category of costructured arrows from `F` to `F.obj X`, sending `f : Y ⟶ X` to `F.map f`. -/
+/-- For a fully faithful functor {lean}`F : C ⥤ D`, the slice category {lean}`Over X` is equivalent
+to the category of costructured arrows from {lean}`F` to {lean}`F.obj X`, sending
+$`f : Y \longrightarrow X` to {lean}`F.map` of $`f`. -/
 @[expose]
 noncomputable def Functor.FullyFaithful.overEquivCostructuredArrow {D : Type*} [Category D]
     {F : C ⥤ D} (hF : F.FullyFaithful) (X : C) :

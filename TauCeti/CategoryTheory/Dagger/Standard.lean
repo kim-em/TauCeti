@@ -10,23 +10,25 @@ public import TauCeti.CategoryTheory.Monoidal.Rigid.Mate
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Rescale
 import TauCeti.CategoryTheory.Linear.Endomorphism
 
+set_option doc.verso true
+
 /-!
 # Standard solutions of the conjugate equations in dagger categories
 
-For an exact pairing of objects `X` and `Y`, the two conjugate cups are its coevaluation
+For an exact pairing of objects $`X` and $`Y`, the two conjugate cups are its coevaluation
 and the dagger of its evaluation. The pairing is standard if closing any endomorphism
-of `X` with these two cups gives the same endomorphism of the tensor unit.
+of $`X` with these two cups gives the same endomorphism of the tensor unit.
 
-When `X` has scalar endomorphisms, it suffices to compare the two closures of its identity.
+When $`X` has scalar endomorphisms, it suffices to compare the two closures of its identity.
 
-In a dagger monoidal category, standardness is invariant under unitary transport: if the
-comparison `rightDualIso P Q` between the right duals of two exact pairings `P` and `Q` of `X`
-is unitary and `P` is standard, then so is `Q`.
+In a dagger monoidal category, standardness is invariant under unitary transport: if the comparison
+$`\operatorname{rightDualIso}(P, Q)` between the right duals of two exact pairings $`P` and $`Q` of
+$`X` is unitary and $`P` is standard, then so is $`Q`.
 
 ## References
 
-* R. Longo and J. E. Roberts, *A theory of dimension*, §3.
-* S. Neshveyev and L. Tuset, *Compact Quantum Groups and Their Representation Categories*, §2.2.
+* R. Longo and J. E. Roberts, _A theory of dimension_, §3.
+* S. Neshveyev and L. Tuset, _Compact Quantum Groups and Their Representation Categories_, §2.2.
 -/
 
 public section
@@ -57,9 +59,9 @@ section Transport
 
 variable [DaggerMonoidalCategory C] {Y' : C}
 
-/-- Standardness transports along a unitary comparison of right duals: if `P` is standard and
-the canonical isomorphism `rightDualIso P Q` from the right dual of `P` to that of `Q` is
-unitary, then `Q` is standard. -/
+/-- Standardness transports along a unitary comparison of right duals: if {lean}`P` is standard and
+the canonical isomorphism {lean}`rightDualIso P Q` from the right dual of {lean}`P` to that of
+{lean}`Q` is unitary, then {lean}`Q` is standard. -/
 theorem IsStandard.of_isUnitary_rightDualIso_hom {P : ExactPairing X Y} (hP : P.IsStandard)
     (Q : ExactPairing X Y') (hT : IsUnitary (rightDualIso P Q).hom) : Q.IsStandard := by
   -- The evaluation of `Q` is that of `P` after the dagger of the comparison.

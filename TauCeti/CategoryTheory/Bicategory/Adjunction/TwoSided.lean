@@ -8,11 +8,13 @@ module
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.Precomp
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.Postcomp.Basic
 
+set_option doc.verso true
+
 /-!
 # Two-sided adjunctions on hom-categories
 
-Given adjunctions `f ⊣ g` and `h ⊣ k` in a bicategory, the functor sending `m` to
-`(g ≫ m) ≫ h` is left adjoint to the functor sending `n` to `(f ≫ n) ≫ k`.
+Given adjunctions $`f \dashv g` and $`h \dashv k` in a bicategory, the functor sending $`m` to
+$`(g \gg m) \gg h` is left adjoint to the functor sending $`n` to $`(f \gg n) \gg k`.
 These are the two-sided extension and restriction formulas for loose arrows in an equipment.
 Both composites are left associated; the associator identifies the right adjoint of the
 composite of the precomposition and postcomposition adjunctions with this restriction functor.
@@ -22,8 +24,8 @@ explicitly in terms of the original units, counits, and bicategorical coherence 
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of
-  Categories **20** (2008), no. 18, 650–738, §5.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of
+  Categories *20* (2008), no. 18, 650–738, §5.
 -/
 
 public section
@@ -37,7 +39,8 @@ open Bicategory
 variable {B : Type u} [Bicategory.{w, v} B] {a b c d : B}
   {f : a ⟶ c} {g : c ⟶ a} {h : b ⟶ d} {k : d ⟶ b}
 
-/-- Two adjunctions induce the adjunction `(g ≫ −) ≫ h ⊣ (f ≫ −) ≫ k` on hom-categories. -/
+/-- Two adjunctions induce the adjunction $`(g \gg -) \gg h \dashv (f \gg -) \gg k` on
+hom-categories. -/
 def twoSided (adj₁ : f ⊣ g) (adj₂ : h ⊣ k) :
     CategoryTheory.Adjunction
       (Bicategory.precomp b g ⋙ Bicategory.postcomp c h)

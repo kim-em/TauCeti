@@ -9,17 +9,21 @@ public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Boundary
 public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Vertical.Bicategory
 public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Vertical.Right
 public import TauCeti.CategoryTheory.Bicategory.Path.Bracketing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rebracketing vertical boundaries of adjunction squares
 
-A formal composite in the free bicategory on `Bicategory.Adj B` evaluates to a
-specified adjunction, retaining its unit and counit. Two formal composites with
-the same normalized path give a canonical vertical globular isomorphism between
-their singleton boundaries in both `leftAdjointDoubleCategory` and
-`rightAdjointDoubleCategory`. This includes arbitrary reassociations and insertion
-or deletion of formal identities of the free bicategory; an identity adjunction used
-as a generator is not deleted.
+A formal composite in the free bicategory on
+{name (full := CategoryTheory.Bicategory.Adj)}`Bicategory.Adj` of $`B` evaluates to a specified
+adjunction, retaining its unit and counit. Two formal composites with the same normalized path give
+a canonical vertical globular isomorphism between their singleton boundaries in both
+{forward_lean (ns := TauCeti.Bicategory.rightAdjointDoubleCategory)}`leftAdjointDoubleCategory` and
+{forward_lean (ns := TauCeti.Bicategory.rightAdjointDoubleCategory)}`rightAdjointDoubleCategory`.
+This includes arbitrary reassociations and insertion or deletion of formal identities of the free
+bicategory; an identity adjunction used as a generator is not deleted.
 
 Vertical globular cells run in the reverse direction to conjugate pairs of
 adjunctions. Consequently the comparison evaluates to the opposite of the
@@ -31,14 +35,15 @@ ambient bicategory is assumed.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied
-  Categorical Structures **34** (2026), article 26; Example 3.10.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied
+  Categorical Structures *34* (2026), article 26; Example 3.10.
 
-The construction reuses Mathlib's bicategory of specified adjunctions (Joël Riou),
-its free-bicategory coherence, and Tau Ceti's `Prefunctor.rebracketIso` and fully
-faithful vertical evaluation. The construction and mate formulas follow the
-horizontal model `rebracketHorizontalIso` in
-`TauCeti.CategoryTheory.DoubleCategory.Adjunction.Coherence`.
+The construction reuses Mathlib's bicategory of specified adjunctions (Joël Riou), its
+free-bicategory coherence, and Tau Ceti's
+{name (full := CategoryTheory.Prefunctor.rebracketIso)}`Prefunctor.rebracketIso` and fully faithful
+vertical evaluation. The construction and mate formulas follow the horizontal model
+{name (scope := "TauCeti.CategoryTheory.DoubleCategory.Adjunction.Coherence")}`TauCeti.Bicategory.rebracketHorizontalIso`
+in {module -checked}`TauCeti.CategoryTheory.DoubleCategory.Adjunction.Coherence`.
 -/
 
 public section
@@ -55,7 +60,7 @@ variable {B : Type u} [CategoryTheory.Bicategory.{w, v} B]
   {a b : FreeBicategory (Adj B)} {f g k : a ⟶ b}
 
 /-- The vertical comparison between two bracketings of specified adjunctions.
-Its evaluation is the opposite inverse of the canonical comparison in `Adj B`. -/
+Its evaluation is the opposite inverse of the canonical comparison in {lean}`Adj B`. -/
 def rebracketVerticalIso
     (h : FreeBicategory.normalizeAux Path.nil f = FreeBicategory.normalizeAux Path.nil g) :
     (leftAdjointDoubleCategory B).VerticalIso
@@ -277,7 +282,7 @@ theorem rebracketVerticalIso_comp_id (f : a ⟶ b) :
     (Opposite.op (FreeBicategory.liftHom (Prefunctor.id (Adj B)) f))
   exact eq_of_heq hi
 
-/-- Evaluating a change of left adjunction path along `rebracketVerticalIso` postcomposes by
+/-- Evaluating a change of left adjunction path along {name}`rebracketVerticalIso` postcomposes by
 the forward left component of the adjunction comparison whiskered on the bottom path. -/
 theorem cellEquiv_changeLeft_rebracketVerticalIso {c d : B}
     (h : FreeBicategory.normalizeAux Path.nil f = FreeBicategory.normalizeAux Path.nil g)
@@ -298,7 +303,7 @@ theorem cellEquiv_changeLeft_rebracketVerticalIso {c d : B}
   (cellEquiv_changeLeft _ _).trans
     (congrArg (fun σ ↦ _ ≫ σ ▷ q.eval) (verticalCellEquiv_rebracketVerticalIso_inv_cell h))
 
-/-- Evaluating a change of right adjunction path along `rebracketVerticalIso` precomposes by
+/-- Evaluating a change of right adjunction path along {name}`rebracketVerticalIso` precomposes by
 the inverse left component of the adjunction comparison whiskered on the top path. -/
 theorem cellEquiv_changeRight_rebracketVerticalIso {c d : B}
     (h : FreeBicategory.normalizeAux Path.nil f = FreeBicategory.normalizeAux Path.nil g)
@@ -397,8 +402,8 @@ section VerticalRebracketing
 variable {a b : FreeBicategory (Adj B)} {f g k : a ⟶ b}
 
 /-- The vertical comparison between two bracketings of specified adjunctions in
-`rightAdjointDoubleCategory B`. Its evaluation is the opposite inverse of the canonical
-comparison in `Adj B`. -/
+{lean}`rightAdjointDoubleCategory B`. Its evaluation is the opposite inverse of the canonical
+comparison in {lean}`Adj B`. -/
 def rebracketVerticalIso
     (h : FreeBicategory.normalizeAux Path.nil f = FreeBicategory.normalizeAux Path.nil g) :
     (rightAdjointDoubleCategory B).VerticalIso
@@ -433,7 +438,7 @@ theorem mates_inv_verticalGlobularFunctor_mapIso_rebracketVerticalIso
       leftAdjointDoubleCategory.rebracketVerticalIso h :=
   mates_inv_verticalGlobularFunctor_mapIso_hom _
 
-/-- Right-adjoint vertical evaluation of `rebracketVerticalIso` recovers the full opposite
+/-- Right-adjoint vertical evaluation of {name}`rebracketVerticalIso` recovers the full opposite
 inverse conjugate comparison of specified adjunctions. -/
 @[simp]
 theorem verticalEvaluation_rebracketVerticalIso
@@ -463,7 +468,7 @@ private theorem verticalCellEquiv_rebracketVerticalIso_hom_cell
     (congrArg (fun i ↦ i.hom.unop.τr) (verticalEvaluation_rebracketVerticalIso h))
 
 /-- Using the same formal bracketing at both ends gives the identity vertical globular
-isomorphism in `R(B)`. -/
+isomorphism in $`R(B)`. -/
 @[simp]
 theorem rebracketVerticalIso_refl (f : a ⟶ b) :
     rebracketVerticalIso (B := B) (f := f) rfl = Iso.refl _ := by
@@ -482,7 +487,7 @@ theorem rebracketVerticalIso_symm
     (leftAdjointDoubleCategory.rebracketVerticalIso_symm h)
   exact hs.trans (Functor.mapIso_symm _ _)
 
-/-- Consecutive changes of vertical bracketing in `R(B)` compose to the canonical
+/-- Consecutive changes of vertical bracketing in $`R(B)` compose to the canonical
 comparison. -/
 @[simp]
 theorem rebracketVerticalIso_trans
@@ -494,7 +499,7 @@ theorem rebracketVerticalIso_trans
     (leftAdjointDoubleCategory.rebracketVerticalIso_trans h h')
   exact (Functor.mapIso_trans _ _ _).symm.trans ht
 
-/-- Rebracketing adjacent formal vertical composites in `R(B)` is the vertical paste of
+/-- Rebracketing adjacent formal vertical composites in $`R(B)` is the vertical paste of
 their comparisons, conjugated by the binary vertical representation isomorphisms. -/
 theorem rebracketVerticalIso_comp {c : FreeBicategory (Adj B)}
     {f f' : a ⟶ b} {g g' : b ⟶ c}
@@ -602,7 +607,7 @@ theorem rebracketVerticalIso_comp_id (f : a ⟶ b) :
   exact eq_of_heq ((verticalGeneratorInclusion B).map₂_rightUnitor_hom_heq
     (Opposite.op (FreeBicategory.liftHom (Prefunctor.id (Adj B)) f)))
 
-/-- Changing the left adjunction path of a right-adjoint square along `rebracketVerticalIso`
+/-- Changing the left adjunction path of a right-adjoint square along {name}`rebracketVerticalIso`
 precomposes by the forward right component whiskered on the top path. -/
 theorem changeLeft_rebracketVerticalIso {c d : B}
     (h : FreeBicategory.normalizeAux Path.nil f = FreeBicategory.normalizeAux Path.nil g)
@@ -617,7 +622,7 @@ theorem changeLeft_rebracketVerticalIso {c d : B}
   (changeLeft_eq _ _).trans
     (congrArg (fun σ ↦ σ ▷ p.eval ≫ β) (verticalCellEquiv_rebracketVerticalIso_inv_cell h))
 
-/-- Changing the right adjunction path of a right-adjoint square along `rebracketVerticalIso`
+/-- Changing the right adjunction path of a right-adjoint square along {name}`rebracketVerticalIso`
 postcomposes by the inverse right component whiskered on the bottom path. -/
 theorem changeRight_rebracketVerticalIso {c d : B}
     (h : FreeBicategory.normalizeAux Path.nil f = FreeBicategory.normalizeAux Path.nil g)
@@ -633,7 +638,7 @@ theorem changeRight_rebracketVerticalIso {c d : B}
     (congrArg (fun σ ↦ β ≫ q.eval ◁ σ) (verticalCellEquiv_rebracketVerticalIso_hom_cell h))
 
 /-- Taking the inverse mate after changing the left adjunction path of a right-adjoint square
-along `rebracketVerticalIso` postcomposes by the forward left component. -/
+along {name}`rebracketVerticalIso` postcomposes by the forward left component. -/
 theorem cellEquiv_mates_inv_map_changeLeft_rebracketVerticalIso {c d : B}
     (h : FreeBicategory.normalizeAux Path.nil f = FreeBicategory.normalizeAux Path.nil g)
     {p : Path ((Prefunctor.id (Adj B)).obj a).obj c}
@@ -657,7 +662,7 @@ theorem cellEquiv_mates_inv_map_changeLeft_rebracketVerticalIso {c d : B}
       (congrArg (fun i ↦ i.inv.unop.τl) (verticalEvaluation_rebracketVerticalIso h)))
 
 /-- Taking the inverse mate after changing the right adjunction path of a right-adjoint square
-along `rebracketVerticalIso` precomposes by the inverse left component. -/
+along {name}`rebracketVerticalIso` precomposes by the inverse left component. -/
 theorem cellEquiv_mates_inv_map_changeRight_rebracketVerticalIso {c d : B}
     (h : FreeBicategory.normalizeAux Path.nil f = FreeBicategory.normalizeAux Path.nil g)
     {p : Path c ((Prefunctor.id (Adj B)).obj a).obj}

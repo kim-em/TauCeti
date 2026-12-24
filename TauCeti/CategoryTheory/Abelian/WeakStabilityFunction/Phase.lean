@@ -9,25 +9,28 @@ public import TauCeti.CategoryTheory.Abelian.WeakStabilityFunction.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.TanHomeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The phase of a slope
 
-Slopes and phases correspond by `φ(μ) = 1/2 + arctan(μ)/π`, with `φ(+∞) = 1`
-(`WithTop.phaseOfSlope`; Piyaratne–Toda, §2.1). This is a strictly
-monotone map from `WithTop ℝ` into `(0, 1]`, and on the semi-closed upper half-plane it takes the
-slope of `z` to `arg z / π`.
+Slopes and phases correspond by $`\varphi(\mu) = 1/2 + \operatorname{arctan}(\mu)/\pi`, with
+$`\varphi(+\infty) = 1` ({forward}`WithTop.phaseOfSlope`; Piyaratne–Toda, §2.1). This is a strictly
+monotone map from {lean}`WithTop ℝ` into $`(0, 1]`, and on the semi-closed upper half-plane it takes
+the slope of $`z` to $`\arg z / \pi`.
 
 ## Main definitions
 
-* `WithTop.phaseOfSlope`: the phase `φ(μ)` of a slope `μ`.
+* {forward}`WithTop.phaseOfSlope`: the phase $`\varphi(\mu)` of a slope $`\mu`.
 
 ## Main results
 
-* `WithTop.phaseOfSlope_mem_Ioc`: `φ` takes values in `(0, 1]`.
-* `WithTop.phaseOfSlope_strictMono`: `φ` is strictly monotone.
-* `WithTop.phaseOfSlope_chargeSlope`: for `z` in the semi-closed
-  upper half-plane, `φ(μ(z)) = arg z / π`.
+* {forward}`WithTop.phaseOfSlope_mem_Ioc`: $`\varphi` takes values in $`(0, 1]`.
+* {forward}`WithTop.phaseOfSlope_strictMono`: $`\varphi` is strictly monotone.
+* {forward}`WithTop.phaseOfSlope_chargeSlope`: for $`z` in the semi-closed
+  upper half-plane, $`\varphi(\mu(z)) = \arg z / \pi`.
 
 ## References
 
@@ -39,33 +42,34 @@ public section
 
 namespace WithTop
 
-/-- The phase of a slope `μ`: `φ(μ) = 1/2 + arctan(μ)/π` for finite `μ`, and `φ(⊤) = 1`
-(Piyaratne–Toda, §2.1). A finite slope has phase in `(0, 1)` and is recovered as `μ = −cot(πφ)`; the
-slope `⊤` is the one of phase `1`, where `cot(πφ)` is undefined. -/
+/-- The phase of a slope {lean}`μ`: $`\varphi(\mu) = 1/2 + \operatorname{arctan}(\mu)/\pi` for
+finite {lean}`μ`, and $`\varphi(\top) = 1` (Piyaratne–Toda, §2.1). A finite slope has phase in
+$`(0, 1)` and is recovered as $`\mu = -\cot(\pi\varphi)`; the slope {lean}`(⊤ : WithTop ℝ)` is the
+one of phase $`1`, where $`\cot(\pi\varphi)` is undefined. -/
 noncomputable def phaseOfSlope (μ : WithTop ℝ) : ℝ :=
   WithTop.recTopCoe 1 (fun μ : ℝ ↦ 1 / 2 + Real.arctan μ / Real.pi) μ
 
-/-- The phase of a slope, by cases on `⊤` and finite slopes. -/
+/-- The phase of a slope, by cases on {lean}`(⊤ : WithTop ℝ)` and finite slopes. -/
 lemma phaseOfSlope_def (μ : WithTop ℝ) :
     phaseOfSlope μ = WithTop.recTopCoe 1 (fun μ : ℝ ↦ 1 / 2 + Real.arctan μ / Real.pi) μ :=
   (rfl)
 
-/-- The phase of the slope `⊤` is `1`. -/
+/-- The phase of the slope {lean}`(⊤ : WithTop ℝ)` is $`1`. -/
 @[simp]
 lemma phaseOfSlope_top : phaseOfSlope ⊤ = 1 :=
   (rfl)
 
-/-- The phase of a finite slope `μ` is `1/2 + arctan(μ)/π`. -/
+/-- The phase of a finite slope {lean}`μ` is $`1/2 + \operatorname{arctan}(\mu)/\pi`. -/
 @[simp]
 lemma phaseOfSlope_coe (μ : ℝ) : phaseOfSlope μ = 1 / 2 + Real.arctan μ / Real.pi :=
   (rfl)
 
-/-- The phase of a finite slope lies in `(0, 1)`. -/
+/-- The phase of a finite slope lies in $`(0, 1)`. -/
 theorem phaseOfSlope_coe_mem_Ioo (μ : ℝ) : phaseOfSlope μ ∈ Set.Ioo (0 : ℝ) 1 := by
   have h := (TauCeti.iooZeroOneHomeomorphReal.symm μ).property
   rwa [TauCeti.coe_iooZeroOneHomeomorphReal_symm, add_comm, ← one_div, ← phaseOfSlope_coe] at h
 
-/-- The phase of a slope lies in `(0, 1]`. -/
+/-- The phase of a slope lies in $`(0, 1]`. -/
 theorem phaseOfSlope_mem_Ioc (μ : WithTop ℝ) : phaseOfSlope μ ∈ Set.Ioc (0 : ℝ) 1 := by
   induction μ with
   | top => simp
@@ -86,8 +90,8 @@ theorem phaseOfSlope_strictMono : StrictMono phaseOfSlope := by
         div_lt_div_iff_of_pos_right Real.pi_pos]
       exact Real.arctan_strictMono (WithTop.coe_lt_coe.1 hab)
 
-/-- **Slopes and phases** (Piyaratne–Toda, §2.1): for `z` in the semi-closed upper half-plane
-(`0 < arg z`), the phase of the slope of `z` is `arg z / π`. -/
+/-- *Slopes and phases* (Piyaratne–Toda, §2.1): for {lean}`z` in the semi-closed upper half-plane
+($`0 < \arg z`), the phase of the slope of {lean}`z` is $`\arg z / \pi`. -/
 theorem phaseOfSlope_chargeSlope {z : ℂ} (hz : 0 < z.arg) :
     z.chargeSlope.phaseOfSlope = z.arg / Real.pi := by
   rcases lt_or_ge 0 z.im with h | h

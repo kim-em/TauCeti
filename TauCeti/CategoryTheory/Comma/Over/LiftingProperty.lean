@@ -9,16 +9,20 @@ public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import Mathlib.CategoryTheory.MorphismProperty.LiftingProperty
 public import TauCeti.CategoryTheory.Comma.Over
 import Mathlib.CategoryTheory.LiftingProperties.Adjunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting properties and base change
 
-Let `y : Y ⟶ B` be a morphism such that the functor `P ↦ P ×_B Y` from objects over `B` to objects
-has a right adjoint. If every base change along a pullback of `y` of a morphism of `I` has the left
-lifting property against `R`, then so does the base change along `y` of every morphism of the
-saturation `I.rlp.llp` with target `B`
-(`CategoryTheory.MorphismProperty.llp_of_isPullback`). This reduces the stability of a saturated
-class under such base changes to its generators.
+Let $`y : Y \longrightarrow B` be a morphism such that the functor $`P \mapsto P \times_B Y` from
+objects over $`B` to objects has a right adjoint. If every base change along a pullback of $`y` of a
+morphism of $`I` has the left lifting property against $`R`, then so does the base change along $`y`
+of every morphism of the saturation {name}`CategoryTheory.MorphismProperty.llp` of
+{name}`CategoryTheory.MorphismProperty.rlp` of $`I` with target $`B`
+({forward}`CategoryTheory.MorphismProperty.llp_of_isPullback`). This reduces the stability of a
+saturated class under such base changes to its generators.
 -/
 
 public section
@@ -31,10 +35,11 @@ open Limits
 
 variable {C : Type u} [Category.{v} C] [HasPullbacks C] {A B X Y : C} {I R : MorphismProperty C}
 
-/-- Let `y : Y ⟶ B` be a morphism along which the pullback functor `P ↦ P ×_B Y` is a left
-adjoint. If the pullback of every morphism `j : P ⟶ Q` of `I` along every base change `Q' ⟶ Q` of
-`y` has the left lifting property against `R`, then so does the pullback along `y` of every
-morphism `i : A ⟶ B` of `I.rlp.llp`. -/
+/-- Let $`y : Y \longrightarrow B` be a morphism along which the pullback functor
+$`P \mapsto P \times_B Y` is a left adjoint. If the pullback of every morphism
+$`j : P \longrightarrow Q` of {lean}`I` along every base change $`Q' \longrightarrow Q` of {lean}`y`
+has the left lifting property against {lean}`R`, then so does the pullback along {lean}`y` of every
+morphism $`i : A \longrightarrow B` of {lean}`I.rlp.llp`. -/
 theorem llp_of_isPullback {i : A ⟶ B} {i' : X ⟶ Y} {t : X ⟶ A} {y : Y ⟶ B}
     [(Over.pullback y ⋙ Over.forget Y).IsLeftAdjoint]
     (hI : ∀ ⦃P Q P' Q' : C⦄ (j : P ⟶ Q) (j' : P' ⟶ Q') (p : P' ⟶ P) (q : Q' ⟶ Q) (z : Q' ⟶ Y)

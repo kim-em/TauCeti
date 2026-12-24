@@ -10,18 +10,24 @@ public import Mathlib.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 public import Mathlib.CategoryTheory.Bicategory.Strict.Pseudofunctor
 public import TauCeti.CategoryTheory.Center.Basic
 import TauCeti.CategoryTheory.Iso.HEq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Components of the comparison isomorphisms of `Cat`-valued pseudofunctors
+# Components of the comparison isomorphisms of
+{forward_lean (ns := CategoryTheory.Pseudofunctor)}`Cat`-valued pseudofunctors
 
-For a pseudofunctor `F` into `Cat`, the flexible composition comparison `F.mapComp' f g fg h`
-depends on the chosen `1`-morphism `fg` equal to `f ≫ g`. This file records, on objects, how it
-changes when `fg` is replaced by an equal `1`-morphism, and the right unit law for an arbitrary
-`fg` equal to `f ≫ 𝟙 _` when the source bicategory is strict. These are the forms in which the
-comparisons appear when `fg` is computed rather than written as a composite, as for the
-transition maps of a discrete pseudofunctor. Conjugating by the composition comparison also
-transports a formula identifying an endomorphism with a component of a central element
-(`CatCenter`) from `F.map fg` to the iterated image under `F.map f` and `F.map g`.
+For a pseudofunctor $`F` into {forward_lean (ns := CategoryTheory.Pseudofunctor)}`Cat`, the flexible
+composition comparison {name}`CategoryTheory.Pseudofunctor.mapComp'` of $`F` at $`f`, $`g`, $`fg`
+and $`h` depends on the chosen $`1`-morphism $`fg` equal to $`f \gg g`. This file records, on
+objects, how it changes when $`fg` is replaced by an equal $`1`-morphism, and the right unit law for
+an arbitrary $`fg` equal to $`f \gg \mathbb{1}_{-}` when the source bicategory is strict. These are
+the forms in which the comparisons appear when $`fg` is computed rather than written as a composite,
+as for the transition maps of a discrete pseudofunctor. Conjugating by the composition comparison
+also transports a formula identifying an endomorphism with a component of a central element
+({forward_lean (ns := CategoryTheory.Pseudofunctor)}`CatCenter`) from $`F(fg)` to the iterated image
+under $`F(f)` and $`F(g)`.
 
 For strict pseudofunctors, evaluating right whiskering agrees with applying the
 interpreted functor to the cell component, and evaluating left whiskering agrees with the
@@ -29,14 +35,15 @@ cell component at the image of the point, up to boundary equalities.
 
 ## Main results
 
-* `CategoryTheory.Pseudofunctor.mapComp'_hom_toNatTrans_app_of_eq`: replacing `fg` by an equal
-  `1`-morphism composes the component with an `eqToHom`.
-* `CategoryTheory.Pseudofunctor.mapComp'_comp_id_hom_app_mapId_hom_app`: the right unit law at an
-  arbitrary `fg` equal to `f ≫ 𝟙 _`.
-* `CategoryTheory.Pseudofunctor.map_map_eq_catCenter_app`: if `F.map fg` sends an endomorphism to
-  the component of a central element, so does `F.map f` followed by `F.map g`.
-* `CategoryTheory.PrelaxFunctor.map₂_inv_toNatTrans_heq`: heterogeneous equality transport for
-  the inverse of a `2`-isomorphism under a `Cat`-valued prelax functor.
+* {forward}`CategoryTheory.Pseudofunctor.mapComp'_hom_toNatTrans_app_of_eq`: replacing $`fg` by an
+  equal $`1`-morphism composes the component with an {name}`CategoryTheory.eqToHom`.
+* {forward}`CategoryTheory.Pseudofunctor.mapComp'_comp_id_hom_app_mapId_hom_app`: the right unit law
+  at an arbitrary $`fg` equal to $`f \gg \mathbb{1}_{-}`.
+* {forward}`CategoryTheory.Pseudofunctor.map_map_eq_catCenter_app`: if $`F(fg)` sends an
+  endomorphism to the component of a central element, so does $`F(f)` followed by $`F(g)`.
+* {forward}`CategoryTheory.PrelaxFunctor.map₂_inv_toNatTrans_heq`: heterogeneous equality transport
+  for the inverse of a $`2`-isomorphism under a
+  {forward_lean (ns := CategoryTheory.Pseudofunctor)}`Cat`-valued prelax functor.
 -/
 
 public section
@@ -49,8 +56,8 @@ open Bicategory
 
 variable {B : Type u} [Bicategory.{w, v} B] (F : B ⥤ᵖ Cat.{v', u'})
 
-/-- Replacing the `1`-morphism `fg` in `F.mapComp' f g fg h` by an equal `1`-morphism `fg'`
-composes the component of the comparison with an `eqToHom`. -/
+/-- Replacing the $`1`-morphism {lean}`fg` in {lean}`F.mapComp' f g fg h` by an equal $`1`-morphism
+{lean}`fg'` composes the component of the comparison with an {name}`eqToHom`. -/
 lemma mapComp'_hom_toNatTrans_app_of_eq {b₀ b₁ b₂ : B} (f : b₀ ⟶ b₁) (g : b₁ ⟶ b₂)
     (fg fg' : b₀ ⟶ b₂) (h : f ≫ g = fg) (hfg : fg = fg') (x : F.obj b₀) :
     (F.mapComp' f g fg h).hom.toNatTrans.app x =
@@ -58,8 +65,8 @@ lemma mapComp'_hom_toNatTrans_app_of_eq {b₀ b₁ b₂ : B} (f : b₀ ⟶ b₁)
   subst hfg
   simp
 
-/-- The right unit law of a pseudofunctor out of a strict bicategory into `Cat`, on objects, at
-an arbitrary `1`-morphism `fg` equal to `f ≫ 𝟙 _`. -/
+/-- The right unit law of a pseudofunctor out of a strict bicategory into {name}`Cat`, on objects,
+at an arbitrary $`1`-morphism {lean}`fg` equal to {lean}`f ≫ 𝟙 _`. -/
 lemma mapComp'_comp_id_hom_app_mapId_hom_app [Strict B] {b₀ b₁ : B} (f fg : b₀ ⟶ b₁)
     (h : f ≫ 𝟙 b₁ = fg) (x : F.obj b₀) :
     (F.mapComp' f (𝟙 b₁) fg h).hom.toNatTrans.app x ≫
@@ -68,11 +75,12 @@ lemma mapComp'_comp_id_hom_app_mapId_hom_app [Strict B] {b₀ b₁ : B} (f fg : 
   obtain rfl : fg = f := h.symm.trans (Strict.comp_id f)
   simp [mapComp'_comp_id_hom_app]
 
-/-- **Transport of a central formula along a composite.** If the image of an endomorphism `c` of
-`x` under `F.map fg` is the component of a central element `z` at `(F.map fg) x`, then its
-iterated image under `F.map f` and then `F.map g` is the component of `z` at
-`(F.map g) ((F.map f) x)`, for any `fg` equal to `f ≫ g`. The composition isomorphism of `F` is
-kept; the two image objects are not identified. -/
+/-- *Transport of a central formula along a composite.* If the image of an endomorphism {lean}`c` of
+{lean}`x` under {lean}`F.map fg` is the component of a central element {lean}`z` at
+{lean}`(F.map fg).toFunctor.obj x`, then its iterated image under {lean}`F.map f` and then
+{lean}`F.map g` is the component of {lean}`z` at
+{lean}`(F.map g).toFunctor.obj ((F.map f).toFunctor.obj x)`, for any {lean}`fg` equal to $`f \gg g`.
+The composition isomorphism of {lean}`F` is kept; the two image objects are not identified. -/
 lemma map_map_eq_catCenter_app {b₀ b₁ b₂ : B} (f : b₀ ⟶ b₁) (g : b₁ ⟶ b₂) (fg : b₀ ⟶ b₂)
     (h : f ≫ g = fg) {x : F.obj b₀} (c : x ⟶ x) (z : CatCenter (F.obj b₂))
     (hc : (F.map fg).toFunctor.map c = z.app ((F.map fg).toFunctor.obj x)) :
@@ -123,9 +131,10 @@ open Bicategory
 
 variable {B : Type u} [Bicategory.{w, v} B]
 
-/-- For a `Cat`-valued prelax functor `Φ`, if the image of a `2`-isomorphism's forward morphism
-(identified heterogeneously with `τ`) agrees heterogeneously with `e.hom` across endpoint
-functor equalities, then the image of its inverse agrees heterogeneously with `e.inv`. -/
+/-- For a {name}`Cat`-valued prelax functor {lean}`Φ`, if the image of a $`2`-isomorphism's forward
+morphism (identified heterogeneously with {lean}`τ`) agrees heterogeneously with {lean}`e.hom`
+across endpoint functor equalities, then the image of its inverse agrees heterogeneously with
+{lean}`e.inv`. -/
 theorem map₂_inv_toNatTrans_heq
     (Φ : PrelaxFunctor B Cat.{v', u'})
     {X Y : B} {a b a' b' : X ⟶ Y}

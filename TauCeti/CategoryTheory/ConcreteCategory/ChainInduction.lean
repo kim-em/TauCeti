@@ -11,39 +11,47 @@ public import Mathlib.Order.Preorder.Chain
 
 import TauCeti.CategoryTheory.Thin
 import TauCeti.Order.Zorn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injectivity and surjectivity by downward Zorn induction
 
-Let `π : G ⟶ K` be a natural transformation between functors from a preorder `α` to a concrete
-category, such as `Type u` or `AddCommGrpCat`. Suppose that every nonempty chain `c` of `α` has an
-upper bound `t` at which the functors behave like a filtered colimit along `c`: two elements of a
-stage of `c` with equal images at `t` already have equal images at a later stage of `c` (for `G`
-in the injective half, for `K` in the surjective half), and, in the surjective half, every element
-of `G.obj t` comes from a stage of `c`. Then, by `TauCeti.strong_decreasing_induction_gt`:
+Let $`\pi : G \longrightarrow K` be a natural transformation between functors from a preorder
+$`\alpha` to a concrete category, such as {forward_lean}`Type u` or
+{name (scope := "Mathlib.Algebra.Category.Grp.Basic")}`AddCommGrpCat`. Suppose that every nonempty
+chain $`c` of $`\alpha` has an upper bound $`t` at which the functors behave like a filtered colimit
+along $`c`: two elements of a stage of $`c` with equal images at $`t` already have equal images at a
+later stage of $`c` (for $`G` in the injective half, for $`K` in the surjective half), and, in the
+surjective half, every element of $`G(t)` comes from a stage of $`c`. Then, by
+{name}`TauCeti.strong_decreasing_induction_gt`:
 
-* every `π.app a` is injective, provided that two elements of `G.obj a` with the same image under
-  `π.app a` are equal as soon as their images in `G.obj b` agree for every `b > a`;
-* every `π.app a` is surjective, provided that an element of `K.obj a` lifts along `π.app a` as
-  soon as its image in `K.obj b` lifts along `π.app b` for every `b > a`.
+* every $`\pi_a` is injective, provided that two elements of $`G(a)` with the same image under
+  $`\pi_a` are equal as soon as their images in $`G(b)` agree for every $`b > a`;
+* every $`\pi_a` is surjective, provided that an element of $`K(a)` lifts along $`\pi_a` as
+  soon as its image in $`K(b)` lifts along $`\pi_b` for every $`b > a`.
 
-Injectivity or surjectivity of every `π.app b` with `b > a` alone does not suffice as the step.
+Injectivity or surjectivity of every $`\pi_b` with $`b > a` alone does not suffice as the step.
 
 ## Main results
 
-* `CategoryTheory.NatTrans.app_injective_of_isChain`: the injective half.
-* `CategoryTheory.NatTrans.app_surjective_of_isChain`: the surjective half.
+* {forward}`CategoryTheory.NatTrans.app_injective_of_isChain`: the injective half.
+* {forward}`CategoryTheory.NatTrans.app_surjective_of_isChain`: the surjective half.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-`New.Variety.injective_of_isFilteredColimit_of_map_eq_zero` and
-`New.Variety.surjective_of_isFilteredColimit_of_exists_lift` in
-`src/Lib/Cohomology/Etale/ProperFunctors.lean`, stated there for abelian groups.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), the source's injectivity lemma (for maps with trivial kernel) and the source's surjectivity
+lemma (via existence of lifts) in
+[src/Lib/Cohomology/Etale/ProperFunctors.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/Cohomology/Etale/ProperFunctors.lean),
+stated there for abelian groups.
 
 Ports the approach of @weiwensangsang,
 [Tau Ceti PR #47828](https://github.com/TauCetiProject/TauCeti/pull/47828).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -56,11 +64,11 @@ variable {α : Type*} [Preorder α] {C : Type*} [Category* C] {FC : C → C → 
   {CC : C → Type*} [∀ X Y, FunLike (FC X Y) (CC X) (CC Y)] [ConcreteCategory C FC]
   {G K : α ⥤ C} (π : G ⟶ K)
 
-/-- Downward induction, injective half. Suppose every nonempty chain `c` has an upper bound `t`
-such that any two elements of `G.obj z` (`z ∈ c`) with equal images in `G.obj t` already have
-equal images in some `G.obj b` with `b ∈ c` and `z ≤ b`. If any two elements of `G.obj a` with
-the same image under `π.app a` and equal images in `G.obj b` for all `b > a` are equal, then
-every `π.app a` is injective. -/
+/-- Downward induction, injective half. Suppose every nonempty chain $`c` has an upper bound $`t`
+such that any two elements of $`G(z)` ($`z \in c`) with equal images in $`G(t)` already have
+equal images in some $`G(b)` with $`b \in c` and $`z \le b`. If any two elements of
+{lean}`G.obj a` with the same image under {lean}`π.app a` and equal images in $`G(b)` for all
+$`b > a` are equal, then every {lean}`π.app a` is injective. -/
 theorem app_injective_of_isChain
     (h_colim : ∀ c : Set α, IsChain (· ≤ ·) c → c.Nonempty →
       ∃ (t : α) (ht : ∀ b ∈ c, b ≤ t),
@@ -87,11 +95,12 @@ theorem app_injective_of_isChain
     simpa only [G.map_map_apply _ _ (homOfLE (ham.trans hmb).le)] using
       hm b hmb (ham.trans hmb)
 
-/-- Downward induction, surjective half. Suppose every nonempty chain `c` has an upper bound `t`
-such that every element of `G.obj t` comes from some `G.obj b` with `b ∈ c`, and any two elements
-of `K.obj b` (`b ∈ c`) with equal images in `K.obj t` already have equal images in some `K.obj d`
-with `d ∈ c` and `b ≤ d`. If every `y : K.obj a` whose images in `K.obj b` lift along `π.app b`
-for all `b > a` itself lifts along `π.app a`, then every `π.app a` is surjective. -/
+/-- Downward induction, surjective half. Suppose every nonempty chain $`c` has an upper bound $`t`
+such that every element of $`G(t)` comes from some $`G(b)` with $`b \in c`, and any two elements
+of $`K(b)` ($`b \in c`) with equal images in $`K(t)` already have equal images in some $`K(d)`
+with $`d \in c` and $`b \le d`. If every $`y \in K(a)` whose images in $`K(b)` lift along
+$`\pi_b` for all $`b > a` itself lifts along {lean}`π.app a`, then every {lean}`π.app a` is
+surjective. -/
 theorem app_surjective_of_isChain
     (h_colim : ∀ c : Set α, IsChain (· ≤ ·) c → c.Nonempty →
       ∃ (t : α) (ht : ∀ b ∈ c, b ≤ t),

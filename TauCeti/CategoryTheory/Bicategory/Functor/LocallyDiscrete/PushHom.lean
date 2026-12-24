@@ -6,22 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Bicategory.Functor.LocallyDiscrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Transport of morphisms along a pseudofunctor to `Cat`
+# Transport of morphisms along a pseudofunctor to
+{forward_lean (ns := CategoryTheory.Pseudofunctor)}`Cat`
 
-Let `F` be a pseudofunctor from a category `J` to `Cat`. A morphism `φ : F a X ⟶ F b Y` in `F k`,
-for `a : i ⟶ k` and `b : j ⟶ k`, has a transport along `c : k ⟶ l`. It is the image of `φ`
-under `F c`, conjugated by the coherence isomorphisms `F (a ≫ c) X ≅ F c (F a X)`. This file
-defines the transport and proves that it respects identities and composition, in the arrow `c` and
-in the morphism `φ`.
+Let $`F` be a pseudofunctor from a category $`J` to
+{forward_lean (ns := CategoryTheory.Pseudofunctor)}`Cat`. A morphism
+$`\varphi : F a X \longrightarrow F b Y` in $`F(k)`, for $`a : i \longrightarrow k` and
+$`b : j \longrightarrow k`, has a transport along $`c : k \longrightarrow l`. It is the image of
+$`\varphi` under $`F(c)`, conjugated by the coherence isomorphisms
+$`F(a \gg c)(X) \cong F(c)(F(a)(X))`. This file defines the transport and proves that it respects
+identities and composition, in the arrow $`c` and in the morphism $`\varphi`.
 
-This is the covariant form of `CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom`.
+This is the covariant form of
+{name (scope := "Mathlib.CategoryTheory.Sites.Descent.IsPrestack")}`CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom`.
 
 ## Main definitions
 
-* `CategoryTheory.Pseudofunctor.pushHom`: the transport of a morphism `F a X ⟶ F b Y` along `c`, as
-  a morphism `F (a ≫ c) X ⟶ F (b ≫ c) Y`.
+* {forward}`CategoryTheory.Pseudofunctor.pushHom`: the transport of a morphism
+  $`F a X \longrightarrow F b Y` along $`c`, as a morphism
+  $`F (a \gg c) X \longrightarrow F (b \gg c) Y`.
 -/
 
 public section
@@ -38,9 +46,11 @@ namespace Pseudofunctor
 
 variable {i j k l m n : J} {X : F.obj (.mk i)} {Y : F.obj (.mk j)} {Z : F.obj (.mk m)}
 
-/-- The transport of a morphism `φ : F a X ⟶ F b Y` along `c`, as a morphism `F ac X ⟶ F bc Y` for
-`ac = a ≫ c` and `bc = b ≫ c`. This is the covariant form of
-`CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom`. -/
+/-- The transport of a morphism $`\varphi : F a X \longrightarrow F b Y` along {lean}`c`, as a
+morphism $`F ac X \longrightarrow F bc Y` for $`ac = a \gg c` and $`bc = b \gg c`. This is the
+covariant form of
+{name (scope := "Mathlib.CategoryTheory.Sites.Descent.IsPrestack")}`CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom`.
+-/
 def pushHom {a : i ⟶ k} {b : j ⟶ k}
     (φ : (F.map a.toLoc).toFunctor.obj X ⟶ (F.map b.toLoc).toFunctor.obj Y)
     (c : k ⟶ l) (ac : i ⟶ l) (bc : j ⟶ l) (hac : a ≫ c = ac := by cat_disch)
@@ -48,7 +58,8 @@ def pushHom {a : i ⟶ k} {b : j ⟶ k}
     (F.map ac.toLoc).toFunctor.obj X ⟶ (F.map bc.toLoc).toFunctor.obj Y :=
   (F.compIso a c ac hac X).hom ≫ (F.map c.toLoc).toFunctor.map φ ≫ (F.compIso b c bc hbc Y).inv
 
-/-- The transport is the image under `F c`, conjugated by the coherence isomorphisms of `F`. -/
+/-- The transport is the image under $`F(c)`, conjugated by the coherence isomorphisms of {lean}`F`.
+-/
 lemma pushHom_eq {a : i ⟶ k} {b : j ⟶ k}
     (φ : (F.map a.toLoc).toFunctor.obj X ⟶ (F.map b.toLoc).toFunctor.obj Y)
     (c : k ⟶ l) (ac : i ⟶ l) (bc : j ⟶ l) (hac : a ≫ c = ac) (hbc : b ≫ c = bc) :
@@ -99,7 +110,8 @@ lemma pushHom_comp {a : i ⟶ k} {b : j ⟶ k} {b' : m ⟶ k}
       pushHom φ c ac bc hac hbc ≫ pushHom ψ c bc b'c hbc hb'c := by
   simp [pushHom]
 
-/-- The transport of the image of a morphism `f` of `F i` is the image of `f`. -/
+/-- The transport of the image of a morphism {lean}`f` of {lean}`F.obj (.mk i)` is the image of
+{lean}`f`. -/
 @[simp]
 lemma pushHom_map {X' : F.obj (.mk i)} (f : X ⟶ X') {a : i ⟶ k} (c : k ⟶ l) (ac : i ⟶ l)
     (hac : a ≫ c = ac) :

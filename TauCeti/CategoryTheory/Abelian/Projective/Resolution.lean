@@ -7,27 +7,31 @@ module
 
 public import Mathlib.CategoryTheory.Abelian.Projective.Resolution
 public import TauCeti.Algebra.Homology.ChainComplex.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Construction and comparison of projective resolutions
 
-Mathlib compares two projective resolutions `P` and `Q` of the same object `X` by the lift of the
-identity of `X` (`CategoryTheory.ProjectiveResolution.homotopyEquiv`), which it constructs
-abstractly from the projectivity of the terms. Often one has an explicit chain map
-`f : P.complex ⟶ Q.complex` instead, compatible with the augmentations. Such an `f` is itself a
-lift of the identity of `X`, so it is homotopic to Mathlib's comparison
-(`CategoryTheory.ProjectiveResolution.homotopyOfComm`) and is a homotopy equivalence
-(`CategoryTheory.ProjectiveResolution.homotopyEquivOfComm`).
+Mathlib compares two projective resolutions $`P` and $`Q` of the same object $`X` by the lift of the
+identity of $`X` ({name}`CategoryTheory.ProjectiveResolution.homotopyEquiv`), which it constructs
+abstractly from the projectivity of the terms. Often one has an explicit chain map $`f` from the
+complex of $`P` to the complex of $`Q` instead, compatible with the augmentations. Such an $`f` is
+itself a lift of the identity of $`X`, so it is homotopic to Mathlib's comparison
+({forward}`CategoryTheory.ProjectiveResolution.homotopyOfComm`) and is a homotopy equivalence
+({forward}`CategoryTheory.ProjectiveResolution.homotopyEquivOfComm`).
 
-`ChainComplex.toProjectiveResolution` packages an augmented projective chain complex `K`
-which is exact in positive degrees, with an epimorphic augmentation `ε : K.X 0 ⟶ X` exact at
-`K.X 0`. That the chain map induced by `ε` from `K` to `X` placed in degree `0` is a
-quasi-isomorphism, which needs no projectivity, is `ChainComplex.quasiIso_toSingle₀Equiv_symm`.
+{forward}`ChainComplex.toProjectiveResolution` packages an augmented projective chain complex $`K`
+which is exact in positive degrees, with an epimorphic augmentation $`\varepsilon \colon K_0 \to X`,
+from the degree $`0` term of $`K`, exact at $`K_0`. That the chain map induced by $`\varepsilon`
+from $`K` to $`X` placed in degree $`0` is a quasi-isomorphism, which needs no projectivity, is
+{name}`ChainComplex.quasiIso_toSingle₀Equiv_symm`.
 
 A complex of projectives whose differentials factor through short exact sequences
-`0 ⟶ A (p + 1) ⟶ K.X p ⟶ A p ⟶ 0` is a projective resolution of `A 0`
-(`CategoryTheory.ProjectiveResolution.splice`), by the splicing lemmas of
-`TauCeti.Algebra.Homology.ChainComplex.Exact`.
+$`0 \to A(p + 1) \to K_p \to A(p) \to 0` is a projective resolution of $`A(0)`
+({forward}`CategoryTheory.ProjectiveResolution.splice`), by the splicing lemmas of
+{module}`TauCeti.Algebra.Homology.ChainComplex.Exact`.
 -/
 
 public section
@@ -77,10 +81,10 @@ variable {C : Type*} [Category* C] [Abelian C] {K : ChainComplex C ℕ} [∀ p, 
   {A : ℕ → C} (ι : ∀ p, A (p + 1) ⟶ K.X p) (ε : ∀ p, K.X p ⟶ A p) (w : ∀ p, ι p ≫ ε p = 0)
   (hS : ∀ p, (ShortComplex.mk _ _ (w p)).ShortExact) (hd : ∀ p, K.d (p + 1) p = ε (p + 1) ≫ ι p)
 
-/-- **Splicing short exact sequences into a projective resolution.** A complex of projectives
-whose differentials factor as `K.X (p + 1) ⟶ A (p + 1) ⟶ K.X p` through short exact sequences
-`0 ⟶ A (p + 1) ⟶ K.X p ⟶ A p ⟶ 0` is a projective resolution of `A 0`, with augmentation
-`ε 0`. -/
+/-- *Splicing short exact sequences into a projective resolution.* A complex of projectives whose
+differentials factor as $`K_{p+1} \to A(p + 1) \to K_p` through short exact sequences
+$`0 \to A(p + 1) \to K_p \to A(p) \to 0` is a projective resolution of {lean}`A 0`, with
+augmentation {lean}`ε 0`. -/
 -- The body is exposed so that the complex of the resolution is `K` itself.
 @[expose]
 def splice : ProjectiveResolution (A 0) :=
@@ -89,11 +93,11 @@ def splice : ProjectiveResolution (A 0) :=
     inferInstance (ChainComplex.exact_d_one_zero_of_shortExact ι ε w hS hd)
     (ChainComplex.exactAt_succ_of_shortExact ι ε w hS hd)
 
-/-- The spliced resolution has the given complex `K` as its complex. -/
+/-- The spliced resolution has the given complex {lean}`K` as its complex. -/
 @[simp]
 lemma splice_complex : (splice ι ε w hS hd).complex = K := (rfl)
 
-/-- In degree `0`, the augmentation of the spliced resolution is `ε 0`. -/
+/-- In degree $`0`, the augmentation of the spliced resolution is {lean}`ε 0`. -/
 @[simp]
 lemma splice_π_f_zero : (splice ι ε w hS hd).π.f 0 = ε 0 :=
   ChainComplex.toSingle₀Equiv_symm_apply_f_zero (ε 0) _
@@ -104,13 +108,14 @@ end Splice
 variable {C : Type*} [Category* C] [Abelian C] {X : C} (P Q : ProjectiveResolution X)
   (f : P.complex ⟶ Q.complex) (hf : f ≫ Q.π = P.π)
 
-/-- A chain map between projective resolutions of `X` compatible with the augmentations is
-homotopic to the comparison `(homotopyEquiv P Q).hom`, the lift of the identity of `X`. -/
+/-- A chain map between projective resolutions of {lean}`X` compatible with the augmentations is
+homotopic to the comparison {lean}`(homotopyEquiv P Q).hom`, the lift of the identity of {lean}`X`.
+-/
 def homotopyOfComm : Homotopy f (homotopyEquiv P Q).hom :=
   liftHomotopy (𝟙 X) _ _ (by simp [hf]) (by simp)
 
-/-- A chain map between projective resolutions of `X` compatible with the augmentations is a
-homotopy equivalence; its homotopy inverse is the lift of the identity of `X`. -/
+/-- A chain map between projective resolutions of {lean}`X` compatible with the augmentations is a
+homotopy equivalence; its homotopy inverse is the lift of the identity of {lean}`X`. -/
 def homotopyEquivOfComm : HomotopyEquiv P.complex Q.complex :=
   (homotopyEquiv P Q).copy (homotopyOfComm P Q f hf).symm
 
@@ -119,7 +124,7 @@ def homotopyEquivOfComm : HomotopyEquiv P.complex Q.complex :=
 theorem homotopyEquivOfComm_hom : (homotopyEquivOfComm P Q f hf).hom = f :=
   (rfl)
 
-/-- The homotopy inverse is the lift of the identity from `Q` to `P`. -/
+/-- The homotopy inverse is the lift of the identity from {lean}`Q` to {lean}`P`. -/
 @[simp]
 theorem homotopyEquivOfComm_inv : (homotopyEquivOfComm P Q f hf).inv = lift (𝟙 X) Q P :=
   (rfl)

@@ -7,35 +7,38 @@ module
 
 public import TauCeti.CategoryTheory.Abelian.StabilityFunction.Basic
 public import TauCeti.CategoryTheory.Abelian.WeakStabilityFunction.Phase
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability functions as weak stability functions
 
-A stability function (`CategoryTheory.StabilityFunction`) sends every nonzero object into the
+A stability function ({name}`CategoryTheory.StabilityFunction`) sends every nonzero object into the
 semi-closed upper half-plane, so it is a weak stability function
-(`CategoryTheory.StabilityFunction.toWeakStabilityFunction`) whose zero-charge subcategory
+({forward}`CategoryTheory.StabilityFunction.toWeakStabilityFunction`) whose zero-charge subcategory
 contains only the zero objects. The phase of a nonzero object is the phase of its slope
-(`WithTop.phaseOfSlope`), so phases and slopes are ordered alike, and
+({name}`WithTop.phaseOfSlope`), so phases and slopes are ordered alike, and
 the semistable objects in the two senses agree.
 
 ## Main definitions
 
-* `CategoryTheory.StabilityFunction.toWeakStabilityFunction`: a stability function as a weak
-  stability function.
+* {forward}`CategoryTheory.StabilityFunction.toWeakStabilityFunction`: a stability function as a
+  weak stability function.
 
 ## Main results
 
-* `CategoryTheory.StabilityFunction.zeroCharge_toWeakStabilityFunction`: `A⁰ = 0`.
-* `CategoryTheory.StabilityFunction.phase_eq_phaseOfSlope`: the phase of a nonzero object is
-  `φ(μ)`.
-* `CategoryTheory.StabilityFunction.isSemistable_toWeakStabilityFunction_iff`: semistability in
-  the sense of slopes is semistability in the sense of phases.
+* {forward}`CategoryTheory.StabilityFunction.zeroCharge_toWeakStabilityFunction`: $`A^0 = 0`.
+* {forward}`CategoryTheory.StabilityFunction.phase_eq_phaseOfSlope`: the phase of a nonzero object
+  is $`\varphi(\mu)`.
+* {forward}`CategoryTheory.StabilityFunction.isSemistable_toWeakStabilityFunction_iff`:
+  semistability in the sense of slopes is semistability in the sense of phases.
 
 ## References
 
 * Dulip Piyaratne and Yukinobu Toda, *Moduli of Bridgeland semistable objects on 3-folds and
   Donaldson–Thomas invariants*, J. reine angew. Math. 747 (2019), §2.1.
-* Tom Bridgeland, *Stability conditions on triangulated categories*, Ann. of Math. 166 (2007),
+* Tom Bridgeland, _Stability conditions on triangulated categories_, Ann. of Math. 166 (2007),
   Definitions 2.1 and 2.2.
 -/
 
@@ -67,7 +70,7 @@ lemma toWeakStabilityFunction_centralCharge :
     Z.toWeakStabilityFunction.centralCharge = Z.centralCharge :=
   (rfl)
 
-/-- **`A⁰ = 0`**: the zero-charge subcategory of a stability function consists of the zero
+/-- *$`A^0 = 0`*: the zero-charge subcategory of a stability function consists of the zero
 objects. -/
 @[simp]
 theorem zeroCharge_toWeakStabilityFunction :
@@ -76,8 +79,8 @@ theorem zeroCharge_toWeakStabilityFunction :
     rw [WeakStabilityFunction.zeroCharge_def, toWeakStabilityFunction_centralCharge,
       centralCharge_eq_zero_iff]
 
-/-- **Phases are phases of slopes**: the phase of a nonzero object is `φ(μ)`, for its slope `μ`
-with respect to `Z` as a weak stability function. -/
+/-- *Phases are phases of slopes*: the phase of a nonzero object is $`\varphi(\mu)`, for its slope
+$`\mu` with respect to {lean}`Z` as a weak stability function. -/
 theorem phase_eq_phaseOfSlope {X : C} (hX : ¬ IsZero X) :
     Z.phase X = (Z.toWeakStabilityFunction.slope X).phaseOfSlope := by
   rw [WeakStabilityFunction.slope_def, toWeakStabilityFunction_centralCharge,
@@ -90,8 +93,8 @@ theorem phase_le_phase_iff_slope_le_slope {X Y : C} (hX : ¬ IsZero X) (hY : ¬ 
   rw [Z.phase_eq_phaseOfSlope hX, Z.phase_eq_phaseOfSlope hY,
     WithTop.phaseOfSlope_strictMono.le_iff_le]
 
-/-- **Semistable objects agree**: an object is semistable for `Z` as a weak stability function,
-in the sense of slopes, exactly when it is semistable for `Z`, in the sense of phases. -/
+/-- *Semistable objects agree*: an object is semistable for {lean}`Z` as a weak stability function,
+in the sense of slopes, exactly when it is semistable for {lean}`Z`, in the sense of phases. -/
 theorem isSemistable_toWeakStabilityFunction_iff {X : C} :
     Z.toWeakStabilityFunction.IsSemistable X ↔ Z.IsSemistable X := by
   rw [WeakStabilityFunction.isSemistable_iff]

@@ -6,29 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Bicategory.Span.Framed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterates of a span
 
-The iterates of a span `s` from an object to itself under composition of spans. The iterate for
-`n = 0` is the identity span, and the iterate for `n + 1` is the composite of the iterate for `n`
-with `s`: its apex is the fibre product of the apex of `s.iterate n`, over the right leg, with that
-of `s`, over the left leg. A map of spans over a map `f` of objects induces maps of iterates over
-`f`.
+The iterates of a span $`s` from an object to itself under composition of spans. The iterate for
+$`n = 0` is the identity span, and the iterate for $`n + 1` is the composite of the iterate for $`n`
+with $`s`: its apex is the fibre product of the apex of {forward}`CategoryTheory.Span.iterate`
+applied to $`s` and $`n`, over the right leg, with that of $`s`, over the left leg. A map of spans
+over a map $`f` of objects induces maps of iterates over $`f`.
 
 ## Main definitions
 
-* `CategoryTheory.Span.ofLegs`: the span with two given legs, with no condition on them.
-* `CategoryTheory.Span.iterate`: the iterates of a span.
-* `CategoryTheory.Span.FramedHom.iterate`: the maps induced on iterates by a map of spans.
+* {forward}`CategoryTheory.Span.ofLegs`: the span with two given legs, with no condition on them.
+* {forward}`CategoryTheory.Span.iterate`: the iterates of a span.
+* {forward}`CategoryTheory.Span.FramedHom.iterate`: the maps induced on iterates by a map of spans.
 
 ## Main results
 
-* `CategoryTheory.Span.iterate_l_comp`: if the legs of a span agree after a map `f`, so do the
+* {forward}`CategoryTheory.Span.iterate_l_comp`: if the legs of a span agree after a map $`f`, so do
+  the legs of its iterates.
+* {forward}`CategoryTheory.Span.iterate_l_mem`: a property of morphisms that contains the identities
+  and is stable under composition and base change passes from the left leg of a span to the left
   legs of its iterates.
-* `CategoryTheory.Span.iterate_l_mem`: a property of morphisms that contains the identities and is
-  stable under composition and base change passes from the left leg of a span to the left legs of
-  its iterates.
 -/
 
 public section
@@ -39,7 +42,7 @@ open Limits
 
 variable {C : Type*} [Category* C]
 
-/-- The span with legs `l` and `r`, with no condition on them. -/
+/-- The span with legs {name}`l` and {name}`r`, with no condition on them. -/
 @[expose, implicit_reducible, simps]
 def ofLegs {a c d : C} (l : a ⟶ c) (r : a ⟶ d) : Span (⊤ : MorphismProperty C) ⊤ c d where
   apex := a
@@ -53,8 +56,9 @@ variable {Wₗ Wᵣ : MorphismProperty C} [Wₗ.ContainsIdentities] [Wᵣ.Contai
   [Wᵣ.IsStableUnderBaseChangeAgainst Wₗ] [Wₗ.IsStableUnderComposition]
   [Wᵣ.IsStableUnderComposition] {c d : C}
 
-/-- The iterates of a span `s` from `c` to itself: the identity span for `n = 0`, and the
-composite of `s.iterate n` with `s` for `n + 1`. -/
+/-- The iterates of a span {lean}`s` from {lean}`c` to itself: the identity span for $`n = 0`, and
+the composite of {forward}`CategoryTheory.Span.iterate` applied to $`s` and $`n` with {lean}`s` for
+$`n + 1`. -/
 -- The apex and the legs must compute in the types of maps from and to the iterates.
 @[expose, implicit_reducible]
 noncomputable def iterate (s : Span Wₗ Wᵣ c c) : ℕ → Span Wₗ Wᵣ c c
@@ -68,7 +72,7 @@ theorem iterate_zero (s : Span Wₗ Wᵣ c c) : s.iterate 0 = Span.id c :=
 theorem iterate_succ (s : Span Wₗ Wᵣ c c) (n : ℕ) : s.iterate (n + 1) = (s.iterate n).comp s :=
   rfl
 
-/-- If the two legs of a span agree after a map `f`, so do the two legs of its iterates. -/
+/-- If the two legs of a span agree after a map {lean}`f`, so do the two legs of its iterates. -/
 theorem iterate_l_comp (s : Span Wₗ Wᵣ c c) {f : c ⟶ d} (h : s.l ≫ f = s.r ≫ f) (n : ℕ) :
     (s.iterate n).l ≫ f = (s.iterate n).r ≫ f := by
   induction n with
@@ -86,8 +90,9 @@ theorem iterate_l_mem (s : Span Wₗ Wᵣ c c) {P : MorphismProperty C} [P.IsMul
   | succ n ih =>
     exact P.comp_mem _ _ (P.of_isPullback (IsPullback.of_hasPullback _ _).flip h) ih
 
-/-- The maps induced on iterates by a map of spans over a map `f` of objects: `f` itself for
-`n = 0`, and for `n + 1` the map of fibre products induced by `φ.iterate n` and `φ`. -/
+/-- The maps induced on iterates by a map of spans over a map {lean}`f` of objects: {lean}`f` itself
+for $`n = 0`, and for $`n + 1` the map of fibre products induced by {lean}`φ.iterate n` and
+{lean}`φ`. -/
 @[expose, implicit_reducible]
 noncomputable def FramedHom.iterate {s : Span Wₗ Wᵣ c c} {t : Span Wₗ Wᵣ d d} {f : c ⟶ d}
     (φ : FramedHom s t f f) : (n : ℕ) → FramedHom (s.iterate n) (t.iterate n) f f

@@ -12,43 +12,51 @@ public import Mathlib.CategoryTheory.Sites.Sheaf
 public import Mathlib.GroupTheory.Exponent
 public import TauCeti.Algebra.Category.Grp.Preadditive
 public import TauCeti.CategoryTheory.ObjectProperty.KilledBy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Objects of bounded torsion
 
-In a preadditive category, an object `Z` has *bounded torsion* when a single nonzero natural
-number kills it: `e • 𝟙 Z = 0` for some `e ≠ 0`. This file shows that these objects form a Serre
-class in every abelian category. The Serre localization of the category of sheaves of abelian
-groups on a space at this class is the *isogeny category* of Chatzistamatiou–Rülling, in which
-a map of sheaves becomes invertible exactly when its kernel and cokernel are killed by a nonzero
-integer; Mathlib's `ObjectProperty.isZero_obj_iff` then says that a sheaf becomes zero there
-exactly when it has bounded torsion. This is the rationalization used to state that higher
-direct images of Witt vector sheaves vanish up to a uniform power of `p`.
+In a preadditive category, an object $`Z` has _bounded torsion_ when a single nonzero natural number
+kills it: $`e \cdot 𝟙 Z = 0` for some $`e \ne 0`. This file shows that these objects form a Serre
+class in every abelian category. The Serre localization of the category of sheaves of abelian groups
+on a space at this class is the _isogeny category_ of Chatzistamatiou–Rülling, in which a map of
+sheaves becomes invertible exactly when its kernel and cokernel are killed by a nonzero integer;
+Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Abelian.SerreClass.Localization")}`CategoryTheory.ObjectProperty.isZero_obj_iff`
+then says that a sheaf becomes zero there exactly when it has bounded torsion. This is the
+rationalization used to state that higher direct images of Witt vector sheaves vanish up to a
+uniform power of $`p`.
 
-Bounded torsion is stronger than torsion: on a point, the sheaf `⨁_{n ≥ 1} ℤ/pⁿ` is torsion,
-hence zero after tensoring with `ℚ`, but no single integer kills it.
+Bounded torsion is stronger than torsion: on a point, the sheaf
+$`\bigoplus_{n \ge 1} \mathbb{Z}/p^n` is torsion, hence zero after tensoring with $`\mathbb{Q}`, but
+no single integer kills it.
 
 ## Main definitions and results
 
-* `CategoryTheory.ObjectProperty.isKilledBy_mul_of_exact`: in an exact sequence
-  `X₁ → X₂ → X₃`, if `a` kills `X₁` and `b` kills `X₃`, then `a * b` kills `X₂`.
-* `CategoryTheory.ObjectProperty.isBoundedTorsion`: the objects killed by a nonzero natural
-  number, with its `IsSerreClass` instance in an abelian category.
-* `CategoryTheory.ObjectProperty.isBoundedTorsion_iff_exists_isKilledBy_pow`: if every integer
-  prime to a prime `p` acts on `Z` by an epimorphism (for instance, on sheaves of modules over
-  Witt vectors of an `𝔽_p`-algebra), then `Z` has bounded torsion exactly when a power of `p`
-  kills it.
-* `AddCommGrpCat.prop_isBoundedTorsion_iff_exponentExists`: an abelian group has bounded torsion
-  exactly when it has an exponent.
-* `AddCommGrpCat.prop_isBoundedTorsion_iff_exists_pow_nsmul_eq_zero`: if every natural number
-  prime to `p` acts surjectively on an abelian group, it has bounded torsion exactly when a power
-  of `p` kills it.
-* `CategoryTheory.Sheaf.prop_isBoundedTorsion_iff`: a sheaf of abelian groups has bounded torsion
-  exactly when one nonzero natural number kills all of its sections.
+* {forward}`CategoryTheory.ObjectProperty.isKilledBy_mul_of_exact`: in an exact sequence
+  $`X_1 \to X_2 \to X_3`, if $`a` kills $`X_1` and $`b` kills $`X_3`, then $`a \cdot b` kills
+  $`X_2`.
+* {forward}`CategoryTheory.ObjectProperty.isBoundedTorsion`: the objects killed by a nonzero natural
+  number, with its {name (full := CategoryTheory.ObjectProperty.IsSerreClass)}`IsSerreClass`
+  instance in an abelian category.
+* {forward}`CategoryTheory.ObjectProperty.isBoundedTorsion_iff_exists_isKilledBy_pow`: if every
+  integer prime to a prime $`p` acts on $`Z` by an epimorphism (for instance, on sheaves of modules
+  over Witt vectors of an $`\mathbb{F}_p`-algebra), then $`Z` has bounded torsion exactly when a
+  power of $`p` kills it.
+* {forward}`AddCommGrpCat.prop_isBoundedTorsion_iff_exponentExists`: an abelian group has bounded
+  torsion exactly when it has an exponent.
+* {forward}`AddCommGrpCat.prop_isBoundedTorsion_iff_exists_pow_nsmul_eq_zero`: if every natural
+  number prime to $`p` acts surjectively on an abelian group, it has bounded torsion exactly when a
+  power of $`p` kills it.
+* {forward}`CategoryTheory.Sheaf.prop_isBoundedTorsion_iff`: a sheaf of abelian groups has bounded
+  torsion exactly when one nonzero natural number kills all of its sections.
 
 ## References
 
-* A. Chatzistamatiou and K. Rülling, *Hodge–Witt cohomology and Witt-rational singularities*,
+* A. Chatzistamatiou and K. Rülling, _Hodge–Witt cohomology and Witt-rational singularities_,
   Doc. Math. 17 (2012), §3.7.
 * Y. Gongyo, Y. Nakamura and H. Tanaka, *Rational points on log Fano threefolds over a finite
   field*, J. Eur. Math. Soc. 21 (2019), §2.5 and Remark 2.17.
@@ -64,8 +72,8 @@ section Preadditive
 
 variable {C : Type*} [Category* C] [Preadditive C]
 
-/-- In an exact sequence `X₁ → X₂ → X₃`, if `a` kills `X₁` and `b` kills `X₃`, then `a * b`
-kills `X₂`. -/
+/-- In an exact sequence $`X_1 \to X_2 \to X_3`, if {lean}`a` kills $`X_1` and {lean}`b` kills
+$`X_3`, then $`a \cdot b` kills $`X_2`. -/
 theorem isKilledBy_mul_of_exact {S : ShortComplex C} (hS : S.Exact)
     {a b : ℕ} (h₁ : isKilledBy C a S.X₁) (h₃ : isKilledBy C b S.X₃) :
     isKilledBy C (a * b) S.X₂ := by
@@ -80,7 +88,7 @@ theorem isKilledBy_mul_of_exact {S : ShortComplex C} (hS : S.Exact)
     nsmul_eq_zero_of_isKilledBy hcycles, comp_zero]
 
 variable (C) in
-/-- The objects of *bounded torsion*: those killed by some nonzero natural number. -/
+/-- The objects of _bounded torsion_: those killed by some nonzero natural number. -/
 def isBoundedTorsion : ObjectProperty C := fun Z ↦ ∃ e : ℕ, e ≠ 0 ∧ isKilledBy C e Z
 
 /-- An object has bounded torsion exactly when some nonzero natural number kills it. -/
@@ -88,7 +96,7 @@ lemma prop_isBoundedTorsion_iff_exists_isKilledBy (Z : C) :
     isBoundedTorsion C Z ↔ ∃ e : ℕ, e ≠ 0 ∧ isKilledBy C e Z :=
   Iff.rfl
 
-/-- An object has bounded torsion exactly when `e • 𝟙 Z = 0` for some nonzero `e`. -/
+/-- An object has bounded torsion exactly when $`e \cdot 𝟙 Z = 0` for some nonzero $`e`. -/
 @[simp]
 lemma prop_isBoundedTorsion_iff (Z : C) :
     isBoundedTorsion C Z ↔ ∃ e : ℕ, e ≠ 0 ∧ e • 𝟙 Z = 0 := by
@@ -119,8 +127,8 @@ instance : (isBoundedTorsion C).IsClosedUnderExtensions where
 /-- In an abelian category, the objects of bounded torsion form a Serre class. -/
 instance {C : Type*} [Category* C] [Abelian C] : (isBoundedTorsion C).IsSerreClass where
 
-/-- If every natural number prime to `p` acts on `Z` by an epimorphism, then `Z` has bounded
-torsion exactly when some power of `p` kills it. -/
+/-- If every natural number prime to {lean}`p` acts on {lean}`Z` by an epimorphism, then {lean}`Z`
+has bounded torsion exactly when some power of {lean}`p` kills it. -/
 theorem isBoundedTorsion_iff_exists_isKilledBy_pow {p : ℕ} (hp : p.Prime) {Z : C}
     (h : ∀ m : ℕ, m.Coprime p → Epi (m • 𝟙 Z)) :
     isBoundedTorsion C Z ↔ ∃ n : ℕ, isKilledBy C (p ^ n) Z := by
@@ -140,8 +148,8 @@ variable {C D : Type*} [Category* C] [Category* D] [Preadditive C] [Preadditive 
 
 /-- An additive functor sends objects of bounded torsion to objects of bounded torsion. In
 particular, every right derived functor of an additive functor does, since it is additive
-(`CategoryTheory.Functor.additive_rightDerived` in
-`TauCeti.CategoryTheory.Abelian.RightDerived`). -/
+({name (scope := "TauCeti.CategoryTheory.Abelian.RightDerived")}`CategoryTheory.Functor.additive_rightDerived`
+in {module -checked}`TauCeti.CategoryTheory.Abelian.RightDerived`). -/
 theorem isBoundedTorsion_le_inverseImage (F : C ⥤ D) [F.Additive] :
     isBoundedTorsion C ≤ (isBoundedTorsion D).inverseImage F :=
   fun X hX ↦ by
@@ -163,9 +171,9 @@ theorem prop_isBoundedTorsion_iff_exponentExists (M : AddCommGrpCat) :
   simp only [prop_isBoundedTorsion_iff, nsmul_id_eq_zero_iff, AddMonoid.ExponentExists,
     Nat.pos_iff_ne_zero]
 
-/-- If multiplication by every natural number prime to a prime `p` is surjective on an abelian
-group `M`, for instance when `M` is a module over a ring in which those numbers are units, then `M`
-has bounded torsion exactly when a power of `p` kills every element. -/
+/-- If multiplication by every natural number prime to a prime {lean}`p` is surjective on an abelian
+group {lean}`M`, for instance when {lean}`M` is a module over a ring in which those numbers are
+units, then {lean}`M` has bounded torsion exactly when a power of {lean}`p` kills every element. -/
 theorem prop_isBoundedTorsion_iff_exists_pow_nsmul_eq_zero {p : ℕ} (hp : p.Prime)
     {M : AddCommGrpCat} (h : ∀ m : ℕ, m.Coprime p → Function.Surjective fun x : M ↦ m • x) :
     isBoundedTorsion AddCommGrpCat M ↔ ∃ n : ℕ, ∀ x : M, p ^ n • x = 0 := by

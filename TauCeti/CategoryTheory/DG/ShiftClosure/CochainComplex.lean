@@ -8,46 +8,52 @@ module
 public import TauCeti.Algebra.Homology.HomotopyCategory.HomComplex.Shift
 public import TauCeti.CategoryTheory.DG.CochainComplex.Basic
 public import TauCeti.CategoryTheory.DG.ShiftClosure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal shifts of cochain complexes are cochain shifts
 
-Cochain complexes in an `R`-linear preadditive category form a differential graded category, and
-so do the formal shifts `K[r]` of its shift closure `TauCeti.DGShiftClosure`.  This file
+Cochain complexes in an $`R`-linear preadditive category form a differential graded category, and so
+do the formal shifts $`K[r]` of its shift closure {name}`TauCeti.DGShiftClosure`. This file
 evaluates the formal shifts: it constructs the DG functor
-`TauCeti.DGShiftClosure.toCochainComplex` sending `K[r]` to Mathlib's shifted complex `K⟦r⟧`,
-and proves it is an isomorphism on Hom complexes.
+{forward}`TauCeti.DGShiftClosure.toCochainComplex` sending $`K[r]` to Mathlib's shifted complex
+$`K[\![r]\!]`, and proves it is an isomorphism on Hom complexes.
 
-On morphisms it is the normalized identification `Hom(K, L)[s - r] ≅ Hom(K⟦r⟧, L⟦s⟧)`: a cochain
-`z` of degree `p + s - r` from `K` to `L` goes to the cochain of degree `p` from `K⟦r⟧` to
-`L⟦s⟧` whose component `K⟦r⟧^i ⟶ L⟦s⟧^j` is `(-1)^(r * p)` times the component
-`K^(i + r) ⟶ L^(j + s)` of `z` (`TauCeti.DGShiftClosure.shiftCochainEquiv_v`).  That this is a
-DG functor is a check of every sign in `TauCeti/CategoryTheory/DG/ShiftClosure/Basic.lean`
-against Mathlib's shift: the shift closure differential `(-1)^(s - r) d` matches the differential
-`δ` of cochains between shifted complexes, and the shift closure composition sign
-`(-1)^((t - s) * (p + s - r))` matches the Koszul-signed composition of cochains.
+On morphisms it is the normalized identification
+$`\operatorname{Hom}(K, L)[s - r] \cong \operatorname{Hom}(K[\![r]\!], L[\![s]\!])`: a cochain $`z`
+of degree $`p + s - r` from $`K` to $`L` goes to the cochain of degree $`p` from $`K[\![r]\!]` to
+$`L[\![s]\!]` whose component $`K[\![r]\!]^i \longrightarrow L[\![s]\!]^j` is $`(-1)^{r \cdot p}`
+times the component $`K^{i + r} \longrightarrow L^{j + s}` of $`z`
+({forward}`TauCeti.DGShiftClosure.shiftCochainEquiv_v`). That this is a DG functor is a check of
+every sign in {module}`TauCeti.CategoryTheory.DG.ShiftClosure.Basic` against Mathlib's shift: the
+shift closure differential $`(-1)^{s - r} d` matches the differential $`\delta` of cochains between
+shifted complexes, and the shift closure composition sign $`(-1)^{(t - s) \cdot (p + s - r)}`
+matches the Koszul-signed composition of cochains.
 
 The identification is the general normalized identification of cochains between shifted
-complexes, `TauCeti.cochainShiftLinearEquiv`, precomposed with the defining identification
-`TauCeti.DGShiftClosure.dgHomEquiv` of the Hom complexes of the shift closure.
+complexes, {name}`TauCeti.cochainShiftLinearEquiv`, precomposed with the defining identification
+{name}`TauCeti.DGShiftClosure.dgHomEquiv` of the Hom complexes of the shift closure.
 
 ## Main definitions
 
-* `TauCeti.DGShiftClosure.shiftCochainEquiv`: the normalized identification
-  `Hom(K, L)[s - r] ≅ Hom(K⟦r⟧, L⟦s⟧)` in each degree.
-* `TauCeti.DGShiftClosure.toCochainComplex`: the DG functor `K[r] ↦ K⟦r⟧`.
+* {forward}`TauCeti.DGShiftClosure.shiftCochainEquiv`: the normalized identification
+  $`\operatorname{Hom}(K, L)[s - r] \cong \operatorname{Hom}(K[\![r]\!], L[\![s]\!])` in each
+  degree.
+* {forward}`TauCeti.DGShiftClosure.toCochainComplex`: the DG functor $`K[r] \mapsto K[\![r]\!]`.
 
 ## Main results
 
-* `TauCeti.DGShiftClosure.shiftCochainEquiv_v`: the identification multiplies the underlying
-  cochain by `(-1)^(r * p)`.
-* `TauCeti.DGShiftClosure.isIso_toCochainComplex_map`: `K[r] ↦ K⟦r⟧` is an isomorphism on Hom
-  complexes.
+* {forward}`TauCeti.DGShiftClosure.shiftCochainEquiv_v`: the identification multiplies the
+  underlying cochain by $`(-1)^{r \cdot p}`.
+* {forward}`TauCeti.DGShiftClosure.isIso_toCochainComplex_map`: $`K[r] \mapsto K[\![r]\!]` is an
+  isomorphism on Hom complexes.
 
 ## References
 
-* A. I. Bondal and M. M. Kapranov, *Enhanced triangulated categories*, Section 1.
-* B. Keller, *Deriving DG categories*, Section 1.
+* A. I. Bondal and M. M. Kapranov, _Enhanced triangulated categories_, Section 1.
+* B. Keller, _Deriving DG categories_, Section 1.
 -/
 
 public section
@@ -62,16 +68,18 @@ universe v u
 
 variable (R : Type v) [CommRing R] {V : Type u} [Category.{v} V] [Preadditive V] [Linear R V]
 
-/-- The **normalized identification** `Hom(K, L)[s - r] ≅ Hom(K⟦r⟧, L⟦s⟧)` in degree `n`: a
-morphism `K[r] ⟶ L[s]` of degree `n` in the shift closure, that is, a cochain `z` of degree
-`n + (s - r)` from `K` to `L`, goes to the cochain from `K⟦r⟧` to `L⟦s⟧` with components
-`(-1)^(r * n) • z^(i + r, j + s)`. -/
+/-- The *normalized identification*
+$`\operatorname{Hom}(K, L)[s - r] \cong \operatorname{Hom}(K[\![r]\!], L[\![s]\!])` in degree
+{lean}`n`: a morphism $`K[r] \longrightarrow L[s]` of degree {lean}`n` in the shift closure, that
+is, a cochain $`z` of degree $`n + (s - r)` from $`K` to $`L`, goes to the cochain from
+$`K[\![r]\!]` to $`L[\![s]\!]` with components $`(-1)^{r \cdot n} \cdot z^{i + r, j + s}`. -/
 noncomputable def shiftCochainEquiv (X Y : DGShiftClosure (CochainComplex V ℤ)) (n : ℤ) :
     DGHom R n X Y ≃ₗ[R] DGHom R n (X.obj⟦X.shift⟧) (Y.obj⟦Y.shift⟧) :=
   (dgHomEquiv R X Y n).trans (cochainShiftLinearEquiv R X.obj Y.obj X.shift Y.shift n)
 
-/-- The normalized identification multiplies the underlying cochain by `(-1)^(r * n)`: its
-component `K⟦r⟧^i ⟶ L⟦s⟧^j` is `(-1)^(r * n)` times the component `K^(i + r) ⟶ L^(j + s)`. -/
+/-- The normalized identification multiplies the underlying cochain by $`(-1)^{r \cdot n}`: its
+component $`K[\![r]\!]^i \longrightarrow L[\![s]\!]^j` is $`(-1)^{r \cdot n}` times the component
+$`K^{i + r} \longrightarrow L^{j + s}`. -/
 @[simp]
 theorem shiftCochainEquiv_v {X Y : DGShiftClosure (CochainComplex V ℤ)} {n : ℤ}
     (f : DGHom R n X Y) (i j : ℤ) (hij : i + n = j) :
@@ -90,8 +98,9 @@ private theorem δ_shiftCochainEquiv {X Y : DGShiftClosure (CochainComplex V ℤ
     (dgHomEquiv_dgDifferential R n f)).trans
       (δ_cochainShiftLinearEquiv R _ _ _ _ _ _ _).symm
 
-/-- The DG functor `K[r] ↦ K⟦r⟧` evaluating the formal shifts of cochain complexes, acting on
-morphisms by the normalized identification `TauCeti.DGShiftClosure.shiftCochainEquiv`. -/
+/-- The DG functor $`K[r] \mapsto K[\![r]\!]` evaluating the formal shifts of cochain complexes,
+acting on morphisms by the normalized identification
+{name}`TauCeti.DGShiftClosure.shiftCochainEquiv`. -/
 -- The body is exposed so that `(toCochainComplex R).obj X` is definitionally `X.obj⟦X.shift⟧`, as
 -- for `CategoryTheory.EnrichedFunctor.ofDGMap`.
 @[expose]
@@ -122,20 +131,20 @@ noncomputable def toCochainComplex :
       subst h
       exact ⟨(Z.shift - Y.shift) * (p + (Y.shift - X.shift)), by ring⟩)
 
-/-- The formal shift `K[r]` goes to the shifted complex `K⟦r⟧`. -/
+/-- The formal shift $`K[r]` goes to the shifted complex $`K[\![r]\!]`. -/
 @[simp]
 theorem toCochainComplex_obj (X : DGShiftClosure (CochainComplex V ℤ)) :
     (toCochainComplex R).obj X = X.obj⟦X.shift⟧ :=
   rfl
 
-/-- The functor `K[r] ↦ K⟦r⟧` acts on morphisms by the normalized identification. -/
+/-- The functor $`K[r] \mapsto K[\![r]\!]` acts on morphisms by the normalized identification. -/
 theorem dgMap_toCochainComplex {X Y : DGShiftClosure (CochainComplex V ℤ)} {n : ℤ}
     (f : DGHom R n X Y) : (toCochainComplex R).dgMap n f = shiftCochainEquiv R X Y n f :=
   (EnrichedFunctor.dgMap_apply _ f).trans rfl
 
-/-- **Formal shifts of cochain complexes are cochain shifts**: the DG functor `K[r] ↦ K⟦r⟧` is
-an isomorphism on Hom complexes, so the shift-closure signs agree with Mathlib's cochain
-shifts. -/
+/-- *Formal shifts of cochain complexes are cochain shifts*: the DG functor
+$`K[r] \mapsto K[\![r]\!]` is an isomorphism on Hom complexes, so the shift-closure signs agree with
+Mathlib's cochain shifts. -/
 instance isIso_toCochainComplex_map (X Y : DGShiftClosure (CochainComplex V ℤ)) :
     IsIso ((toCochainComplex R).map X Y) :=
   have (n : ℤ) : IsIso (((toCochainComplex R).map X Y).f n) :=

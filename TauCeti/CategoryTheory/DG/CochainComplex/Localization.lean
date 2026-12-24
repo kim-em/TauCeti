@@ -8,57 +8,67 @@ module
 public import TauCeti.Algebra.Homology.ModelCategory.KInjective.Resolution
 public import TauCeti.AlgebraicTopology.DGNerve.Nerve
 public import TauCeti.CategoryTheory.DG.CochainComplex.KInjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complexes in the K-injective enhancement of the derived category
 
-Let `C` be an `R`-linear Grothendieck abelian category. The differential graded nerve of the
-K-injective complexes, `dgNerve R (KInjectiveDGCategory C)`, is a quasicategory whose homotopy
-category is `DerivedCategory C` (`TauCeti.KInjectiveDGCategory.dgNerveHomotopyCategoryEquiv`). This
-file constructs the map of simplicial sets from the nerve of the category of all unbounded cochain
-complexes to this quasicategory which sends a complex to its K-injective replacement, and shows
-that it behaves like the localization functor at the quasi-isomorphisms:
+Let $`C` be an $`R`-linear Grothendieck abelian category. The differential graded nerve of the
+K-injective complexes, {name (full := TauCeti.dgNerve)}`dgNerve` $`R` applied to
+{name (full := TauCeti.KInjectiveDGCategory)}`KInjectiveDGCategory` $`C`, is a quasicategory whose
+homotopy category is {name}`DerivedCategory` $`C`
+({name}`TauCeti.KInjectiveDGCategory.dgNerveHomotopyCategoryEquiv`). This file constructs the map of
+simplicial sets from the nerve of the category of all unbounded cochain complexes to this
+quasicategory which sends a complex to its K-injective replacement, and shows that it behaves like
+the localization functor at the quasi-isomorphisms:
 
-* an edge `f : K ⟶ L` of the nerve becomes an equivalence exactly when `f` is a
-  quasi-isomorphism (`TauCeti.KInjectiveDGCategory.isEquivalence_edgeMk_map_fromNerve_iff`);
+* an edge $`f : K \longrightarrow L` of the nerve becomes an equivalence exactly when $`f` is a
+  quasi-isomorphism
+  ({forward}`TauCeti.KInjectiveDGCategory.isEquivalence_edgeMk_map_fromNerve_iff`);
 * every vertex is equivalent to the image of a complex, so the map is essentially surjective on
-  homotopy categories (`TauCeti.KInjectiveDGCategory.essSurj_mapHomotopyCategory_fromNerve`);
-* under the identification of the homotopy category with `DerivedCategory C`, the class of the
-  image of `f` is `DerivedCategory.Q.map f`
-  (`TauCeti.KInjectiveDGCategory.dgNerveHomotopyCategoryEquiv_functor_map_homMk_fromNerve`), so two
-  maps of complexes give homotopic edges exactly when they agree in the derived category.
+  homotopy categories
+  ({forward}`TauCeti.KInjectiveDGCategory.essSurj_mapHomotopyCategory_fromNerve`);
+* under the identification of the homotopy category with {name}`DerivedCategory` $`C`, the class of
+  the image of $`f` is the image of $`f` under {name}`DerivedCategory.Q`
+  ({forward}`TauCeti.KInjectiveDGCategory.dgNerveHomotopyCategoryEquiv_functor_map_homMk_fromNerve`),
+  so two maps of complexes give homotopic edges exactly when they agree in the derived category.
 
-The replacement is `TauCeti.injectiveReplacement`, from the functorial factorization of the
+The replacement is {name}`TauCeti.injectiveReplacement`, from the functorial factorization of the
 injective model structure on unbounded complexes: the morphism from a complex to zero factors as a
 monomorphic quasi-isomorphism into a K-injective complex of injective objects, followed by a
 fibration. Functoriality of the factorization is what allows the replacement to act on simplices
 of every dimension, rather than on objects and morphisms one at a time.
 
-These are the properties of a localization functor that can be read off on homotopy categories
-and on edges. The universal property of `TauCeti.KInjectiveDGCategory.fromNerve` as a localization
-of quasicategories at the quasi-isomorphisms is not proved here.
+These are the properties of a localization functor that can be read off on homotopy categories and
+on edges. The universal property of {forward}`TauCeti.KInjectiveDGCategory.fromNerve` as a
+localization of quasicategories at the quasi-isomorphisms is not proved here.
 
 ## Main definitions
 
-* `TauCeti.KInjectiveDGCategory.replacementFunctor R C`: the K-injective replacement as a functor
-  into the underlying category of closed degree-zero morphisms of `KInjectiveDGCategory C`.
-* `TauCeti.KInjectiveDGCategory.fromNerve R C`: the induced map from the nerve of
-  `CochainComplex C ℤ` to the differential graded nerve of the K-injective complexes.
-* `TauCeti.KInjectiveDGCategory.fromNerveObjIso R K`: the identification of the image of `K` in
-  `DerivedCategory C` with `DerivedCategory.Q.obj K`.
+* {forward}`TauCeti.KInjectiveDGCategory.replacementFunctor` $`R` $`C`: the K-injective replacement
+  as a functor into the underlying category of closed degree-zero morphisms of
+  {name (full := TauCeti.KInjectiveDGCategory)}`KInjectiveDGCategory` $`C`.
+* {forward}`TauCeti.KInjectiveDGCategory.fromNerve` $`R` $`C`: the induced map from the nerve of
+  {name}`CochainComplex` $`C` $`\mathbb{Z}` to the differential graded
+  nerve of the K-injective complexes.
+* {forward}`TauCeti.KInjectiveDGCategory.fromNerveObjIso` $`R` $`K`: the identification of the image
+  of $`K` in {name}`DerivedCategory` $`C` with the image of $`K` under {name}`DerivedCategory.Q`.
 
 ## Main results
 
-* `TauCeti.KInjectiveDGCategory.isEquivalence_edgeMk_map_fromNerve_iff`: detection of
+* {forward}`TauCeti.KInjectiveDGCategory.isEquivalence_edgeMk_map_fromNerve_iff`: detection of
   quasi-isomorphisms.
-* `TauCeti.KInjectiveDGCategory.essSurj_mapHomotopyCategory_fromNerve`: essential surjectivity.
-* `TauCeti.KInjectiveDGCategory.dgNerveHomotopyCategoryEquiv_functor_map_homMk_fromNerve` and
-  `TauCeti.KInjectiveDGCategory.mapHomotopyCategory_fromNerve_map_homMk_eq_iff`: compatibility
-  with `DerivedCategory.Q`.
+* {forward}`TauCeti.KInjectiveDGCategory.essSurj_mapHomotopyCategory_fromNerve`: essential
+  surjectivity.
+* {forward}`TauCeti.KInjectiveDGCategory.dgNerveHomotopyCategoryEquiv_functor_map_homMk_fromNerve`
+  and {forward}`TauCeti.KInjectiveDGCategory.mapHomotopyCategory_fromNerve_map_homMk_eq_iff`:
+  compatibility with {name}`DerivedCategory.Q`.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Definition 1.3.5.8 and Proposition 1.3.5.15.
+* J. Lurie, _Higher Algebra_, Definition 1.3.5.8 and Proposition 1.3.5.15.
 * [Stacks: Theorem 079P](https://stacks.math.columbia.edu/tag/079P).
 -/
 
@@ -95,8 +105,8 @@ variable (R : Type v) [CommRing R] {C : Type u} [Category.{v} C] [Abelian C] [Li
 
 variable (C) in
 /-- The K-injective replacement as a functor from cochain complexes to the underlying category of
-closed degree-zero morphisms of the K-injective DG category. It sends a cochain map `f` to the
-closed morphism `Cochain.ofHom` of its replacement. -/
+closed degree-zero morphisms of the K-injective DG category. It sends a cochain map $`f` to the
+closed morphism {name}`Cochain.ofHom` of its replacement. -/
 -- Exposed so that its objects reduce to `TauCeti.KInjectiveDGCategory.replacement`: the
 -- vertices and edges of `TauCeti.KInjectiveDGCategory.fromNerve` are stated in those terms.
 @[expose] def replacementFunctor :
@@ -122,8 +132,8 @@ theorem replacementFunctor_obj (K : CochainComplex C ℤ) :
     (replacementFunctor R C).obj K = ForgetEnrichment.of _ (replacement K) :=
   rfl
 
-/-- The closed degree-zero morphism given by the replacement functor on a cochain map `f` is
-`Cochain.ofHom` of the replacement of `f`. -/
+/-- The closed degree-zero morphism given by the replacement functor on a cochain map {lean}`f` is
+{name}`Cochain.ofHom` of the replacement of {lean}`f`. -/
 @[simp]
 theorem dgClosedHom_replacementFunctor_map {K L : CochainComplex C ℤ} (f : K ⟶ L) :
     dgClosedHom R ((replacementFunctor R C).map f) =
@@ -132,24 +142,25 @@ theorem dgClosedHom_replacementFunctor_map {K L : CochainComplex C ℤ} (f : K �
   (dgClosedHom_dgClosedHomOf R _ _).trans (cochainHomLinearEquivDGCycles_apply_coe R _)
 
 variable (C) in
-/-- **The K-injective enhancement as a target for complexes.** The map from the nerve of the
-category of unbounded cochain complexes to the differential graded nerve of the K-injective
-complexes which replaces each string of cochain maps by its K-injective replacement, with all
-higher coherences zero. It inverts exactly the quasi-isomorphisms
-(`TauCeti.KInjectiveDGCategory.isEquivalence_edgeMk_map_fromNerve_iff`) and induces
-`DerivedCategory.Q` on homotopy categories
-(`TauCeti.KInjectiveDGCategory.dgNerveHomotopyCategoryEquiv_functor_map_homMk_fromNerve`). -/
+/-- *The K-injective enhancement as a target for complexes.* The map from the nerve of the category
+of unbounded cochain complexes to the differential graded nerve of the K-injective complexes which
+replaces each string of cochain maps by its K-injective replacement, with all higher coherences
+zero. It inverts exactly the quasi-isomorphisms
+({forward}`TauCeti.KInjectiveDGCategory.isEquivalence_edgeMk_map_fromNerve_iff`) and induces
+{name}`DerivedCategory.Q` on homotopy categories
+({forward}`TauCeti.KInjectiveDGCategory.dgNerveHomotopyCategoryEquiv_functor_map_homMk_fromNerve`).
+-/
 def fromNerve : nerve (CochainComplex C ℤ) ⟶ dgNerve R (KInjectiveDGCategory C) :=
   nerveMap (replacementFunctor R C) ≫ dgNerve.fromNerve R (KInjectiveDGCategory C)
 
-/-- The map `TauCeti.KInjectiveDGCategory.fromNerve` sends a string of cochain maps to the simplex
-given by the string of its K-injective replacements. -/
+/-- The map {name}`TauCeti.KInjectiveDGCategory.fromNerve` sends a string of cochain maps to the
+simplex given by the string of its K-injective replacements. -/
 theorem fromNerve_app_apply {Δ : SimplexCategoryᵒᵖ} (x : (nerve (CochainComplex C ℤ)).obj Δ) :
     (fromNerve R C).app Δ x =
       DGNerve.Simplex.ofComposableArrows ((nerveMap (replacementFunctor R C)).app Δ x) :=
   dgNerve.fromNerve_app_apply R _ _
 
-/-- The vertex of a complex `K` is sent to the vertex of its K-injective replacement. -/
+/-- The vertex of a complex {lean}`K` is sent to the vertex of its K-injective replacement. -/
 @[simp]
 theorem fromNerve_app_nerveEquiv_symm (K : CochainComplex C ℤ) :
     (fromNerve R C).app (op ⦋0⦌) (nerveEquiv.symm K) =
@@ -160,8 +171,8 @@ theorem fromNerve_app_nerveEquiv_symm (K : CochainComplex C ℤ) :
     Eq.trans (b := replacement K) rfl
       (by rw [dgNerveEquiv_symm_apply, DGNerve.Simplex.vertex_obj])
 
-/-- The edge of a cochain map `f` is sent to the edge of the closed morphism given by the
-replacement of `f`. -/
+/-- The edge of a cochain map {lean}`f` is sent to the edge of the closed morphism given by the
+replacement of {lean}`f`. -/
 theorem fromNerve_app_mk₁ {K L : CochainComplex C ℤ} (f : K ⟶ L) :
     (fromNerve R C).app (op ⦋1⦌) (ComposableArrows.mk₁ f) =
       DGNerve.Simplex.edge (R := R)
@@ -172,9 +183,9 @@ theorem fromNerve_app_mk₁ {K L : CochainComplex C ℤ} (f : K ⟶ L) :
     ((DGNerve.Simplex.ofComposableArrows_coh_empty _ _).trans
       (dgClosedHom_replacementFunctor_map R f))))
 
-/-- **Quasi-isomorphisms are detected in the K-injective enhancement.** The edge of a cochain map
-`f` becomes an equivalence of the differential graded nerve of K-injective complexes exactly when
-`f` is a quasi-isomorphism. -/
+/-- *Quasi-isomorphisms are detected in the K-injective enhancement.* The edge of a cochain map
+{lean}`f` becomes an equivalence of the differential graded nerve of K-injective complexes exactly
+when {lean}`f` is a quasi-isomorphism. -/
 theorem isEquivalence_edgeMk_map_fromNerve_iff {K L : CochainComplex C ℤ} (f : K ⟶ L) :
     ((nerve.edgeMk f).map (fromNerve R C)).IsEquivalence ↔ QuasiIso f := by
   rw [Edge.isEquivalence_iff_of_edge_eq (e := (nerve.edgeMk f).map (fromNerve R C))
@@ -183,9 +194,9 @@ theorem isEquivalence_edgeMk_map_fromNerve_iff {K L : CochainComplex C ℤ} (f :
       ((fromNerve_app_mk₁ R f).trans (dgNerve.edgeMk_edge R _ _).symm),
     isEquivalence_edgeMk_iff_quasiIso R C, quasiIso_injectiveReplacement_map_iff]
 
-/-- **Every object of the K-injective enhancement is the image of a complex**, up to equivalence:
-a K-injective complex `K` is equivalent to its replacement through the quasi-isomorphism
-`TauCeti.ιInjectiveReplacement`. Hence `TauCeti.KInjectiveDGCategory.fromNerve` is
+/-- *Every object of the K-injective enhancement is the image of a complex*, up to equivalence:
+a K-injective complex $`K` is equivalent to its replacement through the quasi-isomorphism
+{name}`TauCeti.ιInjectiveReplacement`. Hence {name}`TauCeti.KInjectiveDGCategory.fromNerve` is
 essentially surjective on homotopy categories. -/
 instance essSurj_mapHomotopyCategory_fromNerve :
     (mapHomotopyCategory (fromNerve R C)).EssSurj := by
@@ -205,8 +216,8 @@ instance essSurj_mapHomotopyCategory_fromNerve :
 
 variable [HasDerivedCategory.{w'} C]
 
-/-- The image in `DerivedCategory C` of the vertex of the K-injective replacement of a complex `K`
-is the image of that replacement under `HomotopyCategory.quotient C _ ⋙ Qh`. -/
+/-- The image in {lean}`DerivedCategory C` of the vertex of the K-injective replacement of a complex
+{lean}`K` is the image of that replacement under {lean}`HomotopyCategory.quotient C _ ⋙ Qh`. -/
 theorem dgNerveHomotopyCategoryEquiv_functor_obj_mk_replacement (K : CochainComplex C ℤ) :
     (dgNerveHomotopyCategoryEquiv R C).functor.obj
         (HomotopyCategory.mk ((dgNerveEquiv R _).symm (replacement K))) =
@@ -215,9 +226,9 @@ theorem dgNerveHomotopyCategoryEquiv_functor_obj_mk_replacement (K : CochainComp
     dgNerve.fromHomotopyCategory_obj_mk, Equiv.apply_symm_apply, toDerivedCategory_obj,
     DGHomotopyCategory.underlying_of, Functor.comp_obj]
 
-/-- The identification of the image in `DerivedCategory C` of a vertex equal to the vertex of the
-replacement of `K` with `DerivedCategory.Q.obj K`. Stating it for an arbitrary vertex `x` lets the
-naturality computation substitute `x`. -/
+/-- The identification of the image in {lean}`DerivedCategory C` of a vertex equal to the vertex of
+the replacement of {lean}`K` with {lean}`DerivedCategory.Q.obj K`. Stating it for an arbitrary
+vertex {lean}`x` lets the naturality computation substitute {lean}`x`. -/
 private def objIsoOfEq {K : CochainComplex C ℤ} {x : (dgNerve R (KInjectiveDGCategory C)) _⦋0⦌}
     (hx : x = (dgNerveEquiv R _).symm (replacement K)) :
     (dgNerveHomotopyCategoryEquiv R C).functor.obj (HomotopyCategory.mk x) ≅ Q.obj K :=
@@ -251,18 +262,19 @@ private lemma map_homMk_comp_objIsoOfEq_hom {K L : CochainComplex C ℤ} (f : K 
   rw [IsIso.eq_inv_comp, ← Functor.map_comp_assoc, ← (ιInjectiveReplacement C).naturality f,
     Functor.id_map, Functor.map_comp_assoc, IsIso.hom_inv_id, Category.comp_id]
 
-/-- The image in `DerivedCategory C` of the vertex of a complex `K` is `DerivedCategory.Q.obj K`:
-the identification is the inverse of `Q` of the quasi-isomorphism from `K` to its K-injective
-replacement. -/
+/-- The image in {lean}`DerivedCategory C` of the vertex of a complex {lean}`K` is
+{lean}`DerivedCategory.Q.obj K`: the identification is the inverse of {name}`Q` of the
+quasi-isomorphism from {lean}`K` to its K-injective replacement. -/
 def fromNerveObjIso (K : CochainComplex C ℤ) :
     (dgNerveHomotopyCategoryEquiv R C).functor.obj
         ((mapHomotopyCategory (fromNerve R C)).obj (HomotopyCategory.mk (nerveEquiv.symm K))) ≅
       Q.obj K :=
   objIsoOfEq R (fromNerve_app_nerveEquiv_symm R K)
 
-/-- The identification `TauCeti.KInjectiveDGCategory.fromNerveObjIso R K` identifies the image of
-`K` with the class of its K-injective replacement, and then applies `quotientCompQhIso` and the
-inverse of `DerivedCategory.Q` of the quasi-isomorphism from `K` to its replacement. -/
+/-- The identification {lean}`TauCeti.KInjectiveDGCategory.fromNerveObjIso R K` identifies the image
+of {lean}`K` with the class of its K-injective replacement, and then applies
+{name}`quotientCompQhIso` and the inverse of {name}`DerivedCategory.Q` of the quasi-isomorphism from
+{lean}`K` to its replacement. -/
 theorem fromNerveObjIso_hom (K : CochainComplex C ℤ) :
     (fromNerveObjIso R K).hom =
       eqToHom ((congrArg (fun x ↦ (dgNerveHomotopyCategoryEquiv R C).functor.obj
@@ -275,10 +287,10 @@ theorem fromNerveObjIso_hom (K : CochainComplex C ℤ) :
   -- The two transports differ only in how the class of the replacement of `K` is presented.
   rfl
 
-/-- **The K-injective enhancement induces the localization functor on homotopy categories.**
+/-- *The K-injective enhancement induces the localization functor on homotopy categories.*
 Under the identification of the homotopy category of the differential graded nerve of K-injective
-complexes with `DerivedCategory C`, the class of the edge of a cochain map `f` is
-`DerivedCategory.Q.map f`. -/
+complexes with {lean}`DerivedCategory C`, the class of the edge of a cochain map {lean}`f` is
+{lean}`DerivedCategory.Q.map f`. -/
 theorem dgNerveHomotopyCategoryEquiv_functor_map_homMk_fromNerve {K L : CochainComplex C ℤ}
     (f : K ⟶ L) :
     (dgNerveHomotopyCategoryEquiv R C).functor.map

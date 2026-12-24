@@ -7,24 +7,38 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor
 public import Mathlib.CategoryTheory.Functor.Currying
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensionality, composition, underlying lax functors, and pullbacks for pseudofunctors
 
-Composition is associative on the full pseudofunctor data (`Pseudofunctor.comp_assoc`), and its
-actions on objects, 1-morphisms, 2-morphisms, and comparison isomorphisms expand
-componentwise (`Pseudofunctor.comp_obj`, `Pseudofunctor.comp_map`, `Pseudofunctor.comp_map₂`,
-`Pseudofunctor.comp_mapId_hom`, `Pseudofunctor.comp_mapId_inv`, `Pseudofunctor.comp_mapComp_hom`,
-`Pseudofunctor.comp_mapComp_inv`).
+Composition is associative on the full pseudofunctor data
+({forward (full := CategoryTheory.Pseudofunctor.comp_assoc)}`Pseudofunctor.comp_assoc`), and its
+actions on objects, 1-morphisms, 2-morphisms, and comparison isomorphisms expand componentwise
+({forward (full := CategoryTheory.Pseudofunctor.comp_obj)}`Pseudofunctor.comp_obj`,
+{forward (full := CategoryTheory.Pseudofunctor.comp_map)}`Pseudofunctor.comp_map`,
+{forward (full := CategoryTheory.Pseudofunctor.comp_map₂)}`Pseudofunctor.comp_map₂`,
+{forward (full := CategoryTheory.Pseudofunctor.comp_mapId_hom)}`Pseudofunctor.comp_mapId_hom`,
+{forward (full := CategoryTheory.Pseudofunctor.comp_mapId_inv)}`Pseudofunctor.comp_mapId_inv`,
+{forward (full := CategoryTheory.Pseudofunctor.comp_mapComp_hom)}`Pseudofunctor.comp_mapComp_hom`,
+{forward (full := CategoryTheory.Pseudofunctor.comp_mapComp_inv)}`Pseudofunctor.comp_mapComp_inv`).
 
 The composition comparison is natural in the pair of composable 1-morphisms
-(`Pseudofunctor.mapCompNatIso`). We bundle it as a natural isomorphism between composing then
-applying a hom-functor and applying the two hom-functors then composing.
+({forward (full := CategoryTheory.Pseudofunctor.mapCompNatIso)}`Pseudofunctor.mapCompNatIso`). We
+bundle it as a natural isomorphism between composing then applying a hom-functor and applying the
+two hom-functors then composing.
 
-Extensionality of pseudofunctors (`Pseudofunctor.hext`, `Pseudofunctor.ext_toLax`) and
-compatibility of `toLax` with identity and composition (`Pseudofunctor.id_toLax`,
-`Pseudofunctor.comp_toLax`), the unit laws for pseudofunctor composition
-(`Pseudofunctor.id_comp`, `Pseudofunctor.comp_id`), together with
+Extensionality of pseudofunctors
+({forward (full := CategoryTheory.Pseudofunctor.hext)}`Pseudofunctor.hext`,
+{forward (full := CategoryTheory.Pseudofunctor.ext_toLax)}`Pseudofunctor.ext_toLax`) and
+compatibility of {name (full := CategoryTheory.Pseudofunctor.toLax)}`toLax` with identity and
+composition ({forward (full := CategoryTheory.Pseudofunctor.id_toLax)}`Pseudofunctor.id_toLax`,
+{forward (full := CategoryTheory.Pseudofunctor.comp_toLax)}`Pseudofunctor.comp_toLax`), the unit
+laws for pseudofunctor composition
+({forward (full := CategoryTheory.Pseudofunctor.id_comp)}`Pseudofunctor.id_comp`,
+{forward (full := CategoryTheory.Pseudofunctor.comp_id)}`Pseudofunctor.comp_id`), together with
 pulling back bicategorical operations through a locally fully faithful pseudofunctor.
 
 For a locally fully faithful pseudofunctor, local preimages preserve whiskering and coherence
@@ -41,8 +55,9 @@ namespace CategoryTheory.Pseudofunctor
 
 open Bicategory
 
-/-- A family of comparison isomorphisms for a pair of arrows agrees with `F.mapComp'`
-at every factorization if it agrees with `F.mapComp` at the composite itself. -/
+/-- A family of comparison isomorphisms for a pair of arrows agrees with
+{name}`CategoryTheory.Pseudofunctor.mapComp'` of $`F` at every factorization if it agrees with
+{lean}`F.mapComp` at the composite itself. -/
 lemma mapComp'_eq_of_mapComp {A B : Type*} [Bicategory A] [Bicategory B] (F : A ⥤ᵖ B)
     {p q r : A} (g : p ⟶ q) (h : q ⟶ r)
     (c : ∀ k : p ⟶ r, g ≫ h = k → (F.map k ≅ F.map g ≫ F.map h))

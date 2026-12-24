@@ -10,64 +10,74 @@ public import Mathlib.CategoryTheory.Retract
 public import TauCeti.CategoryTheory.DG.ClosedCategory
 public import TauCeti.CategoryTheory.DG.HomComplexData
 public import TauCeti.CategoryTheory.DG.QuasiEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Karoubi envelope of a differential graded category
 
-An object of the DG Karoubi envelope of a DG category `C` is a pair `(X, p)` of an object `X`
-of `C` and a closed idempotent `p : X ⟶ X` of degree zero.  The Hom complex from `(X, p)` to
-`(Y, q)` is the subcomplex of `Hom(X, Y)` of the morphisms `f` with `p ≫ f = f = f ≫ q`.  It is
-closed under the differential because `p` and `q` are closed of degree zero, so the Leibniz rule
-gives `p ≫ d f = d (p ≫ f)`.  Composition is that of `C` and the identity of `(X, p)` is `p`.
+An object of the DG Karoubi envelope of a DG category $`C` is a pair $`(X, p)` of an object
+{forward (full := TauCeti.DGKaroubi.X)}`X` of $`C` and a closed idempotent
+$`p : X \longrightarrow X` of degree zero. The Hom complex from $`(X, p)` to $`(Y, q)` is the
+subcomplex of $`\operatorname{Hom}(X, Y)` of the morphisms $`f` with $`p \gg f = f = f \gg q`. It is
+closed under the differential because {forward (full := TauCeti.DGKaroubi.p)}`p` and $`q` are closed
+of degree zero, so the Leibniz rule gives $`p \gg d f = d (p \gg f)`. Composition is that of $`C`
+and the identity of $`(X, p)` is {forward (full := TauCeti.DGKaroubi.p)}`p`.
 
-This is the chain-level counterpart of Mathlib's `CategoryTheory.Idempotents.Karoubi`, whose
-construction it follows: the idempotents are split at the level of Hom complexes rather than only
-in an underlying category.  Applied to a pretriangulated envelope it is the candidate DG model of
-an idempotent completion, as for perfect derived categories.  Only closed idempotents are split
-here; `H⁰` of the envelope is compared with the idempotent completion of `H⁰` in
-`TauCeti.CategoryTheory.DG.Karoubi.HomotopyCategory`.
+This is the chain-level counterpart of Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Idempotents.Karoubi")}`CategoryTheory.Idempotents.Karoubi`,
+whose construction it follows: the idempotents are split at the level of Hom complexes rather than
+only in an underlying category. Applied to a pretriangulated envelope it is the candidate DG model
+of an idempotent completion, as for perfect derived categories. Only closed idempotents are split
+here; $`H^0` of the envelope is compared with the idempotent completion of $`H^0` in
+{module -checked}`TauCeti.CategoryTheory.DG.Karoubi.HomotopyCategory`.
 
-The embedding `X ↦ (X, 1)` is a DG functor which is an isomorphism on every Hom complex, hence
-quasi-fully faithful.  Every object of the envelope is a retract, in the category `Z⁰` of closed
-degree-zero morphisms, of an object in the image of this embedding, and every idempotent of `Z⁰`
-of the envelope splits: `Z⁰` of the envelope is idempotent complete.
+The embedding $`X \mapsto (X, 1)` is a DG functor which is an isomorphism on every Hom complex,
+hence quasi-fully faithful. Every object of the envelope is a retract, in the category $`Z^0` of
+closed degree-zero morphisms, of an object in the image of this embedding, and every idempotent of
+$`Z^0` of the envelope splits: $`Z^0` of the envelope is idempotent complete.
 
 ## Main definitions
 
-* `TauCeti.DGKaroubi`: the objects of the DG Karoubi envelope.
-* `TauCeti.DGKaroubi.homSubmodule`: its morphisms of a fixed degree, as morphisms of `C`.
-* `TauCeti.DGKaroubi.instDGCategory`: the DG category structure.
-* `TauCeti.DGKaroubi.dgHomVal` and `TauCeti.DGKaroubi.dgHomMk`: the underlying morphism of `C`
-  of a morphism of the envelope, and the morphism of the envelope with a given underlying one.
-* `TauCeti.DGKaroubi.homProj` and `TauCeti.DGKaroubi.homComplexRetract`: the projection
-  `f ↦ p ≫ f ≫ q`, and the Hom complex from `P = (X, p)` to `Q = (Y, q)` as a retract of the Hom
-  complex from `X` to `Y`.
-* `TauCeti.DGKaroubi.toDGKaroubi`: the embedding `X ↦ (X, 1)`.
-* `TauCeti.DGKaroubi.closedHomMk`: the closed degree-zero morphism of the envelope with a given
-  underlying morphism, and `TauCeti.DGKaroubi.closedHom_ext` its extensionality lemma.
-  Composition and identities in `Z⁰` are computed by `TauCeti.DGKaroubi.dgHomVal_dgClosedHom_comp`
-  and `TauCeti.DGKaroubi.dgHomVal_dgClosedHom_id`.
-* `TauCeti.DGKaroubi.retract`: an object `(X, p)` as a retract of `(X, 1)` in `Z⁰`.
-* `TauCeti.DGKaroubi.ofIdempotent` and `TauCeti.DGKaroubi.retractOfIdempotent`: the object
-  `(X, e)` cut out by an idempotent `e` of `Z⁰` on `(X, p)`, as a retract of `(X, p)`.
+* {forward}`TauCeti.DGKaroubi`: the objects of the DG Karoubi envelope.
+* {forward}`TauCeti.DGKaroubi.homSubmodule`: its morphisms of a fixed degree, as morphisms of $`C`.
+* {forward}`TauCeti.DGKaroubi.instDGCategory`: the DG category structure.
+* {forward}`TauCeti.DGKaroubi.dgHomVal` and {forward}`TauCeti.DGKaroubi.dgHomMk`: the underlying
+  morphism of $`C` of a morphism of the envelope, and the morphism of the envelope with a given
+  underlying one.
+* {forward}`TauCeti.DGKaroubi.homProj` and {forward}`TauCeti.DGKaroubi.homComplexRetract`: the
+  projection $`f \mapsto p \gg f \gg q`, and the Hom complex from $`P = (X, p)` to $`Q = (Y, q)` as
+  a retract of the Hom complex from {forward (full := TauCeti.DGKaroubi.X)}`X` to $`Y`.
+* {forward}`TauCeti.DGKaroubi.toDGKaroubi`: the embedding $`X \mapsto (X, 1)`.
+* {forward}`TauCeti.DGKaroubi.closedHomMk`: the closed degree-zero morphism of the envelope with a
+  given underlying morphism, and {forward}`TauCeti.DGKaroubi.closedHom_ext` its extensionality
+  lemma. Composition and identities in $`Z^0` are computed by
+  {forward}`TauCeti.DGKaroubi.dgHomVal_dgClosedHom_comp` and
+  {forward}`TauCeti.DGKaroubi.dgHomVal_dgClosedHom_id`.
+* {forward}`TauCeti.DGKaroubi.retract`: an object $`(X, p)` as a retract of $`(X, 1)` in $`Z^0`.
+* {forward}`TauCeti.DGKaroubi.ofIdempotent` and {forward}`TauCeti.DGKaroubi.retractOfIdempotent`:
+  the object $`(X, e)` cut out by an idempotent $`e` of $`Z^0` on $`(X, p)`, as a retract of
+  $`(X, p)`.
 
 ## Main results
 
-* `TauCeti.DGKaroubi.dgHomVal_dgComp`, `TauCeti.DGKaroubi.dgHomVal_dgDifferential` and
-  `TauCeti.DGKaroubi.dgHomVal_dgId`: composition and the differential are those of `C`, and the
-  identity of `(X, p)` is `p`.
-* `TauCeti.DGKaroubi.isIso_map_toDGKaroubi` and
-  `TauCeti.DGKaroubi.isQuasiFullyFaithful_toDGKaroubi`: the embedding is an isomorphism on Hom
-  complexes, hence quasi-fully faithful.
-* `TauCeti.DGKaroubi.retractOfIdempotent_r_i` and `TauCeti.DGKaroubi.isIdempotentComplete`:
-  idempotents split in `Z⁰` of the envelope.
+* {forward}`TauCeti.DGKaroubi.dgHomVal_dgComp`, {forward}`TauCeti.DGKaroubi.dgHomVal_dgDifferential`
+  and {forward}`TauCeti.DGKaroubi.dgHomVal_dgId`: composition and the differential are those of
+  $`C`, and the identity of $`(X, p)` is {forward (full := TauCeti.DGKaroubi.p)}`p`.
+* {forward}`TauCeti.DGKaroubi.isIso_map_toDGKaroubi` and
+  {forward}`TauCeti.DGKaroubi.isQuasiFullyFaithful_toDGKaroubi`: the embedding is an isomorphism on
+  Hom complexes, hence quasi-fully faithful.
+* {forward}`TauCeti.DGKaroubi.retractOfIdempotent_r_i` and
+  {forward}`TauCeti.DGKaroubi.isIdempotentComplete`: idempotents split in $`Z^0` of the envelope.
 
 ## References
 
-* P. Balmer and M. Schlichting, *Idempotent completion of triangulated categories*, Journal of
+* P. Balmer and M. Schlichting, _Idempotent completion of triangulated categories_, Journal of
   Algebra 236 (2001), Section 1.
-* Joël Riou and the Mathlib contributors, `Mathlib.CategoryTheory.Idempotents.Karoubi`, the
-  ordinary Karoubi envelope whose objects, morphisms and identities are mirrored here.
+* Joël Riou and the Mathlib contributors,
+  {module -checked}`Mathlib.CategoryTheory.Idempotents.Karoubi`, the ordinary Karoubi envelope whose
+  objects, morphisms and identities are mirrored here.
 -/
 
 public section
@@ -80,8 +90,9 @@ universe v u
 
 variable (R : Type v) [CommRing R] (C : Type u) [DGCategory R C]
 
-/-- An object of the **DG Karoubi envelope** of a DG category `C`: an object `X` of `C` with a
-closed idempotent `p : X ⟶ X` of degree zero. -/
+/-- An object of the *DG Karoubi envelope* of a DG category {lean}`C`: an object
+{forward (full := TauCeti.DGKaroubi.X)}`X` of {lean}`C` with a closed idempotent
+$`p : X \longrightarrow X` of degree zero. -/
 @[ext]
 structure DGKaroubi where
   /-- The underlying object. -/
@@ -101,8 +112,9 @@ variable {R C}
 
 /-! ### Morphisms of a fixed degree -/
 
-/-- The morphisms of degree `n` from `P` to `Q` in the Karoubi envelope: the morphisms
-`f : P.X ⟶ Q.X` of degree `n` with `P.p ≫ f = f` and `f ≫ Q.p = f`. -/
+/-- The morphisms of degree {lean}`n` from {lean}`P` to {lean}`Q` in the Karoubi envelope: the
+morphisms $`f` in {lean}`DGHom R n P.X Q.X` (of degree {lean}`n`) with $`f` unchanged by
+precomposition with {lean}`P.p` and by postcomposition with {lean}`Q.p`. -/
 def homSubmodule (P Q : DGKaroubi R C) (n : ℤ) : Submodule R (DGHom R n P.X Q.X) where
   carrier := {f | dgComp R P.p f (zero_add n) = f ∧ dgComp R f Q.p (add_zero n) = f}
   add_mem' hf hg := ⟨by rw [dgComp_add, hf.1, hg.1], by rw [add_dgComp, hf.2, hg.2]⟩
@@ -115,7 +127,8 @@ theorem mem_homSubmodule {P Q : DGKaroubi R C} {n : ℤ} {f : DGHom R n P.X Q.X}
       dgComp R P.p f (zero_add n) = f ∧ dgComp R f Q.p (add_zero n) = f :=
   Iff.rfl
 
-/-- The idempotent of `P` is a degree-zero endomorphism of `P` in the Karoubi envelope. -/
+/-- The idempotent of {lean}`P` is a degree-zero endomorphism of {lean}`P` in the Karoubi envelope.
+-/
 theorem p_mem_homSubmodule (P : DGKaroubi R C) : P.p ∈ homSubmodule P P 0 :=
   ⟨P.idem, P.idem⟩
 
@@ -132,7 +145,7 @@ theorem d_mem_homSubmodule {P Q : DGKaroubi R C} {i j : ℤ} {f : DGHom R i P.X 
   · rw [(dgHomComplex R P.X Q.X).shape i j hij]
     exact zero_mem _
 
-/-- Composition of `C` preserves the morphisms of the Karoubi envelope. -/
+/-- Composition of {lean}`C` preserves the morphisms of the Karoubi envelope. -/
 theorem dgComp_mem_homSubmodule {P Q S : DGKaroubi R C} {p q n : ℤ} {f : DGHom R p P.X Q.X}
     {g : DGHom R q Q.X S.X} (hf : f ∈ homSubmodule P Q p) (hg : g ∈ homSubmodule Q S q)
     (h : p + q = n) : dgComp R f g h ∈ homSubmodule P S n :=
@@ -172,7 +185,7 @@ private noncomputable def homComplex (P Q : DGKaroubi R C) :
   shape i j h := by rw [dHom_eq_zero P Q h]; rfl
   d_comp_d' i j k _ _ := by rw [← ModuleCat.ofHom_comp, dHom_comp_dHom]; rfl
 
-/-- Composition of morphisms of the Karoubi envelope, computed in `C`. -/
+/-- Composition of morphisms of the Karoubi envelope, computed in {lean}`C`. -/
 private noncomputable def comp {P Q S : DGKaroubi R C} (p q n : ℤ) (h : p + q = n) :
     homSubmodule P Q p →ₗ[R] homSubmodule Q S q →ₗ[R] homSubmodule P S n :=
   LinearMap.mk₂ R (fun f g ↦ ⟨dgComp R f.val g.val h, dgComp_mem_homSubmodule f.property g.property
@@ -183,8 +196,8 @@ private noncomputable def comp {P Q S : DGKaroubi R C} (p q n : ℤ) (h : p + q 
     (fun r f g ↦ Subtype.ext (dgComp_smul R r f.val g.val h))
 
 variable (R C) in
-/-- The **Hom-complex data of the DG Karoubi envelope**: the subcomplexes of morphisms absorbing
-the idempotents, with the composition of `C` and the idempotent of each object as its
+/-- The *Hom-complex data of the DG Karoubi envelope*: the subcomplexes of morphisms absorbing
+the idempotents, with the composition of {lean}`C` and the idempotent of each object as its
 identity. -/
 noncomputable def homComplexData : DGCategoryData R (DGKaroubi R C) where
   hom := homComplex
@@ -195,19 +208,19 @@ noncomputable def homComplexData : DGCategoryData R (DGKaroubi R C) where
   id_comp g := Subtype.ext g.property.1
   comp_id f := Subtype.ext f.property.2
 
-/-- **The DG Karoubi envelope is a differential graded category.** -/
+/-- *The DG Karoubi envelope is a differential graded category.* -/
 noncomputable instance instDGCategory : DGCategory R (DGKaroubi R C) :=
   (homComplexData R C).toDGCategory
 
 /-! ### Morphisms, differential, composition and identity -/
 
-/-- A morphism of degree `n` in the Karoubi envelope is a morphism of degree `n` of the
+/-- A morphism of degree {lean}`n` in the Karoubi envelope is a morphism of degree {lean}`n` of the
 underlying objects absorbing both idempotents. -/
 noncomputable def dgHomEquiv (P Q : DGKaroubi R C) (n : ℤ) :
     DGHom R n P Q ≃ₗ[R] homSubmodule P Q n :=
   LinearEquiv.refl R _
 
-/-- The underlying morphism of `C` of a morphism of the Karoubi envelope. -/
+/-- The underlying morphism of {lean}`C` of a morphism of the Karoubi envelope. -/
 noncomputable def dgHomVal {P Q : DGKaroubi R C} (n : ℤ) :
     DGHom R n P Q →ₗ[R] DGHom R n P.X Q.X :=
   (homSubmodule P Q n).subtype ∘ₗ (dgHomEquiv P Q n).toLinearMap
@@ -247,27 +260,27 @@ theorem dgHom_ext {P Q : DGKaroubi R C} {n : ℤ} {f g : DGHom R n P Q}
     (h : dgHomVal n f = dgHomVal n g) : f = g :=
   dgHomVal_injective h
 
-/-- The differential of the Karoubi envelope is the differential of `C`. -/
+/-- The differential of the Karoubi envelope is the differential of {lean}`C`. -/
 @[simp↓]
 theorem dgHomVal_dgDifferential {P Q : DGKaroubi R C} {n : ℤ} (f : DGHom R n P Q) :
     dgHomVal (n + 1) (dgDifferential R n f) = dgDifferential R n (dgHomVal n f) :=
   (congrArg Subtype.val ((homComplexData R C).dgDifferential_toDGCategory n f)).trans
     (dHom_apply P Q n (n + 1) _)
 
-/-- Composition in the Karoubi envelope is composition in `C`. -/
+/-- Composition in the Karoubi envelope is composition in {lean}`C`. -/
 @[simp↓]
 theorem dgHomVal_dgComp {P Q S : DGKaroubi R C} {p q n : ℤ} (f : DGHom R p P Q)
     (g : DGHom R q Q S) (h : p + q = n) :
     dgHomVal n (dgComp R f g h) = dgComp R (dgHomVal p f) (dgHomVal q g) h :=
   congrArg Subtype.val ((homComplexData R C).dgComp_toDGCategory f g h)
 
-/-- The identity of `P` in the Karoubi envelope is its idempotent. -/
+/-- The identity of {lean}`P` in the Karoubi envelope is its idempotent. -/
 @[simp↓]
 theorem dgHomVal_dgId (P : DGKaroubi R C) : dgHomVal 0 (dgId R P) = P.p :=
   congrArg Subtype.val ((homComplexData R C).dgId_toDGCategory P)
 
-/-- The morphism of the Karoubi envelope with underlying morphism `f`, a morphism of `C` absorbing
-both idempotents. -/
+/-- The morphism of the Karoubi envelope with underlying morphism {lean}`f`, a morphism of {lean}`C`
+absorbing both idempotents. -/
 noncomputable def dgHomMk {P Q : DGKaroubi R C} {n : ℤ} (f : DGHom R n P.X Q.X)
     (hf : f ∈ homSubmodule P Q n) : DGHom R n P Q :=
   (dgHomEquiv P Q n).symm ⟨f, hf⟩
@@ -292,13 +305,14 @@ theorem dgHomMk_smul {P Q : DGKaroubi R C} {n : ℤ} (r : R) (f : DGHom R n P.X 
     dgHomMk (r • f) (Submodule.smul_mem _ r hf) = r • dgHomMk f hf :=
   (rfl)
 
-/-- The differential of a morphism built from a morphism of `C` is built from its differential. -/
+/-- The differential of a morphism built from a morphism of {lean}`C` is built from its
+differential. -/
 theorem dgHomMk_dgDifferential {P Q : DGKaroubi R C} {n : ℤ} (f : DGHom R n P.X Q.X)
     (hf : f ∈ homSubmodule P Q n) :
     dgHomMk (dgDifferential R n f) (d_mem_homSubmodule hf) = dgDifferential R n (dgHomMk f hf) :=
   dgHom_ext (by rw [dgHomVal_dgDifferential, dgHomVal_dgHomMk, dgHomVal_dgHomMk])
 
-/-- The composite of morphisms built from morphisms of `C` is built from their composite. -/
+/-- The composite of morphisms built from morphisms of {lean}`C` is built from their composite. -/
 theorem dgHomMk_dgComp {P Q S : DGKaroubi R C} {p q n : ℤ} (f : DGHom R p P.X Q.X)
     (g : DGHom R q Q.X S.X) (hf : f ∈ homSubmodule P Q p) (hg : g ∈ homSubmodule Q S q)
     (h : p + q = n) :
@@ -306,13 +320,13 @@ theorem dgHomMk_dgComp {P Q S : DGKaroubi R C} {p q n : ℤ} (f : DGHom R p P.X 
       dgComp R (dgHomMk f hf) (dgHomMk g hg) h :=
   dgHom_ext (by rw [dgHomVal_dgComp, dgHomVal_dgHomMk, dgHomVal_dgHomMk, dgHomVal_dgHomMk])
 
-/-- The idempotent of `P`, as an endomorphism of `P`, is the identity of `P`. -/
+/-- The idempotent of {lean}`P`, as an endomorphism of {lean}`P`, is the identity of {lean}`P`. -/
 theorem dgHomMk_p (P : DGKaroubi R C) : dgHomMk P.p (p_mem_homSubmodule P) = dgId R P :=
   dgHom_ext (by rw [dgHomVal_dgHomMk, dgHomVal_dgId])
 
 /-! ### The Hom complex as a retract -/
 
-/-- The morphism `p ≫ f ≫ q` absorbs both idempotents. -/
+/-- The morphism $`p \gg f \gg q` absorbs both idempotents. -/
 theorem p_dgComp_dgComp_p_mem_homSubmodule (P Q : DGKaroubi R C) {n : ℤ}
     (f : DGHom R n P.X Q.X) :
     dgComp R P.p (dgComp R f Q.p (add_zero n)) (zero_add n) ∈ homSubmodule P Q n := by
@@ -321,8 +335,8 @@ theorem p_dgComp_dgComp_p_mem_homSubmodule (P Q : DGKaroubi R C) {n : ℤ}
   · rw [dgComp_assoc R P.p _ Q.p (zero_add n) (add_zero n) (by omega),
       dgComp_assoc R f Q.p Q.p (add_zero n) (zero_add 0) (by omega), Q.idem]
 
-/-- The differential commutes with `f ↦ p ≫ f ≫ q`, since `p` and `q` are closed of degree
-zero. -/
+/-- The differential commutes with $`f \mapsto p \gg f \gg q`, since {name}`p` and $`q` are closed
+of degree zero. -/
 theorem dgDifferential_p_dgComp_dgComp_p (P Q : DGKaroubi R C) {n : ℤ}
     (f : DGHom R n P.X Q.X) :
     dgDifferential R n (dgComp R P.p (dgComp R f Q.p (add_zero n)) (zero_add n)) =
@@ -330,8 +344,8 @@ theorem dgDifferential_p_dgComp_dgComp_p (P Q : DGKaroubi R C) {n : ℤ}
   rw [dgDifferential_dgComp_of_dgDifferential_eq_zero_left R P.dgDifferential_p,
     dgDifferential_dgComp_of_dgDifferential_eq_zero_right R f Q.dgDifferential_p]
 
-/-- The projection `f ↦ p ≫ f ≫ q` from the morphisms of degree `n` between the underlying
-objects onto the morphisms of degree `n` of the Karoubi envelope. -/
+/-- The projection $`f \mapsto p \gg f \gg q` from the morphisms of degree {lean}`n` between the
+underlying objects onto the morphisms of degree {lean}`n` of the Karoubi envelope. -/
 noncomputable def homProj (P Q : DGKaroubi R C) (n : ℤ) :
     DGHom R n P.X Q.X →ₗ[R] DGHom R n P Q where
   toFun f := dgHomMk _ (p_dgComp_dgComp_p_mem_homSubmodule P Q f)
@@ -339,19 +353,20 @@ noncomputable def homProj (P Q : DGKaroubi R C) (n : ℤ) :
   map_smul' r f := dgHom_ext <| by
     simp only [dgHomVal_dgHomMk, smul_dgComp, dgComp_smul, map_smul, RingHom.id_apply]
 
-/-- The underlying morphism of the projection of `f` is `p ≫ f ≫ q`. -/
+/-- The underlying morphism of the projection of {lean}`f` is $`p \gg f \gg q`. -/
 @[simp]
 theorem dgHomVal_homProj (P Q : DGKaroubi R C) {n : ℤ} (f : DGHom R n P.X Q.X) :
     dgHomVal n (homProj P Q n f) = dgComp R P.p (dgComp R f Q.p (add_zero n)) (zero_add n) :=
   dgHomVal_dgHomMk _ _
 
-/-- The projection `f ↦ p ≫ f ≫ q` is the identity on morphisms of the Karoubi envelope. -/
+/-- The projection $`f \mapsto p \gg f \gg q` is the identity on morphisms of the Karoubi envelope.
+-/
 @[simp]
 theorem homProj_dgHomVal {P Q : DGKaroubi R C} {n : ℤ} (f : DGHom R n P Q) :
     homProj P Q n (dgHomVal n f) = f :=
   dgHom_ext <| by rw [dgHomVal_homProj, dgHomVal_dgComp_p, p_dgComp_dgHomVal]
 
-/-- The projection `f ↦ p ≫ f ≫ q` commutes with the differential. -/
+/-- The projection $`f \mapsto p \gg f \gg q` commutes with the differential. -/
 @[simp]
 theorem homProj_dgDifferential (P Q : DGKaroubi R C) {n : ℤ} (f : DGHom R n P.X Q.X) :
     homProj P Q (n + 1) (dgDifferential R n f) = dgDifferential R n (homProj P Q n f) :=
@@ -359,9 +374,9 @@ theorem homProj_dgDifferential (P Q : DGKaroubi R C) {n : ℤ} (f : DGHom R n P.
     rw [dgHomVal_dgDifferential, dgHomVal_homProj, dgHomVal_homProj,
       dgDifferential_p_dgComp_dgComp_p]
 
-/-- **The Hom complex of the Karoubi envelope is a retract of the Hom complex of the underlying
-objects.**  The inclusion takes a morphism to its underlying morphism, and the retraction is the
-projection `f ↦ p ≫ f ≫ q`. -/
+/-- *The Hom complex of the Karoubi envelope is a retract of the Hom complex of the underlying
+objects.*  The inclusion takes a morphism to its underlying morphism, and the retraction is the
+projection $`f \mapsto p \gg f \gg q`. -/
 noncomputable def homComplexRetract (P Q : DGKaroubi R C) :
     Retract (dgHomComplex R P Q) (dgHomComplex R P.X Q.X) where
   i :=
@@ -382,13 +397,13 @@ noncomputable def homComplexRetract (P Q : DGKaroubi R C) :
     ext n f
     exact homProj_dgHomVal f
 
-/-- The inclusion of `homComplexRetract P Q` takes a morphism to its underlying morphism. -/
+/-- The inclusion of {lean}`homComplexRetract P Q` takes a morphism to its underlying morphism. -/
 @[simp]
 theorem homComplexRetract_i_f_apply (P Q : DGKaroubi R C) {n : ℤ} (f : DGHom R n P Q) :
     ((homComplexRetract P Q).i.f n).hom f = dgHomVal n f :=
   (rfl)
 
-/-- The retraction of `homComplexRetract P Q` is the projection `f ↦ p ≫ f ≫ q`. -/
+/-- The retraction of {lean}`homComplexRetract P Q` is the projection $`f \mapsto p \gg f \gg q`. -/
 @[simp]
 theorem homComplexRetract_r_f_apply (P Q : DGKaroubi R C) {n : ℤ} (f : DGHom R n P.X Q.X) :
     ((homComplexRetract P Q).r.f n).hom f = homProj P Q n f :=
@@ -407,14 +422,15 @@ theorem dgHomVal_mem_dgCycles {P Q : DGKaroubi R C} {f : DGHom R 0 P Q}
   homComplexRetract_i_f_apply P Q f ▸ map_mem_dgCycles R (homComplexRetract P Q).i hf
 
 /-- A morphism of degree zero of the Karoubi envelope is closed exactly when its underlying
-morphism is closed in `C`. -/
+morphism is closed in {lean}`C`. -/
 theorem dgHomVal_mem_dgCycles_iff {P Q : DGKaroubi R C} {f : DGHom R 0 P Q} :
     dgHomVal 0 f ∈ dgCycles R P.X Q.X ↔ f ∈ dgCycles R P Q := by
   rw [mem_dgCycles, mem_dgCycles, ← dgHomVal_dgDifferential,
     dgHomVal_injective.eq_iff' (map_zero _)]
 
-/-- **A closed morphism of the Karoubi envelope is a boundary exactly when its underlying morphism
-is a boundary in `C`.**  If `dgHomVal f = d h`, then `f = d (homProj h)`. -/
+/-- *A closed morphism of the Karoubi envelope is a boundary exactly when its underlying morphism is
+a boundary in {lean}`C`.* If $`\operatorname{dgHomVal}(f) = d(h)`, then
+$`f = d(\operatorname{homProj}(h))`. -/
 theorem dgHomVal_mem_dgBoundaries_iff {P Q : DGKaroubi R C} {f : DGHom R 0 P Q} :
     dgHomVal 0 f ∈ dgBoundaries R P.X Q.X ↔ f ∈ dgBoundaries R P Q := by
   refine ⟨fun hf ↦ ?_, fun hf ↦ ?_⟩
@@ -423,7 +439,7 @@ theorem dgHomVal_mem_dgBoundaries_iff {P Q : DGKaroubi R C} {f : DGHom R 0 P Q} 
   · obtain ⟨h, rfl⟩ := (mem_dgBoundaries R).1 hf
     exact (mem_dgBoundaries R).2 ⟨dgHomVal (-1) h, (dgHomVal_dgDifferential h).symm⟩
 
-/-- The projection `f ↦ p ≫ f ≫ q` of a closed morphism of degree zero is closed. -/
+/-- The projection $`f \mapsto p \gg f \gg q` of a closed morphism of degree zero is closed. -/
 theorem homProj_mem_dgCycles {P Q : DGKaroubi R C} {f : DGHom R 0 P.X Q.X}
     (hf : f ∈ dgCycles R P.X Q.X) : homProj P Q 0 f ∈ dgCycles R P Q :=
   homComplexRetract_r_f_apply P Q f ▸ map_mem_dgCycles R (homComplexRetract P Q).r hf
@@ -431,7 +447,7 @@ theorem homProj_mem_dgCycles {P Q : DGKaroubi R C} {f : DGHom R 0 P.X Q.X}
 /-! ### The embedding -/
 
 variable (R C) in
-/-- The **embedding of a DG category into its Karoubi envelope**, `X ↦ (X, 1)`, acting on
+/-- The *embedding of a DG category into its Karoubi envelope*, $`X \mapsto (X, 1)`, acting on
 morphisms by the identity. -/
 -- The body is exposed so that `((toDGKaroubi R C).obj X).X` is definitionally `X`; otherwise the
 -- morphisms of `C` out of `X` could not be used as morphisms out of the underlying object.
@@ -473,7 +489,7 @@ theorem dgMap_toDGKaroubi_dgHomVal {X Y : C} {n : ℤ}
   dgHom_ext (dgHomVal_dgMap_toDGKaroubi _)
 
 variable (R C) in
-/-- **The embedding into the Karoubi envelope is an isomorphism on every Hom complex.** -/
+/-- *The embedding into the Karoubi envelope is an isomorphism on every Hom complex.* -/
 theorem isIso_map_toDGKaroubi (X Y : C) : IsIso ((toDGKaroubi R C).map X Y) := by
   have (n : ℤ) : IsIso (((toDGKaroubi R C).map X Y).f n) := by
     rw [ConcreteCategory.isIso_iff_bijective]
@@ -490,9 +506,9 @@ theorem isQuasiFullyFaithful_toDGKaroubi :
     (toDGKaroubi R C).IsQuasiFullyFaithful :=
   EnrichedFunctor.isQuasiFullyFaithful_of_isIso_map (isIso_map_toDGKaroubi R C)
 
-/-! ### Retracts and splitting of idempotents in `Z⁰` -/
+/-! ### Retracts and splitting of idempotents in $`Z^0` -/
 
-/-- The closed degree-zero morphism of the Karoubi envelope with underlying morphism `f`. -/
+/-- The closed degree-zero morphism of the Karoubi envelope with underlying morphism {lean}`f`. -/
 noncomputable def closedHomMk {P Q : DGKaroubi R C} (f : DGHom R 0 P.X Q.X)
     (hf : f ∈ homSubmodule P Q 0) (hdf : dgDifferential R 0 f = 0) :
     ForgetEnrichment.of (CochainComplex (ModuleCat.{v} R) ℤ) P ⟶
@@ -521,7 +537,7 @@ theorem dgDifferential_dgHomVal_dgClosedHom
   have key := congrArg (dgHomVal (0 + 1)) ((mem_dgCycles R).1 (dgClosedHom_mem_dgCycles R f))
   rwa [dgHomVal_dgDifferential, map_zero] at key
 
-/-- The underlying morphism of a composite in `Z⁰` of the Karoubi envelope is the composite of the
+/-- The underlying morphism of a composite in $`Z^0` of the Karoubi envelope is the composite of the
 underlying morphisms. -/
 @[simp↓]
 theorem dgHomVal_dgClosedHom_comp
@@ -531,7 +547,7 @@ theorem dgHomVal_dgClosedHom_comp
       dgComp R (dgHomVal 0 (dgClosedHom R f)) (dgHomVal 0 (dgClosedHom R g)) (zero_add 0) := by
   rw [dgClosedHom_comp, dgCompZero_def, dgHomVal_dgComp]
 
-/-- The underlying morphism of an identity in `Z⁰` of the Karoubi envelope is the idempotent. -/
+/-- The underlying morphism of an identity in $`Z^0` of the Karoubi envelope is the idempotent. -/
 @[simp↓]
 theorem dgHomVal_dgClosedHom_id
     (P : ForgetEnrichment (CochainComplex (ModuleCat.{v} R) ℤ) (DGKaroubi R C)) :
@@ -539,8 +555,8 @@ theorem dgHomVal_dgClosedHom_id
       (ForgetEnrichment.to (CochainComplex (ModuleCat.{v} R) ℤ) P).p := by
   rw [dgClosedHom_id, dgHomVal_dgId]
 
-/-- The composite of two closed degree-zero morphisms built from morphisms of `C` is built from
-the composite of those morphisms. -/
+/-- The composite of two closed degree-zero morphisms built from morphisms of {lean}`C` is built
+from the composite of those morphisms. -/
 theorem closedHomMk_comp {P Q S : DGKaroubi R C} (f : DGHom R 0 P.X Q.X)
     (hf : f ∈ homSubmodule P Q 0) (hdf : dgDifferential R 0 f = 0) (g : DGHom R 0 Q.X S.X)
     (hg : g ∈ homSubmodule Q S 0) (hdg : dgDifferential R 0 g = 0) :
@@ -551,14 +567,14 @@ theorem closedHomMk_comp {P Q S : DGKaroubi R C} (f : DGHom R 0 P.X Q.X)
     rw [dgHomVal_dgClosedHom_comp, dgHomVal_dgClosedHom_closedHomMk,
       dgHomVal_dgClosedHom_closedHomMk, dgHomVal_dgClosedHom_closedHomMk]
 
-/-- The closed degree-zero morphism with underlying morphism the idempotent of `P` is the identity
-of `P`. -/
+/-- The closed degree-zero morphism with underlying morphism the idempotent of {lean}`P` is the
+identity of {lean}`P`. -/
 theorem closedHomMk_p (P : DGKaroubi R C) :
     closedHomMk P.p (p_mem_homSubmodule P) P.dgDifferential_p = 𝟙 _ :=
   closedHom_ext <| by rw [dgHomVal_dgClosedHom_closedHomMk, dgHomVal_dgClosedHom_id]; rfl
 
-/-- An object `(X, p)` of the Karoubi envelope is a retract of `(X, 1)` in the category `Z⁰` of
-closed degree-zero morphisms, through the two morphisms with underlying morphism `p`. -/
+/-- An object $`(X, p)` of the Karoubi envelope is a retract of $`(X, 1)` in the category $`Z^0` of
+closed degree-zero morphisms, through the two morphisms with underlying morphism {name}`p`. -/
 noncomputable def retract (P : DGKaroubi R C) :
     Retract (ForgetEnrichment.of (CochainComplex (ModuleCat.{v} R) ℤ) P)
       (ForgetEnrichment.of (CochainComplex (ModuleCat.{v} R) ℤ) ((toDGKaroubi R C).obj P.X)) where
@@ -569,14 +585,14 @@ noncomputable def retract (P : DGKaroubi R C) :
   retract := (closedHomMk_comp _ _ _ _ _ _).trans <| closedHom_ext <|
     (dgHomVal_dgClosedHom_closedHomMk _ _ _).trans <| P.idem.trans (dgHomVal_dgClosedHom_id _).symm
 
-/-- The split monomorphism of `retract P` has underlying morphism `p`. -/
+/-- The split monomorphism of {lean}`retract P` has underlying morphism {name}`p`. -/
 @[simp]
 theorem dgHomVal_dgClosedHom_retract_i (P : DGKaroubi R C) :
     dgHomVal (P := P) (Q := (toDGKaroubi R C).obj P.X) 0 (dgClosedHom R (retract P).i) = P.p :=
   dgHomVal_dgClosedHom_closedHomMk (Q := (toDGKaroubi R C).obj P.X) P.p
     ⟨P.idem, dgComp_dgId R P.p⟩ P.dgDifferential_p
 
-/-- The split epimorphism of `retract P` has underlying morphism `p`. -/
+/-- The split epimorphism of {lean}`retract P` has underlying morphism {name}`p`. -/
 @[simp]
 theorem dgHomVal_dgClosedHom_retract_r (P : DGKaroubi R C) :
     dgHomVal (P := (toDGKaroubi R C).obj P.X) (Q := P) 0 (dgClosedHom R (retract P).r) = P.p :=
@@ -590,15 +606,15 @@ variable (P : DGKaroubi R C)
     ForgetEnrichment.of (CochainComplex (ModuleCat.{v} R) ℤ) P) (he : e ≫ e = e)
 
 include he in
-/-- The underlying morphism of an idempotent of `Z⁰` of the Karoubi envelope is idempotent. -/
+/-- The underlying morphism of an idempotent of $`Z^0` of the Karoubi envelope is idempotent. -/
 theorem dgComp_dgHomVal_dgClosedHom_self :
     dgComp R (dgHomVal 0 (dgClosedHom R e)) (dgHomVal 0 (dgClosedHom R e)) (zero_add 0) =
       dgHomVal 0 (dgClosedHom R e) := by
   rw [← dgHomVal_dgClosedHom_comp, he]
 
 include he in
-/-- The object `(X, e)` of the Karoubi envelope cut out by a closed idempotent `e` of degree zero
-on `(X, p)`. -/
+/-- The object $`(X, e)` of the Karoubi envelope cut out by a closed idempotent {lean}`e` of degree
+zero on $`(X, p)`. -/
 -- The body is exposed so that `(ofIdempotent P e he).X` is definitionally `P.X`; otherwise the
 -- morphisms out of `P.X` could not be used as morphisms out of the underlying object.
 @[expose]
@@ -622,8 +638,8 @@ private theorem mem_homSubmodule_ofIdempotent_right :
     dgHomVal (P := P) (Q := P) 0 (dgClosedHom R e) ∈ homSubmodule P (ofIdempotent P e he) 0 :=
   ⟨(dgHomVal_mem _).1, dgComp_dgHomVal_dgClosedHom_self P e he⟩
 
-/-- The object `(X, e)` cut out by a closed idempotent `e` on `(X, p)` is a retract of `(X, p)`
-in `Z⁰`, through the two morphisms with underlying morphism `e`. -/
+/-- The object $`(X, e)` cut out by a closed idempotent {lean}`e` on $`(X, p)` is a retract of
+$`(X, p)` in $`Z^0`, through the two morphisms with underlying morphism {lean}`e`. -/
 noncomputable def retractOfIdempotent :
     Retract (ForgetEnrichment.of (CochainComplex (ModuleCat.{v} R) ℤ) (ofIdempotent P e he))
       (ForgetEnrichment.of (CochainComplex (ModuleCat.{v} R) ℤ) P) where
@@ -636,7 +652,8 @@ noncomputable def retractOfIdempotent :
       (dgComp_dgHomVal_dgClosedHom_self P e he).trans
         (dgHomVal_dgClosedHom_id (ForgetEnrichment.of _ (ofIdempotent P e he))).symm
 
-/-- The split monomorphism of `retractOfIdempotent P e he` has underlying morphism `e`. -/
+/-- The split monomorphism of {lean}`retractOfIdempotent P e he` has underlying morphism {lean}`e`.
+-/
 @[simp]
 theorem dgHomVal_dgClosedHom_retractOfIdempotent_i :
     dgHomVal (P := ofIdempotent P e he) (Q := P) 0 (dgClosedHom R (retractOfIdempotent P e he).i) =
@@ -644,7 +661,8 @@ theorem dgHomVal_dgClosedHom_retractOfIdempotent_i :
   dgHomVal_dgClosedHom_closedHomMk _ (mem_homSubmodule_ofIdempotent_left P e he)
     (dgDifferential_dgHomVal_dgClosedHom e)
 
-/-- The split epimorphism of `retractOfIdempotent P e he` has underlying morphism `e`. -/
+/-- The split epimorphism of {lean}`retractOfIdempotent P e he` has underlying morphism {lean}`e`.
+-/
 @[simp]
 theorem dgHomVal_dgClosedHom_retractOfIdempotent_r :
     dgHomVal (P := P) (Q := ofIdempotent P e he) 0 (dgClosedHom R (retractOfIdempotent P e he).r) =
@@ -652,7 +670,7 @@ theorem dgHomVal_dgClosedHom_retractOfIdempotent_r :
   dgHomVal_dgClosedHom_closedHomMk _ (mem_homSubmodule_ofIdempotent_right P e he)
     (dgDifferential_dgHomVal_dgClosedHom e)
 
-/-- The idempotent `e` factors through the retract `(X, e)` of `(X, p)`. -/
+/-- The idempotent {lean}`e` factors through the retract $`(X, e)` of $`(X, p)`. -/
 theorem retractOfIdempotent_r_i :
     (retractOfIdempotent P e he).r ≫ (retractOfIdempotent P e he).i = e :=
   (closedHomMk_comp _ (mem_homSubmodule_ofIdempotent_right P e he)
@@ -662,8 +680,8 @@ theorem retractOfIdempotent_r_i :
 
 end OfIdempotent
 
-/-- **Idempotents split in `Z⁰` of the Karoubi envelope.**  A closed idempotent `e` of degree zero
-on `(X, p)` splits through `(X, e)`, by the two morphisms with underlying morphism `e`. -/
+/-- *Idempotents split in $`Z^0` of the Karoubi envelope.*  A closed idempotent $`e` of degree zero
+on $`(X, p)` splits through $`(X, e)`, by the two morphisms with underlying morphism $`e`. -/
 instance isIdempotentComplete :
     IsIdempotentComplete
       (ForgetEnrichment (CochainComplex (ModuleCat.{v} R) ℤ) (DGKaroubi R C)) where

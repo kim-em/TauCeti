@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.LinearAlgebra.Quotient.Bilinear
 public import TauCeti.CategoryTheory.DG.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy category of a differential graded category
@@ -36,23 +39,23 @@ preadditive and linear over the ground ring.
 
 ## Main results
 
-* `TauCeti.exactAt_iff_forall_exists_dgDifferential_eq`: a Hom complex is exact in a degree
+* {forward}`TauCeti.exactAt_iff_forall_exists_dgDifferential_eq`: a Hom complex is exact in a degree
   exactly when every cycle of that degree is a boundary.
-* `TauCeti.dgHomotopyClass_eq_iff`: two cocycles have the same class exactly when their difference
-  is a coboundary.
-* `TauCeti.dgHomotopyClass_eq_homologyπ`: a homotopy class is the image of any lifting cycle under
-  Mathlib's `HomologicalComplex.homologyπ`.
-* `TauCeti.homologyMap_dgHomotopyClass`: a chain map of Hom complexes sends the class of `f` to the
-  class of the image of `f`.
-* `TauCeti.DGHomotopyCategory.isZero_of_iff_dgId_mem_dgBoundaries`: an object is zero in the
-  homotopy category exactly when its identity is a coboundary.
+* {forward}`TauCeti.dgHomotopyClass_eq_iff`: two cocycles have the same class exactly when their
+  difference is a coboundary.
+* {forward}`TauCeti.dgHomotopyClass_eq_homologyπ`: a homotopy class is the image of any lifting
+  cycle under Mathlib's {name}`HomologicalComplex.homologyπ`.
+* {forward}`TauCeti.homologyMap_dgHomotopyClass`: a chain map of Hom complexes sends the class of
+  $`f` to the class of the image of $`f`.
+* {forward}`TauCeti.DGHomotopyCategory.isZero_of_iff_dgId_mem_dgBoundaries`: an object is zero in
+  the homotopy category exactly when its identity is a coboundary.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 1.
-* V. Drinfeld, *DG quotients of DG categories*, Section 2.
-* `TauCeti.Algebra.Homology.AInfinity.Algebra.Cohomology`, the formal template for the quotient
-  construction and descended bilinear operation.
+* B. Keller, _Deriving DG categories_, Section 1.
+* V. Drinfeld, _DG quotients of DG categories_, Section 2.
+* {module -checked}`TauCeti.Algebra.Homology.AInfinity.Algebra.Cohomology`, the formal template for
+  the quotient construction and descended bilinear operation.
 -/
 
 public section
@@ -97,7 +100,7 @@ theorem dgBoundaries_le_dgCycles (X Y : C) :
   rintro _ ⟨h, rfl⟩
   exact dgDifferential_dgDifferential R h
 
-/-- A Hom complex is exact in degree `p + 1` exactly when every cycle of degree `p + 1` is a
+/-- A Hom complex is exact in degree $`p + 1` exactly when every cycle of degree $`p + 1` is a
 boundary. -/
 theorem exactAt_iff_forall_exists_dgDifferential_eq {X Y : C} {p : ℤ} :
     (dgHomComplex R X Y).ExactAt (p + 1) ↔ ∀ z : DGHom R (p + 1) X Y,
@@ -313,8 +316,9 @@ private theorem exists_iCycles_eq_and_dgHomotopyClass_eq {X Y : C} (f : DGHom R 
     -- `dgHomotopyClass R f hf` is by definition the left-hand side of `h` applied to `c`.
     exact LinearMap.congr_fun (congrArg ModuleCat.Hom.hom h) c
 
-/-- The homotopy class of a closed degree-zero morphism `f` is the image, under Mathlib's
-projection `HomologicalComplex.homologyπ` from cycles to homology, of any cycle lifting `f`. -/
+/-- The homotopy class of a closed degree-zero morphism {lean}`f` is the image, under Mathlib's
+projection {name}`HomologicalComplex.homologyπ` from cycles to homology, of any cycle lifting
+{lean}`f`. -/
 theorem dgHomotopyClass_eq_homologyπ {X Y : C} {f : DGHom R 0 X Y} (hf : f ∈ dgCycles R X Y)
     (x : (dgHomComplex R X Y).cycles 0) (hx : ((dgHomComplex R X Y).iCycles 0).hom x = f) :
     dgHomotopyClass R f hf = ((dgHomComplex R X Y).homologyπ 0).hom x := by
@@ -624,8 +628,8 @@ noncomputable instance : Linear R (DGHomotopyCategory R C) where
   comp_smul X Y Z f r g :=
     (dgHomotopyComp R (underlying R X) (underlying R Y) (underlying R Z) f).map_smul r g
 
-/-- Composition in the homotopy category is the composition `TauCeti.dgHomotopyComp` of homotopy
-classes. -/
+/-- Composition in the homotopy category is the composition {name}`TauCeti.dgHomotopyComp` of
+homotopy classes. -/
 theorem comp_def {X Y Z : DGHomotopyCategory R C} (f : X ⟶ Y) (g : Y ⟶ Z) :
     f ≫ g = dgHomotopyComp R (underlying R X) (underlying R Y) (underlying R Z) f g :=
   (rfl)
@@ -725,8 +729,8 @@ theorem homOf_comp {X Y Z : C} (f : DGHom R 0 X Y) (g : DGHom R 0 Y Z)
       homOf R (dgCompZero R f g) (dgCompZero_mem_dgCycles R hf hg) :=
   dgHomotopyComp_dgHomotopyClass R f g hf hg
 
-/-- If the DG composite of `f` and `g` is `k`, then the composite of their classes in the homotopy
-category is the class of `k`. -/
+/-- If the DG composite of {lean}`f` and {lean}`g` is {lean}`k`, then the composite of their classes
+in the homotopy category is the class of {lean}`k`. -/
 theorem homOf_comp_eq_homOf_of_dgComp_eq {X Y Z : C} {f : DGHom R 0 X Y} {g : DGHom R 0 Y Z}
     {k : DGHom R 0 X Z} (hf : f ∈ dgCycles R X Y) (hg : g ∈ dgCycles R Y Z)
     (hk : k ∈ dgCycles R X Z) (e : dgComp R f g (add_zero 0) = k) :
@@ -734,16 +738,16 @@ theorem homOf_comp_eq_homOf_of_dgComp_eq {X Y Z : C} {f : DGHom R 0 X Y} {g : DG
   subst e
   exact homOf_comp R f g hf hg
 
-/-- If the DG composite of `f` and `g` is the identity, then so is the composite of their classes
-in the homotopy category. -/
+/-- If the DG composite of {lean}`f` and {lean}`g` is the identity, then so is the composite of
+their classes in the homotopy category. -/
 theorem homOf_comp_eq_id_of_dgComp_eq_dgId {X Y : C} {f : DGHom R 0 X Y} {g : DGHom R 0 Y X}
     (hf : f ∈ dgCycles R X Y) (hg : g ∈ dgCycles R Y X) (e : dgComp R f g (add_zero 0) = dgId R X) :
     homOf R f hf ≫ homOf R g hg = 𝟙 (of R X) :=
   (homOf_comp_eq_homOf_of_dgComp_eq R hf hg
     ((mem_dgCycles R).mpr (dgDifferential_dgId R X)) e).trans (homOf_dgId R X)
 
-/-- If the differential of a degree-minus-one morphism `k` is minus the composite of `f` and `g`,
-then the composite of `f` and `g` vanishes in the homotopy category. -/
+/-- If the differential of a degree-minus-one morphism {lean}`k` is minus the composite of {lean}`f`
+and {lean}`g`, then the composite of {lean}`f` and {lean}`g` vanishes in the homotopy category. -/
 theorem homOf_comp_eq_zero_of_dgDifferential_eq_neg {X Y Z : C} {f : DGHom R 0 X Y}
     {g : DGHom R 0 Y Z} (hf : f ∈ dgCycles R X Y) (hg : g ∈ dgCycles R Y Z)
     {k : DGHom R (-1) X Z} (hk : dgDifferential R (-1) k = -dgComp R f g (add_zero 0)) :
@@ -751,7 +755,7 @@ theorem homOf_comp_eq_zero_of_dgDifferential_eq_neg {X Y Z : C} {f : DGHom R 0 X
   rw [homOf_comp, homOf_eq_zero_iff, mem_dgBoundaries, dgCompZero_def]
   exact ⟨-k, by rw [map_neg, hk, neg_neg]⟩
 
-/-- An object is a zero object of the homotopy category exactly when it is **contractible**: its
+/-- An object is a zero object of the homotopy category exactly when it is *contractible*: its
 identity is the differential of a degree-minus-one endomorphism. -/
 theorem isZero_of_iff_dgId_mem_dgBoundaries (X : C) :
     Limits.IsZero (of R X) ↔ dgId R X ∈ dgBoundaries R X X := by

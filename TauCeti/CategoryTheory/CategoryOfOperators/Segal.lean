@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.CategoryOfOperators.Nerve
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.NatTrans
 
+set_option doc.verso true
+
 /-!
 # Inert projections of the symmetric operator nerve
 
@@ -21,7 +23,7 @@ These cylinders supply the projection data used in the Segal condition for the m
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Construction 2.0.0.1.
+* J. Lurie, _Higher Algebra_, Construction 2.0.0.1.
 -/
 
 public section

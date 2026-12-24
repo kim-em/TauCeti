@@ -7,53 +7,64 @@ module
 
 public import Mathlib.CategoryTheory.Whiskering
 public import TauCeti.CategoryTheory.Action.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tannaka duality for `G`-sets
+# Tannaka duality for $`G`-sets
 
-A monoid `G` can be read off from the category `Action (Type u) G` of `G`-sets together with the
-forgetful functor `Action.forget (Type u) G` to types: the monoid of natural endomorphisms of that
-functor is `G` itself, so its automorphism group is the unit group `Gˣ`, which for a group `G` is
-`G` again.
+A monoid $`G` can be read off from the category {name}`Action`
+$`\operatorname{Action}(\operatorname{Type} u, G)` (with $`u` a universe and $`G` the monoid) of
+$`G`-sets together with the forgetful functor $`\operatorname{forget}(\operatorname{Type} u, G)` to
+types: the monoid of natural endomorphisms of that functor is $`G` itself, so its automorphism group
+is the unit group $`G^x`, which for a group $`G` is $`G` again.
 
-The proof is the usual one. A natural endomorphism `η` is determined by its value `s` at the
-identity of the left regular `G`-set `Action.leftRegular G`, because for every `G`-set `A` and
-every point `x` of `A` the orbit map `a ↦ a • x` is a map of `G`-sets out of the left regular one,
-and naturality against it forces `η` to act as `x ↦ s • x`.
+The proof is the usual one. A natural endomorphism $`\eta` is determined by its value $`s` at the
+identity of the left regular $`G`-set {name}`Action.leftRegular` of $`G`, because for every $`G`-set
+$`A` and every point $`x` of $`A` the orbit map $`a \mapsto a \cdot x` is a map of $`G`-sets out of
+the left regular one, and naturality against it forces $`\eta` to act as $`x \mapsto s \cdot x`.
 
-The last statements below transport this along a functor `e : C ⥤ Action (Type u) G` such that
-precomposition with `e` is fully faithful on functors to types, for instance an equivalence or a
-localization functor: the composite of `e` with the forgetful functor then has endomorphism monoid
-`G` and automorphism group `Gˣ`. The classification of covering spaces consumes the case of an
-equivalence, with `C` the covering spaces of a based space and `G` its fundamental group.
+The last statements below transport this along a functor $`e` from $`C` to
+$`\operatorname{Action}(\operatorname{Type} u, G)` such that precomposition with $`e` is fully
+faithful on functors to types, for instance an equivalence or a localization functor: the composite
+of $`e` with the forgetful functor then has endomorphism monoid $`G` and automorphism group $`G^x`.
+The classification of covering spaces consumes the case of an equivalence, with $`C` the covering
+spaces of a based space and $`G` its fundamental group.
 
-No finiteness enters, so this is not Mathlib's `CategoryTheory.PreGaloisCategory` picture: there a
-fibre functor takes values in `FintypeCat` and `CategoryTheory.PreGaloisCategory.IsFundamentalGroup`
-asks for a *compact* topological group, which for a discrete `G` means a finite one.
+No finiteness enters, so this is not Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Galois.Basic")}`CategoryTheory.PreGaloisCategory` picture:
+there a fibre functor takes values in {name}`FintypeCat` and
+{name (scope := "Mathlib.CategoryTheory.Galois.IsFundamentalgroup")}`CategoryTheory.PreGaloisCategory.IsFundamentalGroup`
+asks for a _compact_ topological group, which for a discrete $`G` means a finite one.
 
 ## Main declarations
 
-* `TauCeti.toEndForgetAction`: the monoid map sending `g : G` to the natural endomorphism of the
-  forgetful functor acting by `g`, with `TauCeti.toEndForgetAction_app_apply` computing it.
-* `TauCeti.end_forgetAction_app_apply`: a natural endomorphism of the forgetful functor acts on
-  every `G`-set by the element of `G` it produces at the identity of the left regular `G`-set.
-* `TauCeti.endForgetActionMulEquiv`: **Tannaka duality for `G`-sets**: `G` is the monoid of
+* {forward}`TauCeti.toEndForgetAction`: the monoid map sending $`g : G` to the natural endomorphism
+  of the forgetful functor acting by $`g`, with {forward}`TauCeti.toEndForgetAction_app_apply`
+  computing it.
+* {forward}`TauCeti.end_forgetAction_app_apply`: a natural endomorphism of the forgetful functor
+  acts on every $`G`-set by the element of $`G` it produces at the identity of the left regular
+  $`G`-set.
+* {forward}`TauCeti.endForgetActionMulEquiv`: *Tannaka duality for $`G`-sets*: $`G` is the monoid of
   natural endomorphisms of the forgetful functor.
-* `TauCeti.unitsAutForgetActionMulEquiv`: the automorphism form, over a monoid: the automorphism
-  group of the forgetful functor is `Gˣ`.
-* `TauCeti.autForgetActionMulEquiv`: its specialisation to a group `G`, where the automorphism
-  group is `G` itself.
-* `TauCeti.endCompForgetActionMulEquiv`, `TauCeti.unitsAutCompForgetActionMulEquiv` and
-  `TauCeti.autCompForgetActionMulEquiv`: all three forms transported along a functor
-  `C ⥤ Action (Type u) G` with fully faithful precomposition, such as an equivalence.
+* {forward}`TauCeti.unitsAutForgetActionMulEquiv`: the automorphism form, over a monoid: the
+  automorphism group of the forgetful functor is $`G^x`.
+* {forward}`TauCeti.autForgetActionMulEquiv`: its specialisation to a group $`G`, where the
+  automorphism group is $`G` itself.
+* {forward}`TauCeti.endCompForgetActionMulEquiv`,
+  {forward}`TauCeti.unitsAutCompForgetActionMulEquiv` and
+  {forward}`TauCeti.autCompForgetActionMulEquiv`: all three forms transported along a functor from
+  $`C` to $`\operatorname{Action}(\operatorname{Type} u, G)` with fully faithful precomposition,
+  such as an equivalence.
 
 ## References
 
-The argument is the standard Tannaka reconstruction of a group from its permutation
-representations; see for instance Lenstra, *Galois theory for schemes*, Section 3, where the same
+The argument is the standard Tannaka reconstruction of a group from its permutation representations;
+see for instance Lenstra, _Galois theory for schemes_, Section 3, where the same
 naturality-against-orbit-maps computation identifies the automorphism group of a fibre functor.
-Mathlib's `Mathlib/RepresentationTheory/Tannaka.lean` proves the *linear* analogue for finite
-groups, a different statement sharing no proof with this one.
+Mathlib's {module -checked}`Mathlib.RepresentationTheory.Tannaka` proves the _linear_ analogue for
+finite groups, a different statement sharing no proof with this one.
 -/
 
 public section
@@ -69,8 +80,9 @@ section Monoid
 
 variable (G : Type u) [Monoid G]
 
-/-- Acting by `g : G` on every `G`-set is a natural endomorphism of the forgetful functor from
-`G`-sets to types; this is the resulting monoid map `G →* End (Action.forget (Type u) G)`. -/
+/-- Acting by $`g : G` on every {lean}`G`-set is a natural endomorphism of the forgetful functor
+from {lean}`G`-sets to types; this is the resulting monoid map
+{lean}`G →* End (Action.forget (Type u) G)`. -/
 def toEndForgetAction : G →* End (Action.forget (Type u) G) where
   toFun g := .of { app A := (A.ρ g).asHom, naturality _ _ f := (f.comm g).symm }
   map_one' := End.ext (NatTrans.ext (funext fun A => congrArg End.asHom (map_one A.ρ)))
@@ -78,11 +90,12 @@ def toEndForgetAction : G →* End (Action.forget (Type u) G) where
 
 variable {G}
 
-/-- The computation rule for `TauCeti.toEndForgetAction`.
+/-- The computation rule for {name}`TauCeti.toEndForgetAction`.
 
-This is not a `simp` lemma: the type of `NatTrans.app` puts `(Action.forget (Type u) G).obj A` in
-the coercion of the left-hand side, and `simp` rewrites that to `A.V` by `Action.forget_obj`, so
-the left-hand side here is not in `simp`-normal form. -/
+This is not a {tactic}`simp` lemma: the type of {name}`NatTrans.app` puts
+{lean}`(Action.forget (Type u) G).obj A` in the coercion of the left-hand side, and {tactic}`simp`
+rewrites that to {lean}`A.V` by {name}`Action.forget_obj`, so the left-hand side here is not in
+{tactic}`simp`-normal form. -/
 theorem toEndForgetAction_app_apply (g : G) (A : Action (Type u) G) (x : ToType A) :
     (toEndForgetAction G g).asHom.app A x = g • x :=
   by
@@ -90,15 +103,17 @@ theorem toEndForgetAction_app_apply (g : G) (A : Action (Type u) G) (x : ToType 
     change (A.ρ g).asHom x = g • x
     rfl
 
-/-- The value of `TauCeti.toEndForgetAction G g` at the identity of the left regular `G`-set; not a
-`simp` lemma, for the reason given at `TauCeti.toEndForgetAction_app_apply`. -/
+/-- The value of {lean}`TauCeti.toEndForgetAction G g` at the identity of the left regular
+{lean}`G`-set; not a {tactic}`simp` lemma, for the reason given at
+{name}`TauCeti.toEndForgetAction_app_apply`. -/
 theorem toEndForgetAction_app_leftRegular_one (g : G) :
     (toEndForgetAction G g).asHom.app (Action.leftRegular G) (1 : G) = g :=
   mul_one g
 
-/-- A natural endomorphism of the forgetful functor from `G`-sets to types acts on every `G`-set
-as the element of `G` it produces at the identity of the left regular `G`-set: naturality against
-the orbit map `CategoryTheory.Action.leftRegularHom` leaves it no other choice. -/
+/-- A natural endomorphism of the forgetful functor from {lean}`G`-sets to types acts on every
+{lean}`G`-set as the element of {lean}`G` it produces at the identity of the left regular
+{lean}`G`-set: naturality against the orbit map {name}`CategoryTheory.Action.leftRegularHom` leaves
+it no other choice. -/
 theorem end_forgetAction_app_apply (η : End (Action.forget (Type u) G)) {s : G}
     (hs : η.asHom.app (Action.leftRegular G) (1 : G) = s) (A : Action (Type u) G)
     (x : ToType A) :
@@ -114,9 +129,9 @@ theorem end_forgetAction_app_apply (η : End (Action.forget (Type u) G)) {s : G}
 
 variable (G)
 
-/-- Acting by the elements of `G` exhausts the natural endomorphisms of the forgetful functor, and
-does so without repetition: evaluation at the identity of the left regular `G`-set inverts
-`TauCeti.toEndForgetAction`, by `TauCeti.end_forgetAction_app_apply`. -/
+/-- Acting by the elements of {lean}`G` exhausts the natural endomorphisms of the forgetful functor,
+and does so without repetition: evaluation at the identity of the left regular {lean}`G`-set inverts
+{name}`TauCeti.toEndForgetAction`, by {name}`TauCeti.end_forgetAction_app_apply`. -/
 theorem toEndForgetAction_bijective : Function.Bijective (toEndForgetAction G) := by
   refine ⟨fun g h hgh => ?_, fun η => ⟨η.asHom.app (Action.leftRegular G) (1 : G), ?_⟩⟩
   · rw [← toEndForgetAction_app_leftRegular_one g, ← toEndForgetAction_app_leftRegular_one h, hgh]
@@ -124,8 +139,8 @@ theorem toEndForgetAction_bijective : Function.Bijective (toEndForgetAction G) :
     ext x
     exact (end_forgetAction_app_apply η rfl A x).symm
 
-/-- **Tannaka duality for `G`-sets.** A monoid `G` is the monoid of natural endomorphisms of the
-forgetful functor from `G`-sets to types. -/
+/-- *Tannaka duality for {lean}`G`-sets.* A monoid {lean}`G` is the monoid of natural endomorphisms
+of the forgetful functor from {lean}`G`-sets to types. -/
 def endForgetActionMulEquiv : G ≃* End (Action.forget (Type u) G) :=
   MulEquiv.ofBijective (toEndForgetAction G) (toEndForgetAction_bijective G)
 
@@ -137,7 +152,7 @@ theorem endForgetActionMulEquiv_apply (g : G) :
   (rfl)
 
 /-- The inverse Tannaka equivalence is characterized by evaluation at the identity of the left
-regular `G`-set. -/
+regular {lean}`G`-set. -/
 @[simp]
 theorem endForgetActionMulEquiv_symm_apply_eq (η : End (Action.forget (Type u) G)) (g : G) :
     (endForgetActionMulEquiv G).symm η = g ↔
@@ -155,18 +170,18 @@ theorem endForgetActionMulEquiv_symm_apply_eq (η : End (Action.forget (Type u) 
 
 variable (G)
 
-/-- **Tannaka duality for `G`-sets**, automorphism form: the automorphism group of the forgetful
-functor from `G`-sets to types is the group of units of the monoid `G`.
+/-- *Tannaka duality for {lean}`G`-sets*, automorphism form: the automorphism group of the forgetful
+functor from {lean}`G`-sets to types is the group of units of the monoid {lean}`G`.
 
 An automorphism is an invertible endomorphism, so this is the endomorphism form
-`TauCeti.endForgetActionMulEquiv` on units. -/
+{name}`TauCeti.endForgetActionMulEquiv` on units. -/
 def unitsAutForgetActionMulEquiv : Gˣ ≃* Aut (Action.forget (Type u) G) :=
   (Units.mapEquiv (endForgetActionMulEquiv G)).trans (Aut.unitsEndEquivAut _)
 
 variable {G}
 
-/-- The automorphism attached to a unit `g` acts by `g`; not a `simp` lemma, for the reason given
-at `TauCeti.toEndForgetAction_app_apply`. -/
+/-- The automorphism attached to a unit {lean}`g` acts by {lean}`g`; not a {tactic}`simp` lemma, for
+the reason given at {name}`TauCeti.toEndForgetAction_app_apply`. -/
 theorem unitsAutForgetActionMulEquiv_hom_app_apply (g : Gˣ) (A : Action (Type u) G)
     (x : ToType A) :
     (unitsAutForgetActionMulEquiv G g).asIso.hom.app A x = (g : G) • x := by
@@ -174,8 +189,8 @@ theorem unitsAutForgetActionMulEquiv_hom_app_apply (g : Gˣ) (A : Action (Type u
   change (endForgetActionMulEquiv G (g : G)).asHom.app A x = _
   rw [endForgetActionMulEquiv_apply, toEndForgetAction_app_apply]
 
-/-- The inverse of the automorphism attached to a unit `g` acts by `g⁻¹`; not a `simp` lemma, for
-the reason given at `TauCeti.toEndForgetAction_app_apply`. -/
+/-- The inverse of the automorphism attached to a unit {lean}`g` acts by $`g^{-1}`; not a
+{tactic}`simp` lemma, for the reason given at {name}`TauCeti.toEndForgetAction_app_apply`. -/
 theorem unitsAutForgetActionMulEquiv_inv_app_apply (g : Gˣ) (A : Action (Type u) G)
     (x : ToType A) :
     (unitsAutForgetActionMulEquiv G g).asIso.inv.app A x = ((g⁻¹ : Gˣ) : G) • x := by
@@ -184,7 +199,7 @@ theorem unitsAutForgetActionMulEquiv_inv_app_apply (g : Gˣ) (A : Action (Type u
   rw [endForgetActionMulEquiv_apply, toEndForgetAction_app_apply]
 
 /-- The inverse of the automorphism form of Tannaka duality is characterized by evaluating the
-forward natural transformation at the identity of the left regular `G`-set. -/
+forward natural transformation at the identity of the left regular {lean}`G`-set. -/
 @[simp]
 theorem unitsAutForgetActionMulEquiv_symm_apply_eq (η : Aut (Action.forget (Type u) G)) (g : Gˣ) :
     (unitsAutForgetActionMulEquiv G).symm η = g ↔
@@ -208,9 +223,10 @@ variable {C : Type*} [Category C] (e : C ⥤ Action (Type u) G)
   [((Functor.whiskeringLeft C (Action (Type u) G) (Type u)).obj e).Full]
   [((Functor.whiskeringLeft C (Action (Type u) G) (Type u)).obj e).Faithful]
 
-/-- Tannaka duality transported along a functor: if precomposition with a functor `e` from a
-category `C` to `G`-sets is fully faithful, as it is when `e` is an equivalence, then `G` is the
-monoid of natural endomorphisms of the composite functor `C ⥤ Type u`. -/
+/-- Tannaka duality transported along a functor: if precomposition with a functor {lean}`e` from a
+category {lean}`C` to {lean}`G`-sets is fully faithful, as it is when {lean}`e` is an equivalence,
+then {lean}`G` is the monoid of natural endomorphisms of the composite functor {lean}`C ⥤ Type u`.
+-/
 def endCompForgetActionMulEquiv : G ≃* End (e ⋙ Action.forget (Type u) G) :=
   (endForgetActionMulEquiv G).trans
     ((Functor.FullyFaithful.ofFullyFaithful
@@ -220,9 +236,10 @@ variable {G}
 
 /-- The value of a transported natural endomorphism on a point of a fibre.
 
-This is not a `simp` lemma: `simp` rewrites the composite `(e ⋙ Action.forget (Type u) G).obj p`
-appearing in the type of `x` to `(Action.forget (Type u) G).obj (e.obj p)`, so the left-hand side
-here is not in `simp`-normal form. -/
+This is not a {tactic}`simp` lemma: {tactic}`simp` rewrites the composite
+{lean}`(e ⋙ Action.forget (Type u) G).obj p` appearing in the type of {lean}`x` to
+{lean}`(Action.forget (Type u) G).obj (e.obj p)`, so the left-hand side here is not in
+{tactic}`simp`-normal form. -/
 theorem endCompForgetActionMulEquiv_app_apply (g : G) (p : C) (x : ToType (e.obj p)) :
     (endCompForgetActionMulEquiv G e g).asHom.app p x = g • x :=
   by
@@ -232,9 +249,10 @@ theorem endCompForgetActionMulEquiv_app_apply (g : G) (p : C) (x : ToType (e.obj
 
 variable (G)
 
-/-- The automorphism form of Tannaka duality, transported along a functor: if precomposition with
-a functor `e` from a category `C` to `G`-sets is fully faithful, as it is when `e` is an
-equivalence, then `Gˣ` is the automorphism group of the composite `C ⥤ Type u`. -/
+/-- The automorphism form of Tannaka duality, transported along a functor: if precomposition with a
+functor {lean}`e` from a category {lean}`C` to {lean}`G`-sets is fully faithful, as it is when
+{lean}`e` is an equivalence, then $`G^x` is the automorphism group of the composite
+{lean}`C ⥤ Type u`. -/
 def unitsAutCompForgetActionMulEquiv : Gˣ ≃* Aut (e ⋙ Action.forget (Type u) G) :=
   (unitsAutForgetActionMulEquiv G).trans
     ((Functor.FullyFaithful.ofFullyFaithful
@@ -242,16 +260,17 @@ def unitsAutCompForgetActionMulEquiv : Gˣ ≃* Aut (e ⋙ Action.forget (Type u
 
 variable {G}
 
-/-- The value of a transported natural automorphism on a point of a fibre; not a `simp` lemma, for
-the reason given at `TauCeti.endCompForgetActionMulEquiv_app_apply`. -/
+/-- The value of a transported natural automorphism on a point of a fibre; not a {tactic}`simp`
+lemma, for the reason given at {name}`TauCeti.endCompForgetActionMulEquiv_app_apply`. -/
 theorem unitsAutCompForgetActionMulEquiv_hom_app_apply (g : Gˣ) (p : C) (x : ToType (e.obj p)) :
     (unitsAutCompForgetActionMulEquiv G e g).asIso.hom.app p x = (g : G) • x := by
   -- The transport whiskers with `e`, so the value is the untransported one at `e.obj p`.
   change (unitsAutForgetActionMulEquiv G g).asIso.hom.app (e.obj p) x = _
   exact unitsAutForgetActionMulEquiv_hom_app_apply g (e.obj p) x
 
-/-- The inverse of a transported natural automorphism acts by the inverse unit on every fibre; not
-a `simp` lemma, for the reason given at `TauCeti.endCompForgetActionMulEquiv_app_apply`. -/
+/-- The inverse of a transported natural automorphism acts by the inverse unit on every fibre; not a
+{tactic}`simp` lemma, for the reason given at {name}`TauCeti.endCompForgetActionMulEquiv_app_apply`.
+-/
 theorem unitsAutCompForgetActionMulEquiv_inv_app_apply (g : Gˣ) (p : C) (x : ToType (e.obj p)) :
     (unitsAutCompForgetActionMulEquiv G e g).asIso.inv.app p x = ((g⁻¹ : Gˣ) : G) • x := by
   -- The transport whiskers with `e`, so the value is the untransported one at `e.obj p`.
@@ -264,36 +283,36 @@ section Group
 
 variable (G : Type u) [Group G]
 
-/-- **Tannaka duality for `G`-sets**, group form: a group `G` is the automorphism group of the
-forgetful functor from `G`-sets to types. This is the monoid form
-`TauCeti.unitsAutForgetActionMulEquiv` read through the identification `toUnits` of a group with
-its group of units. -/
+/-- *Tannaka duality for {lean}`G`-sets*, group form: a group {lean}`G` is the automorphism group of
+the forgetful functor from {lean}`G`-sets to types. This is the monoid form
+{name}`TauCeti.unitsAutForgetActionMulEquiv` read through the identification {name}`toUnits` of a
+group with its group of units. -/
 def autForgetActionMulEquiv : G ≃* Aut (Action.forget (Type u) G) :=
   toUnits.trans (unitsAutForgetActionMulEquiv G)
 
 variable {G}
 
-/-- The group form of Tannaka duality is the monoid form at the unit attached to `g`. -/
+/-- The group form of Tannaka duality is the monoid form at the unit attached to {lean}`g`. -/
 theorem autForgetActionMulEquiv_apply (g : G) :
     autForgetActionMulEquiv G g = unitsAutForgetActionMulEquiv G (toUnits g) :=
   (rfl)
 
-/-- The automorphism attached to `g` acts by `g`; not a `simp` lemma, for the reason given at
-`TauCeti.toEndForgetAction_app_apply`. -/
+/-- The automorphism attached to {lean}`g` acts by {lean}`g`; not a {tactic}`simp` lemma, for the
+reason given at {name}`TauCeti.toEndForgetAction_app_apply`. -/
 theorem autForgetActionMulEquiv_hom_app_apply (g : G) (A : Action (Type u) G) (x : ToType A) :
     (autForgetActionMulEquiv G g).asIso.hom.app A x = g • x := by
   rw [autForgetActionMulEquiv_apply, unitsAutForgetActionMulEquiv_hom_app_apply,
     val_toUnits_apply]
 
-/-- The inverse of the automorphism associated to `g` acts by `g⁻¹`; not a `simp` lemma, for the
-reason given at `TauCeti.toEndForgetAction_app_apply`. -/
+/-- The inverse of the automorphism associated to {lean}`g` acts by $`g^{-1}`; not a {tactic}`simp`
+lemma, for the reason given at {name}`TauCeti.toEndForgetAction_app_apply`. -/
 theorem autForgetActionMulEquiv_inv_app_apply (g : G) (A : Action (Type u) G) (x : ToType A) :
     (autForgetActionMulEquiv G g).asIso.inv.app A x = g⁻¹ • x := by
   rw [autForgetActionMulEquiv_apply, unitsAutForgetActionMulEquiv_inv_app_apply, ← map_inv,
     val_toUnits_apply]
 
 /-- The inverse Tannaka equivalence is characterized by evaluating the forward natural
-transformation at the identity of the left regular `G`-set. -/
+transformation at the identity of the left regular {lean}`G`-set. -/
 @[simp]
 theorem autForgetActionMulEquiv_symm_apply_eq (η : Aut (Action.forget (Type u) G)) (g : G) :
     (autForgetActionMulEquiv G).symm η = g ↔
@@ -317,29 +336,30 @@ variable {C : Type*} [Category C] (e : C ⥤ Action (Type u) G)
   [((Functor.whiskeringLeft C (Action (Type u) G) (Type u)).obj e).Full]
   [((Functor.whiskeringLeft C (Action (Type u) G) (Type u)).obj e).Faithful]
 
-/-- Tannaka duality transported along a functor: if precomposition with a functor `e` from a
-category `C` to `G`-sets is fully faithful, as it is when `e` is an equivalence, then the group `G`
-is the automorphism group of the composite `C ⥤ Type u`. -/
+/-- Tannaka duality transported along a functor: if precomposition with a functor {lean}`e` from a
+category {lean}`C` to {lean}`G`-sets is fully faithful, as it is when {lean}`e` is an equivalence,
+then the group {lean}`G` is the automorphism group of the composite {lean}`C ⥤ Type u`. -/
 def autCompForgetActionMulEquiv : G ≃* Aut (e ⋙ Action.forget (Type u) G) :=
   toUnits.trans (unitsAutCompForgetActionMulEquiv G e)
 
 variable {G}
 
 /-- The transported group form of Tannaka duality is the transported monoid form at the unit
-attached to `g`. -/
+attached to {lean}`g`. -/
 theorem autCompForgetActionMulEquiv_apply (g : G) :
     autCompForgetActionMulEquiv G e g = unitsAutCompForgetActionMulEquiv G e (toUnits g) :=
   (rfl)
 
-/-- The value of a transported natural automorphism on a point of a fibre; not a `simp` lemma, for
-the reason given at `TauCeti.endCompForgetActionMulEquiv_app_apply`. -/
+/-- The value of a transported natural automorphism on a point of a fibre; not a {tactic}`simp`
+lemma, for the reason given at {name}`TauCeti.endCompForgetActionMulEquiv_app_apply`. -/
 theorem autCompForgetActionMulEquiv_hom_app_apply (g : G) (p : C) (x : ToType (e.obj p)) :
     (autCompForgetActionMulEquiv G e g).asIso.hom.app p x = g • x := by
   rw [autCompForgetActionMulEquiv_apply, unitsAutCompForgetActionMulEquiv_hom_app_apply,
     val_toUnits_apply]
 
-/-- The inverse of a transported natural automorphism acts by `g⁻¹` on every fibre; not a `simp`
-lemma, for the reason given at `TauCeti.endCompForgetActionMulEquiv_app_apply`. -/
+/-- The inverse of a transported natural automorphism acts by $`g^{-1}` on every fibre; not a
+{tactic}`simp` lemma, for the reason given at {name}`TauCeti.endCompForgetActionMulEquiv_app_apply`.
+-/
 theorem autCompForgetActionMulEquiv_inv_app_apply (g : G) (p : C) (x : ToType (e.obj p)) :
     (autCompForgetActionMulEquiv G e g).asIso.inv.app p x = g⁻¹ • x := by
   rw [autCompForgetActionMulEquiv_apply, unitsAutCompForgetActionMulEquiv_inv_app_apply,

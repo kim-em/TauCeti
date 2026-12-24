@@ -8,35 +8,50 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Adjunction.Mate
 public import Mathlib.CategoryTheory.Bicategory.Strict.Pseudofunctor
 public import TauCeti.CategoryTheory.Bicategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Framed cells from a proarrow equipment
 
-Given a pseudofunctor `F : K ⥤ᵖ M`, a *framed cell* `F.ProarrowCell m n f g` with loose arrows
-`m : F.obj a ⟶ F.obj b`, `n : F.obj c ⟶ F.obj d` and tight frames `f : a ⟶ c`, `g : b ⟶ d`
-is a `2`-morphism `m ≫ F.map g ⟶ F.map f ≫ n` in `M` (Shulman [Sh, Propositions C.2 and C.3]).
+Given a pseudofunctor $`F : K \to M`, a _framed cell_
+{forward}`CategoryTheory.Pseudofunctor.ProarrowCell` of $`F` on $`m`, $`n`, $`f`, $`g` with loose
+arrows $`m : F(a) \longrightarrow F(b)`, $`n : F(c) \longrightarrow F(d)` and tight frames
+$`f : a \longrightarrow c`, $`g : b \longrightarrow d` is a $`2`-morphism
+$`m \gg F(g) \longrightarrow F(f) \gg n` in $`M` (Shulman \[Sh, Propositions C.2 and C.3\]).
 
-This module develops the framed-cell calculus for `F`:
+This module develops the framed-cell calculus for $`F`:
 
-* Tight identity, unit cells, loose composition (`hcomp`), and tight composition (`vcomp` with
-  supplied composite frames and auto-parameter frame equalities), together with interchange
-  and (when `K` is strict) all pseudo double category axioms (unitality, associativity,
-  functoriality, unitor and associator inverses, arbitrary-cell naturality, pentagon, and
-  triangle).
-* Equivalence `globularEquiv` between globular cells and `2`-morphisms in `M`, and equivalences
-  `tightTwoCellEquiv` and `unitBoundaryCellEquiv` with `2`-morphisms in `K` when `F` is locally
-  full and faithful.
-* Companions `F.map f` (without adjunction hypotheses) and conjoints `r` from any adjunction
-  `F.map f ⊣ r` in `M`.
-* Sliding bijections `restrictEquiv`, `extendEquiv`, and `mateEquiv`, lifted respectively from
-  Mathlib's `Bicategory.Adjunction.homEquiv₂`, `Bicategory.Adjunction.homEquiv₁`, and
-  `Bicategory.mateEquiv`; cartesian restrictions
-  `(F.map f ≫ n) ≫ r_g`, and opcartesian extensions `(r_f ≫ m) ≫ F.map g` with their universal
-  factorization properties.
+* Tight identity, unit cells, loose composition
+  ({forward (full := CategoryTheory.Pseudofunctor.ProarrowCell.hcomp)}`hcomp`), and tight
+  composition ({forward (full := CategoryTheory.Pseudofunctor.ProarrowCell.vcomp)}`vcomp` with
+  supplied composite frames and auto-parameter frame equalities), together with interchange and
+  (when $`K` is strict) all pseudo double category axioms (unitality, associativity, functoriality,
+  unitor and associator inverses, arbitrary-cell naturality, pentagon, and triangle).
+* Equivalence
+  {forward (full := CategoryTheory.Pseudofunctor.ProarrowCell.globularEquiv)}`globularEquiv` between
+  globular cells and $`2`-morphisms in $`M`, and equivalences
+  {forward (full := CategoryTheory.Pseudofunctor.ProarrowCell.tightTwoCellEquiv)}`tightTwoCellEquiv`
+  and
+  {forward (full := CategoryTheory.Pseudofunctor.ProarrowCell.unitBoundaryCellEquiv)}`unitBoundaryCellEquiv`
+  with $`2`-morphisms in $`K` when $`F` is locally full and faithful.
+* Companions $`F(f)` (without adjunction hypotheses) and conjoints $`r` from any adjunction
+  $`F(f) \dashv r` in $`M`.
+* Sliding bijections
+  {forward (full := CategoryTheory.Pseudofunctor.ProarrowCell.restrictEquiv)}`restrictEquiv`,
+  {forward (full := CategoryTheory.Pseudofunctor.ProarrowCell.extendEquiv)}`extendEquiv`, and
+  {forward (full := CategoryTheory.Pseudofunctor.ProarrowCell.mateEquiv)}`mateEquiv`, lifted
+  respectively from Mathlib's
+  {name (full := CategoryTheory.Bicategory.Adjunction.homEquiv₂)}`Bicategory.Adjunction.homEquiv₂`,
+  {name (full := CategoryTheory.Bicategory.Adjunction.homEquiv₁)}`Bicategory.Adjunction.homEquiv₁`,
+  and {name (full := CategoryTheory.Bicategory.mateEquiv)}`Bicategory.mateEquiv`; cartesian
+  restrictions $`(F(f) \gg n) \gg r_g`, and opcartesian extensions $`(r_f \gg m) \gg F(g)` with
+  their universal factorization properties.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
   20 (2008), no. 18, 650–738 ([arXiv:0706.1286v2](https://arxiv.org/abs/0706.1286v2)),
   Propositions C.2 and C.3.
 -/
@@ -52,17 +67,17 @@ universe w₁ w₂ v₁ v₂ u₁ u₂
 variable {K : Type u₁} [Bicategory.{w₁, v₁} K]
 variable {M : Type u₂} [Bicategory.{w₂, v₂} M]
 
-/-- A framed cell with boundary `(m, n, f, g)` induced by a pseudofunctor `F : K ⥤ᵖ M`,
-defined as a `2`-morphism `m ≫ F.map g ⟶ F.map f ≫ n` in `M`. -/
+/-- A framed cell with boundary $`(m, n, f, g)` induced by a pseudofunctor {lean}`F : K ⥤ᵖ M`,
+defined as a $`2`-morphism {lean}`m ≫ F.map g ⟶ F.map f ≫ n` in {lean}`M`. -/
 @[ext]
 structure ProarrowCell (F : K ⥤ᵖ M) {a b c d : K}
     (m : F.obj a ⟶ F.obj b) (n : F.obj c ⟶ F.obj d) (f : a ⟶ c) (g : b ⟶ d) where
-  /-- The underlying `2`-morphism `m ≫ F.map g ⟶ F.map f ≫ n` in `M`. -/
+  /-- The underlying $`2`-morphism {lean}`m ≫ F.map g ⟶ F.map f ≫ n` in {lean}`M`. -/
   hom : m ≫ F.map g ⟶ F.map f ≫ n
 
 namespace ProarrowCell
 
-/-- Framed cells are equivalent to their underlying square-shaped `2`-morphisms. -/
+/-- Framed cells are equivalent to their underlying square-shaped $`2`-morphisms. -/
 def homEquiv {F : K ⥤ᵖ M} {a b c d : K}
     {m : F.obj a ⟶ F.obj b} {n : F.obj c ⟶ F.obj d} {f : a ⟶ c} {g : b ⟶ d} :
     F.ProarrowCell m n f g ≃ (m ≫ F.map g ⟶ F.map f ≫ n) where
@@ -83,7 +98,7 @@ theorem homEquiv_symm_hom {F : K ⥤ᵖ M} {a b c d : K}
 
 section Operations
 
-/-- The tight identity cell of a loose arrow `m : F.obj a ⟶ F.obj b`. -/
+/-- The tight identity cell of a loose arrow {lean}`m : F.obj a ⟶ F.obj b`. -/
 def cellId (F : K ⥤ᵖ M) {a b : K} (m : F.obj a ⟶ F.obj b) : F.ProarrowCell m m (𝟙 a) (𝟙 b) where
   hom := m ◁ (F.mapId b).hom ≫ (ρ_ m).hom ≫ (λ_ m).inv ≫ (F.mapId a).inv ▷ m
 
@@ -117,7 +132,7 @@ theorem vcomp_hom {F : K ⥤ᵖ M} {a b c d e e' : K}
         (F.mapComp' f f' f'' hf).inv ▷ p :=
   by simp [vcomp, leftAdjointSquare.hcomp, Category.assoc]
 
-/-- The unit cell of a tight `1`-morphism `f : a ⟶ c`. -/
+/-- The unit cell of a tight $`1`-morphism $`f : a \longrightarrow c`. -/
 def unitCell (F : K ⥤ᵖ M) {a c : K} (f : a ⟶ c) :
     F.ProarrowCell (𝟙 (F.obj a)) (𝟙 (F.obj c)) f f where
   hom := (λ_ (F.map f)).hom ≫ (ρ_ (F.map f)).inv
@@ -203,7 +218,7 @@ theorem vcomp_assoc [Bicategory.Strict K] {a₀ b₀ a₁ b₁ a₂ b₂ a₃ b�
 theorem unitCell_id {a : K} : unitCell F (𝟙 a) = cellId F (𝟙 (F.obj a)) := by
   ext; simp
 
-/-- Unit cells preserve tight composition with the supplied composite frame, for any `K`. -/
+/-- Unit cells preserve tight composition with the supplied composite frame, for any {lean}`K`. -/
 @[simp]
 theorem unitCell_comp {a b c : K} (f : a ⟶ b) (g : b ⟶ c) (fg : a ⟶ c)
     (h : f ≫ g = fg) :
@@ -216,14 +231,14 @@ theorem unitCell_comp {a b c : K} (f : a ⟶ b) (g : b ⟶ c) (fg : a ⟶ c)
       bicategory
     _ = _ := by rw [Iso.hom_inv_id_assoc]
 
-/-- Loose composition preserves tight identity cells, for any tight bicategory `K`. -/
+/-- Loose composition preserves tight identity cells, for any tight bicategory {lean}`K`. -/
 @[simp]
 theorem hcomp_cellId {a b c : K} (m : F.obj a ⟶ F.obj b) (m' : F.obj b ⟶ F.obj c) :
     hcomp (cellId F m) (cellId F m') = cellId F (m ≫ m') := by
   ext; simp
 
 /-- Tight and loose pasting commute for the specified composite frames,
-without strictness of `K`. -/
+without strictness of {lean}`K`. -/
 theorem interchange {a b c a' b' c' a'' b'' c'' : K}
     {m : F.obj a ⟶ F.obj b} {m' : F.obj b ⟶ F.obj c}
     {n : F.obj a' ⟶ F.obj b'} {n' : F.obj b' ⟶ F.obj c'}
@@ -272,7 +287,7 @@ def globularEquiv {a b : K} (m n : F.obj a ⟶ F.obj b) :
     (whiskerLeftIso m (F.mapId b) ≪≫ ρ_ m)
     (whiskerRightIso (F.mapId a) n ≪≫ λ_ n))
 
-/-- Embed a `2`-morphism `m ⟶ n` in `M` as a globular framed cell. -/
+/-- Embed a $`2`-morphism $`m \longrightarrow n` in {lean}`M` as a globular framed cell. -/
 def ofHom₂ {a b : K} {m n : F.obj a ⟶ F.obj b} (φ : m ⟶ n) :
     F.ProarrowCell m n (𝟙 a) (𝟙 b) :=
   (globularEquiv F m n).symm φ
@@ -285,7 +300,7 @@ theorem ofHom₂_hom {a b : K} {m n : F.obj a ⟶ F.obj b} (φ : m ⟶ n) :
     Iso.homCongr_symm, Iso.homCongr_apply, Iso.symm_hom, Iso.symm_inv,
     Iso.trans_hom, Iso.trans_inv, whiskerLeftIso_hom, whiskerRightIso_inv, Category.assoc]
 
-/-- Extract the underlying `2`-morphism `m ⟶ n` from a globular framed cell. -/
+/-- Extract the underlying $`2`-morphism $`m \longrightarrow n` from a globular framed cell. -/
 def toHom₂ {a b : K} {m n : F.obj a ⟶ F.obj b}
     (α : F.ProarrowCell m n (𝟙 a) (𝟙 b)) : m ⟶ n :=
   globularEquiv F m n α
@@ -356,13 +371,14 @@ theorem vcomp_ofHom₂_hom [Bicategory.Strict K] {a b c d : K}
           (F.map f ◁ ((F.mapId c).inv ≫ (F.mapId c).hom)) ▷ p ⊗≫ 𝟙 _ := by bicategory
     _ = _ := by rw [hc, Iso.inv_hom_id]; bicategory
 
-/-- Embedding globular `2`-cells preserves identities. -/
+/-- Embedding globular $`2`-cells preserves identities. -/
 @[simp]
 theorem ofHom₂_id {a b : K} (m : F.obj a ⟶ F.obj b) :
     ofHom₂ F (𝟙 m) = cellId F m := by
   ext; simp
 
-/-- Embedding globular `2`-cells preserves composition as tight pasting with strict tight frames. -/
+/-- Embedding globular $`2`-cells preserves composition as tight pasting with strict tight frames.
+-/
 @[simp]
 theorem ofHom₂_comp [Bicategory.Strict K] {a b : K} {m n p : F.obj a ⟶ F.obj b}
     (φ : m ⟶ n) (ψ : n ⟶ p) :
@@ -374,7 +390,7 @@ theorem ofHom₂_comp [Bicategory.Strict K] {a b : K} {m n p : F.obj a ⟶ F.obj
   rw [← whisker_exchange_assoc φ (F.mapId b).hom]
   bicategory
 
-/-- Embedding globular `2`-cells preserves horizontal composition, for any `K`. -/
+/-- Embedding globular $`2`-cells preserves horizontal composition, for any {lean}`K`. -/
 @[simp]
 theorem hcomp_ofHom₂ {a b c : K} {m n : F.obj a ⟶ F.obj b} {m' n' : F.obj b ⟶ F.obj c}
     (φ : m ⟶ n) (ψ : m' ⟶ n') :
@@ -595,21 +611,22 @@ section TightTwoCell
 
 variable (F : K ⥤ᵖ M)
 
-/-- When `F` is locally full and faithful, globular framed cells `F.map f ⇒ F.map g` correspond
-bijectively to `2`-morphisms `f ⟶ g` in `K`. -/
+/-- When {lean}`F` is locally full and faithful, globular framed cells {lean}`F.map f`
+$`\Rightarrow` {lean}`F.map g` correspond bijectively to $`2`-morphisms $`f \longrightarrow g` in
+{lean}`K`. -/
 noncomputable def tightTwoCellEquiv {a b : K}
     [(F.mapFunctor a b).Full] [(F.mapFunctor a b).Faithful] (f g : a ⟶ b) :
     F.ProarrowCell (F.map f) (F.map g) (𝟙 a) (𝟙 b) ≃ (f ⟶ g) :=
   (globularEquiv F (F.map f) (F.map g)).trans
     (Functor.FullyFaithful.ofFullyFaithful (F.mapFunctor a b)).homEquiv.symm
 
-/-- Extracting a tight `2`-cell is the local preimage of its globular `2`-cell. -/
+/-- Extracting a tight $`2`-cell is the local preimage of its globular $`2`-cell. -/
 theorem tightTwoCellEquiv_apply {a b : K}
     [(F.mapFunctor a b).Full] [(F.mapFunctor a b).Faithful] {f g : a ⟶ b}
     (α : F.ProarrowCell (F.map f) (F.map g) (𝟙 a) (𝟙 b)) :
     tightTwoCellEquiv F f g α = (F.mapFunctor a b).preimage (toHom₂ F α) := (rfl)
 
-/-- Mapping an extracted tight `2`-cell recovers the underlying globular `2`-cell. -/
+/-- Mapping an extracted tight $`2`-cell recovers the underlying globular $`2`-cell. -/
 @[simp]
 theorem map₂_tightTwoCellEquiv {a b : K}
     [(F.mapFunctor a b).Full] [(F.mapFunctor a b).Faithful] {f g : a ⟶ b}
@@ -623,21 +640,21 @@ theorem tightTwoCellEquiv_symm_apply {a b : K}
     (tightTwoCellEquiv F f g).symm η = ofHom₂ F (F.map₂ η) :=
   (rfl)
 
-/-- Extracting the tight `2`-cell of a mapped `2`-cell embedded as a globular cell recovers it. -/
+/-- Extracting the tight $`2`-cell of a mapped $`2`-cell embedded as a globular cell recovers it. -/
 @[simp]
 theorem tightTwoCellEquiv_ofHom₂_map₂ {a b : K}
     [(F.mapFunctor a b).Full] [(F.mapFunctor a b).Faithful] {f g : a ⟶ b} (η : f ⟶ g) :
     tightTwoCellEquiv F f g (ofHom₂ F (F.map₂ η)) = η := by
   rw [← tightTwoCellEquiv_symm_apply, Equiv.apply_symm_apply]
 
-/-- Extracting the tight `2`-cell of a tight identity cell gives the identity `2`-cell. -/
+/-- Extracting the tight $`2`-cell of a tight identity cell gives the identity $`2`-cell. -/
 @[simp]
 theorem tightTwoCellEquiv_cellId {a b : K}
     [(F.mapFunctor a b).Full] [(F.mapFunctor a b).Faithful] (f : a ⟶ b) :
     tightTwoCellEquiv F f f (cellId F (F.map f)) = 𝟙 f := by
   rw [← ofHom₂_id, ← F.map₂_id, tightTwoCellEquiv_ofHom₂_map₂]
 
-/-- Extracting tight `2`-cells preserves tight pasting as composition, with strict tight frames. -/
+/-- Extracting tight $`2`-cells preserves tight pasting as composition, with strict tight frames. -/
 @[simp]
 theorem tightTwoCellEquiv_vcomp [Bicategory.Strict K] {a b : K}
     [(F.mapFunctor a b).Full] [(F.mapFunctor a b).Faithful] {f g h : a ⟶ b}
@@ -651,8 +668,9 @@ theorem tightTwoCellEquiv_vcomp [Bicategory.Strict K] {a b : K}
   conv_lhs => rw [← hα, ← hβ, ofHom₂_comp, ← F.map₂_comp]
   exact tightTwoCellEquiv_ofHom₂_map₂ F _
 
-/-- When `F` is locally full and faithful, framed cells `𝟙 (F.obj a) ⇒ 𝟙 (F.obj b)` with
-frames `(f, g)` correspond bijectively to `2`-morphisms `g ⟶ f` in `K`. -/
+/-- When {lean}`F` is locally full and faithful, framed cells {lean}`𝟙 (F.obj a)` $`\Rightarrow`
+{lean}`𝟙 (F.obj b)` with frames $`(f, g)` correspond bijectively to $`2`-morphisms
+$`g \longrightarrow f` in {lean}`K`. -/
 noncomputable def unitBoundaryCellEquiv {a b : K}
     [(F.mapFunctor a b).Full] [(F.mapFunctor a b).Faithful] (f g : a ⟶ b) :
     F.ProarrowCell (𝟙 (F.obj a)) (𝟙 (F.obj b)) f g ≃ (g ⟶ f) :=
@@ -660,14 +678,14 @@ noncomputable def unitBoundaryCellEquiv {a b : K}
     ((Iso.homCongr (λ_ (F.map g)) (ρ_ (F.map f))).trans
       (Functor.FullyFaithful.ofFullyFaithful (F.mapFunctor a b)).homEquiv.symm)
 
-/-- Extract a tight `2`-cell by removing unitors and taking its local preimage. -/
+/-- Extract a tight $`2`-cell by removing unitors and taking its local preimage. -/
 theorem unitBoundaryCellEquiv_apply {a b : K}
     [(F.mapFunctor a b).Full] [(F.mapFunctor a b).Faithful] {f g : a ⟶ b}
     (α : F.ProarrowCell (𝟙 (F.obj a)) (𝟙 (F.obj b)) f g) :
     unitBoundaryCellEquiv F f g α = (F.mapFunctor a b).preimage
       ((λ_ (F.map g)).inv ≫ α.hom ≫ (ρ_ (F.map f)).hom) := (rfl)
 
-/-- Mapping an extracted unit-boundary `2`-cell recovers the square with unitors removed. -/
+/-- Mapping an extracted unit-boundary $`2`-cell recovers the square with unitors removed. -/
 @[simp]
 theorem map₂_unitBoundaryCellEquiv {a b : K}
     [(F.mapFunctor a b).Full] [(F.mapFunctor a b).Faithful] {f g : a ⟶ b}
@@ -683,7 +701,7 @@ theorem unitBoundaryCellEquiv_symm_hom {a b : K}
       (λ_ (F.map g)).hom ≫ F.map₂ η ≫ (ρ_ (F.map f)).inv :=
   (rfl)
 
-/-- The designated unit cell recovers the identity tight `2`-cell. -/
+/-- The designated unit cell recovers the identity tight $`2`-cell. -/
 @[simp]
 theorem unitBoundaryCellEquiv_unitCell {a b : K}
     [(F.mapFunctor a b).Full] [(F.mapFunctor a b).Faithful] (f : a ⟶ b) :
@@ -693,7 +711,7 @@ theorem unitBoundaryCellEquiv_unitCell {a b : K}
   simp
 
 /-- Tight pasting of arbitrary cells between loose identities recovers horizontal composition
-of tight `2`-cells. Literal composite frames make this valid without strictness of `K`. -/
+of tight $`2`-cells. Literal composite frames make this valid without strictness of {lean}`K`. -/
 @[simp]
 theorem unitBoundaryCellEquiv_vcomp {a b c : K}
     [(F.mapFunctor a b).Full] [(F.mapFunctor a b).Faithful]
@@ -716,7 +734,7 @@ section CompanionsConjoints
 
 variable (F : K ⥤ᵖ M)
 
-/-- The unit cell exhibiting `F.map f` as a companion of `f`. -/
+/-- The unit cell exhibiting {lean}`F.map f` as a companion of {lean}`f`. -/
 def companionUnit {a b : K} (f : a ⟶ b) :
     F.ProarrowCell (𝟙 (F.obj a)) (F.map f) (𝟙 a) f where
   hom := (F.mapId a).inv ▷ F.map f
@@ -726,7 +744,7 @@ theorem companionUnit_hom {a b : K} (f : a ⟶ b) :
     (companionUnit F f).hom = (F.mapId a).inv ▷ F.map f :=
   (rfl)
 
-/-- The counit cell exhibiting `F.map f` as a companion of `f`. -/
+/-- The counit cell exhibiting {lean}`F.map f` as a companion of {lean}`f`. -/
 def companionCounit {a b : K} (f : a ⟶ b) :
     F.ProarrowCell (F.map f) (𝟙 (F.obj b)) f (𝟙 b) where
   hom := F.map f ◁ (F.mapId b).hom
@@ -768,7 +786,8 @@ theorem companionUnit_hcomp_counit [Bicategory.Strict K] {a b : K} (f : a ⟶ b)
     ofHom₂_vcomp_hom, hcomp_hom, companionUnit_hom, companionCounit_hom, cellId_hom]
   bicategory
 
-/-- The unit cell exhibiting a right adjoint `r` of `F.map f` as a conjoint of `f`. -/
+/-- The unit cell exhibiting a right adjoint {lean}`r` of {lean}`F.map f` as a conjoint of
+{lean}`f`. -/
 def conjointUnit {a b : K} {f : a ⟶ b} {r : F.obj b ⟶ F.obj a} (adj : F.map f ⊣ r) :
     F.ProarrowCell (𝟙 (F.obj a)) r f (𝟙 a) where
   hom := 𝟙 (F.obj a) ◁ (F.mapId a).hom ≫ (λ_ (𝟙 (F.obj a))).hom ≫ adj.unit
@@ -779,7 +798,8 @@ theorem conjointUnit_hom {a b : K} {f : a ⟶ b} {r : F.obj b ⟶ F.obj a} (adj 
       𝟙 (F.obj a) ◁ (F.mapId a).hom ≫ (λ_ (𝟙 (F.obj a))).hom ≫ adj.unit :=
   (rfl)
 
-/-- The counit cell exhibiting a right adjoint `r` of `F.map f` as a conjoint of `f`. -/
+/-- The counit cell exhibiting a right adjoint {lean}`r` of {lean}`F.map f` as a conjoint of
+{lean}`f`. -/
 def conjointCounit {a b : K} {f : a ⟶ b} {r : F.obj b ⟶ F.obj a} (adj : F.map f ⊣ r) :
     F.ProarrowCell r (𝟙 (F.obj b)) (𝟙 b) f where
   hom := adj.counit ≫ (ρ_ (𝟙 (F.obj b))).inv ≫ (F.mapId b).inv ▷ 𝟙 (F.obj b)
@@ -831,8 +851,9 @@ section SlidingAndRestrictions
 
 variable (F : K ⥤ᵖ M)
 
-/-- Sliding along the right frame: framed cells `m ⇒ n` over `(f, g)` correspond bijectively
-to `2`-morphisms `m ⟶ (F.map f ≫ n) ≫ r_g` in `M` for any right adjoint `r_g` of `F.map g`. -/
+/-- Sliding along the right frame: framed cells $`m \Rightarrow n` over $`(f, g)` correspond
+bijectively to $`2`-morphisms {lean}`m ⟶ (F.map f ≫ n) ≫ r_g` in {lean}`M` for any right adjoint
+{lean}`r_g` of {lean}`F.map g`. -/
 def restrictEquiv {a b c d : K}
     {m : F.obj a ⟶ F.obj b} {n : F.obj c ⟶ F.obj d} {f : a ⟶ c} {g : b ⟶ d}
     {r_g : F.obj d ⟶ F.obj b} (adj_g : F.map g ⊣ r_g) :
@@ -853,8 +874,9 @@ theorem restrictEquiv_symm_hom {a b c d : K}
     ((restrictEquiv F adj_g).symm θ).hom = adj_g.homEquiv₂.symm θ :=
   (rfl)
 
-/-- Sliding along the left frame: framed cells `m ⇒ n` over `(f, g)` correspond bijectively
-to `2`-morphisms `(r_f ≫ m) ≫ F.map g ⟶ n` in `M` for any right adjoint `r_f` of `F.map f`. -/
+/-- Sliding along the left frame: framed cells $`m \Rightarrow n` over $`(f, g)` correspond
+bijectively to $`2`-morphisms {lean}`(r_f ≫ m) ≫ F.map g ⟶ n` in {lean}`M` for any right adjoint
+{lean}`r_f` of {lean}`F.map f`. -/
 def extendEquiv {a b c d : K}
     {m : F.obj a ⟶ F.obj b} {n : F.obj c ⟶ F.obj d} {f : a ⟶ c} {g : b ⟶ d}
     {r_f : F.obj c ⟶ F.obj a} (adj_f : F.map f ⊣ r_f) :
@@ -879,8 +901,8 @@ theorem extendEquiv_symm_hom {a b c d : K}
   simp only [extendEquiv, Equiv.symm_trans_apply, homEquiv_symm_hom, Iso.homCongr_symm,
     Iso.homCongr_apply, Iso.symm_symm_eq, Iso.refl_symm, Iso.refl_hom, Category.comp_id]
 
-/-- Framed mate correspondence: framed cells `m ⇒ n` over `(f, g)` correspond bijectively to
-`2`-morphisms `r_f ≫ m ⟶ n ≫ r_g` in `M`. -/
+/-- Framed mate correspondence: framed cells $`m \Rightarrow n` over $`(f, g)` correspond
+bijectively to $`2`-morphisms $`r_f \gg m \longrightarrow n \gg r_g` in {lean}`M`. -/
 def mateEquiv {a b c d : K}
     {m : F.obj a ⟶ F.obj b} {n : F.obj c ⟶ F.obj d} {f : a ⟶ c} {g : b ⟶ d}
     {r_f : F.obj c ⟶ F.obj a} {r_g : F.obj d ⟶ F.obj b}
@@ -904,8 +926,8 @@ theorem mateEquiv_symm_hom {a b c d : K}
     ((mateEquiv F adj_f adj_g).symm θ).hom = (Bicategory.mateEquiv adj_f adj_g).symm θ :=
   (rfl)
 
-/-- The cartesian restriction cell of `n` along `(f, g)` for a right adjoint `r_g` of
-`F.map g`. -/
+/-- The cartesian restriction cell of {lean}`n` along $`(f, g)` for a right adjoint {lean}`r_g` of
+{lean}`F.map g`. -/
 def restrictCell {a b c d : K} (f : a ⟶ c) (n : F.obj c ⟶ F.obj d)
     {g : b ⟶ d} {r_g : F.obj d ⟶ F.obj b} (adj_g : F.map g ⊣ r_g) :
     F.ProarrowCell ((F.map f ≫ n) ≫ r_g) n f g :=
@@ -919,8 +941,8 @@ theorem restrictCell_hom {a b c d : K} (f : a ⟶ c) (n : F.obj c ⟶ F.obj d)
         (F.map f ≫ n) ◁ adj_g.counit ≫ (ρ_ (F.map f ≫ n)).hom :=
   by simp [restrictCell, Adjunction.homEquiv₂_symm_apply]
 
-/-- The cartesian factorization bijection with composite frames specified by `hf` and `hg`.
-Its inverse pastes a cell above the restriction cell. -/
+/-- The cartesian factorization bijection with composite frames specified by {lean}`hf` and
+{lean}`hg`. Its inverse pastes a cell above the restriction cell. -/
 def restrictFactorEquiv {a b c d : K} (f : a ⟶ c) (n : F.obj c ⟶ F.obj d)
     {g : b ⟶ d} {r_g : F.obj d ⟶ F.obj b} (adj_g : F.map g ⊣ r_g)
     {a' b' : K} {p : F.obj a' ⟶ F.obj b'} {h : a' ⟶ a} {k : b' ⟶ b}
@@ -950,8 +972,8 @@ theorem restrictFactorEquiv_symm_apply {a b c d : K} (f : a ⟶ c) (n : F.obj c 
     Iso.refl_hom, Category.id_comp]
   bicategory
 
-/-- Factorization of a framed cell `θ : p ⇒ n` through the cartesian restriction cell
-`restrictCell F f n adj_g`. -/
+/-- Factorization of a framed cell $`\theta : p \Rightarrow n` through the cartesian restriction
+cell {lean}`restrictCell F f n adj_g`. -/
 def restrictLift {a b c d : K} (f : a ⟶ c) (n : F.obj c ⟶ F.obj d)
     {g : b ⟶ d} {r_g : F.obj d ⟶ F.obj b} (adj_g : F.map g ⊣ r_g)
     {a' b' : K} {p : F.obj a' ⟶ F.obj b'} {h : a' ⟶ a} {k : b' ⟶ b}
@@ -990,8 +1012,8 @@ theorem restrictFactorEquiv_apply {a b c d : K} (f : a ⟶ c) (n : F.obj c ⟶ F
     (θ : F.ProarrowCell p n f' g') :
     restrictFactorEquiv F f n adj_g hf hg θ = restrictLift F f n adj_g hf hg θ := (rfl)
 
-/-- The cartesian lift pasted above the restriction cell recovers `θ`. The equalities
-`hf` and `hg` specify its composite tight frames; no strictness is required. -/
+/-- The cartesian lift pasted above the restriction cell recovers {lean}`θ`. The equalities
+{lean}`hf` and {lean}`hg` specify its composite tight frames; no strictness is required. -/
 @[simp]
 theorem restrictLift_vcomp_restrictCell {a b c d : K} (f : a ⟶ c) (n : F.obj c ⟶ F.obj d)
     {g : b ⟶ d} {r_g : F.obj d ⟶ F.obj b} (adj_g : F.map g ⊣ r_g)
@@ -1002,8 +1024,8 @@ theorem restrictLift_vcomp_restrictCell {a b c d : K} (f : a ⟶ c) (n : F.obj c
   rw [← restrictFactorEquiv_symm_apply]
   exact (restrictFactorEquiv F f n adj_g hf hg).symm_apply_apply θ
 
-/-- A cell pasted above the restriction cell to give `θ` is its cartesian lift, with
-composite tight frames specified by `hf` and `hg`. -/
+/-- A cell pasted above the restriction cell to give {lean}`θ` is its cartesian lift, with
+composite tight frames specified by {lean}`hf` and {lean}`hg`. -/
 theorem restrictLift_unique {a b c d : K} (f : a ⟶ c) (n : F.obj c ⟶ F.obj d)
     {g : b ⟶ d} {r_g : F.obj d ⟶ F.obj b} (adj_g : F.map g ⊣ r_g)
     {a' b' : K} {p : F.obj a' ⟶ F.obj b'} {h : a' ⟶ a} {k : b' ⟶ b}
@@ -1014,8 +1036,8 @@ theorem restrictLift_unique {a b c d : K} (f : a ⟶ c) (n : F.obj c ⟶ F.obj d
   rw [← restrictFactorEquiv_symm_apply] at hφ
   exact (restrictFactorEquiv F f n adj_g hf hg).symm_apply_eq.mp hφ
 
-/-- The opcartesian extension cell of `m` along `(f, g)` for a right adjoint `r_f` of
-`F.map f`. -/
+/-- The opcartesian extension cell of {lean}`m` along $`(f, g)` for a right adjoint {lean}`r_f` of
+{lean}`F.map f`. -/
 def extendCell {a b c d : K} {f : a ⟶ c} {r_f : F.obj c ⟶ F.obj a}
     (adj_f : F.map f ⊣ r_f) (m : F.obj a ⟶ F.obj b) (g : b ⟶ d) :
     F.ProarrowCell m ((r_f ≫ m) ≫ F.map g) f g :=
@@ -1032,8 +1054,8 @@ theorem extendCell_hom {a b c d : K} {f : a ⟶ c} {r_f : F.obj c ⟶ F.obj a}
     Adjunction.homEquiv₁_symm_apply]
   bicategory
 
-/-- The opcartesian factorization bijection with composite frames specified by `hf` and `hg`.
-Its inverse pastes a cell below the extension cell. -/
+/-- The opcartesian factorization bijection with composite frames specified by {lean}`hf` and
+{lean}`hg`. Its inverse pastes a cell below the extension cell. -/
 def extendFactorEquiv {a b c d : K} {f : a ⟶ c} {r_f : F.obj c ⟶ F.obj a}
     (adj_f : F.map f ⊣ r_f) (m : F.obj a ⟶ F.obj b) (g : b ⟶ d)
     {c' d' : K} {p : F.obj c' ⟶ F.obj d'} {h : c ⟶ c'} {k : d ⟶ d'}
@@ -1063,8 +1085,8 @@ theorem extendFactorEquiv_symm_apply {a b c d : K} {f : a ⟶ c} {r_f : F.obj c 
     Iso.refl_inv, Category.comp_id]
   bicategory
 
-/-- Factorization of a framed cell `θ : m ⇒ p` through the opcartesian extension cell
-`extendCell F adj_f m g`. -/
+/-- Factorization of a framed cell $`\theta : m \Rightarrow p` through the opcartesian extension
+cell {lean}`extendCell F adj_f m g`. -/
 def extendDesc {a b c d : K} {f : a ⟶ c} {r_f : F.obj c ⟶ F.obj a}
     (adj_f : F.map f ⊣ r_f) (m : F.obj a ⟶ F.obj b) (g : b ⟶ d)
     {c' d' : K} {p : F.obj c' ⟶ F.obj d'} {h : c ⟶ c'} {k : d ⟶ d'}
@@ -1104,8 +1126,8 @@ theorem extendFactorEquiv_apply {a b c d : K} {f : a ⟶ c} {r_f : F.obj c ⟶ F
     (θ : F.ProarrowCell m p f' g') :
     extendFactorEquiv F adj_f m g hf hg θ = extendDesc F adj_f m g hf hg θ := (rfl)
 
-/-- The extension cell pasted above its opcartesian descent recovers `θ`. The equalities
-`hf` and `hg` specify its composite tight frames; no strictness is required. -/
+/-- The extension cell pasted above its opcartesian descent recovers {lean}`θ`. The equalities
+{lean}`hf` and {lean}`hg` specify its composite tight frames; no strictness is required. -/
 @[simp]
 theorem extendCell_vcomp_extendDesc {a b c d : K} {f : a ⟶ c} {r_f : F.obj c ⟶ F.obj a}
     (adj_f : F.map f ⊣ r_f) (m : F.obj a ⟶ F.obj b) (g : b ⟶ d)
@@ -1116,8 +1138,8 @@ theorem extendCell_vcomp_extendDesc {a b c d : K} {f : a ⟶ c} {r_f : F.obj c �
   rw [← extendFactorEquiv_symm_apply]
   exact (extendFactorEquiv F adj_f m g hf hg).symm_apply_apply θ
 
-/-- A cell pasted below the extension cell to give `θ` is its opcartesian descent, with
-composite tight frames specified by `hf` and `hg`. -/
+/-- A cell pasted below the extension cell to give {lean}`θ` is its opcartesian descent, with
+composite tight frames specified by {lean}`hf` and {lean}`hg`. -/
 theorem extendDesc_unique {a b c d : K} {f : a ⟶ c}
     {r_f : F.obj c ⟶ F.obj a} (adj_f : F.map f ⊣ r_f) (m : F.obj a ⟶ F.obj b) (g : b ⟶ d)
     {c' d' : K} {p : F.obj c' ⟶ F.obj d'} {h : c ⟶ c'} {k : d ⟶ d'}

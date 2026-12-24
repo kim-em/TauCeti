@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Left.Basic
 import TauCeti.CategoryTheory.Bicategory.Path.Functor
 import TauCeti.CategoryTheory.Bicategory.Adjunction.Pseudofunctor
 
+set_option doc.verso true
+
 /-!
 # Vertical pasting of left-adjoint path squares
 
@@ -18,8 +20,8 @@ the path construction with whiskering in the original bicategory, including empt
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Example 3.10.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Example 3.10.
 -/
 
 public section

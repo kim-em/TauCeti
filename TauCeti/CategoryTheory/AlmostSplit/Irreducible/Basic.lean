@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.AlmostSplit.Basic
 public import TauCeti.CategoryTheory.Minimal
 public import Mathlib.CategoryTheory.Preadditive.Basic
 
+set_option doc.verso true
+
 /-!
 # Irreducible maps in almost-split sequences
 
@@ -21,7 +23,7 @@ or projection is automatically not split when the retract is nonzero, since it i
 component criteria identify the irreducible maps supplied by a decomposition of the middle term.
 
 These are standard criteria for irreducible maps; see Auslander,
-Reiten and Smalø, *Representation Theory of Artin Algebras*, V.5.
+Reiten and Smalø, _Representation Theory of Artin Algebras_, V.5.
 -/
 
 public section
@@ -86,8 +88,8 @@ theorem IsLeftAlmostSplit.isIrreducibleMorphism_comp_of_isSplitEpi
   have : IsSplitEpi (t ≫ b) := hup ▸ inferInstanceAs (IsSplitEpi (u ≫ p))
   exact Or.inr (isSplitEpi_of_isSplitEpi_comp t b)
 
-/-- **Restricting a right minimal right almost split morphism to a nonzero retract of its source
-gives an irreducible morphism.** The restriction is radical, so it is not split monic. -/
+/-- *Restricting a right minimal right almost split morphism to a nonzero retract of its source
+gives an irreducible morphism.* The restriction is radical, so it is not split monic. -/
 theorem IsRightAlmostSplit.isIrreducibleMorphism_comp_of_not_isZero
     (hf : IsRightAlmostSplit f) (hmin : IsRightMinimal f) {Z : C}
     (hZ : ¬ Limits.IsZero Z) (i : Z ⟶ X) [IsSplitMono i] : IsIrreducibleMorphism (i ≫ f) :=
@@ -95,8 +97,8 @@ theorem IsRightAlmostSplit.isIrreducibleMorphism_comp_of_not_isZero
     (isZero_of_isSplitMono_of_mem_jacobsonRadical
       (comp_mem_jacobsonRadical_left i hf.mem_jacobsonRadical))
 
-/-- **Projecting a left minimal left almost split morphism onto a nonzero retract of its target
-gives an irreducible morphism.** The projection is radical, so it is not split epic. -/
+/-- *Projecting a left minimal left almost split morphism onto a nonzero retract of its target
+gives an irreducible morphism.* The projection is radical, so it is not split epic. -/
 theorem IsLeftAlmostSplit.isIrreducibleMorphism_comp_of_not_isZero
     (hf : IsLeftAlmostSplit f) (hmin : IsLeftMinimal f) {Z : C}
     (hZ : ¬ Limits.IsZero Z) (p : Y ⟶ Z) [IsSplitEpi p] : IsIrreducibleMorphism (f ≫ p) :=

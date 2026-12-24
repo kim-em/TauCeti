@@ -7,13 +7,18 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Functor.Cat
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting problems for strong transformations of pseudofunctors
 
-Let `F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` be pseudofunctors, thought of as fibred categories over
-`C`, and let `f : F ⟶ G` be a strong transformation. For a morphism `j : A ⟶ B` of `C`, a
-*lifting problem* `f.LiftingProblem j` is a `2`-commutative square
+Let $`F, G` from $`\operatorname{LocallyDiscrete}(C^{\mathrm{op}})` to $`\mathrm{Cat}` be
+pseudofunctors, thought of as fibred categories over $`C`, and let $`f : F \longrightarrow G` be a
+strong transformation. For a morphism $`j : A \longrightarrow B` of $`C`, a _lifting problem_
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.LiftingProblem)}`LiftingProblem` of $`f`
+along $`j` is a $`2`-commutative square
 ```
 A --x--> F
 |        |
@@ -22,34 +27,44 @@ j        f
 v        v
 B --y--> G
 ```
-that is, objects `x` of `F` over `A` and `y` of `G` over `B` with an isomorphism
-`γ : j^* y ≅ f x` over `A`. A *lift* (a *dotted arrow*) is an object `a` of `F` over `B` with
-isomorphisms `α : j^* a ≅ x` and `β : y ≅ f a` which recover `γ`, through the naturality
-isomorphism `j^* (f a) ≅ f (j^* a)` of `f`. Lifts form a category `P.Lift`, whose morphisms are the
-morphisms of `F` over `B` compatible with `α` and `β`; it is a groupoid when the fibre of `F` over
-`B` is one (Stacks, Definition 0CLA, which takes `j` to be `Spec K ⟶ Spec A` for a valuation
-ring `A` with fraction field `K`).
+that is, objects $`x` of $`F` over $`A` and $`y` of $`G` over $`B` with an isomorphism
+$`\gamma : j^* y \cong f(x)` over $`A`. A _lift_ (a _dotted arrow_) is an object $`a` of $`F` over
+$`B` with isomorphisms $`\alpha : j^* a \cong x` and $`\beta : y \cong f a` which recover $`\gamma`,
+through the naturality isomorphism $`j^* (f(a)) \cong f(j^* a)` of $`f`. Lifts form a category
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.LiftingProblem.Lift)}`Lift` of $`P`,
+whose morphisms are the morphisms of $`F` over $`B` compatible with $`\alpha` and $`\beta`; it is a
+groupoid when the fibre of $`F` over $`B` is one (Stacks, Definition 0CLA, which takes $`j` to be
+$`\operatorname{Spec} K \longrightarrow \operatorname{Spec} A` for a valuation ring $`A` with
+fraction field $`K`).
 
-The category of lifts does not depend on the chosen identification `γ` up to replacing `x` by an
-isomorphic object: `LiftingProblem.reidentify e` changes `x` along `e : x ≅ x'`, and
-`LiftingProblem.reidentifyEquiv` is the resulting equivalence of categories of lifts. A
-commutative square of `C` with right side `j` and left side `j'` pulls a lifting problem along `j`
-back to one along `j'` (`LiftingProblem.pullback`), and lifts pull back with it
-(`LiftingProblem.pullbackFunctor`); this uses the pseudofunctor coherence isomorphisms of `F` and
-`G` and the compatibility of `f` with them. Finally, `LiftingProblem.nonempty_lift` shows that a
-lift exists whenever `f` is essentially surjective over `B` and fully faithful over `A`.
+The category of lifts does not depend on the chosen identification $`\gamma` up to replacing $`x` by
+an isomorphic object:
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.LiftingProblem.reidentify)}`LiftingProblem.reidentify`
+$`e` changes $`x` along $`e : x \cong x'`, and
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.LiftingProblem.reidentifyEquiv)}`LiftingProblem.reidentifyEquiv`
+is the resulting equivalence of categories of lifts. A commutative square of $`C` with right side
+$`j` and left side $`j'` pulls a lifting problem along $`j` back to one along $`j'`
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.LiftingProblem.pullback)}`LiftingProblem.pullback`),
+and lifts pull back with it
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.LiftingProblem.pullbackFunctor)}`LiftingProblem.pullbackFunctor`);
+this uses the pseudofunctor coherence isomorphisms of $`F` and $`G` and the compatibility of $`f`
+with them. Finally,
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.LiftingProblem.nonempty_lift)}`LiftingProblem.nonempty_lift`
+shows that a lift exists whenever $`f` is essentially surjective over $`B` and fully faithful over
+$`A`.
 
 These lifts are the dotted arrows of the valuative criteria for morphisms of algebraic stacks.
 
 ## Main declarations
 
-* `CategoryTheory.Pseudofunctor.StrongTrans.LiftingProblem`: a `2`-commutative square from `j`
-  to `f`.
-* `CategoryTheory.Pseudofunctor.StrongTrans.LiftingProblem.Lift`: the category of its lifts.
-* `CategoryTheory.Pseudofunctor.StrongTrans.LiftingProblem.reidentifyEquiv`: lifts are
-  unchanged by reidentifying `x`.
-* `CategoryTheory.Pseudofunctor.StrongTrans.LiftingProblem.pullbackFunctor`: lifts pull back
-  along commutative squares.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.LiftingProblem`: a $`2`-commutative square from
+  $`j` to $`f`.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.LiftingProblem.Lift`: the category of its
+  lifts.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.LiftingProblem.reidentifyEquiv`: lifts are
+  unchanged by reidentifying $`x`.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.LiftingProblem.pullbackFunctor`: lifts pull
+  back along commutative squares.
 
 ## References
 
@@ -67,33 +82,47 @@ open Opposite
 variable {C : Type u} [Category.{v} C] {F G : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', u'}}
 
 variable (f : StrongTrans F G) in
-/-- A lifting problem for the strong transformation `f` along a morphism `j : A ⟶ B`: a
-`2`-commutative square given by an object `top` of `F` over `A`, an object `bottom` of `G` over
-`B`, and an isomorphism `iso : j^* bottom ≅ f top` over `A`. -/
+/-- A lifting problem for the strong transformation {lean}`f` along a morphism
+$`j : A \longrightarrow B`: a $`2`-commutative square given by an object
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.LiftingProblem.top)}`top` of {lean}`F`
+over {lean}`A`, an object
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.LiftingProblem.bottom)}`bottom` of
+{lean}`G` over {lean}`B`, and an isomorphism
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.LiftingProblem.iso)}`iso`, from
+$`j^* \operatorname{bottom}` to $`f(\operatorname{top})` over {lean}`A`. -/
 structure LiftingProblem {A B : C} (j : A ⟶ B) where
-  /-- The object of `F` over the source `A` of `j`. -/
+  /-- The object of {lean}`F` over the source {lean}`A` of {lean}`j`. -/
   top : F.obj (.mk (op A))
-  /-- The object of `G` over the target `B` of `j`. -/
+  /-- The object of {lean}`G` over the target {lean}`B` of {lean}`j`. -/
   bottom : G.obj (.mk (op B))
-  /-- The `2`-cell of the square: an identification of `j^* bottom` with `f top`. -/
+  /-- The $`2`-cell of the square: an identification of $`j^* \operatorname{bottom}` with
+  $`f(\operatorname{top})`. -/
   iso : (G.map j.op.toLoc).toFunctor.obj bottom ≅ (f.app (.mk (op A))).toFunctor.obj top
 
 namespace LiftingProblem
 
 variable {f : StrongTrans F G} {A B : C} {j : A ⟶ B} (P : f.LiftingProblem j)
 
-/-- A lift (dotted arrow) of a lifting problem `P` along `j : A ⟶ B`: an object `obj` of `F`
-over `B` with isomorphisms `isoTop : j^* obj ≅ P.top` and `isoBottom : P.bottom ≅ f obj` whose
-composite with the naturality isomorphism of `f` at `j` is the `2`-cell `P.iso`
-(Stacks, Definition 0CLA). -/
+/-- A lift (dotted arrow) of a lifting problem {lean}`P` along $`j : A \longrightarrow B`: an object
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.LiftingProblem.Lift.obj)}`obj` of
+{lean}`F` over {lean}`B` with isomorphisms
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.LiftingProblem.Lift.isoTop)}`isoTop`,
+from $`j^* \operatorname{obj}` to {lean}`P.top` and
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.LiftingProblem.Lift.isoBottom)}`isoBottom`,
+from {lean}`P.bottom` to $`f(\operatorname{obj})` whose composite with the naturality isomorphism of
+{lean}`f` at {lean}`j` is the $`2`-cell {lean}`P.iso` (Stacks, Definition 0CLA). -/
 structure Lift where
-  /-- The object of `F` over `B` filling the square. -/
+  /-- The object of {lean}`F` over {lean}`B` filling the square. -/
   obj : F.obj (.mk (op B))
-  /-- The identification of the restriction of `obj` along `j` with `P.top`. -/
+  /-- The identification of the restriction of
+  {name (full := CategoryTheory.Pseudofunctor.StrongTrans.LiftingProblem.Lift.obj)}`obj` along
+  {lean}`j` with {lean}`P.top`. -/
   isoTop : (F.map j.op.toLoc).toFunctor.obj obj ≅ P.top
-  /-- The identification of `P.bottom` with the image of `obj` under `f`. -/
+  /-- The identification of {lean}`P.bottom` with the image of
+  {name (full := CategoryTheory.Pseudofunctor.StrongTrans.LiftingProblem.Lift.obj)}`obj` under
+  {lean}`f`. -/
   isoBottom : P.bottom ≅ (f.app (.mk (op B))).toFunctor.obj obj
-  /-- The two identifications recover the `2`-cell of the square. -/
+  /-- The two identifications recover the $`2`-cell of the square. -/
   comm : (G.map j.op.toLoc).toFunctor.map isoBottom.hom ≫
       (f.naturality j.op.toLoc).inv.toNatTrans.app obj ≫
         (f.app (.mk (op A))).toFunctor.map isoTop.hom = P.iso.hom
@@ -104,10 +133,11 @@ namespace Lift
 
 variable {P}
 
-/-- A morphism of lifts: a morphism of `F` over `B` compatible with both identifications. -/
+/-- A morphism of lifts: a morphism of {lean}`F` over {lean}`B` compatible with both
+identifications. -/
 @[ext]
 structure Hom (a b : P.Lift) where
-  /-- The underlying morphism of `F` over `B`. -/
+  /-- The underlying morphism of {lean}`F` over {lean}`B`. -/
   hom : a.obj ⟶ b.obj
   comm_top : (F.map j.op.toLoc).toFunctor.map hom ≫ b.isoTop.hom = a.isoTop.hom := by
     cat_disch
@@ -166,8 +196,8 @@ lemma isoMk_inv_hom {a b : P.Lift} (e : a.obj ≅ b.obj)
 lemma isIso_of_isIso_hom {a b : P.Lift} (φ : a ⟶ b) [IsIso φ.hom] : IsIso φ :=
   (isoMk (asIso φ.hom) φ.comm_top φ.comm_bottom).isIso_hom
 
-/-- Lifts form a groupoid when the fibre of `F` over the target of `j` is a groupoid, as it is
-for stacks in groupoids. -/
+/-- Lifts form a groupoid when the fibre of {lean}`F` over the target of {lean}`j` is a groupoid, as
+it is for stacks in groupoids. -/
 instance [IsGroupoid (F.obj (.mk (op B)))] : IsGroupoid P.Lift where
   all_isIso φ := isIso_of_isIso_hom φ
 
@@ -177,16 +207,17 @@ section Reidentify
 
 variable {x' : F.obj (.mk (op A))} (e : P.top ≅ x')
 
-/-- The lifting problem obtained from `P` by replacing its top object `x` by an isomorphic object
-`x'` along `e : x ≅ x'`, and its `2`-cell `γ` by `γ` followed by `f e`. -/
+/-- The lifting problem obtained from {lean}`P` by replacing its top object $`x` by an isomorphic
+object {lean}`x'` along $`e : x \cong x'`, and its $`2`-cell $`\gamma` by $`\gamma` followed by
+$`f(e)`. -/
 @[simps]
 abbrev reidentify : f.LiftingProblem j where
   top := x'
   bottom := P.bottom
   iso := P.iso ≪≫ (f.app (.mk (op A))).toFunctor.mapIso e
 
-/-- Lifts of `P` give lifts of `P.reidentify e`, by composing their top identification
-with `e`. -/
+/-- Lifts of {lean}`P` give lifts of {lean}`P.reidentify e`, by composing their top identification
+with {lean}`e`. -/
 @[simps]
 abbrev reidentifyFunctor : P.Lift ⥤ (P.reidentify e).Lift where
   obj a :=
@@ -199,8 +230,8 @@ abbrev reidentifyFunctor : P.Lift ⥤ (P.reidentify e).Lift where
     { hom := φ.hom
       comm_top := by simp }
 
-/-- Lifts of `P.reidentify e` give lifts of `P`, by composing their top identification
-with `e.symm`. -/
+/-- Lifts of {lean}`P.reidentify e` give lifts of {lean}`P`, by composing their top identification
+with {lean}`e.symm`. -/
 @[simps]
 abbrev reidentifyInverse : (P.reidentify e).Lift ⥤ P.Lift where
   obj a :=
@@ -237,10 +268,11 @@ section Pullback
 
 variable {A' B' : C} {h : A' ⟶ A} {j' : A' ⟶ B'} {g : B' ⟶ B} (sq : CommSq h j' j g)
 
-/-- The pullback of a lifting problem `P` along `j` to a lifting problem along `j'`, through a
-commutative square `h ≫ j = j' ≫ g`: its objects are `h^* x` and `g^* y`, and its `2`-cell is
-`j'^* g^* y ≅ h^* j^* y ≅ h^* (f x) ≅ f (h^* x)`, built from the square isomorphism of `G`, the
-restriction of `γ` along `h`, and the naturality isomorphism of `f` at `h`. -/
+/-- The pullback of a lifting problem {lean}`P` along {lean}`j` to a lifting problem along
+{lean}`j'`, through a commutative square $`h \gg j = j' \gg g`: its objects are $`h^* x` and
+$`g^* y`, and its $`2`-cell is $`j'^* g^* y \cong h^* j^* y \cong h^* (f(x)) \cong f(h^* x)`, built
+from the square isomorphism of {lean}`G`, the restriction of $`\gamma` along {lean}`h`, and the
+naturality isomorphism of {lean}`f` at {lean}`h`. -/
 @[simps]
 abbrev pullback : f.LiftingProblem j' where
   top := (F.map h.op.toLoc).toFunctor.obj P.top
@@ -249,8 +281,9 @@ abbrev pullback : f.LiftingProblem j' where
     (G.map h.op.toLoc).toFunctor.mapIso P.iso ≪≫
       (Cat.Hom.toNatIso (f.naturality h.op.toLoc)).symm.app P.top
 
-/-- A lift of `P` restricts to a lift of its pullback along a commutative square: the object
-`g^* a`, with identifications `j'^* g^* a ≅ h^* j^* a ≅ h^* x` and `g^* y ≅ g^* (f a) ≅ f (g^* a)`.
+/-- A lift of {lean}`P` restricts to a lift of its pullback along a commutative square: the object
+$`g^* a`, with identifications $`j'^* g^* a \cong h^* j^* a \cong h^* x` and
+$`g^* y \cong g^* (f(a)) \cong f(g^* a)`.
 -/
 @[expose, simps]
 def pullbackFunctor : P.Lift ⥤ (P.pullback sq).Lift where
@@ -289,8 +322,9 @@ lemma nonempty_lift_pullback [Nonempty P.Lift] : Nonempty (P.pullback sq).Lift :
 
 end Pullback
 
-/-- A lifting problem along `j : A ⟶ B` has a lift when `f` is essentially surjective over `B`
-and fully faithful over `A`; in particular, when `f` is an equivalence over every object. -/
+/-- A lifting problem along $`j : A \longrightarrow B` has a lift when {lean}`f` is essentially
+surjective over {lean}`B` and fully faithful over {lean}`A`; in particular, when {lean}`f` is an
+equivalence over every object. -/
 lemma nonempty_lift [(f.app (.mk (op B))).toFunctor.EssSurj]
     [(f.app (.mk (op A))).toFunctor.Full] [(f.app (.mk (op A))).toFunctor.Faithful] :
     Nonempty P.Lift := by

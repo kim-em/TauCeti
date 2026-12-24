@@ -7,50 +7,63 @@ module
 
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.LocallyDiscrete
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Precomposition as a pseudofunctor between bicategories of pseudofunctors
 
-For a pseudofunctor `P : B ⥤ᵖ B'`, precomposition with `P` is a pseudofunctor
+For a pseudofunctor $`P : B \to B'`, precomposition with $`P` is a pseudofunctor
 
-`Pseudofunctor.precomp C P : (B' ⥤ᵖ C) ⥤ᵖ (B ⥤ᵖ C)`
+$`\operatorname{Pseudofunctor.precomp}(C, P) : (B' \to C) \to (B \to C)`
 
-between the bicategories of pseudofunctors, strong transformations and modifications. It acts
-on strong transformations by the whiskering `P.whiskerLeft`, and on modifications by restricting
-their components along `P`. Its unit and composition comparisons have identity components.
+between the bicategories of pseudofunctors, strong transformations and modifications. It acts on
+strong transformations by the whiskering {name}`CategoryTheory.Pseudofunctor.whiskerLeft` along
+$`P`, and on modifications by restricting their components along $`P`. Its unit and composition
+comparisons have identity components.
 
-For a functor `f : Γ ⥤ Λ` of categories, `precomp B f.toPseudofunctor` pulls families
-`F : LocallyDiscrete Λ ⥤ᵖ B` back along `f`. A natural transformation `α : f ⟶ g` induces a
-strong transformation
+For a functor $`f : \Gamma \to \Lambda` of categories,
+{forward}`CategoryTheory.Pseudofunctor.precomp` $`B` applied to
+{name}`CategoryTheory.Functor.toPseudofunctor` of $`f` pulls families
+$`F : \operatorname{LocallyDiscrete}(\Lambda) \to B` back along $`f`. A natural transformation
+$`\alpha : f \longrightarrow g` induces a strong transformation
 
-`precompNatTrans B α : precomp B f.toPseudofunctor ⟶ precomp B g.toPseudofunctor`
+$`\operatorname{precompNatTrans}(B, \alpha) : \operatorname{precomp}(B, f) \longrightarrow \operatorname{precomp}(B, g)`
 
-whose component at `F` is `F.mapNatTrans α`; its naturality isomorphisms express that these
-pullback transformations are pseudonatural in `F`. The construction respects identities and
-composites of natural transformations up to the invertible modifications `precompNatTransId` and
-`precompNatTransComp`, whose components are `F.mapNatTransId` and `F.mapNatTransComp`. Hence a
-natural isomorphism `α : f ≅ g` induces an adjoint equivalence `precompNatIso B α` between the
-two precomposition pseudofunctors.
+whose component at $`F` is {name}`CategoryTheory.Pseudofunctor.mapNatTrans` of $`F` and α; its
+naturality isomorphisms express that these pullback transformations are pseudonatural in $`F`. The
+construction respects identities and composites of natural transformations up to the invertible
+modifications {forward (full := CategoryTheory.Pseudofunctor.precompNatTransId)}`precompNatTransId`
+and {forward (full := CategoryTheory.Pseudofunctor.precompNatTransComp)}`precompNatTransComp`, whose
+components are {name}`CategoryTheory.Pseudofunctor.mapNatTransId` of $`F` and
+{name}`CategoryTheory.Pseudofunctor.mapNatTransComp` of $`F`. Hence a natural isomorphism
+$`\alpha : f \cong g` induces an adjoint equivalence
+{forward}`CategoryTheory.Pseudofunctor.precompNatIso` of $`B` and α between the two precomposition
+pseudofunctors.
 
-Applied to the unit and counit of an equivalence `e : Γ ≌ Λ` of parameter groupoids, these
-equivalences relate precomposition along `e.functor ⋙ e.inverse` and `e.inverse ⋙ e.functor` to
-precomposition along the identities, which is how families of categories indexed by `Λ` are
-compared with families indexed by `Γ`.
+Applied to the unit and counit of an equivalence $`e : \Gamma \simeq \Lambda` of parameter
+groupoids, these equivalences relate precomposition along the
+{name}`CategoryTheory.Equivalence.functor` of $`e` followed by its
+{name}`CategoryTheory.Equivalence.inverse` and the {name}`CategoryTheory.Equivalence.inverse` of
+$`e` followed by its {name}`CategoryTheory.Equivalence.functor` to precomposition along the
+identities, which is how families of categories indexed by $`\Lambda` are compared with families
+indexed by $`\Gamma`.
 
 ## Main definitions
 
-* `CategoryTheory.Pseudofunctor.precomp`: precomposition with a pseudofunctor;
-* `CategoryTheory.Pseudofunctor.precompNatTrans`: the strong transformation between
+* {forward}`CategoryTheory.Pseudofunctor.precomp`: precomposition with a pseudofunctor;
+* {forward}`CategoryTheory.Pseudofunctor.precompNatTrans`: the strong transformation between
   precompositions induced by a natural transformation;
-* `CategoryTheory.Pseudofunctor.precompNatTransId`,
-  `CategoryTheory.Pseudofunctor.precompNatTransComp`: its compatibility with identities and
+* {forward}`CategoryTheory.Pseudofunctor.precompNatTransId`,
+  {forward}`CategoryTheory.Pseudofunctor.precompNatTransComp`: its compatibility with identities and
   composites;
-* `CategoryTheory.Pseudofunctor.precompNatIso`: the equivalence of precompositions induced by a
-  natural isomorphism.
+* {forward}`CategoryTheory.Pseudofunctor.precompNatIso`: the equivalence of precompositions induced
+  by a natural isomorphism.
 
 ## References
 
-* Niles Johnson and Donald Yau, *2-Dimensional Categories*, Oxford University Press (2021),
+* Niles Johnson and Donald Yau, _2-Dimensional Categories_, Oxford University Press (2021),
   [arXiv:2002.06055](https://arxiv.org/abs/2002.06055): pseudofunctors, strong transformations,
   modifications, and the whiskering of strong transformations by pseudofunctors.
 * Edward Frenkel,
@@ -72,10 +85,13 @@ section
 variable {B : Type u₁} [Bicategory.{w₁, v₁} B] {B' : Type u₂} [Bicategory.{w₂, v₂} B']
   (C : Type u₃) [Bicategory.{w₃, v₃} C]
 
-/-- Precomposition with a pseudofunctor `P : B ⥤ᵖ B'`, as a pseudofunctor between the bicategories
-of pseudofunctors into `C`. It sends `F` to `P.comp F`, a strong transformation `η` to the
-whiskering `P.whiskerLeft η`, and a modification to its restriction along `P`; its unit and
-composition comparisons `P.whiskerLeftId` and `P.whiskerLeftComp` have identity components. -/
+/-- Precomposition with a pseudofunctor {lean}`P : B ⥤ᵖ B'`, as a pseudofunctor between the
+bicategories of pseudofunctors into {lean}`C`. It sends $`F` to
+{name}`CategoryTheory.Pseudofunctor.comp` of {lean}`P` and $`F`, a strong transformation $`\eta` to
+the whiskering {lean}`P.whiskerLeft (C := C)` applied to $`\eta`, and a modification to its
+restriction along {lean}`P`; its unit and composition comparisons
+{name}`CategoryTheory.Pseudofunctor.whiskerLeftId` of {lean}`P` and
+{name}`CategoryTheory.Pseudofunctor.whiskerLeftComp` of {lean}`P` have identity components. -/
 -- The body is exposed and reducible so that `(precomp C P).obj F` is `P.comp F` up to reducible
 -- unfolding: the components of strong transformations and modifications between precompositions
 -- are then morphisms between the composites, which `simp` can rewrite.
@@ -132,12 +148,16 @@ section LocallyDiscrete
 variable {Γ : Type u₁} [Category.{v₁} Γ] {Λ : Type u₂} [Category.{v₂} Λ]
   (B : Type u₃) [Bicategory.{w₃, v₃} B]
 
-/-- The strong transformation `precomp B f ⟶ precomp B g` induced by a natural transformation
-`α : f ⟶ g`. Its component at `F` is the strong transformation
-`F.mapNatTrans α : f.toPseudofunctor.comp F ⟶ g.toPseudofunctor.comp F`, and its naturality
-isomorphism at `η : F ⟶ G` is the invertible modification whose component at `x` is the inverse
-of the naturality isomorphism `F (α x) ≫ η (g x) ≅ η (f x) ≫ G (α x)` of `η` at `α x`. So the
-pullback strong transformations `F.mapNatTrans α` are pseudonatural in `F`. -/
+/-- The strong transformation {lean}`precomp B f.toPseudofunctor ⟶ precomp B g.toPseudofunctor`
+induced by a natural transformation $`\alpha : f \longrightarrow g`. Its component at $`F` is the
+strong transformation
+{lean}`fun F : LocallyDiscrete Λ ⥤ᵖ B => (F.mapNatTrans α : f.toPseudofunctor.comp F ⟶ g.toPseudofunctor.comp F)`
+at $`F`, and
+its naturality isomorphism at $`\eta : F \longrightarrow G` is the invertible modification whose
+component at $`x` is the inverse of the naturality isomorphism
+$`F(\alpha(x)) \gg \eta(g(x)) \cong \eta(f(x)) \gg G(\alpha(x))` of $`\eta` at $`\alpha x`. So the
+pullback strong transformations {name}`CategoryTheory.Pseudofunctor.mapNatTrans` of $`F` and α are
+pseudonatural in $`F`. -/
 -- The body is exposed so that the components of the naturality isomorphisms can be stated in
 -- terms of those of `η`, as in `precompNatTrans_naturality_hom_as_app`.
 @[expose] def precompNatTrans {f g : Γ ⥤ Λ} (α : f ⟶ g) :
@@ -207,9 +227,10 @@ lemma precompNatTrans_naturality_inv_as_app {f g : Γ ⥤ Λ} (α : f ⟶ g)
     ((precompNatTrans B α).naturality η).inv.as.app x = (η.naturality (α.app x.as).toLoc).hom :=
   (rfl)
 
-/-- The strong transformation induced by the identity natural transformation of `f` is
-isomorphic to the identity strong transformation of `precomp B f.toPseudofunctor`, by the
-invertible modification with components `F.mapNatTransId f`. -/
+/-- The strong transformation induced by the identity natural transformation of {lean}`f` is
+isomorphic to the identity strong transformation of {lean}`precomp B f.toPseudofunctor`, by the
+invertible modification with components {name}`CategoryTheory.Pseudofunctor.mapNatTransId` of $`F`
+and {lean}`f`. -/
 def precompNatTransId (f : Γ ⥤ Λ) :
     precompNatTrans B (𝟙 f) ≅ 𝟙 (precomp B f.toPseudofunctor) :=
   isoMk (fun F => F.mapNatTransId f) (fun {F G} η => by
@@ -234,9 +255,10 @@ lemma precompNatTransId_inv_as_app (f : Γ ⥤ Λ) (F : LocallyDiscrete Λ ⥤�
     (precompNatTransId B f).inv.as.app F = (F.mapNatTransId f).inv :=
   (rfl)
 
-/-- The strong transformation induced by a composite `α ≫ β` of natural transformations is
-isomorphic to the composite of the strong transformations induced by `α` and `β`, by the
-invertible modification with components `F.mapNatTransComp α β`. -/
+/-- The strong transformation induced by a composite $`\alpha \gg \beta` of natural transformations
+is isomorphic to the composite of the strong transformations induced by {lean}`α` and {lean}`β`, by
+the invertible modification with components {name}`CategoryTheory.Pseudofunctor.mapNatTransComp` of
+$`F`, {lean}`α` and {lean}`β`. -/
 def precompNatTransComp {f g h : Γ ⥤ Λ} (α : f ⟶ g) (β : g ⟶ h) :
     precompNatTrans B (α ≫ β) ≅ precompNatTrans B α ≫ precompNatTrans B β :=
   isoMk (fun F => F.mapNatTransComp α β) (fun {F G} η => by
@@ -268,9 +290,10 @@ lemma precompNatTransComp_inv_as_app {f g h : Γ ⥤ Λ} (α : f ⟶ g) (β : g 
     (precompNatTransComp B α β).inv.as.app F = (F.mapNatTransComp α β).inv :=
   (rfl)
 
-/-- A natural isomorphism `α : f ≅ g` induces an adjoint equivalence between the precomposition
-pseudofunctors `precomp B f.toPseudofunctor` and `precomp B g.toPseudofunctor`, with
-`1`-morphisms the strong transformations induced by `α.hom` and `α.inv`. -/
+/-- A natural isomorphism $`\alpha : f \cong g` induces an adjoint equivalence between the
+precomposition pseudofunctors {lean}`precomp B f.toPseudofunctor` and
+{lean}`precomp B g.toPseudofunctor`, with $`1`-morphisms the strong transformations induced by
+{lean}`α.hom` and {lean}`α.inv`. -/
 def precompNatIso {f g : Γ ⥤ Λ} (α : f ≅ g) :
     Bicategory.Equivalence (precomp B f.toPseudofunctor) (precomp B g.toPseudofunctor) :=
   Equivalence.mkOfAdjointifyCounit

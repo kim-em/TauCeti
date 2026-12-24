@@ -7,26 +7,30 @@ module
 
 public import TauCeti.CategoryTheory.Bicategory.Path.Strict
 public import Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation of the strict path bicategory
 
-Evaluation defines a pseudofunctor from the strict bicategory `Paths B` to `B`.
-Its composition constraint is the canonical comparison between evaluation of a
-concatenation and composition of evaluations. In particular, the associator of `B`
-is recovered by splitting a three-arrow path after its first arrow.
+Evaluation defines a pseudofunctor from the strict bicategory
+{forward_lean (ns := TauCeti.Bicategory.Paths)}`Paths B` to $`B`. Its composition constraint is the
+canonical comparison between evaluation of a concatenation and composition of evaluations. In
+particular, the associator of $`B` is recovered by splitting a three-arrow path after its first
+arrow.
 
 On each hom-category evaluation is an equivalence: the inverse sends an arrow to
 its singleton path, and a path is compared with the singleton of its evaluation
 by the identity 2-cell of its evaluation. These comparisons retain all genuine
-2-cells of `B` and make explicit the representation of arbitrary paths. The inverse
-local functors are the action of the singleton pseudofunctor `singleton`; composing
-this pseudofunctor with evaluation recovers the identity pseudofunctor of `B`.
+2-cells of $`B` and make explicit the representation of arbitrary paths. The inverse
+local functors are the action of the singleton pseudofunctor {name}`singleton`; composing
+this pseudofunctor with evaluation recovers the identity pseudofunctor of $`B`.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; arXiv:2506.23651, Proposition 2.5 and
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; arXiv:2506.23651, Proposition 2.5 and
   comparisons 2.7, 2.9–2.10.
 -/
 
@@ -41,7 +45,7 @@ namespace TauCeti.Bicategory.Paths
 variable (B : Type u) [Bicategory.{w, v} B]
 
 /-- Evaluation of paths as a pseudofunctor. Its composition comparison is
-`Quiver.Path.evalComp`, and its action on 2-cells is the identity. -/
+{name}`Quiver.Path.evalComp`, and its action on 2-cells is the identity. -/
 -- The object and arrow maps must compute in dependent types during simplification.
 @[expose, implicit_reducible]
 def evaluation : Paths B ⥤ᵖ B where

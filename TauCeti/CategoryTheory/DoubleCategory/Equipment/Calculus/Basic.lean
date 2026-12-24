@@ -7,26 +7,35 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Basic
 import Mathlib.Tactic.CategoryTheory.Bicategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality and loose-composition calculus of restriction and extension
 
-In an equipment `D`, restriction and extension act functorially on globular cells and distribute
+In an equipment $`D`, restriction and extension act functorially on globular cells and distribute
 over loose composition up to canonical natural globular isomorphisms:
 
-* `IsEquipment.restrictMap` and `IsEquipment.extendMap`: functoriality of `restrict` and
-  `extend` on globular cells.
-* `isCartesianCell_hcomp_of_restriction` and `isOpcartesianCell_hcomp_of_extension`:
+* {forward (full := TauCeti.IsEquipment.restrictMap)}`IsEquipment.restrictMap` and
+  {forward (full := TauCeti.IsEquipment.extendMap)}`IsEquipment.extendMap`: functoriality of
+  {name (full := TauCeti.IsEquipment.restrict)}`restrict` and
+  {name (full := TauCeti.IsEquipment.extend)}`extend` on globular cells.
+* {forward (full := TauCeti.isCartesianCell_hcomp_of_restriction)}`isCartesianCell_hcomp_of_restriction`
+  and
+  {forward (full := TauCeti.isOpcartesianCell_hcomp_of_extension)}`isOpcartesianCell_hcomp_of_extension`:
   Shulman Corollary 4.13 and its dual for opcartesian cells.
-* `IsEquipment.restrictLooseCompIso` and `IsEquipment.extendLooseCompIso`: canonical natural
-  globular isomorphisms
-  `restrict f (m ⊙ n) g ≅ restrict f m (𝟙 e) ⊙ restrict (𝟙 e) n g` and
-  `extend f (m ⊙ n) g ≅ extend f m (𝟙 e) ⊙ extend (𝟙 e) n g`.
+* {forward (full := TauCeti.IsEquipment.restrictLooseCompIso)}`IsEquipment.restrictLooseCompIso` and
+  {forward (full := TauCeti.IsEquipment.extendLooseCompIso)}`IsEquipment.extendLooseCompIso`:
+  canonical natural globular isomorphisms
+  $`\operatorname{restrict}(f, m \odot n, g) \cong \operatorname{restrict}(f, m, \mathbb{1}_e) \odot \operatorname{restrict}(\mathbb{1}_e, n, g)`
+  and
+  $`\operatorname{extend}(f, m \odot n, g) \cong \operatorname{extend}(f, m, 𝟙 e) \odot \operatorname{extend}(𝟙 e, n, g)`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Corollary 4.13.
 -/
 
@@ -45,8 +54,8 @@ section FunctorialCells
 
 variable {D : Type u} [Category.{v} D] [PseudoDoubleCategory.{u, v, w, x} D]
 
-/-- Horizontal whiskering by `F.loose` and `G.loose` commutes with the restriction cell of
-`Restriction.ofCompanionConjoint`. -/
+/-- Horizontal whiskering by {lean}`F.loose` and {lean}`G.loose` commutes with the restriction cell
+of {name}`Restriction.ofCompanionConjoint`. -/
 theorem Restriction.hcomp_vcomp_ofCompanionConjoint_cell {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     (F : Companion f) (G : Conjoint g) {n n' : Loose c d} (α : Globular n n') :
     vcomp (hcomp (hcomp (cellId F.loose) α) (cellId G.loose))
@@ -63,8 +72,8 @@ theorem Restriction.hcomp_vcomp_ofCompanionConjoint_cell {a b c d : D} {f : a �
     (Restriction.hcomp_vcomp_ofCompanionLeft_cell F α)).trans ?_
   exact (PseudoDoubleCategory.vcomp_assoc _ _ _).symm
 
-/-- Horizontal whiskering by `F.loose` and `G.loose` commutes with the extension cell of
-`Extension.ofConjointCompanion`. -/
+/-- Horizontal whiskering by {lean}`F.loose` and {lean}`G.loose` commutes with the extension cell of
+{name}`Extension.ofConjointCompanion`. -/
 theorem Extension.ofConjointCompanion_cell_vcomp_hcomp {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     (F : Conjoint f) (G : Companion g) {m m' : Loose a b} (α : Globular m m') :
     vcomp (Extension.ofConjointCompanion F m G).cell
@@ -145,9 +154,9 @@ private theorem hcomp_ofCompanionLeft_ofConjointRight_eq {a b c d e : D}
   -- The remaining 1-cell indices compute by LooseBicat.id_def and LooseBicat.comp_def.
   exact hbicat
 
-/-- The horizontal composite of cartesian cells `R₁ : Restriction f m (𝟙 e)` and
-`R₂ : Restriction (𝟙 e) n g` is cartesian whenever `f` has a companion and `g` has a conjoint
-(Shulman, Corollary 4.13). -/
+/-- The horizontal composite of cartesian cells {lean}`R₁ : Restriction f m (𝟙 e)` and
+{lean}`R₂ : Restriction (𝟙 e) n g` is cartesian whenever {lean}`f` has a companion and {lean}`g` has
+a conjoint (Shulman, Corollary 4.13). -/
 theorem isCartesianCell_hcomp_of_restriction {a b c d e : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose c e} {n : Loose e d} (F : Companion f) (G : Conjoint g)
     (R₁ : Restriction f m (𝟙 e)) (R₂ : Restriction (𝟙 e) n g) :
@@ -176,8 +185,8 @@ theorem isCartesianCell_hcomp_of_restriction {a b c d e : D} {f : a ⟶ c} {g : 
     (hg := Category.id_comp g)).mp hcart
 
 /-- Dual of Shulman Corollary 4.13: the horizontal composite of opcartesian cells
-`E₁ : Extension f m (𝟙 e)` and `E₂ : Extension (𝟙 e) n g` is opcartesian whenever `f` has a
-conjoint and `g` has a companion. -/
+{lean}`E₁ : Extension f m (𝟙 e)` and {lean}`E₂ : Extension (𝟙 e) n g` is opcartesian whenever
+{lean}`f` has a conjoint and {lean}`g` has a companion. -/
 theorem isOpcartesianCell_hcomp_of_extension {a b c d e : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a e} {n : Loose e b} (F : Conjoint f) (G : Companion g)
     (E₁ : Extension f m (𝟙 e)) (E₂ : Extension (𝟙 e) n g) :
@@ -278,9 +287,12 @@ private theorem hcomp_ofCompanionConjoint_companionId_cell {e d b : D}
         vcomp cG0 z (Category.comp_id (𝟙 e)) (Category.comp_id g)) hleft)
   exact h1.trans (Restriction.hcomp_vcomp_ofConjointRight_cell (leftUnitor n) G).symm
 
-/-- Cancelling the identity conjoint/companion `idIso.inv` factors against the loose composite of
-`ofCompanionConjoint` restriction cells leaves the unitors composed with `ofCompanionLeft` and
-`ofConjointRight`. -/
+/-- Cancelling the identity conjoint/companion {lean}`I₁.idIso.inv` and {lean}`I₂.idIso.inv` factors
+against the loose composite of
+{name (full := TauCeti.Restriction.ofCompanionConjoint)}`ofCompanionConjoint` restriction cells
+leaves the unitors composed with
+{name (full := TauCeti.Restriction.ofCompanionLeft)}`ofCompanionLeft` and
+{name (full := TauCeti.Restriction.ofConjointRight)}`ofConjointRight`. -/
 private theorem idIso_inv_whisker_vcomp_hcomp_ofCompanionConjoint_cell {a b c d e : D}
     {f : a ⟶ c} {g : b ⟶ d} (F : Companion f) (G : Conjoint g) (I₁ : Conjoint (𝟙 e))
     (I₂ : Companion (𝟙 e)) (m : Loose c e) (n : Loose e d) :
@@ -336,8 +348,9 @@ private theorem idIso_inv_whisker_vcomp_hcomp_ofCompanionConjoint_cell {a b c d 
         PseudoDoubleCategory.interchange _ _ _ _ (Category.id_comp f) (Category.id_comp (𝟙 e))
           (Category.id_comp g)
 
-/-- The whiskered inverse unitors `rightUnitorInv ▷ _` and `_ ◁ (leftUnitorInv ▷ _)` cancel
-against the matching forward unitors. -/
+/-- The whiskered inverse unitors {name}`rightUnitorInv` $`\triangleright \_` and
+$`\_ \triangleleft (`{name}`leftUnitorInv` $`\triangleright \_)` cancel against the matching forward
+unitors. -/
 private theorem unitorInv_hcomp_unitor_cancel {a b c d e : D} {f : a ⟶ c} {g : b ⟶ d}
     (F : Companion f) (G : Conjoint g) (m : Loose c e) (n : Loose e d) :
     vcomp
@@ -360,8 +373,10 @@ private theorem unitorInv_hcomp_unitor_cancel {a b c d e : D} {f : a ⟶ c} {g :
     PseudoDoubleCategory.id_vcomp, PseudoDoubleCategory.hcomp_cellId,
     PseudoDoubleCategory.hcomp_cellId]
 
-/-- Cell-level expansion of `(looseCompSplitIso ...).hom` grouped into associators, inverse
-unitors, and `idIso.inv` factors. -/
+/-- Cell-level expansion of
+{lean}`(looseCompSplitIso F.loose m n G.loose I₁.idIso.symm I₂.idIso.symm).hom` grouped into
+associators, inverse unitors, and the inverses of {name}`Conjoint.idIso` and
+{name}`Companion.idIso`. -/
 private theorem restrictLooseCompIsoOf_hom_eq {a b c d e : D} {f : a ⟶ c} {g : b ⟶ d}
     (F : Companion f) (G : Conjoint g) (I₁ : Conjoint (𝟙 e)) (I₂ : Companion (𝟙 e))
     (m : Loose c e) (n : Loose e d) :
@@ -489,7 +504,7 @@ variable {D : Type u} [Category.{v} D] [PseudoDoubleCategory.{u, v, w, x} D] [Is
 
 section Map
 
-/-- Functorial action of `IsEquipment.restrict` on globular cells. -/
+/-- Functorial action of {name}`IsEquipment.restrict` on globular cells. -/
 noncomputable def restrictMap {a b c d : D} (f : a ⟶ c) (g : b ⟶ d)
     {n n' : Loose c d} (α : Globular n n') :
     Globular (restrict f n g) (restrict f n' g) :=
@@ -527,7 +542,7 @@ theorem restrictMap_vcomp_restrictCell {a b c d : D} (f : a ⟶ c) (g : b ⟶ d)
   rw [restrictCell_eq_ofCompanionConjoint, restrictCell_eq_ofCompanionConjoint]
   exact Restriction.hcomp_vcomp_ofCompanionConjoint_cell (Companion.choose f) (Conjoint.choose g) α
 
-/-- Functorial action of `IsEquipment.extend` on globular cells. -/
+/-- Functorial action of {name}`IsEquipment.extend` on globular cells. -/
 noncomputable def extendMap {a b c d : D} (f : a ⟶ c) (g : b ⟶ d)
     {m m' : Loose a b} (α : Globular m m') :
     Globular (extend f m g) (extend f m' g) :=
@@ -569,7 +584,8 @@ end Map
 
 section LooseComp
 
-/-- Canonical globular isomorphism `restrict f (m ⊙ n) g ≅ restrict f m (𝟙 e) ⊙ restrict (𝟙 e) n g`.
+/-- Canonical globular isomorphism
+$`\operatorname{restrict}(f, m \odot n, g) \cong \operatorname{restrict}(f, m, \mathbb{1}_e) \odot \operatorname{restrict}(\mathbb{1}_e, n, g)`.
 -/
 noncomputable def restrictLooseCompIso {a b c d e : D} (f : a ⟶ c) (m : Loose c e) (n : Loose e d)
     (g : b ⟶ d) :
@@ -608,7 +624,7 @@ theorem restrictLooseCompIso_inv_vcomp_restrictCell {a b c d e : D} (f : a ⟶ c
     (hf' := Category.id_comp f) (hg' := Category.id_comp g)).mpr
     (restrictLooseCompIso_hom_vcomp_hcomp f m n g).symm
 
-/-- Naturality of `restrictLooseCompIso` with respect to globular cells. -/
+/-- Naturality of {name}`restrictLooseCompIso` with respect to globular cells. -/
 theorem restrictLooseCompIso_naturality {a b c d e : D} (f : a ⟶ c) (g : b ⟶ d)
     {m m' : Loose c e} {n n' : Loose e d} (α : Globular m m') (β : Globular n n') :
     Globular.comp (restrictMap f g (hcomp α β)) (restrictLooseCompIso f m' n' g).hom =
@@ -628,7 +644,9 @@ theorem restrictLooseCompIso_naturality {a b c d e : D} (f : a ⟶ c) (g : b ⟶
     ← PseudoDoubleCategory.vcomp_assoc (f₁₂ := f) (g₁₂ := g),
     restrictLooseCompIso_hom_vcomp_hcomp]
 
-/-- Canonical globular isomorphism `extend f (m ⊙ n) g ≅ extend f m (𝟙 e) ⊙ extend (𝟙 e) n g`. -/
+/-- Canonical globular isomorphism
+$`\operatorname{extend}(f, m \odot n, g) \cong \operatorname{extend}(f, m, 𝟙 e) \odot \operatorname{extend}(𝟙 e, n, g)`.
+-/
 noncomputable def extendLooseCompIso {a b c d e : D} (f : a ⟶ c) (m : Loose a e) (n : Loose e b)
     (g : b ⟶ d) :
     GlobularIso (extend f (m ⊙ n) g) (extend f m (𝟙 e) ⊙ extend (𝟙 e) n g) :=
@@ -665,7 +683,7 @@ theorem hcomp_extendCell_vcomp_extendLooseCompIso_inv {a b c d e : D} (f : a ⟶
     (hf' := Category.comp_id f) (hg' := Category.comp_id g)).mpr
     (extendCell_vcomp_extendLooseCompIso_hom f m n g)).symm
 
-/-- Naturality of `extendLooseCompIso` with respect to globular cells. -/
+/-- Naturality of {name}`extendLooseCompIso` with respect to globular cells. -/
 theorem extendLooseCompIso_naturality {a b c d e : D} (f : a ⟶ c) (g : b ⟶ d)
     {m m' : Loose a e} {n n' : Loose e b} (α : Globular m m') (β : Globular n n') :
     Globular.comp (extendMap f g (hcomp α β)) (extendLooseCompIso f m' n' g).hom =

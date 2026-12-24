@@ -8,31 +8,41 @@ module
 public import Mathlib.CategoryTheory.Action.Monoidal
 public import Mathlib.CategoryTheory.Galois.ContAction
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.FintypeCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Actions in a cartesian monoidal category
 
-If `V` is a cartesian monoidal category, the monoidal structure of `Action V G` (Mathlib's
-`Action.instMonoidalCategory`, the tensor product of the underlying objects with the diagonal
-action and the tensor unit with the trivial action) is cartesian: the projections of `V` are
-equivariant, and so is the map `lift f g` into a product for equivariant `f` and `g`. This file
-records the resulting `CartesianMonoidalCategory (Action V G)` instance, extending Mathlib's
-monoidal structure so that no second tensor product is introduced.
+If $`V` is a cartesian monoidal category, the monoidal structure of {name}`Action` $`V` $`G`
+(Mathlib's {name}`Action.instMonoidalCategory`, the tensor product of the underlying objects with
+the diagonal action and the tensor unit with the trivial action) is cartesian: the projections of
+$`V` are equivariant, and so is the map
+{name (full := CategoryTheory.CartesianMonoidalCategory.lift)}`lift` of $`f` and $`g` into a product
+for equivariant $`f` and $`g`. This file records the resulting
+{name (full := CategoryTheory.CartesianMonoidalCategory)}`CartesianMonoidalCategory` instance on
+{name}`Action` $`V` $`G`, extending Mathlib's monoidal structure so that no second tensor product
+is introduced.
 
-For a topological group `G`, the continuous actions on finite sets are closed under finite limits
-in `Action FintypeCat G` (Mathlib's `Action.isContinuous`), so the full subcategory
-`ContAction FintypeCat G` is cartesian monoidal as well, through Mathlib's
-`CartesianMonoidalCategory.fullSubcategory`. A group object in it is a finite group on which `G`
-acts continuously by group automorphisms; for `G` the absolute Galois group of a field, these
-correspond to the finite étale group schemes over the field
-(`TauCeti.FiniteEtaleScheme.galoisEquivalenceGrp`).
+For a topological group $`G`, the continuous actions on finite sets are closed under finite limits
+in {name}`Action` {name}`FintypeCat` $`G` (Mathlib's {name}`Action.isContinuous`), so the full
+subcategory {name}`ContAction` {name}`FintypeCat` $`G` is cartesian monoidal as well, through
+Mathlib's
+{name (full := CategoryTheory.CartesianMonoidalCategory.fullSubcategory)}`CartesianMonoidalCategory.fullSubcategory`.
+A group object in it is a finite group on which $`G` acts continuously by group automorphisms; for
+$`G` the absolute Galois group of a field, these correspond to the finite étale group schemes over
+the field
+({name (scope := "TauCeti.AlgebraicGeometry.FiniteEtale.Galois.Basic")}`TauCeti.FiniteEtaleScheme.galoisEquivalenceGrp`).
 
 ## Main definitions
 
-* `Action.cartesianMonoidalCategory`: the cartesian monoidal structure on `Action V G`, with
-  `Action.lift_hom` and `Action.toUnit_hom` computing its maps on underlying objects.
-* The instance `CartesianMonoidalCategory (ContAction FintypeCat G)`, restricted from
-  `Action FintypeCat G`, and the braiding it determines.
+* {forward}`Action.cartesianMonoidalCategory`: the cartesian monoidal structure on {name}`Action`
+  $`V` $`G`, with {forward}`Action.lift_hom` and {forward}`Action.toUnit_hom` computing its maps on
+  underlying objects.
+* The instance {name (full := CategoryTheory.CartesianMonoidalCategory)}`CartesianMonoidalCategory`
+  on {name}`ContAction` {name}`FintypeCat` $`G`, restricted from {name}`Action` {name}`FintypeCat`
+  $`G`, and the braiding it determines.
 -/
 
 public section
@@ -45,10 +55,10 @@ namespace Action
 
 variable {V : Type*} [Category* V] [CartesianMonoidalCategory V] {G : Type*} [Monoid G]
 
-/-- **Actions in a cartesian monoidal category form a cartesian monoidal category.** The product
+/-- *Actions in a cartesian monoidal category form a cartesian monoidal category.* The product
 of two actions is the product of the underlying objects with the diagonal action, and the
-terminal object is the terminal object of `V` with the trivial action. This extends Mathlib's
-monoidal structure `Action.instMonoidalCategory`. -/
+terminal object is the terminal object of {name}`V` with the trivial action. This extends Mathlib's
+monoidal structure {name}`Action.instMonoidalCategory`. -/
 @[simps! fst_hom snd_hom]
 instance cartesianMonoidalCategory : CartesianMonoidalCategory (Action V G) where
   __ := instMonoidalCategory
@@ -80,7 +90,7 @@ theorem lift_hom {T X Y : Action V G} (f : T ⟶ X) (g : T ⟶ Y) :
     (lift f g).hom = (lift f.hom g.hom : T.V ⟶ X.V ⊗ Y.V) :=
   (rfl)
 
-/-- The map to the terminal action is the map to the terminal object of `V`. -/
+/-- The map to the terminal action is the map to the terminal object of {name}`V`. -/
 @[simp]
 theorem toUnit_hom (X : Action V G) : (toUnit X).hom = (toUnit X.V : X.V ⟶ 𝟙_ V) :=
   toUnit_unique _ _
@@ -93,8 +103,8 @@ open FintypeCatDiscrete
 
 variable (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- The braiding of the cartesian monoidal structure on finite continuous `G`-sets, whose tensor
-product is the product of finite sets with the diagonal action. -/
+/-- The braiding of the cartesian monoidal structure on finite continuous {lean}`G`-sets, whose
+tensor product is the product of finite sets with the diagonal action. -/
 noncomputable instance braidedCategory : BraidedCategory (ContAction FintypeCat.{u} G) :=
   .ofCartesianMonoidalCategory
 

@@ -8,11 +8,13 @@ module
 public import TauCeti.CategoryTheory.Bicategory.Functor.Co
 public import TauCeti.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 
+set_option doc.verso true
+
 /-!
 # Strict 2-functors on 2-cell duals
 
 The 2-cell dual of a strict pseudofunctor is strict. Its underlying pseudofunctor is the
-existing `CategoryTheory.Pseudofunctor.co`; the identity and composition comparisons remain
+existing {name}`CategoryTheory.Pseudofunctor.co`; the identity and composition comparisons remain
 equality isomorphisms after inversion and taking opposites. No strictness of either
 underlying bicategory is required.
 

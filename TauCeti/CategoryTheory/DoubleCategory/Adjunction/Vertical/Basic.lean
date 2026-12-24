@@ -10,14 +10,16 @@ public import TauCeti.CategoryTheory.DoubleCategory.Quintet.Vertical
 public import TauCeti.CategoryTheory.Bicategory.Path.Functor
 public import TauCeti.CategoryTheory.Bicategory.Functor.Co
 
+set_option doc.verso true
+
 /-!
 # Vertical representations of left-adjoint squares
 
-A vertical globular square from a path of specified adjunctions `l` to a path `r`
-is a conjugate pair from the evaluation of `r` to that of `l`. In particular its
-left component points from `r.l` to `l.l`, while its right component points from
-`l.r` to `r.r`. Vertical globular evaluation therefore takes values in the opposite
-of a hom-category of Mathlib's bicategory of specified adjunctions.
+A vertical globular square from a path of specified adjunctions $`l` to a path $`r` is a conjugate
+pair from the evaluation of $`r` to that of $`l`. In particular its left component points from the
+left adjoint of $`r` to the left adjoint of $`l`, while its right component points from the right
+adjoint of $`l` to the right adjoint of $`r`. Vertical globular evaluation therefore takes values in
+the opposite of a hom-category of Mathlib's bicategory of specified adjunctions.
 
 This evaluation is fully faithful. It lifts the identity comparisons of binary
 and nullary evaluated adjunctions to invertible vertical globular cells, giving
@@ -28,8 +30,8 @@ that pseudofunctor also retains the compatibility with whiskering and coherence.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Example 3.10.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Example 3.10.
 * Joël Riou's bicategory of specified adjunctions in Mathlib.
 -/
 
@@ -200,8 +202,9 @@ theorem verticalEvaluation_map_τl {l r : (leftAdjointDoubleCategory B).Vertical
       verticalCellEquiv l.edge r.edge (VerticalGlobular.homEquiv l r α) := (rfl)
 
 variable {B} in
-/-- If vertical evaluation agrees with a morphism `φ` up to endpoint equality transports, its
-reversed left component is `φ.unop.τl` flanked by the induced left-adjoint equality transports. -/
+/-- If vertical evaluation agrees with a morphism {lean}`φ` up to endpoint equality transports, its
+reversed left component is {lean}`φ.unop.τl` flanked by the induced left-adjoint equality
+transports. -/
 theorem verticalCellEquiv_eq_of_verticalEvaluation_eq
     {l r : @Path B (adjunctionQuiver B) a b}
     (α : (⟨l⟩ : (leftAdjointDoubleCategory B).VerticalGlobular a b) ⟶ ⟨r⟩)
@@ -256,7 +259,7 @@ def fullyFaithfulVerticalEvaluation (a b : B) :
     rw [verticalEvaluation_map_τl, VerticalGlobular.homEquiv_apply]
     exact (verticalCellEquiv _ _).symm_apply_apply α.cell
 
-/-- The preimage under `fullyFaithfulVerticalEvaluation` inserts the horizontal unitors
+/-- The preimage under {name}`fullyFaithfulVerticalEvaluation` inserts the horizontal unitors
 around the reversed left component. -/
 @[simp]
 theorem fullyFaithfulVerticalEvaluation_preimage_cell
@@ -282,9 +285,9 @@ of specified adjunctions. -/
 instance (a b : B) : (verticalEvaluation B a b).IsEquivalence where
 
 variable {B} in
-/-- Under `cellEquiv`, the cell of any vertical globular morphism in `leftAdjointDoubleCategory`
-is the reversed left component of its vertical evaluation flanked by the left and inverse right
-unitors. -/
+/-- Under {name}`cellEquiv`, the cell of any vertical globular morphism in
+{name}`leftAdjointDoubleCategory` is the reversed left component of its vertical evaluation flanked
+by the left and inverse right unitors. -/
 theorem cellEquiv_verticalGlobular
     {l r : (leftAdjointDoubleCategory B).VerticalGlobular a b} (α : l ⟶ r) :
     cellEquiv Path.nil Path.nil l.edge r.edge α.cell =
@@ -368,8 +371,8 @@ theorem verticalRepresentation_rep {a b : B} (p : @Path B (adjunctionQuiver B) a
 
 variable {B}
 
-/-- Under `cellEquiv`, the chosen nullary vertical comparison cell is
-`(λ_ (𝟙 a)).hom ≫ (ρ_ (𝟙 a)).inv`. -/
+/-- Under {name}`cellEquiv`, the chosen nullary vertical comparison cell is
+{lean}`(λ_ (𝟙 a)).hom ≫ (ρ_ (𝟙 a)).inv`. -/
 theorem cellEquiv_verticalRepresentation_unitIso_hom (a : B) :
     cellEquiv Path.nil Path.nil (@Path.nil B (adjunctionQuiver B) a)
         (@Quiver.Hom.toPath B (adjunctionQuiver B) _ _ (Adj.Hom.mk (Adjunction.id a)))
@@ -380,8 +383,8 @@ theorem cellEquiv_verticalRepresentation_unitIso_hom (a : B) :
   erw [verticalRepresentation_unitIso_hom, Category.id_comp] at h
   exact h
 
-/-- Under `cellEquiv`, the inverse nullary vertical comparison cell is
-`(λ_ (𝟙 a)).hom ≫ (ρ_ (𝟙 a)).inv`. -/
+/-- Under {name}`cellEquiv`, the inverse nullary vertical comparison cell is
+{lean}`(λ_ (𝟙 a)).hom ≫ (ρ_ (𝟙 a)).inv`. -/
 theorem cellEquiv_verticalRepresentation_unitIso_inv (a : B) :
     cellEquiv Path.nil Path.nil
         (@Quiver.Hom.toPath B (adjunctionQuiver B) _ _ (Adj.Hom.mk (Adjunction.id a)))
@@ -393,8 +396,8 @@ theorem cellEquiv_verticalRepresentation_unitIso_inv (a : B) :
   erw [verticalRepresentation_unitIso_inv, Category.id_comp] at h
   exact h
 
-/-- Under `cellEquiv`, the chosen binary vertical comparison cell is
-`(λ_ (f.l ≫ g.l)).hom ≫ (ρ_ (f.l ≫ g.l)).inv`. -/
+/-- Under {name}`cellEquiv`, the chosen binary vertical comparison cell is
+{lean}`(λ_ (f.l ≫ g.l)).hom ≫ (ρ_ (f.l ≫ g.l)).inv`. -/
 theorem cellEquiv_verticalRepresentation_mulIso_hom {a b c : B}
     (f : Adj.Hom a b) (g : Adj.Hom b c) :
     cellEquiv Path.nil Path.nil
@@ -409,8 +412,8 @@ theorem cellEquiv_verticalRepresentation_mulIso_hom {a b c : B}
   erw [verticalRepresentation_mulIso_hom, Category.id_comp] at h
   exact h
 
-/-- Under `cellEquiv`, the inverse binary vertical comparison cell is
-`(λ_ (f.l ≫ g.l)).hom ≫ (ρ_ (f.l ≫ g.l)).inv`. -/
+/-- Under {name}`cellEquiv`, the inverse binary vertical comparison cell is
+{lean}`(λ_ (f.l ≫ g.l)).hom ≫ (ρ_ (f.l ≫ g.l)).inv`. -/
 theorem cellEquiv_verticalRepresentation_mulIso_inv {a b c : B}
     (f : Adj.Hom a b) (g : Adj.Hom b c) :
     cellEquiv Path.nil Path.nil

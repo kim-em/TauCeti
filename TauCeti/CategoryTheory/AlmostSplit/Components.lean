@@ -8,15 +8,19 @@ module
 public import TauCeti.CategoryTheory.AlmostSplit.Irreducible.Basic
 public import TauCeti.CategoryTheory.AlmostSplit.Minimal
 
+set_option doc.verso true
+
 /-!
 # Irreducible components of almost-split sequences
 
-For an almost-split sequence `0 ⟶ A ⟶ B ⟶ C ⟶ 0`, the irreducible maps into `C` are exactly
-the composites of split monomorphisms into `B` with the final map. Dually, the irreducible maps
-out of `A` are exactly the composites of the initial map with split epimorphisms out of `B`.
-Thus the retracts of the middle term determine the possible endpoints of arrows in the
-Auslander–Reiten quiver: an irreducible map `X ⟶ C` exists exactly when one `A ⟶ X` exists.
-This is the support of the mesh relation; it does not compute arrow multiplicities.
+For an almost-split sequence
+$`0 \longrightarrow A \longrightarrow B \longrightarrow C \longrightarrow 0`, the irreducible maps
+into $`C` are exactly the composites of split monomorphisms into $`B` with the final map. Dually,
+the irreducible maps out of $`A` are exactly the composites of the initial map with split
+epimorphisms out of $`B`. Thus the retracts of the middle term determine the possible endpoints of
+arrows in the Auslander–Reiten quiver: an irreducible map $`X \longrightarrow C` exists exactly when
+one $`A \longrightarrow X` exists. This is the support of the mesh relation; it does not compute
+arrow multiplicities.
 
 The results require only that the tested object is nonzero. The ends of an almost-split sequence
 have local endomorphism rings, and the minimality of the maps is derived from the almost-split
@@ -24,7 +28,7 @@ sequence, rather than assumed separately.
 
 ## References
 
-* M. Auslander, I. Reiten, S. Smalø, *Representation Theory of Artin Algebras*, V.5.
+* M. Auslander, I. Reiten, S. Smalø, _Representation Theory of Artin Algebras_, V.5.
 -/
 
 public section

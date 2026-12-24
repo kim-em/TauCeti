@@ -20,9 +20,12 @@ $`\beta : F \circ \varphi \longrightarrow F'`, a source map
 $`\alpha : N' \longrightarrow N \circ \varphi`, a degree-$`d` endomorphism class
 $`\kappa : \operatorname{Ext} F' F' d`, and $`\pi : F' \longrightarrow S`, the _weighted Ext
 comparison map_
-`CategoryTheory.Functor.weightedExtComparison φ β κ π α h q : Ext N F q →+ TotalExt N' S` composes
-`totalExtComparison φ β α (DirectSum.of _ q x)` with `(DirectSum.of _ d κ) ^ h` and
-`TotalExt.mk₀ π`.
+$`\operatorname{weightedExtComparison}(\varphi, \beta, \kappa, \pi, \alpha, h, q) :
+\operatorname{Ext} N F q \to_{+} \operatorname{TotalExt} N' S`
+({forward}`CategoryTheory.Functor.weightedExtComparison`) composes
+$`x \mapsto \operatorname{totalExtComparison}(\varphi, \beta, \alpha)(\operatorname{of}_q x)`
+({name}`CategoryTheory.Functor.totalExtComparison`) with $`(\operatorname{of}_d \kappa)^h` and
+$`\operatorname{mk}_0 \pi` ({name}`CategoryTheory.Abelian.TotalExt.mk₀`).
 
 * {forward (full := CategoryTheory.Functor.weightedExtComparison_apply)}`weightedExtComparison_apply`,
   {forward (full := CategoryTheory.Functor.weightedExtComparison_eq_of)}`weightedExtComparison_eq_of`:
@@ -40,17 +43,18 @@ comparison map_
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
 [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
 PBC), [src/Lib/PadicComparison/HodgeTate/Map.lean][Map]
 ({name (scope := "TauCeti.RingTheory.Perfectoid.PadicTest.HodgeTatePair.HodgeTateMap")}`New.Variety.hodgeTateMap`,
-`New.Variety.hodgeTateMap_map`,
+[New.Variety.hodgeTateMap\_map][Map-437],
 {name (scope := "TauCeti.RingTheory.Perfectoid.PadicTest.HodgeTatePair.HodgeTateMap")}`New.Variety.hodgeTateMap_scale`,
 the source's injectivity lemma for restriction to pairs, the source's lifting lemma for the
 Hodge–Tate map along a bijective pair restriction).
 
 [grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 [Map]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/HodgeTate/Map.lean
+[Map-437]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/HodgeTate/Map.lean#L437
 -/
 
 public section
@@ -67,8 +71,8 @@ variable {C : Type u} [Category.{v} C] [HasExt.{t} (C ⥤ AddCommGrpCat.{w})]
   (φ : C' ⥤ C) (β : φ ⋙ F ⟶ F') {d : ℕ} (κ : Ext.{t'} F' F' d) (π : F' ⟶ S)
 
 /-- The _weighted Ext comparison map_ {lean}`Ext N F q →+ TotalExt N' S`, composing
-`totalExtComparison φ β α (DirectSum.of _ q x)` with {lean}`(DirectSum.of _ d κ) ^ h` and
-$`mk_0 \pi`. -/
+{lean}`fun x ↦ totalExtComparison φ β α (DirectSum.of (Ext N F) q x)` with
+{lean}`(DirectSum.of _ d κ) ^ h` and $`mk_0 \pi`. -/
 noncomputable def weightedExtComparison (α : N' ⟶ φ ⋙ N) (h q : ℕ) :
     Ext.{t} N F q →+ TotalExt.{t'} N' S :=
   (TotalExt.comp.flip (TotalExt.comp ((DirectSum.of _ d κ : TotalExt.{t'} F' F') ^ h)
@@ -186,7 +190,8 @@ theorem weightedExtComparison_scale_whiskerRight (α : N' ⟶ φ ⋙ N) (τ : �
 /-- *Unique lifting along a bijective comparison.* If a comparison $`(\psi, \gamma, \delta)` into
 {lean}`S` induces a bijection {lean}`extComparison ψ γ δ (q + h • d)`, then every
 {lean}`weightedExtComparison φ β κ π α h q x` equals
-`totalExtComparison ψ γ δ (DirectSum.of _ (q + h • d) ξ)` for a unique `ξ : Ext N₀ G₀ (q + h • d)`.
+{lean}`(totalExtComparison ψ γ δ).comp (DirectSum.of (Ext N₀ G₀) (q + h • d))` applied to a unique
+class in {lean}`Ext N₀ G₀ (q + h • d)`.
 -/
 theorem existsUnique_weightedExtComparison_eq_totalExtComparison_of_bijective
     {C₀ : Type u''} [Category.{v''} C₀] [HasExt.{t''} (C₀ ⥤ AddCommGrpCat.{w})]

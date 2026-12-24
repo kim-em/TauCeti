@@ -7,24 +7,26 @@ module
 
 public import TauCeti.CategoryTheory.Bicategory.Path.Strict
 public import Mathlib.CategoryTheory.Bicategory.Adjunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjunctions between singleton paths
 
-A specified adjunction in a bicategory `B` gives an adjunction between the corresponding
-singleton paths in `TauCeti.Bicategory.Paths B`, and conversely. The unit and counit are
-unchanged: evaluation sends the empty path to the identity and a two-arrow path to the
-composite of its arrows. The triangle composites, however, include the whiskering
-comparisons of the path bicategory. We compute both composites explicitly before
-constructing the transfers.
+A specified adjunction in a bicategory $`B` gives an adjunction between the corresponding singleton
+paths in {forward_lean}`TauCeti.Bicategory.Paths B`, and conversely. The unit and counit are
+unchanged: evaluation sends the empty path to the identity and a two-arrow path to the composite of
+its arrows. The triangle composites, however, include the whiskering comparisons of the path
+bicategory. We compute both composites explicitly before constructing the transfers.
 
-`TauCeti.Bicategory.Paths.singletonAdjunctionEquiv` packages the correspondence as an
+{forward}`TauCeti.Bicategory.Paths.singletonAdjunctionEquiv` packages the correspondence as an
 equivalence of full specified adjunction data, including the unit and counit.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; arXiv:2506.23651, Proposition 2.5 and the adjunction
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; arXiv:2506.23651, Proposition 2.5 and the adjunction
   comparison of Proposition 2.7.
 -/
 
@@ -92,7 +94,7 @@ lemma rightZigzag_toPath (η : 𝟙 a.as ⟶ f ≫ g) (ε : g ≫ f ⟶ 𝟙 b.a
   simp [Category.assoc]
 
 /-- The left triangle identity for two singleton paths holds exactly when the original
-unit and counit satisfy the left triangle identity in `B`. -/
+unit and counit satisfy the left triangle identity in {lean}`B`. -/
 lemma left_triangle_toPath_iff (η : 𝟙 a.as ⟶ f ≫ g) (ε : g ≫ f ⟶ 𝟙 b.as) :
     leftZigzag (B := Paths B) (f := f.toPath) (g := g.toPath) η ε =
         (leftUnitor (B := Paths B) (a := a) (b := b) f.toPath).hom ≫
@@ -108,7 +110,7 @@ lemma left_triangle_toPath_iff (η : 𝟙 a.as ⟶ f ≫ g) (ε : g ≫ f ⟶ �
   rw [Category.id_comp, Iso.inv_comp_eq, Category.comp_id, ← Iso.eq_comp_inv]
 
 /-- The right triangle identity for two singleton paths holds exactly when the original
-unit and counit satisfy the right triangle identity in `B`. -/
+unit and counit satisfy the right triangle identity in {lean}`B`. -/
 lemma right_triangle_toPath_iff (η : 𝟙 a.as ⟶ f ≫ g) (ε : g ≫ f ⟶ 𝟙 b.as) :
     rightZigzag (B := Paths B) (f := f.toPath) (g := g.toPath) η ε =
         (rightUnitor (B := Paths B) (a := b) (b := a) g.toPath).hom ≫
@@ -133,7 +135,7 @@ variable {B : Type u} [Bicategory.{w, v} B] {a b : B}
   {f : a ⟶ b} {g : b ⟶ a}
 
 /-- Transfer a specified adjunction to the singleton paths of its left and right adjoints.
-The unit and counit are unchanged as 2-cells in `B`. -/
+The unit and counit are unchanged as 2-cells in {lean}`B`. -/
 def toPaths (adj : f ⊣ g) :
     Adjunction (B := TauCeti.Bicategory.Paths B) (a := ⟨a⟩) (b := ⟨b⟩) f.toPath g.toPath where
   unit := adj.unit
@@ -147,8 +149,8 @@ lemma toPaths_unit (adj : f ⊣ g) : adj.toPaths.unit = adj.unit := (rfl)
 @[simp]
 lemma toPaths_counit (adj : f ⊣ g) : adj.toPaths.counit = adj.counit := (rfl)
 
-/-- Recover a specified adjunction in `B` from an adjunction between singleton paths.
-The unit and counit are unchanged as 2-cells in `B`. -/
+/-- Recover a specified adjunction in {lean}`B` from an adjunction between singleton paths.
+The unit and counit are unchanged as 2-cells in {lean}`B`. -/
 def ofPaths (adj : Adjunction (B := TauCeti.Bicategory.Paths B) (a := ⟨a⟩) (b := ⟨b⟩)
     f.toPath g.toPath) : f ⊣ g where
   unit := adj.unit
@@ -181,7 +183,7 @@ namespace TauCeti.Bicategory.Paths
 
 variable {B : Type u} [Bicategory.{w, v} B] {a b : B} {f : a ⟶ b} {g : b ⟶ a}
 
-/-- Specified adjunctions in `B` correspond to specified adjunctions between singleton
+/-- Specified adjunctions in {lean}`B` correspond to specified adjunctions between singleton
 paths, preserving the full unit and counit data in both directions. -/
 def singletonAdjunctionEquiv :
     (f ⊣ g) ≃ Adjunction (B := Paths B) (a := ⟨a⟩) (b := ⟨b⟩) f.toPath g.toPath where

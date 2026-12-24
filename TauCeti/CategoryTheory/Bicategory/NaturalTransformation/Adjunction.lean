@@ -8,12 +8,14 @@ module
 public import Mathlib.CategoryTheory.Bicategory.FunctorBicategory.Pseudo
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.Basic
 
+set_option doc.verso true
+
 /-! # A component criterion for the left triangle
 
-The left triangle identity for specified unit and counit modifications of
-strong transformations can be checked at each source object. Their full
-modification naturality is part of the input. The component criterion proves
-the left triangle identity in `StrongTrans.equivalenceMk`.
+The left triangle identity for specified unit and counit modifications of strong transformations can
+be checked at each source object. Their full modification naturality is part of the input. The
+component criterion proves the left triangle identity in
+{name (scope := "TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Equivalence")}`CategoryTheory.Bicategory.StrongTrans.equivalenceMk`.
 -/
 
 public section

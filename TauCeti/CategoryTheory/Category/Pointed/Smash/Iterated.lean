@@ -7,15 +7,18 @@ module
 
 public import TauCeti.CategoryTheory.Category.Pointed.Smash.Power
 
+set_option doc.verso true
+
 /-!
 # Iterated smash powers of pointed types
 
-Grouping coordinates identifies `X^∧(ι × κ)` with `(X^∧κ)^∧ι`. The first index labels
-blocks, and the second labels coordinates within each block. This identification also works
-for empty index types: the empty smash power is the two-point unit, not the one-point type.
-The construction supplies the degreewise comparison for iterated simplicial sphere powers.
+Grouping coordinates identifies $`X^{\wedge(\iota \times \kappa)}` with
+$`(X^{\wedge\kappa})^{\wedge\iota}`. The first index labels blocks, and the second labels
+coordinates within each block. This identification also works for empty index types: the empty smash
+power is the two-point unit, not the one-point type. The construction supplies the degreewise
+comparison for iterated simplicial sphere powers.
 
-The coordinate convention is that of Hovey, Shipley and Smith, *Symmetric spectra*,
+The coordinate convention is that of Hovey, Shipley and Smith, _Symmetric spectra_,
 Section 1: permutations of the outer index permute whole blocks.
 -/
 

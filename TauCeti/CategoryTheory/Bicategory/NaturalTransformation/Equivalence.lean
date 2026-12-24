@@ -8,33 +8,42 @@ module
 public import Mathlib.CategoryTheory.Bicategory.FunctorBicategory.Pseudo
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.Mate
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Adjunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise equivalences of strong transformations
 
-A strong transformation `η : F ⟶ G` between pseudofunctors `F, G : B ⥤ᵖ C` into an arbitrary
-bicategory `C` upgrades to an adjoint equivalence `F ≌ G` in the bicategory of pseudofunctors,
-strong transformations, and modifications whenever each component `η.app a : F.obj a ⟶ G.obj a` is
-equipped with a quasi-inverse `inv a` and unit and counit `2`-isomorphisms satisfying the left
-triangle identity.
+A strong transformation $`\eta : F \longrightarrow G` between pseudofunctors $`F, G` from $`B` to
+$`C` into an arbitrary bicategory $`C` upgrades to an adjoint equivalence $`F \simeq G` in the
+bicategory of pseudofunctors, strong transformations, and modifications whenever each component
+$`\eta_a : F(a) \longrightarrow G(a)` is equipped with a quasi-inverse $`\operatorname{inv}(a)` and
+unit and counit $`2`-isomorphisms satisfying the left triangle identity.
 
-The inverse strong transformation has components `inv a` and naturality cells obtained from those
-of `η` via `Bicategory.Equivalence.mateIsoEquiv` (inverted so they point from `G.map f ≫ inv b` to
-`inv a ≫ F.map f`). Naturality, identity, and composition coherence of the inverse transformation,
-as well as modification naturality of the componentwise units and counits, follow directly from the
-naturality, vertical-pasting, unit, and counit laws of `mateEquiv`.
+The inverse strong transformation has components $`\operatorname{inv}(a)` and naturality cells
+obtained from those of $`\eta` via
+{name (full := CategoryTheory.Bicategory.Equivalence.mateIsoEquiv)}`Bicategory.Equivalence.mateIsoEquiv`
+(inverted so they point from $`G(f) \gg \operatorname{inv}(b)` to
+$`\operatorname{inv}(a) \gg F(f)`). Naturality, identity, and composition coherence of the inverse
+transformation, as well as modification naturality of the componentwise units and counits, follow
+directly from the naturality, vertical-pasting, unit, and counit laws of
+{name (full := CategoryTheory.Bicategory.mateEquiv)}`mateEquiv`.
 
-This generalizes the `Cat`-valued construction `StrongTrans.equivalenceOfIsEquivalence` to
-arbitrary target bicategories, including bicategories of equivariant lifts.
+This generalizes the {forward_lean (ns := CategoryTheory.Pseudofunctor.StrongTrans)}`Cat`-valued
+construction
+{name (scope := "TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Cat")}`CategoryTheory.Pseudofunctor.StrongTrans.equivalenceOfIsEquivalence`
+to arbitrary target bicategories, including bicategories of equivariant lifts.
 
 ## Main definitions
 
-* `CategoryTheory.Pseudofunctor.StrongTrans.equivalenceMk`: construct an adjoint equivalence
-  `F ≌ G` in `B ⥤ᵖ C` from `η : F ⟶ G` and componentwise adjoint-equivalence data.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.equivalenceMk`: construct an adjoint
+  equivalence $`F \simeq G` in the bicategory of pseudofunctors from $`B` to $`C` from
+  $`\eta : F \longrightarrow G` and componentwise adjoint-equivalence data.
 
 ## References
 
-* Niles Johnson and Donald Yau, *2-Dimensional Categories*, Oxford University Press (2021),
+* Niles Johnson and Donald Yau, _2-Dimensional Categories_, Oxford University Press (2021),
   [arXiv:2002.06055](https://arxiv.org/abs/2002.06055), Theorem 6.2.13: pointwise characterization
   of equivalences in pseudofunctor bicategories.
 -/
@@ -148,11 +157,11 @@ private lemma inverseNaturality_comp {a b c : B} (f : a ⟶ b) (g : b ⟶ c) :
 
 end Helpers
 
-/-- A strong transformation `η : F ⟶ G` between pseudofunctors `F, G : B ⥤ᵖ C` upgrades to an
-adjoint equivalence `F ≌ G` in `B ⥤ᵖ C` when each component `η.app a` is equipped with a
-quasi-inverse `inv a` and unit and counit `2`-isomorphisms satisfying the left triangle identity.
-The inverse naturality cells are the inverses of the mates of those of `η` (via
-`Bicategory.Equivalence.mateIsoEquiv`). -/
+/-- A strong transformation $`\eta : F \longrightarrow G` between pseudofunctors $`F, G` from $`B`
+to $`C` upgrades to an adjoint equivalence {lean}`F ≌ G` in {lean}`B ⥤ᵖ C` when each component
+{lean}`η.app` at $`a` is equipped with a quasi-inverse $`\operatorname{inv}(a)` and unit and counit
+$`2`-isomorphisms satisfying the left triangle identity. The inverse naturality cells are the
+inverses of the mates of those of {lean}`η` (via {name}`Bicategory.Equivalence.mateIsoEquiv`). -/
 -- Expose the record projections so the dependent unit and counit component equations can be stated.
 @[expose] def equivalenceMk (η : F ⟶ G) (inv : ∀ a : B, G.obj a ⟶ F.obj a)
     (unit : ∀ a : B, 𝟙 (F.obj a) ≅ η.app a ≫ inv a)

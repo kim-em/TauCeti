@@ -7,19 +7,22 @@ module
 
 public import TauCeti.CategoryTheory.DG.AdditiveClosure.Basic
 public import TauCeti.CategoryTheory.DG.QuasiEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-isomorphisms of Hom complexes on additive closures
 
 The embedding of a DG category into its additive closure is an isomorphism on Hom complexes
-(`TauCeti.DGAdditiveClosure.isIso_embedding_map`), and it commutes with the DG functors induced
-by a DG functor `F`.  So on one-term sums, the DG functor induced by `F` on additive closures is a
-quasi-isomorphism on Hom complexes exactly when `F` is.
+({name}`TauCeti.DGAdditiveClosure.isIso_embedding_map`), and it commutes with the DG functors
+induced by a DG functor $`F`. So on one-term sums, the DG functor induced by $`F` on additive
+closures is a quasi-isomorphism on Hom complexes exactly when $`F` is.
 
 ## Main results
 
-* `CategoryTheory.EnrichedFunctor.quasiIso_mapDGAdditiveClosure_map_iff`: on one-term sums, the
-  induced DG functor is a quasi-isomorphism on Hom complexes exactly when the original one is.
+* {forward}`CategoryTheory.EnrichedFunctor.quasiIso_mapDGAdditiveClosure_map_iff`: on one-term sums,
+  the induced DG functor is a quasi-isomorphism on Hom complexes exactly when the original one is.
 -/
 
 public section
@@ -34,8 +37,8 @@ universe v u u₂
 
 variable {R : Type v} [CommRing R] {C : Type u} {D : Type u₂} [DGCategory R C] [DGCategory R D]
 
-/-- **On one-term sums, the DG functor induced on additive closures is a quasi-isomorphism on Hom
-complexes exactly when the original one is**: the additive closure does not change these Hom
+/-- *On one-term sums, the DG functor induced on additive closures is a quasi-isomorphism on Hom
+complexes exactly when the original one is*: the additive closure does not change these Hom
 complexes. -/
 theorem quasiIso_mapDGAdditiveClosure_map_iff
     (F : EnrichedFunctor (CochainComplex (ModuleCat.{v} R) ℤ) C D) (X Y : C) :

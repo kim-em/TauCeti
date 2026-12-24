@@ -8,55 +8,61 @@ module
 public import TauCeti.CategoryTheory.DG.Karoubi.Basic
 public import TauCeti.CategoryTheory.Linear.Karoubi
 public import TauCeti.CategoryTheory.ObjectProperty.Retract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy category of the DG Karoubi envelope
 
-For objects `P = (X, p)` and `Q = (Y, q)` of the DG Karoubi envelope of a DG category `C`, the Hom
-complex from `P` to `Q` is a retract of the Hom complex from `X` to `Y`
-(`TauCeti.DGKaroubi.homComplexRetract`): the inclusion sends a morphism to its underlying morphism,
-and the retraction is `f ↦ p ≫ f ≫ q`.  Passing to degree-zero cohomology, the morphisms from `P`
-to `Q` in `H⁰` of the envelope are identified with the morphisms `φ : X ⟶ Y` of `H⁰(C)` with
-`[p] ≫ φ ≫ [q] = φ`, which are exactly the morphisms from `(X, [p])` to `(Y, [q])` in the
-idempotent completion `Karoubi H⁰(C)`.
+For objects $`P = (X, p)` and $`Q = (Y, q)` of the DG Karoubi envelope of a DG category $`C`, the
+Hom complex from $`P` to $`Q` is a retract of the Hom complex from $`X` to $`Y`
+({name}`TauCeti.DGKaroubi.homComplexRetract`): the inclusion sends a morphism to its underlying
+morphism, and the retraction is $`f \mapsto p \gg f \gg q`. Passing to degree-zero cohomology, the
+morphisms from $`P` to $`Q` in $`H^0` of the envelope are identified with the morphisms
+$`\varphi : X \longrightarrow Y` of $`H^0(C)` with $`[p] \gg \varphi \gg [q] = \varphi`, which are
+exactly the morphisms from $`(X, [p])` to $`(Y, [q])` in the idempotent completion
+$`\operatorname{Karoubi}(H^0(C))`.
 
-This gives a fully faithful functor `H⁰(Kar C) ⥤ Karoubi H⁰(C)` sending `(X, p)` to `(X, [p])`,
-compatible with the embeddings of `H⁰(C)` into both sides.
+This gives a fully faithful functor $`H^0(\operatorname{Kar}(C)) \to \operatorname{Karoubi}(H^0(C))`
+sending $`(X, p)` to $`(X, [p])`, compatible with the embeddings of $`H^0(C)` into both sides.
 
-Essential surjectivity is a separate question: it asks whether every idempotent of `H⁰(C)` is,
-up to isomorphism in `Karoubi H⁰(C)`, the class of a closed idempotent of degree zero of `C`.
-The comparison is an equivalence exactly when `H⁰(Kar C)` is idempotent complete, since every
-object of `Karoubi H⁰(C)` is a retract of an object of `H⁰(C)`.  When `H⁰(C)` is itself
-idempotent complete, every object of `Kar C` is isomorphic in `H⁰` to an object of `C`, so the
-embedding `C ⥤ Kar C` is a quasi-equivalence.
+Essential surjectivity is a separate question: it asks whether every idempotent of $`H^0(C)` is, up
+to isomorphism in $`\operatorname{Karoubi}(H^0(C))`, the class of a closed idempotent of degree zero
+of $`C`. The comparison is an equivalence exactly when $`H^0(\operatorname{Kar}(C))` is idempotent
+complete, since every object of $`\operatorname{Karoubi}(H^0(C))` is a retract of an object of
+$`H^0(C)`. When $`H^0(C)` is itself idempotent complete, every object of $`\operatorname{Kar}(C)` is
+isomorphic in $`H^0` to an object of $`C`, so the embedding $`C \to \operatorname{Kar}(C)` is a
+quasi-equivalence.
 
 ## Main definitions
 
-* `TauCeti.DGKaroubi.homotopyCategoryToKaroubi`: the comparison functor
-  `H⁰(Kar C) ⥤ Karoubi H⁰(C)`, `(X, p) ↦ (X, [p])`.
-* `TauCeti.DGKaroubi.toDGKaroubiCompHomotopyCategoryToKaroubiIso`: its composite with `H⁰` of the
-  embedding `C ⥤ Kar C` is the embedding `H⁰(C) ⥤ Karoubi H⁰(C)`.
+* {forward}`TauCeti.DGKaroubi.homotopyCategoryToKaroubi`: the comparison functor
+  $`H^0(\operatorname{Kar}(C)) \to \operatorname{Karoubi}(H^0(C))`, $`(X, p) \mapsto (X, [p])`.
+* {forward}`TauCeti.DGKaroubi.toDGKaroubiCompHomotopyCategoryToKaroubiIso`: its composite with
+  $`H^0` of the embedding $`C \to \operatorname{Kar}(C)` is the embedding
+  $`H^0(C) \to \operatorname{Karoubi}(H^0(C))`.
 
 ## Main results
 
-* `TauCeti.DGKaroubi.homotopyCategoryToKaroubi_map_homOf_f`: the comparison functor sends the
-  class of a closed morphism to the class of its underlying morphism.
-* `TauCeti.DGKaroubi.homotopyCategoryToKaroubiFullyFaithful`: the comparison functor is fully
-  faithful.
-* `TauCeti.DGKaroubi.isEquivalence_homotopyCategoryToKaroubi_iff`: the comparison functor is an
-  equivalence exactly when `H⁰(Kar C)` is idempotent complete.
-* `TauCeti.DGKaroubi.isQuasiEquivalence_toDGKaroubi`: if `H⁰(C)` is idempotent complete, the
-  embedding `C ⥤ Kar C` is a quasi-equivalence.
-* `TauCeti.DGKaroubi.isIdempotentComplete_dgHomotopyCategory`: if `H⁰(C)` is idempotent complete,
-  so is `H⁰(Kar C)`.
-* `TauCeti.DGKaroubi.isEquivalence_homotopyCategoryToKaroubi`: if `H⁰(C)` is idempotent complete,
-  the comparison functor is an equivalence.
+* {forward}`TauCeti.DGKaroubi.homotopyCategoryToKaroubi_map_homOf_f`: the comparison functor sends
+  the class of a closed morphism to the class of its underlying morphism.
+* {forward}`TauCeti.DGKaroubi.homotopyCategoryToKaroubiFullyFaithful`: the comparison functor is
+  fully faithful.
+* {forward}`TauCeti.DGKaroubi.isEquivalence_homotopyCategoryToKaroubi_iff`: the comparison functor
+  is an equivalence exactly when $`H^0(\operatorname{Kar}(C))` is idempotent complete.
+* {forward}`TauCeti.DGKaroubi.isQuasiEquivalence_toDGKaroubi`: if $`H^0(C)` is idempotent complete,
+  the embedding $`C \to \operatorname{Kar}(C)` is a quasi-equivalence.
+* {forward}`TauCeti.DGKaroubi.isIdempotentComplete_dgHomotopyCategory`: if $`H^0(C)` is idempotent
+  complete, so is $`H^0(\operatorname{Kar}(C))`.
+* {forward}`TauCeti.DGKaroubi.isEquivalence_homotopyCategoryToKaroubi`: if $`H^0(C)` is idempotent
+  complete, the comparison functor is an equivalence.
 
 ## References
 
-* P. Balmer and M. Schlichting, *Idempotent completion of triangulated categories*, Journal of
+* P. Balmer and M. Schlichting, _Idempotent completion of triangulated categories_, Journal of
   Algebra 236 (2001), Section 1.
-* B. Keller, *On differential graded categories*, ICM 2006, Section 4.5.
+* B. Keller, _On differential graded categories_, ICM 2006, Section 4.5.
 -/
 
 public section
@@ -75,8 +81,8 @@ noncomputable section
 
 /-! ### Cohomology classes -/
 
-/-- On degree-zero cohomology, the idempotent `ι ∘ π` of the Hom complex of the underlying objects
-acts by `x ↦ [p] ≫ x ≫ [q]`. -/
+/-- On degree-zero cohomology, the idempotent $`\iota \circ \pi` of the Hom complex of the
+underlying objects acts by $`x \mapsto [p] \gg x \gg [q]`. -/
 theorem homologyMap_i_homologyMap_r (P Q : DGKaroubi R C)
     (x : DGHomotopyCategory.of R P.X ⟶ DGHomotopyCategory.of R Q.X) :
     (HomologicalComplex.homologyMap (homComplexRetract P Q).i 0).hom
@@ -107,9 +113,9 @@ private theorem homologyMap_i_dgHomotopyComp {P Q S : DGKaroubi R C}
     dgHomotopyComp_dgHomotopyClass, dgCompZero_def, homComplexRetract_i_f_apply, dgHomVal_dgComp]
 
 variable (R C) in
-/-- The **comparison functor** from `H⁰` of the DG Karoubi envelope of `C` to the idempotent
-completion of `H⁰(C)`.  It sends `(X, p)` to `(X, [p])`, and the class of a closed morphism to the
-class of its underlying morphism. -/
+/-- The *comparison functor* from $`H^0` of the DG Karoubi envelope of {lean}`C` to the idempotent
+completion of $`H^0(C)`. It sends $`(X, p)` to $`(X, [p])`, and the class of a closed morphism to
+the class of its underlying morphism. -/
 -- The body is exposed so that the image of `P` has `of R P.X` as its underlying object, which
 -- makes the morphisms of `H⁰(C)` out of `P.X` usable as morphisms out of that object.
 @[expose]
@@ -140,21 +146,22 @@ def homotopyCategoryToKaroubi :
     rw [Karoubi.comp_f]
     exact homologyMap_i_dgHomotopyComp φ ψ
 
-/-- The comparison functor sends `(X, p)` to the summand of `X` cut out by `[p]`. -/
+/-- The comparison functor sends $`(X, p)` to the summand of {name}`X` cut out by $`[p]`. -/
 @[simp]
 theorem homotopyCategoryToKaroubi_obj_X (P : DGHomotopyCategory R (DGKaroubi R C)) :
     ((homotopyCategoryToKaroubi R C).obj P).X =
       DGHomotopyCategory.of R (DGHomotopyCategory.underlying R P).X :=
   (rfl)
 
-/-- The idempotent of the image of `(X, p)` under the comparison functor is `[p]`. -/
+/-- The idempotent of the image of $`(X, p)` under the comparison functor is $`[p]`. -/
 @[simp]
 theorem homotopyCategoryToKaroubi_obj_p (P : DGHomotopyCategory R (DGKaroubi R C)) :
     ((homotopyCategoryToKaroubi R C).obj P).p =
       DGHomotopyCategory.homOf R _ (p_mem_dgCycles (DGHomotopyCategory.underlying R P)) :=
   (rfl)
 
-/-- The idempotent of the image of `of R (X, p)` under the comparison functor is `[p]`. -/
+/-- The idempotent of the image of $`\operatorname{of}(R, (X, p))` under the comparison functor is
+$`[p]`. -/
 @[simp high]
 theorem homotopyCategoryToKaroubi_obj_of_p (P : DGKaroubi R C) :
     ((homotopyCategoryToKaroubi R C).obj (DGHomotopyCategory.of R P)).p =
@@ -182,9 +189,9 @@ theorem homotopyCategoryToKaroubi_map_homOf_f {P Q : DGKaroubi R C} (f : DGHom R
     (by simp only [homComplexRetract_i_f_apply])
 
 variable (R C) in
-/-- **`H⁰` of the DG Karoubi envelope is a full subcategory of the idempotent completion of
-`H⁰(C)`.**  The preimage of a morphism `φ : (X, [p]) ⟶ (Y, [q])` is the class of `p ≫ f ≫ q` for
-any closed representative `f` of `φ`. -/
+/-- *$`H^0` of the DG Karoubi envelope is a full subcategory of the idempotent completion of
+$`H^0(C)`.* The preimage of a morphism $`\varphi : (X, [p]) \longrightarrow (Y, [q])` is the class
+of $`p \gg f \gg q` for any closed representative $`f` of $`\varphi`. -/
 def homotopyCategoryToKaroubiFullyFaithful : (homotopyCategoryToKaroubi R C).FullyFaithful where
   preimage {P Q} φ := (HomologicalComplex.homologyMap (homComplexRetract _ _).r 0).hom φ.f
   map_preimage {P Q} φ := by
@@ -204,8 +211,8 @@ theorem homotopyCategoryToKaroubiFullyFaithful_preimage
       (HomologicalComplex.homologyMap (homComplexRetract _ _).r 0).hom φ.f :=
   (rfl)
 
-/-- The preimage under the comparison functor of the class of a closed morphism `f` is the class
-of `p ≫ f ≫ q`. -/
+/-- The preimage under the comparison functor of the class of a closed morphism {lean}`f` is the
+class of $`p \gg f \gg q`. -/
 @[simp]
 theorem homotopyCategoryToKaroubiFullyFaithful_preimage_mk_homOf {P Q : DGKaroubi R C}
     (f : DGHom R 0 P.X Q.X) (hf : f ∈ dgCycles R P.X Q.X)
@@ -235,14 +242,15 @@ instance : (homotopyCategoryToKaroubi R C).Linear R where
     ext
     exact map_smul (HomologicalComplex.homologyMap (homComplexRetract _ _).i 0).hom r φ
 
-/-- The image of `(X, 1)` under the comparison functor is `X` with the identity idempotent. -/
+/-- The image of $`(X, 1)` under the comparison functor is {name}`X` with the identity idempotent.
+-/
 @[simp↓]
 theorem toDGKaroubi_comp_homotopyCategoryToKaroubi_obj_p (X : DGHomotopyCategory R C) :
     ((homotopyCategoryToKaroubi R C).obj ((toDGKaroubi R C).mapDGHomotopyCategory.obj X)).p =
       𝟙 X :=
   DGHomotopyCategory.homOf_dgId R _
 
-/-- On morphisms between objects `(X, 1)`, the comparison functor is the identity. -/
+/-- On morphisms between objects $`(X, 1)`, the comparison functor is the identity. -/
 @[simp↓]
 theorem toDGKaroubi_comp_homotopyCategoryToKaroubi_map_f {X Y : DGHomotopyCategory R C}
     (φ : X ⟶ Y) :
@@ -257,9 +265,9 @@ theorem toDGKaroubi_comp_homotopyCategoryToKaroubi_map_f {X Y : DGHomotopyCatego
   exact (homComplexRetract_i_f_apply _ _ _).trans (dgHomVal_dgMap_toDGKaroubi f)
 
 variable (R C) in
-/-- The comparison functor extends the embedding of `H⁰(C)` into its idempotent completion:
-precomposed with `H⁰` of the embedding `X ↦ (X, 1)` of `C` into its DG Karoubi envelope, it is
-`toKaroubi`. -/
+/-- The comparison functor extends the embedding of $`H^0(C)` into its idempotent completion:
+precomposed with $`H^0` of the embedding $`X \mapsto (X, 1)` of {lean}`C` into its DG Karoubi
+envelope, it is {name}`toKaroubi`. -/
 def toDGKaroubiCompHomotopyCategoryToKaroubiIso :
     (toDGKaroubi R C).mapDGHomotopyCategory ⋙ homotopyCategoryToKaroubi R C ≅
       toKaroubi (DGHomotopyCategory R C) :=
@@ -279,13 +287,13 @@ def toDGKaroubiCompHomotopyCategoryToKaroubiIso :
     exact (Category.comp_id _).trans ((toDGKaroubi_comp_homotopyCategoryToKaroubi_map_f φ).trans
       (Category.id_comp _).symm)
 
-/-- The components of `toDGKaroubiCompHomotopyCategoryToKaroubiIso` are identities. -/
+/-- The components of {name}`toDGKaroubiCompHomotopyCategoryToKaroubiIso` are identities. -/
 @[simp]
 theorem toDGKaroubiCompHomotopyCategoryToKaroubiIso_hom_app_f (X : DGHomotopyCategory R C) :
     ((toDGKaroubiCompHomotopyCategoryToKaroubiIso R C).hom.app X).f = 𝟙 X :=
   (rfl)
 
-/-- The components of the inverse of `toDGKaroubiCompHomotopyCategoryToKaroubiIso` are
+/-- The components of the inverse of {name}`toDGKaroubiCompHomotopyCategoryToKaroubiIso` are
 identities. -/
 @[simp]
 theorem toDGKaroubiCompHomotopyCategoryToKaroubiIso_inv_app_f (X : DGHomotopyCategory R C) :
@@ -295,11 +303,11 @@ theorem toDGKaroubiCompHomotopyCategoryToKaroubiIso_inv_app_f (X : DGHomotopyCat
 /-! ### When the comparison is an equivalence -/
 
 variable (R C) in
-/-- **The comparison functor `H⁰(Kar C) ⥤ Karoubi H⁰(C)` is an equivalence exactly when
-`H⁰(Kar C)` is idempotent complete.**  Conversely to the transport of idempotent completeness
-from `Karoubi H⁰(C)`, every object `(X, e)` of `Karoubi H⁰(C)` is a retract of the image of
-`(X, 1)`, and the essential image of a fully faithful functor out of an idempotent-complete
-category is stable under retracts. -/
+/-- *The comparison functor $`H^0(\operatorname{Kar}(C)) \to \operatorname{Karoubi}(H^0(C))` is an
+equivalence exactly when $`H^0(\operatorname{Kar}(C))` is idempotent complete.* Conversely to the
+transport of idempotent completeness from $`\operatorname{Karoubi}(H^0(C))`, every object $`(X, e)`
+of $`\operatorname{Karoubi}(H^0(C))` is a retract of the image of $`(X, 1)`, and the essential image
+of a fully faithful functor out of an idempotent-complete category is stable under retracts. -/
 theorem isEquivalence_homotopyCategoryToKaroubi_iff :
     (homotopyCategoryToKaroubi R C).IsEquivalence ↔
       IsIdempotentComplete (DGHomotopyCategory R (DGKaroubi R C)) := by
@@ -311,9 +319,9 @@ theorem isEquivalence_homotopyCategoryToKaroubi_iff :
       ⟨(toDGKaroubiCompHomotopyCategoryToKaroubiIso R C).app Y.X⟩⟩
 
 variable (R C) in
-/-- **If `H⁰(C)` is idempotent complete, the embedding `C ⥤ Kar C` into the DG Karoubi envelope
-is a quasi-equivalence**: every object `(X, p)` is isomorphic in `H⁰` to an object of `C`, namely
-to a splitting in `H⁰(C)` of the idempotent `[p]`. -/
+/-- *If $`H^0(C)` is idempotent complete, the embedding $`C \to \operatorname{Kar}(C)` into the DG
+Karoubi envelope is a quasi-equivalence*: every object $`(X, p)` is isomorphic in $`H^0` to an
+object of {lean}`C`, namely to a splitting in $`H^0(C)` of the idempotent $`[p]`. -/
 theorem isQuasiEquivalence_toDGKaroubi [IsIdempotentComplete (DGHomotopyCategory R C)] :
     (toDGKaroubi R C).IsQuasiEquivalence := by
   refine (EnrichedFunctor.isQuasiEquivalence_iff_isQuasiFullyFaithful_and_essSurj _).2
@@ -323,22 +331,22 @@ theorem isQuasiEquivalence_toDGKaroubi [IsIdempotentComplete (DGHomotopyCategory
   exact ⟨Y, ⟨(homotopyCategoryToKaroubiFullyFaithful R C).preimageIso
     ((toDGKaroubiCompHomotopyCategoryToKaroubiIso R C).app Y ≪≫ e)⟩⟩
 
-/-- If `H⁰(C)` is idempotent complete, the embedding `C ⥤ Kar C` induces an equivalence
-`H⁰(C) ⥤ H⁰(Kar C)`. -/
+/-- If $`H^0(C)` is idempotent complete, the embedding $`C \to \operatorname{Kar}(C)` induces an
+equivalence $`H^0(C) \to H^0(\operatorname{Kar}(C))`. -/
 instance isEquivalence_mapDGHomotopyCategory_toDGKaroubi
     [IsIdempotentComplete (DGHomotopyCategory R C)] :
     (toDGKaroubi R C).mapDGHomotopyCategory.IsEquivalence :=
   (isQuasiEquivalence_toDGKaroubi R C).isEquivalence_mapDGHomotopyCategory
 
-/-- **If `H⁰(C)` is idempotent complete, so is `H⁰(Kar C)`.** -/
+/-- *If $`H^0(C)` is idempotent complete, so is $`H^0(\operatorname{Kar}(C))`.* -/
 instance isIdempotentComplete_dgHomotopyCategory [IsIdempotentComplete (DGHomotopyCategory R C)] :
     IsIdempotentComplete (DGHomotopyCategory R (DGKaroubi R C)) :=
   (isIdempotentComplete_iff_of_equivalence
     (toDGKaroubi R C).mapDGHomotopyCategory.asEquivalence).1 inferInstance
 
 variable (R C) in
-/-- If `H⁰(C)` is idempotent complete, the comparison functor `H⁰(Kar C) ⥤ Karoubi H⁰(C)` is an
-equivalence. -/
+/-- If $`H^0(C)` is idempotent complete, the comparison functor
+$`H^0(\operatorname{Kar}(C)) \to \operatorname{Karoubi}(H^0(C))` is an equivalence. -/
 theorem isEquivalence_homotopyCategoryToKaroubi [IsIdempotentComplete (DGHomotopyCategory R C)] :
     (homotopyCategoryToKaroubi R C).IsEquivalence :=
   (isEquivalence_homotopyCategoryToKaroubi_iff R C).2 inferInstance

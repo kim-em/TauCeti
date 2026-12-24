@@ -7,14 +7,16 @@ module
 
 public import Mathlib.CategoryTheory.CommSq
 
+set_option doc.verso true
+
 /-!
 # Commutative squares over a base object
 
-If the cospan `X ⟶ Z ⟵ Y` of a commutative square lies over a base object `S`, then the two
-projections out of the apex induce the same morphism to `S`.
-The boundary of two vertically stacked squares also commutes when their composite sides
-are given by equal morphisms. Conversely, the top square commutes when the boundary does and the
-vertical sides of the bottom square are isomorphisms.
+If the cospan $`X \longrightarrow Z \longleftarrow Y` of a commutative square lies over a base
+object $`S`, then the two projections out of the apex induce the same morphism to $`S`. The boundary
+of two vertically stacked squares also commutes when their composite sides are given by equal
+morphisms. Conversely, the top square commutes when the boundary does and the vertical sides of the
+bottom square are isomorphisms.
 -/
 
 public section
@@ -34,7 +36,7 @@ theorem vert_comp_w_of_eq {W W' Y Y' Z Z' : C}
   exact ((CommSq.mk wa).vert_comp (CommSq.mk wd)).w
 
 /-- The top square of two stacked squares commutes when the boundary does and the vertical sides
-`d'` and `d` of the bottom square are isomorphisms, with prescribed composite sides. -/
+{lean}`d'` and {lean}`d` of the bottom square are isomorphisms, with prescribed composite sides. -/
 theorem w_of_vert_comp_w_of_iso {W W' Y Y' Z Z' : C}
     {r : W' ⟶ W} {t : Y' ⟶ Y} {s : Z' ⟶ Z}
     {a : W ⟶ Y} (d : Y ≅ Z) {q : W ⟶ Z}
@@ -47,8 +49,8 @@ theorem w_of_vert_comp_w_of_iso {W W' Y Y' Z Z' : C}
 variable {P X Y Z S : C} {p₁ : P ⟶ X} {p₂ : P ⟶ Y} {g₁ : X ⟶ Z}
   {g₂ : Y ⟶ Z} {fX : X ⟶ S} {fY : Y ⟶ S} {fZ : Z ⟶ S} {fP : P ⟶ S}
 
-/-- In a commutative square over a cospan `X ⟶ Z ⟵ Y` lying over `S`, the second projection is a
-morphism over `S` whenever the first one is. -/
+/-- In a commutative square over a cospan $`X \longrightarrow Z \longleftarrow Y` lying over
+{lean}`S`, the second projection is a morphism over {lean}`S` whenever the first one is. -/
 theorem snd_comp_eq_of_fst_comp_eq (h : CommSq p₁ p₂ g₁ g₂) (hg₁ : g₁ ≫ fZ = fX)
     (hg₂ : g₂ ≫ fZ = fY) (hp₁ : p₁ ≫ fX = fP) : p₂ ≫ fY = fP := by
   rw [← hp₁, ← hg₁, ← hg₂, h.w_assoc]

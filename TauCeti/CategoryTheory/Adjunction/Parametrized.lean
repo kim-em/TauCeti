@@ -6,13 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Adjunction.Parametrized
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parametrized adjunctions
 
-This file supplements `Mathlib.CategoryTheory.Adjunction.Parametrized` with the counit-transpose
-identity `CategoryTheory.ParametrizedAdjunction.homEquiv_map_app_counit_app` for a parametrized
-adjunction `F ⊣₂ G`.
+This file supplements {module}`Mathlib.CategoryTheory.Adjunction.Parametrized` with the
+counit-transpose identity
+{forward}`CategoryTheory.ParametrizedAdjunction.homEquiv_map_app_counit_app` for a parametrized
+adjunction $`F \dashv_2 G`.
 -/
 
 public section
@@ -27,8 +31,8 @@ variable {C₁ : Type u₁} {C₂ : Type u₂} {C₃ : Type u₃}
   [Category.{v₁} C₁] [Category.{v₂} C₂] [Category.{v₃} C₃]
   {F : C₁ ⥤ C₂ ⥤ C₃} {G : C₁ᵒᵖ ⥤ C₃ ⥤ C₂} (adj₂ : F ⊣₂ G)
 
-/-- Applying `homEquiv` to the first-variable pushforward of the counit at `X₃` yields the
-contravariant action `(G.map f₁.op).app X₃`. -/
+/-- Applying {name}`homEquiv` to the first-variable pushforward of the counit at {lean}`X₃` yields
+the contravariant action {lean}`(G.map f₁.op).app X₃`. -/
 @[simp, reassoc]
 lemma homEquiv_map_app_counit_app {X₁ Y₁ : C₁} (f₁ : X₁ ⟶ Y₁) (X₃ : C₃) :
     adj₂.homEquiv (X₃ := X₃)

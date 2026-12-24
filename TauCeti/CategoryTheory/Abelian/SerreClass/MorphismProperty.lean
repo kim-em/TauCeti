@@ -7,17 +7,20 @@ module
 
 public import Mathlib.CategoryTheory.Abelian.SerreClass.MorphismProperty
 public import Mathlib.CategoryTheory.Abelian.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms modulo the Serre class of zero objects
 
 For the Serre class of zero objects of an abelian category, an isomorphism modulo the class is an
-isomorphism (`CategoryTheory.ObjectProperty.isoModSerre_isZero_iff`). This recovers statements
-about isomorphisms as the zero-object case of their versions modulo a Serre class.
+isomorphism ({forward}`CategoryTheory.ObjectProperty.isoModSerre_isZero_iff`). This recovers
+statements about isomorphisms as the zero-object case of their versions modulo a Serre class.
 
-A monomorphism modulo a Serre class `P` into an object of `P` has its source in `P`
-(`CategoryTheory.ObjectProperty.prop_of_monoModSerre`): the source is an extension of a subobject
-of the target by the kernel.
+A monomorphism modulo a Serre class $`P` into an object of $`P` has its source in $`P`
+({forward}`CategoryTheory.ObjectProperty.prop_of_monoModSerre`): the source is an extension of a
+subobject of the target by the kernel.
 -/
 
 public section
@@ -37,8 +40,8 @@ lemma isoModSerre_isZero_iff {X Y : C} (f : X ⟶ Y) :
   have := Preadditive.epi_of_isZero_cokernel _ h.2
   exact isIso_of_mono_of_epi f
 
-/-- If `f : X ⟶ Y` is a monomorphism modulo a Serre class `P` and `Y` lies in `P`, then so does
-`X`. -/
+/-- If $`f : X \longrightarrow Y` is a monomorphism modulo a Serre class {lean}`P` and {lean}`Y`
+lies in {lean}`P`, then so does {lean}`X`. -/
 lemma prop_of_monoModSerre (P : ObjectProperty C) [P.IsSerreClass] {X Y : C} {f : X ⟶ Y}
     (hf : P.monoModSerre f) (hY : P Y) : P X :=
   P.prop_X₂_of_exact (ShortComplex.exact_kernel f) hf hY

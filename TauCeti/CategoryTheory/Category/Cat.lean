@@ -6,39 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Category.Cat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms and coherence in Cat
 
-A 2-morphism in `Cat` is invertible if all its components are invertible. The associator and
-the left and right unitors of functors in the bicategory of categories are identity natural
-transformations. Componentwise identities also imply the modification conditions for
-unit-shaped and counit-shaped components, independently of any equivalence construction,
-as well as identity, composition, and modification coherence equations. Components respect
-heterogeneous equality of cells and points, so changing functor boundaries by equality
-leaves components heterogeneously equal. Heterogeneous equality of 2-morphisms over equal
+A 2-morphism in {forward_lean (ns := CategoryTheory.Cat.Hom₂)}`Cat` is invertible if all its
+components are invertible. The associator and the left and right unitors of functors in the
+bicategory of categories are identity natural transformations. Componentwise identities also imply
+the modification conditions for unit-shaped and counit-shaped components, independently of any
+equivalence construction, as well as identity, composition, and modification coherence equations.
+Components respect heterogeneous equality of cells and points, so changing functor boundaries by
+equality leaves components heterogeneously equal. Heterogeneous equality of 2-morphisms over equal
 functors is equivalent to heterogeneous equality of their underlying natural transformations
-(`Cat.Hom₂.heq_iff_toNatTrans_heq`).
+({forward (full := CategoryTheory.Cat.Hom₂.heq_iff_toNatTrans_heq)}`Cat.Hom₂.heq_iff_toNatTrans_heq`).
 
 ## Main results
 
-* `Cat.Hom₂.isIso_of_isIso_app`: componentwise invertibility of a 2-morphism implies invertibility.
-* `NatTrans.toCatHom₂_whiskerLeft` and `NatTrans.toCatHom₂_whiskerRight`: converting functor
-  whiskering of natural transformations to bicategory whiskering in `Cat`.
-* `Cat.associator_hom`, `Cat.associator_inv`, `Cat.leftUnitor_hom`, `Cat.leftUnitor_inv`,
-  `Cat.rightUnitor_hom`, and `Cat.rightUnitor_inv`: the associator and the left and right
-  unitors of functors are identities.
-* `Cat.whiskerLeft_comp_rightUnitor_hom_comp_leftUnitor_inv`: a componentwise criterion
-  for whiskering a counit-shaped 2-morphism across the unitors.
-* `Cat.whiskerLeft_comp_eq_rightUnitor_hom_comp_leftUnitor_inv_comp_whiskerRight`: a
-  componentwise criterion for whiskering a unit-shaped 2-morphism across the unitors.
-* `Cat.comp_whiskerLeft_eq_whiskerRight_comp_leftUnitor_hom_comp_rightUnitor_inv` and
-  `Cat.comp_whiskerLeft_eq_whiskerRight_comp_associators`: componentwise criteria for
-  identity and composition coherence.
-* `Cat.whiskerLeft_comp_eq_comp_whiskerRight`: a componentwise modification criterion.
-* `Cat.whiskerRight_comp_associator_hom_comp_whiskerLeft_eq_associator_hom_comp_whiskerLeft`:
-  a componentwise compatibility criterion for whiskering a 2-morphism between composite
-  1-morphisms across associators and left-whiskered 2-morphisms.
+* {forward (full := CategoryTheory.Cat.Hom₂.isIso_of_isIso_app)}`Cat.Hom₂.isIso_of_isIso_app`:
+  componentwise invertibility of a 2-morphism implies invertibility.
+* {forward (full := CategoryTheory.NatTrans.toCatHom₂_whiskerLeft)}`NatTrans.toCatHom₂_whiskerLeft`
+  and
+  {forward (full := CategoryTheory.NatTrans.toCatHom₂_whiskerRight)}`NatTrans.toCatHom₂_whiskerRight`:
+  converting functor whiskering of natural transformations to bicategory whiskering in
+  {forward_lean (ns := CategoryTheory.Cat.Hom₂)}`Cat`.
+* {forward (full := CategoryTheory.Cat.associator_hom)}`Cat.associator_hom`,
+  {forward (full := CategoryTheory.Cat.associator_inv)}`Cat.associator_inv`,
+  {forward (full := CategoryTheory.Cat.leftUnitor_hom)}`Cat.leftUnitor_hom`,
+  {forward (full := CategoryTheory.Cat.leftUnitor_inv)}`Cat.leftUnitor_inv`,
+  {forward (full := CategoryTheory.Cat.rightUnitor_hom)}`Cat.rightUnitor_hom`, and
+  {forward (full := CategoryTheory.Cat.rightUnitor_inv)}`Cat.rightUnitor_inv`: the associator and
+  the left and right unitors of functors are identities.
+* {forward (full := CategoryTheory.Cat.whiskerLeft_comp_rightUnitor_hom_comp_leftUnitor_inv)}`Cat.whiskerLeft_comp_rightUnitor_hom_comp_leftUnitor_inv`:
+  a componentwise criterion for whiskering a counit-shaped 2-morphism across the unitors.
+* {forward (full := CategoryTheory.Cat.whiskerLeft_comp_eq_rightUnitor_hom_comp_leftUnitor_inv_comp_whiskerRight)}`Cat.whiskerLeft_comp_eq_rightUnitor_hom_comp_leftUnitor_inv_comp_whiskerRight`:
+  a componentwise criterion for whiskering a unit-shaped 2-morphism across the unitors.
+* {forward (full := CategoryTheory.Cat.comp_whiskerLeft_eq_whiskerRight_comp_leftUnitor_hom_comp_rightUnitor_inv)}`Cat.comp_whiskerLeft_eq_whiskerRight_comp_leftUnitor_hom_comp_rightUnitor_inv`
+  and
+  {forward (full := CategoryTheory.Cat.comp_whiskerLeft_eq_whiskerRight_comp_associators)}`Cat.comp_whiskerLeft_eq_whiskerRight_comp_associators`:
+  componentwise criteria for identity and composition coherence.
+* {forward (full := CategoryTheory.Cat.whiskerLeft_comp_eq_comp_whiskerRight)}`Cat.whiskerLeft_comp_eq_comp_whiskerRight`:
+  a componentwise modification criterion.
+* {forward (full := CategoryTheory.Cat.whiskerRight_comp_associator_hom_comp_whiskerLeft_eq_associator_hom_comp_whiskerLeft)}`Cat.whiskerRight_comp_associator_hom_comp_whiskerLeft_eq_associator_hom_comp_whiskerLeft`:
+  a componentwise compatibility criterion for whiskering a 2-morphism between composite 1-morphisms
+  across associators and left-whiskered 2-morphisms.
 -/
 
 public section
@@ -51,7 +64,7 @@ namespace CategoryTheory.Cat
 
 namespace Hom₂
 
-/-- Heterogeneous equality of 2-morphisms in `Cat` over equal source and target functors is
+/-- Heterogeneous equality of 2-morphisms in {name}`Cat` over equal source and target functors is
 equivalent to heterogeneous equality of their underlying natural transformations. -/
 theorem heq_iff_toNatTrans_heq {C D : Cat.{v, w}} {F₁ F₂ G₁ G₂ : C ⟶ D}
     (hF : F₁ = F₂) (hG : G₁ = G₂) {α : F₁ ⟶ G₁} {β : F₂ ⟶ G₂} :
@@ -83,7 +96,7 @@ theorem eqToHom_comp_app_heq {C D : Cat.{v, w}} {F F' G G' : C ⟶ D}
 
 end Hom₂
 
-/-- A 2-morphism in `Cat` is invertible if all its components are invertible. -/
+/-- A 2-morphism in {name}`Cat` is invertible if all its components are invertible. -/
 lemma Hom₂.isIso_of_isIso_app {C D : Cat.{v, w}} {F G : C ⟶ D} (α : F ⟶ G)
     [∀ X, IsIso (α.toNatTrans.app X)] : IsIso α := by
   have := NatIso.isIso_of_isIso_app α.toNatTrans
@@ -93,8 +106,8 @@ lemma Hom₂.isIso_of_isIso_app {C D : Cat.{v, w}} {F G : C ⟶ D} (α : F ⟶ G
   · apply Hom₂.ext
     simp
 
-/-- Left whiskering a natural transformation corresponds under `toCatHom₂` to left whiskering
-in `Cat`. -/
+/-- Left whiskering a natural transformation corresponds under
+{name (full := CategoryTheory.NatTrans.toCatHom₂)}`toCatHom₂` to left whiskering in {name}`Cat`. -/
 @[simp]
 lemma _root_.CategoryTheory.NatTrans.toCatHom₂_whiskerLeft
     {C D E : Type w} [Category.{v} C] [Category.{v} D] [Category.{v} E]
@@ -102,8 +115,8 @@ lemma _root_.CategoryTheory.NatTrans.toCatHom₂_whiskerLeft
     (Functor.whiskerLeft F τ).toCatHom₂ = F.toCatHom ◁ τ.toCatHom₂ :=
   Hom₂.ext (by simp)
 
-/-- Right whiskering a natural transformation corresponds under `toCatHom₂` to right whiskering
-in `Cat`. -/
+/-- Right whiskering a natural transformation corresponds under
+{name (full := CategoryTheory.NatTrans.toCatHom₂)}`toCatHom₂` to right whiskering in {name}`Cat`. -/
 @[simp]
 lemma _root_.CategoryTheory.NatTrans.toCatHom₂_whiskerRight
     {C D E : Type w} [Category.{v} C] [Category.{v} D] [Category.{v} E]
@@ -111,45 +124,45 @@ lemma _root_.CategoryTheory.NatTrans.toCatHom₂_whiskerRight
     (Functor.whiskerRight τ H).toCatHom₂ = τ.toCatHom₂ ▷ H.toCatHom :=
   Hom₂.ext (by simp)
 
-/-- The associator of three composable functors in `Cat` is the identity. -/
+/-- The associator of three composable functors in {name}`Cat` is the identity. -/
 @[simp]
 lemma associator_hom {B C D E : Cat.{v, w}} (F : B ⟶ C) (G : C ⟶ D) (H : D ⟶ E) :
     (α_ F G H).hom = 𝟙 _ := by
   ext X
   simp
 
-/-- The inverse associator of three composable functors in `Cat` is the identity. -/
+/-- The inverse associator of three composable functors in {name}`Cat` is the identity. -/
 @[simp]
 lemma associator_inv {B C D E : Cat.{v, w}} (F : B ⟶ C) (G : C ⟶ D) (H : D ⟶ E) :
     (α_ F G H).inv = 𝟙 _ := by
   ext X
   simp
 
-/-- The left unitor of a functor in `Cat` is the identity. -/
+/-- The left unitor of a functor in {name}`Cat` is the identity. -/
 @[simp]
 lemma leftUnitor_hom {B C : Cat.{v, w}} (F : B ⟶ C) : (λ_ F).hom = 𝟙 _ := by
   ext X
   simp
 
-/-- The inverse left unitor of a functor in `Cat` is the identity. -/
+/-- The inverse left unitor of a functor in {name}`Cat` is the identity. -/
 @[simp]
 lemma leftUnitor_inv {B C : Cat.{v, w}} (F : B ⟶ C) : (λ_ F).inv = 𝟙 _ := by
   ext X
   simp
 
-/-- The right unitor of a functor in `Cat` is the identity. -/
+/-- The right unitor of a functor in {name}`Cat` is the identity. -/
 @[simp]
 lemma rightUnitor_hom {B C : Cat.{v, w}} (F : B ⟶ C) : (ρ_ F).hom = 𝟙 _ := by
   ext X
   simp
 
-/-- The inverse right unitor of a functor in `Cat` is the identity. -/
+/-- The inverse right unitor of a functor in {name}`Cat` is the identity. -/
 @[simp]
 lemma rightUnitor_inv {B C : Cat.{v, w}} (F : B ⟶ C) : (ρ_ F).inv = 𝟙 _ := by
   ext X
   simp
 
-/-- An identity coherence equation in `Cat` follows from its componentwise identity,
+/-- An identity coherence equation in {name}`Cat` follows from its componentwise identity,
 without requiring the participating 2-morphisms to be invertible. -/
 lemma comp_whiskerLeft_eq_whiskerRight_comp_leftUnitor_hom_comp_rightUnitor_inv
     {C D : Cat.{v, w}} {T : C ⟶ C} {U : D ⟶ D} {P : C ⟶ D}
@@ -160,7 +173,7 @@ lemma comp_whiskerLeft_eq_whiskerRight_comp_leftUnitor_hom_comp_rightUnitor_inv
   ext X
   simpa using h X
 
-/-- A composition coherence equation in `Cat` follows from its componentwise identity,
+/-- A composition coherence equation in {name}`Cat` follows from its componentwise identity,
 without requiring the participating 2-morphisms to be invertible. -/
 lemma comp_whiskerLeft_eq_whiskerRight_comp_associators
     {C₁ C₂ C₃ D₁ D₂ D₃ : Cat.{v, w}}
@@ -179,7 +192,7 @@ lemma comp_whiskerLeft_eq_whiskerRight_comp_associators
   ext X
   simpa using h X
 
-/-- A modification naturality equation in `Cat` follows from its componentwise identity,
+/-- A modification naturality equation in {name}`Cat` follows from its componentwise identity,
 without requiring the participating 2-morphisms to be invertible. -/
 lemma whiskerLeft_comp_eq_comp_whiskerRight {C D E E' : Cat.{v, w}}
     {T : C ⟶ D} {U : E ⟶ E'} {P₁ Q₁ : C ⟶ E} {P₂ Q₂ : D ⟶ E'}
@@ -191,8 +204,8 @@ lemma whiskerLeft_comp_eq_comp_whiskerRight {C D E E' : Cat.{v, w}}
   ext X
   simpa using h X
 
-/-- The modification condition for counit-shaped components in `Cat`, reduced to a
-componentwise identity. The 2-morphisms `m` and `n` are the naturality cells of the two
+/-- The modification condition for counit-shaped components in {name}`Cat`, reduced to a
+componentwise identity. The 2-morphisms {lean}`m` and {lean}`n` are the naturality cells of the two
 transformations; no adjunction or equivalence assumptions are required. -/
 lemma whiskerLeft_comp_rightUnitor_hom_comp_leftUnitor_inv {C D E E' : Cat.{v, w}}
     {T : C ⟶ D} {U : E ⟶ E'} {P : E ⟶ C} {Q : E' ⟶ D}
@@ -207,8 +220,8 @@ lemma whiskerLeft_comp_rightUnitor_hom_comp_leftUnitor_inv {C D E E' : Cat.{v, w
   ext X
   simpa using (h X).symm
 
-/-- The modification condition for unit-shaped components in `Cat`, reduced to a
-componentwise identity. The 2-morphisms `m` and `n` are the naturality cells of the two
+/-- The modification condition for unit-shaped components in {name}`Cat`, reduced to a
+componentwise identity. The 2-morphisms {lean}`m` and {lean}`n` are the naturality cells of the two
 transformations; no adjunction or equivalence assumptions are required. -/
 lemma whiskerLeft_comp_eq_rightUnitor_hom_comp_leftUnitor_inv_comp_whiskerRight
     {C D E E' : Cat.{v, w}}
@@ -224,7 +237,7 @@ lemma whiskerLeft_comp_eq_rightUnitor_hom_comp_leftUnitor_inv_comp_whiskerRight
   ext X
   simpa using h X
 
-/-- Compatibility of a 2-morphism between two composite 1-morphisms in `Cat` with
+/-- Compatibility of a 2-morphism between two composite 1-morphisms in {name}`Cat` with
 associators and left-whiskered 2-morphisms follows from its componentwise identity,
 without requiring the participating 2-morphisms to be invertible. -/
 lemma whiskerRight_comp_associator_hom_comp_whiskerLeft_eq_associator_hom_comp_whiskerLeft

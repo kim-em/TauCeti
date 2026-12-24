@@ -9,6 +9,8 @@ public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.Combinatorics.Quiver.Covering
 public import TauCeti.CategoryTheory.ComposableArrows.Basic
 
+set_option doc.verso true
+
 /-!
 # Sums over strings with a fixed tail
 

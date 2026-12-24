@@ -7,36 +7,46 @@ module
 
 public import TauCeti.Algebra.Homology.HomologicalComplex.Colimits
 public import TauCeti.CategoryTheory.Abelian.RightDerived
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right derived functors commute with exact colimits of functors
 
-Let `F : J ⥤ C ⥤ D` be a diagram of additive functors and `c` a cocone over it whose evaluation at
-every object of `C` is a colimit cocone, so that `c.pt` is the pointwise colimit of the functors
-`F j`. If colimits of shape `J` in `D` exist and are exact (for instance `J` filtered and `D` a
-category of modules), then the right derived functors of the `F j` have the right derived functor
-of `c.pt` as colimit: `Rⁿ(colim_j F j) = colim_j Rⁿ(F j)`, through the maps induced by the legs
-of `c` (`CategoryTheory.Limits.Cocone.isColimitRightDerived`).
+Let $`F : J \to C \to D` be a diagram of additive functors and $`c` a cocone over it whose
+evaluation at every object of $`C` is a colimit cocone, so that
+{name}`CategoryTheory.Limits.Cocone.pt` of $`c` is the pointwise colimit of the functors $`F(j)`. If
+colimits of shape $`J` in $`D` exist and are exact (for instance $`J` filtered and $`D` a category
+of modules), then the right derived functors of the $`F(j)` have the right derived functor of
+$`c_{\operatorname{pt}}` as colimit:
+$`R^n(\operatorname{colim}_j F(j)) = \operatorname{colim}_j R^n(F(j))`, through the maps induced by
+the legs of $`c` ({forward}`CategoryTheory.Limits.Cocone.isColimitRightDerived`).
 
-On an object `X` with injective resolution `I`, the cocone of complexes `F j (I) ⟶ c.pt (I)` is a
-colimit cocone, degreewise by hypothesis, and taking cohomology preserves colimits of shape `J`
-(`HomologicalComplex.preservesColimitsOfShape_homologyFunctor`).
+On an object $`X` with injective resolution $`I`, the cocone of complexes
+$`F(j)(I) \to c_{\operatorname{pt}}(I)` is a colimit cocone, degreewise by hypothesis, and taking
+cohomology preserves colimits of shape $`J`
+({name}`HomologicalComplex.preservesColimitsOfShape_homologyFunctor`).
 
-For example, the `J`-power torsion functor of a module is the filtered colimit of the functors
-`Hom(R ⧸ Jⁿ, -)`, so its right derived functors are the colimits of the groups
-`Extⁱ(R ⧸ Jⁿ, -)`, which is how Mathlib's `localCohomology` is defined.
+For example, the $`J`-power torsion functor of a module is the filtered colimit of the functors
+$`\operatorname{Hom}(R / J^n, -)`, so its right derived functors are the colimits of the groups
+$`\operatorname{Ext}^i(R / J^n, -)`, which is how Mathlib's
+{name (scope := "Mathlib.Algebra.Homology.LocalCohomology")}`localCohomology` is defined.
 
 ## Main definitions
 
-* `CategoryTheory.Functor.rightDerivedDiagram F n`: the diagram `j ↦ Rⁿ(F j)`.
-* `CategoryTheory.Limits.Cocone.rightDerived c n`: the cocone `Rⁿ(F j) ⟶ Rⁿ(c.pt)` over it.
+* {forward}`CategoryTheory.Functor.rightDerivedDiagram` of $`F` and $`n`: the diagram
+  $`j \mapsto R^n(F j)`.
+* {forward}`CategoryTheory.Limits.Cocone.rightDerived` of $`c` and $`n`: the cocone
+  $`R^n(F(j)) \to R^n(c_{\operatorname{pt}})` over it.
 
 ## Main results
 
-* `CategoryTheory.Limits.Cocone.isColimitRightDerivedEvaluation`: if `c` is a colimit at every
-  object and colimits of shape `J` in `D` are exact, then so is `c.rightDerived n`.
-* `CategoryTheory.Limits.Cocone.isColimitRightDerived`: the same cocone is a colimit cocone of
-  functors.
+* {forward}`CategoryTheory.Limits.Cocone.isColimitRightDerivedEvaluation`: if $`c` is a colimit at
+  every object and colimits of shape $`J` in $`D` are exact, then so is
+  {forward}`CategoryTheory.Limits.Cocone.rightDerived` of $`c` and $`n`.
+* {forward}`CategoryTheory.Limits.Cocone.isColimitRightDerived`: the same cocone is a colimit cocone
+  of functors.
 -/
 
 public section
@@ -50,8 +60,8 @@ open Category Limits
 variable {C : Type u} [Category.{v} C] {D : Type*} [Category* D]
   [Abelian C] [HasInjectiveResolutions C] [Abelian D] {J : Type*} [Category* J]
 
-/-- The diagram of right derived functors `j ↦ Rⁿ(F j)` of a diagram `F` of additive functors,
-with the transition maps induced by those of `F`. -/
+/-- The diagram of right derived functors $`j \mapsto R^n(F j)` of a diagram {lean}`F` of additive
+functors, with the transition maps induced by those of {lean}`F`. -/
 -- Exposed: the type of the legs of `Cocone.rightDerived` mentions `(F.rightDerivedDiagram n).obj`.
 @[expose, simps]
 noncomputable def Functor.rightDerivedDiagram (F : J ⥤ C ⥤ D) [∀ j, (F.obj j).Additive]
@@ -65,8 +75,8 @@ namespace Limits.Cocone
 
 variable {F : J ⥤ C ⥤ D} [∀ j, (F.obj j).Additive] (c : Cocone F) [c.pt.Additive]
 
-/-- The cocone of right derived functors `Rⁿ(F j) ⟶ Rⁿ(c.pt)` induced by a cocone `c` of additive
-functors. -/
+/-- The cocone of right derived functors $`R^n(F(j)) \to R^n(c_{\operatorname{pt}})` induced by a
+cocone {lean}`c` of additive functors. -/
 -- Exposed: consumers of `isColimitRightDerived` use that its point is `Rⁿ(c.pt)`.
 @[expose, simps]
 noncomputable def rightDerived (n : ℕ) : Cocone (F.rightDerivedDiagram n) where
@@ -80,10 +90,10 @@ noncomputable def rightDerived (n : ℕ) : Cocone (F.rightDerivedDiagram n) wher
 
 variable [HasColimitsOfShape J D] [HasExactColimitsOfShape J D]
 
-/-- **Right derived functors commute with exact colimits.** If the evaluation of `c` at every
-object is a colimit cocone and colimits of shape `J` in `D` are exact, then the evaluation of the
-cocone of right derived functors `c.rightDerived n` at every object is a colimit cocone:
-`Rⁿ(c.pt)(X) = colim_j Rⁿ(F j)(X)`. -/
+/-- *Right derived functors commute with exact colimits.* If the evaluation of {lean}`c` at every
+object is a colimit cocone and colimits of shape {lean}`J` in {lean}`D` are exact, then the
+evaluation of the cocone of right derived functors {lean}`c.rightDerived n` at every object is a
+colimit cocone: $`R^n(c_{\operatorname{pt}})(X) = \operatorname{colim}_j R^n(F(j))(X)`. -/
 noncomputable def isColimitRightDerivedEvaluation
     (hc : ∀ X, IsColimit (((evaluation C D).obj X).mapCocone c)) (n : ℕ) (X : C) :
     IsColimit (((evaluation C D).obj X).mapCocone (c.rightDerived n)) := by
@@ -122,9 +132,9 @@ noncomputable def isColimitRightDerivedEvaluation
   · exact (Category.assoc _ _ _).trans ((Iso.inv_comp_eq _).mp
       (P.isoRightDerivedObj_inv_comp_rightDerived_app (G := c.pt) (c.ι.app j) n)).symm
 
-/-- **Right derived functors commute with exact colimits**, as a colimit of functors: if the
-evaluation of `c` at every object is a colimit cocone and colimits of shape `J` in `D` are exact,
-then `Rⁿ(c.pt)` is the colimit of the `Rⁿ(F j)`. -/
+/-- *Right derived functors commute with exact colimits*, as a colimit of functors: if the
+evaluation of {lean}`c` at every object is a colimit cocone and colimits of shape {lean}`J` in
+{lean}`D` are exact, then $`R^n(c_{\operatorname{pt}})` is the colimit of the $`R^n(F j)`. -/
 noncomputable def isColimitRightDerived
     (hc : ∀ X, IsColimit (((evaluation C D).obj X).mapCocone c)) (n : ℕ) :
     IsColimit (c.rightDerived n) :=

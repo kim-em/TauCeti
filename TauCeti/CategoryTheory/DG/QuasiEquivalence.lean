@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import TauCeti.CategoryTheory.DG.FullSubcategory
 public import TauCeti.CategoryTheory.DG.Opposite.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-equivalences of differential graded categories
@@ -17,35 +20,35 @@ public import TauCeti.CategoryTheory.DG.Opposite.Functor
 A DG functor is quasi-fully faithful when it induces a quasi-isomorphism on every Hom complex.
 A quasi-equivalence additionally reaches every target object up to isomorphism in the homotopy
 category. Full DG subcategories furnish a basic example: their inclusions are quasi-equivalences
-exactly when each ambient object is isomorphic in `H⁰` to an object of the subcategory.
+exactly when each ambient object is isomorphic in $`H^0` to an object of the subcategory.
 
-On homotopy categories, a quasi-fully faithful DG functor `F` induces a fully faithful functor
-`H⁰(F)`, and a quasi-equivalence induces an equivalence `H⁰(C) ≌ H⁰(D)`. The converse fails:
-`H⁰(F)` only sees the degree-zero cohomology of the Hom complexes.
+On homotopy categories, a quasi-fully faithful DG functor $`F` induces a fully faithful functor
+$`H^0(F)`, and a quasi-equivalence induces an equivalence $`H^0(C) \simeq H^0(D)`. The converse
+fails: $`H^0(F)` only sees the degree-zero cohomology of the Hom complexes.
 
 ## Main results
 
-* `CategoryTheory.EnrichedFunctor.mapDGHomotopyCategory_map_bijective_of_quasiIsoAt`: `H⁰(F)` is
-  bijective on morphisms between two objects whose Hom complex `F` maps quasi-isomorphically in
-  degree zero.
-* `CategoryTheory.EnrichedFunctor.IsQuasiFullyFaithful.full_mapDGHomotopyCategory` and
-  `CategoryTheory.EnrichedFunctor.IsQuasiFullyFaithful.faithful_mapDGHomotopyCategory`: a
+* {forward}`CategoryTheory.EnrichedFunctor.mapDGHomotopyCategory_map_bijective_of_quasiIsoAt`:
+  $`H^0(F)` is bijective on morphisms between two objects whose Hom complex $`F` maps
+  quasi-isomorphically in degree zero.
+* {forward}`CategoryTheory.EnrichedFunctor.IsQuasiFullyFaithful.full_mapDGHomotopyCategory` and
+  {forward}`CategoryTheory.EnrichedFunctor.IsQuasiFullyFaithful.faithful_mapDGHomotopyCategory`: a
   quasi-fully faithful DG functor induces a fully faithful functor on homotopy categories.
-* `CategoryTheory.EnrichedFunctor.isQuasiEquivalence_iff_isQuasiFullyFaithful_and_essSurj`:
+* {forward}`CategoryTheory.EnrichedFunctor.isQuasiEquivalence_iff_isQuasiFullyFaithful_and_essSurj`:
   a quasi-equivalence is a quasi-fully faithful DG functor whose induced functor on homotopy
   categories is essentially surjective.
-* `CategoryTheory.EnrichedFunctor.IsQuasiEquivalence.isEquivalence_mapDGHomotopyCategory`: a
-  quasi-equivalence induces an equivalence of homotopy categories.
-* `TauCeti.DGFullSubcategory.isQuasiEquivalence_inclusion_iff`: when the inclusion of a full DG
-  subcategory is a quasi-equivalence.
-* `TauCeti.DGFullSubcategory.mapDGHomotopyCategory_inclusion_map_homOf`: on homotopy categories,
-  the inclusion of a full DG subcategory sends the class of a closed morphism to its class in the
-  ambient DG category.
+* {forward}`CategoryTheory.EnrichedFunctor.IsQuasiEquivalence.isEquivalence_mapDGHomotopyCategory`:
+  a quasi-equivalence induces an equivalence of homotopy categories.
+* {forward}`TauCeti.DGFullSubcategory.isQuasiEquivalence_inclusion_iff`: when the inclusion of a
+  full DG subcategory is a quasi-equivalence.
+* {forward}`TauCeti.DGFullSubcategory.mapDGHomotopyCategory_inclusion_map_homOf`: on homotopy
+  categories, the inclusion of a full DG subcategory sends the class of a closed morphism to its
+  class in the ambient DG category.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 2.
-* V. Drinfeld, *DG quotients of DG categories*, Section 2.
+* B. Keller, _Deriving DG categories_, Section 2.
+* V. Drinfeld, _DG quotients of DG categories_, Section 2.
 -/
 
 public section
@@ -144,7 +147,7 @@ theorem isQuasiFullyFaithful_op_iff
     exact hF Y.unop X.unop
 
 /-- A DG functor is a quasi-equivalence when it is a quasi-isomorphism on all Hom complexes
-and every target object is isomorphic in `H⁰` to an object in its image. -/
+and every target object is isomorphic in $`H^0` to an object in its image. -/
 def IsQuasiEquivalence
     (F : EnrichedFunctor (CochainComplex (ModuleCat.{v} R) ℤ) C D) : Prop :=
   IsQuasiFullyFaithful F ∧
@@ -158,7 +161,7 @@ theorem IsQuasiEquivalence.isQuasiFullyFaithful
     (hF : EnrichedFunctor.IsQuasiEquivalence F) :
     EnrichedFunctor.IsQuasiFullyFaithful F := hF.1
 
-/-- A quasi-equivalence reaches every target object up to isomorphism in `H⁰`. -/
+/-- A quasi-equivalence reaches every target object up to isomorphism in $`H^0`. -/
 theorem IsQuasiEquivalence.essentiallySurjective
     {F : EnrichedFunctor (CochainComplex (ModuleCat.{v} R) ℤ) C D}
     (hF : EnrichedFunctor.IsQuasiEquivalence F) (Y : D) :
@@ -273,7 +276,7 @@ theorem mapDGHomotopyCategory_inclusion_map_homOf {X Y : DGFullSubcategory P}
   exact key _ _ (inclusion_obj R X) (inclusion_obj R Y) _ (inclusion_map R X Y) _
 
 /-- Inclusion of a full DG subcategory is a quasi-equivalence precisely when every ambient
-object is isomorphic in `H⁰` to an object satisfying its predicate. -/
+object is isomorphic in $`H^0` to an object satisfying its predicate. -/
 @[simp]
 theorem isQuasiEquivalence_inclusion_iff :
     EnrichedFunctor.IsQuasiEquivalence (inclusion (R := R) (P := P)) ↔

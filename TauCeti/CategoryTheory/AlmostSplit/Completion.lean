@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.AlmostSplit.Minimal
 import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 
+set_option doc.verso true
+
 /-!
 # Completing minimal almost-split morphisms
 
@@ -24,7 +26,7 @@ assumptions.
 
 ## References
 
-* M. Auslander, I. Reiten, S. Smalø, *Representation Theory of Artin Algebras*, V.1.
+* M. Auslander, I. Reiten, S. Smalø, _Representation Theory of Artin Algebras_, V.1.
 -/
 
 public section

@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Bicategory.Product
 public import Mathlib.CategoryTheory.Products.Associator
 public import TauCeti.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 
+set_option doc.verso true
+
 /-!
 # Reassociation of cartesian products of bicategories
 

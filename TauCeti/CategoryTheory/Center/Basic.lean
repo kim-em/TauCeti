@@ -10,18 +10,24 @@ public import Mathlib.CategoryTheory.Center.Basic
 public import Mathlib.CategoryTheory.Products.Basic
 public import Mathlib.CategoryTheory.SingleObj
 public import Mathlib.GroupTheory.Submonoid.Center
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Components of central elements
 
-An element `z` of the centre `CatCenter C` is a natural endomorphism of the identity functor, so
-conjugating its component at `X` by an isomorphism `e : X ≅ Y` gives its component at `Y`
-(`CategoryTheory.CatCenter.inv_comp_app_comp_hom`). For a thin category `D` and a monoid `G`, an
-element of the centre of `D × SingleObj G` is determined by its group components
-(`CategoryTheory.CatCenter.ext_prod_singleObj`). On a one-object category `SingleObj M`,
-`CategoryTheory.CatCenter.singleObjMulEquiv` identifies `CatCenter (SingleObj M)` with
-`Submonoid.center M`. The equivalence `CategoryTheory.CatCenter.uliftMulEquiv` transports
-central endomorphisms across a lift of the object universe.
+An element $`z` of the centre {name}`CategoryTheory.CatCenter` of $`C` is a natural endomorphism of
+the identity functor, so conjugating its component at $`X` by an isomorphism $`e : X \cong Y` gives
+its component at $`Y` ({forward}`CategoryTheory.CatCenter.inv_comp_app_comp_hom`). For a thin
+category $`D` and a monoid $`G`, an element of the centre of
+{forward_lean (ns := CategoryTheory.CatCenter)}`D × SingleObj G` is determined by its group
+components ({forward}`CategoryTheory.CatCenter.ext_prod_singleObj`). On a one-object category
+{forward_lean (ns := CategoryTheory.CatCenter)}`SingleObj M`,
+{forward}`CategoryTheory.CatCenter.singleObjMulEquiv` identifies {name}`CategoryTheory.CatCenter` of
+{forward_lean (ns := CategoryTheory.CatCenter)}`SingleObj M` with {name}`Submonoid.center` of $`M`.
+The equivalence {forward}`CategoryTheory.CatCenter.uliftMulEquiv` transports central endomorphisms
+across a lift of the object universe.
 -/
 
 public section
@@ -38,8 +44,9 @@ lemma inv_comp_app_comp_hom (z : CatCenter C) {X Y : C} (e : X ≅ Y) :
     e.inv ≫ z.app X ≫ e.hom = z.app Y := by
   rw [← z.naturality, e.inv_hom_id_assoc]
 
-/-- A central endomorphism of `D × SingleObj G`, for a thin category `D` (such as `Discrete I` or
-`Codiscrete I`), is determined by its group components. -/
+/-- A central endomorphism of {lean}`D × SingleObj G`, for a thin category {lean}`D` (such as
+{forward_lean}`Discrete I` or the codiscrete category on $`I`), is determined by its group
+components. -/
 theorem ext_prod_singleObj {D : Type*} [Category* D] [Quiver.IsThin D] {G : Type*} [Monoid G]
     {z w : CatCenter (D × SingleObj G)}
     (h : ∀ x : D × SingleObj G, (z.app x).2 = (w.app x).2) : z = w :=
@@ -79,8 +86,8 @@ lemma uliftMulEquiv_symm_apply_app (C : Type u) [Category.{v} C]
 
 end ULift
 
-/-- For a monoid `M`, the categorical center of `SingleObj M` is isomorphic as a monoid to
-`Submonoid.center M`. -/
+/-- For a monoid {lean}`M`, the categorical center of {lean}`SingleObj M` is isomorphic as a monoid
+to {lean}`Submonoid.center M`. -/
 def singleObjMulEquiv (M : Type*) [Monoid M] :
     CatCenter (SingleObj M) ≃* Submonoid.center M where
   toFun z := ⟨z.app (SingleObj.star M), Submonoid.mem_center_iff.mpr fun g ↦ by

@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.DG.HomotopyCategory
 public import TauCeti.CategoryTheory.DG.Opposite.Basic
 
+set_option doc.verso true
+
 /-!
 # Cycles in opposite differential graded categories
 

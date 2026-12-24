@@ -6,56 +6,61 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.DG.Twisted.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting twisted objects to sets of summands
 
-Let `T = (⊕ᵢ Xᵢ, δ)` be a twisted object of the additive closure of a differential graded category
-`E`, and let `q` be a predicate on its summands.  The entries of the restricted matrix
-`(δᵢⱼ)_{q i, q j}` satisfy the Maurer–Cartan equation as soon as no path `Xᵢ ⟶ Xₖ ⟶ Xⱼ` of two
-entries of `δ` leaves the summands satisfying `q` and comes back, that is
-`δᵢₖ` followed by `δₖⱼ` vanishes whenever `q i`, `q j` and `¬ q k`.  The restriction
-`TauCeti.DGTwistedObject.restrict` is then the twisted object `(⊕_{q i} Xᵢ, δ|_q)`.
+Let $`T = (\bigoplus_i X_i, \delta)` be a twisted object of the additive closure of a differential
+graded category $`E`, and let $`q` be a predicate on its summands. The entries of the restricted
+matrix $`(\delta_{ij})_{q i, q j}` satisfy the Maurer–Cartan equation as soon as no path
+$`X_i \longrightarrow X_k \longrightarrow X_j` of two entries of $`\delta` leaves the summands
+satisfying $`q` and comes back, that is $`\delta_{ik}` followed by $`\delta_{kj}` vanishes whenever
+$`q i`, $`q j` and $`\neg q k`. The restriction {forward}`TauCeti.DGTwistedObject.restrict` is then
+the twisted object $`(\bigoplus_{q i} X_i, \delta|_q)`.
 
-The main case is a predicate `p` such that `δ` has no entry from a summand satisfying `p` to one
-which does not.  Both `p` and its complement then satisfy the condition above: the summands
-satisfying `p` span a twisted sub-object `P`, those not satisfying `p` a twisted quotient `Q`, and
-the remaining entries of `δ`, from the summands of `Q` to those of `P`, form a closed degree-one
-morphism `g : Q ⟶ P` (`TauCeti.DGTwistedObject.restrictHom`).  Regrouping the summands identifies
-`T` with the extension of `Q` by `P` along `g`, by mutually inverse closed degree-zero morphisms
-whose entries are identities (`TauCeti.DGTwistedObject.extensionRestrictIso`).  For a one-sided
-twisted complex and `p` the summands other than one of maximal level, this exhibits the twisted
-complex as an extension of a single summand by a one-sided twisted complex with fewer summands;
-see `TauCeti/CategoryTheory/DG/Twisted/OneSided.lean`.
+The main case is a predicate $`p` such that $`\delta` has no entry from a summand satisfying $`p` to
+one which does not. Both $`p` and its complement then satisfy the condition above: the summands
+satisfying $`p` span a twisted sub-object $`P`, those not satisfying $`p` a twisted quotient $`Q`,
+and the remaining entries of $`\delta`, from the summands of $`Q` to those of $`P`, form a closed
+degree-one morphism $`g : Q \longrightarrow P` ({forward}`TauCeti.DGTwistedObject.restrictHom`).
+Regrouping the summands identifies $`T` with the extension of $`Q` by $`P` along $`g`, by mutually
+inverse closed degree-zero morphisms whose entries are identities
+({forward}`TauCeti.DGTwistedObject.extensionRestrictIso`). For a one-sided twisted complex and $`p`
+the summands other than one of maximal level, this exhibits the twisted complex as an extension of a
+single summand by a one-sided twisted complex with fewer summands; see
+{module -checked}`TauCeti.CategoryTheory.DG.Twisted.OneSided`.
 
 ## Main definitions
 
-* `TauCeti.DGTwistedObject.restrictTwist`: the restricted twisting matrix `δ|_q`.
-* `TauCeti.DGTwistedObject.restrict`: the restriction of a twisted object of the additive closure
-  to the summands satisfying a predicate.
-* `TauCeti.DGTwistedObject.restrictHom`: the degree-one morphism from the summands not satisfying
-  `p` to those satisfying `p`, made of the remaining entries of the twist.
-* `TauCeti.DGTwistedObject.toExtensionRestrict` and
-  `TauCeti.DGTwistedObject.ofExtensionRestrict`: the regrouping morphisms between `T` and the
-  extension of its restriction to `¬ p` by its restriction to `p`.
-* `TauCeti.DGTwistedObject.extensionRestrictIso`: the induced isomorphism in the homotopy
+* {forward}`TauCeti.DGTwistedObject.restrictTwist`: the restricted twisting matrix $`\delta|_q`.
+* {forward}`TauCeti.DGTwistedObject.restrict`: the restriction of a twisted object of the additive
+  closure to the summands satisfying a predicate.
+* {forward}`TauCeti.DGTwistedObject.restrictHom`: the degree-one morphism from the summands not
+  satisfying $`p` to those satisfying $`p`, made of the remaining entries of the twist.
+* {forward}`TauCeti.DGTwistedObject.toExtensionRestrict` and
+  {forward}`TauCeti.DGTwistedObject.ofExtensionRestrict`: the regrouping morphisms between $`T` and
+  the extension of its restriction to $`\neg p` by its restriction to $`p`.
+* {forward}`TauCeti.DGTwistedObject.extensionRestrictIso`: the induced isomorphism in the homotopy
   category.
 
 ## Main results
 
-* `TauCeti.DGTwistedObject.dgDifferential_restrictTwist`: the Maurer–Cartan equation of the
+* {forward}`TauCeti.DGTwistedObject.dgDifferential_restrictTwist`: the Maurer–Cartan equation of the
   restricted twisting matrix.
-* `TauCeti.DGTwistedObject.dgHomEquiv_twist_restrict`: the twist of a restriction is the
+* {forward}`TauCeti.DGTwistedObject.dgHomEquiv_twist_restrict`: the twist of a restriction is the
   restricted matrix.
-* `TauCeti.DGTwistedObject.dgDifferential_restrictHom`: the connecting morphism is closed.
-* `TauCeti.DGTwistedObject.dgDifferential_toExtensionRestrict`,
-  `TauCeti.DGTwistedObject.dgComp_toExtensionRestrict_ofExtensionRestrict` and
-  `TauCeti.DGTwistedObject.dgComp_ofExtensionRestrict_toExtensionRestrict`: the regrouping
+* {forward}`TauCeti.DGTwistedObject.dgDifferential_restrictHom`: the connecting morphism is closed.
+* {forward}`TauCeti.DGTwistedObject.dgDifferential_toExtensionRestrict`,
+  {forward}`TauCeti.DGTwistedObject.dgComp_toExtensionRestrict_ofExtensionRestrict` and
+  {forward}`TauCeti.DGTwistedObject.dgComp_ofExtensionRestrict_toExtensionRestrict`: the regrouping
   morphisms are closed and mutually inverse.
 
 ## References
 
-* A. I. Bondal and M. M. Kapranov, *Enhanced triangulated categories*, Section 1.
+* A. I. Bondal and M. M. Kapranov, _Enhanced triangulated categories_, Section 1.
 -/
 
 public section
@@ -82,22 +87,23 @@ section restrict
 
 variable (q : T.obj.ι → Prop) [DecidablePred q]
 
-/-- The **restricted twisting matrix** `δ|_q`: the degree-one endomorphism of `⊕_{q i} Xᵢ` whose
-entries are the entries of the twist of `T` between summands satisfying `q`. -/
+/-- The *restricted twisting matrix* $`\delta|_q`: the degree-one endomorphism of
+$`\bigoplus_{q i} X_i` whose entries are the entries of the twist of {lean}`T` between summands
+satisfying {lean}`q`. -/
 noncomputable def restrictTwist :
     DGHom R 1 (⟨{i // q i}, fun i ↦ T.obj.X i⟩ : DGAdditiveClosure E)
       ⟨{i // q i}, fun i ↦ T.obj.X i⟩ :=
   (matrixEquiv R _ _ 1).symm fun i j ↦ matrixEquiv R _ _ 1 T.twist i j
 
-/-- The entries of the restricted twisting matrix are entries of the twist of `T`. -/
+/-- The entries of the restricted twisting matrix are entries of the twist of {lean}`T`. -/
 @[simp↓]
 theorem dgHomEquiv_restrictTwist (i j : {i // q i}) :
     matrixEquiv R _ _ 1 (T.restrictTwist q) i j = matrixEquiv R _ _ 1 T.twist i j := by
   rw [restrictTwist, LinearEquiv.apply_symm_apply]
 
-/-- The restricted twisting matrix `δ|_q` satisfies the Maurer–Cartan equation once no path of two
-entries of `δ` leaves the summands satisfying `q` and comes back: the terms of `∑ₖ δᵢₖ δₖⱼ`
-indexed by summands outside `q` then vanish. -/
+/-- The restricted twisting matrix $`\delta|_q` satisfies the Maurer–Cartan equation once no path of
+two entries of $`\delta` leaves the summands satisfying {lean}`q` and comes back: the terms of
+$`\sum_k \delta_{ik} \delta_{kj}` indexed by summands outside {lean}`q` then vanish. -/
 theorem dgDifferential_restrictTwist
     (hq : ∀ i j k, q i → q j → ¬ q k →
       dgComp R (matrixEquiv R _ _ 1 T.twist i k) (matrixEquiv R _ _ 1 T.twist k j) rfl = 0) :
@@ -110,10 +116,10 @@ theorem dgDifferential_restrictTwist
       DGAdditiveClosure.dgHomEquiv_dgComp, ← Fintype.sum_subtype_add_sum_subtype q, add_eq_left]
     exact Finset.sum_eq_zero fun k _ ↦ hq i j k i.property j.property k.property
 
-/-- The **restriction** of a twisted object `(⊕ᵢ Xᵢ, δ)` of the additive closure to the summands
-satisfying `q`: the twisted object `(⊕_{q i} Xᵢ, δ|_q)` with the restricted twisting matrix.  It
-satisfies the Maurer–Cartan equation because no path of two entries of `δ` leaves the summands
-satisfying `q` and comes back. -/
+/-- The *restriction* of a twisted object $`(\bigoplus_i X_i, \delta)` of the additive closure to
+the summands satisfying {lean}`q`: the twisted object $`(\bigoplus_{q i} X_i, \delta|_q)` with the
+restricted twisting matrix. It satisfies the Maurer–Cartan equation because no path of two entries
+of $`\delta` leaves the summands satisfying {lean}`q` and comes back. -/
 -- This is reducible so that the summands of the restriction are reducibly indexed by the
 -- subtype `{i // q i}`, in which the matrix entries of its twist and morphisms are stated, and
 -- its twist is reducibly `TauCeti.DGTwistedObject.restrictTwist`.
@@ -144,14 +150,15 @@ variable {T} {p : T.obj.ι → Prop}
   (hp : ∀ i j, p i → ¬ p j → matrixEquiv R _ _ 1 T.twist i j = 0)
 include hp
 
-/-- If `δ` has no entry from a summand satisfying `p` to one which does not, then the summands
-satisfying `p` satisfy the condition of `TauCeti.DGTwistedObject.restrict`. -/
+/-- If $`\delta` has no entry from a summand satisfying {lean}`p` to one which does not, then the
+summands satisfying {lean}`p` satisfy the condition of {name}`TauCeti.DGTwistedObject.restrict`. -/
 theorem dgComp_twist_eq_zero_left (i j k : T.obj.ι) (hi : p i) (_ : p j) (hk : ¬ p k) :
     dgComp R (matrixEquiv R _ _ 1 T.twist i k) (matrixEquiv R _ _ 1 T.twist k j) rfl = 0 := by
   rw [hp i k hi hk, zero_dgComp]
 
-/-- If `δ` has no entry from a summand satisfying `p` to one which does not, then the summands
-not satisfying `p` satisfy the condition of `TauCeti.DGTwistedObject.restrict`. -/
+/-- If $`\delta` has no entry from a summand satisfying {lean}`p` to one which does not, then the
+summands not satisfying {lean}`p` satisfy the condition of {name}`TauCeti.DGTwistedObject.restrict`.
+-/
 theorem dgComp_twist_eq_zero_right (i j k : T.obj.ι) (_ : ¬ p i) (hj : ¬ p j)
     (hk : ¬ ¬ p k) :
     dgComp R (matrixEquiv R _ _ 1 T.twist i k) (matrixEquiv R _ _ 1 T.twist k j) rfl = 0 := by
@@ -159,24 +166,25 @@ theorem dgComp_twist_eq_zero_right (i j k : T.obj.ι) (_ : ¬ p i) (hj : ¬ p j)
 
 variable [DecidablePred p]
 
-/-- The **connecting morphism** of the splitting of `T` along `p`: the degree-one morphism from the
-restriction of `T` to the summands not satisfying `p` to its restriction to the summands
-satisfying `p`, whose entries are the corresponding entries of the twist of `T`. -/
+/-- The *connecting morphism* of the splitting of {lean}`T` along {lean}`p`: the degree-one morphism
+from the restriction of {lean}`T` to the summands not satisfying {lean}`p` to its restriction to the
+summands satisfying {lean}`p`, whose entries are the corresponding entries of the twist of
+{lean}`T`. -/
 noncomputable def restrictHom :
     DGHom R 1 (T.restrict (¬ p ·) (dgComp_twist_eq_zero_right hp))
       (T.restrict p (dgComp_twist_eq_zero_left hp)) :=
   (dgHomEquiv R _ _ 1).symm ((matrixEquiv R _ _ 1).symm fun i j ↦ matrixEquiv R _ _ 1 T.twist i j)
 
-/-- The entries of the connecting morphism are entries of the twist of `T`. -/
+/-- The entries of the connecting morphism are entries of the twist of {lean}`T`. -/
 @[simp↓]
 theorem dgHomEquiv_restrictHom (i : {i // ¬ p i}) (j : {i // p i}) :
     matrixEquiv R _ _ 1 (dgHomEquiv R _ _ 1 (restrictHom hp)) i j =
       matrixEquiv R _ _ 1 T.twist i j := by
   rw [restrictHom, LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply]
 
-/-- **The connecting morphism is closed**: entrywise, its twisted differential is the
-Maurer–Cartan defect `d δᵢⱼ - ∑ₖ δᵢₖ δₖⱼ` of `T`, the sum running over the summands satisfying
-`p` and those not satisfying it. -/
+/-- *The connecting morphism is closed*: entrywise, its twisted differential is the Maurer–Cartan
+defect $`d \delta_{ij} - \sum_k \delta_{ik} \delta_{kj}` of {lean}`T`, the sum running over the
+summands satisfying {lean}`p` and those not satisfying it. -/
 theorem dgDifferential_restrictHom : dgDifferential R 1 (restrictHom hp) = 0 :=
   (dgHomEquiv R _ _ _).injective <| DGAdditiveClosure.dgHom_ext R fun i j ↦ by
     rw [dgDifferential_apply, map_zero, map_zero, Pi.zero_apply, Pi.zero_apply]
@@ -195,36 +203,36 @@ local notation "extensionRestrict" hp =>
     (restrict _ _ (dgComp_twist_eq_zero_right hp)) (restrictHom hp)
     (dgDifferential_restrictHom hp)
 
-/-- The matrix of the regrouping morphism `T ⟶ P ⊕ Q`: the identity from each summand of `T` to its
-copy in `P` or in `Q`. -/
+/-- The matrix of the regrouping morphism $`T \longrightarrow P \oplus Q`: the identity from each
+summand of {lean}`T` to its copy in $`P` or in $`Q`. -/
 private noncomputable def toExtensionRestrictMatrix :
     ∀ (i : T.obj.ι) (k : (extensionRestrict hp).obj.ι),
       DGHom R 0 (T.obj.X i) ((extensionRestrict hp).obj.X k)
   | i, .inl j => matrixEquiv R _ _ 0 (dgId R T.obj) i j
   | i, .inr j => matrixEquiv R _ _ 0 (dgId R T.obj) i j
 
-/-- The matrix of the regrouping morphism `P ⊕ Q ⟶ T`: the identity from each summand of `P` or
-`Q` to its copy in `T`. -/
+/-- The matrix of the regrouping morphism $`P \oplus Q \longrightarrow T`: the identity from each
+summand of $`P` or $`Q` to its copy in {lean}`T`. -/
 private noncomputable def ofExtensionRestrictMatrix :
     ∀ (k : (extensionRestrict hp).obj.ι) (i : T.obj.ι),
       DGHom R 0 ((extensionRestrict hp).obj.X k) (T.obj.X i)
   | .inl j, i => matrixEquiv R _ _ 0 (dgId R T.obj) j i
   | .inr j, i => matrixEquiv R _ _ 0 (dgId R T.obj) j i
 
-/-- The **regrouping morphism** `T ⟶ P ⊕ Q` from `T` to the extension of its restriction to the
-summands not satisfying `p` by its restriction to the summands satisfying `p`: the identity from
-each summand of `T` to its copy. -/
+/-- The *regrouping morphism* $`T \longrightarrow P \oplus Q` from {lean}`T` to the extension of its
+restriction to the summands not satisfying {lean}`p` by its restriction to the summands satisfying
+{lean}`p`: the identity from each summand of {lean}`T` to its copy. -/
 noncomputable def toExtensionRestrict : DGHom R 0 T (extensionRestrict hp) :=
   (dgHomEquiv R _ _ 0).symm ((matrixEquiv R _ _ 0).symm (toExtensionRestrictMatrix hp))
 
-/-- The **regrouping morphism** `P ⊕ Q ⟶ T`, inverse to
-`TauCeti.DGTwistedObject.toExtensionRestrict`: the identity from each summand of the extension to
-its copy in `T`. -/
+/-- The *regrouping morphism* $`P \oplus Q \longrightarrow T`, inverse to
+{name}`TauCeti.DGTwistedObject.toExtensionRestrict`: the identity from each summand of the extension
+to its copy in {lean}`T`. -/
 noncomputable def ofExtensionRestrict : DGHom R 0 (extensionRestrict hp) T :=
   (dgHomEquiv R _ _ 0).symm ((matrixEquiv R _ _ 0).symm (ofExtensionRestrictMatrix hp))
 
-/-- The entries of the regrouping morphism `T ⟶ P ⊕ Q` into the summands of `P` are entries of
-the identity of `T`. -/
+/-- The entries of the regrouping morphism $`T \longrightarrow P \oplus Q` into the summands of $`P`
+are entries of the identity of {lean}`T`. -/
 @[simp↓]
 theorem dgHomEquiv_toExtensionRestrict_inl (i : T.obj.ι) (j : {i // p i}) :
     matrixEquiv R _ _ 0 (dgHomEquiv R _ _ 0 (toExtensionRestrict hp)) i (.inl j) =
@@ -232,8 +240,8 @@ theorem dgHomEquiv_toExtensionRestrict_inl (i : T.obj.ι) (j : {i // p i}) :
   rw [toExtensionRestrict, LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply]
   rfl
 
-/-- The entries of the regrouping morphism `T ⟶ P ⊕ Q` into the summands of `Q` are entries of
-the identity of `T`. -/
+/-- The entries of the regrouping morphism $`T \longrightarrow P \oplus Q` into the summands of $`Q`
+are entries of the identity of {lean}`T`. -/
 @[simp↓]
 theorem dgHomEquiv_toExtensionRestrict_inr (i : T.obj.ι) (j : {i // ¬ p i}) :
     matrixEquiv R _ _ 0 (dgHomEquiv R _ _ 0 (toExtensionRestrict hp)) i (.inr j) =
@@ -241,8 +249,8 @@ theorem dgHomEquiv_toExtensionRestrict_inr (i : T.obj.ι) (j : {i // ¬ p i}) :
   rw [toExtensionRestrict, LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply]
   rfl
 
-/-- The entries of the regrouping morphism `P ⊕ Q ⟶ T` out of the summands of `P` are entries of
-the identity of `T`. -/
+/-- The entries of the regrouping morphism $`P \oplus Q \longrightarrow T` out of the summands of
+$`P` are entries of the identity of {lean}`T`. -/
 @[simp↓]
 theorem dgHomEquiv_ofExtensionRestrict_inl (j : {i // p i}) (i : T.obj.ι) :
     matrixEquiv R _ _ 0 (dgHomEquiv R _ _ 0 (ofExtensionRestrict hp)) (.inl j) i =
@@ -250,8 +258,8 @@ theorem dgHomEquiv_ofExtensionRestrict_inl (j : {i // p i}) (i : T.obj.ι) :
   rw [ofExtensionRestrict, LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply]
   rfl
 
-/-- The entries of the regrouping morphism `P ⊕ Q ⟶ T` out of the summands of `Q` are entries of
-the identity of `T`. -/
+/-- The entries of the regrouping morphism $`P \oplus Q \longrightarrow T` out of the summands of
+$`Q` are entries of the identity of {lean}`T`. -/
 @[simp↓]
 theorem dgHomEquiv_ofExtensionRestrict_inr (j : {i // ¬ p i}) (i : T.obj.ι) :
     matrixEquiv R _ _ 0 (dgHomEquiv R _ _ 0 (ofExtensionRestrict hp)) (.inr j) i =
@@ -259,9 +267,9 @@ theorem dgHomEquiv_ofExtensionRestrict_inr (j : {i // ¬ p i}) (i : T.obj.ι) :
   rw [ofExtensionRestrict, LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply]
   rfl
 
-/-- **The regrouping morphism `T ⟶ P ⊕ Q` is closed**: entrywise, both composites with the twists
-are the corresponding entry of the twist of `T`, using that `δ` has no entry from a summand
-satisfying `p` to one which does not. -/
+/-- *The regrouping morphism $`T \longrightarrow P \oplus Q` is closed*: entrywise, both composites
+with the twists are the corresponding entry of the twist of {lean}`T`, using that $`\delta` has no
+entry from a summand satisfying {lean}`p` to one which does not. -/
 theorem dgDifferential_toExtensionRestrict : dgDifferential R 0 (toExtensionRestrict hp) = 0 :=
   (dgHomEquiv R _ _ _).injective <| DGAdditiveClosure.dgHom_ext R fun i k ↦ by
     rw [dgDifferential_apply, Fintype.sum_sum_type, map_zero, map_zero, Pi.zero_apply,
@@ -285,7 +293,8 @@ theorem dgDifferential_toExtensionRestrict : dgDifferential R 0 (toExtensionRest
           (matrixEquiv R _ _ 0 (dgId R T.obj) i m) (matrixEquiv R _ _ 1 T.twist m j) (zero_add 1),
         DGAdditiveClosure.sum_dgHomEquiv_dgId_dgComp, sub_self]
 
-/-- The regrouping morphisms `T ⟶ P ⊕ Q ⟶ T` compose to the identity of `T`. -/
+/-- The regrouping morphisms $`T \longrightarrow P \oplus Q \longrightarrow T` compose to the
+identity of {lean}`T`. -/
 @[simp↓]
 theorem dgComp_toExtensionRestrict_ofExtensionRestrict :
     dgComp R (toExtensionRestrict hp) (ofExtensionRestrict hp) (add_zero 0) = dgId R T :=
@@ -299,7 +308,8 @@ theorem dgComp_toExtensionRestrict_ofExtensionRestrict :
         (add_zero 0),
       DGAdditiveClosure.sum_dgHomEquiv_dgId_dgComp]
 
-/-- The regrouping morphisms `P ⊕ Q ⟶ T ⟶ P ⊕ Q` compose to the identity of `P ⊕ Q`. -/
+/-- The regrouping morphisms $`P \oplus Q \longrightarrow T \longrightarrow P \oplus Q` compose to
+the identity of $`P \oplus Q`. -/
 @[simp↓]
 theorem dgComp_ofExtensionRestrict_toExtensionRestrict :
     dgComp R (ofExtensionRestrict hp) (toExtensionRestrict hp) (add_zero 0) =
@@ -317,17 +327,19 @@ theorem dgComp_ofExtensionRestrict_toExtensionRestrict :
       exact DGAdditiveClosure.dgHomEquiv_dgId_of_ne R _ fun h ↦ j.property (h ▸ j'.property)
     · rw [DGAdditiveClosure.dgHomEquiv_dgId_sum_inr_inr, DGAdditiveClosure.dgHomEquiv_dgId_subtype]
 
-/-- The regrouping morphism `P ⊕ Q ⟶ T` is closed, as the inverse of a closed morphism. -/
+/-- The regrouping morphism $`P \oplus Q \longrightarrow T` is closed, as the inverse of a closed
+morphism. -/
 theorem dgDifferential_ofExtensionRestrict : dgDifferential R 0 (ofExtensionRestrict hp) = 0 :=
   dgDifferential_eq_zero_of_dgComp_eq_dgId R (dgDifferential_toExtensionRestrict hp) (add_zero 0)
     (dgComp_toExtensionRestrict_ofExtensionRestrict hp)
     (dgComp_ofExtensionRestrict_toExtensionRestrict hp)
 
-/-- **A twisted object is the extension of its restrictions along a set of summands closed under
-the twist**: if `δ` has no entry from a summand satisfying `p` to one which does not, then `T` is
-isomorphic in the homotopy category to the extension of its restriction to the summands not
-satisfying `p` by its restriction to the summands satisfying `p`, along the connecting morphism
-`TauCeti.DGTwistedObject.restrictHom`.  The isomorphism regroups the summands. -/
+/-- *A twisted object is the extension of its restrictions along a set of summands closed under the
+twist*: if $`\delta` has no entry from a summand satisfying {lean}`p` to one which does not, then
+{lean}`T` is isomorphic in the homotopy category to the extension of its restriction to the summands
+not satisfying {lean}`p` by its restriction to the summands satisfying {lean}`p`, along the
+connecting morphism {name}`TauCeti.DGTwistedObject.restrictHom`. The isomorphism regroups the
+summands. -/
 noncomputable def extensionRestrictIso :
     DGHomotopyCategory.of R T ≅ DGHomotopyCategory.of R (extensionRestrict hp) where
   hom := DGHomotopyCategory.homOf R (toExtensionRestrict hp)

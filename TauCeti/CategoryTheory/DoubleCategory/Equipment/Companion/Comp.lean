@@ -7,31 +7,36 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Basic
 import Mathlib.Tactic.CategoryTheory.Bicategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition and isomorphism inversion for companions and conjoints
 
 This file supplies the composition of companions and conjoints along composable tight arrows,
-together with the correspondence between companions of an isomorphism `e : a ≅ b` and conjoints of
-`e.inv`. It also proves that canonical comparisons preserve composition and identifies their
+together with the correspondence between companions of an isomorphism $`e : a \cong b` and conjoints
+of $`e^{-1}`. It also proves that canonical comparisons preserve composition and identifies their
 unitor and associator comparisons.
 
 ## Main declarations
 
-* `TauCeti.Companion.comp` and `TauCeti.Conjoint.comp`: composition of companions and conjoints of
-  composable tight arrows `f` and `g`.
-* `TauCeti.Companion.compIso` and `TauCeti.Conjoint.compIso`: canonical comparisons from a
-  companion or conjoint of a composite to the composite of specified companions or conjoints.
-* `TauCeti.Companion.toConjointInv` and `TauCeti.Conjoint.toCompanionInv`: mutually inverse
-  conversions between companions of `e.hom` and conjoints of `e.inv` for a tight isomorphism `e`.
+* {forward}`TauCeti.Companion.comp` and {forward}`TauCeti.Conjoint.comp`: composition of companions
+  and conjoints of composable tight arrows $`f` and $`g`.
+* {forward}`TauCeti.Companion.compIso` and {forward}`TauCeti.Conjoint.compIso`: canonical
+  comparisons from a companion or conjoint of a composite to the composite of specified companions
+  or conjoints.
+* {forward}`TauCeti.Companion.toConjointInv` and {forward}`TauCeti.Conjoint.toCompanionInv`:
+  mutually inverse conversions between companions of $`e` and conjoints of $`e^{-1}` for a tight
+  isomorphism $`e`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §4:
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §4:
   composition of companions and companions of isomorphisms.
-* M. Grandis and R. Paré, *Adjoints for double categories*, Cahiers de Topologie et Géométrie
-  Différentielle Catégoriques **45** (2004), no. 3, 193–240, §1.2.
+* M. Grandis and R. Paré, _Adjoints for double categories_, Cahiers de Topologie et Géométrie
+  Différentielle Catégoriques *45* (2004), no. 3, 193–240, §1.2.
 -/
 
 public section
@@ -198,7 +203,7 @@ private theorem comp_unit_hcomp_counit {a b c : D} {f : a ⟶ b} {g : b ⟶ c}
     Globular.whiskerLeft_def, Globular.whiskerRight_def] at hbicat
   exact hbicat
 
-/-- Composite of companions of composable tight arrows `f` and `g`. -/
+/-- Composite of companions of composable tight arrows {lean}`f` and {lean}`g`. -/
 -- Body exposed so consumers can compute `unit`/`counit` types from `(F.comp G).loose`.
 @[expose] def comp {a b c : D} {f : a ⟶ b} {g : b ⟶ c}
     (F : Companion f) (G : Companion g) : Companion (f ≫ g) where
@@ -379,7 +384,7 @@ private theorem comp_counit_hcomp_unit {a b c : D} {f : a ⟶ b} {g : b ⟶ c}
     Globular.whiskerLeft_def, Globular.whiskerRight_def] at hbicat
   exact hbicat
 
-/-- Composite of conjoints of composable tight arrows `f` and `g`. -/
+/-- Composite of conjoints of composable tight arrows {lean}`f` and {lean}`g`. -/
 -- Body exposed so consumers can compute `unit`/`counit` types from `(F.comp G).loose`.
 @[expose] def comp {a b c : D} {f : a ⟶ b} {g : b ⟶ c}
     (F : Conjoint f) (G : Conjoint g) : Conjoint (f ≫ g) where
@@ -466,7 +471,8 @@ private theorem Companion.toConjointInv_counit_hcomp_unit {a b : D} (e : a ≅ b
         rw [← leftUnitorInv_looseId_eq_rightUnitorInv_looseId,
           leftUnitorInv_vcomp_hcomp_unitCell_vcomp_leftUnitor]
 
-/-- A companion of `e.hom` for an isomorphism `e : a ≅ b` gives a conjoint of `e.inv`. -/
+/-- A companion of {lean}`e.hom` for an isomorphism $`e : a \cong b` gives a conjoint of
+{lean}`e.inv`. -/
 -- Body exposed so consumers can compute `unit`/`counit` types from `(F.toConjointInv e).loose`.
 @[expose] def Companion.toConjointInv {a b : D} (e : a ≅ b) (F : Companion e.hom) :
     Conjoint e.inv where
@@ -543,7 +549,8 @@ private theorem Conjoint.toCompanionInv_unit_hcomp_counit {a b : D} (e : a ≅ b
         rw [leftUnitorInv_looseId_eq_rightUnitorInv_looseId,
           rightUnitorInv_vcomp_hcomp_unitCell_vcomp_rightUnitor]
 
-/-- A conjoint of `e.hom` for an isomorphism `e : a ≅ b` gives a companion of `e.inv`. -/
+/-- A conjoint of {lean}`e.hom` for an isomorphism $`e : a \cong b` gives a companion of
+{lean}`e.inv`. -/
 -- Body exposed so consumers can compute `unit`/`counit` types from `(G.toCompanionInv e).loose`.
 @[expose] def Conjoint.toCompanionInv {a b : D} (e : a ≅ b) (G : Conjoint e.hom) :
     Companion e.inv where
@@ -568,7 +575,7 @@ theorem Conjoint.toCompanionInv_counit {a b : D} (e : a ≅ b) (G : Conjoint e.h
     (G.toCompanionInv e).counit =
       vcomp G.counit (unitCell e.inv) (Category.id_comp e.inv) e.hom_inv_id := (rfl)
 
-/-- Reverse conversion with `e.symm` recovers the original companion and its binding cells. -/
+/-- Reverse conversion with {lean}`e.symm` recovers the original companion and its binding cells. -/
 @[simp]
 theorem Companion.toCompanionInv_toConjointInv {a b : D} (e : a ≅ b) (F : Companion e.hom) :
     (F.toConjointInv e).toCompanionInv e.symm = F := by
@@ -585,7 +592,7 @@ theorem Companion.toCompanionInv_toConjointInv {a b : D} (e : a ≅ b) (F : Comp
   exact (PseudoDoubleCategory.vcomp_heq_vcomp _ _ _ _ e.hom_inv_id (Category.comp_id e.hom)).trans
     (heq_of_eq h)
 
-/-- Reverse conversion with `e.symm` recovers the original conjoint and its binding cells. -/
+/-- Reverse conversion with {lean}`e.symm` recovers the original conjoint and its binding cells. -/
 @[simp]
 theorem Conjoint.toConjointInv_toCompanionInv {a b : D} (e : a ≅ b) (G : Conjoint e.hom) :
     (G.toCompanionInv e).toConjointInv e.symm = G := by
@@ -666,7 +673,7 @@ theorem whiskerLeft_uniqueUpToIso_hom {a b c : D} {f : a ⟶ b} {g : b ⟶ c}
   rw [Globular.whiskerLeft_def, uniqueUpToIso_comp, CellIso.hcomp_hom,
     uniqueUpToIso_self, CellIso.refl_hom]
 
-/-- Left unitor identification for composites with `Companion.id`. -/
+/-- Left unitor identification for composites with {name}`Companion.id`. -/
 @[simp]
 theorem uniqueUpToIso_id_comp {a b : D} {f : a ⟶ b} (F : Companion f) :
     ((Companion.id a).comp F).uniqueUpToIso (F.cast (Category.id_comp f).symm) =
@@ -687,7 +694,7 @@ theorem uniqueUpToIso_id_comp {a b : D} {f : a ⟶ b} (F : Companion f) :
       (Category.comp_id _) rfl (Category.id_comp f).symm,
     PseudoDoubleCategory.leftUnitorInv_vcomp_hcomp_unitCell_vcomp_leftUnitor]
 
-/-- Right unitor identification for composites with `Companion.id`. -/
+/-- Right unitor identification for composites with {name}`Companion.id`. -/
 @[simp]
 theorem uniqueUpToIso_comp_id {a b : D} {f : a ⟶ b} (F : Companion f) :
     (F.comp (Companion.id b)).uniqueUpToIso (F.cast (Category.comp_id f).symm) =
@@ -740,8 +747,8 @@ theorem uniqueUpToIso_comp_assoc {a b c d : D} {f : a ⟶ b} {g : b ⟶ c} {h : 
       (Category.assoc f g h).symm]
 
 
-/-- The canonical isomorphism from `FG.loose` to the composite of `F.loose` and `G.loose`
-in forward order, induced by `uniqueUpToIso`. -/
+/-- The canonical isomorphism from {lean}`FG.loose` to the composite of {lean}`F.loose` and
+{lean}`G.loose` in forward order, induced by {name}`uniqueUpToIso`. -/
 def compIso {a b c : D} {f : a ⟶ b} {g : b ⟶ c}
     (FG : Companion (f ≫ g)) (F : Companion f) (G : Companion g) :
     Iso (C := LooseHom a c) FG.loose (F.loose ⊙ G.loose) :=
@@ -827,7 +834,7 @@ theorem whiskerLeft_uniqueUpToIso_hom {a b c : D} {f : a ⟶ b} {g : b ⟶ c}
   rw [Globular.whiskerLeft_def, uniqueUpToIso_comp, CellIso.hcomp_hom,
     uniqueUpToIso_self, CellIso.refl_hom]
 
-/-- Right unitor identification for composites with `Conjoint.id` on the left. -/
+/-- Right unitor identification for composites with {name}`Conjoint.id` on the left. -/
 @[simp]
 theorem uniqueUpToIso_id_comp {a b : D} {f : a ⟶ b} (F : Conjoint f) :
     ((Conjoint.id a).comp F).uniqueUpToIso (F.cast (Category.id_comp f).symm) =
@@ -848,7 +855,7 @@ theorem uniqueUpToIso_id_comp {a b : D} {f : a ⟶ b} (F : Conjoint f) :
       (Category.comp_id _) (Category.id_comp f).symm rfl,
     PseudoDoubleCategory.rightUnitorInv_vcomp_hcomp_unitCell_vcomp_rightUnitor]
 
-/-- Left unitor identification for composites with `Conjoint.id` on the right. -/
+/-- Left unitor identification for composites with {name}`Conjoint.id` on the right. -/
 @[simp]
 theorem uniqueUpToIso_comp_id {a b : D} {f : a ⟶ b} (F : Conjoint f) :
     (F.comp (Conjoint.id b)).uniqueUpToIso (F.cast (Category.comp_id f).symm) =
@@ -906,8 +913,8 @@ theorem uniqueUpToIso_comp_assoc {a b c d : D} {f : a ⟶ b} {g : b ⟶ c} {h : 
       (Category.assoc f g h).symm rfl]
 
 
-/-- The canonical isomorphism from `FG.loose` to the composite of `F.loose` and `G.loose`
-in contravariant order, induced by `uniqueUpToIso`. -/
+/-- The canonical isomorphism from {lean}`FG.loose` to the composite of {lean}`F.loose` and
+{lean}`G.loose` in contravariant order, induced by {name}`uniqueUpToIso`. -/
 def compIso {a b c : D} {f : a ⟶ b} {g : b ⟶ c}
     (FG : Conjoint (f ≫ g)) (F : Conjoint f) (G : Conjoint g) :
     Iso (C := LooseHom c a) FG.loose (G.loose ⊙ F.loose) :=

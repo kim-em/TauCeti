@@ -7,23 +7,29 @@ module
 
 public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.NormalizedTransport.Hom
 public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.Isomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reconstructing morphisms of equivariant lifts
 
-A coherent comparison of normalized transports determines a strong transformation of their
-joint pseudofunctors. Its components on the prescribed categories are identity functors, and
-its cell at `(g, a)` is the transport comparison at `g`, whiskered by the action of `a`.
-The mixed equivariance square is precisely what makes these cells respect joint composition.
-The unit equation then supplies an invertible modification on each prescribed fiber, giving
-a morphism of the reconstructed equivariant lifts. Canonical identity and composition
-modifications assemble these constructions into `reconstructionPseudofunctor`, from the
-locally discrete bicategory of normalized transports to the bicategory of lifts.
+A coherent comparison of normalized transports determines a strong transformation of their joint
+pseudofunctors. Its components on the prescribed categories are identity functors, and its cell at
+$`(g, a)` is the transport comparison at $`g`, whiskered by the action of $`a`. The mixed
+equivariance square is precisely what makes these cells respect joint composition. The unit equation
+then supplies an invertible modification on each prescribed fiber, giving a morphism of the
+reconstructed equivariant lifts. Canonical identity and composition modifications assemble these
+constructions into
+{forward (full := TauCeti.EquivariantGroupoidLift.reconstructionPseudofunctor)}`reconstructionPseudofunctor`,
+from the locally discrete bicategory of normalized transports to the bicategory of lifts.
 
-This construction uses `NormalizedTransport.joint`, the identity-component comparison lemmas
-in `TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Cat`, and the native
+This construction uses
+{name (full := TauCeti.EquivariantGroupoidLift.NormalizedTransport.joint)}`NormalizedTransport.joint`,
+the identity-component comparison lemmas in
+{module}`TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Cat`, and the native
 strong-transformation and modification constructors. It follows the conventions of Johnson–Yau,
-*2-Dimensional Categories*, Chapter 4, for strong transformations and modifications.
+_2-Dimensional Categories_, Chapter 4, for strong transformations and modifications.
 -/
 
 public section

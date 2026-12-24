@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Adjunction.Basic
 
+set_option doc.verso true
+
 /-!
 # Whiskering the unit of an adjunction
 
@@ -23,7 +25,8 @@ namespace CategoryTheory.Adjunction
 variable {C D H : Type*} [Category* C] [Category* D] [Category* H]
   {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R) (F : C ⥤ H)
 
-/-- The natural transformation `F ⟶ L ⋙ R ⋙ F` induced by the unit of an adjunction `L ⊣ R`. -/
+/-- The natural transformation {lean}`F ⟶ L ⋙ R ⋙ F` induced by the unit of an adjunction
+{lean}`L ⊣ R`. -/
 def whiskerRightUnit : F ⟶ L ⋙ R ⋙ F :=
   F.leftUnitor.inv ≫ whiskerRight adj.unit F ≫ (associator L R F).hom
 

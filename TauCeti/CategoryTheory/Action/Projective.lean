@@ -7,14 +7,19 @@ module
 
 public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 public import TauCeti.CategoryTheory.Action.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The left regular `G`-set is projective
+# The left regular $`G`-set is projective
 
-For a monoid `G`, a map of `G`-sets out of the left regular `G`-set is the orbit map of the image
-of `1` (`CategoryTheory.Action.leftRegularHom_hom_one`), and a point lifts along any epimorphism of
-`G`-sets, since epimorphisms of `G`-sets are surjective. Hence `Action.leftRegular G` is a
-projective object of `Action (Type u) G` (`TauCeti.projective_leftRegular`).
+For a monoid $`G`, a map of $`G`-sets out of the left regular $`G`-set is the orbit map of the image
+of $`1` ({name}`CategoryTheory.Action.leftRegularHom_hom_one`), and a point lifts along any
+epimorphism of $`G`-sets, since epimorphisms of $`G`-sets are surjective. Hence
+the left regular $`G`-set ({name}`Action.leftRegular`) is a projective object of the category of
+$`G`-sets ({name}`Action`, with values in types)
+({forward}`TauCeti.projective_leftRegular`).
 -/
 
 public section
@@ -27,8 +32,8 @@ namespace TauCeti
 
 variable {G : Type u} [Monoid G]
 
-/-- The left regular `G`-set is projective: a map out of it is the orbit map of the image of `1`,
-and this point lifts along any epimorphism. -/
+/-- The left regular {lean}`G`-set is projective: a map out of it is the orbit map of the image of
+$`1`, and this point lifts along any epimorphism. -/
 instance projective_leftRegular : Projective (Action.leftRegular G) where
   factors {X Y} f e _ := by
     -- The forgetful functor preserves epimorphisms, so `e` is surjective.

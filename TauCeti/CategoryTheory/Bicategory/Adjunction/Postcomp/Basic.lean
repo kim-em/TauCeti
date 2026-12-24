@@ -8,14 +8,16 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Adjunction.Mate
 public import Mathlib.CategoryTheory.Adjunction.Basic
 
+set_option doc.verso true
+
 /-!
 # Adjunctions on hom-categories
 
-Postcomposition with the two arrows of a bicategorical adjunction gives an
-ordinary adjunction on each hom-category. Its hom-set equivalence is Mathlib's
-`Bicategory.Adjunction.homEquiv₂`; its unit and counit insert the original unit
-and counit by whiskering. In particular this constructs ordinary (co)monads on
-hom-categories from a specified bicategorical adjunction.
+Postcomposition with the two arrows of a bicategorical adjunction gives an ordinary adjunction on
+each hom-category. Its hom-set equivalence is Mathlib's
+{name (full := CategoryTheory.Bicategory.Adjunction.homEquiv₂)}`Bicategory.Adjunction.homEquiv₂`;
+its unit and counit insert the original unit and counit by whiskering. In particular this constructs
+ordinary (co)monads on hom-categories from a specified bicategorical adjunction.
 -/
 
 public section
@@ -29,14 +31,14 @@ open Bicategory
 variable {B : Type u} [Bicategory.{w, v} B] {a b : B}
   {f : a ⟶ b} {g : b ⟶ a}
 
-/-- Transposition along `adj` is natural in its source: precomposing with a 2-morphism before
+/-- Transposition along {lean}`adj` is natural in its source: precomposing with a 2-morphism before
 transposing is the same as whiskering by the left adjoint afterwards. -/
 theorem homEquiv₂_naturality_left_symm (adj : f ⊣ g) {c : B} {X' X : c ⟶ a} {Y : c ⟶ b}
     (α : X' ⟶ X) (β : X ⟶ Y ≫ g) :
     adj.homEquiv₂.symm (α ≫ β) = α ▷ f ≫ adj.homEquiv₂.symm β := by
   simp [homEquiv₂_symm_apply]
 
-/-- Transposition along `adj` is natural in its target: postcomposing with a 2-morphism before
+/-- Transposition along {lean}`adj` is natural in its target: postcomposing with a 2-morphism before
 transposing is the same as whiskering by the right adjoint afterwards. -/
 theorem homEquiv₂_naturality_right (adj : f ⊣ g) {c : B} {X : c ⟶ a} {Y Y' : c ⟶ b}
     (α : X ≫ f ⟶ Y) (β : Y ⟶ Y') :

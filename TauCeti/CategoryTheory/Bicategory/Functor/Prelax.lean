@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Functor.Prelax
 public import Mathlib.CategoryTheory.Bicategory.Strict.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensionality and mapping 2-isomorphisms with prelax functors
@@ -14,18 +17,22 @@ public import Mathlib.CategoryTheory.Bicategory.Strict.Basic
 Pointwise extensionality determines a prelax functor from its actions on objects, arrows,
 and 2-cells.
 
-These formulas lift Mathlib's identity and composition formulas for `map₂` to
-`PrelaxFunctor.map₂Iso`. They allow comparison isomorphisms to be mapped without unfolding
-the hom functor or its isomorphism construction.
+These formulas lift Mathlib's identity and composition formulas for
+{name (full := CategoryTheory.PrelaxFunctorStruct.map₂)}`map₂` to
+{name (full := CategoryTheory.PrelaxFunctor.map₂Iso)}`PrelaxFunctor.map₂Iso`. They allow comparison
+isomorphisms to be mapped without unfolding the hom functor or its isomorphism construction.
 
-The transported inverse formula `PrelaxFunctor.map₂_inv_eq_of_hom` recovers inverse preservation
-from hom preservation along equalities of endpoints.
+The transported inverse formula
+{forward (full := CategoryTheory.PrelaxFunctor.map₂_inv_eq_of_hom)}`PrelaxFunctor.map₂_inv_eq_of_hom`
+recovers inverse preservation from hom preservation along equalities of endpoints.
 
-The congruence `PrelaxFunctorStruct.map₂_congr_heq` maps heterogeneously equal 2-morphisms, whose
-endpoints agree only up to equalities of objects and 1-morphisms, to heterogeneously equal
-2-morphisms.
+The congruence
+{forward (full := CategoryTheory.PrelaxFunctorStruct.map₂_congr_heq)}`PrelaxFunctorStruct.map₂_congr_heq`
+maps heterogeneously equal 2-morphisms, whose endpoints agree only up to equalities of objects and
+1-morphisms, to heterogeneously equal 2-morphisms.
 
-For strict source and target bicategories, `PrelaxFunctor.associator_pasting_eq_iff_heq`
+For strict source and target bicategories,
+{forward (full := CategoryTheory.PrelaxFunctor.associator_pasting_eq_iff_heq)}`PrelaxFunctor.associator_pasting_eq_iff_heq`
 removes the boundary associators from a pasting equation. The equation is equivalent to
 heterogeneous equality of its two interior paths; that path equality is a separate obligation.
 -/

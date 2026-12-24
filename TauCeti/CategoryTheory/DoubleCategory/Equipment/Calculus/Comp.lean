@@ -7,31 +7,44 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Calculus.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tight-composition calculus of restriction and extension
 
-In an equipment `D`, restriction along `(h ≫ f, k ≫ g)` and extension along `(f ≫ h, g ≫ k)`
-agree with iterated restriction and iterated extension up to canonical natural globular
-isomorphisms compatible with the companion and conjoint composition comparisons (`Companion.compIso`
-and `Conjoint.compIso`):
+In an equipment $`D`, restriction along $`(h \gg f, k \gg g)` and extension along
+$`(f \gg h, g \gg k)` agree with iterated restriction and iterated extension up to canonical natural
+globular isomorphisms compatible with the companion and conjoint composition comparisons
+({name (full := TauCeti.Companion.compIso)}`Companion.compIso` and
+{name (full := TauCeti.Conjoint.compIso)}`Conjoint.compIso`):
 
-* `Restriction.compOfCompanionConjointIso` and `Extension.compOfConjointCompanionIso`: explicit
-  formulas in `LooseBicat D` built from `Companion.compIso`, `Conjoint.compIso`, and the
-  associators of `D`, together with their characterizing vertical-composition identities
-  (`Restriction.compOfCompanionConjointIso_hom_vcomp`,
-  `Restriction.compOfCompanionConjointIso_inv_vcomp`,
-  `Extension.cell_vcomp_compOfConjointCompanionIso_hom`,
-  `Extension.cell_vcomp_compOfConjointCompanionIso_inv`).
-* `IsEquipment.restrictCompIso` and `IsEquipment.extendCompIso`: canonical natural globular
-  isomorphisms comparing `restrict (h ≫ f) n (k ≫ g)` with `restrict h (restrict f n g) k` and
-  `extend (f ≫ h) m (g ≫ k)` with `extend h (extend f m g) k`, together with
-  `IsEquipment.restrictCompIso_toIso_eq` and `IsEquipment.extendCompIso_toIso_eq`.
+* {forward (full := TauCeti.Restriction.compOfCompanionConjointIso)}`Restriction.compOfCompanionConjointIso`
+  and
+  {forward (full := TauCeti.Extension.compOfConjointCompanionIso)}`Extension.compOfConjointCompanionIso`:
+  explicit formulas in {forward_lean (ns := TauCeti.IsEquipment)}`LooseBicat D` built from
+  {name (full := TauCeti.Companion.compIso)}`Companion.compIso`,
+  {name (full := TauCeti.Conjoint.compIso)}`Conjoint.compIso`, and the associators of $`D`, together
+  with their characterizing vertical-composition identities
+  ({forward (full := TauCeti.Restriction.compOfCompanionConjointIso_hom_vcomp)}`Restriction.compOfCompanionConjointIso_hom_vcomp`,
+  {forward (full := TauCeti.Restriction.compOfCompanionConjointIso_inv_vcomp)}`Restriction.compOfCompanionConjointIso_inv_vcomp`,
+  {forward (full := TauCeti.Extension.cell_vcomp_compOfConjointCompanionIso_hom)}`Extension.cell_vcomp_compOfConjointCompanionIso_hom`,
+  {forward (full := TauCeti.Extension.cell_vcomp_compOfConjointCompanionIso_inv)}`Extension.cell_vcomp_compOfConjointCompanionIso_inv`).
+* {forward (full := TauCeti.IsEquipment.restrictCompIso)}`IsEquipment.restrictCompIso` and
+  {forward (full := TauCeti.IsEquipment.extendCompIso)}`IsEquipment.extendCompIso`: canonical
+  natural globular isomorphisms comparing $`\operatorname{restrict}(h \gg f, n, k \gg g)` with
+  $`\operatorname{restrict}(h, \operatorname{restrict}(f, n, g), k)` and
+  $`\operatorname{extend}(f \gg h, m, g \gg k)` with
+  $`\operatorname{extend}(h, \operatorname{extend}(f, m, g), k)`, together with
+  {forward (full := TauCeti.IsEquipment.restrictCompIso_toIso_eq)}`IsEquipment.restrictCompIso_toIso_eq`
+  and
+  {forward (full := TauCeti.IsEquipment.extendCompIso_toIso_eq)}`IsEquipment.extendCompIso_toIso_eq`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §4.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §4.
 -/
 
 public section
@@ -106,8 +119,8 @@ private def compReassocIso {a' a c b' b d : D}
     (α_ (p' ≫ (q' ≫ m')) r' s').symm ≪≫
     ((α_ p' (q' ≫ m') r') ▷ᵢ s')
 
-/-- Explicit isomorphism in `LooseBicat D` comparing `(HF.loose ⊙ n) ⊙ KG.loose` with the
-iterated restriction `(H.loose ⊙ ((F.loose ⊙ n) ⊙ G.loose)) ⊙ K.loose`. -/
+/-- Explicit isomorphism in {lean}`LooseBicat D` comparing {lean}`(HF.loose ⊙ n) ⊙ KG.loose` with
+the iterated restriction {lean}`(H.loose ⊙ ((F.loose ⊙ n) ⊙ G.loose)) ⊙ K.loose`. -/
 def Restriction.compOfCompanionConjointIso {a' a c b' b d : D} {h : a' ⟶ a} {f : a ⟶ c}
     {k : b' ⟶ b} {g : b ⟶ d} (HF : Companion (h ≫ f)) (H : Companion h) (F : Companion f)
     (KG : Conjoint (k ≫ g)) (K : Conjoint k) (G : Conjoint g) (n : Loose c d) :
@@ -115,8 +128,8 @@ def Restriction.compOfCompanionConjointIso {a' a c b' b d : D} {h : a' ⟶ a} {f
       ((H.loose ⊙ ((F.loose ⊙ n) ⊙ G.loose)) ⊙ K.loose) :=
   compReassocIso (HF.compIso H F) (KG.compIso K G) n
 
-/-- Precomposing the restriction cell of `(H.comp F, K.comp G)` with `HF.compIso H F` and
-`KG.compIso K G` recovers the restriction cell of `(HF, KG)`. -/
+/-- Precomposing the restriction cell of {lean}`(H.comp F, K.comp G)` with {lean}`HF.compIso H F`
+and {lean}`KG.compIso K G` recovers the restriction cell of {lean}`(HF, KG)`. -/
 private theorem compIso_hcomp_vcomp_ofCompanionConjoint_cell {a' a c b' b d : D} {h : a' ⟶ a}
     {f : a ⟶ c} {k : b' ⟶ b} {g : b ⟶ d} (HF : Companion (h ≫ f)) (H : Companion h)
     (F : Companion f) (KG : Conjoint (k ≫ g)) (K : Conjoint k) (G : Conjoint g) (n : Loose c d) :
@@ -164,8 +177,9 @@ private theorem compIso_hcomp_vcomp_ofCompanionConjoint_cell {a' a c b' b d : D}
       (Restriction.ofCompanionConjoint_cell_eq (H.comp F) n (K.comp G))
   exact h0.trans (hinner.trans (Restriction.ofCompanionConjoint_cell_eq HF n KG).symm)
 
-/-- Slide `associator H.loose (F.loose ⊙ n) G.loose ▷ K.loose` past the outer right
-restriction along `K` and regroup `ofCompanionLeft H` with `ofConjointRight G`. -/
+/-- Slide {lean}`hcomp (associator H.loose (F.loose ⊙ n) G.loose) (cellId K.loose)` past the outer
+right restriction along {lean}`K` and regroup $`\operatorname{ofCompanionLeft}(H)` with
+$`\operatorname{ofConjointRight}(G)`. -/
 private theorem associator_whiskerRight_vcomp_ofConjointRight_slide {a' a c b' b d : D}
     {h : a' ⟶ a} {f : a ⟶ c} {k : b' ⟶ b} {g : b ⟶ d} (H : Companion h) (F : Companion f)
     (K : Conjoint k) (G : Conjoint g) (n : Loose c d) :
@@ -207,8 +221,10 @@ private theorem associator_whiskerRight_vcomp_ofConjointRight_slide {a' a c b' b
         (PseudoDoubleCategory.vcomp_assoc cH cG cF (f₁₂ := h) (g₁₂ := g)).symm)
   exact (Restriction.hcomp_vcomp_ofConjointRight_cell_vcomp α K mid rfl).trans step4
 
-/-- Reorder the iterated restriction cell so both right restrictions (`K`, then `G`) precede
-both left restrictions (`H`, then `F`), absorbing `associator H (F ⊙ n) G ▷ K`. -/
+/-- Reorder the iterated restriction cell so both right restrictions ({lean}`K`, then {lean}`G`)
+precede both left restrictions ({lean}`H`, then {lean}`F`), absorbing
+$`\operatorname{associator}(H, F \odot n, G) \triangleright K`.
+-/
 private theorem associator_whiskerRight_vcomp_iterated_ofConjointRight_ofCompanionLeft
     {a' a c b' b d : D} {h : a' ⟶ a} {f : a ⟶ c} {k : b' ⟶ b} {g : b ⟶ d} (H : Companion h)
     (F : Companion f) (K : Conjoint k) (G : Conjoint g) (n : Loose c d) :
@@ -252,8 +268,9 @@ private theorem associator_whiskerRight_vcomp_iterated_ofConjointRight_ofCompani
       vcomp (Restriction.ofConjointRight ((H.loose ⊙ (F.loose ⊙ n)) ⊙ G.loose) K).cell
         z (Category.id_comp (h ≫ f)) rfl) hswap)
 
-/-- Combine the adjacent right restrictions along `K` and `G` into
-`ofConjointRight ... (K.comp G)` ahead of the left-restriction tail. -/
+/-- Combine the adjacent right restrictions along {lean}`K` and {lean}`G` into
+{name (full := TauCeti.Restriction.ofConjointRight)}`ofConjointRight` applied to {lean}`K.comp G`
+ahead of the left-restriction tail. -/
 private theorem associatorInv_vcomp_ofConjointRight_comp_tail {a' a c b' b d : D} {h : a' ⟶ a}
     {f : a ⟶ c} {k : b' ⟶ b} {g : b ⟶ d} (H : Companion h) (F : Companion f)
     (K : Conjoint k) (G : Conjoint g) (n : Loose c d) :
@@ -300,8 +317,10 @@ private theorem associatorInv_vcomp_ofConjointRight_comp_tail {a' a c b' b d : D
       vcomp αinv z (Category.id_comp (h ≫ f)) (Category.id_comp (k ≫ g))) s2
   exact s23.trans (s3.trans s4)
 
-/-- Reassociate `associator H F n ▷ (G ⊙ K)` with `associatorInv` and merge the right
-restrictions along `K` and `G` into `ofConjointRight ... (K.comp G)`. -/
+/-- Reassociate $`\operatorname{associator}(H, F, n) \triangleright (G \odot K)` with
+{name}`associatorInv` and merge the right restrictions along {lean}`K` and {lean}`G` into
+{name (full := TauCeti.Restriction.ofConjointRight)}`ofConjointRight` applied to {lean}`K.comp G`.
+-/
 private theorem associator_vcomp_associatorInv_merge_conjoints {a' a c b' b d : D} {h : a' ⟶ a}
     {f : a ⟶ c} {k : b' ⟶ b} {g : b ⟶ d} (H : Companion h) (F : Companion f)
     (K : Conjoint k) (G : Conjoint g) (n : Loose c d) :
@@ -342,8 +361,8 @@ private theorem associator_vcomp_associatorInv_merge_conjoints {a' a c b' b d : 
   simp only [Conjoint.comp_loose]
   exact h1
 
-/-- Merge the grouped right restrictions `(K, G)` and left restrictions `(H, F)` under the
-associators into `(Restriction.ofCompanionConjoint (H.comp F) n (K.comp G)).cell`. -/
+/-- Merge the grouped right restrictions $`(K, G)` and left restrictions $`(H, F)` under the
+associators into {lean}`(Restriction.ofCompanionConjoint (H.comp F) n (K.comp G)).cell`. -/
 private theorem associator_vcomp_associatorInv_merge_companion_conjoint
     {a' a c b' b d : D} {h : a' ⟶ a} {f : a ⟶ c} {k : b' ⟶ b} {g : b ⟶ d} (H : Companion h)
     (F : Companion f) (K : Conjoint k) (G : Conjoint g) (n : Loose c d) :
@@ -378,8 +397,11 @@ private theorem associator_vcomp_associatorInv_merge_companion_conjoint
         (Restriction.ofCompanionLeft F n).cell rfl (Category.id_comp (𝟙 d)))
       (Category.comp_id (k ≫ g))).trans h1)
 
-/-- Cell-level expansion of `(Restriction.compOfCompanionConjointIso HF H F KG K G n).hom`
-grouped into the `compIso` factor and the associator stages. -/
+/-- Cell-level expansion of {lean}`(Restriction.compOfCompanionConjointIso HF H F KG K G n).hom`
+grouped into the
+{name (full := TauCeti.Companion.compIso)}`Companion.compIso`/
+{name (full := TauCeti.Conjoint.compIso)}`Conjoint.compIso`
+factor and the associator stages. -/
 private theorem restrictCompExplicitIso_hom_eq {a' a c b' b d : D} {h : a' ⟶ a} {f : a ⟶ c}
     {k : b' ⟶ b} {g : b ⟶ d} (HF : Companion (h ≫ f)) (H : Companion h) (F : Companion f)
     (KG : Conjoint (k ≫ g)) (K : Conjoint k) (G : Conjoint g) (n : Loose c d) :
@@ -429,8 +451,8 @@ private theorem restrictCompExplicitIso_hom_eq {a' a c b' b d : D} {h : a' ⟶ a
 -- grouped conjoints `(K, G)` and companions `(H, F)` via
 -- `associator_vcomp_associatorInv_merge_companion_conjoint`; (4) absorb `HF.compIso` and
 -- `KG.compIso` via `compIso_hcomp_vcomp_ofCompanionConjoint_cell`.
-/-- Vertically composing `Restriction.compOfCompanionConjointIso.hom` with the iterated
-restriction cell recovers the composite restriction cell. -/
+/-- Vertically composing {lean}`(Restriction.compOfCompanionConjointIso HF H F KG K G n).hom` with
+the iterated restriction cell recovers the composite restriction cell. -/
 @[simp]
 theorem Restriction.compOfCompanionConjointIso_hom_vcomp {a' a c b' b d : D} {h : a' ⟶ a}
     {f : a ⟶ c} {k : b' ⟶ b} {g : b ⟶ d} (HF : Companion (h ≫ f)) (H : Companion h)
@@ -478,8 +500,8 @@ theorem Restriction.compOfCompanionConjointIso_hom_vcomp {a' a c b' b d : D} {h 
   exact (PseudoDoubleCategory.vcomp_assoc _ _ _ (f₁₂ := 𝟙 a') (g₁₂ := 𝟙 b')
     (f₂₃ := h ≫ f) (g₂₃ := k ≫ g)).trans h23
 
-/-- Vertically composing `(Restriction.compOfCompanionConjointIso HF H F KG K G n).inv` with the
-composite restriction cell recovers the iterated restriction cell. -/
+/-- Vertically composing {lean}`(Restriction.compOfCompanionConjointIso HF H F KG K G n).inv` with
+the composite restriction cell recovers the iterated restriction cell. -/
 @[simp]
 theorem Restriction.compOfCompanionConjointIso_inv_vcomp {a' a c b' b d : D} {h : a' ⟶ a}
     {f : a ⟶ c} {k : b' ⟶ b} {g : b ⟶ d} (HF : Companion (h ≫ f)) (H : Companion h)
@@ -497,8 +519,8 @@ theorem Restriction.compOfCompanionConjointIso_inv_vcomp {a' a c b' b d : D} {h 
   rw [Iso.toGlobularIso_hom]
   exact (Restriction.compOfCompanionConjointIso_hom_vcomp HF H F KG K G n).symm
 
-/-- Explicit isomorphism in `LooseBicat D` comparing `(FH.loose ⊙ m) ⊙ GK.loose` with the
-iterated extension `(H.loose ⊙ ((F.loose ⊙ m) ⊙ G.loose)) ⊙ K.loose`. -/
+/-- Explicit isomorphism in {lean}`LooseBicat D` comparing {lean}`(FH.loose ⊙ m) ⊙ GK.loose` with
+the iterated extension {lean}`(H.loose ⊙ ((F.loose ⊙ m) ⊙ G.loose)) ⊙ K.loose`. -/
 def Extension.compOfConjointCompanionIso {a c e b d e' : D} {f : a ⟶ c} {h : c ⟶ e}
     {g : b ⟶ d} {k : d ⟶ e'} (FH : Conjoint (f ≫ h)) (H : Conjoint h) (F : Conjoint f)
     (GK : Companion (g ≫ k)) (K : Companion k) (G : Companion g) (m : Loose a b) :
@@ -550,7 +572,8 @@ theorem Extension.compOfConjointCompanionIso_hom_eq_unop {a c e b d e' : D}
     (Conjoint.tightOpEquivCompanion_symm_compIso_inv GK G K) m).symm
 
 /-- Vertically composing the composite extension cell with
-`Extension.compOfConjointCompanionIso.hom` recovers the iterated extension cell. -/
+{lean}`(Extension.compOfConjointCompanionIso FH H F GK K G m).hom` recovers the iterated extension
+cell. -/
 @[simp]
 theorem Extension.cell_vcomp_compOfConjointCompanionIso_hom {a c e b d e' : D} {f : a ⟶ c}
     {h : c ⟶ e} {g : b ⟶ d} {k : d ⟶ e'} (FH : Conjoint (f ≫ h)) (H : Conjoint h)
@@ -578,7 +601,7 @@ theorem Extension.cell_vcomp_compOfConjointCompanionIso_hom {a c e b d e' : D} {
   exact h1
 
 /-- Vertically composing the iterated extension cell with
-`(Extension.compOfConjointCompanionIso FH H F GK K G m).inv` recovers the composite extension
+{lean}`(Extension.compOfConjointCompanionIso FH H F GK K G m).inv` recovers the composite extension
 cell. -/
 @[simp]
 theorem Extension.cell_vcomp_compOfConjointCompanionIso_inv {a c e b d e' : D} {f : a ⟶ c}
@@ -608,8 +631,8 @@ variable {D : Type u} [Category.{v} D] [PseudoDoubleCategory.{u, v, w, x} D] [Is
 
 section TightComp
 
-/-- Canonical globular isomorphism comparing `restrict (h ≫ f) n (k ≫ g)` with the iterated
-restriction `restrict h (restrict f n g) k`. -/
+/-- Canonical globular isomorphism comparing {lean}`restrict (h ≫ f) n (k ≫ g)` with the iterated
+restriction {lean}`restrict h (restrict f n g) k`. -/
 noncomputable def restrictCompIso {a' a c b' b d : D} (h : a' ⟶ a) (f : a ⟶ c) (n : Loose c d)
     (k : b' ⟶ b) (g : b ⟶ d) :
     GlobularIso (restrict (h ≫ f) n (k ≫ g)) (restrict h (restrict f n g) k) :=
@@ -644,7 +667,7 @@ theorem restrictCompIso_inv_vcomp {a' a c b' b d : D} (h : a' ⟶ a) (f : a ⟶ 
       Restriction h (restrict f n g) k)
     (Restriction.ofIsCartesianCell (restrictCell (h ≫ f) n (k ≫ g))) rfl rfl
 
-/-- Naturality of `restrictCompIso` with respect to globular cells. -/
+/-- Naturality of {name}`restrictCompIso` with respect to globular cells. -/
 theorem restrictCompIso_naturality {a' a c b' b d : D} (h : a' ⟶ a) (f : a ⟶ c)
     (k : b' ⟶ b) (g : b ⟶ d) {n n' : Loose c d} (α : Globular n n') :
     Globular.comp (restrictMap (h ≫ f) (k ≫ g) α) (restrictCompIso h f n' k g).hom =
@@ -672,8 +695,8 @@ theorem restrictCompIso_naturality {a' a c b' b d : D} (h : a' ⟶ a) (f : a ⟶
       (f₁₂ := h ≫ f) (g₁₂ := k ≫ g),
     restrictCompIso_hom_vcomp]
 
-/-- Explicit expression for `restrictCompIso` in `LooseBicat D` via `Companion.compIso` and
-`Conjoint.compIso`. -/
+/-- Explicit expression for {name}`restrictCompIso` in {lean}`LooseBicat D` via
+{name}`Companion.compIso` and {name}`Conjoint.compIso`. -/
 theorem restrictCompIso_toIso_eq {a' a c b' b d : D} (h : a' ⟶ a) (f : a ⟶ c) (n : Loose c d)
     (k : b' ⟶ b) (g : b ⟶ d) :
     (restrictCompIso h f n k g).toIso =
@@ -690,8 +713,8 @@ theorem restrictCompIso_toIso_eq {a' a c b' b d : D} (h : a' ⟶ a) (f : a ⟶ c
     (Companion.choose h) (Companion.choose f) (Conjoint.choose (k ≫ g)) (Conjoint.choose k)
     (Conjoint.choose g) n).symm
 
-/-- Canonical globular isomorphism comparing `extend (f ≫ h) m (g ≫ k)` with the iterated
-extension `extend h (extend f m g) k`. -/
+/-- Canonical globular isomorphism comparing {lean}`extend (f ≫ h) m (g ≫ k)` with the iterated
+extension {lean}`extend h (extend f m g) k`. -/
 noncomputable def extendCompIso {a c e b d e' : D} (f : a ⟶ c) (h : c ⟶ e) (m : Loose a b)
     (g : b ⟶ d) (k : d ⟶ e') :
     GlobularIso (extend (f ≫ h) m (g ≫ k)) (extend h (extend f m g) k) :=
@@ -725,7 +748,7 @@ theorem extendCell_vcomp_extendCompIso_inv {a c e b d e' : D} (f : a ⟶ c) (h :
       Extension h (extend f m g) k)
     (Extension.ofIsOpcartesianCell (extendCell (f ≫ h) m (g ≫ k))) rfl rfl
 
-/-- Naturality of `extendCompIso` with respect to globular cells. -/
+/-- Naturality of {name}`extendCompIso` with respect to globular cells. -/
 theorem extendCompIso_naturality {a c e b d e' : D} (f : a ⟶ c) (h : c ⟶ e)
     (g : b ⟶ d) (k : d ⟶ e') {m m' : Loose a b} (α : Globular m m') :
     Globular.comp (extendMap (f ≫ h) (g ≫ k) α) (extendCompIso f h m' g k).hom =
@@ -750,8 +773,8 @@ theorem extendCompIso_naturality {a c e b d e' : D} (f : a ⟶ c) (h : c ⟶ e)
     PseudoDoubleCategory.vcomp_assoc α (extendCell f m' g) (extendCell h (extend f m' g) k)
       (f₁₂ := f) (g₁₂ := g)]
 
-/-- Explicit expression for `extendCompIso` in `LooseBicat D` via `Conjoint.compIso` and
-`Companion.compIso`. -/
+/-- Explicit expression for {name}`extendCompIso` in {lean}`LooseBicat D` via
+{name}`Conjoint.compIso` and {name}`Companion.compIso`. -/
 theorem extendCompIso_toIso_eq {a c e b d e' : D} (f : a ⟶ c) (h : c ⟶ e) (m : Loose a b)
     (g : b ⟶ d) (k : d ⟶ e') :
     (extendCompIso f h m g k).toIso =

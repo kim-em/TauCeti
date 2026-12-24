@@ -6,38 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Iso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Companions and conjoints in pseudo double categories
 
-A *companion* of a tight arrow `f : a ⟶ b` in a pseudo double category `D` is a loose arrow
-`f_! : Loose a b` equipped with cells `unit : Cell (looseId a) f_! (𝟙 a) f` and
-`counit : Cell f_! (looseId b) f (𝟙 b)` satisfying the tight and loose zigzag identities:
-`vcomp unit counit = unitCell f` and `hcomp unit counit` matches `cellId f_!` via the unitors.
-Dually, a *conjoint* of `f` is a loose arrow `f^* : Loose b a` with cells
-`unit : Cell (looseId a) f^* f (𝟙 a)` and `counit : Cell f^* (looseId b) (𝟙 b) f` satisfying
-the corresponding tight and loose zigzag identities.
+A _companion_ of a tight arrow $`f : a \longrightarrow b` in a pseudo double category $`D` is a
+loose arrow $`f_! : \operatorname{Loose}(a, b)` equipped with cells
+$`\operatorname{unit} : \operatorname{Cell}(\operatorname{looseId}(a), f_!, \mathbb{1}_a, f)` and
+$`\operatorname{counit} : \operatorname{Cell}(f_!, \operatorname{looseId}(b), f, \mathbb{1}_b)`
+satisfying the tight and loose zigzag identities:
+$`\operatorname{vcomp}(\operatorname{unit}, \operatorname{counit}) = \operatorname{unitCell}(f)` and
+$`\operatorname{hcomp}(\operatorname{unit}, \operatorname{counit})` matches
+$`\operatorname{cellId}(f_!)` via the unitors. Dually, a _conjoint_ of $`f` is a loose arrow
+$`f^* : \operatorname{Loose}(b, a)` with cells
+$`\operatorname{unit} : \operatorname{Cell}(\operatorname{looseId}(a), f^*, f, \mathbb{1}_a)` and
+$`\operatorname{counit} : \operatorname{Cell}(f^*, \operatorname{looseId}(b), \mathbb{1}_b, f)`
+satisfying the corresponding tight and loose zigzag identities.
 
 ## Main declarations
 
-* `TauCeti.Companion` and `TauCeti.Conjoint`: companion and conjoint structures for a tight
-  arrow `f : a ⟶ b`.
-* `TauCeti.HasCompanions` and `TauCeti.HasConjoints`: typeclasses asserting that every tight
-  arrow has a companion (resp. conjoint).
-* `TauCeti.Companion.id`, `TauCeti.Companion.cast`, and their `Conjoint` counterparts: identity
-  companions/conjoints and frame transport.
-* `TauCeti.Companion.uniqueUpToIso` and `TauCeti.Conjoint.uniqueUpToIso`: any two companions
-  (resp. conjoints) of `f` are canonically isomorphic via a unique globular isomorphism commuting
-  with units and counits.
+* {forward}`TauCeti.Companion` and {forward}`TauCeti.Conjoint`: companion and conjoint structures
+  for a tight arrow $`f : a \longrightarrow b`.
+* {forward}`TauCeti.HasCompanions` and {forward}`TauCeti.HasConjoints`: typeclasses asserting that
+  every tight arrow has a companion (resp. conjoint).
+* {forward}`TauCeti.Companion.id`, {forward}`TauCeti.Companion.cast`, and their
+  {forward (full := TauCeti.Conjoint)}`Conjoint` counterparts: identity companions/conjoints and
+  frame transport.
+* {forward}`TauCeti.Companion.uniqueUpToIso` and {forward}`TauCeti.Conjoint.uniqueUpToIso`: any two
+  companions (resp. conjoints) of $`f` are canonically isomorphic via a unique globular isomorphism
+  commuting with units and counits.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Theorem 4.1(iii) and equations (4.2)–(4.4). For Proposition 4.16, see
-  `Companion/Pseudofunctor.lean`.
-* M. Grandis and R. Paré, *Adjoints for double categories*, Cahiers de Topologie et Géométrie
-  Différentielle Catégoriques **45** (2004), no. 3, 193–240, §1.2.
+  {module -checked}`TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Pseudofunctor`.
+* M. Grandis and R. Paré, _Adjoints for double categories_, Cahiers de Topologie et Géométrie
+  Différentielle Catégoriques *45* (2004), no. 3, 193–240, §1.2.
 -/
 
 public section
@@ -53,19 +62,23 @@ section Struct
 
 variable {D : Type u} [Category.{v} D] [PseudoDoubleCategoryStruct.{u, v, w, x} D]
 
-/-- A companion of a tight arrow `f : a ⟶ b`: a loose arrow `loose : Loose a b` together with
-binding cells `counit` and `unit` satisfying the vertical and horizontal zigzag identities. -/
+/-- A companion of a tight arrow $`f : a \longrightarrow b`: a loose arrow
+{name (full := TauCeti.Companion.loose)}`loose` of type {lean}`Loose a b` together with binding
+cells $`\operatorname{counit}` and $`\operatorname{unit}` satisfying the vertical and horizontal
+zigzag identities. -/
 structure Companion {a b : D} (f : a ⟶ b) where
-  /-- The companion loose arrow `f_!`. -/
+  /-- The companion loose arrow $`f_!`. -/
   loose : Loose a b
-  /-- The counit cell with frames `(f, 𝟙 b)`. -/
+  /-- The counit cell with frames {lean}`(f, 𝟙 b)`. -/
   counit : Cell loose (looseId b) f (𝟙 b)
-  /-- The unit cell with frames `(𝟙 a, f)`. -/
+  /-- The unit cell with frames {lean}`(𝟙 a, f)`. -/
   unit : Cell (looseId a) loose (𝟙 a) f
-  /-- Vertical composition of `unit` and `counit` is `unitCell f`. -/
+  /-- Vertical composition of $`\operatorname{unit}` and $`\operatorname{counit}` is
+  {lean}`unitCell f`. -/
   unit_vcomp_counit :
     vcomp unit counit (Category.id_comp f) (Category.comp_id f) = unitCell f
-  /-- Horizontal composition of `unit` and `counit` is `cellId loose` up to unitors. -/
+  /-- Horizontal composition of $`\operatorname{unit}` and $`\operatorname{counit}` is
+  $`\operatorname{cellId}(\operatorname{loose})` up to unitors. -/
   leftUnitorInv_vcomp_hcomp_unit_counit_vcomp_rightUnitor :
     vcomp (vcomp (leftUnitorInv loose) (hcomp unit counit)
         (Category.id_comp _) (Category.id_comp _))
@@ -74,19 +87,23 @@ structure Companion {a b : D} (f : a ⟶ b) where
 attribute [simp] Companion.unit_vcomp_counit
   Companion.leftUnitorInv_vcomp_hcomp_unit_counit_vcomp_rightUnitor
 
-/-- A conjoint of a tight arrow `f : a ⟶ b`: a loose arrow `loose : Loose b a` together with
-binding cells `counit` and `unit` satisfying the vertical and horizontal zigzag identities. -/
+/-- A conjoint of a tight arrow $`f : a \longrightarrow b`: a loose arrow
+{name (full := TauCeti.Conjoint.loose)}`loose` of type {lean}`Loose b a` together with binding cells
+$`\operatorname{counit}` and $`\operatorname{unit}` satisfying the vertical and horizontal zigzag
+identities. -/
 structure Conjoint {a b : D} (f : a ⟶ b) where
-  /-- The conjoint loose arrow `f^*`. -/
+  /-- The conjoint loose arrow $`f^*`. -/
   loose : Loose b a
-  /-- The counit cell with frames `(𝟙 b, f)`. -/
+  /-- The counit cell with frames {lean}`(𝟙 b, f)`. -/
   counit : Cell loose (looseId b) (𝟙 b) f
-  /-- The unit cell with frames `(f, 𝟙 a)`. -/
+  /-- The unit cell with frames {lean}`(f, 𝟙 a)`. -/
   unit : Cell (looseId a) loose f (𝟙 a)
-  /-- Vertical composition of `unit` and `counit` is `unitCell f`. -/
+  /-- Vertical composition of $`\operatorname{unit}` and $`\operatorname{counit}` is
+  {lean}`unitCell f`. -/
   unit_vcomp_counit :
     vcomp unit counit (Category.comp_id f) (Category.id_comp f) = unitCell f
-  /-- Horizontal composition of `counit` and `unit` is `cellId loose` up to unitors. -/
+  /-- Horizontal composition of $`\operatorname{counit}` and $`\operatorname{unit}` is
+  $`\operatorname{cellId}(\operatorname{loose})` up to unitors. -/
   rightUnitorInv_vcomp_hcomp_counit_unit_vcomp_leftUnitor :
     vcomp (vcomp (rightUnitorInv loose) (hcomp counit unit)
         (Category.id_comp _) (Category.id_comp _))
@@ -95,13 +112,13 @@ structure Conjoint {a b : D} (f : a ⟶ b) where
 attribute [simp] Conjoint.unit_vcomp_counit
   Conjoint.rightUnitorInv_vcomp_hcomp_counit_unit_vcomp_leftUnitor
 
-/-- Typeclass asserting that every tight arrow in `D` has a companion. -/
+/-- Typeclass asserting that every tight arrow in {lean}`D` has a companion. -/
 class HasCompanions (D : Type u) [Category.{v} D] [PseudoDoubleCategoryStruct.{u, v, w, x} D] :
     Prop where
   /-- Every tight arrow admits a companion. -/
   nonempty_companion : ∀ {a b : D} (f : a ⟶ b), Nonempty (Companion f)
 
-/-- Typeclass asserting that every tight arrow in `D` has a conjoint. -/
+/-- Typeclass asserting that every tight arrow in {lean}`D` has a conjoint. -/
 class HasConjoints (D : Type u) [Category.{v} D] [PseudoDoubleCategoryStruct.{u, v, w, x} D] :
     Prop where
   /-- Every tight arrow admits a conjoint. -/
@@ -141,7 +158,8 @@ theorem cast_cast {a b : D} {f g k : a ⟶ b} (F : Companion f) (h₁ : f = g) (
 
 end Companion
 
-/-- A chosen companion of a tight arrow `f`, available whenever `HasCompanions D` holds. -/
+/-- A chosen companion of a tight arrow {lean}`f`, available whenever {lean}`HasCompanions D` holds.
+-/
 noncomputable def Companion.choose [HasCompanions D] {a b : D} (f : a ⟶ b) : Companion f :=
   (HasCompanions.nonempty_companion f).some
 
@@ -179,7 +197,8 @@ theorem cast_cast {a b : D} {f g k : a ⟶ b} (G : Conjoint f) (h₁ : f = g) (h
 
 end Conjoint
 
-/-- A chosen conjoint of a tight arrow `f`, available whenever `HasConjoints D` holds. -/
+/-- A chosen conjoint of a tight arrow {lean}`f`, available whenever {lean}`HasConjoints D` holds.
+-/
 noncomputable def Conjoint.choose [HasConjoints D] {a b : D} (f : a ⟶ b) : Conjoint f :=
   (HasConjoints.nonempty_conjoint f).some
 
@@ -203,9 +222,9 @@ theorem unit_vcomp_counit_assoc {a b c d : D} {f : a ⟶ b} (F : Companion f)
   rw [← PseudoDoubleCategory.vcomp_assoc F.unit F.counit α (Category.id_comp f)
     (Category.comp_id f) hf₁ hg₁ hf₁ hg₂ hf₂ hg₂, F.unit_vcomp_counit]
 
-/-- If `α : Cell F₁.loose F₂.loose u v` between companions commutes with counits over a
-commutative square `hsq : f ≫ v = u ≫ g`, then pasting `α` between `F₁.unit` and `F₂.counit`
-equals `unitCell (u ≫ g)`. -/
+/-- If {lean}`α : Cell F₁.loose F₂.loose u v` between companions commutes with counits over a
+commutative square {lean}`hsq : f ≫ v = u ≫ g`, then pasting {lean}`α` between {lean}`F₁.unit` and
+{lean}`F₂.counit` equals {lean}`unitCell (u ≫ g)`. -/
 theorem unit_vcomp_vcomp_counit_of_counit
     {a b c d : D} {f : a ⟶ c} {g : b ⟶ d} {u : a ⟶ b} {v : c ⟶ d}
     (F₁ : Companion f) (F₂ : Companion g) (hsq : f ≫ v = u ≫ g)
@@ -229,7 +248,7 @@ theorem unit_vcomp_rightUnitorInv_vcomp_hcomp_counit {a b : D} {f : a ⟶ b}
     ← PseudoDoubleCategory.rightUnitorInv_naturality,
     ← vcomp_vcomp_globular, F.unit_vcomp_counit]
 
-/-- Rearranged horizontal zigzag law expressing `hcomp F.unit F.counit` via unitors. -/
+/-- Rearranged horizontal zigzag law expressing {lean}`hcomp F.unit F.counit` via unitors. -/
 theorem hcomp_unit_counit {a b : D} {f : a ⟶ b} (F : Companion f) :
     hcomp F.unit F.counit =
       vcomp (leftUnitor F.loose) (rightUnitorInv F.loose)
@@ -245,7 +264,7 @@ theorem hcomp_unit_counit {a b : D} {f : a ⟶ b} (F : Companion f) :
     leftUnitorIso_hom] at h
   exact h
 
-/-- The loose identity `looseId a` is a companion of the tight identity `𝟙 a`. -/
+/-- The loose identity {lean}`looseId a` is a companion of the tight identity {lean}`𝟙 a`. -/
 -- Body exposed so consumers can compute `unit`/`counit` types from `(Companion.id a).loose`.
 @[expose] def id (a : D) : Companion (𝟙 a) where
   loose := looseId a
@@ -386,14 +405,14 @@ theorem uniqueUpToIso_hom_vcomp_counit {a b : D} {f : a ⟶ b} (F₁ F₂ : Comp
       F₁.counit :=
   uniqueUpToIsoHom_vcomp_counit F₁ F₂
 
-/-- Any globular cell commuting with companion units equals `(F₁.uniqueUpToIso F₂).hom`. -/
+/-- Any globular cell commuting with companion units equals {lean}`(F₁.uniqueUpToIso F₂).hom`. -/
 theorem eq_uniqueUpToIso_hom_of_unit {a b : D} {f : a ⟶ b} (F₁ F₂ : Companion f)
     (α : Globular F₁.loose F₂.loose)
     (h : vcomp F₁.unit α (Category.comp_id _) (Category.comp_id _) = F₂.unit) :
     α = (F₁.uniqueUpToIso F₂).hom :=
   eq_uniqueUpToIsoHom_of_unit F₁ F₂ α h
 
-/-- Any globular cell commuting with companion counits equals `(F₁.uniqueUpToIso F₂).hom`. -/
+/-- Any globular cell commuting with companion counits equals {lean}`(F₁.uniqueUpToIso F₂).hom`. -/
 theorem eq_uniqueUpToIso_hom_of_counit {a b : D} {f : a ⟶ b} (F₁ F₂ : Companion f)
     (α : Globular F₁.loose F₂.loose)
     (h : vcomp α F₂.counit (Category.id_comp _) (Category.id_comp _) = F₁.counit) :
@@ -458,14 +477,14 @@ theorem uniqueUpToIso_cast {a b : D} {f g : a ⟶ b} (F₁ F₂ : Companion f) (
   subst h
   rw [uniqueUpToIso_cast_self_left, uniqueUpToIso_cast_self_right]
 
-/-- Moving a `cast` from the second argument of `uniqueUpToIso` to the first. -/
+/-- Moving a {name}`cast` from the second argument of {name}`uniqueUpToIso` to the first. -/
 theorem uniqueUpToIso_cast_right {a b : D} {f g : a ⟶ b} (h : f = g)
     (F₁ : Companion f) (F₂ : Companion g) :
     F₁.uniqueUpToIso (F₂.cast h.symm) = (F₁.cast h).uniqueUpToIso F₂ := by
   subst h
   rw [uniqueUpToIso_cast_self_right, uniqueUpToIso_cast_self_left]
 
-/-- Transitivity of `uniqueUpToIso` absorbs an intervening `cast`. -/
+/-- Transitivity of {name}`uniqueUpToIso` absorbs an intervening {name}`cast`. -/
 @[simp]
 theorem uniqueUpToIso_trans_cast_right {a b : D} {f g : a ⟶ b} (h : f = g)
     (F₁ F₂ : Companion f) (F₃ : Companion g) :
@@ -533,8 +552,8 @@ theorem ext_of_counit {a b : D} {f : a ⟶ b} {F₁ F₂ : Companion f}
   dsimp [F₁', F₂'] at h2
   subst h2; rfl
 
-/-- The canonical isomorphism from the loose arrow of a companion of `𝟙 a`
-to `looseId a`, induced by `uniqueUpToIso`. -/
+/-- The canonical isomorphism from the loose arrow of a companion of {lean}`𝟙 a`
+to {lean}`looseId a`, induced by {name}`uniqueUpToIso`. -/
 def idIso {a : D} (F : Companion (𝟙 a)) : Iso (C := LooseHom a a) F.loose (looseId a) :=
   (F.uniqueUpToIso (Companion.id a)).toIso
 
@@ -550,7 +569,8 @@ theorem idIso_inv {a : D} (F : Companion (𝟙 a)) :
   unfold idIso
   exact GlobularIso.toIso_inv (F.uniqueUpToIso (Companion.id a))
 
-/-- Vertically composing `(idIso F).inv` with `F.counit` yields `cellId (looseId a)`. -/
+/-- Vertically composing {lean}`(idIso F).inv` with {lean}`F.counit` yields
+{lean}`cellId (looseId a)`. -/
 theorem idIso_inv_vcomp_counit {a : D} (F : Companion (𝟙 a)) :
     vcomp (idIso F).inv F.counit (Category.id_comp (𝟙 a)) (Category.id_comp (𝟙 a)) =
       cellId (looseId a) := by
@@ -573,9 +593,9 @@ theorem unit_vcomp_counit_assoc {a b c d : D} {f : a ⟶ b} (G : Conjoint f)
   rw [← PseudoDoubleCategory.vcomp_assoc G.unit G.counit α (Category.comp_id f)
     (Category.id_comp f) hf₁ hg₁ hf₂ hg₁ hf₂ hg₂, G.unit_vcomp_counit]
 
-/-- If `α : Cell F₁.loose F₂.loose v u` between conjoints commutes with counits over a
-commutative square `hsq : f ≫ v = u ≫ g`, then pasting `α` between `F₁.unit` and `F₂.counit`
-equals `unitCell (u ≫ g)`. -/
+/-- If {lean}`α : Cell F₁.loose F₂.loose v u` between conjoints commutes with counits over a
+commutative square {lean}`hsq : f ≫ v = u ≫ g`, then pasting {lean}`α` between {lean}`F₁.unit` and
+{lean}`F₂.counit` equals {lean}`unitCell (u ≫ g)`. -/
 theorem unit_vcomp_vcomp_counit_of_counit
     {a b c d : D} {f : a ⟶ c} {g : b ⟶ d} {u : a ⟶ b} {v : c ⟶ d}
     (F₁ : Conjoint f) (F₂ : Conjoint g) (hsq : f ≫ v = u ≫ g)
@@ -599,7 +619,7 @@ theorem unit_vcomp_leftUnitorInv_vcomp_hcomp_counit {a b : D} {f : a ⟶ b}
     ← PseudoDoubleCategory.leftUnitorInv_naturality,
     ← vcomp_vcomp_globular, F.unit_vcomp_counit]
 
-/-- Rearranged horizontal zigzag law expressing `hcomp G.counit G.unit` via unitors. -/
+/-- Rearranged horizontal zigzag law expressing {lean}`hcomp G.counit G.unit` via unitors. -/
 theorem hcomp_counit_unit {a b : D} {f : a ⟶ b} (G : Conjoint f) :
     hcomp G.counit G.unit =
       vcomp (rightUnitor G.loose) (leftUnitorInv G.loose)
@@ -615,7 +635,7 @@ theorem hcomp_counit_unit {a b : D} {f : a ⟶ b} (G : Conjoint f) :
     rightUnitorIso_hom] at h
   exact h
 
-/-- The loose identity `looseId a` is a conjoint of the tight identity `𝟙 a`. -/
+/-- The loose identity {lean}`looseId a` is a conjoint of the tight identity {lean}`𝟙 a`. -/
 -- Body exposed so consumers can compute `unit`/`counit` types from `(Conjoint.id a).loose`.
 @[expose] def id (a : D) : Conjoint (𝟙 a) where
   loose := looseId a
@@ -756,14 +776,14 @@ theorem uniqueUpToIso_hom_vcomp_counit {a b : D} {f : a ⟶ b} (G₁ G₂ : Conj
       G₁.counit :=
   uniqueUpToIsoHom_vcomp_counit G₁ G₂
 
-/-- Any globular cell commuting with conjoint units equals `(G₁.uniqueUpToIso G₂).hom`. -/
+/-- Any globular cell commuting with conjoint units equals {lean}`(G₁.uniqueUpToIso G₂).hom`. -/
 theorem eq_uniqueUpToIso_hom_of_unit {a b : D} {f : a ⟶ b} (G₁ G₂ : Conjoint f)
     (α : Globular G₁.loose G₂.loose)
     (h : vcomp G₁.unit α (Category.comp_id _) (Category.comp_id _) = G₂.unit) :
     α = (G₁.uniqueUpToIso G₂).hom :=
   eq_uniqueUpToIsoHom_of_unit G₁ G₂ α h
 
-/-- Any globular cell commuting with conjoint counits equals `(G₁.uniqueUpToIso G₂).hom`. -/
+/-- Any globular cell commuting with conjoint counits equals {lean}`(G₁.uniqueUpToIso G₂).hom`. -/
 theorem eq_uniqueUpToIso_hom_of_counit {a b : D} {f : a ⟶ b} (G₁ G₂ : Conjoint f)
     (α : Globular G₁.loose G₂.loose)
     (h : vcomp α G₂.counit (Category.id_comp _) (Category.id_comp _) = G₁.counit) :
@@ -828,14 +848,14 @@ theorem uniqueUpToIso_cast {a b : D} {f g : a ⟶ b} (G₁ G₂ : Conjoint f) (h
   subst h
   rw [uniqueUpToIso_cast_self_left, uniqueUpToIso_cast_self_right]
 
-/-- Moving a `cast` from the second argument of `uniqueUpToIso` to the first. -/
+/-- Moving a {name}`cast` from the second argument of {name}`uniqueUpToIso` to the first. -/
 theorem uniqueUpToIso_cast_right {a b : D} {f g : a ⟶ b} (h : f = g)
     (G₁ : Conjoint f) (G₂ : Conjoint g) :
     G₁.uniqueUpToIso (G₂.cast h.symm) = (G₁.cast h).uniqueUpToIso G₂ := by
   subst h
   rw [uniqueUpToIso_cast_self_right, uniqueUpToIso_cast_self_left]
 
-/-- Transitivity of `uniqueUpToIso` absorbs an intervening `cast`. -/
+/-- Transitivity of {name}`uniqueUpToIso` absorbs an intervening {name}`cast`. -/
 @[simp]
 theorem uniqueUpToIso_trans_cast_right {a b : D} {f g : a ⟶ b} (h : f = g)
     (G₁ G₂ : Conjoint f) (G₃ : Conjoint g) :
@@ -903,8 +923,8 @@ theorem ext_of_counit {a b : D} {f : a ⟶ b} {G₁ G₂ : Conjoint f}
   dsimp [G₁', G₂'] at h2
   subst h2; rfl
 
-/-- The canonical isomorphism from the loose arrow of a conjoint of `𝟙 a`
-to `looseId a`, induced by `uniqueUpToIso`. -/
+/-- The canonical isomorphism from the loose arrow of a conjoint of {lean}`𝟙 a`
+to {lean}`looseId a`, induced by {name}`uniqueUpToIso`. -/
 def idIso {a : D} (F : Conjoint (𝟙 a)) : Iso (C := LooseHom a a) F.loose (looseId a) :=
   (F.uniqueUpToIso (Conjoint.id a)).toIso
 
@@ -920,7 +940,8 @@ theorem idIso_inv {a : D} (F : Conjoint (𝟙 a)) :
   unfold idIso
   exact GlobularIso.toIso_inv (F.uniqueUpToIso (Conjoint.id a))
 
-/-- Vertically composing `(idIso F).inv` with `F.counit` yields `cellId (looseId a)`. -/
+/-- Vertically composing {lean}`(idIso F).inv` with {lean}`F.counit` yields
+{lean}`cellId (looseId a)`. -/
 theorem idIso_inv_vcomp_counit {a : D} (F : Conjoint (𝟙 a)) :
     vcomp (idIso F).inv F.counit (Category.id_comp (𝟙 a)) (Category.id_comp (𝟙 a)) =
       cellId (looseId a) := by

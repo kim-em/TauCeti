@@ -7,71 +7,90 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Adjunction.Mate
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality and isomorphism preservation for mates in bicategories
 
-For adjunctions `adj₁ : l₁ ⊣ r₁` and `adj₂ : l₂ ⊣ r₂` in a bicategory, `mateEquiv adj₁ adj₂`
-relates `2`-cells `g ≫ l₂ ⟶ l₁ ≫ h` and `r₁ ≫ g ⟶ h ≫ r₂`. This file records its naturality in the
-vertical `1`-morphisms `g` and `h`, its compatibility equations with the unit of `adj₁` and the
-counit of `adj₂` (the bicategorical counterparts of `CategoryTheory.unit_mateEquiv` and
-`CategoryTheory.mateEquiv_counit`), and the induced equivalence on `2`-isomorphisms when `l₁ ⊣ r₁`
-and `l₂ ⊣ r₂` come from adjoint equivalences `e₁` and `e₂`.
+For adjunctions $`\operatorname{adj}_1 : l_1 \dashv r_1` and
+$`\operatorname{adj}_2 : l_2 \dashv r_2` in a bicategory,
+{name (full := CategoryTheory.Bicategory.mateEquiv)}`mateEquiv` applied to adj₁ and adj₂ relates
+$`2`-cells $`g \gg l_2 \longrightarrow l_1 \gg h` and $`r_1 \gg g \longrightarrow h \gg r_2`. This
+file records its naturality in the vertical $`1`-morphisms $`g` and $`h`, its compatibility
+equations with the unit of $`\operatorname{adj}_1` and the counit of $`\operatorname{adj}_2` (the
+bicategorical counterparts of
+{name (scope := "Mathlib.CategoryTheory.Adjunction.Mates")}`CategoryTheory.unit_mateEquiv` and
+{name (scope := "Mathlib.CategoryTheory.Adjunction.Mates")}`CategoryTheory.mateEquiv_counit`), and
+the induced equivalence on $`2`-isomorphisms when $`l_1 \dashv r_1` and $`l_2 \dashv r_2` come from
+adjoint equivalences $`e_1` and $`e_2`.
 
-For identity adjunctions, mates preserve the underlying horizontal globular `2`-cell.
-`mateEquiv_adjunction_id` and `mateEquiv_symm_adjunction_id` give both directions with the
-unitors identifying the square boundaries. These are the bicategorical counterparts of
-`CategoryTheory.mateEquiv_adjunction_id` in `TauCeti.CategoryTheory.Adjunction.Mates`.
+For identity adjunctions, mates preserve the underlying horizontal globular $`2`-cell.
+{forward (full := CategoryTheory.Bicategory.mateEquiv_adjunction_id)}`mateEquiv_adjunction_id` and
+{forward (full := CategoryTheory.Bicategory.mateEquiv_symm_adjunction_id)}`mateEquiv_symm_adjunction_id`
+give both directions with the unitors identifying the square boundaries. These are the bicategorical
+counterparts of
+{name (scope := "TauCeti.CategoryTheory.Adjunction.Mates")}`CategoryTheory.mateEquiv_adjunction_id`
+in {module -checked}`TauCeti.CategoryTheory.Adjunction.Mates`.
 
-For general adjunctions a mate of an isomorphism need not be invertible, because `mateEquiv`
-whiskers by the unit of `adj₂` and the counit of `adj₁`. When `e₁ : a ≌ b` and `e₂ : c ≌ d` are
-adjoint equivalences, the inverse equivalences `e₁.symm` and `e₂.symm` supply the inverse
-adjunctions `e₁.symm.adj : e₁.inv ⊣ e₁.hom` and `e₂.symm.adj : e₂.inv ⊣ e₂.hom` acting by the
-inverse unit and inverse counit, giving `Equivalence.mateIsoEquiv`.
+For general adjunctions a mate of an isomorphism need not be invertible, because
+{name (full := CategoryTheory.Bicategory.mateEquiv)}`mateEquiv` whiskers by the unit of
+$`\operatorname{adj}_2` and the counit of $`\operatorname{adj}_1`. When $`e_1 : a \simeq b` and
+$`e_2 : c \simeq d` are adjoint equivalences, the inverse equivalences $`e_1^{-1}` and $`e_2^{-1}`
+supply the inverse adjunctions
+$`\operatorname{adj}(e_1^{-1}) : \operatorname{inv}(e_1) \dashv \operatorname{hom}(e_1)` and
+$`\operatorname{adj}(e_2^{-1}) : \operatorname{inv}(e_2) \dashv \operatorname{hom}(e_2)` acting by
+the inverse unit and inverse counit, giving
+{forward (full := CategoryTheory.Bicategory.Equivalence.mateIsoEquiv)}`Equivalence.mateIsoEquiv`.
 
 ## Main definitions and results
 
-* `CategoryTheory.Bicategory.mateEquiv_adjunction_id` and
-  `CategoryTheory.Bicategory.mateEquiv_symm_adjunction_id`: mates on horizontal globular cells;
-* `CategoryTheory.Bicategory.Adjunction.mateEquiv_whiskerRight_comp`,
-  `CategoryTheory.Bicategory.Adjunction.mateEquiv_comp_whiskerLeft`,
-  `CategoryTheory.Bicategory.Adjunction.mateEquiv_symm_whiskerLeft_comp`,
-  `CategoryTheory.Bicategory.Adjunction.mateEquiv_symm_comp_whiskerRight`,
-  `CategoryTheory.Bicategory.Adjunction.whiskerLeft_comp_mateEquiv_eq_iff`: naturality of
-  `mateEquiv` and its inverse with respect to `2`-morphisms between the vertical `1`-morphisms;
-* `CategoryTheory.Bicategory.Adjunction.conjugateEquiv_eq_iff_counit`: a `2`-cell is the conjugate
-  of another exactly when the two intertwine the specified counits;
-* `CategoryTheory.Bicategory.Adjunction.unit_mateEquiv`,
-  `CategoryTheory.Bicategory.Adjunction.unit_mateEquiv_symm`,
-  `CategoryTheory.Bicategory.Adjunction.mateEquiv_counit`,
-  `CategoryTheory.Bicategory.Adjunction.mateEquiv_counit_symm`: the unit and counit pasting
-  identities characterizing `mateEquiv` and its inverse;
-* `CategoryTheory.Bicategory.Equivalence.mateIsoEquiv`: for adjoint equivalences `e₁ : a ≌ b` and
-  `e₂ : c ≌ d`, the bijection `(g ≫ e₂.hom ≅ e₁.hom ≫ h) ≃ (e₁.inv ≫ g ≅ h ≫ e₂.inv)`,
+* {forward}`CategoryTheory.Bicategory.mateEquiv_adjunction_id` and
+  {forward}`CategoryTheory.Bicategory.mateEquiv_symm_adjunction_id`: mates on horizontal globular
+  cells;
+* {forward}`CategoryTheory.Bicategory.Adjunction.mateEquiv_whiskerRight_comp`,
+  {forward}`CategoryTheory.Bicategory.Adjunction.mateEquiv_comp_whiskerLeft`,
+  {forward}`CategoryTheory.Bicategory.Adjunction.mateEquiv_symm_whiskerLeft_comp`,
+  {forward}`CategoryTheory.Bicategory.Adjunction.mateEquiv_symm_comp_whiskerRight`,
+  {forward}`CategoryTheory.Bicategory.Adjunction.whiskerLeft_comp_mateEquiv_eq_iff`: naturality of
+  {name (full := CategoryTheory.Bicategory.mateEquiv)}`mateEquiv` and its inverse with respect to
+  $`2`-morphisms between the vertical $`1`-morphisms;
+* {forward}`CategoryTheory.Bicategory.Adjunction.conjugateEquiv_eq_iff_counit`: a $`2`-cell is the
+  conjugate of another exactly when the two intertwine the specified counits;
+* {forward}`CategoryTheory.Bicategory.Adjunction.unit_mateEquiv`,
+  {forward}`CategoryTheory.Bicategory.Adjunction.unit_mateEquiv_symm`,
+  {forward}`CategoryTheory.Bicategory.Adjunction.mateEquiv_counit`,
+  {forward}`CategoryTheory.Bicategory.Adjunction.mateEquiv_counit_symm`: the unit and counit pasting
+  identities characterizing {name (full := CategoryTheory.Bicategory.mateEquiv)}`mateEquiv` and its
+  inverse;
+* {forward}`CategoryTheory.Bicategory.Equivalence.mateIsoEquiv`: for adjoint equivalences
+  $`e_1 : a \simeq b` and $`e_2 : c \simeq d`, the bijection
+  $`(g \gg \operatorname{hom}(e_2) \cong \operatorname{hom}(e_1) \gg h) \simeq (\operatorname{inv}(e_1) \gg g \cong h \gg \operatorname{inv}(e_2))`,
   together with its evaluation on identity equivalences
-  (`Equivalence.mateIsoEquiv_id_rightUnitor_trans_iso_trans_leftUnitor_symm`);
-* `CategoryTheory.Bicategory.leftAdjointSquare.vcomp_whiskerRight_left`,
-  `CategoryTheory.Bicategory.leftAdjointSquare.vcomp_whiskerRight_right`,
-  `CategoryTheory.Bicategory.rightAdjointSquare.vcomp_whiskerLeft_left`,
-  `CategoryTheory.Bicategory.rightAdjointSquare.vcomp_whiskerLeft_right`,
-  `CategoryTheory.Bicategory.leftAdjointSquare.hcomp_whiskerLeft_left`,
-  `CategoryTheory.Bicategory.leftAdjointSquare.hcomp_whiskerLeft_right`,
-  `CategoryTheory.Bicategory.rightAdjointSquare.hcomp_whiskerRight_left`,
-  `CategoryTheory.Bicategory.rightAdjointSquare.hcomp_whiskerRight_right`: boundary-whiskering
-  compatibility for vertical and horizontal square pastings;
-* `CategoryTheory.Bicategory.leftAdjointSquare.vcomp_assoc`,
-  `CategoryTheory.Bicategory.rightAdjointSquare.vcomp_assoc`,
-  `CategoryTheory.Bicategory.leftAdjointSquare.hcomp_assoc`,
-  `CategoryTheory.Bicategory.rightAdjointSquare.hcomp_assoc`: associativity of vertical and
+  ({forward (full := CategoryTheory.Bicategory.Equivalence.mateIsoEquiv_id_rightUnitor_trans_iso_trans_leftUnitor_symm)}`Equivalence.mateIsoEquiv_id_rightUnitor_trans_iso_trans_leftUnitor_symm`);
+* {forward}`CategoryTheory.Bicategory.leftAdjointSquare.vcomp_whiskerRight_left`,
+  {forward}`CategoryTheory.Bicategory.leftAdjointSquare.vcomp_whiskerRight_right`,
+  {forward}`CategoryTheory.Bicategory.rightAdjointSquare.vcomp_whiskerLeft_left`,
+  {forward}`CategoryTheory.Bicategory.rightAdjointSquare.vcomp_whiskerLeft_right`,
+  {forward}`CategoryTheory.Bicategory.leftAdjointSquare.hcomp_whiskerLeft_left`,
+  {forward}`CategoryTheory.Bicategory.leftAdjointSquare.hcomp_whiskerLeft_right`,
+  {forward}`CategoryTheory.Bicategory.rightAdjointSquare.hcomp_whiskerRight_left`,
+  {forward}`CategoryTheory.Bicategory.rightAdjointSquare.hcomp_whiskerRight_right`:
+  boundary-whiskering compatibility for vertical and horizontal square pastings;
+* {forward}`CategoryTheory.Bicategory.leftAdjointSquare.vcomp_assoc`,
+  {forward}`CategoryTheory.Bicategory.rightAdjointSquare.vcomp_assoc`,
+  {forward}`CategoryTheory.Bicategory.leftAdjointSquare.hcomp_assoc`,
+  {forward}`CategoryTheory.Bicategory.rightAdjointSquare.hcomp_assoc`: associativity of vertical and
   horizontal square pastings up to the ambient associators.
 
 ## References
 
-* Niles Johnson and Donald Yau, *2-Dimensional Categories*, Oxford University Press (2021),
+* Niles Johnson and Donald Yau, _2-Dimensional Categories_, Oxford University Press (2021),
   [arXiv:2002.06055](https://arxiv.org/abs/2002.06055): mates and adjoint equivalences in
   bicategories.
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Example 3.10: mates as a map of double categories.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Example 3.10: mates as a map of double categories.
 -/
 
 public section
@@ -116,9 +135,9 @@ theorem conjugateEquiv_eq_iff {a b : B} {l₁ l₂ : a ⟶ b} {r₁ r₂ : b ⟶
   simp
   simp only [← Category.assoc, cancel_mono, eq_comm]
 
-/-- Two 2-cells are conjugate exactly when they intertwine the specified counits. Thus the
-conjugate of `α : l₂ ⟶ l₁` is the unique `β : r₁ ⟶ r₂` with `β ▷ l₂ ≫ adj₂.counit` equal to
-`r₁ ◁ α ≫ adj₁.counit`. -/
+/-- Two 2-cells are conjugate exactly when they intertwine the specified counits. Thus the conjugate
+of $`\alpha : l_2 \longrightarrow l_1` is the unique $`\beta : r_1 \longrightarrow r_2` with
+{lean}`β ▷ l₂ ≫ adj₂.counit` equal to {lean}`r₁ ◁ α ≫ adj₁.counit`. -/
 theorem conjugateEquiv_eq_iff_counit {a b : B} {l₁ l₂ : a ⟶ b} {r₁ r₂ : b ⟶ a}
     (adj₁ : l₁ ⊣ r₁) (adj₂ : l₂ ⊣ r₂) (α : l₂ ⟶ l₁) (β : r₁ ⟶ r₂) :
     conjugateEquiv adj₁ adj₂ α = β ↔
@@ -153,8 +172,8 @@ section Naturality
 variable {a b c d : B} {l₁ : a ⟶ b} {r₁ : b ⟶ a} {l₂ : c ⟶ d} {r₂ : d ⟶ c}
   (adj₁ : l₁ ⊣ r₁) (adj₂ : l₂ ⊣ r₂)
 
-/-- `mateEquiv` commutes with pre-whiskering along a `2`-morphism `γ : g₁ ⟶ g₂` between the left
-vertical `1`-morphisms. -/
+/-- {name}`mateEquiv` commutes with pre-whiskering along a $`2`-morphism
+$`\gamma : g_1 \longrightarrow g_2` between the left vertical $`1`-morphisms. -/
 lemma mateEquiv_whiskerRight_comp {g₁ g₂ : a ⟶ c} {h : b ⟶ d}
     (γ : g₁ ⟶ g₂) (β : g₂ ≫ l₂ ⟶ l₁ ≫ h) :
     mateEquiv adj₁ adj₂ (γ ▷ l₂ ≫ β) = r₁ ◁ γ ≫ mateEquiv adj₁ adj₂ β := by
@@ -169,8 +188,8 @@ lemma mateEquiv_whiskerRight_comp {g₁ g₂ : a ⟶ c} {h : b ⟶ d}
     _ = _ := by
       bicategory
 
-/-- `mateEquiv` commutes with post-whiskering along a `2`-morphism `δ : h₁ ⟶ h₂` between the right
-vertical `1`-morphisms. -/
+/-- {name}`mateEquiv` commutes with post-whiskering along a $`2`-morphism
+$`\delta : h_1 \longrightarrow h_2` between the right vertical $`1`-morphisms. -/
 lemma mateEquiv_comp_whiskerLeft {g : a ⟶ c} {h₁ h₂ : b ⟶ d}
     (α : g ≫ l₂ ⟶ l₁ ≫ h₁) (δ : h₁ ⟶ h₂) :
     mateEquiv adj₁ adj₂ (α ≫ l₁ ◁ δ) = mateEquiv adj₁ adj₂ α ≫ δ ▷ r₂ := by
@@ -185,23 +204,23 @@ lemma mateEquiv_comp_whiskerLeft {g : a ⟶ c} {h₁ h₂ : b ⟶ d}
     _ = _ := by
       bicategory
 
-/-- `(mateEquiv adj₁ adj₂).symm` commutes with pre-whiskering along a `2`-morphism `γ : g₁ ⟶ g₂`
-between the left vertical `1`-morphisms. -/
+/-- {lean}`(mateEquiv adj₁ adj₂).symm` commutes with pre-whiskering along a $`2`-morphism
+$`\gamma : g_1 \longrightarrow g_2` between the left vertical $`1`-morphisms. -/
 lemma mateEquiv_symm_whiskerLeft_comp {g₁ g₂ : a ⟶ c} {h : b ⟶ d}
     (γ : g₁ ⟶ g₂) (β : r₁ ≫ g₂ ⟶ h ≫ r₂) :
     (mateEquiv adj₁ adj₂).symm (r₁ ◁ γ ≫ β) = γ ▷ l₂ ≫ (mateEquiv adj₁ adj₂).symm β := by
   rw [Equiv.symm_apply_eq, adj₁.mateEquiv_whiskerRight_comp adj₂, Equiv.apply_symm_apply]
 
-/-- `(mateEquiv adj₁ adj₂).symm` commutes with post-whiskering along a `2`-morphism `δ : h₁ ⟶ h₂`
-between the right vertical `1`-morphisms. -/
+/-- {lean}`(mateEquiv adj₁ adj₂).symm` commutes with post-whiskering along a $`2`-morphism
+$`\delta : h_1 \longrightarrow h_2` between the right vertical $`1`-morphisms. -/
 lemma mateEquiv_symm_comp_whiskerRight {g : a ⟶ c} {h₁ h₂ : b ⟶ d}
     (α : r₁ ≫ g ⟶ h₁ ≫ r₂) (δ : h₁ ⟶ h₂) :
     (mateEquiv adj₁ adj₂).symm (α ≫ δ ▷ r₂) = (mateEquiv adj₁ adj₂).symm α ≫ l₁ ◁ δ := by
   rw [Equiv.symm_apply_eq, adj₁.mateEquiv_comp_whiskerLeft adj₂, Equiv.apply_symm_apply]
 
-/-- Naturality of `mateEquiv` in both vertical `1`-morphisms: `2`-morphisms `γ : g₁ ⟶ g₂` and
-`δ : h₁ ⟶ h₂` intertwine two squares between the left adjoints if and only if they intertwine their
-mates between the right adjoints. -/
+/-- Naturality of {name}`mateEquiv` in both vertical $`1`-morphisms: $`2`-morphisms
+$`\gamma : g_1 \longrightarrow g_2` and $`\delta : h_1 \longrightarrow h_2` intertwine two squares
+between the left adjoints if and only if they intertwine their mates between the right adjoints. -/
 lemma whiskerLeft_comp_mateEquiv_eq_iff {g₁ g₂ : a ⟶ c} {h₁ h₂ : b ⟶ d}
     {α : g₁ ≫ l₂ ⟶ l₁ ≫ h₁} {β : g₂ ≫ l₂ ⟶ l₁ ≫ h₂} {γ : g₁ ⟶ g₂} {δ : h₁ ⟶ h₂} :
     r₁ ◁ γ ≫ mateEquiv adj₁ adj₂ β = mateEquiv adj₁ adj₂ α ≫ δ ▷ r₂ ↔
@@ -209,8 +228,9 @@ lemma whiskerLeft_comp_mateEquiv_eq_iff {g₁ g₂ : a ⟶ c} {h₁ h₂ : b ⟶
   rw [← adj₁.mateEquiv_whiskerRight_comp adj₂, ← adj₁.mateEquiv_comp_whiskerLeft adj₂,
     (mateEquiv adj₁ adj₂).apply_eq_iff_eq]
 
-/-- Whiskering the mate of `α : g ≫ l₂ ⟶ l₁ ≫ h` on the left by `l₁` and pasting with `adj₁.unit`
-recovers `α` whiskered on the right by `r₂` and pasted with `adj₂.unit`. -/
+/-- Whiskering the mate of $`\alpha : g \gg l_2 \longrightarrow l_1 \gg h` on the left by {lean}`l₁`
+and pasting with {lean}`adj₁.unit` recovers {lean}`α` whiskered on the right by {lean}`r₂` and
+pasted with {lean}`adj₂.unit`. -/
 lemma unit_mateEquiv {g : a ⟶ c} {h : b ⟶ d} (α : g ≫ l₂ ⟶ l₁ ≫ h) :
     adj₁.unit ▷ g ≫ (α_ l₁ r₁ g).hom ≫ l₁ ◁ mateEquiv adj₁ adj₂ α =
       (λ_ g).hom ≫ (ρ_ g).inv ≫ g ◁ adj₂.unit ≫ (α_ g l₂ r₂).inv ≫
@@ -220,17 +240,18 @@ lemma unit_mateEquiv {g : a ⟶ c} {h : b ⟶ d} (α : g ≫ l₂ ⟶ l₁ ≫ h
   rw [← cancel_epi (λ_ g).inv]
   simpa only [Iso.inv_hom_id_assoc, Category.assoc] using h
 
-/-- Pasting `β : r₁ ≫ g ⟶ h ≫ r₂` whiskered on the left by `l₁` with `adj₁.unit` recovers the
-inverse mate `(mateEquiv adj₁ adj₂).symm β` whiskered on the right by `r₂` and pasted with
-`adj₂.unit`. -/
+/-- Pasting $`\beta : r_1 \gg g \longrightarrow h \gg r_2` whiskered on the left by {lean}`l₁` with
+{lean}`adj₁.unit` recovers the inverse mate {lean}`(mateEquiv adj₁ adj₂).symm β` whiskered on the
+right by {lean}`r₂` and pasted with {lean}`adj₂.unit`. -/
 lemma unit_mateEquiv_symm {g : a ⟶ c} {h : b ⟶ d} (β : r₁ ≫ g ⟶ h ≫ r₂) :
     adj₁.unit ▷ g ≫ (α_ l₁ r₁ g).hom ≫ l₁ ◁ β =
       (λ_ g).hom ≫ (ρ_ g).inv ≫ g ◁ adj₂.unit ≫ (α_ g l₂ r₂).inv ≫
         (mateEquiv adj₁ adj₂).symm β ▷ r₂ ≫ (α_ l₁ h r₂).hom := by
   simpa only [Equiv.apply_symm_apply] using adj₁.unit_mateEquiv adj₂ ((mateEquiv adj₁ adj₂).symm β)
 
-/-- Whiskering the mate of `α : g ≫ l₂ ⟶ l₁ ≫ h` on the right by `l₂` and pasting with
-`adj₂.counit` recovers `α` whiskered on the left by `r₁` and pasted with `adj₁.counit`. -/
+/-- Whiskering the mate of $`\alpha : g \gg l_2 \longrightarrow l_1 \gg h` on the right by
+{lean}`l₂` and pasting with {lean}`adj₂.counit` recovers {lean}`α` whiskered on the left by
+{lean}`r₁` and pasted with {lean}`adj₁.counit`. -/
 lemma mateEquiv_counit {g : a ⟶ c} {h : b ⟶ d} (α : g ≫ l₂ ⟶ l₁ ≫ h) :
     mateEquiv adj₁ adj₂ α ▷ l₂ ≫ (α_ h r₂ l₂).hom ≫ h ◁ adj₂.counit =
       (α_ r₁ g l₂).hom ≫ r₁ ◁ α ≫ (α_ r₁ l₁ h).inv ≫ adj₁.counit ▷ h ≫
@@ -253,9 +274,9 @@ lemma mateEquiv_counit {g : a ⟶ c} {h : b ⟶ d} (α : g ≫ l₂ ⟶ l₁ ≫
       rw [adj₂.left_triangle]
       bicategory
 
-/-- Pasting `β : r₁ ≫ g ⟶ h ≫ r₂` whiskered on the right by `l₂` with `adj₂.counit` recovers the
-inverse mate `(mateEquiv adj₁ adj₂).symm β` whiskered on the left by `r₁` and pasted with
-`adj₁.counit`. -/
+/-- Pasting $`\beta : r_1 \gg g \longrightarrow h \gg r_2` whiskered on the right by {lean}`l₂` with
+{lean}`adj₂.counit` recovers the inverse mate {lean}`(mateEquiv adj₁ adj₂).symm β` whiskered on the
+left by {lean}`r₁` and pasted with {lean}`adj₁.counit`. -/
 lemma mateEquiv_counit_symm {g : a ⟶ c} {h : b ⟶ d} (β : r₁ ≫ g ⟶ h ≫ r₂) :
     β ▷ l₂ ≫ (α_ h r₂ l₂).hom ≫ h ◁ adj₂.counit =
       (α_ r₁ g l₂).hom ≫ r₁ ◁ (mateEquiv adj₁ adj₂).symm β ≫ (α_ r₁ l₁ h).inv ≫
@@ -323,9 +344,10 @@ private lemma mateEquiv_symm_adj_inv_comp_symm_hom (β : e₁.inv ≫ g ≅ h �
         (mateEquiv e₁.adj e₂.adj).symm β.hom = 𝟙 (e₁.hom ≫ h) :=
   mateEquiv_hom_comp_symm_adj_symm_inv e₁.symm e₂.symm β.symm
 
-/-- When the horizontal `1`-morphisms of a square are adjoint equivalences `e₁ : a ≌ b` and
-`e₂ : c ≌ d`, taking mates under `e₁.adj` and `e₂.adj` preserves and reflects `2`-isomorphisms,
-inducing a bijection `(g ≫ e₂.hom ≅ e₁.hom ≫ h) ≃ (e₁.inv ≫ g ≅ h ≫ e₂.inv)`. -/
+/-- When the horizontal $`1`-morphisms of a square are adjoint equivalences {lean}`e₁ : a ≌ b` and
+{lean}`e₂ : c ≌ d`, taking mates under {lean}`e₁.adj` and {lean}`e₂.adj` preserves and reflects
+$`2`-isomorphisms, inducing a bijection
+{lean}`(g ≫ e₂.hom ≅ e₁.hom ≫ h) ≃ (e₁.inv ≫ g ≅ h ≫ e₂.inv)`. -/
 def mateIsoEquiv : (g ≫ e₂.hom ≅ e₁.hom ≫ h) ≃ (e₁.inv ≫ g ≅ h ≫ e₂.inv) where
   toFun α :=
     { hom := mateEquiv e₁.adj e₂.adj α.hom
@@ -366,8 +388,8 @@ lemma mateIsoEquiv_leftUnitor_trans_rightUnitor_symm (e : a ≌ b) :
   ext
   simp
 
-/-- Taking mates of `ρ_ S ≪≫ σ ≪≫ (λ_ T).symm` along identity equivalences reverses the flanking
-unitors, giving `λ_ S ≪≫ σ ≪≫ (ρ_ T).symm`. -/
+/-- Taking mates of {lean}`ρ_ S ≪≫ σ ≪≫ (λ_ T).symm` along identity equivalences reverses the
+flanking unitors, giving {lean}`λ_ S ≪≫ σ ≪≫ (ρ_ T).symm`. -/
 @[simp]
 theorem mateIsoEquiv_id_rightUnitor_trans_iso_trans_leftUnitor_symm
     {a b : B} {S T : a ⟶ b} (σ : S ≅ T) :
@@ -378,7 +400,8 @@ theorem mateIsoEquiv_id_rightUnitor_trans_iso_trans_leftUnitor_symm
   -- `Equivalence.id` reduces to `𝟙` at default transparency.
   exact mateEquiv_adjunction_id σ.hom
 
-/-- Pasting `(e₁.mateIsoEquiv e₂ α).inv` with `α.hom` and `e₂.unit.hom` recovers `e₁.unit.hom`. -/
+/-- Pasting {lean}`(e₁.mateIsoEquiv e₂ α).inv` with {lean}`α.hom` and {lean}`e₂.unit.hom` recovers
+{lean}`e₁.unit.hom`. -/
 lemma unit_mateIsoEquiv_inv (α : g ≫ e₂.hom ≅ e₁.hom ≫ h) :
     g ◁ e₂.unit.hom ≫
         ((α_ g e₂.hom e₂.inv).inv ≫ α.hom ▷ e₂.inv ≫ (α_ e₁.hom h e₂.inv).hom ≫
@@ -402,8 +425,8 @@ lemma unit_mateIsoEquiv_inv (α : g ≫ e₂.hom ≅ e₁.hom ≫ h) :
       rw [Iso.hom_inv_id]
       bicategory
 
-/-- Pasting `(e₁.mateIsoEquiv e₂ α).inv` with `α.hom` and `e₁.counit.hom` recovers
-`e₂.counit.hom`. -/
+/-- Pasting {lean}`(e₁.mateIsoEquiv e₂ α).inv` with {lean}`α.hom` and {lean}`e₁.counit.hom` recovers
+{lean}`e₂.counit.hom`. -/
 lemma mateIsoEquiv_inv_counit (α : g ≫ e₂.hom ≅ e₁.hom ≫ h) :
     ((α_ h e₂.inv e₂.hom).inv ≫ (e₁.mateIsoEquiv e₂ α).inv ▷ e₂.hom ≫
         (α_ e₁.inv g e₂.hom).hom ≫ e₁.inv ◁ α.hom ≫ (α_ e₁.inv e₁.hom h).inv) ≫
@@ -441,8 +464,8 @@ variable {a b c d e f x y : B}
   {l₁ : a ⟶ b} {l₂ : c ⟶ d} {l₃ : e ⟶ f} {l₄ : x ⟶ y}
   {r₁ : b ⟶ a} {r₂ : d ⟶ c} {r₃ : f ⟶ e} {r₄ : y ⟶ x}
 
-/-- Changing the vertical (left and right) boundaries of the top cell in `leftAdjointSquare.vcomp`
-pulls out as whiskered boundary changes. -/
+/-- Changing the vertical (left and right) boundaries of the top cell in
+{name}`leftAdjointSquare.vcomp` pulls out as whiskered boundary changes. -/
 theorem leftAdjointSquare.vcomp_whiskerRight_left {g₁' : a ⟶ c} {h₁' : b ⟶ d}
     (σ : g₁' ⟶ g₁) (τ : h₁ ⟶ h₁') (α : g₁ ≫ l₂ ⟶ l₁ ≫ h₁) (β : g₂ ≫ l₃ ⟶ l₂ ≫ h₂) :
     leftAdjointSquare.vcomp (σ ▷ l₂ ≫ α ≫ l₁ ◁ τ) β =
@@ -457,7 +480,7 @@ theorem leftAdjointSquare.vcomp_whiskerRight_left {g₁' : a ⟶ c} {h₁' : b �
       bicategory
 
 /-- Changing the vertical (left and right) boundaries of the bottom cell in
-`leftAdjointSquare.vcomp` pulls out as whiskered boundary changes. -/
+{name}`leftAdjointSquare.vcomp` pulls out as whiskered boundary changes. -/
 theorem leftAdjointSquare.vcomp_whiskerRight_right {g₂' : c ⟶ e} {h₂' : d ⟶ f}
     (σ : g₂' ⟶ g₂) (τ : h₂ ⟶ h₂') (α : g₁ ≫ l₂ ⟶ l₁ ≫ h₁) (β : g₂ ≫ l₃ ⟶ l₂ ≫ h₂) :
     leftAdjointSquare.vcomp α (σ ▷ l₃ ≫ β ≫ l₂ ◁ τ) =
@@ -471,8 +494,8 @@ theorem leftAdjointSquare.vcomp_whiskerRight_right {g₂' : c ⟶ e} {h₂' : d 
       rw [whisker_exchange]
       bicategory
 
-/-- Changing the vertical (left and right) boundaries of the top cell in `rightAdjointSquare.vcomp`
-pulls out as whiskered boundary changes. -/
+/-- Changing the vertical (left and right) boundaries of the top cell in
+{name}`rightAdjointSquare.vcomp` pulls out as whiskered boundary changes. -/
 theorem rightAdjointSquare.vcomp_whiskerLeft_left {g₁' : a ⟶ c} {h₁' : b ⟶ d}
     (σ : g₁' ⟶ g₁) (τ : h₁ ⟶ h₁') (α : r₁ ≫ g₁ ⟶ h₁ ≫ r₂) (β : r₂ ≫ g₂ ⟶ h₂ ≫ r₃) :
     rightAdjointSquare.vcomp (r₁ ◁ σ ≫ α ≫ τ ▷ r₂) β =
@@ -487,7 +510,7 @@ theorem rightAdjointSquare.vcomp_whiskerLeft_left {g₁' : a ⟶ c} {h₁' : b �
       bicategory
 
 /-- Changing the vertical (left and right) boundaries of the bottom cell in
-`rightAdjointSquare.vcomp` pulls out as whiskered boundary changes. -/
+{name}`rightAdjointSquare.vcomp` pulls out as whiskered boundary changes. -/
 theorem rightAdjointSquare.vcomp_whiskerLeft_right {g₂' : c ⟶ e} {h₂' : d ⟶ f}
     (σ : g₂' ⟶ g₂) (τ : h₂ ⟶ h₂') (α : r₁ ≫ g₁ ⟶ h₁ ≫ r₂) (β : r₂ ≫ g₂ ⟶ h₂ ≫ r₃) :
     rightAdjointSquare.vcomp α (r₂ ◁ σ ≫ β ≫ τ ▷ r₃) =
@@ -531,7 +554,7 @@ variable {a b c d e f x y : B}
   {r₁ : b ⟶ a} {r₂ : e ⟶ d} {r₃ : c ⟶ b} {r₄ : f ⟶ e} {r₅ : x ⟶ c} {r₆ : y ⟶ f}
 
 /-- Changing the horizontal (top and bottom) boundaries of the left cell in
-`leftAdjointSquare.hcomp` pulls out as whiskered boundary changes. -/
+{name}`leftAdjointSquare.hcomp` pulls out as whiskered boundary changes. -/
 theorem leftAdjointSquare.hcomp_whiskerLeft_left {l₁' : a ⟶ b} {l₂' : d ⟶ e}
     (σ : l₂' ⟶ l₂) (τ : l₁ ⟶ l₁') (α : g ≫ l₂ ⟶ l₁ ≫ h) (β : h ≫ l₄ ⟶ l₃ ≫ k) :
     leftAdjointSquare.hcomp (g ◁ σ ≫ α ≫ τ ▷ h) β =
@@ -539,7 +562,7 @@ theorem leftAdjointSquare.hcomp_whiskerLeft_left {l₁' : a ⟶ b} {l₂' : d �
   rightAdjointSquare.vcomp_whiskerLeft_left σ τ α β
 
 /-- Changing the horizontal (top and bottom) boundaries of the right cell in
-`leftAdjointSquare.hcomp` pulls out as whiskered boundary changes. -/
+{name}`leftAdjointSquare.hcomp` pulls out as whiskered boundary changes. -/
 theorem leftAdjointSquare.hcomp_whiskerLeft_right {l₃' : b ⟶ c} {l₄' : e ⟶ f}
     (σ : l₄' ⟶ l₄) (τ : l₃ ⟶ l₃') (α : g ≫ l₂ ⟶ l₁ ≫ h) (β : h ≫ l₄ ⟶ l₃ ≫ k) :
     leftAdjointSquare.hcomp α (h ◁ σ ≫ β ≫ τ ▷ k) =
@@ -547,7 +570,7 @@ theorem leftAdjointSquare.hcomp_whiskerLeft_right {l₃' : b ⟶ c} {l₄' : e �
   rightAdjointSquare.vcomp_whiskerLeft_right σ τ α β
 
 /-- Changing the horizontal (top and bottom) boundaries of the left cell in
-`rightAdjointSquare.hcomp` pulls out as whiskered boundary changes. -/
+{name}`rightAdjointSquare.hcomp` pulls out as whiskered boundary changes. -/
 theorem rightAdjointSquare.hcomp_whiskerRight_left {r₁' : b ⟶ a} {r₂' : e ⟶ d}
     (σ : r₁' ⟶ r₁) (τ : r₂ ⟶ r₂') (α : r₁ ≫ g ⟶ h ≫ r₂) (β : r₃ ≫ h ⟶ k ≫ r₄) :
     rightAdjointSquare.hcomp (σ ▷ g ≫ α ≫ h ◁ τ) β =
@@ -555,7 +578,7 @@ theorem rightAdjointSquare.hcomp_whiskerRight_left {r₁' : b ⟶ a} {r₂' : e 
   leftAdjointSquare.vcomp_whiskerRight_right σ τ β α
 
 /-- Changing the horizontal (top and bottom) boundaries of the right cell in
-`rightAdjointSquare.hcomp` pulls out as whiskered boundary changes. -/
+{name}`rightAdjointSquare.hcomp` pulls out as whiskered boundary changes. -/
 theorem rightAdjointSquare.hcomp_whiskerRight_right {r₃' : c ⟶ b} {r₄' : f ⟶ e}
     (σ : r₃' ⟶ r₃) (τ : r₄ ⟶ r₄') (α : r₁ ≫ g ⟶ h ≫ r₂) (β : r₃ ≫ h ⟶ k ≫ r₄) :
     rightAdjointSquare.hcomp α (σ ▷ h ≫ β ≫ k ◁ τ) =

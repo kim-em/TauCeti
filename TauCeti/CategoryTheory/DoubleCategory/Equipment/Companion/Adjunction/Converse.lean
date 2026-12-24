@@ -7,42 +7,50 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Adjunction.Basic
 import Mathlib.Tactic.CategoryTheory.Bicategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Converse constructions for companion–conjoint adjunctions
 
-Any two of a companion `F : Companion f` of a tight arrow `f : a ⟶ b`, a conjoint
-`G : Conjoint f` of the same tight arrow `f`, and a bicategorical adjunction in `LooseBicat D`
-whose corresponding loose leg is supplied by the given companion or conjoint determine the third:
-given a companion `F : Companion f` and a right adjoint `r` of `F.loose` in `LooseBicat D`, `r`
-carries a canonical conjoint structure on `f`; dually, given a conjoint `G : Conjoint f` and a
-left adjoint `l` of `G.loose`, `l` carries a canonical companion structure. These conversions are
-inverse to forming the companion–conjoint adjunction `Companion.adjunction`, yielding equivalences
-between `Conjoint f` and `Bicategory.RightAdjoint F.loose` and between `Companion f` and
-`Bicategory.LeftAdjoint G.loose`.
+Any two of a companion $`F : \operatorname{Companion}(f)` of a tight arrow
+$`f : a \longrightarrow b`, a conjoint $`G : \operatorname{Conjoint}(f)` of the same tight arrow
+$`f`, and a bicategorical adjunction in {forward_lean (ns := TauCeti.Companion)}`LooseBicat D` whose
+corresponding loose leg is supplied by the given companion or conjoint determine the third: given a
+companion $`F : \operatorname{Companion}(f)` and a right adjoint $`r` of `F.loose` in
+{forward_lean (ns := TauCeti.Companion)}`LooseBicat D`, $`r` carries a canonical conjoint structure
+on $`f`; dually, given a conjoint $`G : \operatorname{Conjoint}(f)` and a left adjoint $`l` of
+`G.loose`, $`l` carries a canonical companion structure. These conversions are inverse to forming
+the companion–conjoint adjunction
+{name (full := TauCeti.Companion.adjunction)}`Companion.adjunction`, yielding equivalences between
+{name}`TauCeti.Conjoint` $`f` and {name}`CategoryTheory.Bicategory.RightAdjoint` of the loose leg
+{name}`TauCeti.Companion.loose` of $`F` and between {name}`TauCeti.Companion` $`f` and
+{name}`CategoryTheory.Bicategory.LeftAdjoint` of the loose leg {name}`TauCeti.Conjoint.loose` of
+$`G`.
 
 ## Main declarations
 
-* `TauCeti.Conjoint.ofCompanionAdjunction` and `TauCeti.Companion.ofConjointAdjunction`:
-  converse constructions recovering a conjoint from a right adjoint of a companion and a companion
-  from a left adjoint of a conjoint.
-* `TauCeti.Conjoint.ofCompanionAdjunction_adjunction`,
-  `TauCeti.Companion.adjunction_ofCompanionAdjunction`,
-  `TauCeti.Companion.ofConjointAdjunction_adjunction`, and
-  `TauCeti.Companion.adjunction_ofConjointAdjunction`: inverse reconstruction laws.
-* `TauCeti.Companion.conjointEquivRightAdjoint` and `TauCeti.Conjoint.companionEquivLeftAdjoint`:
-  equivalences identifying conjoints with right adjoints of a companion and companions with left
-  adjoints of a conjoint.
-* `TauCeti.Companion.nonempty_conjoint_iff_isLeftAdjoint` and
-  `TauCeti.Conjoint.nonempty_companion_iff_isRightAdjoint`.
+* {forward}`TauCeti.Conjoint.ofCompanionAdjunction` and
+  {forward}`TauCeti.Companion.ofConjointAdjunction`: converse constructions recovering a conjoint
+  from a right adjoint of a companion and a companion from a left adjoint of a conjoint.
+* {forward}`TauCeti.Conjoint.ofCompanionAdjunction_adjunction`,
+  {forward}`TauCeti.Companion.adjunction_ofCompanionAdjunction`,
+  {forward}`TauCeti.Companion.ofConjointAdjunction_adjunction`, and
+  {forward}`TauCeti.Companion.adjunction_ofConjointAdjunction`: inverse reconstruction laws.
+* {forward}`TauCeti.Companion.conjointEquivRightAdjoint` and
+  {forward}`TauCeti.Conjoint.companionEquivLeftAdjoint`: equivalences identifying conjoints with
+  right adjoints of a companion and companions with left adjoints of a conjoint.
+* {forward}`TauCeti.Companion.nonempty_conjoint_iff_isLeftAdjoint` and
+  {forward}`TauCeti.Conjoint.nonempty_companion_iff_isRightAdjoint`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Proposition 5.3.
-* M. Grandis and R. Paré, *Adjoints for double categories*, Cahiers de Topologie et Géométrie
-  Différentielle Catégoriques **45** (2004), no. 3, 193–240, §1.2.
+* M. Grandis and R. Paré, _Adjoints for double categories_, Cahiers de Topologie et Géométrie
+  Différentielle Catégoriques *45* (2004), no. 3, 193–240, §1.2.
 -/
 
 public section
@@ -404,9 +412,12 @@ private theorem Conjoint.ofCompanionAdjunction_counit_hcomp_unit {a b : D} {f : 
     Globular.whiskerLeft_def, Globular.whiskerRight_def] at hbicat'
   exact hbicat'
 
-/-- Recover a conjoint of `f : a ⟶ b` from a companion `F : Companion f` and a bicategorical
-adjunction `F.loose ⊣ r` in `LooseBicat D`. Exposed so consumers can compute `unit`/`counit` types
-from `.loose`. -/
+/-- Recover a conjoint of $`f : a \longrightarrow b` from a companion {lean}`F : Companion f` and a
+bicategorical adjunction {lean}`F.loose` $`\dashv` {lean}`r` in {lean}`LooseBicat D`. Exposed so
+consumers can compute
+{name (full := CategoryTheory.Bicategory.Adjunction.unit)}`unit`/{name (full := CategoryTheory.Bicategory.Adjunction.counit)}`counit`
+types from the loose legs ({name (full := TauCeti.Companion.loose)}`loose` and
+{name (full := TauCeti.Conjoint.loose)}`loose`). -/
 @[expose] def Conjoint.ofCompanionAdjunction {a b : D} {f : a ⟶ b}
     (F : Companion f) {r : Loose b a}
     (adj : Bicategory.Adjunction (B := LooseBicat D) (a := ⟨a⟩) (b := ⟨b⟩) F.loose r) :
@@ -448,9 +459,12 @@ theorem Conjoint.ofCompanionAdjunction_unit {a b : D} {f : a ⟶ b} (F : Compani
           (Category.comp_id f) (Category.comp_id (𝟙 a)))
         (Category.id_comp f) (Category.id_comp (𝟙 a)) := (rfl)
 
-/-- Recover a companion of `f : a ⟶ b` from a conjoint `G : Conjoint f` and a bicategorical
-adjunction `l ⊣ G.loose` in `LooseBicat D`, via tight duality. Exposed so consumers can compute
-`unit`/`counit` types from `.loose`. -/
+/-- Recover a companion of $`f : a \longrightarrow b` from a conjoint {lean}`G : Conjoint f` and a
+bicategorical adjunction {lean}`l` $`\dashv` {lean}`G.loose` in {lean}`LooseBicat D`, via tight
+duality. Exposed so consumers can compute
+{name (full := CategoryTheory.Bicategory.Adjunction.unit)}`unit`/{name (full := CategoryTheory.Bicategory.Adjunction.counit)}`counit`
+types from the loose legs ({name (full := TauCeti.Companion.loose)}`loose` and
+{name (full := TauCeti.Conjoint.loose)}`loose`). -/
 @[expose] def Companion.ofConjointAdjunction {a b : D} {f : a ⟶ b}
     (G : Conjoint f) {l : Loose a b}
     (adj : Bicategory.Adjunction (B := LooseBicat D) (a := ⟨a⟩) (b := ⟨b⟩) l G.loose) :
@@ -498,7 +512,8 @@ theorem Companion.ofConjointAdjunction_counit {a b : D} {f : a ⟶ b} (G : Conjo
 
 /-! ### Inverse equivalences between companions, conjoints, and bicategorical adjoints -/
 
-/-- Recovering a conjoint from the companion–conjoint adjunction `F.adjunction G` returns `G`. -/
+/-- Recovering a conjoint from the companion–conjoint adjunction {lean}`F.adjunction G` returns
+{lean}`G`. -/
 @[simp]
 theorem Conjoint.ofCompanionAdjunction_adjunction {a b : D} {f : a ⟶ b}
     (F : Companion f) (G : Conjoint f) :
@@ -607,8 +622,8 @@ private theorem Companion.adjunction_ofCompanionAdjunction_counit {a b : D} {f :
       rw [hcomp_hcomp_eq_associator_vcomp (cellId r) F.unit F.counit, F.hcomp_unit_counit]
       exact hbicat
 
-/-- Forming `F.adjunction` with the conjoint recovered by `Conjoint.ofCompanionAdjunction F adj`
-returns `adj`. -/
+/-- Forming {lean}`F.adjunction` with the conjoint recovered by
+{lean}`Conjoint.ofCompanionAdjunction F adj` returns {lean}`adj`. -/
 @[simp]
 theorem Companion.adjunction_ofCompanionAdjunction {a b : D} {f : a ⟶ b}
     (F : Companion f) {r : Loose b a}
@@ -617,7 +632,8 @@ theorem Companion.adjunction_ofCompanionAdjunction {a b : D} {f : a ⟶ b}
   Bicategory.Adjunction.ext (Companion.adjunction_ofCompanionAdjunction_unit F adj)
     (Companion.adjunction_ofCompanionAdjunction_counit F adj)
 
-/-- Recovering a companion from the companion–conjoint adjunction `F.adjunction G` returns `F`. -/
+/-- Recovering a companion from the companion–conjoint adjunction {lean}`F.adjunction G` returns
+{lean}`F`. -/
 @[simp]
 theorem Companion.ofConjointAdjunction_adjunction {a b : D} {f : a ⟶ b}
     (F : Companion f) (G : Conjoint f) :
@@ -627,8 +643,8 @@ theorem Companion.ofConjointAdjunction_adjunction {a b : D} {f : a ⟶ b}
   rw [Companion.adjunction_tightOp] at h
   exact congrArg (Conjoint.tightOpEquivCompanion f) h
 
-/-- Forming `Companion.adjunction` with the companion recovered by
-`Companion.ofConjointAdjunction G adj` and `G` returns `adj`. -/
+/-- Forming {name}`Companion.adjunction` with the companion recovered by
+{lean}`Companion.ofConjointAdjunction G adj` and {lean}`G` returns {lean}`adj`. -/
 @[simp]
 theorem Companion.adjunction_ofConjointAdjunction {a b : D} {f : a ⟶ b}
     (G : Conjoint f) {l : Loose a b}
@@ -655,8 +671,10 @@ theorem Companion.adjunction_ofConjointAdjunction {a b : D} {f : a ⟶ b}
     simp only [TightOp.mapAdjunction_co_unit] at hu
     exact congrArg TightOp.Cell.unop hu
 
-/-- Equivalence between conjoints of `f : a ⟶ b` and right adjoints to a given companion
-`F : Companion f` in `LooseBicat D`. Exposed so consumers can compute `.right` in `.adj` lemmas. -/
+/-- Equivalence between conjoints of $`f : a \longrightarrow b` and right adjoints to a given
+companion {lean}`F : Companion f` in {lean}`LooseBicat D`. Exposed so consumers can compute
+{tactic}`.right` in {name (full := CategoryTheory.Bicategory.RightAdjoint.adj)}`adj` /
+{name (full := CategoryTheory.Bicategory.LeftAdjoint.adj)}`adj` lemmas. -/
 @[expose] def Companion.conjointEquivRightAdjoint {a b : D} {f : a ⟶ b} (F : Companion f) :
     Conjoint f ≃ Bicategory.RightAdjoint (B := LooseBicat D) (a := ⟨a⟩) (b := ⟨b⟩) F.loose where
   toFun G := ⟨G.loose, F.adjunction G⟩
@@ -682,8 +700,10 @@ theorem Companion.conjointEquivRightAdjoint_symm_apply {a b : D} {f : a ⟶ b}
     (R : Bicategory.RightAdjoint (B := LooseBicat D) (a := ⟨a⟩) (b := ⟨b⟩) F.loose) :
     F.conjointEquivRightAdjoint.symm R = Conjoint.ofCompanionAdjunction F R.adj := (rfl)
 
-/-- Equivalence between companions of `f : a ⟶ b` and left adjoints to a given conjoint
-`G : Conjoint f` in `LooseBicat D`. Exposed so consumers can compute `.left` in `.adj` lemmas. -/
+/-- Equivalence between companions of $`f : a \longrightarrow b` and left adjoints to a given
+conjoint {lean}`G : Conjoint f` in {lean}`LooseBicat D`. Exposed so consumers can compute
+{tactic}`.left` in {name (full := CategoryTheory.Bicategory.RightAdjoint.adj)}`adj` /
+{name (full := CategoryTheory.Bicategory.LeftAdjoint.adj)}`adj` lemmas. -/
 @[expose] def Conjoint.companionEquivLeftAdjoint {a b : D} {f : a ⟶ b} (G : Conjoint f) :
     Companion f ≃ Bicategory.LeftAdjoint (B := LooseBicat D) (a := ⟨a⟩) (b := ⟨b⟩) G.loose where
   toFun F := ⟨F.loose, F.adjunction G⟩
@@ -709,8 +729,8 @@ theorem Conjoint.companionEquivLeftAdjoint_symm_apply {a b : D} {f : a ⟶ b}
     (L : Bicategory.LeftAdjoint (B := LooseBicat D) (a := ⟨a⟩) (b := ⟨b⟩) G.loose) :
     G.companionEquivLeftAdjoint.symm L = Companion.ofConjointAdjunction G L.adj := (rfl)
 
-/-- Given a companion `F` of `f`, `f` admits a conjoint if and only if `F.loose` is a left
-adjoint in `LooseBicat D`. -/
+/-- Given a companion {lean}`F` of {lean}`f`, {lean}`f` admits a conjoint if and only if
+{lean}`F.loose` is a left adjoint in {lean}`LooseBicat D`. -/
 theorem Companion.nonempty_conjoint_iff_isLeftAdjoint {a b : D} {f : a ⟶ b}
     (F : Companion f) :
     Nonempty (Conjoint f) ↔
@@ -718,8 +738,8 @@ theorem Companion.nonempty_conjoint_iff_isLeftAdjoint {a b : D} {f : a ⟶ b}
   F.conjointEquivRightAdjoint.nonempty_congr.trans
     ⟨Bicategory.IsLeftAdjoint.mk', fun h ↦ h.nonempty⟩
 
-/-- Given a conjoint `G` of `f`, `f` admits a companion if and only if `G.loose` is a right
-adjoint in `LooseBicat D`. -/
+/-- Given a conjoint {lean}`G` of {lean}`f`, {lean}`f` admits a companion if and only if
+{lean}`G.loose` is a right adjoint in {lean}`LooseBicat D`. -/
 theorem Conjoint.nonempty_companion_iff_isRightAdjoint {a b : D} {f : a ⟶ b}
     (G : Conjoint f) :
     Nonempty (Companion f) ↔

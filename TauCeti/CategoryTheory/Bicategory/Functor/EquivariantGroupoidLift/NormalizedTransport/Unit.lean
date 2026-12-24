@@ -9,50 +9,68 @@ public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.
 public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.NormalizedTransport.Functor
 public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.NormalizedTransport.Reconstruction
 import Mathlib.CategoryTheory.Bicategory.Functor.Cat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing a lift with the reconstruction of its normalization
 
-The inverse fiber equivalences identify the reconstructed joint pseudofunctor with the original
-one. The comparison along a joint arrow first removes the target fiber equivalence, commutes
-the source inverse equivalence with the prescribed action, and uses the original compositor.
-These comparisons preserve the prescribed actions, giving the lift morphism
-`normalizationInv`. It uses the original chosen inverse fiber functors and original
-counits, for arbitrary parameter categories and monoid actions. Since morphisms of lifts are
-equivalences, its inverse gives `normalizationEquivalence` from the original lift to
-the reconstruction of its normalization, with compatible unit and counit modifications.
+The inverse fiber equivalences identify the reconstructed joint pseudofunctor with the original one.
+The comparison along a joint arrow first removes the target fiber equivalence, commutes the source
+inverse equivalence with the prescribed action, and uses the original compositor. These comparisons
+preserve the prescribed actions, giving the lift morphism
+{forward (full := TauCeti.EquivariantGroupoidLift.normalizationInv)}`normalizationInv`. It uses the
+original chosen inverse fiber functors and original counits, for arbitrary parameter categories and
+monoid actions. Since morphisms of lifts are equivalences, its inverse gives
+{forward (full := TauCeti.EquivariantGroupoidLift.normalizationEquivalence)}`normalizationEquivalence`
+from the original lift to the reconstruction of its normalization, with compatible unit and counit
+modifications.
 
-For any morphism of lifts `φ : L ⟶ L'`, the inverse-fiber comparisons `φ.inverseFiberIso p` define a
-compatible invertible modification `φ.normalizationInvCompIso` between `L.normalizationInv ≫ φ` and
-`φ.normalizedTransportHom.toLiftHom ≫ L'.normalizationInv`. Taking its inverse supplies the
-naturality cells of the strong transformation `normalizationUnitInv actions` from normalization
-followed by reconstruction to the identity pseudofunctor on `EquivariantGroupoidLift Γ actions`;
-the remaining strong-transformation axioms are automatic because compatible modifications between
-parallel lift morphisms form a subsingleton. Upgrading `normalizationUnitInv actions` via
-`Pseudofunctor.StrongTrans.equivalenceMk` and symmetry of bicategorical equivalences yields the unit
-equivalence
-`normalizationUnitEquiv actions :
-  Pseudofunctor.id (EquivariantGroupoidLift Γ actions) ≌
-    (normalizationPseudofunctor actions).comp (reconstructionPseudofunctor actions)`
-and its underlying forward strong transformation `normalizationUnitHom actions`.
+For any morphism of lifts $`\varphi : L \longrightarrow L'`, the inverse-fiber comparisons
+$`\operatorname{inverseFiberIso}(\varphi, p)` define a compatible invertible modification
+$`\operatorname{normalizationInvCompIso}(\varphi)` between
+$`\operatorname{normalizationInv}(L) \gg \varphi` and
+$`\operatorname{toLiftHom}(\operatorname{normalizedTransportHom}(\varphi)) \gg \operatorname{normalizationInv}(L')`.
+Taking its inverse supplies the naturality cells of the strong transformation
+{forward}`TauCeti.EquivariantGroupoidLift.normalizationUnitInv` applied to actions from
+normalization followed by reconstruction to the identity pseudofunctor on
+$`\operatorname{EquivariantGroupoidLift}(\Gamma, \mathrm{actions})`; the remaining
+strong-transformation axioms are automatic because compatible modifications between parallel lift
+morphisms form a subsingleton. Upgrading
+{forward}`TauCeti.EquivariantGroupoidLift.normalizationUnitInv` applied to actions via
+{name (full := CategoryTheory.Pseudofunctor.StrongTrans.equivalenceMk)}`Pseudofunctor.StrongTrans.equivalenceMk`
+and symmetry of bicategorical equivalences yields the unit equivalence
+{forward}`TauCeti.EquivariantGroupoidLift.normalizationUnitEquiv` applied to actions, from
+{name (full := CategoryTheory.Pseudofunctor.id)}`Pseudofunctor.id` on
+$`\operatorname{EquivariantGroupoidLift}(\Gamma, \mathrm{actions})` to the composite of
+{name}`TauCeti.EquivariantGroupoidLift.normalizationPseudofunctor` applied to actions with
+{name}`TauCeti.EquivariantGroupoidLift.reconstructionPseudofunctor` applied to actions, in the
+sense of {name (full := CategoryTheory.Pseudofunctor.comp)}`Pseudofunctor.comp`,
+and its underlying forward strong transformation
+{forward}`TauCeti.EquivariantGroupoidLift.normalizationUnitHom` applied to actions.
 
 ## Main declarations
 
-* `TauCeti.EquivariantGroupoidLift.normalizationInv`: morphism of lifts from the reconstruction of
-  `L.normalizedTransport` back to `L`;
-* `TauCeti.EquivariantGroupoidLift.normalizationEquivalence`: pointwise equivalence between `L` and
-  `L.normalizedTransport.toLift`;
-* `TauCeti.EquivariantGroupoidLift.Hom.normalizationInvCompIso`: pseudonaturality isomorphism of
-  `normalizationInv` with respect to a morphism of lifts `φ : L ⟶ L'`;
-* `TauCeti.EquivariantGroupoidLift.normalizationUnitInv`,
-  `TauCeti.EquivariantGroupoidLift.normalizationUnitHom`: inverse and forward strong transformations
-  comparing the identity pseudofunctor on lifts with normalization followed by reconstruction;
-* `TauCeti.EquivariantGroupoidLift.normalizationUnitEquiv`: the unit adjoint equivalence of
+* {forward}`TauCeti.EquivariantGroupoidLift.normalizationInv`: morphism of lifts from the
+  reconstruction of $`\operatorname{normalizedTransport}(L)` back to $`L`;
+* {forward}`TauCeti.EquivariantGroupoidLift.normalizationEquivalence`: pointwise equivalence between
+  $`L` and {name}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.toLift` of
+  {name}`TauCeti.EquivariantGroupoidLift.normalizedTransport` of $`L`;
+* {forward}`TauCeti.EquivariantGroupoidLift.Hom.normalizationInvCompIso`: pseudonaturality
+  isomorphism of
+  {forward (full := TauCeti.EquivariantGroupoidLift.normalizationInv)}`normalizationInv` with
+  respect to a morphism of lifts $`\varphi : L \longrightarrow L'`;
+* {forward}`TauCeti.EquivariantGroupoidLift.normalizationUnitInv`,
+  {forward}`TauCeti.EquivariantGroupoidLift.normalizationUnitHom`: inverse and forward strong
+  transformations comparing the identity pseudofunctor on lifts with normalization followed by
+  reconstruction;
+* {forward}`TauCeti.EquivariantGroupoidLift.normalizationUnitEquiv`: the unit adjoint equivalence of
   pseudofunctors.
 
 ## References
 
-* Niles Johnson and Donald Yau, *2-Dimensional Categories*, Oxford University Press (2021),
+* Niles Johnson and Donald Yau, _2-Dimensional Categories_, Oxford University Press (2021),
   [arXiv:2002.06055](https://arxiv.org/abs/2002.06055), Chapter 4 (strong transformations and
   modifications) and Section 6.2 (pointwise equivalences in pseudofunctor bicategories).
 -/
@@ -553,10 +571,10 @@ private lemma normalizationInvComp_naturality {p q : Γ} (g : p ⟶ q)
   dsimp only [Cat.Hom.comp_toFunctor, Functor.comp_map] at hc'
   erw [hc', reassoc_of% joint_naturality_factor φ g a hf ((L.fiberEquivalence p).inverse.obj x)]
 
-/-- Applying a morphism of lifts `φ : L ⟶ L'` after `L.normalizationInv` is canonically isomorphic
-to applying the reconstructed normalized comparison `φ.normalizedTransportHom.toLiftHom` and then
-`L'.normalizationInv`. Its joint components are the inverse-fiber comparisons
-`φ.inverseFiberIso p`. -/
+/-- Applying a morphism of lifts $`\varphi : L \longrightarrow L'` after {lean}`L.normalizationInv`
+is canonically isomorphic to applying the reconstructed normalized comparison
+{lean}`φ.normalizedTransportHom.toLiftHom` and then {lean}`L'.normalizationInv`. Its joint
+components are the inverse-fiber comparisons $`\operatorname{inverseFiberIso}(\varphi, p)`. -/
 noncomputable def normalizationInvCompIso :
     L.normalizationInv ≫ φ ≅ φ.normalizedTransportHom.toLiftHom ≫ L'.normalizationInv :=
   isoMk
@@ -606,8 +624,10 @@ variable {Γ : Type u₁} [Category.{v₁} Γ] {H : Type u₂} [Monoid H]
   (actions : Γ → LocallyDiscrete (SingleObj H) ⥤ᵖ Cat.{v, w})
 
 /-- The strong transformation from normalization followed by reconstruction to the identity
-pseudofunctor on equivariant lifts, with components `L.normalizationInv` and naturality cells
-`(Hom.normalizationInvCompIso φ).symm`. -/
+pseudofunctor on equivariant lifts, with components
+{lean}`fun L : EquivariantGroupoidLift Γ actions => L.normalizationInv` and naturality cells
+{lean}`fun {L L' : EquivariantGroupoidLift Γ actions} (φ : L ⟶ L') => (Hom.normalizationInvCompIso φ).symm`.
+-/
 -- Expose the component projections so the naturality, unit, and counit equations retain their
 -- literal lift endpoints.
 @[expose] noncomputable def normalizationUnitInv :
@@ -630,8 +650,9 @@ lemma normalizationUnitInv_naturality {L L' : EquivariantGroupoidLift Γ actions
   (rfl)
 
 /-- The identity pseudofunctor on equivariant lifts is equivalent to normalization followed by
-reconstruction, by upgrading `normalizationUnitInv` via the pointwise equivalences
-`L.normalizationInv.equivalence` and inverting. -/
+reconstruction, by upgrading {name}`normalizationUnitInv` via the pointwise equivalences
+{lean}`fun L : EquivariantGroupoidLift Γ actions => L.normalizationInv.equivalence` and inverting.
+-/
 -- Expose the record projections so its unit and counit component equations can be stated.
 @[expose] noncomputable def normalizationUnitEquiv :
     Pseudofunctor.id (EquivariantGroupoidLift Γ actions) ≌
@@ -643,7 +664,8 @@ reconstruction, by upgrading `normalizationUnitInv` via the pointwise equivalenc
     (fun L ↦ L.normalizationInv.equivalence.left_triangle)).symm
 
 /-- The forward strong transformation from the identity pseudofunctor on equivariant lifts to
-normalization followed by reconstruction, with components `L.normalizationInv.equivalence.inv`. -/
+normalization followed by reconstruction, with components
+{lean}`fun L : EquivariantGroupoidLift Γ actions => L.normalizationInv.equivalence.inv`. -/
 -- Expose the components so `normalizationUnitHom_naturality` retains its literal lift endpoints.
 @[expose] noncomputable def normalizationUnitHom :
     Pseudofunctor.id (EquivariantGroupoidLift Γ actions) ⟶

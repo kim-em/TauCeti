@@ -8,20 +8,22 @@ module
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.Postcomp.Basic
 public import Mathlib.CategoryTheory.Adjunction.FullyFaithful
 
+set_option doc.verso true
+
 /-!
 # Fully faithful postcomposition by a left adjoint
 
-For a bicategorical adjunction `adj : f ⊣ g`, its unit is invertible exactly when
-postcomposition by `f` is fully faithful on every hom-category. It suffices to test the
-hom-category whose source is the domain of `f`.
+For a bicategorical adjunction $`\mathrm{adj} : f \dashv g`, its unit is invertible exactly when
+postcomposition by $`f` is fully faithful on every hom-category. It suffices to test the
+hom-category whose source is the domain of $`f`.
 
 This is the representable criterion used to recognize inclusions from companion–conjoint
 adjunctions: test invertibility of the unit by checking full faithfulness of postcomposition
 with the companion on the hom-category out of the companion's domain.
 
 For the ordinary categorical criteria, see Mathlib's
-`CategoryTheory.Adjunction.fullyFaithfulLOfIsIsoUnit` and
-`CategoryTheory.Adjunction.unit_isIso_of_L_fully_faithful`.
+{name}`CategoryTheory.Adjunction.fullyFaithfulLOfIsIsoUnit` and
+{name}`CategoryTheory.Adjunction.unit_isIso_of_L_fully_faithful`.
 -/
 
 public section
@@ -45,8 +47,8 @@ instance isIso_postcomp_unit (adj : f ⊣ g) [IsIso adj.unit] (c : B) :
     infer_instance
   exact NatIso.isIso_of_isIso_app _
 
-/-- Full faithfulness of postcomposition by `f` from `a ⟶ a` to `a ⟶ b` implies
-invertibility of `adj.unit`. -/
+/-- Full faithfulness of postcomposition by {lean}`f` from $`a \longrightarrow a` to
+$`a \longrightarrow b` implies invertibility of {lean}`adj.unit`. -/
 theorem isIso_unit_of_fullyFaithful_postcomp (adj : f ⊣ g)
     [(Bicategory.postcomp a f).Full] [(Bicategory.postcomp a f).Faithful] :
     IsIso adj.unit := by

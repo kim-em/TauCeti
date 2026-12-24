@@ -8,28 +8,31 @@ module
 public import Mathlib.CategoryTheory.Preadditive.Injective.Preserves
 public import TauCeti.CategoryTheory.Abelian.Coresolution
 public import TauCeti.CategoryTheory.Abelian.Injective.Envelope
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal injective coresolutions
 
-A coresolution with `n` terms (`CategoryTheory.ComposableArrows.IsCoresolution`) is **injective**
-when its terms are injective, and **minimal injective** when moreover each cosyzygy embeds into
-the next term by an injective envelope, that is, an essential monomorphism
-(`TauCeti.IsEssentialMono`).
+A coresolution with $`n` terms ({name}`CategoryTheory.ComposableArrows.IsCoresolution`) is
+*injective* when its terms are injective, and *minimal injective* when moreover each cosyzygy embeds
+into the next term by an injective envelope, that is, an essential monomorphism
+({name}`TauCeti.IsEssentialMono`).
 
-The main results compare coresolutions. A minimal injective coresolution of a retract of `X` is a
-termwise retract of every injective coresolution of `X`
-(`CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution.nonempty_retract_obj'`), by
-induction on the cosyzygies through
-`TauCeti.IsEssentialMono.nonempty_retract_and_nonempty_retract_cokernel`. Two minimal injective
-coresolutions of the same object are isomorphic as composable arrows, by an isomorphism extending
-a given one of the resolved objects
-(`CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution.exists_iso`). Minimal
+The main results compare coresolutions. A minimal injective coresolution of a retract of $`X` is a
+termwise retract of every injective coresolution of $`X`
+({forward}`CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution.nonempty_retract_obj'`),
+by induction on the cosyzygies through
+{name}`TauCeti.IsEssentialMono.nonempty_retract_and_nonempty_retract_cokernel`. Two minimal
+injective coresolutions of the same object are isomorphic as composable arrows, by an isomorphism
+extending a given one of the resolved objects
+({forward}`CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution.exists_iso`). Minimal
 injective coresolutions are spliced from injective envelopes
-(`CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution.coresolutionCons`), so they exist
-for objects in a property `Q` closed under injective envelopes and their cokernels, and hence for
-every object when every object has an injective envelope
-(`CategoryTheory.ComposableArrows.exists_isMinimalInjectiveCoresolution`).
+({forward}`CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution.coresolutionCons`), so
+they exist for objects in a property $`Q` closed under injective envelopes and their cokernels, and
+hence for every object when every object has an injective envelope
+({forward}`CategoryTheory.ComposableArrows.exists_isMinimalInjectiveCoresolution`).
 
 The definitions, truncation, invariance, transport and uniqueness need only zero morphisms and
 cokernels, and tails a preadditive category with a zero object; splicing, the comparison and
@@ -37,31 +40,32 @@ existence are stated for abelian categories.
 
 ## Main definitions
 
-* `CategoryTheory.ComposableArrows.IsInjectiveCoresolution` and
-  `CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution`: injective and minimal injective
-  coresolutions with `n` terms.
+* {forward}`CategoryTheory.ComposableArrows.IsInjectiveCoresolution` and
+  {forward}`CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution`: injective and minimal
+  injective coresolutions with $`n` terms.
 
 ## Main results
 
-* `CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution.isEssentialMono_map'_one_two`:
+* {forward}`CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution.isEssentialMono_map'_one_two`:
   the first map of a minimal injective coresolution is an injective envelope.
-* `CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution.δlast`,
-  `CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution.of_iso` and
-  `CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution.map`: truncation, invariance
-  under isomorphisms and transport along equivalences, and likewise for injective coresolutions.
-* `CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution.nonempty_retract_obj'`: a minimal
-  injective coresolution is a termwise retract of any injective coresolution.
-* `CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution.exists_iso`: minimal injective
-  coresolutions of the same object are isomorphic as composable arrows, compatibly with a given
-  isomorphism of the resolved objects.
-* `CategoryTheory.ComposableArrows.exists_isMinimalInjectiveCoresolution`: existence, given
+* {forward}`CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution.δlast`,
+  {forward}`CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution.of_iso` and
+  {forward}`CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution.map`: truncation,
+  invariance under isomorphisms and transport along equivalences, and likewise for injective
+  coresolutions.
+* {forward}`CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution.nonempty_retract_obj'`: a
+  minimal injective coresolution is a termwise retract of any injective coresolution.
+* {forward}`CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution.exists_iso`: minimal
+  injective coresolutions of the same object are isomorphic as composable arrows, compatibly with a
+  given isomorphism of the resolved objects.
+* {forward}`CategoryTheory.ComposableArrows.exists_isMinimalInjectiveCoresolution`: existence, given
   injective envelopes.
 
 ## References
 
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras, Vol. 1*, LMS Student Texts 65, CUP (2006), I.5.
-* F. W. Anderson, K. R. Fuller, *Rings and Categories of Modules*, 2nd ed., Springer GTM 13
+* F. W. Anderson, K. R. Fuller, _Rings and Categories of Modules_, 2nd ed., Springer GTM 13
   (1992), §18.
 -/
 
@@ -83,8 +87,8 @@ section HasZeroMorphisms
 
 variable [HasZeroMorphisms C]
 
-/-- An **injective coresolution with `n` terms**: a coresolution whose terms `S.obj' (i + 2)`,
-`i < n`, are injective. -/
+/-- An *injective coresolution with {lean}`n` terms*: a coresolution whose terms
+{name}`CategoryTheory.ComposableArrows.obj'` of $`S` at $`i + 2`, $`i < n`, are injective. -/
 structure IsInjectiveCoresolution (S : ComposableArrows C (n + 1)) : Prop
     extends S.IsCoresolution where
   /-- The terms are injective. -/
@@ -94,8 +98,8 @@ section Basic
 
 variable {S T : ComposableArrows C (n + 1)}
 
-/-- Dropping the last term of an injective coresolution with `n + 1` terms leaves one with `n`
-terms. -/
+/-- Dropping the last term of an injective coresolution with $`n + 1` terms leaves one with
+{lean}`n` terms. -/
 theorem IsInjectiveCoresolution.δlast {S : ComposableArrows C (n + 2)}
     (hS : S.IsInjectiveCoresolution) : S.δlast.IsInjectiveCoresolution where
   toIsCoresolution := hS.toIsCoresolution.δlast
@@ -128,8 +132,8 @@ section HasCokernels
 
 variable [HasCokernels C]
 
-/-- A **minimal injective coresolution with `n` terms**: an injective coresolution in which every
-cosyzygy embeds into the next term by an injective envelope, that is, an essential
+/-- A *minimal injective coresolution with {lean}`n` terms*: an injective coresolution in which
+every cosyzygy embeds into the next term by an injective envelope, that is, an essential
 monomorphism. -/
 structure IsMinimalInjectiveCoresolution (S : ComposableArrows C (n + 1)) : Prop
     extends S.IsInjectiveCoresolution where
@@ -144,7 +148,7 @@ theorem IsMinimalInjectiveCoresolution.isEssentialMono_cosyzygyι
   rw [IsCoresolution.cosyzygyι_eq_cokernelDesc]
   exact hS.isEssentialMono i hi
 
-/-- The first map of a minimal injective coresolution of `X` is an injective envelope of `X`. -/
+/-- The first map of a minimal injective coresolution of $`X` is an injective envelope of $`X`. -/
 theorem IsMinimalInjectiveCoresolution.isEssentialMono_map'_one_two
     {S : ComposableArrows C (n + 1)} (hS : S.IsMinimalInjectiveCoresolution) (hn : 1 ≤ n) :
     IsEssentialMono (S.map' 1 2) :=
@@ -164,8 +168,8 @@ section Basic
 
 variable {S T : ComposableArrows C (n + 1)}
 
-/-- Dropping the last term of a minimal injective coresolution with `n + 1` terms leaves one with
-`n` terms. -/
+/-- Dropping the last term of a minimal injective coresolution with $`n + 1` terms leaves one with
+{lean}`n` terms. -/
 theorem IsMinimalInjectiveCoresolution.δlast {S : ComposableArrows C (n + 2)}
     (hS : S.IsMinimalInjectiveCoresolution) : S.δlast.IsMinimalInjectiveCoresolution where
   toIsInjectiveCoresolution := hS.toIsInjectiveCoresolution.δlast
@@ -195,7 +199,7 @@ section Map
 variable {D : Type u'} [Category.{v'} D] [HasZeroMorphisms D] [HasCokernels D] (F : C ⥤ D)
   {S : ComposableArrows C (n + 1)}
 
-/-- **Equivalences carry minimal injective coresolutions to minimal injective coresolutions.** -/
+/-- *Equivalences carry minimal injective coresolutions to minimal injective coresolutions.* -/
 theorem IsMinimalInjectiveCoresolution.map [F.IsEquivalence]
     (hS : S.IsMinimalInjectiveCoresolution) :
     ((F.mapComposableArrows (n + 1)).obj S).IsMinimalInjectiveCoresolution where
@@ -210,9 +214,9 @@ namespace IsMinimalInjectiveCoresolution
 
 variable {E S : ComposableArrows C (n + 1)}
 
-/-- For two minimal injective coresolutions with `n` terms, every isomorphism `a` of `i`-th
-cosyzygies extends to an isomorphism `b` of `i`-th terms, compatible with the embeddings of the
-cosyzygies into the terms. -/
+/-- For two minimal injective coresolutions with {lean}`n` terms, every isomorphism {lean}`a` of
+{lean}`i`-th cosyzygies extends to an isomorphism $`b` of {lean}`i`-th terms, compatible with the
+embeddings of the cosyzygies into the terms. -/
 theorem exists_iso_obj'_comm (hE : E.IsMinimalInjectiveCoresolution)
     (hS : S.IsMinimalInjectiveCoresolution) (i : ℕ) (hi : i < n)
     (a : E.cosyzygy i ≅ S.cosyzygy i) :
@@ -223,8 +227,8 @@ theorem exists_iso_obj'_comm (hE : E.IsMinimalInjectiveCoresolution)
     ((isEssentialMono_isIso_comp_iff a.hom _).2 (hS.isEssentialMono_cosyzygyι i hi))
 
 /-- The isomorphisms of cosyzygies of two minimal injective coresolutions of the same object,
-built from `e : E.obj' 1 ≅ S.obj' 1` one cosyzygy at a time through
-`CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution.exists_iso_obj'_comm`. -/
+built from {lean}`e : E.obj' 1 ≅ S.obj' 1` one cosyzygy at a time through
+{name}`CategoryTheory.ComposableArrows.IsMinimalInjectiveCoresolution.exists_iso_obj'_comm`. -/
 private noncomputable def isoCosyzygy (hE : E.IsMinimalInjectiveCoresolution)
     (hS : S.IsMinimalInjectiveCoresolution) (e : E.obj' 1 ≅ S.obj' 1) :
     ∀ (i : ℕ) (hi : i ≤ n), E.cosyzygy i ≅ S.cosyzygy i
@@ -236,7 +240,7 @@ private noncomputable def isoCosyzygy (hE : E.IsMinimalInjectiveCoresolution)
         (exists_iso_obj'_comm hE hS i (by omega) (isoCosyzygy hE hS e i (by omega))).choose_spec ≪≫
       (hS.cosyzygySuccIso i (by omega)).symm
 
-/-- The isomorphisms of terms extending `isoCosyzygy`. -/
+/-- The isomorphisms of terms extending {name}`isoCosyzygy`. -/
 private noncomputable def isoTerm (hE : E.IsMinimalInjectiveCoresolution)
     (hS : S.IsMinimalInjectiveCoresolution) (e : E.obj' 1 ≅ S.obj' 1) (i : ℕ) (hi : i < n) :
     E.obj' (i + 2) ≅ S.obj' (i + 2) :=
@@ -263,10 +267,10 @@ private theorem π_isoCosyzygy_succ_hom (hE : E.IsMinimalInjectiveCoresolution)
       (isoTerm hE hS e i hi).hom ≫ cokernel.π (S.map' (i + 1) (i + 2)) := by
   simp [isoCosyzygy, isoTerm, hE.π_cosyzygySuccIso_hom_assoc i hi, hS.π_cosyzygySuccIso_inv i hi]
 
-/-- **Minimal injective coresolutions are unique up to isomorphism.** Two minimal injective
-coresolutions `E` and `S` with `n` terms of the same object are isomorphic as composable arrows,
-by an isomorphism extending a given isomorphism `e : E.obj' 1 ≅ S.obj' 1` of the resolved
-objects. -/
+/-- *Minimal injective coresolutions are unique up to isomorphism.* Two minimal injective
+coresolutions {lean}`E` and {lean}`S` with {lean}`n` terms of the same object are isomorphic as
+composable arrows, by an isomorphism extending a given isomorphism {lean}`e : E.obj' 1 ≅ S.obj' 1`
+of the resolved objects. -/
 theorem exists_iso (hE : E.IsMinimalInjectiveCoresolution)
     (hS : S.IsMinimalInjectiveCoresolution) (e : E.obj' 1 ≅ S.obj' 1) :
     ∃ f : E ≅ S, app' f.hom 1 = e.hom := by
@@ -286,7 +290,7 @@ theorem exists_iso (hE : E.IsMinimalInjectiveCoresolution)
     rw [← hE.π_cosyzygyι (k + 1), Category.assoc, cosyzygyι_isoTerm_hom,
       π_isoCosyzygy_succ_hom_assoc, hS.π_cosyzygyι (k + 1)]
 
-/-- Two minimal injective coresolutions with `n` terms of isomorphic objects are isomorphic as
+/-- Two minimal injective coresolutions with {lean}`n` terms of isomorphic objects are isomorphic as
 composable arrows. -/
 theorem nonempty_iso (hE : E.IsMinimalInjectiveCoresolution)
     (hS : S.IsMinimalInjectiveCoresolution) (e : E.obj' 1 ≅ S.obj' 1) : Nonempty (E ≅ S) :=
@@ -415,8 +419,8 @@ namespace IsMinimalInjectiveCoresolution
 
 variable {E S : ComposableArrows C (n + 1)}
 
-/-- The cosyzygies of a minimal injective coresolution of a retract of `X` are retracts of the
-cosyzygies of any injective coresolution of `X`. -/
+/-- The cosyzygies of a minimal injective coresolution of a retract of $`X` are retracts of the
+cosyzygies of any injective coresolution of $`X`. -/
 theorem nonempty_retract_cosyzygy (hE : E.IsMinimalInjectiveCoresolution)
     (hS : S.IsInjectiveCoresolution) (r : Retract (E.obj' 1) (S.obj' 1)) :
     ∀ (i : ℕ) (hi : i ≤ n), Nonempty (Retract (E.cosyzygy i) (S.cosyzygy i))
@@ -433,10 +437,10 @@ theorem nonempty_retract_cosyzygy (hE : E.IsMinimalInjectiveCoresolution)
     exact ⟨(Retract.ofIso (hE.cosyzygySuccIso i)).trans
       (r''.trans (Retract.ofIso (hS.cosyzygySuccIso i).symm))⟩
 
-/-- **A minimal injective coresolution is a termwise retract of any injective coresolution.** If
-`E` is a minimal injective coresolution of a retract of `S.obj' 1` and `S` is an injective
-coresolution, both with `n` terms, then every term of `E` is a retract of the corresponding term
-of `S`. -/
+/-- *A minimal injective coresolution is a termwise retract of any injective coresolution.* If
+{lean}`E` is a minimal injective coresolution of a retract of {lean}`S.obj' 1` and {lean}`S` is an
+injective coresolution, both with {lean}`n` terms, then every term of {lean}`E` is a retract of the
+corresponding term of {lean}`S`. -/
 theorem nonempty_retract_obj' (hE : E.IsMinimalInjectiveCoresolution)
     (hS : S.IsInjectiveCoresolution) (r : Retract (E.obj' 1) (S.obj' 1)) (i : ℕ) (hi : i < n) :
     Nonempty (Retract (E.obj' (i + 2)) (S.obj' (i + 2))) := by
@@ -449,11 +453,12 @@ theorem nonempty_retract_obj' (hE : E.IsMinimalInjectiveCoresolution)
 
 end IsMinimalInjectiveCoresolution
 
-/-- **Existence of minimal injective coresolutions.** Let `Q` be a property of objects such that
-every object satisfying `Q` has an injective envelope whose target and cokernel satisfy `Q`. Then
-every object satisfying `Q` has a minimal injective coresolution with `n` terms, all of which
-satisfy `Q`. Taking `Q` to hold everywhere, this says that if every object has an injective
-envelope, then every object has minimal injective coresolutions of every length. -/
+/-- *Existence of minimal injective coresolutions.* Let {lean}`Q` be a property of objects such that
+every object satisfying {lean}`Q` has an injective envelope whose target and cokernel satisfy
+{lean}`Q`. Then every object satisfying {lean}`Q` has a minimal injective coresolution with
+{lean}`n` terms, all of which satisfy {lean}`Q`. Taking {lean}`Q` to hold everywhere, this says that
+if every object has an injective envelope, then every object has minimal injective coresolutions of
+every length. -/
 theorem exists_isMinimalInjectiveCoresolution {Q : ObjectProperty C}
     (hQ : ∀ X, Q X → ∃ (I : C) (ι : X ⟶ I), Injective I ∧ IsEssentialMono ι ∧ Q I ∧
       Q (cokernel ι))

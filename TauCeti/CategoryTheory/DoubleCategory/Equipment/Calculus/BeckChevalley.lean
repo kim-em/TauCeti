@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Calculus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Beck–Chevalley comparisons in equipments
 
-For commuting squares `h ≫ p = f ≫ u` and `k ≫ q = g ≫ v`, the universal cells of
+For commuting squares $`h \gg p = f \gg u` and $`k \gg q = g \gg v`, the universal cells of
 restriction and extension determine a comparison
-`extend f (restrict h m k) g ⟶ restrict u (extend p m q) v`.
-It need not be invertible. Its defining property is that pasting it between the extension
-cell along `(f, g)` and the restriction cell along `(u, v)` gives the restriction cell along
-`(h, k)` followed by the extension cell along `(p, q)`.
+$`\operatorname{extend}(f, \operatorname{restrict}(h, m, k), g) \longrightarrow \operatorname{restrict}(u, \operatorname{extend}(p, m, q), v)`.
+It need not be invertible. Its defining property is that pasting it between the extension cell along
+$`(f, g)` and the restriction cell along $`(u, v)` gives the restriction cell along $`(h, k)`
+followed by the extension cell along $`(p, q)`.
 
-`Restriction.beckChevalley` works with any four specified universal cells, without chosen
-companions or even an equipment assumption. `IsEquipment.beckChevalley` specializes it to
+{forward (full := TauCeti.Restriction.beckChevalley)}`Restriction.beckChevalley` works with any four
+specified universal cells, without chosen companions or even an equipment assumption.
+{forward (full := TauCeti.IsEquipment.beckChevalley)}`IsEquipment.beckChevalley` specializes it to
 the chosen calculus. The pasting characterization gives uniqueness and naturality.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of
-  Categories **20** (2008), no. 18, 650–738, Theorem 4.1 and §5.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of
+  Categories *20* (2008), no. 18, 650–738, Theorem 4.1 and §5.
 -/
 
 public section
@@ -89,7 +93,7 @@ theorem beckChevalley_eq_desc_lift (R : Restriction h m k) (E : Extension p m q)
   rw [← PseudoDoubleCategory.vcomp_globular_vcomp _ _ _ s.w.symm t.w.symm,
     E'.vcomp_desc, R'.lift_vcomp _ s.w.symm t.w.symm]
 
-/-- When the restriction edges `h`, `k`, `u`, `v` are tight identities and both restrictions
+/-- When the restriction edges $`h`, $`k`, $`u`, $`v` are tight identities and both restrictions
 are identity restrictions, the comparison is the identity on the specified extension. -/
 @[simp]
 theorem beckChevalley_id_restrictions {a b c d : D} {p : a ⟶ c} {q : b ⟶ d}
@@ -105,7 +109,7 @@ theorem beckChevalley_id_restrictions {a b c d : D} {p : a ⟶ c} {q : b ⟶ d}
   simp only [PseudoDoubleCategory.cast_vcomp, CellIso.refl_hom,
     PseudoDoubleCategory.id_vcomp, PseudoDoubleCategory.vcomp_id]
 
-/-- When the extension edges `f`, `g`, `p`, `q` are tight identities and both extensions
+/-- When the extension edges $`f`, $`g`, $`p`, $`q` are tight identities and both extensions
 are identity extensions, the comparison is the identity on the specified restriction. -/
 @[simp]
 theorem beckChevalley_id_extensions {a b c d : D} {h : a ⟶ c} {k : b ⟶ d}

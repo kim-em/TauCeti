@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Bicategory.LocallyInduced.Basic
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.FullyFaithful
 
+set_option doc.verso true
+
 /-!
 # Adjunctions in locally induced bicategories
 
@@ -18,8 +20,8 @@ inclusion pseudofunctor on adjunctions.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Proposition 2.7.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Proposition 2.7.
 -/
 
 public section

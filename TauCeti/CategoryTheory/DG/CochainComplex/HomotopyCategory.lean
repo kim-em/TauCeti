@@ -10,51 +10,59 @@ public import TauCeti.CategoryTheory.DG.ClosedCategory
 public import TauCeti.CategoryTheory.DG.CochainComplex.Basic
 public import TauCeti.CategoryTheory.DG.FullSubcategory
 public import TauCeti.CategoryTheory.DG.Functor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy category of the DG category of cochain complexes
 
-Cochain complexes in an `R`-linear preadditive category `C` form a differential graded category
-through the linear Hom complexes `CochainComplex.linearHomComplex`. This file identifies the
+Cochain complexes in an $`R`-linear preadditive category $`C` form a differential graded category
+through the linear Hom complexes {name}`CochainComplex.linearHomComplex`. This file identifies the
 ordinary
 categories attached to that DG category with Mathlib's categories of cochain complexes:
 
-* the closed degree-zero morphisms `F ⟶ G` are exactly the cochain maps, as an `R`-linear
-  equivalence with Mathlib's morphisms of complexes;
-* two cochain maps differ by the differential of a degree `-1` morphism exactly when they are
+* the closed degree-zero morphisms $`F \longrightarrow G` are exactly the cochain maps, as an
+  $`R`-linear equivalence with Mathlib's morphisms of complexes;
+* two cochain maps differ by the differential of a degree $`-1` morphism exactly when they are
   homotopic;
-* hence the underlying category of the enrichment, Mathlib's `ForgetEnrichment`, is equivalent to
-  `CochainComplex C ℤ`, and the homotopy category `H⁰` of the DG category is equivalent to
-  Mathlib's `HomotopyCategory C (ComplexShape.up ℤ)`, compatibly with the two quotient functors.
+* hence the underlying category of the enrichment, Mathlib's
+  {name (full := CategoryTheory.ForgetEnrichment)}`ForgetEnrichment`, is equivalent to
+  $`\operatorname{CochainComplex}(C, \mathbb{Z})`, and the homotopy category $`H^0` of the DG
+  category is equivalent to Mathlib's {name}`HomotopyCategory` of $`C` for the shape
+  {name}`ComplexShape.up` over $`\mathbb{Z}` (written ℤ), compatibly with the two quotient functors.
 
 These identifications are what allow constructions with the DG category of complexes, such as
 its differential graded nerve, to be compared with Mathlib's homotopy and derived categories of
-`C`. For instance, `C` may be the category of sheaves of modules on a ringed site.
+$`C`. For instance, $`C` may be the category of sheaves of modules on a ringed site.
 
 ## Main definitions
 
-* `TauCeti.cochainHomLinearEquivDGCycles`: cochain maps are the closed degree-zero morphisms.
-* `TauCeti.cochainComplexToDGClosed`: the functor from `CochainComplex C ℤ` to the underlying
-  category of the DG enrichment. It is fully faithful (`fullyFaithfulCochainComplexToDGClosed`)
+* {forward}`TauCeti.cochainHomLinearEquivDGCycles`: cochain maps are the closed degree-zero
+  morphisms.
+* {forward}`TauCeti.cochainComplexToDGClosed`: the functor from
+  $`\operatorname{CochainComplex}(C, \mathbb{Z})` to the underlying category of the DG enrichment.
+  It is fully faithful
+  ({forward (full := TauCeti.fullyFaithfulCochainComplexToDGClosed)}`fullyFaithfulCochainComplexToDGClosed`)
   and an equivalence.
-* `TauCeti.homotopyCategoryToDGHomotopyCategory`: the induced functor from Mathlib's homotopy
-  category to `H⁰` of the DG category. It is an `R`-linear equivalence.
+* {forward}`TauCeti.homotopyCategoryToDGHomotopyCategory`: the induced functor from Mathlib's
+  homotopy category to $`H^0` of the DG category. It is an $`R`-linear equivalence.
 
 ## Main results
 
-* `TauCeti.cochainHomLinearEquivDGCycles_sub_mem_dgBoundaries_iff`: the difference of two cochain
-  maps is a boundary exactly when the maps are homotopic.
-* `TauCeti.homOf_cochainHomLinearEquivDGCycles_eq_iff`: two cochain maps have the same class in
-  `H⁰` exactly when they are homotopic.
-* `TauCeti.quotient_comp_homotopyCategoryToDGHomotopyCategory`: the comparison of homotopy
+* {forward}`TauCeti.cochainHomLinearEquivDGCycles_sub_mem_dgBoundaries_iff`: the difference of two
+  cochain maps is a boundary exactly when the maps are homotopic.
+* {forward}`TauCeti.homOf_cochainHomLinearEquivDGCycles_eq_iff`: two cochain maps have the same
+  class in $`H^0` exactly when they are homotopic.
+* {forward}`TauCeti.quotient_comp_homotopyCategoryToDGHomotopyCategory`: the comparison of homotopy
   categories is compatible with the quotient functors.
-* `TauCeti.DGFullSubcategory.homotopyCategoryToDGHomotopyCategory_obj_eq`: on `H⁰` of a full DG
-  subcategory of cochain complexes, the inclusion agrees on objects with the comparison.
+* {forward}`TauCeti.DGFullSubcategory.homotopyCategoryToDGHomotopyCategory_obj_eq`: on $`H^0` of a
+  full DG subcategory of cochain complexes, the inclusion agrees on objects with the comparison.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Definition 1.3.2.1 and Remark 1.3.2.2.
-* B. Keller, *Deriving DG categories*, Section 2.2.
+* J. Lurie, _Higher Algebra_, Definition 1.3.2.1 and Remark 1.3.2.2.
+* B. Keller, _Deriving DG categories_, Section 2.2.
 -/
 
 public section
@@ -71,9 +79,9 @@ variable (R : Type v) [CommRing R] {C : Type u} [Category.{v} C] [Preadditive C]
 
 /-! ### Closed morphisms are cochain maps -/
 
-/-- **Closed degree-zero morphisms of cochain complexes are cochain maps**: the closed
-degree-zero elements of the Hom complex from `F` to `G` are exactly the cochains `Cochain.ofHom f`
-of cochain maps `f : F ⟶ G`. -/
+/-- *Closed degree-zero morphisms of cochain complexes are cochain maps*: the closed degree-zero
+elements of the Hom complex from {lean}`F` to {lean}`G` are exactly the cochains
+{name}`Cochain.ofHom` $`f` of cochain maps $`f : F \longrightarrow G`. -/
 def cochainHomLinearEquivDGCycles (F G : CochainComplex C ℤ) :
     (F ⟶ G) ≃ₗ[R] dgCycles R F G where
   toFun f := ⟨(Cochain.ofHom f : ModuleCat.of R (Cochain F G 0)),
@@ -85,14 +93,15 @@ def cochainHomLinearEquivDGCycles (F G : CochainComplex C ℤ) :
   map_add' f g := Subtype.ext (Cochain.ofHom_add f g)
   map_smul' r f := Subtype.ext (Cochain.ofHom_smul r f)
 
-/-- The closed morphism attached to a cochain map `f` is the cochain `Cochain.ofHom f`. -/
+/-- The closed morphism attached to a cochain map {lean}`f` is the cochain {lean}`Cochain.ofHom f`.
+-/
 @[simp]
 theorem cochainHomLinearEquivDGCycles_apply_coe {F G : CochainComplex C ℤ} (f : F ⟶ G) :
     ((cochainHomLinearEquivDGCycles R F G f : DGHom R 0 F G) : Cochain F G 0) = Cochain.ofHom f :=
   (rfl)
 
-/-- The cochain map attached to a closed degree-zero morphism `z` has the diagonal components of
-`z` as its components. -/
+/-- The cochain map attached to a closed degree-zero morphism {lean}`z` has the diagonal components
+of {lean}`z` as its components. -/
 @[simp]
 theorem cochainHomLinearEquivDGCycles_symm_apply_f {F G : CochainComplex C ℤ}
     (z : dgCycles R F G) (n : ℤ) :
@@ -100,7 +109,7 @@ theorem cochainHomLinearEquivDGCycles_symm_apply_f {F G : CochainComplex C ℤ}
       ((z : DGHom R 0 F G) : Cochain F G 0).v n n (add_zero n) :=
   (rfl)
 
-/-- **Boundaries are homotopies**: two cochain maps differ by the differential of a degree `-1`
+/-- *Boundaries are homotopies*: two cochain maps differ by the differential of a degree $`-1`
 morphism of the DG category of cochain complexes exactly when they are homotopic. -/
 theorem cochainHomLinearEquivDGCycles_sub_mem_dgBoundaries_iff {F G : CochainComplex C ℤ}
     (f g : F ⟶ G) :
@@ -135,8 +144,8 @@ theorem cochainHomLinearEquivDGCycles_id (K : CochainComplex C ℤ) :
 
 variable (C) in
 /-- The functor regarding a cochain map as a closed degree-zero morphism of the DG category of
-cochain complexes, that is, as a morphism of Mathlib's underlying category `ForgetEnrichment` of
-the enrichment. It is the identity on objects and an equivalence of categories. -/
+cochain complexes, that is, as a morphism of Mathlib's underlying category {name}`ForgetEnrichment`
+of the enrichment. It is the identity on objects and an equivalence of categories. -/
 @[expose]
 def cochainComplexToDGClosed :
     CochainComplex C ℤ ⥤
@@ -151,21 +160,22 @@ def cochainComplexToDGClosed :
       dgClosedHom_dgClosedHomOf]
     exact (dgCompZero_ofHom R f g).symm)
 
-/-- The functor `TauCeti.cochainComplexToDGClosed` is the identity on complexes. -/
+/-- The functor {name}`TauCeti.cochainComplexToDGClosed` is the identity on complexes. -/
 @[simp]
 theorem cochainComplexToDGClosed_obj (K : CochainComplex C ℤ) :
     (cochainComplexToDGClosed R C).obj K = ForgetEnrichment.of _ K :=
   (rfl)
 
-/-- The closed degree-zero component of the image of a cochain map `f` is `Cochain.ofHom f`. -/
+/-- The closed degree-zero component of the image of a cochain map {lean}`f` is
+{lean}`Cochain.ofHom f`. -/
 @[simp]
 theorem dgClosedHom_cochainComplexToDGClosed_map {F G : CochainComplex C ℤ} (f : F ⟶ G) :
     dgClosedHom R ((cochainComplexToDGClosed R C).map f) =
       (cochainHomLinearEquivDGCycles R F G f).val :=
   dgClosedHom_dgClosedHomOf R _ _
 
-/-- The degree-`p` component of the closed degree-zero morphism of a cochain map `f` is the
-component `f.f p`. -/
+/-- The degree-{lean}`p` component of the closed degree-zero morphism of a cochain map {lean}`f` is
+the component {lean}`f.f p`. -/
 theorem dgClosedHom_cochainComplexToDGClosed_map_v {F G : CochainComplex C ℤ} (f : F ⟶ G)
     (p : ℤ) :
     (dgClosedHom R ((cochainComplexToDGClosed R C).map f) : Cochain F G 0).v p p (add_zero p) =
@@ -173,8 +183,9 @@ theorem dgClosedHom_cochainComplexToDGClosed_map_v {F G : CochainComplex C ℤ} 
   rw [dgClosedHom_cochainComplexToDGClosed_map, cochainHomLinearEquivDGCycles_apply_coe]
   exact Cochain.ofHom_v f p
 
-/-- The functor `TauCeti.cochainComplexToDGClosed` is fully faithful: a morphism of the underlying
-category is the image of the cochain map corresponding to its closed degree-zero component. -/
+/-- The functor {name}`TauCeti.cochainComplexToDGClosed` is fully faithful: a morphism of the
+underlying category is the image of the cochain map corresponding to its closed degree-zero
+component. -/
 def fullyFaithfulCochainComplexToDGClosed : (cochainComplexToDGClosed R C).FullyFaithful where
   preimage {F G} g :=
     (cochainHomLinearEquivDGCycles R F G).symm ⟨dgClosedHom R g, dgClosedHom_mem_dgCycles R g⟩
@@ -219,8 +230,9 @@ theorem cochainComplexToDGClosed_comp_dgClosedToHomotopy_map {F G : CochainCompl
 
 variable (C) in
 /-- The functor from Mathlib's homotopy category of cochain complexes to the homotopy category
-`H⁰` of the DG category of cochain complexes, sending the class of a cochain map to the class of
-the corresponding closed degree-zero morphism. It is an `R`-linear equivalence of categories. -/
+$`H^0` of the DG category of cochain complexes, sending the class of a cochain map to the class of
+the corresponding closed degree-zero morphism. It is an {lean}`R`-linear equivalence of categories.
+-/
 @[expose]
 def homotopyCategoryToDGHomotopyCategory :
     HomotopyCategory C (ComplexShape.up ℤ) ⥤ DGHomotopyCategory R (CochainComplex C ℤ) :=
@@ -244,8 +256,8 @@ theorem homotopyCategoryToDGHomotopyCategory_obj_quotient_obj (K : CochainComple
       DGHomotopyCategory.of R K :=
   (rfl)
 
-/-- The comparison functor sends the homotopy class of a cochain map `f` to the class in `H⁰` of
-the closed degree-zero morphism `Cochain.ofHom f`. -/
+/-- The comparison functor sends the homotopy class of a cochain map {lean}`f` to the class in
+$`H^0` of the closed degree-zero morphism {lean}`Cochain.ofHom f`. -/
 @[simp]
 theorem homotopyCategoryToDGHomotopyCategory_map_quotient_map {F G : CochainComplex C ℤ}
     (f : F ⟶ G) :
@@ -299,9 +311,9 @@ instance : (homotopyCategoryToDGHomotopyCategory R C).Linear R where
 
 namespace DGFullSubcategory
 
-/-- Including an object of `H⁰` of a full DG subcategory of cochain complexes into `H⁰` of all
+/-- Including an object of $`H^0` of a full DG subcategory of cochain complexes into $`H^0` of all
 cochain complexes gives the image of the class of its underlying complex under the comparison
-`TauCeti.homotopyCategoryToDGHomotopyCategory` with Mathlib's homotopy category. -/
+{name}`TauCeti.homotopyCategoryToDGHomotopyCategory` with Mathlib's homotopy category. -/
 theorem homotopyCategoryToDGHomotopyCategory_obj_eq {P : CochainComplex C ℤ → Prop}
     (X : DGHomotopyCategory R (DGFullSubcategory P)) :
     (homotopyCategoryToDGHomotopyCategory R C).obj

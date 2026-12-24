@@ -9,25 +9,30 @@ public import TauCeti.CategoryTheory.Bicategory.Path.Strict
 public import TauCeti.CategoryTheory.Bicategory.Basic
 public import TauCeti.CategoryTheory.Bicategory.Functor.Prelax
 public import TauCeti.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of strict path bicategories
 
-Every strict 2-functor `F : StrictPseudofunctor B C` between arbitrary bicategories acts on
-the strict path bicategories `TauCeti.Bicategory.Paths B → TauCeti.Bicategory.Paths C`. On
-1-cells it applies `Prefunctor.mapPath` to each path of generating 1-morphisms; on 2-cells
-it applies `F.map₂`, conjugated by the canonical identification `F.map p.eval = (mapPath p).eval`
-between evaluation before and after mapping.
+Every strict 2-functor $`F` of type {name}`CategoryTheory.StrictPseudofunctor` from $`B` to $`C`
+between arbitrary bicategories acts on the strict path bicategories
+{forward_lean}`TauCeti.Bicategory.Paths B → TauCeti.Bicategory.Paths C`. On 1-cells it applies
+{name}`Prefunctor.mapPath` to each path of generating 1-morphisms; on 2-cells it applies
+{name}`CategoryTheory.PrelaxFunctorStruct.map₂` of $`F`, conjugated by the canonical identification
+$`F(\operatorname{eval}(p)) = \operatorname{eval}(\operatorname{mapPath}(p))` between evaluation
+before and after mapping.
 
-The comparison isomorphisms `Quiver.Path.evalCons` and `Quiver.Path.evalComp` are preserved
-by `F` up to the strictness equality transports of `F`, so the induced map preserves path
-whiskering, identities, and composition strictly. This construction preserves identity strict
+The comparison isomorphisms {name}`Quiver.Path.evalCons` and {name}`Quiver.Path.evalComp` are
+preserved by $`F` up to the strictness equality transports of $`F`, so the induced map preserves
+path whiskering, identities, and composition strictly. This construction preserves identity strict
 2-functors and composition of strict 2-functors.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; arXiv:2506.23651, Proposition 2.5.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; arXiv:2506.23651, Proposition 2.5.
 -/
 
 public section
@@ -43,8 +48,8 @@ variable {B : Type u₁} [Bicategory.{w₁, v₁} B]
   {C : Type u₂} [Bicategory.{w₂, v₂} C]
   {E : Type u₃} [Bicategory.{w₃, v₃} E]
 
-/-- Evaluating a path in `B` and mapping by a strict 2-functor equals evaluating the mapped
-path in `C`. -/
+/-- Evaluating a path in {lean}`B` and mapping by a strict 2-functor equals evaluating the mapped
+path in {lean}`C`. -/
 theorem map_pathEval (F : StrictPseudofunctor B C) {a b : B} (p : Path a b) :
     F.map p.eval = (F.toPrefunctor.mapPath p).eval := by
   induction p with
@@ -82,8 +87,8 @@ private theorem evalCons_hom_heq {C : Type*} [Bicategory C] {a b c : C}
   subst hp
   rfl
 
-/-- A strict 2-functor preserves the single-step evaluation comparison `Quiver.Path.evalCons`,
-up to the strictness equality transports of `F`. -/
+/-- A strict 2-functor preserves the single-step evaluation comparison {name}`Quiver.Path.evalCons`,
+up to the strictness equality transports of {lean}`F`. -/
 theorem map₂_evalCons_hom (F : StrictPseudofunctor B C) {a b c : B}
     (p : Path a b) (f : b ⟶ c) :
     F.map₂ (Path.evalCons p f).hom =
@@ -124,7 +129,7 @@ theorem map₂_evalCons_hom (F : StrictPseudofunctor B C) {a b c : B}
       evalCons_hom_heq (Prefunctor.mapPath_cons F.toPrefunctor p g).symm (F.map f)
     exact h0.trans (h1.trans (h2.trans (h3.symm.trans h4)))
 
-/-- A strict 2-functor preserves the inverse of `Quiver.Path.evalCons`. -/
+/-- A strict 2-functor preserves the inverse of {name}`Quiver.Path.evalCons`. -/
 theorem map₂_evalCons_inv (F : StrictPseudofunctor B C) {a b c : B}
     (p : Path a b) (f : b ⟶ c) :
     F.map₂ (Path.evalCons p f).inv =
@@ -235,8 +240,8 @@ private theorem map₂_evalComp_hom_cons_middle (F : StrictPseudofunctor B C) {a
   have h4 := F.map_comp_pathEval p (q.cons f)
   exact heq_comp h0 h1 h4 he1 (heq_comp h1 h2 h4 he2 (heq_comp h2 h3 h4 he3 he4))
 
-/-- A strict 2-functor preserves the concatenation evaluation comparison `Quiver.Path.evalComp`,
-up to the strictness equality transports of `F`. -/
+/-- A strict 2-functor preserves the concatenation evaluation comparison
+{name}`Quiver.Path.evalComp`, up to the strictness equality transports of {lean}`F`. -/
 theorem map₂_evalComp_hom (F : StrictPseudofunctor B C) {a b : B} (p : Path a b) :
     ∀ {c : B} (q : Path b c),
       F.map₂ (Path.evalComp p q).hom =
@@ -277,7 +282,7 @@ theorem map₂_evalComp_hom (F : StrictPseudofunctor B C) {a b : B} (p : Path a 
     exact ((evalComp_cons_expand F p q f).trans
       (map₂_evalComp_hom_cons_middle F p q f ih)).trans hcomp_rhs
 
-/-- A strict 2-functor preserves the inverse of `Quiver.Path.evalComp`. -/
+/-- A strict 2-functor preserves the inverse of {name}`Quiver.Path.evalComp`. -/
 theorem map₂_evalComp_inv (F : StrictPseudofunctor B C) {a b c : B}
     (p : Path a b) (q : Path b c) :
     F.map₂ (Path.evalComp p q).inv =
@@ -290,8 +295,8 @@ theorem map₂_evalComp_inv (F : StrictPseudofunctor B C) {a b c : B}
     (F.map_comp_pathEval p q)
     (F.map₂_evalComp_hom p q)
 
-/-- A strict 2-functor preserves left path whiskering `Quiver.Path.whiskerLeftEval` up to
-the evaluation and concatenation equality transports of `F`. -/
+/-- A strict 2-functor preserves left path whiskering {name}`Quiver.Path.whiskerLeftEval` up to
+the evaluation and concatenation equality transports of {lean}`F`. -/
 theorem map₂_whiskerLeftEval (F : StrictPseudofunctor B C) {a b c : B}
     (p : Path a b) {q q' : Path b c} (θ : q.eval ⟶ q'.eval) :
     F.map₂ (Path.whiskerLeftEval p θ) =
@@ -330,8 +335,8 @@ theorem map₂_whiskerLeftEval (F : StrictPseudofunctor B C) {a b c : B}
           he2 he3)).trans
       (heq_of_eq (Path.whiskerLeftEval_def _ φ).symm))
 
-/-- A strict 2-functor preserves right path whiskering `Quiver.Path.whiskerRightEval` up to
-the evaluation and concatenation equality transports of `F`. -/
+/-- A strict 2-functor preserves right path whiskering {name}`Quiver.Path.whiskerRightEval` up to
+the evaluation and concatenation equality transports of {lean}`F`. -/
 theorem map₂_whiskerRightEval (F : StrictPseudofunctor B C) {a b c : B}
     {p p' : Path a b} (θ : p.eval ⟶ p'.eval) (q : Path b c) :
     F.map₂ (Path.whiskerRightEval θ q) =
@@ -425,8 +430,8 @@ theorem mapPaths_map₂ (F : StrictPseudofunctor B C) {a b : TauCeti.Bicategory.
           (eqToHom (F.map_pathEval q) : F.map q.eval ⟶ (F.toPrefunctor.mapPath q).eval) :
         (F.toPrefunctor.mapPath p).eval ⟶ (F.toPrefunctor.mapPath q).eval) := (rfl)
 
-/-- On 2-cells between singleton paths, `F.mapPaths` agrees directly with `F.map₂` without
-any boundary transport. -/
+/-- On 2-cells between singleton paths, {lean}`F.mapPaths` agrees directly with {lean}`F.map₂`
+without any boundary transport. -/
 @[simp]
 theorem mapPaths_map₂_toPath (F : StrictPseudofunctor B C) {x y : B} {f g : x ⟶ y}
     (θ : f ⟶ g) :
@@ -436,7 +441,7 @@ theorem mapPaths_map₂_toPath (F : StrictPseudofunctor B C) {x y : B} {f g : x 
   have h' := (conj_eqToHom_iff_heq' (C := (F.obj x ⟶ F.obj y)) ..).mp h
   exact eq_of_heq h'
 
-/-- The induced path 2-functor preserves left whiskering `Quiver.Path.whiskerLeftEval` up to
+/-- The induced path 2-functor preserves left whiskering {name}`Quiver.Path.whiskerLeftEval` up to
 the path-concatenation equality transports. -/
 theorem mapPaths_map₂_whiskerLeftEval (F : StrictPseudofunctor B C) {a b c : B}
     (p : Path a b) {q q' : Path b c} (θ : q.eval ⟶ q'.eval) :
@@ -451,7 +456,7 @@ theorem mapPaths_map₂_whiskerLeftEval (F : StrictPseudofunctor B C) {a b c : B
     Paths.comp_def, Paths.comp₂_def, Paths.eqToHom_def, Paths.whiskerLeft_def] at h
   exact h
 
-/-- The induced path 2-functor preserves right whiskering `Quiver.Path.whiskerRightEval` up to
+/-- The induced path 2-functor preserves right whiskering {name}`Quiver.Path.whiskerRightEval` up to
 the path-concatenation equality transports. -/
 theorem mapPaths_map₂_whiskerRightEval (F : StrictPseudofunctor B C) {a b c : B}
     {p p' : Path a b} (θ : p.eval ⟶ p'.eval) (q : Path b c) :

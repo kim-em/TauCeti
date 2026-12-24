@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Adjunction.Basic
 
+set_option doc.verso true
+
 /-!
 # Monic counits and epic units under composition with an equivalence
 
@@ -18,7 +20,8 @@ public section
 
 namespace CategoryTheory.Adjunction
 
-/-- If the counit of `adj` is monic at `M`, so is the counit of `e.toAdjunction.comp adj`. -/
+/-- If the counit of {lean}`adj` is monic at {lean}`M`, so is the counit of
+{lean}`e.toAdjunction.comp adj`. -/
 @[to_dual epi_comp_unit_app_of_equivalence
   /-- If the unit of `adj` is epic at `M`, so is the unit of `adj.comp e.toAdjunction'`. -/]
 theorem mono_comp_counit_app_of_equivalence

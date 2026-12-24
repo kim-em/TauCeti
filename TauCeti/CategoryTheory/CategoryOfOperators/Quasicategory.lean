@@ -8,42 +8,48 @@ module
 public import TauCeti.AlgebraicTopology.Quasicategory.SymmetricMonoidal
 public import TauCeti.CategoryTheory.CategoryOfOperators.Segal
 import TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.Nerve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric monoidal quasicategory of a symmetric monoidal category
 
-Let `C` be a symmetric monoidal category, with category of operators `C^⊗` over the category
-`Fin_*` of finite pointed sets. The map of nerves `N(C^⊗) ⟶ N(Fin_*)` is a symmetric monoidal
-quasicategory. Its underlying quasicategory, the fiber over `⟨1⟩`, is strictly isomorphic to the
-nerve of `C` (`TauCeti.CategoryOfOperators.nerveFiberOneIso`).
+Let $`C` be a symmetric monoidal category, with category of operators $`C^{\otimes}` over the
+category $`\mathrm{Fin}_*` of finite pointed sets. The map of nerves
+$`N(C^{\otimes}) \longrightarrow N(\mathrm{Fin}_*)` is a symmetric monoidal quasicategory. Its
+underlying quasicategory, the fiber over $`\langle1\rangle`, is strictly isomorphic to the nerve of
+$`C` ({name}`TauCeti.CategoryOfOperators.nerveFiberOneIso`).
 
-The map is a coCartesian fibration because every map of `Fin_*` has strongly coCartesian lifts,
-whose targets are the families of tensor products over its fibers. The cylinders over the inert
-projections `ρ i : ⟨n⟩ ⟶ ⟨1⟩` have strongly coCartesian vertical edges, so they are coCartesian
-transports. Their Segal map is the strict coordinate isomorphism from the fiber over `⟨n⟩` to the
-product of `n` copies of the fiber over `⟨1⟩`.
+The map is a coCartesian fibration because every map of $`\mathrm{Fin}_*` has strongly coCartesian
+lifts, whose targets are the families of tensor products over its fibers. The cylinders over the
+inert projections $`\rho i : \langle n\rangle \longrightarrow \langle1\rangle` have strongly
+coCartesian vertical edges, so they are coCartesian transports. Their Segal map is the strict
+coordinate isomorphism from the fiber over $`\langle n\rangle` to the product of $`n` copies of the
+fiber over $`\langle1\rangle`.
 
 ## Main definitions
 
-* `TauCeti.CategoryOfOperators.nerveFiberProjectionTransport`: the coCartesian transport along an
-  inert projection that sends a family to the singleton family of its selected member.
+* {forward}`TauCeti.CategoryOfOperators.nerveFiberProjectionTransport`: the coCartesian transport
+  along an inert projection that sends a family to the singleton family of its selected member.
 
 ## Main results
 
-* `TauCeti.CategoryOfOperators.coCartesianFibration_nerveMap_toFinPointed`: the nerve of the
-  category of operators is a coCartesian fibration over the nerve of `Fin_*`.
-* `TauCeti.CategoryOfOperators.symmetricMonoidal_nerveMap_toFinPointed`: it is a symmetric monoidal
-  quasicategory.
-* `TauCeti.CategoryOfOperators.piFunctor_nerveFiberProjectionTransport_comp_map`: under the
-  identification of the fiber over `⟨1⟩` with the nerve of `C`, the Segal map of these transports is
-  the coordinate isomorphism `nerveFiberPiIso`.
-* `TauCeti.CategoryOfOperators.isIso_nerveMap_toFinPointed`: for the symmetric monoidal category
-  with one object and one morphism, it is isomorphic to the terminal symmetric monoidal
-  quasicategory, the identity of the nerve of `Fin_*`.
+* {forward}`TauCeti.CategoryOfOperators.coCartesianFibration_nerveMap_toFinPointed`: the nerve of
+  the category of operators is a coCartesian fibration over the nerve of $`\mathrm{Fin}_*`.
+* {forward}`TauCeti.CategoryOfOperators.symmetricMonoidal_nerveMap_toFinPointed`: it is a symmetric
+  monoidal quasicategory.
+* {forward}`TauCeti.CategoryOfOperators.piFunctor_nerveFiberProjectionTransport_comp_map`: under the
+  identification of the fiber over $`\langle1\rangle` with the nerve of $`C`, the Segal map of these
+  transports is the coordinate isomorphism
+  {forward_lean (ns := TauCeti.CategoryOfOperators)}`nerveFiberPiIso`.
+* {forward}`TauCeti.CategoryOfOperators.isIso_nerveMap_toFinPointed`: for the symmetric monoidal
+  category with one object and one morphism, it is isomorphic to the terminal symmetric monoidal
+  quasicategory, the identity of the nerve of $`\mathrm{Fin}_*`.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Construction 2.0.0.1 and Definition 2.0.0.7.
+* J. Lurie, _Higher Algebra_, Construction 2.0.0.1 and Definition 2.0.0.7.
 -/
 
 public section
@@ -57,16 +63,17 @@ namespace TauCeti.CategoryOfOperators
 
 variable (C : Type u) [Category.{v} C] [MonoidalCategory C] [SymmetricCategory C]
 
-/-- **The nerve of the category of operators is a coCartesian fibration** over the nerve of the
+/-- *The nerve of the category of operators is a coCartesian fibration* over the nerve of the
 category of finite pointed sets. -/
 instance coCartesianFibration_nerveMap_toFinPointed :
     CoCartesianFibration (nerveMap (toFinPointed.{max u v} C)) :=
   (nerve.coCartesianFibration_nerveMap_iff _).2 fun {X} _ f ↦
     ⟨X.pushforward f, X.toPushforward f, inferInstance⟩
 
-/-- The coCartesian transport along the inert projection `ρ i : ⟨n⟩ ⟶ ⟨1⟩` whose functor sends a
-family over `⟨n⟩` to the singleton family of its member at `i`, and whose homotopy is the cylinder
-of the lifts of `ρ i`. -/
+/-- The coCartesian transport along the inert projection
+$`\rho i : \langle n\rangle \longrightarrow \langle1\rangle` whose functor sends a family over
+$`\langle n\rangle` to the singleton family of its member at {lean}`i`, and whose homotopy is the
+cylinder of the lifts of $`\rho i`. -/
 noncomputable def nerveFiberProjectionTransport (b : FinPointed.{max u v}) (i : Fin b.len) :
     CoCartesianTransport (nerveMap (toFinPointed C)) (nerve.edgeMk (FinPointed.ρ i)) where
   functor := nerveFiberProjection C b i
@@ -99,9 +106,9 @@ lemma piFunctor_nerveFiberProjectionTransport (b : FinPointed.{max u v}) :
     (CoCartesianTransport.piFunctor_π (nerveFiberProjectionTransport C b) i).trans <|
       (nerveFiberProjectionTransport_functor C b i).trans (Pi.lift_comp_π _ i).symm
 
-/-- Under the identification of the fiber over `⟨1⟩` with the nerve of `C`, the Segal map of the
-projection transports is the coordinate isomorphism from the fiber over `⟨n⟩` to the product of
-`n` copies of the nerve of `C`. -/
+/-- Under the identification of the fiber over $`\langle1\rangle` with the nerve of {lean}`C`, the
+Segal map of the projection transports is the coordinate isomorphism from the fiber over
+$`\langle n\rangle` to the product of $`n` copies of the nerve of {lean}`C`. -/
 @[reassoc]
 lemma piFunctor_nerveFiberProjectionTransport_comp_map (b : FinPointed.{max u v}) :
     piFunctor (nerveFiberProjectionTransport C b) ≫
@@ -109,10 +116,10 @@ lemma piFunctor_nerveFiberProjectionTransport_comp_map (b : FinPointed.{max u v}
   rw [piFunctor_nerveFiberProjectionTransport, ← pi_lift_nerveFiberProjection]
   exact Pi.hom_ext _ _ fun i ↦ by simp [-nerveFiberOneIso_hom]
 
-/-- **The symmetric monoidal quasicategory of a symmetric monoidal category.** For a symmetric
-monoidal category `C`, the nerve of its category of operators is a symmetric monoidal quasicategory
-over the nerve of the category of finite pointed sets. Its underlying quasicategory is the nerve of
-`C`, by `nerveFiberOneIso`. -/
+/-- *The symmetric monoidal quasicategory of a symmetric monoidal category.* For a symmetric
+monoidal category {lean}`C`, the nerve of its category of operators is a symmetric monoidal
+quasicategory over the nerve of the category of finite pointed sets. Its underlying quasicategory is
+the nerve of {lean}`C`, by {name}`nerveFiberOneIso`. -/
 instance symmetricMonoidal_nerveMap_toFinPointed :
     SymmetricMonoidal.{max u v} (nerveMap (toFinPointed.{max u v} C)) where
   isSegal := (isSegal_iff _).2 fun b ↦ ⟨nerveFiberProjectionTransport C b, by

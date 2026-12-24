@@ -10,6 +10,8 @@ public import TauCeti.CategoryTheory.Minimal
 import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 import TauCeti.CategoryTheory.Exact.Abelian
 
+set_option doc.verso true
+
 /-!
 # Minimal morphisms and almost-split sequences
 
@@ -18,22 +20,22 @@ right minimal is almost split. Dually, left almost splitness and left minimality
 initial map suffice. These criteria let a construction of an almost-split sequence supply
 only one of its two lifting properties.
 
-The predicates `TauCeti.IsRightMinimal` and `TauCeti.IsLeftMinimal` assert that every
-endomorphism fixing the specified map is invertible.
-No finite-length or locality hypothesis is needed when minimality is supplied. If the opposite
-end has a local endomorphism ring, non-splitness already implies minimality, so a single
-almost-split lifting property suffices. Conversely, the maps of an almost-split sequence are
-always minimal, since its ends have local endomorphism rings by
-`TauCeti.IsLeftAlmostSplit.isLocalRing_end` and `TauCeti.IsRightAlmostSplit.isLocalRing_end`.
+The predicates {name}`TauCeti.IsRightMinimal` and {name}`TauCeti.IsLeftMinimal` assert that every
+endomorphism fixing the specified map is invertible. No finite-length or locality hypothesis is
+needed when minimality is supplied. If the opposite end has a local endomorphism ring, non-splitness
+already implies minimality, so a single almost-split lifting property suffices. Conversely, the maps
+of an almost-split sequence are always minimal, since its ends have local endomorphism rings by
+{name}`TauCeti.IsLeftAlmostSplit.isLocalRing_end` and
+{name}`TauCeti.IsRightAlmostSplit.isLocalRing_end`.
 
-The pushout argument uses `TauCeti.shortExact_cobaseChange`.
+The pushout argument uses {name}`TauCeti.shortExact_cobaseChange`.
 
 Minimality is invariant under composition with an isomorphism by
-`TauCeti.IsRightMinimal.iso_comp` and `TauCeti.IsLeftMinimal.comp_iso`.
+{name}`TauCeti.IsRightMinimal.iso_comp` and {name}`TauCeti.IsLeftMinimal.comp_iso`.
 
 ## References
 
-* M. Auslander, I. Reiten, S. Smalø, *Representation Theory of Artin Algebras*, V.1.
+* M. Auslander, I. Reiten, S. Smalø, _Representation Theory of Artin Algebras_, V.1.
 -/
 
 public section
@@ -161,8 +163,8 @@ open CategoryTheory
 
 variable {C : Type u} [Category.{v} C]
 
-/-- Two right minimal right almost-split morphisms `f : X ⟶ Y` and `g : X' ⟶ Y`
-have an isomorphism `e : X ≅ X'` satisfying `e.hom ≫ g = f`. -/
+/-- Two right minimal right almost-split morphisms $`f : X \longrightarrow Y` and
+$`g : X' \longrightarrow Y` have an isomorphism $`e : X \cong X'` satisfying $`g \circ e = f`. -/
 theorem IsRightAlmostSplit.exists_iso_of_minimal {X X' Y : C}
     {f : X ⟶ Y} {g : X' ⟶ Y} (hf : IsRightAlmostSplit f) (hg : IsRightAlmostSplit g)
     (hminf : IsRightMinimal f) (hming : IsRightMinimal g) :

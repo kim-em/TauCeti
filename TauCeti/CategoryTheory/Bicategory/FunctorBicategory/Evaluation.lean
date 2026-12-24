@@ -7,12 +7,14 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.FunctorBicategory.Pseudo
 
+set_option doc.verso true
+
 /-!
 # Evaluation of pseudofunctors
 
 Evaluation at an object of a bicategory acts on pseudofunctors, strong transformations,
 and modifications. It is itself a pseudofunctor, with identity unit and composition
-comparisons. Evaluation at a varying object is pseudofunctorial as well: a `1`-morphism
+comparisons. Evaluation at a varying object is pseudofunctorial as well: a $`1`-morphism
 induces a strong transformation between evaluations, whose naturality cell is the inverse
 of the naturality cell of the strong transformation being evaluated.
 
@@ -21,7 +23,7 @@ without discarding their naturality or their modification data.
 
 ## References
 
-* Niles Johnson and Donald Yau, *2-Dimensional Categories*, Oxford University Press
+* Niles Johnson and Donald Yau, _2-Dimensional Categories_, Oxford University Press
   (2021), Chapter 4, for strong transformations and modifications.
 
 The construction uses Mathlib's bicategory of pseudofunctors and its pointwise
@@ -75,8 +77,8 @@ Its unit and composition comparisons are identities. -/
 @[simp] lemma eval_mapComp (a : B) {F G H : B ⥤ᵖ C} (η : F ⟶ G) (θ : G ⟶ H) :
     (eval C a).mapComp η θ = Iso.refl _ := (rfl)
 
-/-- A `1`-morphism induces a strong transformation between evaluation pseudofunctors.
-Its component at `F` is `F.map f`; its naturality is the inverse of the naturality of the
+/-- A $`1`-morphism induces a strong transformation between evaluation pseudofunctors.
+Its component at $`F` is $`F(f)`; its naturality is the inverse of the naturality of the
 strong transformation being evaluated. -/
 -- Expose the components so the naturality cell has its original endpoints.
 @[expose] def evaluationMap {a b : B} (f : a ⟶ b) : eval C a ⟶ eval C b where
@@ -118,7 +120,7 @@ strong transformation being evaluated. -/
     {F G : B ⥤ᵖ C} (η : F ⟶ G) :
     (evaluationMap (C := C) f).naturality η = (η.naturality f).symm := (rfl)
 
-/-- A `2`-morphism induces a modification between the corresponding evaluation maps. -/
+/-- A $`2`-morphism induces a modification between the corresponding evaluation maps. -/
 def evaluationMap₂ {a b : B} {f g : a ⟶ b} (α : f ⟶ g) :
     evaluationMap (C := C) f ⟶ evaluationMap g where
   as.app F := F.map₂ α
@@ -135,7 +137,7 @@ def evaluationMap₂ {a b : B} {f g : a ⟶ b} (α : f ⟶ g) :
 @[simp] lemma evaluationMap₂_as_app {a b : B} {f g : a ⟶ b} (α : f ⟶ g)
     (F : B ⥤ᵖ C) : (evaluationMap₂ (C := C) α).as.app F = F.map₂ α := (rfl)
 
-/-- Evaluation of the identity `1`-morphism is the identity transformation, by the unit
+/-- Evaluation of the identity $`1`-morphism is the identity transformation, by the unit
 comparisons of the evaluated pseudofunctors. -/
 def evaluationMapId (a : B) : evaluationMap (C := C) (𝟙 a) ≅ 𝟙 (eval C a) :=
   isoMk (fun F => F.mapId a) fun η => by

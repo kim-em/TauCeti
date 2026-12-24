@@ -10,48 +10,53 @@ public import TauCeti.CategoryTheory.DG.Basic
 public import TauCeti.CategoryTheory.Enriched.TensorProduct
 
 import Mathlib.LinearAlgebra.Quotient.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of differential graded categories
 
-The tensor product of two differential graded categories `C` and `D` over `R` has the pairs
-`(X, Y)` as objects, and its Hom complex from `(X, Y)` to `(X', Y')` is the tensor product
-`Hom(X, X') ⊗ Hom(Y, Y')` of cochain complexes. It is the tensor product
-`TauCeti.tensorEnrichedCategory` of categories enriched in cochain complexes of `R`-modules,
-whose braiding is the Koszul braiding `TauCeti.koszulBraidedCategory`.
+The tensor product of two differential graded categories $`C` and $`D` over $`R` has the pairs
+$`(X, Y)` as objects, and its Hom complex from $`(X, Y)` to $`(X', Y')` is the tensor product
+$`\operatorname{Hom}(X, X') \otimes \operatorname{Hom}(Y, Y')` of cochain complexes. It is the
+tensor product {name}`TauCeti.tensorEnrichedCategory` of categories enriched in cochain complexes of
+$`R`-modules, whose braiding is the Koszul braiding {name}`TauCeti.koszulBraidedCategory`.
 
-This file makes the structure explicit on homogeneous morphisms. For `f : X ⟶ X'` of degree `p`
-and `g : Y ⟶ Y'` of degree `q`, the morphism `f ⊗ g : (X, Y) ⟶ (X', Y')` of degree `p + q` is
-`TauCeti.dgTensorHom f g`. Every morphism of the tensor product is a sum of these, and
+This file makes the structure explicit on homogeneous morphisms. For $`f : X \longrightarrow X'` of
+degree $`p` and $`g : Y \longrightarrow Y'` of degree $`q`, the morphism
+$`f \otimes g : (X, Y) \longrightarrow (X', Y')` of degree $`p + q` is
+{forward}`TauCeti.dgTensorHom` applied to $`f` and $`g`. Every morphism of the tensor product is a
+sum of these, and
 
-* `d (f ⊗ g) = d f ⊗ g + (-1) ^ p • f ⊗ d g`;
-* `dgComp (f ⊗ g) (f' ⊗ g') = (-1) ^ (q * p') • dgComp f f' ⊗ dgComp g g'`, where `p'` is the
-  degree of `f'`: composition moves `g` past `f'`, with the Koszul sign;
-* the identity of `(X, Y)` is `1_X ⊗ 1_Y`.
+* $`d (f \otimes g) = d f \otimes g + (-1)^p \cdot f \otimes d g`;
+* $`\operatorname{dgComp}(f \otimes g, f' \otimes g') = (-1)^{q p'} \cdot \operatorname{dgComp}(f, f') \otimes \operatorname{dgComp}(g, g')`,
+  where $`p'` is the degree of $`f'`: composition moves $`g` past $`f'`, with the Koszul sign;
+* the identity of $`(X, Y)` is $`1_X \otimes 1_Y`.
 
 Tensor products are how DG bimodules are compared with modules: a DG bimodule with a left action
-of `A` and a right action of `B` is a right DG module over the tensor product of the opposite of
-`A` with `B`.
+of $`A` and a right action of $`B` is a right DG module over the tensor product of the opposite of
+$`A` with $`B`.
 
 ## Main definitions
 
-* `TauCeti.dgTensorHom`: the tensor product of two homogeneous morphisms.
+* {forward}`TauCeti.dgTensorHom`: the tensor product of two homogeneous morphisms.
 
 ## Main results
 
-* `TauCeti.dgTensorHom_induction`: the tensor products of homogeneous morphisms span every
-  `R`-module of morphisms of a fixed degree.
-* `TauCeti.dgDifferential_dgTensorHom`: the differential of a tensor product of morphisms.
-* `TauCeti.dgCompMap_tensor`: composition on a homogeneous summand of the tensor product.
-* `TauCeti.dgComp_dgTensorHom`: composition of tensor products of morphisms, with its Koszul
-  sign.
-* `TauCeti.dgId_tensor`: identities are tensor products of identities.
+* {forward}`TauCeti.dgTensorHom_induction`: the tensor products of homogeneous morphisms span every
+  $`R`-module of morphisms of a fixed degree.
+* {forward}`TauCeti.dgDifferential_dgTensorHom`: the differential of a tensor product of morphisms.
+* {forward}`TauCeti.dgCompMap_tensor`: composition on a homogeneous summand of the tensor product.
+* {forward}`TauCeti.dgComp_dgTensorHom`: composition of tensor products of morphisms, with its
+  Koszul sign.
+* {forward}`TauCeti.dgId_tensor`: identities are tensor products of identities.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 1.
-* V. Drinfeld, *DG quotients of DG categories*, Section 2.
-* G. M. Kelly, *Basic concepts of enriched category theory*, Section 1.4.
+* B. Keller, _Deriving DG categories_, Section 1.
+* V. Drinfeld, _DG quotients of DG categories_, Section 2.
+* G. M. Kelly, _Basic concepts of enriched category theory_, Section 1.4.
 -/
 
 public section
@@ -64,15 +69,16 @@ universe v u₁ u₂
 
 variable (R : Type v) [CommRing R] {C : Type u₁} {D : Type u₂} [DGCategory R C] [DGCategory R D]
 
-/-- The tensor product `f ⊗ g : X ⟶ Y` in the tensor product of two differential graded
-categories, of degree `n = p + q`, of a morphism `f : X.1 ⟶ Y.1` of degree `p` and a morphism
-`g : X.2 ⟶ Y.2` of degree `q`. -/
+/-- The tensor product $`f \otimes g : X \longrightarrow Y` in the tensor product of two
+differential graded categories, of degree $`n = p + q`, of a morphism {lean}`f` from {lean}`X.1` to
+{lean}`Y.1` of degree {lean}`p` and a morphism {lean}`g` from {lean}`X.2` to {lean}`Y.2` of degree
+{lean}`q`. -/
 noncomputable def dgTensorHom {X Y : C × D} {p q n : ℤ} (f : DGHom R p X.1 Y.1)
     (g : DGHom R q X.2 Y.2) (h : p + q = n) : DGHom R n X Y :=
   (ιTensorObj (dgHomComplex R X.1 Y.1) (dgHomComplex R X.2 Y.2) p q n h).hom (f ⊗ₜ g)
 
-/-- The tensor product of two homogeneous morphisms is the image of `f ⊗ₜ g` under the inclusion
-of the bidegree-`(p, q)` summand of the tensor product of the two Hom complexes. -/
+/-- The tensor product of two homogeneous morphisms is the image of {lean}`f ⊗ₜ[R] g` under the
+inclusion of the bidegree-$`(p, q)` summand of the tensor product of the two Hom complexes. -/
 theorem dgTensorHom_def {X Y : C × D} {p q n : ℤ} (f : DGHom R p X.1 Y.1)
     (g : DGHom R q X.2 Y.2) (h : p + q = n) :
     dgTensorHom R f g h =
@@ -125,9 +131,9 @@ theorem dgTensorHom_smul (r : R) (f : DGHom R p X.1 Y.1) (g : DGHom R q X.2 Y.2)
 
 end Bilinear
 
-/-- **Induction on morphisms of a tensor product of differential graded categories**: a property
-of the morphisms of degree `n` which holds for every tensor product of homogeneous morphisms and
-is closed under addition holds for every morphism of degree `n`. -/
+/-- *Induction on morphisms of a tensor product of differential graded categories*: a property of
+the morphisms of degree {lean}`n` which holds for every tensor product of homogeneous morphisms and
+is closed under addition holds for every morphism of degree {lean}`n`. -/
 @[elab_as_elim]
 theorem dgTensorHom_induction {X Y : C × D} {n : ℤ} {motive : DGHom R n X Y → Prop}
     (tmul : ∀ (p q : ℤ) (h : p + q = n) (f : DGHom R p X.1 Y.1) (g : DGHom R q X.2 Y.2),
@@ -161,7 +167,7 @@ theorem dgTensorHom_induction {X Y : C × D} {n : ℤ} {motive : DGHom R n X Y �
   | smul s y _ hy => exact fun r ↦ by simpa [smul_smul] using hy (r * s)
 
 /-- The differential of a tensor product of homogeneous morphisms differentiates each factor, with
-the Koszul sign `(-1) ^ p` of the degree `p` of the first factor on the second term. -/
+the Koszul sign $`(-1)^p` of the degree {lean}`p` of the first factor on the second term. -/
 theorem dgDifferential_dgTensorHom {X Y : C × D} {p q n : ℤ} (f : DGHom R p X.1 Y.1)
     (g : DGHom R q X.2 Y.2) (h : p + q = n) :
     dgDifferential R n (dgTensorHom R f g h) =
@@ -175,8 +181,8 @@ theorem dgDifferential_dgTensorHom {X Y : C × D} {p q n : ℤ} (f : DGHom R p X
     ModuleCat.MonoidalCategory.whiskerLeft_apply] at key
   exact key
 
-/-- Composition in the tensor product on the summand of bidegrees `((p, q), (p', q'))`: interchange
-the two middle factors, with the Koszul sign `(-1) ^ (q * p')`, then compose in each factor. -/
+/-- Composition in the tensor product on the summand of bidegrees $`((p, q), (p', q'))`: interchange
+the two middle factors, with the Koszul sign $`(-1)^{q \cdot p'}`, then compose in each factor. -/
 lemma dgCompMap_tensor (X Y Z : C × D) (p q p' q' n n' m : ℤ)
     (h : p + q = n) (h' : p' + q' = n') (hm : n + n' = m) :
     (ιTensorObj (dgHomComplex R X.1 Y.1) (dgHomComplex R X.2 Y.2) p q n h ⊗ₘ
@@ -193,10 +199,11 @@ lemma dgCompMap_tensor (X Y Z : C × D) (p q p' q' n n' m : ℤ)
     tensorHom_eq_mapBifunctorMap, ι_mapBifunctorMap, curriedTensor_map_app, curriedTensor_obj_map,
     ← tensorHom_def_assoc, tensorHom_comp_tensorHom_assoc, ← dgCompMap_def, ← dgCompMap_def]
 
-/-- **Composition in a tensor product of differential graded categories.** For homogeneous
-morphisms `f`, `g`, `f'`, `g'` of degrees `p`, `q`, `p'`, `q'`, the composite of `f ⊗ g` and
-`f' ⊗ g'` is `dgComp f f' ⊗ dgComp g g'` up to the Koszul sign `(-1) ^ (q * p')` of moving `g`
-past `f'`. -/
+/-- *Composition in a tensor product of differential graded categories.* For homogeneous morphisms
+{lean}`f`, {lean}`g`, {lean}`f'`, {lean}`g'` of degrees {lean}`p`, {lean}`q`, {lean}`p'`,
+{lean}`q'`, the composite of $`f \otimes g` and $`f' \otimes g'` is
+$`\operatorname{dgComp}(f, f') \otimes \operatorname{dgComp}(g, g')` up to the Koszul sign
+$`(-1)^{q \cdot p'}` of moving {lean}`g` past {lean}`f'`. -/
 @[simp]
 theorem dgComp_dgTensorHom {X Y Z : C × D} {p q p' q' n n' m : ℤ} (f : DGHom R p X.1 Y.1)
     (g : DGHom R q X.2 Y.2) (f' : DGHom R p' Y.1 Z.1) (g' : DGHom R q' Y.2 Z.2)

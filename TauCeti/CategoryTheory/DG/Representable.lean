@@ -8,61 +8,67 @@ module
 public import TauCeti.CategoryTheory.DG.CochainComplex.Basic
 public import TauCeti.CategoryTheory.DG.NaturalTransformation
 public import TauCeti.CategoryTheory.DG.Opposite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representable DG modules and the Yoneda lemma
 
-A right DG module over a DG category `C` is a DG functor `Cᵒᵖ ⥤ C(R)` into the DG category of
-cochain complexes of `R`-modules.  Every object `X` of `C` gives the **representable** right
-module `Hom(-, X)`: it sends `Y` to the Hom complex `Hom(Y, X)`, and a morphism `f : Z ⟶ Y` of
-degree `n` acts by precomposition, the degree-`n` cochain `g ↦ f ≫ g` from `Hom(Y, X)` to
-`Hom(Z, X)`.  No sign enters: the Leibniz rule makes precomposition commute with the
-differentials, and the Koszul sign of composition in the opposite DG category is exactly the one
-of composition of cochains.
+A right DG module over a DG category $`C` is a DG functor $`C^{\mathrm{op}} \longrightarrow C(R)`
+into the DG category of cochain complexes of $`R`-modules. Every object $`X` of $`C` gives the
+*representable* right module $`\operatorname{Hom}(-, X)`: it sends $`Y` to the Hom complex
+$`\operatorname{Hom}(Y, X)`, and a morphism $`f : Z \longrightarrow Y` of degree $`n` acts by
+precomposition, the degree-$`n` cochain $`g \mapsto f \gg g` from $`\operatorname{Hom}(Y, X)` to
+$`\operatorname{Hom}(Z, X)`. No sign enters: the Leibniz rule makes precomposition commute with the
+differentials, and the Koszul sign of composition in the opposite DG category is exactly the one of
+composition of cochains.
 
-A morphism `u : X ⟶ X'` of degree `n` acts on the values `Hom(Y, X)` by **postcomposition** in
-Keller's order, `g ↦ u ∘ g = (-1) ^ (p * n) • (g ≫ u)` for `g` of degree `p`.  With this sign
-postcomposition commutes with the differentials, identities and composition on the nose, and it
-commutes with precomposition up to the Koszul sign `(-1) ^ (p * n)`; this is what makes it a
-morphism of right DG modules in `TauCeti.CategoryTheory.DG.Yoneda`.
+A morphism $`u : X \longrightarrow X'` of degree $`n` acts on the values $`\operatorname{Hom}(Y, X)`
+by *postcomposition* in Keller's order, $`g \mapsto u \circ g = (-1)^{p \cdot n} \cdot (g \gg u)`
+for $`g` of degree $`p`. With this sign postcomposition commutes with the differentials, identities
+and composition on the nose, and it commutes with precomposition up to the Koszul sign
+$`(-1)^{p \cdot n}`; this is what makes it a morphism of right DG modules in
+{module -checked}`TauCeti.CategoryTheory.DG.Yoneda`.
 
-The **Yoneda lemma** identifies DG natural transformations `Hom(-, X) ⟶ F`, that is closed
-degree-zero morphisms of right DG modules, with the closed degree-zero elements of `F(X)`: a
-transformation `η` goes to `η_X(1_X)`, and a closed element `x` of degree zero goes to the
-transformation whose component at `Y` sends `g : Y ⟶ X` of degree `p` to `F(g)(x)`.  For a
-representable target `Hom(-, X')` the closed degree-zero elements are the closed degree-zero
-morphisms `X ⟶ X'`, and the transformation they give is postcomposition.
+The *Yoneda lemma* identifies DG natural transformations
+$`\operatorname{Hom}(-, X) \longrightarrow F`, that is closed degree-zero morphisms of right DG
+modules, with the closed degree-zero elements of $`F(X)`: a transformation $`\eta` goes to
+$`\eta_X(1_X)`, and a closed element $`x` of degree zero goes to the transformation whose component
+at $`Y` sends $`g : Y \longrightarrow X` of degree $`p` to $`F(g)(x)`. For a representable target
+$`\operatorname{Hom}(-, X')` the closed degree-zero elements are the closed degree-zero morphisms
+$`X \longrightarrow X'`, and the transformation they give is postcomposition.
 
 ## Main definitions
 
-* `TauCeti.dgRepresentable`: the representable right DG module `Hom(-, X)`.
-* `TauCeti.dgPostcomp`: postcomposition with a homogeneous morphism, as a morphism of the DG
-  category of cochain complexes between values of representable modules.
-* `TauCeti.dgYonedaEquiv`: the Yoneda bijection between DG natural transformations out of
-  `Hom(-, X)` and closed degree-zero elements of `F(X)`.
-* `TauCeti.dgRepresentableNatTransEquiv`: DG natural transformations between representables
+* {forward}`TauCeti.dgRepresentable`: the representable right DG module $`\operatorname{Hom}(-, X)`.
+* {forward}`TauCeti.dgPostcomp`: postcomposition with a homogeneous morphism, as a morphism of the
+  DG category of cochain complexes between values of representable modules.
+* {forward}`TauCeti.dgYonedaEquiv`: the Yoneda bijection between DG natural transformations out of
+  $`\operatorname{Hom}(-, X)` and closed degree-zero elements of $`F(X)`.
+* {forward}`TauCeti.dgRepresentableNatTransEquiv`: DG natural transformations between representables
   are the closed degree-zero morphisms between the representing objects.
 
 ## Main results
 
-* `TauCeti.dgRepresentable_dgMap_v`: a morphism acts on the representable module by
+* {forward}`TauCeti.dgRepresentable_dgMap_v`: a morphism acts on the representable module by
   precomposition.
-* `TauCeti.dgPostcomp_dgDifferential`, `TauCeti.dgPostcomp_dgId` and
-  `TauCeti.dgPostcomp_dgComp`: postcomposition commutes with the differentials, identities and
-  composition.
-* `TauCeti.dgComp_dgMap_dgPostcomp`: postcomposition commutes with precomposition up to the
+* {forward}`TauCeti.dgPostcomp_dgDifferential`, {forward}`TauCeti.dgPostcomp_dgId` and
+  {forward}`TauCeti.dgPostcomp_dgComp`: postcomposition commutes with the differentials, identities
+  and composition.
+* {forward}`TauCeti.dgComp_dgMap_dgPostcomp`: postcomposition commutes with precomposition up to the
   Koszul sign.
-* `TauCeti.dgMap_dgComp_v_apply`: a right DG module carries a composite to the composite of
+* {forward}`TauCeti.dgMap_dgComp_v_apply`: a right DG module carries a composite to the composite of
   cochains in the reversed order.
-* `TauCeti.dgYonedaEquiv_apply_coe` and `TauCeti.dgApp_dgYonedaEquiv_symm_v`: the two directions
-  of the Yoneda bijection.
-* `TauCeti.dgApp_dgRepresentableNatTransEquiv_symm_v`: the transformation between representables
-  given by a closed morphism is postcomposition with it.
+* {forward}`TauCeti.dgYonedaEquiv_apply_coe` and {forward}`TauCeti.dgApp_dgYonedaEquiv_symm_v`: the
+  two directions of the Yoneda bijection.
+* {forward}`TauCeti.dgApp_dgRepresentableNatTransEquiv_symm_v`: the transformation between
+  representables given by a closed morphism is postcomposition with it.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 1 and 2.
-* G. M. Kelly, *Basic concepts of enriched category theory*, Section 1.9, for the Yoneda lemma
+* B. Keller, _Deriving DG categories_, Sections 1 and 2.
+* G. M. Kelly, _Basic concepts of enriched category theory_, Section 1.9, for the Yoneda lemma
   on underlying sets of natural transformations.
 -/
 
@@ -78,9 +84,10 @@ variable (R : Type v) [CommRing R] {C : Type u} [DGCategory R C]
 
 /-! ### The representable right DG module -/
 
-/-- **Precomposition** with a morphism `f : Z ⟶ Y` of degree `n`, as a degree-`n` cochain from
-`Hom(Y, X)` to `Hom(Z, X)`, linear in `f`.  Its component on morphisms of degree `p` sends `g` to
-`f ≫ g` (`TauCeti.dgPrecomp_v`). -/
+/-- *Precomposition* with a morphism $`f : Z \longrightarrow Y` of degree {lean}`n`, as a
+degree-{lean}`n` cochain from $`\operatorname{Hom}(Y, X)` to $`\operatorname{Hom}(Z, X)`, linear in
+$`f`. Its component on morphisms of degree $`p` sends $`g` to $`f \gg g`
+({forward}`TauCeti.dgPrecomp_v`). -/
 noncomputable def dgPrecomp (X : C) {Y Z : C} (n : ℤ) :
     DGHom R n Z Y →ₗ[R] Cochain (dgHomComplex R Y X) (dgHomComplex R Z X) n where
   toFun f := Cochain.mk fun p q hpq ↦ ModuleCat.ofHom <|
@@ -98,15 +105,16 @@ noncomputable def dgPrecomp (X : C) {Y Z : C} (n : ℤ) :
     simp only [Cochain.mk_v, ModuleCat.hom_ofHom, Cochain.smul_v, ModuleCat.hom_smul,
       LinearMap.smul_apply, LinearMap.mk₂_apply, smul_dgComp, RingHom.id_apply]
 
-/-- The component of precomposition with `f` on a morphism `g` is the composite `f ≫ g`. -/
+/-- The component of precomposition with {lean}`f` on a morphism {lean}`g` is the composite
+$`f \gg g`. -/
 @[simp]
 theorem dgPrecomp_v (X : C) {Y Z : C} {n : ℤ} (f : DGHom R n Z Y) (p q : ℤ)
     (hpq : p + n = q) (g : DGHom R p Y X) :
     ((dgPrecomp R X n f).v p q hpq).hom g = dgComp R f g (by omega) :=
   (rfl)
 
-/-- Precomposition commutes with the differentials: by the Leibniz rule, precomposing with `d f`
-is the differential of precomposing with `f` in the Hom complex of cochains. -/
+/-- Precomposition commutes with the differentials: by the Leibniz rule, precomposing with $`d f`
+is the differential of precomposing with {lean}`f` in the Hom complex of cochains. -/
 @[simp]
 theorem dgPrecomp_dgDifferential (X : C) {Y Z : C} {n : ℤ} (f : DGHom R n Z Y) :
     dgPrecomp R X (n + 1) (dgDifferential R n f) = δ n (n + 1) (dgPrecomp R X n f) := by
@@ -127,8 +135,8 @@ theorem dgPrecomp_dgId (X Y : C) :
   ext g
   rw [Cochain.ofHom_v, dgPrecomp_v, dgId_dgComp, HomologicalComplex.id_f, ModuleCat.id_apply]
 
-/-- Precomposition is contravariantly functorial: precomposing with `g ≫ f` is precomposing with
-`f` and then with `g`, with no sign. -/
+/-- Precomposition is contravariantly functorial: precomposing with $`g \gg f` is precomposing with
+{lean}`f` and then with {lean}`g`, with no sign. -/
 @[simp]
 theorem dgPrecomp_dgComp (X : C) {Y Z W : C} {p q n : ℤ} (f : DGHom R p Z Y)
     (g : DGHom R q W Z) (h : q + p = n) :
@@ -151,9 +159,10 @@ private theorem dgPrecomp_dgComp_op (X : C) {Y Z W : C} {p q n : ℤ} (f : DGHom
   rw [dgComp_op, map_zsmul_unit, dgPrecomp_dgComp]
   exact (dgComp_linearHomComplex R _ _ h).symm
 
-/-- The **representable right DG module** `Hom(-, X)` of an object `X` of a DG category: the DG
-functor from the opposite DG category to cochain complexes sending `Y` to the Hom complex
-`Hom(Y, X)`, on which a morphism `f : Z ⟶ Y` of degree `n` acts by precomposition. -/
+/-- The *representable right DG module* $`\operatorname{Hom}(-, X)` of an object {lean}`X` of a DG
+category: the DG functor from the opposite DG category to cochain complexes sending $`Y` to the Hom
+complex $`\operatorname{Hom}(Y, X)`, on which a morphism $`f : Z \longrightarrow Y` of degree $`n`
+acts by precomposition. -/
 -- The body is exposed so that `(dgRepresentable R X).obj Y` is definitionally `Hom(Y, X)`, as
 -- for `CategoryTheory.EnrichedFunctor.ofDGMap`.
 @[expose]
@@ -176,12 +185,13 @@ noncomputable def dgRepresentable (X : C) :
       cases W
       exact dgPrecomp_dgComp_op R X f g h)
 
-/-- The representable module `Hom(-, X)` sends `Y` to the Hom complex `Hom(Y, X)`. -/
+/-- The representable module $`\operatorname{Hom}(-, X)` sends {lean}`Y` to the Hom complex
+$`\operatorname{Hom}(Y, X)`. -/
 theorem dgRepresentable_obj (X : C) (Y : Cᵒᵖ) :
     (dgRepresentable R X).obj Y = dgHomComplex R Y.unop X :=
   rfl
 
-/-- **A morphism acts on the representable module by precomposition** with it. -/
+/-- *A morphism acts on the representable module by precomposition* with it. -/
 @[simp]
 theorem dgRepresentable_dgMap (X : C) {Y Z : C} {n : ℤ} (f : DGHom R n Z Y) :
     (dgRepresentable R X).dgMap n (X := op Y) (Y := op Z) f = dgPrecomp R X n f :=
@@ -190,17 +200,18 @@ theorem dgRepresentable_dgMap (X : C) {Y Z : C} {n : ℤ} (f : DGHom R n Z Y) :
 
 /-! ### Postcomposition -/
 
-/-- **Postcomposition** with a morphism `u : X ⟶ X'` of degree `n`, as a degree-`n` morphism
-`Hom(Y, X) ⟶ Hom(Y, X')` of the DG category of cochain complexes between the values at `Y` of the
-representable modules of `X` and `X'`, linear in `u`.  It is precomposition with `u` in the
-opposite DG category, so its component on morphisms of degree `p` sends `g` to the Keller-ordered
-composite `u ∘ g = (-1) ^ (p * n) • (g ≫ u)` (`TauCeti.dgPostcomp_v`). -/
+/-- *Postcomposition* with a morphism $`u : X \longrightarrow X'` of degree {lean}`n`, as a
+degree-{lean}`n` morphism $`\operatorname{Hom}(Y, X) \longrightarrow \operatorname{Hom}(Y, X')` of
+the DG category of cochain complexes between the values at {lean}`Y` of the representable modules of
+{lean}`X` and {lean}`X'`, linear in $`u`. It is precomposition with $`u` in the opposite DG
+category, so its component on morphisms of degree $`p` sends $`g` to the Keller-ordered composite
+$`u \circ g = (-1)^{p \cdot n} \cdot (g \gg u)` ({forward}`TauCeti.dgPostcomp_v`). -/
 noncomputable def dgPostcomp (Y : Cᵒᵖ) {X X' : C} (n : ℤ) :
     DGHom R n X X' →ₗ[R] DGHom R n ((dgRepresentable R X).obj Y) ((dgRepresentable R X').obj Y) :=
   dgPrecomp (C := Cᵒᵖ) R Y (Y := op X) (Z := op X') n
 
-/-- The component of postcomposition with `u` on a morphism `g` of degree `p` is the
-Keller-ordered composite `(-1) ^ (p * n) • (g ≫ u)`. -/
+/-- The component of postcomposition with {lean}`u` on a morphism {lean}`g` of degree {lean}`p` is
+the Keller-ordered composite $`(-1)^{p \cdot n} \cdot (g \gg u)`. -/
 @[simp]
 theorem dgPostcomp_v (Y : C) {X X' : C} {n : ℤ} (u : DGHom R n X X') (p q : ℤ)
     (hpq : p + n = q) (g : DGHom R p Y X) :
@@ -210,8 +221,8 @@ theorem dgPostcomp_v (Y : C) {X X' : C} {n : ℤ} (u : DGHom R n X X') (p q : �
   (dgPrecomp_v (C := Cᵒᵖ) R (op Y) (Y := op X) (Z := op X') u p q hpq g).trans <| by
     rw [dgComp_op, mul_comm]
 
-/-- **Postcomposition commutes with the differentials**: postcomposing with `d u` is the
-differential of postcomposing with `u`, by the Leibniz rule in Keller's order. -/
+/-- *Postcomposition commutes with the differentials*: postcomposing with $`d u` is the
+differential of postcomposing with {lean}`u`, by the Leibniz rule in Keller's order. -/
 @[simp]
 theorem dgPostcomp_dgDifferential (Y : Cᵒᵖ) {X X' : C} {n : ℤ} (u : DGHom R n X X') :
     dgPostcomp R Y (n + 1) (dgDifferential R n u) = dgDifferential R n (dgPostcomp R Y n u) :=
@@ -226,8 +237,8 @@ theorem dgPostcomp_dgId (Y : Cᵒᵖ) (X : C) :
   ((congrArg (dgPrecomp (C := Cᵒᵖ) R Y 0) (dgId_op R X).symm).trans
     (dgPrecomp_dgId (C := Cᵒᵖ) R Y (op X))).trans (dgId_linearHomComplex R _).symm
 
-/-- **Postcomposition is functorial**: postcomposing with `u ≫ v` is postcomposing with `u` and
-then with `v`. -/
+/-- *Postcomposition is functorial*: postcomposing with $`u \gg v` is postcomposing with {lean}`u`
+and then with {lean}`v`. -/
 @[simp]
 theorem dgPostcomp_dgComp (Y : Cᵒᵖ) {X X' X'' : C} {p q n : ℤ} (u : DGHom R p X X')
     (v : DGHom R q X' X'') (h : p + q = n) :
@@ -244,8 +255,8 @@ theorem dgPostcomp_dgComp (Y : Cᵒᵖ) {X X' X'' : C} {p q n : ℤ} (u : DGHom 
         rw [dgComp_linearHomComplex, mul_comm p q]
         exact congrArg ((q * p).negOnePow • ·) e
 
-/-- Postcomposition with `u`, that is precomposition with `u` in the opposite DG category,
-commutes with precomposition with `f` up to the Koszul sign of the degrees. -/
+/-- Postcomposition with {lean}`u`, that is precomposition with {lean}`u` in the opposite DG
+category, commutes with precomposition with {lean}`f` up to the Koszul sign of the degrees. -/
 private theorem dgPrecomp_comp_dgPrecomp_op {X X' Y Z : C} {p n m : ℤ} (f : DGHom R p Z Y)
     (u : DGHom R n X X') (h : p + n = m) (h' : n + p = m) :
     (dgPrecomp R X p f).comp (dgPrecomp (C := Cᵒᵖ) R (op Z) (Y := op X) (Z := op X') n u) h =
@@ -262,10 +273,11 @@ private theorem dgPrecomp_comp_dgPrecomp_op {X X' Y Z : C} {p n m : ℤ} (f : DG
   rw [← Int.negOnePow_add, Int.negOnePow_eq_iff]
   exact ⟨0, by ring⟩
 
-/-- **Postcomposition commutes with the module action** up to the Koszul sign `(-1) ^ (p * n)` of
-the degrees: acting on `Hom(-, X)` by `f : Y ⟶ Z` of degree `p` in `Cᵒᵖ` and then postcomposing
-with `u : X ⟶ X'` of degree `n` is `(-1) ^ (p * n)` times postcomposing first and acting by `f`
-on `Hom(-, X')` afterwards. -/
+/-- *Postcomposition commutes with the module action* up to the Koszul sign $`(-1)^{p \cdot n}` of
+the degrees: acting on $`\operatorname{Hom}(-, X)` by $`f : Y \longrightarrow Z` of degree {lean}`p`
+in $`C^{\mathrm{op}}` and then postcomposing with $`u : X \longrightarrow X'` of degree {lean}`n` is
+$`(-1)^{p \cdot n}` times postcomposing first and acting by {lean}`f` on
+$`\operatorname{Hom}(-, X')` afterwards. -/
 theorem dgComp_dgMap_dgPostcomp {X X' : C} {Y Z : Cᵒᵖ} {p n m : ℤ} (f : DGHom R p Y Z)
     (u : DGHom R n X X') (h : p + n = m) (h' : n + p = m) :
     dgComp R ((dgRepresentable R X).dgMap p f) (dgPostcomp R Z n u) h =
@@ -287,7 +299,8 @@ variable {R} (X : C)
   (F : EnrichedFunctor (CochainComplex (ModuleCat.{v} R) ℤ) Cᵒᵖ
     (CochainComplex (ModuleCat.{v} R) ℤ))
 
-/-- For a closed element `x` of degree zero, `g ↦ F(g)(x)` commutes with the differentials. -/
+/-- For a closed element {lean}`x` of degree zero, $`g \mapsto F(g)(x)` commutes with the
+differentials. -/
 private theorem dgMap_dgDifferential_v_apply {x : (F.obj (op X)).X 0}
     (hx : ((F.obj (op X)).d 0 1).hom x = 0) {Y : Cᵒᵖ} {p : ℤ} (g : DGHom R p (op X) Y) :
     ((F.dgMap (p + 1) (dgDifferential R p g) :
@@ -300,8 +313,9 @@ private theorem dgMap_dgDifferential_v_apply {x : (F.obj (op X)).X 0}
     LinearMap.add_apply, LinearMap.comp_apply, LinearMap.smul_apply, hx, map_zero, smul_zero,
     add_zero]
 
-/-- A DG functor out of the opposite category carries a composite `f ≫ g` to the composite of
-cochains in the reversed order: evaluated on an element `x` of degree `n`, it is `F(f)(F(g)(x))`. -/
+/-- A DG functor out of the opposite category carries a composite $`f \gg g` to the composite of
+cochains in the reversed order: evaluated on an element {lean}`x` of degree {lean}`n`, it is
+$`F(f)(F(g)(x))`. -/
 theorem dgMap_dgComp_v_apply {Y Z : C} {q r s : ℤ} (f : DGHom R q Z Y)
     (g : DGHom R r Y X) (h : q + r = s) {n : ℤ} (x : (F.obj (op X)).X n) (k t : ℤ)
     (hk : n + r = k) (ht : n + s = t) :
@@ -329,8 +343,8 @@ theorem dgMap_dgComp_v_apply {Y Z : C} {q r s : ℤ} (f : DGHom R q Z Y)
     (F.dgMap q (X := op Y) (Y := op Z) f) (by omega : r + q = s) n k t hk (by omega)
   rw [e', key, ModuleCat.hom_comp, LinearMap.comp_apply]
 
-/-- The component at `Y` of the transformation given by a closed element `x` of degree zero: the
-chain map `Hom(Y, X) ⟶ F(Y)` sending `g` to `F(g)(x)`. -/
+/-- The component at {lean}`Y` of the transformation given by a closed element {lean}`x` of degree
+zero: the chain map $`\operatorname{Hom}(Y, X) \longrightarrow F(Y)` sending $`g` to $`F(g)(x)`. -/
 private noncomputable def yonedaHom {x : (F.obj (op X)).X 0}
     (hx : ((F.obj (op X)).d 0 1).hom x = 0) (Y : Cᵒᵖ) :
     (dgRepresentable R X).obj Y ⟶ F.obj Y where
@@ -348,7 +362,7 @@ private theorem yonedaHom_f_apply {x : (F.obj (op X)).X 0}
       ((F.dgMap p g : Cochain (F.obj (op X)) (F.obj Y) p).v 0 p (zero_add p)).hom x :=
   cochainEval_apply R x p p (zero_add p) (F.dgMap p g)
 
-/-- The component at `Y` of the transformation given by a closed element of degree zero, as a
+/-- The component at {lean}`Y` of the transformation given by a closed element of degree zero, as a
 closed degree-zero morphism of the DG category of cochain complexes. -/
 private noncomputable def yonedaApp {x : (F.obj (op X)).X 0}
     (hx : ((F.obj (op X)).d 0 1).hom x = 0) (Y : Cᵒᵖ) :
@@ -382,7 +396,8 @@ private theorem yonedaApp_naturality {x : (F.obj (op X)).X 0}
     ((dgMap_dgComp_v_apply X F f g _ x r s (zero_add r) (zero_add s)).trans
       (congrArg _ (yonedaHom_f_apply X F hx _ r g).symm))
 
-/-- The DG natural transformation `Hom(-, X) ⟶ F` given by a closed element of degree zero. -/
+/-- The DG natural transformation $`\operatorname{Hom}(-, X) \longrightarrow F` given by a closed
+element of degree zero. -/
 private noncomputable def yonedaNatTrans {x : (F.obj (op X)).X 0}
     (hx : ((F.obj (op X)).d 0 1).hom x = 0) : DGNatTrans (dgRepresentable R X) F :=
   DGNatTrans.ofDGApp (yonedaApp X F hx)
@@ -394,8 +409,8 @@ private theorem dgApp_dgYonedaNatTrans {x : (F.obj (op X)).X 0}
     (yonedaNatTrans X F hx).dgApp Y = yonedaApp X F hx Y :=
   DGNatTrans.dgApp_ofDGApp _ _ (yonedaApp_naturality X F hx) Y
 
-/-- The value at the identity of the component at `X` of a DG natural transformation out of
-`Hom(-, X)` is closed. -/
+/-- The value at the identity of the component at {lean}`X` of a DG natural transformation out of
+$`\operatorname{Hom}(-, X)` is closed. -/
 private theorem dgApp_v_dgId_mem_ker (α : DGNatTrans (dgRepresentable R X) F) :
     ((α.dgApp (op X) : Cochain ((dgRepresentable R X).obj (op X)) (F.obj (op X)) 0).v 0 0
         (add_zero 0)).hom (dgId R X) ∈ LinearMap.ker ((F.obj (op X)).d 0 1).hom :=
@@ -404,8 +419,8 @@ private theorem dgApp_v_dgId_mem_ker (α : DGNatTrans (dgRepresentable R X) F) :
       ((mem_dgCycles R).1 (α.dgApp_mem_dgCycles _)))
     (dgDifferential_dgId R X)
 
-/-- **A DG natural transformation out of `Hom(-, X)` is determined by its value at the
-identity**: its component at `Y` sends `g` to `F(g)` applied to that value. -/
+/-- *A DG natural transformation out of $`\operatorname{Hom}(-, X)` is determined by its value at
+the identity*: its component at {lean}`Y` sends {lean}`g` to $`F(g)` applied to that value. -/
 private theorem dgApp_v_apply (α : DGNatTrans (dgRepresentable R X) F) {Y : C} {p : ℤ}
     (g : DGHom R p Y X) :
     ((α.dgApp (op Y) : Cochain ((dgRepresentable R X).obj (op Y)) (F.obj (op Y)) 0).v p p
@@ -429,10 +444,11 @@ private theorem dgApp_v_apply (α : DGNatTrans (dgRepresentable R X) F) {Y : C} 
     Cochain ((dgRepresentable R X).obj (op Y)) (F.obj (op Y)) 0).v p p (add_zero p)))
       (dgComp_dgId R g)).symm.trans key
 
-/-- **The Yoneda lemma for right DG modules**: DG natural transformations `Hom(-, X) ⟶ F` are the
-closed degree-zero elements of `F(X)`.  A transformation goes to the image of the identity of `X`
-under its component at `X` (`TauCeti.dgYonedaEquiv_apply_coe`), and a closed element `x` goes to
-the transformation sending `g : Y ⟶ X` to `F(g)(x)` (`TauCeti.dgApp_dgYonedaEquiv_symm_v`). -/
+/-- *The Yoneda lemma for right DG modules*: DG natural transformations
+$`\operatorname{Hom}(-, X) \longrightarrow F` are the closed degree-zero elements of $`F(X)`. A
+transformation goes to the image of the identity of {lean}`X` under its component at {lean}`X`
+({forward}`TauCeti.dgYonedaEquiv_apply_coe`), and a closed element $`x` goes to the transformation
+sending $`g : Y \longrightarrow X` to $`F(g)(x)` ({forward}`TauCeti.dgApp_dgYonedaEquiv_symm_v`). -/
 noncomputable def dgYonedaEquiv :
     DGNatTrans (dgRepresentable R X) F ≃ LinearMap.ker ((F.obj (op X)).d 0 1).hom where
   toFun α := ⟨_, dgApp_v_dgId_mem_ker X F α⟩
@@ -454,8 +470,8 @@ noncomputable def dgYonedaEquiv :
     rw [dgApp_dgYonedaNatTrans, yonedaApp_v, yonedaHom_f_apply, hF, Cochain.ofHom_v,
       HomologicalComplex.id_f, ModuleCat.id_apply]
 
-/-- The Yoneda bijection sends a transformation to the image of the identity of `X` under its
-component at `X`. -/
+/-- The Yoneda bijection sends a transformation to the image of the identity of {lean}`X` under its
+component at {lean}`X`. -/
 @[simp]
 theorem dgYonedaEquiv_apply_coe (α : DGNatTrans (dgRepresentable R X) F) :
     (dgYonedaEquiv X F α : (F.obj (op X)).X 0) =
@@ -467,8 +483,8 @@ private theorem dgYonedaEquiv_symm_apply (x : LinearMap.ker ((F.obj (op X)).d 0 
     (dgYonedaEquiv X F).symm x = yonedaNatTrans X F (LinearMap.mem_ker.1 x.property) :=
   (rfl)
 
-/-- The transformation given by a closed element `x` of degree zero sends `g : Y ⟶ X` of degree
-`p` to `F(g)(x)`. -/
+/-- The transformation given by a closed element {lean}`x` of degree zero sends
+$`g : Y \longrightarrow X` of degree {lean}`p` to $`F(g)(x)`. -/
 @[simp]
 theorem dgApp_dgYonedaEquiv_symm_v (x : LinearMap.ker ((F.obj (op X)).d 0 1).hom) {Y : C}
     {p : ℤ} (g : DGHom R p Y X) :
@@ -481,10 +497,11 @@ theorem dgApp_dgYonedaEquiv_symm_v (x : LinearMap.ker ((F.obj (op X)).d 0 1).hom
 /-! ### Transformations between representable modules -/
 
 variable (R) in
-/-- **DG natural transformations between representable modules** `Hom(-, X) ⟶ Hom(-, X')` are
-the closed degree-zero morphisms `X ⟶ X'`: a transformation goes to the image of the identity
-of `X`, and a closed morphism `u` goes to postcomposition with `u`
-(`TauCeti.dgApp_dgRepresentableNatTransEquiv_symm_v`). -/
+/-- *DG natural transformations between representable modules*
+$`\operatorname{Hom}(-, X) \longrightarrow \operatorname{Hom}(-, X')` are the closed degree-zero
+morphisms $`X \longrightarrow X'`: a transformation goes to the image of the identity of {lean}`X`,
+and a closed morphism $`u` goes to postcomposition with $`u`
+({forward}`TauCeti.dgApp_dgRepresentableNatTransEquiv_symm_v`). -/
 noncomputable def dgRepresentableNatTransEquiv (X X' : C) :
     DGNatTrans (dgRepresentable R X) (dgRepresentable R X') ≃ dgCycles R X X' :=
   (dgYonedaEquiv X (dgRepresentable R X')).trans
@@ -500,8 +517,8 @@ theorem dgRepresentableNatTransEquiv_apply_coe (X X' : C)
         (add_zero 0)).hom (dgId R X) :=
   dgYonedaEquiv_apply_coe X _ α
 
-/-- The transformation between representable modules given by a closed morphism `u : X ⟶ X'` is
-postcomposition with `u`. -/
+/-- The transformation between representable modules given by a closed morphism
+$`u : X \longrightarrow X'` is postcomposition with {lean}`u`. -/
 @[simp]
 theorem dgApp_dgRepresentableNatTransEquiv_symm_v (X X' : C) (u : dgCycles R X X') {Y : C}
     {p : ℤ} (g : DGHom R p Y X) :

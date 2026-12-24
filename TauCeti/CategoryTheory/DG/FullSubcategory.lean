@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.DG.Functor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Full differential graded subcategories
@@ -15,17 +18,19 @@ its Hom complexes, differential, identities, and composition intact. The inclusi
 functor whose maps on Hom complexes are identities. This construction is useful for selecting
 representable, finite cell, or perfect objects while retaining their chain-level morphisms.
 
-The ambient DG category need not have an ordinary `Category` instance, so Mathlib's
-`ObjectProperty.FullSubcategory` is unavailable here.
+The ambient DG category need not have an ordinary {name (full := CategoryTheory.Category)}`Category`
+instance, so Mathlib's
+{name (full := CategoryTheory.ObjectProperty.FullSubcategory)}`ObjectProperty.FullSubcategory` is
+unavailable here.
 
 ## Main definitions
 
-* `TauCeti.DGFullSubcategory`: objects satisfying a predicate in a DG category.
-* `TauCeti.DGFullSubcategory.inclusion`: the enriched inclusion.
+* {forward}`TauCeti.DGFullSubcategory`: objects satisfying a predicate in a DG category.
+* {forward}`TauCeti.DGFullSubcategory.inclusion`: the enriched inclusion.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 2.
+* B. Keller, _Deriving DG categories_, Section 2.
 -/
 
 public section
@@ -38,7 +43,8 @@ universe v u u₂ u₃
 
 variable (R : Type v) [CommRing R] {C : Type u} [DGCategory R C]
 
-/-- The full DG subcategory on objects satisfying `P`. Its Hom complexes are those of `C`. -/
+/-- The full DG subcategory on objects satisfying {lean}`P`. Its Hom complexes are those of
+{lean}`C`. -/
 @[ext]
 structure DGFullSubcategory (P : C → Prop) where
   /-- The underlying object. -/

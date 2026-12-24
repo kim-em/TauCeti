@@ -12,53 +12,74 @@ public import TauCeti.CategoryTheory.Category.Cat
 public import TauCeti.CategoryTheory.Endomorphism
 public import Mathlib.CategoryTheory.Discrete.Basic
 import Mathlib.CategoryTheory.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Strong transformations into `Cat` and pointwise equivalences
+# Strong transformations into {forward_lean (ns := CategoryTheory.Bicategory.Equivalence)}`Cat` and
+pointwise equivalences
 
-A strong transformation between pseudofunctors into `Cat` that take the same values on objects
-can have identity components. Its naturality isomorphism at `f` is then determined by a natural
-isomorphism `e : T ≅ U` between the two functors `T` and `U` that the pseudofunctors assign to
-`f`, as the composite `ρ_ T ≪≫ e ≪≫ (λ_ U).symm : T ≫ 𝟙 _ ≅ 𝟙 _ ≫ U`.
+A strong transformation between pseudofunctors into
+{forward_lean (ns := CategoryTheory.Bicategory.Equivalence)}`Cat` that take the same values on
+objects can have identity components. Its naturality isomorphism at $`f` is then determined by a
+natural isomorphism $`e : T \cong U` between the two functors $`T` and $`U` that the pseudofunctors
+assign to $`f`, as the composite
+$`\rho_T \mathbin{\ll\gg} e \mathbin{\ll\gg} \lambda_U^{-1} : T \gg \mathbb{1}_{\_} \cong \mathbb{1}_{\_} \gg U`.
 
 This file reduces the conditions on such data to componentwise identities between the natural
-isomorphisms `e`: the component formulas
-(`Cat.rightUnitor_trans_leftUnitor_symm_hom_app` and `_inv_app`), the unit and composition
-conditions (`Cat.rightUnitor_trans_leftUnitor_symm_naturality_id`,
-`Cat.rightUnitor_trans_leftUnitor_symm_naturality_comp`), pasting a modification square with
-equality-transport cells (`Cat.pasting_rightUnitor_trans_leftUnitor_symm_eqToIso`), and the
-condition on an invertible modification with unitor components from a composite of two such
+isomorphisms $`e`: the component formulas
+({forward (full := CategoryTheory.Cat.rightUnitor_trans_leftUnitor_symm_hom_app)}`Cat.rightUnitor_trans_leftUnitor_symm_hom_app`
+and
+{forward (full := CategoryTheory.Cat.rightUnitor_trans_leftUnitor_symm_inv_app)}`Cat.rightUnitor_trans_leftUnitor_symm_inv_app`),
+the unit and composition conditions
+({forward (full := CategoryTheory.Cat.rightUnitor_trans_leftUnitor_symm_naturality_id)}`Cat.rightUnitor_trans_leftUnitor_symm_naturality_id`,
+{forward (full := CategoryTheory.Cat.rightUnitor_trans_leftUnitor_symm_naturality_comp)}`Cat.rightUnitor_trans_leftUnitor_symm_naturality_comp`),
+pasting a modification square with equality-transport cells
+({forward (full := CategoryTheory.Cat.pasting_rightUnitor_trans_leftUnitor_symm_eqToIso)}`Cat.pasting_rightUnitor_trans_leftUnitor_symm_eqToIso`),
+and the condition on an invertible modification with unitor components from a composite of two such
 transformations to the identity
-(`Cat.rightUnitor_trans_leftUnitor_symm_comp_modification`). The statements quantify over
-arbitrary `1`-morphisms, so that they apply by unification to goals whose `1`-morphisms are values
-of composite pseudofunctors, which `simp` and `rw` do not see through. The same reduction
-handles identity and composite transport cells. The file also evaluates the naturality cell
-of a composite strong transformation on objects, with the Cat endpoints made explicit, and
-packages the components of a naturality isomorphism at an object
-(`Pseudofunctor.StrongTrans.naturalityObjIso`), with their naturality and their composition
-law along a composite (`Pseudofunctor.StrongTrans.naturalityObjIso_hom_comp'`), and the naturality
-square of a modification on objects
-(`Pseudofunctor.StrongTrans.app_comp_naturalityObjIso_hom`). On objects, it also evaluates the
-naturality cells of identity transformations (`Pseudofunctor.StrongTrans.id_naturality_hom_app`)
-and the unit condition of a strong transformation at a `1`-morphism equal to an identity
-(`Pseudofunctor.StrongTrans.naturality_id'_hom_app_comp_mapId'_hom_app`). It also shows stability
-of essential images under the target functors (`Pseudofunctor.StrongTrans.map_obj_mem_essImage`),
-conjugates pullbacks of morphisms by the naturality isomorphisms of a strong transformation,
-and computes the image of a morphism between pullbacks along an identity transported back along
-`mapId'` (`Pseudofunctor.StrongTrans.map_mapId'_inv_comp_comp_mapId'_hom`). When the values of
-the target pseudofunctor are groupoids, every modification between strong transformations into it
-is invertible (`Pseudofunctor.StrongTrans.isGroupoid_of_isGroupoid`). An invertible modification
-into a discrete-valued pseudofunctor gives equality (`StrongTrans.eq_of_iso_of_isDiscrete`).
+({forward (full := CategoryTheory.Cat.rightUnitor_trans_leftUnitor_symm_comp_modification)}`Cat.rightUnitor_trans_leftUnitor_symm_comp_modification`).
+The statements quantify over arbitrary $`1`-morphisms, so that they apply by unification to goals
+whose $`1`-morphisms are values of composite pseudofunctors, which {tactic}`simp` and {tactic}`rw`
+do not see through. The same reduction handles identity and composite transport cells. The file also
+evaluates the naturality cell of a composite strong transformation on objects, with the Cat
+endpoints made explicit, and packages the components of a naturality isomorphism at an object
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.naturalityObjIso)}`Pseudofunctor.StrongTrans.naturalityObjIso`),
+with their naturality and their composition law along a composite
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.naturalityObjIso_hom_comp')}`Pseudofunctor.StrongTrans.naturalityObjIso_hom_comp'`),
+and the naturality square of a modification on objects
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.app_comp_naturalityObjIso_hom)}`Pseudofunctor.StrongTrans.app_comp_naturalityObjIso_hom`).
+On objects, it also evaluates the naturality cells of identity transformations
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.id_naturality_hom_app)}`Pseudofunctor.StrongTrans.id_naturality_hom_app`)
+and the unit condition of a strong transformation at a $`1`-morphism equal to an identity
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.naturality_id'_hom_app_comp_mapId'_hom_app)}`Pseudofunctor.StrongTrans.naturality_id'_hom_app_comp_mapId'_hom_app`).
+It also shows stability of essential images under the target functors
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.map_obj_mem_essImage)}`Pseudofunctor.StrongTrans.map_obj_mem_essImage`),
+conjugates pullbacks of morphisms by the naturality isomorphisms of a strong transformation, and
+computes the image of a morphism between pullbacks along an identity transported back along
+{name (full := CategoryTheory.Pseudofunctor.mapId')}`mapId'`
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.map_mapId'_inv_comp_comp_mapId'_hom)}`Pseudofunctor.StrongTrans.map_mapId'_inv_comp_comp_mapId'_hom`).
+When the values of the target pseudofunctor are groupoids, every modification between strong
+transformations into it is invertible
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.isGroupoid_of_isGroupoid)}`Pseudofunctor.StrongTrans.isGroupoid_of_isGroupoid`).
+An invertible modification into a discrete-valued pseudofunctor gives equality
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.eq_of_iso_of_isDiscrete)}`StrongTrans.eq_of_iso_of_isDiscrete`).
 
-A strong transformation into `Cat` is an equivalence whenever its component functors are
-equivalences, for an arbitrary source bicategory. Specializing `StrongTrans.equivalenceMk` to
-the chosen component quasi-inverses, units, and counits gives
-`StrongTrans.equivalenceOfIsEquivalence`. Its inverse naturality satisfies compatibility with
-those counits; the component equations allow callers to use the equivalence without unfolding
-its construction. Conversely, the components of an equivalence in the bicategory of
-pseudofunctors into `Cat` form equivalences of categories (`Bicategory.Equivalence.appEquivalence`),
+A strong transformation into {forward_lean (ns := CategoryTheory.Bicategory.Equivalence)}`Cat` is an
+equivalence whenever its component functors are equivalences, for an arbitrary source bicategory.
+Specializing
+{name (full := CategoryTheory.Pseudofunctor.StrongTrans.equivalenceMk)}`StrongTrans.equivalenceMk`
+to the chosen component quasi-inverses, units, and counits gives
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.equivalenceOfIsEquivalence)}`StrongTrans.equivalenceOfIsEquivalence`.
+Its inverse naturality satisfies compatibility with those counits; the component equations allow
+callers to use the equivalence without unfolding its construction. Conversely, the components of an
+equivalence in the bicategory of pseudofunctors into
+{forward_lean (ns := CategoryTheory.Bicategory.Equivalence)}`Cat` form equivalences of categories
+({forward (full := CategoryTheory.Bicategory.Equivalence.appEquivalence)}`Bicategory.Equivalence.appEquivalence`),
 so its component functors and those of its inverse are equivalences of categories
-(`Bicategory.Equivalence.isEquivalence_hom_app`, `Bicategory.Equivalence.isEquivalence_inv_app`).
+({forward (full := CategoryTheory.Bicategory.Equivalence.isEquivalence_hom_app)}`Bicategory.Equivalence.isEquivalence_hom_app`,
+{forward (full := CategoryTheory.Bicategory.Equivalence.isEquivalence_inv_app)}`Bicategory.Equivalence.isEquivalence_inv_app`).
 -/
 
 public section
@@ -71,22 +92,22 @@ open Bicategory
 
 namespace Cat
 
-/-- The components of the isomorphism `ρ_ T ≪≫ e ≪≫ (λ_ U).symm : T ≫ 𝟙 _ ≅ 𝟙 _ ≫ U` are those
-of `e`. -/
+/-- The components of the isomorphism {lean}`ρ_ T ≪≫ e ≪≫ (λ_ U).symm : T ≫ 𝟙 _ ≅ 𝟙 _ ≫ U` are those
+of {lean}`e`. -/
 lemma rightUnitor_trans_leftUnitor_symm_hom_app {D D' : Cat.{v, w}} {T U : D ⟶ D'} (e : T ≅ U)
     (X : D) :
     (ρ_ T ≪≫ e ≪≫ (λ_ U).symm).hom.toNatTrans.app X = e.hom.toNatTrans.app X := by
   simp
 
-/-- The components of the inverse of `ρ_ T ≪≫ e ≪≫ (λ_ U).symm : T ≫ 𝟙 _ ≅ 𝟙 _ ≫ U` are those
-of the inverse of `e`. -/
+/-- The components of the inverse of {lean}`ρ_ T ≪≫ e ≪≫ (λ_ U).symm : T ≫ 𝟙 _ ≅ 𝟙 _ ≫ U` are those
+of the inverse of {lean}`e`. -/
 lemma rightUnitor_trans_leftUnitor_symm_inv_app {D D' : Cat.{v, w}} {T U : D ⟶ D'} (e : T ≅ U)
     (X : D) :
     (ρ_ T ≪≫ e ≪≫ (λ_ U).symm).inv.toNatTrans.app X = e.inv.toNatTrans.app X := by
   simp
 
 /-- The unit condition for a strong transformation with identity component and naturality
-isomorphism `ρ_ T ≪≫ e ≪≫ (λ_ U).symm`, reduced to a componentwise identity. -/
+isomorphism {lean}`ρ_ T ≪≫ e ≪≫ (λ_ U).symm`, reduced to a componentwise identity. -/
 lemma rightUnitor_trans_leftUnitor_symm_naturality_id {D : Cat.{v, w}} {T U : D ⟶ D} (e : T ≅ U)
     (mT : T ≅ 𝟙 D) (mU : U ≅ 𝟙 D)
     (h : ∀ X, e.hom.toNatTrans.app X ≫ mU.hom.toNatTrans.app X = mT.hom.toNatTrans.app X) :
@@ -95,8 +116,9 @@ lemma rightUnitor_trans_leftUnitor_symm_naturality_id {D : Cat.{v, w}} {T U : D 
   ext X
   simpa using h X
 
-/-- The composition condition for a strong transformation with identity components and
-naturality isomorphisms `ρ_ T ≪≫ e ≪≫ (λ_ U).symm`, reduced to a componentwise identity. -/
+/-- The composition condition for a strong transformation with identity components and naturality
+isomorphisms $`\rho_T \mathbin{\ll\gg} e \mathbin{\ll\gg} \lambda_U^{-1}`, reduced to a
+componentwise identity. -/
 lemma rightUnitor_trans_leftUnitor_symm_naturality_comp {D₀ D₁ D₂ : Cat.{v, w}}
     {T₀₁ U₀₁ : D₀ ⟶ D₁} {T₁₂ U₁₂ : D₁ ⟶ D₂} {T₀₂ U₀₂ : D₀ ⟶ D₂} (e₀₁ : T₀₁ ≅ U₀₁)
     (e₁₂ : T₁₂ ≅ U₁₂) (e₀₂ : T₀₂ ≅ U₀₂) (mT : T₀₂ ≅ T₀₁ ≫ T₁₂) (mU : U₀₂ ≅ U₀₁ ≫ U₁₂)
@@ -109,9 +131,10 @@ lemma rightUnitor_trans_leftUnitor_symm_naturality_comp {D₀ D₁ D₂ : Cat.{v
   ext X
   simpa using h X
 
-/-- The modification condition for an invertible modification with left unitor components from
-the composite of two strong transformations into `Cat` with identity components to the identity,
-when their naturality isomorphisms are given by mutually inverse isomorphisms `e` and `e'`. -/
+/-- The modification condition for an invertible modification with left unitor components from the
+composite of two strong transformations into {name}`Cat` with identity components to the identity,
+when their naturality isomorphisms are given by mutually inverse isomorphisms {lean}`e` and
+{lean}`e'`. -/
 lemma rightUnitor_trans_leftUnitor_symm_comp_modification {D D' : Cat.{v, w}} {T U : D ⟶ D'}
     (e : T ≅ U) (e' : U ≅ T)
     (h : ∀ X, e.hom.toNatTrans.app X ≫ e'.hom.toNatTrans.app X = 𝟙 _) :
@@ -144,9 +167,10 @@ lemma rightUnitor_trans_leftUnitor_symm_trans_modification {D D' : Cat.{v, w}}
   ext X
   simpa using h X
 
-/-- Pasting a modification naturality square in `Cat` with identity-component equality-transport
-cells `ρ_ _ ≪≫ eqToIso _ ≪≫ (λ_ _).symm` preserves commutativity after replacing an index `x` by
-an equal index `y`. -/
+/-- Pasting a modification naturality square in {name}`Cat` with identity-component
+equality-transport cells
+$`\rho_{\_} \mathbin{\ll\gg} \operatorname{eqToIso}(\_) \mathbin{\ll\gg} \lambda_{\_}^{-1}`
+preserves commutativity after replacing an index {lean}`x` by an equal index {lean}`y`. -/
 lemma pasting_rightUnitor_trans_leftUnitor_symm_eqToIso {I : Type*}
     {A A' B B' C C' : Cat.{v, w}} {x y : I} (hxy : x = y)
     (F : I → (A ⟶ A')) (G : I → (B ⟶ B')) (T : C ⟶ C')
@@ -175,7 +199,7 @@ namespace Pseudofunctor.StrongTrans
 
 universe w₁ v₁ u₁
 
-/-- The naturality cell of a composite strong transformation into `Cat`, on objects. -/
+/-- The naturality cell of a composite strong transformation into {name}`Cat`, on objects. -/
 lemma comp_naturality_hom_app {B : Type u₁} [Bicategory.{w₁, v₁} B]
     {F G H : B ⥤ᵖ Cat.{v, w}} (η : F ⟶ G) (θ : G ⟶ H)
     {a b : B} (f : a ⟶ b) (X : F.obj a) :
@@ -199,9 +223,9 @@ lemma comp_naturality_hom_app {B : Type u₁} [Bicategory.{w₁, v₁} B]
   exact (congrArg (fun m => m.toNatTrans.app X)
     (categoryStruct_comp_naturality_hom η θ f)).trans h
 
-/-- The naturality cell of the identity strong transformation of a pseudofunctor into `Cat` has
-identity components. `simp` proves this, but the form here can be used by `rw` in hypotheses
-whose other terms are typed by the components of the identity transformation. -/
+/-- The naturality cell of the identity strong transformation of a pseudofunctor into {name}`Cat`
+has identity components. {tactic}`simp` proves this, but the form here can be used by {tactic}`rw`
+in hypotheses whose other terms are typed by the components of the identity transformation. -/
 lemma id_naturality_hom_app {B : Type u₁} [Bicategory.{w₁, v₁} B] {F : B ⥤ᵖ Cat.{v, w}}
     {a b : B} (f : a ⟶ b) (X : F.obj a) :
     ((𝟙 F : F ⟶ F).naturality f).hom.toNatTrans.app X = 𝟙 _ :=
@@ -209,9 +233,9 @@ lemma id_naturality_hom_app {B : Type u₁} [Bicategory.{w₁, v₁} B] {F : B �
   -- identities of `Cat`.
   Category.comp_id (𝟙 ((F.map f).toFunctor.obj X))
 
-/-- The unit condition of a strong transformation into `Cat` on objects, for a `1`-morphism `f`
-equal to an identity: the naturality cell at `f` followed by the unit comparison of the target
-is the image of the unit comparison of the source. -/
+/-- The unit condition of a strong transformation into {name}`Cat` on objects, for a $`1`-morphism
+{lean}`f` equal to an identity: the naturality cell at {lean}`f` followed by the unit comparison of
+the target is the image of the unit comparison of the source. -/
 @[reassoc]
 lemma naturality_id'_hom_app_comp_mapId'_hom_app {B : Type u₁} [Bicategory.{w₁, v₁} B]
     {F G : B ⥤ᵖ Cat.{v, w}} (η : F ⟶ G) {a : B} (f : a ⟶ a) (hf : f = 𝟙 a) (X : F.obj a) :
@@ -221,7 +245,8 @@ lemma naturality_id'_hom_app_comp_mapId'_hom_app {B : Type u₁} [Bicategory.{w�
   subst hf
   simp [mapId'_eq_mapId, naturality_id_hom_app]
 
-/-- The inverse naturality cell of a composite strong transformation into `Cat`, on objects. -/
+/-- The inverse naturality cell of a composite strong transformation into {name}`Cat`, on objects.
+-/
 lemma comp_naturality_inv_app {B : Type u₁} [Bicategory.{w₁, v₁} B]
     {F G H : B ⥤ᵖ Cat.{v, w}} (η : F ⟶ G) (θ : G ⟶ H)
     {a b : B} (f : a ⟶ b) (X : F.obj a) :
@@ -245,9 +270,10 @@ lemma comp_naturality_inv_app {B : Type u₁} [Bicategory.{w₁, v₁} B]
   exact (congrArg (fun m => m.toNatTrans.app X)
     (categoryStruct_comp_naturality_inv η θ f)).trans h
 
-/-- The component at an object `X` of the naturality isomorphism of a strong transformation
-`η : F ⟶ G` into `Cat` along `f : a ⟶ b`: the image under `η` of the transport of `X` along `f`
-is isomorphic to the transport along `f` of the image of `X` under `η`. -/
+/-- The component at an object {lean}`X` of the naturality isomorphism of a strong transformation
+$`\eta : F \longrightarrow G` into {name}`Cat` along $`f : a \longrightarrow b`: the image under
+{lean}`η` of the transport of {lean}`X` along {lean}`f` is isomorphic to the transport along
+{lean}`f` of the image of {lean}`X` under {lean}`η`. -/
 noncomputable def naturalityObjIso {B : Type u₁} [Bicategory.{w₁, v₁} B]
     {F G : B ⥤ᵖ Cat.{v, w}} (η : StrongTrans F G) {a b : B} (f : a ⟶ b) (X : F.obj a) :
     (η.app b).toFunctor.obj ((F.map f).toFunctor.obj X) ≅
@@ -287,8 +313,8 @@ lemma comp_app_mapAut {B : Type u₁} [Bicategory.{w₁, v₁} B]
   simp only [comp_app, Cat.Hom.comp_toFunctor]
   exact Functor.comp_mapAut _ _ _ _
 
-/-- The essential image of a strong transformation into `Cat` is stable under its target's
-functors on `1`-morphisms. -/
+/-- The essential image of a strong transformation into {name}`Cat` is stable under its target's
+functors on $`1`-morphisms. -/
 lemma map_obj_mem_essImage {B : Type u₁} [Bicategory.{w₁, v₁} B]
     {F G : B ⥤ᵖ Cat.{v, w}} (η : StrongTrans F G) {a b : B} (f : a ⟶ b) {X : G.obj a}
     (hX : (η.app a).toFunctor.essImage X) :
@@ -296,10 +322,10 @@ lemma map_obj_mem_essImage {B : Type u₁} [Bicategory.{w₁, v₁} B]
   ⟨(F.map f).toFunctor.obj hX.witness,
     ⟨η.naturalityObjIso f _ ≪≫ (G.map f).toFunctor.mapIso hX.getIso⟩⟩
 
-/-- The naturality isomorphism of a strong transformation `η : F ⟶ G` into `Cat` along a
-composite `f ≫ g = fg`, on an object `X`: it is the image under `η` of the composition isomorphism
-of `F`, followed by the naturality isomorphisms along `g` and along `f`, and the inverse of the
-composition isomorphism of `G`. -/
+/-- The naturality isomorphism of a strong transformation $`\eta : F \longrightarrow G` into
+{name}`Cat` along a composite $`f \gg g = fg`, on an object {lean}`X`: it is the image under
+{lean}`η` of the composition isomorphism of {lean}`F`, followed by the naturality isomorphisms along
+{lean}`g` and along {lean}`f`, and the inverse of the composition isomorphism of {lean}`G`. -/
 lemma naturalityObjIso_hom_comp' {B : Type u₁} [Bicategory.{w₁, v₁} B]
     {F G : B ⥤ᵖ Cat.{v, w}} (η : StrongTrans F G) {a b c : B} (f : a ⟶ b) (g : b ⟶ c)
     (fg : a ⟶ c) (h : f ≫ g = fg) (X : F.obj a) :
@@ -314,7 +340,7 @@ lemma naturalityObjIso_hom_comp' {B : Type u₁} [Bicategory.{w₁, v₁} B]
   simp
 
 /-- Naturality of the components of the naturality isomorphism of a strong transformation into
-`Cat`. -/
+{name}`Cat`. -/
 @[reassoc]
 lemma naturalityObjIso_hom_naturality {B : Type u₁} [Bicategory.{w₁, v₁} B]
     {F G : B ⥤ᵖ Cat.{v, w}} (η : StrongTrans F G) {a b : B} (f : a ⟶ b) {X Y : F.obj a}
@@ -324,7 +350,7 @@ lemma naturalityObjIso_hom_naturality {B : Type u₁} [Bicategory.{w₁, v₁} B
   by simpa using (η.naturality f).hom.toNatTrans.naturality φ
 
 /-- Naturality of the inverses of the components of the naturality isomorphism of a strong
-transformation into `Cat`. -/
+transformation into {name}`Cat`. -/
 @[reassoc]
 lemma naturalityObjIso_inv_naturality {B : Type u₁} [Bicategory.{w₁, v₁} B]
     {F G : B ⥤ᵖ Cat.{v, w}} (η : StrongTrans F G) {a b : B} (f : a ⟶ b) {X Y : F.obj a}
@@ -333,8 +359,9 @@ lemma naturalityObjIso_inv_naturality {B : Type u₁} [Bicategory.{w₁, v₁} B
       (η.naturalityObjIso f X).inv ≫ (η.app b).toFunctor.map ((F.map f).toFunctor.map φ) := by
   rw [Iso.comp_inv_eq, Category.assoc, naturalityObjIso_hom_naturality, Iso.inv_hom_id_assoc]
 
-/-- The naturality square of a modification `Δ : η ⟶ θ` between strong transformations into
-`Cat` along `f`, on an object, written with the naturality isomorphisms of `η` and `θ`. -/
+/-- The naturality square of a modification $`\Delta : \eta \longrightarrow \theta` between strong
+transformations into {name}`Cat` along {lean}`f`, on an object, written with the naturality
+isomorphisms of {lean}`η` and {lean}`θ`. -/
 @[reassoc]
 lemma app_comp_naturalityObjIso_hom {B : Type u₁} [Bicategory.{w₁, v₁} B]
     {F G : B ⥤ᵖ Cat.{v, w}} {η θ : F ⟶ G} (Δ : η ⟶ θ) {a b : B} (f : a ⟶ b) (X : F.obj a) :
@@ -346,9 +373,9 @@ lemma app_comp_naturalityObjIso_hom {B : Type u₁} [Bicategory.{w₁, v₁} B]
   -- `h` matches the goal after unfolding the composite functors in `Cat`.
   exact h
 
-/-- Conjugating by the naturality isomorphism of a strong transformation `η` into `Cat` at `f`
-turns the image under `η.app b` of the pullback of a morphism `φ` into the pullback of the image
-of `φ` under `η.app a`. -/
+/-- Conjugating by the naturality isomorphism of a strong transformation {lean}`η` into {name}`Cat`
+at {lean}`f` turns the image under {lean}`η.app b` of the pullback of a morphism {lean}`φ` into the
+pullback of the image of {lean}`φ` under {lean}`η.app a`. -/
 @[reassoc]
 lemma naturality_naturality_1 {B : Type u₁} [Bicategory.{w₁, v₁} B]
     {F G : B ⥤ᵖ Cat.{v, w}} (η : F ⟶ G) {a b : B} (f : a ⟶ b) {X Y : F.obj a} (φ : X ⟶ Y) :
@@ -358,9 +385,10 @@ lemma naturality_naturality_1 {B : Type u₁} [Bicategory.{w₁, v₁} B]
       (G.map f).toFunctor.map ((η.app a).toFunctor.map φ) :=
   NatIso.naturality_1 (Cat.Hom.toNatIso (η.naturality f)) φ
 
-/-- For a `1`-morphism `f` equal to an identity, the image under a strong transformation `η` into
-`Cat` of a morphism `φ` between pullbacks along `f`, transported back along `F.mapId' f`, is the
-image of `φ` conjugated by the naturality isomorphism of `η` at `f` and by `G.mapId' f`. -/
+/-- For a $`1`-morphism {lean}`f` equal to an identity, the image under a strong transformation
+{lean}`η` into {name}`Cat` of a morphism {lean}`φ` between pullbacks along {lean}`f`, transported
+back along {lean}`F.mapId' f`, is the image of {lean}`φ` conjugated by the naturality isomorphism of
+{lean}`η` at {lean}`f` and by {lean}`G.mapId' f`. -/
 lemma map_mapId'_inv_comp_comp_mapId'_hom {B : Type u₁} [Bicategory.{w₁, v₁} B]
     {F G : B ⥤ᵖ Cat.{v, w}} (η : F ⟶ G) {a : B} (f : a ⟶ a) (hf : f = 𝟙 a) {X Y : F.obj a}
     (φ : (F.map f).toFunctor.obj X ⟶ (F.map f).toFunctor.obj Y) :
@@ -373,9 +401,9 @@ lemma map_mapId'_inv_comp_comp_mapId'_hom {B : Type u₁} [Bicategory.{w₁, v�
   subst hf
   simp [mapId'_eq_mapId, naturality_id_inv_app, naturality_id_hom_app]
 
-/-- If the values of `G` are groupoids, every modification between strong transformations
-`F ⟶ G` is invertible, so strong transformations `F ⟶ G` and their modifications form a
-groupoid. This applies when `G` is a gerbe. -/
+/-- If the values of {lean}`G` are groupoids, every modification between strong transformations
+$`F \longrightarrow G` is invertible, so strong transformations $`F \longrightarrow G` and their
+modifications form a groupoid. This applies when {lean}`G` is a gerbe. -/
 instance isGroupoid_of_isGroupoid {B : Type u₁} [Bicategory.{w₁, v₁} B]
     {F G : B ⥤ᵖ Cat.{v, w}} [∀ b, IsGroupoid (G.obj b)] : IsGroupoid (F ⟶ G) where
   all_isIso Γ := by
@@ -408,7 +436,7 @@ end Pseudofunctor.StrongTrans
 
 end CategoryTheory
 
-/-! ### Pointwise equivalences of strong transformations -/
+/-! ## Pointwise equivalences of strong transformations -/
 
 universe w₁ v₁ u₁
 namespace CategoryTheory.Pseudofunctor.StrongTrans
@@ -418,7 +446,7 @@ open Bicategory
 variable {B : Type u₁} [Bicategory.{w₁, v₁} B] {F G : B ⥤ᵖ Cat.{v, w}}
 variable (η : F ⟶ G) [∀ a, (η.app a).toFunctor.IsEquivalence]
 
-/-- A strong transformation into `Cat` is an equivalence when each component functor is an
+/-- A strong transformation into {name}`Cat` is an equivalence when each component functor is an
 equivalence. Its inverse has the chosen quasi-inverse component functors; its unit and counit
 are their chosen unit and counit isomorphisms. -/
 -- Expose the record projections so its dependent unit/counit component equations can be stated;
@@ -499,9 +527,10 @@ open Pseudofunctor.StrongTrans
 
 variable {B : Type u₁} [Bicategory.{w₁, v₁} B] {F G : B ⥤ᵖ Cat.{v, w}}
 
-/-- The component at `a` of an equivalence of pseudofunctors into `Cat`, as an equivalence of
-categories. Its counit is the component of `e.counit`; its unit is the adjointification of the
-component of `e.unit` against that counit (`CategoryTheory.Equivalence.mk`). -/
+/-- The component at {lean}`a` of an equivalence of pseudofunctors into {name}`Cat`, as an
+equivalence of categories. Its counit is the component of {lean}`e.counit`; its unit is the
+adjointification of the component of {lean}`e.unit` against that counit
+({name}`CategoryTheory.Equivalence.mk`). -/
 -- Exposed so that its functor, inverse and counit are definitionally the components of `e.hom`,
 -- `e.inv` and `e.counit`, as its projection lemmas state.
 @[expose, simps! functor inverse counitIso]
@@ -510,13 +539,13 @@ noncomputable def appEquivalence (e : Bicategory.Equivalence F G) (a : B) :
   CategoryTheory.Equivalence.mk (e.hom.app a).toFunctor (e.inv.app a).toFunctor
     (Cat.Hom.toNatIso (isoApp e.unit a)) (Cat.Hom.toNatIso (isoApp e.counit a))
 
-/-- The component functors of an equivalence of pseudofunctors into `Cat` are equivalences of
+/-- The component functors of an equivalence of pseudofunctors into {name}`Cat` are equivalences of
 categories, with quasi-inverses the components of the inverse transformation. -/
 lemma isEquivalence_hom_app (e : Bicategory.Equivalence F G) (a : B) :
     (e.hom.app a).toFunctor.IsEquivalence :=
   (e.appEquivalence a).isEquivalence_functor
 
-/-- The component functors of the inverse of an equivalence of pseudofunctors into `Cat` are
+/-- The component functors of the inverse of an equivalence of pseudofunctors into {name}`Cat` are
 equivalences of categories. -/
 lemma isEquivalence_inv_app (e : Bicategory.Equivalence F G) (a : B) :
     (e.inv.app a).toFunctor.IsEquivalence :=

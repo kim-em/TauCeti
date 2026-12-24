@@ -12,58 +12,83 @@ public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
 public import TauCeti.CategoryTheory.Groupoid.SingleObj
 
 import TauCeti.CategoryTheory.Bicategory.Functor.Pseudofunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of an equivariant lift as a family of equivariant functors
 
-Let `N : NormalizedTransport Γ actions` be normalized transport data for a family of categorical
-actions `actions p : LocallyDiscrete (SingleObj H) ⥤ᵖ Cat` of a monoid `H`, indexed by a category
-`Γ`. Its transport functors `E_g : C p ⥤ C q` come with isomorphisms
-`T_a ⋙ E_g ≅ E_g ⋙ T_a` commuting them with the actions. This file packages these as equivariant
-functors between the prescribed actions, coherently in `g`:
+Let $`N`, of type {name}`TauCeti.EquivariantGroupoidLift.NormalizedTransport` for $`\Gamma` and
+$`\operatorname{actions}`, be normalized transport data for a family of categorical actions
+pseudofunctors $`\operatorname{actions}(p)` from
+$`\operatorname{LocallyDiscrete}(\operatorname{SingleObj}(H))` to $`\operatorname{Cat}` of a monoid
+$`H`, indexed by a category $`\Gamma`. Its transport functors $`E_g : C(p) \to C(q)` come with
+isomorphisms $`T_a \ggg E_g \cong E_g \ggg T_a` commuting them with the actions. This file packages
+these as equivariant functors between the prescribed actions, coherently in $`g`:
 
-* `N.transportStrongTrans g : actions p ⟶ actions q` is the strong transformation with component
-  `E_g` and naturality isomorphisms `N.transportCommIso g a`. Its unit and composition conditions
-  are the mixed coherence conditions `transportCommIso_actId` and `transportCommIso_actComp` of `N`.
-* `N.transportStrongTransId p` and `N.transportStrongTransComp g h gh hgh` are the invertible
-  modifications `E_(𝟙 p) ≅ 𝟙` and `E_gh ≅ E_g ≫ E_h` given by the unit and composition
-  isomorphisms of transport. That they are modifications, that is, compatible with the actions,
-  is the content of `transportCommIso_id` and `transportCommIso_comp`.
-* `N.equivariantTransport : LocallyDiscrete Γ ⥤ᵖ (LocallyDiscrete (SingleObj H) ⥤ᵖ Cat)` is the
+* {forward}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.transportStrongTrans` of $`N` at
+  $`g`, a morphism $`\operatorname{actions}(p) \longrightarrow \operatorname{actions}(q)`, is the
+  strong transformation with component $`E_g` and naturality isomorphisms
+  {name}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.transportCommIso` of $`N` at $`g` and
+  $`a`. Its unit and composition conditions are the mixed coherence conditions
+  {name}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.transportCommIso_actId` and
+  {name}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.transportCommIso_actComp` of $`N`.
+* {forward}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.transportStrongTransId` of $`N` at
+  $`p` and
+  {forward}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.transportStrongTransComp` of $`N`
+  at $`g`, $`h`, $`gh` and a proof of $`g \gg h = gh` are the invertible modifications
+  $`E_{𝟙 p} \cong 𝟙` and $`E_{gh} \cong E_g \gg E_h` given by the unit and composition isomorphisms
+  of transport. That they are modifications, that is, compatible with the actions, is the content of
+  {name}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.transportCommIso_id` and
+  {name}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.transportCommIso_comp`.
+* the pseudofunctor
+  {forward}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.equivariantTransport` of $`N`, from
+  $`\operatorname{LocallyDiscrete}(\Gamma)` to the bicategory of pseudofunctors from
+  $`\operatorname{LocallyDiscrete}(\operatorname{SingleObj}(H))` to $`\operatorname{Cat}`, is the
   resulting pseudofunctor into the bicategory of pseudofunctors, strong transformations and
-  modifications. It sends `p` to the prescribed action `actions p` itself and `g` to
-  `N.transportStrongTrans g`. Its coherence is the associativity and unitality of the
-  composition isomorphisms of transport.
+  modifications. It sends $`p` to the prescribed action $`\operatorname{actions}(p)` itself and $`g`
+  to {forward}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.transportStrongTrans` of $`N` at
+  $`g`. Its coherence is the associativity and unitality of the composition isomorphisms of
+  transport.
 
 Thus normalized transport data, which are equivalent to equivariant lifts by
-`TauCeti.EquivariantGroupoidLift.normalizationBiequivalence`, give a coherent transport of the
-prescribed `H`-categories along `Γ` by equivariant functors: a curried form of the joint
-pseudofunctor on `Γ × SingleObj H`, with values the prescribed actions rather than the fibers of
-the joint pseudofunctor.
+{name (scope := "TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.NormalizedTransport.Biequivalence")}`TauCeti.EquivariantGroupoidLift.normalizationBiequivalence`,
+give a coherent transport of the prescribed $`H`-categories along $`\Gamma` by equivariant functors:
+a curried form of the joint pseudofunctor on $`\Gamma \times \operatorname{SingleObj}(H)`, with
+values the prescribed actions rather than the fibers of the joint pseudofunctor.
 
-For an isomorphism `g : p ≅ q` of `Γ`, `N.equivariantTransportEquivalence g` is an equivalence
-`actions p ≌ actions q` in the bicategory of pseudofunctors, with inverse
-`N.transportStrongTrans g.inv`: an equivariant equivalence between the prescribed actions at `p`
-and at `q`. For a lift `L`, it is applied to `L.normalizedTransport`. When a lift is reindexed
-along a functor `ψ : Λ ⥤ Γ`, for instance a quasi-inverse of an equivalence of parameter
-groupoids in the descent of families of local categories, the prescribed actions `actions (ψ l)`
-and `actions (ψ' l)` of two isomorphic reindexings `α : ψ ≅ ψ'` are compared by these
-equivalences along `α.app l`.
+For an isomorphism $`g : p \cong q` of $`\Gamma`,
+{forward}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.equivariantTransportEquivalence` of
+$`N` at $`g` is an equivalence $`\operatorname{actions}(p) \simeq \operatorname{actions}(q)` in the
+bicategory of pseudofunctors, with inverse
+{forward}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.transportStrongTrans` of $`N` at
+$`g^{-1}`: an equivariant equivalence between the
+prescribed actions at $`p` and at $`q`. For a lift $`L`, it is applied to
+{name}`TauCeti.EquivariantGroupoidLift.normalizedTransport` of $`L`. When a lift is reindexed along
+a functor $`\psi : \Lambda \to \Gamma`, for instance a quasi-inverse of an equivalence of parameter
+groupoids in the descent of families of local categories, the prescribed actions
+$`\operatorname{actions}(\psi(l))` and $`\operatorname{actions}(\psi'(l))` of two isomorphic
+reindexings $`\alpha : \psi \cong \psi'` are compared by these equivalences along the component
+$`\alpha_l` ({name}`CategoryTheory.Iso.app`).
 
-Restricting `N.equivariantTransport` along the inclusion `SingleObj (End p) ⥤ Γ` gives
-`N.equivariantEndAction p`: the endomorphism monoid of `p`, and so for a groupoid `Γ` the
-isotropy group of `p`, acts on the categorical action `actions p` by equivariant transport.
+Restricting {forward}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.equivariantTransport` of
+$`N` along the inclusion $`\operatorname{SingleObj}(\operatorname{End}(p)) \to \Gamma` gives
+{forward}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.equivariantEndAction` of $`N` at $`p`:
+the endomorphism monoid of $`p`, and so for a groupoid $`\Gamma` the isotropy group of $`p`, acts on
+the categorical action $`\operatorname{actions}(p)` by equivariant transport.
 
 ## Main definitions
 
-* `TauCeti.EquivariantGroupoidLift.NormalizedTransport.transportStrongTrans`: transport along an
-  arrow of `Γ` as a strong transformation between the prescribed actions;
-* `TauCeti.EquivariantGroupoidLift.NormalizedTransport.equivariantTransport`: the pseudofunctor
-  from `Γ` to the bicategory of `H`-actions given by transport;
-* `TauCeti.EquivariantGroupoidLift.NormalizedTransport.equivariantTransportEquivalence`: transport
-  along an isomorphism of `Γ` as an equivalence of the prescribed actions;
-* `TauCeti.EquivariantGroupoidLift.NormalizedTransport.equivariantEndAction`: the action of the
-  endomorphism monoid of `p` on the prescribed action `actions p` by equivariant transport.
+* {forward}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.transportStrongTrans`: transport
+  along an arrow of $`\Gamma` as a strong transformation between the prescribed actions;
+* {forward}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.equivariantTransport`: the
+  pseudofunctor from $`\Gamma` to the bicategory of $`H`-actions given by transport;
+* {forward}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.equivariantTransportEquivalence`:
+  transport along an isomorphism of $`\Gamma` as an equivalence of the prescribed actions;
+* {forward}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.equivariantEndAction`: the action of
+  the endomorphism monoid of $`p` on the prescribed action $`\operatorname{actions}(p)` by
+  equivariant transport.
 
 ## References
 
@@ -71,7 +96,7 @@ isotropy group of `p`, acts on the categorical action `actions p` by equivariant
   [Langlands Correspondence for Loop Groups](https://math.berkeley.edu/~frenkel/loop.pdf),
   Cambridge Studies in Advanced Mathematics 103 (2007), §1.3: families of local categories over
   the groupoid of local Langlands parameters, with their loop group actions.
-* Niles Johnson and Donald Yau, *2-Dimensional Categories*, Oxford University Press (2021),
+* Niles Johnson and Donald Yau, _2-Dimensional Categories_, Oxford University Press (2021),
   [arXiv:2002.06055](https://arxiv.org/abs/2002.06055), Chapter 4: pseudofunctors, strong
   transformations and modifications.
 -/
@@ -91,9 +116,11 @@ namespace NormalizedTransport
 
 variable (N : NormalizedTransport Γ actions)
 
-/-- Transport along `g : p ⟶ q` as an equivariant functor: the strong transformation
-`actions p ⟶ actions q` with component `E_g` and naturality isomorphisms
-`T_a ⋙ E_g ≅ E_g ⋙ T_a` given by `N.transportCommIso g a`. -/
+/-- Transport along $`g : p \longrightarrow q` as an equivariant functor: the strong transformation
+{lean}`actions p ⟶ actions q` with component $`E_g` and naturality isomorphisms
+$`T_a \ggg E_g \cong E_g \ggg T_a` given by
+{name}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.transportCommIso` of $`N` at $`g` and
+$`a`. -/
 -- The body is exposed so that its component and naturality isomorphisms are definitionally
 -- `E_g` and `N.transportCommIso g a`: the statements of the component lemmas below, and of those
 -- of `transportStrongTransId` and `transportStrongTransComp`, only typecheck with this unfolding.
@@ -155,9 +182,9 @@ lemma transportStrongTrans_naturality_inv_app {p q : Γ} (g : p ⟶ q)
       (N.transportCommIso g f.as).inv.app X :=
   rfl
 
-/-- The unit isomorphism `E_(𝟙 p) ≅ 𝟭` of transport, as an invertible modification
-`N.transportStrongTrans (𝟙 p) ≅ 𝟙 (actions p)`. Its compatibility with the actions is
-`transportCommIso_id`. -/
+/-- The unit isomorphism $`E_{𝟙 p} \cong 𝟭` of transport, as an invertible modification
+{lean}`N.transportStrongTrans (𝟙 p) ≅ 𝟙 (actions p)`. Its compatibility with the actions is
+{name}`transportCommIso_id`. -/
 noncomputable def transportStrongTransId (p : Γ) :
     N.transportStrongTrans (𝟙 p) ≅ 𝟙 (actions p) :=
   isoMk (fun _ ↦ Cat.Hom.isoMk (N.transportId p)) (fun {a b} f ↦ by
@@ -173,9 +200,10 @@ noncomputable def transportStrongTransId (p : Γ) :
         (act actions p f.as).map ((N.transportId p).hom.app X)
     rw [Category.comp_id, Category.comp_id, N.transportCommIso_id])
 
-/-- The composition isomorphism `E_g ⋙ E_h ≅ E_gh` of transport, inverted, as an invertible
-modification `N.transportStrongTrans gh ≅ N.transportStrongTrans g ≫ N.transportStrongTrans h`
-for `g ≫ h = gh`. Its compatibility with the actions is `transportCommIso_comp`. -/
+/-- The composition isomorphism $`E_g \ggg E_h \cong E_{gh}` of transport, inverted, as an
+invertible modification
+{lean}`N.transportStrongTrans gh ≅ N.transportStrongTrans g ≫ N.transportStrongTrans h` for
+$`g \gg h = gh`. Its compatibility with the actions is {name}`transportCommIso_comp`. -/
 noncomputable def transportStrongTransComp {p q r : Γ} (g : p ⟶ q) (h : q ⟶ r)
     (gh : p ⟶ r) (hgh : g ≫ h = gh) :
     N.transportStrongTrans gh ≅ N.transportStrongTrans g ≫ N.transportStrongTrans h :=
@@ -229,10 +257,12 @@ lemma transportStrongTransComp_inv_as_app_toNatTrans_app {p q r : Γ} (g : p ⟶
       (N.transportComp g h gh hgh).hom.app X :=
   (rfl)
 
-/-- Transport as a pseudofunctor from `Γ` to the bicategory of actions of `H` on categories: it
-sends `p` to the prescribed action `actions p`, an arrow `g` to the equivariant functor
-`N.transportStrongTrans g`, and its unit and composition comparisons are
-`N.transportStrongTransId` and `N.transportStrongTransComp`. -/
+/-- Transport as a pseudofunctor from {lean}`Γ` to the bicategory of actions of {lean}`H` on
+categories: it sends $`p` to the prescribed action $`\operatorname{actions}(p)`, an arrow $`g` to
+the equivariant functor
+{forward}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.transportStrongTrans` of $`N` at $`g`,
+and its unit and composition comparisons are {lean}`N.transportStrongTransId` and
+{lean}`N.transportStrongTransComp`. -/
 -- The body is exposed so that its values and comparisons are definitionally those of
 -- `transportStrongTrans`, `transportStrongTransId` and `transportStrongTransComp`: the statements
 -- of `equivariantTransport_map`, `_mapId` and `_mapComp` only typecheck with this unfolding.
@@ -300,7 +330,7 @@ lemma equivariantTransport_mapComp {b₀ b₁ b₂ : LocallyDiscrete Γ} (g : b�
     N.equivariantTransport.mapComp g h = N.transportStrongTransComp g.as h.as (g ≫ h).as rfl :=
   rfl
 
-/-- At any factorization `g ≫ h = gh`, the flexible comparison is the modification
+/-- At any factorization $`g \gg h = gh`, the flexible comparison is the modification
 induced by the composition isomorphism of transport. -/
 lemma equivariantTransport_mapComp' {p q r : Γ} (g : p ⟶ q) (h : q ⟶ r) (gh : p ⟶ r)
     (hgh : g ≫ h = gh) :
@@ -310,12 +340,12 @@ lemma equivariantTransport_mapComp' {p q r : Γ} (g : p ⟶ q) (h : q ⟶ r) (gh
     (fun k hk ↦ N.transportStrongTransComp g h k.as (congrArg Discrete.as hk))
     (N.equivariantTransport_mapComp g.toLoc h.toLoc) gh.toLoc (Discrete.ext hgh)
 
-/-- Transport along an isomorphism `g : p ≅ q` of `Γ`, as an equivalence `actions p ≌ actions q`
-in the bicategory of pseudofunctors: an equivariant equivalence between the prescribed actions at
-`p` and at `q`. It is obtained by mapping `g.toLocEquivalence` under `N.equivariantTransport`, so
-its strong transformations are `N.transportStrongTrans g.hom` and `N.transportStrongTrans g.inv`,
-and its unit and counit are built from `N.transportStrongTransId` and
-`N.transportStrongTransComp`. -/
+/-- Transport along an isomorphism $`g : p \cong q` of {lean}`Γ`, as an equivalence
+{lean}`actions p ≌ actions q` in the bicategory of pseudofunctors: an equivariant equivalence
+between the prescribed actions at {lean}`p` and at {lean}`q`. It is obtained by mapping
+{lean}`g.toLocEquivalence` under {lean}`N.equivariantTransport`, so its strong transformations are
+{lean}`N.transportStrongTrans g.hom` and {lean}`N.transportStrongTrans g.inv`, and its unit and
+counit are built from {lean}`N.transportStrongTransId` and {lean}`N.transportStrongTransComp`. -/
 -- The unit and counit formulas require the two functors to reduce to the specified
 -- transports in their types, so that the components can be stated without casts.
 @[expose] noncomputable def equivariantTransportEquivalence {p q : Γ} (g : p ≅ q) :
@@ -332,8 +362,8 @@ lemma equivariantTransportEquivalence_inv {p q : Γ} (g : p ≅ q) :
     (N.equivariantTransportEquivalence g).inv = N.transportStrongTrans g.inv :=
   rfl
 
-/-- The unit of `equivariantTransportEquivalence g` is built from `transportStrongTransId` and
-`transportStrongTransComp`. -/
+/-- The unit of {lean}`N.equivariantTransportEquivalence g` is built from
+{name}`transportStrongTransId` and {name}`transportStrongTransComp`. -/
 lemma equivariantTransportEquivalence_unit {p q : Γ} (g : p ≅ q) :
     (N.equivariantTransportEquivalence g).unit =
       (N.transportStrongTransId p).symm ≪≫
@@ -344,8 +374,8 @@ lemma equivariantTransportEquivalence_unit {p q : Γ} (g : p ≅ q) :
   -- Projecting the underlying object of a locally discrete object is definitional.
   rfl
 
-/-- The counit of `equivariantTransportEquivalence g` is built from `transportStrongTransComp` and
-`transportStrongTransId`. -/
+/-- The counit of {lean}`N.equivariantTransportEquivalence g` is built from
+{name}`transportStrongTransComp` and {name}`transportStrongTransId`. -/
 lemma equivariantTransportEquivalence_counit {p q : Γ} (g : p ≅ q) :
     (N.equivariantTransportEquivalence g).counit =
       (N.transportStrongTransComp g.inv g.hom (𝟙 q) g.inv_hom_id).symm ≪≫
@@ -387,12 +417,14 @@ lemma equivariantTransportEquivalence_counit_inv_as_app_toNatTrans_app {p q : Γ
       (N.transportId q).inv.app X ≫ (N.transportComp g.inv g.hom (𝟙 q) g.inv_hom_id).inv.app X :=
   congrArg (fun e ↦ (e.inv.as.app a).toNatTrans.app X) (N.equivariantTransportEquivalence_counit g)
 
-/-- The action of the endomorphism monoid `End p` on the prescribed categorical action
-`actions p` by equivariant transport: the restriction of `N.equivariantTransport` along the
-inclusion `Groupoid.singleObjFunctor p : SingleObj (End p) ⥤ Γ`. It sends `g` to the strong
-transformation `N.transportStrongTrans g`, so `End p` acts on `C p` by functors commuting
-coherently with the action of `H`. For a lift `L`, its component functors are those of
-`L.endAction p`. -/
+/-- The action of the endomorphism monoid {lean}`End p` on the prescribed categorical action
+{lean}`actions p` by equivariant transport: the restriction of {lean}`N.equivariantTransport` along
+the inclusion {lean}`Groupoid.singleObjFunctor p : SingleObj (End p) ⥤ Γ`. It sends $`g` to the
+strong transformation
+{forward}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.transportStrongTrans` of $`N` at $`g`,
+so {lean}`End p` acts on $`C(p)` by functors commuting coherently with the action of {lean}`H`. For
+a lift $`L`, its component functors are those of
+{name}`TauCeti.EquivariantGroupoidLift.endAction` of $`L` at $`p`. -/
 -- The body is exposed so that its values are definitionally `actions p` and its maps are
 -- `N.transportStrongTrans`, as stated in the lemmas below.
 @[expose] noncomputable def equivariantEndAction (p : Γ) :

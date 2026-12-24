@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Category.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict double categories
 
-A strict double category on an object type `O` has two categories of edges on `O`, the
+A strict double category on an object type $`O` has two categories of edges on $`O`, the
 horizontal edges and the vertical edges, and a type of cells for every boundary
-`(top, bottom, left, right)`:
+$`(\mathrm{top}, \mathrm{bottom}, \mathrm{left}, \mathrm{right})`:
 
-```text
+```
        p
   a ──────→ b
   │         │
@@ -30,40 +33,43 @@ horizontal edge). Both pastings are strictly associative and unital, they satisf
 interchange law, the identity cells are compatible with composition of edges, and the two
 identity cells on an object agree.
 
-The two edge categories are explicit arguments rather than instances, since they are two
-category structures on the same type `O`. `TauCeti.StrictDoubleCategory.Edge`,
-`TauCeti.StrictDoubleCategory.edgeId` and `TauCeti.StrictDoubleCategory.edgeComp` name the
-morphisms, identities and composition of such an explicitly supplied category. Composition is
-written in diagrammatic order throughout.
+The two edge categories are explicit arguments rather than instances, since they are two category
+structures on the same type $`O`. {forward}`TauCeti.StrictDoubleCategory.Edge`,
+{forward}`TauCeti.StrictDoubleCategory.edgeId` and {forward}`TauCeti.StrictDoubleCategory.edgeComp`
+name the morphisms, identities and composition of such an explicitly supplied category. Composition
+is written in diagrammatic order throughout.
 
 The cell types are indexed by their boundaries, so the unit and associativity laws relate cells
-whose boundaries are only propositionally equal: for instance `𝟙 ≫ p` and `p`. These laws are
-stated with `TauCeti.DoubleCategoryStruct.Cell.cast`, which changes the four boundary edges of a
-cell along equalities, in the manner of `Quiver.Hom.cast`. The file supplies the identity,
-composition and cancellation laws of this transport, its comparison with heterogeneous equality,
-and its interaction with both pastings and both identity cells, so that the laws can be used by
-rewriting without manipulating heterogeneous equalities.
+whose boundaries are only propositionally equal: for instance $`𝟙 \gg p` and $`p`. These laws are
+stated with {forward}`TauCeti.DoubleCategoryStruct.Cell.cast`, which changes the four boundary edges
+of a cell along equalities, in the manner of
+{name (scope := "Mathlib.Combinatorics.Quiver.Cast")}`Quiver.Hom.cast`. The file supplies the
+identity, composition and cancellation laws of this transport, its comparison with heterogeneous
+equality, and its interaction with both pastings and both identity cells, so that the laws can be
+used by rewriting without manipulating heterogeneous equalities.
 
 ## Main declarations
 
-* `TauCeti.DoubleCategoryStruct`: boundary-indexed cells with identities and both pastings.
-* `TauCeti.DoubleCategoryStruct.Cell.cast`: transport of a cell along equalities of its
+* {forward}`TauCeti.DoubleCategoryStruct`: boundary-indexed cells with identities and both pastings.
+* {forward}`TauCeti.DoubleCategoryStruct.Cell.cast`: transport of a cell along equalities of its
   boundary edges.
-* `TauCeti.StrictDoubleCategory`: the laws of a strict double category, including
-  `TauCeti.StrictDoubleCategory.interchange` and `TauCeti.StrictDoubleCategory.hId_id`.
+* {forward}`TauCeti.StrictDoubleCategory`: the laws of a strict double category, including
+  {forward}`TauCeti.StrictDoubleCategory.interchange` and
+  {forward}`TauCeti.StrictDoubleCategory.hId_id`.
 
 ## References
 
-* C. Ehresmann, *Catégories structurées*, Annales scientifiques de l'École Normale Supérieure
-  **80** (1963), 349–426.
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; arXiv:2506.23651.
+* C. Ehresmann, _Catégories structurées_, Annales scientifiques de l'École Normale Supérieure
+  *80* (1963), 349–426.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; arXiv:2506.23651.
 
 ## Related formalizations
 
-* The Geb project formalizes strict double categories in Lean as internal categories in `Cat`:
-  https://github.com/anoma/geb/blob/main/geb-lean/GebLean/Utilities/DoubleCategory.lean.
-  The boundary-indexed presentation in this file was developed independently of it, from the
+* The Geb project formalizes strict double categories in Lean as internal categories in
+  $`\mathrm{Cat}`:
+  https://github.com/anoma/geb/blob/main/geb-lean/GebLean/Utilities/DoubleCategory.lean. The
+  boundary-indexed presentation in this file was developed independently of it, from the
   mathematical sources above.
 -/
 
@@ -77,16 +83,16 @@ open CategoryTheory
 
 namespace StrictDoubleCategory
 
-/-- The morphisms `a ⟶ b` of an explicitly supplied category structure `C` on `O`. The edges of
-a double category in one direction are the morphisms of such a category. -/
+/-- The morphisms $`a \longrightarrow b` of an explicitly supplied category structure {lean}`C` on
+{lean}`O`. The edges of a double category in one direction are the morphisms of such a category. -/
 abbrev Edge {O : Type u} (C : Category.{h} O) (a b : O) : Type h :=
   @Quiver.Hom O C.toCategoryStruct.toQuiver a b
 
-/-- The identity morphism of `a` in an explicitly supplied category structure `C`. -/
+/-- The identity morphism of {lean}`a` in an explicitly supplied category structure {lean}`C`. -/
 abbrev edgeId {O : Type u} (C : Category.{h} O) (a : O) : Edge C a a :=
   @CategoryStruct.id O C.toCategoryStruct a
 
-/-- Composition in an explicitly supplied category structure `C`, in diagrammatic order. -/
+/-- Composition in an explicitly supplied category structure {lean}`C`, in diagrammatic order. -/
 abbrev edgeComp {O : Type u} (C : Category.{h} O) {a b c : O} (f : Edge C a b)
     (g : Edge C b c) : Edge C a c :=
   @CategoryStruct.comp O C.toCategoryStruct a b c f g
@@ -95,15 +101,16 @@ end StrictDoubleCategory
 
 open StrictDoubleCategory
 
-/-- The data of a double category on objects `O` with horizontal edge category `H` and vertical
-edge category `V`: a type of cells for every boundary `(top, bottom, left, right)`, the identity
-cells for both pastings, and the two pastings. -/
+/-- The data of a double category on objects {lean}`O` with horizontal edge category {lean}`H` and
+vertical edge category {lean}`V`: a type of cells for every boundary
+$`(\mathrm{top}, \mathrm{bottom}, \mathrm{left}, \mathrm{right})`, the identity cells for both
+pastings, and the two pastings. -/
 structure DoubleCategoryStruct (O : Type u) (H : Category.{h} O) (V : Category.{v} O) where
-  /-- The cells with top `p`, bottom `q`, left `l` and right `r`. -/
+  /-- The cells with top $`p`, bottom $`q`, left $`l` and right $`r`. -/
   Cell : {a b c d : O} → Edge H a b → Edge H c d → Edge V a c → Edge V b d → Type s
-  /-- The identity cell for horizontal pasting on a vertical edge `f`. -/
+  /-- The identity cell for horizontal pasting on a vertical edge {lean}`f`. -/
   hId : {a b : O} → (f : Edge V a b) → Cell (edgeId H a) (edgeId H b) f f
-  /-- The identity cell for vertical pasting on a horizontal edge `f`. -/
+  /-- The identity cell for vertical pasting on a horizontal edge {lean}`f`. -/
   vId : {a b : O} → (f : Edge H a b) → Cell f f (edgeId V a) (edgeId V b)
   /-- Horizontal pasting of two cells along a common vertical edge, left to right. -/
   hComp : {a b c d e f : O} → {p : Edge H a b} → {q : Edge H b c} → {r : Edge H d e} →
@@ -351,12 +358,12 @@ end DoubleCategoryStruct
 
 open DoubleCategoryStruct
 
-/-- A strict double category on objects `O` with horizontal edge category `H` and vertical edge
-category `V`. Horizontal and vertical pasting of cells are associative and unital, after
-transporting along the corresponding laws of `H` and `V` on the boundaries; they satisfy the
-middle-four interchange law; the horizontal identity cells respect composition of vertical
-edges and the vertical identity cells respect composition of horizontal edges; and the two
-identity cells on an object agree. -/
+/-- A strict double category on objects {lean}`O` with horizontal edge category {lean}`H` and
+vertical edge category {lean}`V`. Horizontal and vertical pasting of cells are associative and
+unital, after transporting along the corresponding laws of {lean}`H` and {lean}`V` on the
+boundaries; they satisfy the middle-four interchange law; the horizontal identity cells respect
+composition of vertical edges and the vertical identity cells respect composition of horizontal
+edges; and the two identity cells on an object agree. -/
 structure StrictDoubleCategory (O : Type u) (H : Category.{h} O) (V : Category.{v} O) extends
     DoubleCategoryStruct.{s} O H V where
   /-- Left unit law for horizontal pasting. -/

@@ -7,33 +7,39 @@ module
 
 public import TauCeti.CategoryTheory.DG.ShiftClosure.Basic
 public import TauCeti.CategoryTheory.DG.SingleObj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shift closure of the one-object differential graded category of an algebra
 
-For a differential graded algebra `(A, d)`, the shift closure of its one-object differential
-graded category `TauCeti.DGSingleObj h` has the objects `⋆[r]`, and a morphism `⋆[r] ⟶ ⋆[s]` of
-degree `n` is an element of `A` of degree `n + s - r`.  This file names that element,
-`TauCeti.DGSingleObj.shiftCoeff`, and computes the differential and composition of the shift
-closure on it: the differential is `(-1)^(s - r) d`, and composition is multiplication in the
-reversed order with the product of the shift-closure sign and the Koszul sign of the one-object
-category.
+For a differential graded algebra $`(A, d)`, the shift closure of its one-object differential graded
+category {name}`TauCeti.DGSingleObj` of $`h` has the objects $`\star[r]`, and a morphism
+$`\star[r] \to \star[s]` of degree $`n` is an element of $`A` of degree $`n + s - r`. This file
+names that element, {forward}`TauCeti.DGSingleObj.shiftCoeff`, and computes the differential and
+composition of the shift closure on it: the differential is $`(-1)^{s - r} d`, and composition is
+multiplication in the reversed order with the product of the shift-closure sign and the Koszul sign
+of the one-object category.
 
-These formulas turn statements about matrices of morphisms between shifted copies of `⋆`, such as
-the twisting matrices of one-sided twisted complexes over `A`, into identities in `A`.
+These formulas turn statements about matrices of morphisms between shifted copies of $`\star`, such
+as the twisting matrices of one-sided twisted complexes over $`A`, into identities in $`A`.
 
 ## Main definitions
 
-* `TauCeti.DGSingleObj.shiftCoeff`: the element of `A` underlying a morphism `⋆[r] ⟶ ⋆[s]`.
-* `TauCeti.DGSingleObj.ofShiftCoeff`: the morphism `⋆[r] ⟶ ⋆[s]` with a given underlying element.
+* {forward}`TauCeti.DGSingleObj.shiftCoeff`: the element of $`A` underlying a morphism
+  $`\star[r] \to \star[s]`.
+* {forward}`TauCeti.DGSingleObj.ofShiftCoeff`: the morphism $`\star[r] \to \star[s]` with a given
+  underlying element.
 
 ## Main results
 
-* `TauCeti.DGSingleObj.shiftCoeff_injective`: a morphism is determined by its underlying element.
-* `TauCeti.DGSingleObj.shiftCoeff_dgId`: the identity is `1`.
-* `TauCeti.DGSingleObj.shiftCoeff_dgDifferential`: the differential is `(-1)^(s - r) d`.
-* `TauCeti.DGSingleObj.shiftCoeff_dgComp`: composition is signed multiplication in the reversed
-  order.
+* {forward}`TauCeti.DGSingleObj.shiftCoeff_injective`: a morphism is determined by its underlying
+  element.
+* {forward}`TauCeti.DGSingleObj.shiftCoeff_dgId`: the identity is $`1`.
+* {forward}`TauCeti.DGSingleObj.shiftCoeff_dgDifferential`: the differential is $`(-1)^{s - r} d`.
+* {forward}`TauCeti.DGSingleObj.shiftCoeff_dgComp`: composition is signed multiplication in the
+  reversed order.
 -/
 
 public section
@@ -49,8 +55,8 @@ namespace DGSingleObj
 variable {R : Type u} {A : Type u} [CommRing R] [Ring A] [Algebra R A]
   {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜] {d : A →ₗ[R] A} {h : IsDGAlgebra 𝒜 d}
 
-/-- The element of `A` underlying a morphism `⋆[r] ⟶ ⋆[s]` of degree `n` of the shift closure of
-the one-object differential graded category: it has degree `n + s - r`. -/
+/-- The element of {lean}`A` underlying a morphism $`\star[r] \to \star[s]` of degree {lean}`n` of
+the shift closure of the one-object differential graded category: it has degree $`n + s - r`. -/
 noncomputable def shiftCoeff {X Y : DGShiftClosure (DGSingleObj h)} {n : ℤ} :
     DGHom R n X Y →ₗ[R] A :=
   (𝒜 _).subtype ∘ₗ (dgHomEquiv X.obj Y.obj _).toLinearMap ∘ₗ
@@ -60,7 +66,9 @@ theorem shiftCoeff_apply {X Y : DGShiftClosure (DGSingleObj h)} {n : ℤ} (f : D
     shiftCoeff f = (dgHomEquiv X.obj Y.obj _ (DGShiftClosure.dgHomEquiv R X Y n f) : A) :=
   (rfl)
 
-/-- The underlying element of a morphism `⋆[r] ⟶ ⋆[s]` of degree `n` has degree `n + s - r`. -/
+/-- The underlying element of a morphism $`\star[r] \to \star[s]` of degree {lean}`n` has degree
+$`n + s - r`.
+-/
 theorem shiftCoeff_mem {X Y : DGShiftClosure (DGSingleObj h)} {n : ℤ} (f : DGHom R n X Y) :
     shiftCoeff f ∈ 𝒜 (n + (Y.shift - X.shift)) :=
   (dgHomEquiv X.obj Y.obj _ (DGShiftClosure.dgHomEquiv R X Y n f)).property
@@ -71,13 +79,13 @@ theorem shiftCoeff_injective {X Y : DGShiftClosure (DGSingleObj h)} {n : ℤ} :
   (DGShiftClosure.dgHomEquiv R X Y n).injective <|
     (dgHomEquiv X.obj Y.obj _).injective <| Subtype.ext hfg
 
-/-- The morphism `⋆[r] ⟶ ⋆[s]` of degree `n` of the shift closure of the one-object differential
-graded category whose underlying element is `a`, of degree `n + s - r`. -/
+/-- The morphism $`\star[r] \to \star[s]` of degree {lean}`n` of the shift closure of the one-object
+differential graded category whose underlying element is {lean}`a`, of degree $`n + s - r`. -/
 noncomputable def ofShiftCoeff {X Y : DGShiftClosure (DGSingleObj h)} {n : ℤ} (a : A)
     (ha : a ∈ 𝒜 (n + (Y.shift - X.shift))) : DGHom R n X Y :=
   (DGShiftClosure.dgHomEquiv R X Y n).symm <| (dgHomEquiv X.obj Y.obj _).symm ⟨a, ha⟩
 
-/-- The morphism with underlying element `a` has underlying element `a`. -/
+/-- The morphism with underlying element {lean}`a` has underlying element {lean}`a`. -/
 @[simp]
 theorem shiftCoeff_ofShiftCoeff {X Y : DGShiftClosure (DGSingleObj h)} {n : ℤ} (a : A)
     (ha : a ∈ 𝒜 (n + (Y.shift - X.shift))) :
@@ -90,7 +98,7 @@ theorem ofShiftCoeff_shiftCoeff {X Y : DGShiftClosure (DGSingleObj h)} {n : ℤ}
     (f : DGHom R n X Y) : ofShiftCoeff (shiftCoeff f) (shiftCoeff_mem f) = f :=
   shiftCoeff_injective (shiftCoeff_ofShiftCoeff _ _)
 
-/-- The identity of `⋆[r]` in the shift closure has underlying element `1`. -/
+/-- The identity of $`\star[r]` in the shift closure has underlying element $`1`. -/
 @[simp↓]
 theorem shiftCoeff_dgId (X : DGShiftClosure (DGSingleObj h)) : shiftCoeff (dgId R X) = 1 := by
   have hcast {p q : ℤ} (hpq : p = q) (f : DGHom R p X.obj X.obj) :
@@ -100,8 +108,8 @@ theorem shiftCoeff_dgId (X : DGShiftClosure (DGSingleObj h)) : shiftCoeff (dgId 
     rfl
   rw [shiftCoeff_apply, DGShiftClosure.dgHomEquiv_dgId, hcast, dgHomEquiv_dgId]
 
-/-- The **differential of the shift closure** on underlying elements: for `f : ⋆[r] ⟶ ⋆[s]`, it
-is `(-1)^(s - r) d`. -/
+/-- The *differential of the shift closure* on underlying elements: for
+$`f \colon \star[r] \to \star[s]`, it is $`(-1)^{s - r} d`. -/
 @[simp↓]
 theorem shiftCoeff_dgDifferential {X Y : DGShiftClosure (DGSingleObj h)} (n : ℤ)
     (f : DGHom R n X Y) :
@@ -110,10 +118,11 @@ theorem shiftCoeff_dgDifferential {X Y : DGShiftClosure (DGSingleObj h)} (n : �
     map_zsmul_unit, Units.smul_def, Units.smul_def, Submodule.coe_smul_of_tower,
     dgHomEquiv_dgHomComplex_d (by ring)]
 
-/-- **Composition in the shift closure** on underlying elements: a degree-`p` morphism
-`f : ⋆[r] ⟶ ⋆[s]` followed by `g : ⋆[s] ⟶ ⋆[t]` of degree `q` is `g * f`, with the sign
-`(-1)^((t - s) * (p + s - r))` of the shift closure and the Koszul sign of the one-object category
-for the degrees `p + s - r` and `q + t - s` of the underlying elements. -/
+/-- *Composition in the shift closure* on underlying elements: a degree-{lean}`p` morphism
+$`f \colon \star[r] \to \star[s]` followed by $`g \colon \star[s] \to \star[t]` of degree {lean}`q`
+is $`g \cdot f`, with the sign $`(-1)^{(t - s) \cdot (p + s - r)}` of the shift closure and the
+Koszul sign of the one-object category for the degrees $`p + s - r` and $`q + t - s` of the
+underlying elements. -/
 @[simp↓]
 theorem shiftCoeff_dgComp {X Y Z : DGShiftClosure (DGSingleObj h)} {p q n : ℤ}
     (f : DGHom R p X Y) (g : DGHom R q Y Z) (hpq : p + q = n) :

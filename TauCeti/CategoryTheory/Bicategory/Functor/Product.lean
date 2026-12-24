@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Product
 public import TauCeti.CategoryTheory.Bicategory.Functor.Pseudofunctor
 
+set_option doc.verso true
+
 /-!
 # Cartesian products of pseudofunctors
 
@@ -24,10 +26,11 @@ arrow and 2-cell types reduce to the componentwise types. Ordinary characteristi
 equations rewrite arrows, 2-cells and entire comparison isomorphisms. Their hom
 and inverse formulas also compute both components of the comparisons.
 
-Fixed-object sections commute with applying a weak pseudofunctor in the moving
-coordinate. The inverse left and right unitor formulas are those of
-`Bicategory.Prod.sectL` and `Bicategory.Prod.sectR`, respectively, in
-`Mathlib.CategoryTheory.Bicategory.Product`.
+Fixed-object sections commute with applying a weak pseudofunctor in the moving coordinate. The
+inverse left and right unitor formulas are those of
+{name (full := CategoryTheory.Bicategory.Prod.sectL)}`Bicategory.Prod.sectL` and
+{name (full := CategoryTheory.Bicategory.Prod.sectR)}`Bicategory.Prod.sectR`, respectively, in
+{module}`Mathlib.CategoryTheory.Bicategory.Product`.
 -/
 
 public section

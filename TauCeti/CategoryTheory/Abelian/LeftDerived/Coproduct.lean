@@ -10,23 +10,27 @@ public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Basic
 public import TauCeti.Algebra.Homology.ShortComplex.Colimit
 public import TauCeti.CategoryTheory.Abelian.Projective.Resolution.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left derived functors commute with coproducts
 
-Let `C` and `D` be abelian categories in which coproducts indexed by `J` exist and are exact, and
-let `F : C ⥤ D` be an additive functor preserving them. Then every left derived functor
-`F.leftDerived n` preserves coproducts indexed by `J`
-(`CategoryTheory.Functor.preservesColimitsOfShape_leftDerived`).
+Let $`C` and $`D` be abelian categories in which coproducts indexed by $`J` exist and are exact, and
+let $`F \colon C \to D` be an additive functor preserving them. Then every left derived functor
+$`L_n F` ({name}`CategoryTheory.Functor.leftDerived`) preserves coproducts indexed by $`J`
+({forward}`CategoryTheory.Functor.preservesColimitsOfShape_leftDerived`).
 
-The proof computes on resolutions. The coproduct of projective resolutions `Pⱼ` of objects `Xⱼ`
-is a projective resolution of `∐ Xⱼ` (`CategoryTheory.ProjectiveResolution.sigma`). Then
-`Lₙ F (∐ Xⱼ)` is the `n`-th homology of `F (∐ Pⱼ) ≅ ∐ F Pⱼ`, and homology commutes with exact
-coproducts (`TauCeti.homologicalComplexHomologyFunctor_preservesColimitsOfShape`).
+The proof computes on resolutions. The coproduct of projective resolutions $`P_j` of objects $`X_j`
+is a projective resolution of $`\coprod_j X_j` ({name}`CategoryTheory.ProjectiveResolution.sigma`).
+Then $`L_n F(\coprod_j X_j)` is the $`n`-th homology of $`F(\coprod_j P_j) \cong \coprod_j F(P_j)`,
+and homology commutes with exact coproducts
+({name}`TauCeti.homologicalComplexHomologyFunctor_preservesColimitsOfShape`).
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press (1994), Section 2.4.
 -/
 
@@ -46,9 +50,9 @@ variable {C : Type*} [Category* C] [Abelian C] {J : Type w} [HasColimitsOfShape 
   [HasExactColimitsOfShape (Discrete J) D] [HasProjectiveResolutions C] (F : C ⥤ D) [F.Additive]
   [PreservesColimitsOfShape (Discrete J) F]
 
-/-- **Left derived functors commute with exact coproducts.** If coproducts indexed by `J` are
-exact in `C` and `D` and preserved by the additive functor `F`, then every left derived functor
-`Lₙ F` preserves them. -/
+/-- *Left derived functors commute with exact coproducts.* If coproducts indexed by {lean}`J` are
+exact in {lean}`C` and {lean}`D` and preserved by the additive functor {lean}`F`, then every left
+derived functor $`L_n F` preserves them. -/
 instance Functor.preservesColimitsOfShape_leftDerived (n : ℕ) :
     PreservesColimitsOfShape (Discrete J) (F.leftDerived n) := by
   suffices ∀ X : J → C, PreservesColimit (Discrete.functor X) (F.leftDerived n) from

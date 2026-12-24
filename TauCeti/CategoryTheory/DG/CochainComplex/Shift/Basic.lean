@@ -10,14 +10,17 @@ public import TauCeti.CategoryTheory.DG.NaturalTransformation
 public import TauCeti.CategoryTheory.DG.CochainComplex.KInjective
 public import TauCeti.AlgebraicTopology.DGNerve.FullSubcategory
 
+set_option doc.verso true
+
 /-!
 # Differential graded shifts of cochain complexes
 
-The cohomological shift by `a` acts on a degree-`p` cochain by
-`(-1)^(a*p) • z.shift a`. The sign makes this action commute with the Hom differential;
-in particular it negates degree-one cochains for an odd shift, while on cochain maps
-it is the usual shift. This is the concrete realization of the shift on the formal
-shift closure, evaluated by `DGShiftClosure.toCochainComplex`.
+The cohomological shift by $`a` acts on a degree-$`p` cochain $`z` by $`(-1)^{ap} \cdot z[a]`, where
+$`z[a]` is {name (full := CochainComplex.HomComplex.Cochain.shift)}`Cochain.shift`. The sign
+makes this action commute with the Hom differential; in particular it negates degree-one cochains
+for an odd shift, while on cochain maps it is the usual shift. This is the concrete realization of
+the shift on the formal shift closure, evaluated by
+{name (full := TauCeti.DGShiftClosure.toCochainComplex)}`DGShiftClosure.toCochainComplex`.
 
 For the ambient category of complexes, the zero and addition comparisons use Mathlib's
 ordinary cochain shift isomorphisms and satisfy the unit and associativity laws. They
@@ -29,9 +32,9 @@ categories it intertwines the canonical comparison with the ordinary derived shi
 No resolutions are required for that comparison; resolutions identify it with the
 equivalence from the homotopy category of the native dg nerve.
 
-The sign normalization follows Keller, *Deriving DG categories*, §1, and the existing
-`DGShiftClosure.shiftCochainEquiv`. The underlying cochain operations and shift
-isomorphisms are Mathlib's constructions of Joël Riou.
+The sign normalization follows Keller, _Deriving DG categories_, §1, and the existing
+{name (full := TauCeti.DGShiftClosure.shiftCochainEquiv)}`DGShiftClosure.shiftCochainEquiv`. The
+underlying cochain operations and shift isomorphisms are Mathlib's constructions of Joël Riou.
 -/
 
 public section
@@ -48,8 +51,8 @@ variable (R : Type v) [CommRing R] {C : Type u} [Category.{v} C] [Preadditive C]
 
 namespace CochainComplexDG
 
-/-- The DG cohomological shift of cochain complexes. On degree-`p` cochains it is the
-ordinary simultaneous shift multiplied by `(-1)^(a*p)`. -/
+/-- The DG cohomological shift of cochain complexes. On degree-$`p` cochains it is the
+ordinary simultaneous shift multiplied by $`(-1)^{a\cdot p}`. -/
 -- The object map must compute for the cast-free homogeneous cochain API.
 abbrev shiftFunctor (a : ℤ) :
     EnrichedFunctor (CochainComplex (ModuleCat.{v} R) ℤ)

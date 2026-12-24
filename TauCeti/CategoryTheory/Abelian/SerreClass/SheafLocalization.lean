@@ -9,13 +9,17 @@ public import Mathlib.Algebra.Category.Grp.Abelian
 public import Mathlib.CategoryTheory.Abelian.SerreClass.Localization
 public import Mathlib.CategoryTheory.Sites.Abelian
 public import TauCeti.CategoryTheory.Abelian.SerreClass.BoundedTorsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sheaves in the Serre localization at bounded torsion
 
-`CategoryTheory.Sheaf.isZero_obj_iff_exists_nonzero_nsmul_eq_zero` combines the sectionwise bounded
-torsion criterion with `ObjectProperty.SerreClassLocalization.isZero_obj_iff` to detect
-zero objects in the isogeny category of sheaves of abelian groups.
+{forward}`CategoryTheory.Sheaf.isZero_obj_iff_exists_nonzero_nsmul_eq_zero` combines the sectionwise
+bounded torsion criterion with
+{name (full := CategoryTheory.ObjectProperty.SerreClassLocalization.isZero_obj_iff)}`ObjectProperty.SerreClassLocalization.isZero_obj_iff`
+to detect zero objects in the isogeny category of sheaves of abelian groups.
 -/
 
 public section
@@ -26,7 +30,7 @@ open Limits ObjectProperty
 
 universe w
 
-/-- Under localization at the Serre class `isBoundedTorsion`, a sheaf of abelian groups
+/-- Under localization at the Serre class {name}`isBoundedTorsion`, a sheaf of abelian groups
 maps to zero exactly when a single nonzero natural number annihilates all its sections. -/
 theorem isZero_obj_iff_exists_nonzero_nsmul_eq_zero {C : Type*} [Category* C]
     {J : GrothendieckTopology C} [HasSheafify J AddCommGrpCat.{w}]

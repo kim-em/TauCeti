@@ -7,45 +7,50 @@ module
 
 public import TauCeti.Algebra.Homology.LinearHomComplex.Enrichment
 public import TauCeti.CategoryTheory.DG.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cochain complexes as a differential graded category
 
-Cochain complexes in an `R`-linear preadditive category are enriched in cochain complexes of
-`R`-modules through `CochainComplex.linearHomComplex`, so they form a differential graded category.
-This file evaluates the differential graded operations of `TauCeti/CategoryTheory/DG/Basic.lean`
-on that example: the degree-`n` morphisms are the degree-`n` cochains, the differential is Mathlib's
-signed `CochainComplex.HomComplex.δ`, the identity is the identity cochain, and composition is
-composition of cochains with the Koszul sign.
+Cochain complexes in an $`R`-linear preadditive category are enriched in cochain complexes of
+$`R`-modules through {name}`CochainComplex.linearHomComplex`, so they form a differential graded
+category. This file evaluates the differential graded operations of
+{module}`TauCeti.CategoryTheory.DG.Basic` on that example: the degree-$`n` morphisms are the
+degree-$`n` cochains, the differential is Mathlib's signed {name}`CochainComplex.HomComplex.δ`, the
+identity is the identity cochain, and composition is composition of cochains with the Koszul sign.
 
-That sign is the whole content of the comparison.  A differential graded category composes
-`Hom(X, Y) ⊗ Hom(Y, Z) ⟶ Hom(X, Z)` while composition of cochains is a closed map out of
-`Hom(Y, Z) ⊗ Hom(X, Y)`, and interchanging the two factors of a tensor product of complexes is
-the Koszul braiding.  Hence a degree-`p` cochain `z₁` followed by a degree-`q` cochain `z₂`
-composes to `(-1) ^ (p * q) • z₁.comp z₂`.  This is the bridge between Mathlib's enriched factor
-order and Keller's untwisted operation `m₂ (g, f) = g ∘ f`, and it is what fixes the sign
-conventions of every later differential graded construction.
+That sign is the whole content of the comparison. A differential graded category composes
+$`\operatorname{Hom}(X, Y) \otimes \operatorname{Hom}(Y, Z) \longrightarrow \operatorname{Hom}(X, Z)`
+while composition of cochains is a closed map out of
+$`\operatorname{Hom}(Y, Z) \otimes \operatorname{Hom}(X, Y)`, and interchanging the two factors of a
+tensor product of complexes is the Koszul braiding. Hence a degree-$`p` cochain $`z_1` followed by a
+degree-$`q` cochain $`z_2` composes to $`(-1)^{p q} \cdot \operatorname{comp}(z_1, z_2)`. This is
+the bridge between Mathlib's enriched factor order and Keller's untwisted operation
+$`m_2 (g, f) = g \circ f`, and it is what fixes the sign conventions of every later differential
+graded construction.
 
 ## Main results
 
-* `TauCeti.dgDifferential_linearHomComplex`, `TauCeti.dgId_linearHomComplex` and
-  `TauCeti.dgComp_linearHomComplex`: the differential, identity and composition of this
+* {forward}`TauCeti.dgDifferential_linearHomComplex`, {forward}`TauCeti.dgId_linearHomComplex` and
+  {forward}`TauCeti.dgComp_linearHomComplex`: the differential, identity and composition of this
   differential graded category.
-* `TauCeti.dgComp_degree_zero_right`, `TauCeti.dgComp_degree_zero_left`,
-  `TauCeti.dgComp_degree_neg_one_right` and `TauCeti.dgComp_degree_neg_one_left`: the Koszul sign
-  of composition when one factor has degree `0` or `-1`.
-* `TauCeti.xIsoOfEq_hom_v` and `TauCeti.dgComp_v`: component formulas for degree transport and
-  composition.
+* {forward}`TauCeti.dgComp_degree_zero_right`, {forward}`TauCeti.dgComp_degree_zero_left`,
+  {forward}`TauCeti.dgComp_degree_neg_one_right` and {forward}`TauCeti.dgComp_degree_neg_one_left`:
+  the Koszul sign of composition when one factor has degree $`0` or $`-1`.
+* {forward}`TauCeti.xIsoOfEq_hom_v` and {forward}`TauCeti.dgComp_v`: component formulas for degree
+  transport and composition.
 
 ## Main definitions
 
-* `TauCeti.cochainEval`: evaluation of cochains of complexes of modules at an element of the
-  source, as a linear map.
+* {forward}`TauCeti.cochainEval`: evaluation of cochains of complexes of modules at an element of
+  the source, as a linear map.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1.
-* B. Keller, *Deriving DG categories*, Section 1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1.
+* B. Keller, _Deriving DG categories_, Section 1.
 -/
 
 public section
@@ -59,7 +64,7 @@ universe v u
 variable (R : Type v) [CommRing R] {C : Type u} [Category.{v} C] [Preadditive C] [Linear R C]
 
 /-- The differential of the differential graded category of cochain complexes is the signed
-differential `δ` of cochains. -/
+differential {name}`δ` of cochains. -/
 @[simp]
 theorem dgDifferential_linearHomComplex {F G : CochainComplex C ℤ} (n : ℤ)
     (z : DGHom R n F G) : dgDifferential R n z = δ n (n + 1) z :=
@@ -91,27 +96,27 @@ theorem dgComp_linearHomComplex {F G K : CochainComplex C ℤ} {p q n : ℤ}
   rw [← dgCompMap_tmul, hmap]
   exact cochainCompTensor_braiding_tmul R F G K p q n h z₁ z₂
 
-/-- Composition with a degree-`0` cochain on the right carries no Koszul sign. -/
+/-- Composition with a degree-$`0` cochain on the right carries no Koszul sign. -/
 theorem dgComp_degree_zero_right {F G K : CochainComplex C ℤ} {n : ℤ} (z : DGHom R n F G)
     (e : DGHom R 0 G K) :
     dgComp R z e (add_zero n) = Cochain.comp z e (add_zero n) := by
   simp
 
-/-- Composition with a degree-`0` cochain on the left carries no Koszul sign. -/
+/-- Composition with a degree-$`0` cochain on the left carries no Koszul sign. -/
 theorem dgComp_degree_zero_left {F G K : CochainComplex C ℤ} {n : ℤ} (e : DGHom R 0 F G)
     (z : DGHom R n G K) :
     dgComp R e z (zero_add n) = Cochain.comp e z (zero_add n) := by
   simp
 
-/-- Composition with a degree-`-1` cochain on the right carries the sign `(-1) ^ n`, where `n` is
-the degree of the left factor. -/
+/-- Composition with a degree-$`-1` cochain on the right carries the sign $`(-1)^n`, where {lean}`n`
+is the degree of the left factor. -/
 theorem dgComp_degree_neg_one_right {F G K : CochainComplex C ℤ} {n m : ℤ}
     (z : DGHom R n F G) (γ : DGHom R (-1) G K) (h : n + -1 = m) :
     dgComp R z γ h = (n.negOnePow • Cochain.comp z γ h : Cochain F K m) := by
   simp
 
-/-- Composition with a degree-`-1` cochain on the left carries the sign `(-1) ^ n`, where `n` is
-the degree of the right factor. -/
+/-- Composition with a degree-$`-1` cochain on the left carries the sign $`(-1)^n`, where {lean}`n`
+is the degree of the right factor. -/
 theorem dgComp_degree_neg_one_left {F G K : CochainComplex C ℤ} {n m : ℤ}
     (γ : DGHom R (-1) F G) (z : DGHom R n G K) (h : -1 + n = m) :
     dgComp R γ z h = (n.negOnePow • Cochain.comp γ z h : Cochain F K m) := by
@@ -134,15 +139,16 @@ theorem dgComp_v {K L M : CochainComplex C ℤ} {a b c : ℤ} (z₁ : DGHom R a 
   rw [dgComp_linearHomComplex, Cochain.units_smul_v]
   exact congrArg _ (Cochain.comp_v (z₁ : Cochain K L a) (z₂ : Cochain L M b) h x y w h₁ h₂)
 
-/-- **Evaluation** of degree-`p` cochains between complexes of `R`-modules at an element `x` of
-degree `n` of the source, as an `R`-linear map to the degree-`q` part of the target. -/
+/-- *Evaluation* of degree-{lean}`p` cochains between complexes of {lean}`R`-modules at an element
+{lean}`x` of degree {lean}`n` of the source, as an {lean}`R`-linear map to the degree-{lean}`q` part
+of the target. -/
 noncomputable def cochainEval {K L : CochainComplex (ModuleCat.{v} R) ℤ} {n : ℤ} (x : K.X n)
     (p q : ℤ) (h : n + p = q) : DGHom R p K L →ₗ[R] L.X q where
   toFun z := ((z : Cochain K L p).v n q h).hom x
   map_add' z z' := congrArg (fun φ ↦ ModuleCat.Hom.hom φ x) (Cochain.add_v z z' n q h)
   map_smul' r z := congrArg (fun φ ↦ ModuleCat.Hom.hom φ x) (Cochain.smul_v r z n q h)
 
-/-- Evaluating a cochain at `x` applies its component out of the degree of `x`. -/
+/-- Evaluating a cochain at {lean}`x` applies its component out of the degree of {lean}`x`. -/
 @[simp]
 theorem cochainEval_apply {K L : CochainComplex (ModuleCat.{v} R) ℤ} {n : ℤ} (x : K.X n)
     (p q : ℤ) (h : n + p = q) (z : DGHom R p K L) :

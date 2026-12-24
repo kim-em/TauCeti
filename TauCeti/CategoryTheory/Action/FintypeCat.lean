@@ -7,32 +7,39 @@ module
 
 public import Mathlib.CategoryTheory.Action.Concrete
 public import Mathlib.CategoryTheory.FintypeCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite `G`-sets, as a subcategory of all `G`-sets and as actions in `FintypeCat`
+# Finite $`G`-sets, as a subcategory of all $`G`-sets and as actions in {name}`FintypeCat`
 
-Mathlib has two descriptions of a finite set with a `G`-action: an object of
-`Action FintypeCat G`, an action internal to the category of finite types, and an object of
-`Action (Type u) G` whose underlying type happens to be finite. The first is the one carrying the
-Galois-category structure of `Mathlib/CategoryTheory/Galois/Examples.lean`, while the second is
-what a classification theorem valued in `Action (Type u) G` — such as the classification of
-covering spaces by `π₁`-sets — restricts to. This file identifies them.
+Mathlib has two descriptions of a finite set with a $`G`-action: an object of {name}`Action`
+{name}`FintypeCat` $`G`, an action internal to the category of finite types, and an object of
+{name}`Action` over $`\operatorname{Type} u` and $`G` whose underlying type happens to be finite.
+The first is the one carrying the Galois-category structure of
+{module -checked}`Mathlib.CategoryTheory.Galois.Examples`, while the second is what a classification
+theorem valued in {name}`Action` over $`\operatorname{Type} u` and $`G` — such as the classification
+of covering spaces by $`\pi_1`-sets — restricts to. This file identifies them.
 
-`FintypeCat` is by definition the full subcategory of `Type u` on the finite types, so the two
-categories differ only in how the same data is bracketed: a morphism on either side is an
-equivariant map of the underlying types, and both composites are the identity functor on the
-nose. The equivalence is therefore built with identity unit and counit.
+{name}`FintypeCat` is by definition the full subcategory of {forward_lean}`Type u` on the finite
+types, so the two categories differ only in how the same data is bracketed: a morphism on either
+side is an equivariant map of the underlying types, and both composites are the identity functor on
+the nose. The equivalence is therefore built with identity unit and counit.
 
 ## Main declarations
 
-* `TauCeti.isFiniteAction`: the property of a `G`-set that its underlying type is finite.
-* `TauCeti.FiniteAction`: finite `G`-sets as a full subcategory of all `G`-sets.
-* `TauCeti.FiniteAction.toActionFintypeCat` and `TauCeti.FiniteAction.ofActionFintypeCat`: the
-  two comparison functors, with `toActionFintypeCat_obj_V`, `toActionFintypeCat_obj_ρ_apply`,
-  `toActionFintypeCat_map_hom_apply` and their `ofActionFintypeCat` counterparts computing them
-  on underlying types, actions and maps.
-* `TauCeti.FiniteAction.equivalenceActionFintypeCat`: **finite `G`-sets are the same thing as
-  actions of `G` in the category of finite types.**
+* {forward}`TauCeti.isFiniteAction`: the property of a $`G`-set that its underlying type is finite.
+* {forward}`TauCeti.FiniteAction`: finite $`G`-sets as a full subcategory of all $`G`-sets.
+* {forward}`TauCeti.FiniteAction.toActionFintypeCat` and
+  {forward}`TauCeti.FiniteAction.ofActionFintypeCat`: the two comparison functors, with
+  {forward (full := TauCeti.FiniteAction.toActionFintypeCat_obj_V)}`toActionFintypeCat_obj_V`,
+  {forward (full := TauCeti.FiniteAction.toActionFintypeCat_obj_ρ_apply)}`toActionFintypeCat_obj_ρ_apply`,
+  {forward (full := TauCeti.FiniteAction.toActionFintypeCat_map_hom_apply)}`toActionFintypeCat_map_hom_apply`
+  and their {forward (full := TauCeti.FiniteAction.ofActionFintypeCat)}`ofActionFintypeCat`
+  counterparts computing them on underlying types, actions and maps.
+* {forward}`TauCeti.FiniteAction.equivalenceActionFintypeCat`: *finite $`G`-sets are the same thing
+  as actions of $`G` in the category of finite types.*
 -/
 
 public section
@@ -45,13 +52,13 @@ namespace TauCeti
 
 variable (G : Type v) [Monoid G]
 
-/-- A `G`-set is *finite* when its underlying type is finite. -/
+/-- A {lean}`G`-set is _finite_ when its underlying type is finite. -/
 def isFiniteAction : ObjectProperty (Action (Type u) G) :=
   fun A => Finite A.V
 
 variable {G}
 
-/-- Membership in the finiteness property of `G`-sets. -/
+/-- Membership in the finiteness property of {lean}`G`-sets. -/
 @[simp]
 theorem isFiniteAction_iff (A : Action (Type u) G) :
     isFiniteAction G A ↔ Finite A.V :=
@@ -59,40 +66,40 @@ theorem isFiniteAction_iff (A : Action (Type u) G) :
 
 variable (G)
 
-/-- Finiteness of a `G`-set is preserved by isomorphisms of `G`-sets: an isomorphism is in
-particular a bijection of the underlying types. -/
+/-- Finiteness of a {lean}`G`-set is preserved by isomorphisms of {lean}`G`-sets: an isomorphism is
+in particular a bijection of the underlying types. -/
 instance : (isFiniteAction.{u} G).IsClosedUnderIsomorphisms where
   of_iso {A _} e h :=
     have : Finite A.V := h
     (isFiniteAction_iff _).2 (Finite.of_equiv A.V ((Action.forget _ G).mapIso e).toEquiv)
 
-/-- Finite `G`-sets, as a full subcategory of all `G`-sets. -/
+/-- Finite {lean}`G`-sets, as a full subcategory of all {lean}`G`-sets. -/
 abbrev FiniteAction : Type _ :=
   (isFiniteAction.{u} G).FullSubcategory
 
 namespace FiniteAction
 
-/-- The fully faithful inclusion of finite `G`-sets into all `G`-sets. -/
+/-- The fully faithful inclusion of finite {lean}`G`-sets into all {lean}`G`-sets. -/
 abbrev forget : FiniteAction.{u} G ⥤ Action (Type u) G :=
   ObjectProperty.ι _
 
-/-- The inclusion of finite `G`-sets into all `G`-sets is fully faithful. -/
+/-- The inclusion of finite {lean}`G`-sets into all {lean}`G`-sets is fully faithful. -/
 def fullyFaithfulForget : (forget.{u} G).FullyFaithful :=
   ObjectProperty.fullyFaithfulι _
 
 variable {G}
 
-/-- Construct a finite `G`-set from a `G`-set with finite underlying type. -/
+/-- Construct a finite {lean}`G`-set from a {lean}`G`-set with finite underlying type. -/
 def mk (A : Action (Type u) G) (hA : isFiniteAction G A) : FiniteAction G :=
   ⟨A, hA⟩
 
-/-- The underlying type of a finite `G`-set is finite. -/
+/-- The underlying type of a finite {lean}`G`-set is finite. -/
 instance finite (A : FiniteAction.{u} G) : Finite A.obj.V :=
   (isFiniteAction_iff _).1 A.property
 
 variable (G)
 
-/-- A finite `G`-set, read as an action of `G` in the category of finite types. -/
+/-- A finite {lean}`G`-set, read as an action of {lean}`G` in the category of finite types. -/
 def toActionFintypeCat : FiniteAction.{u} G ⥤ Action FintypeCat.{u} G where
   obj A :=
     { V := ⟨A.obj.V, (isFiniteAction_iff _).1 A.property⟩
@@ -112,18 +119,18 @@ def toActionFintypeCat : FiniteAction.{u} G ⥤ Action FintypeCat.{u} G where
         apply ObjectProperty.hom_ext
         simpa using f.hom.comm g }
 
-/-- An action of `G` in the category of finite types, read as a finite `G`-set. -/
+/-- An action of {lean}`G` in the category of finite types, read as a finite {lean}`G`-set. -/
 def ofActionFintypeCat : Action FintypeCat.{u} G ⥤ FiniteAction.{u} G :=
   ObjectProperty.lift _ (FintypeCat.incl.mapAction G) fun B => (isFiniteAction_iff _).2 B.V.property
 
-/-- The underlying finite type of a finite `G`-set, read in `FintypeCat`, is its underlying
-type. -/
+/-- The underlying finite type of a finite {lean}`G`-set, read in {name}`FintypeCat`, is its
+underlying type. -/
 @[simp]
 theorem toActionFintypeCat_obj_V (A : FiniteAction.{u} G) :
     ((toActionFintypeCat G).obj A).V.obj = A.obj.V :=
   (rfl)
 
-/-- Reading a finite `G`-set in `FintypeCat` keeps the action of `G`. -/
+/-- Reading a finite {lean}`G`-set in {name}`FintypeCat` keeps the action of {lean}`G`. -/
 @[simp]
 theorem toActionFintypeCat_obj_ρ_apply (A : FiniteAction.{u} G) (g : G) (x : A.obj.V) :
     cast (toActionFintypeCat_obj_V G A)
@@ -132,7 +139,7 @@ theorem toActionFintypeCat_obj_ρ_apply (A : FiniteAction.{u} G) (g : G) (x : A.
       A.obj.ρ g x :=
   (rfl)
 
-/-- Reading a map of finite `G`-sets in `FintypeCat` keeps the underlying map. -/
+/-- Reading a map of finite {lean}`G`-sets in {name}`FintypeCat` keeps the underlying map. -/
 @[simp]
 theorem toActionFintypeCat_map_hom_apply {A B : FiniteAction.{u} G} (f : A ⟶ B) (x : A.obj.V) :
     cast (toActionFintypeCat_obj_V G B)
@@ -141,14 +148,15 @@ theorem toActionFintypeCat_map_hom_apply {A B : FiniteAction.{u} G} (f : A ⟶ B
       f.hom.hom x :=
   (rfl)
 
-/-- The underlying type of an action of `G` in `FintypeCat`, read as a finite `G`-set, is its
-underlying finite type. -/
+/-- The underlying type of an action of {lean}`G` in {name}`FintypeCat`, read as a finite
+{lean}`G`-set, is its underlying finite type. -/
 @[simp]
 theorem ofActionFintypeCat_obj_obj_V (B : Action FintypeCat.{u} G) :
     ((ofActionFintypeCat G).obj B).obj.V = B.V.obj :=
   (rfl)
 
-/-- Reading an action of `G` in `FintypeCat` as a finite `G`-set keeps the action of `G`. -/
+/-- Reading an action of {lean}`G` in {name}`FintypeCat` as a finite {lean}`G`-set keeps the action
+of {lean}`G`. -/
 @[simp]
 theorem ofActionFintypeCat_obj_obj_ρ_apply (B : Action FintypeCat.{u} G) (g : G) (x : B.V) :
     cast (ofActionFintypeCat_obj_obj_V G B)
@@ -157,8 +165,8 @@ theorem ofActionFintypeCat_obj_obj_ρ_apply (B : Action FintypeCat.{u} G) (g : G
       ConcreteCategory.hom (B.ρ g).asHom x :=
   (rfl)
 
-/-- Reading a map of actions of `G` in `FintypeCat` as a map of finite `G`-sets keeps the
-underlying map. -/
+/-- Reading a map of actions of {lean}`G` in {name}`FintypeCat` as a map of finite {lean}`G`-sets
+keeps the underlying map. -/
 @[simp]
 theorem ofActionFintypeCat_map_hom_hom_apply {B C : Action FintypeCat.{u} G} (f : B ⟶ C)
     (x : B.V) :
@@ -168,10 +176,11 @@ theorem ofActionFintypeCat_map_hom_hom_apply {B C : Action FintypeCat.{u} G} (f 
       ConcreteCategory.hom f.hom x :=
   (rfl)
 
-/-- **Finite `G`-sets are the same thing as actions of `G` in the category of finite types.**
+/-- *Finite {lean}`G`-sets are the same thing as actions of {lean}`G` in the category of finite
+types.*
 
-Both composites are the identity functor on the nose, since `FintypeCat` is by definition the
-full subcategory of `Type u` on the finite types. -/
+Both composites are the identity functor on the nose, since {name}`FintypeCat` is by definition the
+full subcategory of {lean}`Type u` on the finite types. -/
 def equivalenceActionFintypeCat : FiniteAction.{u} G ≌ Action FintypeCat.{u} G where
   functor := toActionFintypeCat G
   inverse := ofActionFintypeCat G

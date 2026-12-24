@@ -14,70 +14,103 @@ public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Categorical.Equivale
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Categorical.Groupoid
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Categorical.Pasting
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Categorical.Symmetry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The 2-fiber product of pseudofunctors
 
-Let `C` be a category and `α : F ⟶ H`, `β : G ⟶ H` strong transformations between
-pseudofunctors `LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat`. Their 2-fiber product
-`TauCeti.Stack.twoFiberProduct α β` is the pseudofunctor whose fiber over `X` is Mathlib's
-categorical pullback `CategoricalPullback (α.app X) (β.app X)`: an object is a triple `(x, y, e)` of
-`x` over `X` for `F`, `y` over `X` for `G` and an isomorphism `e : α x ≅ β y`, and the pullback
-along `f` is `(f^* x, f^* y, f^* e)`, with `f^* e` transported along the naturality isomorphisms of
-`α` and `β` (Stacks, Section 4.31 (003O)). It comes with the projections `twoFiberProduct.fst` and
-`twoFiberProduct.snd` and the invertible modification `twoFiberProduct.iso : fst ≫ α ≅ snd ≫ β`,
-and it has the 2-universal property of the 2-fiber product: strong transformations into it are
-induced by pairs of strong transformations into `F` and `G` with an invertible modification
-between their composites to `H` (`twoFiberProduct.lift`), and modifications between them are
-determined by their projections (`twoFiberProduct.homMk`, `twoFiberProduct.hom_ext`). Its fibers
-are groupoids when those of `F` and `G` are (`twoFiberProduct.isGroupoid_obj`), and discrete when
-those of `F` and `G` are (`twoFiberProduct.isDiscrete_obj`). Its second projection is a fiberwise
-equivalence when `α` is (`twoFiberProduct.isEquivalence_snd_app`), and its first projection is one
-when `β` is (`twoFiberProduct.isEquivalence_fst_app`); likewise for full and faithful components
-(`twoFiberProduct.full_fst_app` and its variants). Finally,
-2-fiber products paste: for `γ : K ⟶ F` there is a strong transformation
-`twoFiberProduct γ (fst α β) ⟶ twoFiberProduct (γ ≫ α) β` whose components are equivalences
-(`twoFiberProduct.pullbackRightPullbackFst`).
+Let $`C` be a category and $`\alpha : F \longrightarrow H`, $`\beta : G \longrightarrow H` strong
+transformations between pseudofunctors
+$`\operatorname{LocallyDiscrete}(C^{\mathrm{op}}) \to \operatorname{Cat}`. Their 2-fiber product
+{forward}`TauCeti.Stack.twoFiberProduct` of $`\alpha` and $`\beta` is the pseudofunctor whose fiber
+over $`X` is Mathlib's categorical pullback
+$`\operatorname{CategoricalPullback}(\alpha_X, \beta_X)`: an object is a triple $`(x, y, e)` of
+$`x` over $`X` for $`F`, $`y` over $`X` for $`G` and an isomorphism $`e : \alpha x \cong \beta y`,
+and the pullback along $`f` is $`(f^* x, f^* y, f^* e)`, with
+$`f^* e` transported along the naturality isomorphisms of $`\alpha` and $`\beta` (Stacks, Section
+4.31 (003O)). It comes with the projections
+{forward (full := TauCeti.Stack.twoFiberProduct.fst)}`twoFiberProduct.fst` and
+{forward (full := TauCeti.Stack.twoFiberProduct.snd)}`twoFiberProduct.snd` and the invertible
+modification
+{forward (full := TauCeti.Stack.twoFiberProduct.iso)}`twoFiberProduct.iso`
+$`\operatorname{fst} \gg \alpha \cong \operatorname{snd} \gg \beta`, and it has the 2-universal
+property of the 2-fiber product: strong transformations into it are induced by pairs of strong
+transformations into $`F` and $`G` with an invertible modification between their composites to $`H`
+({forward (full := TauCeti.Stack.twoFiberProduct.lift)}`twoFiberProduct.lift`), and modifications
+between them are determined by their projections
+({forward (full := TauCeti.Stack.twoFiberProduct.homMk)}`twoFiberProduct.homMk`,
+{forward (full := TauCeti.Stack.twoFiberProduct.hom_ext)}`twoFiberProduct.hom_ext`). Its fibers are
+groupoids when those of $`F` and $`G` are
+({forward (full := TauCeti.Stack.twoFiberProduct.isGroupoid_obj)}`twoFiberProduct.isGroupoid_obj`),
+and discrete when those of $`F` and $`G` are
+({forward (full := TauCeti.Stack.twoFiberProduct.isDiscrete_obj)}`twoFiberProduct.isDiscrete_obj`).
+Its second projection is a fiberwise equivalence when $`\alpha` is
+({forward (full := TauCeti.Stack.twoFiberProduct.isEquivalence_snd_app)}`twoFiberProduct.isEquivalence_snd_app`),
+and its first projection is one when $`\beta` is
+({forward (full := TauCeti.Stack.twoFiberProduct.isEquivalence_fst_app)}`twoFiberProduct.isEquivalence_fst_app`);
+likewise for full and faithful components
+({forward (full := TauCeti.Stack.twoFiberProduct.full_fst_app)}`twoFiberProduct.full_fst_app` and
+its variants). Finally, 2-fiber products paste: for $`\gamma : K \longrightarrow F` there is a
+strong transformation
+$`\operatorname{twoFiberProduct}(\gamma, \operatorname{fst}(\alpha, \beta)) \longrightarrow \operatorname{twoFiberProduct}(\gamma \gg \alpha, \beta)`
+whose components are equivalences
+({forward (full := TauCeti.Stack.twoFiberProduct.pullbackRightPullbackFst)}`twoFiberProduct.pullbackRightPullbackFst`).
 
 The construction uses no topology; that the 2-fiber product of stacks is a stack is proved in
-`TauCeti.CategoryTheory.Sites.Descent.TwoFiberProduct`.
+{module -checked}`TauCeti.CategoryTheory.Sites.Descent.TwoFiberProduct`.
 
-The fibers of `twoFiberProduct α β` are categorical pullbacks of categories in `Cat.{v', u'}`, whose
-objects lie in `Type (max u' v')`; the construction is therefore stated for pseudofunctors with
-values in `Cat.{v', max u' v'}`. For pseudofunctors with values in `Cat.{u, u + 1}`, as on schemes
-`Scheme.{u}` or on the big site `Over S` of a scheme `S : Scheme.{u}`, take `u' := u + 1`; since
-`max u' u = u + 1` does not determine `u'` by unification, this is written
-`twoFiberProduct.{u + 1, u}`.
+The fibers of $`\operatorname{twoFiberProduct}(\alpha, \beta)` are categorical pullbacks of
+categories in {name (full := CategoryTheory.Cat)}`Cat` with universe levels $`v'` and $`u'`, whose
+objects lie in {forward_lean}`Type (max u' v')`; the construction is therefore stated for
+pseudofunctors with values in {name (full := CategoryTheory.Cat)}`Cat` with universe levels $`v'`
+and $`\max(u', v')`. For pseudofunctors with values in {name (full := CategoryTheory.Cat)}`Cat` with
+universe levels $`u` and $`u + 1`, as on the category $`\operatorname{Scheme}_u` of schemes
+or on the big site {name (full := CategoryTheory.Over)}`Over` $`S` of a scheme
+$`S : \operatorname{Scheme}_u`, take $`u' := u + 1`; since {forward_lean}`max u' u = u + 1` does not
+determine $`u'` by unification, this is written
+{forward_lean}`@TauCeti.Stack.twoFiberProduct.{u + 1, u}`.
 
 ## Main declarations
 
-* `TauCeti.Stack.twoFiberProduct`: the 2-fiber product of two strong transformations with a common
-  target.
-* `TauCeti.Stack.twoFiberProduct.fst`, `TauCeti.Stack.twoFiberProduct.snd`: the projections.
-* `TauCeti.Stack.twoFiberProduct.iso`: the `2`-cell `fst ≫ α ≅ snd ≫ β`.
-* `TauCeti.Stack.twoFiberProduct.lift`: the strong transformation into the 2-fiber product
-  induced by `a : K ⟶ F`, `b : K ⟶ G` and `e : a ≫ α ≅ b ≫ β`, with `liftCompFst`, `liftCompSnd`
-  and `whiskerLeft_lift_iso_hom`.
-* `TauCeti.Stack.twoFiberProduct.homMk`, `TauCeti.Stack.twoFiberProduct.isoMk`,
-  `TauCeti.Stack.twoFiberProduct.hom_ext`: modifications into the 2-fiber product.
-* `TauCeti.Stack.twoFiberProduct.mapObjIsoMk`: an isomorphism between the pullbacks of two objects
-  with the same second component, given on the first components, with
-  `TauCeti.Stack.twoFiberProduct.mapIso_hom_comp_mapIso_inv` for the comparison of their structure
-  isomorphisms.
-* `TauCeti.Stack.twoFiberProduct.isGroupoid_obj`: the fibers are groupoids when those of `F` and
-  `G` are.
-* `TauCeti.Stack.twoFiberProduct.isDiscrete_obj`: the fibers are discrete when those of `F` and
-  `G` are.
-* `TauCeti.Stack.twoFiberProduct.isEquivalence_snd_app`,
-  `TauCeti.Stack.twoFiberProduct.isEquivalence_fst_app`: equivalences are stable under 2-base
-  change.
-* `TauCeti.Stack.twoFiberProduct.full_fst_app`, `TauCeti.Stack.twoFiberProduct.faithful_fst_app`,
-  `TauCeti.Stack.twoFiberProduct.full_snd_app`, `TauCeti.Stack.twoFiberProduct.faithful_snd_app`:
-  full and faithful functors are stable under 2-base change.
-* `TauCeti.Stack.twoFiberProduct.swap`: the symmetry comparison with the factors interchanged.
-* `TauCeti.Stack.twoFiberProduct.pullbackRightPullbackFst`,
-  `TauCeti.Stack.twoFiberProduct.isEquivalence_pullbackRightPullbackFst_app`: the pasting law
-  `twoFiberProduct γ (fst α β) ⟶ twoFiberProduct (γ ≫ α) β`, whose components are equivalences.
+* {forward}`TauCeti.Stack.twoFiberProduct`: the 2-fiber product of two strong transformations with a
+  common target.
+* {forward}`TauCeti.Stack.twoFiberProduct.fst`, {forward}`TauCeti.Stack.twoFiberProduct.snd`: the
+  projections.
+* {forward}`TauCeti.Stack.twoFiberProduct.iso`: the $`2`-cell
+  $`\operatorname{fst} \gg \alpha \cong \operatorname{snd} \gg \beta`.
+* {forward}`TauCeti.Stack.twoFiberProduct.lift`: the strong transformation into the 2-fiber product
+  induced by $`a : K \longrightarrow F`, $`b : K \longrightarrow G` and
+  $`e : a \gg \alpha \cong b \gg \beta`, with
+  {forward (full := TauCeti.Stack.twoFiberProduct.liftCompFst)}`liftCompFst`,
+  {forward (full := TauCeti.Stack.twoFiberProduct.liftCompSnd)}`liftCompSnd` and
+  {forward (full := TauCeti.Stack.twoFiberProduct.whiskerLeft_lift_iso_hom)}`whiskerLeft_lift_iso_hom`.
+* {forward}`TauCeti.Stack.twoFiberProduct.homMk`, {forward}`TauCeti.Stack.twoFiberProduct.isoMk`,
+  {forward}`TauCeti.Stack.twoFiberProduct.hom_ext`: modifications into the 2-fiber product.
+* {forward}`TauCeti.Stack.twoFiberProduct.mapObjIsoMk`: an isomorphism between the pullbacks of two
+  objects with the same second component, given on the first components, with
+  {forward}`TauCeti.Stack.twoFiberProduct.mapIso_hom_comp_mapIso_inv` for the comparison of their
+  structure isomorphisms.
+* {forward}`TauCeti.Stack.twoFiberProduct.isGroupoid_obj`: the fibers are groupoids when those of
+  $`F` and $`G` are.
+* {forward}`TauCeti.Stack.twoFiberProduct.isDiscrete_obj`: the fibers are discrete when those of
+  $`F` and $`G` are.
+* {forward}`TauCeti.Stack.twoFiberProduct.isEquivalence_snd_app`,
+  {forward}`TauCeti.Stack.twoFiberProduct.isEquivalence_fst_app`: equivalences are stable under
+  2-base change.
+* {forward}`TauCeti.Stack.twoFiberProduct.full_fst_app`,
+  {forward}`TauCeti.Stack.twoFiberProduct.faithful_fst_app`,
+  {forward}`TauCeti.Stack.twoFiberProduct.full_snd_app`,
+  {forward}`TauCeti.Stack.twoFiberProduct.faithful_snd_app`: full and faithful functors are stable
+  under 2-base change.
+* {forward}`TauCeti.Stack.twoFiberProduct.swap`: the symmetry comparison with the factors
+  interchanged.
+* {forward}`TauCeti.Stack.twoFiberProduct.pullbackRightPullbackFst`,
+  {forward}`TauCeti.Stack.twoFiberProduct.isEquivalence_pullbackRightPullbackFst_app`: the pasting
+  law
+  $`\operatorname{twoFiberProduct}(\gamma, \operatorname{fst}(\alpha, \beta)) \longrightarrow \operatorname{twoFiberProduct}(\gamma \gg \alpha, \beta)`,
+  whose components are equivalences.
 
 ## References
 
@@ -98,14 +131,15 @@ variable {C : Type u} [Category.{v} C]
 
 namespace twoFiberProduct
 
-/-- The fiber of the 2-fiber product over `X`: the categorical pullback of the components of `α`
-and `β` at `X`. -/
+/-- The fiber of the 2-fiber product over {lean}`X`: the categorical pullback of the components of
+{lean}`α` and {lean}`β` at {lean}`X`. -/
 abbrev Fiber (X : Cᵒᵖ) : Type (max u' v') :=
   (α.app (.mk X)).toFunctor ⊡ (β.app (.mk X)).toFunctor
 
-/-- The structure isomorphism `α (f^* x.fst) ≅ β (f^* x.snd)` of the pullback along `f` of an
-object `x` of the fiber over `X`: the pullback of `x.iso` along `f`, transported along the
-naturality isomorphisms of `α` and `β`. -/
+/-- The structure isomorphism
+$`\alpha(f^* \operatorname{fst}(x)) \cong \beta(f^* \operatorname{snd}(x))` of the pullback along
+{lean}`f` of an object {lean}`x` of the fiber over {lean}`X`: the pullback of {lean}`x.iso` along
+{lean}`f`, transported along the naturality isomorphisms of {lean}`α` and {lean}`β`. -/
 def mapIso {X Y : Cᵒᵖ} (f : X ⟶ Y) (x : Fiber α β X) :
     (α.app (.mk Y)).toFunctor.obj ((F.map f.toLoc).toFunctor.obj x.fst) ≅
       (β.app (.mk Y)).toFunctor.obj ((G.map f.toLoc).toFunctor.obj x.snd) :=
@@ -118,10 +152,10 @@ lemma mapIso_hom {X Y : Cᵒᵖ} (f : X ⟶ Y) (x : Fiber α β X) :
       (H.map f.toLoc).toFunctor.map x.iso.hom ≫ (β.naturality f.toLoc).inv.toNatTrans.app x.snd :=
   (rfl)
 
-/-- For two objects `(x, s, e)` and `(x', s, e')` of the fiber with the same second component, the
+/-- For two objects $`(x, s, e)` and $`(x', s, e')` of the fiber with the same second component, the
 composite of the structure isomorphism of the pullback of the first with the inverse of that of the
-second is the pullback of `e ≫ e'⁻¹` along `f`, conjugated by the naturality isomorphisms of
-`α`. -/
+second is the pullback of $`e \gg e'^{-1}` along {lean}`f`, conjugated by the naturality
+isomorphisms of {lean}`α`. -/
 lemma mapIso_hom_comp_mapIso_inv {X Y : Cᵒᵖ} (f : X ⟶ Y) {x x' : F.obj (.mk X)}
     {s : G.obj (.mk X)} (e : (α.app (.mk X)).toFunctor.obj x ≅ (β.app (.mk X)).toFunctor.obj s)
     (e' : (α.app (.mk X)).toFunctor.obj x' ≅ (β.app (.mk X)).toFunctor.obj s) :
@@ -131,7 +165,8 @@ lemma mapIso_hom_comp_mapIso_inv {X Y : Cᵒᵖ} (f : X ⟶ Y) {x x' : F.obj (.m
           (α.naturality f.toLoc).inv.toNatTrans.app x' := by
   simp [mapIso]
 
-/-- The pullback functor of the 2-fiber product along `f : X ⟶ Y` in `Cᵒᵖ`. -/
+/-- The pullback functor of the 2-fiber product along $`f : X \longrightarrow Y` in
+$`C^{\mathrm{op}}`. -/
 @[simps]
 def map {X Y : Cᵒᵖ} (f : X ⟶ Y) : Fiber α β X ⥤ Fiber α β Y where
   obj x := ⟨(F.map f.toLoc).toFunctor.obj x.fst, (G.map f.toLoc).toFunctor.obj x.snd,
@@ -150,7 +185,8 @@ def map {X Y : Cᵒᵖ} (f : X ⟶ Y) : Fiber α β X ⥤ Fiber α β Y where
   map_id x := by ext <;> simp
   map_comp φ ψ := by ext <;> simp
 
-/-- The compatibility of the unit comparisons of `F` and `G` with the structure isomorphisms. -/
+/-- The compatibility of the unit comparisons of {lean}`F` and {lean}`G` with the structure
+isomorphisms. -/
 lemma mapId_w (X : Cᵒᵖ) (x : Fiber α β X) :
     (α.app (.mk X)).toFunctor.map ((F.mapId' (𝟙 X).toLoc).hom.toNatTrans.app x.fst) ≫
         x.iso.hom =
@@ -169,7 +205,7 @@ lemma mapId_w (X : Cᵒᵖ) (x : Fiber α β X) :
     Category.comp_id]
   exact (H.mapId'_hom_naturality _ _ _).symm
 
-/-- The compatibility of the composition comparisons of `F` and `G` with the structure
+/-- The compatibility of the composition comparisons of {lean}`F` and {lean}`G` with the structure
 isomorphisms. -/
 lemma mapComp_w {X Y Z : Cᵒᵖ} (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z)
     (h : f.toLoc ≫ g.toLoc = fg.toLoc) (x : Fiber α β X) :
@@ -191,7 +227,8 @@ lemma mapComp_w {X Y Z : Cᵒᵖ} (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z)
   -- The two sides now differ only in these definitionally equal objects.
   rfl
 
-/-- The unit isomorphism of the 2-fiber product, from the unit comparisons of `F` and `G`. -/
+/-- The unit isomorphism of the 2-fiber product, from the unit comparisons of {lean}`F` and
+{lean}`G`. -/
 @[simps!]
 def mapIdIso (X : Cᵒᵖ) : map α β (𝟙 X) ≅ 𝟭 (Fiber α β X) :=
   mkNatIso (Functor.isoWhiskerLeft (π₁ _ _) (Cat.Hom.toNatIso (F.mapId' (𝟙 X).toLoc)))
@@ -205,8 +242,8 @@ def mapIdIso (X : Cᵒᵖ) : map α β (𝟙 X) ≅ 𝟭 (Fiber α β X) :=
       erw [Category.comp_id]
       exact mapId_w α β X x)
 
-/-- The composition isomorphism of the 2-fiber product at a factorization `f ≫ g = fg`, from the
-composition comparisons of `F` and `G`. -/
+/-- The composition isomorphism of the 2-fiber product at a factorization $`f \gg g = fg`, from the
+composition comparisons of {lean}`F` and {lean}`G`. -/
 @[simps!]
 def mapCompIso {X Y Z : Cᵒᵖ} (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z) (h : f ≫ g = fg) :
     map α β fg ≅ map α β f ⋙ map α β g :=
@@ -226,10 +263,11 @@ def mapCompIso {X Y Z : Cᵒᵖ} (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z) (h :
 end twoFiberProduct
 
 open twoFiberProduct in
-/-- The 2-fiber product of two strong transformations `α : F ⟶ H` and `β : G ⟶ H` of
-pseudofunctors `LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat`: its fiber over `X` is the categorical pullback of
-`α.app X` and `β.app X`, and its pullback functors and comparisons are those of `F` and `G`
-(Stacks, Section 4.31 (003O)). -/
+/-- The 2-fiber product of two strong transformations $`\alpha : F \longrightarrow H` and
+$`\beta : G \longrightarrow H` of pseudofunctors {lean}`LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat`: its fiber over
+$`X` is the categorical pullback of {lean}`α.app` at $`X` and {lean}`β.app` at $`X`, and its
+pullback functors and comparisons are those of {lean}`F` and {lean}`G` (Stacks, Section 4.31
+(003O)). -/
 def twoFiberProduct : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', max u' v'} :=
   LocallyDiscrete.mkCatPseudofunctor (obj := fun X ↦ Cat.of (Fiber α β X)) (map α β)
     (mapIdIso α β) (mapCompIso α β)
@@ -256,8 +294,8 @@ namespace twoFiberProduct
 
 /-! ### Components of the 2-fiber product
 
-The fibers `(twoFiberProduct α β).obj X` are categorical pullbacks only after unfolding
-`twoFiberProduct`, so the following projection lemmas are stated on them directly. -/
+The fibers {lean}`(twoFiberProduct α β).obj` $`X` are categorical pullbacks only after unfolding
+{forward}`twoFiberProduct`, so the following projection lemmas are stated on them directly. -/
 
 @[simp]
 lemma comp_fst' {X : LocallyDiscrete Cᵒᵖ} {x y z : (twoFiberProduct α β).obj X} (f : x ⟶ y)
@@ -382,10 +420,10 @@ lemma mapComp'_inv_app_snd {X Y Z : LocallyDiscrete Cᵒᵖ} (f : X ⟶ Y) (g : 
   rw [Pseudofunctor.mapComp'_eq_mapComp (twoFiberProduct α β)]
   rfl
 
-/-! ### The projections and the `2`-cell -/
+/-! ### The projections and the $`2`-cell -/
 
-/-- The first projection `twoFiberProduct α β ⟶ F`, with components the first projections of the
-categorical pullbacks. -/
+/-- The first projection {lean}`twoFiberProduct α β ⟶ F`, with components the first projections of
+the categorical pullbacks. -/
 def fst : twoFiberProduct α β ⟶ F where
   app X := (π₁ (α.app X).toFunctor (β.app X).toFunctor).toCatHom
   naturality f := Iso.refl _
@@ -417,7 +455,7 @@ def fst : twoFiberProduct α β ⟶ F where
     -- The remaining identities live over objects that are only definitionally `F`-pullbacks.
     erw [Category.comp_id, Category.comp_id]
 
-/-- The second projection `twoFiberProduct α β ⟶ G`, with components the second projections of
+/-- The second projection {lean}`twoFiberProduct α β ⟶ G`, with components the second projections of
 the categorical pullbacks. -/
 def snd : twoFiberProduct α β ⟶ G where
   app X := (π₂ (α.app X).toFunctor (β.app X).toFunctor).toCatHom
@@ -459,26 +497,26 @@ lemma snd_app_toFunctor (X : LocallyDiscrete Cᵒᵖ) :
     ((snd α β).app X).toFunctor = π₂ (α.app X).toFunctor (β.app X).toFunctor :=
   (rfl)
 
-/-- The component over `X` of the first projection is an equivalence when that of `β` is:
-equivalences are stable under 2-base change. -/
+/-- The component over {lean}`X` of the first projection is an equivalence when that of {lean}`β`
+is: equivalences are stable under 2-base change. -/
 instance isEquivalence_fst_app (X : LocallyDiscrete Cᵒᵖ) [(β.app X).toFunctor.IsEquivalence] :
     ((fst α β).app X).toFunctor.IsEquivalence :=
   -- The fiber over `X` is a categorical pullback only definitionally, so instance search does
   -- not find `CategoricalPullback.isEquivalence_π₁`.
   CategoricalPullback.isEquivalence_π₁ _ _
 
-/-- The component over `X` of the first projection is full when that of `β` is. -/
+/-- The component over {lean}`X` of the first projection is full when that of {lean}`β` is. -/
 instance full_fst_app (X : LocallyDiscrete Cᵒᵖ) [(β.app X).toFunctor.Full] :
     ((fst α β).app X).toFunctor.Full :=
   inferInstanceAs (π₁ (α.app X).toFunctor (β.app X).toFunctor).Full
 
-/-- The component over `X` of the first projection is faithful when that of `β` is. -/
+/-- The component over {lean}`X` of the first projection is faithful when that of {lean}`β` is. -/
 instance faithful_fst_app (X : LocallyDiscrete Cᵒᵖ) [(β.app X).toFunctor.Faithful] :
     ((fst α β).app X).toFunctor.Faithful :=
   inferInstanceAs (π₁ (α.app X).toFunctor (β.app X).toFunctor).Faithful
 
-/-- The `2`-cell `fst ≫ α ≅ snd ≫ β` of the 2-fiber product, with components the structure
-isomorphisms of the objects of the categorical pullbacks. -/
+/-- The $`2`-cell $`\operatorname{fst} \gg \alpha \cong \operatorname{snd} \gg \beta` of the 2-fiber
+product, with components the structure isomorphisms of the objects of the categorical pullbacks. -/
 def iso : fst α β ≫ α ≅ snd α β ≫ β :=
   Pseudofunctor.StrongTrans.isoMk
     (fun X ↦ Cat.Hom.isoMk (NatIso.ofComponents (fun x ↦ x.iso) (fun φ ↦ φ.w)))
@@ -507,7 +545,7 @@ lemma iso_inv_as_app_toNatTrans_app (X : LocallyDiscrete Cᵒᵖ) (x : (twoFiber
     ((iso α β).inv.as.app X).toNatTrans.app x = x.iso.inv :=
   (rfl)
 
-/-- The pullback along `u` of the structure isomorphism of an object of the 2-fiber product,
+/-- The pullback along {lean}`u` of the structure isomorphism of an object of the 2-fiber product,
 expressed through the structure isomorphism of its pullback. -/
 lemma map_iso_hom {X Y : LocallyDiscrete Cᵒᵖ} (u : X ⟶ Y) (x : (twoFiberProduct α β).obj X) :
     (H.map u).toFunctor.map x.iso.hom = (α.naturality u).inv.toNatTrans.app x.fst ≫
@@ -519,10 +557,10 @@ lemma map_iso_hom {X Y : LocallyDiscrete Cᵒᵖ} (u : X ⟶ Y) (x : (twoFiberPr
     (H.map u).toFunctor.map x.iso.hom ≫ (β.naturality u).inv.toNatTrans.app x.snd) ≫ _
   simp
 
-/-- An isomorphism between the pullbacks along `f` of two objects `(x, s, e)` and `(x', s, e')`
-with the same second component, given by an isomorphism `a` of the pullbacks of their first
-components whose image under `α` is the pullback of `e ≫ e'⁻¹`, conjugated by the naturality
-isomorphisms of `α`. Its second component is the identity. -/
+/-- An isomorphism between the pullbacks along {lean}`f` of two objects $`(x, s, e)` and
+$`(x', s, e')` with the same second component, given by an isomorphism {lean}`a` of the pullbacks of
+their first components whose image under {lean}`α` is the pullback of $`e \gg e'^{-1}`, conjugated
+by the naturality isomorphisms of {lean}`α`. Its second component is the identity. -/
 @[no_expose]
 def mapObjIsoMk {X Y : Cᵒᵖ} (f : X ⟶ Y) {x x' : F.obj (.mk X)} {s : G.obj (.mk X)}
     (e : (α.app (.mk X)).toFunctor.obj x ≅ (β.app (.mk X)).toFunctor.obj s)
@@ -563,20 +601,22 @@ lemma mapObjIsoMk_hom_snd {X Y : Cᵒᵖ} (f : X ⟶ Y) {x x' : F.obj (.mk X)} {
 
 /-! ### The 2-universal property
 
-A strong transformation `K ⟶ twoFiberProduct α β` is given by two strong transformations
-`a : K ⟶ F` and `b : K ⟶ G` with an invertible modification `e : a ≫ α ≅ b ≫ β` (`lift`, with
-`liftCompFst`, `liftCompSnd` and `whiskerLeft_lift_iso_hom`). A modification between two strong
-transformations into `twoFiberProduct α β` is given by modifications between their composites
-with `fst` and `snd`, compatible with `iso` (`homMk`, and `isoMk` for invertible ones), and is
-determined by these (`hom_ext`). -/
+A strong transformation $`K \longrightarrow \operatorname{twoFiberProduct}(\alpha, \beta)` is given
+by two strong transformations $`a : K \longrightarrow F` and $`b : K \longrightarrow G` with an
+invertible modification $`e : a \gg \alpha \cong b \gg \beta` ({forward}`lift`, with
+{forward}`liftCompFst`, {forward}`liftCompSnd` and {forward}`whiskerLeft_lift_iso_hom`). A
+modification between two strong transformations into
+$`\operatorname{twoFiberProduct}(\alpha, \beta)` is given by modifications between their composites
+with {forward}`fst` and {forward}`snd`, compatible with {forward}`iso` ({forward}`homMk`, and
+{forward}`isoMk` for invertible ones), and is determined by these ({forward}`hom_ext`). -/
 
 section lift
 
 variable {K : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', max u' v'}}
   (a : K ⟶ F) (b : K ⟶ G) (e : a ≫ α ≅ b ≫ β)
 
-/-- The component `α (a k) ≅ β (b k)` of `e` at an object `k` over `X`: the structure
-isomorphism of the image of `k` under `lift a b e`. -/
+/-- The component $`\alpha(a(k)) \cong \beta(b(k))` of {lean}`e` at an object {lean}`k` over
+{lean}`X`: the structure isomorphism of the image of {lean}`k` under {lean}`lift α β a b e`. -/
 @[simps]
 def liftIso (X : LocallyDiscrete Cᵒᵖ) (k : K.obj X) :
     (α.app X).toFunctor.obj ((a.app X).toFunctor.obj k) ≅
@@ -586,7 +626,7 @@ def liftIso (X : LocallyDiscrete Cᵒᵖ) (k : K.obj X) :
   hom_inv_id := congrArg (fun m ↦ (m.as.app X).toNatTrans.app k) e.hom_inv_id
   inv_hom_id := congrArg (fun m ↦ (m.as.app X).toNatTrans.app k) e.inv_hom_id
 
-/-- The naturality of `e` along `f`, on the components `liftIso`. -/
+/-- The naturality of {lean}`e` along {lean}`f`, on the components {name}`liftIso`. -/
 private lemma liftIso_hom_naturality {X Y : LocallyDiscrete Cᵒᵖ} (f : X ⟶ Y) (k : K.obj X) :
     (α.app Y).toFunctor.map ((a.naturality f).hom.toNatTrans.app k) ≫
         (α.naturality f).hom.toNatTrans.app ((a.app X).toFunctor.obj k) ≫
@@ -599,7 +639,8 @@ private lemma liftIso_hom_naturality {X Y : LocallyDiscrete Cᵒᵖ} (f : X ⟶ 
     Pseudofunctor.StrongTrans.comp_naturality_hom_app] at h
   exact (h.trans (Category.assoc _ _ _)).symm
 
-/-- The component over `X` of `lift a b e`: an object `k` goes to `(a k, b k, e k)`. -/
+/-- The component over {lean}`X` of {lean}`lift α β a b e`: an object $`k` goes to
+$`(a(k), b(k), e(k))`. -/
 @[simps]
 def liftApp (X : LocallyDiscrete Cᵒᵖ) : K.obj X ⥤ Fiber α β X.as where
   obj k := ⟨(a.app X).toFunctor.obj k, (b.app X).toFunctor.obj k, liftIso α β a b e X k⟩
@@ -608,7 +649,8 @@ def liftApp (X : LocallyDiscrete Cᵒᵖ) : K.obj X ⥤ Fiber α β X.as where
       snd := (b.app X).toFunctor.map φ
       w := (e.hom.as.app X).toNatTrans.naturality φ }
 
-/-- The naturality isomorphism of `lift a b e` at `f`, with components those of `a` and `b`. -/
+/-- The naturality isomorphism of {lean}`lift α β a b e` at {lean}`f`, with components those of
+{lean}`a` and {lean}`b`. -/
 @[simps!]
 def liftNaturality {X Y : LocallyDiscrete Cᵒᵖ} (f : X ⟶ Y) :
     (K.map f).toFunctor ⋙ liftApp α β a b e Y ≅ liftApp α β a b e X ⋙ map α β f.as :=
@@ -632,8 +674,9 @@ def liftNaturality {X Y : LocallyDiscrete Cᵒᵖ} (f : X ⟶ Y) :
       · exact (a.naturality f).hom.toNatTrans.naturality φ
       · exact (b.naturality f).hom.toNatTrans.naturality φ)
 
-/-- The strong transformation `K ⟶ twoFiberProduct α β` induced by strong transformations
-`a : K ⟶ F` and `b : K ⟶ G` and an invertible modification `e : a ≫ α ≅ b ≫ β`. -/
+/-- The strong transformation {lean}`K ⟶ twoFiberProduct α β` induced by strong transformations
+$`a : K \longrightarrow F` and $`b : K \longrightarrow G` and an invertible modification
+$`e : a \gg \alpha \cong b \gg \beta`. -/
 def lift : K ⟶ twoFiberProduct α β where
   app X := (liftApp α β a b e X).toCatHom
   naturality f := Cat.Hom.isoMk (liftNaturality α β a b e f)
@@ -677,7 +720,7 @@ lemma lift_app_toFunctor (X : LocallyDiscrete Cᵒᵖ) :
     ((lift α β a b e).app X).toFunctor = liftApp α β a b e X :=
   (rfl)
 
-/-- The first projection of `lift a b e` is `a`. -/
+/-- The first projection of {lean}`lift α β a b e` is {lean}`a`. -/
 def liftCompFst : lift α β a b e ≫ fst α β ≅ a :=
   Pseudofunctor.StrongTrans.isoMk (fun X ↦ Iso.refl (a.app X)) (fun f ↦ by
     ext k
@@ -693,7 +736,7 @@ def liftCompFst : lift α β a b e ≫ fst α β ≅ a :=
         (F.map f).toFunctor.map (𝟙 _)
     simp)
 
-/-- The second projection of `lift a b e` is `b`. -/
+/-- The second projection of {lean}`lift α β a b e` is {lean}`b`. -/
 def liftCompSnd : lift α β a b e ≫ snd α β ≅ b :=
   Pseudofunctor.StrongTrans.isoMk (fun X ↦ Iso.refl (b.app X)) (fun f ↦ by
     ext k
@@ -703,8 +746,8 @@ def liftCompSnd : lift α β a b e ≫ snd α β ≅ b :=
         (G.map f).toFunctor.map (𝟙 _)
     simp)
 
-/-- The `2`-cell `iso` restricted along `lift a b e` is `e`, up to the identifications
-`liftCompFst` and `liftCompSnd`. -/
+/-- The $`2`-cell {name}`iso` restricted along {lean}`lift α β a b e` is {lean}`e`, up to the
+identifications {name}`liftCompFst` and {name}`liftCompSnd`. -/
 lemma whiskerLeft_lift_iso_hom :
     lift α β a b e ◁ (iso α β).hom =
       (α_ _ _ _).inv ≫ (liftCompFst α β a b e).hom ▷ α ≫ e.hom ≫
@@ -728,8 +771,8 @@ section homMk
 variable {K : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', max u' v'}}
   {φ ψ : K ⟶ twoFiberProduct α β}
 
-/-- The components of a modification `φ ≫ fst ⟶ ψ ≫ fst` are natural with respect to the
-naturality isomorphisms of `φ` and `ψ`, on first components. -/
+/-- The components of a modification {lean}`φ ≫ fst α β ⟶ ψ ≫ fst α β` are natural with respect to
+the naturality isomorphisms of {lean}`φ` and {lean}`ψ`, on first components. -/
 private lemma naturality_fst (m₁ : φ ≫ fst α β ⟶ ψ ≫ fst α β) {X Y : LocallyDiscrete Cᵒᵖ}
     (f : X ⟶ Y) (k : K.obj X) :
     (m₁.as.app Y).toNatTrans.app ((K.map f).toFunctor.obj k) ≫
@@ -750,8 +793,8 @@ private lemma naturality_fst (m₁ : φ ≫ fst α β ⟶ ψ ≫ fst α β) {X Y
   erw [Category.comp_id] at h'
   exact h'
 
-/-- The components of a modification `φ ≫ snd ⟶ ψ ≫ snd` are natural with respect to the
-naturality isomorphisms of `φ` and `ψ`, on second components. -/
+/-- The components of a modification {lean}`φ ≫ snd α β ⟶ ψ ≫ snd α β` are natural with respect to
+the naturality isomorphisms of {lean}`φ` and {lean}`ψ`, on second components. -/
 private lemma naturality_snd (m₂ : φ ≫ snd α β ⟶ ψ ≫ snd α β) {X Y : LocallyDiscrete Cᵒᵖ}
     (f : X ⟶ Y) (k : K.obj X) :
     (m₂.as.app Y).toNatTrans.app ((K.map f).toFunctor.obj k) ≫
@@ -771,8 +814,8 @@ private lemma naturality_snd (m₂ : φ ≫ snd α β ⟶ ψ ≫ snd α β) {X Y
   erw [Category.comp_id] at h'
   exact h'
 
-/-- The compatibility of modifications `m₁ : φ ≫ fst ⟶ ψ ≫ fst` and `m₂ : φ ≫ snd ⟶ ψ ≫ snd`
-with `iso`, on components. -/
+/-- The compatibility of modifications {lean}`(m₁ : φ ≫ fst α β ⟶ ψ ≫ fst α β)` and
+{lean}`(m₂ : φ ≫ snd α β ⟶ ψ ≫ snd α β)` with {name}`iso`, on components. -/
 private lemma homMk_w (m₁ : φ ≫ fst α β ⟶ ψ ≫ fst α β) (m₂ : φ ≫ snd α β ⟶ ψ ≫ snd α β)
     (w : m₁ ▷ α ≫ (α_ _ _ _).hom ≫ ψ ◁ (iso α β).hom ≫ (α_ _ _ _).inv =
       (α_ _ _ _).hom ≫ φ ◁ (iso α β).hom ≫ (α_ _ _ _).inv ≫ m₂ ▷ β)
@@ -797,8 +840,9 @@ private lemma homMk_w (m₁ : φ ≫ fst α β ⟶ ψ ≫ fst α β) (m₂ : φ 
   erw [Category.comp_id] at h'
   exact h'
 
-/-- A modification `φ ⟶ ψ` between strong transformations into the 2-fiber product, from
-modifications `m₁ : φ ≫ fst ⟶ ψ ≫ fst` and `m₂ : φ ≫ snd ⟶ ψ ≫ snd` compatible with `iso`. -/
+/-- A modification $`\varphi \longrightarrow \psi` between strong transformations into the 2-fiber
+product, from modifications {lean}`(m₁ : φ ≫ fst α β ⟶ ψ ≫ fst α β)` and
+{lean}`(m₂ : φ ≫ snd α β ⟶ ψ ≫ snd α β)` compatible with {name}`iso`. -/
 def homMk (m₁ : φ ≫ fst α β ⟶ ψ ≫ fst α β) (m₂ : φ ≫ snd α β ⟶ ψ ≫ snd α β)
     (w : m₁ ▷ α ≫ (α_ _ _ _).hom ≫ ψ ◁ (iso α β).hom ≫ (α_ _ _ _).inv =
       (α_ _ _ _).hom ≫ φ ◁ (iso α β).hom ≫ (α_ _ _ _).inv ≫ m₂ ▷ β) : φ ⟶ ψ where
@@ -817,7 +861,7 @@ def homMk (m₁ : φ ≫ fst α β ⟶ ψ ≫ fst α β) (m₂ : φ ≫ snd α �
     · exact naturality_fst α β m₁ f k
     · exact naturality_snd α β m₂ f k
 
-/-- The first projection of `homMk m₁ m₂ w` is `m₁`. -/
+/-- The first projection of {lean}`homMk α β m₁ m₂ w` is {lean}`m₁`. -/
 @[simp]
 lemma homMk_whiskerRight_fst (m₁ : φ ≫ fst α β ⟶ ψ ≫ fst α β)
     (m₂ : φ ≫ snd α β ⟶ ψ ≫ snd α β)
@@ -828,7 +872,7 @@ lemma homMk_whiskerRight_fst (m₁ : φ ≫ fst α β ⟶ ψ ≫ fst α β)
   rw [Pseudofunctor.StrongTrans.whiskerRight_as_app]
   rfl
 
-/-- The second projection of `homMk m₁ m₂ w` is `m₂`. -/
+/-- The second projection of {lean}`homMk α β m₁ m₂ w` is {lean}`m₂`. -/
 @[simp]
 lemma homMk_whiskerRight_snd (m₁ : φ ≫ fst α β ⟶ ψ ≫ fst α β)
     (m₂ : φ ≫ snd α β ⟶ ψ ≫ snd α β)
@@ -839,8 +883,8 @@ lemma homMk_whiskerRight_snd (m₁ : φ ≫ fst α β ⟶ ψ ≫ fst α β)
   rw [Pseudofunctor.StrongTrans.whiskerRight_as_app]
   rfl
 
-/-- Two modifications into the 2-fiber product agree when their composites with `fst` and `snd`
-do. -/
+/-- Two modifications into the 2-fiber product agree when their composites with {name}`fst` and
+{name}`snd` do. -/
 lemma hom_ext {m n : φ ⟶ ψ} (h₁ : m ▷ fst α β = n ▷ fst α β) (h₂ : m ▷ snd α β = n ▷ snd α β) :
     m = n := by
   ext X k
@@ -852,8 +896,10 @@ lemma hom_ext {m n : φ ⟶ ψ} (h₁ : m ▷ fst α β = n ▷ fst α β) (h₂
     simp only [Pseudofunctor.StrongTrans.whiskerRight_as_app] at h
     exact h
 
-/-- An isomorphism `φ ≅ ψ` between strong transformations into the 2-fiber product, from
-isomorphisms `e₁ : φ ≫ fst ≅ ψ ≫ fst` and `e₂ : φ ≫ snd ≅ ψ ≫ snd` compatible with `iso`. -/
+/-- An isomorphism $`\varphi \cong \psi` between strong transformations into the 2-fiber product,
+from isomorphisms {lean}`(e₁ : φ ≫ fst α β ≅ ψ ≫ fst α β)` and
+{lean}`(e₂ : φ ≫ snd α β ≅ ψ ≫ snd α β)` compatible with {name}`iso`.
+-/
 @[simps]
 def isoMk (e₁ : φ ≫ fst α β ≅ ψ ≫ fst α β) (e₂ : φ ≫ snd α β ≅ ψ ≫ snd α β)
     (w : e₁.hom ▷ α ≫ (α_ _ _ _).hom ≫ ψ ◁ (iso α β).hom ≫ (α_ _ _ _).inv =
@@ -881,42 +927,45 @@ instance isDiscrete_obj (X : LocallyDiscrete Cᵒᵖ) [IsDiscrete (F.obj X)]
     [IsDiscrete (G.obj X)] : IsDiscrete ((twoFiberProduct α β).obj X) :=
   inferInstanceAs (IsDiscrete ((α.app X).toFunctor ⊡ (β.app X).toFunctor))
 
-/-- The second projection of a 2-fiber product along a fiberwise equivalence `α` is a fiberwise
-equivalence: equivalences are stable under 2-base change. -/
+/-- The second projection of a 2-fiber product along a fiberwise equivalence {lean}`α` is a
+fiberwise equivalence: equivalences are stable under 2-base change. -/
 instance isEquivalence_snd_app (X : LocallyDiscrete Cᵒᵖ) [(α.app X).toFunctor.IsEquivalence] :
     ((snd α β).app X).toFunctor.IsEquivalence :=
   inferInstanceAs (π₂ (α.app X).toFunctor (β.app X).toFunctor).IsEquivalence
 
-/-- The component over `X` of the second projection is full when that of `α` is. -/
+/-- The component over {lean}`X` of the second projection is full when that of {lean}`α` is. -/
 instance full_snd_app (X : LocallyDiscrete Cᵒᵖ) [(α.app X).toFunctor.Full] :
     ((snd α β).app X).toFunctor.Full :=
   inferInstanceAs (π₂ (α.app X).toFunctor (β.app X).toFunctor).Full
 
-/-- The component over `X` of the second projection is faithful when that of `α` is. -/
+/-- The component over {lean}`X` of the second projection is faithful when that of {lean}`α` is. -/
 instance faithful_snd_app (X : LocallyDiscrete Cᵒᵖ) [(α.app X).toFunctor.Faithful] :
     ((snd α β).app X).toFunctor.Faithful :=
   inferInstanceAs (π₂ (α.app X).toFunctor (β.app X).toFunctor).Faithful
 
 /-! ### Pasting
 
-For `γ : K ⟶ F`, the 2-fiber product of `γ` with the first projection `fst α β` is equivalent to
-the 2-fiber product of `γ ≫ α` with `β` (`pullbackRightPullbackFst`, whose components are
-equivalences): the pasting law for 2-fiber products, computed fiberwise by
-`CategoricalPullback.pullbackRightPullbackFstEquiv`. -/
+For $`\gamma : K \longrightarrow F`, the 2-fiber product of $`\gamma` with the first projection
+{lean}`fst α β` is equivalent to the 2-fiber product of $`\gamma \gg \alpha` with $`\beta`
+({forward}`pullbackRightPullbackFst`, whose components are equivalences): the pasting law for
+2-fiber products, computed fiberwise by {name}`CategoricalPullback.pullbackRightPullbackFstEquiv`.
+-/
 
 section pasting
 
 variable {K : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', max u' v'}} (γ : K ⟶ F)
 
-/-- The `2`-cell `fst ≫ γ ≫ α ≅ (snd ≫ snd) ≫ β` of the outer square obtained by pasting the
-`2`-cells of `twoFiberProduct γ (fst α β)` and `twoFiberProduct α β`. -/
+/-- The $`2`-cell
+$`\operatorname{fst} \gg \gamma \gg \alpha \cong (\operatorname{snd} \gg \operatorname{snd}) \gg \beta`
+of the outer square obtained by pasting the $`2`-cells of {lean}`twoFiberProduct γ (fst α β)` and
+{lean}`twoFiberProduct α β`. -/
 def pullbackRightPullbackFstSquareIso :
     fst γ (fst α β) ≫ γ ≫ α ≅ (snd γ (fst α β) ≫ snd α β) ≫ β :=
   (α_ _ _ _).symm ≪≫ whiskerRightIso (iso γ (fst α β)) α ≪≫ α_ _ _ _ ≪≫
     whiskerLeftIso (snd γ (fst α β)) (iso α β) ≪≫ (α_ _ _ _).symm
 
-/-- The component of `pullbackRightPullbackFstSquareIso` at an object `k = (t, (x, y, e), e')` is
-`α e' ≫ e`. -/
+/-- The component of {name}`pullbackRightPullbackFstSquareIso` at an object
+$`k = (t, (x, y, e), e')` is $`\alpha e' \gg e`. -/
 @[simp]
 lemma pullbackRightPullbackFstSquareIso_hom_as_app_toNatTrans_app (X : LocallyDiscrete Cᵒᵖ)
     (k : (twoFiberProduct γ (fst α β)).obj X) :
@@ -932,13 +981,13 @@ lemma pullbackRightPullbackFstSquareIso_hom_as_app_toNatTrans_app (X : LocallyDi
   -- of `k.snd.iso.hom`.
   exact congrArg (_ ≫ ·) (Category.comp_id _)
 
-/-- The comparison `twoFiberProduct γ (fst α β) ⟶ twoFiberProduct (γ ≫ α) β` of the pasting law
-for 2-fiber products, induced by the pasted `2`-cell `pullbackRightPullbackFstSquareIso`. Its
-components are equivalences (`isEquivalence_pullbackRightPullbackFst_app`). -/
+/-- The comparison {lean}`twoFiberProduct γ (fst α β) ⟶ twoFiberProduct (γ ≫ α) β` of the pasting
+law for 2-fiber products, induced by the pasted $`2`-cell {name}`pullbackRightPullbackFstSquareIso`.
+Its components are equivalences ({forward}`isEquivalence_pullbackRightPullbackFst_app`). -/
 def pullbackRightPullbackFst : twoFiberProduct γ (fst α β) ⟶ twoFiberProduct (γ ≫ α) β :=
   lift (γ ≫ α) β _ _ (pullbackRightPullbackFstSquareIso α β γ)
 
-/-- The component of `pullbackRightPullbackFst` over `X` is the functor of the pasting
+/-- The component of {name}`pullbackRightPullbackFst` over {lean}`X` is the functor of the pasting
 equivalence of categorical pullbacks. -/
 def pullbackRightPullbackFstAppIso (X : LocallyDiscrete Cᵒᵖ) :
     (CategoricalPullback.pullbackRightPullbackFstEquiv (α.app X).toFunctor (β.app X).toFunctor

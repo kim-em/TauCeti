@@ -10,52 +10,64 @@ public import TauCeti.Algebra.Homology.HomotopyCategory.Functor
 public import TauCeti.Algebra.Homology.HomotopyCategory.Linear
 public import TauCeti.Algebra.Homology.HomotopyCategory.PreservesHomology
 public import TauCeti.CategoryTheory.Abelian.Injective.Resolution.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additivity, commutation with exact functors, and dimension shifting for right derived functors
 
-Injective resolutions are additive after passing to the homotopy category: the sum of
-two lifts is a lift of the sum, and lifts of the same morphism are homotopic. Thus right
-derived functors of additive functors are additive. In the same way, over an `R`-linear
-category a scalar multiple of a lift is a lift of the scalar multiple, so right derived functors
-of `R`-linear functors are `R`-linear (`CategoryTheory.Functor.linear_rightDerived`). If the
-functor is exact, its positive right derived functors vanish.
+Injective resolutions are additive after passing to the homotopy category: the sum of two lifts is a
+lift of the sum, and lifts of the same morphism are homotopic. Thus right derived functors of
+additive functors are additive. In the same way, over an $`R`-linear category a scalar multiple of a
+lift is a lift of the scalar multiple, so right derived functors of $`R`-linear functors are
+$`R`-linear ({forward}`CategoryTheory.Functor.linear_rightDerived`). If the functor is exact, its
+positive right derived functors vanish.
 
-`CategoryTheory.NatIso.rightDerived` transports a natural isomorphism to right derived
+{forward}`CategoryTheory.NatIso.rightDerived` transports a natural isomorphism to right derived
 functors, with the induced transformations as its hom and inverse.
 
 Right derived functors also commute with exact functors which preserve injective objects
-(`CategoryTheory.Functor.rightDerivedCompIso`): if `F ⋙ G ≅ H ⋙ F'` where `G` preserves
-homology and `H` preserves homology and injective objects, then `RⁿF ⋙ G ≅ H ⋙ RⁿF'`.
+({forward}`CategoryTheory.Functor.rightDerivedCompIso`): if $`F \ggg G \cong H \ggg F'` where $`G`
+preserves homology and $`H` preserves homology and injective objects, then
+$`R^nF \ggg G \cong H \ggg R^nF'`.
 
-The proof uses Mathlib's `InjectiveResolution.descHomotopy`, the uniqueness theorem for
-lifts between injective resolutions.
+The proof uses Mathlib's
+{name (full := CategoryTheory.InjectiveResolution.descHomotopy)}`InjectiveResolution.descHomotopy`,
+the uniqueness theorem for lifts between injective resolutions.
 
 ## Dimension shifting
 
-For a short exact sequence `0 ⟶ X ⟶ I ⟶ Q ⟶ 0` with `I` injective, an injective resolution of `Q`
-extends to one of `X` (`CategoryTheory.InjectiveResolution.ofShortExact`), which shifts the
-right derived functors by one degree:
+For a short exact sequence
+$`0 \longrightarrow X \longrightarrow I \longrightarrow Q \longrightarrow 0` with $`I` injective, an
+injective resolution of $`Q` extends to one of $`X`
+({name}`CategoryTheory.InjectiveResolution.ofShortExact`), which shifts the right derived functors
+by one degree:
 
-* `R^{n+2} G (X) ≅ R^{n+1} G (Q)` (`CategoryTheory.Functor.rightDerivedObjX₁IsoOfShortExact`), so
-  `R^{n+1} G (Q)` vanishes if and only if `R^{n+2} G (X)` does
-  (`CategoryTheory.Functor.isZero_rightDerived_obj_X₃_iff`);
-* if `G` is left exact, then `R¹ G (X)` is the cokernel of `G I ⟶ G Q`
-  (`CategoryTheory.Functor.rightDerivedOneIsoCokernel`), naturally in maps of such sequences
-  (`CategoryTheory.Functor.rightDerivedOneIsoCokernel_inv_naturality`), so `G I ⟶ G Q` is an
-  epimorphism if and only if `R¹ G (X)` vanishes
-  (`CategoryTheory.Functor.epi_map_g_iff_isZero_rightDerived_one`), and
-  `0 ⟶ G X ⟶ G I ⟶ G Q ⟶ 0` is short exact if and only if `R¹ G (X)` vanishes
-  (`CategoryTheory.Functor.shortExact_map_iff_isZero_rightDerived_one`).
+* $`R^{n+2} G (X) \cong R^{n+1} G (Q)`
+  ({forward}`CategoryTheory.Functor.rightDerivedObjX₁IsoOfShortExact`), so $`R^{n+1} G (Q)` vanishes
+  if and only if $`R^{n+2} G (X)` does
+  ({forward}`CategoryTheory.Functor.isZero_rightDerived_obj_X₃_iff`);
+* if $`G` is left exact, then $`R^1 G (X)` is the cokernel of $`G I \longrightarrow G Q`
+  ({forward}`CategoryTheory.Functor.rightDerivedOneIsoCokernel`), naturally in maps of such
+  sequences ({forward}`CategoryTheory.Functor.rightDerivedOneIsoCokernel_inv_naturality`), so
+  $`G I \longrightarrow G Q` is an epimorphism if and only if $`R^1 G (X)` vanishes
+  ({forward}`CategoryTheory.Functor.epi_map_g_iff_isZero_rightDerived_one`), and
+  $`0 \longrightarrow G X \longrightarrow G I \longrightarrow G Q \longrightarrow 0` is short exact
+  if and only if $`R^1 G (X)` vanishes
+  ({forward}`CategoryTheory.Functor.shortExact_map_iff_isZero_rightDerived_one`).
 
 These are the dimension-shifting steps of inductive arguments on vanishing derived functors,
 such as Leray's acyclicity theorem.
 
 The composition comparison is computed on arbitrary chosen resolutions by
-`Functor.rightDerivedCompIso_app_injectiveResolution`. Its special case with the identity as the
-outer functor, `RⁿF ≅ H' ⋙ RⁿF''` for `F ≅ H' ⋙ F''`, is `Functor.rightDerivedPrecompIso`; in
-degree zero it is compatible with the canonical maps `F ⟶ R⁰F` and `F'' ⟶ R⁰F''`
-(`Functor.toRightDerivedZero_app_comp_rightDerivedPrecompIso_hom_app`).
+{forward (full := CategoryTheory.Functor.rightDerivedCompIso_app_injectiveResolution)}`Functor.rightDerivedCompIso_app_injectiveResolution`.
+Its special case with the identity as the outer functor, $`R^nF \cong H' \ggg R^nF''` for
+$`F \cong H' \ggg F''`, is
+{forward (full := CategoryTheory.Functor.rightDerivedPrecompIso)}`Functor.rightDerivedPrecompIso`;
+in degree zero it is compatible with the canonical maps $`F \longrightarrow R^0F` and
+$`F'' \longrightarrow R^0F''`
+({forward (full := CategoryTheory.Functor.toRightDerivedZero_app_comp_rightDerivedPrecompIso_hom_app)}`Functor.toRightDerivedZero_app_comp_rightDerivedPrecompIso_hom_app`).
 -/
 
 public section
@@ -100,9 +112,9 @@ instance linear_injectiveResolutions (R : Type*) [Semiring R] [Linear R C] :
 
 variable {C} {D : Type*} [Category* D] [Abelian D]
 
-/-- On an object with a chosen injective resolution `P`, the transformation of right derived
-functors induced by `α : F ⟶ G` is the map induced by `α` on the cohomology of `F (P)` and
-`G (P)`. -/
+/-- On an object with a chosen injective resolution {lean}`P`, the transformation of right derived
+functors induced by $`\alpha : F \longrightarrow G` is the map induced by {lean}`α` on the
+cohomology of $`F(P)` and $`G(P)`. -/
 @[reassoc]
 lemma InjectiveResolution.isoRightDerivedObj_inv_comp_rightDerived_app {F G : C ⥤ D}
     [F.Additive] [G.Additive] (α : F ⟶ G) {X : C} (P : InjectiveResolution X) (n : ℕ) :
@@ -155,13 +167,14 @@ theorem Functor.isZero_rightDerived_succ (F : C ⥤ D) [F.Additive] [F.Preserves
     HomologicalComplex.exactAt_iff' _ q (q + 1) (q + 1 + 1) (by simp) (by simp)]
   exact (I.exact_succ q).map F
 
-/-- **Right derived functors commute with exact functors preserving injective objects.**
-Let `F : C ⥤ D` and `F' : C' ⥤ D'` be additive functors, `G : D ⥤ D'` an additive functor
-preserving homology, and `H : C ⥤ C'` an additive functor preserving homology and injective
-objects, with `F ⋙ G ≅ H ⋙ F'`. Then `RⁿF ⋙ G ≅ H ⋙ RⁿF'` for every `n`.
+/-- *Right derived functors commute with exact functors preserving injective objects.* Let
+{lean}`F : C ⥤ D` and {lean}`F' : C' ⥤ D'` be additive functors, {lean}`G : D ⥤ D'` an additive
+functor preserving homology, and {lean}`H : C ⥤ C'` an additive functor preserving homology and
+injective objects, with {lean}`F ⋙ G ≅ H ⋙ F'`. Then $`R^nF \ggg G \cong H \ggg R^nF'` for every
+{lean}`n`.
 
-Indeed `H` sends an injective resolution of `X` to an injective resolution of `H.obj X`, and `G`
-commutes with taking homology. -/
+Indeed {lean}`H` sends an injective resolution of $`X` to an injective resolution of {lean}`H.obj`
+applied to $`X`, and {lean}`G` commutes with taking homology. -/
 noncomputable def Functor.rightDerivedCompIso {C' : Type*} [Category* C'] [Abelian C']
     [HasInjectiveResolutions C'] {D' : Type*} [Category* D'] [Abelian D']
     (F : C ⥤ D) [F.Additive] (G : D ⥤ D') [G.Additive] [G.PreservesHomology]
@@ -185,10 +198,13 @@ noncomputable def Functor.rightDerivedCompIso {C' : Type*} [Category* C'] [Abeli
 
 /-! ### Dimension shifting
 
-Let `0 ⟶ X ⟶ I ⟶ Q ⟶ 0` be a short exact sequence with `I` injective. An injective resolution
-`Q ⟶ R⁰ ⟶ R¹ ⟶ ⋯` of `Q` extends to the injective resolution `X ⟶ I ⟶ R⁰ ⟶ R¹ ⟶ ⋯` of `X`
-(`InjectiveResolution.ofShortExact`). Computing the right derived functors of `G` with these two
-resolutions shifts degrees by one, without the long exact sequence of right derived functors. -/
+Let $`0 \longrightarrow X \longrightarrow I \longrightarrow Q \longrightarrow 0` be a short exact
+sequence with $`I` injective. An injective resolution
+$`Q \longrightarrow R^0 \longrightarrow R^1 \longrightarrow \cdots` of $`Q` extends to the injective
+resolution $`X \longrightarrow I \longrightarrow R^0 \longrightarrow R^1 \longrightarrow \cdots` of
+$`X` ({name}`InjectiveResolution.ofShortExact`). Computing the right derived functors of $`G` with
+these two resolutions shifts degrees by one, without the long exact sequence of right derived
+functors. -/
 
 section DimensionShift
 
@@ -199,10 +215,12 @@ namespace Functor
 variable (G : C ⥤ D) [G.Additive] {S : ShortComplex C} (hS : S.ShortExact) [Injective S.X₂]
 
 include hS in
-/-- **Dimension shifting.** For a short exact sequence `0 ⟶ X ⟶ I ⟶ Q ⟶ 0` with `I` injective,
-`R^{n+2} G (X) ≅ R^{n+1} G (Q)`: an injective resolution of `Q` computes the right side, and its
-extension `X ⟶ I ⟶ R⁰ ⟶ R¹ ⟶ ⋯` (`InjectiveResolution.ofShortExact`) computes the left side,
-with the same differentials one degree higher. -/
+/-- *Dimension shifting.* For a short exact sequence
+$`0 \longrightarrow X \longrightarrow I \longrightarrow Q \longrightarrow 0` with $`I` injective,
+$`R^{n+2} G (X) \cong R^{n+1} G (Q)`: an injective resolution of $`Q` computes the right side, and
+its extension $`X \longrightarrow I \longrightarrow R^0 \longrightarrow R^1 \longrightarrow \cdots`
+({name}`InjectiveResolution.ofShortExact`) computes the left side, with the same differentials one
+degree higher. -/
 noncomputable def rightDerivedObjX₁IsoOfShortExact (n : ℕ) :
     (G.rightDerived (n + 2)).obj S.X₁ ≅ (G.rightDerived (n + 1)).obj S.X₃ :=
   let R := injectiveResolution S.X₃
@@ -214,16 +232,20 @@ noncomputable def rightDerivedObjX₁IsoOfShortExact (n : ℕ) :
     (R.isoRightDerivedObj G (n + 1)).symm
 
 include hS in
-/-- **Dimension shifting.** For a short exact sequence `0 ⟶ X ⟶ I ⟶ Q ⟶ 0` with `I` injective,
-`R^{n+1} G (Q)` vanishes if and only if `R^{n+2} G (X)` does. -/
+/-- *Dimension shifting.* For a short exact sequence
+$`0 \longrightarrow X \longrightarrow I \longrightarrow Q \longrightarrow 0` with $`I` injective,
+$`R^{n+1} G (Q)` vanishes if and only if $`R^{n+2} G (X)` does. -/
 theorem isZero_rightDerived_obj_X₃_iff (n : ℕ) :
     IsZero ((G.rightDerived (n + 1)).obj S.X₃) ↔ IsZero ((G.rightDerived (n + 2)).obj S.X₁) :=
   (G.rightDerivedObjX₁IsoOfShortExact hS n).isZero_iff.symm
 
 omit [HasInjectiveResolutions C] in
-/-- For an injective resolution `R` of `Q`, the short complex in degree one of `G` applied to the
-resolution `X ⟶ I ⟶ R⁰ ⟶ R¹ ⟶ ⋯` (`InjectiveResolution.ofShortExact`) is
-`G I ⟶ G (R⁰) ⟶ G (R¹)`, with differentials `G (S.g ≫ R.ι₀)` and `G (R⁰ ⟶ R¹)`. -/
+/-- For an injective resolution {lean}`R` of $`Q`, the short complex in degree one of {lean}`G`
+applied to the resolution
+$`X \longrightarrow I \longrightarrow R^0 \longrightarrow R^1 \longrightarrow \cdots`
+({name}`InjectiveResolution.ofShortExact`) is
+$`G I \longrightarrow G (R^0) \longrightarrow G (R^1)`, with differentials
+{lean}`G.map (S.g ≫ R.ι₀)` and $`G (R^0 \longrightarrow R^1)`. -/
 -- The degree `n + 1` object of `CochainComplex.augment` is the degree `n` object of `R`, and its
 -- differentials in degrees `0 ⟶ 1` and `1 ⟶ 2` are `S.g ≫ R.ι₀` and `R.cocomplex.d 0 1`, all by
 -- unfolding `augment`, so the components are identities.
@@ -236,17 +258,18 @@ noncomputable def mapOfShortExactScOneIso (R : InjectiveResolution S.X₃) :
     ((Category.id_comp _).trans (Category.comp_id _).symm)
 
 omit [HasInjectiveResolutions C] in
-/-- The middle component of the inverse of `mapOfShortExactScOneIso` is the identity of
-`G (R⁰)`. -/
+/-- The middle component of the inverse of {name}`mapOfShortExactScOneIso` is the identity of
+$`G (R^0)`. -/
 lemma comp_mapOfShortExactScOneIso_inv_τ₂ (R : InjectiveResolution S.X₃) {Z : D}
     (f : Z ⟶ G.obj (R.cocomplex.X 0)) :
     f ≫ (G.mapOfShortExactScOneIso hS R).inv.τ₂ = f :=
   Category.comp_id f
 
 include hS in
-/-- **The first right derived functor as a cokernel.** For a left exact functor `G` and a short
-exact sequence `0 ⟶ X ⟶ I ⟶ Q ⟶ 0` with `I` injective, `R¹ G (X)` is the cokernel of
-`G I ⟶ G Q`. Its inverse is described by `Functor.π_rightDerivedOneIsoCokernel_inv`. -/
+/-- *The first right derived functor as a cokernel.* For a left exact functor {lean}`G` and a short
+exact sequence $`0 \longrightarrow X \longrightarrow I \longrightarrow Q \longrightarrow 0` with
+$`I` injective, $`R^1 G (X)` is the cokernel of $`G I \longrightarrow G Q`. Its inverse is described
+by {forward}`Functor.π_rightDerivedOneIsoCokernel_inv`. -/
 noncomputable def rightDerivedOneIsoCokernel [PreservesFiniteLimits G] :
     (G.rightDerived 1).obj S.X₁ ≅ cokernel (G.map S.g) :=
   let R := injectiveResolution S.X₃
@@ -269,9 +292,11 @@ noncomputable def rightDerivedOneIsoCokernel [PreservesFiniteLimits G] :
       ext; simp [T, T']) ≪≫
     cokernelCompIsIso _ _
 
-/-- The inverse of `rightDerivedOneIsoCokernel` sends the class of a section of `G Q` to the class
-of its image in `G (R⁰)`, a cycle in degree one of `G` applied to the injective resolution
-`X ⟶ I ⟶ R⁰ ⟶ R¹ ⟶ ⋯` of `X` extending the chosen resolution `Q ⟶ R⁰ ⟶ R¹ ⟶ ⋯` of `Q`. -/
+/-- The inverse of {name}`rightDerivedOneIsoCokernel` sends the class of a section of $`G(Q)` to the
+class of its image in $`G (R^0)`, a cycle in degree one of {lean}`G` applied to the injective
+resolution $`X \longrightarrow I \longrightarrow R^0 \longrightarrow R^1 \longrightarrow \cdots` of
+$`X` extending the chosen resolution
+$`Q \longrightarrow R^0 \longrightarrow R^1 \longrightarrow \cdots` of $`Q`. -/
 @[reassoc (attr := simp)]
 lemma π_rightDerivedOneIsoCokernel_inv [PreservesFiniteLimits G] :
     cokernel.π (G.map S.g) ≫ (G.rightDerivedOneIsoCokernel hS).inv =
@@ -301,7 +326,7 @@ lemma π_rightDerivedOneIsoCokernel_inv [PreservesFiniteLimits G] :
   refine Eq.trans ?_ (G.comp_mapOfShortExactScOneIso_inv_τ₂ hS _ (G.map _))
   simp
 
-/-- The inverse of the cokernel presentation of `R¹ G` is natural in a map between short exact
+/-- The inverse of the cokernel presentation of $`R^1 G` is natural in a map between short exact
 sequences with injective middle terms. -/
 @[reassoc]
 theorem rightDerivedOneIsoCokernel_inv_naturality [PreservesFiniteLimits G] {T : ShortComplex C}
@@ -340,16 +365,18 @@ theorem rightDerivedOneIsoCokernel_inv_naturality [PreservesFiniteLimits G] {T :
     (InjectiveResolution.ι₀_comp_desc_f_zero φ.τ₃ Q R).symm).trans (G.map_comp _ _))
 
 include hS in
-/-- **Dimension shifting in degree one.** For a left exact functor `G` and a short exact sequence
-`0 ⟶ X ⟶ I ⟶ Q ⟶ 0` with `I` injective, `G I ⟶ G Q` is an epimorphism if and only if `R¹ G (X)`
-vanishes. -/
+/-- *Dimension shifting in degree one.* For a left exact functor {lean}`G` and a short exact
+sequence $`0 \longrightarrow X \longrightarrow I \longrightarrow Q \longrightarrow 0` with $`I`
+injective, $`G I \longrightarrow G Q` is an epimorphism if and only if $`R^1 G (X)` vanishes. -/
 theorem epi_map_g_iff_isZero_rightDerived_one [PreservesFiniteLimits G] :
     Epi (G.map S.g) ↔ IsZero ((G.rightDerived 1).obj S.X₁) :=
   (Preadditive.epi_iff_isZero_cokernel _).trans (G.rightDerivedOneIsoCokernel hS).isZero_iff.symm
 
 include hS in
-/-- For a left exact functor `G` and a short exact sequence `0 ⟶ X ⟶ I ⟶ Q ⟶ 0` with `I`
-injective, `0 ⟶ G X ⟶ G I ⟶ G Q ⟶ 0` is short exact if and only if `R¹ G (X)` vanishes. -/
+/-- For a left exact functor {lean}`G` and a short exact sequence
+$`0 \longrightarrow X \longrightarrow I \longrightarrow Q \longrightarrow 0` with $`I` injective,
+$`0 \longrightarrow G X \longrightarrow G I \longrightarrow G Q \longrightarrow 0` is short exact if
+and only if $`R^1 G (X)` vanishes. -/
 theorem shortExact_map_iff_isZero_rightDerived_one [PreservesFiniteLimits G] :
     (S.map G).ShortExact ↔ IsZero ((G.rightDerived 1).obj S.X₁) :=
   ⟨fun h ↦ (G.epi_map_g_iff_isZero_rightDerived_one hS).1 h.epi_g, fun h ↦
@@ -533,14 +560,15 @@ theorem rightDerivedCompIso_app_injectiveResolution {X : C} (I : InjectiveResolu
       whisker_eq _ <| (Category.assoc _ _ _).trans <| whisker_eq _ (Category.assoc _ _ _)).trans
     ((Category.assoc _ _ _).symm.trans (eq_whisker (G.map_comp _ _).symm _))
 
-/-- If `F ≅ H' ⋙ F''` where `H'` preserves homology and injective objects, then
-`RⁿF ≅ H' ⋙ RⁿF''`. This is `rightDerivedCompIso` with the identity functor as `G`. -/
+/-- If {lean}`F ≅ H' ⋙ F''` where {lean}`H'` preserves homology and injective objects, then
+$`R^nF \cong H' \ggg R^nF''`. This is {name}`rightDerivedCompIso` with the identity functor as $`G`.
+-/
 noncomputable def rightDerivedPrecompIso (F'' : C' ⥤ D) [F''.Additive] (e' : F ≅ H' ⋙ F'')
     (n : ℕ) : F.rightDerived n ≅ H' ⋙ F''.rightDerived n :=
   (Functor.rightUnitor (F.rightDerived n)).symm ≪≫
     Functor.rightDerivedCompIso F (𝟭 D) H' F'' (Functor.rightUnitor F ≪≫ e') n
 
-/-- `rightDerivedPrecompIso` acts by the comparison cochain map on any chosen resolution. -/
+/-- {name}`rightDerivedPrecompIso` acts by the comparison cochain map on any chosen resolution. -/
 theorem rightDerivedPrecompIso_app_hom (F'' : C' ⥤ D) [F''.Additive]
     (e' : F ≅ H' ⋙ F'') {X : C} (I : InjectiveResolution X) (n : ℕ) :
     (rightDerivedPrecompIso F H' F'' e' n).hom.app X ≫
@@ -566,8 +594,9 @@ theorem rightDerivedPrecompIso_app_hom (F'' : C' ⥤ D) [F''.Additive]
   ext j
   simp
 
-/-- In degree zero `rightDerivedPrecompIso` is compatible with the canonical maps to the zeroth
-right derived functors: `F(X) ⟶ R⁰F(X) ≅ R⁰F''(H'(X))` is `F(X) ≅ F''(H'(X)) ⟶ R⁰F''(H'(X))`. -/
+/-- In degree zero {name}`rightDerivedPrecompIso` is compatible with the canonical maps to the
+zeroth right derived functors: $`F(X) \longrightarrow R^0F(X) \cong R^0F''(H'(X))` is
+$`F(X) \cong F''(H'(X)) \longrightarrow R^0F''(H'(X))`. -/
 @[reassoc]
 theorem toRightDerivedZero_app_comp_rightDerivedPrecompIso_hom_app (F'' : C' ⥤ D)
     [F''.Additive] (e' : F ≅ H' ⋙ F'') (X : C) :

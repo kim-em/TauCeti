@@ -8,24 +8,33 @@ module
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.Pseudofunctor
 
+set_option doc.verso true
+
 /-!
 # Precomposition on bicategories of pseudofunctors
 
-Precomposition by `P : B ⥤ᵖ B'` acts on pseudofunctors, strong transformations and
-modifications. The construction `P.precomposition C` packages these operations as a
-pseudofunctor `(B' ⥤ᵖ C) ⥤ᵖ (B ⥤ᵖ C)`. Its unit and composition comparisons are the
-identity-component modifications `P.whiskerLeftId` and `P.whiskerLeftComp`.
+Precomposition by a pseudofunctor $`P` from $`B` to $`B'` acts on pseudofunctors, strong
+transformations and modifications. The construction
+{forward}`CategoryTheory.Pseudofunctor.precomposition` applied to $`P` and $`C` packages these
+operations as a pseudofunctor from the bicategory of pseudofunctors $`B' \to C` to the bicategory of
+pseudofunctors $`B \to C`. Its unit and composition comparisons are the identity-component
+modifications
+{name (scope := "TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Pseudo")}`CategoryTheory.Pseudofunctor.whiskerLeftId`
+of $`P` and
+{name (scope := "TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Pseudo")}`CategoryTheory.Pseudofunctor.whiskerLeftComp`
+of $`P`.
 
 In particular, restriction of category-valued families along a functor of parameter
 groupoids also restricts their morphisms and all comparison cells. This is needed to
 transport coherent families, rather than just their values at objects.
 
-The construction extends `Pseudofunctor.whiskerLeft` using Mathlib's bicategory of
-pseudofunctors with strong transformations and modifications.
+The construction extends
+{name (full := CategoryTheory.Pseudofunctor.whiskerLeft)}`Pseudofunctor.whiskerLeft` using Mathlib's
+bicategory of pseudofunctors with strong transformations and modifications.
 
 ## References
 
-* Niles Johnson and Donald Yau, *2-Dimensional Categories*, Oxford University Press
+* Niles Johnson and Donald Yau, _2-Dimensional Categories_, Oxford University Press
   (2021), for the bicategory of pseudofunctors and precomposition.
 -/
 

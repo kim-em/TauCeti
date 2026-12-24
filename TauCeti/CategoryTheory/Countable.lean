@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Comma.Arrow
 public import Mathlib.CategoryTheory.Countable
 import Mathlib.Basic.Countable.Basic
 
+set_option doc.verso true
+
 /-!
 # Countability of categorical indexing data
 

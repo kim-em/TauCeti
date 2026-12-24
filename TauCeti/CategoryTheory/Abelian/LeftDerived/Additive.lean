@@ -10,22 +10,31 @@ public import Mathlib.CategoryTheory.Linear.FunctorCategory
 public import TauCeti.Algebra.Homology.HomotopyCategory.Linear
 
 import TauCeti.CategoryTheory.Abelian.LeftDerived
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additivity and linearity of left derived functors
 
 Choosing projective resolutions preserves addition and scalar multiplication up to homotopy. As a
 consequence, the left derived functors of an additive or linear functor are additive or linear, and
-`NatTrans.leftDerived` commutes with scalar multiplication. The proofs are dual to
-`CategoryTheory.additive_injectiveResolutions`, `CategoryTheory.linear_injectiveResolutions`,
-`CategoryTheory.Functor.additive_rightDerived`, and `CategoryTheory.Functor.linear_rightDerived`.
+{name (full := CategoryTheory.NatTrans.leftDerived)}`NatTrans.leftDerived` commutes with scalar
+multiplication. The proofs are dual to
+{name (scope := "TauCeti.CategoryTheory.Abelian.RightDerived")}`CategoryTheory.additive_injectiveResolutions`,
+{name (scope := "TauCeti.CategoryTheory.Abelian.RightDerived")}`CategoryTheory.linear_injectiveResolutions`,
+{name (scope := "TauCeti.CategoryTheory.Abelian.RightDerived")}`CategoryTheory.Functor.additive_rightDerived`,
+and
+{name (scope := "TauCeti.CategoryTheory.Abelian.RightDerived")}`CategoryTheory.Functor.linear_rightDerived`.
 
-We also package bifunctorial partial left derivation (`CategoryTheory.Functor.leftDerivedLeft`)
-together with its additivity, linearity, and projective-vanishing properties.
+We also package bifunctorial partial left derivation
+({forward}`CategoryTheory.Functor.leftDerivedLeft`) together with its additivity, linearity, and
+projective-vanishing properties.
 
-Left derivation in degree `n` is also functorial in the additive functor
-(`CategoryTheory.AdditiveFunctor.leftDerivedFunctor`), so a natural isomorphism `F ≅ G` of
-additive functors induces `LₙF ≅ LₙG` (`CategoryTheory.NatIso.leftDerived`).
+Left derivation in degree $`n` is also functorial in the additive functor
+({forward}`CategoryTheory.AdditiveFunctor.leftDerivedFunctor`), so a natural isomorphism
+$`F \cong G` of additive functors induces $`L_nF \cong L_nG`
+({forward}`CategoryTheory.NatIso.leftDerived`).
 -/
 
 public section
@@ -102,31 +111,34 @@ noncomputable section
 
 variable {A B D : Type*} [Category* A] [Category* B] [Category* D] [Abelian B] [Abelian D]
 
-/-- Derive a bifunctor `T : A ⥤ B ⥤ D` in its second argument, returning a bifunctor
-`A ⥤ B ⥤ D`. Exposed so that specializations such as `ModCat.tor` preserve definitional equality
-of slices `(T.leftDerivedLeft n).obj X = (T.obj X).leftDerived n` for `ProjectiveResolution`
-comparisons. -/
+/-- Derive a bifunctor {lean}`T : A ⥤ B ⥤ D` in its second argument, returning a bifunctor
+{lean}`A ⥤ B ⥤ D`. Exposed so that specializations such as
+{name (scope := "TauCeti.CategoryTheory.Preadditive.ModCat.Tor.Basic")}`CategoryTheory.ModCat.tor`
+preserve definitional equality of slices
+$`\operatorname{leftDerivedLeft}(T, n)(X) = \operatorname{leftDerived}(T(X), n)` for
+{name}`ProjectiveResolution` comparisons. -/
 @[expose]
 def leftDerivedLeft [HasProjectiveResolutions B] (T : A ⥤ B ⥤ D) [∀ X, (T.obj X).Additive]
     (n : ℕ) : A ⥤ B ⥤ D where
   obj X := (T.obj X).leftDerived n
   map f := NatTrans.leftDerived (T.map f) n
 
-/-- On a fixed first argument, `T.leftDerivedLeft n` is `(T.obj X).leftDerived n`. -/
+/-- On a fixed first argument, {lean}`T.leftDerivedLeft n` is {lean}`(T.obj X).leftDerived n`. -/
 @[simp]
 theorem leftDerivedLeft_obj [HasProjectiveResolutions B] (T : A ⥤ B ⥤ D) [∀ X, (T.obj X).Additive]
     (n : ℕ) (X : A) : (T.leftDerivedLeft n).obj X = (T.obj X).leftDerived n :=
   (rfl)
 
-/-- On a morphism in the first argument, `T.leftDerivedLeft n` acts by `NatTrans.leftDerived`. -/
+/-- On a morphism in the first argument, {lean}`T.leftDerivedLeft n` acts by
+{name}`NatTrans.leftDerived`. -/
 @[simp]
 theorem leftDerivedLeft_map [HasProjectiveResolutions B] (T : A ⥤ B ⥤ D) [∀ X, (T.obj X).Additive]
     (n : ℕ) {X X' : A} (f : X ⟶ X') :
     (T.leftDerivedLeft n).map f = NatTrans.leftDerived (T.map f) n :=
   (rfl)
 
-/-- Transported along `leftDerivedLeft_obj`, a morphism in the first argument acts by
-`NatTrans.leftDerived`. Useful for opaque wrappers around `leftDerivedLeft`. -/
+/-- Transported along {name}`leftDerivedLeft_obj`, a morphism in the first argument acts by
+{name}`NatTrans.leftDerived`. Useful for opaque wrappers around {name}`leftDerivedLeft`. -/
 theorem eqToHom_comp_leftDerivedLeft_map [HasProjectiveResolutions B] (T : A ⥤ B ⥤ D)
     [∀ X, (T.obj X).Additive] (n : ℕ) {X X' : A} (f : X ⟶ X') :
     (T.leftDerivedLeft n).map f =
@@ -137,12 +149,12 @@ theorem eqToHom_comp_leftDerivedLeft_map [HasProjectiveResolutions B] (T : A ⥤
     eqToHom rfl ≫ NatTrans.leftDerived (T.map f) n ≫ eqToHom rfl
   simp only [eqToHom_refl, Category.id_comp, Category.comp_id]
 
-/-- For a fixed first argument, `T.leftDerivedLeft n` is additive in the second argument. -/
+/-- For a fixed first argument, {lean}`T.leftDerivedLeft n` is additive in the second argument. -/
 instance [HasProjectiveResolutions B] (T : A ⥤ B ⥤ D) [∀ X, (T.obj X).Additive] (n : ℕ) (X : A) :
     ((T.leftDerivedLeft n).obj X).Additive :=
   inferInstanceAs ((T.obj X).leftDerived n).Additive
 
-/-- `T.leftDerivedLeft n` is additive in the first argument when `T` is. -/
+/-- {lean}`T.leftDerivedLeft n` is additive in the first argument when {lean}`T` is. -/
 instance [Preadditive A] [HasProjectiveResolutions B] (T : A ⥤ B ⥤ D) [T.Additive]
     [∀ X, (T.obj X).Additive] (n : ℕ) : (T.leftDerivedLeft n).Additive where
   map_add {X Y} f g := by
@@ -151,15 +163,15 @@ instance [Preadditive A] [HasProjectiveResolutions B] (T : A ⥤ B ⥤ D) [T.Add
     -- `leftDerived` inside the `HAdd` instance on natural transformations.
     rfl
 
-/-- For a fixed first argument, `T.leftDerivedLeft n` is linear in the second argument when
-`T.obj X` is. -/
+/-- For a fixed first argument, {lean}`T.leftDerivedLeft n` is linear in the second argument when
+{lean}`T.obj X` is. -/
 instance (R : Type*) [Semiring R] [HasProjectiveResolutions B]
     [CategoryTheory.Linear R B] [CategoryTheory.Linear R D]
     (T : A ⥤ B ⥤ D) [∀ X, (T.obj X).Additive] [∀ X, (T.obj X).Linear R] (n : ℕ) (X : A) :
     ((T.leftDerivedLeft n).obj X).Linear R :=
   inferInstanceAs (((T.obj X).leftDerived n).Linear R)
 
-/-- `T.leftDerivedLeft n` is linear in the first argument when `T` is. -/
+/-- {lean}`T.leftDerivedLeft n` is linear in the first argument when {lean}`T` is. -/
 instance (R : Type*) [Semiring R] [Preadditive A] [CategoryTheory.Linear R A]
     [HasProjectiveResolutions B] [CategoryTheory.Linear R D]
     (T : A ⥤ B ⥤ D) [T.Linear R] [∀ X, (T.obj X).Additive] (n : ℕ) :
@@ -170,7 +182,7 @@ instance (R : Type*) [Semiring R] [Preadditive A] [CategoryTheory.Linear R A]
     -- unfolds to `leftDerived` inside the `HSMul` instance on natural transformations.
     rfl
 
-/-- Positive-degree `leftDerivedLeft` vanishes when the second argument is projective. -/
+/-- Positive-degree {name}`leftDerivedLeft` vanishes when the second argument is projective. -/
 theorem isZero_leftDerivedLeft_succ_of_projective [HasProjectiveResolutions B] (T : A ⥤ B ⥤ D)
     [∀ X, (T.obj X).Additive] (X : A) (Y : B) [Projective Y] (n : ℕ) :
     Limits.IsZero (((T.leftDerivedLeft (n + 1)).obj X).obj Y) := by
@@ -186,8 +198,9 @@ section Functoriality
 variable {A : Type*} [Category* A] [Abelian A] [HasProjectiveResolutions A]
   {B : Type*} [Category* B] [Abelian B]
 
-/-- Left derivation in degree `n`, as a functor from additive functors `A ⥤ B` to functors: a
-natural transformation `α` goes to `NatTrans.leftDerived α.hom n`. -/
+/-- Left derivation in degree {lean}`n`, as a functor from additive functors {lean}`A ⥤ B` to
+functors: a natural transformation $`\alpha` goes to
+{lean}`fun {F G : A ⥤+ B} (α : F ⟶ G) => NatTrans.leftDerived α.hom n`. -/
 -- Exposed because the type of the projection `leftDerivedFunctor_map` mentions
 -- `(leftDerivedFunctor n).obj F`, which must reduce to `F.obj.leftDerived n` for that
 -- statement to typecheck in importing modules.

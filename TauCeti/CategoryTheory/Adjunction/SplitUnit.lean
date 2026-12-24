@@ -8,19 +8,22 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Basic
 import Mathlib.CategoryTheory.Adjunction.FullyFaithful
 import Mathlib.CategoryTheory.MorphismProperty.Retract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjunctions whose unit has a natural retraction
 
-Let `F` be left adjoint to `G`, and let the unit `𝟭 C ⟶ F ⋙ G` have a natural retraction. Then each
-object `X` is a retract of `G (F X)`, naturally in `X`. So `F` is faithful and reflects
-isomorphisms.
+Let $`F` be left adjoint to $`G`, and let the unit $`\mathbb{1}_C \longrightarrow F \ggg G` have a
+natural retraction. Then each object $`X` is a retract of $`G(F(X))`, naturally in $`X`. So $`F` is
+faithful and reflects isomorphisms.
 
 ## Main results
 
-* `CategoryTheory.Adjunction.faithful_of_unit_comp_eq_id`: the left adjoint is faithful.
-* `CategoryTheory.Adjunction.reflectsIsomorphisms_of_unit_comp_eq_id`: the left adjoint reflects
-  isomorphisms.
+* {forward}`CategoryTheory.Adjunction.faithful_of_unit_comp_eq_id`: the left adjoint is faithful.
+* {forward}`CategoryTheory.Adjunction.reflectsIsomorphisms_of_unit_comp_eq_id`: the left adjoint
+  reflects isomorphisms.
 -/
 
 public section
@@ -38,7 +41,7 @@ theorem faithful_of_unit_comp_eq_id : F.Faithful :=
   adj.faithful_L_of_mono_unit_app
 
 /-- A left adjoint reflects isomorphisms if the unit of the adjunction has a natural retraction. A
-morphism `f` is then a retract of `G (F f)`. -/
+morphism $`f` is then a retract of $`G(F(f))`. -/
 theorem reflectsIsomorphisms_of_unit_comp_eq_id : F.ReflectsIsomorphisms where
   reflects {_ _} f _ :=
     (MorphismProperty.isomorphisms C).of_retract

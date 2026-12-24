@@ -7,31 +7,38 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Functor.Cat
 public import TauCeti.CategoryTheory.Bicategory.Functor.LocallyDiscrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting a pseudofunctor along equivalences of its fibres
 
-Let `F : LocallyDiscrete B₀ ⥤ᵖ Cat` be a pseudofunctor and, for every `b : B₀`, let
-`e b : F(b) ≌ P b` be an equivalence with a category `P b`, whose objects and morphisms may live
-in other universes than those of the fibres of `F`. Then `b ↦ P b` is again a pseudofunctor
-`F.transport e` (`CategoryTheory.Pseudofunctor.transport`): its pullback functor along `f : b ⟶ b'`
-is `(e b).inverse ⋙ F(f) ⋙ (e b').functor`, and its unit and composition isomorphisms are those of
-`F`, conjugated by the equivalences `e b`, with the counit of `e b`, respectively the unit of
-`e b'`, to remove the composite `(e b').functor ⋙ (e b').inverse` in the middle.
+Let $`F` from {name}`CategoryTheory.LocallyDiscrete` $`B_0` to {name}`CategoryTheory.Cat` be a
+pseudofunctor and, for every $`b : B_0`, let $`e(b) : F(b) \simeq P(b)` be an equivalence with a
+category $`P(b)`, whose objects and morphisms may live in other universes than those of the fibres
+of $`F`. Then $`b \mapsto P b` is again a pseudofunctor
+{forward}`CategoryTheory.Pseudofunctor.transport` of $`F` along $`e`
+({forward}`CategoryTheory.Pseudofunctor.transport`): its pullback functor along
+$`f : b \longrightarrow b'` is $`e(b)^{-1} \ggg F(f) \ggg e(b')`, and its unit and composition
+isomorphisms are those of $`F`, conjugated by the equivalences $`e(b)`, with the counit of $`e(b)`,
+respectively the unit of $`e(b')`, to remove the composite $`e(b') \ggg e(b')^{-1}` in the middle.
 
 This gives a pseudofunctor with prescribed fibres when a pseudofunctor with equivalent fibres is
-known, for instance one with fibres in smaller universes. That `F.transport e` is a stack exactly
-when `F` is, is `CategoryTheory.Pseudofunctor.isStack_transport_iff`, in
-`TauCeti.CategoryTheory.Sites.Descent.Transport`.
+known, for instance one with fibres in smaller universes. That
+{forward}`CategoryTheory.Pseudofunctor.transport` of $`F` along $`e` is a stack exactly when $`F`
+is, is
+{name (scope := "TauCeti.CategoryTheory.Sites.Descent.Transport")}`CategoryTheory.Pseudofunctor.isStack_transport_iff`,
+in {module -checked}`TauCeti.CategoryTheory.Sites.Descent.Transport`.
 
 ## Main declarations
 
-* `CategoryTheory.Pseudofunctor.transport`: the pseudofunctor with fibres `P b`.
-* `CategoryTheory.Pseudofunctor.transport_obj`: its fibres.
-* `CategoryTheory.Pseudofunctor.transport_map_toFunctor`,
-  `CategoryTheory.Pseudofunctor.transport_mapId_hom_toNatTrans_app` and
-  `CategoryTheory.Pseudofunctor.transport_mapComp'_hom_toNatTrans_app`: its pullback functors and
-  its unit and composition isomorphisms.
+* {forward}`CategoryTheory.Pseudofunctor.transport`: the pseudofunctor with fibres $`P(b)`.
+* {forward}`CategoryTheory.Pseudofunctor.transport_obj`: its fibres.
+* {forward}`CategoryTheory.Pseudofunctor.transport_map_toFunctor`,
+  {forward}`CategoryTheory.Pseudofunctor.transport_mapId_hom_toNatTrans_app` and
+  {forward}`CategoryTheory.Pseudofunctor.transport_mapComp'_hom_toNatTrans_app`: its pullback
+  functors and its unit and composition isomorphisms.
 -/
 
 public section
@@ -47,22 +54,22 @@ variable {B₀ : Type u} [Category.{v} B₀] (F : LocallyDiscrete B₀ ⥤ᵖ Ca
 
 namespace transport
 
-/-- The pullback functor of `F.transport e` along `f`: the pullback functor of `F`, conjugated by
-the equivalences `e`. -/
+/-- The pullback functor of {lean}`F.transport e` along {lean}`f`: the pullback functor of
+{lean}`F`, conjugated by the equivalences {lean}`e`. -/
 abbrev map {b b' : B₀} (f : b ⟶ b') : P b ⥤ P b' :=
   (e b).inverse ⋙ (F.map f.toLoc).toFunctor ⋙ (e b').functor
 
-/-- The unit isomorphism of `F.transport e`: the image under `e b` of the unit isomorphism of `F`,
-followed by the counit of `e b`. -/
+/-- The unit isomorphism of {lean}`F.transport e`: the image under {lean}`e b` of the unit
+isomorphism of {lean}`F`, followed by the counit of {lean}`e b`. -/
 @[expose] def mapIdIso (b : B₀) : map F e (𝟙 b) ≅ 𝟭 (P b) :=
   NatIso.ofComponents (fun x ↦ (e b).functor.mapIso
       ((Cat.Hom.toNatIso (F.mapId' (𝟙 b).toLoc rfl)).app ((e b).inverse.obj x)) ≪≫
       (e b).counitIso.app x) fun φ ↦ by
     simp [← Functor.map_comp_assoc]
 
-/-- The composition isomorphism of `F.transport e`, at a factorization `f ≫ g = fg`: the image
-under `e b₂` of the composition isomorphism of `F`, followed by the pullback along `g` of the unit
-of `e b₁`. -/
+/-- The composition isomorphism of {lean}`F.transport e`, at a factorization $`f \gg g = fg`: the
+image under {lean}`e b₂` of the composition isomorphism of {lean}`F`, followed by the pullback along
+{lean}`g` of the unit of {lean}`e b₁`. -/
 @[expose] def mapCompIso {b₀ b₁ b₂ : B₀} (f : b₀ ⟶ b₁) (g : b₁ ⟶ b₂) (fg : b₀ ⟶ b₂)
     (h : f ≫ g = fg) : map F e fg ≅ map F e f ⋙ map F e g :=
   NatIso.ofComponents (fun x ↦ (e b₂).functor.mapIso
@@ -90,10 +97,10 @@ lemma mapCompIso_hom_app {b₀ b₁ b₂ : B₀} (f : b₀ ⟶ b₁) (g : b₁ �
 end transport
 
 open transport in
-/-- **Transport of a pseudofunctor along equivalences of its fibres.** For equivalences
-`e b : F(b) ≌ P b`, the pseudofunctor with fibres `P b`, whose pullback functor along `f : b ⟶ b'`
-is `(e b).inverse ⋙ F(f) ⋙ (e b').functor` and whose unit and composition isomorphisms are those of
-`F` conjugated by the equivalences `e`. -/
+/-- *Transport of a pseudofunctor along equivalences of its fibres.* For equivalences
+$`e(b) : F(b) \simeq P(b)`, the pseudofunctor with fibres $`P(b)`, whose pullback functor along
+$`f : b \longrightarrow b'` is $`e(b)^{-1} \ggg F(f) \ggg e(b')` and whose unit and
+composition isomorphisms are those of {lean}`F` conjugated by the equivalences {lean}`e`. -/
 @[expose] def transport : LocallyDiscrete B₀ ⥤ᵖ Cat.{v'', u''} :=
   LocallyDiscrete.mkCatPseudofunctor (obj := fun b ↦ Cat.of (P b)) (fun f ↦ map F e f)
     (fun b ↦ mapIdIso F e b) (fun f g fg h ↦ mapCompIso F e f g fg h)
@@ -133,28 +140,28 @@ is `(e b).inverse ⋙ F(f) ⋙ (e b').functor` and whose unit and composition is
           (mapComp'_hom_app_comp_mapId'_hom_app_assoc F _ rfl _ _ _ _))).trans
         ((e _).functor_unit_comp _))
 
-/-- The equivalence `e b.as` between the fibre of `F` over `b` and the fibre of `F.transport e`
-over `b`. -/
+/-- The equivalence {lean}`e b.as` between the fibre of {lean}`F` over {lean}`b` and the fibre of
+{lean}`F.transport e` over {lean}`b`. -/
 abbrev transport.equivalence (b : LocallyDiscrete B₀) : F.obj b ≌ (F.transport e).obj b :=
   e b.as
 
 variable {F e}
 
-/-- The fibre of `F.transport e` over `b` is `P b`. -/
+/-- The fibre of {lean}`F.transport e` over {lean}`b` is $`P(b)`. -/
 @[simp]
 lemma transport_obj (b : LocallyDiscrete B₀) : (F.transport e).obj b = Cat.of (P b.as) :=
   rfl
 
-/-- The pullback functors of `F.transport e` are those of `F`, conjugated by the equivalences
-`transport.equivalence`. -/
+/-- The pullback functors of {lean}`F.transport e` are those of {lean}`F`, conjugated by the
+equivalences {name}`transport.equivalence`. -/
 @[simp]
 lemma transport_map_toFunctor {b b' : LocallyDiscrete B₀} (f : b ⟶ b') :
     ((F.transport e).map f).toFunctor = (transport.equivalence F e b).inverse ⋙
       (F.map f).toFunctor ⋙ (transport.equivalence F e b').functor :=
   rfl
 
-/-- The unit isomorphisms of `F.transport e` are those of `F` conjugated by the equivalences
-`transport.equivalence`, followed by the counit. -/
+/-- The unit isomorphisms of {lean}`F.transport e` are those of {lean}`F` conjugated by the
+equivalences {name}`transport.equivalence`, followed by the counit. -/
 @[simp]
 lemma transport_mapId_hom_toNatTrans_app (b : LocallyDiscrete B₀) (x : (F.transport e).obj b) :
     ((F.transport e).mapId b).hom.toNatTrans.app x =
@@ -164,9 +171,9 @@ lemma transport_mapId_hom_toNatTrans_app (b : LocallyDiscrete B₀) (x : (F.tran
   rw [← F.mapId'_eq_mapId]
   rfl
 
-/-- The composition isomorphisms of `F.transport e`, at arbitrary factorizations, are those of `F`
-conjugated by the equivalences `transport.equivalence`, followed by the unit of the middle
-equivalence. -/
+/-- The composition isomorphisms of {lean}`F.transport e`, at arbitrary factorizations, are those of
+{lean}`F` conjugated by the equivalences {name}`transport.equivalence`, followed by the unit of the
+middle equivalence. -/
 @[simp]
 lemma transport_mapComp'_hom_toNatTrans_app {b₀ b₁ b₂ : LocallyDiscrete B₀} (f : b₀ ⟶ b₁)
     (g : b₁ ⟶ b₂) (fg : b₀ ⟶ b₂) (h : f ≫ g = fg) (x : (F.transport e).obj b₀) :

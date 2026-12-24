@@ -6,49 +6,58 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.DG.ClosedCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential graded functors and their homotopy functors
 
-A DG functor between differential graded categories is an enriched functor
-`CategoryTheory.EnrichedFunctor (CochainComplex (ModuleCat R) ℤ) C D`: a chain map
-`Hom(X, Y) ⟶ Hom(F X, F Y)` for every pair of objects, compatible with the enriched identities and
-compositions.  This file unpacks that data into the calculus of homogeneous morphisms used
-throughout `TauCeti.CategoryTheory.DG.Basic`: a DG functor acts on morphisms of each degree, and
-this action commutes with the differential and preserves identities and composition.  Conversely,
-such an action on homogeneous morphisms determines a DG functor.
+A DG functor between differential graded categories $`C` and $`D` is an enriched functor
+{name}`CategoryTheory.EnrichedFunctor` from $`C` to $`D`, enriched in the {name}`CochainComplex`es
+of $`R`-modules ({name}`ModuleCat`) indexed by $`\mathbb{Z}`: a chain map
+$`\operatorname{Hom}(X, Y) \longrightarrow \operatorname{Hom}(F X, F Y)` for every pair of objects,
+compatible with the enriched identities and compositions. This file unpacks that data into the
+calculus of homogeneous morphisms used throughout {module}`TauCeti.CategoryTheory.DG.Basic`: a DG
+functor acts on morphisms of each degree, and this action commutes with the differential and
+preserves identities and composition. Conversely, such an action on homogeneous morphisms determines
+a DG functor.
 
 Consequently a DG functor sends closed degree-zero morphisms to closed ones and boundaries to
-boundaries, and it induces a linear functor `H⁰(F) : H⁰(C) ⥤ H⁰(D)` between homotopy categories.
-Its action on the morphisms `H⁰(Hom(X, Y))` is the map induced on degree-zero cohomology by the
-chain map `F.map X Y`, so the quasi-isomorphism conditions on DG functors translate directly into
-statements about `H⁰(F)`.
+boundaries, and it induces a linear functor $`H^0(F) \colon H^0(C) \longrightarrow H^0(D)` between
+homotopy categories. Its action on the morphisms $`H^0(\operatorname{Hom}(X, Y))` is the map induced
+on degree-zero cohomology by the chain map {name}`CategoryTheory.EnrichedFunctor.map` of $`F` at
+$`X` and $`Y`, so the quasi-isomorphism conditions on DG functors translate directly into statements
+about $`H^0(F)`.
 
 ## Main definitions
 
-* `CategoryTheory.EnrichedFunctor.dgMap`: the action of a DG functor on morphisms of degree `n`.
-* `CategoryTheory.EnrichedFunctor.ofDGMap`: the DG functor with a prescribed action on homogeneous
-  morphisms commuting with the differential, identities, and composition.
-* `CategoryTheory.EnrichedFunctor.mapDGHomotopyCategory`: the functor `H⁰(F)` induced on homotopy
-  categories.
-* `CategoryTheory.EnrichedFunctor.mapDGHomotopyCategoryIdIso` and
-  `CategoryTheory.EnrichedFunctor.mapDGHomotopyCategoryCompIso`: `H⁰` of the identity DG functor and
-  of a composite.
+* {forward}`CategoryTheory.EnrichedFunctor.dgMap`: the action of a DG functor on morphisms of degree
+  $`n`.
+* {forward}`CategoryTheory.EnrichedFunctor.ofDGMap`: the DG functor with a prescribed action on
+  homogeneous morphisms commuting with the differential, identities, and composition.
+* {forward}`CategoryTheory.EnrichedFunctor.mapDGHomotopyCategory`: the functor $`H^0(F)` induced on
+  homotopy categories.
+* {forward}`CategoryTheory.EnrichedFunctor.mapDGHomotopyCategoryIdIso` and
+  {forward}`CategoryTheory.EnrichedFunctor.mapDGHomotopyCategoryCompIso`: $`H^0` of the identity DG
+  functor and of a composite.
 
 ## Main results
 
-* `CategoryTheory.EnrichedFunctor.dgMap_dgDifferential` and
-  `CategoryTheory.EnrichedFunctor.dgMap_d`: a DG functor commutes with the differential.
-* `CategoryTheory.EnrichedFunctor.dgMap_castDeg`: a DG functor commutes with degree transport.
-* `CategoryTheory.EnrichedFunctor.dgMap_dgId` and `CategoryTheory.EnrichedFunctor.dgMap_dgComp`:
-  a DG functor preserves identities and composition of homogeneous morphisms.
-* `CategoryTheory.EnrichedFunctor.mapDGHomotopyCategory_map_homOf`: `H⁰(F)` sends the class of a
-  closed degree-zero morphism `f` to the class of `F f`.
+* {forward}`CategoryTheory.EnrichedFunctor.dgMap_dgDifferential` and
+  {forward}`CategoryTheory.EnrichedFunctor.dgMap_d`: a DG functor commutes with the differential.
+* {forward}`CategoryTheory.EnrichedFunctor.dgMap_castDeg`: a DG functor commutes with degree
+  transport.
+* {forward}`CategoryTheory.EnrichedFunctor.dgMap_dgId` and
+  {forward}`CategoryTheory.EnrichedFunctor.dgMap_dgComp`: a DG functor preserves identities and
+  composition of homogeneous morphisms.
+* {forward}`CategoryTheory.EnrichedFunctor.mapDGHomotopyCategory_map_homOf`: $`H^0(F)` sends the
+  class of a closed degree-zero morphism $`f` to the class of $`F(f)`.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Sections 1 and 2.
-* V. Drinfeld, *DG quotients of DG categories*, Section 2.
+* B. Keller, _Deriving DG categories_, Sections 1 and 2.
+* V. Drinfeld, _DG quotients of DG categories_, Section 2.
 -/
 
 public section
@@ -68,13 +77,13 @@ noncomputable section
 
 /-! ### The action on homogeneous morphisms -/
 
-/-- The action of a DG functor on morphisms of degree `n`: the degree-`n` component of its chain
-map on Hom complexes. -/
+/-- The action of a DG functor on morphisms of degree {lean}`n`: the degree-{lean}`n` component of
+its chain map on Hom complexes. -/
 def dgMap {X Y : C} (n : ℤ) : DGHom R n X Y →ₗ[R] DGHom R n (F.obj X) (F.obj Y) :=
   ((F.map X Y).f n).hom
 
-/-- The action of a DG functor on degree-`n` morphisms is the degree-`n` component of its map on
-Hom complexes. -/
+/-- The action of a DG functor on degree-{lean}`n` morphisms is the degree-{lean}`n` component of
+its map on Hom complexes. -/
 theorem dgMap_apply {X Y : C} {n : ℤ} (f : DGHom R n X Y) :
     F.dgMap n f = ((F.map X Y).f n).hom f :=
   (rfl)
@@ -123,7 +132,7 @@ theorem dgMap_dgComp {X Y Z : C} {p q n : ℤ} (f : DGHom R p X Y) (g : DGHom R 
     LinearMap.congr_fun (congrArg ModuleCat.Hom.hom (F.dgCompMap_naturality p q n h)) (f ⊗ₜ g)
 
 /-- The images of degree-zero morphisms composing to the identity compose to the identity, in
-front of any further morphism `x`. -/
+front of any further morphism {lean}`x`. -/
 theorem dgMap_dgComp_dgMap_assoc_of_eq_dgId {X Y : C} {Z : D} {f : DGHom R 0 X Y}
     {g : DGHom R 0 Y X} (hfg : dgComp R f g (add_zero 0) = dgId R X) {m : ℤ}
     (x : DGHom R m (F.obj X) Z) :
@@ -132,7 +141,7 @@ theorem dgMap_dgComp_dgMap_assoc_of_eq_dgId {X Y : C} {Z : D} {f : DGHom R 0 X Y
     dgId_dgComp]
 
 /-- The images of degree-zero morphisms composing to zero compose to zero, in front of any
-further morphism `x`. -/
+further morphism {lean}`x`. -/
 theorem dgMap_dgComp_dgMap_assoc_of_eq_zero {X Y Y' : C} {Z : D} {f : DGHom R 0 X Y}
     {g : DGHom R 0 Y Y'} (hfg : dgComp R f g (add_zero 0) = 0) {m : ℤ}
     (x : DGHom R m (F.obj Y') Z) :
@@ -164,12 +173,12 @@ variable (obj : C → D)
   (map_dgComp : ∀ {X Y Z : C} {p q n : ℤ} (f : DGHom R p X Y) (g : DGHom R q Y Z)
     (h : p + q = n), map n (dgComp R f g h) = dgComp R (map p f) (map q g) h)
 
-/-- The DG functor with a prescribed action on homogeneous morphisms: linear maps on the
-morphisms of each degree which commute with the differential and preserve identities and
-composition.  This is the converse of `CategoryTheory.EnrichedFunctor.dgMap_dgDifferential`,
-`CategoryTheory.EnrichedFunctor.dgMap_dgId` and `CategoryTheory.EnrichedFunctor.dgMap_dgComp`:
-the chain maps on Hom complexes and the enriched functor axioms are assembled from these
-elementwise laws. -/
+/-- The DG functor with a prescribed action on homogeneous morphisms: linear maps on the morphisms
+of each degree which commute with the differential and preserve identities and composition. This is
+the converse of {name}`CategoryTheory.EnrichedFunctor.dgMap_dgDifferential`,
+{name}`CategoryTheory.EnrichedFunctor.dgMap_dgId` and
+{name}`CategoryTheory.EnrichedFunctor.dgMap_dgComp`: the chain maps on Hom complexes and the
+enriched functor axioms are assembled from these elementwise laws. -/
 -- The body is exposed so that `(ofDGMap obj map …).obj X` is definitionally `obj X`; otherwise
 -- the homogeneous morphisms of the two sides of `dgMap_ofDGMap` would have different types.
 @[expose]
@@ -273,10 +282,11 @@ theorem homologyMap_dgHomotopyComp {X Y Z : C} (a : DGHomotopyClass R X Y)
   simp_rw [dgHomotopyComp_dgHomotopyClass, homologyMap_dgHomotopyClass, ← dgMap_apply,
     dgHomotopyComp_dgHomotopyClass, dgCompZero_def, dgMap_dgComp]
 
-/-- The functor `H⁰(F) : H⁰(C) ⥤ H⁰(D)` induced by a DG functor `F`.  On morphisms it is the map
-induced by `F.map X Y` on degree-zero cohomology of Hom complexes; by
-`CategoryTheory.EnrichedFunctor.mapDGHomotopyCategory_map_homOf` it sends the class of a closed
-morphism `f` to the class of `F f`. -/
+/-- The functor $`H^0(F) \colon H^0(C) \longrightarrow H^0(D)` induced by a DG functor {lean}`F`. On
+morphisms it is the map induced by {name}`CategoryTheory.EnrichedFunctor.map` of $`F` at $`X` and
+$`Y` on degree-zero cohomology of Hom complexes; by
+{forward}`CategoryTheory.EnrichedFunctor.mapDGHomotopyCategory_map_homOf` it sends the class of a
+closed morphism $`f` to the class of $`F(f)`. -/
 @[expose]
 def mapDGHomotopyCategory : DGHomotopyCategory R C ⥤ DGHomotopyCategory R D where
   obj X := DGHomotopyCategory.of R (F.obj (DGHomotopyCategory.underlying R X))
@@ -289,20 +299,20 @@ def mapDGHomotopyCategory : DGHomotopyCategory R C ⥤ DGHomotopyCategory R D wh
     rfl
   map_comp {X Y Z} f g := F.homologyMap_dgHomotopyComp f g
 
-/-- `H⁰(F)` sends an object `X` of `H⁰(C)` to `F X`. -/
+/-- $`H^0(F)` sends an object {name}`X` of $`H^0(C)` to {lean}`F.obj X`. -/
 @[simp]
 theorem mapDGHomotopyCategory_obj_of (X : C) :
     F.mapDGHomotopyCategory.obj (DGHomotopyCategory.of R X) = DGHomotopyCategory.of R (F.obj X) :=
   (rfl)
 
-/-- `H⁰(F)` acts on morphisms by the map induced by `F` on degree-zero cohomology of Hom
+/-- $`H^0(F)` acts on morphisms by the map induced by {lean}`F` on degree-zero cohomology of Hom
 complexes. -/
 theorem mapDGHomotopyCategory_map {X Y : DGHomotopyCategory R C} (f : X ⟶ Y) :
     F.mapDGHomotopyCategory.map f = (homologyMap (F.map (DGHomotopyCategory.underlying R X)
       (DGHomotopyCategory.underlying R Y)) 0).hom f :=
   (rfl)
 
-/-- `H⁰(F)` sends the class of a closed degree-zero morphism `f` to the class of `F f`. -/
+/-- $`H^0(F)` sends the class of a closed degree-zero morphism {lean}`f` to the class of $`F(f)`. -/
 @[simp]
 theorem mapDGHomotopyCategory_map_homOf {X Y : C} (f : DGHom R 0 X Y) (hf : f ∈ dgCycles R X Y) :
     F.mapDGHomotopyCategory.map (DGHomotopyCategory.homOf R f hf) =
@@ -322,16 +332,16 @@ def forgetCompDgClosedToHomotopyIso :
     exact (F.mapDGHomotopyCategory_map_homOf (dgClosedHom R f)
       (dgClosedHom_mem_dgCycles R f)).symm
 
-/-- The forward component of the comparison between `Z⁰(F)` followed by the quotient and
-the quotient followed by `H⁰(F)` is the identity. -/
+/-- The forward component of the comparison between $`Z^0(F)` followed by the quotient and
+the quotient followed by $`H^0(F)` is the identity. -/
 @[simp]
 theorem forgetCompDgClosedToHomotopyIso_hom_app
     (X : ForgetEnrichment (CochainComplex (ModuleCat.{v} R) ℤ) C) :
     F.forgetCompDgClosedToHomotopyIso.hom.app X = 𝟙 _ :=
   rfl
 
-/-- The inverse component of the comparison between `Z⁰(F)` followed by the quotient and
-the quotient followed by `H⁰(F)` is the identity. -/
+/-- The inverse component of the comparison between $`Z^0(F)` followed by the quotient and
+the quotient followed by $`H^0(F)` is the identity. -/
 @[simp]
 theorem forgetCompDgClosedToHomotopyIso_inv_app
     (X : ForgetEnrichment (CochainComplex (ModuleCat.{v} R) ℤ) C) :
@@ -346,7 +356,7 @@ instance : F.mapDGHomotopyCategory.Linear R where
   map_smul {X Y} f r := map_smul (homologyMap (F.map (DGHomotopyCategory.underlying R X)
     (DGHomotopyCategory.underlying R Y)) 0).hom r f
 
-/-- `H⁰` of the identity DG functor is the identity functor. -/
+/-- $`H^0` of the identity DG functor is the identity functor. -/
 def mapDGHomotopyCategoryIdIso :
     (EnrichedFunctor.id (CochainComplex (ModuleCat.{v} R) ℤ) C).mapDGHomotopyCategory ≅
       𝟭 (DGHomotopyCategory R C) :=
@@ -357,7 +367,7 @@ def mapDGHomotopyCategoryIdIso :
     exact LinearMap.congr_fun (congrArg ModuleCat.Hom.hom (homologyMap_id (dgHomComplex R
       (DGHomotopyCategory.underlying R _) (DGHomotopyCategory.underlying R _)) 0)) f
 
-/-- `H⁰` of a composite of DG functors is the composite of the induced functors. -/
+/-- $`H^0` of a composite of DG functors is the composite of the induced functors. -/
 def mapDGHomotopyCategoryCompIso :
     (F.comp (CochainComplex (ModuleCat.{v} R) ℤ) G).mapDGHomotopyCategory ≅
       F.mapDGHomotopyCategory ⋙ G.mapDGHomotopyCategory :=
@@ -368,26 +378,26 @@ def mapDGHomotopyCategoryCompIso :
     exact LinearMap.congr_fun (congrArg ModuleCat.Hom.hom (homologyMap_comp (F.map _ _)
       (G.map _ _) 0)) f
 
-/-- The components of the comparison for `H⁰` of the identity DG functor are identities. -/
+/-- The components of the comparison for $`H^0` of the identity DG functor are identities. -/
 @[simp]
 theorem mapDGHomotopyCategoryIdIso_hom_app (X : DGHomotopyCategory R C) :
     (mapDGHomotopyCategoryIdIso (R := R) (C := C)).hom.app X = 𝟙 X :=
   (rfl)
 
-/-- The inverse components of the comparison for `H⁰` of the identity DG functor are
+/-- The inverse components of the comparison for $`H^0` of the identity DG functor are
 identities. -/
 @[simp]
 theorem mapDGHomotopyCategoryIdIso_inv_app (X : DGHomotopyCategory R C) :
     (mapDGHomotopyCategoryIdIso (R := R) (C := C)).inv.app X = 𝟙 X :=
   (rfl)
 
-/-- The components of the comparison for `H⁰` of a composite DG functor are identities. -/
+/-- The components of the comparison for $`H^0` of a composite DG functor are identities. -/
 @[simp]
 theorem mapDGHomotopyCategoryCompIso_hom_app (X : DGHomotopyCategory R C) :
     (F.mapDGHomotopyCategoryCompIso G).hom.app X = 𝟙 _ :=
   (rfl)
 
-/-- The inverse components of the comparison for `H⁰` of a composite DG functor are
+/-- The inverse components of the comparison for $`H^0` of a composite DG functor are
 identities. -/
 @[simp]
 theorem mapDGHomotopyCategoryCompIso_inv_app (X : DGHomotopyCategory R C) :

@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Abelian.OrthogonalClosed
 public import Mathlib.CategoryTheory.Abelian.SerreClass.Basic
 public import Mathlib.CategoryTheory.ObjectProperty.OrthogonalLimits
 
+set_option doc.verso true
+
 /-!
 # Serre classes from projective and injective families
 

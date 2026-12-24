@@ -9,22 +9,24 @@ public import TauCeti.CategoryTheory.Abelian.Injective.Resolution.Basic
 public import TauCeti.CategoryTheory.Injective.Envelope
 import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 
+set_option doc.verso true
+
 /-!
 # Minimal injective resolutions
 
 An injective resolution is minimal when its cycles are essential in the corresponding injective
 terms. If every object in a class has an injective envelope whose target and cokernel lie in the
-class, every object in the class has a minimal injective resolution with all its terms in the
-class. This applies, in particular, to finitely generated modules over an Artin algebra that is
-small in the module universe. The
-construction iterates the same injective-envelope step as
-`CategoryTheory.ComposableArrows.exists_isMinimalInjectiveCoresolution` for finite coresolutions.
-The complex, its exactness, and the quasi-isomorphism proof adapt Mathlib's
-`CategoryTheory.InjectiveResolution.of` from `Mathlib.CategoryTheory.Abelian.Injective.Resolution`,
-using chosen injective envelopes in place of `Injective.under`.
+class, every object in the class has a minimal injective resolution with all its terms in the class.
+This applies, in particular, to finitely generated modules over an Artin algebra that is small in
+the module universe. The construction iterates the same injective-envelope step as
+{name (scope := "TauCeti.CategoryTheory.Abelian.Injective.MinimalCoresolution")}`CategoryTheory.ComposableArrows.exists_isMinimalInjectiveCoresolution`
+for finite coresolutions. The complex, its exactness, and the quasi-isomorphism proof adapt
+Mathlib's {name}`CategoryTheory.InjectiveResolution.of` from
+{module}`Mathlib.CategoryTheory.Abelian.Injective.Resolution`, using chosen injective envelopes in
+place of {name (full := CategoryTheory.Injective.under)}`Injective.under`.
 
 For the use of minimal injective resolutions in dominant dimension, see Auslander, Reiten and
-Smalø, *Representation Theory of Artin Algebras*, §VI.5, p. 211.
+Smalø, _Representation Theory of Artin Algebras_, §VI.5, p. 211.
 -/
 
 public section

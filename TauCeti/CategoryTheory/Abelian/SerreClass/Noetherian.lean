@@ -12,30 +12,39 @@ public import Mathlib.CategoryTheory.Subobject.NoetherianObject
 import TauCeti.Algebra.Homology.ShortComplex.SubquotientPresentation
 import TauCeti.CategoryTheory.Abelian.Subobject
 import TauCeti.CategoryTheory.Abelian.Subobject.Modular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noetherian objects form a Serre class
 
-In an abelian category, the Noetherian objects (Mathlib's `IsNoetherianObject`: the subobjects
-satisfy the ascending chain condition) form a Serre class. Mathlib already shows that they contain
-zero and are closed under subobjects; this file adds closure under quotients and extensions.
+In an abelian category, the Noetherian objects (Mathlib's {name}`CategoryTheory.IsNoetherianObject`:
+the subobjects satisfy the ascending chain condition) form a Serre class. Mathlib already shows that
+they contain zero and are closed under subobjects; this file adds closure under quotients and
+extensions.
 
 ## Main results
 
-* `CategoryTheory.isNoetherianObject_of_epi`: a quotient of a Noetherian object is Noetherian.
-* `CategoryTheory.ShortComplex.ShortExact.isNoetherianObject_X₂`: an extension of Noetherian
-  objects is Noetherian.
-* `CategoryTheory.isNoetherianObject` is a Serre class (`ObjectProperty.IsSerreClass`).
+* {forward}`CategoryTheory.isNoetherianObject_of_epi`: a quotient of a Noetherian object is
+  Noetherian.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.isNoetherianObject_X₂`: an extension of
+  Noetherian objects is Noetherian.
+* {name}`CategoryTheory.isNoetherianObject` is a Serre class
+  ({name (full := CategoryTheory.ObjectProperty.IsSerreClass)}`ObjectProperty.IsSerreClass`).
 
 ## Implementation notes
 
-For an epimorphism `p : X ⟶ Y`, taking preimages along `p` embeds the subobjects of `Y` into those
-of `X` (`CategoryTheory.Subobject.exists_pullback_eq_self_of_epi`). For a short exact sequence
-`0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0`, with `a` the kernel of `X₂ ⟶ X₃`, the subobjects of `X₁` are the
-subobjects of `X₂` below `a` (`CategoryTheory.ShortComplex.ShortExact.subobjectIicOrderIso`) and,
-by the correspondence theorem, those of `X₃` are the subobjects of `X₂` above `a`
-(`CategoryTheory.ShortComplex.ShortExact.subobjectIciOrderIso`). As the lattice `Subobject X₂` is
-modular, a subobject `T` is determined by `T ⊓ a` and `T ⊔ a` (`strictMono_inf_prod_sup`).
+For an epimorphism $`p : X \longrightarrow Y`, taking preimages along $`p` embeds the subobjects of
+$`Y` into those of $`X` ({name}`CategoryTheory.Subobject.exists_pullback_eq_self_of_epi`). For a
+short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0`, with $`a` the
+kernel of $`X_2 \longrightarrow X_3`, the subobjects of $`X_1` are the subobjects of $`X_2` below
+$`a` ({name}`CategoryTheory.ShortComplex.ShortExact.subobjectIicOrderIso`) and, by the
+correspondence theorem, those of $`X_3` are the subobjects of $`X_2` above $`a`
+({name}`CategoryTheory.ShortComplex.ShortExact.subobjectIciOrderIso`). As the lattice
+$`\operatorname{Subobject}(X_2)` is modular, a subobject $`T` is determined by $`T \sqcap a` and
+$`T \sqcup a` ({name}`strictMono_inf_prod_sup`).
 -/
 
 public section

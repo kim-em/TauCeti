@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Comma.Reflection.Basic
 public import TauCeti.CategoryTheory.Preadditive.Comma
 
+set_option doc.verso true
+
 /-!
 # Additivity of reflection
 

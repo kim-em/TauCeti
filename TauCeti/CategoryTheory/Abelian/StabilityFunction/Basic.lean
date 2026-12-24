@@ -10,24 +10,27 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 public import Mathlib.CategoryTheory.Abelian.Subcategory
 public import TauCeti.CategoryTheory.ObjectProperty.Extensions
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability functions on abelian categories
 
-A `CategoryTheory.StabilityFunction` is a central charge on `TauCeti.AbelianK0` taking
-nonzero objects into the semi-closed upper half-plane. Semistability is defined by comparing
-the phase of an object with those of its nonzero subobjects, as in Bridgeland,
-*Stability conditions on triangulated categories*, Definitions 2.1 and 2.2.
-The short exact sequence relation in `TauCeti.AbelianK0.of_shortExact` gives the phase
-see-saw and hence `CategoryTheory.StabilityFunction.isSemistable_iff_quotients`.
+A {forward}`CategoryTheory.StabilityFunction` is a central charge on {name}`TauCeti.AbelianK0`
+taking nonzero objects into the semi-closed upper half-plane. Semistability is defined by comparing
+the phase of an object with those of its nonzero subobjects, as in Bridgeland, _Stability conditions
+on triangulated categories_, Definitions 2.1 and 2.2. The short exact sequence relation in
+{name}`TauCeti.AbelianK0.of_shortExact` gives the phase see-saw and hence
+{forward}`CategoryTheory.StabilityFunction.isSemistable_iff_quotients`.
 
 A nonzero morphism between semistable objects does not decrease the phase
-(`CategoryTheory.StabilityFunction.IsSemistable.phase_le_of_ne_zero`). The semistable objects of
-phase `φ` together with the zero objects form the object property
-`CategoryTheory.StabilityFunction.slice`, which is closed under extensions, kernels and cokernels,
-so its full subcategory is abelian. These are the remarks following Bridgeland's Definition 2.2;
-the phases of a stability function lie in `(0, 1]`, so the slices of other phases contain only the
-zero objects.
+({forward}`CategoryTheory.StabilityFunction.IsSemistable.phase_le_of_ne_zero`). The semistable
+objects of phase $`\varphi` together with the zero objects form the object property
+{forward}`CategoryTheory.StabilityFunction.slice`, which is closed under extensions, kernels and
+cokernels, so its full subcategory is abelian. These are the remarks following Bridgeland's
+Definition 2.2; the phases of a stability function lie in $`(0, 1]`, so the slices of other phases
+contain only the zero objects.
 -/
 
 public section
@@ -40,8 +43,8 @@ open Limits
 
 universe w v u
 
-/-- A central charge on `AbelianK0 C` sending each nonzero object into the open upper
-half-plane or onto the negative real axis, expressed by positivity of `Complex.arg`. -/
+/-- A central charge on {lean}`AbelianK0 C` sending each nonzero object into the open upper
+half-plane or onto the negative real axis, expressed by positivity of {name}`Complex.arg`. -/
 structure StabilityFunction (C : Type u) [Category.{v} C] [Abelian C] [EssentiallySmall.{w} C] where
   /-- The additive central charge on the abelian Grothendieck group. -/
   centralCharge : AbelianK0 C →+ ℂ
@@ -59,15 +62,15 @@ theorem centralCharge_eq_zero_iff (Z : StabilityFunction C) {X : C} :
   ⟨fun h => not_not.1 fun hX => (Z.arg_pos X hX).ne' (by rw [h, Complex.arg_zero]),
     fun h => by rw [AbelianK0.of_eq_zero_of_isZero h, map_zero]⟩
 
-/-- The phase of an object is the argument of its central charge divided by `π`. -/
+/-- The phase of an object is the argument of its central charge divided by $`\pi`. -/
 noncomputable def phase (Z : StabilityFunction C) (X : C) : ℝ :=
   (Z.centralCharge (AbelianK0.of X)).arg / Real.pi
 
-/-- Evaluating `phase` gives the normalized argument of the central charge on `[X]`. -/
+/-- Evaluating {name}`phase` gives the normalized argument of the central charge on $`[X]`. -/
 @[simp] theorem phase_apply (Z : StabilityFunction C) (X : C) :
     Z.phase X = (Z.centralCharge (AbelianK0.of X)).arg / Real.pi := (rfl)
 
-/-- The phase of a nonzero object belongs to `(0, 1]`. -/
+/-- The phase of a nonzero object belongs to $`(0, 1]`. -/
 theorem phase_mem_Ioc (Z : StabilityFunction C) {X : C} (hX : ¬ IsZero X) :
     Z.phase X ∈ Set.Ioc (0 : ℝ) 1 := by
   exact ⟨div_pos (Z.arg_pos X hX) Real.pi_pos,
@@ -90,12 +93,12 @@ theorem phase_le_iff_determinant (Z : StabilityFunction C) {A B : C}
   rw [phase_apply, phase_apply, div_le_div_iff_of_pos_right Real.pi_pos]
   exact Complex.arg_le_arg_iff_of_sub_mem_Ioc ha₀ hb₀ hab
 
-/-- A zero object has phase zero under the total definition of `phase`. -/
+/-- A zero object has phase zero under the total definition of {name}`phase`. -/
 theorem phase_eq_zero_of_isZero (Z : StabilityFunction C) {X : C} (hX : IsZero X) :
     Z.phase X = 0 := by
   simp only [phase_apply, AbelianK0.of_eq_zero_of_isZero hX, map_zero, Complex.arg_zero, zero_div]
 
-/-- Isomorphic objects have equal `phase`. -/
+/-- Isomorphic objects have equal {name}`phase`. -/
 theorem phase_eq_of_iso (Z : StabilityFunction C) {X Y : C} (e : X ≅ Y) :
     Z.phase X = Z.phase Y := by
   simp only [phase_apply, AbelianK0.of_congr e]
@@ -108,7 +111,7 @@ structure IsSemistable (Z : StabilityFunction C) (X : C) : Prop where
   /-- No nonzero subobject has larger phase. -/
   phase_le_of_mono ⦃Y : C⦄ (i : Y ⟶ X) [Mono i] (hY : ¬ IsZero Y) : Z.phase Y ≤ Z.phase X
 
-/-- The predicate `IsSemistable` is invariant under isomorphism of objects. -/
+/-- The predicate {name}`IsSemistable` is invariant under isomorphism of objects. -/
 theorem isSemistable_iff_of_iso (Z : StabilityFunction C) {X Y : C} (e : X ≅ Y) :
     Z.IsSemistable X ↔ Z.IsSemistable Y := by
   have transport {A B : C} (i : A ≅ B) (hA : Z.IsSemistable A) : Z.IsSemistable B := by
@@ -218,8 +221,8 @@ theorem phase_X₂_eq_phase_X₃_of_isZero_X₁ (Z : StabilityFunction C) {S : S
   have : IsIso S.g := hS.isIso_g_iff.2 h₁
   exact Z.phase_eq_of_iso (asIso S.g)
 
-/-- A nonzero middle term of a short exact sequence has phase at most `φ` when each nonzero outer
-term does. -/
+/-- A nonzero middle term of a short exact sequence has phase at most {lean}`φ` when each nonzero
+outer term does. -/
 theorem phase_le_of_shortExact (Z : StabilityFunction C) {S : ShortComplex C}
     (hS : S.ShortExact) (h₂ : ¬ IsZero S.X₂) {φ : ℝ}
     (h₁ : ¬ IsZero S.X₁ → Z.phase S.X₁ ≤ φ) (h₃ : ¬ IsZero S.X₃ → Z.phase S.X₃ ≤ φ) :
@@ -234,8 +237,8 @@ theorem phase_le_of_shortExact (Z : StabilityFunction C) {S : ShortComplex C}
   exact hlt.not_ge (((Z.phase_le_phase_iff_of_shortExact hS hz₃).1
     ((h₁ hz₁).trans hlt.le)).trans (h₃ hz₃))
 
-/-- A nonzero middle term of a short exact sequence has phase at least `φ` when each nonzero outer
-term does. -/
+/-- A nonzero middle term of a short exact sequence has phase at least {lean}`φ` when each nonzero
+outer term does. -/
 theorem le_phase_of_shortExact (Z : StabilityFunction C) {S : ShortComplex C}
     (hS : S.ShortExact) (h₂ : ¬ IsZero S.X₂) {φ : ℝ}
     (h₁ : ¬ IsZero S.X₁ → φ ≤ Z.phase S.X₁) (h₃ : ¬ IsZero S.X₃ → φ ≤ Z.phase S.X₃) :
@@ -268,18 +271,21 @@ theorem IsSemistable.hom_eq_zero_of_phase_lt {Z : StabilityFunction C} {X Y : C}
   by_contra hf
   exact h.not_ge (hX.phase_le_of_ne_zero hY hf)
 
-/-- The slice of phase `φ`: the semistable objects of phase `φ`, together with the zero objects.
-It is closed under extensions, kernels and cokernels, so its full subcategory is abelian. -/
+/-- The slice of phase {lean}`φ`: the semistable objects of phase {lean}`φ`, together with the zero
+objects. It is closed under extensions, kernels and cokernels, so its full subcategory is abelian.
+-/
 def slice (Z : StabilityFunction C) (φ : ℝ) : ObjectProperty C :=
   fun X => IsZero X ∨ Z.IsSemistable X ∧ Z.phase X = φ
 
 variable {Z : StabilityFunction C} {φ : ℝ}
 
-/-- An object lies in the slice of phase `φ` when it is zero or semistable of phase `φ`. -/
+/-- An object lies in the slice of phase {lean}`φ` when it is zero or semistable of phase {lean}`φ`.
+-/
 theorem slice_iff {X : C} : Z.slice φ X ↔ IsZero X ∨ Z.IsSemistable X ∧ Z.phase X = φ :=
   Iff.rfl
 
-/-- A nonzero object lies in the slice of phase `φ` exactly when it is semistable of phase `φ`. -/
+/-- A nonzero object lies in the slice of phase {lean}`φ` exactly when it is semistable of phase
+{lean}`φ`. -/
 theorem slice_iff_of_not_isZero {X : C} (hX : ¬ IsZero X) :
     Z.slice φ X ↔ Z.IsSemistable X ∧ Z.phase X = φ :=
   or_iff_right hX
@@ -291,13 +297,13 @@ theorem IsSemistable.slice_phase {X : C} (hX : Z.IsSemistable X) : Z.slice (Z.ph
 instance : (Z.slice φ).ContainsZero :=
   ⟨⟨_, isZero_zero C, Or.inl (isZero_zero C)⟩⟩
 
-/-- A nonzero subobject of an object of the slice of phase `φ` has phase at most `φ`. -/
+/-- A nonzero subobject of an object of the slice of phase {lean}`φ` has phase at most {lean}`φ`. -/
 private theorem phase_le_of_mono_of_slice {X Y : C} (hX : Z.slice φ X) (i : Y ⟶ X) [Mono i]
     (hY : ¬ IsZero Y) : Z.phase Y ≤ φ := by
   obtain ⟨hs, rfl⟩ := (slice_iff_of_not_isZero fun h => hY (h.of_mono i)).1 hX
   exact hs.phase_le_of_mono i hY
 
-/-- A nonzero quotient of an object of the slice of phase `φ` has phase at least `φ`. -/
+/-- A nonzero quotient of an object of the slice of phase {lean}`φ` has phase at least {lean}`φ`. -/
 private theorem le_phase_of_epi_of_slice {X Y : C} (hX : Z.slice φ X) (p : X ⟶ Y) [Epi p]
     (hY : ¬ IsZero Y) : φ ≤ Z.phase Y := by
   obtain ⟨hs, rfl⟩ := (slice_iff_of_not_isZero fun h => hY (h.of_epi p)).1 hX
@@ -327,7 +333,7 @@ instance : (Z.slice φ).IsClosedUnderExtensions where
 instance : (Z.slice φ).IsClosedUnderIsomorphisms :=
   (Z.slice φ).isClosedUnderIsomorphisms_of_isClosedUnderExtensions
 
-/-- The kernel of a morphism between objects of the slice of phase `φ` lies in that slice. -/
+/-- The kernel of a morphism between objects of the slice of phase {lean}`φ` lies in that slice. -/
 private theorem slice_kernel {X Y : C} (f : X ⟶ Y) (hX : Z.slice φ X) (hY : Z.slice φ Y) :
     Z.slice φ (kernel f) := by
   by_cases hK : IsZero (kernel f)
@@ -343,7 +349,8 @@ private theorem slice_kernel {X Y : C} (f : X ⟶ Y) (hX : Z.slice φ X) (hY : Z
         (phase_le_of_mono_of_slice hY (Abelian.factorThruCoimage f) hI))
   exact Or.inr ⟨⟨hK, fun W i _ hW => hφ ▸ hs.phase_le_of_mono (i ≫ kernel.ι f) hW⟩, hφ⟩
 
-/-- The cokernel of a morphism between objects of the slice of phase `φ` lies in that slice. -/
+/-- The cokernel of a morphism between objects of the slice of phase {lean}`φ` lies in that slice.
+-/
 private theorem slice_cokernel {X Y : C} (f : X ⟶ Y) (hX : Z.slice φ X) (hY : Z.slice φ Y) :
     Z.slice φ (cokernel f) := by
   by_cases hQ : IsZero (cokernel f)

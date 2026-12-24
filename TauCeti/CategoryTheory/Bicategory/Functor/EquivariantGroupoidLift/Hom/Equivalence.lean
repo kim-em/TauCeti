@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.
 import Mathlib.CategoryTheory.Bicategory.Adjunction.Cat
 import Mathlib.CategoryTheory.Bicategory.Adjunction.Mate
 
+set_option doc.verso true
+
 /-!
 # Equivalences of equivariant lifts
 
@@ -20,7 +22,7 @@ Thus every morphism is an adjoint equivalence in the native bicategory of lifts.
 
 ## References
 
-* Niles Johnson and Donald Yau, *2-Dimensional Categories*, Chapter 4: strong
+* Niles Johnson and Donald Yau, _2-Dimensional Categories_, Chapter 4: strong
   transformations, modifications, and pointwise equivalences.
 -/
 

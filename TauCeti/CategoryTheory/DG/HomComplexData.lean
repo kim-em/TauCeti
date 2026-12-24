@@ -7,18 +7,21 @@ module
 
 public import TauCeti.CategoryTheory.DG.Basic
 import TauCeti.Algebra.Homology.ComplexShape.Signs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential graded categories from explicit Hom-complex data
 
 A differential graded category is defined as a category enriched in cochain complexes of
-`R`-modules, and `TauCeti/CategoryTheory/DG/Basic.lean` unpacks that enrichment into homogeneous
-morphisms, their differential, and their composition.  This file goes the other way.  Explicit
-Hom-complex data, `TauCeti.DGCategoryData`, consists of a Hom complex for every pair of objects,
-bilinear composition maps on homogeneous degrees, and identities, subject to the graded Leibniz
-rule, associativity, and the unit laws stated on elements.  Such data determines a differential
-graded category, `TauCeti.DGCategoryData.toDGCategory`, whose homogeneous morphisms, differential,
-identities and composition are the given ones.
+$`R`-modules, and {module}`TauCeti.CategoryTheory.DG.Basic` unpacks that enrichment into homogeneous
+morphisms, their differential, and their composition. This file goes the other way. Explicit
+Hom-complex data, {forward}`TauCeti.DGCategoryData`, consists of a Hom complex for every pair of
+objects, bilinear composition maps on homogeneous degrees, and identities, subject to the graded
+Leibniz rule, associativity, and the unit laws stated on elements. Such data determines a
+differential graded category, {forward}`TauCeti.DGCategoryData.toDGCategory`, whose homogeneous
+morphisms, differential, identities and composition are the given ones.
 
 The two presentations are equivalent: extracting the explicit data from a differential graded
 category and rebuilding the enrichment recovers the enrichment, and rebuilding the data from the
@@ -27,35 +30,38 @@ specified by elementwise formulas, and a differential graded category built from
 morphisms, such as the one-object category of a differential graded algebra or the category of
 differential graded modules, needs no monoidal plumbing of its own.
 
-Composition in `TauCeti.DGCategoryData` is in Mathlib's enriched factor order, so `comp f g` is
-`f` followed by `g` and the Leibniz sign is carried by the degree of `f`, exactly as for
-`TauCeti.dgComp`.  Keller's convention, in which `g ∘ f` carries the Leibniz sign of `g`, differs
-by the Koszul sign `(-1) ^ (|f| * |g|)`; `TauCeti.DGCategoryData.ofKeller` converts data given in
-that convention.
+Composition in {forward}`TauCeti.DGCategoryData` is in Mathlib's enriched factor order, so
+{forward}`TauCeti.DGCategoryData.comp` applied to $`f` and $`g` is $`f` followed by $`g` and the
+Leibniz sign is carried by the degree of $`f`, exactly as for {name}`TauCeti.dgComp`. Keller's
+convention, in which $`g \circ f` carries the Leibniz sign of $`g`, differs by the Koszul sign
+$`(-1)^{|f| \cdot |g|}`; {forward}`TauCeti.DGCategoryData.ofKeller` converts data given in that
+convention.
 
 ## Main definitions
 
-* `TauCeti.DGCategoryData`: explicit Hom-complex data for a differential graded category.
-* `TauCeti.DGCategoryData.toDGCategory`: the differential graded category it determines.
-* `TauCeti.DGCategoryData.ofKeller`: the same data from Keller-ordered composition.
-* `TauCeti.dgCategoryData`: the explicit Hom-complex data of a differential graded category.
-* `TauCeti.DGCategoryData.equivDGCategory`: the two presentations are equivalent.
+* {forward}`TauCeti.DGCategoryData`: explicit Hom-complex data for a differential graded category.
+* {forward}`TauCeti.DGCategoryData.toDGCategory`: the differential graded category it determines.
+* {forward}`TauCeti.DGCategoryData.ofKeller`: the same data from Keller-ordered composition.
+* {forward}`TauCeti.dgCategoryData`: the explicit Hom-complex data of a differential graded
+  category.
+* {forward}`TauCeti.DGCategoryData.equivDGCategory`: the two presentations are equivalent.
 
 ## Main results
 
-* `TauCeti.DGCategoryData.dgComp_toDGCategory`, `TauCeti.DGCategoryData.dgId_toDGCategory`,
-  `TauCeti.DGCategoryData.dgDifferential_toDGCategory`: the homogeneous calculus of the
+* {forward}`TauCeti.DGCategoryData.dgComp_toDGCategory`,
+  {forward}`TauCeti.DGCategoryData.dgId_toDGCategory`,
+  {forward}`TauCeti.DGCategoryData.dgDifferential_toDGCategory`: the homogeneous calculus of the
   constructed category is the given data.
-* `TauCeti.DGCategoryData.toDGCategory_dgCategoryData` and
-  `TauCeti.DGCategoryData.dgCategoryData_toDGCategory`: the two round trips.
+* {forward}`TauCeti.DGCategoryData.toDGCategory_dgCategoryData` and
+  {forward}`TauCeti.DGCategoryData.dgCategoryData_toDGCategory`: the two round trips.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 1.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1, for the sign
+* B. Keller, _Deriving DG categories_, Section 1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1, for the sign
   conventions and the comparison sign between the two factor orders.
-* `TauCeti/Algebra/Homology/LinearHomComplex/Composition.lean`.
-* `TauCeti/Algebra/Homology/LinearHomComplex/Enrichment.lean`.
+* {module -checked}`TauCeti.Algebra.Homology.LinearHomComplex.Composition`.
+* {module -checked}`TauCeti.Algebra.Homology.LinearHomComplex.Enrichment`.
 -/
 
 public section
@@ -66,20 +72,22 @@ namespace TauCeti
 
 universe v u
 
-/-- **Explicit Hom-complex data** for a differential graded category over `R` on the objects
-`C`: a Hom complex `hom X Y` for every pair of objects, bilinear composition
-`comp p q n h : (hom X Y).X p →ₗ[R] (hom Y Z).X q →ₗ[R] (hom X Z).X n` for `p + q = n`, in
-Mathlib's enriched factor order, and identities `id X` of degree zero, satisfying the graded
-Leibniz rule, associativity, and the unit laws on homogeneous elements.  Such data determines the
-differential graded category `TauCeti.DGCategoryData.toDGCategory`. -/
+/-- *Explicit Hom-complex data* for a differential graded category over {lean}`R` on the objects
+{lean}`C`: a Hom complex $`\hom(X, Y)` for every pair of objects, bilinear composition
+$`\operatorname{comp}(p, q, n, h)`, an $`R`-linear map from $`\hom(X, Y)^p` to the $`R`-linear maps
+from $`\hom(Y, Z)^q` to $`\hom(X, Z)^n`, for $`p + q = n`, in Mathlib's enriched factor order, and
+identities $`\operatorname{id} X` of degree zero, satisfying the graded Leibniz rule, associativity,
+and the unit laws on homogeneous elements. Such data determines the differential graded category
+{forward}`TauCeti.DGCategoryData.toDGCategory`. -/
 structure DGCategoryData (R : Type v) [CommRing R] (C : Type u) where
-  /-- The Hom complex from `X` to `Y`. -/
+  /-- The Hom complex from {name}`X` to $`Y`. -/
   hom : C → C → CochainComplex (ModuleCat.{v} R) ℤ
-  /-- Composition of a degree-`p` morphism `X ⟶ Y` with a degree-`q` morphism `Y ⟶ Z`, in
-  Mathlib's enriched factor order: `comp p q n h f g` is `f` followed by `g`. -/
+  /-- Composition of a degree-{lean}`p` morphism $`X \longrightarrow Y` with a degree-{lean}`q`
+  morphism $`Y \longrightarrow Z`, in Mathlib's enriched factor order:
+  $`\operatorname{comp}(p, q, n, h, f, g)` is $`f` followed by $`g`. -/
   comp {X Y Z : C} (p q n : ℤ) (h : p + q = n) :
     (hom X Y).X p →ₗ[R] (hom Y Z).X q →ₗ[R] (hom X Z).X n
-  /-- The identity of `X`, a morphism of degree zero. -/
+  /-- The identity of {name}`X`, a morphism of degree zero. -/
   id (X : C) : (hom X X).X 0
   /-- The graded Leibniz rule, with the Koszul sign carried by the degree of the first factor. -/
   d_comp {X Y Z : C} {p q n : ℤ} (h : p + q = n) (f : (hom X Y).X p) (g : (hom Y Z).X q) :
@@ -110,7 +118,7 @@ theorem d_id (X : C) : ((D.hom X X).d 0 1).hom (D.id X) = 0 := by
 
 /-! ### The enriched composition and identity -/
 
-/-- The bidegree-`(p, q)` component of composition, as a morphism out of the tensor product of
+/-- The bidegree-$`(p, q)` component of composition, as a morphism out of the tensor product of
 the two homogeneous modules. -/
 noncomputable def compMap (X Y Z : C) (p q n : ℤ) (h : p + q = n) :
     (D.hom X Y).X p ⊗ (D.hom Y Z).X q ⟶ (D.hom X Z).X n :=
@@ -140,13 +148,13 @@ noncomputable def enrichedComp (X Y Z : C) : D.hom X Y ⊗ D.hom Y Z ⟶ D.hom X
       ModuleCat.hom_add, ModuleCat.hom_smul, LinearMap.add_apply, LinearMap.smul_apply]
     exact D.d_comp rfl f g
 
-/-- The degree-`n` component of the enriched composition is assembled from the bidegree
+/-- The degree-{lean}`n` component of the enriched composition is assembled from the bidegree
 components. -/
 theorem enrichedComp_f (X Y Z : C) (n : ℤ) :
     (D.enrichedComp X Y Z).f n = mapBifunctorDesc (fun p q h => D.compMap X Y Z p q n h) :=
   (rfl)
 
-/-- On the bidegree-`(p, q)` summand, the enriched composition is the bilinear composition of the
+/-- On the bidegree-$`(p, q)` summand, the enriched composition is the bilinear composition of the
 data. -/
 @[reassoc (attr := simp)]
 theorem ι_enrichedComp (X Y Z : C) (p q n : ℤ) (h : p + q = n) :
@@ -155,8 +163,8 @@ theorem ι_enrichedComp (X Y Z : C) (p q n : ℤ) (h : p + q = n) :
   rw [enrichedComp_f]
   exact ι_mapBifunctorDesc _ _ _ _
 
-/-- The identity of `X`, as a morphism from the tensor unit to the Hom complex of `X` with
-itself. -/
+/-- The identity of {name}`X`, as a morphism from the tensor unit to the Hom complex of {name}`X`
+with itself. -/
 noncomputable def enrichedId (X : C) : 𝟙_ (CochainComplex (ModuleCat.{v} R) ℤ) ⟶ D.hom X X :=
   mkHomFromSingle (ModuleCat.ofHom (LinearMap.toSpanSingleton R _ (D.id X))) fun k hk => by
     obtain rfl : k = 0 + 1 := hk.symm
@@ -275,8 +283,8 @@ theorem enrichedComp_assoc (W X Y Z : C) :
   exact D.comp_assoc rfl rfl h' f g k
 
 /-- The differential graded category determined by explicit Hom-complex data.  Its body is exposed
-so that its homogeneous morphisms `TauCeti.DGHom` remain definitionally the given
-`(D.hom X Y).X n`. -/
+so that its homogeneous morphisms {name}`TauCeti.DGHom` remain definitionally the given
+degree-$`n` component of the Hom complex {lean}`D.hom` from $`X` to $`Y`. -/
 @[expose, instance_reducible]
 noncomputable def toDGCategory : DGCategory R C where
   Hom := D.hom
@@ -348,13 +356,14 @@ variable (hom : C → C → CochainComplex (ModuleCat.{v} R) ℤ)
     (hom Y Z).X q →ₗ[R] (hom X Y).X p →ₗ[R] (hom X Z).X n)
   (id : ∀ X : C, (hom X X).X 0)
 
-/-- Explicit Hom-complex data from **Keller-ordered** composition.  Here `comp q p n h g f` is
-`g ∘ f` for `g : Y ⟶ Z` of degree `q` and `f : X ⟶ Y` of degree `p`, the Leibniz rule
-`d (g ∘ f) = d g ∘ f + (-1) ^ q • g ∘ d f` carries the sign of `g`, and associativity and the unit
-laws are the usual ones.  The enriched-order composition of the resulting data is
-`(-1) ^ (p * q) • g ∘ f`, the Koszul sign converting between the two factor orders.  The body is
-exposed so that the homogeneous morphisms of the resulting data remain definitionally the given
-`(hom X Y).X n`. -/
+/-- Explicit Hom-complex data from *Keller-ordered* composition. Here
+$`\operatorname{comp}(q, p, n, h, g, f)` is $`g \circ f` for $`g : Y \longrightarrow Z` of degree
+$`q` and $`f : X \longrightarrow Y` of degree $`p`, the Leibniz rule
+$`d (g \circ f) = d g \circ f + (-1)^q \cdot g \circ d f` carries the sign of $`g`, and
+associativity and the unit laws are the usual ones. The enriched-order composition of the resulting
+data is $`(-1)^{p \cdot q} \cdot g \circ f`, the Koszul sign converting between the two factor
+orders. The body is exposed so that the homogeneous morphisms of the resulting data remain
+definitionally the given degree-$`n` component of $`\hom(X, Y)`. -/
 @[expose]
 noncomputable def ofKeller
     (d_comp : ∀ {X Y Z : C} {q p n : ℤ} (h : q + p = n) (g : (hom Y Z).X q) (f : (hom X Y).X p),
@@ -427,7 +436,7 @@ theorem ofKeller_hom (X Y : C) :
   (rfl)
 
 /-- The enriched-order composition of Keller-ordered data is Keller composition in reversed order,
-with the Koszul sign `(-1) ^ (p * q)`. -/
+with the Koszul sign $`(-1)^{p \cdot q}`. -/
 @[simp]
 theorem ofKeller_comp {X Y Z : C} (p q n : ℤ) (h : p + q = n) (f : (hom X Y).X p)
     (g : (hom Y Z).X q) :
@@ -547,8 +556,8 @@ theorem dgCategoryData_toDGCategory (D : DGCategoryData R C) :
       funext fun n => funext fun h => LinearMap.ext₂ (hcomp p q n h)
   · exact funext hid
 
-/-- **The two presentations of a differential graded category agree**: explicit Hom-complex data
-on `C` is the same as an enrichment of `C` in cochain complexes of `R`-modules. -/
+/-- *The two presentations of a differential graded category agree*: explicit Hom-complex data
+on {lean}`C` is the same as an enrichment of {lean}`C` in cochain complexes of {lean}`R`-modules. -/
 noncomputable def equivDGCategory : DGCategoryData R C ≃ DGCategory R C where
   toFun D := D.toDGCategory
   invFun inst := @dgCategoryData R _ C inst

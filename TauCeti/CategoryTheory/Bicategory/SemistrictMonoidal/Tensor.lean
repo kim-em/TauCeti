@@ -9,13 +9,15 @@ public import Mathlib.CategoryTheory.Bicategory.Product
 public import Mathlib.CategoryTheory.Functor.Currying
 public import TauCeti.CategoryTheory.Bicategory.SemistrictMonoidal.Basic
 
+set_option doc.verso true
+
 /-!
 # Tensoring two morphisms in a Gray monoid
 
-The two-variable tensor sends a pair `f : a ⟶ b`, `g : c ⟶ d` to
-`tensorLeftMap a g ≫ tensorRightMap f d`. Its action on parallel 2-morphisms is a functor:
-it is built from the existing left/right tensoring hom-functors and Mathlib's uncurried
-horizontal-composition functor.
+The two-variable tensor sends a pair $`f : a \longrightarrow b`, $`g : c \longrightarrow d` to
+$`\operatorname{tensorLeftMap}(a, g) \gg \operatorname{tensorRightMap}(f, d)`. Its action on
+parallel 2-morphisms is a functor: it is built from the existing left/right tensoring hom-functors
+and Mathlib's uncurried horizontal-composition functor.
 
 The comparison for two successive pairs interchanges the first pair's first morphism with
 the second pair's second morphism. Its tensorator has the forward direction prescribed by
@@ -28,7 +30,7 @@ separate proofs.
 
 * C. Schommer-Pries, *The classification of two-dimensional extended topological field
   theories*, arXiv:1112.1000v2, Definitions 2.26–2.27.
-* F. Goertz, L. Marino, P. Wedrich, *Monoidal 2-categories from foam evaluation*,
+* F. Goertz, L. Marino, P. Wedrich, _Monoidal 2-categories from foam evaluation_,
   arXiv:2602.11120v1, Construction 4.28.
 -/
 

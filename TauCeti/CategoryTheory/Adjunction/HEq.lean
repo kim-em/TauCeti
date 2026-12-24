@@ -7,13 +7,16 @@ module
 
 public import Mathlib.CategoryTheory.Adjunction.Basic
 public import Mathlib.CategoryTheory.EqToHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heterogeneous equality for adjunctions
 
-This module provides heterogeneous equality lemmas for ordinary adjunctions `L ⊣ R`, including
-transport along `eqToIso` on the left or right adjoint, projections of units and counits, and
-heterogeneous extensionality `CategoryTheory.Adjunction.hext`.
+This module provides heterogeneous equality lemmas for ordinary adjunctions $`L \dashv R`, including
+transport along {name}`CategoryTheory.eqToIso` on the left or right adjoint, projections of units
+and counits, and heterogeneous extensionality {forward}`CategoryTheory.Adjunction.hext`.
 -/
 
 public section
@@ -24,7 +27,7 @@ namespace CategoryTheory.Adjunction
 
 variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
 
-/-- Transporting the right adjoint of an adjunction along `eqToIso hR` gives a heterogeneously
+/-- Transporting the right adjoint of an adjunction along {lean}`eqToIso hR` gives a heterogeneously
 equal adjunction. -/
 theorem ofNatIsoRight_eqToIso_heq {L : C ⥤ D} {R R' : D ⥤ C} (adj : L ⊣ R) (hR : R = R') :
     HEq (adj.ofNatIsoRight (eqToIso hR)) adj := by
@@ -33,7 +36,7 @@ theorem ofNatIsoRight_eqToIso_heq {L : C ⥤ D} {R R' : D ⥤ C} (adj : L ⊣ R)
   apply Adjunction.ext
   simp
 
-/-- Transporting the left adjoint of an adjunction along `eqToIso hL` gives a heterogeneously
+/-- Transporting the left adjoint of an adjunction along {lean}`eqToIso hL` gives a heterogeneously
 equal adjunction. -/
 theorem ofNatIsoLeft_eqToIso_heq {L L' : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R) (hL : L = L') :
     HEq (adj.ofNatIsoLeft (eqToIso hL)) adj := by

@@ -7,41 +7,53 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Adjunction.Mate
 public import TauCeti.CategoryTheory.Bicategory.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjunctions and square pasting in the 1-cell opposite bicategory
 
-Unwrapping the 1-cell opposite `Bᵒᵖ` of a bicategory `B` sends Mathlib's pasting of
+Unwrapping the 1-cell opposite $`B^{\mathrm{op}}` of a bicategory $`B` sends Mathlib's pasting of
 left-adjoint squares to pasting of right-adjoint squares. Horizontal pasting preserves the order
 of the two squares, while vertical pasting reverses it. No adjunction data are required for these
 2-cell identities.
 
-Reversing 1-cells exchanges left and right adjoints. An adjunction `f ⊣ g` in `B` gives an
-adjunction `g.op ⊣ f.op` in `Bᵒᵖ`, with the same unit and counit. Together with
-`CategoryTheory.Pseudofunctor.mapAdjunction`, a pseudofunctor `F : Bᵒᵖ ⥤ᵖ C` sends `f ⊣ g`
-to `F.map g.op ⊣ F.map f.op`.
+Reversing 1-cells exchanges left and right adjoints. An adjunction $`f \dashv g` in $`B` gives an
+adjunction $`g^{\mathrm{op}} \dashv f^{\mathrm{op}}` in $`B^{\mathrm{op}}`, with the same unit and
+counit. Together with {name}`CategoryTheory.Pseudofunctor.mapAdjunction`, a pseudofunctor $`F` from
+$`B^{\mathrm{op}}` to $`C` sends $`f \dashv g` to $`F(g^{\mathrm{op}}) \dashv F(f^{\mathrm{op}})`.
 
 ## Main results
 
-* `CategoryTheory.Bicategory.unop2_leftAdjointSquare_hcomp`: unwrapping `leftAdjointSquare.hcomp`
-  in `Bᵒᵖ` gives `rightAdjointSquare.hcomp` in `B`.
-* `CategoryTheory.Bicategory.unop2_leftAdjointSquare_vcomp`: unwrapping `leftAdjointSquare.vcomp`
-  in `Bᵒᵖ` reverses the order into `rightAdjointSquare.vcomp` in `B`.
-* `CategoryTheory.Bicategory.unop2_leftZigzag`, `CategoryTheory.Bicategory.unop2_rightZigzag`:
-  unwrapping a zigzag in `Bᵒᵖ` gives the other zigzag in `B`.
-* `CategoryTheory.Bicategory.Adjunction.op`, `CategoryTheory.Bicategory.Adjunction.unop`:
-  transport of an adjunction between `B` and `Bᵒᵖ`, exchanging the two adjoints.
-* `CategoryTheory.Bicategory.Adjunction.opEquiv`: the bijection between `f ⊣ g` in `B` and
-  `g.op ⊣ f.op` in `Bᵒᵖ`.
-* `CategoryTheory.Bicategory.Adjunction.op_id`, `CategoryTheory.Bicategory.Adjunction.unop_id`:
-  the transport keeps the identity adjunctions.
-* `CategoryTheory.Bicategory.Adjunction.op_comp`,
-  `CategoryTheory.Bicategory.Adjunction.unop_comp`: the transport keeps the composition of
+* {forward}`CategoryTheory.Bicategory.unop2_leftAdjointSquare_hcomp`: unwrapping
+  {name (full := CategoryTheory.Bicategory.leftAdjointSquare.hcomp)}`leftAdjointSquare.hcomp` in
+  $`B^{\mathrm{op}}` gives
+  {name (full := CategoryTheory.Bicategory.rightAdjointSquare.hcomp)}`rightAdjointSquare.hcomp` in
+  $`B`.
+* {forward}`CategoryTheory.Bicategory.unop2_leftAdjointSquare_vcomp`: unwrapping
+  {name (full := CategoryTheory.Bicategory.leftAdjointSquare.vcomp)}`leftAdjointSquare.vcomp` in
+  $`B^{\mathrm{op}}` reverses the order into
+  {name (full := CategoryTheory.Bicategory.rightAdjointSquare.vcomp)}`rightAdjointSquare.vcomp` in
+  $`B`.
+* {forward}`CategoryTheory.Bicategory.unop2_leftZigzag`,
+  {forward}`CategoryTheory.Bicategory.unop2_rightZigzag`: unwrapping a zigzag in $`B^{\mathrm{op}}`
+  gives the other zigzag in $`B`.
+* {forward}`CategoryTheory.Bicategory.Adjunction.op`,
+  {forward}`CategoryTheory.Bicategory.Adjunction.unop`: transport of an adjunction between $`B` and
+  $`B^{\mathrm{op}}`, exchanging the two adjoints.
+* {forward}`CategoryTheory.Bicategory.Adjunction.opEquiv`: the bijection between $`f \dashv g` in
+  $`B` and $`g^{\mathrm{op}} \dashv f^{\mathrm{op}}` in $`B^{\mathrm{op}}`.
+* {forward}`CategoryTheory.Bicategory.Adjunction.op_id`,
+  {forward}`CategoryTheory.Bicategory.Adjunction.unop_id`: the transport keeps the identity
+  adjunctions.
+* {forward}`CategoryTheory.Bicategory.Adjunction.op_comp`,
+  {forward}`CategoryTheory.Bicategory.Adjunction.unop_comp`: the transport keeps the composition of
   adjunctions.
 
 ## References
 
-* C. Heyer and L. Mann, *6-functor formalisms and smooth representations*, arXiv:2410.13038
+* C. Heyer and L. Mann, _6-functor formalisms and smooth representations_, arXiv:2410.13038
   (2024), §4.4: suave and prim objects as adjoints of kernels.
 -/
 
@@ -154,8 +166,8 @@ theorem op_unop {a b : Bᵒᵖ} {f : a ⟶ b} {g : b ⟶ a} (adj : f ⊣ g) :
     adj.unop.op = adj := by
   ext <;> simp
 
-/-- Specified adjunctions `f ⊣ g` in `B` correspond to specified adjunctions `g.op ⊣ f.op`
-in the 1-cell opposite. -/
+/-- Specified adjunctions {lean}`f ⊣ g` in {lean}`B` correspond to specified adjunctions
+{lean}`g.op ⊣ f.op` in the 1-cell opposite. -/
 def opEquiv {a b : B} (f : a ⟶ b) (g : b ⟶ a) : (f ⊣ g) ≃ (g.op ⊣ f.op) where
   toFun := op
   invFun := unop
@@ -170,12 +182,12 @@ theorem opEquiv_apply {a b : B} {f : a ⟶ b} {g : b ⟶ a} (adj : f ⊣ g) :
 theorem opEquiv_symm_apply {a b : B} {f : a ⟶ b} {g : b ⟶ a} (adj : g.op ⊣ f.op) :
     (opEquiv f g).symm adj = adj.unop := (rfl)
 
-/-- The identity adjunction of `Bᵒᵖ` goes to the identity adjunction of `B`. -/
+/-- The identity adjunction of $`B^{\mathrm{op}}` goes to the identity adjunction of {lean}`B`. -/
 @[simp]
 theorem unop_id (a : Bᵒᵖ) : (Adjunction.id a).unop = Adjunction.id a.unop := by
   ext <;> simp [Adjunction.id, unitors_inv_equal, unitors_equal]
 
-/-- The identity adjunction of `B` goes to the identity adjunction of `Bᵒᵖ`. -/
+/-- The identity adjunction of {lean}`B` goes to the identity adjunction of $`B^{\mathrm{op}}`. -/
 @[simp]
 theorem op_id (a : B) : (Adjunction.id a).op = Adjunction.id (Opposite.op a) := by
   rw [← op_unop (Adjunction.id (Opposite.op a)), unop_id]

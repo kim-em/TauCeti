@@ -8,68 +8,77 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Cartesian.LooseProduct
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Basic
 public import Mathlib.CategoryTheory.Limits.Constructions.FiniteProductsOfBinaryProducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local products of loose arrows
 
-For loose arrows `m n : Loose a b` in a pseudo double category `D`, a *local product*
-(`TauCeti.LocalProduct m n`) is a loose arrow `m ∧ n : Loose a b` with globular projections to
-`m` and `n` such that, for every loose arrow `p : Loose c d` and tight arrows `f : c ⟶ a`,
-`g : d ⟶ b`, composition with the projections is a bijection
+For loose arrows $`m, n : \operatorname{Loose}(a, b)` in a pseudo double category $`D`, a _local
+product_ ({forward}`TauCeti.LocalProduct` $`m` $`n`) is a loose arrow
+$`m \land n : \operatorname{Loose}(a, b)` with globular projections to $`m` and $`n` such that, for
+every loose arrow $`p : \operatorname{Loose}(c, d)` and tight arrows $`f : c \longrightarrow a`,
+$`g : d \longrightarrow b`, composition with the projections is a bijection
 
-```text
-Cell p (m ∧ n) f g  ≃  Cell p m f g × Cell p n f g
+$$`\operatorname{Cell}(p, m \land n, f, g) \simeq \operatorname{Cell}(p, m, f, g) \times \operatorname{Cell}(p, n, f, g)`
+
+({forward}`TauCeti.LocalProduct.homEquiv`). A _local terminal_ loose arrow
+$`\top_{a,b} : \operatorname{Loose}(a, b)` ({forward}`TauCeti.LocalTerminal` $`a` $`b`) is one into
+which every set of cells $`\operatorname{Cell}(p, \top_{a,b}, f, g)` has exactly one element. Taking
+$`f` and $`g` to be identities shows that these are a binary product and a terminal object of the
+category $`\operatorname{LooseHom}(a, b)` of loose arrows from $`a` to $`b` and globular cells
+({forward}`TauCeti.LocalProduct.isLimit`, {forward}`TauCeti.LocalTerminal.isTerminal`). A local
+terminal loose arrow $`\operatorname{Loose}(\top_D, \top_D)` is the same thing as a terminal object
+of the category of loose arrows, since the frames of a cell into it are forced.
+
+The main construction computes local products from products of loose arrows: if $`m \times n` is a
+product of loose arrows over $`a \times a` and $`b \times b` ({name}`TauCeti.LooseProduct`), then
+any restriction
+
 ```
-
-(`TauCeti.LocalProduct.homEquiv`). A *local terminal* loose arrow `⊤_{a,b} : Loose a b`
-(`TauCeti.LocalTerminal a b`) is one into which every set of cells `Cell p ⊤_{a,b} f g` has
-exactly one element. Taking `f` and `g` to be identities shows that these are a binary product
-and a terminal object of the category `LooseHom a b` of loose arrows from `a` to `b` and
-globular cells (`TauCeti.LocalProduct.isLimit`, `TauCeti.LocalTerminal.isTerminal`). A local
-terminal loose arrow `Loose (⊤_ D) (⊤_ D)` is the same thing as a terminal object of the category
-of loose arrows, since the frames of a cell into it are forced.
-
-The main construction computes local products from products of loose arrows: if `m × n` is a
-product of loose arrows over `a ⨯ a` and `b ⨯ b` (`TauCeti.LooseProduct`), then any restriction
-
-```text
 m ∧ n  :=  (Δ_a, Δ_b)^* (m × n)
 ```
 
-of `m × n` along the diagonals is a local product of `m` and `n`
-(`TauCeti.LooseProduct.localProduct`), with projections the composites of the cartesian cell with
-the projection cells of `m × n`. In an equipment this restriction is
-`(Δ_a)_! ⊙ (m × n) ⊙ (Δ_b)^*` (`TauCeti.exists_localProduct_of_looseProduct`). Likewise every
-restriction of a local terminal loose arrow is local terminal (`TauCeti.LocalTerminal.restrict`),
-so `⊤_{a,b} := (!_a, !_b)^* I` for a terminal loose arrow `I : Loose (⊤_ D) (⊤_ D)`. Hence in an
-equipment whose loose arrows have binary products and a terminal object, every `LooseHom a b`
-has finite products (`TauCeti.hasFiniteProducts_looseHom`).
+of $`m \times n` along the diagonals is a local product of $`m` and $`n`
+({forward}`TauCeti.LooseProduct.localProduct`), with projections the composites of the cartesian
+cell with the projection cells of $`m \times n`. In an equipment this restriction is
+$`(\Delta_a)_! \odot (m \times n) \odot (\Delta_b)^*`
+({forward}`TauCeti.exists_localProduct_of_looseProduct`). Likewise every restriction of a local
+terminal loose arrow is local terminal ({forward}`TauCeti.LocalTerminal.restrict`), so
+$`\top_{a,b} := (!_a, !_b)^* I` for a terminal loose arrow
+$`I : \operatorname{Loose}(\top_D, \top_D)`. Hence in an equipment whose loose arrows have binary
+products and a terminal object, every $`\operatorname{LooseHom}(a, b)` has finite products
+({forward}`TauCeti.hasFiniteProducts_looseHom`).
 
 ## Main declarations
 
-* `TauCeti.LocalProduct` and `TauCeti.LocalTerminal`: local products and local terminal loose
-  arrows, with their universal properties for cells with arbitrary frames.
-* `TauCeti.LocalProduct.homEquiv`: `Cell p (m ∧ n) f g ≃ Cell p m f g × Cell p n f g`.
-* `TauCeti.LocalProduct.isLimit` and `TauCeti.LocalTerminal.isTerminal`: the corresponding
-  Mathlib limits in `LooseHom a b`.
-* `TauCeti.LocalProduct.whiskerRightComparison` and
-  `TauCeti.LocalProduct.whiskerLeftComparison`: the globular comparison cells
-  `(m ∧ n) ⊙ p ⟶ (m ⊙ p) ∧ (n ⊙ p)` and `p ⊙ (m ∧ n) ⟶ (p ⊙ m) ∧ (p ⊙ n)`.
-* `TauCeti.LooseProduct.localProduct`: the local product `(Δ_a, Δ_b)^* (m × n)`.
-* `TauCeti.LocalTerminal.restrict`: restrictions of local terminal loose arrows.
-* `TauCeti.exists_localProduct_of_looseProduct`: the formula
-  `m ∧ n = (Δ_a)_! ⊙ (m × n) ⊙ (Δ_b)^*`.
-* `TauCeti.hasFiniteProducts_looseHom`: finite products in the hom-categories of an equipment
-  whose loose arrows have finite products.
+* {forward}`TauCeti.LocalProduct` and {forward}`TauCeti.LocalTerminal`: local products and local
+  terminal loose arrows, with their universal properties for cells with arbitrary frames.
+* {forward}`TauCeti.LocalProduct.homEquiv`:
+  $`\operatorname{Cell}(p, m \land n, f, g) \simeq \operatorname{Cell}(p, m, f, g) \times \operatorname{Cell}(p, n, f, g)`.
+* {forward}`TauCeti.LocalProduct.isLimit` and {forward}`TauCeti.LocalTerminal.isTerminal`: the
+  corresponding Mathlib limits in $`\operatorname{LooseHom}(a, b)`.
+* {forward}`TauCeti.LocalProduct.whiskerRightComparison` and
+  {forward}`TauCeti.LocalProduct.whiskerLeftComparison`: the globular comparison cells
+  $`(m \land n) \odot p \longrightarrow (m \odot p) \land (n \odot p)` and
+  $`p \odot (m \land n) \longrightarrow (p \odot m) \land (p \odot n)`.
+* {forward}`TauCeti.LooseProduct.localProduct`: the local product
+  $`(\Delta_a, \Delta_b)^* (m \times n)`.
+* {forward}`TauCeti.LocalTerminal.restrict`: restrictions of local terminal loose arrows.
+* {forward}`TauCeti.exists_localProduct_of_looseProduct`: the formula
+  $`m \land n = (\Delta_a)_! \odot (m \times n) \odot (\Delta_b)^*`.
+* {forward}`TauCeti.hasFiniteProducts_looseHom`: finite products in the hom-categories of an
+  equipment whose loose arrows have finite products.
 
 ## References
 
-* E. Aleiferi, *Cartesian double categories with an emphasis on characterizing spans*,
+* E. Aleiferi, _Cartesian double categories with an emphasis on characterizing spans_,
   PhD thesis, Dalhousie University (2018), [arXiv:1809.06940](https://arxiv.org/abs/1809.06940),
   Propositions 3.4.13 and 4.3.2 and Corollary 4.3.3.
-* M. Lambert, *Double categories of relations*, Theory and Applications of Categories **38**
+* M. Lambert, _Double categories of relations_, Theory and Applications of Categories *38*
   (2022), no. 33, 1249–1283 ([arXiv:2107.07621](https://arxiv.org/abs/2107.07621)), Lemma 2.7.
-* E. Patterson, *Products in double categories, revisited* (2024),
+* E. Patterson, _Products in double categories, revisited_ (2024),
   [arXiv:2401.08990](https://arxiv.org/abs/2401.08990), Example 6.10.
 -/
 
@@ -86,12 +95,16 @@ section Struct
 
 variable {D : Type u} [Category.{v} D] [PseudoDoubleCategoryStruct.{u, v, w, x} D]
 
-/-- A local product of loose arrows `m n : Loose a b`: a loose arrow `loose : Loose a b` with
-globular projections `fst` and `snd` to `m` and `n` such that every pair of cells
-`α : Cell p m f g` and `β : Cell p n f g` with common frames factors uniquely as a cell
-`lift α β : Cell p loose f g` through the projections. -/
+/-- A local product of loose arrows $`m, n : \operatorname{Loose}(a, b)`: a loose arrow
+$`\mathrm{loose} : \operatorname{Loose}(a, b)` with globular projections
+{forward (full := TauCeti.LocalProduct.fst)}`fst` and
+{forward (full := TauCeti.LocalProduct.snd)}`snd` to {lean}`m` and {lean}`n` such that every pair of
+cells $`\alpha : \operatorname{Cell}(p, m, f, g)` and $`\beta : \operatorname{Cell}(p, n, f, g)`
+with common frames factors uniquely as a cell
+$`\operatorname{lift}(\alpha, \beta) : \operatorname{Cell}(p, \mathrm{loose}, f, g)` through the
+projections. -/
 structure LocalProduct {a b : D} (m n : Loose a b) where
-  /-- The local product loose arrow `m ∧ n`. -/
+  /-- The local product loose arrow $`m \land n`. -/
   loose : Loose a b
   /-- The first projection. -/
   fst : Globular loose m
@@ -113,14 +126,16 @@ structure LocalProduct {a b : D} (m n : Loose a b) where
 
 attribute [simp] LocalProduct.lift_fst LocalProduct.lift_snd
 
-/-- A local terminal loose arrow from `a` to `b`: a loose arrow `loose : Loose a b` such that for
-every `p : Loose c d` and all tight arrows `f : c ⟶ a`, `g : d ⟶ b` there is exactly one cell
-`Cell p loose f g`. For `a = b = ⊤_ D` this is a terminal object of the category of loose
-arrows. -/
+/-- A local terminal loose arrow from {lean}`a` to {lean}`b`: a loose arrow
+$`\mathrm{loose} : \operatorname{Loose}(a, b)` such that for every $`p : \operatorname{Loose}(c, d)`
+and all tight arrows $`f : c \longrightarrow a`, $`g : d \longrightarrow b` there is exactly one
+cell $`\operatorname{Cell}(p, \mathrm{loose}, f, g)`. For $`a = b = \top_D` this is a terminal
+object of the category of loose arrows. -/
 structure LocalTerminal (a b : D) where
-  /-- The local terminal loose arrow `⊤_{a,b}`. -/
+  /-- The local terminal loose arrow $`\top_{a,b}`. -/
   loose : Loose a b
-  /-- The unique cell into `loose` with given top and frames. -/
+  /-- The unique cell into {name (full := TauCeti.LocalTerminal.loose)}`loose` with given top and
+  frames. -/
   lift : ∀ {c d : D} (p : Loose c d) (f : c ⟶ a) (g : d ⟶ b), Cell p loose f g
   lift_unique : ∀ {c d : D} {p : Loose c d} {f : c ⟶ a} {g : d ⟶ b} (φ : Cell p loose f g),
     φ = lift p f g
@@ -160,8 +175,8 @@ theorem ext {L₁ L₂ : LocalProduct m n} (hl : L₁.loose = L₂.loose) (hfst 
   funext c d p f g α β
   exact (hu₁ α β _ (hl₂ α β) (hr₂ α β)).symm
 
-/-- The universal property of a local product: cells into `m ∧ n` with frames `f` and `g`
-correspond to pairs of cells into `m` and `n` with the same frames. -/
+/-- The universal property of a local product: cells into $`m \land n` with frames {lean}`f` and
+{lean}`g` correspond to pairs of cells into {lean}`m` and {lean}`n` with the same frames. -/
 def homEquiv (L : LocalProduct m n) {c d : D} (p : Loose c d) (f : c ⟶ a) (g : d ⟶ b) :
     Cell p L.loose f g ≃ Cell p m f g × Cell p n f g where
   toFun φ := (vcomp φ L.fst (Category.comp_id f) (Category.comp_id g),
@@ -210,8 +225,8 @@ def uniqueCell (T : LocalTerminal a b) {c d : D} (p : Loose c d) (f : c ⟶ a) (
   default := T.lift p f g
   uniq := T.lift_unique
 
-/-- A restriction of a local terminal loose arrow along any tight arrows is local terminal.
-Exposed so its loose arrow is definitionally `R.loose`, as for `TauCeti.Restriction.comp`. -/
+/-- A restriction of a local terminal loose arrow along any tight arrows is local terminal. Exposed
+so its loose arrow is definitionally {lean}`R.loose`, as for {name}`TauCeti.Restriction.comp`. -/
 @[expose]
 def restrict {a' b' : D} (T : LocalTerminal a b) {f : a' ⟶ a} {g : b' ⟶ b}
     (R : Restriction f T.loose g) : LocalTerminal a' b' where
@@ -235,8 +250,8 @@ namespace LocalProduct
 
 variable {a b : D} {m n : Loose a b}
 
-/-- Pairing is natural for tight precomposition: precomposing a pairing with a cell `φ` pairs the
-precomposites of the two cells with `φ`. -/
+/-- Pairing is natural for tight precomposition: precomposing a pairing with a cell {lean}`φ` pairs
+the precomposites of the two cells with {lean}`φ`. -/
 theorem vcomp_lift (L : LocalProduct m n) {c d c' d' : D} {p : Loose c d} {q : Loose c' d'}
     {f : c ⟶ a} {g : d ⟶ b} {u : c' ⟶ c} {v : d' ⟶ d} {f' : c' ⟶ a} {g' : d' ⟶ b}
     (φ : Cell q p u v) (α : Cell p m f g) (β : Cell p n f g)
@@ -254,8 +269,8 @@ theorem lift_fst_snd (L : LocalProduct m n) : L.lift L.fst L.snd = cellId L.loos
   (L.lift_unique _ _ (cellId L.loose) (PseudoDoubleCategory.id_vcomp _)
     (PseudoDoubleCategory.id_vcomp _)).symm
 
-/-- A local product is a binary product in the category `LooseHom a b` of loose arrows from `a`
-to `b` and globular cells. -/
+/-- A local product is a binary product in the category {lean}`LooseHom a b` of loose arrows from
+{lean}`a` to {lean}`b` and globular cells. -/
 def isLimit (L : LocalProduct m n) :
     IsLimit (BinaryFan.mk (C := LooseHom a b) (P := L.loose) (X := m) (Y := n) L.fst L.snd) :=
   BinaryFan.IsLimit.mk _ (fun α β => L.lift α β)
@@ -264,11 +279,12 @@ def isLimit (L : LocalProduct m n) :
     (fun α β φ hα hβ => L.lift_unique α β φ ((LooseHom.comp_def _ _).symm.trans hα)
       ((LooseHom.comp_def _ _).symm.trans hβ))
 
-/-- The existence of a local product gives a binary product in `LooseHom a b`. -/
+/-- The existence of a local product gives a binary product in {lean}`LooseHom a b`. -/
 theorem hasBinaryProduct (L : LocalProduct m n) : HasBinaryProduct (C := LooseHom a b) m n :=
   HasLimit.mk ⟨_, L.isLimit⟩
 
-/-- The globular comparison cell `(m ∧ n) ⊙ p ⟶ (m ⊙ p) ∧ (n ⊙ p)` pairing the right whiskerings
+/-- The globular comparison cell
+$`(m \land n) \odot p \longrightarrow (m \odot p) \land (n \odot p)` pairing the right whiskerings
 of the two projections. -/
 def whiskerRightComparison {c : D} (L : LocalProduct m n) (p : Loose b c)
     (L' : LocalProduct (m ⊙ p) (n ⊙ p)) : Globular (L.loose ⊙ p) L'.loose :=
@@ -288,8 +304,9 @@ theorem whiskerRightComparison_snd {c : D} (L : LocalProduct m n) (p : Loose b c
       Globular.whiskerRight L.snd p :=
   L'.lift_snd _ _
 
-/-- The globular comparison cell `p ⊙ (m ∧ n) ⟶ (p ⊙ m) ∧ (p ⊙ n)` pairing the left whiskerings
-of the two projections. -/
+/-- The globular comparison cell
+$`p \odot (m \land n) \longrightarrow (p \odot m) \land (p \odot n)` pairing the left whiskerings of
+the two projections. -/
 def whiskerLeftComparison {c : D} (p : Loose c a) (L : LocalProduct m n)
     (L' : LocalProduct (p ⊙ m) (p ⊙ n)) : Globular (p ⊙ L.loose) L'.loose :=
   L'.lift (Globular.whiskerLeft p L.fst) (Globular.whiskerLeft p L.snd)
@@ -314,8 +331,8 @@ namespace LocalTerminal
 
 variable {a b : D}
 
-/-- A local terminal loose arrow is a terminal object of the category `LooseHom a b` of loose
-arrows from `a` to `b` and globular cells. -/
+/-- A local terminal loose arrow is a terminal object of the category {lean}`LooseHom a b` of loose
+arrows from {lean}`a` to {lean}`b` and globular cells. -/
 def isTerminal (T : LocalTerminal a b) : IsTerminal (C := LooseHom a b) T.loose :=
   IsTerminal.ofUniqueHom (fun p => T.lift p (𝟙 a) (𝟙 b)) (fun _ φ => T.lift_unique φ)
 
@@ -327,10 +344,10 @@ namespace LooseProduct
 
 variable {a b : D} [HasBinaryProduct a a] [HasBinaryProduct b b] {m n : Loose a b}
 
-/-- A restriction `(Δ_a, Δ_b)^* (m × n)` of a product of loose arrows along the diagonals is a
-local product of `m` and `n`, with projections the composites of the cartesian cell with the
-projection cells of `m × n`. Exposed so the local product's loose arrow is definitionally
-`R.loose`, as for `TauCeti.Restriction.comp`. -/
+/-- A restriction $`(\Delta_a, \Delta_b)^* (m \times n)` of a product of loose arrows along the
+diagonals is a local product of {lean}`m` and {lean}`n`, with projections the composites of the
+cartesian cell with the projection cells of $`m \times n`. Exposed so the local product's loose
+arrow is definitionally {lean}`R.loose`, as for {name}`TauCeti.Restriction.comp`. -/
 @[expose]
 noncomputable def localProduct (P : LooseProduct m n) (R : Restriction (diag a) P.loose (diag b)) :
     LocalProduct m n where
@@ -375,18 +392,18 @@ theorem localProduct_lift (P : LooseProduct m n) (R : Restriction (diag a) P.loo
 
 end LooseProduct
 
-/-- A product `m × n` of loose arrows, a companion of the diagonal of `a` and a conjoint of the
-diagonal of `b` give a local product of `m` and `n` whose loose arrow is
-`(Δ_a)_! ⊙ (m × n) ⊙ (Δ_b)^*`. -/
+/-- A product $`m \times n` of loose arrows, a companion of the diagonal of {lean}`a` and a conjoint
+of the diagonal of {lean}`b` give a local product of {lean}`m` and {lean}`n` whose loose arrow is
+$`(\Delta_a)_! \odot (m \times n) \odot (\Delta_b)^*`. -/
 theorem exists_localProduct_of_looseProduct {a b : D} [HasBinaryProduct a a]
     [HasBinaryProduct b b] {m n : Loose a b} (P : LooseProduct m n) (Δa : Companion (diag a))
     (Δb : Conjoint (diag b)) :
     ∃ L : LocalProduct m n, L.loose = (Δa.loose ⊙ P.loose) ⊙ Δb.loose :=
   ⟨P.localProduct (Restriction.ofCompanionConjoint Δa P.loose Δb), rfl⟩
 
-/-- In an equipment whose loose arrows from `a` to `b` have binary products over `a ⨯ a` and
-`b ⨯ b`, and which has a terminal loose arrow over the terminal object, every hom-category
-`LooseHom a b` has finite products. -/
+/-- In an equipment whose loose arrows from {lean}`a` to {lean}`b` have binary products over
+{lean}`a ⨯ a` and {lean}`b ⨯ b`, and which has a terminal loose arrow over the terminal object,
+every hom-category {lean}`LooseHom a b` has finite products. -/
 theorem hasFiniteProducts_looseHom [IsEquipment D] [HasTerminal D] {a b : D}
     [HasBinaryProduct a a] [HasBinaryProduct b b]
     (hP : ∀ m n : Loose a b, Nonempty (LooseProduct m n))

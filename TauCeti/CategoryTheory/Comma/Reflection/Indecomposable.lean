@@ -10,21 +10,23 @@ public import TauCeti.CategoryTheory.Comma.Reflection.Vertex
 import TauCeti.CategoryTheory.Functor.Indecomposable.Retract
 import TauCeti.CategoryTheory.Retract.Basic
 
+set_option doc.verso true
+
 /-!
 # Indecomposability under kernel and cokernel reflection
 
-For an additive functor `F : A ⥤ B` between preadditive categories with binary products,
+For an additive functor $`F` from $`A` to $`B` between preadditive categories with binary products,
 kernel reflection preserves indecomposability at normal epimorphisms, and cokernel
 reflection does so at normal monomorphisms.
-These are statements in the ambient comma categories. Suppose `A` has a zero
-object and the identity of a nonzero `U` factors through every nonzero map in `B`.
-If `B` has kernels and all epimorphisms are normal, the only exception for kernel
-reflection is the sink object with value `U`. The dual statement for cokernel
+These are statements in the ambient comma categories. Suppose $`A` has a zero
+object and the identity of a nonzero $`U` factors through every nonzero map in $`B`.
+If $`B` has kernels and all epimorphisms are normal, the only exception for kernel
+reflection is the sink object with value $`U`. The dual statement for cokernel
 reflection uses cokernels and normality of monomorphisms.
 
 A retract of the reflected object splits an idempotent on the unchanged vertex.
 For kernel reflection, the idempotent descends across the normal epimorphism
-to the other vertex, where it splits because `B` has kernels. This proof works
+to the other vertex, where it splits because $`B` has kernels. This proof works
 even when the reverse reflection functor is unavailable.
 
 ## References
@@ -110,7 +112,7 @@ variable [HasZeroObject A] (U : B) (hU : ¬ IsZero U)
 include hU h
 
 /-- Kernel reflection preserves an indecomposable object unless it is isomorphic to
-`atSink F U`, in which case the reflection is zero. -/
+{lean}`atSink F U`, in which case the reflection is zero. -/
 theorem indecomposable_kernelFunctor_obj_iff [HasKernels B] [IsNormalEpiCategory B]
     {X : Comma F (𝟭 B)} (hX : Indecomposable X) :
     Indecomposable ((kernelFunctor F).obj X) ↔ ¬ Nonempty (X ≅ atSink F U) := by
@@ -124,7 +126,7 @@ theorem indecomposable_kernelFunctor_obj_iff [HasKernels B] [IsNormalEpiCategory
     exact indecomposable_kernelFunctor_obj F X hX
 
 /-- Cokernel reflection preserves an indecomposable object unless it is isomorphic to
-`atSource F U`, in which case the reflection is zero. -/
+{lean}`atSource F U`, in which case the reflection is zero. -/
 theorem indecomposable_cokernelFunctor_obj_iff [HasCokernels B] [IsNormalMonoCategory B]
     {X : Comma (𝟭 B) F} (hX : Indecomposable X) :
     Indecomposable ((cokernelFunctor F).obj X) ↔ ¬ Nonempty (X ≅ atSource F U) := by

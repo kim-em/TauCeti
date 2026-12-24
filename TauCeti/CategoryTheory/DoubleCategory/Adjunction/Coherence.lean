@@ -13,31 +13,35 @@ public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Vertical.Pasting
 public import TauCeti.CategoryTheory.Bicategory.Path.Bracketing
 import TauCeti.CategoryTheory.Iso.HEq
 
+set_option doc.verso true
+
 /-!
 # Bracketing and associator coherence for mates
 
-In an arbitrary bicategory without strictness, the represented mates double isomorphism
-commutes with length-three path reductions and arbitrary rebracketings in `FreeBicategory`.
-The horizontal and vertical generator associators evaluate to the ambient associator
-and the associator of specified adjunctions, respectively.
+In an arbitrary bicategory without strictness, the represented mates double isomorphism commutes
+with length-three path reductions and arbitrary rebracketings in
+{name}`CategoryTheory.FreeBicategory`. The horizontal and vertical generator associators evaluate to
+the ambient associator and the associator of specified adjunctions, respectively.
 
-For three consecutive horizontal generators, comparing the recursive left-associated
-reduction with the right-associated reduction evaluates to the ambient associator;
-applying `Prefunctor.rebracketIso` gives the corresponding boundary-change compatibility
-for any formal bracketing. For three consecutive specified adjunctions, the same comparison
-evaluates to the adjunction associator, whose right-adjoint component reverses the order
-of factors. These formulas identify the coherence squares on both sides of the mates
-double isomorphism.
+For three consecutive horizontal generators, comparing the recursive left-associated reduction with
+the right-associated reduction evaluates to the ambient associator; applying
+{name (full := CategoryTheory.Prefunctor.rebracketIso)}`Prefunctor.rebracketIso` gives the
+corresponding boundary-change compatibility for any formal bracketing. For three consecutive
+specified adjunctions, the same comparison evaluates to the adjunction associator, whose
+right-adjoint component reverses the order of factors. These formulas identify the coherence squares
+on both sides of the mates double isomorphism.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definitions 3.1–3.3, Remark 3.5, and Example 3.10.
-* G. M. Kelly and R. Street, *Review of the elements of 2-categories*, Category Seminar,
-  Lecture Notes in Mathematics **420** (1974), Proposition 2.2.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definitions 3.1–3.3, Remark 3.5, and Example 3.10.
+* G. M. Kelly and R. Street, _Review of the elements of 2-categories_, Category Seminar,
+  Lecture Notes in Mathematics *420* (1974), Proposition 2.2.
 
-Reuse Mathlib's `CategoryTheory.Bicategory.mateEquiv`, `conjugateEquiv`, and `Adj` (by
-Yuma Mizuno and Joël Riou) and `Bicategory/Coherence` (by Yuma Mizuno and Junyan Xu).
+Reuse Mathlib's {name}`CategoryTheory.Bicategory.mateEquiv`,
+{name}`CategoryTheory.Bicategory.conjugateEquiv`, and {name}`CategoryTheory.Bicategory.Adj` (by Yuma
+Mizuno and Joël Riou) and {module}`Mathlib.CategoryTheory.Bicategory.Coherence` (by Yuma Mizuno and
+Junyan Xu).
 -/
 
 public section
@@ -78,7 +82,7 @@ theorem horizontalEvaluation_rightReductionIso {a b c d : B}
   eq_of_heq ((heq_of_eq ((horizontalPathEvaluation B).map_rightReductionIso f g h)).trans
     (Iso.trans_eqToIso_heq _ _))
 
-/-- The horizontal associator square of `leftAdjointDoubleCategory B` evaluates to the
+/-- The horizontal associator square of {lean}`leftAdjointDoubleCategory B` evaluates to the
 ambient associator flanked by the horizontal globular unitors. -/
 theorem cellEquiv_horizontalAssociator_hom {a b c d : B}
     (f : a ⟶ b) (g : b ⟶ c) (h : c ⟶ d) :
@@ -93,9 +97,10 @@ theorem cellEquiv_horizontalAssociator_hom {a b c d : B}
     (congrArg (fun σ ↦ (ρ_ _).hom ≫ σ ≫ (λ_ _).inv)
       (horizontalEvaluation_map_associator_hom f g h))
 
-/-- Changing the top length-three path along `rightReductionIso` acts by the inverse
-ambient associator whiskered on the right by the evaluated left adjoint of the right
-boundary `r`. -/
+/-- Changing the top length-three path along
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.rightReductionIso)}`rightReductionIso`
+acts by the inverse ambient associator whiskered on the right by the evaluated left adjoint of the
+right boundary {lean}`r`. -/
 theorem cellEquiv_changeTop_rightReductionIso {a b c d e g : B}
     {f : a ⟶ b} {k : b ⟶ c} {h : c ⟶ d} {q : Path e g}
     {l : @Path B (adjunctionQuiver B) a e} {r : @Path B (adjunctionQuiver B) d g}
@@ -110,8 +115,9 @@ theorem cellEquiv_changeTop_rightReductionIso {a b c d e g : B}
     (congrArg (fun σ ↦ σ ▷ r.evalAdjunction.l ≫ _)
       (congrArg Iso.inv (horizontalEvaluation_rightReductionIso f k h)))
 
-/-- Changing the bottom length-three path along `rightReductionIso` acts by the forward
-ambient associator whiskered on the left by the evaluated left adjoint. -/
+/-- Changing the bottom length-three path along
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.rightReductionIso)}`rightReductionIso`
+acts by the forward ambient associator whiskered on the left by the evaluated left adjoint. -/
 theorem cellEquiv_changeBottom_rightReductionIso {a b c d e g : B}
     {p : Path a b} {f : e ⟶ c} {k : c ⟶ d} {h : d ⟶ g}
     {l : @Path B (adjunctionQuiver B) a e} {r : @Path B (adjunctionQuiver B) b g}
@@ -126,9 +132,9 @@ theorem cellEquiv_changeBottom_rightReductionIso {a b c d e g : B}
     (congrArg (fun σ ↦ _ ≫ l.evalAdjunction.l ◁ σ)
       (congrArg Iso.hom (horizontalEvaluation_rightReductionIso f k h)))
 
-/-! ### General change of bracketing (`Prefunctor.rebracketIso`) -/
+/-! ### General change of bracketing ({name}`Prefunctor.rebracketIso`) -/
 
-/-- Lift a canonical rebracketing isomorphism between formal composites in `FreeBicategory B`
+/-- Lift a canonical rebracketing isomorphism between formal composites in {lean}`FreeBicategory B`
 to a horizontal globular isomorphism between their evaluated singleton paths. -/
 def rebracketHorizontalIso {a b : FreeBicategory B} {f f' : a ⟶ b}
     (hf : FreeBicategory.normalizeAux Path.nil f = FreeBicategory.normalizeAux Path.nil f') :
@@ -139,7 +145,7 @@ def rebracketHorizontalIso {a b : FreeBicategory B} {f f' : a ⟶ b}
       ((Prefunctor.id B).obj b)).preimageIso
     (Prefunctor.rebracketIso (Prefunctor.id B) hf)
 
-/-- Evaluating a lifted rebracketing isomorphism recovers `Prefunctor.rebracketIso`. -/
+/-- Evaluating a lifted rebracketing isomorphism recovers {name}`Prefunctor.rebracketIso`. -/
 @[simp]
 theorem horizontalEvaluation_rebracketHorizontalIso {a b : FreeBicategory B} {f f' : a ⟶ b}
     (hf : FreeBicategory.normalizeAux Path.nil f = FreeBicategory.normalizeAux Path.nil f') :
@@ -261,8 +267,8 @@ theorem rebracketHorizontalIso_eq_map₂Iso {a b : FreeBicategory B} {f g : a �
   exact (generatorEvaluation_generatorInclusion_map₂ B
     (((FreeBicategory.lift (Prefunctor.id B)).map₂Iso e).hom)).symm
 
-/-- Reassociating three formal composites `(f ≫ g) ≫ h` to `f ≫ (g ≫ h)` gives the singleton
-image of the horizontal generator associator on their evaluated arrows. -/
+/-- Reassociating three formal composites $`(f \gg g) \gg h` to $`f \gg (g \gg h)` gives the
+singleton image of the horizontal generator associator on their evaluated arrows. -/
 @[simp]
 theorem rebracketHorizontalIso_assoc {a b c d : FreeBicategory B}
     (f : a ⟶ b) (g : b ⟶ c) (h : c ⟶ d) :
@@ -318,7 +324,7 @@ theorem rebracketHorizontalIso_comp_id {a b : FreeBicategory B} (f : a ⟶ b) :
   exact eq_of_heq ((generatorInclusion B).map₂_rightUnitor_hom_heq
     (FreeBicategory.liftHom (Prefunctor.id B) f))
 
-/-- Evaluating a change of top path along `rebracketHorizontalIso` precomposes by the inverse
+/-- Evaluating a change of top path along {name}`rebracketHorizontalIso` precomposes by the inverse
 canonical comparison whiskered on the right by the evaluated left adjoint. -/
 theorem cellEquiv_changeTop_rebracketHorizontalIso {a b : FreeBicategory B} {c d : B}
     {f f' : a ⟶ b}
@@ -336,7 +342,7 @@ theorem cellEquiv_changeTop_rebracketHorizontalIso {a b : FreeBicategory B} {c d
     (congrArg (fun σ ↦ σ ▷ r.evalAdjunction.l ≫ _)
       (congrArg Iso.inv (horizontalEvaluation_rebracketHorizontalIso hf)))
 
-/-- Evaluating a change of bottom path along `rebracketHorizontalIso` postcomposes by the
+/-- Evaluating a change of bottom path along {name}`rebracketHorizontalIso` postcomposes by the
 forward canonical comparison whiskered on the left by the evaluated left adjoint. -/
 theorem cellEquiv_changeBottom_rebracketHorizontalIso {a b : B} {c d : FreeBicategory B}
     {p : Path a b} {g g' : c ⟶ d}
@@ -373,8 +379,8 @@ theorem mates_map_horizontalRightReductionIso {a b c d : B}
   simp only [Iso.trans_hom, eqToIso.hom]
   exact eq_of_heq ((eqToHom_comp_heq _ _).trans (comp_eqToHom_heq _ _))
 
-/-- Taking mates sends the length-three horizontal associator cell of `L(B)` to that
-of `R(B)`. -/
+/-- Taking mates sends the length-three horizontal associator cell of $`L(B)` to that
+of $`R(B)`. -/
 theorem mates_map_horizontalAssociator_hom {a b c d : B}
     (f : a ⟶ b) (g : b ⟶ c) (h : c ⟶ d) :
     (matesDoubleIso B).hom.map
@@ -388,7 +394,7 @@ theorem mates_map_horizontalAssociator_hom {a b c d : B}
           ⟨a⟩ ⟨b⟩ ⟨c⟩ ⟨d⟩ f g h).hom).cell := by
   exact eq_of_heq ((representedMatesDoubleIso B).hom.horizontal.map_generator_associator_heq f g h)
 
-/-- The length-three horizontal associator cell in `R(B)` is the ambient associator
+/-- The length-three horizontal associator cell in $`R(B)` is the ambient associator
 flanked by the horizontal globular unitors. -/
 theorem horizontalAssociator_hom_eq {a b c d : B} (f : a ⟶ b) (g : b ⟶ c) (h : c ⟶ d) :
     (((rightAdjointDoubleCategory B).singletonFunctor a d).map
@@ -402,7 +408,9 @@ theorem horizontalAssociator_hom_eq {a b c d : B} (f : a ⟶ b) (g : b ⟶ c) (h
     (congrArg (fun σ ↦ (λ_ _).hom ≫ σ ≫ (ρ_ _).inv)
       (leftAdjointDoubleCategory.horizontalEvaluation_map_associator_hom f g h))
 
-/-- Changing a length-three top path via `rightReductionIso` commutes with taking mates. -/
+/-- Changing a length-three top path via
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.rightReductionIso)}`rightReductionIso`
+commutes with taking mates. -/
 theorem mates_map_changeTop_rightReductionIso {a b c d e g : B}
     {f : a ⟶ b} {k : b ⟶ c} {h : c ⟶ d} {q : Path e g}
     {l : @Path B (adjunctionQuiver B) a e} {r : @Path B (adjunctionQuiver B) d g}
@@ -416,7 +424,9 @@ theorem mates_map_changeTop_rightReductionIso {a b c d e g : B}
     (congrArg (fun σ ↦ l.evalAdjunction.r ◁ σ ≫ _)
       (congrArg Iso.inv (leftAdjointDoubleCategory.horizontalEvaluation_rightReductionIso f k h)))
 
-/-- Changing a length-three bottom path via `rightReductionIso` commutes with taking mates. -/
+/-- Changing a length-three bottom path via
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.rightReductionIso)}`rightReductionIso`
+commutes with taking mates. -/
 theorem mates_map_changeBottom_rightReductionIso {a b c d e g : B}
     {p : Path a b} {f : e ⟶ c} {k : c ⟶ d} {h : d ⟶ g}
     {l : @Path B (adjunctionQuiver B) a e} {r : @Path B (adjunctionQuiver B) b g}
@@ -430,7 +440,7 @@ theorem mates_map_changeBottom_rightReductionIso {a b c d e g : B}
     (congrArg (fun σ ↦ _ ≫ σ ▷ r.evalAdjunction.r)
       (congrArg Iso.hom (leftAdjointDoubleCategory.horizontalEvaluation_rightReductionIso f k h)))
 
-/-- Changing a top path along an arbitrary `Prefunctor.rebracketIso` commutes with taking
+/-- Changing a top path along an arbitrary {name}`Prefunctor.rebracketIso` commutes with taking
 mates. -/
 theorem mates_map_changeTop_rebracketHorizontalIso {a b : FreeBicategory B} {c d : B}
     {f f' : a ⟶ b}
@@ -450,7 +460,7 @@ theorem mates_map_changeTop_rebracketHorizontalIso {a b : FreeBicategory B} {c d
     (congrArg (fun σ ↦ l.evalAdjunction.r ◁ σ ≫ _)
       (congrArg Iso.inv (leftAdjointDoubleCategory.horizontalEvaluation_rebracketHorizontalIso hf)))
 
-/-- Changing a bottom path along an arbitrary `Prefunctor.rebracketIso` commutes with
+/-- Changing a bottom path along an arbitrary {name}`Prefunctor.rebracketIso` commutes with
 taking mates. -/
 theorem mates_map_changeBottom_rebracketHorizontalIso {a b : B} {c d : FreeBicategory B}
     {p : Path a b} {g g' : c ⟶ d}
@@ -494,8 +504,8 @@ theorem mates_map_changeBottom_changeTop_rebracketHorizontalIso
     ((congrArg (· ≫ _) (mates_map_changeTop_rebracketHorizontalIso hf α)).trans
       (Category.assoc _ _ _))
 
-/-- Lift a canonical rebracketing isomorphism between formal composites in `FreeBicategory B`
-to a horizontal globular isomorphism in `rightAdjointDoubleCategory B`. -/
+/-- Lift a canonical rebracketing isomorphism between formal composites in {lean}`FreeBicategory B`
+to a horizontal globular isomorphism in {lean}`rightAdjointDoubleCategory B`. -/
 def rebracketHorizontalIso {a b : FreeBicategory B} {f f' : a ⟶ b}
     (hf : FreeBicategory.normalizeAux Path.nil f = FreeBicategory.normalizeAux Path.nil f') :
     (rightAdjointDoubleCategory B).HorizontalIso
@@ -531,7 +541,7 @@ theorem mates_inv_horizontalGlobularFunctor_mapIso_rebracketHorizontalIso
   mates_inv_horizontalGlobularFunctor_mapIso_hom _
 
 /-- Evaluating a right-adjoint horizontal rebracketing isomorphism recovers
-`Prefunctor.rebracketIso`. -/
+{name}`Prefunctor.rebracketIso`. -/
 @[simp]
 theorem horizontalEvaluation_rebracketHorizontalIso
     {a b : FreeBicategory B} {f f' : a ⟶ b}
@@ -545,7 +555,7 @@ theorem horizontalEvaluation_rebracketHorizontalIso
       (congrArg Iso.hom (leftAdjointDoubleCategory.horizontalEvaluation_rebracketHorizontalIso hf)))
 
 /-- Rebracketing a formal composite to itself gives the identity globular isomorphism in
-`R(B)`. -/
+$`R(B)`. -/
 @[simp]
 theorem rebracketHorizontalIso_refl {a b : FreeBicategory B} (f : a ⟶ b) :
     rebracketHorizontalIso (B := B) (f := f) rfl = Iso.refl _ := by
@@ -564,7 +574,7 @@ theorem rebracketHorizontalIso_symm {a b : FreeBicategory B} {f f' : a ⟶ b}
     (leftAdjointDoubleCategory.rebracketHorizontalIso_symm hf)
   exact h.trans (Functor.mapIso_symm _ _)
 
-/-- Consecutive changes of horizontal bracketing in `R(B)` compose to the canonical
+/-- Consecutive changes of horizontal bracketing in $`R(B)` compose to the canonical
 comparison. -/
 @[simp]
 theorem rebracketHorizontalIso_trans {a b : FreeBicategory B} {f f' f'' : a ⟶ b}
@@ -577,7 +587,7 @@ theorem rebracketHorizontalIso_trans {a b : FreeBicategory B} {f f' f'' : a ⟶ 
     (leftAdjointDoubleCategory.rebracketHorizontalIso_trans hf hf')
   exact (Functor.mapIso_trans _ _ _).symm.trans h
 
-/-- Rebracketing adjacent formal composites in `R(B)` is the horizontal paste of their
+/-- Rebracketing adjacent formal composites in $`R(B)` is the horizontal paste of their
 comparisons, conjugated by the binary horizontal representation isomorphisms. -/
 theorem rebracketHorizontalIso_comp {a b c : FreeBicategory B}
     {f f' : a ⟶ b} {g g' : b ⟶ c}
@@ -676,7 +686,7 @@ theorem rebracketHorizontalIso_comp_id {a b : FreeBicategory B} (f : a ⟶ b) :
   exact eq_of_heq ((generatorInclusion B).map₂_rightUnitor_hom_heq
     (FreeBicategory.liftHom (Prefunctor.id B) f))
 
-/-- Changing the top path of a right-adjoint square along `rebracketHorizontalIso` precomposes
+/-- Changing the top path of a right-adjoint square along {name}`rebracketHorizontalIso` precomposes
 by the inverse canonical comparison whiskered on the left by the evaluated right adjoint. -/
 theorem changeTop_rebracketHorizontalIso {a b : FreeBicategory B} {c d : B}
     {f f' : a ⟶ b}
@@ -692,7 +702,7 @@ theorem changeTop_rebracketHorizontalIso {a b : FreeBicategory B} {c d : B}
     (congrArg (fun σ ↦ l.evalAdjunction.r ◁ σ ≫ β)
       (congrArg Iso.inv (horizontalEvaluation_rebracketHorizontalIso hf)))
 
-/-- Changing the bottom path of a right-adjoint square along `rebracketHorizontalIso`
+/-- Changing the bottom path of a right-adjoint square along {name}`rebracketHorizontalIso`
 postcomposes by the forward canonical comparison whiskered on the right by the evaluated
 right adjoint. -/
 theorem changeBottom_rebracketHorizontalIso {a b : B} {c d : FreeBicategory B}
@@ -709,7 +719,7 @@ theorem changeBottom_rebracketHorizontalIso {a b : B} {c d : FreeBicategory B}
       (congrArg Iso.hom (horizontalEvaluation_rebracketHorizontalIso hg)))
 
 /-- Taking the inverse mate after changing the top path of a right-adjoint square along
-`rebracketHorizontalIso` precomposes by the inverse canonical comparison. -/
+{name}`rebracketHorizontalIso` precomposes by the inverse canonical comparison. -/
 theorem cellEquiv_mates_inv_map_changeTop_rebracketHorizontalIso
     {a b : FreeBicategory B} {c d : B} {f f' : a ⟶ b}
     (hf : FreeBicategory.normalizeAux Path.nil f = FreeBicategory.normalizeAux Path.nil f')
@@ -731,7 +741,7 @@ theorem cellEquiv_mates_inv_map_changeTop_rebracketHorizontalIso
       (congrArg Iso.inv (horizontalEvaluation_rebracketHorizontalIso hf)))
 
 /-- Taking the inverse mate after changing the bottom path of a right-adjoint square along
-`rebracketHorizontalIso` postcomposes by the forward canonical comparison. -/
+{name}`rebracketHorizontalIso` postcomposes by the forward canonical comparison. -/
 theorem cellEquiv_mates_inv_map_changeBottom_rebracketHorizontalIso
     {a b : B} {c d : FreeBicategory B} {p : Path a b} {g g' : c ⟶ d}
     (hg : FreeBicategory.normalizeAux Path.nil g = FreeBicategory.normalizeAux Path.nil g')
@@ -821,7 +831,7 @@ theorem verticalEvaluation_rightReductionIso {a b c d : B}
   exact (congrArg Quiver.Hom.unop (verticalEvaluation_map_associator_hom F₁ F₂ F₃)).trans
     (Co.unop_associator_hom _ _ _)
 
-/-- The reversed left component of the vertical associator cell of `L(B)` on three
+/-- The reversed left component of the vertical associator cell of $`L(B)` on three
 specified adjunctions is the inverse ambient associator on their left adjoints. -/
 theorem verticalCellEquiv_verticalAssociator_hom {a b c d : B}
     (F₁ : Adj.Hom a b) (F₂ : Adj.Hom b c) (F₃ : Adj.Hom c d) :
@@ -865,8 +875,8 @@ theorem mates_map_verticalRightReductionIso {a b c d : B}
   simp only [Iso.trans_hom, eqToIso.hom]
   exact eq_of_heq ((eqToHom_comp_heq _ _).trans (comp_eqToHom_heq _ _))
 
-/-- Taking mates sends the length-three vertical associator cell of `L(B)` to that
-of `R(B)`. -/
+/-- Taking mates sends the length-three vertical associator cell of $`L(B)` to that
+of $`R(B)`. -/
 theorem mates_map_verticalAssociator_hom {a b c d : B}
     (F₁ : Adj.Hom a b) (F₂ : Adj.Hom b c) (F₃ : Adj.Hom c d) :
     (matesDoubleIso B).hom.map
@@ -880,7 +890,7 @@ theorem mates_map_verticalAssociator_hom {a b c d : B}
           ⟨a⟩ ⟨b⟩ ⟨c⟩ ⟨d⟩ F₁ F₂ F₃).hom).cell := by
   exact eq_of_heq ((representedMatesDoubleIso B).hom.vertical.map_generator_associator_heq F₁ F₂ F₃)
 
-/-- The length-three vertical associator cell in `R(B)` evaluates to the inverse ambient
+/-- The length-three vertical associator cell in $`R(B)` evaluates to the inverse ambient
 associator of the reversed right adjoints, flanked by the vertical globular unitors. -/
 theorem verticalAssociator_hom_eq {a b c d : B}
     (F₁ : Adj.Hom a b) (F₂ : Adj.Hom b c) (F₃ : Adj.Hom c d) :
@@ -906,8 +916,8 @@ theorem verticalAssociator_hom_eq {a b c d : B}
     exact (congrArg Adj.Hom₂.τr h1).trans (Adj.associator_inv_τr F₁ F₂ F₃)
   exact hc.trans (congrArg (fun σ ↦ (ρ_ _).hom ≫ σ ≫ (λ_ _).inv) hτ)
 
-/-- Changing a length-three left adjunction path via `verticalRepresentation.rightReductionIso`
-commutes with taking mates, acting by the right-adjoint associator. -/
+/-- Changing a length-three left adjunction path via the right reduction isomorphism of the vertical
+representation commutes with taking mates, acting by the right-adjoint associator. -/
 theorem mates_map_changeLeft_verticalRightReductionIso {a b c k e g : B}
     {p : Path a b} {q : Path e g}
     (F₁ : Adj.Hom a c) (F₂ : Adj.Hom c k) (F₃ : Adj.Hom k e)
@@ -932,8 +942,9 @@ theorem mates_map_changeLeft_verticalRightReductionIso {a b c k e g : B}
   -- The chosen vertical representative is the full composite adjunction.
   exact (mates_map_changeLeft _ _).trans (congrArg (fun σ ↦ σ ▷ p.eval ≫ _) hinv)
 
-/-- Changing a length-three right adjunction path via `verticalRepresentation.rightReductionIso`
-commutes with taking mates, acting by the inverse right-adjoint associator. -/
+/-- Changing a length-three right adjunction path via the right reduction isomorphism of the
+vertical representation commutes with taking mates, acting by the inverse right-adjoint associator.
+-/
 theorem mates_map_changeRight_verticalRightReductionIso {a b c k e g : B}
     {p : Path a b} {q : Path e g}
     {l : @Path B (adjunctionQuiver B) a e}

@@ -10,48 +10,55 @@ public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Cat
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
 public import TauCeti.CategoryTheory.Monoidal.Action.Pseudofunctor.Basic
 public import Mathlib.CategoryTheory.Bicategory.Modification.Pseudo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant groupoid lifts of trivial actions
 
-A coherent equivariant lift (`TauCeti.EquivariantGroupoidLift`) of a family of categorical
-actions of a monoid `H` along a category `Γ` contains in particular a coherent transport along
-`Γ`: its transport functors form a pseudofunctor `LocallyDiscrete Γ ⥤ᵖ Cat`
-(`TauCeti.EquivariantGroupoidLift.transportPseudofunctor`). This file goes the other way when
-`H` acts trivially. A pseudofunctor `F : LocallyDiscrete Γ ⥤ᵖ Cat` gives a lift
-`F.toEquivariantGroupoidLift H` of the trivial actions (`TauCeti.trivialAction`) of `H` on the
-categories `F p`: its joint pseudofunctor is the composite of `F` with the projection
-`Γ × SingleObj H ⥤ Γ`, and its fiber comparisons have identity components. Its transport
-pseudofunctor recovers `F`: there are strong transformations in both directions between them with
-identity components, whose naturality isomorphisms identify the transport functor along `g` with
-`F g`, and both composites are isomorphic to identities by invertible modifications with unitor
-components. So the transport pseudofunctor and `F` are equivalent in the bicategory of
-pseudofunctors.
+A coherent equivariant lift ({name}`TauCeti.EquivariantGroupoidLift`) of a family of categorical
+actions of a monoid $`H` along a category $`\Gamma` contains in particular a coherent transport
+along $`\Gamma`: its transport functors form a pseudofunctor from
+$`\operatorname{LocallyDiscrete}(\Gamma)` to $`\operatorname{Cat}`
+({name}`TauCeti.EquivariantGroupoidLift.transportPseudofunctor`). This file goes the other way when
+$`H` acts trivially. A pseudofunctor $`F` from $`\operatorname{LocallyDiscrete}(\Gamma)` to
+$`\operatorname{Cat}` gives a lift
+({forward}`CategoryTheory.Pseudofunctor.toEquivariantGroupoidLift` of $`F` and $`H`) of the trivial
+actions ({name}`TauCeti.trivialAction`) of $`H` on the categories $`F(p)`: its joint pseudofunctor
+is the composite of $`F` with the projection
+$`\Gamma \times \operatorname{SingleObj}(H) \to \Gamma`, and its fiber comparisons have identity
+components. Its transport pseudofunctor recovers $`F`: there are
+strong transformations in both directions between them with identity components, whose naturality
+isomorphisms identify the transport functor along $`g` with $`F(g)`, and both composites are
+isomorphic to identities by invertible modifications with unitor components. So the transport
+pseudofunctor and $`F` are equivalent in the bicategory of pseudofunctors.
 
-For the trivial monoid this compares coherent transport along `Γ` without a symmetry group with
-equivariant lifts: every pseudofunctor on `Γ` is, up to these strong transformations, the
+For the trivial monoid this compares coherent transport along $`\Gamma` without a symmetry group
+with equivariant lifts: every pseudofunctor on $`\Gamma` is, up to these strong transformations, the
 transport pseudofunctor of a lift of the trivial actions on its values. The coherence of the
-transport data of such a lift is then exactly that of `F`; for identity transport functors and
-central composition isomorphisms it is the `2`-cocycle condition of
-`TauCeti.centralUnitIso_associativity_iff`. For an arbitrary monoid `H`,
-`F.toEquivariantGroupoidLift H` is the lift of a family of categories with trivial `H`-symmetry.
+transport data of such a lift is then exactly that of $`F`; for identity transport functors and
+central composition isomorphisms it is the $`2`-cocycle condition of
+{name (scope := "TauCeti.CategoryTheory.Bicategory.Functor.CentralCocycle")}`TauCeti.centralUnitIso_associativity_iff`.
+For an arbitrary monoid $`H`, {forward}`CategoryTheory.Pseudofunctor.toEquivariantGroupoidLift` of
+$`F` and $`H` is the lift of a family of categories with trivial $`H`-symmetry.
 
 ## Main declarations
 
-* `CategoryTheory.Pseudofunctor.restrictFiberFst`: the comparison, with identity components and
-  naturality isomorphisms given by the unit comparison of `F`, between the restriction of the
-  composite of `F` with the projection to the fiber `{p} × SingleObj H` and the trivial action
-  on `F p`;
-* `CategoryTheory.Pseudofunctor.toEquivariantGroupoidLift`: the lift of the trivial actions
-  attached to a pseudofunctor on `Γ`;
-* `CategoryTheory.Pseudofunctor.toEquivariantGroupoidLiftTransportIso`: the isomorphism between
-  its transport functor along `g` and `F g`;
-* `CategoryTheory.Pseudofunctor.toEquivariantGroupoidLiftTransportHom`,
-  `CategoryTheory.Pseudofunctor.toEquivariantGroupoidLiftTransportInv`: the strong
-  transformations, with identity components, between its transport pseudofunctor and `F`;
-* `CategoryTheory.Pseudofunctor.toEquivariantGroupoidLiftTransportHomInvIso`,
-  `CategoryTheory.Pseudofunctor.toEquivariantGroupoidLiftTransportInvHomIso`: their composites
-  are isomorphic to identities.
+* {forward}`CategoryTheory.Pseudofunctor.restrictFiberFst`: the comparison, with identity components
+  and naturality isomorphisms given by the unit comparison of $`F`, between the restriction of the
+  composite of $`F` with the projection to the fiber $`\{p\} \times \operatorname{SingleObj}(H)` and
+  the trivial action on $`F(p)`;
+* {forward}`CategoryTheory.Pseudofunctor.toEquivariantGroupoidLift`: the lift of the trivial actions
+  attached to a pseudofunctor on $`\Gamma`;
+* {forward}`CategoryTheory.Pseudofunctor.toEquivariantGroupoidLiftTransportIso`: the isomorphism
+  between its transport functor along $`g` and $`F(g)`;
+* {forward}`CategoryTheory.Pseudofunctor.toEquivariantGroupoidLiftTransportHom`,
+  {forward}`CategoryTheory.Pseudofunctor.toEquivariantGroupoidLiftTransportInv`: the strong
+  transformations, with identity components, between its transport pseudofunctor and $`F`;
+* {forward}`CategoryTheory.Pseudofunctor.toEquivariantGroupoidLiftTransportHomInvIso`,
+  {forward}`CategoryTheory.Pseudofunctor.toEquivariantGroupoidLiftTransportInvHomIso`: their
+  composites are isomorphic to identities.
 
 ## References
 
@@ -59,7 +66,7 @@ central composition isomorphisms it is the `2`-cocycle condition of
   [Langlands Correspondence for Loop Groups](https://math.berkeley.edu/~frenkel/loop.pdf),
   Cambridge Studies in Advanced Mathematics 103 (2007), §1.3: families of local categories over
   a groupoid of parameters, and the role of coherence of their transport functors.
-* Niles Johnson and Donald Yau, *2-Dimensional Categories*, Oxford University Press (2021),
+* Niles Johnson and Donald Yau, _2-Dimensional Categories_, Oxford University Press (2021),
   [arXiv:2002.06055](https://arxiv.org/abs/2002.06055), Chapter 4: pseudofunctors and strong
   transformations.
 -/
@@ -77,10 +84,11 @@ variable {Γ : Type u₁} [Category.{v₁} Γ] (F : LocallyDiscrete Γ ⥤ᵖ Ca
 
 /-! ### The lift of the trivial actions -/
 
-/-- The comparison of the restriction to the fiber `{p} × SingleObj H` of the composite of `F`
-with the projection `Γ × SingleObj H ⥤ Γ` with the trivial action of `H` on `F p`. The
-restriction sends every `a : H` to `F (𝟙 p)`; the component is the identity of `F p`, and the
-naturality isomorphism at `a` is the unit comparison `F (𝟙 p) ≅ 𝟙` of `F`. -/
+/-- The comparison of the restriction to the fiber $`\{p\} \times \operatorname{SingleObj}(H)` of
+the composite of {lean}`F` with the projection {lean}`Γ × SingleObj H ⥤ Γ` with the trivial action
+of {lean}`H` on $`F(p)`. The restriction sends every $`a : H` to $`F(\mathbb{1}_p)`; the component
+is the identity of $`F(p)`, and the naturality isomorphism at $`a` is the unit comparison
+$`F (𝟙 p) \cong 𝟙` of {lean}`F`. -/
 -- The body is exposed so that the fiber comparisons of `F.toEquivariantGroupoidLift H` are
 -- definitionally identity functors, as the transport formulas below require.
 @[expose] noncomputable def restrictFiberFst (p : Γ) :
@@ -129,7 +137,7 @@ lemma restrictFiberFst_app (p : Γ) (a : LocallyDiscrete (SingleObj H)) :
     (F.restrictFiberFst H p).app a = 𝟙 _ :=
   rfl
 
-/-- The naturality isomorphisms of `restrictFiberFst` are the unit comparison of `F`. -/
+/-- The naturality isomorphisms of {name}`restrictFiberFst` are the unit comparison of {lean}`F`. -/
 @[simp]
 lemma restrictFiberFst_naturality_hom_app (p : Γ) {a b : LocallyDiscrete (SingleObj H)}
     (f : a ⟶ b) (X : F.obj ⟨p⟩) :
@@ -144,10 +152,11 @@ lemma restrictFiberFst_naturality_inv_app (p : Γ) {a b : LocallyDiscrete (Singl
       (F.mapId ⟨p⟩).inv.toNatTrans.app X :=
   Cat.rightUnitor_trans_leftUnitor_symm_inv_app _ _
 
-/-- The lift of the trivial actions of `H` on the categories `F p` attached to a pseudofunctor
-`F : LocallyDiscrete Γ ⥤ᵖ Cat`. Its joint pseudofunctor is the composite of `F` with the
-projection `Γ × SingleObj H ⥤ Γ`, and its fiber comparison at `p` is `F.restrictFiberFst H p`,
-whose component is the identity of `F p`. -/
+/-- The lift of the trivial actions of {lean}`H` on the categories $`F(p)` attached to a
+pseudofunctor {lean}`F : LocallyDiscrete Γ ⥤ᵖ Cat`. Its joint pseudofunctor is the composite of
+{lean}`F` with the projection {lean}`Γ × SingleObj H ⥤ Γ`, and its fiber comparison at $`p` is
+{name}`CategoryTheory.Pseudofunctor.restrictFiberFst` applied to $`F`, $`H` and $`p`, whose
+component is the identity of $`F(p)`. -/
 -- The body is exposed so that the joint fibers and joint functors of the lift are definitionally
 -- the categories `F p` and the functors `F g`, as the formulas below state.
 @[expose] noncomputable def toEquivariantGroupoidLift :
@@ -165,20 +174,20 @@ lemma toEquivariantGroupoidLift_comparison (p : Γ) :
     (F.toEquivariantGroupoidLift H).comparison p = F.restrictFiberFst H p :=
   rfl
 
-/-- The fiber comparisons of `F.toEquivariantGroupoidLift H` are identity functors. -/
+/-- The fiber comparisons of {lean}`F.toEquivariantGroupoidLift H` are identity functors. -/
 @[simp]
 lemma toEquivariantGroupoidLift_fiberEquivalence_functor (p : Γ) :
     ((F.toEquivariantGroupoidLift H).fiberEquivalence p).functor = 𝟭 (F.obj ⟨p⟩) :=
   rfl
 
-/-- The joint functor of `F.toEquivariantGroupoidLift H` along `g` is `F g`. -/
+/-- The joint functor of {lean}`F.toEquivariantGroupoidLift H` along {lean}`g` is $`F(g)`. -/
 @[simp]
 lemma toEquivariantGroupoidLift_jointMap {p q : Γ} (g : p ⟶ q) :
     (F.toEquivariantGroupoidLift H).jointMap g = (F.map ⟨g⟩).toFunctor :=
   rfl
 
-/-- The unit comparison of the joint pseudofunctor of `F.toEquivariantGroupoidLift H` is that
-of `F`. -/
+/-- The unit comparison of the joint pseudofunctor of {lean}`F.toEquivariantGroupoidLift H` is that
+of {lean}`F`. -/
 lemma toEquivariantGroupoidLift_jointMapId_hom_app (p : Γ)
     (Y : (F.toEquivariantGroupoidLift H).jointFiber p) :
     ((F.toEquivariantGroupoidLift H).jointMapId p).hom.app Y =
@@ -190,8 +199,8 @@ lemma toEquivariantGroupoidLift_jointMapId_hom_app (p : Γ)
     simp [Subsingleton.elim η₁ (𝟙 _), Subsingleton.elim η₂ (𝟙 _)]
   exact key _ _ _
 
-/-- The composition comparison of the joint pseudofunctor of `F.toEquivariantGroupoidLift H` is
-that of `F`. -/
+/-- The composition comparison of the joint pseudofunctor of {lean}`F.toEquivariantGroupoidLift H`
+is that of {lean}`F`. -/
 lemma toEquivariantGroupoidLift_jointMapComp_hom_app {p q r : Γ} (g : p ⟶ q) (h : q ⟶ r)
     (Y : (F.toEquivariantGroupoidLift H).jointFiber p) :
     ((F.toEquivariantGroupoidLift H).jointMapComp g h (g ≫ h) rfl).hom.app Y =
@@ -206,8 +215,8 @@ lemma toEquivariantGroupoidLift_jointMapComp_hom_app {p q r : Γ} (g : p ⟶ q) 
 
 /-! ### Transport recovers the pseudofunctor -/
 
-/-- The transport functor of `F.toEquivariantGroupoidLift H` along `g` is isomorphic to `F g`,
-by the counit of the fiber comparison at the source. -/
+/-- The transport functor of {lean}`F.toEquivariantGroupoidLift H` along {lean}`g` is isomorphic to
+$`F(g)`, by the counit of the fiber comparison at the source. -/
 noncomputable def toEquivariantGroupoidLiftTransportIso {p q : Γ} (g : p ⟶ q) :
     (F.toEquivariantGroupoidLift H).transport g ≅ (F.map ⟨g⟩).toFunctor :=
   Functor.isoWhiskerRight ((Functor.rightUnitor _).symm ≪≫
@@ -231,8 +240,8 @@ lemma toEquivariantGroupoidLiftTransportIso_inv_app {p q : Γ} (g : p ⟶ q)
   -- The component is `F g` applied to `ε⁻¹_X ≫ 𝟙 _`, coming from the right unitor.
   congrArg (F.map ⟨g⟩).toFunctor.map (Category.comp_id _)
 
-/-- Under `toEquivariantGroupoidLiftTransportIso`, the unit isomorphism of transport of
-`F.toEquivariantGroupoidLift H` is the unit comparison of `F`. -/
+/-- Under {name}`toEquivariantGroupoidLiftTransportIso`, the unit isomorphism of transport of
+{lean}`F.toEquivariantGroupoidLift H` is the unit comparison of {lean}`F`. -/
 lemma toEquivariantGroupoidLift_transportId_hom_app (p : Γ)
     (X : fiber (fun p : Γ ↦ trivialAction H (F.obj ⟨p⟩)) p) :
     ((F.toEquivariantGroupoidLift H).transportId p).hom.app X =
@@ -242,8 +251,8 @@ lemma toEquivariantGroupoidLift_transportId_hom_app (p : Γ)
     toEquivariantGroupoidLiftTransportIso_hom_app]
   exact ((F.mapId ⟨p⟩).hom.toNatTrans.naturality _).symm
 
-/-- Under `toEquivariantGroupoidLiftTransportIso`, the composition isomorphisms of transport of
-`F.toEquivariantGroupoidLift H` are the composition comparisons of `F`. -/
+/-- Under {name}`toEquivariantGroupoidLiftTransportIso`, the composition isomorphisms of transport
+of {lean}`F.toEquivariantGroupoidLift H` are the composition comparisons of {lean}`F`. -/
 lemma toEquivariantGroupoidLiftTransportIso_hom_app_comp_mapComp {p q r : Γ} (g : p ⟶ q)
     (h : q ⟶ r) (X : fiber (fun p : Γ ↦ trivialAction H (F.obj ⟨p⟩)) p) :
     (F.toEquivariantGroupoidLiftTransportIso H (g ≫ h)).hom.app X ≫
@@ -276,7 +285,7 @@ lemma toEquivariantGroupoidLiftTransportIso_hom_app_comp_mapComp {p q r : Γ} (g
     -- functors `F g`, definitionally.
     _ = _ := rfl
 
-/-- The inverse form of `toEquivariantGroupoidLiftTransportIso_hom_app_comp_mapComp`. -/
+/-- The inverse form of {name}`toEquivariantGroupoidLiftTransportIso_hom_app_comp_mapComp`. -/
 lemma toEquivariantGroupoidLiftTransportIso_inv_app_comp_transportComp_inv_app {p q r : Γ}
     (g : p ⟶ q) (h : q ⟶ r) (X : fiber (fun p : Γ ↦ trivialAction H (F.obj ⟨p⟩)) p) :
     (F.toEquivariantGroupoidLiftTransportIso H (g ≫ h)).inv.app X ≫
@@ -295,9 +304,9 @@ lemma toEquivariantGroupoidLiftTransportIso_inv_app_comp_transportComp_inv_app {
     Iso.hom_inv_id_app_assoc, ← Functor.map_comp, Iso.hom_inv_id_app, Functor.map_id]
   exact (Category.comp_id _).symm
 
-/-- The transport pseudofunctor of `F.toEquivariantGroupoidLift H` maps to `F` by a strong
-transformation whose components are identities and whose naturality isomorphism at `g` is
-`toEquivariantGroupoidLiftTransportIso`. -/
+/-- The transport pseudofunctor of {lean}`F.toEquivariantGroupoidLift H` maps to {lean}`F` by a
+strong transformation whose components are identities and whose naturality isomorphism at $`g` is
+{name}`toEquivariantGroupoidLiftTransportIso`. -/
 -- The body is exposed so that the naturality isomorphisms can be stated in terms of the
 -- identity components, as in `toEquivariantGroupoidLiftTransportHom_naturality_hom_app`.
 @[expose] noncomputable def toEquivariantGroupoidLiftTransportHom :
@@ -335,9 +344,9 @@ lemma toEquivariantGroupoidLiftTransportHom_naturality_inv_app {b b' : LocallyDi
       (F.toEquivariantGroupoidLiftTransportIso H g.as).inv.app X :=
   Cat.rightUnitor_trans_leftUnitor_symm_inv_app _ _
 
-/-- `F` maps to the transport pseudofunctor of `F.toEquivariantGroupoidLift H` by a strong
-transformation whose components are identities and whose naturality isomorphism at `g` is the
-inverse of `toEquivariantGroupoidLiftTransportIso`. -/
+/-- {lean}`F` maps to the transport pseudofunctor of {lean}`F.toEquivariantGroupoidLift H` by a
+strong transformation whose components are identities and whose naturality isomorphism at $`g` is
+the inverse of {name}`toEquivariantGroupoidLiftTransportIso`. -/
 -- The body is exposed so that the naturality isomorphisms can be stated in terms of the
 -- identity components, as in `toEquivariantGroupoidLiftTransportInv_naturality_hom_app`.
 @[expose] noncomputable def toEquivariantGroupoidLiftTransportInv :
@@ -380,8 +389,8 @@ section Inverse
 
 open StrongTrans
 
-/-- The composite of `toEquivariantGroupoidLiftTransportHom` with
-`toEquivariantGroupoidLiftTransportInv` is the identity of the transport pseudofunctor, by the
+/-- The composite of {name}`toEquivariantGroupoidLiftTransportHom` with
+{name}`toEquivariantGroupoidLiftTransportInv` is the identity of the transport pseudofunctor, by the
 invertible modification whose components are left unitors. -/
 noncomputable def toEquivariantGroupoidLiftTransportHomInvIso :
     F.toEquivariantGroupoidLiftTransportHom H ≫ F.toEquivariantGroupoidLiftTransportInv H ≅
@@ -403,9 +412,9 @@ lemma toEquivariantGroupoidLiftTransportHomInvIso_inv_as_app (b : LocallyDiscret
       (λ_ (𝟙 ((F.toEquivariantGroupoidLift H).transportPseudofunctor.obj b))).inv :=
   (rfl)
 
-/-- The composite of `toEquivariantGroupoidLiftTransportInv` with
-`toEquivariantGroupoidLiftTransportHom` is the identity of `F`, by the invertible modification
-whose components are left unitors. -/
+/-- The composite of {name}`toEquivariantGroupoidLiftTransportInv` with
+{name}`toEquivariantGroupoidLiftTransportHom` is the identity of {lean}`F`, by the invertible
+modification whose components are left unitors. -/
 noncomputable def toEquivariantGroupoidLiftTransportInvHomIso :
     F.toEquivariantGroupoidLiftTransportInv H ≫ F.toEquivariantGroupoidLiftTransportHom H ≅ 𝟙 F :=
   isoMk (fun _ ↦ λ_ _) fun f ↦ by

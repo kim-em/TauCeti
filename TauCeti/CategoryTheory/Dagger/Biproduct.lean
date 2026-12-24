@@ -7,33 +7,38 @@ module
 
 public import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
 public import TauCeti.CategoryTheory.Dagger.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal sums in dagger categories
 
-A bicone `c` of a family `F` of objects of a dagger category is *orthogonal* when each inclusion
-`c.ι j` is the dagger of the corresponding projection `c.π j`. Its inclusions are then
-isometries with mutually orthogonal ranges. An orthogonal limit bicone is an *orthogonal sum*
-(also called a *dagger biproduct*) of `F`: unlike a native biproduct, it is determined up to a
-unitary isomorphism, not merely up to an isomorphism.
+A bicone $`c` of a family $`F` of objects of a dagger category is _orthogonal_ when each inclusion
+{name}`CategoryTheory.Limits.Bicone.ι` of $`c` at $`j` is the dagger of the corresponding projection
+{name}`CategoryTheory.Limits.Bicone.π` of $`c` at $`j`. Its inclusions are then isometries with
+mutually orthogonal ranges. An orthogonal limit bicone is an _orthogonal sum_ (also called a _dagger
+biproduct_) of $`F`: unlike a native biproduct, it is determined up to a unitary isomorphism, not
+merely up to an isomorphism.
 
 ## Main declarations
 
-* `CategoryTheory.Limits.Bicone.IsOrthogonal`: the inclusions of a bicone are the daggers of its
-  projections.
-* `CategoryTheory.Limits.Bicone.IsOrthogonal.map`: dagger functors preserve orthogonal bicones.
-* `CategoryTheory.Limits.Bicone.IsOrthogonal.isUnitary_conePointUniqueUpToIso_hom`: the
+* {forward}`CategoryTheory.Limits.Bicone.IsOrthogonal`: the inclusions of a bicone are the daggers
+  of its projections.
+* {forward}`CategoryTheory.Limits.Bicone.IsOrthogonal.map`: dagger functors preserve orthogonal
+  bicones.
+* {forward}`CategoryTheory.Limits.Bicone.IsOrthogonal.isUnitary_conePointUniqueUpToIso_hom`: the
   comparison isomorphism between the points of two orthogonal limit bicones of the same family is
   unitary.
-* `TauCeti.HasOrthogonalBiproduct`: a family has an orthogonal sum, with a chosen orthogonal limit
-  bicone `TauCeti.HasOrthogonalBiproduct.limitBicone`.
-* `TauCeti.HasFiniteOrthogonalBiproducts`: every finite family has an orthogonal sum.
+* {forward}`TauCeti.HasOrthogonalBiproduct`: a family has an orthogonal sum, with a chosen
+  orthogonal limit bicone {forward}`TauCeti.HasOrthogonalBiproduct.limitBicone`.
+* {forward}`TauCeti.HasFiniteOrthogonalBiproducts`: every finite family has an orthogonal sum.
 
 ## References
 
-* P. Selinger, *Dagger compact closed categories and completely positive maps*, Electron. Notes
+* P. Selinger, _Dagger compact closed categories and completely positive maps_, Electron. Notes
   Theor. Comput. Sci. 170 (2007), 139–163.
-* C. Heunen, J. Vicary, *Categories for Quantum Theory*, Oxford University Press, 2019.
+* C. Heunen, J. Vicary, _Categories for Quantum Theory_, Oxford University Press, 2019.
 -/
 
 public section
@@ -47,7 +52,7 @@ namespace CategoryTheory.Limits.Bicone
 variable {C : Type u₁} [Category.{v₁} C] [HasZeroMorphisms C] [DaggerCategory C]
 variable {J : Type w} {F : J → C}
 
-/-- A bicone in a dagger category is *orthogonal* when each inclusion is the dagger of the
+/-- A bicone in a dagger category is _orthogonal_ when each inclusion is the dagger of the
 corresponding projection. -/
 def IsOrthogonal (c : Bicone F) : Prop :=
   ∀ j, dagger (c.π j) = c.ι j
@@ -105,7 +110,7 @@ namespace TauCeti
 variable {C : Type u₁} [Category.{v₁} C] [HasZeroMorphisms C] [DaggerCategory C]
 variable {J : Type w}
 
-/-- A family of objects of a dagger category *has an orthogonal sum* when it has a limit bicone
+/-- A family of objects of a dagger category _has an orthogonal sum_ when it has a limit bicone
 whose inclusions are the daggers of its projections. -/
 class HasOrthogonalBiproduct (F : J → C) : Prop where
   /-- Some limit bicone of the family is orthogonal. -/
@@ -137,10 +142,10 @@ theorem comp_equiv {K : Type*} (F : K → C) [HasOrthogonalBiproduct F] (e : J �
 end HasOrthogonalBiproduct
 
 variable (C) in
-/-- A dagger category *has finite orthogonal sums* when every finite family of its objects has an
+/-- A dagger category _has finite orthogonal sums_ when every finite family of its objects has an
 orthogonal sum. -/
 class HasFiniteOrthogonalBiproducts : Prop where
-  /-- Every family indexed by `Fin n` has an orthogonal sum. -/
+  /-- Every family indexed by {lean}`Fin n` has an orthogonal sum. -/
   out : ∀ (n : ℕ) (F : Fin n → C), HasOrthogonalBiproduct F
 
 /-- In a dagger category with finite orthogonal sums, every finite family has an orthogonal

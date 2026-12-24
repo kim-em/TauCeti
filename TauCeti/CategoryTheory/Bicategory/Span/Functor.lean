@@ -8,42 +8,47 @@ module
 public import TauCeti.CategoryTheory.Bicategory.Span.Adjunction
 public import Mathlib.CategoryTheory.Bicategory.Functor.Oplax
 public import Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oplax and pseudo functoriality of spans
 
-This file defines the action of a functor `F : C ⥤ D` satisfying `Wₗ ≤ Wₗ'.inverseImage F` and
-`Wᵣ ≤ Wᵣ'.inverseImage F` on spans, span morphisms, and framed span morphisms. It packages this
-into:
+This file defines the action of a functor $`F : C \to D` satisfying
+$`W_l \le \operatorname{inverseImage}(W_l', F)` and $`W_r \le \operatorname{inverseImage}(W_r', F)`
+on spans, span morphisms, and framed span morphisms. It packages this into:
 
-* `CategoryTheory.Span.SpanBicat.mapOplax`: a normal oplax functor
-  `SpanBicat C Wₗ Wᵣ ⥤ᵒᵖᴸ SpanBicat D Wₗ' Wᵣ'`.
-* `CategoryTheory.Span.SpanBicat.isIso_mapComp_iff_isPullback` and
-  `CategoryTheory.Span.SpanBicat.isIso_mapComp_iff_preservesLimit`: the oplax composability
-  constraint at `(S₁, S₂)` is an isomorphism iff `F` preserves the pullback defining `S₁ ≫ S₂`.
-* `CategoryTheory.Span.SpanBicat.forall_isIso_mapComp_iff_preservesLimitsOfShape` and
-  `CategoryTheory.Span.SpanBicat.mapPseudofunctor`: preservation of pullbacks of right legs
+* {forward}`CategoryTheory.Span.SpanBicat.mapOplax`: a normal oplax functor
+  from $`\operatorname{SpanBicat}(C, W_l, W_r)` to $`\operatorname{SpanBicat}(D, W_l', W_r')`.
+* {forward}`CategoryTheory.Span.SpanBicat.isIso_mapComp_iff_isPullback` and
+  {forward}`CategoryTheory.Span.SpanBicat.isIso_mapComp_iff_preservesLimit`: the oplax composability
+  constraint at $`(S_1, S_2)` is an isomorphism iff $`F` preserves the pullback defining
+  $`S_1 \gg S_2`.
+* {forward}`CategoryTheory.Span.SpanBicat.forall_isIso_mapComp_iff_preservesLimitsOfShape` and
+  {forward}`CategoryTheory.Span.SpanBicat.mapPseudofunctor`: preservation of pullbacks of right legs
   against left legs gives a pseudofunctor for arbitrary leg properties. Invertibility of all
-  composition cells is equivalent to this restricted preservation; for `Wₗ = Wᵣ = ⊤` it is
+  composition cells is equivalent to this restricted preservation; for $`W_l = W_r = \top` it is
   equivalent to preservation of all pullbacks.
-* `CategoryTheory.Span.FramedHom.ofNatTrans`: natural transformations as framed span cells
+* {forward}`CategoryTheory.Span.FramedHom.ofNatTrans`: natural transformations as framed span cells
   respecting the oplax unit and composition constraints.
 
 ## Main declarations
 
-* `CategoryTheory.Span.map`, `CategoryTheory.Span.mapHom`, `CategoryTheory.Span.mapFunctor`:
-  action of `F` on spans and hom-categories.
-* `CategoryTheory.Span.FramedHom.map`: action of `F` on framed span morphisms.
-* `CategoryTheory.Span.SpanBicat.mapOplax`: the induced normal oplax functor.
-* `CategoryTheory.Span.SpanBicat.isIso_mapComp_iff_preservesLimit`,
-  `CategoryTheory.Span.SpanBicat.forall_isIso_mapComp_iff_preservesLimitsOfShape`,
-  `CategoryTheory.Span.SpanBicat.mapPseudofunctor`: pullback-preservation characterization and
-  pseudofunctor construction.
-* `CategoryTheory.Span.FramedHom.ofNatTrans`: framed span cells induced by natural transformations.
+* {forward}`CategoryTheory.Span.map`, {forward}`CategoryTheory.Span.mapHom`,
+  {forward}`CategoryTheory.Span.mapFunctor`: action of $`F` on spans and hom-categories.
+* {forward}`CategoryTheory.Span.FramedHom.map`: action of $`F` on framed span morphisms.
+* {forward}`CategoryTheory.Span.SpanBicat.mapOplax`: the induced normal oplax functor.
+* {forward}`CategoryTheory.Span.SpanBicat.isIso_mapComp_iff_preservesLimit`,
+  {forward}`CategoryTheory.Span.SpanBicat.forall_isIso_mapComp_iff_preservesLimitsOfShape`,
+  {forward}`CategoryTheory.Span.SpanBicat.mapPseudofunctor`: pullback-preservation characterization
+  and pseudofunctor construction.
+* {forward}`CategoryTheory.Span.FramedHom.ofNatTrans`: framed span cells induced by natural
+  transformations.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of
   Categories 20 (2008), no. 18, 650–738, [arXiv:0706.1286v2](https://arxiv.org/abs/0706.1286v2).
 -/
 
@@ -58,7 +63,7 @@ variable {Wₗ Wᵣ : MorphismProperty C} {Wₗ' Wᵣ' : MorphismProperty D}
 
 section FunctorAction
 
-/-- Push a span along a functor `F : C ⥤ D` respecting the left and right leg properties. -/
+/-- Push a span along a functor {lean}`F : C ⥤ D` respecting the left and right leg properties. -/
 @[expose, implicit_reducible, simps (attr := grind =)]
 def map (F : C ⥤ D) (hₗ : Wₗ ≤ Wₗ'.inverseImage F) (hᵣ : Wᵣ ≤ Wᵣ'.inverseImage F)
     {a b : C} (S : Span Wₗ Wᵣ a b) : Span Wₗ' Wᵣ' (F.obj a) (F.obj b) where
@@ -68,7 +73,7 @@ def map (F : C ⥤ D) (hₗ : Wₗ ≤ Wₗ'.inverseImage F) (hᵣ : Wᵣ ≤ W�
   wl := (Wₗ'.inverseImage_iff F S.l).mp (hₗ _ S.wl)
   wr := (Wᵣ'.inverseImage_iff F S.r).mp (hᵣ _ S.wr)
 
-/-- Push a globular morphism of spans along a functor `F : C ⥤ D`. -/
+/-- Push a globular morphism of spans along a functor {lean}`F : C ⥤ D`. -/
 @[expose, simps]
 def mapHom (F : C ⥤ D) (hₗ : Wₗ ≤ Wₗ'.inverseImage F) (hᵣ : Wᵣ ≤ Wᵣ'.inverseImage F)
     {a b : C} {S₁ S₂ : Span Wₗ Wᵣ a b} (φ : S₁ ⟶ S₂) :
@@ -89,7 +94,7 @@ lemma mapHom_comp (F : C ⥤ D) (hₗ : Wₗ ≤ Wₗ'.inverseImage F) (hᵣ : W
     mapHom F hₗ hᵣ (φ ≫ ψ) = mapHom F hₗ hᵣ φ ≫ mapHom F hₗ hᵣ ψ := by
   ext; simp
 
-/-- The functor on hom-categories of spans induced by `F : C ⥤ D`. -/
+/-- The functor on hom-categories of spans induced by {lean}`F : C ⥤ D`. -/
 @[expose, simps]
 def mapFunctor (F : C ⥤ D) (hₗ : Wₗ ≤ Wₗ'.inverseImage F) (hᵣ : Wᵣ ≤ Wᵣ'.inverseImage F)
     (a b : C) : Span Wₗ Wᵣ a b ⥤ Span Wₗ' Wᵣ' (F.obj a) (F.obj b) where
@@ -102,7 +107,7 @@ end FunctorAction
 
 namespace FramedHom
 
-/-- Push a framed span morphism along a functor `F : C ⥤ D`. -/
+/-- Push a framed span morphism along a functor {lean}`F : C ⥤ D`. -/
 @[expose, simps]
 def map (F : C ⥤ D) (hₗ : Wₗ ≤ Wₗ'.inverseImage F) (hᵣ : Wᵣ ≤ Wᵣ'.inverseImage F)
     {a b c d : C} {S₁ : Span Wₗ Wᵣ a b} {S₂ : Span Wₗ Wᵣ c d} {f : a ⟶ c} {g : b ⟶ d}
@@ -148,14 +153,15 @@ variable [Wₗ'.ContainsIdentities] [Wᵣ'.ContainsIdentities] [Wₗ'.HasPullbac
   [Wₗ'.IsStableUnderBaseChangeAgainst Wᵣ'] [Wᵣ'.IsStableUnderBaseChangeAgainst Wₗ']
   [Wₗ'.IsStableUnderComposition] [Wᵣ'.IsStableUnderComposition]
 
-/-- A 1-morphism `S : X ⟶ Y` in `SpanBicat` pushed along `F : C ⥤ D` as a 1-morphism in
-`SpanBicat D Wₗ' Wᵣ'`. -/
+/-- A 1-morphism $`S : X \longrightarrow Y` in {name}`SpanBicat` pushed along {lean}`F : C ⥤ D` as a
+1-morphism in {lean}`SpanBicat D Wₗ' Wᵣ'`. -/
 abbrev mapSpan (F : C ⥤ D) (hₗ : Wₗ ≤ Wₗ'.inverseImage F) (hᵣ : Wᵣ ≤ Wᵣ'.inverseImage F)
     {X Y : SpanBicat C Wₗ Wᵣ} (S : X ⟶ Y) :
     (⟨F.obj X.of⟩ : SpanBicat D Wₗ' Wᵣ') ⟶ ⟨F.obj Y.of⟩ :=
   Span.map F hₗ hᵣ S
 
-/-- The normality isomorphism `mapSpan F hₗ hᵣ (𝟙 X) ≅ 𝟙 ⟨F.obj X.of⟩`. -/
+/-- The normality isomorphism
+{lean}`mapSpan F hₗ hᵣ (𝟙 X) ≅ 𝟙 (⟨F.obj X.of⟩ : SpanBicat D Wₗ' Wᵣ')`. -/
 noncomputable def mapIdIso (F : C ⥤ D) (hₗ : Wₗ ≤ Wₗ'.inverseImage F)
     (hᵣ : Wᵣ ≤ Wᵣ'.inverseImage F) (X : SpanBicat C Wₗ Wᵣ) :
     mapSpan F hₗ hᵣ (𝟙 X) ≅ 𝟙 (⟨F.obj X.of⟩ : SpanBicat D Wₗ' Wᵣ') :=
@@ -174,8 +180,8 @@ lemma mapIdIso_inv_hom (F : C ⥤ D) (hₗ : Wₗ ≤ Wₗ'.inverseImage F)
     (mapIdIso F hₗ hᵣ X).inv.hom = 𝟙 (F.obj X.of) :=
   (rfl)
 
-/-- The oplax composability 2-cell `mapSpan F hₗ hᵣ (S₁ ≫ S₂) ⟶ mapSpan F hₗ hᵣ S₁ ≫
-mapSpan F hₗ hᵣ S₂`. -/
+/-- The oplax composability 2-cell
+{lean}`mapSpan F hₗ hᵣ (S₁ ≫ S₂) ⟶ mapSpan F hₗ hᵣ S₁ ≫ mapSpan F hₗ hᵣ S₂`. -/
 noncomputable def mapComp (F : C ⥤ D) (hₗ : Wₗ ≤ Wₗ'.inverseImage F)
     (hᵣ : Wᵣ ≤ Wᵣ'.inverseImage F) {X Y Z : SpanBicat C Wₗ Wᵣ} (S₁ : X ⟶ Y) (S₂ : Y ⟶ Z) :
     mapSpan F hₗ hᵣ (S₁ ≫ S₂) ⟶ mapSpan F hₗ hᵣ S₁ ≫ mapSpan F hₗ hᵣ S₂ :=
@@ -297,8 +303,8 @@ private lemma mapOplax_associator (F : C ⥤ D) (hₗ : Wₗ ≤ Wₗ'.inverseIm
         whiskerRight_hom_πᵣ]
       simp only [← F.map_comp, associator_hom_hom_πᵣ_πᵣ]
 
-/-- The normal oplax functor `SpanBicat C Wₗ Wᵣ ⥤ᵒᵖᴸ SpanBicat D Wₗ' Wᵣ'` induced by a functor
-`F : C ⥤ D` with `Wₗ ≤ Wₗ'.inverseImage F` and `Wᵣ ≤ Wᵣ'.inverseImage F`. -/
+/-- The normal oplax functor {lean}`SpanBicat C Wₗ Wᵣ ⥤ᵒᵖᴸ SpanBicat D Wₗ' Wᵣ'` induced by a functor
+{lean}`F : C ⥤ D` with {lean}`Wₗ ≤ Wₗ'.inverseImage F` and {lean}`Wᵣ ≤ Wᵣ'.inverseImage F`. -/
 @[expose, simps]
 noncomputable def mapOplax (F : C ⥤ D) (hₗ : Wₗ ≤ Wₗ'.inverseImage F)
     (hᵣ : Wᵣ ≤ Wᵣ'.inverseImage F) :
@@ -331,8 +337,8 @@ instance isIso_mapOplax_mapId (F : C ⥤ D) (hₗ : Wₗ ≤ Wₗ'.inverseImage 
     IsIso ((mapOplax F hₗ hᵣ).mapId X) :=
   inferInstanceAs (IsIso (mapIdIso F hₗ hᵣ X).hom)
 
-/-- The oplax composability cell `mapComp F hₗ hᵣ S₁ S₂` is an isomorphism iff `F` maps the
-defining pullback square of `S₁ ≫ S₂` to a pullback square in `D`. -/
+/-- The oplax composability cell {lean}`mapComp F hₗ hᵣ S₁ S₂` is an isomorphism iff {lean}`F` maps
+the defining pullback square of $`S_1 \gg S_2` to a pullback square in {lean}`D`. -/
 theorem isIso_mapComp_iff_isPullback (F : C ⥤ D) (hₗ : Wₗ ≤ Wₗ'.inverseImage F)
     (hᵣ : Wᵣ ≤ Wᵣ'.inverseImage F) {X Y Z : SpanBicat C Wₗ Wᵣ} (S₁ : X ⟶ Y) (S₂ : Y ⟶ Z) :
     IsIso (mapComp F hₗ hᵣ S₁ S₂) ↔
@@ -342,8 +348,8 @@ theorem isIso_mapComp_iff_isPullback (F : C ⥤ D) (hₗ : Wₗ ≤ Wₗ'.invers
     (S₁ := mapSpan F hₗ hᵣ S₁) (S₂ := mapSpan F hₗ hᵣ S₂)
     (F.map (πₗ S₁ S₂)) (F.map (πᵣ S₁ S₂)) _
 
-/-- The oplax composability cell `mapComp F hₗ hᵣ S₁ S₂` is an isomorphism iff `F` preserves the
-pullback limit of `cospan S₁.r S₂.l`. -/
+/-- The oplax composability cell {lean}`mapComp F hₗ hᵣ S₁ S₂` is an isomorphism iff {lean}`F`
+preserves the pullback limit of {lean}`cospan S₁.r S₂.l`. -/
 theorem isIso_mapComp_iff_preservesLimit (F : C ⥤ D) (hₗ : Wₗ ≤ Wₗ'.inverseImage F)
     (hᵣ : Wᵣ ≤ Wᵣ'.inverseImage F) {X Y Z : SpanBicat C Wₗ Wᵣ} (S₁ : X ⟶ Y) (S₂ : Y ⟶ Z) :
     IsIso (mapComp F hₗ hᵣ S₁ S₂) ↔ PreservesLimit (cospan S₁.r S₂.l) F := by
@@ -356,7 +362,7 @@ instance isIso_mapComp_of_preservesLimit (F : C ⥤ D) (hₗ : Wₗ ≤ Wₗ'.in
     IsIso ((mapOplax F hₗ hᵣ).mapComp S₁ S₂) :=
   (isIso_mapComp_iff_preservesLimit F hₗ hᵣ S₁ S₂).mpr inferInstance
 
-/-- All composition cells are invertible exactly when `F` preserves pullbacks of a right leg
+/-- All composition cells are invertible exactly when {lean}`F` preserves pullbacks of a right leg
 against a left leg. -/
 theorem forall_isIso_mapComp_iff_preservesLimit (F : C ⥤ D)
     (hₗ : Wₗ ≤ Wₗ'.inverseImage F) (hᵣ : Wᵣ ≤ Wᵣ'.inverseImage F) :
@@ -372,8 +378,9 @@ theorem forall_isIso_mapComp_iff_preservesLimit (F : C ⥤ D)
     exact (isIso_mapComp_iff_preservesLimit F hₗ hᵣ S₁ S₂).mpr
       (h S₁.r S₂.l S₁.wr S₂.wl)
 
-/-- For arbitrary spans in `C` (`Wₗ = ⊤`, `Wᵣ = ⊤`), the oplax functor `mapOplax F` has
-invertible composability cells everywhere iff `F` preserves pullbacks. -/
+/-- For arbitrary spans in {lean}`C` ($`W_l = \top`, $`W_r = \top`), the oplax functor
+{name}`CategoryTheory.Span.SpanBicat.mapOplax` applied to {lean}`F` has invertible composability
+cells everywhere iff {lean}`F` preserves pullbacks. -/
 theorem forall_isIso_mapComp_iff_preservesLimitsOfShape
     [HasPullbacks C] [HasPullbacks D] (F : C ⥤ D) :
     (∀ {X Y Z : SpanBicat C ⊤ ⊤} (S₁ : X ⟶ Y) (S₂ : Y ⟶ Z),
@@ -390,9 +397,9 @@ theorem forall_isIso_mapComp_iff_preservesLimitsOfShape
   · intro h X Y Z S₁ S₂
     exact isIso_mapComp_of_preservesLimit F le_top le_top S₁ S₂
 
-/-- When `F : C ⥤ D` preserves pullbacks of right legs against left legs, `mapOplax F`
-upgrades to a pseudofunctor
-`SpanBicat C Wₗ Wᵣ ⥤ᵖ SpanBicat D Wₗ' Wᵣ'`. -/
+/-- When {lean}`F : C ⥤ D` preserves pullbacks of right legs against left legs,
+{name}`CategoryTheory.Span.SpanBicat.mapOplax` applied to {lean}`F` upgrades to a pseudofunctor
+{lean}`SpanBicat C Wₗ Wᵣ ⥤ᵖ SpanBicat D Wₗ' Wᵣ'`. -/
 @[expose, simps!]
 noncomputable def mapPseudofunctor (F : C ⥤ D) (hₗ : Wₗ ≤ Wₗ'.inverseImage F)
     (hᵣ : Wᵣ ≤ Wᵣ'.inverseImage F)
@@ -419,7 +426,8 @@ variable [Wₗ'.ContainsIdentities] [Wᵣ'.ContainsIdentities] [Wₗ'.HasPullbac
   [Wₗ'.IsStableUnderBaseChangeAgainst Wᵣ'] [Wᵣ'.IsStableUnderBaseChangeAgainst Wₗ']
   [Wₗ'.IsStableUnderComposition] [Wᵣ'.IsStableUnderComposition]
 
-/-- Framed compatibility of `FramedHom.map` with the unit cell and `mapIdIso`. -/
+/-- Framed compatibility of {name}`FramedHom.map` with the unit cell and
+{name (full := CategoryTheory.Span.SpanBicat.mapIdIso)}`mapIdIso`. -/
 lemma map_unitCell (F : C ⥤ D) (hₗ : Wₗ ≤ Wₗ'.inverseImage F) (hᵣ : Wᵣ ≤ Wᵣ'.inverseImage F)
     {X Y : SpanBicat C Wₗ Wᵣ} (f : X.of ⟶ Y.of) :
     FramedHom.vcomp
@@ -432,7 +440,8 @@ lemma map_unitCell (F : C ⥤ D) (hₗ : Wₗ ≤ Wₗ'.inverseImage F) (hᵣ : 
         (Category.id_comp _) (Category.id_comp _) := by
   ext; simp
 
-/-- Framed compatibility of `FramedHom.map` with horizontal composition and `mapComp`. -/
+/-- Framed compatibility of {name}`FramedHom.map` with horizontal composition and
+{name (full := CategoryTheory.Span.SpanBicat.mapComp)}`mapComp`. -/
 lemma map_hcomp_vcomp_mapComp (F : C ⥤ D) (hₗ : Wₗ ≤ Wₗ'.inverseImage F)
     (hᵣ : Wᵣ ≤ Wᵣ'.inverseImage F)
     {X₁ X₂ Y₁ Y₂ Z₁ Z₂ : SpanBicat C Wₗ Wᵣ}
@@ -460,8 +469,8 @@ end OplaxCells
 
 section NatTrans
 
-/-- The framed span morphism between `S.map F` and `S.map G` induced by a natural
-transformation `α : F ⟶ G`. -/
+/-- The framed span morphism between {lean}`S.map F` and {lean}`S.map G` induced by a natural
+transformation $`\alpha : F \longrightarrow G`. -/
 @[expose, simps]
 def ofNatTrans {F G : C ⥤ D} (α : F ⟶ G)
     (hFₗ : Wₗ ≤ Wₗ'.inverseImage F) (hFᵣ : Wᵣ ≤ Wᵣ'.inverseImage F)
@@ -472,7 +481,7 @@ def ofNatTrans {F G : C ⥤ D} (α : F ⟶ G)
   hom_l := by simp [α.naturality]
   hom_r := by simp [α.naturality]
 
-/-- Naturality of `ofNatTrans` with respect to arbitrary framed span morphisms. -/
+/-- Naturality of {name}`ofNatTrans` with respect to arbitrary framed span morphisms. -/
 lemma ofNatTrans_naturality {F G : C ⥤ D} (α : F ⟶ G)
     (hFₗ : Wₗ ≤ Wₗ'.inverseImage F) (hFᵣ : Wᵣ ≤ Wᵣ'.inverseImage F)
     (hGₗ : Wₗ ≤ Wₗ'.inverseImage G) (hGᵣ : Wᵣ ≤ Wᵣ'.inverseImage G)
@@ -497,7 +506,8 @@ variable [Wₗ'.ContainsIdentities] [Wᵣ'.ContainsIdentities] [Wₗ'.HasPullbac
   [Wₗ'.IsStableUnderBaseChangeAgainst Wᵣ'] [Wᵣ'.IsStableUnderBaseChangeAgainst Wₗ']
   [Wₗ'.IsStableUnderComposition] [Wᵣ'.IsStableUnderComposition]
 
-/-- Compatibility of `ofNatTrans` with the identity span and `mapIdIso`. -/
+/-- Compatibility of {name}`ofNatTrans` with the identity span and
+{name (full := CategoryTheory.Span.SpanBicat.mapIdIso)}`mapIdIso`. -/
 lemma ofNatTrans_mapIdIso {F G : C ⥤ D} (α : F ⟶ G)
     (hFₗ : Wₗ ≤ Wₗ'.inverseImage F) (hFᵣ : Wᵣ ≤ Wᵣ'.inverseImage F)
     (hGₗ : Wₗ ≤ Wₗ'.inverseImage G) (hGᵣ : Wᵣ ≤ Wᵣ'.inverseImage G)
@@ -512,7 +522,8 @@ lemma ofNatTrans_mapIdIso {F G : C ⥤ D} (α : F ⟶ G)
         (Category.id_comp _) (Category.id_comp _) := by
   ext; simp
 
-/-- Compatibility of `ofNatTrans` with horizontal composition and `mapComp`. -/
+/-- Compatibility of {name}`ofNatTrans` with horizontal composition and
+{name (full := CategoryTheory.Span.SpanBicat.mapComp)}`mapComp`. -/
 lemma ofNatTrans_mapComp {F G : C ⥤ D} (α : F ⟶ G)
     (hFₗ : Wₗ ≤ Wₗ'.inverseImage F) (hFᵣ : Wᵣ ≤ Wᵣ'.inverseImage F)
     (hGₗ : Wₗ ≤ Wₗ'.inverseImage G) (hGᵣ : Wᵣ ≤ Wᵣ'.inverseImage G)

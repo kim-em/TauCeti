@@ -11,29 +11,33 @@ public import Mathlib.CategoryTheory.MorphismProperty.Comma
 public import TauCeti.CategoryTheory.Limits.Shapes.NormalEpi.Basic
 public import TauCeti.CategoryTheory.Limits.Shapes.NormalMono.Basic
 import TauCeti.CategoryTheory.Comma.Groupoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflection functors on comma categories
 
-For `F : A ⥤ B`, regard an arrow `F.obj a ⟶ b` as the incoming map at a sink.
-The functor `kernelFunctor F` replaces it by the kernel inclusion `k ⟶ F.obj a`,
-keeping the object `a` and the corresponding component of each morphism.
-In the other direction, `cokernelFunctor F` replaces an outgoing map by its
+For a functor $`F : A \to B`, regard an arrow $`F(a) \to b` as the incoming map at a sink. The
+functor {forward}`CategoryTheory.Comma.kernelFunctor` applied to $`F` replaces it by the kernel
+inclusion $`k \to F(a)`, keeping the object $`a` and the corresponding component of each morphism.
+In the other direction, $`\operatorname{cokernelFunctor}(F)` replaces an outgoing map by its
 cokernel projection.
 
-The two constructions are adjoint by `cokernelKernelAdjunction`. The unit
-identifies a normal monomorphism with the kernel of its cokernel, and the
-counit identifies the cokernel of the kernel of a normal epimorphism with
-that epimorphism. When all monomorphisms and epimorphisms of `B` are normal,
-`kernelCokernelEquivalence` restricts these functors to inverse equivalences
-on the full subcategories of epic incoming maps and monic outgoing maps.
-In particular, this applies to any abelian `B`.
+The two constructions are adjoint by
+{forward (full := CategoryTheory.Comma.cokernelKernelAdjunction)}`cokernelKernelAdjunction`. The
+unit identifies a normal monomorphism with the kernel of its cokernel, and the counit identifies the
+cokernel of the kernel of a normal epimorphism with that epimorphism. When all monomorphisms and
+epimorphisms of $`B` are normal,
+{forward (full := CategoryTheory.Comma.kernelCokernelEquivalence)}`kernelCokernelEquivalence`
+restricts these functors to inverse equivalences on the full subcategories of epic incoming maps and
+monic outgoing maps. In particular, this applies to any abelian $`B`.
 
 ## References
 
 * P. Dowbor, C. M. Ringel and D. Simson, *Hereditary artinian rings of finite
   representation type*, LNM 832 (1980), §1, pp. 233–234.
-* S. Oppermann, *Auslander-Reiten Theory of Representation-Directed Artinian Rings*,
+* S. Oppermann, _Auslander-Reiten Theory of Representation-Directed Artinian Rings_,
   Construction 5.6.
 -/
 
@@ -45,7 +49,7 @@ open Limits
 
 variable {A B : Type*} [Category A] [Category B] (F : A ⥤ B) [HasZeroMorphisms B]
 
-/-- Send an arrow out of `F.obj a` to its kernel inclusion, retaining `a`. -/
+/-- Send an arrow out of $`F(a)` to its kernel inclusion, retaining $`a`. -/
 @[to_dual (attr := simps, implicit_reducible)
 /-- Send an arrow into `F.obj a` to its cokernel projection, retaining `a`. -/]
 def kernelFunctor [HasKernels B] : Comma F (𝟭 B) ⥤ Comma (𝟭 B) F where
@@ -154,8 +158,8 @@ instance isIso_cokernelKernelAdjunction_unit_app_obj [IsNormalMonoCategory B]
   letI := normalMonoOfMono Y.obj.hom
   isIso_cokernelKernelAdjunction_unit_app F Y.obj
 
-/-- The kernel functor restricts to an equivalence from epimorphisms out of `F` to
-monomorphisms into `F` whenever all epimorphisms and monomorphisms in `B` are normal. -/
+/-- The kernel functor restricts to an equivalence from epimorphisms out of {lean}`F` to
+monomorphisms into {lean}`F` whenever all epimorphisms and monomorphisms in {lean}`B` are normal. -/
 @[implicit_reducible, simps! functor_obj_obj functor_map_hom inverse_obj_obj inverse_map_hom
   unitIso_hom_app_hom unitIso_inv_app_hom counitIso_hom_app_hom counitIso_inv_app_hom]
 def kernelCokernelEquivalence [IsNormalEpiCategory B] [IsNormalMonoCategory B] :

@@ -7,37 +7,47 @@ module
 
 public import TauCeti.CategoryTheory.Bicategory.Functor.LocallyDiscrete
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending a pseudofunctor on a slice to the whole category
 
-Let `F` be a `Cat`-valued pseudofunctor on `LocallyDiscrete (Over S)ᵒᵖ`. This file constructs
-the pseudofunctor `CategoryTheory.Pseudofunctor.sigmaOver F` on `LocallyDiscrete Cᵒᵖ` whose
-fibre over `T` has as objects the pairs of a morphism `a : T ⟶ S` and an object of the fibre
-of `F` over `Over.mk a`; a morphism `(a, x) ⟶ (b, y)` exists only when `a = b` and is then a
-morphism of `F` over `Over.mk a`. Pullback along `g : T' ⟶ T` sends `(a, x)` to `(g ≫ a, g^* x)`.
+Let $`F` be a {forward_lean (ns := CategoryTheory.Pseudofunctor.sigmaOver.Obj)}`Cat`-valued
+pseudofunctor on $`\operatorname{LocallyDiscrete}((\operatorname{Over} S)^{\mathrm{op}})`. This file
+constructs the pseudofunctor {forward}`CategoryTheory.Pseudofunctor.sigmaOver` applied to $`F` on
+$`\operatorname{LocallyDiscrete}(C^{\mathrm{op}})` whose fibre over $`T` has as objects the pairs of
+a morphism $`a : T \longrightarrow S` and an object of the fibre of $`F` over
+$`\operatorname{Over.mk}(a)`; a morphism $`(a, x) \longrightarrow (b, y)` exists only when $`a = b`
+and is then a morphism of $`F` over $`\operatorname{Over.mk}(a)`. Pullback along
+$`g : T' \longrightarrow T` sends $`(a, x)` to $`(g \gg a, g^* x)`.
 
-This is the passage from a fibred category over `C/S` to a fibred category over `C`, by
-composing with the forgetful functor `C/S ⥤ C`. For a group scheme `G` over `S`, applied to the
-pseudofunctor of `G_T`-torsors on `Sch/S` it gives a pseudofunctor on all schemes whose fibre over
-`T` consists of a morphism `T ⟶ S` and a `G_T`-torsor: the fibres of the classifying stack `BG`.
+This is the passage from a fibred category over $`C/S` to a fibred category over $`C`, by composing
+with the forgetful functor $`C/S \longrightarrow C`. For a group scheme $`G` over $`S`, applied to
+the pseudofunctor of $`G_T`-torsors on $`\mathrm{Sch}/S` it gives a pseudofunctor on all schemes
+whose fibre over $`T` consists of a morphism $`T \longrightarrow S` and a $`G_T`-torsor: the fibres
+of the classifying stack $`BG`.
 
 ## Main declarations
 
-* `CategoryTheory.Pseudofunctor.sigmaOver.Obj`: the objects of the fibre over `T`.
-* `CategoryTheory.Pseudofunctor.sigmaOver.ι`: the fully faithful inclusion of the fibre of `F`
-  over `Over.mk a` into the fibre of `sigmaOver F` over `T`.
-* `CategoryTheory.Pseudofunctor.sigmaOver.map`: pullback along a morphism of `C`.
-* `CategoryTheory.Pseudofunctor.sigmaOver`: the pseudofunctor itself; its fibres are groupoids
-  when those of `F` are.
-* `CategoryTheory.Pseudofunctor.sigmaOver.ιStrongTrans`: the inclusions `ι` form a strong
-  transformation from `F` to the restriction of `sigmaOver F` to `Over S`.
+* {forward}`CategoryTheory.Pseudofunctor.sigmaOver.Obj`: the objects of the fibre over $`T`.
+* {forward}`CategoryTheory.Pseudofunctor.sigmaOver.ι`: the fully faithful inclusion of the fibre of
+  $`F` over $`\operatorname{Over.mk}(a)` into the fibre of
+  {forward}`CategoryTheory.Pseudofunctor.sigmaOver` applied to $`F` over $`T`.
+* {forward}`CategoryTheory.Pseudofunctor.sigmaOver.map`: pullback along a morphism of $`C`.
+* {forward}`CategoryTheory.Pseudofunctor.sigmaOver`: the pseudofunctor itself; its fibres are
+  groupoids when those of $`F` are.
+* {forward}`CategoryTheory.Pseudofunctor.sigmaOver.ιStrongTrans`: the inclusions
+  {forward (full := CategoryTheory.Pseudofunctor.sigmaOver.ι)}`ι` form a strong transformation from
+  $`F` to the restriction of {forward}`CategoryTheory.Pseudofunctor.sigmaOver` applied to $`F`
+  to $`\operatorname{Over} S`.
 
 ## References
 
-* The Stacks Project, *Categories*, Section *Fibred categories*
+* The Stacks Project, _Categories_, Section _Fibred categories_
   ([Tag 02XJ](https://stacks.math.columbia.edu/tag/02XJ)), for fibred categories over a slice
-  `C/S` regarded as fibred categories over `C`.
+  $`C/S` regarded as fibred categories over $`C`.
 -/
 
 public noncomputable section
@@ -52,12 +62,12 @@ variable {C : Type u} [Category.{v} C] {S : C} (F : LocallyDiscrete (Over S)ᵒ�
 
 namespace sigmaOver
 
-/-- The pullback functor of `F` along a morphism `φ` of `Over S`. -/
+/-- The pullback functor of {lean}`F` along a morphism {lean}`φ` of {lean}`Over S`. -/
 abbrev pull {X Y : Over S} (φ : X ⟶ Y) : F.obj (.mk (op Y)) ⥤ F.obj (.mk (op X)) :=
   (F.map φ.op.toLoc).toFunctor
 
-/-- The morphism `Over.mk a ⟶ Over.mk b` of `Over S` with underlying morphism `𝟙 T`, for
-`a = b`. -/
+/-- The morphism {lean}`Over.mk a ⟶ Over.mk b` of {lean}`Over S` with underlying morphism
+{lean}`𝟙 T`, for $`a = b`. -/
 abbrev vert {T : C} {a b : T ⟶ S} (h : a = b) : Over.mk a ⟶ Over.mk b :=
   Over.homMk (𝟙 T) (by simp [h])
 
@@ -72,33 +82,34 @@ lemma vert_comp_vert {T : C} {a b c : T ⟶ S} (h₁ : a = b) (h₂ : b = c) :
 lemma vert_rfl {T : C} (a : T ⟶ S) : vert (rfl : a = a) = 𝟙 (Over.mk a) := by
   ext; simp
 
-/-- The comparison `F(φ) ≅ F(ψ)` for two equal morphisms of `Over S`. -/
+/-- The comparison $`F(\varphi) \cong F(\psi)` for two equal morphisms of {lean}`Over S`. -/
 def eqIso {X Y : Over S} {φ ψ : X ⟶ Y} (h : φ = ψ) (y : F.obj (.mk (op Y))) :
     (pull F φ).obj y ≅ (pull F ψ).obj y :=
   eqToIso (by rw [h])
 
-/-- The comparison `eqIso` for a reflexive equality is the identity. -/
+/-- The comparison {name}`eqIso` for a reflexive equality is the identity. -/
 @[simp]
 lemma eqIso_refl {X Y : Over S} (φ : X ⟶ Y) (h : φ = φ) (y : F.obj (.mk (op Y))) :
     eqIso F h y = Iso.refl _ :=
   eqToIso_refl _
 
-/-- An object of the fibre over `T` of `sigmaOver F`: a morphism `T ⟶ S` and an object of `F`
-over it. -/
+/-- An object of the fibre over {lean}`T` of {lean}`sigmaOver F`: a morphism $`T \longrightarrow S`
+and an object of {lean}`F` over it. -/
 structure Obj (T : C) where
-  /-- The morphism to `S`. -/
+  /-- The morphism to {lean}`S`. -/
   base : T ⟶ S
-  /-- The object of `F` over `base`. -/
+  /-- The object of {lean}`F` over
+  {name (full := CategoryTheory.Pseudofunctor.sigmaOver.Obj.base)}`base`. -/
   fiber : F.obj (.mk (op (Over.mk base)))
 
 variable {F}
 
-/-- A morphism of the fibre of `sigmaOver F` over `T`: the morphisms to `S` agree, and a morphism
-of `F` over this common morphism. -/
+/-- A morphism of the fibre of {lean}`sigmaOver F` over {lean}`T`: the morphisms to {lean}`S` agree,
+and a morphism of {lean}`F` over this common morphism. -/
 structure Hom {T : C} (X Y : Obj F T) where
-  /-- The morphisms to `S` agree. -/
+  /-- The morphisms to {lean}`S` agree. -/
   base_eq : X.base = Y.base
-  /-- The morphism of the fibre of `F`. -/
+  /-- The morphism of the fibre of {lean}`F`. -/
   fiber : X.fiber ⟶ (pull F (vert base_eq)).obj Y.fiber
 
 @[ext]
@@ -106,14 +117,15 @@ lemma Hom.ext' {T : C} {X Y : Obj F T} {φ ψ : Hom X Y} (h : φ.fiber = ψ.fibe
   cases φ; cases ψ; cases h; rfl
 
 variable (F) in
-/-- The comparison `F(χ) ≅ F(ψ) ⋙ F(φ)`, pulled back first along `ψ`, for a factorization
-`φ ≫ ψ = χ` in `Over S`. -/
+/-- The comparison $`F(\chi) \cong F(\psi) \ggg F(\varphi)`, pulled back first along {lean}`ψ`, for
+a factorization $`\varphi \gg \psi = \chi` in {lean}`Over S`. -/
 def pullComp {X Y Z : Over S} (φ : X ⟶ Y) (ψ : Y ⟶ Z) (χ : X ⟶ Z) (h : φ ≫ ψ = χ)
     (z : F.obj (.mk (op Z))) : (pull F χ).obj z ≅ (pull F φ).obj ((pull F ψ).obj z) :=
   F.compIso ψ.op φ.op χ.op (by rw [← op_comp, h]) z
 
 variable (F) in
-/-- The comparison `F(e) ≅ 𝟭` for a morphism `e` of `Over S` equal to an identity. -/
+/-- The comparison $`F(e) \cong 𝟭` for a morphism {lean}`e` of {lean}`Over S` equal to an identity.
+-/
 def pullId {X : Over S} (e : X ⟶ X) (h : e = 𝟙 X) (x : F.obj (.mk (op X))) :
     (pull F e).obj x ≅ x :=
   (Cat.Hom.toNatIso (F.mapId' e.op.toLoc (by rw [h]; rfl))).app x
@@ -163,7 +175,7 @@ lemma pullComp_hom_of_right_eq_id {X Y : Over S} (φ : X ⟶ Y) (e : Y ⟶ Y) (h
   rfl
 
 variable (F) in
-/-- Associativity of `pullComp`. -/
+/-- Associativity of {name}`pullComp`. -/
 @[reassoc]
 lemma pullComp_hom_comp_map_pullComp_hom {X₀ X₁ X₂ X₃ : Over S} (f : X₀ ⟶ X₁) (g : X₁ ⟶ X₂)
     (h : X₂ ⟶ X₃) (fg : X₀ ⟶ X₂) (gh : X₁ ⟶ X₃) (fgh : X₀ ⟶ X₃) (hfg : f ≫ g = fg)
@@ -175,7 +187,7 @@ lemma pullComp_hom_comp_map_pullComp_hom {X₀ X₁ X₂ X₃ : Over S} (f : X�
     (by rw [← op_comp, hfgh]) x
 
 variable (F) in
-/-- Associativity of `pullComp`, rebracketing towards `f ≫ g`. -/
+/-- Associativity of {name}`pullComp`, rebracketing towards $`f \gg g`. -/
 @[reassoc]
 lemma pullComp_hom_comp_map_pullComp_hom' {X₀ X₁ X₂ X₃ : Over S} (f : X₀ ⟶ X₁) (g : X₁ ⟶ X₂)
     (h : X₂ ⟶ X₃) (gh : X₁ ⟶ X₃) (fgh : X₀ ⟶ X₃) (hgh : g ≫ h = gh) (hfgh' : f ≫ gh = fgh)
@@ -186,7 +198,7 @@ lemma pullComp_hom_comp_map_pullComp_hom' {X₀ X₁ X₂ X₃ : Over S} (f : X�
   pullComp_hom_comp_map_pullComp_hom F f g h _ gh fgh rfl hgh _ hfgh' x
 
 variable (F) in
-/-- Associativity of `pullComp`, rebracketing towards `g ≫ h`. -/
+/-- Associativity of {name}`pullComp`, rebracketing towards $`g \gg h`. -/
 @[reassoc]
 lemma pullComp_hom_comp_pullComp_hom {X₀ X₁ X₂ X₃ : Over S} (f : X₀ ⟶ X₁) (g : X₁ ⟶ X₂)
     (h : X₂ ⟶ X₃) (fg : X₀ ⟶ X₂) (fgh : X₀ ⟶ X₃) (hfg : f ≫ g = fg) (hfgh : fg ≫ h = fgh)
@@ -219,8 +231,9 @@ lemma pullComp_hom_comp_pullComp_hom_comp_map_pullComp_inv {X₀ X₁ X₂ X₃ 
     (by rw [← hgh, ← Category.assoc, hfg, hfgh]) x, Iso.hom_inv_id_map, Category.comp_id]
 
 variable (F) in
-/-- Cancelling a factorization `φ ≫ φ' = e` through which a composite of comparisons is routed:
-the result is the single comparison for `e ≫ ψ`, followed by `m` pulled back along `e`. -/
+/-- Cancelling a factorization $`\varphi \gg \varphi' = e` through which a composite of comparisons
+is routed: the result is the single comparison for $`e \gg \psi`, followed by {lean}`m` pulled back
+along {lean}`e`. -/
 @[reassoc]
 lemma pullComp_hom_comp_map_comp_pullComp_inv {X₀ X₁ X₂ X₃ : Over S} (φ : X₀ ⟶ X₁)
     (φ' : X₁ ⟶ X₂) (ψ : X₂ ⟶ X₃) (φψ : X₁ ⟶ X₃) (χ : X₀ ⟶ X₃) (e : X₀ ⟶ X₂)
@@ -233,7 +246,7 @@ lemma pullComp_hom_comp_map_comp_pullComp_inv {X₀ X₁ X₂ X₃ : Over S} (φ
     pullComp_hom_comp_map_pullComp_hom_comp_pullComp_inv_assoc]
 
 variable (F) in
-/-- Associativity of `pullComp`, for the inverses. -/
+/-- Associativity of {name}`pullComp`, for the inverses. -/
 @[reassoc]
 lemma map_pullComp_inv_comp_pullComp_inv {X₀ X₁ X₂ X₃ : Over S} (f : X₀ ⟶ X₁) (g : X₁ ⟶ X₂)
     (h : X₂ ⟶ X₃) (fg : X₀ ⟶ X₂) (gh : X₁ ⟶ X₃) (fgh : X₀ ⟶ X₃) (hfg : f ≫ g = fg)
@@ -305,8 +318,8 @@ lemma hom_ext {X Y : Obj F T} {φ ψ : X ⟶ Y} (h : Hom.fiber φ = Hom.fiber ψ
   Hom.ext' h
 
 variable (F) in
-/-- The inclusion of the fibre of `F` over `a : T ⟶ S` into the fibre of `sigmaOver F` over
-`T`. -/
+/-- The inclusion of the fibre of {lean}`F` over $`a : T \longrightarrow S` into the fibre of
+{lean}`sigmaOver F` over {lean}`T`. -/
 @[simps, expose]
 def ι (a : T ⟶ S) : F.obj (.mk (op (Over.mk a))) ⥤ Obj F T where
   obj x := ⟨a, x⟩
@@ -317,7 +330,7 @@ def ι (a : T ⟶ S) : F.obj (.mk (op (Over.mk a))) ⥤ Obj F T where
     simp [pullId_inv_naturality]
 
 variable (F) in
-/-- The inclusion `ι F a` is fully faithful. -/
+/-- The inclusion {lean}`ι F a` is fully faithful. -/
 def fullyFaithfulι (a : T ⟶ S) : (ι F a).FullyFaithful where
   preimage {x y} φ :=
     -- The inclusion keeps the fibre objects and both base maps are `a`, so proof
@@ -333,8 +346,8 @@ def fullyFaithfulι (a : T ⟶ S) : (ι F a).FullyFaithful where
 instance (a : T ⟶ S) : (ι F a).Full := (fullyFaithfulι F a).full
 instance (a : T ⟶ S) : (ι F a).Faithful := (fullyFaithfulι F a).faithful
 
-/-- Every morphism of the fibre of `sigmaOver F` whose component in `F` is an isomorphism is an
-isomorphism. -/
+/-- Every morphism of the fibre of {lean}`sigmaOver F` whose component in {lean}`F` is an
+isomorphism is an isomorphism. -/
 lemma isIso_of_isIso_fiber {X Y : Obj F T} (φ : X ⟶ Y) [IsIso (Hom.fiber φ)] : IsIso φ := by
   obtain ⟨a, x⟩ := X
   obtain ⟨b, y⟩ := Y
@@ -347,7 +360,8 @@ lemma isIso_of_isIso_fiber {X Y : Obj F T} (φ : X ⟶ Y) [IsIso (Hom.fiber φ)]
   have : IsIso φ := ‹_›
   exact (ι F a).map_isIso _
 
-/-- An isomorphism of the fibre of `sigmaOver F` from an isomorphism in the fibre of `F`. -/
+/-- An isomorphism of the fibre of {lean}`sigmaOver F` from an isomorphism in the fibre of
+{lean}`F`. -/
 def isoMk {X Y : Obj F T} (h : X.base = Y.base) (e : X.fiber ≅ (pull F (vert h)).obj Y.fiber) :
     X ≅ Y :=
   @asIso _ _ _ _ (⟨h, e.hom⟩ : Hom X Y) (isIso_of_isIso_fiber _)
@@ -356,12 +370,12 @@ def isoMk {X Y : Obj F T} (h : X.base = Y.base) (e : X.fiber ≅ (pull F (vert h
 lemma isoMk_hom {X Y : Obj F T} (h : X.base = Y.base)
     (e : X.fiber ≅ (pull F (vert h)).obj Y.fiber) : (isoMk h e).hom = ⟨h, e.hom⟩ := (rfl)
 
-/-- The forward fibre component of `isoMk`, with the transport fixed by `h`. -/
+/-- The forward fibre component of {name}`isoMk`, with the transport fixed by {lean}`h`. -/
 @[simp]
 lemma isoMk_hom_fiber {X Y : Obj F T} (h : X.base = Y.base)
     (e : X.fiber ≅ (pull F (vert h)).obj Y.fiber) : Hom.fiber (isoMk h e).hom = e.hom := (rfl)
 
-/-- The inverse uses the comparison for the two vertical maps before pulling back `e.inv`. -/
+/-- The inverse uses the comparison for the two vertical maps before pulling back {lean}`e.inv`. -/
 @[simp]
 lemma isoMk_inv {X Y : Obj F T} (h : X.base = Y.base)
     (e : X.fiber ≅ (pull F (vert h)).obj Y.fiber) :
@@ -377,7 +391,7 @@ lemma isoMk_inv {X Y : Obj F T} (h : X.base = Y.base)
   simp only [comp_fiber, id_fiber, isoMk_hom_fiber, pullComp_vert_rfl_left, Iso.symm_inv,
     Iso.symm_hom, pullId_hom_naturality, Iso.hom_inv_id_assoc, pullId_inv_naturality]
 
-/-- The inverse fibre component of `isoMk`, with the transport fixed by `h.symm`. -/
+/-- The inverse fibre component of {name}`isoMk`, with the transport fixed by {lean}`h.symm`. -/
 @[simp]
 lemma isoMk_inv_fiber {X Y : Obj F T} (h : X.base = Y.base)
     (e : X.fiber ≅ (pull F (vert h)).obj Y.fiber) :
@@ -387,16 +401,17 @@ lemma isoMk_inv_fiber {X Y : Obj F T} (h : X.base = Y.base)
   let fiber (φ : Y ⟶ X) : Y.fiber ⟶ (pull F (vert h.symm)).obj X.fiber := Hom.fiber φ
   exact congrArg fiber (isoMk_inv h e)
 
-/-- If the fibres of `F` are groupoids, so are the fibres of `sigmaOver F`. -/
+/-- If the fibres of {lean}`F` are groupoids, so are the fibres of {lean}`sigmaOver F`. -/
 instance [∀ X, IsGroupoid (F.obj X)] : IsGroupoid (Obj F T) where
   all_isIso φ := isIso_of_isIso_fiber φ
 
-/-- The morphism `Over.mk (g ≫ a) ⟶ Over.mk a` of `Over S` with underlying morphism `g`. -/
+/-- The morphism {lean}`Over.mk (g ≫ a) ⟶ Over.mk a` of {lean}`Over S` with underlying morphism
+{lean}`g`. -/
 abbrev lift {T' : C} (g : T' ⟶ T) (a : T ⟶ S) : Over.mk (g ≫ a) ⟶ Over.mk a :=
   Over.homMk g
 
 variable (F) in
-/-- The pullback functor of `sigmaOver F` along `g : T' ⟶ T`. -/
+/-- The pullback functor of {lean}`sigmaOver F` along $`g : T' \longrightarrow T`. -/
 @[simps, reducible, expose]
 def map {T' : C} (g : T' ⟶ T) : Obj F T ⥤ Obj F T' where
   obj X := ⟨g ≫ X.base, (pull F (lift g X.base)).obj X.fiber⟩
@@ -430,7 +445,7 @@ def map {T' : C} (g : T' ⟶ T) : Obj F T ⥤ Obj F T' where
     rw [← pullId_hom_naturality, Functor.map_comp, Category.assoc]
 
 variable (F) in
-/-- The unit isomorphism of `sigmaOver F`. -/
+/-- The unit isomorphism of {lean}`sigmaOver F`. -/
 def mapId (T : C) : map F (𝟙 T) ≅ 𝟭 (Obj F T) :=
   NatIso.ofComponents (fun X ↦ isoMk (Category.id_comp X.base) (Iso.refl _)) (by
     rintro ⟨a, x⟩ ⟨b, y⟩ ⟨h, φ⟩
@@ -442,7 +457,7 @@ def mapId (T : C) : map F (𝟙 T) ≅ 𝟭 (Obj F T) :=
     simp)
 
 variable (F) in
-/-- The composition isomorphism of `sigmaOver F`, for a factorization `g ≫ f = fg`. -/
+/-- The composition isomorphism of {lean}`sigmaOver F`, for a factorization $`g \gg f = fg`. -/
 def mapComp {T T' T'' : C} (f : T' ⟶ T) (g : T'' ⟶ T') (fg : T'' ⟶ T) (h : g ≫ f = fg) :
     map F fg ≅ map F f ⋙ map F g :=
   NatIso.ofComponents (fun X ↦ isoMk (by simp [← h])
@@ -460,7 +475,7 @@ def mapComp {T T' T'' : C} (f : T' ⟶ T) (g : T'' ⟶ T') (fg : T'' ⟶ T) (h :
 lemma mapId_hom_app_fiber (T : C) (X : Obj F T) :
     Hom.fiber ((mapId F T).hom.app X) = 𝟙 ((pull F (lift (𝟙 T) X.base)).obj X.fiber) := (rfl)
 
-/-- The inverse unit uses the inverse unit of `F` followed by the comparison for the two
+/-- The inverse unit uses the inverse unit of {lean}`F` followed by the comparison for the two
 vertical maps. -/
 @[simp]
 lemma mapId_inv_app_fiber (T : C) (X : Obj F T) :
@@ -512,7 +527,7 @@ lemma pullId_inv_comp_eqIso_hom {X : Over S} (e e' : X ⟶ X) (he : e = 𝟙 X) 
   simp [eqIso]
 
 variable (F) in
-/-- Associativity of the composition isomorphisms of `sigmaOver F`. -/
+/-- Associativity of the composition isomorphisms of {lean}`sigmaOver F`. -/
 lemma mapComp_hom_app_comp_map_mapComp_hom_app {T₀ T₁ T₂ T₃ : C} (f : T₁ ⟶ T₀) (g : T₂ ⟶ T₁)
     (h : T₃ ⟶ T₂) (fg : T₂ ⟶ T₀) (gh : T₃ ⟶ T₁) (fgh : T₃ ⟶ T₀) (hfg : g ≫ f = fg)
     (hgh : h ≫ g = gh) (hfgh : h ≫ fg = fgh) (hfgh' : gh ≫ f = fgh) (X : Obj F T₀) :
@@ -531,7 +546,7 @@ lemma mapComp_hom_app_comp_map_mapComp_hom_app {T₀ T₁ T₂ T₃ : C} (f : T�
     pullComp_hom_comp_pullComp_hom, pullComp_hom_comp_map_comp_pullComp_inv]
 
 variable (F) in
-/-- Left unitality of the composition isomorphisms of `sigmaOver F`. -/
+/-- Left unitality of the composition isomorphisms of {lean}`sigmaOver F`. -/
 lemma mapComp_hom_app_comp_map_mapId_hom_app {T₀ T₁ : C} (f : T₁ ⟶ T₀) (hf : f ≫ 𝟙 T₀ = f)
     (X : Obj F T₀) :
     (mapComp F (𝟙 T₀) f f hf).hom.app X ≫ (map F f).map ((mapId F T₀).hom.app X) = 𝟙 _ := by
@@ -548,7 +563,7 @@ lemma mapComp_hom_app_comp_map_mapId_hom_app {T₀ T₁ : C} (f : T₁ ⟶ T₀)
   simp
 
 variable (F) in
-/-- Right unitality of the composition isomorphisms of `sigmaOver F`. -/
+/-- Right unitality of the composition isomorphisms of {lean}`sigmaOver F`. -/
 lemma mapComp_hom_app_comp_mapId_hom_app {T₀ T₁ : C} (f : T₁ ⟶ T₀) (hf : 𝟙 T₁ ≫ f = f)
     (X : Obj F T₀) :
     (mapComp F f (𝟙 T₁) f hf).hom.app X ≫ (mapId F T₁).hom.app ((map F f).obj X) = 𝟙 _ := by
@@ -566,8 +581,9 @@ end sigmaOver
 
 -- Component lemmas use the identification of the object type with `sigmaOver.Obj F T`.
 open sigmaOver in
-/-- The extension of a pseudofunctor `F` on `Over S` to `C`: its fibre over `T` consists of a
-morphism `a : T ⟶ S` and an object of the fibre of `F` over `Over.mk a`. -/
+/-- The extension of a pseudofunctor {lean}`F` on {lean}`Over S` to {lean}`C`: its fibre over $`T`
+consists of a morphism $`a : T \longrightarrow S` and an object of the fibre of {lean}`F` over
+$`\operatorname{Over.mk}(a)`. -/
 @[expose]
 def sigmaOver : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', max v u'} :=
   LocallyDiscrete.mkCatPseudofunctor (obj := fun T ↦ Cat.of (Obj F T.unop))
@@ -639,8 +655,8 @@ lemma lift_eq_vert {T : C} (e : T ⟶ T) (he : e = 𝟙 T) (a : T ⟶ S) :
     lift e a = vert (show e ≫ a = a by rw [he, Category.id_comp]) := by
   ext; simp [he]
 
-/-- The fibre of the flexible unit isomorphism of `sigmaOver F` is the comparison of `F` for the
-equal morphisms `lift u a` and `vert`. -/
+/-- The fibre of the flexible unit isomorphism of {lean}`sigmaOver F` is the comparison of {lean}`F`
+for the equal morphisms $`\operatorname{lift}(u, a)` and {name}`vert`. -/
 @[simp]
 lemma _root_.CategoryTheory.Pseudofunctor.sigmaOver_mapId'_hom_app_fiber
     {T : LocallyDiscrete Cᵒᵖ} (u : T ⟶ T) (hu : u = 𝟙 T) (X : Obj F T.as.unop) :
@@ -650,7 +666,7 @@ lemma _root_.CategoryTheory.Pseudofunctor.sigmaOver_mapId'_hom_app_fiber
   rw [mapId'_eq_mapId, sigmaOver_mapId_hom_app, mapId_hom_app_fiber]
   exact (congrArg Iso.hom (eqIso_refl F _ _ _)).symm
 
-/-- The flexible composition isomorphism of `sigmaOver F` is `sigmaOver.mapComp`. -/
+/-- The flexible composition isomorphism of {lean}`sigmaOver F` is {name}`sigmaOver.mapComp`. -/
 @[simp]
 lemma _root_.CategoryTheory.Pseudofunctor.sigmaOver_mapComp'_hom_app
     {T T' T'' : LocallyDiscrete Cᵒᵖ} (u : T ⟶ T') (v : T' ⟶ T'') (uv : T ⟶ T'')
@@ -662,8 +678,8 @@ lemma _root_.CategoryTheory.Pseudofunctor.sigmaOver_mapComp'_hom_app
   rfl
 
 variable (F) in
-/-- A comparison `pullComp` followed by the comparison `eqIso` for equal second factors is the
-comparison `pullComp` for the other second factor. -/
+/-- A comparison {name}`pullComp` followed by the comparison {name}`eqIso` for equal second factors
+is the comparison {name}`pullComp` for the other second factor. -/
 @[reassoc]
 lemma pullComp_hom_comp_map_eqIso_hom {X Y Z : Over S} (φ : X ⟶ Y) (ψ ψ' : Y ⟶ Z) (hψ : ψ = ψ')
     (χ : X ⟶ Z) (h : φ ≫ ψ = χ) (z : F.obj (.mk (op Z))) :
@@ -673,23 +689,24 @@ lemma pullComp_hom_comp_map_eqIso_hom {X Y Z : Over S} (φ : X ⟶ Y) (ψ ψ' : 
   simp
 
 variable (F) in
-/-- Two unit comparisons `pullId` for morphisms equal to the identity differ by `eqIso`. -/
+/-- Two unit comparisons {name}`pullId` for morphisms equal to the identity differ by {name}`eqIso`.
+-/
 lemma pullId_hom_comp_pullId_inv {X : Over S} (e e' : X ⟶ X) (he : e = 𝟙 X) (he' : e' = 𝟙 X)
     (x : F.obj (.mk (op X))) :
     (pullId F e he x).hom ≫ (pullId F e' he' x).inv = (eqIso F (he.trans he'.symm) x).hom := by
   subst he he'
   simp [eqIso]
 
-/-- The structure morphism of the source of a morphism `φ : Over.mk b ⟶ Over.mk a` factors as
-`φ.left ≫ a`. -/
+/-- The structure morphism of the source of a morphism {lean}`φ : Over.mk b ⟶ Over.mk a` factors as
+{lean}`φ.left ≫ a`. -/
 lemma base_eq_left_comp {T T' : C} {a : T ⟶ S} {b : T' ⟶ S} (φ : Over.mk b ⟶ Over.mk a) :
     b = φ.left ≫ a := by
   simpa using (Over.w φ).symm
 
 variable (F) in
-/-- The naturality of the inclusions `ι`: for `φ : Over.mk b ⟶ Over.mk a`, including the
-pullback of `x` along `φ` is the pullback in `sigmaOver F` along `φ.left` of the inclusion
-of `x`. -/
+/-- The naturality of the inclusions {name}`ι`: for {lean}`φ : Over.mk b ⟶ Over.mk a`, including the
+pullback of $`x` along {lean}`φ` is the pullback in {lean}`sigmaOver F` along {lean}`φ.left` of the
+inclusion of $`x`. -/
 def ιNatIso {T T' : C} {a : T ⟶ S} {b : T' ⟶ S} (φ : Over.mk b ⟶ Over.mk a) :
     pull F φ ⋙ ι F b ≅ ι F a ⋙ map F φ.left :=
   NatIso.ofComponents (fun y ↦ isoMk (base_eq_left_comp φ)
@@ -703,8 +720,8 @@ def ιNatIso {T T' : C} {a : T ⟶ S} {b : T' ⟶ S} (φ : Over.mk b ⟶ Over.mk
       -- right side still has the projection `(Obj.mk b _).base` for `b`; `dsimp only` reduces it.
       dsimp only)
 
-/-- The fibre component of `ιNatIso` is the comparison `pullComp` for the factorization of `φ`
-through the lift of `φ.left`. -/
+/-- The fibre component of {name}`ιNatIso` is the comparison {name}`pullComp` for the factorization
+of {lean}`φ` through the lift of {lean}`φ.left`. -/
 @[simp]
 lemma ιNatIso_hom_app_fiber {T T' : C} {a : T ⟶ S} {b : T' ⟶ S} (φ : Over.mk b ⟶ Over.mk a)
     (y : F.obj (.mk (op (Over.mk a)))) :
@@ -724,7 +741,7 @@ private lemma ιNatIso_mapId_aux {T : C} (a : T ⟶ S) (x : F.obj (.mk (op (Over
     Iso.trans_hom, Category.assoc, Iso.hom_inv_id, Category.comp_id, ← mapId'_eq_mapId]
   exact (pullId_hom_comp_pullId_inv F (𝟙 _) _ rfl (vert_rfl a) x).symm
 
-/-- The unit law of the strong transformation `ιStrongTrans`, componentwise. -/
+/-- The unit law of the strong transformation {forward}`ιStrongTrans`, componentwise. -/
 lemma ιNatIso_hom_app_comp_mapId_hom_app {T : C} (a : T ⟶ S)
     (x : F.obj (.mk (op (Over.mk a)))) :
     (ιNatIso F (𝟙 (Over.mk a))).hom.app x ≫
@@ -742,9 +759,9 @@ lemma ιNatIso_hom_app_comp_mapId_hom_app {T : C} (a : T ⟶ S)
   exact ιNatIso_mapId_aux F a x
 
 variable (F) in
-/-- The composition law of `ιStrongTrans` in the fibres of `F`: both sides are the comparison of
-`F` for the factorization of `ψ ≫ φ` through the vertical morphism `vert h₂` and the lifts of
-`ψ.left` and `φ.left`. -/
+/-- The composition law of {forward}`ιStrongTrans` in the fibres of {lean}`F`: both sides are the
+comparison of {lean}`F` for the factorization of $`\psi \gg \varphi` through the vertical morphism
+{lean}`vert h₂` and the lifts of {lean}`ψ.left` and {lean}`φ.left`. -/
 private lemma ιNatIso_mapComp_aux {T₀ T₁ T₂ : C} {a : T₀ ⟶ S} {b : T₁ ⟶ S} {c : T₂ ⟶ S}
     (φ : Over.mk b ⟶ Over.mk a) (ψ : Over.mk c ⟶ Over.mk b) (x : F.obj (.mk (op (Over.mk a))))
     (h₁ : (ψ ≫ φ).left ≫ a = ψ.left ≫ φ.left ≫ a) (h₂ : c = ψ.left ≫ φ.left ≫ a)
@@ -819,7 +836,7 @@ private lemma ιNatIso_mapComp_aux {T₀ T₁ T₂ : C} {a : T₀ ⟶ S} {b : T�
   erw [reassoc_of% e₄]
   rw [Iso.hom_inv_id, Category.comp_id]
 
-/-- The composition law of the strong transformation `ιStrongTrans`, componentwise. -/
+/-- The composition law of the strong transformation {forward}`ιStrongTrans`, componentwise. -/
 lemma ιNatIso_hom_app_comp_mapComp_hom_app {T₀ T₁ T₂ : C} {a : T₀ ⟶ S} {b : T₁ ⟶ S}
     {c : T₂ ⟶ S} (φ : Over.mk b ⟶ Over.mk a) (ψ : Over.mk c ⟶ Over.mk b)
     (x : F.obj (.mk (op (Over.mk a)))) :
@@ -847,9 +864,10 @@ lemma ιNatIso_hom_app_comp_mapComp_hom_app {T₀ T₁ T₂ : C} {a : T₀ ⟶ S
 end sigmaOver
 
 open sigmaOver in
-/-- The inclusion of a pseudofunctor `F` on `Over S` into the restriction to `Over S` of its
-extension `sigmaOver F`: over `Y : Over S` it is the fully faithful functor `ι F Y.hom`, sending
-`x` to the pair `(Y.hom, x)`. -/
+/-- The inclusion of a pseudofunctor {lean}`F` on {lean}`Over S` into the restriction to
+{lean}`Over S` of its extension {lean}`sigmaOver F`: over $`Y` in {lean}`Over S` it is the fully
+faithful functor {name}`ι` applied to {lean}`F` and {name}`CategoryTheory.Over.hom` of $`Y` (that
+is, Y.hom), sending $`x` to the pair of {name}`CategoryTheory.Over.hom` of $`Y` and $`x`. -/
 @[expose]
 def sigmaOver.ιStrongTrans (F : LocallyDiscrete (Over S)ᵒᵖ ⥤ᵖ Cat.{v', max v u'}) :
     StrongTrans F ((sigmaOver F).over S) where
@@ -867,14 +885,18 @@ def sigmaOver.ιStrongTrans (F : LocallyDiscrete (Over S)ᵒᵖ ⥤ᵖ Cat.{v', 
     Cat.comp_whiskerLeft_eq_whiskerRight_comp_associators _ _ _ _ _ fun x ↦
       ιNatIso_hom_app_comp_mapComp_hom_app f.as.unop g.as.unop x
 
-/-- The components of `ιStrongTrans` are the inclusions `ι`. -/
+/-- The components of
+{name (full := CategoryTheory.Pseudofunctor.sigmaOver.ιStrongTrans)}`ιStrongTrans` are the
+inclusions {name (full := CategoryTheory.Pseudofunctor.sigmaOver.ι)}`ι`. -/
 @[simp]
 lemma sigmaOver.ιStrongTrans_app_toFunctor (F : LocallyDiscrete (Over S)ᵒᵖ ⥤ᵖ Cat.{v', max v u'})
     (Y : LocallyDiscrete (Over S)ᵒᵖ) :
     ((ιStrongTrans F).app Y).toFunctor = ι F Y.as.unop.hom :=
   rfl
 
-/-- The naturality isomorphisms of `ιStrongTrans` are the isomorphisms `ιNatIso`. -/
+/-- The naturality isomorphisms of
+{name (full := CategoryTheory.Pseudofunctor.sigmaOver.ιStrongTrans)}`ιStrongTrans` are the
+isomorphisms {name (full := CategoryTheory.Pseudofunctor.sigmaOver.ιNatIso)}`ιNatIso`. -/
 @[simp]
 lemma sigmaOver.ιStrongTrans_naturality_hom_toNatTrans_app
     (F : LocallyDiscrete (Over S)ᵒᵖ ⥤ᵖ Cat.{v', max v u'}) {Y Y' : LocallyDiscrete (Over S)ᵒᵖ}

@@ -11,20 +11,22 @@ public import TauCeti.CategoryTheory.Comma.Reflection.Indecomposable
 public import TauCeti.CategoryTheory.Skeletal
 import TauCeti.CategoryTheory.Preadditive.Indecomposable
 
+set_option doc.verso true
+
 /-!
 # Reflection with a change of functor
 
-Compose the kernel and cokernel functors of `Comma.cokernelKernelAdjunction`
-with the equivalence transposing the structure map across a second adjunction.
-Suppose the target of the original functor has kernels and cokernels and every
-monomorphism and epimorphism there is normal. Reflection then gives an equivalence
-between objects with epic structure map and objects whose structure map has monic
-transpose.
+Compose the kernel and cokernel functors of
+{name (full := CategoryTheory.Comma.cokernelKernelAdjunction)}`Comma.cokernelKernelAdjunction` with
+the equivalence transposing the structure map across a second adjunction. Suppose the target of the
+original functor has kernels and cokernels and every monomorphism and epimorphism there is normal.
+Reflection then gives an equivalence between objects with epic structure map and objects whose
+structure map has monic transpose.
 
 For additive adjoints between preadditive categories with binary products, this
 equivalence restricts to indecomposables and induces a bijection of their isomorphism
 classes. The division-ring specialization is in
-`TauCeti.Algebra.Category.FGModuleCat.Vertex`.
+{module -checked}`TauCeti.Algebra.Category.FGModuleCat.Vertex`.
 
 ## Reference
 

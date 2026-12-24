@@ -7,24 +7,29 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Basic
 public import TauCeti.CategoryTheory.CategoryOfOperators.LM
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projection edges of the Assoc and LM operator nerves
 
 The functors from the associative and left-module categories of operators to finite pointed sets
-send the designated projections `ρ i` to the designated projections. This file records the
+send the designated projections $`\rho i` to the designated projections. This file records the
 corresponding equalities of edges of nerves.
 
 ## Main results
 
-* `TauCeti.Assoc.edgeMk_ρ_map_toFinPointed`, `TauCeti.LM.edgeMk_ρ_map_toFinPointed`: the nerve of
-  the projection to finite pointed sets preserves the edges of the designated projections.
-* `TauCeti.Assoc.edge_eq_edgeMk_ρ_of_map_edge`, `TauCeti.LM.edge_eq_edgeMk_ρ_of_map_edge`: an edge
-  over a designated projection is itself the designated projection edge.
+* {forward}`TauCeti.Assoc.edgeMk_ρ_map_toFinPointed`,
+  {forward}`TauCeti.LM.edgeMk_ρ_map_toFinPointed`: the nerve of the projection to finite pointed
+  sets preserves the edges of the designated projections.
+* {forward}`TauCeti.Assoc.edge_eq_edgeMk_ρ_of_map_edge`,
+  {forward}`TauCeti.LM.edge_eq_edgeMk_ρ_of_map_edge`: an edge over a designated projection is itself
+  the designated projection edge.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, §§4.1.1 and 4.2.1.
+* J. Lurie, _Higher Algebra_, §§4.1.1 and 4.2.1.
 -/
 
 public section
@@ -45,8 +50,8 @@ lemma Assoc.edgeMk_ρ_map_toFinPointed (a : Assoc.{u}) (i : Fin a.len) :
     (Assoc.toFinPointed_map _).trans (Assoc.ρ_base i)
   exact Edge.ext ((Edge.ofEq_edge _ _ _).trans (congrArg (fun g ↦ (nerve.edgeMk g).edge) h))
 
-/-- An edge of `N(Assoc^⊗)` starting at `⟨n⟩` and lying over the inert projection `ρ i` is the edge
-of `Assoc.ρ i`. -/
+/-- An edge of $`N(\mathrm{Assoc}^{\otimes})` starting at $`\langle n\rangle` and lying over the
+inert projection $`\rho i` is the edge of {lean}`Assoc.ρ i`. -/
 lemma Assoc.edge_eq_edgeMk_ρ_of_map_edge {a : Assoc.{u}} {x : (nerve Assoc.{u}) _⦋0⦌}
     (i : Fin a.len)
     (e : SSet.Edge (nerveEquiv.symm a) x)
@@ -72,8 +77,9 @@ lemma LM.edgeMk_ρ_map_toFinPointed (a : LM.{u}) (i : Fin a.len) :
     (LM.toFinPointed_map _).trans ((congrArg (·.base) (LM.ρ_toAssoc i)).trans (Assoc.ρ_base _))
   exact Edge.ext ((Edge.ofEq_edge _ _ _).trans (congrArg (fun g ↦ (nerve.edgeMk g).edge) h))
 
-/-- An edge of `N(LM^⊗)` starting at a word `a` and lying over the inert projection `ρ i` is the
-edge of `LM.ρ i`: in particular its target is the word of length one of the color of `i`. -/
+/-- An edge of $`N(\mathrm{LM}^{\otimes})` starting at a word {lean}`a` and lying over the inert
+projection $`\rho i` is the edge of {lean}`LM.ρ i`: in particular its target is the word of length
+one of the color of {lean}`i`. -/
 lemma LM.edge_eq_edgeMk_ρ_of_map_edge {a : LM.{u}} {x : (nerve LM.{u}) _⦋0⦌} (i : Fin a.len)
     (e : SSet.Edge (nerveEquiv.symm a) x)
     (he : (e.map (nerveMap toFinPointed.{u})).edge =

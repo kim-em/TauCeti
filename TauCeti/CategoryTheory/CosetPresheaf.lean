@@ -8,36 +8,43 @@ module
 public import Mathlib.Algebra.Category.Grp.Basic
 public import Mathlib.Algebra.Group.Action.TransferInstance
 public import Mathlib.GroupTheory.GroupAction.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The presheaf of left cosets of a subgroup presheaf
 
-Let `i : N ⟶ G` be a morphism of group-valued functors. The image of `N(X)` is a subgroup of
-`G(X)` for every `X`, compatibly with the functor maps. This file constructs the functor
-`X ↦ G(X)/i(N(X))` of left cosets, with its projection from `G` and its universal property: maps
-out of it are the natural maps out of `G` that are invariant under right multiplication by `N`.
-The image need not be normal, and `i` need not be injective. `G(X)` acts on the cosets on the
-left, naturally in `X`.
+Let $`i : N \longrightarrow G` be a morphism of group-valued functors. The image of $`N(X)` is a
+subgroup of $`G(X)` for every $`X`, compatibly with the functor maps. This file constructs the
+functor $`X \mapsto G(X)/i(N(X))` of left cosets, with its projection from $`G` and its universal
+property: maps out of it are the natural maps out of $`G` that are invariant under right
+multiplication by $`N`. The image need not be normal, and $`i` need not be injective. $`G(X)` acts
+on the cosets on the left, naturally in $`X`.
 
 The homogeneous quotients of affine groups by closed subgroups are of this form, after
 sheafification.
 
-The cosets are lifted to a larger universe `w'`, as sheafification on a large site requires; the
-functor of cosets without a lift is the case `w' = 0`, up to `ULift`.
+The cosets are lifted to a larger universe $`w'`, as sheafification on a large site requires; the
+functor of cosets without a lift is the case $`w' = 0`, up to {name}`ULift`.
 
 ## Main declarations
 
-* `TauCeti.CategoryTheory.cosetPresheaf i`: the functor of left cosets, with the class
-  `cosetPresheaf.mk i X g` of a section `g` and the comparison `cosetPresheaf.objEquiv` with the
+* {forward}`TauCeti.CategoryTheory.cosetPresheaf` applied to $`i`: the functor of left cosets, with
+  the class {forward (full := TauCeti.CategoryTheory.cosetPresheaf.mk)}`cosetPresheaf.mk` applied to
+  $`i`, $`X` and $`g` of a section $`g` and the comparison
+  {forward (full := TauCeti.CategoryTheory.cosetPresheaf.objEquiv)}`cosetPresheaf.objEquiv` with the
   quotient by the subgroup.
-* `TauCeti.CategoryTheory.cosetPresheaf.π`: the projection from `G`.
-* `TauCeti.CategoryTheory.cosetPresheaf.homEquiv`: the universal property, with inverse
-  `cosetPresheaf.desc`.
-* `TauCeti.CategoryTheory.cosetPresheaf.map`: the map induced by a morphism `G ⟶ G'` that carries
-  the image of `N` into the image of `N'`, equivariant for the left actions
-  (`cosetPresheaf.map_app_smul`), and injective at `X` exactly when `β` pulls the image of `N'`
-  back into the image of `N` (`cosetPresheaf.map_app_injective_iff`).
-* `TauCeti.CategoryTheory.cosetPresheaf.instMulAction`: the left action of `G(X)`.
+* {forward}`TauCeti.CategoryTheory.cosetPresheaf.π`: the projection from $`G`.
+* {forward}`TauCeti.CategoryTheory.cosetPresheaf.homEquiv`: the universal property, with inverse
+  {forward (full := TauCeti.CategoryTheory.cosetPresheaf.desc)}`cosetPresheaf.desc`.
+* {forward}`TauCeti.CategoryTheory.cosetPresheaf.map`: the map induced by a morphism
+  $`G \longrightarrow G'` that carries the image of $`N` into the image of $`N'`, equivariant for
+  the left actions
+  ({forward (full := TauCeti.CategoryTheory.cosetPresheaf.map_app_smul)}`cosetPresheaf.map_app_smul`),
+  and injective at $`X` exactly when $`\beta` pulls the image of $`N'` back into the image of $`N`
+  ({forward (full := TauCeti.CategoryTheory.cosetPresheaf.map_app_injective_iff)}`cosetPresheaf.map_app_injective_iff`).
+* {forward}`TauCeti.CategoryTheory.cosetPresheaf.instMulAction`: the left action of $`G(X)`.
 -/
 
 public section
@@ -50,7 +57,7 @@ noncomputable section
 
 variable {D : Type u} [Category.{v} D] {N G : D ⥤ GrpCat.{w}} (i : N ⟶ G)
 
-/-- A functor map of `G` carries the image of `N` into the image of `N`. -/
+/-- A functor map of {lean}`G` carries the image of {lean}`N` into the image of {lean}`N`. -/
 theorem CategoryTheory.NatTrans.map_mem_range_app {X Y : D} (f : X ⟶ Y) {g : G.obj X}
     (hg : g ∈ (i.app X).hom.range) :
     (G.map f).hom g ∈ (i.app Y).hom.range := by
@@ -59,7 +66,8 @@ theorem CategoryTheory.NatTrans.map_mem_range_app {X Y : D} (f : X ⟶ Y) {g : G
 
 namespace TauCeti.CategoryTheory
 
-/-- The functor `X ↦ G(X)/i(N(X))` of left cosets of the image of `i : N ⟶ G`. -/
+/-- The functor $`X \mapsto G(X)/i(N(X))` of left cosets of the image of $`i : N \longrightarrow G`.
+-/
 def cosetPresheaf : D ⥤ Type (max w w') where
   obj X := ULift.{w'} (G.obj X ⧸ (i.app X).hom.range)
   map f := ↾fun q ↦ ULift.up <| Quotient.map' (G.map f).hom (fun x y hxy ↦ by
@@ -80,7 +88,7 @@ def objEquiv (X : D) :
     (cosetPresheaf.{w'} i).obj X ≃ G.obj X ⧸ (i.app X).hom.range :=
   Equiv.ulift
 
-/-- The left coset of a section of `G`. -/
+/-- The left coset of a section of {lean}`G`. -/
 def mk (X : D) (g : G.obj X) : (cosetPresheaf.{w'} i).obj X :=
   (objEquiv i X).symm (QuotientGroup.mk g)
 
@@ -108,13 +116,14 @@ theorem induction_on {X : D} {P : (cosetPresheaf.{w'} i).obj X → Prop}
   obtain ⟨g, rfl⟩ := mk_surjective i X q
   exact h g
 
-/-- Two sections of `G` have the same coset exactly when they differ on the right by a section in
-the image of `N`. -/
+/-- Two sections of {lean}`G` have the same coset exactly when they differ on the right by a section
+in the image of {lean}`N`. -/
 theorem mk_eq_mk_iff (X : D) (g g' : G.obj X) :
     mk.{w'} i X g = mk i X g' ↔ g⁻¹ * g' ∈ (i.app X).hom.range :=
   (objEquiv i X).symm.injective.eq_iff.trans QuotientGroup.eq
 
-/-- Multiplying a representative on the right by the image of `N` does not change its coset. -/
+/-- Multiplying a representative on the right by the image of {lean}`N` does not change its coset.
+-/
 theorem mk_mul_of_mem {X : D} (g : G.obj X) {n : G.obj X} (hn : n ∈ (i.app X).hom.range) :
     mk.{w'} i X (g * n) = mk i X g :=
   congrArg (objEquiv i X).symm (QuotientGroup.mk_mul_of_mem g hn)
@@ -125,8 +134,8 @@ theorem map_mk {X Y : D} (f : X ⟶ Y) (g : G.obj X) :
     (cosetPresheaf.{w'} i).map f (mk i X g) = mk i Y (G.map f g) :=
   (rfl)
 
-/-- Let a map `u` of cosets be given on representatives by a homomorphism `φ`. It is injective
-exactly when `φ` pulls the second subgroup back into the first one. -/
+/-- Let a map {lean}`u` of cosets be given on representatives by a homomorphism {lean}`φ`. It is
+injective exactly when {lean}`φ` pulls the second subgroup back into the first one. -/
 private theorem injective_iff_of_apply_mk {N₁ G₁ N₂ G₂ : D ⥤ GrpCat.{w}} {i₁ : N₁ ⟶ G₁}
     {i₂ : N₂ ⟶ G₂} {X Y : D} {φ : G₁.obj X →* G₂.obj Y}
     {u : (cosetPresheaf.{w'} i₁).obj X → (cosetPresheaf.{w'} i₂).obj Y}
@@ -142,7 +151,7 @@ private theorem injective_iff_of_apply_mk {N₁ G₁ N₂ G₂ : D ⥤ GrpCat.{w
     rw [hu, hu, mk_eq_mk_iff, ← map_inv, ← map_mul] at hqq'
     exact (mk_eq_mk_iff i₁ X g g').2 (h _ hqq')
 
-/-- The projection from `G` onto its left cosets. -/
+/-- The projection from {lean}`G` onto its left cosets. -/
 def π : (G ⋙ forget GrpCat.{w}) ⋙ uliftFunctor.{w'} ⟶ cosetPresheaf.{w'} i where
   app X := ↾fun g ↦ mk i X g.down
   naturality _ _ _ := rfl
@@ -153,12 +162,12 @@ theorem π_app_up (X : D) (g : G.obj X) :
     dsimp% (π.{w'} i).app X (ULift.up g) = mk i X g :=
   (rfl)
 
-/-- Every section of the coset presheaf lifts to `G`. -/
+/-- Every section of the coset presheaf lifts to {lean}`G`. -/
 theorem π_app_surjective (X : D) : Function.Surjective ((π.{w'} i).app X) := fun q ↦ by
   obtain ⟨g, rfl⟩ := mk_surjective i X q
   exact ⟨ULift.up g, π_app_up i X g⟩
 
-/-- A map out of the coset presheaf is determined by its restriction to `G`. -/
+/-- A map out of the coset presheaf is determined by its restriction to {lean}`G`. -/
 theorem hom_ext {F : D ⥤ Type (max w w')} {f f' : cosetPresheaf.{w'} i ⟶ F}
     (h : π i ≫ f = π i ≫ f') : f = f' := by
   ext X q
@@ -171,8 +180,8 @@ variable {F : D ⥤ Type (max w w')} (f : (G ⋙ forget GrpCat.{w}) ⋙ uliftFun
   (hf : ∀ (X : D) (g : G.obj X) (n : (i.app X).hom.range),
     f.app X (ULift.up (g * n.val)) = f.app X (ULift.up g))
 
-/-- A natural map out of `G` that is invariant under right multiplication by the image of `N`
-descends to the coset presheaf. -/
+/-- A natural map out of {lean}`G` that is invariant under right multiplication by the image of
+{lean}`N` descends to the coset presheaf. -/
 def desc : cosetPresheaf.{w'} i ⟶ F where
   app X := ↾fun q ↦ Quotient.liftOn' (objEquiv i X q) (fun g ↦ f.app X (ULift.up g))
     (fun g g' hgg' ↦ by
@@ -197,8 +206,8 @@ theorem π_desc : π i ≫ desc i f hf = f := by
 
 end desc
 
-/-- **The universal property of the coset presheaf.** Maps out of it are the natural maps out of
-`G` that are invariant under right multiplication by the image of `N`. -/
+/-- *The universal property of the coset presheaf.* Maps out of it are the natural maps out of
+{lean}`G` that are invariant under right multiplication by the image of {lean}`N`. -/
 def homEquiv (F : D ⥤ Type (max w w')) :
     (cosetPresheaf.{w'} i ⟶ F) ≃
       {f : (G ⋙ forget GrpCat.{w}) ⋙ uliftFunctor.{w'} ⟶ F //
@@ -228,8 +237,8 @@ section map
 
 variable {N' G' N'' G'' : D ⥤ GrpCat.{w}} {i} {i' : N' ⟶ G'} {i'' : N'' ⟶ G''}
 
-/-- The map of coset presheaves induced by a morphism `β : G ⟶ G'` that carries the image of `N`
-into the image of `N'`. -/
+/-- The map of coset presheaves induced by a morphism $`\beta : G \longrightarrow G'` that carries
+the image of {lean}`N` into the image of {lean}`N'`. -/
 def map (β : G ⟶ G')
     (h : ∀ X, ∀ n ∈ (i.app X).hom.range, β.app X n ∈ (i'.app X).hom.range) :
     cosetPresheaf.{w'} i ⟶ cosetPresheaf.{w'} i' :=
@@ -237,7 +246,7 @@ def map (β : G ⟶ G')
     fun X g n ↦ (congrArg (mk i' X) (map_mul (β.app X).hom g n.val)).trans
       (mk_mul_of_mem i' _ (h X n.val n.property))
 
-/-- The induced map of coset presheaves applies `β` to representatives. -/
+/-- The induced map of coset presheaves applies {lean}`β` to representatives. -/
 @[simp]
 theorem map_app_mk (β : G ⟶ G')
     (h : ∀ X, ∀ n ∈ (i.app X).hom.range, β.app X n ∈ (i'.app X).hom.range)
@@ -253,7 +262,7 @@ theorem π_map (β : G ⟶ G')
       Functor.whiskerRight (Functor.whiskerRight β (forget GrpCat)) uliftFunctor ≫ π i' :=
   π_desc i _ _
 
-/-- The identity of `G` induces the identity of the coset presheaf. -/
+/-- The identity of {lean}`G` induces the identity of the coset presheaf. -/
 @[simp]
 theorem map_id
     (h : ∀ X, ∀ n ∈ (i.app X).hom.range, NatTrans.app (𝟙 G) X n ∈ (i.app X).hom.range) :
@@ -273,8 +282,8 @@ theorem map_comp_map (β : G ⟶ G') (β' : G' ⟶ G'')
   induction q using induction_on i with
   | h g => simp
 
-/-- The induced map of coset presheaves is injective at `X` exactly when `β` pulls the image of
-`N'` back into the image of `N`. -/
+/-- The induced map of coset presheaves is injective at {lean}`X` exactly when {lean}`β` pulls the
+image of {lean}`N'` back into the image of {lean}`N`. -/
 theorem map_app_injective_iff (β : G ⟶ G')
     (h : ∀ X, ∀ n ∈ (i.app X).hom.range, β.app X n ∈ (i'.app X).hom.range) (X : D) :
     Function.Injective ((map.{w'} β h).app X) ↔
@@ -283,18 +292,18 @@ theorem map_app_injective_iff (β : G ⟶ G')
 
 end map
 
-/-- The coset presheaf sends `f` to an injective map exactly when `G.map f` pulls the image of `N`
-back into the image of `N`. -/
+/-- The coset presheaf sends {lean}`f` to an injective map exactly when {lean}`G.map f` pulls the
+image of {lean}`N` back into the image of {lean}`N`. -/
 theorem map_injective_iff {X Y : D} (f : X ⟶ Y) :
     Function.Injective ((cosetPresheaf.{w'} i).map f) ↔
       ∀ g : G.obj X, G.map f g ∈ (i.app Y).hom.range → g ∈ (i.app X).hom.range :=
   injective_iff_of_apply_mk (φ := (G.map f).hom) (map_mk i f)
 
-/-- `G(X)` acts on the left cosets by left multiplication. -/
+/-- $`G(X)` acts on the left cosets by left multiplication. -/
 instance instMulAction (X : D) : MulAction (G.obj X) ((cosetPresheaf.{w'} i).obj X) :=
   (objEquiv i X).mulAction (G.obj X)
 
-/-- A section `x` of `G` sends the coset of `g` to the coset of `xg`. -/
+/-- A section {lean}`x` of {lean}`G` sends the coset of {lean}`g` to the coset of $`xg`. -/
 @[simp]
 theorem smul_mk (X : D) (x g : G.obj X) : x • mk.{w'} i X g = mk i X (x * g) :=
   (rfl)

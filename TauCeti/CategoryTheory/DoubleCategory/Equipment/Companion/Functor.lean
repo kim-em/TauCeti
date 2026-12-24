@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Lax
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Oplax
 
+set_option doc.verso true
+
 /-!
 # Companion and conjoint comparisons for double functors
 

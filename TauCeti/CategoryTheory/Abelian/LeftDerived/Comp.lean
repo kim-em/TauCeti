@@ -10,25 +10,33 @@ public import TauCeti.Algebra.Homology.HomotopyCategory.PreservesHomology
 
 import TauCeti.Algebra.Homology.HomotopyCategory.Functor
 import TauCeti.CategoryTheory.Abelian.LeftDerived
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left derived functors commute with homology-preserving functors
 
-For additive functors `F : C ⥤ D`, `U : D ⥤ E`, and `G : C ⥤ E` between abelian categories, if
-`U` preserves homology and `e : F ⋙ U ≅ G`, then `F.leftDerived n ⋙ U ≅ G.leftDerived n`
-(`CategoryTheory.Functor.leftDerivedCompIso`). This is the left-derived counterpart of
-`CategoryTheory.Functor.rightDerivedCompIso` (with identity on the source category).
+For additive functors $`F : C \to D`, $`U : D \to E`, and $`G : C \to E` between abelian categories,
+if $`U` preserves homology and $`e : U \circ F \cong G`, then $`U \circ L_n F \cong L_n G`
+({forward}`CategoryTheory.Functor.leftDerivedCompIso`). This is the left-derived counterpart of
+{name (scope := "TauCeti.CategoryTheory.Abelian.RightDerived")}`CategoryTheory.Functor.rightDerivedCompIso`
+(with identity on the source category).
 
-The comparison is natural in compatible natural transformations `τ : F₁ ⟶ F₂` and `σ : G₁ ⟶ G₂`
-(`CategoryTheory.Functor.leftDerivedCompIso_naturality`) and in the homology-preserving
-functor `U` (`CategoryTheory.Functor.leftDerivedCompIso_naturality_right`), and on any projective
-resolution `P` of `X` it agrees with `U.mapHomologicalComplexCompHomologyFunctorIso` and
-`Functor.mapHomologicalComplexCompIso e` (`leftDerivedCompIso_hom_app_projectiveResolution`).
+The comparison is natural in compatible natural transformations $`\tau : F_1 \longrightarrow F_2`
+and $`\sigma : G_1 \longrightarrow G_2`
+({forward}`CategoryTheory.Functor.leftDerivedCompIso_naturality`) and in the homology-preserving
+functor $`U` ({forward}`CategoryTheory.Functor.leftDerivedCompIso_naturality_right`), and on any
+projective resolution $`P` of $`X` it agrees with
+{name}`CategoryTheory.Functor.mapHomologicalComplexCompHomologyFunctorIso` of $`U` and
+{name}`CategoryTheory.Functor.mapHomologicalComplexCompIso` applied to $`e`
+({forward (full := CategoryTheory.Functor.leftDerivedCompIso_hom_app_projectiveResolution)}`leftDerivedCompIso_hom_app_projectiveResolution`).
 
-Dually, for `V : B ⥤ C` preserving homology and projective objects (for instance an equivalence of
-abelian categories) and `e : V ⋙ F ≅ G`, computing `LₙF` on the image under `V` of a projective
-resolution gives `V ⋙ LₙF ≅ LₙG` (`CategoryTheory.Functor.leftDerivedPrecompIso`), again natural in
-compatible natural transformations (`CategoryTheory.Functor.leftDerivedPrecompIso_naturality`).
+Dually, for $`V : B \to C` preserving homology and projective objects (for instance an equivalence
+of abelian categories) and $`e : F \circ V \cong G`, computing $`L_nF` on the image under $`V` of a
+projective resolution gives $`L_n F \circ V \cong L_n G`
+({forward}`CategoryTheory.Functor.leftDerivedPrecompIso`), again natural in compatible natural
+transformations ({forward}`CategoryTheory.Functor.leftDerivedPrecompIso_naturality`).
 -/
 
 public section
@@ -44,8 +52,8 @@ section Comp
 variable {C D E : Type*} [Category* C] [Category* D] [Category* E]
   [Abelian C] [HasProjectiveResolutions C] [Abelian D] [Abelian E]
 
-/-- **Left derived functors commute with homology-preserving functors.** Given `e : F ⋙ U ≅ G`
-with `U` preserving homology, `LₙF ⋙ U ≅ LₙG` for every `n`. -/
+/-- *Left derived functors commute with homology-preserving functors.* Given {lean}`e : F ⋙ U ≅ G`
+with {lean}`U` preserving homology, $`U \circ L_n F \cong L_n G` for every {lean}`n`. -/
 def leftDerivedCompIso (F : C ⥤ D) [F.Additive] (U : D ⥤ E) [U.Additive] [U.PreservesHomology]
     (G : C ⥤ E) [G.Additive] (e : F ⋙ U ≅ G) (n : ℕ) :
     F.leftDerived n ⋙ U ≅ G.leftDerived n :=
@@ -58,8 +66,9 @@ def leftDerivedCompIso (F : C ⥤ D) [F.Additive] (U : D ⥤ E) [U.Additive] [U.
       (Functor.associator _ _ _ ≪≫
         isoWhiskerLeft (projectiveResolutions C) (Functor.mapHomotopyCategoryCompIso e _)) _
 
-/-- On any projective resolution `P` of `X`, the component of `leftDerivedCompIso` conjugates the
-homology-commutation isomorphism of `U` and the complex comparison of `e` by `isoLeftDerivedObj`. -/
+/-- On any projective resolution {lean}`P` of {lean}`X`, the component of {name}`leftDerivedCompIso`
+conjugates the homology-commutation isomorphism of {lean}`U` and the complex comparison of {lean}`e`
+by {name (full := CategoryTheory.ProjectiveResolution.isoLeftDerivedObj)}`isoLeftDerivedObj`. -/
 @[reassoc]
 theorem leftDerivedCompIso_hom_app_projectiveResolution (F : C ⥤ D) [F.Additive]
     (U : D ⥤ E) [U.Additive] [U.PreservesHomology] (G : C ⥤ E) [G.Additive] (e : F ⋙ U ≅ G)
@@ -113,8 +122,8 @@ theorem leftDerivedCompIso_hom_app_projectiveResolution (F : C ⥤ D) [F.Additiv
     hF.hom.naturality ((Functor.mapHomologicalComplexCompIso e (.down ℕ)).hom.app P.complex)
   rw [hfac, Iso.inv_hom_id_app_assoc]
 
-/-- Naturality of `leftDerivedCompIso` in compatible natural transformations `τ : F₁ ⟶ F₂` and
-`σ : G₁ ⟶ G₂`. -/
+/-- Naturality of {name}`leftDerivedCompIso` in compatible natural transformations
+$`\tau : F_1 \longrightarrow F_2` and $`\sigma : G_1 \longrightarrow G_2`. -/
 @[reassoc]
 theorem leftDerivedCompIso_naturality {F₁ F₂ : C ⥤ D} {G₁ G₂ : C ⥤ E}
     [F₁.Additive] [F₂.Additive] [G₁.Additive] [G₂.Additive]
@@ -148,9 +157,9 @@ theorem leftDerivedCompIso_naturality {F₁ F₂ : C ⥤ D} {G₁ G₂ : C ⥤ E
   simp only [HomologicalComplex.homologyMap_comp] at hhom
   rw [reassoc_of% hU, hhom]
 
-/-- Naturality of `leftDerivedCompIso` in the homology-preserving functor: for compatible natural
-transformations `σ : U₁ ⟶ U₂` and `τ : G₁ ⟶ G₂`, whiskering `LₙF` with `σ` corresponds to
-`Lₙτ`. -/
+/-- Naturality of {name}`leftDerivedCompIso` in the homology-preserving functor: for compatible
+natural transformations $`\sigma : U_1 \longrightarrow U_2` and $`\tau : G_1 \longrightarrow G_2`,
+whiskering $`L_nF` with {lean}`σ` corresponds to $`L_n\tau`. -/
 @[reassoc]
 theorem leftDerivedCompIso_naturality_right (F : C ⥤ D) [F.Additive] {U₁ U₂ : D ⥤ E}
     [U₁.Additive] [U₁.PreservesHomology] [U₂.Additive] [U₂.PreservesHomology]
@@ -189,8 +198,8 @@ section Precomp
 
 variable {B C D : Type*} [Category* B] [Category* C] [Category* D]
 
-/-- A functor preserving homology and projective objects sends a chain map lifting `f` between
-projective resolutions to a chain map lifting `V.map f` between the image resolutions. -/
+/-- A functor preserving homology and projective objects sends a chain map lifting {lean}`f` between
+projective resolutions to a chain map lifting {lean}`V.map f` between the image resolutions. -/
 theorem mapHomologicalComplex_map_f_zero_comp_mapProjectiveResolution_π_f_zero
     [Limits.HasZeroObject B] [Preadditive B] [Limits.HasZeroObject C] [Preadditive C]
     [CategoryWithHomology C] (V : B ⥤ C) [V.Additive] [V.PreservesHomology]
@@ -210,7 +219,8 @@ variable [Abelian B] [HasProjectiveResolutions B] [Abelian C] [HasProjectiveReso
   [Abelian D] {V : B ⥤ C} [V.Additive] [V.PreservesHomology] [V.PreservesProjectiveObjects]
   {F : C ⥤ D} [F.Additive] {G : B ⥤ D} [G.Additive]
 
-/-- The comparison `LₙF(V X) ≅ LₙG(X)` computed on a projective resolution `P` of `X`. -/
+/-- The comparison $`L_nF(V X) \cong L_nG(X)` computed on a projective resolution {lean}`P` of
+{lean}`X`. -/
 private def precompIsoOfResolution (e : V ⋙ F ≅ G) (n : ℕ) {X : B}
     (P : ProjectiveResolution X) : (F.leftDerived n).obj (V.obj X) ≅ (G.leftDerived n).obj X :=
   (V.mapProjectiveResolution P).isoLeftDerivedObj F n ≪≫
@@ -240,17 +250,20 @@ private theorem precompIsoOfResolution_naturality (e : V ⋙ F ≅ G) (n : ℕ) 
     ((mapHomologicalComplexCompIso e _).hom.naturality φ)).trans (H.map_comp _ _))
 
 variable (V) in
-/-- **Left derived functors commute with precomposition by exact functors preserving
-projectives.** Given `e : V ⋙ F ≅ G` with `V` preserving homology and projective objects,
-`V ⋙ LₙF ≅ LₙG` for every `n`. Typical examples of `V` are equivalences of abelian categories. -/
+/-- *Left derived functors commute with precomposition by exact functors preserving projectives.*
+Given {lean}`e : V ⋙ F ≅ G` with {lean}`V` preserving homology and projective objects,
+$`L_n F \circ V \cong L_n G` for every {lean}`n`. Typical examples of {lean}`V` are equivalences of
+abelian categories. -/
 def leftDerivedPrecompIso (e : V ⋙ F ≅ G) (n : ℕ) :
     V ⋙ F.leftDerived n ≅ G.leftDerived n :=
   NatIso.ofComponents (fun X ↦ precompIsoOfResolution e n (projectiveResolution X))
     fun f ↦ precompIsoOfResolution_naturality e n f _ _ _
       (ProjectiveResolution.lift_commutes_zero f (projectiveResolution _) (projectiveResolution _))
 
-/-- On any projective resolution `P` of `X`, the component of `leftDerivedPrecompIso` is the
-complex comparison of `e`, conjugated by `isoLeftDerivedObj` for `P` and its image under `V`. -/
+/-- On any projective resolution {lean}`P` of {lean}`X`, the component of
+{name}`leftDerivedPrecompIso` is the complex comparison of {lean}`e`, conjugated by
+{name (full := CategoryTheory.ProjectiveResolution.isoLeftDerivedObj)}`isoLeftDerivedObj` for
+{lean}`P` and its image under {lean}`V`. -/
 @[reassoc]
 theorem leftDerivedPrecompIso_hom_app_projectiveResolution (e : V ⋙ F ≅ G) (n : ℕ) {X : B}
     (P : ProjectiveResolution X) :
@@ -270,8 +283,8 @@ theorem leftDerivedPrecompIso_hom_app_projectiveResolution (e : V ⋙ F ≅ G) (
   exact congrArg (_ ≫ ·)
     ((Functor.mapIso_hom _ _).trans (HomologicalComplex.homologyFunctor_map _ _ _ _))
 
-/-- Naturality of `leftDerivedPrecompIso` in compatible natural transformations `τ : F₁ ⟶ F₂` and
-`σ : G₁ ⟶ G₂`. -/
+/-- Naturality of {name}`leftDerivedPrecompIso` in compatible natural transformations
+$`\tau : F_1 \longrightarrow F_2` and $`\sigma : G_1 \longrightarrow G_2`. -/
 @[reassoc]
 theorem leftDerivedPrecompIso_naturality {F₁ F₂ : C ⥤ D} {G₁ G₂ : B ⥤ D}
     [F₁.Additive] [F₂.Additive] [G₁.Additive] [G₂.Additive]

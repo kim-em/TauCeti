@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Adhesive.PushoutProduct
 public import Mathlib.CategoryTheory.LiftingProperties.ParametrizedAdjunction
 public import Mathlib.CategoryTheory.MorphismProperty.LiftingProperty
 
+set_option doc.verso true
+
 /-!
 # Pullback-homs and lifting against monomorphisms
 
@@ -17,10 +19,10 @@ and a map lifting against all monomorphisms again lifts against all
 monomorphisms. This supplies the trivial-fibration case of the mapping-space
 corner axiom, for example in simplicial sets.
 
-The result combines Mathlib's parametrized lifting adjunction with Jack
-McKoen's theorem that pushout-products of monomorphisms in adhesive cartesian
-monoidal categories are monomorphisms. It uses the native
-`Functor.PullbackObjObj` and assumes no model structure.
+The result combines Mathlib's parametrized lifting adjunction with Jack McKoen's theorem that
+pushout-products of monomorphisms in adhesive cartesian monoidal categories are monomorphisms. It
+uses the native {name (full := CategoryTheory.Functor.PullbackObjObj)}`Functor.PullbackObjObj` and
+assumes no model structure.
 -/
 
 public section

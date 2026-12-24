@@ -8,17 +8,20 @@ module
 public import TauCeti.CategoryTheory.DG.HomotopyCategory
 public import Mathlib.CategoryTheory.Enriched.Ordinary.Basic
 public import Mathlib.CategoryTheory.Whiskering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed morphisms and the underlying category of a DG category
 
-Mathlib's `ForgetEnrichment` regards a morphism of an enriched category as a map from the tensor
-unit to a Hom object.  For a DG category, such a map is exactly a closed morphism of degree zero.
-This file makes the comparison explicit and sends a closed morphism to its class in `H⁰`.
-Precomposition with that quotient functor is fully faithful: natural transformations between
-functors out of `H⁰` are determined by their components on closed objects, and naturality can
-be checked on closed representatives. A functor out of the closed category which identifies
-closed morphisms with the same class descends to `H⁰` (`TauCeti.DGHomotopyCategory.lift`).
+Mathlib's {name}`CategoryTheory.ForgetEnrichment` regards a morphism of an enriched category as a
+map from the tensor unit to a Hom object. For a DG category, such a map is exactly a closed morphism
+of degree zero. This file makes the comparison explicit and sends a closed morphism to its class in
+$`H^0`. Precomposition with that quotient functor is fully faithful: natural transformations between
+functors out of $`H^0` are determined by their components on closed objects, and naturality can be
+checked on closed representatives. A functor out of the closed category which identifies closed
+morphisms with the same class descends to $`H^0` ({forward}`TauCeti.DGHomotopyCategory.lift`).
 
 The underlying category is used rather than introducing a second category of cocycles.  This
 allows Mathlib's enriched functors and natural transformations to act on closed morphisms without
@@ -26,11 +29,15 @@ copying their definitions.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 1.
-* David Wärn and the Mathlib contributors, `Mathlib.CategoryTheory.Quotient`, especially
-  `Quotient.natTransLift`, `Quotient.full_whiskeringLeft_functor`, and
-  `Quotient.faithful_whiskeringLeft_functor`, and `Quotient.lift`. The descent proofs below
-  adapt their lifting arguments to `dgClosedToHomotopy`.
+* B. Keller, _Deriving DG categories_, Section 1.
+* David Wärn and the Mathlib contributors, {module -checked}`Mathlib.CategoryTheory.Quotient`,
+  especially
+  {name (scope := "Mathlib.CategoryTheory.Quotient")}`CategoryTheory.Quotient.natTransLift`,
+  {name (scope := "Mathlib.CategoryTheory.Quotient")}`CategoryTheory.Quotient.full_whiskeringLeft_functor`,
+  and
+  {name (scope := "Mathlib.CategoryTheory.Quotient")}`CategoryTheory.Quotient.faithful_whiskeringLeft_functor`,
+  and {name}`Quotient.lift`. The descent proofs below adapt their lifting arguments to
+  {forward (full := TauCeti.dgClosedToHomotopy)}`dgClosedToHomotopy`.
 -/
 
 public section
@@ -87,7 +94,7 @@ noncomputable def dgClosedHomOf {X Y : C} (f : DGHom R 0 X Y)
         LinearMap.toSpanSingleton_apply_one, ModuleCat.hom_zero, LinearMap.zero_apply] using
         (mem_dgCycles R).mp hf
 
-/-- Extracting the closed morphism from `dgClosedHomOf` recovers its input. -/
+/-- Extracting the closed morphism from {name}`dgClosedHomOf` recovers its input. -/
 @[simp]
 theorem dgClosedHom_dgClosedHomOf {X Y : C} (f : DGHom R 0 X Y)
     (hf : f ∈ dgCycles R X Y) : dgClosedHom R (dgClosedHomOf R f hf) = f := by
@@ -178,8 +185,8 @@ theorem dgClosedHom_comp
   rw [← ModuleCat.comp_apply, ← dgCompMap_def]
   exact dgCompMap_tmul R (by omega) _ _
 
-/-- Enriched postcomposition `eHomWhiskerLeft` with an underlying morphism `g` postcomposes a
-homogeneous morphism with the closed component of `g`. -/
+/-- Enriched postcomposition {name}`eHomWhiskerLeft` with an underlying morphism {lean}`g`
+postcomposes a homogeneous morphism with the closed component of {lean}`g`. -/
 @[simp]
 theorem eHomWhiskerLeft_f_apply (X : ForgetEnrichment (CochainComplex (ModuleCat.{v} R) ℤ) C)
     {Y Z : ForgetEnrichment (CochainComplex (ModuleCat.{v} R) ℤ) C} (g : Y ⟶ Z) (p : ℤ)
@@ -193,8 +200,8 @@ theorem eHomWhiskerLeft_f_apply (X : ForgetEnrichment (CochainComplex (ModuleCat
   rw [← dgCompMap_tmul, dgCompMap_def]
   rfl
 
-/-- Enriched precomposition `eHomWhiskerRight` with an underlying morphism `g` precomposes a
-homogeneous morphism with the closed component of `g`. -/
+/-- Enriched precomposition {name}`eHomWhiskerRight` with an underlying morphism {lean}`g`
+precomposes a homogeneous morphism with the closed component of {lean}`g`. -/
 @[simp]
 theorem eHomWhiskerRight_f_apply {X Y : ForgetEnrichment (CochainComplex (ModuleCat.{v} R) ℤ) C}
     (g : X ⟶ Y) (Z : ForgetEnrichment (CochainComplex (ModuleCat.{v} R) ℤ) C) (p : ℤ)
@@ -225,7 +232,7 @@ theorem dgClosedHomOf_dgCompZero {X Y Z : C} (f : DGHom R 0 X Y) (g : DGHom R 0 
   apply dgClosedHom_injective R
   simp
 
-/-- The canonical functor from closed degree-zero morphisms to their classes in `H⁰`.
+/-- The canonical functor from closed degree-zero morphisms to their classes in $`H^0`.
 It is the identity on the underlying objects. -/
 @[expose]
 noncomputable def dgClosedToHomotopy :
@@ -266,7 +273,7 @@ theorem dgClosedToHomotopy_map_dgClosedHomOf {X Y : C} (f : DGHom R 0 X Y)
   simp only [dgClosedHom_dgClosedHomOf]
   congr
 
-/-- Every morphism in `H⁰(C)` has a representative in the underlying closed category. -/
+/-- Every morphism in $`H^0(C)` has a representative in the underlying closed category. -/
 instance full_dgClosedToHomotopy : (dgClosedToHomotopy (C := C) R).Full where
   map_surjective := by
     intro X Y c
@@ -284,7 +291,7 @@ instance full_dgClosedToHomotopy : (dgClosedToHomotopy (C := C) R).Full where
       rw [DGHomotopyCategory.homOf_def]
       exact hfc)
 
-/-- Two underlying closed morphisms have the same class in `H⁰` precisely when their
+/-- Two underlying closed morphisms have the same class in $`H^0` precisely when their
 difference is a boundary. -/
 theorem dgClosedToHomotopy_map_eq_iff
     {X Y : ForgetEnrichment (CochainComplex (ModuleCat.{v} R) ℤ) C} (f g : X ⟶ Y) :
@@ -295,7 +302,7 @@ theorem dgClosedToHomotopy_map_eq_iff
   DGHomotopyCategory.homOf_eq_iff R
     (dgClosedHom_mem_dgCycles R f) (dgClosedHom_mem_dgCycles R g)
 
-/-- A closed morphism becomes zero in `H⁰` exactly when it is a boundary. -/
+/-- A closed morphism becomes zero in $`H^0` exactly when it is a boundary. -/
 theorem dgClosedToHomotopy_map_eq_zero_iff
     {X Y : ForgetEnrichment (CochainComplex (ModuleCat.{v} R) ℤ) C} (f : X ⟶ Y) :
     (dgClosedToHomotopy R).map f = 0 ↔
@@ -353,8 +360,8 @@ namespace DGHomotopyCategory
 variable {E}
 
 /-- A functor out of the closed degree-zero category which identifies closed morphisms with the
-same class in `H⁰` descends to the DG homotopy category. On objects it is `F` applied to the
-underlying DG object, and it sends the class of a closed morphism `f` to `F.map f`. -/
+same class in $`H^0` descends to the DG homotopy category. On objects it is {lean}`F` applied to the
+underlying DG object, and it sends the class of a closed morphism $`f` to $`F(f)`. -/
 noncomputable def lift (F : ForgetEnrichment (CochainComplex (ModuleCat.{v} R) ℤ) C ⥤ E)
     (hF : ∀ ⦃X Y⦄ (f g : X ⟶ Y),
       (dgClosedToHomotopy R).map f = (dgClosedToHomotopy R).map g → F.map f = F.map g) :
@@ -378,21 +385,21 @@ variable (F : ForgetEnrichment (CochainComplex (ModuleCat.{v} R) ℤ) C ⥤ E)
   (hF : ∀ ⦃X Y⦄ (f g : X ⟶ Y),
     (dgClosedToHomotopy R).map f = (dgClosedToHomotopy R).map g → F.map f = F.map g)
 
-/-- The descended functor agrees with `F` on objects. -/
+/-- The descended functor agrees with {lean}`F` on objects. -/
 @[simp]
 theorem lift_obj_of (X : C) :
     (lift R F hF).obj (of R X) =
       F.obj (ForgetEnrichment.of (CochainComplex (ModuleCat.{v} R) ℤ) X) :=
   (rfl)
 
-/-- The descended functor agrees with `F` on the image of a closed object. -/
+/-- The descended functor agrees with {lean}`F` on the image of a closed object. -/
 theorem lift_obj_dgClosedToHomotopy_obj
     (X : ForgetEnrichment (CochainComplex (ModuleCat.{v} R) ℤ) C) :
     (lift R F hF).obj ((dgClosedToHomotopy R).obj X) = F.obj X :=
   (rfl)
 
-/-- The descended functor sends the class of a closed morphism to its image under `F`,
-transported along `lift_obj_dgClosedToHomotopy_obj`. -/
+/-- The descended functor sends the class of a closed morphism to its image under {lean}`F`,
+transported along {name}`lift_obj_dgClosedToHomotopy_obj`. -/
 theorem lift_map_dgClosedToHomotopy_map
     {X Y : ForgetEnrichment (CochainComplex (ModuleCat.{v} R) ℤ) C} (f : X ⟶ Y) :
     (lift R F hF).map ((dgClosedToHomotopy R).map f) =
@@ -402,7 +409,7 @@ theorem lift_map_dgClosedToHomotopy_map
   exact (hF _ _ (Functor.map_preimage _ _)).trans
     ((Category.id_comp _).trans (Category.comp_id _)).symm
 
-/-- The descended functor restricts to `F` along the quotient functor. -/
+/-- The descended functor restricts to {lean}`F` along the quotient functor. -/
 noncomputable def dgClosedToHomotopyCompLiftIso : dgClosedToHomotopy R ⋙ lift R F hF ≅ F :=
   NatIso.ofComponents (fun X ↦ eqToIso (lift_obj_dgClosedToHomotopy_obj R F hF X)) fun f ↦ by
     rw [Functor.comp_map, lift_map_dgClosedToHomotopy_map]

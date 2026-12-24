@@ -7,51 +7,70 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Adjunction.Basic
 import TauCeti.CategoryTheory.Bicategory.Adjunction.Postcomp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjunctions and adjoint equivalences in a bicategory
 
-The composite unit and counit of two specified adjunctions are expressed with explicit
-associators and unitors by `Adjunction.compUnit_eq` and `Adjunction.compCounit_eq`, and
-`leftZigzag_eq` and `rightZigzag_eq` expand `leftZigzag` and `rightZigzag` with an explicit
-associator. Heterogeneous equality of specified adjunctions across equal endpoints is
-characterized by `Adjunction.heq_iff_unit_counit`, `Adjunction.heq_of_eqToIso` deduces
-heterogeneous equality from unit transport along `eqToIso`, and `Adjunction.ofEq` transports a
+The composite unit and counit of two specified adjunctions are expressed with explicit associators
+and unitors by
+{forward (full := CategoryTheory.Bicategory.Adjunction.compUnit_eq)}`Adjunction.compUnit_eq` and
+{forward (full := CategoryTheory.Bicategory.Adjunction.compCounit_eq)}`Adjunction.compCounit_eq`,
+and {forward (full := CategoryTheory.Bicategory.leftZigzag_eq)}`leftZigzag_eq` and
+{forward (full := CategoryTheory.Bicategory.rightZigzag_eq)}`rightZigzag_eq` expand
+{name (full := CategoryTheory.Bicategory.leftZigzag)}`leftZigzag` and
+{name (full := CategoryTheory.Bicategory.rightZigzag)}`rightZigzag` with an explicit associator.
+Heterogeneous equality of specified adjunctions across equal endpoints is characterized by
+{forward (full := CategoryTheory.Bicategory.Adjunction.heq_iff_unit_counit)}`Adjunction.heq_iff_unit_counit`,
+{forward (full := CategoryTheory.Bicategory.Adjunction.heq_of_eqToIso)}`Adjunction.heq_of_eqToIso`
+deduces heterogeneous equality from unit transport along
+{name (full := CategoryTheory.eqToIso)}`eqToIso`, and
+{forward (full := CategoryTheory.Bicategory.Adjunction.ofEq)}`Adjunction.ofEq` transports a
 specified adjunction along equalities of its left and right adjoints.
 
-An adjoint equivalence `a ≌ b` in a bicategory (Mathlib's `Bicategory.Equivalence`) has an
-inverse `e.symm : b ≌ a`, exchanging the two `1`-morphisms and inverting the counit and unit, and
-equivalences `a ≌ b` and `b ≌ c` compose to `e₁.trans e₂ : a ≌ c`, with `1`-morphisms the
-composites. The composite is built with `Bicategory.Equivalence.mkOfAdjointifyCounit`, so only the
-unit and counit isomorphisms are given and the counit is adjointified; the given counit already
-satisfies the left triangle identity, so adjointification leaves it unchanged
-(`adjointifyCounit_eq_of_left_triangle`), and `trans_counit` states it directly. In general the
-adjointified counit is given by an explicit formula (`adjointifyCounit_hom`).
+An adjoint equivalence $`a \simeq b` in a bicategory (Mathlib's
+{name (full := CategoryTheory.Bicategory.Equivalence)}`Bicategory.Equivalence`) has an inverse
+{forward}`CategoryTheory.Bicategory.Equivalence.symm` of $`e`, an equivalence $`b \simeq a`,
+exchanging the two $`1`-morphisms and inverting the counit and unit, and equivalences $`a \simeq b`
+and $`b \simeq c` compose to $`\operatorname{trans}(e_1, e_2) : a \simeq c`, with $`1`-morphisms the
+composites. The composite is built with
+{name (full := CategoryTheory.Bicategory.Equivalence.mkOfAdjointifyCounit)}`Bicategory.Equivalence.mkOfAdjointifyCounit`,
+so only the unit and counit isomorphisms are given and the counit is adjointified; the given counit
+already satisfies the left triangle identity, so adjointification leaves it unchanged
+({forward (full := CategoryTheory.Bicategory.adjointifyCounit_eq_of_left_triangle)}`adjointifyCounit_eq_of_left_triangle`),
+and {forward (full := CategoryTheory.Bicategory.Equivalence.trans_counit)}`trans_counit` states it
+directly. In general the adjointified counit is given by an explicit formula
+({forward (full := CategoryTheory.Bicategory.adjointifyCounit_hom)}`adjointifyCounit_hom`).
 
-A pseudofunctor faithful on the hom-categories from `a` to `b` and from `b` to `a`
+A pseudofunctor faithful on the hom-categories from $`a` to $`b` and from $`b` to $`a`
 reflects specified adjunction data with supplied unit and counit lifts
-(`CategoryTheory.Pseudofunctor.adjunctionOfMap`), reversing the comparison formulas of
-Mathlib's `CategoryTheory.Pseudofunctor.mapAdjunction`, and faithfulness on the endomorphism
-hom-category at `a` makes `CategoryTheory.Pseudofunctor.mapAdjunction` injective
-(`CategoryTheory.Pseudofunctor.mapAdjunction_injective`).
+({forward}`CategoryTheory.Pseudofunctor.adjunctionOfMap`), reversing the comparison formulas of
+Mathlib's {name}`CategoryTheory.Pseudofunctor.mapAdjunction`, and faithfulness on the endomorphism
+hom-category at $`a` makes {name}`CategoryTheory.Pseudofunctor.mapAdjunction` injective
+({forward}`CategoryTheory.Pseudofunctor.mapAdjunction_injective`).
 
 ## Main definitions
 
-* `CategoryTheory.Bicategory.Equivalence.ext`, `CategoryTheory.Bicategory.Equivalence.hext`,
-  `CategoryTheory.Bicategory.Equivalence.id_adj`: extensionality and identity adjunction for
-  adjoint equivalences;
-* `CategoryTheory.Bicategory.Equivalence.symm`, `CategoryTheory.Bicategory.Equivalence.trans`:
-  the inverse and the composite of adjoint equivalences in a bicategory.
-* `CategoryTheory.Bicategory.right_triangle_of_left_triangle_of_injective`,
-  `CategoryTheory.Bicategory.Adjunction.mkOfLeftTriangle`: the left triangle identity suffices for
-  an adjunction if `t ↦ t ▷ f ≫ ε` is injective on the endomorphisms of the right adjoint.
-* `CategoryTheory.Pseudofunctor.adjunctionOfMap`: reflects a specified adjunction along a
+* {forward}`CategoryTheory.Bicategory.Equivalence.ext`,
+  {forward}`CategoryTheory.Bicategory.Equivalence.hext`,
+  {forward}`CategoryTheory.Bicategory.Equivalence.id_adj`: extensionality and identity adjunction
+  for adjoint equivalences;
+* {forward}`CategoryTheory.Bicategory.Equivalence.symm`,
+  {forward}`CategoryTheory.Bicategory.Equivalence.trans`: the inverse and the composite of adjoint
+  equivalences in a bicategory.
+* {forward}`CategoryTheory.Bicategory.right_triangle_of_left_triangle_of_injective`,
+  {forward}`CategoryTheory.Bicategory.Adjunction.mkOfLeftTriangle`: the left triangle identity
+  suffices for an adjunction if $`t \mapsto t \triangleright f \gg \varepsilon` is injective on the
+  endomorphisms of the right adjoint.
+* {forward}`CategoryTheory.Pseudofunctor.adjunctionOfMap`: reflects a specified adjunction along a
   pseudofunctor faithful on the hom-categories between the adjoint endpoints when unit and
   counit lifts are supplied.
 
 ## References
 
-* Niles Johnson and Donald Yau, *2-Dimensional Categories*, Oxford University Press (2021),
+* Niles Johnson and Donald Yau, _2-Dimensional Categories_, Oxford University Press (2021),
   [arXiv:2002.06055](https://arxiv.org/abs/2002.06055): internal adjoint equivalences in
   bicategories.
 -/
@@ -84,7 +103,7 @@ lemma compCounit_eq (adj₁ : f₁ ⊣ g₁) (adj₂ : f₂ ⊣ g₂) :
   dsimp only [Adjunction.compCounit]
   bicategory
 
-/-- Two adjunctions between equal `1`-morphisms are heterogeneously equal when their units and
+/-- Two adjunctions between equal $`1`-morphisms are heterogeneously equal when their units and
 counits are heterogeneously equal. -/
 theorem hext {f₁ f₂ : a ⟶ b} {g₁ g₂ : b ⟶ a} (hf : f₁ = f₂) (hg : g₁ = g₂)
     {A₁ : f₁ ⊣ g₁} {A₂ : f₂ ⊣ g₂}
@@ -137,7 +156,7 @@ theorem ofEq_heq {l₁ l₂ : a ⟶ b} {r₁ r₂ : b ⟶ a} (adj : l₁ ⊣ r�
   subst hl hr
   exact heq_of_eq (by ext <;> simp)
 
-/-- Two specified adjunctions between fixed `1`-morphisms are equal when their units agree. -/
+/-- Two specified adjunctions between fixed $`1`-morphisms are equal when their units agree. -/
 theorem ext_of_unit {f : a ⟶ b} {g : b ⟶ a} {adj₁ adj₂ : f ⊣ g}
     (hunit : adj₁.unit = adj₂.unit) : adj₁ = adj₂ := by
   have hpost : adj₁.postcomp b = adj₂.postcomp b := by
@@ -156,8 +175,8 @@ theorem ext_of_unit {f : a ⟶ b} {g : b ⟶ a} {adj₁ adj₂ : f ⊣ g}
     rw [← cancel_epi (λ_ (g ≫ f)).hom, ← leftUnitor_naturality, ← leftUnitor_naturality, hc]
   exact Adjunction.ext hunit hcounit
 
-/-- Two specified adjunctions between equal `1`-morphisms are heterogeneously equal when
-transporting the unit of the first along the induced `eqToIso` `2`-cells gives the unit of
+/-- Two specified adjunctions between equal $`1`-morphisms are heterogeneously equal when
+transporting the unit of the first along the induced {name}`eqToIso` $`2`-cells gives the unit of
 the second (the unit uniquely determines the counit). -/
 theorem heq_of_eqToIso {f₁ f₂ : a ⟶ b} {g₁ g₂ : b ⟶ a} (hf : f₁ = f₂) (hg : g₁ = g₂)
     {adj₁ : f₁ ⊣ g₁} {adj₂ : f₂ ⊣ g₂}
@@ -168,30 +187,31 @@ theorem heq_of_eqToIso {f₁ f₂ : a ⟶ b} {g₁ g₂ : b ⟶ a} (hf : f₁ = 
 
 end Adjunction
 
-/-- Explicit associator expansion of `Bicategory.leftZigzag`. -/
+/-- Explicit associator expansion of {name}`Bicategory.leftZigzag`. -/
 @[reassoc]
 lemma leftZigzag_eq {f : a ⟶ b} {g : b ⟶ a} (η : 𝟙 a ⟶ f ≫ g) (ε : g ≫ f ⟶ 𝟙 b) :
     leftZigzag η ε = η ▷ f ≫ (α_ f g f).hom ≫ f ◁ ε := by
   dsimp only [leftZigzag]
   bicategory
 
-/-- Explicit associator expansion of `Bicategory.rightZigzag`. -/
+/-- Explicit associator expansion of {name}`Bicategory.rightZigzag`. -/
 @[reassoc]
 lemma rightZigzag_eq {f : a ⟶ b} {g : b ⟶ a} (η : 𝟙 a ⟶ f ≫ g) (ε : g ≫ f ⟶ 𝟙 b) :
     rightZigzag η ε = g ◁ η ≫ (α_ g f g).inv ≫ ε ▷ g := by
   dsimp only [rightZigzag]
   bicategory
 
-/-- The adjointified counit of isomorphisms `η : 𝟙 a ≅ f ≫ g` and `ε : g ≫ f ≅ 𝟙 b` is `ε`
-precomposed with `g` whiskered by the right zigzag of `ε⁻¹` and `η⁻¹` (the inverse of the left
-zigzag of `η` and `ε`), with all coherence maps explicit. -/
+/-- The adjointified counit of isomorphisms $`\eta : 𝟙 a \cong f \gg g` and
+$`\varepsilon : g \gg f \cong 𝟙 b` is {lean}`ε` precomposed with {lean}`g` whiskered by the right
+zigzag of $`\varepsilon^{-1}` and $`\eta^{-1}` (the inverse of the left zigzag of {lean}`η` and
+{lean}`ε`), with all coherence maps explicit. -/
 lemma adjointifyCounit_hom {f : a ⟶ b} {g : b ⟶ a} (η : 𝟙 a ≅ f ≫ g) (ε : g ≫ f ≅ 𝟙 b) :
     (adjointifyCounit η ε).hom =
       g ◁ ((ρ_ f).inv ≫ f ◁ ε.inv ≫ (α_ f g f).inv ≫ η.inv ▷ f ≫ (λ_ f).hom) ≫ ε.hom := by
   simp [adjointifyCounit, rightZigzag_eq]
 
-/-- Adjointifying a counit which already satisfies the left triangle identity with `η` does not
-change it. -/
+/-- Adjointifying a counit which already satisfies the left triangle identity with {lean}`η` does
+not change it. -/
 lemma adjointifyCounit_eq_of_left_triangle {f : a ⟶ b} {g : b ⟶ a} {η : 𝟙 a ≅ f ≫ g}
     {ε : g ≫ f ≅ 𝟙 b} (h : leftZigzagIso η ε = λ_ f ≪≫ (ρ_ f).symm) :
     adjointifyCounit η ε = ε := by
@@ -199,9 +219,9 @@ lemma adjointifyCounit_eq_of_left_triangle {f : a ⟶ b} {g : b ⟶ a} {η : �
   ext
   simp
 
-/-- If `η` and `ε` satisfy the left triangle identity and the map `t ↦ t ▷ f ≫ ε` from
-endomorphisms of `g` to 2-morphisms `g ≫ f ⟶ 𝟙 b` is injective, then they satisfy the right
-triangle identity. -/
+/-- If {lean}`η` and {lean}`ε` satisfy the left triangle identity and the map
+$`t \mapsto t \triangleright f \gg \varepsilon` from endomorphisms of {lean}`g` to 2-morphisms
+$`g \gg f \longrightarrow 𝟙 b` is injective, then they satisfy the right triangle identity. -/
 theorem right_triangle_of_left_triangle_of_injective {f : a ⟶ b} {g : b ⟶ a}
     (η : 𝟙 a ⟶ f ≫ g) (ε : g ≫ f ⟶ 𝟙 b)
     (h : leftZigzag η ε = (λ_ f).hom ≫ (ρ_ f).inv)
@@ -230,8 +250,9 @@ theorem right_triangle_of_left_triangle_of_injective {f : a ⟶ b} {g : b ⟶ a}
 
 namespace Adjunction
 
-/-- A unit and a counit that satisfy the left triangle identity form an adjunction as soon as
-the map `t ↦ t ▷ f ≫ ε` from endomorphisms of `g` to 2-morphisms `g ≫ f ⟶ 𝟙 b` is injective. -/
+/-- A unit and a counit that satisfy the left triangle identity form an adjunction as soon as the
+map $`t \mapsto t \triangleright f \gg \varepsilon` from endomorphisms of {lean}`g` to 2-morphisms
+$`g \gg f \longrightarrow 𝟙 b` is injective. -/
 def mkOfLeftTriangle {f : a ⟶ b} {g : b ⟶ a} (η : 𝟙 a ⟶ f ≫ g) (ε : g ≫ f ⟶ 𝟙 b)
     (h : leftZigzag η ε = (λ_ f).hom ≫ (ρ_ f).inv)
     (hinj : Function.Injective fun t : g ⟶ g => t ▷ f ≫ ε) : f ⊣ g where
@@ -281,7 +302,7 @@ theorem hext {a₁ a₂ b₁ b₂ : B} (ha : a₁ = a₂) (hb : b₁ = b₂) {e�
 theorem id_adj (a : B) : (Equivalence.id a).adj = Adjunction.id a := by
   ext <;> simp [Equivalence.id, Adjunction.id]
 
-/-- The inverse of an adjoint equivalence in a bicategory: its `1`-morphisms are exchanged, and
+/-- The inverse of an adjoint equivalence in a bicategory: its $`1`-morphisms are exchanged, and
 its unit and counit are the inverses of the counit and the unit. -/
 -- The body is exposed so that the types of `symm_unit` and `symm_counit`, which mention the
 -- `1`-morphisms of `e.symm`, can be computed.
@@ -308,15 +329,15 @@ lemma symm_inv (e : a ≌ b) : e.symm.inv = e.hom :=
 lemma symm_unit (e : a ≌ b) : e.symm.unit = e.counit.symm :=
   (rfl)
 
-/-- The counit of `e.symm` is the inverse of the unit of `e`. -/
+/-- The counit of {lean}`e.symm` is the inverse of the unit of {lean}`e`. -/
 @[simp]
 lemma symm_counit (e : a ≌ b) : e.symm.counit = e.unit.symm :=
   (rfl)
 
-/-- The composite of adjoint equivalences `e₁ : a ≌ b` and `e₂ : b ≌ c` in a bicategory. Its
-`1`-morphisms are `e₁.hom ≫ e₂.hom` and `e₂.inv ≫ e₁.inv`; its unit inserts the unit of `e₂`
-inside the unit of `e₁`, and its counit, before adjointification, inserts the counit of `e₁`
-inside the counit of `e₂`. -/
+/-- The composite of adjoint equivalences {lean}`e₁ : a ≌ b` and {lean}`e₂ : b ≌ c` in a bicategory.
+Its $`1`-morphisms are {lean}`e₁.hom ≫ e₂.hom` and {lean}`e₂.inv ≫ e₁.inv`; its unit inserts the
+unit of {lean}`e₂` inside the unit of {lean}`e₁`, and its counit, before adjointification, inserts
+the counit of {lean}`e₁` inside the counit of {lean}`e₂`. -/
 -- The body is exposed so that the types of `trans_unit` and `trans_counit`, which mention the
 -- `1`-morphisms of `e₁.trans e₂`, can be computed.
 @[expose] def trans (e₁ : a ≌ b) (e₂ : b ≌ c) : a ≌ c :=
@@ -342,9 +363,9 @@ lemma trans_unit (e₁ : a ≌ b) (e₂ : b ≌ c) :
         (α_ e₁.hom e₂.hom (e₂.inv ≫ e₁.inv)).symm :=
   (rfl)
 
-/-- The counit of `e₁.trans e₂` inserts the counit of `e₁` inside the counit of `e₂`:
-adjointification does not change it, since these units and counits are those of the composite
-of the adjunctions `e₁.adj` and `e₂.adj`. -/
+/-- The counit of {lean}`e₁.trans e₂` inserts the counit of {lean}`e₁` inside the counit of
+{lean}`e₂`: adjointification does not change it, since these units and counits are those of the
+composite of the adjunctions {lean}`e₁.adj` and {lean}`e₂.adj`. -/
 @[simp]
 lemma trans_counit (e₁ : a ≌ b) (e₂ : b ≌ c) :
     (e₁.trans e₂).counit = α_ e₂.inv e₁.inv (e₁.hom ≫ e₂.hom) ≪≫ whiskerLeftIso e₂.inv
@@ -371,10 +392,10 @@ open Bicategory
 variable {B : Type u₁} [Bicategory.{w₁, v₁} B] {C : Type u₂} [Bicategory.{w₂, v₂} C]
   (P : Pseudofunctor B C) {a b : B} {f : a ⟶ b} {g : b ⟶ a}
 
-/-- The left zigzag of the images of arbitrary candidate unit and counit cells is the
-image of their left zigzag, conjugated by the identity and composition comparisons.
-Unlike Mathlib's `Pseudofunctor.leftZigzag_map`, this requires no prior `Adjunction` structure
-on `η` and `ε`. -/
+/-- The left zigzag of the images of arbitrary candidate unit and counit cells is the image of their
+left zigzag, conjugated by the identity and composition comparisons. Unlike Mathlib's
+{name}`Pseudofunctor.leftZigzag_map`, this requires no prior {name}`Adjunction` structure on
+{lean}`η` and {lean}`ε`. -/
 theorem leftZigzag_map₂ (η : 𝟙 a ⟶ f ≫ g) (ε : g ≫ f ⟶ 𝟙 b) :
     leftZigzag ((P.mapId a).inv ≫ P.map₂ η ≫ (P.mapComp f g).hom)
       ((P.mapComp g f).inv ≫ P.map₂ ε ≫ (P.mapId b).hom) =
@@ -383,10 +404,10 @@ theorem leftZigzag_map₂ (η : 𝟙 a ⟶ f ≫ g) (ε : g ≫ f ⟶ 𝟙 b) :
         P.map f ◁ (P.mapId b).hom := by
   simp [leftZigzag, bicategoricalComp]
 
-/-- The right zigzag of the images of arbitrary candidate unit and counit cells is the
-image of their right zigzag, conjugated by the identity and composition comparisons.
-Unlike Mathlib's `Pseudofunctor.rightZigzag_map`, this requires no prior `Adjunction` structure
-on `η` and `ε`. -/
+/-- The right zigzag of the images of arbitrary candidate unit and counit cells is the image of
+their right zigzag, conjugated by the identity and composition comparisons. Unlike Mathlib's
+{name}`Pseudofunctor.rightZigzag_map`, this requires no prior {name}`Adjunction` structure on
+{lean}`η` and {lean}`ε`. -/
 theorem rightZigzag_map₂ (η : 𝟙 a ⟶ f ≫ g) (ε : g ≫ f ⟶ 𝟙 b) :
     rightZigzag ((P.mapId a).inv ≫ P.map₂ η ≫ (P.mapComp f g).hom)
       ((P.mapComp g f).inv ≫ P.map₂ ε ≫ (P.mapId b).hom) =
@@ -395,9 +416,9 @@ theorem rightZigzag_map₂ (η : 𝟙 a ⟶ f ≫ g) (ε : g ≫ f ⟶ 𝟙 b) :
         (P.mapId b).hom ▷ P.map g := by
   simp [rightZigzag, bicategoricalComp, P.map₂_iso_inv]
 
-/-- Reflect an adjunction with given unit and counit lifts along a pseudofunctor faithful on
-the two hom-categories from `a` to `b` and from `b` to `a`. The comparison isomorphisms
-account for preservation of identities and composition up to isomorphism. -/
+/-- Reflect an adjunction with given unit and counit lifts along a pseudofunctor faithful on the two
+hom-categories from {lean}`a` to {lean}`b` and from {lean}`b` to {lean}`a`. The comparison
+isomorphisms account for preservation of identities and composition up to isomorphism. -/
 def adjunctionOfMap [(P.mapFunctor a b).Faithful]
     [(P.mapFunctor b a).Faithful]
     (η : 𝟙 a ⟶ f ≫ g) (ε : g ≫ f ⟶ 𝟙 b) (adj : Adjunction (P.map f) (P.map g))
@@ -449,8 +470,9 @@ theorem mapAdjunction_adjunctionOfMap [(P.mapFunctor a b).Faithful]
     P.mapAdjunction (P.adjunctionOfMap η ε adj hη hε) = adj := by
   ext <;> simp [hη, hε]
 
-/-- A pseudofunctor faithful on the endomorphism hom-category at `a` acts injectively on
-specified adjunctions from `a` to `b`, because the unit uniquely determines the counit. -/
+/-- A pseudofunctor faithful on the endomorphism hom-category at {lean}`a` acts injectively on
+specified adjunctions from {lean}`a` to {lean}`b`, because the unit uniquely determines the counit.
+-/
 theorem mapAdjunction_injective [(P.mapFunctor a a).Faithful] :
     Function.Injective (P.mapAdjunction (f := f) (g := g)) := by
   intro adj₁ adj₂ h

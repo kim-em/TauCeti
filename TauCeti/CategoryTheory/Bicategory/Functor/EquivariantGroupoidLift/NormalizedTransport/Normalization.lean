@@ -10,6 +10,8 @@ public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.
 public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.Transport
 public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.Bicategory
 
+set_option doc.verso true
+
 /-!
 # Normalization of morphisms of equivariant lifts
 
@@ -19,7 +21,7 @@ identities and composition, and compatible modifications identify the induced mo
 
 These are the morphism formulas for normalization on fixed prescribed fibers. They do not
 assert a biequivalence of the bicategories of lifts and normalized transports. The conventions
-follow Johnson–Yau, *2-Dimensional Categories*, Chapter 4.
+follow Johnson–Yau, _2-Dimensional Categories_, Chapter 4.
 -/
 
 public section

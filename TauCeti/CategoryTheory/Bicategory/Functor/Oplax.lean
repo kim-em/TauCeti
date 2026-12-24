@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Functor.Oplax
 
+set_option doc.verso true
+
 /-!
 # Extensionality for oplax bicategory functors
 

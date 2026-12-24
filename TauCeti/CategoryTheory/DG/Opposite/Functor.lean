@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.Enriched.OppositeFunctor
 public import TauCeti.CategoryTheory.DG.Opposite.Basic
 public import TauCeti.CategoryTheory.DG.Functor.Basic
 
+set_option doc.verso true
+
 /-!
 # Opposite differential graded functors
 
@@ -18,7 +20,7 @@ the functorial counterpart of the Koszul-signed opposite DG category.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 1.
+* B. Keller, _Deriving DG categories_, Section 1.
 -/
 
 public section

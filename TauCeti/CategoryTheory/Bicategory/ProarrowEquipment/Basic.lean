@@ -8,45 +8,50 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete
 public import Mathlib.CategoryTheory.Core
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.LocallyDiscrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proarrow equipments
 
-A *proarrow equipment* (generalizing Shulman [Sh, Definition C.1] and Wood [Wo, Axioms 2–4])
-is a pseudofunctor `F : K ⥤ᵖ M` between bicategories that is bijective on objects, locally
-fully faithful (full and faithful on each hom-category functor `F.mapFunctor a b`), and maps
-every `1`-morphism `f : a ⟶ b` of `K` to a left adjoint `1`-morphism `F.map f` in `M`.
+A _proarrow equipment_ (generalizing Shulman \[Sh, Definition C.1\] and Wood \[Wo, Axioms 2–4\]) is
+a pseudofunctor $`F` from $`K` to $`M` between bicategories that is bijective on objects, locally
+fully faithful (full and faithful on each hom-category functor
+{name (full := CategoryTheory.PrelaxFunctor.mapFunctor)}`mapFunctor` of $`F` at $`a` and $`b`), and
+maps every $`1`-morphism $`f : a \longrightarrow b` of $`K` to a left
+adjoint $`1`-morphism $`F(f)` in $`M`.
 
-Shulman and Wood require `F` to be the identity on objects. Here bijectivity on objects is a
-reindexing generalization: pulling back `M` along `F.obj` to the bicategory with objects `K`
-and hom-categories `M(F.obj a, F.obj b)` yields an equivalent identity-on-objects
+Shulman and Wood require $`F` to be the identity on objects. Here bijectivity on objects is a
+reindexing generalization: pulling back $`M` along {name}`Prefunctor.obj` of $`F` to the bicategory
+with objects $`K` and hom-categories $`M(F(a), F(b))` yields an equivalent identity-on-objects
 pseudofunctor.
 
-In Shulman's convention, `K` is the bicategory of tight arrows and `M` is the bicategory of
-loose arrows (proarrows), and `F` sends each tight arrow to its companion.
+In Shulman's convention, $`K` is the bicategory of tight arrows and $`M` is the bicategory of
+loose arrows (proarrows), and $`F` sends each tight arrow to its companion.
 
 ## Main definitions
 
-* `CategoryTheory.Pseudofunctor.IsProarrowEquipment`: typeclass asserting that a pseudofunctor
-  `F : K ⥤ᵖ M` is bijective on objects, locally full and faithful, and sends every `1`-morphism
-  to a left adjoint.
+* {forward}`CategoryTheory.Pseudofunctor.IsProarrowEquipment`: typeclass asserting that a
+  pseudofunctor $`F` from $`K` to $`M` is bijective on objects, locally full and faithful, and sends
+  every $`1`-morphism to a left adjoint.
 
 ## Main results
 
-* `CategoryTheory.Pseudofunctor.IsProarrowEquipment.comp_of_fullyFaithful`: composition of a
-  proarrow equipment with a locally fully faithful pseudofunctor that is bijective on objects is
+* {forward}`CategoryTheory.Pseudofunctor.IsProarrowEquipment.comp_of_fullyFaithful`: composition of
+  a proarrow equipment with a locally fully faithful pseudofunctor that is bijective on objects is
   again a proarrow equipment (in particular, proarrow equipments compose).
-* `CategoryTheory.Functor.isProarrowEquipment_toPseudofunctor` and
-  `CategoryTheory.Pseudofunctor.isProarrowEquipment_coreInclusion`: nontrivial witnesses from
-  faithful, object-bijective functors sending every morphism to an isomorphism, such as
-  `Core.inclusion C`.
+* {forward}`CategoryTheory.Functor.isProarrowEquipment_toPseudofunctor` and
+  {forward}`CategoryTheory.Pseudofunctor.isProarrowEquipment_coreInclusion`: nontrivial witnesses
+  from faithful, object-bijective functors sending every morphism to an isomorphism, such as
+  {name}`CategoryTheory.Core.inclusion` of $`C`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
   20 (2008), no. 18, 650–738 ([arXiv:0706.1286v2](https://arxiv.org/abs/0706.1286v2)),
   Definition C.1.
-* R. J. Wood, *Abstract proarrows I*, Cahiers de Topologie et Géométrie Différentielle
+* R. J. Wood, _Abstract proarrows I_, Cahiers de Topologie et Géométrie Différentielle
   Catégoriques 23 (1982), no. 3, 279–290, Axioms 2–4.
 -/
 
@@ -62,17 +67,17 @@ section Definition
 
 variable {K : Type u₁} [Bicategory.{w₁, v₁} K] {M : Type u₂} [Bicategory.{w₂, v₂} M]
 
-/-- A pseudofunctor `F : K ⥤ᵖ M` is a *proarrow equipment* when it is bijective on objects,
-locally fully faithful, and sends every `1`-morphism of `K` to a `1`-morphism with a right
-adjoint in `M`. -/
+/-- A pseudofunctor {lean}`F : K ⥤ᵖ M` is a _proarrow equipment_ when it is bijective on objects,
+locally fully faithful, and sends every $`1`-morphism of {lean}`K` to a $`1`-morphism with a right
+adjoint in {lean}`M`. -/
 class IsProarrowEquipment (F : K ⥤ᵖ M) : Prop where
-  /-- `F` is bijective on objects. -/
+  /-- {lean}`F` is bijective on objects. -/
   bijective_obj : Function.Bijective F.obj
-  /-- `F` is locally full on every hom-category. -/
+  /-- {lean}`F` is locally full on every hom-category. -/
   full_mapFunctor : ∀ a b : K, (F.mapFunctor a b).Full
-  /-- `F` is locally faithful on every hom-category. -/
+  /-- {lean}`F` is locally faithful on every hom-category. -/
   faithful_mapFunctor : ∀ a b : K, (F.mapFunctor a b).Faithful
-  /-- Every `1`-morphism in the image of `F` has a right adjoint in `M`. -/
+  /-- Every $`1`-morphism in the image of {lean}`F` has a right adjoint in {lean}`M`. -/
   isLeftAdjoint_map : ∀ {a b : K} (f : a ⟶ b), IsLeftAdjoint (F.map f)
 
 variable (F : K ⥤ᵖ M) [F.IsProarrowEquipment]
@@ -128,7 +133,7 @@ instance IsProarrowEquipment.comp
   IsProarrowEquipment.comp_of_fullyFaithful F G
     (IsProarrowEquipment.bijective_obj (F := G))
 
-/-- The identity pseudofunctor on a bicategory whose `1`-morphisms all have right adjoints is a
+/-- The identity pseudofunctor on a bicategory whose $`1`-morphisms all have right adjoints is a
 proarrow equipment. -/
 theorem IsProarrowEquipment.id_of_isLeftAdjoint
     (B : Type u₁) [Bicategory.{w₁, v₁} B]
@@ -155,7 +160,7 @@ universe w₁ w₂ v₁ v₂ u₁ u₂
 
 section Witnesses
 
-/-- A faithful functor `Φ : C ⥤ D` that is bijective on objects and sends every morphism to an
+/-- A faithful functor {lean}`Φ : C ⥤ D` that is bijective on objects and sends every morphism to an
 isomorphism induces a proarrow equipment between locally discrete bicategories. -/
 theorem Functor.isProarrowEquipment_toPseudofunctor
     {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]

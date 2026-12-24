@@ -8,20 +8,23 @@ module
 public import Mathlib.Algebra.Homology.HomotopyCategory.ShiftSequence
 public import TauCeti.CategoryTheory.DG.QuasiEquivalence
 public import TauCeti.CategoryTheory.DG.ShiftClosure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-fully faithful DG functors on shift closures
 
 The Hom complexes of the shift closure are shifts of those of the original DG category,
-`Hom(X[r], Y[s]) ≅ Hom(X, Y)[s - r]` (`TauCeti.DGShiftClosure.dgHomComplexIso`), and the DG
-functor induced by `F` acts on them by the shift of the action of `F`.  Since shifting preserves
-quasi-isomorphisms, a quasi-fully faithful DG functor stays quasi-fully faithful on shift
-closures.
+$`\operatorname{Hom}(X[r], Y[s]) \cong \operatorname{Hom}(X, Y)[s - r]`
+({name}`TauCeti.DGShiftClosure.dgHomComplexIso`), and the DG functor induced by $`F` acts on them by
+the shift of the action of $`F`. Since shifting preserves quasi-isomorphisms, a quasi-fully faithful
+DG functor stays quasi-fully faithful on shift closures.
 
 ## Main results
 
-* `CategoryTheory.EnrichedFunctor.IsQuasiFullyFaithful.mapDGShiftClosure`: a quasi-fully faithful
-  DG functor induces a quasi-fully faithful DG functor between shift closures.
+* {forward}`CategoryTheory.EnrichedFunctor.IsQuasiFullyFaithful.mapDGShiftClosure`: a quasi-fully
+  faithful DG functor induces a quasi-fully faithful DG functor between shift closures.
 -/
 
 public section
@@ -36,8 +39,9 @@ universe v u u₂
 
 variable {R : Type v} [CommRing R] {C : Type u} {D : Type u₂} [DGCategory R C] [DGCategory R D]
 
-/-- **A quasi-fully faithful DG functor is quasi-fully faithful on shift closures**: its action
-on `Hom(X[r], Y[s]) = Hom(X, Y)[s - r]` is a shift of a quasi-isomorphism. -/
+/-- *A quasi-fully faithful DG functor is quasi-fully faithful on shift closures*: its action on
+$`\operatorname{Hom}(X[r], Y[s]) = \operatorname{Hom}(X, Y)[s - r]` is a shift of a
+quasi-isomorphism. -/
 theorem IsQuasiFullyFaithful.mapDGShiftClosure
     {F : EnrichedFunctor (CochainComplex (ModuleCat.{v} R) ℤ) C D} (hF : F.IsQuasiFullyFaithful) :
     F.mapDGShiftClosure.IsQuasiFullyFaithful := by

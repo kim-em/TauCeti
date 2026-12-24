@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Preserva
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Preservation.Oplax
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Pseudo
 
+set_option doc.verso true
+
 /-!
 # Preservation of companions and conjoints by pseudo double functors
 
@@ -25,20 +27,20 @@ namespace TauCeti
 
 open CategoryTheory PseudoDoubleCategoryStruct
 
-/-! ### Pseudo double functors -/
+/-! ## Pseudo double functors -/
 
 namespace PseudoDoubleFunctor
 
 variable {D : Type u₁} [Category.{v₁} D] [PseudoDoubleCategory.{u₁, v₁, w₁, x₁} D]
   {E : Type u₂} [Category.{v₂} E] [PseudoDoubleCategory.{u₂, v₂, w₂, x₂} E]
 
-/-- A pseudo double functor preserves companions of tight arrows (via `F.toLax`). -/
+/-- A pseudo double functor preserves companions of tight arrows (via {lean}`F.toLax`). -/
 noncomputable abbrev mapCompanion (F : PseudoDoubleFunctor D E)
     {a b : D} {f : a ⟶ b} (C : Companion f) : Companion (F.map f) :=
   F.toLax.mapCompanion C
 
-/-- For a pseudo double functor, `F.mapCompanion C` (defined via `F.toLax`) agrees with the
-oplax construction `F.toOplax.mapCompanion C`. -/
+/-- For a pseudo double functor, {lean}`F.mapCompanion C` (defined via {lean}`F.toLax`) agrees with
+the oplax construction {lean}`F.toOplax.mapCompanion C`. -/
 theorem mapCompanion_eq_toOplax_mapCompanion (F : PseudoDoubleFunctor D E)
     {a b : D} {f : a ⟶ b} (C : Companion f) :
     F.mapCompanion C = F.toOplax.mapCompanion C := by
@@ -50,13 +52,13 @@ theorem mapCompanion_eq_toOplax_mapCompanion (F : PseudoDoubleFunctor D E)
     CellIso.symm_inv]
   dsimp only [toLax, toOplax]
 
-/-- A pseudo double functor preserves conjoints of tight arrows (via `F.toLax`). -/
+/-- A pseudo double functor preserves conjoints of tight arrows (via {lean}`F.toLax`). -/
 noncomputable abbrev mapConjoint (F : PseudoDoubleFunctor D E)
     {a b : D} {f : a ⟶ b} (C : Conjoint f) : Conjoint (F.map f) :=
   F.toLax.mapConjoint C
 
-/-- For a pseudo double functor, `F.mapConjoint C` (defined via `F.toLax`) agrees with the
-oplax construction `F.toOplax.mapConjoint C`. -/
+/-- For a pseudo double functor, {lean}`F.mapConjoint C` (defined via {lean}`F.toLax`) agrees with
+the oplax construction {lean}`F.toOplax.mapConjoint C`. -/
 theorem mapConjoint_eq_toOplax_mapConjoint (F : PseudoDoubleFunctor D E)
     {a b : D} {f : a ⟶ b} (C : Conjoint f) :
     F.mapConjoint C = F.toOplax.mapConjoint C := by

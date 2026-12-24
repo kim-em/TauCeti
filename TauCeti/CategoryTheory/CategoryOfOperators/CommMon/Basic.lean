@@ -7,30 +7,35 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Internal.Types.Basic
 public import TauCeti.CategoryTheory.CategoryOfOperators.SymmetricMonoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The section of the category of operators given by a commutative monoid object
 
-Let `M` be a commutative monoid object of a symmetric monoidal category `C`. The functor
-`TauCeti.CategoryOfOperators.ofCommMon M : Fin_* ⥤ C^⊗` sends `⟨n⟩` to the family `(M, …, M)` of
-`n` copies of `M`, and a map `f : ⟨m⟩ ⟶ ⟨n⟩` to the map whose component at `j` multiplies the
-factors over the fiber of `f` over `j` (`TauCeti.listTensorMul`). It is a section of
-`C^⊗ ⥤ Fin_*`, and it sends inert maps, whose fibers over the elements other than the basepoint
-are singletons, to strongly coCartesian morphisms
-(`TauCeti.CategoryOfOperators.isStronglyCocartesian_ofCommMon_map`).
+Let $`M` be a commutative monoid object of a symmetric monoidal category $`C`. The functor
+$`\operatorname{ofCommMon}(M) : \mathrm{Fin}_* \to C^{\otimes}` sends $`\langle n\rangle` to the
+family $`(M, \ldots, M)` of $`n` copies of $`M`, and a map
+$`f : \langle m\rangle \longrightarrow \langle n\rangle` to the map whose component at $`j`
+multiplies the factors over the fiber of $`f` over $`j` ({name}`TauCeti.listTensorMul`). It is a
+section of $`C^{\otimes} \to \mathrm{Fin}_*`, and it sends inert maps, whose fibers over the
+elements other than the basepoint are singletons, to strongly coCartesian morphisms
+({forward}`TauCeti.CategoryOfOperators.isStronglyCocartesian_ofCommMon_map`).
 
-Its value on the active map `⟨n⟩ ⟶ ⟨1⟩` is the multiplication of `n` factors
-(`TauCeti.CategoryOfOperators.listTensorPermIso_hom_ofCommMon_map_fold_app`). For the cartesian
-monoidal category of types and an ordinary commutative monoid, the value on `⟨2⟩ ⟶ ⟨1⟩` is the
-multiplication of the monoid
-(`TauCeti.CategoryOfOperators.listTensorPermIso_hom_ofCommMon_map_fold_two_app_apply`).
+Its value on the active map $`\langle n\rangle \longrightarrow \langle1\rangle` is the
+multiplication of $`n` factors
+({forward}`TauCeti.CategoryOfOperators.listTensorPermIso_hom_ofCommMon_map_fold_app`). For the
+cartesian monoidal category of types and an ordinary commutative monoid, the value on
+$`\langle2\rangle \longrightarrow \langle1\rangle` is the multiplication of the monoid
+({forward}`TauCeti.CategoryOfOperators.listTensorPermIso_hom_ofCommMon_map_fold_two_app_apply`).
 
-The resulting commutative algebra object of the symmetric monoidal quasicategory of `C` is in
-`TauCeti.CategoryTheory.CategoryOfOperators.CommMon.Quasicategory`.
+The resulting commutative algebra object of the symmetric monoidal quasicategory of $`C` is in
+{module -checked}`TauCeti.CategoryTheory.CategoryOfOperators.CommMon.Quasicategory`.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Construction 2.0.0.1 and Example 2.1.3.5.
+* J. Lurie, _Higher Algebra_, Construction 2.0.0.1 and Example 2.1.3.5.
 -/
 
 public section
@@ -44,11 +49,12 @@ namespace TauCeti.CategoryOfOperators
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [SymmetricCategory C]
   (M : C) [MonObj M] [IsCommMonObj M]
 
-/-- **The section of the category of operators given by a commutative monoid object.** The
-functor `Fin_* ⥤ C^⊗` sending `⟨n⟩` to the family of `n` copies of `M`, and `f : ⟨m⟩ ⟶ ⟨n⟩` to the
-morphism over `f` whose component at `j` multiplies the factors over the fiber of `f` over `j`. The
-body is exposed so that the objects and the underlying maps of finite pointed sets can be read off
-by unfolding, as for `TauCeti.CategoryOfOperators.toFinPointed`. -/
+/-- *The section of the category of operators given by a commutative monoid object.* The functor
+$`\mathrm{Fin}_* \to C^{\otimes}` sending $`\langle n\rangle` to the family of $`n` copies of
+{lean}`M`, and $`f : \langle m\rangle \longrightarrow \langle n\rangle` to the morphism over $`f`
+whose component at $`j` multiplies the factors over the fiber of $`f` over $`j`. The body is exposed
+so that the objects and the underlying maps of finite pointed sets can be read off by unfolding, as
+for {name}`TauCeti.CategoryOfOperators.toFinPointed`. -/
 @[expose, implicit_reducible]
 noncomputable def ofCommMon : FinPointed.{w} ⥤ CategoryOfOperators.{w} C where
   obj n := ⟨n, fun _ ↦ M⟩
@@ -76,7 +82,7 @@ lemma ofCommMon_map_app {m n : FinPointed.{w}} (f : m ⟶ n) (j : Fin n.len) :
     ((ofCommMon.{w} M).map f).app j = listTensorMul M (f.fiber j) :=
   (rfl)
 
-/-- The functor `ofCommMon M` is a section of `C^⊗ ⥤ Fin_*`. -/
+/-- The functor {lean}`ofCommMon M` is a section of $`C^{\otimes} \to \mathrm{Fin}_*`. -/
 @[simp]
 lemma ofCommMon_comp_toFinPointed : ofCommMon.{w} M ⋙ toFinPointed C = 𝟭 _ :=
   (rfl)
@@ -97,8 +103,9 @@ lemma isStronglyCocartesian_ofCommMon_map {m n : FinPointed.{w}} {f : m ⟶ n} (
       infer_instance)
   rwa [ofCommMon_map_base] at h
 
-/-- The component of the image of the active map `⟨n⟩ ⟶ ⟨1⟩` multiplies all `n` factors, after
-identifying its fiber with the list of all elements of `⟨n⟩` other than the basepoint. -/
+/-- The component of the image of the active map $`\langle n\rangle \longrightarrow \langle1\rangle`
+multiplies all {lean}`n` factors, after identifying its fiber with the list of all elements of
+$`\langle n\rangle` other than the basepoint. -/
 lemma listTensorPermIso_hom_ofCommMon_map_fold_app (n : FinPointed.{w}) :
     (listTensorPermIso (fun _ ↦ M) (.of_eq (FinPointed.fiber_fold n 0).symm)).hom ≫
       ((ofCommMon M).map (FinPointed.fold n)).app (0 : Fin 1) =
@@ -115,10 +122,12 @@ open CommMonTypeEquivalenceCommMon
 
 variable (M : Type u) [CommMonoid M]
 
-/-- **The value of the section of a commutative monoid on `⟨2⟩ ⟶ ⟨1⟩`.** For an ordinary
-commutative monoid `M`, a commutative monoid object of the cartesian monoidal category of types,
-the image of the active map `⟨2⟩ ⟶ ⟨1⟩` under the section `ofCommMon M` sends a pair `(x, y)` to
-`x * y`, after identifying the fiber over `1` with the list `[0, 1]`. -/
+/-- *The value of the section of a commutative monoid on
+$`\langle2\rangle \longrightarrow \langle1\rangle`.* For an ordinary commutative monoid {lean}`M`, a
+commutative monoid object of the cartesian monoidal category of types, the image of the active map
+$`\langle2\rangle \longrightarrow \langle1\rangle` under the section
+{lean}`ofCommMon (inverse.obj (CommMonCat.of M)).X` sends a pair $`(x, y)` to $`x \cdot y`, after
+identifying the fiber over $`1` with the list $`[0, 1]`. -/
 lemma listTensorPermIso_hom_ofCommMon_map_fold_two_app_apply (x y : M) :
     ConcreteCategory.hom ((listTensorPermIso (fun _ ↦ (inverse.obj (CommMonCat.of M)).X)
       (.of_eq (by simp [List.finRange_succ] :

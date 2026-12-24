@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.Normalized
 
+set_option doc.verso true
+
 /-!
 # Morphisms of normalized equivariant transport
 
@@ -16,7 +18,7 @@ units, compositors and commuting isomorphisms with the actions. These morphisms 
 category. There is no independently chosen functor on a prescribed fiber.
 
 The conventions follow the strong transformations and modifications of Johnson–Yau,
-*2-Dimensional Categories*, Chapter 4. In particular the mixed equation expresses
+_2-Dimensional Categories_, Chapter 4. In particular the mixed equation expresses
 equivariance of the comparison of transport functors.
 -/
 

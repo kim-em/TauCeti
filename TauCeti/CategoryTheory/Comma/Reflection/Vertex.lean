@@ -10,13 +10,15 @@ public import TauCeti.CategoryTheory.Comma.Reflection.Basic
 public import TauCeti.CategoryTheory.Preadditive.Comma
 import TauCeti.CategoryTheory.Preadditive.Indecomposable.Split
 
+set_option doc.verso true
+
 /-!
 # Objects supported at the reflected vertex
 
-Let `F : A ⥤ B` preserve zero morphisms, with `A` pointed and `B` preadditive.
-Suppose the identity of a nonzero object `U` factors through every nonzero morphism
-in `B`. An incoming map is an epimorphism exactly when the object supported at the
-sink with value `U` is not a retract. Dually, an outgoing map is a monomorphism
+Let a functor $`F \colon A \to B` preserve zero morphisms, with $`A` pointed and $`B` preadditive.
+Suppose the identity of a nonzero object $`U` factors through every nonzero morphism
+in $`B`. An incoming map is an epimorphism exactly when the object supported at the
+sink with value $`U` is not a retract. Dually, an outgoing map is a monomorphism
 exactly when the corresponding source object is not a retract.
 
 For an additive functor between additive categories, the retract test on an
@@ -65,7 +67,7 @@ section
 
 variable [HasZeroMorphisms B]
 
-/-- An object supported at the sink, with value `U`. -/
+/-- An object supported at the sink, with value {lean}`U`. -/
 @[to_dual (attr := simps, implicit_reducible) atSource
 /-- An object supported at the source, with value `U`. -/]
 def atSink (U : B) : Comma F (𝟭 B) := ⟨0, U, 0⟩
@@ -76,8 +78,9 @@ section
 
 variable [HasZeroMorphisms A] [Preadditive B] [F.PreservesZeroMorphisms]
 
-/-- If the identity of a nonzero object `U` factors through every nonzero map in `B`,
-the incoming map of `X` is epic precisely when `atSink F U` is not a retract of `X`. -/
+/-- If the identity of a nonzero object {lean}`U` factors through every nonzero map in {lean}`B`,
+the incoming map of {lean}`X` is epic precisely when {lean}`atSink F U` is not a retract of
+{lean}`X`. -/
 @[to_dual mono_iff_not_retract_atSource
 /-- If the identity of a nonzero object `U` factors through every nonzero map in `B`,
 the outgoing map of `X` is monic precisely when `atSource F U` is not a retract of `X`. -/]
@@ -105,7 +108,8 @@ variable [Preadditive A] [Preadditive B] [F.Additive] [HasBinaryProducts A]
 
 include hU h
 
-/-- For an indecomposable object, the incoming map fails to be epic exactly at `atSink F U`. -/
+/-- For an indecomposable object, the incoming map fails to be epic exactly at {lean}`atSink F U`.
+-/
 theorem epi_iff_not_iso_atSink [HasKernels B] {X : Comma F (𝟭 B)}
     (hX : Indecomposable X) :
     Epi X.hom ↔ ¬ Nonempty (X ≅ atSink F U) := by
@@ -123,7 +127,8 @@ theorem epi_iff_not_iso_atSink [HasKernels B] {X : Comma F (𝟭 B)}
     hU ((isZero_iff _).mp hz).2
   exact ⟨asIso r.r⟩
 
-/-- For an indecomposable object, the outgoing map fails to be monic exactly at `atSource F U`. -/
+/-- For an indecomposable object, the outgoing map fails to be monic exactly at
+{lean}`atSource F U`. -/
 theorem mono_iff_not_iso_atSource [HasCokernels B] {X : Comma (𝟭 B) F}
     (hX : Indecomposable X) :
     Mono X.hom ↔ ¬ Nonempty (X ≅ atSource F U) := by

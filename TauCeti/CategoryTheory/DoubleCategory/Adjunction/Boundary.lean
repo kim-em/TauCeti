@@ -8,15 +8,20 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Left.Representation
 public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Globular
 
+set_option doc.verso true
+
 /-!
 # Evaluating boundary actions and globular naturality under mates
 
 Pasting a globular cell onto any of the four path boundaries of a square acts on the evaluated
 square by whiskering its evaluated component. Horizontal globular cells evaluate in the original
 hom-category; vertical globular cells evaluate as reversed conjugate pairs of specified
-adjunctions. When a boundary comparison evaluates to an identity, the
-`cellEquiv_change*_heq_*` lemmas show that the evaluated square is unchanged up to the boundary
-equality.
+adjunctions. When a boundary comparison evaluates to an identity, the lemmas
+{forward}`TauCeti.Bicategory.leftAdjointDoubleCategory.cellEquiv_changeTop_heq_of_inv_heq`,
+{forward}`TauCeti.Bicategory.leftAdjointDoubleCategory.cellEquiv_changeBottom_heq_of_hom_heq`,
+{forward}`TauCeti.Bicategory.leftAdjointDoubleCategory.cellEquiv_changeLeft_heq_of_inv_eq` and
+{forward}`TauCeti.Bicategory.leftAdjointDoubleCategory.cellEquiv_changeRight_heq_of_hom_eq`
+show that the evaluated square is unchanged up to the boundary equality.
 
 For arbitrary (not necessarily invertible) horizontal globular 2-cells and conjugate pairs of
 adjunctions, taking mates commutes with these boundary actions in both directions of the mates
@@ -25,8 +30,8 @@ naturality formulas used for path-representation comparisons.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Example 3.10.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Example 3.10.
 
 The proofs reuse Yuma Mizuno and Joël Riou's Mathlib mate correspondence and mixed
 square/conjugate pasting laws, together with the existing horizontal and vertical globular
@@ -257,7 +262,7 @@ variable {B : Type u} [CategoryTheory.Bicategory.{w, v} B]
   {l l' : @Path B (adjunctionQuiver B) a c}
   {r r' : @Path B (adjunctionQuiver B) b d}
 
-/-- Taking mates sends a horizontal globular cell of `L(B)` to its evaluation flanked by the
+/-- Taking mates sends a horizontal globular cell of $`L(B)` to its evaluation flanked by the
 right-adjoint globular unitors. -/
 theorem mates_map_horizontalGlobular {a b : B} {p q : Path a b}
     (σ : (⟨p⟩ : (leftAdjointDoubleCategory B).HorizontalGlobular a b) ⟶ ⟨q⟩) :

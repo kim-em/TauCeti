@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Bicategory.Adjunction.Mate
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Adjunction.Basic
 
+set_option doc.verso true
+
 /-!
 # Adjunction transposes and restriction and extension cells
 

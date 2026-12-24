@@ -13,87 +13,107 @@ public import TauCeti.CategoryTheory.Subobject.Pullback
 import Mathlib.CategoryTheory.Abelian.Refinements
 import TauCeti.CategoryTheory.Subobject.Image
 import TauCeti.CategoryTheory.Subobject.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subquotient presentations
 
-A *subquotient presentation* of an object `X` inside an object `A` of an abelian category is a
-pair of subobjects `B ≤ Z` of `A` together with an isomorphism from the cokernel of the inclusion
-`B ⟶ Z` to `X`. The pages of a spectral sequence are presented this way inside its first page,
-by the cycle and boundary subobjects (Stacks, Tag 011N, the construction after Definition 20.1;
-Helle and Rognes, Lemma 2.2).
+A _subquotient presentation_ of an object $`X` inside an object $`A` of an abelian category is a
+pair of subobjects $`B \le Z` of $`A` together with an isomorphism from the cokernel of the
+inclusion $`B \longrightarrow Z` to $`X`. The pages of a spectral sequence are presented this way
+inside its first page, by the cycle and boundary subobjects (Stacks, Tag 011N, the construction
+after Definition 20.1; Helle and Rognes, Lemma 2.2).
 
-The projection `P.π : Z ⟶ X` of a presentation `P` is an epimorphism with kernel `B`, so by the
-correspondence theorem taking preimages under `P.π` identifies the subobjects of `X` with the
-interval `[B, Z]` of subobjects of `A` (`SubquotientPresentation.orderIso`), and this
-identification carries greatest lower bounds and least upper bounds of nonempty families across in
-both directions. Taking preimages of a presentation of `Y` inside `X` gives a presentation of `Y`
-inside `A` (`SubquotientPresentation.trans`); in particular a pair `I ≤ K` of subobjects of `X`
-gives a presentation of the cokernel of `I ⟶ K` inside `A` by the preimages of `I` and `K`
-(`SubquotientPresentation.subquotient`). This composition is associative and has the identity
-presentation `(⊥, ⊤)` of an object inside itself as a unit on both sides. For `I ≤ I′ ≤ K′ ≤ K`
-in `X`, the presentation of the cokernel of `I′ ≤ K′` is, up to the identification of the
-cokernels, the one obtained in two steps through the cokernel of `I ≤ K`.
+The projection $`\pi : Z \longrightarrow X` of a presentation $`P` is an epimorphism with kernel
+{forward (full := TauCeti.SubquotientPresentation.B)}`B`, so by the correspondence theorem taking
+preimages under {forward}`TauCeti.SubquotientPresentation.π` of $`P` identifies the subobjects of
+$`X` with the interval $`[B, Z]` of subobjects of $`A`
+({forward (full := TauCeti.SubquotientPresentation.orderIso)}`SubquotientPresentation.orderIso`),
+and this identification carries greatest lower bounds and least upper bounds of nonempty families
+across in both directions. Taking preimages of a presentation of $`Y` inside $`X` gives a
+presentation of $`Y` inside $`A`
+({forward (full := TauCeti.SubquotientPresentation.trans)}`SubquotientPresentation.trans`); in
+particular a pair $`I \le K` of subobjects of $`X` gives a presentation of the cokernel of
+$`I \longrightarrow K` inside $`A` by the preimages of $`I` and $`K`
+({forward (full := TauCeti.SubquotientPresentation.subquotient)}`SubquotientPresentation.subquotient`).
+This composition is associative and has the identity presentation $`(\bot, \top)` of an object
+inside itself as a unit on both sides. For $`I \le I' \le K' \le K` in $`X`, the presentation of the
+cokernel of $`I' \le K'` is, up to the identification of the cokernels, the one obtained in two
+steps through the cokernel of $`I \le K`.
 
-A morphism `φ : A ⟶ A'` maps a presentation of `X` inside `A` to a presentation of `X'` inside `A'`
-over a morphism `g : X ⟶ X'` when it restricts to the larger subobjects compatibly with the
-projections (`SubquotientPresentation.MapsTo`). It then maps the smaller subobjects into each
-other as well, and the relation is preserved by composition of presentations and by transport
-along isomorphisms. This is how morphisms of spectral sequences act on the presentations of their
-pages.
+A morphism $`\varphi : A \longrightarrow A'` maps a presentation of $`X` inside $`A` to a
+presentation of $`X'` inside $`A'` over a morphism $`g : X \longrightarrow X'` when it restricts to
+the larger subobjects compatibly with the projections
+({forward (full := TauCeti.SubquotientPresentation.MapsTo)}`SubquotientPresentation.MapsTo`). It
+then maps the smaller subobjects into each other as well, and the relation is preserved by
+composition of presentations and by transport along isomorphisms. This is how morphisms of spectral
+sequences act on the presentations of their pages.
 
 ## Main definitions
 
-* `TauCeti.SubquotientPresentation A X`: a presentation of `X` as a subquotient of `A`.
-* `TauCeti.SubquotientPresentation.π`: the projection `Z ⟶ X`; `desc`: universal property out
-  of `Z`.
-* `TauCeti.SubquotientPresentation.ofEpi`: the presentation given by an epimorphism out of `Z`
-  whose kernel is `B`.
-* `TauCeti.SubquotientPresentation.ofIsColimit`: the presentation given by a colimit cokernel
-  cofork `B ⟶ Z ⟶ X`.
-* `TauCeti.SubquotientPresentation.preimage`, `TauCeti.SubquotientPresentation.image`: transport
-  of subobjects between `X` and the interval `[B, Z]`.
-* `TauCeti.SubquotientPresentation.orderIso`: the order isomorphism from the subobjects of `X`
-  onto the interval `[B, Z]`.
-* `TauCeti.SubquotientPresentation.trans`: the presentation inside `A` of an object presented
-  inside `X`; `TauCeti.SubquotientPresentation.subquotient`: the presentation of the cokernel of a
-  pair `I ≤ K` of subobjects of `X`.
-* `TauCeti.SubquotientPresentation.refl`: the identity presentation `(⊥, ⊤)`.
-* `TauCeti.SubquotientPresentation.mapIso`: transport along an isomorphism `X ≅ Y`.
-* `TauCeti.SubquotientPresentation.isoOfEq`: the isomorphism between two objects presented by the
-  same subobjects.
-* `TauCeti.SubquotientPresentation.mapInduced`: the morphism `X ⟶ X'` induced by a morphism
-  `f : A ⟶ A'` sending `P.Z` into `P'.Z` and `P.B` into `P'.B`.
-* `TauCeti.SubquotientPresentation.MapsTo`: a morphism maps one presentation to another over a
-  morphism of the presented objects.
+* {forward}`TauCeti.SubquotientPresentation` with arguments $`A` and $`X`: a presentation of $`X` as
+  a subquotient of $`A`.
+* {forward}`TauCeti.SubquotientPresentation.π`: the projection $`Z \longrightarrow X`;
+  {forward (full := TauCeti.SubquotientPresentation.desc)}`desc`: universal property out of
+  {forward (full := TauCeti.SubquotientPresentation.Z)}`Z`.
+* {forward}`TauCeti.SubquotientPresentation.ofEpi`: the presentation given by an epimorphism out of
+  {forward (full := TauCeti.SubquotientPresentation.Z)}`Z` whose kernel is
+  {forward (full := TauCeti.SubquotientPresentation.B)}`B`.
+* {forward}`TauCeti.SubquotientPresentation.ofIsColimit`: the presentation given by a colimit
+  cokernel cofork $`B \longrightarrow Z \longrightarrow X`.
+* {forward}`TauCeti.SubquotientPresentation.preimage`,
+  {forward}`TauCeti.SubquotientPresentation.image`: transport of subobjects between $`X` and the
+  interval $`[B, Z]`.
+* {forward}`TauCeti.SubquotientPresentation.orderIso`: the order isomorphism from the subobjects of
+  $`X` onto the interval $`[B, Z]`.
+* {forward}`TauCeti.SubquotientPresentation.trans`: the presentation inside $`A` of an object
+  presented inside $`X`; {forward}`TauCeti.SubquotientPresentation.subquotient`: the presentation of
+  the cokernel of a pair $`I \le K` of subobjects of $`X`.
+* {forward}`TauCeti.SubquotientPresentation.refl`: the identity presentation $`(\bot, \top)`.
+* {forward}`TauCeti.SubquotientPresentation.mapIso`: transport along an isomorphism $`X \cong Y`.
+* {forward}`TauCeti.SubquotientPresentation.isoOfEq`: the isomorphism between two objects presented
+  by the same subobjects.
+* {forward}`TauCeti.SubquotientPresentation.mapInduced`: the morphism $`X \longrightarrow X'`
+  induced by a morphism $`f : A \longrightarrow A'` sending
+  {forward (full := TauCeti.SubquotientPresentation.Z)}`Z` of $`P` into
+  {forward (full := TauCeti.SubquotientPresentation.Z)}`Z` of $`P'` and
+  {forward (full := TauCeti.SubquotientPresentation.B)}`B` of $`P` into
+  {forward (full := TauCeti.SubquotientPresentation.B)}`B` of $`P'`.
+* {forward}`TauCeti.SubquotientPresentation.MapsTo`: a morphism maps one presentation to another
+  over a morphism of the presented objects.
 
 ## Main results
 
-* `TauCeti.SubquotientPresentation.isZero_iff_B_eq_Z`: the presented object is zero exactly when
-  the two subobjects agree.
-* `TauCeti.SubquotientPresentation.isGLB_preimage_iff`,
-  `TauCeti.SubquotientPresentation.isLUB_preimage_iff`: preimages preserve and reflect
+* {forward}`TauCeti.SubquotientPresentation.isZero_iff_B_eq_Z`: the presented object is zero exactly
+  when the two subobjects agree.
+* {forward}`TauCeti.SubquotientPresentation.isGLB_preimage_iff`,
+  {forward}`TauCeti.SubquotientPresentation.isLUB_preimage_iff`: preimages preserve and reflect
   greatest lower bounds and least upper bounds of nonempty families; and
-  `TauCeti.SubquotientPresentation.preimage_image_of_isGLB`,
-  `TauCeti.SubquotientPresentation.preimage_image_of_isLUB`: such a bound of a family of preimages
-  is itself a preimage.
-* `TauCeti.SubquotientPresentation.preimage_trans`, `TauCeti.SubquotientPresentation.trans_assoc`:
-  preimages compose, and composition of presentations is associative.
-* `TauCeti.SubquotientPresentation.preimage_refl`, `TauCeti.SubquotientPresentation.trans_refl`,
-  `TauCeti.SubquotientPresentation.refl_trans`: the identity presentation is a unit.
-* `TauCeti.SubquotientPresentation.trans_subquotient_image`,
-  `TauCeti.SubquotientPresentation.subquotient_subquotient_image`: naturality of the presentation
-  of a cokernel.
-* `TauCeti.SubquotientPresentation.mapInduced_comp`,
-  `TauCeti.SubquotientPresentation.mapInduced_trans`,
-  `TauCeti.SubquotientPresentation.exists_preimage_le_preimage_iff`: functoriality and
-  compatibility of `mapInduced`.
-* `TauCeti.SubquotientPresentation.MapsTo.Z_le_pullback`,
-  `TauCeti.SubquotientPresentation.MapsTo.B_le_pullback`: a morphism mapping one presentation to
-  another maps the larger and the smaller subobjects into those of the other;
-  `TauCeti.SubquotientPresentation.mapsTo_refl`, `TauCeti.SubquotientPresentation.MapsTo.trans`,
-  `TauCeti.SubquotientPresentation.MapsTo.mapIso`: compatibility with the identity presentations,
-  composition and transport.
+  {forward}`TauCeti.SubquotientPresentation.preimage_image_of_isGLB`,
+  {forward}`TauCeti.SubquotientPresentation.preimage_image_of_isLUB`: such a bound of a family of
+  preimages is itself a preimage.
+* {forward}`TauCeti.SubquotientPresentation.preimage_trans`,
+  {forward}`TauCeti.SubquotientPresentation.trans_assoc`: preimages compose, and composition of
+  presentations is associative.
+* {forward}`TauCeti.SubquotientPresentation.preimage_refl`,
+  {forward}`TauCeti.SubquotientPresentation.trans_refl`,
+  {forward}`TauCeti.SubquotientPresentation.refl_trans`: the identity presentation is a unit.
+* {forward}`TauCeti.SubquotientPresentation.trans_subquotient_image`,
+  {forward}`TauCeti.SubquotientPresentation.subquotient_subquotient_image`: naturality of the
+  presentation of a cokernel.
+* {forward}`TauCeti.SubquotientPresentation.mapInduced_comp`,
+  {forward}`TauCeti.SubquotientPresentation.mapInduced_trans`,
+  {forward}`TauCeti.SubquotientPresentation.exists_preimage_le_preimage_iff`: functoriality and
+  compatibility of {forward (full := TauCeti.SubquotientPresentation.mapInduced)}`mapInduced`.
+* {forward}`TauCeti.SubquotientPresentation.MapsTo.Z_le_pullback`,
+  {forward}`TauCeti.SubquotientPresentation.MapsTo.B_le_pullback`: a morphism mapping one
+  presentation to another maps the larger and the smaller subobjects into those of the other;
+  {forward}`TauCeti.SubquotientPresentation.mapsTo_refl`,
+  {forward}`TauCeti.SubquotientPresentation.MapsTo.trans`,
+  {forward}`TauCeti.SubquotientPresentation.MapsTo.mapIso`: compatibility with the identity
+  presentations, composition and transport.
 
 ## References
 
@@ -112,17 +132,18 @@ namespace TauCeti
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
-/-- A *subquotient presentation* of `X` inside `A`: subobjects `B ≤ Z` of `A` together with an
-isomorphism from the cokernel of the inclusion `B ⟶ Z` to `X`. The isomorphism is data: two
-presentations with the same subobjects may identify the quotient with `X` differently. -/
+/-- A _subquotient presentation_ of {lean}`X` inside {lean}`A`: subobjects $`B \le Z` of {lean}`A`
+together with an isomorphism from the cokernel of the inclusion $`B \longrightarrow Z` to {lean}`X`.
+The isomorphism is data: two presentations with the same subobjects may identify the quotient with
+{lean}`X` differently. -/
 structure SubquotientPresentation (A X : C) where
   /-- The smaller subobject, which is divided out. -/
   B : Subobject A
-  /-- The larger subobject, of which `X` is a quotient. -/
+  /-- The larger subobject, of which {lean}`X` is a quotient. -/
   Z : Subobject A
   /-- The smaller subobject lies below the larger one. -/
   le : B ≤ Z
-  /-- The identification of the quotient `Z / B` with `X`. -/
+  /-- The identification of the quotient $`Z / B` with {lean}`X`. -/
   iso : cokernel (ofLE B Z le) ≅ X
 
 namespace SubquotientPresentation
@@ -154,7 +175,7 @@ lemma kernelSubobject_π : kernelSubobject P.π = (Subobject.pullback P.Z.arrow)
   rw [← cokernel_π_iso_hom, kernelSubobject_comp_mono,
     kernelSubobject_cokernel_π_of_isNormalMonoCategory, pullback_arrow_of_le]
 
-/-- A morphism out of `P.Z` that vanishes on `P.B` descends uniquely to `X`. -/
+/-- A morphism out of {lean}`P.Z` that vanishes on {lean}`P.B` descends uniquely to {lean}`X`. -/
 noncomputable def desc (f : (P.Z : C) ⟶ Y) (hf : ofLE P.B P.Z P.le ≫ f = 0) : X ⟶ Y :=
   P.iso.inv ≫ cokernel.desc (ofLE P.B P.Z P.le) f hf
 
@@ -169,11 +190,11 @@ lemma hom_ext {g₁ g₂ : X ⟶ Y} (h : P.π ≫ g₁ = P.π ≫ g₂) : g₁ =
 end Basic
 
 omit [Abelian C] in
-/-- Composing with the inclusion of a subobject into itself does nothing. The hypothesis `S ≤ S`
-is stated for a single `S`, so this applies wherever the source and target of `ofLE` agree only
-after unfolding a definition: the larger subobjects of `ofEpi`, `trans` and `mapIso` are, by
-definition, the subobjects they are built from, but cannot be rewritten in the source of a
-morphism. -/
+/-- Composing with the inclusion of a subobject into itself does nothing. The hypothesis $`S \le S`
+is stated for a single {lean}`S`, so this applies wherever the source and target of {name}`ofLE`
+agree only after unfolding a definition: the larger subobjects of {forward}`ofEpi`, {forward}`trans`
+and {forward}`mapIso` are, by definition, the subobjects they are built from, but cannot be
+rewritten in the source of a morphism. -/
 private lemma ofLE_self_comp {S : Subobject A} (h : S ≤ S) (f : (S : C) ⟶ X) :
     ofLE S S h ≫ f = f := by
   rw [ofLE_refl, Category.id_comp]
@@ -201,8 +222,8 @@ section OfEpi
 variable {B Z : Subobject A} (le : B ≤ Z) (g : (Z : C) ⟶ X) [Epi g]
   (hg : kernelSubobject g = (Subobject.pullback Z.arrow).obj B)
 
-/-- The subquotient presentation given by an epimorphism `g` out of `Z` whose kernel is `B`. Its
-projection is `g`. -/
+/-- The subquotient presentation given by an epimorphism {lean}`g` out of {name}`Z` whose kernel is
+{name}`B`. Its projection is {lean}`g`. -/
 @[expose] noncomputable def ofEpi : SubquotientPresentation A X where
   B := B
   Z := Z
@@ -220,7 +241,7 @@ lemma ofEpi_Z : (ofEpi le g hg).Z = Z := (rfl)
 lemma π_ofEpi : (ofEpi le g hg).π = g :=
   (cokernelIsCokernel _).comp_coconePointUniqueUpToIso_hom _ WalkingParallelPair.one
 
-/-- The projection of the presentation given by `g`, as a morphism out of `Z`. -/
+/-- The projection of the presentation given by {lean}`g`, as a morphism out of {name}`Z`. -/
 lemma π_ofEpi' : (ofEpi le g hg).π = ofLE _ Z (ofEpi_Z le g hg).le ≫ g := by
   rw [π_ofEpi]
   exact (ofLE_self_comp _ _).symm
@@ -238,7 +259,8 @@ section OfIsColimit
 variable {B Z : Subobject A} (le : B ≤ Z) (g : (Z : C) ⟶ X)
   (w : ofLE B Z le ≫ g = 0) (hc : IsColimit (CokernelCofork.ofπ g w))
 
-/-- The subquotient presentation given by a cokernel colimit cocone `B ⟶ Z ⟶ X`. -/
+/-- The subquotient presentation given by a cokernel colimit cocone
+$`B \longrightarrow Z \longrightarrow X`. -/
 noncomputable def ofIsColimit : SubquotientPresentation A X where
   B := B
   Z := Z
@@ -252,7 +274,7 @@ lemma ofIsColimit_B : (ofIsColimit le g w hc).B = B := (rfl)
 lemma ofIsColimit_Z : (ofIsColimit le g w hc).Z = Z := (rfl)
 
 /-- The projection of the presentation given by a colimit cokernel cocone, as a morphism out of
-`Z`. -/
+{name}`Z`. -/
 lemma π_ofIsColimit :
     (ofIsColimit le g w hc).π = ofLE _ Z (ofIsColimit_Z le g w hc).le ≫ g :=
   ((cokernelIsCokernel _).comp_coconePointUniqueUpToIso_hom hc WalkingParallelPair.one).trans
@@ -264,23 +286,24 @@ section Preimage
 
 variable (P : SubquotientPresentation A X)
 
-/-- The preimage of a subobject of `X` under the projection, as a subobject of `A`. -/
+/-- The preimage of a subobject of {lean}`X` under the projection, as a subobject of {lean}`A`. -/
 noncomputable def preimage (K : Subobject X) : Subobject A :=
   (map P.Z.arrow).obj ((Subobject.pullback P.π).obj K)
 
-/-- The image of a subobject of `A`, intersected with the larger subobject, under the projection.
+/-- The image of a subobject of {lean}`A`, intersected with the larger subobject, under the
+projection.
 -/
 noncomputable def image (S : Subobject A) : Subobject X :=
   («exists» P.π).obj ((Subobject.pullback P.Z.arrow).obj S)
 
-/-- A morphism into the larger subobject lands in the preimage of `K` exactly when its composite
-with the projection lands in `K`. -/
+/-- A morphism into the larger subobject lands in the preimage of {lean}`K` exactly when its
+composite with the projection lands in {lean}`K`. -/
 lemma factors_preimage_iff (K : Subobject X) (x : W ⟶ P.Z) :
     (P.preimage K).Factors (x ≫ P.Z.arrow) ↔ K.Factors (x ≫ P.π) := by
   rw [preimage, ← pullback_factors_iff, pullback_map_self, pullback_factors_iff]
 
-/-- Seen inside the larger subobject, the preimage of `K` is the pullback of `K` along the
-projection. -/
+/-- Seen inside the larger subobject, the preimage of {lean}`K` is the pullback of {lean}`K` along
+the projection. -/
 @[simp]
 lemma pullback_Z_arrow_preimage (K : Subobject X) :
     (Subobject.pullback P.Z.arrow).obj (P.preimage K) = (Subobject.pullback P.π).obj K :=
@@ -312,12 +335,12 @@ lemma preimage_top : P.preimage ⊤ = P.Z := by
 lemma B_le_preimage (K : Subobject X) : P.B ≤ P.preimage K :=
   P.preimage_bot.symm.trans_le (P.preimage_monotone bot_le)
 
-/-- The image of the preimage of a subobject of `X` is that subobject. -/
+/-- The image of the preimage of a subobject of {lean}`X` is that subobject. -/
 @[simp]
 lemma image_preimage (K : Subobject X) : P.image (P.preimage K) = K := by
   rw [image, preimage, pullback_map_self, exists_pullback_eq_self_of_epi]
 
-/-- A subobject of `A` in the interval `[B, Z]` is the preimage of its image. -/
+/-- A subobject of {lean}`A` in the interval $`[B, Z]` is the preimage of its image. -/
 lemma preimage_image {S : Subobject A} (h₁ : P.B ≤ S) (h₂ : S ≤ P.Z) :
     P.preimage (P.image S) = S := by
   rw [image, preimage, pullback_exists_eq_self_of_kernelSubobject_le,
@@ -325,7 +348,7 @@ lemma preimage_image {S : Subobject A} (h₁ : P.B ≤ S) (h₂ : S ≤ P.Z) :
   rw [kernelSubobject_π]
   exact (Subobject.pullback _).monotone h₁
 
-/-- The image is strictly monotone on the interval `[B, Z]`. -/
+/-- The image is strictly monotone on the interval $`[B, Z]`. -/
 lemma image_lt_image {K L : Subobject A} (hBK : P.B ≤ K) (hLZ : L ≤ P.Z) (h : K < L) :
     P.image K < P.image L :=
   (P.image_monotone h.le).lt_of_ne fun e ↦ h.ne (by
@@ -357,8 +380,8 @@ lemma isZero_iff_B_eq_Z : IsZero X ↔ P.B = P.Z := by
   have := nontrivial_of_not_isZero h'
   exact bot_ne_top h
 
-/-- Taking preimages under the projection is an order isomorphism from the subobjects of `X`
-onto the interval `[B, Z]` of subobjects of `A`, with inverse the image. -/
+/-- Taking preimages under the projection is an order isomorphism from the subobjects of {lean}`X`
+onto the interval $`[B, Z]` of subobjects of {lean}`A`, with inverse the image. -/
 noncomputable def orderIso : Subobject X ≃o Set.Icc P.B P.Z where
   toFun K := ⟨P.preimage K, P.B_le_preimage K, P.preimage_le_Z K⟩
   invFun S := P.image S
@@ -423,7 +446,7 @@ lemma isLUB_preimage_iff (hs : s.Nonempty) {K : Subobject X} :
     _ ≤ S := inf_le_left
 
 /-- Existence of a greatest lower bound for a nonempty family is preserved and reflected by
-`P.preimage`. -/
+{lean}`P.preimage`. -/
 lemma exists_isGLB_preimage_iff (hs : s.Nonempty) :
     (∃ M, IsGLB (P.preimage '' s) M) ↔ ∃ m, IsGLB s m :=
   ⟨fun ⟨M, hM⟩ ↦ ⟨P.image M, (P.isGLB_preimage_iff hs).1 <| by
@@ -431,7 +454,7 @@ lemma exists_isGLB_preimage_iff (hs : s.Nonempty) :
    fun ⟨m, hm⟩ ↦ ⟨P.preimage m, (P.isGLB_preimage_iff hs).2 hm⟩⟩
 
 /-- Existence of a least upper bound for a nonempty family is preserved and reflected by
-`P.preimage`. -/
+{lean}`P.preimage`. -/
 lemma exists_isLUB_preimage_iff (hs : s.Nonempty) :
     (∃ M, IsLUB (P.preimage '' s) M) ↔ ∃ m, IsLUB s m :=
   ⟨fun ⟨M, hM⟩ ↦ ⟨P.image M, (P.isLUB_preimage_iff hs).1 <| by
@@ -444,7 +467,7 @@ section Trans
 
 variable (P : SubquotientPresentation A X)
 
-/-- The restriction of the projection to the preimage of `K`, as a morphism onto `K`. -/
+/-- The restriction of the projection to the preimage of {lean}`K`, as a morphism onto {lean}`K`. -/
 noncomputable def preimageπ (K : Subobject X) : (P.preimage K : C) ⟶ (K : C) :=
   K.factorThru (ofLE _ _ (P.preimage_le_Z K) ≫ P.π)
     ((P.factors_preimage_iff K _).1 (by rw [ofLE_arrow]; exact factors_self _))
@@ -471,16 +494,16 @@ instance (K : Subobject X) : Epi (P.preimageπ K) := by
     rw [← cancel_mono P.Z.arrow, Category.assoc, ofLE_arrow, factorThru_arrow]
   rw [← cancel_mono K.arrow, Category.assoc, Category.assoc, preimageπ_arrow, reassoc_of% hy, hx]
 
-/-- Seen inside the preimage of `K`, the preimage of `L` is the pullback along the restricted
-projection of `L` seen inside `K`. -/
+/-- Seen inside the preimage of {lean}`K`, the preimage of {lean}`L` is the pullback along the
+restricted projection of {lean}`L` seen inside {lean}`K`. -/
 lemma pullback_arrow_preimage (K L : Subobject X) :
     (Subobject.pullback (P.preimage K).arrow).obj (P.preimage L) =
       (Subobject.pullback (P.preimageπ K)).obj ((Subobject.pullback K.arrow).obj L) := by
   rw [← pullback_comp, preimageπ_arrow, pullback_comp, ← ofLE_arrow (P.preimage_le_Z K),
     pullback_comp, pullback_Z_arrow_preimage]
 
-/-- The subquotient presentation inside `A` of an object presented inside `X`: its subobjects
-are the preimages of those of the presentation inside `X`. -/
+/-- The subquotient presentation inside {lean}`A` of an object presented inside {lean}`X`: its
+subobjects are the preimages of those of the presentation inside {lean}`X`. -/
 @[expose] noncomputable def trans (Q : SubquotientPresentation X Y) : SubquotientPresentation A Y :=
   ofEpi (P.preimage_monotone Q.le) (P.preimageπ Q.Z ≫ Q.π) (by
     rw [← pullback_kernelSubobject, kernelSubobject_π, pullback_arrow_preimage])
@@ -499,7 +522,7 @@ lemma trans_Z_le : (P.trans Q).Z ≤ P.Z := P.preimage_le_Z Q.Z
 @[simp]
 lemma π_trans : (P.trans Q).π = P.preimageπ Q.Z ≫ Q.π := π_ofEpi _ _ _
 
-/-- The projection of a composite presentation, as a morphism out of `P.preimage Q.Z`. -/
+/-- The projection of a composite presentation, as a morphism out of {lean}`P.preimage Q.Z`. -/
 lemma π_trans' :
     (P.trans Q).π = ofLE _ (P.preimage Q.Z) (P.trans_Z Q).le ≫ P.preimageπ Q.Z ≫ Q.π := by
   rw [π_trans]
@@ -552,8 +575,8 @@ end Trans
 
 section Subquotient
 
-/-- The presentation of the cokernel of a pair `I ≤ K` of subobjects of `X` inside `X` itself,
-with the identity identification. -/
+/-- The presentation of the cokernel of a pair $`I \le K` of subobjects of {lean}`X` inside
+{lean}`X` itself, with the identity identification. -/
 @[expose] noncomputable def quotient (I K : Subobject X) (h : I ≤ K) :
     SubquotientPresentation X (cokernel (ofLE I K h)) where
   B := I
@@ -574,8 +597,8 @@ lemma π_quotient (I K : Subobject X) (h : I ≤ K) :
 
 variable (P : SubquotientPresentation A X)
 
-/-- The presentation inside `A` of the cokernel of a pair `I ≤ K` of subobjects of `X`, by the
-preimages of `I` and `K`. -/
+/-- The presentation inside {lean}`A` of the cokernel of a pair $`I \le K` of subobjects of
+{lean}`X`, by the preimages of {lean}`I` and {lean}`K`. -/
 @[expose] noncomputable def subquotient (I K : Subobject X) (h : I ≤ K) :
     SubquotientPresentation A (cokernel (ofLE I K h)) :=
   P.trans (quotient I K h)
@@ -588,8 +611,8 @@ lemma subquotient_B (I K : Subobject X) (h : I ≤ K) : (P.subquotient I K h).B 
 lemma subquotient_Z (I K : Subobject X) (h : I ≤ K) : (P.subquotient I K h).Z = P.preimage K :=
   rfl
 
-/-- The projection of the presentation of the cokernel of `I ≤ K` is the restricted projection
-onto `K` followed by the cokernel projection. -/
+/-- The projection of the presentation of the cokernel of $`I \le K` is the restricted projection
+onto {lean}`K` followed by the cokernel projection. -/
 @[simp]
 lemma π_subquotient (I K : Subobject X) (h : I ≤ K) :
     (P.subquotient I K h).π = P.preimageπ K ≫ cokernel.π (ofLE I K h) :=
@@ -598,17 +621,18 @@ lemma π_subquotient (I K : Subobject X) (h : I ≤ K) :
   (P.π_trans _).trans (congrArg (P.preimageπ K ≫ ·) (π_quotient I K h))
 
 /-- Taking preimages along the presentation of a cokernel is taking preimages first along the
-presentation of that cokernel inside `X`, which identifies its subobjects with the interval
-`[I, K]`. -/
+presentation of that cokernel inside {lean}`X`, which identifies its subobjects with the interval
+$`[I, K]`. -/
 @[simp]
 lemma preimage_subquotient (I K : Subobject X) (h : I ≤ K) (L : Subobject (cokernel (ofLE I K h))) :
     (P.subquotient I K h).preimage L = P.preimage ((quotient I K h).preimage L) :=
   P.preimage_trans _ L
 
 /-- The presentation of a cokernel obtained in two steps: presenting first the cokernel of
-`I ≤ K`, and then the cokernel of a pair `I₂ ≤ K₂` of its subobjects, is presenting inside `A` the
-presentation of the second cokernel inside `X`. By `preimage_subquotient`, its subobjects are the
-preimages of the subobjects of `X` corresponding to `I₂` and `K₂`. -/
+$`I \le K`, and then the cokernel of a pair $`I_2 \le K_2` of its subobjects, is presenting inside
+{lean}`A` the presentation of the second cokernel inside {lean}`X`. By {name}`preimage_subquotient`,
+its subobjects are the preimages of the subobjects of {lean}`X` corresponding to {lean}`I₂` and
+{lean}`K₂`. -/
 lemma subquotient_subquotient (I K : Subobject X) (h : I ≤ K)
     (I₂ K₂ : Subobject (cokernel (ofLE I K h))) (h₂ : I₂ ≤ K₂) :
     (P.subquotient I K h).subquotient I₂ K₂ h₂ = P.trans ((quotient I K h).subquotient I₂ K₂ h₂) :=
@@ -618,8 +642,8 @@ end Subquotient
 
 section Refl
 
-/-- The identity presentation of `X` inside itself, by `⊥ ≤ ⊤`, whose projection is the
-(invertible) arrow of `⊤`. -/
+/-- The identity presentation of {lean}`X` inside itself, by {lean}`(⊥ : Subobject X) ≤ ⊤`, whose
+projection is the (invertible) arrow of {lean}`(⊤ : Subobject X)`. -/
 @[expose] noncomputable def refl (X : C) : SubquotientPresentation X X :=
   ofEpi bot_le (⊤ : Subobject X).arrow (pullback_bot _).symm
 
@@ -629,7 +653,7 @@ lemma refl_B : (refl X).B = ⊥ := (rfl)
 @[simp]
 lemma refl_Z : (refl X).Z = ⊤ := (rfl)
 
-/-- The projection of the identity presentation is the arrow of `⊤`. -/
+/-- The projection of the identity presentation is the arrow of {lean}`(⊤ : Subobject X)`. -/
 @[simp]
 lemma π_refl : (refl X).π = (refl X).Z.arrow := π_ofEpi _ _ _
 
@@ -677,7 +701,7 @@ lemma mapIso_Z (e : X ≅ Y) : (P.mapIso e).Z = P.Z := (rfl)
 lemma π_mapIso (e : X ≅ Y) : (P.mapIso e).π = P.π ≫ e.hom :=
   (Category.assoc _ _ _).symm
 
-/-- The projection of a transported presentation, as a morphism out of `P.Z`. -/
+/-- The projection of a transported presentation, as a morphism out of {lean}`P.Z`. -/
 lemma π_mapIso' (e : X ≅ Y) : (P.mapIso e).π = ofLE _ P.Z (P.mapIso_Z e).le ≫ P.π ≫ e.hom := by
   rw [π_mapIso]
   exact (ofLE_self_comp _ _).symm
@@ -705,14 +729,15 @@ lemma trans_mapIso (Q : SubquotientPresentation X Y) (e : Y ≅ W) :
   ext (by simp) (by
     simp only [π_trans', π_mapIso', preimageπ_ofLE_assoc, ofLE_comp_ofLE_assoc, Category.assoc])
 
-/-- The isomorphism between two objects presented inside `A` by the same subobjects: it is
+/-- The isomorphism between two objects presented inside {lean}`A` by the same subobjects: it is
 induced by the identity of the larger subobject. -/
 noncomputable def isoOfEq (P' : SubquotientPresentation A Y) (hB : P.B = P'.B) (hZ : P.Z = P'.Z) :
     X ≅ Y :=
   P.iso.symm ≪≫ cokernel.mapIso _ _ (Subobject.isoOfEq _ _ hB) (Subobject.isoOfEq _ _ hZ)
     (by simp [ofLE_comp_ofLE]) ≪≫ P'.iso
 
-/-- The projection of `P` followed by `P.isoOfEq P' hB hZ` is the projection of `P'`. -/
+/-- The projection of {lean}`P` followed by {lean}`P.isoOfEq P' hB hZ` is the projection of
+{lean}`P'`. -/
 @[reassoc (attr := simp)]
 lemma π_isoOfEq_hom (P' : SubquotientPresentation A Y) (hB : P.B = P'.B) (hZ : P.Z = P'.Z) :
     P.π ≫ (P.isoOfEq P' hB hZ).hom = ofLE P.Z P'.Z hZ.le ≫ P'.π := by
@@ -725,8 +750,8 @@ lemma mapIso_isoOfEq (P' : SubquotientPresentation A Y) (hB : P.B = P'.B) (hZ : 
     P.mapIso (P.isoOfEq P' hB hZ) = P' :=
   ext hZ (by rw [π_mapIso', π_isoOfEq_hom, ofLE_comp_ofLE_assoc])
 
-/-- Equal subquotient presentations of `Y` inside `A` have equal projections out of any common
-subobject `S ≤ Q₁.Z, Q₂.Z`. -/
+/-- Equal subquotient presentations of {lean}`Y` inside {lean}`A` have equal projections out of any
+common subobject {lean}`S` with {lean}`S ≤ Q₁.Z` and {lean}`S ≤ Q₂.Z`. -/
 lemma π_congr {Q₁ Q₂ : SubquotientPresentation A Y} (h : Q₁ = Q₂)
     {S : Subobject A} (h₁ : S ≤ Q₁.Z) (h₂ : S ≤ Q₂.Z) :
     ofLE S Q₁.Z h₁ ≫ Q₁.π = ofLE S Q₂.Z h₂ ≫ Q₂.π := by
@@ -795,8 +820,8 @@ lemma mapIso_isoOfEq_left (e : X ≅ Y) (P' : SubquotientPresentation A W)
     rw [mapIso_isoOfEq, ← mapIso_trans, mapIso_trans P e e.symm, Iso.self_symm_id, mapIso_refl,
       mapIso_isoOfEq])
 
-/-- An isomorphism between two composite presentations with a common left factor `P` agrees with
-the isomorphism between the right factors. -/
+/-- An isomorphism between two composite presentations with a common left factor {lean}`P` agrees
+with the isomorphism between the right factors. -/
 @[simp]
 lemma trans_isoOfEq (Q₁ : SubquotientPresentation X Y) (Q₂ : SubquotientPresentation X W)
     (hB : (P.trans Q₁).B = (P.trans Q₂).B) (hZ : (P.trans Q₁).Z = (P.trans Q₂).Z) :
@@ -804,8 +829,8 @@ lemma trans_isoOfEq (Q₁ : SubquotientPresentation X Y) (Q₂ : SubquotientPres
       Q₁.isoOfEq Q₂ (P.preimage_inj.mp hB) (P.preimage_inj.mp hZ) :=
   (P.trans Q₁).mapIso_injective (by rw [mapIso_isoOfEq, ← trans_mapIso, mapIso_isoOfEq])
 
-/-- Lifting `isoOfEq` along a left composition factor `P` agrees with `isoOfEq` on the composite
-presentations. -/
+/-- Lifting {name}`isoOfEq` along a left composition factor {lean}`P` agrees with {name}`isoOfEq` on
+the composite presentations. -/
 lemma isoOfEq_eq_trans (Q₁ : SubquotientPresentation X Y) (Q₂ : SubquotientPresentation X W)
     (hB : Q₁.B = Q₂.B) (hZ : Q₁.Z = Q₂.Z) :
     Q₁.isoOfEq Q₂ hB hZ = (P.trans Q₁).isoOfEq (P.trans Q₂)
@@ -818,9 +843,10 @@ section Naturality
 
 variable (P : SubquotientPresentation A X)
 
-/-- For a presentation `Q` of `Y` inside `X` and subobjects `I′ ≤ K′` of `X` in the interval
-`[Q.B, Q.Z]`, presenting inside `A` the cokernel of the images of `I′` and `K′` in `Y` is
-presenting the cokernel of `I′ ≤ K′`, up to the identification of the two cokernels. -/
+/-- For a presentation {lean}`Q` of {lean}`Y` inside {lean}`X` and subobjects $`I' \le K'` of
+{lean}`X` in the interval {lean}`[Q.B, Q.Z]`, presenting inside {lean}`A` the cokernel of the images
+of $`I'` and $`K'` in {lean}`Y` is presenting the cokernel of $`I' \le K'`, up to the identification
+of the two cokernels. -/
 lemma trans_subquotient_image (Q : SubquotientPresentation X Y) {I' K' : Subobject X}
     (hI : Q.B ≤ I') (h' : I' ≤ K') (hK : K' ≤ Q.Z) :
     (P.trans Q).subquotient (Q.image I') (Q.image K') (Q.image_monotone h') =
@@ -834,10 +860,10 @@ lemma trans_subquotient_image (Q : SubquotientPresentation X Y) {I' K' : Subobje
       _ = P.trans ((quotient I' K' h').mapIso _) := by rw [mapIso_isoOfEq]
       _ = _ := P.trans_mapIso _ _
 
-/-- Naturality of the presentation of a cokernel: for `I ≤ I′ ≤ K′ ≤ K` in `X`, presenting the
-cokernel of `I′ ≤ K′` directly inside `A`, and presenting it in two steps, first the cokernel of
-`I ≤ K` and then inside it the cokernel of the images of `I′` and `K′`, agree up to the
-identification of the two cokernels. -/
+/-- Naturality of the presentation of a cokernel: for $`I \le I' \le K' \le K` in {lean}`X`,
+presenting the cokernel of $`I' \le K'` directly inside {lean}`A`, and presenting it in two steps,
+first the cokernel of $`I \le K` and then inside it the cokernel of the images of $`I'` and $`K'`,
+agree up to the identification of the two cokernels. -/
 lemma subquotient_subquotient_image {I I' K' K : Subobject X} (h : I ≤ K) (hI : I ≤ I')
     (h' : I' ≤ K') (hK : K' ≤ K) :
     (P.subquotient I K h).subquotient ((quotient I K h).image I') ((quotient I K h).image K')
@@ -856,7 +882,8 @@ section MapInduced
 variable {A' A'' X' X'' : C} (P : SubquotientPresentation A X)
   (P' : SubquotientPresentation A' X')
 
-/-- Lift a morphism `f : A ⟶ A'` to `P.Z ⟶ P'.Z` when `(Subobject.exists f).obj P.Z ≤ P'.Z`. -/
+/-- Lift a morphism $`f : A \longrightarrow A'` to {lean}`(P.Z : C) ⟶ (P'.Z : C)` when
+{lean}`(Subobject.exists f).obj P.Z ≤ P'.Z`. -/
 noncomputable def liftZ (f : A ⟶ A') (hZ : (Subobject.exists f).obj P.Z ≤ P'.Z) :
     (P.Z : C) ⟶ (P'.Z : C) :=
   P'.Z.factorThru (P.Z.arrow ≫ f) (Subobject.factors_of_exists_le hZ)
@@ -866,7 +893,8 @@ lemma liftZ_arrow (f : A ⟶ A') (hZ : (Subobject.exists f).obj P.Z ≤ P'.Z) :
     P.liftZ P' f hZ ≫ P'.Z.arrow = P.Z.arrow ≫ f :=
   factorThru_arrow _ _ _
 
-/-- Lift a morphism `f : A ⟶ A'` to `P.B ⟶ P'.B` when `(Subobject.exists f).obj P.B ≤ P'.B`. -/
+/-- Lift a morphism $`f : A \longrightarrow A'` to {lean}`(P.B : C) ⟶ (P'.B : C)` when
+{lean}`(Subobject.exists f).obj P.B ≤ P'.B`. -/
 noncomputable def liftB (f : A ⟶ A') (hB : (Subobject.exists f).obj P.B ≤ P'.B) :
     (P.B : C) ⟶ (P'.B : C) :=
   P'.B.factorThru (P.B.arrow ≫ f) (Subobject.factors_of_exists_le hB)
@@ -876,8 +904,8 @@ lemma liftB_arrow (f : A ⟶ A') (hB : (Subobject.exists f).obj P.B ≤ P'.B) :
     P.liftB P' f hB ≫ P'.B.arrow = P.B.arrow ≫ f :=
   factorThru_arrow _ _ _
 
-/-- The morphism `X ⟶ X'` induced by `f : A ⟶ A'` sending `P.Z` into `P'.Z` and `P.B` into
-`P'.B`. -/
+/-- The morphism $`X \longrightarrow X'` induced by $`f : A \longrightarrow A'` sending {lean}`P.Z`
+into {lean}`P'.Z` and {lean}`P.B` into {lean}`P'.B`. -/
 noncomputable def mapInduced (f : A ⟶ A') (hZ : (Subobject.exists f).obj P.Z ≤ P'.Z)
     (hB : (Subobject.exists f).obj P.B ≤ P'.B) : X ⟶ X' :=
   P.desc (P.liftZ P' f hZ ≫ P'.π) (by
@@ -897,7 +925,8 @@ lemma mapInduced_unique (f : A ⟶ A') (hZ : (Subobject.exists f).obj P.Z ≤ P'
     (hg : P.π ≫ g = P.liftZ P' f hZ ≫ P'.π) : g = P.mapInduced P' f hZ hB :=
   P.hom_ext (by rw [hg, P.π_mapInduced])
 
-/-- `mapInduced` is invariant under replacing the presentations or the morphism by equal ones. -/
+/-- {name}`mapInduced` is invariant under replacing the presentations or the morphism by equal ones.
+-/
 lemma mapInduced_congr {P₁ P₂ : SubquotientPresentation A X}
     {P₁' P₂' : SubquotientPresentation A' X'} {f g : A ⟶ A'} (hp : P₁ = P₂) (hp' : P₁' = P₂')
     (hfg : f = g) (hZ₁ : (Subobject.exists f).obj P₁.Z ≤ P₁'.Z)
@@ -935,7 +964,7 @@ lemma mapInduced_comp (P'' : SubquotientPresentation A'' X'') (f : A ⟶ A') (g 
     rw [P.π_mapInduced_assoc, P'.π_mapInduced, ← Category.assoc]
     congr 1; rw [← cancel_mono P''.Z.arrow]; simp)).symm
 
-/-- Compatibility of `mapInduced` with preimages. -/
+/-- Compatibility of {name}`mapInduced` with preimages. -/
 lemma exists_preimage_le_preimage_iff (f : A ⟶ A')
     (hZ : (Subobject.exists f).obj P.Z ≤ P'.Z) (hB : (Subobject.exists f).obj P.B ≤ P'.B)
     (S : Subobject X) (S' : Subobject X') :
@@ -966,23 +995,25 @@ section MapsTo
 
 variable {A' X' Y' : C} (P : SubquotientPresentation A X) (P' : SubquotientPresentation A' X')
 
-/-- The morphism `φ : A ⟶ A'` maps the presentation `P` of `X` to the presentation `P'` of `X'`
-over `g : X ⟶ X'`: it restricts to a morphism from the larger subobject of `P` to that of `P'`,
-and this restriction followed by the projection of `P'` is the projection of `P` followed by `g`.
+/-- The morphism $`\varphi : A \longrightarrow A'` maps the presentation {lean}`P` of {lean}`X` to
+the presentation {lean}`P'` of {lean}`X'` over $`g : X \longrightarrow X'`: it restricts to a
+morphism from the larger subobject of {lean}`P` to that of {lean}`P'`, and this restriction followed
+by the projection of {lean}`P'` is the projection of {lean}`P` followed by {lean}`g`.
 -/
 def MapsTo (φ : A ⟶ A') (g : X ⟶ X') : Prop :=
   ∃ ψ : (P.Z : C) ⟶ P'.Z, ψ ≫ P'.Z.arrow = P.Z.arrow ≫ φ ∧ ψ ≫ P'.π = P.π ≫ g
 
 variable {P P'} {φ : A ⟶ A'} {g : X ⟶ X'}
 
-/-- Unfolding `SubquotientPresentation.MapsTo`: the restriction of `φ` to the larger subobjects
-exists and is compatible with the projections. -/
+/-- Unfolding {name}`SubquotientPresentation.MapsTo`: the restriction of {lean}`φ` to the larger
+subobjects exists and is compatible with the projections. -/
 lemma mapsTo_iff : P.MapsTo P' φ g ↔
     ∃ ψ : (P.Z : C) ⟶ P'.Z, ψ ≫ P'.Z.arrow = P.Z.arrow ≫ φ ∧ ψ ≫ P'.π = P.π ≫ g :=
   Iff.rfl
 
-/-- If `φ` maps `P` to `P'` over `g`, it maps the preimage under `P` of the pullback along `g` of
-a subobject `K` into the preimage of `K` under `P'`. -/
+/-- If {lean}`φ` maps {lean}`P` to {lean}`P'` over {lean}`g`, it maps the preimage under {lean}`P`
+of the pullback along {lean}`g` of a subobject {lean}`K` into the preimage of {lean}`K` under
+{lean}`P'`. -/
 lemma MapsTo.le_pullback_preimage (h : P.MapsTo P' φ g) (K : Subobject X') :
     P.preimage ((Subobject.pullback g).obj K) ≤ (Subobject.pullback φ).obj (P'.preimage K) := by
   obtain ⟨ψ, hψ, hψπ⟩ := h
@@ -997,15 +1028,18 @@ lemma MapsTo.le_pullback_preimage (h : P.MapsTo P' φ g) (K : Subobject X') :
   rw [hφ, P'.factors_preimage_iff, Category.assoc, hψπ, ← Category.assoc, ← pullback_factors_iff]
   exact hι
 
-/-- If `φ` maps `P` to `P'`, it maps the larger subobject of `P` into that of `P'`. -/
+/-- If {lean}`φ` maps {lean}`P` to {lean}`P'`, it maps the larger subobject of {lean}`P` into that
+of {lean}`P'`. -/
 lemma MapsTo.Z_le_pullback (h : P.MapsTo P' φ g) : P.Z ≤ (Subobject.pullback φ).obj P'.Z := by
   simpa [Subobject.pullback_top] using h.le_pullback_preimage ⊤
 
-/-- If `φ` maps `P` to `P'`, it maps the smaller subobject of `P` into that of `P'`. -/
+/-- If {lean}`φ` maps {lean}`P` to {lean}`P'`, it maps the smaller subobject of {lean}`P` into that
+of {lean}`P'`. -/
 lemma MapsTo.B_le_pullback (h : P.MapsTo P' φ g) : P.B ≤ (Subobject.pullback φ).obj P'.B :=
   (P.B_le_preimage _).trans (by simpa using h.le_pullback_preimage ⊥)
 
-/-- If `φ` maps `P` to `P'` over `g`, then the induced morphism equals `g`. -/
+/-- If {lean}`φ` maps {lean}`P` to {lean}`P'` over {lean}`g`, then the induced morphism equals
+{lean}`g`. -/
 lemma MapsTo.mapInduced_eq (h : P.MapsTo P' φ g)
     (hZ : (Subobject.exists φ).obj P.Z ≤ P'.Z :=
       (Subobject.existsPullbackAdj φ).gc.le_iff_le.mpr h.Z_le_pullback)
@@ -1017,15 +1051,17 @@ lemma MapsTo.mapInduced_eq (h : P.MapsTo P' φ g)
     rw [← cancel_mono P'.Z.arrow, hψ, liftZ_arrow]
   exact (P.mapInduced_unique P' φ hZ hB (by rw [← hψπ, hlift])).symm
 
-/-- The induced morphism makes `f` map `P` to `P'` over `P.mapInduced P' f hZ hB`. -/
+/-- The induced morphism makes {lean}`f` map {lean}`P` to {lean}`P'` over
+{lean}`P.mapInduced P' f hZ hB`. -/
 lemma mapsTo_mapInduced (P : SubquotientPresentation A X) (P' : SubquotientPresentation A' X')
     (f : A ⟶ A') (hZ : (Subobject.exists f).obj P.Z ≤ P'.Z)
     (hB : (Subobject.exists f).obj P.B ≤ P'.B) :
     P.MapsTo P' f (P.mapInduced P' f hZ hB) :=
   ⟨P.liftZ P' f hZ, P.liftZ_arrow P' f hZ, (P.π_mapInduced P' f hZ hB).symm⟩
 
-/-- A morphism `φ : A ⟶ A'` maps `P` to `P'` over `g` if and only if it maps `P.Z` into `P'.Z`
-and `P.B` into `P'.B` and the induced morphism equals `g`. -/
+/-- A morphism $`\varphi : A \longrightarrow A'` maps {lean}`P` to {lean}`P'` over {lean}`g` if and
+only if it maps {lean}`P.Z` into {lean}`P'.Z` and {lean}`P.B` into {lean}`P'.B` and the induced
+morphism equals {lean}`g`. -/
 lemma mapsTo_iff_mapInduced :
     P.MapsTo P' φ g ↔
       ∃ (hZ : (Subobject.exists φ).obj P.Z ≤ P'.Z)
@@ -1061,8 +1097,8 @@ lemma MapsTo.trans {Q : SubquotientPresentation X Y} {Q' : SubquotientPresentati
   rw [π_trans', π_trans']
   simp [ofLE_comp_ofLE_assoc, reassoc_of% hω', hχπ]
 
-/-- Transporting presentations along isomorphisms compatible with `g` and `g'` preserves that
-`φ` maps one to the other. -/
+/-- Transporting presentations along isomorphisms compatible with {lean}`g` and {lean}`g'` preserves
+that {lean}`φ` maps one to the other. -/
 lemma MapsTo.mapIso (h : P.MapsTo P' φ g) {e : X ≅ Y} {e' : X' ≅ Y'} {g' : Y ⟶ Y'}
     (hg : g ≫ e'.hom = e.hom ≫ g') : (P.mapIso e).MapsTo (P'.mapIso e') φ g' := by
   obtain ⟨ψ, hψ, hψπ⟩ := h
@@ -1078,7 +1114,7 @@ lemma mapInduced_mapIso (P : SubquotientPresentation A X) (P' : SubquotientPrese
   ((P.mapsTo_mapInduced P' f hZ hB).mapIso (e := e) (e' := e')
     (by rw [Iso.hom_inv_id_assoc])).mapInduced_eq hZ hB
 
-/-- Isomorphisms `isoOfEq` commute with morphisms induced by the same ambient morphism. -/
+/-- Isomorphisms {name}`isoOfEq` commute with morphisms induced by the same ambient morphism. -/
 @[reassoc]
 lemma mapInduced_comp_isoOfEq_hom (P : SubquotientPresentation A X)
     (P' : SubquotientPresentation A' X') {Q : SubquotientPresentation A Y}
@@ -1093,7 +1129,7 @@ lemma mapInduced_comp_isoOfEq_hom (P : SubquotientPresentation A X)
     (P.mapInduced_mapIso P' (P.isoOfEq Q hB hZ) (P'.isoOfEq Q' hB' hZ') f hZP hBP)
   rw [h, Iso.hom_inv_id_assoc]
 
-/-- Compatibility of `mapInduced` with composition of subquotient presentations. -/
+/-- Compatibility of {name}`mapInduced` with composition of subquotient presentations. -/
 lemma mapInduced_trans (P : SubquotientPresentation A X) (P' : SubquotientPresentation A' X')
     (Q : SubquotientPresentation X Y) (Q' : SubquotientPresentation X' Y') (f : A ⟶ A')
     (hZ : (Subobject.exists f).obj P.Z ≤ P'.Z) (hB : (Subobject.exists f).obj P.B ≤ P'.B)

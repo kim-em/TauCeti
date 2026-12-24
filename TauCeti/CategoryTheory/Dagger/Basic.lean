@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Star.Basic
 public import Mathlib.Algebra.Star.StarAlgHom
 public import Mathlib.CategoryTheory.Linear.Basic
 public import TauCeti.CategoryTheory.Preadditive.Endomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dagger categories
@@ -17,14 +20,15 @@ A dagger is chosen identity-on-objects, contravariant involutive data on a nativ
 Additive and conjugate-linear compatibility are separate properties of this data; in particular,
 none of these interfaces imposes norm, completeness, or positivity assumptions.
 
-Unitary arrows have their dagger as a two-sided inverse. They compose, and define native
-categorical isomorphisms. Isometries `v`, with `v ≫ dagger v = 𝟙`, that have the same
-range projection `dagger v ≫ v` differ by a unique unitary. A dagger category has unitary
-splittings, `TauCeti.HasUnitarySplittings`, when every self-adjoint idempotent is the range
-projection of an isometry. Endomorphisms inherit the usual algebraic star structures, with
-Mathlib's operator-order multiplication on `CategoryTheory.End`, unitary object isomorphisms
-conjugate endomorphism algebras by star-algebra equivalences (`CategoryTheory.Iso.endStarAlgEquiv`),
-and induced and full subcategories inherit the dagger and its additive and scalar compatibilities.
+Unitary arrows have their dagger as a two-sided inverse. They compose, and define native categorical
+isomorphisms. Isometries $`v`, with $`v \gg \operatorname{dagger}(v) = 𝟙`, that have the same range
+projection $`\operatorname{dagger}(v) \gg v` differ by a unique unitary. A dagger category has
+unitary splittings, {forward}`TauCeti.HasUnitarySplittings`, when every self-adjoint idempotent is
+the range projection of an isometry. Endomorphisms inherit the usual algebraic star structures, with
+Mathlib's operator-order multiplication on {name}`CategoryTheory.End`, unitary object isomorphisms
+conjugate endomorphism algebras by star-algebra equivalences
+({forward}`CategoryTheory.Iso.endStarAlgEquiv`), and induced and full subcategories inherit the
+dagger and its additive and scalar compatibilities.
 -/
 
 public section
@@ -282,15 +286,16 @@ end IsUnitary
     have hd : dagger f = inv f := IsIso.eq_inv_of_hom_inv_id h.hom_dagger_id
     simpa only [hd] using h.dagger
 
-/-- An arrow `u` through which an isometry `v` factors as `u ≫ w = v`, for an isometry `w`, is
-`v ≫ dagger w`. Here `w` is an isometry when `w ≫ dagger w = 𝟙`, that is `w† w = 1`. -/
+/-- An arrow {lean}`u` through which an isometry {lean}`v` factors as $`u \gg w = v`, for an
+isometry {lean}`w`, is {lean}`v ≫ dagger w`. Here {lean}`w` is an isometry when
+$`w \gg \operatorname{dagger}(w) = 𝟙`, that is $`w^\dagger w = 1`. -/
 theorem eq_comp_dagger_of_comp_eq {u : Y ⟶ Z} {v : Y ⟶ X} {w : Z ⟶ X}
     (hw : w ≫ dagger w = 𝟙 Z) (h : u ≫ w = v) : u = v ≫ dagger w := by
   rw [← h, Category.assoc, hw, Category.comp_id]
 
-/-- Isometries `v : Y ⟶ X` and `w : Z ⟶ X` with the same range projection
-`dagger v ≫ v = dagger w ≫ w` differ by the unitary `v ≫ dagger w`; by
-`TauCeti.eq_comp_dagger_of_comp_eq` it is the only arrow `u` with `u ≫ w = v`. -/
+/-- Isometries $`v : Y \longrightarrow X` and $`w : Z \longrightarrow X` with the same range
+projection {lean}`dagger v ≫ v = dagger w ≫ w` differ by the unitary {lean}`v ≫ dagger w`; by
+{name}`TauCeti.eq_comp_dagger_of_comp_eq` it is the only arrow $`u` with $`u \gg w = v`. -/
 theorem isUnitary_comp_dagger_of_dagger_comp_eq {v : Y ⟶ X} {w : Z ⟶ X}
     (hv : v ≫ dagger v = 𝟙 Y) (hw : w ≫ dagger w = 𝟙 Z) (h : dagger v ≫ v = dagger w ≫ w) :
     IsUnitary (v ≫ dagger w) := by
@@ -298,24 +303,25 @@ theorem isUnitary_comp_dagger_of_dagger_comp_eq {v : Y ⟶ X} {w : Z ⟶ X}
   · rw [dagger_comp, dagger_dagger, Category.assoc, reassoc_of% h.symm, hv, Category.comp_id, hv]
   · rw [dagger_comp, dagger_dagger, Category.assoc, reassoc_of% h, hw, Category.comp_id, hw]
 
-/-- Isometries `v : Y ⟶ X` and `w : Z ⟶ X` with the same range projection satisfy
-`(v ≫ dagger w) ≫ w = v`. -/
+/-- Isometries $`v : Y \longrightarrow X` and $`w : Z \longrightarrow X` with the same range
+projection satisfy {lean}`(v ≫ dagger w) ≫ w = v`. -/
 @[reassoc] theorem comp_dagger_comp_of_dagger_comp_eq {v : Y ⟶ X} {w : Z ⟶ X}
     (hv : v ≫ dagger v = 𝟙 Y) (h : dagger v ≫ v = dagger w ≫ w) :
     (v ≫ dagger w) ≫ w = v := by
   rw [Category.assoc, ← h, reassoc_of% hv]
 
 variable (C) in
-/-- A dagger category *has unitary splittings* when every self-adjoint idempotent `p : X ⟶ X` has
-a unitary splitting: an isometry `v : Y ⟶ X`, with `v ≫ dagger v = 𝟙 Y`, whose range projection
-`dagger v ≫ v` is `p`. -/
+/-- A dagger category _has unitary splittings_ when every self-adjoint idempotent
+$`p : X \longrightarrow X` has a unitary splitting: an isometry $`v : Y \longrightarrow X`, with
+$`v \gg \operatorname{dagger}(v) = 𝟙 Y`, whose range projection $`\operatorname{dagger}(v) \gg v` is
+$`p`. -/
 class HasUnitarySplittings : Prop where
   /-- Every self-adjoint idempotent is the range projection of an isometry. -/
   exists_isometry : ∀ (X : C) (p : X ⟶ X), dagger p = p → p ≫ p = p →
     ∃ (Y : C) (v : Y ⟶ X), v ≫ dagger v = 𝟙 Y ∧ dagger v ≫ v = p
 
 variable (C) in
-/-- Unfolding `TauCeti.HasUnitarySplittings`. -/
+/-- Unfolding {name}`TauCeti.HasUnitarySplittings`. -/
 theorem hasUnitarySplittings_iff : HasUnitarySplittings C ↔
     ∀ (X : C) (p : X ⟶ X), dagger p = p → p ≫ p = p →
       ∃ (Y : C) (v : Y ⟶ X), v ≫ dagger v = 𝟙 Y ∧ dagger v ≫ v = p :=
@@ -391,19 +397,19 @@ def endStarAlgEquiv (e : X ≅ Y) (he : IsUnitary e.hom) :
     ext
     simp [← e.dagger_hom_eq_inv_of_isUnitary he]
 
-/-- Forgetting linearity and star from `CategoryTheory.Iso.endStarAlgEquiv` recovers
-`CategoryTheory.Iso.endRingEquiv`. -/
+/-- Forgetting linearity and star from {name}`CategoryTheory.Iso.endStarAlgEquiv` recovers
+{name}`CategoryTheory.Iso.endRingEquiv`. -/
 @[simp] theorem toRingEquiv_endStarAlgEquiv (e : X ≅ Y) (he : IsUnitary e.hom) :
     (e.endStarAlgEquiv R he).toRingEquiv = e.endRingEquiv := (rfl)
 
-/-- Conjugation by a unitary isomorphism acts as `dagger e.hom ≫ f.asHom ≫ e.hom`. -/
+/-- Conjugation by a unitary isomorphism acts as {lean}`dagger e.hom ≫ f.asHom ≫ e.hom`. -/
 @[simp, grind =] theorem endStarAlgEquiv_apply_asHom (e : X ≅ Y)
     (he : IsUnitary e.hom) (f : End X) :
     (e.endStarAlgEquiv R he f).asHom = dagger e.hom ≫ f.asHom ≫ e.hom := by
   rw [e.dagger_hom_eq_inv_of_isUnitary he]
   exact e.endRingEquiv_apply_asHom f
 
-/-- Inverse conjugation by a unitary isomorphism acts as `e.hom ≫ g.asHom ≫ dagger e.hom`. -/
+/-- Inverse conjugation by a unitary isomorphism acts as {lean}`e.hom ≫ g.asHom ≫ dagger e.hom`. -/
 @[simp, grind =] theorem endStarAlgEquiv_symm_apply_asHom (e : X ≅ Y)
     (he : IsUnitary e.hom) (g : End Y) :
     ((e.endStarAlgEquiv R he).symm g).asHom = e.hom ≫ g.asHom ≫ dagger e.hom := by

@@ -8,23 +8,32 @@ module
 public import Mathlib.CategoryTheory.Core
 public import Mathlib.CategoryTheory.Endomorphism
 public import Mathlib.CategoryTheory.Skeletal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functors into and between cores of categories
 
-A functor `F : D ⥤ C` sending every morphism of `D` to an isomorphism of `C` factors through the
-core `Core C`, the groupoid of objects of `C` and isomorphisms between them. Mathlib's
-`CategoryTheory.Core.functorToCore` is the case where `D` is a groupoid.
+A functor $`F : D \to C` sending every morphism of $`D` to an isomorphism of $`C` factors through
+the core {forward_lean (ns := CategoryTheory.Functor.FullyFaithful)}`Core C`, the groupoid of
+objects of $`C` and isomorphisms between them. Mathlib's {name}`CategoryTheory.Core.functorToCore`
+is the case where $`D` is a groupoid.
 
-The inclusion `Core C ⥤ C` is essentially surjective, and it is an equivalence when `C` is a
-groupoid. Since two objects are isomorphic in `Core C` exactly when they are isomorphic in `C`,
-the inclusion identifies the isomorphism classes `Skeleton (Core C)` with `Skeleton C`
-(`CategoryTheory.Core.skeletonEquiv`), and the automorphism group of an object of `Core C` with
-that of the underlying object of `C` (`CategoryTheory.Core.autMulEquiv`).
+The inclusion $`\operatorname{Core}(C) \to C` is essentially surjective, and it is an equivalence
+when $`C` is a groupoid. Since two objects are isomorphic in
+{forward_lean (ns := CategoryTheory.Functor.FullyFaithful)}`Core C` exactly when they are isomorphic
+in $`C`, the inclusion identifies the isomorphism classes
+$`\operatorname{Skeleton}(\operatorname{Core}(C))` with $`\operatorname{Skeleton}(C)`
+({forward}`CategoryTheory.Core.skeletonEquiv`), and the automorphism group of an object of
+{forward_lean (ns := CategoryTheory.Functor.FullyFaithful)}`Core C` with that of the underlying
+object of $`C` ({forward}`CategoryTheory.Core.autMulEquiv`).
 
-The core functor `F.core : Core C ⥤ Core D` preserves faithfulness, and preserves fullness when `F`
-is fully faithful: a full functor that is not faithful need not lift isomorphisms to isomorphisms,
-whereas a fully faithful functor reflects isomorphisms via `FullyFaithful.preimageIso`.
+The core functor $`\operatorname{core}(F) : \operatorname{Core}(C) \to \operatorname{Core}(D)`
+preserves faithfulness, and preserves fullness when $`F` is fully faithful: a full functor that is
+not faithful need not lift isomorphisms to isomorphisms, whereas a fully faithful functor reflects
+isomorphisms via
+{name (full := CategoryTheory.Functor.FullyFaithful.preimageIso)}`FullyFaithful.preimageIso`.
 -/
 
 public section
@@ -53,7 +62,8 @@ lemma functorToCoreOfIsIso_comp_inclusion (F : D ⥤ C)
     functorToCoreOfIsIso F hF ⋙ inclusion C = F :=
   rfl
 
-/-- The functor `functorToCoreOfIsIso (G ⋙ F)` factors through `functorToCoreOfIsIso F`. -/
+/-- The functor {lean}`functorToCoreOfIsIso (G ⋙ F)` factors through {lean}`functorToCoreOfIsIso F`.
+-/
 lemma functorToCoreOfIsIso_comp_left (G : E ⥤ D) (F : D ⥤ C)
     (hF : ∀ ⦃X Y : D⦄ (f : X ⟶ Y), IsIso (F.map f)) :
     functorToCoreOfIsIso (G ⋙ F) (fun _ _ f ↦ hF (G.map f)) = G ⋙ functorToCoreOfIsIso F hF :=
@@ -65,7 +75,8 @@ lemma functorToCoreOfIsIso_comp_inclusion_self (G : D ⥤ Core C) :
     functorToCoreOfIsIso (G ⋙ inclusion C) (fun _ _ f ↦ (G.map f).iso.isIso_hom) = G :=
   Functor.hext (fun _ ↦ rfl) fun _ _ _ ↦ heq_of_eq (Core.hom_ext rfl)
 
-/-- The isomorphism of `C` underlying a morphism `eqToHom h` of the core is `eqToIso`. -/
+/-- The isomorphism of {lean}`C` underlying a morphism {lean}`eqToHom h` of the core is
+{name}`eqToIso`. -/
 @[simp]
 lemma eqToHom_iso {X Y : Core C} (h : X = Y) :
     (eqToHom h).iso = eqToIso (congrArg Core.of h) := by
@@ -80,17 +91,17 @@ section Groupoid
 
 variable [IsGroupoid C]
 
-/-- For a groupoid `C`, the inclusion `Core C ⥤ C` is full. -/
+/-- For a groupoid {lean}`C`, the inclusion {lean}`Core C ⥤ C` is full. -/
 instance : (inclusion C).Full where
   map_surjective f := ⟨⟨asIso f⟩, rfl⟩
 
-/-- For a groupoid `C`, the inclusion `Core C ⥤ C` is an equivalence of categories. -/
+/-- For a groupoid {lean}`C`, the inclusion {lean}`Core C ⥤ C` is an equivalence of categories. -/
 instance : (inclusion C).IsEquivalence where
 
 end Groupoid
 
-/-- Two objects of `Core C` are isomorphic exactly when they are isomorphic in `C`, so the
-inclusion identifies the isomorphism classes of `Core C` with those of `C`. -/
+/-- Two objects of {lean}`Core C` are isomorphic exactly when they are isomorphic in {lean}`C`, so
+the inclusion identifies the isomorphism classes of {lean}`Core C` with those of {lean}`C`. -/
 noncomputable def skeletonEquiv : Skeleton (Core C) ≃ Skeleton C :=
   .ofBijective (inclusion C).mapSkeleton.obj <| by
     refine ⟨fun X Y h ↦ ?_, (inclusion C).mapSkeleton_surjective⟩
@@ -108,8 +119,8 @@ lemma skeletonEquiv_symm_toSkeleton (X : C) :
     skeletonEquiv.symm (toSkeleton X) = toSkeleton (⟨X⟩ : Core C) :=
   skeletonEquiv.symm_apply_eq.2 (skeletonEquiv_toSkeleton _).symm
 
-/-- The automorphisms of an object of `Core C` are the automorphisms of the underlying object
-of `C`. -/
+/-- The automorphisms of an object of {lean}`Core C` are the automorphisms of the underlying object
+of {lean}`C`. -/
 def autMulEquiv (X : Core C) : Aut X ≃* Aut X.of where
   toFun e := .of e.asIso.hom.iso
   invFun e := .of (isoMk e.asIso)
@@ -137,14 +148,14 @@ instance core_faithful (F : C ⥤ D) [F.Faithful] : F.core.Faithful where
     Core.hom_ext (F.map_injective (congrArg (fun e : F.core.obj X ⟶ F.core.obj Y ↦ e.iso.hom) h))
 
 /-- A fully faithful functor induces a fully faithful functor on cores, lifting isomorphisms by
-`FullyFaithful.preimageIso`. -/
+{name}`FullyFaithful.preimageIso`. -/
 def FullyFaithful.core {F : C ⥤ D} (hF : F.FullyFaithful) : F.core.FullyFaithful where
   preimage g := ⟨hF.preimageIso g.iso⟩
   map_preimage g := Core.hom_ext (hF.map_preimage g.iso.hom)
   preimage_map f := Core.hom_ext (hF.preimage_map f.iso.hom)
 
-/-- The preimage of an isomorphism in `Core D` along `hF.core` is `hF.preimageIso` of its
-underlying isomorphism. -/
+/-- The preimage of an isomorphism in {lean}`Core D` along {lean}`hF.core` is {lean}`hF.preimageIso`
+of its underlying isomorphism. -/
 @[simp]
 theorem FullyFaithful.core_preimage_iso {F : C ⥤ D} (hF : F.FullyFaithful) {X Y : Core C}
     (g : F.core.obj X ⟶ F.core.obj Y) :

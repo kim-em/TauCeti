@@ -9,25 +9,29 @@ public import TauCeti.AlgebraicTopology.Quasicategory.InfinityOperad.Algebras
 public import TauCeti.CategoryTheory.CategoryOfOperators.CommMon.Basic
 public import TauCeti.CategoryTheory.CategoryOfOperators.Quasicategory
 import TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.Nerve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commutative monoid objects as commutative algebra objects
 
-Let `M` be a commutative monoid object of a symmetric monoidal category `C`. The section
-`TauCeti.CategoryOfOperators.ofCommMon M : Fin_* ⥤ C^⊗` sends inert maps to strongly coCartesian
-morphisms, so its nerve is a map of `∞`-operads from the commutative `∞`-operad to the symmetric
-monoidal quasicategory `N(C^⊗) ⟶ N(Fin_*)`, that is a commutative algebra object
-(`TauCeti.CategoryOfOperators.commAlgebraOfCommMon`). Its underlying object is `M`
-(`TauCeti.CategoryOfOperators.nerveFiberOneIso_hom_forget_commAlgebraOfCommMon`), and it sends the
-edge of a map `f` of `Fin_*` to the edge of `(ofCommMon M).map f`, whose components multiply the
-factors over the fibers of `f`
-(`TauCeti.CategoryOfOperators.map_edgeMk_commAlgebraOfCommMon`). In particular its value on the
-active map `⟨n⟩ ⟶ ⟨1⟩` is the multiplication of `n` factors
-(`TauCeti.CategoryOfOperators.listTensorPermIso_hom_ofCommMon_map_fold_app`).
+Let $`M` be a commutative monoid object of a symmetric monoidal category $`C`. The section
+$`\operatorname{ofCommMon}(M) : \mathrm{Fin}_* \longrightarrow C^{\otimes}` sends inert maps to
+strongly coCartesian morphisms, so its nerve is a map of $`\infty`-operads from the commutative
+$`\infty`-operad to the symmetric monoidal quasicategory
+$`N(C^{\otimes}) \longrightarrow N(\mathrm{Fin}_*)`, that is a commutative algebra object
+({forward}`TauCeti.CategoryOfOperators.commAlgebraOfCommMon`). Its underlying object is $`M`
+({forward}`TauCeti.CategoryOfOperators.nerveFiberOneIso_hom_forget_commAlgebraOfCommMon`), and it
+sends the edge of a map $`f` of $`\mathrm{Fin}_*` to the edge of $`\operatorname{ofCommMon}(M)(f)`,
+whose components multiply the factors over the fibers of $`f`
+({forward}`TauCeti.CategoryOfOperators.map_edgeMk_commAlgebraOfCommMon`). In particular its value on
+the active map $`\langle n\rangle \longrightarrow \langle1\rangle` is the multiplication of $`n`
+factors ({name}`TauCeti.CategoryOfOperators.listTensorPermIso_hom_ofCommMon_map_fold_app`).
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Construction 2.0.0.1, Definition 2.1.3.1 and Example 2.1.3.5.
+* J. Lurie, _Higher Algebra_, Construction 2.0.0.1, Definition 2.1.3.1 and Example 2.1.3.5.
 -/
 
 public section
@@ -43,8 +47,8 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [SymmetricCategory C
 
 /-! ### The commutative algebra object -/
 
-/-- The nerve of the section `ofCommMon M`, as a map of `∞`-operads from the commutative
-`∞`-operad to the symmetric monoidal quasicategory of `C`. -/
+/-- The nerve of the section {lean}`ofCommMon M`, as a map of $`\infty`-operads from the commutative
+$`\infty`-operad to the symmetric monoidal quasicategory of {lean}`C`. -/
 noncomputable def infinityOperadHomOfCommMon :
     InfinityOperad.Hom (𝟙 (nerve FinPointed.{max u v})) (nerveMap (toFinPointed.{max u v} C)) where
   hom := nerveMap (ofCommMon.{max u v} M)
@@ -63,8 +67,8 @@ lemma infinityOperadHomOfCommMon_hom :
     (infinityOperadHomOfCommMon M).hom = nerveMap (ofCommMon.{max u v} M) :=
   (rfl)
 
-/-- **The commutative algebra object of a commutative monoid object** `M` of `C`, as a vertex of
-the commutative algebra objects of the symmetric monoidal quasicategory of `C`. -/
+/-- *The commutative algebra object of a commutative monoid object* {lean}`M` of {lean}`C`, as a
+vertex of the commutative algebra objects of the symmetric monoidal quasicategory of {lean}`C`. -/
 noncomputable def commAlgebraOfCommMon :
     (InfinityOperad.commAlgebras.{max u v} (nerveMap (toFinPointed.{max u v} C)) : SSet) _⦋0⦌ :=
   InfinityOperad.functors.obj₀Equiv.symm (infinityOperadHomOfCommMon M)
@@ -75,7 +79,8 @@ lemma obj₀Equiv_commAlgebraOfCommMon :
       infinityOperadHomOfCommMon M :=
   Equiv.apply_symm_apply _ _
 
-/-- The underlying object of the commutative algebra object of `M` is the family `M` over `⟨1⟩`. -/
+/-- The underlying object of the commutative algebra object of {lean}`M` is the family {lean}`M`
+over $`\langle1\rangle`. -/
 lemma coe_forget_app_commAlgebraOfCommMon :
     dsimp% ((InfinityOperad.commAlgebras.forget.{max u v} _).app _ (commAlgebraOfCommMon M)).val =
       nerveEquiv.symm (⟨FinPointed.mk 1, fun _ ↦ M⟩ : CategoryOfOperators.{max u v} C) := by
@@ -83,8 +88,8 @@ lemma coe_forget_app_commAlgebraOfCommMon :
     infinityOperadHomOfCommMon_hom]
   exact (nerveMap_app_nerveEquiv_symm _ _).trans (congrArg _ (ofCommMon_obj M _))
 
-/-- **The underlying object of the commutative algebra object of `M` is `M`**, under the
-identification of the fiber over `⟨1⟩` with the nerve of `C`. -/
+/-- *The underlying object of the commutative algebra object of {lean}`M` is {lean}`M`*, under the
+identification of the fiber over $`\langle1\rangle` with the nerve of {lean}`C`. -/
 lemma nerveFiberOneIso_hom_forget_commAlgebraOfCommMon :
     (nerveFiberOneIso C).hom.app _
         ((InfinityOperad.commAlgebras.forget.{max u v} _).app _ (commAlgebraOfCommMon M)) =
@@ -104,9 +109,9 @@ lemma nerveFiberOneIso_hom_forget_commAlgebraOfCommMon :
     (nerveFiberIso_hom_eval C (FinPointed.mk 1) 0) (Opposite.op ⦋0⦌)) _).trans
     (nerveMap_app_nerveEquiv_symm _ _)
 
-/-- The commutative algebra object of `M` sends the edge of a map `f` of `Fin_*` to the edge of
-the morphism `(ofCommMon M).map f` of `C^⊗`, whose components multiply the factors over the
-fibers of `f`. -/
+/-- The commutative algebra object of {lean}`M` sends the edge of a map {lean}`f` of
+$`\mathrm{Fin}_*` to the edge of the morphism {lean}`(ofCommMon M).map f` of $`C^{\otimes}`, whose
+components multiply the factors over the fibers of {lean}`f`. -/
 lemma map_edgeMk_commAlgebraOfCommMon {m n : FinPointed.{max u v}} (f : m ⟶ n) :
     ((nerve.edgeMk f).map (InfinityOperad.functors.obj₀Equiv (commAlgebraOfCommMon M)).hom).edge =
       (nerve.edgeMk ((ofCommMon M).map f)).edge := by

@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Bicategory.Functor.LocallyDiscrete.PushHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudo-cocones on diagrams of categories
@@ -24,12 +27,13 @@ open _root_.CategoryTheory Bicategory Pseudofunctor
 variable {J : Type u} [Category.{v} J] (F : LocallyDiscrete J ⥤ᵖ Cat.{v', u'})
   (D : Type w) [Category.{w'} D]
 
-/-- A pseudo-cocone on `F` with values in a category `D` of arbitrary size: functors `F j ⥤ D` and
-isomorphisms `F a ⋙ app j ≅ app i` for `a : i ⟶ j` that are compatible with composition. The
-compatibility with identities follows
-(`TauCeti.CategoryTheory.FilteredTwoColimit.Cocone.iso_id_hom_app`). -/
+/-- A pseudo-cocone on {lean}`F` with values in a category {lean}`D` of arbitrary size: functors
+{lean}`fun j : J => F.obj (.mk j) ⥤ D` and isomorphisms
+$`F(a) \ggg \operatorname{app}(j) \cong \operatorname{app}(i)` for $`a : i \longrightarrow j` that
+are compatible with composition. The compatibility with identities follows
+({forward}`TauCeti.CategoryTheory.FilteredTwoColimit.Cocone.iso_id_hom_app`). -/
 structure Cocone where
-  /-- The functor on the stage `j`. -/
+  /-- The functor on the stage {lean}`j`. -/
   app (j : J) : F.obj (.mk j) ⥤ D
   /-- The comparison isomorphism for an arrow of stages. -/
   iso {i j : J} (a : i ⟶ j) : (F.map a.toLoc).toFunctor ⋙ app j ≅ app i
@@ -68,7 +72,7 @@ theorem map_pushHom {X : F.obj (.mk i)} {Y : F.obj (.mk j)} {a : i ⟶ k} {b : j
   rw [c.iso_comp_inv_app a d ad ha, c.iso_comp_hom_app b d bd hb, ← h]
   simp [pushHom_eq]
 
-/-- The comparison isomorphism of an identity is given by the coherence isomorphism of `F`. -/
+/-- The comparison isomorphism of an identity is given by the coherence isomorphism of {lean}`F`. -/
 theorem iso_id_hom_app (X : F.obj (.mk i)) :
     (c.iso (𝟙 i)).hom.app X = (c.app i).map (F.idIso X).hom := by
   have h := c.iso_comp_hom_app (𝟙 i) (𝟙 i) (𝟙 i) (Category.comp_id _) X

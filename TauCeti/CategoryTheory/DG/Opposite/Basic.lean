@@ -9,24 +9,26 @@ public import Mathlib.CategoryTheory.Enriched.Opposite
 public import TauCeti.Algebra.Homology.Monoidal.Braiding
 public import TauCeti.CategoryTheory.DG.Basic
 
+set_option doc.verso true
+
 /-!
 # Opposite differential graded categories
 
-The opposite of a differential graded category is obtained from the opposite enriched category.
-Its Hom complex from `op X` to `op Y` is the original Hom complex from `Y` to `X`. Composition
-first uses the Koszul braiding to reverse the two homogeneous factors. Consequently, for degrees
-`p` and `q`, opposite composition is `(-1)^(p*q)` times the original composition in reversed
-order. These identifications let calculations in the opposite category use the same differential
-and the signed composition formulas of the original category.
+The opposite of a differential graded category is obtained from the opposite enriched category. Its
+Hom complex from $`\operatorname{op} X` to $`\operatorname{op} Y` is the original Hom complex from
+$`Y` to $`X`. Composition first uses the Koszul braiding to reverse the two homogeneous factors.
+Consequently, for degrees $`p` and $`q`, opposite composition is $`(-1)^{p\cdot q}` times the
+original composition in reversed order. These identifications let calculations in the opposite
+category use the same differential and the signed composition formulas of the original category.
 
 Mathlib supplies the opposite of a category enriched in a braided monoidal category. The
-`SymmetricCategory` instance on cochain complexes and its Koszul sign are supplied by
-`TauCeti.Algebra.Homology.Monoidal.Braiding`.
+{name (full := CategoryTheory.SymmetricCategory)}`SymmetricCategory` instance on cochain complexes
+and its Koszul sign are supplied by {module}`TauCeti.Algebra.Homology.Monoidal.Braiding`.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 1.
-* `Mathlib.CategoryTheory.Enriched.Opposite`, for the opposite enriched category.
+* B. Keller, _Deriving DG categories_, Section 1.
+* {module}`Mathlib.CategoryTheory.Enriched.Opposite`, for the opposite enriched category.
 -/
 
 public section
@@ -39,8 +41,8 @@ universe v u
 
 variable (R : Type v) [CommRing R] {C : Type u} [DGCategory R C]
 
-/-- The Hom complex from `op X` to `op Y` in the opposite DG category is the Hom complex from
-`Y` to `X` in the original category. -/
+/-- The Hom complex from {lean}`op X` to {lean}`op Y` in the opposite DG category is the Hom complex
+from {lean}`Y` to {name}`X` in the original category. -/
 @[simp]
 theorem dgHomComplex_op (X Y : C) :
     dgHomComplex R (op X) (op Y) = dgHomComplex R Y X := rfl
@@ -58,7 +60,7 @@ theorem dgId_op (X : C) :
   rw [dgId_def, dgId_def]
   congr 1
 
-/-- On the bidegree-`(p,q)` summand, composition in the opposite DG category is composition in
+/-- On the bidegree-$`(p,q)` summand, composition in the opposite DG category is composition in
 the original category after swapping the two factors with the Koszul sign. -/
 theorem dgCompMap_op (X Y Z : C) (p q n : ℤ)
     (h : ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ)
@@ -74,7 +76,7 @@ theorem dgCompMap_op (X Y Z : C) (p q n : ℤ)
     ComplexShape.σ_up_ℤ, Linear.units_smul_comp, Category.assoc, dgCompMap_def]
 
 /-- Composition in the opposite DG category reverses the factors and contributes the Koszul
-sign. The sign is the value of the cochain-complex braiding on the bidegree-`(p,q)` summand. -/
+sign. The sign is the value of the cochain-complex braiding on the bidegree-$`(p,q)` summand. -/
 @[simp]
 theorem dgComp_op {X Y Z : C} {p q n : ℤ} (f : DGHom R p Y X) (g : DGHom R q Z Y)
     (h : p + q = n) :

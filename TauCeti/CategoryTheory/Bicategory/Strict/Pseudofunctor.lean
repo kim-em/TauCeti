@@ -6,31 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Bicategory.Strict.Pseudofunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pasting the commutative-square isomorphisms of a pseudofunctor
 
-For a pseudofunctor `F` out of a strict bicategory and a commutative square
-`t ≫ r = l ≫ b`, Mathlib's `Pseudofunctor.isoMapOfCommSq` is the isomorphism
-`F t ≫ F r ≅ F l ≫ F b`. This file proves that these isomorphisms are compatible with pasting
-squares: horizontally, the isomorphism of a composite square is the pasting of the isomorphisms of
-its two halves, up to the composition comparisons `F.mapComp'` of the top and bottom edges; and
-vertically, the same with the left and right edges. Degenerate squares with identity edges are
-handled by `F.mapId'`.
+For a pseudofunctor $`F` out of a strict bicategory and a commutative square $`t \gg r = l \gg b`,
+Mathlib's {name (full := CategoryTheory.Pseudofunctor.isoMapOfCommSq)}`Pseudofunctor.isoMapOfCommSq`
+is the isomorphism $`F t \gg F r \cong F l \gg F b`. This file proves that these isomorphisms are
+compatible with pasting squares: horizontally, the isomorphism of a composite square is the pasting
+of the isomorphisms of its two halves, up to the composition comparisons
+{name}`CategoryTheory.Pseudofunctor.mapComp'` of $`F` for the top and bottom edges; and vertically,
+the same with the left and right edges. Degenerate squares with identity edges are handled by
+{name}`CategoryTheory.Pseudofunctor.mapId'` of $`F`.
 
-Squares in a locally discrete bicategory are the naturality squares of a natural transformation,
-and these four identities are exactly the unit and composition conditions for the naturality
-isomorphisms `F (f φ) ≫ F (α y) ≅ F (α x) ≫ F (g φ)` to form a strong transformation, and for
-those strong transformations to depend functorially on `α`
-(see `CategoryTheory.Pseudofunctor.mapNatTrans`).
+Squares in a locally discrete bicategory are the naturality squares of a natural transformation, and
+these four identities are exactly the unit and composition conditions for the naturality
+isomorphisms $`F(f(\varphi)) \gg F(\alpha(y)) \cong F(\alpha(x)) \gg F(g(\varphi))` to form a strong
+transformation, and for those strong transformations to depend functorially on $`\alpha` (see
+{name (scope := "TauCeti.CategoryTheory.Bicategory.NaturalTransformation.LocallyDiscrete")}`CategoryTheory.Pseudofunctor.mapNatTrans`).
 
 ## Main results
 
-* `CategoryTheory.Pseudofunctor.isoMapOfCommSq_hom_whiskerLeft_mapId'` and
-  `CategoryTheory.Pseudofunctor.isoMapOfCommSq_hom_whiskerLeft_mapComp'`: the square
+* {forward}`CategoryTheory.Pseudofunctor.isoMapOfCommSq_hom_whiskerLeft_mapId'` and
+  {forward}`CategoryTheory.Pseudofunctor.isoMapOfCommSq_hom_whiskerLeft_mapComp'`: the square
   isomorphisms are compatible with identity and composite top and bottom edges;
-* `CategoryTheory.Pseudofunctor.isoMapOfCommSq_hom_whiskerRight_mapId'` and
-  `CategoryTheory.Pseudofunctor.isoMapOfCommSq_hom_whiskerRight_mapComp'`: the square
+* {forward}`CategoryTheory.Pseudofunctor.isoMapOfCommSq_hom_whiskerRight_mapId'` and
+  {forward}`CategoryTheory.Pseudofunctor.isoMapOfCommSq_hom_whiskerRight_mapComp'`: the square
   isomorphisms are compatible with identity and composite left and right edges.
 -/
 
@@ -43,8 +47,8 @@ open Bicategory
 variable {B₀ : Type*} [Bicategory B₀] [Strict B₀] {C : Type*} [Bicategory C] (F : B₀ ⥤ᵖ C)
 
 /-- For a commutative square whose top and bottom edges are identities, the square isomorphism
-`F t ≫ F u ≅ F u ≫ F b` is the composite of the unit comparisons of the top and bottom edges with
-the unitors. -/
+$`F t \gg F u \cong F u \gg F b` is the composite of the unit comparisons of the top and bottom
+edges with the unitors. -/
 @[to_app]
 lemma isoMapOfCommSq_hom_whiskerLeft_mapId' {X Y : B₀} {t : X ⟶ X} {u : X ⟶ Y} {b : Y ⟶ Y}
     (sq : CommSq t u u b) (ht : t = 𝟙 X) (hb : b = 𝟙 Y) :
@@ -56,7 +60,7 @@ lemma isoMapOfCommSq_hom_whiskerLeft_mapId' {X Y : B₀} {t : X ⟶ X} {u : X �
 
 /-- Horizontal pasting: the square isomorphism of the composite of two horizontally adjacent
 commutative squares is the pasting of their square isomorphisms, up to the composition
-comparisons of the top edges `t₁ ≫ t₂ = t` and the bottom edges `b₁ ≫ b₂ = b`. -/
+comparisons of the top edges $`t_1 \gg t_2 = t` and the bottom edges $`b_1 \gg b_2 = b`. -/
 @[to_app]
 lemma isoMapOfCommSq_hom_whiskerLeft_mapComp' {X₁ Y₁ Z₁ X₂ Y₂ Z₂ : B₀}
     {t₁ : X₁ ⟶ Y₁} {t₂ : Y₁ ⟶ Z₁} {t : X₁ ⟶ Z₁} {l : X₁ ⟶ X₂} {m : Y₁ ⟶ Y₂} {r : Z₁ ⟶ Z₂}
@@ -89,8 +93,8 @@ lemma isoMapOfCommSq_hom_whiskerLeft_mapComp' {X₁ Y₁ Z₁ X₂ Y₂ Z₂ : B
     _ = _ := by rw [h₁, h₂]; simp
 
 /-- For a commutative square whose left and right edges are identities, the square isomorphism
-`F t ≫ F r ≅ F l ≫ F t` is the composite of the unit comparisons of the left and right edges
-with the unitors. -/
+$`F t \gg F r \cong F l \gg F t` is the composite of the unit comparisons of the left and right
+edges with the unitors. -/
 @[to_app]
 lemma isoMapOfCommSq_hom_whiskerRight_mapId' {X Y : B₀} {t : X ⟶ Y} {l : X ⟶ X} {r : Y ⟶ Y}
     (sq : CommSq t l r t) (hl : l = 𝟙 X) (hr : r = 𝟙 Y) :
@@ -102,7 +106,7 @@ lemma isoMapOfCommSq_hom_whiskerRight_mapId' {X Y : B₀} {t : X ⟶ Y} {l : X �
 
 /-- Vertical pasting: the square isomorphism of the composite of two vertically adjacent
 commutative squares is the pasting of their square isomorphisms, up to the composition
-comparisons of the left edges `l₁ ≫ l₂ = l` and the right edges `r₁ ≫ r₂ = r`. -/
+comparisons of the left edges $`l_1 \gg l_2 = l` and the right edges $`r_1 \gg r_2 = r`. -/
 @[to_app]
 lemma isoMapOfCommSq_hom_whiskerRight_mapComp' {X₁ Y₁ X₂ Y₂ X₃ Y₃ : B₀}
     {t : X₁ ⟶ Y₁} {l₁ : X₁ ⟶ X₂} {r₁ : Y₁ ⟶ Y₂} {m : X₂ ⟶ Y₂} {l₂ : X₂ ⟶ X₃} {r₂ : Y₂ ⟶ Y₃}

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.CategoryTheory.Bicategory.Adj.Basic
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strictness of the bicategory of specified adjunctions
@@ -16,15 +19,20 @@ associative and unital, including the units and counits. Consequently its bicate
 of adjunctions is strict as well. This permits specified adjunctions to serve as
 vertical arrows in strict double categories.
 
-The equalities `Adj.id_comp`, `Adj.comp_id` and `Adj.assoc` of adjunction arrows are also
+The equalities {forward (full := CategoryTheory.Bicategory.Adj.id_comp)}`Adj.id_comp`,
+{forward (full := CategoryTheory.Bicategory.Adj.comp_id)}`Adj.comp_id` and
+{forward (full := CategoryTheory.Bicategory.Adj.assoc)}`Adj.assoc` of adjunction arrows are also
 stated without heterogeneous equality, as equalities of specified adjunctions transported by
-`Adjunction.ofEq` along the corresponding equalities of the adjoints (`Adj.assoc_adj` and its
-companions), so that their units and counits can be compared directly.
+{name (full := CategoryTheory.Bicategory.Adjunction.ofEq)}`Adjunction.ofEq` along the corresponding
+equalities of the adjoints
+({forward (full := CategoryTheory.Bicategory.Adj.assoc_adj)}`Adj.assoc_adj` and its companions), so
+that their units and counits can be compared directly.
 
-`TauCeti.Bicategory.adjunctionCategory` supplies this category explicitly on the
+{forward}`TauCeti.Bicategory.adjunctionCategory` supplies this category explicitly on the
 original object type, independently of its category of ambient arrows.
 
-The bicategory of adjunctions and its coherence maps are Mathlib's `Bicategory.Adj`.
+The bicategory of adjunctions and its coherence maps are Mathlib's
+{name (full := CategoryTheory.Bicategory.Adj)}`Bicategory.Adj`.
 -/
 
 public section

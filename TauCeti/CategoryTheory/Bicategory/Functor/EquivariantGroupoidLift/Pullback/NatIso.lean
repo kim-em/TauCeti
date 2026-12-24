@@ -9,42 +9,50 @@ public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.
 public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.Pullback.Basic
 public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.EquivariantTransport
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.LocallyDiscrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back an equivariant lift along isomorphic functors
 
-Let `L : EquivariantGroupoidLift Γ actions` be a coherent equivariant lift of a family of
-categorical actions of a monoid `H` along a category `Γ`, and let `α : ψ ≅ ψ'` be a natural
-isomorphism of functors `Λ ⥤ Γ`. The pullbacks `L.pullback ψ` and `L.pullback ψ'` are lifts of
-the different families of actions `actions (ψ l)` and `actions (ψ' l)`. The lift `L` itself
-compares these: its equivariant transport along `α.hom.app l` is an equivariant equivalence
-`actions (ψ l) ⟶ actions (ψ' l)`. Changing the prescribed actions of `L.pullback ψ` along these
-equivalences gives the lift `L.pullbackMapActions α` of `actions (ψ' l)`, whose fiber comparison at
-`l` is the fiber comparison of `L` at `ψ l` followed by the transport functor of `L` along
-`α.hom.app l`.
+Let $`L : \operatorname{EquivariantGroupoidLift}(\Gamma, \operatorname{actions})` be a coherent
+equivariant lift of a family of categorical actions of a monoid $`H` along a category $`\Gamma`, and
+let $`\alpha : \psi \cong \psi'` be a natural isomorphism of functors $`\Lambda \to \Gamma`. The
+pullbacks $`\operatorname{pullback}(L, \psi)` and $`\operatorname{pullback}(L, \psi')` are lifts of
+the different families of actions $`\operatorname{actions}(\psi(l))` and
+$`\operatorname{actions}(\psi'(l))`. The lift $`L` itself compares these: its equivariant transport
+along the component $`\alpha_l` of $`\alpha` at $`l` is an equivariant equivalence
+$`\operatorname{actions}(\psi(l)) \longrightarrow \operatorname{actions}(\psi'(l))`. Changing the
+prescribed actions of $`\operatorname{pullback}(L, \psi)` along these equivalences gives the lift
+$`\operatorname{pullbackMapActions}(L, \alpha)` of $`\operatorname{actions}(\psi'(l))`, whose fiber
+comparison at $`l` is the fiber comparison of $`L` at $`\psi l` followed by the transport functor of
+$`L` along the component $`\alpha_l` of $`\alpha` at $`l`.
 
-This file constructs a morphism of lifts `L.pullbackMapActionsHom α` from `L.pullbackMapActions α`
-to `L.pullback ψ'`. Its joint strong transformation is the one induced by the natural
-isomorphism `α × 𝟙` between the functors `ψ × 𝟭` and `ψ' × 𝟭` of
-`Λ × SingleObj H`, whose components are the joint functors `F (α.hom.app l, 1)`. Its fiber
-isomorphism at `l` is the unit of the fiber comparison of `L` at `ψ l`; that it is a modification,
-that is compatible with the actions of `H`, is the compatibility of the isomorphisms commuting
-transport with the actions with the naturality isomorphisms of the fiber comparisons.
+This file constructs a morphism of lifts $`\operatorname{pullbackMapActionsHom}(L, \alpha)` from
+$`\operatorname{pullbackMapActions}(L, \alpha)` to $`\operatorname{pullback}(L, \psi')`. Its joint
+strong transformation is the one induced by the natural isomorphism $`\alpha \times 𝟙` between the
+functors $`\psi \times 𝟭` and $`\psi' \times 𝟭` of $`\Lambda \times \operatorname{SingleObj}(H)`,
+whose components are the joint functors $`F(\alpha_l, 1)`. Its fiber isomorphism at $`l` is the unit
+of the fiber comparison of $`L` at $`\psi l`; that it is a modification, that is compatible with the
+actions of $`H`, is the compatibility of the isomorphisms commuting transport with the actions with
+the naturality isomorphisms of the fiber comparisons.
 
 Since every morphism of lifts is an equivalence in the bicategory of lifts
-(`TauCeti.EquivariantGroupoidLift.Hom.equivalence`), the two pullbacks are equivalent once their
-prescribed actions are identified along the transport of `L`. In particular, when a lift is
-descended along an equivalence of parameter groupoids by pulling it back along a quasi-inverse,
-two quasi-inverses `e.inverse` and `e'.inverse` of the same functor are isomorphic
-(`CategoryTheory.Iso.isoInverseOfIsoFunctor`), and the two descents are equivalent up to
-this change of prescribed actions: the descent is independent of the choice of quasi-inverse.
+({name}`TauCeti.EquivariantGroupoidLift.Hom.equivalence`), the two pullbacks are equivalent once
+their prescribed actions are identified along the transport of $`L`. In particular, when a lift is
+descended along an equivalence of parameter groupoids by pulling it back along a quasi-inverse, two
+quasi-inverses {name}`CategoryTheory.Equivalence.inverse` of $`e` and $`e'^{-1}` of the same functor
+are isomorphic ({name}`CategoryTheory.Iso.isoInverseOfIsoFunctor`), and the two descents are
+equivalent up to this change of prescribed actions: the descent is independent of the choice of
+quasi-inverse.
 
 ## Main declarations
 
-* `TauCeti.EquivariantGroupoidLift.pullbackMapActions`: the pullback along `ψ`, with prescribed
-  actions moved along the transport of `L` to those of the pullback along `ψ'`;
-* `TauCeti.EquivariantGroupoidLift.pullbackMapActionsHom`: the morphism of lifts from it to the
-  pullback along `ψ'`.
+* {forward}`TauCeti.EquivariantGroupoidLift.pullbackMapActions`: the pullback along $`\psi`, with
+  prescribed actions moved along the transport of $`L` to those of the pullback along $`\psi'`;
+* {forward}`TauCeti.EquivariantGroupoidLift.pullbackMapActionsHom`: the morphism of lifts from it to
+  the pullback along $`\psi'`.
 
 ## References
 
@@ -52,7 +60,7 @@ this change of prescribed actions: the descent is independent of the choice of q
   [Langlands Correspondence for Loop Groups](https://math.berkeley.edu/~frenkel/loop.pdf),
   Cambridge Studies in Advanced Mathematics 103 (2007), §10.1: families of local categories over
   the groupoid of local Langlands parameters, and their descent to local systems.
-* Niles Johnson and Donald Yau, *2-Dimensional Categories*, Oxford University Press (2021),
+* Niles Johnson and Donald Yau, _2-Dimensional Categories_, Oxford University Press (2021),
   [arXiv:2002.06055](https://arxiv.org/abs/2002.06055), Chapter 4: strong transformations and
   modifications.
 -/
@@ -70,9 +78,11 @@ variable {Γ : Type u₁} [Category.{v₁} Γ] {H : Type u₂} [Monoid H]
   {actions : Γ → LocallyDiscrete (SingleObj H) ⥤ᵖ Cat.{v, w}}
   (L : EquivariantGroupoidLift Γ actions) {ψ ψ' : Λ ⥤ Γ} (α : ψ ≅ ψ')
 
-/-- The pullback of `L` along `ψ`, with its prescribed actions `actions (ψ l)` moved to
-`actions (ψ' l)` along the equivariant transport of `L` along `α.hom.app l`. Its fiber comparison
-at `l` is the fiber comparison of `L` at `ψ l` followed by `L.transport (α.hom.app l)`. -/
+/-- The pullback of {lean}`L` along {lean}`ψ`, with its prescribed actions
+$`\operatorname{actions}(\psi(l))` moved to $`\operatorname{actions}(\psi'(l))` along the
+equivariant transport of {lean}`L` along the component $`\alpha_l` of $`\alpha` at $`l`. Its fiber
+comparison at $`l` is the fiber comparison of {lean}`L` at $`\psi l` followed by
+{lean}`fun l ↦ L.transport (α.hom.app l)` at $`l`. -/
 -- Exposed so that the joint pseudofunctor and fiber comparisons of `L.pullbackMapActions α` are
 -- definitionally those of `L.pullback ψ` followed by transport, as the statements of
 -- `pullbackMapActions_comparison` and `pullbackMapActionsHom` require.
@@ -102,9 +112,9 @@ lemma pullbackMapActions_fiberEquivalence_functor (l : Λ) :
       (L.fiberEquivalence (ψ.obj l)).functor ⋙ L.transport (α.hom.app l) :=
   (rfl)
 
-/-- The naturality isomorphisms of the fiber comparisons of `L.pullbackMapActions α` are those of
-the pullback along `ψ`, followed by the isomorphisms commuting transport along `α.hom.app l` with
-the actions. -/
+/-- The naturality isomorphisms of the fiber comparisons of {lean}`L.pullbackMapActions α` are those
+of the pullback along {lean}`ψ`, followed by the isomorphisms commuting transport along
+{lean}`α.hom.app l` with the actions. -/
 lemma pullbackMapActions_comparisonNaturality_hom_app (l : Λ)
     (a : SingleObj.star H ⟶ SingleObj.star H) (Y : (L.pullbackMapActions α).jointFiber l) :
     ((L.pullbackMapActions α).comparisonNaturality l a).hom.app Y =
@@ -122,8 +132,9 @@ lemma pullbackMapActions_comparisonNaturality_hom_app (l : Λ)
       ((L.pullback ψ).comparisonNaturality_hom_app l a Y).symm)))
 
 /-- The inverses of the naturality isomorphisms of the fiber comparisons of
-`L.pullbackMapActions α` are the inverses of the isomorphisms commuting transport along
-`α.hom.app l` with the actions, followed by the transport of those of the pullback along `ψ`. -/
+{lean}`L.pullbackMapActions α` are the inverses of the isomorphisms commuting transport along
+{lean}`α.hom.app l` with the actions, followed by the transport of those of the pullback along
+{lean}`ψ`. -/
 lemma pullbackMapActions_comparisonNaturality_inv_app (l : Λ)
     (a : SingleObj.star H ⟶ SingleObj.star H) (Y : (L.pullbackMapActions α).jointFiber l) :
     ((L.pullbackMapActions α).comparisonNaturality l a).inv.app Y =
@@ -139,8 +150,8 @@ lemma pullbackMapActions_comparisonNaturality_inv_app (l : Λ)
     (congrArg (_ ≫ ·) (congrArg (L.transport (α.hom.app l)).map
       ((L.pullback ψ).comparisonNaturality_inv_app l a Y).symm)))
 
-/-- `unit_comp_transport_map_comparisonNaturality_comp_transportCommIso` with the source and target
-of the action functors replaced by equal objects, as they occur for a pulled-back lift. -/
+/-- {name}`unit_comp_transport_map_comparisonNaturality_comp_transportCommIso` with the source and
+target of the action functors replaced by equal objects, as they occur for a pulled-back lift. -/
 private lemma unit_comp_transport_map_comparisonNaturality_comp_transportCommIso_of_eq {p q : Γ}
     (g : p ⟶ q) (a : SingleObj.star H ⟶ SingleObj.star H) (Y Z : L.jointFiber p)
     (hZ : Z = (L.jointAct p a).obj Y) (W : L.jointFiber q)
@@ -158,17 +169,17 @@ private lemma unit_comp_transport_map_comparisonNaturality_comp_transportCommIso
   subst hZ hW
   simpa using L.unit_comp_transport_map_comparisonNaturality_comp_transportCommIso g a Y
 
-/-- The joint strong transformation of `L.pullbackMapActionsHom α`, from the joint pseudofunctor
-of the pullback along `ψ` to that of the pullback along `ψ'`, induced by the natural isomorphism
-`α × 𝟙` of `ψ × 𝟭` and `ψ' × 𝟭`. Its component at `(l, ⋆)` is the joint functor
-`F (α.hom.app l, 1)`. -/
+/-- The joint strong transformation of {lean}`L.pullbackMapActionsHom α`, from the joint
+pseudofunctor of the pullback along {lean}`ψ` to that of the pullback along {lean}`ψ'`, induced by
+the natural isomorphism $`\alpha \times 𝟙` of $`\psi \times 𝟭` and $`\psi' \times 𝟭`. Its component
+at $`(l, \star)` is the joint functor $`F(\alpha_l, 1)`. -/
 noncomputable abbrev pullbackMapActionsJoint :
     (L.pullbackMapActions α).joint ⟶ (L.pullback ψ').joint :=
   L.joint.mapNatTrans (NatTrans.prod α.hom (𝟙 (𝟭 (SingleObj H))))
 
-/-- The component of the fiber isomorphism of `L.pullbackMapActionsHom α` at `l`: the unit of the
-fiber comparison of `L` at `ψ l`, whiskered by `F (α.hom.app l, 1)` and the fiber comparison of `L`
-at `ψ' l`. -/
+/-- The component of the fiber isomorphism of {lean}`L.pullbackMapActionsHom α` at {lean}`l`: the
+unit of the fiber comparison of {lean}`L` at $`\psi l`, whiskered by $`F(\alpha_l, 1)` and the
+fiber comparison of {lean}`L` at $`\psi' l`. -/
 private noncomputable def pullbackMapActionsFiberIsoApp (l : Λ)
     (a : LocallyDiscrete (SingleObj H)) :
     ((Prod.sectR l (SingleObj H)).toPseudofunctor.whiskerLeft (L.pullbackMapActionsJoint α) ≫
@@ -176,9 +187,10 @@ private noncomputable def pullbackMapActionsFiberIsoApp (l : Λ)
   Cat.Hom.isoMk (Functor.isoWhiskerRight (L.fiberEquivalence (ψ.obj l)).unitIso
     (L.jointMap (α.hom.app l) ⋙ (L.fiberEquivalence (ψ'.obj l)).functor))
 
-/-- The naturality isomorphism of `pullbackMapActionsJoint`, restricted to the fiber over `l`, at
-the action of `a`: the commuting isomorphism of the joint functors of `L` along `α.hom.app l`,
-after identifying `ψ.map (𝟙 l)` and `ψ'.map (𝟙 l)` with identities. -/
+/-- The naturality isomorphism of {name}`pullbackMapActionsJoint`, restricted to the fiber over
+{lean}`l`, at the action of {lean}`a`: the commuting isomorphism of the joint functors of {lean}`L`
+along {lean}`α.hom.app l`, after identifying {lean}`ψ.map (𝟙 l)` and {lean}`ψ'.map (𝟙 l)` with
+identities. -/
 private lemma whiskerLeft_pullbackMapActionsJoint_naturality_hom_app (l : Λ)
     (a : SingleObj.star H ⟶ SingleObj.star H) (Y : L.jointFiber (ψ.obj l)) :
     (((Prod.sectR l (SingleObj H)).toPseudofunctor.whiskerLeft
@@ -198,9 +210,10 @@ private lemma whiskerLeft_pullbackMapActionsJoint_naturality_hom_app (l : Λ)
   exact (congrArg (fun φ ↦ φ.hom.toNatTrans.app Y) hsq).trans
     (L.mapComp'_inv_comp_mapComp'_hom_app (α.hom.app l) _ _ (ψ.map_id l) (ψ'.map_id l) a Y)
 
-/-- The components `pullbackMapActionsFiberIsoApp` are compatible with the actions of `H`, so that
-they form an invertible modification between the two strong transformations from the restriction
-of the joint pseudofunctor of `L.pullbackMapActions α` to the fiber over `l` to `actions (ψ' l)`. -/
+/-- The components {name}`pullbackMapActionsFiberIsoApp` are compatible with the actions of
+{lean}`H`, so that they form an invertible modification between the two strong transformations from
+the restriction of the joint pseudofunctor of {lean}`L.pullbackMapActions α` to the fiber over
+{lean}`l` to $`\operatorname{actions}(\psi'(l))`. -/
 private lemma pullbackMapActionsFiberIsoApp_naturality (l : Λ) {a b : LocallyDiscrete (SingleObj H)}
     (f : a ⟶ b) :
     ((Prod.sectR l (SingleObj H)).toPseudofunctor.comp (L.pullbackMapActions α).joint).map f ◁
@@ -229,12 +242,13 @@ private lemma pullbackMapActionsFiberIsoApp_naturality (l : Λ) {a b : LocallyDi
   exact L.unit_comp_transport_map_comparisonNaturality_comp_transportCommIso_of_eq
     (α.hom.app l) f Y _ _ _ _
 
-/-- The morphism of lifts from the pullback along `ψ`, with prescribed actions moved along the
-transport of `L` by `L.pullbackMapActions α`, to the pullback along `ψ'`. Its joint strong
-transformation `pullbackMapActionsJoint` is induced by `α × 𝟙`, and its fiber isomorphism at `l`
-has component the unit of the fiber comparison of `L` at `ψ l`, whiskered by `F (α.hom.app l, 1)`
-and the fiber comparison of `L` at `ψ' l`. Composing with `Hom.equivalence`, the two lifts are
-equivalent in the bicategory of lifts of `actions (ψ' l)`. -/
+/-- The morphism of lifts from the pullback along {lean}`ψ`, with prescribed actions moved along the
+transport of {lean}`L` by {lean}`L.pullbackMapActions α`, to the pullback along {lean}`ψ'`. Its
+joint strong transformation {name}`pullbackMapActionsJoint` is induced by $`\alpha \times 𝟙`, and
+its fiber isomorphism at $`l` has component the unit of the fiber comparison of {lean}`L` at
+$`\psi l`, whiskered by $`F(\alpha_l, 1)` and the fiber comparison of {lean}`L` at $`\psi' l`.
+Composing with {name}`Hom.equivalence`, the two lifts are equivalent in the bicategory of lifts of
+$`\operatorname{actions}(\psi'(l))`. -/
 -- Exposed so that the joint transformation and the endpoints of the fiber isomorphisms reduce to
 -- `pullbackMapActionsJoint` and to the fiber comparisons, as the component lemmas below require.
 @[expose] noncomputable def pullbackMapActionsHom :

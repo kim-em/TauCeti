@@ -7,113 +7,125 @@ module
 
 public import TauCeti.CategoryTheory.DG.AdditiveClosure.Basic
 public import TauCeti.CategoryTheory.DG.Twisted.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of twisted objects
 
-Let `P` and `Q` be twisted objects of the additive closure of a differential graded category `E`,
-and let `g : Q ⟶ P` be a closed morphism of degree one of twisted objects.  The **extension**
-`TauCeti.DGTwistedObject.extension P Q g` is the twisted object `(P ⊕ Q, δ)` whose underlying
-object is the direct sum `P ⊕ Q` in the additive closure and whose twisting matrix `δ` has the
-twists `δ_P` and `δ_Q` on the diagonal blocks, `g` in the block from `Q` to `P`, and zero in the
-block from `P` to `Q`.  Blockwise, the Maurer–Cartan equation `d δ = dgComp δ δ` is the
-Maurer–Cartan equations of `δ_P` and `δ_Q` together with `d g = dgComp δ_Q g + dgComp g δ_P`, and
-the last equation says exactly that `g` is closed for the twisted differential
-(`TauCeti.DGTwistedObject.dgDifferential_extensionTwist`).
+Let $`P` and $`Q` be twisted objects of the additive closure of a differential graded category $`E`,
+and let $`g : Q \longrightarrow P` be a closed morphism of degree one of twisted objects. The
+*extension* {forward}`TauCeti.DGTwistedObject.extension` $`P`, $`Q`, $`g` is the twisted object
+$`(P \oplus Q, \delta)` whose underlying object is the direct sum $`P \oplus Q` in the additive
+closure and whose twisting matrix $`\delta` has the twists $`\delta_P` and $`\delta_Q` on the
+diagonal blocks, $`g` in the block from $`Q` to $`P`, and zero in the block from $`P` to $`Q`.
+Blockwise, the Maurer–Cartan equation $`d(\delta) = \operatorname{dgComp}(\delta, \delta)` is the
+Maurer–Cartan equations of $`\delta_P` and $`\delta_Q` together with
+$`d(g) = \operatorname{dgComp}(\delta_Q, g) + \operatorname{dgComp}(g, \delta_P)`, and the last
+equation says exactly that $`g` is closed for the twisted differential
+({forward}`TauCeti.DGTwistedObject.dgDifferential_extensionTwist`).
 
-The extension comes with inclusions `TauCeti.DGTwistedObject.extensionInl`,
-`TauCeti.DGTwistedObject.extensionInr` and projections `TauCeti.DGTwistedObject.extensionFst`,
-`TauCeti.DGTwistedObject.extensionSnd` of degree zero satisfying the biproduct equations.  The
-inclusion of `P` and the projection onto `Q` are closed, so `P ⟶ extension P Q g ⟶ Q` is a
-sequence of closed degree-zero morphisms with zero composite, split as graded objects.  The
-splitting need not be closed: the differential of the inclusion of `Q` is `g` followed by the
-inclusion of `P`, and the differential of the projection onto `P` is minus the projection onto `Q`
-followed by `g`.
+The extension comes with inclusions {forward}`TauCeti.DGTwistedObject.extensionInl`,
+{forward}`TauCeti.DGTwistedObject.extensionInr` and projections
+{forward}`TauCeti.DGTwistedObject.extensionFst`, {forward}`TauCeti.DGTwistedObject.extensionSnd` of
+degree zero satisfying the biproduct equations. The inclusion of $`P` and the projection onto $`Q`
+are closed, so $`P \longrightarrow \operatorname{extension}(P, Q, g) \longrightarrow Q` is a
+sequence of closed degree-zero morphisms with zero composite, split as graded objects. The splitting
+need not be closed: the differential of the inclusion of $`Q` is $`g` followed by the inclusion of
+$`P`, and the differential of the projection onto $`P` is minus the projection onto $`Q` followed by
+$`g`.
 
-If `g` is invertible, with inverse `g' : P ⟶ Q` of degree `-1`, the extension is contractible:
-minus the projection onto `P`, followed by `g'` and the inclusion of `Q`, is a degree `-1`
-endomorphism whose differential is the identity, so the extension is a zero object of the
-homotopy category.
+If $`g` is invertible, with inverse $`g' : P \longrightarrow Q` of degree $`-1`, the extension is
+contractible: minus the projection onto $`P`, followed by $`g'` and the inclusion of $`Q`, is a
+degree $`-1` endomorphism whose differential is the identity, so the extension is a zero object of
+the homotopy category.
 
-The extension depends only on the homotopy class of `g`, up to isomorphism in the homotopy
-category.  If `g - g' = d k` for a degree-zero morphism `k : Q ⟶ P`, then the identity on the
-summands together with `k` in the block from `Q` to `P` is a closed morphism
-`extension P Q g ⟶ extension P Q g'`, with inverse the same construction for `-k`.
+The extension depends only on the homotopy class of $`g`, up to isomorphism in the homotopy
+category. If $`g - g' = d(k)` for a degree-zero morphism $`k : Q \longrightarrow P`, then the
+identity on the summands together with $`k` in the block from $`Q` to $`P` is a closed morphism
+$`\operatorname{extension}(P, Q, g) \longrightarrow \operatorname{extension}(P, Q, g')`, with
+inverse the same construction for $`-k`.
 
-The extension is functorial in the second summand: a closed degree-zero morphism `φ : Q ⟶ Q'`
-with `φ` followed by `g'` equal to `g` induces a closed morphism
-`extension P Q g ⟶ extension P Q' g'`, the identity on `P` and `φ` on `Q`, and an isomorphism `φ`
-induces an isomorphism in the homotopy category.
+The extension is functorial in the second summand: a closed degree-zero morphism
+$`\varphi : Q \longrightarrow Q'` with $`\varphi` followed by $`g'` equal to $`g` induces a closed
+morphism $`\operatorname{extension}(P, Q, g) \longrightarrow \operatorname{extension}(P, Q', g')`,
+the identity on $`P` and $`\varphi` on $`Q`, and an isomorphism $`\varphi` induces an isomorphism in
+the homotopy category.
 
-With `Q` the shift `P'⟦1⟧` of a twisted object `P'` and `g` the degree-one morphism
-`P'⟦1⟧ ⟶ P' ⟶ P` underlying a closed degree-zero morphism `u : P' ⟶ P`, the extension is the
-cone of `u`, the basic construction of the pretriangulated envelope of Bondal and Kapranov; see
-`TauCeti/CategoryTheory/DG/Twisted/Cone.lean`.
+With $`Q` the shift $`P'[1]` of a twisted object $`P'` and $`g` the degree-one morphism
+$`P'[1] \longrightarrow P' \longrightarrow P` underlying a closed degree-zero morphism
+$`u : P' \longrightarrow P`, the extension is the cone of $`u`, the basic construction of the
+pretriangulated envelope of Bondal and Kapranov; see
+{module -checked}`TauCeti.CategoryTheory.DG.Twisted.Cone`.
 
-A DG functor `G : E ⥤ E'` preserves extensions: the image under the induced DG functor of
-`extension P Q g` is isomorphic in the homotopy category to the extension of the images of `P`
-and `Q` along the image of `g`, through the closed morphisms built from the images of the
-projections and inclusions of one extension and the inclusions and projections of the other.
+A DG functor $`G : E \to E'` preserves extensions: the image under the induced DG functor of
+$`\operatorname{extension}(P, Q, g)` is isomorphic in the homotopy category to the extension of the
+images of $`P` and $`Q` along the image of $`g`, through the closed morphisms built from the images
+of the projections and inclusions of one extension and the inclusions and projections of the other.
 
 ## Main definitions
 
-* `TauCeti.DGTwistedObject.extensionTwist`: the block twisting matrix of an extension.
-* `TauCeti.DGTwistedObject.extension`: the extension of `Q` by `P` along `g`.
-* `TauCeti.DGTwistedObject.extensionInl`, `TauCeti.DGTwistedObject.extensionInr`,
-  `TauCeti.DGTwistedObject.extensionFst`, `TauCeti.DGTwistedObject.extensionSnd`: the inclusions
-  of and projections to the two summands.
-* `TauCeti.DGTwistedObject.extensionHomOfHomotopy`: the morphism of extensions induced by a
-  degree-zero morphism `k : Q ⟶ P`.
-* `TauCeti.DGTwistedObject.extensionIsoOfHomotopy`: the isomorphism in the homotopy category
-  between extensions along homotopic morphisms.
-* `TauCeti.DGTwistedObject.extensionMap`: the morphism of extensions induced by a morphism of
-  second summands.
-* `TauCeti.DGTwistedObject.extensionIsoOfIso`: the isomorphism in the homotopy category between
-  extensions along isomorphic second summands.
-* `CategoryTheory.EnrichedFunctor.mapExtensionIso`: the isomorphism in the homotopy category
-  between the image of an extension under a DG functor and the extension of the images.
+* {forward}`TauCeti.DGTwistedObject.extensionTwist`: the block twisting matrix of an extension.
+* {forward}`TauCeti.DGTwistedObject.extension`: the extension of $`Q` by $`P` along $`g`.
+* {forward}`TauCeti.DGTwistedObject.extensionInl`, {forward}`TauCeti.DGTwistedObject.extensionInr`,
+  {forward}`TauCeti.DGTwistedObject.extensionFst`, {forward}`TauCeti.DGTwistedObject.extensionSnd`:
+  the inclusions of and projections to the two summands.
+* {forward}`TauCeti.DGTwistedObject.extensionHomOfHomotopy`: the morphism of extensions induced by a
+  degree-zero morphism $`k : Q \longrightarrow P`.
+* {forward}`TauCeti.DGTwistedObject.extensionIsoOfHomotopy`: the isomorphism in the homotopy
+  category between extensions along homotopic morphisms.
+* {forward}`TauCeti.DGTwistedObject.extensionMap`: the morphism of extensions induced by a morphism
+  of second summands.
+* {forward}`TauCeti.DGTwistedObject.extensionIsoOfIso`: the isomorphism in the homotopy category
+  between extensions along isomorphic second summands.
+* {forward}`CategoryTheory.EnrichedFunctor.mapExtensionIso`: the isomorphism in the homotopy
+  category between the image of an extension under a DG functor and the extension of the images.
 
 ## Main results
 
-* `TauCeti.DGTwistedObject.dgDifferential_extensionTwist`: the Maurer–Cartan equation.
-* `TauCeti.DGTwistedObject.dgDifferential_extensionInl`,
-  `TauCeti.DGTwistedObject.dgDifferential_extensionSnd`: the inclusion of `P` and the projection
-  onto `Q` are closed.
-* `TauCeti.DGTwistedObject.dgDifferential_extensionInr`,
-  `TauCeti.DGTwistedObject.dgDifferential_extensionFst`: the differentials of the other two
+* {forward}`TauCeti.DGTwistedObject.dgDifferential_extensionTwist`: the Maurer–Cartan equation.
+* {forward}`TauCeti.DGTwistedObject.dgDifferential_extensionInl`,
+  {forward}`TauCeti.DGTwistedObject.dgDifferential_extensionSnd`: the inclusion of $`P` and the
+  projection onto $`Q` are closed.
+* {forward}`TauCeti.DGTwistedObject.dgDifferential_extensionInr`,
+  {forward}`TauCeti.DGTwistedObject.dgDifferential_extensionFst`: the differentials of the other two
   structure maps.
-* `TauCeti.DGTwistedObject.dgComp_extensionInl_extensionSnd` and the other biproduct equations:
-  the composite `P ⟶ extension P Q g ⟶ Q` vanishes, and the inclusions and projections exhibit
-  the extension as the direct sum of `P` and `Q` as a graded object.
-* `TauCeti.DGTwistedObject.extension_dgHom_ext`: morphisms out of an extension are determined by
-  their composites with the two inclusions.
-* `TauCeti.DGTwistedObject.dgDifferential_neg_dgComp_extensionFst_extensionInr` and
-  `TauCeti.DGTwistedObject.isZero_extension_of_dgComp_eq_dgId`: an extension along an invertible
-  morphism is contractible.
-* `TauCeti.DGTwistedObject.isZero_of_isEmpty`: a twisted object with no summands is a zero object
-  of the homotopy category; in particular the homotopy category has a zero object.
-* `TauCeti.DGTwistedObject.extensionHomOfHomotopy_zero`: the zero morphism induces the identity.
-* `TauCeti.DGTwistedObject.dgComp_extensionInl_extensionHomOfHomotopy`,
-  `TauCeti.DGTwistedObject.dgComp_extensionHomOfHomotopy_extensionSnd` and their forms
-  `TauCeti.DGTwistedObject.homOf_extensionInl_comp_extensionIsoOfHomotopy_hom`,
-  `TauCeti.DGTwistedObject.extensionIsoOfHomotopy_hom_comp_homOf_extensionSnd` in the homotopy
-  category: the morphism induced by `k` commutes with the inclusion of `P` and the projection
-  onto `Q`.
-* `TauCeti.DGTwistedObject.dgDifferential_extensionHomOfHomotopy` and
-  `TauCeti.DGTwistedObject.dgComp_extensionHomOfHomotopy_neg`: the morphism induced by a homotopy
-  `k` from `g` to `g'` is closed, and the morphisms induced by `k` and `-k` are mutually inverse.
-* `TauCeti.DGTwistedObject.dgDifferential_extensionMap` and
-  `TauCeti.DGTwistedObject.dgComp_extensionMap`: the morphism of extensions induced by a closed
-  morphism compatible with the gluing morphisms is closed, and these morphisms compose.
-* `CategoryTheory.EnrichedFunctor.dgComp_dgMap_extensionInl_mapExtensionHom`,
-  `CategoryTheory.EnrichedFunctor.dgComp_mapExtensionHom_extensionSnd` and their companions: the
-  comparison of the image of an extension with the extension of the images commutes with the
-  structure maps.
+* {forward}`TauCeti.DGTwistedObject.dgComp_extensionInl_extensionSnd` and the other biproduct
+  equations: the composite $`P \longrightarrow \operatorname{extension}(P, Q, g) \longrightarrow Q`
+  vanishes, and the inclusions and projections exhibit the extension as the direct sum of $`P` and
+  $`Q` as a graded object.
+* {forward}`TauCeti.DGTwistedObject.extension_dgHom_ext`: morphisms out of an extension are
+  determined by their composites with the two inclusions.
+* {forward}`TauCeti.DGTwistedObject.dgDifferential_neg_dgComp_extensionFst_extensionInr` and
+  {forward}`TauCeti.DGTwistedObject.isZero_extension_of_dgComp_eq_dgId`: an extension along an
+  invertible morphism is contractible.
+* {forward}`TauCeti.DGTwistedObject.isZero_of_isEmpty`: a twisted object with no summands is a zero
+  object of the homotopy category; in particular the homotopy category has a zero object.
+* {forward}`TauCeti.DGTwistedObject.extensionHomOfHomotopy_zero`: the zero morphism induces the
+  identity.
+* {forward}`TauCeti.DGTwistedObject.dgComp_extensionInl_extensionHomOfHomotopy`,
+  {forward}`TauCeti.DGTwistedObject.dgComp_extensionHomOfHomotopy_extensionSnd` and their forms
+  {forward}`TauCeti.DGTwistedObject.homOf_extensionInl_comp_extensionIsoOfHomotopy_hom`,
+  {forward}`TauCeti.DGTwistedObject.extensionIsoOfHomotopy_hom_comp_homOf_extensionSnd` in the
+  homotopy category: the morphism induced by $`k` commutes with the inclusion of $`P` and the
+  projection onto $`Q`.
+* {forward}`TauCeti.DGTwistedObject.dgDifferential_extensionHomOfHomotopy` and
+  {forward}`TauCeti.DGTwistedObject.dgComp_extensionHomOfHomotopy_neg`: the morphism induced by a
+  homotopy $`k` from $`g` to $`g'` is closed, and the morphisms induced by $`k` and $`-k` are
+  mutually inverse.
+* {forward}`TauCeti.DGTwistedObject.dgDifferential_extensionMap` and
+  {forward}`TauCeti.DGTwistedObject.dgComp_extensionMap`: the morphism of extensions induced by a
+  closed morphism compatible with the gluing morphisms is closed, and these morphisms compose.
+* {forward}`CategoryTheory.EnrichedFunctor.dgComp_dgMap_extensionInl_mapExtensionHom`,
+  {forward}`CategoryTheory.EnrichedFunctor.dgComp_mapExtensionHom_extensionSnd` and their
+  companions: the comparison of the image of an extension with the extension of the images commutes
+  with the structure maps.
 
 ## References
 
-* A. I. Bondal and M. M. Kapranov, *Enhanced triangulated categories*, Section 1.
-* V. Drinfeld, *DG quotients of DG categories*, Section 2.4.
+* A. I. Bondal and M. M. Kapranov, _Enhanced triangulated categories_, Section 1.
+* V. Drinfeld, _DG quotients of DG categories_, Section 2.4.
 -/
 
 public section
@@ -196,7 +208,7 @@ theorem dgDifferential_apply_zero {M N : DGTwistedObject R (DGAdditiveClosure E)
   exact h
 
 /-- The entries of the identity of an object of the additive closure are closed, with the
-differential written in degree `1` rather than `0 + 1`. -/
+differential written in degree $`1` rather than $`0 + 1`. -/
 private theorem d_zero_one_dgHomEquiv_dgId (M : DGAdditiveClosure E) (i j : M.ι) :
     ((dgHomComplex R (M.X i) (M.X j)).d 0 1).hom (matrixEquiv R _ _ 0 (dgId R M) i j) = 0 :=
   DGAdditiveClosure.dgDifferential_dgHomEquiv_dgId R M i j
@@ -211,8 +223,9 @@ private theorem dgDifferential_twist_apply (M : DGTwistedObject R (DGAdditiveClo
     DGAdditiveClosure.dgHomEquiv_dgComp]
 
 variable {R} in
-/-- A closed degree-one morphism `g : Q ⟶ P` of twisted objects of the additive closure,
-entrywise: `d g = dgComp δ_Q g + dgComp g δ_P`. -/
+/-- A closed degree-one morphism $`g : Q \longrightarrow P` of twisted objects of the additive
+closure, entrywise:
+$`d(g) = \operatorname{dgComp}(\delta_Q, g) + \operatorname{dgComp}(g, \delta_P)`. -/
 private theorem dgDifferential_apply_of_closed {P Q : DGTwistedObject R (DGAdditiveClosure E)}
     {g : DGHom R 1 Q P} (hg : dgDifferential R 1 g = 0) (i : Q.obj.ι) (j : P.obj.ι) :
     dgDifferential R 1 (matrixEquiv R _ _ 1 (dgHomEquiv R Q P 1 g) i j) =
@@ -228,8 +241,9 @@ private theorem dgDifferential_apply_of_closed {P Q : DGTwistedObject R (DGAddit
 
 /-! ### The twisting matrix of an extension -/
 
-/-- The twisting matrix of an extension: `δ_P` and `δ_Q` on the diagonal blocks, `g` in the
-block from `Q` to `P`, and zero in the block from `P` to `Q`. -/
+/-- The twisting matrix of an extension: $`\delta_P` and $`\delta_Q` on the diagonal blocks,
+{lean}`g` in the block from {lean}`Q` to {lean}`P`, and zero in the block from {lean}`P` to
+{lean}`Q`. -/
 private noncomputable def extensionTwistMatrix (P Q : DGTwistedObject R (DGAdditiveClosure E))
     (g : DGHom R 1 Q P) :
     ∀ i j : (P.obj.sum Q.obj).ι, DGHom R 1 ((P.obj.sum Q.obj).X i) ((P.obj.sum Q.obj).X j)
@@ -238,9 +252,10 @@ private noncomputable def extensionTwistMatrix (P Q : DGTwistedObject R (DGAddit
   | .inr i, .inl j => matrixEquiv R _ _ 1 (dgHomEquiv R Q P 1 g) i j
   | .inr i, .inr j => matrixEquiv R _ _ 1 Q.twist i j
 
-/-- The **twisting matrix of an extension** of `Q` by `P` along a degree-one morphism
-`g : Q ⟶ P`: the degree-one endomorphism of `P ⊕ Q` with the twists of `P` and `Q` on the
-diagonal blocks, `g` in the block from `Q` to `P`, and zero in the block from `P` to `Q`. -/
+/-- The *twisting matrix of an extension* of {lean}`Q` by {lean}`P` along a degree-one morphism
+$`g : Q \longrightarrow P`: the degree-one endomorphism of $`P \oplus Q` with the twists of
+{lean}`P` and {lean}`Q` on the diagonal blocks, {lean}`g` in the block from {lean}`Q` to {lean}`P`,
+and zero in the block from {lean}`P` to {lean}`Q`. -/
 noncomputable def extensionTwist (P Q : DGTwistedObject R (DGAdditiveClosure E))
     (g : DGHom R 1 Q P) : DGHom R 1 (P.obj.sum Q.obj) (P.obj.sum Q.obj) :=
   (matrixEquiv R _ _ 1).symm (extensionTwistMatrix R P Q g)
@@ -249,31 +264,31 @@ section extensionTwist
 
 variable (P Q : DGTwistedObject R (DGAdditiveClosure E)) (g : DGHom R 1 Q P)
 
-/-- The block of the twisting matrix of an extension on the summands of `P` is the twist of
-`P`. -/
+/-- The block of the twisting matrix of an extension on the summands of {lean}`P` is the twist of
+{lean}`P`. -/
 @[simp↓]
 theorem dgHomEquiv_extensionTwist_inl_inl (i j : P.obj.ι) :
     matrixEquiv R _ _ 1 (extensionTwist R P Q g) (.inl i) (.inl j) =
       matrixEquiv R _ _ 1 P.twist i j :=
   congrFun (congrFun (LinearEquiv.apply_symm_apply (matrixEquiv R _ _ 1) _) _) _
 
-/-- The block of the twisting matrix of an extension from the summands of `P` to those of `Q`
-vanishes. -/
+/-- The block of the twisting matrix of an extension from the summands of {lean}`P` to those of
+{lean}`Q` vanishes. -/
 @[simp↓]
 theorem dgHomEquiv_extensionTwist_inl_inr (i : P.obj.ι) (j : Q.obj.ι) :
     matrixEquiv R _ _ 1 (extensionTwist R P Q g) (.inl i) (.inr j) = 0 :=
   congrFun (congrFun (LinearEquiv.apply_symm_apply (matrixEquiv R _ _ 1) _) _) _
 
-/-- The block of the twisting matrix of an extension from the summands of `Q` to those of `P` is
-`g`. -/
+/-- The block of the twisting matrix of an extension from the summands of {lean}`Q` to those of
+{lean}`P` is {lean}`g`. -/
 @[simp↓]
 theorem dgHomEquiv_extensionTwist_inr_inl (i : Q.obj.ι) (j : P.obj.ι) :
     matrixEquiv R _ _ 1 (extensionTwist R P Q g) (.inr i) (.inl j) =
       matrixEquiv R _ _ 1 (dgHomEquiv R Q P 1 g) i j :=
   congrFun (congrFun (LinearEquiv.apply_symm_apply (matrixEquiv R _ _ 1) _) _) _
 
-/-- The block of the twisting matrix of an extension on the summands of `Q` is the twist of
-`Q`. -/
+/-- The block of the twisting matrix of an extension on the summands of {lean}`Q` is the twist of
+{lean}`Q`. -/
 @[simp↓]
 theorem dgHomEquiv_extensionTwist_inr_inr (i j : Q.obj.ι) :
     matrixEquiv R _ _ 1 (extensionTwist R P Q g) (.inr i) (.inr j) =
@@ -304,10 +319,11 @@ theorem dgDifferential_extensionTwist {P Q : DGTwistedObject R (DGAdditiveClosur
 /-! ### The extension -/
 
 variable {R} in
-/-- The **extension** of `Q` by `P` along a closed degree-one morphism `g : Q ⟶ P` of twisted
-objects of the additive closure: the twisted object `(P ⊕ Q, δ)` whose twisting matrix has the
-twists of `P` and `Q` on the diagonal and `g` in the block from `Q` to `P`.  Its Maurer–Cartan
-equation is `TauCeti.DGTwistedObject.dgDifferential_extensionTwist`. -/
+/-- The *extension* of {lean}`Q` by {lean}`P` along a closed degree-one morphism
+$`g : Q \longrightarrow P` of twisted objects of the additive closure: the twisted object
+$`(P \oplus Q, \delta)` whose twisting matrix has the twists of {lean}`P` and {lean}`Q` on the
+diagonal and {lean}`g` in the block from {lean}`Q` to {lean}`P`. Its Maurer–Cartan equation is
+{name}`TauCeti.DGTwistedObject.dgDifferential_extensionTwist`. -/
 -- This is reducible so that the underlying object of the extension is reducibly `P ⊕ Q` and its
 -- twist reducibly `TauCeti.DGTwistedObject.extensionTwist`, whose entry lemmas then apply.
 noncomputable abbrev extension (P Q : DGTwistedObject R (DGAdditiveClosure E)) (g : DGHom R 1 Q P)
@@ -326,29 +342,30 @@ extension, the form in which it appears in the matrix entries of morphisms out o
 extension; `simp` does not see through this projection to the entry lemmas of
 `TauCeti.DGTwistedObject.extensionTwist`. -/
 
-/-- The `(inl, inl)` entry of the twist of an extension is the corresponding entry of the twist of
-`P`. -/
+/-- The ({name}`Sum.inl`, {name}`Sum.inl`) entry of the twist of an extension is the corresponding
+entry of the twist of {lean}`P`. -/
 @[simp↓]
 theorem dgHomEquiv_twist_extension_inl_inl (i j : P.obj.ι) :
     matrixEquiv R _ _ 1 (extension P Q g hg).twist (.inl i) (.inl j) =
       matrixEquiv R _ _ 1 P.twist i j :=
   dgHomEquiv_extensionTwist_inl_inl R P Q g i j
 
-/-- The `(inl, inr)` entry of the twist of an extension vanishes. -/
+/-- The ({name}`Sum.inl`, {name}`Sum.inr`) entry of the twist of an extension vanishes. -/
 @[simp↓]
 theorem dgHomEquiv_twist_extension_inl_inr (i : P.obj.ι) (j : Q.obj.ι) :
     matrixEquiv R _ _ 1 (extension P Q g hg).twist (.inl i) (.inr j) = 0 :=
   dgHomEquiv_extensionTwist_inl_inr R P Q g i j
 
-/-- The `(inr, inl)` entry of the twist of an extension is the corresponding entry of `g`. -/
+/-- The ({name}`Sum.inr`, {name}`Sum.inl`) entry of the twist of an extension is the corresponding
+entry of {lean}`g`. -/
 @[simp↓]
 theorem dgHomEquiv_twist_extension_inr_inl (i : Q.obj.ι) (j : P.obj.ι) :
     matrixEquiv R _ _ 1 (extension P Q g hg).twist (.inr i) (.inl j) =
       matrixEquiv R _ _ 1 (dgHomEquiv R Q P 1 g) i j :=
   dgHomEquiv_extensionTwist_inr_inl R P Q g i j
 
-/-- The `(inr, inr)` entry of the twist of an extension is the corresponding entry of the twist of
-`Q`. -/
+/-- The ({name}`Sum.inr`, {name}`Sum.inr`) entry of the twist of an extension is the corresponding
+entry of the twist of {lean}`Q`. -/
 @[simp↓]
 theorem dgHomEquiv_twist_extension_inr_inr (i j : Q.obj.ι) :
     matrixEquiv R _ _ 1 (extension P Q g hg).twist (.inr i) (.inr j) =
@@ -363,25 +380,25 @@ section structureMaps
 
 variable (P Q : DGTwistedObject R (DGAdditiveClosure E))
 
-/-- The matrix of the inclusion of `P` into `P ⊕ Q`. -/
+/-- The matrix of the inclusion of {lean}`P` into $`P \oplus Q`. -/
 private noncomputable def inlMatrix :
     ∀ (i : P.obj.ι) (k : (P.obj.sum Q.obj).ι), DGHom R 0 (P.obj.X i) ((P.obj.sum Q.obj).X k)
   | i, .inl j => matrixEquiv R _ _ 0 (dgId R P.obj) i j
   | _, .inr _ => 0
 
-/-- The matrix of the inclusion of `Q` into `P ⊕ Q`. -/
+/-- The matrix of the inclusion of {lean}`Q` into $`P \oplus Q`. -/
 private noncomputable def inrMatrix :
     ∀ (i : Q.obj.ι) (k : (P.obj.sum Q.obj).ι), DGHom R 0 (Q.obj.X i) ((P.obj.sum Q.obj).X k)
   | _, .inl _ => 0
   | i, .inr j => matrixEquiv R _ _ 0 (dgId R Q.obj) i j
 
-/-- The matrix of the projection of `P ⊕ Q` onto `P`. -/
+/-- The matrix of the projection of $`P \oplus Q` onto {lean}`P`. -/
 private noncomputable def fstMatrix :
     ∀ (k : (P.obj.sum Q.obj).ι) (j : P.obj.ι), DGHom R 0 ((P.obj.sum Q.obj).X k) (P.obj.X j)
   | .inl i, j => matrixEquiv R _ _ 0 (dgId R P.obj) i j
   | .inr _, _ => 0
 
-/-- The matrix of the projection of `P ⊕ Q` onto `Q`. -/
+/-- The matrix of the projection of $`P \oplus Q` onto {lean}`Q`. -/
 private noncomputable def sndMatrix :
     ∀ (k : (P.obj.sum Q.obj).ι) (j : Q.obj.ι), DGHom R 0 ((P.obj.sum Q.obj).X k) (Q.obj.X j)
   | .inl _, _ => 0
@@ -389,23 +406,26 @@ private noncomputable def sndMatrix :
 
 variable {P Q} {g : DGHom R 1 Q P} (hg : dgDifferential R 1 g = 0)
 
-/-- The inclusion `P ⟶ extension P Q g` of the first summand, a closed morphism of degree
-zero. -/
+/-- The inclusion $`P \longrightarrow \operatorname{extension}(P, Q, g)` of the first summand, a
+closed morphism of degree zero. -/
 noncomputable def extensionInl : DGHom R 0 P (extension P Q g hg) :=
   (dgHomEquiv R _ _ 0).symm ((matrixEquiv R _ _ 0).symm (inlMatrix R P Q))
 
-/-- The inclusion `Q ⟶ extension P Q g` of the second summand, a morphism of degree zero which
-need not be closed: its differential is `g` followed by the inclusion of `P`. -/
+/-- The inclusion $`Q \longrightarrow \operatorname{extension}(P, Q, g)` of the second summand, a
+morphism of degree zero which need not be closed: its differential is {lean}`g` followed by the
+inclusion of {lean}`P`. -/
 noncomputable def extensionInr : DGHom R 0 Q (extension P Q g hg) :=
   (dgHomEquiv R _ _ 0).symm ((matrixEquiv R _ _ 0).symm (inrMatrix R P Q))
 
-/-- The projection `extension P Q g ⟶ P` onto the first summand, a morphism of degree zero
-which need not be closed: its differential is minus the projection onto `Q` followed by `g`. -/
+/-- The projection $`\operatorname{extension}(P, Q, g) \longrightarrow P` onto the first summand, a
+morphism of degree zero which need not be closed: its differential is minus the projection onto
+{lean}`Q` followed by {lean}`g`.
+-/
 noncomputable def extensionFst : DGHom R 0 (extension P Q g hg) P :=
   (dgHomEquiv R _ _ 0).symm ((matrixEquiv R _ _ 0).symm (fstMatrix R P Q))
 
-/-- The projection `extension P Q g ⟶ Q` onto the second summand, a closed morphism of degree
-zero. -/
+/-- The projection $`\operatorname{extension}(P, Q, g) \longrightarrow Q` onto the second summand, a
+closed morphism of degree zero. -/
 noncomputable def extensionSnd : DGHom R 0 (extension P Q g hg) Q :=
   (dgHomEquiv R _ _ 0).symm ((matrixEquiv R _ _ 0).symm (sndMatrix R P Q))
 
@@ -417,7 +437,7 @@ private theorem dgHomEquiv_symm_symm_apply {M N : DGTwistedObject R (DGAdditiveC
         F i j := by
   rw [LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply]
 
-/-- The block of the inclusion of `P` into an extension on the summands of `P` is the
+/-- The block of the inclusion of {lean}`P` into an extension on the summands of {lean}`P` is the
 identity. -/
 @[simp↓]
 theorem dgHomEquiv_extensionInl_inl (i j : P.obj.ι) :
@@ -425,19 +445,21 @@ theorem dgHomEquiv_extensionInl_inl (i j : P.obj.ι) :
       matrixEquiv R _ _ 0 (dgId R P.obj) i j :=
   dgHomEquiv_symm_symm_apply R (M := P) (N := (extension P Q g hg)) (inlMatrix R P Q) i (Sum.inl j)
 
-/-- The block of the inclusion of `P` into an extension to the summands of `Q` vanishes. -/
+/-- The block of the inclusion of {lean}`P` into an extension to the summands of {lean}`Q` vanishes.
+-/
 @[simp↓]
 theorem dgHomEquiv_extensionInl_inr (i : P.obj.ι) (j : Q.obj.ι) :
     matrixEquiv R _ _ 0 (dgHomEquiv R _ _ 0 (extensionInl R hg)) i (.inr j) = 0 :=
   dgHomEquiv_symm_symm_apply R (M := P) (N := (extension P Q g hg)) (inlMatrix R P Q) i (Sum.inr j)
 
-/-- The block of the inclusion of `Q` into an extension to the summands of `P` vanishes. -/
+/-- The block of the inclusion of {lean}`Q` into an extension to the summands of {lean}`P` vanishes.
+-/
 @[simp↓]
 theorem dgHomEquiv_extensionInr_inl (i : Q.obj.ι) (j : P.obj.ι) :
     matrixEquiv R _ _ 0 (dgHomEquiv R _ _ 0 (extensionInr R hg)) i (.inl j) = 0 :=
   dgHomEquiv_symm_symm_apply R (M := Q) (N := (extension P Q g hg)) (inrMatrix R P Q) i (Sum.inl j)
 
-/-- The block of the inclusion of `Q` into an extension on the summands of `Q` is the
+/-- The block of the inclusion of {lean}`Q` into an extension on the summands of {lean}`Q` is the
 identity. -/
 @[simp↓]
 theorem dgHomEquiv_extensionInr_inr (i j : Q.obj.ι) :
@@ -445,7 +467,7 @@ theorem dgHomEquiv_extensionInr_inr (i j : Q.obj.ι) :
       matrixEquiv R _ _ 0 (dgId R Q.obj) i j :=
   dgHomEquiv_symm_symm_apply R (M := Q) (N := (extension P Q g hg)) (inrMatrix R P Q) i (Sum.inr j)
 
-/-- The block of the projection of an extension onto `P` on the summands of `P` is the
+/-- The block of the projection of an extension onto {lean}`P` on the summands of {lean}`P` is the
 identity. -/
 @[simp↓]
 theorem dgHomEquiv_extensionFst_inl (i j : P.obj.ι) :
@@ -453,19 +475,21 @@ theorem dgHomEquiv_extensionFst_inl (i j : P.obj.ι) :
       matrixEquiv R _ _ 0 (dgId R P.obj) i j :=
   dgHomEquiv_symm_symm_apply R (M := (extension P Q g hg)) (N := P) (fstMatrix R P Q) (Sum.inl i) j
 
-/-- The block of the projection of an extension onto `P` from the summands of `Q` vanishes. -/
+/-- The block of the projection of an extension onto {lean}`P` from the summands of {lean}`Q`
+vanishes. -/
 @[simp↓]
 theorem dgHomEquiv_extensionFst_inr (i : Q.obj.ι) (j : P.obj.ι) :
     matrixEquiv R _ _ 0 (dgHomEquiv R _ _ 0 (extensionFst R hg)) (.inr i) j = 0 :=
   dgHomEquiv_symm_symm_apply R (M := (extension P Q g hg)) (N := P) (fstMatrix R P Q) (Sum.inr i) j
 
-/-- The block of the projection of an extension onto `Q` from the summands of `P` vanishes. -/
+/-- The block of the projection of an extension onto {lean}`Q` from the summands of {lean}`P`
+vanishes. -/
 @[simp↓]
 theorem dgHomEquiv_extensionSnd_inl (i : P.obj.ι) (j : Q.obj.ι) :
     matrixEquiv R _ _ 0 (dgHomEquiv R _ _ 0 (extensionSnd R hg)) (.inl i) j = 0 :=
   dgHomEquiv_symm_symm_apply R (M := (extension P Q g hg)) (N := Q) (sndMatrix R P Q) (Sum.inl i) j
 
-/-- The block of the projection of an extension onto `Q` on the summands of `Q` is the
+/-- The block of the projection of an extension onto {lean}`Q` on the summands of {lean}`Q` is the
 identity. -/
 @[simp↓]
 theorem dgHomEquiv_extensionSnd_inr (i j : Q.obj.ι) :
@@ -482,7 +506,7 @@ section differentials
 variable {P Q : DGTwistedObject R (DGAdditiveClosure E)} {g : DGHom R 1 Q P}
   (hg : dgDifferential R 1 g = 0)
 
-/-- The inclusion of `P` into an extension is closed. -/
+/-- The inclusion of {lean}`P` into an extension is closed. -/
 @[simp↓]
 theorem dgDifferential_extensionInl : dgDifferential R 0 (extensionInl R hg) = 0 :=
   dgHom_ext' (n := 1) fun i k ↦ by
@@ -492,7 +516,7 @@ theorem dgDifferential_extensionInl : dgDifferential R 0 (extensionInl R hg) = 0
       ↓dgHomEquiv_twist_extension_inl_inl, ↓dgHomEquiv_twist_extension_inl_inr,
       ↓dgHomEquiv_twist_extension_inr_inl, ↓dgHomEquiv_twist_extension_inr_inr]
 
-/-- The projection of an extension onto `Q` is closed. -/
+/-- The projection of an extension onto {lean}`Q` is closed. -/
 @[simp↓]
 theorem dgDifferential_extensionSnd : dgDifferential R 0 (extensionSnd R hg) = 0 :=
   dgHom_ext' (n := 1) fun k j ↦ by
@@ -502,8 +526,8 @@ theorem dgDifferential_extensionSnd : dgDifferential R 0 (extensionSnd R hg) = 0
       ↓dgHomEquiv_twist_extension_inl_inl, ↓dgHomEquiv_twist_extension_inl_inr,
       ↓dgHomEquiv_twist_extension_inr_inl, ↓dgHomEquiv_twist_extension_inr_inr]
 
-/-- The differential of the inclusion of `Q` into an extension along `g` is `g` followed by the
-inclusion of `P`. -/
+/-- The differential of the inclusion of {lean}`Q` into an extension along {lean}`g` is {lean}`g`
+followed by the inclusion of {lean}`P`. -/
 theorem dgDifferential_extensionInr :
     dgDifferential R 0 (extensionInr R hg) = dgComp R g (extensionInl R hg) (add_zero 1) :=
   dgHom_ext' (n := 1) fun i k ↦ by
@@ -512,8 +536,8 @@ theorem dgDifferential_extensionInr :
       ↓dgHomEquiv_twist_extension_inl_inl, ↓dgHomEquiv_twist_extension_inl_inr,
       ↓dgHomEquiv_twist_extension_inr_inl, ↓dgHomEquiv_twist_extension_inr_inr]
 
-/-- The differential of the projection of an extension along `g` onto `P` is minus the
-projection onto `Q` followed by `g`. -/
+/-- The differential of the projection of an extension along {lean}`g` onto {lean}`P` is minus the
+projection onto {lean}`Q` followed by {lean}`g`. -/
 theorem dgDifferential_extensionFst :
     dgDifferential R 0 (extensionFst R hg) = -dgComp R (extensionSnd R hg) g (zero_add 1) :=
   dgHom_ext' (n := 1) fun k j ↦ by
@@ -532,7 +556,7 @@ section biproduct
 variable {P Q : DGTwistedObject R (DGAdditiveClosure E)} {g : DGHom R 1 Q P}
   (hg : dgDifferential R 1 g = 0)
 
-/-- The inclusion of `P` into an extension followed by the projection onto `P` is the
+/-- The inclusion of {lean}`P` into an extension followed by the projection onto {lean}`P` is the
 identity. -/
 @[simp↓]
 theorem dgComp_extensionInl_extensionFst :
@@ -541,7 +565,8 @@ theorem dgComp_extensionInl_extensionFst :
     rw [dgComp_apply, dgId_apply, Fintype.sum_sum_type]
     simp [-DGCategoryData.dgId_toDGCategory]
 
-/-- The inclusion of `P` into an extension followed by the projection onto `Q` vanishes. -/
+/-- The inclusion of {lean}`P` into an extension followed by the projection onto {lean}`Q` vanishes.
+-/
 @[simp↓]
 theorem dgComp_extensionInl_extensionSnd :
     dgComp R (extensionInl R hg) (extensionSnd R hg) (add_zero 0) = 0 :=
@@ -549,7 +574,8 @@ theorem dgComp_extensionInl_extensionSnd :
     rw [dgComp_apply, map_zero, map_zero, Pi.zero_apply, Pi.zero_apply, Fintype.sum_sum_type]
     simp
 
-/-- The inclusion of `Q` into an extension followed by the projection onto `P` vanishes. -/
+/-- The inclusion of {lean}`Q` into an extension followed by the projection onto {lean}`P` vanishes.
+-/
 @[simp↓]
 theorem dgComp_extensionInr_extensionFst :
     dgComp R (extensionInr R hg) (extensionFst R hg) (add_zero 0) = 0 :=
@@ -557,7 +583,7 @@ theorem dgComp_extensionInr_extensionFst :
     rw [dgComp_apply, map_zero, map_zero, Pi.zero_apply, Pi.zero_apply, Fintype.sum_sum_type]
     simp
 
-/-- The inclusion of `Q` into an extension followed by the projection onto `Q` is the
+/-- The inclusion of {lean}`Q` into an extension followed by the projection onto {lean}`Q` is the
 identity. -/
 @[simp↓]
 theorem dgComp_extensionInr_extensionSnd :
@@ -566,7 +592,7 @@ theorem dgComp_extensionInr_extensionSnd :
     rw [dgComp_apply, dgId_apply, Fintype.sum_sum_type]
     simp [-DGCategoryData.dgId_toDGCategory]
 
-/-- **An extension is the direct sum of `P` and `Q` as a graded object**: the projections
+/-- *An extension is the direct sum of {lean}`P` and {lean}`Q` as a graded object*: the projections
 followed by the inclusions sum to the identity. -/
 theorem extension_total :
     dgComp R (extensionFst R hg) (extensionInl R hg) (add_zero 0) +
@@ -584,8 +610,9 @@ theorem extension_total :
       simp [-DGCategoryData.dgId_toDGCategory]
 
 variable {R hg} in
-/-- **Morphisms out of an extension are determined by their restrictions to the summands**: two
-morphisms out of an extension agree once they agree after the inclusions of `P` and of `Q`. -/
+/-- *Morphisms out of an extension are determined by their restrictions to the summands*: two
+morphisms out of an extension agree once they agree after the inclusions of {lean}`P` and of
+{lean}`Q`. -/
 theorem extension_dgHom_ext {Z : DGTwistedObject R (DGAdditiveClosure E)} {n : ℤ}
     {f f' : DGHom R n (extension P Q g hg) Z}
     (hl : dgComp R (extensionInl R hg) f (zero_add n) =
@@ -600,7 +627,8 @@ theorem extension_dgHom_ext {Z : DGTwistedObject R (DGAdditiveClosure E)} {n : �
     dgComp_assoc R _ _ f' (add_zero 0) (zero_add n) (by omega),
     dgComp_assoc R _ _ f' (add_zero 0) (zero_add n) (by omega), hl, hr]
 
-/-- The inclusion of `P` followed by the projection onto `P` and then `x` is `x`. -/
+/-- The inclusion of {lean}`P` followed by the projection onto {lean}`P` and then {lean}`x` is
+{lean}`x`. -/
 @[simp↓]
 theorem dgComp_extensionInl_extensionFst_assoc
     {Z : DGTwistedObject R (DGAdditiveClosure E)} {n : ℤ} (x : DGHom R n P Z) :
@@ -609,7 +637,8 @@ theorem dgComp_extensionInl_extensionFst_assoc
   rw [← dgComp_assoc R _ _ x (add_zero 0) (zero_add n) (by omega),
     dgComp_extensionInl_extensionFst, dgId_dgComp]
 
-/-- The inclusion of `P` followed by the projection onto `Q` and then `x` vanishes. -/
+/-- The inclusion of {lean}`P` followed by the projection onto {lean}`Q` and then {lean}`x`
+vanishes. -/
 @[simp↓]
 theorem dgComp_extensionInl_extensionSnd_assoc
     {Z : DGTwistedObject R (DGAdditiveClosure E)} {n : ℤ} (x : DGHom R n Q Z) :
@@ -618,7 +647,8 @@ theorem dgComp_extensionInl_extensionSnd_assoc
   rw [← dgComp_assoc R _ _ x (add_zero 0) (zero_add n) (by omega),
     dgComp_extensionInl_extensionSnd, zero_dgComp]
 
-/-- The inclusion of `Q` followed by the projection onto `P` and then `x` vanishes. -/
+/-- The inclusion of {lean}`Q` followed by the projection onto {lean}`P` and then {lean}`x`
+vanishes. -/
 @[simp↓]
 theorem dgComp_extensionInr_extensionFst_assoc
     {Z : DGTwistedObject R (DGAdditiveClosure E)} {n : ℤ} (x : DGHom R n P Z) :
@@ -627,7 +657,8 @@ theorem dgComp_extensionInr_extensionFst_assoc
   rw [← dgComp_assoc R _ _ x (add_zero 0) (zero_add n) (by omega),
     dgComp_extensionInr_extensionFst, zero_dgComp]
 
-/-- The inclusion of `Q` followed by the projection onto `Q` and then `x` is `x`. -/
+/-- The inclusion of {lean}`Q` followed by the projection onto {lean}`Q` and then {lean}`x` is
+{lean}`x`. -/
 @[simp↓]
 theorem dgComp_extensionInr_extensionSnd_assoc
     {Z : DGTwistedObject R (DGAdditiveClosure E)} {n : ℤ} (x : DGHom R n Q Z) :
@@ -645,10 +676,10 @@ section contractible
 variable {P Q : DGTwistedObject R (DGAdditiveClosure E)} {g : DGHom R 1 Q P}
   (hg : dgDifferential R 1 g = 0) {g' : DGHom R (-1) P Q}
 
-/-- **The contracting homotopy of an extension along an invertible morphism**: if the closed
-degree-one morphism `g : Q ⟶ P` has an inverse `g' : P ⟶ Q` of degree `-1`, then the differential
-of minus the projection onto `P`, followed by `g'` and the inclusion of `Q`, is the identity of the
-extension. -/
+/-- *The contracting homotopy of an extension along an invertible morphism*: if the closed
+degree-one morphism $`g : Q \longrightarrow P` has an inverse $`g' : P \longrightarrow Q` of degree
+$`-1`, then the differential of minus the projection onto {lean}`P`, followed by {lean}`g'` and the
+inclusion of {lean}`Q`, is the identity of the extension. -/
 theorem dgDifferential_neg_dgComp_extensionFst_extensionInr
     (hgg' : dgComp R g g' (add_neg_cancel 1) = dgId R Q)
     (hg'g : dgComp R g' g (neg_add_cancel 1) = dgId R P) :
@@ -673,9 +704,9 @@ theorem dgDifferential_neg_dgComp_extensionFst_extensionInr
   rw [← extension_total R hg]
   abel
 
-/-- **An extension along an invertible morphism is contractible**: if the closed degree-one
-morphism `g : Q ⟶ P` has an inverse of degree `-1`, then the extension of `Q` by `P` along `g` is
-a zero object of the homotopy category. -/
+/-- *An extension along an invertible morphism is contractible*: if the closed degree-one morphism
+$`g : Q \longrightarrow P` has an inverse of degree $`-1`, then the extension of {lean}`Q` by
+{lean}`P` along {lean}`g` is a zero object of the homotopy category. -/
 theorem isZero_extension_of_dgComp_eq_dgId (hgg' : dgComp R g g' (add_neg_cancel 1) = dgId R Q)
     (hg'g : dgComp R g' g (neg_add_cancel 1) = dgId R P) :
     Limits.IsZero (DGHomotopyCategory.of R (extension P Q g hg)) :=
@@ -690,7 +721,7 @@ end contractible
 section zero
 
 variable {R} in
-/-- **A twisted object with no summands is a zero object of the homotopy category**: its identity
+/-- *A twisted object with no summands is a zero object of the homotopy category*: its identity
 is the empty matrix, which is the differential of the zero morphism. -/
 theorem isZero_of_isEmpty (P : DGTwistedObject R (DGAdditiveClosure E)) [IsEmpty P.obj.ι] :
     Limits.IsZero (DGHomotopyCategory.of R P) :=
@@ -711,17 +742,18 @@ section homotopy
 variable {P Q : DGTwistedObject R (DGAdditiveClosure E)} {g g' : DGHom R 1 Q P}
   (hg : dgDifferential R 1 g = 0) (hg' : dgDifferential R 1 g' = 0)
 
-/-- The degree-zero morphism `extension P Q g ⟶ extension P Q g'` induced by a degree-zero
-morphism `k : Q ⟶ P`: the identity on the summands `P` and `Q`, together with `k` in the block
-from `Q` to `P`.  It is closed when `d k = g - g'`
-(`TauCeti.DGTwistedObject.dgDifferential_extensionHomOfHomotopy`). -/
+/-- The degree-zero morphism
+$`\operatorname{extension}(P, Q, g) \longrightarrow \operatorname{extension}(P, Q, g')` induced by a
+degree-zero morphism $`k : Q \longrightarrow P`: the identity on the summands {lean}`P` and
+{lean}`Q`, together with {lean}`k` in the block from {lean}`Q` to {lean}`P`. It is closed when
+$`d(k) = g - g'` ({forward}`TauCeti.DGTwistedObject.dgDifferential_extensionHomOfHomotopy`). -/
 noncomputable def extensionHomOfHomotopy (k : DGHom R 0 Q P) :
     DGHom R 0 (extension P Q g hg) (extension P Q g' hg') :=
   dgComp R (extensionFst R hg) (extensionInl R hg') (add_zero 0) +
     dgComp R (extensionSnd R hg) (extensionInr R hg') (add_zero 0) +
     dgComp R (extensionSnd R hg) (dgComp R k (extensionInl R hg') (add_zero 0)) (add_zero 0)
 
-/-- The definition of `extensionHomOfHomotopy`, as an equation. -/
+/-- The definition of {name}`extensionHomOfHomotopy`, as an equation. -/
 theorem extensionHomOfHomotopy_def (k : DGHom R 0 Q P) :
     extensionHomOfHomotopy R hg hg' k =
       dgComp R (extensionFst R hg) (extensionInl R hg') (add_zero 0) +
@@ -736,8 +768,8 @@ theorem extensionHomOfHomotopy_zero :
   rw [extensionHomOfHomotopy_def, zero_dgComp, dgComp_zero, add_zero,
     extension_total]
 
-/-- **The morphism of extensions induced by a homotopy is closed**: if `d k = g - g'`, then the
-differential of `TauCeti.DGTwistedObject.extensionHomOfHomotopy` vanishes. -/
+/-- *The morphism of extensions induced by a homotopy is closed*: if $`d(k) = g - g'`, then the
+differential of {name}`TauCeti.DGTwistedObject.extensionHomOfHomotopy` vanishes. -/
 theorem dgDifferential_extensionHomOfHomotopy {k : DGHom R 0 Q P}
     (hk : dgDifferential R 0 k = g - g') :
     dgDifferential R 0 (extensionHomOfHomotopy R hg hg' k) = 0 := by
@@ -750,8 +782,8 @@ theorem dgDifferential_extensionHomOfHomotopy {k : DGHom R 0 Q P}
     one_smul, dgComp_add, dgComp_neg]
   abel
 
-/-- The inclusion of `P` followed by the morphism of extensions induced by `k` is the inclusion
-of `P`. -/
+/-- The inclusion of {lean}`P` followed by the morphism of extensions induced by {lean}`k` is the
+inclusion of {lean}`P`. -/
 @[simp↓]
 theorem dgComp_extensionInl_extensionHomOfHomotopy (k : DGHom R 0 Q P) :
     dgComp R (extensionInl R hg) (extensionHomOfHomotopy R hg hg' k) (add_zero 0) =
@@ -759,16 +791,16 @@ theorem dgComp_extensionInl_extensionHomOfHomotopy (k : DGHom R 0 Q P) :
   simp only [extensionHomOfHomotopy_def, dgComp_add, dgComp_extensionInl_extensionFst_assoc,
     dgComp_extensionInl_extensionSnd_assoc, add_zero]
 
-/-- The inclusion of `Q` followed by the morphism of extensions induced by `k` is the inclusion
-of `Q` plus `k` followed by the inclusion of `P`. -/
+/-- The inclusion of {lean}`Q` followed by the morphism of extensions induced by {lean}`k` is the
+inclusion of {lean}`Q` plus {lean}`k` followed by the inclusion of {lean}`P`. -/
 theorem dgComp_extensionInr_extensionHomOfHomotopy (k : DGHom R 0 Q P) :
     dgComp R (extensionInr R hg) (extensionHomOfHomotopy R hg hg' k) (add_zero 0) =
       extensionInr R hg' + dgComp R k (extensionInl R hg') (add_zero 0) := by
   simp only [extensionHomOfHomotopy_def, dgComp_add, dgComp_extensionInr_extensionFst_assoc,
     dgComp_extensionInr_extensionSnd_assoc, zero_add]
 
-/-- The morphism of extensions induced by `k` followed by the projection onto `Q` is the
-projection onto `Q`. -/
+/-- The morphism of extensions induced by {lean}`k` followed by the projection onto {lean}`Q` is the
+projection onto {lean}`Q`. -/
 @[simp↓]
 theorem dgComp_extensionHomOfHomotopy_extensionSnd (k : DGHom R 0 Q P) :
     dgComp R (extensionHomOfHomotopy R hg hg' k) (extensionSnd R hg') (add_zero 0) =
@@ -778,8 +810,8 @@ theorem dgComp_extensionHomOfHomotopy_extensionSnd (k : DGHom R 0 Q P) :
     dgComp_extensionInl_extensionSnd, dgComp_extensionInr_extensionSnd, dgComp_zero, add_zero,
     zero_add, dgComp_dgId]
 
-/-- The morphism of extensions induced by `k` followed by the projection onto `P` is the
-projection onto `P` plus the projection onto `Q` followed by `k`. -/
+/-- The morphism of extensions induced by {lean}`k` followed by the projection onto {lean}`P` is the
+projection onto {lean}`P` plus the projection onto {lean}`Q` followed by {lean}`k`. -/
 theorem dgComp_extensionHomOfHomotopy_extensionFst (k : DGHom R 0 Q P) :
     dgComp R (extensionHomOfHomotopy R hg hg' k) (extensionFst R hg') (add_zero 0) =
       extensionFst R hg + dgComp R (extensionSnd R hg) k (add_zero 0) := by
@@ -788,7 +820,7 @@ theorem dgComp_extensionHomOfHomotopy_extensionFst (k : DGHom R 0 Q P) :
     dgComp_extensionInl_extensionFst, dgComp_extensionInr_extensionFst, dgComp_zero, add_zero,
     dgComp_dgId]
 
-/-- **The morphisms of extensions induced by `k` and `-k` are mutually inverse.** -/
+/-- *The morphisms of extensions induced by {lean}`k` and $`-k` are mutually inverse.* -/
 theorem dgComp_extensionHomOfHomotopy_neg (k : DGHom R 0 Q P) :
     dgComp R (extensionHomOfHomotopy R hg hg' k) (extensionHomOfHomotopy R hg' hg (-k))
       (add_zero 0) = dgId R (extension P Q g hg) := by
@@ -801,9 +833,9 @@ theorem dgComp_extensionHomOfHomotopy_neg (k : DGHom R 0 Q P) :
   abel
 
 variable {hg hg'} in
-/-- **Extensions along homotopic morphisms are isomorphic**: if `g - g' = d k` for a degree-zero
-morphism `k : Q ⟶ P`, then `extension P Q g` and `extension P Q g'` are isomorphic in the
-homotopy category, through the morphisms induced by `k` and `-k`. -/
+/-- *Extensions along homotopic morphisms are isomorphic*: if $`g - g' = d(k)` for a degree-zero
+morphism $`k : Q \longrightarrow P`, then {lean}`extension P Q g` and {lean}`extension P Q g'` are
+isomorphic in the homotopy category, through the morphisms induced by {lean}`k` and $`-k`. -/
 noncomputable def extensionIsoOfHomotopy {k : DGHom R 0 Q P}
     (hk : dgDifferential R 0 k = g - g') :
     DGHomotopyCategory.of R (extension P Q g hg) ≅ DGHomotopyCategory.of R (extension P Q g' hg')
@@ -822,7 +854,8 @@ noncomputable def extensionIsoOfHomotopy {k : DGHom R 0 Q P}
     simp only [DGHomotopyCategory.homOf_comp, dgCompZero_def, h, DGHomotopyCategory.homOf_dgId]
 
 variable {hg hg'} in
-/-- The forward morphism of `extensionIsoOfHomotopy` is the class of `extensionHomOfHomotopy`. -/
+/-- The forward morphism of {name}`extensionIsoOfHomotopy` is the class of
+{name}`extensionHomOfHomotopy`. -/
 @[simp]
 theorem extensionIsoOfHomotopy_hom {k : DGHom R 0 Q P} (hk : dgDifferential R 0 k = g - g') :
     (extensionIsoOfHomotopy R (hg := hg) (hg' := hg') hk).hom =
@@ -831,8 +864,8 @@ theorem extensionIsoOfHomotopy_hom {k : DGHom R 0 Q P} (hk : dgDifferential R 0 
   (rfl)
 
 variable {hg hg'} in
-/-- The inverse morphism of `extensionIsoOfHomotopy` is the class of `extensionHomOfHomotopy`
-for `-k`. -/
+/-- The inverse morphism of {name}`extensionIsoOfHomotopy` is the class of
+{name}`extensionHomOfHomotopy` for $`-k`. -/
 @[simp]
 theorem extensionIsoOfHomotopy_inv {k : DGHom R 0 Q P} (hk : dgDifferential R 0 k = g - g') :
     (extensionIsoOfHomotopy R (hg := hg) (hg' := hg') hk).inv =
@@ -842,8 +875,8 @@ theorem extensionIsoOfHomotopy_inv {k : DGHom R 0 Q P} (hk : dgDifferential R 0 
   (rfl)
 
 variable {hg hg'} in
-/-- In the homotopy category, the inclusion of `P` followed by the isomorphism of extensions
-along homotopic morphisms is the inclusion of `P`. -/
+/-- In the homotopy category, the inclusion of {lean}`P` followed by the isomorphism of extensions
+along homotopic morphisms is the inclusion of {lean}`P`. -/
 theorem homOf_extensionInl_comp_extensionIsoOfHomotopy_hom {k : DGHom R 0 Q P}
     (hk : dgDifferential R 0 k = g - g') :
     DGHomotopyCategory.homOf R (extensionInl R hg)
@@ -856,7 +889,7 @@ theorem homOf_extensionInl_comp_extensionIsoOfHomotopy_hom {k : DGHom R 0 Q P}
 
 variable {hg hg'} in
 /-- In the homotopy category, the isomorphism of extensions along homotopic morphisms followed by
-the projection onto `Q` is the projection onto `Q`. -/
+the projection onto {lean}`Q` is the projection onto {lean}`Q`. -/
 theorem extensionIsoOfHomotopy_hom_comp_homOf_extensionSnd {k : DGHom R 0 Q P}
     (hk : dgDifferential R 0 k = g - g') :
     (extensionIsoOfHomotopy R hk).hom ≫
@@ -876,16 +909,17 @@ section map
 variable {P Q Q' : DGTwistedObject R (DGAdditiveClosure E)} {g : DGHom R 1 Q P}
   {g' : DGHom R 1 Q' P} (hg : dgDifferential R 1 g = 0) (hg' : dgDifferential R 1 g' = 0)
 
-/-- The degree-zero morphism `extension P Q g ⟶ extension P Q' g'` induced by a degree-zero
-morphism `φ : Q ⟶ Q'`: the identity on the summand `P` and `φ` on the second summand.  It is
-closed when `φ` is closed and `φ` followed by `g'` is `g`
-(`TauCeti.DGTwistedObject.dgDifferential_extensionMap`). -/
+/-- The degree-zero morphism
+$`\operatorname{extension}(P, Q, g) \longrightarrow \operatorname{extension}(P, Q', g')` induced by
+a degree-zero morphism $`\varphi : Q \longrightarrow Q'`: the identity on the summand {lean}`P` and
+{lean}`φ` on the second summand. It is closed when {lean}`φ` is closed and {lean}`φ` followed by
+{lean}`g'` is {lean}`g` ({forward}`TauCeti.DGTwistedObject.dgDifferential_extensionMap`). -/
 noncomputable def extensionMap (φ : DGHom R 0 Q Q') :
     DGHom R 0 (extension P Q g hg) (extension P Q' g' hg') :=
   dgComp R (extensionFst R hg) (extensionInl R hg') (add_zero 0) +
     dgComp R (extensionSnd R hg) (dgComp R φ (extensionInr R hg') (add_zero 0)) (add_zero 0)
 
-/-- The definition of `extensionMap`, as an equation. -/
+/-- The definition of {name}`extensionMap`, as an equation. -/
 theorem extensionMap_def (φ : DGHom R 0 Q Q') :
     extensionMap R hg hg' φ =
       dgComp R (extensionFst R hg) (extensionInl R hg') (add_zero 0) +
@@ -898,9 +932,9 @@ theorem extensionMap_dgId : extensionMap R hg hg (dgId R Q) = dgId R (extension 
   rw [extensionMap_def, dgId_dgComp,
     extension_total]
 
-/-- **The morphism of extensions induced by a closed morphism compatible with the gluing morphisms
-is closed**: if `φ : Q ⟶ Q'` is closed and `φ` followed by `g'` is `g`, then the differential of
-`TauCeti.DGTwistedObject.extensionMap` vanishes. -/
+/-- *The morphism of extensions induced by a closed morphism compatible with the gluing morphisms is
+closed*: if $`\varphi : Q \longrightarrow Q'` is closed and {lean}`φ` followed by {lean}`g'` is
+{lean}`g`, then the differential of {name}`TauCeti.DGTwistedObject.extensionMap` vanishes. -/
 theorem dgDifferential_extensionMap {φ : DGHom R 0 Q Q'} (hφ : dgDifferential R 0 φ = 0)
     (h : dgComp R φ g' (zero_add 1) = g) :
     dgDifferential R 0 (extensionMap R hg hg' φ) = 0 := by
@@ -912,16 +946,16 @@ theorem dgDifferential_extensionMap {φ : DGHom R 0 Q Q'} (hφ : dgDifferential 
     ← dgComp_assoc R φ g' (extensionInl R hg') (zero_add 1) (add_zero 1) (by omega), h]
   abel
 
-/-- The inclusion of `P` followed by the morphism of extensions induced by `φ` is the inclusion
-of `P`. -/
+/-- The inclusion of {lean}`P` followed by the morphism of extensions induced by {lean}`φ` is the
+inclusion of {lean}`P`. -/
 @[simp↓]
 theorem dgComp_extensionInl_extensionMap (φ : DGHom R 0 Q Q') :
     dgComp R (extensionInl R hg) (extensionMap R hg hg' φ) (add_zero 0) = extensionInl R hg' := by
   simp only [extensionMap_def, dgComp_add, dgComp_extensionInl_extensionFst_assoc,
     dgComp_extensionInl_extensionSnd_assoc, add_zero]
 
-/-- The inclusion of `Q` followed by the morphism of extensions induced by `φ` is `φ` followed by
-the inclusion of `Q'`. -/
+/-- The inclusion of {lean}`Q` followed by the morphism of extensions induced by {lean}`φ` is
+{lean}`φ` followed by the inclusion of {lean}`Q'`. -/
 @[simp↓]
 theorem dgComp_extensionInr_extensionMap (φ : DGHom R 0 Q Q') :
     dgComp R (extensionInr R hg) (extensionMap R hg hg' φ) (add_zero 0) =
@@ -929,8 +963,8 @@ theorem dgComp_extensionInr_extensionMap (φ : DGHom R 0 Q Q') :
   simp only [extensionMap_def, dgComp_add, dgComp_extensionInr_extensionFst_assoc,
     dgComp_extensionInr_extensionSnd_assoc, zero_add]
 
-/-- The morphism of extensions induced by `φ` followed by the projection onto `P` is the
-projection onto `P`. -/
+/-- The morphism of extensions induced by {lean}`φ` followed by the projection onto {lean}`P` is the
+projection onto {lean}`P`. -/
 @[simp↓]
 theorem dgComp_extensionMap_extensionFst (φ : DGHom R 0 Q Q') :
     dgComp R (extensionMap R hg hg' φ) (extensionFst R hg') (add_zero 0) = extensionFst R hg := by
@@ -939,8 +973,8 @@ theorem dgComp_extensionMap_extensionFst (φ : DGHom R 0 Q Q') :
     dgComp_extensionInl_extensionFst, dgComp_extensionInr_extensionFst, dgComp_zero, add_zero,
     dgComp_dgId]
 
-/-- The morphism of extensions induced by `φ` followed by the projection onto `Q'` is the
-projection onto `Q` followed by `φ`. -/
+/-- The morphism of extensions induced by {lean}`φ` followed by the projection onto {lean}`Q'` is
+the projection onto {lean}`Q` followed by {lean}`φ`. -/
 @[simp↓]
 theorem dgComp_extensionMap_extensionSnd (φ : DGHom R 0 Q Q') :
     dgComp R (extensionMap R hg hg' φ) (extensionSnd R hg') (add_zero 0) =
@@ -950,8 +984,8 @@ theorem dgComp_extensionMap_extensionSnd (φ : DGHom R 0 Q Q') :
     dgComp_extensionInl_extensionSnd, dgComp_extensionInr_extensionSnd, dgComp_zero, zero_add,
     dgComp_dgId]
 
-/-- The inclusion of `P`, followed by the morphism of extensions induced by `φ` and then `x`, is
-the inclusion of `P` followed by `x`. -/
+/-- The inclusion of {lean}`P`, followed by the morphism of extensions induced by {lean}`φ` and then
+{lean}`x`, is the inclusion of {lean}`P` followed by {lean}`x`. -/
 @[simp↓]
 theorem dgComp_extensionInl_extensionMap_assoc (φ : DGHom R 0 Q Q')
     {Z : DGTwistedObject R (DGAdditiveClosure E)} {n : ℤ}
@@ -962,8 +996,8 @@ theorem dgComp_extensionInl_extensionMap_assoc (φ : DGHom R 0 Q Q')
   rw [← dgComp_assoc R _ _ x (add_zero 0) (zero_add n) (by omega),
     dgComp_extensionInl_extensionMap]
 
-/-- The inclusion of `Q`, followed by the morphism of extensions induced by `φ` and then `x`, is
-`φ` followed by the inclusion of `Q'` and then `x`. -/
+/-- The inclusion of {lean}`Q`, followed by the morphism of extensions induced by {lean}`φ` and then
+{lean}`x`, is {lean}`φ` followed by the inclusion of {lean}`Q'` and then {lean}`x`. -/
 @[simp↓]
 theorem dgComp_extensionInr_extensionMap_assoc (φ : DGHom R 0 Q Q')
     {Z : DGTwistedObject R (DGAdditiveClosure E)} {n : ℤ}
@@ -974,8 +1008,8 @@ theorem dgComp_extensionInr_extensionMap_assoc (φ : DGHom R 0 Q Q')
   rw [← dgComp_assoc R _ _ x (add_zero 0) (zero_add n) (by omega),
     dgComp_extensionInr_extensionMap, dgComp_assoc R _ _ x (add_zero 0) (zero_add n) (by omega)]
 
-/-- The morphism of extensions induced by `φ`, followed by the projection onto `P` and then `x`,
-is the projection onto `P` followed by `x`. -/
+/-- The morphism of extensions induced by {lean}`φ`, followed by the projection onto {lean}`P` and
+then {lean}`x`, is the projection onto {lean}`P` followed by {lean}`x`. -/
 @[simp↓]
 theorem dgComp_extensionMap_extensionFst_assoc (φ : DGHom R 0 Q Q')
     {Z : DGTwistedObject R (DGAdditiveClosure E)} {n : ℤ} (x : DGHom R n P Z) :
@@ -985,8 +1019,8 @@ theorem dgComp_extensionMap_extensionFst_assoc (φ : DGHom R 0 Q Q')
   rw [← dgComp_assoc R _ _ x (add_zero 0) (zero_add n) (by omega),
     dgComp_extensionMap_extensionFst]
 
-/-- The morphism of extensions induced by `φ`, followed by the projection onto `Q'` and then `x`,
-is the projection onto `Q` followed by `φ` and then `x`. -/
+/-- The morphism of extensions induced by {lean}`φ`, followed by the projection onto {lean}`Q'` and
+then {lean}`x`, is the projection onto {lean}`Q` followed by {lean}`φ` and then {lean}`x`. -/
 @[simp↓]
 theorem dgComp_extensionMap_extensionSnd_assoc (φ : DGHom R 0 Q Q')
     {Z : DGTwistedObject R (DGAdditiveClosure E)} {n : ℤ} (x : DGHom R n Q' Z) :
@@ -996,8 +1030,9 @@ theorem dgComp_extensionMap_extensionSnd_assoc (φ : DGHom R 0 Q Q')
   rw [← dgComp_assoc R _ _ x (add_zero 0) (zero_add n) (by omega),
     dgComp_extensionMap_extensionSnd, dgComp_assoc R _ _ x (add_zero 0) (zero_add n) (by omega)]
 
-/-- **The morphisms of extensions compose**: the morphisms induced by `φ : Q ⟶ Q'` and
-`ψ : Q' ⟶ Q''` compose to the morphism induced by `φ` followed by `ψ`. -/
+/-- *The morphisms of extensions compose*: the morphisms induced by
+$`\varphi : Q \longrightarrow Q'` and $`\psi : Q' \longrightarrow Q''` compose to the morphism
+induced by {lean}`φ` followed by {lean}`ψ`. -/
 @[simp↓]
 theorem dgComp_extensionMap {Q'' : DGTwistedObject R (DGAdditiveClosure E)} {g'' : DGHom R 1 Q'' P}
     (hg'' : dgDifferential R 1 g'' = 0) (φ : DGHom R 0 Q Q') (ψ : DGHom R 0 Q' Q'') :
@@ -1010,10 +1045,11 @@ theorem dgComp_extensionMap {Q'' : DGTwistedObject R (DGAdditiveClosure E)} {g''
     add_zero, zero_add]
 
 variable {hg hg'} in
-/-- **Extensions along isomorphic second summands are isomorphic**: if `φ : Q ⟶ Q'` is a closed
-degree-zero morphism with two-sided inverse `ψ` and `φ` followed by `g'` is `g`, then
-`extension P Q g` and `extension P Q' g'` are isomorphic in the homotopy category, through the
-morphisms induced by `φ` and `ψ`. -/
+/-- *Extensions along isomorphic second summands are isomorphic*: if
+$`\varphi : Q \longrightarrow Q'` is a closed degree-zero morphism with two-sided inverse {lean}`ψ`
+and {lean}`φ` followed by {lean}`g'` is {lean}`g`, then {lean}`extension P Q g` and
+{lean}`extension P Q' g'` are isomorphic in the homotopy category, through the morphisms induced by
+{lean}`φ` and {lean}`ψ`. -/
 noncomputable def extensionIsoOfIso {φ : DGHom R 0 Q Q'} {ψ : DGHom R 0 Q' Q}
     (hφ : dgDifferential R 0 φ = 0) (hφψ : dgComp R φ ψ (add_zero 0) = dgId R Q)
     (hψφ : dgComp R ψ φ (add_zero 0) = dgId R Q') (h : dgComp R φ g' (zero_add 1) = g) :
@@ -1034,7 +1070,8 @@ noncomputable def extensionIsoOfIso {φ : DGHom R 0 Q Q'} {ψ : DGHom R 0 Q' Q}
       extensionMap_dgId, DGHomotopyCategory.homOf_dgId]
 
 variable {hg hg'} in
-/-- The forward morphism of `extensionIsoOfIso` is the class of `extensionMap` for `φ`. -/
+/-- The forward morphism of {name}`extensionIsoOfIso` is the class of {name}`extensionMap` for
+{lean}`φ`. -/
 @[simp]
 theorem extensionIsoOfIso_hom {φ : DGHom R 0 Q Q'} {ψ : DGHom R 0 Q' Q}
     (hφ : dgDifferential R 0 φ = 0) (hφψ : dgComp R φ ψ (add_zero 0) = dgId R Q)
@@ -1045,7 +1082,8 @@ theorem extensionIsoOfIso_hom {φ : DGHom R 0 Q Q'} {ψ : DGHom R 0 Q' Q}
   (rfl)
 
 variable {hg hg'} in
-/-- The inverse morphism of `extensionIsoOfIso` is the class of `extensionMap` for `ψ`. -/
+/-- The inverse morphism of {name}`extensionIsoOfIso` is the class of {name}`extensionMap` for
+{lean}`ψ`. -/
 @[simp]
 theorem extensionIsoOfIso_inv {φ : DGHom R 0 Q Q'} {ψ : DGHom R 0 Q' Q}
     (hφ : dgDifferential R 0 φ = 0) (hφψ : dgComp R φ ψ (add_zero 0) = dgId R Q)
@@ -1080,9 +1118,10 @@ section extension
 variable {P Q : DGTwistedObject R (DGAdditiveClosure E)} {g : DGHom R 1 Q P}
   (hg : dgDifferential R 1 g = 0)
 
-/-- The comparison `G (extension P Q g) ⟶ extension (G P) (G Q) (G g)` of the image of an
-extension under the DG functor induced by `G` with the extension of the images: the images of
-the projections followed by the inclusions of the target. -/
+/-- The comparison
+$`G(\operatorname{extension}(P, Q, g)) \longrightarrow \operatorname{extension}(G(P), G(Q), G(g))`
+of the image of an extension under the DG functor induced by {lean}`G` with the extension of the
+images: the images of the projections followed by the inclusions of the target. -/
 noncomputable def mapExtensionHom :
     DGHom R 0 (G.mapDGAdditiveClosure.mapDGTwistedObject.obj (extension P Q g hg))
       (extension (G.mapDGAdditiveClosure.mapDGTwistedObject.obj P)
@@ -1094,9 +1133,10 @@ noncomputable def mapExtensionHom :
     dgComp R (G.mapDGAdditiveClosure.mapDGTwistedObject.dgMap 0 (extensionSnd R hg))
       (extensionInr R _) (add_zero 0)
 
-/-- The comparison `extension (G P) (G Q) (G g) ⟶ G (extension P Q g)`, inverse to
-`CategoryTheory.EnrichedFunctor.mapExtensionHom`: the projections of the source followed by the
-images of the inclusions. -/
+/-- The comparison
+$`\operatorname{extension}(G(P), G(Q), G(g)) \longrightarrow G(\operatorname{extension}(P, Q, g))`,
+inverse to {name}`CategoryTheory.EnrichedFunctor.mapExtensionHom`: the projections of the source
+followed by the images of the inclusions. -/
 noncomputable def mapExtensionInv :
     DGHom R 0 (extension (G.mapDGAdditiveClosure.mapDGTwistedObject.obj P)
         (G.mapDGAdditiveClosure.mapDGTwistedObject.obj Q)
@@ -1143,7 +1183,8 @@ theorem dgDifferential_mapExtensionHom : dgDifferential R 0 (mapExtensionHom G h
     zero_add, Int.negOnePow_zero, one_smul]
   exact neg_add_eq_zero.2 (dgComp_assoc R _ _ _ (zero_add 1) (add_zero 1) rfl)
 
-/-- The image of the inclusion of `P` followed by the comparison is the inclusion of `G P`. -/
+/-- The image of the inclusion of {lean}`P` followed by the comparison is the inclusion of $`G(P)`.
+-/
 @[simp↓]
 theorem dgComp_dgMap_extensionInl_mapExtensionHom :
     dgComp R (G.mapDGAdditiveClosure.mapDGTwistedObject.dgMap 0 (extensionInl R hg))
@@ -1153,7 +1194,8 @@ theorem dgComp_dgMap_extensionInl_mapExtensionHom :
     dgMap_dgComp_dgMap_assoc_of_eq_zero _ (dgComp_extensionInl_extensionSnd R hg),
     add_zero]
 
-/-- The image of the inclusion of `Q` followed by the comparison is the inclusion of `G Q`. -/
+/-- The image of the inclusion of {lean}`Q` followed by the comparison is the inclusion of $`G(Q)`.
+-/
 @[simp↓]
 theorem dgComp_dgMap_extensionInr_mapExtensionHom :
     dgComp R (G.mapDGAdditiveClosure.mapDGTwistedObject.dgMap 0 (extensionInr R hg))
@@ -1163,8 +1205,8 @@ theorem dgComp_dgMap_extensionInr_mapExtensionHom :
     dgMap_dgComp_dgMap_assoc_of_eq_dgId _ (dgComp_extensionInr_extensionSnd R hg),
     zero_add]
 
-/-- The comparison followed by the projection onto `G Q` is the image of the projection onto
-`Q`. -/
+/-- The comparison followed by the projection onto $`G(Q)` is the image of the projection onto
+{lean}`Q`. -/
 @[simp↓]
 theorem dgComp_mapExtensionHom_extensionSnd :
     dgComp R (mapExtensionHom G hg) (extensionSnd R _) (add_zero 0) =
@@ -1174,8 +1216,8 @@ theorem dgComp_mapExtensionHom_extensionSnd :
     dgComp_extensionInl_extensionSnd, dgComp_extensionInr_extensionSnd, dgComp_zero, zero_add,
     dgComp_dgId]
 
-/-- The inclusion of `G P` followed by the inverse comparison is the image of the inclusion of
-`P`. -/
+/-- The inclusion of $`G(P)` followed by the inverse comparison is the image of the inclusion of
+{lean}`P`. -/
 @[simp↓]
 theorem dgComp_extensionInl_mapExtensionInv :
     dgComp R (extensionInl R _) (mapExtensionInv G hg) (add_zero 0) =
@@ -1183,8 +1225,8 @@ theorem dgComp_extensionInl_mapExtensionInv :
   simp only [mapExtensionInv_def, dgComp_add, dgComp_extensionInl_extensionFst_assoc,
     dgComp_extensionInl_extensionSnd_assoc, add_zero]
 
-/-- The inclusion of `G Q` followed by the inverse comparison is the image of the inclusion of
-`Q`. -/
+/-- The inclusion of $`G(Q)` followed by the inverse comparison is the image of the inclusion of
+{lean}`Q`. -/
 @[simp↓]
 theorem dgComp_extensionInr_mapExtensionInv :
     dgComp R (extensionInr R _) (mapExtensionInv G hg) (add_zero 0) =
@@ -1223,9 +1265,9 @@ theorem dgDifferential_mapExtensionInv : dgDifferential R 0 (mapExtensionInv G h
   dgDifferential_eq_zero_of_dgComp_eq_dgId R (dgDifferential_mapExtensionHom G hg) (add_zero 0)
     (dgComp_mapExtensionHom_mapExtensionInv G hg) (dgComp_mapExtensionInv_mapExtensionHom G hg)
 
-/-- **A DG functor preserves extensions**: the image of `extension P Q g` under the DG functor
-induced by `G` is isomorphic in the homotopy category to the extension of the images along the
-image of `g`. -/
+/-- *A DG functor preserves extensions*: the image of {lean}`extension P Q g` under the DG functor
+induced by {lean}`G` is isomorphic in the homotopy category to the extension of the images along the
+image of {lean}`g`. -/
 noncomputable def mapExtensionIso :
     DGHomotopyCategory.of R (G.mapDGAdditiveClosure.mapDGTwistedObject.obj (extension P Q g hg)) ≅
       DGHomotopyCategory.of R (extension (G.mapDGAdditiveClosure.mapDGTwistedObject.obj P)
@@ -1241,14 +1283,14 @@ noncomputable def mapExtensionIso :
   inv_hom_id := DGHomotopyCategory.homOf_comp_eq_id_of_dgComp_eq_dgId R _ _
     (dgComp_mapExtensionInv_mapExtensionHom G hg)
 
-/-- The forward morphism of `mapExtensionIso` is the class of `mapExtensionHom`. -/
+/-- The forward morphism of {name}`mapExtensionIso` is the class of {name}`mapExtensionHom`. -/
 @[simp]
 theorem mapExtensionIso_hom :
     (mapExtensionIso G hg).hom = DGHomotopyCategory.homOf R (mapExtensionHom G hg)
       ((mem_dgCycles R).mpr (dgDifferential_mapExtensionHom G hg)) :=
   (rfl)
 
-/-- The inverse morphism of `mapExtensionIso` is the class of `mapExtensionInv`. -/
+/-- The inverse morphism of {name}`mapExtensionIso` is the class of {name}`mapExtensionInv`. -/
 @[simp]
 theorem mapExtensionIso_inv :
     (mapExtensionIso G hg).inv = DGHomotopyCategory.homOf R (mapExtensionInv G hg)

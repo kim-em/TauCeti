@@ -10,19 +10,24 @@ public import Mathlib.Algebra.Homology.HomotopyCategory.SingleFunctors
 public import Mathlib.CategoryTheory.Abelian.Injective.Extend
 public import Mathlib.CategoryTheory.Abelian.RightDerived
 public import TauCeti.Algebra.Homology.Functor.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The canonical map to `R⁰F` through injective resolutions indexed by `ℤ`
+# The canonical map to $`R^0F` through injective resolutions indexed by $`\mathbb{Z}`
 
-Let `F : C ⥤ D` be an additive functor between abelian categories and `I` an injective resolution
-of an object `X` of `C`. Mathlib's `CategoryTheory.InjectiveResolution.cochainComplex` is the
-extension by zero of `I` to a complex indexed by `ℤ`, with the quasi-isomorphism
-`CategoryTheory.InjectiveResolution.ι'` from `X[0]`. The map `F(X) ⟶ H⁰(F(I))` induced on `H⁰` by
-`F` applied to `ι'`, read in the complex `F(I)` indexed by `ℕ`, is Mathlib's canonical map
-`F(X) ⟶ R⁰F(X)` computed from `I`
-(`CategoryTheory.Functor.singleObjHomologySelfIso_inv_homologyMap_extendHomologyIso_hom`). This is
-how the classical derived functor `R⁰F` is compared with complexes indexed by `ℤ`, for instance
-with unbounded right derived functors.
+Let $`F \colon C \to D` be an additive functor between abelian categories
+and $`I` an injective resolution of an object $`X` of $`C`. Mathlib's
+{name}`CategoryTheory.InjectiveResolution.cochainComplex` is the extension by zero of $`I` to a
+complex indexed by $`\mathbb{Z}`, with the quasi-isomorphism
+{name}`CategoryTheory.InjectiveResolution.ι'` from $`X[0]`. The map
+$`F(X) \longrightarrow H^0(F(I))` induced on $`H^0` by $`F` applied to $`\iota'`, read in the
+complex $`F(I)` indexed by $`\mathbb{N}`, is Mathlib's canonical map $`F(X) \longrightarrow R^0F(X)`
+computed from $`I`
+({forward}`CategoryTheory.Functor.singleObjHomologySelfIso_inv_homologyMap_extendHomologyIso_hom`).
+This is how the classical derived functor $`R^0F` is compared with complexes indexed by
+$`\mathbb{Z}`, for instance with unbounded right derived functors.
 -/
 
 public section
@@ -38,9 +43,10 @@ namespace CategoryTheory.Functor
 variable {C : Type u} [Category.{v} C] [Abelian C] {D : Type u'} [Category.{v'} D] [Abelian D]
   (F : C ⥤ D) [F.Additive]
 
-/-- On the injective resolution `I` of `X`, the map `F(X) ⟶ H⁰(F(X[0])) ⟶ H⁰(F(I))` induced by the
-quasi-isomorphism `X[0] ⟶ I`, read in the complex `F(I)` indexed by `ℕ`, is the canonical map
-`F(X) ⟶ R⁰F(X)` computed from `I`. -/
+/-- On the injective resolution {lean}`I` of {lean}`X`, the map
+$`F(X) \longrightarrow H^0(F(X[0])) \longrightarrow H^0(F(I))` induced by the quasi-isomorphism
+$`X[0] \longrightarrow I`, read in the complex $`F(I)` indexed by $`\mathbb{N}`, is the canonical
+map $`F(X) \longrightarrow R^0F(X)` computed from {lean}`I`. -/
 @[reassoc]
 lemma singleObjHomologySelfIso_inv_homologyMap_extendHomologyIso_hom {X : C}
     (I : InjectiveResolution X) :

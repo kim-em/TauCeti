@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Bicategory.Adj.Hom
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.Basic
 
+set_option doc.verso true
+
 /-!
 # Invertible units and counits of bicategorical adjunctions
 
@@ -17,7 +19,7 @@ These facts allow fully faithful left and right adjoints, and the corresponding 
 cover conditions in equipments, to be compared across choices of adjoint data.
 
 The comparison uses Mathlib's conjugacy correspondence for adjunctions and the unit and counit
-equations for conjugate pairs in `CategoryTheory.Bicategory.Adj.Hom₂`.
+equations for conjugate pairs in {name}`CategoryTheory.Bicategory.Adj.Hom₂`.
 -/
 
 public section

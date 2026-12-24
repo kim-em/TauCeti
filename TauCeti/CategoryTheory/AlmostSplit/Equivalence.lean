@@ -7,20 +7,23 @@ module
 
 public import Mathlib.CategoryTheory.Abelian.ShortExact
 public import TauCeti.CategoryTheory.AlmostSplit.Sequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost-split sequences and equivalences
 
-Equivalences preserve and reflect almost-split morphisms and almost-split sequences.
-For almost-split morphisms, reflection holds for any fully faithful functor, for instance the
-inclusion of a full subcategory (`CategoryTheory.Functor.isRightAlmostSplit_of_map`,
-`CategoryTheory.Functor.isLeftAlmostSplit_of_map`), and between abelian categories it reflects
-almost-split sequences (`CategoryTheory.Functor.isAlmostSplit_of_map`); almost-split sequences
-whose terms lie in its essential image descend along it
-(`CategoryTheory.Functor.exists_isAlmostSplit_of_obj_iso`). The essential
-surjectivity is needed for preservation: the factorization property must hold for every object of
-the target category. This allows almost-split sequences to be transported between module categories
-and equivalent categories of representations.
+Equivalences preserve and reflect almost-split morphisms and almost-split sequences. For
+almost-split morphisms, reflection holds for any fully faithful functor, for instance the inclusion
+of a full subcategory ({forward}`CategoryTheory.Functor.isRightAlmostSplit_of_map`,
+{forward}`CategoryTheory.Functor.isLeftAlmostSplit_of_map`), and between abelian categories it
+reflects almost-split sequences ({forward}`CategoryTheory.Functor.isAlmostSplit_of_map`);
+almost-split sequences whose terms lie in its essential image descend along it
+({forward}`CategoryTheory.Functor.exists_isAlmostSplit_of_obj_iso`). The essential surjectivity is
+needed for preservation: the factorization property must hold for every object of the target
+category. This allows almost-split sequences to be transported between module categories and
+equivalent categories of representations.
 -/
 
 public section
@@ -107,7 +110,7 @@ end CategoryTheory.ShortComplex
 
 namespace CategoryTheory.Functor
 
-/-- **A fully faithful functor between abelian categories reflects almost-split sequences**, for
+/-- *A fully faithful functor between abelian categories reflects almost-split sequences*, for
 instance the inclusion of finitely generated modules into all modules over a Noetherian ring:
 faithfulness reflects short exactness, and fullness reflects the two lifting properties. -/
 theorem isAlmostSplit_of_map {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
@@ -117,11 +120,11 @@ theorem isAlmostSplit_of_map {C D : Type*} [Category* C] [Category* D] [Abelian 
     F.isLeftAlmostSplit_of_map S.f h.isLeftAlmostSplit_f,
     F.isRightAlmostSplit_of_map S.g h.isRightAlmostSplit_g⟩
 
-/-- **Descending an almost-split sequence along a fully faithful functor.** Let `F` be a fully
-faithful functor between abelian categories, and `S` an almost-split sequence whose terms are
-isomorphic to `F.obj X₁`, `F.obj X₂` and `F.obj X₃`. Then there is an almost-split sequence
-`X₁ ⟶ X₂ ⟶ X₃`, the preimage of `S` under `F`: its arrows are sent by `F` to those of `S` up to
-the given isomorphisms. -/
+/-- *Descending an almost-split sequence along a fully faithful functor.* Let {lean}`F` be a fully
+faithful functor between abelian categories, and {lean}`S` an almost-split sequence whose terms are
+isomorphic to {lean}`F.obj X₁`, {lean}`F.obj X₂` and {lean}`F.obj X₃`. Then there is an almost-split
+sequence $`X_1 \longrightarrow X_2 \longrightarrow X_3`, the preimage of {lean}`S` under {lean}`F`:
+its arrows are sent by {lean}`F` to those of {lean}`S` up to the given isomorphisms. -/
 theorem exists_isAlmostSplit_of_obj_iso {C D : Type*} [Category* C] [Category* D] [Abelian C]
     [Abelian D] (F : C ⥤ D) [F.PreservesZeroMorphisms] [F.Full] [F.Faithful]
     {S : ShortComplex D} (hS : S.IsAlmostSplit) {X₁ X₂ X₃ : C} (e₁ : F.obj X₁ ≅ S.X₁)

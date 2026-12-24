@@ -10,10 +10,12 @@ import Mathlib.CategoryTheory.ObjectProperty.HasFiniteResolution.Projective
 import TauCeti.CategoryTheory.ObjectProperty.HasFiniteResolution.Length
 import TauCeti.CategoryTheory.Preadditive.Projective.Basic
 
+set_option doc.verso true
+
 /-!
 # Detecting finite projective dimension by Ext
 
-In an abelian category with enough projectives, suppose that `X` has finite
+In an abelian category with enough projectives, suppose that $`X` has finite
 projective dimension. To bound this dimension, it suffices to test Ext against
 projectives. The projectives form a retract-closed self-orthogonal class, so the
 resolution-length criterion applies to projective resolutions.
@@ -29,9 +31,9 @@ universe w v u
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C] {X : C}
 
-/-- In an abelian category with enough projectives, let `X` have finite
-projective dimension. This dimension is at most `n` iff
-`Ext X P i` vanishes for every projective `P` and every `i > n`. -/
+/-- In an abelian category with enough projectives, let {lean}`X` have finite
+projective dimension. This dimension is at most {lean}`n` iff
+$`\operatorname{Ext}(X, P, i)` vanishes for every projective $`P` and every $`i > n`. -/
 theorem hasProjectiveDimensionLE_iff_ext_eq_zero_of_projective [EnoughProjectives C]
     (hd : projectiveDimension X < ⊤) (n : ℕ) :
     HasProjectiveDimensionLE X n ↔

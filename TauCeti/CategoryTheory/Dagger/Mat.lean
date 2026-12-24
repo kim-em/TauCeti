@@ -7,28 +7,35 @@ module
 
 public import TauCeti.CategoryTheory.Dagger.Functor
 public import TauCeti.CategoryTheory.Linear.Mat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dagger on the matrix category
 
-A dagger on a preadditive category `C` extends to its additive envelope `Mat_ C`, whose objects
-are finite families of objects of `C` and whose morphisms are matrices of morphisms of `C`: the
-dagger of a matrix `f : M ⟶ N` is its conjugate transpose, with entries
-`(dagger f) j i = dagger (f i j)`. The dagger of a composite reverses the order of the factors
-because the dagger of `C` commutes with finite sums. Additivity and conjugate-linearity of the
-dagger of `C` pass to matrices entrywise, and the embedding `Mat_.embedding C` of `C` as
-one-by-one matrices preserves daggers.
+A dagger on a preadditive category $`C` extends to its additive envelope $`\operatorname{Mat}_C`,
+whose objects are finite families of objects of $`C` and whose morphisms are matrices of morphisms
+of $`C`: the dagger of a matrix $`f : M \longrightarrow N` is its conjugate transpose, with entries
+$`(\operatorname{dagger}(f))(j, i) = \operatorname{dagger}(f(i, j))`. The dagger of a composite
+reverses the order of the factors because the dagger of $`C` commutes with finite sums. Additivity
+and conjugate-linearity of the dagger of $`C` pass to matrices entrywise, and the embedding
+{name (full := CategoryTheory.Mat_.embedding)}`Mat_.embedding` $`C` of $`C` as one-by-one matrices
+preserves daggers.
 
 This is the dagger structure underlying the C*-category of finite matrices over a C*-category,
 whose endomorphism algebras are the finite linking algebras.
 
 ## Main declarations
 
-* `CategoryTheory.Mat_.instDaggerCategory`: the conjugate-transpose dagger on `Mat_ C`.
-* `CategoryTheory.Mat_.dagger_apply`: the entries of the dagger of a matrix.
-* `CategoryTheory.Mat_.dagger_single`: the dagger of a matrix unit.
-* The instances `DaggerPreadditive (Mat_ C)`, `DaggerLinear R (Mat_ C)` and
-  `(Mat_.embedding C).PreservesDagger`.
+* {forward}`CategoryTheory.Mat_.instDaggerCategory`: the conjugate-transpose dagger on
+  $`\operatorname{Mat}_C`.
+* {forward}`CategoryTheory.Mat_.dagger_apply`: the entries of the dagger of a matrix.
+* {forward}`CategoryTheory.Mat_.dagger_single`: the dagger of a matrix unit.
+* The instances {name (full := TauCeti.DaggerPreadditive)}`DaggerPreadditive` and
+  {name (full := TauCeti.DaggerLinear)}`DaggerLinear` $`R` on $`\operatorname{Mat}_C`, and
+  {name (full := CategoryTheory.Functor.PreservesDagger)}`PreservesDagger` for
+  {name (full := CategoryTheory.Mat_.embedding)}`Mat_.embedding` $`C`.
 -/
 
 public section
@@ -41,8 +48,8 @@ namespace CategoryTheory.Mat_
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [DaggerCategory C] [DaggerPreadditive C]
 
-/-- The conjugate-transpose dagger on the matrix category: the dagger of `f : M ⟶ N` has entries
-`(dagger f) j i = dagger (f i j)`. -/
+/-- The conjugate-transpose dagger on the matrix category: the dagger of $`f : M \longrightarrow N`
+has entries $`(\operatorname{dagger}(f))(j, i) = \operatorname{dagger}(f(i, j))`. -/
 instance instDaggerCategory : DaggerCategory (Mat_ C) where
   dagger f := fun j i => dagger (f i j)
   dagger_id M := by
@@ -70,20 +77,20 @@ instance instDaggerCategory : DaggerCategory (Mat_ C) where
   eq_single_iff.2 ⟨by simp, fun j' hj i' => by rw [dagger_apply, single_apply_of_col_ne _ hj,
     dagger_zero], fun j' i' hi => by rw [dagger_apply, single_apply_of_row_ne hi, dagger_zero]⟩
 
-/-- The dagger of `Mat_ C` is additive. -/
+/-- The dagger of {lean}`Mat_ C` is additive. -/
 instance : DaggerPreadditive (Mat_ C) where
   dagger_add f g := by
     ext
     simp
 
-/-- The dagger of `Mat_ C` conjugates scalars when the dagger of `C` does. -/
+/-- The dagger of {lean}`Mat_ C` conjugates scalars when the dagger of {lean}`C` does. -/
 instance {R : Type w} [Semiring R] [Star R] [Linear R C] [DaggerLinear R C] :
     DaggerLinear R (Mat_ C) where
   dagger_smul r f := by
     ext
     simp
 
-/-- The embedding of `C` into `Mat_ C` as one-by-one matrices preserves daggers. -/
+/-- The embedding of {lean}`C` into {lean}`Mat_ C` as one-by-one matrices preserves daggers. -/
 instance : (embedding C).PreservesDagger where
   map_dagger _ := (rfl)
 

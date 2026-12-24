@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.ConcreteCategory.Basic
 public import Mathlib.CategoryTheory.EqToHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic lemmas for concrete categories
@@ -15,14 +18,16 @@ Elementwise and pointwise properties of morphisms and functors in a concrete cat
 
 ## Main results
 
-* `CategoryTheory.Functor.map_comp_eq_of_apply_eq`: functorial composition out of a concrete
-  category can be checked pointwise on the underlying functions, even when the morphisms have
-  different presentations.
-* `CategoryTheory.Functor.map_apply_heq`: a functor into a concrete category applies
+* {forward}`CategoryTheory.Functor.map_comp_eq_of_apply_eq`: functorial composition out of a
+  concrete category can be checked pointwise on the underlying functions, even when the morphisms
+  have different presentations.
+* {forward}`CategoryTheory.Functor.map_apply_heq`: a functor into a concrete category applies
   heterogeneously equal morphisms to heterogeneously equal elements with heterogeneously equal
-  results, the elementwise form of `CategoryTheory.Functor.map_heq`.
-* `TauCeti.eqToHom_apply_heq`: applying the transport morphism `eqToHom h` along an equality
-  `h : X = Y` of objects in a concrete category preserves elements up to heterogeneous equality.
+  results, the elementwise form of
+  {name (scope := "TauCeti.CategoryTheory.EqToHom")}`CategoryTheory.Functor.map_heq`.
+* {forward}`TauCeti.eqToHom_apply_heq`: applying the transport morphism $`\operatorname{eqToHom}(h)`
+  along an equality $`h : X = Y` of objects in a concrete category preserves elements up to
+  heterogeneous equality.
 -/
 
 public section
@@ -44,9 +49,10 @@ lemma map_comp_eq_of_apply_eq {D : Type u} [Category.{v} D]
   rw [← F.map_comp]
   exact congrArg F.map (ConcreteCategory.ext_apply fun x ↦ (comp_apply f g x).trans (hfg x))
 
-/-- A functor into a concrete category applies morphisms which agree up to equalities of their
-end points to elements which agree up to the equality of the sources, and the results agree up to
-the equality of the targets. This is the elementwise form of `CategoryTheory.Functor.map_heq`. -/
+/-- A functor into a concrete category applies morphisms which agree up to equalities of their end
+points to elements which agree up to the equality of the sources, and the results agree up to the
+equality of the targets. This is the elementwise form of
+{name (scope := "TauCeti.CategoryTheory.EqToHom")}`CategoryTheory.Functor.map_heq`. -/
 theorem map_apply_heq {B : Type*} [Category* B] (F : B ⥤ C) {X Y X' Y' : B}
     {f : X ⟶ Y} {f' : X' ⟶ Y'} (hX : X = X') (hY : Y = Y') (hf : f ≍ f')
     {x : ToType (F.obj X)} {x' : ToType (F.obj X')} (hx : x ≍ x') :
@@ -60,7 +66,7 @@ end CategoryTheory.Functor
 
 namespace TauCeti
 
-/-- Applying the transport morphism `eqToHom h` along an equality `h : X = Y` of objects in a
+/-- Applying the transport morphism {lean}`eqToHom h` along an equality $`h : X = Y` of objects in a
 concrete category preserves elements up to heterogeneous equality. -/
 @[simp]
 theorem eqToHom_apply_heq {C : Type*} [Category* C] {FC : C → C → Type*} {CC : C → Type*}

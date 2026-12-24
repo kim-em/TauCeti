@@ -10,21 +10,24 @@ public import TauCeti.CategoryTheory.Preadditive.Radical.Quotient.Basic
 import Mathlib.LinearAlgebra.Isomorphisms
 import Mathlib.CategoryTheory.Preadditive.Basic
 
+set_option doc.verso true
+
 /-!
 # Almost-split sequences and irreducible morphism spaces
 
-For an almost-split sequence `0 → A → B → C → 0`, composition with `B → C` identifies
-`Hom(X, B) / rad(X, B)` with `Irr(X, C)`. Dually, composition with `A → B` identifies
-`Hom(B, X) / rad(B, X)` with `Irr(A, X)`. These identifications compute the dimensions of
-irreducible morphism spaces from the middle term of an almost-split sequence.
+For an almost-split sequence $`0 \to A \to B \to C \to 0`, composition with $`B \to C` identifies
+$`\operatorname{Hom}(X, B) / \operatorname{rad}(X, B)` with $`\operatorname{Irr}(X, C)`. Dually,
+composition with $`A \to B` identifies $`\operatorname{Hom}(B, X) / \operatorname{rad}(B, X)` with
+$`\operatorname{Irr}(A, X)`. These identifications compute the dimensions of irreducible morphism
+spaces from the middle term of an almost-split sequence.
 
 The endomorphism rings at the two ends are local as a consequence of almost-splitness.
-The tested object `X` need not be indecomposable. No finiteness or field assumption is needed
+The tested object $`X` need not be indecomposable. No finiteness or field assumption is needed
 for the linear equivalences.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), V.5 and VII.1.
 -/
 

@@ -11,65 +11,91 @@ public import Mathlib.CategoryTheory.Groupoid
 public import TauCeti.CategoryTheory.Bicategory.Functor.LocallyDiscrete
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Cat
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudo-limits of diagrams of pseudofunctors
 
-Let `C` be a category, `I` a small category and
-`D : LocallyDiscrete I ⥤ᵖ (LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat)` a diagram of pseudofunctors indexed by
-`I`: pseudofunctors `D i` with strong transformations `D(f) : D i ⟶ D j` for `f : i ⟶ j`, and
-invertible modifications comparing `D(𝟙 i)` with the identity and `D(f ≫ g)` with `D(f) ≫ D(g)`.
-Its pseudo-limit `TauCeti.Stack.limit D` is computed fiberwise: an object of its fiber over `T`
-(`limit.Fiber D T`) is a family of objects `x i` of the fibers of the `D i` over `T` with
-isomorphisms `D(f) (x i) ≅ x j`, compatible with the comparisons of `D`, and a morphism is a
-family of morphisms compatible with these isomorphisms. This is the pseudo-limit of the diagram
-of fiber categories over `T`; its pullback functors are those of the `D i`, componentwise.
+Let $`C` be a category, $`I` a small category and $`D`, a pseudofunctor from
+$`\operatorname{LocallyDiscrete}(I)` to the pseudofunctors from
+$`\operatorname{LocallyDiscrete}(C^{\mathrm{op}})` to $`\mathrm{Cat}`, a diagram of pseudofunctors
+indexed by $`I`: pseudofunctors $`D(i)` with strong transformations
+$`D(f) : D i \longrightarrow D j` for $`f : i \longrightarrow j`, and invertible modifications
+comparing $`D(\mathbb{1}_i)` with the identity and $`D(f \gg g)` with $`D(f) \gg D(g)`. Its
+pseudo-limit {forward}`TauCeti.Stack.limit` of $`D` is computed fiberwise: an object of its fiber
+over $`T` ({forward_lean (ns := TauCeti.Stack)}`limit.Fiber D T`) is a family of objects $`x(i)`
+of the fibers of the $`D(i)` over $`T` with isomorphisms $`D(f) (x i) \cong x j`, compatible with
+the comparisons of $`D`, and a morphism is a family of morphisms compatible with these isomorphisms.
+This is the pseudo-limit of the diagram of fiber categories over $`T`; its pullback functors are
+those of the $`D(i)`, componentwise.
 
-The pseudo-limit comes with projections `limit.π D i : limit D ⟶ D i` and invertible
-modifications `limit.πCompMap D f : π D i ≫ D(f) ≅ π D j` compatible with the comparisons of `D`
-(`limit.πCompMap_id`, `limit.πCompMap_comp`), that is, with the pseudo-cone `limit.cone D`. It has
-the 2-universal property of the pseudo-limit: every pseudo-cone `c : limit.Cone D K` factors
-through it (`limit.lift c`, with `limit.liftCompπ` and `limit.lift_whiskerLeft_πCompMap_hom`),
-every other such factorization is isomorphic to it (`limit.isoLift`), and modifications between
-strong transformations into it are given by compatible families of modifications between their
-projections (`limit.homMk`, `limit.isoMk`) and are determined by these (`limit.hom_ext`,
-`limit.whiskerRight_π_comp_whiskerLeft_πCompMap`). The fibers of the pseudo-limit of a diagram
-with groupoid fibers are groupoids (`limit.instIsGroupoidObj`).
+The pseudo-limit comes with projections {forward (full := TauCeti.Stack.limit.π)}`limit.π`,
+$`\pi(D, i) : \operatorname{limit}(D) \longrightarrow D(i)` and invertible modifications
+$`\operatorname{\pi CompMap}(D, f) : \pi(D, i) \gg D(f) \cong \pi(D, j)` compatible with the
+comparisons of $`D` ({forward (full := TauCeti.Stack.limit.πCompMap_id)}`limit.πCompMap_id`,
+{forward (full := TauCeti.Stack.limit.πCompMap_comp)}`limit.πCompMap_comp`), that is, with the
+pseudo-cone {forward (full := TauCeti.Stack.limit.cone)}`limit.cone` of $`D`. It has the 2-universal
+property of the pseudo-limit: every pseudo-cone $`c`, an object of
+{forward (full := TauCeti.Stack.limit.Cone)}`limit.Cone` over $`D` with apex $`K` factors through it
+({forward (full := TauCeti.Stack.limit.lift)}`limit.lift` applied to $`c`, with
+{forward (full := TauCeti.Stack.limit.liftCompπ)}`limit.liftCompπ` and
+{forward (full := TauCeti.Stack.limit.lift_whiskerLeft_πCompMap_hom)}`limit.lift_whiskerLeft_πCompMap_hom`),
+every other such factorization is isomorphic to it
+({forward (full := TauCeti.Stack.limit.isoLift)}`limit.isoLift`), and modifications between strong
+transformations into it are given by compatible families of modifications between their projections
+({forward (full := TauCeti.Stack.limit.homMk)}`limit.homMk`,
+{forward (full := TauCeti.Stack.limit.isoMk)}`limit.isoMk`) and are determined by these
+({forward (full := TauCeti.Stack.limit.hom_ext)}`limit.hom_ext`,
+{forward (full := TauCeti.Stack.limit.whiskerRight_π_comp_whiskerLeft_πCompMap)}`limit.whiskerRight_π_comp_whiskerLeft_πCompMap`).
+The fibers of the pseudo-limit of a diagram with groupoid fibers are groupoids
+({forward (full := TauCeti.Stack.limit.instIsGroupoidObj)}`limit.instIsGroupoidObj`).
 
-Mathematically, the products `TauCeti.Stack.pi` and the 2-fiber products
-`TauCeti.Stack.twoFiberProduct` of pseudofunctors are, up to equivalence, the pseudo-limits over a
-discrete category and over a cospan; this file does not compare them. The construction uses no
-topology.
+Mathematically, the products
+{name (scope := "TauCeti.CategoryTheory.Bicategory.Functor.Pi")}`TauCeti.Stack.pi` and the 2-fiber
+products
+{name (scope := "TauCeti.CategoryTheory.Bicategory.Functor.TwoFiberProduct")}`TauCeti.Stack.twoFiberProduct`
+of pseudofunctors are, up to equivalence, the pseudo-limits over a discrete category and over a
+cospan; this file does not compare them. The construction uses no topology.
 
-The fibers of `limit D` contain, besides the objects and morphisms of the fibers of the `D i`,
-families indexed by `I` and by its morphisms, and their morphisms are families indexed by `I`. The
-construction is therefore stated for diagrams with values in `Cat.{max w v', max w v' z}` for
-`I : Type w`, so that `limit D` takes values in the same bicategory as the `D i`. This includes the
-big site of schemes, with `I` in the universe `u` of the schemes and values in `Cat.{u, u + 1}`
-(`limit.{u, u + 1, u}`), as well as finite diagrams with values in `Cat.{u, u + 1}`
-(`limit.{0, u + 1, u}`); the universes have to be given explicitly there, since the elaborator
-does not solve the constraints on `max`. For the same reason the fiber is not taken to be the
-category of strong transformations from the constant pseudofunctor at the point: its morphisms,
-modifications of `Cat`-valued strong transformations, would lie in the universe of the objects of
-the fibers.
+The fibers of {forward_lean (ns := TauCeti.Stack)}`limit D` contain, besides the objects and
+morphisms of the fibers of the $`D(i)`, families indexed by $`I` and by its morphisms, and their
+morphisms are families indexed by $`I`. The
+construction is therefore stated for diagrams with values in {name}`CategoryTheory.Cat` with
+universes $`\max(w, v')` and $`\max(w, v', z)` (max w v', max w v' z) for $`I : \mathrm{Type}_w`, so
+that {forward}`TauCeti.Stack.limit` of $`D` takes values in the same bicategory as the $`D(i)`. This
+includes the big site of schemes, with $`I` in the universe $`u` of the schemes and values in
+{name}`CategoryTheory.Cat` with universes $`u` and $`u + 1` ({forward}`TauCeti.Stack.limit` with
+universes $`u`, $`u + 1`, $`u`), as well as finite diagrams with values in
+{name}`CategoryTheory.Cat` with universes $`u` and $`u + 1` ({forward}`TauCeti.Stack.limit` with
+universes $`0`, $`u + 1`, $`u`); the universes have to be given explicitly there, since the
+elaborator does not solve the constraints on {name}`max`. For the same reason the fiber is not taken
+to be the category of strong transformations from the constant pseudofunctor at the point: its
+morphisms, modifications of {name}`CategoryTheory.Cat`-valued strong transformations, would lie in
+the universe of the objects of the fibers.
 
 ## Main declarations
 
-* `TauCeti.Stack.limit.Fiber`: the fibers of the pseudo-limit, with `Fiber.isoMk` and
-  `Fiber.isIso_of_isIso_hom`.
-* `TauCeti.Stack.limit`: the pseudo-limit of a diagram of pseudofunctors.
-* `TauCeti.Stack.limit.π`, `TauCeti.Stack.limit.πCompMap`: the projections and their `2`-cells.
-* `TauCeti.Stack.limit.Cone`, `TauCeti.Stack.limit.cone`: pseudo-cones, with their
-  precomposition `Cone.extend` by strong transformations, and the pseudo-cone of the pseudo-limit.
-* `TauCeti.Stack.limit.lift`, `TauCeti.Stack.limit.liftCompπ`, `TauCeti.Stack.limit.isoLift`,
-  `TauCeti.Stack.limit.homMk`, `TauCeti.Stack.limit.isoMk`, `TauCeti.Stack.limit.hom_ext`: the
-  2-universal property.
+* {forward}`TauCeti.Stack.limit.Fiber`: the fibers of the pseudo-limit, with
+  {forward (full := TauCeti.Stack.limit.Fiber.isoMk)}`Fiber.isoMk` and
+  {forward (full := TauCeti.Stack.limit.Fiber.isIso_of_isIso_hom)}`Fiber.isIso_of_isIso_hom`.
+* {forward}`TauCeti.Stack.limit`: the pseudo-limit of a diagram of pseudofunctors.
+* {forward}`TauCeti.Stack.limit.π`, {forward}`TauCeti.Stack.limit.πCompMap`: the projections and
+  their $`2`-cells.
+* {forward}`TauCeti.Stack.limit.Cone`, {forward}`TauCeti.Stack.limit.cone`: pseudo-cones, with their
+  precomposition {forward (full := TauCeti.Stack.limit.Cone.extend)}`Cone.extend` by strong
+  transformations, and the pseudo-cone of the pseudo-limit.
+* {forward}`TauCeti.Stack.limit.lift`, {forward}`TauCeti.Stack.limit.liftCompπ`,
+  {forward}`TauCeti.Stack.limit.isoLift`, {forward}`TauCeti.Stack.limit.homMk`,
+  {forward}`TauCeti.Stack.limit.isoMk`, {forward}`TauCeti.Stack.limit.hom_ext`: the 2-universal
+  property.
 
 ## References
 
-* G. M. Kelly, *Elementary observations on 2-categorical limits*, Bull. Austral. Math. Soc. 39
+* G. M. Kelly, _Elementary observations on 2-categorical limits_, Bull. Austral. Math. Soc. 39
   (1989), 301–317, for pseudo-limits.
-* Niles Johnson and Donald Yau, *2-Dimensional Categories*, Oxford University Press (2021),
+* Niles Johnson and Donald Yau, _2-Dimensional Categories_, Oxford University Press (2021),
   Chapter 4, for strong transformations and modifications.
 -/
 
@@ -91,17 +117,17 @@ variable {C : Type u} [Category.{v} C] {I : Type w} [SmallCategory I]
 
 namespace limit
 
-/-- The transition functor `D(f)` over `T` of the diagram, for `f : i ⟶ j`. -/
+/-- The transition functor $`D(f)` over {lean}`T` of the diagram, for $`f : i \longrightarrow j`. -/
 abbrev transition {i j : I} (f : i ⟶ j) (T : Cᵒᵖ) :
     (D.obj (.mk i)).obj (.mk T) ⥤ (D.obj (.mk j)).obj (.mk T) :=
   ((D.map f.toLoc).app (.mk T)).toFunctor
 
-/-- The unit comparison `D(𝟙 i) X ≅ X` of the diagram over `T`. -/
+/-- The unit comparison $`D(𝟙 i) X \cong X` of the diagram over {lean}`T`. -/
 def transitionIdIso (i : I) (T : Cᵒᵖ) (X : (D.obj (.mk i)).obj (.mk T)) :
     (transition D (𝟙 i) T).obj X ≅ X :=
   (Cat.Hom.toNatIso (Pseudofunctor.StrongTrans.isoApp (D.mapId (.mk i)) (.mk T))).app X
 
-/-- The composition comparison `D(f ≫ g) X ≅ D(g) (D(f) X)` of the diagram over `T`. -/
+/-- The composition comparison $`D(f \gg g) X \cong D(g) (D(f) X)` of the diagram over {lean}`T`. -/
 def transitionCompIso {i j k : I} (f : i ⟶ j) (g : j ⟶ k) (T : Cᵒᵖ)
     (X : (D.obj (.mk i)).obj (.mk T)) :
     (transition D (f ≫ g) T).obj X ≅ (transition D g T).obj ((transition D f T).obj X) :=
@@ -144,7 +170,8 @@ lemma transitionCompIso_hom_naturality {i j k : I} (f : i ⟶ j) (g : j ⟶ k) (
   rw [transitionCompIso_hom, transitionCompIso_hom]
   exact ((D.mapComp f.toLoc g.toLoc).hom.as.app (.mk T)).toNatTrans.naturality φ
 
-/-- The unit comparisons of the diagram commute with the pullback along `a : T ⟶ T'`. -/
+/-- The unit comparisons of the diagram commute with the pullback along $`a : T \longrightarrow T'`.
+-/
 lemma transitionIdIso_naturality (i : I) {T T' : Cᵒᵖ} (a : T ⟶ T')
     (X : (D.obj (.mk i)).obj (.mk T)) :
     (transitionIdIso D i T' (((D.obj (.mk i)).map a.toLoc).toFunctor.obj X)).hom =
@@ -159,7 +186,8 @@ lemma transitionIdIso_naturality (i : I) {T T' : Cᵒᵖ} (a : T ⟶ T')
   -- component of `D.mapId`.
   exact (Category.comp_id _).symm.trans h
 
-/-- The composition comparisons of the diagram commute with the pullback along `a : T ⟶ T'`. -/
+/-- The composition comparisons of the diagram commute with the pullback along
+$`a : T \longrightarrow T'`. -/
 @[reassoc]
 lemma transitionCompIso_naturality {i j k : I} (f : i ⟶ j) (g : j ⟶ k) {T T' : Cᵒᵖ}
     (a : T ⟶ T') (X : (D.obj (.mk i)).obj (.mk T)) :
@@ -176,13 +204,15 @@ lemma transitionCompIso_naturality {i j k : I} (f : i ⟶ j) (g : j ⟶ k) {T T'
   rw [transitionCompIso_hom, transitionCompIso_hom]
   exact h.symm
 
-/-- An object of the fiber over `T` of the pseudo-limit of `D`: a family of objects `obj i` of the
-fibers over `T` of the `D i`, with isomorphisms `iso f : D(f) (obj i) ≅ obj j` for `f : i ⟶ j`,
-compatible with the unit and composition comparisons of `D`. -/
+/-- An object of the fiber over {lean}`T` of the pseudo-limit of {lean}`D`: a family of objects
+$`\operatorname{obj}(i)` of the fibers over {lean}`T` of the $`D(i)`, with isomorphisms
+{forward}`TauCeti.Stack.limit.Fiber.iso`,
+$`\operatorname{iso}(f) : D(f)(\operatorname{obj}(i)) \cong \operatorname{obj}(j)` for
+$`f : i \longrightarrow j`, compatible with the unit and composition comparisons of {lean}`D`. -/
 structure Fiber (T : Cᵒᵖ) : Type (max w v' z) where
-  /-- The component in the fiber of `D i` over `T`. -/
+  /-- The component in the fiber of $`D(i)` over {lean}`T`. -/
   obj (i : I) : (D.obj (.mk i)).obj (.mk T)
-  /-- The transition isomorphism along `f : i ⟶ j`. -/
+  /-- The transition isomorphism along $`f : i \longrightarrow j`. -/
   iso {i j : I} (f : i ⟶ j) : (transition D f T).obj (obj i) ≅ obj j
   iso_id (i : I) : (iso (𝟙 i)).hom = (transitionIdIso D i T (obj i)).hom
   iso_comp {i j k : I} (f : i ⟶ j) (g : j ⟶ k) :
@@ -195,11 +225,11 @@ namespace Fiber
 
 variable {T : Cᵒᵖ}
 
-/-- A morphism in the fiber over `T` of the pseudo-limit: a family of morphisms of the components,
-compatible with the transition isomorphisms. -/
+/-- A morphism in the fiber over {lean}`T` of the pseudo-limit: a family of morphisms of the
+components, compatible with the transition isomorphisms. -/
 @[ext]
 structure Hom (x y : Fiber D T) where
-  /-- The component in the fiber of `D i` over `T`. -/
+  /-- The component in the fiber of $`D(i)` over {lean}`T`. -/
   hom (i : I) : x.obj i ⟶ y.obj i
   comm {i j : I} (f : i ⟶ j) :
     (transition D f T).map (hom i) ≫ (y.iso f).hom = (x.iso f).hom ≫ hom j
@@ -226,8 +256,8 @@ lemma comp_hom {x y z : Fiber D T} (φ : x ⟶ y) (ψ : y ⟶ z) (i : I) :
     (φ ≫ ψ).hom i = φ.hom i ≫ ψ.hom i :=
   rfl
 
-/-- An isomorphism in the fiber over `T`, from isomorphisms of the components compatible with the
-transition isomorphisms. -/
+/-- An isomorphism in the fiber over {lean}`T`, from isomorphisms of the components compatible with
+the transition isomorphisms. -/
 def isoMk {x y : Fiber D T} (e : ∀ i, x.obj i ≅ y.obj i)
     (comm : ∀ ⦃i j : I⦄ (f : i ⟶ j),
       (transition D f T).map (e i).hom ≫ (y.iso f).hom = (x.iso f).hom ≫ (e j).hom) :
@@ -256,7 +286,7 @@ lemma isoMk_inv_hom (i : I) : (isoMk e comm).inv.hom i = (e i).inv :=
 
 end isoMk
 
-/-- A morphism of the fiber over `T` whose components are isomorphisms is an isomorphism. -/
+/-- A morphism of the fiber over {lean}`T` whose components are isomorphisms is an isomorphism. -/
 lemma isIso_of_isIso_hom {x y : Fiber D T} (φ : x ⟶ y) [∀ i, IsIso (φ.hom i)] : IsIso φ :=
   (isoMk (fun i ↦ asIso (φ.hom i)) fun _ _ f ↦ φ.comm f).isIso_hom
 
@@ -264,8 +294,8 @@ lemma isIso_of_isIso_hom {x y : Fiber D T} (φ : x ⟶ y) [∀ i, IsIso (φ.hom 
 instance [∀ i, IsGroupoid ((D.obj (.mk i)).obj (.mk T))] : IsGroupoid (Fiber D T) where
   all_isIso φ := isIso_of_isIso_hom φ
 
-/-- Two objects of the fiber over `T` are equal when their components are equal, compatibly with
-the transition isomorphisms. -/
+/-- Two objects of the fiber over {lean}`T` are equal when their components are equal, compatibly
+with the transition isomorphisms. -/
 @[ext (iff := false)]
 lemma ext {x y : Fiber D T} (h : ∀ i, x.obj i = y.obj i)
     (h' : ∀ ⦃i j : I⦄ (f : i ⟶ j),
@@ -283,9 +313,10 @@ lemma ext {x y : Fiber D T} (h : ∀ i, x.obj i = y.obj i)
 end Fiber
 
 variable (D) in
-/-- The pullback along `a : T ⟶ T'` in `Cᵒᵖ` of an object of the fiber over `T`: its components
-are the pullbacks along `a` of the components, and its transition isomorphisms are the pullbacks
-of the transition isomorphisms, conjugated by the naturality isomorphisms of the `D f`. -/
+/-- The pullback along $`a : T \longrightarrow T'` in $`C^{\mathrm{op}}` of an object of the fiber
+over {lean}`T`: its components are the pullbacks along {lean}`a` of the components, and its
+transition isomorphisms are the pullbacks of the transition isomorphisms, conjugated by the
+naturality isomorphisms of the $`D(f)`. -/
 -- Reducible so that the components and transition isomorphisms of a pullback are seen by `rw`
 -- and `simp` as those of the original object, pulled back.
 @[expose, reducible, simps]
@@ -304,7 +335,8 @@ def mapObj {T T' : Cᵒᵖ} (a : T ⟶ T') (x : Fiber D T) : Fiber D T' where
     rw [reassoc_of% h]
 
 variable (D) in
-/-- The pullback along `a : T ⟶ T'` of a morphism of the fiber over `T`, componentwise. -/
+/-- The pullback along $`a : T \longrightarrow T'` of a morphism of the fiber over {lean}`T`,
+componentwise. -/
 -- Reducible for the same reason as `mapObj`.
 @[expose, reducible]
 def mapHom {T T' : Cᵒᵖ} (a : T ⟶ T') {x y : Fiber D T} (φ : x ⟶ y) :
@@ -317,7 +349,8 @@ def mapHom {T T' : Cᵒᵖ} (a : T ⟶ T') {x y : Fiber D T} (φ : x ⟶ y) :
     rw [Category.assoc, reassoc_of% h, ← Functor.map_comp, ← Functor.map_comp, φ.comm f]
 
 variable (D) in
-/-- The pullback functor of the pseudo-limit along `a : T ⟶ T'` in `Cᵒᵖ`. -/
+/-- The pullback functor of the pseudo-limit along $`a : T \longrightarrow T'` in
+$`C^{\mathrm{op}}`. -/
 -- Reducible for the same reason as `mapObj`.
 @[expose, reducible]
 def map {T T' : Cᵒᵖ} (a : T ⟶ T') : Fiber D T ⥤ Fiber D T' where
@@ -327,7 +360,7 @@ def map {T T' : Cᵒᵖ} (a : T ⟶ T') : Fiber D T ⥤ Fiber D T' where
   map_comp φ ψ := by ext; simp
 
 variable (D) in
-/-- The unit isomorphism of the pseudo-limit, from the unit comparisons of the `D i`. -/
+/-- The unit isomorphism of the pseudo-limit, from the unit comparisons of the $`D(i)`. -/
 def mapIdIso (T : Cᵒᵖ) : map D (𝟙 T) ≅ 𝟭 (Fiber D T) :=
   NatIso.ofComponents
     (fun x ↦ Fiber.isoMk
@@ -345,8 +378,8 @@ def mapIdIso (T : Cᵒᵖ) : map D (𝟙 T) ≅ 𝟭 (Fiber D T) :=
       exact ((D.obj (.mk i)).mapId' (𝟙 T).toLoc).hom.toNatTrans.naturality (φ.hom i))
 
 variable (D) in
-/-- The composition isomorphism of the pseudo-limit at a factorization `a ≫ b = ab`, from the
-composition comparisons of the `D i`. -/
+/-- The composition isomorphism of the pseudo-limit at a factorization $`a \gg b = ab`, from the
+composition comparisons of the $`D(i)`. -/
 def mapCompIso {T T' T'' : Cᵒᵖ} (a : T ⟶ T') (b : T' ⟶ T'') (ab : T ⟶ T'') (h : a ≫ b = ab) :
     map D ab ≅ map D a ⋙ map D b :=
   NatIso.ofComponents
@@ -398,10 +431,10 @@ lemma mapCompIso_inv_app_hom {T T' T'' : Cᵒᵖ} (a : T ⟶ T') (b : T' ⟶ T''
 end limit
 
 open limit in
-/-- The **pseudo-limit** of a diagram `D : LocallyDiscrete I ⥤ᵖ (LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat)` of
-pseudofunctors, computed fiberwise: its fiber over `T` is the pseudo-limit of the fibers over `T`
-of the `D i` (`limit.Fiber D T`), and its pullback functors and comparisons are those of the
-`D i`, componentwise. -/
+/-- The *pseudo-limit* of a diagram {lean}`D : LocallyDiscrete I ⥤ᵖ (LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat)` of
+pseudofunctors, computed fiberwise: its fiber over $`T` is the pseudo-limit of the fibers over $`T`
+of the $`D(i)` ({forward}`TauCeti.Stack.limit.Fiber` of $`D` over $`T`), and its pullback functors
+and comparisons are those of the $`D(i)`, componentwise. -/
 -- Exposed so that the fibers of `limit D` are seen as the categories `Fiber D X.as` in the
 -- statements of the lemmas on their objects and morphisms.
 @[expose]
@@ -429,8 +462,10 @@ variable {D}
 
 /-! ### Components of the pseudo-limit
 
-The fibers `(limit D).obj X` are the categories `Fiber D X.as` only after unfolding `limit`, so the
-following lemmas are stated on them directly. -/
+The fibers $`\operatorname{limit}(D)(X)` are the categories
+{name (full := TauCeti.Stack.limit.Fiber)}`Fiber` of $`D` over $`X` (taken as an object of
+$`C^{\mathrm{op}}`) only after unfolding {forward}`limit`, so the following lemmas are stated on
+them directly. -/
 
 @[simp]
 lemma comp_hom' {X : LocallyDiscrete Cᵒᵖ} {x y z : (limit D).obj X} (φ : x ⟶ y) (ψ : y ⟶ z)
@@ -563,7 +598,7 @@ instance instIsGroupoidObj (X : LocallyDiscrete Cᵒᵖ) [∀ i, IsGroupoid ((D.
 /-! ### The projections -/
 
 variable (D) in
-/-- The evaluation functor `Fiber D T ⥤ (D i)(T)` at `i`. -/
+/-- The evaluation functor from {lean}`Fiber D T` to $`D(i)(T)` at {lean}`i`. -/
 -- Exposed, as is `π`, so that the components of `π D i` are seen in the statements of its lemmas
 -- as the components of the objects of the pseudo-limit.
 @[expose, simps]
@@ -572,7 +607,8 @@ def Fiber.eval (T : Cᵒᵖ) (i : I) : Fiber D T ⥤ (D.obj (.mk i)).obj (.mk T)
   map φ := φ.hom i
 
 variable (D) in
-/-- The projection `limit D ⟶ D i`, with components the evaluation functors at `i`. -/
+/-- The projection from {lean}`limit D` to $`D(i)`, with components the evaluation functors at
+{lean}`i`. -/
 @[expose]
 def π (i : I) : limit D ⟶ D.obj (.mk i) where
   app X := (Fiber.eval D X.as i).toCatHom
@@ -620,8 +656,9 @@ lemma π_naturality_inv_app (i : I) {X Y : LocallyDiscrete Cᵒᵖ} (f : X ⟶ Y
   rfl
 
 variable (D) in
-/-- The invertible modification `π i ≫ D(f) ≅ π j` of the pseudo-limit, for `f : i ⟶ j`, with
-components the transition isomorphisms of the objects of the pseudo-limit. -/
+/-- The invertible modification $`\pi i \gg D(f) \cong \pi j` of the pseudo-limit, for
+$`f : i \longrightarrow j`, with components the transition isomorphisms of the objects of the
+pseudo-limit. -/
 def πCompMap {i j : I} (f : i ⟶ j) : π D i ≫ D.map f.toLoc ≅ π D j :=
   Pseudofunctor.StrongTrans.isoMk
     (fun X ↦ Cat.Hom.isoMk (NatIso.ofComponents (fun x ↦ Fiber.iso (D := D) (T := X.as) x f)
@@ -647,7 +684,7 @@ lemma πCompMap_inv_as_app {i j : I} (f : i ⟶ j) (X : LocallyDiscrete Cᵒᵖ)
     ((πCompMap D f).inv.as.app X).toNatTrans.app x = (Fiber.iso x f).inv :=
   (rfl)
 
-/-- The `2`-cell of the pseudo-limit at an identity is the unit comparison of `D`. -/
+/-- The $`2`-cell of the pseudo-limit at an identity is the unit comparison of {lean}`D`. -/
 lemma πCompMap_id (i : I) :
     (πCompMap D (𝟙 i)).hom = π D i ◁ (D.mapId (.mk i)).hom ≫ (ρ_ (π D i)).hom := by
   ext X x
@@ -657,8 +694,8 @@ lemma πCompMap_id (i : I) :
     ((D.mapId (.mk i)).hom.as.app X).toNatTrans.app (Fiber.obj x i) ≫ 𝟙 _
   exact (Fiber.iso_id x i).trans ((transitionIdIso_hom D i X.as _).trans (Category.comp_id _).symm)
 
-/-- The `2`-cell of the pseudo-limit at a composite is the composite of the `2`-cells, up to the
-composition comparison of `D`. -/
+/-- The $`2`-cell of the pseudo-limit at a composite is the composite of the $`2`-cells, up to the
+composition comparison of {lean}`D`. -/
 lemma πCompMap_comp {i j k : I} (f : i ⟶ j) (g : j ⟶ k) :
     (πCompMap D (f ≫ g)).hom = π D i ◁ (D.mapComp f.toLoc g.toLoc).hom ≫ (α_ _ _ _).inv ≫
       (πCompMap D f).hom ▷ D.map g.toLoc ≫ (πCompMap D g).hom := by
@@ -674,23 +711,27 @@ lemma πCompMap_comp {i j k : I} (f : i ⟶ j) (g : j ⟶ k) :
 
 /-! ### The 2-universal property
 
-A pseudo-cone over `D` with apex `K` (`limit.Cone D K`) is a family of strong transformations
-`π i : K ⟶ D i` with invertible modifications `π i ≫ D(f) ≅ π j` compatible with the comparisons
-of `D`; the projections of the pseudo-limit form one (`limit.cone D`). Every pseudo-cone factors
-through the pseudo-limit (`lift`, with `liftCompπ` and `lift_whiskerLeft_πCompMap_hom`), and
-every other such factorization is isomorphic to `lift` (`isoLift`). A
-modification between two strong transformations into `limit D` is given by a family of
-modifications between their composites with the projections, compatible with the `2`-cells
-`πCompMap` (`homMk`, and `isoMk` for invertible ones), and is determined by these (`hom_ext`). -/
+A pseudo-cone over $`D` with apex $`K` ({forward (full := TauCeti.Stack.limit.Cone)}`limit.Cone` of
+$`D` and $`K`) is a family of strong transformations $`\pi i : K \longrightarrow D i` with
+invertible modifications $`\pi i \gg D(f) \cong \pi j` compatible with the comparisons of $`D`; the
+projections of the pseudo-limit form one ({forward (full := TauCeti.Stack.limit.cone)}`limit.cone`
+of $`D`). Every pseudo-cone factors through the pseudo-limit ({forward}`lift`, with
+{forward}`liftCompπ` and {forward}`lift_whiskerLeft_πCompMap_hom`), and every other such
+factorization is isomorphic to {forward}`lift` ({forward}`isoLift`). A modification between two
+strong transformations into {lean}`limit D` is given by a family of modifications between their
+composites with the projections, compatible with the $`2`-cells {forward}`πCompMap`
+({forward}`homMk`, and {forward}`isoMk` for invertible ones), and is determined by these
+({forward}`hom_ext`). -/
 
 variable (D) in
-/-- A pseudo-cone over the diagram `D` with apex `K`: strong transformations `π i : K ⟶ D i` with
-invertible modifications `iso f : π i ≫ D(f) ≅ π j` for `f : i ⟶ j`, compatible with the unit and
-composition comparisons of `D`. -/
+/-- A pseudo-cone over the diagram {lean}`D` with apex {lean}`K`: strong transformations
+$`\pi i : K \longrightarrow D i` with invertible modifications
+$`\operatorname{iso}(f) : \pi(i) \gg D(f) \cong \pi(j)` for $`f : i \longrightarrow j`, compatible
+with the unit and composition comparisons of {lean}`D`. -/
 structure Cone (K : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{max w v', max w v' z}) where
-  /-- The leg at `i`. -/
+  /-- The leg at {lean}`i`. -/
   π (i : I) : K ⟶ D.obj (.mk i)
-  /-- The `2`-cell along `f : i ⟶ j`. -/
+  /-- The $`2`-cell along $`f : i \longrightarrow j`. -/
   iso {i j : I} (f : i ⟶ j) : π i ≫ D.map f.toLoc ≅ π j
   iso_id (i : I) : (iso (𝟙 i)).hom = π i ◁ (D.mapId (.mk i)).hom ≫ (ρ_ (π i)).hom
   iso_comp {i j k : I} (f : i ⟶ j) (g : j ⟶ k) :
@@ -698,8 +739,8 @@ structure Cone (K : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{max w v', max w
       (iso f).hom ▷ D.map g.toLoc ≫ (iso g).hom
 
 variable (D) in
-/-- The pseudo-cone of the pseudo-limit, formed by its projections and the `2`-cells
-`πCompMap D f`. -/
+/-- The pseudo-cone of the pseudo-limit, formed by its projections and the $`2`-cells
+{name (full := TauCeti.Stack.limit.πCompMap)}`πCompMap` of $`D` at each $`f`. -/
 -- Exposed so that the `2`-cells of `cone D`, between its legs, are seen as those of `π D`.
 @[expose, simps]
 def cone : Cone D (limit D) where
@@ -713,7 +754,7 @@ namespace Cone
 variable {K K' : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{max w v', max w v' z}}
 
 /-- Two pseudo-cones with the same apex are equal when their legs are equal, compatibly with the
-`2`-cells. -/
+$`2`-cells. -/
 @[ext (iff := false)]
 lemma ext {c c' : Cone D K} (h : ∀ i, c.π i = c'.π i)
     (h' : ∀ ⦃i j : I⦄ (f : i ⟶ j),
@@ -728,8 +769,9 @@ lemma ext {c c' : Cone D K} (h : ∀ i, c.π i = c'.π i)
     exact Iso.ext (h' f)
   rfl
 
-/-- The pseudo-cone with apex `K'` obtained from a pseudo-cone `c` with apex `K` by precomposing
-its legs and its `2`-cells with a strong transformation `η : K' ⟶ K`. -/
+/-- The pseudo-cone with apex {lean}`K'` obtained from a pseudo-cone {lean}`c` with apex {lean}`K`
+by precomposing its legs and its $`2`-cells with a strong transformation
+$`\eta : K' \longrightarrow K`. -/
 -- Exposed so that the legs of `c.extend η` are seen as the composites `η ≫ c.π i` in the
 -- statements of the lemmas on its `2`-cells.
 @[expose, simps π]
@@ -761,9 +803,9 @@ section lift
 
 variable {K : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{max w v', max w v' z}} (c : Cone D K)
 
-/-- The image under the legs of a pseudo-cone of an object `k` of `K` over `X`: the object of the
-fiber of the pseudo-limit over `X` with components the images of `k` under the legs, and with
-transition isomorphisms the components of the `2`-cells of the cone. -/
+/-- The image under the legs of a pseudo-cone of an object {lean}`k` of {lean}`K` over {lean}`X`:
+the object of the fiber of the pseudo-limit over {lean}`X` with components the images of {lean}`k`
+under the legs, and with transition isomorphisms the components of the $`2`-cells of the cone. -/
 -- Exposed, as are `liftApp` and `lift`, so that the components of `lift c` are seen in the
 -- statements of its lemmas as the images under the legs of `c`.
 @[expose, simps]
@@ -786,7 +828,7 @@ def liftObj {X : LocallyDiscrete Cᵒᵖ} (k : K.obj X) : Fiber D X.as where
     -- As for `iso_id`, for the associator of `Cat`.
     exact h.trans (congrArg (_ ≫ ·) (Category.id_comp _))
 
-/-- The component over `X` of `lift c`. -/
+/-- The component over {lean}`X` of {lean}`lift c`. -/
 @[expose, simps]
 def liftApp (X : LocallyDiscrete Cᵒᵖ) : K.obj X ⥤ Fiber D X.as where
   obj := liftObj c
@@ -796,7 +838,8 @@ def liftApp (X : LocallyDiscrete Cᵒᵖ) : K.obj X ⥤ Fiber D X.as where
   map_id _ := Fiber.hom_ext fun _ ↦ Functor.map_id _ _
   map_comp _ _ := Fiber.hom_ext fun _ ↦ Functor.map_comp _ _ _
 
-/-- The naturality isomorphism of `lift c` at `g`, with components those of the legs of `c`. -/
+/-- The naturality isomorphism of {lean}`lift c` at {lean}`g`, with components those of the legs of
+{lean}`c`. -/
 def liftNaturality {X Y : LocallyDiscrete Cᵒᵖ} (g : X ⟶ Y) :
     (K.map g).toFunctor ⋙ liftApp c Y ≅ liftApp c X ⋙ map D g.as :=
   NatIso.ofComponents
@@ -818,8 +861,8 @@ lemma liftNaturality_inv_app_hom {X Y : LocallyDiscrete Cᵒᵖ} (g : X ⟶ Y) (
     ((liftNaturality c g).inv.app k).hom i = ((c.π i).naturality g).inv.toNatTrans.app k :=
   (rfl)
 
-/-- The strong transformation `K ⟶ limit D` induced by a pseudo-cone `c` over `D` with apex
-`K`. -/
+/-- The strong transformation {lean}`K ⟶ limit D` induced by a pseudo-cone {lean}`c` over {lean}`D`
+with apex {lean}`K`. -/
 @[expose]
 def lift : K ⟶ limit D where
   app X := (liftApp c X).toCatHom
@@ -864,23 +907,23 @@ lemma lift_app_toFunctor (X : LocallyDiscrete Cᵒᵖ) :
     ((lift c).app X).toFunctor = liftApp c X :=
   rfl
 
-/-- The naturality isomorphisms of `lift c` have the naturality isomorphisms of the legs of `c`
-as components. -/
+/-- The naturality isomorphisms of {lean}`lift c` have the naturality isomorphisms of the legs of
+{lean}`c` as components. -/
 @[simp]
 lemma lift_naturality_hom_app_hom {X Y : LocallyDiscrete Cᵒᵖ} (g : X ⟶ Y) (k : K.obj X) (i : I) :
     Fiber.Hom.hom (((lift c).naturality g).hom.toNatTrans.app k) i =
       ((c.π i).naturality g).hom.toNatTrans.app k :=
   (rfl)
 
-/-- The naturality isomorphisms of `lift c` have the naturality isomorphisms of the legs of `c`
-as components. -/
+/-- The naturality isomorphisms of {lean}`lift c` have the naturality isomorphisms of the legs of
+{lean}`c` as components. -/
 @[simp]
 lemma lift_naturality_inv_app_hom {X Y : LocallyDiscrete Cᵒᵖ} (g : X ⟶ Y) (k : K.obj X) (i : I) :
     Fiber.Hom.hom (((lift c).naturality g).inv.toNatTrans.app k) i =
       ((c.π i).naturality g).inv.toNatTrans.app k :=
   (rfl)
 
-/-- The `i`-th projection of `lift c` is the leg `c.π i`. -/
+/-- The {lean}`i`-th projection of {lean}`lift c` is the leg {lean}`c.π i`. -/
 def liftCompπ (i : I) : lift c ≫ π D i ≅ c.π i :=
   Pseudofunctor.StrongTrans.isoMk (fun X ↦ Iso.refl ((c.π i).app X)) (fun g ↦ by
     ext k
@@ -903,8 +946,8 @@ lemma liftCompπ_inv_as_app (i : I) (X : LocallyDiscrete Cᵒᵖ) :
     (liftCompπ c i).inv.as.app X = 𝟙 _ :=
   (rfl)
 
-/-- Under the isomorphisms `liftCompπ`, the `2`-cells of the pseudo-limit whiskered by `lift c`
-are the `2`-cells of the pseudo-cone `c`. -/
+/-- Under the isomorphisms {name}`liftCompπ`, the $`2`-cells of the pseudo-limit whiskered by
+{lean}`lift c` are the $`2`-cells of the pseudo-cone {lean}`c`. -/
 lemma lift_whiskerLeft_πCompMap_hom {i j : I} (f : i ⟶ j) :
     lift c ◁ (πCompMap D f).hom = (α_ _ _ _).inv ≫ (liftCompπ c i).hom ▷ D.map f.toLoc ≫
       (c.iso f).hom ≫ (liftCompπ c j).inv := by
@@ -923,8 +966,8 @@ section homMk
 
 variable {K : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{max w v', max w v' z}} {φ ψ : K ⟶ limit D}
 
-/-- The components of a modification `φ ≫ π D i ⟶ ψ ≫ π D i` are natural with respect to the
-naturality isomorphisms of `φ` and `ψ`, on `i`-th components. -/
+/-- The components of a modification {lean}`φ ≫ π D i ⟶ ψ ≫ π D i` are natural with respect to the
+naturality isomorphisms of {lean}`φ` and {lean}`ψ`, on {lean}`i`-th components. -/
 private lemma naturality_hom {i : I} (m : φ ≫ π D i ⟶ ψ ≫ π D i) {X Y : LocallyDiscrete Cᵒᵖ}
     (g : X ⟶ Y) (k : K.obj X) :
     (m.as.app Y).toNatTrans.app ((K.map g).toFunctor.obj k) ≫
@@ -943,8 +986,8 @@ private lemma naturality_hom {i : I} (m : φ ≫ π D i ⟶ ψ ≫ π D i) {X Y 
   exact ((congrArg (_ ≫ ·) (Category.comp_id _)).symm.trans h').trans
     (congrArg (· ≫ _) (Category.comp_id _))
 
-/-- The compatibility condition of `homMk` on objects: the components of a family of
-modifications compatible with the `2`-cells of the pseudo-limit commute with the transition
+/-- The compatibility condition of {forward}`homMk` on objects: the components of a family of
+modifications compatible with the $`2`-cells of the pseudo-limit commute with the transition
 isomorphisms. -/
 private lemma comm_hom (m : ∀ i, φ ≫ π D i ⟶ ψ ≫ π D i)
     (hm : ∀ ⦃i j : I⦄ (f : i ⟶ j), m i ▷ D.map f.toLoc ≫ (α_ _ _ _).hom ≫
@@ -962,8 +1005,10 @@ private lemma comm_hom (m : ∀ i, φ ≫ π D i ⟶ ψ ≫ π D i)
           ((m j).as.app X).toNatTrans.app k := h
   exact (congrArg (_ ≫ ·) (Category.id_comp _)).symm.trans (h'.trans (Category.id_comp _))
 
-/-- A modification `φ ⟶ ψ` between strong transformations into the pseudo-limit, from a family
-of modifications `m i : φ ≫ π D i ⟶ ψ ≫ π D i` compatible with the `2`-cells `πCompMap D f`. -/
+/-- A modification $`\varphi \longrightarrow \psi` between strong transformations into the
+pseudo-limit, from a family of modifications
+$`m i : \varphi \gg \pi D i \longrightarrow \psi \gg \pi D i` compatible with the $`2`-cells
+{name (full := TauCeti.Stack.limit.πCompMap)}`πCompMap` of $`D` at each $`f`. -/
 def homMk (m : ∀ i, φ ≫ π D i ⟶ ψ ≫ π D i)
     (hm : ∀ ⦃i j : I⦄ (f : i ⟶ j), m i ▷ D.map f.toLoc ≫ (α_ _ _ _).hom ≫
       ψ ◁ (πCompMap D f).hom = (α_ _ _ _).hom ≫ φ ◁ (πCompMap D f).hom ≫ m j) :
@@ -981,14 +1026,14 @@ variable (m : ∀ i, φ ≫ π D i ⟶ ψ ≫ π D i)
   (hm : ∀ ⦃i j : I⦄ (f : i ⟶ j), m i ▷ D.map f.toLoc ≫ (α_ _ _ _).hom ≫
     ψ ◁ (πCompMap D f).hom = (α_ _ _ _).hom ≫ φ ◁ (πCompMap D f).hom ≫ m j)
 
-/-- The components of `homMk m hm` are those of the `m i`. -/
+/-- The components of {lean}`homMk m hm` are those of the {lean}`m i`. -/
 @[simp]
 lemma homMk_as_app_app_hom (X : LocallyDiscrete Cᵒᵖ) (k : K.obj X) (i : I) :
     Fiber.Hom.hom (((homMk m hm).as.app X).toNatTrans.app k) i =
       ((m i).as.app X).toNatTrans.app k :=
   (rfl)
 
-/-- The `i`-th projection of `homMk m hm` is `m i`. -/
+/-- The {lean}`i`-th projection of {lean}`homMk m hm` is {lean}`m i`. -/
 @[simp]
 lemma homMk_whiskerRight_π (i : I) : homMk m hm ▷ π D i = m i := by
   ext X k
@@ -1005,7 +1050,7 @@ lemma hom_ext {n n' : φ ⟶ ψ} (h : ∀ i, n ▷ π D i = n' ▷ π D i) : n =
   exact h
 
 /-- The composites of a modification into the pseudo-limit with the projections are compatible
-with the `2`-cells `πCompMap D f`: this is the condition of `homMk`. -/
+with the $`2`-cells {lean}`πCompMap D f`: this is the condition of {name}`homMk`. -/
 lemma whiskerRight_π_comp_whiskerLeft_πCompMap (n : φ ⟶ ψ) {i j : I} (f : i ⟶ j) :
     (n ▷ π D i) ▷ D.map f.toLoc ≫ (α_ _ _ _).hom ≫ ψ ◁ (πCompMap D f).hom =
       (α_ _ _ _).hom ≫ φ ◁ (πCompMap D f).hom ≫ n ▷ π D j := by
@@ -1018,8 +1063,9 @@ lemma whiskerRight_π_comp_whiskerLeft_πCompMap (n : φ ⟶ ψ) {i j : I} (f : 
       Fiber.Hom.hom ((n.as.app X).toNatTrans.app k) j
   simpa using ((n.as.app X).toNatTrans.app k).comm f
 
-/-- An isomorphism `φ ≅ ψ` between strong transformations into the pseudo-limit, from a family
-of isomorphisms `e i : φ ≫ π D i ≅ ψ ≫ π D i` compatible with the `2`-cells `πCompMap D f`. -/
+/-- An isomorphism $`\varphi \cong \psi` between strong transformations into the pseudo-limit, from
+a family of isomorphisms $`e i : \varphi \gg \pi D i \cong \psi \gg \pi D i` compatible with the
+$`2`-cells {name (full := TauCeti.Stack.limit.πCompMap)}`πCompMap` of $`D` at each $`f`. -/
 def isoMk (e : ∀ i, φ ≫ π D i ≅ ψ ≫ π D i)
     (he : ∀ ⦃i j : I⦄ (f : i ⟶ j), (e i).hom ▷ D.map f.toLoc ≫ (α_ _ _ _).hom ≫
       ψ ◁ (πCompMap D f).hom = (α_ _ _ _).hom ≫ φ ◁ (πCompMap D f).hom ≫ (e j).hom) :
@@ -1041,12 +1087,12 @@ variable (e : ∀ i, φ ≫ π D i ≅ ψ ≫ π D i)
 lemma isoMk_hom : (isoMk e he).hom = homMk (fun i ↦ (e i).hom) he :=
   (rfl)
 
-/-- The `i`-th projection of `(isoMk e he).hom` is `(e i).hom`. -/
+/-- The {lean}`i`-th projection of {lean}`(isoMk e he).hom` is {lean}`(e i).hom`. -/
 @[simp]
 lemma isoMk_hom_whiskerRight_π (i : I) : (isoMk e he).hom ▷ π D i = (e i).hom :=
   homMk_whiskerRight_π _ he i
 
-/-- The `i`-th projection of `(isoMk e he).inv` is `(e i).inv`. -/
+/-- The {lean}`i`-th projection of {lean}`(isoMk e he).inv` is {lean}`(e i).inv`. -/
 @[simp]
 lemma isoMk_inv_whiskerRight_π (i : I) : (isoMk e he).inv ▷ π D i = (e i).inv := by
   ext X k
@@ -1064,23 +1110,23 @@ variable {K : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{max w v', max w v' z}
   (he : ∀ ⦃i j : I⦄ (f : i ⟶ j), (e i).hom ▷ D.map f.toLoc ≫ (c.iso f).hom =
     (α_ _ _ _).hom ≫ φ ◁ (πCompMap D f).hom ≫ (e j).hom)
 
-/-- A strong transformation `φ : K ⟶ limit D` whose composites with the projections are
-identified with the legs of a pseudo-cone `c`, compatibly with the `2`-cells, is isomorphic to
-`lift c`. By `hom_ext`, this isomorphism is the only one whose projections are the given
-isomorphisms followed by `liftCompπ` (`isoLift_hom_whiskerRight_π`). -/
+/-- A strong transformation {lean}`φ : K ⟶ limit D` whose composites with the projections are
+identified with the legs of a pseudo-cone {lean}`c`, compatibly with the $`2`-cells, is isomorphic
+to {lean}`lift c`. By {name}`hom_ext`, this isomorphism is the only one whose projections are the
+given isomorphisms followed by {name}`liftCompπ` ({forward}`isoLift_hom_whiskerRight_π`). -/
 def isoLift : φ ≅ lift c :=
   isoMk (fun i ↦ e i ≪≫ (liftCompπ c i).symm) fun i j f ↦ by
     simp [lift_whiskerLeft_πCompMap_hom, reassoc_of% (he f)]
 
-/-- The `i`-th projection of `(isoLift c e he).hom` is `(e i).hom` followed by the inverse of
-`liftCompπ c i`. -/
+/-- The {lean}`i`-th projection of {lean}`(isoLift c e he).hom` is {lean}`(e i).hom` followed by the
+inverse of {lean}`liftCompπ c i`. -/
 @[simp]
 lemma isoLift_hom_whiskerRight_π (i : I) :
     (isoLift c e he).hom ▷ π D i = (e i).hom ≫ (liftCompπ c i).inv :=
   isoMk_hom_whiskerRight_π _ _ i
 
-/-- The `i`-th projection of `(isoLift c e he).inv` is `liftCompπ c i` followed by the inverse of
-`e i`. -/
+/-- The {lean}`i`-th projection of {lean}`(isoLift c e he).inv` is {lean}`liftCompπ c i` followed by
+the inverse of {lean}`e i`. -/
 @[simp]
 lemma isoLift_inv_whiskerRight_π (i : I) :
     (isoLift c e he).inv ▷ π D i = (liftCompπ c i).hom ≫ (e i).inv :=

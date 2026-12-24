@@ -8,73 +8,87 @@ module
 public import TauCeti.CategoryTheory.DG.Twisted.Pretriangulated
 public import Mathlib.CategoryTheory.Triangulated.Triangulated
 public import Mathlib.CategoryTheory.Triangulated.Subcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy category of twisted objects is triangulated
 
-Let `C` be a differential graded category and let `H⁰` be the homotopy category of the twisted
-objects of the additive closure of the shift closure of `C`, with the pretriangulated structure of
-`TauCeti/CategoryTheory/DG/Twisted/Pretriangulated.lean`, whose distinguished triangles are the
-triangles isomorphic to cone triangles `P ⟶ Q ⟶ cone u ⟶ P⟦1⟧`.  This file proves the octahedral
-axiom, so that `H⁰` is a triangulated category.
+Let $`C` be a differential graded category and let $`H^0` be the homotopy category of the twisted
+objects of the additive closure of the shift closure of $`C`, with the pretriangulated structure of
+{module}`TauCeti.CategoryTheory.DG.Twisted.Pretriangulated`, whose distinguished triangles are the
+triangles isomorphic to cone triangles
+$`P \longrightarrow Q \longrightarrow \operatorname{cone}(u) \longrightarrow P[1]`. This file proves
+the octahedral axiom, so that $`H^0` is a triangulated category.
 
-Let `u : P ⟶ Q` and `v : Q ⟶ S` be closed degree-zero morphisms with composite `w = u ≫ v`.  The
-strictly commutative squares `(𝟙 P, v)` from `u` to `w` and `(u, 𝟙 S)` from `w` to `v` induce
-closed morphisms of cones `m₁ : cone u ⟶ cone w` and `m₃ : cone w ⟶ cone v`
-(`TauCeti.DGTwistedObject.coneHomOfHomotopy` with zero homotopy), and the triangle
+Let $`u : P \longrightarrow Q` and $`v : Q \longrightarrow S` be closed degree-zero morphisms with
+composite $`w = u \gg v`. The strictly commutative squares $`(\mathbb{1}_P, v)` from $`u` to $`w`
+and $`(u, \mathbb{1}_S)` from $`w` to $`v` induce closed morphisms of cones
+$`m_1 : \operatorname{cone}(u) \longrightarrow \operatorname{cone}(w)` and
+$`m_3 : \operatorname{cone}(w) \longrightarrow \operatorname{cone}(v)`
+({name}`TauCeti.DGTwistedObject.coneHomOfHomotopy` with zero homotopy), and the triangle
 
-`cone u ⟶ cone w ⟶ cone v ⟶ (cone u)⟦1⟧`
+$`\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w) \longrightarrow \operatorname{cone}(v) \longrightarrow \operatorname{cone}(u)[1]`
 
-whose last morphism is the projection of `cone v` onto `Q⟦1⟧` followed by the shift of the
-inclusion of `Q` into `cone u` (`TauCeti.DGTwistedObject.coneCompTriangle`) is distinguished.
-Indeed `cone v` is isomorphic in `H⁰` to the cone `K` of `m₁`, compatibly with the triangles:
+whose last morphism is the projection of $`\operatorname{cone}(v)` onto $`Q[1]` followed by the
+shift of the inclusion of $`Q` into $`\operatorname{cone}(u)`
+({forward}`TauCeti.DGTwistedObject.coneCompTriangle`) is distinguished. Indeed
+$`\operatorname{cone}(v)` is isomorphic in $`H^0` to the cone $`K` of $`m_1`, compatibly with the
+triangles:
 
-* the comparison `cone v ⟶ K` (`TauCeti.DGTwistedObject.coneCompHom`) includes `S` through
-  `cone w` and `Q⟦1⟧` through `(cone u)⟦1⟧`;
-* the comparison `K ⟶ cone v` (`TauCeti.DGTwistedObject.coneCompInv`) is `m₃` on `cone w` and
-  the projection onto `Q⟦1⟧` on `(cone u)⟦1⟧`;
+* the comparison $`\operatorname{cone}(v) \longrightarrow K`
+  ({forward}`TauCeti.DGTwistedObject.coneCompHom`) includes $`S` through $`\operatorname{cone}(w)`
+  and $`Q[1]` through $`\operatorname{cone}(u)[1]`;
+* the comparison $`K \longrightarrow \operatorname{cone}(v)`
+  ({forward}`TauCeti.DGTwistedObject.coneCompInv`) is $`m_3` on $`\operatorname{cone}(w)` and the
+  projection onto $`Q[1]` on $`\operatorname{cone}(u)[1]`;
 * the first composite is the identity, and the second is homotopic to the identity through the
-  degree `-1` endomorphism of `K` which sends the summand `P⟦1⟧` of `cone w` to the summand
-  `P⟦1⟧⟦1⟧` of `(cone u)⟦1⟧`.
+  degree $`-1` endomorphism of $`K` which sends the summand $`P[1]` of $`\operatorname{cone}(w)` to
+  the summand $`P[1][1]` of $`\operatorname{cone}(u)[1]`.
 
-The sign of this homotopy comes from the shift of the comparison morphism `P⟦1⟧ ⟶ P`, which is
-minus the comparison morphism `P⟦1⟧⟦1⟧ ⟶ P⟦1⟧`
-(`TauCeti.DGTwistedObject.dgMap_fromShift_self`).  Together with the four commutativity relations
-between `m₁`, `m₃` and the cone triangles, this gives the octahedra required by
-`CategoryTheory.IsTriangulated.mk'`.
+The sign of this homotopy comes from the shift of the comparison morphism $`P[1] \longrightarrow P`,
+which is minus the comparison morphism $`P[1][1] \longrightarrow P[1]`
+({name}`TauCeti.DGTwistedObject.dgMap_fromShift_self`). Together with the four commutativity
+relations between $`m_1`, $`m_3` and the cone triangles, this gives the octahedra required by
+{name}`CategoryTheory.IsTriangulated.mk'`.
 
-Every triangulated subcategory of `H⁰` closed under isomorphisms is closed under extensions of
-twisted objects (`TauCeti.DGTwistedObject.prop_extension`): the extension of `Q` by `P` along a
-closed degree-one morphism `g : Q ⟶ P` is isomorphic to the cone of the closed degree-zero
-morphism `Q⟦-1⟧ ⟶ P` underlying `g`.
+Every triangulated subcategory of $`H^0` closed under isomorphisms is closed under extensions of
+twisted objects ({forward}`TauCeti.DGTwistedObject.prop_extension`): the extension of $`Q` by $`P`
+along a closed degree-one morphism $`g : Q \longrightarrow P` is isomorphic to the cone of the
+closed degree-zero morphism $`Q[-1] \longrightarrow P` underlying $`g`.
 
 ## Main definitions
 
-* `TauCeti.DGTwistedObject.coneCompHom` and `TauCeti.DGTwistedObject.coneCompInv`: the closed
-  comparison morphisms between `cone v` and the cone of `m₁ : cone u ⟶ cone (u ≫ v)`.
-* `TauCeti.DGTwistedObject.coneCompIso`: the induced isomorphism in the homotopy category.
-* `TauCeti.DGTwistedObject.coneCompTriangle`: the triangle
-  `cone u ⟶ cone (u ≫ v) ⟶ cone v ⟶ (cone u)⟦1⟧`.
+* {forward}`TauCeti.DGTwistedObject.coneCompHom` and {forward}`TauCeti.DGTwistedObject.coneCompInv`:
+  the closed comparison morphisms between $`\operatorname{cone}(v)` and the cone of
+  $`m_1 : \operatorname{cone}(u) \longrightarrow \operatorname{cone}(u \gg v)`.
+* {forward}`TauCeti.DGTwistedObject.coneCompIso`: the induced isomorphism in the homotopy category.
+* {forward}`TauCeti.DGTwistedObject.coneCompTriangle`: the triangle
+  $`\operatorname{cone}(u) \longrightarrow \operatorname{cone}(u \gg v) \longrightarrow \operatorname{cone}(v) \longrightarrow \operatorname{cone}(u)[1]`.
 
 ## Main results
 
-* `TauCeti.DGTwistedObject.dgComp_coneCompHom_coneCompInv`: the comparison `cone v ⟶ K ⟶ cone v`
-  is the identity.
-* `TauCeti.DGTwistedObject.coneCompTriangle_mem_distinguishedTriangles`: the triangle
-  `cone u ⟶ cone (u ≫ v) ⟶ cone v ⟶ (cone u)⟦1⟧` is distinguished.
-* `TauCeti.DGTwistedObject.isTriangulated`: the homotopy category of twisted objects is
+* {forward}`TauCeti.DGTwistedObject.dgComp_coneCompHom_coneCompInv`: the comparison
+  $`\operatorname{cone}(v) \longrightarrow K \longrightarrow \operatorname{cone}(v)` is the
+  identity.
+* {forward}`TauCeti.DGTwistedObject.coneCompTriangle_mem_distinguishedTriangles`: the triangle
+  $`\operatorname{cone}(u) \longrightarrow \operatorname{cone}(u \gg v) \longrightarrow \operatorname{cone}(v) \longrightarrow \operatorname{cone}(u)[1]`
+  is distinguished.
+* {forward}`TauCeti.DGTwistedObject.isTriangulated`: the homotopy category of twisted objects is
   triangulated.
-* `TauCeti.DGTwistedObject.prop_extension`: a triangulated subcategory closed under isomorphisms
-  is closed under extensions of twisted objects.
+* {forward}`TauCeti.DGTwistedObject.prop_extension`: a triangulated subcategory closed under
+  isomorphisms is closed under extensions of twisted objects.
 
 ## References
 
-* A. I. Bondal and M. M. Kapranov, *Enhanced triangulated categories*, Section 1.
-* `Mathlib.Algebra.Homology.HomotopyCategory.Triangulated`, whose triangle
-  `CochainComplex.mappingConeCompTriangle`, homotopy equivalence
-  `CochainComplex.mappingConeCompHomotopyEquiv` and deduction of the octahedral axiom through
-  `CategoryTheory.IsTriangulated.mk'` for the homotopy category of cochain complexes are followed
-  here.
+* A. I. Bondal and M. M. Kapranov, _Enhanced triangulated categories_, Section 1.
+* {module -checked}`Mathlib.Algebra.Homology.HomotopyCategory.Triangulated`, whose triangle
+  {name (scope := "Mathlib.Algebra.Homology.HomotopyCategory.Triangulated")}`CochainComplex.mappingConeCompTriangle`,
+  homotopy equivalence
+  {name (scope := "Mathlib.Algebra.Homology.HomotopyCategory.Triangulated")}`CochainComplex.mappingConeCompHomotopyEquiv`
+  and deduction of the octahedral axiom through {name}`CategoryTheory.IsTriangulated.mk'` for the
+  homotopy category of cochain complexes are followed here.
 -/
 
 public section
@@ -91,7 +105,7 @@ open DGHomotopyCategory
 
 variable {R : Type v} [CommRing R] {C : Type u} [DGCategory R C]
 
-/-! ### The cone of `cone u ⟶ cone (u ≫ v)` -/
+/-! ### The cone of $`\operatorname{cone}(u) \longrightarrow \operatorname{cone}(u \gg v)` -/
 
 section coneComp
 
@@ -102,24 +116,26 @@ variable {P Q S : DGTwistedObject R (DGAdditiveClosure (DGShiftClosure C))}
 
 include hu hv hw huv
 
-/-- The morphism of cones `cone u ⟶ cone w` induced by the identity of `P` and by `v`, for
-`w = u ≫ v`, is closed. -/
+/-- The morphism of cones $`\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w)` induced
+by the identity of {lean}`P` and by {lean}`v`, for $`w = u \gg v`, is closed. -/
 theorem dgDifferential_coneHomOfHomotopy_dgId_zero :
     dgDifferential R 0 (coneHomOfHomotopy hu hw (dgId R P) v 0) = 0 :=
   dgDifferential_coneHomOfHomotopy_zero hu hw (dgDifferential_dgId R P) hv
     (by rw [huv, dgId_dgComp])
 
-/-- The morphism of cones `cone w ⟶ cone v` induced by `u` and the identity of `S`, for
-`w = u ≫ v`, is closed. -/
+/-- The morphism of cones $`\operatorname{cone}(w) \longrightarrow \operatorname{cone}(v)` induced
+by {lean}`u` and the identity of {lean}`S`, for $`w = u \gg v`, is closed. -/
 theorem dgDifferential_coneHomOfHomotopy_zero_dgId :
     dgDifferential R 0 (coneHomOfHomotopy hw hv u (dgId R S) 0) = 0 :=
   dgDifferential_coneHomOfHomotopy_zero hw hv hu (dgDifferential_dgId R S)
     (by rw [dgComp_dgId, huv])
 
 omit huv in
-/-- The composite `cone u ⟶ cone w ⟶ cone v` of the morphisms of cones induced by `(𝟙 P, v)` and
-`(u, 𝟙 S)` is the projection onto `Q` followed by `v` and the inclusion of `S`, plus the projection
-onto `P⟦1⟧` followed by the shift of `u` and the inclusion of `Q⟦1⟧`. -/
+/-- The composite
+$`\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w) \longrightarrow \operatorname{cone}(v)`
+of the morphisms of cones induced by $`(\mathbb{1}_P, v)` and $`(u, \mathbb{1}_S)` is the projection
+onto {lean}`Q` followed by {lean}`v` and the inclusion of {lean}`S`, plus the projection onto
+$`P[1]` followed by the shift of {lean}`u` and the inclusion of $`Q[1]`. -/
 private theorem dgComp_coneHomOfHomotopy_dgId_zero_coneHomOfHomotopy :
     dgComp R (coneHomOfHomotopy hu hw (dgId R P) v 0) (coneHomOfHomotopy hw hv u (dgId R S) 0)
         (add_zero 0) =
@@ -138,10 +154,12 @@ private theorem dgComp_coneHomOfHomotopy_dgId_zero_coneHomOfHomotopy :
       dgComp_extensionInr_coneHomOfHomotopy, dgComp_add, dgComp_extensionInr_extensionFst_assoc,
       dgComp_extensionInr_extensionSnd_assoc, zero_add]
 
-/-- The comparison morphism `cone v ⟶ cone (cone u ⟶ cone w)`, for `w = u ≫ v`: on the summand `S`
-the inclusion of `S` into `cone w` followed by the inclusion of `cone w`, and on the summand `Q⟦1⟧`
-the shift of the inclusion of `Q` into `cone u` followed by the inclusion of `(cone u)⟦1⟧`.  It is a
-homotopy equivalence with inverse `TauCeti.DGTwistedObject.coneCompInv`. -/
+/-- The comparison morphism
+$`\operatorname{cone}(v) \longrightarrow \operatorname{cone}(\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w))`,
+for $`w = u \gg v`: on the summand {lean}`S` the inclusion of {lean}`S` into {lean}`cone w` followed
+by the inclusion of {lean}`cone w`, and on the summand $`Q[1]` the shift of the inclusion of
+{lean}`Q` into {lean}`cone u` followed by the inclusion of $`\operatorname{cone}(u)[1]`. It is a
+homotopy equivalence with inverse {forward}`TauCeti.DGTwistedObject.coneCompInv`. -/
 noncomputable def coneCompHom :
     DGHom R 0 (cone v hv)
       (cone (coneHomOfHomotopy hu hw (dgId R P) v 0)
@@ -155,10 +173,11 @@ noncomputable def coneCompHom :
         (extensionInr R (dgDifferential_coneMorphism
           (dgDifferential_coneHomOfHomotopy_dgId_zero hu hv hw huv))) (add_zero 0)) (add_zero 0)
 
-/-- The comparison morphism `cone (cone u ⟶ cone w) ⟶ cone v`, for `w = u ≫ v`: on the summand
-`cone w` the morphism of cones induced by `u` and the identity of `S`, and on the summand
-`(cone u)⟦1⟧` the shift of the projection of `cone u` onto `Q` followed by the inclusion of
-`Q⟦1⟧`. -/
+/-- The comparison morphism
+$`\operatorname{cone}(\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w)) \longrightarrow \operatorname{cone}(v)`,
+for $`w = u \gg v`: on the summand {lean}`cone w` the morphism of cones induced by {lean}`u` and the
+identity of {lean}`S`, and on the summand $`\operatorname{cone}(u)[1]` the shift of the projection
+of {lean}`cone u` onto {lean}`Q` followed by the inclusion of $`Q[1]`. -/
 noncomputable def coneCompInv :
     DGHom R 0
       (cone (coneHomOfHomotopy hu hw (dgId R P) v 0)
@@ -196,7 +215,9 @@ theorem coneCompInv_def :
           (extensionInr R (dgDifferential_coneMorphism hv)) (add_zero 0)) (add_zero 0) :=
   (rfl)
 
-/-- The comparison morphism `cone v ⟶ cone (cone u ⟶ cone w)` is closed. -/
+/-- The comparison morphism
+$`\operatorname{cone}(v) \longrightarrow \operatorname{cone}(\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w))`
+is closed. -/
 theorem dgDifferential_coneCompHom : dgDifferential R 0 (coneCompHom hu hv hw huv) = 0 := by
   -- Both terms are `cone v ⟶ Q⟦1⟧ ⟶ Q ⟶ S ⟶ cone w ⟶ cone (cone u ⟶ cone w)`, with opposite
   -- signs.
@@ -211,7 +232,9 @@ theorem dgDifferential_coneCompHom : dgDifferential R 0 (coneCompHom hu hv hw hu
     dgComp_assoc R (fromShift (cone u hu) 1) _ _ (add_zero 1) (add_zero 0) (by omega),
     dgMap_dgComp_fromShift_assoc, dgComp_extensionInl_coneHomOfHomotopy_assoc, neg_add_cancel]
 
-/-- The comparison morphism `cone (cone u ⟶ cone w) ⟶ cone v` is closed. -/
+/-- The comparison morphism
+$`\operatorname{cone}(\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w)) \longrightarrow \operatorname{cone}(v)`
+is closed. -/
 theorem dgDifferential_coneCompInv : dgDifferential R 0 (coneCompInv hu hv hw huv) = 0 := by
   -- After the Leibniz rule, every term is the projection onto `(cone u)⟦1⟧` followed by a
   -- degree-one morphism `(cone u)⟦1⟧ ⟶ cone v`; these are brought to the form
@@ -244,8 +267,11 @@ theorem dgDifferential_coneCompInv : dgDifferential R 0 (coneCompInv hu hv hw hu
     neg_neg, dgComp_add]
   abel
 
-/-- The comparison morphism `cone v ⟶ cone (cone u ⟶ cone w)` followed by its inverse
-`cone (cone u ⟶ cone w) ⟶ cone v` is the identity. -/
+/-- The comparison morphism
+$`\operatorname{cone}(v) \longrightarrow \operatorname{cone}(\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w))`
+followed by its inverse
+$`\operatorname{cone}(\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w)) \longrightarrow \operatorname{cone}(v)`
+is the identity. -/
 @[simp↓]
 theorem dgComp_coneCompHom_coneCompInv :
     dgComp R (coneCompHom hu hv hw huv) (coneCompInv hu hv hw huv) (add_zero 0) =
@@ -259,9 +285,11 @@ theorem dgComp_coneCompHom_coneCompInv :
       (shiftFunctor R 1).dgMap_dgComp_dgMap_assoc_of_eq_dgId
         (dgComp_extensionInl_extensionFst R _), dgComp_zero, add_zero, zero_add]
 
-/-- The inclusion of `cone w` into `cone (cone u ⟶ cone w)` followed by the comparison morphism
-`cone (cone u ⟶ cone w) ⟶ cone v` is the morphism of cones induced by `u` and the identity of
-`S`. -/
+/-- The inclusion of {lean}`cone w` into
+$`\operatorname{cone}(\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w))` followed by
+the comparison morphism
+$`\operatorname{cone}(\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w)) \longrightarrow \operatorname{cone}(v)`
+is the morphism of cones induced by {lean}`u` and the identity of {lean}`S`. -/
 @[simp↓]
 theorem dgComp_extensionInl_coneCompInv :
     dgComp R (extensionInl R (dgDifferential_coneMorphism
@@ -271,9 +299,10 @@ theorem dgComp_extensionInl_coneCompInv :
   simp -proj only [coneCompInv, dgComp_add, dgComp_extensionInl_extensionFst_assoc,
     dgComp_extensionInl_extensionSnd_assoc, add_zero]
 
-/-- The comparison morphism `cone v ⟶ cone (cone u ⟶ cone w)` followed by the projection onto
-`(cone u)⟦1⟧` is the projection of `cone v` onto `Q⟦1⟧` followed by the shift of the inclusion of
-`Q` into `cone u`. -/
+/-- The comparison morphism
+$`\operatorname{cone}(v) \longrightarrow \operatorname{cone}(\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w))`
+followed by the projection onto $`\operatorname{cone}(u)[1]` is the projection of {lean}`cone v`
+onto $`Q[1]` followed by the shift of the inclusion of {lean}`Q` into {lean}`cone u`. -/
 @[simp↓]
 theorem dgComp_coneCompHom_extensionSnd :
     dgComp R (coneCompHom hu hv hw huv) (extensionSnd R (dgDifferential_coneMorphism
@@ -286,9 +315,12 @@ theorem dgComp_coneCompHom_extensionSnd :
     dgComp_extensionInl_extensionSnd, dgComp_extensionInr_extensionSnd, dgComp_zero, dgComp_dgId,
     zero_add]
 
-/-- The inclusion of `(cone u)⟦1⟧` into `cone (cone u ⟶ cone w)` followed by the comparison
-morphism `cone (cone u ⟶ cone w) ⟶ cone v` is the shift of the projection of `cone u` onto `Q`
-followed by the inclusion of `Q⟦1⟧` into `cone v`. -/
+/-- The inclusion of $`\operatorname{cone}(u)[1]` into
+$`\operatorname{cone}(\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w))` followed by
+the comparison morphism
+$`\operatorname{cone}(\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w)) \longrightarrow \operatorname{cone}(v)`
+is the shift of the projection of {lean}`cone u` onto {lean}`Q` followed by the inclusion of $`Q[1]`
+into {lean}`cone v`. -/
 @[simp↓]
 theorem dgComp_extensionInr_coneCompInv :
     dgComp R (extensionInr R (dgDifferential_coneMorphism
@@ -299,9 +331,9 @@ theorem dgComp_extensionInr_coneCompInv :
   simp -proj only [coneCompInv, dgComp_add, dgComp_extensionInr_extensionFst_assoc,
     dgComp_extensionInr_extensionSnd_assoc, zero_add]
 
-/-- The inclusion of `S` into `cone v` followed by the comparison morphism
-`cone v ⟶ cone (cone u ⟶ cone w)` is the inclusion of `S` into `cone w` followed by the inclusion
-of `cone w`. -/
+/-- The inclusion of {lean}`S` into {lean}`cone v` followed by the comparison morphism
+$`\operatorname{cone}(v) \longrightarrow \operatorname{cone}(\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w))`
+is the inclusion of {lean}`S` into {lean}`cone w` followed by the inclusion of {lean}`cone w`. -/
 @[simp↓]
 theorem dgComp_extensionInl_coneCompHom :
     dgComp R (extensionInl R (dgDifferential_coneMorphism hv)) (coneCompHom hu hv hw huv)
@@ -312,9 +344,10 @@ theorem dgComp_extensionInl_coneCompHom :
   simp -proj only [coneCompHom, dgComp_add, dgComp_extensionInl_extensionFst_assoc,
     dgComp_extensionInl_extensionSnd_assoc, add_zero]
 
-/-- The inclusion of `Q⟦1⟧` into `cone v` followed by the comparison morphism
-`cone v ⟶ cone (cone u ⟶ cone w)` is the shift of the inclusion of `Q` into `cone u` followed by
-the inclusion of `(cone u)⟦1⟧`. -/
+/-- The inclusion of $`Q[1]` into {lean}`cone v` followed by the comparison morphism
+$`\operatorname{cone}(v) \longrightarrow \operatorname{cone}(\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w))`
+is the shift of the inclusion of {lean}`Q` into {lean}`cone u` followed by the inclusion of
+$`\operatorname{cone}(u)[1]`. -/
 @[simp↓]
 theorem dgComp_extensionInr_coneCompHom :
     dgComp R (extensionInr R (dgDifferential_coneMorphism hv)) (coneCompHom hu hv hw huv)
@@ -325,8 +358,10 @@ theorem dgComp_extensionInr_coneCompHom :
   simp -proj only [coneCompHom, dgComp_add, dgComp_extensionInr_extensionFst_assoc,
     dgComp_extensionInr_extensionSnd_assoc, zero_add]
 
-/-- The comparison morphism `cone v ⟶ cone (cone u ⟶ cone w)` followed by the projection onto
-`cone w` is the projection of `cone v` onto `S` followed by the inclusion of `S` into `cone w`. -/
+/-- The comparison morphism
+$`\operatorname{cone}(v) \longrightarrow \operatorname{cone}(\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w))`
+followed by the projection onto {lean}`cone w` is the projection of {lean}`cone v` onto {lean}`S`
+followed by the inclusion of {lean}`S` into {lean}`cone w`. -/
 @[simp↓]
 theorem dgComp_coneCompHom_extensionFst :
     dgComp R (coneCompHom hu hv hw huv) (extensionFst R (dgDifferential_coneMorphism
@@ -338,10 +373,11 @@ theorem dgComp_coneCompHom_extensionFst :
     dgComp_extensionInl_extensionFst, dgComp_extensionInr_extensionFst, dgComp_zero, dgComp_dgId,
     add_zero]
 
-/-- The homotopy between the identity of `cone (cone u ⟶ cone w)` and the comparison morphism to
-`cone v` followed by its inverse: the projection onto `cone w`, then onto `P⟦1⟧`, the comparison
-morphism `P⟦1⟧ ⟶ P⟦1⟧⟦1⟧`, the shift of the inclusion of `P⟦1⟧` into `cone u`, and the inclusion of
-`(cone u)⟦1⟧`. -/
+/-- The homotopy between the identity of
+$`\operatorname{cone}(\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w))` and the
+comparison morphism to {lean}`cone v` followed by its inverse: the projection onto {lean}`cone w`,
+then onto $`P[1]`, the comparison morphism $`P[1] \longrightarrow P[1][1]`, the shift of the
+inclusion of $`P[1]` into {lean}`cone u`, and the inclusion of $`\operatorname{cone}(u)[1]`. -/
 private noncomputable def coneCompHomotopy :
     DGHom R (-1)
       (cone (coneHomOfHomotopy hu hw (dgId R P) v 0)
@@ -358,8 +394,9 @@ private noncomputable def coneCompHomotopy :
         (add_zero (-1))) (zero_add (-1))) (zero_add (-1))
 
 omit hv huv in
-/-- The first cancellation in the differential of `coneCompHomotopy`: the comparison morphisms
-`P⟦1⟧⟦1⟧ ⟶ P⟦1⟧ ⟶ P⟦1⟧⟦1⟧` cancel in the term coming from the projection onto `cone w`. -/
+/-- The first cancellation in the differential of {name}`coneCompHomotopy`: the comparison morphisms
+$`P[1][1] \longrightarrow P[1] \longrightarrow P[1][1]` cancel in the term coming from the
+projection onto {lean}`cone w`. -/
 private theorem dgComp_extensionSnd_comparison_cancel
     (hm₁ : dgDifferential R 0 (coneHomOfHomotopy hu hw (dgId R P) v 0) = 0) :
     dgComp R (dgComp R (extensionSnd R (dgDifferential_coneMorphism hm₁))
@@ -381,8 +418,10 @@ private theorem dgComp_extensionSnd_comparison_cancel
     dgComp_coneHomOfHomotopy_extensionSnd_assoc, EnrichedFunctor.dgMap_dgId, dgId_dgComp,
     ← dgMap_dgComp_fromShift_assoc, dgComp_fromShift_toShift_assoc]
 
-/-- The comparison morphism `cone (cone u ⟶ cone w) ⟶ cone v` followed by its inverse, through
-the summands `S` and `P⟦1⟧` of `cone w` and `Q⟦1⟧` of `(cone u)⟦1⟧`. -/
+/-- The comparison morphism
+$`\operatorname{cone}(\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w)) \longrightarrow \operatorname{cone}(v)`
+followed by its inverse, through the summands {lean}`S` and $`P[1]` of {lean}`cone w` and $`Q[1]` of
+$`\operatorname{cone}(u)[1]`. -/
 private theorem dgComp_coneCompInv_coneCompHom :
     dgComp R (coneCompInv hu hv hw huv) (coneCompHom hu hv hw huv) (add_zero 0) =
       dgComp R (extensionFst R (dgDifferential_coneMorphism
@@ -417,8 +456,10 @@ private theorem dgComp_coneCompInv_coneCompHom :
   abel
 
 omit hv huv in
-/-- The identity of `cone (cone u ⟶ cone w)`, through the summands `S` and `P⟦1⟧` of `cone w` and
-`Q⟦1⟧` and `P⟦1⟧⟦1⟧` of `(cone u)⟦1⟧`. -/
+/-- The identity of
+$`\operatorname{cone}(\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w))`, through the
+summands {lean}`S` and $`P[1]` of {lean}`cone w` and $`Q[1]` and $`P[1][1]` of
+$`\operatorname{cone}(u)[1]`. -/
 private theorem dgId_cone_coneHomOfHomotopy_dgId_zero
     (hm₁ : dgDifferential R 0 (coneHomOfHomotopy hu hw (dgId R P) v 0) = 0) :
     dgId R (cone (coneHomOfHomotopy hu hw (dgId R P) v 0) hm₁) =
@@ -455,8 +496,11 @@ private theorem dgId_cone_coneHomOfHomotopy_dgId_zero
       extension_total,
       EnrichedFunctor.dgMap_dgId, dgId_dgComp]
 
-/-- The comparison morphism `cone (cone u ⟶ cone w) ⟶ cone v` followed by its inverse
-`cone v ⟶ cone (cone u ⟶ cone w)` is homotopic to the identity. -/
+/-- The comparison morphism
+$`\operatorname{cone}(\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w)) \longrightarrow \operatorname{cone}(v)`
+followed by its inverse
+$`\operatorname{cone}(v) \longrightarrow \operatorname{cone}(\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w))`
+is homotopic to the identity. -/
 private theorem dgDifferential_coneCompHomotopy :
     dgDifferential R (-1) (coneCompHomotopy hu hv hw huv) =
       dgComp R (coneCompInv hu hv hw huv) (coneCompHom hu hv hw huv) (add_zero 0) -
@@ -504,9 +548,10 @@ private theorem dgDifferential_coneCompHomotopy :
     neg_add]
   abel
 
-/-- **The comparison isomorphism** `cone v ≅ cone (cone u ⟶ cone w)` in the homotopy category, for
-`w = u ≫ v`, through the comparison morphisms `TauCeti.DGTwistedObject.coneCompHom` and
-`TauCeti.DGTwistedObject.coneCompInv`. -/
+/-- *The comparison isomorphism*
+$`\operatorname{cone}(v) \cong \operatorname{cone}(\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w))`
+in the homotopy category, for $`w = u \gg v`, through the comparison morphisms
+{name}`TauCeti.DGTwistedObject.coneCompHom` and {name}`TauCeti.DGTwistedObject.coneCompInv`. -/
 noncomputable def coneCompIso :
     DGHomotopyCategory.of R (cone v hv) ≅
       DGHomotopyCategory.of R (cone (coneHomOfHomotopy hu hw (dgId R P) v 0)
@@ -533,10 +578,11 @@ theorem coneCompIso_inv :
       ((mem_dgCycles R).mpr (dgDifferential_coneCompInv hu hv hw huv)) :=
   (rfl)
 
-/-- The triangle `cone u ⟶ cone w ⟶ cone v ⟶ (cone u)⟦1⟧` of the octahedral axiom, for
-`w = u ≫ v`: the classes of the morphisms of cones induced by `(𝟙 P, v)` and by `(u, 𝟙 S)`, and of
-the projection of `cone v` onto `Q⟦1⟧` followed by the shift of the inclusion of `Q` into
-`cone u`. -/
+/-- The triangle
+$`\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w) \longrightarrow \operatorname{cone}(v) \longrightarrow \operatorname{cone}(u)[1]`
+of the octahedral axiom, for $`w = u \gg v`: the classes of the morphisms of cones induced by
+$`(\mathbb{1}_P, v)` and by $`(u, \mathbb{1}_S)`, and of the projection of {lean}`cone v` onto
+$`Q[1]` followed by the shift of the inclusion of {lean}`Q` into {lean}`cone u`. -/
 -- The body is exposed so that the triangle is definitionally the one required by the octahedral
 -- axiom in `TauCeti.DGTwistedObject.isTriangulated`.
 @[expose]
@@ -588,10 +634,13 @@ theorem coneCompTriangle_mor₃ :
           ((mem_dgCycles R).mpr (dgDifferential_extensionInl R _)))⟦(1 : ℤ)⟧' :=
   (rfl)
 
-/-- **The triangle of the octahedral axiom is distinguished**: the triangle
-`cone u ⟶ cone w ⟶ cone v ⟶ (cone u)⟦1⟧` is isomorphic to the cone triangle of
-`cone u ⟶ cone w`, by the identities and the comparison isomorphism
-`cone v ≅ cone (cone u ⟶ cone w)`. -/
+/-- *The triangle of the octahedral axiom is distinguished*: the triangle
+$`\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w) \longrightarrow \operatorname{cone}(v) \longrightarrow \operatorname{cone}(u)[1]`
+is isomorphic to the cone triangle of
+$`\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w)`, by the identities and the
+comparison isomorphism
+$`\operatorname{cone}(v) \cong \operatorname{cone}(\operatorname{cone}(u) \longrightarrow \operatorname{cone}(w))`.
+-/
 theorem coneCompTriangle_mem_distinguishedTriangles :
     coneCompTriangle hu hv hw huv ∈ distinguishedTriangles R C := by
   refine isomorphic_distinguished _ (coneTriangle_mem_distinguishedTriangles _
@@ -630,10 +679,10 @@ end coneComp
 
 /-! ### The octahedral axiom -/
 
-/-- **The homotopy category of twisted objects is triangulated.**  Every composable pair of
-morphisms of the homotopy category is represented by closed morphisms `u : P ⟶ Q` and
-`v : Q ⟶ S`, and the cone triangles of `u`, `v` and `u ≫ v` fit into the octahedron whose third
-triangle is `TauCeti.DGTwistedObject.coneCompTriangle`. -/
+/-- *The homotopy category of twisted objects is triangulated.* Every composable pair of morphisms
+of the homotopy category is represented by closed morphisms $`u : P \longrightarrow Q` and
+$`v : Q \longrightarrow S`, and the cone triangles of $`u`, $`v` and $`u \gg v` fit into the
+octahedron whose third triangle is {name}`TauCeti.DGTwistedObject.coneCompTriangle`. -/
 instance isTriangulated :
     IsTriangulated
       (DGHomotopyCategory R (DGTwistedObject R (DGAdditiveClosure (DGShiftClosure C)))) := by
@@ -685,10 +734,11 @@ variable {S : ObjectProperty
     (DGHomotopyCategory R (DGTwistedObject R (DGAdditiveClosure (DGShiftClosure C))))}
   [S.IsTriangulated] [S.IsClosedUnderIsomorphisms]
 
-/-- **A triangulated subcategory closed under isomorphisms is closed under extensions of twisted
-objects**: the extension of `Q` by `P` along a closed degree-one morphism `g : Q ⟶ P` is
-isomorphic to the cone of the closed degree-zero morphism `Q⟦-1⟧ ⟶ Q ⟶ P` underlying `g`, the
-third object of a distinguished triangle whose first two objects are `Q⟦-1⟧` and `P`. -/
+/-- *A triangulated subcategory closed under isomorphisms is closed under extensions of twisted
+objects*: the extension of {lean}`Q` by {lean}`P` along a closed degree-one morphism
+$`g : Q \longrightarrow P` is isomorphic to the cone of the closed degree-zero morphism
+$`Q[-1] \longrightarrow Q \longrightarrow P` underlying {lean}`g`, the third object of a
+distinguished triangle whose first two objects are $`Q[-1]` and {lean}`P`. -/
 theorem prop_extension {P Q : DGTwistedObject R (DGAdditiveClosure (DGShiftClosure C))}
     {g : DGHom R 1 Q P} (hg : dgDifferential R 1 g = 0) (hP : S (of R P)) (hQ : S (of R Q)) :
     S (of R (extension P Q g hg)) := by

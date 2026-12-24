@@ -8,31 +8,37 @@ module
 public import TauCeti.CategoryTheory.Action.Rigid
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Symmetric
 import TauCeti.CategoryTheory.Action.TensorPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Traces of actions in a symmetric rigid category
 
-Let `V` be a symmetric rigid monoidal category and `H` a group. Then `Action V H` is again
-symmetric and rigid, so both `V` and `Action V H` carry their canonical spherical structures,
-whose pivotal isomorphisms are the Drinfeld isomorphisms. Since the duals, the evaluations, the
-coevaluations and the braiding of `Action V H` are those of `V` on underlying objects, so are the
-pivotal isomorphisms (`Action.drinfeldIso_hom_hom`), the traces and the dimensions: the
-categorical trace of an equivariant endomorphism is the trace of the underlying endomorphism in
-`V`.
+Let $`V` be a symmetric rigid monoidal category and $`H` a group. Then {name}`Action` $`V` $`H` is
+again symmetric and rigid, so both $`V` and {name}`Action` $`V` $`H` carry their canonical spherical
+structures, whose pivotal isomorphisms are the Drinfeld isomorphisms. Since the duals, the
+evaluations, the coevaluations and the braiding of {name}`Action` $`V` $`H` are those of $`V` on
+underlying objects, so are the pivotal isomorphisms ({name}`Action.drinfeldIso_hom_hom`), the traces
+and the dimensions: the categorical trace of an equivariant endomorphism is the trace of the
+underlying endomorphism in $`V`.
 
-Furthermore, for any action `X : Action V H`, element `g : H`, and `n : ℕ`, the categorical trace
-in `V` of `((tensorPow X (n + 1)).ρ g).asHom` followed by the cyclic shift
-`(tensorPowShiftIso X n).hom.hom` equals `trace (X.ρ (g ^ (n + 1))).asHom`
-(`Action.trace_ρ_comp_tensorPowShiftIso_hom`). For `V = FGModuleCat k` this computes the higher
-Frobenius–Schur indicators of `FDRep k G`.
+Furthermore, for any action $`X` of type {name}`Action` $`V` $`H`, element $`g : H`, and
+$`n : \mathbb{N}`, the categorical trace in $`V` of $`\rho_{X^{\otimes (n+1)}}(g)` followed by the
+cyclic shift the underlying morphism of the forward map of {forward}`Action.tensorPowShiftIso` for
+$`X` and $`n` equals {tactic}`trace (X.ρ (g ^ (n + 1))).asHom`
+({forward}`Action.trace_ρ_comp_tensorPowShiftIso_hom`). For $`V = \operatorname{FGModuleCat}(k)`
+this computes the higher Frobenius–Schur indicators of $`\operatorname{FDRep}(k, G)`.
 
 ## Main results
 
-* `Action.rightTrace_hom`, `Action.leftTrace_hom`, `Action.trace_hom`: the traces of an
-  endomorphism of an action are those of the underlying endomorphism;
-* `Action.quantumDim_hom`: the quantum dimension of an action is that of its underlying object;
-* `Action.trace_ρ_comp_tensorPowShiftIso_hom`: the trace of `g` acting on `tensorPow X (n + 1)`
-  composed with the cyclic shift equals the trace of `g ^ (n + 1)` acting on `X`.
+* {forward}`Action.rightTrace_hom`, {forward}`Action.leftTrace_hom`, {forward}`Action.trace_hom`:
+  the traces of an endomorphism of an action are those of the underlying endomorphism;
+* {forward}`Action.quantumDim_hom`: the quantum dimension of an action is that of its underlying
+  object;
+* {forward}`Action.trace_ρ_comp_tensorPowShiftIso_hom`: the trace of $`g` acting on
+  $`\operatorname{tensorPow}(X, n + 1)` composed with the cyclic shift equals the trace of
+  $`g^{n + 1}` acting on $`X`.
 -/
 
 public section
@@ -66,9 +72,9 @@ theorem trace_hom {X : Action V H} (f : X ⟶ X) : (trace f).hom = trace f.hom :
 theorem quantumDim_hom (X : Action V H) : (quantumDim X).hom = quantumDim X.V := by
   rw [← trace_id, ← trace_id, trace_hom, id_hom]
 
-/-- The categorical trace in `V` of `g` acting on `tensorPow X (n + 1)` followed by the cyclic
-shift `(tensorPowShiftIso X n).hom.hom` equals the categorical trace of `g ^ (n + 1)` acting on
-`X.V`. -/
+/-- The categorical trace in {name}`V` of {lean}`g` acting on {lean}`tensorPow X (n + 1)` followed
+by the cyclic shift {lean}`(tensorPowShiftIso X n).hom.hom` equals the categorical trace of
+$`g^{n + 1}` acting on {lean}`X.V`. -/
 theorem trace_ρ_comp_tensorPowShiftIso_hom (X : Action V H) (g : H) (n : ℕ) :
     trace (((tensorPow X (n + 1)).ρ g).asHom ≫ (tensorPowShiftIso X n).hom.hom) =
       trace (X.ρ (g ^ (n + 1))).asHom := by

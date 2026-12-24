@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor
 public import Mathlib.CategoryTheory.InducedCategory
 
+set_option doc.verso true
+
 /-!
 # Bicategories locally induced by chosen composites
 
@@ -17,10 +19,12 @@ ambient identity and composite induce a bicategory on the generators: its 2-cell
 ambient 2-cells between their images. All coherence laws follow from those in the ambient
 bicategory, without further assumptions on the chosen comparisons.
 
-The construction is the bicategorical counterpart of the locally faithful transport used by
-Kim Morrison's `CategoryTheory.Monoidal.induced` in `Mathlib.CategoryTheory.Monoidal.Transport`.
-It differs from Mathlib's object-induced bicategory: the generating arrows can be a proper
-subset of the ambient arrows, and composition is preserved up to the specified comparisons.
+The construction is the bicategorical counterpart of the locally faithful transport used by Kim
+Morrison's
+{name (scope := "Mathlib.CategoryTheory.Monoidal.Transport")}`CategoryTheory.Monoidal.induced` in
+{module -checked}`Mathlib.CategoryTheory.Monoidal.Transport`. It differs from Mathlib's
+object-induced bicategory: the generating arrows can be a proper subset of the ambient arrows, and
+composition is preserved up to the specified comparisons.
 -/
 
 public section

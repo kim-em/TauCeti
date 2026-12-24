@@ -11,54 +11,80 @@ public import Mathlib.CategoryTheory.Pi.Basic
 public import TauCeti.CategoryTheory.Bicategory.Functor.LocallyDiscrete
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Cat
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of pseudofunctors
 
-Let `C` be a category and `F i`, for `i : I`, a family of pseudofunctors
-`LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat`. Their product `TauCeti.Stack.pi F` is the pseudofunctor whose fiber
-over `X` is the product category `∀ i, (F i).obj X`, whose pullback functors are the products
-`Functor.pi` of those of the `F i`, and whose comparisons are those of the `F i`, componentwise.
-It comes with the projections `pi.π F i : pi F ⟶ F i` and has the 2-universal property of the
-product: strong transformations into it are induced by families of strong transformations into
-the `F i` (`pi.lift`, with `pi.liftCompπ`), and modifications between them are given by families
-of modifications between their projections (`pi.homMk`, `pi.isoMk`) and are determined by these
-(`pi.hom_ext`). A family of strong transformations `f i : F i ⟶ G i` induces their product
-`TauCeti.Stack.piMap f : pi F ⟶ pi G`, whose components are equivalences when those of the `f i`
-are (`isEquivalence_piMap_app`), and a family of modifications `m i : f i ⟶ g i` induces their
-product `TauCeti.Stack.piMap₂ m : piMap f ⟶ piMap g`, whose projections are the `m i`
-(`piMap₂_whiskerRight_π`), compatibly with identities and composition (`piMap₂_id`, `piMap₂_comp`).
+Let $`C` be a category and $`F(i)`, for $`i : I`, a family of pseudofunctors from
+$`\operatorname{LocallyDiscrete}(C^{\mathrm{op}})` to $`\operatorname{Cat}`. Their product
+{forward}`TauCeti.Stack.pi` of $`F` is the pseudofunctor whose fiber over $`X` is the product
+category $`\prod_{i} F(i)(X)`, whose pullback functors are the products
+{name (full := CategoryTheory.Functor.pi)}`Functor.pi` of those of the $`F(i)`, and whose
+comparisons are those of the $`F(i)`, componentwise. It comes with the projections
+$`\pi_i : \operatorname{pi}(F) \longrightarrow F(i)`
+({forward (full := TauCeti.Stack.pi.π)}`pi.π`) and has the 2-universal property of the product:
+strong transformations into it are induced by families of strong transformations into the $`F(i)`
+({forward (full := TauCeti.Stack.pi.lift)}`pi.lift`, with
+{forward (full := TauCeti.Stack.pi.liftCompπ)}`pi.liftCompπ`), and modifications between them are
+given by families of modifications between their projections
+({forward (full := TauCeti.Stack.pi.homMk)}`pi.homMk`,
+{forward (full := TauCeti.Stack.pi.isoMk)}`pi.isoMk`) and are determined by these
+({forward (full := TauCeti.Stack.pi.hom_ext)}`pi.hom_ext`). A family of strong transformations
+$`f i : F i \longrightarrow G i` induces their product
+$`\operatorname{piMap}(f) : \operatorname{pi}(F) \longrightarrow \operatorname{pi}(G)`, whose
+components are equivalences when those of the $`f(i)` are
+({forward (full := TauCeti.Stack.isEquivalence_piMap_app)}`isEquivalence_piMap_app`), and a family
+of modifications $`m i : f i \longrightarrow g i` induces their product
+$`\operatorname{piMap_2}(m) : \operatorname{piMap}(f) \longrightarrow \operatorname{piMap}(g)`,
+whose projections are the $`m(i)`
+({forward (full := TauCeti.Stack.piMap₂_whiskerRight_π)}`piMap₂_whiskerRight_π`), compatibly with
+identities and composition ({forward (full := TauCeti.Stack.piMap₂_id)}`piMap₂_id`,
+{forward (full := TauCeti.Stack.piMap₂_comp)}`piMap₂_comp`).
 
-The product of the empty family is the terminal pseudofunctor `TauCeti.Stack.terminal`, whose
-fibers are the category with one object and one morphism: every pseudofunctor has a strong
-transformation to it (`terminal.lift`), and any two strong transformations to it are related by a
-unique modification (`terminal.homMk`, `terminal.hom_ext`). The component of `terminal.lift K`
-over `X` is an equivalence when the fiber `K.obj X` is equivalent to the point
-(`terminal.isEquivalence_lift_app`).
+The product of the empty family is the terminal pseudofunctor {forward}`TauCeti.Stack.terminal`,
+whose fibers are the category with one object and one morphism: every pseudofunctor has a strong
+transformation to it ({forward (full := TauCeti.Stack.terminal.lift)}`terminal.lift`), and any two
+strong transformations to it are related by a unique modification
+({forward (full := TauCeti.Stack.terminal.homMk)}`terminal.homMk`,
+{forward (full := TauCeti.Stack.terminal.hom_ext)}`terminal.hom_ext`). The component of
+{forward (full := TauCeti.Stack.terminal.lift)}`terminal.lift` applied to $`K` over $`X` is an
+equivalence when the fiber $`K(X)` is equivalent to the point
+({forward (full := TauCeti.Stack.terminal.isEquivalence_lift_app)}`terminal.isEquivalence_lift_app`).
 
 The construction uses no topology; that products of stacks are stacks is proved in
-`TauCeti.CategoryTheory.Sites.Descent.Pi`.
+{module -checked}`TauCeti.CategoryTheory.Sites.Descent.Pi`.
 
-The fibers of `pi F` for `I : Type w` and `F i` with values in `Cat.{v', u'}` lie in
-`Cat.{max w v', max w u'}`; the construction is therefore stated for pseudofunctors with values in
-`Cat.{max w v', max w u'}`, so that `pi F` takes values in the same bicategory as the `F i`.
+The fibers of $`\operatorname{pi}(F)` for $`I : \operatorname{Type}_w` and $`F(i)` with values
+in {forward_lean}`CategoryTheory.Cat.{v', u'}` lie in
+{forward_lean}`CategoryTheory.Cat.{max w v', max w u'}`; the construction is therefore stated for
+pseudofunctors with values in {forward_lean}`CategoryTheory.Cat.{max w v', max w u'}`, so that
+$`\operatorname{pi}(F)` takes values in the same bicategory as the $`F(i)`.
 
 ## Main declarations
 
-* `TauCeti.Stack.pi`: the product of a family of pseudofunctors.
-* `TauCeti.Stack.pi.instIsGroupoidObj`: the fibers of a product of pseudofunctors with groupoid
-  fibers are groupoids.
-* `TauCeti.Stack.pi.π`: the projections.
-* `TauCeti.Stack.pi.lift`: the strong transformation into the product induced by a family of
-  strong transformations `a i : K ⟶ F i`, with `liftCompπ`.
-* `TauCeti.Stack.pi.homMk`, `TauCeti.Stack.pi.isoMk`, `TauCeti.Stack.pi.hom_ext`: modifications
-  into the product.
-* `TauCeti.Stack.piMap`: the product of a family of strong transformations, with
-  `isEquivalence_piMap_app`.
-* `TauCeti.Stack.piMap₂`: the product of a family of modifications, with
-  `piMap₂_whiskerRight_π`, `piMap₂_id` and `piMap₂_comp`.
-* `TauCeti.Stack.terminal`: the terminal pseudofunctor, with `terminal.lift`, `terminal.homMk`,
-  `terminal.hom_ext` and `terminal.isEquivalence_lift_app`.
+* {forward}`TauCeti.Stack.pi`: the product of a family of pseudofunctors.
+* {forward}`TauCeti.Stack.pi.instIsGroupoidObj`: the fibers of a product of pseudofunctors with
+  groupoid fibers are groupoids.
+* {forward}`TauCeti.Stack.pi.π`: the projections.
+* {forward}`TauCeti.Stack.pi.lift`: the strong transformation into the product induced by a family
+  of strong transformations $`a i : K \longrightarrow F i`, with
+  {forward (full := TauCeti.Stack.pi.liftCompπ)}`liftCompπ`.
+* {forward}`TauCeti.Stack.pi.homMk`, {forward}`TauCeti.Stack.pi.isoMk`,
+  {forward}`TauCeti.Stack.pi.hom_ext`: modifications into the product.
+* {forward}`TauCeti.Stack.piMap`: the product of a family of strong transformations, with
+  {forward (full := TauCeti.Stack.isEquivalence_piMap_app)}`isEquivalence_piMap_app`.
+* {forward}`TauCeti.Stack.piMap₂`: the product of a family of modifications, with
+  {forward (full := TauCeti.Stack.piMap₂_whiskerRight_π)}`piMap₂_whiskerRight_π`,
+  {forward (full := TauCeti.Stack.piMap₂_id)}`piMap₂_id` and
+  {forward (full := TauCeti.Stack.piMap₂_comp)}`piMap₂_comp`.
+* {forward}`TauCeti.Stack.terminal`: the terminal pseudofunctor, with
+  {forward (full := TauCeti.Stack.terminal.lift)}`terminal.lift`,
+  {forward (full := TauCeti.Stack.terminal.homMk)}`terminal.homMk`,
+  {forward (full := TauCeti.Stack.terminal.hom_ext)}`terminal.hom_ext` and
+  {forward (full := TauCeti.Stack.terminal.isEquivalence_lift_app)}`terminal.isEquivalence_lift_app`.
 -/
 
 open CategoryTheory Bicategory Opposite
@@ -75,20 +101,22 @@ variable {C : Type u} [Category.{v} C] {I : Type w}
 
 namespace pi
 
-/-- The fiber of the product over `X`: the product of the fibers of the `F i` over `X`. -/
+/-- The fiber of the product over {lean}`X`: the product of the fibers of the $`F(i)` over
+{lean}`X`.
+-/
 abbrev Fiber (X : Cᵒᵖ) : Type (max w u') :=
   ∀ i, (F i).obj (.mk X)
 
-/-- The pullback functor of the product along `f : X ⟶ Y` in `Cᵒᵖ`. -/
+/-- The pullback functor of the product along $`f : X \longrightarrow Y` in $`C^{\mathrm{op}}`. -/
 abbrev map {X Y : Cᵒᵖ} (f : X ⟶ Y) : Fiber F X ⥤ Fiber F Y :=
   Functor.pi fun i ↦ ((F i).map f.toLoc).toFunctor
 
-/-- The unit isomorphism of the product, from the unit comparisons of the `F i`. -/
+/-- The unit isomorphism of the product, from the unit comparisons of the $`F(i)`. -/
 abbrev mapIdIso (X : Cᵒᵖ) : map F (𝟙 X) ≅ 𝟭 (Fiber F X) :=
   NatIso.pi fun i ↦ Cat.Hom.toNatIso ((F i).mapId' (𝟙 X).toLoc)
 
-/-- The composition isomorphism of the product at a factorization `f ≫ g = fg`, from the
-composition comparisons of the `F i`. -/
+/-- The composition isomorphism of the product at a factorization $`f \gg g = fg`, from the
+composition comparisons of the $`F(i)`. -/
 abbrev mapCompIso {X Y Z : Cᵒᵖ} (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z) (h : f ≫ g = fg) :
     map F fg ≅ map F f ⋙ map F g :=
   NatIso.pi fun i ↦
@@ -97,9 +125,10 @@ abbrev mapCompIso {X Y Z : Cᵒᵖ} (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z) (
 end pi
 
 open pi in
-/-- The product of a family of pseudofunctors `F i : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat`: its fiber over
-`X` is the product of the fibers of the `F i`, and its pullback functors and comparisons are those
-of the `F i`, componentwise. -/
+/-- The product of a family of pseudofunctors $`F(i)` from
+$`\operatorname{LocallyDiscrete}(C^{\mathrm{op}})` to $`\operatorname{Cat}`: its fiber over $`X` is
+the product of the fibers of the $`F(i)`, and its pullback functors and comparisons are those of the
+$`F(i)`, componentwise. -/
 def pi : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{max w v', max w u'} :=
   LocallyDiscrete.mkCatPseudofunctor (obj := fun X ↦ Cat.of (Fiber F X)) (map F)
     (mapIdIso F) (mapCompIso F)
@@ -120,10 +149,10 @@ instance instIsGroupoidObj (X : LocallyDiscrete Cᵒᵖ) [∀ i, IsGroupoid ((F 
     IsGroupoid ((pi F).obj X) :=
   inferInstanceAs (IsGroupoid (∀ i, (F i).obj X))
 
-/-! ### Components of the product
+/-! # Components of the product
 
-The fibers `(pi F).obj X` are product categories only after unfolding `pi`, so the following
-lemmas are stated on them directly. -/
+The fibers $`\operatorname{pi}(F)(X)` are product categories only after unfolding {forward}`pi`, so
+the following lemmas are stated on them directly. -/
 
 @[simp]
 lemma comp_apply' {X : LocallyDiscrete Cᵒᵖ} {x y z : (pi F).obj X} (f : x ⟶ y) (g : y ⟶ z)
@@ -182,9 +211,9 @@ lemma mapComp'_inv_app_apply {X Y Z : LocallyDiscrete Cᵒᵖ} (f : X ⟶ Y) (g 
   rw [Pseudofunctor.mapComp'_eq_mapComp (pi F)]
   rfl
 
-/-! ### The projections -/
+/-! # The projections -/
 
-/-- The projection `pi F ⟶ F i`, with components the evaluation functors at `i`. -/
+/-- The projection {lean}`pi F ⟶ F i`, with components the evaluation functors at {lean}`i`. -/
 def π (i : I) : pi F ⟶ F i where
   app X := (Pi.eval (fun i ↦ (F i).obj X) i).toCatHom
   naturality f := Iso.refl _
@@ -230,32 +259,34 @@ lemma π_naturality_inv_app (i : I) {X Y : LocallyDiscrete Cᵒᵖ} (f : X ⟶ Y
     ((π F i).naturality f).inv.toNatTrans.app x = 𝟙 _ :=
   (rfl)
 
-/-! ### The 2-universal property
+/-! # The 2-universal property
 
-A strong transformation `K ⟶ pi F` is given by a family of strong transformations `a i : K ⟶ F i`
-(`lift`, with `liftCompπ`). A modification between two strong transformations into `pi F` is given
-by a family of modifications between their composites with the projections (`homMk`, and `isoMk`
-for invertible ones), and is determined by these (`hom_ext`). -/
+A strong transformation $`K \longrightarrow pi F` is given by a family of strong transformations
+$`a i : K \longrightarrow F i` ({forward}`lift`, with {forward}`liftCompπ`). A modification between
+two strong transformations into $`\operatorname{pi}(F)` is given by a family of modifications
+between their composites with the projections ({forward}`homMk`, and {forward}`isoMk` for invertible
+ones), and is determined by these ({forward}`hom_ext`). -/
 
 section lift
 
 variable {F} {K : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{max w v', max w u'}}
   (a : ∀ i, K ⟶ F i)
 
-/-- The component over `X` of `lift a`: an object `k` goes to the family of its images under the
-`a i`. -/
+/-- The component over {lean}`X` of {lean}`lift a`: an object $`k` goes to the family of its images
+under the $`a(i)`. -/
 abbrev liftApp (X : LocallyDiscrete Cᵒᵖ) : K.obj X ⥤ Fiber F X.as :=
   Functor.pi' fun i ↦ ((a i).app X).toFunctor
 
-/-- The naturality isomorphism of `lift a` at `f`, with components those of the `a i`. -/
+/-- The naturality isomorphism of {lean}`lift a` at {lean}`f`, with components those of the $`a(i)`.
+-/
 @[simps!]
 def liftNaturality {X Y : LocallyDiscrete Cᵒᵖ} (f : X ⟶ Y) :
     (K.map f).toFunctor ⋙ liftApp a Y ≅ liftApp a X ⋙ map F f.as :=
   NatIso.ofComponents (fun k ↦ Pi.isoMk fun i ↦ (Cat.Hom.toNatIso ((a i).naturality f)).app k)
     (fun φ ↦ funext fun i ↦ ((a i).naturality f).hom.toNatTrans.naturality φ)
 
-/-- The strong transformation `K ⟶ pi F` induced by a family of strong transformations
-`a i : K ⟶ F i`. -/
+/-- The strong transformation {lean}`K ⟶ pi F` induced by a family of strong transformations
+$`a i : K \longrightarrow F i`. -/
 def lift : K ⟶ pi F where
   app X := (liftApp a X).toCatHom
   naturality f := Cat.Hom.isoMk (liftNaturality a f)
@@ -287,27 +318,28 @@ lemma lift_app_toFunctor (X : LocallyDiscrete Cᵒᵖ) :
     ((lift a).app X).toFunctor = liftApp a X :=
   (rfl)
 
-/-- The components of the image of `φ` under `lift a` are the images of `φ` under the `a i`. -/
+/-- The components of the image of {lean}`φ` under {lean}`lift a` are the images of {lean}`φ` under
+the {lean}`a i`. -/
 @[simp]
 lemma lift_app_map_apply (X : LocallyDiscrete Cᵒᵖ) {k l : K.obj X} (φ : k ⟶ l) (i : I) :
     ((lift a).app X).toFunctor.map φ i = ((a i).app X).toFunctor.map φ :=
   (rfl)
 
-/-- The naturality isomorphisms of `lift a` have the naturality isomorphisms of the `a i` as
-components. -/
+/-- The naturality isomorphisms of {lean}`lift a` have the naturality isomorphisms of the
+{lean}`a i` as components. -/
 @[simp]
 lemma lift_naturality_hom_app {X Y : LocallyDiscrete Cᵒᵖ} (f : X ⟶ Y) (k : K.obj X) (i : I) :
     ((lift a).naturality f).hom.toNatTrans.app k i = ((a i).naturality f).hom.toNatTrans.app k :=
   (rfl)
 
-/-- The naturality isomorphisms of `lift a` have the naturality isomorphisms of the `a i` as
-components. -/
+/-- The naturality isomorphisms of {lean}`lift a` have the naturality isomorphisms of the
+{lean}`a i` as components. -/
 @[simp]
 lemma lift_naturality_inv_app {X Y : LocallyDiscrete Cᵒᵖ} (f : X ⟶ Y) (k : K.obj X) (i : I) :
     ((lift a).naturality f).inv.toNatTrans.app k i = ((a i).naturality f).inv.toNatTrans.app k :=
   (rfl)
 
-/-- The `i`-th projection of `lift a` is `a i`. -/
+/-- The {lean}`i`-th projection of {lean}`lift a` is {lean}`a i`. -/
 def liftCompπ (i : I) : lift a ≫ π F i ≅ a i :=
   Pseudofunctor.StrongTrans.isoMk (fun X ↦ Iso.refl ((a i).app X)) (fun f ↦ by
     ext k
@@ -337,8 +369,8 @@ section homMk
 variable {F} {K : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{max w v', max w u'}}
   {φ ψ : K ⟶ pi F}
 
-/-- The components of a modification `φ ≫ π F i ⟶ ψ ≫ π F i` are natural with respect to the
-naturality isomorphisms of `φ` and `ψ`, on `i`-th components. -/
+/-- The components of a modification {lean}`φ ≫ π F i ⟶ ψ ≫ π F i` are natural with respect to the
+naturality isomorphisms of {lean}`φ` and {lean}`ψ`, on {lean}`i`-th components. -/
 private lemma naturality_apply {i : I} (m : φ ≫ π F i ⟶ ψ ≫ π F i) {X Y : LocallyDiscrete Cᵒᵖ}
     (f : X ⟶ Y) (k : K.obj X) :
     (m.as.app Y).toNatTrans.app ((K.map f).toFunctor.obj k) ≫
@@ -359,8 +391,8 @@ private lemma naturality_apply {i : I} (m : φ ≫ π F i ⟶ ψ ≫ π F i) {X 
   erw [Category.comp_id] at h'
   exact h'
 
-/-- A modification `φ ⟶ ψ` between strong transformations into the product, from a family of
-modifications `m i : φ ≫ π F i ⟶ ψ ≫ π F i`. -/
+/-- A modification $`\varphi \longrightarrow \psi` between strong transformations into the product,
+from a family of modifications $`m i : \varphi \gg \pi F i \longrightarrow \psi \gg \pi F i`. -/
 def homMk (m : ∀ i, φ ≫ π F i ⟶ ψ ≫ π F i) : φ ⟶ ψ where
   as.app X := Cat.Hom₂.ofNatTrans
     { app k i := ((m i).as.app X).toNatTrans.app k
@@ -370,13 +402,13 @@ def homMk (m : ∀ i, φ ≫ π F i ⟶ ψ ≫ π F i) : φ ⟶ ψ where
     funext i
     exact naturality_apply (m i) f k
 
-/-- The components of `homMk m` are those of the `m i`. -/
+/-- The components of {lean}`homMk m` are those of the {lean}`m i`. -/
 @[simp]
 lemma homMk_as_app_app (m : ∀ i, φ ≫ π F i ⟶ ψ ≫ π F i) (X : LocallyDiscrete Cᵒᵖ) (k : K.obj X)
     (i : I) : ((homMk m).as.app X).toNatTrans.app k i = ((m i).as.app X).toNatTrans.app k :=
   (rfl)
 
-/-- The `i`-th projection of `homMk m` is `m i`. -/
+/-- The {lean}`i`-th projection of {lean}`homMk m` is {lean}`m i`. -/
 @[simp]
 lemma homMk_whiskerRight_π (m : ∀ i, φ ≫ π F i ⟶ ψ ≫ π F i) (i : I) :
     homMk m ▷ π F i = m i := by
@@ -392,8 +424,8 @@ lemma hom_ext {m n : φ ⟶ ψ} (h : ∀ i, m ▷ π F i = n ▷ π F i) : m = n
   simp only [Pseudofunctor.StrongTrans.whiskerRight_as_app] at h
   exact h
 
-/-- An isomorphism `φ ≅ ψ` between strong transformations into the product, from a family of
-isomorphisms `e i : φ ≫ π F i ≅ ψ ≫ π F i`. -/
+/-- An isomorphism $`\varphi \cong \psi` between strong transformations into the product, from a
+family of isomorphisms $`e i : \varphi \gg \pi F i \cong \psi \gg \pi F i`. -/
 @[simps]
 def isoMk (e : ∀ i, φ ≫ π F i ≅ ψ ≫ π F i) : φ ≅ ψ where
   hom := homMk fun i ↦ (e i).hom
@@ -405,57 +437,61 @@ end homMk
 
 end pi
 
-/-! ### The product of a family of strong transformations -/
+/-! # The product of a family of strong transformations -/
 
 section piMap
 
 variable {F} {G : I → Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{max w v', max w u'}}
 
-/-- The product `pi F ⟶ pi G` of a family of strong transformations `f i : F i ⟶ G i`. -/
+/-- The product {lean}`pi F ⟶ pi G` of a family of strong transformations
+$`f i : F i \longrightarrow G i`. -/
 def piMap (f : ∀ i, F i ⟶ G i) : pi F ⟶ pi G :=
   pi.lift fun i ↦ pi.π F i ≫ f i
 
-/-- The component of `piMap f` over `X` is the product of the components of the `f i`. -/
+/-- The component of {lean}`piMap f` over {lean}`X` is the product of the components of the $`f(i)`.
+-/
 @[simp]
 lemma piMap_app_toFunctor (f : ∀ i, F i ⟶ G i) (X : LocallyDiscrete Cᵒᵖ) :
     ((piMap f).app X).toFunctor = Functor.pi fun i ↦ ((f i).app X).toFunctor :=
   (rfl)
 
-/-- The components of the image of `φ` under `piMap f` are the images of the components of `φ`. -/
+/-- The components of the image of {lean}`φ` under {lean}`piMap f` are the images of the components
+of {lean}`φ`. -/
 @[simp]
 lemma piMap_app_map_apply (f : ∀ i, F i ⟶ G i) (X : LocallyDiscrete Cᵒᵖ) {x y : (pi F).obj X}
     (φ : x ⟶ y) (i : I) :
     ((piMap f).app X).toFunctor.map φ i = ((f i).app X).toFunctor.map (φ i) :=
   (rfl)
 
-/-- The `i`-th projection of `piMap f` is the `i`-th projection followed by `f i`. -/
+/-- The {lean}`i`-th projection of {lean}`piMap f` is the {lean}`i`-th projection followed by
+{lean}`f i`. -/
 def piMapCompπ (f : ∀ i, F i ⟶ G i) (i : I) : piMap f ≫ pi.π G i ≅ pi.π F i ≫ f i :=
   pi.liftCompπ _ i
 
-/-- The components of `piMapCompπ f i` are identities. -/
+/-- The components of {lean}`piMapCompπ f i` are identities. -/
 @[simp]
 lemma piMapCompπ_hom_as_app (f : ∀ i, F i ⟶ G i) (i : I) (X : LocallyDiscrete Cᵒᵖ) :
     (piMapCompπ f i).hom.as.app X = 𝟙 _ :=
   rfl
 
-/-- The components of the inverse of `piMapCompπ f i` are identities. -/
+/-- The components of the inverse of {lean}`piMapCompπ f i` are identities. -/
 @[simp]
 lemma piMapCompπ_inv_as_app (f : ∀ i, F i ⟶ G i) (i : I) (X : LocallyDiscrete Cᵒᵖ) :
     (piMapCompπ f i).inv.as.app X = 𝟙 _ :=
   rfl
 
-/-- The product of a family of strong transformations whose components over `X` are equivalences
-has its component over `X` an equivalence. -/
+/-- The product of a family of strong transformations whose components over {lean}`X` are
+equivalences has its component over {lean}`X` an equivalence. -/
 instance isEquivalence_piMap_app (f : ∀ i, F i ⟶ G i) (X : LocallyDiscrete Cᵒᵖ)
     [∀ i, ((f i).app X).toFunctor.IsEquivalence] : ((piMap f).app X).toFunctor.IsEquivalence :=
   inferInstanceAs (Functor.pi fun i ↦ ((f i).app X).toFunctor).IsEquivalence
 
 end piMap
 
-/-! ### The terminal pseudofunctor -/
+/-! # The terminal pseudofunctor -/
 
-/-- The terminal pseudofunctor `LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat`, the product of the empty family: its
-fibers have exactly one object and one morphism. -/
+/-- The terminal pseudofunctor {lean}`LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat`, the product of the empty family:
+its fibers have exactly one object and one morphism. -/
 def terminal : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', u'} :=
   pi (C := C) (I := PEmpty.{1}) fun i ↦ i.elim
 
@@ -482,9 +518,9 @@ variable (K : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', u'})
 def lift : K ⟶ terminal :=
   pi.lift fun i ↦ i.elim
 
-/-- The component over `X` of the strong transformation `K ⟶ terminal` is an equivalence when the
-fiber `K.obj X` is equivalent to the point: nonempty, with exactly one morphism between any two
-objects. -/
+/-- The component over {lean}`X` of the strong transformation {lean}`K ⟶ terminal` is an equivalence
+when the fiber {lean}`K.obj X` is equivalent to the point: nonempty, with exactly one morphism
+between any two objects. -/
 theorem isEquivalence_lift_app (X : LocallyDiscrete Cᵒᵖ) (hne : Nonempty (K.obj X))
     (hthin : Quiver.IsThin (K.obj X)) (hconn : ∀ x y : K.obj X, Nonempty (x ⟶ y)) :
     ((lift K).app X).toFunctor.IsEquivalence where
@@ -508,10 +544,11 @@ end TauCeti.Stack
 
 end
 
-/-! ### The product of a family of modifications
+/-! # The product of a family of modifications
 
-`piMap₂` is not exposed: its components are computed by `piMap₂_as_app_app` and its projections
-by `piMap₂_whiskerRight_π`. -/
+{forward (full := TauCeti.Stack.piMap₂)}`piMap₂` is not exposed: its components are computed by
+{forward (full := TauCeti.Stack.piMap₂_as_app_app)}`piMap₂_as_app_app` and its projections by
+{forward (full := TauCeti.Stack.piMap₂_whiskerRight_π)}`piMap₂_whiskerRight_π`. -/
 
 public section
 
@@ -520,11 +557,12 @@ namespace TauCeti.Stack
 variable {C : Type u} [Category.{v} C] {I : Type w}
   {F G : I → Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{max w v', max w u'}}
 
-/-- The product `piMap f ⟶ piMap g` of a family of modifications `m i : f i ⟶ g i`. -/
+/-- The product {lean}`piMap f ⟶ piMap g` of a family of modifications
+$`m i : f i \longrightarrow g i`. -/
 def piMap₂ {f g : ∀ i, F i ⟶ G i} (m : ∀ i, f i ⟶ g i) : piMap f ⟶ piMap g :=
   pi.homMk fun i ↦ (piMapCompπ f i).hom ≫ pi.π F i ◁ m i ≫ (piMapCompπ g i).inv
 
-/-- The components of `piMap₂ m` are those of the `m i`. -/
+/-- The components of {lean}`piMap₂ m` are those of the {lean}`m i`. -/
 @[simp]
 lemma piMap₂_as_app_app {f g : ∀ i, F i ⟶ G i} (m : ∀ i, f i ⟶ g i) (X : LocallyDiscrete Cᵒᵖ)
     (x : (pi F).obj X) (i : I) :
@@ -537,8 +575,8 @@ lemma piMap₂_as_app_app {f g : ∀ i, F i ⟶ G i} (m : ∀ i, f i ⟶ g i) (X
   erw [Category.id_comp, Category.comp_id]
   rfl
 
-/-- The `i`-th projection of `piMap₂ m` is `m i`, whiskered by the `i`-th projection and
-conjugated by the comparisons `piMapCompπ`. -/
+/-- The {lean}`i`-th projection of {lean}`piMap₂ m` is {lean}`m i`, whiskered by the {lean}`i`-th
+projection and conjugated by the comparisons {name}`piMapCompπ`. -/
 @[simp]
 lemma piMap₂_whiskerRight_π {f g : ∀ i, F i ⟶ G i} (m : ∀ i, f i ⟶ g i) (i : I) :
     piMap₂ m ▷ pi.π G i = (piMapCompπ f i).hom ≫ pi.π F i ◁ m i ≫ (piMapCompπ g i).inv := by

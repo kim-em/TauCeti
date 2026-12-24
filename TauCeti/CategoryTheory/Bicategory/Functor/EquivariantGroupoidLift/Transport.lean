@@ -6,24 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherent comparison of transport under morphisms of lifts
 
-A morphism of equivariant groupoid lifts identifies their transport functors on the
-prescribed fibers. These identifications preserve the units and compositors, so they
-assemble into a strong transformation of the transport pseudofunctors, with identity
-components on the prescribed categories. The inverse cells give an inverse strong
-transformation, with invertible modifications comparing both composites to identities.
-The transport comparisons respect identity and composition of lift morphisms up to invertible
-modifications. Compatible modifications give equal transport transformations, inducing the
-functor `Hom.transportFunctor` on each category of lift morphisms.
+A morphism of equivariant groupoid lifts identifies their transport functors on the prescribed
+fibers. These identifications preserve the units and compositors, so they assemble into a strong
+transformation of the transport pseudofunctors, with identity components on the prescribed
+categories. The inverse cells give an inverse strong transformation, with invertible modifications
+comparing both composites to identities. The transport comparisons respect identity and composition
+of lift morphisms up to invertible modifications. Compatible modifications give equal transport
+transformations, inducing the functor
+{forward (full := TauCeti.EquivariantGroupoidLift.Hom.transportFunctor)}`Hom.transportFunctor` on
+each category of lift morphisms.
 
-The comparison is the existing `EquivariantGroupoidLift.Hom.transportIso`, constructed
-from the joint strong transformation and its prescribed-fiber isomorphisms. The
-identity-component assembly follows `NormalizedTransport.toLiftTransportHom` and its inverse
-in `EquivariantGroupoidLift.Comparison`. The coherence conventions are those of
-Johnson–Yau, *2-Dimensional Categories*, Chapter 4.
+The comparison is the existing
+{name (full := TauCeti.EquivariantGroupoidLift.Hom.transportIso)}`EquivariantGroupoidLift.Hom.transportIso`,
+constructed from the joint strong transformation and its prescribed-fiber isomorphisms. The
+identity-component assembly follows
+{name (scope := "TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.Comparison")}`TauCeti.EquivariantGroupoidLift.NormalizedTransport.toLiftTransportHom`
+and its inverse in
+{module -checked}`TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.Comparison`. The
+coherence conventions are those of
+Johnson–Yau, _2-Dimensional Categories_, Chapter 4.
 -/
 
 public section

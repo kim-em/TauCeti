@@ -7,17 +7,26 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.BinaryProducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binary products of loose arrows
 
-In a pseudo double category `D` whose tight category has the binary products `a ⨯ a'` and
-`b ⨯ b'`, a *product* of loose arrows `m : Loose a b` and `m' : Loose a' b'`
-(`TauCeti.LooseProduct m m'`) is a loose arrow `m × m' : Loose (a ⨯ a') (b ⨯ b')` with projection
-cells `Cell (m × m') m prod.fst prod.fst` and `Cell (m × m') m' prod.snd prod.snd` that form a
-binary product cone in the category of loose arrows: every pair of cells
-`α : Cell p m f g` and `α' : Cell p m' f' g'` with a common top `p` factors uniquely through the
-projections, along the tight arrows into `a ⨯ a'` and `b ⨯ b'` induced by the frames.
+In a pseudo double category $`D` whose tight category has the binary products $`a \times a'` and
+$`b \times b'`, a _product_ of loose arrows $`m \colon \operatorname{Loose}(a, b)` and
+$`m' \colon \operatorname{Loose}(a', b')` ({forward}`TauCeti.LooseProduct` of $`m` and $`m'`)
+is a loose arrow $`m \times m' \colon \operatorname{Loose}(a \times a', b \times b')` with
+projection cells $`\operatorname{Cell}(m \times m', m)` framed by
+{name (full := CategoryTheory.Limits.prod.fst)}`prod.fst` on both sides and
+$`\operatorname{Cell}(m \times m', m')` framed by
+{name (full := CategoryTheory.Limits.prod.snd)}`prod.snd` on both sides that form a binary product
+cone in the category of loose arrows: every pair of cells
+$`\alpha \colon \operatorname{Cell}(p, m, f, g)` and
+$`\alpha' \colon \operatorname{Cell}(p, m', f', g')` with a common top $`p` factors uniquely through
+the projections, along the tight arrows into $`a \times a'` and $`b \times b'` induced by the
+frames.
 
 These are the binary products of loose arrows lying over binary products of objects with which a
 precartesian double category is described in elementary terms (Aleiferi, Definition 4.1.1). The
@@ -25,20 +34,21 @@ universal property is carried as data, so that examples can supply explicit choi
 
 ## Main declarations
 
-* `TauCeti.LooseProduct`: a binary product of two loose arrows over the chosen binary products
-  of their endpoints, with its pairing `LooseProduct.lift`.
-* `TauCeti.LooseProduct.hom_ext`: cells into a product are determined by their projections.
-* `TauCeti.LooseProduct.homEquiv`: cells into `m × m'` correspond to pairs of cells into `m` and
-  `m'`.
-* `TauCeti.LooseProduct.vcomp_lift`: pairing is natural for tight precomposition.
+* {forward}`TauCeti.LooseProduct`: a binary product of two loose arrows over the chosen binary
+  products of their endpoints, with its pairing
+  {forward (full := TauCeti.LooseProduct.lift)}`LooseProduct.lift`.
+* {forward}`TauCeti.LooseProduct.hom_ext`: cells into a product are determined by their projections.
+* {forward}`TauCeti.LooseProduct.homEquiv`: cells into $`m \times m'` correspond to pairs of cells
+  into $`m` and $`m'`.
+* {forward}`TauCeti.LooseProduct.vcomp_lift`: pairing is natural for tight precomposition.
 
 ## References
 
-* E. Aleiferi, *Cartesian double categories with an emphasis on characterizing spans*,
+* E. Aleiferi, _Cartesian double categories with an emphasis on characterizing spans_,
   PhD thesis, Dalhousie University (2018), [arXiv:1809.06940](https://arxiv.org/abs/1809.06940),
   Definition 4.1.1 and Proposition 4.1.2.
-* M. Grandis and R. Paré, *Limits in double categories*, Cahiers de Topologie et Géométrie
-  Différentielle Catégoriques **40** (1999), no. 3, 162–220.
+* M. Grandis and R. Paré, _Limits in double categories_, Cahiers de Topologie et Géométrie
+  Différentielle Catégoriques *40* (1999), no. 3, 162–220.
 -/
 
 public section
@@ -54,15 +64,19 @@ section Struct
 
 variable {D : Type u} [Category.{v} D] [PseudoDoubleCategoryStruct.{u, v, w, x} D]
 
-/-- A binary product of loose arrows `m : Loose a b` and `m' : Loose a' b'` lying over the binary
-products `a ⨯ a'` and `b ⨯ b'` of the tight category: a loose arrow
-`loose : Loose (a ⨯ a') (b ⨯ b')` with projection cells `fst` and `snd` such that every pair of
-cells `α : Cell p m f g` and `α' : Cell p m' f' g'` factors uniquely as a cell
-`lift α α' : Cell p loose h k` through the projections, for tight arrows `h` and `k` whose
-composites with the projections are the frames of `α` and `α'`. -/
+/-- A binary product of loose arrows {lean}`m : Loose a b` and {lean}`m' : Loose a' b'` lying over
+the binary products {lean}`a ⨯ a'` and {lean}`b ⨯ b'` of the tight category: a loose arrow
+$`\operatorname{loose} \colon \operatorname{Loose}(a \times a', b \times b')` with projection cells
+{forward (full := TauCeti.LooseProduct.fst)}`fst` and
+{forward (full := TauCeti.LooseProduct.snd)}`snd` such that every pair of cells
+$`\alpha \colon \operatorname{Cell}(p, m, f, g)` and
+$`\alpha' \colon \operatorname{Cell}(p, m', f', g')` factors uniquely as a cell
+$`\operatorname{lift}(\alpha, \alpha') \colon \operatorname{Cell}(p, \operatorname{loose}, h, k)`
+through the projections, for tight arrows $`h` and $`k` whose composites with the projections are
+the frames of $`\alpha` and $`\alpha'`. -/
 structure LooseProduct {a b a' b' : D} [HasBinaryProduct a a'] [HasBinaryProduct b b']
     (m : Loose a b) (m' : Loose a' b') where
-  /-- The product loose arrow `m × m'`. -/
+  /-- The product loose arrow $`m \times m'`. -/
   loose : Loose (a ⨯ a') (b ⨯ b')
   /-- The first projection cell. -/
   fst : Cell loose m prod.fst prod.fst
@@ -167,8 +181,8 @@ namespace LooseProduct
 variable {a b a' b' : D} [HasBinaryProduct a a'] [HasBinaryProduct b b']
   {m : Loose a b} {m' : Loose a' b'}
 
-/-- Pairing is natural for tight precomposition: precomposing a pairing with a cell `φ` pairs the
-precomposites of the two cells with `φ`. -/
+/-- Pairing is natural for tight precomposition: precomposing a pairing with a cell {lean}`φ` pairs
+the precomposites of the two cells with {lean}`φ`. -/
 theorem vcomp_lift (P : LooseProduct m m') {c d c' d' : D} {p : Loose c d} {q : Loose c' d'}
     {h : c ⟶ a ⨯ a'} {k : d ⟶ b ⨯ b'} {f : c ⟶ a} {g : d ⟶ b} {f' : c ⟶ a'} {g' : d ⟶ b'}
     {u : c' ⟶ c} {v : d' ⟶ d} {h' : c' ⟶ a ⨯ a'} {k' : d' ⟶ b ⨯ b'}

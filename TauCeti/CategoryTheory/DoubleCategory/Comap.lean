@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Functor
 
+set_option doc.verso true
+
 /-!
 # Pulling back double categories along boundary functors
 

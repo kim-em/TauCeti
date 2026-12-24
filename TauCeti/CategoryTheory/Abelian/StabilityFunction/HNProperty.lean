@@ -11,56 +11,61 @@ public import Mathlib.CategoryTheory.Subobject.NoetherianObject
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.CategoryTheory.Abelian.Subobject.SecondIsomorphism
 import TauCeti.CategoryTheory.GrothendieckGroup.SubquotientPresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Harder–Narasimhan property of a stability function
 
-A stability function `Z` on an abelian category has the *Harder–Narasimhan property* when every
-object has a Harder–Narasimhan filtration. Bridgeland's Proposition 2.4 says that this holds as
-soon as there is no infinite chain of subobjects `⋯ ⊂ E₂ ⊂ E₁` with strictly increasing phases
-and no infinite chain of quotients `E₁ ↠ E₂ ↠ ⋯` with strictly decreasing phases. In particular
-it holds when every object is Artinian and Noetherian, for instance for any stability function on
-a category of finite-length objects. The Harder–Narasimhan property is the condition on the
-stability function of a heart that makes it the heart of a pre-stability condition (Bridgeland,
+A stability function $`Z` on an abelian category has the _Harder–Narasimhan property_ when every
+object has a Harder–Narasimhan filtration. Bridgeland's Proposition 2.4 says that this holds as soon
+as there is no infinite chain of subobjects $`\cdots \subset E_2 \subset E_1` with strictly
+increasing phases and no infinite chain of quotients
+$`E_1 \twoheadrightarrow E_2 \twoheadrightarrow \cdots` with strictly decreasing phases. In
+particular it holds when every object is Artinian and Noetherian, for instance for any stability
+function on a category of finite-length objects. The Harder–Narasimhan property is the condition on
+the stability function of a heart that makes it the heart of a pre-stability condition (Bridgeland,
 Proposition 5.3).
 
 We state the two chain conditions as well-foundedness of relations on the subobject lattice of
-each object: a chain of quotients of `E` is a chain of their kernels, which increases.
+each object: a chain of quotients of $`E` is a chain of their kernels, which increases.
 
 ## Main definitions
 
-* `CategoryTheory.StabilityFunction.HasHNProperty`: every object has a Harder–Narasimhan
+* {forward}`CategoryTheory.StabilityFunction.HasHNProperty`: every object has a Harder–Narasimhan
   filtration.
 
 ## Main results
 
-* `CategoryTheory.StabilityFunction.hasHNProperty_of_wellFounded`: Bridgeland's Proposition 2.4.
-* `StabilityFunction.nonempty_hnFiltration_of_isArtinianObject_of_isNoetherianObject`:
+* {forward}`CategoryTheory.StabilityFunction.hasHNProperty_of_wellFounded`: Bridgeland's Proposition
+  2.4.
+* {forward (full := CategoryTheory.StabilityFunction.nonempty_hnFiltration_of_isArtinianObject_of_isNoetherianObject)}`StabilityFunction.nonempty_hnFiltration_of_isArtinianObject_of_isNoetherianObject`:
   an Artinian and Noetherian object has a Harder–Narasimhan filtration.
-* `CategoryTheory.StabilityFunction.hasHNProperty_of_isArtinianObject_of_isNoetherianObject`: if
-  every object is Artinian and Noetherian, every stability function has the Harder–Narasimhan
+* {forward}`CategoryTheory.StabilityFunction.hasHNProperty_of_isArtinianObject_of_isNoetherianObject`:
+  if every object is Artinian and Noetherian, every stability function has the Harder–Narasimhan
   property.
 
 ## Implementation notes
 
-The proof follows Bridgeland's, and is carried out in the subobject lattice of a fixed object `E`.
-The central charge of a subquotient `X / K` of `E`, for subobjects `K ≤ X`, is the difference of
-the central charges of `X` and `K`, so phases of subquotients are computed from a function on the
-lattice of subobjects. The second isomorphism theorem
-(`CategoryTheory.Subobject.cokernelOfLEInfIsoCokernelOfLESup`) makes this function modular.
+The proof follows Bridgeland's, and is carried out in the subobject lattice of a fixed object $`E`.
+The central charge of a subquotient $`X / K` of $`E`, for subobjects $`K \le X`, is the difference
+of the central charges of $`X` and $`K`, so phases of subquotients are computed from a function on
+the lattice of subobjects. The second isomorphism theorem
+({name}`CategoryTheory.Subobject.cokernelOfLEInfIsoCokernelOfLESup`) makes this function modular.
 
-For subobjects `K < X`, a *maximal destabilising quotient* of `X / K` is a quotient `X / M`, with
-`K ≤ M < X`, whose phase is at most that of every nonzero quotient `X / L` of `X / K`, with
-equality only if `M ≤ L`; it is semistable. It exists by induction along the chain condition on
-quotients: if `X / K` is not semistable, the chain condition on subobjects gives a semistable
-subobject `A / K` of larger phase, and a maximal destabilising quotient of `X / A` is one of
-`X / K`. The Harder–Narasimhan filtration of `E` is then built by induction along the chain
-condition on subobjects: a filtration of the kernel `M` of a maximal destabilising quotient of
-`X`, followed by `X / M`.
+For subobjects $`K < X`, a _maximal destabilising quotient_ of $`X / K` is a quotient $`X / M`, with
+$`K \le M < X`, whose phase is at most that of every nonzero quotient $`X / L` of $`X / K`, with
+equality only if $`M \le L`; it is semistable. It exists by induction along the chain condition on
+quotients: if $`X / K` is not semistable, the chain condition on subobjects gives a semistable
+subobject $`A / K` of larger phase, and a maximal destabilising quotient of $`X / A` is one of
+$`X / K`. The Harder–Narasimhan filtration of $`E` is then built by induction along the chain
+condition on subobjects: a filtration of the kernel $`M` of a maximal destabilising quotient of
+$`X`, followed by $`X / M`.
 
 ## References
 
-* Tom Bridgeland, *Stability conditions on triangulated categories*, Ann. of Math. 166 (2007),
+* Tom Bridgeland, _Stability conditions on triangulated categories_, Ann. of Math. 166 (2007),
   Definition 2.3 and Proposition 2.4 with its proof.
 -/
 
@@ -78,7 +83,7 @@ namespace StabilityFunction
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [EssentiallySmall.{w} C]
 
-/-- A stability function has the *Harder–Narasimhan property* if every object has a
+/-- A stability function has the _Harder–Narasimhan property_ if every object has a
 Harder–Narasimhan filtration (Bridgeland, after Definition 2.3). -/
 structure HasHNProperty (Z : StabilityFunction C) : Prop where
   /-- Every object has a Harder–Narasimhan filtration. -/
@@ -94,22 +99,23 @@ variable (Z : StabilityFunction C) {E : C}
 private noncomputable def ch (A : Subobject E) : ℂ :=
   Z.centralCharge (AbelianK0.of (A : C))
 
-/-- The argument of the central charge of the subquotient `X / K`, for subobjects `K ≤ X`. -/
+/-- The argument of the central charge of the subquotient $`X / K`, for subobjects $`K \le X`. -/
 private noncomputable def ar (K X : Subobject E) : ℝ :=
   (ch Z X - ch Z K).arg
 
-/-- The central charge of an object presented as a subquotient `Q.Z / Q.B` of `E`. -/
+/-- The central charge of an object presented as a subquotient {lean}`Q.Z` / {lean}`Q.B` of
+{lean}`E`. -/
 private lemma centralCharge_of_presentation {Y : C} (Q : SubquotientPresentation E Y) :
     Z.centralCharge (AbelianK0.of Y) = ch Z Q.Z - ch Z Q.B := by
   rw [AbelianK0.of_eq_sub_of_subquotientPresentation Q, map_sub, ch, ch]
 
-/-- The central charge of a subquotient `X / K`. -/
+/-- The central charge of a subquotient $`X / K`. -/
 private lemma centralCharge_cokernel_ofLE {K X : Subobject E} (h : K ≤ X) :
     Z.centralCharge (AbelianK0.of (cokernel (Subobject.ofLE K X h))) = ch Z X - ch Z K := by
   rw [AbelianK0.of_cokernel_ofLE, map_sub, ch, ch]
 
-/-- A subobject `S` of a subquotient `X / K` has the central charge of `L / K`, where `L` is the
-preimage of `S` in `E`. -/
+/-- A subobject {lean}`S` of a subquotient $`X / K` has the central charge of $`L / K`, where $`L`
+is the preimage of {lean}`S` in {lean}`E`. -/
 private lemma centralCharge_subobject_cokernel_ofLE {K X : Subobject E} (h : K ≤ X)
     (S : Subobject (cokernel (Subobject.ofLE K X h))) :
     Z.centralCharge (AbelianK0.of (S : C)) =
@@ -121,20 +127,20 @@ private lemma centralCharge_subobject_cokernel_ofLE {K X : Subobject E} (h : K �
   rw [← hS, AbelianK0.of_eq_add_of_cokernel (Subobject.ofLE ⊥ S bot_le),
     AbelianK0.of_eq_zero_of_isZero ((isZero_zero C).of_iso Subobject.botCoeIsoZero), zero_add]
 
-/-- The phase of a subquotient `X / K`. -/
+/-- The phase of a subquotient $`X / K`. -/
 private lemma phase_cokernel_ofLE {K X : Subobject E} (h : K ≤ X) :
     Z.phase (cokernel (Subobject.ofLE K X h)) = ar Z K X / Real.pi := by
   rw [phase_apply, centralCharge_cokernel_ofLE, ar]
 
-/-- The phase of a subobject `S` of a subquotient `X / K` is that of `L / K`, where `L` is the
-preimage of `S` in `E`. -/
+/-- The phase of a subobject {lean}`S` of a subquotient $`X / K` is that of $`L / K`, where $`L` is
+the preimage of {lean}`S` in {lean}`E`. -/
 private lemma phase_subobject_cokernel_ofLE {K X : Subobject E} (h : K ≤ X)
     (S : Subobject (cokernel (Subobject.ofLE K X h))) :
     Z.phase (S : C) = ar Z K ((SubquotientPresentation.quotient K X h).preimage S) / Real.pi := by
   rw [phase_apply, centralCharge_subobject_cokernel_ofLE, ar]
 
-/-- The phase of the quotient of a subquotient `X / K` by a subobject `S` is that of `X / L`,
-where `L` is the preimage of `S` in `E`. -/
+/-- The phase of the quotient of a subquotient $`X / K` by a subobject {lean}`S` is that of
+$`X / L`, where $`L` is the preimage of {lean}`S` in {lean}`E`. -/
 private lemma phase_cokernel_arrow_cokernel_ofLE {K X : Subobject E} (h : K ≤ X)
     (S : Subobject (cokernel (Subobject.ofLE K X h))) :
     Z.phase (cokernel S.arrow) =
@@ -151,8 +157,8 @@ private lemma ar_pos {K X : Subobject E} (h : K < X) : 0 < ar Z K X := by
   rw [phase_cokernel_ofLE] at hpos
   exact (div_pos_iff_of_pos_right Real.pi_pos).1 hpos
 
-/-- **See-saw for subquotients.** For `K < L < X`, the phase of `L / K` is at most that of
-`X / K` exactly when the phase of `X / K` is at most that of `X / L`. -/
+/-- *See-saw for subquotients.* For $`K < L < X`, the phase of $`L / K` is at most that of
+$`X / K` exactly when the phase of $`X / K` is at most that of $`X / L`. -/
 private lemma ar_le_ar_iff {K L X : Subobject E} (hKL : K < L) (hLX : L < X) :
     ar Z K L ≤ ar Z K X ↔ ar Z K X ≤ ar Z L X := by
   have hKL' := ar_pos Z hKL
@@ -169,40 +175,41 @@ private lemma ar_le_ar_iff {K L X : Subobject E} (hKL : K < L) (hLX : L < X) :
   simp only [Complex.sub_re, Complex.sub_im]
   constructor <;> intro h <;> linarith
 
-/-- **Strict see-saw for subquotients.** For `K < L < X`, the phase of `X / K` is less than that
-of `L / K` exactly when the phase of `X / L` is less than that of `X / K`. -/
+/-- *Strict see-saw for subquotients.* For $`K < L < X`, the phase of $`X / K` is less than that
+of $`L / K` exactly when the phase of $`X / L` is less than that of $`X / K`. -/
 private lemma ar_lt_ar_iff {K L X : Subobject E} (hKL : K < L) (hLX : L < X) :
     ar Z K X < ar Z K L ↔ ar Z L X < ar Z K X :=
   lt_iff_lt_of_le_iff_le (ar_le_ar_iff Z hKL hLX)
 
-/-- For `K < L < X`, if the phases of `L / K` and `X / L` are at least `ψ`, the first one
-strictly, then the phase of `X / K` is greater than `ψ`. -/
+/-- For $`K < L < X`, if the phases of $`L / K` and $`X / L` are at least {lean}`ψ`, the first one
+strictly, then the phase of $`X / K` is greater than {lean}`ψ`. -/
 private lemma lt_ar_of_lt_of_le {K L X : Subobject E} (hKL : K < L) (hLX : L < X) {ψ : ℝ}
     (h₁ : ψ < ar Z K L) (h₂ : ψ ≤ ar Z L X) : ψ < ar Z K X := by
   by_contra! h
   have h₃ : ar Z L X < ar Z K X := (ar_lt_ar_iff Z hKL hLX).1 (h.trans_lt h₁)
   linarith
 
-/-- The second isomorphism theorem: `(A ⊔ L) / L` and `A / (A ⊓ L)` have the same phase. -/
+/-- The second isomorphism theorem: $`(A \sqcup L) / L` and $`A / (A \sqcap L)` have the same phase.
+-/
 private lemma ar_sup_eq (A L : Subobject E) : ar Z L (A ⊔ L) = ar Z (A ⊓ L) A := by
   have h := congrArg Z.centralCharge
     (AbelianK0.of_congr (Subobject.cokernelOfLEInfIsoCokernelOfLESup A L))
   rw [centralCharge_cokernel_ofLE, centralCharge_cokernel_ofLE] at h
   rw [ar, ar, h]
 
-/-- The lattice form of semistability of a subquotient `X / K`: it is nonzero, and no nonzero
-subobject `L / K` has larger phase. -/
+/-- The lattice form of semistability of a subquotient $`X / K`: it is nonzero, and no nonzero
+subobject $`L / K` has larger phase. -/
 private def SS (K X : Subobject E) : Prop :=
   K < X ∧ ∀ L, K < L → L ≤ X → ar Z K L ≤ ar Z K X
 
-/-- A semistable subquotient `X / K` has phase at most that of each of its nonzero quotients. -/
+/-- A semistable subquotient $`X / K` has phase at most that of each of its nonzero quotients. -/
 private lemma SS.ar_le_ar {K X : Subobject E} (h : SS Z K X) {L : Subobject E} (hKL : K ≤ L)
     (hLX : L < X) : ar Z K X ≤ ar Z L X := by
   rcases hKL.lt_or_eq with hKL | rfl
   · exact (ar_le_ar_iff Z hKL hLX).1 (h.2 L hKL hLX.le)
   · exact le_rfl
 
-/-- A nonzero subquotient `X / K` whose nonzero quotients have phase at least its own is
+/-- A nonzero subquotient $`X / K` whose nonzero quotients have phase at least its own is
 semistable. -/
 private lemma ss_of_forall {K X : Subobject E} (hKX : K < X)
     (h : ∀ L, K ≤ L → L < X → ar Z K X ≤ ar Z L X) : SS Z K X := by
@@ -224,7 +231,7 @@ private lemma isSemistable_cokernel_ofLE {K X : Subobject E} (h : K ≤ X) (hss 
     phase_cokernel_ofLE]
   exact div_le_div_of_nonneg_right (hss.2 _ hKL (P.preimage_le_Z _)) Real.pi_pos.le
 
-/-- A nonzero subquotient `Y / K` which is not semistable has a nonzero proper subobject `L / K`
+/-- A nonzero subquotient $`Y / K` which is not semistable has a nonzero proper subobject $`L / K`
 of larger phase. -/
 private lemma exists_lt_ar_of_not_ss {K Y : Subobject E} (hKY : K < Y) (hY : ¬ SS Z K Y) :
     ∃ L, K < L ∧ L < Y ∧ ar Z K Y < ar Z K L := by
@@ -233,13 +240,13 @@ private lemma exists_lt_ar_of_not_ss {K Y : Subobject E} (hKY : K < Y) (hY : ¬ 
     exact hY ⟨hKY, hc⟩
   exact ⟨L, hKL, hLY.lt_of_ne (by rintro rfl; exact lt_irrefl _ hlt), hlt⟩
 
-/-- `X / M` is a maximal destabilising quotient of `X / K`: a nonzero quotient whose phase is at
-most that of every nonzero quotient `X / L` of `X / K`, with equality only if `M ≤ L`. -/
+/-- $`X / M` is a maximal destabilising quotient of $`X / K`: a nonzero quotient whose phase is at
+most that of every nonzero quotient $`X / L` of $`X / K`, with equality only if $`M \le L`. -/
 private def IsMDQ (K X M : Subobject E) : Prop :=
   K ≤ M ∧ M < X ∧ ∀ L, K ≤ L → L < X → ar Z M X ≤ ar Z L X ∧ (ar Z L X = ar Z M X → M ≤ L)
 
-/-- A maximal destabilising quotient `X / M` has phase less than that of every nonzero quotient
-`X / L` of `X / K` with `M ≰ L`. -/
+/-- A maximal destabilising quotient $`X / M` has phase less than that of every nonzero quotient
+$`X / L` of $`X / K` with $`M \not\le L`. -/
 private lemma IsMDQ.ar_lt {K X M L : Subobject E} (h : IsMDQ Z K X M) (hKL : K ≤ L) (hLX : L < X)
     (hML : ¬ M ≤ L) : ar Z M X < ar Z L X :=
   (h.2.2 L hKL hLX).1.lt_of_ne fun e => hML ((h.2.2 L hKL hLX).2 e.symm)
@@ -248,8 +255,8 @@ private lemma IsMDQ.ar_lt {K X M L : Subobject E} (h : IsMDQ Z K X M) (hKL : K �
 private lemma IsMDQ.ss {K X M : Subobject E} (h : IsMDQ Z K X M) : SS Z M X :=
   ss_of_forall Z h.2.1 fun L hML hLX => (h.2.2 L (h.1.trans hML) hLX).1
 
-/-- Under the chain condition on subobjects of subquotients `· / K`, each nonzero `Y / K` has a
-semistable subobject `A / K` of phase at least that of `Y / K`. -/
+/-- Under the chain condition on subobjects of subquotients $`\cdot / K`, each nonzero $`Y / K` has
+a semistable subobject $`A / K` of phase at least that of $`Y / K`. -/
 private lemma exists_ss {K : Subobject E}
     (hS : WellFounded fun A B : Subobject E => K < A ∧ A < B ∧ ar Z K B < ar Z K A)
     (Y : Subobject E) (hKY : K < Y) :
@@ -263,7 +270,7 @@ private lemma exists_ss {K : Subobject E}
   obtain ⟨A, hKA, hAL, hA, hle⟩ := ih L ⟨hKL, hLY, hlt⟩ hKL
   exact ⟨A, hKA, hAL.trans hLY.le, hA, hlt.le.trans hle⟩
 
-/-- Under both chain conditions, each nonzero subquotient `X / K` has a maximal destabilising
+/-- Under both chain conditions, each nonzero subquotient $`X / K` has a maximal destabilising
 quotient (the first step of the proof of Bridgeland's Proposition 2.4). -/
 private lemma exists_isMDQ {X : Subobject E}
     (hS : ∀ K : Subobject E, WellFounded fun A B : Subobject E =>
@@ -299,7 +306,7 @@ private lemma exists_isMDQ {X : Subobject E}
     exact lt_ar_of_lt_of_le Z (right_lt_sup.2 hAL) hsupX' hsup (hM _ le_sup_left hsupX').1
   exact ⟨hlt.le, fun h => (hlt.ne' h).elim⟩
 
-/-- A Harder–Narasimhan filtration of `X / ⊥`, in the lattice of subobjects of `E`. -/
+/-- A Harder–Narasimhan filtration of $`X / \bot`, in the lattice of subobjects of {lean}`E`. -/
 private structure LatticeHN (X : Subobject E) where
   n : ℕ
   chain : ℕ → Subobject E
@@ -309,7 +316,7 @@ private structure LatticeHN (X : Subobject E) where
   ss (i : ℕ) : i < n → SS Z (chain i) (chain (i + 1))
   ar_lt ⦃i j : ℕ⦄ : i < j → j < n → ar Z (chain j) (chain (j + 1)) < ar Z (chain i) (chain (i + 1))
 
-/-- The filtration `⊥ ≤ X` of a semistable `X / ⊥`, with one factor. -/
+/-- The filtration $`\bot \le X` of a semistable $`X / \bot`, with one factor. -/
 private noncomputable def LatticeHN.single {X : Subobject E} (h : SS Z ⊥ X) : LatticeHN Z X where
   n := 1
   chain i := if i = 0 then ⊥ else X
@@ -323,23 +330,26 @@ private noncomputable def LatticeHN.single {X : Subobject E} (h : SS Z ⊥ X) : 
     simpa using h
   ar_lt _ _ _ _ := by omega
 
-/-- The chain of `LatticeHN.snoc`: the chain of `F` up to index `F.n`, then `X`. -/
+/-- The chain of {forward}`CategoryTheory.StabilityFunction.LatticeHN.snoc`: the chain of {lean}`F`
+up to index {name}`CategoryTheory.StabilityFunction.LatticeHN.n` of {lean}`F`, then {lean}`X`. -/
 private noncomputable def LatticeHN.snocChain {M : Subobject E} (F : LatticeHN Z M)
     (X : Subobject E) (i : ℕ) : Subobject E :=
   if i ≤ F.n then F.chain i else X
 
-/-- Up to index `F.n`, the chain of `LatticeHN.snoc` is that of `F`. -/
+/-- Up to index {name}`CategoryTheory.StabilityFunction.LatticeHN.n` of {lean}`F`, the chain of
+{forward}`CategoryTheory.StabilityFunction.LatticeHN.snoc` is that of {lean}`F`. -/
 private lemma LatticeHN.snocChain_of_le {M : Subobject E} (F : LatticeHN Z M) (X : Subobject E)
     {i : ℕ} (hi : i ≤ F.n) : F.snocChain Z X i = F.chain i :=
   ite_eq_left hi
 
-/-- After index `F.n`, the chain of `LatticeHN.snoc` is `X`. -/
+/-- After index {name}`CategoryTheory.StabilityFunction.LatticeHN.n` of {lean}`F`, the chain of
+{forward}`CategoryTheory.StabilityFunction.LatticeHN.snoc` is {lean}`X`. -/
 private lemma LatticeHN.snocChain_of_lt {M : Subobject E} (F : LatticeHN Z M) (X : Subobject E)
     {i : ℕ} (hi : F.n < i) : F.snocChain Z X i = X :=
   ite_eq_right (by omega)
 
-/-- A filtration of `M` followed by a semistable `X / M` whose phase is smaller than that of every
-factor of the filtration of `M`. -/
+/-- A filtration of {lean}`M` followed by a semistable $`X / M` whose phase is smaller than that of
+every factor of the filtration of {lean}`M`. -/
 private noncomputable def LatticeHN.snoc {M X : Subobject E} (F : LatticeHN Z M) (hMX : SS Z M X)
     (hlt : ∀ i < F.n, ar Z M X < ar Z (F.chain i) (F.chain (i + 1))) : LatticeHN Z X where
   n := F.n + 1
@@ -370,9 +380,9 @@ private noncomputable def LatticeHN.snoc {M X : Subobject E} (F : LatticeHN Z M)
         F.chain_eq _ le_rfl]
       exact hlt i hij
 
-/-- Under both chain conditions, each subobject `X` of `E` has a Harder–Narasimhan filtration in
-the lattice of subobjects: a filtration of the kernel `M` of a maximal destabilising quotient of
-`X`, followed by `X / M`. -/
+/-- Under both chain conditions, each subobject {lean}`X` of {lean}`E` has a Harder–Narasimhan
+filtration in the lattice of subobjects: a filtration of the kernel $`M` of a maximal destabilising
+quotient of {lean}`X`, followed by $`X / M`. -/
 private lemma nonempty_latticeHN
     (hS : ∀ K : Subobject E, WellFounded fun A B : Subobject E =>
       K < A ∧ A < B ∧ ar Z K B < ar Z K A)
@@ -412,7 +422,7 @@ private lemma nonempty_latticeHN
   · exact (F.ar_lt h (by omega)).le
   · exact le_rfl
 
-/-- Under the chain conditions on the subquotients of `E`, the object `E` has a
+/-- Under the chain conditions on the subquotients of {lean}`E`, the object {lean}`E` has a
 Harder–Narasimhan filtration. -/
 private lemma nonempty_hnFiltration_of_wellFounded
     (hS : ∀ K : Subobject E, WellFounded fun A B : Subobject E =>
@@ -434,11 +444,12 @@ private lemma nonempty_hnFiltration_of_wellFounded
 
 end Lattice
 
-/-- **Bridgeland, Proposition 2.4.** A stability function has the Harder–Narasimhan property if
-there is no infinite chain of subobjects `⋯ ⊂ E₃ ⊂ E₂ ⊂ E₁` of an object `E₁` with strictly
-increasing phases, and no infinite chain of quotients `E₁ ↠ E₂ ↠ E₃ ↠ ⋯` with strictly
-decreasing phases. The second condition is stated through the kernels of the quotients, which
-form an increasing chain of subobjects of `E₁`. -/
+/-- *Bridgeland, Proposition 2.4.* A stability function has the Harder–Narasimhan property if there
+is no infinite chain of subobjects $`\cdots \subset E_3 \subset E_2 \subset E_1` of an object $`E_1`
+with strictly increasing phases, and no infinite chain of quotients
+$`E_1 \twoheadrightarrow E_2 \twoheadrightarrow E_3 \twoheadrightarrow \cdots` with strictly
+decreasing phases. The second condition is stated through the kernels of the quotients, which form
+an increasing chain of subobjects of $`E_1`. -/
 theorem hasHNProperty_of_wellFounded {Z : StabilityFunction C}
     (hsub : ∀ E : C, WellFounded fun A B : Subobject E =>
       A < B ∧ Z.phase (B : C) < Z.phase (A : C))

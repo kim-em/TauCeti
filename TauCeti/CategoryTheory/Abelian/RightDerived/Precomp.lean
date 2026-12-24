@@ -6,40 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Abelian.AcyclicResolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right derived functors of a composite with an exact functor
 
-Let `H : C ⥤ C'` be an exact functor between abelian categories and `G : C' ⥤ D` an additive
-functor, and let `P` be a class of objects of `C'` adapted to `G` in the sense of
-`CategoryTheory.Functor.rightDerivedObjIsoOfResolution`: it contains the injective objects, it is
-closed under cokernels of monomorphisms between its objects, and `G` is exact on its short exact
-sequences. If `H` sends injective objects into `P`, then `H` sends an injective resolution of `X`
-to a `P`-resolution of `H.obj X`, which computes `RⁿG (H X)`. Hence for every additive `F` with
-`F ≅ H ⋙ G`,
+Let $`H : C \to C'` be an exact functor between abelian categories and $`G : C' \to D` an additive
+functor, and let $`P` be a class of objects of $`C'` adapted to $`G` in the sense of
+{name}`CategoryTheory.Functor.rightDerivedObjIsoOfResolution`: it contains the injective objects, it
+is closed under cokernels of monomorphisms between its objects, and $`G` is exact on its short exact
+sequences. If $`H` sends injective objects into $`P`, then $`H` sends an injective resolution of
+$`X` to a $`P`-resolution of $`H(X)`, which computes $`R^nG(H(X))`. Hence for every additive $`F`
+with $`F \cong H \circ G`,
 
-`RⁿF ≅ H ⋙ RⁿG`
+$`R^nF \cong H \circ R^nG`
 
-(`CategoryTheory.Functor.rightDerivedPrecompIsoOfAdapted`). This is the degenerate case, for an
-exact `H`, of the Grothendieck spectral sequence `RᵖG (RᵠH X) ⇒ R^{p+q}(H ⋙ G) X`. When `H` also
-preserves injective objects, `CategoryTheory.Functor.rightDerivedPrecompIso` gives such an
-isomorphism without an adapted class. The typical application is a functor `H` which does not
-preserve injective objects but sends them to acyclic objects, such as the functor `M ↦ M~` from
-modules over a Noetherian ring `A` to sheaves on `Spec A`, which sends injective modules to
-flasque sheaves.
+({forward}`CategoryTheory.Functor.rightDerivedPrecompIsoOfAdapted`). This is the degenerate case,
+for an exact $`H`, of the Grothendieck spectral sequence
+$`R^pG(R^qH(X)) \Rightarrow R^{p+q}(H \circ G)(X)`. When $`H` also preserves injective objects,
+{name (scope := "TauCeti.CategoryTheory.Abelian.RightDerived")}`CategoryTheory.Functor.rightDerivedPrecompIso`
+gives such an isomorphism without an adapted class. The typical application is a functor $`H` which
+does not preserve injective objects but sends them to acyclic objects, such as the functor
+$`M \mapsto \tilde{M}` from modules over a Noetherian ring $`A` to sheaves on
+$`\operatorname{Spec} A`, which sends injective modules to flasque sheaves.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.rightDerivedPrecompIsoOfAdapted`: the natural isomorphism
-  `RⁿF ≅ H ⋙ RⁿG`.
-* `CategoryTheory.Functor.rightDerivedPrecompIsoOfAdapted_hom_app_comp`: its component at `X`,
-  computed through any injective resolution `I` of `X`: followed by the computation of
-  `RⁿG (H X)` by the resolution `H(I)`, it is the computation of `RⁿF X` by `I` followed by the
-  map induced by `F ≅ H ⋙ G` on `F(I)`.
+* {forward}`CategoryTheory.Functor.rightDerivedPrecompIsoOfAdapted`: the natural isomorphism
+  $`R^nF \cong H \circ R^nG`.
+* {forward}`CategoryTheory.Functor.rightDerivedPrecompIsoOfAdapted_hom_app_comp`: its component at
+  $`X`, computed through any injective resolution $`I` of $`X`: followed by the computation of
+  $`R^nG(H(X))` by the resolution $`H(I)`, it is the computation of $`R^nF X` by $`I` followed by
+  the map induced by $`F \cong H \circ G` on $`F(I)`.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
   Mathematics 38, §5.8 (the Grothendieck spectral sequence).
 -/
 
@@ -68,8 +72,8 @@ variable [HasInjectiveResolutions C] [EnoughInjectives C']
   (hH : ∀ Y : C, Injective Y → P (H.obj Y))
   (F : C ⥤ D) [F.Additive] (e : F ≅ H ⋙ G)
 
-/-- The component at `X` of `rightDerivedPrecompIsoOfAdapted`, computed through the injective
-resolution `I` of `X`. -/
+/-- The component at {lean}`X` of {forward}`rightDerivedPrecompIsoOfAdapted`, computed through the
+injective resolution {lean}`I` of {lean}`X`. -/
 private def rightDerivedPrecompObjIso {X : C} (I : InjectiveResolution X) (n : ℕ) :
     (F.rightDerived n).obj X ≅ (G.rightDerived n).obj (H.obj X) :=
   I.isoRightDerivedObj F n ≪≫
@@ -77,8 +81,8 @@ private def rightDerivedPrecompObjIso {X : C} (I : InjectiveResolution X) (n : �
     (G.rightDerivedObjIsoOfResolution P hinj hP hG (H.mapResolutionι I)
       (fun n ↦ hH _ (I.injective n)) n).symm
 
-/-- `rightDerivedPrecompObjIso` is natural with respect to any morphism of injective resolutions
-`φ : I ⟶ J` lifting `f : X ⟶ Y`. -/
+/-- {name}`rightDerivedPrecompObjIso` is natural with respect to any morphism of injective
+resolutions $`\varphi : I \longrightarrow J` lifting $`f : X \longrightarrow Y`. -/
 private lemma rightDerivedPrecompObjIso_hom_naturality {X Y : C} (f : X ⟶ Y)
     (I : InjectiveResolution X) (J : InjectiveResolution Y) (φ : I.cocomplex ⟶ J.cocomplex)
     (comm : I.ι.f 0 ≫ φ.f 0 = f ≫ J.ι.f 0) (n : ℕ) :
@@ -109,20 +113,22 @@ private lemma rightDerivedPrecompObjIso_hom_naturality {X Y : C} (f : X ⟶ Y)
   exact e.hom.naturality (φ.f k)
 
 include hinj hP hG hH in
-/-- **Right derived functors of a composite with an exact functor.** Let `H` be an exact functor
-sending injective objects into a class `P` adapted to `G` (see
-`CategoryTheory.Functor.rightDerivedObjIsoOfResolution`). For every additive `F ≅ H ⋙ G`,
-`RⁿF ≅ H ⋙ RⁿG`. Its component at `X` is computed through any injective resolution of `X` by
-`CategoryTheory.Functor.rightDerivedPrecompIsoOfAdapted_hom_app_comp`. -/
+/-- *Right derived functors of a composite with an exact functor.* Let {lean}`H` be an exact functor
+sending injective objects into a class {lean}`P` adapted to {lean}`G` (see
+{name}`CategoryTheory.Functor.rightDerivedObjIsoOfResolution`). For every additive
+{lean}`F ≅ H ⋙ G`, $`R^nF \cong H \circ R^nG`. Its component at $`X` is computed through any
+injective resolution of $`X` by
+{forward}`CategoryTheory.Functor.rightDerivedPrecompIsoOfAdapted_hom_app_comp`. -/
 def rightDerivedPrecompIsoOfAdapted (n : ℕ) : F.rightDerived n ≅ H ⋙ G.rightDerived n :=
   NatIso.ofComponents
     (fun X ↦ rightDerivedPrecompObjIso H G P hinj hP hG hH F e (injectiveResolution X) n)
     fun f ↦ rightDerivedPrecompObjIso_hom_naturality H G P hinj hP hG hH F e f _ _
       (InjectiveResolution.desc f _ _) (InjectiveResolution.desc_commutes_zero f _ _) n
 
-/-- The component of `rightDerivedPrecompIsoOfAdapted` at `X`, computed through any injective
-resolution `I` of `X`: followed by the computation of `RⁿG (H X)` by the resolution `H(I)`, it is
-the computation of `RⁿF X` by `I` followed by the map induced by `F ≅ H ⋙ G` on `F(I)`. -/
+/-- The component of {name}`rightDerivedPrecompIsoOfAdapted` at {lean}`X`, computed through any
+injective resolution {lean}`I` of {lean}`X`: followed by the computation of $`R^nG(H(X))` by the
+resolution $`H(I)`, it is the computation of $`R^nF X` by {lean}`I` followed by the map induced by
+{lean}`F ≅ H ⋙ G` on $`F(I)`. -/
 @[reassoc]
 lemma rightDerivedPrecompIsoOfAdapted_hom_app_comp {X : C} (I : InjectiveResolution X) (n : ℕ) :
     (rightDerivedPrecompIsoOfAdapted H G P hinj hP hG hH F e n).hom.app X ≫

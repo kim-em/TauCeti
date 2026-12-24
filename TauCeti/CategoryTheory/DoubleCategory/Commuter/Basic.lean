@@ -6,49 +6,56 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Sliding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commuter and cocommuter cells
 
-Let `α : Cell m n f g` be a cell of a pseudo double category, with `m : Loose a b`,
-`n : Loose c d`, `f : a ⟶ c` and `g : b ⟶ d`. When `f` and `g` have companions `F` and `G`,
-sliding them along `α` (`TauCeti.slideCompanionEquiv`) gives the globular cell
-`α_! : m ⊙ g_! ⟶ f_! ⊙ n`; when they have conjoints `F'` and `G'`, sliding them along `α`
-(`TauCeti.slideConjointEquiv`) gives the globular cell `α^* : f^* ⊙ m ⟶ n ⊙ g^*`. The cell `α`
-is a *commuter* (`TauCeti.IsCommuter`) when its frames have companions and `α_!` is invertible,
-and a *cocommuter* (`TauCeti.IsCocommuter`) when its frames have conjoints and `α^*` is
+Let $`\alpha : \operatorname{Cell}(m, n, f, g)` be a cell of a pseudo double category, with
+$`m : \operatorname{Loose}(a, b)`, $`n : \operatorname{Loose}(c, d)`, $`f : a \longrightarrow c` and
+$`g : b \longrightarrow d`. When $`f` and $`g` have companions $`F` and $`G`, sliding them along
+$`\alpha` ({name}`TauCeti.slideCompanionEquiv`) gives the globular cell
+$`\alpha_! : m \odot g_! \longrightarrow f_! \odot n`; when they have conjoints $`F'` and $`G'`,
+sliding them along $`\alpha` ({name}`TauCeti.slideConjointEquiv`) gives the globular cell
+$`\alpha^* : f^* \odot m \longrightarrow n \odot g^*`. The cell $`\alpha` is a _commuter_
+({forward}`TauCeti.IsCommuter`) when its frames have companions and $`\alpha_!` is invertible, and a
+_cocommuter_ ({forward}`TauCeti.IsCocommuter`) when its frames have conjoints and $`\alpha^*` is
 invertible. Neither property depends on the choice of companions or conjoints
-(`TauCeti.isCommuter_iff`, `TauCeti.isCocommuter_iff`).
+({forward}`TauCeti.isCommuter_iff`, {forward}`TauCeti.isCocommuter_iff`).
 
-The slide `α_!` determines `α` as the tight composite of the opcartesian cell
-`Cell m (m ⊙ g_!) (𝟙 a) g`, the slide itself, and the cartesian cell `Cell (f_! ⊙ n) n f (𝟙 d)`.
-Cancelling the outer cells, whichever of them lies over isomorphisms, shows:
+The slide $`\alpha_!` determines $`\alpha` as the tight composite of the opcartesian cell
+$`\operatorname{Cell}(m, m \odot g_!, \mathbb{1}_a, g)`, the slide itself, and the cartesian cell
+$`\operatorname{Cell}(f_! \odot n, n, f, \mathbb{1}_d)`. Cancelling the outer cells, whichever of
+them lies over isomorphisms, shows:
 
-* if `g` is an isomorphism, `α` is a commuter iff it is cartesian
-  (`TauCeti.isCommuter_iff_isCartesianCell`);
-* if `f` is an isomorphism, `α` is a commuter iff it is opcartesian
-  (`TauCeti.isCommuter_iff_isOpcartesianCell`);
-* if both are isomorphisms, `α` is a commuter iff it is invertible
-  (`TauCeti.isCommuter_iff_isIsoCell`),
+* if $`g` is an isomorphism, $`\alpha` is a commuter iff it is cartesian
+  ({forward}`TauCeti.isCommuter_iff_isCartesianCell`);
+* if $`f` is an isomorphism, $`\alpha` is a commuter iff it is opcartesian
+  ({forward}`TauCeti.isCommuter_iff_isOpcartesianCell`);
+* if both are isomorphisms, $`\alpha` is a commuter iff it is invertible
+  ({forward}`TauCeti.isCommuter_iff_isIsoCell`),
 
-and dually for cocommuters, with the roles of `f` and `g` exchanged. In particular a cartesian
-cell of a restriction along `(f, 𝟙)` is a commuter, a cartesian cell of a restriction along
-`(𝟙, g)` is a cocommuter, and every invertible cell whose frames have companions (resp.
+and dually for cocommuters, with the roles of $`f` and $`g` exchanged. In particular a cartesian
+cell of a restriction along $`(f, 𝟙)` is a commuter, a cartesian cell of a restriction along
+$`(𝟙, g)` is a cocommuter, and every invertible cell whose frames have companions (resp.
 conjoints) is a commuter (resp. a cocommuter). The unit cell of a tight arrow is a commuter and a
-cocommuter (`TauCeti.isCommuter_unitCell`, `TauCeti.isCocommuter_unitCell`).
+cocommuter ({forward}`TauCeti.isCommuter_unitCell`, {forward}`TauCeti.isCocommuter_unitCell`).
 
 ## Main declarations
 
-* `TauCeti.IsCommuter`, `TauCeti.IsCocommuter`, with `TauCeti.isCommuter_iff` and
-  `TauCeti.isCocommuter_iff`.
-* `TauCeti.isIsoCell_slideCompanionEquiv_iff_isCartesianCell`,
-  `TauCeti.isIsoCell_slideCompanionEquiv_iff_isOpcartesianCell` and their conjoint versions.
-* `TauCeti.isCommuter_iff_isIsoCell`, `TauCeti.isCocommuter_iff_isIsoCell`.
+* {forward}`TauCeti.IsCommuter`, {forward}`TauCeti.IsCocommuter`, with
+  {forward}`TauCeti.isCommuter_iff` and {forward}`TauCeti.isCocommuter_iff`.
+* {forward}`TauCeti.isIsoCell_slideCompanionEquiv_iff_isCartesianCell`,
+  {forward}`TauCeti.isIsoCell_slideCompanionEquiv_iff_isOpcartesianCell` and their conjoint
+  versions.
+* {forward}`TauCeti.isCommuter_iff_isIsoCell`, {forward}`TauCeti.isCocommuter_iff_isIsoCell`.
 
 ## References
 
-* E. Patterson, *Transposing cartesian and other structure in double categories*, Journal of Pure
-  and Applied Algebra **230** (2026), no. 4, 108233
+* E. Patterson, _Transposing cartesian and other structure in double categories_, Journal of Pure
+  and Applied Algebra *230* (2026), no. 4, 108233
   ([arXiv:2404.08835v3](https://arxiv.org/abs/2404.08835v3)), Lemmas A.3 and A.4, Remark A.5,
   Definition A.6 and Lemma A.7 (arXiv version 3 numbering).
 -/
@@ -69,9 +76,10 @@ variable {a b c d : D} {m : Loose a b} {n : Loose c d} {f : a ⟶ c} {g : b ⟶ 
 
 section Commuter
 
-/-- A cell `α : Cell m n f g` is a *commuter* when its frames `f` and `g` have companions and the
-globular cell `α_! : m ⊙ g_! ⟶ f_! ⊙ n` obtained by sliding them along `α` is invertible. The
-choice of companions does not matter (`TauCeti.isCommuter_iff`). -/
+/-- A cell {lean}`α : Cell m n f g` is a _commuter_ when its frames {lean}`f` and {lean}`g` have
+companions and the globular cell $`\alpha_! : m \odot g_! \longrightarrow f_! \odot n` obtained by
+sliding them along {lean}`α` is invertible. The choice of companions does not matter
+({forward}`TauCeti.isCommuter_iff`). -/
 def IsCommuter (α : Cell m n f g) : Prop :=
   ∃ (F : Companion f) (G : Companion g), IsIsoCell (slideCompanionEquiv F G α)
 
@@ -95,8 +103,8 @@ theorem isCommuter_iff (F : Companion f) (G : Companion g) (α : Cell m n f g) :
   ⟨fun ⟨F', G', _⟩ => (isIsoCell_slideCompanionEquiv_iff F' F G' G α).mp ‹_›,
     fun h => ⟨F, G, h⟩⟩
 
-/-- When `g` is an isomorphism, the slide `α_!` of a cell `α : Cell m n f g` along companions is
-invertible iff `α` is cartesian. -/
+/-- When {lean}`g` is an isomorphism, the slide $`\alpha_!` of a cell {lean}`α : Cell m n f g` along
+companions is invertible iff {lean}`α` is cartesian. -/
 theorem isIsoCell_slideCompanionEquiv_iff_isCartesianCell [IsIso g] (F : Companion f)
     (G : Companion g) (α : Cell m n f g) :
     IsIsoCell (slideCompanionEquiv F G α) ↔ IsCartesianCell α := by
@@ -114,8 +122,8 @@ theorem isIsoCell_slideCompanionEquiv_iff_isCartesianCell [IsIso g] (F : Compani
     (IsCartesianCell.iso_vcomp_iff (Extension.ofCompanionRight m G).cell s
       (Category.id_comp (𝟙 a)) (Category.comp_id g))).symm
 
-/-- When `f` is an isomorphism, the slide `α_!` of a cell `α : Cell m n f g` along companions is
-invertible iff `α` is opcartesian. -/
+/-- When {lean}`f` is an isomorphism, the slide $`\alpha_!` of a cell {lean}`α : Cell m n f g` along
+companions is invertible iff {lean}`α` is opcartesian. -/
 theorem isIsoCell_slideCompanionEquiv_iff_isOpcartesianCell [IsIso f] (F : Companion f)
     (G : Companion g) (α : Cell m n f g) :
     IsIsoCell (slideCompanionEquiv F G α) ↔ IsOpcartesianCell α := by
@@ -130,15 +138,15 @@ theorem isIsoCell_slideCompanionEquiv_iff_isOpcartesianCell [IsIso f] (F : Compa
     (IsOpcartesianCell.vcomp_iff_of_isOpcartesianCell (Extension.ofCompanionRight m G).cell s
       (Category.id_comp (𝟙 a)) (Category.comp_id g) (hα := Extension.isOpcartesianCell _))).symm
 
-/-- When `g` is an isomorphism and `f`, `g` have companions, a cell `α : Cell m n f g` is a
-commuter iff it is cartesian. For instance, the cartesian cell of a restriction along `(f, 𝟙)` is
-a commuter. -/
+/-- When {lean}`g` is an isomorphism and {lean}`f`, {lean}`g` have companions, a cell
+{lean}`α : Cell m n f g` is a commuter iff it is cartesian. For instance, the cartesian cell of a
+restriction along $`(f, 𝟙)` is a commuter. -/
 theorem isCommuter_iff_isCartesianCell [IsIso g] (F : Companion f) (G : Companion g)
     (α : Cell m n f g) : IsCommuter α ↔ IsCartesianCell α :=
   (isCommuter_iff F G α).trans (isIsoCell_slideCompanionEquiv_iff_isCartesianCell F G α)
 
-/-- When `f` is an isomorphism and `f`, `g` have companions, a cell `α : Cell m n f g` is a
-commuter iff it is opcartesian. -/
+/-- When {lean}`f` is an isomorphism and {lean}`f`, {lean}`g` have companions, a cell
+{lean}`α : Cell m n f g` is a commuter iff it is opcartesian. -/
 theorem isCommuter_iff_isOpcartesianCell [IsIso f] (F : Companion f) (G : Companion g)
     (α : Cell m n f g) : IsCommuter α ↔ IsOpcartesianCell α :=
   (isCommuter_iff F G α).trans (isIsoCell_slideCompanionEquiv_iff_isOpcartesianCell F G α)
@@ -162,9 +170,10 @@ end Commuter
 
 section Cocommuter
 
-/-- A cell `α : Cell m n f g` is a *cocommuter* when its frames `f` and `g` have conjoints and the
-globular cell `α^* : f^* ⊙ m ⟶ n ⊙ g^*` obtained by sliding them along `α` is invertible. The
-choice of conjoints does not matter (`TauCeti.isCocommuter_iff`). -/
+/-- A cell {lean}`α : Cell m n f g` is a _cocommuter_ when its frames {lean}`f` and {lean}`g` have
+conjoints and the globular cell $`\alpha^* : f^* \odot m \longrightarrow n \odot g^*` obtained by
+sliding them along {lean}`α` is invertible. The choice of conjoints does not matter
+({forward}`TauCeti.isCocommuter_iff`). -/
 def IsCocommuter (α : Cell m n f g) : Prop :=
   ∃ (F' : Conjoint f) (G' : Conjoint g), IsIsoCell (slideConjointEquiv F' G' α)
 
@@ -189,8 +198,8 @@ theorem isCocommuter_iff (F' : Conjoint f) (G' : Conjoint g) (α : Cell m n f g)
   ⟨fun ⟨F'', G'', _⟩ => (isIsoCell_slideConjointEquiv_iff F'' F' G'' G' α).mp ‹_›,
     fun h => ⟨F', G', h⟩⟩
 
-/-- When `f` is an isomorphism, the slide `α^*` of a cell `α : Cell m n f g` along conjoints is
-invertible iff `α` is cartesian. -/
+/-- When {lean}`f` is an isomorphism, the slide $`\alpha^*` of a cell {lean}`α : Cell m n f g` along
+conjoints is invertible iff {lean}`α` is cartesian. -/
 theorem isIsoCell_slideConjointEquiv_iff_isCartesianCell [IsIso f] (F' : Conjoint f)
     (G' : Conjoint g) (α : Cell m n f g) :
     IsIsoCell (slideConjointEquiv F' G' α) ↔ IsCartesianCell α := by
@@ -208,8 +217,8 @@ theorem isIsoCell_slideConjointEquiv_iff_isCartesianCell [IsIso f] (F' : Conjoin
     (IsCartesianCell.iso_vcomp_iff (Extension.ofConjointLeft F' m).cell s
       (Category.comp_id f) (Category.id_comp (𝟙 b)))).symm
 
-/-- When `g` is an isomorphism, the slide `α^*` of a cell `α : Cell m n f g` along conjoints is
-invertible iff `α` is opcartesian. -/
+/-- When {lean}`g` is an isomorphism, the slide $`\alpha^*` of a cell {lean}`α : Cell m n f g` along
+conjoints is invertible iff {lean}`α` is opcartesian. -/
 theorem isIsoCell_slideConjointEquiv_iff_isOpcartesianCell [IsIso g] (F' : Conjoint f)
     (G' : Conjoint g) (α : Cell m n f g) :
     IsIsoCell (slideConjointEquiv F' G' α) ↔ IsOpcartesianCell α := by
@@ -224,15 +233,15 @@ theorem isIsoCell_slideConjointEquiv_iff_isOpcartesianCell [IsIso g] (F' : Conjo
     (IsOpcartesianCell.vcomp_iff_of_isOpcartesianCell (Extension.ofConjointLeft F' m).cell s
       (Category.comp_id f) (Category.id_comp (𝟙 b)) (hα := Extension.isOpcartesianCell _))).symm
 
-/-- When `f` is an isomorphism and `f`, `g` have conjoints, a cell `α : Cell m n f g` is a
-cocommuter iff it is cartesian. For instance, the cartesian cell of a restriction along `(𝟙, g)`
-is a cocommuter. -/
+/-- When {lean}`f` is an isomorphism and {lean}`f`, {lean}`g` have conjoints, a cell
+{lean}`α : Cell m n f g` is a cocommuter iff it is cartesian. For instance, the cartesian cell of a
+restriction along $`(𝟙, g)` is a cocommuter. -/
 theorem isCocommuter_iff_isCartesianCell [IsIso f] (F' : Conjoint f) (G' : Conjoint g)
     (α : Cell m n f g) : IsCocommuter α ↔ IsCartesianCell α :=
   (isCocommuter_iff F' G' α).trans (isIsoCell_slideConjointEquiv_iff_isCartesianCell F' G' α)
 
-/-- When `g` is an isomorphism and `f`, `g` have conjoints, a cell `α : Cell m n f g` is a
-cocommuter iff it is opcartesian. -/
+/-- When {lean}`g` is an isomorphism and {lean}`f`, {lean}`g` have conjoints, a cell
+{lean}`α : Cell m n f g` is a cocommuter iff it is opcartesian. -/
 theorem isCocommuter_iff_isOpcartesianCell [IsIso g] (F' : Conjoint f) (G' : Conjoint g)
     (α : Cell m n f g) : IsCocommuter α ↔ IsOpcartesianCell α :=
   (isCocommuter_iff F' G' α).trans (isIsoCell_slideConjointEquiv_iff_isOpcartesianCell F' G' α)

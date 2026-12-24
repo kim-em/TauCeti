@@ -11,31 +11,42 @@ public import TauCeti.CategoryTheory.Category.Cat
 
 import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Cat
 import TauCeti.CategoryTheory.EssentialImage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending a pseudofunctor along essentially surjective functors
 
-Let `F : LocallyDiscrete B ⥤ᵖ Cat` be a pseudofunctor on a category `B`, and let
-`T b : F b ⥤ D b` be essentially surjective functors. Suppose given functors `D b ⥤ D c` for the
-arrows `b ⟶ c` of `B`, commuting with the functors of `F` through `T` up to isomorphism, and unit
-and composition isomorphisms between them which are compatible with those of `F`. Then the `D b`
-form a pseudofunctor and the `T b` a strong transformation to it: the coherence conditions can be
-checked on the objects in the image of `T`, where they follow from those of `F`.
+Let $`F \colon \operatorname{LocallyDiscrete}(B) \to \operatorname{Cat}` be a pseudofunctor on a
+category $`B`, and let $`T(b) \colon F(b) \to D(b)` be essentially surjective functors. Suppose
+given functors $`D(b) \to D(c)` for the arrows $`b \longrightarrow c` of $`B`, commuting with the
+functors of $`F` through $`T` up to isomorphism, and unit and composition isomorphisms between them
+which are compatible with those of $`F`. Then the $`D(b)` form a pseudofunctor and the $`T(b)` a
+strong transformation to it: the coherence conditions can be checked on the objects in the image of
+$`T`, where they follow from those of $`F`.
 
-This constructs a pseudofunctor with the objects of `F` and new arrows. The Hom-sheafification of
-`F` (`TauCeti.Stack.Prestackification.prestackification`) and the change-of-band prestack of a
-banded gerbe (`CategoryTheory.Pseudofunctor.AbelianBanding.changeBandPrestack`) are examples.
+This constructs a pseudofunctor with the objects of $`F` and new arrows. The Hom-sheafification of
+$`F`
+({name (scope := "TauCeti.CategoryTheory.Sites.Descent.Stackification.Prestackification")}`TauCeti.Stack.Prestackification.prestackification`)
+and the change-of-band prestack of a banded gerbe
+({name (scope := "TauCeti.CategoryTheory.Sites.Descent.ChangeBand.Prestack")}`CategoryTheory.Pseudofunctor.AbelianBanding.changeBandPrestack`)
+are examples.
 
 ## Main declarations
 
-* `CategoryTheory.Pseudofunctor.EssSurjExtension`: the data described above.
-* `CategoryTheory.Pseudofunctor.EssSurjExtension.pseudofunctor`: the resulting pseudofunctor, with
-  its `mapComp'` isomorphisms computed at arbitrary factorizations.
-* `CategoryTheory.Pseudofunctor.EssSurjExtension.strongTrans`: the strong transformation from `F`.
-* `CategoryTheory.Pseudofunctor.EssSurjExtension.lift`: lifting a strong transformation from `F`
-  along the extension using compatible functors on its new values, with its components
-  (`lift_app_toFunctor`, `lift_naturality_hom_toNatTrans_app`) and its restriction
-  `strongTransCompLiftIso`.
+* {forward}`CategoryTheory.Pseudofunctor.EssSurjExtension`: the data described above.
+* {forward}`CategoryTheory.Pseudofunctor.EssSurjExtension.pseudofunctor`: the resulting
+  pseudofunctor, with its {name (full := CategoryTheory.Pseudofunctor.mapComp')}`mapComp'`
+  isomorphisms computed at arbitrary factorizations.
+* {forward}`CategoryTheory.Pseudofunctor.EssSurjExtension.strongTrans`: the strong transformation
+  from $`F`.
+* {forward}`CategoryTheory.Pseudofunctor.EssSurjExtension.lift`: lifting a strong transformation
+  from $`F` along the extension using compatible functors on its new values, with its components
+  ({forward (full := CategoryTheory.Pseudofunctor.EssSurjExtension.lift_app_toFunctor)}`lift_app_toFunctor`,
+  {forward (full := CategoryTheory.Pseudofunctor.EssSurjExtension.lift_naturality_hom_toNatTrans_app)}`lift_naturality_hom_toNatTrans_app`)
+  and its restriction
+  {forward (full := CategoryTheory.Pseudofunctor.EssSurjExtension.strongTransCompLiftIso)}`strongTransCompLiftIso`.
 -/
 
 public section
@@ -48,15 +59,17 @@ open Bicategory
 
 variable {B : Type u} [Category.{v} B]
 
-/-- Essentially surjective functors `toObj b` out of the values of a pseudofunctor `F`, with
-functors `map f` between their targets, and the unit, composition and comparison isomorphisms that
-make the targets a pseudofunctor (`EssSurjExtension.pseudofunctor`) and the `toObj b` a strong
-transformation to it (`EssSurjExtension.strongTrans`). No coherence between the unit and
-composition isomorphisms is required: it follows from that of `F`. -/
+/-- Essentially surjective functors $`\operatorname{toObj}(b)` out of the values of a pseudofunctor
+{lean}`F`, with functors {forward (full := CategoryTheory.Pseudofunctor.EssSurjExtension.map)}`map`
+of $`f` between their targets, and the unit, composition and comparison isomorphisms that make the
+targets a pseudofunctor ({forward}`EssSurjExtension.pseudofunctor`) and the
+$`\operatorname{toObj}(b)` a strong transformation to it ({forward}`EssSurjExtension.strongTrans`).
+No coherence between the unit and composition isomorphisms is required: it follows from that of
+{lean}`F`. -/
 structure EssSurjExtension (F : LocallyDiscrete B ⥤ᵖ Cat.{v', u'}) where
-  /-- The new value at `b`. -/
+  /-- The new value at {lean}`b`. -/
   obj (b : B) : Cat.{v', u'}
-  /-- The functor from the value of `F` to the new one. -/
+  /-- The functor from the value of {lean}`F` to the new one. -/
   toObj (b : B) : F.obj (.mk b) ⥤ obj b
   essSurj_toObj (b : B) : (toObj b).EssSurj
   /-- The functors between the new values. -/
@@ -66,7 +79,8 @@ structure EssSurjExtension (F : LocallyDiscrete B ⥤ᵖ Cat.{v', u'}) where
   /-- The composition isomorphisms, at arbitrary factorizations. -/
   mapComp {b c d : B} (f : b ⟶ c) (g : c ⟶ d) (fg : b ⟶ d) (h : f ≫ g = fg) :
     map fg ≅ map f ⋙ map g
-  /-- The functors `toObj` commute with those of `F` and the new ones. -/
+  /-- The functors {name (full := CategoryTheory.Pseudofunctor.EssSurjExtension.toObj)}`toObj`
+  commute with those of {lean}`F` and the new ones. -/
   toObjIso {b c : B} (f : b ⟶ c) : (F.map f.toLoc).toFunctor ⋙ toObj c ≅ toObj b ⋙ map f
   toObjIso_hom_app_comp_mapId_hom_app (b : B) (x : F.obj (.mk b)) :
     (toObjIso (𝟙 b)).hom.app x ≫ (mapId b).hom.app ((toObj b).obj x) =
@@ -109,12 +123,12 @@ variable
       (toObj d).map ((F.mapComp' f.toLoc g.toLoc fg.toLoc
         (congrArg Quiver.Hom.toLoc h)).hom.toNatTrans.app x))
 
-/-- Construct an extension whose comparison isomorphisms come from equality on objects.
-The arrow square makes these comparisons natural; the components of the unit and composition
-isomorphisms on the image of `F` are required to be the images of those of `F`. These conditions
-compare arrows whose endpoints agree by `hobj`, so they are heterogeneous equalities; when the
-object equalities are reflexive, they are ordinary equalities and all comparison components are
-identities. -/
+/-- Construct an extension whose comparison isomorphisms come from equality on objects. The arrow
+square makes these comparisons natural; the components of the unit and composition isomorphisms on
+the image of {lean}`F` are required to be the images of those of {lean}`F`. These conditions compare
+arrows whose endpoints agree by {lean}`hobj`, so they are heterogeneous equalities; when the object
+equalities are reflexive, they are ordinary equalities and all comparison components are identities.
+-/
 -- The body is exposed so that the lemmas below are well typed: those on `toObj`, `map`, `mapId`,
 -- `mapComp` and `toObjIso` equate terms whose types mention `(ofStrict ..).obj` and
 -- `(ofStrict ..).map` on one side, and `obj` and `map` on the other.
@@ -135,42 +149,42 @@ identities. -/
     simp [(conj_eqToHom_iff_heq _ _ (hobj fg x)
       ((congrArg (map g).obj (hobj f x)).trans (hobj g _))).2 (hComp f g fg h x), eqToHom_map]
 
-/-- The values of `ofStrict` are the given ones. -/
+/-- The values of {name}`ofStrict` are the given ones. -/
 @[simp]
 lemma ofStrict_obj (b : B) :
     (ofStrict obj toObj essSurj_toObj map mapId mapComp hobj hmap hId hComp).obj b = obj b := (rfl)
 
-/-- The comparison functors of `ofStrict` are the given ones. -/
+/-- The comparison functors of {name}`ofStrict` are the given ones. -/
 @[simp]
 lemma ofStrict_toObj (b : B) :
     (ofStrict obj toObj essSurj_toObj map mapId mapComp hobj hmap hId hComp).toObj b =
       toObj b := (rfl)
 
-/-- The functors between the values of `ofStrict` are the given ones. -/
+/-- The functors between the values of {name}`ofStrict` are the given ones. -/
 @[simp]
 lemma ofStrict_map {b c : B} (f : b ⟶ c) :
     (ofStrict obj toObj essSurj_toObj map mapId mapComp hobj hmap hId hComp).map f =
       map f := (rfl)
 
-/-- The unit isomorphisms of `ofStrict` are the given ones. -/
+/-- The unit isomorphisms of {name}`ofStrict` are the given ones. -/
 @[simp]
 lemma ofStrict_mapId (b : B) :
     (ofStrict obj toObj essSurj_toObj map mapId mapComp hobj hmap hId hComp).mapId b =
       mapId b := (rfl)
 
-/-- The composition isomorphisms of `ofStrict` are the given ones. -/
+/-- The composition isomorphisms of {name}`ofStrict` are the given ones. -/
 @[simp]
 lemma ofStrict_mapComp {b c d : B} (f : b ⟶ c) (g : c ⟶ d) (fg : b ⟶ d) (h : f ≫ g = fg) :
     (ofStrict obj toObj essSurj_toObj map mapId mapComp hobj hmap hId hComp).mapComp f g fg h =
       mapComp f g fg h := (rfl)
 
-/-- The comparison isomorphisms of `ofStrict` come from `hobj`. -/
+/-- The comparison isomorphisms of {name}`ofStrict` come from {lean}`hobj`. -/
 @[simp]
 lemma ofStrict_toObjIso_hom_app {b c : B} (f : b ⟶ c) (x : F.obj (.mk b)) :
     ((ofStrict obj toObj essSurj_toObj map mapId mapComp hobj hmap hId hComp).toObjIso
       f).hom.app x = eqToHom (hobj f x).symm := (rfl)
 
-/-- The inverse comparison isomorphisms of `ofStrict` come from `hobj`. -/
+/-- The inverse comparison isomorphisms of {name}`ofStrict` come from {lean}`hobj`. -/
 @[simp]
 lemma ofStrict_toObjIso_inv_app {b c : B} (f : b ⟶ c) (x : F.obj (.mk b)) :
     ((ofStrict obj toObj essSurj_toObj map mapId mapComp hobj hmap hId hComp).toObjIso
@@ -246,8 +260,8 @@ private lemma right_unitality {b c : B} (f : b ⟶ c) (y : D.obj b) :
   rw [reassoc_of% hF]
   exact (Category.comp_id _).symm
 
-/-- The pseudofunctor with the new values `D.obj b`. Its coherence conditions follow from those of
-`F`, since the functors `D.toObj b` are essentially surjective. -/
+/-- The pseudofunctor with the new values {lean}`D.obj` at $`b`. Its coherence conditions follow
+from those of {lean}`F`, since the functors {lean}`D.toObj` at $`b` are essentially surjective. -/
 -- The body is exposed so that the values and functors are definitionally `D.obj` and `D.map`.
 @[expose] def pseudofunctor : LocallyDiscrete B ⥤ᵖ Cat.{v', u'} :=
   LocallyDiscrete.mkCatPseudofunctor D.map D.mapId D.mapComp (by exact D.associativity)
@@ -268,7 +282,8 @@ lemma pseudofunctor_mapId_hom_toNatTrans_app (b : LocallyDiscrete B) (x : D.obj 
 lemma pseudofunctor_mapId_inv_toNatTrans_app (b : LocallyDiscrete B) (x : D.obj b.as) :
     (D.pseudofunctor.mapId b).inv.toNatTrans.app x = (D.mapId b.as).inv.app x := (rfl)
 
-/-- The comparison isomorphisms `mapComp'` of `D.pseudofunctor` are those of `D`. -/
+/-- The comparison isomorphisms {name}`mapComp'` of {lean}`D.pseudofunctor` are those of {lean}`D`.
+-/
 @[simp]
 lemma pseudofunctor_mapComp'_hom_toNatTrans_app {b c d : LocallyDiscrete B} (f : b ⟶ c)
     (g : c ⟶ d) (fg : b ⟶ d) (h : f ≫ g = fg) (x : D.obj b.as) :
@@ -278,7 +293,8 @@ lemma pseudofunctor_mapComp'_hom_toNatTrans_app {b c d : LocallyDiscrete B} (f :
   rw [mapComp'_eq_mapComp]
   rfl
 
-/-- The inverse comparison isomorphisms `mapComp'` of `D.pseudofunctor` are those of `D`. -/
+/-- The inverse comparison isomorphisms {name}`mapComp'` of {lean}`D.pseudofunctor` are those of
+{lean}`D`. -/
 @[simp]
 lemma pseudofunctor_mapComp'_inv_toNatTrans_app {b c d : LocallyDiscrete B} (f : b ⟶ c)
     (g : c ⟶ d) (fg : b ⟶ d) (h : f ≫ g = fg) (x : D.obj b.as) :
@@ -288,8 +304,8 @@ lemma pseudofunctor_mapComp'_inv_toNatTrans_app {b c d : LocallyDiscrete B} (f :
   rw [mapComp'_eq_mapComp]
   rfl
 
-/-- The strong transformation from `F` to `D.pseudofunctor`, with components the functors `D.toObj`
-and naturality isomorphisms `D.toObjIso`. -/
+/-- The strong transformation from {lean}`F` to {lean}`D.pseudofunctor`, with components the
+functors {lean}`D.toObj` and naturality isomorphisms {lean}`D.toObjIso`. -/
 -- The body is exposed so that the components are definitionally `D.toObj` and the naturality
 -- isomorphisms `D.toObjIso`.
 @[expose] def strongTrans : StrongTrans F D.pseudofunctor where
@@ -418,9 +434,9 @@ private lemma lift_naturality_comp {a b c : LocallyDiscrete B} (f : a ⟶ b) (g 
   -- The two sides differ only in implicit endpoints at `F.map f` and `F.map f.as.toLoc`.
   rfl
 
-/-- Fibre functors with naturality isomorphisms lift a transformation out of `F` when
+/-- Fibre functors with naturality isomorphisms lift a transformation out of {lean}`F` when
 their comparison with that transformation commutes with the naturality isomorphisms.
-Essential surjectivity makes the unit and composition laws follow from the laws of `ψ`. -/
+Essential surjectivity makes the unit and composition laws follow from the laws of $`\psi`. -/
 -- The body is exposed so that the components are definitionally `L` with naturality cells `N`.
 @[expose] def lift
     (hLift : ∃ (ψ : F ⟶ G) (e : ∀ a : LocallyDiscrete B, D.toObj a.as ⋙ L a ≅ (ψ.app a).toFunctor),
@@ -443,26 +459,26 @@ Essential surjectivity makes the unit and composition laws follow from the laws 
       exact lift_naturality_comp D ψ L N e h f g)
 
 variable {L N} in
-/-- The components of the lift are the given functors `L`. -/
+/-- The components of the lift are the given functors {lean}`L`. -/
 @[simp]
 lemma lift_app_toFunctor (hLift) (a : LocallyDiscrete B) :
     ((D.lift L N hLift).app a).toFunctor = L a := (rfl)
 
 variable {L N} in
-/-- The naturality isomorphisms of the lift are the given isomorphisms `N`. -/
+/-- The naturality isomorphisms of the lift are the given isomorphisms {lean}`N`. -/
 @[simp]
 lemma lift_naturality_hom_toNatTrans_app (hLift) {a b : LocallyDiscrete B} (f : a ⟶ b)
     (y : D.obj a.as) :
     ((D.lift L N hLift).naturality f).hom.toNatTrans.app y = (N f).hom.app y := (rfl)
 
 variable {L N} in
-/-- The inverse naturality isomorphisms of the lift are the inverses of `N`. -/
+/-- The inverse naturality isomorphisms of the lift are the inverses of {lean}`N`. -/
 @[simp]
 lemma lift_naturality_inv_toNatTrans_app (hLift) {a b : LocallyDiscrete B} (f : a ⟶ b)
     (y : D.obj a.as) :
     ((D.lift L N hLift).naturality f).inv.toNatTrans.app y = (N f).inv.app y := (rfl)
 
-/-- The lift restricts along `D.strongTrans` to the original transformation, via `e`. -/
+/-- The lift restricts along {lean}`D.strongTrans` to the original transformation, via {lean}`e`. -/
 def strongTransCompLiftIso : D.strongTrans ≫ D.lift L N ⟨ψ, e, h⟩ ≅ ψ :=
   StrongTrans.isoMk (fun a ↦ Cat.Hom.isoMk (e a))
     fun f ↦ Cat.whiskerLeft_comp_eq_comp_whiskerRight _ _ _ _ fun x ↦ by

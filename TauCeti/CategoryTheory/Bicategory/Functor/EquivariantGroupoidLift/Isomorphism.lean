@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.Bicategory
 public import TauCeti.CategoryTheory.Category.Cat
 
+set_option doc.verso true
+
 /-!
 # Invertibility of compatible modifications of lifts
 
@@ -25,10 +27,10 @@ Its naturality along parameter arrows is still a genuine condition.
 
 ## References
 
-* Niles Johnson and Donald Yau, *2-Dimensional Categories*, Chapter 4, for strong
+* Niles Johnson and Donald Yau, _2-Dimensional Categories_, Chapter 4, for strong
   transformations and modifications.
 * The fiber comparisons and compatible modifications used here are those of
-  `EquivariantGroupoidLift.Hom`.
+  {name (full := TauCeti.EquivariantGroupoidLift.Hom)}`EquivariantGroupoidLift.Hom`.
 -/
 
 public section
@@ -99,7 +101,7 @@ instance isIso_joint {φ ψ : L.Hom L'} (Θ : φ ⟶ ψ) : IsIso Θ.joint := by
   exact Pseudofunctor.StrongTrans.isIso_of_isIso_app Θ.joint
 
 /-- The hom categories of coherent lifts are groupoids, without restricting their
-modifications. Together with `subsingleton_hom₂`, they are thin groupoids. -/
+modifications. Together with {name}`subsingleton_hom₂`, they are thin groupoids. -/
 instance isGroupoid : IsGroupoid (L.Hom L') where
   all_isIso Θ := isIso_of_isIso_joint Θ
 

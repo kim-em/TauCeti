@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Comma.Arrow
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import Mathlib.CategoryTheory.Limits.Final
 
+set_option doc.verso true
+
 /-!
 # Colimits over arrows and stages
 

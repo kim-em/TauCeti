@@ -6,36 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Category.Pointed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smash powers of pointed types
 
-The smash power `X^∧ι` of a pointed type `X`, indexed by a type `ι`, is the quotient of the
-product `ι → X` collapsing the fat wedge (the families with some coordinate at the basepoint)
-to the basepoint, with a basepoint adjoined disjointly when `ι` is empty. We use the model
-whose elements are the basepoint and the families avoiding the basepoint in every coordinate;
-the class of an arbitrary family is `Pointed.smashPow.mk`. In particular `X^∧∅ = S⁰` has
-exactly two elements, while for nonempty `ι` every element is the class of a family.
+The smash power $`X^{\wedge \iota}` of a pointed type $`X`, indexed by a type $`\iota`, is the
+quotient of the product $`\iota \to X` collapsing the fat wedge (the families with some coordinate
+at the basepoint) to the basepoint, with a basepoint adjoined disjointly when $`\iota` is empty. We
+use the model whose elements are the basepoint and the families avoiding the basepoint in every
+coordinate; the class of an arbitrary family is {forward}`Pointed.smashPow.mk`. In particular
+$`X^{\wedge \emptyset} = S^0` has exactly two elements, while for nonempty $`\iota` every element is
+the class of a family.
 
-The smash power is functorial in pointed maps of `X`, acts on bijections of the index type by
-reindexing coordinates, and concatenation of families sends `X^∧ι` and `X^∧κ` to `X^∧(ι ⊕ κ)`.
-These are the levelwise inputs for the smash powers of pointed simplicial sets, which form the
-sphere sequence underlying symmetric spectra.
+The smash power is functorial in pointed maps of $`X`, acts on bijections of the index type by
+reindexing coordinates, and concatenation of families sends $`X^{\wedge \iota}` and
+$`X^{\wedge \kappa}` to $`X^{\wedge (\iota \oplus \kappa)}`. These are the levelwise inputs for the
+smash powers of pointed simplicial sets, which form the sphere sequence underlying symmetric
+spectra.
 
 ## Main definitions
 
-* `Pointed.smashPow X ι`: the smash power `X^∧ι`.
-* `Pointed.smashPow.mk f`: the class of a family `f : ι → X`.
-* `Pointed.smashPow.lift`: the pointed map induced by a function of families sending the fat
-  wedge to the basepoint; `Pointed.smashPow.hom_ext` gives uniqueness.
-* `Pointed.smashPow.map`: the smash power of a pointed map, and `Pointed.smashPowFunctor ι`, the
-  smash power as an endofunctor of pointed types.
-* `Pointed.smashPow.reindex`: the action of a bijection of index types.
-* `Pointed.smashPow.append`: concatenation of classes of families.
+* {forward_lean}`Pointed.smashPow X ι`: the smash power $`X^{\wedge \iota}`.
+* {forward_lean}`Pointed.smashPow.mk f`: the class of a family $`f : \iota \to X`.
+* {forward}`Pointed.smashPow.lift`: the pointed map induced by a function of families sending the
+  fat wedge to the basepoint; {forward}`Pointed.smashPow.hom_ext` gives uniqueness.
+* {forward}`Pointed.smashPow.map`: the smash power of a pointed map, and
+  {forward_lean}`Pointed.smashPowFunctor ι`, the smash power as an endofunctor of pointed types.
+* {forward}`Pointed.smashPow.reindex`: the action of a bijection of index types.
+* {forward}`Pointed.smashPow.append`: concatenation of classes of families.
 
 ## References
 
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc. 13 (2000),
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc. 13 (2000),
   Section 1.
 -/
 
@@ -47,8 +52,8 @@ open CategoryTheory
 
 namespace Pointed
 
-/-- The smash power `X^∧ι` of a pointed type: the basepoint together with the families
-`ι → X` avoiding the basepoint in every coordinate. -/
+/-- The smash power $`X^{\wedge \iota}` of a pointed type: the basepoint together with the families
+$`\iota \to X` avoiding the basepoint in every coordinate. -/
 def smashPow (X : Pointed.{u}) (ι : Type v) : Pointed.{max u v} :=
   of (none : Option {f : ι → X // ∀ i, f i ≠ X.point})
 
@@ -57,8 +62,8 @@ namespace smashPow
 variable {X Y Z : Pointed.{u}} {W : Pointed.{max u v}} {ι κ μ : Type v}
 
 open Classical in
-/-- The class in the smash power `X^∧ι` of a family `f : ι → X`. It is the basepoint exactly
-when some coordinate of `f` is the basepoint. -/
+/-- The class in the smash power $`X^{\wedge \iota}` of a family $`f : \iota \to X`. It is the
+basepoint exactly when some coordinate of {lean}`f` is the basepoint. -/
 noncomputable def mk (f : ι → X) : X.smashPow ι :=
   if h : ∀ i, f i ≠ X.point then (some ⟨f, h⟩ : Option {f : ι → X // ∀ i, f i ≠ X.point})
   else (none : Option {f : ι → X // ∀ i, f i ≠ X.point})
@@ -109,7 +114,7 @@ lemma ind {motive : X.smashPow ι → Prop} (point : motive (X.smashPow ι).poin
 
 /-- The pointed map out of the smash power induced by a function of families sending the fat
 wedge to the basepoint. The hypothesis is not needed to define the map in this model, only to
-compute it on every class (`lift_mk`). -/
+compute it on every class ({forward}`lift_mk`). -/
 -- The code generator cannot see through the unexposed carrier of the smash power.
 noncomputable def lift (F : (ι → X) → W) (_hF : ∀ f i, f i = X.point → F f = W.point) :
     X.smashPow ι ⟶ W where
@@ -152,7 +157,7 @@ lemma map_comp (g : X ⟶ Y) (h : Y ⟶ Z) : map ι (g ≫ h) = map ι g ≫ map
 
 end smashPow
 
-/-- The smash power `X ↦ X^∧ι` as a functor of pointed types. -/
+/-- The smash power $`X \mapsto X^{\wedge \iota}` as a functor of pointed types. -/
 @[expose, simps]
 noncomputable def smashPowFunctor (ι : Type v) : Pointed.{u} ⥤ Pointed.{max u v} where
   obj X := X.smashPow ι
@@ -190,7 +195,8 @@ lemma map_reindex (g : X ⟶ Y) (e : ι ≃ κ) :
   ext f
   simp [Function.comp_assoc]
 
-/-- Concatenation of classes of families, from `X^∧ι` and `X^∧κ` to `X^∧(ι ⊕ κ)`. -/
+/-- Concatenation of classes of families, from $`X^{\wedge \iota}` and $`X^{\wedge \kappa}` to
+$`X^{\wedge (\iota \oplus \kappa)}`. -/
 noncomputable def append (a : X.smashPow ι) (b : X.smashPow κ) : X.smashPow (ι ⊕ κ) :=
   (lift (fun f ↦ (lift (fun g ↦ mk (Sum.elim f g)) fun g k hk ↦
       mk_eq_point (.inr k) hk).toFun b) fun f i hi ↦ by

@@ -12,15 +12,17 @@ import TauCeti.Algebra.Homology.Single.Kernel
 import TauCeti.CategoryTheory.Abelian.AcyclicResolution
 import TauCeti.CategoryTheory.ObjectProperty.FiniteProducts
 
+set_option doc.verso true
+
 /-!
 # Acyclic objects for right derived functors
 
-An object is acyclic for `F` if its positive right derived images vanish. These
+An object is acyclic for $`F` if its positive right derived images vanish. These
 objects are closed under finite products and cokernels of monomorphisms between
-them. If `F` is left exact, a resolution by such objects computes `RⁿF`.
-If `F` also preserves injectives, it carries an injective resolution of an acyclic
-object to an injective resolution. This compares acyclicity for `G` after `F`
-with acyclicity for `F ⋙ G`.
+them. If $`F` is left exact, a resolution by such objects computes $`R^nF`.
+If $`F` also preserves injectives, it carries an injective resolution of an acyclic
+object to an injective resolution. This compares acyclicity for $`G` after $`F`
+with acyclicity for $`F \ggg G`.
 -/
 
 public section
@@ -38,7 +40,7 @@ namespace Functor
 
 variable (F : C ⥤ D) [F.Additive]
 
-/-- The objects whose positive right derived images under `F` vanish. -/
+/-- The objects whose positive right derived images under {lean}`F` vanish. -/
 def rightAcyclic : ObjectProperty C :=
   fun A ↦ ∀ q : ℕ, IsZero ((F.rightDerived (q + 1)).obj A)
 
@@ -65,8 +67,8 @@ theorem rightAcyclic_of_injective (A : C) [Injective A] : F.rightAcyclic A :=
 
 end Functor
 
-/-- Mapping an injective resolution of an `F`-acyclic object by `F` gives an exact complex
-in every positive degree. -/
+/-- Mapping an injective resolution of an {lean}`F`-acyclic object by {lean}`F` gives an exact
+complex in every positive degree. -/
 theorem InjectiveResolution.exactAt_map_of_rightAcyclic {A : C} (I : InjectiveResolution A)
     (F : C ⥤ D) [F.Additive] (hA : F.rightAcyclic A) (q : ℕ) :
     ((F.mapHomologicalComplex (.up ℕ)).obj I.cocomplex).ExactAt (q + 1) :=
@@ -78,7 +80,7 @@ namespace ShortComplex.ShortExact
 variable {F : C ⥤ D} [F.Additive] {S : ShortComplex C} (hS : S.ShortExact)
 
 include hS in
-/-- The cokernel of a monomorphism between `F`-acyclic objects is `F`-acyclic. -/
+/-- The cokernel of a monomorphism between {lean}`F`-acyclic objects is {lean}`F`-acyclic. -/
 theorem rightAcyclic_X₃ (h₁ : F.rightAcyclic S.X₁) (h₂ : F.rightAcyclic S.X₂) :
     F.rightAcyclic S.X₃ := by
   intro q
@@ -103,8 +105,9 @@ end ShortComplex.ShortExact
 
 namespace Functor
 
-/-- A left exact functor's right derived images are computed by any acyclic resolution.
-This specializes `Functor.rightDerivedObjIsoOfResolution` to the property `F.rightAcyclic`. -/
+/-- A left exact functor's right derived images are computed by any acyclic resolution. This
+specializes {name}`Functor.rightDerivedObjIsoOfResolution` to the property {lean}`F.rightAcyclic`.
+-/
 def rightDerivedObjIsoOfAcyclicResolution (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F]
     {A : C} {K : CochainComplex C ℕ} (ι : (CochainComplex.single₀ C).obj A ⟶ K)
     [QuasiIso ι] (hK : ∀ n, F.rightAcyclic (K.X n)) (q : ℕ) :
@@ -141,8 +144,8 @@ theorem rightDerivedObjIsoOfAcyclicResolution_hom_naturality
   F.rightDerivedObjIsoOfResolution_hom_naturality _ _ _ _ ι hK κ hL f φ hφ q
 
 /-- A left exact additive functor preserving injective objects sends an injective resolution
-of an acyclic object to an injective resolution. The complex is `F` applied to the given
-resolution, as in `Functor.mapInjectiveResolution`. -/
+of an acyclic object to an injective resolution. The complex is {lean}`F` applied to the given
+resolution, as in {name}`Functor.mapInjectiveResolution`. -/
 def mapInjectiveResolutionOfRightAcyclic (F : C ⥤ D) [F.Additive]
     [F.PreservesInjectiveObjects] [PreservesFiniteLimits F] {A : C}
     (I : InjectiveResolution A) (hA : F.rightAcyclic A) : InjectiveResolution (F.obj A) where
@@ -180,8 +183,8 @@ theorem mapInjectiveResolutionOfRightAcyclic_ι_f_zero (F : C ⥤ D) [F.Additive
   -- The cocomplex equation is reflexive, so the degree-zero transport is the identity.
   exact (Category.comp_id _).trans (F.mapResolutionι_f_zero I)
 
-/-- If `A` is acyclic for `F` and `F ⋙ G`, then `F.obj A` is acyclic for `G` when `F` is
-left exact and preserves injectives. -/
+/-- If {lean}`A` is acyclic for {lean}`F` and {lean}`F ⋙ G`, then {lean}`F.obj A` is acyclic for
+{lean}`G` when {lean}`F` is left exact and preserves injectives. -/
 theorem rightAcyclic_obj_of_comp {E : Type*} [Category* E] [Abelian E] [EnoughInjectives D]
     (F : C ⥤ D) [F.Additive] [F.PreservesInjectiveObjects] [PreservesFiniteLimits F]
     (G : D ⥤ E) [G.Additive] {A : C} (hA : F.rightAcyclic A)

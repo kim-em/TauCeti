@@ -8,47 +8,61 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Opposite
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Restriction.Opposite
 import Mathlib.Tactic.CategoryTheory.Bicategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equipments and their fibration characterizations
 
-A pseudo double category `D` is an *equipment* (`TauCeti.IsEquipment D`) when every tight arrow
-admits a companion and a conjoint. By Shulman's characterization theorem, the following three
-conditions are equivalent:
+A pseudo double category $`D` is an _equipment_ ({forward}`TauCeti.IsEquipment` $`D`) when every
+tight arrow admits a companion and a conjoint. By Shulman's characterization theorem, the following
+three conditions are equivalent:
 
-1. `PseudoDoubleCategory.srcTgt D : LooseArrow D ⥤ D × D` is a fibration (`Functor.IsFibered`);
-2. `PseudoDoubleCategory.srcTgt D` is an opfibration (`(srcTgt D).op.IsFibered`);
-3. every tight arrow in `D` has both a companion and a conjoint (`IsEquipment D`).
+1. {name (full := TauCeti.PseudoDoubleCategory.srcTgt)}`PseudoDoubleCategory.srcTgt` $`D`, a functor
+   from $`\operatorname{LooseArrow}(D)` to $`D \times D`, is a fibration
+   ({name (full := CategoryTheory.Functor.IsFibered)}`Functor.IsFibered`);
+2. {name (full := TauCeti.PseudoDoubleCategory.srcTgt)}`PseudoDoubleCategory.srcTgt` $`D` is an
+   opfibration ({name (full := CategoryTheory.Functor.IsFibered)}`IsFibered` for the
+   {name (full := CategoryTheory.Functor.op)}`op` of
+   {name (full := TauCeti.PseudoDoubleCategory.srcTgt)}`srcTgt` $`D`);
+3. every tight arrow in $`D` has both a companion and a conjoint ({forward}`TauCeti.IsEquipment`
+   $`D`).
 
-In an equipment, a companion `f_!` of `f : a ⟶ c` and a conjoint `g^*` of `g : b ⟶ d` yield a
-cartesian restriction `(f_! ⊙ n) ⊙ g^*` of `n : Loose c d`, and a conjoint `f^*` and companion
-`g_!` yield an opcartesian extension `(f^* ⊙ m) ⊙ g_!` of `m : Loose a b`. Conversely,
-restrictions and extensions of loose identities along `(f, 𝟙)` and `(𝟙, f)` recover companions
-and conjoints, and passing to the tight opposite `Dᵒᵖ` dualizes condition (1) to condition (2).
+In an equipment, a companion $`f_!` of $`f : a \longrightarrow c` and a conjoint $`g^*` of
+$`g : b \longrightarrow d` yield a cartesian restriction $`(f_! \odot n) \odot g^*` of
+$`n : \operatorname{Loose}(c, d)`, and a conjoint $`f^*` and companion $`g_!` yield an opcartesian
+extension $`(f^* \odot m) \odot g_!` of $`m : \operatorname{Loose}(a, b)`. Conversely, restrictions
+and extensions of loose identities along $`(f, 𝟙)` and $`(𝟙, f)` recover companions and conjoints,
+and passing to the tight opposite $`D^{\mathrm{op}}` dualizes condition (1) to condition (2).
 
 ## Main declarations
 
-* `TauCeti.Extension.ofConjointLeft` and `TauCeti.Extension.ofCompanionRight`: one-sided
-  extensions `f^* ⊙ m` and `m ⊙ g_!`, with their factorization and composition laws. Composing
-  them gives `TauCeti.Extension.ofConjointCompanion`.
-* `TauCeti.Restriction.ofCompanionConjoint` and `TauCeti.Extension.ofConjointCompanion`: explicit
-  restriction and extension formulas `(f_! ⊙ n) ⊙ g^*` and `(f^* ⊙ m) ⊙ g_!`, packaged in
-  `TauCeti.exists_restriction_of_companion_of_conjoint` and
-  `TauCeti.exists_extension_of_conjoint_of_companion`.
-* `TauCeti.Companion.ofRestriction`, `TauCeti.Conjoint.ofRestriction`,
-  `TauCeti.Companion.ofExtension`, and `TauCeti.Conjoint.ofExtension`: extraction of companions
-  and conjoints from restrictions and extensions of loose identities.
-* `TauCeti.IsEquipment`: the equipment typeclass (`HasCompanions D` and `HasConjoints D`).
-* `TauCeti.isEquipment_iff_isFibered_srcTgt`, `TauCeti.isEquipment_iff_isFibered_srcTgt_op`, and
-  `TauCeti.isFibered_srcTgt_iff_isFibered_srcTgt_op`: Shulman's characterization of equipments.
-* `TauCeti.IsEquipment.restrict`, `TauCeti.IsEquipment.extend`, and the canonical globular
-  isomorphisms comparing chosen companions and conjoints with restrictions and extensions of loose
-  identities.
+* {forward}`TauCeti.Extension.ofConjointLeft` and {forward}`TauCeti.Extension.ofCompanionRight`:
+  one-sided extensions $`f^* \odot m` and $`m \odot g_!`, with their factorization and composition
+  laws. Composing them gives {forward}`TauCeti.Extension.ofConjointCompanion`.
+* {forward}`TauCeti.Restriction.ofCompanionConjoint` and
+  {forward}`TauCeti.Extension.ofConjointCompanion`: explicit restriction and extension formulas
+  $`(f_! \odot n) \odot g^*` and $`(f^* \odot m) \odot g_!`, packaged in
+  {forward}`TauCeti.exists_restriction_of_companion_of_conjoint` and
+  {forward}`TauCeti.exists_extension_of_conjoint_of_companion`.
+* {forward}`TauCeti.Companion.ofRestriction`, {forward}`TauCeti.Conjoint.ofRestriction`,
+  {forward}`TauCeti.Companion.ofExtension`, and {forward}`TauCeti.Conjoint.ofExtension`: extraction
+  of companions and conjoints from restrictions and extensions of loose identities.
+* {forward}`TauCeti.IsEquipment`: the equipment typeclass ({name}`TauCeti.HasCompanions` $`D` and
+  {name}`TauCeti.HasConjoints` $`D`).
+* {forward}`TauCeti.isEquipment_iff_isFibered_srcTgt`,
+  {forward}`TauCeti.isEquipment_iff_isFibered_srcTgt_op`, and
+  {forward}`TauCeti.isFibered_srcTgt_iff_isFibered_srcTgt_op`: Shulman's characterization of
+  equipments.
+* {forward}`TauCeti.IsEquipment.restrict`, {forward}`TauCeti.IsEquipment.extend`, and the canonical
+  globular isomorphisms comparing chosen companions and conjoints with restrictions and extensions
+  of loose identities.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Theorem 4.1, Definition 4.8, and equations (4.9)–(4.12) (Definition 4.2 and equations
   (10)–(13) in the published version).
 -/
@@ -101,8 +115,10 @@ private theorem Restriction.ofCompanionLeft_globular_aux {a c d : D} {f : a ⟶ 
     a', c', d', f', n'] at hbicat
   exact hbicat
 
-/-- A companion `F` of `f : a ⟶ c` gives a restriction of `n : Loose c d` along `(f, 𝟙 d)` with
-underlying loose arrow `F.loose ⊙ n`. Exposed so `loose` and `cell` types reduce definitionally. -/
+/-- A companion {lean}`F` of $`f : a \longrightarrow c` gives a restriction of {lean}`n : Loose c d`
+along {lean}`(f, 𝟙 d)` with underlying loose arrow {lean}`F.loose ⊙ n`. Exposed so
+{name (full := TauCeti.Restriction.loose)}`loose` and
+{name (full := TauCeti.Restriction.cell)}`cell` types reduce definitionally. -/
 @[expose]
 def Restriction.ofCompanionLeft {a c d : D} {f : a ⟶ c} (F : Companion f) (n : Loose c d) :
     Restriction f n (𝟙 d) where
@@ -153,8 +169,8 @@ theorem Restriction.ofCompanionLeft_lift {a c d a' b' : D} {f : a ⟶ c} (F : Co
         (hcomp (vcomp (unitCell h) F.unit (Category.comp_id h) hf) θ)
         (Category.id_comp h) (by rw [Category.id_comp, ← hg, Category.comp_id]) := (rfl)
 
-/-- Composing `leftUnitorInv` with `hcomp F.unit (Restriction.ofCompanionLeft F n).cell` gives the
-identity globular cell on `(Restriction.ofCompanionLeft F n).loose`. -/
+/-- Composing {name}`leftUnitorInv` with {lean}`hcomp F.unit (Restriction.ofCompanionLeft F n).cell`
+gives the identity globular cell on {lean}`(Restriction.ofCompanionLeft F n).loose`. -/
 theorem Restriction.ofCompanionLeft_leftUnitorInv_vcomp_hcomp_unit_cell {a c d : D} {f : a ⟶ c}
     (F : Companion f) (n : Loose c d) :
     vcomp (leftUnitorInv (Restriction.ofCompanionLeft F n).loose)
@@ -244,8 +260,8 @@ theorem Restriction.associator_vcomp_ofCompanionLeft {a c d e : D} {f : a ⟶ c}
       (hh := Category.id_comp (𝟙 e)),
     PseudoDoubleCategory.id_vcomp]
 
-/-- Sliding a globular cell `α : Globular n n'` past the left-companion restriction cell
-`(Restriction.ofCompanionLeft F _).cell`. -/
+/-- Sliding a globular cell {lean}`α : Globular n n'` past the left-companion restriction cell
+{lean}`(Restriction.ofCompanionLeft F _).cell`. -/
 theorem Restriction.hcomp_vcomp_ofCompanionLeft_cell {a c d : D} {f : a ⟶ c}
     (F : Companion f) {n n' : Loose c d} (α : Globular n n') :
     vcomp (hcomp (cellId F.loose) α) (Restriction.ofCompanionLeft F n').cell
@@ -281,8 +297,10 @@ theorem Restriction.hcomp_vcomp_ofCompanionLeft_cell_vcomp {a c d e b : D}
     (Category.id_comp k)) (Restriction.hcomp_vcomp_ofCompanionLeft_cell F α)).trans ?_
   exact PseudoDoubleCategory.vcomp_assoc _ _ _ (f₂₃ := h) (g₂₃ := k)
 
-/-- A conjoint `G` of `g : b ⟶ d` gives a restriction of `m : Loose a d` along `(𝟙 a, g)` with
-underlying loose arrow `m ⊙ G.loose`. Exposed so `loose` and `cell` types reduce definitionally. -/
+/-- A conjoint {lean}`G` of $`g : b \longrightarrow d` gives a restriction of {lean}`m : Loose a d`
+along {lean}`(𝟙 a, g)` with underlying loose arrow {lean}`m ⊙ G.loose`. Exposed so
+{name (full := TauCeti.Restriction.loose)}`loose` and
+{name (full := TauCeti.Restriction.cell)}`cell` types reduce definitionally. -/
 @[expose]
 def Restriction.ofConjointRight {a b d : D} {g : b ⟶ d} (m : Loose a d) (G : Conjoint g) :
     Restriction (𝟙 a) m g :=
@@ -308,8 +326,9 @@ theorem Restriction.ofConjointRight_lift {a b d a' b' : D} {g : b ⟶ d} (m : Lo
         (hcomp θ (vcomp (unitCell k) G.unit hg (Category.comp_id k)))
         (by rw [Category.id_comp, ← hf, Category.comp_id]) (Category.id_comp k) := (rfl)
 
-/-- Composing `rightUnitorInv` with `hcomp (Restriction.ofConjointRight m G).cell G.unit` gives
-the identity globular cell on `(Restriction.ofConjointRight m G).loose`. -/
+/-- Composing {name}`rightUnitorInv` with
+{lean}`hcomp (Restriction.ofConjointRight m G).cell G.unit` gives the identity globular cell on
+{lean}`(Restriction.ofConjointRight m G).loose`. -/
 theorem Restriction.ofConjointRight_rightUnitorInv_vcomp_hcomp_cell_unit {a b d : D} {g : b ⟶ d}
     (m : Loose a d) (G : Conjoint g) :
     vcomp (rightUnitorInv (Restriction.ofConjointRight m G).loose)
@@ -321,8 +340,8 @@ theorem Restriction.ofConjointRight_rightUnitorInv_vcomp_hcomp_cell_unit {a b d 
     PseudoDoubleCategory.id_vcomp] at h
   exact h
 
-/-- Sliding a globular cell `β : Globular m m'` past the right-conjoint restriction cell
-`(Restriction.ofConjointRight _ G).cell`. -/
+/-- Sliding a globular cell {lean}`β : Globular m m'` past the right-conjoint restriction cell
+{lean}`(Restriction.ofConjointRight _ G).cell`. -/
 theorem Restriction.hcomp_vcomp_ofConjointRight_cell {a b d : D} {g : b ⟶ d}
     {m m' : Loose a d} (β : Globular m m') (G : Conjoint g) :
     vcomp (hcomp β (cellId G.loose)) (Restriction.ofConjointRight m' G).cell
@@ -350,9 +369,10 @@ theorem Restriction.hcomp_vcomp_ofConjointRight_cell_vcomp {a b c d e : D}
         apply LooseOp.hom_ext
         simpa only [LooseOp.hom_comp, LooseOp.hom_lopHom] using hg))
 
-/-- A companion `F` of `f : a ⟶ c` and a conjoint `G` of `g : b ⟶ d` give a restriction of
-`n : Loose c d` along `(f, g)` with loose arrow `(F.loose ⊙ n) ⊙ G.loose`. Exposed so `loose`
-and `cell` types reduce definitionally. -/
+/-- A companion {lean}`F` of $`f : a \longrightarrow c` and a conjoint {lean}`G` of
+$`g : b \longrightarrow d` give a restriction of {lean}`n : Loose c d` along $`(f, g)` with loose
+arrow {lean}`(F.loose ⊙ n) ⊙ G.loose`. Exposed so {name (full := TauCeti.Restriction.loose)}`loose`
+and {name (full := TauCeti.Restriction.cell)}`cell` types reduce definitionally. -/
 @[expose]
 def Restriction.ofCompanionConjoint {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     (F : Companion f) (n : Loose c d) (G : Conjoint g) : Restriction f n g :=
@@ -365,7 +385,7 @@ theorem Restriction.ofCompanionConjoint_loose {a b c d : D} {f : a ⟶ c} {g : b
     (F : Companion f) (n : Loose c d) (G : Conjoint g) :
     (Restriction.ofCompanionConjoint F n G).loose = (F.loose ⊙ n) ⊙ G.loose := (rfl)
 
-/-- The cell of `Restriction.ofCompanionConjoint` as the vertical composite of the right
+/-- The cell of {name}`Restriction.ofCompanionConjoint` as the vertical composite of the right
 conjoint and left companion restriction cells. -/
 theorem Restriction.ofCompanionConjoint_cell {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     (F : Companion f) (n : Loose c d) (G : Conjoint g) :
@@ -374,8 +394,8 @@ theorem Restriction.ofCompanionConjoint_cell {a b c d : D} {f : a ⟶ c} {g : b 
         (Restriction.ofCompanionLeft F n).cell
         (Category.id_comp f) (Category.comp_id g) := (rfl)
 
-/-- The cartesian cell of `Restriction.ofCompanionConjoint` expressed as the horizontal composite of
-the two binding counits and `cellId n` followed by the two unitors. -/
+/-- The cartesian cell of {name}`Restriction.ofCompanionConjoint` expressed as the horizontal
+composite of the two binding counits and {lean}`cellId n` followed by the two unitors. -/
 theorem Restriction.ofCompanionConjoint_cell_eq {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     (F : Companion f) (n : Loose c d) (G : Conjoint g) :
     (Restriction.ofCompanionConjoint F n G).cell =
@@ -444,8 +464,8 @@ private theorem associator_leftUnitor_ofConjointRight_mid {a c b : D}
   -- Both sides agree up to proof irrelevance on the tight frame equality arguments of `vcomp`.
   rfl
 
-/-- Associating `(H.loose ⊙ m) ⊙ G.loose` to `H.loose ⊙ (m ⊙ G.loose)` swaps a left companion
-restriction along `H` past a right conjoint restriction along `G`. -/
+/-- Associating {lean}`(H.loose ⊙ m) ⊙ G.loose` to {lean}`H.loose ⊙ (m ⊙ G.loose)` swaps a left
+companion restriction along {lean}`H` past a right conjoint restriction along {lean}`G`. -/
 theorem Restriction.associator_vcomp_ofCompanionLeft_cell_vcomp_ofConjointRight_cell
     {a' a c b : D} {h : a' ⟶ a} (H : Companion h) (m : Loose a c) {g : b ⟶ c} (G : Conjoint g) :
     vcomp (associator H.loose m G.loose)
@@ -482,8 +502,10 @@ theorem Restriction.associator_vcomp_ofCompanionLeft_cell_vcomp_ofConjointRight_
     ← PseudoDoubleCategory.vcomp_assoc _ (rightUnitor (looseId a ⊙ m)) (leftUnitor m)
       (f₁₂ := h) (g₁₂ := g)]
 
-/-- A conjoint `F` of `f : a ⟶ c` gives an extension of `m : Loose a b` along `(f, 𝟙 b)` with
-underlying loose arrow `F.loose ⊙ m`. Exposed so `loose` and `cell` types reduce definitionally. -/
+/-- A conjoint {lean}`F` of $`f : a \longrightarrow c` gives an extension of {lean}`m : Loose a b`
+along {lean}`(f, 𝟙 b)` with underlying loose arrow {lean}`F.loose ⊙ m`. Exposed so
+{name (full := TauCeti.Restriction.loose)}`loose` and
+{name (full := TauCeti.Restriction.cell)}`cell` types reduce definitionally. -/
 @[expose]
 def Extension.ofConjointLeft {a b c : D} {f : a ⟶ c} (F : Conjoint f) (m : Loose a b) :
     Extension f m (𝟙 b) :=
@@ -518,8 +540,8 @@ theorem Extension.ofConjointLeft_desc {a b c c' d' : D} {f : a ⟶ c} (F : Conjo
     Quiver.Hom.unop_op, unop_op] at h0
   exact h0
 
-/-- Composing `hcomp F.counit (Extension.ofConjointLeft F m).cell` with `leftUnitor` gives the
-identity globular cell on `(Extension.ofConjointLeft F m).loose`. -/
+/-- Composing {lean}`hcomp F.counit (Extension.ofConjointLeft F m).cell` with {name}`leftUnitor`
+gives the identity globular cell on {lean}`(Extension.ofConjointLeft F m).loose`. -/
 theorem Extension.ofConjointLeft_hcomp_counit_cell_vcomp_leftUnitor {a b c : D} {f : a ⟶ c}
     (F : Conjoint f) (m : Loose a b) :
     vcomp (hcomp F.counit (Extension.ofConjointLeft F m).cell)
@@ -531,8 +553,8 @@ theorem Extension.ofConjointLeft_hcomp_counit_cell_vcomp_leftUnitor {a b c : D} 
     PseudoDoubleCategory.vcomp_id] at h
   exact h
 
-/-- The left-conjoint extension cell followed by `hcomp F'.counit α` and
-`leftUnitor n` recovers `α` exactly. -/
+/-- The left-conjoint extension cell followed by {lean}`hcomp F'.counit α` and
+{lean}`leftUnitor n` recovers {lean}`α` exactly. -/
 theorem Extension.ofConjointLeft_cell_vcomp_hcomp_counit {a b c d : D}
     {f : a ⟶ c} {g : b ⟶ d} {m : Loose a b} {n : Loose c d}
     (F' : Conjoint f) (α : Cell m n f g) :
@@ -545,8 +567,8 @@ theorem Extension.ofConjointLeft_cell_vcomp_hcomp_counit {a b c d : D}
     PseudoDoubleCategory.vcomp_id] at h
   exact h
 
-/-- Sliding a globular cell `α : Globular m m'` past the left-conjoint extension cell
-`(Extension.ofConjointLeft F _).cell`. -/
+/-- Sliding a globular cell {lean}`α : Globular m m'` past the left-conjoint extension cell
+{lean}`(Extension.ofConjointLeft F _).cell`. -/
 theorem Extension.ofConjointLeft_cell_vcomp_hcomp {a b c : D} {f : a ⟶ c}
     (F : Conjoint f) {m m' : Loose a b} (α : Globular m m') :
     vcomp (Extension.ofConjointLeft F m).cell (hcomp (cellId F.loose) α)
@@ -560,8 +582,10 @@ theorem Extension.ofConjointLeft_cell_vcomp_hcomp {a b c : D} {f : a ⟶ c}
   rw [TightOp.unop_vcomp] at h
   exact h
 
-/-- A companion `G` of `g : b ⟶ d` gives an extension of `m : Loose a b` along `(𝟙 a, g)` with
-underlying loose arrow `m ⊙ G.loose`. Exposed so `loose` and `cell` types reduce definitionally. -/
+/-- A companion {lean}`G` of $`g : b \longrightarrow d` gives an extension of {lean}`m : Loose a b`
+along {lean}`(𝟙 a, g)` with underlying loose arrow {lean}`m ⊙ G.loose`. Exposed so
+{name (full := TauCeti.Restriction.loose)}`loose` and
+{name (full := TauCeti.Restriction.cell)}`cell` types reduce definitionally. -/
 @[expose]
 def Extension.ofCompanionRight {a b d : D} {g : b ⟶ d} (m : Loose a b) (G : Companion g) :
     Extension (𝟙 a) m g :=
@@ -596,8 +620,8 @@ theorem Extension.ofCompanionRight_desc {a b d c' d' : D} {g : b ⟶ d} (m : Loo
     Quiver.Hom.unop_op, unop_op] at h0
   exact h0
 
-/-- Composing `hcomp (Extension.ofCompanionRight m G).cell G.counit` with `rightUnitor` gives
-the identity globular cell on `(Extension.ofCompanionRight m G).loose`. -/
+/-- Composing {lean}`hcomp (Extension.ofCompanionRight m G).cell G.counit` with {name}`rightUnitor`
+gives the identity globular cell on {lean}`(Extension.ofCompanionRight m G).loose`. -/
 theorem Extension.ofCompanionRight_hcomp_cell_counit_vcomp_rightUnitor {a b d : D} {g : b ⟶ d}
     (m : Loose a b) (G : Companion g) :
     vcomp (hcomp (Extension.ofCompanionRight m G).cell G.counit)
@@ -609,8 +633,8 @@ theorem Extension.ofCompanionRight_hcomp_cell_counit_vcomp_rightUnitor {a b d : 
     PseudoDoubleCategory.vcomp_id] at h
   exact h
 
-/-- The right-companion extension cell followed by `hcomp α G.counit` and
-`rightUnitor n` recovers `α` exactly. -/
+/-- The right-companion extension cell followed by {lean}`hcomp α G.counit` and
+{lean}`rightUnitor n` recovers {lean}`α` exactly. -/
 theorem Extension.ofCompanionRight_cell_vcomp_hcomp_counit {a b c d : D}
     {f : a ⟶ c} {g : b ⟶ d} {m : Loose a b} {n : Loose c d}
     (G : Companion g) (α : Cell m n f g) :
@@ -623,8 +647,8 @@ theorem Extension.ofCompanionRight_cell_vcomp_hcomp_counit {a b c d : D}
     PseudoDoubleCategory.vcomp_id] at h
   exact h
 
-/-- Sliding a globular cell `β : Globular m m'` past the right-companion extension cell
-`(Extension.ofCompanionRight _ G).cell`. -/
+/-- Sliding a globular cell {lean}`β : Globular m m'` past the right-companion extension cell
+{lean}`(Extension.ofCompanionRight _ G).cell`. -/
 theorem Extension.ofCompanionRight_cell_vcomp_hcomp {a b d : D} {g : b ⟶ d}
     {m m' : Loose a b} (β : Globular m m') (G : Companion g) :
     vcomp (Extension.ofCompanionRight m G).cell (hcomp β (cellId G.loose))
@@ -638,9 +662,10 @@ theorem Extension.ofCompanionRight_cell_vcomp_hcomp {a b d : D} {g : b ⟶ d}
   rw [TightOp.unop_vcomp] at h
   exact h
 
-/-- A conjoint `F` of `f : a ⟶ c` and a companion `G` of `g : b ⟶ d` give an extension of
-`m : Loose a b` along `(f, g)` with loose arrow `(F.loose ⊙ m) ⊙ G.loose`. Exposed so `loose`
-and `cell` types reduce definitionally. -/
+/-- A conjoint {lean}`F` of $`f : a \longrightarrow c` and a companion {lean}`G` of
+$`g : b \longrightarrow d` give an extension of {lean}`m : Loose a b` along $`(f, g)` with loose
+arrow {lean}`(F.loose ⊙ m) ⊙ G.loose`. Exposed so {name (full := TauCeti.Restriction.loose)}`loose`
+and {name (full := TauCeti.Restriction.cell)}`cell` types reduce definitionally. -/
 @[expose]
 def Extension.ofConjointCompanion {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     (F : Conjoint f) (m : Loose a b) (G : Companion g) : Extension f m g :=
@@ -676,8 +701,9 @@ theorem Extension.ofConjointCompanion_desc {a b c d c' d' : D} {f : a ⟶ c} {g 
     Quiver.Hom.unop_op, unop_op] at h
   exact h
 
-/-- The opcartesian cell of `Extension.ofConjointCompanion` expressed as the two inverse unitors
-followed by the horizontal composite of `F.unit`, `cellId m`, and `G.unit`. -/
+/-- The opcartesian cell of {name}`Extension.ofConjointCompanion` expressed as the two inverse
+unitors followed by the horizontal composite of {lean}`F.unit`, {lean}`cellId m`, and
+{lean}`G.unit`. -/
 theorem Extension.ofConjointCompanion_cell_eq {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     (F : Conjoint f) (m : Loose a b) (G : Companion g) :
     (Extension.ofConjointCompanion F m G).cell =
@@ -735,15 +761,15 @@ theorem Extension.ofConjointLeft_cell_vcomp_ofCompanionRight_cell {a b c d : D}
       (TightOp.opLoose m) ((Conjoint.tightOpEquivCompanion g).symm G))).symm
 
 
-/-- A companion of `f` and a conjoint of `g` give a restriction of `n` along `(f, g)` whose
-loose arrow is `(F.loose ⊙ n) ⊙ G.loose`. -/
+/-- A companion of {lean}`f` and a conjoint of {lean}`g` give a restriction of {lean}`n` along
+$`(f, g)` whose loose arrow is {lean}`(F.loose ⊙ n) ⊙ G.loose`. -/
 theorem exists_restriction_of_companion_of_conjoint {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     (F : Companion f) (G : Conjoint g) (n : Loose c d) :
     ∃ R : Restriction f n g, R.loose = (F.loose ⊙ n) ⊙ G.loose :=
   ⟨Restriction.ofCompanionConjoint F n G, rfl⟩
 
-/-- A conjoint of `f` and a companion of `g` give an extension of `m` along `(f, g)` whose
-loose arrow is `(F.loose ⊙ m) ⊙ G.loose`. -/
+/-- A conjoint of {lean}`f` and a companion of {lean}`g` give an extension of {lean}`m` along
+$`(f, g)` whose loose arrow is {lean}`(F.loose ⊙ m) ⊙ G.loose`. -/
 theorem exists_extension_of_conjoint_of_companion {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     (F : Conjoint f) (G : Companion g) (m : Loose a b) :
     ∃ E : Extension f m g, E.loose = (F.loose ⊙ m) ⊙ G.loose :=
@@ -778,8 +804,11 @@ instance isOpcartesianCell_conjoint_unit {a b : D} {f : a ⟶ b} (G : Conjoint f
     IsOpcartesianCell G.unit :=
   (isCartesianCell_tightOp_iff ((Companion.tightOpEquivConjoint f).symm G).counit).mp inferInstance
 
-/-- Package a companion `F` of `f : a ⟶ b` as a restriction of `looseId b` along `(f, 𝟙 b)`.
-Exposed so `loose` and `cell` types reduce definitionally. -/
+/-- Package a companion {lean}`F` of $`f : a \longrightarrow b` as a restriction of
+{lean}`looseId b` along {lean}`(f, 𝟙 b)`. Exposed so
+{name (full := TauCeti.Restriction.loose)}`loose` and
+{name (full := TauCeti.Restriction.cell)}`cell` types reduce definitionally.
+-/
 @[expose]
 noncomputable def Restriction.ofCompanion {a b : D} {f : a ⟶ b} (F : Companion f) :
     Restriction f (looseId b) (𝟙 b) :=
@@ -800,8 +829,9 @@ theorem Restriction.ofCompanion_lift {a b a' b' : D} {f : a ⟶ b} (F : Companio
     (Restriction.ofCompanion F).lift θ hf hg =
       IsCartesianCell.lift F.counit θ hf hg := (rfl)
 
-/-- Package a conjoint `G` of `f : a ⟶ b` as a restriction of `looseId b` along `(𝟙 b, f)`.
-Exposed so `loose` and `cell` types reduce definitionally. -/
+/-- Package a conjoint {lean}`G` of $`f : a \longrightarrow b` as a restriction of {lean}`looseId b`
+along {lean}`(𝟙 b, f)`. Exposed so {name (full := TauCeti.Restriction.loose)}`loose` and
+{name (full := TauCeti.Restriction.cell)}`cell` types reduce definitionally. -/
 @[expose]
 noncomputable def Restriction.ofConjoint {a b : D} {f : a ⟶ b} (G : Conjoint f) :
     Restriction (𝟙 b) (looseId b) f :=
@@ -822,8 +852,9 @@ theorem Restriction.ofConjoint_lift {a b a' b' : D} {f : a ⟶ b} (G : Conjoint 
     (Restriction.ofConjoint G).lift θ hf hg =
       IsCartesianCell.lift G.counit θ hf hg := (rfl)
 
-/-- Package a companion `F` of `f : a ⟶ b` as an extension of `looseId a` along `(𝟙 a, f)`.
-Exposed so `loose` and `cell` types reduce definitionally. -/
+/-- Package a companion {lean}`F` of $`f : a \longrightarrow b` as an extension of {lean}`looseId a`
+along {lean}`(𝟙 a, f)`. Exposed so {name (full := TauCeti.Restriction.loose)}`loose` and
+{name (full := TauCeti.Restriction.cell)}`cell` types reduce definitionally. -/
 @[expose]
 noncomputable def Extension.ofCompanion {a b : D} {f : a ⟶ b} (F : Companion f) :
     Extension (𝟙 a) (looseId a) f :=
@@ -844,8 +875,9 @@ theorem Extension.ofCompanion_desc {a b c' d' : D} {f : a ⟶ b} (F : Companion 
     (Extension.ofCompanion F).desc θ hf hg =
       IsOpcartesianCell.desc F.unit θ hf hg := (rfl)
 
-/-- Package a conjoint `G` of `f : a ⟶ b` as an extension of `looseId a` along `(f, 𝟙 a)`.
-Exposed so `loose` and `cell` types reduce definitionally. -/
+/-- Package a conjoint {lean}`G` of $`f : a \longrightarrow b` as an extension of {lean}`looseId a`
+along {lean}`(f, 𝟙 a)`. Exposed so {name (full := TauCeti.Restriction.loose)}`loose` and
+{name (full := TauCeti.Restriction.cell)}`cell` types reduce definitionally. -/
 @[expose]
 noncomputable def Extension.ofConjoint {a b : D} {f : a ⟶ b} (G : Conjoint f) :
     Extension f (looseId a) (𝟙 a) :=
@@ -895,8 +927,10 @@ private theorem Companion.ofRestriction_horizontal_zigzag {a b : D} {f : a ⟶ b
     ← PseudoDoubleCategory.leftUnitor_looseId_eq_rightUnitor_looseId,
     PseudoDoubleCategory.leftUnitorInv_vcomp_hcomp_unitCell_vcomp_leftUnitor]
 
-/-- A restriction of `looseId b` along `(f, 𝟙 b)` exhibits a companion of `f : a ⟶ b`. Exposed
-so consumers can compute `loose`, `unit`, and `counit`. -/
+/-- A restriction of {lean}`looseId b` along {lean}`(f, 𝟙 b)` exhibits a companion of
+$`f : a \longrightarrow b`. Exposed so consumers can compute
+{name (full := TauCeti.Restriction.loose)}`loose`, {name}`unit`, and
+{name (full := CategoryTheory.Equivalence.counit)}`counit`. -/
 @[expose]
 def Companion.ofRestriction {a b : D} {f : a ⟶ b} (R : Restriction f (looseId b) (𝟙 b)) :
     Companion f where
@@ -921,8 +955,10 @@ theorem Companion.ofRestriction_unit {a b : D} {f : a ⟶ b}
     (Companion.ofRestriction R).unit =
       R.lift (unitCell f) (Category.id_comp f) (Category.comp_id f) := (rfl)
 
-/-- A restriction of `looseId b` along `(𝟙 b, f)` exhibits a conjoint of `f : a ⟶ b`. Exposed so
-consumers can compute `loose`, `unit`, and `counit`. -/
+/-- A restriction of {lean}`looseId b` along {lean}`(𝟙 b, f)` exhibits a conjoint of
+$`f : a \longrightarrow b`. Exposed so consumers can compute
+{name (full := TauCeti.Restriction.loose)}`loose`, {name}`unit`, and
+{name (full := CategoryTheory.Equivalence.counit)}`counit`. -/
 @[expose]
 def Conjoint.ofRestriction {a b : D} {f : a ⟶ b} (R : Restriction (𝟙 b) (looseId b) f) :
     Conjoint f :=
@@ -943,8 +979,10 @@ theorem Conjoint.ofRestriction_unit {a b : D} {f : a ⟶ b}
     (Conjoint.ofRestriction R).unit =
       R.lift (unitCell f) (Category.comp_id f) (Category.id_comp f) := (rfl)
 
-/-- An extension of `looseId a` along `(𝟙 a, f)` exhibits a companion of `f : a ⟶ b`. Exposed so
-consumers can compute `loose`, `unit`, and `counit`. -/
+/-- An extension of {lean}`looseId a` along {lean}`(𝟙 a, f)` exhibits a companion of
+$`f : a \longrightarrow b`. Exposed so consumers can compute
+{name (full := TauCeti.Restriction.loose)}`loose`, {name}`unit`, and
+{name (full := CategoryTheory.Equivalence.counit)}`counit`. -/
 @[expose]
 def Companion.ofExtension {a b : D} {f : a ⟶ b} (E : Extension (𝟙 a) (looseId a) f) :
     Companion f :=
@@ -965,8 +1003,10 @@ theorem Companion.ofExtension_counit {a b : D} {f : a ⟶ b}
 theorem Companion.ofExtension_unit {a b : D} {f : a ⟶ b}
     (E : Extension (𝟙 a) (looseId a) f) : (Companion.ofExtension E).unit = E.cell := (rfl)
 
-/-- An extension of `looseId a` along `(f, 𝟙 a)` exhibits a conjoint of `f : a ⟶ b`. Exposed so
-consumers can compute `loose`, `unit`, and `counit`. -/
+/-- An extension of {lean}`looseId a` along {lean}`(f, 𝟙 a)` exhibits a conjoint of
+$`f : a \longrightarrow b`. Exposed so consumers can compute
+{name (full := TauCeti.Restriction.loose)}`loose`, {name}`unit`, and
+{name (full := CategoryTheory.Equivalence.counit)}`counit`. -/
 @[expose]
 def Conjoint.ofExtension {a b : D} {f : a ⟶ b} (E : Extension f (looseId a) (𝟙 a)) :
     Conjoint f :=
@@ -995,7 +1035,7 @@ section EquipmentStruct
 
 variable {D : Type u} [Category.{v} D] [PseudoDoubleCategoryStruct.{u, v, w, x} D]
 
-/-- A pseudo double category is an *equipment* (framed bicategory / fibrant double category)
+/-- A pseudo double category is an _equipment_ (framed bicategory / fibrant double category)
 when every tight arrow has a companion and a conjoint. -/
 class IsEquipment (D : Type u) [Category.{v} D]
     [PseudoDoubleCategoryStruct.{u, v, w, x} D] : Prop
@@ -1005,7 +1045,7 @@ theorem isEquipment_iff :
     IsEquipment.{u, v, w, x} D ↔ HasCompanions.{u, v, w, x} D ∧ HasConjoints.{u, v, w, x} D :=
   ⟨fun _ => ⟨inferInstance, inferInstance⟩, fun ⟨_, _⟩ => ⟨⟩⟩
 
-/-- Construct `IsEquipment D` from `HasCompanions D` and `HasConjoints D`. -/
+/-- Construct {lean}`IsEquipment D` from {lean}`HasCompanions D` and {lean}`HasConjoints D`. -/
 theorem IsEquipment.of_hasCompanions_hasConjoints [HasCompanions D] [HasConjoints D] :
     IsEquipment D :=
   ⟨⟩
@@ -1031,7 +1071,7 @@ instance TightOp.isEquipment [IsEquipment D] : IsEquipment Dᵒᵖ :=
   (isEquipment_tightOp_iff (D := D)).mpr inferInstance
 
 /-- Shulman's characterization of equipments (conditions 1 and 3): a pseudo double category is
-an equipment iff `srcTgt D : LooseArrow D ⥤ D × D` is a fibration. -/
+an equipment iff {lean}`srcTgt D : LooseArrow D ⥤ D × D` is a fibration. -/
 theorem isEquipment_iff_isFibered_srcTgt :
     IsEquipment.{u, v, w, x} D ↔ (PseudoDoubleCategory.srcTgt.{u, v, w, x} D).IsFibered := by
   rw [isEquipment_iff, isFibered_srcTgt_iff_nonempty_restriction]
@@ -1043,13 +1083,13 @@ theorem isEquipment_iff_isFibered_srcTgt :
       ⟨fun {a b} f => ⟨Conjoint.ofRestriction (h (𝟙 b) (looseId b) f).some⟩⟩⟩
 
 /-- Shulman's characterization of equipments (conditions 2 and 3): a pseudo double category is
-an equipment iff `srcTgt D` is an opfibration, stated as `(srcTgt D).op.IsFibered`. -/
+an equipment iff {lean}`srcTgt D` is an opfibration, stated as {lean}`(srcTgt D).op.IsFibered`. -/
 theorem isEquipment_iff_isFibered_srcTgt_op :
     IsEquipment.{u, v, w, x} D ↔ (PseudoDoubleCategory.srcTgt.{u, v, w, x} D).op.IsFibered := by
   rw [← isEquipment_tightOp_iff, isEquipment_iff_isFibered_srcTgt,
     isFibered_srcTgt_tightOp_iff_isFibered_srcTgt_op]
 
-/-- `srcTgt D` is a fibration iff `(srcTgt D).op` is a fibration. -/
+/-- {lean}`srcTgt D` is a fibration iff {lean}`(srcTgt D).op` is a fibration. -/
 theorem isFibered_srcTgt_iff_isFibered_srcTgt_op :
     (PseudoDoubleCategory.srcTgt.{u, v, w, x} D).IsFibered ↔
       (PseudoDoubleCategory.srcTgt.{u, v, w, x} D).op.IsFibered :=
@@ -1086,20 +1126,20 @@ namespace IsEquipment
 
 variable {D : Type u} [Category.{v} D] [PseudoDoubleCategory.{u, v, w, x} D] [IsEquipment D]
 
-/-- The chosen restriction `(f_! ⊙ n) ⊙ g^*` of `n : Loose c d` along `f : a ⟶ c` and
-`g : b ⟶ d` in an equipment. Exposed so cells into and out of `restrict` have their concrete
-composite endpoints. -/
+/-- The chosen restriction $`(f_! \odot n) \odot g^*` of {lean}`n : Loose c d` along
+$`f : a \longrightarrow c` and $`g : b \longrightarrow d` in an equipment. Exposed so cells into and
+out of {name}`restrict` have their concrete composite endpoints. -/
 @[expose]
 noncomputable def restrict {a b c d : D} (f : a ⟶ c) (n : Loose c d) (g : b ⟶ d) : Loose a b :=
   ((Companion.choose f).loose ⊙ n) ⊙ (Conjoint.choose g).loose
 
-/-- The cartesian cell witnessing `IsEquipment.restrict f n g` as a restriction of `n` along
-`(f, g)`. -/
+/-- The cartesian cell witnessing {lean}`IsEquipment.restrict f n g` as a restriction of {lean}`n`
+along $`(f, g)`. -/
 noncomputable def restrictCell {a b c d : D} (f : a ⟶ c) (n : Loose c d) (g : b ⟶ d) :
     Cell (restrict f n g) n f g :=
   (Restriction.ofCompanionConjoint (Companion.choose f) n (Conjoint.choose g)).cell
 
-/-- Explicit pasting formula for `IsEquipment.restrictCell`. -/
+/-- Explicit pasting formula for {name}`IsEquipment.restrictCell`. -/
 theorem restrictCell_eq {a b c d : D} (f : a ⟶ c) (n : Loose c d) (g : b ⟶ d) :
     restrictCell f n g =
       vcomp
@@ -1108,7 +1148,7 @@ theorem restrictCell_eq {a b c d : D} (f : a ⟶ c) (n : Loose c d) (g : b ⟶ d
         (leftUnitor n) (Category.comp_id f) (Category.comp_id g) :=
   Restriction.ofCompanionConjoint_cell_eq (Companion.choose f) n (Conjoint.choose g)
 
-/-- Rewriting bridge between `restrictCell` and `Restriction.ofCompanionConjoint`. -/
+/-- Rewriting bridge between {name}`restrictCell` and {name}`Restriction.ofCompanionConjoint`. -/
 theorem restrictCell_eq_ofCompanionConjoint {a b c d : D} (f : a ⟶ c) (n : Loose c d)
     (g : b ⟶ d) :
     restrictCell f n g =
@@ -1120,20 +1160,20 @@ instance isCartesianCell_restrictCell {a b c d : D} (f : a ⟶ c) (n : Loose c d
     IsCartesianCell (restrictCell f n g) :=
   (Restriction.ofCompanionConjoint (Companion.choose f) n (Conjoint.choose g)).isCartesianCell
 
-/-- The chosen extension `(f^* ⊙ m) ⊙ g_!` of `m : Loose a b` along `f : a ⟶ c` and
-`g : b ⟶ d` in an equipment. Exposed so cells into and out of `extend` have their concrete
-composite endpoints. -/
+/-- The chosen extension $`(f^* \odot m) \odot g_!` of {lean}`m : Loose a b` along
+$`f : a \longrightarrow c` and $`g : b \longrightarrow d` in an equipment. Exposed so cells into and
+out of {name}`extend` have their concrete composite endpoints. -/
 @[expose]
 noncomputable def extend {a b c d : D} (f : a ⟶ c) (m : Loose a b) (g : b ⟶ d) : Loose c d :=
   ((Conjoint.choose f).loose ⊙ m) ⊙ (Companion.choose g).loose
 
-/-- The opcartesian cell witnessing `IsEquipment.extend f m g` as an extension of `m` along
-`(f, g)`. -/
+/-- The opcartesian cell witnessing {lean}`IsEquipment.extend f m g` as an extension of {lean}`m`
+along $`(f, g)`. -/
 noncomputable def extendCell {a b c d : D} (f : a ⟶ c) (m : Loose a b) (g : b ⟶ d) :
     Cell m (extend f m g) f g :=
   (Extension.ofConjointCompanion (Conjoint.choose f) m (Companion.choose g)).cell
 
-/-- Explicit pasting formula for `IsEquipment.extendCell`. -/
+/-- Explicit pasting formula for {name}`IsEquipment.extendCell`. -/
 theorem extendCell_eq {a b c d : D} (f : a ⟶ c) (m : Loose a b) (g : b ⟶ d) :
     extendCell f m g =
       vcomp
@@ -1143,7 +1183,7 @@ theorem extendCell_eq {a b c d : D} (f : a ⟶ c) (m : Loose a b) (g : b ⟶ d) 
         (Category.id_comp f) (Category.id_comp g) :=
   Extension.ofConjointCompanion_cell_eq (Conjoint.choose f) m (Companion.choose g)
 
-/-- Rewriting bridge between `extendCell` and `Extension.ofConjointCompanion`. -/
+/-- Rewriting bridge between {name}`extendCell` and {name}`Extension.ofConjointCompanion`. -/
 theorem extendCell_eq_ofConjointCompanion {a b c d : D} (f : a ⟶ c) (m : Loose a b)
     (g : b ⟶ d) :
     extendCell f m g =
@@ -1155,7 +1195,7 @@ instance isOpcartesianCell_extendCell {a b c d : D} (f : a ⟶ c) (m : Loose a b
     IsOpcartesianCell (extendCell f m g) :=
   (Extension.ofConjointCompanion (Conjoint.choose f) m (Companion.choose g)).isOpcartesianCell
 
-/-- Canonical globular isomorphism `f_! ≅ restrict f (looseId c) (𝟙 c)`. -/
+/-- Canonical globular isomorphism between $`f_!` and {lean}`restrict f (looseId c) (𝟙 c)`. -/
 noncomputable def companionIsoRestrict {a c : D} (f : a ⟶ c) :
     GlobularIso (Companion.choose f).loose (restrict f (looseId c) (𝟙 c)) :=
   (Restriction.ofCompanion (Companion.choose f)).uniqueUpToIso
@@ -1175,7 +1215,7 @@ theorem companionIsoRestrict_inv_vcomp_counit {a c : D} (f : a ⟶ c) :
       restrictCell f (looseId c) (𝟙 c) :=
   Restriction.uniqueUpToIso_inv_vcomp_cell _ _
 
-/-- Canonical globular isomorphism `f_! ≅ extend (𝟙 a) (looseId a) f`. -/
+/-- Canonical globular isomorphism between $`f_!` and {lean}`extend (𝟙 a) (looseId a) f`. -/
 noncomputable def companionIsoExtend {a c : D} (f : a ⟶ c) :
     GlobularIso (Companion.choose f).loose (extend (𝟙 a) (looseId a) f) :=
   (Extension.ofCompanion (Companion.choose f)).uniqueUpToIso
@@ -1196,7 +1236,8 @@ theorem extendCell_vcomp_companionIsoExtend_inv {a c : D} (f : a ⟶ c) :
       (Companion.choose f).unit :=
   Extension.cell_vcomp_uniqueUpToIso_inv _ _
 
-/-- Canonical globular isomorphism `restrict f (looseId c) (𝟙 c) ≅ extend (𝟙 a) (looseId a) f`. -/
+/-- Canonical globular isomorphism between {lean}`restrict f (looseId c) (𝟙 c)` and
+{lean}`extend (𝟙 a) (looseId a) f`. -/
 noncomputable def restrictIsoExtendCompanion {a c : D} (f : a ⟶ c) :
     GlobularIso (restrict f (looseId c) (𝟙 c)) (extend (𝟙 a) (looseId a) f) :=
   (companionIsoRestrict f).symm.trans (companionIsoExtend f) (Iso.refl_trans _) (Iso.refl_trans _)
@@ -1215,7 +1256,7 @@ theorem restrictIsoExtendCompanion_inv {a c : D} (f : a ⟶ c) :
   unfold restrictIsoExtendCompanion
   rw [GlobularIso.trans_inv (companionIsoRestrict f).symm (companionIsoExtend f), CellIso.symm_inv]
 
-/-- Canonical globular isomorphism `f^* ≅ restrict (𝟙 c) (looseId c) f`. -/
+/-- Canonical globular isomorphism between $`f^*` and {lean}`restrict (𝟙 c) (looseId c) f`. -/
 noncomputable def conjointIsoRestrict {a c : D} (f : a ⟶ c) :
     GlobularIso (Conjoint.choose f).loose (restrict (𝟙 c) (looseId c) f) :=
   (Restriction.ofConjoint (Conjoint.choose f)).uniqueUpToIso
@@ -1235,7 +1276,7 @@ theorem conjointIsoRestrict_inv_vcomp_counit {a c : D} (f : a ⟶ c) :
       restrictCell (𝟙 c) (looseId c) f :=
   Restriction.uniqueUpToIso_inv_vcomp_cell _ _
 
-/-- Canonical globular isomorphism `f^* ≅ extend f (looseId a) (𝟙 a)`. -/
+/-- Canonical globular isomorphism between $`f^*` and {lean}`extend f (looseId a) (𝟙 a)`. -/
 noncomputable def conjointIsoExtend {a c : D} (f : a ⟶ c) :
     GlobularIso (Conjoint.choose f).loose (extend f (looseId a) (𝟙 a)) :=
   (Extension.ofConjoint (Conjoint.choose f)).uniqueUpToIso
@@ -1256,7 +1297,8 @@ theorem extendCell_vcomp_conjointIsoExtend_inv {a c : D} (f : a ⟶ c) :
       (Conjoint.choose f).unit :=
   Extension.cell_vcomp_uniqueUpToIso_inv _ _
 
-/-- Canonical globular isomorphism `restrict (𝟙 c) (looseId c) f ≅ extend f (looseId a) (𝟙 a)`. -/
+/-- Canonical globular isomorphism between {lean}`restrict (𝟙 c) (looseId c) f` and
+{lean}`extend f (looseId a) (𝟙 a)`. -/
 noncomputable def restrictIsoExtendConjoint {a c : D} (f : a ⟶ c) :
     GlobularIso (restrict (𝟙 c) (looseId c) f) (extend f (looseId a) (𝟙 a)) :=
   (conjointIsoRestrict f).symm.trans (conjointIsoExtend f) (Iso.refl_trans _) (Iso.refl_trans _)
@@ -1275,8 +1317,8 @@ theorem restrictIsoExtendConjoint_inv {a c : D} (f : a ⟶ c) :
   unfold restrictIsoExtendConjoint
   rw [GlobularIso.trans_inv (conjointIsoRestrict f).symm (conjointIsoExtend f), CellIso.symm_inv]
 
-/-- Precomposing `restrictCell f₂ n g₂` with the globular `eqToIso` induced by equal tight frames
-`f₁ = f₂` and `g₁ = g₂` gives `restrictCell f₁ n g₁`. -/
+/-- Precomposing {lean}`restrictCell f₂ n g₂` with the globular {name}`eqToIso` induced by equal
+tight frames $`f_1 = f_2` and $`g_1 = g_2` gives {lean}`restrictCell f₁ n g₁`. -/
 theorem eqToIso_restrict_hom_vcomp_restrictCell {a b c d : D}
     {f₁ f₂ : a ⟶ c} {g₁ g₂ : b ⟶ d} (hf : f₁ = f₂) (hg : g₁ = g₂) (n : Loose c d) :
     vcomp (GlobularIso.eqToIso (by rw [hf, hg])).hom (IsEquipment.restrictCell f₂ n g₂)
@@ -1286,8 +1328,8 @@ theorem eqToIso_restrict_hom_vcomp_restrictCell {a b c d : D}
   subst hf hg
   simp [GlobularIso.eqToIso_rfl]
 
-/-- Postcomposing `extendCell f₁ m g₁` with the globular `eqToIso` induced by equal tight frames
-`f₁ = f₂` and `g₁ = g₂` gives `extendCell f₂ m g₂`. -/
+/-- Postcomposing {lean}`extendCell f₁ m g₁` with the globular {name}`eqToIso` induced by equal
+tight frames $`f_1 = f_2` and $`g_1 = g_2` gives {lean}`extendCell f₂ m g₂`. -/
 theorem extendCell_vcomp_eqToIso_extend_hom {a b c d : D}
     {f₁ f₂ : a ⟶ c} {g₁ g₂ : b ⟶ d} (hf : f₁ = f₂) (hg : g₁ = g₂) (m : Loose a b) :
     vcomp (IsEquipment.extendCell f₁ m g₁)

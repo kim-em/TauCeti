@@ -7,43 +7,56 @@ module
 
 public import Mathlib.CategoryTheory.Conj
 public import Mathlib.GroupTheory.GroupAction.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation of automorphisms along isomorphisms
 
-An isomorphism `e : x ≅ y` conjugates `Aut x` onto `Aut y` (Mathlib's `Aut.autMulEquivOfIso`).
-This file records how this conjugation depends on `e`. When `Aut x` is commutative, it does not
-depend on `e` at all (`Aut.autMulEquivOfIso_eq_of_commute`): two isomorphisms `x ≅ y` differ by
-an automorphism of `x`, whose inner conjugation is trivial. This is the first part of the
-Stacks Project, Lemma 8.11.8 (tag 0CJY): the automorphism groups of a gerbe with abelian inertia
-are identified with each other independently of the chosen object isomorphisms. Without
-commutativity the statement fails: in `Fin 3`, conjugation by the identity and by the
-transposition `(0 1)` differ on the transposition `(1 2)`.
+An isomorphism $`e : x \cong y` conjugates $`\operatorname{Aut} x` onto $`\operatorname{Aut} y`
+(Mathlib's {name (full := CategoryTheory.Aut.autMulEquivOfIso)}`Aut.autMulEquivOfIso`). This file
+records how this conjugation depends on $`e`. When $`\operatorname{Aut} x` is commutative, it does
+not depend on $`e` at all
+({forward (full := CategoryTheory.Aut.autMulEquivOfIso_eq_of_commute)}`Aut.autMulEquivOfIso_eq_of_commute`):
+two isomorphisms $`x \cong y` differ by an automorphism of $`x`, whose inner conjugation is trivial.
+This is the first part of the Stacks Project, Lemma 8.11.8 (tag 0CJY): the automorphism groups of a
+gerbe with abelian inertia are identified with each other independently of the chosen object
+isomorphisms. Without commutativity the statement fails: in {lean}`Fin 3`, conjugation by the
+identity and by the transposition {lean}`Equiv.swap (0 : Fin 3) 1` differ on the transposition
+{lean}`Equiv.swap (1 : Fin 3) 2`.
 
-Conjugation is compatible with composition of isomorphisms (`Aut.autMulEquivOfIso_trans`) and
-with every functor (`Functor.mapAut_autMulEquivOfIso`), and conjugates of automorphisms related
-by isomorphisms `c : x₁ ≅ x₂`, `d : y₁ ≅ y₂` stay related, whatever isomorphisms `x₁ ≅ y₁` and
-`x₂ ≅ y₂` are used (`Aut.autMulEquivOfIso_hom_comp_of_commute`), again when `Aut x₁` is
-commutative.
+Conjugation is compatible with composition of isomorphisms
+({forward (full := CategoryTheory.Aut.autMulEquivOfIso_trans)}`Aut.autMulEquivOfIso_trans`) and with
+every functor
+({forward (full := CategoryTheory.Functor.mapAut_autMulEquivOfIso)}`Functor.mapAut_autMulEquivOfIso`),
+and conjugates of automorphisms related by isomorphisms $`c : x_1 \cong x_2`, $`d : y_1 \cong y_2`
+stay related, whatever isomorphisms $`x_1 \cong y_1` and $`x_2 \cong y_2` are used
+({forward (full := CategoryTheory.Aut.autMulEquivOfIso_hom_comp_of_commute)}`Aut.autMulEquivOfIso_hom_comp_of_commute`),
+again when $`\operatorname{Aut} x_1` is commutative.
 
-The automorphisms of `x` also act on its endomorphisms by conjugation, `e • θ = e θ e⁻¹`
-(`CategoryTheory.Aut.conjMulAction`, enabled as a local instance), and the stabilizer of `θ`
-consists of the automorphisms commuting with `θ` (`CategoryTheory.Aut.mem_stabilizer_conj_iff`).
+The automorphisms of $`x` also act on its endomorphisms by conjugation,
+$`e \cdot \theta = e \theta e^{-1}` ({forward}`CategoryTheory.Aut.conjMulAction`, enabled as a local
+instance), and the stabilizer of $`\theta` consists of the automorphisms commuting with $`\theta`
+({forward}`CategoryTheory.Aut.mem_stabilizer_conj_iff`).
 
 ## Main declarations
 
-* `CategoryTheory.Aut.autMulEquivOfIso_eq_of_commute`: conjugation does not depend on the
-  isomorphism when `Aut x` is commutative.
-* `CategoryTheory.Aut.autMulEquivOfIso_eq_conjAut`: agreement with Mathlib's `Iso.conjAut`.
-* `CategoryTheory.Aut.autMulEquivOfIso_trans`, `CategoryTheory.Aut.autMulEquivOfIso_refl`:
-  composition and identity, from the corresponding facts for `Iso.conjAut`.
-* `CategoryTheory.Functor.mapAut_autMulEquivOfIso`: compatibility with a functor.
-* `CategoryTheory.Functor.mapAut_eq_autMulEquivOfIso_app`: a natural isomorphism of functors
-  conjugates their actions on automorphisms.
-* `CategoryTheory.Aut.autMulEquivOfIso_hom_comp_of_commute`: conjugates of related automorphisms
-  are related.
-* `CategoryTheory.Aut.conjMulAction`: the action of `Aut x` on `End x` by conjugation.
-* `CategoryTheory.Aut.mem_stabilizer_conj_iff`: the stabilizer of an endomorphism under
+* {forward}`CategoryTheory.Aut.autMulEquivOfIso_eq_of_commute`: conjugation does not depend on the
+  isomorphism when $`\operatorname{Aut} x` is commutative.
+* {forward}`CategoryTheory.Aut.autMulEquivOfIso_eq_conjAut`: agreement with Mathlib's
+  {name (full := CategoryTheory.Iso.conjAut)}`Iso.conjAut`.
+* {forward}`CategoryTheory.Aut.autMulEquivOfIso_trans`,
+  {forward}`CategoryTheory.Aut.autMulEquivOfIso_refl`: composition and identity, from the
+  corresponding facts for {name (full := CategoryTheory.Iso.conjAut)}`Iso.conjAut`.
+* {forward}`CategoryTheory.Functor.mapAut_autMulEquivOfIso`: compatibility with a functor.
+* {forward}`CategoryTheory.Functor.mapAut_eq_autMulEquivOfIso_app`: a natural isomorphism of
+  functors conjugates their actions on automorphisms.
+* {forward}`CategoryTheory.Aut.autMulEquivOfIso_hom_comp_of_commute`: conjugates of related
+  automorphisms are related.
+* {forward}`CategoryTheory.Aut.conjMulAction`: the action of $`\operatorname{Aut} x` on
+  $`\operatorname{End} x` by conjugation.
+* {forward}`CategoryTheory.Aut.mem_stabilizer_conj_iff`: the stabilizer of an endomorphism under
   conjugation is its centralizer.
 
 ## References
@@ -63,8 +76,8 @@ namespace Aut
 
 variable {x y z : C}
 
-/-- Mathlib's two conjugations along an isomorphism, `Aut.autMulEquivOfIso` and `Iso.conjAut`,
-agree. -/
+/-- Mathlib's two conjugations along an isomorphism, {name}`Aut.autMulEquivOfIso` and
+{name}`Iso.conjAut`, agree. -/
 theorem autMulEquivOfIso_eq_conjAut (e : x ≅ y) : autMulEquivOfIso e = e.conjAut :=
   MulEquiv.ext fun a ↦ Aut.ext (by rw [Iso.conjAut_apply, autMulEquivOfIso_apply_asIso])
 
@@ -89,9 +102,9 @@ theorem autMulEquivOfIso_eq_iff (e : x ≅ y) (a : Aut x) (b : Aut y) :
   simp only [autMulEquivOfIso_apply_asIso, Iso.trans_hom, Iso.symm_hom]
   exact e.inv_comp_eq
 
-/-- **Conjugation does not depend on the isomorphism** when `Aut x` is commutative: two
-isomorphisms `e e' : x ≅ y` conjugate `Aut x` onto `Aut y` in the same way (the first part of
-the Stacks Project, Lemma 8.11.8). -/
+/-- *Conjugation does not depend on the isomorphism* when {lean}`Aut x` is commutative: two
+isomorphisms $`e e' : x \cong y` conjugate {lean}`Aut x` onto {lean}`Aut y` in the same way (the
+first part of the Stacks Project, Lemma 8.11.8). -/
 theorem autMulEquivOfIso_eq_of_commute (h : ∀ a b : Aut x, a * b = b * a) (e e' : x ≅ y) :
     autMulEquivOfIso e = autMulEquivOfIso e' := by
   refine MulEquiv.ext fun a ↦ Aut.ext (Iso.ext ?_)
@@ -101,10 +114,12 @@ theorem autMulEquivOfIso_eq_of_commute (h : ∀ a b : Aut x, a * b = b * a) (e e
   rw [← cancel_epi e'.hom, ← cancel_mono e.inv]
   simpa using hab
 
-/-- Conjugates of automorphisms related by isomorphisms stay related: if `a₁ ∈ Aut x₁` and
-`a₂ ∈ Aut x₂` satisfy `a₁ ≫ c = c ≫ a₂` for `c : x₁ ≅ x₂`, then their conjugates along arbitrary
-isomorphisms `e₁ : x₁ ≅ y₁` and `e₂ : x₂ ≅ y₂` satisfy the same relation with any `d : y₁ ≅ y₂`,
-provided `Aut x₁` is commutative. No compatibility of `e₁`, `e₂`, `c` and `d` is assumed. -/
+/-- Conjugates of automorphisms related by isomorphisms stay related: if
+$`a_1 \in \operatorname{Aut} x_1` and $`a_2 \in \operatorname{Aut} x_2` satisfy
+$`a_1 \gg c = c \gg a_2` for $`c : x_1 \cong x_2`, then their conjugates along arbitrary
+isomorphisms $`e_1 : x_1 \cong y_1` and $`e_2 : x_2 \cong y_2` satisfy the same relation with any
+$`d : y_1 \cong y_2`, provided {lean}`Aut x₁` is commutative. No compatibility of {lean}`e₁`,
+{lean}`e₂`, {lean}`c` and {lean}`d` is assumed. -/
 theorem autMulEquivOfIso_hom_comp_of_commute {x₁ x₂ y₁ y₂ : C}
     (h : ∀ a b : Aut x₁, a * b = b * a) (c : x₁ ≅ x₂) (d : y₁ ≅ y₂) (e₁ : x₁ ≅ y₁)
     (e₂ : x₂ ≅ y₂) (a₁ : Aut x₁) (a₂ : Aut x₂) (ha : a₁.asIso.hom ≫ c.hom = c.hom ≫ a₂.asIso.hom) :
@@ -117,9 +132,10 @@ theorem autMulEquivOfIso_hom_comp_of_commute {x₁ x₂ y₁ y₂ : C}
   rw [← cancel_epi d.inv, ← key]
   simp
 
-/-- The automorphisms of `x` act on its endomorphisms by conjugation, `e • θ = e θ e⁻¹`, which is
-`Iso.conj` along `e`. It is not a global instance, since conjugation is only one of the natural
-actions of `Aut x` on `End x`; enable it with `attribute [local instance]`. -/
+/-- The automorphisms of {lean}`x` act on its endomorphisms by conjugation,
+$`e \cdot \theta = e \theta e^{-1}`, which is {name}`Iso.conj` along $`e`. It is not a global
+instance, since conjugation is only one of the natural actions of {lean}`Aut x` on {lean}`End x`;
+enable it with {lit}`attribute [local instance]`. -/
 @[instance_reducible]
 def conjMulAction (x : C) : MulAction (Aut x) (End x) where
   smul e θ := e.asIso.conj θ
@@ -128,13 +144,13 @@ def conjMulAction (x : C) : MulAction (Aut x) (End x) where
 
 attribute [local instance] conjMulAction
 
-/-- Conjugation by an automorphism `e` is `Iso.conj` along `e`. -/
+/-- Conjugation by an automorphism {lean}`e` is {name}`Iso.conj` along {lean}`e`. -/
 @[simp]
 theorem conj_smul_def (e : Aut x) (θ : End x) : e • θ = e.asIso.conj θ :=
   (rfl)
 
-/-- An automorphism fixes an endomorphism `θ` under conjugation exactly when it commutes with
-`θ`. -/
+/-- An automorphism fixes an endomorphism {lean}`θ` under conjugation exactly when it commutes with
+{lean}`θ`. -/
 theorem mem_stabilizer_conj_iff {e : Aut x} {θ : End x} :
     e ∈ MulAction.stabilizer (Aut x) θ ↔ θ.asHom ≫ e.asIso.hom = e.asIso.hom ≫ θ.asHom := by
   rw [MulAction.mem_stabilizer_iff, conj_smul_def, End.ext_iff, Iso.conj_apply_asHom,
@@ -142,16 +158,17 @@ theorem mem_stabilizer_conj_iff {e : Aut x} {θ : End x} :
 
 end Aut
 
-/-- Conjugation along an isomorphism commutes with every functor: `G` maps the conjugate of `a`
-along `e` to the conjugate of `G a` along `G e`. -/
+/-- Conjugation along an isomorphism commutes with every functor: {lean}`G` maps the conjugate of
+{lean}`a` along {lean}`e` to the conjugate of {lean}`G.mapAut x a` along {lean}`G.mapIso e`. -/
 theorem Functor.mapAut_autMulEquivOfIso (G : C ⥤ D) {x y : C} (e : x ≅ y) (a : Aut x) :
     G.mapAut y (Aut.autMulEquivOfIso e a) =
       Aut.autMulEquivOfIso (G.mapIso e) (G.mapAut x a) := by
   simp only [Aut.autMulEquivOfIso_eq_conjAut]
   exact Aut.ext (G.map_conjAut e a)
 
-/-- A natural isomorphism `α : G ≅ H` conjugates the action of `G` on automorphisms to that of
-`H`: `H b` is the conjugate of `G b` along `α_y`. -/
+/-- A natural isomorphism $`\alpha : G \cong H` conjugates the action of {lean}`G` on automorphisms
+to that of {lean}`H`: {lean}`H.mapAut y b` is the conjugate of {lean}`G.mapAut y b` along
+$`\alpha_y`. -/
 theorem Functor.mapAut_eq_autMulEquivOfIso_app {G H : C ⥤ D} (α : G ≅ H) (y : C) (b : Aut y) :
     H.mapAut y b = Aut.autMulEquivOfIso (α.app y) (G.mapAut y b) :=
   Aut.ext (Iso.ext (by simp))

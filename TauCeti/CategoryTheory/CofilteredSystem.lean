@@ -6,44 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.CofilteredSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projections from the sections of a cofiltered system
 
-Let `F : J ⥤ Type v` be a cofiltered system and `L = F.sections` its set of sections, the inverse
-limit. Mathlib's `CategoryTheory.Functor.eventualRange` at `j` is the intersection of the images
-of all the maps `F.map f` into `F.obj j`. This file compares these images with the images of the
-projections `L → F.obj j` when the stages, or `L`, are finite. No transition map is assumed
-surjective, and the stages and `L` may be empty.
+Let a functor $`F : J \to \operatorname{Type}_v` be a cofiltered system and $`L`, the
+{name}`CategoryTheory.Functor.sections` of $`F`, its set of sections, the inverse limit. Mathlib's
+{name}`CategoryTheory.Functor.eventualRange` at $`j` is the intersection of the images of all the
+maps $`F(f)` into $`F(j)`. This file compares these images with the images of the projections
+$`L \to F(j)` when the stages, or $`L`, are finite. No transition map is assumed surjective, and the
+stages and $`L` may be empty.
 
-* If every stage is finite, the eventual range at `j` is the image of `L` in `F.obj j`, and it is
-  the image of a single map `F.map f`. An element in the image of every map into `F.obj j` thus
+* If every stage is finite, the eventual range at $`j` is the image of $`L` in $`F(j)`, and it is
+  the image of a single map $`F(f)`. An element in the image of every map into $`F(j)` thus
   lifts to a section.
-* If `L` is finite, the projection from `L` to `F.obj i` is injective at every stage `i` beyond
+* If $`L` is finite, the projection from $`L` to $`F(i)` is injective at every stage $`i` beyond
   some stage. Finiteness of the stages is not needed here.
-* If every stage is finite and the projection to `F.obj k₀` is injective, a map
-  `g : F.obj i → L` that lifts `F.map b : F.obj i ⟶ F.obj k₀` through that projection is
-  compatible with the system: for every stage `j`, the composite of `g` with the projection to
-  `F.obj j` is a transition map once restricted to a stage below `i`.
+* If every stage is finite and the projection to $`F(k_0)` is injective, a map
+  $`g : F(i) \to L` that lifts $`F(b) : F(i) \longrightarrow F(k_0)` through that projection is
+  compatible with the system: for every stage $`j`, the composite of $`g` with the projection to
+  $`F(j)` is a transition map once restricted to a stage below $`i`.
 
-Together these say that a cofiltered system of finite sets with finite limit `L` is isomorphic, as
-a pro-set, to the constant system `L`; the pro-object form is
-`TauCeti.Pro.isIso_lift_mapCone_of_finite`.
+Together these say that a cofiltered system of finite sets with finite limit $`L` is isomorphic, as
+a pro-set, to the constant system $`L`; the pro-object form is
+{name (scope := "TauCeti.CategoryTheory.Pro.FiniteSystem")}`TauCeti.Pro.isIso_lift_mapCone_of_finite`.
 
 ## Main results
 
-* `CategoryTheory.Functor.eventualRange_eq_range_eval_section`: for finite stages, the eventual
-  range is the image of the sections.
-* `CategoryTheory.Functor.exists_range_map_eq_range_eval_section`: for finite stages, the image of
-  the sections at `j` is the image of a single map into `F.obj j`.
-* `CategoryTheory.Functor.eventually_injective_eval_section`: if there are finitely many
+* {forward}`CategoryTheory.Functor.eventualRange_eq_range_eval_section`: for finite stages, the
+  eventual range is the image of the sections.
+* {forward}`CategoryTheory.Functor.exists_range_map_eq_range_eval_section`: for finite stages, the
+  image of the sections at $`j` is the image of a single map into $`F(j)`.
+* {forward}`CategoryTheory.Functor.eventually_injective_eval_section`: if there are finitely many
   sections, the projections from the sections are eventually injective.
-* `CategoryTheory.Functor.exists_eval_section_apply_map_eq_map`: a lift through an injective
-  projection is compatible with the transition maps.
+* {forward}`CategoryTheory.Functor.exists_eval_section_apply_map_eq_map`: a lift through an
+  injective projection is compatible with the transition maps.
 
 ## References
 
-* T. Nikolaus and P. Scholze, *On topological cyclic homology*, Acta Math. 221 (2018), no. 2,
+* T. Nikolaus and P. Scholze, _On topological cyclic homology_, Acta Math. 221 (2018), no. 2,
   203–409, Lemma III.1.8.
 -/
 
@@ -61,8 +65,9 @@ section FiniteStages
 
 variable [IsCofilteredOrEmpty J] [∀ j, Finite (F.obj j)]
 
-/-- In a cofiltered system of finite sets, the eventual range at `j` is the set of values at `j` of
-the sections: an element lying in the image of every map into `F.obj j` is the value of a section.
+/-- In a cofiltered system of finite sets, the eventual range at {lean}`j` is the set of values at
+{lean}`j` of the sections: an element lying in the image of every map into {lean}`F.obj j` is the
+value of a section.
 -/
 theorem eventualRange_eq_range_eval_section (j : J) :
     F.eventualRange j = range fun s : F.sections ↦ s.val j := by
@@ -81,8 +86,8 @@ theorem eventualRange_eq_range_eval_section (j : J) :
   · rintro _ ⟨s, rfl⟩
     exact F.mem_eventualRange_iff.2 fun i f ↦ ⟨s.val i, s.prop f⟩
 
-/-- In a cofiltered system of finite sets, the image at `j` of the sections is the image of a single
-map `F.map f` into `F.obj j`. -/
+/-- In a cofiltered system of finite sets, the image at {lean}`j` of the sections is the image of a
+single map $`F(f)` into {lean}`F.obj j`. -/
 theorem exists_range_map_eq_range_eval_section (j : J) :
     ∃ (i : J) (f : i ⟶ j), range (F.map f) = range fun s : F.sections ↦ s.val j := by
   obtain ⟨i, f, hf⟩ := F.isMittagLeffler_iff_eventualRange.1
@@ -91,8 +96,8 @@ theorem exists_range_map_eq_range_eval_section (j : J) :
 
 end FiniteStages
 
-/-- **Eventual injectivity.** If a cofiltered system has finitely many sections, then for some stage
-`j` the projection from the sections to `F.obj i` is injective for every `i` with a map to `j`.
+/-- *Eventual injectivity.* If a cofiltered system has finitely many sections, then for some stage
+$`j` the projection from the sections to $`F(i)` is injective for every $`i` with a map to $`j`.
 The stages need not be finite. -/
 theorem eventually_injective_eval_section [IsCofiltered J] [Finite F.sections] :
     ∃ j, ∀ i, (i ⟶ j) → Injective fun s : F.sections ↦ s.val i := by
@@ -116,10 +121,11 @@ section Lift
 
 variable {F}
 
-/-- Let `F` be a cofiltered system of finite sets whose projection from the sections to `F.obj k₀`
-is injective, and let `g` lift `F.map b : F.obj i ⟶ F.obj k₀` through it. Then for every stage `j`
-the value at `j` of `g` is a transition map after restriction to a stage below `i`: there are
-`a : k ⟶ i` and `c : k ⟶ j` with `(g (F.map a y)).val j = F.map c y` for every `y`. -/
+/-- Let {lean}`F` be a cofiltered system of finite sets whose projection from the sections to
+{lean}`F.obj k₀` is injective, and let {lean}`g` lift {lean}`F.map b : F.obj i ⟶ F.obj k₀` through
+it. Then for every stage {lean}`j` the value at {lean}`j` of {lean}`g` is a transition map after
+restriction to a stage below {lean}`i`: there are $`a : k \longrightarrow i` and
+$`c : k \longrightarrow j` with $`g(F(a)(y))_j = F(c)(y)` for every $`y`. -/
 theorem exists_eval_section_apply_map_eq_map [IsCofilteredOrEmpty J] [∀ j, Finite (F.obj j)]
     {i k₀ : J} {b : i ⟶ k₀} (hinj : Injective fun s : F.sections ↦ s.val k₀)
     {g : F.obj i → F.sections} (hg : ∀ y, (g y).val k₀ = F.map b y) (j : J) :

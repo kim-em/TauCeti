@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Functor.Lax
 
+set_option doc.verso true
+
 /-!
 # Extensionality for lax bicategory functors
 

@@ -9,55 +9,65 @@ public import Mathlib.CategoryTheory.Category.Pointed
 public import Mathlib.CategoryTheory.MorphismProperty.Composition
 public import Mathlib.CategoryTheory.MorphismProperty.Factorization
 public import Mathlib.Data.Finset.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of finite pointed sets
 
-The category `FinPointed` has one object `⟨n⟩` for each natural number `n`, standing for the
-pointed set `Fin (n + 1)` with basepoint `0`, and its morphisms are the pointed maps. Through the
-fully faithful functor `FinPointed.toPointed` it is a skeleton of the full subcategory of
-`Pointed` spanned by the finite pointed types (`Pointed.exists_iso_finPointed`): this is the
-category `Fin_*` over whose nerve symmetric monoidal quasicategories are coCartesian
-fibrations.
+The category {forward (full := TauCeti.FinPointed)}`FinPointed` has one object $`\langle n\rangle`
+for each natural number $`n`, standing for the pointed set {forward_lean}`Fin (n + 1)` with
+basepoint $`0`, and its morphisms are the pointed maps. Through the fully faithful functor
+{forward (full := TauCeti.FinPointed.toPointed)}`FinPointed.toPointed` it is a skeleton of the full
+subcategory of {name}`Pointed` spanned by the finite pointed types
+({forward (full := CategoryTheory.Pointed.exists_iso_finPointed)}`Pointed.exists_iso_finPointed`):
+this is the category $`\operatorname{Fin}_*` over whose nerve symmetric monoidal quasicategories are
+coCartesian fibrations.
 
-A pointed map `f : ⟨m⟩ ⟶ ⟨n⟩` is *inert* when every element of `⟨n⟩` other than the basepoint has
-exactly one preimage, and *active* when only the basepoint is sent to the basepoint. Every map
-factors as an inert map followed by an active map: the inert map collapses the elements which
-`f` sends to the basepoint, and the active map is `f` on the remaining ones. For each
-`1 ≤ i ≤ n` the inert projection `ρ i : ⟨n⟩ ⟶ ⟨1⟩` sends `i` to `1` and everything else to the
-basepoint; these are the maps along which the Segal condition is stated. The fold map
-`fold n : ⟨n⟩ ⟶ ⟨1⟩` sending every element other than the basepoint to `1` is the unique active
-map to `⟨1⟩`; the multi-operations of an `∞`-operad lie over it. The fibers of a map over the
-elements other than the basepoint, listed in increasing order, index the ordered tensor products
-in the category of operators of a symmetric monoidal category; the fibers of a composite are, up
-to order, the concatenations of fibers.
+A pointed map $`f : \langle m\rangle \longrightarrow \langle n\rangle` is _inert_ when every element
+of $`\langle n\rangle` other than the basepoint has exactly one preimage, and _active_ when only the
+basepoint is sent to the basepoint. Every map factors as an inert map followed by an active map: the
+inert map collapses the elements which $`f` sends to the basepoint, and the active map is $`f` on
+the remaining ones. For each $`1 \le i \le n` the inert projection
+$`\rho i : \langle n\rangle \longrightarrow \langle1\rangle` sends $`i` to $`1` and everything else
+to the basepoint; these are the maps along which the Segal condition is stated. The fold map
+$`\operatorname{fold}(n) : \langle n\rangle \longrightarrow \langle1\rangle` sending every element
+other than the basepoint to $`1` is the unique active map to $`\langle1\rangle`; the
+multi-operations of an $`\infty`-operad lie over it. The fibers of a map over the elements other
+than the basepoint, listed in increasing order, index the ordered tensor products in the category of
+operators of a symmetric monoidal category; the fibers of a composite are, up to order, the
+concatenations of fibers.
 
 ## Main definitions
 
-* `TauCeti.FinPointed`: the category of the pointed sets `⟨n⟩ = Fin (n + 1)`.
-* `TauCeti.FinPointed.toPointed`: its fully faithful functor to `Pointed`.
-* `TauCeti.FinPointed.inert`, `TauCeti.FinPointed.active`: the inert and the active maps, both
-  closed under composition.
-* `TauCeti.FinPointed.Hom.fiber f j`: the fiber of `f` over an element other than the
+* {forward}`TauCeti.FinPointed`: the category of the pointed sets
+  $`\langle n\rangle = \operatorname{Fin}(n + 1)`.
+* {forward}`TauCeti.FinPointed.toPointed`: its fully faithful functor to {name}`Pointed`.
+* {forward}`TauCeti.FinPointed.inert`, {forward}`TauCeti.FinPointed.active`: the inert and the
+  active maps, both closed under composition.
+* {forward_lean}`TauCeti.FinPointed.Hom.fiber f j`: the fiber of $`f` over an element other than the
   basepoint, as an increasing list.
-* `TauCeti.FinPointed.ρ i`: the inert projection `⟨n⟩ ⟶ ⟨1⟩` at `i`.
-* `TauCeti.FinPointed.fold n`: the fold map `⟨n⟩ ⟶ ⟨1⟩`.
-* `TauCeti.FinPointed.inertActiveFactorizationData`: the factorization of a map as an inert map
-  followed by an active map.
+* {forward_lean}`TauCeti.FinPointed.ρ i`: the inert projection
+  $`\langle n\rangle \longrightarrow \langle1\rangle` at $`i`.
+* {forward_lean}`TauCeti.FinPointed.fold n`: the fold map
+  $`\langle n\rangle \longrightarrow \langle1\rangle`.
+* {forward}`TauCeti.FinPointed.inertActiveFactorizationData`: the factorization of a map as an inert
+  map followed by an active map.
 
 ## Main results
 
-* `CategoryTheory.Pointed.exists_iso_finPointed`: every finite pointed type is isomorphic to some
-  `⟨n⟩`.
-* `TauCeti.FinPointed.perm_fiber_comp`: the fiber of a composite `f ≫ g` is, up to order, the
-  concatenation of the fibers of `f` over the fiber of `g`.
-* `TauCeti.FinPointed.isInert_ρ`: the projections `ρ i` are inert.
-* `TauCeti.FinPointed.isActive_fold`, `TauCeti.FinPointed.eq_fold_of_isActive`: the fold map is
-  the unique active map `⟨n⟩ ⟶ ⟨1⟩`.
+* {forward}`CategoryTheory.Pointed.exists_iso_finPointed`: every finite pointed type is isomorphic
+  to some $`\langle n\rangle`.
+* {forward}`TauCeti.FinPointed.perm_fiber_comp`: the fiber of a composite $`f \gg g` is, up to
+  order, the concatenation of the fibers of $`f` over the fiber of $`g`.
+* {forward}`TauCeti.FinPointed.isInert_ρ`: the projections $`\rho i` are inert.
+* {forward}`TauCeti.FinPointed.isActive_fold`, {forward}`TauCeti.FinPointed.eq_fold_of_isActive`:
+  the fold map is the unique active map $`\langle n\rangle \longrightarrow \langle1\rangle`.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Notation 2.0.0.2, Definition 2.1.1.8 and Remark 2.1.2.2.
+* J. Lurie, _Higher Algebra_, Notation 2.0.0.2, Definition 2.1.1.8 and Remark 2.1.2.2.
 -/
 
 public section
@@ -68,12 +78,12 @@ open CategoryTheory
 
 namespace TauCeti
 
-/-- The category `Fin_*` of finite pointed sets: an object `⟨n⟩` is a natural number `n`,
-standing for the pointed set `Fin (n + 1)` with basepoint `0`. It lives in an arbitrary universe,
-so that its nerve is a simplicial set in that universe. -/
+/-- The category $`\operatorname{Fin}_*` of finite pointed sets: an object $`\langle n\rangle` is a
+natural number $`n`, standing for the pointed set {forward_lean}`Fin (n + 1)` with basepoint $`0`.
+It lives in an arbitrary universe, so that its nerve is a simplicial set in that universe. -/
 @[ext]
 structure FinPointed : Type u where
-  /-- The object `⟨n⟩` standing for the pointed set `Fin (n + 1)`. -/
+  /-- The object $`\langle n\rangle` standing for the pointed set {forward_lean}`Fin (n + 1)`. -/
   mk ::
   /-- The number of elements of the pointed set other than its basepoint. -/
   len : ℕ
@@ -83,8 +93,8 @@ namespace FinPointed
 @[simp]
 lemma mk_len (n : FinPointed.{u}) : mk n.len = n := rfl
 
-/-- A morphism of `FinPointed` is a map of the underlying finite sets preserving the
-basepoint `0`. -/
+/-- A morphism of {name}`FinPointed` is a map of the underlying finite sets preserving the
+basepoint $`0`. -/
 @[ext]
 structure Hom (m n : FinPointed.{u}) : Type u where
   /-- The morphism given by a pointed map of the underlying finite sets. -/
@@ -113,7 +123,7 @@ lemma id_toFun (i : Fin (n.len + 1)) : Hom.toFun (𝟙 n) i = i := rfl
 lemma comp_toFun (f : m ⟶ n) (g : n ⟶ k) (i : Fin (m.len + 1)) :
     (f ≫ g).toFun i = g.toFun (f.toFun i) := rfl
 
-/-- If `g` does not send `x` to the basepoint, then `x` is not the basepoint. -/
+/-- If {lean}`g` does not send {lean}`x` to the basepoint, then {lean}`x` is not the basepoint. -/
 lemma exists_eq_succ_of_toFun_ne_zero {g : n ⟶ k} {x : Fin (n.len + 1)}
     (h : g.toFun x ≠ 0) : ∃ j : Fin n.len, x = j.succ := by
   obtain h0 | hj := Fin.eq_zero_or_eq_succ x
@@ -122,16 +132,17 @@ lemma exists_eq_succ_of_toFun_ne_zero {g : n ⟶ k} {x : Fin (n.len + 1)}
 
 /-! ### The comparison with pointed types -/
 
-/-- The functor from `FinPointed` to pointed types, sending `⟨n⟩` to `Fin (n + 1)` pointed at
-`0`, lifted to the universe `u`. The body is exposed so that the underlying type of
-`toPointed.obj n` is visibly `ULift (Fin (n.len + 1))`. -/
+/-- The functor from {name}`FinPointed` to pointed types, sending $`\langle n\rangle` to
+{forward_lean}`Fin (n + 1)` pointed at $`0`, lifted to the universe $`u`. The body is exposed so
+that the underlying type of {forward_lean}`toPointed.obj n` is visibly
+{forward_lean}`ULift (Fin ((n : FinPointed).len + 1))`. -/
 @[expose, simps]
 def toPointed : FinPointed.{u} ⥤ Pointed.{u} where
   obj n := Pointed.of (ULift.up 0 : ULift.{u} (Fin (n.len + 1)))
   map f := ⟨ULift.map f.toFun, by simp [ULift.map]⟩
 
-/-- The functor `FinPointed.toPointed` is fully faithful: pointed maps of the underlying pointed
-types are the morphisms of `FinPointed`. -/
+/-- The functor {name}`FinPointed.toPointed` is fully faithful: pointed maps of the underlying
+pointed types are the morphisms of {name}`FinPointed`. -/
 def fullyFaithfulToPointed : toPointed.{u}.FullyFaithful where
   preimage f := ⟨fun i ↦ (f.toFun ⟨i⟩).down, congrArg ULift.down f.map_point⟩
 
@@ -141,9 +152,11 @@ instance : toPointed.{u}.Faithful := fullyFaithfulToPointed.faithful
 
 /-! ### Fibers -/
 
-/-- The fiber of `f : ⟨m⟩ ⟶ ⟨n⟩` over the element `j.succ` of `⟨n⟩` other than the basepoint:
-the list, in increasing order, of the `i : Fin m.len` with `f (i.succ) = j.succ`. Here the elements
-of `⟨m⟩` other than the basepoint are numbered `i.succ` by `i : Fin m.len`. -/
+/-- The fiber of $`f : \langle m\rangle \longrightarrow \langle n\rangle` over the element
+{lean}`j.succ` of $`\langle n\rangle` other than the basepoint: the list, in increasing order, of
+the $`i` in {lean}`Fin m.len` with {lean}`fun i : Fin m.len => f.toFun (i.succ) = j.succ`. Here the
+elements of $`\langle m\rangle` other than the basepoint are numbered
+{lean}`fun i : Fin m.len => i.succ` by $`i` in {lean}`Fin m.len`. -/
 def Hom.fiber (f : m ⟶ n) (j : Fin n.len) : List (Fin m.len) :=
   (List.finRange m.len).filter fun i ↦ f.toFun i.succ = j.succ
 
@@ -160,9 +173,9 @@ lemma Hom.disjoint_fiber (f : m ⟶ n) {j j' : Fin n.len} (h : j ≠ j') :
     (f.fiber j).Disjoint (f.fiber j') := fun _ hi hi' ↦
   h (Fin.succ_injective _ ((mem_fiber.1 hi).symm.trans (mem_fiber.1 hi')))
 
-/-- A list without repetitions that enumerates the elements sent by `f` to `j.succ` is a
-singleton when `j.succ` has exactly one preimage. It applies to the fiber `Hom.fiber f j` and to
-any other enumeration of it. -/
+/-- A list without repetitions that enumerates the elements sent by {lean}`f` to {lean}`j.succ` is a
+singleton when {lean}`j.succ` has exactly one preimage. It applies to the fiber
+{lean}`Hom.fiber f j` and to any other enumeration of it. -/
 lemma Hom.exists_eq_singleton_of_existsUnique {f : m ⟶ n} {j : Fin n.len}
     {l : List (Fin m.len)} (hl : l.Nodup) (hmem : ∀ i, i ∈ l ↔ f.toFun i.succ = j.succ)
     (hf : ∃! i, f.toFun i = j.succ) : ∃ i, l = [i] := by
@@ -180,8 +193,8 @@ lemma fiber_id (j : Fin n.len) : Hom.fiber (𝟙 n) j = [j] :=
   List.perm_singleton.1 <| (List.perm_ext_iff_of_nodup (Hom.nodup_fiber _ _)
     (List.nodup_singleton j)).2 fun i ↦ by simp
 
-/-- The fiber of a composite `f ≫ g` over `l` is, up to order, the concatenation of the fibers of
-`f` over the elements of the fiber of `g` over `l`. -/
+/-- The fiber of a composite $`f \gg g` over {lean}`l` is, up to order, the concatenation of the
+fibers of {lean}`f` over the elements of the fiber of {lean}`g` over {lean}`l`. -/
 lemma perm_fiber_comp (f : m ⟶ n) (g : n ⟶ k) (l : Fin k.len) :
     ((f ≫ g).fiber l).Perm ((g.fiber l).flatMap f.fiber) := by
   refine (List.perm_ext_iff_of_nodup (Hom.nodup_fiber _ _) (List.nodup_flatMap.2
@@ -198,12 +211,13 @@ lemma perm_fiber_comp (f : m ⟶ n) (g : n ⟶ k) (l : Fin k.len) :
 
 /-! ### Inert and active maps -/
 
-/-- A map `f : ⟨m⟩ ⟶ ⟨n⟩` is inert when every element of `⟨n⟩` other than the basepoint has
-exactly one preimage. -/
+/-- A map $`f : \langle m\rangle \longrightarrow \langle n\rangle` is inert when every element of
+$`\langle n\rangle` other than the basepoint has exactly one preimage. -/
 def Hom.IsInert (f : m ⟶ n) : Prop :=
   ∀ j : Fin (n.len + 1), j ≠ 0 → ∃! i, f.toFun i = j
 
-/-- A map `f : ⟨m⟩ ⟶ ⟨n⟩` is active when only the basepoint is sent to the basepoint. -/
+/-- A map $`f : \langle m\rangle \longrightarrow \langle n\rangle` is active when only the basepoint
+is sent to the basepoint. -/
 def Hom.IsActive (f : m ⟶ n) : Prop :=
   ∀ i : Fin (m.len + 1), f.toFun i = 0 → i = 0
 
@@ -220,8 +234,8 @@ lemma Hom.IsInert.existsUnique {f : m ⟶ n} (hf : f.IsInert) {j : Fin (n.len + 
     ∃! i, f.toFun i = j :=
   hf j hj
 
-/-- An inert map is injective on each fibre over an element `j.succ` other than the basepoint;
-the elements of the source other than the basepoint are indexed by `Fin.succ`. -/
+/-- An inert map is injective on each fibre over an element {lean}`j.succ` other than the basepoint;
+the elements of the source other than the basepoint are indexed by {name}`Fin.succ`. -/
 lemma Hom.IsInert.eq_of_toFun_succ_eq {f : m ⟶ n} (hf : f.IsInert) {i i' : Fin m.len}
     {j : Fin n.len} (hi : f.toFun i.succ = j.succ) (hi' : f.toFun i'.succ = j.succ) : i = i' :=
   Fin.succ_injective _ ((hf.existsUnique (Fin.succ_ne_zero j)).unique hi hi')
@@ -232,10 +246,10 @@ lemma Hom.IsInert.exists_fiber_eq_singleton {f : m ⟶ n} (hf : f.IsInert) (j : 
   Hom.exists_eq_singleton_of_existsUnique (Hom.nodup_fiber f j) (fun _ ↦ Hom.mem_fiber)
     (hf.existsUnique (Fin.succ_ne_zero j))
 
-/-- The inert maps of `FinPointed`. -/
+/-- The inert maps of {name}`FinPointed`. -/
 def inert : MorphismProperty FinPointed.{u} := fun _ _ f ↦ f.IsInert
 
-/-- The active maps of `FinPointed`. -/
+/-- The active maps of {name}`FinPointed`. -/
 def active : MorphismProperty FinPointed.{u} := fun _ _ f ↦ f.IsActive
 
 @[simp]
@@ -255,8 +269,8 @@ instance : active.{u}.IsMultiplicative where
   id_mem _ _ h := h
   comp_mem _ _ hf hg i h := hf i (hg _ h)
 
-/-- The inert projection `ρ i : ⟨n⟩ ⟶ ⟨1⟩` at `1 ≤ i + 1 ≤ n`: it sends `i + 1` to `1` and every
-other element to the basepoint. -/
+/-- The inert projection {lean}`ρ i : ⟨n⟩ ⟶ ⟨1⟩` at $`1 \le i + 1 \le n`: it sends $`i + 1` to $`1`
+and every other element to the basepoint. -/
 def ρ (i : Fin n.len) : n ⟶ mk 1 :=
   ⟨fun j ↦ if j = i.succ then 1 else 0, by simp [(Fin.succ_ne_zero i).symm]⟩
 
@@ -278,7 +292,7 @@ lemma fiber_ρ {b : FinPointed.{u}} (i : Fin b.len) (j : Fin 1) :
   intro k
   simp [Hom.mem_fiber, ρ_toFun, Fin.succ_inj]
 
-/-- The projection `ρ i` is inert. -/
+/-- The projection {lean}`ρ i` is inert. -/
 lemma isInert_ρ (i : Fin n.len) : (ρ i).IsInert := by
   intro j hj
   obtain rfl := Fin.eq_one_of_ne_zero j hj
@@ -286,9 +300,9 @@ lemma isInert_ρ (i : Fin n.len) : (ρ i).IsInert := by
   by_contra h'
   simp [ρ_toFun, h'] at h
 
-/-- The fold map `⟨n⟩ ⟶ ⟨1⟩`, sending every element other than the basepoint to `1`. It is the
-unique active map to `⟨1⟩` (`FinPointed.eq_fold_of_isActive`); multi-operations of an
-`∞`-operad lie over it. -/
+/-- The fold map $`\langle n\rangle \longrightarrow \langle1\rangle`, sending every element other
+than the basepoint to $`1`. It is the unique active map to $`\langle1\rangle`
+({forward}`FinPointed.eq_fold_of_isActive`); multi-operations of an $`\infty`-operad lie over it. -/
 def fold (n : FinPointed.{u}) : n ⟶ mk 1 :=
   ⟨fun j ↦ if j = 0 then 0 else 1, by simp⟩
 
@@ -301,14 +315,14 @@ lemma isActive_fold (n : FinPointed.{u}) : (fold n).IsActive := by
   by_contra h
   simp [fold_toFun, h] at hj
 
-/-- The fibre of the fold map `⟨n⟩ ⟶ ⟨1⟩` over `1` is the list of all elements other than the
-basepoint, in increasing order. -/
+/-- The fibre of the fold map $`\langle n\rangle \longrightarrow \langle1\rangle` over $`1` is the
+list of all elements other than the basepoint, in increasing order. -/
 @[simp]
 lemma fiber_fold (n : FinPointed.{u}) (j : Fin 1) : (fold n).fiber j = List.finRange n.len := by
   refine List.filter_eq_self.2 fun i _ ↦ ?_
   simp [Subsingleton.elim j 0, fold_toFun]
 
-/-- The fold map is the only active map `⟨n⟩ ⟶ ⟨1⟩`. -/
+/-- The fold map is the only active map $`\langle n\rangle \longrightarrow \langle1\rangle`. -/
 lemma eq_fold_of_isActive (f : n ⟶ mk 1) (hf : f.IsActive) : f = fold n := by
   ext j
   rw [fold_toFun]
@@ -320,12 +334,12 @@ lemma eq_fold_of_isActive (f : n ⟶ mk 1) (hf : f.IsActive) : f = fold n := by
       rw [hk, Fin.fin_one_eq_zero k]
       rfl
 
-/-- The fold map `⟨1⟩ ⟶ ⟨1⟩` is the identity. -/
+/-- The fold map $`\langle1\rangle \longrightarrow \langle1\rangle` is the identity. -/
 @[simp]
 lemma fold_one : fold (mk 1) = 𝟙 (mk 1) :=
   (eq_fold_of_isActive (𝟙 (mk 1)) (active.id_mem _)).symm
 
-/-- The only inert map `⟨1⟩ ⟶ ⟨1⟩` is the identity. -/
+/-- The only inert map $`\langle1\rangle \longrightarrow \langle1\rangle` is the identity. -/
 lemma Hom.IsInert.eq_id {f : FinPointed.mk 1 ⟶ FinPointed.mk 1} (hf : f.IsInert) :
     f = 𝟙 (FinPointed.mk 1) := by
   obtain ⟨i, hi, -⟩ := hf 1 one_ne_zero
@@ -339,9 +353,9 @@ lemma Hom.IsInert.eq_id {f : FinPointed.mk 1 ⟶ FinPointed.mk 1} (hf : f.IsIner
   · simp
   · exact hi
 
-/-- An inert map `⟨m⟩ ⟶ ⟨n⟩` sending an element other than the basepoint to the basepoint has
-`n < m`: the preimages of the elements of `⟨n⟩` other than the basepoint are distinct, and they
-avoid that element. -/
+/-- An inert map $`\langle m\rangle \longrightarrow \langle n\rangle` sending an element other than
+the basepoint to the basepoint has $`n < m`: the preimages of the elements of $`\langle n\rangle`
+other than the basepoint are distinct, and they avoid that element. -/
 lemma Hom.IsInert.len_lt {f : m ⟶ n} (hf : f.IsInert) {i : Fin m.len} (hi : f.toFun i.succ = 0) :
     n.len < m.len := by
   -- The preimage of `j.succ` is not the basepoint.
@@ -363,16 +377,18 @@ section factorization
 
 variable (f : m ⟶ n)
 
-/-- The elements of `⟨m⟩` which `f` does not send to the basepoint. -/
+/-- The elements of $`\langle m\rangle` which {lean}`f` does not send to the basepoint. -/
 private abbrev support : Finset (Fin (m.len + 1)) := {i | f.toFun i ≠ 0}
 
-/-- The inert part `⟨m⟩ ⟶ ⟨k⟩` of `f`, where `k` is the number of elements not sent to the
-basepoint: it numbers these elements in increasing order and collapses the others. -/
+/-- The inert part $`\langle m\rangle \longrightarrow \langle k\rangle` of {lean}`f`, where $`k` is
+the number of elements not sent to the basepoint: it numbers these elements in increasing order and
+collapses the others. -/
 private def inertPart : m ⟶ mk (support f).card :=
   ⟨fun i ↦ if h : i ∈ support f then (((support f).orderIsoOfFin rfl).symm ⟨i, h⟩).succ else 0,
     by simp⟩
 
-/-- The active part `⟨k⟩ ⟶ ⟨n⟩` of `f`: it is `f` on the elements not sent to the basepoint. -/
+/-- The active part $`\langle k\rangle \longrightarrow \langle n\rangle` of {lean}`f`: it is
+{lean}`f` on the elements not sent to the basepoint. -/
 private def activePart : mk (support f).card ⟶ n :=
   ⟨fun j ↦ Fin.cases 0 (fun j ↦ f.toFun ((support f).orderEmbOfFin rfl j)) j, rfl⟩
 
@@ -416,9 +432,9 @@ private lemma inertPart_comp_activePart : inertPart f ≫ activePart f = f := by
 
 end factorization
 
-/-- Every map of `FinPointed` factors as an inert map followed by an active map. The middle
-object is `⟨k⟩`, with `k` the number of elements not sent to the basepoint; the inert map numbers
-these elements in increasing order, and the active map is the original map on them. -/
+/-- Every map of {name}`FinPointed` factors as an inert map followed by an active map. The middle
+object is $`\langle k\rangle`, with $`k` the number of elements not sent to the basepoint; the inert
+map numbers these elements in increasing order, and the active map is the original map on them. -/
 def inertActiveFactorizationData : MorphismProperty.FactorizationData inert.{u} active.{u} :=
   fun f ↦
   { Z := mk (support f).card
@@ -439,8 +455,8 @@ namespace CategoryTheory.Pointed
 
 open TauCeti
 
-/-- Every finite pointed type is isomorphic to `⟨n⟩` for some `n`: `FinPointed` is a skeleton of
-the finite pointed types (through `TauCeti.FinPointed.toPointed`). -/
+/-- Every finite pointed type is isomorphic to $`\langle n\rangle` for some $`n`: {name}`FinPointed`
+is a skeleton of the finite pointed types (through {name}`TauCeti.FinPointed.toPointed`). -/
 lemma exists_iso_finPointed (X : Pointed.{u}) [Finite X] :
     ∃ n : FinPointed.{u}, Nonempty (X ≅ FinPointed.toPointed.obj n) := by
   obtain ⟨k, ⟨e⟩⟩ := Finite.exists_equiv_fin X

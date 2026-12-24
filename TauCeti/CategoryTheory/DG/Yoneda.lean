@@ -8,58 +8,65 @@ module
 public import TauCeti.CategoryTheory.DG.Functor.Category
 public import TauCeti.CategoryTheory.DG.QuasiEquivalence
 public import TauCeti.CategoryTheory.DG.Representable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The DG Yoneda embedding of a DG category
 
-For a small DG category `C` over `R`, the right DG modules over `C` are the DG functors
-`Cᵒᵖ ⥤ C(R)` into cochain complexes, and they form a DG category whose Hom complexes consist of
-the natural families of homogeneous morphisms (`TauCeti.DGFunctor.instDGCategory`).  This file
-makes the representable modules `Hom(-, X)` of `TauCeti.CategoryTheory.DG.Representable` into a DG
-functor, the **DG Yoneda embedding** `TauCeti.dgYoneda : C ⥤ Mod-C`, and proves the Yoneda lemma
-at the level of Hom complexes.
+For a small DG category $`C` over $`R`, the right DG modules over $`C` are the DG functors
+$`C^{\mathrm{op}} \longrightarrow C(R)` into cochain complexes, and they form a DG category whose
+Hom complexes consist of the natural families of homogeneous morphisms
+({name}`TauCeti.DGFunctor.instDGCategory`). This file makes the representable modules
+$`\operatorname{Hom}(-, X)` of {module}`TauCeti.CategoryTheory.DG.Representable` into a DG functor,
+the *DG Yoneda embedding* {forward}`TauCeti.dgYoneda`, $`C \longrightarrow \operatorname{Mod-}C`,
+and proves the Yoneda lemma at the level of Hom complexes.
 
-A morphism `u : X ⟶ X'` of degree `n` acts on `Hom(Y, X)` by postcomposition in Keller's order,
-`g ↦ u ∘ g = (-1) ^ (p * n) • (g ≫ u)` for `g` of degree `p` (`TauCeti.dgPostcomp`).  With this
-sign, postcomposition commutes with the differentials and with composition on the nose, and it
-commutes with the precomposition action of `C` up to the Koszul sign `(-1) ^ (p * n)` demanded of
-a natural family of degree `n` (`TauCeti.dgComp_dgMap_dgPostcomp`, in
-`TauCeti.CategoryTheory.DG.Representable`).
+A morphism $`u : X \longrightarrow X'` of degree $`n` acts on $`\operatorname{Hom}(Y, X)` by
+postcomposition in Keller's order, $`g \mapsto u \circ g = (-1)^{p \cdot n} \cdot (g \gg u)` for
+$`g` of degree $`p` ({name}`TauCeti.dgPostcomp`). With this sign, postcomposition commutes with the
+differentials and with composition on the nose, and it commutes with the precomposition action of
+$`C` up to the Koszul sign $`(-1)^{p \cdot n}` demanded of a natural family of degree $`n`
+({name}`TauCeti.dgComp_dgMap_dgPostcomp`, in {module}`TauCeti.CategoryTheory.DG.Representable`).
 
-The **DG Yoneda lemma** identifies the Hom complex of modules `Hom(Hom(-, X), F)` with the
-complex `F(X)`, by evaluating the component at `X` on the identity of `X`
-(`TauCeti.dgRepresentableHomIso`).  The inverse sends `x` of degree `n` to the morphism whose
-component at `Y` is `g ↦ (-1) ^ (p * n) • F(g)(x)`.  On closed degree-zero morphisms this is the
-Yoneda bijection `TauCeti.dgYonedaEquiv` for DG natural transformations.  For a representable
-target the inverse is postcomposition, so the Yoneda embedding is an isomorphism on every Hom
-complex, and in particular quasi-fully faithful.
+The *DG Yoneda lemma* identifies the Hom complex of modules
+$`\operatorname{Hom}(\operatorname{Hom}(-, X), F)` with the complex $`F(X)`, by evaluating the
+component at $`X` on the identity of $`X` ({forward}`TauCeti.dgRepresentableHomIso`). The inverse
+sends $`x` of degree $`n` to the morphism whose component at $`Y` is
+$`g \mapsto (-1)^{p \cdot n} \cdot F(g)(x)`. On closed degree-zero morphisms this is the Yoneda
+bijection {name}`TauCeti.dgYonedaEquiv` for DG natural transformations. For a representable target
+the inverse is postcomposition, so the Yoneda embedding is an isomorphism on every Hom complex, and
+in particular quasi-fully faithful.
 
 ## Main definitions
 
-* `TauCeti.dgPostcompHom`: postcomposition as a morphism of right DG modules
-  `Hom(-, X) ⟶ Hom(-, X')`.
-* `TauCeti.dgYoneda`: the DG Yoneda embedding.
-* `TauCeti.dgRepresentableHomEquiv`: the degreewise Yoneda bijection between morphisms
-  `Hom(-, X) ⟶ F` of degree `n` and elements of `F(X)` of degree `n`.
-* `TauCeti.dgRepresentableHomIso`: the Yoneda isomorphism of complexes `Hom(Hom(-, X), F) ≅ F(X)`.
+* {forward}`TauCeti.dgPostcompHom`: postcomposition as a morphism of right DG modules
+  $`\operatorname{Hom}(-, X) \longrightarrow \operatorname{Hom}(-, X')`.
+* {forward}`TauCeti.dgYoneda`: the DG Yoneda embedding.
+* {forward}`TauCeti.dgRepresentableHomEquiv`: the degreewise Yoneda bijection between morphisms
+  $`\operatorname{Hom}(-, X) \longrightarrow F` of degree $`n` and elements of $`F(X)` of degree
+  $`n`.
+* {forward}`TauCeti.dgRepresentableHomIso`: the Yoneda isomorphism of complexes
+  $`\operatorname{Hom}(\operatorname{Hom}(-, X), F) \cong F(X)`.
 
 ## Main results
 
-* `TauCeti.isNatural_dgPostcomp`: postcompositions form a natural family.
-* `TauCeti.dgYoneda_obj` and `TauCeti.dgYoneda_dgMap`: the Yoneda embedding sends `X` to
-  `Hom(-, X)` and acts on morphisms by postcomposition.
-* `TauCeti.dgRepresentableHomEquiv_dgDifferential`: the Yoneda bijection commutes with the
+* {forward}`TauCeti.isNatural_dgPostcomp`: postcompositions form a natural family.
+* {forward}`TauCeti.dgYoneda_obj` and {forward}`TauCeti.dgYoneda_dgMap`: the Yoneda embedding sends
+  $`X` to $`\operatorname{Hom}(-, X)` and acts on morphisms by postcomposition.
+* {forward}`TauCeti.dgRepresentableHomEquiv_dgDifferential`: the Yoneda bijection commutes with the
   differentials.
-* `TauCeti.dgRepresentableHomEquiv_homEquivDGCycles`: on closed degree-zero morphisms it is
-  `TauCeti.dgYonedaEquiv`.
-* `TauCeti.isIso_map_dgYoneda`: the Yoneda embedding is an isomorphism on Hom complexes.
-* `TauCeti.isQuasiFullyFaithful_dgYoneda`: the Yoneda embedding is quasi-fully faithful.
+* {forward}`TauCeti.dgRepresentableHomEquiv_homEquivDGCycles`: on closed degree-zero morphisms it is
+  {name}`TauCeti.dgYonedaEquiv`.
+* {forward}`TauCeti.isIso_map_dgYoneda`: the Yoneda embedding is an isomorphism on Hom complexes.
+* {forward}`TauCeti.isQuasiFullyFaithful_dgYoneda`: the Yoneda embedding is quasi-fully faithful.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Annales scientifiques de l'École Normale Supérieure 27
+* B. Keller, _Deriving DG categories_, Annales scientifiques de l'École Normale Supérieure 27
   (1994), Sections 1 and 2.
-* G. M. Kelly, *Basic concepts of enriched category theory*, Sections 2.4 and 2.5, for the
+* G. M. Kelly, _Basic concepts of enriched category theory_, Sections 2.4 and 2.5, for the
   enriched Yoneda lemma and the full faithfulness of the enriched Yoneda embedding.
 -/
 
@@ -79,8 +86,9 @@ section Postcomp
 
 variable {C : Type u} [DGCategory R C]
 
-/-- **Postcomposition is natural**: for `u : X ⟶ X'` of degree `n`, the postcompositions with `u`
-form a natural family of degree-`n` morphisms `Hom(-, X) ⟶ Hom(-, X')` of right DG modules. -/
+/-- *Postcomposition is natural*: for $`u : X \longrightarrow X'` of degree {lean}`n`, the
+postcompositions with {lean}`u` form a natural family of degree-{lean}`n` morphisms
+$`\operatorname{Hom}(-, X) \longrightarrow \operatorname{Hom}(-, X')` of right DG modules. -/
 theorem isNatural_dgPostcomp {X X' : C} {n : ℤ} (u : DGHom R n X X') :
     DGFunctor.IsNatural (F := ⟨dgRepresentable R X⟩) (G := ⟨dgRepresentable R X'⟩)
       fun Y ↦ dgPostcomp R Y n u := by
@@ -95,9 +103,10 @@ section Embedding
 
 variable {C : Type v} [DGCategory R C]
 
-/-- **Postcomposition** with `u : X ⟶ X'` of degree `n`, as a degree-`n` morphism of right DG
-modules `Hom(-, X) ⟶ Hom(-, X')`: its component at `Y` is `TauCeti.dgPostcomp`.  This is the action
-of the Yoneda embedding on morphisms (`TauCeti.dgYoneda_dgMap`). -/
+/-- *Postcomposition* with $`u : X \longrightarrow X'` of degree {lean}`n`, as a degree-{lean}`n`
+morphism of right DG modules $`\operatorname{Hom}(-, X) \longrightarrow \operatorname{Hom}(-, X')`:
+its component at $`Y` is {name}`TauCeti.dgPostcomp`. This is the action of the Yoneda embedding on
+morphisms ({forward}`TauCeti.dgYoneda_dgMap`). -/
 noncomputable def dgPostcompHom (X X' : C) (n : ℤ) :
     DGHom R n X X' →ₗ[R] DGHom R n
       (⟨dgRepresentable R X⟩ : DGFunctor R Cᵒᵖ (CochainComplex (ModuleCat.{v} R) ℤ))
@@ -107,8 +116,8 @@ noncomputable def dgPostcompHom (X X' : C) (n : ℤ) :
       (LinearMap.pi fun Y : Cᵒᵖ ↦ dgPostcomp R Y n)
       fun u ↦ DGFunctor.mem_natTransSubmodule.2 (isNatural_dgPostcomp R u)
 
-/-- The component at `Y` of postcomposition with `u`, as a morphism of right DG modules, is
-postcomposition with `u` on `Hom(Y, X)`. -/
+/-- The component at {lean}`Y` of postcomposition with {lean}`u`, as a morphism of right DG modules,
+is postcomposition with {lean}`u` on $`\operatorname{Hom}(Y, X)`. -/
 @[simp]
 theorem dgApp_dgPostcompHom {X X' : C} {n : ℤ} (u : DGHom R n X X') (Y : Cᵒᵖ) :
     DGFunctor.dgApp R n Y (dgPostcompHom R X X' n u) = dgPostcomp R Y n u :=
@@ -141,11 +150,12 @@ theorem dgPostcompHom_dgComp {X X' X'' : C} {p q n : ℤ} (u : DGHom R p X X')
     rw [DGFunctor.dgApp_dgComp, dgApp_dgPostcompHom, dgApp_dgPostcompHom, dgApp_dgPostcompHom,
       dgPostcomp_dgComp]
 
-/-- The **DG Yoneda embedding** of a DG category `C` into the DG category of right DG modules over
-`C`, the DG functors `Cᵒᵖ ⥤ C(R)`: an object `X` goes to the representable module `Hom(-, X)`, and
-a morphism `u : X ⟶ X'` of degree `n` goes to the degree-`n` morphism of modules
-`Hom(-, X) ⟶ Hom(-, X')` given by postcomposition with `u`, `g ↦ u ∘ g`
-(`TauCeti.dgYoneda_dgMap`). -/
+/-- The *DG Yoneda embedding* of a DG category {lean}`C` into the DG category of right DG modules
+over {lean}`C`, the DG functors $`C^{\mathrm{op}} \longrightarrow C(R)`: an object $`X` goes to the
+representable module $`\operatorname{Hom}(-, X)`, and a morphism $`u : X \longrightarrow X'` of
+degree $`n` goes to the degree-$`n` morphism of modules
+$`\operatorname{Hom}(-, X) \longrightarrow \operatorname{Hom}(-, X')` given by postcomposition with
+$`u`, $`g \mapsto u \circ g` ({forward}`TauCeti.dgYoneda_dgMap`). -/
 -- The body is exposed so that `(dgYoneda R).obj X` is definitionally the representable module
 -- `Hom(-, X)`, as for `TauCeti.dgRepresentable`.
 @[expose]
@@ -156,12 +166,13 @@ noncomputable def dgYoneda :
     (fun _ u ↦ dgPostcompHom_dgDifferential R u) (dgPostcompHom_dgId R)
     (fun u v h ↦ dgPostcompHom_dgComp R u v h)
 
-/-- The Yoneda embedding sends an object `X` to the representable module `Hom(-, X)`. -/
+/-- The Yoneda embedding sends an object {lean}`X` to the representable module
+$`\operatorname{Hom}(-, X)`. -/
 @[simp]
 theorem dgYoneda_obj (X : C) : (dgYoneda R).obj X = ⟨dgRepresentable R X⟩ :=
   (rfl)
 
-/-- **The Yoneda embedding acts on morphisms by postcomposition.** -/
+/-- *The Yoneda embedding acts on morphisms by postcomposition.* -/
 @[simp]
 theorem dgYoneda_dgMap {X X' : C} {n : ℤ} (u : DGHom R n X X') :
     (dgYoneda R).dgMap n u = dgPostcompHom R X X' n u :=
@@ -180,8 +191,9 @@ variable {C : Type v} [DGCategory R C] (X : C)
   (F : EnrichedFunctor (CochainComplex (ModuleCat.{v} R) ℤ) Cᵒᵖ
     (CochainComplex (ModuleCat.{v} R) ℤ))
 
-/-- The cochain `Hom(Y, X) ⟶ F(Y)` of degree `n` given by an element `x` of `F(X)` of degree `n`,
-sending `g : Y ⟶ X` of degree `p` to `(-1) ^ (p * n) • F(g)(x)`. -/
+/-- The cochain $`\operatorname{Hom}(Y, X) \longrightarrow F(Y)` of degree {lean}`n` given by an
+element {lean}`x` of $`F(X)` of degree {lean}`n`, sending $`g : Y \longrightarrow X` of degree $`p`
+to $`(-1)^{p \cdot n} \cdot F(g)(x)`. -/
 private noncomputable def yonedaCochainAux {n : ℤ} (x : (F.obj (op X)).X n) (Y : C) :
     Cochain (dgHomComplex R Y X) (F.obj (op Y)) n :=
   Cochain.mk fun p q hpq ↦ ModuleCat.ofHom <|
@@ -212,14 +224,16 @@ private theorem dgPrecomp_comp_yonedaCochainAux {n : ℤ} (x : (F.obj (op X)).X 
   rw [← Int.negOnePow_add, Int.negOnePow_eq_iff]
   exact ⟨0, by ring⟩
 
-/-- The component at `Y` of the morphism of modules `Hom(-, X) ⟶ F` of degree `n` given by an
-element `x` of `F(X)` of degree `n`. -/
+/-- The component at {lean}`Y` of the morphism of modules
+$`\operatorname{Hom}(-, X) \longrightarrow F` of degree {lean}`n` given by an element {lean}`x` of
+$`F(X)` of degree {lean}`n`. -/
 private noncomputable def yonedaCochain {n : ℤ} (x : (F.obj (op X)).X n) (Y : Cᵒᵖ) :
     DGHom R n ((dgRepresentable R X).obj Y) (F.obj Y) :=
   yonedaCochainAux R X F x Y.unop
 
-/-- The components of the morphism of modules `Hom(-, X) ⟶ F` of degree `n` given by an element
-`x` of `F(X)` of degree `n` form a natural family. -/
+/-- The components of the morphism of modules $`\operatorname{Hom}(-, X) \longrightarrow F` of
+degree {lean}`n` given by an element {lean}`x` of $`F(X)` of degree {lean}`n` form a natural family.
+-/
 private theorem isNatural_yonedaCochain {n : ℤ} (x : (F.obj (op X)).X n) :
     DGFunctor.IsNatural (F := ⟨dgRepresentable R X⟩) (G := ⟨F⟩) (yonedaCochain R X F x) := by
   refine DGFunctor.isNatural_iff.2 fun Y Z q f ↦ ?_
@@ -232,9 +246,9 @@ private theorem isNatural_yonedaCochain {n : ℤ} (x : (F.obj (op X)).X n) :
     ((dgPrecomp_comp_yonedaCochainAux R X F x f rfl (add_comm n q)).trans
       (by rw [mul_comm q n]; rfl))
 
-/-- **A morphism of modules out of `Hom(-, X)` is determined by its value at the identity**: the
-component at `Y` of a morphism `η` of degree `n` sends `g : Y ⟶ X` of degree `p` to
-`(-1) ^ (p * n) • F(g)(η_X(1_X))`. -/
+/-- *A morphism of modules out of $`\operatorname{Hom}(-, X)` is determined by its value at the
+identity*: the component at {lean}`Y` of a morphism {lean}`η` of degree {lean}`n` sends
+$`g : Y \longrightarrow X` of degree {lean}`p` to $`(-1)^{p \cdot n} \cdot F(g)(\eta_X(1_X))`. -/
 private theorem dgApp_v_apply {n : ℤ}
     (η : DGHom R n (⟨dgRepresentable R X⟩ : DGFunctor R Cᵒᵖ (CochainComplex (ModuleCat.{v} R) ℤ))
       ⟨F⟩) {Y : C} {p q : ℤ} (g : DGHom R p Y X) (hpq : p + n = q) :
@@ -274,11 +288,12 @@ private theorem dgApp_v_apply {n : ℤ}
   rw [smul_smul, Int.units_mul_self, one_smul]
   rfl
 
-/-- **The DG Yoneda lemma**, degreewise: morphisms of degree `n` of right DG modules
-`Hom(-, X) ⟶ F` are the elements of `F(X)` of degree `n`.  A morphism `η` goes to `η_X(1_X)`
-(`TauCeti.dgRepresentableHomEquiv_apply`), and an element `x` goes to the morphism whose component
-at `Y` sends `g : Y ⟶ X` of degree `p` to `(-1) ^ (p * n) • F(g)(x)`
-(`TauCeti.dgApp_dgRepresentableHomEquiv_symm_v`). -/
+/-- *The DG Yoneda lemma*, degreewise: morphisms of degree {lean}`n` of right DG modules
+$`\operatorname{Hom}(-, X) \longrightarrow F` are the elements of $`F(X)` of degree {lean}`n`. A
+morphism $`\eta` goes to $`\eta_X(1_X)` ({forward}`TauCeti.dgRepresentableHomEquiv_apply`), and an
+element $`x` goes to the morphism whose component at $`Y` sends $`g : Y \longrightarrow X` of degree
+$`p` to $`(-1)^{p \cdot n} \cdot F(g)(x)` ({forward}`TauCeti.dgApp_dgRepresentableHomEquiv_symm_v`).
+-/
 noncomputable def dgRepresentableHomEquiv (n : ℤ) :
     DGHom R n (⟨dgRepresentable R X⟩ : DGFunctor R Cᵒᵖ (CochainComplex (ModuleCat.{v} R) ℤ))
       ⟨F⟩ ≃ₗ[R] (F.obj (op X)).X n where
@@ -311,7 +326,8 @@ noncomputable def dgRepresentableHomEquiv (n : ℤ) :
     rw [hF, zero_mul, Int.negOnePow_zero, one_smul, Cochain.ofHom_v, HomologicalComplex.id_f,
       ModuleCat.id_apply]
 
-/-- The Yoneda bijection sends a morphism `η : Hom(-, X) ⟶ F` to `η_X(1_X)`. -/
+/-- The Yoneda bijection sends a morphism $`\eta : \operatorname{Hom}(-, X) \longrightarrow F` to
+$`\eta_X(1_X)`. -/
 @[simp]
 theorem dgRepresentableHomEquiv_apply {n : ℤ}
     (η : DGHom R n (⟨dgRepresentable R X⟩ : DGFunctor R Cᵒᵖ (CochainComplex (ModuleCat.{v} R) ℤ))
@@ -322,8 +338,9 @@ theorem dgRepresentableHomEquiv_apply {n : ℤ}
         (dgId R X) :=
   cochainEval_apply R (K := (dgRepresentable R X).obj (op X)) (dgId R X) n n (zero_add n) _
 
-/-- The morphism `Hom(-, X) ⟶ F` given by an element `x` of `F(X)` of degree `n` sends
-`g : Y ⟶ X` of degree `p` to `(-1) ^ (p * n) • F(g)(x)`. -/
+/-- The morphism $`\operatorname{Hom}(-, X) \longrightarrow F` given by an element {lean}`x` of
+$`F(X)` of degree {lean}`n` sends $`g : Y \longrightarrow X` of degree {lean}`p` to
+$`(-1)^{p \cdot n} \cdot F(g)(x)`. -/
 @[simp]
 theorem dgApp_dgRepresentableHomEquiv_symm_v {n : ℤ} (x : (F.obj (op X)).X n) {Y : C} {p q : ℤ}
     (hpq : p + n = q) (g : DGHom R p Y X) :
@@ -337,8 +354,8 @@ theorem dgApp_dgRepresentableHomEquiv_symm_v {n : ℤ} (x : (F.obj (op X)).X n) 
         DGFunctor.mem_natTransSubmodule.2 (isNatural_yonedaCochain R X F x)⟩ (op Y))).trans
     (yonedaCochainAux_v R X F x Y p q hpq g)
 
-/-- **The Yoneda bijection commutes with the differentials**: the value at the identity of the
-differential of `η` is the differential of the value of `η` at the identity. -/
+/-- *The Yoneda bijection commutes with the differentials*: the value at the identity of the
+differential of {lean}`η` is the differential of the value of {lean}`η` at the identity. -/
 theorem dgRepresentableHomEquiv_dgDifferential {n : ℤ}
     (η : DGHom R n (⟨dgRepresentable R X⟩ : DGFunctor R Cᵒᵖ (CochainComplex (ModuleCat.{v} R) ℤ))
       ⟨F⟩) :
@@ -353,8 +370,9 @@ theorem dgRepresentableHomEquiv_dgDifferential {n : ℤ}
         (dgDifferential_dgId R X))).trans
       (congrArg ((F.obj (op X)).d n (n + 1)).hom (dgRepresentableHomEquiv_apply R X F η).symm)
 
-/-- **The DG Yoneda lemma**: evaluation at the identity of `X` is an isomorphism from the Hom
-complex of right DG modules `Hom(Hom(-, X), F)` to the complex `F(X)`. -/
+/-- *The DG Yoneda lemma*: evaluation at the identity of {lean}`X` is an isomorphism from the Hom
+complex of right DG modules $`\operatorname{Hom}(\operatorname{Hom}(-, X), F)` to the complex
+$`F(X)`. -/
 noncomputable def dgRepresentableHomIso :
     dgHomComplex R (⟨dgRepresentable R X⟩ : DGFunctor R Cᵒᵖ (CochainComplex (ModuleCat.{v} R) ℤ))
       ⟨F⟩ ≅ F.obj (op X) :=
@@ -364,7 +382,7 @@ noncomputable def dgRepresentableHomIso :
       ext η
       exact (dgRepresentableHomEquiv_dgDifferential R X F η).symm
 
-/-- The degree-`n` component of the Yoneda isomorphism is the Yoneda bijection. -/
+/-- The degree-{lean}`n` component of the Yoneda isomorphism is the Yoneda bijection. -/
 @[simp]
 theorem dgRepresentableHomIso_hom_f_apply {n : ℤ}
     (η : DGHom R n (⟨dgRepresentable R X⟩ : DGFunctor R Cᵒᵖ (CochainComplex (ModuleCat.{v} R) ℤ))
@@ -373,7 +391,7 @@ theorem dgRepresentableHomIso_hom_f_apply {n : ℤ}
   (rfl)
 
 /-- On closed degree-zero morphisms the Yoneda bijection is the Yoneda bijection
-`TauCeti.dgYonedaEquiv` for DG natural transformations. -/
+{name}`TauCeti.dgYonedaEquiv` for DG natural transformations. -/
 theorem dgRepresentableHomEquiv_homEquivDGCycles
     (α : (⟨dgRepresentable R X⟩ : DGFunctor R Cᵒᵖ (CochainComplex (ModuleCat.{v} R) ℤ)) ⟶ ⟨F⟩) :
     dgRepresentableHomEquiv R X F 0 (DGFunctor.homEquivDGCycles R _ _ α : DGHom R 0 _ _) =
@@ -389,7 +407,7 @@ section FullyFaithful
 
 variable {C : Type v} [DGCategory R C]
 
-/-- The value at the identity of postcomposition with `u` is `u`. -/
+/-- The value at the identity of postcomposition with {lean}`u` is {lean}`u`. -/
 theorem dgRepresentableHomEquiv_dgPostcompHom {X X' : C} {n : ℤ} (u : DGHom R n X X') :
     dgRepresentableHomEquiv R X (dgRepresentable R X') n (dgPostcompHom R X X' n u) = u :=
   (dgRepresentableHomEquiv_apply R X _ _).trans <|
@@ -399,8 +417,9 @@ theorem dgRepresentableHomEquiv_dgPostcompHom {X X' : C} {n : ℤ} (u : DGHom R 
     (dgPostcomp_v R X u 0 n (zero_add n) (dgId R X)).trans <| by
       rw [zero_mul, Int.negOnePow_zero, one_smul, dgId_dgComp]
 
-/-- Postcomposition is a bijection from morphisms `X ⟶ X'` of degree `n` to morphisms of right
-DG modules `Hom(-, X) ⟶ Hom(-, X')` of degree `n`, inverse to the Yoneda bijection. -/
+/-- Postcomposition is a bijection from morphisms $`X \longrightarrow X'` of degree {lean}`n` to
+morphisms of right DG modules $`\operatorname{Hom}(-, X) \longrightarrow \operatorname{Hom}(-, X')`
+of degree {lean}`n`, inverse to the Yoneda bijection. -/
 private theorem bijective_dgPostcompHom (X X' : C) (n : ℤ) :
     Function.Bijective (dgPostcompHom R X X' n) :=
   ⟨fun u u' h ↦ (dgRepresentableHomEquiv_dgPostcompHom R u).symm.trans
@@ -410,7 +429,7 @@ private theorem bijective_dgPostcompHom (X X' : C) (n : ℤ) :
       (dgRepresentableHomEquiv R X (dgRepresentable R X') n).injective
         (dgRepresentableHomEquiv_dgPostcompHom R _)⟩⟩
 
-/-- **The DG Yoneda embedding is fully faithful**: it is an isomorphism on every Hom complex. -/
+/-- *The DG Yoneda embedding is fully faithful*: it is an isomorphism on every Hom complex. -/
 theorem isIso_map_dgYoneda (X X' : C) : IsIso ((dgYoneda R).map X X') := by
   have (n : ℤ) : IsIso (((dgYoneda R).map X X').f n) := by
     rw [ConcreteCategory.isIso_iff_bijective]

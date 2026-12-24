@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.Category.Pointed.Smash.Basic
 public import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 public import TauCeti.CategoryTheory.Monoidal.Mono
 
+set_option doc.verso true
+
 /-!
 # Monomorphisms and the smash product of pointed types
 

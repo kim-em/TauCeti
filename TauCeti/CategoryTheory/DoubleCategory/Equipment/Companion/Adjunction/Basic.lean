@@ -9,43 +9,57 @@ public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Opposite
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Comp
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Opposite.Adjunction
 import Mathlib.Tactic.CategoryTheory.Bicategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjunction between companion and conjoint
 
-In a pseudo double category `D`, a companion `f_!` and a conjoint `f^*` of a tight arrow
-`f : a ⟶ b` are adjoint in the loose bicategory `LooseBicat D`, with `f_! ⊣ f^*`. The unit is
-`hcomp unit_! unit^*` precomposed with the inverse unitor of `looseId a`, and the counit is
-`hcomp counit^* counit_!` postcomposed with the unitor of `looseId b`.
+In a pseudo double category $`D`, a companion $`f_!` and a conjoint $`f^*` of a tight arrow
+$`f : a \longrightarrow b` are adjoint in the loose bicategory
+{forward_lean (ns := TauCeti.Companion)}`LooseBicat D`, with $`f_! \dashv f^*`. The unit is
+$`\operatorname{hcomp}(\operatorname{unit}_!, \operatorname{unit}^*)` precomposed with the inverse
+unitor of $`\operatorname{looseId}(a)`, and the counit is
+$`\operatorname{hcomp}(\operatorname{counit}^*, \operatorname{counit}_!)` postcomposed with the
+unitor of $`\operatorname{looseId}(b)`.
 
-As consequences, `Companion.adjunction` is compatible with identities, composites, tight
-transports, and tight duality, induces the hom-category adjunctions `(− ⊙ h_!) ⊣ (− ⊙ h^*)` and
-`(h^* ⊙ −) ⊣ (h_! ⊙ −)` directly via `Bicategory.Adjunction.postcomp` (importing
-`TauCeti.CategoryTheory.Bicategory.Adjunction.Postcomp.Basic`) and
-`Bicategory.Adjunction.precomp` (importing
-`TauCeti.CategoryTheory.Bicategory.Adjunction.Precomp`), and upgrades companions of a tight
-isomorphism `e : a ≅ b` and its inverse `e.inv` to an adjoint equivalence in `LooseBicat D`. For
-the converse reconstructions recovering a conjoint from a right adjoint of a companion and a
-companion from a left adjoint of a conjoint, see
-`TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Adjunction.Converse`.
+As consequences, {forward (full := TauCeti.Companion.adjunction)}`Companion.adjunction` is
+compatible with identities, composites, tight transports, and tight duality, induces the
+hom-category adjunctions $`(- \odot h_!) \dashv (- \odot h^*)` and
+$`(h^* \odot -) \dashv (h_! \odot -)` directly via
+{name (scope := "TauCeti.CategoryTheory.Bicategory.Adjunction.Postcomp.Basic")}`CategoryTheory.Bicategory.Adjunction.postcomp`
+(importing {module}`TauCeti.CategoryTheory.Bicategory.Adjunction.Postcomp.Basic`) and
+{name (scope := "TauCeti.CategoryTheory.Bicategory.Adjunction.Precomp")}`CategoryTheory.Bicategory.Adjunction.precomp`
+(importing {module -checked}`TauCeti.CategoryTheory.Bicategory.Adjunction.Precomp`), and upgrades
+companions of a tight isomorphism $`e : a \cong b` and its inverse {name}`CategoryTheory.Iso.inv` of
+$`e` to an adjoint equivalence in {forward_lean (ns := TauCeti.Companion)}`LooseBicat D`. For the
+converse reconstructions recovering a conjoint from a right adjoint of a companion and a companion
+from a left adjoint of a conjoint, see
+{module -checked}`TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Adjunction.Converse`.
 
 ## Main declarations
 
-* `TauCeti.Companion.adjunction`: the bicategorical adjunction `F.loose ⊣ G.loose` in
-  `LooseBicat D` from a companion `F` and a conjoint `G` of `f`.
-* `TauCeti.Companion.adjunction_tightOp`: compatibility with tight duality.
-* `TauCeti.Companion.adjunction_id`, `TauCeti.Companion.adjunction_comp`,
-  `TauCeti.Companion.adjunction_cast`: compatibility with identities, composition, and casts.
-* `TauCeti.Companion.equivalenceOfIso`: adjoint equivalence in `LooseBicat D` between companions of
-  `e.hom` and `e.inv` for a tight isomorphism `e : a ≅ b`.
+* {forward}`TauCeti.Companion.adjunction`: the bicategorical adjunction
+  {name}`TauCeti.Companion.loose` of $`F` left adjoint to {name}`TauCeti.Conjoint.loose` of $`G` in
+  {forward_lean (ns := TauCeti.Companion)}`LooseBicat D` from a companion $`F` and a conjoint $`G`
+  of $`f`.
+* {forward}`TauCeti.Companion.adjunction_tightOp`: compatibility with tight duality.
+* {forward}`TauCeti.Companion.adjunction_id`, {forward}`TauCeti.Companion.adjunction_comp`,
+  {forward}`TauCeti.Companion.adjunction_cast`: compatibility with identities, composition, and
+  casts.
+* {forward}`TauCeti.Companion.equivalenceOfIso`: adjoint equivalence in
+  {forward_lean (ns := TauCeti.Companion)}`LooseBicat D` between companions of
+  {name}`CategoryTheory.Iso.hom` of $`e` and {name}`CategoryTheory.Iso.inv` of $`e` for a tight
+  isomorphism $`e : a \cong b`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Proposition 5.3 (and Proposition 4.16 for companions of isomorphisms).
-* M. Grandis and R. Paré, *Adjoints for double categories*, Cahiers de Topologie et Géométrie
-  Différentielle Catégoriques **45** (2004), no. 3, 193–240, §1.2.
+* M. Grandis and R. Paré, _Adjoints for double categories_, Cahiers de Topologie et Géométrie
+  Différentielle Catégoriques *45* (2004), no. 3, 193–240, §1.2.
 -/
 
 public section
@@ -61,7 +75,7 @@ section
 
 variable {D : Type u} [Category.{v} D] [PseudoDoubleCategory.{u, v, w, x} D]
 
-/-! ### Companion–conjoint adjunction in `LooseBicat D` -/
+/-! ### Companion–conjoint adjunction in {forward_lean}`LooseBicat D` -/
 
 private theorem Companion.adjunction_left_triangle_middle {a b : D} {f : a ⟶ b}
     (F : Companion f) (G : Conjoint f) :
@@ -322,8 +336,9 @@ private theorem Companion.adjunction_right_triangle {a b : D} {f : a ⟶ b}
     Globular.whiskerLeft_def, Globular.whiskerRight_def] at hbicat
   exact hbicat
 
-/-- A companion `F` and a conjoint `G` of the same tight arrow `f : a ⟶ b` form an adjunction
-`F.loose ⊣ G.loose` in the loose bicategory `LooseBicat D`. -/
+/-- A companion {lean}`F` and a conjoint {lean}`G` of the same tight arrow
+$`f : a \longrightarrow b` form an adjunction {name}`TauCeti.Companion.loose` of $`F` left adjoint
+to {name}`TauCeti.Conjoint.loose` of $`G` in the loose bicategory {lean}`LooseBicat D`. -/
 def Companion.adjunction {a b : D} {f : a ⟶ b} (F : Companion f) (G : Conjoint f) :
     Bicategory.Adjunction (B := LooseBicat D) (a := ⟨a⟩) (b := ⟨b⟩) F.loose G.loose where
   unit := vcomp (rightUnitorInv (looseId a)) (hcomp F.unit G.unit)
@@ -367,7 +382,7 @@ end TightOp
 /-! ### Compatibility with identities, composition, transports, and isomorphisms -/
 
 /-- The companion–conjoint adjunction of the identity companion and identity conjoint is the
-identity adjunction on `⟨a⟩` in `LooseBicat D`. -/
+identity adjunction on $`\langle a\rangle` in {lean}`LooseBicat D`. -/
 @[simp]
 theorem Companion.adjunction_id (a : D) :
     (Companion.id a).adjunction (Conjoint.id a) =
@@ -472,7 +487,7 @@ private theorem Companion.adjunction_comp_counit {a b c : D} {f : a ⟶ b} {g : 
       exact hbicat
 
 /-- The companion–conjoint adjunction of composite companions and conjoints is the composite of
-their adjunctions in `LooseBicat D`. -/
+their adjunctions in {lean}`LooseBicat D`. -/
 @[simp]
 theorem Companion.adjunction_comp {a b c : D} {f : a ⟶ b} {g : b ⟶ c}
     (F₁ : Companion f) (F₂ : Companion g) (G₁ : Conjoint f) (G₂ : Conjoint g) :
@@ -586,9 +601,13 @@ private theorem Companion.equivalenceOfIso_left_triangle {a b : D} (e : a ≅ b)
   exact (congr_arg₂ (Bicategory.leftZigzag (B := LooseBicat D) (f := F.loose) (g := F'.loose))
     hu hc).trans (F.adjunction (F'.toConjointInv e.symm)).left_triangle
 
-/-- For a tight isomorphism `e : a ≅ b`, any companions `F` of `e.hom` and `F'` of `e.inv` form an
-adjoint equivalence `⟨a⟩ ≌ ⟨b⟩` in `LooseBicat D`. Exposed so consumers can compute with `.hom`,
-`.inv`, `.unit`, and `.counit`. -/
+/-- For a tight isomorphism $`e : a \cong b`, any companions {lean}`F` of {lean}`e.hom` and
+{lean}`F'` of {lean}`e.inv` form an adjoint equivalence
+{lean}`Bicategory.Equivalence (B := LooseBicat D) ⟨a⟩ ⟨b⟩` in {lean}`LooseBicat D`. Exposed so
+consumers can compute with {name}`CategoryTheory.Bicategory.Equivalence.hom`,
+{name}`CategoryTheory.Bicategory.Equivalence.inv`,
+{name}`CategoryTheory.Bicategory.Equivalence.unit`, and
+{name}`CategoryTheory.Bicategory.Equivalence.counit`. -/
 @[expose] def Companion.equivalenceOfIso {a b : D} (e : a ≅ b)
     (F : Companion e.hom) (F' : Companion e.inv) :
     Bicategory.Equivalence (B := LooseBicat D) ⟨a⟩ ⟨b⟩ where
@@ -620,8 +639,8 @@ theorem Companion.equivalenceOfIso_counit {a b : D} (e : a ≅ b)
     (Companion.equivalenceOfIso e F F').counit =
       (((F'.comp F).cast e.inv_hom_id).uniqueUpToIso (Companion.id b)).toIso := (rfl)
 
-/-- The underlying adjunction of `Companion.equivalenceOfIso e F F'` coincides with
-`F.adjunction (F'.toConjointInv e.symm)`. -/
+/-- The underlying adjunction of {lean}`Companion.equivalenceOfIso e F F'` coincides with
+{lean}`F.adjunction (F'.toConjointInv e.symm)`. -/
 @[simp]
 theorem Companion.equivalenceOfIso_adj {a b : D} (e : a ≅ b)
     (F : Companion e.hom) (F' : Companion e.inv) :

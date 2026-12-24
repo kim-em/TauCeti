@@ -8,16 +8,21 @@ module
 public import Mathlib.CategoryTheory.Category.Cat
 public import Mathlib.CategoryTheory.Comma.StructuredArrow.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Structured arrow categories as pullbacks
 
-Mathlib's `StructuredArrow.proj` and `StructuredArrow.pre` exhibit the category of
-arrows into the values of a composite functor as a pullback in `Cat`.
+Mathlib's {name (full := CategoryTheory.StructuredArrow.proj)}`StructuredArrow.proj` and
+{name (full := CategoryTheory.StructuredArrow.pre)}`StructuredArrow.pre` exhibit the category of
+arrows into the values of a composite functor as a pullback in
+{forward_lean (ns := CategoryTheory.StructuredArrow)}`Cat`.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Theorem 4.1.3.1, for the simplicial comma construction.
+* J. Lurie, _Higher Topos Theory_, Theorem 4.1.3.1, for the simplicial comma construction.
 -/
 
 public section
@@ -29,8 +34,8 @@ open Limits
 
 variable {B C : Type (max u v)} {D : Type w} [Category.{v} B] [Category.{v} C] [Category.{v} D]
 
-/-- The structured arrow category of a composite `F ⋙ T` is the strict pullback of
-`F` along the projection from the structured arrow category of `T`. -/
+/-- The structured arrow category of a composite {lean}`F ⋙ T` is the strict pullback of
+{lean}`F` along the projection from the structured arrow category of {lean}`T`. -/
 theorem isPullback_proj_pre (x : D) (F : B ⥤ C) (T : C ⥤ D) :
     IsPullback (StructuredArrow.proj x (F ⋙ T)).toCatHom
       (StructuredArrow.pre x F T).toCatHom F.toCatHom (StructuredArrow.proj x T).toCatHom := by

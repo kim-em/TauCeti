@@ -10,6 +10,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Square
 public import TauCeti.CategoryTheory.DoubleCategory.Adjunction.Ordinary
 public import TauCeti.CategoryTheory.DoubleCategory.Extraction.Functor
 
+set_option doc.verso true
+
 /-!
 # Comparing extracted and ordinary adjoint squares
 
@@ -24,11 +26,11 @@ isomorphisms, including their inverse functors.
 
 ## References
 
-* G. M. Kelly and R. Street, *Review of the elements of 2-categories*, Category
-  Seminar, Lecture Notes in Mathematics **420** (1974), Proposition 2.2. Vertical
+* G. M. Kelly and R. Street, _Review of the elements of 2-categories_, Category
+  Seminar, Lecture Notes in Mathematics *420* (1974), Proposition 2.2. Vertical
   edges here point along left adjoints, rather than their displayed right adjoints.
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied
-  Categorical Structures **34** (2026), article 26; Example 3.10 and Proposition 3.13.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied
+  Categorical Structures *34* (2026), article 26; Example 3.10 and Proposition 3.13.
 -/
 
 public section

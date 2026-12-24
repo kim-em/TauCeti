@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.Bicategory.Functor.StrictPseudofunctor.Co
 public import TauCeti.CategoryTheory.Bicategory.SemistrictMonoidal.Co
 public import TauCeti.CategoryTheory.Bicategory.SemistrictMonoidal.Functor
 
+set_option doc.verso true
+
 /-! # Structure-preserving maps on 2-cell duals of Gray monoids
 
 The dual of a structure-preserving map uses the canonical strict pseudofunctor

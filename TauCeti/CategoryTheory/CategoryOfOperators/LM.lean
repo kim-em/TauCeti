@@ -6,58 +6,83 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.CategoryOfOperators.Assoc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of operators of the left module operad
 
-The operad `LM` has two colors, `a` (the algebra) and `m` (the module). Its operations are
-those of the associative operad, an ordered word of inputs, subject to a condition on colors: an
-operation with output `a` has only inputs `a`, and an operation with output `m` has an ordered
-word of inputs `a` followed by its one input `m`. Its algebras are the pairs of an associative
-algebra and a left module over it.
+The operad {forward (full := TauCeti.LM)}`LM` has two colors,
+{forward (full := TauCeti.LM.Color.a)}`a` (the algebra) and
+{forward (full := TauCeti.LM.Color.m)}`m` (the module). Its operations are those of the associative
+operad, an ordered word of inputs, subject to a condition on colors: an operation with output
+{forward (full := TauCeti.LM.Color.a)}`a` has only inputs {forward (full := TauCeti.LM.Color.a)}`a`,
+and an operation with output {forward (full := TauCeti.LM.Color.m)}`m` has an ordered word of inputs
+{forward (full := TauCeti.LM.Color.a)}`a` followed by its one input
+{forward (full := TauCeti.LM.Color.m)}`m`. Its algebras are the pairs of an associative algebra and
+a left module over it.
 
-The category of operators `LM^⊗` has as objects the finite words of colors, that is a natural
-number `n` and a color of each element of `⟨n⟩` other than the basepoint. A morphism is a
-morphism of `Assoc^⊗` between the underlying objects whose word over each output has the input
-profile allowed by `LM` for the color of that output (`TauCeti.LM.IsProfile`); inputs sent to
-the basepoint are forgotten, whatever their color. Admissible profiles are closed under
-substitution, so these morphisms compose. Forgetting colors is a functor `LM.toAssoc` to
-`Assoc^⊗`, and `LM.toFinPointed : LM^⊗ ⥤ Fin_*` is its composite with `Assoc.toFinPointed`.
+The category of operators $`\mathrm{LM}^{\otimes}` has as objects the finite words of colors, that
+is a natural number $`n` and a color of each element of $`\langle n\rangle` other than the
+basepoint. A morphism is a morphism of $`\mathrm{Assoc}^{\otimes}` between the underlying objects
+whose word over each output has the input profile allowed by {forward (full := TauCeti.LM)}`LM` for
+the color of that output ({forward}`TauCeti.LM.IsProfile`); inputs sent to the basepoint are
+forgotten, whatever their color. Admissible profiles are closed under substitution, so these
+morphisms compose. Forgetting colors is a functor {forward (full := TauCeti.LM.toAssoc)}`LM.toAssoc`
+to $`\mathrm{Assoc}^{\otimes}`, and {forward (full := TauCeti.LM.toFinPointed)}`LM.toFinPointed` :
+$`\mathrm{LM}^{\otimes} \to \mathrm{Fin}_*` is its composite with
+{name (full := TauCeti.Assoc.toFinPointed)}`Assoc.toFinPointed`.
 
-Coloring every element by `a` is a fully faithful functor `Assoc.toLM : Assoc^⊗ ⥤ LM^⊗` over
-`Fin_*`, the inclusion of the associative operad. The target of a morphism of `LM^⊗` is its source
-colored along the underlying map (`LM.pushforwardColor`), and a map of `Fin_*` lifts with a given
-source exactly when each of its fibres over the elements other than the basepoint contains at most
-one input colored `m` (`LM.exists_hom_toAssoc_base_eq_iff`). In particular every inert map of
-`Fin_*` lifts, with a given source, to `LM^⊗` (`LM.Hom.ofInert`); every morphism over an inert map
-is that lift up to the identification of its target, and is strongly coCartesian for
-`LM.toFinPointed`.
+Coloring every element by {forward (full := TauCeti.LM.Color.a)}`a` is a fully faithful functor
+{forward (full := TauCeti.Assoc.toLM)}`Assoc.toLM` :
+$`\mathrm{Assoc}^{\otimes} \to \mathrm{LM}^{\otimes}` over $`\mathrm{Fin}_*`, the inclusion of the
+associative operad. The target of a morphism of $`\mathrm{LM}^{\otimes}` is its source colored along
+the underlying map ({forward (full := TauCeti.LM.pushforwardColor)}`LM.pushforwardColor`), and a map
+of $`\mathrm{Fin}_*` lifts with a given source exactly when each of its fibres over the elements
+other than the basepoint contains at most one input colored
+{forward (full := TauCeti.LM.Color.m)}`m`
+({forward (full := TauCeti.LM.exists_hom_toAssoc_base_eq_iff)}`LM.exists_hom_toAssoc_base_eq_iff`).
+In particular every inert map of $`\mathrm{Fin}_*` lifts, with a given source, to
+$`\mathrm{LM}^{\otimes}` ({forward (full := TauCeti.LM.Hom.ofInert)}`LM.Hom.ofInert`); every
+morphism over an inert map is that lift up to the identification of its target, and is strongly
+coCartesian for {forward (full := TauCeti.LM.toFinPointed)}`LM.toFinPointed`.
 
 ## Main definitions
 
-* `TauCeti.LM.Color`: the two colors `a` and `m`.
-* `TauCeti.LM.IsProfile`: the input words of colors allowed for an output color.
-* `TauCeti.LM`: the category of operators `LM^⊗`.
-* `TauCeti.LM.toAssoc`, `TauCeti.LM.toFinPointed`: the functors to `Assoc^⊗` and `Fin_*`.
-* `TauCeti.Assoc.toLM`: the inclusion `Assoc^⊗ ⥤ LM^⊗`.
-* `TauCeti.LM.pushforwardColor`: the colors of the target of a lift of a map of `Fin_*`.
-* `TauCeti.LM.Hom.ofBase`: the lift of a map of `Fin_*` with a given source, when it exists.
-* `TauCeti.LM.Hom.ofInert`: the lift of an inert map of `Fin_*` with a given source.
+* {forward}`TauCeti.LM.Color`: the two colors {forward (full := TauCeti.LM.Color.a)}`a` and
+  {forward (full := TauCeti.LM.Color.m)}`m`.
+* {forward}`TauCeti.LM.IsProfile`: the input words of colors allowed for an output color.
+* {forward}`TauCeti.LM`: the category of operators $`\mathrm{LM}^{\otimes}`.
+* {forward}`TauCeti.LM.toAssoc`, {forward}`TauCeti.LM.toFinPointed`: the functors to
+  $`\mathrm{Assoc}^{\otimes}` and $`\mathrm{Fin}_*`.
+* {forward}`TauCeti.Assoc.toLM`: the inclusion
+  $`\mathrm{Assoc}^{\otimes} \to \mathrm{LM}^{\otimes}`.
+* {forward}`TauCeti.LM.pushforwardColor`: the colors of the target of a lift of a map of
+  $`\mathrm{Fin}_*`.
+* {forward}`TauCeti.LM.Hom.ofBase`: the lift of a map of $`\mathrm{Fin}_*` with a given source, when
+  it exists.
+* {forward}`TauCeti.LM.Hom.ofInert`: the lift of an inert map of $`\mathrm{Fin}_*` with a given
+  source.
 
 ## Main results
 
-* `TauCeti.LM.homLiftEquiv`: lifts over a fixed pointed map decompose into colored output lifts.
-* `TauCeti.Assoc.fullyFaithfulToLM`: the inclusion `Assoc^⊗ ⥤ LM^⊗` is fully faithful.
-* `TauCeti.Assoc.toLM_comp_toFinPointed`: the inclusion lies over `Fin_*`.
-* `TauCeti.LM.exists_hom_toAssoc_base_eq_iff`: the maps of `Fin_*` that lift with a given source.
-* `TauCeti.LM.Hom.ofInert_comp_eqToHom`: every morphism over an inert map is `LM.Hom.ofInert`, up to
-  the identification of its target.
-* `TauCeti.LM.isStronglyCocartesian_of_isInert`: every morphism over an inert map is strongly
-  coCartesian for `LM.toFinPointed`.
+* {forward}`TauCeti.LM.homLiftEquiv`: lifts over a fixed pointed map decompose into colored output
+  lifts.
+* {forward}`TauCeti.Assoc.fullyFaithfulToLM`: the inclusion
+  $`\mathrm{Assoc}^{\otimes} \to \mathrm{LM}^{\otimes}` is fully faithful.
+* {forward}`TauCeti.Assoc.toLM_comp_toFinPointed`: the inclusion lies over $`\mathrm{Fin}_*`.
+* {forward}`TauCeti.LM.exists_hom_toAssoc_base_eq_iff`: the maps of $`\mathrm{Fin}_*` that lift with
+  a given source.
+* {forward}`TauCeti.LM.Hom.ofInert_comp_eqToHom`: every morphism over an inert map is
+  {forward (full := TauCeti.LM.Hom.ofInert)}`LM.Hom.ofInert`, up to the identification of its
+  target.
+* {forward}`TauCeti.LM.isStronglyCocartesian_of_isInert`: every morphism over an inert map is
+  strongly coCartesian for {forward (full := TauCeti.LM.toFinPointed)}`LM.toFinPointed`.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Definition 4.2.1.7.
+* J. Lurie, _Higher Algebra_, Definition 4.2.1.7.
 -/
 
 public section
@@ -68,7 +93,8 @@ open CategoryTheory Functor
 
 namespace TauCeti
 
-/-- The two colors of the left module operad: `a`, the algebra, and `m`, the module. -/
+/-- The two colors of the left module operad: {forward (full := TauCeti.LM.Color.a)}`a`, the
+algebra, and {forward (full := TauCeti.LM.Color.m)}`m`, the module. -/
 inductive LM.Color : Type
   /-- The algebra color. -/
   | a
@@ -80,8 +106,9 @@ namespace LM
 
 open Color
 
-/-- The words of input colors allowed for an operation of `LM` with output color `c`: only
-inputs `a` for the output `a`, and inputs `a` followed by one input `m` for the output `m`. -/
+/-- The words of input colors allowed for an operation of {forward}`LM` with output color $`c`: only
+inputs {name}`a` for the output {name}`a`, and inputs {name}`a` followed by one input {name}`m` for
+the output {name}`m`. -/
 def IsProfile : Color → List Color → Prop
   | a, w => m ∉ w
   | m, w => ∃ l, m ∉ l ∧ w = l ++ [m]
@@ -102,9 +129,9 @@ lemma isProfile_singleton_iff (c c' : Color) : IsProfile c [c'] ↔ c' = c := by
     simp at this
   all_goals simp
 
-/-- Admissible profiles are closed under substitution: substituting, into an operation whose
-inputs `j` have the colors `color j`, operations with outputs `color j` and admissible profiles
-gives an operation with an admissible profile. -/
+/-- Admissible profiles are closed under substitution: substituting, into an operation whose inputs
+$`j` have the colors {forward_lean}`color j`, operations with outputs {forward_lean}`color j` and
+admissible profiles gives an operation with an admissible profile. -/
 lemma IsProfile.flatMap {α β : Type*} {c : Color} {color : α → Color} {color' : β → Color}
     {l : List α} (hl : IsProfile c (l.map color)) {f : α → List β}
     (hf : ∀ j ∈ l, IsProfile (color j) ((f j).map color')) :
@@ -136,21 +163,22 @@ lemma IsProfile.flatMap {α β : Type*} {c : Color} {color : α → Color} {colo
 
 end LM
 
-/-- The category of operators `LM^⊗` of the left module operad: an object is a natural number `n`
-together with a color of each element of `⟨n⟩` other than the basepoint. -/
+/-- The category of operators $`\mathrm{LM}^{\otimes}` of the left module operad: an object is a
+natural number $`n` together with a color of each element of $`\langle n\rangle` other than the
+basepoint. -/
 structure LM : Type u where
-  /-- The object `⟨n⟩` of `LM^⊗` with the given colors. -/
+  /-- The object $`\langle n\rangle` of $`\mathrm{LM}^{\otimes}` with the given colors. -/
   mk ::
   /-- The number of elements of the pointed set other than its basepoint. -/
   len : ℕ
-  /-- The color of the element `i.succ`. -/
+  /-- The color of the element {name}`Fin.succ` of $`i`. -/
   color : Fin len → LM.Color
 
 namespace LM
 
-/-- Two objects of `LM^⊗` are equal when they have the same length and, along the resulting
-identification of their elements, the same colors. The colors depend on the length, so no
-`ext_iff` form is generated. -/
+/-- Two objects of $`\mathrm{LM}^{\otimes}` are equal when they have the same length and, along the
+resulting identification of their elements, the same colors. The colors depend on the length, so no
+{lit}`ext_iff` form is generated. -/
 @[ext (iff := false)]
 lemma ext {X Y : LM.{u}} (hlen : X.len = Y.len)
     (hcolor : ∀ i, X.color i = Y.color (Fin.cast hlen i)) : X = Y := by
@@ -159,26 +187,27 @@ lemma ext {X Y : LM.{u}} (hlen : X.len = Y.len)
   obtain rfl : n = n' := hlen
   exact congrArg (LM.mk n) (funext hcolor)
 
-/-- The objects of `LM^⊗` of length one are the words of one color. -/
+/-- The objects of $`\mathrm{LM}^{\otimes}` of length one are the words of one color. -/
 lemma len_eq_one_iff {X : LM.{u}} : X.len = 1 ↔ ∃ c : Color, X = ⟨1, fun _ ↦ c⟩ := by
   refine ⟨fun h ↦ ?_, fun ⟨_, h⟩ ↦ h ▸ rfl⟩
   obtain ⟨n, color⟩ := X
   obtain rfl : n = 1 := h
   exact ⟨color 0, LM.ext rfl fun i ↦ congrArg color (Subsingleton.elim i 0)⟩
 
-/-- The underlying object of `Assoc^⊗`, forgetting the colors. -/
+/-- The underlying object of $`\mathrm{Assoc}^{\otimes}`, forgetting the colors. -/
 abbrev toAssocObj (X : LM.{u}) : Assoc.{u} := Assoc.mk X.len
 
-/-- A morphism of `LM^⊗`: a morphism of `Assoc^⊗` between the underlying objects whose word over
-each output has the input profile allowed for the color of that output. -/
+/-- A morphism of $`\mathrm{LM}^{\otimes}`: a morphism of $`\mathrm{Assoc}^{\otimes}` between the
+underlying objects whose word over each output has the input profile allowed for the color of that
+output. -/
 structure Hom (X Y : LM.{u}) : Type u where
-  /-- The morphism given by a morphism of `Assoc^⊗` with admissible profiles. -/
+  /-- The morphism given by a morphism of $`\mathrm{Assoc}^{\otimes}` with admissible profiles. -/
   mk ::
-  /-- The underlying morphism of `Assoc^⊗`. -/
+  /-- The underlying morphism of $`\mathrm{Assoc}^{\otimes}`. -/
   toAssoc : X.toAssocObj ⟶ Y.toAssocObj
   isProfile (j : Fin Y.len) : IsProfile (Y.color j) ((toAssoc.word j).map X.color)
 
-/-- The composition of `LM^⊗` is that of `Assoc^⊗`. -/
+/-- The composition of $`\mathrm{LM}^{\otimes}` is that of $`\mathrm{Assoc}^{\otimes}`. -/
 instance : SmallCategory LM.{u} where
   Hom := Hom
   id X := ⟨𝟙 X.toAssocObj, fun j ↦ by simp⟩
@@ -200,7 +229,7 @@ lemma id_toAssoc : Hom.toAssoc (𝟙 X) = 𝟙 X.toAssocObj := rfl
 @[simp]
 lemma comp_toAssoc (f : X ⟶ Y) (g : Y ⟶ Z) : (f ≫ g).toAssoc = f.toAssoc ≫ g.toAssoc := rfl
 
-/-- The functor `LM^⊗ ⥤ Assoc^⊗` forgetting the colors. -/
+/-- The functor $`\mathrm{LM}^{\otimes} \to \mathrm{Assoc}^{\otimes}` forgetting the colors. -/
 @[expose]
 def toAssoc : LM.{u} ⥤ Assoc.{u} where
   obj X := X.toAssocObj
@@ -215,9 +244,9 @@ lemma toAssoc_map (f : X ⟶ Y) : toAssoc.map f = f.toAssoc := (rfl)
 instance : toAssoc.{u}.Faithful where
   map_injective h := hom_ext h
 
-/-- The functor `LM^⊗ ⥤ Fin_*`, sending a word of colors of length `n` to `⟨n⟩` and a morphism
-to its underlying map. The body is exposed so that `toFinPointed.obj X` is visibly
-`FinPointed.mk X.len`. -/
+/-- The functor $`\mathrm{LM}^{\otimes} \to \mathrm{Fin}_*`, sending a word of colors of length $`n`
+to $`\langle n\rangle` and a morphism to its underlying map. The body is exposed so that
+{forward_lean}`toFinPointed.obj X` is visibly {forward_lean}`FinPointed.mk (LM.len X)`. -/
 @[expose]
 def toFinPointed : LM.{u} ⥤ FinPointed.{u} :=
   toAssoc ⋙ Assoc.toFinPointed
@@ -232,14 +261,14 @@ lemma toFinPointed_map (f : X ⟶ Y) : toFinPointed.map f = f.toAssoc.base := (r
 instance isHomLift_base (f : X ⟶ Y) : toFinPointed.IsHomLift f.toAssoc.base f :=
   inferInstanceAs (toFinPointed.IsHomLift (toFinPointed.map f) f)
 
-/-- A morphism lies over a map of `Fin_*` exactly when that map is its underlying map. -/
+/-- A morphism lies over a map of $`\mathrm{Fin}_*` exactly when that map is its underlying map. -/
 lemma isHomLift_iff {f : X ⟶ Y} {g : FinPointed.mk.{u} X.len ⟶ FinPointed.mk Y.len} :
     toFinPointed.IsHomLift g f ↔ f.toAssoc.base = g :=
   -- The endpoints are fixed explicitly, since `g` mentions `X` and `Y` only through their
   -- lengths.
   isHomLift_iff_map_eq (p := toFinPointed) (a := X) (b := Y)
 
-/-- The canonical inert projection to the single output with color `Y.color j`. -/
+/-- The canonical inert projection to the single output with color {lean}`Y.color j`. -/
 def ρ (j : Fin Y.len) : Y ⟶ ⟨1, fun _ ↦ Y.color j⟩ where
   toAssoc := Assoc.ρ j
   isProfile _ := by simp
@@ -247,11 +276,12 @@ def ρ (j : Fin Y.len) : Y ⟶ ⟨1, fun _ ↦ Y.color j⟩ where
 @[simp]
 lemma ρ_toAssoc (j : Fin Y.len) : (ρ j).toAssoc = Assoc.ρ j := (rfl)
 
-/-- The lift to `Assoc^⊗` assembled by `Assoc.homLiftEquiv` from the underlying lifts of a
-family of colored output lifts. The objects of `Assoc.homLiftEquiv` are fixed explicitly here:
-its statement mentions them only through their lengths, as in `FinPointed.mk X.len`, and
-unification cannot solve `?X.len =?= X.len` for `?X`. Here the type of the family fixes `X` and
-`Y`, so the proofs below need not supply them. -/
+/-- The lift to $`\mathrm{Assoc}^{\otimes}` assembled by {name}`Assoc.homLiftEquiv` from the
+underlying lifts of a family of colored output lifts. The objects of {name}`Assoc.homLiftEquiv` are
+fixed explicitly here: its statement mentions them only through their lengths, as in
+{lean}`FinPointed.mk X.len`, and unification cannot solve {lit}`?X.len =?= X.len` for {lean}`?X`.
+Here the type of the family fixes {lean}`X` and {lean}`Y`, so the proofs below need not supply them.
+-/
 private def assocLift (g : FinPointed.mk.{u} X.len ⟶ FinPointed.mk Y.len)
     (f : (j : Fin Y.len) → {f : X ⟶ LM.mk 1 (fun _ ↦ Y.color j) //
       toFinPointed.IsHomLift (g ≫ FinPointed.ρ j) f}) :
@@ -307,14 +337,14 @@ lemma homLiftEquiv_symm_apply_word
     ((homLiftEquiv g).symm f).val.toAssoc.word j = (f j).val.toAssoc.word 0 :=
   Assoc.homLiftEquiv_symm_apply_word (X := X.toAssocObj) (Y := Y.toAssocObj) g _ j
 
-/-- If the word of `f` over the output `j` is the single letter `i`, then the output `j` has
-the color of the input `i`. -/
+/-- If the word of {lean}`f` over the output {lean}`j` is the single letter {lean}`i`, then the
+output {lean}`j` has the color of the input {lean}`i`. -/
 lemma Hom.color_eq_of_word_eq_singleton (f : X ⟶ Y) {j : Fin Y.len} {i : Fin X.len}
     (h : f.toAssoc.word j = [i]) : Y.color j = X.color i :=
   (by simpa [h] using f.isProfile j : X.color i = Y.color j).symm
 
-/-- Every morphism of `LM^⊗` over an inert map of `Fin_*` is strongly coCartesian for the
-functor `LM^⊗ ⥤ Fin_*`. -/
+/-- Every morphism of $`\mathrm{LM}^{\otimes}` over an inert map of $`\mathrm{Fin}_*` is strongly
+coCartesian for the functor $`\mathrm{LM}^{\otimes} \to \mathrm{Fin}_*`. -/
 theorem isStronglyCocartesian_of_isInert (φ : X ⟶ Y) (hφ : φ.toAssoc.base.IsInert) :
     toFinPointed.IsStronglyCocartesian φ.toAssoc.base φ := by
   choose σ hσ using Assoc.Hom.exists_word_eq_singleton_of_isInert hφ
@@ -337,23 +367,26 @@ theorem isStronglyCocartesian_of_isInert (φ : X ⟶ Y) (hφ : φ.toAssoc.base.I
   exact hom_ext (huniq ψ.toAssoc ⟨Assoc.isHomLift_iff.2 (isHomLift_iff.1 hψl),
     congrArg Hom.toAssoc hψ⟩)
 
-/-- The candidate target colors along a pointed map: an output is colored `m` when one of
-its preimages is. Every LM morphism has these target colors (`Hom.mk_pushforwardColor_eq`), but
-this coloring alone does not guarantee a lift: a lift exists exactly when each fibre over an
-element other than the basepoint contains at most one input colored `m`
-(`exists_hom_toAssoc_base_eq_iff`). -/
+/-- The candidate target colors along a pointed map: an output is colored
+{name (full := TauCeti.LM.Color.m)}`m` when one of its preimages is. Every LM morphism has these
+target colors ({forward}`Hom.mk_pushforwardColor_eq`), but this coloring alone does not guarantee a
+lift: a lift exists exactly when each fibre over an element other than the basepoint contains at
+most one input colored {name (full := TauCeti.LM.Color.m)}`m`
+({forward}`exists_hom_toAssoc_base_eq_iff`). -/
 def pushforwardColor (X : LM.{u}) {k : ℕ} (f : FinPointed.mk.{u} X.len ⟶ FinPointed.mk k)
     (j : Fin k) : Color :=
   if ∃ i, f.toFun i.succ = j.succ ∧ X.color i = .m then .m else .a
 
-/-- An output has color `m` exactly when some input over it has color `m`. -/
+/-- An output has color {name (full := TauCeti.LM.Color.m)}`m` exactly when some input over it has
+color {name (full := TauCeti.LM.Color.m)}`m`. -/
 @[simp]
 lemma pushforwardColor_eq_m_iff (X : LM.{u}) {k : ℕ}
     (f : FinPointed.mk.{u} X.len ⟶ FinPointed.mk k) (j : Fin k) :
     X.pushforwardColor f j = .m ↔ ∃ i, f.toFun i.succ = j.succ ∧ X.color i = .m := by
   simp [pushforwardColor]
 
-/-- An output has color `a` exactly when every input over it has color `a`. -/
+/-- An output has color {name (full := TauCeti.LM.Color.a)}`a` exactly when every input over it has
+color {name (full := TauCeti.LM.Color.a)}`a`. -/
 @[simp]
 lemma pushforwardColor_eq_a_iff (X : LM.{u}) {k : ℕ}
     (f : FinPointed.mk.{u} X.len ⟶ FinPointed.mk k) (j : Fin k) :
@@ -399,10 +432,12 @@ lemma pushforwardColor_eq_of_isInert (X : LM.{u}) {k : ℕ}
     X.pushforwardColor f j = X.color i :=
   X.pushforwardColor_eq_of_unique f hi fun _ hi' ↦ hf.eq_of_toFun_succ_eq hi' hi
 
-/-- The lift of a map `f : ⟨n⟩ ⟶ ⟨k⟩` of `Fin_*` with source `X` each of whose fibres over the
-elements other than the basepoint contains at most one input colored `m`. Its target is `⟨k⟩`
-colored along `f`, and its word over each output lists the inputs colored `a` increasingly,
-followed by the input colored `m` if there is one. -/
+/-- The lift of a map $`f : \langle n\rangle \longrightarrow \langle k\rangle` of $`\mathrm{Fin}_*`
+with source {lean}`X` each of whose fibres over the elements other than the basepoint contains at
+most one input colored {name (full := TauCeti.LM.Color.m)}`m`. Its target is $`\langle k\rangle`
+colored along {lean}`f`, and its word over each output lists the inputs colored
+{name (full := TauCeti.LM.Color.a)}`a` increasingly, followed by the input colored
+{name (full := TauCeti.LM.Color.m)}`m` if there is one. -/
 def Hom.ofBase (X : LM.{u}) {k : ℕ} (f : FinPointed.mk.{u} X.len ⟶ FinPointed.mk k)
     (hf : ∀ (j : Fin k) (i i' : Fin X.len), f.toFun i.succ = j.succ → f.toFun i'.succ = j.succ →
       X.color i = .m → X.color i' = .m → i = i') :
@@ -450,8 +485,9 @@ lemma Hom.ofBase_toAssoc_base (X : LM.{u}) {k : ℕ} (f : FinPointed.mk.{u} X.le
     (Hom.ofBase X f hf).toAssoc.base = f :=
   (rfl)
 
-/-- The word of `Hom.ofBase` over an output lists the inputs colored `a` over it increasingly,
-followed by the input colored `m` over it if there is one. -/
+/-- The word of {name}`Hom.ofBase` over an output lists the inputs colored
+{name (full := TauCeti.LM.Color.a)}`a` over it increasingly, followed by the input colored
+{name (full := TauCeti.LM.Color.m)}`m` over it if there is one. -/
 lemma Hom.ofBase_toAssoc_word (X : LM.{u}) {k : ℕ}
     (f : FinPointed.mk.{u} X.len ⟶ FinPointed.mk k)
     (hf : ∀ (j : Fin k) (i i' : Fin X.len), f.toFun i.succ = j.succ → f.toFun i'.succ = j.succ →
@@ -461,9 +497,10 @@ lemma Hom.ofBase_toAssoc_word (X : LM.{u}) {k : ℕ}
         (List.finRange X.len).filter (fun i ↦ f.toFun i.succ = j.succ ∧ X.color i = .m) :=
   (rfl)
 
-/-- The lift of an inert map `f : ⟨n⟩ ⟶ ⟨k⟩` of `Fin_*` with source `X`: its target is `⟨k⟩`
-colored along `f`, and its words are the one-letter fibres of `f`. It is `Hom.ofBase`, whose
-fibre condition holds since the fibres of `f` over the elements other than the basepoint are
+/-- The lift of an inert map $`f : \langle n\rangle \longrightarrow \langle k\rangle` of
+$`\mathrm{Fin}_*` with source {lean}`X`: its target is $`\langle k\rangle` colored along {lean}`f`,
+and its words are the one-letter fibres of {lean}`f`. It is {name}`Hom.ofBase`, whose fibre
+condition holds since the fibres of {lean}`f` over the elements other than the basepoint are
 singletons. -/
 def Hom.ofInert (X : LM.{u}) {k : ℕ} (f : FinPointed.mk.{u} X.len ⟶ FinPointed.mk k)
     (hf : f.IsInert) : X ⟶ ⟨k, X.pushforwardColor f⟩ :=
@@ -480,8 +517,8 @@ lemma Hom.mk_pushforwardColor_eq (φ : X ⟶ Y) :
     (⟨Y.len, X.pushforwardColor φ.toAssoc.base⟩ : LM.{u}) = Y :=
   congrArg (LM.mk Y.len) (funext fun j ↦ (φ.color_eq_pushforwardColor j).symm)
 
-/-- Every morphism over an inert map is the lift `Hom.ofInert` of that map, followed by the
-identification `Hom.mk_pushforwardColor_eq` of its target with the source colored along that
+/-- Every morphism over an inert map is the lift {name}`Hom.ofInert` of that map, followed by the
+identification {name}`Hom.mk_pushforwardColor_eq` of its target with the source colored along that
 map. -/
 lemma Hom.ofInert_comp_eqToHom (φ : X ⟶ Y) (hφ : φ.toAssoc.base.IsInert) :
     Hom.ofInert X φ.toAssoc.base hφ ≫ eqToHom φ.mk_pushforwardColor_eq = φ := by
@@ -499,9 +536,11 @@ lemma isStronglyCocartesian_ofInert (X : LM.{u}) {k : ℕ}
     toFinPointed.IsStronglyCocartesian f (Hom.ofInert X f hf) := by
   simpa using isStronglyCocartesian_of_isInert (Hom.ofInert X f hf) (by simpa using hf)
 
-/-- A map `f : ⟨n⟩ ⟶ ⟨k⟩` of `Fin_*` lifts to `LM^⊗` with source `X`, necessarily with target
-`⟨k⟩` colored along `f` (`Hom.mk_pushforwardColor_eq`), exactly when each of its fibres over the
-elements other than the basepoint contains at most one input colored `m`. -/
+/-- A map $`f : \langle n\rangle \longrightarrow \langle k\rangle` of $`\mathrm{Fin}_*` lifts to
+$`\mathrm{LM}^{\otimes}` with source {lean}`X`, necessarily with target $`\langle k\rangle` colored
+along {lean}`f` ({name}`Hom.mk_pushforwardColor_eq`), exactly when each of its fibres over the
+elements other than the basepoint contains at most one input colored
+{name (full := TauCeti.LM.Color.m)}`m`. -/
 theorem exists_hom_toAssoc_base_eq_iff (X : LM.{u}) {k : ℕ}
     (f : FinPointed.mk.{u} X.len ⟶ FinPointed.mk k) :
     (∃ φ : X ⟶ ⟨k, X.pushforwardColor f⟩, φ.toAssoc.base = f) ↔
@@ -530,7 +569,8 @@ end LM
 
 namespace Assoc
 
-/-- The inclusion `Assoc^⊗ ⥤ LM^⊗` of the associative operad, coloring every element by `a`. -/
+/-- The inclusion $`\mathrm{Assoc}^{\otimes} \to \mathrm{LM}^{\otimes}` of the associative operad,
+coloring every element by {name (full := TauCeti.LM.Color.a)}`a`. -/
 @[expose]
 def toLM : Assoc.{u} ⥤ LM.{u} where
   obj X := ⟨X.len, fun _ ↦ .a⟩
@@ -545,8 +585,9 @@ lemma toLM_obj_color (X : Assoc.{u}) (i : Fin X.len) : (toLM.obj X).color i = .a
 @[simp]
 lemma toLM_map_toAssoc {X Y : Assoc.{u}} (f : X ⟶ Y) : (toLM.map f).toAssoc = f := (rfl)
 
-/-- The inclusion `Assoc^⊗ ⥤ LM^⊗` is fully faithful: between objects colored by `a` only, every
-morphism of `Assoc^⊗` has admissible profiles. -/
+/-- The inclusion $`\mathrm{Assoc}^{\otimes} \to \mathrm{LM}^{\otimes}` is fully faithful: between
+objects colored by {name (full := TauCeti.LM.Color.a)}`a` only, every morphism of
+$`\mathrm{Assoc}^{\otimes}` has admissible profiles. -/
 def fullyFaithfulToLM : toLM.{u}.FullyFaithful where
   preimage f := f.toAssoc
 
@@ -554,11 +595,13 @@ instance : toLM.{u}.Full := fullyFaithfulToLM.full
 
 instance : toLM.{u}.Faithful := fullyFaithfulToLM.faithful
 
-/-- Forgetting the colors of the inclusion `Assoc^⊗ ⥤ LM^⊗` gives back `Assoc^⊗`. -/
+/-- Forgetting the colors of the inclusion $`\mathrm{Assoc}^{\otimes} \to \mathrm{LM}^{\otimes}`
+gives back $`\mathrm{Assoc}^{\otimes}`. -/
 @[simp]
 lemma toLM_comp_toAssoc : toLM.{u} ⋙ LM.toAssoc = 𝟭 _ := rfl
 
-/-- The inclusion `Assoc^⊗ ⥤ LM^⊗` lies over `Fin_*`. -/
+/-- The inclusion $`\mathrm{Assoc}^{\otimes} \to \mathrm{LM}^{\otimes}` lies over $`\mathrm{Fin}_*`.
+-/
 @[simp]
 lemma toLM_comp_toFinPointed : toLM.{u} ⋙ LM.toFinPointed = toFinPointed := rfl
 

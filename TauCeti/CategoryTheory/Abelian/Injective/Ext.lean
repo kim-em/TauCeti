@@ -32,15 +32,15 @@ complex $`\operatorname{Hom}(X, I)` in every degree.
 
 {forward (full := CategoryTheory.InjectiveResolution.homologyLinearCoyonedaEquiv)}`homologyLinearCoyonedaEquiv`
 packages this identification as a linear equivalence on native homology. It sends the homology class
-of a cocycle to Mathlib's `extMk` class. The equivalence commutes with morphisms of resolutions and
-with precomposition in the first argument. It gives
-{forward}`CategoryTheory.rightDerivedLinearCoyonedaIsoExt`, the identification of derived covariant
-Hom with derived-category Ext, natural in both arguments.
+of a cocycle to Mathlib's {name (full := CategoryTheory.InjectiveResolution.extMk)}`extMk` class.
+The equivalence commutes with morphisms of resolutions and with precomposition in the first
+argument. It gives {forward}`CategoryTheory.rightDerivedLinearCoyonedaIsoExt`, the identification of
+derived covariant Hom with derived-category Ext, natural in both arguments.
 
 Dually, for an injective object $`E` the contravariant linear Hom functor
 $`\operatorname{Hom}(-, E)` preserves homology
 ({forward}`TauCeti.preservesHomology_linearYoneda_obj`), and so does its universe-lifted variant
-over `ModuleCat R` ({forward}`TauCeti.preservesHomology_linearYoneda_comp_ulift`).
+over {name}`ModuleCat` $`R` ({forward}`TauCeti.preservesHomology_linearYoneda_comp_ulift`).
 -/
 
 public section
@@ -283,7 +283,7 @@ instance preservesHomology_linearYoneda_obj {C : Type u} [Category.{v} C] [Abeli
   exact (hS.map (preadditiveYonedaObj E)).map (forget₂ (ModuleCat.{v} (End E)) AddCommGrpCat.{v})
 
 /-- For an injective {lean}`R`-module {lean}`E`, the universe-lifted linear Hom functor
-`Hom_R(-, E) ⋙ ulift` preserves homology. -/
+$`\operatorname{Hom}_R(-, E) \ggg \operatorname{ulift}` preserves homology. -/
 instance preservesHomology_linearYoneda_comp_ulift {R : Type*} [CommRing R]
     (E : ModuleCat.{w} R) [Injective E] :
     ((linearYoneda R (ModuleCat.{w} R)).obj E ⋙

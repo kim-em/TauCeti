@@ -7,31 +7,35 @@ module
 
 public import Mathlib.CategoryTheory.Category.Pointed
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smash product of pointed types
 
-The smash product `X ∧ Y` of pointed types is the quotient of `X × Y` collapsing the wedge
-`X × {y₀} ∪ {x₀} × Y` to the basepoint. Pointed maps out of it are exactly functions of two
-variables sending the wedge to the basepoint. With unit `S⁰ = PUnit₊` (`Option PUnit` pointed
-at `none`), the smash product makes `Pointed` a symmetric monoidal category, whose braiding
-swaps the two factors.
+The smash product $`X \land Y` of pointed types is the quotient of $`X \times Y` collapsing the
+wedge $`X \times \{y_0\} \cup \{x_0\} \times Y` to the basepoint. Pointed maps out of it are exactly
+functions of two variables sending the wedge to the basepoint. With unit $`S^0 = \mathrm{PUnit}_+`
+({lean}`Option PUnit` pointed at {name}`none`), the smash product makes {name}`Pointed` a symmetric
+monoidal category, whose braiding swaps the two factors.
 
 This is the levelwise input for the smash product of pointed simplicial sets, viewed as
-simplicial objects in `Pointed`.
+simplicial objects in {name}`Pointed`.
 
 ## Main definitions
 
-* `Pointed.smash X Y`: the smash product, pointed at the collapsed wedge.
-* `Pointed.smash.mk x y`: the class of a pair.
-* `Pointed.smash.lift`: the pointed map induced by a function of two variables sending the
-  wedge to the basepoint; `Pointed.smash.hom_ext` gives uniqueness.
-* `Pointed.smash.map`: the smash product of two pointed maps.
-* The instances `MonoidalCategory Pointed` and `SymmetricCategory Pointed`.
+* {forward_lean}`Pointed.smash X Y`: the smash product, pointed at the collapsed wedge.
+* {forward_lean}`Pointed.smash.mk x y`: the class of a pair.
+* {forward}`Pointed.smash.lift`: the pointed map induced by a function of two variables sending the
+  wedge to the basepoint; {forward}`Pointed.smash.hom_ext` gives uniqueness.
+* {forward}`Pointed.smash.map`: the smash product of two pointed maps.
+* The instances {lean}`CategoryTheory.MonoidalCategory Pointed` and
+  {lean}`CategoryTheory.SymmetricCategory Pointed`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Chapter 0 (the smash product of pointed spaces).
+* A. Hatcher, _Algebraic Topology_, Chapter 0 (the smash product of pointed spaces).
 -/
 
 public section
@@ -44,8 +48,8 @@ namespace Pointed
 
 variable {X Y Z W X' Y' : Pointed.{u}}
 
-/-- The equivalence relation on `X × Y` identifying all points of the wedge
-`X × {y₀} ∪ {x₀} × Y` and nothing else. -/
+/-- The equivalence relation on $`X \times Y` identifying all points of the wedge
+$`X \times \{y_0\} \cup \{x_0\} \times Y` and nothing else. -/
 private def smashSetoid (X Y : Pointed.{u}) : Setoid (X × Y) where
   r p q := p = q ∨ ((p.1 = X.point ∨ p.2 = Y.point) ∧ (q.1 = X.point ∨ q.2 = Y.point))
   iseqv :=
@@ -59,14 +63,14 @@ private def smashSetoid (X Y : Pointed.{u}) : Setoid (X × Y) where
         rcases hqr with rfl | ⟨-, hr⟩
         exacts [.inr ⟨hp, hq⟩, .inr ⟨hp, hr⟩] }
 
-/-- The smash product `X ∧ Y` of pointed types: the quotient of `X × Y` collapsing the wedge
-`X × {y₀} ∪ {x₀} × Y` to a single point, which is the basepoint. -/
+/-- The smash product $`X \land Y` of pointed types: the quotient of $`X \times Y` collapsing the
+wedge $`X \times \{y_0\} \cup \{x_0\} \times Y` to a single point, which is the basepoint. -/
 def smash (X Y : Pointed.{u}) : Pointed.{u} :=
   of (Quotient.mk (smashSetoid X Y) (X.point, Y.point))
 
 namespace smash
 
-/-- The class of the pair `(x, y)` in the smash product. -/
+/-- The class of the pair $`(x, y)` in the smash product. -/
 def mk (x : X) (y : Y) : smash X Y :=
   Quotient.mk (smashSetoid X Y) (x, y)
 
@@ -134,7 +138,7 @@ def map (f : X ⟶ X') (g : Y ⟶ Y') : smash X Y ⟶ smash X' Y' :=
 lemma map_mk (f : X ⟶ X') (g : Y ⟶ Y') (x : X) (y : Y) :
     (map f g).toFun (mk x y) = mk (f.toFun x) (g.toFun y) := (rfl)
 
-/-- The associativity isomorphism `(X ∧ Y) ∧ Z ≅ X ∧ (Y ∧ Z)`. -/
+/-- The associativity isomorphism $`(X \land Y) \land Z \cong X \land (Y \land Z)`. -/
 def associator (X Y Z : Pointed.{u}) : smash (smash X Y) Z ≅ smash X (smash Y Z) where
   hom := lift (fun a z ↦ (lift (fun x y ↦ mk x (mk y z)) (by simp) (by simp)).toFun a)
     (fun _ ↦ Hom.map_point _) (fun a ↦ by induction a using smash.ind; simp)
@@ -149,7 +153,7 @@ def associator (X Y Z : Pointed.{u}) : smash (smash X Y) Z ≅ smash X (smash Y 
     induction b using smash.ind
     simp
 
-/-- The left unit isomorphism `S⁰ ∧ X ≅ X`, where `S⁰ = PUnit₊`. -/
+/-- The left unit isomorphism $`S^0 \land X \cong X`, where $`S^0 = \mathrm{PUnit}_+`. -/
 def leftUnitor (X : Pointed.{u}) : smash (of (none : Option PUnit.{u + 1})) X ≅ X where
   hom := lift (fun o x ↦ o.elim X.point fun _ ↦ x) (fun _ ↦ Option.elim_none _ _)
     (by rintro (_ | _) <;> rfl)
@@ -157,7 +161,7 @@ def leftUnitor (X : Pointed.{u}) : smash (of (none : Option PUnit.{u + 1})) X �
   hom_inv_id := by
     ext (_ | _) x <;> simp [eq_comm (b := mk _ _)]
 
-/-- The right unit isomorphism `X ∧ S⁰ ≅ X`, where `S⁰ = PUnit₊`. -/
+/-- The right unit isomorphism $`X \land S^0 \cong X`, where $`S^0 = \mathrm{PUnit}_+`. -/
 def rightUnitor (X : Pointed.{u}) : smash X (of (none : Option PUnit.{u + 1})) ≅ X where
   hom := lift (fun x o ↦ o.elim X.point fun _ ↦ x) (by rintro (_ | _) <;> rfl)
     (fun _ ↦ Option.elim_none _ _)
@@ -165,7 +169,7 @@ def rightUnitor (X : Pointed.{u}) : smash X (of (none : Option PUnit.{u + 1})) �
   hom_inv_id := by
     ext x (_ | _) <;> simp [eq_comm (b := mk _ _)]
 
-/-- The isomorphism `X ∧ Y ≅ Y ∧ X` swapping the two factors. -/
+/-- The isomorphism $`X \land Y \cong Y \land X` swapping the two factors. -/
 def braiding (X Y : Pointed.{u}) : smash X Y ≅ smash Y X where
   hom := lift (fun x y ↦ mk y x) (fun _ ↦ mk_point_right _) (fun _ ↦ mk_point_left _)
   inv := lift (fun y x ↦ mk x y) (fun _ ↦ mk_point_right _) (fun _ ↦ mk_point_left _)
@@ -174,7 +178,7 @@ end smash
 
 open smash
 
-/-- The smash product, with unit the free pointed type `S⁰ = PUnit₊` on one point. -/
+/-- The smash product, with unit the free pointed type $`S^0 = \mathrm{PUnit}_+` on one point. -/
 instance monoidalCategoryStruct : MonoidalCategoryStruct Pointed.{u} where
   tensorObj := smash
   whiskerLeft X _ _ g := map (𝟙 X) g
@@ -198,7 +202,7 @@ lemma tensor_ext {f g : X ⊗ Y ⟶ Z}
     (h : ∀ x y, f.toFun (smash.mk x y) = g.toFun (smash.mk x y)) : f = g :=
   smash.hom_ext h
 
-/-- Pointed maps out of `(X ⊗ Y) ⊗ Z` are determined by their values on triples. -/
+/-- Pointed maps out of $`(X \otimes Y) \otimes Z` are determined by their values on triples. -/
 lemma tensor_ext₃' {f g : (X ⊗ Y) ⊗ Z ⟶ W}
     (h : ∀ x y z, f.toFun (smash.mk (smash.mk x y) z) = g.toFun (smash.mk (smash.mk x y) z)) :
     f = g :=
@@ -206,7 +210,7 @@ lemma tensor_ext₃' {f g : (X ⊗ Y) ⊗ Z ⟶ W}
     (motive := fun a ↦ f.toFun (smash.mk a z) = g.toFun (smash.mk a z))
     (fun x y ↦ h x y z) a
 
-/-- Pointed maps out of `X ⊗ (Y ⊗ Z)` are determined by their values on triples. -/
+/-- Pointed maps out of $`X \otimes (Y \otimes Z)` are determined by their values on triples. -/
 lemma tensor_ext₃ {f g : X ⊗ (Y ⊗ Z) ⟶ W}
     (h : ∀ x y z, f.toFun (smash.mk x (smash.mk y z)) = g.toFun (smash.mk x (smash.mk y z))) :
     f = g :=
@@ -250,7 +254,7 @@ lemma rightUnitor_hom_mk (x : X) (o : Option PUnit.{u + 1}) :
 lemma rightUnitor_inv_apply (x : X) :
     (ρ_ X).inv.toFun x = smash.mk (Y := 𝟙_ Pointed) x (some PUnit.unit) := (rfl)
 
-/-- The smash product makes `Pointed` a monoidal category. -/
+/-- The smash product makes {name}`Pointed` a monoidal category. -/
 instance monoidalCategory : MonoidalCategory Pointed.{u} where
   tensorHom_def _ _ := by ext; simp
   id_tensorHom_id _ _ := by ext; simp

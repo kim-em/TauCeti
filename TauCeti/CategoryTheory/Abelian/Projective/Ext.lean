@@ -17,29 +17,35 @@ public import TauCeti.CategoryTheory.Abelian.Injective.Ext
 
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import Mathlib.CategoryTheory.Abelian.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Computing Ext from projective resolutions
 
-Mathlib's `CategoryTheory.ProjectiveResolution.extMk` sends a cocycle `f : Pₙ ⟶ Y` of a projective
-resolution `P` of `X` to its class in `Extⁿ(X, Y)`, and
-`CategoryTheory.ProjectiveResolution.extMk_eq_zero_iff` characterizes coboundaries in every
-positive degree `n = p + 1`. In degree zero there are no coboundaries, so the class of a
-degree-zero cocycle vanishes only when the cocycle itself does
-(`CategoryTheory.ProjectiveResolution.extMk_eq_zero_iff_eq_zero`).
+Mathlib's {name}`CategoryTheory.ProjectiveResolution.extMk` sends a cocycle
+$`f : P_n \longrightarrow Y` of a projective resolution $`P` of $`X` to its class in
+$`\operatorname{Ext}^n(X, Y)`, and {name}`CategoryTheory.ProjectiveResolution.extMk_eq_zero_iff`
+characterizes coboundaries in every positive degree $`n = p + 1`. In degree zero there are no
+coboundaries, so the class of a degree-zero cocycle vanishes only when the cocycle itself does
+({forward}`CategoryTheory.ProjectiveResolution.extMk_eq_zero_iff_eq_zero`).
 
-Together these identify `Extⁿ(X, Y)` linearly with the cohomology of the complex `Hom(P, Y)` in
-every degree (`CategoryTheory.ProjectiveResolution.homologyLinearYonedaEquiv`), naturally in
-morphisms of resolutions and in `Y`. This is the projective counterpart of
-`TauCeti/CategoryTheory/Abelian/Injective/Ext.lean`.
+Together these identify $`\operatorname{Ext}^n(X, Y)` linearly with the cohomology of the complex
+$`\operatorname{Hom}(P, Y)` in every degree
+({forward}`CategoryTheory.ProjectiveResolution.homologyLinearYonedaEquiv`), naturally in morphisms
+of resolutions and in $`Y`. This is the projective counterpart of
+{module}`TauCeti.CategoryTheory.Abelian.Injective.Ext`.
 
-Since `Hom_R(-, E) ⋙ ulift` preserves homology for an injective `R`-module `E`
-(`TauCeti.preservesHomology_linearYoneda_comp_ulift`, in
-`TauCeti/CategoryTheory/Abelian/Injective/Ext.lean`), whenever a functor `M : A ⥤ ModuleCat R`
-satisfies `M.op ⋙ Hom_R(-, E) ⋙ ulift ≅ Hom_A(-, Y)`, applying `Hom_R(-, E)` to the homology
-`Hₙ(M(P))` yields `Extⁿ(G, Y)` (`CategoryTheory.ProjectiveResolution.homologyDualEquiv`), naturally
-in both variables, assembling into a bifunctorial natural isomorphism
-(`CategoryTheory.ProjectiveResolution.homologyDualNatIso`).
+Since $`\operatorname{Hom}_R(-, E) \ggg \operatorname{ulift}` preserves homology for an injective
+$`R`-module $`E` ({name}`TauCeti.preservesHomology_linearYoneda_comp_ulift`, in
+{module}`TauCeti.CategoryTheory.Abelian.Injective.Ext`), whenever a functor
+$`M : A \to \operatorname{ModuleCat}(R)` satisfies
+$`M^{\mathrm{op}} \ggg \operatorname{Hom}_R(-, E) \ggg \operatorname{ulift} \cong \operatorname{Hom}_A(-, Y)`,
+applying $`\operatorname{Hom}_R(-, E)` to the homology $`H_n(M(P))` yields
+$`\operatorname{Ext}^n(G, Y)` ({forward}`CategoryTheory.ProjectiveResolution.homologyDualEquiv`),
+naturally in both variables, assembling into a bifunctorial natural isomorphism
+({forward}`CategoryTheory.ProjectiveResolution.homologyDualNatIso`).
 -/
 
 public section
@@ -57,9 +63,9 @@ section HomologyLinearYoneda
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C] {X Y : C}
   (R : ProjectiveResolution X)
 
-/-- The class of a degree-zero cocycle `f : P₀ ⟶ Y` of a projective resolution in `Ext⁰` vanishes
-only if `f` is zero. This is the degree-zero counterpart of
-`CategoryTheory.ProjectiveResolution.extMk_eq_zero_iff`. -/
+/-- The class of a degree-zero cocycle $`f : P_0 \longrightarrow Y` of a projective resolution in
+$`\operatorname{Ext}^0` vanishes only if {lean}`f` is zero. This is the degree-zero counterpart of
+{name}`CategoryTheory.ProjectiveResolution.extMk_eq_zero_iff`. -/
 lemma extMk_eq_zero_iff_eq_zero (f : R.complex.X 0 ⟶ Y) (m : ℕ) (hm : 0 + 1 = m)
     (hf : R.complex.d m 0 ≫ f = 0) :
     R.extMk f m hm hf = 0 ↔ f = 0 := by
@@ -115,15 +121,15 @@ private lemma linearYonedaCycleExt_eq_zero_iff (n : ℕ)
     rw [hprev, LinearMap.mem_range]
     exact R.extMk_eq_zero_iff z.val (n + 1 + 1) rfl z.property n rfl
 
-/-- The cohomology of `Hom(P, Y)` for a projective resolution `P` of `X` is `Extⁿ(X, Y)`,
-linearly over any ring making the category linear. -/
+/-- The cohomology of $`\operatorname{Hom}(P, Y)` for a projective resolution $`P` of {lean}`X` is
+$`\operatorname{Ext}^n(X, Y)`, linearly over any ring making the category linear. -/
 noncomputable def homologyLinearYonedaEquiv (n : ℕ) :
     (R.linearYonedaComplex k Y).homology n ≃ₗ[k] Ext.{w} X Y n :=
   (R.linearYonedaComplex k Y).homologyLinearEquivOfSurjective (CochainComplex.next ℕ n) rfl
     (R.linearYonedaCycleExt n) (R.linearYonedaCycleExt_surjective n)
     (R.linearYonedaCycleExt_eq_zero_iff n)
 
-/-- The equivalence is characterized by sending a cocycle's homology class to `extMk`. -/
+/-- The equivalence is characterized by sending a cocycle's homology class to {name}`extMk`. -/
 @[simp↓]
 lemma homologyLinearYonedaEquiv_moduleCatKerHomologyClass (n : ℕ)
     (z : LinearMap.ker ((R.linearYonedaComplex k Y).d n (n + 1)).hom) :
@@ -182,9 +188,10 @@ section HomologyDual
 
 open HomologicalComplex
 
-/-- For an injective `R`-module `E`, if a functor `M : A ⥤ ModuleCat R` satisfies
-`M.op ⋙ Hom_R(-, E) ⋙ ulift ≅ Hom_A(-, Y)`, then applying `Hom_R(-, E)` to any `T_obj`
-identified with `Hₙ(M(P))` for a projective resolution `P` of `G` yields `Extⁿ(G, Y)`. -/
+/-- For an injective {lean}`R`-module {lean}`E`, if a functor {lean}`M : A ⥤ ModuleCat R` satisfies
+$`M^{\mathrm{op}} \ggg \operatorname{Hom}_R(-, E) \ggg \operatorname{ulift} \cong \operatorname{Hom}_A(-, Y)`,
+then applying $`\operatorname{Hom}_R(-, E)` to any {lean}`T_obj` identified with $`H_n(M(P))` for a
+projective resolution {lean}`P` of {lean}`G` yields $`\operatorname{Ext}^n(G, Y)`. -/
 noncomputable def homologyDualEquiv {R : Type*} [CommRing R] (E : ModuleCat.{w} R) [Injective E]
     {A : Type*} [Category.{max u w} A] [Abelian A] [Linear R A] [HasExt.{w} A]
     {G Y : A} (P : ProjectiveResolution G) (M : A ⥤ ModuleCat.{w} R) [M.Additive]
@@ -200,8 +207,9 @@ noncomputable def homologyDualEquiv {R : Type*} [CommRing R] (E : ModuleCat.{w} 
   let i4 := P.homologyLinearYonedaEquiv (k := R) (Y := Y) n
   i1.symm ≪≫ₗ (i2 ≪≫ i3).toLinearEquiv ≪≫ₗ i4
 
-/-- Evaluation of `homologyDualEquiv`: apply `Hom_R(-, E)` to `isoTor.inv`, transport across
-`opHomologyCompIso`, and pass to `Ext` via `homologyLinearYonedaEquiv`. -/
+/-- Evaluation of {name}`homologyDualEquiv`: apply $`\operatorname{Hom}_R(-, E)` to
+{lean}`isoTor.inv`, transport across {name}`opHomologyCompIso`, and pass to {name}`Ext` via
+{name}`homologyLinearYonedaEquiv`. -/
 lemma homologyDualEquiv_apply {R : Type*} [CommRing R] (E : ModuleCat.{w} R) [Injective E]
     {A : Type*} [Category.{max u w} A] [Abelian A] [Linear R A] [HasExt.{w} A]
     {G Y : A} (P : ProjectiveResolution G) (M : A ⥤ ModuleCat.{w} R) [M.Additive]
@@ -258,8 +266,8 @@ private lemma homologyDualEquiv_precomp {R : Type*} [CommRing R] (E : ModuleCat.
   rw [homologyDualEquiv_apply, hpre]
   exact congrArg (P₁.homologyLinearYonedaEquiv (k := R) (Y := Y₁) n) happ
 
-/-- Naturality of `homologyDualEquiv` in a compatible natural transformation `M₁ ⟶ M₂` and
-morphism `Y₂ ⟶ Y₁`. -/
+/-- Naturality of {name}`homologyDualEquiv` in a compatible natural transformation
+$`M_1 \longrightarrow M_2` and morphism $`Y_2 \longrightarrow Y_1`. -/
 lemma homologyDualEquiv_naturality_functor {R : Type*} [CommRing R] (E : ModuleCat.{w} R)
     [Injective E] {A : Type*} [Category.{max u w} A] [Abelian A] [Linear R A] [HasExt.{w} A]
     {G Y₁ Y₂ : A} (P : ProjectiveResolution G)
@@ -284,7 +292,8 @@ lemma homologyDualEquiv_naturality_functor {R : Type*} [CommRing R] (E : ModuleC
     (opHomologyCompIso_naturality_functor e₁ e₂ τ ((linearYoneda R A).map d) he P.complex n) h,
     P.homologyLinearYonedaEquiv_naturality_right d n _, ← homologyDualEquiv_apply]
 
-/-- Naturality of `homologyDualEquiv` in a morphism `G' ⟶ G` lifted to projective resolutions. -/
+/-- Naturality of {name}`homologyDualEquiv` in a morphism $`G' \longrightarrow G` lifted to
+projective resolutions. -/
 lemma homologyDualEquiv_naturality_resolution {R : Type*} [CommRing R] (E : ModuleCat.{w} R)
     [Injective E] {A : Type*} [Category.{max u w} A] [Abelian A] [Linear R A] [HasExt.{w} A]
     {G G' Y : A} (g : G' ⟶ G) (P' : ProjectiveResolution G') (P : ProjectiveResolution G)
@@ -305,10 +314,12 @@ lemma homologyDualEquiv_naturality_resolution {R : Type*} [CommRing R] (E : Modu
     (opHomologyCompIso_naturality_complex e φ n) h,
     P.homologyLinearYonedaEquiv_naturality P' φHom n _, ← homologyDualEquiv_apply]
 
-/-- Bifunctorial duality from projective resolutions: given a bifunctor `T : A ⥤ B ⥤ ModuleCat R`
-computed on projective resolutions of `A` as the degree-`n` homology of `M : B ⥤ A ⥤ ModuleCat R`,
-together with a natural identification `Hom_R(M(F)(-), E) ≅ Hom_A(-, D(F))` for an injective
-`R`-module `E`, applying `Hom_R(-, E)` to `T` is naturally isomorphic to `Extⁿ(-, D(-))`. -/
+/-- Bifunctorial duality from projective resolutions: given a bifunctor
+{lean}`T : A ⥤ B ⥤ ModuleCat R` computed on projective resolutions of {lean}`A` as the
+degree-{lean}`n` homology of {lean}`M : B ⥤ A ⥤ ModuleCat R`, together with a natural identification
+$`\operatorname{Hom}_R(M(F)(-), E) \cong \operatorname{Hom}_A(-, D(F))` for an injective
+{lean}`R`-module {lean}`E`, applying $`\operatorname{Hom}_R(-, E)` to {lean}`T` is naturally
+isomorphic to $`\operatorname{Ext}^n(-, D(-))`. -/
 noncomputable def homologyDualNatIso {R : Type*} [CommRing R] (E : ModuleCat.{w} R) [Injective E]
     {A B : Type*} [Category.{max u w} A] [Abelian A] [HasProjectiveResolutions A] [Linear R A]
     [HasExt.{w} A] [Category* B]
@@ -356,8 +367,8 @@ noncomputable def homologyDualNatIso {R : Type*} [CommRing R] (E : ModuleCat.{w}
         (lift g.unop P₂ P₁) (lift_commutes_zero g.unop P₂ P₁)
         (isoTor_nat_right g.unop P₂ P₁ _ (lift_commutes_zero g.unop P₂ P₁) F.unop) h
 
-/-- On each pair `(G, F)`, `homologyDualNatIso` evaluates `homologyDualEquiv` on the chosen
-projective resolution of `G`. -/
+/-- On each pair $`(G, F)`, {name}`homologyDualNatIso` evaluates {name}`homologyDualEquiv` on the
+chosen projective resolution of {lean}`G`. -/
 lemma homologyDualNatIso_hom_app_app_apply {R : Type*} [CommRing R] (E : ModuleCat.{w} R)
     [Injective E] {A B : Type*} [Category.{max u w} A] [Abelian A] [HasProjectiveResolutions A]
     [Linear R A] [HasExt.{w} A] [Category* B]

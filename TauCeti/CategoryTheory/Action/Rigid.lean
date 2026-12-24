@@ -8,31 +8,39 @@ module
 public import Mathlib.CategoryTheory.Action.Monoidal
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Drinfeld
 public import TauCeti.CategoryTheory.Monoidal.Rigid.OfEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duals of actions on underlying objects
 
-For a right rigid monoidal category `V` and a group `H`, Mathlib makes `Action V H` right rigid by
-pulling the right duals of the functor category `SingleObj H ⥤ V` back along the equivalence
-`Action.functorCategoryEquivalence`. The underlying object of the dual action is the dual of the
-underlying object (`Action.rightDual_v`). This file records that the same holds for the structure
-maps: the evaluation and coevaluation of the pairing `(X, Xᘁ)` in `Action V H` have, as underlying
-morphisms of `V`, the evaluation and coevaluation of `(X.V, X.Vᘁ)`. The same holds for the left
-duals of a left rigid `V` (`Action.leftDual_v`).
+For a right rigid monoidal category $`V` and a group $`H`, Mathlib makes
+$`\operatorname{Action}(V, H)` right rigid by pulling the right duals of the functor category
+$`\operatorname{SingleObj}(H) \rightarrow V` back along the equivalence
+{name}`Action.functorCategoryEquivalence`. The underlying object of the dual action is the dual of
+the underlying object ({name}`Action.rightDual_v`). This file records that the same holds for the
+structure maps: the evaluation and coevaluation of the pairing $`(X, X^\vee)` in
+$`\operatorname{Action}(V, H)` have, as underlying morphisms of $`V`, the evaluation and
+coevaluation of $`(X.V, X.V^\vee)`. The same holds for the left duals of a left rigid $`V`
+({name}`Action.leftDual_v`).
 
 These are the identities needed to compute categorical constructions built from duals in
-`Action V H` on underlying objects. The first such construction is the Drinfeld isomorphism
-`X ≅ Xᘁᘁ` of a braided category: when `V` is braided, so is `Action V H`, and the Drinfeld
-isomorphism of an action is that of its underlying object.
+$`\operatorname{Action}(V, H)` on underlying objects. The first such construction is the Drinfeld
+isomorphism $`X \cong X^{\vee\vee}` of a braided category: when $`V` is braided, so is
+$`\operatorname{Action}(V, H)`, and the Drinfeld isomorphism of an action is that of its underlying
+object.
 
 ## Main results
 
-* `Action.evaluation_hom`: the underlying morphism of `ε_ X Xᘁ` is `ε_ X.V X.Vᘁ`;
-* `Action.coevaluation_hom`: the underlying morphism of `η_ X Xᘁ` is `η_ X.V X.Vᘁ`;
-* `Action.leftEvaluation_hom`, `Action.leftCoevaluation_hom`: the same for the pairing
-  `(ᘁX, X)`;
-* `Action.drinfeldIso_hom_hom`, `Action.drinfeldIso_inv_hom`: the Drinfeld isomorphism of an
-  action is that of its underlying object.
+* {forward}`Action.evaluation_hom`: the underlying morphism of $`\varepsilon_{X, X^\vee}` is
+  $`\varepsilon_{X.V, X.V^\vee}`;
+* {forward}`Action.coevaluation_hom`: the underlying morphism of $`\eta_{X, X^\vee}` is
+  $`\eta_{X.V, X.V^\vee}`;
+* {forward}`Action.leftEvaluation_hom`, {forward}`Action.leftCoevaluation_hom`: the same for the
+  pairing $`({}^\vee X, X)`;
+* {forward}`Action.drinfeldIso_hom_hom`, {forward}`Action.drinfeldIso_inv_hom`: the Drinfeld
+  isomorphism of an action is that of its underlying object.
 -/
 
 public section
@@ -73,8 +81,8 @@ theorem coevaluation_hom (X : Action V H) : (η_ X Xᘁ).hom = η_ X.V X.Vᘁ :=
 
 variable [BraidedCategory V]
 
-/-- The Drinfeld isomorphism `X ≅ Xᘁᘁ` of an action is, on underlying objects, the Drinfeld
-isomorphism of the underlying object. -/
+/-- The Drinfeld isomorphism $`X \cong X^{\vee\vee}` of an action is, on underlying objects, the
+Drinfeld isomorphism of the underlying object. -/
 @[simp]
 theorem drinfeldIso_hom_hom (X : Action V H) :
     (drinfeldIso X).hom.hom = (drinfeldIso X.V).hom := by

@@ -6,12 +6,15 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Adjunction.Mates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mates and conjugates
 
-`CategoryTheory.mateEquiv_adjunction_id` is the case of the mate bijection
-`CategoryTheory.mateEquiv` in which both adjunctions are identity adjunctions: a two-square
+{forward}`CategoryTheory.mateEquiv_adjunction_id` is the case of the mate bijection
+{name}`CategoryTheory.mateEquiv` in which both adjunctions are identity adjunctions: a two-square
 between the identity functors of the source and target category is its own mate.  Use it to
 normalize a mate that has been routed through the identity functors, so a computation about
 such a square can be read back on the square itself.
@@ -20,51 +23,53 @@ The internal-Hom comparison of a monoidal functor is one such computation: at th
 the left unitor identifies the unit with left tensoring by the unit, and the mate that remains
 is taken between the two tensor--Hom adjunctions.
 
-`CategoryTheory.Adjunction.homEquiv_conjugateEquiv` transposes a morphism across two adjunctions
-whose left adjoints are compared by a natural transformation `α`: transposing along the first
-adjunction and then applying the conjugate of `α` is transposing `α` followed by the morphism along
-the second.
-It computes transposes along an adjunction whose left adjoint is only known up to a comparison
-with another left adjoint, such as a composite of pullback functors.
+{forward}`CategoryTheory.Adjunction.homEquiv_conjugateEquiv` transposes a morphism across two
+adjunctions whose left adjoints are compared by a natural transformation $`\alpha`: transposing
+along the first adjunction and then applying the conjugate of $`\alpha` is transposing $`\alpha`
+followed by the morphism along the second. It computes transposes along an adjunction whose left
+adjoint is only known up to a comparison with another left adjoint, such as a composite of pullback
+functors.
 
-Let `P ⊣ Q` be adjunctions indexed by morphisms, with conjugate comparisons of the identity left
-and right adjoints with identity functors, and of composite left and right adjoints with the left
-and right adjoints of a composite. A family of endofunctors `W` with comparisons
-`W ⋙ P ⟶ P ⋙ W` then respects the comparisons of the left adjoints as soon as the mate
-comparisons `Q ⋙ W ⟶ W ⋙ Q` respect those of the right adjoints. This is how coherence of
-comparisons with pullback is deduced from coherence with pushforward, for example for exterior
-and symmetric powers of modules over schemes, where the pullback comparison is defined as the
-mate of the pushforward comparison.
+Let $`P \dashv Q` be adjunctions indexed by morphisms, with conjugate comparisons of the identity
+left and right adjoints with identity functors, and of composite left and right adjoints with the
+left and right adjoints of a composite. A family of endofunctors $`W` with comparisons
+$`W \ggg P \longrightarrow P \ggg W` then respects the comparisons of the left adjoints as soon as
+the mate comparisons $`Q \ggg W \longrightarrow W \ggg Q` respect those of the right adjoints. This
+is how coherence of comparisons with pullback is deduced from coherence with pushforward, for
+example for exterior and symmetric powers of modules over schemes, where the pullback comparison is
+defined as the mate of the pushforward comparison.
 
 Both coherence statements are instances of
-`CategoryTheory.Adjunction.whiskerLeft_eq_whiskerRight_iff_mateEquiv`: a square whiskered on its
-left side agrees with a square whiskered on its right side exactly when their mates, whiskered on
-the top and the bottom by the conjugate transformations, agree.
+{forward}`CategoryTheory.Adjunction.whiskerLeft_eq_whiskerRight_iff_mateEquiv`: a square whiskered
+on its left side agrees with a square whiskered on its right side exactly when their mates,
+whiskered on the top and the bottom by the conjugate transformations, agree.
 
-`CategoryTheory.Adjunction.isIso_mateEquiv_symm` gives invertibility of the inverse mate of an
-invertible two-square when `adj₁.unit` and `adj₂.counit` are isomorphisms.
-`CategoryTheory.Adjunction.isIso_mateEquiv_symm_of_isEquivalence` says that an invertible
-two-square `R₁ ⋙ G ⟶ H ⋙ R₂` of right adjoints has an invertible inverse mate when `G` and `H`
-are equivalences. Mating it once more along `G` and `H` makes it a conjugate, by
-`CategoryTheory.iterated_mateEquiv_conjugateEquiv_symm`. For instance, an isomorphism of direct
-image functors across equivalences of sites gives an isomorphism of the corresponding inverse
-image functors, whose unit compatibility is `CategoryTheory.unit_mateEquiv_symm`.
+{forward}`CategoryTheory.Adjunction.isIso_mateEquiv_symm` gives invertibility of the inverse mate of
+an invertible two-square when the unit of $`\mathrm{adj}_1` and the counit of $`\mathrm{adj}_2` are
+isomorphisms. {forward}`CategoryTheory.Adjunction.isIso_mateEquiv_symm_of_isEquivalence` says that
+an invertible two-square $`R_1 \ggg G \longrightarrow H \ggg R_2` of right adjoints has an
+invertible inverse mate when $`G` and $`H` are equivalences. Mating it once more along $`G` and $`H`
+makes it a conjugate, by {name}`CategoryTheory.iterated_mateEquiv_conjugateEquiv_symm`. For
+instance, an isomorphism of direct image functors across equivalences of sites gives an isomorphism
+of the corresponding inverse image functors, whose unit compatibility is
+{name}`CategoryTheory.unit_mateEquiv_symm`.
 
 ## Main declarations
 
-* `CategoryTheory.mateEquiv_adjunction_id`;
-* `CategoryTheory.Adjunction.homEquiv_conjugateEquiv`;
-* `CategoryTheory.Adjunction.whiskerLeft_eq_whiskerRight_iff_mateEquiv`;
-* `CategoryTheory.Adjunction.mateEquiv_eq_iff_unit_compat` and
-  `CategoryTheory.Adjunction.mateEquiv_eq_iff_counit_compat`: characterizing when the mate of a
-  natural isomorphism equals a given square via unit or counit compatibility;
-* `CategoryTheory.Adjunction.app_comp_map_app_eq_app_of_mateEquiv`: compatibility with a
+* {forward}`CategoryTheory.mateEquiv_adjunction_id`;
+* {forward}`CategoryTheory.Adjunction.homEquiv_conjugateEquiv`;
+* {forward}`CategoryTheory.Adjunction.whiskerLeft_eq_whiskerRight_iff_mateEquiv`;
+* {forward}`CategoryTheory.Adjunction.mateEquiv_eq_iff_unit_compat` and
+  {forward}`CategoryTheory.Adjunction.mateEquiv_eq_iff_counit_compat`: characterizing when the mate
+  of a natural isomorphism equals a given square via unit or counit compatibility;
+* {forward}`CategoryTheory.Adjunction.app_comp_map_app_eq_app_of_mateEquiv`: compatibility with a
   comparison of the left adjoint with the identity functor;
-* `CategoryTheory.Adjunction.app_comp_map_app_eq_app_comp_map_app_comp_app_of_mateEquiv`:
+* {forward}`CategoryTheory.Adjunction.app_comp_map_app_eq_app_comp_map_app_comp_app_of_mateEquiv`:
   compatibility with a comparison of a left adjoint with a composite of left adjoints;
-* `CategoryTheory.Adjunction.isIso_mateEquiv_symm`: the inverse mate of an invertible two-square
-  is invertible when `adj₁.unit` and `adj₂.counit` are isomorphisms;
-* `CategoryTheory.Adjunction.isIso_mateEquiv_symm_of_isEquivalence`: the inverse mate of an
+* {forward}`CategoryTheory.Adjunction.isIso_mateEquiv_symm`: the inverse mate of an invertible
+  two-square is invertible when the unit of $`\mathrm{adj}_1` and the counit of $`\mathrm{adj}_2`
+  are isomorphisms;
+* {forward}`CategoryTheory.Adjunction.isIso_mateEquiv_symm_of_isEquivalence`: the inverse mate of an
   invertible two-square of right adjoints is invertible when the horizontal functors are
   equivalences.
 -/
@@ -100,8 +105,8 @@ namespace Adjunction
 
 variable {L₁ L₂ : C ⥤ D} {R₁ R₂ : D ⥤ C} (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂)
 
-/-- Transposing `a : L₁ c ⟶ d` along `adj₁` and then applying the conjugate of `α : L₂ ⟶ L₁` is
-the transpose of `α.app c ≫ a` along `adj₂`. -/
+/-- Transposing $`a : L_1 c \longrightarrow d` along {lean}`adj₁` and then applying the conjugate of
+$`\alpha : L_2 \longrightarrow L_1` is the transpose of {lean}`α.app c ≫ a` along {lean}`adj₂`. -/
 theorem homEquiv_conjugateEquiv (α : L₂ ⟶ L₁) {c : C} {d : D} (a : L₁.obj c ⟶ d) :
     adj₁.homEquiv c d a ≫ (conjugateEquiv adj₁ adj₂ α).app d =
       adj₂.homEquiv c d (α.app c ≫ a) := by
@@ -116,9 +121,10 @@ section MateCoherence
 
 namespace Adjunction
 
-/-- A two-square `c` whiskered on its left side by `f` agrees with a two-square `s` whiskered on its
-right side by `g` if and only if their mates agree after whiskering the mate of `c` on the top by
-the conjugate of `f` and the mate of `s` on the bottom by the conjugate of `g`. -/
+/-- A two-square {lean}`c` whiskered on its left side by {lean}`f` agrees with a two-square
+{lean}`s` whiskered on its right side by {lean}`g` if and only if their mates agree after whiskering
+the mate of {lean}`c` on the top by the conjugate of {lean}`f` and the mate of {lean}`s` on the
+bottom by the conjugate of {lean}`g`. -/
 theorem whiskerLeft_eq_whiskerRight_iff_mateEquiv {A : Type u₁} {B : Type u₂}
     {E : Type u₃} {F : Type u₄} [Category.{v₁} A] [Category.{v₂} B] [Category.{v₃} E]
     [Category.{v₄} F] {G : A ⥤ E} {H : B ⥤ F} {L₁ L₂ : A ⥤ B} {R₁ R₂ : B ⥤ A}
@@ -130,9 +136,9 @@ theorem whiskerLeft_eq_whiskerRight_iff_mateEquiv {A : Type u₁} {B : Type u₂
         (mateEquiv adj₁ adj₄ s).whiskerBottom (conjugateEquiv adj₄ adj₃ g) := by
   rw [← conjugateEquiv_mateEquiv_vcomp, ← mateEquiv_conjugateEquiv_vcomp, Equiv.apply_eq_iff_eq]
 
-/-- For a natural isomorphism `e : G ⋙ L₂ ≅ L₁ ⋙ H`, the mate of `e.hom` equals `ψ` if and
-only if the unit of `adj₂` factors through `G` applied to the unit of `adj₁`, `ψ`, and `R₂`
-applied to `e.inv`. -/
+/-- For a natural isomorphism {lean}`e : G ⋙ L₂ ≅ L₁ ⋙ H`, the mate of {lean}`e.hom` equals
+{lean}`ψ` if and only if the unit of {lean}`adj₂` factors through {lean}`G` applied to the unit of
+{lean}`adj₁`, {lean}`ψ`, and {lean}`R₂` applied to {lean}`e.inv`. -/
 theorem mateEquiv_eq_iff_unit_compat
     {A : Type u₁} {B : Type u₂} {E : Type u₃} {F : Type u₄}
     [Category.{v₁} A] [Category.{v₂} B] [Category.{v₃} E] [Category.{v₄} F]
@@ -160,9 +166,9 @@ theorem mateEquiv_eq_iff_unit_compat
       Category.assoc, ← R₂.map_comp, Iso.inv_hom_id_app]
     simp only [Functor.comp_obj, R₂.map_id, Category.comp_id]
 
-/-- For a natural isomorphism `e : G ⋙ L₂ ≅ L₁ ⋙ H`, the mate of `e.hom` equals `ψ` if and
-only if the counit of `adj₂` precomposed with `e.inv` and `L₂.map ψ` equals `H` applied to
-the counit of `adj₁`. -/
+/-- For a natural isomorphism {lean}`e : G ⋙ L₂ ≅ L₁ ⋙ H`, the mate of {lean}`e.hom` equals
+{lean}`ψ` if and only if the counit of {lean}`adj₂` precomposed with {lean}`e.inv` and $`L_2(\psi)`
+equals {lean}`H` applied to the counit of {lean}`adj₁`. -/
 theorem mateEquiv_eq_iff_counit_compat
     {A : Type u₁} {B : Type u₂} {E : Type u₃} {F : Type u₄}
     [Category.{v₁} A] [Category.{v₂} B] [Category.{v₃} E] [Category.{v₄} F]
@@ -183,9 +189,10 @@ theorem mateEquiv_eq_iff_counit_compat
     rw [Adjunction.homEquiv_counit, mateEquiv_counit, Adjunction.homEquiv_counit, ← hc b,
       ← Category.assoc, Iso.hom_inv_id_app_assoc]
 
-/-- Let `adj : P ⊣ Q` be an adjunction of endofunctors, `b : Q ≅ 𝟭 C` an isomorphism and
-`a : P ⟶ 𝟭 C` the transformation conjugate to `b.inv`. If the mate `q` of a square
-`c : W ⋙ P ⟶ P ⋙ W` is compatible with `b`, then `c` is compatible with `a`. -/
+/-- Let {lean}`adj : P ⊣ Q` be an adjunction of endofunctors, $`b : Q \cong 𝟭 C` an isomorphism and
+$`a : P \longrightarrow 𝟭 C` the transformation conjugate to {lean}`b.inv`. If the mate {lean}`q` of
+a square {lean}`c : W ⋙ P ⟶ P ⋙ W` is compatible with {lean}`b`, then {lean}`c` is compatible with
+{lean}`a`. -/
 theorem app_comp_map_app_eq_app_of_mateEquiv {P Q : C ⥤ C} (adj : P ⊣ Q)
     (a : P ⟶ 𝟭 C) (b : Q ≅ 𝟭 C) (hab : conjugateEquiv Adjunction.id adj a = b.inv)
     {W : C ⥤ C} (c : TwoSquare W P P W) (q : TwoSquare Q W W Q) (hcq : mateEquiv adj adj c = q)
@@ -210,10 +217,10 @@ theorem app_comp_map_app_eq_app_of_mateEquiv {P Q : C ⥤ C} (adj : P ⊣ Q)
   simpa only [Functor.comp_obj, Functor.id_obj, TwoSquare.whiskerLeft_app, TwoSquare.vId_app,
     TwoSquare.whiskerRight_app, Category.comp_id] using congr_app h M
 
-/-- Let `A : P₁ ⊣ Q₁`, `B : P₂ ⊣ Q₂` and `C : P₃ ⊣ Q₃` be adjunctions, with
-`e : P₃ ⟶ P₁ ⋙ P₂` and `d : Q₂ ⋙ Q₁ ⟶ Q₃` conjugate. If the mates `qᵢ` of squares
-`cᵢ : Wᵢ ⋙ Pᵢ ⟶ Pᵢ ⋙ Wᵢ₊₁` (with `c₃` from `W₁` to `W₃`) are compatible with `d`, then the `cᵢ`
-are compatible with `e`. -/
+/-- Let {lean}`A : P₁ ⊣ Q₁`, {lean}`B : P₂ ⊣ Q₂` and {lean}`C : P₃ ⊣ Q₃` be adjunctions, with
+{lean}`e : P₃ ⟶ P₁ ⋙ P₂` and {lean}`d : Q₂ ⋙ Q₁ ⟶ Q₃` conjugate. If the mates $`q_i` of squares
+$`c_i : W_i \ggg P_i \longrightarrow P_i \ggg W_{i+1}` (with {lean}`c₃` from {lean}`W₁` to
+{lean}`W₃`) are compatible with {lean}`d`, then the $`c_i` are compatible with {lean}`e`. -/
 theorem app_comp_map_app_eq_app_comp_map_app_comp_app_of_mateEquiv {C₁ : Type u₁}
     {C₂ : Type u₂} {C₃ : Type u₃} [Category.{v₁} C₁] [Category.{v₂} C₂] [Category.{v₃} C₃]
     {P₁ : C₁ ⥤ C₂} {Q₁ : C₂ ⥤ C₁} {P₂ : C₂ ⥤ C₃} {Q₂ : C₃ ⥤ C₂} {P₃ : C₁ ⥤ C₃} {Q₃ : C₃ ⥤ C₁}
@@ -251,8 +258,8 @@ variable {A : Type u₁} {B : Type u₂} {E : Type u₃} {F : Type u₄} [Catego
   [Category.{v₂} B] [Category.{v₃} E] [Category.{v₄} F] {L₁ : A ⥤ B} {R₁ : B ⥤ A}
   {L₂ : E ⥤ F} {R₂ : F ⥤ E}
 
-/-- The inverse mate of an invertible two-square `R₁ ⋙ G ⟶ H ⋙ R₂` is invertible when
-`adj₁.unit` and `adj₂.counit` are isomorphisms. -/
+/-- The inverse mate of an invertible two-square {lean}`R₁ ⋙ G ⟶ H ⋙ R₂` is invertible when
+{lean}`adj₁.unit` and {lean}`adj₂.counit` are isomorphisms. -/
 instance isIso_mateEquiv_symm (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂)
     {G : A ⥤ E} {H : B ⥤ F} (α : R₁ ⋙ G ⟶ H ⋙ R₂)
     [IsIso adj₁.unit] [IsIso adj₂.counit] [IsIso α] :
@@ -260,8 +267,8 @@ instance isIso_mateEquiv_symm (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂)
   rw [mateEquiv_symm_apply]
   infer_instance
 
-/-- The inverse mate of an invertible two-square `R₁ ⋙ G ⟶ H ⋙ R₂` of right adjoints is invertible
-when the horizontal functors `G` and `H` are equivalences. -/
+/-- The inverse mate of an invertible two-square {lean}`R₁ ⋙ G ⟶ H ⋙ R₂` of right adjoints is
+invertible when the horizontal functors {lean}`G` and {lean}`H` are equivalences. -/
 instance isIso_mateEquiv_symm_of_isEquivalence (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂)
     {G : A ⥤ E} {H : B ⥤ F} [G.IsEquivalence] [H.IsEquivalence] (α : TwoSquare R₁ H G R₂)
     [IsIso α] : IsIso ((mateEquiv adj₁ adj₂).symm α) := by

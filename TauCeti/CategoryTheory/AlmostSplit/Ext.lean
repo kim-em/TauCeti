@@ -9,6 +9,9 @@ public import TauCeti.CategoryTheory.AlmostSplit.Sequence
 public import TauCeti.CategoryTheory.Exact.YonedaExt.Abelian.Derived
 import TauCeti.CategoryTheory.AlmostSplit.Minimal
 import TauCeti.CategoryTheory.Exact.YonedaExt.AlmostSplit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost-split maps and their derived extension classes
@@ -18,25 +21,25 @@ class is nonzero and is killed by pushforward along every map out of the first t
 that is not a split monomorphism. This converts an extension class constructed by
 Auslander–Reiten duality into the factorization property of an actual sequence.
 
-The factorization test uses the kernel of `TauCeti.homBoundary`, computed from Mathlib's
+The factorization test uses the kernel of {name}`TauCeti.homBoundary`, computed from Mathlib's
 contravariant long exact Ext sequence. No finiteness or linearity assumption is needed.
 
 When the right-hand end has a local endomorphism ring, the same condition characterizes almost-split
-sequences (`CategoryTheory.ShortComplex.ShortExact.isAlmostSplit_iff_extClass`).
+sequences ({forward}`CategoryTheory.ShortComplex.ShortExact.isAlmostSplit_iff_extClass`).
 
-For an almost-split sequence with endpoints `X` and `Z` and extension class `δ`,
-pushforward kills `δ` along every radical morphism out of `X`, and pullback kills `δ`
-along every radical morphism into `Z`. When `Z` admits a projective presentation,
-the classes in `Ext¹(Z, X)` killed by the radical of `End X` are precisely the
-pushforwards of `δ` by endomorphisms of `X`. The pullbacks of `δ` by endomorphisms of
-`Z` similarly form the annihilator of the radical of `End Z`. Both descriptions follow
-from the corresponding results for Yoneda extensions by comparison with derived Ext.
+For an almost-split sequence with endpoints $`X` and $`Z` and extension class $`\delta`, pushforward
+kills $`\delta` along every radical morphism out of $`X`, and pullback kills $`\delta` along every
+radical morphism into $`Z`. When $`Z` admits a projective presentation, the classes in
+$`\operatorname{Ext}^1(Z, X)` killed by the radical of $`\operatorname{End} X` are precisely the
+pushforwards of $`\delta` by endomorphisms of $`X`. The pullbacks of $`\delta` by endomorphisms of
+$`Z` similarly form the annihilator of the radical of $`\operatorname{End} Z`. Both descriptions
+follow from the corresponding results for Yoneda extensions by comparison with derived Ext.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section V.1.
-* O. Iyama, H. Nakaoka, Y. Palu, *Auslander–Reiten theory in extriangulated categories*,
+* O. Iyama, H. Nakaoka, Y. Palu, _Auslander–Reiten theory in extriangulated categories_,
   arXiv:1805.03776v3, Proposition 2.14(2).
 -/
 
@@ -78,7 +81,7 @@ theorem isLeftAlmostSplit_f_iff_extClass (hS : S.ShortExact) :
       ⟨retraction S.f, IsSplitMono.id S.f⟩
     exact hne (by simpa using hz)
 
-/-- **The extension-class criterion in an abelian category**: a short exact sequence with local
+/-- *The extension-class criterion in an abelian category*: a short exact sequence with local
 right-hand endomorphism ring is almost split exactly when its class is nonzero and is killed by
 pushforward along every map out of the first term that is not a split monomorphism. -/
 theorem isAlmostSplit_iff_extClass (hS : S.ShortExact) [IsLocalRing (End S.X₃)] :

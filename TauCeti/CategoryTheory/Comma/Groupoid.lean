@@ -8,27 +8,33 @@ module
 public import Mathlib.CategoryTheory.Comma.Basic
 public import Mathlib.CategoryTheory.Groupoid
 public import Mathlib.Combinatorics.Quiver.Subquiver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comma categories of groupoids
 
-For functors `L : A ⥤ T` and `R : B ⥤ T`, an object of `CategoryTheory.Comma L R` is a triple
-`(a, h, b)` with `h : L a ⟶ R b`, and an arrow is a pair of arrows of `A` and `B` making the
-evident square commute. When `A` and `B` are groupoids, so is `Comma L R`
-(`CategoryTheory.Comma.isGroupoid`); when `T` is a groupoid as well, every structure arrow is
-invertible and `Comma L R` is the weak (iso-comma) fiber product of `L` and `R`.
+For functors $`L : A \to T` and $`R : B \to T`, an object of {name}`CategoryTheory.Comma` $`L` $`R`
+is a triple $`(a, h, b)` with $`h : L a \longrightarrow R b`, and an arrow is a pair of arrows of
+$`A` and $`B` making the evident square commute. When $`A` and $`B` are groupoids, so is
+{name}`CategoryTheory.Comma` $`L` $`R` ({forward}`CategoryTheory.Comma.isGroupoid`); when $`T` is a
+groupoid as well, every structure arrow is invertible and {name}`CategoryTheory.Comma` $`L` $`R` is
+the weak (iso-comma) fiber product of $`L` and $`R`.
 
-When only `A` is a groupoid, an arrow of `Comma L R` is freely and uniquely determined by its
-source `X` and its two components, an arrow of `A` out of `X.left` and an arrow of `B` out of
-`X.right`: the structure arrow of the target is forced by commutativity of the square.
-`CategoryTheory.Comma.totalEquiv` records this as an equivalence between the total arrows of
-`Comma L R` and the fiber product of the objects of `Comma L R` with the total arrows of `A` and
-`B` over the objects of `A` and `B`. Over a groupoid `T`, this is the description of the arrows of
-a weak fiber product of groupoids used to topologize it.
+When only $`A` is a groupoid, an arrow of {name}`CategoryTheory.Comma` $`L` $`R` is freely and
+uniquely determined by its source $`X` and its two components, an arrow of $`A` out of
+{name}`CategoryTheory.Comma.left` $`X` and an arrow of $`B` out of
+{name}`CategoryTheory.Comma.right` $`X`: the structure arrow of the target is forced by
+commutativity of the square. {forward}`CategoryTheory.Comma.totalEquiv` records this as an
+equivalence between the total arrows of {name}`CategoryTheory.Comma` $`L` $`R` and the fiber product
+of the objects of {name}`CategoryTheory.Comma` $`L` $`R` with the total arrows of $`A` and $`B` over
+the objects of $`A` and $`B`. Over a groupoid $`T`, this is the description of the arrows of a weak
+fiber product of groupoids used to topologize it.
 
 ## References
 
-* I. Moerdijk and J. Mrčun, *Introduction to foliations and Lie groupoids*, Section 5.3.
+* I. Moerdijk and J. Mrčun, _Introduction to foliations and Lie groupoids_, Section 5.3.
 -/
 
 public section
@@ -54,8 +60,9 @@ theorem hom_heq_ext {X Y Y' : Comma L R} (h : Y = Y') {f : X ⟶ Y} {g : X ⟶ Y
   subst h
   exact heq_of_eq (hom_ext _ _ (eq_of_heq hl) (eq_of_heq hr))
 
-/-- An arrow `α` of `A` out of `X.left` and an arrow `β` of `B` out of `X.right` are the components
-of a unique arrow of `Comma L R` out of `X`, when `A` is a groupoid. The arrows are given as total
+/-- An arrow $`\alpha` of {lean}`A` out of {name}`CategoryTheory.Comma.left` $`X` and an arrow
+$`\beta` of {lean}`B` out of {name}`CategoryTheory.Comma.right` $`X` are the components of a unique
+arrow of {lean}`Comma L R` out of $`X`, when {lean}`A` is a groupoid. The arrows are given as total
 arrows together with the equalities identifying their sources. -/
 noncomputable def totalEquiv [IsGroupoid A] :
     Quiver.Total (Comma L R) ≃
@@ -81,7 +88,8 @@ noncomputable def totalEquiv [IsGroupoid A] :
     subst ha hb
     simp
 
-/-- `CategoryTheory.Comma.totalEquiv` records the source and the two components of an arrow. -/
+/-- {name}`CategoryTheory.Comma.totalEquiv` records the source and the two components of an arrow.
+-/
 @[simp]
 theorem totalEquiv_apply_coe [IsGroupoid A] (f : Quiver.Total (Comma L R)) :
     (totalEquiv f : Comma L R × Quiver.Total A × Quiver.Total B) =
@@ -95,7 +103,8 @@ theorem totalEquiv_symm_apply_left [IsGroupoid A]
     (totalEquiv.symm p).left = p.val.1 := (rfl)
 
 /-- The target of the arrow with prescribed source and components. Its structure arrow is the
-composite `L α⁻¹ ≫ X.hom ≫ R β` forced by commutativity of the square. -/
+composite $`L(\alpha^{-1})`, {name}`CategoryTheory.Comma.hom` of $`X`, then $`R(\beta)` forced by
+commutativity of the square. -/
 @[simp]
 theorem totalEquiv_symm_apply_right [IsGroupoid A]
     (p : {p : Comma L R × Quiver.Total A × Quiver.Total B //

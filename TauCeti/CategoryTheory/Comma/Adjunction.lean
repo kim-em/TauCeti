@@ -8,11 +8,13 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Basic
 public import Mathlib.CategoryTheory.Comma.Basic
 
+set_option doc.verso true
+
 /-!
 # Transposing the structure map of a comma object
 
-For an adjunction `G ⊣ F`, an arrow `Z ⟶ F.obj X` may equally be specified by
-an arrow `G.obj Z ⟶ X`. Naturality identifies the commutative squares in
+For an adjunction $`G \dashv F`, an arrow $`Z \to F(X)` may equally be specified by
+an arrow $`G(Z) \to X`. Naturality identifies the commutative squares in
 these two descriptions, leaving the maps at both endpoints unchanged.
 -/
 

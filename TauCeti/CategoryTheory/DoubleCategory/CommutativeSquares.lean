@@ -7,17 +7,25 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Basic
 public import Mathlib.CategoryTheory.CommSq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strict double category of commutative squares
 
-Every category gives a strict double category whose horizontal and vertical arrows are
-its morphisms and whose cells are commutative squares. This construction reuses Mathlib's
-`CommSq`, `CommSq.horiz_comp`, and `CommSq.vert_comp`. The lift to `Type` only accommodates
-the cell universe of `StrictDoubleCategory`; it adds no data to a square.
+Every category gives a strict double category whose horizontal and vertical arrows are its morphisms
+and whose cells are commutative squares. This construction reuses Mathlib's
+{name (full := CategoryTheory.CommSq)}`CommSq`,
+{name (full := CategoryTheory.CommSq.horiz_comp)}`CommSq.horiz_comp`, and
+{name (full := CategoryTheory.CommSq.vert_comp)}`CommSq.vert_comp`. The lift to {lean}`Type` only
+accommodates the cell universe of
+{forward_lean (ns := TauCeti.StrictDoubleCategory.commutativeSquares)}`StrictDoubleCategory`; it
+adds no data to a square.
 
-`commutativeSquares.cellEquiv` identifies the cells with Mathlib's commutative squares,
-giving construction and elimination of cells without unfolding the double-category structure.
+{forward (full := TauCeti.StrictDoubleCategory.commutativeSquares.cellEquiv)}`commutativeSquares.cellEquiv`
+identifies the cells with Mathlib's commutative squares, giving construction and elimination of
+cells without unfolding the double-category structure.
 -/
 
 public section

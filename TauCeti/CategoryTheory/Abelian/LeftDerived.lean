@@ -9,50 +9,55 @@ public import Mathlib.CategoryTheory.Abelian.LeftDerived
 public import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 public import TauCeti.Algebra.Homology.ShortComplex.Resolution
 public import TauCeti.CategoryTheory.ObjectProperty.Homology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left derived functors on a projective presentation of length one
 
-Let `S : 0 ⟶ P₁ ⟶ P₀ ⟶ M ⟶ 0` be a short exact sequence in an abelian category with `P₁` and
-`P₀` projective. Then `⋯ ⟶ 0 ⟶ P₁ ⟶ P₀` is a projective resolution of `M`
-(`CategoryTheory.ShortComplex.ShortExact.projectiveResolution`), and for every additive functor
-`F` it computes the left derived functors of `F` at `M`:
+Let $`S : 0 \longrightarrow P_1 \longrightarrow P_0 \longrightarrow M \longrightarrow 0` be a short
+exact sequence in an abelian category with $`P_1` and $`P_0` projective. Then
+$`\cdots \longrightarrow 0 \longrightarrow P_1 \longrightarrow P_0` is a projective resolution of
+$`M` ({forward}`CategoryTheory.ShortComplex.ShortExact.projectiveResolution`), and for every
+additive functor $`F` it computes the left derived functors of $`F` at $`M`:
 
-* `L₁F(M)` is the kernel of `F(P₁) ⟶ F(P₀)`
-  (`CategoryTheory.ShortComplex.ShortExact.leftDerivedOneIsoKernel`);
-* `LₙF(M)` vanishes for `n ≥ 2`
-  (`CategoryTheory.ShortComplex.ShortExact.isZero_leftDerived_add_two`).
+* $`L_1F(M)` is the kernel of $`F(P_1) \longrightarrow F(P_0)`
+  ({forward}`CategoryTheory.ShortComplex.ShortExact.leftDerivedOneIsoKernel`);
+* $`L_nF(M)` vanishes for $`n \ge 2`
+  ({forward}`CategoryTheory.ShortComplex.ShortExact.isZero_leftDerived_add_two`).
 
 The complex, its augmentation, and the chain maps induced by morphisms of short complexes are
-constructed in `TauCeti.Algebra.Homology.ShortComplex.Resolution` for any category with zero
+constructed in {module}`TauCeti.Algebra.Homology.ShortComplex.Resolution` for any category with zero
 morphisms and a zero object.
 
-The identification of `L₁F(M)` is natural in the functor `F` and in maps of such presentations.
-For an arbitrary additive `F` the projectivity of `P₁` is needed even in degree `1`: the long exact
-sequence only gives `L₁F(M) ≅ ker(L₀F(P₁) ⟶ F(P₀))`, and `L₀F(P₁) = F(P₁)` for projective `P₁`.
-Over a principal ideal domain every module has such a presentation, by a free module and its
-kernel, which is again free; applied to the tensor product, this computes `Tor₁` in the Künneth
-and universal coefficient theorems.
+The identification of $`L_1F(M)` is natural in the functor $`F` and in maps of such presentations.
+For an arbitrary additive $`F` the projectivity of $`P_1` is needed even in degree $`1`: the long
+exact sequence only gives $`L_1F(M) \cong \ker(L_0F(P_1) \longrightarrow F(P_0))`, and
+$`L_0F(P_1) = F(P_1)` for projective $`P_1`. Over a principal ideal domain every module has such a
+presentation, by a free module and its kernel, which is again free; applied to the tensor product,
+this computes $`\operatorname{Tor}_1` in the Künneth and universal coefficient theorems.
 
-The file also records five general facts. The natural transformation `LₙF ⟶ LₙG` induced by
-`α : F ⟶ G` is additive in `α` (`CategoryTheory.NatTrans.leftDerived_add`), so that a derived
-functor depending on a parameter through a natural transformation, such as `Tor` in its underived
-variable, is an additive functor of that parameter. In degree zero it is compatible with the
-comparison maps `L₀F ⟶ F` and `L₀G ⟶ G`
-(`CategoryTheory.NatTrans.leftDerived_zero_comp_fromLeftDerivedZero`), and on a projective
-resolution `P` of `X` the comparison `L₀F(X) ⟶ F(X)` sends the class of a degree `0` cycle of
-`F(P)` to its image under `F(P₀ ⟶ X)`
-(`CategoryTheory.ProjectiveResolution.homologyπ_isoLeftDerivedObj_inv_fromLeftDerivedZero_app`).
+The file also records five general facts. The natural transformation $`L_nF \longrightarrow L_nG`
+induced by $`\alpha : F \longrightarrow G` is additive in $`\alpha`
+({forward}`CategoryTheory.NatTrans.leftDerived_add`), so that a derived functor depending on a
+parameter through a natural transformation, such as $`\operatorname{Tor}` in its underived variable,
+is an additive functor of that parameter. In degree zero it is compatible with the comparison maps
+$`L_0F \longrightarrow F` and $`L_0G \longrightarrow G`
+({forward}`CategoryTheory.NatTrans.leftDerived_zero_comp_fromLeftDerivedZero`), and on a projective
+resolution $`P` of $`X` the comparison $`L_0F(X) \longrightarrow F(X)` sends the class of a degree
+$`0` cycle of $`F(P)` to its image under $`F(P_0 \longrightarrow X)`
+({forward}`CategoryTheory.ProjectiveResolution.homologyπ_isoLeftDerivedObj_inv_fromLeftDerivedZero_app`).
 An exact additive functor has no positive left derived functors
-(`CategoryTheory.Functor.isZero_leftDerived_succ`). If an additive functor sends projective objects
-into a class closed under subobjects and quotients, for instance a Serre class, all its left
+({forward}`CategoryTheory.Functor.isZero_leftDerived_succ`). If an additive functor sends projective
+objects into a class closed under subobjects and quotients, for instance a Serre class, all its left
 derived functors take values in that class
-(`CategoryTheory.ObjectProperty.prop_leftDerived_obj`). Applied to tensoring with a fixed object,
-this turns closure of such a class under tensor products into closure under Tor.
+({forward}`CategoryTheory.ObjectProperty.prop_leftDerived_obj`). Applied to tensoring with a fixed
+object, this turns closure of such a class under tensor products into closure under Tor.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press (1994), Section 2.4, for left derived functors
   computed from a projective resolution.
 -/
@@ -71,7 +76,8 @@ variable {C : Type u} [Category.{v} C] [Abelian C] {S S' : ShortComplex C}
 
 namespace ShortComplex
 
-/-- For a short exact `S`, the augmentation of `S.resolutionComplex` is a quasi-isomorphism. -/
+/-- For a short exact {lean}`S`, the augmentation of {lean}`S.resolutionComplex` is a
+quasi-isomorphism. -/
 lemma quasiIso_resolutionπ (hS : S.ShortExact) : _root_.QuasiIso S.resolutionπ := by
   refine ⟨fun n => ?_⟩
   obtain _ | _ | n := n
@@ -96,8 +102,11 @@ namespace ShortExact
 
 variable (hS : S.ShortExact) [Projective S.X₁] [Projective S.X₂]
 
-/-- A short exact sequence `0 ⟶ P₁ ⟶ P₀ ⟶ M ⟶ 0` with `P₁` and `P₀` projective gives the
-projective resolution `⋯ ⟶ 0 ⟶ P₁ ⟶ P₀` of `M`, with `P₀` in degree `0`. -/
+/-- A short exact sequence
+$`0 \longrightarrow P_1 \longrightarrow P_0 \longrightarrow M \longrightarrow 0` with $`P_1` and
+$`P_0` projective gives the projective resolution
+$`\cdots \longrightarrow 0 \longrightarrow P_1 \longrightarrow P_0` of $`M`, with $`P_0` in degree
+$`0`. -/
 @[expose]
 def projectiveResolution : ProjectiveResolution S.X₃ where
   complex := S.resolutionComplex
@@ -109,12 +118,12 @@ def projectiveResolution : ProjectiveResolution S.X₃ where
   π := S.resolutionπ
   quasiIso := quasiIso_resolutionπ hS
 
-/-- The complex of the resolution is `S.resolutionComplex`. -/
+/-- The complex of the resolution is {lean}`S.resolutionComplex`. -/
 @[simp]
 lemma projectiveResolution_complex : hS.projectiveResolution.complex = S.resolutionComplex :=
   (rfl)
 
-/-- The augmentation of the resolution is `S.resolutionπ`. -/
+/-- The augmentation of the resolution is {lean}`S.resolutionπ`. -/
 @[simp]
 lemma projectiveResolution_π : hS.projectiveResolution.π = S.resolutionπ :=
   (rfl)
@@ -123,7 +132,7 @@ variable {D : Type*} [Category* D] [Abelian D] [HasProjectiveResolutions C]
   (F : C ⥤ D) [F.Additive]
 
 include hS in
-/-- The left derived functors of `F` vanish in degrees at least `2` on an object with a
+/-- The left derived functors of {lean}`F` vanish in degrees at least $`2` on an object with a
 projective presentation of length one. -/
 lemma isZero_leftDerived_add_two (n : ℕ) : IsZero ((F.leftDerived (n + 2)).obj S.X₃) := by
   refine IsZero.of_iso ?_ (hS.projectiveResolution.isoLeftDerivedObj F (n + 2))
@@ -132,20 +141,21 @@ lemma isZero_leftDerived_add_two (n : ℕ) : IsZero ((F.leftDerived (n + 2)).obj
   exact ShortComplex.exact_of_isZero_X₂ _ (F.map_isZero (S.isZero_resolutionComplex_X_add_two n))
 
 omit [Projective S.X₁] [Projective S.X₂] [HasProjectiveResolutions C] in
-/-- No differential enters degree `1` of the mapped presentation complex. -/
+/-- No differential enters degree $`1` of the mapped presentation complex. -/
 private lemma mapHomologicalComplex_d_two_one :
     ((F.mapHomologicalComplex _).obj S.resolutionComplex).d 2 1 = 0 :=
   (F.map_isZero (S.isZero_resolutionComplex_X_add_two 0)).eq_of_src _ _
 
-/-- Homology in degree `1` of the mapped presentation consists of its cycles. -/
+/-- Homology in degree $`1` of the mapped presentation consists of its cycles. -/
 private abbrev resolutionHomologyOneIsoCycles :
     ((F.mapHomologicalComplex _).obj hS.projectiveResolution.complex).cycles 1 ≅
       ((F.mapHomologicalComplex _).obj hS.projectiveResolution.complex).homology 1 :=
   ((F.mapHomologicalComplex _).obj hS.projectiveResolution.complex).isoHomologyπ
     2 1 (by simp) (mapHomologicalComplex_d_two_one F)
 
-/-- The map `L₁F(M) ⟶ F(P₁)` computed on `F` applied to the resolution: the class in degree `1`
-of a cycle goes to that cycle, since no nonzero differential enters degree `1`. -/
+/-- The map $`L_1F(M) \longrightarrow F(P_1)` computed on {lean}`F` applied to the resolution: the
+class in degree $`1` of a cycle goes to that cycle, since no nonzero differential enters degree
+$`1`. -/
 private def leftDerivedOneι :
     (F.leftDerived 1).obj S.X₃ ⟶
       ((F.mapHomologicalComplex _).obj hS.projectiveResolution.complex).X 1 :=
@@ -158,7 +168,7 @@ private lemma leftDerivedOneι_comp :
       ((F.mapHomologicalComplex _).obj hS.projectiveResolution.complex).d 1 0 = 0 := by
   rw [leftDerivedOneι, Category.assoc, HomologicalComplex.iCycles_d, Limits.comp_zero]
 
-/-- `L₁F(M) ⟶ F(P₁)` is a kernel of `F(P₁) ⟶ F(P₀)`. -/
+/-- $`L_1F(M) \longrightarrow F(P_1)` is a kernel of $`F(P_1) \longrightarrow F(P_0)`. -/
 private def isLimitLeftDerivedOneι :
     IsLimit (KernelFork.ofι _ (hS.leftDerivedOneι_comp F)) :=
   IsKernel.isoKernel _ _
@@ -166,14 +176,15 @@ private def isLimitLeftDerivedOneι :
     (hS.projectiveResolution.isoLeftDerivedObj F 1 ≪≫
       (hS.resolutionHomologyOneIsoCycles F).symm) rfl
 
-/-- On an object with a projective presentation `0 ⟶ P₁ ⟶ P₀ ⟶ M ⟶ 0`, the first left derived
-functor of `F` is the kernel of `F(P₁) ⟶ F(P₀)`. It sends the homology class of a cycle of `F`
-applied to the resolution to that cycle
-(`homologyπ_comp_isoLeftDerivedObj_inv_comp_leftDerivedOneIsoKernel_hom_comp_ι`). -/
+/-- On an object with a projective presentation
+$`0 \longrightarrow P_1 \longrightarrow P_0 \longrightarrow M \longrightarrow 0`, the first left
+derived functor of {lean}`F` is the kernel of $`F(P_1) \longrightarrow F(P_0)`. It sends the
+homology class of a cycle of {lean}`F` applied to the resolution to that cycle
+({forward}`homologyπ_comp_isoLeftDerivedObj_inv_comp_leftDerivedOneIsoKernel_hom_comp_ι`). -/
 def leftDerivedOneIsoKernel : (F.leftDerived 1).obj S.X₃ ≅ kernel (F.map S.f) :=
   (hS.isLimitLeftDerivedOneι F).conePointUniqueUpToIso (limit.isLimit _)
 
-/-- The identification of `L₁F(M)` with a kernel, followed by the inclusion into `F(P₁)`. -/
+/-- The identification of $`L_1F(M)` with a kernel, followed by the inclusion into $`F(P_1)`. -/
 @[reassoc]
 private lemma leftDerivedOneIsoKernel_hom_comp_ι :
     (hS.leftDerivedOneIsoKernel F).hom ≫ kernel.ι (F.map S.f) =
@@ -183,8 +194,8 @@ private lemma leftDerivedOneIsoKernel_hom_comp_ι :
   (IsLimit.conePointUniqueUpToIso_hom_comp (hS.isLimitLeftDerivedOneι F) (limit.isLimit _)
     WalkingParallelPair.zero).trans (Category.assoc _ _ _)
 
-/-- The identification of `L₁F(M)` with the kernel of `F(P₁) ⟶ F(P₀)` sends the homology class
-of a cycle of `F` applied to the resolution to that cycle. -/
+/-- The identification of $`L_1F(M)` with the kernel of $`F(P_1) \longrightarrow F(P_0)` sends the
+homology class of a cycle of {lean}`F` applied to the resolution to that cycle. -/
 @[reassoc (attr := simp)]
 lemma homologyπ_comp_isoLeftDerivedObj_inv_comp_leftDerivedOneIsoKernel_hom_comp_ι :
     ((F.mapHomologicalComplex _).obj S.resolutionComplex).homologyπ 1 ≫
@@ -203,7 +214,7 @@ variable {hS} {G : C ⥤ D} [G.Additive] (hS' : S'.ShortExact) [Projective S'.X�
 
 include hS' in
 /-- A morphism between first left derived functors which is computed on the resolutions by a
-chain map `ψ` acts on the kernels by the degree `1` component of `ψ`. -/
+chain map {lean}`ψ` acts on the kernels by the degree $`1` component of {lean}`ψ`. -/
 private lemma comp_leftDerivedOneIsoKernel_hom_comp_ι
     (ψ : (F.mapHomologicalComplex _).obj hS.projectiveResolution.complex ⟶
       (G.mapHomologicalComplex _).obj hS'.projectiveResolution.complex)
@@ -229,7 +240,8 @@ private lemma comp_leftDerivedOneIsoKernel_hom_comp_ι
   exact ((Category.assoc _ _ _).trans (_ ≫= Category.assoc _ _ _)).symm
 
 omit [G.Additive] [Projective S'.X₁] [Projective S'.X₂] in
-/-- The identification of `L₁F(M)` with the kernel of `F(P₁) ⟶ F(P₀)` is natural in `F`. -/
+/-- The identification of $`L_1F(M)` with the kernel of $`F(P_1) \longrightarrow F(P_0)` is natural
+in {lean}`F`. -/
 @[reassoc]
 lemma leftDerived_app_comp_leftDerivedOneIsoKernel_hom (hS : S.ShortExact) [G.Additive]
     (α : F ⟶ G) :
@@ -242,8 +254,8 @@ lemma leftDerived_app_comp_leftDerivedOneIsoKernel_hom (hS : S.ShortExact) [G.Ad
     (ProjectiveResolution.leftDerived_app_eq α hS.projectiveResolution 1)
 
 omit [G.Additive] in
-/-- The identification of `L₁F(M)` with the kernel of `F(P₁) ⟶ F(P₀)` is natural in maps of
-projective presentations. -/
+/-- The identification of $`L_1F(M)` with the kernel of $`F(P_1) \longrightarrow F(P_0)` is natural
+in maps of projective presentations. -/
 @[reassoc]
 lemma leftDerived_map_comp_leftDerivedOneIsoKernel_hom (φ : S ⟶ S') :
     (F.leftDerived 1).map φ.τ₃ ≫ (hS'.leftDerivedOneIsoKernel F).hom =
@@ -278,8 +290,9 @@ theorem NatTrans.leftDerived_add {F G : C ⥤ D} [F.Additive] [G.Additive] (α �
   simp only [NatTrans.app_add, (projectiveResolution X).leftDerived_app_eq, h, Functor.map_add,
     Preadditive.add_comp, Preadditive.comp_add]
 
-/-- The comparison `L₀F ⟶ F` is natural in the additive functor `F`: it intertwines the
-natural transformation `L₀F ⟶ L₀G` induced by `α : F ⟶ G` with `α`. -/
+/-- The comparison $`L_0F \longrightarrow F` is natural in the additive functor {lean}`F`: it
+intertwines the natural transformation $`L_0F \longrightarrow L_0G` induced by
+$`\alpha : F \longrightarrow G` with {lean}`α`. -/
 @[reassoc]
 theorem NatTrans.leftDerived_zero_comp_fromLeftDerivedZero {F G : C ⥤ D} [F.Additive]
     [G.Additive] (α : F ⟶ G) :
@@ -297,10 +310,11 @@ theorem NatTrans.leftDerived_zero_comp_fromLeftDerivedZero {F G : C ⥤ D} [F.Ad
   erw [HomologicalComplex.homologyι_naturality_assoc, h]
   rfl
 
-/-- **Left derived natural transformations on a projective resolution.** For a projective
-resolution `P` of `X`, through the identifications `P.isoLeftDerivedObj`, the component at `X` of
-the natural transformation induced by `α : F ⟶ G` is the map induced by `α` on the homology of
-`F(P)` and `G(P)`. -/
+/-- *Left derived natural transformations on a projective resolution.* For a projective resolution
+{lean}`P` of {lean}`X`, through the identifications {name}`ProjectiveResolution.isoLeftDerivedObj`
+of {lean}`P`, the component at {lean}`X` of the natural transformation induced by
+$`\alpha : F \longrightarrow G` is the map induced by {lean}`α` on the homology of $`F(P)` and
+$`G(P)`. -/
 @[reassoc]
 lemma ProjectiveResolution.leftDerived_app_comp_isoLeftDerivedObj_hom {F G : C ⥤ D} [F.Additive]
     [G.Additive] (α : F ⟶ G) {X : C} (P : ProjectiveResolution X) (n : ℕ) :
@@ -311,10 +325,10 @@ lemma ProjectiveResolution.leftDerived_app_comp_isoLeftDerivedObj_hom {F G : C �
   -- `homologyMap` is the action of the homology functor on morphisms by definition.
   rfl
 
-/-- **The comparison `F.leftDerived 0 ⟶ F` on a projective resolution.** For a projective
-resolution `P` of `X`, a cycle of `F(P)` in degree `0`, identified with a class of
-`(F.leftDerived 0).obj X` through `P.isoLeftDerivedObj F 0`, is sent by `F.fromLeftDerivedZero` to
-its image under `F.map (P.π.f 0)`. -/
+/-- *The comparison {lean}`F.leftDerived 0 ⟶ F` on a projective resolution.* For a projective
+resolution {lean}`P` of {lean}`X`, a cycle of $`F(P)` in degree $`0`, identified with a class of
+{lean}`(F.leftDerived 0).obj X` through {lean}`P.isoLeftDerivedObj F 0`, is sent by
+{lean}`F.fromLeftDerivedZero` to its image under {lean}`F.map (P.π.f 0)`. -/
 @[reassoc]
 lemma ProjectiveResolution.homologyπ_isoLeftDerivedObj_inv_fromLeftDerivedZero_app {X : C}
     (P : ProjectiveResolution X) (F : C ⥤ D) [F.Additive] :

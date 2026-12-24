@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Abelian.Injective.Envelope
 public import TauCeti.CategoryTheory.Abelian.Projective.Cover
 
+set_option doc.verso true
+
 /-!
 # Detecting simple subquotients by covers and envelopes
 

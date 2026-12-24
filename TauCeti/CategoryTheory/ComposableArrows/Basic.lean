@@ -8,42 +8,53 @@ module
 public import Mathlib.CategoryTheory.ComposableArrows.Basic
 public import Mathlib.CategoryTheory.IsomorphismClasses
 public import TauCeti.Combinatorics.Quiver.Prefunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arrows of composable strings, and isomorphism classes of their vertices
 
-For positions `i ≤ j` of a string `F : ComposableArrows C n` of composable arrows, its arrow from
-the `i`-th to the `j`-th object, viewed as a total arrow of `C`, is `F.totalArrow i j hij`. The
-string is determined by these arrows (`CategoryTheory.ComposableArrows.ext_of_totalArrow`);
-reindexing the string along a functor of the indexing posets reindexes its arrows
-(`CategoryTheory.ComposableArrows.totalArrow_whiskerLeft`), prepending an arrow with
-`CategoryTheory.ComposableArrows.precomp` shifts them
-(`CategoryTheory.ComposableArrows.totalArrow_precomp_succ_succ`), appending `g : F.right ⟶ Y`
-with `CategoryTheory.ComposableArrows.postcomp` preserves existing vertices and arrows and joins
-each vertex `i` of `F` to the appended final vertex `Y` by `F.map (homOfLE (Fin.le_last i)) ≫ g`
-(`CategoryTheory.ComposableArrows.totalArrow_postcomp_castSucc`,
-`CategoryTheory.ComposableArrows.totalArrow_postcomp_castSucc_last`), and applying a functor to the
-string maps its arrows along the functor
-(`CategoryTheory.ComposableArrows.totalArrow_mapComposableArrows_obj`), respects identities,
-composites, `0`-simplices, and `1`-simplices (`CategoryTheory.Functor.id_mapComposableArrows_obj`,
-`CategoryTheory.Functor.comp_mapComposableArrows_obj`,
-`CategoryTheory.Functor.mapComposableArrows_obj_mk₀`,
-`CategoryTheory.Functor.mapComposableArrows_obj_mk₁`), and commutes with prepending
-(`CategoryTheory.Functor.mapComposableArrows_obj_precomp`). A string of at least one
-arrow is already determined by its first arrow and the remaining string
-(`CategoryTheory.ComposableArrows.ext_succ_of_totalArrow`).
+For positions $`i \le j` of a string $`F` in
+{name (full := CategoryTheory.ComposableArrows)}`ComposableArrows` $`C` $`n` of composable arrows,
+its arrow from the $`i`-th to the $`j`-th object, viewed as a total arrow of $`C`, is
+$`\operatorname{totalArrow}(F, i, j, hij)`. The string is determined by these arrows
+({forward}`CategoryTheory.ComposableArrows.ext_of_totalArrow`); reindexing the string along a
+functor of the indexing posets reindexes its arrows
+({forward}`CategoryTheory.ComposableArrows.totalArrow_whiskerLeft`), prepending an arrow with
+{name}`CategoryTheory.ComposableArrows.precomp` shifts them
+({forward}`CategoryTheory.ComposableArrows.totalArrow_precomp_succ_succ`), appending $`g` from
+{name (full := CategoryTheory.ComposableArrows.right)}`right` of $`F` to $`Y` with
+{forward}`CategoryTheory.ComposableArrows.postcomp` preserves existing vertices and arrows and joins
+each vertex $`i` of $`F` to the appended final vertex $`Y` by the composite of $`F` applied to
+{name (full := CategoryTheory.homOfLE)}`homOfLE` ({name}`Fin.le_last` $`i`) with $`g`
+({forward}`CategoryTheory.ComposableArrows.totalArrow_postcomp_castSucc`,
+{forward}`CategoryTheory.ComposableArrows.totalArrow_postcomp_castSucc_last`), and applying a
+functor to the string maps its arrows along the functor
+({forward}`CategoryTheory.ComposableArrows.totalArrow_mapComposableArrows_obj`), respects
+identities, composites, $`0`-simplices, and $`1`-simplices
+({forward}`CategoryTheory.Functor.id_mapComposableArrows_obj`,
+{forward}`CategoryTheory.Functor.comp_mapComposableArrows_obj`,
+{forward}`CategoryTheory.Functor.mapComposableArrows_obj_mk₀`,
+{forward}`CategoryTheory.Functor.mapComposableArrows_obj_mk₁`), and commutes with prepending
+({forward}`CategoryTheory.Functor.mapComposableArrows_obj_precomp`). A string of at least one arrow
+is already determined by its first arrow and the remaining string
+({forward}`CategoryTheory.ComposableArrows.ext_succ_of_totalArrow`).
 
 All vertices of a composable string in a groupoid have the same isomorphism class.
 
 ## Main declarations
 
-* `CategoryTheory.ComposableArrows.totalArrow`: the arrow of a string between two positions.
-* `CategoryTheory.ComposableArrows.postcomp`: append a morphism at the right end of a string.
-* `CategoryTheory.ComposableArrows.ext_of_totalArrow`: a string is determined by its arrows.
-* `CategoryTheory.ComposableArrows.ext_succ_of_totalArrow`: a string is determined by its first
-  arrow and its remaining arrows.
-* `CategoryTheory.ComposableArrows.quotient_mk_obj`: the vertices of a string in a groupoid are
-  isomorphic.
+* {forward}`CategoryTheory.ComposableArrows.totalArrow`: the arrow of a string between two
+  positions.
+* {forward}`CategoryTheory.ComposableArrows.postcomp`: append a morphism at the right end of a
+  string.
+* {forward}`CategoryTheory.ComposableArrows.ext_of_totalArrow`: a string is determined by its
+  arrows.
+* {forward}`CategoryTheory.ComposableArrows.ext_succ_of_totalArrow`: a string is determined by its
+  first arrow and its remaining arrows.
+* {forward}`CategoryTheory.ComposableArrows.quotient_mk_obj`: the vertices of a string in a groupoid
+  are isomorphic.
 -/
 
 public noncomputable section
@@ -54,8 +65,8 @@ namespace CategoryTheory.ComposableArrows
 
 variable {C : Type u} [Category.{v} C] {n : ℕ}
 
-/-- The arrow of a string of composable arrows from its `i`-th to its `j`-th object, as a total
-arrow of `C`. For `i = j` this is the identity arrow of the `i`-th object. -/
+/-- The arrow of a string of composable arrows from its {lean}`i`-th to its {lean}`j`-th object, as
+a total arrow of {lean}`C`. For $`i = j` this is the identity arrow of the {lean}`i`-th object. -/
 def totalArrow (F : ComposableArrows C n) (i j : Fin (n + 1)) (hij : i ≤ j) : Quiver.Total C :=
   ⟨F.obj i, F.obj j, F.map (homOfLE hij)⟩
 
@@ -67,7 +78,7 @@ theorem totalArrow_left (F : ComposableArrows C n) (i j : Fin (n + 1)) (hij : i 
 theorem totalArrow_right (F : ComposableArrows C n) (i j : Fin (n + 1)) (hij : i ≤ j) :
     (F.totalArrow i j hij).right = F.obj j := (rfl)
 
-/-- After dropping the first vertex, vertex `1` becomes the first vertex of the tail. -/
+/-- After dropping the first vertex, vertex $`1` becomes the first vertex of the tail. -/
 theorem δ₀_left (F : ComposableArrows C (n + 1)) : F.δ₀.left = F.obj 1 := by
   rfl
 
@@ -105,8 +116,8 @@ theorem totalArrow_precomp_zero_succ_succ (F : ComposableArrows C n) {X : C}
 
 /-- An arrow from the new first vertex of a prepended string to a shifted vertex is the prepended
 arrow followed by an arrow of the original string. Unlike
-`CategoryTheory.ComposableArrows.totalArrow_precomp_zero_succ_succ`, this holds uniformly in the
-target position, including the first arrow. -/
+{name}`CategoryTheory.ComposableArrows.totalArrow_precomp_zero_succ_succ`, this holds uniformly in
+the target position, including the first arrow. -/
 theorem totalArrow_precomp_zero_succ (F : ComposableArrows C n) {X : C} (f : X ⟶ F.left)
     (j : Fin (n + 1)) :
     (F.precomp f).totalArrow 0 j.succ (Fin.zero_le _) =
@@ -141,8 +152,8 @@ theorem totalArrow_precomp_succ_succ (F : ComposableArrows C n) {X : C}
   -- Both endpoints lie in the shifted tail, where precomp retains the original map.
   rfl
 
-/-- Reindexing a string of composable arrows along a functor `Φ` of the indexing posets reindexes
-its arrows. -/
+/-- Reindexing a string of composable arrows along a functor {lean}`Φ` of the indexing posets
+reindexes its arrows. -/
 @[simp]
 theorem totalArrow_whiskerLeft {m : ℕ} (F : ComposableArrows C m)
     (Φ : Fin (n + 1) ⥤ Fin (m + 1)) (i j : Fin (n + 1)) (hij : i ≤ j) :
@@ -172,7 +183,7 @@ theorem ext_of_totalArrow {F G : ComposableArrows C n}
   exact this.2.2
 
 /-- A string of at least one composable arrow is determined by its first arrow and the string
-`F.δ₀` of the remaining arrows. -/
+{lean}`F.δ₀` of the remaining arrows. -/
 theorem ext_succ_of_totalArrow {F G : ComposableArrows C (n + 1)} (h : F.δ₀ = G.δ₀)
     (w : F.totalArrow 0 1 (Fin.zero_le _) = G.totalArrow 0 1 (Fin.zero_le _)) : F = G := by
   obtain ⟨h₀, h₁, hw⟩ := Quiver.Total.mk.inj w
@@ -190,14 +201,14 @@ theorem _root_.CategoryTheory.Functor.mapComposableArrows_obj_precomp {D : Type*
   -- By definition of `precomp`, both first arrows are `Φ.map f`.
   rfl
 
-/-- Applying a functor to the `0`-simplex `mk₀ X` gives `mk₀ (Φ.obj X)`. -/
+/-- Applying a functor to the $`0`-simplex {lean}`mk₀ X` gives {lean}`mk₀ (Φ.obj X)`. -/
 @[simp]
 theorem _root_.CategoryTheory.Functor.mapComposableArrows_obj_mk₀ {D : Type*} [Category D]
     (Φ : C ⥤ D) (X : C) :
     (Φ.mapComposableArrows 0).obj (mk₀ X) = mk₀ (Φ.obj X) :=
   ext₀ rfl
 
-/-- Applying a functor to the `1`-simplex `mk₁ f` gives `mk₁ (Φ.map f)`. -/
+/-- Applying a functor to the $`1`-simplex {lean}`mk₁ f` gives {lean}`mk₁ (Φ.map f)`. -/
 @[simp]
 theorem _root_.CategoryTheory.Functor.mapComposableArrows_obj_mk₁ {D : Type*} [Category D]
     (Φ : C ⥤ D) {X Y : C} (f : X ⟶ Y) :
@@ -231,7 +242,8 @@ private lemma postcompObj_pos (σ : ComposableArrows C n) (Y : C) {i : Fin (n + 
 private lemma postcompObj_neg (σ : ComposableArrows C n) (Y : C) {i : Fin (n + 2)}
     (hi : ¬ i.val < n + 1) : postcompObj σ Y i = Y := dite_eq_right hi
 
-/-- Append a morphism `g : σ.right ⟶ Y` at the right end of `σ : ComposableArrows C n`. -/
+/-- Append a morphism {lean}`g : σ.right ⟶ Y` at the right end of {lean}`σ : ComposableArrows C n`.
+-/
 def postcomp (σ : ComposableArrows C n) {Y : C} (g : σ.right ⟶ Y) : ComposableArrows C (n + 1) where
   obj := postcompObj σ Y
   map {i j} f :=
@@ -310,7 +322,8 @@ theorem postcomp_map_last (σ : ComposableArrows C n) {Y : C} (g : σ.right ⟶ 
     ((conj_eqToHom_iff_heq _ _ (σ.postcomp_obj_castSucc g i) (σ.postcomp_obj_last g)).mp ?_)
   simpa using σ.postcomp_map_last g i
 
-/-- Forgetting the last arrow of `σ.postcomp g` recovers `σ`, dual to `precomp_δ₀`. -/
+/-- Forgetting the last arrow of {lean}`σ.postcomp g` recovers {lean}`σ`, dual to
+{name}`precomp_δ₀`. -/
 @[simp] theorem postcomp_δlast (σ : ComposableArrows C n) {Y : C} (g : σ.right ⟶ Y) :
     (σ.postcomp g).δlast = σ := by
   refine ext_of_totalArrow fun i j hij ↦ ?_
@@ -351,8 +364,8 @@ theorem quotient_mk_obj (F : ComposableArrows C n) (i : Fin (n + 1)) :
     ⟨asIso (F.map (homOfLE (Fin.zero_le i)))⟩
 
 omit [IsGroupoid C] in
-/-- The composable arrows `mk₁ f` and `mk₁ f'` are equal exactly when `f` and `f'` are equal
-as arrows. -/
+/-- The composable arrows {lean}`mk₁ f` and {lean}`mk₁ f'` are equal exactly when {lean}`f` and
+{lean}`f'` are equal as arrows. -/
 lemma mk₁_eq_mk₁_iff {X₀ X₁ Y₀ Y₁ : C} {f : X₀ ⟶ X₁} {f' : Y₀ ⟶ Y₁} :
     mk₁ f = mk₁ f' ↔ Arrow.mk f = Arrow.mk f' :=
   arrowEquiv.apply_eq_iff_eq.symm

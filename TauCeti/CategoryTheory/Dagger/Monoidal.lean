@@ -7,6 +7,9 @@ module
 
 public import TauCeti.CategoryTheory.Dagger.Functor
 public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dagger monoidal categories and dagger tensor functors
@@ -15,26 +18,28 @@ A native monoidal structure on a dagger category is dagger compatible when whisk
 with taking daggers and the associators and unitors are unitary. Daggers then commute with
 tensor products of arrows, and tensor products and whiskerings of unitary arrows are unitary.
 
-A lax monoidal structure on a functor into a dagger category is unitary when its unit and
-tensor comparison morphisms are unitary; such a structure is automatically strong, its oplax
-comparison morphisms are the daggers of the lax ones, and these structures are stable under
-identities and composition with dagger-preserving functors. A dagger tensor functor is a
-dagger-preserving lax monoidal functor with unitary comparison morphisms. Dagger tensor functors
-form a full subcategory of Mathlib's category `LaxMonoidalFunctor` of lax monoidal functors and
-monoidal natural transformations. The pointwise dagger of a monoidal natural transformation
-between them is again monoidal, so this category is itself a dagger category, whose unitary
-arrows are exactly the monoidal natural transformations with unitary components.
+A lax monoidal structure on a functor into a dagger category is unitary when its unit and tensor
+comparison morphisms are unitary; such a structure is automatically strong, its oplax comparison
+morphisms are the daggers of the lax ones, and these structures are stable under identities and
+composition with dagger-preserving functors. A dagger tensor functor is a dagger-preserving lax
+monoidal functor with unitary comparison morphisms. Dagger tensor functors form a full subcategory
+of Mathlib's category {forward_lean (ns := CategoryTheory.NatTrans.IsMonoidal)}`LaxMonoidalFunctor`
+of lax monoidal functors and monoidal natural transformations. The pointwise dagger of a monoidal
+natural transformation between them is again monoidal, so this category is itself a dagger category,
+whose unitary arrows are exactly the monoidal natural transformations with unitary components.
 
 ## Implementation notes
 
-The bundled category `DaggerTensorFunctor` follows Mathlib's `CategoryTheory.LaxBraidedFunctor`
-in `Mathlib/CategoryTheory/Monoidal/Braided/Basic.lean`.
+The bundled category {forward (full := TauCeti.DaggerTensorFunctor)}`DaggerTensorFunctor` follows
+Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Monoidal.Braided.Basic")}`CategoryTheory.LaxBraidedFunctor`
+in {module -checked}`Mathlib.CategoryTheory.Monoidal.Braided.Basic`.
 
 ## References
 
-* P. Selinger, *Dagger compact closed categories and completely positive maps*,
+* P. Selinger, _Dagger compact closed categories and completely positive maps_,
   Electron. Notes Theor. Comput. Sci. 170 (2007), 139–163, §2.
-* D. Penneys, *Unitary dual functors for unitary multitensor categories*,
+* D. Penneys, _Unitary dual functors for unitary multitensor categories_,
   Higher Structures 4 (2020), 22–56, §2.
 -/
 
@@ -303,7 +308,7 @@ def of (F : C ⥤ D) [F.LaxMonoidal] [F.PreservesDagger] [F.IsUnitaryMonoidal] :
     DaggerTensorFunctor C D where
   toFunctor := F
 
-/-- The underlying functor of `of F` is `F`. -/
+/-- The underlying functor of {lean}`of F` is {lean}`F`. -/
 @[simp]
 lemma of_toFunctor (F : C ⥤ D) [F.LaxMonoidal] [F.PreservesDagger] [F.IsUnitaryMonoidal] :
     (of F).toFunctor = F := (rfl)
@@ -336,7 +341,7 @@ def homMk {F G : DaggerTensorFunctor C D} (f : F.toFunctor ⟶ G.toFunctor)
     [NatTrans.IsMonoidal f] : F ⟶ G :=
   InducedCategory.homMk (LaxMonoidalFunctor.homMk f)
 
-/-- The underlying natural transformation of `homMk f` is `f`. -/
+/-- The underlying natural transformation of {lean}`homMk f` is {lean}`f`. -/
 @[simp]
 lemma homMk_hom_hom {F G : DaggerTensorFunctor C D} (f : F.toFunctor ⟶ G.toFunctor)
     [NatTrans.IsMonoidal f] : (homMk f).hom.hom = f := (rfl)

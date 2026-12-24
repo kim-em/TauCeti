@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 public import TauCeti.CategoryTheory.Bicategory.Functor.Prelax
 public import TauCeti.CategoryTheory.Bicategory.LocallyInduced.Basic
 
+set_option doc.verso true
+
 /-!
 # Mapping locally induced bicategories
 
@@ -22,8 +24,12 @@ This separates preservation of induced whiskering and coherence from identifying
 of the chosen comparison data with a second representation. In particular it applies to
 singleton inclusion for represented double-category generators.
 
-The construction uses Mathlib's `PrelaxFunctor.map₂Iso`, `mapId`, and `mapComp`. The locally
-induced bicategory follows the transport construction described in `LocallyInduced.Basic`.
+The construction uses Mathlib's
+{name (full := CategoryTheory.PrelaxFunctor.map₂Iso)}`PrelaxFunctor.map₂Iso`,
+{name (full := CategoryTheory.Pseudofunctor.mapId)}`mapId`, and
+{name (full := CategoryTheory.Pseudofunctor.mapComp)}`mapComp`. The locally induced bicategory
+follows the transport construction described in
+{module}`TauCeti.CategoryTheory.Bicategory.LocallyInduced.Basic`.
 -/
 
 public section

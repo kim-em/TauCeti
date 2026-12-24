@@ -8,19 +8,22 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Calculus.Comp
 public import TauCeti.CategoryTheory.FiberedCategory.Cocleavage
 
+set_option doc.verso true
+
 /-!
 # Restriction and extension as transport in the fibers
 
-The chosen restriction and extension cells of an equipment determine a cleavage and a
-cocleavage of its source–target functor. Under the equivalence between its fibers and the
-globular hom-categories, their pullback and pushforward actions are the usual restriction
-and extension of loose arrows and globular cells. The composition comparisons are identified
-with `restrictCompIso` and `extendCompIso` on these canonical fiber objects.
+The chosen restriction and extension cells of an equipment determine a cleavage and a cocleavage of
+its source–target functor. Under the equivalence between its fibers and the globular hom-categories,
+their pullback and pushforward actions are the usual restriction and extension of loose arrows and
+globular cells. The composition comparisons are identified with
+{name}`TauCeti.IsEquipment.restrictCompIso` and {name}`TauCeti.IsEquipment.extendCompIso` on these
+canonical fiber objects.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of
-  Categories **20** (2008), no. 18, 650–738, Theorem 4.1 and §5.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of
+  Categories *20* (2008), no. 18, 650–738, Theorem 4.1 and §5.
 -/
 
 public section
@@ -115,7 +118,7 @@ theorem srcTgtCocleavage_hom {a b c d : D} (f : a ⟶ c) (g : b ⟶ d) (m : Loos
       (⟨f, g, extendCell f m g⟩ : (⟨a, b, m⟩ : LooseArrow D) ⟶ ⟨c, d, extend f m g⟩) :=
   (rfl)
 
-/-- Pullback in the restriction cleavage acts on globular cells by `restrictMap`. -/
+/-- Pullback in the restriction cleavage acts on globular cells by {name}`restrictMap`. -/
 @[simp]
 theorem srcTgtCleavage_pullback_map {a b c d : D} (f : a ⟶ c) (g : b ⟶ d)
     {n n' : LooseHom c d} (α : n ⟶ n') :
@@ -130,7 +133,7 @@ theorem srcTgtCleavage_pullback_map {a b c d : D} (f : a ⟶ c) (g : b ⟶ d)
     ((mk_comp_mk_eq_mk_iff (Category.id_comp f) (Category.id_comp g)).mpr
       (restrictMap_vcomp_restrictCell f g α)).symm
 
-/-- Pushforward in the extension cocleavage acts on globular cells by `extendMap`. -/
+/-- Pushforward in the extension cocleavage acts on globular cells by {name}`extendMap`. -/
 @[simp]
 theorem srcTgtCocleavage_pushforward_map {a b c d : D} (f : a ⟶ c) (g : b ⟶ d)
     {m m' : LooseHom a b} (α : m ⟶ m') :

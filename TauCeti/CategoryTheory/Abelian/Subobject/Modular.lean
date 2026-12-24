@@ -7,32 +7,37 @@ module
 
 public import Mathlib.Order.ModularLattice
 public import TauCeti.CategoryTheory.Abelian.ImageSubobject
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The subobject lattice of an object of an abelian category is modular
 
-For subobjects `A ≤ K` and `B` of an object of an abelian category, `(A ⊔ B) ⊓ K ≤ A ⊔ (B ⊓ K)`:
-the lattice of subobjects is modular. This is the lattice-theoretic input to the theory of length
-of objects: in a modular lattice Krull dimension is additive on intervals
-(`Order.krullDim_Icc_eq_krullDim_Icc_add_krullDim_Icc`).
+For subobjects $`A \le K` and $`B` of an object of an abelian category,
+$`(A \sqcup B) \sqcap K \le A \sqcup (B \sqcap K)`: the lattice of subobjects is modular. This is
+the lattice-theoretic input to the theory of length of objects: in a modular lattice Krull dimension
+is additive on intervals
+({name (scope := "TauCeti.Order.ModularLattice.Basic")}`Order.krullDim_Icc_eq_krullDim_Icc_add_krullDim_Icc`).
 
 ## Main results
 
-* `CategoryTheory.Subobject.isModularLattice`: the subobjects of an object of an abelian
+* {forward}`CategoryTheory.Subobject.isModularLattice`: the subobjects of an object of an abelian
   category form a modular lattice.
 
 ## Implementation notes
 
 The modular law is proved by element chasing up to refinements
-(`Mathlib.CategoryTheory.Abelian.Refinements`). A morphism factoring through `A ⊔ B`, which is the
-image of `A ⨿ B ⟶ X` (`CategoryTheory.Subobject.sup_eq_imageSubobject`), is, after precomposition
-with an epimorphism, a sum `a + b` of morphisms factoring through `A` and `B`. If it also factors
-through `K ≥ A`, then so does `b`, and the sum factors through `A ⊔ (B ⊓ K)`. The epimorphism is
-removed by `CategoryTheory.Subobject.factors_epi_comp_iff`.
+({module}`Mathlib.CategoryTheory.Abelian.Refinements`). A morphism factoring through $`A \sqcup B`,
+which is the image of $`A \amalg B \to X` ({name}`CategoryTheory.Subobject.sup_eq_imageSubobject`),
+is, after precomposition with an epimorphism, a sum $`a + b` of morphisms factoring through $`A` and
+$`B`. If it also factors through $`K \ge A`, then so does $`b`, and the sum factors through
+$`A \sqcup (B \sqcap K)`. The epimorphism is removed by
+{name}`CategoryTheory.Subobject.factors_epi_comp_iff`.
 
 ## References
 
-* S. Mac Lane, *Categories for the Working Mathematician*, 2nd ed., Springer (1998), Chapter VIII,
+* S. Mac Lane, _Categories for the Working Mathematician_, 2nd ed., Springer (1998), Chapter VIII,
   for element chasing in abelian categories.
 -/
 
@@ -46,7 +51,7 @@ namespace CategoryTheory.Subobject
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {X : C}
 
-/-- **The subobjects of an object of an abelian category form a modular lattice.** -/
+/-- *The subobjects of an object of an abelian category form a modular lattice.* -/
 instance isModularLattice : IsModularLattice (Subobject X) where
   sup_inf_le_assoc_of_le {A} B {K} hAK := by
     refine le_of_factors ?_

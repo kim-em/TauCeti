@@ -9,42 +9,51 @@ public import Mathlib.Algebra.Homology.Augment
 public import Mathlib.CategoryTheory.Abelian.Injective.Resolution
 public import Mathlib.CategoryTheory.Preadditive.Injective.Preserves
 public import TauCeti.Algebra.Homology.Single.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective resolutions: exact functors, comparison maps and short exact extensions
 
-An additive functor `F : C ⥤ D` which preserves homology and injective objects sends an injective
-resolution `I` of `Z` to an injective resolution `F.mapInjectiveResolution I` of `F.obj Z`, whose
-complex is `F` applied to the complex of `I`. The coaugmentation `F.mapResolutionι I`
-also exists without preservation of injectives; if `F` is exact, it is a quasi-isomorphism
-(`CategoryTheory.Functor.quasiIso_mapResolutionι`). This is the dual of Mathlib's
-`CategoryTheory.Functor.mapProjectiveResolution`.
+An additive functor $`F : C \longrightarrow D` which preserves homology and injective objects sends
+an injective resolution $`I` of $`Z` to an injective resolution
+{forward}`CategoryTheory.Functor.mapInjectiveResolution` $`F` $`I` of $`F(Z)`, whose complex is
+$`F` applied to the complex of $`I`. The coaugmentation
+{forward}`CategoryTheory.Functor.mapResolutionι` of $`F` applied to $`I` also exists without
+preservation of injectives; if $`F` is exact, it is a quasi-isomorphism
+({forward}`CategoryTheory.Functor.quasiIso_mapResolutionι`). This is the dual of Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Preadditive.Projective.Resolution")}`CategoryTheory.Functor.mapProjectiveResolution`.
 
-Consequently, choosing injective resolutions commutes with `F` up to homotopy: the functor
-`injectiveResolutions C ⋙ F.mapHomotopyCategory _` is naturally isomorphic to
-`F ⋙ injectiveResolutions D` (`CategoryTheory.Functor.injectiveResolutionsCompIso`). This is what
-makes right derived functors commute with such functors.
+Consequently, choosing injective resolutions commutes with $`F` up to homotopy: the functor
+{name}`CategoryTheory.injectiveResolutions` $`C` followed by
+{name}`CategoryTheory.Functor.mapHomotopyCategory` of $`F` is naturally isomorphic to
+$`F` followed by {name}`CategoryTheory.injectiveResolutions` $`D`
+({forward}`CategoryTheory.Functor.injectiveResolutionsCompIso`). This is what makes right derived
+functors commute with such functors.
 
-A morphism `f : Z ⟶ Y` lifts to a morphism of complexes from any resolution `ι : Z[0] ⟶ K` of `Z`
-to an injective resolution `I` of `Y` (`CategoryTheory.InjectiveResolution.descOfQuasiIso`), and
-two such lifts agreeing on `Z` are homotopic
-(`CategoryTheory.InjectiveResolution.homotopyOfQuasiIso`). The terms of `K` need not be injective.
-The constructions follow Mathlib's `CategoryTheory.InjectiveResolution.desc` and
-`CategoryTheory.InjectiveResolution.descHomotopy`, whose source is required to be an injective
-resolution.
-If `L` preserves homology, a morphism `L Z ⟶ Y` therefore lifts to a morphism from `L` applied to
-an injective resolution of `Z` to an injective resolution of `Y`
-(`CategoryTheory.InjectiveResolution.exists_desc_mapHomologicalComplex`).
+A morphism $`f : Z \longrightarrow Y` lifts to a morphism of complexes from any resolution
+$`\iota : Z[0] \longrightarrow K` of $`Z` to an injective resolution $`I` of $`Y`
+({forward}`CategoryTheory.InjectiveResolution.descOfQuasiIso`), and two such lifts agreeing on $`Z`
+are homotopic ({forward}`CategoryTheory.InjectiveResolution.homotopyOfQuasiIso`). The terms of $`K`
+need not be injective. The constructions follow Mathlib's
+{name}`CategoryTheory.InjectiveResolution.desc` and
+{name}`CategoryTheory.InjectiveResolution.descHomotopy`, whose source is required to be an injective
+resolution. If $`L` preserves homology, a morphism $`L Z \longrightarrow Y` therefore lifts to a
+morphism from $`L` applied to an injective resolution of $`Z` to an injective resolution of $`Y`
+({forward}`CategoryTheory.InjectiveResolution.exists_desc_mapHomologicalComplex`).
 
-The augmentation of an injective resolution `I` of `Z` is also available as
-`CategoryTheory.InjectiveResolution.ι₀ I : Z ⟶ I⁰`, whose source is `Z` itself rather than the
-degree `0` object of the single complex on `Z`, so that it composes with morphisms out of `Z`
-without unfolding the single complex. For a short exact sequence `0 ⟶ X ⟶ I ⟶ Q ⟶ 0` with `I`
-injective, an injective resolution `R` of `Q` extends to the injective resolution
-`X ⟶ I ⟶ R⁰ ⟶ R¹ ⟶ ⋯` of `X` (`CategoryTheory.InjectiveResolution.ofShortExact`). A map of such
-short exact sequences induces a map of the extended resolutions, the middle map in degree `0` and
-the comparison of the resolutions of the quotients in positive degrees
-(`CategoryTheory.InjectiveResolution.ofShortExactMap`).
+The augmentation of an injective resolution $`I` of $`Z` is also available as
+{forward}`CategoryTheory.InjectiveResolution.ι₀` $`I : Z \longrightarrow I^0`, whose source is $`Z`
+itself rather than the degree $`0` object of the single complex on $`Z`, so that it composes with
+morphisms out of $`Z` without unfolding the single complex. For a short exact sequence
+$`0 \longrightarrow X \longrightarrow I \longrightarrow Q \longrightarrow 0` with $`I` injective, an
+injective resolution $`R` of $`Q` extends to the injective resolution
+$`X \longrightarrow I \longrightarrow R^0 \longrightarrow R^1 \longrightarrow \cdots` of $`X`
+({forward}`CategoryTheory.InjectiveResolution.ofShortExact`). A map of such short exact sequences
+induces a map of the extended resolutions, the middle map in degree $`0` and the comparison of the
+resolutions of the quotients in positive degrees
+({forward}`CategoryTheory.InjectiveResolution.ofShortExactMap`).
 -/
 
 public section
@@ -62,29 +71,33 @@ variable {C : Type u} [Category.{v} C] [HasZeroObject C] [Preadditive C]
 
 variable (F : C ⥤ D) [F.Additive]
 
-/-- The image under `F` of the coaugmentation `X[0] ⟶ I` of an injective resolution of `X`, a
-morphism from `(F X)[0]` to the complex `F(I)`. When `F` is exact it is a resolution of `F.obj X`
-(`CategoryTheory.Functor.quasiIso_mapResolutionι`), whose terms need not be injective. -/
+/-- The image under {lean}`F` of the coaugmentation $`X[0] \longrightarrow I` of an injective
+resolution of {lean}`X`, a morphism from $`F(X)[0]` to the complex $`F(I)`. When {lean}`F` is exact
+it is a resolution of {lean}`F.obj X` ({forward}`CategoryTheory.Functor.quasiIso_mapResolutionι`),
+whose terms need not be injective. -/
 noncomputable def mapResolutionι {X : C} (I : InjectiveResolution X) :
     (single₀ D).obj (F.obj X) ⟶ (F.mapHomologicalComplex _).obj I.cocomplex :=
   (HomologicalComplex.singleMapHomologicalComplex F _ 0).inv.app X ≫
     (F.mapHomologicalComplex _).map I.ι
 
-/-- `F.mapResolutionι I` is `F` applied to the coaugmentation of `I`, after identifying `F`
-applied to the single complex on `X` with the single complex on `F.obj X`. -/
+/-- {lean}`F.mapResolutionι I` is {lean}`F` applied to the coaugmentation of {lean}`I`, after
+identifying {lean}`F` applied to the single complex on {lean}`X` with the single complex on
+{lean}`F.obj X`. -/
 lemma mapResolutionι_def {X : C} (I : InjectiveResolution X) :
     F.mapResolutionι I = (HomologicalComplex.singleMapHomologicalComplex F _ 0).inv.app X ≫
       (F.mapHomologicalComplex _).map I.ι :=
   (rfl)
 
-/-- In degree zero, `F.mapResolutionι I` is `F` applied to the coaugmentation of `I`. -/
+/-- In degree zero, {lean}`F.mapResolutionι I` is {lean}`F` applied to the coaugmentation of
+{lean}`I`. -/
 @[simp]
 lemma mapResolutionι_f_zero {X : C} (I : InjectiveResolution X) :
     (F.mapResolutionι I).f 0 = F.map (I.ι.f 0) :=
   singleMapHomologicalComplex_inv_app_comp_map_f_zero F I.ι
 
-/-- Applying `F` to a morphism of injective resolutions compatible with `f : X ⟶ Y` gives a
-morphism of the image resolutions compatible with `F.map f`. -/
+/-- Applying {lean}`F` to a morphism of injective resolutions compatible with
+$`f : X \longrightarrow Y` gives a morphism of the image resolutions compatible with
+{lean}`F.map f`. -/
 @[reassoc]
 lemma mapResolutionι_comp_map {X Y : C} (f : X ⟶ Y) (I : InjectiveResolution X)
     (J : InjectiveResolution Y) (φ : I.cocomplex ⟶ J.cocomplex)
@@ -99,7 +112,8 @@ lemma mapResolutionι_comp_map {X Y : C} (f : X ⟶ Y) (I : InjectiveResolution 
 
 variable [CategoryWithHomology D]
 
-/-- An exact functor sends an injective resolution of `X` to a resolution of `F.obj X`. -/
+/-- An exact functor sends an injective resolution of {lean}`X` to a resolution of {lean}`F.obj X`.
+-/
 instance quasiIso_mapResolutionι [F.PreservesHomology] {X : C} (I : InjectiveResolution X) :
     QuasiIso (F.mapResolutionι I) := by
   have : QuasiIso ((F.mapHomologicalComplex (ComplexShape.up ℕ)).map I.ι) :=
@@ -107,11 +121,11 @@ instance quasiIso_mapResolutionι [F.PreservesHomology] {X : C} (I : InjectiveRe
   dsimp only [mapResolutionι]
   infer_instance
 
-/-- An additive functor `F` which preserves homology and sends injective objects to injective
-objects sends an injective resolution of `Z` to an injective resolution of `F.obj Z`.
+/-- An additive functor {lean}`F` which preserves homology and sends injective objects to injective
+objects sends an injective resolution of {lean}`Z` to an injective resolution of {lean}`F.obj Z`.
 
-The body is exposed so that the complex of the image is definitionally `F` applied to the complex
-of `I`, as `injectiveResolutionsCompIso` requires. -/
+The body is exposed so that the complex of the image is definitionally {lean}`F` applied to the
+complex of {lean}`I`, as {forward}`injectiveResolutionsCompIso` requires. -/
 @[expose, simps cocomplex]
 noncomputable def mapInjectiveResolution (F : C ⥤ D) [F.Additive]
     [F.PreservesInjectiveObjects] [F.PreservesHomology] {Z : C} (I : InjectiveResolution Z) :
@@ -121,15 +135,15 @@ noncomputable def mapInjectiveResolution (F : C ⥤ D) [F.Additive]
   ι := F.mapResolutionι I
   quasiIso := inferInstance
 
-/-- When `F` also preserves homology and injective objects, `F.mapResolutionι I` is the
-coaugmentation of the injective resolution `F.mapInjectiveResolution I`. -/
+/-- When {lean}`F` also preserves homology and injective objects, {lean}`F.mapResolutionι I` is the
+coaugmentation of the injective resolution {lean}`F.mapInjectiveResolution I`. -/
 lemma mapInjectiveResolution_ι (F : C ⥤ D) [F.Additive]
     [F.PreservesInjectiveObjects] [F.PreservesHomology] {X : C} (I : InjectiveResolution X) :
     (F.mapInjectiveResolution I).ι = F.mapResolutionι I :=
   (rfl)
 
-/-- In degree zero, the coaugmentation of `F.mapInjectiveResolution I` is `F` applied to that
-of `I`. -/
+/-- In degree zero, the coaugmentation of {lean}`F.mapInjectiveResolution I` is {lean}`F` applied to
+that of {lean}`I`. -/
 @[simp]
 lemma mapInjectiveResolution_ι_f_zero (F : C ⥤ D) [F.Additive]
     [F.PreservesInjectiveObjects] [F.PreservesHomology] {Z : C} (I : InjectiveResolution Z) :
@@ -143,8 +157,8 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasInjectiveResolutions C]
   (F : C ⥤ D) [F.Additive] [F.PreservesInjectiveObjects] [F.PreservesHomology]
 
 /-- Choosing injective resolutions commutes, up to homotopy, with an additive functor preserving
-homology and injective objects: `F` applied to the chosen resolution of `X` is homotopy
-equivalent to the chosen resolution of `F.obj X`, naturally in `X`. -/
+homology and injective objects: {lean}`F` applied to the chosen resolution of $`X` is homotopy
+equivalent to the chosen resolution of $`F(X)`, naturally in $`X`. -/
 noncomputable def injectiveResolutionsCompIso :
     injectiveResolutions C ⋙ F.mapHomotopyCategory _ ≅ F ⋙ injectiveResolutions D :=
   NatIso.ofComponents
@@ -166,8 +180,9 @@ noncomputable def injectiveResolutionsCompIso :
             ((congrArg F.map (InjectiveResolution.desc_commutes_zero f _ _)).trans
               (F.map_comp _ _)))).symm)
 
-/-- The comparison `injectiveResolutionsCompIso` at `X` is the homotopy equivalence between `F`
-applied to the chosen resolution of `X` and the chosen resolution of `F.obj X`. -/
+/-- The comparison {name}`injectiveResolutionsCompIso` at {lean}`X` is the homotopy equivalence
+between {lean}`F` applied to the chosen resolution of {lean}`X` and the chosen resolution of
+{lean}`F.obj X`. -/
 @[simp]
 lemma injectiveResolutionsCompIso_hom_app (X : C) :
     (F.injectiveResolutionsCompIso).hom.app X =
@@ -210,26 +225,29 @@ section Augmentation
 variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasZeroMorphisms C]
   {Z : C} (I : InjectiveResolution Z)
 
-/-- The augmentation `Z ⟶ I⁰` of an injective resolution, with source `Z` itself rather than the
-degree `0` object of the single complex on `Z`, as for `I.ι.f 0`. -/
+/-- The augmentation $`Z \longrightarrow I^0` of an injective resolution, with source {lean}`Z`
+itself rather than the degree $`0` object of the single complex on {lean}`Z`, as for
+{lean}`I.ι.f 0`. -/
 def ι₀ : Z ⟶ I.cocomplex.X 0 :=
   (fromSingle₀Equiv _ _ I.ι).val
 
-/-- The augmentation `Z ⟶ I⁰` composed with the differential `I⁰ ⟶ I¹` vanishes. -/
+/-- The augmentation $`Z \longrightarrow I^0` composed with the differential
+$`I^0 \longrightarrow I^1` vanishes. -/
 @[reassoc (attr := simp)]
 lemma ι₀_comp_d : I.ι₀ ≫ I.cocomplex.d 0 1 = 0 :=
   (fromSingle₀Equiv _ _ I.ι).property
 
-/-- The degree `0` component of the augmentation `I.ι` is `I.ι₀`. -/
+/-- The degree $`0` component of the augmentation {lean}`I.ι` is {lean}`I.ι₀`. -/
 lemma ι_f_zero : I.ι.f 0 = I.ι₀ :=
   (rfl)
 
-/-- `I.ι₀` is the morphism `Z ⟶ I⁰` corresponding to the augmentation `I.ι` of `I`. -/
+/-- {lean}`I.ι₀` is the morphism $`Z \longrightarrow I^0` corresponding to the augmentation
+{lean}`I.ι` of {lean}`I`. -/
 @[simp]
 lemma fromSingle₀Equiv_ι : fromSingle₀Equiv _ _ I.ι = ⟨I.ι₀, I.ι₀_comp_d⟩ :=
   (rfl)
 
-/-- The augmentation `Z ⟶ I⁰` of an injective resolution is a monomorphism. -/
+/-- The augmentation $`Z \longrightarrow I^0` of an injective resolution is a monomorphism. -/
 -- `I.ι₀` is `I.ι.f 0` by unfolding `fromSingle₀Equiv`, and the source `((single₀ C).obj Z).X 0`
 -- of `I.ι.f 0` is `Z` by unfolding `single₀`, so Mathlib's instance for `I.ι.f 0` applies
 instance : Mono I.ι₀ := inferInstanceAs (Mono (I.ι.f 0))
@@ -238,14 +256,15 @@ end Augmentation
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
-/-- An injective resolution `Z ⟶ I⁰ ⟶ I¹` is exact at `I⁰`. -/
+/-- An injective resolution $`Z \longrightarrow I^0 \longrightarrow I^1` is exact at $`I^0`. -/
 -- Mathlib's `exact₀` is stated for `I.ι.f 0`, whose source `((single₀ C).obj Z).X 0` is `Z` by
 -- unfolding `single₀`; `I.ι₀` is `I.ι.f 0` by unfolding `fromSingle₀Equiv`
 lemma exact_ι₀ {Z : C} (I : InjectiveResolution Z) :
     (ShortComplex.mk _ _ I.ι₀_comp_d).Exact :=
   I.exact₀
 
-/-- The comparison `desc f I J` of injective resolutions lifts `f` along the augmentations. -/
+/-- The comparison {lean}`desc f I J` of injective resolutions lifts {lean}`f` along the
+augmentations. -/
 @[reassoc (attr := simp)]
 lemma ι₀_comp_desc_f_zero {Y Z : C} (f : Z ⟶ Y)
     (I : InjectiveResolution Y) (J : InjectiveResolution Z) :
@@ -257,11 +276,14 @@ section ShortExact
 variable {S : ShortComplex C} (hS : S.ShortExact) [Injective S.X₂]
   (R : InjectiveResolution S.X₃)
 
-/-- For a short exact sequence `0 ⟶ X ⟶ I ⟶ Q ⟶ 0` with `I` injective, the injective resolution
-`X ⟶ I ⟶ R⁰ ⟶ R¹ ⟶ ⋯` of `X` obtained from an injective resolution `R` of `Q`.
+/-- For a short exact sequence
+$`0 \longrightarrow X \longrightarrow I \longrightarrow Q \longrightarrow 0` with $`I` injective,
+the injective resolution
+$`X \longrightarrow I \longrightarrow R^0 \longrightarrow R^1 \longrightarrow \cdots` of {name}`X`
+obtained from an injective resolution {lean}`R` of $`Q`.
 
-The body is exposed so that the degree `0` object of the complex is definitionally `I`, as the
-statement of `ofShortExact_ι₀` requires. -/
+The body is exposed so that the degree $`0` object of the complex is definitionally $`I`, as the
+statement of {forward}`ofShortExact_ι₀` requires. -/
 @[expose]
 def ofShortExact : InjectiveResolution S.X₁ where
   cocomplex := R.cocomplex.augment (S.g ≫ R.ι₀) (by simp)
@@ -297,23 +319,24 @@ def ofShortExact : InjectiveResolution S.X₁ where
         HomologicalComplex.exactAt_iff' _ (n + 1) (n + 2) (n + 3) (by simp) (by simp)]
       exact R.exact_succ n⟩
 
-/-- The complex of `R.ofShortExact hS` is that of `R`, augmented by `S.g ≫ R.ι₀ : I ⟶ R⁰`. -/
+/-- The complex of {lean}`R.ofShortExact hS` is that of {lean}`R`, augmented by
+{lean}`S.g ≫ R.ι₀` $`: I \longrightarrow R^0`. -/
 @[simp]
 lemma ofShortExact_cocomplex :
     (R.ofShortExact hS).cocomplex = R.cocomplex.augment (S.g ≫ R.ι₀) (by simp) :=
   (rfl)
 
-/-- The augmentation `X ⟶ I` of `R.ofShortExact hS` is `S.f`. -/
+/-- The augmentation $`X \longrightarrow I` of {lean}`R.ofShortExact hS` is {lean}`S.f`. -/
 @[simp]
 lemma ofShortExact_ι₀ : (R.ofShortExact hS).ι₀ = S.f :=
   congrArg Subtype.val ((fromSingle₀Equiv _ _).apply_symm_apply _)
 
-/-- The differential `I ⟶ R⁰` of `R.ofShortExact hS` is `S.g ≫ R.ι₀`. -/
+/-- The differential $`I \longrightarrow R^0` of {lean}`R.ofShortExact hS` is {lean}`S.g ≫ R.ι₀`. -/
 @[simp]
 lemma ofShortExact_cocomplex_d_zero_one : (R.ofShortExact hS).cocomplex.d 0 1 = S.g ≫ R.ι₀ :=
   (rfl)
 
-/-- In positive degrees, the differentials of `R.ofShortExact hS` are those of `R`. -/
+/-- In positive degrees, the differentials of {lean}`R.ofShortExact hS` are those of {lean}`R`. -/
 @[simp]
 lemma ofShortExact_cocomplex_d_succ_succ (i j : ℕ) :
     (R.ofShortExact hS).cocomplex.d (i + 1) (j + 1) = R.cocomplex.d i j :=
@@ -322,10 +345,10 @@ lemma ofShortExact_cocomplex_d_succ_succ (i j : ℕ) :
 variable {T : ShortComplex C} (hT : T.ShortExact) [Injective T.X₂] (φ : S ⟶ T)
   (Q : InjectiveResolution T.X₃)
 
-/-- The comparison `R.ofShortExact hS ⟶ Q.ofShortExact hT` of extended injective resolutions
-induced by a map `φ : S ⟶ T` of short exact sequences with injective middle terms. It is the
-middle map `φ.τ₂` in degree `0` and the comparison `desc φ.τ₃ Q R` of the resolutions of the
-quotients in positive degrees. -/
+/-- The comparison {lean}`R.ofShortExact hS` $`\longrightarrow` {lean}`Q.ofShortExact hT` of
+extended injective resolutions induced by a map $`\varphi : S \longrightarrow T` of short exact
+sequences with injective middle terms. It is the middle map {lean}`φ.τ₂` in degree $`0` and the
+comparison {lean}`desc φ.τ₃ Q R` of the resolutions of the quotients in positive degrees. -/
 def ofShortExactMap : (R.ofShortExact hS).cocomplex ⟶ (Q.ofShortExact hT).cocomplex where
   f
     | 0 => φ.τ₂
@@ -346,19 +369,21 @@ def ofShortExactMap : (R.ofShortExact hS).cocomplex ⟶ (Q.ofShortExact hT).coco
       rw [ofShortExact_cocomplex_d_succ_succ, ofShortExact_cocomplex_d_succ_succ]
       exact (desc φ.τ₃ Q R).comm n (n + 1)
 
-/-- The degree `0` component of `R.ofShortExactMap hS hT φ Q` is the middle map `φ.τ₂`. -/
+/-- The degree $`0` component of {lean}`R.ofShortExactMap hS hT φ Q` is the middle map {lean}`φ.τ₂`.
+-/
 @[simp]
 lemma ofShortExactMap_f_zero : (R.ofShortExactMap hS hT φ Q).f 0 = φ.τ₂ :=
   (rfl)
 
-/-- In degree `n + 1`, `R.ofShortExactMap hS hT φ Q` is the comparison of the resolutions of the
-quotients in degree `n`. -/
+/-- In degree $`n + 1`, {lean}`R.ofShortExactMap hS hT φ Q` is the comparison of the resolutions of
+the quotients in degree {lean}`n`. -/
 @[simp]
 lemma ofShortExactMap_f_succ (n : ℕ) :
     (R.ofShortExactMap hS hT φ Q).f (n + 1) = (desc φ.τ₃ Q R).f n :=
   (rfl)
 
-/-- `R.ofShortExactMap hS hT φ Q` is compatible with the augmentations: it lifts `φ.τ₁`. -/
+/-- {lean}`R.ofShortExactMap hS hT φ Q` is compatible with the augmentations: it lifts {lean}`φ.τ₁`.
+-/
 @[reassoc]
 lemma ofShortExact_ι₀_comp_ofShortExactMap_f_zero :
     (R.ofShortExact hS).ι₀ ≫ (R.ofShortExactMap hS hT φ Q).f 0 =
@@ -366,9 +391,10 @@ lemma ofShortExact_ι₀_comp_ofShortExactMap_f_zero :
   rw [ofShortExactMap_f_zero, ofShortExact_ι₀, ofShortExact_ι₀]
   exact φ.comm₁₂.symm
 
-/-- `R.ofShortExactMap hS hT φ Q` is compatible with the augmentations `ι`: it lifts `φ.τ₁`. This
-is the form of the compatibility hypothesis `comm` of `isoRightDerivedObj_inv_naturality` and of
-the conclusion of `desc_commutes_zero`. -/
+/-- {lean}`R.ofShortExactMap hS hT φ Q` is compatible with the augmentations {name}`ι`: it lifts
+{lean}`φ.τ₁`. This is the form of the compatibility hypothesis {name}`comm` of
+{name (scope := "Mathlib.CategoryTheory.Abelian.RightDerived")}`CategoryTheory.InjectiveResolution.isoRightDerivedObj_inv_naturality`
+and of the conclusion of {name}`desc_commutes_zero`. -/
 -- `I.ι.f 0` is `I.ι₀` by unfolding `fromSingle₀Equiv`, and the source `((single₀ C).obj Z).X 0`
 -- of `I.ι.f 0` is `Z` by unfolding `single₀`, so the `ι₀` form of the law has this type
 @[reassoc]
@@ -377,8 +403,9 @@ lemma ofShortExact_ι_f_zero_comp_ofShortExactMap_f_zero :
       φ.τ₁ ≫ (Q.ofShortExact hT).ι.f 0 :=
   R.ofShortExact_ι₀_comp_ofShortExactMap_f_zero hS hT φ Q
 
-/-- The augmentations `ι` of the extended resolutions intertwine `R.ofShortExactMap hS hT φ Q` and
-`φ.τ₁`, as `desc_commutes` does for `desc`. -/
+/-- The augmentations {name}`ι` of the extended resolutions intertwine
+{lean}`R.ofShortExactMap hS hT φ Q` and {lean}`φ.τ₁`, as {name}`desc_commutes` does for
+{name}`desc`. -/
 @[reassoc (attr := simp)]
 lemma ofShortExact_ι_comp_ofShortExactMap :
     (R.ofShortExact hS).ι ≫ R.ofShortExactMap hS hT φ Q =
@@ -393,7 +420,7 @@ section Desc
 variable {Y Z : C} {K : CochainComplex C ℕ} (f : Z ⟶ Y) (I : InjectiveResolution Y)
   (ι : (single₀ C).obj Z ⟶ K) [QuasiIso ι]
 
-/-- The degree `0` component of `descOfQuasiIso`. -/
+/-- The degree $`0` component of {forward}`descOfQuasiIso`. -/
 private def descOfQuasiIsoFZero : K.X 0 ⟶ I.cocomplex.X 0 :=
   Injective.factorThru (((single₀ C).map f).f 0 ≫ I.ι.f 0) (ι.f 0)
 
@@ -401,7 +428,7 @@ private lemma ι_f_zero_descOfQuasiIsoFZero :
     ι.f 0 ≫ descOfQuasiIsoFZero f I ι = ((single₀ C).map f).f 0 ≫ I.ι.f 0 :=
   Injective.comp_factorThru _ _
 
-/-- The degree `1` component of `descOfQuasiIso`. -/
+/-- The degree $`1` component of {forward}`descOfQuasiIso`. -/
 private def descOfQuasiIsoFOne : K.X 1 ⟶ I.cocomplex.X 1 :=
   (exact_f_zero_of_quasiIsoAt ι).descToInjective
     (descOfQuasiIsoFZero f I ι ≫ I.cocomplex.d 0 1)
@@ -412,10 +439,11 @@ private lemma d_descOfQuasiIsoFOne :
     K.d 0 1 ≫ descOfQuasiIsoFOne f I ι = descOfQuasiIsoFZero f I ι ≫ I.cocomplex.d 0 1 :=
   (exact_f_zero_of_quasiIsoAt ι).comp_descToInjective _ _
 
-/-- **Lifting to an injective resolution.** A morphism `f : Z ⟶ Y` lifts to a morphism of
-complexes from any resolution `ι : Z[0] ⟶ K` of `Z` to an injective resolution `I` of `Y`
-(`CategoryTheory.InjectiveResolution.ι_comp_descOfQuasiIso`). The terms of `K` need not be
-injective. -/
+/-- *Lifting to an injective resolution.* A morphism $`f : Z \longrightarrow Y` lifts to a morphism
+of complexes from any resolution $`\iota : Z[0] \longrightarrow K` of {lean}`Z` to an injective
+resolution {lean}`I` of {lean}`Y`
+({forward}`CategoryTheory.InjectiveResolution.ι_comp_descOfQuasiIso`). The terms of {lean}`K` need
+not be injective. -/
 def descOfQuasiIso : K ⟶ I.cocomplex :=
   mkHom _ _ (descOfQuasiIsoFZero f I ι) (descOfQuasiIsoFOne f I ι)
     (d_descOfQuasiIsoFOne f I ι) fun n ⟨_, g', w⟩ ↦
@@ -423,7 +451,7 @@ def descOfQuasiIso : K ⟶ I.cocomplex :=
           (by simp [reassoc_of% w]),
         (exact_succ_of_quasiIsoAt ι n).comp_descToInjective _ _⟩
 
-/-- The lift `descOfQuasiIso f I ι` is compatible with `f` and the two resolutions. -/
+/-- The lift {lean}`descOfQuasiIso f I ι` is compatible with {lean}`f` and the two resolutions. -/
 @[reassoc (attr := simp)]
 lemma ι_comp_descOfQuasiIso : ι ≫ descOfQuasiIso f I ι = (single₀ C).map f ≫ I.ι := by
   refine HomologicalComplex.hom_ext _ _ fun n ↦ ?_
@@ -438,10 +466,13 @@ section Map
 variable {D : Type u'} [Category.{v'} D] [Abelian D] (L : D ⥤ C) [L.Additive]
   [L.PreservesHomology]
 
-/-- **Lifting along a functor.** If `L` preserves homology, a morphism `φ : L Z ⟶ Y` lifts to a
-morphism of complexes from `L` applied to an injective resolution `R` of `Z` to an injective
-resolution `I` of `Y`, compatible with `φ` and the two augmentations. It is
-`CategoryTheory.InjectiveResolution.descOfQuasiIso` applied to the resolution `L R` of `L Z`. -/
+/-- *Lifting along a functor.* If {lean}`L` preserves homology, a morphism
+$`\varphi : L Z \longrightarrow Y` lifts to a morphism of complexes from {lean}`L` applied to an
+injective resolution {lean}`R` of {lean}`Z` to an injective resolution {lean}`I` of {lean}`Y`,
+compatible with {lean}`φ` and the two augmentations. It is
+{name}`CategoryTheory.InjectiveResolution.descOfQuasiIso` applied to the resolution $`L(R)` of
+$`L(Z)`.
+-/
 lemma exists_desc_mapHomologicalComplex {Z : D} {Y : C} (φ : L.obj Z ⟶ Y)
     (R : InjectiveResolution Z) (I : InjectiveResolution Y) :
     ∃ ψ : (L.mapHomologicalComplex _).obj R.cocomplex ⟶ I.cocomplex,
@@ -459,7 +490,8 @@ section Homotopy
 variable {Y : C} {K : CochainComplex C ℕ} {I : InjectiveResolution Y} {Z : C}
   (ι : (single₀ C).obj Z ⟶ K) [QuasiIso ι]
 
-/-- The degree `0` component of `homotopyZeroOfQuasiIso`. -/
+/-- The degree $`0` component of
+{forward}`CategoryTheory.InjectiveResolution.homotopyZeroOfQuasiIso`. -/
 private def homotopyZeroOfQuasiIsoZero (g : K ⟶ I.cocomplex) (hg : ι ≫ g = 0) :
     K.X 1 ⟶ I.cocomplex.X 0 :=
   (exact_f_zero_of_quasiIsoAt ι).descToInjective (g.f 0) congr($(hg).f 0)
@@ -468,8 +500,8 @@ private lemma d_homotopyZeroOfQuasiIsoZero (g : K ⟶ I.cocomplex) (hg : ι ≫ 
     K.d 0 1 ≫ homotopyZeroOfQuasiIsoZero ι g hg = g.f 0 :=
   (exact_f_zero_of_quasiIsoAt ι).comp_descToInjective _ _
 
-/-- A morphism from a resolution of `Z` to an injective resolution, which vanishes on `Z`, is
-homotopic to zero. -/
+/-- A morphism from a resolution of {lean}`Z` to an injective resolution, which vanishes on
+{lean}`Z`, is homotopic to zero. -/
 private def homotopyZeroOfQuasiIso (g : K ⟶ I.cocomplex) (hg : ι ≫ g = 0) : Homotopy g 0 :=
   Homotopy.mkCoinductive _ (homotopyZeroOfQuasiIsoZero ι g hg)
     (d_homotopyZeroOfQuasiIsoZero ι g hg).symm
@@ -487,8 +519,9 @@ private def homotopyZeroOfQuasiIso (g : K ⟶ I.cocomplex) (hg : ι ≫ g = 0) :
           rw [(exact_succ_of_quasiIsoAt ι (n + 1)).comp_descToInjective]
           abel⟩
 
-/-- **Lifts to an injective resolution are unique up to homotopy.** Two morphisms from a
-resolution `ι : Z[0] ⟶ K` of `Z` to an injective resolution which agree on `Z` are homotopic. -/
+/-- *Lifts to an injective resolution are unique up to homotopy.* Two morphisms from a resolution
+$`\iota : Z[0] \longrightarrow K` of {lean}`Z` to an injective resolution which agree on {lean}`Z`
+are homotopic. -/
 def homotopyOfQuasiIso (g h : K ⟶ I.cocomplex) (hgh : ι ≫ g = ι ≫ h) : Homotopy g h :=
   Homotopy.equivSubZero.symm
     (homotopyZeroOfQuasiIso ι (g - h) (by rw [Preadditive.comp_sub, hgh, sub_self]))

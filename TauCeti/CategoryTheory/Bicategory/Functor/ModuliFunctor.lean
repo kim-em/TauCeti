@@ -8,6 +8,9 @@ module
 public import TauCeti.CategoryTheory.Bicategory.Functor.LocallyDiscrete
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Cat
 public import TauCeti.CategoryTheory.IsomorphismClasses
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The functor of fibre isomorphism classes
@@ -19,10 +22,11 @@ functors. On the opposite of a site this gives the moduli presheaf.
 
 ## Main definitions
 
-* `CategoryTheory.Pseudofunctor.moduliFunctor`: the functor of fibre isomorphism classes.
-* `CategoryTheory.Pseudofunctor.moduliLift`: functions on fibre objects that are invariant under
-  isomorphism descend to isomorphism classes.
-* `CategoryTheory.Pseudofunctor.StrongTrans.moduliFunctorMap`: the induced natural transformation.
+* {forward}`CategoryTheory.Pseudofunctor.moduliFunctor`: the functor of fibre isomorphism classes.
+* {forward}`CategoryTheory.Pseudofunctor.moduliLift`: functions on fibre objects that are invariant
+  under isomorphism descend to isomorphism classes.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.moduliFunctorMap`: the induced natural
+  transformation.
 
 ## References
 

@@ -13,6 +13,8 @@ import TauCeti.CategoryTheory.Bicategory.Path.Map
 import TauCeti.CategoryTheory.Bicategory.Path.Functor
 import Mathlib.CategoryTheory.Bicategory.Strict.Pseudofunctor
 
+set_option doc.verso true
+
 /-!
 # Evaluation of paths of specified adjunctions
 
@@ -30,13 +32,13 @@ composites. Neither formula requires a strict ambient bicategory.
 
 We use the original objects and an explicitly supplied generating quiver. No second quiver
 instance is installed on the ambient bicategory. Evaluation and its comparisons reuse path
-evaluation in `CategoryTheory.Bicategory.Adj`.
+evaluation in {name}`CategoryTheory.Bicategory.Adj`.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Example 3.10.
-* Mathlib's `CategoryTheory.Bicategory.Adj`, by Joël Riou.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Example 3.10.
+* Mathlib's {name}`CategoryTheory.Bicategory.Adj`, by Joël Riou.
 -/
 
 public section
@@ -344,10 +346,11 @@ section Mates
 
 variable {e f : B}
 
-/-- Taking mates commutes with vertical pasting along paths of specified adjunctions.
-The comparisons identify evaluation of each concatenation with the specified composite
-adjunction, and the right-adjoint comparisons reverse direction. Mathlib calls this
-`hcomp`, orienting adjunctions horizontally. Here they are the vertical boundaries. -/
+/-- Taking mates commutes with vertical pasting along paths of specified adjunctions. The
+comparisons identify evaluation of each concatenation with the specified composite adjunction, and
+the right-adjoint comparisons reverse direction. Mathlib calls this
+{name (full := CategoryTheory.Bicategory.leftAdjointSquare.hcomp)}`hcomp`, orienting adjunctions
+horizontally. Here they are the vertical boundaries. -/
 theorem mateEquiv_evalAdjunctionComp
     (p₁ : @Path B (adjunctionQuiver B) a b)
     (p₂ : @Path B (adjunctionQuiver B) d e)
@@ -375,9 +378,10 @@ theorem mateEquiv_evalAdjunctionComp
   simpa only [Adj.lIso_hom, Adj.lIso_inv, Adj.rIso_hom, Adj.rIso_inv,
     Iso.symm_hom, Iso.symm_inv, Adj.comp_adj, hpaste] using h
 
-/-- Taking mates commutes with horizontal pasting on evaluated path boundaries, including
-the comparison maps for empty paths. Mathlib calls this pasting `vcomp`, with its displayed
-axes transposed from the convention in which adjunctions are vertical. -/
+/-- Taking mates commutes with horizontal pasting on evaluated path boundaries, including the
+comparison maps for empty paths. Mathlib calls this pasting
+{name (full := CategoryTheory.Bicategory.leftAdjointSquare.vcomp)}`vcomp`, with its displayed axes
+transposed from the convention in which adjunctions are vertical. -/
 theorem mateEquiv_evalComp
     (p₁ : Path a c) (p₂ : Path c e) (q₁ : Path b d) (q₂ : Path d f)
     (F : Adj.Hom a b) (G : Adj.Hom c d) (H : Adj.Hom e f)

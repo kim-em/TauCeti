@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Span.Basic
 
+set_option doc.verso true
+
 /-!
 # Terminal spans from binary products
 

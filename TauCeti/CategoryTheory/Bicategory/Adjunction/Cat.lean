@@ -8,22 +8,32 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Adjunction.Cat
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.Pseudofunctor
 import TauCeti.CategoryTheory.Category.Cat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Adjunctions and adjoint equivalences in `Cat`
+# Adjunctions and adjoint equivalences in
+{forward_lean (ns := CategoryTheory.Bicategory.Equivalence)}`Cat`
 
-`Bicategory.Equivalence.toEquivalence` converts an adjoint equivalence in `Cat` to an ordinary
-equivalence of categories with the given unit and counit.
+{forward (full := CategoryTheory.Bicategory.Equivalence.toEquivalence)}`Bicategory.Equivalence.toEquivalence`
+converts an adjoint equivalence in {forward_lean (ns := CategoryTheory.Bicategory.Equivalence)}`Cat`
+to an ordinary equivalence of categories with the given unit and counit.
 
-A pseudofunctor `P` into `Cat` sends any specified adjunction in `B` to an ordinary adjunction
-via `CategoryTheory.Adjunction.ofCat (P.mapAdjunction adj)`, and
-`CategoryTheory.Adjunction.ofCat_congr_heq` gives heterogeneous congruence for `Adjunction.ofCat`
-across equal `1`-morphisms in `Cat`.
-When `P` is a `StrictlyUnitaryPseudofunctor`, this construction preserves identity adjunctions up to
-heterogeneous equality (`ofCat_mapAdjunction_id_heq`). When `P` is a `StrictPseudofunctor`, the
-unit and counit of the induced ordinary adjunction agree heterogeneously with
-`(P.map₂ adj.unit).toNatTrans` and `(P.map₂ adj.counit).toNatTrans`, and the construction also
-preserves composite adjunctions up to heterogeneous equality.
+A pseudofunctor $`P` into {forward_lean (ns := CategoryTheory.Bicategory.Equivalence)}`Cat` sends
+any specified adjunction in $`B` to an ordinary adjunction via
+{name}`CategoryTheory.Adjunction.ofCat` applied to the image (P.mapAdjunction) of the adjunction
+$`adj` under $`P`, and {forward}`CategoryTheory.Adjunction.ofCat_congr_heq` gives heterogeneous
+congruence for {name (full := CategoryTheory.Adjunction.ofCat)}`Adjunction.ofCat` across equal
+$`1`-morphisms in {forward_lean (ns := CategoryTheory.Bicategory.Equivalence)}`Cat`. When $`P` is a
+{forward_lean (ns := CategoryTheory.Bicategory.Equivalence)}`StrictlyUnitaryPseudofunctor`, this
+construction preserves identity adjunctions up to heterogeneous equality
+({forward (full := CategoryTheory.StrictlyUnitaryPseudofunctor.ofCat_mapAdjunction_id_heq)}`ofCat_mapAdjunction_id_heq`).
+When $`P` is a {forward_lean (ns := CategoryTheory.Bicategory.Equivalence)}`StrictPseudofunctor`,
+the unit and counit of the induced ordinary adjunction agree heterogeneously with the natural
+transformation underlying $`P(\eta)`, where $`\eta` is the unit of $`adj` and the natural
+transformation underlying $`P(\varepsilon)`, where $`\varepsilon` is the counit of $`adj`, and the
+construction also preserves composite adjunctions up to heterogeneous equality.
 -/
 
 public section
@@ -34,7 +44,7 @@ namespace CategoryTheory
 
 namespace Bicategory.Equivalence
 
-/-- An adjoint equivalence in `Cat` yields an equivalence of categories with the same functor,
+/-- An adjoint equivalence in {name}`Cat` yields an equivalence of categories with the same functor,
 inverse, unit, and counit. -/
 -- Exposed so that the dependent unit and counit projections can be stated without casts.
 @[expose, simps]
@@ -52,8 +62,8 @@ open Bicategory
 
 namespace Adjunction
 
-/-- `Adjunction.ofCat` respects heterogeneous equality of bicategorical adjunctions between
-equal `1`-morphisms in `Cat`. -/
+/-- {name}`Adjunction.ofCat` respects heterogeneous equality of bicategorical adjunctions between
+equal $`1`-morphisms in {name}`Cat`. -/
 theorem ofCat_congr_heq {C₁ C₂ : Cat.{v₂, u₂}} {F₁ F₂ : C₁ ⟶ C₂} {G₁ G₂ : C₂ ⟶ C₁}
     (hF : F₁ = F₂) (hG : G₁ = G₂) {adj₁ : Bicategory.Adjunction F₁ G₁}
     {adj₂ : Bicategory.Adjunction F₂ G₂} (h : adj₁ ≍ adj₂) :
@@ -68,7 +78,7 @@ namespace StrictlyUnitaryPseudofunctor
 
 variable {B : Type u₁} [Bicategory.{w₁, v₁} B]
 
-/-- A strictly unitary pseudofunctor into `Cat` sends the identity adjunction to the ordinary
+/-- A strictly unitary pseudofunctor into {name}`Cat` sends the identity adjunction to the ordinary
 identity adjunction, up to heterogeneous equality. -/
 theorem ofCat_mapAdjunction_id_heq (P : StrictlyUnitaryPseudofunctor B Cat.{v₂, u₂}) (a : B) :
     CategoryTheory.Adjunction.ofCat (P.mapAdjunction (Bicategory.Adjunction.id a)) ≍
@@ -83,8 +93,8 @@ namespace StrictPseudofunctor
 
 variable {B : Type u₁} [Bicategory.{w₁, v₁} B]
 
-/-- The unit of the ordinary adjunction induced by a strict `2`-functor into `Cat` agrees
-heterogeneously with the natural transformation `(P.map₂ adj.unit).toNatTrans`. -/
+/-- The unit of the ordinary adjunction induced by a strict $`2`-functor into {name}`Cat` agrees
+heterogeneously with the natural transformation {lean}`(P.map₂ adj.unit).toNatTrans`. -/
 theorem ofCat_mapAdjunction_unit_heq (P : StrictPseudofunctor B Cat.{v₂, u₂})
     {a b : B} {f : a ⟶ b} {g : b ⟶ a} (adj : Bicategory.Adjunction f g) :
     (CategoryTheory.Adjunction.ofCat (P.mapAdjunction adj)).unit ≍
@@ -93,8 +103,8 @@ theorem ofCat_mapAdjunction_unit_heq (P : StrictPseudofunctor B Cat.{v₂, u₂}
   exact (Cat.Hom₂.heq_iff_toNatTrans_heq (P.map_id a).symm (P.map_comp f g).symm).mp
     (P.mapAdjunction_unit_heq adj)
 
-/-- The counit of the ordinary adjunction induced by a strict `2`-functor into `Cat` agrees
-heterogeneously with the natural transformation `(P.map₂ adj.counit).toNatTrans`. -/
+/-- The counit of the ordinary adjunction induced by a strict $`2`-functor into {name}`Cat` agrees
+heterogeneously with the natural transformation {lean}`(P.map₂ adj.counit).toNatTrans`. -/
 theorem ofCat_mapAdjunction_counit_heq (P : StrictPseudofunctor B Cat.{v₂, u₂})
     {a b : B} {f : a ⟶ b} {g : b ⟶ a} (adj : Bicategory.Adjunction f g) :
     (CategoryTheory.Adjunction.ofCat (P.mapAdjunction adj)).counit ≍
@@ -103,7 +113,7 @@ theorem ofCat_mapAdjunction_counit_heq (P : StrictPseudofunctor B Cat.{v₂, u�
   exact (Cat.Hom₂.heq_iff_toNatTrans_heq (P.map_comp g f).symm (P.map_id b).symm).mp
     (P.mapAdjunction_counit_heq adj)
 
-/-- A strict `2`-functor into `Cat` sends a composite adjunction to the composite of the
+/-- A strict $`2`-functor into {name}`Cat` sends a composite adjunction to the composite of the
 induced ordinary adjunctions, up to heterogeneous equality. -/
 theorem ofCat_mapAdjunction_comp_heq (P : StrictPseudofunctor B Cat.{v₂, u₂})
     {a b c : B} {f₁ : a ⟶ b} {g₁ : b ⟶ a} {f₂ : b ⟶ c} {g₂ : c ⟶ b}

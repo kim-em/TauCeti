@@ -21,7 +21,8 @@ This file studies the object properties $`\mathcal{I}_{\le n}` and $`\mathcal{I}
 objects of bounded or finite injective dimension in an abelian category $`C`, dual to the projective
 dimension subcategories in {module}`TauCeti.CategoryTheory.Abelian.Projective.Dimension.Class`.
 
-The classes `hasInjectiveDimensionLE C n` and
+The classes
+{forward_lean (ns := CategoryTheory.ObjectProperty)}`hasInjectiveDimensionLE C n` and
 {forward (full := CategoryTheory.ObjectProperty.hasFiniteInjectiveDimension)}`hasFiniteInjectiveDimension`
 of $`C` are closed under retracts, extensions, isomorphisms, finite products, finite coproducts, and
 cokernels of monomorphisms between their objects; when $`C` has enough injectives, they are

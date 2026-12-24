@@ -8,31 +8,39 @@ module
 public import Mathlib.CategoryTheory.Comma.Presheaf.Basic
 public import TauCeti.CategoryTheory.Comma.Over.CostructuredArrow
 
+set_option doc.verso true
+
 /-!
 # Presheaves over a representable presheaf
 
-For an object `X` of a category `C`, presheaves of types on `C` lying over the representable
-presheaf `yoneda.obj X` are the same as presheaves of types on the slice category `Over X`. This
-specializes Mathlib's `overEquivPresheafCostructuredArrow`, which identifies presheaves over any
-presheaf `A` with presheaves on `CostructuredArrow yoneda A`, using that `Over X` is equivalent to
-`CostructuredArrow F (F.obj X)` for any fully faithful functor `F`, in particular for `yoneda`
-(`CategoryTheory.Functor.FullyFaithful.overEquivCostructuredArrow`).
-Under this equivalence the presheaf `yoneda.obj Y ⟶ yoneda.obj X` induced by an object `Y` of
-`Over X` goes to the representable presheaf `yoneda.obj Y` on `Over X`.
+For an object $`X` of a category $`C`, presheaves of types on $`C` lying over the representable
+presheaf $`\operatorname{yoneda}(X)` are the same as presheaves of types on the slice category
+$`\operatorname{Over}(X)`. This specializes Mathlib's
+{name}`CategoryTheory.overEquivPresheafCostructuredArrow`, which identifies presheaves over any
+presheaf $`A` with presheaves on $`\operatorname{CostructuredArrow}(\operatorname{yoneda}, A)`,
+using that $`\operatorname{Over}(X)` is equivalent to $`\operatorname{CostructuredArrow}(F, F(X))`
+for any fully faithful functor $`F`, in particular for {name}`CategoryTheory.yoneda`
+({name}`CategoryTheory.Functor.FullyFaithful.overEquivCostructuredArrow`). Under this equivalence
+the presheaf $`\operatorname{yoneda}(Y) \to \operatorname{yoneda}(X)` induced by an object $`Y` of
+$`\operatorname{Over}(X)` goes to the representable presheaf $`\operatorname{yoneda}(Y)` on
+$`\operatorname{Over}(X)`.
 
 ## Main definitions
 
-* `TauCeti.overYonedaEquivPresheafOver X`: the equivalence between `Over (yoneda.obj X)`
-  and presheaves of types on `Over X`.
-* `TauCeti.overYonedaEquivPresheafOverYonedaIso X`: the equivalence sends the object
-  `yoneda.map Y.hom` of `Over (yoneda.obj X)` to `yoneda.obj Y`, naturally in `Y : Over X`.
-* `CategoryTheory.Over.overYonedaEquivPresheafOverHomEquiv Y F`: the resulting bijection between
-  morphisms `yoneda.map Y.hom ⟶ F` over `yoneda.obj X` and morphisms from the representable
-  presheaf `yoneda.obj Y` on `Over X`.
+* {forward}`TauCeti.overYonedaEquivPresheafOver` $`X`: the equivalence between
+  $`\operatorname{Over}(\operatorname{yoneda}(X))` and presheaves of types on
+  $`\operatorname{Over}(X)`.
+* {forward}`TauCeti.overYonedaEquivPresheafOverYonedaIso` $`X`: the equivalence sends the object
+  $`\operatorname{yoneda}(Y.\mathrm{hom})` of $`\operatorname{Over}(\operatorname{yoneda}(X))` to
+  $`\operatorname{yoneda}(Y)`, naturally in $`Y \in \operatorname{Over}(X)`.
+* {forward}`CategoryTheory.Over.overYonedaEquivPresheafOverHomEquiv` $`Y` $`F`: the resulting
+  bijection between morphisms from the image under {name}`CategoryTheory.yoneda` of the structure
+  morphism of $`Y` to $`F` over $`\operatorname{yoneda}(X)` and morphisms from the representable
+  presheaf $`\operatorname{yoneda}(Y)` on $`\operatorname{Over}(X)`.
 
 ## References
 
-* M. Kashiwara, P. Schapira, *Categories and Sheaves*, Lemma 1.4.12
+* M. Kashiwara, P. Schapira, _Categories and Sheaves_, Lemma 1.4.12
 -/
 
 public section
@@ -45,16 +53,17 @@ open CategoryTheory Opposite OverPresheafAux
 
 variable {C : Type u} [Category.{v} C]
 
-/-- Presheaves of types on `C` lying over the representable presheaf `yoneda.obj X` are equivalent
-to presheaves of types on the slice category `Over X`. -/
+/-- Presheaves of types on {lean}`C` lying over the representable presheaf {lean}`yoneda.obj X` are
+equivalent to presheaves of types on the slice category {lean}`Over X`. -/
 @[expose]
 noncomputable def overYonedaEquivPresheafOver (X : C) :
     Over (yoneda.obj X) ≌ ((Over X)ᵒᵖ ⥤ Type v) :=
   (overEquivPresheafCostructuredArrow (yoneda.obj X)).trans
     (Yoneda.fullyFaithful.overEquivCostructuredArrow X).op.symm.congrLeft
 
-/-- The value at `Y : Over X` of the presheaf attached to `p : F ⟶ yoneda.obj X` consists of the
-sections of `F` over `Y.left` that `p` sends to `Y.hom`. -/
+/-- The value at {lean}`Y : Over X` of the presheaf attached to
+$`p : F \to \operatorname{yoneda}(X)` consists of the sections of {lean}`F` over {lean}`Y.left` that
+$`p` sends to {lean}`Y.hom`. -/
 @[simp]
 lemma overYonedaEquivPresheafOver_functor_obj_obj (X : C) (F : Over (yoneda.obj X)) (Y : Over X) :
     ((overYonedaEquivPresheafOver X).functor.obj F).obj (op Y) =
@@ -72,17 +81,18 @@ lemma overYonedaEquivPresheafOver_functor_map_app (X : C) {F G : Over (yoneda.ob
     ((overYonedaEquivPresheafOver X).functor.map ε).app (op Y) =
       TypeCat.ofHom fun u ↦ u.map₁ ε.left (Over.w ε) := rfl
 
-/-- The inverse of `overYonedaEquivPresheafOver X` restricts a presheaf on `Over X` to
-`CostructuredArrow yoneda (yoneda.obj X)` and applies the inverse of Mathlib's
-`overEquivPresheafCostructuredArrow`. -/
+/-- The inverse of {lean}`overYonedaEquivPresheafOver X` restricts a presheaf on {lean}`Over X` to
+{lean}`CostructuredArrow yoneda (yoneda.obj X)` and applies the inverse of Mathlib's
+{name}`overEquivPresheafCostructuredArrow`. -/
 lemma overYonedaEquivPresheafOver_inverse_obj (X : C) (P : (Over X)ᵒᵖ ⥤ Type v) :
     (overYonedaEquivPresheafOver X).inverse.obj P =
       (overEquivPresheafCostructuredArrow (yoneda.obj X)).inverse.obj
         ((Yoneda.fullyFaithful.overEquivCostructuredArrow X).inverse.op ⋙ P) := rfl
 
-/-- The equivalence `overYonedaEquivPresheafOver X` sends the presheaf `yoneda.obj Y` lying over
-`yoneda.obj X` through `yoneda.map Y.hom` to the representable presheaf `yoneda.obj Y` on
-`Over X`, naturally in `Y : Over X`. -/
+/-- The equivalence {lean}`overYonedaEquivPresheafOver X` sends the presheaf
+$`\operatorname{yoneda}(Y)` lying over {lean}`yoneda.obj X` through the image under
+{name}`CategoryTheory.yoneda` of the structure morphism of $`Y` to the representable presheaf
+$`\operatorname{yoneda}(Y)` on {lean}`Over X`, naturally in $`Y \in \operatorname{Over}(X)`. -/
 noncomputable def overYonedaEquivPresheafOverYonedaIso (X : C) :
     Over.post yoneda ⋙ (overYonedaEquivPresheafOver X).functor ≅ yoneda :=
   Functor.isoWhiskerLeft (Yoneda.fullyFaithful.overEquivCostructuredArrow X).functor
@@ -103,9 +113,10 @@ lemma overYonedaEquivPresheafOverYonedaIso_hom_app_app_left (X : C) (Y Z : Over 
     ← NatTrans.comp_app, Iso.hom_inv_id_app]
   rfl
 
-/-- Morphisms in `Over (yoneda.obj X)` from `yoneda.obj Y` lying over `yoneda.obj X` through
-`yoneda.map Y.hom` correspond to morphisms from the representable presheaf `yoneda.obj Y` on
-`Over X`, through the equivalence `overYonedaEquivPresheafOver X`. -/
+/-- Morphisms in {lean}`Over (yoneda.obj X)` from {lean}`yoneda.obj Y` lying over
+{lean}`yoneda.obj X` through {lean}`yoneda.map Y.hom` correspond to morphisms from the representable
+presheaf {lean}`yoneda.obj Y` on {lean}`Over X`, through the equivalence
+{lean}`overYonedaEquivPresheafOver X`. -/
 noncomputable def _root_.CategoryTheory.Over.overYonedaEquivPresheafOverHomEquiv {X : C}
     (Y : Over X) (F : Over (yoneda.obj X)) :
     (Over.mk (yoneda.map Y.hom) ⟶ F) ≃
@@ -117,8 +128,8 @@ noncomputable def _root_.CategoryTheory.Over.overYonedaEquivPresheafOverHomEquiv
   left_inv g := by simp
   right_inv g := by simp
 
-/-- `Over.overYonedaEquivPresheafOverHomEquiv Y F` applies the equivalence and precomposes with
-the comparison `overYonedaEquivPresheafOverYonedaIso X`. -/
+/-- {lean}`Over.overYonedaEquivPresheafOverHomEquiv Y F` applies the equivalence and precomposes
+with the comparison {lean}`overYonedaEquivPresheafOverYonedaIso X`. -/
 @[simp]
 lemma _root_.CategoryTheory.Over.overYonedaEquivPresheafOverHomEquiv_apply {X : C} (Y : Over X)
     (F : Over (yoneda.obj X)) (g : Over.mk (yoneda.map Y.hom) ⟶ F) :
@@ -127,8 +138,8 @@ lemma _root_.CategoryTheory.Over.overYonedaEquivPresheafOverHomEquiv_apply {X : 
         (overYonedaEquivPresheafOver X).functor.map g :=
   (rfl)
 
-/-- The inverse of `Over.overYonedaEquivPresheafOverHomEquiv Y F` takes the preimage under the
-equivalence after composing with the comparison `overYonedaEquivPresheafOverYonedaIso X`. -/
+/-- The inverse of {lean}`Over.overYonedaEquivPresheafOverHomEquiv Y F` takes the preimage under the
+equivalence after composing with the comparison {lean}`overYonedaEquivPresheafOverYonedaIso X`. -/
 @[simp]
 lemma _root_.CategoryTheory.Over.overYonedaEquivPresheafOverHomEquiv_symm_apply {X : C}
     (Y : Over X) (F : Over (yoneda.obj X))

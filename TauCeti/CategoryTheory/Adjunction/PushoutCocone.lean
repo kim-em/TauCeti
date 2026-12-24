@@ -7,18 +7,23 @@ module
 
 public import Mathlib.CategoryTheory.Adjunction.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.PullbackCone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushout squares under a left adjoint
 
-For an adjunction `L ⊣ R`, the image under `L` of a commuting square is a pushout exactly when
-compatible morphisms from the square into objects `R.obj Y` factor uniquely through its
-bottom-right vertex. This is how a pushout "relative to the image of `R`" (for instance, a
-completed pushout, tested only against complete objects) becomes an `IsColimit` statement.
+For an adjunction $`L \dashv R`, the image under $`L` of a commuting square is a pushout exactly
+when compatible morphisms from the square into objects $`R(Y)` factor uniquely through its
+bottom-right vertex. This is how a pushout "relative to the image of $`R`" (for instance, a
+completed pushout, tested only against complete objects) becomes an
+{name (full := CategoryTheory.Limits.IsColimit)}`IsColimit` statement.
 
 ## Main results
 
-* `CategoryTheory.Adjunction.nonempty_isColimit_pushoutCocone_map_iff`: the characterisation.
+* {forward}`CategoryTheory.Adjunction.nonempty_isColimit_pushoutCocone_map_iff`: the
+  characterisation.
 -/
 
 public section
@@ -30,7 +35,7 @@ open Limits
 variable {C D : Type*} [Category* C] [Category* D] {L : C ⥤ D} {R : D ⥤ C}
   {X₀ X₁ X₂ X₃ : C} {f : X₀ ⟶ X₁} {g : X₀ ⟶ X₂} {i : X₁ ⟶ X₃} {j : X₂ ⟶ X₃}
 
-/-- **A left adjoint's image of a commuting square is a pushout** exactly when compatible
+/-- *A left adjoint's image of a commuting square is a pushout* exactly when compatible
 morphisms from the square into objects in the image of the right adjoint factor uniquely through
 its bottom-right vertex. -/
 theorem nonempty_isColimit_pushoutCocone_map_iff (adj : L ⊣ R) (w : f ≫ i = g ≫ j) :

@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Bicategory.Path.Adjunction.Basic
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.Basic
 
+set_option doc.verso true
+
 /-!
 # Composition of adjunctions between singleton paths
 
@@ -17,8 +19,8 @@ both their units and their counits, as well as their left and right adjoints.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; arXiv:2506.23651, Proposition 2.7 and
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; arXiv:2506.23651, Proposition 2.7 and
   comparisons 2.9–2.10.
 -/
 
@@ -118,7 +120,7 @@ namespace TauCeti.Bicategory.Paths
 
 variable {B : Type u} [Bicategory.{w, v} B]
 
-/-- The unit of the identity adjunction on the empty path is the identity 2-cell in `B`.
+/-- The unit of the identity adjunction on the empty path is the identity 2-cell in {lean}`B`.
 The evaluation comparison with two empty paths supplies the original identity unit. -/
 @[simp]
 lemma idAdjunction_unit (a : B) :
@@ -127,7 +129,7 @@ lemma idAdjunction_unit (a : B) :
   rw [Strict.rightUnitor_eqToIso (B := Paths B)]
   rfl
 
-/-- The counit of the identity adjunction on the empty path is the identity 2-cell in `B`.
+/-- The counit of the identity adjunction on the empty path is the identity 2-cell in {lean}`B`.
 The inverse evaluation comparison supplies the original identity counit. -/
 @[simp]
 lemma idAdjunction_counit (a : B) :

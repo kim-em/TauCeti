@@ -6,23 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Bicategory.Span.BinaryProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spans in the category of types
 
 Concrete non-flatness and rigidity examples for the span double category of types. The span
-`PUnit ← ULift Bool → PUnit` has endomorphisms in bijection with `Bool → Bool`, while every product
-span `X ← X × Y → Y` has only the identity endomorphism.
+{name}`PUnit` $`\leftarrow` {lean}`ULift Bool` $`\to` {name}`PUnit` has endomorphisms in bijection
+with {lean}`Bool → Bool`, while every product span $`X \leftarrow X \times Y \to Y` has only the
+identity endomorphism.
 
 ## Main declarations
 
-* `TauCeti.Span.boolSpanEndEquiv`: endomorphisms of the Boolean span are Boolean functions.
-* `TauCeti.Span.not_isThin_span_type`: the span hom-category from `PUnit` to itself is not thin.
-* `TauCeti.Span.uniqueEndProdSpan`: product spans have a unique endomorphism.
+* {forward}`TauCeti.Span.boolSpanEndEquiv`: endomorphisms of the Boolean span are Boolean functions.
+* {forward}`TauCeti.Span.not_isThin_span_type`: the span hom-category from {name}`PUnit` to itself
+  is not thin.
+* {forward}`TauCeti.Span.uniqueEndProdSpan`: product spans have a unique endomorphism.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of
   Categories 20 (2008), no. 18, 650–738, [arXiv:0706.1286v2](https://arxiv.org/abs/0706.1286v2),
   Example 2.4 (Example 2.3 in the published version).
 -/
@@ -35,7 +40,8 @@ open CategoryTheory
 
 section Examples
 
-/-- The span `PUnit ← ULift Bool → PUnit` in `Type u`. -/
+/-- The span {name}`PUnit` $`\leftarrow` {lean}`ULift Bool` $`\to` {name}`PUnit` in
+{forward_lean}`Type u`. -/
 @[expose, implicit_reducible, simps]
 def boolSpan : Span (⊤ : MorphismProperty (Type u)) ⊤ PUnit.{u + 1} PUnit.{u + 1} where
   apex := ULift.{u} Bool
@@ -44,7 +50,8 @@ def boolSpan : Span (⊤ : MorphismProperty (Type u)) ⊤ PUnit.{u + 1} PUnit.{u
   wl := trivial
   wr := trivial
 
-/-- Globular endomorphisms of `boolSpan` in `Type u` are in bijection with `Bool → Bool`. -/
+/-- Globular endomorphisms of {name}`boolSpan` in {forward_lean}`Type u` are in bijection with
+{lean}`Bool → Bool`. -/
 @[expose, simps! apply symm_apply_hom]
 def boolSpanEndEquiv : (boolSpan.{u} ⟶ boolSpan.{u}) ≃ (Bool → Bool) where
   toFun φ b := (φ.hom ⟨b⟩).down
@@ -59,12 +66,13 @@ lemma not_subsingleton_boolSpan_end : ¬ Subsingleton (boolSpan.{u} ⟶ boolSpan
   have h2 := congrFun (congrArg boolSpanEndEquiv.{u} h1) true
   exact Bool.noConfusion h2
 
-/-- The category of spans from `PUnit` to `PUnit` in `Type u` is not thin. -/
+/-- The category of spans from {name}`PUnit` to {name}`PUnit` in {forward_lean}`Type u` is not thin.
+-/
 theorem not_isThin_span_type :
     ¬ Quiver.IsThin (Span (⊤ : MorphismProperty (Type u)) ⊤ PUnit.{u + 1} PUnit.{u + 1}) :=
   fun _ ↦ not_subsingleton_boolSpan_end.{u} inferInstance
 
-/-- The product span `X ← X × Y → Y` in `Type u`. -/
+/-- The product span $`X \leftarrow X \times Y \to Y` in {forward_lean}`Type u`. -/
 @[expose, implicit_reducible, simps!]
 def prodSpan (X Y : Type u) : Span (⊤ : MorphismProperty (Type u)) ⊤ X Y :=
   (Limits.Types.binaryProductCone X Y).toSpan
@@ -73,7 +81,8 @@ def prodSpan (X Y : Type u) : Span (⊤ : MorphismProperty (Type u)) ⊤ X Y :=
 def isTerminalProdSpan (X Y : Type u) : Limits.IsTerminal (prodSpan X Y) :=
   Limits.BinaryFan.IsLimit.isTerminalToSpan (Limits.Types.binaryProductLimit X Y)
 
-/-- Any span `X ← S → Y` in `Type u` has at most one morphism to `prodSpan X Y`. -/
+/-- Any span $`X \leftarrow S \to Y` in {forward_lean}`Type u` has at most one morphism to
+{lean}`prodSpan X Y`. -/
 instance _root_.CategoryTheory.Span.subsingleton_hom_prodSpan {X Y : Type u}
     (S : Span (⊤ : MorphismProperty (Type u)) ⊤ X Y) :
     Subsingleton (S ⟶ TauCeti.Span.prodSpan X Y) := by
@@ -86,7 +95,8 @@ def _root_.CategoryTheory.Span.toProdSpan {X Y : Type u}
     (S : Span (⊤ : MorphismProperty (Type u)) ⊤ X Y) : S ⟶ prodSpan X Y :=
   S.toBinaryFan (Limits.Types.binaryProductLimit X Y)
 
-/-- The product span `X ← X × Y → Y` has a unique globular endomorphism (the identity). -/
+/-- The product span $`X \leftarrow X \times Y \to Y` has a unique globular endomorphism (the
+identity). -/
 @[instance_reducible]
 noncomputable def uniqueEndProdSpan (X Y : Type u) :
     Unique (prodSpan X Y ⟶ prodSpan X Y) :=

@@ -7,63 +7,71 @@ module
 
 public import TauCeti.CategoryTheory.DG.HomComplexData
 public import TauCeti.CategoryTheory.DG.NaturalTransformation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential graded category of DG functors
 
-For differential graded categories `C` and `D` over `R`, with `C` small, the DG functors
-`C ⥤ D` form a differential graded category.  A morphism `F ⟶ G` of degree `n` is a family of
-degree-`n` morphisms `η X : F X ⟶ G X` which is natural up to the Koszul sign: for every
-morphism `f : X ⟶ Y` of degree `p`,
+For differential graded categories $`C` and $`D` over $`R`, with $`C` small, the DG functors
+$`C \to D` form a differential graded category. A morphism $`F \longrightarrow G` of degree $`n` is
+a family of degree-$`n` morphisms $`\eta X : F X \longrightarrow G X` which is natural up to the
+Koszul sign: for every morphism $`f : X \longrightarrow Y` of degree $`p`,
 
-`F f ≫ η Y = (-1) ^ (p * n) • (η X ≫ G f)`,
+$`F f \gg \eta Y = (-1)^{p \cdot n} \cdot (\eta X \gg G f)`,
 
-in Mathlib's enriched factor order.  In Keller's order this is the familiar condition
-`G f ∘ η X = (-1) ^ (p * n) • η Y ∘ F f`.  The differential, composition and identity are
-computed objectwise: `(d η) X = d (η X)`, `(η ≫ θ) X = η X ≫ θ X` and `(𝟙 F) X = 𝟙 (F X)`.  The
-Leibniz rule shows that the differential of a natural family is natural with the sign of the
-next degree.
+in Mathlib's enriched factor order. In Keller's order this is the familiar condition
+$`G f \circ \eta X = (-1)^{p \cdot n} \cdot \eta Y \circ F f`. The differential, composition and
+identity are computed objectwise: $`(d \eta) X = d (\eta X)`,
+$`(\eta \gg \theta) X = \eta X \gg \theta X` and $`(\mathbb{1} F) X = \mathbb{1} (F X)`. The Leibniz
+rule shows that the differential of a natural family is natural with the sign of the next degree.
 
-This is the DG category in which modules over a DG category live: a right DG module over `C` is
-a DG functor `Cᵒᵖ ⥤ C(R)` to cochain complexes, and the morphism complexes of modules are the
-Hom complexes constructed here.
+This is the DG category in which modules over a DG category live: a right DG module over $`C` is a
+DG functor $`C^{\mathrm{op}} \to C(R)` to cochain complexes, and the morphism complexes of modules
+are the Hom complexes constructed here.
 
-The objects are those of `TauCeti.DGFunctor R C D`, whose ordinary morphisms are the closed
-degree-zero DG natural transformations; these are exactly the closed degree-zero morphisms of the
-DG category constructed here.  The source `C` lives in the universe of the ground ring, so that a
-natural family, a family indexed by the objects of `C`, is again a module in that universe.
+The objects are those of {name}`TauCeti.DGFunctor` over $`R` from $`C` to $`D`, whose ordinary
+morphisms are the closed degree-zero DG natural transformations; these are exactly the closed
+degree-zero morphisms of the DG category constructed here. The source $`C` lives in the universe of
+the ground ring, so that a natural family, a family indexed by the objects of $`C`, is again a
+module in that universe.
 
 ## Main definitions
 
-* `TauCeti.DGFunctor.IsNatural`: a family of homogeneous morphisms is natural up to the Koszul
-  sign.
-* `TauCeti.DGFunctor.natTransSubmodule`: the natural families of degree `n`.
-* `TauCeti.DGFunctor.homComplexData`: the Hom-complex data of DG functors.
-* `TauCeti.DGFunctor.instDGCategory`: DG functors `C ⥤ D` form a differential graded category.
-* `TauCeti.DGFunctor.dgHomEquiv`: a morphism of degree `n` is a natural family of degree `n`.
-* `TauCeti.DGFunctor.dgApp`: the component of a morphism of DG functors at an object.
-* `TauCeti.DGFunctor.homEquivDGCycles`: DG natural transformations `F ⟶ G` are the closed
-  degree-zero morphisms `F ⟶ G` of the DG category of DG functors.
+* {forward}`TauCeti.DGFunctor.IsNatural`: a family of homogeneous morphisms is natural up to the
+  Koszul sign.
+* {forward}`TauCeti.DGFunctor.natTransSubmodule`: the natural families of degree $`n`.
+* {forward}`TauCeti.DGFunctor.homComplexData`: the Hom-complex data of DG functors.
+* {forward}`TauCeti.DGFunctor.instDGCategory`: DG functors $`C \to D` form a differential graded
+  category.
+* {forward}`TauCeti.DGFunctor.dgHomEquiv`: a morphism of degree $`n` is a natural family of degree
+  $`n`.
+* {forward}`TauCeti.DGFunctor.dgApp`: the component of a morphism of DG functors at an object.
+* {forward}`TauCeti.DGFunctor.homEquivDGCycles`: DG natural transformations $`F \longrightarrow G`
+  are the closed degree-zero morphisms $`F \longrightarrow G` of the DG category of DG functors.
 
 ## Main results
 
-* `TauCeti.DGFunctor.IsNatural.dgDifferential`: the differential of a natural family is
+* {forward}`TauCeti.DGFunctor.IsNatural.dgDifferential`: the differential of a natural family is
   natural.
-* `TauCeti.DGFunctor.IsNatural.dgComp`: composites of natural families are natural.
-* `TauCeti.DGFunctor.dgComp_dgMap_dgApp`: morphisms of DG functors are natural up to the
+* {forward}`TauCeti.DGFunctor.IsNatural.dgComp`: composites of natural families are natural.
+* {forward}`TauCeti.DGFunctor.dgComp_dgMap_dgApp`: morphisms of DG functors are natural up to the
   Koszul sign.
-* `TauCeti.DGFunctor.dgApp_dgDifferential`, `TauCeti.DGFunctor.dgApp_dgComp` and
-  `TauCeti.DGFunctor.dgApp_dgId`: the differential, composition and identity are objectwise.
-* `TauCeti.DGFunctor.homEquivDGCycles_id` and `TauCeti.DGFunctor.homEquivDGCycles_comp`: the
-  identification of DG natural transformations with closed morphisms respects identities and
-  composition.
+* {forward}`TauCeti.DGFunctor.dgApp_dgDifferential`, {forward}`TauCeti.DGFunctor.dgApp_dgComp` and
+  {forward}`TauCeti.DGFunctor.dgApp_dgId`: the differential, composition and identity are
+  objectwise.
+* {forward}`TauCeti.DGFunctor.homEquivDGCycles_id` and
+  {forward}`TauCeti.DGFunctor.homEquivDGCycles_comp`: the identification of DG natural
+  transformations with closed morphisms respects identities and composition.
 
 ## References
 
-* `TauCeti.CategoryTheory.DG.AdditiveClosure.Basic`, whose explicit construction through
-  `DGCategoryData.toDGCategory` is followed here.
-* B. Keller, *Deriving DG categories*, Section 1.
-* V. Drinfeld, *DG quotients of DG categories*, Section 2.
+* {module -checked}`TauCeti.CategoryTheory.DG.AdditiveClosure.Basic`, whose explicit construction
+  through {name (full := TauCeti.DGCategoryData.toDGCategory)}`DGCategoryData.toDGCategory` is
+  followed here.
+* B. Keller, _Deriving DG categories_, Section 1.
+* V. Drinfeld, _DG quotients of DG categories_, Section 2.
 -/
 
 public section
@@ -84,10 +92,11 @@ section IsNatural
 
 variable {R} {C : Type u₁} {D : Type u₂} [DGCategory R C] [DGCategory R D]
 
-/-- A family `η X : F X ⟶ G X` of morphisms of degree `n` is **natural** when it commutes with
-every homogeneous morphism up to the Koszul sign: for `f : X ⟶ Y` of degree `p`, the composite
-`F f ≫ η Y` is `(-1) ^ (p * n)` times `η X ≫ G f`.  The degree `m` of both composites is left
-free, so that the condition can be used without transporting degrees. -/
+/-- A family $`\eta X : F X \longrightarrow G X` of morphisms of degree {lean}`n` is *natural* when
+it commutes with every homogeneous morphism up to the Koszul sign: for $`f : X \longrightarrow Y` of
+degree $`p`, the composite $`F f \gg \eta Y` is $`(-1)^{p \cdot n}` times $`\eta X \gg G f`. The
+degree $`m` of both composites is left free, so that the condition can be used without transporting
+degrees. -/
 def IsNatural {F G : DGFunctor R C D} {n : ℤ}
     (η : ∀ X : C, DGHom R n (F.toEnrichedFunctor.obj X) (G.toEnrichedFunctor.obj X)) : Prop :=
   ∀ ⦃X Y : C⦄ ⦃p m : ℤ⦄ (f : DGHom R p X Y) (h₁ : p + n = m) (h₂ : n + p = m),
@@ -104,8 +113,8 @@ theorem isNatural_def {n : ℤ}
         (p * n).negOnePow • dgComp R (η X) (G.toEnrichedFunctor.dgMap p f) h₂ :=
   Iff.rfl
 
-/-- A natural family commutes with a homogeneous morphism `f` of degree `p` up to the Koszul
-sign: `F f ≫ η Y = (-1) ^ (p * n) • (η X ≫ G f)`. -/
+/-- A natural family commutes with a homogeneous morphism {lean}`f` of degree {lean}`p` up to the
+Koszul sign: $`F f \gg \eta Y = (-1)^{p \cdot n} \cdot (\eta X \gg G f)`. -/
 theorem IsNatural.dgComp_dgMap {n : ℤ}
     {η : ∀ X : C, DGHom R n (F.toEnrichedFunctor.obj X) (G.toEnrichedFunctor.obj X)}
     (hη : IsNatural η) {X Y : C} {p m : ℤ} (f : DGHom R p X Y) (h₁ : p + n = m)
@@ -114,7 +123,7 @@ theorem IsNatural.dgComp_dgMap {n : ℤ}
       (p * n).negOnePow • dgComp R (η X) (G.toEnrichedFunctor.dgMap p f) h₂ :=
   hη f h₁ h₂
 
-/-- Naturality may be checked with the degree of the two composites fixed to be `p + n`. -/
+/-- Naturality may be checked with the degree of the two composites fixed to be $`p + n`. -/
 theorem isNatural_iff {n : ℤ}
     {η : ∀ X : C, DGHom R n (F.toEnrichedFunctor.obj X) (G.toEnrichedFunctor.obj X)} :
     IsNatural η ↔ ∀ ⦃X Y : C⦄ (p : ℤ) (f : DGHom R p X Y),
@@ -144,8 +153,8 @@ theorem IsNatural.smul {n : ℤ}
   intro X Y p m f h₁ h₂
   simp only [Pi.smul_apply, dgComp_smul, smul_dgComp, hη f h₁ h₂, smul_comm r]
 
-/-- **The differential of a natural family is natural**, with the Koszul sign of the next
-degree `n + 1`. -/
+/-- *The differential of a natural family is natural*, with the Koszul sign of the next
+degree $`n + 1`. -/
 theorem IsNatural.dgDifferential {n : ℤ}
     {η : ∀ X : C, DGHom R n (F.toEnrichedFunctor.obj X) (G.toEnrichedFunctor.obj X)}
     (hη : IsNatural η) : IsNatural fun X ↦ dgDifferential R n (η X) := by
@@ -185,7 +194,7 @@ theorem IsNatural.d {n : ℤ}
     simp only [hz, ModuleCat.hom_zero, LinearMap.zero_apply]
     exact isNatural_zero m
 
-/-- **Composites of natural families are natural.** -/
+/-- *Composites of natural families are natural.* -/
 theorem IsNatural.dgComp {p q n : ℤ}
     {η : ∀ X : C, DGHom R p (F.toEnrichedFunctor.obj X) (G.toEnrichedFunctor.obj X)}
     {θ : ∀ X : C, DGHom R q (G.toEnrichedFunctor.obj X) (H.toEnrichedFunctor.obj X)}
@@ -209,8 +218,9 @@ theorem isNatural_dgId (F : DGFunctor R C D) :
   rw [dgComp_dgId, dgId_dgComp, mul_zero, Int.negOnePow_zero, one_smul]
 
 variable (F G) in
-/-- The `R`-module of natural families of morphisms `F X ⟶ G X` of degree `n`: the degree-`n`
-morphisms `F ⟶ G` of the DG category of DG functors. -/
+/-- The {lean}`R`-module of natural families of morphisms $`F X \longrightarrow G X` of degree
+{lean}`n`: the degree-{lean}`n` morphisms $`F \longrightarrow G` of the DG category of DG functors.
+-/
 def natTransSubmodule (n : ℤ) :
     Submodule R (∀ X : C, DGHom R n (F.toEnrichedFunctor.obj X) (G.toEnrichedFunctor.obj X)) where
   carrier := {η | IsNatural η}
@@ -259,8 +269,8 @@ private theorem dNat_comp_dNat (F G : DGFunctor R C D) (n m l : ℤ) :
       ← ModuleCat.hom_comp, HomologicalComplex.d_comp_d]
     rfl
 
-/-- The Hom complex of DG functors `F ⟶ G`: in degree `n` the natural families of degree `n`,
-with the objectwise differential. -/
+/-- The Hom complex of DG functors $`F \longrightarrow G`: in degree $`n` the natural families of
+degree $`n`, with the objectwise differential. -/
 private noncomputable def homComplex (F G : DGFunctor R C D) :
     CochainComplex (ModuleCat.{v} R) ℤ where
   X n := ModuleCat.of R (natTransSubmodule F G n)
@@ -278,7 +288,7 @@ private noncomputable def comp {F G H : DGFunctor R C D} (p q n : ℤ) (h : p + 
     (fun η θ θ' ↦ by ext X; simp)
     (fun r η θ ↦ by ext X; simp)
 
-/-- The **Hom-complex data of DG functors** `C ⥤ D`: natural families of homogeneous morphisms
+/-- The *Hom-complex data of DG functors* $`C \to D`: natural families of homogeneous morphisms
 with the objectwise differential, composition and identities. -/
 noncomputable def homComplexData : DGCategoryData R (DGFunctor R C D) where
   hom := homComplex R
@@ -290,20 +300,20 @@ noncomputable def homComplexData : DGCategoryData R (DGFunctor R C D) where
   id_comp θ := Subtype.ext <| funext fun X ↦ dgId_dgComp R (θ.val X)
   comp_id η := Subtype.ext <| funext fun X ↦ dgComp_dgId R (η.val X)
 
-/-- **DG functors `C ⥤ D` form a differential graded category**, whose morphisms of degree `n`
-are the natural families of degree `n`. -/
+/-- *DG functors $`C \to D` form a differential graded category*, whose morphisms of degree $`n`
+are the natural families of degree $`n`. -/
 noncomputable instance instDGCategory : DGCategory R (DGFunctor R C D) :=
   (homComplexData R).toDGCategory
 
 /-! ### Morphisms, differential, composition and identity -/
 
-/-- A morphism `F ⟶ G` of degree `n` of DG functors is a natural family of degree-`n` morphisms
-`F X ⟶ G X`. -/
+/-- A morphism $`F \longrightarrow G` of degree {lean}`n` of DG functors is a natural family of
+degree-{lean}`n` morphisms $`F X \longrightarrow G X`. -/
 noncomputable def dgHomEquiv (F G : DGFunctor R C D) (n : ℤ) :
     DGHom R n F G ≃ₗ[R] natTransSubmodule F G n :=
   LinearEquiv.refl R _
 
-/-- The component at `X` of a morphism of DG functors of degree `n`. -/
+/-- The component at {lean}`X` of a morphism of DG functors of degree {lean}`n`. -/
 noncomputable def dgApp {F G : DGFunctor R C D} (n : ℤ) (X : C) :
     DGHom R n F G →ₗ[R] DGHom R n (F.toEnrichedFunctor.obj X) (G.toEnrichedFunctor.obj X) :=
   (LinearMap.proj X ∘ₗ (natTransSubmodule F G n).subtype) ∘ₗ (dgHomEquiv R F G n).toLinearMap
@@ -326,8 +336,9 @@ theorem isNatural_dgApp {F G : DGFunctor R C D} {n : ℤ} (η : DGHom R n F G) :
     IsNatural fun X ↦ dgApp R n X η :=
   (dgHomEquiv R F G n η).property
 
-/-- **Naturality of a morphism of DG functors**: for `f : X ⟶ Y` of degree `p` and `η : F ⟶ G`
-of degree `n`, `F f ≫ η Y = (-1) ^ (p * n) • (η X ≫ G f)`. -/
+/-- *Naturality of a morphism of DG functors*: for $`f : X \longrightarrow Y` of degree {lean}`p`
+and $`\eta : F \longrightarrow G` of degree {lean}`n`,
+$`F f \gg \eta Y = (-1)^{p \cdot n} \cdot (\eta X \gg G f)`. -/
 theorem dgComp_dgMap_dgApp {F G : DGFunctor R C D} {n p m : ℤ} (η : DGHom R n F G) {X Y : C}
     (f : DGHom R p X Y) (h₁ : p + n = m) (h₂ : n + p = m) :
     dgComp R (F.toEnrichedFunctor.dgMap p f) (dgApp R n Y η) h₁ =
@@ -339,20 +350,20 @@ theorem dgHom_ext {F G : DGFunctor R C D} {n : ℤ} {η θ : DGHom R n F G}
     (h : ∀ X, dgApp R n X η = dgApp R n X θ) : η = θ :=
   (dgHomEquiv R F G n).injective (Subtype.ext (funext h))
 
-/-- **The differential of DG functors is objectwise**: `(d η) X = d (η X)`. -/
+/-- *The differential of DG functors is objectwise*: $`(d \eta) X = d (\eta X)`. -/
 @[simp↓]
 theorem dgApp_dgDifferential {F G : DGFunctor R C D} {n : ℤ} (η : DGHom R n F G) (X : C) :
     dgApp R (n + 1) X (dgDifferential R n η) = dgDifferential R n (dgApp R n X η) :=
   congrFun (congrArg Subtype.val ((homComplexData R).dgDifferential_toDGCategory n η)) X
 
-/-- **Composition of DG functors is objectwise**: `(η ≫ θ) X = η X ≫ θ X`. -/
+/-- *Composition of DG functors is objectwise*: $`(\eta \gg \theta) X = \eta X \gg \theta X`. -/
 @[simp↓]
 theorem dgApp_dgComp {F G H : DGFunctor R C D} {p q n : ℤ} (η : DGHom R p F G)
     (θ : DGHom R q G H) (h : p + q = n) (X : C) :
     dgApp R n X (dgComp R η θ h) = dgComp R (dgApp R p X η) (dgApp R q X θ) h :=
   congrFun (congrArg Subtype.val ((homComplexData R).dgComp_toDGCategory η θ h)) X
 
-/-- **The identity of a DG functor is objectwise**: `𝟙 F X = 𝟙 (F X)`. -/
+/-- *The identity of a DG functor is objectwise*: $`\mathbb{1} F X = \mathbb{1} (F X)`. -/
 @[simp↓]
 theorem dgApp_dgId (F : DGFunctor R C D) (X : C) :
     dgApp R 0 X (dgId R F) = dgId R (F.toEnrichedFunctor.obj X) :=
@@ -360,12 +371,13 @@ theorem dgApp_dgId (F : DGFunctor R C D) (X : C) :
 
 /-! ### Closed degree-zero morphisms
 
-The closed degree-zero morphisms `F ⟶ G` of this DG category are the morphisms of the ordinary
-category of DG functors, whose components are maps from the tensor unit to the Hom complexes.
+The closed degree-zero morphisms $`F \longrightarrow G` of this DG category are the morphisms of the
+ordinary category of DG functors, whose components are maps from the tensor unit to the Hom
+complexes.
 -/
 
 /-- The closed components of a closed degree-zero DG natural transformation form a natural
-family: graded naturality at the tensor unit, evaluated in degree `p`. -/
+family: graded naturality at the tensor unit, evaluated in degree {lean}`p`. -/
 private theorem isNatural_dgClosedHom_app {F G : DGFunctor R C D} (α : F ⟶ G) :
     IsNatural (F := F) (G := G) (n := 0) fun X ↦
       dgClosedHom R
@@ -403,9 +415,9 @@ theorem dgApp_mem_dgCycles {F G : DGFunctor R C D} {η : DGHom R 0 F G}
 
 variable (F G : DGFunctor R C D)
 
-/-- **Closed degree-zero morphisms of DG functors are DG natural transformations**: the
-morphisms `F ⟶ G` of the category of DG functors correspond to the closed degree-zero morphisms
-`F ⟶ G` of the DG category of DG functors, componentwise. -/
+/-- *Closed degree-zero morphisms of DG functors are DG natural transformations*: the morphisms
+$`F \longrightarrow G` of the category of DG functors correspond to the closed degree-zero morphisms
+$`F \longrightarrow G` of the DG category of DG functors, componentwise. -/
 noncomputable def homEquivDGCycles : (F ⟶ G) ≃ dgCycles R F G where
   toFun α :=
     ⟨(dgHomEquiv R F G 0).symm
@@ -451,16 +463,16 @@ noncomputable def homEquivDGCycles : (F ⟶ G) ≃ dgCycles R F G where
 
 variable {F G}
 
-/-- The components of the closed morphism determined by a DG natural transformation `α` are the
-closed morphisms underlying the components of `α`. -/
+/-- The components of the closed morphism determined by a DG natural transformation {lean}`α` are
+the closed morphisms underlying the components of {lean}`α`. -/
 @[simp]
 theorem dgApp_homEquivDGCycles_apply (α : F ⟶ G) (X : C) :
     dgApp R 0 X (homEquivDGCycles R F G α : DGHom R 0 F G) =
       dgClosedHom R (ForgetEnrichment.homOf (CochainComplex (ModuleCat.{v} R) ℤ) (α.app X)) :=
   dgApp_dgHomEquiv_symm_apply R _ X
 
-/-- The components of the DG natural transformation determined by a closed morphism `η` are the
-components of `η`, regarded as maps from the tensor unit. -/
+/-- The components of the DG natural transformation determined by a closed morphism {lean}`η` are
+the components of {lean}`η`, regarded as maps from the tensor unit. -/
 @[simp]
 theorem homEquivDGCycles_symm_app (η : dgCycles R F G) (X : C) :
     ((homEquivDGCycles R F G).symm η).app X =

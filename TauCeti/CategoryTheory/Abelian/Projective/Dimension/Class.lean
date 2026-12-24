@@ -11,23 +11,32 @@ public import TauCeti.CategoryTheory.ObjectProperty.Resolving.Abelian
 
 import TauCeti.Algebra.Homology.Ext.Equivalence
 import TauCeti.Data.ENat.Monoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded projective dimension subcategories
 
-This file studies the object properties `𝒫_{≤ n}` and `𝒫_{< ∞}` of objects of bounded or finite
-projective dimension in an abelian category `C` (for the injective duals `ℐ_{≤ n}` and `ℐ_{< ∞}`,
-see `TauCeti.CategoryTheory.Abelian.Injective.Dimension.Class`, and for the small finitistic
-dimension, see `TauCeti.CategoryTheory.Abelian.FinitisticDimension`).
+This file studies the object properties $`\mathcal{P}_{\le n}` and $`\mathcal{P}_{< \infty}` of
+objects of bounded or finite projective dimension in an abelian category $`C` (for the injective
+duals $`\mathcal{I}_{\le n}` and $`\mathcal{I}_{< \infty}`, see
+{module -checked}`TauCeti.CategoryTheory.Abelian.Injective.Dimension.Class`, and for the small
+finitistic dimension, see {module -checked}`TauCeti.CategoryTheory.Abelian.FinitisticDimension`).
 
-The classes `hasProjectiveDimensionLE C n` and `hasFiniteProjectiveDimension C` are closed under
-retracts, extensions, isomorphisms, finite products, finite coproducts, and kernels of epimorphisms
-between their objects; when `C` has enough projectives, they are Auslander–Reiten resolving.
-Moreover, `hasFiniteProjectiveDimension` is a closed class (`IsClosedClass`).
+The classes
+{forward (full := CategoryTheory.ObjectProperty.hasProjectiveDimensionLE)}`hasProjectiveDimensionLE`
+(for each $`n`) and
+{forward (full := CategoryTheory.ObjectProperty.hasFiniteProjectiveDimension)}`hasFiniteProjectiveDimension`
+applied to $`C` are closed under retracts, extensions, isomorphisms, finite products, finite
+coproducts, and kernels of epimorphisms between their objects; when $`C` has enough projectives,
+they are Auslander–Reiten resolving. Moreover,
+{forward (full := CategoryTheory.ObjectProperty.hasFiniteProjectiveDimension)}`hasFiniteProjectiveDimension`
+is a closed class ({name (full := CategoryTheory.ObjectProperty.IsClosedClass)}`IsClosedClass`).
 
 ## References
 
-* M. Auslander and I. Reiten, *Applications of contravariantly finite subcategories*,
+* M. Auslander and I. Reiten, _Applications of contravariantly finite subcategories_,
   Adv. Math. 86 (1991), 111–152, §3.
 -/
 
@@ -39,36 +48,37 @@ namespace CategoryTheory.ObjectProperty
 
 variable (C : Type*) [Category* C] [Abelian C]
 
-/-- The object property `𝒫_{≤ n}` of objects of projective dimension at most `n`. -/
+/-- The object property $`\mathcal{P}_{\le n}` of objects of projective dimension at most {lean}`n`.
+-/
 def hasProjectiveDimensionLE (n : ℕ) : ObjectProperty C :=
   fun X ↦ HasProjectiveDimensionLE X n
 
-/-- The object property `𝒫_{< ∞}` of objects of finite projective dimension. -/
+/-- The object property $`\mathcal{P}_{< \infty}` of objects of finite projective dimension. -/
 def hasFiniteProjectiveDimension : ObjectProperty C :=
   fun X ↦ projectiveDimension X < ⊤
 
 variable {C}
 
-/-- Membership in `hasProjectiveDimensionLE C n`. -/
+/-- Membership in {lean}`hasProjectiveDimensionLE C n`. -/
 @[simp]
 theorem hasProjectiveDimensionLE_iff (n : ℕ) (X : C) :
     hasProjectiveDimensionLE C n X ↔ HasProjectiveDimensionLE X n :=
   (Iff.rfl)
 
-/-- Membership in `hasFiniteProjectiveDimension C`. -/
+/-- Membership in {lean}`hasFiniteProjectiveDimension C`. -/
 @[simp]
 theorem hasFiniteProjectiveDimension_iff (X : C) :
     hasFiniteProjectiveDimension C X ↔ projectiveDimension X < ⊤ :=
   (Iff.rfl)
 
-/-- An object has finite projective dimension iff it has projective dimension `≤ n` for some
-`n : ℕ`. -/
+/-- An object has finite projective dimension iff it has projective dimension $`\le n` for some
+$`n : \mathbb{N}`. -/
 theorem hasFiniteProjectiveDimension_iff_exists (X : C) :
     hasFiniteProjectiveDimension C X ↔ ∃ n : ℕ, HasProjectiveDimensionLE X n :=
   (hasFiniteProjectiveDimension_iff X).trans <|
     lt_top_iff_ne_top.trans (projectiveDimension_ne_top_iff X)
 
-/-- Objects of projective dimension `≤ 0` are precisely the projective objects. -/
+/-- Objects of projective dimension $`\le 0` are precisely the projective objects. -/
 theorem hasProjectiveDimensionLE_zero_eq_isProjective :
     hasProjectiveDimensionLE C 0 = isProjective C := by
   ext X
@@ -77,7 +87,7 @@ theorem hasProjectiveDimensionLE_zero_eq_isProjective :
 
 section Monotonicity
 
-/-- Monotonicity of `𝒫_{≤ n}` in `n`. -/
+/-- Monotonicity of $`\mathcal{P}_{\le n}` in {lean}`n`. -/
 theorem hasProjectiveDimensionLE_mono {m n : ℕ} (h : m ≤ n) :
     hasProjectiveDimensionLE C m ≤ hasProjectiveDimensionLE C n := by
   intro X hX
@@ -85,13 +95,13 @@ theorem hasProjectiveDimensionLE_mono {m n : ℕ} (h : m ≤ n) :
   have : HasProjectiveDimensionLT X (m + 1) := hX
   exact hasProjectiveDimensionLT_of_ge X (m + 1) (n + 1) (Nat.add_le_add_right h 1)
 
-/-- Every object of projective dimension `≤ n` has finite projective dimension. -/
+/-- Every object of projective dimension $`\le n` has finite projective dimension. -/
 theorem hasProjectiveDimensionLE_le_hasFiniteProjectiveDimension (n : ℕ) :
     hasProjectiveDimensionLE C n ≤ hasFiniteProjectiveDimension C :=
   fun X hX ↦ (hasFiniteProjectiveDimension_iff_exists X).2
     ⟨n, (hasProjectiveDimensionLE_iff n X).1 hX⟩
 
-/-- `𝒫_{< ∞}` is the union of `𝒫_{≤ n}` over all `n : ℕ`. -/
+/-- $`\mathcal{P}_{< \infty}` is the union of $`\mathcal{P}_{\le n}` over all $`n : \mathbb{N}`. -/
 theorem hasFiniteProjectiveDimension_eq_iSup :
     hasFiniteProjectiveDimension C = ⨆ n : ℕ, hasProjectiveDimensionLE C n := by
   ext X
@@ -152,7 +162,7 @@ open CategoryTheory.ObjectProperty
 
 variable {C : Type*} [Category* C] [Abelian C]
 
-/-- In a short exact sequence, if the middle and right objects have projective dimension `≤ n`,
+/-- In a short exact sequence, if the middle and right objects have projective dimension $`\le n`,
 then so does the left object. -/
 theorem hasProjectiveDimensionLE_X₁ {S : ShortComplex C} (hS : S.ShortExact) (n : ℕ)
     (h₂ : HasProjectiveDimensionLE S.X₂ n) (h₃ : HasProjectiveDimensionLE S.X₃ n) :
@@ -206,7 +216,7 @@ open CategoryTheory.ObjectProperty
 
 variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
 
-/-- Equivalences of abelian categories preserve `𝒫_{≤ n}` via inverse image. -/
+/-- Equivalences of abelian categories preserve $`\mathcal{P}_{\le n}` via inverse image. -/
 @[simp]
 theorem inverseImage_hasProjectiveDimensionLE (e : C ≌ D) (n : ℕ) :
     (hasProjectiveDimensionLE D n).inverseImage e.functor = hasProjectiveDimensionLE C n := by
@@ -214,7 +224,7 @@ theorem inverseImage_hasProjectiveDimensionLE (e : C ≌ D) (n : ℕ) :
   simp only [prop_inverseImage_iff, hasProjectiveDimensionLE_iff]
   exact e.hasProjectiveDimensionLT_functor_obj_iff X (n + 1)
 
-/-- Equivalences of abelian categories preserve `𝒫_{< ∞}` via inverse image. -/
+/-- Equivalences of abelian categories preserve $`\mathcal{P}_{< \infty}` via inverse image. -/
 @[simp]
 theorem inverseImage_hasFiniteProjectiveDimension (e : C ≌ D) :
     (hasFiniteProjectiveDimension D).inverseImage e.functor = hasFiniteProjectiveDimension C := by

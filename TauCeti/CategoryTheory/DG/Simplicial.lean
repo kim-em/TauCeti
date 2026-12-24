@@ -8,12 +8,15 @@ module
 public import TauCeti.CategoryTheory.DG.Opposite.Basic
 public import TauCeti.AlgebraicTopology.DoldKan.Cochain
 
+set_option doc.verso true
+
 /-!
 # The simplicial enrichment of a differential graded category
 
-The mapping simplicial sets of `DGSimplicialCategory R C` are the underlying simplicial
-sets of `Γ(τ≥0 Hom_C(X,Y))`. They are Kan complexes. Composition comes from lax monoidal
-good truncation and the Alexander–Whitney Dold–Kan functor.
+The mapping simplicial sets of {forward_lean (ns := TauCeti)}`DGSimplicialCategory R C` are the
+underlying simplicial sets of $`\Gamma(\tau\ge0 \operatorname{Hom}_C(X,Y))`. They are Kan
+complexes. Composition comes from lax monoidal good truncation and the Alexander–Whitney Dold–Kan
+functor.
 
 Mathlib's enriched composition takes the earlier arrow first. Lurie's convention takes
 the later arrow first. To implement Lurie's order, we first take the DG opposite, transport
@@ -22,13 +25,15 @@ factors before the tensorator, and swaps the DG factors with the Koszul braiding
 The two opposites restore the original direction of the arrows. This is essential because
 the Alexander–Whitney lax monoidal functor is not symmetric monoidal.
 
-The construction uses Mathlib's `TransportEnrichment` and `EnrichedCategory.opposite`,
-which supply the associativity and unit laws, and the existing good-truncation, Dold–Kan
-and simplicial-group Kan constructions.
+The construction uses Mathlib's
+{name (full := CategoryTheory.TransportEnrichment)}`TransportEnrichment` and
+{name (full := CategoryTheory.EnrichedCategory.opposite)}`EnrichedCategory.opposite`, which supply
+the associativity and unit laws, and the existing good-truncation, Dold–Kan and simplicial-group Kan
+constructions.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Construction 1.3.1.13 and Remark 1.3.1.14.
+* J. Lurie, _Higher Algebra_, Construction 1.3.1.13 and Remark 1.3.1.14.
 -/
 
 public section

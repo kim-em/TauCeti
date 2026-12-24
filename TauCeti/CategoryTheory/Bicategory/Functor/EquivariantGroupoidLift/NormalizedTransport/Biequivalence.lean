@@ -8,37 +8,44 @@ module
 public import TauCeti.CategoryTheory.Bicategory.Biequivalence
 public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.NormalizedTransport.Counit
 public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.NormalizedTransport.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The biequivalence between equivariant groupoid lifts and normalized transports
 
-Normalizing an equivariant groupoid lift `L` conjugates its joint functors by chosen quasi-inverses
-of its prescribed-fiber comparisons, giving the pseudofunctor `normalizationPseudofunctor actions`
-from `EquivariantGroupoidLift Γ actions` to the locally discrete bicategory
-`LocallyDiscrete (NormalizedTransport Γ actions)`. Reconstructing a lift with identity fiber
-comparisons gives the pseudofunctor `reconstructionPseudofunctor actions` in the opposite direction.
+Normalizing an equivariant groupoid lift $`L` conjugates its joint functors by chosen quasi-inverses
+of its prescribed-fiber comparisons, giving the pseudofunctor
+{forward}`TauCeti.EquivariantGroupoidLift.normalizationPseudofunctor` of $`\mathrm{actions}` from
+the bicategory {name}`TauCeti.EquivariantGroupoidLift` of $`\mathrm{actions}` to the locally
+discrete bicategory {name}`CategoryTheory.LocallyDiscrete` on
+{name}`TauCeti.EquivariantGroupoidLift.NormalizedTransport` of $`\mathrm{actions}`.
+Reconstructing a lift with identity fiber comparisons gives the pseudofunctor
+{forward}`TauCeti.EquivariantGroupoidLift.reconstructionPseudofunctor` of $`\mathrm{actions}` in the
+opposite direction.
 
 Combining the unit equivalence
-`normalizationUnitEquiv actions :
-  Pseudofunctor.id (EquivariantGroupoidLift Γ actions) ≌
-    (normalizationPseudofunctor actions).comp (reconstructionPseudofunctor actions)`
-with the counit equivalence
-`normalizationCounitEquiv actions :
-  (reconstructionPseudofunctor actions).comp (normalizationPseudofunctor actions) ≌
-    Pseudofunctor.id (LocallyDiscrete (NormalizedTransport Γ actions))`
-packages these mutually quasi-inverse constructions into `normalizationBiequivalence actions`.
+{name}`TauCeti.EquivariantGroupoidLift.normalizationUnitEquiv` of $`\mathrm{actions}`, from the
+identity pseudofunctor {name}`CategoryTheory.Pseudofunctor.id` on the lifts to the composite of
+normalization followed by reconstruction, with the counit equivalence
+{name}`TauCeti.EquivariantGroupoidLift.normalizationCounitEquiv` of $`\mathrm{actions}`, from the
+composite of reconstruction followed by normalization to the identity pseudofunctor on the locally
+discrete bicategory of normalized transports, packages these mutually quasi-inverse constructions
+into {forward}`TauCeti.EquivariantGroupoidLift.normalizationBiequivalence` of $`\mathrm{actions}`.
 
 ## Main definitions
 
-* `TauCeti.EquivariantGroupoidLift.normalizationBiequivalence`: the biequivalence between
-  `EquivariantGroupoidLift Γ actions` and `LocallyDiscrete (NormalizedTransport Γ actions)`.
+* {forward}`TauCeti.EquivariantGroupoidLift.normalizationBiequivalence`: the biequivalence between
+  {name}`TauCeti.EquivariantGroupoidLift` of $`\mathrm{actions}` and the locally discrete
+  bicategory on {name}`TauCeti.EquivariantGroupoidLift.NormalizedTransport` of $`\mathrm{actions}`.
 
 ## References
 
-* Niles Johnson and Donald Yau, *2-Dimensional Categories*, Oxford University Press (2021),
+* Niles Johnson and Donald Yau, _2-Dimensional Categories_, Oxford University Press (2021),
   [arXiv:2002.06055](https://arxiv.org/abs/2002.06055): biequivalences, strong transformations, and
   pointwise equivalences in pseudofunctor bicategories.
-* Edward Frenkel, *Langlands Correspondence for Loop Groups*, Cambridge Studies in Advanced
+* Edward Frenkel, _Langlands Correspondence for Loop Groups_, Cambridge Studies in Advanced
   Mathematics 103 (2007): equivariant families of categories over parameter groupoids.
 -/
 

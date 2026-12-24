@@ -8,50 +8,58 @@ module
 public import TauCeti.Algebra.Homology.DG.Algebra.Defs
 public import TauCeti.Algebra.Homology.GradedCochainComplex
 public import TauCeti.CategoryTheory.DG.HomComplexData
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The one-object differential graded category of a differential graded algebra
 
-A differential graded algebra `(A, d)` over `R` determines a differential graded category with a
-single object: the Hom complex of that object is the underlying cochain complex of `A`, the
-identity is `1`, and composition is multiplication.  This file constructs that
-category, `TauCeti.DGSingleObj h`, for a DG algebra `h : IsDGAlgebra 𝒜 d`.
+A differential graded algebra $`(A, d)` over $`R` determines a differential graded category with a
+single object: the Hom complex of that object is the underlying cochain complex of $`A`, the
+identity is $`1`, and composition is multiplication. This file constructs that category,
+{forward}`TauCeti.DGSingleObj` applied to $`h`, for a DG algebra
+$`h : \operatorname{IsDGAlgebra}(\mathcal{A}, d)`.
 
-Multiplication is Keller-ordered composition: for homogeneous `a` and `b`, the product `a * b`
-is `a ∘ b`, "first `b`, then `a`", so that the Leibniz rule
-`d (a * b) = d a * b + (-1) ^ |a| • a * d b` is the Leibniz rule of Keller composition.
-Composition in a `TauCeti.DGCategory` is in Mathlib's enriched factor order instead, and the
-two orders differ by the Koszul sign: for `f` of degree `p` and `g` of degree `q`,
+Multiplication is Keller-ordered composition: for homogeneous $`a` and $`b`, the product
+$`a \cdot b` is $`a \circ b`, "first $`b`, then $`a`", so that the Leibniz rule
+$`d(a \cdot b) = d(a) \cdot b + (-1)^{|a|} \cdot a \cdot d(b)` is the Leibniz rule of Keller
+composition. Composition in a {name}`TauCeti.DGCategory` is in Mathlib's enriched factor order
+instead, and the two orders differ by the Koszul sign: for $`f` of degree $`p` and $`g` of degree
+$`q`,
 
-`dgComp f g = (-1) ^ (p * q) • (g * f)`.
+$`\operatorname{dgComp}(f, g) = (-1)^{p q} \cdot (g \cdot f)`.
 
-This is `TauCeti.DGSingleObj.dgHomEquiv_dgComp`, the sign-bridge between the algebra and the
-category conventions.
+This is {forward}`TauCeti.DGSingleObj.dgHomEquiv_dgComp`, the sign-bridge between the algebra and
+the category conventions.
 
-The degree-`n` morphisms of the single object are the degree-`n` part of `A`,
-`TauCeti.DGSingleObj.dgHomEquiv`, and under this identification the differential, the identity
-and composition are `d`, `1` and signed multiplication.  These are the public interface to the
-construction.
+The degree-$`n` morphisms of the single object are the degree-$`n` part of $`A`,
+{forward}`TauCeti.DGSingleObj.dgHomEquiv`, and under this identification the differential, the
+identity and composition are $`d`, $`1` and signed multiplication. These are the public interface to
+the construction.
 
 ## Main definitions
 
-* `TauCeti.DGSingleObj`: the one-object differential graded category of a DG algebra.
-* `TauCeti.DGSingleObj.star`: its unique object.
-* `TauCeti.DGSingleObj.homComplexData`: its explicit Hom-complex data.
-* `TauCeti.DGSingleObj.dgHomEquiv`: the degree-`n` morphisms are the degree-`n` part of `A`.
+* {forward}`TauCeti.DGSingleObj`: the one-object differential graded category of a DG algebra.
+* {forward}`TauCeti.DGSingleObj.star`: its unique object.
+* {forward}`TauCeti.DGSingleObj.homComplexData`: its explicit Hom-complex data.
+* {forward}`TauCeti.DGSingleObj.dgHomEquiv`: the degree-$`n` morphisms are the degree-$`n` part of
+  $`A`.
 
 ## Main results
 
-* `TauCeti.DGSingleObj.dgHomComplex_eq`: the Hom complex is the underlying cochain complex of `A`.
-* `TauCeti.DGSingleObj.dgHomEquiv_dgDifferential`: the differential of the category is `d`.
-* `TauCeti.DGSingleObj.dgHomEquiv_dgId`: the identity is `1`.
-* `TauCeti.DGSingleObj.dgHomEquiv_dgComp`: composition is multiplication in the reversed order,
-  with the Koszul sign `(-1) ^ (p * q)`.
+* {forward}`TauCeti.DGSingleObj.dgHomComplex_eq`: the Hom complex is the underlying cochain complex
+  of $`A`.
+* {forward}`TauCeti.DGSingleObj.dgHomEquiv_dgDifferential`: the differential of the category is
+  $`d`.
+* {forward}`TauCeti.DGSingleObj.dgHomEquiv_dgId`: the identity is $`1`.
+* {forward}`TauCeti.DGSingleObj.dgHomEquiv_dgComp`: composition is multiplication in the reversed
+  order, with the Koszul sign $`(-1)^{p \cdot q}`.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 1.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1.
+* B. Keller, _Deriving DG categories_, Section 1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1.
 -/
 
 public section
@@ -65,11 +73,11 @@ universe u
 variable {R : Type u} {A : Type u} [CommRing R] [Ring A] [Algebra R A]
   {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜] {d : A →ₗ[R] A}
 
-/-- The objects of the **one-object differential graded category** of a DG algebra
-`h : IsDGAlgebra 𝒜 d`: a single object `TauCeti.DGSingleObj.star h`, whose Hom complex is the
-underlying cochain complex of `A` and whose composition is multiplication.
+/-- The objects of the *one-object differential graded category* of a DG algebra
+{lean}`h : IsDGAlgebra 𝒜 d`: a single object {lean}`TauCeti.DGSingleObj.star h`, whose Hom complex
+is the underlying cochain complex of {lean}`A` and whose composition is multiplication.
 
-The type is a structure indexed by `h`, so that objects of the categories of different DG
+The type is a structure indexed by {lean}`h`, so that objects of the categories of different DG
 algebras are not interchangeable. -/
 structure DGSingleObj (h : IsDGAlgebra 𝒜 d) : Type
 
@@ -86,13 +94,13 @@ instance : Unique (DGSingleObj h) where
 
 /-! ### The Hom complex -/
 
-/-- The underlying cochain complex of `A`: the degree-`n` term is `𝒜 n` and the differential is
-the restriction of `d`. -/
+/-- The underlying cochain complex of {lean}`A`: the degree-$`n` term is $`\mathcal{A} n` and the
+differential is the restriction of {lean}`d`. -/
 private abbrev homComplex : CochainComplex (ModuleCat.{u} R) ℤ :=
   gradedCochainComplex 𝒜 d (LinearMap.isHomogeneous_def.mpr fun _ _ ha ↦ h.map_mem ha)
     fun _ x ↦ h.sq_zero x
 
-/-- The degree-`n` term of the underlying complex is `𝒜 n`. -/
+/-- The degree-{lean}`n` term of the underlying complex is {lean}`𝒜 n`. -/
 private noncomputable def homComplexXEquiv (n : ℤ) : (homComplex h).X n ≃ₗ[R] 𝒜 n :=
   (eqToIso (gradedCochainComplex_X n)).toLinearEquiv
 
@@ -120,7 +128,7 @@ private theorem homComplexXEquiv_kellerComp (q p n : ℤ) (hn : q + p = n)
       homComplexXEquiv h q g * homComplexXEquiv h p f := by
   simp [kellerComp]
 
-/-- The identity: the unit `1` in degree zero. -/
+/-- The identity: the unit $`1` in degree zero. -/
 private noncomputable def one : (homComplex h).X 0 :=
   (homComplexXEquiv h 0).symm ⟨1, SetLike.one_mem_graded 𝒜⟩
 
@@ -160,8 +168,8 @@ theorem dgHomComplex_eq (X Y : DGSingleObj h) :
         fun _ x ↦ h.sq_zero x :=
   (rfl)
 
-/-- The degree-`n` morphisms of the one-object differential graded category are the degree-`n`
-part of the algebra. -/
+/-- The degree-{lean}`n` morphisms of the one-object differential graded category are the
+degree-{lean}`n` part of the algebra. -/
 noncomputable def dgHomEquiv (X Y : DGSingleObj h) (n : ℤ) : DGHom R n X Y ≃ₗ[R] 𝒜 n :=
   homComplexXEquiv h n
 
@@ -179,7 +187,7 @@ private theorem homComplexData_id (X : DGSingleObj h) :
   homComplexXEquiv_one h
 
 /-- The composition of the explicit Hom-complex data is multiplication in the reversed order,
-with the Koszul sign `(-1) ^ (p * q)`. -/
+with the Koszul sign $`(-1)^{p \cdot q}`. -/
 @[simp]
 private theorem homComplexData_comp {X Y Z : DGSingleObj h} {p q n : ℤ} (hpq : p + q = n)
     (f : DGHom R p X Y) (g : DGHom R q Y Z) :
@@ -207,9 +215,10 @@ theorem dgHomEquiv_dgId (X : DGSingleObj h) : (dgHomEquiv X X 0 (dgId R X) : A) 
   rw [(homComplexData h).dgId_toDGCategory X]
   exact homComplexData_id X
 
-/-- **Composition in the one-object differential graded category is multiplication.**  Since
-`dgComp f g` is `f` followed by `g` while `g * f` is the Keller composite "first `f`, then `g`",
-the two differ by the Koszul sign `(-1) ^ (p * q)`. -/
+/-- *Composition in the one-object differential graded category is multiplication.* Since
+$`\operatorname{dgComp}(f, g)` is {lean}`f` followed by {lean}`g` while $`g \cdot f` is the Keller
+composite "first {lean}`f`, then {lean}`g`", the two differ by the Koszul sign $`(-1)^{p \cdot q}`.
+-/
 @[simp↓]
 theorem dgHomEquiv_dgComp {X Y Z : DGSingleObj h} {p q n : ℤ} (f : DGHom R p X Y)
     (g : DGHom R q Y Z) (hpq : p + q = n) :
@@ -218,8 +227,8 @@ theorem dgHomEquiv_dgComp {X Y Z : DGSingleObj h} {p q n : ℤ} (f : DGHom R p X
   rw [(homComplexData h).dgComp_toDGCategory f g hpq]
   exact homComplexData_comp hpq f g
 
-/-- The differential of the Hom complex between any two consecutive indices `a` and `b = a + 1`
-is the differential of the algebra. -/
+/-- The differential of the Hom complex between any two consecutive indices {lean}`a` and
+$`b = a + 1` is the differential of the algebra. -/
 theorem dgHomEquiv_dgHomComplex_d {X Y : DGSingleObj h} {a b : ℤ} (hab : a + 1 = b)
     (f : DGHom R a X Y) :
     (dgHomEquiv X Y b (((dgHomComplex R X Y).d a b).hom f) : A) = d (dgHomEquiv X Y a f) := by

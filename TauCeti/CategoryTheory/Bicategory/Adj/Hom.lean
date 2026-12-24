@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Adjunction.Adj
 import TauCeti.CategoryTheory.Bicategory.Adjunction.Mate
 
+set_option doc.verso true
+
 /-!
 # Units and counits under conjugate pairs
 

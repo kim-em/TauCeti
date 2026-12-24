@@ -7,23 +7,29 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Sliding.Basic
 public import Mathlib.CategoryTheory.Adjunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension is left adjoint to restriction
 
-In an equipment, restriction and extension along a pair of tight arrows act functorially
-on the categories of loose arrows with fixed endpoints. Extension is left adjoint to
-restriction: both sides of its hom-set bijection classify cells with the given tight frames.
-The adjunction is characterized by pasting with the extension and restriction cells, so its
-unit and counit can be used without unfolding the chosen companions or conjoints.
-`extensionRestrictionHomEquiv` composes `slideExtensionEquiv` and `slideRestrictionEquiv`,
-and `extensionRestrictionAdjunction` assembles it using `Adjunction.mkOfHomEquiv`.
+In an equipment, restriction and extension along a pair of tight arrows act functorially on the
+categories of loose arrows with fixed endpoints. Extension is left adjoint to restriction: both
+sides of its hom-set bijection classify cells with the given tight frames. The adjunction is
+characterized by pasting with the extension and restriction cells, so its unit and counit can be
+used without unfolding the chosen companions or conjoints.
+{forward (full := TauCeti.IsEquipment.extensionRestrictionHomEquiv)}`extensionRestrictionHomEquiv`
+composes {name (full := TauCeti.slideExtensionEquiv)}`slideExtensionEquiv` and
+{name (full := TauCeti.slideRestrictionEquiv)}`slideRestrictionEquiv`, and
+{forward (full := TauCeti.IsEquipment.extensionRestrictionAdjunction)}`extensionRestrictionAdjunction`
+assembles it using {name (full := CategoryTheory.Adjunction.mkOfHomEquiv)}`Adjunction.mkOfHomEquiv`.
 Restriction and extension along identity frames are naturally isomorphic to the identity functor.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of
-  Categories **20** (2008), no. 18, 650–738, Theorem 4.1 and §5.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of
+  Categories *20* (2008), no. 18, 650–738, Theorem 4.1 and §5.
 -/
 
 public section
@@ -72,7 +78,7 @@ theorem extendFunctor_map {m m' : LooseHom a b} (α : m ⟶ m') :
     (extendFunctor f g).map α = extendMap f g α := (rfl)
 
 /-- The hom-set bijection for extension and restriction, obtained by expressing both
-hom-sets as cells with tight frames `(f, g)`. -/
+hom-sets as cells with tight frames $`(f, g)`. -/
 noncomputable def extensionRestrictionHomEquiv (m : LooseHom a b) (n : LooseHom c d) :
     Globular (extend f m g) n ≃ Globular m (restrict f n g) :=
   (slideExtensionEquiv (Conjoint.choose f) (Companion.choose g)).symm.trans

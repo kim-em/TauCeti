@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.Hom
 
+set_option doc.verso true
+
 /-!
 # Equivariance of transport comparisons
 
@@ -15,8 +17,9 @@ categories. This comparison commutes with the prescribed actions. The mixed squa
 from naturality of the joint strong transformation on the commuting square in the product
 category, and from compatibility of its fiber isomorphisms with the actions.
 
-The joint square uses `Pseudofunctor.StrongTrans.naturality_isoMapOfCommSq`; the coherence
-conventions are those of Johnson–Yau, *2-Dimensional Categories*, Chapter 4.
+The joint square uses
+{name (full := CategoryTheory.Pseudofunctor.StrongTrans.naturality_isoMapOfCommSq)}`Pseudofunctor.StrongTrans.naturality_isoMapOfCommSq`;
+the coherence conventions are those of Johnson–Yau, _2-Dimensional Categories_, Chapter 4.
 -/
 
 public section

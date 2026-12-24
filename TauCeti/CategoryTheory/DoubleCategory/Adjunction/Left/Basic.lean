@@ -13,6 +13,8 @@ public import TauCeti.CategoryTheory.Bicategory.Adj.Path
 import TauCeti.CategoryTheory.Bicategory.Path.Functor
 import TauCeti.CategoryTheory.Bicategory.Adjunction.Pseudofunctor
 
+set_option doc.verso true
+
 /-!
 # Left-adjoint squares with path boundaries
 
@@ -22,16 +24,16 @@ to its left adjoint gives a functor on paths. Pulling back the quintet double ca
 the strict path bicategory along this functor supplies both square pastings and all strict
 double-category laws, while retaining the genuine 2-cells of the original bicategory.
 
-The cell equivalence identifies a square with a 2-cell `S ≫ F₂ ⟶ F₁ ≫ T`, where horizontal
-paths evaluate to `S,T` and vertical paths evaluate to specified adjunctions with left
-adjoints `F₁,F₂`. No strictness of the original bicategory is assumed.
+The cell equivalence identifies a square with a 2-cell $`S \gg F_2 \longrightarrow F_1 \gg T`, where
+horizontal paths evaluate to $`S,T` and vertical paths evaluate to specified adjunctions with left
+adjoints $`F_1,F_2`. No strictness of the original bicategory is assumed.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Example 3.10.
-* G. M. Kelly and R. Street, *Review of the elements of 2-categories*, Category Seminar,
-  Lecture Notes in Mathematics **420** (1974), Proposition 2.2. Here vertical generators
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Example 3.10.
+* G. M. Kelly and R. Street, _Review of the elements of 2-categories_, Category Seminar,
+  Lecture Notes in Mathematics *420* (1974), Proposition 2.2. Here vertical generators
   point along left adjoints; Kelly–Street's displayed vertical arrows point along right adjoints.
 -/
 
@@ -116,7 +118,8 @@ def cellEquiv (p : Path a b) (q : Path c d)
   (pathCellEquiv p q l r).trans
     (Path.evalCompHomCongr p q l.leftAdjoints_eval r.leftAdjoints_eval)
 
-/-- `cellEquiv` acts by applying `Path.evalCompHomCongr` to the underlying path square. -/
+/-- {name}`cellEquiv` acts by applying {name}`Path.evalCompHomCongr` to the underlying path square.
+-/
 theorem cellEquiv_eq_evalCompHomCongr (p : Path a b) (q : Path c d)
     (l : @Path B (adjunctionQuiver B) a c) (r : @Path B (adjunctionQuiver B) b d)
     (α : (leftAdjointDoubleCategory B).Cell p q l r) :

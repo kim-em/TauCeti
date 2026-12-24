@@ -9,51 +9,54 @@ public import TauCeti.CategoryTheory.Abelian.StabilityFunction.Basic
 public import TauCeti.CategoryTheory.Subobject.Cokernel
 import TauCeti.CategoryTheory.Abelian.SubquotientPresentation
 import TauCeti.CategoryTheory.Subobject.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harder–Narasimhan filtrations for stability functions
 
-Let `Z` be a stability function on an abelian category `C`. A *Harder–Narasimhan filtration* of
-an object `E` (Bridgeland, *Stability conditions on triangulated categories*, Definition 2.3) is a
-chain of subobjects `0 = E₀ ≤ E₁ ≤ ⋯ ≤ Eₙ = E` whose factors `Eᵢ₊₁ / Eᵢ` are semistable with
-strictly decreasing phases. The steps are indexed by all natural numbers, with `Eᵢ = E` for
-`i ≥ n`, so that a filtration is determined by its number of factors and its chain of subobjects.
-The zero object has the filtration with no factors, and a semistable object the filtration with
-one factor.
+Let $`Z` be a stability function on an abelian category $`C`. A _Harder–Narasimhan filtration_ of an
+object $`E` (Bridgeland, _Stability conditions on triangulated categories_, Definition 2.3) is a
+chain of subobjects $`0 = E_0 \le E_1 \le \cdots \le E_n = E` whose factors $`E_{i+1} / E_i` are
+semistable with strictly decreasing phases. The steps are indexed by all natural numbers, with
+$`E_i = E` for $`i \ge n`, so that a filtration is determined by its number of factors and its chain
+of subobjects. The zero object has the filtration with no factors, and a semistable object the
+filtration with one factor.
 
 Harder–Narasimhan filtrations are unique (the remark after Bridgeland's Definition 2.3). The
 argument only uses that there are no nonzero morphisms from a semistable object to a semistable
-object of smaller phase: a morphism `E ⟶ E'` maps the steps of a filtration of `E` whose factors
-have larger phases than the later factors of a filtration of `E'` into the corresponding step of
-`E'`. Applied to the identity of `E` and two filtrations, this identifies their steps one at a
-time. Uniqueness also shows that an object is semistable exactly when its Harder–Narasimhan
-filtrations have one factor.
+object of smaller phase: a morphism $`E \longrightarrow E'` maps the steps of a filtration of $`E`
+whose factors have larger phases than the later factors of a filtration of $`E'` into the
+corresponding step of $`E'`. Applied to the identity of $`E` and two filtrations, this identifies
+their steps one at a time. Uniqueness also shows that an object is semistable exactly when its
+Harder–Narasimhan filtrations have one factor.
 
 ## Main definitions
 
-* `CategoryTheory.StabilityFunction.HNFiltration Z E`: Harder–Narasimhan filtrations of `E` with
-  respect to `Z`.
-* `CategoryTheory.StabilityFunction.HNFiltration.factor`: the factor `Eᵢ₊₁ / Eᵢ`.
-* `CategoryTheory.StabilityFunction.HNFiltration.ofIsZero`,
-  `CategoryTheory.StabilityFunction.HNFiltration.single`: the filtration of a zero object, with no
-  factors, and of a semistable object, with one factor.
+* {forward}`CategoryTheory.StabilityFunction.HNFiltration` of $`E` with respect to $`Z`:
+  Harder–Narasimhan filtrations of $`E` with respect to $`Z`.
+* {forward}`CategoryTheory.StabilityFunction.HNFiltration.factor`: the factor $`E_{i+1} / E_i`.
+* {forward}`CategoryTheory.StabilityFunction.HNFiltration.ofIsZero`,
+  {forward}`CategoryTheory.StabilityFunction.HNFiltration.single`: the filtration of a zero object,
+  with no factors, and of a semistable object, with one factor.
 
 ## Main results
 
-* `CategoryTheory.StabilityFunction.HNFiltration.factors_chain_comp_of_phase_lt`: a morphism maps
-  a step of a filtration into a step of another when the earlier factors of the first have larger
-  phases than the later factors of the second.
-* `CategoryTheory.StabilityFunction.HNFiltration.hom_eq_zero_of_phase_lt`: there is no nonzero
-  morphism from an object whose factors all have larger phases than those of the target.
-* `CategoryTheory.StabilityFunction.HNFiltration.instSubsingleton`: Harder–Narasimhan filtrations
-  are unique.
-* `CategoryTheory.StabilityFunction.HNFiltration.n_eq_zero_iff`,
-  `CategoryTheory.StabilityFunction.HNFiltration.n_eq_one_iff`: a filtration has no factors
+* {forward}`CategoryTheory.StabilityFunction.HNFiltration.factors_chain_comp_of_phase_lt`: a
+  morphism maps a step of a filtration into a step of another when the earlier factors of the first
+  have larger phases than the later factors of the second.
+* {forward}`CategoryTheory.StabilityFunction.HNFiltration.hom_eq_zero_of_phase_lt`: there is no
+  nonzero morphism from an object whose factors all have larger phases than those of the target.
+* {forward}`CategoryTheory.StabilityFunction.HNFiltration.instSubsingleton`: Harder–Narasimhan
+  filtrations are unique.
+* {forward}`CategoryTheory.StabilityFunction.HNFiltration.n_eq_zero_iff`,
+  {forward}`CategoryTheory.StabilityFunction.HNFiltration.n_eq_one_iff`: a filtration has no factors
   exactly when the object is zero, and one factor exactly when the object is semistable.
 
 ## References
 
-* Tom Bridgeland, *Stability conditions on triangulated categories*, Ann. of Math. 166 (2007),
+* Tom Bridgeland, _Stability conditions on triangulated categories_, Ann. of Math. 166 (2007),
   Definition 2.3 and the remark after it.
 -/
 
@@ -71,20 +74,21 @@ namespace StabilityFunction
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [EssentiallySmall.{w} C]
 
-/-- A Harder–Narasimhan filtration of `E` with respect to the stability function `Z`: a chain of
-subobjects `0 = E₀ ≤ E₁ ≤ ⋯` of `E` with `Eᵢ = E` for `i ≥ n`, whose factors `Eᵢ₊₁ / Eᵢ` for
-`i < n` are semistable with strictly decreasing phases (Bridgeland, Definition 2.3). Since
-semistable objects are nonzero, the first `n` inclusions are strict. -/
+/-- A Harder–Narasimhan filtration of {lean}`E` with respect to the stability function {lean}`Z`: a
+chain of subobjects $`0 = E_0 \le E_1 \le \cdots` of {lean}`E` with $`E_i = E` for $`i \ge n`, whose
+factors $`E_{i+1} / E_i` for $`i < n` are semistable with strictly decreasing phases (Bridgeland,
+Definition 2.3). Since semistable objects are nonzero, the first
+{forward (full := CategoryTheory.StabilityFunction.HNFiltration.n)}`n` inclusions are strict. -/
 @[ext]
 structure HNFiltration (Z : StabilityFunction C) (E : C) where
   /-- The number of factors. -/
   n : ℕ
-  /-- The steps `E₀ ≤ E₁ ≤ ⋯` of the filtration. -/
+  /-- The steps $`E_0 \le E_1 \le \cdots` of the filtration. -/
   chain : ℕ → Subobject E
   chain_zero : chain 0 = ⊥
   monotone_chain : Monotone chain
   chain_eq_top (i : ℕ) : n ≤ i → chain i = ⊤
-  /-- The factor `Eᵢ₊₁ / Eᵢ` is semistable for `i < n`. -/
+  /-- The factor $`E_{i+1} / E_i` is semistable for $`i < n`. -/
   isSemistable_factor (i : ℕ) : i < n →
     Z.IsSemistable (cokernel (Subobject.ofLE (chain i) (chain (i + 1)) (monotone_chain i.le_succ)))
   /-- The phases of the factors are strictly decreasing. -/
@@ -98,7 +102,7 @@ namespace HNFiltration
 
 variable {Z : StabilityFunction C} {E E' : C}
 
-/-- The `i`-th factor `Eᵢ₊₁ / Eᵢ` of a Harder–Narasimhan filtration. -/
+/-- The {lean}`i`-th factor $`E_{i+1} / E_i` of a Harder–Narasimhan filtration. -/
 noncomputable abbrev factor (F : Z.HNFiltration E) (i : ℕ) : C :=
   cokernel (Subobject.ofLE (F.chain i) (F.chain (i + 1)) (F.monotone_chain i.le_succ))
 
@@ -109,7 +113,7 @@ lemma phase_factor_le (F : Z.HNFiltration E) {i j : ℕ} (hij : i ≤ j) (hj : j
   · exact (F.phase_factor_lt hij hj).le
   · exact le_rfl
 
-/-- The first `n` inclusions of a Harder–Narasimhan filtration are strict. -/
+/-- The first {name}`n` inclusions of a Harder–Narasimhan filtration are strict. -/
 lemma chain_lt_chain_succ (F : Z.HNFiltration E) {i : ℕ} (hi : i < F.n) :
     F.chain i < F.chain (i + 1) :=
   lt_of_le_of_ne (F.monotone_chain i.le_succ) fun h =>
@@ -117,9 +121,10 @@ lemma chain_lt_chain_succ (F : Z.HNFiltration E) {i : ℕ} (hi : i < F.n) :
       ((SubquotientPresentation.quotient _ _ (F.monotone_chain i.le_succ)).isZero_iff_B_eq_Z.2
         (by rwa [SubquotientPresentation.quotient_B, SubquotientPresentation.quotient_Z]))
 
-/-- Let `F` and `G` be Harder–Narasimhan filtrations of `E` and `E'`, and `f : E ⟶ E'`. If each
-of the first `k` factors of `F` has larger phase than each factor of `G` from the `l`-th on, then
-`f` maps the `k`-th step of `F` into the `l`-th step of `G`. -/
+/-- Let {lean}`F` and {lean}`G` be Harder–Narasimhan filtrations of {lean}`E` and {lean}`E'`, and
+$`f : E \longrightarrow E'`. If each of the first {lean}`k` factors of {lean}`F` has larger phase
+than each factor of {lean}`G` from the {lean}`l`-th on, then {lean}`f` maps the {lean}`k`-th step of
+{lean}`F` into the {lean}`l`-th step of {lean}`G`. -/
 theorem factors_chain_comp_of_phase_lt (F : Z.HNFiltration E) (G : Z.HNFiltration E')
     (f : E ⟶ E') {k l : ℕ}
     (h : ∀ i < k, i < F.n → ∀ j, l ≤ j → j < G.n → Z.phase (G.factor j) < Z.phase (F.factor i)) :
@@ -166,8 +171,8 @@ theorem factors_chain_comp_of_phase_lt (F : Z.HNFiltration E) (G : Z.HNFiltratio
       simp only [P, P', SubquotientPresentation.liftZ_arrow] at hP
       rwa [SubquotientPresentation.quotient_B, SubquotientPresentation.quotient_Z] at hP
 
-/-- There is no nonzero morphism `E ⟶ E'` when every factor of a Harder–Narasimhan filtration of
-`E` has larger phase than every factor of one of `E'`. -/
+/-- There is no nonzero morphism $`E \longrightarrow E'` when every factor of a Harder–Narasimhan
+filtration of {lean}`E` has larger phase than every factor of one of {lean}`E'`. -/
 theorem hom_eq_zero_of_phase_lt (F : Z.HNFiltration E) (G : Z.HNFiltration E') (f : E ⟶ E')
     (h : ∀ i < F.n, ∀ j < G.n, Z.phase (G.factor j) < Z.phase (F.factor i)) : f = 0 := by
   have hf := F.factors_chain_comp_of_phase_lt G f (k := F.n) (l := 0)
@@ -175,16 +180,16 @@ theorem hom_eq_zero_of_phase_lt (F : Z.HNFiltration E) (G : Z.HNFiltration E') (
   rw [F.chain_eq_top F.n le_rfl, G.chain_zero, Subobject.bot_factors_iff_zero] at hf
   rwa [← cancel_epi (⊤ : Subobject E).arrow, comp_zero]
 
-/-- If each of the first `k` factors of a Harder–Narasimhan filtration `F` of `E` has larger phase
-than each factor of another one `G` from the `l`-th on, then the `k`-th step of `F` lies in the
-`l`-th step of `G`. -/
+/-- If each of the first {lean}`k` factors of a Harder–Narasimhan filtration {lean}`F` of {lean}`E`
+has larger phase than each factor of another one {lean}`G` from the {lean}`l`-th on, then the
+{lean}`k`-th step of {lean}`F` lies in the {lean}`l`-th step of {lean}`G`. -/
 theorem chain_le_chain_of_phase_lt (F G : Z.HNFiltration E) {k l : ℕ}
     (h : ∀ i < k, i < F.n → ∀ j, l ≤ j → j < G.n → Z.phase (G.factor j) < Z.phase (F.factor i)) :
     F.chain k ≤ G.chain l :=
   Subobject.le_of_factors (by simpa using F.factors_chain_comp_of_phase_lt G (𝟙 E) h)
 
-/-- Two Harder–Narasimhan filtrations of `E` agreeing at the `i`-th step, where `i` is less than
-both numbers of factors, have factors of the same phase there. -/
+/-- Two Harder–Narasimhan filtrations of {lean}`E` agreeing at the {lean}`i`-th step, where
+{lean}`i` is less than both numbers of factors, have factors of the same phase there. -/
 private lemma phase_factor_eq_of_chain_eq (F G : Z.HNFiltration E) {i : ℕ} (hF : i < F.n)
     (hG : i < G.n) (hi : F.chain i = G.chain i) :
     Z.phase (F.factor i) = Z.phase (G.factor i) := by
@@ -201,7 +206,7 @@ private lemma phase_factor_eq_of_chain_eq (F G : Z.HNFiltration E) {i : ℕ} (hF
   · exact heq
   · exact (key F G hF hi hlt).elim
 
-/-- Two Harder–Narasimhan filtrations of `E` agree at every step up to both numbers of
+/-- Two Harder–Narasimhan filtrations of {lean}`E` agree at every step up to both numbers of
 factors. -/
 private lemma chain_eq_of_le (F G : Z.HNFiltration E) :
     ∀ i, i ≤ F.n → i ≤ G.n → F.chain i = G.chain i := by
@@ -253,20 +258,23 @@ noncomputable def ofIsZero (hE : IsZero E) : Z.HNFiltration E where
 @[simp]
 lemma ofIsZero_n (hE : IsZero E) : (ofIsZero (Z := Z) hE).n = 0 := (rfl)
 
-/-- The filtration of a zero object is `⊤` after step `0` (step `0` is `⊥` by `chain_zero`). -/
+/-- The filtration of a zero object is $`\top` after step $`0` (step $`0` is $`\bot` by
+{name}`chain_zero`).
+-/
 @[simp]
 lemma ofIsZero_chain_succ (hE : IsZero E) (i : ℕ) :
     (ofIsZero (Z := Z) hE).chain (i + 1) = ⊤ := (rfl)
 
-/-- A quotient `T / B` of subobjects of `E` with `B = ⊥` and `T = ⊤` is semistable exactly when
-`E` is. -/
+/-- A quotient $`T / B` of subobjects of {lean}`E` with $`B = \bot` and $`T = \top` is semistable
+exactly when {lean}`E` is. -/
 private lemma isSemistable_cokernel_ofLE_iff {B T : Subobject E} (hB : B = ⊥) (hT : T = ⊤)
     (h : B ≤ T) : Z.IsSemistable (cokernel (Subobject.ofLE B T h)) ↔ Z.IsSemistable E :=
   Z.isSemistable_iff_of_iso (Subobject.cokernelOfLEIsoOfEq
     (hB.trans SubquotientPresentation.refl_B.symm) (hT.trans SubquotientPresentation.refl_Z.symm) _
     (SubquotientPresentation.refl E).le ≪≫ (SubquotientPresentation.refl E).iso)
 
-/-- The Harder–Narasimhan filtration `0 ≤ E` of a semistable object `E`, with one factor. -/
+/-- The Harder–Narasimhan filtration $`0 \le E` of a semistable object {lean}`E`, with one factor.
+-/
 noncomputable def single (hE : Z.IsSemistable E) : Z.HNFiltration E where
   n := 1
   chain i := if i = 0 then ⊥ else ⊤
@@ -285,7 +293,7 @@ noncomputable def single (hE : Z.IsSemistable E) : Z.HNFiltration E where
 @[simp]
 lemma single_n (hE : Z.IsSemistable E) : (single hE).n = 1 := (rfl)
 
-/-- The filtration of a semistable object reaches `⊤` after one step. -/
+/-- The filtration of a semistable object reaches $`\top` after one step. -/
 @[simp]
 lemma single_chain_succ (hE : Z.IsSemistable E) (i : ℕ) : (single hE).chain (i + 1) = ⊤ := (rfl)
 

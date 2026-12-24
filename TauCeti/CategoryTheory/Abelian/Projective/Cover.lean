@@ -13,6 +13,8 @@ import Mathlib.CategoryTheory.Preadditive.Schur
 import TauCeti.CategoryTheory.Abelian.Subobject.Coatom
 import TauCeti.CategoryTheory.Subobject.Image
 
+set_option doc.verso true
+
 /-!
 # Essential epimorphisms in abelian categories
 
@@ -22,13 +24,14 @@ by computing the kernel, and applies to epimorphisms with any source. In particu
 projection onto the cokernel of a monomorphism is essential exactly when the monomorphism is a
 superfluous subobject.
 
-For an essential epimorphism `P ⟶ S` onto a simple object, a simple object `T` is isomorphic to
-`S` precisely when there is a nonzero map `P ⟶ T`. The map to `S` descends to an essential
-epimorphism from every nonzero quotient of `P`. If `P` is projective, a nonzero map `P ⟶ X`
-detects the occurrence of `S` as a subquotient of any object `X`.
+For an essential epimorphism $`P \longrightarrow S` onto a simple object, a simple object $`T` is
+isomorphic to $`S` precisely when there is a nonzero map $`P \longrightarrow T`. The map to $`S`
+descends to an essential epimorphism from every nonzero quotient of $`P`. If $`P` is projective, a
+nonzero map $`P \longrightarrow X` detects the occurrence of $`S` as a subquotient of any object
+$`X`.
 
 The module case of the kernel characterization is Wisbauer,
-*Foundations of Module and Ring Theory* (1991), §19.2, p. 159.
+_Foundations of Module and Ring Theory_ (1991), §19.2, p. 159.
 -/
 
 public section
@@ -55,9 +58,9 @@ theorem isEssentialEpi_iff_isSuperfluous_kernelSubobject (p : P ⟶ M) [Epi p] :
     exact (imageSubobject_eq_top_iff_epi g).1 (hker.eq_top_of_sup_eq_top
       ((epi_comp_iff_kernelSubobject_sup_imageSubobject_eq_top g p).1 hg))
 
-/-- The projection onto the cokernel of a monomorphism `i` is an essential epimorphism exactly
-when `i` is a superfluous subobject: the quotient map `Y ⟶ Y ⧸ X` is essential iff `X` is
-superfluous in `Y`. -/
+/-- The projection onto the cokernel of a monomorphism {lean}`i` is an essential epimorphism exactly
+when {lean}`i` is a superfluous subobject: the quotient map $`Y \longrightarrow Y / X` is essential
+iff {lean}`X` is superfluous in {lean}`Y`. -/
 @[simp]
 theorem isEssentialEpi_cokernel_π_iff {X Y : C} (i : X ⟶ Y) [Mono i] :
     IsEssentialEpi (cokernel.π i) ↔ IsSuperfluous (Subobject.mk i) := by
@@ -82,8 +85,8 @@ theorem kernel_ι_comp_eq_zero_of_simple {π : P ⟶ M} (hπ : IsEssentialEpi π
 
 variable {π : P ⟶ S}
 
-/-- A simple object is isomorphic to the simple head of `P` exactly when it receives a
-nonzero morphism from `P`. -/
+/-- A simple object is isomorphic to the simple head of {lean}`P` exactly when it receives a
+nonzero morphism from {lean}`P`. -/
 theorem nonempty_iso_iff_exists_ne_zero (hπ : IsEssentialEpi π) (T : C) [Simple T] :
     Nonempty (S ≅ T) ↔ ∃ f : P ⟶ T, f ≠ 0 := by
   have := hπ.epi
@@ -116,8 +119,9 @@ theorem exists_comp_eq_of_epi (hπ : IsEssentialEpi π)
     infer_instance
   exact epi_of_epi_fac (pullback.condition (f := g) (g := f)).symm
 
-/-- Given a projective cover `P ⟶ S` of a simple object, `S` is a subquotient of `X` exactly
-when there is a nonzero morphism `P ⟶ X`. No length assumption on `X` is needed. -/
+/-- Given a projective cover $`P \longrightarrow S` of a simple object, {lean}`S` is a subquotient
+of {lean}`X` exactly when there is a nonzero morphism $`P \longrightarrow X`. No length assumption
+on {lean}`X` is needed. -/
 theorem exists_mono_epi_iff_exists_ne_zero [Projective P] (hπ : IsEssentialEpi π) (X : C) :
     (∃ (U : C) (i : U ⟶ X) (q : U ⟶ S), Mono i ∧ Epi q) ↔ ∃ f : P ⟶ X, f ≠ 0 := by
   have := hπ.epi

@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import TauCeti.CategoryTheory.ComposableArrows.Basic
 
+set_option doc.verso true
+
 /-!
 # Strings of arrows in an under category
 
@@ -75,7 +77,7 @@ lemma totalArrow_underEquiv_symm_apply_coe_zero_succ {n : ℕ} (s : ComposableAr
   (totalArrow_precomp_zero_succ _ _ j).trans
     (congrArg (fun a ↦ (⟨x, _, a⟩ : Quiver.Total C)) (Under.w (s.map (homOfLE (Fin.zero_le j)))))
 
-/-- The string of one arrow corresponding to a single object of `Under x` is its structure
+/-- The string of one arrow corresponding to a single object of {lean}`Under x` is its structure
 arrow. -/
 lemma underEquiv_symm_mk₀_coe (a : Under x) :
     ((underEquiv x 0).symm (mk₀ a)).val = mk₁ a.hom :=
@@ -102,7 +104,8 @@ lemma underEquiv_apply_map_right {n : ℕ}
     {i j : Fin (n + 1)} (f : i ⟶ j) :
     ((underEquiv x n t).map f).right = t.val.map ((Fin.succFunctor (n + 1)).map f) := (rfl)
 
-/-- Forgetting the structure arrows of `underEquiv x n t` drops the first arrow of `t`. -/
+/-- Forgetting the structure arrows of {lean}`underEquiv x n t` drops the first arrow of {lean}`t`.
+-/
 @[simp]
 lemma underEquiv_comp_forget {n : ℕ} (t : {t : ComposableArrows C (n + 1) // t.obj 0 = x}) :
     underEquiv x n t ⋙ Under.forget x = t.val.δ₀ := (rfl)

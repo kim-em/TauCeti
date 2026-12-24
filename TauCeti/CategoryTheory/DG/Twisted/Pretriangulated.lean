@@ -6,49 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.DG.Twisted.Triangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy category of twisted objects is pretriangulated
 
-Let `C` be a differential graded category and let `H⁰` be the homotopy category of the twisted
-objects of the additive closure of the shift closure of `C`, with the shift of
-`TauCeti/CategoryTheory/DG/Twisted/HomotopyShift.lean` and the cone triangles
-`P ⟶ Q ⟶ cone u ⟶ P⟦1⟧` of `TauCeti/CategoryTheory/DG/Twisted/Triangle.lean` as distinguished
-triangles.  This file proves the remaining axiom, the converse half of the rotation axiom, and so
-makes `H⁰` a pretriangulated category.
+Let $`C` be a differential graded category and let $`H^0` be the homotopy category of the twisted
+objects of the additive closure of the shift closure of $`C`, with the shift of
+{module}`TauCeti.CategoryTheory.DG.Twisted.HomotopyShift` and the cone triangles
+$`P \longrightarrow Q \longrightarrow \operatorname{cone}(u) \longrightarrow P[\![1]\!]` of
+{module}`TauCeti.CategoryTheory.DG.Twisted.Triangle` as distinguished triangles. This file proves
+the remaining axiom, the converse half of the rotation axiom, and so makes $`H^0` a pretriangulated
+category.
 
-The converse rotation follows, as for the homotopy category of cochain complexes, from the
-stability of distinguished triangles under the shift functors of the category of triangles: the
-inverse rotation of a triangle is isomorphic to the shift by `-1` of its double rotation.  The
-shift by `n` of the cone triangle of `u : P ⟶ Q` is the triangle
-`P⟦n⟧ ⟶ Q⟦n⟧ ⟶ (cone u)⟦n⟧ ⟶ P⟦n⟧⟦1⟧` whose morphisms are `(-1)^n` times the shifts of those of
-the cone triangle, the last one followed by the isomorphism `P⟦1⟧⟦n⟧ ≅ P⟦n⟧⟦1⟧`.  It is
-isomorphic to the cone triangle of `u⟦n⟧` by the identity of `P⟦n⟧`, `(-1)^n` times the identity
-of `Q⟦n⟧`, and the isomorphism `(cone u)⟦n⟧ ≅ cone (u⟦n⟧)`
-(`TauCeti.DGTwistedObject.shiftConeIso`) of `TauCeti/CategoryTheory/DG/Twisted/Cone.lean`.
+The converse rotation follows, as for the homotopy category of cochain complexes, from the stability
+of distinguished triangles under the shift functors of the category of triangles: the inverse
+rotation of a triangle is isomorphic to the shift by $`-1` of its double rotation. The shift by $`n`
+of the cone triangle of $`u : P \longrightarrow Q` is the triangle
+$`P[\![n]\!] \longrightarrow Q[\![n]\!] \longrightarrow (\operatorname{cone}(u))[\![n]\!] \longrightarrow P[\![n]\!][\![1]\!]`
+whose morphisms are $`(-1)^n` times the shifts of those of the cone triangle, the last one followed
+by the isomorphism $`P[\![1]\!][\![n]\!] \cong P[\![n]\!][\![1]\!]`. It is isomorphic to the cone
+triangle of $`u[\![n]\!]` by the identity of $`P[\![n]\!]`, $`(-1)^n` times the identity of
+$`Q[\![n]\!]`, and the isomorphism
+$`(\operatorname{cone}(u))[\![n]\!] \cong \operatorname{cone}(u[\![n]\!])`
+({name}`TauCeti.DGTwistedObject.shiftConeIso`) of {module}`TauCeti.CategoryTheory.DG.Twisted.Cone`.
 
 ## Main definitions
 
-* `TauCeti.DGTwistedObject.coneTriangleShiftIso`: the isomorphism between the shift by `n` of the
-  cone triangle of `u` and the cone triangle of `u⟦n⟧`.
-* `TauCeti.DGTwistedObject.pretriangulated`: the pretriangulated structure on `H⁰`.
+* {forward}`TauCeti.DGTwistedObject.coneTriangleShiftIso`: the isomorphism between the shift by $`n`
+  of the cone triangle of $`u` and the cone triangle of $`u[\![n]\!]`.
+* {forward}`TauCeti.DGTwistedObject.pretriangulated`: the pretriangulated structure on $`H^0`.
 
 ## Main results
 
-* `TauCeti.DGTwistedObject.shift_mem_distinguishedTriangles` and
-  `TauCeti.DGTwistedObject.invRotate_mem_distinguishedTriangles`: the shift and the inverse
+* {forward}`TauCeti.DGTwistedObject.shift_mem_distinguishedTriangles` and
+  {forward}`TauCeti.DGTwistedObject.invRotate_mem_distinguishedTriangles`: the shift and the inverse
   rotation of a distinguished triangle are distinguished.
-* `TauCeti.DGTwistedObject.rotate_mem_distinguishedTriangles_iff`: a triangle is distinguished
-  exactly when its rotation is.
+* {forward}`TauCeti.DGTwistedObject.rotate_mem_distinguishedTriangles_iff`: a triangle is
+  distinguished exactly when its rotation is.
 
 ## References
 
-* A. I. Bondal and M. M. Kapranov, *Enhanced triangulated categories*, Section 1.
-* V. Drinfeld, *DG quotients of DG categories*, Section 2.4.
-* `Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated`, whose isomorphism
-  `CochainComplex.mappingCone.shiftTriangleIso` between shifted mapping cone triangles and mapping
-  cone triangles of shifted morphisms, and whose deduction of the converse rotation from it, are
-  followed here.
+* A. I. Bondal and M. M. Kapranov, _Enhanced triangulated categories_, Section 1.
+* V. Drinfeld, _DG quotients of DG categories_, Section 2.4.
+* {module -checked}`Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated`, whose isomorphism
+  {name (scope := "Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated")}`CochainComplex.mappingCone.shiftTriangleIso`
+  between shifted mapping cone triangles and mapping cone triangles of shifted morphisms, and whose
+  deduction of the converse rotation from it, are followed here.
 -/
 
 public section
@@ -72,10 +78,11 @@ section shiftCone
 variable {P Q : DGTwistedObject R (DGAdditiveClosure (DGShiftClosure C))}
   {u : DGHom R 0 P Q} (hu : dgDifferential R 0 u = 0) (n : ℤ)
 
-/-- **The shift of a cone triangle is a cone triangle**: the shift by `n` of the cone triangle of
-`u`, whose morphisms are `(-1)^n` times the shifts of those of the cone triangle, is isomorphic to
-the cone triangle of `u⟦n⟧`, by the identity of `P⟦n⟧`, `(-1)^n` times the identity of `Q⟦n⟧`, and
-the isomorphism `(cone u)⟦n⟧ ≅ cone (u⟦n⟧)`. -/
+/-- *The shift of a cone triangle is a cone triangle*: the shift by {lean}`n` of the cone triangle
+of {lean}`u`, whose morphisms are $`(-1)^n` times the shifts of those of the cone triangle, is
+isomorphic to the cone triangle of $`u[\![n]\!]`, by the identity of $`P[\![n]\!]`, $`(-1)^n` times
+the identity of $`Q[\![n]\!]`, and the isomorphism
+$`(\operatorname{cone}(u))[\![n]\!] \cong \operatorname{cone}(u[\![n]\!])`. -/
 noncomputable def coneTriangleShiftIso :
     (Triangle.shiftFunctor _ n).obj (coneTriangle u hu) ≅
       coneTriangle ((shiftFunctor R n).dgMap 0 u)
@@ -172,8 +179,8 @@ end shiftCone
 
 section pretriangulated
 
-/-- **The shift of a distinguished triangle is distinguished**: the shift by `n` of a cone triangle
-is isomorphic to the cone triangle of the shifted morphism. -/
+/-- *The shift of a distinguished triangle is distinguished*: the shift by {lean}`n` of a cone
+triangle is isomorphic to the cone triangle of the shifted morphism. -/
 theorem shift_mem_distinguishedTriangles
     (T : Triangle
       (DGHomotopyCategory R (DGTwistedObject R (DGAdditiveClosure (DGShiftClosure C)))))
@@ -183,8 +190,8 @@ theorem shift_mem_distinguishedTriangles
   exact mem_distinguishedTriangles_iff.mpr
     ⟨_, _, _, _, ⟨(Triangle.shiftFunctor _ n).mapIso e ≪≫ coneTriangleShiftIso hu n⟩⟩
 
-/-- **The inverse rotation of a distinguished triangle is distinguished**: it is isomorphic to the
-shift by `-1` of the double rotation. -/
+/-- *The inverse rotation of a distinguished triangle is distinguished*: it is isomorphic to the
+shift by $`-1` of the double rotation. -/
 theorem invRotate_mem_distinguishedTriangles
     (T : Triangle
       (DGHomotopyCategory R (DGTwistedObject R (DGAdditiveClosure (DGShiftClosure C)))))
@@ -194,7 +201,7 @@ theorem invRotate_mem_distinguishedTriangles
       (rotate_mem_distinguishedTriangles _ (rotate_mem_distinguishedTriangles _ hT)) _) _
     ((invRotateIsoRotateRotateShiftFunctorNegOne _).app T)
 
-/-- **The rotation axiom**: a triangle of the homotopy category of twisted objects is
+/-- *The rotation axiom*: a triangle of the homotopy category of twisted objects is
 distinguished exactly when its rotation is. -/
 theorem rotate_mem_distinguishedTriangles_iff
     (T : Triangle
@@ -203,11 +210,13 @@ theorem rotate_mem_distinguishedTriangles_iff
   ⟨rotate_mem_distinguishedTriangles T, fun hT ↦ isomorphic_distinguished _
     (invRotate_mem_distinguishedTriangles _ hT) _ ((triangleRotation _).unitIso.app T)⟩
 
-/-- **The homotopy category of twisted objects is pretriangulated**, with the triangles isomorphic
-to cone triangles `P ⟶ Q ⟶ cone u ⟶ P⟦1⟧` as distinguished triangles.  Since `distTriang _`
-unfolds to `TauCeti.DGTwistedObject.distinguishedTriangles`, the lemmas
-`TauCeti.DGTwistedObject.mem_distinguishedTriangles_iff` and
-`TauCeti.DGTwistedObject.coneTriangle_mem_distinguishedTriangles` describe its distinguished
+/-- *The homotopy category of twisted objects is pretriangulated*, with the triangles isomorphic to
+cone triangles
+$`P \longrightarrow Q \longrightarrow \operatorname{cone}(u) \longrightarrow P[\![1]\!]` as
+distinguished triangles. Since $`\operatorname{distTriang}` unfolds to
+{name}`TauCeti.DGTwistedObject.distinguishedTriangles`, the lemmas
+{name}`TauCeti.DGTwistedObject.mem_distinguishedTriangles_iff` and
+{name}`TauCeti.DGTwistedObject.coneTriangle_mem_distinguishedTriangles` describe its distinguished
 triangles. -/
 noncomputable instance pretriangulated :
     Pretriangulated
